@@ -17,7 +17,7 @@ import { saveRun, loadRun, clearRun, encodeBackup, decodeBackup } from './save.j
 import { PATCH } from './patch.js';
 import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
 import { HEROES, HERO_IDS, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, PETS, PET_IDS, PET_MAX_LV, petCost, EGG, SHARD_COIN, petSpareShards, openEgg, openEggs, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
-  FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
+  FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
 } from './insight.js';
@@ -1691,7 +1691,7 @@ function renderLoad() {
       gl.appendChild(ldOpt(id === curG, open ? G.name : `${G.name} ★${G.stars}`, null, () => { data.gun.sel = id; }, !open, open ? '' : `${G.name} — 별 ${G.stars}개를 모으면 열려요`));
     }
     const G = GUNS[curG];
-    $('ldGunInfo').textContent = G ? `${G.line} · ${G.text()} · Lv5: ${GUN_EVO_TEXT[curG]}` : '';
+    $('ldGunInfo').textContent = G ? `${G.line} · ${G.text()} · Lv3: ${GUN_EVO_TEXT[curG]}` : '';
   }
   // 보급품·시작 유물(무한모드 개편 판 — 27절): 고르면 출격할 때 코인을 낸다. 합계가 가진 코인을 넘는 것은 못 고른다
   const U = endless ? endlessUnlocksNow() : null;
@@ -1826,6 +1826,8 @@ function segName(k) { const i = segInfo(k); return `${i.k}구간 · ${BIOMES[i.b
 /* 구간이 시작될 때 알림: '정예 보스 · 3구간 · 무너진 도시' */
 /* 39.6 구간 성격: 개편 판만(시드·구간으로 정해져 미리 안다) */
 const MOOD_TEXT = { rich: '풍요 — 좋은 칸이 크고 보스 뒤 희귀 카드', lean: '기근 — 나쁜 칸이 커요' };
+/* 75절(66.6): 개편 판의 탄 효과 · 특수병 · 총 레벨은 접은 레벨로 보인다(표 레벨 1 · 3 · 5 · 7 · 8 · 10 → Lv1~6, 그 위 +1 — roster.lvShow) */
+const LV = (t) => (s && s.endless && bldOf(s) ? lvShow(t) : t);
 function moodOf(k) { return s && s.endless && bldOf(s) ? segMood(s.endless.seed, k) : ''; }
 function segToast(k) { const t = segInfo(k).tag, m = moodOf(k); return `${t === 'super' ? '대왕이 기다려요 · ' : t === 'hard' ? '정예 보스 · ' : ''}${segName(k)}${m ? ` · ${MOOD_TEXT[m]}` : ''}`; }
 function levelOfSeg() { return { L: s.L, attempt: 0, endless: true, params: s.params, tag: s.params.tag }; }
@@ -2012,9 +2014,9 @@ function finishEndless() {
     const B = bldOf(s), fx = fxOf(s) || {};
     const parts = [];
     if (B.gt && GUNS[B.gt]) parts.push([B.gt, GUNS[B.gt].name]);
-    for (const a of AMMO_IDS2) if (fx[a]) parts.push([a, `${fxName(a)} Lv${fx[a]}`]);
-    for (const m of s.squad.sp) if (UNITS[m.k]) parts.push([m.k, `${UNITS[m.k].name} Lv${m.lv || 1}`]);
-    for (const [k, lv] of Object.entries(s.stats.spPk || {})) if (UNITS[k] && !s.squad.sp.some((m) => m.k === k)) parts.push([k, `${UNITS[k].name} Lv${lv}(떠남)`]);   // 39.10: 끝에 떠난 특수병도
+    for (const a of AMMO_IDS2) if (fx[a]) parts.push([a, `${fxName(a)} Lv${LV(fx[a])}`]);
+    for (const m of s.squad.sp) if (UNITS[m.k]) parts.push([m.k, `${UNITS[m.k].name} Lv${LV(m.lv || 1)}`]);
+    for (const [k, lv] of Object.entries(s.stats.spPk || {})) if (UNITS[k] && !s.squad.sp.some((m) => m.k === k)) parts.push([k, `${UNITS[k].name} Lv${LV(lv)}(떠남)`]);   // 39.10: 끝에 떠난 특수병도
     if (parts.length) lines.push(['빌드', parts.map(([id, nm]) => `<span class="gname g${gradeOf(id)}">${nm}</span>`).join(' · ')]);
   }
   if (e.relics && e.relics.length) lines.push(['유물', e.relics.map((id) => nb((RELICS[id] ? RELICS[id].name : id) + ((e.spent || []).includes(id) ? '(썼어요)' : ''))).join(' · ')]);
@@ -2072,7 +2074,7 @@ function relicNow(id) {
     case 'pouch': return `지금 탄 효과 ${fxN}개`;
     case 'dice': return `지금 다시 뽑기 ${rerollsOf(s)}번 → ${rerollsOf(s) + RELICS.dice.n}번`;
     case 'lucky': return `? 상자: 꽝 → 소(코인 + 병사 10%) · 중 → 대(총 ★ +1 + 병사 ${pct(LANES.big)}%)`;
-    case 'pledge': return q.sp.length ? `지금 특수병 ${q.sp.map((m) => `${UNITS[m.k] ? UNITS[m.k].name : m.k} Lv${m.lv || 1}`).join(' · ')}` : '';
+    case 'pledge': return q.sp.length ? `지금 특수병 ${q.sp.map((m) => `${UNITS[m.k] ? UNITS[m.k].name : m.k} Lv${LV(m.lv || 1)}`).join(' · ')}` : '';
     case 'manual': return '';
     default: return '';
   }
@@ -2139,9 +2141,9 @@ function cardText(c) {
   if (c.k === 'men') return { kind: '증원', lead: '병력', from: fmtN(c.from), to: fmtN(c.to), det: `병사 ${fmtN(c.to - c.from)}명이 바로 합류해요 (×${CARD.men})`, col: '#6CC0FF', icon: 'men' };
   if (c.k === 'gunlv') {   // 총 Lv(21.9): 그 총의 능력
     const G = GUNS[c.g];
-    const evo = c.to < BUILD.evo ? ` · Lv${BUILD.evo}부터 ${GUN_EVO_TEXT[c.g]}` : '';
-    if (bldOf(s)) { const L2 = bldCardLines(gunText(c.g, c.from), gunText(c.g, c.to), c, [evo.replace(/^ · /, '')]); return { kind: '총 Lv', lead: G.name, from: `Lv${c.from}`, to: `Lv${c.to}`, det: L2.det, delta: L2.delta, col: G.color, icon: 'gun', n: c.n }; }
-    return { kind: '총 Lv', lead: G.name, from: `Lv${c.from}`, to: `Lv${c.to}`, det: `Lv${c.to}: ${gunText(c.g, c.to)}${evo}${enhText(c)}`, delta: `지금 ${gunText(c.g, c.from)} → 고르면 Lv${c.to}`, col: G.color, icon: 'gun', n: c.n };
+    const evo = c.to < BUILD.evo ? ` · Lv${LV(BUILD.evo)}부터 ${GUN_EVO_TEXT[c.g]}` : '';
+    if (bldOf(s)) { const L2 = bldCardLines(gunText(c.g, c.from), gunText(c.g, c.to), c, [evo.replace(/^ · /, '')]); return { kind: '총 Lv', lead: G.name, from: `Lv${LV(c.from)}`, to: `Lv${LV(c.to)}`, det: L2.det, delta: L2.delta, col: G.color, icon: 'gun', n: c.n }; }
+    return { kind: '총 Lv', lead: G.name, from: `Lv${LV(c.from)}`, to: `Lv${LV(c.to)}`, det: `Lv${LV(c.to)}: ${gunText(c.g, c.to)}${evo}${enhText(c)}`, delta: `지금 ${gunText(c.g, c.from)} → 고르면 Lv${LV(c.to)}`, col: G.color, icon: 'gun', n: c.n };
   }
   if (c.k === 'gun') { const bs = bldOf(s); return { kind: bs ? '총 ★' : '무기', lead: bs ? '총' : '무기', from: bs ? tierName(c.from) : c.from ? `${c.from}` : '기본', to: tierName(c.to), det: bs ? `최대 ★${tierMax(s) + 1}` : `총알 피해 ×${WEAPON[c.from]} → ×${WEAPON[c.to]} · 최대 ${tierMax(s)}단계`, delta: bs ? `지금 총알 피해 ×${WEAPON[c.from]} → 고르면 ×${WEAPON[c.to]}` : '', col: '#FFC93C', icon: 'gun' }; }
   if (c.k === 'relic') {
@@ -2155,43 +2157,43 @@ function cardText(c) {
     const pair = U.pair && s && s.hero && HEROES[s.hero.id] && HEROES[s.hero.id].match === c.u ? ` · ${U.pair(c.to || 1)}` : '';
     if (c.n) {
       // 개편 판: 등급만큼 한 번에 오른다(합류도 Lv n으로). 위력 배수·전문화 안내
-      const hint = SP_EVO[c.u] && c.to < BUILD.evo ? ` · Lv${BUILD.evo}부터 ${SP_EVO[c.u].text().replace(/^Lv\d+: /, '')}` : '';
+      const hint = SP_EVO[c.u] && c.to < BUILD.evo ? ` · Lv${LV(BUILD.evo)}부터 ${SP_EVO[c.u].text().replace(/^Lv\d+: /, '')}` : '';
       const delta = deltaOf('unit', c.u, c.from || 0, c.to);
       if (bldOf(s)) {   // 39.2
         const L2 = c.from ? bldCardLines(spUp(c.u, c.from) + spPowText(c.u, c.from), spUp(c.u, c.to) + spPowText(c.u, c.to), c, [pair.replace(/^ · /, ''), hint.replace(/^ · /, '')])
           : bldCardLines('', spDesc(c.u) + spPowText(c.u, c.to), c, [pair.replace(/^ · /, ''), hint.replace(/^ · /, '')]);
-        return c.from ? { kind: '특수병', lead: U.name, from: `Lv${c.from}`, to: `Lv${c.to}`, det: L2.det, delta: L2.delta, col: U.color, icon: c.u, n: c.n }
-          : { kind: '특수병', lead: '', from: '', to: `${U.name} 합류${c.to > 1 ? ` Lv${c.to}` : ''}`, det: L2.det, delta: L2.delta, col: U.color, icon: c.u, n: c.n };
+        return c.from ? { kind: '특수병', lead: U.name, from: `Lv${LV(c.from)}`, to: `Lv${LV(c.to)}`, det: L2.det, delta: L2.delta, col: U.color, icon: c.u, n: c.n }
+          : { kind: '특수병', lead: '', from: '', to: `${U.name} 합류${c.to > 1 ? ` Lv${LV(c.to)}` : ''}`, det: L2.det, delta: L2.delta, col: U.color, icon: c.u, n: c.n };
       }
-      return c.from ? { kind: '특수병', lead: U.name, from: `Lv${c.from}`, to: `Lv${c.to}`, det: `Lv${c.to}: ${spUp(c.u, c.to)}${spPowText(c.u, c.to)}${pair}${hint}${enhText(c)}`, delta, col: U.color, icon: c.u, n: c.n }
-        : { kind: '특수병', lead: '', from: '', to: `${U.name} 합류${c.to > 1 ? ` Lv${c.to}` : ''}`, det: `${spDesc(c.u)}${spPowText(c.u, c.to)}${pair}${hint}${enhText(c)}`, delta, col: U.color, icon: c.u, n: c.n };
+      return c.from ? { kind: '특수병', lead: U.name, from: `Lv${LV(c.from)}`, to: `Lv${LV(c.to)}`, det: `Lv${LV(c.to)}: ${spUp(c.u, c.to)}${spPowText(c.u, c.to)}${pair}${hint}${enhText(c)}`, delta, col: U.color, icon: c.u, n: c.n }
+        : { kind: '특수병', lead: '', from: '', to: `${U.name} 합류${c.to > 1 ? ` Lv${LV(c.to)}` : ''}`, det: `${spDesc(c.u)}${spPowText(c.u, c.to)}${pair}${hint}${enhText(c)}`, delta, col: U.color, icon: c.u, n: c.n };
     }
-    return c.from ? { kind: '특수병', lead: U.name, from: `Lv${c.from}`, to: `Lv${c.to}`, det: `Lv${c.to}: ${U.up(c.to)}${pair}`, col: U.color, icon: c.u }
+    return c.from ? { kind: '특수병', lead: U.name, from: `Lv${LV(c.from)}`, to: `Lv${LV(c.to)}`, det: `Lv${LV(c.to)}: ${U.up(c.to)}${pair}`, col: U.color, icon: c.u }
       : { kind: '특수병', lead: '', from: '', to: `${U.name} 합류`, det: U.desc + pair, col: U.color, icon: c.u };
   }
   if (c.k === 'fx') {
     // 탄 효과(2단계): 가진 효과면 '관통 효과 Lv1 → Lv2', 새것이면 '새 효과: 작렬'(빈 칸 수와 함께) — 풀이는 그 레벨의 값(fxText).
     // 출격 탄종이 오르면 좋은 점만 세지고 약점(피해·사거리)은 그대로다 — 개편 판은 약점이 없다(ENDGAME.md 18.2)
     const nm = fxName(c.a), col = AMMO[c.a] ? AMMO[c.a].color : '#fff';
-    const evo = c.n && c.to < BUILD.evo ? ` · Lv${BUILD.evo}에 진화` : '';
+    const evo = c.n && c.to < BUILD.evo ? ` · Lv${LV(BUILD.evo)}에 진화` : '';
     const delta = deltaOf('fx', c.a, c.from || 0, c.to);
     if (bldOf(s) && c.full) {   // 44절: 칸이 찼다 — 고르면 가진 효과 하나와 바꾼다
       const E = s.endless, locked = E && E.ammoStar && !E.ammoStar.includes(c.a) && AMMO[c.a] ? `출격 탄으로는 ★${AMMO[c.a].stars}에 열려요` : '';
       const L2 = bldCardLines('', fxT(c.a, c.to), c, [`칸이 차 있어요 — 고르면 가진 효과 하나와 바꿔요(버린 효과 Lv의 절반 + 1)`, locked]);
       const tos = (c.drops || []).map((d) => d.to), hi = tos.length ? Math.max(...tos) : c.to;   // 52절: 레벨은 버리는 효과에 따라 — 'Lv2~4'(글은 가장 낮은 레벨)
-      return { kind: '탄 효과 바꾸기', lead: '새 효과:', from: '', to: `${nm} Lv${c.to}${hi > c.to ? `~${hi}` : ''}`, det: L2.det, delta: L2.delta, col, icon: 'fx_' + c.a, n: c.n };
+      return { kind: '탄 효과 바꾸기', lead: '새 효과:', from: '', to: `${nm} Lv${LV(c.to)}${hi > c.to ? `~${LV(hi)}` : ''}`, det: L2.det, delta: L2.delta, col, icon: 'fx_' + c.a, n: c.n };
     }
     if (bldOf(s)) {   // 39.2
       const fx0 = fxOf(s) || {}, used0 = AMMO_IDS2.filter((a) => fx0[a]).length;
       const E = s.endless, locked = E && E.ammoStar && !E.ammoStar.includes(c.a) && AMMO[c.a] ? `출격 탄으로는 ★${AMMO[c.a].stars}에 열려요` : '';
       const L2 = bldCardLines(c.from ? fxT(c.a, c.from) : '', fxT(c.a, c.to), c, [c.from ? '' : `칸 ${used0 + 1}/${fxSlots(s)}`, evo.replace(/^ · /, ''), locked]);
-      return c.from ? { kind: '탄 효과', lead: `${nm} 효과`, from: `Lv${c.from}`, to: `Lv${c.to}`, det: L2.det, delta: L2.delta, col, icon: 'fx_' + c.a, n: c.n }
-        : { kind: '탄 효과', lead: '새 효과:', from: '', to: c.to > 1 ? `${nm} Lv${c.to}` : nm, det: L2.det, delta: L2.delta, col, icon: 'fx_' + c.a, n: c.n };
+      return c.from ? { kind: '탄 효과', lead: `${nm} 효과`, from: `Lv${LV(c.from)}`, to: `Lv${LV(c.to)}`, det: L2.det, delta: L2.delta, col, icon: 'fx_' + c.a, n: c.n }
+        : { kind: '탄 효과', lead: '새 효과:', from: '', to: c.to > 1 ? `${nm} Lv${LV(c.to)}` : nm, det: L2.det, delta: L2.delta, col, icon: 'fx_' + c.a, n: c.n };
     }
-    if (c.from) return { kind: '탄 효과', lead: `${nm} 효과`, from: `Lv${c.from}`, to: `Lv${c.to}`, det: `Lv${c.to}: ${fxT(c.a, c.to)}${s && s.ammo === c.a && !bldOf(s) ? ' · 약점은 그대로' : ''}${evo}${enhText(c)}`, delta, col, icon: 'fx_' + c.a, n: c.n };
+    if (c.from) return { kind: '탄 효과', lead: `${nm} 효과`, from: `Lv${LV(c.from)}`, to: `Lv${LV(c.to)}`, det: `Lv${LV(c.to)}: ${fxT(c.a, c.to)}${s && s.ammo === c.a && !bldOf(s) ? ' · 약점은 그대로' : ''}${evo}${enhText(c)}`, delta, col, icon: 'fx_' + c.a, n: c.n };
     const fx = fxOf(s) || {};
     const used = AMMO_IDS2.filter((a) => fx[a]).length;
-    return { kind: '탄 효과', lead: '새 효과:', from: '', to: c.to > 1 ? `${nm} Lv${c.to}` : nm, det: `Lv${c.to}: ${fxT(c.a, c.to)} · 칸 ${used + 1}/${fxSlots(s)}${evo}${enhText(c)}`, delta, col, icon: 'fx_' + c.a, n: c.n };
+    return { kind: '탄 효과', lead: '새 효과:', from: '', to: c.to > 1 ? `${nm} Lv${LV(c.to)}` : nm, det: `Lv${LV(c.to)}: ${fxT(c.a, c.to)} · 칸 ${used + 1}/${fxSlots(s)}${evo}${enhText(c)}`, delta, col, icon: 'fx_' + c.a, n: c.n };
   }
   const A = ammoText(c.to);
   return { kind: '탄종 바꾸기', lead: '', from: ammoName(c.from), to: ammoName(c.to), det: A.bad ? `${A.good} · 대신 ${A.bad}` : A.good, col: AMMO[c.to] ? AMMO[c.to].color : '#fff', icon: '' };
@@ -2212,9 +2214,9 @@ function cardDone(c) {
   if (c.k === 'curse') return `위험한 계약 — 카드 ${c.more}장 더`;
   if (c.k === 'men') return `병력 +${fmtN(c.to - c.from)}`;
   if (c.k === 'gun') return `무기 ${tierName(c.to)}`;
-  if (c.k === 'gunlv') return `${GUNS[c.g].name} Lv${c.to}`;
-  if (c.k === 'unit') { const nm = UNITS[c.u] ? UNITS[c.u].name : '특수병'; return c.from ? `${nm} Lv${c.to}` : `${nm} 합류`; }
-  if (c.k === 'fx') return `${fxName(c.a)} 효과 Lv${c.to}`;
+  if (c.k === 'gunlv') return `${GUNS[c.g].name} Lv${LV(c.to)}`;
+  if (c.k === 'unit') { const nm = UNITS[c.u] ? UNITS[c.u].name : '특수병'; return c.from ? `${nm} Lv${LV(c.to)}` : `${nm} 합류`; }
+  if (c.k === 'fx') return `${fxName(c.a)} 효과 Lv${LV(c.to)}`;
   if (c.k === 'relic') return `유물 ${RELICS[c.r] ? RELICS[c.r].name : ''}`;
   return `${ammoName(c.to)} 장전`;
 }
@@ -2419,10 +2421,10 @@ function showDrop(i, info) {
   const capped = info.drops.some((d) => Math.floor(d.lv * BUILD.fxSwap.keep) + 1 > d.to);
   const g = $('pickGain');
   g.textContent = '';
-  fill(g, colOf(info.a), 'fx_' + info.a, '새로 얻는 효과', ['', nm, lo === hi ? ` Lv${lo}` : ` Lv${lo}~${hi}`], [
-    [lo === hi ? fxT(info.a, lo) : `Lv${lo}: ${fxT(info.a, lo)}`, 'pick-det'],
-    ...lvs.slice(1).map((lv, j) => [`Lv${lv}이면 더: ${diffParts(fxT(info.a, lvs[j]), fxT(info.a, lv)).hi.map((t) => t.replace(/^새로: /, '')).join(' · ')}`, 'pick-delta']),
-    [BUILD.fxSwap.keep > 0 ? `레벨 = 버리는 효과 Lv × ${BUILD.fxSwap.keep}(내림) + 1${capped ? ` · 각성 전에는 Lv${BUILD.evo}까지` : ''}` : '바꾸면 버리는 효과가 몇 레벨이든 Lv1부터 시작해요', 'pick-rule'],
+  fill(g, colOf(info.a), 'fx_' + info.a, '새로 얻는 효과', ['', nm, lo === hi ? ` Lv${LV(lo)}` : ` Lv${LV(lo)}~${LV(hi)}`], [
+    [lo === hi ? fxT(info.a, lo) : `Lv${LV(lo)}: ${fxT(info.a, lo)}`, 'pick-det'],
+    ...lvs.slice(1).map((lv, j) => [`Lv${LV(lv)}이면 더: ${diffParts(fxT(info.a, lvs[j]), fxT(info.a, lv)).hi.map((t) => t.replace(/^새로: /, '')).join(' · ')}`, 'pick-delta']),
+    [BUILD.fxSwap.keep > 0 ? `레벨 = 버리는 효과 Lv × ${BUILD.fxSwap.keep}(내림) + 1${capped ? ` · 각성 전에는 Lv${LV(BUILD.evo)}까지` : ''}` : '바꾸면 버리는 효과가 몇 레벨이든 Lv1부터 시작해요', 'pick-rule'],
   ]);
   g.hidden = false;
   // 아래: 버릴 효과마다 — 지금 그 효과(잃는 것) · 꺼지고 켜지는 시너지
@@ -2432,7 +2434,7 @@ function showDrop(i, info) {
     Object.assign(b.dataset, { i: String(i), drop: d.a });
     const sw = swapCombos(s, d.a, info.a, d.to);
     const enh = enhN(s, d.a, 'r') + enhN(s, d.a, 'l');
-    fill(b, colOf(d.a), 'fx_' + d.a, '버리기', [`${fxName(d.a)} Lv${d.lv}`, `${nm} Lv${d.to}`], [
+    fill(b, colOf(d.a), 'fx_' + d.a, '버리기', [`${fxName(d.a)} Lv${LV(d.lv)}`, `${nm} Lv${LV(d.to)}`], [
       [`잃는 효과: ${fxT(d.a, d.lv)}${enh ? ` · 이 효과의 강화도 쉬어요` : ''}`, 'pick-det'],
       [sw.on.length ? `켜지는 시너지 ${comboNames(sw.on)}` : '', 'pick-syn'],
       [sw.off.length ? `꺼지는 시너지 ${comboNames(sw.off)}` : '', 'pick-cost'],
@@ -2582,7 +2584,7 @@ function pauseStats() {
   let D = dps(q.n, q.tier, s.fireLv) * (G ? G.v.dmg : 1) * (rp ? rp.dmg : 1);
   rows.push(['병력', `${fmtN(q.n)}명`]);
   rows.push(['초당 총알 피해', fmtN(Math.round(D))]);
-  if (G) rows.push(['총', `${GUNS[G.id].name} Lv${G.lv} · ★${q.tier + 1}`]);
+  if (G) rows.push(['총', `${GUNS[G.id].name} Lv${LV(G.lv)} · ★${q.tier + 1}`]);
   else rows.push(['무기', tierName(q.tier)]);
   if (G) {
     rows.push(['쏘는 속도', `초당 ${r2(G.v.hz * (rp ? rp.rate : 1))}번`]);
@@ -2675,12 +2677,12 @@ function renderPausePanes(box) {
   if (Bd.gt && GUNS[Bd.gt]) {
     const lv = (Bd.gl && Bd.gl[Bd.gt]) || 1;
     const lines = [gunText(Bd.gt, lv), ...enhLines(Bd.gt)];
-    items.push({ icon: 'gun', short: GUNS[Bd.gt].name, badge: `Lv${lv}`, name: `${GUNS[Bd.gt].name} Lv${lv} · ${tierName(q.tier)}`, lines, cls: 'g' + gradeOf(Bd.gt) });
+    items.push({ icon: 'gun', short: GUNS[Bd.gt].name, badge: `Lv${LV(lv)}`, name: `${GUNS[Bd.gt].name} Lv${LV(lv)} · ${tierName(q.tier)}`, lines, cls: 'g' + gradeOf(Bd.gt) });
   }
   for (const a of AMMO_IDS2) {
     const lv = fx[a] | 0;
     if (!lv) continue;
-    items.push({ icon: 'fx_' + a, short: fxName(a), badge: `Lv${lv}`, name: `${fxName(a)} Lv${lv}`, lines: [fxT(a, lv), ...enhLines(a), `또 얻으면 Lv${lv + 1}`], cls: 'g' + gradeOf(a) });
+    items.push({ icon: 'fx_' + a, short: fxName(a), badge: `Lv${LV(lv)}`, name: `${fxName(a)} Lv${LV(lv)}`, lines: [fxT(a, lv), ...enhLines(a), `또 얻으면 Lv${LV(lv) + 1}`], cls: 'g' + gradeOf(a) });
   }
   for (const m of q.sp) {
     const U = UNITS[m.k];
@@ -2692,8 +2694,8 @@ function renderPausePanes(box) {
     if (lv > BUILD.evo) lines.push(`레벨 보너스 +${Math.round((awk(lv) - 1) * 100)}%`);
     lines.push(...enhLines(m.k));
     if (U.pair && s.hero && HEROES[s.hero.id] && HEROES[s.hero.id].match === m.k) lines.push(`짝 효과: ${U.pair(lv)}`);
-    if (lv < spLvMax(s)) lines.push(`또 구하면 Lv${lv + 1}`);
-    items.push({ icon: m.k, short: U.name, badge: `Lv${lv}`, name: `${U.name} Lv${lv}`, lines, cls: 'g' + gradeOf(m.k) });
+    if (lv < spLvMax(s)) lines.push(`또 구하면 Lv${LV(lv) + 1}`);
+    items.push({ icon: m.k, short: U.name, badge: `Lv${LV(lv)}`, name: `${U.name} Lv${LV(lv)}`, lines, cls: 'g' + gradeOf(m.k) });
   }
   for (const d of Bd.down || []) if (UNITS[d.k]) items.push({ icon: d.k, short: UNITS[d.k].name, badge: '쓰러짐', name: `${UNITS[d.k].name} 쓰러짐`, lines: [`보스를 잡으면 Lv${Math.max(1, Math.floor(d.lv * (rl.includes('pledge') ? 1 : BUILD.spBack)))}로 돌아와요`], cls: 'g1 dim' });
   for (const it of items) cell(g1, it);
@@ -2753,18 +2755,18 @@ function renderPauseUnits() {
     let text = lv > 1 ? `${spRole(m.k)}. 지금 ${spUp(m.k, lv)}` : spDesc(m.k);
     // 짝 영웅과 함께면 그 짝 효과(화염병 + 뭉치: 돌격 나팔 동안 불 지대 폭 — 화염병 줄을 연 무한모드 판에만 화염병이 있다)
     if (U.pair && s.hero && HEROES[s.hero.id] && HEROES[s.hero.id].match === m.k) text += ` · 짝 효과: ${U.pair(lv)}`;
-    if (lv < spLvMax(s)) text += ` · 또 구하면 Lv${lv + 1}`;
-    addRow(m.k, lv > 1 ? `${U.name} Lv${lv}` : U.name, text, `Lv${lv}`);
+    if (lv < spLvMax(s)) text += ` · 또 구하면 Lv${LV(lv) + 1}`;
+    addRow(m.k, lv > 1 ? `${U.name} Lv${LV(lv)}` : U.name, text, `Lv${LV(lv)}`);
   }
   // 무한모드 2단계: 가진 탄 효과(지금 값)와 켜진 시너지 — 같은 목록에(특수병과 함께 '지금 내 부대'를 한눈에). 3단계: 유물(좋은 점 · 대신 쪽)
   if (Bd && Bd.gt && GUNS[Bd.gt]) {   // 총(21절): 지금 총과 Lv(48절: 총 바꾸기 없음 — 판 끝까지 출격 때 고른 총)
     const lv = (Bd.gl && Bd.gl[Bd.gt]) || 1;
-    items.unshift({ icon: 'gun', name: `${GUNS[Bd.gt].name} Lv${lv} · ${tierName(s.squad.tier)}`, text: `${gunText(Bd.gt, lv)}`, badge: tierName(s.squad.tier), short: GUNS[Bd.gt].name });
+    items.unshift({ icon: 'gun', name: `${GUNS[Bd.gt].name} Lv${LV(lv)} · ${tierName(s.squad.tier)}`, text: `${gunText(Bd.gt, lv)}`, badge: tierName(s.squad.tier), short: GUNS[Bd.gt].name });
   }
   if (fx) for (const a of AMMO_IDS2) {
     const lv = fx[a] | 0;
     if (!lv) continue;
-    addRow('fx_' + a, `${fxName(a)} 효과 Lv${lv}`, `${fxT(a, lv)}${s.ammo === a && !bldOf(s) ? ' · 출격 탄종(약점 그대로)' : ''} · 또 얻으면 Lv${lv + 1}`, `Lv${lv}`);
+    addRow('fx_' + a, `${fxName(a)} 효과 Lv${LV(lv)}`, `${fxT(a, lv)}${s.ammo === a && !bldOf(s) ? ' · 출격 탄종(약점 그대로)' : ''} · 또 얻으면 Lv${LV(lv) + 1}`, `Lv${LV(lv)}`);
   }
   // 빌드 개편: 무기 개조·영웅·생존 카드·전문화
   if (Bd) {
@@ -2774,7 +2776,7 @@ function renderPauseUnits() {
     }
     if (Bd.gun) addRow('gun', `무기 개조 Lv${Bd.gun}`, `총알 화력 +${pct(BUILD.gun * Bd.gun)}%`);
     for (const m of sp) if (SP_EVO[m.k] && (m.lv || 1) >= BUILD.evo) addRow(m.k, `${UNITS[m.k].name} ‘${SP_EVO[m.k].name}’${(m.lv || 1) >= 10 ? ` · ‘${SP_EVO2[m.k].name}’` : ''}${(m.lv || 1) > BUILD.evo ? ` · 각성 +${Math.round((awk(m.lv || 1) - 1) * 100)}%` : ''}`, SP_EVO[m.k].text() + ((m.lv || 1) >= 10 ? ' · ' + SP_EVO2[m.k].text() : ''), '진화');   // Lv5 고유 능력·Lv10 2차 진화·각성
-    for (const d of Bd.down) addRow(d.k, `${UNITS[d.k].name} 쓰러짐`, `보스를 잡으면 Lv${Math.max(1, Math.floor(d.lv * (rl && rl.includes('pledge') ? 1 : BUILD.spBack)))}로 돌아와요`, '쓰러짐');
+    for (const d of Bd.down) addRow(d.k, `${UNITS[d.k].name} 쓰러짐`, `보스를 잡으면 Lv${LV(Math.max(1, Math.floor(d.lv * (rl && rl.includes('pledge') ? 1 : BUILD.spBack))))}로 돌아와요`, '쓰러짐');
   }
   // 최종 강화(57.7 — 산 판에만): 화력 · 방호
   if (s.endless && s.endless.fin) { const f = s.endless.fin; addRow('star', `최종 강화${f.fire ? ` · 화력 +${f.fire}` : ''}${f.def ? ` · 방호 +${f.def}` : ''}`, [f.fire ? FINALS.fire.text(f.fire) : '', f.def ? FINALS.start.text(f.def) : ''].filter(Boolean).join(' · '), '최종'); }
@@ -3025,7 +3027,7 @@ function handleEvents(ev) {
           sfx.fxUp();
           if (music) music.boost(3);
           vibe([15, 30, 15]);
-          toast(`탄종 상자 · ${fxName(e.a)} 효과 Lv${e.lv}${combos ? ` · 시너지 ${comboNames(combos)}!` : ''}`, 2200);
+          toast(`탄종 상자 · ${fxName(e.a)} 효과 Lv${LV(e.lv)}${combos ? ` · 시너지 ${comboNames(combos)}!` : ''}`, 2200);
           combosShown = true;
         } else if (e.type === 'gun') { sfx.power(e.tier | 0); if (music) music.boost(4); vibe(25); } else if (e.type === 'gunlv') { sfx.power(3); vibe(25); toast(`무기 상자 · ${GUNS[e.g] ? GUNS[e.g].name : '총'} Lv${e.lv}`, 1800); } else if (e.type === 'lucky') {
           sfx.power(e.size); vibe(e.size >= 3 ? [20, 30, 20, 30, 40] : 20);
@@ -3052,7 +3054,7 @@ function handleEvents(ev) {
         break;
       case 'leapWarn': tip('leap', '노란 고리 좀비가 웅크리면 곧 앞으로 뛰어들어요. 웅크릴 때 잡거나 옆으로 비키세요'); break;
       case 'drain': tip('thief', '분홍 고리 좀비는 게이트 도둑이에요. 서 있는 동안 뒤 게이트 숫자를 빨아 먹어요(빨강까지) — 먼저 쏴서 잡으세요'); break;
-      case 'fxSwap': toast(`${fxName(e.from)} Lv${e.fromLv}을 버리고 ${fxName(e.a)}(으)로 바꿨어요`, 2200); break;   // 44절
+      case 'fxSwap': toast(`${fxName(e.from)} Lv${LV(e.fromLv)}을 버리고 ${fxName(e.a)}(으)로 바꿨어요`, 2200); break;   // 44절
       case 'fxUp':
         // 탄 효과를 얻었다(카드·탄종 상자 — 소리·알림은 그쪽 이벤트가 낸다)
         tip('fx', `탄 효과는 좋은 점만 있어요. 같은 효과를 또 얻으면 레벨이 끝없이 오르고, 칸이 차면 가진 효과만 나와요`);
@@ -3083,7 +3085,7 @@ function handleEvents(ev) {
         sfx.levelUp();
         vibe([15, 30, 15]);
         const U = UNITS[e.k];
-        if (U) toast(`${U.name} Lv${e.lv}! ${spUp(e.k, e.lv)}`, 2000);
+        if (U) toast(`${U.name} Lv${LV(e.lv)}! ${spUp(e.k, e.lv)}`, 2000);
         tip('spUp', `같은 특수병을 또 구하면 레벨이 올라요(${s && s.endless ? '무한모드는 상한 없이' : `Lv${SP_LV_MAX}까지`}). 영웅 짝(나비·저격수, 보리·의무병${flameOn(s) ? ', 뭉치·화염병' : ''})도 함께 세져요`);
         break;
       }
@@ -3575,7 +3577,7 @@ function updateSpChips() {
     const gl = Bg && Bg.gt ? (Bg.gl && Bg.gl[Bg.gt]) || 1 : 0;
     // 39.9: 글자 없이 — 총 아이콘 · 총 Lv 숫자 · ★
     if (gl > 1) chip.append(`${gl}`);
-    chip.setAttribute('aria-label', Bg && Bg.gt && GUNS[Bg.gt] ? `${GUNS[Bg.gt].name} Lv${gl} ★${tier + 1}` : '무기');
+    chip.setAttribute('aria-label', Bg && Bg.gt && GUNS[Bg.gt] ? `${GUNS[Bg.gt].name} Lv${LV(gl)} ★${tier + 1}` : '무기');
     const b = document.createElement('b');
     b.textContent = s && bldOf(s) ? '★' + (tier + 1) : tier + '단계';
     chip.appendChild(b);
@@ -3607,7 +3609,7 @@ function updateSpChips() {
     const b = document.createElement('b');
     b.textContent = `${m.lv || 1}`;
     chip.appendChild(b);
-    chip.setAttribute('aria-label', `${UNITS[m.k] ? UNITS[m.k].name : m.k} Lv${m.lv || 1}`);
+    chip.setAttribute('aria-label', `${UNITS[m.k] ? UNITS[m.k].name : m.k} Lv${LV(m.lv || 1)}`);
     box.appendChild(chip);
   }
   // 39.9: 떠난 특수병(호위 부족 — 보스를 잡으면 돌아올 수 있다)은 흐린 칩으로
@@ -3618,7 +3620,7 @@ function updateSpChips() {
     const b = document.createElement('b');
     b.textContent = `${d.lv || 1}`;
     chip.appendChild(b);
-    chip.setAttribute('aria-label', `${UNITS[d.k] ? UNITS[d.k].name : d.k} Lv${d.lv || 1} — 떠났어요(보스를 잡으면 돌아와요)`);
+    chip.setAttribute('aria-label', `${UNITS[d.k] ? UNITS[d.k].name : d.k} Lv${LV(d.lv || 1)} — 떠났어요(보스를 잡으면 돌아와요)`);
     box.appendChild(chip);
   }
   // 탄 효과(무한모드 2단계): 특수병 칩과 같은 모양 — 탄종 색 테두리, 레벨은 늘(효과는 Lv1부터 센다), Lv3은 금빛
@@ -3631,7 +3633,7 @@ function updateSpChips() {
     chip.className = 'sp-chip fx-chip' + (lv >= FX_LV_SOFT ? ' lv3' : '');
     chip.style.setProperty('--acc', AMMO[a].color);
     chip.appendChild(iconEl('fx_' + a, 2));
-    chip.setAttribute('aria-label', `${fxName(a)} Lv${lv}`);
+    chip.setAttribute('aria-label', `${fxName(a)} Lv${LV(lv)}`);
     const b = document.createElement('b');
     b.textContent = `${lv}`;
     chip.appendChild(b);

@@ -1,4 +1,4 @@
-import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN } from './roster.js';
+import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext } from './roster.js';
 import { CAL } from './caltable.js';
 import { CYC } from './cyctable.js';
 
@@ -2147,10 +2147,10 @@ function cardInfoB(s, c, B) {
     const n = Math.max(1, c.n | 0);
     if (c.k === 'gun') return { k: 'gun', from: q.tier, to: Math.min(tierMax(s), q.tier + n), n };   // 총 ★ — 무기 개조는 ★로 합쳐졌다
     if (c.k === 'curse') return { k: 'curse', mul: BUILD.curse.mul, more: BUILD.curse.more };
-    if (c.k === 'gunlv') { const lv = (B.gl && B.gl[c.g]) || 1; return { k: 'gunlv', g: c.g, from: lv, to: awakeOn(s) ? lv + 1 : Math.min(BUILD.evo, lv + 1), n }; }   // 총 Lv(21.9)
+    if (c.k === 'gunlv') { const lv = (B.gl && B.gl[c.g]) || 1; return { k: 'gunlv', g: c.g, from: lv, to: awakeOn(s) ? lvNext(lv) : Math.min(BUILD.evo, lvNext(lv)), n }; }   // 총 Lv(21.9)
     if (c.k === 'unit') {
       const m = q.sp.find((o) => o.k === c.u);
-      const o = { k: 'unit', u: c.u, from: m ? m.lv || 1 : 0, to: m ? Math.min(spLvMax(s), (m.lv || 1) + 1) : 1, n };   // 레벨은 늘 +1 — 희귀·전설은 강화(enh)
+      const o = { k: 'unit', u: c.u, from: m ? m.lv || 1 : 0, to: m ? Math.min(spLvMax(s), lvNext(m.lv || 1)) : 1, n };   // 레벨은 늘 +1 — 희귀·전설은 강화(enh)
       const cb = combosBy(s, c.u);
       if (cb.length) o.combos = cb;
       return o;
@@ -2159,7 +2159,7 @@ function cardInfoB(s, c, B) {
       const fx = fxOf(s), drops = AMMO_IDS2.filter((a) => fx[a]).map((a) => ({ a, lv: fx[a], to: Math.min(bldOf(s) && !awakeOn(s) ? BUILD.evo : Infinity, Math.floor(fx[a] * BUILD.fxSwap.keep) + 1) }));
       const o = { k: 'fx', a: c.a, from: 0, to: drops.length ? Math.min(...drops.map((d) => d.to)) : 1, n, full: true, drops }; const cb = combosBy(s, c.a); if (cb.length) o.combos = cb; return o;
     }
-    if (c.k === 'fx') { const lv = fxLv(s, c.a); const o = { k: 'fx', a: c.a, from: lv, to: bldOf(s) && !awakeOn(s) ? Math.min(BUILD.evo, lv + 1) : lv + 1, n }; const cb = combosBy(s, c.a); if (cb.length) o.combos = cb; return o; }
+    if (c.k === 'fx') { const lv = fxLv(s, c.a); const o = { k: 'fx', a: c.a, from: lv, to: bldOf(s) && !awakeOn(s) ? Math.min(BUILD.evo, lvNext(lv)) : lvNext(lv), n }; const cb = combosBy(s, c.a); if (cb.length) o.combos = cb; return o; }
   }
   if (c.k === 'relic') return RELICS[c.r] ? { k: 'relic', r: c.r } : null;
   return null;
@@ -2273,7 +2273,7 @@ const comboEmit = (s, ids, x, z) => { for (const id of ids) emit(s, { t: 'combo'
 function fxAdd(s, a, via, x, z) {
   const fx = s.endless.fx;
   const on = combosBy(s, a);
-  fx[a] = (fx[a] | 0) + 1;
+  fx[a] = bldOf(s) ? lvNext(fx[a] | 0) : (fx[a] | 0) + 1;   // 75절: 개편 판은 레벨 접기
   emit(s, { t: 'fxUp', a, lv: fx[a], via, x: x ?? s.squad.x, z: z ?? s.squad.z });
   comboEmit(s, on, x, z);
 }
@@ -2676,7 +2676,7 @@ function pickCardB(s, i, opt) {
     if (fxCan(s, c.a)) fxAdd(s, c.a, 'card', q.x, q.z); enhAdd(B, c.a, n); manualPick(s, B, c.a, () => { if (fxCan(s, c.a)) fxAdd(s, c.a, 'card', q.x, q.z); }); }
   else if (c.k === 'curse') { B.curse = BUILD.curse.mul; B.more += BUILD.curse.more; }
   else if (c.k === 'relic') { if (relicCan(e, c.r)) relicAdd(s, c.r); B.rel = 0; B.pre = (B.pre | 0) + 1; again = true; }
-  else if (c.k === 'gunlv') { if (!B.gl) B.gl = {}; B.gl[c.g] = info.to; enhAdd(B, c.g, n); manualPick(s, B, c.g, () => { B.gl[c.g]++; }); }   // 총 Lv +1, 희귀·전설이면 총 강화
+  else if (c.k === 'gunlv') { if (!B.gl) B.gl = {}; B.gl[c.g] = info.to; enhAdd(B, c.g, n); manualPick(s, B, c.g, () => { B.gl[c.g] = lvNext(B.gl[c.g]); }); }   // 총 Lv +1, 희귀·전설이면 총 강화
   e.picks.push(pickName(c));
   emit(s, { t: 'card', ...info, x: q.x, z: q.z });
   if (!again && B.more > 0) { B.more--; again = true; }
@@ -3132,7 +3132,7 @@ function addSpecial(s, k, via, x, z, mul = 0) {
   const h = s.hero;
   const m = q.sp.find((o) => o.k === k);
   if (m && (m.lv || 1) < spLvMax(s)) {
-    m.lv = (m.lv || 1) + 1;
+    m.lv = bldOf(s) ? Math.min(spLvMax(s), lvNext(m.lv || 1)) : (m.lv || 1) + 1;   // 75절
     s.stats.spUp++;
     emit(s, { t: 'spUp', k, lv: m.lv, id: m.id, via, x: x ?? q.x, z: z ?? q.z });
     if (h && HEROES[h.id].match === k) chargeHero(s, 0.25);
@@ -4449,7 +4449,7 @@ function crateGive(s, p, r, x) {
     if (fxCan(s, r.a)) { fxAdd(s, r.a, 'crate', x, p.z); emit(s, { t: 'crate', type: 'fx', a: r.a, lv: fxLv(s, r.a), x, z: p.z }); return; }
     return crateGive(s, p, crateNow(s, { ...p, reward: { type: 'gun' } }), x);
   }
-  if (r.type === 'gunlv') { if (!B.gl) B.gl = {}; const lv = (B.gl[B.gt] || 1) + 1; B.gl[B.gt] = lv; emit(s, { t: 'crate', type: 'gunlv', g: B.gt, lv, x, z: p.z }); return; }
+  if (r.type === 'gunlv') { if (!B.gl) B.gl = {}; const lv = lvNext(B.gl[B.gt] || 1); B.gl[B.gt] = lv; emit(s, { t: 'crate', type: 'gunlv', g: B.gt, lv, x, z: p.z }); return; }
   if (r.type === 'lucky') {
     const coin = relicOn(s, 'lucky');
     if (s.stats.luck) s.stats.luck[clamp(r.size | 0, 0, 3)]++;
@@ -4464,7 +4464,7 @@ function crateGive(s, p, r, x) {
       const up = crateNow(s, { ...p, reward: { type: 'gun' } });   // ★(상한이면 탄 효과 → 총 Lv → 코인) — 알림은 아래 행운 한 줄로
       if (up.type === 'gun') q.tier = Math.min(tierMax(s), q.tier + 1);
       else if (up.type === 'fx') fxAdd(s, up.a, 'crate', x, p.z);
-      else if (up.type === 'gunlv') { if (!B.gl) B.gl = {}; B.gl[B.gt] = (B.gl[B.gt] || 1) + 1; }
+      else if (up.type === 'gunlv') { if (!B.gl) B.gl = {}; B.gl[B.gt] = lvNext(B.gl[B.gt] || 1); }
       else s.stats.coins += up.v;
       gain(s, Math.max(1, Math.round(q.n * (p.lg ? LANES.big : 0.4))), x, p.z, 'crate');
     }

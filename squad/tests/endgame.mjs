@@ -3931,7 +3931,7 @@ test('특수병 Lv1~5·짝 넷(개편 판, 18.3): 전문화 카드는 없고 Lv5
   assert.deepEqual(R.COMBOS.frostMedic.need, ['frost', 'medic']);
   assert.deepEqual(R.COMBOS.burstFlame.need, ['burst', 'flame']);
   assert.equal(R.SPECS, undefined, '전문화는 없어졌다');
-  for (const k of ['sniper', 'rocket', 'flame', 'medic']) assert.ok(R.SP_EVO[k].name && R.SP_EVO[k].text().startsWith('Lv5'), k);
+  for (const k of ['sniper', 'rocket', 'flame', 'medic']) assert.ok(R.SP_EVO[k].name && R.SP_EVO[k].text().startsWith('Lv3'), k);   // 75절: 접은 레벨로 Lv3 진화
   // 상한: 개편 판의 특수병 레벨은 5(앞 단계 판·개편 아닌 무한모드는 그대로)
   const s = C.newEndless({ seed: 31, ...BLD });
   assert.equal(C.spLvMax(s), R.BUILD.evo);
@@ -3980,7 +3980,7 @@ test('카드 등급 = 강화(개편 판, 18.8): 일반은 레벨 +1, 희귀는 +
   // 레벨은 늘 +1(등급 상관없이), 희귀·전설이면 강화가 쌓인다
   for (const [n, want] of [[1, undefined], [2, { r: 1, l: 0 }], [3, { r: 0, l: 1 }]]) {
     const { u, lv0 } = pickAs({ k: 'fx', a: 'pierce', n });
-    assert.equal(C.fxLv(u, 'pierce'), lv0 + 1, `등급 ${n}: 레벨 +1`);
+    assert.equal(C.fxLv(u, 'pierce'), R.lvNext(lv0), `등급 ${n}: 레벨 한 칸(75절 — 접은 레벨)`);
     assert.deepEqual(u.endless.bld.enh && u.endless.bld.enh.pierce, want, `등급 ${n}: 강화`);
   }
   const twice = pickAs({ k: 'fx', a: 'pierce', n: 2 }, (o) => { o.endless.bld.enh = { pierce: { r: 1, l: 0 } }; }).u;
@@ -4085,7 +4085,7 @@ test('각성·숙련(개편 판, 18.4·20절): 첫 대왕 뒤(BUILD.awakeFrom)�
   const u12 = at(AW - 1, (u) => { u.endless.fx = { pierce: 5 }; }), u13 = at(AW, (u) => { u.endless.fx = { pierce: 5 }; });
   assert.deepEqual([C.fxCan(u12, 'pierce'), C.fxCan(u13, 'pierce')], [false, true]);
   assert.deepEqual([C.spLvMax(u12), C.spLvMax(u13) > 10], [R.BUILD.evo, true]);
-  assert.equal(C.cardInfo(u13, { k: 'fx', a: 'pierce', n: 2 }).to, 6, '레벨은 늘 +1 — 등급 2는 희귀 강화');
+  assert.equal(C.cardInfo(u13, { k: 'fx', a: 'pierce', n: 2 }).to, 7, '레벨은 늘 한 칸(75절 — 표 5 → 7) — 등급 2는 희귀 강화');
   assert.equal(C.cardInfo(u12, { k: 'fx', a: 'pierce', n: 2 }).to, 5);
   // 값: 각성 배수가 그 역할의 값에 든다
   assert.ok(Math.abs(R.fx2Val('pierce', 7).pierce - 0.65) < 1e-12 && Math.abs(R.fx2Val('burst', 7).splash - 0.78) < 1e-12);
@@ -4693,10 +4693,10 @@ test('63절 — 저격 총알은 곧게: 쏠 때 표적이 있던 자리로 기�
 test('21.9 — 총 Lv 카드: 그 총의 Lv +1(각성 전 Lv5 상한), 희귀·전설이면 총 강화. 총 카드(★)와 따로 나온다', () => {
   const base = bldRun(31, 1, { co: { gun: 'shotgun' } });
   const pickAs = (card, mod = () => {}) => { const o = C.snapshot(base); o.endless.offer = [card]; mod(o); const u = C.restore(o); C.pickCard(u, 0); return u; };
-  assert.equal(pickAs({ k: 'gunlv', g: 'shotgun', n: 1 }).endless.bld.gl.shotgun, 2);
+  assert.equal(pickAs({ k: 'gunlv', g: 'shotgun', n: 1 }).endless.bld.gl.shotgun, 3, '75절: 한 칸 = 표 1 → 3');
   const leg = pickAs({ k: 'gunlv', g: 'shotgun', n: 3 });
-  assert.deepEqual([leg.endless.bld.gl.shotgun, C.enhN(leg, 'shotgun', 'l')], [2, 1]);
-  assert.ok(C.gunOf(leg).v.wall === R.gunVal('shotgun', 2).wall && !C.gunOf(leg).v.shard, '34·36절: 전설은 진화를 앞당기거나 벽 피해를 키우지 않는다(산탄 폭발)');
+  assert.deepEqual([leg.endless.bld.gl.shotgun, C.enhN(leg, 'shotgun', 'l')], [3, 1]);
+  assert.ok(C.gunOf(leg).v.wall === R.gunVal('shotgun', 3).wall && !C.gunOf(leg).v.shard, '34·36절: 전설은 진화를 앞당기거나 벽 피해를 키우지 않는다(산탄 폭발)');
   assert.equal(C.cardInfo(C.restore(C.snapshot(base)), { k: 'gunlv', g: 'shotgun', n: 2 }).enh, 'rare');
   const cap = pickAs({ k: 'gunlv', g: 'shotgun', n: 1 }, (o) => { o.endless.bld.gl.shotgun = 5; o.endless.seg = R.BUILD.awakeFrom - 1; });
   assert.equal(cap.endless.bld.gl.shotgun, 5, '각성 전 Lv5 상한');
@@ -6247,4 +6247,17 @@ test('74절 — 저격수 저격에도 탄 효과(처음 맞힌 적에게, 준 �
   };
   assert.equal(shot({}), 0, '탄 효과 없으면 이웃은 멀쩡');
   assert.ok(shot({ burst: 2 }) > 0, '작렬이 저격에도');
+});
+
+/* ---------- 75절(70.4의 6단계): 레벨 접기 ---------- */
+test('75절 — 레벨 접기(66.6): 개편 판의 카드 한 장 = 표 레벨 1 → 3 → 5(진화) → 7 → 8 → 10(2차 진화) → 11 …, 화면은 Lv1 · 2 · 3 · 4 · 5 · 6 · 7. 앞 단계 판은 +1 그대로', () => {
+  assert.deepEqual(R.FOLD, [1, 3, 5, 7, 8, 10]);
+  assert.deepEqual([0, 1, 2, 3, 5, 7, 8, 10, 11].map(R.lvNext), [1, 3, 3, 5, 7, 8, 10, 11, 12]);
+  assert.deepEqual([1, 3, 5, 7, 8, 10, 11, 14].map(R.lvShow), [1, 2, 3, 4, 5, 6, 7, 10]);
+  for (const k of ['sniper', 'rocket', 'flame', 'medic']) { assert.ok(R.SP_EVO[k].text().startsWith('Lv3')); assert.ok(R.SP_EVO2[k].text().startsWith('Lv6')); }
+  // 진화까지 카드 세 장(새 Lv3 = 표 Lv5), 각성 전 상한도 그 자리
+  let t = 0; for (let i = 0; i < 3; i++) t = R.lvNext(t);
+  assert.equal(t, R.BUILD.evo);
+  let u = 0; for (let i = 0; i < 6; i++) u = R.lvNext(u);
+  assert.equal(u, 10, '2차 진화는 여섯 장');
 });
