@@ -341,7 +341,7 @@ export const COMBOS = {
   pierceBurst: { need: ['pierce', 'burst'], name: '연쇄 폭발', text: () => '뚫고 지난 뒤 좀비에서도 터져요' },
   frostSniper: { need: ['frost', 'sniper'], name: '얼음 조준', v: 0.5, text: () => `느려진 적에게 저격 위력 +${apc(COMBOS.frostSniper.v)}%` },
   burstRocket: { need: ['burst', 'rocket'], name: '대폭발', v: 0.4, text: () => `로켓 폭발 반경 +${COMBOS.burstRocket.v}m` },
-  pierceSniper: { need: ['pierce', 'sniper'], name: '꿰뚫는 저격', text: () => '저격이 일직선 뒤 표적 하나를 더 뚫어요' },
+  pierceSniper: { need: ['pierce', 'sniper'], name: '꿰뚫는 저격', text: () => `저격이 일직선 뒤 표적 하나를 더 뚫어요(그 표적엔 ${apc(COMBO_V2.pierceSniper)}%)` },
   rapidMungchi: { need: ['rapid', 'mungchi'], name: '긴 나팔', v: 7, text: () => `돌격 나팔 ${HEROES.mungchi.skill.dur} → ${COMBOS.rapidMungchi.v}초` },
   // 4단계(화염병 줄을 연 판에만 재료가 생긴다): v = 느려진 적이 불 지대에서 받는 피해 배수 덧셈
   frostFlame: { need: ['frost', 'flame'], name: '얼음불', v: 0.25, text: () => `언 적이 불 지대에서 받는 피해 +${apc(COMBOS.frostFlame.v)}%` },
@@ -465,7 +465,8 @@ export const BUILD = {
   relicFrom: 3,         // 이 구간부터 정예·대왕 보스 뒤에 유물(예전 6 — 대왕만)
   pouch: 3,             // 넓은 탄낭의 슬롯 — 58절: 4 → 3(탄 효과 둘이 곱으로 더 붙어 다른 유물보다 훨씬 셌다)   // 예전 3 — 증원 카드가 없어 대신 쪽도 없다
   // 특수병 위력(쉽게 쓰러지는 만큼 세게): dmg 배수 × (1 + lv·(레벨 − 1)). 의무병은 레벨마다 좀비·보스에게 잃는 병사 ÷(1 + med·레벨), 회복 +50%
-  sp: { sniper: { dmg: 3, lv: 0.45 },   // 56절: 0.72 → 0.45(사람 판 v2.45.0 — 저격수 Lv16이 피해 32%, 예전 판 67% · 늦은 보스전 1~3초. 레벨마다 로켓 0.062 · 화염 0.31보다 훨씬 가팔랐다. 봇 저격 빌드 12.3 → 11.9(0.3) — 봇은 손실로 끝나 거의 그대로)
+  sp: { sniper: { dmg: 2.2, lv: 0.45 },   // 74절(66.3): 규칙 5(저격에 탄 효과)로 저격 몫이 커져 3 → 2.2
+   // 56절: 0.72 → 0.45(사람 판 v2.45.0 — 저격수 Lv16이 피해 32%, 예전 판 67% · 늦은 보스전 1~3초. 레벨마다 로켓 0.062 · 화염 0.31보다 훨씬 가팔랐다. 봇 저격 빌드 12.3 → 11.9(0.3) — 봇은 손실로 끝나 거의 그대로)
         rocket: { dmg: 0.8, lv: 0.062 }, flame: { dmg: 2, lv: 0.31 } },   // 33절: 로켓 1 → 0.8(높은 레벨에서 피해 몫 46% — 화면을 덮었다)   // lv: 레벨(−1)마다 위력 +이만큼(깊이 보상 deep()을 없애며 Lv5 값이 그대로이도록 deep(4)/4 ≈ 2.05배)
   med: 0.048,           // 의무병 레벨마다 좀비·보스에게 잃는 병사 ÷(1 + med × 레벨)(깊이 보상을 없애며 Lv5 값이 그대로이도록 올렸다)
   spBoss: 0.06,         // 특수병 레벨 1당 보스전 추가 피해 한도(예전 0.02)
@@ -754,18 +755,18 @@ export const SP_EVO = {
 };
 /* 개편 판에 더해지는 시너지(COMBOS와 같은 모양 — 앞 단계 판은 COMBO_IDS 여섯만 본다) */
 Object.assign(COMBOS, {
-  rapidRocket: { need: ['rapid', 'rocket'], name: '속사 포격', v: 0.7, g2: true, text: () => `로켓 쏘는 간격 ×${COMBOS.rapidRocket.v}` },
-  burstFlame: { need: ['burst', 'flame'], name: '기름불', v: 0.5, r: 1.6, g2: true, text: () => `불 지대에서 죽은 좀비가 터져 둘레 ${COMBOS.burstFlame.r}m에 제 체력의 ${apc(COMBOS.burstFlame.v)}%를 줘요` },
-  frostMedic: { need: ['frost', 'medic'], name: '응급 얼음', g2: true, text: () => '느려진 좀비에게 잃은 병사는 바로 돌아와요' },
+  rapidRocket: { need: ['rapid', 'rocket'], name: '속사 포격', v: 0.7, g2: true, text: () => `로켓 쏘는 간격 ×${COMBO_V2.rapidRocket}` },
+  burstFlame: { need: ['burst', 'flame'], name: '기름불', v: 0.5, r: 1.6, g2: true, text: () => `불 지대에서 죽은 좀비가 터져 둘레 ${COMBOS.burstFlame.r}m에 제 체력의 ${apc(COMBO_V2.burstFlame)}%를 줘요` },
+  frostMedic: { need: ['frost', 'medic'], name: '응급 얼음', g2: true, text: () => `느려진 좀비에게 잃은 병사의 ${apc(COMBO_V2.frostMedic)}%는 바로 돌아와요` },
   // 24절 새 짝(특수병 셋이 둘째 짝을 받는다)
-  shockRocket: { need: ['shock', 'rocket'], name: '폭풍 포격', g2: true, text: () => '로켓 폭발 안의 좀비마다 사슬이 한 번씩 튀어요' },
-  acidSniper: { need: ['acid', 'sniper'], name: '녹이는 저격', g2: true, text: () => '저격이 대상에 쌓인 부식을 한 번에 터뜨려요(남은 부식 피해를 바로)' },
-  cureMedic: { need: ['cure', 'medic'], name: '야전 병원', v: 0.5, g2: true, text: () => `치료 확률 +${apc(COMBOS.cureMedic.v)}% · 치료된 병사가 구간마다 한 번 손실을 막아요` },
+  shockRocket: { need: ['shock', 'rocket'], name: '폭풍 포격', g2: true, text: () => `로켓 폭발 안의 좀비(${COMBO_V2.shockRocket}마리까지)마다 사슬이 한 번씩 튀어요` },
+  acidSniper: { need: ['acid', 'sniper'], name: '녹이는 저격', g2: true, text: () => `저격이 대상에 쌓인 부식의 ${apc(COMBO_V2.acidSniper)}%를 한 번에 터뜨려요` },
+  cureMedic: { need: ['cure', 'medic'], name: '야전 병원', v: 0.5, g2: true, text: () => `치료 확률 +${apc(COMBO_V2.cureMedic)}%` },
 });
 /* 개편 판의 시너지 = 짝 넷(탄 ↔ 특수병 — ENDGAME.md 18.3) + 영웅 짝(긴 나팔 그대로). 앞 단계 판은 COMBO_IDS 여섯 */
 export const COMBO_IDS2 = ['pierceSniper', 'rapidRocket', 'burstFlame', 'frostMedic', 'rapidMungchi', 'shockRocket', 'acidSniper', 'cureMedic'];
 /* 개편 판에서 더 세진 짝 시너지 수치(v2 — 없는 것은 v 그대로) */
-export const COMBO_V2 = { frostSniper: 1.5, burstRocket: 1, rapidMungchi: 9, frostFlame: 0.75 };
+export const COMBO_V2 = { frostSniper: 1.5, burstRocket: 1, rapidMungchi: 7, frostFlame: 0.75, pierceSniper: 0.5, rapidRocket: 0.85, burstFlame: 0.25, frostMedic: 0.5, shockRocket: 3, acidSniper: 0.5, cureMedic: 0.25 };   // 74절(66.5): 짝 여덟은 그대로 두고 약하게 — 물리 규칙이 그 몫을 맡는다
 export const comboV = (id, g2) => (g2 && COMBO_V2[id] != null ? COMBO_V2[id] : COMBOS[id].v);
 /* 짝 시너지의 글(개편 판은 v2 수치로) */
 export function comboText(id, g2) {

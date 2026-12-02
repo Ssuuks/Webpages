@@ -3966,7 +3966,7 @@ test('특수병 Lv1~5·짝 넷(개편 판, 18.3): 전문화 카드는 없고 Lv5
   const boom = (withBurst) => { const u = C.newEndless({ seed: 31, ...BLD, flame: true }); u.endless.fx = withBurst ? { burst: 1 } : { frost: 1 }; u.squad.n = 600; u.squad.sp = [{ id: 8, k: 'flame', cd: 99, lv: 1 }]; u.props = []; u.rows = []; u.saws = []; u.bullets = []; delete u.divs; u.squad.fireAcc = -99; const a = { id: 99110, kind: 'grunt', x: 0, z: u.squad.z + 10, hp: 50, max: 50, spd: 0, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9 }, b = { ...a, id: 99111, x: 1.2, hp: 1e6, max: 1e6 }; u.foes = [a, b]; u.flames = [{ id: 1, x: 0, z: a.z, w: 2, len: 2, t: 2, T: 2, d: 1e4, lv: 1 }]; C.step(u, { dir: 0 }); return { dead: !a.alive, b: Math.round(1e6 - b.hp) }; };
   const bf = boom(true), nf = boom(false);
   assert.ok(bf.dead && nf.dead);
-  assert.ok(bf.b >= 25 && nf.b < bf.b, `기름불: 이웃 피해 ${bf.b} vs ${nf.b}`);
+  assert.ok(bf.b >= 50 * R.COMBO_V2.burstFlame && nf.b < bf.b, `기름불: 이웃 피해 ${bf.b} vs ${nf.b}`);   // 74절: 제 체력의 25%(예전 50%)
   const bite = (combo) => { const u = C.newEndless({ seed: 31, ...BLD }); u.endless.fx = { frost: 1 }; u.squad.n = 600; u.squad.sp = combo ? [{ id: 9, k: 'medic', cd: 0, lv: 1 }] : []; u.props = []; u.rows = []; u.saws = []; u.bullets = []; delete u.divs; u.squad.fireAcc = -99; const f = { id: 99120, kind: 'grunt', x: 0, z: u.squad.z + 0.1, hp: 60 * 20, max: 60 * 20, spd: 1, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9, slowT: u.t + 5 }; u.foes = [f]; const n0 = u.squad.n; C.step(u, { dir: 0 }); return n0 - u.squad.n; };
   assert.ok(bite(false) > 0 && bite(true) <= 0, `응급 얼음: 의무병 없음 ${bite(false)} · 있음 ${bite(true)}`);
 });
@@ -6227,4 +6227,24 @@ test('73절 — 톱날이 좀비를 벤다(처음 최대 체력의 50% + 닿아 
   { const s = mk(); const d = { id: 9970, kind: 'drum', x0: 2.55, x1: 3.45, z: s.squad.z + 30, hp: 5, max: 5, alive: true, hitT: -9 };
     const f = foe(s, 9971, 3, 30.2, 1e9); s.props = [d]; s.foes = [f];
     C.step(s, { dir: 0 }); assert.ok(d.alive, '그냥 지나가는 좀비는 안 터뜨린다'); }
+});
+
+/* ---------- 74절(70.4의 5단계): 물리 규칙 5 · 짝 여덟 약하게 · 저격수 위력 ---------- */
+test('74절 — 저격수 저격에도 탄 효과(처음 맞힌 적에게, 준 피해만큼) · 짝 여덟 약하게(66.5) · 저격수 위력 3 → 2.2', () => {
+  assert.equal(C.PHYS.snipe, 1);
+  assert.equal(R.BUILD.sp.sniper.dmg, 2.2);
+  const V = R.COMBO_V2;
+  assert.deepEqual([V.pierceSniper, V.rapidRocket, V.burstFlame, V.frostMedic, V.rapidMungchi, V.shockRocket, V.acidSniper, V.cureMedic], [0.5, 0.85, 0.25, 0.5, 7, 3, 0.5, 0.25]);
+  for (const id of R.COMBO_IDS2) assert.ok(R.COMBOS[id].text().length > 5, id);
+  // 작렬을 가진 판의 저격: 맞은 좀비 둘레에 작렬 몫이 든다(탄 효과가 없으면 이웃은 멀쩡)
+  const shot = (fx) => {
+    const u = C.newEndless({ seed: 31, ...BLD }); u.endless.seg = 9; u.endless.fx = { ...fx }; u.squad.n = 600; u.props = []; u.rows = []; u.saws = []; u.bullets = []; delete u.divs; u.squad.fireAcc = -99;
+    const f = (id, dz, x = 0) => ({ id, kind: 'grunt', x, z: u.squad.z + dz, hp: 1e9, max: 1e9, spd: 0, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9 });
+    const a = f(99601, 20), b = f(99602, 20.4, 0.5); u.foes = [a, b];
+    u.squad.sp = [{ id: 7, k: 'sniper', cd: 0, lv: 1 }];
+    C.step(u, { dir: 0 });
+    return 1e9 - b.hp;
+  };
+  assert.equal(shot({}), 0, '탄 효과 없으면 이웃은 멀쩡');
+  assert.ok(shot({ burst: 2 }) > 0, '작렬이 저격에도');
 });

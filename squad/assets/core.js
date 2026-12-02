@@ -14,8 +14,8 @@ export const DT = 1 / 60;
 /* 물리 규칙(개편 판만 — ENDGAME.md 66.3 · 66.4 · 72절): 1 blast 폭발은 둘레 모든 것(벽 ×wall · 장갑문 · 드럼통 연쇄 · 상자 · 철창(연다) · 보스 — 추가 피해 예산), push 살아남은 좀비를 밀기(m),
    near 드럼통 폭발이 반경 안 분대에(병력 몫 — 자폭 좀비와 같이), 2 fire 불 → 드럼통(fuse초 심지), A melt 불이 느려짐 · 얼어붙음을 지운다, B shatter 얼어붙은 좀비는 폭발 ×.
    3 saw 톱날이 좀비도 벤다(sawBite 처음 · sawRate 초당 — 그 좀비 최대 체력의 몫, 73절) — 배치: 함정 길 '톱날 울타리'(GAUNT 'fence') · sawHorde 무리 앞 반쪽 톱날,
-   4 밀린 좀비(폭발 · 나팔)와 뛰어내린 도약 좀비가 드럼통에 닿으면 터진다(pushT — 73절), snipe(5 — 저격에도 탄 효과)는 다음 단계에서 켠다(0 = 꺼짐), syn 짝 세기(1 = 지금 값) */
-export const PHYS = { blast: 1, wall: 1.5, push: 0.8, near: 0.03, fire: 1, fuse: 1, melt: 1, saw: 1, sawBite: 0.5, sawRate: 1.5, sawHorde: { from: 7, p: 0.25, ahead: 6 }, snipe: 0, shatter: 2, syn: 1 };
+   4 밀린 좀비(폭발 · 나팔)와 뛰어내린 도약 좀비가 드럼통에 닿으면 터진다(pushT — 73절), 5 snipe 저격수 · 나비 저격에도 탄 효과(처음 맞힌 적에게, 실제로 준 피해만큼 — 74절). 짝 세기는 roster COMBO_V2(66.5) */
+export const PHYS = { blast: 1, wall: 1.5, push: 0.8, near: 0.03, fire: 1, fuse: 1, melt: 1, saw: 1, sawBite: 0.5, sawRate: 1.5, sawHorde: { from: 7, p: 0.25, ahead: 6 }, snipe: 1, shatter: 2 };
 export const ROAD = 5;            // 도로 반폭
 export const EDGE = 4.4;          // 분대 중심이 갈 수 있는 끝
 export const SOLDIER_HP = 10;     // 부딪히면 남은 체력 10마다 병사 1명을 잃는다
@@ -2254,6 +2254,8 @@ function hasPart(s, id) {
 export const comboOn = (s, id) => !!fxOf(s) && (bldOf(s) ? COMBO_IDS2.includes(id) : !COMBOS[id].g2) && (COMBOS[id].need.every((x) => hasPart(s, x)) || comboHalf(s, id));   // 개편 판은 짝 넷 + 영웅 짝, 앞 단계 판은 여섯
 export const combosOn = (s) => (fxOf(s) ? comboIds(s).filter((id) => comboOn(s, id)) : []);
 /* 공명기(24절): 수치가 있는 짝(COMBO_HALF)은 재료가 하나 모자라도 반의 힘으로 켜진다 */
+/* 74절(66.5): 야전 병원의 '치료된 병사가 구간마다 한 번 손실을 막는다'는 뺐다 */
+const COMBO_FIELD = false;
 export const COMBO_HALF = ['rapidRocket', 'burstFlame', 'rapidMungchi', 'cureMedic'];
 function comboHalf(s, id) { return !!bldOf(s) && relicOn(s, 'resonator') && COMBO_HALF.includes(id) && COMBOS[id].need.filter((x) => !hasPart(s, x)).length === 1; }
 /* 짝 효과의 세기 배수: 보통 1, 공명기면 다 갖춘 짝 ×v · 하나 모자란 짝 ×half */
@@ -3007,7 +3009,7 @@ function lose(s, k, cause, x, z, sub) {
     }
   }
   // 야전 병원(치료 + 의무병, 24절): 그 구간에 치료된 병사가 있으면 구간마다 한 번 손실을 통째로 막는다
-  if (B && soft && s.endless.fx && s.endless.fx.cure && s.endless.cureSeg === s.endless.seg && s.endless.cureN > 0 && s.endless.fieldAt !== s.endless.seg && comboOn(s, 'cureMedic')) {
+  if (B && soft && s.endless.fx && s.endless.fx.cure && s.endless.cureSeg === s.endless.seg && s.endless.cureN > 0 && s.endless.fieldAt !== s.endless.seg && comboOn(s, 'cureMedic') && COMBO_FIELD) {
     s.endless.fieldAt = s.endless.seg;
     emit(s, { t: 'field', n: k, x: x ?? q.x, z: z ?? q.z });
     return;
@@ -3539,7 +3541,7 @@ function foesUpdate(s, R) {
         const sh = (enhN(s, 'frost', 'r') ? ENH.frost.rare.v * enhV(s, 'frost', 'r') : 0) + fx2Val('frost', fx.frost).shatter;
         if (sh > 0) { fxBoom(s, f.x, f.z, 1.6, f.max * sh, f); emit(s, { t: 'shatter', x: f.x, z: f.z, r: 1.6, k: enhN(s, 'frost', 'r') }); }   // 그림: 얼음 조각
       }
-      if (medic && s.squad.n > 0) { const hc = Math.max(1, Math.round(cost * PHYS.syn)); s.stats.healed += hc; gain(s, hc, q.x, q.z, 'heal'); emit(s, { t: 'heal', n: hc, x: q.x, z: q.z }); }   // 응급 얼음(빙결 + 의무병): 느려진 좀비에게 잃은 병사는 바로 돌아온다
+      if (medic && s.squad.n > 0) { const hc = Math.max(1, Math.round(cost * comboV('frostMedic', true))); s.stats.healed += hc; gain(s, hc, q.x, q.z, 'heal'); emit(s, { t: 'heal', n: hc, x: q.x, z: q.z }); }   // 응급 얼음(빙결 + 의무병): 느려진 좀비에게 잃은 병사는 바로 돌아온다
       continue;
     }
     if (f.z < q.z - 4) f.alive = false;   // 지나쳐 갔다
@@ -4047,7 +4049,7 @@ function cureKill(s, f) {
   if (e.cureN >= cap) return;
   const big = f.kind === 'brute' || !!f.elite;
   const w = (f.kind === 'brute' ? v.brute : 1) * (big && enhN(s, 'cure', 'r') ? ENH.cure.rare.n * enhStr(enhN(s, 'cure', 'r')) : 1);
-  const p = v.p * legKs(s, 'cure') * (comboOn(s, 'cureMedic') ? 1 + COMBOS.cureMedic.v * comboK(s, 'cureMedic') : 1);
+  const p = v.p * legKs(s, 'cure') * (comboOn(s, 'cureMedic') ? 1 + comboV('cureMedic', !!bldOf(s)) * comboK(s, 'cureMedic') : 1);
   e.cureAcc = (e.cureAcc || 0) + p * w;
   if (e.cureAcc < 1) return;
   const k = Math.floor(e.cureAcc);
@@ -4339,7 +4341,7 @@ function fxBoom(s, x, z, r, d, except) {
 function fxDeath(s, f, by) {
   const fx = s.endless.fx;
   if (by === 'flame' && comboOn(s, 'burstFlame') && fxChainN < FX_CHAIN_MAX) {   // 기름불(작렬 + 화염병): 불 지대에서 죽은 좀비가 터진다
-    const C2 = COMBOS.burstFlame, r2 = C2.r * C2.r, d = f.max * C2.v * comboK(s, 'burstFlame') * PHYS.syn;
+    const C2 = COMBOS.burstFlame, r2 = C2.r * C2.r, d = f.max * comboV('burstFlame', true) * comboK(s, 'burstFlame');
     fxChainN++;
     for (const o of s.foes) {
       if (!o.alive || o === f) continue;
@@ -5022,7 +5024,7 @@ function snipe(s, dmg, src, big = 1, boom = false) {
     if (fxs && Object.keys(fxs).length) { fxHit2(s, { dmg: Math.min(dUse, Math.max(0, hp0)), x: x1, z: z1, d: 0, r: 20 }, t.o, s.foes, fxs); }
     if (!kill && src === 'sniper' && legOn(s, 'sniper')) { t.o.markT = s.t + ENH.sniper.legend.T; emit(s, { t: 'mark', id: t.o.id }); }   // 34절 전설 '약점 표시'
     if (!kill && fx && t.o.acid > 0 && bldOf(s) && fx.acid && comboOn(s, 'acidSniper')) {   // 녹이는 저격(부식 + 저격수): 쌓인 부식을 한 번에
-      const left = t.o.acid * acidPer(s) * Math.max(0, t.o.acT - s.t) * PHYS.syn;
+      const left = t.o.acid * acidPer(s) * Math.max(0, t.o.acT - s.t) * comboV('acidSniper', true);
       t.o.acid = 0;
       kill = hitFoe(s, t.o, left, 'sniper');
       emit(s, { t: 'melt', x: x1, z: z1 });
@@ -5039,7 +5041,7 @@ function snipe(s, dmg, src, big = 1, boom = false) {
     for (let k = 0; k < nThru; k++) {
       const g = snipeThru(s, from, fx1, fz1);
       if (!g) break;
-      const gk = hitFoe(s, g, dmgAt(g) * PHYS.syn, 'sniper');
+      const gk = hitFoe(s, g, dmgAt(g) * (bldOf(s) ? comboV('pierceSniper', true) : 1), 'sniper');   // 74절: 개편 판은 뚫린 표적에 50%
       emit(s, { t: 'snipe', x0: fx1, z0: fz1, x1: g.x, z1: g.z, src, kill: gk, thru: true });
       if (boom && gk && nThru > 1) fxBoom(s, g.x, g.z, 1.6, g.max * SP_EVO2.sniper.v, g);   // 전설: 뚫린 표적도 터진다
       from = g; fx1 = g.x; fz1 = g.z;
@@ -5181,7 +5183,7 @@ function specialActB(s, m, lv, D, B) {
       s.rockets.push(r2);
       emit(s, { t: 'rocket', id: r2.id, x0: r2.x0, z0: r2.z0, x: r2.x, z: r2.z });
     }
-    m.cd = unitVal('rocket', 'every', L5) * BUILD.rocket.cd * (fx && comboOn(s, 'rapidRocket') ? Math.max(0.3, 1 - (1 - COMBOS.rapidRocket.v) * comboK(s, 'rapidRocket')) : 1);   // 개편 판: 간격 ×cd(발동이 너무 느렸다)
+    m.cd = unitVal('rocket', 'every', L5) * BUILD.rocket.cd * (fx && comboOn(s, 'rapidRocket') ? Math.max(0.3, 1 - (1 - comboV('rapidRocket', true)) * comboK(s, 'rapidRocket')) : 1);   // 개편 판: 간격 ×cd(발동이 너무 느렸다)
   } else if (m.k === 'flame') {
     const w = unitVal('flame', 'w', L5) * (h && h.id === 'mungchi' && h.act > 0 ? 1 + UNITS.flame.horn * synergyOf(lv) : 1);
     const len = unitVal('flame', 'len', L5) * (evo ? SP_EVO.flame.v : 1);   // 화염병 Lv5 불바다: 불 지대 길이 ×2
@@ -5272,7 +5274,7 @@ function specialsUpdate(s, R) {
       rk.t -= DT;
       if (rk.t > 0) continue;
       const zapFrom = [];
-      for (const f of s.foes) if (f.alive && Math.abs(f.x - rk.x) < rk.r + f.r && Math.abs(f.z - rk.z) < rk.r + f.r) { blastFoe(s, f, rk.x, rk.z, rk.r + f.r, rk.ice && f.slowT > s.t ? rk.dmg * rk.ice : rk.dmg, 'rocket'); if (zapFrom.length < (PHYS.syn < 1 ? 3 : 6)) zapFrom.push(f); }
+      for (const f of s.foes) if (f.alive && Math.abs(f.x - rk.x) < rk.r + f.r && Math.abs(f.z - rk.z) < rk.r + f.r) { blastFoe(s, f, rk.x, rk.z, rk.r + f.r, rk.ice && f.slowT > s.t ? rk.dmg * rk.ice : rk.dmg, 'rocket'); if (zapFrom.length < comboV('shockRocket', true)) zapFrom.push(f); }
       if (zapFrom.length && s.endless && s.endless.bld && s.endless.fx && s.endless.fx.shock && comboOn(s, 'shockRocket')) {   // 폭풍 포격(전격 + 로켓병): 폭발 안 좀비마다 사슬 한 번
         const v = fx2Val('shock', s.endless.fx.shock), r2 = v.r * v.r, d = rk.dmg * v.chain * comboK(s, 'shockRocket');
         for (const f of zapFrom) {
