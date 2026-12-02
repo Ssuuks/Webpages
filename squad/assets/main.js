@@ -4,7 +4,7 @@ import {
   progress, radius, snapshot, restore, newEndless, endlessCoins, segInfo, upgCap, expectAt, petCoinMul,
   CARD, WEAPON, pickCard, offerOf, segKings, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
   RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, eggP, fxCan, flameOn,
-  nMax, fmtN, trimT, bldSpeed, relicFits, spLvMax, bldOf, rerollCards, rerollsOf, rerollNext, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, COMBO_HALF, bossPatsAt, LANES, SAW2, segMood,
+  nMax, fmtN, trimT, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollCards, rerollsOf, rerollNext, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, COMBO_HALF, bossPatsAt, LANES, SAW2, segMood,
 } from './core.js';
 import { createRenderer, RELIC_COL, WTIER } from './render.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
@@ -1826,6 +1826,17 @@ function segName(k) { const i = segInfo(k); return `${i.k}구간 · ${BIOMES[i.b
 /* 구간이 시작될 때 알림: '정예 보스 · 3구간 · 무너진 도시' */
 /* 39.6 구간 성격: 개편 판만(시드·구간으로 정해져 미리 안다) */
 const MOOD_TEXT = { rich: '풍요 — 좋은 칸이 크고 보스 뒤 희귀 카드', lean: '기근 — 나쁜 칸이 커요' };
+/* 80절(66.9): 맞물림 이름 · 처음 한 번 글 · 고른 뒤 '이제 맞물려요' 줄(새로 닿은 규칙 — 판마다 한 번씩) */
+const MESH_NAME = { saw: '톱날에 갈림', chain: '드럼통 연쇄', fuse: '불 → 드럼통', thaw: '녹은 얼음', shatter: '깨진 얼음', push: '밀어 터뜨림' };
+const MESH_FIRST = { saw: '갈림! 톱날은 좀비도 베요', chain: '연쇄! 폭발이 드럼통을 터뜨려요', fuse: '펑 — 불이 드럼통에 붙었어요', thaw: '녹음 — 불은 얼음을 녹여요', shatter: '깨짐! 얼어붙은 좀비는 폭발에 두 배', push: '쾅 — 밀린 좀비가 드럼통에' };
+const RULE_OF = { flame: '화염병의 불이 드럼통을 터뜨리고 얼음을 녹여요', frost: '얼린 좀비는 폭발에 깨지고, 불 속에선 녹아요', burst: '폭발이 벽 · 드럼통 · 상자 · 보스까지 쳐요', rocket: '로켓 폭발이 벽 · 드럼통 · 상자 · 보스까지 쳐요', sniper: '저격에도 탄 효과가 들어요', shotgun: '밀린 좀비가 톱날 · 불 · 드럼통에 부딪혀요' };
+let ruleSeen = new Set();
+function ruleLine(e) {
+  const id = e.k === 'unit' ? e.u : e.k === 'fx' ? e.a : e.k === 'gunlv' ? e.g : '';
+  if (!id || !RULE_OF[id] || ruleSeen.has(id)) return '';
+  ruleSeen.add(id);
+  return `\n이제 맞물려요: ${RULE_OF[id]}`;
+}
 /* 75절(66.6): 개편 판의 탄 효과 · 특수병 · 총 레벨은 접은 레벨로 보인다(표 레벨 1 · 3 · 5 · 7 · 8 · 10 → Lv1~6, 그 위 +1 — roster.lvShow) */
 const LV = (t) => (s && s.endless && bldOf(s) ? lvShow(t) : t);
 function moodOf(k) { return s && s.endless && bldOf(s) ? segMood(s.endless.seed, k) : ''; }
@@ -1835,6 +1846,16 @@ function setHudLevel() {
   const e = isEndless() && s && s.endless;
   $('hudLbl').textContent = e ? '구간' : '레벨';
   $('hudL').textContent = e ? s.endless.seg : lv ? lv.L : 1;
+  $('hudTime').hidden = !(e && bldOf(s));
+}
+/* 80절(66.8): 판 시간 '7:42'(카드 · 멈춤은 안 센다 — s.t)과 5 · 10 · 20분 이정표 */
+const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+let hudT = -1, msShown = 0;
+function updateTime() {
+  if (!s || !s.endless || !bldOf(s)) return;
+  const t = Math.floor(s.t);
+  if (t !== hudT) { hudT = t; $('hudTime').textContent = `· ${mmss(t)}`; }
+  for (let i = msShown; i < MILESTONE.length; i++) if (s.t >= MILESTONE[i].t) { msShown = i + 1; toast(`${MILESTONE[i].t / 60}분! · 정산 코인 ×${MILESTONE[i].mul}`, 2200); sfx.win(); vibe([20, 30, 20]); }
 }
 function tryEndless() {
   if (modalOpen() || !endlessOpen()) return;
@@ -1914,6 +1935,7 @@ function startEndless(opts = {}) {
   }, 30);
 }
 function prepareEndless() {
+  msShown = 0; hudT = -1; ruleSeen = new Set();   // 80절
   const hero = heroForRun(UNLOCK.hero, 2);
   const start = START_N + 2 * upgOf('start');
   const seed = run && run.mode === 'endless' && run.seed ? run.seed : (Math.random() * 0xFFFFFFFF) >>> 0 || 1;
@@ -1956,7 +1978,8 @@ function settleEndless(st, id) {
   const out = { paid, coins: 0, bosses: e.bosses | 0, record: false, prev: endlessBest().best, opened: [] };
   const before = endlessUnlocks(data, CARD.stageMax);   // 이 판의 기록으로 새로 열리는 것(결과 화면 '새로 열림')을 세려고
   if (paid) {
-    out.coins = endlessCoins(st, 10 * upgOf('coin') + FIN.coin * finLv(data, 'coin')) * petCoinMul(st);   // 57.7 최종 보급: 무한모드 코인 +FIN.coin%p씩
+    out.coins = Math.round(endlessCoins(st, 10 * upgOf('coin') + FIN.coin * finLv(data, 'coin')) * petCoinMul(st) * milestoneMul(st));   // 57.7 최종 보급: 무한모드 코인 +FIN.coin%p씩 · 80절 이정표 배수
+    out.msMul = milestoneMul(st);
     out.lucky = petCoinMul(st) > 1;
     data.coins += out.coins;
     const rec = { ...data.endless, ...endlessBest() };
@@ -1968,6 +1991,12 @@ function settleEndless(st, id) {
     if (!testRun()) rec.rel = Math.max(rec.rel | 0, before.unl >= 3 ? before.relics.length : 0);   // 출발 카드가 알린 유물 수(relicsFresh — 이 판에 열려 있던 것)
     if (e.flame && !testRun() && testUnl.flame == null) rec.fl = 1;   // 화염병 줄을 연 판을 끝냈다(출발 카드의 화염병 안내는 이제 그만 — flameFresh)
     rec.kings = (rec.kings | 0) + segKings(out.bosses);   // 대왕(6구간마다) 누적 처치
+    if (bldOf(st)) {   // 80절(66.8): 최고 판 시간 · 이정표를 넘긴 판 수 · 처음 넘기면 알
+      out.prevT = rec.bestT | 0; out.t = Math.floor(st.t); rec.bestT = Math.max(rec.bestT | 0, out.t);
+      out.msEggs = 0;
+      MILESTONE.forEach((o, i) => { const k = ['m5', 'm10', 'm20'][i]; if (st.t >= o.t) { if (!(rec[k] | 0)) out.msEggs += o.eggs; rec[k] = (rec[k] | 0) + 1; } });
+      if (out.msEggs) data.pets.eggs += out.msEggs;
+    }
     data.endless = rec;
     out.opened = unlockedBy(before, endlessUnlocks(data, CARD.stageMax));
     data.stats.kills += st.stats.kills;
@@ -2005,8 +2034,11 @@ function finishEndless() {
     ['도달 지역', `${segName(e.seg)}${i.loop ? ` (${i.loop + 1}바퀴째)` : ''}`],
     ['최대 병력', `${fmtN(s.squad.peak)}명`],
     ['처치', `${s.stats.kills}`],
-    ['획득 코인', `+${got.coins}` + (got.lucky ? ' (줍줍! 두 배)' : '')],
+    ['획득 코인', `+${got.coins}` + (got.lucky ? ' (줍줍! 두 배)' : '') + (got.msMul > 1 ? ` (이정표 ×${got.msMul})` : '')],
   ];
+  if (got.t != null) lines.splice(1, 0, ['판 시간', `${mmss(got.t)}${got.t > (got.prevT | 0) && got.prevT ? ` · 최고 ${mmss(got.prevT)} → ${mmss(got.t)}` : got.prevT ? ` (최고 ${mmss(got.prevT)})` : ''}`]);   // 80절
+  if (got.msEggs) lines.push(['이정표 첫 보상', `펫 알 +${got.msEggs}개`]);
+  { const m = s.stats.mesh; if (m) { const t = MESH_IDS.filter((k) => m[k]).map((k) => `${MESH_NAME[k]} ${m[k]}`).join(' · '); if (t) lines.push(['맞물림', t]); } }   // 80절(66.9)
   if (run && run.eggs) lines.push(['펫 알', `+${run.eggs}개`]);
   const cards = (e.picks || []).filter((p) => !p.startsWith('relic:'));   // 유물(3·5단계)은 카드가 아니라 제 줄로
   if (cards.length) lines.push(['고른 카드', pickSummary(cards)]);
@@ -3208,6 +3240,9 @@ function handleEvents(ev) {
         sfx.bossDead(); vibe([40, 60, 80, 60, 160]); slow(0.25, 1200);
         if (music) { music.setMood(0.3, false); music.duck(3.2, 0.12); }
         break;
+      case 'mesh':   // 80절(66.9): 그 판에서 처음 일어난 맞물림 — 글 한 줄
+        toast(MESH_FIRST[e.k] || '맞물림!', 1800);
+        break;
       case 'trim':   // 71절(69.6): 적정 병력을 넘친 몫은 전역 → 코인
         toast(`적정 ${fmtN(e.T)} · 남김 ${fmtN(e.keep)} · 전역 ${fmtN(e.cut)}명 → +${fmtN(e.coin)}코인`, 2600);
         break;
@@ -3286,7 +3321,7 @@ function handleEvents(ev) {
         if (music) music.boost(4);
         const cb = combos || e.combos;
         lastCard = `${cardDone(e)}${cb && cb.length ? ` · 시너지 ${comboNames(cb)}!` : ''}`;
-        toast(bldOf(s) ? lastCard : `${lastCard} · ${segToast(s.endless.seg)}`, 2600);
+        toast(bldOf(s) ? lastCard + ruleLine(e) : `${lastCard} · ${segToast(s.endless.seg)}`, bldOf(s) ? 3200 : 2600);
         combosShown = true;
         break;
       }
@@ -3780,6 +3815,7 @@ function updateHud() {
   if (s.boss) { const k = `scaleX(${Math.max(0, s.boss.hp) / s.boss.max})`; $('bossFill').style.transform = k; $('bossGhost').style.transform = k; }
   if (mode === 'play') musicMood();
   updateEta();
+  updateTime();
 }
 
 /* 보스전: 보스 막대 줄 끝에 '닿기까지 n초'(막대 앞의 '보스'와 이어 읽힌다 — 막대·특수병 칩·다가오는 보스를 가리지 않게).

@@ -2838,7 +2838,7 @@ test('저장: 엔드게임 필드는 더하기만 — 옛 저장(L60 이하·L60
   assert.equal(c.cycle, 1);
   assert.equal(S.upgLv(c, 'start'), 3);
   assert.deepEqual(c.heroX, {});
-  assert.deepEqual(c.endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0 });
+  assert.deepEqual(c.endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0 });
   // 무한모드 해금 단계(단계 해금 기획서 1절): 1회차 엔딩을 봤으면 1단계(보스 뒤 3택 1) — 새 진행 화폐 없이 이미 저장하는 것으로 센다
   assert.equal(S.endlessStage(a), 0, '엔딩 전');
   assert.equal(S.endlessStage(b), 1, '1회차 엔딩 뒤');
@@ -2848,11 +2848,11 @@ test('저장: 엔드게임 필드는 더하기만 — 옛 저장(L60 이하·L60
 });
 
 test('저장: 무한모드의 알린 해금 단계(unl)·대왕 누적 처치(kings)는 0 이상 정수 — 옛 저장·이상한 값은 0, 여러 번 normalize해도 같다', () => {
-  assert.deepEqual(S.defaults().endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0 });
-  assert.deepEqual(S.normalize({}).endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0 });
+  assert.deepEqual(S.defaults().endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0 });
+  assert.deepEqual(S.normalize({}).endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0 });
   // 옛 저장(필드가 없다)
   const old = S.normalize({ maxL: 75, endless: { best: 4, bestN: 900, runs: 7 } });
-  assert.deepEqual(old.endless, { best: 4, bestN: 900, runs: 7, unl: 0, kings: 0, rel: 0 });
+  assert.deepEqual(old.endless, { best: 4, bestN: 900, runs: 7, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0 });
   assert.equal(S.endlessStage(old), 1, '옛 저장도 엔딩을 봤으면 1단계');
   for (const [v, want] of [['x', 0], [-3, 0], [null, 0], [NaN, 0], [Infinity, 0], [{}, 0], [2.7, 2], ['3', 3], [5, 5]]) {
     const d = S.normalize({ endless: { unl: v, kings: v, rel: v } });
@@ -2861,7 +2861,7 @@ test('저장: 무한모드의 알린 해금 단계(unl)·대왕 누적 처치(ki
     assert.equal(d.endless.kings, want, `kings ${String(v)}`);
   }
   const d = S.normalize({ maxL: 75, endless: { best: 6, bestN: 3000, runs: 9, unl: 1, kings: 2 } });
-  assert.deepEqual(d.endless, { best: 6, bestN: 3000, runs: 9, unl: 1, kings: 2, rel: 0 });
+  assert.deepEqual(d.endless, { best: 6, bestN: 3000, runs: 9, unl: 1, kings: 2, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0 });
   assert.deepEqual(S.normalize(JSON.parse(JSON.stringify(d))), d, '여러 번 해도 같다');
   assert.equal(S.normalize({ endless: 'x' }).endless.unl, 0);
 });
@@ -6364,4 +6364,26 @@ test('79절 — 구조 변이: 방패 무리 · 도약 떼 · 분노한 보스(�
   assert.ok(C.bossPatsAt(rg, 2).length === 2 && C.bossPatsAt(ctl, 2).length === 1, '패턴 +1');
   assert.deepEqual([R.MUTATIONS.rage.hp[0], R.MUTATIONS.rage.cd[0]], [1, 1], '체력 · 간격은 그대로');
   void cnt;
+});
+
+/* ---------- 80절(70.4의 11단계): 판 시간 · 이정표 · 맞물림 ---------- */
+test('80절 — 판 시간 이정표(5 · 10 · 20분 — 정산 ×1.2 · 1.5 · 2, 처음 넘기면 알 1 · 3 · 5) · 맞물림 수(그 판 처음 한 번 mesh 이벤트) · 기록 필드', () => {
+  assert.deepEqual(C.MILESTONE.map((o) => [o.t, o.mul, o.eggs]), [[300, 1.2, 1], [600, 1.5, 3], [1200, 2, 5]]);
+  const s = C.newEndless({ seed: 31, ...BLD });
+  for (const [t, m] of [[0, 1], [299, 1], [300, 1.2], [700, 1.5], [1300, 2]]) { s.t = t; assert.equal(C.milestoneMul(s), m, `${t}초`); }
+  const old = C.newEndless({ seed: 31, start: 40, fire: 10, unl: 3, ammoOpen: R.AMMO_IDS, relicsOpen: R.RELIC_IDS.slice(), flame: true }); old.t = 1300;
+  assert.equal(C.milestoneMul(old), 1, '앞 단계 판은 없다');
+  // 맞물림: 톱날에 갈린 좀비 — 처음 한 번만 이벤트, 수는 쌓인다
+  const u = C.newEndless({ seed: 31, ...BLD });
+  for (let g = 0; g < 2000 && u.phase !== 'run'; g++) C.step(u, { dir: 0 });
+  u.foes = []; u.rows = []; u.props = []; delete u.divs; delete u.lanes; delete u.zones; delete u.pads; u.squad.x = -4; u.squad.fireAcc = -99; u.squad.sp = [];
+  const f = (id) => ({ id, kind: 'grunt', x: 3, z: u.squad.z + 30, hp: 1e9, max: 1e9, spd: 0, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9 });
+  u.foes = [f(9101), f(9102)]; u.saws = [{ id: 9103, z: u.squad.z + 30, x: 3, xa: 3, xb: 3, spd: 0, dir: 1, w: 1.1, trap: 1 }];
+  C.step(u, { dir: 0 });
+  assert.equal(u.ev.filter((e) => e.t === 'mesh').length, 1);
+  assert.equal(u.stats.mesh.saw, 2);
+  assert.ok(C.MESH_IDS.includes('saw'));
+  // 저장: 최고 판 시간 · 이정표 판 수
+  const d = S.normalize({ endless: { best: 3, bestT: 640.7, m5: 2, m10: 1, m20: -3 } });
+  assert.deepEqual([d.endless.bestT, d.endless.m5, d.endless.m10, d.endless.m20], [640, 2, 1, 0]);
 });
