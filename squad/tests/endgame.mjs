@@ -6310,3 +6310,41 @@ test('77절 — 유물 열 개(68.4): 뺀 열둘은 개편 판에 안 나오고,
   assert.equal(R.RELICS.fourth.lv, 3);
   assert.ok(R.RELICS.resonator.text().includes('맞물림'));
 });
+
+/* ---------- 78절(70.4의 3단계): 함정 · 적 첫 묶음 ---------- */
+test('78절 — 굴러오는 드럼통(5구간) · 수레 좀비(7구간) · 길의 불(8구간 — 누구든 탄다) · 낙석(13구간 — 1초 그림자 뒤 떨어진다). 개편 판 지형에만', () => {
+  const T = C.TRAP3;
+  let roll = 0, cart = 0, fire = 0, rock = 0, old = 0;
+  for (let sd = 1; sd <= 40; sd++) for (const k of [6, 9, 14]) {
+    const a = C.buildSegment(sd, k, 5000, 0, 0, { bk: true, terrain: true, mul: 1 }), b = C.buildSegment(sd, k, 5000, 0, 0, null);
+    roll += a.props.filter((p) => p.roll).length; cart += a.foes.filter((f) => f.elite === 'cart').length; fire += (a.fires || []).length; rock += (a.rocks || []).length;
+    old += b.props.filter((p) => p.roll).length + (b.fires || []).length + (b.rocks || []).length + b.foes.filter((f) => f.elite === 'cart').length;
+    if (k < T.roll.from) assert.equal(a.props.filter((p) => p.roll).length, 0);
+    if (k < T.rock.from) assert.equal((a.rocks || []).length, 0);
+  }
+  assert.ok(roll > 0 && cart > 0 && fire > 0 && rock > 0 && old === 0, `${roll} · ${cart} · ${fire} · ${rock} · 앞 단계 판 ${old}`);
+  const mk = () => {
+    const s = C.newEndless({ seed: 31, ...BLD });
+    for (let g = 0; g < 2000 && s.phase !== 'run'; g++) C.step(s, { dir: 0 });
+    s.foes = []; s.rows = []; s.saws = []; s.spits = []; s.props = []; delete s.divs; delete s.lanes; delete s.zones; delete s.pads; delete s.flames;
+    s.endless.fx = {}; s.squad.n = 1000; s.squad.sp = []; s.squad.fireAcc = -99; s.squad.x = 0;
+    return s;
+  };
+  // 길의 불: 분대가 처음 닿으면 5% + 닿아 있는 동안
+  { const s = mk(); s.flames = [{ x: 0, z: s.squad.z, w: 4, len: 5, d: 0, t: 1e9, src: 'road', road: 1 }];
+    C.step(s, { dir: 0 }); assert.ok(1000 - s.squad.n >= Math.floor(1000 * T.fire.hit), `불 ${1000 - s.squad.n}`); }
+  // 낙석: 그림자 뒤 떨어지면 그 자리 분대 10%, 비켜 선 분대는 멀쩡
+  for (const [x, hurt] of [[0, true], [4.2, false]]) {
+    const s = mk(); s.squad.x = x; const v = s.squad.vz || s.speed;
+    s.rocks = [{ id: 0, x: 0, z: s.squad.z + v * T.rock.warn, st: 0, t: 0 }];
+    let n0 = s.squad.n;
+    for (let i = 0; i < Math.ceil((T.rock.warn + 0.2) / C.DT) && s.rocks[0].st < 2; i++) { n0 = s.squad.n; C.step(s, { dir: 0 }); }
+    assert.equal(s.rocks[0].st, 2);
+    assert.equal(n0 - s.squad.n > 0, hurt, `x ${x}`);
+  }
+  // 수레 좀비: 쓰러지면 등 드럼통이 터진다(옆 좀비가 다친다)
+  { const s = mk(); const f = (id, x, dz, hp, e) => ({ id, kind: 'grunt', x, z: s.squad.z + dz, hp, max: hp, spd: 0, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9, ...(e ? { elite: e } : {}) });
+    const c = f(9001, 0, 20, 1, 'cart'), o = f(9002, 0.8, 20.5, 1e9); s.foes = [c, o];
+    s.bullets = [{ x: 0, z: c.z - 0.4, d: 5, dmg: 100, hm: 1 }];
+    C.step(s, { dir: 0 }); assert.ok(!c.alive && o.hp < 1e9, '등 드럼통'); }
+});

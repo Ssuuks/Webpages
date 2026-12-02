@@ -2,7 +2,7 @@
    가로 약 190px의 낮은 해상도 버퍼에 그리고, 브라우저가 CSS image-rendering: pixelated 로 정수배 확대한다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
 import { makeView, fitView, project, P } from './view.js';
-import { FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
+import { TRAP3, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
 import { HEROES, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
 import { gateAlts } from './insight.js';
 import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets, PET_ART } from './pix/art.js';
@@ -205,6 +205,7 @@ const ELITE_COL = {
   bomb: { ring: '#FF5A36', glow: 'rgba(255,90,54,.34)', hi: '#FFE2B0', burst: ['#FF5A36', '#FFD84A', '#3A2A2A'] },
   leap: { ring: '#FFE14D', glow: 'rgba(255,225,77,.30)', hi: '#FFFBD6', burst: ['#FFE14D', '#FFB347', '#FFFBD6'] },
   thief: { ring: '#FF6FD8', glow: 'rgba(255,111,216,.32)', hi: '#FFE0F6', burst: ['#FF6FD8', '#B03C90', '#FFE0F6'] },
+  cart: { ring: '#FF6B5B', glow: 'rgba(255,107,91,.32)', hi: '#FFD0C4', burst: ['#FF6B5B', '#FFB347', '#3A2A2A'] },   // 78절 수레 좀비(등 드럼통 — 드럼통 색)
 };
 /* 가속 발판(46.1) 색: 판 = 짙은 호박색, 셰브런 = 노랑(흐르는 빛), 가속 길 가장자리 점선 */
 const PAD_COL = { base: '#7A4A12', chev: '#FFC83D', hot: '#FFF4B0', edge: '#FFB347' };
@@ -1258,6 +1259,14 @@ export function createRenderer(cvs) {
           burst(q.x, 0.8, q.z, 10, FX_COL.blood, 3, 3);
           screenFlash(0.22, '232,56,79');
           shake(0.35);
+          break;
+        case 'rockFall':   // 78절 낙석: 흙먼지 + 흔들림
+          burst(e.x, 0.4, e.z, 18, ['#8A7F86', '#C9B8A8', '#5A4A50'], 5, 4, 0.5);
+          shake(0.25);
+          break;
+        case 'fireHit':   // 78절 길의 불에 닿았다
+          burst(e.x, 0.8, e.z, 10, ['#FF9A3D', '#FFD84A', '#E8384F'], 3, 3, 0.4);
+          screenFlash(0.12, '255,120,60');
           break;
         case 'sawFoe':   // 73절 규칙 3: 톱날에 갈린 좀비 — 쇳불꽃 + 초록 파편
           burst(e.x, 0.6, e.z, 12, ['#FFF4B0', '#9BE36B', '#5FBF3A'], 5, 3.5, 0.4);
@@ -2797,6 +2806,12 @@ export function createRenderer(cvs) {
         ctx.fillStyle = ec.ring; ctx.fillRect(hx - 1, hy - 1, 3, 3);
         ctx.fillStyle = ec.hi; ctx.fillRect(hx - 1, hy - 1, 1, 1);
         ctx.fillStyle = ec.ring; ctx.fillRect(hx - 3 + ph * 2, hy - 4 - (ph & 1), 1, 1);
+      } else if (f.elite === 'cart') {
+        // 78절 수레 좀비: 머리 위 작은 빨간 드럼통(세로 줄무늬)
+        ctx.fillStyle = OUT; ctx.fillRect(hx - 3, hy - 3, 7, 6);
+        ctx.fillStyle = ec.ring; ctx.fillRect(hx - 2, hy - 2, 5, 4);
+        ctx.fillStyle = '#3A2A2A'; ctx.fillRect(hx, hy - 2, 1, 4);
+        ctx.fillStyle = ec.hi; ctx.fillRect(hx - 2, hy - 2, 1, 1);
       } else if (f.elite === 'bomb') {
         // 자폭: 둥근 폭탄 + 깜박이는 심지 불꽃(가까울수록 빨리)
         const fast = f.z - s.squad.z < 12 ? 16 : 6;
@@ -3796,6 +3811,19 @@ export function createRenderer(cvs) {
       ellRing(P.x, P.y, Math.max(2, sr * P.s * (1 - k)), Math.max(1, sr * P.s * 0.38 * (1 - k)), 1);
       ctx.fillStyle = '#B9F25B';
       ellRing(P.x, P.y, sr * P.s, sr * P.s * 0.38, 1);
+    }
+    if (s.rocks) for (const o of s.rocks) {   // 78절 낙석: 그림자가 커진다(st 1) → 떨어진 돌(st 2)
+      if (o.st === 0 || !project(view, o.x, 0.02, o.z)) continue;
+      const rr = (TRAP3.rock.r) * P.s;
+      if (o.st === 1) {
+        const k = clamp(1 - (o.t - s.t - lag) / TRAP3.rock.warn, 0, 1);
+        ctx.fillStyle = '#2B1D2E'; ctx.globalAlpha = 0.25 + 0.4 * k;
+        ellipse(P.x, P.y, Math.max(1, rr * (0.3 + 0.7 * k)), Math.max(1, rr * 0.38 * (0.3 + 0.7 * k)));
+        ctx.globalAlpha = 1; ctx.fillStyle = '#FFB347'; ellRing(P.x, P.y, rr, rr * 0.38, 1);
+      } else {
+        ctx.fillStyle = OUT; ellipse(P.x, P.y - rr * 0.25, rr * 0.7, rr * 0.45);
+        ctx.fillStyle = '#8A7F86'; ellipse(P.x, P.y - rr * 0.3, Math.max(1, rr * 0.6 - 1), Math.max(1, rr * 0.38 - 1));
+      }
     }
     if (s.pools) for (const pl of s.pools) {
       if (!project(view, pl.x, 0.02, pl.z)) continue;

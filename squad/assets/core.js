@@ -15,6 +15,17 @@ export const DT = 1 / 60;
    near 드럼통 폭발이 반경 안 분대에(병력 몫 — 자폭 좀비와 같이), 2 fire 불 → 드럼통(fuse초 심지), A melt 불이 느려짐 · 얼어붙음을 지운다, B shatter 얼어붙은 좀비는 폭발 ×.
    3 saw 톱날이 좀비도 벤다(sawBite 처음 · sawRate 초당 — 그 좀비 최대 체력의 몫, 73절) — 배치: 함정 길 '톱날 울타리'(GAUNT 'fence') · sawHorde 무리 앞 반쪽 톱날,
    4 밀린 좀비(폭발 · 나팔)와 뛰어내린 도약 좀비가 드럼통에 닿으면 터진다(pushT — 73절), 5 snipe 저격수 · 나비 저격에도 탄 효과(처음 맞힌 적에게, 실제로 준 피해만큼 — 74절). 짝 세기는 roster COMBO_V2(66.5) */
+/* 78절(67.2 첫 묶음 — 개편 판 지형만): 구조로 더하는 함정 · 적. 수치는 [초안]
+   roll 굴러오는 드럼통(from구간부터 구간마다 p, two구간부터 둘 · v m/s로 분대 쪽 · near m 안에서 구르기 시작)
+   cart 수레 좀비(from구간부터 무리마다 p — 등의 드럼통: 쓰러지거나 닿으면 드럼통 폭발)
+   fire 길의 불(from구간부터 구간마다 n개 · 폭 w · 길이 len — 분대 처음 hit + 닿아 있는 동안 rate/초, 좀비 초당 최대 체력의 foe)
+   rock 낙석(from구간부터 구간마다 p · 한 줄에 n개 엇갈려 — 분대가 warn초 앞에 오면 그림자, warn초 뒤 떨어진다: 분대 hit · 좀비 깔림(거구 brute) · 드럼통 터짐) */
+export const TRAP3 = {
+  roll: { from: 5, p: 0.3, two: 13, v: 5, near: 46 },
+  cart: { from: 7, p: 0.25 },
+  fire: { from: 8, n: 2, w: 2.4, len: 5, hit: 0.05, rate: 0.2, foe: 1 },
+  rock: { from: 13, p: 0.5, n: 3, r: 1.2, warn: 1, hit: 0.1, brute: 0.5 },
+};
 export const PHYS = { blast: 1, wall: 1.5, push: 0.8, near: 0.03, fire: 1, fuse: 1, melt: 1, saw: 1, sawBite: 0.5, sawRate: 1.5, sawHorde: { from: 7, p: 0.25, ahead: 6 }, snipe: 1, shatter: 2 };
 export const ROAD = 5;            // 도로 반폭
 export const EDGE = 4.4;          // 분대 중심이 갈 수 있는 끝
@@ -1938,6 +1949,7 @@ function terrain46(lv, p, seed) {
       lv.foes.push({ id: lv.nextId++, kind: 'grunt', x: (c.x0 + c.x1) / 2, z: row.z - T.ahead, hp, max: hp, alive: true, awake: false, hitT: -9, cd: 0, seed: (rand(g) * 1000) | 0, ...FOE_BASE.grunt, spd: 0, home: 0, homeDist: 0, elite: 'thief', row: row.id, ci, acc: 0 });
     }
   }
+  trap78(lv, p, seed, inSpecial);   // 78절: 함정 · 적 첫 묶음(따로 굴림)
 }
 /* 2단계 장애물의 자리·개수(보이는 수치는 roster.js OBSTACLES) [초안].
    door.p: 4구간부터 갈림길 위험한 쪽이 장갑문일 몫(벽 · 좀비 떼 · 장갑문이 셋에 하나꼴).
@@ -2330,6 +2342,34 @@ function fxCrates(s) {
   if (!pool.length) return;
   const g = { rs: hash(VERSION, 'fxcrate', e.seed >>> 0, e.seg) };
   for (const p of s.props) if (p.kind === 'crate' && p.reward && p.reward.type === 'gun') p.reward = { type: 'fx', a: pool[Math.floor(rand(g) * pool.length)] };
+}
+/* 78절: 함정 · 적 첫 묶음 배치(개편 판 지형 — terrain46 끝, 따로 굴림 'trap78'). 무리 청크 · 아무 청크 앞(특별 구간은 비킨다) */
+function trap78(lv, p, seed, inSpecial) {
+  const g = { rs: hash(VERSION, 'trap78', seed >>> 0, p.seg) }, k = p.seg, T = TRAP3;
+  const free = lv.chunks.filter((c) => c.kind !== 'rest' && !inSpecial(c.z + 20) && c.z > 20);
+  const pick = () => (free.length ? free[Math.floor(rand(g) * free.length)] : null);
+  const lane = () => LANE_X[Math.floor(rand(g) * 3)] ?? 0;
+  if (k >= T.roll.from) for (let i = k >= T.roll.two ? 2 : 1; i > 0; i--) {   // 굴러오는 드럼통
+    if (rand(g) >= T.roll.p) continue;
+    const c = pick(); if (!c) break;
+    const x = lane();
+    lv.props.push({ id: lv.nextId++, kind: 'drum', x0: x - 0.45, x1: x + 0.45, z: c.z + 30, hp: 5, max: 5, alive: true, hitT: -9, roll: T.roll.v });
+  }
+  if (k >= T.cart.from) for (const c of lv.chunks) {   // 수레 좀비: 무리의 졸개 하나
+    if (c.kind !== 'wave' || rand(g) >= T.cart.p) continue;
+    const f = lv.foes.find((o) => o.kind === 'grunt' && !o.elite && o.z >= c.z && o.z < c.z + (c.len || 46));
+    if (f) f.elite = 'cart';
+  }
+  if (k >= T.fire.from) for (let i = 0; i < T.fire.n; i++) {   // 길의 불
+    const c = pick(); if (!c) break;
+    const half = rand(g) < 0.5, side = rand(g) < 0.5 ? -1 : 1;
+    const x = half ? side * ROAD / 2 : 0, w = half ? ROAD : T.fire.w;
+    (lv.fires || (lv.fires = [])).push({ x, z: c.z + 12 + rand(g) * 10, w, len: T.fire.len });
+  }
+  if (k >= T.rock.from && rand(g) < T.rock.p) {   // 낙석: 한 줄에 엇갈려
+    const c = pick();
+    if (c) { const z0 = c.z + 16; for (let i = 0; i < T.rock.n; i++) (lv.rocks || (lv.rocks = [])).push({ x: LANE_X[(i + Math.floor(rand(g) * 3)) % 3] ?? 0, z: z0 + 4 * i }); }
+  }
 }
 /* 개편 판의 무기 · 탄 효과 상자(ENDGAME.md 69.2 · 71절): 받을 것을 '지금 상태'로 정한다 — ★ 상한 아래면 ★ +1, 위면 탄 효과(카드와 같은 모음 —
    그 상자에 정해 둔 것이 오를 수 있으면 그것), 없으면 가진 탄 효과 중 가장 낮은 것, 그다음 총 Lv +1, 모두 끝이면 코인(그 구간 보스 코인의 CRATE_COIN).
@@ -2767,6 +2807,9 @@ function nextSegment(s) {
   if (e.mut) mutSeg(s);
   delete s.pools;
   delete s.flames;   // 불 지대(화염병)도 지나간 것과 함께
+  delete s.rocks;
+  if (seg.fires) for (const o of seg.fires) (s.flames || (s.flames = [])).push({ id: s.nextId++, x: o.x, z: o.z + dz, w: o.w, len: o.len, d: 0, t: 1e9, T: 1e9, lv: 0, src: 'road', road: 1 });   // 78절 길의 불
+  if (seg.rocks) s.rocks = seg.rocks.map((o, i) => ({ id: i, x: o.x, z: o.z + dz, st: 0, t: 0 }));   // 78절 낙석
   s.L = seg.L; s.params = seg.params; s.speed = seg.speed;
   s.arenaZ = seg.arenaZ + dz; s.stopZ = s.arenaZ + 6;
   s.bossHp = seg.bossHp; s.bossRef = seg.arrive; s.refFire = e.bld ? seg.fireE : ENDLESS.fire; s.refMul = seg.refMul;
@@ -2968,7 +3011,7 @@ export function restore(o) {
   // 화염병(4단계): 화염병 줄을 연 판에만 — 아닌 판(손댄 저장)의 화염병·불 지대는 버린다. 불 지대는 숫자가 성한 것만(남은 시간이 있는 것), 비면 필드도 없게
   if (!flameOn(o)) q.sp = q.sp.filter((m) => m.k !== 'flame');
   if (o.flames !== undefined) {
-    const fl = flameOn(o) && Array.isArray(o.flames) ? o.flames.filter((f) => f && typeof f === 'object' && FLAME_KEYS.every((k) => typeof f[k] === 'number' && Number.isFinite(f[k])) && f.t > 0 && f.w > 0 && f.len > 0) : [];
+    const fl = Array.isArray(o.flames) ? o.flames.filter((f) => f && typeof f === 'object' && (flameOn(o) || f.road === 1) && FLAME_KEYS.every((k) => typeof f[k] === 'number' && Number.isFinite(f[k])) && f.t > 0 && f.w > 0 && f.len > 0) : [];   // 78절: 길의 불은 화염병 줄과 상관없이
     if (fl.length) o.flames = fl; else delete o.flames;
   }
   return o;
@@ -3543,6 +3586,7 @@ function foesUpdate(s, R) {
       emit(s, { t: 'bite', kind: f.kind, x: f.x, z: f.z });
       let cost = contactCost(f.hp);
       if (f.elite === 'bomb') { cost += Math.max(1, Math.round(q.n * FOE2.bomb.hit)); bombBlast(s, f, true); }   // 자폭 좀비(46.6): 닿으면 터진다
+      if (f.elite === 'cart' && s.endless && s.endless.bld) cartBlast(s, f);   // 78절: 수레 좀비가 닿으면 등 드럼통이 터진다(드럼통 규칙 — 반경 안 분대 3%)
       if (s.hero && s.hero.id === 'mungchi' && s.endless && s.endless.bld) cost = Math.max(1, Math.round(cost * (1 - heroVal('mungchi', 'guard', s.hero.lv))));   // 46.7 뭉치 '돌격 대형'
       if (f.slowT > s.t && fx && s.endless.bld && fx.frost) cost = Math.max(1, Math.round(cost * fx2Val('frost', fx.frost).loss));   // 빙결 Lv3+: 느려진 좀비에게 잃는 병사 −30%
       if (f.slowT > s.t && legOn(s, 'frost')) { cost = Math.max(1, Math.round(cost * (1 - frostArmor(s)))); emit(s, { t: 'shatter', x: f.x, z: f.z, r: 1.2, k: 2 }); }   // 34절 전설 '얼음 갑옷': 느려진 좀비는 닿으면 얼어 부서진다 — 61절: 안 잃던 것을 −50%(두 장 −75%)로
@@ -4274,6 +4318,12 @@ function hitProp(s, p, dmg) {
    (방패 정예도 제 피해), 반경 안의 상자·철창은 내용물째 부서진다(보상 없음 — crateLost), 반경 안의 다른 드럼통도 터진다. 폭발은 분대를 안 다친다
    (개편 판은 60절부터 분대가 '닿아서' 터뜨리면 그 전에 벽처럼 남은 체력만큼 잃는다 — propsUpdate의 'drumHit').
    'blast' { x, z, r, by, n(맞은 좀비), lost(잃은 상자·철창) } */
+/* 78절 수레 좀비의 등 드럼통: 그 자리에서 드럼통 폭발(한 번) */
+function cartBlast(s, f) {
+  if (f.cartDone) return;
+  f.cartDone = 1;
+  drumBlast(s, { id: -f.id, kind: 'drum', x0: f.x - 0.45, x1: f.x + 0.45, z: f.z, hp: 0, max: 5, alive: true, hitT: -9 }, 'shot');
+}
 function drumBlast(s, p, by) {
   const q = s.squad;
   const O = OBSTACLES.drum;
@@ -4405,6 +4455,7 @@ function hitFoe(s, f, dmg, by, tag) {
   f.hitT = s.t;
   if (f.hp > 0) return false;
   f.alive = false;
+  if (f.elite === 'cart' && bldOf(s)) cartBlast(s, f);   // 78절 수레 좀비: 등의 드럼통이 터진다
   if (s.stats.kb) { const k = tag || by || '?'; s.stats.kb[k] = (s.stats.kb[k] | 0) + 1; }
   s.stats.kills++;
   s.stats.killHp += f.max;
@@ -5134,12 +5185,40 @@ const inFire = (zn, x, z) => Math.abs(x - zn.x) < zn.w / 2 && Math.abs(z - zn.z)
 const bossInFire = (zn, b) => Math.abs(b.x - zn.x) < zn.w / 2 + BOSS_HIT && Math.abs(b.z - zn.z) < zn.len / 2;
 /* 불 지대(4단계 화염병): 틱마다 지대 안 좀비에게 d·DT(얼음불 — 빙결 효과 + 화염병 — 이면 느려진 좀비는 × (1 + v)), 보스에게는 추가 피해 예산(BONUS_CAP — hitBossBonus) 안에서.
    게이트·벽·장갑문·상자·드럼통은 태우지 않는다(좀비·보스만). 유지 시간이 다하면 사라지고, 다 사라지면 s.flames 필드도 없다 */
+/* 78절 길의 불(누구든 탄다): 분대가 처음 닿으면 hit, 닿아 있는 동안 rate/초 · 좀비 초당 최대 체력의 foe. 지나간 불은 지운다 */
+function roadFire(s, zn) {
+  const q = s.squad, F = TRAP3.fire, R = radius(q.n);
+  if (zn.z + zn.len / 2 < q.z - 12) { zn.t = 0; return; }
+  for (const f of s.foes) if (f.alive && inFire(zn, f.x, f.z)) hitFoe(s, f, f.max * F.foe * DT, 'fire');
+  const on = Math.abs(q.x - zn.x) < zn.w / 2 + hitHalf(R) * 0.6 && Math.abs(q.z - zn.z) < zn.len / 2 + SQUAD_DEPTH * R * 0.5 && (s.phase === 'run' || s.phase === 'arena');
+  if (!on || q.n <= 0) return;
+  let k = q.n * F.rate * DT;
+  if (!zn.bit) { zn.bit = 1; k += q.n * F.hit; emit(s, { t: 'fireHit', x: q.x, z: q.z }); }
+  q.fireFrac = (q.fireFrac || 0) + k;
+  const n = Math.floor(q.fireFrac);
+  if (n > 0) { q.fireFrac -= n; lose(s, n, 'fire', q.x, q.z); }
+}
+/* 78절 낙석: 분대가 warn초 앞에 오면 그림자(st 1), warn초 뒤 떨어진다(st 2) — 둘레 r의 분대 hit · 좀비 깔림 · 드럼통 터짐 */
+function rocksUpdate(s) {
+  const q = s.squad, K = TRAP3.rock, R = radius(q.n), v = Math.max(1, q.vz || s.speed || 10);
+  for (const o of s.rocks) {
+    if (o.st === 0 && o.z - q.z <= v * K.warn + 0.5 && o.z > q.z - 2) { o.st = 1; o.t = s.t + K.warn; emit(s, { t: 'rockWarn', x: o.x, z: o.z, T: K.warn }); }
+    else if (o.st === 1 && s.t >= o.t) {
+      o.st = 2;
+      emit(s, { t: 'rockFall', x: o.x, z: o.z, r: K.r });
+      for (const f of s.foes) if (f.alive && Math.hypot(f.x - o.x, f.z - o.z) < K.r + f.r) hitFoe(s, f, f.kind === 'brute' ? f.max * K.brute : f.hp + 1, 'rock');
+      for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed && Math.abs((p.x0 + p.x1) / 2 - o.x) < K.r + 0.45 && Math.abs(p.z - o.z) < K.r + 0.45) hitProp(s, p, p.hp + 1);
+      if ((s.phase === 'run' || s.phase === 'arena') && Math.abs(q.x - o.x) < K.r + hitHalf(R) && Math.abs(q.z - o.z) < K.r + SQUAD_DEPTH * R && q.n > 0) lose(s, Math.max(1, Math.round(q.n * K.hit)), 'rock', o.x, o.z);
+    }
+  }
+}
 function flamesUpdate(s) {
   const ice = fxOf(s) && comboOn(s, 'frostFlame') ? 1 + comboV('frostFlame', !!bldOf(s)) : 1;
   const b = s.boss;
   for (const zn of s.flames) {
     if (zn.follow !== undefined) { zn.x = s.squad.x; zn.z = s.squad.z + zn.follow; }   // 화염병 Lv10 따라오는 불: 지대가 분대를 따라온다
     const d = zn.d * DT;
+    if (zn.road) roadFire(s, zn);   // 78절 길의 불: 누구든 탄다
     for (const f of s.foes) if (f.alive && inFire(zn, f.x, f.z)) {
       const cryo = s.endless && s.endless.bld && relicOn(s, 'cryo');   // 77절 냉각 코일: 반대 규칙 A를 끄고, 느려진 좀비는 불에서 ×v
       if (!cryo && s.endless && s.endless.bld && PHYS.melt && (f.slowT > s.t || f.freezeT > s.t)) { f.slowT = 0; f.freezeT = 0; }
@@ -5319,6 +5398,8 @@ function specialsUpdate(s, R) {
   }
   if (s.flames) flamesUpdate(s);   // 불 지대(화염병 줄을 연 판에만 생긴다)
   pushedDrums(s);   // 73절 규칙 4
+  if (s.rocks) rocksUpdate(s);   // 78절 낙석
+  if (s.endless && s.endless.bld) for (const p of s.props) if (p.roll && p.alive && !p.passed && p.z - s.squad.z < TRAP3.roll.near && p.z > s.squad.z - 4) p.z -= p.roll * DT;   // 78절 굴러오는 드럼통
   void R;
 }
 
@@ -5397,6 +5478,10 @@ export function botTarget(s, opt = {}) {
     const gap = R + 1.2 + 0.3;
     cands.push(clamp(sp.x - gap, -EDGE, EDGE), clamp(sp.x + gap, -EDGE, EDGE));
   }
+  const roads = s.flames ? s.flames.filter((zn) => zn.road && zn.z + zn.len / 2 > q.z - 1 && zn.z - q.z < 30) : null;   // 78절 길의 불 · 낙석: 비킬 자리
+  if (roads) for (const zn of roads) cands.push(clamp(zn.x - zn.w / 2 - R - 0.3, -EDGE, EDGE), clamp(zn.x + zn.w / 2 + R + 0.3, -EDGE, EDGE));
+  const rocks = s.rocks ? s.rocks.filter((o) => o.st < 2 && o.z > q.z - 1 && o.z - q.z < 30) : null;
+  if (rocks) for (const o of rocks) cands.push(clamp(o.x - TRAP3.rock.r - R - 0.3, -EDGE, EDGE), clamp(o.x + TRAP3.rock.r + R + 0.3, -EDGE, EDGE));
   const pools = s.pools || null;
   if (pools) for (const pl of pools) {
     if (pl.hit || pl.z < q.z - 1 || pl.z - q.z > 34) continue;
@@ -5471,6 +5556,9 @@ export function botTarget(s, opt = {}) {
       const ov = overlap(at - R, at + R, sp.x - 1.2, sp.x + 1.2) / (2 * R);
       if (ov > 0) val -= Math.ceil(0.3 * ov * q.n) + 1;
     }
+    // 78절 길의 불 · 낙석: 그 자리가 불 위 · 돌 아래면 그 몫
+    if (roads) for (const zn of roads) { const ta = Math.max(0, (zn.z - zn.len / 2 - q.z) / vz); const at = moveTime(x - q.x) + 0.05 < ta ? x : q.x; if (Math.abs(at - zn.x) < zn.w / 2 + R * 0.6) val -= q.n * (TRAP3.fire.hit + TRAP3.fire.rate * zn.len / vz) + 1; }
+    if (rocks) for (const o of rocks) { const ta = Math.max(0, (o.z - q.z) / vz); const at = moveTime(x - q.x) + 0.05 < ta ? x : q.x; if (Math.abs(at - o.x) < TRAP3.rock.r + R) val -= q.n * TRAP3.rock.hit + 1; }
     // 오염 웅덩이: 닿을 때 해로운(예고가 끝났고 아직 남아 있는) 웅덩이를 그 자리에서 밟게 되나
     if (pools) for (const pl of pools) {
       if (pl.hit || pl.z < q.z - 1 || pl.z - q.z > 34) continue;
