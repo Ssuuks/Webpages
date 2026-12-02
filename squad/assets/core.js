@@ -1,4 +1,4 @@
-import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext } from './roster.js';
+import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext, RELIC_CUT } from './roster.js';
 import { CAL } from './caltable.js';
 import { CYC } from './cyctable.js';
 
@@ -2003,6 +2003,7 @@ function obstacleMarks(lv) {
    봇의 갈림길 판단(divSteer)도 이 값을 본다 */
 export function doorMul(s) {
   const D = OBSTACLES.door;
+  if (bldOf(s) && relicOn(s, 'ap')) return 1;   // 77절 철갑탄
   const fx = fxOf(s);
   let k = D.gun;
   if (fx && fx.pierce) k = Math.max(k, D.pierce);
@@ -2010,7 +2011,7 @@ export function doorMul(s) {
   return k;
 }
 /* 방패 정예가 총알에서 받는 피해 배수(관통 효과가 있으면 방패를 무시한다) */
-export const shieldMul = (s) => { const fx = fxOf(s); return fx && fx.pierce ? 1 : OBSTACLES.shield.gun; };
+export const shieldMul = (s) => { const fx = fxOf(s); return (fx && fx.pierce) || (bldOf(s) && relicOn(s, 'ap')) ? 1 : OBSTACLES.shield.gun; };   // 77절 철갑탄
 /* 드럼통 d의 폭발 반경이 소품 o(상자·철창 — x0~x1 줄)에 닿나: 드럼통 가운데에서 그 줄의 가장 가까운 점까지 */
 export function blastReach(d, o) {
   const x = (d.x0 + d.x1) / 2;
@@ -2257,7 +2258,7 @@ export const combosOn = (s) => (fxOf(s) ? comboIds(s).filter((id) => comboOn(s, 
 /* 74절(66.5): 야전 병원의 '치료된 병사가 구간마다 한 번 손실을 막는다'는 뺐다 */
 const COMBO_FIELD = false;
 export const COMBO_HALF = ['rapidRocket', 'burstFlame', 'rapidMungchi', 'cureMedic'];
-function comboHalf(s, id) { return !!bldOf(s) && relicOn(s, 'resonator') && COMBO_HALF.includes(id) && COMBOS[id].need.filter((x) => !hasPart(s, x)).length === 1; }
+function comboHalf(s, id) { return false && !!bldOf(s) && relicOn(s, 'resonator') && COMBO_HALF.includes(id) && COMBOS[id].need.filter((x) => !hasPart(s, x)).length === 1; }
 /* 짝 효과의 세기 배수: 보통 1, 공명기면 다 갖춘 짝 ×v · 하나 모자란 짝 ×half */
 export function comboK(s, id) { if (!bldOf(s) || !relicOn(s, 'resonator')) return 1; return COMBOS[id].need.every((x) => hasPart(s, x)) ? RELICS.resonator.v : RELICS.resonator.half; }
 /* 일시정지 '시너지' 칸(ENDGAME.md 23.7): 이 판의 짝마다 가진 재료·모자란 재료 */
@@ -2478,6 +2479,7 @@ export const spKindsOf = (s) => (flameOn(s) ? SP_FLAME : SP_KINDS);
    넓은 탄낭은 얻을 수 있는 탄 효과 종류(별로 열린 탄종 + 출격 탄종)가 슬롯(FX_SLOTS)보다 많을 때만 */
 export function relicFits(s, id) {
   const e = s.endless;
+  if (e.bld && RELIC_CUT.includes(id)) return false;   // 77절: 개편 판의 새 판에는 안 나온다
   if (id === 'dice' || id === 'pledge' || (RELICS[id] && RELICS[id].b2)) return !!e.bld;   // 다시 뽑기·쓰러진 특수병의 복귀·24절 새 유물은 빌드 개편 판에만 있다
   if (id === 'bag') return !e.bld;   // 수집가의 가방(알 — 판 밖 보상)은 개편 판에 안 나온다(24절)
   if (id === 'fourth') return spKindsOf(s).length > SP_MAX;
@@ -2559,12 +2561,14 @@ export function pickCard(s, i, opt) {
    - 다시 뽑기(rerollCards): 판마다 BUILD.reroll번, 대왕을 잡으면 +1. 시드·구간·몇 번째 카드·다시 뽑은 수로 정해진다(숨은 난수 없음).
    - 위험한 계약: 다음 구간 위협 ×mul, 대신 카드를 more장 더 고른다.
    - 다음 구간은 카드를 다 고른 뒤 만든다 — 개편 판의 카드는 위협 식(병력·무기 단계)에 들지 않는다 */
-function rarityOf(r, tag, seg = 1) {
+function rarityOf(r, tag, seg = 1, hoard = 1) {
   const P = tag ? BUILD.tagRare[tag] : BUILD.rare;
   const up = Math.min(BUILD.legendMax, BUILD.legendUp * Math.max(0, seg - 6));   // 후반일수록 전설 확률이 오른다(일반에서 — 정예·대왕 첫 장은 희귀에서)
-  const c = Math.max(0, P[0] - (P[0] > 0 ? up : 0)), rr = P[1] - (P[0] > 0 ? 0 : up);
+  let c = Math.max(0, P[0] - (P[0] > 0 ? up : 0)), rr = P[1] - (P[0] > 0 ? 0 : up);
+  if (hoard > 1) { const lg = Math.max(0, 1 - c - rr) * hoard; rr *= hoard; c = Math.max(0, 1 - rr - lg); }   // 77절 보물 자루: 희귀 · 전설 ×hoard
   return r < c ? 1 : r < c + rr ? 2 : 3;
 }
+export const rarityOfT = rarityOf;   // 시험용(77절 보물 자루)
 /* 시험용: 지금 정예·대왕 뒤라면 뜰 유물 카드(개편 판) */
 export const relicOfferFor = (s) => relicOfferB(s);
 function relicOfferB(s) {
@@ -2610,7 +2614,7 @@ function makeOffer3(s) {
     const rr = rand(gr);   // 자리마다 하나씩 굴린다 — 총 카드도 굴려서 자리가 밀리지 않게
     const useTag = first && firstOffer && c.k !== 'gun';   // 정예·대왕 뒤 첫 카드의 첫 (총이 아닌) 장만 희귀 이상
     if (useTag) { first = false; tagIdx = out.length; }
-    c.n = c.k === 'gun' ? 1 + (tag ? 1 : 0) : rarityOf(rr, useTag ? tag : '', e.seg);   // 총 카드는 ★ +1(정예·대왕 뒤 +2) — 강화가 없다. 정예·대왕 뒤 첫 카드의 첫 장(총이 아닌)만 희귀 이상(tagRare)
+    c.n = c.k === 'gun' ? 1 + (tag ? 1 : 0) : rarityOf(rr, useTag ? tag : '', e.seg, relicOn(s, 'hoard') ? RELICS.hoard.v : 1);   // 총 카드는 ★ +1(정예·대왕 뒤 +2) — 강화가 없다. 정예·대왕 뒤 첫 카드의 첫 장(총이 아닌)만 희귀 이상(tagRare)
     const id = c.k === 'unit' ? c.u : c.k === 'fx' ? c.a : '';
     if (id && combosBy(s, id).length) c.syn = true;
     out.push(c);
@@ -2728,7 +2732,7 @@ function spBack(s) {
   B.down = [];
   for (const d of down) {
     if (q.sp.some((m) => m.k === d.k) || q.sp.length >= spMax(s) || q.n < spEscort(s) * (q.sp.length + 1)) continue;
-    const back = relicOn(s, 'pledge') ? 1 : BUILD.spBack;   // 부활 서약(유물): 제 레벨로
+    const back = relicOn(s, 'pledge') || relicOn(s, 'guard') ? 1 : BUILD.spBack;   // 부활 서약 · 근위대(77절): 제 레벨로
     const lv = Math.max(1, Math.floor(d.lv * back));
     q.sp.push({ id: s.nextId++, k: d.k, cd: 0.6, lv });
     emit(s, { t: 'spGet', k: d.k, via: 'back', lv, x: q.x, z: q.z });
@@ -3081,7 +3085,15 @@ function lose(s, k, cause, x, z, sub) {
     if (!B || MED_CAUSE.has(cause)) q.pool += real * Math.min(1, share + mLeg);
     else if (bori && sub !== 'stomp') q.pool += real * Math.min(1, bori);   // 56절: 의무병이 못 살리는 손실(톱날 · 벽 · 상자 · 독안개 · 웅덩이)도 보리는 되살린다   // 55절: 개편 판은 좀비 · 보스에게 잃은 병사만 되살린다(Lv5 '소생' +30%p는 '방역'으로 바뀌었다)
   }
-  if (soft && q.sp.length && (sub === 'slam' || real >= Math.max(3, Math.ceil(0.15 * before)))) spDrop(s, 'hit');
+  if (soft && q.sp.length && (sub === 'slam' || real >= Math.max(3, Math.ceil(0.15 * before)))) {
+    const e2 = s.endless;
+    if (B && relicOn(s, 'guard') && (e2.guardSeg !== e2.seg ? (e2.guardSeg = e2.seg, e2.guardN = 0, true) : true) && e2.guardN < RELICS.guard.n) {   // 77절 근위대: 특수병 대신 호위 병사
+      e2.guardN++;
+      const k2 = Math.min(q.n - 1, RELICS.guard.men);
+      if (k2 > 0) q.n -= k2;
+      emit(s, { t: 'relicUse', id: 'guard', n: k2, x: q.x, z: q.z });
+    } else spDrop(s, 'hit');
+  }
   escort(s);
 }
 
@@ -3147,7 +3159,7 @@ function addSpecial(s, k, via, x, z, mul = 0) {
     return;
   }
   const on = combosBy(s, k);   // 2단계 판: 이 특수병으로 켜지는 시너지(1단계·캠페인 판은 늘 빈 목록)
-  q.sp.push({ id: s.nextId++, k, cd: 0.6, lv: 1 });
+  q.sp.push({ id: s.nextId++, k, cd: 0.6, lv: bldOf(s) && relicOn(s, 'fourth') && q.sp.length === SP_MAX ? RELICS.fourth.lv : 1 });   // 77절: 넷째는 Lv2(표 3)로
   s.stats.spGot++;
   emit(s, { t: 'spGet', k, via, x: x ?? q.x, z: z ?? q.z });
   if (h && HEROES[h.id].match === k) chargeHero(s, 0.25);
@@ -3188,7 +3200,7 @@ export function step(s, input) {
     if (dir && Math.sign(q.vx) !== dir && q.vx !== 0) q.vx += dir * 60 * DT;   // 방향 전환은 더 빠르게
   }
   const xPrev = q.x;
-  q.x += q.vx * DT;
+  q.x += q.vx * DT * (s.endless && s.endless.bld && relicOn(s, 'boots') ? (q.boost ? RELICS.boots.pad : RELICS.boots.v) : 1);   // 77절 강행군 장화
   // 보스전 내려찍기 예고 중(3단계, F2): 맞는 범위(빨간 띠) 밖에 있던 분대는 그 가장자리에서 멈춘다 — 밖에서 안으로 걸어 들어가지 않는다.
   // 꾹 누르기로 피한 뒤 보스 쪽으로 되돌아오다 넘쳐 다시 맞는 일을 막는다. 안에 있던 분대가 빠져나가는 것은 막지 않는다
   if (s.boss && s.boss.slam && s.boss.hp > 0) {
@@ -3460,7 +3472,7 @@ function sawsUpdate(s, R) {
       const bit = f.sawB || (f.sawB = []);
       let d = f.max * PHYS.sawRate * DT;
       if (!bit.includes(w.id)) { bit.push(w.id); d += f.max * PHYS.sawBite; emit(s, { t: 'sawFoe', x: f.x, z: f.z }); }
-      hitFoe(s, f, d, 'saw');
+      hitFoe(s, f, relicOn(s, 'resonator') ? d * RELICS.resonator.v : d, 'saw');
     }
     if (touches(w.x - q.x, w.z - q.z, hitHalf(R), SQUAD_DEPTH * R, w.w / 2, SAW_HD)) {
       if (wardBlock(s, 'saw', w.id, w.x, w.z)) continue;   // 방패막(유물): 구간마다 처음 닿은 톱날 하나
@@ -3882,7 +3894,7 @@ function bulletsUpdate(s) {
   const gWall = gw ? gw.wall : 1, gCrate = gw && gw.crate ? gw.crate : 1;   // 58절: 총의 벽·장갑문 · 상자·철창 배수 — 산탄총 ×2.5~ · ×1.5, 저격총은 화력 D의 obst(총알 피해 배수를 되돌린다)
   const gateK = B2 && B2.cure ? fx2Val('cure', B2.cure).gate : 1;   // 치료 Lv3+: 덧셈 칸 쏘아 올리는 폭 +25%(24절)
   const hornOff = !!(s.endless && s.endless.bld);   // 46.7: 개편 판의 돌격 나팔(총알 b.hm)은 덧셈 칸에 안 든다
-  const acidArm = !!(B2 && B2.acid && fx2Val('acid', B2.acid).arm);   // 부식 Lv4+: 장갑·방패도 제 피해
+  const acidArm = !!(B2 && B2.acid && fx2Val('acid', B2.acid).arm) || !!(B2 && relicOn(s, 'ap'));   // 부식 Lv4+ · 철갑탄(77절): 장갑·방패도 제 피해
   const acidBoss = B2 && B2.acid && fx2Val('acid', B2.acid).melt;   // 부식 Lv5: 보스는 겹마다 받는 총알 피해 +boss
   let w = 0;
   for (let i = 0; i < list.length; i++) {
@@ -4250,7 +4262,7 @@ function hitProp(s, p, dmg) {
   else if (p.kind === 'drum') drumBlast(s, p, 'shot');
   else openCrate(s, p);
   if ((p.kind === 'wall' || p.kind === 'door') && bldOf(s) && s.endless.fx && s.endless.fx.acid) acidPool(s, (p.x0 + p.x1) / 2, p.z);   // 산성 웅덩이(부식 Lv10)
-  if ((p.kind === 'wall' || p.kind === 'door') && relicOn(s, 'charge') && bldOf(s)) {   // 폭약 배낭(24절): 무너진 벽이 터져 둘레 좀비에게 벽 최대 체력의 v
+  if ((p.kind === 'wall' || p.kind === 'door') && (relicOn(s, 'charge') || relicOn(s, 'powder')) && bldOf(s)) {   // 폭약 배낭(24절) · 화약 전문가(77절): 무너진 벽이 터져 둘레 좀비에게 벽 최대 체력의 v
     const C = RELICS.charge, x = (p.x0 + p.x1) / 2, r2 = C.r * C.r;
     const ev = { t: 'blast', x, z: p.z, r: C.r, by: 'charge', n: 0, lost: 0 };
     emit(s, ev);
@@ -4266,19 +4278,20 @@ function drumBlast(s, p, by) {
   const q = s.squad;
   const O = OBSTACLES.drum;
   p.alive = false;
-  const x = (p.x0 + p.x1) / 2, r2 = O.r * O.r;
+  const Or = O.r * (bldOf(s) && relicOn(s, 'powder') ? RELICS.powder.r : 1);   // 77절 화약 전문가: 반경 ×1.3
+  const x = (p.x0 + p.x1) / 2, r2 = Or * Or;
   const dmg = O.dmg * dps(q.n, q.tier, s.fireLv) * heroDmg(s);
-  const e = { t: 'blast', x, z: p.z, r: O.r, by, n: 0, lost: 0 };
+  const e = { t: 'blast', x, z: p.z, r: Or, by, n: 0, lost: 0 };
   emit(s, e);
   for (const f of s.foes) {
     if (!f.alive) continue;
     const dx = f.x - x, dz = f.z - p.z;
     if (dx * dx + dz * dz > r2) continue;
     e.n++;
-    if (s.endless && s.endless.bld && PHYS.blast) blastFoe(s, f, x, p.z, O.r, dmg, 'drum'); else hitFoe(s, f, dmg, 'drum');
+    if (s.endless && s.endless.bld && PHYS.blast) blastFoe(s, f, x, p.z, Or, dmg, 'drum'); else hitFoe(s, f, dmg, 'drum');
   }
   if (s.endless && s.endless.bld && PHYS.blast) {
-    blastWorld(s, x, p.z, O.r, dmg, 'drum', p);
+    blastWorld(s, x, p.z, Or, dmg, 'drum', p);
     const R = radius(q.n);
     if (by !== 'touch' && PHYS.near > 0 && (s.phase === 'run' || s.phase === 'arena') && Math.abs(x - q.x) < O.r + hitHalf(R) && Math.abs(p.z - q.z) < O.r + SQUAD_DEPTH * R) { const k = Math.max(1, Math.round(q.n * PHYS.near)); e.near = k; lose(s, k, 'drum', x, p.z); }
     return;
@@ -4314,7 +4327,7 @@ function blastWorld(s, x, z, r, d, src, exceptProp) {
 function blastFoe(s, o, x, z, r, d, by, tag) {
   const B = s.endless && s.endless.bld && PHYS.blast;
   if (B && PHYS.shatter > 1 && o.freezeT > s.t) { d *= PHYS.shatter; emit(s, { t: 'shatter', x: o.x, z: o.z, r: 0.8, k: 1 }); }
-  const kill = hitFoe(s, o, d, by, tag);
+  const kill = hitFoe(s, o, B && relicOn(s, 'resonator') ? d * RELICS.resonator.v : d, by, tag);   // 77절 공명기: 맞물림 ×1.3
   if (B && !kill && o.alive && PHYS.push > 0 && o.kind !== 'brute') {
     const dx = o.x - x, dz = o.z - z, dd = Math.hypot(dx, dz);
     if (dd > 0.05) { const m = PHYS.push * Math.max(0, 1 - dd / r); o.x = clamp(o.x + (dx / dd) * m, -4.6, 4.6); o.z += (dz / dd) * m; o.pushT = s.t + 0.6; }
@@ -5128,8 +5141,9 @@ function flamesUpdate(s) {
     if (zn.follow !== undefined) { zn.x = s.squad.x; zn.z = s.squad.z + zn.follow; }   // 화염병 Lv10 따라오는 불: 지대가 분대를 따라온다
     const d = zn.d * DT;
     for (const f of s.foes) if (f.alive && inFire(zn, f.x, f.z)) {
-      if (s.endless && s.endless.bld && PHYS.melt && (f.slowT > s.t || f.freezeT > s.t)) { f.slowT = 0; f.freezeT = 0; }
-      hitFoe(s, f, ice > 1 && f.slowT > s.t ? d * ice : d, 'flame', zn.src);
+      const cryo = s.endless && s.endless.bld && relicOn(s, 'cryo');   // 77절 냉각 코일: 반대 규칙 A를 끄고, 느려진 좀비는 불에서 ×v
+      if (!cryo && s.endless && s.endless.bld && PHYS.melt && (f.slowT > s.t || f.freezeT > s.t)) { f.slowT = 0; f.freezeT = 0; }
+      hitFoe(s, f, (ice > 1 && f.slowT > s.t ? d * ice : d) * (cryo && f.slowT > s.t ? RELICS.cryo.v : 1), 'flame', zn.src);
     }
     if (s.endless && s.endless.bld && PHYS.fire) for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed && p.fuse == null && Math.abs((p.x0 + p.x1) / 2 - zn.x) < zn.w / 2 + (p.x1 - p.x0) / 2 && Math.abs(p.z - zn.z) < zn.len / 2) { p.fuse = s.t + PHYS.fuse; }
     if (b && b.hp > 0 && bossInFire(zn, b)) hitBossBonus(s, d, 'flame', zn.src);
