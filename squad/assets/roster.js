@@ -356,7 +356,7 @@ export const COMBO_IDS = Object.keys(COMBOS);
    - shield 방패 정예(셋째 정예, 청록): 정면 총알 피해 gun배 — 관통 효과가 있으면 제 피해. 작렬 둘레·저격·로켓·영웅 스킬·드럼통은 제 피해 */
 export const OBSTACLES = {
   door: { name: '장갑문', hp: 0.6, gun: 0.5, pierce: 1, burst: 1.5, rocket: 1.5, text: () => `보통 총알은 ${apc(OBSTACLES.door.gun)}%만 들어가요. 관통·작렬·로켓이 잘 뚫어요` },
-  drum: { name: '폭발 드럼통', r: 2.5, dmg: 1.5, text: () => `쏘면 터져서 둘레 ${OBSTACLES.drum.r}m 좀비를 날려요. 옆 상자도 같이 부서지고, 닿으면 터지며 남은 체력만큼 잃어요` },   // 60절: 닿으면 벽처럼(개편 판)
+  drum: { name: '폭발 드럼통', r: 2.5, dmg: 1.5, text: () => `쏘면 터져서 둘레 ${OBSTACLES.drum.r}m의 좀비 · 벽 · 드럼통 · 상자를 쳐요(상자는 열려요). 바로 옆에서 터지면 병력 3%, 닿으면 터지며 남은 체력만큼 잃어요` },   // 60절: 닿으면 벽처럼(개편 판)
   shield: { name: '방패 정예', gun: 0.3, color: '#3FE0D0', text: () => `정면 총알을 ${apc(1 - OBSTACLES.shield.gun)}% 막아요. 관통·작렬·저격·로켓은 그대로 들어가요` },
 };
 export const OBSTACLE_IDS = Object.keys(OBSTACLES);

@@ -11,6 +11,10 @@ import { CYC } from './cyctable.js';
      일반·쉼 레벨의 보스는 기준 병력 × m, 어려움·매우 어려움은 기준 봇(스킬·상자·특수병을 다 쓰는)이 겨우 이기는 체력 H*에서 여유를 뺀다. */
 
 export const DT = 1 / 60;
+/* 물리 규칙(개편 판만 — ENDGAME.md 66.3 · 66.4 · 72절): 1 blast 폭발은 둘레 모든 것(벽 ×wall · 장갑문 · 드럼통 연쇄 · 상자 · 철창(연다) · 보스 — 추가 피해 예산), push 살아남은 좀비를 밀기(m),
+   near 드럼통 폭발이 반경 안 분대에(병력 몫 — 자폭 좀비와 같이), 2 fire 불 → 드럼통(fuse초 심지), A melt 불이 느려짐 · 얼어붙음을 지운다, B shatter 얼어붙은 좀비는 폭발 ×.
+   saw(3 — 톱날이 좀비도: sawBite 처음 · sawRate 초당, 그 좀비 최대 체력의 몫) · snipe(5 — 저격에도 탄 효과)는 다음 단계에서 켠다(0 = 꺼짐), syn 짝 세기(1 = 지금 값) */
+export const PHYS = { blast: 1, wall: 1.5, push: 0.8, near: 0.03, fire: 1, fuse: 1, melt: 1, saw: 0, sawBite: 0.5, sawRate: 1.5, snipe: 0, shatter: 2, syn: 1 };
 export const ROAD = 5;            // 도로 반폭
 export const EDGE = 4.4;          // 분대 중심이 갈 수 있는 끝
 export const SOLDIER_HP = 10;     // 부딪히면 남은 체력 10마다 병사 1명을 잃는다
@@ -3439,6 +3443,14 @@ function sawsUpdate(s, R) {
     w.x += w.dir * w.spd * DT;
     if (w.x > w.xb) { w.x = w.xb; w.dir = -1; }
     if (w.x < w.xa) { w.x = w.xa; w.dir = 1; }
+    if (B && PHYS.saw) for (const f of s.foes) {   // 톱날은 좀비도 벤다
+      if (!f.alive || f.kind === 'spit' || Math.abs(f.z - w.z) > 2) continue;
+      if (!touches(w.x - f.x, w.z - f.z, f.r * FOE_HX, f.r, w.w / 2, SAW_HD)) continue;
+      const bit = f.sawB || (f.sawB = []);
+      let d = f.max * PHYS.sawRate * DT;
+      if (!bit.includes(w.id)) { bit.push(w.id); d += f.max * PHYS.sawBite; emit(s, { t: 'sawBite', n: 0, x: f.x, z: f.z, foe: 1 }); }
+      hitFoe(s, f, d, 'saw');
+    }
     if (touches(w.x - q.x, w.z - q.z, hitHalf(R), SQUAD_DEPTH * R, w.w / 2, SAW_HD)) {
       if (wardBlock(s, 'saw', w.id, w.x, w.z)) continue;   // 방패막(유물): 구간마다 처음 닿은 톱날 하나
       if (B && !w.bit && q.n > 0) {   // 49절: 처음 닿는 순간 한 입 — 스치기만 해도, 가속돼 빨리 지나가도 이만큼은 잃는다
@@ -3518,7 +3530,7 @@ function foesUpdate(s, R) {
         const sh = (enhN(s, 'frost', 'r') ? ENH.frost.rare.v * enhV(s, 'frost', 'r') : 0) + fx2Val('frost', fx.frost).shatter;
         if (sh > 0) { fxBoom(s, f.x, f.z, 1.6, f.max * sh, f); emit(s, { t: 'shatter', x: f.x, z: f.z, r: 1.6, k: enhN(s, 'frost', 'r') }); }   // 그림: 얼음 조각
       }
-      if (medic && s.squad.n > 0) { s.stats.healed += cost; gain(s, cost, q.x, q.z, 'heal'); emit(s, { t: 'heal', n: cost, x: q.x, z: q.z }); }   // 응급 얼음(빙결 + 의무병): 느려진 좀비에게 잃은 병사는 바로 돌아온다
+      if (medic && s.squad.n > 0) { const hc = Math.max(1, Math.round(cost * PHYS.syn)); s.stats.healed += hc; gain(s, hc, q.x, q.z, 'heal'); emit(s, { t: 'heal', n: hc, x: q.x, z: q.z }); }   // 응급 얼음(빙결 + 의무병): 느려진 좀비에게 잃은 병사는 바로 돌아온다
       continue;
     }
     if (f.z < q.z - 4) f.alive = false;   // 지나쳐 갔다
@@ -3576,8 +3588,9 @@ function bombBlast(s, f, touch) {
     const dx = o.x - f.x, dz = o.z - f.z;
     if (dx * dx + dz * dz > r2) continue;
     e.n++;
-    hitFoe(s, o, dmg, 'drum', 'bomb');
+    blastFoe(s, o, f.x, f.z, B.r, dmg, 'drum', 'bomb');
   }
+  blastWorld(s, f.x, f.z, B.r, dmg, 'bomb');
   if (!touch && !hornSafe && (s.phase === 'run' || s.phase === 'arena') && Math.abs(f.x - q.x) < B.r + hitHalf(R) && Math.abs(f.z - q.z) < B.r + SQUAD_DEPTH * R) {
     const k = Math.max(1, Math.round(q.n * B.near));
     e.near = k;
@@ -4188,9 +4201,10 @@ function fxSplash(s, b, f, near, v) {
     if (!o.alive || o === f) continue;
     const dx = o.x - f.x, dz = o.z - f.z;
     if (dx * dx + dz * dz > r2) continue;
-    hitFoe(s, o, b.dmg * v.splash * lk, 'gun', 'splash');
+    blastFoe(s, o, f.x, f.z, v.r, b.dmg * v.splash * lk, 'gun', 'splash');
     n++;
   }
+  blastWorld(s, f.x, f.z, v.r, b.dmg * v.splash * lk, 'splash');
   if (n || leg) emit(s, { t: 'splash', x: f.x, z: f.z, r: v.r, n, pull: leg ? v.r * 2 : 0 });
   const rb = enhV(s, 'burst', 'r');
   if (rb && (!s.flames || s.flames.length < 12)) {   // 희귀 강화 '불씨 폭발': 폭발한 자리에 잠깐 불
@@ -4229,7 +4243,8 @@ function hitProp(s, p, dmg) {
     const C = RELICS.charge, x = (p.x0 + p.x1) / 2, r2 = C.r * C.r;
     const ev = { t: 'blast', x, z: p.z, r: C.r, by: 'charge', n: 0, lost: 0 };
     emit(s, ev);
-    for (const f of s.foes) { if (!f.alive) continue; const dx = Math.max(0, Math.abs(f.x - x) - (p.x1 - p.x0) / 2), dz = f.z - p.z; if (dx * dx + dz * dz > r2) continue; ev.n++; hitFoe(s, f, (p.max || 0) * C.v, 'drum'); }
+    for (const f of s.foes) { if (!f.alive) continue; const dx = Math.max(0, Math.abs(f.x - x) - (p.x1 - p.x0) / 2), dz = f.z - p.z; if (dx * dx + dz * dz > r2) continue; ev.n++; blastFoe(s, f, x, p.z, C.r, (p.max || 0) * C.v, 'drum'); }
+    blastWorld(s, x, p.z, C.r, (p.max || 0) * C.v, 'charge', p);
   }
 }
 /* 폭발 드럼통이 터진다(쏴서·로켓·분대가 닿아서·옆 드럼통이 터져서 — by 'shot'|'touch'|'chain'): 반경 r 안(가운데 거리)의 좀비에게 지금 분대 화력 × dmg초 몫
@@ -4249,7 +4264,13 @@ function drumBlast(s, p, by) {
     const dx = f.x - x, dz = f.z - p.z;
     if (dx * dx + dz * dz > r2) continue;
     e.n++;
-    hitFoe(s, f, dmg, 'drum');
+    if (s.endless && s.endless.bld && PHYS.blast) blastFoe(s, f, x, p.z, O.r, dmg, 'drum'); else hitFoe(s, f, dmg, 'drum');
+  }
+  if (s.endless && s.endless.bld && PHYS.blast) {
+    blastWorld(s, x, p.z, O.r, dmg, 'drum', p);
+    const R = radius(q.n);
+    if (by !== 'touch' && PHYS.near > 0 && (s.phase === 'run' || s.phase === 'arena') && Math.abs(x - q.x) < O.r + hitHalf(R) && Math.abs(p.z - q.z) < O.r + SQUAD_DEPTH * R) { const k = Math.max(1, Math.round(q.n * PHYS.near)); e.near = k; lose(s, k, 'drum', x, p.z); }
+    return;
   }
   for (const o of s.props) {
     if (!o.alive || o.passed || !blastReach(p, o)) continue;
@@ -4265,6 +4286,30 @@ function drumBlast(s, p, by) {
 const FX_CHAIN_MAX = 12;
 let fxChainN = 0;
 /* 터짐(저격수 Lv10·작렬 Lv10 따위): 둘레 r의 좀비에게 d(그 좀비들이 죽으면 또 터질 수 있다 — 한 번에 FX_CHAIN_MAX까지) */
+/* 폭발이 둘레의 벽·장갑문·드럼통·상자·철창(연다)·보스(추가 피해 예산)에도. 좀비 쪽은 blastFoe(밀기 · 얼음 깨짐) */
+function blastWorld(s, x, z, r, d, src, exceptProp) {
+  if (!PHYS.blast || !(s.endless && s.endless.bld)) return;
+  for (const p of s.props) {
+    if (!p.alive || p.passed || p === exceptProp) continue;
+    const dx = Math.max(0, p.x0 - x, x - p.x1), dz = p.z - z;
+    if (dx * dx + dz * dz > r * r) continue;
+    const k = p.kind === 'wall' ? PHYS.wall : p.kind === 'door' ? PHYS.wall * OBSTACLES.door.burst : 1;
+    hitProp(s, p, d * k);
+  }
+  const b = s.boss;
+  if (src !== 'rocketB' && b && b.hp > 0 && Math.abs(b.z - 1 - z) < r + 1 && Math.abs(b.x - x) < r + b.r) hitBossBonus(s, d, 'boom', src);
+}
+/* 폭발이 좀비 o에게: 얼어붙은 좀비는 ×shatter, 살아남으면 가운데에서 밀려난다(push × (1 − 거리/r)) */
+function blastFoe(s, o, x, z, r, d, by, tag) {
+  const B = s.endless && s.endless.bld && PHYS.blast;
+  if (B && PHYS.shatter > 1 && o.freezeT > s.t) { d *= PHYS.shatter; emit(s, { t: 'shatter', x: o.x, z: o.z, r: 0.8, k: 1 }); }
+  const kill = hitFoe(s, o, d, by, tag);
+  if (B && !kill && o.alive && PHYS.push > 0 && o.kind !== 'brute') {
+    const dx = o.x - x, dz = o.z - z, dd = Math.hypot(dx, dz);
+    if (dd > 0.05) { const m = PHYS.push * Math.max(0, 1 - dd / r); o.x = clamp(o.x + (dx / dd) * m, -4.6, 4.6); o.z += (dz / dd) * m; }
+  }
+  return kill;
+}
 function fxBoom(s, x, z, r, d, except) {
   if (fxChainN >= FX_CHAIN_MAX) return 0;
   const r2 = r * r;
@@ -4275,8 +4320,9 @@ function fxBoom(s, x, z, r, d, except) {
     const dx = o.x - x, dz = o.z - z;
     if (dx * dx + dz * dz > r2) continue;
     n++;
-    hitFoe(s, o, d, 'chain', 'pop');
+    blastFoe(s, o, x, z, r, d, 'chain', 'pop');
   }
+  blastWorld(s, x, z, r, d, 'pop');
   fxChainN--;
   if (n) emit(s, { t: 'splash', x, z, r, n });
   return n;
@@ -4284,13 +4330,14 @@ function fxBoom(s, x, z, r, d, except) {
 function fxDeath(s, f, by) {
   const fx = s.endless.fx;
   if (by === 'flame' && comboOn(s, 'burstFlame') && fxChainN < FX_CHAIN_MAX) {   // 기름불(작렬 + 화염병): 불 지대에서 죽은 좀비가 터진다
-    const C2 = COMBOS.burstFlame, r2 = C2.r * C2.r, d = f.max * C2.v * comboK(s, 'burstFlame');
+    const C2 = COMBOS.burstFlame, r2 = C2.r * C2.r, d = f.max * C2.v * comboK(s, 'burstFlame') * PHYS.syn;
     fxChainN++;
     for (const o of s.foes) {
       if (!o.alive || o === f) continue;
       const dx = o.x - f.x, dz = o.z - f.z;
-      if (dx * dx + dz * dz <= r2) hitFoe(s, o, d, 'chain', 'burst');
+      if (dx * dx + dz * dz <= r2) blastFoe(s, o, f.x, f.z, C2.r, d, 'chain', 'burst');
     }
+    blastWorld(s, f.x, f.z, C2.r, d, 'burst');
     fxChainN--;
     emit(s, { t: 'splash', x: f.x, z: f.z, r: C2.r, n: 1 });
   }
@@ -4305,10 +4352,11 @@ function fxDeath(s, f, by) {
       const dx = o.x - f.x, dz = o.z - f.z;
       if (dx * dx + dz * dz > r2) continue;
       n++;
-      hitFoe(s, o, d, 'chain', 'burst');
+      blastFoe(s, o, f.x, f.z, v.r, d, 'chain', 'burst');
     }
+    if (PHYS.blast) blastWorld(s, f.x, f.z, v.r, d, 'burst');
     fxChainN--;
-    if (v.evo2 || bLeg) {   // 작렬 Lv10 · 전설 강화: 연쇄 폭발이 벽·보스에도 든다
+    if (!(PHYS.blast && bldOf(s)) && (v.evo2 || bLeg)) {   // 72절: 개편 판은 규칙 1(blastWorld)이 벽 · 보스를 맡는다   // 작렬 Lv10 · 전설 강화: 연쇄 폭발이 벽·보스에도 든다
       for (const p of s.props) if (p.alive && !p.passed && (p.kind === 'wall' || p.kind === 'door') && Math.abs(p.z - f.z) < v.r && overlap(f.x - v.r, f.x + v.r, p.x0, p.x1) > 0) hitProp(s, p, d);
       const bo = s.boss;
       if (bo && bo.hp > 0 && Math.abs(bo.z - 1 - f.z) < v.r + 1 && Math.abs(bo.x - f.x) < v.r + bo.r) hitBossBonus(s, d, 'boom', 'burst');
@@ -4958,10 +5006,14 @@ function snipe(s, dmg, src, big = 1, boom = false) {
   if (big > 1 && (t.kind === 'boss' || (t.kind === 'foe' && (t.o.elite || t.o.kind === 'brute' || t.o.kind === 'spit')))) dmg *= big;
   const dmgAt = (o) => (ice > 1 && o.slowT > s.t ? dmg * ice : dmg);
   if (t.kind === 'foe') {
-    x1 = t.o.x; z1 = t.o.z; kill = hitFoe(s, t.o, fx ? dmgAt(t.o) : dmg, src === 'hero' ? 'hero' : 'sniper');
+    x1 = t.o.x; z1 = t.o.z;
+    const hp0 = t.o.hp, dUse = fx ? dmgAt(t.o) : dmg;
+    kill = hitFoe(s, t.o, dUse, src === 'hero' ? 'hero' : 'sniper');
+    const fxs = s.endless && s.endless.bld && PHYS.snipe && fxOf(s);
+    if (fxs && Object.keys(fxs).length) { fxHit2(s, { dmg: Math.min(dUse, Math.max(0, hp0)), x: x1, z: z1, d: 0, r: 20 }, t.o, s.foes, fxs); }
     if (!kill && src === 'sniper' && legOn(s, 'sniper')) { t.o.markT = s.t + ENH.sniper.legend.T; emit(s, { t: 'mark', id: t.o.id }); }   // 34절 전설 '약점 표시'
     if (!kill && fx && t.o.acid > 0 && bldOf(s) && fx.acid && comboOn(s, 'acidSniper')) {   // 녹이는 저격(부식 + 저격수): 쌓인 부식을 한 번에
-      const left = t.o.acid * acidPer(s) * Math.max(0, t.o.acT - s.t);
+      const left = t.o.acid * acidPer(s) * Math.max(0, t.o.acT - s.t) * PHYS.syn;
       t.o.acid = 0;
       kill = hitFoe(s, t.o, left, 'sniper');
       emit(s, { t: 'melt', x: x1, z: z1 });
@@ -4978,7 +5030,7 @@ function snipe(s, dmg, src, big = 1, boom = false) {
     for (let k = 0; k < nThru; k++) {
       const g = snipeThru(s, from, fx1, fz1);
       if (!g) break;
-      const gk = hitFoe(s, g, dmgAt(g), 'sniper');
+      const gk = hitFoe(s, g, dmgAt(g) * PHYS.syn, 'sniper');
       emit(s, { t: 'snipe', x0: fx1, z0: fz1, x1: g.x, z1: g.z, src, kill: gk, thru: true });
       if (boom && gk && nThru > 1) fxBoom(s, g.x, g.z, 1.6, g.max * SP_EVO2.sniper.v, g);   // 전설: 뚫린 표적도 터진다
       from = g; fx1 = g.x; fz1 = g.z;
@@ -5064,12 +5116,17 @@ function flamesUpdate(s) {
   for (const zn of s.flames) {
     if (zn.follow !== undefined) { zn.x = s.squad.x; zn.z = s.squad.z + zn.follow; }   // 화염병 Lv10 따라오는 불: 지대가 분대를 따라온다
     const d = zn.d * DT;
-    for (const f of s.foes) if (f.alive && inFire(zn, f.x, f.z)) hitFoe(s, f, ice > 1 && f.slowT > s.t ? d * ice : d, 'flame', zn.src);
+    for (const f of s.foes) if (f.alive && inFire(zn, f.x, f.z)) {
+      if (s.endless && s.endless.bld && PHYS.melt && (f.slowT > s.t || f.freezeT > s.t)) { f.slowT = 0; f.freezeT = 0; }
+      hitFoe(s, f, ice > 1 && f.slowT > s.t ? d * ice : d, 'flame', zn.src);
+    }
+    if (s.endless && s.endless.bld && PHYS.fire) for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed && p.fuse == null && Math.abs((p.x0 + p.x1) / 2 - zn.x) < zn.w / 2 + (p.x1 - p.x0) / 2 && Math.abs(p.z - zn.z) < zn.len / 2) { p.fuse = s.t + PHYS.fuse; }
     if (b && b.hp > 0 && bossInFire(zn, b)) hitBossBonus(s, d, 'flame', zn.src);
     zn.t -= DT;
   }
   s.flames = s.flames.filter((zn) => zn.t > 1e-9);
   if (!s.flames.length) delete s.flames;
+  if (s.endless && s.endless.bld && PHYS.fire) for (const p of s.props) if (p.kind === 'drum' && p.alive && p.fuse != null && p.fuse <= s.t) hitProp(s, p, p.hp + 1);
 }
 
 /* 개편 판의 특수병 한 번(쿨다운이 찼을 때): 위력 ×BUILD.spDmg × spLv^(Lv−1), Lv5 고유 능력(SP_EVO), 시너지(속사 포격) */
@@ -5198,7 +5255,7 @@ function specialsUpdate(s, R) {
       rk.t -= DT;
       if (rk.t > 0) continue;
       const zapFrom = [];
-      for (const f of s.foes) if (f.alive && Math.abs(f.x - rk.x) < rk.r + f.r && Math.abs(f.z - rk.z) < rk.r + f.r) { hitFoe(s, f, rk.ice && f.slowT > s.t ? rk.dmg * rk.ice : rk.dmg, 'rocket'); if (zapFrom.length < 6) zapFrom.push(f); }
+      for (const f of s.foes) if (f.alive && Math.abs(f.x - rk.x) < rk.r + f.r && Math.abs(f.z - rk.z) < rk.r + f.r) { blastFoe(s, f, rk.x, rk.z, rk.r + f.r, rk.ice && f.slowT > s.t ? rk.dmg * rk.ice : rk.dmg, 'rocket'); if (zapFrom.length < (PHYS.syn < 1 ? 3 : 6)) zapFrom.push(f); }
       if (zapFrom.length && s.endless && s.endless.bld && s.endless.fx && s.endless.fx.shock && comboOn(s, 'shockRocket')) {   // 폭풍 포격(전격 + 로켓병): 폭발 안 좀비마다 사슬 한 번
         const v = fx2Val('shock', s.endless.fx.shock), r2 = v.r * v.r, d = rk.dmg * v.chain * comboK(s, 'shockRocket');
         for (const f of zapFrom) {

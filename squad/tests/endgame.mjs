@@ -4107,7 +4107,7 @@ test('Lv10 2차 진화(개편 판): 관통 벽 너머 · 작렬 벽·보스 연�
   assert.deepEqual([thru(9), thru(10) > 0], [0, true]);
   // 작렬: 연쇄 폭발이 벽도 친다(Lv9는 안 친다)
   const chainWall = (lv) => { const u = mk({ burst: lv }); const a = foe(u, 99220, 6, 40); const w = { id: 99221, kind: 'wall', x0: 0.5, x1: 2.5, z: a.z, hp: 1e6, max: 1e6, alive: true, hitT: -9 }; u.props = [w]; u.foes = [a]; u.bullets = [{ x: 0, z: a.z - 0.3, d: 5, dmg: 100, hm: 1 }]; C.step(u, { dir: 0 }); return Math.round(1e6 - w.hp); };
-  assert.deepEqual([chainWall(9), chainWall(10) > 0], [0, true]);
+  assert.deepEqual([chainWall(9) > 0, chainWall(10) > 0], [true, true], '72절(규칙 1): 연쇄 폭발은 레벨과 상관없이 벽도 친다');
   // 속사: 과열 중 총알이 둘로 갈라진다(Lv5는 안 갈라진다) — 과열이 걸린 일제 사격의 총알 수
   const burst = (lv) => { const u = mk({ rapid: lv }); u.squad.fireAcc = 0; u.foes = [foe(u, 99230, 60, 1e12)]; let n1 = 0, n2 = 0; for (let i = 0; i < 280; i++) { u.squad.heat = i < 10 ? 0 : u.squad.heat; C.step(u, { dir: 0 }); u.foes[0].z = u.squad.z + 30; u.foes[0].hp = 1e12; if (u.bullets.length) { if ((u.squad.heat || 0) >= R.FX_HEAT) n2 = Math.max(n2, u.bullets.length); else n1 = Math.max(n1, u.bullets.length); } } return n2 / Math.max(1, n1); };
   assert.ok(burst(10) > burst(5) * 1.4, `쌍갈래 ${burst(5)} → ${burst(10)}`);
@@ -4322,14 +4322,14 @@ test('23.4 — 대왕: 체력 문턱(75·50·25%)마다 특수 패턴 하나를 
     const s = C.newEndless({ seed: 31, ...BLD });
     const pol = makeBot('strong', 1031, { skill: true });
     s.squad.n = 30000;
-    for (let g = 0; g < 600000 && !(s.boss && s.endless.seg >= seg); g++) { const of = C.offerOf(s); if (of) { C.pickCard(s, 0); continue; } if (s.endless.seg < seg && s.phase === 'arena' && s.boss && !s.boss.dead) s.boss.hp = 0; C.step(s, pol(s)); }
+    for (let g = 0; g < 600000 && !(s.boss && s.endless.seg >= seg); g++) { const of = C.offerOf(s); if (of) { C.pickCard(s, 0); continue; } if (s.endless.seg < seg && s.phase === 'arena' && s.boss && !s.boss.dead) s.boss.hp = 0; s.squad.n = Math.max(s.squad.n, 30000, 10 * C.segBk(s.endless.seg)); C.step(s, pol(s)); }   // 71절: 보스마다 정리되므로 가는 길에 병력을 채워 둔다(빨간 칸은 B(k) 절대치)
     const b = s.boss;
     assert.ok(b && b.king && b.all.length === 5, `${seg}구간 대왕`);
     const sp = b.all.filter((k) => k !== 'slam');
     assert.deepEqual(b.pat, [sp[0]], '처음엔 첫 특수 패턴 하나');
     // 체력을 문턱마다 깎아 가며 본다
     let maxOn = 0, phases = [], firstUse = {};
-    s.squad.n = Math.max(1e7, 10 * s.bossRef);   // 기준 병력보다 넉넉하게(30절 보스 피해 바닥에 걸리지 않게)
+    s.squad.n = Math.max(2000, 10 * s.bossRef);   // 기준 병력보다 넉넉하게(30절 보스 피해 바닥에 걸리지 않게) — 71절: 보스는 적정 병력 T로 만들어지므로 1e7이면 문턱 전에 녹는다
     for (let i = 0; i < 4000 && b.hp > 0; i++) {
       if (i % 300 === 299) b.hp -= b.max * 0.26;
       C.step(s, { dir: 0 });
@@ -6147,4 +6147,47 @@ test('71절 — 개편 판의 위협 기준 화력 20(강화를 따라오지 않
   // 영웅 Lv6~9
   assert.deepEqual([5, 6, 7, 8, 9, 12].map((lv) => C.heroUpOf(B.hornLv, lv)), [0, 2, 4, 6, 8, 8]);
   assert.deepEqual([1, 5, 9].map((lv) => C.heroUpOf(B.nabiShots, lv)), [8, 8, 14]);
+});
+
+/* ---------- 72절(70.4의 2단계): 물리 규칙 1 · 2 + 반대 규칙 A · B(개편 판만) ---------- */
+test('72절 — 폭발은 둘레 모든 것을 친다(벽 · 드럼통 연쇄 · 상자를 연다 · 살아남은 좀비를 민다 · 드럼통 폭발은 반경 안 분대 3%) · 불은 드럼통을 1초 뒤 터뜨린다 · 불은 느려짐을 지운다 · 얼어붙은 좀비는 폭발 ×2', () => {
+  const P = C.PHYS;
+  assert.ok(P.blast && P.fire && P.melt && P.shatter === 2 && P.wall === 1.5);
+  const mk = () => {
+    const s = C.newEndless({ seed: 31, ...BLD });
+    for (let g = 0; g < 2000 && s.phase !== 'run'; g++) C.step(s, { dir: 0 });
+    s.foes = []; s.rows = []; s.saws = []; s.spits = []; s.props = []; delete s.divs; delete s.lanes; delete s.zones; delete s.pads;
+    s.endless.fx = {}; s.squad.n = 1000; s.squad.sp = []; s.squad.fireAcc = -99;
+    return s;
+  };
+  const foe = (s, id, x, dz, hp, extra = {}) => ({ id, kind: 'grunt', x, z: s.squad.z + dz, hp, max: hp, spd: 0, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9, ...extra });
+  const drum = (s, id, x, dz) => ({ id, kind: 'drum', x0: x - 0.45, x1: x + 0.45, z: s.squad.z + dz, hp: 5, max: 5, alive: true, hitT: -9 });
+  // 드럼통을 쏘면: 옆 벽이 깎이고, 옆 드럼통이 따라 터지고, 상자가 열린다
+  { const s = mk();
+    const d1 = drum(s, 9900, 0, 20), d2 = drum(s, 9901, 1.8, 20), w = { id: 9902, kind: 'wall', x0: -2.5, x1: -1.2, z: s.squad.z + 20, hp: 1e6, max: 1e6, alive: true, hitT: -9 };
+    const box = { id: 9903, kind: 'crate', x0: -0.5, x1: 0.5, z: s.squad.z + 21.5, hp: 1, max: 1, alive: true, hitT: -9, reward: { type: 'coin', v: 7 } };
+    const f = foe(s, 9904, 0.6, 21, 1e9);
+    s.props = [d1, d2, w, box]; s.foes = [f];
+    s.bullets = [{ x: 0, z: d1.z - 0.5, d: 5, dmg: 100, hm: 1 }];
+    const c0 = s.stats.coins | 0, x0 = f.x, z0 = f.z;
+    C.step(s, { dir: 0 });
+    assert.ok(!d1.alive && !d2.alive, '드럼통 연쇄');
+    assert.ok(w.hp < w.max, '폭발이 벽을 친다');
+    assert.ok(!box.alive && (s.stats.coins | 0) === c0 + 7, '상자는 열린다(보상 그대로)');
+    assert.ok(Math.hypot(f.x - x0, f.z - z0) > 0.05, '살아남은 좀비는 밀린다'); }
+  // 드럼통 폭발이 분대 반경 안이면 병력 3%
+  { const s = mk(); const d = drum(s, 9910, 0, 2.2); s.props = [d]; s.bullets = [{ x: 0, z: d.z - 0.5, d: 5, dmg: 100, hm: 1 }];
+    C.step(s, { dir: 0 }); assert.ok(!d.alive); assert.ok(1000 - s.squad.n >= Math.round(1000 * P.near) - 1, `분대 손실 ${1000 - s.squad.n}`); }
+  // 불 지대 안 드럼통은 PHYS.fuse초 뒤 터진다, 불은 느려진 좀비를 녹인다
+  { const s = mk(); const d = drum(s, 9920, 0, 30); const f = foe(s, 9921, 0, 30.5, 1e9, { slowT: s.t + 9 });
+    s.props = [d]; s.foes = [f];
+    s.flames = [{ x: 0, z: d.z, w: 3, len: 3, d: 1, t: 9, src: 'flame' }];
+    C.step(s, { dir: 0 });
+    assert.ok(d.alive && d.fuse > s.t, '심지'); assert.ok(!(f.slowT > s.t), '불이 느려짐을 지운다');
+    for (let i = 0; i < Math.ceil(P.fuse / C.DT) + 2 && d.alive; i++) { s.squad.z = d.z - 30; C.step(s, { dir: 0 }); }
+    assert.ok(!d.alive, '1초 뒤 터진다'); }
+  // 얼어붙은 좀비는 폭발 피해 ×2
+  { const hurt = (frozen) => { const s = mk(); const d = drum(s, 9930, 0, 20); const f = foe(s, 9931, 0.8, 20, 1e9, frozen ? { freezeT: 99 } : {}); s.props = [d]; s.foes = [f]; s.bullets = [{ x: 0, z: d.z - 0.5, d: 5, dmg: 100, hm: 1 }]; C.step(s, { dir: 0 }); return 1e9 - f.hp; };
+    const a = hurt(false), b = hurt(true); assert.ok(a > 0 && Math.abs(b / a - P.shatter) < 1e-6, `${a} → ${b}`); }
+  // 앞 단계 판은 그대로(지문 시험이 지킨다)
 });
