@@ -4644,7 +4644,7 @@ test('21.2.1 — 저격총: 옆 ±(R + aim) 안 체력이 가장 큰 적을 노�
   C.step(u, { dir: 0 });
   assert.equal(u.bullets.length, 1, '병력 400 아래는 한 발');
   const b0 = u.bullets[0];
-  assert.ok(b0.dx > 0 && Math.abs(b0.x + b0.dx * (big.z - b0.z) - big.x) < 1e-6 && b0.r === 50, `조준 폭 안 가장 센 적으로 곧게(밖의 더 센 적은 아니다) dx ${b0.dx}`);
+  assert.ok(b0.dx > 0 && Math.abs(b0.x + b0.dx * (big.z - b0.z) - big.x) < 1e-6 && b0.r === K.range, `조준 폭 안 가장 센 적으로 곧게(밖의 더 센 적은 아니다) dx ${b0.dx}`);
   assert.ok(Math.abs(b0.x - u.squad.x) <= R0 + R.GUNK.marksman.slope * C.BULLET_SPEED * C.DT + 1e-9, `43절: 분대 앞에서 쏜다(표적 자리에서 생기지 않는다) ${(b0.x - u.squad.x).toFixed(2)}`);
   // 관통 예산: 앞 적(체력 30)을 잡고 남은 70이 뒤 적에게
   const w = gunState('marksman'); w.squad.fireAcc = -99;
@@ -6075,4 +6075,44 @@ test('64절 — 난이도: 앞 구간 위협 경사(강화에 따라) · 강화 
     s.speed = 18; s.squad.vz = 18; s.squad.x = 0; s.pads = [{ id: 1, x0: -6, x1: 6, z: s.squad.z + 1, len: 30, mul: C.RUSH.boost }];
     for (let i = 0; i < 12; i++) C.step(s, { dir: 0 });
     assert.ok(s.squad.boost && Math.abs(s.squad.boost.mul * 18 - C.PAD.vMax) < 1e-9, `발판 위 ${s.squad.boost && s.squad.boost.mul * 18}m/s`); }
+});
+
+/* ---------- 71절(70.4의 0단계): 저격총 40m · 상자는 열 때 정한다(69.2) ---------- */
+test('71절 — 저격총 사거리 40m(67.1) · 개편 판의 무기 · 탄 효과 상자는 여는 순간의 상태로 정하고 병력을 주지 않는다(★ → 탄 효과 → 가진 것 → 총 Lv → 코인), 상한에 닿으면 같은 구간의 상자 그림도 바뀐다', () => {
+  for (const lv of [1, 5, 10]) assert.equal(R.gunVal('marksman', lv).range, 40);
+  assert.equal(R.GUNK.marksman.range, 40);
+  const mk = (set) => {
+    const s = C.newEndless({ seed: 31, ...BLD });
+    for (let g = 0; g < 2000 && s.phase !== 'run'; g++) C.step(s, { dir: 0 });
+    s.foes = []; s.rows = []; s.saws = []; s.spits = []; delete s.divs; delete s.lanes; delete s.zones; delete s.pads;
+    s.endless.fx = s.endless.fx || {};
+    s.squad.n = 500;
+    set(s);
+    return s;
+  };
+  const open = (s, reward, id = 9700) => {
+    const p = { id, kind: 'crate', x0: -1.1, x1: 1.1, z: s.squad.z + 6, hp: 1, max: 1, alive: true, hitT: -9, reward: { ...reward } };
+    s.props.push(p);
+    s.bullets = [{ x: 0, z: p.z - 0.5, d: 5, dmg: 1e9, hm: 1 }];
+    const n0 = s.squad.n;
+    C.step(s, { dir: 0 });
+    assert.equal(p.alive, false);
+    return { dn: s.squad.n - n0, ev: s.ev.filter((e) => e.t === 'crate').map(({ x, z, ...e }) => e) };
+  };
+  // ★ 상한 아래: ★ +1
+  { const s = mk((u) => { u.props = []; u.squad.tier = 0; }); const o = open(s, { type: 'gun' }); assert.equal(o.ev[0].type, 'gun'); assert.equal(s.squad.tier, 1); }
+  // 상한: 탄 효과(병력 아님)
+  { const s = mk((u) => { u.props = []; u.squad.tier = C.tierMax(u); }); const o = open(s, { type: 'gun' }); assert.equal(o.ev[0].type, 'fx', JSON.stringify(o.ev)); assert.ok(o.dn <= 0, '병력을 주지 않는다'); }
+  // 상한 + 탄 효과를 더 얻을 수 없으면: 총 Lv → 코인
+  { const s = mk((u) => { u.props = []; u.squad.tier = C.tierMax(u); u.endless.ammo = []; u.ammo = null; u.endless.fx = {}; });
+    const o = open(s, { type: 'fx', a: 'pierce' });
+    assert.ok(['fx', 'gunlv', 'coin'].includes(o.ev[0].type) && o.dn <= 0, JSON.stringify(o.ev)); }
+  // 같은 구간: 첫 상자로 상한에 닿으면 남은 무기 상자 그림(reward)이 탄 효과로 바뀐다
+  { const s = mk((u) => { u.props = []; u.squad.tier = C.tierMax(u) - 1; });
+    const far = { id: 9800, kind: 'crate', x0: -1.1, x1: 1.1, z: s.squad.z + 80, hp: 50, max: 50, alive: true, hitT: -9, reward: { type: 'gun' } };
+    s.props.push(far);
+    open(s, { type: 'gun' });
+    assert.equal(s.squad.tier, C.tierMax(s));
+    assert.notEqual(far.reward.type, 'gun', '상한에 닿은 뒤 무기 상자 그림은 ★이 아니다'); }
+  assert.ok(C.CRATE_COIN > 0 && C.CRATE_COIN < 1);
 });

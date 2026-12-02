@@ -1718,7 +1718,7 @@ function renderLoad() {
     }
     const R0 = P.relic && RELICS[P.relic];
     const tip = SUPPLY_IDS.filter((k) => P[k]).map((k) => `${SUPPLY[k].name}: ${SUPPLY[k].text()}`);
-    $('ldRelicInfo').textContent = R0 ? `${R0.name}: ${R0.text()}${R0.cost && R0.cost() ? ` · 대신 ${R0.cost()}` : ''}` : '';
+    $('ldRelicInfo').textContent = R0 ? `${R0.name}: ${R0.text()}` : '';   // 69.1: 무한모드는 늘 개편 판 — 개편 판 유물에는 '대신'이 없다(판 안 카드의 relicBad와 같게)
     $('ldTotal').textContent = `${total() ? `보급 합계 ${total().toLocaleString()}코인 · ` : ''}가진 코인 ${data.coins.toLocaleString()}${tip.length ? `\n${tip.join(' · ')}` : ''}`;
     $('ldTotal').style.whiteSpace = 'pre-line';
   }
@@ -2225,6 +2225,7 @@ function peekText(r) {
   if (r.type === 'unit') return UNITS[r.k] ? UNITS[r.k].name : '특수병';
   if (r.type === 'gun' && s.squad.tier < tierMax(s)) return '무기 +1단계';
   if (r.type === 'fx' && fxCan(s, r.a)) return `${fxName(r.a)} 효과`;
+  if (r.type === 'gunlv') return '총 Lv +1';
   if (r.type === 'coin') return `코인 +${r.v}`;
   if (r.type === 'men' && r.v) return `병사 +${fmtN(r.v)}명`;
   return `병사 보상${r.mul ? ` ×${r.mul}` : ''}`;
@@ -3026,7 +3027,7 @@ function handleEvents(ev) {
           vibe([15, 30, 15]);
           toast(`탄종 상자 · ${fxName(e.a)} 효과 Lv${e.lv}${combos ? ` · 시너지 ${comboNames(combos)}!` : ''}`, 2200);
           combosShown = true;
-        } else if (e.type === 'gun') { sfx.power(e.tier | 0); if (music) music.boost(4); vibe(25); } else if (e.type === 'lucky') {
+        } else if (e.type === 'gun') { sfx.power(e.tier | 0); if (music) music.boost(4); vibe(25); } else if (e.type === 'gunlv') { sfx.power(3); vibe(25); toast(`무기 상자 · ${GUNS[e.g] ? GUNS[e.g].name : '총'} Lv${e.lv}`, 1800); } else if (e.type === 'lucky') {
           sfx.power(e.size); vibe(e.size >= 3 ? [20, 30, 20, 30, 40] : 20);
           toast(e.size >= 3 ? `행운 대! ★ +1 · 병력 +${pct(e.big || 0.4)}%` : e.size === 2 ? '행운 중 · 병력 +30%' : e.size === 1 ? '행운 소 · 코인 · 병력 +10%' : `꽝! 독가스 · 병력 −${pct(LANES.trap)}%`, 1800);
         } else if (e.type === 'coin') sfx.coin(); else sfx.crate();

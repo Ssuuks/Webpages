@@ -86,6 +86,7 @@ export function peekOf(s, p, out = {}) {
   if (t === 'unit') out.icon = ICONS[r.k] ? r.k : 'men';
   else if (t === 'gun' && (s.squad.tier | 0) < tierMax(s)) { out.icon = 'gun'; out.text = '+1'; out.fill = '#FFE38A'; out.out = OUT; }
   else if (t === 'fx' && fxCan(s, r.a) && AMMO_COL[r.a]) out.icon = 'fx_' + r.a;
+  else if (t === 'gunlv') { out.icon = 'gun'; out.text = 'Lv'; out.fill = '#FFE38A'; out.out = OUT; }
   else if (t === 'coin') { out.icon = 'coin'; out.text = '+' + r.v; out.fill = '#FFE38A'; out.out = OUT; }
   else { out.icon = 'men'; if (t === 'men' && r.v) out.text = '+' + r.v; }
   return out;
@@ -1301,6 +1302,11 @@ export function createRenderer(cvs) {
             fx('glow', e.x, 1, e.z, 0.35, { col, r: 2.6 });
             screenFlash(0.14, '255,220,120');
           }
+          else if (e.type === 'gunlv') {   // 69.2: ★ · 탄 효과가 끝난 뒤의 무기 상자 — 총 Lv +1
+            float(e.x, 2.6, e.z, 'Lv' + e.lv, '#FFF09A', { icon: 'gun', out: PANEL.unit.out, life: 1.3 });
+            powerSurge('#FFE38A');
+            for (let k = 0; k < 8; k++) part(e.x + (Math.random() - 0.5) * 1.6, 1 + Math.random(), e.z, (Math.random() - 0.5) * 3, 3 + Math.random() * 3, q.vz || 0, 0.9, '#FFE38A', 1, 3, 'star');
+          }
           else if (e.type === 'men') { if (e.v) { /* 'gain' 이벤트가 숫자를 띄운다 */ } }
           else { float(e.x, 2.6, e.z, '+' + e.v, '#FFE38A', { icon: 'coin', life: 1.2 }); coinFly(e.x, 1.2, e.z, Math.ceil(e.v / 5)); }
           break;
@@ -2347,7 +2353,7 @@ export function createRenderer(cvs) {
     const mx = (face.ax + face.bx) / 2, my = face.ay - h / 2;
     const fxOk = !!(p.reward && p.reward.type === 'fx' && fxCan(s, p.reward.a));
     // 파워업 상자(무기 · 탄 효과)는 위로 빛기둥이 선다 — 멀리서도 '저 상자가 강화'가 보인다. 가까우면 별이 피어오른다
-    const rt = p.reward && p.reward.type, pw = fxOk ? AMMO_COL[p.reward.a] : (!rt || rt === 'gun') && (sq.tier | 0) < tierMax(s) ? WTIER[Math.min(WTIER.length - 1, (sq.tier | 0) + 1)] : p.treasure ? '#FFD84A' : null;   // 미로 끝 보물(28절): 금빛 빛기둥   // 다른 총 상자(21.8): 그 총 색 빛기둥
+    const rt = p.reward && p.reward.type, pw = fxOk ? AMMO_COL[p.reward.a] : (!rt || rt === 'gun') && (sq.tier | 0) < tierMax(s) ? WTIER[Math.min(WTIER.length - 1, (sq.tier | 0) + 1)] : rt === 'gunlv' ? '#FFE38A' : p.treasure ? '#FFD84A' : null;   // 미로 끝 보물(28절): 금빛 빛기둥   // 다른 총 상자(21.8): 그 총 색 빛기둥
     if (pw) {
       const bw = Math.max(2, (face.bx - face.ax) * 0.55), bh = Math.max(6, (face.ay - top.ty) * 3.2), flick = 0.75 + 0.25 * Math.sin(time * 5 + p.id);
       beam(mx, top.ty - bh, top.ty, bw, pw, flick);

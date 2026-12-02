@@ -2313,6 +2313,32 @@ function fxCrates(s) {
   const g = { rs: hash(VERSION, 'fxcrate', e.seed >>> 0, e.seg) };
   for (const p of s.props) if (p.kind === 'crate' && p.reward && p.reward.type === 'gun') p.reward = { type: 'fx', a: pool[Math.floor(rand(g) * pool.length)] };
 }
+/* 개편 판의 무기 · 탄 효과 상자(ENDGAME.md 69.2 · 71절): 받을 것을 '지금 상태'로 정한다 — ★ 상한 아래면 ★ +1, 위면 탄 효과(카드와 같은 모음 —
+   그 상자에 정해 둔 것이 오를 수 있으면 그것), 없으면 가진 탄 효과 중 가장 낮은 것, 그다음 총 Lv +1, 모두 끝이면 코인(그 구간 보스 코인의 CRATE_COIN).
+   병력으로 바뀌는 일이 없다. crateSync가 구간 시작 · 상자를 연 뒤마다 상자의 reward를 이것으로 맞춰 두어 그림 · 봇이 보는 것이 받는 것이다 */
+export const CRATE_COIN = 0.25;
+function crateNow(s, p) {
+  const q = s.squad, e = s.endless, r = p.reward || {};
+  const mul = r.mul ? { mul: r.mul } : null;
+  if (q.tier < tierMax(s)) return { type: 'gun', ...mul };
+  if (e.fx) {
+    if (r.type === 'fx' && fxCan(s, r.a)) return r;
+    const pool = cardPool2(s).fx;
+    if (pool.length) return { type: 'fx', a: pool[hash(VERSION, 'fxcrate', e.seed >>> 0, e.seg, p.id) % pool.length], ...mul };
+    let lo = null;
+    for (const a of ammoIds(s)) if (e.fx[a] && fxCan(s, a) && (!lo || fxLv(s, a) < fxLv(s, lo))) lo = a;
+    if (lo) return { type: 'fx', a: lo, ...mul };
+  }
+  if (gunLvCan(s)) return { type: 'gunlv', ...mul };
+  return { type: 'coin', v: Math.max(1, Math.round(segCoins(e.seg) * CRATE_COIN)) };
+}
+function crateSync(s) {
+  if (!bldOf(s)) return;
+  for (const p of s.props) if (p.alive && p.kind === 'crate' && p.reward && (p.reward.type === 'gun' || p.reward.type === 'fx' || p.reward.type === 'gunlv' || p.reward.cr)) {
+    const r = crateNow(s, p);
+    p.reward = r.type === 'coin' ? { ...r, cr: 1 } : r;   // cr: 무기 · 탄 효과 상자였던 코인 상자(다시 오를 것이 생기면 되돌린다)
+  }
+}
 /* ---------- 3단계·5단계: 유물(단계 해금 기획서 5절 — s.endless.relics가 있는 판(unl ≥ 3)에만) ----------
    - 대왕 구간(segInfo tag 'super' — 6·12·18…, RUN_ORDER.relic부터) 보스 뒤에 카드 대신 유물 카드 RELIC.show장 중 1장: 열린 유물 중 이 판에 아직 없는 것을
      시드·구간 번호로 정한 순서에서 앞의 것(보이는 순서는 RELIC_IDS 순). 남은 게 모자라면 그만큼, 없거나 이미 RELIC.max개면 보통 카드.
@@ -2652,7 +2678,7 @@ function startSegmentB(s) {
   gain(s, add, q.x, q.z, 'supply');
   emit(s, { t: 'supply', n: add, x: q.x, z: q.z });
   e.n0 = q.n;   // 34절 의무병 전설 '응급 수혈'의 기준(이 구간을 시작한 병력)
-  if (e.fx) fxCrates(s);
+  crateSync(s);   // 69.2: 상자는 열 때의 상태로(구간 시작의 탄 효과 상자 바꾸기 대신)
   if (e.relics) relicSeg(s);
 }
 /* 쓰러진 특수병이 돌아온다(보스를 잡은 뒤 — 카드가 뜨기 전): 레벨은 BUILD.spBack 몫(최소 Lv1), 자리·호위 병사가 되면 */
@@ -4328,12 +4354,50 @@ function hitBossBonus(s, dmg, by = '?', tag) {
 }
 
 /* 무기·탄종 상자를 얻을 수 없을 때 대신 주는 병사(나침반 유물이 실은 r.mul이면 그만큼 — 갈림길 위험한 쪽. 없는 판은 예전 식 그대로) */
+/* 개편 판의 상자 열기(69.2): 무기 · 탄 효과 · 총 Lv · 코인은 crateNow가 정한 그대로, 나머지(철창 · 지원병 · 행운)는 예전 규칙 —
+   행운 상자 '대'의 ★도 상한이면 crateNow 차례로(병력 30% 대신) */
+function crateGive(s, p, r, x) {
+  const q = s.squad, B = s.endless.bld;
+  if (r.type === 'unit') { emit(s, { t: 'cageOpen', k: r.k, x, z: p.z }); addSpecial(s, r.k, 'cage', x, p.z, r.mul); return; }
+  if (r.type === 'gun') { q.tier = Math.min(tierMax(s), q.tier + 1); emit(s, { t: 'crate', type: 'gun', tier: q.tier, x, z: p.z }); return; }
+  if (r.type === 'fx') {
+    if (fxCan(s, r.a)) { fxAdd(s, r.a, 'crate', x, p.z); emit(s, { t: 'crate', type: 'fx', a: r.a, lv: fxLv(s, r.a), x, z: p.z }); return; }
+    return crateGive(s, p, crateNow(s, { ...p, reward: { type: 'gun' } }), x);
+  }
+  if (r.type === 'gunlv') { if (!B.gl) B.gl = {}; const lv = (B.gl[B.gt] || 1) + 1; B.gl[B.gt] = lv; emit(s, { t: 'crate', type: 'gunlv', g: B.gt, lv, x, z: p.z }); return; }
+  if (r.type === 'lucky') {
+    const coin = relicOn(s, 'lucky');
+    if (s.stats.luck) s.stats.luck[clamp(r.size | 0, 0, 3)]++;
+    if (p.treasure) s.stats.treasure = (s.stats.treasure | 0) + 1;
+    if (p.lg) for (const o of s.props) if (o !== p && o.lg === p.lg && o.alive) { o.alive = false; emit(s, { t: 'luckSeal', x: (o.x0 + o.x1) / 2, z: o.z }); }
+    if (coin && (r.size | 0) >= 3) gain(s, Math.max(1, Math.round(q.n * RELICS.lucky.big)), x, p.z, 'crate');
+    const sz = clamp((r.size | 0) + (coin ? 1 : 0), 0, 3);
+    if (sz === 0) { lose(s, Math.max(1, Math.round(q.n * LANES.trap)), 'crate', x, p.z, 'trap'); emit(s, { t: 'crate', type: 'lucky', size: 0, tier: q.tier, x, z: p.z }); return; }
+    if (sz === 1) { s.stats.coins += 10 + 3 * ((s.endless && s.endless.seg) || 1); gain(s, Math.max(1, Math.round(q.n * 0.1)), x, p.z, 'crate'); }
+    else if (sz === 2) gain(s, Math.max(1, Math.round(q.n * 0.3)), x, p.z, 'crate');
+    else {
+      const up = crateNow(s, { ...p, reward: { type: 'gun' } });   // ★(상한이면 탄 효과 → 총 Lv → 코인) — 알림은 아래 행운 한 줄로
+      if (up.type === 'gun') q.tier = Math.min(tierMax(s), q.tier + 1);
+      else if (up.type === 'fx') fxAdd(s, up.a, 'crate', x, p.z);
+      else if (up.type === 'gunlv') { if (!B.gl) B.gl = {}; B.gl[B.gt] = (B.gl[B.gt] || 1) + 1; }
+      else s.stats.coins += up.v;
+      gain(s, Math.max(1, Math.round(q.n * (p.lg ? LANES.big : 0.4))), x, p.z, 'crate');
+    }
+    emit(s, { t: 'crate', type: 'lucky', size: sz, tier: q.tier, big: p.lg ? LANES.big : 0.4, x, z: p.z });
+    return;
+  }
+  if (r.type === 'men') { gain(s, r.v, x, p.z, 'crate'); emit(s, { t: 'crate', type: 'men', v: r.v, x, z: p.z }); return; }
+  s.stats.coins += r.v | 0;
+  emit(s, { t: 'crate', type: 'coin', v: r.v | 0, x, z: p.z });
+}
 const crateMen = (n, r) => { const v = Math.max(5, nice(n * 0.2)); return r.mul ? Math.max(1, Math.round(v * r.mul)) : v; };
 function openCrate(s, p) {
   const q = s.squad;
+  if (bldOf(s) && p.reward && (p.reward.type === 'gun' || p.reward.type === 'fx' || p.reward.type === 'gunlv' || p.reward.cr)) p.reward = crateNow(s, p);   // 69.2: 여는 순간의 상태로
   const r = p.reward;
   s.stats.crates++;
   const x = (p.x0 + p.x1) / 2;
+  if (bldOf(s)) { crateGive(s, p, r, x); crateSync(s); return; }
   if (r.type === 'unit') {
     emit(s, { t: 'cageOpen', k: r.k, x, z: p.z });
     addSpecial(s, r.k, 'cage', x, p.z, r.mul);
@@ -5406,7 +5470,7 @@ export const KEY_WORTH = 0.25;
 export function crateWorth(s, p) {
   const q = s.squad;
   const r = p.reward;
-  const v = r.type === 'gun' ? (q.tier < tierMax(s) ? q.n * 0.25 + 3 : 2) : r.type === 'men' ? r.v : r.type === 'fx' ? (fxCan(s, r.a) ? 3 + q.n * FX_WORTH : 2) : 2;
+  const v = r.type === 'gun' ? (q.tier < tierMax(s) ? q.n * 0.25 + 3 : 2) : r.type === 'men' ? r.v : r.type === 'fx' ? (fxCan(s, r.a) ? 3 + q.n * FX_WORTH : 2) : r.type === 'gunlv' ? 3 + q.n * FX_WORTH : 2;   // 69.2: 총 Lv 상자는 탄 효과만큼
   return v + (p.key ? KEY_WORTH * q.n : 0);
 }
 /* 특수병 한 명이 병사 몇 명 몫인가(봇 판단용). 이미 있는 병과의 레벨 올리기는 합류의 SP_UP_WORTH배(SIM 9) —
