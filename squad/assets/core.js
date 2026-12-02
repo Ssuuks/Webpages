@@ -2440,12 +2440,43 @@ export function mutRoll(s) {
 }
 /* 새 구간에 거는 변이: 장갑(일반 좀비 절반에 arm), 두꺼운 벽(벽·장갑문 체력). 떼거리는 구간을 만들 때(buildSegment opt.swarm), 질주·분노·독안개는 판 중(mutLv)에 본다 */
 function mutSeg(s) {
-  const arm = mutLv(s, 'armor'), thick = mutLv(s, 'thick');
-  if (arm) {
+  const M = MUTATIONS, e = s.endless, q = s.squad;
+  const g = { rs: hash(VERSION, 'mutSeg', e.seed >>> 0, e.seg) };
+  const lv = (id) => mutLv(s, id);
+  const arm = lv('armor'), rush = lv('rush'), thick = lv('thick');
+  if (arm || rush) {   // 79절 방패 무리 · 도약 떼: 졸개 몇에 하나를 그 정예로
     let i = 0;
-    for (const f of s.foes) if ((f.kind === 'grunt' || f.kind === 'runner') && !f.elite && i++ % 2 === 0) f.arm = MUTATIONS.armor.v[arm - 1];
+    for (const f of s.foes) {
+      if (f.kind !== 'grunt' || f.elite || !f.alive) continue;
+      i++;
+      if (arm && i % M.armor.every[arm - 1] === 0) f.elite = 'shield';
+      else if (rush && i % M.rush.every[rush - 1] === 1) { f.elite = 'leap'; f.hp = f.max = Math.max(1, Math.round(f.hp * FOE2.leap.hp)); }
+    }
   }
-  if (thick) for (const p of s.props) if (p.kind === 'wall' || p.kind === 'door') { p.hp = Math.round(p.hp * MUTATIONS.thick.v[thick - 1]); p.max = Math.round(p.max * MUTATIONS.thick.v[thick - 1]); }
+  if (thick) {   // 79절 겹벽: 벽 · 장갑문 gap m 뒤에 한 겹 더(체력 그대로)
+    const add = [];
+    for (const p of s.props) if ((p.kind === 'wall' || p.kind === 'door') && p.alive && !p.passed && !p.layer) add.push({ ...p, id: s.nextId++, z: p.z + M.thick.gap, layer: 1 });
+    s.props.push(...add);
+  }
+  const rows = s.rows.filter((r) => r.src === 'gate' && r.z > q.z + 30 && r.z < s.arenaZ - 10);
+  const pickRow = () => (rows.length ? rows.splice(Math.floor(rand(g) * rows.length), 1)[0] : null);
+  const sw = lv('sawroad');
+  if (sw) for (let i = 0; i < M.sawroad.n[sw - 1]; i++) { const r = pickRow(); if (!r) break; s.saws.push({ id: s.nextId++, z: r.z - 7, x: U(g, -ROAD + 0.6, ROAD - 0.6), xa: -ROAD + 0.6, xb: ROAD - 0.6, spd: 4 + 1.5 * (s.params.k || 1), dir: rand(g) < 0.5 ? 1 : -1, w: 1.1, trap: 1 }); }
+  const hu = lv('hurry');
+  if (hu && s.pads) for (const o of s.pads) o.mul += M.hurry.v[hu - 1];
+  if (lv('night')) { for (const d of s.divs || []) d.hidden = true; for (const p of s.props) if (p.kind === 'wall' || p.kind === 'door') p.hide = true; }
+  const th = lv('thieves');
+  if (th) for (let i = 0; i < M.thieves.n[th - 1]; i++) {
+    const r = pickRow(); if (!r) break;
+    let ci = -1; r.cells.forEach((c, j) => { if (c.op === 'add' && c.v > 0 && (ci < 0 || c.v > r.cells[ci].v)) ci = j; });
+    if (ci < 0) continue;
+    const c = r.cells[ci], T = FOE2.thief, hp = Math.max(1, Math.round(dps(q.n, 0, s.refFire || 0) * T.hp));
+    s.foes.push({ id: s.nextId++, kind: 'grunt', x: (c.x0 + c.x1) / 2, z: r.z - T.ahead, hp, max: hp, alive: true, awake: false, hitT: -9, cd: 0, seed: (rand(g) * 1000) | 0, ...FOE_BASE.grunt, spd: 0, home: 0, homeDist: 0, elite: 'thief', row: r.id, ci });
+  }
+  const rl = lv('rollroad');
+  if (rl) for (let i = 0; i < M.rollroad.n[rl - 1]; i++) { const r = pickRow(); if (!r) break; const x = LANE_X[Math.floor(rand(g) * 3)] ?? 0; s.props.push({ id: s.nextId++, kind: 'drum', x0: x - 0.45, x1: x + 0.45, z: r.z + 8, hp: 5, max: 5, alive: true, hitT: -9, roll: TRAP3.roll.v }); }
+  const fr = lv('fireroad');
+  if (fr) for (let i = 0; i < M.fireroad.n[fr - 1]; i++) { const r = pickRow(); if (!r) break; const side = rand(g) < 0.5 ? -1 : 1; (s.flames || (s.flames = [])).push({ id: s.nextId++, x: side * ROAD / 2, z: r.z + 10, w: ROAD, len: TRAP3.fire.len, d: 0, t: 1e9, T: 1e9, lv: 0, src: 'road', road: 1 }); }
 }
 /* 독안개: 길 가장자리에 서 있으면 병력이 초당 v씩 준다(1명이 안 되는 몫은 모아 둔다 — q.fogAcc) */
 function fogUpdate(s) {
@@ -2804,7 +2835,6 @@ function nextSegment(s) {
   s.nextId = off + seg.nextId + 1;
   s.rows = seg.rows; s.foes = seg.foes; s.props = seg.props; s.saws = seg.saws; s.marks = seg.marks;
   s.spits = []; s.rockets = [];
-  if (e.mut) mutSeg(s);
   delete s.pools;
   delete s.flames;   // 불 지대(화염병)도 지나간 것과 함께
   delete s.rocks;
@@ -2812,6 +2842,7 @@ function nextSegment(s) {
   if (seg.rocks) s.rocks = seg.rocks.map((o, i) => ({ id: i, x: o.x, z: o.z + dz, st: 0, t: 0 }));   // 78절 낙석
   s.L = seg.L; s.params = seg.params; s.speed = seg.speed;
   s.arenaZ = seg.arenaZ + dz; s.stopZ = s.arenaZ + 6;
+  if (e.mut) mutSeg(s);   // 79절: 길의 불 · 낙석 · 경기장 자리를 깐 뒤(불길 · 톱날 길이 그 위에 더한다)
   s.bossHp = seg.bossHp; s.bossRef = seg.arrive; s.refFire = e.bld ? seg.fireE : ENDLESS.fire; s.refMul = seg.refMul;
   s.boss = null;
   s.phase = 'run';
@@ -4603,6 +4634,8 @@ export function bossPatsAt(s, k) {
   const up = loop === 0 ? 0 : loop === 1 ? 1 : loop === 2 ? 2 : 3;
   const order = loop < 2 ? BUILD.bossPat.order.slice() : shuffle({ rs: hash(VERSION, 'bosspat', e.seed >>> 0, loop) }, BUILD.bossPat.order.slice());
   if (pos === 5) return order.map((k) => ({ k, up }));
+  const rg = mutLv(s, 'rage');   // 79절 분노한 보스: 패턴을 more개 더(체력 · 간격은 그대로)
+  if (rg) { const out = [{ k: order[pos], up }]; for (let i = 1; i <= order.length && out.length < 1 + MUTATIONS.rage.more[rg - 1]; i++) { const k2 = order[(pos + i) % order.length]; if (k2 !== 'slam' && !out.some((o) => o.k === k2)) out.push({ k: k2, up }); } return out; }
   return [{ k: order[pos], up }];
 }
 const upOf = (b, k) => (b.up ? b.up[k] | 0 : 0);

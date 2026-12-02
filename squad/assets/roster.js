@@ -424,13 +424,19 @@ export const RELIC_IDS = Object.keys(RELICS);
    - thick 두꺼운 벽: 벽·장갑문 체력 ×v
    - fog 독안개: 길 가장자리(가운데에서 FOG_X m 밖)에 있으면 병력이 초당 v씩 준다 */
 export const FOG_X = 2.6;
-export const MUTATIONS = {
-  armor: { name: '장갑', v: [0.3, 0.2], text: (lv) => `일반 좀비 절반이 정면 총알을 ${apc(MUTATIONS.armor.v[lv - 1])}%만 받아요 — 관통탄·작렬·저격이 잘 뚫어요` },
-  swarm: { name: '떼거리', n: [2, 3], hp: [0.7, 0.6], text: (lv) => `좀비 무리가 ${MUTATIONS.swarm.n[lv - 1]}배, 하나하나의 체력은 ${apc(MUTATIONS.swarm.hp[lv - 1])}% — 작렬·화염병이 잘 막아요` },
-  rush: { name: '질주', v: [2, 2.6], text: (lv) => `좀비가 ${MUTATIONS.rush.v[lv - 1]}배 빨라요 — 빙결·로켓이 잘 막아요` },
-  rage: { name: '분노한 보스', hp: [1.5, 1.8], cd: [0.8, 0.7], text: (lv) => `보스 체력 ×${MUTATIONS.rage.hp[lv - 1]}, 공격 간격 ${apc(MUTATIONS.rage.cd[lv - 1])}% — 속사·저격이 잘 막아요` },
-  thick: { name: '두꺼운 벽', v: [1.5, 1.9], text: (lv) => `벽·장갑문 체력 ×${MUTATIONS.thick.v[lv - 1]} — 관통·총 ★이 잘 막아요` },
+export const MUTATIONS = {   // 79절(66.7): 숫자 변이 다섯을 보이는 구조로 + 새 여섯. [첫 단계, 둘째 단계]
+  armor: { name: '방패 무리', every: [4, 3], text: (lv) => `졸개 ${MUTATIONS.armor.every[lv - 1]}마리에 하나가 방패 정예 — 관통 · 폭발 · 저격이 잘 뚫어요` },
+  swarm: { name: '떼거리', n: [2, 3], hp: [0.7, 0.6], text: (lv) => `좀비 무리가 ${MUTATIONS.swarm.n[lv - 1]}배, 하나하나의 체력은 ${apc(MUTATIONS.swarm.hp[lv - 1])}% — 작렬·화염병·톱날이 잘 막아요` },
+  rush: { name: '도약 떼', every: [6, 4], v: [1.3, 1.5], text: (lv) => `졸개 ${MUTATIONS.rush.every[lv - 1]}마리에 하나가 도약 좀비, 좀비 ×${MUTATIONS.rush.v[lv - 1]} 빠르기 — 빙결 · 밀기가 잘 막아요` },
+  rage: { name: '분노한 보스', hp: [1, 1], cd: [1, 1], more: [1, 2], text: (lv) => `보스가 패턴을 ${MUTATIONS.rage.more[lv - 1]}개 더 써요 — 속사 · 저격이 잘 막아요` },
+  thick: { name: '겹벽', gap: 4, v: [1, 1], text: () => `벽 · 장갑문 ${MUTATIONS.thick.gap}m 뒤에 한 겹 더 — 관통 · 폭발이 잘 뚫어요` },
   fog: { name: '독안개', v: [0.055, 0.075], text: (lv) => `길 가장자리(가운데에서 ${FOG_X}m 밖)에서 병력이 초당 ${apc(MUTATIONS.fog.v[lv - 1])}% 줄어요 — 의무병 Lv3 ‘방역’이 한 단계 막아요` },
+  sawroad: { name: '톱날 길', n: [2, 3], text: (lv) => `게이트 앞에 톱날 줄 ${MUTATIONS.sawroad.n[lv - 1]}개 더 — 방패막 · 좀비 끌기가 잘 막아요` },
+  hurry: { name: '급한 길', v: [0.2, 0.35], text: (lv) => `가속 발판 배수 +${MUTATIONS.hurry.v[lv - 1]} — 발판에 오르기 전에 자리를 잡아요` },
+  night: { name: '밤길', text: () => '갈림길의 위험한 쪽이 모두 늦게 보여요 — 미리 칸을 골라요' },
+  thieves: { name: '도둑 떼', n: [2, 3], text: (lv) => `게이트 도둑 ${MUTATIONS.thieves.n[lv - 1]}마리 더 — 저격 · 관통이 잘 막아요` },
+  rollroad: { name: '굴림 길', n: [2, 3], text: (lv) => `굴러오는 드럼통 ${MUTATIONS.rollroad.n[lv - 1]}개 더 — 쏘아 무리 속에서 터뜨려요` },
+  fireroad: { name: '불길', n: [2, 3], text: (lv) => `길의 불 ${MUTATIONS.fireroad.n[lv - 1]}개 더 — 얼음은 녹고 드럼통은 터져요` },
 };
 export const MUT_IDS = Object.keys(MUTATIONS);
 export const MUT_MAX_LV = 2;

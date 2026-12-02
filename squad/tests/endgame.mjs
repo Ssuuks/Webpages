@@ -3653,23 +3653,17 @@ test('적 변이의 효과: 장갑(일반 좀비 절반이 정면 총알 ×0.3 �
   const base = bldRun(31, 1);
   const withMut = (mut, i = 0) => { const o = C.snapshot(base); o.endless.mut = mut.slice(); const t = C.restore(o); C.pickCard(t, i); return t; };
   const ctl = withMut([]);
-  // 두꺼운 벽: 벽·장갑문 체력만 ×1.6(나머지 소품은 그대로)
+  // 79절 겹벽: 벽 · 장갑문마다 gap m 뒤에 한 겹 더(체력 그대로), 나머지 소품은 그대로
   const th = withMut(['thick']);
-  assert.equal(th.props.length, ctl.props.length);
-  let walls = 0;
-  th.props.forEach((p, i) => {
-    const c = ctl.props[i];
-    if (p.kind === 'wall' || p.kind === 'door') { walls++; assert.equal(p.hp, Math.round(c.hp * R.MUTATIONS.thick.v[0])); assert.equal(p.max, Math.round(c.max * R.MUTATIONS.thick.v[0])); } else assert.equal(p.hp, c.hp);
-  });
-  // 장갑: 일반 좀비(졸개·질주)의 절반만 arm 0.5, 나머지·정예·독침 좀비는 그대로
+  const wl = (u) => u.props.filter((p) => p.kind === 'wall' || p.kind === 'door');
+  assert.ok(wl(ctl).length > 0 && wl(th).length === 2 * wl(ctl).filter((p) => p.alive && !p.passed).length + wl(ctl).filter((p) => !(p.alive && !p.passed)).length, `겹벽 ${wl(ctl).length} → ${wl(th).length}`);
+  for (const p of wl(th).filter((x) => x.layer)) assert.ok(wl(th).some((c) => !c.layer && Math.abs(c.z + R.MUTATIONS.thick.gap - p.z) < 1e-9 && c.hp === p.hp), '체력 그대로 · gap m 뒤');
+  // 79절 방패 무리: 졸개 every마리에 하나가 방패 정예
   const ar = withMut(['armor']);
-  const plainZ = ar.foes.filter((f) => (f.kind === 'grunt' || f.kind === 'runner') && !f.elite);
-  const armed = plainZ.filter((f) => f.arm === R.MUTATIONS.armor.v[0]);
-  assert.ok(plainZ.length >= 4 && armed.length === Math.ceil(plainZ.length / 2), `일반 좀비 ${plainZ.length} 중 ${armed.length}`);
-  assert.ok(ar.foes.filter((f) => f.arm !== undefined).every((f) => armed.includes(f)));
-  assert.ok(ctl.foes.every((f) => f.arm === undefined));
-  const ar2 = withMut(['armor', 'swarm', 'armor']);   // 장갑 2단계(0.3) — 떼거리도 걸려 좀비가 늘어난다
-  assert.ok(ar2.foes.some((f) => f.arm === R.MUTATIONS.armor.v[1]));
+  const sh = (u) => u.foes.filter((f) => f.elite === 'shield').length;
+  assert.ok(sh(ar) > sh(ctl), `방패 ${sh(ctl)} → ${sh(ar)}`);
+  const ar2 = withMut(['armor', 'swarm', 'armor']);   // 2단계(셋에 하나) — 떼거리도 걸려 좀비가 늘어난다
+  assert.ok(sh(ar2) > sh(ar));
   // 정면 총알: 장갑 좀비는 총알 피해 ×arm, 관통 탄 효과가 있으면 제 피해
   const hitHp = (mod, fx) => {
     const t = C.restore(C.snapshot(ar));
@@ -3740,7 +3734,7 @@ test('적 변이의 효과: 장갑(일반 좀비 절반이 정면 총알 ×0.3 �
   assert.ok(rb.foes.every((f) => f.arm === undefined || (f.arm > 0 && f.arm <= 1)));
   const noB = C.snapshot(ar); noB.endless.bld = undefined; delete noB.endless.bld;
   assert.ok(!('mut' in C.restore(noB).endless), '개편 판이 아니면 변이를 버린다');
-  assert.ok(walls >= 1, '벽이 있는 구간');
+  assert.ok(wl(ctl).length >= 1, '벽이 있는 구간');
 });
 
 test('덧셈 칸 = 구간 기준 병력 B(k)(개편 판, 18.8): 같은 구간이면 병력이 얼마든 칸의 숫자가 같고, B(k) = segFloor(k) × 1.5에 비례한다. 앞 단계 판은 그대로', () => {
@@ -5879,7 +5873,7 @@ test('58절 — 치료 탄: 확률 10 · 15 · 20%(40% 상한), 한 번에 구�
   assert.ok(R.fx2Text('cure', 1).includes(`${R.FX_NEW.cure.unit * 100}%`), R.fx2Text('cure', 1));
 });
 test('58절 — 의무병 방역은 독에만: 독안개 한 단계 낮게, 오염 웅덩이에 잃는 병사 ×pool. 장갑·떼거리·질주·분노·두꺼운 벽은 그대로', () => {
-  const ward = (lv) => { const u = C.newEndless({ seed: 31, ...BLD }); u.endless.mut = ['fog', 'armor', 'swarm', 'rush', 'rage', 'thick']; u.squad.sp = [{ id: 9, k: 'medic', cd: 0, lv }]; return R.MUT_IDS.map((id) => C.mutLv(u, id)); };
+  const ward = (lv) => { const u = C.newEndless({ seed: 31, ...BLD }); u.endless.mut = R.MUT_IDS.slice(); u.squad.sp = [{ id: 9, k: 'medic', cd: 0, lv }]; return R.MUT_IDS.map((id) => C.mutLv(u, id)); };   // 79절: 변이 열둘
   assert.deepEqual(ward(4), R.MUT_IDS.map(() => 1));
   assert.deepEqual(ward(5), R.MUT_IDS.map((id) => (id === 'fog' ? 0 : 1)), '방역: 독안개만');
   const pool = (lv) => {
@@ -6347,4 +6341,27 @@ test('78절 — 굴러오는 드럼통(5구간) · 수레 좀비(7구간) · 길
     const c = f(9001, 0, 20, 1, 'cart'), o = f(9002, 0.8, 20.5, 1e9); s.foes = [c, o];
     s.bullets = [{ x: 0, z: c.z - 0.4, d: 5, dmg: 100, hm: 1 }];
     C.step(s, { dir: 0 }); assert.ok(!c.alive && o.hp < 1e9, '등 드럼통'); }
+});
+
+/* ---------- 79절(70.4의 9단계): 구조 변이 ---------- */
+test('79절 — 구조 변이: 방패 무리 · 도약 떼 · 분노한 보스(패턴 +1, 체력 그대로) · 겹벽 + 톱날 길 · 급한 길 · 밤길 · 도둑 떼 · 굴림 길 · 불길', () => {
+  assert.equal(R.MUT_IDS.length, 12);
+  const base = bldRun(31, 1);
+  const withMut = (mut) => { const o = C.snapshot(base); o.endless.mut = mut.slice(); const t = C.restore(o); C.pickCard(t, 0); return t; };
+  const ctl = withMut([]);
+  const cnt = (u, f) => f(u);
+  assert.ok(withMut(['sawroad']).saws.length > ctl.saws.length, '톱날 길');
+  assert.ok(withMut(['rollroad']).props.filter((p) => p.roll).length > ctl.props.filter((p) => p.roll).length, '굴림 길');
+  assert.ok((withMut(['fireroad']).flames || []).filter((z) => z.road).length > (ctl.flames || []).filter((z) => z.road).length, '불길');
+  assert.ok(withMut(['thieves']).foes.filter((f) => f.elite === 'thief').length > ctl.foes.filter((f) => f.elite === 'thief').length, '도둑 떼');
+  assert.ok(withMut(['rush']).foes.filter((f) => f.elite === 'leap').length > ctl.foes.filter((f) => f.elite === 'leap').length, '도약 떼');
+  const hu = withMut(['hurry']);
+  if (ctl.pads && ctl.pads.length) assert.ok(Math.abs(hu.pads[0].mul - ctl.pads[0].mul - R.MUTATIONS.hurry.v[0]) < 1e-9, '급한 길');
+  const nt = withMut(['night']);
+  assert.ok((nt.divs || []).every((d) => d.hidden) && nt.props.filter((p) => p.kind === 'wall').every((p) => p.hide === true), '밤길');
+  // 분노한 보스: 보통 보스도 패턴 둘
+  const rg = withMut(['rage']);
+  assert.ok(C.bossPatsAt(rg, 2).length === 2 && C.bossPatsAt(ctl, 2).length === 1, '패턴 +1');
+  assert.deepEqual([R.MUTATIONS.rage.hp[0], R.MUTATIONS.rage.cd[0]], [1, 1], '체력 · 간격은 그대로');
+  void cnt;
 });
