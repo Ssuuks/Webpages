@@ -6021,7 +6021,7 @@ test('64절 — 난이도: 앞 구간 위협 경사(강화에 따라) · 강화 
   assert.equal(C.bldFe(2, 30), B.fireRef, '71절: 강화 추종은 걷었다(기준 화력 20)');
   // 함정 길 2구간부터 · 첫 바퀴는 쌍 톱날만 · 문지기는 7구간부터 · 첫 바퀴 게이트 + 몫은 작게
   assert.equal(C.GAUNT.from, 2);
-  assert.deepEqual(C.GAUNT.pats.filter(([, f]) => f <= C.GAUNT.early).map(([k]) => k), ['pair']);
+  assert.deepEqual(C.GAUNT.pats.filter(([, f]) => f <= C.GAUNT.early).map(([k]) => k), ['pair', 'fence'], '73절: 톱날 울타리(4구간부터)도 쌍 톱날');
   assert.equal(C.GAUNT.pats.find(([k]) => k === 'guard')[1], 7);
   assert.ok(C.GAUNT.addEarly[1] < C.GAUNT.add[1] && C.GAUNT.addEarly[0] < C.GAUNT.add[0]);
   const gaPlus = (k) => { let mx = 0; for (let seed = 1; seed <= 12; seed++) { const lv = C.buildSegment(seed, k, 5000, 0, 0, { bk: true, terrain: true, mul: 1 }); for (const r of lv.rows.filter((x) => x.kind === 'gaunt')) for (const c of r.cells) if (c.op === 'add' && c.v0 > 0) mx = Math.max(mx, c.v0 / C.segBk(k)); } return mx; };
@@ -6190,4 +6190,41 @@ test('72절 — 폭발은 둘레 모든 것을 친다(벽 · 드럼통 연쇄 ·
   { const hurt = (frozen) => { const s = mk(); const d = drum(s, 9930, 0, 20); const f = foe(s, 9931, 0.8, 20, 1e9, frozen ? { freezeT: 99 } : {}); s.props = [d]; s.foes = [f]; s.bullets = [{ x: 0, z: d.z - 0.5, d: 5, dmg: 100, hm: 1 }]; C.step(s, { dir: 0 }); return 1e9 - f.hp; };
     const a = hurt(false), b = hurt(true); assert.ok(a > 0 && Math.abs(b / a - P.shatter) < 1e-6, `${a} → ${b}`); }
   // 앞 단계 판은 그대로(지문 시험이 지킨다)
+});
+
+/* ---------- 73절(70.4의 4단계): 물리 규칙 3 · 4 — 톱날은 좀비도 벤다 · 톱날 배치 · 밀린 것은 부딪힌다 ---------- */
+test('73절 — 톱날이 좀비를 벤다(처음 최대 체력의 50% + 닿아 있는 동안 초당 150%) · 함정 길 톱날 울타리(4구간부터) · 무리 앞 반쪽 톱날(7구간부터 25%) · 밀린 좀비가 드럼통에 닿으면 터진다', () => {
+  const P = C.PHYS;
+  assert.ok(P.saw && P.sawBite === 0.5 && P.sawRate === 1.5);
+  assert.ok(C.GAUNT.pats.some(([k, from]) => k === 'fence' && from === 4));
+  const mk = () => {
+    const s = C.newEndless({ seed: 31, ...BLD });
+    for (let g = 0; g < 2000 && s.phase !== 'run'; g++) C.step(s, { dir: 0 });
+    s.foes = []; s.rows = []; s.saws = []; s.spits = []; s.props = []; delete s.divs; delete s.lanes; delete s.zones; delete s.pads;
+    s.endless.fx = {}; s.squad.n = 1000; s.squad.sp = []; s.squad.fireAcc = -99; s.squad.x = -4;
+    return s;
+  };
+  const foe = (s, id, x, dz, hp, extra = {}) => ({ id, kind: 'grunt', x, z: s.squad.z + dz, hp, max: hp, spd: 0, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9, ...extra });
+  { const s = mk(); const f = foe(s, 9950, 3, 30, 1000); s.foes = [f];
+    s.saws = [{ id: 9951, z: f.z, x: 3, xa: 3, xb: 3, spd: 0, dir: 1, w: 1.1, trap: 1 }];
+    C.step(s, { dir: 0 });
+    const d1 = 1000 - f.hp;
+    assert.ok(Math.abs(d1 - 1000 * (P.sawBite + P.sawRate * C.DT)) < 1, `처음 ${d1}`);
+    C.step(s, { dir: 0 });
+    assert.ok(Math.abs(1000 - f.hp - d1 - 1000 * P.sawRate * C.DT) < 1, '그 뒤는 초당 몫만'); }
+  // 배치: 개편 판 7구간부터 무리 청크에 반쪽 톱날이 붙는다(지형 옵션이 없는 앞 단계 판에는 없다)
+  let horde = 0, old = 0;
+  for (let seed = 1; seed <= 30; seed++) {
+    const a = C.buildSegment(seed, 9, 3000, 0, 0, { bk: true, terrain: true, mul: 1 });
+    const b = C.buildSegment(seed, 9, 3000, 0, 0, null);
+    horde += a.saws.length; old += b.saws.length;
+  }
+  assert.ok(horde > old, `톱날 ${old} → ${horde}`);
+  // 밀린 좀비(나팔 · 폭발)가 드럼통에 닿으면 터진다
+  { const s = mk(); const d = { id: 9960, kind: 'drum', x0: 2.55, x1: 3.45, z: s.squad.z + 30, hp: 5, max: 5, alive: true, hitT: -9 };
+    const f = foe(s, 9961, 3, 30.2, 1e9, { pushT: s.t + 1 }); s.props = [d]; s.foes = [f];
+    C.step(s, { dir: 0 }); assert.ok(!d.alive, '밀린 좀비 → 드럼통'); }
+  { const s = mk(); const d = { id: 9970, kind: 'drum', x0: 2.55, x1: 3.45, z: s.squad.z + 30, hp: 5, max: 5, alive: true, hitT: -9 };
+    const f = foe(s, 9971, 3, 30.2, 1e9); s.props = [d]; s.foes = [f];
+    C.step(s, { dir: 0 }); assert.ok(d.alive, '그냥 지나가는 좀비는 안 터뜨린다'); }
 });

@@ -1259,6 +1259,9 @@ export function createRenderer(cvs) {
           screenFlash(0.22, '232,56,79');
           shake(0.35);
           break;
+        case 'sawFoe':   // 73절 규칙 3: 톱날에 갈린 좀비 — 쇳불꽃 + 초록 파편
+          burst(e.x, 0.6, e.z, 12, ['#FFF4B0', '#9BE36B', '#5FBF3A'], 5, 3.5, 0.4);
+          break;
         case 'drumHit':   // 60절 드럼통에 닿아 터졌다(개편 판): 폭발은 'blast'가 그리고, 여기는 분대가 다친 것 — 핏방울 · 붉은 번쩍임
           burst(q.x, 0.8, q.z, 12, FX_COL.blood, 3, 3);
           screenFlash(0.3, '232,56,79');

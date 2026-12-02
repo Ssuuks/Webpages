@@ -13,8 +13,9 @@ import { CYC } from './cyctable.js';
 export const DT = 1 / 60;
 /* 물리 규칙(개편 판만 — ENDGAME.md 66.3 · 66.4 · 72절): 1 blast 폭발은 둘레 모든 것(벽 ×wall · 장갑문 · 드럼통 연쇄 · 상자 · 철창(연다) · 보스 — 추가 피해 예산), push 살아남은 좀비를 밀기(m),
    near 드럼통 폭발이 반경 안 분대에(병력 몫 — 자폭 좀비와 같이), 2 fire 불 → 드럼통(fuse초 심지), A melt 불이 느려짐 · 얼어붙음을 지운다, B shatter 얼어붙은 좀비는 폭발 ×.
-   saw(3 — 톱날이 좀비도: sawBite 처음 · sawRate 초당, 그 좀비 최대 체력의 몫) · snipe(5 — 저격에도 탄 효과)는 다음 단계에서 켠다(0 = 꺼짐), syn 짝 세기(1 = 지금 값) */
-export const PHYS = { blast: 1, wall: 1.5, push: 0.8, near: 0.03, fire: 1, fuse: 1, melt: 1, saw: 0, sawBite: 0.5, sawRate: 1.5, snipe: 0, shatter: 2, syn: 1 };
+   3 saw 톱날이 좀비도 벤다(sawBite 처음 · sawRate 초당 — 그 좀비 최대 체력의 몫, 73절) — 배치: 함정 길 '톱날 울타리'(GAUNT 'fence') · sawHorde 무리 앞 반쪽 톱날,
+   4 밀린 좀비(폭발 · 나팔)와 뛰어내린 도약 좀비가 드럼통에 닿으면 터진다(pushT — 73절), snipe(5 — 저격에도 탄 효과)는 다음 단계에서 켠다(0 = 꺼짐), syn 짝 세기(1 = 지금 값) */
+export const PHYS = { blast: 1, wall: 1.5, push: 0.8, near: 0.03, fire: 1, fuse: 1, melt: 1, saw: 1, sawBite: 0.5, sawRate: 1.5, sawHorde: { from: 7, p: 0.25, ahead: 6 }, snipe: 0, shatter: 2, syn: 1 };
 export const ROAD = 5;            // 도로 반폭
 export const EDGE = 4.4;          // 분대 중심이 갈 수 있는 끝
 export const SOLDIER_HP = 10;     // 부딪히면 남은 체력 10마다 병사 1명을 잃는다
@@ -994,7 +995,7 @@ const padMul = (k, m) => (k <= PAD.early.to ? Math.min(PAD.early.mul, m) : m);
 /* 함정 길(46.4 — 개편 판만): from구간부터 구간마다 하나(two구간부터 둘). pats = [패턴, 열리는 구간] — 열린 것 중 무작위.
    pair 쌍 톱날(반쪽 둘이 거울처럼) · zig 엇갈린 톱날(반쪽 셋 지그재그) · boost 가속 톱날 · guard 톱날 문지기(좋은 칸 앞 톱날 + 반쪽 가속) · double 겹 쌍 톱날.
    gate: 마지막 톱날에서 게이트 줄까지(m), add·sub: 세 칸 게이트의 +a · −b(그 구간 기준 병력 몫) */
-export const GAUNT = { from: 2, two: 16, pats: [['pair', 2], ['zig', 7], ['boost', 10], ['guard', 7], ['double', 19]], gate: 6, add: [0.25, 0.5], sub: [0.2, 0.4], early: 6, addEarly: [0.15, 0.3] };   // 64절: 2구간부터(2~6구간은 쌍 톱날만 — 예전 4), 톱날 문지기 13 → 7구간, early구간까지는 세 칸 게이트의 + 몫 addEarly(앞당긴 함정 길의 큰 +가 보스를 쉽게 했다 — 62.1 E3)
+export const GAUNT = { from: 2, two: 16, pats: [['pair', 2], ['fence', 4], ['zig', 7], ['boost', 10], ['guard', 7], ['double', 19]], gate: 6, add: [0.25, 0.5], sub: [0.2, 0.4], early: 6, addEarly: [0.15, 0.3] };   // 64절: 2구간부터(2~6구간은 쌍 톱날만 — 예전 4), 톱날 문지기 13 → 7구간, early구간까지는 세 칸 게이트의 + 몫 addEarly(앞당긴 함정 길의 큰 +가 보스를 쉽게 했다 — 62.1 E3)
 /* 새 적 셋(46.6 — 개편 판만, 무리의 졸개를 바꾼다 — 따로 굴림):
    bomb 자폭 좀비(질주 몸): 닿으면 병력 hit + 제 체력 몫, 총에 쓰러지면 둘레 r m 좀비에게 지금 화력 × dmg초 몫, 분대가 그 안이면 병력 near
    leap 도약 좀비: at m 안에 오면 crouch초 웅크렸다가 dist m 앞으로(분대 x 쪽으로) T초에 뛴다
@@ -1175,6 +1176,13 @@ const CHUNK = {
       foes = spawnWave(lv, g, p, z + 26, ng, 0.75, { lane: ln[big] });
       foes = foes.concat(spawnWave(lv, g, p, z + 28, ng, 0.35, { lane: ln[1 - big], noBrute: true, noRunner: true }));
       foes = foes.filter((f) => (big === 0 ? f.x > 0 : f.x < 0) || f.kind === 'runner');
+    }
+    if (p.sawHorde) {   // 73절: 무리 앞 반쪽 톱날(개편 판 7구간부터) — 그쪽으로 끌면 갈리고, 내가 그쪽으로 가면 내가 베인다(따로 굴림)
+      const g3 = { rs: hash(VERSION, 'sawHorde', Math.round(z * 10), p.seg | 0) };
+      if (rand(g3) < PHYS.sawHorde.p) {
+        const side = rand(g3) < 0.5 ? -1 : 1, xa = side < 0 ? -ROAD + 0.6 : 0.2, xb = side < 0 ? -0.2 : ROAD - 0.6;
+        lv.saws.push({ id: lv.nextId++, z: z + 26 - PHYS.sawHorde.ahead, x: U(g3, xa, xb), xa, xb, spd: 3.5 + 1.5 * p.k, dir: side, w: 1.1, trap: 1 });
+      }
     }
     return { len: 46, ng: Math.max(1, ng - capLeak(foes, ng, p, lv.fireE, LEAK_CAP.wave)) };
   },
@@ -1393,6 +1401,7 @@ const CHUNK = {
     if (pat === 'pair') pair(last, rand(g2));
     else if (pat === 'zig') { const sd = rand(g2) < 0.5 ? -1 : 1; for (let i = 0; i < 3; i++) half(z + 18 + 5 * i, i & 1 ? -sd : sd, rand(g2)); last = z + 28; }
     else if (pat === 'boost') { addPad(lv, -ROAD - 1, ROAD + 1, z + 8, PAD.gauntLen, PAD.gaunt); pair(z + 20, rand(g2)); full(z + 28); last = z + 28; }
+    else if (pat === 'fence') { pair(z + 16, rand(g2)); spawnWave(lv, g2, p, z + 24, ng, 0.35, { noBrute: true, noRunner: true }); last = z + 16; }   // 게이트는 톱날 바로 뒤(6m), 졸개는 그 뒤에서 게이트 · 톱날을 지나 온다   // 73절 톱날 울타리: 쌍 톱날 8m 뒤 졸개 — 톱날 쪽에 서면 좀비가 끌려와 갈린다
     else if (pat === 'double') { const u = rand(g2); pair(z + 20, u); pair(z + 26, (u + 0.5) % 1); last = z + 26; ops = [['add', 2 * A()], ['div', 2], ['add', A()]]; }   // 51절: ×2 → 큰 +
     if (pat === 'guard') {   // 톱날 문지기: 좋은 칸 4m 앞을 그 칸 폭만 오가는 톱날, 좋은 칸 쪽 반에 반쪽 가속 발판
       guard = Math.floor(rand(g2) * 3);
@@ -1764,7 +1773,7 @@ export function buildSegment(seed, k, n, tier = 0, attempt = 0, opt = null) {
 function buildSegment0(seed, k, n, tier, attempt, opt) {
   const p = segParams(k);
   const E = ENDLESS;
-  if (opt && opt.terrain) { p.hide = p.seg >= TERRAIN.hideFrom; p.tight = p.seg >= TERRAIN.tightFrom; p.chain = p.seg >= TERRAIN.chainFrom; p.maze = p.seg >= LANES.mazeFrom; p.luck = p.seg >= LANES.luckFrom; if (opt.luckP) p.luckP = opt.luckP; p.rush = p.seg >= RUSH.from; p.rushRoll = rand({ rs: hash(VERSION, 'rushPlan', seed >>> 0, p.seg) }); p.mazeGates = true; p.mood = segMood(seed, p.seg); p.gaunt = p.seg >= GAUNT.from; p.gauntSeed = seed >>> 0; p.dense = segDense(p.seg); p.speed *= bldSpeed(p.seg) / segSpeed(p.seg); }   // 64절: 개편 판의 뒤 구간 속도(bldSpeed) · 지형(개편 판만 — 바퀴 3·4·5부터), 함정 길(46.4)
+  if (opt && opt.terrain) { p.hide = p.seg >= TERRAIN.hideFrom; p.tight = p.seg >= TERRAIN.tightFrom; p.chain = p.seg >= TERRAIN.chainFrom; p.maze = p.seg >= LANES.mazeFrom; p.luck = p.seg >= LANES.luckFrom; if (opt.luckP) p.luckP = opt.luckP; p.rush = p.seg >= RUSH.from; p.rushRoll = rand({ rs: hash(VERSION, 'rushPlan', seed >>> 0, p.seg) }); p.mazeGates = true; p.mood = segMood(seed, p.seg); p.gaunt = p.seg >= GAUNT.from; p.sawHorde = p.seg >= PHYS.sawHorde.from; p.gauntSeed = seed >>> 0; p.dense = segDense(p.seg); p.speed *= bldSpeed(p.seg) / segSpeed(p.seg); }   // 64절: 개편 판의 뒤 구간 속도(bldSpeed) · 지형(개편 판만 — 바퀴 3·4·5부터), 함정 길(46.4)
   const g = { rs: hash(VERSION, 'endless', seed >>> 0, p.seg, attempt) };
   const n0 = clamp(Math.floor(n), 1, E.maxN);
   // 뒤처진 분대(바닥선 아래)에게는 위협이 바닥선 병력 기준(화력 ∝ 병력^0.8)
@@ -3448,7 +3457,7 @@ function sawsUpdate(s, R) {
       if (!touches(w.x - f.x, w.z - f.z, f.r * FOE_HX, f.r, w.w / 2, SAW_HD)) continue;
       const bit = f.sawB || (f.sawB = []);
       let d = f.max * PHYS.sawRate * DT;
-      if (!bit.includes(w.id)) { bit.push(w.id); d += f.max * PHYS.sawBite; emit(s, { t: 'sawBite', n: 0, x: f.x, z: f.z, foe: 1 }); }
+      if (!bit.includes(w.id)) { bit.push(w.id); d += f.max * PHYS.sawBite; emit(s, { t: 'sawFoe', x: f.x, z: f.z }); }
       hitFoe(s, f, d, 'saw');
     }
     if (touches(w.x - q.x, w.z - q.z, hitHalf(R), SQUAD_DEPTH * R, w.w / 2, SAW_HD)) {
@@ -3558,7 +3567,7 @@ function leapStep(s, f, dz) {
   const u = Math.min(1, (s.t - f.lpT) / L.T);
   f.z = f.lz0 - L.dist * u;
   f.x = f.lx0 + (f.lx1 - f.lx0) * u;
-  if (u >= 1) f.lp = 3;
+  if (u >= 1) { f.lp = 3; f.pushT = s.t + 0.3; }   // 73절 규칙 4: 뛰어내린 자리의 드럼통
   return true;
 }
 /* 게이트 도둑: 분대가 near m 안이면 노리는 칸(f.row · f.ci)의 숫자를 초당 원래 값의 drain씩 깎는다(0 아래로 — 빨강이 된다). 줄을 지났으면 그만 */
@@ -4306,7 +4315,7 @@ function blastFoe(s, o, x, z, r, d, by, tag) {
   const kill = hitFoe(s, o, d, by, tag);
   if (B && !kill && o.alive && PHYS.push > 0 && o.kind !== 'brute') {
     const dx = o.x - x, dz = o.z - z, dd = Math.hypot(dx, dz);
-    if (dd > 0.05) { const m = PHYS.push * Math.max(0, 1 - dd / r); o.x = clamp(o.x + (dx / dd) * m, -4.6, 4.6); o.z += (dz / dd) * m; }
+    if (dd > 0.05) { const m = PHYS.push * Math.max(0, 1 - dd / r); o.x = clamp(o.x + (dx / dd) * m, -4.6, 4.6); o.z += (dz / dd) * m; o.pushT = s.t + 0.6; }
   }
   return kill;
 }
@@ -4877,7 +4886,7 @@ function hornWave(s) {
     const dz = f.z - q.z;
     if (dz < -0.5 || dz > reach || Math.abs(f.x - q.x) > R + HORN.side || f.kind === 'spit') continue;
     n++;
-    if (f.elite !== 'thief') f.z += HORN.push;
+    if (f.elite !== 'thief') { f.z += HORN.push; f.pushT = s.t + 0.6; }   // 73절 규칙 4: 밀린 좀비는 드럼통에 부딪힌다
     f.holdT = s.t + HORN.stun;
     if (f.lp === 1 || f.lp === 2) f.lp = 3;   // 도약 좀비: 웅크리기·뛰기가 끊긴다
     if (f.elite === 'bomb') bombs.push(f);
@@ -5129,6 +5138,14 @@ function flamesUpdate(s) {
   if (s.endless && s.endless.bld && PHYS.fire) for (const p of s.props) if (p.kind === 'drum' && p.alive && p.fuse != null && p.fuse <= s.t) hitProp(s, p, p.hp + 1);
 }
 
+/* 73절 규칙 4(개편 판): 밀린 좀비 · 뛰어내린 도약 좀비(pushT 안)가 드럼통에 닿으면 터진다 */
+function pushedDrums(s) {
+  if (!bldOf(s) || !PHYS.blast) return;
+  for (const f of s.foes) {
+    if (!f.alive || !(f.pushT > s.t)) continue;
+    for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed && Math.abs(p.z - f.z) < 0.6 + f.r && f.x + f.r > p.x0 && f.x - f.r < p.x1) { f.pushT = 0; hitProp(s, p, p.hp + 1); break; }
+  }
+}
 /* 개편 판의 특수병 한 번(쿨다운이 찼을 때): 위력 ×BUILD.spDmg × spLv^(Lv−1), Lv5 고유 능력(SP_EVO), 시너지(속사 포격) */
 function specialActB(s, m, lv, D, B) {
   const q = s.squad, h = s.hero;
@@ -5285,6 +5302,7 @@ function specialsUpdate(s, R) {
     s.rockets = s.rockets.filter((rk) => rk.t > 0);
   }
   if (s.flames) flamesUpdate(s);   // 불 지대(화염병 줄을 연 판에만 생긴다)
+  pushedDrums(s);   // 73절 규칙 4
   void R;
 }
 
