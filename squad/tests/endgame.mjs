@@ -3968,7 +3968,7 @@ test('특수병 Lv1~5·짝 넷(개편 판, 18.3): 전문화 카드는 없고 Lv5
   assert.ok(bf.dead && nf.dead);
   assert.ok(bf.b >= 50 * R.COMBO_V2.burstFlame && nf.b < bf.b, `기름불: 이웃 피해 ${bf.b} vs ${nf.b}`);   // 74절: 제 체력의 25%(예전 50%)
   const bite = (combo) => { const u = C.newEndless({ seed: 31, ...BLD }); u.endless.fx = { frost: 1 }; u.squad.n = 600; u.squad.sp = combo ? [{ id: 9, k: 'medic', cd: 0, lv: 1 }] : []; u.props = []; u.rows = []; u.saws = []; u.bullets = []; delete u.divs; u.squad.fireAcc = -99; const f = { id: 99120, kind: 'grunt', x: 0, z: u.squad.z + 0.1, hp: 60 * 20, max: 60 * 20, spd: 1, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9, slowT: u.t + 5 }; u.foes = [f]; const n0 = u.squad.n; C.step(u, { dir: 0 }); return n0 - u.squad.n; };
-  assert.ok(bite(false) > 0 && bite(true) <= 0, `응급 얼음: 의무병 없음 ${bite(false)} · 있음 ${bite(true)}`);
+  { const a = bite(false), b = bite(true); assert.ok(a > 0 && b <= a * (1 - R.COMBO_V2.frostMedic) + 2 && b >= a * 0.3, `응급 얼음: 의무병 없음 ${a} · 있음 ${b}`); }   // 74절: 잃은 병사의 50%가 바로 돌아온다(예전 전부)
 });
 
 test('카드 등급 = 강화(개편 판, 18.8): 일반은 레벨 +1, 희귀는 +1 + 부가 능력, 전설은 +1 + 규칙을 바꾸는 능력. 같은 강화를 또 뽑으면 한 단계 세진다. 후반일수록 전설이 늘어난다', () => {
