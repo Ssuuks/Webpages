@@ -2020,7 +2020,7 @@ export const bldRamp = (k, fire) => {
 export const bldThreat = (k, fire) => bldRamp(k, fire) * Math.pow(BUILD.thr.step, Math.max(0, k - BUILD.thr.from));
 /* 개편 판의 앞 구간은 위협을 '실제 강화(fire)'의 화력으로 만든다(기준은 ENDLESS.fire) — 강화가 높아도 처음 보스·좀비가 같은 시간을 버틴다(가만히 서 있는 분대가 첫 보스를 넘지 못한다).
    BUILD.early구간에 걸쳐 기준으로 돌아간다(1구간 전부 → early구간에 0) — 그 뒤로는 강화가 높은 만큼 더 멀리 간다 */
-export const bldFe = (k, fire) => ENDLESS.fire + Math.max(0, (fire | 0) - ENDLESS.fire) * BUILD.earlyK * clamp(1 - (Math.max(1, k) - 1) / BUILD.early, 0, 1);
+export const bldFe = (k, fire) => BUILD.fireRef + Math.max(0, (fire | 0) - BUILD.fireRef) * BUILD.earlyK * clamp(1 - (Math.max(1, k) - 1) / BUILD.early, 0, 1);   // 71절: 기준 BUILD.fireRef(20)
 const newBld = () => ({ sets: {}, crit: 0, gun: 0, chg: 0, dur: 0, shield: 0, armor: 0, shieldLeft: 0, spec: {}, down: [], rr: BUILD.reroll, rrn: 0, pi: 0, more: 0, curse: 0, rel: 0, pre: 0 });   // pre: 이 보스 뒤 카드 앞에 고른 장 수(유물·총 바꾸기)
 export function newEndless(opt = {}) {
   const seed = (opt.seed >>> 0) || 1;
@@ -2060,6 +2060,8 @@ export function newEndless(opt = {}) {
       // 최종 강화(57.7 — 산 판에만 필드가 생긴다): fire = 판의 화력 단계를 올린다(dps 전부 — 첫 구간 위협은 위에서 opt.fire로 이미 만들었다), def = 게이트 밖 손실 ÷(1 + FIN.def·N)(lose)
       const fo = opt.fin || {}, ff = Math.max(0, Math.min(LV_SANE, Math.floor(Number(fo.fire) || 0))), fd = Math.max(0, Math.min(LV_SANE, Math.floor(Number(fo.def) || 0)));
       if (ff || fd) { s.endless.fin = { fire: ff, def: fd }; if (ff) s.fireLv = finFireLv(s.fireLv, ff); }
+      const sd = Math.max(0, Math.min(LV_SANE, Math.floor(Number(opt.sdef) || 0)));   // 71절(66.2): 시작 병력 강화 단계 → 게이트 밖 손실 방호(산 판에만 필드)
+      if (sd) s.endless.sdef = sd;
     }
     if (s.endless.bld && s.hero && s.hero.id === 'mungchi') {   // 46.7: 개편 판은 집합 나팔(newGame이 첫 구간 칸에 건 빠르기)을 되돌린다
       const mul = heroVal('mungchi', 'pump', s.hero.lv);
@@ -2403,6 +2405,8 @@ export function tierMax(s) {
   if (bldOf(s)) return Math.min(WEAPON.length - 1, (s.endless.seg >= STAR.lateFrom ? STAR.capLate : STAR.cap) - 1 + (coil ? 1 : 0));   // 개편 판: 총 ★ 상한
   return coil ? Math.min(WEAPON.length - 1, RELICS.coil.tier) : TIER_MAX;
 }
+/* 71절(66.2): 영웅 Lv5~9의 개편 판 기술 한 칸씩 — 표[레벨 − 5](Lv5 아래는 첫 값, Lv9 위는 끝 값) */
+export const heroUpOf = (tab, lv) => tab[clamp(Math.floor(lv || 1) - 5, 0, tab.length - 1)];
 /* 특수병 자리·호위 병사 수(넷째 자리면 RELICS.fourth) */
 export const spMax = (s) => (relicOn(s, 'fourth') ? RELICS.fourth.slots : SP_MAX);
 export const spEscort = (s) => (relicOn(s, 'fourth') && !bldOf(s) ? RELICS.fourth.escort : SP_ESCORT);   // 개편 판 유물에는 '대신'이 없다(24절)
@@ -2669,6 +2673,27 @@ function pickCardB(s, i, opt) {
   startSegmentB(s);
   return true;
 }
+/* 71절(69.6) 병력 정리: 적정 병력 T(k) = BUILD.trim.m × B(k) — 누구에게나 같다. 보스를 잡은 순간(카드 · 보급 · 다음 구간 전) n > T면
+   T + keep × (n − T)만 남기고 나머지는 전역 → 코인(그 보스의 코인 × log2(n ÷ T) — 보스 코인처럼 bank에). 다음 구간은 min(병력, T)로 만든다(trimThreat) —
+   T 위의 남긴 몫은 위협이 따라오지 않아 힘이 되고, T 아래는 예전처럼 위협이 병력을 따라온다 */
+export const trimT = (k) => Math.max(1, Math.round(BUILD.trim.m * segBk(Math.max(1, k))));
+function trimB(s) {
+  const e = s.endless, q = s.squad;
+  if (!e || !e.bld || e.trimAt === e.bosses) return;
+  e.trimAt = e.bosses;
+  const T = trimT(e.seg), n = q.n;
+  if (n <= T) { e.trim = { T, n, keep: n, cut: 0, coin: 0 }; return; }
+  const keep = Math.max(1, Math.round(T + BUILD.trim.keep * (n - T)));
+  const coin = Math.max(0, Math.round(segCoins(e.seg) * Math.log2(n / T)));
+  q.n = keep;
+  e.bank += coin;
+  s.stats.trimN = (s.stats.trimN || 0) + (n - keep);
+  s.stats.trimC = (s.stats.trimC || 0) + coin;
+  e.trim = { T, n, keep, cut: n - keep, coin };
+  emit(s, { t: 'trim', T, n, keep, cut: n - keep, coin, x: q.x, z: q.z });
+}
+/* 다음 구간을 만드는 병력(개편 판): min(지금 병력, 방금 끝난 구간의 T) */
+const trimThreat = (s) => (s.endless && s.endless.bld ? Math.min(s.squad.n, trimT(s.endless.seg)) : s.squad.n);
 /* 개편 판의 다음 구간: 계약의 위협 배수로 만들고, 자동 보급을 주고, 게이트 방패를 채운다 */
 function startSegmentB(s) {
   const e = s.endless, B = e.bld, q = s.squad;
@@ -2701,9 +2726,10 @@ const segOpt = (e) => (e.unl >= 2 ? (e.flame ? OBS_FLAME : OBS_ON) : e.flame ? F
 function nextSegment(s) {
   const q = s.squad;
   const e = s.endless;
+  const nThr = trimThreat(s);   // 71절: 방금 끝난 구간의 T로 막는다(e.seg를 올리기 전)
   e.seg++;
   // 개편 판: 위협 배수 = 계약(curse) × 빌드가 쌓이는 만큼 더 가파른 곡선(BUILD.thr — from구간 뒤로 구간마다 ×step)
-  const seg = buildSegment(e.seed, e.seg, q.n, q.tier, 0, e.bld ? { ...(segOpt(e) || {}), mul: (e.bld.curse > 1 ? e.bld.curse : 1) * bldThreat(e.seg, s.fireLv), fe: bldFe(e.seg, s.fireLv), bk: true, terrain: true, ...(relicOn(s, 'lucky') ? { luckP: RELICS.lucky.p } : {}), swarm: mutLv(s, 'swarm') ? MUTATIONS.swarm.n[mutLv(s, 'swarm') - 1] : 1, swarmHp: mutLv(s, 'swarm') ? MUTATIONS.swarm.hp[mutLv(s, 'swarm') - 1] : 1 } : segOpt(e));
+  const seg = buildSegment(e.seed, e.seg, e.bld ? nThr : q.n, q.tier, 0, e.bld ? { ...(segOpt(e) || {}), mul: (e.bld.curse > 1 ? e.bld.curse : 1) * bldThreat(e.seg, s.fireLv), fe: bldFe(e.seg, s.fireLv), bk: true, terrain: true, ...(relicOn(s, 'lucky') ? { luckP: RELICS.lucky.p } : {}), swarm: mutLv(s, 'swarm') ? MUTATIONS.swarm.n[mutLv(s, 'swarm') - 1] : 1, swarmHp: mutLv(s, 'swarm') ? MUTATIONS.swarm.hp[mutLv(s, 'swarm') - 1] : 1 } : segOpt(e));
   if (seg.mood) e.mood = seg.mood; else delete e.mood;   // 구간 성격(39.6)
   const dz = q.z + ENDLESS.lead;
   const off = s.nextId;
@@ -2951,9 +2977,9 @@ function lose(s, k, cause, x, z, sub) {
   }
   // 개편 판의 생존 카드: 게이트 방패(구간마다 shield번 — 빨간 게이트 손실을 통째로 막는다), 방탄복(좀비·보스에게 잃는 병사 ×armor^레벨)
   const B = s.endless && s.endless.bld;
-  const fd = B && s.endless.fin ? s.endless.fin.def : 0;
-  if (fd > 0 && cause !== 'gate') {   // 최종 방호(57.7): 게이트 밖 모든 손실 ÷(1 + FIN.def·N)
-    const a = k / (1 + FIN.def * fd) + q.lossFrac;
+  const fd = B && s.endless.fin ? s.endless.fin.def : 0, sd = B ? s.endless.sdef | 0 : 0;
+  if ((fd > 0 || sd > 0) && cause !== 'gate') {   // 최종 방호(57.7): 게이트 밖 모든 손실 ÷(1 + FIN.def·N) · 71절 시작 병력 방호 + startDef·단계
+    const a = k / (1 + FIN.def * fd + BUILD.startDef * sd) + q.lossFrac;
     k = Math.floor(a);
     q.lossFrac = a - k;
     if (k <= 0) return;
@@ -4604,7 +4630,7 @@ function bossUpdate(s, R) {
       if (e.wait <= 0) {
         // 3택 1을 연 판: 카드를 띄우고 고를 때까지 멈춘다(다음 구간은 pickCard가 잇는다)
         if (e.unl >= 1) {
-          if (e.bld) spBack(s);
+          if (e.bld) { trimB(s); spBack(s); }
           const offer = makeOffer(s);
           if (offer.length) { e.offer = offer; emit(s, offer[0].k === 'relic' ? { t: 'offer', n: offer.length, seg: e.seg, relic: true } : { t: 'offer', n: offer.length, seg: e.seg }); return; }   // relic: 유물 카드(대왕 보스 뒤)
         }
@@ -4795,12 +4821,13 @@ function castHero(s) {
 let hornSafe = false;
 function hornWave(s) {
   const q = s.squad, R = radius(q.n);
+  const reach = HORN.reach + (s.hero ? heroUpOf(BUILD.hornLv, s.hero.lv) : 0);   // 71절: Lv6~9 +2m씩
   let n = 0;
   const bombs = [];
   for (const f of s.foes) {
     if (!f.alive) continue;
     const dz = f.z - q.z;
-    if (dz < -0.5 || dz > HORN.reach || Math.abs(f.x - q.x) > R + HORN.side || f.kind === 'spit') continue;
+    if (dz < -0.5 || dz > reach || Math.abs(f.x - q.x) > R + HORN.side || f.kind === 'spit') continue;
     n++;
     if (f.elite !== 'thief') f.z += HORN.push;
     f.holdT = s.t + HORN.stun;
@@ -4811,8 +4838,8 @@ function hornWave(s) {
   for (const f of bombs) if (f.alive) hitFoe(s, f, f.hp + 1, 'hero');
   hornSafe = false;
   const b = s.boss;
-  if (b && b.hp > 0 && b.z - q.z < HORN.reach + b.r) b.stun = Math.max(b.stun || 0, HORN.boss);
-  emit(s, { t: 'horn', x: q.x, z: q.z, reach: HORN.reach, w: R + HORN.side, n });
+  if (b && b.hp > 0 && b.z - q.z < reach + b.r) b.stun = Math.max(b.stun || 0, HORN.boss);
+  emit(s, { t: 'horn', x: q.x, z: q.z, reach, w: R + HORN.side, n });
 }
 
 /* 스킬을 지금 쓰면 좋은가 — 봇·보정표(caltable·cyctable·지문)가 쓰는 규칙(바꾸면 SIM을 올리고 표를 다시 만든다).
@@ -5155,7 +5182,7 @@ function specialsUpdate(s, R) {
   if (h && h.id === 'nabi') {
     if (h.act > 0) {
       h.shot -= DT;
-      if (h.shot <= 0) { h.shot = HEROES.nabi.skill.dur / HEROES.nabi.num.shots; snipe(s, heroVal('nabi', 'shot', h.lv) * D, 'hero'); }
+      if (h.shot <= 0) { h.shot = HEROES.nabi.skill.dur / (bldOf(s) ? heroUpOf(BUILD.nabiShots, h.lv) : HEROES.nabi.num.shots); snipe(s, heroVal('nabi', 'shot', h.lv) * D, 'hero'); }
     } else if (!hasSp(q, 'sniper')) {
       h.cd -= DT;
       if (h.cd <= 0) h.cd = snipe(s, heroVal('nabi', 'snipe', h.lv) * D, 'hero') ? HEROES.nabi.num.every : 0.25;

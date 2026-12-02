@@ -4785,27 +4785,20 @@ test('22 — 칸막이 안에서는 분대·좀비가 제 칸을 못 넘고, 열
   const [a, b, c] = [open(1), open(2), open(3)];
   assert.ok(a.dn < b.dn && b.dn < c.dn && c.tier === 1 && a.tier === 0 && c.ev.type === 'lucky' && c.ev.size === 3, JSON.stringify([a, b, c]));
 });
-test('개편 판의 앞 구간: 위협을 실제 강화(fire)로 만든다 — 기준(ENDLESS.fire)보다 높은 강화의 몫을 BUILD.earlyK만큼 따라가고 BUILD.early구간에 걸쳐 기준으로 돌아간다. 기준 이하·앞 단계 판은 그대로', () => {
+test('개편 판의 위협 기준 화력(71절 — 66.2): 강화와 상관없이 BUILD.fireRef(20) — 예전 강화 추종(earlyK)은 0. 앞 단계 판은 ENDLESS.fire 그대로', () => {
   const E = C.ENDLESS, B = R.BUILD;
-  assert.equal(C.bldFe(1, E.fire), E.fire);
-  assert.equal(C.bldFe(1, 3), E.fire, '기준보다 낮은 강화는 따라가지 않는다');
-  assert.ok(Math.abs(C.bldFe(1, 30) - (E.fire + (30 - E.fire) * B.earlyK)) < 1e-9);
-  assert.equal(C.bldFe(1 + B.early, 30), E.fire, 'early구간 뒤에는 기준');
-  assert.ok(C.bldFe(1, 50) > C.bldFe(1, 30) && C.bldFe(1, 30) > C.bldFe(1, 20));
-  // 강화 30의 개편 판 첫 구간은 기준 화력보다 단단하다(보스 체력·좀비 체력), 강화 10이면 그대로
+  assert.equal(B.earlyK, 0);
+  for (const f of [0, 3, 10, 20, 30, 50]) for (let k = 1; k <= B.early + 2; k++) assert.equal(C.bldFe(k, f), B.fireRef, `${k}구간 강화 ${f}`);
+  // 강화 30 · 10의 개편 판 첫 구간은 같은 기준 화력으로 만든다
   const hi = C.newEndless({ seed: 5, ...BLD30 }), lo = C.newEndless({ seed: 5, ...BLD });
-  assert.equal(hi.refFire, C.bldFe(1, 30));
-  assert.equal(lo.refFire, E.fire);
-  assert.ok(hi.bossHp > lo.bossHp * 1.2, `보스 체력 ${hi.bossHp} / ${lo.bossHp}`);
+  assert.equal(hi.refFire, B.fireRef);
+  assert.equal(lo.refFire, B.fireRef);
   // 앞 단계 판(build 없음)은 강화 30이어도 기준 그대로 — 지문 테스트가 지킨다
   const old = C.newEndless({ seed: 5, ...UP30, unl: 3, ammoOpen: R.AMMO_IDS, relicsOpen: R.RELIC_IDS.slice(), flame: true });
   assert.equal(old.endless.bld, undefined);
   assert.equal(old.refFire, E.fire);
   // fe 옵션이 기준 이하면 구간은 옵션 없이 만든 것과 같다
   assert.deepEqual(C.buildSegment(9, 1, 100, 0, 0, { fe: E.fire }), C.buildSegment(9, 1, 100, 0, 0, null));
-  // 64절: early구간에 걸쳐 천천히 기준으로(2구간이 1구간보다 크게 약해지지 않게) — 구간마다 줄어들고 early + 1구간부터 강화와 상관없이 같은 위협
-  for (let k = 1; k <= B.early; k++) assert.ok(C.bldFe(k + 1, 30) < C.bldFe(k, 30) && C.bldFe(k + 1, 30) >= E.fire, `${k + 1}구간 ${C.bldFe(k + 1, 30)}`);
-  assert.equal(C.bldFe(B.early + 1, 30), C.bldFe(B.early + 1, 10));
 });
 test('가만히 서 있는 분대(봇 idle)는 개편 판에서 강화 30이어도 첫 보스를 거의 못 넘는다 — 24판 평균 1구간 아래, 0구간이 70% 이상(강화 14·50도)', () => {
   // 이 값을 만들 때 잰 것(48판): 강화 30 평균 0.27 · 0구간 40/48 · 최대 5. 앞 구간 보정이 없던 때(예전): 강화 30에서 평균 2.9, 한 판은 11구간
@@ -5766,7 +5759,7 @@ test('57.7절 — 최종 강화(무한모드 개편 판에만): 값 5,000 × 1.2
   const w0 = wall(null), w10 = wall({ def: 10 });
   assert.ok(w0 > 0 && Math.abs(w10 - w0 / 1.3) <= 1, `벽 손실 ${w0} → ${w10}`);
   const core = fs.readFileSync(new URL('../assets/core.js', import.meta.url), 'utf8');
-  assert.ok(/fd > 0 && cause !== 'gate'/.test(core), '방호는 게이트 손실에 안 든다');
+  assert.ok(/\(fd > 0 \|\| sd > 0\) && cause !== 'gate'/.test(core), '방호는 게이트 손실에 안 든다');
   // 캠페인 · 앞 단계 판에는 없다
   const old = C.newEndless({ seed: 31, start: 40, fire: 30, unl: 3, fin: { fire: 10, def: 10 } });
   assert.equal(old.endless.fin, undefined, '개편 판이 아니면 없다');
@@ -6015,7 +6008,7 @@ test('64절 — 난이도: 앞 구간 위협 경사(강화에 따라) · 강화 
   assert.equal(C.bldRamp(1, 30), 1);
   assert.ok(Math.abs(C.bldRamp(2, 30) - B.ramp[1]) < 1e-9 && Math.abs(C.bldRamp(3, 20) - B.ramp[2]) < 1e-9 && B.ramp[1] > 1.1 && B.ramp[2] > B.ramp[1]);
   assert.ok(Math.abs(C.bldRamp(3, 10) - (1 + (B.ramp[2] - 1) * B.rampFire.min)) < 1e-9 && C.bldRamp(3, 0) === C.bldRamp(3, 10), '강화 10 이하는 경사 몫의 min');
-  assert.ok(C.bldRamp(3, 15) > C.bldRamp(3, 10) && C.bldRamp(3, 15) < C.bldRamp(3, 20));
+  assert.ok(C.bldRamp(3, 15) === C.bldRamp(3, 10) && C.bldRamp(3, 15) === C.bldRamp(3, 20), '71절: 경사는 강화와 상관없이(rampFire.min 1)');
   assert.equal(C.bldRamp(99, 30), B.ramp[B.ramp.length - 1]);
   assert.ok(B.ramp[5] < B.ramp[4], '대왕(6구간)은 덜');
   assert.ok(Math.abs(C.bldThreat(9, 30) - C.bldRamp(9, 30) * Math.pow(B.thr.step, 9 - B.thr.from)) < 1e-9);
@@ -6025,7 +6018,7 @@ test('64절 — 난이도: 앞 구간 위협 경사(강화에 따라) · 강화 
   assert.ok(hi.endless.seg === 2 && lo.endless.seg === 2);
   assert.ok(Math.abs(hi.refMul / lo.refMul - C.bldThreat(2, hi.fireLv) / C.bldThreat(2, lo.fireLv)) < 1e-6, `2구간 위협 배수 ${hi.refMul} / ${lo.refMul}`);
   // 강화 추종: 1구간 → early + 1구간에 걸쳐 기준으로
-  assert.ok(B.early >= 6 && C.bldFe(2, 30) > E.fire + (30 - E.fire) * B.earlyK * 0.8);
+  assert.equal(C.bldFe(2, 30), B.fireRef, '71절: 강화 추종은 걷었다(기준 화력 20)');
   // 함정 길 2구간부터 · 첫 바퀴는 쌍 톱날만 · 문지기는 7구간부터 · 첫 바퀴 게이트 + 몫은 작게
   assert.equal(C.GAUNT.from, 2);
   assert.deepEqual(C.GAUNT.pats.filter(([, f]) => f <= C.GAUNT.early).map(([k]) => k), ['pair']);
@@ -6115,4 +6108,43 @@ test('71절 — 저격총 사거리 40m(67.1) · 개편 판의 무기 · 탄 효
     assert.equal(s.squad.tier, C.tierMax(s));
     assert.notEqual(far.reward.type, 'gun', '상한에 닿은 뒤 무기 상자 그림은 ★이 아니다'); }
   assert.ok(C.CRATE_COIN > 0 && C.CRATE_COIN < 1);
+});
+
+/* ---------- 71절(70.4의 1단계): 기준 화력 20 · 병력 정리 + 위협 ≤ T · 시작 병력 방호 · 영웅 Lv6~9 ---------- */
+test('71절 — 개편 판의 위협 기준 화력 20(강화를 따라오지 않는다) · 경사 낮춤 · 보스를 잡으면 적정 병력 T 위만 정리(남김 10%, 넘친 몫은 코인) · 다음 구간은 min(병력, T)로 · 시작 병력 강화 = 방호 · 뭉치 · 나비 Lv6~9', () => {
+  const B = R.BUILD;
+  assert.equal(B.fireRef, 20); assert.equal(B.earlyK, 0); assert.equal(B.rampFire.min, 1);
+  assert.deepEqual(B.ramp, [1, 1.2, 1.3, 1.3, 1.3, 1, 1]);
+  for (const f of [0, 10, 30, 60]) for (const k of [1, 3, 9]) assert.equal(C.bldFe(k, f), 20, '강화와 상관없이 기준 20');
+  assert.equal(C.ENDLESS.fire, 10, '앞 단계 판 기준은 그대로');
+  assert.equal(C.trimT(5), Math.round(B.trim.m * C.segBk(5)));
+  // 정리: 보스를 잡고 카드가 뜨는 순간
+  const s = C.newEndless({ seed: 31, ...BLD });
+  let guard = 0;
+  const pol = makeBot('sloppy0.1', 7, { skill: true });
+  while (!C.offerOf(s) && s.phase !== 'lost' && guard++ < 60 * 400) {
+    if (s.boss && s.boss.hp > 0.02) { s.squad.n = Math.max(s.squad.n, C.trimT(s.endless.seg) * 9); s.boss.hp = 0.01; }
+    C.step(s, pol(s));
+  }
+  assert.ok(C.offerOf(s), '카드');
+  const T = C.trimT(s.endless.seg), tr = s.endless.trim;
+  assert.ok(tr && tr.T === T && tr.cut > 0, JSON.stringify(tr));
+  assert.ok(Math.abs(tr.keep - Math.round(T + B.trim.keep * (tr.n - T))) <= 1, '남김 = T + 10% × 넘친 몫');
+  assert.equal(tr.coin, Math.round(C.segCoins(s.endless.seg) * Math.log2(tr.n / T)));
+  assert.ok(s.stats.trimC === tr.coin && s.stats.trimN === tr.cut);
+  // 다음 구간: T 위의 병력은 T로 만든다 — 같은 판을 병력만 T로 맞춘 것과 같은 적 체력
+  const a = C.snapshot(s), b = C.restore(a);
+  b.squad.n = T;
+  const c = C.restore(a);
+  C.pickCard(c, 0); C.pickCard(b, 0);
+  const hpSum = (u) => u.foes.reduce((x, f) => x + f.max, 0);
+  assert.ok(Math.abs(hpSum(c) - hpSum(b)) < 1e-6 && c.bossHp === b.bossHp, '남긴 몫(T 위)은 위협에 안 든다');
+  // 시작 병력 방호: 게이트 밖 손실 ÷(1 + 0.007·단계)
+  assert.equal(B.startDef, 0.007);
+  const u = C.newEndless({ seed: 31, ...BLD, sdef: 30 });
+  assert.equal(u.endless.sdef, 30);
+  assert.equal(C.newEndless({ seed: 31, ...BLD }).endless.sdef, undefined, '안 산 판은 필드가 없다');
+  // 영웅 Lv6~9
+  assert.deepEqual([5, 6, 7, 8, 9, 12].map((lv) => C.heroUpOf(B.hornLv, lv)), [0, 2, 4, 6, 8, 8]);
+  assert.deepEqual([1, 5, 9].map((lv) => C.heroUpOf(B.nabiShots, lv)), [8, 8, 14]);
 });
