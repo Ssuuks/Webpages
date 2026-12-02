@@ -6387,3 +6387,61 @@ test('80절 — 판 시간 이정표(5 · 10 · 20분 — 정산 ×1.2 · 1.5 ·
   const d = S.normalize({ endless: { best: 3, bestT: 640.7, m5: 2, m10: 1, m20: -3 } });
   assert.deepEqual([d.endless.bestT, d.endless.m5, d.endless.m10, d.endless.m20], [640, 2, 1, 0]);
 });
+
+/* ---------- 81절(70.4의 10단계): 함정 · 적 둘째 · 셋째 묶음 ---------- */
+test('81절 — 치유 좀비(11) · 불 좀비(14) · 지뢰 줄(17) · 옆바람 판(19) · 대포 좀비(20) · 겹침(22) · 얼음 좀비(23). 개편 판 지형에만', () => {
+  const T = C.TRAP3;
+  const cnt = {}, old = {};
+  const add = (o, k, v) => { o[k] = (o[k] || 0) + v; };
+  for (let sd = 1; sd <= 40; sd++) for (const k of [10, 12, 15, 18, 21, 24]) {
+    const a = C.buildSegment(sd, k, 5000, 0, 0, { bk: true, terrain: true, mul: 1 }), b = C.buildSegment(sd, k, 5000, 0, 0, null);
+    for (const [o, lv] of [[cnt, a], [old, b]]) {
+      for (const e of ['healer', 'firez', 'cannon', 'ice']) add(o, e, lv.foes.filter((f) => f.elite === e).length);
+      add(o, 'mine', (lv.mines || []).length); add(o, 'wind', (lv.winds || []).length);
+    }
+    const has = (e) => a.foes.some((f) => f.elite === e);
+    if (k < T.heal.from) assert.ok(!has('healer'));
+    if (k < T.firez.from) assert.ok(!has('firez'));
+    if (k < T.cannon.from) assert.ok(!has('cannon'));
+    if (k < T.ice.from) assert.ok(!has('ice'));
+    if (k < T.mine.from) assert.equal((a.mines || []).length, 0);
+    if (k < T.wind.from) assert.equal((a.winds || []).length, 0);
+    // 지뢰 줄엔 늘 분대가 지날 틈(gap)이 있다
+    if (a.mines) { const zs = [...new Set(a.mines.map((m) => m.z))]; for (const z of zs) { const xs = a.mines.filter((m) => m.z === z).map((m) => m.x).sort((p, q) => p - q); xs.unshift(-C.ROAD); xs.push(C.ROAD); let g = 0; for (let i = 1; i < xs.length; i++) g = Math.max(g, xs[i] - xs[i - 1]); assert.ok(g >= T.mine.gap, `틈 ${g}`); } }
+  }
+  for (const e of ['healer', 'firez', 'cannon', 'ice', 'mine', 'wind']) { assert.ok(cnt[e] > 0, `${e} ${cnt[e]}`); assert.equal(old[e] || 0, 0, `앞 단계 판 ${e}`); }
+  const mk = () => {
+    const s = C.newEndless({ seed: 31, ...BLD });
+    for (let g = 0; g < 2000 && s.phase !== 'run'; g++) C.step(s, { dir: 0 });
+    s.foes = []; s.rows = []; s.saws = []; s.spits = []; s.props = []; delete s.divs; delete s.lanes; delete s.zones; delete s.pads; delete s.flames; delete s.rocks;
+    s.endless.fx = {}; s.squad.n = 1000; s.squad.sp = []; s.squad.fireAcc = -99; s.squad.x = 0;
+    return s;
+  };
+  const foe = (s, id, x, dz, hp, e, kind = 'grunt') => ({ id, kind, x, z: s.squad.z + dz, hp, max: hp, spd: 0, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9, ...(e ? { elite: e } : {}) });
+  // 치유 좀비: 둘레 좀비를 초당 최대 체력의 v만큼
+  { const s = mk(); const h = foe(s, 9001, 3, 30, 1e9, 'healer'), o = foe(s, 9002, 3.5, 30.5, 1000); o.hp = 100; s.foes = [h, o];
+    for (let i = 0; i < 60; i++) C.step(s, { dir: 0 });
+    assert.ok(o.hp > 100 + 1000 * T.heal.v * 0.8, `치유 ${o.hp}`); }
+  // 불 좀비: 자취에 길의 불(자기는 안 탄다)
+  { const s = mk(); const f = foe(s, 9001, 3, 30, 1000, 'firez'); s.foes = [f];
+    for (let i = 0; i < 60; i++) C.step(s, { dir: 0 });
+    assert.ok((s.flames || []).some((z) => z.road), '자취'); assert.equal(f.hp, 1000, '불 좀비는 불에 안 탄다'); }
+  // 얼음 좀비: 총알 ×0.7, 불에 닿으면 보통이 된다
+  { const s = mk(); const f = foe(s, 9001, 3, 30, 1000, 'ice', 'brute'); s.foes = [f];
+    s.flames = [{ id: 1, x: 3, z: f.z, w: 2, len: 2, d: 0, t: 5, T: 5, lv: 0, src: 'road', road: 1, bit: 1 }];
+    C.step(s, { dir: 0 }); assert.equal(f.elite, undefined, '녹는다'); }
+  // 지뢰: 밟으면 분대 8%(줄마다 한 번), 좀비가 밟아도 터진다
+  { const s = mk(); s.mines = [{ id: 0, x: 0, z: s.squad.z, alive: true }, { id: 1, x: 0.4, z: s.squad.z, alive: true }];
+    C.step(s, { dir: 0 }); const lost = 1000 - s.squad.n;
+    assert.ok(lost >= Math.round(1000 * T.mine.hit) && lost < 2 * Math.round(1000 * T.mine.hit), `지뢰 ${lost}`); }
+  { const s = mk(); const o = foe(s, 9001, 3, 20, 1e6); s.foes = [o]; s.mines = [{ id: 0, x: 3, z: o.z, alive: true }];
+    C.step(s, { dir: 0 }); assert.ok(!s.mines, '좀비가 밟아 터짐'); assert.ok(o.hp < 1e6); }
+  // 옆바람: 분대를 옆으로 민다
+  { const s = mk(); s.winds = [{ z: s.squad.z - 2, len: 20, v: 4 }]; const x0 = s.squad.x;
+    for (let i = 0; i < 30; i++) C.step(s, { dir: 0 });
+    assert.ok(s.squad.x > x0 + 1, `바람 ${s.squad.x}`); }
+  // 대포 좀비: 포탄 — 떨어진 자리 반경 r의 좀비도 다친다
+  { const s = mk(); s.squad.n = 10; const o = foe(s, 9002, 1.8, 0, 1e6); s.foes = [o];
+    s.spits = [{ id: 1, x: 0, z: s.squad.z, sx: 0, sz: s.squad.z + 30, t: C.DT / 2, T: 1.2, r: T.cannon.r, shell: 1 }];
+    C.step(s, { dir: 0 }); assert.ok(s.squad.n < 10 && o.hp < 1e6, `포탄 ${s.squad.n} · ${o.hp}`); }
+});

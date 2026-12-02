@@ -25,6 +25,14 @@ export const TRAP3 = {
   cart: { from: 7, p: 0.25 },
   fire: { from: 8, n: 2, w: 2.4, len: 5, hit: 0.05, rate: 0.2, foe: 1 },
   rock: { from: 13, p: 0.5, n: 3, r: 1.2, warn: 1, hit: 0.1, brute: 0.5 },
+  // 81절(67.2 둘째 · 셋째 묶음): 치유 좀비 · 불 좀비 · 지뢰 줄 · 옆바람 판 · 대포 좀비 · 얼음 좀비 · 겹침
+  heal: { from: 11, r: 3, v: 0.15 },
+  firez: { from: 14, p: 0.25, every: 0.6, w: 1.4, len: 1.6, T: 2 },
+  mine: { from: 17, p: 0.5, gap: 2.8, step: 1.1, r: 2, hit: 0.08 },
+  wind: { from: 19, p: 0.4, v: 4, len: 18 },
+  cannon: { from: 20, n: 1, ahead: 35, cd: 2.5, T: 1.2, r: 2, hit: 0.1 },
+  ice: { from: 23, gun: 0.7, slow: 1.5, r: 1.5 },
+  overlap: { from: 22 },
 };
 export const PHYS = { blast: 1, wall: 1.5, push: 0.8, near: 0.03, fire: 1, fuse: 1, melt: 1, saw: 1, sawBite: 0.5, sawRate: 1.5, sawHorde: { from: 7, p: 0.25, ahead: 6 }, snipe: 1, shatter: 2 };
 export const ROAD = 5;            // 도로 반폭
@@ -2370,6 +2378,31 @@ function trap78(lv, p, seed, inSpecial) {
     const c = pick();
     if (c) { const z0 = c.z + 16; for (let i = 0; i < T.rock.n; i++) (lv.rocks || (lv.rocks = [])).push({ x: LANE_X[(i + Math.floor(rand(g) * 3)) % 3] ?? 0, z: z0 + 4 * i }); }
   }
+  // 81절: 무리의 졸개를 바꾸는 적(치유 · 불 · 얼음), 길 끝의 대포 좀비, 지뢰 줄, 옆바람 판, 22구간부터 겹침
+  for (const c of lv.chunks) {
+    if (c.kind !== 'wave') continue;
+    const fs = lv.foes.filter((o) => !o.elite && o.z >= c.z && o.z < c.z + (c.len || 46));
+    if (k >= T.heal.from) { const f = fs.filter((o) => o.kind === 'grunt').sort((a, b) => b.z - a.z)[0]; if (f) f.elite = 'healer'; }
+    if (k >= T.firez.from && rand(g) < T.firez.p) { const f = fs.find((o) => o.kind === 'grunt' && !o.elite); if (f) f.elite = 'firez'; }
+    if (k >= T.ice.from) { const f = fs.find((o) => o.kind === 'brute' && !o.elite); if (f) f.elite = 'ice'; }
+  }
+  if (k >= T.cannon.from) for (let i = 0; i < T.cannon.n; i++) {
+    const c = pick(); if (!c) break;
+    const hp = Math.max(1, Math.round(dps(c.ng || 100, 0, lv.fireE || 0) * (c.thr || 1) * 0.6));
+    lv.foes.push({ id: lv.nextId++, kind: 'spit', x: LANE_X[Math.floor(rand(g) * 3)] ?? 0, z: c.z + 30, hp, max: hp, alive: true, awake: false, hitT: -9, cd: 1 + rand(g), seed: (rand(g) * 1000) | 0, ...FOE_BASE.spit, elite: 'cannon' });
+  }
+  if (k >= T.mine.from && rand(g) < T.mine.p) {   // 지뢰 줄: 길을 가로지르는 줄, 빈틈 하나
+    const c = pick();
+    if (c) { const z = c.z + 20, gx = U(g, -ROAD + T.mine.gap / 2 + 0.2, ROAD - T.mine.gap / 2 - 0.2); for (let x = -ROAD + 0.4; x <= ROAD - 0.4; x += T.mine.step) if (Math.abs(x - gx) > T.mine.gap / 2) (lv.mines || (lv.mines = [])).push({ x, z }); }
+  }
+  if (k >= T.wind.from && rand(g) < T.wind.p) {   // 옆바람 판: 길 전체를 옆으로 민다
+    const c = pick();
+    if (c) (lv.winds || (lv.winds = [])).push({ z: c.z + 10, len: T.wind.len, v: (rand(g) < 0.5 ? -1 : 1) * T.wind.v });
+  }
+  if (k >= T.overlap.from) {   // 겹침: 길의 불 + 굴러오는 드럼통(불에 닿으면 터진다)
+    const c = pick();
+    if (c) { const x = LANE_X[Math.floor(rand(g) * 3)] ?? 0; (lv.fires || (lv.fires = [])).push({ x, z: c.z + 14, w: T.fire.w, len: T.fire.len }); lv.props.push({ id: lv.nextId++, kind: 'drum', x0: x - 0.45, x1: x + 0.45, z: c.z + 34, hp: 5, max: 5, alive: true, hitT: -9, roll: T.roll.v }); }
+  }
 }
 /* 개편 판의 무기 · 탄 효과 상자(ENDGAME.md 69.2 · 71절): 받을 것을 '지금 상태'로 정한다 — ★ 상한 아래면 ★ +1, 위면 탄 효과(카드와 같은 모음 —
    그 상자에 정해 둔 것이 오를 수 있으면 그것), 없으면 가진 탄 효과 중 가장 낮은 것, 그다음 총 Lv +1, 모두 끝이면 코인(그 구간 보스 코인의 CRATE_COIN).
@@ -2840,6 +2873,9 @@ function nextSegment(s) {
   delete s.rocks;
   if (seg.fires) for (const o of seg.fires) (s.flames || (s.flames = [])).push({ id: s.nextId++, x: o.x, z: o.z + dz, w: o.w, len: o.len, d: 0, t: 1e9, T: 1e9, lv: 0, src: 'road', road: 1 });   // 78절 길의 불
   if (seg.rocks) s.rocks = seg.rocks.map((o, i) => ({ id: i, x: o.x, z: o.z + dz, st: 0, t: 0 }));   // 78절 낙석
+  delete s.mines; delete s.winds;
+  if (seg.mines) s.mines = seg.mines.map((o, i) => ({ id: i, x: o.x, z: o.z + dz, alive: true }));   // 81절 지뢰 줄
+  if (seg.winds) s.winds = seg.winds.map((o) => ({ z: o.z + dz, len: o.len, v: o.v }));   // 81절 옆바람 판
   s.L = seg.L; s.params = seg.params; s.speed = seg.speed;
   s.arenaZ = seg.arenaZ + dz; s.stopZ = s.arenaZ + 6;
   if (e.mut) mutSeg(s);   // 79절: 길의 불 · 낙석 · 경기장 자리를 깐 뒤(불길 · 톱날 길이 그 위에 더한다)
@@ -3593,10 +3629,16 @@ function foesUpdate(s, R) {
       else continue;
     }
     if (f.kind === 'spit') {
-      if (s.phase === 'run' && dz < 32 && dz > 6 && !(s.divs && divAt(s, s.speed * (SPIT_T + 0.3)))) {   // 갈림길 안(과 떨어질 때 안에 있을 거리)에서는 쏘지 않는다 — 옆으로 못 피한다
+      if (s.phase === 'run' && dz < (f.elite === 'cannon' ? TRAP3.cannon.ahead + 5 : 32) && dz > 6 && !(s.divs && divAt(s, s.speed * (SPIT_T + 0.3)))) {   // 갈림길 안(과 떨어질 때 안에 있을 거리)에서는 쏘지 않는다 — 옆으로 못 피한다
         f.cd -= DT;
         // 공정성(P14, 3단계): 피할 쪽(가장자리·반대로 가던 속도·그 길을 막은 적·벽·톱날)이 없으면 쏘지 않고 잠깐 기다린다
         if (f.cd <= 0 && !spitEscape(s, R)) f.cd = SPIT_WAIT;
+        else if (f.cd <= 0 && f.elite === 'cannon') {   // 81절 대포 좀비: 포탄(빨간 고리 T초 — 독침 공정성 그대로), 터지면 반경 r
+          const K = TRAP3.cannon;
+          f.cd = K.cd;
+          s.spits.push({ id: s.nextId++, x: q.x, z: q.z + q.vz * K.T, sx: f.x, sz: f.z, t: K.T, T: K.T, r: K.r, shell: 1 });
+          emit(s, { t: 'spitFire', x: f.x, z: f.z, shell: 1 });
+        }
         else if (f.cd <= 0) {
           f.cd = 2.4;
           const T = SPIT_T;
@@ -3791,6 +3833,14 @@ function spitsUpdate(s, R) {
     const ov = overlap(q.x - H, q.x + H, sp.x - sr, sp.x + sr) / (2 * H);
     const hit = ov > 0 && Math.abs(sp.z - q.z) < R + 1.5;
     emit(s, { t: 'spitHit', x: sp.x, z: sp.z, hit });
+    if (sp.shell) {   // 81절 포탄: 둘레 좀비 · 드럼통 · 벽도(규칙 1), 맞은 분대 hit
+      const K = TRAP3.cannon, d = OBSTACLES.drum.dmg * dps(Math.max(1, q.n), q.tier, s.fireLv) * 0.5;
+      emit(s, { t: 'blast', x: sp.x, z: sp.z, r: K.r, by: 'shell', n: 0, lost: 0 });
+      for (const f of s.foes) if (f.alive && Math.hypot(f.x - sp.x, f.z - sp.z) < K.r) blastFoe(s, f, sp.x, sp.z, K.r, d, 'drum');
+      blastWorld(s, sp.x, sp.z, K.r, d, 'shell');
+      if (hit && !wardBlock(s, 'spit', sp.id ?? 0, sp.x, sp.z)) lose(s, Math.max(1, Math.ceil(K.hit * ov * q.n)), 'spit', sp.x, sp.z);
+      continue;
+    }
     if (hit && !wardBlock(s, 'spit', sp.id ?? 0, sp.x, sp.z)) lose(s, Math.max(1, Math.ceil((sp.boss ? BOSS_PAT.volley.hit : 0.3) * ov * q.n), sp.boss ? Math.floor(bossLoss(s, 0, 'spit') * ov) : 0), 'spit', sp.x, sp.z);   // 보스 독침 세례는 덜 아프다   // 방패막(유물): 구간마다 처음 맞은 독침
   }
   if (s.spits.length) s.spits = s.spits.filter((sp) => sp.t > 0);
@@ -4413,12 +4463,14 @@ function blastWorld(s, x, z, r, d, src, exceptProp) {
     const k = p.kind === 'wall' ? PHYS.wall : p.kind === 'door' ? PHYS.wall * OBSTACLES.door.burst : 1;
     hitProp(s, p, d * k);
   }
+  if (s.mines) for (const m of s.mines) if (m.alive && Math.hypot(m.x - x, m.z - z) < r) mineBoom(s, m);   // 81절: 폭발이 지뢰를 터뜨린다(연쇄)
   const b = s.boss;
   if (src !== 'rocketB' && b && b.hp > 0 && Math.abs(b.z - 1 - z) < r + 1 && Math.abs(b.x - x) < r + b.r) hitBossBonus(s, d, 'boom', src);
 }
 /* 폭발이 좀비 o에게: 얼어붙은 좀비는 ×shatter, 살아남으면 가운데에서 밀려난다(push × (1 − 거리/r)) */
 function blastFoe(s, o, x, z, r, d, by, tag) {
   const B = s.endless && s.endless.bld && PHYS.blast;
+  if (B && PHYS.shatter > 1 && o.elite === 'ice') { d *= PHYS.shatter; meshAdd(s, 'shatter', o.x, o.z); }   // 81절 얼음 좀비: 늘 얼어붙은 몸
   if (B && PHYS.shatter > 1 && o.freezeT > s.t) { d *= PHYS.shatter; emit(s, { t: 'shatter', x: o.x, z: o.z, r: 0.8, k: 1 }); meshAdd(s, 'shatter', o.x, o.z); }
   const kill = hitFoe(s, o, B && relicOn(s, 'resonator') ? d * RELICS.resonator.v : d, by, tag);   // 77절 공명기: 맞물림 ×1.3
   if (B && !kill && o.alive && PHYS.push > 0 && o.kind !== 'brute') {
@@ -4489,6 +4541,7 @@ function fxDeath(s, f, by) {
 function dmgLog(s, by, d) { const m = s.stats.dmg; if (m && d > 0) m[by || '?'] = (m[by || '?'] || 0) + d; }
 function hitFoe(s, f, dmg, by, tag) {
   if (f.markT > s.t) dmg *= 1 + ENH.sniper.legend.v * legK2(s, 'sniper');   // 34절 저격수 전설 '약점 표시'
+  if (f.elite === 'ice') { if (by === 'gun') dmg *= TRAP3.ice.gun; }   // 81절 얼음 좀비: 총알 ×0.7(폭발 ×2는 blastFoe)
   if (by === 'gun') {
     const B = bldOf(s);
     if (B && B.gt === 'rifle' && legOn(s, 'rifle')) { const L = ENH.rifle.legend; f.stk = Math.min(L.max * legK2(s, 'rifle'), (f.stk || 0) + L.step); dmg *= 1 + f.stk; }   // 34절 소총 전설 '집중 사격'
@@ -4499,6 +4552,8 @@ function hitFoe(s, f, dmg, by, tag) {
   if (f.hp > 0) return false;
   f.alive = false;
   if (f.elite === 'cart' && bldOf(s)) cartBlast(s, f);   // 78절 수레 좀비: 등의 드럼통이 터진다
+  if (f.elite === 'ice' && bldOf(s)) for (const o of s.foes) if (o.alive && Math.hypot(o.x - f.x, o.z - f.z) < TRAP3.ice.r) o.slowT = Math.max(o.slowT || 0, s.t + TRAP3.ice.slow);   // 81절: 얼음 조각이 둘레를 느리게
+  if (f.elite === 'firez' && bldOf(s) && (!s.flames || s.flames.length < 40)) (s.flames || (s.flames = [])).push({ id: s.nextId++, x: f.x, z: f.z, w: 3, len: 3, d: 0, t: 2, T: 2, lv: 0, src: 'road', road: 1 });   // 81절: 불 좀비가 죽으면 둘레 불
   if (s.stats.kb) { const k = tag || by || '?'; s.stats.kb[k] = (s.stats.kb[k] | 0) + 1; }
   s.stats.kills++;
   s.stats.killHp += f.max;
@@ -5234,7 +5289,7 @@ const bossInFire = (zn, b) => Math.abs(b.x - zn.x) < zn.w / 2 + BOSS_HIT && Math
 function roadFire(s, zn) {
   const q = s.squad, F = TRAP3.fire, R = radius(q.n);
   if (zn.z + zn.len / 2 < q.z - 12) { zn.t = 0; return; }
-  for (const f of s.foes) if (f.alive && inFire(zn, f.x, f.z)) hitFoe(s, f, f.max * F.foe * DT, 'fire');
+  for (const f of s.foes) if (f.alive && f.elite !== 'firez' && inFire(zn, f.x, f.z)) hitFoe(s, f, f.max * F.foe * DT, 'fire');   // 81절: 불 좀비는 불에 안 탄다
   const on = Math.abs(q.x - zn.x) < zn.w / 2 + hitHalf(R) * 0.6 && Math.abs(q.z - zn.z) < zn.len / 2 + SQUAD_DEPTH * R * 0.5 && (s.phase === 'run' || s.phase === 'arena');
   if (!on || q.n <= 0) return;
   let k = q.n * F.rate * DT;
@@ -5255,6 +5310,51 @@ function rocksUpdate(s) {
       for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed && Math.abs((p.x0 + p.x1) / 2 - o.x) < K.r + 0.45 && Math.abs(p.z - o.z) < K.r + 0.45) hitProp(s, p, p.hp + 1);
       if ((s.phase === 'run' || s.phase === 'arena') && Math.abs(q.x - o.x) < K.r + hitHalf(R) && Math.abs(q.z - o.z) < K.r + SQUAD_DEPTH * R && q.n > 0) lose(s, Math.max(1, Math.round(q.n * K.hit)), 'rock', o.x, o.z);
     }
+  }
+}
+/* 81절 지뢰 줄: 밟으면 터진다 — 분대는 줄마다 한 번 hit + 둘레 폭발(규칙 1), 좀비도 밟으면 터지고, 폭발이 닿으면 터진다(blastWorld). 총알은 못 맞힌다 */
+function mineBoom(s, m) {
+  if (!m.alive) return;
+  m.alive = false;
+  const K = TRAP3.mine, q = s.squad, d = OBSTACLES.drum.dmg * dps(Math.max(1, q.n), q.tier, s.fireLv) * 0.5;
+  emit(s, { t: 'blast', x: m.x, z: m.z, r: K.r, by: 'mine', n: 0, lost: 0 });
+  for (const f of s.foes) if (f.alive && Math.hypot(f.x - m.x, f.z - m.z) < K.r) blastFoe(s, f, m.x, m.z, K.r, d, 'drum');
+  blastWorld(s, m.x, m.z, K.r, d, 'mine');
+}
+function minesUpdate(s) {
+  const q = s.squad, K = TRAP3.mine, R = radius(q.n), H = hitHalf(R);
+  let hit = false;
+  for (const m of s.mines) {
+    if (!m.alive) continue;
+    if (m.z < q.z - 8) { m.alive = false; continue; }
+    if ((s.phase === 'run' || s.phase === 'arena') && Math.abs(m.x - q.x) < H && Math.abs(m.z - q.z) < SQUAD_DEPTH * R * 0.5) { hit = true; mineBoom(s, m); continue; }
+    for (const f of s.foes) if (f.alive && Math.abs(f.x - m.x) < f.r + 0.3 && Math.abs(f.z - m.z) < f.r + 0.3) { mineBoom(s, m); break; }
+  }
+  if (hit && q.n > 0 && !(s.mineAt > s.t)) { s.mineAt = s.t + 1; lose(s, Math.max(1, Math.round(q.n * K.hit)), 'mine', q.x, q.z); }
+  s.mines = s.mines.filter((m) => m.alive);
+  if (!s.mines.length) delete s.mines;
+}
+/* 81절 옆바람 판: 위의 분대 · 좀비를 옆으로 민다(규칙 4 — 미는 쪽 끝의 톱날 · 불에 들면 그것이 든다) */
+function windsUpdate(s) {
+  const q = s.squad;
+  for (const w of s.winds) {
+    if (q.z >= w.z && q.z <= w.z + w.len) q.x = clamp(q.x + w.v * DT, -EDGE, EDGE);
+    for (const f of s.foes) if (f.alive && f.z >= w.z && f.z <= w.z + w.len && f.kind !== 'spit') f.x = clamp(f.x + w.v * DT, -4.6, 4.6);
+  }
+  s.winds = s.winds.filter((w) => w.z + w.len > q.z - 10);
+  if (!s.winds.length) delete s.winds;
+}
+/* 81절 치유 좀비(둘레 r m 좀비를 초당 최대 체력의 v 고친다 — 자기는 안) · 불 좀비(지나간 자리에 길의 불 T초, 빙결에 안 느려진다) · 얼음 좀비(불에 닿으면 녹아 보통 거구) */
+const inFireAt = (s, x, z) => s.flames.some((zn) => zn.t > 0 && Math.abs(zn.x - x) < zn.w / 2 && Math.abs(zn.z - z) < zn.len / 2);
+function elites81(s) {
+  const q = s.squad, K = TRAP3;
+  for (const f of s.foes) {
+    if (!f.alive || !f.awake || !f.elite) continue;
+    if (f.elite === 'healer') { for (const o of s.foes) if (o !== f && o.alive && o.hp < o.max && Math.abs(o.x - f.x) < K.heal.r && Math.abs(o.z - f.z) < K.heal.r) o.hp = Math.min(o.max, o.hp + o.max * K.heal.v * DT); }
+    else if (f.elite === 'firez') {
+      f.slowT = 0; f.freezeT = 0;
+      if (!(f.fzT > s.t) && f.z - q.z < 40 && (!s.flames || s.flames.length < 40)) { f.fzT = s.t + K.firez.every; (s.flames || (s.flames = [])).push({ id: s.nextId++, x: f.x, z: f.z, w: K.firez.w, len: K.firez.len, d: 0, t: K.firez.T, T: K.firez.T, lv: 0, src: 'road', road: 1, bit: 1 }); }   // 자취는 첫 hit 없이 초당만
+    } else if (f.elite === 'ice' && s.flames && inFireAt(s, f.x, f.z)) { f.elite = undefined; meshAdd(s, 'thaw', f.x, f.z); emit(s, { t: 'shatter', x: f.x, z: f.z, r: 1.2, k: 1 }); }
   }
 }
 function flamesUpdate(s) {
@@ -5444,6 +5544,9 @@ function specialsUpdate(s, R) {
   if (s.flames) flamesUpdate(s);   // 불 지대(화염병 줄을 연 판에만 생긴다)
   pushedDrums(s);   // 73절 규칙 4
   if (s.rocks) rocksUpdate(s);   // 78절 낙석
+  if (s.mines) minesUpdate(s);   // 81절 지뢰
+  if (s.winds) windsUpdate(s);   // 81절 옆바람
+  if (s.endless && s.endless.bld) elites81(s);   // 81절 치유 · 불 · 얼음 좀비
   if (s.endless && s.endless.bld) for (const p of s.props) if (p.roll && p.alive && !p.passed && p.z - s.squad.z < TRAP3.roll.near && p.z > s.squad.z - 4) p.z -= p.roll * DT;   // 78절 굴러오는 드럼통
   void R;
 }
@@ -5520,8 +5623,19 @@ export function botTarget(s, opt = {}) {
   }
   for (const sp of s.spits) {
     if (sp.t > 0.95) continue;
-    const gap = R + 1.2 + 0.3;
+    const gap = R + (sp.shell ? sp.r : 1.2) + 0.3;   // 81절 포탄은 반경 r
     cands.push(clamp(sp.x - gap, -EDGE, EDGE), clamp(sp.x + gap, -EDGE, EDGE));
+  }
+  const mines = s.mines ? s.mines.filter((m) => m.alive && m.z > q.z - 1 && m.z - q.z < 30) : null;   // 81절 지뢰 줄: 줄마다 가장 넓은 틈의 가운데
+  if (mines && mines.length) {
+    const rows = new Map();
+    for (const m of mines) { const k = Math.round(m.z); (rows.get(k) || rows.set(k, []).get(k)).push(m.x); }
+    for (const xs of rows.values()) {
+      xs.sort((a, b) => a - b);
+      const ps = [-EDGE - 1, ...xs, EDGE + 1];
+      let bi = 0; for (let i = 1; i < ps.length - 1; i++) if (ps[i + 1] - ps[i] > ps[bi + 1] - ps[bi]) bi = i;
+      cands.push(clamp((ps[bi] + ps[bi + 1]) / 2, -EDGE, EDGE));
+    }
   }
   const roads = s.flames ? s.flames.filter((zn) => zn.road && zn.z + zn.len / 2 > q.z - 1 && zn.z - q.z < 30) : null;   // 78절 길의 불 · 낙석: 비킬 자리
   if (roads) for (const zn of roads) cands.push(clamp(zn.x - zn.w / 2 - R - 0.3, -EDGE, EDGE), clamp(zn.x + zn.w / 2 + R + 0.3, -EDGE, EDGE));
@@ -5598,9 +5712,11 @@ export function botTarget(s, opt = {}) {
     for (const sp of s.spits) {
       if (sp.t > 0.95) continue;
       const at = moveTime(x - q.x) + 0.05 < sp.t ? x : q.x;
-      const ov = overlap(at - R, at + R, sp.x - 1.2, sp.x + 1.2) / (2 * R);
-      if (ov > 0) val -= Math.ceil(0.3 * ov * q.n) + 1;
+      const sr = sp.shell ? sp.r : 1.2;
+      const ov = overlap(at - R, at + R, sp.x - sr, sp.x + sr) / (2 * R);
+      if (ov > 0) val -= Math.ceil((sp.shell ? TRAP3.cannon.hit : 0.3) * ov * q.n) + 1;
     }
+    if (mines) for (const m of mines) { const ta = Math.max(0, (m.z - q.z) / vz); const at = moveTime(x - q.x) + 0.05 < ta ? x : q.x; if (Math.abs(at - m.x) < hitHalf(R)) { val -= q.n * TRAP3.mine.hit + 1; break; } }   // 81절 지뢰
     // 78절 길의 불 · 낙석: 그 자리가 불 위 · 돌 아래면 그 몫
     if (roads) for (const zn of roads) { const ta = Math.max(0, (zn.z - zn.len / 2 - q.z) / vz); const at = moveTime(x - q.x) + 0.05 < ta ? x : q.x; if (Math.abs(at - zn.x) < zn.w / 2 + R * 0.6) val -= q.n * (TRAP3.fire.hit + TRAP3.fire.rate * zn.len / vz) + 1; }
     if (rocks) for (const o of rocks) { const ta = Math.max(0, (o.z - q.z) / vz); const at = moveTime(x - q.x) + 0.05 < ta ? x : q.x; if (Math.abs(at - o.x) < TRAP3.rock.r + R) val -= q.n * TRAP3.rock.hit + 1; }
