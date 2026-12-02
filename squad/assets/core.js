@@ -1159,7 +1159,7 @@ const CHUNK = {
     ch2[1 - mi] = ['add', b];
     // 둘째 줄의 값은 첫 줄 뒤 병력 기준 — 서 있는 분대 할당량은 그대로 둔다(× 쪽에 서 있으면 ÷2를 맞는다)
     const c2 = cellsOf(ch2, Math.round((nMul + nAdd) / 2), lv.fireE);
-    makeRow(lv, z1 + 18, c2, Math.round((nMul + nAdd) / 2), 'gate', 'trap');
+    makeRow(lv, z1 + (p.gaunt ? Math.max(18, p.speed * BUILD.speed.trapT) : 18), c2, Math.round((nMul + nAdd) / 2), 'gate', 'trap');   // 76절: 개편 판은 1초 × 속도
     const viaMul = goldenValue(nMul, c2[1 - mi]);
     const viaAdd = goldenValue(nAdd, c2[1 - mi]);
     return { len: 64, ng: Math.max(1, viaMul, viaAdd) };
@@ -1729,7 +1729,7 @@ export const segKings = (bosses) => Math.floor(Math.max(0, bosses | 0) / 6);
 /* 구간 k의 달리는 속도 배수: 구간마다 speedStep씩 빨라지고 speedMax에서 멈춘다(ARSENAL.md 9절) */
 export const segSpeed = (k) => Math.min(ENDLESS.speedMax, 1 + ENDLESS.speedStep * (Math.max(1, k) - 1));
 /* 개편 판의 달리는 속도 배수(64절): segSpeed가 멈춘 뒤(11구간)로 구간마다 speedStep2씩, speedMax2에서 멈춘다 — 뒤 구간은 '촘촘해지기'보다 '빨라지기'(DENSE.min 0.7 → 0.85) */
-export const bldSpeed = (k) => { const E = ENDLESS, x = Math.max(1, k) - Math.round(1 + (E.speedMax - 1) / E.speedStep); return x <= 0 ? segSpeed(k) : Math.min(E.speedMax2, Math.round((E.speedMax + E.speedStep2 * x) * 1e9) / 1e9); };
+export const bldSpeed = (k) => { const V = BUILD.speed, x = Math.max(1, k) - 1, a = 1 + V.step * x; if (a <= V.mid) return Math.round(a * 1e6) / 1e6; return Math.min(V.max, Math.round((V.mid + V.step2 * (x - (V.mid - 1) / V.step)) * 1e6) / 1e6); };   // 76절(66.7)
 export const segMul = (k) => ENDLESS.mul0 * Math.pow(ENDLESS.mulStep, Math.max(1, k) - 1);
 /* 바닥선: 1구간에는 없다(누구나 제 병력 기준으로 출발한다), 2구간부터 floor0 × floorGrow^(k−1) */
 export const segFloor = (k) => (k <= 1 ? 0 : Math.min(ENDLESS.maxN, Math.round(ENDLESS.floor0 * Math.pow(ENDLESS.floorGrow, k - 1))));
@@ -3327,7 +3327,7 @@ function enterArena(s) {
   const rg = mutLv(s, 'rage');
   const hp = Math.round((s.bossHp > 0 ? s.bossHp : Math.round(dps(s.bossRef, 0, s.refFire || 0) * p.bossKill)) * (rg ? MUTATIONS.rage.hp[rg - 1] : 1) * (s.endless && s.endless.bld ? bldBossHp(s.endless.seg) : 1));
   s.boss = {
-    z: s.stopZ + BOSS_GAP, x: 0, hp, max: hp, r: 2.5, walk: p.bossWalk || 1.3, hitT: -9,
+    z: s.stopZ + BOSS_GAP, x: 0, hp, max: hp, r: 2.5, walk: (p.bossWalk || 1.3) * (s.endless && s.endless.bld ? Math.pow(bldSpeed(s.endless.seg), BUILD.speed.boss) : 1), hitT: -9,   // 76절: 개편 판 보스는 배속^0.5로 걷는다
     slam: null, slamCd: BOSS_FIRST_SLAM, summonCd: SUMMON_FIRST, enraged: false, clashCd: 0, clash: false, t: 0, bonus: 0,
   };
   const pats = bossPats(s);

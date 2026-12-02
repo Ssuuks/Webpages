@@ -4,7 +4,7 @@ import {
   progress, radius, snapshot, restore, newEndless, endlessCoins, segInfo, upgCap, expectAt, petCoinMul,
   CARD, WEAPON, pickCard, offerOf, segKings, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
   RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, eggP, fxCan, flameOn,
-  nMax, fmtN, trimT, relicFits, spLvMax, bldOf, rerollCards, rerollsOf, rerollNext, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, COMBO_HALF, bossPatsAt, LANES, SAW2, segMood,
+  nMax, fmtN, trimT, bldSpeed, relicFits, spLvMax, bldOf, rerollCards, rerollsOf, rerollNext, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, COMBO_HALF, bossPatsAt, LANES, SAW2, segMood,
 } from './core.js';
 import { createRenderer, RELIC_COL, WTIER } from './render.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
@@ -1829,7 +1829,7 @@ const MOOD_TEXT = { rich: '풍요 — 좋은 칸이 크고 보스 뒤 희귀 카
 /* 75절(66.6): 개편 판의 탄 효과 · 특수병 · 총 레벨은 접은 레벨로 보인다(표 레벨 1 · 3 · 5 · 7 · 8 · 10 → Lv1~6, 그 위 +1 — roster.lvShow) */
 const LV = (t) => (s && s.endless && bldOf(s) ? lvShow(t) : t);
 function moodOf(k) { return s && s.endless && bldOf(s) ? segMood(s.endless.seed, k) : ''; }
-function segToast(k) { const t = segInfo(k).tag, m = moodOf(k); return `${t === 'super' ? '대왕이 기다려요 · ' : t === 'hard' ? '정예 보스 · ' : ''}${segName(k)}${m ? ` · ${MOOD_TEXT[m]}` : ''}`; }
+function segToast(k) { const t = segInfo(k).tag, m = moodOf(k), v = s && s.endless && bldOf(s) ? bldSpeed(k) : 1; return `${t === 'super' ? '대왕이 기다려요 · ' : t === 'hard' ? '정예 보스 · ' : ''}${segName(k)}${m ? ` · ${MOOD_TEXT[m]}` : ''}${v > 1.001 ? ` · ▶ ×${v.toFixed(2).replace(/0$/, '')}` : ''}`; }   // 76절: 배속 칩(글)
 function levelOfSeg() { return { L: s.L, attempt: 0, endless: true, params: s.params, tag: s.params.tag }; }
 function setHudLevel() {
   const e = isEndless() && s && s.endless;

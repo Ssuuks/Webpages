@@ -5933,7 +5933,7 @@ test('59절 — 칸막이 미로의 열린 곳(초록)을 거의 없게: 토막�
       share += l.open.reduce((a, o) => a + o[2] - o[1], 0) / (2 * (l.z1 - l.z0));
     }
   }
-  assert.ok(mazes > 20 && share / mazes < 0.1, `미로 ${mazes} · 열린 몫 ${(100 * share / mazes).toFixed(1)}%`);
+  assert.ok(mazes > 20 && share / mazes < 0.1 * R.BUILD.speed.max / 1.8, `미로 ${mazes} · 열린 몫 ${(100 * share / mazes).toFixed(1)}%`);   // 76절: 열린 곳은 시간으로(빠를수록 길다) — 배속 끝이 1.8 → 2.4로 오른 만큼
   // 가장 빠를 때(초당 14m)도 칸막이에 붙어 있다가 누르면(키보드 · 끌기 둘 다) 4m 안에 건넌다, 열린 곳이 없으면 못 건넌다
   const cross = (input, open) => {
     const u = C.newEndless({ seed: 31, ...BLD });
@@ -6052,11 +6052,11 @@ test('64절 — 난이도: 앞 구간 위협 경사(강화에 따라) · 강화 
   // 기근 · 로켓
   assert.ok(C.MOOD.lean.good <= 0.4 && C.MOOD.lean.bad >= 2);
   assert.equal(B.rocket.wall, 1.5);
-  // 뒤 구간 속도(개편 판만): 11구간 1.4배 → 구간마다 +2% → 31구간 1.8배, 앞 단계 판은 1.4배 그대로
-  assert.ok(Math.abs(C.bldSpeed(11) - E.speedMax) < 1e-9 && Math.abs(C.bldSpeed(21) - (E.speedMax + 10 * E.speedStep2)) < 1e-9 && C.bldSpeed(31) === E.speedMax2 && C.bldSpeed(99) === E.speedMax2);
-  for (let k = 1; k <= 11; k++) assert.equal(C.bldSpeed(k), C.segSpeed(k));
+  // 뒤 구간 속도(개편 판만 — 76절 · 66.7): 구간마다 +5% → 21구간 ×2.0 → +3% → 35구간 ×2.4에서 멈춤, 앞 단계 판은 1.4배 그대로
+  const V = R.BUILD.speed;
+  assert.ok(Math.abs(C.bldSpeed(11) - 1.5) < 1e-9 && Math.abs(C.bldSpeed(21) - V.mid) < 1e-9 && C.bldSpeed(35) === V.max && C.bldSpeed(99) === V.max);
   const p30 = C.levelParams(30);
-  assert.ok(18 / (p30.speed * E.speedMax2) >= C.moveTime(C.ROAD) + C.REACT_FAR, `개편 판 속도 상한에서도 함정 줄을 비킨다 ${(18 / (p30.speed * E.speedMax2)).toFixed(3)}초`);
+  assert.ok(V.trapT >= C.moveTime(C.ROAD) + C.REACT_FAR, `개편 판 함정 줄은 1초 × 속도 — 속도와 상관없이 비킨다 ${V.trapT}초`);
   const s25 = C.buildSegment(5, 25, 5000, 0, 0, { bk: true, terrain: true, mul: 1 }), o25 = C.buildSegment(5, 25, 5000, 0, 0, null);
   assert.ok(Math.abs(s25.speed - p30.speed * C.bldSpeed(25)) < 1e-9 && Math.abs(o25.speed - p30.speed * E.speedMax) < 1e-9, `${s25.speed} · ${o25.speed}`);
   assert.equal(C.DENSE.min, 0.85);
