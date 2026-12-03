@@ -3479,8 +3479,9 @@ test('캠페인 정예(SIM 10): L10까지는 없고, L11부터 오염 좀비, L2
   assert.ok(noSplit <= 0.1 * n2, `분열 좀비가 없는 레벨 ${noSplit}/${n2}`);
 });
 
-test('캠페인 정예(SIM 10): 배치는 SIM 9 그대로 — 정예를 끄고 만든 레벨과 견주면 졸개 몇의 표식·체력만 다르다(게이트·상자·톱날·적의 자리와 수는 같다). 2회차도', () => {
-  for (const [L, c] of [[11, 1], [14, 1], [21, 1], [27, 1], [30, 1], [38, 1], [45, 1], [52, 1], [60, 1], [75, 1], [110, 1], [12, 2], [40, 2], [33, 3]]) {
+test('캠페인 정예(SIM 10): 배치는 SIM 9 그대로 — 정예를 끄고 만든 레벨과 견주면 졸개 몇의 표식·체력만 다르다(게이트·상자·톱날·적의 자리와 수는 같다). 2회차도 — 72절 변이(자폭·도약…)도 정예가 아닌 졸개에서 고르므로 정예를 끄면 변이가 다른 졸개로 옮겨 갈 수 있다(그래도 졸개만)', () => {
+  const grunty = (o) => o.kind === 'grunt' || o.elite === 'bomb';   // 졸개에서 나온 적(자폭 좀비는 졸개를 질주 몸으로 바꾼다)
+  for (const [L, c] of [[11, 1], [14, 1], [21, 1], [27, 1], [30, 1], [38, 1], [45, 1], [52, 1], [60, 1], [75, 1], [110, 1], [12, 2], [40, 2], [55, 2], [33, 3], [45, 3], [50, 4]]) {
     const a = C.prepareLevel(L, c);
     const b = withoutElites(() => C.buildLevel(L, a.attempt, a.bare, c));
     const lab = `L${L} ${c}회차`;
@@ -3488,19 +3489,23 @@ test('캠페인 정예(SIM 10): 배치는 SIM 9 그대로 — 정예를 끄고 �
     assert.deepEqual(a.props, b.props, `${lab}: 벽·상자·철창`);
     assert.deepEqual(a.saws, b.saws, `${lab}: 톱날`);
     assert.deepEqual(a.golden, b.golden, `${lab}: 골든 패스`);
+    assert.deepEqual(a.pads, b.pads, `${lab}: 가속 발판`);
+    assert.deepEqual(a.marks, b.marks, `${lab}: 안내 자리`);
     assert.equal(a.arenaZ, b.arenaZ);
     assert.equal(a.foes.length, b.foes.length, `${lab}: 적 수`);
     let elites = 0;
     for (let i = 0; i < a.foes.length; i++) {
       const f = a.foes[i], g = b.foes[i];
-      assert.ok(f.id === g.id && f.kind === g.kind && f.x === g.x && f.z === g.z, `${lab}: 적 ${f.id}의 자리`);
-      assert.ok(!g.elite);
-      if (!f.elite) { assert.equal(f.hp, g.hp, `${lab}: 보통 적의 체력`); continue; }
-      elites++;
+      assert.ok(f.id === g.id && f.x === g.x && f.z === g.z, `${lab}: 적 ${f.id}의 자리`);
+      assert.ok(c > 1 ? !C.ELITE[g.elite] || g.fork : !g.elite, `${lab}: 정예를 끈 레벨에 정예(${g.elite})`);   // 갈림길 좀비 떼의 분열 좀비 둘은 떼의 한 몫(72절)
+      if (f.kind === g.kind && (f.elite || '') === (g.elite || '')) { assert.equal(f.hp, g.hp, `${lab}: 그대로인 적의 체력`); continue; }
+      // 여기부터 표식이 다른 적 — 옆에서 파고들지 않는 졸개만
+      assert.ok(grunty(f) && grunty(g) && !f.flank && !g.flank, `${lab}: 적 ${f.id} ${f.kind}/${f.elite} ↔ ${g.kind}/${g.elite}`);
       const E = C.ELITE[f.elite];
-      assert.equal(f.kind, 'grunt');
-      assert.ok(!f.flank, '옆에서 파고드는 졸개는 정예가 아니다');
-      assert.ok(f.hp >= g.hp && f.hp <= Math.round(g.hp * E.hp) + 1 && f.max === f.hp, `${lab}: 정예 체력 ${g.hp} → ${f.hp}(× ${E.hp}까지)`);
+      if (!E) { assert.ok(c > 1, `${lab}: 1회차는 정예만 다르다`); continue; }   // 72절: 변이가 옮겨 간 졸개
+      elites++;
+      assert.ok(f.kind === 'grunt' && f.max === f.hp, `${lab}: 정예 ${f.id}`);
+      if (!g.elite) assert.ok(f.hp >= g.hp && f.hp <= Math.round(g.hp * E.hp) + 1, `${lab}: 정예 체력 ${g.hp} → ${f.hp}(× ${E.hp}까지)`);
     }
     assert.ok(elites >= 1, `${lab}: 정예가 있다`);
   }
