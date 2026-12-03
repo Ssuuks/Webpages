@@ -6603,3 +6603,16 @@ test('88절 — 작렬 2차 진화(표 Lv10) 큰 유폭: 거구 · 정예가 죽
   assert.equal(run(10, 'grunt'), 0, '졸개');
   assert.equal(run(8, 'brute'), 0, '2차 진화 전');
 });
+
+/* ---------- 90절: 플레이 기록 이름 — 새 함정 · 적 ---------- */
+test('90절 — 플레이 기록: core.js가 쓰는 잃은 까닭(lose)과 피해 출처(hitFoe · blastFoe · blastWorld)에 모두 이름이 있다', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync(new URL('../assets/core.js', import.meta.url), 'utf8').replace(/bossLoss\(s, [^;]*?'[a-z]+'\)/g, 'K');   // 보스 손실 몫(bossLoss)의 이름은 까닭이 아니다
+  const causes = new Set(), srcs = new Set();
+  for (const m of src.matchAll(/lose\(s, [^;]*?, '([a-z]+)'(?:, [^,;]*, [^,;]*, '([a-z]+)')?/g)) causes.add(m[2] ? `${m[1]}:${m[2]}` : m[1]);
+  for (const m of src.matchAll(/(?:hitFoe|blastFoe)\(s, [^;]*?'([a-zA-Z]+)'(?:, '([a-zA-Z]+)')?\)/g)) srcs.add(m[2] || m[1]);
+  for (const m of src.matchAll(/blastWorld\(s, [^;]*?'([a-zA-Z]+)'/g)) srcs.add(m[1]);
+  for (const k of causes) assert.ok(PL.LOSS_NAME[k] || PL.LOSS_NAME[k.split(':')[0]], `잃은 까닭 ${k}에 이름이 없다`);
+  for (const k of ['fire', 'rock', 'mine', 'mole', 'spit:shell']) assert.ok(PL.LOSS_NAME[k], k);
+  for (const k of srcs) assert.ok(PL.SRC_NAME[k], `피해 출처 ${k}에 이름이 없다`);
+});

@@ -3889,7 +3889,7 @@ function spitsUpdate(s, R) {
       emit(s, { t: 'blast', x: sp.x, z: sp.z, r: K.r, by: 'shell', n: 0, lost: 0 });
       for (const f of s.foes) if (f.alive && Math.hypot(f.x - sp.x, f.z - sp.z) < K.r) blastFoe(s, f, sp.x, sp.z, K.r, d, 'drum');
       blastWorld(s, sp.x, sp.z, K.r, d, 'shell');
-      if (hit && !wardBlock(s, 'spit', sp.id ?? 0, sp.x, sp.z)) lose(s, Math.max(1, Math.ceil(K.hit * ov * q.n)), 'spit', sp.x, sp.z);
+      if (hit && !wardBlock(s, 'spit', sp.id ?? 0, sp.x, sp.z)) lose(s, Math.max(1, Math.ceil(K.hit * ov * q.n)), 'spit', sp.x, sp.z, 'shell');   // 90절: 기록에는 '대포 포탄'(spit:shell — 의무병 · 방패막은 독침과 같게)
       continue;
     }
     if (hit && !wardBlock(s, 'spit', sp.id ?? 0, sp.x, sp.z)) lose(s, Math.max(1, Math.ceil((sp.boss ? BOSS_PAT.volley.hit : 0.3) * ov * q.n), sp.boss ? Math.floor(bossLoss(s, 0, 'spit') * ov) : 0), 'spit', sp.x, sp.z);   // 보스 독침 세례는 덜 아프다   // 방패막(유물): 구간마다 처음 맞은 독침
