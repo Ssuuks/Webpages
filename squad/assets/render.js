@@ -2,7 +2,7 @@
    가로 약 190px의 낮은 해상도 버퍼에 그리고, 브라우저가 CSS image-rendering: pixelated 로 정수배 확대한다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
 import { makeView, fitView, project, P } from './view.js';
-import { FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
+import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
 import { HEROES, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
 import { gateAlts } from './insight.js';
 import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets, PET_ART } from './pix/art.js';
@@ -86,6 +86,7 @@ export function peekOf(s, p, out = {}) {
   if (t === 'unit') out.icon = ICONS[r.k] ? r.k : 'men';
   else if (t === 'gun' && (s.squad.tier | 0) < tierMax(s)) { out.icon = 'gun'; out.text = '+1'; out.fill = '#FFE38A'; out.out = OUT; }
   else if (t === 'fx' && fxCan(s, r.a) && AMMO_COL[r.a]) out.icon = 'fx_' + r.a;
+  else if (t === 'gunlv') { out.icon = 'gun'; out.text = 'Lv'; out.fill = '#FFE38A'; out.out = OUT; }
   else if (t === 'coin') { out.icon = 'coin'; out.text = '+' + r.v; out.fill = '#FFE38A'; out.out = OUT; }
   else { out.icon = 'men'; if (t === 'men' && r.v) out.text = '+' + r.v; }
   return out;
@@ -204,6 +205,12 @@ const ELITE_COL = {
   bomb: { ring: '#FF5A36', glow: 'rgba(255,90,54,.34)', hi: '#FFE2B0', burst: ['#FF5A36', '#FFD84A', '#3A2A2A'] },
   leap: { ring: '#FFE14D', glow: 'rgba(255,225,77,.30)', hi: '#FFFBD6', burst: ['#FFE14D', '#FFB347', '#FFFBD6'] },
   thief: { ring: '#FF6FD8', glow: 'rgba(255,111,216,.32)', hi: '#FFE0F6', burst: ['#FF6FD8', '#B03C90', '#FFE0F6'] },
+  cart: { ring: '#FF6B5B', glow: 'rgba(255,107,91,.32)', hi: '#FFD0C4', burst: ['#FF6B5B', '#FFB347', '#3A2A2A'] },   // 78절 수레 좀비(등 드럼통 — 드럼통 색)
+  // 81절: 치유 = 연두 십자, 불 = 주황 불꽃, 대포 = 회색 포신(포탄 고리는 빨강), 얼음 = 하늘빛 마름모
+  healer: { ring: '#7DFF8A', glow: 'rgba(125,255,138,.30)', hi: '#E6FFE9', burst: ['#7DFF8A', '#2FB84A', '#E6FFE9'] },
+  firez: { ring: '#FF8A1F', glow: 'rgba(255,138,31,.36)', hi: '#FFE9A8', burst: ['#FF8A1F', '#FFD84A', '#B8341C'] },
+  cannon: { ring: '#C9CED8', glow: 'rgba(201,206,216,.28)', hi: '#FFFFFF', burst: ['#C9CED8', '#5A606C', '#FF5A36'] },
+  ice: { ring: '#8FD3FF', glow: 'rgba(143,211,255,.34)', hi: '#FFFFFF', burst: ['#8FD3FF', '#E8F6FF', '#4A8FD0'] },
 };
 /* 가속 발판(46.1) 색: 판 = 짙은 호박색, 셰브런 = 노랑(흐르는 빛), 가속 길 가장자리 점선 */
 const PAD_COL = { base: '#7A4A12', chev: '#FFC83D', hot: '#FFF4B0', edge: '#FFB347' };
@@ -1258,6 +1265,17 @@ export function createRenderer(cvs) {
           screenFlash(0.22, '232,56,79');
           shake(0.35);
           break;
+        case 'rockFall':   // 78절 낙석: 흙먼지 + 흔들림
+          burst(e.x, 0.4, e.z, 18, ['#8A7F86', '#C9B8A8', '#5A4A50'], 5, 4, 0.5);
+          shake(0.25);
+          break;
+        case 'fireHit':   // 78절 길의 불에 닿았다
+          burst(e.x, 0.8, e.z, 10, ['#FF9A3D', '#FFD84A', '#E8384F'], 3, 3, 0.4);
+          screenFlash(0.12, '255,120,60');
+          break;
+        case 'sawFoe':   // 73절 규칙 3: 톱날에 갈린 좀비 — 쇳불꽃 + 초록 파편
+          burst(e.x, 0.6, e.z, 12, ['#FFF4B0', '#9BE36B', '#5FBF3A'], 5, 3.5, 0.4);
+          break;
         case 'drumHit':   // 60절 드럼통에 닿아 터졌다(개편 판): 폭발은 'blast'가 그리고, 여기는 분대가 다친 것 — 핏방울 · 붉은 번쩍임
           burst(q.x, 0.8, q.z, 12, FX_COL.blood, 3, 3);
           screenFlash(0.3, '232,56,79');
@@ -1300,6 +1318,11 @@ export function createRenderer(cvs) {
             powerSurge(col);
             fx('glow', e.x, 1, e.z, 0.35, { col, r: 2.6 });
             screenFlash(0.14, '255,220,120');
+          }
+          else if (e.type === 'gunlv') {   // 69.2: ★ · 탄 효과가 끝난 뒤의 무기 상자 — 총 Lv +1
+            float(e.x, 2.6, e.z, 'Lv' + e.lv, '#FFF09A', { icon: 'gun', out: PANEL.unit.out, life: 1.3 });
+            powerSurge('#FFE38A');
+            for (let k = 0; k < 8; k++) part(e.x + (Math.random() - 0.5) * 1.6, 1 + Math.random(), e.z, (Math.random() - 0.5) * 3, 3 + Math.random() * 3, q.vz || 0, 0.9, '#FFE38A', 1, 3, 'star');
           }
           else if (e.type === 'men') { if (e.v) { /* 'gain' 이벤트가 숫자를 띄운다 */ } }
           else { float(e.x, 2.6, e.z, '+' + e.v, '#FFE38A', { icon: 'coin', life: 1.2 }); coinFly(e.x, 1.2, e.z, Math.ceil(e.v / 5)); }
@@ -1885,6 +1908,7 @@ export function createRenderer(cvs) {
     post(c0.x0);
     for (const c of row.cells) post(c.x1);
     const bump = time - (tickAt.get(row.id) ?? -9) < 0.06 ? 1 : 0;
+    const dark = hideNum(s, row);   // 밤길(변이): 게이트 숫자도 벽 · 문처럼 hideDistOf m 안에서야
     for (let i = 0; i < row.cells.length; i++) {
       const c = row.cells[i];
       const st = cellStyle(c);
@@ -1940,10 +1964,11 @@ export function createRenderer(cvs) {
       ctx.fillStyle = sel ? '#FFFFFF' : pumped ? (s.hero && s.hero.id === 'mungchi' && s.hero.act > 0 && c.op === 'add' && !(s.endless && s.endless.bld) ? GOLD_BULLET : '#FFFFFF') : st.line;
       trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, sel ? 2 : 1);
       const mx = (face.ax + face.bx) / 2, my = (face.ay + face.dy) / 2 - bump;
-      cellLabel(c, st, mx, my, pw, ph, sel);
+      if (dark) { const big = ph >= 26 && pw >= 20; font.draw(ctx, '?', mx, my, { size: big ? 'big' : '', scale: big ? 2 : 1, fill: '#FFFFFF', out: st.out }); }   // 85절: 밤길 — 칸 색(좋고 나쁨)은 보이고 숫자는 가까이서
+      else cellLabel(c, st, mx, my, pw, ph, sel);
       // 파고들기(SIM 9)의 'MAX+끝' 표는 그리지 않는다(사용자 판단: 너무 노골적 — 어느 빨간 칸이 빨리 오르는지는 쏴 보고 알아낸다). 규칙은 그대로
       void maxTag; void beamY;
-      if (preview && c.op && dz < 40 && dz > 0 && ph > 16) {
+      if (preview && !dark && c.op && dz < 40 && dz > 0 && ph > 16) {
         const r = Math.max(0, applyOp(q.n, c.op, c.v, nMax(s)));
         const t = '=' + shortN(r);
         if (font.measure(t, 'small') <= pw - 2) font.draw(ctx, t, mx, face.ay + 5, { size: 'small', fill: '#FFFFFF', out: st.out });
@@ -2347,7 +2372,7 @@ export function createRenderer(cvs) {
     const mx = (face.ax + face.bx) / 2, my = face.ay - h / 2;
     const fxOk = !!(p.reward && p.reward.type === 'fx' && fxCan(s, p.reward.a));
     // 파워업 상자(무기 · 탄 효과)는 위로 빛기둥이 선다 — 멀리서도 '저 상자가 강화'가 보인다. 가까우면 별이 피어오른다
-    const rt = p.reward && p.reward.type, pw = fxOk ? AMMO_COL[p.reward.a] : (!rt || rt === 'gun') && (sq.tier | 0) < tierMax(s) ? WTIER[Math.min(WTIER.length - 1, (sq.tier | 0) + 1)] : p.treasure ? '#FFD84A' : null;   // 미로 끝 보물(28절): 금빛 빛기둥   // 다른 총 상자(21.8): 그 총 색 빛기둥
+    const rt = p.reward && p.reward.type, pw = fxOk ? AMMO_COL[p.reward.a] : (!rt || rt === 'gun') && (sq.tier | 0) < tierMax(s) ? WTIER[Math.min(WTIER.length - 1, (sq.tier | 0) + 1)] : rt === 'gunlv' ? '#FFE38A' : p.treasure ? '#FFD84A' : null;   // 미로 끝 보물(28절): 금빛 빛기둥   // 다른 총 상자(21.8): 그 총 색 빛기둥
     if (pw) {
       const bw = Math.max(2, (face.bx - face.ax) * 0.55), bh = Math.max(6, (face.ay - top.ty) * 3.2), flick = 0.75 + 0.25 * Math.sin(time * 5 + p.id);
       beam(mx, top.ty - bh, top.ty, bw, pw, flick);
@@ -2493,6 +2518,11 @@ export function createRenderer(cvs) {
     }
   }
   function drawDoor(s, p) {
+    if (p.shut != null) {   // 83절 셔터: 바닥 빛(열림 = 초록, 열리기 0.6초 전 = 노랑 깜박임), 열린 동안 문은 흐리게
+      const S = TRAP3.shutter, u = ((s.t / S.per + p.shut) % 1) * S.per, open = shutOpen(s, p), soon = !open && u > S.per - 0.6;
+      if (open || soon) { ctx.fillStyle = open ? '#7DFF8A' : '#FFE14D'; ctx.globalAlpha = open ? 0.45 : (((time * 10) | 0) & 1 ? 0.4 : 0.15); groundQuad(p.x0, p.x1, p.z - 1.2, p.z + 0.4, 0.02); ctx.globalAlpha = 1; }
+      if (open) return;
+    }
     const top = boxFaces(p, DOOR_H, DOOR_D);
     if (!top) return;
     const a = fadeIn(face.d);
@@ -2708,6 +2738,14 @@ export function createRenderer(cvs) {
 
   /* ---------- 좀비 ---------- */
   function drawFoe(s, f, lag, bio) {
+    if (f.elite === 'mole' && !f.up) {   // 83절 땅굴 좀비: 땅속 흙더미(들썩이면 흔들린다)
+      if (!project(view, f.x, 0, f.z)) return;
+      const sh = f.riseT != null ? (((time * 20) | 0) & 1 ? 1 : -1) : 0, rx = Math.max(3, 0.6 * P.s), ry = Math.max(2, 0.3 * P.s);
+      ctx.fillStyle = OUT; ellipse(P.x + sh, P.y - ry * 0.4, rx + 1, ry + 1);
+      ctx.fillStyle = '#7A5A3A'; ellipse(P.x + sh, P.y - ry * 0.5, rx, ry);
+      ctx.fillStyle = '#A07A50'; ctx.fillRect(Math.round(P.x + sh - rx * 0.3), Math.round(P.y - ry), 2, 1);
+      return;
+    }
     const moving = f.kind !== 'spit' && f.awake && f.lp !== 1 && f.lp !== 2;   // 도약 좀비(46.6)는 웅크리기·뛰기 동안 걸음을 앞질러 그리지 않는다
     const z = moving ? f.z + f.spd * lag : f.z;
     const hop = f.lp === 2 ? Math.sin(Math.PI * clamp((s.t - f.lpT) / 0.35, 0, 1)) * 1.5 : 0;   // 뛰는 동안 포물선
@@ -2788,6 +2826,27 @@ export function createRenderer(cvs) {
         ctx.fillStyle = ec.ring; ctx.fillRect(hx - 1, hy - 1, 3, 3);
         ctx.fillStyle = ec.hi; ctx.fillRect(hx - 1, hy - 1, 1, 1);
         ctx.fillStyle = ec.ring; ctx.fillRect(hx - 3 + ph * 2, hy - 4 - (ph & 1), 1, 1);
+      } else if (f.elite === 'healer') {
+        ctx.fillStyle = OUT; ctx.fillRect(hx - 2, hy - 3, 5, 7); ctx.fillRect(hx - 3, hy - 2, 7, 5);
+        ctx.fillStyle = ec.ring; ctx.fillRect(hx, hy - 2, 1, 5); ctx.fillRect(hx - 2, hy, 5, 1);
+      } else if (f.elite === 'firez') {
+        ctx.fillStyle = OUT; ctx.fillRect(hx - 2, hy - 3 - (ph & 1), 5, 6 + (ph & 1));
+        ctx.fillStyle = ec.ring; ctx.fillRect(hx - 1, hy - 2 - (ph & 1), 3, 4 + (ph & 1));
+        ctx.fillStyle = '#FFD84A'; ctx.fillRect(hx, hy, 1, 1);
+      } else if (f.elite === 'cannon') {
+        ctx.fillStyle = OUT; ctx.fillRect(hx - 3, hy - 2, 7, 5);
+        ctx.fillStyle = ec.ring; ctx.fillRect(hx - 2, hy - 1, 5, 3);
+        ctx.fillStyle = '#3A2A2A'; ctx.fillRect(hx + 1, hy - 1, 2, 2);
+      } else if (f.elite === 'ice') {
+        ctx.fillStyle = OUT; ctx.fillRect(hx - 1, hy - 3, 3, 7); ctx.fillRect(hx - 3, hy - 1, 7, 3);
+        ctx.fillStyle = ec.ring; ctx.fillRect(hx, hy - 2, 1, 5); ctx.fillRect(hx - 2, hy, 5, 1);
+        ctx.fillStyle = ec.hi; ctx.fillRect(hx, hy - 1, 1, 1);
+      } else if (f.elite === 'cart') {
+        // 78절 수레 좀비: 머리 위 작은 빨간 드럼통(세로 줄무늬)
+        ctx.fillStyle = OUT; ctx.fillRect(hx - 3, hy - 3, 7, 6);
+        ctx.fillStyle = ec.ring; ctx.fillRect(hx - 2, hy - 2, 5, 4);
+        ctx.fillStyle = '#3A2A2A'; ctx.fillRect(hx, hy - 2, 1, 4);
+        ctx.fillStyle = ec.hi; ctx.fillRect(hx - 2, hy - 2, 1, 1);
       } else if (f.elite === 'bomb') {
         // 자폭: 둥근 폭탄 + 깜박이는 심지 불꽃(가까울수록 빨리)
         const fast = f.z - s.squad.z < 12 ? 16 : 6;
@@ -3572,8 +3631,8 @@ export function createRenderer(cvs) {
       const x = sp.sx + (sp.x - sp.sx) * u, z = sp.sz + (sp.z - sp.sz) * u, y = 1.2 * (1 - u) + 5 * u * (1 - u);
       if (!project(view, x, y, z)) continue;
       const r = P.s > 10 ? 3 : 2;
-      ctx.fillStyle = OUT; ellipse(P.x, P.y, r, r);
-      ctx.fillStyle = '#B9F25B'; ellipse(P.x, P.y, r - 1, r - 1);
+      ctx.fillStyle = OUT; ellipse(P.x, P.y, r + (sp.shell ? 1 : 0), r + (sp.shell ? 1 : 0));
+      ctx.fillStyle = sp.shell ? '#3A2A2A' : '#B9F25B'; ellipse(P.x, P.y, r - (sp.shell ? 0 : 1), r - (sp.shell ? 0 : 1));
       ctx.fillStyle = '#F4FFB0'; ctx.fillRect(Math.round(P.x) - 1, Math.round(P.y) - 1, 1, 1);
     }
   }
@@ -3642,6 +3701,11 @@ export function createRenderer(cvs) {
      놓인 뒤 FIRE_IGNITE초 동안 던진 병이 날아가며 불이 차오르고, 남은 0.5초 동안 옅어진다. 테두리는 처음부터(타는 범위는 놓인 틱부터다) */
   function drawFire(zn) {
     const T = zn.T || 1, age = T - zn.t;
+    if (zn.arm && age < TRAP3.bossFire.warn) {   // 83절 보스 불 뿌리기 예고: 붉은 바닥이 깜박인다(아직 안 탄다)
+      ctx.fillStyle = FIRE_COL.deep; ctx.globalAlpha = ((time * 8) | 0) & 1 ? 0.45 : 0.2;
+      groundQuad(zn.x - zn.w / 2, zn.x + zn.w / 2, zn.z - zn.len / 2, zn.z + zn.len / 2, 0.015); ctx.globalAlpha = 1;
+      return;
+    }
     const fade = clamp(zn.t / 0.5, 0, 1), ign = clamp(age / FIRE_IGNITE, 0, 1);
     const x0 = zn.x - zn.w / 2, x1 = zn.x + zn.w / 2, z0 = zn.z - zn.len / 2, z1 = zn.z + zn.len / 2;
     if (z1 < view.camZ + 1.6) return;
@@ -3777,16 +3841,48 @@ export function createRenderer(cvs) {
     for (const sp of s.spits) {
       if (!project(view, sp.x, 0.02, sp.z)) continue;
       const k = clamp(1 - (sp.t + lag) / (sp.T || 1), 0, 1);
-      ctx.fillStyle = '#B9F25B';
+      const sc = sp.shell ? '#FF5A36' : '#B9F25B';   // 81절 포탄은 빨간 고리
+      ctx.fillStyle = sc;
       ctx.globalAlpha = 0.22 + 0.3 * k;
       // 그리는 고리 = 맞는 폭(±SPIT_R — 보스 독침 범위 강화면 sp.r)
       const sr = sp.r || SPIT_R;
       ellipse(P.x, P.y, sr * P.s, sr * P.s * 0.38);
       ctx.globalAlpha = 1;
-      ctx.fillStyle = '#E8FFB0';
+      ctx.fillStyle = sp.shell ? '#FFE2B0' : '#E8FFB0';
       ellRing(P.x, P.y, Math.max(2, sr * P.s * (1 - k)), Math.max(1, sr * P.s * 0.38 * (1 - k)), 1);
-      ctx.fillStyle = '#B9F25B';
+      ctx.fillStyle = sc;
       ellRing(P.x, P.y, sr * P.s, sr * P.s * 0.38, 1);
+    }
+    if (s.rocks) for (const o of s.rocks) {   // 78절 낙석: 그림자가 커진다(st 1) → 떨어진 돌(st 2)
+      if (o.st === 0 || !project(view, o.x, 0.02, o.z)) continue;
+      const rr = (TRAP3.rock.r) * P.s;
+      if (o.st === 1) {
+        const k = clamp(1 - (o.t - s.t - lag) / TRAP3.rock.warn, 0, 1);
+        ctx.fillStyle = '#2B1D2E'; ctx.globalAlpha = 0.25 + 0.4 * k;
+        ellipse(P.x, P.y, Math.max(1, rr * (0.3 + 0.7 * k)), Math.max(1, rr * 0.38 * (0.3 + 0.7 * k)));
+        ctx.globalAlpha = 1; ctx.fillStyle = '#FFB347'; ellRing(P.x, P.y, rr, rr * 0.38, 1);
+      } else {
+        ctx.fillStyle = OUT; ellipse(P.x, P.y - rr * 0.25, rr * 0.7, rr * 0.45);
+        ctx.fillStyle = '#8A7F86'; ellipse(P.x, P.y - rr * 0.3, Math.max(1, rr * 0.6 - 1), Math.max(1, rr * 0.38 - 1));
+      }
+    }
+    if (s.mines) for (const m of s.mines) {   // 81절 지뢰: 납작한 원판 + 깜박이는 빨간 점
+      if (!m.alive || !project(view, m.x, 0.02, m.z)) continue;
+      const rr = Math.max(2, 0.35 * P.s);
+      ctx.fillStyle = OUT; ellipse(P.x, P.y, rr + 1, (rr + 1) * 0.45);
+      ctx.fillStyle = '#5A606C'; ellipse(P.x, P.y, rr, rr * 0.45);
+      if (((time * 3 + m.id) | 0) & 1) { ctx.fillStyle = '#FF5A36'; ctx.fillRect(Math.round(P.x), Math.round(P.y - 1), 1, 1); }
+    }
+    if (s.winds) for (const w of s.winds) {   // 81절 옆바람 판: 미는 쪽으로 흐르는 하늘빛 화살
+      for (let z = w.z + 1; z < w.z + w.len; z += 3) for (let x = -4; x <= 4; x += 2) {
+        const u = ((time * 1.5 + (x + 4) / 8) % 1) * Math.sign(w.v);
+        if (!project(view, x + u, 0.03, z)) continue;
+        const d = Math.sign(w.v), a = Math.max(2, 0.3 * P.s);
+        ctx.fillStyle = '#8FD3FF'; ctx.globalAlpha = 0.45;
+        ctx.fillRect(Math.round(P.x - a), Math.round(P.y), Math.round(2 * a), 1);
+        ctx.fillRect(Math.round(P.x + d * a - (d > 0 ? 1 : 0)), Math.round(P.y - 1), 1, 3);
+        ctx.globalAlpha = 1;
+      }
     }
     if (s.pools) for (const pl of s.pools) {
       if (!project(view, pl.x, 0.02, pl.z)) continue;

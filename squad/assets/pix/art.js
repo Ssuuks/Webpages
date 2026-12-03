@@ -715,6 +715,13 @@ export const ICONS = {
   relic_charge: ['......Y..', '.....fY..', '....k....', '.RRkRRR..', 'RRRRRRRR.', 'RhRRhRRh.', 'RRRRRRRR.', 'kkkkkkkk.', 'RRRRRRRR.'],
   relic_ladder: ['.w.....w.', '.wwwwwww.', '.w.....w.', '.w.....w.', '.wwwwwww.', '.w.....w.', '.w.....w.', '.wwwwwww.', '.w.....w.'],
   relic_lucky: ['...yyy...', '.yY111Yy.', 'yY11211Yd', 'y1121211d', 'y2222222d', 'y1121211d', 'yY11211Yd', '.yYY2YYd.', '...ddd...'],
+  /* 77절 새 유물: 근위대 = 금빛 투구 · 보물 자루 = 금테 보물 상자 · 강행군 장화 = 갈색 장화 · 냉각 코일 = 얼음 결정 · 화약 전문가 = 심지 붙은 화약통 · 철갑탄 = 끝이 뾰족한 탄두 */
+  relic_guard: ['..ddddd..', '.dyyyyyd.', 'dyyyyyyyd', 'dyRRRRRyd', 'dyyyyyyyd', 'ddddddddd', '.d.d.d.d.', '.d.d.d.d.', '.ddddddd.'],
+  relic_hoard: ['.........', '.yyyyyyy.', 'yYYYYYYYy', 'yYRYYYRYy', 'yyyyKyyyy', 'yhhhhhhhy', 'yhhhhhhhy', 'yhhhhhhhy', '.yyyyyyy.'],
+  relic_boots: ['.www.....', '.wNw.....', '.wNw.....', '.wNw.....', '.wNNw....', '.wNNNwww.', 'wNNNNNNNw', 'wNNNNNNNw', '.kkkkkkk.'],
+  relic_cryo: ['....c....', '.c..c..c.', '..c.c.c..', '..ccCcc..', 'cccCWCccc', '..ccCcc..', '..c.c.c..', '.c..c..c.', '....c....'],
+  relic_powder: ['....Y....', '...fY....', '....k....', '..hhhhh..', '.hRRRRRh.', 'hRRRRRRRh', 'hhhhhhhhh', 'hRRRRRRRh', '.hhhhhhh.'],
+  relic_ap: ['....G....', '...GGG...', '...GGG...', '..gGGGg..', '..ggggg..', '..qqqqq..', '..qqqqq..', '..qqqqq..', '..kkkkk..'],
   relic_manual: ['.NNNNNNN.', 'NVVVVVVxN', 'NVhhhhVxN', 'NVVVVVVxN', 'NVhhhVVxN', 'NVVVVVVxN', 'NVVVVVVxN', 'NVVVVVVxN', '.NNNNNNN.'],
   /* 24절 새 탄(카드·상자·HUD 칩): 전격 = 번개 · 부식 = 산 방울 · 치료 = 흰 십자 하트. 가장 많은 색이 탄 색(roster AMMO의 color) */
   fx_shock: ['....444..', '...445...', '..444....', '.4444444.', '....454..', '...444...', '..444....', '.445.....', '.4.......'],

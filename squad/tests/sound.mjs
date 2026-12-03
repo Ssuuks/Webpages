@@ -96,7 +96,8 @@ test('배선: 판의 상태가 음악에 닿는다 · 파워업·보스 소리�
   assert.match(main, /music\.setMuffled\(mode === 'pause'/, '일시정지는 먹먹하게');
   assert.match(main, /music\.boost\(/, '파워업 반짝이');
   assert.match(main, /case 'bossDead':[\s\S]{0,400}sfx\.bossDead\(\)[\s\S]{0,200}music\.duck\(/, '격파 팡파르 동안 음악을 낮춘다');
-  for (const fn of ['setMood', 'boost', 'duck', 'setMuffled', 'play', 'stop', 'setOn']) assert.match(music, new RegExp(`\\b${fn}\\(`), `music.${fn}`);
+  assert.match(main, /music\.setTempo\(s\.endless && bldOf\(s\) \? 0\.85 \+ 0\.15 \* bldSpeed\(s\.endless\.seg\) : 1\)/, '89절: 달리기 곡 템포가 배속을 따른다');
+  for (const fn of ['setMood', 'boost', 'duck', 'setMuffled', 'play', 'stop', 'setOn', 'setTempo']) assert.match(music, new RegExp(`\\b${fn}\\(`), `music.${fn}`);
   // 효과음: 쓰는 이름이 모두 있다(없는 이름을 부르면 그 틱의 이벤트 처리가 멈춘다)
   const have = new Set([...audio.matchAll(/^  ([a-zA-Z]+)\([^)]*\) \{$/gm)].map((m) => m[1]));
   for (const m of main.matchAll(/sfx\.([a-zA-Z]+)\(/g)) assert.ok(have.has(m[1]), `sfx.${m[1]}이 audio.js에 있다`);

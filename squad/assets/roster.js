@@ -341,7 +341,7 @@ export const COMBOS = {
   pierceBurst: { need: ['pierce', 'burst'], name: '연쇄 폭발', text: () => '뚫고 지난 뒤 좀비에서도 터져요' },
   frostSniper: { need: ['frost', 'sniper'], name: '얼음 조준', v: 0.5, text: () => `느려진 적에게 저격 위력 +${apc(COMBOS.frostSniper.v)}%` },
   burstRocket: { need: ['burst', 'rocket'], name: '대폭발', v: 0.4, text: () => `로켓 폭발 반경 +${COMBOS.burstRocket.v}m` },
-  pierceSniper: { need: ['pierce', 'sniper'], name: '꿰뚫는 저격', text: () => '저격이 일직선 뒤 표적 하나를 더 뚫어요' },
+  pierceSniper: { need: ['pierce', 'sniper'], name: '꿰뚫는 저격', text: () => `저격이 일직선 뒤 표적 하나를 더 뚫어요(그 표적엔 ${apc(COMBO_V2.pierceSniper)}%)` },
   rapidMungchi: { need: ['rapid', 'mungchi'], name: '긴 나팔', v: 7, text: () => `돌격 나팔 ${HEROES.mungchi.skill.dur} → ${COMBOS.rapidMungchi.v}초` },
   // 4단계(화염병 줄을 연 판에만 재료가 생긴다): v = 느려진 적이 불 지대에서 받는 피해 배수 덧셈
   frostFlame: { need: ['frost', 'flame'], name: '얼음불', v: 0.25, text: () => `언 적이 불 지대에서 받는 피해 +${apc(COMBOS.frostFlame.v)}%` },
@@ -356,7 +356,7 @@ export const COMBO_IDS = Object.keys(COMBOS);
    - shield 방패 정예(셋째 정예, 청록): 정면 총알 피해 gun배 — 관통 효과가 있으면 제 피해. 작렬 둘레·저격·로켓·영웅 스킬·드럼통은 제 피해 */
 export const OBSTACLES = {
   door: { name: '장갑문', hp: 0.6, gun: 0.5, pierce: 1, burst: 1.5, rocket: 1.5, text: () => `보통 총알은 ${apc(OBSTACLES.door.gun)}%만 들어가요. 관통·작렬·로켓이 잘 뚫어요` },
-  drum: { name: '폭발 드럼통', r: 2.5, dmg: 1.5, text: () => `쏘면 터져서 둘레 ${OBSTACLES.drum.r}m 좀비를 날려요. 옆 상자도 같이 부서지고, 닿으면 터지며 남은 체력만큼 잃어요` },   // 60절: 닿으면 벽처럼(개편 판)
+  drum: { name: '폭발 드럼통', r: 2.5, dmg: 1.5, text: () => `쏘면 터져서 둘레 ${OBSTACLES.drum.r}m의 좀비 · 벽 · 드럼통 · 상자를 쳐요(상자는 열려요). 바로 옆에서 터지면 병력 3%, 닿으면 터지며 남은 체력만큼 잃어요` },   // 60절: 닿으면 벽처럼(개편 판)
   shield: { name: '방패 정예', gun: 0.3, color: '#3FE0D0', text: () => `정면 총알을 ${apc(1 - OBSTACLES.shield.gun)}% 막아요. 관통·작렬·저격·로켓은 그대로 들어가요` },
 };
 export const OBSTACLE_IDS = Object.keys(OBSTACLES);
@@ -391,19 +391,28 @@ export const RELICS = {
   coil: { name: '과부하 코일', kings: 0, tribe: 'build', tier: 4, men: 0.7, text: () => `총 ★을 한 칸 더 올릴 수 있어요(★ 상한 +1)`, cost: () => `지원병 상자의 병사 −${apc(1 - RELICS.coil.men)}%` },
   loot: { name: '전리품 자루', kings: 1, tribe: 'build', b2: true, n: 1, text: () => `보스를 잡은 뒤 고르는 카드가 3장 → ${3 + RELICS.loot.n}장`, cost: () => '' },
   scope: { name: '황금 조준경', kings: 1, tribe: 'grow', b2: true, v: 1.8, text: () => `게이트를 쏘면 숫자가 ${RELICS.scope.v}배 빨리 올라요`, cost: () => '' },
-  fourth: { name: '넷째 자리', kings: 2, tribe: 'build', slots: 4, escort: 6, text: () => `특수병을 3명 → ${RELICS.fourth.slots}명까지 데려가요`, cost: () => `특수병 한 명마다 필요한 병사 4 → ${RELICS.fourth.escort}명` },
-  resonator: { name: '공명기', kings: 2, tribe: 'build', b2: true, v: 1.3, half: 0.3, text: () => `시너지(🔗)가 ${RELICS.resonator.v}배 세지고, 짝 하나만 있어도 ${apc(RELICS.resonator.half)}% 힘으로 켜져요`, cost: () => '' },
+  fourth: { name: '넷째 자리', kings: 2, tribe: 'build', slots: 4, escort: 6, lv: 3, text: () => `특수병을 3명 → ${RELICS.fourth.slots}명까지 데려가요(넷째는 Lv2로 합류)`, cost: () => `특수병 한 명마다 필요한 병사 4 → ${RELICS.fourth.escort}명` },
+  resonator: { name: '공명기', kings: 2, tribe: 'build', b2: true, v: 1.3, half: 0.3, text: () => `맞물림 ×${RELICS.resonator.v} — 시너지(🔗)와 폭발 · 톱날이 좀비에게 주는 피해`, cost: () => '' },
   pledge: { name: '부활 서약', kings: 3, tribe: 'live', text: () => `쓰러진 특수병이 보스 뒤에 레벨 그대로 돌아와요(원래는 ${apc(BUILD.spBack)}%로 깎여요)`, cost: () => '' },
   drum: { name: '진격 북', kings: 3, tribe: 'boss', b2: true, cd: 0.7, text: () => `보스전이 시작되면 영웅 스킬이 바로 준비되고, 특수병 대기 시간 −${apc(1 - RELICS.drum.cd)}%`, cost: () => '' },
   bag: { name: '수집가의 가방', kings: 4, tribe: 'luck', egg: 0.35, cards: 2, text: () => `일반 보스의 알 확률 ${apc(EGG.pEndless)} → ${apc(RELICS.bag.egg)}%`, cost: () => `카드 3장 → ${RELICS.bag.cards}장` },
   charge: { name: '폭약 배낭', kings: 4, tribe: 'land', b2: true, r: 4, v: 0.6, text: () => `벽·장갑문이 무너질 때 터져서 둘레 ${RELICS.charge.r}m 좀비에게 벽 체력의 ${apc(RELICS.charge.v)}% 피해`, cost: () => '' },
   ladder: { name: '사다리', kings: 4, tribe: 'land', b2: true, text: () => '구간마다 한 번, 칸막이·갈림길 벽을 넘어 옆 칸으로 가요(밀면 넘어가요)', cost: () => '' },
   pouch: { name: '넓은 탄낭', kings: 5, tribe: 'build', slots: 3, text: () => `탄 효과를 ${FX_SLOTS}개 → ${RELICS.pouch.slots}개까지 가질 수 있어요`, cost: () => '병력을 늘리는 증원 카드가 안 나와요' },
-  ward: { name: '방패막', kings: 5, tribe: 'live', saw: 2, spit: 1, text: () => `구간마다 처음 닿는 톱날 ${RELICS.ward.saw}개 · 독침 ${RELICS.ward.spit}번은 병사를 안 잃어요`, cost: () => '' },
+  ward: { name: '방패막', kings: 5, tribe: 'live', saw: 2, spit: 1, road: 1, rock: 1, mine: 1, text: () => `구간마다 처음 닿는 톱날 ${RELICS.ward.saw}개 · 독침 · 길의 불 · 낙석 · 지뢰 한 번씩은 안 잃어요`, cost: () => '' },   // 84절: 길의 것(불 · 낙석 · 지뢰)도 — 개편 판만(앞 단계 판은 톱날 · 독침 하나)
   lucky: { name: '행운의 동전', kings: 6, tribe: 'luck', b2: true, p: 0.6, big: 0.2, text: () => `? 상자가 한 단계 좋게 열리고(대는 병사 +${apc(RELICS.lucky.big)}%), ? 상자 길이 ${apc(LANES_LUCK_P)} → ${apc(RELICS.lucky.p)}%로 잦아요`, cost: () => '' },
+  // 77절(68.4): 유물 열 개 — 새 여섯(개편 판만 b2). 뺀 열둘(RELIC_CUT)은 새 판에 안 나온다(옛 저장 · 이어하기의 것은 그대로 든다)
+  guard: { name: '근위대', kings: 0, tribe: 'live', b2: true, n: 3, men: 4, text: () => `큰 피해에 특수병 대신 호위 병사 ${RELICS.guard.men}명이 막아요(구간마다 ${RELICS.guard.n}번)`, cost: () => '' },
+  hoard: { name: '보물 자루', kings: 0, tribe: 'build', b2: true, v: 3, text: () => `카드가 희귀 · 전설로 나올 확률 ×${RELICS.hoard.v}`, cost: () => '' },
+  boots: { name: '강행군 장화', kings: 1, tribe: 'live', b2: true, v: 1.25, pad: 1.5, text: () => `옆으로 움직이는 빠르기 +${apc(RELICS.boots.v - 1)}%(가속 발판 위 +${apc(RELICS.boots.pad - 1)}%)`, cost: () => '' },
+  cryo: { name: '냉각 코일', kings: 3, tribe: 'rule', b2: true, v: 1.5, text: () => `불이 얼음을 녹이지 않고, 느려진 좀비는 불 지대에서 피해 ×${RELICS.cryo.v}`, cost: () => '' },
+  powder: { name: '화약 전문가', kings: 3, tribe: 'rule', b2: true, r: 1.3, cr: 4, v: 0.6, text: () => `드럼통 폭발 반경 ×${RELICS.powder.r} · 무너진 벽 · 장갑문이 터져 둘레 ${RELICS.powder.cr}m에 벽 체력의 ${apc(RELICS.powder.v)}%`, cost: () => '' },
+  ap: { name: '철갑탄', kings: 4, tribe: 'rule', b2: true, text: () => '장갑문 · 방패 · 장갑 변이에 총알이 제 피해로 들어가요', cost: () => '' },
   manual: { name: '훈련 교본', kings: 7, tribe: 'build', b2: true, every: 3, text: () => `같은 탄·특수병·총 카드를 ${RELICS.manual.every}번 고를 때마다 레벨이 하나 더 올라요`, cost: () => '' },
 };
-export const RELIC_TRIBE = { build: '빌드', grow: '성장', boss: '보스', land: '지형', luck: '운', live: '생존' };
+export const RELIC_TRIBE = { build: '빌드', grow: '성장', boss: '보스', land: '지형', luck: '운', live: '생존', rule: '규칙' };
+/* 77절(68.4): 개편 판의 새 판에 안 나오는 유물 — 병력만 주거나(지워진다 — 68.1) 고르기 · 다시 뽑기를 더 주는 것, 그리고 자리를 넘긴 것(부활 서약 → 근위대 · 폭약 배낭 → 화약 전문가) */
+export const RELIC_CUT = ['ladder', 'loot', 'dice', 'compass', 'megaphone', 'scope', 'lucky', 'coil', 'drum', 'manual', 'pledge', 'charge'];
 export const RELIC_IDS = Object.keys(RELICS);
 
 /* 적 변이(ENDGAME.md 18.6 — 빌드 개편 판의 무한모드): 대왕(6구간마다)을 잡으면 다음 바퀴의 변이가 무작위로 정해지고 바로 알려진다. 판 끝까지 쌓인다.
@@ -415,13 +424,21 @@ export const RELIC_IDS = Object.keys(RELICS);
    - thick 두꺼운 벽: 벽·장갑문 체력 ×v
    - fog 독안개: 길 가장자리(가운데에서 FOG_X m 밖)에 있으면 병력이 초당 v씩 준다 */
 export const FOG_X = 2.6;
-export const MUTATIONS = {
-  armor: { name: '장갑', v: [0.3, 0.2], text: (lv) => `일반 좀비 절반이 정면 총알을 ${apc(MUTATIONS.armor.v[lv - 1])}%만 받아요 — 관통탄·작렬·저격이 잘 뚫어요` },
-  swarm: { name: '떼거리', n: [2, 3], hp: [0.7, 0.6], text: (lv) => `좀비 무리가 ${MUTATIONS.swarm.n[lv - 1]}배, 하나하나의 체력은 ${apc(MUTATIONS.swarm.hp[lv - 1])}% — 작렬·화염병이 잘 막아요` },
-  rush: { name: '질주', v: [2, 2.6], text: (lv) => `좀비가 ${MUTATIONS.rush.v[lv - 1]}배 빨라요 — 빙결·로켓이 잘 막아요` },
-  rage: { name: '분노한 보스', hp: [1.5, 1.8], cd: [0.8, 0.7], text: (lv) => `보스 체력 ×${MUTATIONS.rage.hp[lv - 1]}, 공격 간격 ${apc(MUTATIONS.rage.cd[lv - 1])}% — 속사·저격이 잘 막아요` },
-  thick: { name: '두꺼운 벽', v: [1.5, 1.9], text: (lv) => `벽·장갑문 체력 ×${MUTATIONS.thick.v[lv - 1]} — 관통·총 ★이 잘 막아요` },
-  fog: { name: '독안개', v: [0.055, 0.075], text: (lv) => `길 가장자리(가운데에서 ${FOG_X}m 밖)에서 병력이 초당 ${apc(MUTATIONS.fog.v[lv - 1])}% 줄어요 — 의무병 Lv5 ‘방역’이 한 단계 막아요` },
+export const MUTATIONS = {   // 79절(66.7): 숫자 변이 다섯을 보이는 구조로 + 새 여섯. [첫 단계, 둘째 단계]
+  armor: { name: '방패 무리', every: [4, 3], text: (lv) => `졸개 ${MUTATIONS.armor.every[lv - 1]}마리에 하나가 방패 정예 — 관통 · 폭발 · 저격이 잘 뚫어요` },
+  swarm: { name: '떼거리', n: [2, 3], hp: [0.7, 0.6], text: (lv) => `좀비 무리가 ${MUTATIONS.swarm.n[lv - 1]}배, 하나하나의 체력은 ${apc(MUTATIONS.swarm.hp[lv - 1])}% — 작렬·화염병·톱날이 잘 막아요` },
+  rush: { name: '도약 떼', every: [6, 4], v: [1.3, 1.5], text: (lv) => `졸개 ${MUTATIONS.rush.every[lv - 1]}마리에 하나가 도약 좀비, 좀비 ×${MUTATIONS.rush.v[lv - 1]} 빠르기 — 빙결 · 밀기가 잘 막아요` },
+  rage: { name: '분노한 보스', hp: [1, 1], cd: [1, 1], more: [1, 2], text: (lv) => `보스가 패턴을 ${MUTATIONS.rage.more[lv - 1]}개 더 써요 — 속사 · 저격이 잘 막아요` },
+  thick: { name: '겹벽', gap: 4, v: [1, 1], text: () => `벽 · 장갑문 ${MUTATIONS.thick.gap}m 뒤에 한 겹 더 — 관통 · 폭발이 잘 뚫어요` },
+  fog: { name: '독안개', v: [0.055, 0.075], text: (lv) => `길 가장자리(가운데에서 ${FOG_X}m 밖)에서 병력이 초당 ${apc(MUTATIONS.fog.v[lv - 1])}% 줄어요 — 의무병 Lv3 ‘방역’이 한 단계 막아요` },
+  sawroad: { name: '톱날 길', n: [2, 3], text: (lv) => `게이트 앞에 톱날 줄 ${MUTATIONS.sawroad.n[lv - 1]}개 더 — 방패막 · 좀비 끌기가 잘 막아요` },
+  hurry: { name: '급한 길', v: [0.2, 0.35], text: (lv) => `가속 발판 배수 +${MUTATIONS.hurry.v[lv - 1]} — 발판에 오르기 전에 자리를 잡아요` },
+  night: { name: '밤길', text: () => '갈림길의 위험한 쪽과 게이트 숫자가 늦게 보여요 — 칸 색을 보고 미리 골라요' },
+  thieves: { name: '도둑 떼', n: [2, 3], text: (lv) => `게이트 도둑 ${MUTATIONS.thieves.n[lv - 1]}마리 더 — 저격 · 관통이 잘 막아요` },
+  rollroad: { name: '굴림 길', n: [2, 3], text: (lv) => `굴러오는 드럼통 ${MUTATIONS.rollroad.n[lv - 1]}개 더 — 쏘아 무리 속에서 터뜨려요` },
+  fireroad: { name: '불길', n: [2, 3], text: (lv) => `길의 불 ${MUTATIONS.fireroad.n[lv - 1]}개 더 — 얼음은 녹고 드럼통은 터져요` },
+  minefield: { name: '지뢰밭', n: [2, 3], text: (lv) => `지뢰 줄 ${MUTATIONS.minefield.n[lv - 1]}개 더(틈 하나씩) — 좀비를 먼저 밟게 하거나 폭발로 터뜨려요` },   // 84절(67.2)
+  tunnel: { name: '땅굴', every: [5, 3], text: (lv) => `졸개 ${MUTATIONS.tunnel.every[lv - 1]}마리에 하나가 땅굴 좀비 — 땅속에선 폭발만 들어요` },   // 84절(67.2)
 };
 export const MUT_IDS = Object.keys(MUTATIONS);
 export const MUT_MAX_LV = 2;
@@ -435,13 +452,19 @@ export const BUILD = {
   gun: 0.03,            // 무기 개조: 총알 화력 +3% × 유효 레벨(위협 식에 안 들어간다)
   w: { gun: 1, unit: 1, fx: 1 },   // 카드 종류가 나올 가중치
   bk: { on: true, mul: 1.5, gain: 0.2 },   // 덧셈 칸 = 구간 기준 병력 B(k) = segFloor(k) × mul에 비례(18.8 — 순간 병력이 아니다). gain: 만들 때 + 칸의 이득 축소(예전 ENDLESS.gk — 개편 판은 이 값을 쓴다; 없애면 골든 패스가 커져 보스가 세지고 도달 구간이 28 → 13으로 떨어졌다)
-  thr: { from: 4, step: 1.025 },   // 46.8: 지형(함정 길·가속 발판·새 적 셋)을 넣고 숫자 곡선을 한 칸 누름 1.03 → 1.025(32판 think — 지형만 22.9 · 누름 25.4, 중앙 17 그대로; 봇은 톱날·자폭을 거의 다 피해 사람에게는 지형 몫이 더 크다). 24절: 23·24절 뒤(7구간부터 모든 보스가 강화판 · 대왕 체력 ×1.5 · 새 탄·유물 — 1.04에서 25.3, 32판) 1.03 → 28.5. 20절: 로켓·벽·각성·전설 뒤 1.06 → 34.7 · 1.08 → 26.8, 그 뒤 18구간 골든 패스 무너짐을 고치고(20.1) 좁은 몸(20.2)을 넣자 1.08 → 14.0 · 1.06 → 22.1 · 1.04 → 28.1(16판 think — 손보기 전 1.06에서 26.9)
+  thr: { from: 4, step: 1.025, lateFrom: 18, late: 1.15 },   // 82절(12단계): 18구간 뒤로 구간마다 ×1.15 더 — 25분쯤엔 누구든 끝난다(70.6: 다 함 · 최종 +20이 30구간 넘게 가던 판을 32구간 안으로)   // 46.8: 지형(함정 길·가속 발판·새 적 셋)을 넣고 숫자 곡선을 한 칸 누름 1.03 → 1.025(32판 think — 지형만 22.9 · 누름 25.4, 중앙 17 그대로; 봇은 톱날·자폭을 거의 다 피해 사람에게는 지형 몫이 더 크다). 24절: 23·24절 뒤(7구간부터 모든 보스가 강화판 · 대왕 체력 ×1.5 · 새 탄·유물 — 1.04에서 25.3, 32판) 1.03 → 28.5. 20절: 로켓·벽·각성·전설 뒤 1.06 → 34.7 · 1.08 → 26.8, 그 뒤 18구간 골든 패스 무너짐을 고치고(20.1) 좁은 몸(20.2)을 넣자 1.08 → 14.0 · 1.06 → 22.1 · 1.04 → 28.1(16판 think — 손보기 전 1.06에서 26.9)
     // 측정(32판 think/아무거나): 세트·깊이 보상을 없앤 뒤 1.0 → 40.3/34.4 · 1.03 → 31.3/27.7 · 1.06 → 26.6/22.8 · 1.085 → 21.6/18.3. 1.06으로 25 근처(ENDGAME.md 18.4)
-  early: 6,             // 앞 구간의 위협을 실제 강화(ENDLESS.fire를 넘는 몫)로 만드는 구간 수(bldFe — 1구간은 전부, early구간에 걸쳐 기준으로 돌아간다. ENDGAME.md 19.1). 64절: 1 → 6(강화 30이면 2구간 적이 1구간보다 약하던 낙차 — 첫 바퀴에 걸쳐 천천히)
+  early: 6,             // 앞 구간의 위협을 실제 강화(fireRef를 넘는 몫 — 71절부터 earlyK 0이라 쓰이지 않는다)로 만드는 구간 수(bldFe — 1구간은 전부, early구간에 걸쳐 기준으로 돌아간다. ENDGAME.md 19.1). 64절: 1 → 6(강화 30이면 2구간 적이 1구간보다 약하던 낙차 — 첫 바퀴에 걸쳐 천천히)
   obstFrom: 2,          // 64절: 개편 판의 장애물(장갑문 · 드럼통 · 방패 정예)은 2구간부터(앞 단계 판은 core.RUN_ORDER.obstacle 4 그대로)
-  rampFire: { lo: 10, hi: 20, min: 0.25 },   // 64절: 경사(ramp)는 화력 단계 lo 이하면 몫의 min(강화 10: 2구간 ×1.06 · 3구간 ×1.1), hi부터 전부 — 1회차 강화의 판은 예전에도 2·3구간이 아팠다(강화 10 · sloppy0.3 2·3구간 사망: 예전 15% · min 0.5 27% · 0.25 19% · 0 19%)
-  ramp: [1, 1.25, 1.4, 1.4, 1.4, 1.1, 1.3],   // 64절: 구간 k(1부터)의 위협 덧배수(마지막 값이 그 뒤로 이어진다 — bldThreat). 카드 화력이 가장 크게 오르는 앞 구간을 따라잡는다(62절 E6 — 2·3구간에도 죽을 수 있게). 6구간(대왕)은 체력 ×1.5 · 판 위협 ×1.3이 있어 ×1.1(1.25면 강화 20 대왕 사망 6 → 11/32)
-  earlyK: 0.75,         // 그 구간에서 강화가 기준을 넘는 몫을 얼마나 따라가나(1 = 전부 — 첫 구간이 너무 빡빡해 집중한 사람도 무너진 값)
+  rampFire: { lo: 10, hi: 20, min: 0.5 },   // 82절(12단계): 처음 판(강화 10)은 경사의 절반(보통 봇 중앙 2.9 → 3.9분, 목표 3~4) · 71절(66.2): 누구나 경사 전부(min 1, 예전 0.25)   // 64절: 경사(ramp)는 화력 단계 lo 이하면 몫의 min(강화 10: 2구간 ×1.06 · 3구간 ×1.1), hi부터 전부 — 1회차 강화의 판은 예전에도 2·3구간이 아팠다(강화 10 · sloppy0.3 2·3구간 사망: 예전 15% · min 0.5 27% · 0.25 19% · 0 19%)
+  ramp: [1, 1.2, 1.3, 1.3, 1.3, 1, 1],   // 71절(66.2 · 66.10 PA): 기준 화력이 10 → 20(×1.33)으로 오른 몫만큼 낮춤(예전 [1, 1.25, 1.4, 1.4, 1.4, 1.1, 1.3])   // 64절: 구간 k(1부터)의 위협 덧배수(마지막 값이 그 뒤로 이어진다 — bldThreat). 카드 화력이 가장 크게 오르는 앞 구간을 따라잡는다(62절 E6 — 2·3구간에도 죽을 수 있게). 6구간(대왕)은 체력 ×1.5 · 판 위협 ×1.3이 있어 ×1.1(1.25면 강화 20 대왕 사망 6 → 11/32)
+  earlyK: 0,   // 71절(66.2): 위협이 강화를 따라오지 않는다(예전 0.75) — 기준 화력 fireRef로 누구에게나 같게
+  fireRef: 20,   // 71절(66.2): 개편 판의 위협을 만드는 기준 화력 단계(앞 단계 판은 core.ENDLESS.fire 10 그대로)
+  trim: { m: 4, keep: 0.1 },   // 71절(69.6): 적정 병력 T(k) = m × B(k). 보스를 잡으면 T + keep × (n − T)만 남기고 나머지는 전역 → 코인(보스 코인 × log2(n ÷ T)). 다음 구간은 min(병력, T)로
+  startDef: 0.007,   // 71절(66.2): 시작 병력 강화 한 단계마다 게이트 밖 손실 ÷(1 + startDef·단계)(30단계 −17%) — 무한모드 개편 판만
+  hornLv: [0, 2, 4, 6, 8],   // 71절(66.2): 뭉치 Lv5~9 — 돌격 나팔 충격파 앞 거리 +m(HORN.reach 16 → 24m)
+  speed: { step: 0.05, mid: 2, step2: 0.03, max: 2.4, boss: 0.5, trapT: 1 },   // 76절(66.7): 개편 판 달리는 속도 — 구간마다 +5% → 21구간 ×2.0, 그 뒤 +3% → 35구간 ×2.4에서 멈춤. 보스 걸음 × 배속^boss, 함정 줄 간격 = trapT초 × 속도(18m 아래로는 안 줄인다)
+  nabiShots: [8, 9, 10, 12, 14],   // 71절(66.2): 나비 Lv5~9 — 연속 저격 발 수(개편 판)         // 그 구간에서 강화가 기준을 넘는 몫을 얼마나 따라가나(1 = 전부 — 첫 구간이 너무 빡빡해 집중한 사람도 무너진 값)
   evo: 5,               // 탄 효과가 진화하는 레벨
   awakeFrom: 7,         // 각성(Lv6~10)·숙련이 열리는 구간(첫 대왕 뒤 — 예전 13: Lv5에 너무 일찍 닿아 성장이 멈춘 느낌이었다, ENDGAME.md 20절). 그 전에는 Lv5가 상한
   awk: 0.15,            // 각성 Lv6~9: 그 역할의 값 레벨마다 +15%, Lv10은 2차 진화
@@ -460,7 +483,8 @@ export const BUILD = {
   relicFrom: 3,         // 이 구간부터 정예·대왕 보스 뒤에 유물(예전 6 — 대왕만)
   pouch: 3,             // 넓은 탄낭의 슬롯 — 58절: 4 → 3(탄 효과 둘이 곱으로 더 붙어 다른 유물보다 훨씬 셌다)   // 예전 3 — 증원 카드가 없어 대신 쪽도 없다
   // 특수병 위력(쉽게 쓰러지는 만큼 세게): dmg 배수 × (1 + lv·(레벨 − 1)). 의무병은 레벨마다 좀비·보스에게 잃는 병사 ÷(1 + med·레벨), 회복 +50%
-  sp: { sniper: { dmg: 3, lv: 0.45 },   // 56절: 0.72 → 0.45(사람 판 v2.45.0 — 저격수 Lv16이 피해 32%, 예전 판 67% · 늦은 보스전 1~3초. 레벨마다 로켓 0.062 · 화염 0.31보다 훨씬 가팔랐다. 봇 저격 빌드 12.3 → 11.9(0.3) — 봇은 손실로 끝나 거의 그대로)
+  sp: { sniper: { dmg: 2.2, lv: 0.45 },   // 74절(66.3): 규칙 5(저격에 탄 효과)로 저격 몫이 커져 3 → 2.2
+   // 56절: 0.72 → 0.45(사람 판 v2.45.0 — 저격수 Lv16이 피해 32%, 예전 판 67% · 늦은 보스전 1~3초. 레벨마다 로켓 0.062 · 화염 0.31보다 훨씬 가팔랐다. 봇 저격 빌드 12.3 → 11.9(0.3) — 봇은 손실로 끝나 거의 그대로)
         rocket: { dmg: 0.8, lv: 0.062 }, flame: { dmg: 2, lv: 0.31 } },   // 33절: 로켓 1 → 0.8(높은 레벨에서 피해 몫 46% — 화면을 덮었다)   // lv: 레벨(−1)마다 위력 +이만큼(깊이 보상 deep()을 없애며 Lv5 값이 그대로이도록 deep(4)/4 ≈ 2.05배)
   med: 0.048,           // 의무병 레벨마다 좀비·보스에게 잃는 병사 ÷(1 + med × 레벨)(깊이 보상을 없애며 Lv5 값이 그대로이도록 올렸다)
   spBoss: 0.06,         // 특수병 레벨 1당 보스전 추가 피해 한도(예전 0.02)
@@ -493,7 +517,10 @@ export const BOSS_PAT = {
   line: { name: '좀비 장벽', n: 7, hp: 1.2, gap: 2.8, cd: 7, first: 4, cd2: 5, row2: 4, text: () => '길을 가로지르는 졸개 줄 — 빈틈으로 빠지거나 쏴서 뚫으세요' },
   charge: { name: '돌진', warn: 1.5, dash: 0.4, dist: 2, cd: 6.5, first: 3.5, cd2: 4.5, dist2: 3, stop: 1.5, block: 0.08, n: 6, n2: 9, hp: 0.8, text: () => `질주 좀비를 몰고 숨을 골라요 — 그동안 보스 체력 ${Math.round(BOSS_PAT.charge.block * 100)}%를 깎으면 돌진을 막아요` },   // stop: 돌진이 분대 앞 이만큼(m)에서 멈춘다(바로 붙지 않게) · 42절: 숨 고르기(warn) 동안 질주 좀비 n마리(범위 확대 n2)가 함께 나오고, 그동안 보스 최대 체력의 block을 깎으면 돌진을 막는다(비틀거림)
   wide: { name: '넓은 내려찍기', pad: 0.25, then2: 0.6, text: () => '세 칸 중 두 칸을 한꺼번에 내려찍어요 — 남은 가장자리 칸으로' },
-  double: { name: '연속 내려찍기', then: 0.3, text: () => '내려찍은 뒤 지금 선 칸을 곧바로 한 번 더' },   // 옛 저장(23절 전)의 보스만 — 지금은 내려찍기의 간격 강화판
+  double: { name: '연속 내려찍기', then: 0.3, text: () => '내려찍은 뒤 지금 선 칸을 곧바로 한 번 더' },
+  // 83절: 길의 것을 쓰는 보스(개편 판 13 · 18구간부터 — 배정표와 따로 얹는다, core TRAP3.bossRoll · bossFire)
+  drumroll: { name: '드럼통 굴리기', text: () => '드럼통 셋을 굴려요 — 보스 가까이서 쏘아 터뜨리면 보스도 다쳐요' },
+  firespray: { name: '불 뿌리기', text: () => '선 칸에 불을 뿌려요 — 바닥이 붉어지면 옆 칸으로' },   // 옛 저장(23절 전)의 보스만 — 지금은 내려찍기의 간격 강화판
 };
 /* 출격 보급품(무한모드 개편 판 — ENDGAME.md 27절): 출격 카드의 '함께 출격'에서 코인으로 사서 그 판에만 쓴다(출격하는 순간 코인이 빠지고 고른 것은 비워진다).
    men: 시작 병력 ×v · legend: 보스 뒤 첫 카드에서 강화가 있는 장 하나가 전설 · revive: 병력이 0이 되는 순간 한 번, 그 구간 바닥선의 v배로 되살아난다
@@ -520,6 +547,11 @@ export const BOSS_PAT_UPTEXT = {
   wide: { 1: '내려찍을 때마다 두 칸을 넓게', 2: '넓게 찍은 뒤 안전 칸이 반대쪽으로 옮겨 한 번 더' },
 };
 /* 각성·숙련 배수(개편 판 — 18.4): Lv5까지 1, Lv6~10은 레벨마다 +15%(Lv10에 2차 진화), Lv10 위(숙련)는 레벨마다 +10% 더(BUILD.mastery — 21.10) — 곱하지 않고 더한다 */
+/* 75절(66.6) 레벨 접기 — 개편 판: 카드 한 장이 표의 레벨을 FOLD 차례로 올린다(새 Lv1 · 2 · 3(진화) · 4 · 5 · 6(2차 진화) = 표 Lv1 · 3 · 5 · 7 · 8 · 10, 그 위는 +1).
+   표 · 식은 그대로라 능력의 순서와 Lv5 · Lv10의 값이 안 바뀌고, 한 장의 몫만 커진다(Lv1 → 2차 진화가 카드 아홉 장 → 다섯 장). 화면은 lvShow로 새 레벨을 보인다 */
+export const FOLD = [1, 3, 5, 7, 8, 10];
+export const lvNext = (t) => { const x = Math.floor(t) || 0; for (const f of FOLD) if (f > x) return f; return x + 1; };
+export const lvShow = (t) => { const x = Math.floor(t) || 0; if (x > FOLD[FOLD.length - 1]) return FOLD.length + (x - FOLD[FOLD.length - 1]); let n = 0; for (const f of FOLD) if (f <= x) n++; return Math.max(x > 0 ? 1 : 0, n); };
 export const awk = (l) => 1 + BUILD.awk * (Math.min(Math.max(l, 5), 10) - 5) + BUILD.mastery * Math.max(0, l - 10);
 /* 탄 효과의 값(개편 판 — ENDGAME.md 18.3~18.4): 레벨마다 정해진 능력(숫자만 오르는 레벨은 없다), Lv5가 진화, Lv6~10 각성(그 역할의 값 +15%씩, 구간 13부터),
    Lv10 2차 진화(evo2), 그 위는 숙련(+10%씩 — 21.10). 상한에 닿는 값은 넘친 몫을 다음 효과로(OVER). 수치는 모두 [초안].
@@ -590,8 +622,8 @@ export function fx2Val(id, lv) {
   return { dmg, rate: r3(rate), boss, heat, over: r3(over), pow: r3(dmg * rate * (1 + (boss - 1) * 0.2) * (1 + (heat - 1) * 0.4)), evo, evo2, a };
 }
 export const FX_EVO = { pierce: '가속 관통', burst: '유폭', rapid: '과열', frost: '번지는 얼음', shock: '전도', acid: '녹아내림', cure: '집단 치료' };
-export const FX_EVO2 = { pierce: '벽 너머 관통', burst: '벽·보스 유폭', rapid: '쌍갈래 과열', frost: '얼어붙는 얼음', shock: '뇌운', acid: '산성 웅덩이', cure: '구조대' };
-const FX_EVO2_TEXT = { pierce: '벽을 뚫고 벽 뒤 좀비도 맞아요', burst: '연쇄 폭발이 벽·보스에도 들어요', rapid: '과열 중 총알이 둘로 갈라져요', frost: `느려진 채 ${FX_FREEZE.after}초가 지나면 ${FX_FREEZE.T}초 얼어붙어요(보스 제외)`,
+export const FX_EVO2 = { pierce: '벽 너머 관통', burst: '큰 유폭', rapid: '쌍갈래 과열', frost: '얼어붙는 얼음', shock: '뇌운', acid: '산성 웅덩이', cure: '구조대' };
+const FX_EVO2_TEXT = { pierce: '벽을 뚫고 벽 뒤 좀비도 맞아요', burst: `거구 · 정예가 죽으면 드럼통처럼 터져요(${OBSTACLES.drum.r}m)`, rapid: '과열 중 총알이 둘로 갈라져요', frost: `느려진 채 ${FX_FREEZE.after}초가 지나면 ${FX_FREEZE.T}초 얼어붙어요(보스 제외)`,
   shock: `${FX_NEW.shock.boltCd}초마다 가장 촘촘한 무리에 벼락(총알 1초 피해만큼)`, acid: `무너진 벽·죽은 거구 자리에 ${FX_NEW.acid.poolT}초 동안 부식 지대`, cure: '치료 몫 ×1.5 · 구간 상한 ×1.5' };
 export function fx2Text(id, lv) { return fx2Base(id, lv) + (fx2Val(id, lv).evo2 ? ` · ${FX_EVO2_TEXT[id]}` : ''); }
 function fx2Base(id, lv) {
@@ -618,7 +650,7 @@ function fx2Base(id, lv) {
 export const GUNS = {
   rifle: { name: '소총', stars: 0, color: '#FFE38A', line: '무난한 기본 총', text: () => '분대 폭에 고르게 · 사거리 30m' },
   shotgun: { name: '산탄총', stars: 50, color: '#FF8A5B', line: '가까이 · 넓게 · 세게 — 처음부터 센 총', text: () => `옆 칸까지 퍼지는 펠릿 · 피해 ×${GUNK.shotgun.dmg}(${GUNK.shotgun.near}m 넘으면 줄어 ${GUNK.shotgun.range}m에서 ${apc(GUNK.shotgun.fall)}%) · 벽·장갑문 ×${GUNK.shotgun.wall} · 상자·철창 ×${GUNK.shotgun.crate}` },
-  marksman: { name: '저격총', stars: 90, color: '#7FE3FF', line: '멀리 · 한 점 · 무겁게 — 늦게 크는 총', text: () => `옆 ±${GUNK.marksman.aim}m 안 가장 센 적을 노려 곧게 초당 ${GUNK.marksman.hz}발(따라가지 않아요) · 사거리 50m · 보스 ×${GUNK.marksman.boss} · 처음엔 약하고 총 Lv마다 피해가 크게 올라요 · Lv3부터 체력 20% 아래 좀비는 한 발에 · 벽·상자에는 약해요(분대 화력의 ${apc(GUNK.marksman.obst)}%)` },
+  marksman: { name: '저격총', stars: 90, color: '#7FE3FF', line: '멀리 · 한 점 · 무겁게 — 늦게 크는 총', text: () => `옆 ±${GUNK.marksman.aim}m 안 가장 센 적을 노려 곧게 초당 ${GUNK.marksman.hz}발(따라가지 않아요) · 사거리 ${GUNK.marksman.range}m · 보스 ×${GUNK.marksman.boss} · 처음엔 약하고 총 Lv마다 피해가 크게 올라요 · Lv3부터 체력 20% 아래 좀비는 한 발에 · 벽·상자에는 약해요(분대 화력의 ${apc(GUNK.marksman.obst)}%)` },
 };
 export const GUN_IDS = Object.keys(GUNS);
 export const GUN_EVO = { rifle: '점사', shotgun: '슬러그', marksman: '관통' };
@@ -629,7 +661,7 @@ const GUN_EVO2_TEXT = { rifle: '점사가 남는 피해를 뒤로 이어 간다(
 /* 총의 바탕 수치(Lv1) — 봇으로 맞춘다(21.12). 산탄: 피해·퍼짐·사거리·감쇠(near m부터 range에서 fall까지)·벽 / 저격: 초당 발·조준 폭·피해·보스 */
 export const GUNK = {
   shotgun: { dmg: 2, grow: 0.08, spread: 1.4, range: 24, near: 8, fall: 0.6, wall: 2.5, crate: 1.5 },   // 58절: 산탄/로켓류 — 벽·장갑문 ×2 → 2.5(Lv3 ×1.25), 상자·철창 ×1 → crate   // 48절 초반형: 바탕 1.5 → 2, 각성 몫 0.2 → grow(0.08)·(a−1) — 봇 16판 1~6구간 보스전 7.6 → 6.4초(소총 6.5), 31구간~ 11.4초(소총 9.9)   // 21.12: 1.4·22m·40%·×1.6이면 20.9구간(소총 29.4) — 1.6·24m·60%·×2로 28.4, 총 Lv 카드가 들어간 뒤 32.3(소총 27.5)이라 1.5·Lv4 감쇠 +2m로 28.3
-  marksman: { hz: 3, aim: 1.5, dmg: 0.5, lv: 0.08, awk: 0.6, head: 3, thru: 5, boss: 1.6, obst: 0.4, slope: 0.15 },   // 63절: slope — 총알은 쏠 때 표적이 있던 자리로 곧게(앞으로 1m에 옆 slope m까지, 따라가지 않는다 — 예전 43절 0.6으로 휘며 따라감), 그 기울기로 닿는 적만 노린다   // 58절: 저격류 — 장애물(벽·장갑문·상자·철창)에는 같은 화력의 소총 총알 × obst(총 Lv로 오른 피해 배수는 안 든다 — 좀비·보스 피해는 그대로)   // 48절 후반형: 피해 0.6 → 0.5 × (1 + lv·(Lv−1), Lv5까지) × (1 + awk·(각성 − 1)), 헤드샷 Lv head(3), 넘침 관통 Lv thru(5 — 진화)   // 21.12: 조준 ±2.5m·피해 ×1이면 37.5구간(너무 셌다) — ±1.5m·×0.6·보스 ×1.6으로 29.6
+  marksman: { hz: 3, range: 40, aim: 1.5, dmg: 0.5, lv: 0.08, awk: 0.6, head: 3, thru: 5, boss: 1.6, obst: 0.4, slope: 0.15 },   // 63절: slope — 총알은 쏠 때 표적이 있던 자리로 곧게(앞으로 1m에 옆 slope m까지, 따라가지 않는다 — 예전 43절 0.6으로 휘며 따라감), 그 기울기로 닿는 적만 노린다   // 58절: 저격류 — 장애물(벽·장갑문·상자·철창)에는 같은 화력의 소총 총알 × obst(총 Lv로 오른 피해 배수는 안 든다 — 좀비·보스 피해는 그대로)   // 48절 후반형: 피해 0.6 → 0.5 × (1 + lv·(Lv−1), Lv5까지) × (1 + awk·(각성 − 1)), 헤드샷 Lv head(3), 넘침 관통 Lv thru(5 — 진화)   // 21.12: 조준 ±2.5m·피해 ×1이면 37.5구간(너무 셌다) — ±1.5m·×0.6·보스 ×1.6으로 29.6
 };
 export function gunVal(id, lv) {
   const L = Math.max(1, Math.floor(lv) || 1), l = Math.min(BUILD.evo, L), a = awk(L);
@@ -644,7 +676,7 @@ export function gunVal(id, lv) {
     const hRaw = l >= K.head ? 0.2 + 0.1 * (a - 1) : 0, over = Math.max(0, hRaw - 0.5);   // 헤드샷(Lv3 — 48절) 문턱 50% 상한 → 넘친 몫은 피해로(21.10)
     const dmg = K.dmg * (1 + K.lv * (l - 1)) * (1 + K.awk * (a - 1)) * (1 + 0.5 * over);   // 48절 후반형: 처음엔 약하고 Lv마다 크게
     const ob = K.obst / r3(dmg);   // 58절: 총알 피해(dmg배)가 장애물에는 obst배로 — 화력 D의 obst만
-    return { hz: r3(l >= 4 ? K.hz * 1.2 : K.hz), rounds: true, spread: 0, aim: l >= 2 ? K.aim + 1 : K.aim, slope: K.slope, range: 50, thru: l >= K.thru, dmg: r3(dmg), wall: ob, crate: ob, obst: K.obst, boss: r3((l >= 3 ? K.boss + 0.3 : K.boss) + 0.3 * (a - 1)), head: r3(Math.min(0.5, hRaw)), pop: evo2 ? 0.5 : 0, over: r3(over), evo, evo2, a };
+    return { hz: r3(l >= 4 ? K.hz * 1.2 : K.hz), rounds: true, spread: 0, aim: l >= 2 ? K.aim + 1 : K.aim, slope: K.slope, range: K.range, thru: l >= K.thru, dmg: r3(dmg), wall: ob, crate: ob, obst: K.obst, boss: r3((l >= 3 ? K.boss + 0.3 : K.boss) + 0.3 * (a - 1)), head: r3(Math.min(0.5, hRaw)), pop: evo2 ? 0.5 : 0, over: r3(over), evo, evo2, a };
   }
   const hRaw = (l >= 2 ? 11 : 10) * (1 + 0.3 * (a - 1)), over = Math.max(0, hRaw - 18);   // 소총: 쏘는 속도 초당 18 상한 → 넘친 몫은 피해로
   return { hz: r3(Math.min(18, hRaw)), spread: l >= 3 ? 0.8 : 0.3, range: l >= 4 ? 35 : 30, dmg: r3(1 + over / 18), wall: 1, crate: 1, boss: 1, burst: evo ? { every: 4, k: r3(2 + 0.5 * (a - 1)), thru: evo2 } : null, over: r3(over), evo, evo2, a };
@@ -736,31 +768,31 @@ export const ENH = {
    sniper 터지는 저격: 저격에 죽은 좀비가 터져 둘레에 제 체력의 v · rocket 불씨 로켓: 떨어진 자리에 불 지대 · flame 따라오는 불: 불 지대가 분대를 따라온다 ·
    medic 마지막 응급: 구간마다 한 번 전멸 직전에 병력이 그 구간 바닥선의 v로 돌아온다 */
 export const SP_EVO2 = {
-  sniper: { name: '터지는 저격', v: 0.5, text: () => `Lv10: 저격에 죽은 좀비가 터져 둘레 1.6m에 제 체력의 ${apc(SP_EVO2.sniper.v)}%` },
-  rocket: { name: '불씨 로켓', text: () => 'Lv10: 로켓이 떨어진 자리에 불 지대가 남아요' },
-  flame: { name: '따라오는 불', text: () => 'Lv10: 불 지대가 분대를 따라와요' },
-  medic: { name: '마지막 응급', v: 0.5, text: () => `Lv10: 구간마다 한 번, 전멸 직전에 그 구간 바닥선의 ${apc(SP_EVO2.medic.v)}%로 돌아와요` },
+  sniper: { name: '터지는 저격', v: 0.5, text: () => `Lv6: 저격에 죽은 좀비가 터져 둘레 1.6m에 제 체력의 ${apc(SP_EVO2.sniper.v)}%` },
+  rocket: { name: '불씨 로켓', text: () => 'Lv6: 로켓이 떨어진 자리에 불 지대가 남아요' },
+  flame: { name: '따라오는 불', text: () => 'Lv6: 불 지대가 분대를 따라와요' },
+  medic: { name: '마지막 응급', v: 0.5, text: () => `Lv6: 구간마다 한 번, 전멸 직전에 그 구간 바닥선의 ${apc(SP_EVO2.medic.v)}%로 돌아와요` },
 };
 export const SP_EVO = {
-  sniper: { name: '거물 사냥', v: 3, cap: 0.5, text: () => `Lv5: 보스·정예·거구·독침 좀비에게 저격 위력 ×${SP_EVO.sniper.v}, 보스전 추가 피해 한도 +${apc(SP_EVO.sniper.cap)}%` },
-  rocket: { name: '쌍발', text: () => 'Lv5: 한 번에 로켓 2발을 쏴요' },
-  flame: { name: '불바다', v: 2, text: () => `Lv5: 불 지대 길이 ×${SP_EVO.flame.v}` },
-  medic: { name: '방역', pool: 0.5, text: () => `Lv5: 독을 막아요 — 독안개를 한 단계 낮게(1단계는 안 받아요), 오염 웅덩이에 잃는 병사 −${apc(1 - SP_EVO.medic.pool)}%` },   // 58절: 독(독안개 · 오염 웅덩이)에만 — 55절에는 변이 여섯 모두 한 단계 낮게   // 55절: 예전 '소생'(되살림 +30%p)
+  sniper: { name: '거물 사냥', v: 3, cap: 0.5, text: () => `Lv3: 보스·정예·거구·독침 좀비에게 저격 위력 ×${SP_EVO.sniper.v}, 보스전 추가 피해 한도 +${apc(SP_EVO.sniper.cap)}%` },
+  rocket: { name: '쌍발', text: () => 'Lv3: 한 번에 로켓 2발을 쏴요' },
+  flame: { name: '불바다', v: 2, text: () => `Lv3: 불 지대 길이 ×${SP_EVO.flame.v}` },
+  medic: { name: '방역', pool: 0.5, text: () => `Lv3: 독을 막아요 — 독안개를 한 단계 낮게(1단계는 안 받아요), 오염 웅덩이에 잃는 병사 −${apc(1 - SP_EVO.medic.pool)}%` },   // 58절: 독(독안개 · 오염 웅덩이)에만 — 55절에는 변이 여섯 모두 한 단계 낮게   // 55절: 예전 '소생'(되살림 +30%p)
 };
 /* 개편 판에 더해지는 시너지(COMBOS와 같은 모양 — 앞 단계 판은 COMBO_IDS 여섯만 본다) */
 Object.assign(COMBOS, {
-  rapidRocket: { need: ['rapid', 'rocket'], name: '속사 포격', v: 0.7, g2: true, text: () => `로켓 쏘는 간격 ×${COMBOS.rapidRocket.v}` },
-  burstFlame: { need: ['burst', 'flame'], name: '기름불', v: 0.5, r: 1.6, g2: true, text: () => `불 지대에서 죽은 좀비가 터져 둘레 ${COMBOS.burstFlame.r}m에 제 체력의 ${apc(COMBOS.burstFlame.v)}%를 줘요` },
-  frostMedic: { need: ['frost', 'medic'], name: '응급 얼음', g2: true, text: () => '느려진 좀비에게 잃은 병사는 바로 돌아와요' },
+  rapidRocket: { need: ['rapid', 'rocket'], name: '속사 포격', v: 0.7, g2: true, text: () => `로켓 쏘는 간격 ×${COMBO_V2.rapidRocket}` },
+  burstFlame: { need: ['burst', 'flame'], name: '기름불', v: 0.5, r: 1.6, g2: true, text: () => `불 지대에서 죽은 좀비가 터져 둘레 ${COMBOS.burstFlame.r}m에 제 체력의 ${apc(COMBO_V2.burstFlame)}%를 줘요` },
+  frostMedic: { need: ['frost', 'medic'], name: '응급 얼음', g2: true, text: () => `느려진 좀비에게 잃은 병사의 ${apc(COMBO_V2.frostMedic)}%는 바로 돌아와요` },
   // 24절 새 짝(특수병 셋이 둘째 짝을 받는다)
-  shockRocket: { need: ['shock', 'rocket'], name: '폭풍 포격', g2: true, text: () => '로켓 폭발 안의 좀비마다 사슬이 한 번씩 튀어요' },
-  acidSniper: { need: ['acid', 'sniper'], name: '녹이는 저격', g2: true, text: () => '저격이 대상에 쌓인 부식을 한 번에 터뜨려요(남은 부식 피해를 바로)' },
-  cureMedic: { need: ['cure', 'medic'], name: '야전 병원', v: 0.5, g2: true, text: () => `치료 확률 +${apc(COMBOS.cureMedic.v)}% · 치료된 병사가 구간마다 한 번 손실을 막아요` },
+  shockRocket: { need: ['shock', 'rocket'], name: '폭풍 포격', g2: true, text: () => `로켓 폭발 안의 좀비(${COMBO_V2.shockRocket}마리까지)마다 사슬이 한 번씩 튀어요` },
+  acidSniper: { need: ['acid', 'sniper'], name: '녹이는 저격', g2: true, text: () => `저격이 대상에 쌓인 부식의 ${apc(COMBO_V2.acidSniper)}%를 한 번에 터뜨려요` },
+  cureMedic: { need: ['cure', 'medic'], name: '야전 병원', v: 0.5, g2: true, text: () => `치료 확률 +${apc(COMBO_V2.cureMedic)}%` },
 });
 /* 개편 판의 시너지 = 짝 넷(탄 ↔ 특수병 — ENDGAME.md 18.3) + 영웅 짝(긴 나팔 그대로). 앞 단계 판은 COMBO_IDS 여섯 */
 export const COMBO_IDS2 = ['pierceSniper', 'rapidRocket', 'burstFlame', 'frostMedic', 'rapidMungchi', 'shockRocket', 'acidSniper', 'cureMedic'];
 /* 개편 판에서 더 세진 짝 시너지 수치(v2 — 없는 것은 v 그대로) */
-export const COMBO_V2 = { frostSniper: 1.5, burstRocket: 1, rapidMungchi: 9, frostFlame: 0.75 };
+export const COMBO_V2 = { frostSniper: 1.5, burstRocket: 1, rapidMungchi: 7, frostFlame: 0.75, pierceSniper: 0.5, rapidRocket: 0.85, burstFlame: 0.25, frostMedic: 0.5, shockRocket: 3, acidSniper: 0.5, cureMedic: 0.25 };   // 74절(66.5): 짝 여덟은 그대로 두고 약하게 — 물리 규칙이 그 몫을 맡는다
 export const comboV = (id, g2) => (g2 && COMBO_V2[id] != null ? COMBO_V2[id] : COMBOS[id].v);
 /* 짝 시너지의 글(개편 판은 v2 수치로) */
 export function comboText(id, g2) {

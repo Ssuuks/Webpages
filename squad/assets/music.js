@@ -260,7 +260,7 @@ export function createMusic(ctx, dest) {
   let nextT = 0, timer = null;
   let on = true, level = 0.5;
   let mood = 0.45, moodNow = 0.45;   // 세기(바라는 값 · 지금 값 — 마디마다 따라간다)
-  let rage = false, boostUntil = 0, duckUntil = 0;
+  let rage = false, boostUntil = 0, duckUntil = 0, tempo = 1;   // tempo: 판 배속에 따라 빨라지는 몫(66.7 — 화면이 setTempo로)
 
   function tone(freq, t, dur, vol, wave, type, send, atk = 0.008) {
     const o = ctx.createOscillator();
@@ -305,7 +305,7 @@ export function createMusic(ctx, dest) {
   }
 
   const secOf = () => song.sections[song.form[fi]];
-  const spb = () => 60 / (song.bpm * (rage ? 1.12 : 1)) / 4;   // 16분음표 길이(초)
+  const spb = () => 60 / (song.bpm * (rage ? 1.12 : 1) * tempo) / 4;   // 16분음표 길이(초)
 
   function schedule(t) {
     const sec = secOf();
@@ -430,6 +430,8 @@ export function createMusic(ctx, dest) {
       out.gain.setTargetAtTime(want(), duckUntil, 0.25);
     },
     /* 일시정지: 음악이 먹먹해진다(끊지 않고 — 이어 하면 다시 또렷하게) */
+    /* 89절(66.7): 템포 배수(0.5~2 — 다음 음부터) */
+    setTempo(k) { tempo = Math.max(0.5, Math.min(2, Number(k) || 1)); },
     setMuffled(v) { lpf.frequency.setTargetAtTime(v ? 520 : 18000, ctx.currentTime, 0.08); },
     get current() { return name; },
   };

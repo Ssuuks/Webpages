@@ -294,6 +294,7 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 #hud { position: fixed; left: 0; right: 0; top: 0; z-index: 10; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); pointer-events: none; }
 .hud-top { display: flex; align-items: center; gap: 10px; }
 .hud-lvl { font-family: var(--display); font-size: 20px; text-shadow: 0 2px 0 var(--edge); white-space: nowrap; }
+#hudTime { font-size: 16px; opacity: .9; }   /* 80절 판 시간 */
 .prog { flex: 1; position: relative; height: 12px; border-radius: 6px; background: rgba(14, 10, 26, 0.65); border: 2px solid var(--edge); overflow: hidden; }
 .prog i { position: absolute; inset: 0; background: linear-gradient(90deg, #3E8BEA, #6CC0FF); transform-origin: left; transform: scaleX(0); }
 .skull { font-size: 18px; filter: drop-shadow(0 1px 0 #000); display: inline-grid; place-items: center; }
@@ -407,7 +408,7 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 body.has-sp #toast { top: calc(max(12px, env(safe-area-inset-top)) + 100px); }
 body.has-sp.sp-wrap #toast { top: calc(max(12px, env(safe-area-inset-top)) + 136px); }
 body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 172px); }
-#toast { position: fixed; left: 50%; top: calc(max(12px, env(safe-area-inset-top)) + 64px); transform: translateX(-50%); width: max-content; max-width: min(420px, 90vw); text-align: center; z-index: 40; pointer-events: none; padding: 10px 16px; border-radius: 14px; background: var(--amber); color: var(--amber-ink); font-family: var(--display); font-size: 16px; border: 3px solid var(--edge); box-shadow: 0 4px 0 var(--edge); }
+#toast { position: fixed; left: 50%; top: calc(max(12px, env(safe-area-inset-top)) + 64px); transform: translateX(-50%); width: max-content; max-width: min(420px, 90vw); text-align: center; z-index: 40; pointer-events: none; padding: 10px 16px; border-radius: 14px; background: var(--amber); color: var(--amber-ink); font-family: var(--display); font-size: 16px; border: 3px solid var(--edge); box-shadow: 0 4px 0 var(--edge); white-space: pre-line; }
 
 /* 46.3 특별 구간 끝 병력 증감: 분대 뒤쪽 빈 길(영웅 버튼 바로 위)에 큰 띠(늘면 파랑 · 줄면 빨강) — 앞 게이트를 가리지 않게 */
 #zoneBanner { position: fixed; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 100px); transform: translateX(-50%); z-index: 39; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 8px 18px 10px; border-radius: 16px; background: rgba(18, 13, 34, 0.82); border: 3px solid var(--edge); box-shadow: 0 4px 0 var(--edge); font-family: var(--display); color: var(--text); animation: zoneIn 0.25s cubic-bezier(.3, 1.6, .5, 1); }
@@ -600,7 +601,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <div id="hud" hidden>
   <div class="hud-top">
-    <div class="hud-lvl"><span id="hudLbl">레벨</span> <span id="hudL">1</span></div>
+    <div class="hud-lvl"><span id="hudLbl">레벨</span> <span id="hudL">1</span> <span id="hudTime" hidden role="timer"></span></div>
     <div class="prog" aria-hidden="true"><i id="hudBar"></i></div>
     <span class="skull" aria-hidden="true">☠</span>
     <span class="hud-coins coinchip" id="hudCoins">0</span>
