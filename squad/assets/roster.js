@@ -622,8 +622,8 @@ export function fx2Val(id, lv) {
   return { dmg, rate: r3(rate), boss, heat, over: r3(over), pow: r3(dmg * rate * (1 + (boss - 1) * 0.2) * (1 + (heat - 1) * 0.4)), evo, evo2, a };
 }
 export const FX_EVO = { pierce: '가속 관통', burst: '유폭', rapid: '과열', frost: '번지는 얼음', shock: '전도', acid: '녹아내림', cure: '집단 치료' };
-export const FX_EVO2 = { pierce: '벽 너머 관통', burst: '벽·보스 유폭', rapid: '쌍갈래 과열', frost: '얼어붙는 얼음', shock: '뇌운', acid: '산성 웅덩이', cure: '구조대' };
-const FX_EVO2_TEXT = { pierce: '벽을 뚫고 벽 뒤 좀비도 맞아요', burst: '연쇄 폭발이 벽·보스에도 들어요', rapid: '과열 중 총알이 둘로 갈라져요', frost: `느려진 채 ${FX_FREEZE.after}초가 지나면 ${FX_FREEZE.T}초 얼어붙어요(보스 제외)`,
+export const FX_EVO2 = { pierce: '벽 너머 관통', burst: '큰 유폭', rapid: '쌍갈래 과열', frost: '얼어붙는 얼음', shock: '뇌운', acid: '산성 웅덩이', cure: '구조대' };
+const FX_EVO2_TEXT = { pierce: '벽을 뚫고 벽 뒤 좀비도 맞아요', burst: `거구 · 정예가 죽으면 드럼통처럼 터져요(${OBSTACLES.drum.r}m)`, rapid: '과열 중 총알이 둘로 갈라져요', frost: `느려진 채 ${FX_FREEZE.after}초가 지나면 ${FX_FREEZE.T}초 얼어붙어요(보스 제외)`,
   shock: `${FX_NEW.shock.boltCd}초마다 가장 촘촘한 무리에 벼락(총알 1초 피해만큼)`, acid: `무너진 벽·죽은 거구 자리에 ${FX_NEW.acid.poolT}초 동안 부식 지대`, cure: '치료 몫 ×1.5 · 구간 상한 ×1.5' };
 export function fx2Text(id, lv) { return fx2Base(id, lv) + (fx2Val(id, lv).evo2 ? ` · ${FX_EVO2_TEXT[id]}` : ''); }
 function fx2Base(id, lv) {

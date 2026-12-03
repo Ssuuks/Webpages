@@ -4586,6 +4586,15 @@ function fxDeath(s, f, by) {
       if (bo && bo.hp > 0 && Math.abs(bo.z - 1 - f.z) < v.r + 1 && Math.abs(bo.x - f.x) < v.r + bo.r) hitBossBonus(s, d, 'boom', 'burst');
     }
     if (n) emit(s, { t: 'splash', x: f.x, z: f.z, r: v.r, n });
+    if (PHYS.blast && bldOf(s) && v.evo2 && (f.kind === 'brute' || f.elite) && fxChainN < FX_CHAIN_MAX) {   // 88절(66.6): 2차 진화 '큰 유폭' — 거구 · 정예가 죽으면 드럼통처럼(반경 · 피해 = OBSTACLES.drum, 분대는 안 다친다)
+      const O = OBSTACLES.drum, q = s.squad, dB = O.dmg * dps(Math.max(1, q.n), q.tier, s.fireLv);
+      const e = { t: 'blast', x: f.x, z: f.z, r: O.r, by: 'burst', n: 0, lost: 0 };
+      emit(s, e);
+      fxChainN++;
+      for (const o of s.foes) if (o.alive && o !== f && (o.x - f.x) ** 2 + (o.z - f.z) ** 2 <= O.r * O.r) { e.n++; blastFoe(s, o, f.x, f.z, O.r, dB, 'chain', 'burst'); }
+      blastWorld(s, f.x, f.z, O.r, dB, 'burst');
+      fxChainN--;
+    }
   }
   if (fx.frost >= BUILD.evo && f.slowT > s.t) {
     const v = fx2Val('frost', fx.frost);

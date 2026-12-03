@@ -6584,3 +6584,22 @@ test('85절 — 예고가 있는 길의 것 다섯: 가장 나쁜 자리(한가�
     assert.ok(r.ok, `${F.HAZ[k].name} n ${n} x ${x}: ${JSON.stringify(r)}`);
   }
 });
+
+/* ---------- 88절: 작렬 2차 진화 '큰 유폭' ---------- */
+test('88절 — 작렬 2차 진화(표 Lv10) 큰 유폭: 거구 · 정예가 죽으면 드럼통처럼 터진다(반경 OBSTACLES.drum.r). 졸개 · 2차 진화 전에는 없다', () => {
+  assert.equal(R.FX_EVO2.burst, '큰 유폭');
+  const run = (lv, kind) => {
+    const s = C.newEndless({ seed: 31, ...BLD });
+    for (let g = 0; g < 2000 && s.phase !== 'run'; g++) C.step(s, { dir: 0 });
+    s.foes = []; s.rows = []; s.saws = []; s.spits = []; s.props = []; delete s.divs; delete s.lanes; delete s.zones; delete s.pads; delete s.flames; delete s.rocks; delete s.mines; delete s.winds;
+    s.endless.fx = { burst: lv }; s.squad.n = 500; s.squad.sp = []; s.squad.x = 0;
+    const base = { alive: true, awake: true, hitT: -9, cd: 0, seed: 1, spd: 0, home: 0, homeDist: 0, x: 0, z: s.squad.z + 12 };
+    s.foes.push({ id: 9001, kind, ...C.FOE_BASE[kind], ...base, hp: 1, max: 1, spd: 0 });
+    let big = 0;
+    for (let i = 0; i < 60 && s.foes.some((f) => f.id === 9001 && f.alive); i++) { C.step(s, { dir: 0 }); for (const e of s.ev) if (e.t === 'blast' && e.by === 'burst' && Math.abs(e.r - R.OBSTACLES.drum.r) < 1e-9) big++; }
+    return big;
+  };
+  assert.ok(run(10, 'brute') > 0, '거구 · Lv10');
+  assert.equal(run(10, 'grunt'), 0, '졸개');
+  assert.equal(run(8, 'brute'), 0, '2차 진화 전');
+});
