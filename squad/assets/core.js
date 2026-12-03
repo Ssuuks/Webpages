@@ -32,7 +32,7 @@ export const TRAP3 = {
   wind: { from: 19, p: 0.4, v: 4, len: 18 },
   cannon: { from: 20, n: 1, ahead: 35, cd: 2.5, T: 1.2, r: 2, hit: 0.1 },
   ice: { from: 23, gun: 0.7, slow: 1.5, r: 1.5 },
-  overlap: { from: 22 },
+  overlap: { from: 22, kinds: ['fireDrum', 'mineHorde', 'windSaw', 'shutterCart'], horde: 6 },   // 84절: 낙석 + 도둑은 아직(도둑이 게이트 줄을 따라가 놓을 자리가 정해지지 않는다)
   // 83절(67.2 남은 것): 셔터 · 땅굴 좀비 · 보스 드럼통 굴리기 · 불 뿌리기
   shutter: { from: 15, p: 0.5, per: 3, open: 1.2, hp: 1 },
   mole: { from: 16, p: 0.4, rise: 6, warn: 0.6, r: 1.2, hit: 0.05 },
@@ -998,6 +998,7 @@ export const hideDistOf = (v) => TERRAIN.hideDist * Math.max(1, (v || 0) / TERRA
    - luck 행운 길(luckFrom구간부터 luckP): 세 칸 모두 가려진 상자(소·중·대가 무작위) — 손해는 없고 무엇이 나올지가 운(18.8)
    - maze 칸막이 미로(mazeFrom구간부터 mazeP): stretch토막, 토막이 바뀌는 곳마다 칸막이 하나에 열린 곳(앞 pre m + open m) — 막힌 칸(벽)·좀비 칸, 늘 이어지는 빈 칸이 있다 */
 export const LANE_X = [-ROAD / 3, ROAD / 3];
+export const laneC = (i) => ((i | 0) - 1) * (2 * ROAD) / 3;   // 84절: 칸 i(0 · 1 · 2)의 가운데(LANE_X는 칸 경계)
 export const LANES = { vRef: 14, luckFrom: 13, luckP: 0.35, mazeFrom: 9, mazeP: 0.4, luckLen: 48, mazeLen: 84, stretch: 4, pre: 1, open: 3, both: false, wallP: 0.75, trap: 0.3, big: 0.6, foeN: [4, 7] };   // 59절: 열린 곳(초록)을 거의 없게 — 토막이 바뀌는 곳마다 빈 칸 쪽 칸막이 하나만(both false), 앞 1m + 3m = 4m(칸막이 길이의 43 → 7%, 초당 14m로 0.29초 — 미리 칸막이에 붙어 있어야 건넌다) · 51절: 토막이 바뀌는 곳마다 칸막이 둘 다(both) 열리고 열린 곳이 7 → 10m(앞 2m부터 12m) — 좌우로 막힌 칸막이를 줄였다(열린 몫 16 → 43%)   // 39.4: 행운 길 34 → 48m(들어가며 고르고 오래 간다) · 39.6: 꽝(trap — 병력 −15%) · 대는 병력 +60% · 49절: 꽝 −15 → −30%, 미로 좀비 칸 foeN마리(3~5 → 4~6)
 /* 게이트 몰이(39.5 — 개편 판만): rushFrom구간부터 rushP로 보스 앞 몰이 전에 한 번. 게이트 n줄이 gap m 간격으로(45절: 11 → 7 → 3.5m, 줄은 모두 세 칸 — 끝 칸에서 반대쪽 끝 칸까지(5m)는 손가락 끌기(초당 16m)로도 0.31초라 달리는 동안(6구간 초당 12m) 3.75m — 한 줄 사이에 끝에서 끝으로는 못 간다, 옆 칸까지만) — 쏴서 올리는 덧셈 칸이 많고, 큰 + 줄 하나(51절 전 ×2)·÷2 줄 하나.
    숫자는 그 구간 기준 병력(bkScale)으로, 굴림은 따로(hash — 다른 청크의 배치가 밀리지 않게). 골든 값은 늘리지 않는다(잘 고르면 앞서 나가고, 못 고르면 뒤처진다)
@@ -2361,7 +2362,7 @@ function trap78(lv, p, seed, inSpecial) {
   const g = { rs: hash(VERSION, 'trap78', seed >>> 0, p.seg) }, k = p.seg, T = TRAP3;
   const free = lv.chunks.filter((c) => c.kind !== 'rest' && !inSpecial(c.z + 20) && c.z > 20);
   const pick = () => (free.length ? free[Math.floor(rand(g) * free.length)] : null);
-  const lane = () => LANE_X[Math.floor(rand(g) * 3)] ?? 0;
+  const lane = () => laneC(Math.floor(rand(g) * 3));   // 84절: 칸 가운데(예전엔 칸 경계 ±1.67 · 0에 놓였다)
   if (k >= T.roll.from) for (let i = k >= T.roll.two ? 2 : 1; i > 0; i--) {   // 굴러오는 드럼통
     if (rand(g) >= T.roll.p) continue;
     const c = pick(); if (!c) break;
@@ -2381,7 +2382,7 @@ function trap78(lv, p, seed, inSpecial) {
   }
   if (k >= T.rock.from && rand(g) < T.rock.p) {   // 낙석: 한 줄에 엇갈려
     const c = pick();
-    if (c) { const z0 = c.z + 16; for (let i = 0; i < T.rock.n; i++) (lv.rocks || (lv.rocks = [])).push({ x: LANE_X[(i + Math.floor(rand(g) * 3)) % 3] ?? 0, z: z0 + 4 * i }); }
+    if (c) { const z0 = c.z + 16; for (let i = 0; i < T.rock.n; i++) (lv.rocks || (lv.rocks = [])).push({ x: laneC((i + Math.floor(rand(g) * 3)) % 3), z: z0 + 4 * i }); }
   }
   // 81절: 무리의 졸개를 바꾸는 적(치유 · 불 · 얼음), 길 끝의 대포 좀비, 지뢰 줄, 옆바람 판, 22구간부터 겹침
   for (const c of lv.chunks) {
@@ -2394,7 +2395,7 @@ function trap78(lv, p, seed, inSpecial) {
   if (k >= T.cannon.from) for (let i = 0; i < T.cannon.n; i++) {
     const c = pick(); if (!c) break;
     const hp = Math.max(1, Math.round(dps(c.ng || 100, 0, lv.fireE || 0) * (c.thr || 1) * 0.6));
-    lv.foes.push({ id: lv.nextId++, kind: 'spit', x: LANE_X[Math.floor(rand(g) * 3)] ?? 0, z: c.z + 30, hp, max: hp, alive: true, awake: false, hitT: -9, cd: 1 + rand(g), seed: (rand(g) * 1000) | 0, ...FOE_BASE.spit, elite: 'cannon' });
+    lv.foes.push({ id: lv.nextId++, kind: 'spit', x: laneC(Math.floor(rand(g) * 3)), z: c.z + 30, hp, max: hp, alive: true, awake: false, hitT: -9, cd: 1 + rand(g), seed: (rand(g) * 1000) | 0, ...FOE_BASE.spit, elite: 'cannon' });
   }
   if (k >= T.mine.from && rand(g) < T.mine.p) {   // 지뢰 줄: 길을 가로지르는 줄, 빈틈 하나
     const c = pick();
@@ -2417,9 +2418,28 @@ function trap78(lv, p, seed, inSpecial) {
       lv.props.push({ id: lv.nextId++, kind: 'door', x0: x0 + 0.15, x1: x1 - 0.15, z: c.z + 26, hp: h, max: h, alive: true, hitT: -9, shut: Math.round(rand(g) * 100) / 100 });
     }
   }
-  if (k >= T.overlap.from) {   // 겹침: 길의 불 + 굴러오는 드럼통(불에 닿으면 터진다)
-    const c = pick();
-    if (c) { const x = LANE_X[Math.floor(rand(g) * 3)] ?? 0; (lv.fires || (lv.fires = [])).push({ x, z: c.z + 14, w: T.fire.w, len: T.fire.len }); lv.props.push({ id: lv.nextId++, kind: 'drum', x0: x - 0.45, x1: x + 0.45, z: c.z + 34, hp: 5, max: 5, alive: true, hitT: -9, roll: T.roll.v }); }
+  if (k >= T.overlap.from) {   // 겹침(67.2 ④ · 84절): 구간마다 하나 — 서로 맞물리게 놓는다
+    const c = pick(), kind = T.overlap.kinds[Math.floor(rand(g) * T.overlap.kinds.length)];
+    if (c) {
+      const li = Math.floor(rand(g) * 3), x = laneC(li);
+      if (kind === 'fireDrum') {   // 길의 불 + 굴러오는 드럼통(불에 닿으면 터진다)
+        (lv.fires || (lv.fires = [])).push({ x, z: c.z + 14, w: T.fire.w, len: T.fire.len });
+        lv.props.push({ id: lv.nextId++, kind: 'drum', x0: x - 0.45, x1: x + 0.45, z: c.z + 34, hp: 5, max: 5, alive: true, hitT: -9, roll: T.roll.v });
+      } else if (kind === 'mineHorde') {   // 지뢰 줄 + 무리(무리가 먼저 밟는다)
+        const z = c.z + 20, gx = U(g, -ROAD + T.mine.gap / 2 + 0.2, ROAD - T.mine.gap / 2 - 0.2);
+        for (let xx = -ROAD + 0.4; xx <= ROAD - 0.4; xx += T.mine.step) if (Math.abs(xx - gx) > T.mine.gap / 2) (lv.mines || (lv.mines = [])).push({ x: xx, z });
+        const hp = Math.max(1, Math.round(dps(c.ng || 100, 0, lv.fireE || 0) * 0.15));
+        for (let i = 0; i < T.overlap.horde; i++) addFoe(lv, g, 'grunt', -ROAD + 0.8 + (i * (2 * ROAD - 1.6)) / (T.overlap.horde - 1), z + 5 + rand(g) * 2, hp);
+      } else if (kind === 'windSaw') {   // 옆바람 판 + 미는 쪽 칸의 톱날(좀비가 밀려 들어간다 — 분대도 버텨야)
+        const d = li === 1 ? (rand(g) < 0.5 ? -1 : 1) : li === 0 ? -1 : 1, ol = d < 0 ? 0 : 2, xa = laneC(ol) - ROAD / 3 + 0.6, xb = laneC(ol) + ROAD / 3 - 0.6;
+        (lv.winds || (lv.winds = [])).push({ z: c.z + 10, len: T.wind.len, v: d * T.wind.v });
+        (lv.saws || (lv.saws = [])).push({ id: lv.nextId++, z: c.z + 20, x: U(g, xa, xb), xa, xb, spd: 3.5 + 1.5 * p.k, dir: rand(g) < 0.5 ? 1 : -1, w: 1.1 });
+      } else {   // shutterCart: 셔터 + 바로 앞 수레 좀비(그 자리에서 터뜨리면 셔터도 부서진다)
+        const h = Math.max(1, Math.round(dps(c.ng || 100, 0, lv.fireE || 0) * ((BULLET_RANGE - 2) / p.speed) * T.shutter.hp * OBSTACLES.door.hp));
+        lv.props.push({ id: lv.nextId++, kind: 'door', x0: x - ROAD / 3 + 0.15, x1: x + ROAD / 3 - 0.15, z: c.z + 26, hp: h, max: h, alive: true, hitT: -9, shut: Math.round(rand(g) * 100) / 100 });
+        addFoe(lv, g, 'grunt', x, c.z + 24, Math.max(1, Math.round(dps(c.ng || 100, 0, lv.fireE || 0) * 0.1)), { elite: 'cart' });
+      }
+    }
   }
 }
 /* 개편 판의 무기 · 탄 효과 상자(ENDGAME.md 69.2 · 71절): 받을 것을 '지금 상태'로 정한다 — ★ 상한 아래면 ★ +1, 위면 탄 효과(카드와 같은 모음 —
@@ -2525,7 +2545,15 @@ function mutSeg(s) {
     s.foes.push({ id: s.nextId++, kind: 'grunt', x: (c.x0 + c.x1) / 2, z: r.z - T.ahead, hp, max: hp, alive: true, awake: false, hitT: -9, cd: 0, seed: (rand(g) * 1000) | 0, ...FOE_BASE.grunt, spd: 0, home: 0, homeDist: 0, elite: 'thief', row: r.id, ci });
   }
   const rl = lv('rollroad');
-  if (rl) for (let i = 0; i < M.rollroad.n[rl - 1]; i++) { const r = pickRow(); if (!r) break; const x = LANE_X[Math.floor(rand(g) * 3)] ?? 0; s.props.push({ id: s.nextId++, kind: 'drum', x0: x - 0.45, x1: x + 0.45, z: r.z + 8, hp: 5, max: 5, alive: true, hitT: -9, roll: TRAP3.roll.v }); }
+  if (rl) for (let i = 0; i < M.rollroad.n[rl - 1]; i++) { const r = pickRow(); if (!r) break; const x = laneC(Math.floor(rand(g) * 3)); s.props.push({ id: s.nextId++, kind: 'drum', x0: x - 0.45, x1: x + 0.45, z: r.z + 8, hp: 5, max: 5, alive: true, hitT: -9, roll: TRAP3.roll.v }); }
+  const mf = lv('minefield');   // 84절 지뢰밭: 게이트 줄 뒤에 지뢰 줄(틈 하나)
+  if (mf) for (let i = 0; i < M.minefield.n[mf - 1]; i++) {
+    const r = pickRow(); if (!r) break;
+    const K = TRAP3.mine, z = r.z + 12, gx = -ROAD + K.gap / 2 + 0.2 + rand(g) * (2 * ROAD - K.gap - 0.4);
+    for (let x = -ROAD + 0.4; x <= ROAD - 0.4; x += K.step) if (Math.abs(x - gx) > K.gap / 2) (s.mines || (s.mines = [])).push({ id: s.nextId++, x, z, alive: true });
+  }
+  const tn = lv('tunnel');   // 84절 땅굴: 졸개 몇에 하나를 땅굴 좀비로
+  if (tn) { let i = 0; for (const f of s.foes) { if (f.kind !== 'grunt' || f.elite || !f.alive) continue; if (i++ % M.tunnel.every[tn - 1] === 1) f.elite = 'mole'; } }
   const fr = lv('fireroad');
   if (fr) for (let i = 0; i < M.fireroad.n[fr - 1]; i++) { const r = pickRow(); if (!r) break; const side = rand(g) < 0.5 ? -1 : 1; (s.flames || (s.flames = [])).push({ id: s.nextId++, x: side * ROAD / 2, z: r.z + 10, w: ROAD, len: TRAP3.fire.len, d: 0, t: 1e9, T: 1e9, lv: 0, src: 'road', road: 1 }); }
 }
@@ -2559,7 +2587,7 @@ function wardBlock(s, kind, id, x, z) {
   const e = s.endless, key = kind + ':' + id;
   if (bldOf(s)) {   // 58절(개편 판): 구간마다 톱날 RELICS.ward.saw개(그 톱날은 닿아 있는 동안 통째로) · 독침 RELICS.ward.spit번 — 따로 센다. wardId = 막은 것들(쉼표로)
     const got = e.wardAt === e.seg ? e.wardId.split(',') : [];
-    if (got.includes(key)) return kind === 'saw';
+    if (got.includes(key)) return kind === 'saw' || kind === 'road';   // 톱날 · 길의 불은 닿아 있는 동안 통째로
     if (got.filter((k) => k.startsWith(kind + ':')).length >= (RELICS.ward[kind] | 0)) return false;
     e.wardAt = e.seg;
     e.wardId = [...got, key].join(',');
@@ -5342,6 +5370,7 @@ function roadFire(s, zn) {
   for (const f of s.foes) if (f.alive && f.elite !== 'firez' && inFire(zn, f.x, f.z)) hitFoe(s, f, f.max * F.foe * DT, 'fire');   // 81절: 불 좀비는 불에 안 탄다
   const on = Math.abs(q.x - zn.x) < zn.w / 2 + hitHalf(R) * 0.6 && Math.abs(q.z - zn.z) < zn.len / 2 + SQUAD_DEPTH * R * 0.5 && (s.phase === 'run' || s.phase === 'arena');
   if (!on || q.n <= 0) return;
+  if (wardBlock(s, 'road', zn.id ?? 0, q.x, q.z)) return;   // 84절 방패막: 구간마다 처음 닿은 길의 불 한 곳(닿아 있는 동안 통째로)
   let k = q.n * F.rate * DT;
   if (!zn.bit) { zn.bit = 1; k += q.n * F.hit; emit(s, { t: 'fireHit', x: q.x, z: q.z }); }
   q.fireFrac = (q.fireFrac || 0) + k;
@@ -5358,7 +5387,7 @@ function rocksUpdate(s) {
       emit(s, { t: 'rockFall', x: o.x, z: o.z, r: K.r });
       for (const f of s.foes) if (f.alive && Math.hypot(f.x - o.x, f.z - o.z) < K.r + f.r) hitFoe(s, f, f.kind === 'brute' ? f.max * K.brute : f.hp + 1, 'rock');
       for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed && Math.abs((p.x0 + p.x1) / 2 - o.x) < K.r + 0.45 && Math.abs(p.z - o.z) < K.r + 0.45) hitProp(s, p, p.hp + 1);
-      if ((s.phase === 'run' || s.phase === 'arena') && Math.abs(q.x - o.x) < K.r + hitHalf(R) && Math.abs(q.z - o.z) < K.r + SQUAD_DEPTH * R && q.n > 0) lose(s, Math.max(1, Math.round(q.n * K.hit)), 'rock', o.x, o.z);
+      if ((s.phase === 'run' || s.phase === 'arena') && Math.abs(q.x - o.x) < K.r + hitHalf(R) && Math.abs(q.z - o.z) < K.r + SQUAD_DEPTH * R && q.n > 0 && !wardBlock(s, 'rock', o.id ?? 0, o.x, o.z)) lose(s, Math.max(1, Math.round(q.n * K.hit)), 'rock', o.x, o.z);   // 84절 방패막: 구간마다 낙석 한 번
     }
   }
 }
@@ -5382,7 +5411,7 @@ function minesUpdate(s) {
     if ((s.phase === 'run' || s.phase === 'arena') && Math.abs(m.x - q.x) < H && Math.abs(m.z - q.z) < SQUAD_DEPTH * R * 0.5) { hit = true; mineBoom(s, m); continue; }
     for (const f of s.foes) if (f.alive && Math.abs(f.x - m.x) < f.r + 0.3 && Math.abs(f.z - m.z) < f.r + 0.3) { mineBoom(s, m); break; }
   }
-  if (hit && q.n > 0 && !(s.mineAt > s.t)) { s.mineAt = s.t + 1; lose(s, Math.max(1, Math.round(q.n * K.hit)), 'mine', q.x, q.z); }
+  if (hit && q.n > 0 && !(s.mineAt > s.t) && !wardBlock(s, 'mine', Math.round(q.z), q.x, q.z)) { s.mineAt = s.t + 1; lose(s, Math.max(1, Math.round(q.n * K.hit)), 'mine', q.x, q.z); }
   s.mines = s.mines.filter((m) => m.alive);
   if (!s.mines.length) delete s.mines;
 }

@@ -1655,7 +1655,7 @@ test('유물 아홉(roster.RELICS): 이름·좋은 점·대신 쪽 글은 수치
     [`쓰러진 특수병이 보스 뒤에 레벨 그대로 돌아와요(원래는 ${Math.round(R.BUILD.spBack * 100)}%로 깎여요)`, ''],
     ['일반 보스의 알 확률 15 → 35%', '카드 3장 → 2장'],
     ['탄 효과를 2개 → 3개까지 가질 수 있어요', '병력을 늘리는 증원 카드가 안 나와요'],
-    ['구간마다 처음 닿는 톱날 2개 · 독침 1번은 병사를 안 잃어요', ''],   // 58절: 개편 판(앞 단계 판은 둘 중 먼저 온 한 번 — 아래 방패막 시험)
+    ['구간마다 처음 닿는 톱날 2개 · 독침 · 길의 불 · 낙석 · 지뢰 한 번씩은 안 잃어요', ''],   // 84절: 길의 것까지 · 58절: 개편 판(앞 단계 판은 둘 중 먼저 온 한 번 — 아래 방패막 시험)
   ]);
   assert.ok(R.RELICS.lucky.text().includes(`${Math.round(C.LANES.luckP * 100)} →`), '행운의 동전 글의 기본 확률 = LANES.luckP');
   for (const id of R.RELIC_IDS) assert.deepEqual([R.RELICS[id].good, R.RELICS[id].bad], [R.RELICS[id].text(), R.RELICS[id].cost()], `${id}: 예전 이름 good·bad`);
@@ -6347,7 +6347,7 @@ test('78절 — 굴러오는 드럼통(5구간) · 수레 좀비(7구간) · 길
 
 /* ---------- 79절(70.4의 9단계): 구조 변이 ---------- */
 test('79절 — 구조 변이: 방패 무리 · 도약 떼 · 분노한 보스(패턴 +1, 체력 그대로) · 겹벽 + 톱날 길 · 급한 길 · 밤길 · 도둑 떼 · 굴림 길 · 불길', () => {
-  assert.equal(R.MUT_IDS.length, 12);
+  assert.equal(R.MUT_IDS.length, 14);   // 84절: 지뢰밭 · 땅굴
   const base = bldRun(31, 1);
   const withMut = (mut) => { const o = C.snapshot(base); o.endless.mut = mut.slice(); const t = C.restore(o); C.pickCard(t, 0); return t; };
   const ctl = withMut([]);
@@ -6356,6 +6356,8 @@ test('79절 — 구조 변이: 방패 무리 · 도약 떼 · 분노한 보스(�
   assert.ok(withMut(['rollroad']).props.filter((p) => p.roll).length > ctl.props.filter((p) => p.roll).length, '굴림 길');
   assert.ok((withMut(['fireroad']).flames || []).filter((z) => z.road).length > (ctl.flames || []).filter((z) => z.road).length, '불길');
   assert.ok(withMut(['thieves']).foes.filter((f) => f.elite === 'thief').length > ctl.foes.filter((f) => f.elite === 'thief').length, '도둑 떼');
+  assert.ok((withMut(['minefield']).mines || []).length > (ctl.mines || []).length, '지뢰밭');
+  assert.ok(withMut(['tunnel']).foes.filter((f) => f.elite === 'mole').length > ctl.foes.filter((f) => f.elite === 'mole').length, '땅굴');
   assert.ok(withMut(['rush']).foes.filter((f) => f.elite === 'leap').length > ctl.foes.filter((f) => f.elite === 'leap').length, '도약 떼');
   const hu = withMut(['hurry']);
   if (ctl.pads && ctl.pads.length) assert.ok(Math.abs(hu.pads[0].mul - ctl.pads[0].mul - R.MUTATIONS.hurry.v[0]) < 1e-9, '급한 길');
@@ -6529,4 +6531,37 @@ test('83절 — 셔터(15 — per초마다 open초 열려 지나가고 총알도
   const e12 = fight(12), e18 = fight(18);
   assert.ok(!e12.bossRoll && !e12.bossFire, `12구간 ${JSON.stringify([e12.bossRoll, e12.bossFire])}`);
   assert.ok(e18.bossRoll > 0 && e18.bossFire > 0, `18구간 ${JSON.stringify([e18.bossRoll, e18.bossFire])}`);
+});
+
+/* ---------- 84절: 방패막이 길의 것까지 · 겹침 넷 · 칸 가운데 ---------- */
+test('84절 — 방패막: 구간마다 길의 불 한 곳(닿은 동안 통째로) · 낙석 한 번 · 지뢰 한 번. 겹침 넷(불 + 드럼통 · 지뢰 + 무리 · 바람 + 톱날 · 셔터 + 수레). 함정은 칸 가운데에', () => {
+  assert.deepEqual([0, 1, 2].map((i) => C.laneC(i)), [-2 * C.ROAD / 3, 0, 2 * C.ROAD / 3]);
+  const seen = { fire: 0, mine: 0, wind: 0, door: 0 };
+  for (let sd = 1; sd <= 40; sd++) {
+    const a = C.buildSegment(sd, 24, 5000, 0, 0, { bk: true, terrain: true, mul: 1 });
+    if ((a.winds || []).length && (a.saws || []).some((w) => !w.trap && !w.guard)) seen.wind++;
+    if ((a.mines || []).length) seen.mine++;
+    if (a.props.some((p) => p.shut != null) && a.foes.some((f) => f.elite === 'cart')) seen.door++;
+    if ((a.fires || []).length) seen.fire++;
+    for (const o of a.rocks || []) assert.ok([0, 1, 2].some((i) => Math.abs(o.x - C.laneC(i)) < 1e-9), `낙석 x ${o.x}`);
+  }
+  for (const k of Object.keys(seen)) assert.ok(seen[k] > 0, `겹침 ${k} ${JSON.stringify(seen)}`);
+  const mk = (relic) => {
+    const s = C.newEndless({ seed: 31, ...BLD, relics: relic ? ['ward'] : [] });
+    for (let g = 0; g < 2000 && s.phase !== 'run'; g++) C.step(s, { dir: 0 });
+    s.foes = []; s.rows = []; s.saws = []; s.spits = []; s.props = []; delete s.divs; delete s.lanes; delete s.zones; delete s.pads; delete s.flames; delete s.rocks; delete s.mines; delete s.winds;
+    s.endless.fx = {}; s.squad.n = 1000; s.squad.sp = []; s.squad.fireAcc = -99; s.squad.x = 0;
+    return s;
+  };
+  for (const relic of [false, true]) {
+    if (relic) assert.ok(C.newEndless({ seed: 31, ...BLD, relics: ['ward'] }).endless.relics.includes('ward'), '방패막을 쥐고 출발');
+    // 길의 불: 첫 곳은 통째로 막고, 둘째 곳은 든다
+    const s = mk(relic); s.flames = [{ id: 1, x: 0, z: s.squad.z + 2, w: 4, len: 4, d: 0, t: 1e9, T: 1e9, lv: 0, src: 'road', road: 1 }];
+    for (let i = 0; i < 30; i++) C.step(s, { dir: 0 });
+    assert.equal(1000 - s.squad.n > 0, !relic, `길의 불 · 방패막 ${relic}`);
+    // 지뢰: 구간마다 한 번
+    const t = mk(relic); t.mines = [{ id: 0, x: 0, z: t.squad.z, alive: true }];
+    C.step(t, { dir: 0 });
+    assert.equal(1000 - t.squad.n > 0, !relic, `지뢰 · 방패막 ${relic}`);
+  }
 });
