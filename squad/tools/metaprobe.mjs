@@ -14,6 +14,7 @@ const PETS3 = [{ id: 'fox', lv: 10 }, { id: 'cat', lv: 10 }, { id: 'sprite', lv:
 const CONF = {
   c10: { fire: 10, start: 20, hero: { id: 'mungchi', lv: 5 } },
   c20: { fire: 20, start: 40, hero: { id: 'mungchi', lv: 7 } },
+  c20p: { fire: 20, start: 40, hero: { id: 'mungchi', lv: 7 }, pets: [{ id: 'fox', lv: 5 }] },   // 70.6 2회차(펫 하나)
   c30h5: { fire: 30, start: 60, hero: { id: 'mungchi', lv: 5 } },
   c30: { fire: 30, start: 60, hero: { id: 'mungchi', lv: 9 } },
   c30b: { fire: 30, start: 60, hero: { id: 'bori', lv: 9 } },

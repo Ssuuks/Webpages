@@ -5464,7 +5464,8 @@ test('46절 — 가속 발판(밟으면 ×mul, len 뒤 원래대로 · 반쪽은
   assert.ok(pats.has('pair') && pats.has('pad'), [...pats].join(','));
   assert.ok(rush, '몰이가 나오는 구간');
   const rr = rush.rows.filter((r) => r.kind === 'rush').sort((a, b) => a.z - b.z);
-  for (let i = 1; i < rr.length; i++) assert.ok(Math.abs(rr[i].z - rr[i - 1].z - C.RUSH.gap) < 1e-9, '몰이 줄 간격');
+  const rg = Math.max(C.RUSH.gap / rush.params.dense, Math.min(C.PAD.vMax, rush.speed * C.RUSH.boost) * C.RUSH.rowT);   // 82절: 줄 사이는 시간(rowT초)
+  for (let i = 1; i < rr.length; i++) assert.ok(Math.abs(rr[i].z - rr[i - 1].z - rg) < 1e-6, `몰이 줄 간격 ${rr[i].z - rr[i - 1].z} · ${rg}`);
   assert.ok((rush.pads || []).some((o) => o.mul === C.RUSH.boost && o.x0 <= -C.ROAD && o.x1 >= C.ROAD && o.z < rr[0].z && o.z + o.len > rr[rr.length - 1].z), '들머리 길 전체 가속 발판이 마지막 줄까지');
   assert.ok((rush.zones || []).some((o) => o.k === 'rush'));
   // 구간 끝 증감
@@ -6012,7 +6013,7 @@ test('64절 — 난이도: 앞 구간 위협 경사(강화에 따라) · 강화 
   assert.equal(C.bldRamp(1, 30), 1);
   assert.ok(Math.abs(C.bldRamp(2, 30) - B.ramp[1]) < 1e-9 && Math.abs(C.bldRamp(3, 20) - B.ramp[2]) < 1e-9 && B.ramp[1] > 1.1 && B.ramp[2] > B.ramp[1]);
   assert.ok(Math.abs(C.bldRamp(3, 10) - (1 + (B.ramp[2] - 1) * B.rampFire.min)) < 1e-9 && C.bldRamp(3, 0) === C.bldRamp(3, 10), '강화 10 이하는 경사 몫의 min');
-  assert.ok(C.bldRamp(3, 15) === C.bldRamp(3, 10) && C.bldRamp(3, 15) === C.bldRamp(3, 20), '71절: 경사는 강화와 상관없이(rampFire.min 1)');
+  assert.ok(C.bldRamp(3, 10) < C.bldRamp(3, 15) && C.bldRamp(3, 15) < C.bldRamp(3, 20), '82절: 강화 10 → 20 사이는 경사가 차오른다(rampFire.min 0.5)');
   assert.equal(C.bldRamp(99, 30), B.ramp[B.ramp.length - 1]);
   assert.ok(B.ramp[5] < B.ramp[4], '대왕(6구간)은 덜');
   assert.ok(Math.abs(C.bldThreat(9, 30) - C.bldRamp(9, 30) * Math.pow(B.thr.step, 9 - B.thr.from)) < 1e-9);
@@ -6117,7 +6118,7 @@ test('71절 — 저격총 사거리 40m(67.1) · 개편 판의 무기 · 탄 효
 /* ---------- 71절(70.4의 1단계): 기준 화력 20 · 병력 정리 + 위협 ≤ T · 시작 병력 방호 · 영웅 Lv6~9 ---------- */
 test('71절 — 개편 판의 위협 기준 화력 20(강화를 따라오지 않는다) · 경사 낮춤 · 보스를 잡으면 적정 병력 T 위만 정리(남김 10%, 넘친 몫은 코인) · 다음 구간은 min(병력, T)로 · 시작 병력 강화 = 방호 · 뭉치 · 나비 Lv6~9', () => {
   const B = R.BUILD;
-  assert.equal(B.fireRef, 20); assert.equal(B.earlyK, 0); assert.equal(B.rampFire.min, 1);
+  assert.equal(B.fireRef, 20); assert.equal(B.earlyK, 0); assert.equal(B.rampFire.min, 0.5);   // 82절: 1 → 0.5
   assert.deepEqual(B.ramp, [1, 1.2, 1.3, 1.3, 1.3, 1, 1]);
   for (const f of [0, 10, 30, 60]) for (const k of [1, 3, 9]) assert.equal(C.bldFe(k, f), 20, '강화와 상관없이 기준 20');
   assert.equal(C.ENDLESS.fire, 10, '앞 단계 판 기준은 그대로');
@@ -6444,4 +6445,24 @@ test('81절 — 치유 좀비(11) · 불 좀비(14) · 지뢰 줄(17) · 옆바�
   { const s = mk(); s.squad.n = 10; const o = foe(s, 9002, 1.8, 0, 1e6); s.foes = [o];
     s.spits = [{ id: 1, x: 0, z: s.squad.z, sx: 0, sz: s.squad.z + 30, t: C.DT / 2, T: 1.2, r: T.cannon.r, shell: 1 }];
     C.step(s, { dir: 0 }); assert.ok(s.squad.n < 10 && o.hp < 1e6, `포탄 ${s.squad.n} · ${o.hp}`); }
+});
+
+/* ---------- 82절(70.4의 12단계): 마지막 맞추기 ---------- */
+test('82절 — 몰이 줄 사이 rowT초(발판 위 속도 35m/s까지 × rowT, 앞 단계 판은 7m 그대로) · 처음 판 경사 절반 · 18구간 뒤 위협 ×1.15 더', () => {
+  const B = R.BUILD;
+  assert.equal(C.RUSH.rowT, 0.5); assert.equal(B.rampFire.min, 0.5);
+  assert.equal(B.thr.lateFrom, 18); assert.equal(B.thr.late, 1.15);
+  assert.ok(Math.abs(C.bldThreat(20, 30) / C.bldThreat(19, 30) - B.thr.step * B.thr.late) < 1e-9, '18구간 뒤 ×step × late');
+  assert.ok(Math.abs(C.bldThreat(18, 30) / C.bldThreat(17, 30) - B.thr.step) < 1e-9, '18구간까지는 step만');
+  let bld = 0, old = 0;
+  for (let sd = 1; sd <= 60 && (!bld || !old); sd++) for (const k of [8, 14, 24]) {
+    for (const [a, isB] of [[C.buildSegment(sd, k, 5000, 0, 0, { bk: true, terrain: true, mul: 1 }), true], [C.buildSegment(sd, k, 5000, 0, 0, null), false]]) {
+      const rr = a.rows.filter((r) => r.kind === 'rush').sort((x, y) => x.z - y.z);
+      if (rr.length < 2) continue;
+      const v = Math.min(C.PAD.vMax, a.speed * C.RUSH.boost), dz = rr[1].z - rr[0].z;
+      if (isB) { bld++; assert.ok(dz / v >= C.RUSH.rowT * (a.params.dense || 1) - 1e-6, `개편 판 줄 사이 ${(dz / v).toFixed(3)}초`); }   // 오브젝트 거리 배수(DENSE)는 몰이 줄 사이에도 걸린다(14구간부터 ×0.85 → 0.43초)
+      else { old++; assert.ok(Math.abs(dz - C.RUSH.gap / (a.params.dense || 1)) < 1e-6, '앞 단계 판은 그대로'); }
+    }
+  }
+  assert.ok(bld > 0, '몰이가 나온 개편 판');
 });
