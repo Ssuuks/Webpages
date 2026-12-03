@@ -2755,6 +2755,15 @@ function renderPausePanes(box) {
     if (!Rl) { const c = document.createElement('span'); c.className = 'inv-cell empty'; c.setAttribute('aria-label', '빈 유물 칸'); g3.appendChild(c); continue; }
     cell(g3, { icon: 'relic_' + id, short: Rl.name, sub: relicGood(id), name: `유물 ${Rl.name}${Rl.tribe ? ` · ${TRIBE[Rl.tribe] || ''}` : ''}`, lines: [relicGood(id)], cls: 'relicc', badge: Rl.tribe ? TRIBE[Rl.tribe] : '' });
   }
+  // ④ 맞물림(66.9): 가진 것이 닿는 규칙(고른 뒤 '이제 맞물려요'와 같은 글) · 이 판에 일어난 맞물림 수(결과 화면 '맞물림' 줄과 같은 수)
+  const g4 = pane('④ 맞물림');
+  const owns = (id) => (fx[id] | 0) > 0 || q.sp.some((m) => m.k === id) || Bd.gt === id;
+  const ruleIcon = (id) => (AMMO[id] ? 'fx_' + id : UNITS[id] ? id : 'gun');
+  const mesh = s.stats.mesh || {};
+  let n4 = 0;
+  for (const id of Object.keys(RULE_OF)) if (owns(id)) { n4++; const nm = GUNS[id] ? GUNS[id].name : partName(id); cell(g4, { icon: ruleIcon(id), short: nm, syn: true, name: `맞물림 — ${nm}`, lines: [RULE_OF[id]] }); }
+  for (const k of MESH_IDS) if (mesh[k]) { n4++; cell(g4, { icon: 'link', short: MESH_NAME[k], badge: `${mesh[k]}`, name: `이 판 — ${MESH_NAME[k]} ${mesh[k]}번`, lines: [MESH_FIRST[k]] }); }
+  if (!n4) { const e = document.createElement('span'); e.className = 'inv-none'; e.textContent = '아직 없어요 — 톱날은 좀비도 베고, 폭발은 드럼통을 터뜨려요'; g4.appendChild(e); }
   void det;   // 38절: 설명은 팝업으로(아래 칸 없음)
   if (all.length) show(all[Math.min(invSel, all.length - 1)]._it, false);
   const hint = document.createElement('p'); hint.className = 'muted inv-hint'; hint.textContent = '칸을 누르면 설명이 떠요'; box.appendChild(hint);
