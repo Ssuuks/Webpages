@@ -2725,25 +2725,35 @@ test('강화 값: 1~10단계는 그대로, 11단계부터는 열 단계마다 �
   for (let lv = 10; lv < 40; lv++) if (lv % 10) assert.ok(S.upgCost(lv) > S.upgCost(lv - 1));
 });
 
-test('회차 레벨: 배치는 1회차와 같은 흐름(같은 청크 계획), 숫자·체력은 회차의 힘만큼 크다', () => {
+test('회차 레벨: 배치는 1회차와 같은 흐름(72절 — 1회차 청크 계획에 무한모드의 청크를 바꿔 넣은 것), 숫자·체력은 회차의 힘만큼 크다', () => {
+  const SPECIAL = ['fork', 'gaunt', 'maze', 'luck', 'rush'];
   for (const L of [2, 9, 17, 33, 48]) {
     const a = C.prepareLevel(L);
     for (const c of [2, 3]) {
       const b = C.buildLevel(L, a.attempt, a.bare, c);
-      assert.deepEqual(b.plan, a.plan, `L${L} ${c}회차 청크 계획`);
+      // 끼운 청크(갈림길 · 함정 길 · 칸막이 · 행운 길 · 몰이)를 빼면 1회차 계획에서 보통 청크 몇을 덜어 낸 것(차례 그대로) — 보통 · 쉼 레벨은 수도 같다
+      const kept = b.plan.filter((k) => !SPECIAL.includes(k));
+      let i = 0;
+      for (const k of a.plan) if (i < kept.length && kept[i] === k) i++;
+      assert.equal(i, kept.length, `L${L} ${c}회차 청크 계획 ${b.plan} / 1회차 ${a.plan}`);
+      // 보통 · 쉼 레벨은 2회차에 청크 수도 같다(3회차는 앞 레벨에서 끼울 것이 보통 청크보다 많아 보통 청크 하나를 남기느라 조금 길 수 있다)
+      if (C.levelTag(L).tag === '' || C.levelTag(L).tag === 'rest') { if (c === 2) assert.equal(b.plan.length, a.plan.length, `L${L} 2회차 청크 수`); else assert.ok(b.plan.length <= a.plan.length + 2, `L${L} ${c}회차 청크 수`); }
+      assert.ok(!a.plan.some((k) => SPECIAL.includes(k)), '1회차는 그대로');
       assert.equal(b.cycle, c);
       assert.ok(b.rows[0].ng > a.rows[0].ng, '골든 패스는 회차의 시작 병력으로 출발한다');
       assert.equal(b.fireE, a.fireE + 10 * (c - 1));
     }
     assert.equal(a.cycle, undefined);
   }
-  // 회차 레벨은 따로 보정되어 보스가 더 세다
+  // 회차 레벨은 따로 보정되어 보스가 대체로 더 세다. 레벨마다는 길의 것(함정 · 새 적 — 72절)이 병력을 얼마나 깎느냐에 따라
+  // 경기장에 닿는 병력(arrive)이 달라 보스 체력도 오르내린다(2회차 L41 · 56은 1회차와 비슷하다) — 그래서 L1~60의 기하 평균으로 본다
+  const gm = (f) => Math.exp(Array.from({ length: S.CYCLE_LEVELS }, (_, i) => Math.log(f(i + 1))).reduce((x, y) => x + y, 0) / S.CYCLE_LEVELS);
+  const g21 = gm((L) => C.prepareLevel(L, 2).bossHp / C.prepareLevel(L).bossHp), g32 = gm((L) => C.prepareLevel(L, 3).bossHp / C.prepareLevel(L, 2).bossHp);
+  assert.ok(g21 > 1.5 && g32 > 1.2, `보스 체력 기하 평균 1→2회차 ×${g21.toFixed(2)} · 2→3회차 ×${g32.toFixed(2)}`);
   for (const L of [5, 20, 41, 60]) {
-    const a = C.prepareLevel(L);
     const b = C.prepareLevel(L, 2);
-    const c = C.prepareLevel(L, 3);
-    assert.ok(b.bossHp > a.bossHp * 1.2 && c.bossHp > b.bossHp, `L${L} 보스 ${a.bossHp} → ${b.bossHp} → ${c.bossHp}`);
-    assert.ok(b.par > 0 && b.helpStart > 0);
+    assert.ok(b.bossHp > 0 && b.par > 0 && b.helpStart > 0 && !b.failed, `L${L} 2회차 보정`);
+    assert.notEqual(b.bossHp, C.prepareLevel(L).bossHp, `L${L} 2회차는 따로 보정`);
     assert.equal(C.prepareLevel(L, 2), b, '같은 레벨은 캐시된 그 객체');
   }
 });

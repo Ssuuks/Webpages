@@ -1742,10 +1742,12 @@ export function buildLevel(L, attempt = 0, bare = false, cycle = 1) {
 function buildLevel0(L, attempt, bare, cycle, C) {
   const p = levelParams(L);
   const cs = C ? hash(VERSION, 'camp', cycle, p.L, attempt) : 0;
-  if (C) {   // 72절: 무한모드 지형의 문턱을 k(구간 번호 자리)로 — 2회차는 아는 것만(kn)
+  // 72절: 무한모드 지형의 문턱을 k(구간 번호 자리)로 — 2회차는 아는 것만(kn). 가속 몰이(보스 바로 앞 빠른 게이트 줄)는 보통 · 쉼 레벨에만 —
+  // 어려움 · 매우 어려움은 사람 흉내 무리로 보스를 맞추는데(pop), 몰이의 운이 경기장 병력을 갈라 집중한 사람과 산만한 사람의 차이를 지웠다(72.6)
+  if (C) {
     const k = C.k;
     Object.assign(p, { camp: true, seg: k, hide: k >= TERRAIN.hideFrom && kn('hide'), tight: k >= TERRAIN.tightFrom, chain: k >= TERRAIN.chainFrom && kn('fork'),
-      maze: k >= LANES.mazeFrom && kn('maze'), luck: k >= LANES.luckFrom && kn('luck'), rush: k >= RUSH.from && kn('rush'), rushRoll: rand({ rs: hash(VERSION, 'rushPlan', cs, k) }),
+      maze: k >= LANES.mazeFrom && kn('maze'), luck: k >= LANES.luckFrom && kn('luck'), rush: k >= RUSH.from && kn('rush') && p.tag !== 'hard' && p.tag !== 'super', rushRoll: rand({ rs: hash(VERSION, 'rushPlan', cs, k) }),
       mazeGates: true, gaunt: k >= GAUNT.from && kn('gaunt'), sawHorde: k >= PHYS.sawHorde.from && kn('gaunt'), gauntSeed: cs });
   }
   const g = { rs: hash(VERSION, p.L, attempt) };
@@ -6348,7 +6350,8 @@ export function standStillLoses(lv) {
    무리·지킨 줄·몰이가 가까이 몰린 배치는 집중한 사람(on)의 도달률이 20~70%까지 떨어졌다(L43·44·47·58·49·27 — 같은 판을 기준 봇은 늘 넘고, 보스 체력으로는 못 고친다).
    임계값은 SIM 10 표 L5~60(레벨마다 64판)의 도달률 분포에서 벽과 보통 사이의 빈 틈(일반: 73% ↔ 88%, 쉼: 67% ↔ 84%)에 둔다 —
    on 집중한 사람, sl3 산만한 사람(산만한 사람은 원래 더 못 가므로 낮게). 어려움·매우 어려움은 경기장 전 실패가 목표라(L15+ 30% 이상) 보지 않는다.
-   1회차 L5~POP_MAX의 일반·쉼 레벨만: 회차(2·3회차 표)는 1회차 배치를 그대로 쓰고, 그 자리에서 보정하는 레벨은 휴대폰에서 느려지지 않게 건너뛴다 */
+   L5~POP_MAX의 일반·쉼 레벨 — 1회차와 회차 표(2·3회차: 72절부터 무한모드의 길의 것이 섞여 1회차 배치와 다르다 — 그 회차의 기대 강화로 잰다).
+   그 자리에서 보정하는 레벨(4회차부터)은 휴대폰에서 느려지지 않게 건너뛴다 */
 export const WALL = { normal: { on: 0.82, sl3: 0.45 }, rest: { on: 0.9, sl3: 0.78 } };
 export const WALL_FROM = 5;
 export const WALL_K = 48;
@@ -6368,10 +6371,10 @@ export function reachRates(lv, co, K = WALL_K, maxTicks = maxTicksOf(lv)) {
 }
 /* 벽 검사 대상이 아니면 null, 아니면 { ok, score, on, sl3 } — score = 임계값 대비 가장 모자란 비율(1 이상이면 통과) */
 export function wallCheck(lv) {
-  if (lv.L < WALL_FROM || lv.L > POP_MAX || lv.fast || (lv.cycle || 1) > 1) return null;
+  if (lv.L < WALL_FROM || lv.L > POP_MAX || lv.fast) return null;
   const th = WALL[lv.params.tag || 'normal'];
   if (!th) return null;
-  const r = reachRates(lv, expectLoadout(lv.L, 1));
+  const r = reachRates(lv, expectLoadout(lv.L, lv.cycle || 1));
   const score = Math.min(r.on / th.on, r.sl3 / th.sl3);
   return { ok: score >= 1, score, on: r.on, sl3: r.sl3 };
 }
@@ -6533,6 +6536,23 @@ export const H_KEEP = 0.1;
 /* 어려운 레벨의 별 기준: 스킬 없는 기준 봇이 도착 병력의 PAR_KEEP 이상 남기고 이기면 그 수, 아니면(겨우 이기거나 지면) 스킬을 쓴 쪽 */
 export const PAR_KEEP = 0.25;
 
+/* 72절: 2회차부터의 레벨은 무한모드의 길의 것(칸막이 미로 · 가속 몰이 · 함정 길 …)이 섞여, 앞을 다 보고 늦지 않는 기준 봇이 사람 흉내 봇보다
+   2~6배 많이 경기장에 데려가는 배치가 있다(미로의 열린 곳 · 몰이의 줄을 0.3초 늦은 손은 놓친다 — 1회차 배치에서는 1.2~1.3배). 기준 병력(보스 체력 ·
+   졸개 체력의 바탕)을 집중한 사람(on — err 0.1, 0.3초 늦은 손) k판의 도착 병력 중앙값(낮은 쪽)의 mul배로 막는다. 경기장 전에 무너진 판은 0.
+   1회차는 쓰지 않는다(보정 표 · 지문 그대로). 그 자리 보정(4회차부터)은 판 수를 줄인다(kFast) */
+export const CAMP_HUMAN = { mul: 1.5, k: 8, kFast: 3 };
+const HUMAN_ARR = new WeakMap();   // 같은 배치는 한 번만(배치 검사의 qaBoost가 보스 체력만 바꿔 다시 보정한다)
+function humanArrive(lv, co, maxTicks, K) {
+  if (HUMAN_ARR.has(lv)) return HUMAN_ARR.get(lv);
+  const a = [];
+  for (let j = 0; j < K; j++) {
+    const s = runTo(newGame(lv, co), humanBot(hash(VERSION, 'campHuman', lv.L, lv.attempt, lv.cycle || 1, j), 0.1, true), maxTicks, true);
+    a.push(s.phase === 'arena' ? s.squad.n : 0);
+  }
+  a.sort((x, y) => x - y);
+  HUMAN_ARR.set(lv, a[(a.length - 1) >> 1]);
+  return HUMAN_ARR.get(lv);
+}
 export function calibrate(lv, opt = {}) {
   const maxTicks = maxTicksOf(lv);
   const co = expectLoadout(lv.L, lv.cycle || 1);
@@ -6546,8 +6566,10 @@ export function calibrate(lv, opt = {}) {
   const s = runTo(newGame(lv, co), polStrong(false), maxTicks, true);
   if (s.phase !== 'arena') return { ok: false };
   const arrive = s.squad.n;
-  // 기준 병력: 의무병이 되살린 몫은 빼고, 약한 기준의 두 배를 넘지 않게(쏘아 올리기·상자에 기대는 레벨)
-  const ref = Math.max(co.start, Math.min(arrive - s.stats.healedAtArena, 2 * w.squad.n));
+  // 기준 병력: 의무병이 되살린 몫은 빼고, 약한 기준의 두 배를 넘지 않게(쏘아 올리기·상자에 기대는 레벨).
+  // 72절: 2회차부터는 집중한 사람 무리의 도착 병력(중앙값)의 CAMP_HUMAN배도 넘지 않게(칸막이 미로 · 몰이 · 함정 길 — 앞을 다 보는 봇만 크게 데려가는 곳)
+  let ref = Math.max(co.start, Math.min(arrive - s.stats.healedAtArena, 2 * w.squad.n));
+  if ((lv.cycle || 1) > 1) ref = Math.max(co.start, Math.min(ref, Math.round(CAMP_HUMAN.mul * humanArrive(lv, co, maxTicks, lv.fast ? CAMP_HUMAN.kFast : CAMP_HUMAN.k))));
   // 보스가 부르는 졸개의 체력은 기준 병력(lv.arrive)을 따른다 — 보정의 싸움도 실제 판과 같게
   lv.arrive = ref;
   s.bossRef = ref;

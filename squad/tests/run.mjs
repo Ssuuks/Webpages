@@ -521,10 +521,13 @@ const CURVE = new URL('../tools/curve.mjs', import.meta.url).href;
    (L51은 쉼 레벨의 산만한 사람 67%). 같은 판을 기준 봇은 늘 넘고 보스 체력으로는 못 고쳐서 묶음 평균에 가려져 있었다 */
 const OLD_WALLS = [[27, 1], [43, 0], [44, 2], [47, 0], [49, 2], [51, 1], [58, 0]];
 test('배치의 벽 검사(SIM 11): 일반·쉼 레벨은 사람 흉내 봇이 경기장까지 가야 한다 — 옛 표의 벽 배치는 걸러지고 지금 표의 배치는 통과한다', async () => {
-  // 대상은 1회차 L5~POP_MAX의 일반·쉼 레벨뿐: 첫 레벨들, 어려움·매우 어려움(경기장 전 실패가 목표), 회차, 그 자리 보정(fast), 표 밖은 안 본다
+  // 대상은 L5~POP_MAX의 일반·쉼 레벨뿐: 첫 레벨들, 어려움·매우 어려움(경기장 전 실패가 목표), 그 자리 보정(fast), 표 밖은 안 본다.
+  // 회차 표(2·3회차)도 본다 — 72절부터 무한모드의 길의 것이 섞여 1회차 배치와 다르다(그 회차의 기대 강화로 잰다)
   assert.equal(C.wallCheck(C.buildLevel(3, 0)), null, 'L1~4');
   for (const L of [15, 20, 45, 50]) assert.equal(C.wallCheck(C.buildLevel(L, 0)), null, `L${L} 어려움·매우 어려움`);
-  assert.equal(C.wallCheck(C.buildLevel(12, 0, false, 2)), null, '2회차');
+  const w2 = C.wallCheck(C.buildLevel(12, 0, false, 2));
+  assert.ok(w2 && w2.on >= 0 && w2.on <= 1 && w2.sl3 >= 0 && w2.sl3 <= 1, '2회차 표의 일반 레벨도 본다');
+  assert.equal(C.wallCheck(C.buildLevel(15, 0, false, 2)), null, '2회차 어려움');
   const fast = C.buildLevel(12, 0);
   fast.fast = true;
   assert.equal(C.wallCheck(fast), null, '그 자리 보정(fast)');

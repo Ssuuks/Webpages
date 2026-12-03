@@ -186,24 +186,27 @@ test('72절 — 2회차 레벨(72.2 C): 그 레벨까지 배운 것만 나온다
     const t = C.campOf(L, 2), known = new Set(upTo(L));
     assert.ok(t && t.k >= C.CAMP.kMin, `L${L} k`);
     if (t.teach) assert.ok(C.LEARN_FIRST[t.teach] <= t.k, `L${L}: ${t.teach}가 나올 수 있는 세기(k ${t.k})`);
-    for (let a = 0; a < 4; a++) {
-      const lv = C.buildLevel(L, a, false, 2);
-      assert.deepEqual(lv.missing, [], `L${L}#${a} 못 넣은 것`);
+    const check = (lv, nm) => {
+      assert.deepEqual(lv.missing, [], `${nm} 못 넣은 것`);
       const got = found(lv);
-      for (const id of got) assert.ok(known.has(id), `L${L}#${a}: 안 배운 ${id}`);
+      for (const id of got) assert.ok(known.has(id), `${nm}: 안 배운 ${id}`);
       const marks = lv.marks.filter((m) => m.t === 'learn');
       if (t.teach) {
         const z = C.learnZ(lv, t.teach);
-        assert.ok(z != null && (t.teach === 'overlap' || got.has(t.teach)), `L${L}#${a}: 가르치는 ${t.teach}`);
-        assert.equal(marks.length, 1, `L${L}#${a} 안내 하나`);
+        assert.ok(z != null && (t.teach === 'overlap' || got.has(t.teach)), `${nm}: 가르치는 ${t.teach}`);
+        assert.equal(marks.length, 1, `${nm} 안내 하나`);
         assert.equal(marks[0].id, t.teach);
         assert.equal(marks[0].z, z, '그 판에서 처음 나오는 자리');
-        if (['roll', 'fire', 'rock', 'cannon', 'mine', 'wind', 'shutter', 'overlap'].includes(t.teach)) assert.ok(z < lv.chunks.at(-2).z, `L${L}#${a}: ${t.teach}는 보스 앞 두 청크 밖`);
-      } else assert.equal(marks.length, 0, `L${L}#${a}: 가르칠 것 없는 레벨`);
+        if (['roll', 'fire', 'rock', 'cannon', 'mine', 'wind', 'shutter', 'overlap'].includes(t.teach)) assert.ok(z < lv.chunks.at(-2).z, `${nm}: ${t.teach}는 보스 앞 두 청크 밖`);
+      } else assert.equal(marks.length, 0, `${nm}: 가르칠 것 없는 레벨`);
       if (known.size === R.LEARN_IDS.length) assert.equal(lv.learn, undefined, `L${L} 다 앎`);
       else assert.deepEqual(lv.learn, upTo(L), `L${L} lv.learn`);
       assert.equal(lv.cycle, 2);
-    }
+    };
+    for (let a = 0; a < 4; a++) check(C.buildLevel(L, a, false, 2), `L${L}#${a}`);
+    // 2회차 표(cyctable.js)가 고른 배치(4번째 뒤의 배치 · bare)에서도 같다 — 게임이 실제로 여는 레벨
+    const pv = C.prepareLevel(L, 2);
+    check(pv, `L${L} 표 배치#${pv.attempt}${pv.bare ? ' bare' : ''}`);
   }
   // 세기 k는 레벨을 따라 줄지 않고, 마지막 가르침(L43 얼음 좀비)에서 무한모드 23구간
   for (let L = 2; L <= S.CYCLE_LEVELS; L++) assert.ok(C.campOf(L, 2).k >= C.campOf(L - 1, 2).k);
