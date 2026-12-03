@@ -2838,7 +2838,7 @@ test('저장: 엔드게임 필드는 더하기만 — 옛 저장(L60 이하·L60
   assert.equal(c.cycle, 1);
   assert.equal(S.upgLv(c, 'start'), 3);
   assert.deepEqual(c.heroX, {});
-  assert.deepEqual(c.endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0 });
+  assert.deepEqual(c.endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0, rtix: 0 });
   // 무한모드 해금 단계(단계 해금 기획서 1절): 1회차 엔딩을 봤으면 1단계(보스 뒤 3택 1) — 새 진행 화폐 없이 이미 저장하는 것으로 센다
   assert.equal(S.endlessStage(a), 0, '엔딩 전');
   assert.equal(S.endlessStage(b), 1, '1회차 엔딩 뒤');
@@ -2848,11 +2848,11 @@ test('저장: 엔드게임 필드는 더하기만 — 옛 저장(L60 이하·L60
 });
 
 test('저장: 무한모드의 알린 해금 단계(unl)·대왕 누적 처치(kings)는 0 이상 정수 — 옛 저장·이상한 값은 0, 여러 번 normalize해도 같다', () => {
-  assert.deepEqual(S.defaults().endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0 });
-  assert.deepEqual(S.normalize({}).endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0 });
+  assert.deepEqual(S.defaults().endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0, rtix: 0 });
+  assert.deepEqual(S.normalize({}).endless, { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0, rtix: 0 });
   // 옛 저장(필드가 없다)
   const old = S.normalize({ maxL: 75, endless: { best: 4, bestN: 900, runs: 7 } });
-  assert.deepEqual(old.endless, { best: 4, bestN: 900, runs: 7, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0 });
+  assert.deepEqual(old.endless, { best: 4, bestN: 900, runs: 7, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0, rtix: 0 });
   assert.equal(S.endlessStage(old), 1, '옛 저장도 엔딩을 봤으면 1단계');
   for (const [v, want] of [['x', 0], [-3, 0], [null, 0], [NaN, 0], [Infinity, 0], [{}, 0], [2.7, 2], ['3', 3], [5, 5]]) {
     const d = S.normalize({ endless: { unl: v, kings: v, rel: v } });
@@ -2861,7 +2861,7 @@ test('저장: 무한모드의 알린 해금 단계(unl)·대왕 누적 처치(ki
     assert.equal(d.endless.kings, want, `kings ${String(v)}`);
   }
   const d = S.normalize({ maxL: 75, endless: { best: 6, bestN: 3000, runs: 9, unl: 1, kings: 2 } });
-  assert.deepEqual(d.endless, { best: 6, bestN: 3000, runs: 9, unl: 1, kings: 2, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0 });
+  assert.deepEqual(d.endless, { best: 6, bestN: 3000, runs: 9, unl: 1, kings: 2, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0, rtix: 0 });
   assert.deepEqual(S.normalize(JSON.parse(JSON.stringify(d))), d, '여러 번 해도 같다');
   assert.equal(S.normalize({ endless: 'x' }).endless.unl, 0);
 });
@@ -6391,6 +6391,10 @@ test('80절 — 판 시간 이정표(5 · 10 · 20분 — 정산 ×1.2 · 1.5 ·
   // 저장: 최고 판 시간 · 이정표 판 수
   const d = S.normalize({ endless: { best: 3, bestT: 640.7, m5: 2, m10: 1, m20: -3 } });
   assert.deepEqual([d.endless.bestT, d.endless.m5, d.endless.m10, d.endless.m20], [640, 2, 1, 0]);
+  // 87절: 20분 첫 이정표 — 시작 유물 보급 무료 3번(endless.rtix, 정수 ≥ 0)
+  assert.equal(C.MILESTONE[2].relics, 3);
+  assert.equal(S.normalize({ endless: { rtix: 2.7 } }).endless.rtix, 2);
+  assert.equal(S.normalize({ endless: { rtix: -1 } }).endless.rtix, 0);
 });
 
 /* ---------- 81절(70.4의 10단계): 함정 · 적 둘째 · 셋째 묶음 ---------- */

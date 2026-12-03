@@ -1625,11 +1625,13 @@ function renderNotes() {
     body.append(h, ul);
   }
 }
+const relicTix = () => (data.endless && data.endless.rtix) | 0;
 /* 출격 보급품(27절): 고른 것 중 지금 살 수 있는 것 { men, legend, revive, relic, cost }. 유물은 열린 것만, 합계가 가진 코인보다 많으면 아무것도 안 산다 */
 function supplyNow(U = endlessUnlocksNow()) {
   const P = data.supply || {};
   const o = { men: !!P.men, legend: !!P.legend, revive: !!P.revive, relic: P.relic && RELICS[P.relic] && U.unl >= 3 && (U.relics || []).includes(P.relic) ? P.relic : '' };
-  o.cost = SUPPLY_IDS.reduce((a, k) => a + (o[k] ? SUPPLY[k].cost : 0), 0) + (o.relic ? SUPPLY.relic.cost : 0);
+  o.relicFree = !!o.relic && relicTix() > 0;   // 87절: 20분 첫 이정표의 무료 번이 남았으면 시작 유물은 코인을 안 낸다
+  o.cost = SUPPLY_IDS.reduce((a, k) => a + (o[k] ? SUPPLY[k].cost : 0), 0) + (o.relic && !o.relicFree ? SUPPLY.relic.cost : 0);
   return o.cost > data.coins ? { men: false, legend: false, revive: false, relic: '', cost: 0 } : o;
 }
 /* 함께 출격 시트: 출격 카드의 칩에서 영웅·펫·탄종(무한모드는 전용 탄까지)·총(무한모드)을 한 장에서 고른다.
@@ -1698,7 +1700,8 @@ function renderLoad() {
   $('ldSupWrap').hidden = !endless || !U || U.unl < 1;
   if (endless && U && U.unl >= 1) {
     const P = data.supply;
-    const total = () => SUPPLY_IDS.reduce((a, k) => a + (P[k] ? SUPPLY[k].cost : 0), 0) + (P.relic ? SUPPLY.relic.cost : 0);
+    const rFree = relicTix() > 0, rCost = rFree ? 0 : SUPPLY.relic.cost;   // 87절: 무료 번이 남았으면 시작 유물은 0코인
+    const total = () => SUPPLY_IDS.reduce((a, k) => a + (P[k] ? SUPPLY[k].cost : 0), 0) + (P.relic ? rCost : 0);
     const left = data.coins - total();
     const sl = $('ldSup'); sl.textContent = '';
     for (const k of SUPPLY_IDS) {
@@ -1710,11 +1713,11 @@ function renderLoad() {
     }
     const rel = U.unl >= 3 ? (U.relics || []).filter((id) => RELICS[id] && (!s || !s.endless || relicFits(s, id))) : [];   // 이 판에서 드는 유물만(가방·넷째 자리 등은 판에 따라)
     $('ldRelicWrap').hidden = !rel.length;
-    $('ldRelicCost').textContent = `${SUPPLY.relic.cost.toLocaleString()}코인`;
+    $('ldRelicCost').textContent = rFree ? `무료 · 남은 ${relicTix()}번` : `${SUPPLY.relic.cost.toLocaleString()}코인`;
     const rl = $('ldRelic'); rl.textContent = '';
     if (rel.length) {
       rl.appendChild(ldOpt(!P.relic, '없음', null, () => { P.relic = ''; }));
-      for (const id of rel) rl.appendChild(ldOpt(P.relic === id, RELICS[id].name, null, () => { P.relic = P.relic === id ? '' : id; }, P.relic !== id && !P.relic && SUPPLY.relic.cost > left));
+      for (const id of rel) rl.appendChild(ldOpt(P.relic === id, RELICS[id].name, null, () => { P.relic = P.relic === id ? '' : id; }, P.relic !== id && !P.relic && rCost > left));
     }
     const R0 = P.relic && RELICS[P.relic];
     const tip = SUPPLY_IDS.filter((k) => P[k]).map((k) => `${SUPPLY[k].name}: ${SUPPLY[k].text()}`);
@@ -1855,7 +1858,7 @@ function updateTime() {
   if (!s || !s.endless || !bldOf(s)) return;
   const t = Math.floor(s.t);
   if (t !== hudT) { hudT = t; $('hudTime').textContent = `· ${mmss(t)}`; }
-  for (let i = msShown; i < MILESTONE.length; i++) if (s.t >= MILESTONE[i].t) { msShown = i + 1; toast(`${MILESTONE[i].t / 60}분! · 정산 코인 ×${MILESTONE[i].mul}`, 2200); sfx.win(); vibe([20, 30, 20]); }
+  for (let i = msShown; i < MILESTONE.length; i++) if (s.t >= MILESTONE[i].t) { msShown = i + 1; toast(`${MILESTONE[i].t / 60}분! · 정산 코인 ×${MILESTONE[i].mul}${MILESTONE[i].relics && !((data.endless || {})[['m5', 'm10', 'm20'][i]] | 0) ? ` · 처음이면 시작 유물 무료 ${MILESTONE[i].relics}번` : ''}`, 2200); sfx.win(); vibe([20, 30, 20]); }
 }
 function tryEndless() {
   if (modalOpen() || !endlessOpen()) return;
@@ -1951,7 +1954,7 @@ function prepareEndless() {
   run.gun = gunForRun();
   // 출격 보급품(27절): 살 수 있는 것만(코인이 모자라면 안 든다) — 코인은 출격하는 순간(begin) 낸다
   const sup = supplyNow(U);
-  run.sup = sup.cost ? sup : null;
+  run.sup = sup.cost || sup.relicFree ? sup : null;
   const start2 = sup.men ? Math.round(start * SUPPLY.men.v) : start;
   run.start = start2;
   const hold = [...(sup.relic ? [sup.relic] : []), ...(testUnl.hold || [])];
@@ -1994,7 +1997,9 @@ function settleEndless(st, id) {
     if (bldOf(st)) {   // 80절(66.8): 최고 판 시간 · 이정표를 넘긴 판 수 · 처음 넘기면 알
       out.prevT = rec.bestT | 0; out.t = Math.floor(st.t); rec.bestT = Math.max(rec.bestT | 0, out.t);
       out.msEggs = 0;
-      MILESTONE.forEach((o, i) => { const k = ['m5', 'm10', 'm20'][i]; if (st.t >= o.t) { if (!(rec[k] | 0)) out.msEggs += o.eggs; rec[k] = (rec[k] | 0) + 1; } });
+      out.msRelics = 0;
+      MILESTONE.forEach((o, i) => { const k = ['m5', 'm10', 'm20'][i]; if (st.t >= o.t) { if (!(rec[k] | 0)) { out.msEggs += o.eggs; out.msRelics += o.relics | 0; } rec[k] = (rec[k] | 0) + 1; } });
+      if (out.msRelics) rec.rtix = (rec.rtix | 0) + out.msRelics;   // 87절: 시작 유물 보급 무료
       if (out.msEggs) data.pets.eggs += out.msEggs;
     }
     data.endless = rec;
@@ -2037,7 +2042,7 @@ function finishEndless() {
     ['획득 코인', `+${got.coins}` + (got.lucky ? ' (줍줍! 두 배)' : '') + (got.msMul > 1 ? ` (이정표 ×${got.msMul})` : '')],
   ];
   if (got.t != null) lines.splice(1, 0, ['판 시간', `${mmss(got.t)}${got.t > (got.prevT | 0) && got.prevT ? ` · 최고 ${mmss(got.prevT)} → ${mmss(got.t)}` : got.prevT ? ` (최고 ${mmss(got.prevT)})` : ''}`]);   // 80절
-  if (got.msEggs) lines.push(['이정표 첫 보상', `펫 알 +${got.msEggs}개`]);
+  if (got.msEggs) lines.push(['이정표 첫 보상', `펫 알 +${got.msEggs}개${got.msRelics ? ` · 시작 유물 무료 ${got.msRelics}번` : ''}`]);
   { const m = s.stats.mesh; if (m) { const t = MESH_IDS.filter((k) => m[k]).map((k) => `${MESH_NAME[k]} ${m[k]}`).join(' · '); if (t) lines.push(['맞물림', t]); } }   // 80절(66.9)
   if (run && run.eggs) lines.push(['펫 알', `+${run.eggs}개`]);
   const cards = (e.picks || []).filter((p) => !p.startsWith('relic:'));   // 유물(3·5단계)은 카드가 아니라 제 줄로
@@ -2554,9 +2559,10 @@ function begin(L) {
   if (run && run.mode === 'endless' && run.sup && !run.supPaid) {
     const c = Math.min(data.coins, run.sup.cost);
     data.coins -= c;
+    if (run.sup.relicFree) data.endless.rtix = Math.max(0, relicTix() - 1);   // 87절: 무료 번 하나를 쓴다
     data.supply = { men: false, legend: false, revive: false, relic: '' };
     run.supPaid = true;
-    toast(`보급품 −${c.toLocaleString()}코인`, 1800);
+    toast([c ? `보급품 −${c.toLocaleString()}코인` : '', run.sup.relicFree ? `시작 유물 무료(남은 ${relicTix()}번)` : ''].filter(Boolean).join(' · '), 1800);
   }
   data.plays++;
   save(data);

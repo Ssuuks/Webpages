@@ -2942,7 +2942,7 @@ function nextSegment(s) {
 }
 /* 무한모드 판이 끝났을 때(전멸·포기) 받는 코인: 적립한 보스 코인 + 처치 10마리당 1 (보급 강화 %) + 상자 코인 */
 /* 80절(66.8): 판 시간 이정표(초) — 넘긴 만큼 정산 코인 배수, 처음 넘길 때 알(화면 쪽). s.t는 카드 · 멈춤을 안 센다 */
-export const MILESTONE = [{ t: 300, mul: 1.2, eggs: 1 }, { t: 600, mul: 1.5, eggs: 3 }, { t: 1200, mul: 2, eggs: 5 }];
+export const MILESTONE = [{ t: 300, mul: 1.2, eggs: 1 }, { t: 600, mul: 1.5, eggs: 3 }, { t: 1200, mul: 2, eggs: 5, relics: 3 }];   // 87절(66.8): 20분을 처음 넘기면 시작 유물 보급 무료 3번(store endless.rtix)
 export const milestoneMul = (s) => { if (!bldOf(s)) return 1; let m = 1; for (const o of MILESTONE) if (s.t >= o.t) m = o.mul; return m; };
 /* 80절(66.9): 물리 규칙이 만난 수(판마다 — 'mesh' 이벤트는 그 판에서 처음 한 번씩: 화면이 '갈림!' 같은 글을 띄운다) */
 export const MESH_IDS = ['saw', 'chain', 'fuse', 'thaw', 'shatter', 'push'];

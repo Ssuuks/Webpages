@@ -35,7 +35,7 @@ export function defaults() {
     upgX: { start: 0, fire: 0, coin: 0 },   // 10단계 위로 산 강화(upg는 옛 탭이 0~10으로 자르므로 따로 둔다)
     fin: { start: 0, fire: 0, coin: 0 },    // 최종 강화(57.7 — 무한모드에만): 강화가 최종(30단계)이면 그 칸이 +N으로 이어진다 — 시작 병력 칸 = 방호
     heroX: {},                       // 영웅마다 Lv5 위로 올린 레벨(heroes.lv는 옛 탭이 5로 자른다)
-    endless: { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0 },   // 80절: 최고 판 시간(초) · 이정표를 넘긴 판 수   // 무한모드 최고 기록(잡은 보스 수·최대 병력)과 판 수, 알린 해금 단계, 대왕 누적 처치, 출발 카드가 알린 유물 수
+    endless: { best: 0, bestN: 0, runs: 0, unl: 0, kings: 0, rel: 0, bestT: 0, m5: 0, m10: 0, m20: 0, rtix: 0 },   // 87절: rtix = 시작 유물 보급 무료 남은 번(20분 첫 이정표)   // 80절: 최고 판 시간(초) · 이정표를 넘긴 판 수   // 무한모드 최고 기록(잡은 보스 수·최대 병력)과 판 수, 알린 해금 단계, 대왕 누적 처치, 출발 카드가 알린 유물 수
     pets: { own: {}, sel: '', team: [], slots: 1, eggs: 0, pity: 0, got: 0 },   // 펫: 가진 펫 → { lv, sh(조각) }, 고른 펫, 알 개수, 천장 세기, 받은 첫 알
     ammo: { sel: '', selE: '', seen: 0 },   // 탄종(ARSENAL.md 3절): 캠페인에 고른 탄종('' = 보통탄), 무한모드 준비 화면에서 고른 탄종(selE — 무한모드 전용 탄 포함), 열림 안내를 본 별 문턱. 열림은 저장하지 않고 모은 별로 센다
     gun: { sel: 'rifle' },
@@ -170,7 +170,7 @@ export function normalize(o) {
   }
   out.cycle = clampInt(out.cycle, 1, maxCycle(out));
   out.endSeen = clampInt(out.endSeen, 0, endedCycles(out));
-  for (const k of ['best', 'bestN', 'runs', 'unl', 'kings', 'rel', 'bestT', 'm5', 'm10', 'm20']) out.endless[k] = Math.max(0, Math.floor(num(out.endless[k])));
+  for (const k of ['best', 'bestN', 'runs', 'unl', 'kings', 'rel', 'bestT', 'm5', 'm10', 'm20', 'rtix']) out.endless[k] = Math.max(0, Math.floor(num(out.endless[k])));
   // 펫: 모르는 id는 버리고, 레벨 1..PET_MAX_LV, 조각·알은 0 이상
   const ps = o.pets && typeof o.pets === 'object' ? o.pets : {};
   const pets = { own: {}, sel: '', eggs: Math.max(0, Math.floor(num(ps.eggs))), pity: clampInt(ps.pity, 0, 99), got: num(ps.got) ? 1 : 0 };
