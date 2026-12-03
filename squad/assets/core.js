@@ -4919,7 +4919,7 @@ function bossLoss(s, a, k) {
   return Math.max(a, Math.ceil(BOSS_FLOOR[k] * s.bossRef));
 }
 /* 91절: 빙결탄에 맞은 보스(개편 판)는 걸음 · 공격 간격이 ×(1 − FROST_BOSS × 느려지는 몫) */
-const bossChill = (s, b) => (b.slowT > s.t && s.endless && s.endless.bld && s.endless.fx && s.endless.fx.frost ? 1 - FROST_BOSS * fx2Val('frost', s.endless.fx.frost).slow : 1);
+const bossChill = (s, b) => (b.slowT > s.t && s.endless && s.endless.bld && s.endless.fx && s.endless.fx.frost ? 1 - FROST_BOSS.k * fx2Val('frost', s.endless.fx.frost).slow : 1);
 function bossUpdate(s, R) {
   const q = s.squad;
   const b = s.boss;
