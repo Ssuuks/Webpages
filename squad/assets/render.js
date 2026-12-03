@@ -2,7 +2,7 @@
    가로 약 190px의 낮은 해상도 버퍼에 그리고, 브라우저가 CSS image-rendering: pixelated 로 정수배 확대한다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
 import { makeView, fitView, project, P } from './view.js';
-import { TRAP3, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
+import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
 import { HEROES, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
 import { gateAlts } from './insight.js';
 import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets, PET_ART } from './pix/art.js';
@@ -2516,6 +2516,11 @@ export function createRenderer(cvs) {
     }
   }
   function drawDoor(s, p) {
+    if (p.shut != null) {   // 83절 셔터: 바닥 빛(열림 = 초록, 열리기 0.6초 전 = 노랑 깜박임), 열린 동안 문은 흐리게
+      const S = TRAP3.shutter, u = ((s.t / S.per + p.shut) % 1) * S.per, open = shutOpen(s, p), soon = !open && u > S.per - 0.6;
+      if (open || soon) { ctx.fillStyle = open ? '#7DFF8A' : '#FFE14D'; ctx.globalAlpha = open ? 0.45 : (((time * 10) | 0) & 1 ? 0.4 : 0.15); groundQuad(p.x0, p.x1, p.z - 1.2, p.z + 0.4, 0.02); ctx.globalAlpha = 1; }
+      if (open) return;
+    }
     const top = boxFaces(p, DOOR_H, DOOR_D);
     if (!top) return;
     const a = fadeIn(face.d);
@@ -2731,6 +2736,14 @@ export function createRenderer(cvs) {
 
   /* ---------- 좀비 ---------- */
   function drawFoe(s, f, lag, bio) {
+    if (f.elite === 'mole' && !f.up) {   // 83절 땅굴 좀비: 땅속 흙더미(들썩이면 흔들린다)
+      if (!project(view, f.x, 0, f.z)) return;
+      const sh = f.riseT != null ? (((time * 20) | 0) & 1 ? 1 : -1) : 0, rx = Math.max(3, 0.6 * P.s), ry = Math.max(2, 0.3 * P.s);
+      ctx.fillStyle = OUT; ellipse(P.x + sh, P.y - ry * 0.4, rx + 1, ry + 1);
+      ctx.fillStyle = '#7A5A3A'; ellipse(P.x + sh, P.y - ry * 0.5, rx, ry);
+      ctx.fillStyle = '#A07A50'; ctx.fillRect(Math.round(P.x + sh - rx * 0.3), Math.round(P.y - ry), 2, 1);
+      return;
+    }
     const moving = f.kind !== 'spit' && f.awake && f.lp !== 1 && f.lp !== 2;   // 도약 좀비(46.6)는 웅크리기·뛰기 동안 걸음을 앞질러 그리지 않는다
     const z = moving ? f.z + f.spd * lag : f.z;
     const hop = f.lp === 2 ? Math.sin(Math.PI * clamp((s.t - f.lpT) / 0.35, 0, 1)) * 1.5 : 0;   // 뛰는 동안 포물선
@@ -3686,6 +3699,11 @@ export function createRenderer(cvs) {
      놓인 뒤 FIRE_IGNITE초 동안 던진 병이 날아가며 불이 차오르고, 남은 0.5초 동안 옅어진다. 테두리는 처음부터(타는 범위는 놓인 틱부터다) */
   function drawFire(zn) {
     const T = zn.T || 1, age = T - zn.t;
+    if (zn.arm && age < TRAP3.bossFire.warn) {   // 83절 보스 불 뿌리기 예고: 붉은 바닥이 깜박인다(아직 안 탄다)
+      ctx.fillStyle = FIRE_COL.deep; ctx.globalAlpha = ((time * 8) | 0) & 1 ? 0.45 : 0.2;
+      groundQuad(zn.x - zn.w / 2, zn.x + zn.w / 2, zn.z - zn.len / 2, zn.z + zn.len / 2, 0.015); ctx.globalAlpha = 1;
+      return;
+    }
     const fade = clamp(zn.t / 0.5, 0, 1), ign = clamp(age / FIRE_IGNITE, 0, 1);
     const x0 = zn.x - zn.w / 2, x1 = zn.x + zn.w / 2, z0 = zn.z - zn.len / 2, z1 = zn.z + zn.len / 2;
     if (z1 < view.camZ + 1.6) return;

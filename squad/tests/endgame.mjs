@@ -4824,7 +4824,7 @@ test('개편 판의 think: 카드 종류마다 점수를 매기고(총 ★ · �
   const to = C.cardInfo(t, { k: 'men' }).to;
   assert.equal(thinkScore(t, { k: 'men' }), (Math.pow(to / 100, 0.8) - 1) * (1 + 2 * Math.min(1, Math.max(0, (C.segFloor(t.endless.seg + 1) - 100) / (to - 100)))));
 });
-test('빌드 세트의 균형(봇 — 합격 기준): 강화 30·집중한 사람(sloppy0.1) 32판 — 정밀·한파가 탄막·폭발 사이(±3구간 띠 안)에 든다, 생각해서 고르기(think)는 아무거나보다 확실히 멀리 간다', async (t) => {
+test('빌드 세트의 균형(봇 — 합격 기준): 강화 30·집중한 사람(sloppy0.1) 64판 — 정밀·한파가 탄막·폭발 사이(±3구간 띠 안)에 든다, 생각해서 고르기(think)는 아무거나보다 확실히 멀리 간다', async (t) => {
   // 세트·깊이 보상을 없앤 뒤 잰 값(32판, 위협 곡선 1.06): think 26.6 · 아무거나 22.8 (16판 think 26.1 · 탄막 21.1 · 폭발 16.6).
   // 성장 개편 3단계 뒤 잰 값(32판, 위협 곡선 1.07): 탄막 23.6 · 폭발 18.5 · 정밀 16.5 · 한파 23.4 · think 24.0 · 아무거나 24.0.
   // 총 ★ 합치기 뒤 잰 값(32판): 탄막 19.8 · 폭발 24.1 · think 25.3 · 아무거나 23.1 (정밀·한파는 16판 18.7·19.3).
@@ -4838,7 +4838,8 @@ test('빌드 세트의 균형(봇 — 합격 기준): 강화 30·집중한 사�
     think: 'think', random: 'random',
   };
   // 48절: 16 → 32판 — 지형이 어려워져 앞 구간 전멸이 늘자 16판으로는 흔들림이 컸다(같은 think가 시드 0~15 25.4 · 16~31 29.7)
-  const run = (picker) => Promise.all(Array.from({ length: 32 }, (_, i) => POOL.run({ kind: 'call', module: url, fn: 'cardRun', args: [i, 'sloppy0.1', picker, BLD30, 50] })));
+  // 83절: 32 → 64판 — 정밀이 시드 0~31에서 띠 아래 0.5(11.3 · 띠 14.8~16.1), 32~63에서는 띠 안(정밀 11.4 · 폭발 11.7 · 탄막 13.4) — 32판 가장자리가 시드 흔들림이었다
+  const run = (picker) => Promise.all(Array.from({ length: 64 }, (_, i) => POOL.run({ kind: 'call', module: url, fn: 'cardRun', args: [i, 'sloppy0.1', picker, BLD30, 50] })));
   const names = Object.keys(BUILDS);
   const rs = await Promise.all(names.map((k) => run(BUILDS[k])));
   const m = Object.fromEntries(names.map((k, i) => [k, mean(rs[i].map((r) => r.bosses))]));
@@ -6465,4 +6466,67 @@ test('82절 — 몰이 줄 사이 rowT초(발판 위 속도 35m/s까지 × rowT,
     }
   }
   assert.ok(bld > 0, '몰이가 나온 개편 판');
+});
+
+/* ---------- 83절(67.2 남은 것): 셔터 · 땅굴 좀비 · 보스 드럼통 굴리기 · 불 뿌리기 ---------- */
+test('83절 — 셔터(15 — per초마다 open초 열려 지나가고 총알도 지나간다) · 땅굴 좀비(16 — 땅속에서는 폭발만, 분대 앞에서 들썩이고 튀어나온다) · 보스 드럼통 굴리기(13) · 불 뿌리기(18 — 예고 동안 안 탄다)', () => {
+  const T = C.TRAP3;
+  let shut = 0, mole = 0, old = 0;
+  for (let sd = 1; sd <= 40; sd++) for (const k of [14, 16, 20]) {
+    const a = C.buildSegment(sd, k, 5000, 0, 0, { bk: true, terrain: true, mul: 1 }), b = C.buildSegment(sd, k, 5000, 0, 0, null);
+    const ns = a.props.filter((p) => p.shut != null).length, nm = a.foes.filter((f) => f.elite === 'mole').length;
+    if (k < T.shutter.from) assert.equal(ns, 0);
+    if (k < T.mole.from) assert.equal(nm, 0);
+    shut += ns; mole += nm; old += b.props.filter((p) => p.shut != null).length + b.foes.filter((f) => f.elite === 'mole').length;
+  }
+  assert.ok(shut > 0 && mole > 0 && old === 0, `셔터 ${shut} · 땅굴 ${mole} · 앞 단계 판 ${old}`);
+  // 셔터: 열린 몫 = open ÷ per
+  { const p = { shut: 0.3 }; let o = 0; const N = 3000; for (let i = 0; i < N; i++) if (C.shutOpen({ t: (i / N) * T.shutter.per * 10 }, p)) o++;
+    assert.ok(Math.abs(o / N - T.shutter.open / T.shutter.per) < 0.01, `열린 몫 ${o / N}`); }
+  const mk = () => {
+    const s = C.newEndless({ seed: 31, ...BLD });
+    for (let g = 0; g < 2000 && s.phase !== 'run'; g++) C.step(s, { dir: 0 });
+    s.foes = []; s.rows = []; s.saws = []; s.spits = []; s.props = []; delete s.divs; delete s.lanes; delete s.zones; delete s.pads; delete s.flames; delete s.rocks; delete s.mines; delete s.winds;
+    s.endless.fx = {}; s.squad.n = 1000; s.squad.sp = []; s.squad.fireAcc = -99; s.squad.x = 0;
+    return s;
+  };
+  // 셔터를 지나가기: 열렸으면 그대로, 닫혔으면 벽처럼 잃는다
+  for (const open of [true, false]) {
+    const s = mk(); let ph = 0;
+    for (; ph < 1; ph += 0.01) if (C.shutOpen({ t: s.t + C.DT }, { shut: ph }) === open && C.shutOpen({ t: s.t + 0.4 }, { shut: ph }) === open) break;
+    s.props = [{ id: 9001, kind: 'door', x0: -2, x1: 2, z: s.squad.z + 1, hp: 5000, max: 5000, alive: true, hitT: -9, shut: ph }];
+    for (let i = 0; i < 20; i++) C.step(s, { dir: 0 });
+    assert.equal(1000 - s.squad.n > 0, !open, `셔터 ${open ? '열림' : '닫힘'} — 잃은 ${1000 - s.squad.n}`);
+  }
+  // 땅굴 좀비: 총알은 지나가고, 폭발은 든다
+  const foe = (s, id, x, dz, hp, e) => ({ id, kind: 'grunt', x, z: s.squad.z + dz, hp, max: hp, spd: 0, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9, ...(e ? { elite: e } : {}) });
+  { const s = mk(); const m = foe(s, 9001, 0, 20, 1000, 'mole'); s.foes = [m];
+    s.bullets = [{ x: 0, z: m.z - 0.4, d: 5, dmg: 100, hm: 1 }];
+    C.step(s, { dir: 0 }); assert.equal(m.hp, 1000, '땅속은 총알이 안 든다');
+    s.props = [{ id: 9002, kind: 'drum', x0: -0.45, x1: 0.45, z: m.z + 0.5, hp: 1, max: 1, alive: true, hitT: -9 }];
+    s.bullets = [{ x: 0, z: m.z + 0.1, d: 5, dmg: 100, hm: 1 }];
+    C.step(s, { dir: 0 }); assert.ok(m.hp < 1000 || !m.alive, '폭발은 든다'); }
+  // 튀어나오기: 분대 칸이면 hit, 옆 칸이면 멀쩡
+  for (const [x, hurt] of [[0, true], [4.4, false]]) {
+    const s = mk(); s.squad.n = 40; const m = foe(s, 9001, x, 12, 1e6, 'mole'); m.spd = 0; s.foes = [m];
+    let seen = 0; for (let i = 0; i < 120 && !m.up; i++) { C.step(s, { dir: 0 }); if (s.ev.some((e) => e.t === 'moleWarn')) seen = 1; }
+    assert.ok(seen && m.up, '들썩인 뒤 튀어나온다');
+    assert.equal(40 - s.squad.n > 0, hurt, `x ${x} 잃은 ${40 - s.squad.n}`);
+  }
+  // 불 뿌리기: 예고 동안은 안 탄다
+  { const s = mk(); s.flames = [{ id: 1, x: 0, z: s.squad.z + 20, w: 2.4, len: 44, d: 0, t: 5, T: 5, lv: 0, src: 'road', road: 1, arm: s.t + 0.5 }];   // 달리는 분대가 1초 동안 안에 있게 길게
+    for (let i = 0; i < 20; i++) C.step(s, { dir: 0 }); assert.equal(s.squad.n, 1000, '예고 동안');
+    for (let i = 0; i < 30; i++) C.step(s, { dir: 0 }); assert.ok(s.squad.n < 1000, '예고 뒤 탄다'); }
+  // 보스: 13구간부터 드럼통 굴리기, 18구간부터 불 뿌리기(패턴 배정과 따로)
+  const base = bldRun(31, 1);
+  const fight = (seg) => {
+    const t = C.restore(C.snapshot(base)); C.pickCard(t, 0); t.squad.n = 1e6;
+    for (let i = 0; i < 40000 && !t.boss; i++) { const of = C.offerOf(t); if (of) { C.pickCard(t, 0); continue; } C.step(t, C.botInput(t)); }
+    t.endless.seg = seg; t.boss.hp = t.boss.max = 1e15; const ev = {};
+    for (let i = 0; i < 60 * 20 && t.phase !== 'lost'; i++) { C.step(t, C.botInput(t)); for (const e of t.ev) ev[e.t] = (ev[e.t] || 0) + 1; }
+    return ev;
+  };
+  const e12 = fight(12), e18 = fight(18);
+  assert.ok(!e12.bossRoll && !e12.bossFire, `12구간 ${JSON.stringify([e12.bossRoll, e12.bossFire])}`);
+  assert.ok(e18.bossRoll > 0 && e18.bossFire > 0, `18구간 ${JSON.stringify([e18.bossRoll, e18.bossFire])}`);
 });
