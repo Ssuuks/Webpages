@@ -547,6 +547,51 @@ export const BOSS_PAT_UPTEXT = {
   charge: { 1: '더 자주 뛰어들어요', 2: '더 멀리 뛰어들어요' },
   wide: { 1: '내려찍을 때마다 두 칸을 넓게', 2: '넓게 찍은 뒤 안전 칸이 반대쪽으로 옮겨 한 번 더' },
 };
+/* 72절: 2회차가 가르치는 개편 판(무한모드)의 것 — 2회차의 그 레벨 L에서 처음 나오고(그 레벨에 반드시 한 번 · 45m 앞에서 이름과 한 줄),
+   그 레벨을 깨면 무한모드에도 나온다(store.learnedOf). 2회차를 다 깨면 무한모드는 예전 그대로, 2회차 레벨은 배운 것을 섞어 쓰고 3회차부터는 다 섞는다.
+   길의 것(road)은 보통 레벨(쉼 L%5 = 1 · 어려움 · 매우 어려움 빼고)에 하나씩, 보스 패턴(boss)은 보스 레벨(5의 배수)에 하나씩 — 무한모드에서 처음 나오는 구간 순서.
+   72.2 C 표에서 쉼 레벨(L11 · 26 · 31)에 걸린 셋을 보통 레벨로 옮기고 빠져 있던 도약 좀비 · 게이트 도둑을 넣었다(72.5) */
+export const LEARN = {
+  drum: { L: 2, name: '폭발 드럼통', text: () => OBSTACLES.drum.text() },
+  fork: { L: 3, name: '갈림길', text: () => '벽 숫자를 보고 골라요 — 위험한 쪽엔 보상 상자, 들어가면 옆으로 못 넘어가요' },
+  door: { L: 4, name: '장갑문', text: () => OBSTACLES.door.text() },
+  gaunt: { L: 7, name: '함정 길', text: () => '톱날 사이를 지나면 바로 세 칸 게이트 — 톱날은 좀비도 베어요(끌고 가면 갈려요)' },
+  pad: { L: 8, name: '가속 발판', text: () => '밟으면 한동안 앞으로 빨라져요(옆 빠르기는 그대로) — 오르기 전에 자리를 잡아요' },
+  bomb: { L: 9, name: '자폭 좀비', text: () => '닿으면 터져요. 쏘아 쓰러뜨리면 둘레 좀비를 함께 치지만, 바로 앞이면 병력도 잃어요 — 멀리서 쏴요' },
+  shield: { L: 12, name: '방패 정예', text: () => OBSTACLES.shield.text() },
+  roll: { L: 13, name: '굴러오는 드럼통', text: () => '드럼통이 분대 쪽으로 굴러와요 — 무리 속에서 쏘아 터뜨려요' },
+  rush: { L: 14, name: '가속 몰이', text: () => '보스 앞 게이트 줄이 가속 발판 위로 촘촘히 몰려와요 — 줄마다 옆 칸까지만 옮겨요' },
+  cart: { L: 17, name: '수레 좀비', text: () => '등에 드럼통을 진 좀비 — 쓰러지거나 닿으면 터져요(둘레 좀비도)' },
+  fire: { L: 18, name: '길의 불', text: () => '밟으면 병력이 타요 — 좀비도 타고, 얼음은 녹고, 드럼통은 터져요' },
+  maze: { L: 19, name: '칸막이 미로', text: () => '칸막이로 세 칸 — 열린 곳(초록)에서만 옆 칸으로, 토막 끝마다 칸마다 게이트' },
+  leap: { L: 22, name: '도약 좀비', text: () => '가까이 오면 웅크렸다가 분대 쪽으로 뛰어들어요 — 웅크릴 때 옆으로' },
+  heal: { L: 23, name: '치유 좀비', text: () => '둘레 좀비의 체력을 채워요 — 먼저 쏴요' },
+  rock: { L: 24, name: '낙석', text: () => '그림자가 생기면 곧 돌이 떨어져요 — 옆 칸으로(거구 · 드럼통도 깔려요)' },
+  hide: { L: 27, name: '늦게 보이는 길', text: () => '갈림길 위험한 쪽 숫자가 가까이 가야 보여요 — 대신 보상이 커요' },
+  luck: { L: 28, name: '행운 길', text: () => '세 칸 끝 ? 상자 셋(꽝 · 중 · 대) — 하나만 열려요' },
+  firez: { L: 29, name: '불 좀비', text: () => '걸어오며 뒤에 불을 남겨요(쓰러진 자리에도) — 불길 옆으로' },
+  thief: { L: 32, name: '게이트 도둑', text: () => '가장 좋은 덧셈 칸 앞에 서서 칸을 빨아 먹어요 — 다가가기 전에 쏴요' },
+  shutter: { L: 33, name: '셔터', text: () => '한 칸을 막은 장갑문이 잠깐씩 열려요 — 열릴 때 지나가거나 부숴요' },
+  mole: { L: 34, name: '땅굴 좀비', text: () => '땅속으로 곧게 기어 와요(땅속에선 폭발만 들어요) — 흙이 들썩이면 비켜요' },
+  mine: { L: 37, name: '지뢰 줄', text: () => '길을 가로지르는 지뢰 줄, 빈틈은 하나 — 좀비가 먼저 밟거나 폭발에 터져요' },
+  wind: { L: 38, name: '옆바람 판', text: () => '길 전체를 옆으로 밀어요 — 바람 반대쪽으로 버텨요' },
+  cannon: { L: 39, name: '대포 좀비', text: () => '멀리서 포탄을 쏴요 — 빨간 고리가 생긴 자리에서 비켜요' },
+  overlap: { L: 42, name: '겹침', text: () => '함정 둘이 맞물려 나와요 — 불 + 드럼통 · 지뢰 + 무리 · 바람 + 톱날 · 셔터 + 수레 · 낙석 + 도둑' },
+  ice: { L: 43, name: '얼음 좀비', text: () => '총알이 덜 들고, 쓰러지면 둘레 좀비를 얼려 느리게 해요 — 얼어붙은 좀비는 폭발에 깨져요' },
+  volley: { L: 5, boss: true, name: BOSS_PAT.volley.name, text: () => BOSS_PAT.volley.text() },
+  charge: { L: 10, boss: true, name: BOSS_PAT.charge.name, text: () => BOSS_PAT.charge.text() },
+  line: { L: 15, boss: true, name: BOSS_PAT.line.name, text: () => BOSS_PAT.line.text() },
+  wide: { L: 20, boss: true, name: BOSS_PAT.wide.name, text: () => BOSS_PAT.wide.text() },
+  double: { L: 25, boss: true, name: BOSS_PAT.double.name, text: () => BOSS_PAT_UPTEXT.slam[1] },
+  king: { L: 30, boss: true, name: '대왕 문턱', text: () => '체력 3/4 · 1/2 · 1/4마다 숨을 고르고 패턴을 바꿔요 — 숨 고를 때가 기회' },
+  drumroll: { L: 35, boss: true, name: BOSS_PAT.drumroll.name, text: () => BOSS_PAT.drumroll.text() },
+  firespray: { L: 40, boss: true, name: BOSS_PAT.firespray.name, text: () => BOSS_PAT.firespray.text() },
+};
+export const LEARN_IDS = Object.keys(LEARN);
+/* 72절: 적 변이가 쓰는 것(그것을 배우기 전에는 그 변이가 안 나온다 — 무리 · 독안개 · 겹벽 · 톱날 길은 1회차가 가르친 것만 쓴다) */
+export const MUT_NEED = { armor: 'shield', rush: 'leap', rage: 'volley', hurry: 'pad', night: 'hide', thieves: 'thief', rollroad: 'roll', fireroad: 'fire', minefield: 'mine', tunnel: 'mole' };
+/* 2회차 레벨 L에서 새로 배우는 것(없으면 null) */
+export const learnAtLevel = (L) => LEARN_IDS.find((id) => LEARN[id].L === L) || null;
 /* 각성·숙련 배수(개편 판 — 18.4): Lv5까지 1, Lv6~10은 레벨마다 +15%(Lv10에 2차 진화), Lv10 위(숙련)는 레벨마다 +10% 더(BUILD.mastery — 21.10) — 곱하지 않고 더한다 */
 /* 75절(66.6) 레벨 접기 — 개편 판: 카드 한 장이 표의 레벨을 FOLD 차례로 올린다(새 Lv1 · 2 · 3(진화) · 4 · 5 · 6(2차 진화) = 표 Lv1 · 3 · 5 · 7 · 8 · 10, 그 위는 +1).
    표 · 식은 그대로라 능력의 순서와 Lv5 · Lv10의 값이 안 바뀌고, 한 장의 몫만 커진다(Lv1 → 2차 진화가 카드 아홉 장 → 다섯 장). 화면은 lvShow로 새 레벨을 보인다 */

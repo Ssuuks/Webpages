@@ -11,13 +11,13 @@ import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
 import {
   load, save, wipe, normalize, probe, storageMode, keepBackup, readBackup, UPGRADES, upgCost, totalStars, seen, SAVE_V,
-  prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin,
+  prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin, learnedOf,
 } from './store.js';
 import { saveRun, loadRun, clearRun, encodeBackup, decodeBackup } from './save.js';
 import { PATCH } from './patch.js';
 import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
 import { HEROES, HERO_IDS, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, PETS, PET_IDS, PET_MAX_LV, petCost, EGG, SHARD_COIN, petSpareShards, openEgg, openEggs, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
-  FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
+  FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
 } from './insight.js';
@@ -1969,7 +1969,9 @@ function prepareEndless() {
   run.start = start2;
   const hold = [...(sup.relic ? [sup.relic] : []), ...(testUnl.hold || [])];
   run.fin = { fire: finLv(data, 'fire'), def: finLv(data, 'start') };   // 최종 강화(57.7 — 무한모드에만): 화력 · 방호(시작 병력 칸)
-  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), build: 2, ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
+  // 72절(B1): 무한모드에는 2회차에서 배운 것만(2회차를 다 깼거나 시험 주소면 null — 다)
+  const learn = endlessParam ? null : learnedOf(data);
+  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), build: 2, ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
   lv = levelOfSeg();
   run.L = s.L;
   par = 0;
@@ -2976,6 +2978,8 @@ let tipFirst = false;   // 지금 떠 있는 안내가 first(다가오는 것) �
 /* first: 다가오는 것을 알리는 안내(처음 보는 장애물 — 45m 앞에서 와서, 밀린 안내 뒤에 서면 지나간 뒤에 뜬다). 줄에서 다른 first 안내 뒤·보통 안내 앞에 서고(같은 틱에 둘이 와도 온 차례대로),
    떠 있는 안내가 TIP_CUT ms(그것도 first 안내면 TIP_CUT_FIRST ms — 한 줄을 읽을 만큼) 넘게 보였으면 그것을 일찍 내리고 뜬다(장애물 둘이 한꺼번에 와도 둘째가 닿기 전에) */
 const TIP_SHOW = 3200, TIP_CUT = 1200, TIP_CUT_FIRST = 2000;
+/* 72절: 2회차가 가르치는 것마다, 같은 것을 무한모드에서 따로 알리는 안내 키(그것을 이미 봤으면 'learn' 안내는 짧게 — 봤다면 다시 안 띄운다) */
+const LEARN_TIP = { drum: ['obs-drum'], door: ['obs-door'], shield: ['obs-shield'], fork: ['fork'], gaunt: ['gaunt'], pad: ['pad'], bomb: ['bomb'], maze: ['mazeLane2'], luck: ['luckLane2'], hide: ['forkHidden'], leap: ['leap'], thief: ['thief'] };
 function tip(key, text, first = false, head = '', icon = '') {
   if (data.tips[key] || tipQueue.some((t) => t.key === key)) return;
   const t = { key, text, first, head, icon };
@@ -3097,7 +3101,7 @@ function handleEvents(ev) {
         else if (!data.tips.mazeLane2) tip('mazeLane2', '칸막이 미로! 칸막이 안에서는 제 칸에만 있어요(좀비도 못 넘어와요). 토막이 바뀌는 곳마다 칸막이 한 곳이 아주 잠깐만 열려요(짧은 초록) — 미리 그쪽 칸막이에 붙어 있다가 열리는 순간 건너요. 들어갈 때 칸을 잘 고르세요.', true, '칸막이 미로');   // 59절: 열린 곳이 4m로 — 예전 글(mazeLane)을 본 사람에게도 한 번 더
         else toast('칸막이 미로 — 초록은 아주 짧아요, 미리 붙어 있다가 건너요', 1600);
         break;
-      case 'zone': if (s && s.endless) showZone(e); break;   // 46.3
+      case 'zone': if (s && (s.endless || s.cyc >= 2)) showZone(e); break;   // 46.3 · 72절: 2회차부터의 캠페인 판에도(함정 길 · 몰이 · 칸막이 · 행운 길)
       case 'boost':   // 46.1 가속 발판
         sfx.power(1); vibe(15);
         if (!data.tips.pad) tip('pad', '가속 발판! 밟으면 앞으로 훨씬 빨리 달려요. 옆으로 움직이는 빠르기는 그대로라 톱날을 비키고 게이트를 고를 틈이 짧아요. 노란 점선이 끝나면 원래 속도로 돌아와요.', true, '가속 발판');
@@ -3198,6 +3202,16 @@ function handleEvents(ev) {
           if (peek) toast(`갈림길 · ${peek}`, 2000);
         }
         if (e.pad && !peek) setTimeout(() => toast('위험한 쪽에 가속 발판 — 깰 시간이 짧아요', 1500), 900);   // 46.5
+        break;
+      }
+      case 'learn': {
+        // 72절: 2회차 레벨이 가르치는 무한모드의 것(45m 앞 — 그 판에서 처음 나오는 자리). 처음엔 멈추고 한 줄 설명, 무한모드에서 같은 안내를 이미 봤으면 짧게만
+        const Ln = LEARN[e.id];
+        if (!Ln || data.tips['learn-' + e.id]) break;
+        const rel = LEARN_TIP[e.id] || [];
+        if (rel.some((k) => data.tips[k])) { data.tips['learn-' + e.id] = 1; save(data); toast(`새로 배우는 것 · ${Ln.name}`, 1600); break; }
+        tip('learn-' + e.id, `${Ln.name} — ${Ln.text()}`, true, '새로 배우는 것');
+        for (const k of rel) data.tips[k] = 1;   // 같은 것의 무한모드 안내(갈림길 · 함정 길 · 가속 발판 …)는 다시 띄우지 않는다
         break;
       }
       case 'obstacle': {
