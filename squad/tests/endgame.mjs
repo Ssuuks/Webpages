@@ -2760,23 +2760,61 @@ test('회차 레벨: 배치는 1회차와 같은 흐름(72절 — 1회차 청크
 
 test('회차 표(cyctable.js)는 실제 보정과 같다(1회차 표·규칙을 바꾸면 node squad/tools/cyctable.mjs 로 다시 만든다) — 표본', () => {
   assert.equal(CYC.sim, C.SIM);
-  for (const c of [2, 3]) {
+  for (const c of [2, 3, 4]) {
     assert.equal(Object.keys(CYC.cycles[c].levels).length, 60);
-    for (const L of c === 2 ? [3, 27, 40] : [12, 55]) {
-      const lv = C.calibrateLevel(L, C.CAL_TRIES, C.keepAttempt(L), c, false);
+    for (const L of c === 2 ? [3, 27, 40] : c === 3 ? [12, 55] : [33]) {
+      const lv = C.calibrateLevel(L, C.CAL_TRIES, C.cycKeep(L, c), c, false);
       for (const f of C.CAL_FIELDS) assert.deepEqual(lv[f], CYC.cycles[c].levels[L][f], `${c}회차 L${L} ${f}`);
     }
   }
 });
 
-test('표가 없는 회차(4회차부터)는 그 자리에서 보정된다 — 기준 봇은 그 회차의 기대 강화로 이긴다', () => {
-  for (const L of [1, 8, 25, 50]) {
-    const lv = C.prepareLevel(L, 4);
-    assert.ok(!lv.failed && lv.fast && lv.cycle === 4 && lv.bossHp > 0);
-    const s = C.newGame(lv, C.expectLoadout(L, 4));
-    while ((s.phase === 'run' || s.phase === 'arena') && s.tick < 15000) C.step(s, C.botInput(s));
-    assert.equal(s.phase, 'won', `4회차 L${L}`);
+test('회차의 별 셋 문턱(72.6): 2회차는 par의 95%, 3회차부터 100% — 별 둘 문턱과 1회차는 그대로', () => {
+  // 회차에서는 사람이 남기는 병력이 par에 더 가까워(이긴 판의 남은 병력 / par 중앙값 보통 1회차 0.79 · 3회차 0.91) 1회차 문턱이면 별 셋이 너무 흔하다
+  const par = 1000;
+  for (const tag of ['', 'rest', 'hard', 'super']) {
+    const g = (c) => C.starGoals(par, c > 1 ? { params: { tag }, cycle: c } : { params: { tag } });
+    assert.equal(g(1).three, Math.round(par * C.STARS[tag].three), `1회차 ${tag}`);
+    assert.equal(g(2).three, Math.round(par * C.STARS_CYC[2]), `2회차 ${tag}`);
+    for (const c of [3, 4, 9]) assert.equal(g(c).three, Math.round(par * C.STARS_CYC[3]), `${c}회차 ${tag}`);
+    for (const c of [1, 2, 3, 9]) assert.equal(g(c).two, Math.round(par * C.STARS[tag].two), `${c}회차 ${tag} 별 둘`);
   }
+  assert.ok(C.STARS_CYC[2] > C.STARS[''].three && C.STARS_CYC[3] >= C.STARS_CYC[2]);
+  // 판이 싣는 lv.cycle로 고른다(화면 · 결과가 쓰는 그 lv)
+  const lv = C.prepareLevel(12, 3);
+  assert.equal(C.starGoals(lv.par, lv).three, Math.max(3, Math.round(lv.par * C.STARS_CYC[3])));
+  assert.equal(C.starsFor(lv.par, Math.round(lv.par * 0.95), true, lv), 2, '3회차는 par의 95%면 별 둘');
+  assert.equal(C.starGoals(C.prepareLevel(12).par, C.prepareLevel(12)).three, Math.max(3, Math.round(C.prepareLevel(12).par * C.STARS[''].three)), '1회차 그대로');
+});
+
+test('4회차부터는 4회차 표(72.6 — 기대 강화가 최종 상한에서 멈추고 배치 · 대왕 패턴 순서도 3회차의 것이라 회차마다 같은 레벨), 표가 없으면 그 자리에서 보정된다', () => {
+  const fin = (lv, c) => {
+    const s = C.newGame(lv, C.expectLoadout(lv.L, c));
+    while ((s.phase === 'run' || s.phase === 'arena') && s.tick < 15000) C.step(s, C.botInput(s));
+    return [s.phase, s.tick, s.squad.n, C.stateHash(s)];
+  };
+  // 5 · 9회차 레벨 = 4회차 레벨(표의 칸 · 배치 · 판 — 다른 것은 lv.cycle뿐)
+  for (const L of [8, 30, 41]) {
+    const a = C.prepareLevel(L, 4), b = C.prepareLevel(L, 9);
+    assert.ok(!a.fast && !a.failed && a.cycle === 4 && b.cycle === 9 && a.bossHp > 0);
+    assert.deepEqual(a.attempt, CYC.cycles[C.CYC_TOP].levels[L].attempt);
+    for (const f of C.CAL_FIELDS) assert.deepEqual(b[f], a[f], `L${L} ${f}`);
+    assert.deepEqual(b.plan, a.plan);
+    assert.deepEqual(fin(b, 9), fin(a, 4), `L${L}: 9회차 판 = 4회차 판`);
+  }
+  // 배치는 3회차와 같다(숫자만 회차의 힘만큼)
+  for (const L of [12, 30, 47]) assert.equal(C.buildLevel(L, 1, false, 4).plan.join(), C.buildLevel(L, 1, false, 3).plan.join());
+  // 표에 4회차가 없으면 예전처럼 그 자리에서 보정 — 3회차 표의 배치를 먼저 보고, 기준 봇은 그 회차의 기대 강화로 이긴다
+  const T = C.cycTable();
+  try {
+    C.useCyc({ sim: T.sim, cycles: { 2: T.cycles[2], 3: T.cycles[3] } });
+    for (const L of [1, 8, 25, 50]) {
+      const lv = C.prepareLevel(L, 5);
+      assert.ok(!lv.failed && lv.fast && lv.cycle === 5 && lv.bossHp > 0);
+      assert.equal(C.cycKeep(L, 5), T.cycles[3].levels[L].attempt);
+      assert.equal(fin(lv, 5)[0], 'won', `5회차 L${L}(표 없음)`);
+    }
+  } finally { C.useCyc(T); }
 });
 
 test('회차 난이도(합격 기준): 2·3회차의 기대 강화를 단 사람 흉내 봇의 첫 시도 승률은 태그별로 1회차와 비슷하다(±5%p 목표, 표본 오차까지 ±13%p 안)', async (t) => {

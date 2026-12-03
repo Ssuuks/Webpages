@@ -1742,7 +1742,8 @@ export function buildLevel(L, attempt = 0, bare = false, cycle = 1) {
 }
 function buildLevel0(L, attempt, bare, cycle, C) {
   const p = levelParams(L);
-  const cs = C ? hash(VERSION, 'camp', cycle, p.L, attempt) : 0;
+  // 4회차부터는 3회차와 같은 배치(섞는 세기 · 아는 것이 같다 — 숫자만 회차의 힘만큼): 4회차 표 · 그 자리 보정이 3회차 표의 배치를 먼저 본다(cycKeep)
+  const cs = C ? hash(VERSION, 'camp', Math.min(cycle, 3), p.L, attempt) : 0;
   // 72절: 무한모드 지형의 문턱을 k(구간 번호 자리)로 — 2회차는 아는 것만(kn). 가속 몰이(보스 바로 앞 빠른 게이트 줄)는 보통 · 쉼 레벨에만 —
   // 어려움 · 매우 어려움은 사람 흉내 무리로 보스를 맞추는데(pop), 몰이의 운이 경기장 병력을 갈라 집중한 사람과 산만한 사람의 차이를 지웠다(72.6)
   if (C) {
@@ -4950,7 +4951,8 @@ export function cycBoss(s) {
   if (teach && teach !== 'king') return { pats: [{ k: teach, up: 0 }], king: false };
   if (tag === 'super' && knS(s, 'king')) {
     let sp = BUILD.bossPat.order.filter((k) => k !== 'slam' && knS(s, k)).concat(['drumroll', 'firespray'].filter((k) => knS(s, k)));
-    if (!teach) sp = shuffle({ rs: hash(VERSION, 'cycKing', s.cyc, L) }, sp);   // 대왕을 처음 가르치는 L30은 1바퀴 순서 그대로, 그 뒤는 레벨마다 섞는다(문턱 셋이라 넷까지만 나온다)
+    // 대왕을 처음 가르치는 L30은 1바퀴 순서 그대로, 그 뒤는 레벨마다 섞는다(문턱 셋이라 넷까지만 나온다). 4회차부터는 3회차의 순서(배치처럼 — prepareCycle)
+    if (!teach) sp = shuffle({ rs: hash(VERSION, 'cycKing', Math.min(s.cyc, 3), L) }, sp);
     return { pats: [{ k: 'slam', up: knS(s, 'double') ? 1 : 0 }, ...sp.map((k) => ({ k, up: 0 }))], king: true };
   }
   const pool = CYC_BOSS.rot.filter((k) => knS(s, k));
@@ -6218,18 +6220,26 @@ export function prepareLevel(L, cycle = 1) {
   cache.set(key, lv);
   return lv;
 }
-/* 회차 c(2부터)의 레벨: 회차 표(cyctable.js — 2·3회차)가 있으면 그대로, 없으면(그 뒤 회차) 처음 열 때 그 자리에서 보정한다 —
-   배치는 1회차 표의 것을 먼저 보고(같은 레벨), 어려운 레벨의 보스는 H* × 표의 '체력/H*' 중앙값(L121+와 같은 빠른 길, lv.fast) */
+/* 회차 c(2부터)의 레벨: 회차 표(cyctable.js — 2 · 3 · 4회차)대로. 4회차부터는 회차마다 같은 레벨이라(기대 강화가 최종 상한 30단계 · Lv9에서 멈추고,
+   배치 · 대왕 패턴 순서도 3회차의 것 — buildLevel0 · cycBoss) 4회차 표를 쓴다(CYC_TOP). 72절 전에는 4회차부터 레벨을 처음 열 때 그 자리에서
+   보정했는데, 72절의 회차 배치는 그 빠른 길(배치 검사의 보스 올리기 없음)에서 서 있기 검사를 자주 못 넘어 배치를 거듭 보정했다(휴대폰에서 몇 초).
+   표가 없으면(SIM이 다르면) 예전처럼 그 자리에서 보정한다 — 배치는 cycKeep(4회차부터는 3회차 표의 배치)를 먼저 본다 */
+export const CYC_TOP = 4;
+export function cycKeep(key, c) {
+  const t = c > 3 && CYCT && CYCT.sim === SIM && CYCT.cycles && CYCT.cycles[3];
+  const e = t && t.levels && t.levels[key];
+  return e ? e.attempt : keepAttempt(key);
+}
 function prepareCycle(key, c) {
   const ck = `${c}:${key}`;
   if (cache.has(ck)) return cache.get(ck);
-  const T = CYCT && CYCT.sim === SIM && CYCT.cycles && CYCT.cycles[c];
+  const T = CYCT && CYCT.sim === SIM && CYCT.cycles && CYCT.cycles[Math.min(c, CYC_TOP)];
   const pre = T && T.levels && T.levels[key];
   let lv;
   if (pre) {
     lv = buildLevel(key, pre.attempt, !!pre.bare, c);
     for (const f of CAL_FIELDS) lv[f] = pre[f];
-  } else lv = calibrateLevel(key, RUNTIME_TRIES, keepAttempt(key), c, true);
+  } else lv = calibrateLevel(key, RUNTIME_TRIES, cycKeep(key, c), c, true);
   cache.set(ck, lv);
   return lv;
 }
@@ -6351,8 +6361,8 @@ export function standStillLoses(lv) {
    무리·지킨 줄·몰이가 가까이 몰린 배치는 집중한 사람(on)의 도달률이 20~70%까지 떨어졌다(L43·44·47·58·49·27 — 같은 판을 기준 봇은 늘 넘고, 보스 체력으로는 못 고친다).
    임계값은 SIM 10 표 L5~60(레벨마다 64판)의 도달률 분포에서 벽과 보통 사이의 빈 틈(일반: 73% ↔ 88%, 쉼: 67% ↔ 84%)에 둔다 —
    on 집중한 사람, sl3 산만한 사람(산만한 사람은 원래 더 못 가므로 낮게). 어려움·매우 어려움은 경기장 전 실패가 목표라(L15+ 30% 이상) 보지 않는다.
-   L5~POP_MAX의 일반·쉼 레벨 — 1회차와 회차 표(2·3회차: 72절부터 무한모드의 길의 것이 섞여 1회차 배치와 다르다 — 그 회차의 기대 강화로 잰다).
-   그 자리에서 보정하는 레벨(4회차부터)은 휴대폰에서 느려지지 않게 건너뛴다 */
+   L5~POP_MAX의 일반·쉼 레벨 — 1회차와 회차 표(2·3·4회차: 72절부터 무한모드의 길의 것이 섞여 1회차 배치와 다르다 — 그 회차의 기대 강화로 잰다).
+   그 자리에서 보정하는 레벨(1회차 L121+ · 회차 표가 없을 때)은 휴대폰에서 느려지지 않게 건너뛴다(4회차부터는 4회차 표 — CYC_TOP) */
 export const WALL = { normal: { on: 0.82, sl3: 0.45 }, rest: { on: 0.9, sl3: 0.78 } };
 export const WALL_FROM = 5;
 export const WALL_K = 48;
@@ -6657,16 +6667,21 @@ export function parFor(lv, start = START_N, fire = 0, hero = null, pet = null, a
 
 /* 별: 이기면 1개, 기준 병력(par)의 STAR_TWO 이상이면 2개, STAR_THREE 이상이면 3개.
    문턱은 기대 강화의 sloppy0.1이 이긴 판 중 3★ 25-45%, 2★ 이상 60-80%가 되게 bench로 맞췄다(par는 스킬 없는 기준 봇 그대로).
-   lv를 주면 그 레벨 태그의 문턱을 쓴다(없으면 일반 레벨 문턱) */
+   lv를 주면 그 레벨 태그의 문턱을 쓴다(없으면 일반 레벨 문턱).
+   STARS_CYC(72.6): 회차에서는 사람이 남기는 병력이 par에 더 가깝다(집중한 사람이 이긴 판의 남은 병력 / par 중앙값 보통 1회차 0.79 · 3회차 0.91) —
+   1회차 문턱이면 3회차 보통 · 쉼에서 이긴 판의 절반 넘게 별 셋이라, 별 셋 문턱만 회차마다 올려 1회차와 비슷한 비율로(2회차 95% · 3회차부터 100%) */
 export const STARS = {
   '': { two: 0.55, three: 0.9 },
   rest: { two: 0.55, three: 0.9 },
   hard: { two: 0.55, three: 0.9 },
   super: { two: 0.55, three: 0.9 },
 };
+export const STARS_CYC = { 2: 0.95, 3: 1 };
 export function starGoals(par, lv) {
   const st = STARS[(lv && (lv.tag ?? (lv.params && lv.params.tag))) || ''] || STARS[''];
-  return { two: Math.max(2, Math.round(par * st.two)), three: Math.max(3, Math.round(par * st.three)) };
+  const c = (lv && lv.cycle) || 1;
+  const three = c > 1 ? STARS_CYC[Math.min(c, 3)] : st.three;
+  return { two: Math.max(2, Math.round(par * st.two)), three: Math.max(3, Math.round(par * three)) };
 }
 export function starsFor(par, n, won, lv) {
   if (!won) return 0;

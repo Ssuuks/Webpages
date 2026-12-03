@@ -1502,7 +1502,7 @@ const prepBiome = (L) => { if (renderer.prepBiome) renderer.prepBiome(biomeOf(Ma
 /* 레벨·영웅·강화로 이번 판을 준비하고 카드 뒤에 출발 장면을 깐다 */
 function prepareRun(L) {
   prepBiome(L);   // 카드가 떠 있는 동안 굽는다(보스까지는 30초 넘게 남는다)
-  lv = prepareLevel(L, runCycle);   // 회차 표가 없는 회차(4회차부터)는 여기서 그 자리 보정이 돈다('준비 중…')
+  lv = prepareLevel(L, runCycle);   // 회차 표가 없을 때(표의 SIM이 다를 때 — 4회차부터는 4회차 표)는 여기서 그 자리 보정이 돈다('준비 중…')
   const hero = heroForRun(L, runCycle);
   const base = START_N + 2 * upgOf('start');
   const fire = upgOf('fire');
