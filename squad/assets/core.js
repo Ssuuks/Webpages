@@ -3958,6 +3958,7 @@ export const PET_CRIT = 2;
 export const PET_FAR = 1.5;
 export const PET_WIDE = 1.5;
 export const PET_CHEER = 0.3;
+export const PET_CHEER_DUR = 3;   // 92절: 캠페인에서 불도롱뇽과 함께면 영웅 스킬 길이 ×(1 + DUR × 발동 확률) — 만렙(50%) 2.5배
 export const PET_CHEER_CD = 4;   // 무한모드: '기운 내'가 한 번 차면 이만큼 쉰다
 export const PET_CHEER_E = 0.2;   // 무한모드의 '기운 내' 한 번(캠페인은 PET_CHEER) — 쉬는 시간과 함께 게이지가 초당 많아야 5%p 더 찬다(기본 충전 16초 ≈ 초당 6%p)
 export const PET_FAR_AVG = 0.5;
@@ -5114,6 +5115,7 @@ function castHero(s) {
   h.charge = 0;
   h.T = h.id === 'mungchi' && fxOf(s) && comboOn(s, 'rapidMungchi') ? H.skill.dur + (comboV('rapidMungchi', !!bldOf(s)) - H.skill.dur) * comboK(s, 'rapidMungchi') : H.skill.dur;   // 긴 나팔(속사 + 뭉치)
   const B = s.endless && s.endless.bld;
+  { const pc = !s.endless && petBy(s, 'cheer'); if (pc) h.T *= 1 + PET_CHEER_DUR * petP(pc.id, pc.lv); }   // 92절(캠페인): 불도롱뇽 '기운 내' — 스킬이 발동 확률의 DUR배만큼 오래(처치가 드물어 게이지 몫만으로는 약했다)
   h.act = h.T;
   h.shot = 0;
   s.stats.heroUses++;
