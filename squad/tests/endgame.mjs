@@ -2967,6 +2967,12 @@ test('펫 효과: 크리티컬 2배, 멀리 쏘기는 사거리 1.5배, 넓게 �
   const cheer = petRun(30, { id: 'newt', lv: 10 });
   const base = petRun(30, null);
   assert.ok(cheer.s.pet.procs > 0 && cheer.s.stats.heroUses >= base.s.stats.heroUses);
+  // 92절: 캠페인에서 불도롱뇽과 함께면 영웅 스킬이 발동 확률의 PET_CHEER_DUR배만큼 오래(만렙 50% → 2.5배)
+  const skT = (pet) => { const s = mk(pet); s.hero.charge = 1; for (let i = 0; i < 5 && !(s.hero.act > 0); i++) C.step(s, { dir: 0, tx: null, skill: true }); return s.hero.T; };
+  const dur = R.HEROES.mungchi.skill.dur;
+  assert.ok(Math.abs(skT(null) - dur) < 1e-9);
+  assert.ok(Math.abs(skT({ id: 'newt', lv: 10 }) - dur * (1 + C.PET_CHEER_DUR * R.petP('newt', 10))) < 1e-9);
+  assert.ok(Math.abs(skT({ id: 'fox', lv: 10 }) - dur) < 1e-9, '다른 펫은 그대로');
   // 줍줍: 판이 끝날 때 한 번 굴린다 — 터지면 코인 두 배
   let doubled = 0;
   for (let k = 0; k < 40; k++) {
@@ -6602,6 +6608,24 @@ test('88절 — 작렬 2차 진화(표 Lv10) 큰 유폭: 거구 · 정예가 죽
   assert.ok(run(10, 'brute') > 0, '거구 · Lv10');
   assert.equal(run(10, 'grunt'), 0, '졸개');
   assert.equal(run(8, 'brute'), 0, '2차 진화 전');
+});
+
+/* ---------- 91절: 관통 · 빙결의 보스 몫 ---------- */
+test('91절 — 개편 판: 빙결탄에 맞은 보스는 걸음 · 공격 간격이 느려지고(FROST_BOSS), 관통 · 빙결 Lv3+는 보스 피해 몫(FX_BOSS — 빙결은 느려진 보스에게만)', () => {
+  const s = C.newEndless({ seed: 31, ...BLD });
+  s.endless.fx = { frost: 3 };
+  const b = { slowT: s.t + 1 };
+  assert.ok(Math.abs(C.bossChill(s, b) - (1 - R.FROST_BOSS.k * R.fx2Val('frost', 3).slow)) < 1e-9);
+  assert.equal(C.bossChill(s, { slowT: s.t - 1 }), 1, '느려지지 않은 보스');
+  const old = C.newEndless({ seed: 31, ...UP10 });
+  old.endless.fx = { frost: 3 };
+  assert.equal(C.bossChill(old, b), 1, '앞 단계 판은 그대로');
+  const k = (F, slow) => C.fxBossK(s, { slowT: slow ? s.t + 1 : s.t - 1 }, F);
+  assert.equal(k({ pierce: 2, frost: 2 }, true), 1, 'Lv3 전에는 없다');
+  assert.ok(Math.abs(k({ pierce: 3 }, false) - (1 + R.FX_BOSS.pierce * R.awk(3))) < 1e-9);
+  assert.equal(k({ frost: 6 }, false), 1, '빙결은 느려진 보스에게만');
+  assert.ok(Math.abs(k({ frost: 6 }, true) - (1 + R.FX_BOSS.frost * R.awk(6))) < 1e-9);
+  assert.ok(R.fx2Text('pierce', 3).includes('보스 피해') && R.fx2Text('frost', 3).includes('느려진 보스') && R.fx2Text('frost', 1).includes('보스도'));
 });
 
 /* ---------- 90절: 플레이 기록 이름 — 새 함정 · 적 ---------- */

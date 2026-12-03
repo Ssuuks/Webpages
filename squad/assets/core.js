@@ -4919,7 +4919,7 @@ function bossLoss(s, a, k) {
   return Math.max(a, Math.ceil(BOSS_FLOOR[k] * s.bossRef));
 }
 /* 91절: 관통 · 빙결의 보스 몫(개편 판 Lv3+ — 속사의 보스 ×(1 + 0.3a)처럼): 관통탄은 보스 갑옷 틈을 뚫어 ×(1 + pierce × a), 빙결탄은 느려진 보스가 ×(1 + frost × a) 더 받는다 */
-function fxBossK(s, bo, F) {
+export function fxBossK(s, bo, F) {
   if (!F) return 1;
   let k = 1;
   if (F.pierce >= 3) k *= 1 + FX_BOSS.pierce * awk(F.pierce);
@@ -4927,7 +4927,7 @@ function fxBossK(s, bo, F) {
   return k;
 }
 /* 91절: 빙결탄에 맞은 보스(개편 판)는 걸음 · 공격 간격이 ×(1 − FROST_BOSS × 느려지는 몫) */
-const bossChill = (s, b) => (b.slowT > s.t && s.endless && s.endless.bld && s.endless.fx && s.endless.fx.frost ? 1 - FROST_BOSS.k * fx2Val('frost', s.endless.fx.frost).slow : 1);
+export const bossChill = (s, b) => (b.slowT > s.t && s.endless && s.endless.bld && s.endless.fx && s.endless.fx.frost ? 1 - FROST_BOSS.k * fx2Val('frost', s.endless.fx.frost).slow : 1);
 function bossUpdate(s, R) {
   const q = s.squad;
   const b = s.boss;
