@@ -6363,6 +6363,7 @@ test('79절 — 구조 변이: 방패 무리 · 도약 떼 · 분노한 보스(�
   if (ctl.pads && ctl.pads.length) assert.ok(Math.abs(hu.pads[0].mul - ctl.pads[0].mul - R.MUTATIONS.hurry.v[0]) < 1e-9, '급한 길');
   const nt = withMut(['night']);
   assert.ok((nt.divs || []).every((d) => d.hidden) && nt.props.filter((p) => p.kind === 'wall').every((p) => p.hide === true), '밤길');
+  assert.ok(nt.rows.filter((r) => r.src === 'gate').length > 0 && nt.rows.filter((r) => r.src === 'gate').every((r) => r.hide === true), '밤길 — 게이트 숫자도');
   // 분노한 보스: 보통 보스도 패턴 둘
   const rg = withMut(['rage']);
   assert.ok(C.bossPatsAt(rg, 2).length === 2 && C.bossPatsAt(ctl, 2).length === 1, '패턴 +1');

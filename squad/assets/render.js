@@ -1908,6 +1908,7 @@ export function createRenderer(cvs) {
     post(c0.x0);
     for (const c of row.cells) post(c.x1);
     const bump = time - (tickAt.get(row.id) ?? -9) < 0.06 ? 1 : 0;
+    const dark = hideNum(s, row);   // 밤길(변이): 게이트 숫자도 벽 · 문처럼 hideDistOf m 안에서야
     for (let i = 0; i < row.cells.length; i++) {
       const c = row.cells[i];
       const st = cellStyle(c);
@@ -1963,10 +1964,11 @@ export function createRenderer(cvs) {
       ctx.fillStyle = sel ? '#FFFFFF' : pumped ? (s.hero && s.hero.id === 'mungchi' && s.hero.act > 0 && c.op === 'add' && !(s.endless && s.endless.bld) ? GOLD_BULLET : '#FFFFFF') : st.line;
       trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, sel ? 2 : 1);
       const mx = (face.ax + face.bx) / 2, my = (face.ay + face.dy) / 2 - bump;
-      cellLabel(c, st, mx, my, pw, ph, sel);
+      if (dark) { const big = ph >= 26 && pw >= 20; font.draw(ctx, '?', mx, my, { size: big ? 'big' : '', scale: big ? 2 : 1, fill: '#FFFFFF', out: st.out }); }   // 85절: 밤길 — 칸 색(좋고 나쁨)은 보이고 숫자는 가까이서
+      else cellLabel(c, st, mx, my, pw, ph, sel);
       // 파고들기(SIM 9)의 'MAX+끝' 표는 그리지 않는다(사용자 판단: 너무 노골적 — 어느 빨간 칸이 빨리 오르는지는 쏴 보고 알아낸다). 규칙은 그대로
       void maxTag; void beamY;
-      if (preview && c.op && dz < 40 && dz > 0 && ph > 16) {
+      if (preview && !dark && c.op && dz < 40 && dz > 0 && ph > 16) {
         const r = Math.max(0, applyOp(q.n, c.op, c.v, nMax(s)));
         const t = '=' + shortN(r);
         if (font.measure(t, 'small') <= pw - 2) font.draw(ctx, t, mx, face.ay + 5, { size: 'small', fill: '#FFFFFF', out: st.out });

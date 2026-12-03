@@ -2535,7 +2535,7 @@ function mutSeg(s) {
   if (sw) for (let i = 0; i < M.sawroad.n[sw - 1]; i++) { const r = pickRow(); if (!r) break; s.saws.push({ id: s.nextId++, z: r.z - 7, x: U(g, -ROAD + 0.6, ROAD - 0.6), xa: -ROAD + 0.6, xb: ROAD - 0.6, spd: 4 + 1.5 * (s.params.k || 1), dir: rand(g) < 0.5 ? 1 : -1, w: 1.1, trap: 1 }); }
   const hu = lv('hurry');
   if (hu && s.pads) for (const o of s.pads) o.mul += M.hurry.v[hu - 1];
-  if (lv('night')) { for (const d of s.divs || []) d.hidden = true; for (const p of s.props) if (p.kind === 'wall' || p.kind === 'door') p.hide = true; }
+  if (lv('night')) { for (const d of s.divs || []) d.hidden = true; for (const p of s.props) if (p.kind === 'wall' || p.kind === 'door') p.hide = true; for (const r of s.rows) if (r.src === 'gate') r.hide = true; }   // 85절: 게이트 숫자도(칸 색은 그대로)
   const th = lv('thieves');
   if (th) for (let i = 0; i < M.thieves.n[th - 1]; i++) {
     const r = pickRow(); if (!r) break;
