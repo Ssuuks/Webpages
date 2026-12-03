@@ -35,9 +35,9 @@ export const TRAP3 = {
   overlap: { from: 22, kinds: ['fireDrum', 'mineHorde', 'windSaw', 'shutterCart'], horde: 6 },   // 84절: 낙석 + 도둑은 아직(도둑이 게이트 줄을 따라가 놓을 자리가 정해지지 않는다)
   // 83절(67.2 남은 것): 셔터 · 땅굴 좀비 · 보스 드럼통 굴리기 · 불 뿌리기
   shutter: { from: 15, p: 0.5, per: 3, open: 1.2, hp: 1 },
-  mole: { from: 16, p: 0.4, rise: 6, warn: 0.9, r: 1.2, hit: 0.05 },   // 85절(fairprobe): 들썩임 0.6 → 0.9초 — 들썩임만 보고도 P14(옆으로 3.5m · 0.84초)
+  mole: { from: 16, p: 0.4, rise: 6, warn: 0.9, r: 1.2, hit: 0.05 },   // 85절(warnprobe): 들썩임 0.6 → 0.9초 — 들썩임만 보고도 P14(옆으로 3.5m · 0.84초)
   bossRoll: { from: 13, n: 3, cd: 7, first: 3 },
-  bossFire: { from: 18, cd: 8, first: 5, warn: 0.9, T: 4, w: 2.4, len: 6 },   // 85절(fairprobe): 예고 0.8 → 0.9초(남는 몫 +0.05초뿐이었다)
+  bossFire: { from: 18, cd: 8, first: 5, warn: 0.9, T: 4, w: 2.4, len: 6 },   // 85절(warnprobe): 예고 0.8 → 0.9초(남는 몫 +0.05초뿐이었다)
 };
 export const PHYS = { blast: 1, wall: 1.5, push: 0.8, near: 0.03, fire: 1, fuse: 1, melt: 1, saw: 1, sawBite: 0.5, sawRate: 1.5, sawHorde: { from: 7, p: 0.25, ahead: 6 }, snipe: 1, shatter: 2 };
 export const ROAD = 5;            // 도로 반폭
