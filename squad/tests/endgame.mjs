@@ -4358,6 +4358,7 @@ test('23.2 — 강화판: 독침 세례 범위(발 수·폭)·간격, 돌진 범
     const b = s.boss;
     b.hp = b.max = 1e12; b.all = [k]; b.pat = [k]; b.up = { [k]: up }; b.pcd = {}; b.seen = []; b.slam = null; b.slamCd = 99; b.summonCd = 99; b.vol = null; b.dash = null; b.king = 0; s.spits = []; s.squad.sp = [];
     s.foes.forEach((f) => { f.alive = false; });
+    if (s.endless.fx) delete s.endless.fx.frost;   // 91절: 빙결은 보스 간격을 늦춘다 — 패턴 간격만 보게 뺀다
     return s;
   };
   const V = R.BOSS_PAT, ROAD = C.ROAD, lw = (2 * ROAD) / 3;
