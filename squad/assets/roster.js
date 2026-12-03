@@ -562,7 +562,9 @@ export const awk = (l) => 1 + BUILD.awk * (Math.min(Math.max(l, 5), 10) - 5) + B
    (빙결의 '언 적이 받는 총알 피해 증폭'은 없앴다 — 한 방의 주범). pow: 화력으로 어림한 값(think 점수용 — 위협 식에는 안 든다) */
 export const FX_CHAIN = 0.5;      // 작렬 Lv5: 터지는 좀비가 둘레에 주는 몫(그 좀비 체력의 이만큼) — 측정으로 0.3 → 0.5
 export const FX_HEAT = 3;         // 속사 Lv5: 이 초 동안 계속 쏘면 과열
-export const FX_FREEZE = { after: 3, T: 1 };   // 빙결 Lv10: 느려진 채 after초가 지나면 T초 얼어붙는다
+export const FX_FREEZE = { after: 3, T: 1 };
+/* 91절: 빙결탄에 맞은 보스(개편 판) — 걸음과 공격 간격(내려찍기 · 특수 패턴 다시 쓰기)이 느려지는 몫의 boss배만큼 느려진다(예고 길이는 그대로) */
+export const FROST_BOSS = 0.5;   // 빙결 Lv10: 느려진 채 after초가 지나면 T초 얼어붙는다
 /* 넘침 전환(ENDGAME.md 21.10) [초안]: 상한에 닿은 넘친 몫(over — 그 값의 단위)을 다음 효과로 바꾸는 비율.
    관통: 뒤 몫 100% 넘친 1당 뚫을수록 +ramp·벽 ×+wall / 작렬: 반경이 각성으로 (1 + grow·(a−1))배 커지다 rMax m에서 멈추고 넘친 1m당 둘레 +splash·유폭 +chain /
    속사: 쏘는 속도가 각성으로 커지다 rMax배에서 멈추고 넘친 1당 피해 +dmg·과열 +heat / 빙결: 느려짐·잃는 병사 감소가 넘친 1당 느려지는 시간 +T초(tMax까지), 그 위 1초당 얼음 폭탄(제 체력의 shatter) */
@@ -774,7 +776,7 @@ export const SP_EVO2 = {
   medic: { name: '마지막 응급', v: 0.5, text: () => `Lv6: 구간마다 한 번, 전멸 직전에 그 구간 바닥선의 ${apc(SP_EVO2.medic.v)}%로 돌아와요` },
 };
 export const SP_EVO = {
-  sniper: { name: '거물 사냥', v: 3, cap: 0.5, text: () => `Lv3: 보스·정예·거구·독침 좀비에게 저격 위력 ×${SP_EVO.sniper.v}, 보스전 추가 피해 한도 +${apc(SP_EVO.sniper.cap)}%` },
+  sniper: { name: '거물 사냥', v: 3, cap: 1, text: () => `Lv3: 보스·정예·거구·독침 좀비에게 저격 위력 ×${SP_EVO.sniper.v}, 보스전 추가 피해 한도 +${apc(SP_EVO.sniper.cap)}%` },
   rocket: { name: '쌍발', text: () => 'Lv3: 한 번에 로켓 2발을 쏴요' },
   flame: { name: '불바다', v: 2, text: () => `Lv3: 불 지대 길이 ×${SP_EVO.flame.v}` },
   medic: { name: '방역', pool: 0.5, text: () => `Lv3: 독을 막아요 — 독안개를 한 단계 낮게(1단계는 안 받아요), 오염 웅덩이에 잃는 병사 −${apc(1 - SP_EVO.medic.pool)}%` },   // 58절: 독(독안개 · 오염 웅덩이)에만 — 55절에는 변이 여섯 모두 한 단계 낮게   // 55절: 예전 '소생'(되살림 +30%p)

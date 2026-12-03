@@ -1,4 +1,4 @@
-import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext, RELIC_CUT } from './roster.js';
+import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, FROST_BOSS, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext, RELIC_CUT } from './roster.js';
 import { CAL } from './caltable.js';
 import { CYC } from './cyctable.js';
 
@@ -4149,6 +4149,7 @@ function bulletsUpdate(s) {
       // 뭉치 스킬로 늘어난 몫은 특수병·영웅 보너스 예산에서만 들어간다(보스가 너무 빨리 녹지 않게)
       const ak = acidBoss ? 1 + FX_NEW.acid.boss * Math.min(15, bo.acid | 0) : 1;   // 부식 Lv5 녹아내림: 보스는 겹마다 +1%(15겹까지)
       if (B2 && B2.acid) acidAdd(s, bo, B2);
+      if (B2 && B2.frost) bo.slowT = s.t + fx2Val('frost', B2.frost).T;   // 91절: 빙결탄은 보스도 느리게(bossChill)
       const base = (b.hm > 1 ? b.dmg / b.hm : b.dmg) * bossK * ak * (bo.markT > s.t ? 1 + ENH.sniper.legend.v * legK2(s, 'sniper') : 1);   // 34절 저격수 전설 '약점 표시'
       dmgLog(s, 'gun', Math.min(base, Math.max(0, bo.hp)));
       bo.hp -= base;
@@ -4815,7 +4816,8 @@ function kingPhase(s, b) {
 function bossPatUpdate(s, R, b) {
   const q = s.squad;
   if (b.calm > 0) b.calm -= DT;
-  for (const k of b.pat) if (b.pcd[k] > 0) b.pcd[k] -= DT;
+  const chill = bossChill(s, b);
+  for (const k of b.pat) if (b.pcd[k] > 0) b.pcd[k] -= DT * chill;
   // 독침 세례: n발을 gap초마다 — 던지는 그때 분대가 선 자리에
   if (b.vol) {
     b.vol.t -= DT;
@@ -4915,6 +4917,8 @@ function bossLoss(s, a, k) {
   if (!s.endless || !s.endless.bld || !(s.bossRef > 0)) return a;
   return Math.max(a, Math.ceil(BOSS_FLOOR[k] * s.bossRef));
 }
+/* 91절: 빙결탄에 맞은 보스(개편 판)는 걸음 · 공격 간격이 ×(1 − FROST_BOSS × 느려지는 몫) */
+const bossChill = (s, b) => (b.slowT > s.t && s.endless && s.endless.bld && s.endless.fx && s.endless.fx.frost ? 1 - FROST_BOSS * fx2Val('frost', s.endless.fx.frost).slow : 1);
 function bossUpdate(s, R) {
   const q = s.squad;
   const b = s.boss;
@@ -4977,7 +4981,7 @@ function bossUpdate(s, R) {
   if (b.stun > 0) { b.stun -= DT; if (b.stun > 0) return; b.stun = 0; }
   const hold = b.dash && !b.dash.go;   // 돌진 숨 고르기 중에는 멈춰 선다(예고를 보고 비킬 틈)
   if (b.z > reach) {
-    if (!hold) b.z = Math.max(reach, b.z - b.walk * (b.enraged ? 1.25 : 1) * DT);
+    if (!hold) b.z = Math.max(reach, b.z - b.walk * (b.enraged ? 1.25 : 1) * bossChill(s, b) * DT);
   } else if (!b.clash) {
     b.clash = true;
     b.slam = null;
@@ -5018,7 +5022,7 @@ function bossUpdate(s, R) {
       else if (wide1 >= 0 && patOn(b, 'wide') && upOf(b, 'wide') & 2) { b.slamCd = BOSS_PAT.wide.then2; b.wide2 = 2 - wide1; }   // 넓은 내려찍기 범위 강화: 안전 칸이 반대쪽으로 옮겨 한 번 더
     }
   } else {
-    b.slamCd -= DT;
+    b.slamCd -= DT * bossChill(s, b);
     // 개편 판 패턴: 독침이 날아가는 동안·돌진 숨 고르기 중에는 내려찍지 않는다(피할 곳이 남게)
     const busy = b.pat && (b.vol || s.spits.some((sp) => sp.t > 0) || (b.dash && !b.dash.go) || b.calm > 0 || b.holdSlam > b.t);
     if (b.slamCd <= 0 && !busy) {
