@@ -3775,11 +3775,11 @@ test('지형(개편 판): 늦게 보이는 길(13구간~, 벽·문 숫자가 가
   const seg = (seedN, k, terrain) => C.buildSegment(seedN, k, 5000, 0, 0, terrain ? { terrain: true } : null);
   const kinds = (lv) => lv.chunks.map((c) => c.kind);
   // 늦게 보이는 길: 13구간부터, 벽·문 갈림길에만(떼는 눈에 보여 가릴 것이 없다), 가려진 벽은 hide 표시
-  let hidden = 0, forks = 0;
-  for (let x = 1; x <= 40; x++) {
+  let hidden = 0, forks = 0;   // 74절: 떼가 아닌 갈림길의 hideP(0.5 → 0.25) — 시드 40 → 120(드물어진 만큼 더 본다)
+  for (let x = 1; x <= 120; x++) {
     const lv = seg(x, 13, true);
     for (const d of lv.divs || []) {
-      forks++;
+      if (d.kind !== 'horde') forks++;
       if (!d.hidden) continue;
       hidden++;
       assert.ok(d.kind !== 'horde', '떼 갈림길은 안 가린다');
@@ -3790,7 +3790,7 @@ test('지형(개편 판): 늦게 보이는 길(13구간~, 벽·문 숫자가 가
     assert.ok(!(seg(x, 12, true).divs || []).some((d) => d.hidden), '12구간 아래는 안 가린다');
     assert.ok(!(seg(x, 13, false).divs || []).some((d) => d.hidden), '개편 판이 아니면 안 가린다');
   }
-  assert.ok(hidden >= 6 && hidden < forks, `가려진 길 ${hidden}/${forks}`);
+  assert.ok(hidden >= 0.4 * R_TERRAIN.hideP * forks && hidden <= 1.8 * R_TERRAIN.hideP * forks, `가려진 길 ${hidden}/${forks}(떼 갈림길 빼고 · hideP ${R_TERRAIN.hideP})`);
   // 촘촘한 함정: 19구간부터 쉼 줄이 16m, 톱날 줄은 톱날이 둘 이상
   for (let x = 1; x <= 30; x++) {
     const a = seg(x, 19, true), b = seg(x, 18, true), c = seg(x, 19, false);
@@ -3816,8 +3816,8 @@ test('지형(개편 판): 늦게 보이는 길(13구간~, 벽·문 숫자가 가
   assert.equal((next(25).divs || []).length, 2, '25구간: 갈림길 둘');
   assert.equal((next(24).divs || []).length, 1);
   let h2 = 0;
-  for (let x = 1; x <= 30; x++) if ((next(14, (o) => { o.endless.seed = x; }).divs || []).some((d) => d.hidden)) h2++;
-  assert.ok(h2 >= 4, `이어 붙인 판에서 가려진 길 ${h2}/30`);
+  for (let x = 1; x <= 60; x++) if ((next(14, (o) => { o.endless.seed = x; }).divs || []).some((d) => d.hidden)) h2++;
+  assert.ok(h2 >= 2, `이어 붙인 판에서 가려진 길 ${h2}/60`);   // 74절: hideP 0.25(떼가 아닌 갈림길의 넷에 하나 — 구간의 1/8쯤)라 시드 30 → 60, 걸리는지만 본다(몫은 위에서)
   // 이어하기·해시: hide·hidden은 구간 상태에 실려 이어진다
   const hid = [...Array(40).keys()].map((x) => next(14, (o) => { o.endless.seed = x + 1; })).find((u) => (u.divs || []).some((d) => d.hidden));
   const rr = C.restore(JSON.parse(JSON.stringify(C.snapshot(hid))));
@@ -4313,7 +4313,12 @@ test('23절 — 보스 패턴 배정표(개편 판): 1~5구간은 order 순서�
   const H = R.BUILD.bossHp;
   assert.deepEqual([C.bldBossHp(1), C.bldBossHp(5)], [1, 1]);
   assert.equal(C.bldBossHp(6), H.king, '대왕 체력 ×king(23.4 — 대왕전 12~18초)');
-  assert.equal(C.bldBossHp(H.from + 4), Math.min(H.max, 1 + H.k * 5));
+  // 74절: from구간부터 base + k × (구간 − from), max에서 멈춘다 — 대왕 ×king · 정예(3구간째) ×hard
+  const curve = (k) => Math.min(H.max, (H.base || 1) + H.k * (k - H.from));
+  assert.ok(Math.abs(C.bldBossHp(H.from + 1) - curve(H.from + 1)) < 1e-9, '보통 보스');
+  assert.ok(Math.abs(C.bldBossHp(H.from + 2) - curve(H.from + 2) * (H.hard || 1)) < 1e-9, '정예(9구간)');
+  assert.ok(Math.abs(C.bldBossHp(12) - curve(12) * H.king) < 1e-9, '대왕(12구간)');
+  assert.ok(Math.abs(C.bldBossHp(200) - H.max) < 1e-9 && C.bldBossHp(H.from) > C.bldBossHp(H.from - 1), 'max에서 멈춘다 · from에서 오른다');
   // 이름표·안내창 아이콘(23.5): 패턴마다 도트 아이콘, 강화판은 '+'
   const fs = require_('node:fs');
   const main = fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8');
@@ -6410,7 +6415,7 @@ test('79절 — 구조 변이: 방패 무리 · 도약 떼 · 분노한 보스(�
   if (ctl.pads && ctl.pads.length) assert.ok(Math.abs(hu.pads[0].mul - ctl.pads[0].mul - R.MUTATIONS.hurry.v[0]) < 1e-9, '급한 길');
   const nt = withMut(['night']);
   assert.ok((nt.divs || []).every((d) => d.hidden) && nt.props.filter((p) => p.kind === 'wall').every((p) => p.hide === true), '밤길');
-  assert.ok(nt.rows.filter((r) => r.src === 'gate').length > 0 && nt.rows.filter((r) => r.src === 'gate').every((r) => r.hide === true), '밤길 — 게이트 숫자도');
+  assert.ok(nt.rows.filter((r) => r.src === 'gate').length > 0 && nt.rows.filter((r) => r.src === 'gate').every((r) => !r.hide), '밤길 — 게이트 숫자는 그대로 보인다(74절)');
   // 분노한 보스: 보통 보스도 패턴 둘
   const rg = withMut(['rage']);
   assert.ok(C.bossPatsAt(rg, 2).length === 2 && C.bossPatsAt(ctl, 2).length === 1, '패턴 +1');
@@ -6680,4 +6685,109 @@ test('90절 — 플레이 기록: core.js가 쓰는 잃은 까닭(lose)과 피�
   for (const k of causes) assert.ok(PL.LOSS_NAME[k] || PL.LOSS_NAME[k.split(':')[0]], `잃은 까닭 ${k}에 이름이 없다`);
   for (const k of ['fire', 'rock', 'mine', 'mole', 'spit:shell']) assert.ok(PL.LOSS_NAME[k], k);
   for (const k of srcs) assert.ok(PL.SRC_NAME[k], `피해 출처 ${k}에 이름이 없다`);
+});
+
+/* ---------- 74절: '?' 줄이기 · 보스전 결과(완벽 · 아슬아슬) · 판 도중 기록 경신 ---------- */
+test("74절 — '?' 줄이기: 늦게 보이는 갈림길 hideP 25% · 행운 길 luckP 20%(행운의 동전 글도) · 미로의 작은 상자는 숫자가 보인다(render) · 밤길은 게이트 숫자를 가리지 않는다", () => {
+  assert.equal(C.TERRAIN.hideP, 0.25);
+  assert.equal(C.LANES.luckP, 0.2);
+  assert.ok(R.RELICS.lucky.text().includes(`${Math.round(C.LANES.luckP * 100)} → ${Math.round(R.RELICS.lucky.p * 100)}%`), '행운의 동전: 20 → 60%');
+  const fs = require_('node:fs');
+  const rd = fs.readFileSync(new URL('../assets/render.js', import.meta.url), 'utf8');
+  assert.match(rd, /const luckOpen = \(p\) => !!\(p\.mazeBox && !p\.treasure && p\.reward && \(p\.reward\.size \| 0\) === 1\);/, '미로의 작은 상자(보물 아님)는 ? 대신 체력 숫자');
+  assert.match(rd, /const lucky = p\.reward && p\.reward\.type === 'lucky' && !luckOpen\(p\);/);
+  assert.ok(R.MUTATIONS.night.text().includes('게이트 숫자는 그대로'), '밤길 글: 게이트 숫자는 그대로 보여요');
+  const doc = fs.readFileSync(new URL('../RULES.md', import.meta.url), 'utf8');
+  assert.ok(doc.includes(`| 행운 길 | ${C.LANES.luckFrom}구간부터 ${Math.round(C.LANES.luckP * 100)}%`), 'RULES 행운 길 확률');
+  assert.ok(doc.includes(`늦게 보이는 길은 갈림길의 ${Math.round(C.TERRAIN.hideP * 100)}%`), 'RULES 늦게 보이는 길 확률');
+  assert.ok(doc.includes('게이트 숫자는 그대로 보인다'), 'RULES 밤길');
+});
+test('74절 — 보스전 결과(개편 판): 보스전 동안 한 명도 안 잃으면 완벽(그 보스 코인 × BUILD.perfect 더 적립), 들어선 병력의 BUILD.close 아래로 줄고도 잡으면 아슬아슬(붙기만 한 것은 기록에만) — bossClear · segClear.bonus · 판 기록 · 화면', () => {
+  const toBoss = (seed) => {
+    const s = C.newEndless({ seed, ...BLD });
+    const pol = makeBot('strong', 1000 + seed, { skill: true });
+    s.squad.n = 4000;
+    let guard = 0;
+    while (guard++ < 400000 && s.phase !== 'lost') {
+      const of = C.offerOf(s);
+      if (of) { C.pickCard(s, 0); continue; }
+      if (s.boss && s.boss.hp > 0 && s.endless.al0 != null) return { s, pol };
+      C.step(s, pol(s));
+    }
+    assert.fail('보스전에 들어서지 못했다');
+  };
+  const kill = ({ s, pol }, before) => {
+    for (const f of s.foes) f.alive = false;
+    s.spits = [];
+    if (before) before(s);
+    const bank0 = s.endless.bank;
+    s.boss.hp = 0;
+    const ev = [];
+    for (let i = 0; i < 4 && !ev.some((e) => e.t === 'bossClear'); i++) { C.step(s, pol(s)); ev.push(...s.ev); }
+    return { ev, clear: ev.find((e) => e.t === 'bossClear'), seg: ev.find((e) => e.t === 'segClear'), dBank: s.endless.bank - bank0 };
+  };
+  const coins = C.segCoins(1);
+  // 완벽: 보스전 동안 잃은 병력 0 → 보너스 코인 = 그 보스 코인 × BUILD.perfect
+  const A = toBoss(31);
+  assert.equal(A.s.endless.an0, Math.round(A.s.squad.n), '들어선 때의 병력');
+  const a = kill(A);
+  assert.ok(a.clear && a.seg, 'bossClear · segClear');
+  assert.equal(a.clear.perfect, true);
+  assert.equal(a.clear.lost, 0);
+  assert.equal(a.clear.bonus, Math.round(coins * R.BUILD.perfect));
+  assert.equal(a.seg.bonus, a.clear.bonus, 'segClear도 bonus를 들고 온다');
+  assert.equal(a.dBank, coins + a.clear.bonus, '보너스까지 적립');
+  assert.equal(A.s.endless.perfect, 1);
+  assert.ok(A.s.endless.al0 == null && A.s.endless.an0 == null, '다 쓰면 지운다');
+  assert.equal(PL.entryOf(A.s, { at: 1 }).perfect, 1, '플레이 기록에 완벽한 보스전 수');
+  // 잃었으면 완벽이 아니다(보너스 없음) — 붙지 않았고 1/3 위면 아슬아슬도 아니다
+  const B = toBoss(31);
+  const b = kill(B, (s) => { s.stats.lost += 30; s.squad.n -= 30; });
+  assert.deepEqual([b.clear.perfect, b.clear.close, b.clear.lost, b.clear.bonus, b.dBank], [false, false, 30, 0, coins]);
+  // 아슬아슬: 들어선 병력의 BUILD.close 아래로 줄고도 잡았다 — 보스가 붙기만 한 것(touch)은 기록에만
+  const c = kill(toBoss(31), (s) => { s.stats.lost += 5; s.squad.n -= 5; s.boss.touch = 1; });
+  assert.deepEqual([c.clear.perfect, c.clear.close, c.clear.touch], [false, false, true], '붙기만 했다');
+  const D = toBoss(31);
+  const d = kill(D, (s) => { const n1 = Math.floor(s.endless.an0 * R.BUILD.close) - 1; s.stats.lost += s.squad.n - n1; s.squad.n = n1; });
+  assert.deepEqual([d.clear.perfect, d.clear.close], [false, true], '1/3 아래로');
+  assert.equal(D.s.endless.close, 1);
+  // 실제 보스전: 완벽 ⇔ 그 보스전에 잃은 병력 0 · 판의 완벽 수 = 완벽한 bossClear 수
+  const s = C.newEndless({ seed: 44, ...BLD });
+  const pol = makeBot('strong', 1044, { skill: true });
+  s.squad.n = 4000;
+  const got = [];
+  let guard = 0;
+  while (s.phase !== 'lost' && s.endless.bosses < 4 && guard++ < 400000) {
+    const of = C.offerOf(s);
+    if (of) { C.pickCard(s, 0); continue; }
+    C.step(s, pol(s));
+    for (const e of s.ev) if (e.t === 'bossClear') got.push(e);
+  }
+  assert.ok(got.length >= 3, `보스전 ${got.length}번`);
+  for (const e of got) { assert.equal(e.perfect, e.lost === 0); assert.equal(e.bonus, e.perfect ? Math.round(C.segCoins(e.seg) * R.BUILD.perfect) : 0); assert.ok(e.secs > 0 && e.n0 > 0); }
+  assert.equal(s.endless.perfect | 0, got.filter((e) => e.perfect).length);
+  // 앞 단계 판(개편 전)에는 bossClear가 없다
+  const o = C.newEndless({ seed: 5, ...UP10 });
+  let oc = null;
+  while (o.phase !== 'lost' && o.tick < 20000 && !oc) { C.step(o, C.botInput(o)); for (const e of o.ev) { assert.notEqual(e.t, 'bossClear'); if (e.t === 'segClear') oc = e; } }
+  assert.ok(oc && oc.bonus == null, '앞 단계 판의 segClear에는 bonus가 없다');
+  // 화면: 결과 띠(금빛 완벽 · 분홍 아슬아슬) · 판 도중 기록 경신 알림(그 판 앞까지의 최고 + 1에서 한 번) · 결과 화면 줄 · 소리
+  const fs = require_('node:fs');
+  const main = fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8');
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const au = fs.readFileSync(new URL('../assets/audio.js', import.meta.url), 'utf8');
+  assert.match(main, /case 'bossClear':\s+\/\/ 74절: 보스전 결과 띠\s+showBossClear\(e\);/);
+  assert.match(main, /function showBossClear\(e\)/);
+  assert.match(main, /'완벽!'/);
+  assert.match(main, /'아슬아슬!'/);
+  assert.match(main, /const rec = eb\.best > 0 && nb === eb\.best \+ 1 && !testRun\(\);/);
+  assert.match(main, /최고 기록 경신! 보스 \$\{nb\}/);
+  assert.match(main, /lines\.push\(\['보스전', \[e\.perfect \? `완벽 \$\{e\.perfect\}번`/);
+  assert.match(html, /#zoneBanner\.gold #zoneDelta/);
+  assert.match(html, /#zoneBanner\.near #zoneDelta/);
+  assert.match(au, /perfect\(\) \{/);
+  const doc = fs.readFileSync(new URL('../RULES.md', import.meta.url), 'utf8');
+  assert.ok(doc.includes(`그 보스 코인 × ${R.BUILD.perfect} 더 적립`) && doc.includes('**아슬아슬**'), 'RULES 보스전 결과');
+  const H = R.BUILD.bossHp;
+  assert.ok(doc.includes(`**${H.from}구간 ×${H.base}에서 구간마다 +${H.k}, ${Math.ceil(H.from + (H.max - H.base) / H.k)}구간부터 ×${H.max}**`) && doc.includes(`정예 ×${H.hard} · 대왕 ×${H.king}`), 'RULES 보스 체력 곡선');
 });

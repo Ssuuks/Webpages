@@ -383,7 +383,7 @@ export const OBSTACLE_IDS = Object.keys(OBSTACLES);
    - drum 진격 북: 보스전에 들어가면 영웅 게이지 가득, 보스전 동안 특수병 쿨다운 ×cd · charge 폭약 배낭: 벽·장갑문이 무너지면 둘레 r m 좀비에게 그 벽 최대 체력 × v
    - ladder 사다리: 구간마다 한 번 칸막이·갈림길 분리대를 넘는다 · lucky 행운의 동전: 행운 길 p로 잦아지고 상자가 한 단계 위로(대는 병력 +big 더)
    - manual 훈련 교본: 같은 대상(탄·특수병·총 Lv)을 every번 고를 때마다 한 레벨 더 */
-const LANES_LUCK_P = 0.35;   // core LANES.luckP(행운 길 기본 확률 — 행운의 동전 글에만, tests/endgame.mjs가 같은지 본다)
+const LANES_LUCK_P = 0.2;   // 74절: 0.35 → 0.2   // core LANES.luckP(행운 길 기본 확률 — 행운의 동전 글에만, tests/endgame.mjs가 같은지 본다)
 export const RELICS = {
   compass: { name: '나침반', kings: 0, tribe: 'luck', ahead: 45, v: 1.5, v2: 2.5, text: () => `갈림길 상자 속이 ${RELICS.compass.ahead}m 앞에서 보이고, 위험한 쪽 상자 병사 ×${RELICS.compass.v2}`, cost: () => '' },
   dice: { name: '재굴림 주사위', kings: 0, tribe: 'build', n: 3, king: 1, text: () => `다시 뽑기를 지금 ${RELICS.dice.n}번, 대왕마다 ${1 + RELICS.dice.king}번 더(10구간마다 채울 때도 ${RELICS.dice.n}번 더)`, cost: () => '' },
@@ -433,7 +433,7 @@ export const MUTATIONS = {   // 79절(66.7): 숫자 변이 다섯을 보이는 �
   fog: { name: '독안개', v: [0.055, 0.075], text: (lv) => `길 가장자리(가운데에서 ${FOG_X}m 밖)에서 병력이 초당 ${apc(MUTATIONS.fog.v[lv - 1])}% 줄어요 — 의무병 Lv3 ‘방역’이 한 단계 막아요` },
   sawroad: { name: '톱날 길', n: [2, 3], text: (lv) => `게이트 앞에 톱날 줄 ${MUTATIONS.sawroad.n[lv - 1]}개 더 — 방패막 · 좀비 끌기가 잘 막아요` },
   hurry: { name: '급한 길', v: [0.2, 0.35], text: (lv) => `가속 발판 배수 +${MUTATIONS.hurry.v[lv - 1]} — 발판에 오르기 전에 자리를 잡아요` },
-  night: { name: '밤길', text: () => '갈림길의 위험한 쪽과 게이트 숫자가 늦게 보여요 — 칸 색을 보고 미리 골라요' },
+  night: { name: '밤길', text: () => '갈림길의 위험한 쪽과 벽 · 장갑문 숫자가 가까이 가야 보여요 — 게이트 숫자는 그대로 보여요' },
   thieves: { name: '도둑 떼', n: [2, 3], text: (lv) => `게이트 도둑 ${MUTATIONS.thieves.n[lv - 1]}마리 더 — 저격 · 관통이 잘 막아요` },
   rollroad: { name: '굴림 길', n: [2, 3], text: (lv) => `굴러오는 드럼통 ${MUTATIONS.rollroad.n[lv - 1]}개 더 — 쏘아 무리 속에서 터뜨려요` },
   fireroad: { name: '불길', n: [2, 3], text: (lv) => `길의 불 ${MUTATIONS.fireroad.n[lv - 1]}개 더 — 얼음은 녹고 드럼통은 터져요` },
@@ -491,7 +491,8 @@ export const BUILD = {
   spCrate: 0.1,   // 58절: 0.3 → 0.1(저격류는 장애물에 작게 — 사람 판 저격수 Lv16 한 발이 상자를 바로 녹였다)   // 37절: 개편 판 저격수가 상자·철창을 칠 때 몫(저격은 한 발이 커서 그대로면 상자가 바로 녹는다)
   rocket: { cd: 0.6, speed: 55, wallZ: 26, wall: 1.5, crate: 1.5, twin: 0.6, fire: { w: 1, T: 1.2, d: 0.25 } },   // fire: 불씨 로켓(Lv10)의 불 지대 — 폭 반경×w, T초, 초당 로켓 피해×d(34절: 예전 1.6·2·0.4)   // twin: Lv5 쌍발의 둘째 로켓 피해 몫(33절 — 예전 1)   // 64절: wall 3 → 1.5(Lv5 로켓병이 벽에 분대 화력의 3.6배 → 1.8배 — 단단한 벽이 0.5초에 녹았다)
   wall: { from: 6, cut: 0.6, lo: 0.05 },   // cut 0.5 → 0.6(20.1 뒤 — 25구간~ 벽 파괴율이 40%로 내려갔다)
-  bossHp: { from: 7, k: 0, max: 2.5, king: 1.5 },   // king: 대왕 체력 ×(23.4 — 문턱 셋을 지나며 특수 패턴 넷을 다 보여 주려면 대왕전 12~18초가 필요하다)   // 개편 판 보스 체력 덧배수 = min(max, 1 + k × (구간 − from + 1)). 보스전이 3초 안팎(후반 0.5초)으로 끝났던 진짜 까닭은 18구간쯤부터 골든 패스가 무너진 것(20.1) — 고친 뒤 보스전이 6~12초라 k = 0(손잡이만 남김)
+  perfect: 0.5, close: 1 / 3,   // 74절: 완벽한 보스전(한 명도 안 잃음)이면 그 보스 코인 × perfect 더 · 아슬아슬 = 병력이 들어선 때의 close 아래로 줄고도 잡았다(붙기만 한 것은 처음 판의 2/3가 그래서 안 센다)
+  bossHp: { from: 7, base: 1.8, k: 0.25, max: 5, king: 1.5, hard: 1.15 },   // 74절: 7구간부터 ×1.8 + 구간마다 0.25(20구간부터 ×5) · 정예 ×1.15 · 대왕 ×1.5 — 보스 체력 = 골든 패스 화력 × 12~14초 × 이 배수(빌드가 골든 패스의 3~4배라 7~23구간 보스전이 3초였다)   // king: 대왕 체력 ×(23.4 — 문턱 셋을 지나며 특수 패턴 넷을 다 보여 주려면 대왕전 12~18초가 필요하다)   // 개편 판 보스 체력 덧배수 = min(max, 1 + k × (구간 − from + 1)). 보스전이 3초 안팎(후반 0.5초)으로 끝났던 진짜 까닭은 18구간쯤부터 골든 패스가 무너진 것(20.1) — 고친 뒤 보스전이 6~12초라 k = 0(손잡이만 남김)
   narrow: 1.4,          // 개편 판 분대 몸 반지름 상한(보통 2.4 — 몸 폭 4.8m가 세 칸 길(3.3m)에 안 들어갔다. 1.4면 맞는 폭 ±1.28m — ENDGAME.md 20.2)
   bossPat: { order: ['slam', 'volley', 'line', 'charge', 'wide'], phase: [0.75, 0.5, 0.25], calm: 0.8, first: 0.2, stagger: 0.6, slam2: 1.25, cdFloor: 0.6 },   // 보스 패턴 배정(ENDGAME.md 23절): 1바퀴 순서(order) · 대왕 문턱(phase — 체력 비율) · 문턱 뒤 숨 고르기 calm초 · 새 패턴은 그 뒤 first초 · 두 특수 패턴은 stagger초 안에 함께 시작하지 않는다 · 둘이 켜지면 바탕 내려찍기 간격 ×slam2 · 다시 쓰기 하한 = 원래 cd × cdFloor   // 보스 패턴 수(BOSS_PAT)   // 개편 판 벽·장갑문 체력 ×(위협 배수 / from구간의 위협 배수)^−cut(lo 아래로는 안 내려간다) — 위협 곡선을 덜 따라간다(ENDGAME.md 20절)   // 개편 판 로켓병(ENDGAME.md 20절): 간격 ×cd, 날아가는 속도(m/s — 보통 30), 분대 통로를 막은 벽이 wallZ m 안이면 무리보다 먼저, 벽·장갑문 피해 ×wall
   spBack: 0.5,          // 쓰러진 특수병은 다음 구간에 이 몫의 레벨로 돌아온다(내림, 최소 Lv1)

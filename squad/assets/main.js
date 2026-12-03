@@ -302,18 +302,28 @@ function toast(text, ms = 2200) {
 /* 46.3 특별 구간 끝 병력 증감 띠(가속 몰이·함정 길·미로·행운 길 끝, 보스 앞 '이번 구간 달리기') */
 let zoneT = 0;
 const ZONE_NAME = { rush: '가속 몰이', gaunt: '함정 길', maze: '칸막이 미로', luck: '행운 길', run: '이번 구간 달리기' };
-function showZone(e) {
+function popBanner(name, delta, from, cls, ms) {
   const el = $('zoneBanner');
   if (!el) return;
-  const d = Math.round(e.n1 - e.n0);
-  $('zoneName').textContent = ZONE_NAME[e.k] || '구간';
-  $('zoneDelta').textContent = (d >= 0 ? '+' : '−') + fmtN(Math.abs(d));
-  $('zoneFrom').textContent = `${fmtN(e.n0)} → ${fmtN(e.n1)}명`;
-  el.className = d >= 0 ? 'up' : 'down';
+  $('zoneName').textContent = name;
+  $('zoneDelta').textContent = delta;
+  $('zoneFrom').textContent = from;
+  el.className = cls;
   el.hidden = false;
   el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';   // 연달아 와도 다시 튀어나오게
   clearTimeout(zoneT);
-  zoneT = setTimeout(() => { el.hidden = true; }, e.k === 'run' ? 2300 : 1700);
+  zoneT = setTimeout(() => { el.hidden = true; }, ms);
+}
+function showZone(e) {
+  const d = Math.round(e.n1 - e.n0);
+  popBanner(ZONE_NAME[e.k] || '구간', (d >= 0 ? '+' : '−') + fmtN(Math.abs(d)), `${fmtN(e.n0)} → ${fmtN(e.n1)}명`, d >= 0 ? 'up' : 'down', e.k === 'run' ? 2300 : 1700);
+}
+/* 74절: 보스전 결과 띠(개편 판) — 걸린 초와 함께 완벽(한 명도 안 잃음 · 금빛, 보너스 코인) · 아슬아슬(들어선 병력의 1/3 아래로 줄고도 잡았다) · 그 밖엔 잃은 병력 */
+function showBossClear(e) {
+  const from = `${fmtN(e.n0)} → ${fmtN(e.n1)}명`;
+  if (e.perfect) popBanner(`보스전 ${e.secs.toFixed(1)}초`, '완벽!', `한 명도 안 잃음 · 코인 +${fmtN(e.bonus)}`, 'gold', 2600);
+  else if (e.close) popBanner(`보스전 ${e.secs.toFixed(1)}초`, '아슬아슬!', `${from} (−${fmtN(e.lost)})`, 'near', 2300);
+  else popBanner(`보스전 ${e.secs.toFixed(1)}초`, `−${fmtN(e.lost)}`, from, 'down', 1900);
 }
 /* 확인 창: buttons = [{ label, primary, fn }] */
 function notice(title, text, buttons) {
@@ -2042,6 +2052,7 @@ function finishEndless() {
     ['획득 코인', `+${got.coins}` + (got.lucky ? ' (줍줍! 두 배)' : '') + (got.msMul > 1 ? ` (이정표 ×${got.msMul})` : '')],
   ];
   if (got.t != null) lines.splice(1, 0, ['판 시간', `${mmss(got.t)}${got.t > (got.prevT | 0) && got.prevT ? ` · 최고 ${mmss(got.prevT)} → ${mmss(got.t)}` : got.prevT ? ` (최고 ${mmss(got.prevT)})` : ''}`]);   // 80절
+  if (bldOf(s) && ((e.perfect | 0) || (e.close | 0))) lines.push(['보스전', [e.perfect ? `완벽 ${e.perfect}번` : '', e.close ? `아슬아슬 ${e.close}번` : ''].filter(Boolean).join(' · ')]);   // 74절
   if (got.msEggs) lines.push(['이정표 첫 보상', `펫 알 +${got.msEggs}개${got.msRelics ? ` · 시작 유물 무료 ${got.msRelics}번` : ''}`]);
   { const m = s.stats.mesh; if (m) { const t = MESH_IDS.filter((k) => m[k]).map((k) => `${MESH_NAME[k]} ${m[k]}`).join(' · '); if (t) lines.push(['맞물림', t]); } }   // 80절(66.9)
   if (run && run.eggs) lines.push(['펫 알', `+${run.eggs}개`]);
@@ -3269,13 +3280,23 @@ function handleEvents(ev) {
         hideEta();
         // 펫 알: 대왕은 반드시, 그 밖의 보스는 확률로(뽑기 난수는 시뮬레이션 밖). 바로 저장한다(이어하기로 두 번 받지 않게 판도 함께)
         // 대왕이 아닌 보스의 확률은 core.eggP(수집가의 가방 유물이면 15 → 35%)
-        if (petOpen() && (e.tag === 'super' || Math.random() < eggP(s))) {
-          data.pets.eggs++;
-          if (run) run.eggs = (run.eggs | 0) + 1;
-          save(data);
-          saveRunNow();
-          toast(`보스 격파! 코인 +${e.coins} 적립 · 펫 알 +1`, 2200);
-        } else toast(`보스 격파! 코인 +${e.coins} 적립`, 1800);
+        {
+          // 74절: 판 도중 최고 기록을 넘긴 그 보스에서 한 번 알린다(기록은 판이 끝나야 저장되니, 지금 기록 = 이 판 앞까지의 최고)
+          const eb = endlessBest(), nb = s.endless ? s.endless.bosses | 0 : 0;
+          const rec = eb.best > 0 && nb === eb.best + 1 && !testRun();
+          const head = rec ? `최고 기록 경신! 보스 ${nb} ·` : '보스 격파!';
+          if (petOpen() && (e.tag === 'super' || Math.random() < eggP(s))) {
+            data.pets.eggs++;
+            if (run) run.eggs = (run.eggs | 0) + 1;
+            save(data);
+            saveRunNow();
+            toast(`${head} 코인 +${e.coins} 적립 · 펫 알 +1`, rec ? 2800 : 2200);
+          } else toast(`${head} 코인 +${e.coins} 적립`, rec ? 2800 : 1800);
+        }
+        break;
+      case 'bossClear':   // 74절: 보스전 결과 띠
+        showBossClear(e);
+        if (e.perfect) sfx.perfect();
         break;
       case 'pet':
         if (e.fx === 'coin') sfx.coin();

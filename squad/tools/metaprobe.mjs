@@ -45,7 +45,11 @@ if (isMainThread) {
   const causes = {};
   for (const r of res) causes[r.cause] = (causes[r.cause] || 0) + 1;
   console.log(`${process.env.TAG ? process.env.TAG + ' ' : ''}${conf} ${bot} n=${res.length}: 보스 평균 ${mean(bs).toFixed(1)} · 중앙 ${q(bs, 0.5)} · 25~75% ${q(bs, 0.25)}~${q(bs, 0.75)} · ${Math.min(...bs)}~${Math.max(...bs)} | 판 길이 평균 ${mean(mins).toFixed(1)}분 · 중앙 ${q(mins, 0.5).toFixed(1)} | 5분 넘김 ${reach(5)} · 10분 ${reach(10)} · 20분 ${reach(20)} / ${res.length}`);
-  console.log(`   보스를 잡은 때(중앙): 3구간 ${segAt(3)} · 6 ${segAt(6)} · 12 ${segAt(12)} · 18 ${segAt(18)} · 24 ${segAt(24)} · 30 ${segAt(30)} | 구간 길이 1~6 ${segLen(1, 6)} · 7~12 ${segLen(7, 12)} · 13~18 ${segLen(13, 18)} · 19~24 ${segLen(19, 24)} · 25~ ${segLen(25, 50)} | 끝(보스전 · 달리기 · 50구간/40분) ${JSON.stringify(causes)}`);
+  // 74절: 보스전 결과(bossClear가 있는 판만) — 구간대마다 보스전 수 · 완벽(한 명도 안 잃음) · 아슬아슬 · 보스전 초(중앙) · 보스전에 잃은 몫(들어선 병력 대비, 중앙)
+  const clears = res.flatMap((r) => r.clears || []);
+  const band = (a, b) => { const v = clears.filter((c) => c[0] >= a && c[0] <= b); if (!v.length) return `${a}~${b < 99 ? b : ''} -`; const pc = (f) => Math.round((100 * v.filter(f).length) / v.length); return `${a}~${b < 99 ? b : ''} ${v.length}번 완벽 ${pc((c) => c[1])}% · 아슬 ${pc((c) => c[2])}%(붙음 ${pc((c) => c[5])} · 1/3 아래 ${pc((c) => c[4] > 2 / 3)}) · ${q(v.map((c) => c[3]), 0.5).toFixed(1)}초 · 잃음 중앙 ${Math.round(100 * q(v.map((c) => c[4]), 0.5))} · 위 10% ${Math.round(100 * q(v.map((c) => c[4]), 0.9))}%`; };
+  const clearLine = clears.length ? `\n   보스전 결과: ${[[1, 6], [7, 12], [13, 18], [19, 24], [25, 99]].map(([a, b]) => band(a, b)).join(' | ')}` : '';
+  console.log(`   보스를 잡은 때(중앙): 3구간 ${segAt(3)} · 6 ${segAt(6)} · 12 ${segAt(12)} · 18 ${segAt(18)} · 24 ${segAt(24)} · 30 ${segAt(30)} | 구간 길이 1~6 ${segLen(1, 6)} · 7~12 ${segLen(7, 12)} · 13~18 ${segLen(13, 18)} · 19~24 ${segLen(19, 24)} · 25~ ${segLen(25, 50)} | 끝(보스전 · 달리기 · 50구간/40분) ${JSON.stringify(causes)}${clearLine}`);
 } else {
   const { root, i, maxSeg, conf, bot } = workerData;
   const C = await import(pathToFileURL(path.join(root, 'assets/core.js')).href);
@@ -57,13 +61,14 @@ if (isMainThread) {
   const s = C.newEndless({ seed: 77 + i * 13, start: C.START_N + K.start, fire: K.fire, hero: K.hero, pets: K.pets, fin: K.fin, unl: 3, ammoOpen: R.AMMO_IDS2, relicsOpen: R.RELIC_IDS.slice(), flame: true, build: 2 });
   const pol = makeBot(bot, 1000 + i, { skill: true });
   const pick = T.makePicker('think', 2000 + i);
-  const kill = [];
+  const kill = [], clears = [];
   let ticks = 0, b0 = 0;
   while (s.phase !== 'lost' && s.endless.bosses < maxSeg && ticks < 60 * 60 * 40) {
     const of = C.offerOf(s);
     if (of) { const j = pick(s, of, pol); if (!C.pickCard(s, j)) break; continue; }
     C.step(s, pol(s)); ticks++;
     if (s.endless.bosses > b0) { b0 = s.endless.bosses; kill[b0 - 1] = s.t / 60; }
+    for (const e of s.ev) if (e.t === 'bossClear') clears.push([e.seg, e.perfect ? 1 : 0, e.close ? 1 : 0, e.secs, e.n0 > 0 ? e.lost / e.n0 : 0, e.touch ? 1 : 0]);
   }
-  parentPort.postMessage({ bosses: s.endless.bosses, mins: s.t / 60, kill, cause: s.phase === 'lost' ? (s.boss ? 'boss' : 'run') : 'max' });
+  parentPort.postMessage({ bosses: s.endless.bosses, mins: s.t / 60, kill, clears, cause: s.phase === 'lost' ? (s.boss ? 'boss' : 'run') : 'max' });
 }

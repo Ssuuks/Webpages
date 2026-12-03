@@ -66,6 +66,7 @@ export function entryOf(s, o = {}) {
     sup: o.sup || null, quit: !!o.quit,
     dmg: share, kills: { ...(st.kb || {}) }, lost,
     death: st.death || null,
+    ...(e && e.bld ? { perfect: e.perfect | 0, close: e.close | 0 } : {}),   // 74절: 완벽한 · 아슬아슬한 보스전 수
     ...(o.wall ? { wall: o.wall } : {}), ...(o.bot ? { bot: true } : {}),   // 73절: 실제로 든 초(판 · 카드 고르기) · 자동 조종 판
     ...(detailOf(st) ? { x: detailOf(st) } : {}),
   };
