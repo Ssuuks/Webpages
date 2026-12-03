@@ -32,7 +32,7 @@ export const TRAP3 = {
   wind: { from: 19, p: 0.4, v: 4, len: 18 },
   cannon: { from: 20, n: 1, ahead: 35, cd: 2.5, T: 1.2, r: 2, hit: 0.1 },
   ice: { from: 23, gun: 0.7, slow: 1.5, r: 1.5 },
-  overlap: { from: 22, kinds: ['fireDrum', 'mineHorde', 'windSaw', 'shutterCart'], horde: 6 },   // 84절: 낙석 + 도둑은 아직(도둑이 게이트 줄을 따라가 놓을 자리가 정해지지 않는다)
+  overlap: { from: 22, kinds: ['fireDrum', 'mineHorde', 'windSaw', 'shutterCart', 'rockThief'], horde: 6 },   // 84절 · 86절: 낙석 + 도둑(도둑은 서 있다 — 가장 좋은 칸 앞 자리에 돌이 떨어진다)
   // 83절(67.2 남은 것): 셔터 · 땅굴 좀비 · 보스 드럼통 굴리기 · 불 뿌리기
   shutter: { from: 15, p: 0.5, per: 3, open: 1.2, hp: 1 },
   mole: { from: 16, p: 0.4, rise: 6, warn: 0.9, r: 1.2, hit: 0.05 },   // 85절(warnprobe): 들썩임 0.6 → 0.9초 — 들썩임만 보고도 P14(옆으로 3.5m · 0.84초)
@@ -1893,6 +1893,7 @@ function denseZ(lv, c) {
   for (const o of lv.props) o.z = f(o.z);
   for (const o of lv.saws) o.z = f(o.z);
   for (const o of lv.marks) o.z = f(o.z);
+  for (const k of ['rocks', 'mines', 'fires', 'winds']) for (const o of lv[k] || []) o.z = f(o.z);   // 86절: 함정 셋째 묶음도(예전엔 빠져 14구간부터 겹침의 짝이 어긋났다 — 지뢰 줄과 무리 · 낙석과 도둑). 길이(불 · 바람)는 그대로 — 시간으로 읽는 것
   for (const o of lv.pads || []) { o.z = f(o.z); o.len *= c; }
   for (const k of ['divs', 'zones', 'rush']) for (const o of lv[k] || []) { o.z0 = f(o.z0); o.z1 = f(o.z1); }
   for (const l of lv.lanes || []) { l.z0 = f(l.z0); l.z1 = f(l.z1); for (const o of l.open) { o[1] = f(o[1]); o[2] = f(o[2]); } }
@@ -2420,7 +2421,9 @@ function trap78(lv, p, seed, inSpecial) {
   }
   if (k >= T.overlap.from) {   // 겹침(67.2 ④ · 84절): 구간마다 하나 — 서로 맞물리게 놓는다
     const c = pick(), kind = T.overlap.kinds[Math.floor(rand(g) * T.overlap.kinds.length)];
-    if (c) {
+    const th = kind === 'rockThief' ? lv.foes.find((f) => f.elite === 'thief' && !inSpecial(f.z)) : null;
+    if (th) (lv.rocks || (lv.rocks = [])).push({ x: th.x, z: th.z, thief: th.id });   // 86절: 낙석 + 도둑 — 도둑이 지키는 좋은 칸 앞에 돌(다가가면 떨어진다): 좋은 칸을 가지려면 돌을 맞고, 비키면 칸을 놓친다. 돌은 도둑도 깔아 뭉갠다
+    else if (c) {
       const li = Math.floor(rand(g) * 3), x = laneC(li);
       if (kind === 'fireDrum') {   // 길의 불 + 굴러오는 드럼통(불에 닿으면 터진다)
         (lv.fires || (lv.fires = [])).push({ x, z: c.z + 14, w: T.fire.w, len: T.fire.len });

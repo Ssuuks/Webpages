@@ -6535,16 +6535,18 @@ test('83절 — 셔터(15 — per초마다 open초 열려 지나가고 총알도
 });
 
 /* ---------- 84절: 방패막이 길의 것까지 · 겹침 넷 · 칸 가운데 ---------- */
-test('84절 — 방패막: 구간마다 길의 불 한 곳(닿은 동안 통째로) · 낙석 한 번 · 지뢰 한 번. 겹침 넷(불 + 드럼통 · 지뢰 + 무리 · 바람 + 톱날 · 셔터 + 수레). 함정은 칸 가운데에', () => {
+test('84절 — 방패막: 구간마다 길의 불 한 곳(닿은 동안 통째로) · 낙석 한 번 · 지뢰 한 번. 겹침 다섯(불 + 드럼통 · 지뢰 + 무리 · 바람 + 톱날 · 셔터 + 수레 · 낙석 + 도둑). 함정은 칸 가운데에', () => {
   assert.deepEqual([0, 1, 2].map((i) => C.laneC(i)), [-2 * C.ROAD / 3, 0, 2 * C.ROAD / 3]);
-  const seen = { fire: 0, mine: 0, wind: 0, door: 0 };
+  const seen = { fire: 0, mine: 0, wind: 0, door: 0, rock: 0 };
   for (let sd = 1; sd <= 40; sd++) {
     const a = C.buildSegment(sd, 24, 5000, 0, 0, { bk: true, terrain: true, mul: 1 });
     if ((a.winds || []).length && (a.saws || []).some((w) => !w.trap && !w.guard)) seen.wind++;
     if ((a.mines || []).length) seen.mine++;
     if (a.props.some((p) => p.shut != null) && a.foes.some((f) => f.elite === 'cart')) seen.door++;
     if ((a.fires || []).length) seen.fire++;
-    for (const o of a.rocks || []) assert.ok([0, 1, 2].some((i) => Math.abs(o.x - C.laneC(i)) < 1e-9), `낙석 x ${o.x}`);
+    if ((a.rocks || []).some((o) => a.foes.some((f) => f.elite === 'thief' && f.x === o.x && Math.abs(f.z - o.z) < 1e-9))) seen.rock++;   // 86절 낙석 + 도둑(압축 뒤에도 같은 자리)
+    for (const m of a.mines || []) assert.ok(m.z < a.arenaZ, `지뢰가 경기장 앞에 ${m.z} < ${a.arenaZ}`);   // 86절: 지뢰 · 낙석도 거리 압축(denseZ)을 따른다
+    for (const o of a.rocks || []) assert.ok([0, 1, 2].some((i) => Math.abs(o.x - C.laneC(i)) < 1e-9) || a.foes.some((f) => f.elite === 'thief' && f.x === o.x && Math.abs(f.z - o.z) < 1e-9), `낙석 x ${o.x}`);
   }
   for (const k of Object.keys(seen)) assert.ok(seen[k] > 0, `겹침 ${k} ${JSON.stringify(seen)}`);
   const mk = (relic) => {
