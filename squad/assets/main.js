@@ -3736,6 +3736,7 @@ function updateMusic() {
   const bossOn = mode !== 'card' && s && s.boss && s.boss.hp > 0;
   const want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${tagOf(L).tag}` : `run:${bi}`) : 'title';
   if (music.current !== want) music.play(want);
+  if (!inRun && music.setTempo) music.setTempo(1);   // 89절: 판 밖 곡은 제 빠르기
   music.setMuffled(mode === 'pause' || mode === 'pick' || fromRun);   // 멈춘 동안은 먹먹하게(끊지 않는다)
 }
 /* 음악의 세기를 판에 맞춘다(프레임마다 — 음악은 마디마다 따라온다): 달리기는 무기 단계·병력·가까운 좀비 수, 보스전은 등급·남은 체력·분노.
@@ -3749,11 +3750,12 @@ function musicMood() {
     const qn = Math.ceil(k * 4);
     if (qn < bossQ) { if (bossQ <= 4 && (qn === 3 || qn === 1)) sfx.crack(); bossQ = qn; }
     else if (qn > bossQ) bossQ = qn;
-    if (music) music.setMood((tagOf(s.L || 1).tag === 'super' ? 0.85 : 0.65) + (k < 0.25 ? 0.2 : 0), !!b.enraged);
+    if (music) { if (music.setTempo) music.setTempo(1); music.setMood((tagOf(s.L || 1).tag === 'super' ? 0.85 : 0.65) + (k < 0.25 ? 0.2 : 0), !!b.enraged); }   // 보스 곡은 제 빠르기(이미 빠르다)
     return;
   }
   bossQ = 4;
   if (!music) return;
+  if (music.setTempo) music.setTempo(s.endless && bldOf(s) ? 0.85 + 0.15 * bldSpeed(s.endless.seg) : 1);   // 89절(66.7): 달리기 곡 템포 × (0.85 + 0.15 × 배속) — 빨라지는 것을 듣는다
   let near = 0;
   for (const f of s.foes) if (f.alive && f.z > q.z && f.z - q.z < 30) near++;
   music.setMood(0.2 + 0.2 * Math.min(1, (q.tier | 0) / 3) + 0.25 * Math.min(1, Math.log10(Math.max(1, q.n)) / 3) + 0.35 * Math.min(1, near / 14), false);
