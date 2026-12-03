@@ -222,7 +222,7 @@ test('72절 — 2회차 레벨의 길이: 끼우는 청크(갈림길 · 함정 �
   }
 });
 
-test('72절 — 1회차 레벨은 예전 그대로(무한모드의 길의 것 · 안내 · lv.learn 없음), 3회차부터는 다 알고(가르칠 것 · lv.learn 없음) 세기는 2회차 + 한 바퀴', () => {
+test('72절 — 1회차 레벨은 예전 그대로(무한모드의 길의 것 · 안내 · lv.learn 없음), 3회차부터는 다 알고(가르칠 것 · lv.learn 없음) 세기는 2회차와 같다', () => {
   for (let L = 1; L <= S.CYCLE_LEVELS; L++) {
     assert.equal(C.campOf(L, 1), null);
     for (let a = 0; a < 2; a++) {
@@ -234,7 +234,7 @@ test('72절 — 1회차 레벨은 예전 그대로(무한모드의 길의 것 ·
     const t3 = C.campOf(L, 3);
     assert.equal(t3.known, null);
     assert.equal(t3.teach, null);
-    assert.equal(t3.k, Math.min(C.CAMP.kMax, C.campOf(L, 2).k + C.CAMP.loop));
+    assert.equal(t3.k, C.campOf(L, 2).k, `L${L} 3회차 세기는 2회차와 같다`);
     const lv3 = C.buildLevel(L, 0, false, 3);
     assert.deepEqual(lv3.missing, []);
     assert.equal(lv3.learn, undefined);

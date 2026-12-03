@@ -1669,7 +1669,8 @@ function placeSpecials(lv, p, bare = false, seed = null, flame = false) {
      굴림이 늘 나오고(tp), 처음 것의 45m 앞에서 한 줄 안내(lv.marks 'learn' → 화면). 끝내 못 넣으면 lv.missing(시험이 비어 있어야 한다고 본다).
    - 지형 세기 k(무한모드의 구간 번호처럼 — 갈림길 떼 · 함정 길 패턴 · 둘째 드럼통 · 둘째 자폭 …): 배운 것 중 무한모드에서 가장 늦게 처음 나오는 구간(LEARN_FIRST).
      k보다 늦게 처음 나오는 것은 배웠어도 아직 안 나온다(무한모드와 같은 문턱) — 2회차 L43(얼음 좀비)에서 23구간, 그 뒤 L60까지 그대로.
-   - 3회차부터: 다 알고(가르칠 것 없음) k는 2회차 같은 레벨의 것 + 한 바퀴(CAMP.loop구간)씩, CAMP.kMax에서 멈춘다.
+   - 3회차부터: 다 알고(가르칠 것 없음) k는 2회차 같은 레벨의 것 — 섞는 세기는 같고 숫자만 회차의 힘만큼 크다(한 바퀴씩 더 세게 섞어 보았더니
+     3회차 어려움 레벨에 함정 길이 겹쳐 사람 흉내 봇이 거의 못 깼다 — 72.6).
    - 판 규칙은 개편 판의 것(physOf — 2회차부터), 몸도 좁은 몸(BUILD.narrow)으로 만든다(골든 패스 · 보정이 실제 판과 같게) */
 export const LEARN_FIRST = {
   drum: BUILD.obstFrom, fork: FORK_FROM, door: BUILD.obstFrom, gaunt: GAUNT.from, shield: BUILD.obstFrom,
@@ -1678,7 +1679,7 @@ export const LEARN_FIRST = {
   shutter: TRAP3.shutter.from, mole: TRAP3.mole.from, mine: TRAP3.mine.from, wind: TRAP3.wind.from, cannon: TRAP3.cannon.from,
   overlap: TRAP3.overlap.from, ice: TRAP3.ice.from, rush: RUSH.from, maze: LANES.mazeFrom, luck: LANES.luckFrom, hide: TERRAIN.hideFrom,
 };
-export const CAMP = { kMin: 2, kMax: 28, loop: 6 };
+export const CAMP = { kMin: 2 };
 /* 회차 c · 레벨 L의 섞기: { k, known(아는 것 { id: true } — null이면 다), teach(이 레벨이 가르치는 길의 것 — 없으면 null) }. 1회차는 null */
 export function campOf(L, cycle = 1) {
   const c = Math.max(1, Math.floor(cycle) || 1);
@@ -1686,7 +1687,7 @@ export function campOf(L, cycle = 1) {
   const l = Math.max(1, Math.floor(L));
   let k = CAMP.kMin;
   for (const id in LEARN_FIRST) if (LEARN[id].L <= l) k = Math.max(k, LEARN_FIRST[id]);
-  if (c > 2) return { k: Math.min(CAMP.kMax, k + CAMP.loop * (c - 2)), known: null, teach: null };
+  if (c > 2) return { k, known: null, teach: null };
   const known = {};
   for (const id of LEARN_IDS) if (LEARN[id].L <= l) known[id] = true;
   const t = learnAtLevel(l);
