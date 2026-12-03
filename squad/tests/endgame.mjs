@@ -6565,3 +6565,15 @@ test('84절 — 방패막: 구간마다 길의 불 한 곳(닿은 동안 통째�
     assert.equal(1000 - t.squad.n > 0, !relic, `지뢰 · 방패막 ${relic}`);
   }
 });
+
+/* ---------- 85절: 예고 공정성 셈(fairprobe) ---------- */
+test('85절 — 예고가 있는 길의 것 다섯: 가장 나쁜 자리(한가운데 · 길 끝) · 병력 10 ~ 100만에서 예고를 보고 비킬 수 있다(P14)', async () => {
+  const F = await import('../tools/fairprobe.mjs');
+  const warnKeys = Object.keys(C.TRAP3).filter((k) => C.TRAP3[k] && C.TRAP3[k].warn != null);
+  for (const k of warnKeys) assert.ok(F.HAZ[k], `TRAP3.${k}에 예고가 있는데 fairprobe HAZ에 없다`);
+  assert.equal(F.HAZ.mole.warn(), C.TRAP3.mole.warn);
+  for (const k of Object.keys(F.HAZ)) for (const n of [10, 100, 1000, 1e4, 1e5, 1e6]) for (const x of [0, C.EDGE, -C.EDGE]) {
+    const r = F.fair(k, n, x, x);
+    assert.ok(r.ok, `${F.HAZ[k].name} n ${n} x ${x}: ${JSON.stringify(r)}`);
+  }
+});
