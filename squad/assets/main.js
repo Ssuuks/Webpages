@@ -3380,9 +3380,33 @@ const CAUSE = {
 
 /* 플레이 기록(32절): 끝난 판 한 줄 — 버전·빌드·출처별 피해·전멸한 곳. 이 기기에만 쌓인다(설정 → 플레이 기록) */
 /* r: 판 정보(보급품·회차) — 지금 판(run)이 아닌 저장된 판을 타이틀에서 포기할 때는 그 판의 것. 타이틀 뒤 봇 판(attract)은 안 쌓는다(저장된 판을 포기하는 st는 그 판이 아니다) */
+const wallT = new WeakMap();
+/* 73절: 끝난 판이 저절로 쌓인다 — 이 게임을 Claude 아티팩트로 열었을 때만(그 페이지의 데이터베이스 db, 모음 logs). 다른 곳(GitHub Pages)에선 아무것도 안 한다.
+   아직 못 올린 판(UP_KEY보다 늦은 at)은 다음 판 · 다음 열기에 올린다. 한 판 = 문서 하나(256KiB 아래) */
+const UP_KEY = 'squad-playlog-up';
+let shipping = false;
+async function shipLog() {
+  const C = window.claude;
+  if (shipping || !C || typeof C.use !== 'function') return;
+  shipping = true;
+  try {
+    const db = await C.use('db');
+    if (!db) return;
+    let mark = 0;
+    try { mark = +(localStorage.getItem(UP_KEY) || 0) || 0; } catch { /* 무시 */ }
+    for (const en of loadLog()) {
+      if (!(en && en.at > mark)) continue;
+      await db.collection('logs').doc(`${en.at}-${en.mode === 'endless' ? 'e' : 'c'}${en.L | 0}`).set(en);
+      mark = en.at;
+      try { localStorage.setItem(UP_KEY, String(mark)); } catch { /* 무시 */ }
+    }
+  } catch { /* 못 올리면 다음에 */ } finally { shipping = false; }
+}
+setTimeout(shipLog, 4000);
 function logRun(st, quit = false, r = run) {
   if (!st || (attract && st === s) || testRun()) return;
-  try { addLog(entryOf(st, { ver: PATCH.ver, sim: SIM, cycle: r && r.cycle, sup: r && r.sup ? { ...r.sup } : null, quit })); } catch { /* 기록은 놀이를 막지 않는다 */ }
+  const w = wallT.get(st);
+  try { const en = entryOf(st, { ver: PATCH.ver, sim: SIM, cycle: r && r.cycle, sup: r && r.sup ? { ...r.sup } : null, quit, wall: w ? { play: Math.round(w.play), pick: Math.round(w.pick) } : null, bot: !!window.__squad.auto }); addLog(en); shipLog(); } catch { /* 기록은 놀이를 막지 않는다 */ }
 }
 function finish() {
   if (resultShown) return;
@@ -3775,6 +3799,7 @@ function frame(now) {
     let scale = 1;
     if (now < slowUntil) scale = slowScale;
     if (tutorial && mode === 'play') scale = Math.min(scale, 0.35);
+    if (!attract) { const w = wallT.get(s) || { play: 0, pick: 0 }; if (mode === 'play') w.play += dtReal; else if (mode === 'pick') w.pick += dtReal; wallT.set(s, w); }   // 플레이 기록 v3: 실제로 든 시간(판 · 카드 고르기)
     if (mode === 'play' && !attract && offerOf(s)) openPick();   // 떠 있는 카드(이어하기 등) — 고를 때까지 판은 멈춰 있다
     if ((mode === 'play' && !guideHold) || attract) {
       acc += dtReal * scale;

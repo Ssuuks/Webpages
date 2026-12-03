@@ -5237,6 +5237,43 @@ test('39.7 — 별로 안 연 탄도 판 안 카드 후보(무게 fxLocked)(39.8
   assert.ok(R.BUILD.fxLocked > 0 && R.BUILD.fxLocked < 1);
 });
 
+test('73절 — 플레이 기록 v3: 자리별(구간 · 보스전 · 캠페인 25m) 시간 · 잃은 까닭 · 출처별 피해 · 쏜 과녁, 출처 × 과녁, 2초 흐름 — 이 기기엔 마지막 LOG_DETAIL_KEEP판만', () => {
+  const s = C.newEndless({ seed: 31, ...BLD });
+  const pol = makeBot('strong', 1031, { skill: true });
+  for (let g = 0; g < 400000 && s.endless.bosses < 2 && s.phase !== 'lost'; g++) { const of = C.offerOf(s); if (of) { C.pickCard(s, 0); continue; } C.step(s, pol(s)); }
+  const e = PL.entryOf(s, { ver: '9.9.9', sim: C.SIM, at: 1, wall: { play: 100, pick: 7 } });
+  const X = e.x;
+  assert.ok(X && X.at.s1 && X.at.s1b && X.at.s2b, Object.keys(X.at).join(','));
+  for (const w of ['s1', 's1b', 's2']) assert.ok(X.at[w].t1 >= X.at[w].t0, w);
+  assert.ok(X.at.s1.t1 <= X.at.s1b.t0 + 0.5, '달리기 뒤에 보스전');
+  assert.ok(X.at.s1b.dmg.gun > 0 && X.dmgT.gun.boss > 0 && X.dmgT.gun.grunt > 0, JSON.stringify(X.dmgT.gun));
+  assert.ok(X.at.s1.hit && X.at.s1.hit.gate > 0, '게이트에 쏜 피해');
+  const lostAt = Object.values(X.at).reduce((a, w) => a + Object.values(w.lost || {}).reduce((x, y) => x + y, 0), 0);
+  const lostAll = Object.values(e.lost).reduce((a, b) => a + b, 0);
+  assert.ok(Math.abs(lostAt - lostAll) <= Object.keys(X.at).length, `자리별 잃은 병력 ${lostAt} · 모두 ${lostAll}`);
+  assert.ok(X.tl.length > 10 && X.tl.every((r) => r.length === 4), '흐름');
+  assert.ok(X.tl[1][0] - X.tl[0][0] <= 3, '2초마다');
+  assert.deepEqual(e.wall, { play: 100, pick: 7 });
+  assert.ok(JSON.stringify(e).length < 200 * 1024, '문서 하나(256KiB 아래)');
+  // 흐름이 너무 길면 솎는다(간격 두 배) — 기록이 끝없이 커지지 않는다
+  const t = C.newEndless({ seed: 32, ...BLD }); t.stats.x = { at: {}, dmgT: {}, tl: Array.from({ length: 900 }, (_, i) => [i * 2, 0, 1, 0]), tlN: 900 };
+  for (let g = 0; g < 121; g++) C.step(t, { dir: 0 });
+  assert.ok(t.stats.x.tl.length <= 452 && t.stats.x.tlK === 2, `${t.stats.x.tl.length} ${t.stats.x.tlK}`);
+  // 캠페인: 25m 칸과 boss
+  const c = C.newGame(C.prepareLevel(3), {});
+  const cp = makeBot('strong', 7, { skill: true });
+  for (let g = 0; g < 60 * 240 && c.phase !== 'won' && c.phase !== 'lost'; g++) C.step(c, cp(c));
+  const ce = PL.entryOf(c, { ver: '9.9.9', at: 2 });
+  assert.ok(ce.x.at.z0 && Object.keys(ce.x.at).every((k) => /^(z\d+|boss)$/.test(k)), Object.keys(ce.x.at).join(','));
+  if (c.phase === 'won') assert.ok(ce.x.at.boss && ce.x.at.boss.dmg, '보스전');
+  // 저장: 마지막 LOG_DETAIL_KEEP판만 x를 둔다
+  const mem = { v: null, getItem() { return this.v; }, setItem(k, v) { this.v = v; }, removeItem() { this.v = null; } };
+  for (let i = 0; i < PL.LOG_DETAIL_KEEP + 5; i++) PL.addLog({ ...e, at: 10 + i }, mem);
+  const L = PL.loadLog(mem);
+  assert.equal(L.filter((r) => r.x).length, PL.LOG_DETAIL_KEEP);
+  assert.ok(L[L.length - 1].x && !L[0].x);
+});
+
 test('39.10 — 플레이 기록 v2: 떠난 특수병도 sp에, 탄 효과 출처를 나눠 센다, 변이·고른 카드·구간별 흐름·행운 상자', () => {
   const s = C.newEndless({ seed: 31, ...BLD });
   const pol = makeBot('strong', 1031, { skill: true });
@@ -5246,7 +5283,7 @@ test('39.10 — 플레이 기록 v2: 떠난 특수병도 sp에, 탄 효과 출�
   C.step(s, { dir: 0 });
   s.squad.sp = s.squad.sp.filter((m) => m.k !== 'sniper');
   const e = PL.entryOf(s, { ver: '9.9.9', sim: C.SIM, at: 1 });
-  assert.equal(e.fmt, 2);
+  assert.equal(e.fmt, 3);   // 73절: 기록 v3(자세한 몫 x)
   assert.ok(e.sp.sniper >= 4 && !e.spEnd.sniper, `떠난 저격수 ${JSON.stringify([e.sp, e.spEnd])}`);
   assert.ok(e.segs.length >= 3, `구간 기록 ${JSON.stringify(e.segs)}`);
   for (const r of e.segs.slice(0, 3)) { assert.equal(r.length, 5); assert.ok(r[1] > 0 && r[2] > 0, JSON.stringify(r)); }

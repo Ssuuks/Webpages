@@ -3151,6 +3151,24 @@ function emit(s, e) { s.ev.push(e); }
    한 번에 크게 맞거나 내려찍기에 맞으면 가장 늦게 온 특수병이 쓰러진다. */
 /* 플레이 기록 v2(39.10): 이번 구간에 잃은 병력·게이트 득실·보스 앞 병력 */
 function segAcc(s) { const st = s.stats; return st.cur || (st.cur = { lost: 0, gate: 0, nb: 0 }); }
+/* 플레이 기록 v3(73절): 자세한 몫 — 해시 · 판의 흐름에 안 든다(기록만).
+   at[자리] = 그 자리(무한모드 구간 s3 · 보스전 s3b, 캠페인 25m 칸 z50 · 보스전 boss)에서 { t0 들어선 초, t1 마지막 초, lost{까닭: 병력}, gain{까닭: 병력}, dmg{출처: 깎은 체력}, kill 처치, hit{과녁: 쏜 피해} }
+   dmgT[출처][과녁] = 깎은 체력(과녁 = 좀비 종류 · 정예 이름 · boss) · tl = 2초마다 [초, 앞으로 간 m, 병력, 0 달리기 | 1 보스전] */
+const LX_TL = 2, LX_TLMAX = 900;
+function logX(s) { const st = s.stats; return st.x || (st.x = { at: {}, dmgT: {}, tl: [], tlN: 0 }); }
+function lxWhere(s) { const e = s.endless, ar = s.phase === 'arena'; if (e) return 's' + e.seg + (ar ? 'b' : ''); return ar ? 'boss' : 'z' + Math.floor(Math.max(0, s.squad.z) / 25) * 25; }
+function lxAt(s) { const X = logX(s), w = lxWhere(s); const a = X.at[w] || (X.at[w] = { t0: Math.round(s.t * 10) / 10, t1: 0, lost: {}, gain: {}, dmg: {}, kill: 0, hit: {} }); a.t1 = Math.round(s.t * 10) / 10; return a; }
+const lxAdd = (m, k, v) => { m[k] = (m[k] || 0) + v; };
+const lxTgt = (f) => (f === 'boss' ? 'boss' : f.elite ? f.kind + ':' + f.elite : f.kind || 'foe');
+function lxDmg(s, by, d, f) { if (!(d > 0) || !s.stats) return; const X = logX(s); lxAdd(lxAt(s).dmg, by, d); const m = X.dmgT[by] || (X.dmgT[by] = {}); lxAdd(m, lxTgt(f), d); }
+function lxTick(s) {
+  if (!s.stats || s.tick % Math.round(LX_TL / DT)) return;
+  const X = logX(s); X.tlN++;
+  if ((X.tlN - 1) % (X.tlK || 1)) return;
+  if (X.tl.length >= LX_TLMAX) { X.tl = X.tl.filter((_, i) => i % 2 === 0); X.tlK = (X.tlK || 1) * 2; }   // 너무 길면 절반으로 솎고 간격을 두 배로
+  X.tl.push([Math.round(s.t), Math.round(s.squad.z), Math.round(s.squad.n), s.phase === 'arena' ? 1 : 0]);
+  lxAt(s);
+}
 /* 55절: 개편 판 의무병(되살림 · 손실 감소)이 드는 손실 — 좀비(졸개 · 거구 · 자폭 · 보스 졸개 · 독침)와 보스. 독안개 · 오염 웅덩이 · 벽 · 상자 · 톱날 · 게이트는 안 든다 */
 export const MED_CAUSE = new Set(['foe', 'brute', 'bomb', 'summon', 'spit', 'boss']);
 function lose(s, k, cause, x, z, sub) {
@@ -3207,7 +3225,7 @@ function lose(s, k, cause, x, z, sub) {
   q.n -= real;
   q.hurtT = s.t;
   s.stats.lost += real;
-  if (s.stats.lostBy) { const lk = sub ? cause + ':' + sub : cause; s.stats.lostBy[lk] = (s.stats.lostBy[lk] || 0) + real; }   // 플레이 기록(32절)
+  if (s.stats.lostBy) { const lk = sub ? cause + ':' + sub : cause; s.stats.lostBy[lk] = (s.stats.lostBy[lk] || 0) + real; lxAdd(lxAt(s).lost, lk, real); }   // 플레이 기록(32절) · v3 자리별
   if (s.endless) segAcc(s).lost += real;
   { const e3 = s.endless;   // 34절 의무병 전설 '응급 수혈'
     if (e3 && e3.bld && q.n > 0 && e3.n0 > 0 && e3.transAt !== e3.seg && q.n < 0.5 * e3.n0 && legOn(s, 'medic') && spLv(q, 'medic')) {
@@ -3342,6 +3360,7 @@ function gain(s, k, x, z, why) {
   const before = q.n;
   q.n = Math.min(nMax(s), q.n + k);
   s.stats.gained += q.n - before;
+  if (q.n > before) lxAdd(lxAt(s).gain, why || '?', q.n - before);   // 플레이 기록 v3
   q.peak = Math.max(q.peak, q.n);
   emit(s, { t: 'gain', n: q.n - before, why, x: x ?? q.x, z: z ?? q.z });
 }
@@ -3354,6 +3373,7 @@ export function step(s, input) {
   if (s.endless && s.endless.offer) return s;   // 보스 뒤 3택 1: 고를 때까지(pickCard) 판이 멈춘다 — 틱도 세지 않는다
   s.tick++;
   s.t += DT;
+  lxTick(s);   // 플레이 기록 v3: 흐름(2초마다)
   const q = s.squad;
   const R = radius(q.n);
   if (s.endless && q.sp.length) { const pk = s.stats.spPk || (s.stats.spPk = {}); for (const m of q.sp) if ((m.lv || 1) > (pk[m.k] | 0)) pk[m.k] = m.lv || 1; }   // 플레이 기록 v2: 판 동안 가장 높았던 특수병 레벨(떠나도 남는다)
@@ -4167,6 +4187,7 @@ function bulletsUpdate(s) {
 
 /* 덧셈 칸 c(줄 row)에 피해 dmg만큼 쏘아 올린다(총알 · 전격 Lv5 전도) */
 function cellShot(s, row, c, dmg, x) {
+  if (dmg > 0) lxAdd(lxAt(s).hit, 'gate', dmg);   // 플레이 기록 v3: 게이트에 쏜 피해
   c.acc += dmg;
   c.hitT = s.t;
   const was = c.v;
@@ -4444,6 +4465,7 @@ function raiseCell(s, row, c, dmg, x) {
 
 /* 피해 공용 처리(총알·저격·로켓·영웅) */
 function hitProp(s, p, dmg) {
+  if (dmg > 0 && p.hp > 0) lxAdd(lxAt(s).hit, p.kind || 'prop', Math.min(dmg, p.hp));   // 플레이 기록 v3: 벽 · 문 · 상자 · 드럼통에 쓴 피해
   p.hp -= dmg;
   p.hitT = s.t;
   if (p.hp > 0) return;
@@ -4604,7 +4626,7 @@ function fxDeath(s, f, by) {
   }
 }
 /* 플레이 기록(32절): 출처별로 실제로 깎은 체력(넘친 몫은 빼고) */
-function dmgLog(s, by, d) { const m = s.stats.dmg; if (m && d > 0) m[by || '?'] = (m[by || '?'] || 0) + d; }
+function dmgLog(s, by, d, f) { const m = s.stats.dmg; if (m && d > 0) m[by || '?'] = (m[by || '?'] || 0) + d; lxDmg(s, by || '?', d, f || 'boss'); }
 function hitFoe(s, f, dmg, by, tag) {
   if (f.elite === 'mole' && !f.up && !s.blastNow) return false;   // 83절: 땅속에서는 폭발만 든다(규칙 1)
   if (f.markT > s.t) dmg *= 1 + ENH.sniper.legend.v * legK2(s, 'sniper');   // 34절 저격수 전설 '약점 표시'
@@ -4613,7 +4635,7 @@ function hitFoe(s, f, dmg, by, tag) {
     const B = bldOf(s);
     if (B && B.gt === 'rifle' && legOn(s, 'rifle')) { const L = ENH.rifle.legend; f.stk = Math.min(L.max * legK2(s, 'rifle'), (f.stk || 0) + L.step); dmg *= 1 + f.stk; }   // 34절 소총 전설 '집중 사격'
   }
-  dmgLog(s, tag || by, Math.min(dmg, Math.max(0, f.hp)));
+  dmgLog(s, tag || by, Math.min(dmg, Math.max(0, f.hp)), f);
   f.hp -= dmg;
   f.hitT = s.t;
   if (f.hp > 0) return false;
@@ -4623,6 +4645,7 @@ function hitFoe(s, f, dmg, by, tag) {
   if (f.elite === 'firez' && bldOf(s) && (!s.flames || s.flames.length < 40)) (s.flames || (s.flames = [])).push({ id: s.nextId++, x: f.x, z: f.z, w: 3, len: 3, d: 0, t: 2, T: 2, lv: 0, src: 'road', road: 1 });   // 81절: 불 좀비가 죽으면 둘레 불
   if (s.stats.kb) { const k = tag || by || '?'; s.stats.kb[k] = (s.stats.kb[k] | 0) + 1; }
   s.stats.kills++;
+  lxAt(s).kill++;
   s.stats.killHp += f.max;
   emit(s, { t: 'kill', kind: f.kind, x: f.x, z: f.z, by, elite: f.elite });
   if (f.elite) eliteDeath(s, f);
