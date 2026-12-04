@@ -489,14 +489,17 @@ function bruteOps(f) {
 
 /* ---------------- 소품·효과 ---------------- */
 const SAW_PAL = { a: '#E8ECF2', b: '#C9CED6', c: '#9AA2B0', d: '#FF5D5D', W: '#FFFFFF', K: OUT };
-function sawOps(f) {
-  const ops = [['ell', 8.5, 8.5, 6.5, 6.5, 'b'], ['ell*', 7.5, 7.5, 4, 4, 'a']];
-  for (let i = 0; i < 8; i++) {
-    const a = (i * Math.PI) / 4 + (f * Math.PI) / 16;
-    ops.push(['px', 8.5 + Math.cos(a) * 7.6, 8.5 + Math.sin(a) * 7.6, 'a']);
-    ops.push(['px', 8.5 + Math.cos(a + 0.2) * 7, 8.5 + Math.sin(a + 0.2) * 7, 'c']);
+function sawOps(f) {   // 94절: 날 열 개(끝 밝게 · 뒤 홈 어둡게) · 빨간 위험 칠 띠(장마다 돈다) · 볼트 셋 박힌 굴대. 바깥 지름(이 끝 7.6)은 그대로 — 맞는 폭 시험
+  const C = 8.5, ops = [['ell', C, C, 6.6, 6.6, 'c'], ['ell', C, C, 6, 6, 'b'], ['ell*', 7.6, 7.6, 4.6, 4.6, 'a']];
+  for (let i = 0; i < 10; i++) {
+    const a = (i * Math.PI) / 5 + (f * Math.PI) / 20;
+    ops.push(['px', C + Math.cos(a) * 7.6, C + Math.sin(a) * 7.6, 'a']);
+    ops.push(['px', C + Math.cos(a + 0.2) * 6.9, C + Math.sin(a + 0.2) * 6.9, 'a']);
+    ops.push(['px', C + Math.cos(a - 0.25) * 6.5, C + Math.sin(a - 0.25) * 6.5, 'c']);
   }
-  ops.push(['ell', 8.5, 8.5, 2.6, 2.6, 'K'], ['ell', 8.5, 8.5, 2, 2, 'c'], ['px', 8, 8, 'W']);
+  for (let i = 0; i < 24; i++) { if ((i >> 1) & 1) continue; const a = (i * Math.PI) / 12 + (f * Math.PI) / 12; ops.push(['px', C + Math.cos(a) * 4.3, C + Math.sin(a) * 4.3, 'd']); }
+  ops.push(['ell', C, C, 2.6, 2.6, 'K'], ['ell', C, C, 2, 2, 'c'], ['px', 8, 8, 'W']);
+  for (let i = 0; i < 3; i++) { const a = (i * 2 * Math.PI) / 3 + (f * Math.PI) / 6; ops.push(['px', C + Math.cos(a) * 1.4, C + Math.sin(a) * 1.4, 'K']); }
   return { w: 17, h: 17, ops };
 }
 /* 연기 뭉게: 겹친 동그라미 3~5개(위 왼쪽 하이라이트, 아래 오른쪽 그늘, 가운데 구멍 없음).

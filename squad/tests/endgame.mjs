@@ -5591,7 +5591,7 @@ test('46절 — 가속 발판(밟으면 ×mul, len 뒤 원래대로 · 반쪽은
   assert.ok(pats.has('pair') && pats.has('pad'), [...pats].join(','));
   assert.ok(rush, '몰이가 나오는 구간');
   const rr = rush.rows.filter((r) => r.kind === 'rush').sort((a, b) => a.z - b.z);
-  const rg = Math.max(C.RUSH.gap / rush.params.dense, Math.min(C.PAD.vMax, rush.speed * C.RUSH.boost) * C.RUSH.rowT);   // 82절: 줄 사이는 시간(rowT초)
+  const rg = C.RUSH.gap;   // 94절: 줄 사이는 다시 7m(거리 배수 뒤에도 — 82절의 시간 간격을 되돌림)
   for (let i = 1; i < rr.length; i++) assert.ok(Math.abs(rr[i].z - rr[i - 1].z - rg) < 1e-6, `몰이 줄 간격 ${rr[i].z - rr[i - 1].z} · ${rg}`);
   assert.ok((rush.pads || []).some((o) => o.mul === C.RUSH.boost && o.x0 <= -C.ROAD && o.x1 >= C.ROAD && o.z < rr[0].z && o.z + o.len > rr[rr.length - 1].z), '들머리 길 전체 가속 발판이 마지막 줄까지');
   assert.ok((rush.zones || []).some((o) => o.k === 'rush'));
@@ -6582,9 +6582,9 @@ test('81절 — 치유 좀비(11) · 불 좀비(14) · 지뢰 줄(17) · 옆바�
 });
 
 /* ---------- 82절(70.4의 12단계): 마지막 맞추기 ---------- */
-test('82절 — 몰이 줄 사이 rowT초(발판 위 속도 35m/s까지 × rowT, 앞 단계 판은 7m 그대로) · 처음 판 경사 절반 · 18구간 뒤 위협 ×1.15 더', () => {
+test('82절 · 94절 — 몰이 줄 사이는 다시 7m(94절이 82절의 rowT초를 되돌림 — 개편 판 · 앞 단계 판 같다) · 처음 판 경사 절반 · 18구간 뒤 위협 ×1.15 더', () => {
   const B = R.BUILD;
-  assert.equal(C.RUSH.rowT, 0.5); assert.equal(B.rampFire.min, 0.5);
+  assert.equal(C.RUSH.rowT, undefined); assert.equal(C.RUSH.gap, 7); assert.equal(B.rampFire.min, 0.5);
   assert.equal(B.thr.lateFrom, 18); assert.equal(B.thr.late, 1.15);
   assert.ok(Math.abs(C.bldThreat(20, 30) / C.bldThreat(19, 30) - B.thr.step * B.thr.late) < 1e-9, '18구간 뒤 ×step × late');
   assert.ok(Math.abs(C.bldThreat(18, 30) / C.bldThreat(17, 30) - B.thr.step) < 1e-9, '18구간까지는 step만');
@@ -6593,8 +6593,8 @@ test('82절 — 몰이 줄 사이 rowT초(발판 위 속도 35m/s까지 × rowT,
     for (const [a, isB] of [[C.buildSegment(sd, k, 5000, 0, 0, { bk: true, terrain: true, mul: 1 }), true], [C.buildSegment(sd, k, 5000, 0, 0, null), false]]) {
       const rr = a.rows.filter((r) => r.kind === 'rush').sort((x, y) => x.z - y.z);
       if (rr.length < 2) continue;
-      const v = Math.min(C.PAD.vMax, a.speed * C.RUSH.boost), dz = rr[1].z - rr[0].z;
-      if (isB) { bld++; assert.ok(dz / v >= C.RUSH.rowT * (a.params.dense || 1) - 1e-6, `개편 판 줄 사이 ${(dz / v).toFixed(3)}초`); }   // 오브젝트 거리 배수(DENSE)는 몰이 줄 사이에도 걸린다(14구간부터 ×0.85 → 0.43초)
+      const dz = rr[1].z - rr[0].z;
+      if (isB) { bld++; assert.ok(Math.abs(dz - C.RUSH.gap) < 1e-6, `개편 판 줄 사이 ${dz.toFixed(2)}m — 거리 배수(DENSE)를 지나도 7m`); }   // 94절: 발판 위(35m/s까지) 0.2초 남짓
       else { old++; assert.ok(Math.abs(dz - C.RUSH.gap / (a.params.dense || 1)) < 1e-6, '앞 단계 판은 그대로'); }
     }
   }
@@ -6893,4 +6893,39 @@ test('93절 — 시너지 글은 제 효과(예전엔 일곱이 얼음불 글로
   const CH = R.BOSS_PAT.charge;
   assert.ok(doc.includes(`보스 최대 체력의 ${Math.round(CH.block * 100)}%`) && doc.includes(`병력 ${Math.round(CH.hit * 100)}%`), 'RULES 돌진');
   assert.ok(doc.includes(`적정 병력 T(k) = ${R.BUILD.trim.m} × B(k)`), 'RULES 정비 T');
+});
+
+/* ---------- 94절: 몰이 줄 사이 7m로 되돌림 · 치료가 보이게 · 함정 그림(용암 · 누운 통 · 바위 · 지뢰 · 톱날) ---------- */
+test('94절 — 몰이 줄은 다시 7m(rowT 없음) · 함정 불은 용암으로(내 불과 다른 그림, 같은 범위) · 굴러오는 통 · 바위 · 지뢰 그림 · 치료 중 +N · 치료탄 글', async () => {
+  const fs = await import('node:fs');
+  assert.equal(C.RUSH.rowT, undefined, '82절 rowT를 되돌렸다');
+  // 앞 단계 판 · 개편 판 · 거리 배수가 걸린 뒤 구간 모두 몰이 줄 사이 7m
+  let seen = 0;
+  for (let sd = 1; sd <= 80 && seen < 3; sd++) for (const k of [8, 16, 26]) {
+    const a = C.buildSegment(sd, k, 5000, 0, 0, { bk: true, terrain: true, mul: 1 });
+    const rr = a.rows.filter((r) => r.kind === 'rush').sort((x, y) => x.z - y.z);
+    if (rr.length < 2) continue;
+    seen++;
+    for (let i = 1; i < rr.length; i++) assert.ok(Math.abs(rr[i].z - rr[i - 1].z - 7) < 1e-6, `${k}구간 몰이 줄 사이 ${(rr[i].z - rr[i - 1].z).toFixed(2)}m`);
+  }
+  assert.ok(seen > 0, '몰이가 나온 판');
+  const src = fs.readFileSync(new URL('../assets/render.js', import.meta.url), 'utf8');
+  // 함정 불(zn.road)은 drawLava — 내 화염병 불은 그대로 주황 바둑판(fireTiles)
+  assert.match(src, /function drawFire\(zn\) \{[\s\S]*?if \(zn\.road\) \{ drawLava\(zn\); return; \}[\s\S]*?for \(const t of fireTiles\(zn, fireTileBuf\)\)/, '함정 불은 용암으로 갈라 그린다');
+  const lava = src.slice(src.indexOf('function drawLava(zn) {'), src.indexOf('function inFireAt('));
+  assert.ok(lava.includes('groundQuad(x0, x1, z0, z1') && lava.includes('LAVA_COL.rim') && !lava.includes('FIRE_COL.edge') && !lava.includes('FIRE_COL.horn'), '용암: 지대 네모 전체 · 검붉은 테두리(내 불의 흰 · 금빛 테두리가 아니다)');
+  // 굴러오는 통 · 낙석 · 지뢰 그림
+  assert.match(src, /const key = p\.roll \? 'drumRoll' : 'drum'/);
+  assert.match(src, /atlas\.draw\(ctx, 'boulder'/); assert.match(src, /atlas\.draw\(ctx, 'landmine'/);
+  const { SHEETS, WORLD_H } = await import('../assets/pix/art.js');
+  for (const k of ['drumRoll', 'boulder', 'landmine']) assert.ok(SHEETS[k] && WORLD_H[k] > 0, `그림 ${k}`);
+  // 치료 중: 회복 풀이 1명 이상이면 분대 숫자 옆 초록 +N(보간 분대도 pool을 싣는다) · 치료탄은 달려오는 병사
+  assert.match(src, /sq\.pool = q\.pool \|\| 0/); assert.match(src, /if \(q\.pool >= 1\) \{/); assert.match(src, /fx\('rescue', e\.x, 0, e\.z/);
+  // 글: 치료탄은 '몇 마리마다 · 한 번에 얼마', 의무병은 '숫자 옆 초록 +N'
+  assert.ok(R.fx2Text('cure', 1).includes('10마리 잡을 때마다') && R.fx2Text('cure', 1).includes(`${R.FX_NEW.cure.unit * 100}%`), R.fx2Text('cure', 1));
+  assert.ok(R.UNITS.medic.desc.includes('초록 +N') && !/몇 초 뒤/.test(R.UNITS.medic.desc));
+  const main = fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8');
+  assert.match(main, /function cureNow\(a, lv\)[\s\S]*?Math\.max\(60, segBk\(s\.endless\.seg\)\)[\s\S]*?FX_NEW\.cure\.unit/, '카드 글의 지금 구간 숫자 = cureKill과 같은 셈');
+  const doc = fs.readFileSync(new URL('../RULES.md', import.meta.url), 'utf8');
+  assert.ok(doc.includes('**7m 간격**') && doc.includes('**용암**') && doc.includes("초록 십자 '+N'"), 'RULES 94절');
 });

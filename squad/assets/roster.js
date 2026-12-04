@@ -13,9 +13,9 @@ export const UNITS = {
   medic: {
     name: '의무병', unlock: 5, color: '#FF8FB8',
     line: '다친 병사를 일으켜 세워요',
-    desc: '좀비·벽·독침·톱날·보스에게 잃은 병사의 60%를 몇 초 뒤 되살려요',
+    desc: '좀비·벽·독침·톱날·보스에게 잃은 병사의 60%가 몇 초 만에 다시 일어나요(분대 숫자 옆 초록 +N이 돌아올 병사)',
     tip: '의무병 합류! 잃은 병사 일부가 다시 일어나요',
-    role: '좀비·벽·독침·톱날·보스에게 잃은 병사를 몇 초 뒤 되살려요',
+    role: '좀비·벽·독침·톱날·보스에게 잃은 병사를 몇 초 만에 되살려요(숫자 옆 초록 +N)',
     lv: { share: [0.6, 0.7, 0.8] },
     over: { share: ['to', 0.95, 0.7] },
     up: (lv) => `잃은 병사의 ${pc(unitVal('medic', 'share', lv))}%를 되살려요`,
@@ -686,7 +686,8 @@ function fx2Base(id, lv) {
   if (v.splash) return e + `둘레 ${v.r}m${v.r >= OVER.burst.rMax ? '(최대)' : ''}에 ${apc(v.splash)}%${v.chain ? ` · 처치된 좀비도 터져요(${apc(v.chain)}%)` : ''}`;
   if (v.chain) return e + `맞은 좀비에서 ${v.r}m 안 ${v.n}마리까지 ${apc(v.chain)}%${mx} 튀어요${v.conduct ? ' · 사슬이 덧셈 칸에도 튀어 올려요' : ''}`;
   if (v.dot) return e + `맞을 때마다 부식 1겹(${v.T}초 · 최대 ${v.max}겹${v.over > 0 ? '(최대)' : ''}) — 겹마다 초당 총알 피해의 ${apc(v.dot * 10) / 10}%${v.wall > 1 ? ' · 벽·장갑문 부식 ×2' : ''}${v.arm ? ' · 장갑·방패도 제 피해' : ''}${v.melt ? ` · 15겹 쌓인 벽은 체력 ${apc(FX_NEW.acid.melt)}% 아래면 무너져요 · 보스는 겹마다 총알 피해 +${apc(FX_NEW.acid.boss)}%` : ''}`;
-  if (v.p) return e + `잡은 좀비의 ${Math.round(v.p * 1000) / 10}%${mx}가 사람으로 돌아와 합류(한 명 = 구간 기준 병력의 ${FX_NEW.cure.unit * 100}% · 구간마다 ${apc(v.cap)}%까지)${v.gate > 1 ? ` · 덧셈 칸 쏘아 올리는 폭 +${apc(v.gate - 1)}%` : ''}${v.brute > 1 ? ` · 거구는 ×${v.brute}` : ''}${v.mass ? ' · 보스 졸개도 · 보스를 잡으면 그 구간 치료의 50% 더' : ''}`;
+  if (v.p) return e + `좀비를 ${Number.isInteger(Math.round(10 / v.p) / 10) ? '' : '평균 '}${Math.round(10 / v.p) / 10}마리 잡을 때마다(${Math.round(v.p * 1000) / 10}%${mx}) 하나가 사람으로 돌아와 분대로 달려와요 — 한 번에 구간 기준 병력의 ${FX_NEW.cure.unit * 100}%만큼 병사가 늘어요(분홍 숫자) · 구간마다 기준 병력의 ${apc(v.cap)}%까지`   // 94절: 몇 마리마다 · 한 번에 얼마 · 어디에 보이나
+    + `${v.gate > 1 ? ` · 덧셈 칸 쏘아 올리는 폭 +${apc(v.gate - 1)}%` : ''}${v.brute > 1 ? ` · 거구는 ×${v.brute}` : ''}${v.mass ? ' · 보스 졸개도 · 보스를 잡으면 그 구간 치료의 50% 더' : ''}`;
   if (v.slow) return e + `${v.T}초${v.T >= OVER.frost.tMax ? '(최대)' : ''} 동안 ${apc(v.slow)}%${v.slow >= 0.85 ? '(최대)' : ''} 느리게${v.loss < 1 ? ` · 느려진 좀비에게 잃는 병사 −${apc(1 - v.loss)}%` : ''}${v.spread ? ' · 느려진 좀비가 죽으면 둘레도 느려져요' : ''}${v.shatter ? ` · 느려진 좀비가 닿으면 터져요(제 체력의 ${apc(v.shatter)}%)` : ''} · 보스도 걸음과 공격이 ${apc(FROST_BOSS.k * v.slow)}% 느려져요${l >= 3 ? ` · 느려진 보스는 피해 +${apc(FX_BOSS.frost * v.a)}%` : ''}`;
   return e + `총알 피해 +${apc(v.dmg - 1)}%${l >= 2 ? ` · 쏘는 속도 +${apc(v.rate - 1)}%${mx}` : ''}${v.boss > 1 ? ` · 보스 +${apc(v.boss - 1)}%` : ''}${v.heat > 1 ? ` · ${FX_HEAT}초 계속 쏘면 과열 ×${v.heat}` : ''}`;
 }
