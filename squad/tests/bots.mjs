@@ -106,7 +106,7 @@ function holdSteer(st, s, tx) {
     const [x, vx] = st.hx[Math.max(0, st.hx.length - 1 - HOLD_SEE)];
     const stop = x + (Math.sign(vx) * vx * vx) / 200;
     const d = tx - stop;
-    const dead = s.phase === 'arena' && s.boss && !s.boss.slam ? HOLD_DEAD_ARENA : HOLD_DEAD;
+    const dead = s.phase === 'arena' && s.boss && !s.boss.slam && !s.boss.dash ? HOLD_DEAD_ARENA : HOLD_DEAD;
     st.dir = Math.abs(d) > dead ? Math.sign(d) : 0;
   }
   return { dir: st.dir, tx: null };

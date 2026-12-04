@@ -13,9 +13,9 @@ export const UNITS = {
   medic: {
     name: '의무병', unlock: 5, color: '#FF8FB8',
     line: '다친 병사를 일으켜 세워요',
-    desc: '좀비·벽·독침·톱날·보스에게 잃은 병사의 60%를 몇 초 뒤 되살려요',
+    desc: '좀비·벽·독침·톱날·보스에게 잃은 병사의 60%가 몇 초 만에 다시 일어나요(분대 숫자 옆 초록 +N이 돌아올 병사)',
     tip: '의무병 합류! 잃은 병사 일부가 다시 일어나요',
-    role: '좀비·벽·독침·톱날·보스에게 잃은 병사를 몇 초 뒤 되살려요',
+    role: '좀비·벽·독침·톱날·보스에게 잃은 병사를 몇 초 만에 되살려요(숫자 옆 초록 +N)',
     lv: { share: [0.6, 0.7, 0.8] },
     over: { share: ['to', 0.95, 0.7] },
     up: (lv) => `잃은 병사의 ${pc(unitVal('medic', 'share', lv))}%를 되살려요`,
@@ -460,7 +460,7 @@ export const BUILD = {
   ramp: [1, 1.2, 1.3, 1.3, 1.3, 1, 1],   // 71절(66.2 · 66.10 PA): 기준 화력이 10 → 20(×1.33)으로 오른 몫만큼 낮춤(예전 [1, 1.25, 1.4, 1.4, 1.4, 1.1, 1.3])   // 64절: 구간 k(1부터)의 위협 덧배수(마지막 값이 그 뒤로 이어진다 — bldThreat). 카드 화력이 가장 크게 오르는 앞 구간을 따라잡는다(62절 E6 — 2·3구간에도 죽을 수 있게). 6구간(대왕)은 체력 ×1.5 · 판 위협 ×1.3이 있어 ×1.1(1.25면 강화 20 대왕 사망 6 → 11/32)
   earlyK: 0,   // 71절(66.2): 위협이 강화를 따라오지 않는다(예전 0.75) — 기준 화력 fireRef로 누구에게나 같게
   fireRef: 20,   // 71절(66.2): 개편 판의 위협을 만드는 기준 화력 단계(앞 단계 판은 core.ENDLESS.fire 10 그대로)
-  trim: { m: 4, keep: 0.1 },   // 71절(69.6): 적정 병력 T(k) = m × B(k). 보스를 잡으면 T + keep × (n − T)만 남기고 나머지는 전역 → 코인(보스 코인 × log2(n ÷ T)). 다음 구간은 min(병력, T)로
+  trim: { m: 4, keep: 0.1 },   // 71절(69.6) · 93절 정비: 적정 병력 T(k) = m × B(k). 보스를 잡으면 의용군(보급)이 합류한 뒤 T + keep × (n − T)만 남기고 나머지는 마을에 정착 → 코인(보스 코인 × log2(n ÷ T)). 다음 구간은 min(정비 전 병력, T)로
   startDef: 0.007,   // 71절(66.2): 시작 병력 강화 한 단계마다 게이트 밖 손실 ÷(1 + startDef·단계)(30단계 −17%) — 무한모드 개편 판만
   hornLv: [0, 2, 4, 6, 8],   // 71절(66.2): 뭉치 Lv5~9 — 돌격 나팔 충격파 앞 거리 +m(HORN.reach 16 → 24m)
   speed: { step: 0.05, mid: 2, step2: 0.03, max: 2.4, boss: 0.5, trapT: 1 },   // 76절(66.7): 개편 판 달리는 속도 — 구간마다 +5% → 21구간 ×2.0, 그 뒤 +3% → 35구간 ×2.4에서 멈춤. 보스 걸음 × 배속^boss, 함정 줄 간격 = trapT초 × 속도(18m 아래로는 안 줄인다)
@@ -516,7 +516,8 @@ export const BOSS_PAT = {
   slam: { name: '내려찍기', then: 0.3, ext: 0.5, text: () => '빨간 띠가 생긴 칸을 내려찍어요 — 옆 칸으로 비키세요' },
   volley: { name: '독침 세례', n: 3, gap: 0.7, cd: 6, first: 2.5, hit: 0.12, gap2: 0.5, cd2: 4.5, n2: 5, r2: 1.3, text: () => '독침을 잇달아 던져요 — 계속 움직이세요' },
   line: { name: '좀비 장벽', n: 7, hp: 1.2, gap: 2.8, cd: 7, first: 4, cd2: 5, row2: 4, text: () => '길을 가로지르는 졸개 줄 — 빈틈으로 빠지거나 쏴서 뚫으세요' },
-  charge: { name: '돌진', warn: 1.5, dash: 0.4, dist: 2, cd: 6.5, first: 3.5, cd2: 4.5, dist2: 3, stop: 1.5, block: 0.08, n: 6, n2: 9, hp: 0.8, text: () => `질주 좀비를 몰고 숨을 골라요 — 그동안 보스 체력 ${Math.round(BOSS_PAT.charge.block * 100)}%를 깎으면 돌진을 막아요` },   // stop: 돌진이 분대 앞 이만큼(m)에서 멈춘다(바로 붙지 않게) · 42절: 숨 고르기(warn) 동안 질주 좀비 n마리(범위 확대 n2)가 함께 나오고, 그동안 보스 최대 체력의 block을 깎으면 돌진을 막는다(비틀거림)
+  charge: { name: '돌진', warn: 1.0, dash: 0.35, minD: 4, cd: 6.5, first: 3.5, cd2: 4.5, ext2: 0.6, block: 0.08, blockStun: 0.6, push: 3, n: 6, n2: 9, hp: 0.8, hit: 0.2, miss: 0.4, near: 0.8,
+    text: () => `한 칸을 겨누고(주황 띠) 분대 앞까지 들이받아요 — 겨누는 동안 보스 체력 ${Math.round(BOSS_PAT.charge.block * 100)}%를 깎으면 막아서 뒤로 밀어내요. 못 막으면 보스가 코앞에 남고, 띠 안에 있으면 병력 ${Math.round(BOSS_PAT.charge.hit * 100)}%를 잃어요` },   // 93절: 예전엔 1.5초 서 있다 2m만 뛰어 '공짜로 쏘는 때'였다. warn: 겨누기(분대가 선 칸 — 비키는 데 드는 시간이 길면 공정성 규칙만큼 늘린다) · dash: 들이받는 초(분대 앞까지 다) · minD: 이만큼 떨어져 있어야 시작 · ext2: 범위 확대면 띠가 칸 밖으로 · blockStun: 막으면 비틀(예전 1초) · push: 막으면 뒤로 밀려나는 m · hit: 받히면 병력 몫(바닥 BOSS_FLOOR.charge) · miss: 빗나가면 비틀 · near: 빗나간 뒤 분대 앞 이만큼에 남는다(붙으러 온다)   // stop: 돌진이 분대 앞 이만큼(m)에서 멈춘다(바로 붙지 않게) · 42절: 숨 고르기(warn) 동안 질주 좀비 n마리(범위 확대 n2)가 함께 나오고, 그동안 보스 최대 체력의 block을 깎으면 돌진을 막는다(비틀거림)
   wide: { name: '넓은 내려찍기', pad: 0.25, then2: 0.6, text: () => '세 칸 중 두 칸을 한꺼번에 내려찍어요 — 남은 가장자리 칸으로' },
   double: { name: '연속 내려찍기', then: 0.3, text: () => '내려찍은 뒤 지금 선 칸을 곧바로 한 번 더' },
   // 83절: 길의 것을 쓰는 보스(개편 판 13 · 18구간부터 — 배정표와 따로 얹는다, core TRAP3.bossRoll · bossFire)
@@ -528,7 +529,7 @@ export const BOSS_PAT = {
    relic: 열린 유물 하나를 처음부터 쥐고 출발 [값은 초안 — 보스 30마리 판의 벌이가 4,800코인쯤] */
 /* 보스 피해의 바닥(무한모드 개편 판 — ENDGAME.md 30절): 보스 공격은 지금 병력의 몫(밟기 12% · 내려찍기 25% · 독침 세례)이라 병력이 줄수록 덜 아파,
    이미 밀린 판이 한참 끌렸다. 그 구간 기준 병력(s.bossRef — 보스 앞에 도착할 것으로 본 병력)의 이 몫보다는 덜 잃지 않는다(병력이 기준의 절반쯤 넘으면 그대로) */
-export const BOSS_FLOOR = { stomp: 0.04, slam: 0.1, spit: 0.04 };   // 0.06·0.15·0.06에서는 약한 빌드(정밀)가 빌드 균형 띠 밖으로 밀려 낮췄다
+export const BOSS_FLOOR = { stomp: 0.04, slam: 0.1, spit: 0.04, charge: 0.08 };   // 0.06·0.15·0.06에서는 약한 빌드(정밀)가 빌드 균형 띠 밖으로 밀려 낮췄다
 export const SUPPLY = {
   men: { name: '증원 부대', cost: 300, v: 1.5, text: () => `시작 병력 ×${SUPPLY.men.v}` },
   legend: { name: '전설 보급', cost: 800, text: () => '첫 보스 뒤 카드 하나가 전설' },
@@ -544,7 +545,7 @@ export const BOSS_PAT_UPTEXT = {
   slam: { 1: '내려찍은 뒤 지금 선 칸을 곧바로 한 번 더', 2: '빨간 띠가 칸 경계를 넘어 넓어요' },
   volley: { 1: '더 빨리, 더 자주 던져요', 2: '독침이 더 많고 넓게 떨어져요' },
   line: { 1: '졸개 줄이 더 자주 와요', 2: '졸개 줄이 두 겹 — 빈틈이 서로 옆 칸이에요' },
-  charge: { 1: '더 자주 뛰어들어요', 2: '더 멀리 뛰어들어요' },
+  charge: { 1: '더 자주 들이받아요', 2: '띠가 칸 밖으로 넓어요' },
   wide: { 1: '내려찍을 때마다 두 칸을 넓게', 2: '넓게 찍은 뒤 안전 칸이 반대쪽으로 옮겨 한 번 더' },
 };
 /* 72절: 2회차가 가르치는 개편 판(무한모드)의 것 — 2회차의 그 레벨 L에서 처음 나오고(그 레벨에 반드시 한 번 · 45m 앞에서 이름과 한 줄),
@@ -685,7 +686,8 @@ function fx2Base(id, lv) {
   if (v.splash) return e + `둘레 ${v.r}m${v.r >= OVER.burst.rMax ? '(최대)' : ''}에 ${apc(v.splash)}%${v.chain ? ` · 처치된 좀비도 터져요(${apc(v.chain)}%)` : ''}`;
   if (v.chain) return e + `맞은 좀비에서 ${v.r}m 안 ${v.n}마리까지 ${apc(v.chain)}%${mx} 튀어요${v.conduct ? ' · 사슬이 덧셈 칸에도 튀어 올려요' : ''}`;
   if (v.dot) return e + `맞을 때마다 부식 1겹(${v.T}초 · 최대 ${v.max}겹${v.over > 0 ? '(최대)' : ''}) — 겹마다 초당 총알 피해의 ${apc(v.dot * 10) / 10}%${v.wall > 1 ? ' · 벽·장갑문 부식 ×2' : ''}${v.arm ? ' · 장갑·방패도 제 피해' : ''}${v.melt ? ` · 15겹 쌓인 벽은 체력 ${apc(FX_NEW.acid.melt)}% 아래면 무너져요 · 보스는 겹마다 총알 피해 +${apc(FX_NEW.acid.boss)}%` : ''}`;
-  if (v.p) return e + `잡은 좀비의 ${Math.round(v.p * 1000) / 10}%${mx}가 사람으로 돌아와 합류(한 명 = 구간 기준 병력의 ${FX_NEW.cure.unit * 100}% · 구간마다 ${apc(v.cap)}%까지)${v.gate > 1 ? ` · 덧셈 칸 쏘아 올리는 폭 +${apc(v.gate - 1)}%` : ''}${v.brute > 1 ? ` · 거구는 ×${v.brute}` : ''}${v.mass ? ' · 보스 졸개도 · 보스를 잡으면 그 구간 치료의 50% 더' : ''}`;
+  if (v.p) return e + `좀비를 ${Number.isInteger(Math.round(10 / v.p) / 10) ? '' : '평균 '}${Math.round(10 / v.p) / 10}마리 잡을 때마다(${Math.round(v.p * 1000) / 10}%${mx}) 하나가 사람으로 돌아와 분대로 달려와요 — 한 번에 구간 기준 병력의 ${FX_NEW.cure.unit * 100}%만큼 병사가 늘어요(분홍 숫자) · 구간마다 기준 병력의 ${apc(v.cap)}%까지`   // 94절: 몇 마리마다 · 한 번에 얼마 · 어디에 보이나
+    + `${v.gate > 1 ? ` · 덧셈 칸 쏘아 올리는 폭 +${apc(v.gate - 1)}%` : ''}${v.brute > 1 ? ` · 거구는 ×${v.brute}` : ''}${v.mass ? ' · 보스 졸개도 · 보스를 잡으면 그 구간 치료의 50% 더' : ''}`;
   if (v.slow) return e + `${v.T}초${v.T >= OVER.frost.tMax ? '(최대)' : ''} 동안 ${apc(v.slow)}%${v.slow >= 0.85 ? '(최대)' : ''} 느리게${v.loss < 1 ? ` · 느려진 좀비에게 잃는 병사 −${apc(1 - v.loss)}%` : ''}${v.spread ? ' · 느려진 좀비가 죽으면 둘레도 느려져요' : ''}${v.shatter ? ` · 느려진 좀비가 닿으면 터져요(제 체력의 ${apc(v.shatter)}%)` : ''} · 보스도 걸음과 공격이 ${apc(FROST_BOSS.k * v.slow)}% 느려져요${l >= 3 ? ` · 느려진 보스는 피해 +${apc(FX_BOSS.frost * v.a)}%` : ''}`;
   return e + `총알 피해 +${apc(v.dmg - 1)}%${l >= 2 ? ` · 쏘는 속도 +${apc(v.rate - 1)}%${mx}` : ''}${v.boss > 1 ? ` · 보스 +${apc(v.boss - 1)}%` : ''}${v.heat > 1 ? ` · ${FX_HEAT}초 계속 쏘면 과열 ×${v.heat}` : ''}`;
 }
@@ -837,7 +839,7 @@ Object.assign(COMBOS, {
   // 24절 새 짝(특수병 셋이 둘째 짝을 받는다)
   shockRocket: { need: ['shock', 'rocket'], name: '폭풍 포격', g2: true, text: () => `로켓 폭발 안의 좀비(${COMBO_V2.shockRocket}마리까지)마다 사슬이 한 번씩 튀어요` },
   acidSniper: { need: ['acid', 'sniper'], name: '녹이는 저격', g2: true, text: () => `저격이 대상에 쌓인 부식의 ${apc(COMBO_V2.acidSniper)}%를 한 번에 터뜨려요` },
-  cureMedic: { need: ['cure', 'medic'], name: '야전 병원', v: 0.5, g2: true, text: () => `치료 확률 +${apc(COMBO_V2.cureMedic)}%` },
+  cureMedic: { need: ['cure', 'medic'], name: '야전 병원', v: 0.5, g2: true, text: () => `치료 확률 ×${1 + COMBO_V2.cureMedic}` },
 });
 /* 개편 판의 시너지 = 짝 넷(탄 ↔ 특수병 — ENDGAME.md 18.3) + 영웅 짝(긴 나팔 그대로). 앞 단계 판은 COMBO_IDS 여섯 */
 export const COMBO_IDS2 = ['pierceSniper', 'rapidRocket', 'burstFlame', 'frostMedic', 'rapidMungchi', 'shockRocket', 'acidSniper', 'cureMedic'];
@@ -845,11 +847,18 @@ export const COMBO_IDS2 = ['pierceSniper', 'rapidRocket', 'burstFlame', 'frostMe
 export const COMBO_V2 = { frostSniper: 1.5, burstRocket: 1, rapidMungchi: 7, frostFlame: 0.75, pierceSniper: 0.5, rapidRocket: 0.85, burstFlame: 0.25, frostMedic: 0.5, shockRocket: 3, acidSniper: 0.5, cureMedic: 0.25 };   // 74절(66.5): 짝 여덟은 그대로 두고 약하게 — 물리 규칙이 그 몫을 맡는다
 export const comboV = (id, g2) => (g2 && COMBO_V2[id] != null ? COMBO_V2[id] : COMBOS[id].v);
 /* 짝 시너지의 글(개편 판은 v2 수치로) */
+/* 93절: 예전엔 넷 밖의 짝이 모두 끝의 '언 적이 불 지대에서…'(얼음불) 글로 떨어졌다 — 개편 판 짝 여덟 중 일곱이 엉뚱한 글이었다.
+   이제 v1 수치를 글에 박은 넷(얼음 조준 · 대폭발 · 긴 나팔 · 얼음불)만 v2 수치로 다시 쓰고, 나머지는 제 글(이미 COMBO_V2를 읽는다) */
+const COMBO_TEXT_V2 = {
+  frostSniper: (v) => `느려진 적에게 저격 위력 +${apc(v)}%`,
+  burstRocket: (v) => `로켓 폭발 반경 +${v}m`,
+  rapidMungchi: (v) => `돌격 나팔 ${HEROES.mungchi.skill.dur} → ${v}초`,
+  frostFlame: (v) => `언 적이 불 지대에서 받는 피해 +${apc(v)}%`,
+};
 export function comboText(id, g2) {
-  if (!g2 || COMBO_V2[id] == null) return COMBOS[id].text();
-  const v = COMBO_V2[id];
-  return id === 'frostSniper' ? `느려진 적에게 저격 위력 +${apc(v)}%` : id === 'burstRocket' ? `로켓 폭발 반경 +${v}m`
-    : id === 'rapidMungchi' ? `돌격 나팔 ${HEROES.mungchi.skill.dur} → ${v}초` : `언 적이 불 지대에서 받는 피해 +${apc(v)}%`;
+  if (!g2 && id === 'pierceSniper') return '저격이 일직선 뒤 표적 하나를 더 뚫어요';   // 앞 단계 판은 뚫린 표적에도 제 위력(core: bldOf일 때만 ×0.5)
+  if (!g2 || COMBO_V2[id] == null || !COMBO_TEXT_V2[id]) return COMBOS[id].text();
+  return COMBO_TEXT_V2[id](COMBO_V2[id]);
 }
 /* 펫 자리(여러 마리 출격): n번째 자리를 여는 코인 — 첫 자리는 처음부터 */
 export const PET_SLOTS = [0, 3000, 8000];
@@ -863,6 +872,25 @@ export const BIOMES = [
   { id: 'lava', name: '용암 협곡', boss: { name: '화르륵', kind: '용암 거인', title: '용암 협곡의 심장', line: '뜨거운 맛 좀 봐라!' } },
   { id: 'park', name: '한밤 놀이공원', boss: { name: '곰곰이', kind: '인형탈', title: '한밤 놀이공원의 인기 스타', line: '같이 놀자~ 안 놔줄 거야!' } },
 ];
+/* 93절 세계관(플레이버 — 규칙은 안 바꾼다): 어느 날 좀비가 몰려와 여섯 지역을 차지했다. 지역마다 좀비 떼를 거느린 우두머리(보스)가 길을 막고 있고,
+   숫자부대가 한 지역씩 되찾는다. 되찾은 마을에서는 의용군이 따라나서고(보급), 적정 병력보다 많은 병사는 그 마을에 남아 지킨다(정착 — 예전 '전역').
+   town: 그 지역의 마을 · free: 되찾았을 때 한 줄 · back: 2바퀴부터(무한모드) 다시 몰려온 좀비 */
+export const LORE = {
+  title: '좀비에게 빼앗긴 세상 — 부대를 불려 되찾아라',
+  prologue: '어느 날 좀비가 몰려와 세상을 차지했어요. 모래 고개부터 한밤 놀이공원까지 여섯 지역마다 좀비 떼를 거느린 우두머리가 길목을 막고 있어요.\n'
+    + '남은 건 숫자부대뿐. 영웅과 병사들이 게이트로 부대를 불리고, 우두머리를 쓰러뜨려 한 지역씩 되찾아요.\n'
+    + '되찾은 마을에서는 의용군이 따라나서고, 넘치는 병사는 그 마을에 남아 사람들을 지켜요.',
+  settle: '마을에 정착',
+  join: '의용군 합류',
+  region: {
+    desert: { town: '모래골', free: '모래골 사람들이 숨어 있던 우물가에서 나왔어요', back: '모래바람을 타고 좀비가 다시 모래 고개로 몰려와요' },
+    snow: { town: '눈보라 기지', free: '눈보라 기지에 다시 불이 켜졌어요', back: '얼어붙은 좀비 떼가 기지 울타리를 다시 넘었어요' },
+    city: { town: '옛 시가지', free: '옛 시가지 골목마다 사람들이 창문을 열었어요', back: '무너진 빌딩 사이로 좀비가 다시 쏟아져요' },
+    forest: { town: '버섯골', free: '버섯골에 포자 안개가 걷혔어요', back: '포자를 먹은 좀비가 숲을 다시 덮었어요' },
+    lava: { town: '협곡 대장간', free: '협곡 대장간의 풀무가 다시 돌아가요', back: '용암 냄새를 맡고 좀비가 협곡으로 돌아왔어요' },
+    park: { town: '놀이공원 앞 마을', free: '놀이공원 불빛이 다시 마을을 비춰요', back: '한밤의 놀이공원에 좀비 퍼레이드가 다시 시작됐어요' },
+  },
+};
 /* 보스 이름(정예 = 5의 배수 레벨, 대왕 = 10의 배수 — core.js levelTag의 tag) */
 export const BOSS_PREFIX = { hard: '정예', super: '대왕' };
 export function bossNameOf(L, tag = '') { const b = biomeOf(L).boss; return (BOSS_PREFIX[tag] ? BOSS_PREFIX[tag] + ' ' : '') + (b ? b.name : '보스'); }

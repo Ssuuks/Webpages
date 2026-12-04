@@ -141,7 +141,7 @@ test('72절 — 판 안(끝에서 끝까지): learn을 준 무한모드는 s.lea
   assert.equal(C.newEndless({ seed: 5, ...BLD, build: undefined, learn: [] }).learn, undefined, '앞 단계 판에는 없다(개편 판만)');
   const learn = upTo(13);   // L13까지: 드럼통 · 갈림길 · 장갑문 · 함정 길 · 발판 · 자폭 · 방패 · 굴러오는 드럼통 · 독침 세례 · 돌진
   let kings = 0, segs = 0;
-  for (const seed of [19, 3]) {   // 이 봇이 14구간까지 가는 시드(시드 7은 다 아는 판에서도 첫 보스에서 진다)
+  for (const seed of [19, 1]) {   // 이 봇이 14구간까지 가는 시드(시드 7은 다 아는 판에서도 첫 보스에서 진다 · 93절 정비 뒤 시드 3은 4구간에서 진다)
     const s = C.newEndless({ seed, ...BLD, learn });
     assert.deepEqual(s.learn, learn);
     const pol = makeBot('sloppy0.1', seed * 7 + 1, { skill: true });

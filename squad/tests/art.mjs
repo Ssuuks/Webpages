@@ -339,7 +339,8 @@ test('내려찍기 빨간 띠 = 맞는 범위: 렌더러는 slamZone으로 그�
   const fs = await import('node:fs');
   const C = await import('../assets/core.js');
   const src = fs.readFileSync(new URL('../assets/render.js', import.meta.url), 'utf8');
-  assert.match(src, /const zn = slamZone\(b\.slam, radius\(q\.n\)\)/, '렌더러가 slamZone으로 범위를 구한다');
+  assert.match(src, /const zn = slamZone\(band, radius\(q\.n\)\)/, '렌더러가 slamZone으로 범위를 구한다(93절: 내려찍기 · 돌진이 같은 laneBand)');
+  assert.match(src, /if \(b && b\.slam && b\.hp > 0\) laneBand\(q, b, b\.slam,/, '내려찍기 띠는 b.slam 범위로');
   assert.match(src, /groundQuad\(zn\.x0, zn\.x1,/, '빨간 띠를 그 범위로 그린다');
   assert.doesNotMatch(src, /groundQuad\(b\.slam\.x0 \+ 0\.1, b\.slam\.x1 - 0\.1/, '예전처럼 칸보다 좁게 그리지 않는다');
   for (const n of [3, 40, 400]) {
@@ -971,7 +972,14 @@ test('장애물 그림: 드럼통(빨강, 길가 통과 다르게, 총알 받는
     const bh = Core.OBST.drum.w;
     assert.ok(bh >= lo && bh <= hi * 1.05, `${tag} 드럼통: 맞는 반폭 ${bh}가 그린 반폭 ${lo.toFixed(2)}~${hi.toFixed(2)} 밖`);
   }
-  assert.match(src, /const want = \(P\.s \* WORLD_H\.drum\) \/ \(sh\.frames\[0\]\[0\]\.h - 2\)/, '렌더러도 WORLD_H.drum으로 축소 단계를 고른다');
+  assert.match(src, /const want = \(P\.s \* WORLD_H\[key\]\) \/ \(sh\.frames\[0\]\[0\]\.h - 2\)/, '렌더러도 WORLD_H(선 통 drum · 누운 통 drumRoll)로 축소 단계를 고른다');
+  // 94절 굴러오는 통(prop.roll)은 누운 통 drumRoll: 선 통과 같은 폭(13px = 맞는 폭 0.9m) · 같은 1px 크기(WORLD_H ÷ 줄 수) · 네 장(위험 띠가 한 줄씩 아래로)
+  assert.match(src, /const key = p\.roll \? 'drumRoll' : 'drum'/, '굴러오는 통은 누운 통 그림');
+  { const D = SHEETS.drum.frames[0], Rl = SHEETS.drumRoll.frames;
+    assert.equal(Rl.length, 4); for (const f of Rl) { assert.equal(f.length, 9); for (const r of f) assert.equal(r.length, D[0].length, '폭 = 선 통'); }
+    assert.ok(Math.abs(WORLD_H.drumRoll / Rl[0].length - WORLD_H.drum / D.length) < 1e-9, '1px 크기 = 선 통');
+    const bandRow = (f) => f.findIndex((r, y) => y > 0 && y < 8 && /[yo]/.test(r));
+    assert.deepEqual([0, 1, 2, 3].map((i) => bandRow(Rl[i])), [4, 1, 2, 3], '띠가 장마다 한 줄 아래로(4줄마다 하나)'); }
   // 방패: 테두리 = 정예 표식 색(OBSTACLES.shield.color, 렌더러 ELITE_COL.shield도 같은 값), 졸개(지역 옷 모두)의 모든 프레임에서 렌더러 자리(shieldAt)에 두면 눈(W)은 안 가리고 옷(u·U)은 60% 넘게 가린다
   const rs = SHEETS.riotShield;
   assert.equal(palOf(rs.pal).t, OBSTACLES.shield.color, '방패 테두리 = 방패 정예 색');
@@ -1204,7 +1212,7 @@ test('화염병 그림: 다른 특수병과 같은 격자·뒷모습(+던지기 
   const dec = src.slice(src.indexOf('function drawDecals('));
   const iFire = dec.indexOf('if (s.flames) for (const zn of s.flames) drawFire(zn);');
   assert.ok(iFire > 0, '바닥 표시가 불 지대를 그린다');
-  for (const re of ['for (const sp of s.spits) {', 'if (s.pools) for (const pl of s.pools) {', 'if (b && b.slam && b.hp > 0) {']) assert.ok(dec.indexOf(re) > iFire, `불 지대가 '${re}'보다 아래층`);
+  for (const re of ['for (const sp of s.spits) {', 'if (s.pools) for (const pl of s.pools) {', 'if (b && b.slam && b.hp > 0) laneBand(']) assert.ok(dec.indexOf(re) > iFire, `불 지대가 '${re}'보다 아래층`);
   assert.ok(dec.indexOf('squadShadow(qx, q.z') < iFire, '분대 그림자 위');
   // 불꽃 혀는 파편 풀을 같이 쓴다(따로 풀을 만들지 않는다), 그린 타일 = fireTiles
   assert.match(src, /function drawFire\(zn\) \{[\s\S]*?for \(const t of fireTiles\(zn, fireTileBuf\)\)[\s\S]*?part\([^;]*'flick'\);/);

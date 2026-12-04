@@ -51,6 +51,9 @@ export const HB_COL = {
 export const FIRE_TILE = 0.5, FIRE_IGNITE = 0.3;
 const GLASS_COL = ['#8FD9A0', '#3F8A5A'];   // 깨진 병 조각(art.js 화염병의 초록 유리)
 const FIRE_COL = { deep: '#C8361E', lo: '#FF7A3C', hi: '#FFB347', edge: '#FFE3B8', horn: '#FFD84A', ember: ['#FF7A3C', '#FFD84A', '#FFF4B0'], ash: ['#3A2A2A', '#5E3B2E', '#FF7A3C', '#FFD84A'] };
+/* 94절: 함정 불(길의 불 · 불길 변이 · 불 좀비 자취 · 보스 불 뿌리기 — zn.road)은 용암 — 검은 껍질 판 사이로 붉게 빛나는 금, 천천히 숨 쉬는 녹은 웅덩이,
+   검붉은 테두리, 부글거림과 연기. 내 화염병 불(주황 바둑판 · 흰 테두리)과 한눈에 갈린다. 타는 범위는 같은 네모(fireTiles) */
+const LAVA_COL = { glow: '#C42A16', flow: '#FF6A1A', crust: ['#2A1712', '#3B2219', '#4D2C1E'], hot: '#FFB02E', core: '#FFE88A', rim: '#5A0E08', line: '#FFC04A', bub: ['#FF9A2E', '#FFD25A', '#FFF0A0'] };
 /* 불 지대 하나의 바닥 타일(순수 함수 — 테스트가 그린 네모를 맞춰 본다): 지대 네모를 FIRE_TILE 칸으로 자른 [x0, x1, z0, z1, 짝홀]을 out에 채운다.
    끝 칸은 지대 가장자리에서 잘린다(폭 2.6m처럼 칸으로 나누어떨어지지 않아도 그린 끝 = 타는 끝) */
 export function fireTiles(zn, out = []) {
@@ -695,9 +698,9 @@ export function createRenderer(cvs) {
   let lookNext = 3;
   const SPAWN_CAP = 160;
   let spawnBudget = SPAWN_CAP;   // 그리기 한 번(+그 뒤 이벤트)에 새로 띄우는 파편 수 상한 — 폭발이 한꺼번에 터져도 프레임이 튀지 않게(V5)
-  const sq = { x: 0, z: 0, vz: 0, vx: 0, n: 0, tier: 0, sp: [] };   // 그리는 순간의 분대(보간)
+  const sq = { x: 0, z: 0, vz: 0, vx: 0, n: 0, tier: 0, sp: [], pool: 0 };   // 그리는 순간의 분대(보간)
   /* 렌더러 전용 축소 단계(시뮬 객체에 쓰지 않는다). 종류마다 숫자 키 Map(문자열 키를 매 프레임 만들지 않게) */
-  const lodScen = new Map(), lodFoe = new Map(), lodSaw = new Map(), lodCage = new Map(), lodDrum = new Map();
+  const lodScen = new Map(), lodFoe = new Map(), lodSaw = new Map(), lodCage = new Map(), lodDrum = new Map(), lodRock = new Map(), lodMine = new Map();
   let lodBoss;
   const flashFoe = createFlashLimiter(0.34, 0.034);   // 좀비: 초당 3회 이하
   const flashBoss = createFlashLimiter(0.5, 0.034);   // 보스: 초당 2회 이하, 반투명 덧칠(V9)
@@ -859,7 +862,7 @@ export function createRenderer(cvs) {
     spUpAt.clear(); spBig.clear();
     for (const c of scorches) c.on = false;
     for (const w of wrecks) w.on = false;
-    lodDrum.clear(); shieldSeen.clear(); lastBlast = null;
+    lodDrum.clear(); lodRock.clear(); lodMine.clear(); shieldSeen.clear(); lastBlast = null;
     waveT = -9; bossHpSeen = -1; bossDmgAcc = 0; bossDmgT = 0; bossMark = 4; bossMax = 0;
     lastS = null; stillFor = 0; dirty = true;
     for (const g of surges) g.on = false;
@@ -1399,6 +1402,10 @@ export function createRenderer(cvs) {
           shake(0.25);
           if (s.boss) burst(s.boss.x, 0.2, s.boss.z, 12, bfx().dust, 4, 2);
           break;
+        case 'bossRam':   // 93절: 돌진이 끝났다 — 받히면 큰 흔들림 · 붉은 번쩍임, 비키면 미끄러진 먼지 자국
+          if (e.hit) { shake(0.5); screenFlash(0.35, '255,122,69'); burst(e.x, 0.4, e.z + 1, 22, bfx().dust, 6, 3, 0.7); crackAt(e.x, e.z + 1.2, 3.2); }
+          else { shake(0.2); burst(e.x, 0.2, e.z, 14, bfx().dust, 4, 2); for (let i = 0; i < 4; i++) part(e.x + (Math.random() - 0.5) * 2.4, 0.2, e.z - 0.5, (Math.random() - 0.5) * 1.2, 1 + Math.random(), 1.5 + Math.random(), 0.6, FX_COL.dust[0], 2, 0, 'dust'); }
+          break;
         case 'stomp':
           stompT = time;   // 짓밟기는 길 전체를 흔든다(SIM: 옆 위치와 상관없이 맞는다) — 보스 발에서 분대까지 땅이 번쩍인다
           shake(0.3);
@@ -1675,7 +1682,7 @@ export function createRenderer(cvs) {
         case 'melt': burst(e.x, 0.8, e.z, 8, ['#9BE36B', '#3FA65A', '#E8FFB0'], 2.5, 3, 0.5); break;
         case 'cure':
           cureSum += e.n | 0;
-          if (time - cureT > 0.35 || e.boss) { cureT = time; float(e.x, 1.8, e.z, '+' + cureSum, '#FFE4EF', { out: '#B03C70', life: 0.8, vz: q.vz }); part(e.x, 1.2, e.z, 0, 2, q.vz || 0, 0.7, '#FF8FB8', 1, 0, 'heart'); cureSum = 0; }
+          if (time - cureT > 0.35 || e.boss) { cureT = time; float(e.x, 1.8, e.z, '+' + cureSum, '#FFE4EF', { out: '#B03C70', life: 0.8, vz: q.vz }); part(e.x, 1.2, e.z, 0, 2, q.vz || 0, 0.7, '#FF8FB8', 1, 0, 'heart'); cureSum = 0; if (!lowFx()) fx('rescue', e.x, 0, e.z, 0.6); }   // 94절: 사람으로 돌아온 이가 분대로 달려가 합류(분홍 빛 · 하트)
           break;
         case 'field': ring(q.x, q.z, 0.4, R + 1.2, 0.5, '#FF8FB8', { follow: 'sq', thick: 2 }); break;
         case 'splash':
@@ -1821,6 +1828,44 @@ export function createRenderer(cvs) {
     project(view, x1, y, z1);
     trap(aL, aR, ay, bL, P.x, by);
     return true;
+  }
+  /* 보스 예고 띠(내려찍기 · 93절 돌진): 칸 [x0, x1]을 분대 뒤 3.5m ~ 보스 발까지. 빨갛게(주황) 그리는 범위 = 실제로 맞는 범위
+     (core.slamZone: 칸 ± SLAM_EDGE·분대 반지름 — 분대 중심이 그 안이면 맞는다). 칸 자체는 조금 더 진하게: 칸 밖으로 번진 띠는 '분대 몸이 걸리는 만큼'이다.
+     k: 예고가 찬 몫(분대 쪽에서 보스 쪽으로 진하게 차오른다) · go: 들이받는 중(띠 전체가 밝게 번쩍) */
+  const BAND_COL = { slam: { fill: '#E8384F', edge: '#FFB3BC', arDark: '#A92644', ar: '#FFE0D8' }, charge: { fill: '#FF8A2A', edge: '#FFD9A8', arDark: '#A8521C', ar: '#FFF1D8' } };
+  function laneBand(q, b, band, k, C, go = false) {
+    const pulse = (((time * (go ? 12 : 4)) | 0) & 1) ? 0.06 : 0;
+    const zn = slamZone(band, radius(q.n));
+    ctx.fillStyle = C.fill;
+    ctx.globalAlpha = (go ? 0.38 : 0.2) + pulse;
+    groundQuad(zn.x0, zn.x1, q.z - 3.5, b.z - 0.5, 0.02);
+    ctx.globalAlpha = 0.1;
+    groundQuad(Math.max(zn.x0, band.x0 + 0.1), Math.min(zn.x1, band.x1 - 0.1), q.z - 3.5, b.z - 0.5, 0.021);
+    ctx.globalAlpha = 0.5;
+    groundQuad(zn.x0, zn.x1, q.z - 3.5, q.z - 3.5 + (b.z - q.z + 3) * k, 0.03);
+    ctx.globalAlpha = 1;
+    // 맞는 범위의 가장자리: 밝은 선(분대 중심이 이 선 밖이면 안전)
+    ctx.fillStyle = C.edge;
+    for (const xe of [zn.x0, zn.x1]) {
+      if (Math.abs(xe) >= ROAD - 0.05) continue;
+      groundQuad(xe - 0.06, xe + 0.06, q.z - 3.5, b.z - 0.5, 0.035);
+    }
+    // 분대 쪽으로 행진하는 아래 화살표: 2px 두께의 V(팔 ~1.3u, 깊이 1.1u — 화면에서 납작해지지 않게) + 짙은 그림자 줄(V14). 돌진은 세 배 빠르게
+    const xm = (band.x0 + band.x1) / 2, sp = C === BAND_COL.charge ? 18 : 6;
+    for (let i = 0; i < 6; i++) {
+      const zz = q.z - 2 + ((((i * 3 - time * sp) % 18) + 18) % 18);
+      if (zz > b.z - 1.7 || !project(view, xm, 0.04, zz)) continue;
+      const tx = P.x, ty = P.y;
+      project(view, xm - 0.65, 0.04, zz + 1.1);
+      const lx = P.x, ly = P.y;
+      project(view, xm + 0.65, 0.04, zz + 1.1);
+      const rx = P.x, ry = P.y;
+      ctx.fillStyle = C.arDark;
+      pline(lx, ly + 2, tx, ty + 2); pline(tx, ty + 2, rx, ry + 2);
+      ctx.fillStyle = C.ar;
+      pline(lx, ly, tx, ty); pline(tx, ty, rx, ry);
+      pline(lx, ly + 1, tx, ty + 1); pline(tx, ty + 1, rx, ry + 1);
+    }
   }
   /* 먼 곳에서 나타날 때는 단계적으로(안개 끝 far에 맞춘다 — far의 86·92·98%). 기둥·판·숫자에 같은 값(R6) */
   function fadeIn(d) { const f = view.far; return d > f * 0.98 ? 0 : d > f * 0.92 ? 0.34 : d > f * 0.86 ? 0.67 : 1; }
@@ -2611,10 +2656,12 @@ export function createRenderer(cvs) {
     if (!project(view, x, 0, p.z)) return;
     const a = fadeIn(P.d);
     if (!a) return;
-    const sh = atlas.sheet('drum');
-    const want = (P.s * WORLD_H.drum) / (sh.frames[0][0].h - 2);
+    const key = p.roll ? 'drumRoll' : 'drum';   // 94절: 굴러오는 통은 누운 통
+    const sh = atlas.sheet(key);
+    const want = (P.s * WORLD_H[key]) / (sh.frames[0][0].h - 2);
     const st = lodStep(lodDrum, p.id, want, STEPS3);
-    const px = P.x, py = P.y;
+    const rolling = p.roll && !p.passed && p.z - s.squad.z < TRAP3.roll.near && p.z > s.squad.z - 4;   // core가 굴리는 범위와 같다
+    const px = P.x, py = P.y - (rolling && (((-p.z / 0.2) | 0) & 1) ? 1 : 0);   // 구르면 1px씩 덜컹
     ctx.fillStyle = bio.shadow;
     ellipse(px, py, Math.max(2, 0.55 * P.s), Math.max(1, 0.2 * P.s));
     if (a < 1) ctx.globalAlpha = a;
@@ -2625,7 +2672,9 @@ export function createRenderer(cvs) {
       part(x + (Math.random() - 0.5) * 0.4, WORLD_H.drum * 0.95, p.z, (Math.random() - 0.5) * 0.3, 0.9 + Math.random() * 0.5, 0, 0.9, p.hp < p.max * 0.2 ? '#6E6E78' : '#9AA2B0', 1, -0.4, 'smoke');
       if (p.hp < p.max * 0.2 && Math.random() < 0.4) part(x, WORLD_H.drum * 0.9, p.z, (Math.random() - 0.5) * 0.6, 1.4, 0, 0.4, '#FFB347', 1, -0.5);
     }
-    const rr = atlas.draw(ctx, 'drum', ((time * 2.5 + p.id * 0.37) | 0) & 1, px, py, st, white ? 'white' : '');
+    if (rolling && !lowFx() && Math.random() < 0.5) part(x + (Math.random() - 0.5) * 0.7, 0.05, p.z + 0.35, (Math.random() - 0.5) * 0.8, 0.6 + Math.random() * 0.6, 0.8, 0.45, Math.random() < 0.5 ? '#B9A88E' : '#8E806C', 1, 3);   // 뒤로 이는 흙먼지
+    const fr = p.roll ? ((Math.floor(-p.z / 0.1) % 4) + 4) % 4 : ((time * 2.5 + p.id * 0.37) | 0) & 1;   // 굴러온 거리 0.1m마다 띠가 한 줄 아래로
+    const rr = atlas.draw(ctx, key, fr, px, py, st, white ? 'white' : '');
     if (!p.passed) {
       const t = String(Math.max(1, Math.ceil(p.hp))), ty = Math.round(py) - rr.ay - 4;
       // 옆 상자·철창 숫자와 겹치면 통 몸 가운데에(통이 숫자보다 크면), 아직 작으면 접는다(drumLabelClash)
@@ -2943,12 +2992,14 @@ export function createRenderer(cvs) {
     if (b.hp <= 0) return B.dead[0];
     if (time - bossImpactT < 0.28) return B.slam[0];
     if (b.slam) return B.windup[0];
+    if (b.dash && !b.dash.go) return B.roar[((time * 8) | 0) & 1];   // 93절: 돌진을 겨누는 동안 씩씩거린다
+    if (b.dash && b.dash.go) return B.walk[((time * 16) | 0) & 3];   // 들이받는 중: 네 배 빠른 걸음
     if (time - roarT < 0.9) return B.roar[((time * 8) | 0) & 1];
     if (b.clash) return B.stomp[((time * 6) | 0) & 1];
     return B.walk[((time * 4 * (b.enraged ? 1.25 : 1)) | 0) & 3];
   }
   function drawBoss(s, b, lag, bio) {
-    const walking = b.hp > 0 && !b.clash && !(b.stun > 0) && !(b.dash && !b.dash.go);   // 넉백으로 비틀거리는 동안·돌진 숨 고르기 중에는 서 있다
+    const walking = b.hp > 0 && !b.clash && !(b.stun > 0) && !b.dash;   // 넉백으로 비틀거리는 동안 · 돌진(겨누기 · 들이받기 — 93절) 중에는 걸음으로 앞당겨 그리지 않는다
     let z = walking ? b.z + b.walk * (b.enraged ? 1.25 : 1) * lag : b.z;
     let x = b.x;
     if (bossDeath) {
@@ -3452,6 +3503,15 @@ export function createRenderer(cvs) {
     ctx.fillRect(Math.round(P.x) - 2, y + h - 1, 5, 2); ctx.fillRect(Math.round(P.x) - 1, y + h + 1, 3, 1);
     fOpt.size = 'big'; fOpt.scale = 2; fOpt.fill = '#FFFFFF'; fOpt.out = OUT;
     font.draw(ctx, text, P.x, y + h / 2, fOpt);
+    // 94절 치료 중: 의무병·보리가 되살릴 병사(회복 풀)가 있으면 숫자 오른쪽에 초록 십자 + '+N' — 돌아올 만큼, 돌아올수록 준다(되살아나는 중이면 반짝)
+    if (q.pool >= 1) {
+      const pt = '+' + shortN(Math.floor(q.pool)), pw = font.measure(pt, 'small') + 11, ph = 11, px = x + w + 2, py = Math.round(y + h / 2 - ph / 2);
+      ctx.fillStyle = '#1E5A2E'; ctx.fillRect(px + 1, py, pw - 2, ph); ctx.fillRect(px, py + 1, pw, ph - 2);
+      ctx.fillStyle = time - healT < 0.25 ? '#3FA65A' : '#2E7A42'; ctx.fillRect(px + 1, py + 1, pw - 2, ph - 2);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(px + 3, py + 2, 3, 7); ctx.fillRect(px + 1, py + 4, 7, 3);   // 하얀 의료 십자(가운데 맞춘 굵은 +)
+      fOpt.size = 'small'; fOpt.scale = 1; fOpt.fill = '#D8FFC8'; fOpt.out = '#1E5A2E';
+      font.draw(ctx, pt, px + 9 + (pw - 11) / 2, py + ph / 2, fOpt);
+    }
     // 무기 단계 표시: 단계가 있을 때만, 찬 칸만(V15)
     if (tierN) {
       const x0 = Math.round(P.x) - ((tierN * 6 - 1) >> 1);
@@ -3706,6 +3766,7 @@ export function createRenderer(cvs) {
       groundQuad(zn.x - zn.w / 2, zn.x + zn.w / 2, zn.z - zn.len / 2, zn.z + zn.len / 2, 0.015); ctx.globalAlpha = 1;
       return;
     }
+    if (zn.road) { drawLava(zn); return; }   // 94절: 함정 불은 용암
     const fade = clamp(zn.t / 0.5, 0, 1), ign = clamp(age / FIRE_IGNITE, 0, 1);
     const x0 = zn.x - zn.w / 2, x1 = zn.x + zn.w / 2, z0 = zn.z - zn.len / 2, z1 = zn.z + zn.len / 2;
     if (z1 < view.camZ + 1.6) return;
@@ -3735,6 +3796,59 @@ export function createRenderer(cvs) {
       part(px, 0.15, pz, (Math.random() - 0.5) * 0.3, 0.9 + Math.random() * 0.8, 0, 0.45 + Math.random() * 0.3, FIRE_COL.lo, 1, -0.8, 'flick');
       if (Math.random() < 0.3) part(px, 0.3, pz, (Math.random() - 0.5) * 0.8, 1.8 + Math.random() * 1.5, (Math.random() - 0.5) * 0.4, 0.5, FIRE_COL.ember[k % 3], 1, -0.4);
     }
+  }
+  /* 94절 용암(함정 불 — zn.road): 밑에 붉은 빛(1초 남짓 숨 쉬듯), 그 위에 고르지 않은 검은 껍질 판(틈 = 빛나는 금 · 쪼개진 판 · 불씨 한 점) 또는
+     녹은 웅덩이(판마다 다른 박자로 일렁) · 검붉은 굵은 테두리와 안쪽 주황 선 · 부글거리는 방울과 검은 연기(불꽃 혀는 드물게). 타는 범위 = 지대 네모 그대로(테두리 = 끝) */
+  function drawLava(zn) {
+    const fade = clamp(zn.t / 0.5, 0, 1);
+    const x0 = zn.x - zn.w / 2, x1 = zn.x + zn.w / 2, z0 = zn.z - zn.len / 2, z1 = zn.z + zn.len / 2;
+    if (z1 < view.camZ + 1.6) return;
+    const breathe = 0.5 + 0.5 * Math.sin(time * 2.2 + zn.id * 1.7);
+    ctx.globalAlpha = (0.9 + 0.1 * breathe) * fade;
+    ctx.fillStyle = LAVA_COL.glow;
+    groundQuad(x0, x1, z0, z1, 0.015);
+    // 흐르는 밝은 줄기: 0.7m마다 하나, 초당 0.4m씩 분대 쪽으로 흘러내린다(멈춘 바닥이 아니라 녹은 것)
+    ctx.fillStyle = LAVA_COL.flow; ctx.globalAlpha = 0.75 * fade;
+    for (let zz = z1 - ((time * 0.4 + zn.id * 0.13) % 0.7); zz > z0; zz -= 0.7) groundQuad(x0, x1, Math.max(z0, zz - 0.16), zz, 0.017);
+    // 껍질 판: 0.9 × 1.1m쯤의 칸을 칸마다 다르게 안으로 줄여(금 폭이 고르지 않게) 놓는다. 셋에 하나는 판이 없는 녹은 웅덩이
+    const nx = Math.max(1, Math.round(zn.w / 0.9)), nz = Math.max(1, Math.round(zn.len / 1.1)), cw = zn.w / nx, cl = zn.len / nz;
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+      const h = hashInt(zn.id * 131 + i * 17 + j * 7919);
+      const a = x0 + i * cw, b = a + cw, c = z0 + j * cl, d = c + cl;
+      const gi = (k) => 0.06 + ((h >>> k) & 7) * 0.02;   // 판 가장자리마다 금 폭 0.06~0.2m(고르지 않게 — 용암이 판 사이로)
+      if (h % 3 === 0) {   // 녹은 웅덩이: 일렁이는 주황, 가운데 노란 빛
+        const w = 0.5 + 0.5 * Math.sin(time * 3 + (h & 63));
+        ctx.globalAlpha = (0.65 + 0.35 * w) * fade; ctx.fillStyle = LAVA_COL.hot;
+        groundQuad(a + gi(3), b - gi(6), c + gi(9), d - gi(12), 0.02);
+        ctx.fillStyle = LAVA_COL.core; ctx.globalAlpha = (0.35 + 0.6 * w) * fade;
+        groundQuad(a + cw * 0.32, b - cw * 0.32, c + cl * 0.3, d - cl * 0.3, 0.022);
+        continue;
+      }
+      ctx.globalAlpha = 0.96 * fade; ctx.fillStyle = LAVA_COL.crust[h % 3];
+      const pa = a + gi(3), pb = b - gi(6), pc = c + gi(9), pd = d - gi(12);
+      if ((h >>> 15) % 3 === 0) {   // 판이 둘로 쪼개졌다(가로 금)
+        const m = pc + (pd - pc) * (0.35 + ((h >>> 17) & 3) * 0.08);
+        groundQuad(pa, pb, pc, m - 0.03, 0.02); groundQuad(pa, pb, m + 0.03, pd, 0.02);
+      } else groundQuad(pa, pb, pc, pd, 0.02);
+      ctx.fillStyle = LAVA_COL.crust[(h + 1) % 3]; ctx.globalAlpha = 0.9 * fade;   // 먼 쪽 가장자리의 밝은 돌결(평평한 판이 아니라 굳은 돌로)
+      groundQuad(pa, pb, pd - Math.min(0.12, (pd - pc) * 0.2), pd, 0.021);
+      if (((h >>> 20) & 7) === 0) { const w = 0.5 + 0.5 * Math.sin(time * 4 + h); ctx.fillStyle = LAVA_COL.hot; ctx.globalAlpha = w * fade; const ex = (pa + pb) / 2, ez = (pc + pd) / 2; groundQuad(ex - 0.06, ex + 0.06, ez - 0.06, ez + 0.06, 0.022); }   // 판 위 불씨 한 점
+    }
+    ctx.globalAlpha = fade;
+    const e = 0.12;
+    ctx.fillStyle = LAVA_COL.rim;
+    groundQuad(x0, x1, z0, z0 + e, 0.025); groundQuad(x0, x1, z1 - e, z1, 0.025);
+    groundQuad(x0, x0 + e, z0, z1, 0.025); groundQuad(x1 - e, x1, z0, z1, 0.025);
+    ctx.fillStyle = LAVA_COL.line; ctx.globalAlpha = (0.5 + 0.4 * breathe) * fade;
+    groundQuad(x0 + e, x1 - e, z0 + e, z0 + e + 0.04, 0.026); groundQuad(x0 + e, x1 - e, z1 - e - 0.04, z1 - e, 0.026);
+    groundQuad(x0 + e, x0 + e + 0.04, z0 + e, z1 - e, 0.026); groundQuad(x1 - e - 0.04, x1 - e, z0 + e, z1 - e, 0.026);
+    ctx.globalAlpha = 1;
+    if (reduce) return;
+    const A = zn.w * zn.len * (0.4 + 0.6 * fade);
+    const rx = () => x0 + 0.2 + Math.random() * Math.max(0.01, zn.w - 0.4), rz = () => z0 + 0.2 + Math.random() * Math.max(0.01, zn.len - 0.4);
+    for (let k = 0, n = beats(Math.round(1.2 * A)); k < n; k++) { const px = rx(), pz = rz(); part(px, 0.05, pz, 0, 0.9 + Math.random() * 0.6, 0, 0.3, LAVA_COL.bub[k % 3], Math.random() < 0.4 ? 2 : 1, 5); }   // 부글: 튀어 오르다 떨어지는 방울
+    for (let k = 0, n = beats(Math.round(0.25 * A)); k < n; k++) part(rx(), 0.3, rz(), (Math.random() - 0.5) * 0.3, 0.7 + Math.random() * 0.4, 0, 1.1 + Math.random() * 0.5, '#3A3030', 1, -0.3, 'smoke');   // 검은 연기
+    for (let k = 0, n = beats(Math.round(0.3 * A)); k < n; k++) part(rx(), 0.15, rz(), (Math.random() - 0.5) * 0.2, 0.8 + Math.random() * 0.5, 0, 0.4, FIRE_COL.lo, 1, -0.8, 'flick');   // 드문 불꽃 혀(탄다는 것)
   }
   /* 이 좀비가 지금 불 지대 안에 있나(core의 타는 규칙과 같다 — 가운데가 네모 안): 타는 동안은 흰 번쩍임 대신 몸에 불꽃 */
   function inFireAt(s, x, z) {
@@ -3856,22 +3970,23 @@ export function createRenderer(cvs) {
     if (s.rocks) for (const o of s.rocks) {   // 78절 낙석: 그림자가 커진다(st 1) → 떨어진 돌(st 2)
       if (o.st === 0 || !project(view, o.x, 0.02, o.z)) continue;
       const rr = (TRAP3.rock.r) * P.s;
+      const st = lodStep(lodRock, o.id, (P.s * WORLD_H.boulder) / 15, STEPS3);
       if (o.st === 1) {
         const k = clamp(1 - (o.t - s.t - lag) / TRAP3.rock.warn, 0, 1);
         ctx.fillStyle = '#2B1D2E'; ctx.globalAlpha = 0.25 + 0.4 * k;
         ellipse(P.x, P.y, Math.max(1, rr * (0.3 + 0.7 * k)), Math.max(1, rr * 0.38 * (0.3 + 0.7 * k)));
-        ctx.globalAlpha = 1; ctx.fillStyle = '#FFB347'; ellRing(P.x, P.y, rr, rr * 0.38, 1);
+        ctx.globalAlpha = 1; ctx.fillStyle = (time * 6 | 0) & 1 ? '#FF5A36' : '#FFB347'; ellRing(P.x, P.y, rr, rr * 0.38, 1);   // 94절: 끝이 깜박인다(위험)
+        const u = clamp((k - 0.55) / 0.45, 0, 1);   // 94절: 예고의 끝 0.45초 동안 하늘에서 떨어진다(빨라지며)
+        if (u > 0 && project(view, o.x, 9 * (1 - u * u), o.z)) atlas.draw(ctx, 'boulder', 0, P.x, P.y, st);
       } else {
-        ctx.fillStyle = OUT; ellipse(P.x, P.y - rr * 0.25, rr * 0.7, rr * 0.45);
-        ctx.fillStyle = '#8A7F86'; ellipse(P.x, P.y - rr * 0.3, Math.max(1, rr * 0.6 - 1), Math.max(1, rr * 0.38 - 1));
+        atlas.draw(ctx, 'boulder', 0, P.x, P.y + 2, st);   // 94절: 금 간 바위(도형 → 그림)
       }
     }
     if (s.mines) for (const m of s.mines) {   // 81절 지뢰: 납작한 원판 + 깜박이는 빨간 점
       if (!m.alive || !project(view, m.x, 0.02, m.z)) continue;
-      const rr = Math.max(2, 0.35 * P.s);
-      ctx.fillStyle = OUT; ellipse(P.x, P.y, rr + 1, (rr + 1) * 0.45);
-      ctx.fillStyle = '#5A606C'; ellipse(P.x, P.y, rr, rr * 0.45);
-      if (((time * 3 + m.id) | 0) & 1) { ctx.fillStyle = '#FF5A36'; ctx.fillRect(Math.round(P.x), Math.round(P.y - 1), 1, 1); }
+      const lit = ((time * 3 + m.id) | 0) & 1;
+      atlas.draw(ctx, 'landmine', lit ? 0 : 1, P.x, P.y + 2, lodStep(lodMine, m.id, (P.s * WORLD_H.landmine) / 5, STEPS3));   // 94절: 쇠 원판 + 뇌관(깜박이는 빨간 불)
+      if (lit && !reduce && P.s > 20) { ctx.fillStyle = 'rgba(255,90,54,.35)'; ellipse(P.x, P.y - 4, 3, 2); }
     }
     if (s.winds) for (const w of s.winds) {   // 81절 옆바람 판: 미는 쪽으로 흐르는 하늘빛 화살
       for (let z = w.z + 1; z < w.z + w.len; z += 3) for (let x = -4; x <= 4; x += 2) {
@@ -3917,43 +4032,9 @@ export function createRenderer(cvs) {
       }
     }
     const b = s.boss;
-    if (b && b.slam && b.hp > 0) {   // 보스가 쓰러지면 예고를 그리지 않는다
-      const k = clamp(1 - b.slam.t / b.slam.T, 0, 1);
-      const pulse = (((time * 4) | 0) & 1) ? 0.06 : 0;
-      // 빨갛게 그리는 범위 = 실제로 맞는 범위(core.slamZone: 칸 ± SLAM_EDGE·분대 반지름 — 분대 중심이 그 안이면 맞는다).
-      // 칸 자체는 조금 더 진하게: 칸 밖으로 번진 띠는 '분대 몸이 걸리는 만큼'이다
-      const zn = slamZone(b.slam, radius(q.n));
-      ctx.fillStyle = '#E8384F';
-      ctx.globalAlpha = 0.2 + pulse;
-      groundQuad(zn.x0, zn.x1, q.z - 3.5, b.z - 0.5, 0.02);
-      ctx.globalAlpha = 0.1;
-      groundQuad(Math.max(zn.x0, b.slam.x0 + 0.1), Math.min(zn.x1, b.slam.x1 - 0.1), q.z - 3.5, b.z - 0.5, 0.021);
-      ctx.globalAlpha = 0.5;
-      groundQuad(zn.x0, zn.x1, q.z - 3.5, q.z - 3.5 + (b.z - q.z + 3) * k, 0.03);
-      ctx.globalAlpha = 1;
-      // 맞는 범위의 가장자리: 밝은 선(분대 중심이 이 선 밖이면 안전)
-      ctx.fillStyle = '#FFB3BC';
-      for (const xe of [zn.x0, zn.x1]) {
-        if (Math.abs(xe) >= ROAD - 0.05) continue;
-        groundQuad(xe - 0.06, xe + 0.06, q.z - 3.5, b.z - 0.5, 0.035);
-      }
-      // 분대 쪽으로 행진하는 아래 화살표: 2px 두께의 V(팔 ~1.3u, 깊이 1.1u — 화면에서 납작해지지 않게) + 짙은 그림자 줄(V14)
-      const xm = (b.slam.x0 + b.slam.x1) / 2;
-      for (let i = 0; i < 6; i++) {
-        const zz = q.z - 2 + ((((i * 3 - time * 6) % 18) + 18) % 18);
-        if (zz > b.z - 1.7 || !project(view, xm, 0.04, zz)) continue;
-        const tx = P.x, ty = P.y;
-        project(view, xm - 0.65, 0.04, zz + 1.1);
-        const lx = P.x, ly = P.y;
-        project(view, xm + 0.65, 0.04, zz + 1.1);
-        const rx = P.x, ry = P.y;
-        ctx.fillStyle = '#A92644';
-        pline(lx, ly + 2, tx, ty + 2); pline(tx, ty + 2, rx, ry + 2);
-        ctx.fillStyle = '#FFE0D8';
-        pline(lx, ly, tx, ty); pline(tx, ty, rx, ry);
-        pline(lx, ly + 1, tx, ty + 1); pline(tx, ty + 1, rx, ry + 1);
-      }
-    }
+    // 보스가 쓰러지면 예고를 그리지 않는다. 내려찍기는 빨강, 돌진(93절)은 주황 — 같은 꼴(분대 ~ 보스 발까지 칸 띠 + 행진하는 화살표)
+    if (b && b.slam && b.hp > 0) laneBand(q, b, b.slam, clamp(1 - b.slam.t / b.slam.T, 0, 1), BAND_COL.slam);
+    else if (b && b.dash && b.hp > 0) laneBand(q, b, b.dash, b.dash.go ? 1 : clamp(1 - b.dash.t / b.dash.T, 0, 1), BAND_COL.charge, b.dash.go);
     if (b && b.clash && time - stompT < 0.22) {
       // 짓밟기: 길 전체(분대 뒤 끝 ~ 보스 발)가 잠깐 밝아진다 — 옆으로 비켜 서 있어도 맞는 까닭이 보이게
       ctx.fillStyle = '#FFF1DE';
@@ -4157,6 +4238,17 @@ export function createRenderer(cvs) {
           if (!project(view, f.x, f.y, f.z)) break;
           const rr = f.r * P.s * (0.55 + 0.45 * Math.sqrt(u));
           glow(P.x, P.y, rr, rr * 0.8, f.col || '#FFFFFF', 0.75 * (1 - u) * (1 - u));
+          break;
+        }
+        case 'rescue': {   // 94절 치료탄: 잡은 자리 → 분대 뒤쪽 가운데로 달려가는 병사(분홍 빛이 옅어지며), 머리 위 하트
+          const R = radius(Math.max(1, q.n)), tx = qx + (((f.seed || (f.seed = 1 + ((Math.random() * 97) | 0))) % 7) - 3) * R * 0.15, tz = q.z + R * 0.3;
+          const x = f.x + (tx - f.x) * u, z = f.z + (tz - f.z) * u;
+          if (!project(view, x, 0, z)) break;
+          const r = atlas.get('soldier', ((time * 12) | 0) & 3, P.s > 14 ? 0 : 1);
+          const ox = Math.round(P.x - r.w / 2), oy = Math.round(P.y - r.h - Math.abs(Math.sin(u * 18)) * 2);
+          atlas.blit(ctx, r, ox, oy);
+          if (u < 0.6) { ctx.globalAlpha = 0.6 * (1 - u / 0.6); glow(P.x, oy + r.h / 2, r.w, r.h * 0.6, '#FF8FB8', 0.9); ctx.globalAlpha = 1; }
+          if (u < 0.75) { const hr = atlas.get('heart', 0); atlas.blit(ctx, hr, Math.round(P.x - hr.w / 2), oy - hr.h - 1); }
           break;
         }
         case 'spark':
@@ -4512,7 +4604,7 @@ export function createRenderer(cvs) {
     }
     if (dolly !== fitted) layout();
     const qx = q.x - (q.vx || 0) * lag;
-    sq.x = qx; sq.z = q.z - (q.vz || 0) * lag; sq.vz = q.vz || 0; sq.vx = q.vx || 0; sq.n = q.n; sq.tier = q.tier || 0; sq.sp = q.sp || [];
+    sq.x = qx; sq.z = q.z - (q.vz || 0) * lag; sq.vz = q.vz || 0; sq.vx = q.vx || 0; sq.n = q.n; sq.tier = q.tier || 0; sq.sp = q.sp || []; sq.pool = q.pool || 0;
     camX += (qx * 0.35 - camX) * Math.min(1, rdt * 8);
     view.camX = camX;
     view.camZ = prevZ + (q.z - prevZ) * alpha - view.back;

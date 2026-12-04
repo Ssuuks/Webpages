@@ -10,7 +10,7 @@ export const SRC_NAME = { gun: '총', pierce: '관통', splash: '작렬 둘레',
 /* 병사를 잃은 까닭(core lose의 cause[:sub]) */
 export const LOSS_NAME = {
   foe: '좀비에 닿음', brute: '거구', runner: '질주 좀비', gate: '게이트', wall: '벽에 부딪힘', saw: '톱날', spit: '독침', pool: '웅덩이',
-  boss: '보스', 'boss:stomp': '보스 밟기', 'boss:slam': '보스 내려찍기', summon: '보스 졸개', crate: '상자·철창', 'crate:trap': '꽝 상자', fog: '독안개', drum: '드럼통', bomb: '자폭 좀비',
+  boss: '보스', 'boss:stomp': '보스 밟기', 'boss:slam': '보스 내려찍기', 'boss:charge': '보스 돌진', summon: '보스 졸개', crate: '상자·철창', 'crate:trap': '꽝 상자', fog: '독안개', drum: '드럼통', bomb: '자폭 좀비',
   fire: '길의 불 · 보스 불', rock: '낙석', mine: '지뢰', mole: '땅굴 좀비', 'spit:shell': '대포 포탄',   // 90절: 함정 · 적 묶음(78 · 81 · 83절)
 };
 const r1 = (x) => Math.round(x * 10) / 10;

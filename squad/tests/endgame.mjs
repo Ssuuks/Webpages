@@ -3900,16 +3900,17 @@ test('빌드 개편: 다시 뽑기는 카드를 바꾸고 횟수를 쓴다 — �
   const k = bldRun(32, 6, { n: 9000, each: (s) => { if (s.squad.n < 9000) s.squad.n = 9000; } });
   assert.ok(k.endless.bosses >= 6 && C.rerollsOf(k) >= 1, `대왕 뒤 다시 뽑기 ${C.rerollsOf(k)}`);
 });
-test('빌드 개편: 카드를 고르면 그만큼 오르고(총 ★은 화력에), 다음 구간이 시작되며 자동 보급(구간 기준 병력의 몫 — 51절)을 받는다', () => {
+test('빌드 개편: 카드를 고르면 그만큼 오르고(총 ★은 화력에), 보스를 잡은 정비에서 자동 보급(구간 기준 병력의 몫 — 51절 · 93절: 카드 전에, 정리와 한 번에)을 받는다', () => {
   const s = bldRun(40, 1);
   const of = C.offerOf(s);
+  const tr = s.endless.trim;
+  assert.ok(tr && tr.add === C.segSupply(1) && tr.n === tr.n0 + tr.add && s.squad.n === tr.keep, JSON.stringify(tr));   // 93절: 보급은 카드보다 먼저(정비)
   const i = Math.max(0, of.findIndex((c) => c.k === 'gun'));
   const c = of[i], info = C.cardInfo(s, c), n0 = s.squad.n;
   C.pickCard(s, i);
   assert.equal(C.offerOf(s), null);
   assert.equal(s.endless.seg, 2);
-  const sup = s.ev.find((e) => e.t === 'supply');
-  assert.ok(sup && sup.n === C.segSupply(1) && s.squad.n === n0 + sup.n, JSON.stringify(sup));
+  assert.ok(!s.ev.some((e) => e.t === 'supply') && s.ev.some((e) => e.t === 'segGo') && s.squad.n === n0, '다음 구간 시작에는 보급이 없다(정비에서 이미)');
   if (c.k === 'gun') assert.equal(s.squad.tier, info.to);   // 총 ★ — 무기 개조는 ★로 합쳐졌다
   assert.ok(s.endless.picks.length === 1);
 });
@@ -4414,7 +4415,7 @@ test('23.4 — 대왕: 체력 문턱(75·50·25%)마다 특수 패턴 하나를 
     assert.deepEqual(phases.map((p) => p.pat), [[sp[0], sp[1]], [sp[1], sp[2]], [sp[2], sp[3]]], '둘씩 밀려 간다');
     // 새 패턴은 숨 고르기 뒤 곧(문턱을 넘을 때 이미 시작한 패턴은 끝까지 간다 — 내려찍기 예고 1초, 42절부터 돌진 숨 고르기 + 뛰어들기(1.5 + 0.4초)까지 봐 준다.
     // 48절: 지형이 바뀌어 18구간 대왕 앞 흐름이 달라지자, 문턱에서 이미 시작한 돌진 뒤로 새 패턴이 밀린 판이 나왔다 — 예전 허용 1초는 42절 전 돌진(0.9초) 기준)
-    const busy = Math.max(1.0, R.BOSS_PAT.charge.warn + R.BOSS_PAT.charge.dash);
+    const busy = Math.max(1.0, R.BOSS_PAT.charge.warn + R.BOSS_PAT.charge.dash + R.BOSS_PAT.charge.miss);   // 93절: 돌진은 빗나가면 비틀기까지
     for (const p of phases) for (const k of p.fresh) if (k !== 'wide' && firstUse[k] != null && firstUse[k] >= p.t) assert.ok(firstUse[k] - p.t <= R.BUILD.bossPat.calm + R.BUILD.bossPat.first + busy, `${k}: 문턱 뒤 ${(firstUse[k] - p.t).toFixed(2)}초에 처음`);
   }
 });
@@ -4436,9 +4437,8 @@ test('23.2 — 강화판: 독침 세례 범위(발 수·폭)·간격, 돌진 범
     assert.equal(fires.length, V.volley.n2, '발 수');
     assert.ok(Math.abs(fires[1] - fires[0] - V.volley.gap2) < C.DT * 1.5, '간격');
     assert.ok(Math.abs(b.pcd.volley + (s.t - fires[0]) - Math.max(V.volley.cd * R.BUILD.bossPat.cdFloor, V.volley.cd2)) < 0.05, '다시 쓰기 cd2'); }
-  { const s = arena('charge', 2); const b = s.boss; b.pcd.charge = 0; const z0 = b.z;
-    for (let i = 0; i < Math.round((V.charge.warn + V.charge.dash) / C.DT) + 3; i++) C.step(s, { dir: 0 });
-    assert.ok(z0 - b.z > V.charge.dist2 * 0.9, `더 멀리 ${(z0 - b.z).toFixed(2)}m`); }
+  { const s = arena('charge', 2); const b = s.boss; b.pcd.charge = 0; s.squad.x = 0; C.step(s, { dir: 0 });   // 93절: 범위 확대 = 띠가 칸 경계를 넘는다(가운데 칸이면 양쪽으로 ext2)
+    assert.ok(b.dash && Math.abs(b.dash.x1 - b.dash.x0 - (lw + 2 * V.charge.ext2)) < 1e-6, `넓은 띠 ${b.dash && (b.dash.x1 - b.dash.x0).toFixed(2)}m`); }
   { const s = arena('line', 2); const b = s.boss; b.pcd.line = 0; const n0 = s.foes.length; C.step(s, { dir: 0 });
     const row = s.foes.slice(n0).filter((f) => f.alive && f.line);
     const zs = [...new Set(row.map((f) => Math.round(f.z / 2)))];
@@ -4567,7 +4567,7 @@ test('24절 — 새 탄 셋(개편 판만): 전격은 옆 좀비로 튀고(Lv5 �
   assert.match(main, /return id && ammoOpen\(id, totalStars\(data\)\) && \(endless \|\| !AMMO\[id\]\.b2\) \? id : '';/);
   assert.match(main, /run\.ammo = ammoForRun\(true\);/);
 });
-test('20절 — 보스 패턴의 규칙: 넓은 내려찍기는 가장자리 한 칸만 남기고 예고가 더 길다 · 연속 내려찍기는 곧바로 지금 선 칸을 한 번 더 · 독침 세례는 보스 독침(병력의 hit만) · 돌진은 숨 고른 뒤 다가온다 · 좀비 장벽은 빈틈 하나 난 줄. 처음 쓸 때 한 번 알린다', () => {
+test('20절 — 보스 패턴의 규칙: 넓은 내려찍기는 가장자리 한 칸만 남기고 예고가 더 길다 · 연속 내려찍기는 곧바로 지금 선 칸을 한 번 더 · 독침 세례는 보스 독침(병력의 hit만) · 돌진은 겨눈 뒤 다가온다 · 좀비 장벽은 빈틈 하나 난 줄. 처음 쓸 때 한 번 알린다', () => {
   const arena = (pat) => {
     const s = C.newEndless({ seed: 31, ...BLD });
     const pol = makeBot('strong', 1031, { skill: true });
@@ -4602,8 +4602,8 @@ test('20절 — 보스 패턴의 규칙: 넓은 내려찍기는 가장자리 한
   // 돌진
   { const s = arena('charge'); const b = s.boss; b.pcd.charge = 0; const z0 = b.z; C.step(s, { dir: 0 });
     assert.ok(b.dash && !b.dash.go && s.ev.some((e) => e.t === 'bossChargeWarn'));
-    for (let i = 0; i < Math.round((R.BOSS_PAT.charge.warn + R.BOSS_PAT.charge.dash) / C.DT) + 3; i++) C.step(s, { dir: 0 });
-    assert.ok(z0 - b.z > R.BOSS_PAT.charge.dist * 0.9, `다가왔다 ${(z0 - b.z).toFixed(2)}m`); }
+    const T = b.dash.T; for (let i = 0; i < Math.round((T + R.BOSS_PAT.charge.dash) / C.DT) + 3; i++) C.step(s, { dir: 0 });
+    assert.ok(z0 - b.z > R.BOSS_PAT.charge.minD * 0.9, `다가왔다 ${(z0 - b.z).toFixed(2)}m`); }
   // 좀비 장벽
   { const s = arena('line'); const b = s.boss; b.pcd.line = 0; const n0 = s.foes.length; C.step(s, { dir: 0 });
     const row = s.foes.slice(n0).filter((f) => f.alive);
@@ -4947,7 +4947,7 @@ test('빌드 세트의 균형(봇 — 합격 기준): 강화 30·집중한 사�
   }
 });
 
-test('26절 — 개편 판 보스 돌진: 숨 고르기 동안 멈춰 서고, 분대 앞 stop m에서 멈춘다. 붙은 뒤 최대 체력의 BOSS_KNOCK.hp를 깎으면 뒤로 튕겨 비틀거린다(캠페인 보스는 그대로 붙어 있다)', () => {
+test('26절 · 93절 — 개편 판 보스 돌진: 겨누는 동안 멈춰 서고, 가만히 있으면 분대까지 들이받는다(받힘 — 붙는다) · 비켜도 코앞에 남아 붙으러 온다. 붙은 뒤 최대 체력의 BOSS_KNOCK.hp를 깎으면 뒤로 튕겨 비틀거린다(캠페인 보스는 그대로 붙어 있다)', () => {
   const arena = (pat) => {
     const s = C.newEndless({ seed: 31, ...BLD });
     const pol = makeBot('strong', 1031, { skill: true });
@@ -4961,14 +4961,23 @@ test('26절 — 개편 판 보스 돌진: 숨 고르기 동안 멈춰 서고, �
   };
   const V = R.BOSS_PAT.charge, K = R.BOSS_KNOCK;
   const reachOf = (s) => s.squad.z + 0.55 * C.radius(s.squad.n) + s.boss.r * 0.6;
-  // 돌진: 숨 고르기 동안 멈춤 → 뛰어들어도 stop m 앞에서 멈춘다(바로 붙지 않는다)
-  { const s = arena('charge'); const b = s.boss; b.z = reachOf(s) + V.dist + V.stop + 3; b.pcd.charge = 0;
-    C.step(s, { dir: 0 }); assert.ok(b.dash && !b.dash.go, '숨 고르기');
+  // 93절 돌진: 겨누는 동안 멈춤 → 가만히 있으면 분대까지 들이받는다(받힘 — 병력 hit · 붙는다), 옆 칸으로 비키면 빗나가지만 코앞에서 비틀거린 뒤 붙으러 온다
+  { const s = arena('charge'); const b = s.boss; b.z = reachOf(s) + V.minD + 6; b.pcd.charge = 0;
+    C.step(s, { dir: 0 }); assert.ok(b.dash && !b.dash.go, '겨누기');
     const zw = b.z; for (let i = 0; i < Math.round(V.warn / C.DT) - 2; i++) C.step(s, { dir: 0 });
-    assert.ok(Math.abs(b.z - zw) < 1e-9 || s.squad.vz, `숨 고르는 동안 서 있다 ${(zw - b.z).toFixed(3)}`);
-    for (let i = 0; i < Math.round((V.dash + 0.2) / C.DT); i++) C.step(s, { dir: 0 });
-    assert.ok(!b.clash, '돌진 끝에 바로 붙지 않는다');
-    assert.ok(b.z - reachOf(s) > 0.5, `분대 앞에서 멈춘다 ${(b.z - reachOf(s)).toFixed(2)}m`); }
+    assert.ok(Math.abs(b.z - zw) < 1e-9 || s.squad.vz, `겨누는 동안 서 있다 ${(zw - b.z).toFixed(3)}`);
+    let ram = null, lost = 0; const n0 = s.squad.n;
+    for (let i = 0; i < Math.round((V.dash + 0.2) / C.DT); i++) { C.step(s, { dir: 0 }); for (const e of s.ev) { if (e.t === 'bossRam') ram = e; if (e.t === 'loss' && e.sub === 'charge') lost += e.n; } }
+    assert.ok(ram && ram.hit, '받혔다');
+    assert.ok(n0 - s.squad.n >= Math.ceil(V.hit * n0) * 0.9 || lost >= Math.ceil(V.hit * n0) * 0.9, `받히면 병력 ${V.hit * 100}%쯤 ${n0} → ${s.squad.n}`);
+    assert.ok(b.clash || b.z - reachOf(s) < 0.6, '받힌 뒤 보스가 붙는다'); }
+  { const s = arena('charge'); const b = s.boss; b.z = reachOf(s) + V.minD + 6; b.pcd.charge = 0; s.squad.x = 0;
+    C.step(s, { dir: 0 }); assert.ok(b.dash && !b.dash.go, '겨누기'); const n0 = s.squad.n;
+    let ram = null; const T = b.dash.T; for (let i = 0; i < Math.round((T + V.dash) / C.DT) + 3; i++) { C.step(s, { dir: 0, tx: 3.6 }); for (const e of s.ev) if (e.t === 'bossRam') ram = e; }   // 오른쪽 칸으로 비킨다
+    assert.ok(ram && !ram.hit, '빗나갔다'); assert.ok(!b.clash && b.stun > 0, '비틀거린다'); assert.ok(n0 - s.squad.n < Math.ceil(V.hit * n0) * 0.5, '받히지 않았다');
+    assert.ok(b.z - reachOf(s) < V.near + 0.3, `못 막으면 코앞에 남는다 ${(b.z - reachOf(s)).toFixed(2)}m`);
+    let clash = false; for (let i = 0; i < Math.round((V.miss + 1.5) / C.DT); i++) { C.step(s, { dir: 0, tx: 3.6 }); clash = clash || b.clash; }
+    assert.ok(clash, '비틀거린 뒤 붙으러 온다'); }
   // 넉백
   { const s = arena('charge'); const b = s.boss; b.pcd.charge = 99; b.z = reachOf(s);
     C.step(s, { dir: 0 }); assert.ok(b.clash, '붙었다');
@@ -5435,7 +5444,7 @@ test('42절 — 보스 돌진: 숨 고르기와 함께 질주 좀비가 몰려�
     if (s.hero) s.hero.charge = 0;
     b.pcd.charge = 99; for (let i = 0; i < 120; i++) C.step(s, { dir: 0 });   // 분대가 멈춰 설 때까지
     s.foes.forEach((f) => { f.alive = false; });
-    b.z = s.squad.z + 0.55 * C.radius(s.squad.n) + b.r * 0.6 + R.BOSS_PAT.charge.dist + R.BOSS_PAT.charge.stop + 4;
+    b.z = s.squad.z + 0.55 * C.radius(s.squad.n) + b.r * 0.6 + R.BOSS_PAT.charge.minD + 4;
     b.pcd.charge = 0;
     return s;
   };
@@ -5447,14 +5456,15 @@ test('42절 — 보스 돌진: 숨 고르기와 함께 질주 좀비가 몰려�
     assert.equal(esc.length, V.n, '질주 좀비 n마리'); assert.ok(esc.every((f) => f.kind === 'runner' && f.alive));
     assert.ok(Math.abs(b.dash.need - V.block * b.max) < 1);
     // 막기: 숨 고르는 동안 block만큼 깎는다
-    b.hp -= b.dash.need + 1; C.step(s, { dir: 0 });
+    const zb = b.z; b.hp -= b.dash.need + 1; C.step(s, { dir: 0 });
     assert.equal(b.dash, null, '돌진이 막혔다'); assert.ok(b.stun > 0, '비틀거린다'); assert.ok(s.ev.some((e) => e.t === 'bossBlock'));
+    assert.ok(b.z - zb > V.push - 0.2, `막으면 뒤로 밀려난다 ${(b.z - zb).toFixed(2)}m`);   // 93절
     let dash = 0; for (let i = 0; i < Math.round((V.warn + V.dash) / C.DT); i++) { C.step(s, { dir: 0 }); dash += s.ev.filter((e) => e.t === 'bossCharge').length; }
     assert.equal(dash, 0, '뛰어들지 않았다'); }
   // 못 막으면 그대로 뛰어든다
   { const s = arena(); C.step(s, { dir: 0 }); const b = s.boss, z0 = b.z;
     for (let i = 0; i < Math.round((V.warn + V.dash) / C.DT) + 3; i++) C.step(s, { dir: 0 });
-    assert.ok(z0 - b.z > V.dist * 0.9, `뛰어들었다 ${(z0 - b.z).toFixed(2)}`); assert.ok(!s.ev.some((e) => e.t === 'bossBlock')); }
+    assert.ok(z0 - b.z > V.minD * 0.9, `뛰어들었다 ${(z0 - b.z).toFixed(2)}`); assert.ok(!s.ev.some((e) => e.t === 'bossBlock')); }
   assert.ok(R.BOSS_PAT.charge.text().includes(`${Math.round(V.block * 100)}%`));
   assert.ok(C.RUSH.gap <= 8, '게이트 몰이 간격(달리는 속도로 0.5~0.7초)');
 });
@@ -5581,7 +5591,7 @@ test('46절 — 가속 발판(밟으면 ×mul, len 뒤 원래대로 · 반쪽은
   assert.ok(pats.has('pair') && pats.has('pad'), [...pats].join(','));
   assert.ok(rush, '몰이가 나오는 구간');
   const rr = rush.rows.filter((r) => r.kind === 'rush').sort((a, b) => a.z - b.z);
-  const rg = Math.max(C.RUSH.gap / rush.params.dense, Math.min(C.PAD.vMax, rush.speed * C.RUSH.boost) * C.RUSH.rowT);   // 82절: 줄 사이는 시간(rowT초)
+  const rg = C.RUSH.gap;   // 94절: 줄 사이는 다시 7m(거리 배수 뒤에도 — 82절의 시간 간격을 되돌림)
   for (let i = 1; i < rr.length; i++) assert.ok(Math.abs(rr[i].z - rr[i - 1].z - rg) < 1e-6, `몰이 줄 간격 ${rr[i].z - rr[i - 1].z} · ${rg}`);
   assert.ok((rush.pads || []).some((o) => o.mul === C.RUSH.boost && o.x0 <= -C.ROAD && o.x1 >= C.ROAD && o.z < rr[0].z && o.z + o.len > rr[rr.length - 1].z), '들머리 길 전체 가속 발판이 마지막 줄까지');
   assert.ok((rush.zones || []).some((o) => o.k === 'rush'));
@@ -5747,7 +5757,7 @@ test('51절 — 곱하기 줄이기 · 자동 보급은 절대치: 개편 판의
   assert.equal(C.segSupply(4), Math.round(C.segBk(4) * R.BUILD.supply['']));
   assert.equal(C.segSupply(6), Math.round(C.segBk(6) * R.BUILD.supply.super));
   assert.ok(C.segSupply(6) > C.segSupply(5) * 2);
-  const sup = (n) => { const s = bldRun(40, 1); s.squad.n = n; const of = C.offerOf(s); C.pickCard(s, Math.max(0, of.findIndex((c) => c.k === 'gun'))); return s.ev.find((e) => e.t === 'supply').n; };
+  const sup = (n) => { const s = bldRun(40, 1, { n }); return s.endless.trim.add; };   // 93절: 정비(보스를 잡은 순간)에서
   assert.equal(sup(100), sup(1000), '보급은 지금 병력과 상관없다');
   assert.equal(sup(100), C.segSupply(1));
 });
@@ -6251,13 +6261,13 @@ test('71절 — 개편 판의 위협 기준 화력 20(강화를 따라오지 않
   assert.ok(C.offerOf(s), '카드');
   const T = C.trimT(s.endless.seg), tr = s.endless.trim;
   assert.ok(tr && tr.T === T && tr.cut > 0, JSON.stringify(tr));
-  assert.ok(Math.abs(tr.keep - Math.round(T + B.trim.keep * (tr.n - T))) <= 1, '남김 = T + 10% × 넘친 몫');
+  assert.ok(Math.abs(tr.keep - Math.round(T + B.trim.keep * (tr.n - T))) <= 1, '남김 = T + keep × 넘친 몫(보급을 더한 뒤 — 93절)'); assert.equal(tr.n, tr.n0 + tr.add, '정비: 보급을 먼저 더한다');
   assert.equal(tr.coin, Math.round(C.segCoins(s.endless.seg) * Math.log2(tr.n / T)));
   assert.ok(s.stats.trimC === tr.coin && s.stats.trimN === tr.cut);
   // 다음 구간: T 위의 병력은 T로 만든다 — 같은 판을 병력만 T로 맞춘 것과 같은 적 체력
-  const a = C.snapshot(s), b = C.restore(a);
+  const b = C.restore(C.snapshot(s));   // restore는 받은 것을 고쳐 돌려준다 — 판마다 따로 떠 둔다(예전엔 b와 c가 같은 판이었다)
   b.squad.n = T;
-  const c = C.restore(a);
+  const c = C.restore(C.snapshot(s));
   C.pickCard(c, 0); C.pickCard(b, 0);
   const hpSum = (u) => u.foes.reduce((x, f) => x + f.max, 0);
   assert.ok(Math.abs(hpSum(c) - hpSum(b)) < 1e-6 && c.bossHp === b.bossHp, '남긴 몫(T 위)은 위협에 안 든다');
@@ -6572,9 +6582,9 @@ test('81절 — 치유 좀비(11) · 불 좀비(14) · 지뢰 줄(17) · 옆바�
 });
 
 /* ---------- 82절(70.4의 12단계): 마지막 맞추기 ---------- */
-test('82절 — 몰이 줄 사이 rowT초(발판 위 속도 35m/s까지 × rowT, 앞 단계 판은 7m 그대로) · 처음 판 경사 절반 · 18구간 뒤 위협 ×1.15 더', () => {
+test('82절 · 94절 — 몰이 줄 사이는 다시 7m(94절이 82절의 rowT초를 되돌림 — 개편 판 · 앞 단계 판 같다) · 처음 판 경사 절반 · 18구간 뒤 위협 ×1.15 더', () => {
   const B = R.BUILD;
-  assert.equal(C.RUSH.rowT, 0.5); assert.equal(B.rampFire.min, 0.5);
+  assert.equal(C.RUSH.rowT, undefined); assert.equal(C.RUSH.gap, 7); assert.equal(B.rampFire.min, 0.5);
   assert.equal(B.thr.lateFrom, 18); assert.equal(B.thr.late, 1.15);
   assert.ok(Math.abs(C.bldThreat(20, 30) / C.bldThreat(19, 30) - B.thr.step * B.thr.late) < 1e-9, '18구간 뒤 ×step × late');
   assert.ok(Math.abs(C.bldThreat(18, 30) / C.bldThreat(17, 30) - B.thr.step) < 1e-9, '18구간까지는 step만');
@@ -6583,8 +6593,8 @@ test('82절 — 몰이 줄 사이 rowT초(발판 위 속도 35m/s까지 × rowT,
     for (const [a, isB] of [[C.buildSegment(sd, k, 5000, 0, 0, { bk: true, terrain: true, mul: 1 }), true], [C.buildSegment(sd, k, 5000, 0, 0, null), false]]) {
       const rr = a.rows.filter((r) => r.kind === 'rush').sort((x, y) => x.z - y.z);
       if (rr.length < 2) continue;
-      const v = Math.min(C.PAD.vMax, a.speed * C.RUSH.boost), dz = rr[1].z - rr[0].z;
-      if (isB) { bld++; assert.ok(dz / v >= C.RUSH.rowT * (a.params.dense || 1) - 1e-6, `개편 판 줄 사이 ${(dz / v).toFixed(3)}초`); }   // 오브젝트 거리 배수(DENSE)는 몰이 줄 사이에도 걸린다(14구간부터 ×0.85 → 0.43초)
+      const dz = rr[1].z - rr[0].z;
+      if (isB) { bld++; assert.ok(Math.abs(dz - C.RUSH.gap) < 1e-6, `개편 판 줄 사이 ${dz.toFixed(2)}m — 거리 배수(DENSE)를 지나도 7m`); }   // 94절: 발판 위(35m/s까지) 0.2초 남짓
       else { old++; assert.ok(Math.abs(dz - C.RUSH.gap / (a.params.dense || 1)) < 1e-6, '앞 단계 판은 그대로'); }
     }
   }
@@ -6840,7 +6850,7 @@ test('74절 — 보스전 결과(개편 판): 보스전 동안 한 명도 안 �
   const main = fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8');
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const au = fs.readFileSync(new URL('../assets/audio.js', import.meta.url), 'utf8');
-  assert.match(main, /case 'bossClear':\s+\/\/ 74절: 보스전 결과 띠\s+showBossClear\(e\);/);
+  assert.match(main, /case 'bossClear':\s+\/\/ 74절: 보스전 결과 띠\s+restInfo = [^\n]+\n\s+showBossClear\(e\);/);
   assert.match(main, /function showBossClear\(e\)/);
   assert.match(main, /'완벽!'/);
   assert.match(main, /'아슬아슬!'/);
@@ -6854,4 +6864,68 @@ test('74절 — 보스전 결과(개편 판): 보스전 동안 한 명도 안 �
   assert.ok(doc.includes(`그 보스 코인 × ${R.BUILD.perfect} 더 적립`) && doc.includes('**아슬아슬**'), 'RULES 보스전 결과');
   const H = R.BUILD.bossHp;
   assert.ok(doc.includes(`**${H.from}구간 ×${H.base}에서 구간마다 +${H.k}, ${Math.ceil(H.from + (H.max - H.base) / H.k)}구간부터 ×${H.max}**`) && doc.includes(`정예 ×${H.hard} · 대왕 ×${H.king}`), 'RULES 보스 체력 곡선');
+});
+
+test('93절 — 시너지 글은 제 효과(예전엔 일곱이 얼음불 글로 떨어졌다) · 세계관 글 · 정비(보급 + 정리)와 돌진이 RULES에', async () => {
+  const fs = await import('node:fs');
+  const texts = R.COMBO_IDS2.map((id) => R.comboText(id, true));
+  assert.equal(new Set(texts).size, texts.length, '짝마다 다른 글');
+  for (const id of R.COMBO_IDS2) {
+    const t = R.comboText(id, true);
+    assert.ok(t && !t.includes('undefined') && !t.includes('NaN'), `${id}: ${t}`);
+    if (id !== 'frostFlame') assert.ok(!t.includes('불 지대에서 받는 피해'), `${id}는 얼음불 글이 아니다: ${t}`);
+  }
+  assert.ok(R.comboText('pierceSniper', true).includes(`${Math.round(R.COMBO_V2.pierceSniper * 100)}%`), '꿰뚫는 저격 몫');
+  assert.ok(R.comboText('rapidRocket', true).includes(`×${R.COMBO_V2.rapidRocket}`), '속사 포격 간격');
+  assert.ok(R.comboText('shockRocket', true).includes(`${R.COMBO_V2.shockRocket}마리`), '폭풍 포격 수');
+  for (const b of R.BIOMES) assert.ok(R.LORE.region[b.id] && R.LORE.region[b.id].town && R.LORE.region[b.id].free, `세계관 ${b.id}`);
+  assert.ok(R.LORE.prologue.includes('좀비'));
+  // 정비의 보급은 위협 밖의 덤: T 아래에서 잡은 판의 다음 구간은 정비 전 병력(n0)으로 만든다 — 보급을 안 받은 판과 같은 적 체력
+  const u = bldRun(40, 1, { n: 20 }), ut = u.endless.trim;
+  assert.ok(C.offerOf(u) && ut && ut.cut === 0 && ut.add > 0 && u.squad.n === ut.n0 + ut.add, JSON.stringify(ut));
+  const got = C.restore(C.snapshot(u)), none = C.restore(C.snapshot(u));   // restore는 받은 것을 고쳐 돌려준다 — 판마다 따로 떠 둔다
+  none.squad.n = ut.n0; none.endless.trim = { ...ut, add: 0, n: ut.n0, keep: ut.n0 };
+  C.pickCard(got, 0); C.pickCard(none, 0);
+  const hpSum = (v) => v.foes.reduce((x, f) => x + f.max, 0);
+  assert.ok(hpSum(got) > 0 && Math.abs(hpSum(got) - hpSum(none)) < 1e-6 && got.bossHp === none.bossHp, '보급은 위협에 안 든다');
+  assert.equal(got.squad.n - none.squad.n, ut.add, '보급은 덤으로 남는다');
+  const doc = fs.readFileSync(new URL('../RULES.md', import.meta.url), 'utf8');
+  const CH = R.BOSS_PAT.charge;
+  assert.ok(doc.includes(`보스 최대 체력의 ${Math.round(CH.block * 100)}%`) && doc.includes(`병력 ${Math.round(CH.hit * 100)}%`), 'RULES 돌진');
+  assert.ok(doc.includes(`적정 병력 T(k) = ${R.BUILD.trim.m} × B(k)`), 'RULES 정비 T');
+});
+
+/* ---------- 94절: 몰이 줄 사이 7m로 되돌림 · 치료가 보이게 · 함정 그림(용암 · 누운 통 · 바위 · 지뢰 · 톱날) ---------- */
+test('94절 — 몰이 줄은 다시 7m(rowT 없음) · 함정 불은 용암으로(내 불과 다른 그림, 같은 범위) · 굴러오는 통 · 바위 · 지뢰 그림 · 치료 중 +N · 치료탄 글', async () => {
+  const fs = await import('node:fs');
+  assert.equal(C.RUSH.rowT, undefined, '82절 rowT를 되돌렸다');
+  // 앞 단계 판 · 개편 판 · 거리 배수가 걸린 뒤 구간 모두 몰이 줄 사이 7m
+  let seen = 0;
+  for (let sd = 1; sd <= 80 && seen < 3; sd++) for (const k of [8, 16, 26]) {
+    const a = C.buildSegment(sd, k, 5000, 0, 0, { bk: true, terrain: true, mul: 1 });
+    const rr = a.rows.filter((r) => r.kind === 'rush').sort((x, y) => x.z - y.z);
+    if (rr.length < 2) continue;
+    seen++;
+    for (let i = 1; i < rr.length; i++) assert.ok(Math.abs(rr[i].z - rr[i - 1].z - 7) < 1e-6, `${k}구간 몰이 줄 사이 ${(rr[i].z - rr[i - 1].z).toFixed(2)}m`);
+  }
+  assert.ok(seen > 0, '몰이가 나온 판');
+  const src = fs.readFileSync(new URL('../assets/render.js', import.meta.url), 'utf8');
+  // 함정 불(zn.road)은 drawLava — 내 화염병 불은 그대로 주황 바둑판(fireTiles)
+  assert.match(src, /function drawFire\(zn\) \{[\s\S]*?if \(zn\.road\) \{ drawLava\(zn\); return; \}[\s\S]*?for \(const t of fireTiles\(zn, fireTileBuf\)\)/, '함정 불은 용암으로 갈라 그린다');
+  const lava = src.slice(src.indexOf('function drawLava(zn) {'), src.indexOf('function inFireAt('));
+  assert.ok(lava.includes('groundQuad(x0, x1, z0, z1') && lava.includes('LAVA_COL.rim') && !lava.includes('FIRE_COL.edge') && !lava.includes('FIRE_COL.horn'), '용암: 지대 네모 전체 · 검붉은 테두리(내 불의 흰 · 금빛 테두리가 아니다)');
+  // 굴러오는 통 · 낙석 · 지뢰 그림
+  assert.match(src, /const key = p\.roll \? 'drumRoll' : 'drum'/);
+  assert.match(src, /atlas\.draw\(ctx, 'boulder'/); assert.match(src, /atlas\.draw\(ctx, 'landmine'/);
+  const { SHEETS, WORLD_H } = await import('../assets/pix/art.js');
+  for (const k of ['drumRoll', 'boulder', 'landmine']) assert.ok(SHEETS[k] && WORLD_H[k] > 0, `그림 ${k}`);
+  // 치료 중: 회복 풀이 1명 이상이면 분대 숫자 옆 초록 +N(보간 분대도 pool을 싣는다) · 치료탄은 달려오는 병사
+  assert.match(src, /sq\.pool = q\.pool \|\| 0/); assert.match(src, /if \(q\.pool >= 1\) \{/); assert.match(src, /fx\('rescue', e\.x, 0, e\.z/);
+  // 글: 치료탄은 '몇 마리마다 · 한 번에 얼마', 의무병은 '숫자 옆 초록 +N'
+  assert.ok(R.fx2Text('cure', 1).includes('10마리 잡을 때마다') && R.fx2Text('cure', 1).includes(`${R.FX_NEW.cure.unit * 100}%`), R.fx2Text('cure', 1));
+  assert.ok(R.UNITS.medic.desc.includes('초록 +N') && !/몇 초 뒤/.test(R.UNITS.medic.desc));
+  const main = fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8');
+  assert.match(main, /function cureNow\(a, lv\)[\s\S]*?Math\.max\(60, segBk\(s\.endless\.seg\)\)[\s\S]*?FX_NEW\.cure\.unit/, '카드 글의 지금 구간 숫자 = cureKill과 같은 셈');
+  const doc = fs.readFileSync(new URL('../RULES.md', import.meta.url), 'utf8');
+  assert.ok(doc.includes('**7m 간격**') && doc.includes('**용암**') && doc.includes("초록 십자 '+N'"), 'RULES 94절');
 });

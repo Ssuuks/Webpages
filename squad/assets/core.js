@@ -1040,7 +1040,7 @@ export const LANES = { vRef: 14, luckFrom: 13, luckP: 0.2, mazeFrom: 9, mazeP: 0
    숫자는 그 구간 기준 병력(bkScale)으로, 굴림은 따로(hash — 다른 청크의 배치가 밀리지 않게). 골든 값은 늘리지 않는다(잘 고르면 앞서 나가고, 못 고르면 뒤처진다)
    51절: 몰이의 ×2 줄은 큰 + 줄(jack — 기준 병력의 몫)로 — ×는 앞선 병력일수록 크게 불어나(덧셈 칸은 기준 병력이라 그대로) 한 번만 지나도 판이 뻥튀기됐다
    미로 게이트(39.5): 미로 토막 끝마다 칸마다 게이트 — 빈 칸 = 작은 +, 좀비 칸 뒤·벽 뒤 = 큰 +(마지막 토막은 더 큰 + — 51절 전 ×2), 벽 칸 몇은 벽 대신 ÷2 */
-export const RUSH = { from: 6, p: 0.3, n: [10, 14], gap: 7, rowT: 0.5, boost: 2.5, blue3: 0.2, red3: 0.2, add: [0.2, 0.45], sub: [0.2, 0.4], jack: [0.8, 1.1], mazeAdd: 0.15, mazeBig: 0.4, mazeEnd: 0.8, mazeDiv: 0.6 };   // 49절: 미로 벽 자리의 ÷2 몫 0.4 → 0.6(빌드와 상관없는 페널티 — 벽·좀비 체력을 올리면 총을 덜 키운 빌드만 크게 졌다) · 46.2: 간격 3.5 → 7m + 들머리 길 전체 가속 발판 ×boost — 줄 사이 시간(0.29초)은 같고, 앞 줄 판이 뒷줄 숫자를 안 가린다
+export const RUSH = { from: 6, p: 0.3, n: [10, 14], gap: 7, boost: 2.5, blue3: 0.2, red3: 0.2, add: [0.2, 0.45], sub: [0.2, 0.4], jack: [0.8, 1.1], mazeAdd: 0.15, mazeBig: 0.4, mazeEnd: 0.8, mazeDiv: 0.6 };   // 49절: 미로 벽 자리의 ÷2 몫 0.4 → 0.6(빌드와 상관없는 페널티 — 벽·좀비 체력을 올리면 총을 덜 키운 빌드만 크게 졌다) · 46.2: 간격 3.5 → 7m + 들머리 길 전체 가속 발판 ×boost — 줄 사이 시간(0.29초)은 같고, 앞 줄 판이 뒷줄 숫자를 안 가린다
 /* 가속 발판(46.1 — 개편 판만): 분대 몸 가운데가 판의 x 범위 안에서 판 줄을 지나면 앞으로 달리는 속도 ×mul, len m 동안. 옆 빠르기는 그대로.
    gaunt·fork·spit·wave: 함정 길(가속 톱날)·갈림길 위험한 쪽·독침 앞·무리 앞에 놓는 판의 배수 · 열리는 구간 · 몫 · 길이 */
 export const PAD = {
@@ -1422,7 +1422,7 @@ const CHUNK = {
     const n = RUSH.n[0] + Math.floor(rand(g2) * (RUSH.n[1] - RUSH.n[0] + 1));
     const iMul = 1 + Math.floor(rand(g2) * (n - 2)), iDiv = (iMul + 1 + Math.floor(rand(g2) * (n - 2))) % n;
     const A = () => Math.max(2, nice(ng * U(g2, RUSH.add[0], RUSH.add[1]))), Bv = () => -Math.max(2, nice(ng * U(g2, RUSH.sub[0], RUSH.sub[1])));
-    const gap = p.dense ? Math.max(RUSH.gap / p.dense, Math.min(PAD.vMax, p.speed * RUSH.boost) * RUSH.rowT) : RUSH.gap;   // 82절(12단계): 개편 판은 줄 사이를 시간으로(rowT초 — 가속 발판 위 속도(PAD.vMax까지) × rowT, 7m 아래로는 안 줄인다). 예전 0.2초(7m ÷ 초당 35m+)는 0.3초 늦게 보는 손이 옆 칸에 못 가 몰이가 판을 끝내는 제비뽑기였다(다 함 · 잘하는 봇 죽은 구간 손실의 70%가 몰이 게이트)   // 55절: 줄 사이는 오브젝트 간격을 좁혀도(denseZ) 그대로 RUSH.gap — 한 줄 사이에 옆 칸까지는 가게(45절)
+    const gap = RUSH.gap / (p.dense || 1);   // 94절: 82절의 '줄 사이를 시간으로'(rowT 0.5초 — 발판 위 15~17m)를 되돌렸다 — 몰이가 띄엄띄엄해 쉬워졌다(사람 판). 줄 사이는 다시 7m(발판 위 0.2초 남짓)   // 55절: 줄 사이는 오브젝트 간격을 좁혀도(denseZ) 그대로 RUSH.gap — 한 줄 사이에 옆 칸까지는 가게(45절)
     for (let i = 0; i < n; i++) {
       const rowZ = z + 20 + i * gap;
       const edges = [-ROAD, LANE_X[0], LANE_X[1], ROAD];   // 45절: 늘 세 칸(두 칸이면 가운데 선 하나만 넘으면 돼 끝에서 끝이 짧다)
@@ -2989,35 +2989,45 @@ function pickCardB(s, i, opt) {
   startSegmentB(s);
   return true;
 }
-/* 71절(69.6) 병력 정리: 적정 병력 T(k) = BUILD.trim.m × B(k) — 누구에게나 같다. 보스를 잡은 순간(카드 · 보급 · 다음 구간 전) n > T면
-   T + keep × (n − T)만 남기고 나머지는 전역 → 코인(그 보스의 코인 × log2(n ÷ T) — 보스 코인처럼 bank에). 다음 구간은 min(병력, T)로 만든다(trimThreat) —
-   T 위의 남긴 몫은 위협이 따라오지 않아 힘이 되고, T 아래는 예전처럼 위협이 병력을 따라온다 */
+/* 93절 정비(71절 병력 정리 + 51절 자동 보급을 한 번에 — 보스를 잡은 순간, 카드 · 다음 구간 전): 되찾은 마을의 의용군 S(k)(segSupply)가 합류하고,
+   그 뒤 적정 병력 T(k) = BUILD.trim.m × B(k)(누구에게나 같다)를 넘으면 T + keep × (n − T)만 남기고 나머지는 그 마을에 남아 정착한다 →
+   코인(그 보스의 코인 × log2(n ÷ T) — 보스 코인처럼 bank에). 다음 구간은 min(정비 전 병력, T)로 만든다(trimThreat) — 보급은 예전처럼
+   위협 밖의 덤이고, 바뀐 것은 덤까지 T 위로 넘친 몫도 정착한다는 것(예전엔 정리한 뒤에 보급해 다음 구간을 T + S(k)로 시작했다) */
 export const trimT = (k) => Math.max(1, Math.round(BUILD.trim.m * segBk(Math.max(1, k))));
 function trimB(s) {
   const e = s.endless, q = s.squad;
   if (!e || !e.bld || e.trimAt === e.bosses) return;
   e.trimAt = e.bosses;
-  const T = trimT(e.seg), n = q.n;
-  if (n <= T) { e.trim = { T, n, keep: n, cut: 0, coin: 0 }; return; }
-  const keep = Math.max(1, Math.round(T + BUILD.trim.keep * (n - T)));
-  const coin = Math.max(0, Math.round(segCoins(e.seg) * Math.log2(n / T)));
-  q.n = keep;
-  e.bank += coin;
-  s.stats.trimN = (s.stats.trimN || 0) + (n - keep);
-  s.stats.trimC = (s.stats.trimC || 0) + coin;
-  e.trim = { T, n, keep, cut: n - keep, coin };
-  emit(s, { t: 'trim', T, n, keep, cut: n - keep, coin, x: q.x, z: q.z });
+  const T = trimT(e.seg), n0 = q.n, add = segSupply(e.seg);
+  gain(s, add, q.x, q.z, 'supply');
+  const n = q.n;
+  let keep = n, coin = 0;
+  if (n > T) {
+    keep = Math.max(1, Math.round(T + BUILD.trim.keep * (n - T)));
+    coin = Math.max(0, Math.round(segCoins(e.seg) * Math.log2(n / T)));
+    q.n = keep;
+    e.bank += coin;
+    s.stats.trimN = (s.stats.trimN || 0) + (n - keep);
+    s.stats.trimC = (s.stats.trimC || 0) + coin;
+  }
+  e.trim = { T, n0, add: n - n0, n, keep, cut: n - keep, coin };
+  emit(s, { t: 'rest', seg: e.seg, tag: segInfo(e.seg).tag, ...e.trim, x: q.x, z: q.z });
 }
-/* 다음 구간을 만드는 병력(개편 판): min(지금 병력, 방금 끝난 구간의 T) */
-const trimThreat = (s) => (s.endless && s.endless.bld ? Math.min(s.squad.n, trimT(s.endless.seg)) : s.squad.n);
-/* 개편 판의 다음 구간: 계약의 위협 배수로 만들고, 자동 보급을 주고, 게이트 방패를 채운다 */
+/* 다음 구간을 만드는 병력(개편 판): min(정비 전 병력, 방금 끝난 구간의 T) — 정비의 보급은 빼고, 카드로 바뀐 몫은 더한다 */
+const trimThreat = (s) => {
+  const e = s.endless, q = s.squad;
+  if (!e || !e.bld) return q.n;
+  const tr = e.trim, n = tr && tr.add != null && e.trimAt === e.bosses ? Math.max(1, q.n - tr.keep + tr.n0) : q.n;   // 93절: 정비 전(의용군 합류 전) 병력 + 카드로 바뀐 몫 — 보급은 예전처럼 위협 밖의 덤
+  return Math.min(n, trimT(e.seg));
+};
+/* 개편 판의 다음 구간: 계약의 위협 배수로 만들고, 게이트 방패를 채운다(자동 보급은 보스를 잡은 정비에서 — trimB) */
 function startSegmentB(s) {
   const e = s.endless, B = e.bld, q = s.squad;
-  const add = segSupply(e.seg);   // 방금 잡은 보스의 구간 기준(51절 — 지금 병력과 상관없는 절대치)
+  const old = e.trim && e.trim.add == null ? segSupply(e.seg) : 0;   // 93절 전에 저장한 이어하기(정리만 하고 카드에서 멈춘 판): 예전처럼 여기서 보급
   nextSegment(s);
   B.curse = 0; B.more = 0; B.pi = 0; B.rrn = 0; B.rel = 0; B.pre = 0;
-  gain(s, add, q.x, q.z, 'supply');
-  emit(s, { t: 'supply', n: add, x: q.x, z: q.z });
+  if (old) gain(s, old, q.x, q.z, 'supply');
+  emit(s, { t: 'segGo', n: q.n, x: q.x, z: q.z });   // 다음 구간이 달리기 시작한다(화면: 고른 카드 · 다음 구간 한 줄 — 보급은 정비 'rest'에서 이미)
   e.n0 = q.n;   // 34절 의무병 전설 '응급 수혈'의 기준(이 구간을 시작한 병력)
   crateSync(s);   // 69.2: 상자는 열 때의 상태로(구간 시작의 탄 효과 상자 바꾸기 대신)
   if (e.relics) relicSeg(s);
@@ -5043,21 +5053,47 @@ function bossPatUpdate(s, R, b) {
     b.ps = b.t;
     patSay(s, b, 'volley');
   }
-  // 돌진: 숨 고르기(warn) → dash초 동안 dist m
+  // 돌진(93절 — 예전 42절의 '1.5초 서 있다 2m 뛰기'는 공짜로 쏘는 때였다): 분대가 선 칸을 겨누고(warn — 비키는 데 드는 시간이 길면 공정성 규칙 P14만큼 늘린다,
+  //   주황 띠) → dash초 동안 그 칸을 따라 분대 앞까지 들이받는다. 못 막으면 보스는 그대로 분대 앞에 남는다(넉백 BOSS_KNOCK으로 떼어 낸다):
+  //   끝에 분대 중심이 띠(± SLAM_EDGE·R) 안이면 받힘 — 병력 hit(바닥 BOSS_FLOOR.charge) · 곧바로 붙는다. 비켰으면 빗나감 — 분대 바로 앞(near m)에서 miss초 비틀거린 뒤 붙으러 온다.
+  //   겨누는 동안 최대 체력의 block을 깎으면 막는다 — push m 뒤로 밀려나 blockStun초 비틀(되돌아간다)
   const reach = q.z + 0.55 * R + b.r * 0.6;
+  const CH = BOSS_PAT.charge;
   if (b.dash) {
     b.dash.t -= DT;
-    if (!b.dash.go && b.dash.need > 0 && b.dash.hp0 - b.hp >= b.dash.need) {   // 42절: 숨 고르는 동안 보스를 세게 쏘면 돌진을 막는다 — 비틀거린다
+    if (!b.dash.go && b.dash.need > 0 && b.dash.hp0 - b.hp >= b.dash.need) {   // 42절: 겨누는 동안 보스를 세게 쏘면 돌진을 막는다 — 비틀거린다
       b.dash = null;
-      b.stun = BOSS_KNOCK.stun;
-      emit(s, { t: 'bossBlock', x: b.x, z: b.z, stun: BOSS_KNOCK.stun });
-    } else if (b.dash.t <= 0) {
-      if (!b.dash.go) { b.dash.go = true; b.dash.t = BOSS_PAT.charge.dash; emit(s, { t: 'bossCharge', x: b.x, z: b.z }); }
-      else b.dash = null;
-    } else if (b.dash.go) b.z = Math.max(reach + BOSS_PAT.charge.stop, b.z - (b.dash.d / BOSS_PAT.charge.dash) * DT);   // 분대 앞 stop m에서 멈춘다(바로 붙지 않게)
-  } else if (patOn(b, 'charge') && b.pcd.charge <= 0 && b.z - reach > (upOf(b, 'charge') & 2 ? BOSS_PAT.charge.dist2 : BOSS_PAT.charge.dist) + BOSS_PAT.charge.stop && patFree(b)) {
-    const CH = BOSS_PAT.charge;
-    b.dash = { t: CH.warn, go: false, d: upOf(b, 'charge') & 2 ? CH.dist2 : CH.dist, hp0: b.hp, need: CH.block * b.max };
+      b.stun = CH.blockStun;
+      b.z += CH.push;
+      emit(s, { t: 'bossBlock', x: b.x, z: b.z, stun: CH.blockStun });
+    } else if (!b.dash.go) {
+      if (b.dash.t <= 0) { b.dash.go = true; b.dash.t = CH.dash; b.dash.zs = b.z; emit(s, { t: 'bossCharge', x: b.x, z: b.z, x0: b.dash.x0, x1: b.dash.x1 }); }
+    } else {
+      const k = 1 - Math.max(0, b.dash.t) / CH.dash;
+      b.z = Math.max(reach, b.dash.zs + (reach - b.dash.zs) * k);
+      b.x += (b.dash.bx - b.x) * Math.min(1, 12 * DT);
+      if (b.dash.t <= 0) {
+        const d = b.dash;
+        b.dash = null;
+        if (slamHits(q.x, R, d)) {   // 받힘: 보스가 분대에 붙는다(다음 틱 clash)
+          b.z = reach;
+          emit(s, { t: 'bossRam', x: q.x, z: q.z, hit: true, x0: d.x0, x1: d.x1 });
+          lose(s, bossLoss(s, Math.ceil(CH.hit * q.n) + 1, 'charge'), 'boss', q.x, q.z, 'charge');
+        } else {   // 빗나감: 분대 바로 앞에서 비틀 → 붙으러 온다
+          b.z = reach + CH.near;
+          b.stun = CH.miss;
+          emit(s, { t: 'bossRam', x: b.x, z: b.z, hit: false, x0: d.x0, x1: d.x1 });
+        }
+      }
+    }
+  } else if (patOn(b, 'charge') && b.pcd.charge <= 0 && !b.slam && b.z - reach > CH.minD && patFree(b)) {
+    const ln = lanes(3);
+    let idx = 0;
+    for (let i = 0; i < 3; i++) if (q.x >= ln[i].x0) idx = i;
+    let x0 = ln[idx].x0, x1 = ln[idx].x1;
+    if (upOf(b, 'charge') & 2) { x0 = Math.max(-ROAD, x0 - CH.ext2); x1 = Math.min(ROAD, x1 + CH.ext2); }   // 범위 확대: 띠가 칸 경계를 넘는다
+    const warn = Math.max(CH.warn, slamFairWarn(q.x, q.vx, R, x0, x1, (2 * ROAD) / 3));
+    b.dash = { t: warn, T: warn, go: false, x0, x1, z0: b.z, bx: clamp((ln[idx].x0 + ln[idx].x1) / 2, -2.5, 2.5), hp0: b.hp, need: CH.block * b.max };
     b.pcd.charge = patCd(s, b, 'charge');
     {   // 42절: 질주 좀비가 보스와 함께 몰려온다(보스 앞을 가린다 — 막으려면 뚫고 보스를 쏴야 한다)
       const n = upOf(b, 'charge') & 2 ? CH.n2 : CH.n;
@@ -5069,7 +5105,7 @@ function bossPatUpdate(s, R, b) {
       emit(s, { t: 'summon', n, charge: true });
     }
     b.ps = b.t;
-    emit(s, { t: 'bossChargeWarn', x: b.x, z: b.z, warn: BOSS_PAT.charge.warn });
+    emit(s, { t: 'bossChargeWarn', x: b.x, z: b.z, warn, x0, x1 });
     patSay(s, b, 'charge');
   }
   // 83절 길의 것을 쓰는 보스(개편 판 13 · 18구간부터 — 패턴 배정과 따로 얹는다): 드럼통 굴리기 · 불 뿌리기
@@ -5173,8 +5209,8 @@ function bossUpdate(s, R) {
       e.wait -= DT;
       if (e.wait <= 0) {
         // 3택 1을 연 판: 카드를 띄우고 고를 때까지 멈춘다(다음 구간은 pickCard가 잇는다)
+        if (e.bld) { trimB(s); spBack(s); }   // 93절 정비: 보급 + 정리(카드보다 먼저 — 카드 화면이 정비 결과를 보여 준다)
         if (e.unl >= 1) {
-          if (e.bld) { trimB(s); spBack(s); }
           const offer = makeOffer(s);
           if (offer.length) { e.offer = offer; emit(s, offer[0].k === 'relic' ? { t: 'offer', n: offer.length, seg: e.seg, relic: true } : { t: 'offer', n: offer.length, seg: e.seg }); return; }   // relic: 유물 카드(대왕 보스 뒤)
         }
@@ -5207,10 +5243,10 @@ function bossUpdate(s, R) {
   const reach = q.z + 0.55 * R + b.r * 0.6;
   // 넉백 뒤 비틀거리는 동안(개편 판): 걷지도 찍지도 않는다
   if (b.stun > 0) { b.stun -= DT; if (b.stun > 0) return; b.stun = 0; }
-  const hold = b.dash && !b.dash.go;   // 돌진 숨 고르기 중에는 멈춰 선다(예고를 보고 비킬 틈)
+  const hold = !!b.dash;   // 돌진을 겨누는 동안은 멈춰 서고, 들이받는 동안은 돌진이 자리를 정한다(93절)
   if (b.z > reach) {
     if (!hold) b.z = Math.max(reach, b.z - b.walk * (b.enraged ? 1.25 : 1) * bossChill(s, b) * DT);
-  } else if (!b.clash) {
+  } else if (!b.clash && !(b.dash && b.dash.go)) {   // 93절: 들이받는 중이면 돌진이 끝을 정한다(받힘이면 다음 틱에 붙는다)
     b.clash = true;
     b.touch = 1;   // 74절: 이번 보스전에 한 번이라도 붙었나(bossClear.touch — 기록용)
     b.slam = null;
@@ -5253,7 +5289,7 @@ function bossUpdate(s, R) {
   } else {
     b.slamCd -= DT * bossChill(s, b);
     // 개편 판 패턴: 독침이 날아가는 동안·돌진 숨 고르기 중에는 내려찍지 않는다(피할 곳이 남게)
-    const busy = b.pat && (b.vol || s.spits.some((sp) => sp.t > 0) || (b.dash && !b.dash.go) || b.calm > 0 || b.holdSlam > b.t);
+    const busy = b.pat && (b.vol || s.spits.some((sp) => sp.t > 0) || b.dash || b.calm > 0 || b.holdSlam > b.t);
     if (b.slamCd <= 0 && !busy) {
       const dbl = !!b.dblNext;
       b.dblNext = 0;
@@ -6095,18 +6131,20 @@ function bossDodge(s, R) {
   const q = s.squad;
   const b = s.boss;
   let tx = clamp(b.x, -EDGE, EDGE);
-  if (b.slam) {
+  // 93절: 돌진의 띠도 내려찍기처럼 피한다(남은 초 = 겨누기 + 들이받기)
+  const band = b.slam || (b.dash && { x0: b.dash.x0, x1: b.dash.x1, t: b.dash.go ? b.dash.t : b.dash.t + BOSS_PAT.charge.dash });
+  if (band) {
     const pad = 0.4 + SLAM_EDGE * R;
-    const inZone = (x) => x >= b.slam.x0 - pad && x <= b.slam.x1 + pad;
+    const inZone = (x) => x >= band.x0 - pad && x <= band.x1 + pad;
     if (inZone(q.x) || inZone(tx)) {
-      const cands = [b.slam.x0 - pad - 0.3, b.slam.x1 + pad + 0.3].filter((x) => x >= -EDGE && x <= EDGE);
-      const late = (x) => (moveTime(x - q.x) + 0.1 > b.slam.t ? 100 : 0);
+      const cands = [band.x0 - pad - 0.3, band.x1 + pad + 0.3].filter((x) => x >= -EDGE && x <= EDGE);
+      const late = (x) => (moveTime(x - q.x) + 0.1 > band.t ? 100 : 0);
       cands.sort((a, c) => late(a) + Math.abs(a - b.x) * 0.5 + Math.abs(a - q.x) * 0.3 - (late(c) + Math.abs(c - b.x) * 0.5 + Math.abs(c - q.x) * 0.3));
       if (cands.length) tx = cands[0];
     }
   }
-  // 개편 판 보스의 좀비 장벽(23절): 가까운 줄(9m 안)이 앞을 막으면 빈틈으로(내려찍기 예고가 없을 때만 — 예고가 먼저)
-  if (b.pat && !b.slam) {
+  // 개편 판 보스의 좀비 장벽(23절): 가까운 줄(9m 안)이 앞을 막으면 빈틈으로(내려찍기 · 돌진 예고가 없을 때만 — 예고가 먼저)
+  if (b.pat && !band) {
     let rz = Infinity;
     for (const f of s.foes) if (f.alive && f.line && f.z > q.z && f.z - q.z < 9 && f.z < rz) rz = f.z;
     if (rz < Infinity) {
@@ -6122,7 +6160,7 @@ function bossDodge(s, R) {
   // 개편 판 보스의 독침 세례: 떨어질 자리(±SPIT_R, 범위 강화면 sp.r)에 걸치면 가까운 옆으로 비켜선다(내려찍기 구역은 피해서)
   if (b.pat && s.spits.length) {
     const H = hitHalf(R) + 0.3;
-    const bad = (x) => s.spits.some((sp) => sp.t > 0 && Math.abs(sp.x - x) < H + (sp.r || SPIT_R)) || (b.slam && x >= b.slam.x0 - SLAM_EDGE * R - 0.4 && x <= b.slam.x1 + SLAM_EDGE * R + 0.4);
+    const bad = (x) => s.spits.some((sp) => sp.t > 0 && Math.abs(sp.x - x) < H + (sp.r || SPIT_R)) || (band && x >= band.x0 - SLAM_EDGE * R - 0.4 && x <= band.x1 + SLAM_EDGE * R + 0.4);
     if (bad(tx)) {
       let best = tx, bd = Infinity;
       for (let dx = 0.5; dx <= 2 * EDGE; dx += 0.5) for (const x of [q.x - dx, q.x + dx]) if (x >= -EDGE && x <= EDGE && !bad(x) && Math.abs(x - q.x) < bd) { bd = Math.abs(x - q.x); best = x; }
