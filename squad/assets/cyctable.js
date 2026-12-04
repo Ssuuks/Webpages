@@ -60,7 +60,7 @@ export const CYC = {
       53: {"attempt":1,"bare":false,"bossHp":6389,"arrive":107,"arriveStrong":107,"arriveWeak":172,"par":39,"calTier":0,"helpStart":100,"Hstar":0,"qa":true},
       54: {"attempt":0,"bare":false,"bossHp":91715,"arrive":4736,"arriveStrong":4736,"arriveWeak":5981,"par":4736,"calTier":0,"helpStart":180,"Hstar":0,"qa":true},
       55: {"attempt":1,"bare":false,"bossHp":26401,"arrive":369,"arriveStrong":936,"arriveWeak":862,"par":936,"calTier":2,"helpStart":1000,"Hstar":103021,"qa":true},
-      56: {"attempt":3,"bare":true,"bossHp":9518,"arrive":372,"arriveStrong":782,"arriveWeak":196,"par":782,"calTier":0,"helpStart":25,"Hstar":0,"qa":true},
+      56: {"attempt":9,"bare":false,"bossHp":54514,"arrive":3296,"arriveStrong":3296,"arriveWeak":2634,"par":3296,"calTier":3,"helpStart":120,"Hstar":0,"qa":true},
       57: {"attempt":2,"bare":false,"bossHp":32968,"arrive":1301,"arriveStrong":1337,"arriveWeak":1241,"par":1328,"calTier":0,"helpStart":670,"Hstar":0,"qa":true},
       58: {"attempt":1,"bare":false,"bossHp":20242,"arrive":704,"arriveStrong":704,"arriveWeak":608,"par":704,"calTier":0,"helpStart":220,"Hstar":0,"qa":true},
       59: {"attempt":0,"bare":false,"bossHp":26465,"arrive":980,"arriveStrong":1044,"arriveWeak":1206,"par":1044,"calTier":0,"helpStart":850,"Hstar":0,"qa":true},

@@ -2769,6 +2769,17 @@ test('회차 표(cyctable.js)는 실제 보정과 같다(1회차 표·규칙을 
   }
 });
 
+test('72.7: 서 있기 검사를 넘긴 배치가 모두 벽이면 배치를 더 본다(WALL_TRIES) — 2회차 L56(쉼)은 처음 8배치에 벽만 남았다가 더 본 배치에서 두 검사를 다 넘는다', () => {
+  assert.ok(C.WALL_TRIES >= 1);
+  const lv = C.prepareLevel(56, 2);
+  assert.ok(lv.attempt >= C.CAL_TRIES && lv.attempt < C.CAL_TRIES + C.WALL_TRIES, `2회차 L56 배치 ${lv.attempt}`);
+  assert.equal(lv.qa, true, '서 있기만 해서는 못 이긴다');
+  const w = C.wallCheck(lv);
+  assert.ok(w && w.ok, `벽 검사: 집중한 사람 ${w && w.on} · 산만한 사람 ${w && w.sl3}`);
+  // 1 · 3회차 표는 처음 8배치 안(이 레벨들은 벽이 없었다 — 72.7은 벽만 남을 때만 배치를 더 본다)
+  for (const c of [1, 3]) for (const L of [8, 56]) assert.ok(C.prepareLevel(L, c).attempt < C.CAL_TRIES, `${c}회차 L${L}`);
+});
+
 test('회차의 별 셋 문턱(72.6): 2회차는 par의 95%, 3회차부터 100% — 별 둘 문턱과 1회차는 그대로', () => {
   // 회차에서는 사람이 남기는 병력이 par에 더 가까워(이긴 판의 남은 병력 / par 중앙값 보통 1회차 0.79 · 3회차 0.91) 1회차 문턱이면 별 셋이 너무 흔하다
   const par = 1000;

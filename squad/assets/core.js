@@ -6250,6 +6250,10 @@ function prepareCycle(key, c) {
    판정만 고쳤는데 플레이어가 알던 레벨이 통째로 다른 배치로 바뀌지 않게 한다. 못 넘으면 0번 배치부터 다시 고른다. 표 밖 레벨(그 자리 보정)은 없음 */
 export const CAL_TRIES = 8;
 export const RUNTIME_TRIES = 4;
+/* 72.7: 처음 tries개 배치 중 서 있기 검사를 넘긴 것이 모두 벽이면(벽 검사가 막았다) 배치를 이만큼 더 본다 — 벽 검사를 하는 보정(표 만들기)만.
+   2회차 L56(쉼)은 쉬운 배치일수록 서 있기만 해도 이겨 검사를 넘긴 배치가 어려운 길(함정 길 둘 · 가속 몰이)뿐이었고, 그중 '가장 나은 벽'이 골라져
+   산만한 사람이 경기장 전에 무너졌다(집중한 사람 72% · 산만한 사람 41% — 다른 쉼 레벨은 91% · 75% 넘게). 끝까지 없으면 예전처럼 가장 나은 벽 */
+export const WALL_TRIES = 8;
 /* 표에 적힌 배치(어느 SIM의 표든 — 도구는 CALT.keep으로 이전 표의 배치를 넘긴다) */
 export function keepAttempt(key) {
   const k = CALT && CALT.keep ? CALT.keep[key] : CALT && CALT.levels && CALT.levels[key] ? CALT.levels[key].attempt : null;
@@ -6260,15 +6264,18 @@ export function calibrateLevel(key, tries = CAL_TRIES, keep = keepAttempt(key), 
   let firstOk = null;
   // 3패 지원 병력은 끝에 고른 배치에서만 잰다(보스 체력과 상관없어 결과는 같고, 배치 검사에서 떨어진 배치에 판 한 번씩을 덜 돈다)
   const help = new Map();
-  const order = keep != null && keep < tries ? [keep] : [];
+  // 표에 적힌 배치는 먼저 본다 — 72.7의 더 본 배치(tries 위)도(그 자리 보정은 벽 검사를 하지 않아 tries까지만)
+  const order = keep != null && keep < tries + (fast ? 0 : WALL_TRIES) ? [keep] : [];
   for (let a = 0; a < tries; a++) if (a !== keep) order.push(a);
-  const lastTry = order[order.length - 1];
+  const lastTry = order[order.length - 1];   // 'pop' 보정(어려움 · 매우 어려움)만 쓴다 — 벽 검사가 없어 72.7로 배치를 더 보지 않는다
   let done = false;
+  let more = false;
   // 그 자리 보정(표 밖 레벨 — keep 없음)은 bare로 다시 보정하기를 한 번까지만(휴대폰에서 레벨 시작이 늦어지지 않게 — 보정은 많아야 tries + 1번)
   let bareLeft = keep == null || fast ? 1 : Infinity;
   // SIM 11: 서 있기 검사는 넘겼지만 벽 검사를 못 넘은 배치(가장 나은 것이 끝내 다른 배치가 없을 때의 대안)
   const walls = [];
-  for (const attempt of order) {
+  for (let i = 0; i < order.length; i++) {
+    const attempt = order[i];
     // SIM 9: 먼저 새 규칙 그대로. 보정은 됐는데 서 있기만 해도 이기면(MAX 칸이 한 자리에 선 분대를 도운 곳)
     // 같은 배치를 SIM 8처럼(bare) 다시 보정한다 — 레벨이 통째로 바뀌거나 보스가 세지는 것보다 그 레벨만 MAX 칸을 빼는 쪽이 낫다
     let hasMax = false;
@@ -6297,6 +6304,8 @@ export function calibrateLevel(key, tries = CAL_TRIES, keep = keepAttempt(key), 
       lv.qa = false;
     }
     if (done) break;
+    // 72.7: 서 있기 검사를 넘긴 배치가 모두 벽이었으면 배치를 WALL_TRIES개 더 본다(한 번만 — 벽 검사를 하는 보정에서만 walls가 찬다)
+    if (i === order.length - 1 && walls.length && !more) { more = true; for (let a = tries; a < tries + WALL_TRIES; a++) if (a !== keep) order.push(a); }
   }
   // 모든 배치가 벽이면(보정·서 있기 검사는 넘긴 것 중) 경기장 도달률이 가장 나은 배치
   if (!done && walls.length) lv = walls.reduce((best, x) => (x.wall.score > best.wall.score ? x : best));
