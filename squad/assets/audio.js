@@ -396,6 +396,11 @@ export const sfx = {
     [1760, 2217, 2637].forEach((f, i) => tone(f, 0.4, { type: 'sine', vol: 0.04, delay: 0.6 + i * 0.09, rev: 0.7 }));
     noise(0.7, { vol: 0.06, freq: 900, q: 1, slide: 6, delay: 0.1, rev: 0.6 });
   },
+  /* 74절: 완벽한 보스전 — 쓰러지는 소리 위로 반짝이는 높은 방울 넷 */
+  perfect() {
+    if (!ready('perfect', 500)) return;
+    [1568, 1976, 2349, 3136].forEach((f, i) => tone(f, i === 3 ? 0.7 : 0.12, { type: 'sine', vol: 0.07, delay: 0.3 + i * 0.08, rev: 0.6 }));
+  },
   /* 시너지: 두 가락이 3도로 함께 올라간다 */
   combo() {
     if (!ready('combo', 300)) return;

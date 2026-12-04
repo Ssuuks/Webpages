@@ -212,7 +212,7 @@ export const PETS = {
   newt: {
     name: '불도롱뇽', biome: 'lava', fx: 'cheer', p: [0.1, 0.5], color: '#FF8A3C',
     line: '꼬리 불꽃이 활활, 기운 내!',
-    fxName: '기운 내', text: (lv) => `좀비를 처치할 때 ${pp('newt', lv)}% 확률로 영웅 게이지가 30% 더 차요(무한모드 개편 판은 20%, 한 번 차면 4초 쉬어요)`,
+    fxName: '기운 내', text: (lv) => `영웅 스킬이 ${Math.round(3 * pp('newt', lv))}% 더 오래 가고, 좀비를 처치할 때 ${pp('newt', lv)}% 확률로 영웅 게이지가 30% 더 차요(무한모드는 스킬 길이 그대로 · 개편 판은 게이지 20%, 한 번 차면 4초 쉬어요)`,
   },
   puppy: {
     name: '풍선 강아지', biome: 'park', fx: 'coin', p: [0.05, 0.25], color: '#FF9FD0',
@@ -383,7 +383,7 @@ export const OBSTACLE_IDS = Object.keys(OBSTACLES);
    - drum 진격 북: 보스전에 들어가면 영웅 게이지 가득, 보스전 동안 특수병 쿨다운 ×cd · charge 폭약 배낭: 벽·장갑문이 무너지면 둘레 r m 좀비에게 그 벽 최대 체력 × v
    - ladder 사다리: 구간마다 한 번 칸막이·갈림길 분리대를 넘는다 · lucky 행운의 동전: 행운 길 p로 잦아지고 상자가 한 단계 위로(대는 병력 +big 더)
    - manual 훈련 교본: 같은 대상(탄·특수병·총 Lv)을 every번 고를 때마다 한 레벨 더 */
-const LANES_LUCK_P = 0.35;   // core LANES.luckP(행운 길 기본 확률 — 행운의 동전 글에만, tests/endgame.mjs가 같은지 본다)
+const LANES_LUCK_P = 0.2;   // 74절: 0.35 → 0.2   // core LANES.luckP(행운 길 기본 확률 — 행운의 동전 글에만, tests/endgame.mjs가 같은지 본다)
 export const RELICS = {
   compass: { name: '나침반', kings: 0, tribe: 'luck', ahead: 45, v: 1.5, v2: 2.5, text: () => `갈림길 상자 속이 ${RELICS.compass.ahead}m 앞에서 보이고, 위험한 쪽 상자 병사 ×${RELICS.compass.v2}`, cost: () => '' },
   dice: { name: '재굴림 주사위', kings: 0, tribe: 'build', n: 3, king: 1, text: () => `다시 뽑기를 지금 ${RELICS.dice.n}번, 대왕마다 ${1 + RELICS.dice.king}번 더(10구간마다 채울 때도 ${RELICS.dice.n}번 더)`, cost: () => '' },
@@ -433,7 +433,7 @@ export const MUTATIONS = {   // 79절(66.7): 숫자 변이 다섯을 보이는 �
   fog: { name: '독안개', v: [0.055, 0.075], text: (lv) => `길 가장자리(가운데에서 ${FOG_X}m 밖)에서 병력이 초당 ${apc(MUTATIONS.fog.v[lv - 1])}% 줄어요 — 의무병 Lv3 ‘방역’이 한 단계 막아요` },
   sawroad: { name: '톱날 길', n: [2, 3], text: (lv) => `게이트 앞에 톱날 줄 ${MUTATIONS.sawroad.n[lv - 1]}개 더 — 방패막 · 좀비 끌기가 잘 막아요` },
   hurry: { name: '급한 길', v: [0.2, 0.35], text: (lv) => `가속 발판 배수 +${MUTATIONS.hurry.v[lv - 1]} — 발판에 오르기 전에 자리를 잡아요` },
-  night: { name: '밤길', text: () => '갈림길의 위험한 쪽과 게이트 숫자가 늦게 보여요 — 칸 색을 보고 미리 골라요' },
+  night: { name: '밤길', text: () => '갈림길의 위험한 쪽과 벽 · 장갑문 숫자가 가까이 가야 보여요 — 게이트 숫자는 그대로 보여요' },
   thieves: { name: '도둑 떼', n: [2, 3], text: (lv) => `게이트 도둑 ${MUTATIONS.thieves.n[lv - 1]}마리 더 — 저격 · 관통이 잘 막아요` },
   rollroad: { name: '굴림 길', n: [2, 3], text: (lv) => `굴러오는 드럼통 ${MUTATIONS.rollroad.n[lv - 1]}개 더 — 쏘아 무리 속에서 터뜨려요` },
   fireroad: { name: '불길', n: [2, 3], text: (lv) => `길의 불 ${MUTATIONS.fireroad.n[lv - 1]}개 더 — 얼음은 녹고 드럼통은 터져요` },
@@ -491,7 +491,8 @@ export const BUILD = {
   spCrate: 0.1,   // 58절: 0.3 → 0.1(저격류는 장애물에 작게 — 사람 판 저격수 Lv16 한 발이 상자를 바로 녹였다)   // 37절: 개편 판 저격수가 상자·철창을 칠 때 몫(저격은 한 발이 커서 그대로면 상자가 바로 녹는다)
   rocket: { cd: 0.6, speed: 55, wallZ: 26, wall: 1.5, crate: 1.5, twin: 0.6, fire: { w: 1, T: 1.2, d: 0.25 } },   // fire: 불씨 로켓(Lv10)의 불 지대 — 폭 반경×w, T초, 초당 로켓 피해×d(34절: 예전 1.6·2·0.4)   // twin: Lv5 쌍발의 둘째 로켓 피해 몫(33절 — 예전 1)   // 64절: wall 3 → 1.5(Lv5 로켓병이 벽에 분대 화력의 3.6배 → 1.8배 — 단단한 벽이 0.5초에 녹았다)
   wall: { from: 6, cut: 0.6, lo: 0.05 },   // cut 0.5 → 0.6(20.1 뒤 — 25구간~ 벽 파괴율이 40%로 내려갔다)
-  bossHp: { from: 7, k: 0, max: 2.5, king: 1.5 },   // king: 대왕 체력 ×(23.4 — 문턱 셋을 지나며 특수 패턴 넷을 다 보여 주려면 대왕전 12~18초가 필요하다)   // 개편 판 보스 체력 덧배수 = min(max, 1 + k × (구간 − from + 1)). 보스전이 3초 안팎(후반 0.5초)으로 끝났던 진짜 까닭은 18구간쯤부터 골든 패스가 무너진 것(20.1) — 고친 뒤 보스전이 6~12초라 k = 0(손잡이만 남김)
+  perfect: 0.5, close: 1 / 3,   // 74절: 완벽한 보스전(한 명도 안 잃음)이면 그 보스 코인 × perfect 더 · 아슬아슬 = 병력이 들어선 때의 close 아래로 줄고도 잡았다(붙기만 한 것은 처음 판의 2/3가 그래서 안 센다)
+  bossHp: { from: 7, base: 1.8, k: 0.25, max: 5, king: 1.5, hard: 1.15 },   // 74절: 7구간부터 ×1.8 + 구간마다 0.25(20구간부터 ×5) · 정예 ×1.15 · 대왕 ×1.5 — 보스 체력 = 골든 패스 화력 × 12~14초 × 이 배수(빌드가 골든 패스의 3~4배라 7~23구간 보스전이 3초였다)   // king: 대왕 체력 ×(23.4 — 문턱 셋을 지나며 특수 패턴 넷을 다 보여 주려면 대왕전 12~18초가 필요하다)   // 개편 판 보스 체력 덧배수 = min(max, 1 + k × (구간 − from + 1)). 보스전이 3초 안팎(후반 0.5초)으로 끝났던 진짜 까닭은 18구간쯤부터 골든 패스가 무너진 것(20.1) — 고친 뒤 보스전이 6~12초라 k = 0(손잡이만 남김)
   narrow: 1.4,          // 개편 판 분대 몸 반지름 상한(보통 2.4 — 몸 폭 4.8m가 세 칸 길(3.3m)에 안 들어갔다. 1.4면 맞는 폭 ±1.28m — ENDGAME.md 20.2)
   bossPat: { order: ['slam', 'volley', 'line', 'charge', 'wide'], phase: [0.75, 0.5, 0.25], calm: 0.8, first: 0.2, stagger: 0.6, slam2: 1.25, cdFloor: 0.6 },   // 보스 패턴 배정(ENDGAME.md 23절): 1바퀴 순서(order) · 대왕 문턱(phase — 체력 비율) · 문턱 뒤 숨 고르기 calm초 · 새 패턴은 그 뒤 first초 · 두 특수 패턴은 stagger초 안에 함께 시작하지 않는다 · 둘이 켜지면 바탕 내려찍기 간격 ×slam2 · 다시 쓰기 하한 = 원래 cd × cdFloor   // 보스 패턴 수(BOSS_PAT)   // 개편 판 벽·장갑문 체력 ×(위협 배수 / from구간의 위협 배수)^−cut(lo 아래로는 안 내려간다) — 위협 곡선을 덜 따라간다(ENDGAME.md 20절)   // 개편 판 로켓병(ENDGAME.md 20절): 간격 ×cd, 날아가는 속도(m/s — 보통 30), 분대 통로를 막은 벽이 wallZ m 안이면 무리보다 먼저, 벽·장갑문 피해 ×wall
   spBack: 0.5,          // 쓰러진 특수병은 다음 구간에 이 몫의 레벨로 돌아온다(내림, 최소 Lv1)
@@ -546,6 +547,51 @@ export const BOSS_PAT_UPTEXT = {
   charge: { 1: '더 자주 뛰어들어요', 2: '더 멀리 뛰어들어요' },
   wide: { 1: '내려찍을 때마다 두 칸을 넓게', 2: '넓게 찍은 뒤 안전 칸이 반대쪽으로 옮겨 한 번 더' },
 };
+/* 72절: 2회차가 가르치는 개편 판(무한모드)의 것 — 2회차의 그 레벨 L에서 처음 나오고(그 레벨에 반드시 한 번 · 45m 앞에서 이름과 한 줄),
+   그 레벨을 깨면 무한모드에도 나온다(store.learnedOf). 2회차를 다 깨면 무한모드는 예전 그대로, 2회차 레벨은 배운 것을 섞어 쓰고 3회차부터는 다 섞는다.
+   길의 것(road)은 보통 레벨(쉼 L%5 = 1 · 어려움 · 매우 어려움 빼고)에 하나씩, 보스 패턴(boss)은 보스 레벨(5의 배수)에 하나씩 — 무한모드에서 처음 나오는 구간 순서.
+   72.2 C 표에서 쉼 레벨(L11 · 26 · 31)에 걸린 셋을 보통 레벨로 옮기고 빠져 있던 도약 좀비 · 게이트 도둑을 넣었다(72.5) */
+export const LEARN = {
+  drum: { L: 2, name: '폭발 드럼통', text: () => OBSTACLES.drum.text() },
+  fork: { L: 3, name: '갈림길', text: () => '벽 숫자를 보고 골라요 — 위험한 쪽엔 보상 상자, 들어가면 옆으로 못 넘어가요' },
+  door: { L: 4, name: '장갑문', text: () => OBSTACLES.door.text() },
+  gaunt: { L: 7, name: '함정 길', text: () => '톱날 사이를 지나면 바로 세 칸 게이트 — 톱날은 좀비도 베어요(끌고 가면 갈려요)' },
+  pad: { L: 8, name: '가속 발판', text: () => '밟으면 한동안 앞으로 빨라져요(옆 빠르기는 그대로) — 오르기 전에 자리를 잡아요' },
+  bomb: { L: 9, name: '자폭 좀비', text: () => '닿으면 터져요. 쏘아 쓰러뜨리면 둘레 좀비를 함께 치지만, 바로 앞이면 병력도 잃어요 — 멀리서 쏴요' },
+  shield: { L: 12, name: '방패 정예', text: () => OBSTACLES.shield.text() },
+  roll: { L: 13, name: '굴러오는 드럼통', text: () => '드럼통이 분대 쪽으로 굴러와요 — 무리 속에서 쏘아 터뜨려요' },
+  rush: { L: 14, name: '가속 몰이', text: () => '보스 앞 게이트 줄이 가속 발판 위로 촘촘히 몰려와요 — 줄마다 옆 칸까지만 옮겨요' },
+  cart: { L: 17, name: '수레 좀비', text: () => '등에 드럼통을 진 좀비 — 쓰러지거나 닿으면 터져요(둘레 좀비도)' },
+  fire: { L: 18, name: '길의 불', text: () => '밟으면 병력이 타요 — 좀비도 타고, 얼음은 녹고, 드럼통은 터져요' },
+  maze: { L: 19, name: '칸막이 미로', text: () => '칸막이로 세 칸 — 열린 곳(초록)에서만 옆 칸으로, 토막 끝마다 칸마다 게이트' },
+  leap: { L: 22, name: '도약 좀비', text: () => '가까이 오면 웅크렸다가 분대 쪽으로 뛰어들어요 — 웅크릴 때 옆으로' },
+  heal: { L: 23, name: '치유 좀비', text: () => '둘레 좀비의 체력을 채워요 — 먼저 쏴요' },
+  rock: { L: 24, name: '낙석', text: () => '그림자가 생기면 곧 돌이 떨어져요 — 옆 칸으로(거구 · 드럼통도 깔려요)' },
+  hide: { L: 27, name: '늦게 보이는 길', text: () => '갈림길 위험한 쪽 숫자가 가까이 가야 보여요 — 대신 보상이 커요' },
+  luck: { L: 28, name: '행운 길', text: () => '세 칸 끝 ? 상자 셋(꽝 · 중 · 대) — 하나만 열려요' },
+  firez: { L: 29, name: '불 좀비', text: () => '걸어오며 뒤에 불을 남겨요(쓰러진 자리에도) — 불길 옆으로' },
+  thief: { L: 32, name: '게이트 도둑', text: () => '가장 좋은 덧셈 칸 앞에 서서 칸을 빨아 먹어요 — 다가가기 전에 쏴요' },
+  shutter: { L: 33, name: '셔터', text: () => '한 칸을 막은 장갑문이 잠깐씩 열려요 — 열릴 때 지나가거나 부숴요' },
+  mole: { L: 34, name: '땅굴 좀비', text: () => '땅속으로 곧게 기어 와요(땅속에선 폭발만 들어요) — 흙이 들썩이면 비켜요' },
+  mine: { L: 37, name: '지뢰 줄', text: () => '길을 가로지르는 지뢰 줄, 빈틈은 하나 — 좀비가 먼저 밟거나 폭발에 터져요' },
+  wind: { L: 38, name: '옆바람 판', text: () => '길 전체를 옆으로 밀어요 — 바람 반대쪽으로 버텨요' },
+  cannon: { L: 39, name: '대포 좀비', text: () => '멀리서 포탄을 쏴요 — 빨간 고리가 생긴 자리에서 비켜요' },
+  overlap: { L: 42, name: '겹침', text: () => '함정 둘이 맞물려 나와요 — 불 + 드럼통 · 지뢰 + 무리 · 바람 + 톱날 · 셔터 + 수레 · 낙석 + 도둑' },
+  ice: { L: 43, name: '얼음 좀비', text: () => '총알이 덜 들고, 쓰러지면 둘레 좀비를 얼려 느리게 해요 — 얼어붙은 좀비는 폭발에 깨져요' },
+  volley: { L: 5, boss: true, name: BOSS_PAT.volley.name, text: () => BOSS_PAT.volley.text() },
+  charge: { L: 10, boss: true, name: BOSS_PAT.charge.name, text: () => BOSS_PAT.charge.text() },
+  line: { L: 15, boss: true, name: BOSS_PAT.line.name, text: () => BOSS_PAT.line.text() },
+  wide: { L: 20, boss: true, name: BOSS_PAT.wide.name, text: () => BOSS_PAT.wide.text() },
+  double: { L: 25, boss: true, name: BOSS_PAT.double.name, text: () => BOSS_PAT_UPTEXT.slam[1] },
+  king: { L: 30, boss: true, name: '대왕 문턱', text: () => '체력 3/4 · 1/2 · 1/4마다 숨을 고르고 패턴을 바꿔요 — 숨 고를 때가 기회' },
+  drumroll: { L: 35, boss: true, name: BOSS_PAT.drumroll.name, text: () => BOSS_PAT.drumroll.text() },
+  firespray: { L: 40, boss: true, name: BOSS_PAT.firespray.name, text: () => BOSS_PAT.firespray.text() },
+};
+export const LEARN_IDS = Object.keys(LEARN);
+/* 72절: 적 변이가 쓰는 것(그것을 배우기 전에는 그 변이가 안 나온다 — 무리 · 독안개 · 겹벽 · 톱날 길은 1회차가 가르친 것만 쓴다) */
+export const MUT_NEED = { armor: 'shield', rush: 'leap', rage: 'volley', hurry: 'pad', night: 'hide', thieves: 'thief', rollroad: 'roll', fireroad: 'fire', minefield: 'mine', tunnel: 'mole' };
+/* 2회차 레벨 L에서 새로 배우는 것(없으면 null) */
+export const learnAtLevel = (L) => LEARN_IDS.find((id) => LEARN[id].L === L) || null;
 /* 각성·숙련 배수(개편 판 — 18.4): Lv5까지 1, Lv6~10은 레벨마다 +15%(Lv10에 2차 진화), Lv10 위(숙련)는 레벨마다 +10% 더(BUILD.mastery — 21.10) — 곱하지 않고 더한다 */
 /* 75절(66.6) 레벨 접기 — 개편 판: 카드 한 장이 표의 레벨을 FOLD 차례로 올린다(새 Lv1 · 2 · 3(진화) · 4 · 5 · 6(2차 진화) = 표 Lv1 · 3 · 5 · 7 · 8 · 10, 그 위는 +1).
    표 · 식은 그대로라 능력의 순서와 Lv5 · Lv10의 값이 안 바뀌고, 한 장의 몫만 커진다(Lv1 → 2차 진화가 카드 아홉 장 → 다섯 장). 화면은 lvShow로 새 레벨을 보인다 */
@@ -563,6 +609,10 @@ export const awk = (l) => 1 + BUILD.awk * (Math.min(Math.max(l, 5), 10) - 5) + B
 export const FX_CHAIN = 0.5;      // 작렬 Lv5: 터지는 좀비가 둘레에 주는 몫(그 좀비 체력의 이만큼) — 측정으로 0.3 → 0.5
 export const FX_HEAT = 3;         // 속사 Lv5: 이 초 동안 계속 쏘면 과열
 export const FX_FREEZE = { after: 3, T: 1 };   // 빙결 Lv10: 느려진 채 after초가 지나면 T초 얼어붙는다
+/* 91절: 빙결탄에 맞은 보스(개편 판) — 걸음과 공격 간격(내려찍기 · 특수 패턴 다시 쓰기)이 느려지는 몫의 k배만큼 느려진다(예고 길이는 그대로) */
+export const FROST_BOSS = { k: 0.5 };
+/* 91절: 관통 · 빙결 Lv3+의 보스 피해 몫(× 각성 배수 a) — 둘은 보스전에 더하는 것이 없어 속사(보스 ×1.3a) · 작렬보다 1~3구간 짧았다 */
+export const FX_BOSS = { pierce: 0.3, frost: 0.6 };
 /* 넘침 전환(ENDGAME.md 21.10) [초안]: 상한에 닿은 넘친 몫(over — 그 값의 단위)을 다음 효과로 바꾸는 비율.
    관통: 뒤 몫 100% 넘친 1당 뚫을수록 +ramp·벽 ×+wall / 작렬: 반경이 각성으로 (1 + grow·(a−1))배 커지다 rMax m에서 멈추고 넘친 1m당 둘레 +splash·유폭 +chain /
    속사: 쏘는 속도가 각성으로 커지다 rMax배에서 멈추고 넘친 1당 피해 +dmg·과열 +heat / 빙결: 느려짐·잃는 병사 감소가 넘친 1당 느려지는 시간 +T초(tMax까지), 그 위 1초당 얼음 폭탄(제 체력의 shatter) */
@@ -631,12 +681,12 @@ function fx2Base(id, lv) {
   const l = Math.min(BUILD.evo, Math.max(1, lv | 0));
   const e = v.a > 1 ? `레벨 보너스 +${apc(v.a - 1)}% · ` : '';   // 36절: 진화 이름을 빼고 효과만(아래 글이 진화가 하는 일을 쓴다)
   const mx = v.over > 0 ? '(최대)' : '';   // 넘침 전환(21.10): 상한에 닿은 값에 '(최대)' — 넘친 몫은 다음 효과로 간다
-  if (v.pierce) return e + `뒤의 좀비 ${v.n > 2 ? '일직선 전부' : v.n === 2 ? '둘' : '하나'}에 ${apc(v.pierce)}%${mx}${v.wall > 1 ? ` · 벽·장갑문 +${apc(v.wall - 1)}%` : ''}${v.ramp ? ` · 뚫을 때마다 다음 +${apc(v.ramp)}%` : ''}`;
+  if (v.pierce) return e + `뒤의 좀비 ${v.n > 2 ? '일직선 전부' : v.n === 2 ? '둘' : '하나'}에 ${apc(v.pierce)}%${mx}${v.wall > 1 ? ` · 벽·장갑문 +${apc(v.wall - 1)}%` : ''}${v.ramp ? ` · 뚫을 때마다 다음 +${apc(v.ramp)}%` : ''}${l >= 3 ? ` · 보스 피해 +${apc(FX_BOSS.pierce * v.a)}%` : ''}`;
   if (v.splash) return e + `둘레 ${v.r}m${v.r >= OVER.burst.rMax ? '(최대)' : ''}에 ${apc(v.splash)}%${v.chain ? ` · 처치된 좀비도 터져요(${apc(v.chain)}%)` : ''}`;
   if (v.chain) return e + `맞은 좀비에서 ${v.r}m 안 ${v.n}마리까지 ${apc(v.chain)}%${mx} 튀어요${v.conduct ? ' · 사슬이 덧셈 칸에도 튀어 올려요' : ''}`;
   if (v.dot) return e + `맞을 때마다 부식 1겹(${v.T}초 · 최대 ${v.max}겹${v.over > 0 ? '(최대)' : ''}) — 겹마다 초당 총알 피해의 ${apc(v.dot * 10) / 10}%${v.wall > 1 ? ' · 벽·장갑문 부식 ×2' : ''}${v.arm ? ' · 장갑·방패도 제 피해' : ''}${v.melt ? ` · 15겹 쌓인 벽은 체력 ${apc(FX_NEW.acid.melt)}% 아래면 무너져요 · 보스는 겹마다 총알 피해 +${apc(FX_NEW.acid.boss)}%` : ''}`;
   if (v.p) return e + `잡은 좀비의 ${Math.round(v.p * 1000) / 10}%${mx}가 사람으로 돌아와 합류(한 명 = 구간 기준 병력의 ${FX_NEW.cure.unit * 100}% · 구간마다 ${apc(v.cap)}%까지)${v.gate > 1 ? ` · 덧셈 칸 쏘아 올리는 폭 +${apc(v.gate - 1)}%` : ''}${v.brute > 1 ? ` · 거구는 ×${v.brute}` : ''}${v.mass ? ' · 보스 졸개도 · 보스를 잡으면 그 구간 치료의 50% 더' : ''}`;
-  if (v.slow) return e + `${v.T}초${v.T >= OVER.frost.tMax ? '(최대)' : ''} 동안 ${apc(v.slow)}%${v.slow >= 0.85 ? '(최대)' : ''} 느리게${v.loss < 1 ? ` · 느려진 좀비에게 잃는 병사 −${apc(1 - v.loss)}%` : ''}${v.spread ? ' · 느려진 좀비가 죽으면 둘레도 느려져요' : ''}${v.shatter ? ` · 느려진 좀비가 닿으면 터져요(제 체력의 ${apc(v.shatter)}%)` : ''}`;
+  if (v.slow) return e + `${v.T}초${v.T >= OVER.frost.tMax ? '(최대)' : ''} 동안 ${apc(v.slow)}%${v.slow >= 0.85 ? '(최대)' : ''} 느리게${v.loss < 1 ? ` · 느려진 좀비에게 잃는 병사 −${apc(1 - v.loss)}%` : ''}${v.spread ? ' · 느려진 좀비가 죽으면 둘레도 느려져요' : ''}${v.shatter ? ` · 느려진 좀비가 닿으면 터져요(제 체력의 ${apc(v.shatter)}%)` : ''} · 보스도 걸음과 공격이 ${apc(FROST_BOSS.k * v.slow)}% 느려져요${l >= 3 ? ` · 느려진 보스는 피해 +${apc(FX_BOSS.frost * v.a)}%` : ''}`;
   return e + `총알 피해 +${apc(v.dmg - 1)}%${l >= 2 ? ` · 쏘는 속도 +${apc(v.rate - 1)}%${mx}` : ''}${v.boss > 1 ? ` · 보스 +${apc(v.boss - 1)}%` : ''}${v.heat > 1 ? ` · ${FX_HEAT}초 계속 쏘면 과열 ×${v.heat}` : ''}`;
 }
 /* 총 종류(개편 판 — ENDGAME.md 21절): 소총(rifle) · 산탄총(shotgun) · 저격총(marksman — 특수병 저격수 sniper와 id를 가른다). 출격 때 고르고(별로 연다 — stars), 판 안에서는 다른 총이 든 무기 상자를 열면 다음 보스 뒤에 바꿀지 고른다.
@@ -774,7 +824,7 @@ export const SP_EVO2 = {
   medic: { name: '마지막 응급', v: 0.5, text: () => `Lv6: 구간마다 한 번, 전멸 직전에 그 구간 바닥선의 ${apc(SP_EVO2.medic.v)}%로 돌아와요` },
 };
 export const SP_EVO = {
-  sniper: { name: '거물 사냥', v: 3, cap: 0.5, text: () => `Lv3: 보스·정예·거구·독침 좀비에게 저격 위력 ×${SP_EVO.sniper.v}, 보스전 추가 피해 한도 +${apc(SP_EVO.sniper.cap)}%` },
+  sniper: { name: '거물 사냥', v: 3, cap: 1, text: () => `Lv3: 보스·정예·거구·독침 좀비에게 저격 위력 ×${SP_EVO.sniper.v}, 보스전 추가 피해 한도 +${apc(SP_EVO.sniper.cap)}%` },
   rocket: { name: '쌍발', text: () => 'Lv3: 한 번에 로켓 2발을 쏴요' },
   flame: { name: '불바다', v: 2, text: () => `Lv3: 불 지대 길이 ×${SP_EVO.flame.v}` },
   medic: { name: '방역', pool: 0.5, text: () => `Lv3: 독을 막아요 — 독안개를 한 단계 낮게(1단계는 안 받아요), 오염 웅덩이에 잃는 병사 −${apc(1 - SP_EVO.medic.pool)}%` },   // 58절: 독(독안개 · 오염 웅덩이)에만 — 55절에는 변이 여섯 모두 한 단계 낮게   // 55절: 예전 '소생'(되살림 +30%p)

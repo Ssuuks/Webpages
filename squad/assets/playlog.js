@@ -14,6 +14,23 @@ export const LOSS_NAME = {
   fire: '길의 불 · 보스 불', rock: '낙석', mine: '지뢰', mole: '땅굴 좀비', 'spit:shell': '대포 포탄',   // 90절: 함정 · 적 묶음(78 · 81 · 83절)
 };
 const r1 = (x) => Math.round(x * 10) / 10;
+const rmap = (m) => { const o = {}; for (const [k, v] of Object.entries(m || {})) if (v > 0) o[k] = Math.round(v); return o; };
+/* 73절(기록 v3): core stats.x의 자세한 몫을 기록 칸으로 — 자리별(at) · 출처 × 과녁(dmgT) · 흐름(tl). 수는 반올림 */
+function detailOf(st) {
+  const X = st && st.x;
+  if (!X) return null;
+  const at = {};
+  for (const [w, a] of Object.entries(X.at || {})) {
+    const o = { t0: a.t0, t1: a.t1 };
+    for (const k of ['lost', 'gain', 'dmg', 'hit']) { const m = rmap(a[k]); if (Object.keys(m).length) o[k] = m; }
+    if (a.kill) o.kill = a.kill;
+    at[w] = o;
+  }
+  const dmgT = {};
+  for (const [k, m] of Object.entries(X.dmgT || {})) { const r = rmap(m); if (Object.keys(r).length) dmgT[k] = r; }
+  return { at, dmgT, tl: (X.tl || []).map((r) => r.slice()) };
+}
+export const LOG_DETAIL_KEEP = 30;   // 이 기기에는 마지막 30판만 자세한 몫(x)을 둔다(저장 공간)
 
 /* 끝난 판 s(core 상태)에서 기록 한 줄 */
 export function entryOf(s, o = {}) {
@@ -34,7 +51,7 @@ export function entryOf(s, o = {}) {
   const segs = Array.isArray(st.segs) ? st.segs.map((r) => r.slice()) : [];
   if (e && st.cur && (st.cur.lost || st.cur.gate || st.cur.nb)) segs.push([e.seg, st.cur.nb | 0, -1, Math.round(st.cur.lost || 0), Math.round(st.cur.gate || 0)]);   // 끝난 구간(보스를 못 잡았으면 보스전 초 −1)
   return {
-    fmt: 2,
+    fmt: 3,
     v: o.ver || '', sim: o.sim || 0, at: o.at || Date.now(),
     mode: e ? 'endless' : 'campaign',
     L: e ? 0 : s.L, cycle: o.cycle || 1, won: s.phase === 'won',
@@ -49,6 +66,9 @@ export function entryOf(s, o = {}) {
     sup: o.sup || null, quit: !!o.quit,
     dmg: share, kills: { ...(st.kb || {}) }, lost,
     death: st.death || null,
+    ...(e && e.bld ? { perfect: e.perfect | 0, close: e.close | 0 } : {}),   // 74절: 완벽한 · 아슬아슬한 보스전 수
+    ...(o.wall ? { wall: o.wall } : {}), ...(o.bot ? { bot: true } : {}),   // 73절: 실제로 든 초(판 · 카드 고르기) · 자동 조종 판
+    ...(detailOf(st) ? { x: detailOf(st) } : {}),
   };
 }
 
@@ -59,6 +79,7 @@ export function addLog(entry, ls = globalThis.localStorage) {
   const a = loadLog(ls);
   a.push(entry);
   while (a.length > LOG_MAX) a.shift();
+  for (let i = 0; i < a.length - LOG_DETAIL_KEEP; i++) if (a[i] && a[i].x) delete a[i].x;
   for (let tries = 0; tries < 4; tries++) {
     try { ls.setItem(LOG_KEY, JSON.stringify(a)); return a.length; } catch { a.splice(0, Math.ceil(a.length / 3)); }   // 저장 공간이 모자라면 오래된 것부터 덜어 낸다
   }

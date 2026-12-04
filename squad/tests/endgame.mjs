@@ -2725,48 +2725,107 @@ test('강화 값: 1~10단계는 그대로, 11단계부터는 열 단계마다 �
   for (let lv = 10; lv < 40; lv++) if (lv % 10) assert.ok(S.upgCost(lv) > S.upgCost(lv - 1));
 });
 
-test('회차 레벨: 배치는 1회차와 같은 흐름(같은 청크 계획), 숫자·체력은 회차의 힘만큼 크다', () => {
+test('회차 레벨: 배치는 1회차와 같은 흐름(72절 — 1회차 청크 계획에 무한모드의 청크를 바꿔 넣은 것), 숫자·체력은 회차의 힘만큼 크다', () => {
+  const SPECIAL = ['fork', 'gaunt', 'maze', 'luck', 'rush'];
   for (const L of [2, 9, 17, 33, 48]) {
     const a = C.prepareLevel(L);
     for (const c of [2, 3]) {
       const b = C.buildLevel(L, a.attempt, a.bare, c);
-      assert.deepEqual(b.plan, a.plan, `L${L} ${c}회차 청크 계획`);
+      // 끼운 청크(갈림길 · 함정 길 · 칸막이 · 행운 길 · 몰이)를 빼면 1회차 계획에서 보통 청크 몇을 덜어 낸 것(차례 그대로) — 보통 · 쉼 레벨은 수도 같다
+      const kept = b.plan.filter((k) => !SPECIAL.includes(k));
+      let i = 0;
+      for (const k of a.plan) if (i < kept.length && kept[i] === k) i++;
+      assert.equal(i, kept.length, `L${L} ${c}회차 청크 계획 ${b.plan} / 1회차 ${a.plan}`);
+      // 보통 · 쉼 레벨은 2회차에 청크 수도 같다(3회차는 앞 레벨에서 끼울 것이 보통 청크보다 많아 보통 청크 하나를 남기느라 조금 길 수 있다)
+      if (C.levelTag(L).tag === '' || C.levelTag(L).tag === 'rest') { if (c === 2) assert.equal(b.plan.length, a.plan.length, `L${L} 2회차 청크 수`); else assert.ok(b.plan.length <= a.plan.length + 2, `L${L} ${c}회차 청크 수`); }
+      assert.ok(!a.plan.some((k) => SPECIAL.includes(k)), '1회차는 그대로');
       assert.equal(b.cycle, c);
       assert.ok(b.rows[0].ng > a.rows[0].ng, '골든 패스는 회차의 시작 병력으로 출발한다');
       assert.equal(b.fireE, a.fireE + 10 * (c - 1));
     }
     assert.equal(a.cycle, undefined);
   }
-  // 회차 레벨은 따로 보정되어 보스가 더 세다
+  // 회차 레벨은 따로 보정되어 보스가 대체로 더 세다. 레벨마다는 길의 것(함정 · 새 적 — 72절)이 병력을 얼마나 깎느냐에 따라
+  // 경기장에 닿는 병력(arrive)이 달라 보스 체력도 오르내린다(2회차 L41 · 56은 1회차와 비슷하다) — 그래서 L1~60의 기하 평균으로 본다
+  const gm = (f) => Math.exp(Array.from({ length: S.CYCLE_LEVELS }, (_, i) => Math.log(f(i + 1))).reduce((x, y) => x + y, 0) / S.CYCLE_LEVELS);
+  const g21 = gm((L) => C.prepareLevel(L, 2).bossHp / C.prepareLevel(L).bossHp), g32 = gm((L) => C.prepareLevel(L, 3).bossHp / C.prepareLevel(L, 2).bossHp);
+  assert.ok(g21 > 1.5 && g32 > 1.2, `보스 체력 기하 평균 1→2회차 ×${g21.toFixed(2)} · 2→3회차 ×${g32.toFixed(2)}`);
   for (const L of [5, 20, 41, 60]) {
-    const a = C.prepareLevel(L);
     const b = C.prepareLevel(L, 2);
-    const c = C.prepareLevel(L, 3);
-    assert.ok(b.bossHp > a.bossHp * 1.2 && c.bossHp > b.bossHp, `L${L} 보스 ${a.bossHp} → ${b.bossHp} → ${c.bossHp}`);
-    assert.ok(b.par > 0 && b.helpStart > 0);
+    assert.ok(b.bossHp > 0 && b.par > 0 && b.helpStart > 0 && !b.failed, `L${L} 2회차 보정`);
+    assert.notEqual(b.bossHp, C.prepareLevel(L).bossHp, `L${L} 2회차는 따로 보정`);
     assert.equal(C.prepareLevel(L, 2), b, '같은 레벨은 캐시된 그 객체');
   }
 });
 
 test('회차 표(cyctable.js)는 실제 보정과 같다(1회차 표·규칙을 바꾸면 node squad/tools/cyctable.mjs 로 다시 만든다) — 표본', () => {
   assert.equal(CYC.sim, C.SIM);
-  for (const c of [2, 3]) {
+  for (const c of [2, 3, 4]) {
     assert.equal(Object.keys(CYC.cycles[c].levels).length, 60);
-    for (const L of c === 2 ? [3, 27, 40] : [12, 55]) {
-      const lv = C.calibrateLevel(L, C.CAL_TRIES, C.keepAttempt(L), c, false);
+    for (const L of c === 2 ? [3, 27, 40] : c === 3 ? [12, 55] : [33]) {
+      const lv = C.calibrateLevel(L, C.CAL_TRIES, C.cycKeep(L, c), c, false);
       for (const f of C.CAL_FIELDS) assert.deepEqual(lv[f], CYC.cycles[c].levels[L][f], `${c}회차 L${L} ${f}`);
     }
   }
 });
 
-test('표가 없는 회차(4회차부터)는 그 자리에서 보정된다 — 기준 봇은 그 회차의 기대 강화로 이긴다', () => {
-  for (const L of [1, 8, 25, 50]) {
-    const lv = C.prepareLevel(L, 4);
-    assert.ok(!lv.failed && lv.fast && lv.cycle === 4 && lv.bossHp > 0);
-    const s = C.newGame(lv, C.expectLoadout(L, 4));
-    while ((s.phase === 'run' || s.phase === 'arena') && s.tick < 15000) C.step(s, C.botInput(s));
-    assert.equal(s.phase, 'won', `4회차 L${L}`);
+test('72.7: 서 있기 검사를 넘긴 배치가 모두 벽이면 배치를 더 본다(WALL_TRIES) — 2회차 L56(쉼)은 처음 8배치에 벽만 남았다가 더 본 배치에서 두 검사를 다 넘는다', () => {
+  assert.ok(C.WALL_TRIES >= 1);
+  const lv = C.prepareLevel(56, 2);
+  assert.ok(lv.attempt >= C.CAL_TRIES && lv.attempt < C.CAL_TRIES + C.WALL_TRIES, `2회차 L56 배치 ${lv.attempt}`);
+  assert.equal(lv.qa, true, '서 있기만 해서는 못 이긴다');
+  const w = C.wallCheck(lv);
+  assert.ok(w && w.ok, `벽 검사: 집중한 사람 ${w && w.on} · 산만한 사람 ${w && w.sl3}`);
+  // 1 · 3회차 표는 처음 8배치 안(이 레벨들은 벽이 없었다 — 72.7은 벽만 남을 때만 배치를 더 본다)
+  for (const c of [1, 3]) for (const L of [8, 56]) assert.ok(C.prepareLevel(L, c).attempt < C.CAL_TRIES, `${c}회차 L${L}`);
+});
+
+test('회차의 별 셋 문턱(72.6): 2회차는 par의 95%, 3회차부터 100% — 별 둘 문턱과 1회차는 그대로', () => {
+  // 회차에서는 사람이 남기는 병력이 par에 더 가까워(이긴 판의 남은 병력 / par 중앙값 보통 1회차 0.79 · 3회차 0.91) 1회차 문턱이면 별 셋이 너무 흔하다
+  const par = 1000;
+  for (const tag of ['', 'rest', 'hard', 'super']) {
+    const g = (c) => C.starGoals(par, c > 1 ? { params: { tag }, cycle: c } : { params: { tag } });
+    assert.equal(g(1).three, Math.round(par * C.STARS[tag].three), `1회차 ${tag}`);
+    assert.equal(g(2).three, Math.round(par * C.STARS_CYC[2]), `2회차 ${tag}`);
+    for (const c of [3, 4, 9]) assert.equal(g(c).three, Math.round(par * C.STARS_CYC[3]), `${c}회차 ${tag}`);
+    for (const c of [1, 2, 3, 9]) assert.equal(g(c).two, Math.round(par * C.STARS[tag].two), `${c}회차 ${tag} 별 둘`);
   }
+  assert.ok(C.STARS_CYC[2] > C.STARS[''].three && C.STARS_CYC[3] >= C.STARS_CYC[2]);
+  // 판이 싣는 lv.cycle로 고른다(화면 · 결과가 쓰는 그 lv)
+  const lv = C.prepareLevel(12, 3);
+  assert.equal(C.starGoals(lv.par, lv).three, Math.max(3, Math.round(lv.par * C.STARS_CYC[3])));
+  assert.equal(C.starsFor(lv.par, Math.round(lv.par * 0.95), true, lv), 2, '3회차는 par의 95%면 별 둘');
+  assert.equal(C.starGoals(C.prepareLevel(12).par, C.prepareLevel(12)).three, Math.max(3, Math.round(C.prepareLevel(12).par * C.STARS[''].three)), '1회차 그대로');
+});
+
+test('4회차부터는 4회차 표(72.6 — 기대 강화가 최종 상한에서 멈추고 배치 · 대왕 패턴 순서도 3회차의 것이라 회차마다 같은 레벨), 표가 없으면 그 자리에서 보정된다', () => {
+  const fin = (lv, c) => {
+    const s = C.newGame(lv, C.expectLoadout(lv.L, c));
+    while ((s.phase === 'run' || s.phase === 'arena') && s.tick < 15000) C.step(s, C.botInput(s));
+    return [s.phase, s.tick, s.squad.n, C.stateHash(s)];
+  };
+  // 5 · 9회차 레벨 = 4회차 레벨(표의 칸 · 배치 · 판 — 다른 것은 lv.cycle뿐)
+  for (const L of [8, 30, 41]) {
+    const a = C.prepareLevel(L, 4), b = C.prepareLevel(L, 9);
+    assert.ok(!a.fast && !a.failed && a.cycle === 4 && b.cycle === 9 && a.bossHp > 0);
+    assert.deepEqual(a.attempt, CYC.cycles[C.CYC_TOP].levels[L].attempt);
+    for (const f of C.CAL_FIELDS) assert.deepEqual(b[f], a[f], `L${L} ${f}`);
+    assert.deepEqual(b.plan, a.plan);
+    assert.deepEqual(fin(b, 9), fin(a, 4), `L${L}: 9회차 판 = 4회차 판`);
+  }
+  // 배치는 3회차와 같다(숫자만 회차의 힘만큼)
+  for (const L of [12, 30, 47]) assert.equal(C.buildLevel(L, 1, false, 4).plan.join(), C.buildLevel(L, 1, false, 3).plan.join());
+  // 표에 4회차가 없으면 예전처럼 그 자리에서 보정 — 3회차 표의 배치를 먼저 보고, 기준 봇은 그 회차의 기대 강화로 이긴다
+  const T = C.cycTable();
+  try {
+    C.useCyc({ sim: T.sim, cycles: { 2: T.cycles[2], 3: T.cycles[3] } });
+    for (const L of [1, 8, 25, 50]) {
+      const lv = C.prepareLevel(L, 5);
+      assert.ok(!lv.failed && lv.fast && lv.cycle === 5 && lv.bossHp > 0);
+      assert.equal(C.cycKeep(L, 5), T.cycles[3].levels[L].attempt);
+      assert.equal(fin(lv, 5)[0], 'won', `5회차 L${L}(표 없음)`);
+    }
+  } finally { C.useCyc(T); }
 });
 
 test('회차 난이도(합격 기준): 2·3회차의 기대 강화를 단 사람 흉내 봇의 첫 시도 승률은 태그별로 1회차와 비슷하다(±5%p 목표, 표본 오차까지 ±13%p 안)', async (t) => {
@@ -2967,6 +3026,12 @@ test('펫 효과: 크리티컬 2배, 멀리 쏘기는 사거리 1.5배, 넓게 �
   const cheer = petRun(30, { id: 'newt', lv: 10 });
   const base = petRun(30, null);
   assert.ok(cheer.s.pet.procs > 0 && cheer.s.stats.heroUses >= base.s.stats.heroUses);
+  // 92절: 캠페인에서 불도롱뇽과 함께면 영웅 스킬이 발동 확률의 PET_CHEER_DUR배만큼 오래(만렙 50% → 2.5배)
+  const skT = (pet) => { const s = mk(pet); s.hero.charge = 1; for (let i = 0; i < 5 && !(s.hero.act > 0); i++) C.step(s, { dir: 0, tx: null, skill: true }); return s.hero.T; };
+  const dur = R.HEROES.mungchi.skill.dur;
+  assert.ok(Math.abs(skT(null) - dur) < 1e-9);
+  assert.ok(Math.abs(skT({ id: 'newt', lv: 10 }) - dur * (1 + C.PET_CHEER_DUR * R.petP('newt', 10))) < 1e-9);
+  assert.ok(Math.abs(skT({ id: 'fox', lv: 10 }) - dur) < 1e-9, '다른 펫은 그대로');
   // 줍줍: 판이 끝날 때 한 번 굴린다 — 터지면 코인 두 배
   let doubled = 0;
   for (let k = 0; k < 40; k++) {
@@ -3425,8 +3490,9 @@ test('캠페인 정예(SIM 10): L10까지는 없고, L11부터 오염 좀비, L2
   assert.ok(noSplit <= 0.1 * n2, `분열 좀비가 없는 레벨 ${noSplit}/${n2}`);
 });
 
-test('캠페인 정예(SIM 10): 배치는 SIM 9 그대로 — 정예를 끄고 만든 레벨과 견주면 졸개 몇의 표식·체력만 다르다(게이트·상자·톱날·적의 자리와 수는 같다). 2회차도', () => {
-  for (const [L, c] of [[11, 1], [14, 1], [21, 1], [27, 1], [30, 1], [38, 1], [45, 1], [52, 1], [60, 1], [75, 1], [110, 1], [12, 2], [40, 2], [33, 3]]) {
+test('캠페인 정예(SIM 10): 배치는 SIM 9 그대로 — 정예를 끄고 만든 레벨과 견주면 졸개 몇의 표식·체력만 다르다(게이트·상자·톱날·적의 자리와 수는 같다). 2회차도 — 72절 변이(자폭·도약…)도 정예가 아닌 졸개에서 고르므로 정예를 끄면 변이가 다른 졸개로 옮겨 갈 수 있다(그래도 졸개만)', () => {
+  const grunty = (o) => o.kind === 'grunt' || o.elite === 'bomb';   // 졸개에서 나온 적(자폭 좀비는 졸개를 질주 몸으로 바꾼다)
+  for (const [L, c] of [[11, 1], [14, 1], [21, 1], [27, 1], [30, 1], [38, 1], [45, 1], [52, 1], [60, 1], [75, 1], [110, 1], [12, 2], [40, 2], [55, 2], [33, 3], [45, 3], [50, 4]]) {
     const a = C.prepareLevel(L, c);
     const b = withoutElites(() => C.buildLevel(L, a.attempt, a.bare, c));
     const lab = `L${L} ${c}회차`;
@@ -3434,19 +3500,23 @@ test('캠페인 정예(SIM 10): 배치는 SIM 9 그대로 — 정예를 끄고 �
     assert.deepEqual(a.props, b.props, `${lab}: 벽·상자·철창`);
     assert.deepEqual(a.saws, b.saws, `${lab}: 톱날`);
     assert.deepEqual(a.golden, b.golden, `${lab}: 골든 패스`);
+    assert.deepEqual(a.pads, b.pads, `${lab}: 가속 발판`);
+    assert.deepEqual(a.marks, b.marks, `${lab}: 안내 자리`);
     assert.equal(a.arenaZ, b.arenaZ);
     assert.equal(a.foes.length, b.foes.length, `${lab}: 적 수`);
     let elites = 0;
     for (let i = 0; i < a.foes.length; i++) {
       const f = a.foes[i], g = b.foes[i];
-      assert.ok(f.id === g.id && f.kind === g.kind && f.x === g.x && f.z === g.z, `${lab}: 적 ${f.id}의 자리`);
-      assert.ok(!g.elite);
-      if (!f.elite) { assert.equal(f.hp, g.hp, `${lab}: 보통 적의 체력`); continue; }
-      elites++;
+      assert.ok(f.id === g.id && f.x === g.x && f.z === g.z, `${lab}: 적 ${f.id}의 자리`);
+      assert.ok(c > 1 ? !C.ELITE[g.elite] || g.fork : !g.elite, `${lab}: 정예를 끈 레벨에 정예(${g.elite})`);   // 갈림길 좀비 떼의 분열 좀비 둘은 떼의 한 몫(72절)
+      if (f.kind === g.kind && (f.elite || '') === (g.elite || '')) { assert.equal(f.hp, g.hp, `${lab}: 그대로인 적의 체력`); continue; }
+      // 여기부터 표식이 다른 적 — 옆에서 파고들지 않는 졸개만
+      assert.ok(grunty(f) && grunty(g) && !f.flank && !g.flank, `${lab}: 적 ${f.id} ${f.kind}/${f.elite} ↔ ${g.kind}/${g.elite}`);
       const E = C.ELITE[f.elite];
-      assert.equal(f.kind, 'grunt');
-      assert.ok(!f.flank, '옆에서 파고드는 졸개는 정예가 아니다');
-      assert.ok(f.hp >= g.hp && f.hp <= Math.round(g.hp * E.hp) + 1 && f.max === f.hp, `${lab}: 정예 체력 ${g.hp} → ${f.hp}(× ${E.hp}까지)`);
+      if (!E) { assert.ok(c > 1, `${lab}: 1회차는 정예만 다르다`); continue; }   // 72절: 변이가 옮겨 간 졸개
+      elites++;
+      assert.ok(f.kind === 'grunt' && f.max === f.hp, `${lab}: 정예 ${f.id}`);
+      if (!g.elite) assert.ok(f.hp >= g.hp && f.hp <= Math.round(g.hp * E.hp) + 1, `${lab}: 정예 체력 ${g.hp} → ${f.hp}(× ${E.hp}까지)`);
     }
     assert.ok(elites >= 1, `${lab}: 정예가 있다`);
   }
@@ -3769,11 +3839,11 @@ test('지형(개편 판): 늦게 보이는 길(13구간~, 벽·문 숫자가 가
   const seg = (seedN, k, terrain) => C.buildSegment(seedN, k, 5000, 0, 0, terrain ? { terrain: true } : null);
   const kinds = (lv) => lv.chunks.map((c) => c.kind);
   // 늦게 보이는 길: 13구간부터, 벽·문 갈림길에만(떼는 눈에 보여 가릴 것이 없다), 가려진 벽은 hide 표시
-  let hidden = 0, forks = 0;
-  for (let x = 1; x <= 40; x++) {
+  let hidden = 0, forks = 0;   // 74절: 떼가 아닌 갈림길의 hideP(0.5 → 0.25) — 시드 40 → 120(드물어진 만큼 더 본다)
+  for (let x = 1; x <= 120; x++) {
     const lv = seg(x, 13, true);
     for (const d of lv.divs || []) {
-      forks++;
+      if (d.kind !== 'horde') forks++;
       if (!d.hidden) continue;
       hidden++;
       assert.ok(d.kind !== 'horde', '떼 갈림길은 안 가린다');
@@ -3784,7 +3854,7 @@ test('지형(개편 판): 늦게 보이는 길(13구간~, 벽·문 숫자가 가
     assert.ok(!(seg(x, 12, true).divs || []).some((d) => d.hidden), '12구간 아래는 안 가린다');
     assert.ok(!(seg(x, 13, false).divs || []).some((d) => d.hidden), '개편 판이 아니면 안 가린다');
   }
-  assert.ok(hidden >= 6 && hidden < forks, `가려진 길 ${hidden}/${forks}`);
+  assert.ok(hidden >= 0.4 * R_TERRAIN.hideP * forks && hidden <= 1.8 * R_TERRAIN.hideP * forks, `가려진 길 ${hidden}/${forks}(떼 갈림길 빼고 · hideP ${R_TERRAIN.hideP})`);
   // 촘촘한 함정: 19구간부터 쉼 줄이 16m, 톱날 줄은 톱날이 둘 이상
   for (let x = 1; x <= 30; x++) {
     const a = seg(x, 19, true), b = seg(x, 18, true), c = seg(x, 19, false);
@@ -3810,8 +3880,8 @@ test('지형(개편 판): 늦게 보이는 길(13구간~, 벽·문 숫자가 가
   assert.equal((next(25).divs || []).length, 2, '25구간: 갈림길 둘');
   assert.equal((next(24).divs || []).length, 1);
   let h2 = 0;
-  for (let x = 1; x <= 30; x++) if ((next(14, (o) => { o.endless.seed = x; }).divs || []).some((d) => d.hidden)) h2++;
-  assert.ok(h2 >= 4, `이어 붙인 판에서 가려진 길 ${h2}/30`);
+  for (let x = 1; x <= 60; x++) if ((next(14, (o) => { o.endless.seed = x; }).divs || []).some((d) => d.hidden)) h2++;
+  assert.ok(h2 >= 2, `이어 붙인 판에서 가려진 길 ${h2}/60`);   // 74절: hideP 0.25(떼가 아닌 갈림길의 넷에 하나 — 구간의 1/8쯤)라 시드 30 → 60, 걸리는지만 본다(몫은 위에서)
   // 이어하기·해시: hide·hidden은 구간 상태에 실려 이어진다
   const hid = [...Array(40).keys()].map((x) => next(14, (o) => { o.endless.seed = x + 1; })).find((u) => (u.divs || []).some((d) => d.hidden));
   const rr = C.restore(JSON.parse(JSON.stringify(C.snapshot(hid))));
@@ -4307,7 +4377,12 @@ test('23절 — 보스 패턴 배정표(개편 판): 1~5구간은 order 순서�
   const H = R.BUILD.bossHp;
   assert.deepEqual([C.bldBossHp(1), C.bldBossHp(5)], [1, 1]);
   assert.equal(C.bldBossHp(6), H.king, '대왕 체력 ×king(23.4 — 대왕전 12~18초)');
-  assert.equal(C.bldBossHp(H.from + 4), Math.min(H.max, 1 + H.k * 5));
+  // 74절: from구간부터 base + k × (구간 − from), max에서 멈춘다 — 대왕 ×king · 정예(3구간째) ×hard
+  const curve = (k) => Math.min(H.max, (H.base || 1) + H.k * (k - H.from));
+  assert.ok(Math.abs(C.bldBossHp(H.from + 1) - curve(H.from + 1)) < 1e-9, '보통 보스');
+  assert.ok(Math.abs(C.bldBossHp(H.from + 2) - curve(H.from + 2) * (H.hard || 1)) < 1e-9, '정예(9구간)');
+  assert.ok(Math.abs(C.bldBossHp(12) - curve(12) * H.king) < 1e-9, '대왕(12구간)');
+  assert.ok(Math.abs(C.bldBossHp(200) - H.max) < 1e-9 && C.bldBossHp(H.from) > C.bldBossHp(H.from - 1), 'max에서 멈춘다 · from에서 오른다');
   // 이름표·안내창 아이콘(23.5): 패턴마다 도트 아이콘, 강화판은 '+'
   const fs = require_('node:fs');
   const main = fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8');
@@ -4352,6 +4427,7 @@ test('23.2 — 강화판: 독침 세례 범위(발 수·폭)·간격, 돌진 범
     const b = s.boss;
     b.hp = b.max = 1e12; b.all = [k]; b.pat = [k]; b.up = { [k]: up }; b.pcd = {}; b.seen = []; b.slam = null; b.slamCd = 99; b.summonCd = 99; b.vol = null; b.dash = null; b.king = 0; s.spits = []; s.squad.sp = [];
     s.foes.forEach((f) => { f.alive = false; });
+    if (s.endless.fx) delete s.endless.fx.frost;   // 91절: 빙결은 보스 간격을 늦춘다 — 패턴 간격만 보게 뺀다
     return s;
   };
   const V = R.BOSS_PAT, ROAD = C.ROAD, lw = (2 * ROAD) / 3;
@@ -4839,6 +4915,8 @@ test('빌드 세트의 균형(봇 — 합격 기준): 강화 30·집중한 사�
   };
   // 48절: 16 → 32판 — 지형이 어려워져 앞 구간 전멸이 늘자 16판으로는 흔들림이 컸다(같은 think가 시드 0~15 25.4 · 16~31 29.7)
   // 83절: 32 → 64판 — 정밀이 시드 0~31에서 띠 아래 0.5(11.3 · 띠 14.8~16.1), 32~63에서는 띠 안(정밀 11.4 · 폭발 11.7 · 탄막 13.4) — 32판 가장자리가 시드 흔들림이었다
+  // 91절: 관통 · 빙결에 보스 몫(FX_BOSS) · 빙결이 보스를 느리게(FROST_BOSS) · 거물 사냥 한도 +100% — 192판(시드 0~191): 탄막 13.5 → 14.0 · 폭발 13.0 → 14.0 · 정밀 11.1 → 12.9 · 한파 11.3 → 12.8 · think 13.9 → 15.4 · 아무거나 11.7 → 12.7.
+  //   이 64판: 탄막 15.1 · 폭발 16.0 · 정밀 15.5 · 한파 14.2(띠 아래끝 14.1에 0.1 — 탄 효과 하나만 붙인 판도 속사 14.2 · 작렬 13.0 · 관통 13.3 · 빙결 12.6으로 빙결이 가장 낮다). 표준오차는 64판 ±0.9 · 192판 ±0.5
   const run = (picker) => Promise.all(Array.from({ length: 64 }, (_, i) => POOL.run({ kind: 'call', module: url, fn: 'cardRun', args: [i, 'sloppy0.1', picker, BLD30, 50] })));
   const names = Object.keys(BUILDS);
   const rs = await Promise.all(names.map((k) => run(BUILDS[k])));
@@ -4847,6 +4925,7 @@ test('빌드 세트의 균형(봇 — 합격 기준): 강화 30·집중한 사�
   const lo = Math.min(m.barrage, m.blast), hi = Math.max(m.barrage, m.blast);
   for (const k of ['precise', 'frost']) assert.ok(m[k] >= lo - 3 && m[k] <= hi + 3, `${k}가 탄막·폭발 띠(${lo.toFixed(1)}~${hi.toFixed(1)}) ±3 밖 — ${msg}`);
   // 카드 등급 강화(4단계 ②)까지 넣은 뒤 think의 우위가 처음 기준(+3)으로 돌아왔다(16판 +5.2, 32판 1.06 → 28.1 vs 24.7) — 정식 기준으로 되돌린다
+  // 91절 뒤 이 64판 +2.8(192판은 +2.2 → +2.65로 오히려 벌어졌다 — 64판 표본의 흔들림)
   // 55절: 의무병을 좀비 · 보스 피해에만 주자 판이 짧아져(평균 26 → 16구간쯤) 카드 고르기의 차이도 줄었다 — +3은 정직하게 잰 값 그대로 todo로 두고(시드 0~31 +1.3 · 32~63 +1.0),
   // 아무거나보다는 늘 멀리 가야 한다(아래 줄은 그대로 합격 기준)
   assert.ok(m.think > m.random, `think가 아무거나보다 멀리 — ${msg}`);
@@ -5227,6 +5306,43 @@ test('39.7 — 별로 안 연 탄도 판 안 카드 후보(무게 fxLocked)(39.8
   assert.ok(R.BUILD.fxLocked > 0 && R.BUILD.fxLocked < 1);
 });
 
+test('73절 — 플레이 기록 v3: 자리별(구간 · 보스전 · 캠페인 25m) 시간 · 잃은 까닭 · 출처별 피해 · 쏜 과녁, 출처 × 과녁, 2초 흐름 — 이 기기엔 마지막 LOG_DETAIL_KEEP판만', () => {
+  const s = C.newEndless({ seed: 31, ...BLD });
+  const pol = makeBot('strong', 1031, { skill: true });
+  for (let g = 0; g < 400000 && s.endless.bosses < 2 && s.phase !== 'lost'; g++) { const of = C.offerOf(s); if (of) { C.pickCard(s, 0); continue; } C.step(s, pol(s)); }
+  const e = PL.entryOf(s, { ver: '9.9.9', sim: C.SIM, at: 1, wall: { play: 100, pick: 7 } });
+  const X = e.x;
+  assert.ok(X && X.at.s1 && X.at.s1b && X.at.s2b, Object.keys(X.at).join(','));
+  for (const w of ['s1', 's1b', 's2']) assert.ok(X.at[w].t1 >= X.at[w].t0, w);
+  assert.ok(X.at.s1.t1 <= X.at.s1b.t0 + 0.5, '달리기 뒤에 보스전');
+  assert.ok(X.at.s1b.dmg.gun > 0 && X.dmgT.gun.boss > 0 && X.dmgT.gun.grunt > 0, JSON.stringify(X.dmgT.gun));
+  assert.ok(X.at.s1.hit && X.at.s1.hit.gate > 0, '게이트에 쏜 피해');
+  const lostAt = Object.values(X.at).reduce((a, w) => a + Object.values(w.lost || {}).reduce((x, y) => x + y, 0), 0);
+  const lostAll = Object.values(e.lost).reduce((a, b) => a + b, 0);
+  assert.ok(Math.abs(lostAt - lostAll) <= Object.keys(X.at).length, `자리별 잃은 병력 ${lostAt} · 모두 ${lostAll}`);
+  assert.ok(X.tl.length > 10 && X.tl.every((r) => r.length === 4), '흐름');
+  assert.ok(X.tl[1][0] - X.tl[0][0] <= 3, '2초마다');
+  assert.deepEqual(e.wall, { play: 100, pick: 7 });
+  assert.ok(JSON.stringify(e).length < 200 * 1024, '문서 하나(256KiB 아래)');
+  // 흐름이 너무 길면 솎는다(간격 두 배) — 기록이 끝없이 커지지 않는다
+  const t = C.newEndless({ seed: 32, ...BLD }); t.stats.x = { at: {}, dmgT: {}, tl: Array.from({ length: 900 }, (_, i) => [i * 2, 0, 1, 0]), tlN: 900 };
+  for (let g = 0; g < 121; g++) C.step(t, { dir: 0 });
+  assert.ok(t.stats.x.tl.length <= 452 && t.stats.x.tlK === 2, `${t.stats.x.tl.length} ${t.stats.x.tlK}`);
+  // 캠페인: 25m 칸과 boss
+  const c = C.newGame(C.prepareLevel(3), {});
+  const cp = makeBot('strong', 7, { skill: true });
+  for (let g = 0; g < 60 * 240 && c.phase !== 'won' && c.phase !== 'lost'; g++) C.step(c, cp(c));
+  const ce = PL.entryOf(c, { ver: '9.9.9', at: 2 });
+  assert.ok(ce.x.at.z0 && Object.keys(ce.x.at).every((k) => /^(z\d+|boss)$/.test(k)), Object.keys(ce.x.at).join(','));
+  if (c.phase === 'won') assert.ok(ce.x.at.boss && ce.x.at.boss.dmg, '보스전');
+  // 저장: 마지막 LOG_DETAIL_KEEP판만 x를 둔다
+  const mem = { v: null, getItem() { return this.v; }, setItem(k, v) { this.v = v; }, removeItem() { this.v = null; } };
+  for (let i = 0; i < PL.LOG_DETAIL_KEEP + 5; i++) PL.addLog({ ...e, at: 10 + i }, mem);
+  const L = PL.loadLog(mem);
+  assert.equal(L.filter((r) => r.x).length, PL.LOG_DETAIL_KEEP);
+  assert.ok(L[L.length - 1].x && !L[0].x);
+});
+
 test('39.10 — 플레이 기록 v2: 떠난 특수병도 sp에, 탄 효과 출처를 나눠 센다, 변이·고른 카드·구간별 흐름·행운 상자', () => {
   const s = C.newEndless({ seed: 31, ...BLD });
   const pol = makeBot('strong', 1031, { skill: true });
@@ -5236,7 +5352,7 @@ test('39.10 — 플레이 기록 v2: 떠난 특수병도 sp에, 탄 효과 출�
   C.step(s, { dir: 0 });
   s.squad.sp = s.squad.sp.filter((m) => m.k !== 'sniper');
   const e = PL.entryOf(s, { ver: '9.9.9', sim: C.SIM, at: 1 });
-  assert.equal(e.fmt, 2);
+  assert.equal(e.fmt, 3);   // 73절: 기록 v3(자세한 몫 x)
   assert.ok(e.sp.sniper >= 4 && !e.spEnd.sniper, `떠난 저격수 ${JSON.stringify([e.sp, e.spEnd])}`);
   assert.ok(e.segs.length >= 3, `구간 기록 ${JSON.stringify(e.segs)}`);
   for (const r of e.segs.slice(0, 3)) { assert.equal(r.length, 5); assert.ok(r[1] > 0 && r[2] > 0, JSON.stringify(r)); }
@@ -6363,7 +6479,7 @@ test('79절 — 구조 변이: 방패 무리 · 도약 떼 · 분노한 보스(�
   if (ctl.pads && ctl.pads.length) assert.ok(Math.abs(hu.pads[0].mul - ctl.pads[0].mul - R.MUTATIONS.hurry.v[0]) < 1e-9, '급한 길');
   const nt = withMut(['night']);
   assert.ok((nt.divs || []).every((d) => d.hidden) && nt.props.filter((p) => p.kind === 'wall').every((p) => p.hide === true), '밤길');
-  assert.ok(nt.rows.filter((r) => r.src === 'gate').length > 0 && nt.rows.filter((r) => r.src === 'gate').every((r) => r.hide === true), '밤길 — 게이트 숫자도');
+  assert.ok(nt.rows.filter((r) => r.src === 'gate').length > 0 && nt.rows.filter((r) => r.src === 'gate').every((r) => !r.hide), '밤길 — 게이트 숫자는 그대로 보인다(74절)');
   // 분노한 보스: 보통 보스도 패턴 둘
   const rg = withMut(['rage']);
   assert.ok(C.bossPatsAt(rg, 2).length === 2 && C.bossPatsAt(ctl, 2).length === 1, '패턴 +1');
@@ -6604,6 +6720,24 @@ test('88절 — 작렬 2차 진화(표 Lv10) 큰 유폭: 거구 · 정예가 죽
   assert.equal(run(8, 'brute'), 0, '2차 진화 전');
 });
 
+/* ---------- 91절: 관통 · 빙결의 보스 몫 ---------- */
+test('91절 — 개편 판: 빙결탄에 맞은 보스는 걸음 · 공격 간격이 느려지고(FROST_BOSS), 관통 · 빙결 Lv3+는 보스 피해 몫(FX_BOSS — 빙결은 느려진 보스에게만)', () => {
+  const s = C.newEndless({ seed: 31, ...BLD });
+  s.endless.fx = { frost: 3 };
+  const b = { slowT: s.t + 1 };
+  assert.ok(Math.abs(C.bossChill(s, b) - (1 - R.FROST_BOSS.k * R.fx2Val('frost', 3).slow)) < 1e-9);
+  assert.equal(C.bossChill(s, { slowT: s.t - 1 }), 1, '느려지지 않은 보스');
+  const old = C.newEndless({ seed: 31, ...UP10 });
+  old.endless.fx = { frost: 3 };
+  assert.equal(C.bossChill(old, b), 1, '앞 단계 판은 그대로');
+  const k = (F, slow) => C.fxBossK(s, { slowT: slow ? s.t + 1 : s.t - 1 }, F);
+  assert.equal(k({ pierce: 2, frost: 2 }, true), 1, 'Lv3 전에는 없다');
+  assert.ok(Math.abs(k({ pierce: 3 }, false) - (1 + R.FX_BOSS.pierce * R.awk(3))) < 1e-9);
+  assert.equal(k({ frost: 6 }, false), 1, '빙결은 느려진 보스에게만');
+  assert.ok(Math.abs(k({ frost: 6 }, true) - (1 + R.FX_BOSS.frost * R.awk(6))) < 1e-9);
+  assert.ok(R.fx2Text('pierce', 3).includes('보스 피해') && R.fx2Text('frost', 3).includes('느려진 보스') && R.fx2Text('frost', 1).includes('보스도'));
+});
+
 /* ---------- 90절: 플레이 기록 이름 — 새 함정 · 적 ---------- */
 test('90절 — 플레이 기록: core.js가 쓰는 잃은 까닭(lose)과 피해 출처(hitFoe · blastFoe · blastWorld)에 모두 이름이 있다', async () => {
   const fs = await import('node:fs');
@@ -6615,4 +6749,109 @@ test('90절 — 플레이 기록: core.js가 쓰는 잃은 까닭(lose)과 피�
   for (const k of causes) assert.ok(PL.LOSS_NAME[k] || PL.LOSS_NAME[k.split(':')[0]], `잃은 까닭 ${k}에 이름이 없다`);
   for (const k of ['fire', 'rock', 'mine', 'mole', 'spit:shell']) assert.ok(PL.LOSS_NAME[k], k);
   for (const k of srcs) assert.ok(PL.SRC_NAME[k], `피해 출처 ${k}에 이름이 없다`);
+});
+
+/* ---------- 74절: '?' 줄이기 · 보스전 결과(완벽 · 아슬아슬) · 판 도중 기록 경신 ---------- */
+test("74절 — '?' 줄이기: 늦게 보이는 갈림길 hideP 25% · 행운 길 luckP 20%(행운의 동전 글도) · 미로의 작은 상자는 숫자가 보인다(render) · 밤길은 게이트 숫자를 가리지 않는다", () => {
+  assert.equal(C.TERRAIN.hideP, 0.25);
+  assert.equal(C.LANES.luckP, 0.2);
+  assert.ok(R.RELICS.lucky.text().includes(`${Math.round(C.LANES.luckP * 100)} → ${Math.round(R.RELICS.lucky.p * 100)}%`), '행운의 동전: 20 → 60%');
+  const fs = require_('node:fs');
+  const rd = fs.readFileSync(new URL('../assets/render.js', import.meta.url), 'utf8');
+  assert.match(rd, /const luckOpen = \(p\) => !!\(p\.mazeBox && !p\.treasure && p\.reward && \(p\.reward\.size \| 0\) === 1\);/, '미로의 작은 상자(보물 아님)는 ? 대신 체력 숫자');
+  assert.match(rd, /const lucky = p\.reward && p\.reward\.type === 'lucky' && !luckOpen\(p\);/);
+  assert.ok(R.MUTATIONS.night.text().includes('게이트 숫자는 그대로'), '밤길 글: 게이트 숫자는 그대로 보여요');
+  const doc = fs.readFileSync(new URL('../RULES.md', import.meta.url), 'utf8');
+  assert.ok(doc.includes(`| 행운 길 | ${C.LANES.luckFrom}구간부터 ${Math.round(C.LANES.luckP * 100)}%`), 'RULES 행운 길 확률');
+  assert.ok(doc.includes(`늦게 보이는 길은 갈림길의 ${Math.round(C.TERRAIN.hideP * 100)}%`), 'RULES 늦게 보이는 길 확률');
+  assert.ok(doc.includes('게이트 숫자는 그대로 보인다'), 'RULES 밤길');
+});
+test('74절 — 보스전 결과(개편 판): 보스전 동안 한 명도 안 잃으면 완벽(그 보스 코인 × BUILD.perfect 더 적립), 들어선 병력의 BUILD.close 아래로 줄고도 잡으면 아슬아슬(붙기만 한 것은 기록에만) — bossClear · segClear.bonus · 판 기록 · 화면', () => {
+  const toBoss = (seed) => {
+    const s = C.newEndless({ seed, ...BLD });
+    const pol = makeBot('strong', 1000 + seed, { skill: true });
+    s.squad.n = 4000;
+    let guard = 0;
+    while (guard++ < 400000 && s.phase !== 'lost') {
+      const of = C.offerOf(s);
+      if (of) { C.pickCard(s, 0); continue; }
+      if (s.boss && s.boss.hp > 0 && s.endless.al0 != null) return { s, pol };
+      C.step(s, pol(s));
+    }
+    assert.fail('보스전에 들어서지 못했다');
+  };
+  const kill = ({ s, pol }, before) => {
+    for (const f of s.foes) f.alive = false;
+    s.spits = [];
+    if (before) before(s);
+    const bank0 = s.endless.bank;
+    s.boss.hp = 0;
+    const ev = [];
+    for (let i = 0; i < 4 && !ev.some((e) => e.t === 'bossClear'); i++) { C.step(s, pol(s)); ev.push(...s.ev); }
+    return { ev, clear: ev.find((e) => e.t === 'bossClear'), seg: ev.find((e) => e.t === 'segClear'), dBank: s.endless.bank - bank0 };
+  };
+  const coins = C.segCoins(1);
+  // 완벽: 보스전 동안 잃은 병력 0 → 보너스 코인 = 그 보스 코인 × BUILD.perfect
+  const A = toBoss(31);
+  assert.equal(A.s.endless.an0, Math.round(A.s.squad.n), '들어선 때의 병력');
+  const a = kill(A);
+  assert.ok(a.clear && a.seg, 'bossClear · segClear');
+  assert.equal(a.clear.perfect, true);
+  assert.equal(a.clear.lost, 0);
+  assert.equal(a.clear.bonus, Math.round(coins * R.BUILD.perfect));
+  assert.equal(a.seg.bonus, a.clear.bonus, 'segClear도 bonus를 들고 온다');
+  assert.equal(a.dBank, coins + a.clear.bonus, '보너스까지 적립');
+  assert.equal(A.s.endless.perfect, 1);
+  assert.ok(A.s.endless.al0 == null && A.s.endless.an0 == null, '다 쓰면 지운다');
+  assert.equal(PL.entryOf(A.s, { at: 1 }).perfect, 1, '플레이 기록에 완벽한 보스전 수');
+  // 잃었으면 완벽이 아니다(보너스 없음) — 붙지 않았고 1/3 위면 아슬아슬도 아니다
+  const B = toBoss(31);
+  const b = kill(B, (s) => { s.stats.lost += 30; s.squad.n -= 30; });
+  assert.deepEqual([b.clear.perfect, b.clear.close, b.clear.lost, b.clear.bonus, b.dBank], [false, false, 30, 0, coins]);
+  // 아슬아슬: 들어선 병력의 BUILD.close 아래로 줄고도 잡았다 — 보스가 붙기만 한 것(touch)은 기록에만
+  const c = kill(toBoss(31), (s) => { s.stats.lost += 5; s.squad.n -= 5; s.boss.touch = 1; });
+  assert.deepEqual([c.clear.perfect, c.clear.close, c.clear.touch], [false, false, true], '붙기만 했다');
+  const D = toBoss(31);
+  const d = kill(D, (s) => { const n1 = Math.floor(s.endless.an0 * R.BUILD.close) - 1; s.stats.lost += s.squad.n - n1; s.squad.n = n1; });
+  assert.deepEqual([d.clear.perfect, d.clear.close], [false, true], '1/3 아래로');
+  assert.equal(D.s.endless.close, 1);
+  // 실제 보스전: 완벽 ⇔ 그 보스전에 잃은 병력 0 · 판의 완벽 수 = 완벽한 bossClear 수
+  const s = C.newEndless({ seed: 44, ...BLD });
+  const pol = makeBot('strong', 1044, { skill: true });
+  s.squad.n = 4000;
+  const got = [];
+  let guard = 0;
+  while (s.phase !== 'lost' && s.endless.bosses < 4 && guard++ < 400000) {
+    const of = C.offerOf(s);
+    if (of) { C.pickCard(s, 0); continue; }
+    C.step(s, pol(s));
+    for (const e of s.ev) if (e.t === 'bossClear') got.push(e);
+  }
+  assert.ok(got.length >= 3, `보스전 ${got.length}번`);
+  for (const e of got) { assert.equal(e.perfect, e.lost === 0); assert.equal(e.bonus, e.perfect ? Math.round(C.segCoins(e.seg) * R.BUILD.perfect) : 0); assert.ok(e.secs > 0 && e.n0 > 0); }
+  assert.equal(s.endless.perfect | 0, got.filter((e) => e.perfect).length);
+  // 앞 단계 판(개편 전)에는 bossClear가 없다
+  const o = C.newEndless({ seed: 5, ...UP10 });
+  let oc = null;
+  while (o.phase !== 'lost' && o.tick < 20000 && !oc) { C.step(o, C.botInput(o)); for (const e of o.ev) { assert.notEqual(e.t, 'bossClear'); if (e.t === 'segClear') oc = e; } }
+  assert.ok(oc && oc.bonus == null, '앞 단계 판의 segClear에는 bonus가 없다');
+  // 화면: 결과 띠(금빛 완벽 · 분홍 아슬아슬) · 판 도중 기록 경신 알림(그 판 앞까지의 최고 + 1에서 한 번) · 결과 화면 줄 · 소리
+  const fs = require_('node:fs');
+  const main = fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8');
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const au = fs.readFileSync(new URL('../assets/audio.js', import.meta.url), 'utf8');
+  assert.match(main, /case 'bossClear':\s+\/\/ 74절: 보스전 결과 띠\s+showBossClear\(e\);/);
+  assert.match(main, /function showBossClear\(e\)/);
+  assert.match(main, /'완벽!'/);
+  assert.match(main, /'아슬아슬!'/);
+  assert.match(main, /const rec = eb\.best > 0 && nb === eb\.best \+ 1 && !testRun\(\);/);
+  assert.match(main, /최고 기록 경신! 보스 \$\{nb\}/);
+  assert.match(main, /lines\.push\(\['보스전', \[e\.perfect \? `완벽 \$\{e\.perfect\}번`/);
+  assert.match(html, /#zoneBanner\.gold #zoneDelta/);
+  assert.match(html, /#zoneBanner\.near #zoneDelta/);
+  assert.match(au, /perfect\(\) \{/);
+  const doc = fs.readFileSync(new URL('../RULES.md', import.meta.url), 'utf8');
+  assert.ok(doc.includes(`그 보스 코인 × ${R.BUILD.perfect} 더 적립`) && doc.includes('**아슬아슬**'), 'RULES 보스전 결과');
+  const H = R.BUILD.bossHp;
+  assert.ok(doc.includes(`**${H.from}구간 ×${H.base}에서 구간마다 +${H.k}, ${Math.ceil(H.from + (H.max - H.base) / H.k)}구간부터 ×${H.max}**`) && doc.includes(`정예 ×${H.hard} · 대왕 ×${H.king}`), 'RULES 보스 체력 곡선');
 });

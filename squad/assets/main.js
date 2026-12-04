@@ -11,13 +11,13 @@ import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
 import {
   load, save, wipe, normalize, probe, storageMode, keepBackup, readBackup, UPGRADES, upgCost, totalStars, seen, SAVE_V,
-  prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin,
+  prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin, learnedOf,
 } from './store.js';
 import { saveRun, loadRun, clearRun, encodeBackup, decodeBackup } from './save.js';
 import { PATCH } from './patch.js';
 import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
 import { HEROES, HERO_IDS, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, PETS, PET_IDS, PET_MAX_LV, petCost, EGG, SHARD_COIN, petSpareShards, openEgg, openEggs, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
-  FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
+  FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
 } from './insight.js';
@@ -302,18 +302,28 @@ function toast(text, ms = 2200) {
 /* 46.3 특별 구간 끝 병력 증감 띠(가속 몰이·함정 길·미로·행운 길 끝, 보스 앞 '이번 구간 달리기') */
 let zoneT = 0;
 const ZONE_NAME = { rush: '가속 몰이', gaunt: '함정 길', maze: '칸막이 미로', luck: '행운 길', run: '이번 구간 달리기' };
-function showZone(e) {
+function popBanner(name, delta, from, cls, ms) {
   const el = $('zoneBanner');
   if (!el) return;
-  const d = Math.round(e.n1 - e.n0);
-  $('zoneName').textContent = ZONE_NAME[e.k] || '구간';
-  $('zoneDelta').textContent = (d >= 0 ? '+' : '−') + fmtN(Math.abs(d));
-  $('zoneFrom').textContent = `${fmtN(e.n0)} → ${fmtN(e.n1)}명`;
-  el.className = d >= 0 ? 'up' : 'down';
+  $('zoneName').textContent = name;
+  $('zoneDelta').textContent = delta;
+  $('zoneFrom').textContent = from;
+  el.className = cls;
   el.hidden = false;
   el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';   // 연달아 와도 다시 튀어나오게
   clearTimeout(zoneT);
-  zoneT = setTimeout(() => { el.hidden = true; }, e.k === 'run' ? 2300 : 1700);
+  zoneT = setTimeout(() => { el.hidden = true; }, ms);
+}
+function showZone(e) {
+  const d = Math.round(e.n1 - e.n0);
+  popBanner(ZONE_NAME[e.k] || '구간', (d >= 0 ? '+' : '−') + fmtN(Math.abs(d)), `${fmtN(e.n0)} → ${fmtN(e.n1)}명`, d >= 0 ? 'up' : 'down', e.k === 'run' ? 2300 : 1700);
+}
+/* 74절: 보스전 결과 띠(개편 판) — 걸린 초와 함께 완벽(한 명도 안 잃음 · 금빛, 보너스 코인) · 아슬아슬(들어선 병력의 1/3 아래로 줄고도 잡았다) · 그 밖엔 잃은 병력 */
+function showBossClear(e) {
+  const from = `${fmtN(e.n0)} → ${fmtN(e.n1)}명`;
+  if (e.perfect) popBanner(`보스전 ${e.secs.toFixed(1)}초`, '완벽!', `한 명도 안 잃음 · 코인 +${fmtN(e.bonus)}`, 'gold', 2600);
+  else if (e.close) popBanner(`보스전 ${e.secs.toFixed(1)}초`, '아슬아슬!', `${from} (−${fmtN(e.lost)})`, 'near', 2300);
+  else popBanner(`보스전 ${e.secs.toFixed(1)}초`, `−${fmtN(e.lost)}`, from, 'down', 1900);
 }
 /* 확인 창: buttons = [{ label, primary, fn }] */
 function notice(title, text, buttons) {
@@ -1387,7 +1397,9 @@ function fillCard(L) {
   }
   tagEl.className = 'card-tag' + (tg.tag ? ' tag-' + tg.tag : '');
   // 예전 '강한 보스' 문구는 태그가 없는 시뮬레이션에서만(수치가 같은데 약속하지 않게)
-  $('cardNew').textContent = NEW_THING[L] || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
+  // 72절: 2회차는 레벨마다 무한모드의 새 것 하나(1회차의 새 메커닉 글은 1회차에만)
+  const learnId = runCycle === 2 ? learnAtLevel(L) : null;
+  $('cardNew').textContent = (learnId ? `새로 배우는 것 · ${LEARN[learnId].name}` : runCycle > 1 ? '' : NEW_THING[L]) || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
   const newUnit = UNIT_IDS.find((k) => UNITS[k].unlock === L);
   const bb = b.boss;
   $('cardBoss').textContent = bb ? `보스: ${bossNameOf(L, tg.tag)} — ${bb.title}` : '';
@@ -1397,7 +1409,7 @@ function fillCard(L) {
 }
 /* 카드가 떠 있는 시간: 새 메커닉 소개 3초, 어려움·매우 어려움 2.2초, 나머지 1.3초 */
 function cardWait(L) {
-  const intro = NEW_THING[L] || UNIT_IDS.some((k) => UNITS[k].unlock === L);
+  const intro = (runCycle > 1 ? runCycle === 2 && learnAtLevel(L) : NEW_THING[L]) || UNIT_IDS.some((k) => UNITS[k].unlock === L);
   if (intro) return 3000;
   const t = tagOf(L).tag;
   return t === 'hard' || t === 'super' ? 2200 : 1300;
@@ -1490,7 +1502,7 @@ const prepBiome = (L) => { if (renderer.prepBiome) renderer.prepBiome(biomeOf(Ma
 /* 레벨·영웅·강화로 이번 판을 준비하고 카드 뒤에 출발 장면을 깐다 */
 function prepareRun(L) {
   prepBiome(L);   // 카드가 떠 있는 동안 굽는다(보스까지는 30초 넘게 남는다)
-  lv = prepareLevel(L, runCycle);   // 회차 표가 없는 회차(4회차부터)는 여기서 그 자리 보정이 돈다('준비 중…')
+  lv = prepareLevel(L, runCycle);   // 회차 표가 없을 때(표의 SIM이 다를 때 — 4회차부터는 4회차 표)는 여기서 그 자리 보정이 돈다('준비 중…')
   const hero = heroForRun(L, runCycle);
   const base = START_N + 2 * upgOf('start');
   const fire = upgOf('fire');
@@ -1959,7 +1971,9 @@ function prepareEndless() {
   run.start = start2;
   const hold = [...(sup.relic ? [sup.relic] : []), ...(testUnl.hold || [])];
   run.fin = { fire: finLv(data, 'fire'), def: finLv(data, 'start') };   // 최종 강화(57.7 — 무한모드에만): 화력 · 방호(시작 병력 칸)
-  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), build: 2, ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
+  // 72절(B1): 무한모드에는 2회차에서 배운 것만(2회차를 다 깼거나 시험 주소면 null — 다)
+  const learn = endlessParam ? null : learnedOf(data);
+  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), build: 2, ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
   lv = levelOfSeg();
   run.L = s.L;
   par = 0;
@@ -2042,6 +2056,7 @@ function finishEndless() {
     ['획득 코인', `+${got.coins}` + (got.lucky ? ' (줍줍! 두 배)' : '') + (got.msMul > 1 ? ` (이정표 ×${got.msMul})` : '')],
   ];
   if (got.t != null) lines.splice(1, 0, ['판 시간', `${mmss(got.t)}${got.t > (got.prevT | 0) && got.prevT ? ` · 최고 ${mmss(got.prevT)} → ${mmss(got.t)}` : got.prevT ? ` (최고 ${mmss(got.prevT)})` : ''}`]);   // 80절
+  if (bldOf(s) && ((e.perfect | 0) || (e.close | 0))) lines.push(['보스전', [e.perfect ? `완벽 ${e.perfect}번` : '', e.close ? `아슬아슬 ${e.close}번` : ''].filter(Boolean).join(' · ')]);   // 74절
   if (got.msEggs) lines.push(['이정표 첫 보상', `펫 알 +${got.msEggs}개${got.msRelics ? ` · 시작 유물 무료 ${got.msRelics}번` : ''}`]);
   { const m = s.stats.mesh; if (m) { const t = MESH_IDS.filter((k) => m[k]).map((k) => `${MESH_NAME[k]} ${m[k]}`).join(' · '); if (t) lines.push(['맞물림', t]); } }   // 80절(66.9)
   if (run && run.eggs) lines.push(['펫 알', `+${run.eggs}개`]);
@@ -2965,6 +2980,8 @@ let tipFirst = false;   // 지금 떠 있는 안내가 first(다가오는 것) �
 /* first: 다가오는 것을 알리는 안내(처음 보는 장애물 — 45m 앞에서 와서, 밀린 안내 뒤에 서면 지나간 뒤에 뜬다). 줄에서 다른 first 안내 뒤·보통 안내 앞에 서고(같은 틱에 둘이 와도 온 차례대로),
    떠 있는 안내가 TIP_CUT ms(그것도 first 안내면 TIP_CUT_FIRST ms — 한 줄을 읽을 만큼) 넘게 보였으면 그것을 일찍 내리고 뜬다(장애물 둘이 한꺼번에 와도 둘째가 닿기 전에) */
 const TIP_SHOW = 3200, TIP_CUT = 1200, TIP_CUT_FIRST = 2000;
+/* 72절: 2회차가 가르치는 것마다, 같은 것을 무한모드에서 따로 알리는 안내 키(그것을 이미 봤으면 'learn' 안내는 짧게 — 봤다면 다시 안 띄운다) */
+const LEARN_TIP = { drum: ['obs-drum'], door: ['obs-door'], shield: ['obs-shield'], fork: ['fork'], gaunt: ['gaunt'], pad: ['pad'], bomb: ['bomb'], maze: ['mazeLane2'], luck: ['luckLane2'], hide: ['forkHidden'], leap: ['leap'], thief: ['thief'] };
 function tip(key, text, first = false, head = '', icon = '') {
   if (data.tips[key] || tipQueue.some((t) => t.key === key)) return;
   const t = { key, text, first, head, icon };
@@ -3086,7 +3103,7 @@ function handleEvents(ev) {
         else if (!data.tips.mazeLane2) tip('mazeLane2', '칸막이 미로! 칸막이 안에서는 제 칸에만 있어요(좀비도 못 넘어와요). 토막이 바뀌는 곳마다 칸막이 한 곳이 아주 잠깐만 열려요(짧은 초록) — 미리 그쪽 칸막이에 붙어 있다가 열리는 순간 건너요. 들어갈 때 칸을 잘 고르세요.', true, '칸막이 미로');   // 59절: 열린 곳이 4m로 — 예전 글(mazeLane)을 본 사람에게도 한 번 더
         else toast('칸막이 미로 — 초록은 아주 짧아요, 미리 붙어 있다가 건너요', 1600);
         break;
-      case 'zone': if (s && s.endless) showZone(e); break;   // 46.3
+      case 'zone': if (s && (s.endless || s.cyc >= 2)) showZone(e); break;   // 46.3 · 72절: 2회차부터의 캠페인 판에도(함정 길 · 몰이 · 칸막이 · 행운 길)
       case 'boost':   // 46.1 가속 발판
         sfx.power(1); vibe(15);
         if (!data.tips.pad) tip('pad', '가속 발판! 밟으면 앞으로 훨씬 빨리 달려요. 옆으로 움직이는 빠르기는 그대로라 톱날을 비키고 게이트를 고를 틈이 짧아요. 노란 점선이 끝나면 원래 속도로 돌아와요.', true, '가속 발판');
@@ -3189,6 +3206,17 @@ function handleEvents(ev) {
         if (e.pad && !peek) setTimeout(() => toast('위험한 쪽에 가속 발판 — 깰 시간이 짧아요', 1500), 900);   // 46.5
         break;
       }
+      case 'learn': {
+        // 72절: 2회차 레벨이 가르치는 무한모드의 것(45m 앞 — 그 판에서 처음 나오는 자리). 처음엔 멈추고 한 줄 설명, 무한모드에서 같은 안내를 이미 봤으면 짧게만
+        const Ln = LEARN[e.id];
+        if (!Ln || data.tips['learn-' + e.id]) break;
+        const rel = LEARN_TIP[e.id] || [];
+        if (rel.some((k) => data.tips[k])) { data.tips['learn-' + e.id] = 1; save(data); toast(`새로 배우는 것 · ${Ln.name}`, 1600); break; }
+        tip('learn-' + e.id, `${Ln.name} — ${Ln.text()}`, true, '새로 배우는 것');
+        // 같은 것의 무한모드 안내(갈림길 · 함정 길 · 칸막이 …)는 다시 띄우지 않는다 — 같은 틱에 먼저 와서 줄에 선 것도 뺀다
+        for (const k of rel) { data.tips[k] = 1; const i = tipQueue.findIndex((t) => t.key === k); if (i >= 0) tipQueue.splice(i, 1); }
+        break;
+      }
       case 'obstacle': {
         // 처음 보는 장애물(무한모드 2단계, 4구간부터 — core가 그 판에서 종류마다 한 번 45m 앞에서 알린다): 이름과 규칙을 한 줄로, 저장에 한 번만
         const O = OBSTACLES[e.kind];
@@ -3269,13 +3297,23 @@ function handleEvents(ev) {
         hideEta();
         // 펫 알: 대왕은 반드시, 그 밖의 보스는 확률로(뽑기 난수는 시뮬레이션 밖). 바로 저장한다(이어하기로 두 번 받지 않게 판도 함께)
         // 대왕이 아닌 보스의 확률은 core.eggP(수집가의 가방 유물이면 15 → 35%)
-        if (petOpen() && (e.tag === 'super' || Math.random() < eggP(s))) {
-          data.pets.eggs++;
-          if (run) run.eggs = (run.eggs | 0) + 1;
-          save(data);
-          saveRunNow();
-          toast(`보스 격파! 코인 +${e.coins} 적립 · 펫 알 +1`, 2200);
-        } else toast(`보스 격파! 코인 +${e.coins} 적립`, 1800);
+        {
+          // 74절: 판 도중 최고 기록을 넘긴 그 보스에서 한 번 알린다(기록은 판이 끝나야 저장되니, 지금 기록 = 이 판 앞까지의 최고)
+          const eb = endlessBest(), nb = s.endless ? s.endless.bosses | 0 : 0;
+          const rec = eb.best > 0 && nb === eb.best + 1 && !testRun();
+          const head = rec ? `최고 기록 경신! 보스 ${nb} ·` : '보스 격파!';
+          if (petOpen() && (e.tag === 'super' || Math.random() < eggP(s))) {
+            data.pets.eggs++;
+            if (run) run.eggs = (run.eggs | 0) + 1;
+            save(data);
+            saveRunNow();
+            toast(`${head} 코인 +${e.coins} 적립 · 펫 알 +1`, rec ? 2800 : 2200);
+          } else toast(`${head} 코인 +${e.coins} 적립`, rec ? 2800 : 1800);
+        }
+        break;
+      case 'bossClear':   // 74절: 보스전 결과 띠
+        showBossClear(e);
+        if (e.perfect) sfx.perfect();
         break;
       case 'pet':
         if (e.fx === 'coin') sfx.coin();
@@ -3380,9 +3418,33 @@ const CAUSE = {
 
 /* 플레이 기록(32절): 끝난 판 한 줄 — 버전·빌드·출처별 피해·전멸한 곳. 이 기기에만 쌓인다(설정 → 플레이 기록) */
 /* r: 판 정보(보급품·회차) — 지금 판(run)이 아닌 저장된 판을 타이틀에서 포기할 때는 그 판의 것. 타이틀 뒤 봇 판(attract)은 안 쌓는다(저장된 판을 포기하는 st는 그 판이 아니다) */
+const wallT = new WeakMap();
+/* 73절: 끝난 판이 저절로 쌓인다 — 이 게임을 Claude 아티팩트로 열었을 때만(그 페이지의 데이터베이스 db, 모음 logs). 다른 곳(GitHub Pages)에선 아무것도 안 한다.
+   아직 못 올린 판(UP_KEY보다 늦은 at)은 다음 판 · 다음 열기에 올린다. 한 판 = 문서 하나(256KiB 아래) */
+const UP_KEY = 'squad-playlog-up';
+let shipping = false;
+async function shipLog() {
+  const C = window.claude;
+  if (shipping || !C || typeof C.use !== 'function') return;
+  shipping = true;
+  try {
+    const db = await C.use('db');
+    if (!db) return;
+    let mark = 0;
+    try { mark = +(localStorage.getItem(UP_KEY) || 0) || 0; } catch { /* 무시 */ }
+    for (const en of loadLog()) {
+      if (!(en && en.at > mark)) continue;
+      await db.collection('logs').doc(`${en.at}-${en.mode === 'endless' ? 'e' : 'c'}${en.L | 0}`).set(en);
+      mark = en.at;
+      try { localStorage.setItem(UP_KEY, String(mark)); } catch { /* 무시 */ }
+    }
+  } catch { /* 못 올리면 다음에 */ } finally { shipping = false; }
+}
+setTimeout(shipLog, 4000);
 function logRun(st, quit = false, r = run) {
   if (!st || (attract && st === s) || testRun()) return;
-  try { addLog(entryOf(st, { ver: PATCH.ver, sim: SIM, cycle: r && r.cycle, sup: r && r.sup ? { ...r.sup } : null, quit })); } catch { /* 기록은 놀이를 막지 않는다 */ }
+  const w = wallT.get(st);
+  try { const en = entryOf(st, { ver: PATCH.ver, sim: SIM, cycle: r && r.cycle, sup: r && r.sup ? { ...r.sup } : null, quit, wall: w ? { play: Math.round(w.play), pick: Math.round(w.pick) } : null, bot: !!window.__squad.auto }); addLog(en); shipLog(); } catch { /* 기록은 놀이를 막지 않는다 */ }
 }
 function finish() {
   if (resultShown) return;
@@ -3775,6 +3837,7 @@ function frame(now) {
     let scale = 1;
     if (now < slowUntil) scale = slowScale;
     if (tutorial && mode === 'play') scale = Math.min(scale, 0.35);
+    if (!attract) { const w = wallT.get(s) || { play: 0, pick: 0 }; if (mode === 'play') w.play += dtReal; else if (mode === 'pick') w.pick += dtReal; wallT.set(s, w); }   // 플레이 기록 v3: 실제로 든 시간(판 · 카드 고르기)
     if (mode === 'play' && !attract && offerOf(s)) openPick();   // 떠 있는 카드(이어하기 등) — 고를 때까지 판은 멈춰 있다
     if ((mode === 'play' && !guideHold) || attract) {
       acc += dtReal * scale;

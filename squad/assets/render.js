@@ -1908,7 +1908,6 @@ export function createRenderer(cvs) {
     post(c0.x0);
     for (const c of row.cells) post(c.x1);
     const bump = time - (tickAt.get(row.id) ?? -9) < 0.06 ? 1 : 0;
-    const dark = hideNum(s, row);   // 밤길(변이): 게이트 숫자도 벽 · 문처럼 hideDistOf m 안에서야
     for (let i = 0; i < row.cells.length; i++) {
       const c = row.cells[i];
       const st = cellStyle(c);
@@ -1964,11 +1963,10 @@ export function createRenderer(cvs) {
       ctx.fillStyle = sel ? '#FFFFFF' : pumped ? (s.hero && s.hero.id === 'mungchi' && s.hero.act > 0 && c.op === 'add' && !(s.endless && s.endless.bld) ? GOLD_BULLET : '#FFFFFF') : st.line;
       trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, sel ? 2 : 1);
       const mx = (face.ax + face.bx) / 2, my = (face.ay + face.dy) / 2 - bump;
-      if (dark) { const big = ph >= 26 && pw >= 20; font.draw(ctx, '?', mx, my, { size: big ? 'big' : '', scale: big ? 2 : 1, fill: '#FFFFFF', out: st.out }); }   // 85절: 밤길 — 칸 색(좋고 나쁨)은 보이고 숫자는 가까이서
-      else cellLabel(c, st, mx, my, pw, ph, sel);
+      cellLabel(c, st, mx, my, pw, ph, sel);   // 74절: 게이트 숫자는 늘 보인다(밤길도 — 71절 v2.69.0의 '?'를 되돌림)
       // 파고들기(SIM 9)의 'MAX+끝' 표는 그리지 않는다(사용자 판단: 너무 노골적 — 어느 빨간 칸이 빨리 오르는지는 쏴 보고 알아낸다). 규칙은 그대로
       void maxTag; void beamY;
-      if (preview && !dark && c.op && dz < 40 && dz > 0 && ph > 16) {
+      if (preview && c.op && dz < 40 && dz > 0 && ph > 16) {
         const r = Math.max(0, applyOp(q.n, c.op, c.v, nMax(s)));
         const t = '=' + shortN(r);
         if (font.measure(t, 'small') <= pw - 2) font.draw(ctx, t, mx, face.ay + 5, { size: 'small', fill: '#FFFFFF', out: st.out });
@@ -2347,7 +2345,9 @@ export function createRenderer(cvs) {
   }
   /* 탄종 상자(무한모드 2단계, reward { type: 'fx', a })는 무기 아이콘 대신 그 탄 효과의 총알 — 무기 상자로 읽히지 않게.
      그새 얻을 수 없게 됐으면(앞 상자로 칸이 찼다 — core도 병사를 준다) 병사 아이콘: 그린 것이 받는 것 */
-  function crateIcon(r, fxOk) { const t = r && r.type; return t === 'coin' ? 'coin' : t === 'men' ? 'men' : t === 'lucky' ? 'star' : t === 'fx' ? (fxOk && AMMO_COL[r.a] ? 'fx_' + r.a : 'men') : 'gun'; }   // 행운 상자(22절)는 별 — 속은 열어야 안다
+  function crateIcon(r, fxOk, p) { const t = r && r.type; return t === 'coin' ? 'coin' : t === 'men' ? 'men' : t === 'lucky' ? (p && luckOpen(p) ? 'men' : 'star') : t === 'fx' ? (fxOk && AMMO_COL[r.a] ? 'fx_' + r.a : 'men') : 'gun'; }   // 행운 상자(22절)는 별 — 속은 열어야 안다
+  /* 74절: 미로 좀비 칸 뒤 작은 상자(소 — 늘 병력 +10% · 코인)는 '?' 대신 체력 숫자와 병력 그림 — 속이 정해진 상자에 '?'를 달지 않는다(미로 끝 보물 · 행운 길은 그대로 '?') */
+  const luckOpen = (p) => !!(p.mazeBox && !p.treasure && p.reward && (p.reward.size | 0) === 1);
   function drawCrate(s, p) {
     const top = boxFaces(p, 1.7);
     if (!top) return;
@@ -2379,13 +2379,13 @@ export function createRenderer(cvs) {
       glow(mx, top.ty, bw * 1.3, Math.max(2, bw * 0.5), pw, 0.6 * flick);
       if (face.d < 34 && !lowFx()) for (let k = beats(3); k > 0; k--) part((p.x0 + p.x1) / 2 + (Math.random() - 0.5) * 1.2, 1.8, p.z, (Math.random() - 0.5) * 0.4, 1.6 + Math.random(), 0, 0.8, pw, 1, -0.3, 'star');
     }
-    const ic = atlas.icon(crateIcon(p.reward, fxOk));
+    const ic = atlas.icon(crateIcon(p.reward, fxOk, p));
     if (h >= ic.h + 4 && w >= ic.w + 4) {
       ctx.fillStyle = 'rgba(43,29,46,.35)';
       ctx.fillRect(Math.round(mx - ic.w / 2) - 1, Math.round(my - ic.h / 2) - 1, ic.w + 2, ic.h + 2);
       atlas.blit(ctx, ic, Math.round(mx - ic.w / 2), Math.round(my - ic.h / 2));
     }
-    const lucky = p.reward && p.reward.type === 'lucky';   // 행운 상자(22절): 숫자 대신 '?'(소·중·대는 열어야 안다)
+    const lucky = p.reward && p.reward.type === 'lucky' && !luckOpen(p);   // 행운 상자(22절): 숫자 대신 '?'(소·중·대는 열어야 안다) — 74절: 미로의 작은 상자는 숫자
     const t = lucky ? '?' : String(Math.max(1, Math.ceil(p.hp)));
     const big = h > 16;
     font.draw(ctx, t, mx, top.ty - (big ? 6 : 4), { size: big ? 'big' : 'small', fill: lucky ? '#FFFFFF' : '#FFE08A' });   // 구워 둔 색 짝(GLYPH_PAIRS)만
