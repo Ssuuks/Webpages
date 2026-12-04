@@ -2826,7 +2826,7 @@ function renderPausePanes(box) {
     if (lv < spLvMax(s)) lines.push(`또 구하면 Lv${LV(lv) + 1}`);
     items.push({ icon: m.k, short: U.name, badge: `Lv${LV(lv)}`, name: `${U.name} Lv${LV(lv)}`, lines, cls: 'g' + gradeOf(m.k) });
   }
-  for (const d of Bd.down || []) if (UNITS[d.k]) items.push({ icon: d.k, short: UNITS[d.k].name, badge: '쓰러짐', name: `${UNITS[d.k].name} 쓰러짐`, lines: [`보스를 잡으면 Lv${Math.max(1, Math.floor(d.lv * (rl.includes('pledge') ? 1 : BUILD.spBack)))}로 돌아와요`], cls: 'g1 dim' });
+  for (const d of Bd.down || []) if (UNITS[d.k]) items.push({ icon: d.k, short: UNITS[d.k].name, badge: '쓰러짐', name: `${UNITS[d.k].name} 쓰러짐`, lines: [`보스를 잡으면 Lv${LV(Math.max(1, Math.floor(d.lv * (rl.includes('pledge') || rl.includes('guard') ? 1 : BUILD.spBack))))}로 돌아와요`], cls: 'g1 dim' });
   for (const it of items) cell(g1, it);
   // ② 시너지: 켜진 짝은 밝게, 하나 모자란 짝은 흐리게 + '저격수 필요'(재료가 하나도 없는 짝은 안 보인다)
   const syn = [];
@@ -2914,7 +2914,7 @@ function renderPauseUnits() {
     }
     if (Bd.gun) addRow('gun', `무기 개조 Lv${Bd.gun}`, `총알 화력 +${pct(BUILD.gun * Bd.gun)}%`);
     for (const m of sp) if (SP_EVO[m.k] && (m.lv || 1) >= BUILD.evo) addRow(m.k, `${UNITS[m.k].name} ‘${SP_EVO[m.k].name}’${(m.lv || 1) >= 10 ? ` · ‘${SP_EVO2[m.k].name}’` : ''}${(m.lv || 1) > BUILD.evo ? ` · 각성 +${Math.round((awk(m.lv || 1) - 1) * 100)}%` : ''}`, SP_EVO[m.k].text() + ((m.lv || 1) >= 10 ? ' · ' + SP_EVO2[m.k].text() : ''), '진화');   // Lv5 고유 능력·Lv10 2차 진화·각성
-    for (const d of Bd.down) addRow(d.k, `${UNITS[d.k].name} 쓰러짐`, `보스를 잡으면 Lv${LV(Math.max(1, Math.floor(d.lv * (rl && rl.includes('pledge') ? 1 : BUILD.spBack))))}로 돌아와요`, '쓰러짐');
+    for (const d of Bd.down) addRow(d.k, `${UNITS[d.k].name} 쓰러짐`, `보스를 잡으면 Lv${LV(Math.max(1, Math.floor(d.lv * (rl && (rl.includes('pledge') || rl.includes('guard')) ? 1 : BUILD.spBack))))}로 돌아와요`, '쓰러짐');
   }
   // 최종 강화(57.7 — 산 판에만): 화력 · 방호
   if (s.endless && s.endless.fin) { const f = s.endless.fin; addRow('star', `최종 강화${f.fire ? ` · 화력 +${f.fire}` : ''}${f.def ? ` · 방호 +${f.def}` : ''}`, [f.fire ? FINALS.fire.text(f.fire) : '', f.def ? FINALS.start.text(f.def) : ''].filter(Boolean).join(' · '), '최종'); }
@@ -3217,7 +3217,7 @@ function handleEvents(ev) {
         const sp = s.squad.sp;
         const nm = UNITS[e.k] ? UNITS[e.k].name : '특수병';
         const cap = spMax(s);   // 넷째 자리(유물)면 4명
-        const why = e.why === 'max' || (!e.why && sp.some((m) => m.k === e.k)) ? `${nm}${ga(nm)} 이미 Lv${SP_LV_MAX}라서` : e.why === 'full' || (!e.why && sp.length >= cap) ? `특수병 자리(${cap}명)가 꽉 차서` : '병사가 적어서';
+        const why = e.why === 'max' || (!e.why && sp.some((m) => m.k === e.k)) ? `${nm}${ga(nm)} 이미 Lv${bldOf(s) ? LV(spLvMax(s)) : SP_LV_MAX}라서` : e.why === 'full' || (!e.why && sp.length >= cap) ? `특수병 자리(${cap}명)가 꽉 차서` : '병사가 적어서';
         toast(`${why} 병사 +${fmtN(e.n)}명이 대신 왔어요`, 1800);
         break;
       }

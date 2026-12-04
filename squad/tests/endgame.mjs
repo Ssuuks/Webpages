@@ -6929,3 +6929,45 @@ test('94절 — 몰이 줄은 다시 7m(rowT 없음) · 함정 불은 용암으�
   const doc = fs.readFileSync(new URL('../RULES.md', import.meta.url), 'utf8');
   assert.ok(doc.includes('**7m 간격**') && doc.includes('**용암**') && doc.includes("초록 십자 '+N'"), 'RULES 94절');
 });
+
+/* ---------- 95절: 상한에 닿은 특수병 카드는 안 나온다 · 놀이 화면의 별 · 'Lv' 글도 접은 레벨 ---------- */
+test('95절 — 각성 전 상한(표 Lv5 = 화면 Lv3)인 특수병은 카드로 안 나오고(다시 뽑기 200번), 화면 레벨이 한 장마다 오른다 · 별 · 뜨는 Lv · 알림이 접은 레벨', async () => {
+  const fs = await import('node:fs');
+  const BLD = { start: C.START_N + 20, fire: 10, hero: { id: 'mungchi', lv: 5 }, unl: 3, ammoOpen: R.AMMO_IDS, relicsOpen: R.RELIC_IDS.slice(), flame: true, build: 2 };
+  let checked = 0;
+  for (const seed of [1, 2, 3]) {
+    const s = C.newEndless({ seed, ...BLD });
+    let g = 0;
+    while (g++ < 200000 && s.phase !== 'lost' && !(s.endless.seg >= 4 && C.offerOf(s))) {
+      if (s.squad.n < 3000) s.squad.n = 3000;
+      if (C.offerOf(s)) { C.pickCard(s, 0); continue; }
+      if (s.boss && s.boss.hp > 0 && s.phase === 'arena') s.boss.hp = 0;
+      C.step(s, C.botInput(s));
+    }
+    assert.ok(C.offerOf(s) && s.endless.seg < R.BUILD.awakeFrom, `seed ${seed}: 각성 전 카드 자리`);
+    const q = s.squad;
+    let m = q.sp.find((o) => o.k === 'sniper');
+    if (!m) { m = { id: s.nextId++, k: 'sniper', cd: 0, lv: 1 }; q.sp.push(m); }
+    m.lv = C.spLvMax(s);
+    assert.equal(R.lvShow(m.lv), 3, '각성 전 상한은 화면 Lv3');
+    s.endless.bld.rr = 200; s.endless.bld.rel = 0;
+    for (let i = 0; i < 200; i++) {
+      if (!C.rerollCards(s)) break;
+      for (const c of C.offerOf(s)) {
+        if (!c || c.k !== 'unit') continue;
+        const inf = C.cardInfo(s, c);
+        assert.notEqual(c.u, 'sniper', `seed ${seed}: 상한인 저격수 카드(${inf.from}→${inf.to})`);
+        if (inf.from) assert.ok(R.lvShow(inf.to) > R.lvShow(inf.from), `${c.u} 카드 화면 Lv${R.lvShow(inf.from)} → Lv${R.lvShow(inf.to)}`);
+        checked++;
+      }
+    }
+  }
+  assert.ok(checked > 0, '특수병 카드를 봤다');
+  const src = fs.readFileSync(new URL('../assets/render.js', import.meta.url), 'utf8');
+  assert.match(src, /const lvOf = \(s, t\) => \(s && s\.endless && s\.endless\.bld \? lvShow\(t\) : t\)/);
+  assert.match(src, /const lv = lvOf\(s, m\.lv \|\| 1\);[^\n]*\n\s*if \(lv > 1\) lvStars\(/, '머리 위 별 = 접은 레벨');
+  assert.ok(!/'Lv' \+ e\.(lv|to)\b/.test(src), "뜨는 'Lv' 글은 모두 lvOf를 거친다");
+  const main = fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8');
+  assert.match(main, /이미 Lv\$\{bldOf\(s\) \? LV\(spLvMax\(s\)\) : SP_LV_MAX\}라서/, '상한 알림 = 화면 레벨');
+  assert.equal((main.match(/보스를 잡으면 Lv\$\{LV\(/g) || []).length, 2, '쓰러진 특수병의 돌아올 레벨 = 화면 레벨(두 곳)');
+});

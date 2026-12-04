@@ -2891,7 +2891,7 @@ function makeOffer3(s) {
   if (gunLvCan(s)) cands.push({ c: { k: 'gunlv', g: B.gt }, w: W.gun * (q.tier < tierMax(s) ? 1 : 2) });   // 총 Lv(21.9 — 그 총의 능력). ★이 상한이면 그 몫까지
   for (const k of spKindsOf(s)) {
     const m = q.sp.find((o) => o.k === k);
-    if (m) cands.push({ c: { k: 'unit', u: k }, w: W.unit * BUILD.own });
+    if (m) { if ((m.lv || 1) < spLvMax(s)) cands.push({ c: { k: 'unit', u: k }, w: W.unit * BUILD.own }); }   // 95절: 상한(각성 전 Lv5 = 화면 Lv3)에 닿은 특수병은 카드로 안 나온다 — 예전엔 'Lv3 → Lv3' 카드가 되풀이돼 고르면 병사만 왔다(탄 효과 · 총 Lv은 fxCan · gunLvCan이 이미 거른다)
     else if (q.sp.length < spMax(s) && q.n >= spEscort(s) * (q.sp.length + 1)) cands.push({ c: { k: 'unit', u: k }, w: W.unit });
   }
   if (e.fx) for (const a of ammoIds(s)) if (((e.ammo || []).includes(a) || s.ammo === a) && fxCan(s, a)) cands.push({ c: { k: 'fx', a }, w: W.fx * (e.fx[a] ? BUILD.own : 1) * (e.ammoStar && !e.ammoStar.includes(a) && !e.fx[a] ? BUILD.fxLocked : 1) });

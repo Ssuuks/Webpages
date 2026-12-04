@@ -3,7 +3,7 @@
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
 import { makeView, fitView, project, P } from './view.js';
 import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
-import { HEROES, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
+import { HEROES, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X, lvShow } from './roster.js';
 import { gateAlts } from './insight.js';
 import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets, PET_ART } from './pix/art.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas } from './pix/atlas.js';
@@ -17,6 +17,8 @@ import { frameRaster, outline } from './pix/raster.js';
    낮은 품질은 farLow(분대 앞 130m쯤 — 그릴 물건이 조금 적게) */
 const FIT = { at: 0.70, up: 20, back: 24, minHz: 0.075, far: 180, farLow: 150 };
 const STEPS3 = [1, 0.75, 0.5];
+/* 95절: 개편 판의 특수병 · 탄 효과 · 총 레벨은 접은 레벨로 보인다(카드 · 일시정지 화면과 같게 — roster.lvShow). 표 레벨을 그대로 띄우면 'Lv5'와 카드의 'Lv3'이 어긋났다 */
+const lvOf = (s, t) => (s && s.endless && s.endless.bld ? lvShow(t) : t);
 const STEPS4 = [1, 0.75, 0.5, 0.33];
 const biomeGroup = (n) => BIOME_GROUP.get(n) || '';   // 지역 시트 → 그 지역(아틀라스 묶음), 나머지는 ''(늘 남는 공용 페이지)
 /* 무기 단계 색. 다섯째(4단계)는 과부하 코일(무한모드 유물)로만 닿는다 — 전기 보라(총알 옆에 튀는 불꽃, drawBullets). core WEAPON과 같은 길이(tests/art.mjs) */
@@ -1315,7 +1317,7 @@ export function createRenderer(cvs) {
           else if (e.type === 'fx') {
             // 탄종 상자: 그 탄 효과의 레벨('Lv2')과 탄종 색 불꽃(글자는 DOM 알림). 글자 색은 특수병 레벨 업과 같은 짝 — 미리 구운 글자만 쓴다
             const col = AMMO_COL[e.a] || '#FFFFFF';
-            float(e.x, 2.6, e.z, 'Lv' + e.lv, '#FFF09A', { icon: AMMO_COL[e.a] ? 'fx_' + e.a : null, out: PANEL.unit.out, life: 1.3 });
+            float(e.x, 2.6, e.z, 'Lv' + lvOf(s, e.lv), '#FFF09A', { icon: AMMO_COL[e.a] ? 'fx_' + e.a : null, out: PANEL.unit.out, life: 1.3 });
             burst(e.x, 1.2, e.z, 16, [col, '#FFFFFF', col], 3.5, 4, 0.6);
             ring(e.x, e.z, 0.2, 1.6, 0.35, col);
             powerSurge(col);
@@ -1323,7 +1325,7 @@ export function createRenderer(cvs) {
             screenFlash(0.14, '255,220,120');
           }
           else if (e.type === 'gunlv') {   // 69.2: ★ · 탄 효과가 끝난 뒤의 무기 상자 — 총 Lv +1
-            float(e.x, 2.6, e.z, 'Lv' + e.lv, '#FFF09A', { icon: 'gun', out: PANEL.unit.out, life: 1.3 });
+            float(e.x, 2.6, e.z, 'Lv' + lvOf(s, e.lv), '#FFF09A', { icon: 'gun', out: PANEL.unit.out, life: 1.3 });
             powerSurge('#FFE38A');
             for (let k = 0; k < 8; k++) part(e.x + (Math.random() - 0.5) * 1.6, 1 + Math.random(), e.z, (Math.random() - 0.5) * 3, 3 + Math.random() * 3, q.vz || 0, 0.9, '#FFE38A', 1, 3, 'star');
           }
@@ -1484,7 +1486,7 @@ export function createRenderer(cvs) {
           burst(cx, 1.4, cz, 14, [col, '#FFFFFF', '#FFD84A'], 3, 4, 0.6);
           if (e.k === 'men') float(cx, 2.4, cz, '+' + (e.to - e.from), '#DDF3FF', { icon: 'men', out: PANEL.good.out, life: 1.2, vz: q.vz });
           else if (e.k === 'gun') float(cx, 2.6, cz, '+1', '#FFE38A', { icon: 'gun', life: 1.2, vz: q.vz });
-          else if (e.k === 'fx' && AMMO_COL[e.a]) float(cx, 2.6, cz, 'Lv' + e.to, '#FFF09A', { icon: 'fx_' + e.a, out: PANEL.unit.out, life: 1.3, vz: q.vz });
+          else if (e.k === 'fx' && AMMO_COL[e.a]) float(cx, 2.6, cz, 'Lv' + lvOf(s, e.to), '#FFF09A', { icon: 'fx_' + e.a, out: PANEL.unit.out, life: 1.3, vz: q.vz });
           screenFlash(0.12, '255,220,120');
           break;
         }
@@ -1514,7 +1516,7 @@ export function createRenderer(cvs) {
         case 'spUp': {
           // 같은 특수병을 또 구했다(SIM 9): 'Lv2' + 그 특수병 자리에서 금빛 반짝임(별은 drawSpecial이 크게)
           spUpAt.set(e.id, time); spBig.set(e.id, 1);
-          float(e.x ?? q.x, 2.4, e.z ?? q.z, 'Lv' + e.lv, '#FFF09A', { icon: e.k, out: PANEL.unit.out, life: 1.3 });
+          float(e.x ?? q.x, 2.4, e.z ?? q.z, 'Lv' + lvOf(s, e.lv), '#FFF09A', { icon: e.k, out: PANEL.unit.out, life: 1.3 });
           const i = sp.findIndex((m) => m.id === e.id);
           if (i >= 0) { const pos = slotPos(q, i, R, q.x); burst(pos.x, 1.1, pos.z, 16, FX_COL.gold, 3, 4); ring(pos.x, pos.z, 0.2, 1.4, 0.35, '#FFD84A'); fx('glow', pos.x, 1, pos.z, 0.4, { col: '#FFD84A', r: 1.8 }); }
           screenFlash(0.12, '255,220,120');
@@ -2078,7 +2080,13 @@ export function createRenderer(cvs) {
     }
   }
   /* 특수병 레벨 별: 머리 위에 Lv만큼(Lv2 둘, Lv3 셋). 방금 오른 별은 잠깐 크게, Lv3은 가끔 반짝인다 */
+  const lvOpt = { size: 'small', scale: 1, fill: '#FFD84A', out: OUT };
   function lvStars(x, y, lv, fresh) {
+    if (lv > 5) {   // 95절: 여섯부터는 별 하나 + 숫자(머리 위가 별 줄로 넓어지지 않게)
+      lvOpt.fill = fresh && ((f60 >> 2) & 1) ? '#FFFFFF' : '#FFD84A';
+      font.draw(ctx, 'Lv' + lv, x, y, lvOpt);
+      return;
+    }
     for (let i = 0; i < lv; i++) {
       const sx = Math.round(x + (i - (lv - 1) / 2) * 5), sy = Math.round(y);
       const big = fresh && ((f60 >> 2) & 1);
@@ -3394,7 +3402,7 @@ export function createRenderer(cvs) {
     if (won) py -= Math.round(Math.abs(Math.sin(time * 9 + i)) * 2);
     const r = atlas.draw(ctx, sheet, fr, P.x, py, 0, variant);
     // 레벨(SIM 9): Lv2·Lv3은 머리 위 별
-    const lv = m.lv || 1;
+    const lv = lvOf(s, m.lv || 1);   // 95절: 별 수 = 화면 레벨(접은 레벨)
     if (lv > 1) lvStars(P.x, Math.round(py) - r.ay - 3, lv, time - (spUpAt.get(m.id) ?? -9) < 0.8);
     // 저격수 조준 반짝임(쿨이 거의 다 찼을 때)
     if (m.k === 'sniper' && typeof m.cd === 'number' && m.cd < 0.18 && m.cd > 0 && (f60 & 2)) atlas.draw(ctx, 'glint', 0, P.x + 6, py - 14);
