@@ -1399,6 +1399,10 @@ export function createRenderer(cvs) {
           shake(0.25);
           if (s.boss) burst(s.boss.x, 0.2, s.boss.z, 12, bfx().dust, 4, 2);
           break;
+        case 'bossRam':   // 93절: 돌진이 끝났다 — 받히면 큰 흔들림 · 붉은 번쩍임, 비키면 미끄러진 먼지 자국
+          if (e.hit) { shake(0.5); screenFlash(0.35, '255,122,69'); burst(e.x, 0.4, e.z + 1, 22, bfx().dust, 6, 3, 0.7); crackAt(e.x, e.z + 1.2, 3.2); }
+          else { shake(0.2); burst(e.x, 0.2, e.z, 14, bfx().dust, 4, 2); for (let i = 0; i < 4; i++) part(e.x + (Math.random() - 0.5) * 2.4, 0.2, e.z - 0.5, (Math.random() - 0.5) * 1.2, 1 + Math.random(), 1.5 + Math.random(), 0.6, FX_COL.dust[0], 2, 0, 'dust'); }
+          break;
         case 'stomp':
           stompT = time;   // 짓밟기는 길 전체를 흔든다(SIM: 옆 위치와 상관없이 맞는다) — 보스 발에서 분대까지 땅이 번쩍인다
           shake(0.3);
@@ -1821,6 +1825,44 @@ export function createRenderer(cvs) {
     project(view, x1, y, z1);
     trap(aL, aR, ay, bL, P.x, by);
     return true;
+  }
+  /* 보스 예고 띠(내려찍기 · 93절 돌진): 칸 [x0, x1]을 분대 뒤 3.5m ~ 보스 발까지. 빨갛게(주황) 그리는 범위 = 실제로 맞는 범위
+     (core.slamZone: 칸 ± SLAM_EDGE·분대 반지름 — 분대 중심이 그 안이면 맞는다). 칸 자체는 조금 더 진하게: 칸 밖으로 번진 띠는 '분대 몸이 걸리는 만큼'이다.
+     k: 예고가 찬 몫(분대 쪽에서 보스 쪽으로 진하게 차오른다) · go: 들이받는 중(띠 전체가 밝게 번쩍) */
+  const BAND_COL = { slam: { fill: '#E8384F', edge: '#FFB3BC', arDark: '#A92644', ar: '#FFE0D8' }, charge: { fill: '#FF8A2A', edge: '#FFD9A8', arDark: '#A8521C', ar: '#FFF1D8' } };
+  function laneBand(q, b, band, k, C, go = false) {
+    const pulse = (((time * (go ? 12 : 4)) | 0) & 1) ? 0.06 : 0;
+    const zn = slamZone(band, radius(q.n));
+    ctx.fillStyle = C.fill;
+    ctx.globalAlpha = (go ? 0.38 : 0.2) + pulse;
+    groundQuad(zn.x0, zn.x1, q.z - 3.5, b.z - 0.5, 0.02);
+    ctx.globalAlpha = 0.1;
+    groundQuad(Math.max(zn.x0, band.x0 + 0.1), Math.min(zn.x1, band.x1 - 0.1), q.z - 3.5, b.z - 0.5, 0.021);
+    ctx.globalAlpha = 0.5;
+    groundQuad(zn.x0, zn.x1, q.z - 3.5, q.z - 3.5 + (b.z - q.z + 3) * k, 0.03);
+    ctx.globalAlpha = 1;
+    // 맞는 범위의 가장자리: 밝은 선(분대 중심이 이 선 밖이면 안전)
+    ctx.fillStyle = C.edge;
+    for (const xe of [zn.x0, zn.x1]) {
+      if (Math.abs(xe) >= ROAD - 0.05) continue;
+      groundQuad(xe - 0.06, xe + 0.06, q.z - 3.5, b.z - 0.5, 0.035);
+    }
+    // 분대 쪽으로 행진하는 아래 화살표: 2px 두께의 V(팔 ~1.3u, 깊이 1.1u — 화면에서 납작해지지 않게) + 짙은 그림자 줄(V14). 돌진은 세 배 빠르게
+    const xm = (band.x0 + band.x1) / 2, sp = C === BAND_COL.charge ? 18 : 6;
+    for (let i = 0; i < 6; i++) {
+      const zz = q.z - 2 + ((((i * 3 - time * sp) % 18) + 18) % 18);
+      if (zz > b.z - 1.7 || !project(view, xm, 0.04, zz)) continue;
+      const tx = P.x, ty = P.y;
+      project(view, xm - 0.65, 0.04, zz + 1.1);
+      const lx = P.x, ly = P.y;
+      project(view, xm + 0.65, 0.04, zz + 1.1);
+      const rx = P.x, ry = P.y;
+      ctx.fillStyle = C.arDark;
+      pline(lx, ly + 2, tx, ty + 2); pline(tx, ty + 2, rx, ry + 2);
+      ctx.fillStyle = C.ar;
+      pline(lx, ly, tx, ty); pline(tx, ty, rx, ry);
+      pline(lx, ly + 1, tx, ty + 1); pline(tx, ty + 1, rx, ry + 1);
+    }
   }
   /* 먼 곳에서 나타날 때는 단계적으로(안개 끝 far에 맞춘다 — far의 86·92·98%). 기둥·판·숫자에 같은 값(R6) */
   function fadeIn(d) { const f = view.far; return d > f * 0.98 ? 0 : d > f * 0.92 ? 0.34 : d > f * 0.86 ? 0.67 : 1; }
@@ -2943,12 +2985,14 @@ export function createRenderer(cvs) {
     if (b.hp <= 0) return B.dead[0];
     if (time - bossImpactT < 0.28) return B.slam[0];
     if (b.slam) return B.windup[0];
+    if (b.dash && !b.dash.go) return B.roar[((time * 8) | 0) & 1];   // 93절: 돌진을 겨누는 동안 씩씩거린다
+    if (b.dash && b.dash.go) return B.walk[((time * 16) | 0) & 3];   // 들이받는 중: 네 배 빠른 걸음
     if (time - roarT < 0.9) return B.roar[((time * 8) | 0) & 1];
     if (b.clash) return B.stomp[((time * 6) | 0) & 1];
     return B.walk[((time * 4 * (b.enraged ? 1.25 : 1)) | 0) & 3];
   }
   function drawBoss(s, b, lag, bio) {
-    const walking = b.hp > 0 && !b.clash && !(b.stun > 0) && !(b.dash && !b.dash.go);   // 넉백으로 비틀거리는 동안·돌진 숨 고르기 중에는 서 있다
+    const walking = b.hp > 0 && !b.clash && !(b.stun > 0) && !b.dash;   // 넉백으로 비틀거리는 동안 · 돌진(겨누기 · 들이받기 — 93절) 중에는 걸음으로 앞당겨 그리지 않는다
     let z = walking ? b.z + b.walk * (b.enraged ? 1.25 : 1) * lag : b.z;
     let x = b.x;
     if (bossDeath) {
@@ -3917,43 +3961,9 @@ export function createRenderer(cvs) {
       }
     }
     const b = s.boss;
-    if (b && b.slam && b.hp > 0) {   // 보스가 쓰러지면 예고를 그리지 않는다
-      const k = clamp(1 - b.slam.t / b.slam.T, 0, 1);
-      const pulse = (((time * 4) | 0) & 1) ? 0.06 : 0;
-      // 빨갛게 그리는 범위 = 실제로 맞는 범위(core.slamZone: 칸 ± SLAM_EDGE·분대 반지름 — 분대 중심이 그 안이면 맞는다).
-      // 칸 자체는 조금 더 진하게: 칸 밖으로 번진 띠는 '분대 몸이 걸리는 만큼'이다
-      const zn = slamZone(b.slam, radius(q.n));
-      ctx.fillStyle = '#E8384F';
-      ctx.globalAlpha = 0.2 + pulse;
-      groundQuad(zn.x0, zn.x1, q.z - 3.5, b.z - 0.5, 0.02);
-      ctx.globalAlpha = 0.1;
-      groundQuad(Math.max(zn.x0, b.slam.x0 + 0.1), Math.min(zn.x1, b.slam.x1 - 0.1), q.z - 3.5, b.z - 0.5, 0.021);
-      ctx.globalAlpha = 0.5;
-      groundQuad(zn.x0, zn.x1, q.z - 3.5, q.z - 3.5 + (b.z - q.z + 3) * k, 0.03);
-      ctx.globalAlpha = 1;
-      // 맞는 범위의 가장자리: 밝은 선(분대 중심이 이 선 밖이면 안전)
-      ctx.fillStyle = '#FFB3BC';
-      for (const xe of [zn.x0, zn.x1]) {
-        if (Math.abs(xe) >= ROAD - 0.05) continue;
-        groundQuad(xe - 0.06, xe + 0.06, q.z - 3.5, b.z - 0.5, 0.035);
-      }
-      // 분대 쪽으로 행진하는 아래 화살표: 2px 두께의 V(팔 ~1.3u, 깊이 1.1u — 화면에서 납작해지지 않게) + 짙은 그림자 줄(V14)
-      const xm = (b.slam.x0 + b.slam.x1) / 2;
-      for (let i = 0; i < 6; i++) {
-        const zz = q.z - 2 + ((((i * 3 - time * 6) % 18) + 18) % 18);
-        if (zz > b.z - 1.7 || !project(view, xm, 0.04, zz)) continue;
-        const tx = P.x, ty = P.y;
-        project(view, xm - 0.65, 0.04, zz + 1.1);
-        const lx = P.x, ly = P.y;
-        project(view, xm + 0.65, 0.04, zz + 1.1);
-        const rx = P.x, ry = P.y;
-        ctx.fillStyle = '#A92644';
-        pline(lx, ly + 2, tx, ty + 2); pline(tx, ty + 2, rx, ry + 2);
-        ctx.fillStyle = '#FFE0D8';
-        pline(lx, ly, tx, ty); pline(tx, ty, rx, ry);
-        pline(lx, ly + 1, tx, ty + 1); pline(tx, ty + 1, rx, ry + 1);
-      }
-    }
+    // 보스가 쓰러지면 예고를 그리지 않는다. 내려찍기는 빨강, 돌진(93절)은 주황 — 같은 꼴(분대 ~ 보스 발까지 칸 띠 + 행진하는 화살표)
+    if (b && b.slam && b.hp > 0) laneBand(q, b, b.slam, clamp(1 - b.slam.t / b.slam.T, 0, 1), BAND_COL.slam);
+    else if (b && b.dash && b.hp > 0) laneBand(q, b, b.dash, b.dash.go ? 1 : clamp(1 - b.dash.t / b.dash.T, 0, 1), BAND_COL.charge, b.dash.go);
     if (b && b.clash && time - stompT < 0.22) {
       // 짓밟기: 길 전체(분대 뒤 끝 ~ 보스 발)가 잠깐 밝아진다 — 옆으로 비켜 서 있어도 맞는 까닭이 보이게
       ctx.fillStyle = '#FFF1DE';
