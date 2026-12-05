@@ -55,10 +55,18 @@ export function createMatesView(ctx) {
     box.append(lead, sup);
     return box;
   }
+  function addRoleDetails(box, id, mate, open) {
+    const details = el('details', 'mate-details');
+    details.open = open;
+    details.append(el('summary', '', '대장 · 지원 상세'), roleBoxes(id, mate));
+    box.append(details);
+  }
+
   /* 동료 카드(아홉 칸) */
   function card(id, cur, onPick, sub) {
     const d = D(), m = mateOf(d, id);
     const b = el('button', 'hero-pick' + (id === cur ? ' sel' : '') + (m ? '' : ' locked'));
+    b.setAttribute('aria-pressed', String(id === cur));
     b.appendChild(face(id, 2));
     b.appendChild(el('span', '', MATES[id].name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
     b.appendChild(el('small', 'mate-dia', m ? dia(m.star) + (m.res ? ` 공명 ${m.res}` : '') : MATES[id].joinText));
@@ -101,6 +109,8 @@ export function createMatesView(ctx) {
     // 고른 동료
     const id = view, M = MATES[id], m = mateOf(d, id);
     const box = document.getElementById('heroDetail');
+    const detailsOpen = box.dataset.mate === id && !!box.querySelector('details[open]');
+    box.dataset.mate = id;
     box.textContent = '';
     const top = el('div', 'hero-top');
     const pf = el('div', 'portrait');
@@ -112,7 +122,7 @@ export function createMatesView(ctx) {
     if (HEROES[id]) info.appendChild(el('p', 'hero-line', `“${HEROES[id].line}”`));
     top.append(pf, info);
     box.appendChild(top);
-    box.appendChild(roleBoxes(id, m));
+
     const act = el('div', 'stack');
     act.style.marginTop = '12px';
     if (m) {
@@ -149,9 +159,12 @@ export function createMatesView(ctx) {
       if (ctx.petOpen()) act.appendChild(el('p', 'muted', `신호 ${m.sig}${sigLeft(m) ? ` · 다음 ${nextStep(m).k === 'star' ? `${nextStep(m).to}성` : `공명 ${nextStep(m).to}`}까지 ${sigLeft(m)}` : ' · 무전탑에서 올릴 수 있어요'}`));
     }
     box.appendChild(act);
+    addRoleDetails(box, id, m, detailsOpen);
     const list = document.getElementById('heroList');
+    const offset = list.scrollLeft;
     list.textContent = '';
     for (const x of MATE_IDS) list.appendChild(card(x, view, (v) => { view = v; renderHouse(); }, (i) => (d.deck.lead === i ? '대장' : d.deck.sup.includes(i) ? '지원' : MATES[i].kind)));
+    list.scrollLeft = offset;
   }
 
   /* ---------- 무전탑: 호출 · 천장 · 확률 · 성 올리기 · 공명 · 고르는 신호 · 부품 꾸러미 ---------- */
@@ -162,6 +175,8 @@ export function createMatesView(ctx) {
     if (!radioView || !MATES[radioView]) radioView = MATE_IDS.find((x) => joined(d, x)) || MATE_IDS[0];
     const id = radioView, M = MATES[id], m = mateOf(d, id);
     const box = document.getElementById('petDetail');
+    const detailsOpen = box.dataset.mate === id && !!box.querySelector('details[open]');
+    box.dataset.mate = id;
     box.textContent = '';
     const top = el('div', 'hero-top');
     const pf = el('div', 'portrait');
@@ -172,7 +187,7 @@ export function createMatesView(ctx) {
     info.appendChild(el('p', 'hero-line mate-dia', m ? `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''} · 신호 ${m.sig}` : `잠김 · ${M.joinText}`));
     top.append(pf, info);
     box.appendChild(top);
-    box.appendChild(roleBoxes(id, m));
+
     const act = el('div', 'stack');
     act.style.marginTop = '12px';
     if (m) {
@@ -197,9 +212,12 @@ export function createMatesView(ctx) {
       }
     }
     box.appendChild(act);
+    addRoleDetails(box, id, m, detailsOpen);
     const list = document.getElementById('petList');
+    const offset = list.scrollLeft;
     list.textContent = '';
     for (const x of MATE_IDS) list.appendChild(card(x, radioView, (v) => { radioView = v; renderRadio(); }, (i, mm) => (sigLeft(mm) ? `신호 ${mm.sig}/${nextStep(mm).cost}` : '올릴 수 있어요')));
+    list.scrollLeft = offset;
     // 호출
     const call = document.getElementById('petEgg');
     call.textContent = '';

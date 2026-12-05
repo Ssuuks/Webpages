@@ -748,6 +748,8 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
+<link rel="preload" href="./assets/fonts/jua.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./assets/settlement.css">
 </head>
 <body>
 <canvas id="cv" aria-label="게임 화면"></canvas>
@@ -778,15 +780,24 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <section id="scrTown" class="screen" hidden data-tier="tent">
   <header class="town-head">
     <div class="town-top">
-      <h1 class="logo-s"><span class="l1">숫자부대</span><span class="l2">돌격</span></h1>
-      <div class="town-res"><span class="coinchip" id="tCoins">0</span><b class="star-chip">★ <span id="tStars">0</span></b></div>
+      <span class="town-leader" id="tLeaderFace" aria-hidden="true"><i class="hud-art hud-guard"></i></span>
+      <div class="town-identity">
+        <h1 class="logo-s"><span class="l1">숫자부대</span><span class="l2">돌격</span></h1>
+        <div class="town-chips"><b id="townStage"></b><span id="townDay"></span></div>
+      </div>
     </div>
-    <p class="tag" id="tTag"></p>
-    <div class="town-chips"><b class="town-chip stage" id="townStage"></b><span class="town-chip" id="townPop"></span><span class="town-chip" id="townDay"></span></div>
+    <div class="town-res">
+      <span class="town-money" title="코인"><i class="hud-art hud-coins" aria-hidden="true"></i><b id="tCoins">0</b></span>
+      <span class="town-parts" title="부품"><i class="hud-art hud-parts" aria-hidden="true"></i><b id="tParts">0</b></span>
+      <span class="town-stars" title="별"><i class="hud-art hud-stars" aria-hidden="true"></i><b id="tStars">0</b></span>
+      <span class="town-people" id="townPop"></span>
+    </div>
+    <p class="tag" id="tTag" hidden></p>
     <p class="town-next" id="townNext"></p>
-    <button id="raidBand" class="raid-band" hidden><b id="raidBandT">밤 행렬!</b><span id="raidBandS"></span></button>
+    <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
   </header>
-  <div class="town-world" id="townWorld"></div>
+  <div class="town-world" id="townWorld" aria-label="마을 둘러보기"></div>
+  <button id="townOverview" type="button" class="town-overview" aria-pressed="false">전체 보기</button>
   <div class="menu town-strip">
     <button id="storeChip" hidden>저장 꺼짐 · 눌러서 확인</button>
     <div id="resumeCard" hidden>
@@ -798,13 +809,26 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
         <div class="row"><button id="resumeDropYes" class="btn small">포기하기</button><button id="resumeDropNo" class="btn small">취소</button></div>
       </div>
     </div>
-    <button id="btnPlay" class="btn primary" data-focus><span id="tCycle" hidden></span>레벨 <span id="tPlayL">1</span> 출격</button>
-    <div class="row end-row" id="endRow" hidden>
-      <button id="btnEndless" class="btn endless">무한모드<small id="tEndless"></small></button>
+    <div class="town-facilities" id="townFacilities" hidden>
+      <div class="town-facilities-head"><h2>마을 시설</h2><button id="townFacilitiesClose" type="button" aria-label="시설 목록 닫기">×</button></div>
+      <div id="townFacilityList" class="town-facility-list"></div>
     </div>
-    <div class="row town-foot">
-      <button id="btnSet" class="btn small">설정</button>
-      <button id="btnNotes" class="btn small">패치 노트 · v<span id="tVer"></span></button>
+    <div class="town-facilities" id="townMenu" hidden>
+      <div class="town-facilities-head"><h2>메뉴</h2><button id="townMenuClose" type="button" aria-label="메뉴 닫기">×</button></div>
+      <div id="endRow" hidden>
+        <button id="btnEndless" class="town-menu-action" type="button"><b>원정</b><small id="tEndless"></small></button>
+      </div>
+      <button id="btnSet" class="town-menu-action" type="button"><b>설정</b></button>
+      <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
+    </div>
+    <div class="town-dock">
+      <button id="btnPlay" class="btn primary" data-focus><i class="hud-art hud-sortie" aria-hidden="true"></i><span><b>출격</b><small><span id="tCycle" hidden></span>레벨 <span id="tPlayL">1</span></small></span></button>
+      <nav class="town-shortcuts" aria-label="마을 바로가기">
+        <button id="btnFacilities" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townFacilities"><i class="hud-art hud-map" aria-hidden="true"></i>시설</button>
+        <button id="btnTownMates" class="town-shortcut" type="button"><i class="hud-art hud-mates" aria-hidden="true"></i>동료</button>
+        <button id="btnTownGuard" class="town-shortcut" type="button"><i class="hud-art hud-guard" aria-hidden="true"></i>수비대</button>
+        <button id="btnTownMenu" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townMenu"><i class="hud-art hud-menu" aria-hidden="true"></i>메뉴</button>
+      </nav>
     </div>
   </div>
 </section>
@@ -840,8 +864,8 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   <div class="sheet">
     <h2>동료 숙소 <span class="coinchip" id="hCoins">0</span></h2>
     <div id="heroDeck" class="deck-row" aria-label="덱 — 대장 하나와 지원 칸"></div>
+    <div class="hero-list" id="heroList" aria-label="동료 선택"></div>
     <div id="heroDetail"></div>
-    <div class="hero-list" id="heroList"></div>
     <button id="heroBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
   </div>
 </section>
@@ -1031,15 +1055,22 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   <div class="sheet">
     <h2>무전탑 <span class="coinchip" id="pCoins">0</span> <span class="partchip" id="pParts">부품 0</span></h2>
     <div id="petEgg" class="pet-egg"></div>
+    <div class="hero-list" id="petList" aria-label="동료 선택"></div>
     <div id="petDetail"></div>
-    <div class="hero-list" id="petList"></div>
     <button id="petBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
   </div>
 </section>
 
 <section id="scrRaid" class="screen dim" hidden>
-  <div class="sheet">
-    <h2><span id="rdTitle">밤 행렬</span> <button class="back" id="rdBack" data-back="title">닫기</button></h2>
+  <div class="sheet raid-sheet">
+    <div class="raid-banner-art"><canvas id="rdGate" aria-hidden="true" hidden></canvas>
+      <h2><span id="rdTitle">밤 행렬</span><button class="back" id="rdBack" data-back="title">닫기</button></h2>
+    </div>
+    <div class="raid-readiness">
+      <div><span>출전 병력</span><b id="rdReady"></b></div>
+      <div><span>부상</span><b id="rdHurt"></b></div>
+      <div><span>방어 보상 · 코인</span><b id="rdCoin"></b></div>
+    </div>
     <p class="muted" id="rdWhat"></p>
     <p class="raid-line" id="rdBoss"></p>
     <div class="raid-box" id="rdTwist" hidden></div>
@@ -1077,8 +1108,10 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 </section>
 
 <section id="scrRaidRes" class="screen dim" hidden>
-  <div class="sheet stack">
-    <div id="rrTitle" class="raid-title">막았어요!</div>
+  <div class="sheet stack raid-sheet">
+    <div class="raid-banner-art"><canvas id="rrGate" aria-hidden="true" hidden></canvas>
+      <h2 id="rrTitle" class="raid-title">막았어요!</h2>
+    </div>
     <p class="raid-line" id="rrLine"></p>
     <div class="raid-box" id="rrBody"></div>
     <button id="rrAgain" class="btn primary" hidden>다시 막기</button>
@@ -1108,6 +1141,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 </section>
 
 <section id="scrStory" class="screen story" hidden role="dialog" aria-live="polite" aria-label="이야기">
+  <img id="storyIllustration" class="story-illustration" alt="" decoding="async" hidden>
   <div class="story-box" id="storyBox">
     <button id="storySkip" class="btn small story-skip">건너뛰기</button>
     <div class="story-tag" id="storyTag"></div>

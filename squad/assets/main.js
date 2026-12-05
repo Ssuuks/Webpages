@@ -15,7 +15,8 @@ import {
 } from './store.js';
 import { saveRun, loadRun, clearRun, encodeBackup, decodeBackup } from './save.js';
 import { PATCH } from './patch.js';
-import { upgState, heroLimitOf, bumpDay, rescueOf, rescueTarget, migrantsOf, townPop, townDots, anyDot, RESCUE } from './town.js';
+import { paintedPortrait } from './settlementart.js';
+import { upgState, heroLimitOf, bumpDay, rescueOf, rescueTarget, migrantsOf, townPop, townStageInfo, townDots, anyDot, RESCUE } from './town.js';
 import { createTownView, rescueLine } from './townview.js';
 import { canSup, supLv, setLead, toggleSup, deckIds, resForRun, grantBoss, runSig, lapPick, sigLine, joinByProgress, leadStar } from './mates.js';
 import { createMatesView } from './matesview.js';
@@ -339,6 +340,7 @@ const SCREENS = ['scrTown', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUp
 function show(id) {
   for (const k of SCREENS) $(k).hidden = k !== id;
   townView.setActive(id === 'scrTown');   // 마을 주민은 마을이 보일 때만 걷는다
+  $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
   $('hud').hidden = !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
   const touch = mode === 'play';
   $('touchL').hidden = !touch;
@@ -398,6 +400,18 @@ function renderTitle() {
   $('tCycle').hidden = topCycle() <= 1;
   $('tCycle').textContent = cycName(data.cycle) + ' · ';
   $('tCoins').textContent = compact(data.coins);
+  $('tParts').textContent = compact(data.parts | 0);
+  const leader = $('tLeaderFace');
+  const lead = data.deck.lead || '';
+  if (lead !== (leader.dataset.id || '')) {
+    leader.dataset.id = lead;
+    if (lead) leader.replaceChildren(townFaceEl(lead, 2));
+    else {
+      const badge = document.createElement('i');
+      badge.className = 'hud-art hud-guard';
+      leader.replaceChildren(badge);
+    }
+  }
   $('tStars').textContent = totalStars(data);
   $('storeChip').hidden = storageMode() === 'ok';
   $('storeChip').textContent = storageMode() === 'full' ? '저장 공간이 가득 찼어요' : '저장 꺼짐 · 눌러서 확인';
@@ -479,6 +493,7 @@ function faceEl(id, scale, cls = 'fallback') {
   sp.style.color = HEROES[id] ? HEROES[id].color : '#fff';
   return sp;
 }
+const townFaceEl = (id, scale) => paintedPortrait(id, scale, faceEl(id, scale));
 function iconEl(k, scale) {
   try {
     const c = renderer.icon && renderer.icon(k, scale);
@@ -514,13 +529,13 @@ const TAG_LINE = {
 
 /* 동료 숙소 · 무전탑(matesview.js — 단계 3): 그리기 도구만 넘긴다 */
 const matesView = createMatesView({
-  data: () => data, save: () => save(data), sfx, vibe, toast, notice, faceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
+  data: () => data, save: () => save(data), sfx, vibe, toast, notice, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
 });
 /* 이야기(storyview.js — 단계 2): 대화 상자 · 지난 이야기 · 주민 명부. 장면은 story.js, 셈은 chronicle.js */
 const story = createStoryView({
-  data: () => data, save: () => save(data), sfx, faceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
+  data: () => data, save: () => save(data), sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
 });
 /* 밤 행렬(raidview.js — 단계 5): 비상 띠 · 방어 시트 · 수비대 막사 · 방어전 결과. 셈은 guard.js, 판은 core.newRaid */
@@ -605,7 +620,7 @@ function openJoin(id) {
   $('joinLater').hidden = already;
   const face = $('joinFace');
   face.textContent = '';
-  face.appendChild(faceEl(id, 4));
+  face.appendChild(townFaceEl(id, 4));
   $('joinName').textContent = `${H.name} · ${H.role}`;
   $('joinLine').textContent = `“${H.line}”`;
   $('joinSkill').innerHTML = `<b>${H.skill.name}</b>${H.skill.text(1)}<br><small>게이지가 다 차면 화면 아래 가운데 대장 버튼${FINE ? '(또는 Space 키)' : ''}을 눌러요</small>`;
@@ -1225,6 +1240,7 @@ function startRaid(level, st, meta) {
   s = st;
   prevZ = s.squad.z;
   renderer.reset();
+  renderer.setRaidGate(townStageInfo(data).n - 1);
   sfx.click();
   begin(level.L);
   toast(meta.label || `${meta.name} 행렬 · 수비대 ${meta.n}명`, 1800);
@@ -4024,7 +4040,6 @@ function start(hotData) {
   applySettings();
   resize();
   prepBiome(curProg().cur);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
-  Promise.resolve(renderer.ready).then(() => townView.prebake());   // 마을 건물 그림(나머지 마을 단계)은 쉬는 틈에
   // 규칙(SIM)이 바뀌기 전에 저장한 판은 이어 할 수 없다 — 조용히 사라지지 않게 알린다(진 판으로 세지 않는다)
   const oldRun = loadRun();
   const dropped = oldRun && oldRun.sim !== SIM && oldRun.id !== data.lastRunId ? oldRun : null;

@@ -1,38 +1,11 @@
 /* 마을 화면(PLAN.md 단계 1 · 1.5) — 둘러보는 마을 장면(townworld.js) + 위 글(단계 · 주민 · 날짜). 판 규칙 · 저장은 건드리지 않고 저장(data)을 읽어 그리기만 한다.
    건물을 누르면 지금 화면을 그대로 연다(열고 닫는 일은 main.js의 onOpen) — 이 파일은 이름표 글 · 점 · 장면에 넘길 값만 맡는다.
-   장면 그림(atlas.webp)을 못 불러오면 건물 자리에 옛 도트 아이콘(pix/town.js)을 그린다. 마을 단계가 오르면 건물 모습이 바뀐다(천막 → 나무 → 돌 → 강철). */
-import { rasterCanvas } from './pix/atlas.js';
-import { buildingRaster, TIER_IDS } from './pix/town.js';
+   마을 단계가 오르면 원화와 그 안의 동선이 함께 바뀐다. */
 import { createTownWorld, TIER_ORDER } from './townworld.js';
-import { HEROES, PETS, AMMO, LEAD_IDS } from './roster.js';
+import { HEROES, AMMO, LEAD_IDS } from './roster.js';
 import { heroLvOf, UPGRADES, prog, maxCycle } from './store.js';
 import { BUILDINGS, townPopInfo, townStageInfo, townDay, townDots, anyDot, nextStage, upgState, rescueOf, rescueTarget, dayPhase } from './town.js';
 
-const SCALE = 3;
-const cache = new Map();   // 'kind:tier' → 원본 캔버스(타일마다 복사해 쓴다)
-
-function baked(kind, tier) {
-  const k = kind + ':' + tier;
-  let c = cache.get(k);
-  if (!c) {
-    const R = buildingRaster(kind, tier);
-    c = rasterCanvas(R, SCALE);
-    cache.set(k, c);
-  }
-  return c;
-}
-/* 쉬는 틈에 옛 도트 건물(장면 그림을 못 불러올 때 쓰는 것)을 굽는다: 지금 단계 → 나머지 단계 */
-function whenIdle(fn) {
-  if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 1500 });
-  else setTimeout(fn, 60);
-}
-export function prebake(tier = 'tent') {
-  const jobs = [];
-  const tiers = [tier, ...TIER_IDS.filter((t) => t !== tier)];
-  for (const t of tiers) for (const b of BUILDINGS) jobs.push(() => baked(b.id, t));
-  const next = () => { const j = jobs.shift(); if (!j) return; try { j(); } catch { /* 그림이 없어도 마을은 돈다 */ } whenIdle(next); };
-  whenIdle(next);
-}
 const pad = (n) => String(n);
 /* 건물마다 한 줄 설명(무엇이 들어 있나) */
 function subOf(d, id, flags) {
@@ -43,14 +16,13 @@ function subOf(d, id, flags) {
     case 'forge': return upg('fire');
     case 'depot': return upg('coin');
     case 'lodge': {
-      const sel = d.heroes.sel && HEROES[d.heroes.sel];
-      return sel ? `${sel.name} Lv${heroLvOf(d, d.heroes.sel)}` : '레벨 3부터';
+      const lead = d.deck.lead;
+      return HEROES[lead] ? `${HEROES[lead].name} Lv${heroLvOf(d, lead)}` : '동료 편성';
     }
     case 'armory': { const a = d.ammo.sel && AMMO[d.ammo.sel]; return a ? a.name : '보통탄'; }
     case 'radio': {
       if (!flags.petOpen) return '1회차 엔딩 뒤에 열려요';
-      const p = d.pets;
-      return p.eggs > 0 ? `알 ${p.eggs}개!` : p.team.length > 1 ? `${PETS[p.team[0]].name} 외 ${p.team.length - 1}` : p.sel && PETS[p.sel] ? PETS[p.sel].name : '알에서 태어나요';
+      return '호출 · 공명';
     }
     case 'fort': {
       if (!d.guard) return '첫 밤 행렬(레벨 5) 뒤에 열려요';
@@ -89,11 +61,57 @@ export function rescueLine(d, cycle, L) {
 export function createTownView({ root, host, onOpen }) {
   const world = createTownWorld({ host, onOpen });
   world.setButtons(BUILDINGS);
-  let tierNow = 'tent';
-  world.setFallback((g, id, x, y) => {
-    try { const c = baked(id, tierNow); g.imageSmoothingEnabled = false; g.drawImage(c, x - 34, y - 60, 68, 60); g.imageSmoothingEnabled = true; } catch { /* 글로 눌린다 */ }
+  const panels = [
+    { toggle: root.querySelector('#btnFacilities'), body: root.querySelector('#townFacilities'), close: root.querySelector('#townFacilitiesClose') },
+    { toggle: root.querySelector('#btnTownMenu'), body: root.querySelector('#townMenu'), close: root.querySelector('#townMenuClose') },
+  ];
+  const list = root.querySelector('#townFacilityList');
+  const shortcuts = new Map();
+  const guard = root.querySelector('#btnTownGuard');
+  let openPanel = null;
+  function selectPanel(next, focus = false) {
+    const before = openPanel;
+    openPanel = next;
+    for (const panel of panels) {
+      panel.body.hidden = next !== panel;
+      panel.toggle.setAttribute('aria-expanded', String(next === panel));
+    }
+    if (focus) (next ? next.close : before?.toggle)?.focus({ preventScroll: true });
+  }
+  for (const panel of panels) {
+    panel.toggle.addEventListener('click', () => selectPanel(openPanel === panel ? null : panel, true));
+    panel.close.addEventListener('click', () => selectPanel(null, true));
+  }
+  root.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !openPanel) return;
+    event.stopPropagation();
+    selectPanel(null, true);
   });
-
+  host.addEventListener('pointerdown', () => {
+    if (openPanel) selectPanel(null);
+  });
+  const overview = root.querySelector('#townOverview');
+  overview.addEventListener('click', () => {
+    const on = overview.getAttribute('aria-pressed') !== 'true';
+    overview.setAttribute('aria-pressed', String(on));
+    overview.textContent = on ? '가까이 보기' : '전체 보기';
+    world.setOverview(on);
+  });
+  root.querySelector('#btnTownMates').addEventListener('click', () => onOpen(BUILDINGS.find((b) => b.id === 'lodge')));
+  guard.addEventListener('click', () => onOpen(BUILDINGS.find((b) => b.id === 'guard')));
+  for (const building of BUILDINGS) {
+    const button = document.createElement('button');
+    const name = document.createElement('b');
+    const detail = document.createElement('small');
+    name.textContent = building.name;
+    button.append(name, detail);
+    button.addEventListener('click', () => {
+      selectPanel(null);
+      onOpen(building);
+    });
+    list.append(button);
+    shortcuts.set(building.id, { button, detail });
+  }
   /* d: 저장. flags: { petOpen(무전탑이 열렸다), newHero(합류 안내를 아직 안 본 영웅이 있다) } */
   function render(d, flags = {}) {
     const info = townStageInfo(d);
@@ -106,6 +124,8 @@ export function createTownView({ root, host, onOpen }) {
     root.querySelector('#townDay').textContent = `${townDay(d) + 1}일째 · ${ph.name}`;
     root.querySelector('#townNext').textContent = nextText(d);
     const dots = townDots(d, flags);
+    guard.disabled = !flags.guardOpen;
+    guard.title = flags.guardOpen ? '수비대 막사' : '첫 밤 행렬에 열려요';
     for (const b of BUILDINGS) {
       const el = world.buttons.get(b.id);
       const locked = (b.id === 'radio' && !flags.petOpen) || ((b.id === 'guard' || b.id === 'fort') && !flags.guardOpen);
@@ -115,10 +135,34 @@ export function createTownView({ root, host, onOpen }) {
       el.querySelector('.tw-sub').textContent = sub;
       el.querySelector('.nudge').hidden = !dots[b.id];
       el.setAttribute('aria-label', `${b.name} — ${sub}${dots[b.id] ? ' · 새 일이 있어요' : ''}`);
+      const shortcut = shortcuts.get(b.id);
+      shortcut.button.disabled = locked;
+      shortcut.button.classList.toggle('novel', !!dots[b.id]);
+      shortcut.detail.textContent = sub;
     }
-    tierNow = info.tier;
-    world.update({ ti: Math.max(0, TIER_ORDER.indexOf(info.tier)), phase: ph.id, pop: pop.total, locked: { radio: !flags.petOpen, guard: !flags.guardOpen, fort: !flags.guardOpen }, scar: { fort: !!(d.fort && d.fort.scar && d.fort.scar.length) }, fixed: { fort: !!(d.fort && d.fort.fixed && Object.keys(d.fort.fixed).length) }, sleep: { fort: d.fort ? d.fort.sleep | 0 : 0 }, mates: LEAD_IDS.filter((id) => heroLvOf(d, id) > 0) });
+    const fort = d.fort;
+    world.update({
+      ti: TIER_ORDER.indexOf(info.tier),
+      phase: ph.id,
+      alarm: root.classList.contains('alarm'),
+      low: d.set.low,
+      pop: pop.total,
+      locked: { radio: !flags.petOpen, guard: !flags.guardOpen, fort: !flags.guardOpen },
+      fort: {
+        scar: !!fort?.scar?.length,
+        fixed: Object.keys(fort?.fixed || {}).length > 0,
+        sleep: fort?.sleep | 0,
+      },
+      mates: LEAD_IDS.filter((id) => heroLvOf(d, id) > 0),
+    });
     return anyDot(dots);
   }
-  return { render, prebake: () => prebake(tierNow), dotsOf: (d, flags) => townDots(d, flags), setActive: (on) => world.setActive(on) };
+  return {
+    render,
+    dotsOf: (d, flags) => townDots(d, flags),
+    setActive(on) {
+      if (!on) selectPanel(null);
+      world.setActive(on);
+    },
+  };
 }
