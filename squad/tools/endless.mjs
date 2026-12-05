@@ -1,5 +1,5 @@
 /* 무한모드 측정: 봇마다 판을 돌려 잡은 보스 수(도달 구간)의 분포를 본다.
-   node squad/tools/endless.mjs [--seeds 24] [--bots sloppy0.1,sloppy0.3,idle,random] [--up 10] [--hero mungchi] [--herolv 5] [--max 30] [--trace]
+   node squad/tools/endless.mjs [--seeds 24] [--bots sloppy0.1,sloppy0.3,idle,random] [--up 10] [--hero mungchi] [--herolv 5] [--max 30] [--trace] [--pets fox:10,…] [--res n]
    보스 뒤 3택 1(단계 해금 1단계): [--cards think,random,men,first,look] [--unl 1] [--ammo pierce,burst,rapid,frost]
    --cards가 없으면 예전 그대로(카드 없음). 있으면 (봇 × 카드 고르기)마다 한 줄 + 고른 카드 종류 분포. --unl은 --cards가 있으면 1이 기본
    (2: 탄 효과·탄종 상자·시너지 + 4구간부터 장애물(장갑문·폭발 드럼통·방패 정예) — core.CARD.stageMax까지. 장애물만 끄고 재려면 C.RUN_ORDER.obstacle = Infinity),
@@ -221,6 +221,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const ids = (v) => (v === 'all' ? RELIC_IDS.slice() : (v || '').split(',').filter((id) => RELICS[id]));
   const relicsOpen = ids(arg('relics', 'all'));
   const hold = ids(arg('hold', ''));
+  // 단계 3: --pets fox:10,penguin:10,newt:10(지원 — id:펫Lv, 5성 = Lv10) · --res n(덱 전원의 공명 — 원정 판에만)
+  const pets = (arg('pets', '') || '').split(',').filter(Boolean).map((x) => { const [id, l] = x.split(':'); return { id, lv: +l || 10 }; });
+  const resN = +arg('res', 0);
   for (const name of bots) {
     for (const pk of cards.length ? cards : [null]) {
       const res = [];
@@ -228,6 +231,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       for (let i = 0; i < seeds; i++) {
         const pol = makeBot(name, 1000 + i, { skill: true });
         const o = { seed: 77 + i * 13, start: C.START_N + 2 * Math.min(up, +arg('startup', up)), fire: up, hero: hero === 'none' ? null : { id: hero, lv: heroLv } };
+        if (pets.length) o.pets = pets;
+        if (resN > 0) { o.res = {}; for (const id of [...(o.hero ? [o.hero.id] : []), ...pets.map((q) => q.id)]) o.res[id] = resN; }   // 공명(STORY.md 4.5): 덱 전원에 같은 공명
         if (pk && flag('build')) o.build = 2;
         if (pk) { o.unl = unl; o.ammoOpen = ammoOpen; if (unl >= 3) { o.relicsOpen = relicsOpen; o.relics = hold; } if (flag('flame')) o.flame = true; }
         res.push(runEndless(o, pol, maxSeg, undefined, pk ? makePicker(pk, 2000 + i) : null));
@@ -241,7 +246,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const rh = {};
       for (const p of res.flatMap((r) => r.picks || [])) if (p.startsWith('relic:')) rh[p.slice(6)] = (rh[p.slice(6)] | 0) + 1;
       const rl = Object.keys(rh).length ? ` | 유물 ${Object.entries(rh).map(([k, v]) => `${k} ${v}`).join(' ')}` : '';
-      console.log(`${label} up${up} 중앙 ${median(b)} 평균 ${(b.reduce((a, c) => a + c, 0) / b.length).toFixed(2)} 최소 ${Math.min(...b)} 최대 ${Math.max(...b)} | 분포 ${JSON.stringify(hist)} | 시간 중앙 ${Math.round(median(res.map((r) => r.t)))}초 코인 중앙 ${median(res.map((r) => r.coins))} | 경기장에서 죽음 ${res.filter((r) => r.arena).length}/${res.length}${ch}${rl} | ${Date.now() - t0}ms`);
+      console.log(`${label} up${up}${resN ? ` res${resN}` : ''} 중앙 ${median(b)} 평균 ${(b.reduce((a, c) => a + c, 0) / b.length).toFixed(2)} 최소 ${Math.min(...b)} 최대 ${Math.max(...b)} | 분포 ${JSON.stringify(hist)} | 시간 중앙 ${Math.round(median(res.map((r) => r.t)))}초 코인 중앙 ${median(res.map((r) => r.coins))} | 경기장에서 죽음 ${res.filter((r) => r.arena).length}/${res.length}${ch}${rl} | ${Date.now() - t0}ms`);
       if (flag('trace')) for (const r of res.slice(0, 6)) console.log('   ', r.bosses, r.cause, r.arena ? 'arena' : 'run', 'ns', r.ns.join('→'), 'peak', r.peak, ...(r.picks ? ['picks', r.picks.join(',')] : []));
     }
   }

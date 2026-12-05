@@ -240,6 +240,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .hero-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
 .hero-pick { border-radius: 14px; background: var(--panel2); border: 3px solid var(--edge); padding: 8px 4px; display: grid; justify-items: center; gap: 4px; font-family: var(--display); font-size: 14px; }
 .hero-pick canvas { width: 64px; height: 64px; }
+/* 단계 3: 동료 숙소의 덱 줄 · 성 ◆ · 부품 칩 · 대장일 때/지원일 때 */
+.deck-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.deck-slot { border-radius: 12px; background: var(--panel2); border: 2px solid var(--edge); padding: 6px 2px; display: grid; justify-items: center; gap: 2px; font-family: var(--display); font-size: 13px; color: inherit; min-height: 74px; }
+.deck-slot canvas { width: 32px; height: 32px; }
+.deck-slot small { font-family: inherit; font-size: 10px; opacity: .75; }
+.deck-slot.empty { border-style: dashed; opacity: .8; }
+.mate-dia, .hero-pick small.mate-dia { color: #FFD45C; letter-spacing: 1px; }
+.mate-roles .skill-box em { display: inline; }
+.partchip { font-family: var(--display); font-size: 14px; padding: 2px 8px; border-radius: 10px; background: #2E3A4E; color: #9EE7FF; vertical-align: middle; }
 .hero-pick.sel { border-color: var(--amber); }
 .hero-pick.locked { opacity: 0.55; }
 .hero-pick small { font-family: var(--body); font-size: 10px; color: var(--muted); text-align: center; line-height: 1.3; }
@@ -676,7 +685,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 </div>
 <div id="touchL" class="touch-hint" hidden aria-hidden="true">◀</div>
 <div id="touchR" class="touch-hint" hidden aria-hidden="true">▶</div>
-<button id="skillBtn" hidden aria-label="영웅 스킬"><span class="face" id="skillFace"></span><span class="lbl" id="skillLbl">스킬</span></button>
+<button id="skillBtn" hidden aria-label="대장 스킬"><span class="face" id="skillFace"></span><span class="lbl" id="skillLbl">스킬</span></button>
 <div id="tut" hidden><div class="hands"><span class="hand"></span><span class="hand"></span></div><p id="tutText">화면 왼쪽·오른쪽을 꾹 눌러 이동</p></div>
 <div id="tip" hidden role="status"></div>
 <!-- 안내 멈춤(무한모드·캠페인 공통): 안내가 뜨면 판이 멈추고, 눌러야 이어진다(실시간으로 가려지며 지나가던 안내를 읽을 수 있게) -->
@@ -729,7 +738,8 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrHero" class="screen dim" hidden>
   <div class="sheet">
-    <h2>영웅 <span class="coinchip" id="hCoins">0</span></h2>
+    <h2>동료 숙소 <span class="coinchip" id="hCoins">0</span></h2>
+    <div id="heroDeck" class="deck-row" aria-label="덱 — 대장 하나와 지원 칸"></div>
     <div id="heroDetail"></div>
     <div class="hero-list" id="heroList"></div>
     <button id="heroBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
@@ -764,7 +774,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div class="danger" style="margin-top:10px">
       <button id="resetAsk" class="btn small">진행 초기화</button>
       <div id="resetConfirm" hidden class="stack">
-        <p class="warn">레벨·별·코인·강화·영웅이 모두 지워져요. 설정의 '되돌리기'로 한 번은 살릴 수 있어요.</p>
+        <p class="warn">레벨·별·코인·강화·동료가 모두 지워져요. 설정의 '되돌리기'로 한 번은 살릴 수 있어요.</p>
         <div class="row"><button id="resetNo" class="btn small">취소</button><button id="resetYes" class="btn small" style="color:#FF8A6B">지우기</button></div>
       </div>
     </div>
@@ -876,8 +886,8 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <section id="scrLoad" class="screen dim" hidden>
   <div class="sheet">
     <h2>함께 출격</h2>
-    <div id="ldHeroWrap"><h3>영웅</h3><div id="ldHero" class="ld-grid"></div></div>
-    <div id="ldPetWrap"><h3>펫 <small id="ldPetN" class="muted"></small></h3><div id="ldPet" class="ld-grid"></div></div>
+    <div id="ldHeroWrap"><h3>대장</h3><div id="ldHero" class="ld-grid"></div></div>
+    <div id="ldPetWrap"><h3>지원 <small id="ldPetN" class="muted"></small></h3><div id="ldPet" class="ld-grid"></div></div>
     <div id="ldAmmoWrap"><h3>탄종 <small id="ldStars" class="muted"></small></h3><div id="ldAmmo" class="ld-grid"></div><p id="ldAmmoInfo" class="muted ld-info"></p></div>
     <div id="ldGunWrap"><h3>총</h3><div id="ldGun" class="ld-grid"></div><p id="ldGunInfo" class="muted ld-info"></p></div>
     <div id="ldSupWrap"><h3>보급품 <small class="muted">이번 판만 · 출격할 때 코인을 내요</small></h3><div id="ldSup" class="ld-grid"></div>
@@ -918,17 +928,17 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrPet" class="screen dim" hidden>
   <div class="sheet">
-    <h2>펫 <span class="coinchip" id="pCoins">0</span></h2>
+    <h2>무전탑 <span class="coinchip" id="pCoins">0</span> <span class="partchip" id="pParts">부품 0</span></h2>
+    <div id="petEgg" class="pet-egg"></div>
     <div id="petDetail"></div>
     <div class="hero-list" id="petList"></div>
-    <div id="petEgg" class="pet-egg"></div>
     <button id="petBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
   </div>
 </section>
 
 <section id="scrJoin" class="screen dim" hidden>
   <div class="sheet stack">
-    <div id="joinTitle">새 영웅 합류!</div>
+    <div id="joinTitle">새 대장 합류!</div>
     <div class="portrait" id="joinFace"></div>
     <div class="hero-name" id="joinName"></div>
     <p class="hero-line" id="joinLine"></p>

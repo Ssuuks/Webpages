@@ -81,7 +81,7 @@ export const synergyOf = (lv) => { const l = Math.max(1, Math.floor(lv) || 1); r
    세 영웅은 같은 레벨이면 집중한 사람(sloppy0.1)의 승률이 ±5%p 안이 되게 맞췄다(tools/bench.mjs --hero). */
 export const HEROES = {
   mungchi: {
-    name: '뭉치 대장', role: '지휘', color: '#FF9F43', match: 'flame',   // 짝 특수병 화염병(무한모드 4단계 판에만 — 캠페인에는 화염병이 없다): 합류·레벨 업에 게이지, 돌격 나팔 동안 불 지대 폭(UNITS.flame.horn)
+    name: '뭉치 대장', role: '운영', color: '#FF9F43', match: 'flame',   // 짝 특수병 화염병(무한모드 4단계 판에만 — 캠페인에는 화염병이 없다): 합류·레벨 업에 게이지, 돌격 나팔 동안 불 지대 폭(UNITS.flame.horn)
     look: '별 달린 장교 모자를 비뚤게 쓴 귤빛 단발, 바람에 날리는 노랑 스카프, 몸만 한 확성기',
     line: '목소리는 부대 최강, 용기는… 연습 중!',
     unlock: { type: 'clear', L: 2, text: '레벨 2를 깨면 합류' },
@@ -94,7 +94,7 @@ export const HEROES = {
     skillB: { name: '돌격 나팔', text: (lv) => `5초 동안 총알 피해 ×${hv('mungchi', 'dmg', lv).toFixed(2)} · 불 때 앞 ${HORN.reach}m 좀비를 ${HORN.push}m 밀어내고 ${HORN.stun}초 멈춰요(자폭 좀비는 그 자리에서 터져요 · 게이트에는 안 들어요)` },
   },
   bori: {
-    name: '보리', role: '의무', color: '#FF8FB8', match: 'medic',
+    name: '보리', role: '방어', color: '#FF8FB8', match: 'medic',
     look: '하트 간호모, 흰 리본으로 묶은 솜사탕빛 트윈테일, 몸보다 큰 하트 가방, 볼에 반창고',
     line: '다치면 혼나요! …그래도 다치면 바로 와요.',
     unlock: { type: 'clear', L: 8, text: '레벨 8을 깨면 합류' },
@@ -105,7 +105,7 @@ export const HEROES = {
     skillB: { name: '괜찮아 주사', text: (lv) => `방금 잃은 병사(무엇에 잃었든)의 ${pc(hv('bori', 'heal', lv))}%를 바로 되살리고, ${HEROES.bori.skill.dur}초 동안 잃는 병사를 절반으로 줄여요` },
   },
   nabi: {
-    name: '나비', role: '저격', color: '#4FD1C5', match: 'sniper',
+    name: '나비', role: '공격', color: '#4FD1C5', match: 'sniper',
     look: '커다란 분홍 나비 리본으로 묶은 긴 민트빛 머리, 졸린 반달눈, 키 두 배의 총',
     line: '하암… 한 발이면 돼. 깨우지 마.',
     unlock: { type: 'stars', n: 30, text: '별 30개를 모으면 합류' },
@@ -190,33 +190,33 @@ export function heroesEarned(maxL, stars) {
 export const PET_MAX_LV = 10;
 export const PETS = {
   fox: {
-    name: '사막 여우', biome: 'desert', fx: 'crit', p: [0.02, 0.1], color: '#E8B86A',
-    line: '귀가 쫑긋! 빈틈이 보여요',
+    name: '모루', biome: 'desert', fx: 'crit', p: [0.02, 0.1], color: '#E8B86A',
+    line: '빈틈 보인다. 거기!',
     fxName: '크리티컬', text: (lv) => `총알이 ${pp('fox', lv)}% 확률로 2배 피해(보스에게도)`,
   },
   penguin: {
-    name: '펭귄', biome: 'snow', fx: 'far', p: [0.07, 0.35], color: '#8FD3FF',
-    line: '뒤뚱뒤뚱… 그래도 멀리 봐요',
+    name: '방울', biome: 'snow', fx: 'far', p: [0.07, 0.35], color: '#8FD3FF',
+    line: '좌표 불러요, 더 멀리!',
     fxName: '멀리 쏘기', text: (lv) => `일제 사격마다 ${pp('penguin', lv)}% 확률로 그 한 번은 사거리 1.5배`,
   },
   cat: {
-    name: '도시 고양이', biome: 'city', fx: 'wide', p: [0.06, 0.3], color: '#B9B4C8',
-    line: '골목은 내 구역이야옹',
+    name: '쪽지', biome: 'city', fx: 'wide', p: [0.06, 0.3], color: '#B9B4C8',
+    line: '양옆 커버, 들어갑니다.',
     fxName: '넓게 쏘기', text: (lv) => `일제 사격마다 ${pp('cat', lv)}% 확률로 양옆에 총알을 더 쏴요(폭 1.5배)`,
   },
   sprite: {
-    name: '버섯 요정', biome: 'forest', fx: 'block', p: [0.04, 0.18], color: '#FF7A8A',
-    line: '포자 방패, 폭신!',
+    name: '이슬', biome: 'forest', fx: 'block', p: [0.04, 0.18], color: '#FF7A8A',
+    line: '잡았다. 안 놔.',
     fxName: '막아 주기', text: (lv) => `병사를 잃을 때 ${pp('sprite', lv)}% 확률로 그 병사는 안 잃어요(게이트 손실 제외)`,
   },
   newt: {
-    name: '불도롱뇽', biome: 'lava', fx: 'cheer', p: [0.1, 0.5], color: '#FF8A3C',
-    line: '꼬리 불꽃이 활활, 기운 내!',
-    fxName: '기운 내', text: (lv) => `영웅 스킬이 ${Math.round(3 * pp('newt', lv))}% 더 오래 가고, 좀비를 처치할 때 ${pp('newt', lv)}% 확률로 영웅 게이지가 30% 더 차요(무한모드는 스킬 길이 그대로 · 개편 판은 게이지 20%, 한 번 차면 4초 쉬어요)`,
+    name: '영차', biome: 'lava', fx: 'cheer', p: [0.1, 0.5], color: '#FF8A3C',
+    line: '영차! 한 번 더!',
+    fxName: '기운 내', text: (lv) => `대장 스킬이 ${Math.round(3 * pp('newt', lv))}% 더 오래 가고, 좀비를 처치할 때 ${pp('newt', lv)}% 확률로 대장 게이지가 30% 더 차요(무한모드는 스킬 길이 그대로 · 개편 판은 게이지 20%, 한 번 차면 4초 쉬어요)`,
   },
   puppy: {
-    name: '풍선 강아지', biome: 'park', fx: 'coin', p: [0.05, 0.25], color: '#FF9FD0',
-    line: '멍! 반짝이는 건 다 물어 와요',
+    name: '짤랑', biome: 'park', fx: 'coin', p: [0.05, 0.25], color: '#FF9FD0',
+    line: '오늘 장사 짭짤한데?',
     fxName: '줍줍', text: (lv) => `판이 끝날 때 ${pp('puppy', lv)}% 확률로 받는 코인이 두 배`,
   },
 };
@@ -860,8 +860,38 @@ export function comboText(id, g2) {
   if (!g2 || COMBO_V2[id] == null || !COMBO_TEXT_V2[id]) return COMBOS[id].text();
   return COMBO_TEXT_V2[id](COMBO_V2[id]);
 }
-/* 펫 자리(여러 마리 출격): n번째 자리를 여는 코인 — 첫 자리는 처음부터 */
+/* 펫 자리(여러 마리 출격): n번째 자리를 여는 코인 — 첫 자리는 처음부터. 단계 3부터 = 덱의 지원 칸(STORY.md 4.1 — 그대로) */
 export const PET_SLOTS = [0, 3000, 8000];
+
+/* ---------- 동료 아홉(STORY.md 4 · PLAN.md 단계 3) ----------
+   누구든 대장으로도 지원으로도 나간다 — 이 판(단계 3)에서 대장 키트가 있는 것은 뭉치 · 보리 · 나비(HEROES), 지원 솜씨가 있는 것은 고개 길 여섯(PETS).
+   나머지 자리(soon)는 단계 4에서 채운다. id는 그대로(옛 저장의 heroes · pets와 같은 id). 차례 = 합류 차례.
+   kind: 결(공격 · 방어 · 운영) · join: 합류(1회차 그 레벨을 깨면 / 별) · lead · sup: 지금 그 자리에 나갈 수 있나 · soonLead · soonSup: 단계 4에서 들 키트 이름 */
+export const MATES = {
+  mungchi: { name: '뭉치', kind: '운영', join: { type: 'clear', L: 2 }, lead: true, soonSup: '응원 나팔' },
+  fox: { name: '모루', kind: '공격', join: { type: 'clear', L: 3 }, sup: true, soonLead: '원투 · 카운터' },
+  bori: { name: '보리', kind: '방어', join: { type: 'clear', L: 8 }, lead: true, soonSup: '응급 키트' },
+  penguin: { name: '방울', kind: '공격', join: { type: 'clear', L: 14 }, sup: true, soonLead: '좌표 수신 · 포격 요청' },
+  nabi: { name: '나비', kind: '공격', join: { type: 'stars', n: 30 }, lead: true, soonSup: '먼 저격' },
+  cat: { name: '쪽지', kind: '운영', join: { type: 'clear', L: 23 }, sup: true, soonLead: '결재 서류 · 일정 당기기' },
+  sprite: { name: '이슬', kind: '방어', join: { type: 'clear', L: 33 }, sup: true, soonLead: '밧줄 · 끌어올려' },
+  newt: { name: '영차', kind: '방어', join: { type: 'clear', L: 43 }, sup: true, soonLead: '노동요 · 영차!' },
+  puppy: { name: '짤랑', kind: '운영', join: { type: 'clear', L: 53 }, sup: true, soonLead: '흥정 · 떨이 세일' },
+};
+export const MATE_IDS = Object.keys(MATES);
+/* 진행으로 합류한 동료(1회차 그 레벨을 깼거나 별을 모았다 — 지난 진행에도 소급). maxL = 1회차의 열린 가장 높은 레벨 */
+export const matesEarned = (maxL, stars) => MATE_IDS.filter((id) => { const j = MATES[id].join; return j.type === 'stars' ? stars >= j.n : maxL > j.L; });
+for (const id of MATE_IDS) MATES[id].joinText = MATES[id].join.type === 'stars' ? `별 ${MATES[id].join.n}개를 모으면 합류` : `레벨 ${MATES[id].join.L}을 깨면 합류`;
+/* 성(1~5 ◆): 성 s의 지원 세기 = 펫 Lv 2s. 성 올리기는 신호만 — STAR_SIG[s−1]이 s → s+1(모두 44) */
+export const STAR_MAX = 5;
+export const STAR_SIG = [5, 9, 13, 17];
+export const starPetLv = (star) => Math.max(1, Math.min(PET_MAX_LV, 2 * (star | 0)));
+/* 공명(STORY.md 4.5 — 5성 너머, 원정 판에만): n → n+1에 신호 resCost(n). sup: 지원 솜씨 확률 배율 몫 · lead: 대장 수치 배율 몫(공명 하나마다) · cut: 줄이는 몫의 끝 */
+export const resCost = (n) => 10 + 2 * Math.max(0, n | 0);
+export const RES = { sup: 0.1, lead: 0.1, cut: 0.9 };   // 잰 값(STORY.md 4.5 표 — tools/endless.mjs --res, 128판): 초안 0.03 · 0.02는 공명 20에서도 도달 구간이 잡음 안이었다
+/* 무전탑 호출(STORY.md 4.6): 부품 parts → 동료 하나(아홉 가운데 고르게)의 신호 sig. pity번째 호출마다 '고르는 신호' pick을 더. 원정의 처음 닿는 바퀴도 고르는 신호 pick.
+   pack: 부품 꾸러미(코인 → 부품, 출격 1번마다 per번까지 — 알 사기 자리). egg: 옛 알 하나 = 부품 몇 */
+export const CALL = { parts: 10, sig: 3, pity: 10, pick: 5, pack: { coins: 600, parts: 10, per: 2 }, egg: 10 };
 
 /* 지역 */
 export const BIOMES = [
