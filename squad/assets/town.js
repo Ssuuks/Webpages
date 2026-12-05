@@ -3,7 +3,7 @@
    저장하는 것은 `town: { day }`(출격 날짜 — 출격 1번 = 하루) 하나뿐이다.
    판 규칙(core.js)은 건드리지 않는다 — 여기서 core에서 가져오는 것은 레벨 태그와 상한 식을 읽기만 한다. */
 import { levelTag, upgCap } from './core.js';
-import { heroCapC, heroCost, finCost, HERO_IDS } from './roster.js';
+import { heroCapC, heroCost, finCost, HERO_IDS, CALL, STAR_MAX, STAR_SIG, resCost } from './roster.js';
 import { capStage, endedCycles, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt, upgCost, finOpenFor, finLv, heroLvOf } from './store.js';
 
 /* ---------- 구조 = 주민(3.3) ---------- */
@@ -151,7 +151,7 @@ export const BUILDINGS = [
   { id: 'radio', name: '무전탑', who: '방울', opens: 'pet' },
 ];
 
-/* 새 일이 있는 건물(점) — 살 수 있는 강화 · 새로 합류한 영웅 · 받을 알. opt: { newHero(합류 안내를 아직 안 본 영웅이 있다), petOpen(무전탑이 열렸다) } */
+/* 새 일이 있는 건물(점) — 살 수 있는 강화 · 새로 합류한 영웅 · 호출할 부품 · 올릴 성. opt: { newHero(합류 안내를 아직 안 본 영웅이 있다), petOpen(무전탑이 열렸다) } */
 export function townDots(d, opt = {}) {
   const dots = {};
   const buy = (id) => {
@@ -164,7 +164,8 @@ export function townDots(d, opt = {}) {
   dots.depot = buy('coin');
   const lim = heroLimitOf(d);
   dots.lodge = !!opt.newHero || HERO_IDS.some((id) => { const l = heroLvOf(d, id); return l > 0 && l < lim.cap && d.coins >= heroCost(l); });
-  dots.radio = !!opt.petOpen && (d.pets.eggs | 0) > 0;
+  // 단계 3: 호출할 부품 · 줄 고르는 신호 · 올릴 수 있는 성/공명(신호가 다음 걸음만큼)
+  dots.radio = !!opt.petOpen && ((d.parts | 0) >= CALL.parts || (d.call && d.call.pick > 0) || Object.values(d.mates || {}).some((m) => (m.sig | 0) >= (m.star < STAR_MAX ? STAR_SIG[m.star - 1] : resCost(m.res | 0))));
   return dots;
 }
 export const anyDot = (dots) => Object.values(dots).some(Boolean);

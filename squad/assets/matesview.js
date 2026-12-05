@@ -1,0 +1,241 @@
+/* 동료 숙소(scrHero) · 무전탑(scrPet) 화면(STORY.md 12절 · lore/SYSTEMS.md 3 · 8절 — PLAN.md 단계 3). 셈은 mates.js, 대사는 story.js.
+   main.js는 ctx로 그리기 도구(얼굴 · 소리 · 알림 · 저장)만 넘긴다 — main.js를 키우지 않는다 */
+import { MATES, MATE_IDS, HEROES, PETS, CAPS, STAR_MAX, CALL, PET_SLOTS, heroCost } from './roster.js';
+import { heroLvOf, addHeroLv } from './store.js';
+import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, stepUp, callOnce, callMany, givePick, callOdds, packLeft, buyPack, setLead, toggleSup, resPct } from './mates.js';
+import { MATE_LINES, RES_OPEN } from './story.js';
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const dia = (n) => '◆'.repeat(n) + '◇'.repeat(Math.max(0, STAR_MAX - n));
+const ko = (n) => (n | 0).toLocaleString('ko');
+
+/* ctx: { data(), save(), sfx, vibe, toast, notice, faceEl, petFaceEl, renderTitle, heroLimit, nextCapText, lvName, eul, compact, petOpen, pickForCard() → bool } */
+export function createMatesView(ctx) {
+  let view = '';      // 숙소에서 보는 동료
+  let radioView = ''; // 무전탑에서 보는 동료
+  const D = () => ctx.data();
+  const PET_SCALE = { 1: 2, 2: 3, 3: 5 };   // 펫 얼굴은 그림이 작아 같은 칸에 한 단계 크게(옛 화면과 같게 — 단계 4의 얼굴 30×30 아홉이 오면 하나로)
+  const face = (id, scale) => (HEROES[id] ? ctx.faceEl(id, scale) : PETS[id] ? ctx.petFaceEl(id, PET_SCALE[scale] || scale) : el('span', 'fallback', '?'));
+  const slots = () => (ctx.petOpen() ? D().pets.slots : 0);
+  const done = () => { ctx.save(); ctx.renderTitle(); };
+
+  /* 성 · 공명이 오를 때 한 줄(5성 — 공명이 열림) */
+  function afterStep(id, r) {
+    if (!r) return;
+    ctx.sfx.levelUp();
+    const M = MATES[id];
+    if (r.star5) ctx.notice(`${M.name} 5성!`, `“${MATE_LINES[id].star5}”\n${RES_OPEN}`, [{ label: '좋아요!', primary: true }]);
+    else ctx.toast(r.k === 'star' ? `${M.name} ${r.to}성!` : `${M.name} 공명 ${r.to}!`, 1600);
+  }
+  /* 처음 받은 신호의 한 줄(호출 대사) */
+  const firstLines = (ids) => ids.map((id) => `${MATES[id].name}: “${MATE_LINES[id].call}”`).join('\n');
+
+  /* '대장일 때' · '지원일 때' 두 칸 */
+  function roleBoxes(id, m) {
+    const box = el('div', 'mate-roles');
+    const lead = el('div', 'skill-box');
+    const H = HEROES[id], P = PETS[id], M = MATES[id];
+    const rp = m && m.res ? resPct(m.res) : null;
+    if (M.lead && H) {
+      const lv = Math.max(1, heroLvOf(D(), id));
+      lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>스킬 · ${H.skill.name}: ${H.skill.text(lv)}<br>패시브 · ${H.passive.name}: ${H.passive.text(lv)}` +
+        (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
+    } else lead.innerHTML = `<b>대장일 때</b>${M.soonLead} — 다음 업데이트에 와요`;
+    const sup = el('div', 'skill-box');
+    if (M.sup && P) {
+      const lv = supLv(D(), id), st = m ? m.star : 1;
+      sup.innerHTML = `<b>지원일 때 · ${dia(st)}</b>${P.fxName}: ${P.text(lv)}` + (st < STAR_MAX ? `<br><em>${st + 1}성: ${P.text(lv + 2)}</em>` : '') +
+        `<br><small>“${P.line}” — 솜씨가 터지면 얼굴이 반짝여요</small>` + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+    } else sup.innerHTML = `<b>지원일 때</b>${M.soonSup} — 다음 업데이트에 와요`;
+    box.append(lead, sup);
+    return box;
+  }
+  /* 동료 카드(아홉 칸) */
+  function card(id, cur, onPick, sub) {
+    const d = D(), m = mateOf(d, id);
+    const b = el('button', 'hero-pick' + (id === cur ? ' sel' : '') + (m ? '' : ' locked'));
+    b.appendChild(face(id, 2));
+    b.appendChild(el('span', '', MATES[id].name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
+    b.appendChild(el('small', 'mate-dia', m ? dia(m.star) + (m.res ? ` 공명 ${m.res}` : '') : MATES[id].joinText));
+    if (m && sub) b.appendChild(el('small', '', sub(id, m)));
+    b.addEventListener('click', () => { ctx.sfx.click(); onPick(id); });
+    return b;
+  }
+
+  /* ---------- 동료 숙소: 위에 덱, 가운데 고른 동료, 아래 아홉 ---------- */
+  function renderHouse() {
+    const d = D();
+    document.getElementById('hCoins').textContent = ctx.compact(d.coins);
+    if (!view || !MATES[view]) view = d.deck.lead || MATE_IDS.find((x) => joined(d, x)) || MATE_IDS[0];
+    // 덱 줄
+    const deck = document.getElementById('heroDeck');
+    deck.textContent = '';
+    const slot = (id, label, onClick) => {
+      const s = el('button', 'deck-slot' + (id ? '' : ' empty'));
+      if (id) s.appendChild(face(id, 1));
+      s.appendChild(el('span', '', id ? MATES[id].name : '＋'));
+      s.appendChild(el('small', '', label));
+      if (onClick) s.addEventListener('click', onClick); else s.disabled = !id;
+      if (id) s.addEventListener('click', () => { ctx.sfx.click(); view = id; renderHouse(); });
+      return s;
+    };
+    deck.appendChild(slot(d.deck.lead, '대장'));
+    const n = slots();
+    for (let i = 0; i < PET_SLOTS.length; i++) {
+      const id = d.deck.sup[i];
+      if (i < n) deck.appendChild(slot(id || '', id ? `지원 ${i + 1}` : '빈 지원 칸'));
+      else if (!ctx.petOpen()) deck.appendChild(slot('', i === 0 ? '1회차 엔딩에 열려요' : '잠김'));
+      else if (i === n) {
+        const cost = PET_SLOTS[i];
+        deck.appendChild(slot('', `칸 열기 ${ko(cost)}`, () => {
+          if (d.coins < cost) { ctx.sfx.deny(); ctx.toast(`코인 ${ko(cost)}이 있으면 지원 칸이 하나 더 열려요`); return; }
+          d.coins -= cost; d.pets.slots++; ctx.sfx.buy(); done(); renderHouse();
+        }));
+      } else deck.appendChild(slot('', '잠김'));
+    }
+    // 고른 동료
+    const id = view, M = MATES[id], m = mateOf(d, id);
+    const box = document.getElementById('heroDetail');
+    box.textContent = '';
+    const top = el('div', 'hero-top');
+    const pf = el('div', 'portrait');
+    pf.appendChild(face(id, 3));
+    const info = el('div');
+    info.appendChild(el('div', 'hero-name', M.name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
+    info.appendChild(el('span', 'hero-role', M.kind));
+    info.appendChild(el('p', 'hero-line mate-dia', m ? `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''}` : `잠김 · ${M.joinText}`));
+    if (HEROES[id]) info.appendChild(el('p', 'hero-line', `“${HEROES[id].line}”`));
+    top.append(pf, info);
+    box.appendChild(top);
+    box.appendChild(roleBoxes(id, m));
+    const act = el('div', 'stack');
+    act.style.marginTop = '12px';
+    if (m) {
+      // 대장 레벨(코인) — 57절 상한 단계
+      if (canLead(d, id)) {
+        const lvH = heroLvOf(d, id), lim = ctx.heroLimit(), cap = lim.cap;
+        if (lvH >= cap) {
+          act.appendChild(el('p', 'muted hero-cap', lim.at ? `${ctx.lvName(lim.at, 1)}${ctx.eul(lim.at)} 깨면 Lv${cap + 1}까지 올릴 수 있어요`
+            : lim.stage >= 4 ? `최종 레벨이에요(Lv${CAPS.heroFinal})` : ctx.nextCapText(lim.stage, 'hero')));
+        } else {
+          const cost = heroCost(lvH);
+          const up = el('button', 'btn');
+          up.innerHTML = `대장 Lv${lvH} → Lv${lvH + 1} · <span class="coinchip">${ko(cost)}</span>`;
+          up.disabled = d.coins < cost;
+          up.addEventListener('click', () => {
+            if (d.coins < cost) { ctx.sfx.deny(); return; }
+            d.coins -= cost; addHeroLv(d, id); ctx.sfx.buy(); done(); renderHouse();
+          });
+          act.appendChild(up);
+        }
+        const isLead = d.deck.lead === id;
+        const sel = el('button', 'btn primary', isLead && !ctx.pickingForCard() ? '대장으로 출격 중' : '대장으로 출격');
+        sel.disabled = isLead && !ctx.pickingForCard();
+        sel.addEventListener('click', () => { setLead(d, id); ctx.sfx.click(); ctx.save(); if (ctx.pickForCard()) return; ctx.renderTitle(); renderHouse(); });
+        act.appendChild(sel);
+      }
+      if (canSup(d, id)) {
+        const inDeck = d.deck.sup.includes(id), n = slots();
+        const b = el('button', 'btn', inDeck ? '지원에서 빼기' : !n ? '지원 칸은 1회차 엔딩에 열려요' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
+        b.disabled = !inDeck && (!n || d.deck.sup.length >= n);
+        b.addEventListener('click', () => { if (!toggleSup(d, id, n)) { ctx.sfx.deny(); return; } ctx.sfx.click(); done(); renderHouse(); });
+        act.appendChild(b);
+      }
+      if (ctx.petOpen()) act.appendChild(el('p', 'muted', `신호 ${m.sig}${sigLeft(m) ? ` · 다음 ${nextStep(m).k === 'star' ? `${nextStep(m).to}성` : `공명 ${nextStep(m).to}`}까지 ${sigLeft(m)}` : ' · 무전탑에서 올릴 수 있어요'}`));
+    }
+    box.appendChild(act);
+    const list = document.getElementById('heroList');
+    list.textContent = '';
+    for (const x of MATE_IDS) list.appendChild(card(x, view, (v) => { view = v; renderHouse(); }, (i) => (d.deck.lead === i ? '대장' : d.deck.sup.includes(i) ? '지원' : MATES[i].kind)));
+  }
+
+  /* ---------- 무전탑: 호출 · 천장 · 확률 · 성 올리기 · 공명 · 고르는 신호 · 부품 꾸러미 ---------- */
+  function renderRadio() {
+    const d = D();
+    document.getElementById('pCoins').textContent = ctx.compact(d.coins);
+    document.getElementById('pParts').textContent = `부품 ${ko(d.parts)}`;
+    if (!radioView || !MATES[radioView]) radioView = MATE_IDS.find((x) => joined(d, x)) || MATE_IDS[0];
+    const id = radioView, M = MATES[id], m = mateOf(d, id);
+    const box = document.getElementById('petDetail');
+    box.textContent = '';
+    const top = el('div', 'hero-top');
+    const pf = el('div', 'portrait');
+    pf.appendChild(face(id, 3));
+    const info = el('div');
+    info.appendChild(el('div', 'hero-name', M.name));
+    info.appendChild(el('span', 'hero-role', M.kind));
+    info.appendChild(el('p', 'hero-line mate-dia', m ? `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''} · 신호 ${m.sig}` : `잠김 · ${M.joinText}`));
+    top.append(pf, info);
+    box.appendChild(top);
+    box.appendChild(roleBoxes(id, m));
+    const act = el('div', 'stack');
+    act.style.marginTop = '12px';
+    if (m) {
+      const s = nextStep(m), left = sigLeft(m);
+      const up = el('button', 'btn' + (left ? '' : ' glow'));
+      up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 원정에서만 힘이 돼요</small>`;
+      up.classList.add('pet-up');
+      up.disabled = left > 0;
+      up.addEventListener('click', () => { const r = stepUp(d, id); if (!r) { ctx.sfx.deny(); return; } done(); renderRadio(); afterStep(id, r); });
+      act.appendChild(up);
+      if (d.call.pick > 0) {
+        const g = el('button', 'btn glow');
+        g.textContent = `고르는 신호 ${d.call.pick}개를 ${M.name}에게`;
+        g.addEventListener('click', () => {
+          const r = givePick(d, id);
+          if (!r) { ctx.sfx.deny(); return; }
+          ctx.sfx.join(); done(); renderRadio();
+          ctx.toast(`${M.name} 신호 +${r.n}`, 1600);
+          if (r.first) ctx.notice(`${M.name} 응답!`, firstLines([id]), [{ label: '좋아요!', primary: true }]);
+        });
+        act.appendChild(g);
+      }
+    }
+    box.appendChild(act);
+    const list = document.getElementById('petList');
+    list.textContent = '';
+    for (const x of MATE_IDS) list.appendChild(card(x, radioView, (v) => { radioView = v; renderRadio(); }, (i, mm) => (sigLeft(mm) ? `신호 ${mm.sig}/${nextStep(mm).cost}` : '올릴 수 있어요')));
+    // 호출
+    const call = document.getElementById('petEgg');
+    call.textContent = '';
+    const row = el('div', 'row');
+    const one = el('button', 'btn' + (d.parts >= CALL.parts ? ' glow' : ''));
+    one.innerHTML = `호출하기 · 부품 ${CALL.parts}`;
+    one.disabled = d.parts < CALL.parts;
+    one.addEventListener('click', () => doCall(1));
+    const ten = el('button', 'btn');
+    ten.innerHTML = `10번 호출 · 부품 ${CALL.parts * 10}`;
+    ten.disabled = d.parts < CALL.parts * 10;
+    ten.addEventListener('click', () => doCall(10));
+    row.append(one, ten);
+    call.appendChild(row);
+    const pk = el('button', 'btn');
+    pk.style.cssText = 'width:100%;margin-top:8px';
+    const pl = packLeft(d);
+    pk.innerHTML = `부품 꾸러미 +${CALL.pack.parts} · <span class="coinchip">${ko(CALL.pack.coins)}</span> <small>(이번 출격 ${pl}/${CALL.pack.per})</small>`;
+    pk.disabled = pl <= 0 || d.coins < CALL.pack.coins;
+    pk.addEventListener('click', () => { if (!buyPack(d)) { ctx.sfx.deny(); return; } ctx.sfx.buy(); done(); renderRadio(); });
+    call.appendChild(pk);
+    const odds = el('p', 'muted');
+    const pct = (callOdds() * 100).toFixed(1);
+    odds.textContent = `호출 하나: 동료 아홉 가운데 하나(각 ${pct}%)의 신호 ${CALL.sig}. ${CALL.pity}번째 호출마다 원하는 동료에게 줄 '고르는 신호' ${CALL.pick} — 지금 ${d.call.pity}/${CALL.pity}. ` +
+      `5성이 된 동료의 신호는 공명으로 가요. 신호는 원정에서 더 많이 와요(보스마다 덱 동료 하나 · 대왕마다 덱 전원 · 처음 닿는 바퀴마다 고르는 신호 ${CALL.pick}). 부품은 원정 보스 · 2회차 대왕 첫 격파에서도 얻어요.`;
+    call.appendChild(odds);
+  }
+  function doCall(n) {
+    const d = D();
+    const r = callMany(d, n);
+    if (!r.n) { ctx.sfx.deny(); return; }
+    const ids = Object.keys(r.sig);
+    if (ids.length === 1) radioView = ids[0];
+    done();
+    renderRadio();
+    ctx.sfx.join();
+    ctx.vibe([20, 40, 20]);
+    const body = [ids.map((x) => `${MATES[x].name} 신호 +${r.sig[x]}`).join(', ')];
+    if (r.pick) body.push(`천장! 고르는 신호 +${r.pick} — 동료를 골라 '고르는 신호' 버튼으로 주세요`);
+    if (r.first.length) body.push(firstLines(r.first));
+    ctx.notice(r.n > 1 ? `호출 ${r.n}번 — 응답했어요!` : `${MATES[ids[0]].name}${ctx.ga ? ctx.ga(MATES[ids[0]].name) : '이'} 응답했어요!`, body.join('\n'), [{ label: '좋아요!', primary: true }]);
+  }
+  return { renderHouse, renderRadio, setView: (id) => { view = id; }, setRadio: (id) => { radioView = id; } };
+}

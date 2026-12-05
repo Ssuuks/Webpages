@@ -1,4 +1,4 @@
-import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, FROST_BOSS, FX_BOSS, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext, RELIC_CUT, LEARN, LEARN_IDS, MUT_NEED, learnAtLevel } from './roster.js';
+import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, FROST_BOSS, FX_BOSS, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext, RELIC_CUT, LEARN, LEARN_IDS, MUT_NEED, learnAtLevel, RES } from './roster.js';
 import { CAL } from './caltable.js';
 import { CYC } from './cyctable.js';
 
@@ -2251,8 +2251,18 @@ export function newEndless(opt = {}) {
     }
     if (s.endless.relics && s.endless.relics.length) relicSeg(s);   // 처음부터 가진 유물(시험·측정): 첫 구간에도 구간 규칙(확성기·코일·나침반·조준경)을 건다 — 개편 판인지 안 뒤에(24절: 개편 판은 대신이 없다)
   }
+  // 공명(STORY.md 4.5): 덱 동료 가운데 공명 1 이상만 — 없으면 필드가 없다(해시 그대로). 판에 나온 대장 · 지원의 id만 받는다
+  const rs = resOf(opt.res, s);
+  if (rs) s.res = rs;
   s.refMul = seg.refMul;
   return s;
+}
+function resOf(o, s) {
+  if (!o || typeof o !== 'object') return null;
+  const ids = [...(s.hero ? [s.hero.id] : []), ...petsOf(s).map((p) => p.id)];
+  const out = {};
+  for (const id of ids) { const n = Math.max(0, Math.min(LV_SANE, Math.floor(Number(o[id]) || 0))); if (n) out[id] = n; }
+  return Object.keys(out).length ? out : null;
 }
 const relicList = (l) => (Array.isArray(l) ? l : []).filter((id, i, a) => typeof id === 'string' && RELICS[id] && a.indexOf(id) === i);
 
@@ -3339,7 +3349,7 @@ function lose(s, k, cause, x, z, sub) {
   const soft = cause !== 'gate' && cause !== 'saw';
   const h = s.hero;
   if (soft && h && h.id === 'bori' && h.act > 0) {
-    const a = k * heroVal('bori', 'guard', h.lv) + q.lossFrac;
+    const a = k * heroV(s, 'bori', 'guard', h.lv) + q.lossFrac;
     k = Math.floor(a);
     q.lossFrac = a - k;
     if (k <= 0) return;
@@ -3371,7 +3381,7 @@ function lose(s, k, cause, x, z, sub) {
   // 펫 '막아 주기': 게이트가 아닌 손실의 병사마다 확률로 안 잃는다(많이 잃을 때는 기대값으로 — 병사마다 굴리지 않는다)
   const pb = cause !== 'gate' ? petBy(s, 'block') : null;
   if (pb) {
-    const p = petP(pb.id, pb.lv);
+    const p = petPr(s, pb);
     let saved = 0;
     if (pb.avg || k > 40) { const a = k * p + pb.acc; saved = Math.floor(a); pb.acc = a - saved; }
     else for (let i = 0; i < k; i++) if (rand(pb) < p) saved++;
@@ -3428,7 +3438,7 @@ function lose(s, k, cause, x, z, sub) {
     // 짓밟기(보스가 닿은 뒤)로 잃은 병사는 회복 풀로 가지 않는다 — 닿기 전에 잡는 것이 보스전의 목표
     // 의무병은 레벨만큼(Lv1 60%·Lv2 70%·Lv3 80%), 보리의 응급처치는 의무병 레벨만큼 더(짝 효과 — 의무병이 없거나 Lv1이면 그대로)
     const med = spLv(q, 'medic');
-    const bori = h && h.id === 'bori' ? heroVal('bori', B ? 'shareB' : 'share', h.lv) : 0;   // 56절: 개편 판 보리는 응급 간호(shareB — 게이트 밖 모든 손실)
+    const bori = h && h.id === 'bori' ? heroV(s, 'bori', B ? 'shareB' : 'share', h.lv) : 0;   // 56절: 개편 판 보리는 응급 간호(shareB — 게이트 밖 모든 손실)
     const share = sub === 'stomp' ? 0 : Math.min(Math.max(SHARE_MAX, med ? unitVal('medic', 'share', med) : 0), (med ? unitVal('medic', 'share', med) : 0) + bori * (med ? synergyOf(med) : 1));
     // 개편 판(55절): 되살림은 좀비 · 보스 피해만(MED_CAUSE), Lv5 진화는 '방역'(독안개 한 단계 낮게 · 오염 웅덩이 절반 — mutWard, 58절)
     const mLeg = 0;   // 34절: 의무병 전설은 '응급 수혈'(아래)   // 전설 강화 '기적의 손': 더 돌아온다
@@ -3458,14 +3468,28 @@ function petBy(s, fx) {
 }
 /* 이 판의 펫 모두(첫 마리부터) */
 export const petsOf = (s) => (s && s.pet ? (s.pets ? [s.pet, ...s.pets] : [s.pet]) : []);
+/* 공명(STORY.md 4.5 — 원정 판에만): s.res = { 동료id: 공명 n }(공명 1 이상인 덱 동료가 있을 때만 필드가 생긴다).
+   지원일 때 솜씨 확률 ×(1 + RES.sup·n) — 1에서 자르고 넘는 몫(petOver ≥ 1)은 효과 크기로 돌린다(크리티컬 · 기운 내 · 줍줍 — 막아 주기 · 넓게 · 멀리 쏘기는 확률 1에서 멈춘다).
+   대장일 때 패시브 · 스킬 수치 ×(1 + RES.lead·n)(heroV — 수치의 뜻에 따라 덤 몫에 곱한다). 공명이 없는 판은 petP · heroVal 그대로 */
+const resN = (s, id) => (s.res && s.endless ? s.res[id] | 0 : 0);
+function petPr(s, p) { const v = petP(p.id, p.lv), n = resN(s, p.id); return n ? Math.min(1, v * (1 + RES.sup * n)) : v; }
+function petOver(s, p) { const n = p ? resN(s, p.id) : 0; return n ? Math.max(1, petP(p.id, p.lv) * (1 + RES.sup * n)) : 1; }
+/* 대장 수치의 뜻: mul = 배수(덤 몫 v−1에 곱한다) · cut = 줄이는 몫(곱하고 RES.cut에서 자른다) · keep = 남는 몫(줄이는 몫 1−v에 곱한다) · 나머지는 그대로 곱한다 */
+const RES_HV = { mungchi: { pump: 'mul', dmg: 'mul', guard: 'cut' }, bori: { share: 'cut', shareB: 'cut', heal: 'cut', guard: 'keep' }, nabi: {} };
+export function heroV(s, id, k, lv) {
+  const v = heroVal(id, k, lv), n = s && s.hero && s.hero.id === id ? resN(s, id) : 0;
+  if (!n) return v;
+  const m = 1 + RES.lead * n, w = RES_HV[id] && RES_HV[id][k];
+  return w === 'mul' ? 1 + (v - 1) * m : w === 'cut' ? Math.min(RES.cut, v * m) : w === 'keep' ? Math.max(1 - RES.cut, 1 - (1 - v) * m) : v * m;
+}
 /* 판이 끝나는 순간(승리·전멸): '줍줍'이 터졌는지 한 번 굴려 둔다(화면이 받는 코인을 두 배로 — petCoinMul) */
 function petEnd(s) {
   const p = petBy(s, 'coin');
   if (!p || p.avg || p.done) return;
   p.done = 1;
-  if (rand(p) < petP(p.id, p.lv)) { p.double = 1; p.procs++; emit(s, { t: 'pet', fx: 'coin', x: s.squad.x, z: s.squad.z }); }
+  if (rand(p) < petPr(s, p)) { p.double = 1; p.procs++; emit(s, { t: 'pet', fx: 'coin', x: s.squad.x, z: s.squad.z }); }
 }
-export const petCoinMul = (s) => { const p = s && petBy(s, 'coin'); return p && p.double ? 2 : 1; };
+export const petCoinMul = (s) => { const p = s && petBy(s, 'coin'); return p && p.double ? 1 + petOver(s, p) : 1; };   // 공명이 확률 1을 넘긴 몫은 두 배 위로(petOver — 공명 없는 판은 2)
 const hasSp = (q, k) => q.sp.some((m) => m.k === k);
 /* 그 병과 특수병의 레벨(없으면 0) */
 function spLv(q, k) { for (const m of q.sp) if (m.k === k) return m.lv || 1; return 0; }
@@ -3906,7 +3930,7 @@ function foesUpdate(s, R) {
       let cost = contactCost(f.hp);
       if (f.elite === 'bomb') { cost += Math.max(1, Math.round(q.n * FOE2.bomb.hit)); bombBlast(s, f, true); }   // 자폭 좀비(46.6): 닿으면 터진다
       if (f.elite === 'cart' && physOf(s)) cartBlast(s, f);   // 78절: 수레 좀비가 닿으면 등 드럼통이 터진다(드럼통 규칙 — 반경 안 분대 3%)
-      if (s.hero && s.hero.id === 'mungchi' && s.endless && s.endless.bld) cost = Math.max(1, Math.round(cost * (1 - heroVal('mungchi', 'guard', s.hero.lv))));   // 46.7 뭉치 '돌격 대형'
+      if (s.hero && s.hero.id === 'mungchi' && s.endless && s.endless.bld) cost = Math.max(1, Math.round(cost * (1 - heroV(s, 'mungchi', 'guard', s.hero.lv))));   // 46.7 뭉치 '돌격 대형'
       if (f.slowT > s.t && fx && s.endless.bld && fx.frost) cost = Math.max(1, Math.round(cost * fx2Val('frost', fx.frost).loss));   // 빙결 Lv3+: 느려진 좀비에게 잃는 병사 −30%
       if (f.slowT > s.t && legOn(s, 'frost')) { cost = Math.max(1, Math.round(cost * (1 - frostArmor(s)))); emit(s, { t: 'shatter', x: f.x, z: f.z, r: 1.2, k: 2 }); }   // 34절 전설 '얼음 갑옷': 느려진 좀비는 닿으면 얼어 부서진다 — 61절: 안 잃던 것을 −50%(두 장 −75%)로
       if (legOn(s, 'flame') && s.flames && s.flames.some((zn) => inFire(zn, q.x, q.z))) cost = Math.max(1, Math.round(cost * (1 - ENH.flame.legend.v)));   // 34절 전설 '불꽃 방패'
@@ -4204,13 +4228,13 @@ function fire(s, R) {
     // 펫의 확률 효과(크리티컬은 총알마다, 멀리·넓게 쏘기는 일제 사격마다 굴린다 — 펫 전용 난수). avg면 기대값만큼 피해를 고르게 올린다
     // 여러 마리면 효과마다 그 펫이 따로 굴린다(한 마리 판은 예전과 같은 난수 순서)
     const pCrit = petBy(s, 'crit'), pFar = petBy(s, 'far'), pWide = petBy(s, 'wide');
-    const ppC = pCrit ? petP(pCrit.id, pCrit.lv) : 0;
+    const ppC = pCrit ? petPr(s, pCrit) : 0;
     let far = false;
     let wide = false;
     let crits = 0;
     if (pCrit && pCrit.avg) dmg *= 1 + ppC;
-    if (pFar) { const pp = petP(pFar.id, pFar.lv); if (pFar.avg) dmg *= s.phase === 'run' ? 1 + PET_FAR_AVG * pp : 1; else far = rand(pFar) < pp; }
-    if (pWide) { const pp = petP(pWide.id, pWide.lv); if (pWide.avg) dmg *= 1 + PET_WIDE_AVG * pp; else wide = rand(pWide) < pp; }
+    if (pFar) { const pp = petPr(s, pFar); if (pFar.avg) dmg *= s.phase === 'run' ? 1 + PET_FAR_AVG * pp : 1; else far = rand(pFar) < pp; }
+    if (pWide) { const pp = petPr(s, pWide); if (pWide.avg) dmg *= 1 + PET_WIDE_AVG * pp; else wide = rand(pWide) < pp; }
     const rLeg = FXR ? enhN(s, 'rapid', 'l') : 0;
     const split = rLeg ? legK(rLeg) - 1 : FXR && FXR.evo2 && q.heat >= FX_HEAT ? 0.6 : 0;
     for (let i = 0; i < b; i++) {
@@ -4225,7 +4249,7 @@ function fire(s, R) {
         else { bl.g = 'm'; if (gv.thru) bl.thru = 1; const a = aims[i]; if (a.z != null && a.x !== x) bl.dx = clamp((a.x - x) / Math.max(0.5, a.z - bl.z), -gv.slope, gv.slope); }   // 63절: 저격 — 표적이 그 순간 있던 자리로 곧게(기울기 dx, 따라가지 않는다 — 움직인 적은 빗나간다) · 넘침 관통은 Lv5(진화)부터(48절)
       }
       if (bst && bst.thru) bl.thru = 1;   // 소총 Lv10 관통 점사
-      if (pCrit && !pCrit.avg && rand(pCrit) < ppC) { bl.dmg = dmg * PET_CRIT; bl.c = 1; crits++; }
+      if (pCrit && !pCrit.avg && rand(pCrit) < ppC) { bl.dmg = dmg * (s.res ? 1 + (PET_CRIT - 1) * petOver(s, pCrit) : PET_CRIT); bl.c = 1; crits++; }
       s.bullets.push(bl);
       if (split > 0) s.bullets.push({ ...bl, x: bl.x + (i % 2 ? 0.3 : -0.3), dmg: bl.dmg * split });   // 속사 Lv10 쌍갈래 과열: 과열 중 총알이 둘로 갈라진다 · 전설 강화 '탄막 폭풍': 늘
     }
@@ -4835,9 +4859,9 @@ function hitFoe(s, f, dmg, by, tag) {
   const pc = s.hero ? petBy(s, 'cheer') : null;
   const bldCheer = !!(s.endless && s.endless.bld);   // 쉬는 시간·작은 몫은 개편 판만(앞 단계 판의 지문 그대로)
   if (pc && !(bldCheer && pc.cdT > s.t)) {
-    const p = petP(pc.id, pc.lv);
+    const p = petPr(s, pc);
     if (pc.avg) chargeHero(s, PET_CHEER * p);
-    else if (rand(pc) < p) { pc.procs++; chargeHero(s, bldCheer ? PET_CHEER_E : PET_CHEER); if (bldCheer) pc.cdT = s.t + PET_CHEER_CD; emit(s, { t: 'pet', fx: 'cheer', x: f.x, z: f.z }); }
+    else if (rand(pc) < p) { pc.procs++; chargeHero(s, (bldCheer ? PET_CHEER_E : PET_CHEER) * (s.res ? petOver(s, pc) : 1)); if (bldCheer) pc.cdT = s.t + PET_CHEER_CD; emit(s, { t: 'pet', fx: 'cheer', x: f.x, z: f.z }); }
   }
   return true;
 }
@@ -5357,7 +5381,7 @@ function chargeHero(s, a) {
 
 export function heroDmg(s) {
   const h = s.hero;
-  return h && h.id === 'mungchi' && h.act > 0 ? heroVal('mungchi', 'dmg', h.lv) : 1;
+  return h && h.id === 'mungchi' && h.act > 0 ? heroV(s, 'mungchi', 'dmg', h.lv) : 1;
 }
 
 function heroUpdate(s, input) {
@@ -5387,7 +5411,7 @@ function castHero(s) {
   if (h.id === 'mungchi' && B) hornWave(s);   // 46.7 개편 판: 나팔 충격파
   if (h.id === 'bori') {
     const med = spLv(q, 'medic');
-    const k = Math.round(Math.min(0.95, heroVal('bori', 'heal', h.lv) * (med ? synergyOf(med) : 1)) * q.recent);
+    const k = Math.round(Math.min(0.95, heroV(s, 'bori', 'heal', h.lv) * (med ? synergyOf(med) : 1)) * q.recent);
     q.recent = 0;
     if (k > 0) {
       q.pool = Math.max(0, q.pool - k);
@@ -5774,7 +5798,7 @@ function specialActB(s, m, lv, D, B) {
   const evo2 = lv >= 10;   // Lv10 2차 진화(roster.SP_EVO2)
   const fx = !!fxOf(s);
   if (m.k === 'sniper') {
-    const nabiBoost = h && h.id === 'nabi' ? 1 + heroVal('nabi', 'boost', h.lv) * synergyOf(lv) : 1;
+    const nabiBoost = h && h.id === 'nabi' ? 1 + heroV(s, 'nabi', 'boost', h.lv) * synergyOf(lv) : 1;
     const sLeg = 0;   // 34절: 저격수 전설은 '약점 표시'(snipe)
     const dmg = unitVal('sniper', 'dmg', L5) * D * nabiBoost * pow * legK(sLeg);
     const big = evo ? SP_EVO.sniper.v : 1;
@@ -5842,7 +5866,7 @@ function specialsUpdate(s, R) {
     if (B) { specialActB(s, m, lv, D, B); continue; }
     if (m.k === 'sniper') {
       // 저격수: 레벨마다 더 자주·더 세게. 나비가 있으면 위력 +boost — 저격수 레벨만큼 더(짝 효과)
-      const nabiBoost = h && h.id === 'nabi' ? 1 + heroVal('nabi', 'boost', h.lv) * synergyOf(lv) : 1;
+      const nabiBoost = h && h.id === 'nabi' ? 1 + heroV(s, 'nabi', 'boost', h.lv) * synergyOf(lv) : 1;
       m.cd = snipe(s, unitVal('sniper', 'dmg', lv) * D * nabiBoost, 'sniper') ? unitVal('sniper', 'every', lv) : 0.25;
     } else if (m.k === 'rocket') {
       // 로켓병: 레벨마다 더 자주·더 넓게
@@ -5873,10 +5897,10 @@ function specialsUpdate(s, R) {
   if (h && h.id === 'nabi') {
     if (h.act > 0) {
       h.shot -= DT;
-      if (h.shot <= 0) { h.shot = HEROES.nabi.skill.dur / (bldOf(s) ? heroUpOf(BUILD.nabiShots, h.lv) : HEROES.nabi.num.shots); snipe(s, heroVal('nabi', 'shot', h.lv) * D, 'hero'); }
+      if (h.shot <= 0) { h.shot = HEROES.nabi.skill.dur / (bldOf(s) ? heroUpOf(BUILD.nabiShots, h.lv) : HEROES.nabi.num.shots); snipe(s, heroV(s, 'nabi', 'shot', h.lv) * D, 'hero'); }
     } else if (!hasSp(q, 'sniper')) {
       h.cd -= DT;
-      if (h.cd <= 0) h.cd = snipe(s, heroVal('nabi', 'snipe', h.lv) * D, 'hero') ? HEROES.nabi.num.every : 0.25;
+      if (h.cd <= 0) h.cd = snipe(s, heroV(s, 'nabi', 'snipe', h.lv) * D, 'hero') ? HEROES.nabi.num.every : 0.25;
     }
   }
   // 날아가는 로켓
@@ -6843,6 +6867,7 @@ export function stateHash(s) {
   if (s.pet) h = hash(h, s.pet.id, s.pet.lv, s.pet.rs >>> 0, s.pet.procs, s.pet.acc.toFixed(4), s.pet.double ? 1 : 0);
   if (s.endless && s.endless.bld) for (const p of [s.pet, ...(s.pets || [])]) if (p && p.cdT) h = hash(h, 'cheerCd', p.cdT.toFixed(4));   // 불도롱뇽이 쉬는 동안(무한모드)
   if (s.pets) for (const p of s.pets) h = hash(h, p.id, p.lv, p.rs >>> 0, p.procs, p.acc.toFixed(4), p.double ? 1 : 0);
+  if (s.res) for (const id of Object.keys(s.res).sort()) h = hash(h, 'res', id, s.res[id]);   // 공명(원정 판에만 — 없으면 해시 그대로)
   // 탄종(보통탄 판에는 없다 — 해시 그대로)
   if (s.ammo) { h = hash(h, s.ammo); for (const f of s.foes) if (f.alive && f.slowT > s.t) h = hash(h, f.id, f.slowT.toFixed(4)); }
   // 무한모드(캠페인 판에는 없다 — 해시 그대로)

@@ -115,7 +115,7 @@ test('판 규칙은 그대로다 — core.js는 마을을 모르고, sw.js VERSI
   for (const f of ['./assets/town.js', './assets/townview.js', './assets/pix/town.js', './assets/townworld.js', './assets/townart.js', './assets/pix/townprops.js', './assets/town/atlas.webp']) assert.ok(sw.includes(f), f + '는 SHELL에 있다');
 });
 
-test('새 일 점: 살 수 있는 강화 · 합류 영웅 · 알', () => {
+test('새 일 점: 살 수 있는 강화 · 합류 영웅 · 호출할 부품 · 고르는 신호 · 올릴 성(단계 3 — 알 자리)', () => {
   const d = S.defaults();
   d.coins = 0;
   assert.equal(T.anyDot(T.townDots(d, {})), false);
@@ -125,9 +125,17 @@ test('새 일 점: 살 수 있는 강화 · 합류 영웅 · 알', () => {
   assert.equal(dots.forge, true);
   assert.equal(dots.depot, true);
   assert.equal(T.townDots(S.defaults(), { newHero: true }).lodge, true);
-  const p = S.defaults(); p.pets.eggs = 2;
+  const p = S.defaults(); p.parts = 10;
   assert.equal(T.townDots(p, { petOpen: false }).radio, false);
   assert.equal(T.townDots(p, { petOpen: true }).radio, true);
+  const q = S.defaults(); q.parts = 9;
+  assert.equal(T.townDots(q, { petOpen: true }).radio, false);
+  q.call.pick = 5;
+  assert.equal(T.townDots(q, { petOpen: true }).radio, true);
+  const r = S.defaults(); r.mates = { fox: { lv: 1, star: 2, sig: 9, res: 0 } };
+  assert.equal(T.townDots(r, { petOpen: true }).radio, true);
+  r.mates.fox.sig = 8;
+  assert.equal(T.townDots(r, { petOpen: true }).radio, false);
 });
 
 test('건물 일곱 칸은 지금 화면을 그대로 연다(새 열림 조건 없음)', () => {

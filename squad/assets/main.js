@@ -17,8 +17,11 @@ import { saveRun, loadRun, clearRun, encodeBackup, decodeBackup } from './save.j
 import { PATCH } from './patch.js';
 import { upgState, heroLimitOf, bumpDay, rescueOf, rescueTarget, migrantsOf, townPop, townDots, anyDot, RESCUE } from './town.js';
 import { createTownView, rescueLine } from './townview.js';
+import { canSup, supLv, setLead, toggleSup, deckIds, resForRun, grantBoss, runSig, lapPick, sigLine, joinByProgress } from './mates.js';
+import { createMatesView } from './matesview.js';
+import { MATE_LINES } from './story.js';
 import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
-import { HEROES, HERO_IDS, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, PET_IDS, PET_MAX_LV, petCost, EGG, SHARD_COIN, petSpareShards, openEgg, openEggs, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
+import { HEROES, HERO_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, PET_IDS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, FX_NEW } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
@@ -433,9 +436,9 @@ let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈�
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
 const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding });
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
-function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; heroView = data.heroes.sel; renderHero(); show('scrHero'); armHistory(); }
+function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; matesView.setView(data.deck.lead); renderHero(); show('scrHero'); armHistory(); }
 function openUpg(only = '') { sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
-function openPet() { sfx.click(); mode = 'pet'; petView = data.pets.sel; renderPet(); show('scrPet'); armHistory(); }
+function openPet() { sfx.click(); mode = 'pet'; renderPet(); show('scrPet'); armHistory(); }
 function openBuilding(b) {
   if (b.opens === 'levels') openLevels();
   else if (b.opens === 'hero') openHero();
@@ -449,7 +452,7 @@ const markTownDot = () => { $('resDot').hidden = !anyDot(townDots(data, townFlag
 function ownedHero(id) { return heroLvOf(data, id); }
 /* 2회차부터는 영웅이 L1부터 함께 간다 */
 function heroForRun(L, cycle = 1) {
-  const id = data.heroes.sel;
+  const id = data.deck.lead;
   if ((cycle <= 1 && L < UNLOCK.hero) || !id || !ownedHero(id)) return null;
   return { id, lv: ownedHero(id) };
 }
@@ -497,102 +500,14 @@ const TAG_LINE = {
   rest: '쉬어 가는 판이에요',
 };
 
-let heroView = '';
-function renderHero() {
-  $('hCoins').textContent = compact(data.coins);
-  const owned = HERO_IDS.filter((id) => ownedHero(id));
-  if (!heroView || !HEROES[heroView]) heroView = data.heroes.sel || owned[0] || HERO_IDS[0];
-  const id = heroView;
-  const H = HEROES[id];
-  const lvH = ownedHero(id);
-  const lim = heroLimit();
-  const cap = lim.cap;
-  const box = $('heroDetail');
-  box.textContent = '';
-  const top = document.createElement('div');
-  top.className = 'hero-top';
-  const face = document.createElement('div');
-  face.className = 'portrait';
-  face.appendChild(faceEl(id, 3));
-  const info = document.createElement('div');
-  info.innerHTML = `<div class="hero-name"></div><span class="hero-role"></span><p class="hero-line"></p>`;
-  info.querySelector('.hero-name').textContent = H.name + (lvH ? ` Lv${lvH}` : '');
-  info.querySelector('.hero-role').textContent = H.role;
-  info.querySelector('.hero-line').textContent = `“${H.line}”`;
-  top.append(face, info);
-  box.appendChild(top);
-  const skill = document.createElement('div');
-  skill.className = 'skill-box';
-  const shown = Math.max(1, lvH);
-  const next = lvH && lvH < lim.max;
-  const nextSkill = next ? `<br><em>Lv${lvH + 1}: ${H.skill.text(lvH + 1)}</em>` : '';
-  const nextPassive = next ? `<br><em>Lv${lvH + 1}: ${H.passive.text(lvH + 1)}</em>` : '';
-  const endlessB = H.skillB ? `<b style="margin-top:6px">무한모드에서는</b>스킬: ${H.skillB.text(shown)}<br>패시브 · ${H.passiveB.name}: ${H.passiveB.text(shown)}` : '';   // 46.7
-  skill.innerHTML = `<b>스킬 · ${H.skill.name}</b>${H.skill.text(shown)}${nextSkill}<b style="margin-top:6px">패시브 · ${H.passive.name}</b>${H.passive.text(shown)}${nextPassive}${endlessB}`;
-  box.appendChild(skill);
-  const actions = document.createElement('div');
-  actions.className = 'stack';
-  actions.style.marginTop = '12px';
-  if (!lvH) {
-    const p = document.createElement('p');
-    p.className = 'muted';
-    p.textContent = `잠김 · ${H.unlock.text}` + (H.unlock.type === 'stars' ? ` (지금 ${totalStars(data)}개)` : '');
-    actions.appendChild(p);
-  } else {
-    {
-      const cost = heroCost(lvH);
-      const up = document.createElement(lvH >= cap ? 'p' : 'button');
-      up.className = lvH >= cap ? 'muted hero-cap' : 'btn';
-      if (lvH >= cap) {
-        // 57절 상한 단계: 1회차 안에서 더 풀릴 것이 있으면 그 레벨, 없으면 다음 단계를 여는 조건, 최종이면 끝
-        up.textContent = lim.at ? `${lvName(lim.at, 1)}${eul(lim.at)} 깨면 Lv${cap + 1}까지 올릴 수 있어요`
-          : lim.stage >= 4 ? `최종 레벨이에요(Lv${CAPS.heroFinal})` : nextCapText(lim.stage, 'hero');
-      } else {
-        up.innerHTML = `Lv${lvH} → Lv${lvH + 1} · <span class="coinchip">${cost}</span>`;
-        up.disabled = data.coins < cost;
-        up.addEventListener('click', () => {
-          if (data.coins < cost) { sfx.deny(); return; }
-          data.coins -= cost;
-          addHeroLv(data, id);
-          save(data);
-          sfx.buy();
-          renderHero();
-          renderTitle();
-        });
-      }
-      actions.appendChild(up);
-    }
-    const sel = document.createElement('button');
-    sel.className = 'btn primary';
-    const isSel = data.heroes.sel === id;
-    sel.textContent = heroPickFromCard ? '이 영웅으로 출격' : isSel ? '출격 중' : '이 영웅으로 출격';
-    sel.disabled = !heroPickFromCard && isSel;
-    sel.addEventListener('click', () => {
-      data.heroes.sel = id;
-      save(data);
-      sfx.click();
-      if (heroPickFromCard) { heroPickFromCard = false; backToCard(); return; }
-      renderHero();
-      renderTitle();
-    });
-    actions.appendChild(sel);
-  }
-  box.appendChild(actions);
-  const list = $('heroList');
-  list.textContent = '';
-  for (const hid of HERO_IDS) {
-    const b = document.createElement('button');
-    b.className = 'hero-pick' + (hid === heroView ? ' sel' : '') + (ownedHero(hid) ? '' : ' locked');
-    b.appendChild(faceEl(hid, 2));
-    const nm = document.createElement('span');
-    nm.textContent = HEROES[hid].name + (ownedHero(hid) ? ` Lv${ownedHero(hid)}` : '');
-    b.appendChild(nm);
-    if (!ownedHero(hid)) { const sm = document.createElement('small'); sm.textContent = HEROES[hid].unlock.text; b.appendChild(sm); }
-    else if (data.heroes.sel === hid) { const sm = document.createElement('small'); sm.textContent = '출격 중'; b.appendChild(sm); }
-    b.addEventListener('click', () => { sfx.click(); heroView = hid; renderHero(); });
-    list.appendChild(b);
-  }
-}
+/* 동료 숙소 · 무전탑(matesview.js — 단계 3): 그리기 도구만 넘긴다 */
+const matesView = createMatesView({
+  data: () => data, save: () => save(data), sfx, vibe, toast, notice, faceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
+  petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
+  pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
+});
+const renderHero = () => matesView.renderHouse();
+const renderPet = () => matesView.renderRadio();
 
 /* 새로 합류한 영웅 안내(한 명씩) */
 function newlyEarned() {
@@ -644,12 +559,12 @@ function showEndgameNote() {
   data.tips.endgame = 1;
   save(data);
   if (data.maxL <= 1 || endedCycles(data) >= 1) return false;
-  notice('끝이 생겼어요', `레벨 ${CYCLE_LEVELS}의 대왕 곰곰이를 물리치면 엔딩이에요. 그 뒤에는 더 센 2회차(강화·영웅 상한이 풀려요), 죽을 때까지 이어지는 무한모드, 함께 다니는 펫이 열려요.`, [{ label: '알겠어요', primary: true }]);
+  notice('끝이 생겼어요', `레벨 ${CYCLE_LEVELS}의 대왕 곰곰이를 물리치면 엔딩이에요. 그 뒤에는 더 센 2회차(강화·대장 상한이 풀려요), 죽을 때까지 이어지는 무한모드, 무전탑 호출과 지원 칸이 열려요.`, [{ label: '알겠어요', primary: true }]);
   return true;
 }
 function openJoin(id) {
   const H = HEROES[id];
-  const already = data.heroes.sel === id;
+  const already = data.deck.lead === id;
   $('joinTake').textContent = already ? '좋아요!' : '지금 데려가기';
   $('joinLater').hidden = already;
   const face = $('joinFace');
@@ -657,7 +572,7 @@ function openJoin(id) {
   face.appendChild(faceEl(id, 4));
   $('joinName').textContent = `${H.name} · ${H.role}`;
   $('joinLine').textContent = `“${H.line}”`;
-  $('joinSkill').innerHTML = `<b>${H.skill.name}</b>${H.skill.text(1)}<br><small>게이지가 다 차면 화면 아래 가운데 영웅 버튼${FINE ? '(또는 Space 키)' : ''}을 눌러요</small>`;
+  $('joinSkill').innerHTML = `<b>${H.skill.name}</b>${H.skill.text(1)}<br><small>게이지가 다 차면 화면 아래 가운데 대장 버튼${FINE ? '(또는 Space 키)' : ''}을 눌러요</small>`;
   $('scrJoin').hidden = false;
   $('scrJoin').dataset.id = id;
   setTimeout(() => { if (!$('scrJoin').hidden) $('joinTake').focus({ preventScroll: true }); }, 30);
@@ -667,7 +582,7 @@ function closeJoin(take) {
   const id = $('scrJoin').dataset.id;
   $('scrJoin').hidden = true;
   if (id && !data.seenHeroes.includes(id)) data.seenHeroes.push(id);
-  if (take && id) data.heroes.sel = id;
+  if (take && id) setLead(data, id);
   save(data);
   const after = joinAfter;
   joinAfter = null;
@@ -676,28 +591,18 @@ function closeJoin(take) {
   setTimeout(nextJoinNotice, 300);
 }
 
-/* ---------- 펫(ENDGAME.md 6절) ---------- */
+/* ---------- 지원(단계 3 — 덱의 지원 칸, 판에는 지금 펫 자리로: 성 s = 펫 Lv 2s) ---------- */
 const petOpen = () => endlessOpen();
-function petForRun() {
-  const id = data.pets.sel;
-  if (!petOpen() || !id || !data.pets.own[id] || !PETS[id]) return null;
-  return { id, lv: data.pets.own[id].lv };
-}
-/* 여러 마리 출격: 출격 목록(team — 첫 마리가 petForRun)의 펫들 */
+/* 출격하는 지원(열린 칸까지 · 지원 솜씨가 있는 합류한 동료) — 첫 칸이 판의 s.pet */
 function petsForRun() {
   if (!petOpen()) return [];
-  return data.pets.team.filter((id) => data.pets.own[id] && PETS[id]).slice(0, PET_TEAM_MAX).map((id) => ({ id, lv: data.pets.own[id].lv }));
+  return data.deck.sup.filter((id) => canSup(data, id)).slice(0, Math.min(PET_TEAM_MAX, data.pets.slots)).map((id) => ({ id, lv: supLv(data, id) }));
 }
-/* 출격 목록에 넣거나 뺀다(자리가 차 있으면 false) */
-function togglePet(id) {
-  const P = data.pets;
-  const i = P.team.indexOf(id);
-  if (i >= 0) P.team.splice(i, 1);
-  else if (P.team.length < P.slots) P.team.push(id);
-  else return false;
-  P.sel = P.team[0] || '';
-  return true;
-}
+const petForRun = () => petsForRun()[0] || null;
+/* 이 판의 덱(대장 → 지원 차례) — 판 상태에서 읽는다(이어하기에도 같다) */
+const deckOfRun = (st) => [...(st && st.hero ? [st.hero.id] : []), ...petsOf(st).map((p) => p.id)];
+/* 지원 칸에 넣거나 뺀다(칸이 차 있으면 false) */
+const togglePet = (id) => toggleSup(data, id, data.pets.slots);
 /* 탄종(ARSENAL.md 3절): 고른 탄종이 지금 모은 별로 열려 있으면 그 id, 아니면 ''(보통탄) */
 /* 캠페인(data.ammo.sel)과 무한모드(data.ammo.selE)는 따로 고른다 — 무한모드 전용 탄(24절)은 무한모드 준비 화면에만 나온다 */
 function ammoForRun(endless = false) {
@@ -750,234 +655,6 @@ function petFaceEl(id, scale) {
   sp.textContent = id === 'egg' ? '알' : PETS[id] ? PETS[id].name[0] : '?';
   return sp;
 }
-let petView = '';
-/* 남는 펫 조각을 코인으로(최고 레벨까지 드는 조각은 남긴다) */
-function sellShards(ids) {
-  let n = 0;
-  for (const id of ids) { const own = data.pets.own[id]; const k = petSpareShards(own); if (k > 0) { own.sh -= k; n += k; } }
-  if (!n) { sfx.deny(); return; }
-  data.coins += n * SHARD_COIN;
-  save(data);
-  sfx.coin();
-  toast(`조각 ${n}개 → 코인 +${(n * SHARD_COIN).toLocaleString('ko')}`, 1800);
-  renderPet();
-  renderTitle();
-}
-function renderPet() {
-  $('pCoins').textContent = compact(data.coins);
-  const P = data.pets;
-  if (!petView || !PETS[petView]) petView = P.sel || Object.keys(P.own)[0] || PET_IDS[0];
-  const id = petView;
-  const T = PETS[id];
-  const own = P.own[id];
-  const box = $('petDetail');
-  box.textContent = '';
-  const top = document.createElement('div');
-  top.className = 'hero-top';
-  const face = document.createElement('div');
-  face.className = 'portrait';
-  face.appendChild(own ? petFaceEl(id, 5) : petFaceEl('egg', 5));
-  const info = document.createElement('div');
-  info.innerHTML = '<div class="hero-name"></div><span class="hero-role"></span><p class="hero-line"></p>';
-  info.querySelector('.hero-name').textContent = own ? `${T.name} Lv${own.lv}` : '아직 못 만난 펫';
-  info.querySelector('.hero-role').textContent = T.fxName;
-  info.querySelector('.hero-line').textContent = own ? `“${T.line}”` : '알에서 태어나요';
-  top.append(face, info);
-  box.appendChild(top);
-  const fx = document.createElement('div');
-  fx.className = 'skill-box';
-  const lvP = own ? own.lv : 1;
-  fx.innerHTML = `<b>효과 · ${T.fxName}</b>${T.text(lvP)}${own && lvP < PET_MAX_LV ? `<br><em>Lv${lvP + 1}: ${T.text(lvP + 1)}</em>` : ''}<br><small>레벨이 오르면 터질 확률이 올라요. 터지면 펫이 통 튀며 반짝여요.</small>`;
-  box.appendChild(fx);
-  const actions = document.createElement('div');
-  actions.className = 'stack';
-  actions.style.marginTop = '12px';
-  if (own) {
-    if (own.lv < PET_MAX_LV) {
-      const c = petCost(own.lv);
-      const up = document.createElement('button');
-      up.className = 'btn';
-      up.classList.add('pet-up');
-      up.innerHTML = `<span>Lv${own.lv} → Lv${own.lv + 1}</span><small><span class="coinchip">${c.coins.toLocaleString('ko')}</span> · 조각 ${own.sh}/${c.shards}</small>`;
-      up.disabled = data.coins < c.coins || own.sh < c.shards;
-      up.addEventListener('click', () => {
-        if (data.coins < c.coins || own.sh < c.shards) { sfx.deny(); return; }
-        data.coins -= c.coins;
-        own.sh -= c.shards;
-        own.lv++;
-        save(data);
-        sfx.levelUp();
-        renderPet();
-        renderTitle();
-      });
-      actions.appendChild(up);
-    } else {
-      const p = document.createElement('p');
-      p.className = 'muted';
-      p.textContent = `최고 레벨이에요 · 남은 조각 ${own.sh}개`;
-      actions.appendChild(p);
-    }
-    // 남는 조각(최고 레벨까지 드는 것보다 많은 몫) → 코인
-    const spare = petSpareShards(own);
-    if (spare > 0) {
-      const sell = document.createElement('button');
-      sell.className = 'btn';
-      sell.classList.add('pet-up');
-      sell.innerHTML = `<span>남는 조각 ${spare}개 → 코인</span><small><span class="coinchip">${(spare * SHARD_COIN).toLocaleString('ko')}</span> · 최고 레벨까지 쓸 조각은 남겨요</small>`;
-      sell.addEventListener('click', () => { sellShards([id]); });
-      actions.appendChild(sell);
-    }
-    const sel = document.createElement('button');
-    sel.className = 'btn primary';
-    const isSel = P.team.includes(id);
-    const full = !isSel && P.team.length >= P.slots;
-    sel.textContent = isSel ? '두고 가기' : full ? `자리가 찼어요 (${P.team.length}/${P.slots})` : `이 펫과 출격 (${P.team.length}/${P.slots})`;
-    sel.disabled = full;
-    sel.addEventListener('click', () => { if (!togglePet(id)) { sfx.deny(); return; } save(data); sfx.click(); renderPet(); renderTitle(); });
-    actions.appendChild(sel);
-    // 펫 자리: 코인으로 더 열면 여러 마리가 함께 출격한다(효과가 모두 든다)
-    if (P.slots < PET_SLOTS.length) {
-      const cost = PET_SLOTS[P.slots];
-      const slot = document.createElement('button');
-      slot.className = 'btn';
-      slot.innerHTML = `펫 자리 ${P.slots + 1}번째 열기 · <span class="coinchip">${cost.toLocaleString('ko')}</span>`;
-      slot.disabled = data.coins < cost;
-      slot.addEventListener('click', () => {
-        if (data.coins < cost) { sfx.deny(); return; }
-        data.coins -= cost;
-        P.slots++;
-        save(data);
-        sfx.buy();
-        renderPet();
-        renderTitle();
-      });
-      actions.appendChild(slot);
-    }
-  }
-  box.appendChild(actions);
-  const list = $('petList');
-  list.textContent = '';
-  for (const pid of PET_IDS) {
-    const o = P.own[pid];
-    const b = document.createElement('button');
-    b.className = 'hero-pick' + (pid === petView ? ' sel' : '') + (o ? '' : ' locked');
-    b.appendChild(o ? petFaceEl(pid, 3) : petFaceEl('egg', 3));
-    const nm = document.createElement('span');
-    nm.textContent = o ? `${PETS[pid].name} Lv${o.lv}` : '???';
-    b.appendChild(nm);
-    const sm = document.createElement('small');
-    sm.textContent = o ? (P.team.includes(pid) ? '출격 중' : PETS[pid].fxName) : PETS[pid].fxName;
-    b.appendChild(sm);
-    b.addEventListener('click', () => { sfx.click(); petView = pid; renderPet(); });
-    list.appendChild(b);
-  }
-  // 알: 값과 확률을 그대로 보여 준다(숨은 확률 없음)
-  const egg = $('petEgg');
-  egg.textContent = '';
-  // 모든 펫의 남는 조각을 한꺼번에 코인으로
-  const spareIds = PET_IDS.filter((x) => petSpareShards(P.own[x]) > 0);
-  if (spareIds.length > 1) {
-    const n = spareIds.reduce((a, x) => a + petSpareShards(P.own[x]), 0);
-    const all = document.createElement('button');
-    all.className = 'btn';
-    all.style.width = '100%';
-    all.style.marginBottom = '8px';
-    all.innerHTML = `모든 펫의 남는 조각 ${n}개 → <span class="coinchip">${(n * SHARD_COIN).toLocaleString('ko')}</span>`;
-    all.addEventListener('click', () => sellShards(spareIds));
-    egg.appendChild(all);
-  }
-  const missing = PET_IDS.filter((x) => !P.own[x]).length;
-  const row = document.createElement('div');
-  row.className = 'row';
-  const open = document.createElement('button');
-  open.className = 'btn' + (P.eggs > 0 ? ' glow' : '');
-  open.textContent = `알 열기 (${P.eggs}개)`;
-  open.disabled = P.eggs <= 0;
-  open.addEventListener('click', () => hatchEgg());
-  // 알이 둘 이상이면 한꺼번에: 결과는 한 번에 모아 보여 준다
-  const openAll = document.createElement('button');
-  openAll.className = 'btn' + (P.eggs > 1 ? ' glow' : '');
-  openAll.textContent = `모두 열기 (${P.eggs}개)`;
-  openAll.disabled = P.eggs <= 1;
-  openAll.addEventListener('click', () => hatchAllEggs());
-  const buy = document.createElement('button');
-  buy.className = 'btn';
-  buy.innerHTML = `알 사기 · <span class="coinchip">${EGG.price}</span>`;
-  buy.disabled = data.coins < EGG.price;
-  buy.addEventListener('click', () => {
-    if (data.coins < EGG.price) { sfx.deny(); return; }
-    data.coins -= EGG.price;
-    P.eggs++;
-    save(data);
-    sfx.buy();
-    renderPet();
-    renderTitle();
-  });
-  // 알 여러 개 한꺼번에(코인이 남을 때): 5개 값 그대로
-  const buy5 = document.createElement('button');
-  buy5.className = 'btn';
-  buy5.innerHTML = `알 5개 · <span class="coinchip">${(EGG.price * 5).toLocaleString('ko')}</span>`;
-  buy5.disabled = data.coins < EGG.price * 5;
-  buy5.addEventListener('click', () => {
-    if (data.coins < EGG.price * 5) { sfx.deny(); return; }
-    data.coins -= EGG.price * 5;
-    P.eggs += 5;
-    save(data);
-    sfx.buy();
-    renderPet();
-    renderTitle();
-  });
-  buy5.style.cssText = 'width:100%;margin-top:8px';
-  row.append(open, buy);
-  egg.appendChild(row);
-  openAll.style.cssText = 'width:100%;margin-top:8px';
-  egg.appendChild(openAll);
-  egg.appendChild(buy5);
-  const odds = document.createElement('p');
-  odds.className = 'muted';
-  odds.textContent = missing
-    ? `알 하나: 새 펫 ${Math.round(EGG.pNew * 100)}% · 가진 펫의 조각 ${EGG.shards}개 ${100 - Math.round(EGG.pNew * 100)}%. 알 ${EGG.pity}개 안에 새 펫 하나는 꼭 나와요(지금 ${P.pity}개째 중복). 알은 무한모드 보스(대왕은 꼭, 그 밖은 ${Math.round(EGG.pEndless * 100)}%)와 2회차부터 대왕 레벨 첫 격파에서도 얻어요.`
-    : `여섯 마리를 모두 만났어요! 이제 알은 가진 펫 가운데 하나의 조각 ${EGG.shards}개가 돼요.`;
-  egg.appendChild(odds);
-}
-function hatchEgg() {
-  const P = data.pets;
-  if (P.eggs <= 0) { sfx.deny(); return; }
-  P.eggs--;
-  const r = openEgg(P);
-  if (r.fresh && P.team.length < P.slots) togglePet(r.id);
-  save(data);
-  petView = r.id;
-  renderPet();
-  renderTitle();
-  sfx.join();
-  vibe([20, 40, 20]);
-  const T = PETS[r.id];
-  notice(r.fresh ? `${T.name}${ga(T.name)} 태어났어요!` : `${T.name} 조각 +${r.shards}`,
-    r.fresh ? `“${T.line}” — ${T.fxName}: ${T.text(1)}` : `이미 함께하는 펫이라 조각 ${r.shards}개가 됐어요. 조각과 코인으로 레벨을 올리면 효과가 더 자주 터져요.`,
-    [{ label: '좋아요!', primary: true }]);
-}
-
-/* 알을 가진 만큼 한꺼번에 연다 — 한 개씩 연 것과 같은 확률·천장, 결과는 알림 하나로(새 펫 · 조각 합) */
-function hatchAllEggs() {
-  const P = data.pets;
-  if (P.eggs <= 1) { hatchEgg(); return; }
-  const r = openEggs(P, P.eggs);
-  P.eggs = 0;
-  for (const id of r.fresh) if (P.team.length < P.slots) togglePet(id);
-  save(data);
-  petView = r.fresh[0] || Object.keys(r.shards)[0] || petView;
-  renderPet();
-  renderTitle();
-  sfx.join();
-  vibe([20, 40, 20, 40, 20]);
-  const parts = [];
-  if (r.fresh.length) parts.push(`새 펫: ${r.fresh.map((id) => PETS[id].name).join(', ')}`);
-  const sh = Object.keys(r.shards).map((id) => `${PETS[id].name} +${r.shards[id]}`);
-  if (sh.length) parts.push(`조각: ${sh.join(', ')}`);
-  notice(`알 ${r.n}개를 열었어요!`, parts.join('\n'), [{ label: '좋아요!', primary: true }]);
-}
-
 /* ---------- 엔딩 · 회차(ENDGAME.md 3·4절) ---------- */
 /* 이 레벨을 맞춘 기대 강화(그 회차)보다 시작 병력·화력이 낮은가 — 진 판에서 '강화하고 다시'를 권할 때 */
 function gearGap(L, cyc) {
@@ -1001,8 +678,8 @@ function startCycle(c) {
 let endingCycle = 0;
 function openEnding(c) {
   endingCycle = c;
-  // 첫 엔딩 선물: 펫 알 하나(펫은 여기서 처음 열린다)
-  if (!data.pets.got) { data.pets.got = 1; data.pets.eggs++; }
+  // 첫 엔딩 선물: 호출 하나(부품 CALL.parts — 무전탑 · 지원 칸은 여기서 처음 열린다). 옛 저장에서 알을 받은 적이 있으면(got) 이미 옮겼다
+  if (!data.pets.got) { data.pets.got = 1; data.parts += CALL.parts; }
   data.endSeen = Math.max(data.endSeen | 0, c);
   save(data);
   mode = 'ending';
@@ -1017,7 +694,7 @@ function openEnding(c) {
   ];
   $('endStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   // 57절 상한 단계: 1회차 엔딩 = 진행 조건 없이 20단계 · Lv7, 57.7 2회차 엔딩 · 올 별3이 한 칸씩(+5단계 · +1레벨) — 둘 다면 최종 30단계 · Lv9, 그 뒤 회차는 상한이 더 안 오른다
-  const cs = capStage(data), capNow = `강화 ${upgMaxAt(cs)}단계 · 영웅 Lv${heroMaxAt(cs)}`;
+  const cs = capStage(data), capNow = `강화 ${upgMaxAt(cs)}단계 · 대장 Lv${heroMaxAt(cs)}`;
   const capLeft = cs >= 4 ? ' — 최종' : `(${[!end2Done(data) ? '2회차 엔딩' : '', !allStars(data) ? '한 회차 올 별3' : ''].filter(Boolean).join(' · ')}마다 +${CAPS.upgStep}단계 · +${CAPS.heroStep}레벨 — 최종 ${CAPS.upgFinal}단계 · Lv${CAPS.heroFinal})`;
   const capLine = c === 1 ? `${capNow}까지 바로 올릴 수 있어요${capLeft}`
     : c === 2 ? `2회차 엔딩 보상 — ${capNow}${capLeft}`
@@ -1028,7 +705,7 @@ function openEnding(c) {
   // 2회차 엔딩: 무한모드에 넷째 특수병 화염병이 합류한다(단계 해금 4단계 — store.endlessUnlocks의 flame, 끝낸 회차 2 이상)
   $('endEndlessInfo').textContent = c === 2 && endlessUnlocks(data, CARD.stageMax).flame ? `화염병 합류! 무한모드의 특수병 카드·철창에서 만나요 — ${UNITS.flame.line} 뭉치와 함께면 돌격 나팔 동안 불 지대가 넓어져요.`
     : c > 1 ? '무한모드: 죽을 때까지 이어지는 한 판 — 보스마다 카드 셋 중 하나를 골라요. 강화가 오른 만큼 더 멀리 가요.'
-    : '무한모드가 열렸어요: 지역이 끝없이 이어지는, 죽을 때까지 가는 한 판이에요. 보스를 잡을 때마다 카드 셋 중 하나를 골라 부대를 키워요. 펫도 이제 만날 수 있어요.';
+    : '무한모드가 열렸어요: 지역이 끝없이 이어지는, 죽을 때까지 가는 한 판이에요. 보스를 잡을 때마다 카드 셋 중 하나를 골라 부대를 키워요. 무전탑에서 동료를 호출하고, 지원 칸에 동료를 태울 수 있어요.';
   $('endNext').textContent = `${cycName(c + 1)} 시작`;
   show('scrEnding');
   armHistory();
@@ -1179,7 +856,7 @@ const SETTINGS = [
   { id: 'sound', name: '효과음' },
   { id: 'music', name: '배경 음악' },
   { id: 'vibe', name: '진동' },
-  { id: 'autoSkill', name: '영웅 스킬 자동 발동', note: '게이지가 차면 알맞은 때에 알아서 써요' },
+  { id: 'autoSkill', name: '대장 스킬 자동 발동', note: '게이지가 차면 알맞은 때에 알아서 써요' },
   { id: 'shake', name: '화면 흔들림' },
   { id: 'preview', name: '게이트 결과 미리보기', note: '게이트 아래에 지나가면 몇 명이 되는지 보여줘요' },
   { id: 'low', name: '저사양 모드', note: '총구 불꽃과 효과를 줄여요' },
@@ -1262,7 +939,7 @@ async function checkImport() {
     pendingImport = d;
     const when = at ? new Date(at).toLocaleString('ko') : '—';
     $('bkRows').innerHTML = cmpRow('진행', reachText(data), reachText(d)) + cmpRow('별', totalStars(data), totalStars(d))
-      + cmpRow('코인', data.coins.toLocaleString('ko'), d.coins.toLocaleString('ko')) + cmpRow('영웅', heroCount(data), heroCount(d))
+      + cmpRow('코인', data.coins.toLocaleString('ko'), d.coins.toLocaleString('ko')) + cmpRow('대장', heroCount(data), heroCount(d))
       + cmpRow('저장 시각', data.updated ? new Date(data.updated).toLocaleString('ko') : '—', when);
     $('bkWarn').hidden = !(totalStars(d) < totalStars(data) || reachRank(d) < reachRank(data));
     $('bkCompare').hidden = false;
@@ -1316,7 +993,7 @@ function markBackedUp() {
 const NEW_THING = {
   1: '화면 왼쪽·오른쪽을 눌러 큰 숫자 게이트로!',
   2: '새로 나와요: ×2 게이트, 쏴서 올리는 마이너스 게이트',
-  3: '새로 나와요: 바리케이드, 영웅 합류',
+  3: '새로 나와요: 바리케이드, 대장 합류',
   4: '새로 나와요: 보급 상자, 질주 좀비',
   5: '새로 나와요: 독침 좀비, 보스 앞 몰이(양옆에서도 와요), 철창 속 의무병',
   6: '새로 나와요: 톱날',
@@ -1686,13 +1363,13 @@ function renderLoad() {
   const heroOk = endless || runCycle > 1 || (run && run.L >= UNLOCK.hero);
   $('ldHeroWrap').hidden = !heroOk || !heroes.length;
   const hl = $('ldHero'); hl.textContent = '';
-  for (const id of heroes) hl.appendChild(ldOpt(data.heroes.sel === id, `${HEROES[id].name} Lv${ownedHero(id)}`, faceEl(id, 1), () => { data.heroes.sel = id; }));
-  // 펫(자리 수만큼)
-  const pets = petOpen() ? PET_IDS.filter((id) => data.pets.own[id]) : [];
+  for (const id of heroes) hl.appendChild(ldOpt(data.deck.lead === id, `${HEROES[id].name} Lv${ownedHero(id)}`, faceEl(id, 1), () => { setLead(data, id); }));
+  // 지원(열린 칸만큼) — 성 ◆
+  const pets = petOpen() ? PET_IDS.filter((id) => canSup(data, id)) : [];
   $('ldPetWrap').hidden = !pets.length;
-  $('ldPetN').textContent = `${data.pets.team.length}/${data.pets.slots}`;
+  $('ldPetN').textContent = `${data.deck.sup.length}/${data.pets.slots}`;
   const pl = $('ldPet'); pl.textContent = '';
-  for (const id of pets) pl.appendChild(ldOpt(data.pets.team.includes(id), `${PETS[id].name} Lv${data.pets.own[id].lv}`, petFaceEl(id, 1), () => { if (!togglePet(id)) toast(`펫 자리는 ${data.pets.slots}칸이에요 — 하나를 빼고 넣어요`); }));
+  for (const id of pets) pl.appendChild(ldOpt(data.deck.sup.includes(id), `${PETS[id].name} ${'◆'.repeat(data.mates[id].star)}`, petFaceEl(id, 1), () => { if (!togglePet(id)) toast(`지원 칸은 ${data.pets.slots}칸이에요 — 하나를 빼고 넣어요`); }));
   // 탄종(캠페인 넷 · 무한모드 일곱)
   $('ldStars').textContent = `★ ${stars}`;
   const al = $('ldAmmo'); al.textContent = '';
@@ -1758,7 +1435,7 @@ function cardChip(hero, pet, heroOk) {
   const supN = endless && run.sup ? SUPPLY_IDS.filter((k) => run.sup[k]).length + (run.sup.relic ? 1 : 0) : 0;
   const parts = [hero ? `${HEROES[hero.id].name} Lv${hero.lv}` : '', pet ? PETS[pet.id].name : '', run.ammo ? AMMO[run.ammo].name : '', endless && run.gun && GUNS[run.gun] ? GUNS[run.gun].name : '', supN ? `보급 ${supN}` : '', endless && finSum() ? `최종 +${finSum()}` : ''].filter(Boolean);
   const stars = totalStars(data);
-  const any = (heroOk && HERO_IDS.some((id) => ownedHero(id))) || (petOpen() && PET_IDS.some((id) => data.pets.own[id])) || (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpen(id, stars)) || endless;
+  const any = (heroOk && HERO_IDS.some((id) => ownedHero(id))) || (petOpen() && PET_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpen(id, stars)) || endless;
   chip.hidden = !any;
   if (!any) return;
   if (hero) chip.appendChild(faceEl(hero.id, 1));
@@ -1987,7 +1664,8 @@ function prepareEndless() {
   // 72절(B1): 무한모드에는 2회차에서 배운 것만(2회차를 다 깼거나 시험 주소면 null — 다)
   const learn = endlessParam ? null : learnedOf(data);
   restInfo = null; restAck = 0;   // 93절: 지난 판의 정비 보고를 들고 오지 않는다
-  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), build: 2, ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
+  const res = resForRun(data, [...(hero ? [hero.id] : []), ...petsForRun().map((p) => p.id)]);   // 단계 3: 공명(원정 판에만 — 없으면 필드도 없다)
+  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
   lv = levelOfSeg();
   run.L = s.L;
   par = 0;
@@ -2028,7 +1706,7 @@ function settleEndless(st, id) {
       out.msRelics = 0;
       MILESTONE.forEach((o, i) => { const k = ['m5', 'm10', 'm20'][i]; if (st.t >= o.t) { if (!(rec[k] | 0)) { out.msEggs += o.eggs; out.msRelics += o.relics | 0; } rec[k] = (rec[k] | 0) + 1; } });
       if (out.msRelics) rec.rtix = (rec.rtix | 0) + out.msRelics;   // 87절: 시작 유물 보급 무료
-      if (out.msEggs) data.pets.eggs += out.msEggs;
+      if (out.msEggs) data.parts += CALL.egg * out.msEggs;   // 이정표 첫 보상(알 자리 → 부품)
     }
     data.endless = rec;
     out.opened = unlockedBy(before, endlessUnlocks(data, CARD.stageMax));
@@ -2071,9 +1749,12 @@ function finishEndless() {
   ];
   if (got.t != null) lines.splice(1, 0, ['판 시간', `${mmss(got.t)}${got.t > (got.prevT | 0) && got.prevT ? ` · 최고 ${mmss(got.prevT)} → ${mmss(got.t)}` : got.prevT ? ` (최고 ${mmss(got.prevT)})` : ''}`]);   // 80절
   if (bldOf(s) && ((e.perfect | 0) || (e.close | 0))) lines.push(['보스전', [e.perfect ? `완벽 ${e.perfect}번` : '', e.close ? `아슬아슬 ${e.close}번` : ''].filter(Boolean).join(' · ')]);   // 74절
-  if (got.msEggs) lines.push(['이정표 첫 보상', `펫 알 +${got.msEggs}개${got.msRelics ? ` · 시작 유물 무료 ${got.msRelics}번` : ''}`]);
+  if (got.msEggs) lines.push(['이정표 첫 보상', `부품 +${CALL.egg * got.msEggs}${got.msRelics ? ` · 시작 유물 무료 ${got.msRelics}번` : ''}`]);
   { const m = s.stats.mesh; if (m) { const t = MESH_IDS.filter((k) => m[k]).map((k) => `${MESH_NAME[k]} ${m[k]}`).join(' · '); if (t) lines.push(['맞물림', t]); } }   // 80절(66.9)
-  if (run && run.eggs) lines.push(['펫 알', `+${run.eggs}개`]);
+  if (run && run.eggs) lines.push(['부품', `+${CALL.egg * run.eggs}`]);
+  // 단계 3: 덱 동료마다 받은 신호와 다음 성 · 공명까지(STORY.md 8.3)
+  { const deck = deckOfRun(s), sig = runSig(deck, got.bosses); const ids = deck.filter((id) => sig[id]); if (petOpen() && ids.length) lines.push(['신호', ids.map((id) => nb(sigLine(data, id, sig[id]))).join('<br>')]); }
+  { const lp = petOpen() ? lapPick(got.prev, got.bosses) : 0; if (lp) lines.push(['처음 닿은 바퀴', `고르는 신호 +${lp} — 무전탑에서 줘요`]); }
   const cards = (e.picks || []).filter((p) => !p.startsWith('relic:'));   // 유물(3·5단계)은 카드가 아니라 제 줄로
   if (cards.length) lines.push(['고른 카드', pickSummary(cards)]);
   if (bldOf(s)) {   // 개편 판: 빌드 줄 — 총 · 탄 · 특수병 이름을 등급 색으로(23.6)
@@ -2734,7 +2415,7 @@ function pauseStats() {
   if (Bd && med) rows.push(['좀비·보스에게 잃는 병사', `−${pct(1 - 1 / (1 + BUILD.med * med))}%`]);
   if (Bd && fx.frost && fx2Val('frost', fx.frost).loss < 1) rows.push(['느려진 좀비에게 잃는 병사', `−${pct(1 - fx2Val('frost', fx.frost).loss)}%`]);
   for (const m of q.sp) { const P = BUILD.sp[m.k]; if (Bd && P) rows.push([`${UNITS[m.k].name} 위력`, `×${(P.dmg * (1 + P.lv * (Math.min(m.lv || 1, BUILD.evo) - 1)) * awk(m.lv || 1)).toFixed(1)}`]); }
-  if (s.hero && HEROES[s.hero.id]) rows.push(['영웅', `${HEROES[s.hero.id].name} Lv${s.hero.lv}`]);
+  if (s.hero && HEROES[s.hero.id]) rows.push(['대장', `${HEROES[s.hero.id].name} Lv${s.hero.lv}`]);
   if (Bd) rows.push(['다시 뽑기', `${Bd.rr}번`]);
   return rows;
 }
@@ -3234,7 +2915,7 @@ function handleEvents(ev) {
         vibe([15, 30, 15]);
         const U = UNITS[e.k];
         if (U) toast(`${U.name} Lv${LV(e.lv)}! ${spUp(e.k, e.lv)}`, 2000);
-        tip('spUp', `같은 특수병을 또 구하면 레벨이 올라요(${s && s.endless ? '무한모드는 상한 없이' : `Lv${SP_LV_MAX}까지`}). 영웅 짝(나비·저격수, 보리·의무병${flameOn(s) ? ', 뭉치·화염병' : ''})도 함께 세져요`);
+        tip('spUp', `같은 특수병을 또 구하면 레벨이 올라요(${s && s.endless ? '무한모드는 상한 없이' : `Lv${SP_LV_MAX}까지`}). 대장 짝(나비·저격수, 보리·의무병${flameOn(s) ? ', 뭉치·화염병' : ''})도 함께 세져요`);
         break;
       }
       case 'flip':
@@ -3389,12 +3070,16 @@ function handleEvents(ev) {
           const eb = endlessBest(), nb = s.endless ? s.endless.bosses | 0 : 0;
           const rec = eb.best > 0 && nb === eb.best + 1 && !testRun();
           const head = rec ? `최고 기록 경신! 보스 ${nb} ·` : '보스 격파!';
-          if (petOpen() && (e.tag === 'super' || Math.random() < eggP(s))) {
-            data.pets.eggs++;
-            if (run) run.eggs = (run.eggs | 0) + 1;
+          // 단계 3: 덱 동료의 신호(보스마다 하나씩 차례로 · 대왕은 전원 · 처음 닿는 바퀴는 고르는 신호) — 부품과 함께 바로 저장한다
+          if (petOpen()) {
+            const egg = e.tag === 'super' || Math.random() < eggP(s);
+            if (egg) { data.parts += CALL.egg; if (run) run.eggs = (run.eggs | 0) + 1; }
+            const g = grantBoss(data, deckOfRun(s), nb, eb.best);
             save(data);
             saveRunNow();
-            toast(`${head} 코인 +${e.coins} 적립 · 펫 알 +1`, rec ? 2800 : 2200);
+            const sg = Object.entries(g.sig).map(([id, n]) => `${MATES[id].name} +${n}`).join(' · ');
+            toast(`${head} 코인 +${e.coins} 적립${egg ? ` · 부품 +${CALL.egg}` : ''}${sg ? ` · 신호 ${sg}` : ''}${g.pick ? ` · 고르는 신호 +${g.pick}` : ''}`, rec || egg ? 2800 : 2200);
+            if (g.first.length) setTimeout(() => toast(g.first.map((id) => `${MATES[id].name}: “${MATE_LINES[id].call}”`).join(' '), 3200), 2300);
           } else toast(`${head} 코인 +${e.coins} 적립`, rec ? 2800 : 1800);
         }
         break;
@@ -3405,7 +3090,7 @@ function handleEvents(ev) {
         break;
       case 'pet':
         if (e.fx === 'coin') sfx.coin();
-        tip('petFx', '펫이 통 튀며 반짝이면 펫 효과가 터진 거예요');
+        tip('petFx', '지원 동료의 솜씨가 터지면 반짝여요');
         break;
       case 'segStart': {
         lv = levelOfSeg();
@@ -3557,9 +3242,9 @@ function finish() {
   const prevStars = P.stars[L] | 0;
   const starsBefore = allStars(data);   // 57.7: 이 판으로 올 별3 보상(+5단계 · +1레벨)이 열렸는지 — 결과 화면 한 줄(2회차 엔딩 보상은 엔딩 화면이 알린다)
   let coins = paid ? coinsFor(lv, s, won, stars, 10 * upgOf('coin')) * petCoinMul(s) : 0;
-  // 펫 알: 2회차부터, 대왕 레벨(10의 배수)을 그 회차에서 처음 깰 때
+  // 부품(알 자리 — 알 하나 = 부품 CALL.egg): 2회차부터, 대왕 레벨(10의 배수)을 그 회차에서 처음 깰 때
   const egg = paid && won && cyc >= 2 && L % 10 === 0 && !prevStars;
-  if (egg) data.pets.eggs++;
+  if (egg) data.parts += CALL.egg;
   const newStars = paid ? Math.max(0, stars - prevStars) : 0;
   coins += newStars * 20;
   data.coins += coins;
@@ -3588,7 +3273,8 @@ function finish() {
   }
   // 진행으로 새 영웅이 합류했는지
   for (const id of heroesEarned(data.maxL, totalStars(data))) if (!data.heroes.lv[id]) data.heroes.lv[id] = 1;
-  if (!data.heroes.sel) data.heroes.sel = HERO_IDS.find((id) => ownedHero(id)) || '';
+  joinByProgress(data);   // 단계 3: 동료 아홉의 합류(Lv1 · 1성)
+  if (!data.deck.lead) setLead(data, HERO_IDS.find((id) => ownedHero(id)) || '');
   const joined = HERO_IDS.filter((id) => ownedHero(id) && !before.has(id));
   // 모은 별로 새로 열린 탄종(한 번만 알린다)
   const starsNow = totalStars(data);
@@ -3637,11 +3323,11 @@ function finish() {
     if (mig > 0) lines.push(['이주민', `+${mig}명 — 지역에 새벽이 왔어요`]);
     lines.push(['마을 사람', `${townPop(data)}명`]);
   }
-  if (egg) lines.push(['펫 알', '+1개 (대왕 첫 격파)']);
-  if (joined.length) lines.push(['새 영웅 합류', joined.map((id) => HEROES[id].name).join(', ')]);
+  if (egg) lines.push(['부품', `+${CALL.egg} (대왕 첫 격파)`]);
+  if (joined.length) lines.push(['새 대장 합류', joined.map((id) => HEROES[id].name).join(', ')]);
   if (newAmmo.length) lines.push(['새 탄종 열림', newAmmo.map((id) => AMMO[id].name).join(', ') + ' — 강화 화면에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);
-  if (!starsBefore && allStars(data)) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 영웅 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}` : `2회차가 열리면 강화 +${CAPS.upgStep}단계 · 영웅 +${CAPS.heroStep}레벨 더`]);
+  if (!starsBefore && allStars(data)) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 대장 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}` : `2회차가 열리면 강화 +${CAPS.upgStep}단계 · 대장 +${CAPS.heroStep}레벨 더`]);
   $('resStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   fillResDmg(false);   // 39.3: 캠페인은 위 셋만
   renderNear(won);
