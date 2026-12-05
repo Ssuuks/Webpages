@@ -45,7 +45,8 @@ test('390×844 마을: 드래그 → 전체 보기 → 시설에서 건물 열�
         const save = defaults();
         save.maxL = 5; save.cur = 5;
         syncRaid(save);
-        await context.addInitScript({ content: `localStorage.setItem('squad.v1', ${JSON.stringify(JSON.stringify({ maxL:5 }))});` });
+        const raw = JSON.stringify(save);
+        await context.addInitScript({ content: `localStorage.setItem('squad.v1', ${JSON.stringify(raw)});` });
       }
 
       await page.goto(`http://127.0.0.1:${port}/squad/`);
