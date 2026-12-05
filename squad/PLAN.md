@@ -6,6 +6,53 @@
 - 단계가 다 들어가지 않아도 게임은 늘 완성된 상태다. 2회차 엔딩 화면은 그때 들어간 것만 '열렸어요'라고 말한다.
 - 줄 번호는 이 문서를 쓴 때의 것이다. 코드가 바뀌면 함수 이름으로 찾는다.
 
+## 0. 작업판
+
+할 일 목록(Jira 대신). 엔진 · UX · 테스트 세 역할이 함께 쓴다 — 역할과 파일 주인은 저장소 루트 `AGENTS.md`. 각 일의 '무엇을'은 3절 단계 설명과 `STORY.md`가 정본이고, 여기에는 누가 · 무슨 차례로 · 어디까지 왔는지만 적는다.
+
+**쓰는 법**
+
+- **ID**: `{단계}-{역할 글자}{번호}`(엔진 E · UX U · 테스트 T). 단계에 속하지 않는 일은 `X-` 머리(예: `X-T1`).
+- **상태**: `대기` → `진행` → `완료`. 에이전트가 새로 찾은 일은 `제안`으로 더하고, 사람이 `대기`로 바꾸면 할 일이 된다.
+- **고를 때**: 세션이 스스로 고른다(6.1 — 내 역할 · `대기` · 선행이 모두 `완료`인 첫 줄). 앞 세션의 끝 보고가 ID를 정해 줬으면 그 일. 지금 누가 하는 중인지는 열린 PR로 본다(`진행`은 적지 않아도 된다).
+- **끝낼 때**: 그 일을 한 PR이 **자기 줄만** `완료`로 바꾸고 PR 칸에 번호를 적는다. PR이 머지되면 `main`에서도 완료가 된다. 남은 일이 생기면 같은 PR에서 새 줄을 `제안`으로 더한다.
+- **선행**: 선행 일이 `완료`가 아니면 시작하지 않고, 끝 보고의 '막힌 일'에 무엇을 기다리는지 적는다. 다만 UX는 엔진 PR이 열려 있으면 그 브랜치 위에서 먼저 시작해도 된다(PR 본문에 적는다).
+- 다른 역할의 줄은 고치지 않는다. 바꾸자는 말은 PR 본문 '요청' 절에 쓴다.
+
+| ID | 할 일 | 역할 | 선행 | 상태 | PR |
+|---|---|---|---|---|---|
+| X-T1 | CI(`squad-tests.yml`)에 빠진 시험 `guard` · `defense` · `story` · `mates` · `kits` · `learn` 넣기(오래 걸리면 job 나누기) | 테스트 | — | 대기 | |
+| X-T2 | Playwright 화면 흐름 시험: 390×844 · 마을 드래그 → 전체 보기 → 시설 열고 닫기, 콘솔 오류 · 404 없음. 빈 저장 / 수비대 있는 저장 두 번 | 테스트 | — | 대기 | |
+| X-U1 | 첫 설치 캐시 줄이기: 마을 원화 넷(장당 약 690KB) 중 지금 단계 한 장만 미리, 나머지는 볼 때 캐시. 못 받아도 마을이 깨지지 않게 | UX | — | 완료 | [#60](https://github.com/Ssuuks/Webpages/pull/60) |
+| X-U2 | 비주얼 업그레이드 계획: 완료 작업을 기록하고 다음 UX 항목의 순서와 완료 기준을 정리 | UX | — | 완료 | [#58](https://github.com/Ssuuks/Webpages/pull/58) |
+| X-U3 | 마을 원화 4단계, 주민·동료 보행, 전체 보기와 시설 바로가기, 동료 초상과 이야기 삽화 | UX | — | 완료 | [#52](https://github.com/Ssuuks/Webpages/pull/52) |
+| X-U4 | 밤 행렬 브리핑: 성문 삽화, 수비대 현황, 세 방어 방식 비교, 소모품 비용·확률, 승패 배경 | UX | X-U3 | 완료 | [#55](https://github.com/Ssuuks/Webpages/pull/55) |
+| X-U5 | 모래 고개 전투 가독성: 게이트·분대·적·위험 예고를 390×844 실화면에서 비교하고 채택한 시안을 적용 | UX | — | 제안 | |
+| X-U6 | 수비대 막사·방어 시설: 병력·부상·침식·복구 상태가 읽히도록 밤 행렬 브리핑과 배치·아이콘을 맞춤 | UX | X-U4 | 제안 | |
+| X-U7 | 눈보라 기지 전장: 원경·중경·길가 소품에 지역의 악몽을 드러내고 모래 고개의 전투 가독성 기준을 검증 | UX | X-U5 | 제안 | |
+| 6a-E1 | 첫 출격: 새 저장은 바로 L1, 첫 승리 정산 뒤 프롤로그를 회상으로. `story.seen` · 이어 하기 · 옛 저장 존중(3.6a) | 엔진 | — | 완료 | #59 |
+| 6a-E2 | 초기 인연: 합류 직후부터 쌓는 셈 · 저장, L2 이후 마을 한 줄 교류의 조건 · 대사(스포일러 막기) | 엔진 | 6a-E1 | 대기 | |
+| 6a-U1 | 첫 진입 화면 흐름 · 회상 프롤로그 연출 · 마을 한 줄 교류 표시 | UX | 6a-E1, 6a-E2 | 대기 | |
+| 6a-T1 | 새 저장 · 옛 저장 · 판 중 이어 하기 · 실패 후 재시작 흐름을 브라우저로 시험 | 테스트 | 6a-U1 | 대기 | |
+| 7-E1 | 꾸미기 얻는 곳 · 놓는 칸 · 지역 세트 · 만족도와 그 몫, 저장 `town.place` · `town.deco` · `town.fest`(3.7) | 엔진 | 6a-E2 | 대기 | |
+| 7-E2 | 광장 방문 · 모닥불(질문 하나 · 답 둘) · 인연 1~5 대사 · 파견 셈, 저장 `bond` · `send` | 엔진 | 7-E1 | 대기 | |
+| 7-U1 | 광장 · 모닥불 화면, 꾸미기 놓기, 파견 화면, 필요한 그림 주문(`art-src/town/NEEDS.md`) | UX | 7-E1, 7-E2 | 대기 | |
+| 7-T1 | 단계 7 화면 흐름 시험 · 옛 저장에서 열기 | 테스트 | 7-U1 | 대기 | |
+| 8-E1 | 현장 의뢰 판정 · 연구소(원정 선택 필드) · 새벽 지도 셈 · 원정 유물 풀 + 같은 시드 짝 비교 측정(3.8) | 엔진 | — | 대기 | |
+| 8-U1 | 의뢰 게시판 · 연구소 · 새벽 지도 화면 | UX | 8-E1 | 대기 | |
+| 8-T1 | 단계 8 화면 흐름 시험 | 테스트 | 8-U1 | 대기 | |
+| 9-U1 | 진보스 시트(≈0.75M px, 외피 단계마다 그림) · 2회차 보스 · 정예 팔레트, 굽기 시간 · 아틀라스 크기 재기(3.9) | UX | — | 대기 | |
+| 9-E1 | 2회차 L60 이름 띠 · 패턴 띠 글 · 2회차 엔딩 장면과 마지막 화면 글 | 엔진 | — | 대기 | |
+| 9-T1 | 진보스 · 엔딩 흐름 시험, 저사양 굽기 시간 확인 | 테스트 | 9-U1, 9-E1 | 대기 | |
+
+### 비주얼 업그레이드 순서와 완료 기준
+
+- **첫 설치·오프라인 (X-U1)**. `sw.js`가 미리 담는 마을 원화 네 장은 지금 합계 약 2.82 MB다. 빈 캐시의 신규 저장과 진척 저장을 각각 열어 현재 단계 원화만 요청·캐시되는지와 설치 전송량 차이를 기록한다. 단계가 오르면 그 원화를 받을 수 있고, 미방문 단계 원화를 오프라인에서 못 받아도 대체 그림과 시설 진입이 작동하면 끝이다.
+- **첫 전투 (X-U5)**. 모래 고개 L1부터 시작해 같은 구도의 전후 캡처로 게이트의 부호·숫자, 1·10·100·1,000명 분대, 적 실루엣과 바닥 위험 예고가 배경이나 총알에 묻히지 않는지 본다. 초기 판에 아직 나오지 않는 병력과 예고는 뒤 레벨이나 검수 장면에서 본다. `render.js`와 `pix/`에서 `DESIGN.md` 4·6절의 카메라·색 대비·충돌 표시를 지키고, 390×844에서 좌우 조작과 경고 영역을 직접 확인하면 끝이다.
+- **마을 방어 화면 (X-U6)**. `raidview.js`와 `fortview.js`에서 막사의 병력·부상, 시설의 잠김·침식·복구 상태와 필요한 재화를 먼저 읽을 수 있게 한다. 첫 경보, 침식된 시설, 복구 직후를 각각 열어 무엇을 할 수 있는지와 막사에서 브리핑으로 돌아가는 길이 분명하면 끝이다.
+- **지역 확장 (X-U7)**. `lore/WORLD.md` 6절과 `lore/FIELD.md`를 따라 눈보라 기지의 원경·중경·길가 소품부터 적용한다. 지역이 바뀌어도 게이트·위험 예고의 대비를 유지한다. 필요한 지역 그림을 쉬는 틈에 준비하고 재사용하는지 `DESIGN.md` 6절의 굽기·아틀라스 기준으로 확인한다. 무너진 도시 → 버섯 숲 → 용암 협곡 → 한밤 놀이공원은 눈보라 기지의 실제 화면을 검토한 뒤 지역별로 이어간다.
+- **시안과 적용**. 시안은 `art-concepts/`에 두고 채택된 것만 실사용 그림으로 옮긴다. 각 화면 PR에 같은 구도의 전후 캡처와 390×844 검수 결과를 붙인다. 그림을 추가하면 첫 설치 전송량·오프라인 캐시 크기 차이를, 전투 그림은 굽기 시간·아틀라스 크기도 적는다. [아트 시안 저장소](art-concepts/README.md)
+
 ## 1. 지키는 것
 
 | 약속 | 어떻게 지키나 |
@@ -28,14 +75,14 @@
 | 대장 그림 | `assets/pix/heroines.js`(아홉: 뒷모습 16×20 · 15장 — 어른 비율 머리 7 + 목 1 + 몸 10, 얼굴 30×30 · 2장 — 여섯은 보리 · 나비 얼굴 바탕에 덧그림, `HEROINE_SHEETS`), `assets/pix/art.js` `HERO_ART`(시트 이름 · 색), `render.js` `SKILL_LINE`(스킬 가장자리 선) · 키트 사건 그림(`counter` · `shells` · `paper` · `sale` · `rope` · `song`) |
 | 데이터 | `assets/roster.js` — `HEROES` 82(아홉 — 여섯은 `num` · `passive` · `skill`만, 짝 특수병 없음) · `STAR_TRAIT` 175 · `HERO_IDS` 177(옛 셋 — 합류 알림 · 옛 저장), `PETS` 251(옛 여섯 + 핵심 셋 `rally` · `kit` · `snipe`) · `PET_IDS` 300(옛 여섯 — 알 · `pets.own`), `LEAD_IDS` · `SUP_IDS` 959(동료 아홉 — 덱 · 화면은 이것), `CAPS` 187, `HERO_COST` · `heroCost` · `heroCap` 220~223, `heroCapC` 228, `petP` 302, `EGG` 312 · `SHARD_COIN` 314(옛 저장 · 옛 탭에서만), `PET_SLOTS` 941, **동료** `MATES` 946(아홉 모두 `lead` · `sup`) · `MATE_IDS` 957 · `matesEarned` · `STAR_MAX` · `STAR_SIG` · `starPetLv` 965~967 · `resCost` 969 · `RES` 970 · `CALL` 973 |
 | 저장 | `assets/store.js` — `defaults` 11(`heroes` · `pets` · `town` · `mates` · `deck` · `parts` · `call` · `story` · `roll` · **`guard` · `raid` 52~53 · `fort` 54**), `endlessUnlocks` 84(2회차 장 끝 `chapterUnlocks`와 '먼저 닿는 쪽'), `heroLvOf` 121(`mates`와 옛 `heroes.lv` 중 큰 값), `fixRoll` 150, `normalize` 160(`cyc[c].roll` · `pets.slots` 바닥 · 맨 끝에 `story`(옛 저장은 지난 장면을 본 것으로) · `roll` · **`guard` · `raid` · `fort`(`fixGuard` 258 · `fixRaid` 280 · `fixFort` 302 — 모양만, 결성 · 지나감은 `guard.syncRaid`, 정리 · 감시탑은 `defense.syncDefense`)**, 그 앞 `migrateMates` 316 — 옛 `heroes` · `pets`를 동료로 옮기고 덱을 옛 필드에 비춘다), `load` 352, `save` 367, `capStage` 430(1 · 2 · 3 올 별3 · 4 = 2회차 엔딩 — `finalOpen = end2Done`) · `heroMaxAt` 436, `chapterEnds` 441 · `chapterUnlocks` 446 · `slotFloor` 457 · `ammoOpenOf` 459 · `ammoChapter` · `sceneReached` 466(**`when.guard` — 수비대가 생겼다**) |
-| 화면 | `index.html` `section#scr*`(778~1090: `scrTown`(허브, **비상 띠 `#raidBand`**) · `scrLevels` · `scrHero`(동료 숙소, `#heroDeck`) · `scrUpg` · `scrPet`(무전탑, `#pParts`) · `scrResult` · `scrEnding` · **`scrRaid` 1040(방어 시트 — 꾀 `#rdTwist` · 소모품 `#rdCons` · 셈 `#rdCalc` · 버튼 `#rdAuto` · `#rdHire`) · `scrGuard`(수비대 막사) · `scrFort` 1070(방어 시설) · `scrRaidRes` 1079(방어전 · 자동 · 위임 · 복구 의뢰 결과)** …), `main.js`(4,076줄) `show()` 339 · `goTitle` 356 · `renderTitle` 395(→ `raidView.renderBand` · `townView.render`) · `openBuilding` 451(**`guard` → 막사 · `fort` → `fortView.open`**) · `heroForRun` 465(덱 대장) · `matesView` 516 · `story` 522(`createStoryView`) · **`raidView` 527(`createRaidView` — `fix` 훅) · `fortView` 534(`createFortView`)** · `nextJoinNotice` 549(처음 · 결과 뒤 장면이 먼저) · `petsForRun` 633(덱 지원) · `renderUpg` 813 · `tryStart` 1054(레벨 카드 앞 장면) · `fillCard` 1107(카드 한 줄) · **`startRaid` 1203(방어전 · 복구 의뢰 — 카드 없이, 별 · 이어 하기 없음)** · `begin` 2389(`bumpDay` · **`healSortie` — 방어전은 빼고**) · `saveRunNow` 2753(방어전은 저장 안 함) · `finish` 3307(**방어전이면 `raidView.finish`로 — 복구 의뢰 판은 그 안에서 `fortView.finish`**, 구조 줄 · `recordSettle`(B) · **`syncDefense`** · `joinByProgress` · `recordRoll` · 지원 칸 바닥) · `restartRun` 3908(복구 의뢰는 `fortView.runFix`) · 결과 나가기 `resPrimary` 등은 `afterStory`로 못 본 장면을 먼저. 새 화면 `scrPast` · `scrRoll` · `scrStory`(대화 상자, `index.html`) |
+| 화면 | `index.html` `section#scr*`(778~1090: `scrTown`(허브, **비상 띠 `#raidBand`**) · `scrLevels` · `scrHero`(동료 숙소, `#heroDeck`) · `scrUpg` · `scrPet`(무전탑, `#pParts`) · `scrResult` · `scrEnding` · **`scrRaid` 1040(방어 시트 — 꾀 `#rdTwist` · 소모품 `#rdCons` · 셈 `#rdCalc` · 버튼 `#rdAuto` · `#rdHire`) · `scrGuard`(수비대 막사) · `scrFort` 1070(방어 시설) · `scrRaidRes` 1079(방어전 · 자동 · 위임 · 복구 의뢰 결과)** …), `main.js`(4,096줄 — 시작 `start`가 첫 출격이면 L1로 바로, 결과 뒤 `afterStory`는 첫 승리면 회상 프롤로그 뒤 마을로) `show()` 339 · `goTitle` 356 · `renderTitle` 395(→ `raidView.renderBand` · `townView.render`) · `openBuilding` 451(**`guard` → 막사 · `fort` → `fortView.open`**) · `heroForRun` 465(덱 대장) · `matesView` 516 · `story` 522(`createStoryView`) · **`raidView` 527(`createRaidView` — `fix` 훅) · `fortView` 534(`createFortView`)** · `nextJoinNotice` 549(처음 · 결과 뒤 장면이 먼저) · `petsForRun` 633(덱 지원) · `renderUpg` 813 · `tryStart` 1054(레벨 카드 앞 장면) · `fillCard` 1107(카드 한 줄) · **`startRaid` 1203(방어전 · 복구 의뢰 — 카드 없이, 별 · 이어 하기 없음)** · `begin` 2389(`bumpDay` · **`healSortie` — 방어전은 빼고**) · `saveRunNow` 2753(방어전은 저장 안 함) · `finish` 3307(**방어전이면 `raidView.finish`로 — 복구 의뢰 판은 그 안에서 `fortView.finish`**, 구조 줄 · `recordSettle`(B) · **`syncDefense`** · `joinByProgress` · `recordRoll` · 지원 칸 바닥) · `restartRun` 3908(복구 의뢰는 `fortView.runFix`) · 결과 나가기 `resPrimary` 등은 `afterStory`로 못 본 장면을 먼저. 새 화면 `scrPast` · `scrRoll` · `scrStory`(대화 상자, `index.html`) |
 | 정산 · 보상 | `main.js` 캠페인 `settleIfOver` 229, 원정 `prepareEndless` 1720(`resForRun` → `opt.res`) · `settleEndless` 1761(보스마다 부품 · `grantBoss`, 결과 '신호' 줄), 첫 엔딩 `openEnding` 716(→ 장면 뒤 `openEndingScreen`, 부품), 지원 열림 `petOpen` · `endlessOpen` 621, 탄종 열림은 `ammoOpenOf`(`ammoOpen` 대신), **방어전 보상 `guard.winRaid`(코인 2B · 부품 · 설계도 · 병과 · 깨운 주민 `raid.woke` → `townPopInfo`) · 진 방어 `loseRaid`(부상 — 줄지 않는다) · 자동 · 위임 보상 `defense.sideReward`(70% · 50%)** |
 | 마을 | `assets/town.js`(DOM 없는 셈: `rescueOf` · `townPop` · `townStage` · `nextStage` · `townDots` · `BUILDINGS`(아홉 — **`guard` 수비대 막사 · `fort` 방어 시설**) · `upgState` · `heroLimitOf` · `bumpDay` · `dayPhase`), `assets/townview.js`(이름표 글 · 점 · `createTownView` · `rescueLine`), `assets/townworld.js`(장면: `SPOTS`(**`guard` 성문 옆 · 문 마디 `g1`, `fort` 왼쪽 아래 · 문 마디 `f1`**) · `LOOKS` · **`marks`(덩굴 · 판자 · Zzz)** · `DECOR` · `CENTER` · `FOLK` · `bakeGround` · `createTownWorld` — 주민 걷기 · 때 · 불빛), `assets/townart.js` + `assets/town/atlas.webp`(`tools/townart.py`가 `art-src/town/*.webp`에서 오려 만든다 — 손으로 고치지 않는다), `assets/pix/town.js`(그림을 못 불러올 때의 건물 도트 `buildingRaster`) |
 | 동료 · 덱 · 호출 | `assets/mates.js`(DOM 없는 셈: `mateOf` · `canLead` · `canSup` · `leadStar`(성 특성 — 3성 이상만) · `supLv` · `stepUp`(성 · 공명) · `addSig` · `callOnce` · `callMany` · `givePick` · `buyPack` · `setLead` · `toggleSup` · `resForRun` · `bossSig` · `grantBoss` · `sigLine` · `joinByProgress`), `assets/matesview.js`(`createMatesView` — 숙소 `renderHouse` · 무전탑 `renderRadio`), `assets/story.js`(대사 436줄: `MATE_LINES`(호출 한 줄 · 5성 한 줄) · `RES_OPEN` · **`WHO` · `TAPES` · `SCENES` 37 · `CARD_LINES` · `UNLOCK_ITEMS` · `BAND_ITEMS` · `GRAVES` · `LAST_LINE` · `ROLL`**) |
-| 이야기 | `assets/chronicle.js`(DOM 없는 셈: `dueScenes` · `markSeen` · `linesOf` · `tapeNoisy` · `pastList` · `bandOf` · `cardLine` · `gravesListed` · `lastLine` · **`recordRoll` · `rollOf` · `rollList`**), `assets/storyview.js`(`createStoryView` — 대화 상자 · 보상 띠 · 지난 이야기 · 주민 명부), 2회차 장 끝 해금 데이터 `roster.js` `CHAPTER_UNLOCKS` 978 |
+| 이야기 | `assets/chronicle.js`(DOM 없는 셈: **첫 출격 `firstSortie` · `beginFirstSortie` · `recallDue`(3.6a)** · `dueScenes` · `markSeen` · `linesOf` · `tapeNoisy` · `pastList` · `bandOf` · `cardLine` · `gravesListed` · `lastLine` · **`recordRoll` · `rollOf` · `rollList`**), `assets/storyview.js`(`createStoryView` — 대화 상자 · 보상 띠 · 지난 이야기 · 주민 명부), 2회차 장 끝 해금 데이터 `roster.js` `CHAPTER_UNLOCKS` 978 |
 | 밤 행렬 · 수비대 | `assets/guard.js`(DOM 없는 셈: `GUARD`(수치) · `CLASSES` · `RAID_KINDS` · `BLUEPRINTS` · `raidCycle` · `raidInfo` · `raidDue` · `guardCap` · `unitSlots` · `guardReady` · `baseB` · `recordSettle` · 막사 `buyRecruit` · `buyGear` · `hireUnit` · `promoteUnit` · 결과 `raidReward` · `raidRecord` · `winRaid` · `loseRaid` · `healSortie` · `formGuard` · `syncRaid`(결성 · 지나감 — 불러온 뒤 · 판 끝, 멱등) · `baseGuards`(표의 바탕)), `assets/raidview.js`(`createRaidView` — 비상 띠 · 북소리 · 방어 시트 · 막사 · 결과), `assets/raidtable.js`(`tools/raidtable.mjs`가 만든다 — 손으로 고치지 않는다), 대사 `story.js` `RAID_LINES` · 장면 `raid_form`, 소리 `audio.js` `sfx.drum`, 그림 `render.js` `rwall` |
 | 세 가지 방어 · 시설 · 복구(단계 6) | `assets/defense.js`(DOM 없는 셈: `DEF`(수치) · `FACS` · `KITS` · 확률 `raidOdds` · `raidKinds` · `powerOf` · `threatOf`(T = 기본 수비대의 P) · `guardPower` · `facShare` · 소모품 `consFix` · `consCost` · 셈 한 줄 `autoCalc` · `autoDefend` · `hireDefend` · `sideReward` · 지면 `applyLoss` · 정리 `passRoll` · `syncDefense`(결성 · 지나감 · 감시탑 선물 · 정리 — 불러온 뒤 · 판 끝, 멱등) · `takeNews` · 시설 `facCost` · `buildFac` · 복구 `repair` · `repairRun` · 방어전 옵션 `raidOpts` · `payCons` · `bellBack` · 막사 `trainUnit` · `craftKit` · `equipKit` · 시트 `raidTwistInfo`), `assets/fortview.js`(`createFortView` — 방어 시설 건물 · 복구 의뢰 판 · 그 결과), `assets/raidview.js`(방어 시트의 버튼 셋 · 소모품 · 셈 줄, 막사의 훈련 · 전술 장비, 정리 소식), 대사 `RAID_LINES` `auto` · `hire` · `hired` · `scar` · `fixed` · `fort` · `tower` · `WHO.helmet`(안전모) |
-| 시험 | `node --test squad/tests/*.mjs`(Node 22는 폴더를 모듈로 읽어 실패 — 파일 글로브, 다 도는 데 10분 남짓) — **`guard.mjs`(방어전 해시 · 옛 판 지문 · 결성 · 지나감 · 줄지 않는 수비대 · 저장 · 1회차 행렬 12번)**, **`defense.mjs`(확률 다섯 점 · 셈 글 · 지면 생기는 것 · 복구 · 판 옵션 해시 · 정리 · 시설 · 훈련 · 장비 · 2회차 꾀 · 표 보고)**, `kits.mjs`(아홉 대장 · 지원 · 성 특성 해시 · 옛 판 지문 · 덱 예), `mates.mjs`(동료 · 옮기기 · 덱 · 호출 · 원정 신호 · 공명 해시), `story.mjs`(장면 · 옛 저장 · 해금 시간표 · 명부 · 기억할 이름), `town.mjs`(마을 · 구조 · 저장), `run.mjs`(규칙 · 저장 · 봇), `endgame.mjs`(해시 고정값 · 원정), `learn.mjs`(2회차 배움), `bosses.mjs` · `heroines.mjs` · `art.mjs` · `skins.mjs` · `sound.mjs` |
+| 시험 | `node --test squad/tests/*.mjs`(Node 22는 폴더를 모듈로 읽어 실패 — 파일 글로브, 다 도는 데 10분 남짓) — **`guard.mjs`(방어전 해시 · 옛 판 지문 · 결성 · 지나감 · 줄지 않는 수비대 · 저장 · 1회차 행렬 12번)**, **`defense.mjs`(확률 다섯 점 · 셈 글 · 지면 생기는 것 · 복구 · 판 옵션 해시 · 정리 · 시설 · 훈련 · 장비 · 2회차 꾀 · 표 보고)**, `kits.mjs`(아홉 대장 · 지원 · 성 특성 해시 · 옛 판 지문 · 덱 예), `mates.mjs`(동료 · 옮기기 · 덱 · 호출 · 원정 신호 · 공명 해시), `story.mjs`(장면 · 옛 저장 · 첫 출격 · 해금 시간표 · 명부 · 기억할 이름), `town.mjs`(마을 · 구조 · 저장), `run.mjs`(규칙 · 저장 · 봇), `endgame.mjs`(해시 고정값 · 원정), `learn.mjs`(2회차 배움), `bosses.mjs` · `heroines.mjs` · `art.mjs` · `skins.mjs` · `sound.mjs` |
 | 측정 | `tools/bench.mjs`(레벨 승률) · **`raidtable.mjs`(방어전 표 — 기본 수비대로 sloppy0.1 승률 0.78, `--only c:k`, 45초를 넘으면 우두머리 체력 배수 `boss`를 줄여 다시) · `coinflow.mjs`(1회차 코인 흐름 — 직접 · 자동 길에서 강화 단계 합이 `EXPECT`보다 늦는지)** · `herobench.mjs`(대장 세기 — 뭉치와 짝 비교, `--star 3|5`) · `petbench.mjs`(펫 세기, `--pets mungchi,bori,nabi`) · `endless.mjs`(원정 도달 구간, `--pets id:lv,…` · `--res n`) · `caltable.mjs` · `cyctable.mjs`(보정 표) · `benchlib.mjs`(워커 · 봇) |
 
 ## 3. 단계
@@ -147,17 +194,20 @@
 - **기획과 다르게 한 곳**: ① T = 그 행렬 기본 수비대(방어전 표의 줄)의 P ÷ 1.2 — 7.9의 T0 × 1.25^(k−1) 식 대신(방어전 표와 같은 수비대를 쓰니 따로 맞출 것이 없다). r0 = 1.0이면 'L35부터 자동만' 길이 37%만 막아 7.9 범위의 위 끝 1.2로. ② 방어 시설은 마을의 새 건물 '방어 시설'(안전모 — 사용자와 정했다, 임시 코드 도트 · 그림은 주문). ③ 시설의 방어전 판 효과를 판 규칙을 새로 넣지 않고 `newRaid` 옵션으로: 감시탑 '행렬이 45m 더 일찍 보인다' → 방어 시트에 행렬 구성이 보인다(정찰조와 같이), 조명등 '외피 −10%' → 적 · 벽 · 상자 체력 −3.5% × 단계(방어전 판에 외피가 없다), 종탑 = 잃은 병사의 10% × 단계가 결과에서 돌아온다, 탄약고 = 화력 +1(3단계 +2). ④ 침식 흔적의 대상은 방어 시설만(생활 시설 · 꾸미기 상점 · 의뢰 게시판이 아직 없다 — 단계 7 · 8에서 늘린다). 시설이 없으면 흔적도 없다. ⑤ 복구 의뢰 판은 20초 남짓(방어전 30~45초보다 짧게 — 기획은 1분 남짓). ⑥ 비상에 멈추는 것은 시설 짓기만(복구는 된다 — 나머지는 아직 없다). ⑦ 지나간 행렬의 정리가 막으면 기록은 '지나감'(보상 없음)으로 남고, 지면 '짐' + 지면 생기는 것. 굴림은 행렬마다 정해진 값(같은 저장을 다시 열어도 같다), 소식은 다음에 마을에서 한 줄. ⑧ 45초: mul^0.6만으로는 2 · 3회차 셋 · 넷이 남아 2회차부터 우두머리 기준 시간을 4.5초로, 그래도 넘는 세 칸(2회차 L5 · L15, 3회차 L5)은 표의 줄에 우두머리 체력 배수 `boss`(0.67~0.76). ⑨ 2회차 배운 적은 그 행렬의 레벨 전에 2회차에서 배운 것만(L5 행렬은 없다 · L10은 하나), 3회차부터 둘. ⑩ 훈련은 하루(출격 한 번)에 조 하나(조마다가 아니라 막사 전체). ⑪ 고친 버그(단계 5): `buildRaid`가 판 중 바뀌는 몸 상한(`RCAP`)을 다시 걸지 않아, 2회차 판을 돈 뒤 만든 방어전 판이 처음 만든 판과 달랐다(같은 입력 · 다른 해시) — 이제 그 판의 몸으로 걸었다 푼다.
 - **본 것(다음에 볼 것)**: 'L35부터 자동만' 길은 L35를 지면 나선이 생긴다 — 진 방어는 보상이 없고 T는 행렬마다 커져 확률이 65% → 15%까지(막은 시드는 끝까지 70~96%). 지금은 셈 한 줄 · 직접 막기로 끊게 두었다. 위로 보상(진 자동에도 경험치 일부)이나 부상 완화가 필요한지는 사람이 해 보고 정한다.
 
-### 3.6a 후속 작업 — 첫 출격 · 초기 인연 (미구현)
+### 3.6a 후속 작업 — 첫 출격 · 초기 인연 (첫 출격 ✅ v2.88.0 — 초기 인연은 6a-E2)
 
 - 신규 저장은 즉시 L1로 진입하고 첫 승리 정산 뒤 기존 프롤로그를 회상으로 재배치한다. 기존 `story.seen`과 이어하기를 존중하며 이미 지난 장면을 다시 강제하지 않는다.
+  - **한 것(6a-E1)**: 프롤로그의 때를 `{ unlock: 'first' }` → `{ cycle: 1, L: 1, clear: true }`(결과 화면 뒤)로 옮기고 `recall: true`(회상)를 달았다. `chronicle.js` `firstSortie`(한 번도 출격 안 한 새 진행) · `beginFirstSortie`(옛 저장용 한 번 안내를 본 것으로) · `recallDue`(첫 승리 뒤 회상 차례). `main.js` `start`가 `firstSortie`면 카드 없이 L1(`startLevel(1, { quick })`), `afterStory`가 `recallDue`면 회상 뒤 다음 판 대신 마을로. 진 판 · 판 중 저장 뒤에는 마을부터(이어 하기). 저장 모양 · 해시는 그대로.
 - `main.js` · `chronicle.js` · `storyview.js` · `story.js`의 진입 및 장면 조건을 확인한다. `store.js`의 기존 저장 호환을 유지한다.
 - 초기 인연 축적과 L2 이후 선택형 마을 한 줄 교류를 먼저 구현한다. 1장 클리어 뒤 모닥불 및 나머지 보상은 단계 7에서 완성한다. 디자인 작업과 병합 후 실제 화면에 연결한다.
+- **화면**: `6a-U1`에서 첫 승리 뒤 회상에 기존 캠프 삽화를 활용하고, 첫 출격에는 좌우 조작과 게이트가 먼저 보이게 한다. 마을 한 줄 교류는 진행으로 열린 대사만 표시한다.
 - **끝**: 신규 저장에서 첫 입력으로 좌우 이동 가능, 첫 승리 뒤 프롤로그 한 번, 실패·재시작·기존 저장·판 중 이어하기 정상, 동료 편성 후 인연 축적, 스포일러 대사 차단. 기존 해시 및 저장 시험 통과. 코드 변경 시 실제 파일과 함수는 재확인한다.
 
 ### 3.7 단계 7 — 광장 · 모닥불 · 인연 · 꾸미기 · 만족도 · 파견(`STORY.md` 6.5~6.6 · 10.2~10.3)
 
 - 꾸미기를 얻는 곳(별 3 · 새벽 · 원정 · 인연 · 특별 전투 기록)과 놓는 칸, 지역 세트, 만족도 단계와 그 몫(이주민 · 정산 코인 · 축제 부품).
 - 광장 방문 · 모닥불(질문 하나 · 답 둘), 인연 1~5(단계마다 한두 줄 — `lore/CHARACTERS.md` 9절), 파견(출격 3번 뒤 돌아온다 — 신호 · 부품 · 꾸미기).
+- **화면**: `7-U1`에서 마을 원화 네 단계의 광장·모닥불 자리와 꾸미기 칸을 연결한다. 동료 이름표와 기존 시설의 누르는 자리가 겹치지 않는지 모바일에서 본다.
 - **저장**: `town.place` · `town.deco` · `town.fest`, `bond`, `send`.
 - **끝**: 1회차 L2 뒤 광장 방문, 1장 뒤 모닥불이 가능하며 인연은 합류 직후부터 쌓인다. 2회차 파견 해금과 축제 조건은 기존대로다.
 
@@ -166,6 +216,7 @@
 - 현장 의뢰: 지금 나오는 이벤트(`kill.by` · `fork` · `crate` · `flip` · 보스전 결과 · 플레이 기록 v3)로만 판정. 레벨마다 이룰 거리가 있는지 시험한다.
 - 연구소: 두 갈래 영구 선택, 원정 판에만 — 원정 선택 필드.
 - 새벽 지도: `endless.best` · `endless.kings`에서 셈한다(새로 저장하지 않는다).
+- **화면**: `8-U1`에서 의뢰 게시판·연구소·새벽 지도에 같은 지역 삽화와 아이콘을 쓴다. 의뢰 진행과 연구 선택, 지도 해금 상태는 기존 엔진 값과 함께 표시한다.
 - 원정 유물 풀: 원정 선택 필드로 넣고, 같은 시드 짝 비교(`ENDGAME.md` 68절 방식)로 도달 구간이 흔들리지 않는지 본다.
 - **저장**: `quest`, `lab`.
 
@@ -198,45 +249,77 @@
 | `main.js`가 더 커진다 | 셈은 `town.js` · `story.js` · `guard.js`로, 화면도 새 모듈로 나눈다 |
 | 글이 늘어난다 | 대사는 `story.js` 한 곳. 큰 사건 여덟 밖은 한두 줄(`lore/SCENARIO.md` 9절 어림) |
 
-## 6. 세션 운영
+## 6. 세션 운영 — 사람은 전달 · 머지 · 결정만
 
-### 6.1 단계를 마칠 때 — 다음 세션 안내
+기획은 끝났다. 사람(Ssuuks)은 세션 사이에서 프롬프트를 전달하고, PR을 머지하고, 결정만 한다. 무엇을 할지는 각 세션이 0절 작업판을 보고 스스로 정한다. 역할과 파일 주인은 저장소 루트 `AGENTS.md`.
 
-단계를 맡은 세션은 PR을 연 뒤, **PR 설명 맨 끝과 마지막 채팅 답**에 아래 셋을 적는다.
+### 6.1 한 세션의 흐름
 
-1. **다음 단계**: 번호와 한 줄 내용(3절 표). 이번 단계에서 미룬 것이 있으면 다음 단계 앞에 끼울지도 적는다.
-2. **권하는 모델 · effort**: 3절 표의 값. 이번 단계에서 본 것(예: 해시가 예상보다 넓게 얽혀 있었다 · 측정이 오래 걸렸다)에 따라 한 칸 올리거나 내리면 그 까닭을 한 줄로.
-3. **시작 프롬프트**: 6.2를 `{N}`에 다음 단계 번호를 넣어 그대로. 이번 단계에서 바뀐 사실(새 파일 · 옮긴 함수 · 고친 줄 번호)이 있으면 PLAN.md 2절을 먼저 고치고, 프롬프트에는 그 사실만 '참고' 한 줄로 덧붙인다.
+1. **일 고르기**: 프롬프트가 일을 정해 주면 그 일. 아니면 0절 표를 위에서부터 보고, 내 역할 · `대기` · 선행이 모두 `완료`(`main` 기준)인 첫 줄을 고른다. 고를 일이 없으면 일을 시작하지 않고 끝 보고(6.3)의 '막힌 일'만 적어 답한다.
+   - 한 역할에 세션은 한 번에 하나다. 그래서 둘이 같은 일을 고르지 않는다. 사람이 한 역할에 세션을 둘 이상 열 때는 프롬프트에 ID를 적는다.
+   - UX는 선행 엔진 일이 PR로 열려 있으면 그 브랜치 위에서 먼저 시작해도 된다. PR 본문과 끝 보고에 '엔진 PR #n이 먼저 머지되어야 한다'고 적는다.
+2. **일하기**: 묻지 않고 한다. 사람에게 묻는 것은 결정뿐이다(6.2).
+3. **끝내기**: PR을 연다. 작업판에서 내 줄을 `완료`로 바꾸고 PR 번호를 적고, 남은 일은 `제안` 줄로 더한다. 바뀐 사실(새 파일 · 옮긴 함수)은 2절 코드 지도에 먼저 고친다. 그리고 끝 보고를 **PR 설명 맨 끝과 마지막 채팅 답** 두 곳에 쓴다.
 
-마지막 단계(9)가 끝나면 다음 단계 대신 남은 [초안] 수치(`STORY.md` 16절)와 측정할 것을 적는다.
+### 6.2 사람에게 묻는 것
 
-### 6.2 시작 프롬프트
+- **묻는 것**: 기획(`STORY.md` · `lore/`)과 다르게 해야 할 때 · 측정이 [초안] 수치를 크게 바꿀 때 · 저장 모양 · 해시 · 가진 것에 닿는 위험 · 재미와 느낌처럼 봇으로 못 재는 판단 · 역할 경계를 넘어야 할 때.
+- **묻는 꼴**: 질문 한 줄, 선택지 2~3개, 권하는 답과 까닭 한 줄.
+- 일을 멈출 만큼이 아니면 권하는 답으로 계속하고, 끝 보고 '결정할 것'에 '(권하는 답으로 진행함)'이라고 적는다. 되돌리기 어려운 것(저장 모양 · 해시 · 지우는 일)만 멈추고 묻는다.
+- **묻지 않는 것**: 다음에 할 일 고르기 · 구현 방법 · 파일과 함수 이름 · 시험 범위.
 
-새 세션에서 아래를 그대로 붙여 넣는다. `{N}`에 할 단계 번호를 넣는다.
+### 6.3 끝 보고
 
 ```
-squad 게임의 이야기 · 마을 기획을 구현한다. 이번 세션은 PLAN.md의 단계 {N}만 한다.
-
-먼저 읽을 것(이 순서로):
-1. squad/PLAN.md — 1절(지키는 것), 2절(코드 지도), 3절의 단계 {N}
-2. squad/STORY.md — 단계 {N}이 가리키는 절
-3. squad/lore/SYNOPSIS.md, 글이 드는 단계면 squad/lore/SCENARIO.md · CHARACTERS.md · SYSTEMS.md 8절
-4. squad/README.md · DESIGN.md 1절 · ENDGAME.md 2 · 6 · 7 · 72절(판 규칙과 보정)
-
-지킬 것:
-- core.js의 SIM · VERSION을 바꾸지 않는다. 새 규칙은 새 id · 새 mode · 선택 필드로만, 필드가 없으면 stateHash 그대로.
-- 저장은 필드 추가만(squad.v1). 가진 것을 줄이지 않는다.
-- 한국어는 DOM에서만, 판 안에는 글이 없다. 대사는 assets/story.js에.
-- 빌드 없음. 셈은 새 모듈로 나누고 main.js를 키우지 않는다.
-- 단계를 시작하기 전에 PLAN.md 2절 줄 번호가 맞는지 함수 이름으로 확인한다.
-
-할 일:
-1. 단계 {N}의 '손댈 곳'을 구현한다.
-2. 단계 {N}의 '시험'을 tests/에 더하고 `node --test squad/tests/`가 모두 통과하게 한다.
-3. '측정'이 있으면 tools/로 재고, 결과 표를 PR 설명에 붙인다. [초안] 수치는 측정으로 고치고 STORY.md에 반영한다.
-4. assets/patch.js의 PATCH.ver와 sw.js의 VERSION을 함께 올리고 패치 노트를 쓴다.
-5. 끝 조건을 확인하고, 사용자가 직접 해 볼 것(어느 화면에서 무엇을)을 짧게 적어 PR을 연다.
-6. PLAN.md 6.1대로 다음 단계 · 권하는 모델과 effort · 다음 시작 프롬프트를 PR 설명 끝과 마지막 답에 적는다. 코드 지도가 바뀌었으면 PLAN.md 2절을 먼저 고친다.
-
-기획과 다르게 해야 할 곳이 보이면 구현 전에 물어본다. 수치만 다르면 측정 결과와 함께 제안한다.
+## 끝 보고
+**한 일**: {ID} — 한두 줄 · PR #n
+**사람이 할 일**: PR #n 머지(루나 검토 뒤) · 직접 해 볼 것 한두 줄
+**결정할 것**: 없음 | 질문 · 선택지 · 권하는 답 (권하는 답으로 진행함 | 멈춤)
+**다음 프롬프트**
+- 루나에게 — 지금 바로: (6.4 꼴, 이번 일: PR #n 검토)
+- {역할}에게 — {지금 바로 | #n 머지 뒤}: (6.4 꼴)
+**병행**: 지금 동시에 돌릴 수 있는 세션
+**막힌 일**: {ID}({역할}) ← {선행 ID}({역할}) 기다림 | 없음
 ```
+
+'다음 프롬프트'에 넣는 것:
+
+1. 방금 연 PR의 검토. 루나에게 보내고, 지금 바로 할 수 있다. 루나 자신의 PR이면 뺀다.
+2. 이번 일로 선행이 풀린 다른 역할의 일. 보통 '#n 머지 뒤'다. UX가 엔진 브랜치 위에서 먼저 할 수 있으면 '지금 바로'.
+3. 내 역할의 다음 일. 새 세션에 넣을 프롬프트다.
+4. 지금 일이 없는 역할이 할 수 있는 일이 작업판에 있으면 그것도 넣는다(병행).
+
+엔진 단계 일이면 다음 엔진 일의 권하는 모델 · effort(3절 표 — 바꾸면 까닭 한 줄)를 프롬프트 옆에 적는다. 마지막 단계(9)가 끝나면 다음 일 대신 남은 [초안] 수치(`STORY.md` 16절)와 측정할 것을 적는다.
+
+### 6.4 시작 프롬프트(모든 역할 공통)
+
+```
+너는 이 저장소의 {엔진 | UX | 테스트} 담당이다. 저장소 루트의 AGENTS.md와 squad/PLAN.md 6절을 읽고 그대로 따른다.
+이번 일: {작업판 ID | PR #n 검토 | 작업판에서 스스로 고른다}
+참고: {앞 세션이 남긴 한 줄 — 없으면 이 줄을 지운다}
+```
+
+처음 열거나 끝 보고 없이 새로 열 때는 '이번 일: 작업판에서 스스로 고른다'로 둔다.
+
+### 6.5 엔진 지침(Claude Code)
+
+- **먼저 읽을 것**(이 순서로): 이 문서 1절(지키는 것) · 2절(코드 지도) · 그 일이 가리키는 3절 단계 → `STORY.md`의 그 절 → `lore/SYNOPSIS.md`(글이 드는 일이면 `lore/SCENARIO.md` · `CHARACTERS.md` · `SYSTEMS.md` 8절) → `README.md` · `DESIGN.md` 1절 · `ENDGAME.md` 2 · 6 · 7 · 72절.
+- **지킬 것**: `core.js`의 `SIM` · `VERSION`을 바꾸지 않는다. 새 규칙은 새 id · 새 mode · 선택 필드로만 넣고, 필드가 없으면 `stateHash` 그대로. 저장은 필드 추가만(`squad.v1`). 가진 것을 줄이지 않는다. 한국어는 DOM에서만, 대사는 `assets/story.js`에. 셈은 새 모듈로 나누고 `main.js`를 키우지 않는다. 시작 전에 2절 줄 번호를 함수 이름으로 확인한다.
+- **할 일**:
+  1. 그 단계의 '손댈 곳'에서 엔진 몫을 구현한다.
+  2. '시험'을 `tests/`에 더하고 `node --test squad/tests/*.mjs`가 모두 통과하게 한다.
+  3. '측정'이 있으면 `tools/`로 재고, 결과 표를 PR에 붙인다. [초안] 수치는 측정으로 고쳐 `STORY.md`에 반영한다.
+  4. 화면은 만들지 않는다. 버튼 하나라도 눌러 볼 수 있을 만큼만 연결하고, 나머지는 PR '요청' 절에 `@UX:`로 적는다.
+
+### 6.6 UX 지침(Codex 솔 하이)
+
+- **먼저 읽을 것**: 그 일의 작업판 줄 → 3절 단계 설명과 `- **화면**:` 줄 → 선행 엔진 PR의 '요청' 절 → `STORY.md`의 그 절 · `lore/`(글이 드는 화면이면).
+- `AGENTS.md` 2절에서 주인이 UX인 파일만 고친다. 엔진 함수가 없으면 지금 화면을 그대로 두고 PR '요청' 절에 `@엔진:`으로 적는다. 저장(`data`)은 읽기만 한다.
+- 시험: `node --test squad/tests/run.mjs squad/tests/town.mjs squad/tests/art.mjs squad/tests/story.mjs`와, 고친 화면에 걸린 시험을 돌린다. 휴대폰 크기(390×844) 브라우저로 `/squad/`를 열어 콘솔 오류를 본다.
+- 새 파일은 `sw.js` `SHELL`에 더한다. 그림은 첫 설치 무게(오프라인 캐시)를 PR에 적는다.
+
+### 6.7 테스트 지침(Codex 루나)
+
+- `tests/`와 `.github/workflows/`만 고친다. 게임 코드는 고치지 않는다. 해시 고정값(`tests/endgame.mjs`)은 바꾸지 않는다. 다르면 엔진에 알린다.
+- **PR 검토**: 그 브랜치에서 `node --test squad/tests/*.mjs`를 모두 돌린다(Node 22는 폴더를 넘기면 실패하니 파일 글로브로, 10분 남짓). 휴대폰 크기 브라우저로 PR의 '직접 확인'을 따라 해 본다. 통과 개수 · 실패 · 콘솔 오류를 PR 댓글로 남기고, 끝 보고의 '사람이 할 일'에 **머지해도 됨 / 고칠 것 있음**을 적는다. 고칠 것이 있으면 그 PR을 낸 역할에게 보낼 프롬프트('이번 일: PR #n 고치기 — 루나 댓글')를 '다음 프롬프트'에 넣는다. 남의 브랜치에 커밋하지 않는다.
+- 버그를 찾으면 작업판에 고칠 일을 `제안` 줄로 더한다(역할은 그 파일의 주인).

@@ -5,7 +5,7 @@ import { buildRaid, newRaid, RAID } from './core.js';
 import { WHO, RAID_LINES, SCENES } from './story.js';
 import { isSeen } from './chronicle.js';
 import { townStageInfo } from './town.js';
-import { RAID_GATES, raidGateTile } from './settlementart.js';
+import { RAID_GATES, defenseBadge, raidGateTile } from './settlementart.js';
 import {
   GUARD, CLASSES, CLASS, BLUEPRINTS, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardCap, unitSlots, unitLv, hurtN, guardReady, classOpen, hasScout,
   bpCount, baseB, recruitCost, gearCost, unitCost, promoteCost, buyRecruit, buyGear, hireUnit, promoteUnit, raidReward, raidRecord, winRaid, loseRaid, syncRaid,
@@ -20,15 +20,22 @@ const REGION = ['모래 고개', '얼음 언덕', '공사장', '버섯 숲', '�
 const GEAR = { gun: { name: '공용 총', what: (t) => `총 ${t}단계 — 방어전 시작 화력` }, armor: { name: '방탄복', what: (t) => `방탄 ${t}단계 — 잃는 병사 −${Math.round(100 * (1 - 1 / (1 + RAID.armor * t)))}%` } };
 const FAC_NAME = { barricade: '바리케이드', tower: '감시탑', lamp: '조명등', bell: '종탑', magazine: '탄약고', infirmary: '의무실' };
 const REC = { p: '완벽(한 명도 안 잃음)', a: '아슬아슬', f: '우두머리 빨리' };
+const fmt = (n) => n.toLocaleString('ko');
+const price = (coin, parts) => [coin ? `${fmt(coin)}코인` : '', parts ? `부품 ${fmt(parts)}` : ''].filter(Boolean).join(' · ');
+const shortfall = (d, coin, parts = 0) => price(Math.max(0, coin - d.coins), Math.max(0, parts - (d.parts | 0)));
+const rewardText = (rw) => [`코인 +${fmt(rw.coin)}`, rw.parts ? `부품 +${fmt(rw.parts)}` : '',
+  rw.woke ? `구조 ${fmt(rw.woke)}명` : ''].filter(Boolean).join(' · ');
 
 export function createRaidView(ctx) {
-  /* ctx: { data(), save(), sfx, vibe(p), toast(t, ms), story, open(mode, screenId), goTitle(), renderTitle(), start(level, state, meta), compact(n) } */
+  /* ctx: { data(), save(), sfx, vibe(p), toast(t, ms), story, open(mode, screenId), openFort(), goTitle(), renderTitle(), start(level, state, meta), compact(n) } */
   const D = () => ctx.data();
   let drumFor = '';       // 북소리를 이미 울린 경보(c:k — 한 세션에 한 번)
   let cur = null;         // 지금 시트의 행렬 { c, k, L }
   let last = null;        // 지난 방어전 { c, k } — 결과 화면의 '다시 막기'
   let barracksFrom = 'title';
   let pick = {};          // 고른 소모품 { guard, ammo, flare } — 시트를 새로 열면 비운다
+  let returnFocus = '';
+  let sheetScroll = 0;
   let atlas;
   function drawGate(card) {
     const tier = townStageInfo(D()).n - 1;
@@ -114,16 +121,23 @@ export function createRaidView(ctx) {
     if (form && !isSeen(D(), form.id) && ctx.story.play([form], () => openSheet())) return;
     cur = r;
     pick = {};
+    returnFocus = '';
+    sheetScroll = 0;
+    for (const id of ['rdConsBox', 'rdIntel', 'rdOdds']) $(id).open = false;
     ctx.sfx.click();
     fillSheet(r);
     ctx.open('raid', 'scrRaid');
+    $('rdTitle').closest('.sheet').scrollTop = 0;
+    ($('rdGo').disabled ? $('rdClearCons') : $('rdGo')).focus({ preventScroll: true });
   }
   function fillSheet(r) {
     const d = D();
     const info = raidInfo(r.c, r.k);
     drawGate('rdGate');
-    $('rdTitle').textContent = `${r.c > 1 ? `${r.c}회차 · ` : ''}${r.k}번째 밤 행렬`;
-    $('rdWhat').textContent = `${info.name} 행렬 — ${info.what}. 잘 맞는 것: ${info.good}`;
+    $('rdTitle').textContent = `${info.name} 행렬`;
+    $('rdArrival').textContent = `밤 행렬 · ${r.c > 1 ? `${r.c}회차 · ` : ''}${r.k}번째 · 레벨 ${r.L}`;
+    $('rdWhat').textContent = info.what;
+    $('rdGood').textContent = info.good;
     line($('rdBoss'), RAID_LINES.boss[info.region] || RAID_LINES.sheet);
     // 2회차부터: 배운 적 · 변이(메아리의 꾀)
     const tw = raidTwistInfo(r.c, r.k);
@@ -146,9 +160,10 @@ export function createRaidView(ctx) {
     const g = d.guard;
     const ready = guardReady(d);
     const rw = raidReward(d, r.c, r.k);
-    $('rdReady').textContent = ready.n.toLocaleString('ko');
-    $('rdHurt').textContent = hurtN(d).toLocaleString('ko');
-    $('rdCoin').textContent = rw.coin.toLocaleString('ko');
+    $('rdGoReward').textContent = `이기면 ${rewardText(rw)}`;
+    $('rdTotal').textContent = fmt(g.n);
+    $('rdReady').textContent = fmt(ready.n);
+    $('rdHurt').textContent = fmt(hurtN(d));
     const ul = box($('rdGuard'), '수비대');
     li(ul, `총 ${g.gun}단계 · 방탄 ${g.armor}단계`);
     const units = g.units.map((u) => `${CLASS[u.cls].name} ${u.grade}등급${u.hurt > 0 ? '(쉬는 중)' : ''}`);
@@ -165,54 +180,83 @@ export function createRaidView(ctx) {
     $('rdNote').textContent = '져도 수비대는 줄지 않아요 — 다친 병사는 출격 두 번이면 나아요. 막지 않고 다음 경보가 오면 수비대가 혼자(보상 없이) 막아 봐요.';
   }
   /* 소모품 · 확률의 셈 한 줄 · 자동 · 위임 버튼 */
-  function fillSide(r) {
+  function fillSide(r, focusId) {
     const d = D();
     const B = baseB(d);
     pick = consFix(d, r.c, r.k, pick);
     const wrap = $('rdCons');
     wrap.textContent = '';
     const used = Object.values(pick).reduce((a, b) => a + b, 0);
-    $('rdConsN').textContent = `${used}/${DEF.consMax} · 자동 방어와 직접 방어에 함께 들어요`;
+    $('rdConsN').textContent = `${used}/${DEF.consMax} 선택`;
     for (const id of Object.keys(DEF.cons)) {
       const C = DEF.cons[id];
-      const cur = pick[id] | 0;
-      const ok = consFix(d, r.c, r.k, { ...pick, [id]: cur + 1 })[id] > cur;
+      const selected = pick[id] | 0;
+      const next = consFix(d, r.c, r.k, { ...pick, [id]: selected + 1 });
+      const ok = next[id] > selected;
+      const quote = consCost(d, next, B);
+      const missing = ok && shortfall(d, quote.coin, quote.parts);
       const one = consCost(d, { [id]: 1 }, B);
       const bt = document.createElement('button');
       bt.type = 'button';
-      if (cur) bt.className = 'on';
+      if (selected) bt.className = 'on';
       const b = document.createElement('b');
-      b.textContent = `${C.name}${cur > 1 ? ` ×${cur}` : cur ? ' ✓' : ''}`;
+      b.textContent = `${C.name}${selected > 1 ? ` ×${selected}` : selected ? ' ✓' : ''}`;
       const sm = document.createElement('span');
-      sm.textContent = `${one.coin ? one.coin.toLocaleString('ko') + '코인' : `부품 ${one.parts}`} · ${C.what}`;
+      sm.textContent = `${price(one.coin, one.parts)} · ${C.what}`;
       bt.append(b, sm);
       const only = C.only && !consFix(d, r.c, r.k, { [id]: 1 })[id];
-      bt.disabled = !!only || (!cur && !ok);
+      bt.disabled = !!only || (!selected && (!ok || !!missing));
       if (only) sm.textContent = '정예 · 대왕 행렬에만';
-      bt.setAttribute('aria-pressed', cur ? 'true' : 'false');
+      else if (missing && !selected) sm.textContent = `${price(one.coin, one.parts)} · ${missing} 부족`;
+      else if (!ok && !selected) sm.textContent = `${price(one.coin, one.parts)} · 선택 한도`;
+      bt.setAttribute('aria-pressed', selected ? 'true' : 'false');
       bt.addEventListener('click', () => {
+        const focused = document.activeElement === bt;
         ctx.sfx.click();
-        const next = consFix(d, r.c, r.k, { ...pick, [id]: cur + 1 });
-        pick = next[id] > cur ? next : { ...pick, [id]: 0 };
-        fillSide(r);
+        pick = ok && !missing ? next : { ...pick, [id]: 0 };
+        fillSide(r, focused ? id : undefined);
       });
       wrap.appendChild(bt);
+      if (id === focusId) bt.focus({ preventScroll: true });
     }
     const calc = autoCalc(d, r.c, r.k, pick);
     $('rdCalc').textContent = calc.line;
     const cc = consCost(d, calc.cons, B);
-    const extra = (cc.coin ? ` + 소모품 ${cc.coin.toLocaleString('ko')}` : '') + (cc.parts ? ` · 부품 ${cc.parts}` : '');
+    const consPrice = price(cc.coin, cc.parts);
+    const directShort = shortfall(d, cc.coin, cc.parts);
+    $('rdGo').disabled = !!directShort;
+    $('rdGoCost').hidden = !directShort;
+    $('rdGoCost').textContent = directShort ? '재화 부족' : '';
+    $('rdGoS').textContent = consPrice
+      ? `소모품 ${consPrice}${directShort ? ` · ${directShort} 부족` : ''}` : '무료';
+    $('rdClearCons').hidden = !directShort;
     const ab = $('rdAuto');
     const aOpen = autoOpen(d);
-    ab.disabled = !aOpen || d.coins < autoCost(d, B) + cc.coin || (d.parts | 0) < cc.parts;
-    $('rdAutoS').textContent = aOpen ? `막을 확률 ${Math.round(100 * calc.p)}% · ${autoCost(d, B).toLocaleString('ko')}코인${extra} · 막으면 보상 70%` : autoWhy(d);
+    const aCoin = autoCost(d, B) + cc.coin;
+    const odds = Math.round(100 * calc.p);
+    const autoShort = shortfall(d, aCoin, cc.parts);
+    ab.disabled = !aOpen || !!autoShort;
+    $('rdAutoOdds').textContent = aOpen ? `막을 확률 ${odds}%` : '잠김';
+    $('rdAutoS').textContent = aOpen
+      ? `${price(aCoin, cc.parts)}${consPrice ? ' (소모품 포함)' : ''}${autoShort ? ` · ${autoShort} 부족` : ''}`
+      : autoWhy(d);
+    $('rdAutoReward').hidden = !aOpen;
+    $('rdAutoReward').textContent = aOpen ? `이기면 ${rewardText(sideReward(d, r.c, r.k, 'auto', B))}` : '';
+    const bar = ab.querySelector('.raid-odds');
+    bar.hidden = !aOpen;
+    bar.firstElementChild.style.width = `${odds}%`;
     const hb = $('rdHire');
     const hOpen = hireOpen(d);
-    hb.disabled = !hOpen || d.coins < hireCost(d, r.k, B);
+    const hCoin = hireCost(d, r.k, B);
+    const hireShort = shortfall(d, hCoin);
+    hb.disabled = !hOpen || !!hireShort;
+    $('rdHireOdds').textContent = hOpen ? '반드시 막음' : '잠김';
     const hw = sideReward(d, r.c, r.k, 'hire', B);
-    $('rdHireS').textContent = hOpen ? `반드시 · ${hireCost(d, r.k, B).toLocaleString('ko')}코인 · 돌려받는 코인 ${hw.coin.toLocaleString('ko')} · 깨운 사람 · 부품 없음` : '1회차 엔딩 뒤에 열려요';
-    const goCost = consCost(d, calc.cons, B);
-    $('rdGo').textContent = goCost.coin || goCost.parts ? `직접 막기(소모품 ${goCost.coin ? goCost.coin.toLocaleString('ko') + '코인' : ''}${goCost.parts ? ` 부품 ${goCost.parts}` : ''})` : '직접 막기';
+    $('rdHireS').textContent = hOpen
+      ? `${price(hCoin)}${hireShort ? ` · ${hireShort} 부족` : ''}`
+      : '1회차 엔딩 뒤에 열려요';
+    $('rdHireReward').hidden = !hOpen;
+    $('rdHireReward').textContent = hOpen ? `코인 ${fmt(hw.coin)} 돌려받음 · 구조·부품 없음` : '';
   }
   /* 자동 · 위임의 결과(방어전 결과 화면을 같이 쓴다) */
   function side(how) {
@@ -220,7 +264,7 @@ export function createRaidView(ctx) {
     const r = cur || due();
     if (!r) { ctx.goTitle(); return; }
     const res = how === 'auto' ? autoDefend(d, pick) : hireDefend(d);
-    if (!res.ok) { ctx.sfx.deny(); if (res.why) ctx.toast(res.why, 2200); return; }
+    if (!res.ok) { fillSide(r); ctx.sfx.deny(); if (res.why) ctx.toast(res.why, 2200); return; }
     pick = {};
     ctx.save();
     drawGate('rrGate');
@@ -260,7 +304,11 @@ export function createRaidView(ctx) {
   function start(r) {
     const d = D();
     const ro = raidOpts(d, r.c, r.k, pick);
-    if (Object.keys(ro.cons).length) { const pc = payCons(d, ro.cons); if (!pc.ok) { ctx.sfx.deny(); ctx.toast(pc.why, 2200); return; } ctx.save(); }
+    if (Object.keys(ro.cons).length) {
+      const pc = payCons(d, ro.cons);
+      if (!pc.ok) { fillSide(r); ctx.sfx.deny(); ctx.toast(pc.why, 2200); return; }
+      ctx.save();
+    }
     const opt = { ...guardReady(d), ...ro.opt, k: r.k, c: r.c, lead: d.deck && d.deck.lead ? { id: d.deck.lead } : null };
     const level = buildRaid(r.k, r.c);
     const st = newRaid(opt);
@@ -274,9 +322,11 @@ export function createRaidView(ctx) {
     syncDefense(d);
     barracksFrom = from;
     $('gdBack').dataset.back = from === 'raid' ? 'raid' : from === 'result' ? 'raidres' : 'title';
+    $('gdBack').textContent = from === 'raid' ? '브리핑으로' : from === 'result' ? '결과로' : '마을로';
     ctx.sfx.click();
     renderBarracks();
     ctx.open('guard', 'scrGuard');
+    $('gdTitle').closest('.sheet').scrollTop = 0;
   }
   function card(parent, title, eff, btn, onBuy, off = false, cls = '') {
     const c = document.createElement('div');
@@ -327,7 +377,8 @@ export function createRaidView(ctx) {
   function renderBarracks() {
     const d = D();
     $('gdCoins').textContent = ctx.compact(d.coins);
-    $('gdParts').textContent = `부품 ${d.parts | 0}`;
+    $('gdCoins').setAttribute('aria-label', `코인 ${fmt(d.coins)}`);
+    $('gdParts').textContent = `부품 ${fmt(d.parts | 0)}`;
     const body = $('gdBody');
     body.textContent = '';
     const g = d.guard;
@@ -346,9 +397,10 @@ export function createRaidView(ctx) {
     const rc = recruitCost(d, B);
     const cap = guardCap(d);
     const hurt = hurtN(d);
-    card(s1, `수비대 ${g.n}명`, `상한 ${cap}명(주민 ÷ ${GUARD.capDiv})${hurt ? ` · 다친 ${hurt}명 — 출격 ${g.heal}번 뒤 나아요` : ''}`,
+    const squadCard = card(s1, `출전 가능 ${fmt(guardReady(d).n)}명`, `전체 ${fmt(g.n)}명 · 모집 상한 ${fmt(cap)}명${hurt ? ` · 출격 ${g.heal}번 뒤 회복` : ''}`,
       rc ? { label: costText(rc), sub: `+${rc.n}명`, disabled: !can(d, rc) } : { label: '상한', disabled: true },
       () => act(buyRecruit(D()), RAID_LINES.recruit.text), !rc);
+    if (hurt) squadCard.querySelector('.upg-head').append(defenseBadge('hurt', `부상 ${fmt(hurt)}명`));
     // 공용 장비
     const s2 = sec(body, '공용 장비');
     for (const id of ['gun', 'armor']) {
@@ -370,6 +422,7 @@ export function createRaidView(ctx) {
         btn = why ? { label: '승급', sub: why, disabled: true } : { label: costText(pc), sub: `${pc.to}등급 · ${partsText(pc)}`, disabled: !can(d, pc) };
       }
       const el = card(s3, `${C.name} ${u.grade}등급${u.kit && KIT[u.kit] ? ` · ${KIT[u.kit].name}` : ''}`, eff, btn, () => act(promoteUnit(D(), u.id), `${C.name} ${u.grade + 1}등급!`), false, u.hurt > 0 ? 'hurt' : '');
+      if (u.hurt > 0) el.querySelector('.upg-head').append(defenseBadge('hurt', '부상'));
       // 훈련(출격 1번마다 조 하나) · 전술 장비(한 칸)
       const tc = trainCost(d, u, B);
       const ex = document.createElement('div');
@@ -468,7 +521,6 @@ export function createRaidView(ctx) {
       li(ul, `${info.name} 행렬은 아직 마을 앞에 있어요 — 다시 막을 수 있어요`);
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');
-    $('scrRaidRes').dataset.result = won ? 'won' : 'lost';
     $('rrAgain').hidden = won || !due();
     ctx.open('result', 'scrRaidRes');
   }
@@ -479,7 +531,23 @@ export function createRaidView(ctx) {
 
   $('raidBand').addEventListener('click', () => openSheet());
   $('rdGo').addEventListener('click', () => go());
-  $('rdBarracks').addEventListener('click', () => openBarracks('raid'));
+  $('rdClearCons').addEventListener('click', () => {
+    pick = {};
+    fillSide(cur);
+    $('rdGo').focus({ preventScroll: true });
+  });
+  function rememberBriefing(event) {
+    returnFocus = event.currentTarget.id;
+    sheetScroll = $('rdTitle').closest('.sheet').scrollTop;
+  }
+  $('rdBarracks').addEventListener('click', (event) => {
+    rememberBriefing(event);
+    openBarracks('raid');
+  });
+  $('rdFort').addEventListener('click', (event) => {
+    rememberBriefing(event);
+    ctx.openFort();
+  });
   $('rdAuto').addEventListener('click', () => { ctx.sfx.click(); side('auto'); });
   $('rdHire').addEventListener('click', () => { ctx.sfx.click(); side('hire'); });
   $('rrAgain').addEventListener('click', () => { ctx.sfx.click(); restart(); });
@@ -488,7 +556,16 @@ export function createRaidView(ctx) {
 
   return {
     renderBand, openSheet, openBarracks, finish, restart,
-    showSheet: () => { const r = due(); if (!r) { ctx.goTitle(); return; } cur = r; fillSheet(r); ctx.open('raid', 'scrRaid'); },
+    showSheet: () => {
+      const r = due();
+      if (!r) { ctx.goTitle(); return; }
+      if (r.c !== cur?.c || r.k !== cur?.k) { openSheet(); return; }
+      cur = r;
+      fillSheet(r);
+      ctx.open('raid', 'scrRaid');
+      $('rdTitle').closest('.sheet').scrollTop = sheetScroll;
+      $(returnFocus)?.focus({ preventScroll: true });
+    },
     showResult: () => ctx.open('result', 'scrRaidRes'),
     dot: (d) => !!(guardOn(d) && raidDue(d)),
   };

@@ -1,6 +1,8 @@
 # 에이전트 작업 분담
 
-이 저장소는 세 에이전트가 나눠서 만든다. 모두 클라우드에서 따로 돌고 서로 직접 말하지 못한다. **주고받는 길은 GitHub의 브랜치 · PR · PR 댓글 · 이슈뿐**이다. 머지는 사람(Ssuuks)이 한다.
+이 저장소는 세 에이전트가 나눠서 만든다. 모두 클라우드에서 따로 돌고 서로 직접 말하지 못한다. **주고받는 길은 GitHub의 브랜치 · PR · PR 댓글 · 이슈, 그리고 사람이 전달하는 프롬프트뿐**이다.
+
+**사람(Ssuuks)은 전달 · 머지 · 결정만 한다.** 할 일은 `squad/PLAN.md` 0절 작업판을 보고 스스로 고르고, 일하는 동안은 묻지 않는다. 사람에게는 결정만 묻고, 일을 끝내면 끝 보고에 결과와 다음 세션에 넣을 프롬프트(다른 역할 몫까지)를 적는다. 세션의 흐름 · 묻는 것 · 끝 보고 꼴 · 시작 프롬프트는 `squad/PLAN.md` 6절이 정본이다.
 
 이 문서는 `squad/` 기준이다. `travel/`은 사람이 따로 맡길 때만 손댄다. 무엇을 만드는지는 `squad/PLAN.md` · `squad/STORY.md` · `squad/lore/`가 정본이고, `squad/PLAN.md` 1절 '지키는 것'은 셋 모두 지킨다.
 
@@ -8,9 +10,9 @@
 
 | 역할 | 누구 | 브랜치 | PR 제목 머리 |
 |---|---|---|---|
-| **엔진** — 판 규칙 · 셈 · 저장 · 데이터 · 측정 | Claude Code | `ccr-…`(세션이 정한 이름) | `[엔진]` |
-| **UX** — 화면 · 그림 · 소리 · 조작 · 글 배치 | Codex 솔 하이 | `codex/ux-…` | `[UX]` |
-| **테스트** — 시험 · CI · 화면 직접 검사 · PR 검토 | Codex 루나 | `codex/test-…` | `[테스트]` |
+| **엔진** — 판 규칙 · 셈 · 저장 · 데이터 · 측정 | Claude Code | `ccr-…`(세션이 정한 이름) | `[엔진] {작업판 ID}` |
+| **UX** — 화면 · 그림 · 소리 · 조작 · 글 배치 | Codex 솔 하이 | `codex/ux-…` | `[UX] {작업판 ID}` |
+| **테스트** — 시험 · CI · 화면 직접 검사 · PR 검토 | Codex 루나 | `codex/test-…` | `[테스트] {작업판 ID}` |
 
 ## 2. 파일 주인
 
@@ -18,13 +20,14 @@
 
 | 주인 | 파일 (`squad/` 아래) |
 |---|---|
-| 엔진 | `assets/core.js` · `store.js` · `save.js` · `roster.js` · `town.js` · `guard.js` · `defense.js` · `mates.js` · `chronicle.js` · `story.js` · `insight.js` · `playlog.js` · `caltable.js` · `cyctable.js` · `raidtable.js` · `tools/`(`townart.py` 빼고) · `RULES.md` · `DESIGN.md`(판 → 화면 약속) · `ENDGAME.md` · `STORY.md` · `PLAN.md` · `lore/` |
+| 엔진 | `assets/core.js` · `store.js` · `save.js` · `roster.js` · `town.js` · `guard.js` · `defense.js` · `mates.js` · `chronicle.js` · `story.js` · `insight.js` · `playlog.js` · `caltable.js` · `cyctable.js` · `raidtable.js` · `tools/`(`townart.py` 빼고) · `RULES.md` · `DESIGN.md`(판 → 화면 약속) · `ENDGAME.md` · `STORY.md` · `lore/` |
 | UX | 화면 · 그림 전부: `assets/*view.js`(`townview` · `matesview` · `storyview` · `raidview` · `fortview`) · `render.js` · `view.js` · `townworld.js` · `townscene.js` · `townart.js` · `settlementart.js` · `pix/` · `audio.js` · `music.js` · `settlement.css` · `index.html` · `assets/town/` · `assets/fonts/` · 아이콘 · `art-src/` · `art-concepts/` · `tools/townart.py` · `manifest.webmanifest` |
 | 테스트 | `tests/` · `../.github/workflows/` |
-| 같이 | `assets/main.js` · `assets/patch.js` · `sw.js` — 아래 규칙대로 |
+| 같이 | `PLAN.md` · `assets/main.js` · `assets/patch.js` · `sw.js` — 아래 규칙대로 |
 
 **같이 쓰는 파일**
 
+- `PLAN.md`: 0절 **작업판**이 할 일 목록(Jira 대신)이다. 일은 작업판 ID로 맡고, 끝낸 PR이 자기 줄만 `완료`로 바꾼다. 새로 찾은 일은 `제안` 줄로 더한다(쓰는 법은 0절). 3절 단계 설명 · 2절 코드 지도는 엔진이 쓰고, 화면 쪽 메모는 UX가 그 단계 아래에 `- **화면**:` 줄로 더한다. 세션 운영 · 끝 보고 · 시작 프롬프트는 6절.
 - `main.js`(4천 줄 남짓): 판 흐름(시작 · 끝 · 저장 부르기 · 셈 부르기)은 엔진, 화면 열기 · 그리기 · 입력은 UX. 한 PR에서 고치는 줄은 짧게 하고, 큰 일은 새 모듈로 뺀다.
 - `patch.js` · `sw.js`: 4절 '버전'대로 한다. `sw.js`의 `SHELL` 목록에는 새 파일을 만든 쪽이 그 파일을 더한다.
 - 엔진이 바꾼 셈 때문에 시험 기대값이 달라지면, 엔진이 그 PR에서 `tests/`의 해당 줄을 고친다. 단, 해시 고정값(`tests/endgame.mjs`)이 바뀌면 PR 본문에 크게 적는다.
@@ -32,6 +35,7 @@
 
 ## 3. 다른 역할에 요청하기
 
+- 할 일이면 `PLAN.md` 작업판에 `제안` 줄로 더한다. 사람이 `대기`로 바꾸면 맡길 수 있다.
 - PR 본문의 **'요청'** 절에 `@엔진` · `@UX` · `@테스트`처럼 받는 역할을 적고 무엇이 필요한지 쓴다(GitHub 아이디가 아니라 글자 그대로).
 - PR과 상관없는 요청은 GitHub 이슈로 남기고 제목 머리에 받는 역할을 쓴다(예: `[UX 요청] 방어 시트에 확률 막대`).
 - 기다리는 동안 내 쪽은 임시 값으로 돌게 둔다. 예를 들어 UX는 엔진 함수가 없으면 지금 화면을 그대로 보여 준다.
