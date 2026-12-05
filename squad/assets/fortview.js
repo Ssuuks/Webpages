@@ -4,6 +4,7 @@ import { buildRaid, newRaid } from './core.js';
 import { WHO, RAID_LINES } from './story.js';
 import { GUARD, guardOn, guardReady, baseB, raidDue } from './guard.js';
 import { DEF, FACS, FAC, facLv, scarred, facSlots, facCount, facCost, buildFac, needRepair, repairCost, repair, repairRun, syncDefense } from './defense.js';
+import { defenseBadge } from './settlementart.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -29,6 +30,11 @@ export function createFortView(ctx) {
   };
   const note = (parent, text) => { const p = document.createElement('p'); p.className = 'muted'; p.style.fontSize = '12px'; p.textContent = text; parent.appendChild(p); return p; };
   const n = (x) => x.toLocaleString('ko');
+  const cost = (coin, parts) => `${n(coin)}코인${parts ? ` · 부품 ${n(parts)}` : ''}`;
+  const missing = (d, c) => [
+    d.coins < c.coin ? `코인 ${n(c.coin - d.coins)}` : '',
+    (d.parts | 0) < c.parts ? `부품 ${n(c.parts - (d.parts | 0))}` : '',
+  ].filter(Boolean).join(' · ');
   function card(parent, title, eff, btn, onBuy, off = false, cls = '') {
     const c = document.createElement('div');
     c.className = 'upg' + (off ? ' locked' : '') + (cls ? ' ' + cls : '');
@@ -62,17 +68,21 @@ export function createFortView(ctx) {
     render();
   }
 
-  function open() {
+  function open(from = 'title') {
     const d = D();
     syncDefense(d);
+    $('ftBack').dataset.back = from === 'raid' ? 'raid' : 'title';
+    $('ftBack').textContent = from === 'raid' ? '브리핑으로' : '마을로';
     ctx.sfx.click();
     render();
     ctx.open('fort', 'scrFort');
+    $('ftTitle').closest('.sheet').scrollTop = 0;
   }
   function render() {
     const d = D();
     $('ftCoins').textContent = ctx.compact(d.coins);
-    $('ftParts').textContent = `부품 ${d.parts | 0}`;
+    $('ftCoins').setAttribute('aria-label', `코인 ${n(d.coins)}`);
+    $('ftParts').textContent = `부품 ${n(d.parts | 0)}`;
     const body = $('ftBody');
     body.textContent = '';
     const fort = d.fort || { scar: [], sleep: 0 };
@@ -82,17 +92,22 @@ export function createFortView(ctx) {
     // 고칠 곳
     if (needRepair(d)) {
       const s0 = sec(body, '고칠 곳');
-      const bits = [];
-      for (const id of fort.scar) bits.push(`${FAC[id].name}에 보랏빛 덩굴 — 멈췄어요`);
-      if (fort.sleep > 0) bits.push(`잠든 주민 ${fort.sleep}명(Zzz) — 수와 만족도는 그대로예요`);
-      for (const t of bits) note(s0, t).style.fontSize = '13px';
+      const states = document.createElement('div');
+      states.className = 'defense-status-row';
+      for (const id of fort.scar) states.append(defenseBadge('scar', `${FAC[id].name} 침식 · 가동 중단`));
+      if (fort.sleep > 0) states.append(defenseBadge('sleep', `잠든 주민 ${n(fort.sleep)}명`));
+      s0.append(states);
       const rc = repairCost(d, B);
       const row = document.createElement('div');
       row.className = 'row2';
       const pay = document.createElement('button');
       pay.className = 'btn primary';
-      pay.textContent = `복구 ${n(rc.coin)}코인 · 부품 ${rc.parts}`;
-      pay.disabled = d.coins < rc.coin || (d.parts | 0) < rc.parts;
+      pay.textContent = '재화로 복구';
+      const quote = document.createElement('small');
+      quote.textContent = cost(rc.coin, rc.parts);
+      pay.append(quote);
+      const short = missing(d, rc);
+      pay.disabled = !!short;
       pay.addEventListener('click', () => { const r = repair(D(), 'pay'); act(r, r.ok ? fixedText(r) : ''); });
       const run = document.createElement('button');
       run.className = 'btn';
@@ -100,26 +115,37 @@ export function createFortView(ctx) {
       run.addEventListener('click', () => { ctx.sfx.click(); runFix(); });
       row.append(pay, run);
       s0.appendChild(row);
+      if (short) note(s0, `${short} 부족 · 복구 의뢰는 무료예요.`);
       note(s0, `한 번에 덩굴 하나를 걷고 잠든 주민을 모두 깨워요. 복구 의뢰는 마을 안 20초쯤의 짧은 판이에요.`);
     }
     // 시설
     const slots = facSlots(d);
     const s1 = sec(body, `시설 (${facCount(d)}/${slots}칸)`);
     const alarm = !!raidDue(d);
-    if (alarm) note(s1, '비상이에요 — 시설 짓기는 행렬을 막은 뒤에 해요.');
+    if (alarm) note(s1, '비상 중에는 시설을 지을 수 없어요.').id = 'ftAlarm';
     for (const F of FACS) {
       const lv = facLv(d, F.id);
       const c = facCost(d, F.id, B);
       const sc = scarred(d, F.id);
-      const title = `${F.name}${lv ? ` ${lv}단계` : ''}${sc ? ' · 덩굴' : ''}${F.id === 'tower' && d.fort && d.fort.gift && lv === 1 ? ' · 받은 것' : ''}`;
+      const title = `${F.name}${lv ? ` ${lv}단계` : ''}`;
+      let why = '';
+      if (sc) why = '침식부터 복구';
+      else if (!c) why = '최고 단계';
+      else if (c.lv === 1 && facCount(d) >= slots) why = '시설 칸이 찼어요';
+      else if (!c.bpOk) why = `${F.name} 설계도 필요`;
+      else {
+        const short = missing(d, c);
+        if (short) why = `${short} 부족`;
+      }
+      const btn = { label: c ? (lv ? `${c.lv}단계로` : '짓기') : '최고 단계', sub: c ? cost(c.coin, c.parts) : '', disabled: alarm || !!why };
       const eff = `자동: ${F.auto} · 방어전: ${F.direct}`;
-      let btn;
-      if (!c) btn = { label: '최고 단계', disabled: true };
-      else if (sc) btn = { label: '덩굴', sub: '먼저 고쳐요', disabled: true };
-      else if (c.lv === 1 && facCount(d) >= slots) btn = { label: '칸 없음', sub: '마을이 커지면', disabled: true };
-      else if (!c.bpOk) btn = { label: `${c.lv}단계`, sub: '설계도 필요', disabled: true };
-      else btn = { label: n(c.coin), sub: `${lv ? `${c.lv}단계로` : '짓기'}${c.parts ? ` · 부품 ${c.parts}` : ''}`, disabled: alarm || d.coins < c.coin || (d.parts | 0) < c.parts };
-      card(s1, title, eff, btn, () => { const r = buildFac(D(), F.id); act(r, r.ok ? `${F.name} ${r.lv}단계!` : ''); }, false, sc ? 'scar' : '');
+      const facility = card(s1, title, eff, btn, () => { const r = buildFac(D(), F.id); act(r, r.ok ? `${F.name} ${r.lv}단계!` : ''); }, false, sc ? 'scar' : '');
+      const head = facility.querySelector('.upg-head');
+      if (sc) head.append(defenseBadge('scar', '침식'));
+      else if (fort.fixed?.[F.id]) head.append(defenseBadge('fixed', '복구됨'));
+      else if (F.id === 'tower' && fort.gift && lv === 1) head.append(defenseBadge('fixed', '받은 시설'));
+      if (why && (c || sc)) facility.append(defenseBadge(sc ? 'scar' : 'locked', why));
+      else if (alarm && c) facility.querySelector('.buy').setAttribute('aria-describedby', 'ftAlarm');
     }
     note(s1, `1단계는 코인만, 2 · 3단계는 코인 + 부품 + 그 시설의 설계도(행렬을 처음 직접 막으면 얻어요). 시설 몫 F = 바리케이드 · 감시탑 · 조명등 단계마다 +${Math.round(100 * DEF.fac)}%.`);
     if (slots < GUARD.slots[GUARD.slots.length - 1]) note(s1, '마을이 커지면 시설 칸이 늘어요(고갯마을 3 · 고갯읍 4 · 고갯성 6).');

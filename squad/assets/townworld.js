@@ -16,6 +16,7 @@ import { SHEETS } from './pix/art.js';
 import { MATES as ROSTER_MATES } from './roster.js';
 import { SCENE_W, SCENE_H, TOWN_SCENES, sceneStation } from './townscene.js';
 import { TOWN_CAST, townCastTile } from './settlementart.js';
+import { PATCH } from './patch.js';
 
 // 같은 입구와 일터를 더 얕은 원근에 놓아 이웃한 골목과 지붕을 한 화면에 담는다.
 const worldX = (x) => Math.round(x * 1.19);
@@ -638,24 +639,50 @@ export function createTownWorld({ host, onOpen }) {
   const btns = new Map();
   let st = { ti: 0, phase: 'day', pop: 0, locked: {}, mates: [] };
   let G = graphOf(0), points = NODES;
-  let scene = null, plate = null, overview = false;
+  let scene = null, plate = null, overview = false, fallbackRoads = null;
   const plates = new Map();
+  async function fetchPlate(image, url, seedCache) {
+    const cache = seedCache ? await window.caches?.open(`squad-v${PATCH.ver}`).catch(() => null) : null;
+    const hit = await cache?.match(url).catch(() => null);
+    const response = hit || await fetch(url);
+    if (!response.ok) throw new Error('마을 원화를 받지 못했어요');
+    if (!hit && cache) await cache.put(url, response.clone()).catch(() => {});
+    image.src = URL.createObjectURL(await response.blob());
+  }
+  function loadPlate(next, retry = false) {
+    if (plates.has(next.id)) return plates.get(next.id);
+    const image = new Image();
+    image.decoding = 'async';
+    const release = () => { if (image.src.startsWith('blob:')) URL.revokeObjectURL(image.src); };
+    const failed = () => { release(); plates.delete(next.id); };
+    image.onload = () => {
+      release();
+      if (scene === next) { dirty = true; if (active) kick(); }
+    };
+    image.onerror = failed;
+    plates.set(next.id, image);
+
+    const worker = location.protocol === 'https:' && navigator.serviceWorker;
+    // 처음 설치할 때 받은 원화를 같은 캐시에 담는다. 실패를 재시도할 때는
+    // 브라우저에 남은 실패 이미지 대신 새 응답으로 원화를 연다.
+    if ((worker && !worker.controller) || retry) {
+      fetchPlate(image, new URL(next.src, location.href).href, worker && !worker.controller).catch(failed);
+    } else image.src = next.src;
+    return image;
+  }
   function useScene(next) {
     scene = next;
+    fallbackRoads = null;
     points = next.points;
     G = next.graph;
     cameraMode = '';
     agents = [];
     zombies = [];
-    if (!plates.has(next.id)) {
-      const image = new Image();
-      image.decoding = 'async';
-      image.onload = () => { if (scene === next) { dirty = true; if (active) kick(); } };
-      image.src = next.src;
-      plates.set(next.id, image);
-    }
-    plate = plates.get(next.id);
+    plate = loadPlate(next);
   }
+  window.addEventListener('online', () => {
+    if (scene && !plates.has(scene.id)) plate = loadPlate(scene, true);
+  });
   let scale = 1, dpr = 1, padT = 0;
   let active = false, wantActive = false, raf = 0, last = 0, dirty = true, cameraMode = '';
   const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -773,6 +800,10 @@ export function createTownWorld({ host, onOpen }) {
     dragMoved = false;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, sl: host.scrollLeft, st: host.scrollTop };
   });
+  // 스크롤은 포인터로 직접 처리한다. 브라우저 제스처가 다음 탭을 삼키지 않게 한다.
+  host.addEventListener('touchmove', (event) => {
+    if (drag && event.touches.length === 1 && event.cancelable) event.preventDefault();
+  }, { passive: false });
   window.addEventListener('pointermove', (event) => {
     if (drag?.id !== event.pointerId) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
@@ -1085,6 +1116,40 @@ export function createTownWorld({ host, onOpen }) {
     }
   }
 
+  function drawFallback() {
+    const night = st.phase === 'night';
+    g.fillStyle = night ? '#28233b' : '#554347';
+    g.fillRect(0, 0, SCENE_W, SCENE_H);
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    if (!fallbackRoads) {
+      fallbackRoads = new Path2D();
+      for (const [from, neighbours] of Object.entries(scene.graph)) {
+        for (const to of neighbours) {
+          if (from >= to) continue;
+          fallbackRoads.moveTo(...scene.points[from]);
+          fallbackRoads.lineTo(...scene.points[to]);
+        }
+      }
+    }
+    g.lineWidth = 18;
+    g.strokeStyle = night ? '#594656' : '#805f54';
+    g.stroke(fallbackRoads);
+    g.lineWidth = 11;
+    g.strokeStyle = night ? '#806272' : '#ab8468';
+    g.stroke(fallbackRoads);
+    for (const [id, spot] of Object.entries(scene.spots)) {
+      const [sprite] = lookOf(id, st.ti)[0];
+      const [w, h] = sizeOf(sprite);
+      if (!w || !h) continue;
+      const x = spot.x + spot.w / 2;
+      const y = spot.y + spot.h * 0.93;
+      const k = Math.min((spot.w * 0.86) / w, (spot.h * 0.93) / h);
+      shadow(x, y, w * k * 0.9, 0.38);
+      draw(sprite, x, y, k, 0, st.locked[id] ? 0.62 : 1);
+    }
+  }
+
   function paintScene(t, cr, ox, oy) {
     g.resetTransform();
     g.fillStyle = '#201724';
@@ -1095,13 +1160,14 @@ export function createTownWorld({ host, onOpen }) {
       g.drawImage(vista, 0, 0, cv.width, cv.height);
       g.filter = 'none';
     }
-    if (!plate?.naturalWidth) return;
     g.setTransform(scale * dpr, 0, 0, scale * dpr, ox * dpr, oy * dpr);
-    g.imageSmoothingEnabled = true;
-    g.filter = st.phase === 'night' ? 'brightness(0.66) saturate(0.84)' :
-      st.phase === 'dawn' ? 'brightness(1.05) saturate(0.81)' : 'none';
-    g.drawImage(plate, 0, 0, SCENE_W, SCENE_H);
-    g.filter = 'none';
+    if (plate?.naturalWidth) {
+      g.imageSmoothingEnabled = true;
+      g.filter = st.phase === 'night' ? 'brightness(0.66) saturate(0.84)' :
+        st.phase === 'dawn' ? 'brightness(1.05) saturate(0.81)' : 'none';
+      g.drawImage(plate, 0, 0, SCENE_W, SCENE_H);
+      g.filter = 'none';
+    } else drawFallback();
     drawFortMarks(t);
     const view = { x0: -ox / scale, y0: -oy / scale, x1: (cr.width - ox) / scale, y1: (cr.height - oy) / scale };
     for (const a of agents.slice().sort((p, q) => p.y - q.y)) {
@@ -1201,6 +1267,7 @@ export function createTownWorld({ host, onOpen }) {
       fitTags();
     },
     setActive(on) {
+      if (on && !wantActive && scene && navigator.onLine && !plates.has(scene.id)) plate = loadPlate(scene, true);
       wantActive = !!on;
       active = wantActive && !document.hidden;
       if (active) { resize(); fitTags(); kick(); }

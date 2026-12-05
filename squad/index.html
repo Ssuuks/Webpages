@@ -757,7 +757,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div class="hud-lvl"><span id="hudLbl">레벨</span> <span id="hudL">1</span> <span id="hudTime" hidden role="timer"></span></div>
     <div class="prog" aria-hidden="true"><i id="hudBar"></i></div>
     <span class="skull" aria-hidden="true">☠</span>
-    <span class="hud-coins coinchip" id="hudCoins">0</span>
+    <span class="hud-coins coinchip" id="hudCoins" role="img" aria-label="코인 0">0</span>
     <button id="btnPause" aria-label="일시정지" title="일시정지 (Esc)"></button>
   </div>
   <div id="bossBar" hidden><span id="bossName">보스</span><span id="bossPats" class="boss-pats" aria-label="보스 패턴"></span><div class="bar"><b id="bossGhost"></b><i id="bossFill"></i></div><span id="bossEta" hidden role="timer"><span id="bossEtaT"></span></span></div>
@@ -1069,27 +1069,31 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <button class="back" id="rdBack" data-back="title">닫기</button>
     </div>
     <div class="raid-readiness" role="group" aria-label="수비대 현황">
+      <div><span>전체 수비대</span><b id="rdTotal"></b><small>명</small></div>
       <div><span>출전 병력</span><b id="rdReady"></b><small>명</small></div>
       <div><span>부상</span><b id="rdHurt"></b><small>명</small></div>
-      <div><span>직접 승리 보상</span><b id="rdCoin"></b><small>코인</small></div>
     </div>
     <div class="raid-threat">
       <p id="rdWhat"></p>
       <p><span>유리한 대비</span> <b id="rdGood"></b></p>
     </div>
     <div class="raid-actions" role="group" aria-label="방어 방식">
-      <button id="rdGo" class="raid-action raid-action-direct" data-focus>
+      <button id="rdGo" class="raid-action raid-action-direct">
         <b>직접 막기</b><strong id="rdGoCost"></strong>
-        <small>수비대를 이끌고 성문 밖으로 나가요</small>
+        <small id="rdGoS"></small>
+        <small id="rdGoReward" class="raid-payout"></small>
       </button>
+      <button id="rdClearCons" type="button" class="btn small" hidden>소모품 선택 해제</button>
       <button id="rdAuto" class="raid-action">
         <b>자동 방어</b><strong id="rdAutoOdds"></strong>
         <small id="rdAutoS"></small>
+        <small id="rdAutoReward" class="raid-payout"></small>
         <span class="raid-odds" aria-hidden="true" hidden><i></i></span>
       </button>
       <button id="rdHire" class="raid-action">
         <b>완전 위임</b><strong id="rdHireOdds"></strong>
         <small id="rdHireS"></small>
+        <small id="rdHireReward" class="raid-payout"></small>
       </button>
     </div>
     <details class="raid-detail" id="rdConsBox">
@@ -1110,25 +1114,34 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <summary>자동 방어 확률 계산</summary>
       <p class="rd-calc" id="rdCalc"></p>
     </details>
-    <button id="rdBarracks" class="btn small">수비대 막사</button>
+    <div class="raid-shortcuts">
+      <button id="rdBarracks" class="btn small">수비대 막사</button>
+      <button id="rdFort" class="btn small">방어 시설</button>
+    </div>
   </div>
 </section>
 
-<section id="scrGuard" class="screen dim" hidden>
-  <div class="sheet">
-    <h2>수비대 막사 <span class="coinchip" id="gdCoins">0</span> <span class="partchip" id="gdParts">부품 0</span></h2>
+<section id="scrGuard" class="screen dim" aria-labelledby="gdTitle" hidden>
+  <div class="sheet defense-sheet">
+    <header class="defense-head">
+      <h2 id="gdTitle">수비대 막사</h2>
+      <button id="gdBack" class="btn small" data-back="title" data-focus>마을로</button>
+      <div class="defense-wallet"><span class="coinchip" id="gdCoins" role="img"></span><span class="partchip" id="gdParts"></span></div>
+    </header>
     <p class="raid-line" id="gdLine"></p>
     <div id="gdBody"></div>
-    <button id="gdBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
   </div>
 </section>
 
-<section id="scrFort" class="screen dim" hidden>
-  <div class="sheet">
-    <h2>방어 시설 <span class="coinchip" id="ftCoins">0</span> <span class="partchip" id="ftParts">부품 0</span></h2>
+<section id="scrFort" class="screen dim" aria-labelledby="ftTitle" hidden>
+  <div class="sheet defense-sheet">
+    <header class="defense-head">
+      <h2 id="ftTitle">방어 시설</h2>
+      <button id="ftBack" class="btn small" data-back="title" data-focus>마을로</button>
+      <div class="defense-wallet"><span class="coinchip" id="ftCoins" role="img"></span><span class="partchip" id="ftParts"></span></div>
+    </header>
     <p class="raid-line" id="ftLine"></p>
     <div id="ftBody"></div>
-    <button id="ftBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
   </div>
 </section>
 
