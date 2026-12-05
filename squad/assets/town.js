@@ -4,7 +4,7 @@
    판 규칙(core.js)은 건드리지 않는다 — 여기서 core에서 가져오는 것은 레벨 태그와 상한 식을 읽기만 한다. */
 import { levelTag, upgCap } from './core.js';
 import { heroCapC, heroCost, finCost, HERO_IDS } from './roster.js';
-import { capStage, endedCycles, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt, upgCost, finOpenFor, finLv, heroLvOf } from './store.js';
+import { capStage, endedCycles, maxCycle, endlessKing, ENDLESS_KING, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt, upgCost, finOpenFor, finLv, heroLvOf } from './store.js';
 
 /* ---------- 구조 = 주민(3.3) ---------- */
 /* 구조 대상 R(L): 보통 5 · 정예(어려움) 10 · 대왕(매우 어려움) 20. 별 1 = 첫 클리어 60%, 별 2 80%, 별 3 100%.
@@ -108,7 +108,7 @@ export function heroLimitOf(d) {
 
 /* ---------- 다음 단계까지 ---------- */
 /* 1회차 안: 상한(강화 단계 · 영웅 레벨)이 더 오르는 가장 가까운 레벨 — { kind: 'level', at(깨야 하는 레벨), left(남은 레벨 수), ending(그게 1회차 엔딩이면) }.
-   그 뒤: { kind: 'end2' } 2회차 엔딩 · { kind: 'stars', have, need } 한 회차 올 별3 · 최종이면 null */
+   그 뒤: { kind: 'end2' } 2회차 엔딩 · { kind: 'endless', have, need } 무한모드 첫 대왕(잡은 보스) · 최종이면 null */
 export function nextStage(d) {
   const stage = townStage(d);
   if (stage === 1) {
@@ -124,19 +124,8 @@ export function nextStage(d) {
   if (stage >= 4) return null;
   const out = [];
   if (endedCycles(d) < 2) out.push({ kind: 'end2' });
-  if (!(allStarsHave(d) >= CYCLE_LEVELS * 3)) out.push({ kind: 'stars', have: allStarsHave(d), need: CYCLE_LEVELS * 3 });
+  if (!endlessKing(d)) out.push({ kind: 'endless', have: Math.min(ENDLESS_KING, d.endless ? d.endless.best | 0 : 0), need: ENDLESS_KING });
   return out[0] || null;
-}
-/* 어느 회차든 가장 많이 모은 회차의 별(올 별3 = L1~60 모두 ★3 = 180) */
-function allStarsHave(d) {
-  let best = 0;
-  for (let c = 1; c <= maxCycle(d); c++) {
-    const st = (c === 1 ? d.stars : d.cyc && d.cyc[c] ? d.cyc[c].stars : null) || {};
-    let n = 0;
-    for (let L = 1; L <= CYCLE_LEVELS; L++) n += st[L] | 0;
-    best = Math.max(best, n);
-  }
-  return best;
 }
 
 /* ---------- 건물(6.2) — 1단계는 지금 화면을 그대로 연다 ---------- */

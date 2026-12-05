@@ -70,19 +70,53 @@ test('마을 단계는 capStage 그대로, 이름 · 그림 단계만 붙는다'
   const full = cleared(3);
   full.cyc = { 2: { maxL: L60 + 1, cur: L60, stars: {}, best: {}, fails: {} } };
   for (let L = 1; L <= L60; L++) full.cyc[2].stars[L] = 3;
+  assert.equal(T.townStage(full), 3, '2회차 엔딩만이면 3(올 별3은 상한 칸이 아니다)');
+  full.endless.best = S.ENDLESS_KING;
   assert.equal(T.townStage(full), 4);
   assert.equal(T.townStageInfo(full).tier, 'steel');
   assert.equal(T.nextStage(full), null);
 });
 
-test('다음 단계 — 1회차 안은 레벨, 그 뒤는 2회차 엔딩 · 올 별3', () => {
+test('다음 단계 — 1회차 안은 레벨, 그 뒤는 2회차 엔딩 · 무한모드 첫 대왕', () => {
   const n = T.nextStage(S.defaults());
   assert.equal(n.kind, 'level');
   assert.ok(n.at >= 1 && n.left >= 1);
   const d = cleared(1);
   assert.equal(T.nextStage(d).kind, 'end2');
   d.cyc = { 2: { maxL: L60 + 1, cur: L60, stars: {}, best: {}, fails: {} } };
-  assert.equal(T.nextStage(d).kind, 'stars');
+  const n2 = T.nextStage(d);
+  assert.equal(n2.kind, 'endless');
+  assert.equal(n2.need, S.ENDLESS_KING);
+  d.endless.best = 9;
+  assert.equal(T.nextStage(d), null);
+});
+
+test('2회차 장 끝 해금(STORY.md 9절) — 지금 조건과 먼저 닿는 쪽: 무한모드 단계 · 탄종 · 펫 자리', () => {
+  const at = (top) => { const d = cleared(1); d.cyc = { 2: { maxL: top + 1, cur: Math.min(L60, top + 1), stars: {}, best: {}, fails: {} } }; return S.normalize(d); };
+  const d0 = at(0);
+  assert.equal(S.c2Cleared(d0), 0);
+  assert.equal(S.endlessUnlocks(d0, 3).unl, 1);
+  assert.equal(S.endlessUnlocks(at(10), 3).unl, 2, '1장 끝 → 탄 효과(2단계)');
+  assert.equal(S.endlessUnlocks(at(29), 3).unl, 2);
+  assert.equal(S.endlessUnlocks(at(30), 3).unl, 3, '3장 끝 → 유물(3단계)');
+  assert.equal(S.endlessUnlocks(at(30), 2).unl, 2, '만든 단계(stageMax)는 넘지 않는다');
+  // 지금 조건(무한모드 기록)도 그대로
+  const e = S.normalize({ ...d0, endless: { ...d0.endless, best: 6 } });
+  assert.equal(S.endlessUnlocks(e, 3).unl, 3);
+  // 탄종: 별 또는 2회차 장 끝
+  const stars0 = S.totalStars(d0);
+  assert.ok(stars0 < 130 || S.ammoOpenFor(d0, 'shock'));
+  const low = at(19); low.stars = {}; low.maxL = L60 + 1;
+  assert.equal(S.ammoOpenFor(low, 'shock'), false);
+  const s20 = at(20); s20.stars = {};
+  assert.equal(S.ammoOpenFor(s20, 'shock'), true, '2장 끝 → 전격탄');
+  assert.equal(S.ammoOpenFor(s20, 'acid'), false);
+  const s50 = at(50); s50.stars = {};
+  assert.ok(S.ammoOpenFor(s50, 'acid') && S.ammoOpenFor(s50, 'cure'));
+  assert.equal(S.ammoOpenFor(s50, 'pierce'), false, '별 탄(1회차 탄)은 별로만');
+  // 펫 자리: 1장 끝 2, 5장 끝 3
+  assert.deepEqual([0, 10, 49, 50].map((t) => S.c2PetSlots(at(t))), [1, 2, 2, 3]);
+  assert.deepEqual(S.C2_GIFTS.map((g) => g.L), [10, 20, 30, 40, 50]);
 });
 
 test('옛 저장을 열면 같은 마을이 서고, normalize는 town을 더하고 모르는 키는 잃지 않는다', () => {

@@ -76,7 +76,9 @@ export function endlessUnlocks(d, stageMax = 1) {
   const ended = endedCycles(d);
   const best = d.endless ? Math.max(0, d.endless.best | 0) : 0;
   const kings = Math.max(d.endless ? Math.max(0, d.endless.kings | 0) : 0, best >= 6 ? 1 : 0);
-  const ladder = ended < 1 ? 0 : best >= 6 ? 3 : best >= 2 ? 2 : 1;
+  // STORY.md 9절 — 2회차 장 끝에도 열린다(먼저 닿는 쪽): 1장 끝(L10) → 2단계, 3장 끝(L30) → 3단계
+  const c2 = c2Cleared(d);
+  const ladder = ended < 1 ? 0 : best >= 6 || c2 >= 30 ? 3 : best >= 2 || c2 >= 10 ? 2 : 1;
   const unl = Math.max(0, Math.min(stageMax, ladder));
   const relics = unl >= 3 ? RELIC_IDS.filter((id) => kings >= RELICS[id].kings) : [];
   let next = null;
@@ -84,6 +86,24 @@ export function endlessUnlocks(d, stageMax = 1) {
   else if (unl >= 3) { const id = RELIC_IDS.find((r) => !relics.includes(r)); if (id) next = { relic: id, kings: RELICS[id].kings }; }
   return { unl, flame: ended >= 2, relics, next };
 }
+/* 2회차에서 깬 가장 높은 레벨(0 = 아직 · 끝냈으면 60) — 2회차 장 끝 해금(STORY.md 9절)이 읽는다 */
+export function c2Cleared(d) {
+  if (endedCycles(d) >= 2) return CYCLE_LEVELS;
+  const p = d.cyc && d.cyc[2];
+  return p ? Math.max(0, Math.min(CYCLE_LEVELS, (p.maxL | 0) - 1)) : 0;
+}
+/* 2회차 장 끝에 열리는 것(지금 조건도 남아 먼저 닿는 쪽으로 열린다) — 화면 글 · 보상 띠 */
+export const C2_GIFTS = [
+  { L: 10, text: '무한모드 탄 효과(2단계) · 펫 자리 2' },
+  { L: 20, text: '전격탄' },
+  { L: 30, text: '무한모드 유물(3단계)' },
+  { L: 40, text: '부식탄' },
+  { L: 50, text: '치료탄 · 펫 자리 3' },
+];
+/* 2회차 장 끝으로 열리는 펫 자리(돈으로 산 자리는 그대로 — 더 큰 쪽) */
+export const c2PetSlots = (d) => (c2Cleared(d) >= 50 ? 3 : c2Cleared(d) >= 10 ? 2 : 1);
+/* 탄종 열림: 모은 별 또는 2회차 장 끝(b2 탄 — 전격 L20 · 부식 L40 · 치료 L50) */
+export const ammoOpenFor = (d, id) => !!AMMO[id] && (totalStars(d) >= AMMO[id].stars || (!!AMMO[id].c2 && c2Cleared(d) >= AMMO[id].c2));
 /* 72절: 무한모드가 아는 것(B1 — 2회차의 그 레벨을 깨야 무한모드에도 나온다). 2회차를 다 깼으면(끝낸 회차 2 이상) null = 다 안다(예전 무한모드 그대로).
    아니면 { id: true } — 2회차에서 깬 레벨(1..maxL−1)이 가르친 것만. 고르는 순서는 LEARN_IDS(판 안 지문이 저장마다 같게) */
 export function learnedOf(d) {
@@ -311,17 +331,28 @@ export function cycleStars(d, c) {
 /* 상한 단계(ENDGAME.md 57절 — 회차마다 끝없이 풀던 상한을 2회차 안에서 끝낸다 · 57.7 보상은 단계적으로):
    1 = 1회차(엔딩 전) — 진행에 따라 강화 10단계 · 영웅 Lv5(core.upgCap · roster.heroCap, 그대로)
    2 = 2회차가 열림 — 진행 조건 없이 강화 CAPS.upgOpen · 영웅 CAPS.heroOpen까지
-   + 보상 한 칸씩(순서 상관없이): 2회차 엔딩(end2Done) · 어느 회차든 L1~60 모두 별 3개(올 별3 — allStars) — 하나면 3, 둘 다면 4 = 최종(CAPS.upgFinal · heroFinal).
-   올 별3을 1회차에서 해도 1회차 동안은 단계 1(2회차가 열리는 순간 3) */
+   + 보상 한 칸씩(순서 상관없이): 2회차 엔딩(end2Done) · 무한모드 첫 대왕(endlessKing — v2.84부터, 전에는 올 별3) — 하나면 3, 둘 다면 4 = 최종(CAPS.upgFinal · heroFinal).
+   무한모드는 1회차 엔딩 뒤에 열리니 단계 1 동안에는 오를 일이 없다. 올 별3은 allStarsGift(펫 알 · 황금 장식) */
 export function allStars(d) {
   for (let c = 1; c <= maxCycle(d); c++) if ((c === 1 || (d.cyc && d.cyc[c])) && cycleStars(d, c) >= CYCLE_LEVELS * 3) return true;
   return false;
 }
 export const end2Done = (d) => endedCycles(d) >= 2;
-export const finalOpen = (d) => end2Done(d) && allStars(d);
+/* 무한모드 진척 한 칸(v2.84 — 올 별3 대신): 무한모드에서 첫 대왕(보스 6)을 잡았다. 올 별3은 상한 대신 다른 보상(allStarsGift) */
+export const ENDLESS_KING = 6;
+export const endlessKing = (d) => !!d.endless && (d.endless.best | 0) >= ENDLESS_KING;
+export const finalOpen = (d) => end2Done(d) && endlessKing(d);
 export function capStage(d) {
   if (endedCycles(d) < 1) return 1;
-  return 2 + (end2Done(d) ? 1 : 0) + (allStars(d) ? 1 : 0);
+  return 2 + (end2Done(d) ? 1 : 0) + (endlessKing(d) ? 1 : 0);
+}
+/* 올 별3 보상(상한이 아니다): 펫 알 셋 + 마을 광장의 황금 장식 — 한 번(tips.gold) */
+export const ALL_STARS_EGGS = 3;
+export function allStarsGift(d) {
+  if (!allStars(d) || (d.tips && d.tips.gold)) return false;
+  d.tips.gold = 1;
+  d.pets.eggs = (d.pets.eggs | 0) + ALL_STARS_EGGS;
+  return true;
 }
 /* 단계의 끝(강화 단계 · 영웅 레벨). 단계 1은 진행에 따라 그 안에서 열린다 */
 export const upgMaxAt = (stage) => (stage <= 1 ? 10 : Math.min(CAPS.upgFinal, CAPS.upgOpen + CAPS.upgStep * (stage - 2)));

@@ -281,9 +281,9 @@ export const AMMO = {
   rapid: { name: '속사탄', stars: 70, dmg: 1.15, range: 24, color: '#FFE38A' },
   frost: { name: '빙결탄', stars: 100, dmg: 0.97, slow: 0.25, T: 0.8, color: '#8FD3FF' },
   // 24절 새 탄(개편 판 무한모드만 — b2): 출격 탄종 화면에는 '무한모드 전용'으로, 캠페인 출격에는 안 든다(보통탄으로). 효과는 fx2Val
-  shock: { name: '전격탄', stars: 130, chain: 0.4, color: '#D6CCFF', b2: true },
-  acid: { name: '부식탄', stars: 160, acid: 0.03, color: '#9BE36B', b2: true },
-  cure: { name: '치료탄', stars: 190, cure: 0.1, color: '#FF8FB8', b2: true },   // 58절: Lv1 확률 4 → 10%
+  shock: { name: '전격탄', stars: 130, c2: 20, chain: 0.4, color: '#D6CCFF', b2: true },
+  acid: { name: '부식탄', stars: 160, c2: 40, acid: 0.03, color: '#9BE36B', b2: true },
+  cure: { name: '치료탄', stars: 190, c2: 50, cure: 0.1, color: '#FF8FB8', b2: true },   // 58절: Lv1 확률 4 → 10%
 };
 /* 소개 글(좋은 점 · 대신 잃는 점)은 수치에서 만든다 — 수치를 고치면 글도 따라간다 */
 const apc = (x) => Math.round(x * 100);

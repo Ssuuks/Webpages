@@ -11,7 +11,7 @@ import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
 import {
   load, save, wipe, normalize, probe, storageMode, keepBackup, readBackup, UPGRADES, upgCost, totalStars, seen, SAVE_V,
-  prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin, learnedOf,
+  prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, endlessKing, ENDLESS_KING, allStarsGift, ALL_STARS_EGGS, ammoOpenFor, c2Cleared, C2_GIFTS, c2PetSlots, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin, learnedOf,
 } from './store.js';
 import { saveRun, loadRun, clearRun, encodeBackup, decodeBackup } from './save.js';
 import { PATCH } from './patch.js';
@@ -67,7 +67,7 @@ const finSum = () => finLv(data, 'start') + finLv(data, 'fire') + finLv(data, 'c
 /* 강화 · 영웅 상한의 상태(57절 상한 단계 — store.capStage)는 마을 점과 함께 읽으려고 town.js에 있다 */
 const upgInfo = (u) => upgState(data, u.id);
 const heroLimit = () => heroLimitOf(data);
-/* 다음 상한 단계를 여는 조건(강화·영웅 화면 한 줄 — kind: 'upg' · 'hero'). 57.7: 2회차 엔딩 · 올 별3이 한 칸씩. 최종이면 '' */
+/* 다음 상한 단계를 여는 조건(강화·영웅 화면 한 줄 — kind: 'upg' · 'hero'). 57.7: 2회차 엔딩 · 무한모드 첫 대왕(v2.84 — 전에는 올 별3)이 한 칸씩. 최종이면 '' */
 function nextCapText(stage, kind) {
   const unit = (v) => (kind === 'hero' ? `Lv${v}` : `${v}단계`);
   const mx = kind === 'hero' ? heroMaxAt : upgMaxAt;
@@ -79,7 +79,7 @@ function nextCapText(stage, kind) {
   for (let c = 1; c <= topCycle(); c++) best = Math.max(best, cycleStars(data, c));
   const need = [];
   if (!end2Done(data)) need.push(`2회차를 끝내면(지금 ${p2}/${CYCLE_LEVELS}) ${step}`);
-  if (!allStars(data)) need.push(`한 회차를 모두 별 3개로 깨면(★ ${best}/${CYCLE_LEVELS * 3}) ${step}`);
+  if (!endlessKing(data)) need.push(`무한모드에서 첫 대왕을 잡으면(보스 ${Math.min(ENDLESS_KING, endlessBest().best)}/${ENDLESS_KING}) ${step}`);
   return `${need.join(', ')} — 최종 ${unit(mx(4))}`;
 }
 
@@ -829,7 +829,7 @@ function togglePet(id) {
 /* 캠페인(data.ammo.sel)과 무한모드(data.ammo.selE)는 따로 고른다 — 무한모드 전용 탄(24절)은 무한모드 준비 화면에만 나온다 */
 function ammoForRun(endless = false) {
   const id = data.ammo && (endless ? data.ammo.selE : data.ammo.sel);
-  return id && ammoOpen(id, totalStars(data)) && (endless || !AMMO[id].b2) ? id : '';
+  return id && ammoOpenFor(data, id) && (endless || !AMMO[id].b2) ? id : '';
 }
 function renderAmmo() {
   const endless = false;   // 강화 화면은 캠페인 탄 넷 — 무한모드 탄은 무한모드 출격 카드의 '함께 출격'에서
@@ -841,7 +841,7 @@ function renderAmmo() {
   for (const id of ['', ...(endless ? AMMO_IDS2 : AMMO_IDS)]) {
     const A = { name: '보통탄', stars: 0, ...(id ? AMMO[id] : {}), ...ammoText(id) };
     if (A.good) A.good = A.good.replace('(무한모드 전용)', '');
-    const open = !id || ammoOpen(id, stars);
+    const open = !id || ammoOpenFor(data, id);
     const card = document.createElement('div');
     card.className = 'upg' + (open ? '' : ' locked');
     const head = document.createElement('div');
@@ -856,9 +856,9 @@ function renderAmmo() {
     card.appendChild(eff);
     const btn = document.createElement('button');
     btn.className = 'buy';
-    btn.textContent = !open ? `★ ${A.stars}개` : id === cur ? '사용 중' : '고르기';
+    btn.textContent = !open ? `★ ${A.stars}개${A.c2 ? ` · 2회차 L${A.c2}` : ''}` : id === cur ? '사용 중' : '고르기';
     btn.disabled = !open || id === cur;
-    if (!open) btn.setAttribute('aria-label', `${A.name} — 별 ${A.stars}개를 모으면 열려요(지금 ${stars}개)`);
+    if (!open) btn.setAttribute('aria-label', `${A.name} — 별 ${A.stars}개를 모으면${A.c2 ? ` 또는 2회차 레벨 ${A.c2}${eul(A.c2)} 깨면` : ''} 열려요(지금 ${stars}개)`);
     btn.addEventListener('click', () => { data.ammo.sel = id; save(data); sfx.click(); renderAmmo(); });
     card.appendChild(btn);
     list.appendChild(card);
@@ -1145,7 +1145,7 @@ function openEnding(c) {
   $('endStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   // 57절 상한 단계: 1회차 엔딩 = 진행 조건 없이 20단계 · Lv7, 57.7 2회차 엔딩 · 올 별3이 한 칸씩(+5단계 · +1레벨) — 둘 다면 최종 30단계 · Lv9, 그 뒤 회차는 상한이 더 안 오른다
   const cs = capStage(data), capNow = `강화 ${upgMaxAt(cs)}단계 · 영웅 Lv${heroMaxAt(cs)}`;
-  const capLeft = cs >= 4 ? ' — 최종' : `(${[!end2Done(data) ? '2회차 엔딩' : '', !allStars(data) ? '한 회차 올 별3' : ''].filter(Boolean).join(' · ')}마다 +${CAPS.upgStep}단계 · +${CAPS.heroStep}레벨 — 최종 ${CAPS.upgFinal}단계 · Lv${CAPS.heroFinal})`;
+  const capLeft = cs >= 4 ? ' — 최종' : `(${[!end2Done(data) ? '2회차 엔딩' : '', !endlessKing(data) ? '무한모드 첫 대왕' : ''].filter(Boolean).join(' · ')}마다 +${CAPS.upgStep}단계 · +${CAPS.heroStep}레벨 — 최종 ${CAPS.upgFinal}단계 · Lv${CAPS.heroFinal})`;
   const capLine = c === 1 ? `${capNow}까지 바로 올릴 수 있어요${capLeft}`
     : c === 2 ? `2회차 엔딩 보상 — ${capNow}${capLeft}`
     : '';
@@ -1825,11 +1825,11 @@ function renderLoad() {
   $('ldStars').textContent = `★ ${stars}`;
   const al = $('ldAmmo'); al.textContent = '';
   const curA = ammoForRun(endless);
-  const anyA = (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpen(id, stars));
+  const anyA = (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpenFor(data, id));
   $('ldAmmoWrap').hidden = !anyA;
   for (const id of ['', ...(endless ? AMMO_IDS2 : AMMO_IDS)]) {
     const A = id ? AMMO[id] : { name: '보통탄', color: '#C9CED6' };
-    const open = !id || ammoOpen(id, stars);
+    const open = !id || ammoOpenFor(data, id);
     const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = A.color || '#fff';
     al.appendChild(ldOpt(id === curA, open ? A.name : `${A.name} ★${A.stars}`, dot, () => { if (endless) data.ammo.selE = id; else data.ammo.sel = id; }, !open, open ? '' : `${A.name} — 별 ${A.stars}개를 모으면 열려요`));
   }
@@ -1886,7 +1886,7 @@ function cardChip(hero, pet, heroOk) {
   const supN = endless && run.sup ? SUPPLY_IDS.filter((k) => run.sup[k]).length + (run.sup.relic ? 1 : 0) : 0;
   const parts = [hero ? `${HEROES[hero.id].name} Lv${hero.lv}` : '', pet ? PETS[pet.id].name : '', run.ammo ? AMMO[run.ammo].name : '', endless && run.gun && GUNS[run.gun] ? GUNS[run.gun].name : '', supN ? `보급 ${supN}` : '', endless && finSum() ? `최종 +${finSum()}` : ''].filter(Boolean);
   const stars = totalStars(data);
-  const any = (heroOk && HERO_IDS.some((id) => ownedHero(id))) || (petOpen() && PET_IDS.some((id) => data.pets.own[id])) || (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpen(id, stars)) || endless;
+  const any = (heroOk && HERO_IDS.some((id) => ownedHero(id))) || (petOpen() && PET_IDS.some((id) => data.pets.own[id])) || (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpenFor(data, id)) || endless;
   chip.hidden = !any;
   if (!any) return;
   if (hero) chip.appendChild(faceEl(hero.id, 1));
@@ -1961,7 +1961,7 @@ function relicsFresh(U) {
 function relicFreshText(ids, U) {
   if (!ids.length) return '';
   const nm = ids.map((r) => RELICS[r].name).join(' · ');
-  const waitOf = (id) => (id === 'fourth' && !U.flame ? '화염병이 열리면' : id === 'pouch' && AMMO_IDS2.filter((a) => ammoOpen(a, totalStars(data))).length <= FX_SLOTS ? '탄종이 더 열리면' : '');
+  const waitOf = (id) => (id === 'fourth' && !U.flame ? '화염병이 열리면' : id === 'pouch' && AMMO_IDS2.filter((a) => ammoOpenFor(data, a)).length <= FX_SLOTS ? '탄종이 더 열리면' : '');
   // 조건은 유물마다(대왕 둘을 한 판에 잡으면 둘이 함께 열린다 — 마지막 것의 조건만 보면 '넷째 자리 · 부활 서약! 대왕을 잡으면…'처럼 틀린 말이 됐다)
   const later = ids.filter(waitOf), w0 = later.length ? waitOf(later[0]) : '';
   if (later.length === ids.length && later.every((id) => waitOf(id) === w0)) return `새 유물 ${nm}! ${w0} 대왕 뒤 유물 카드에 나와요`;
@@ -2102,7 +2102,7 @@ function prepareEndless() {
   // 단계 해금(store.endlessUnlocks 또는 시험 주소): 선형 단계(1 카드, 2 탄 효과·시너지 …), 화염병, 열린 유물, 별로 열린 탄종(탄종 바꾸기·탄 효과 카드의 후보).
   // 그 단계가 아닌 값은 newEndless가 버린다(1단계 판은 예전 그대로). 이어하기는 모두 스냅숏에서 온다
   const U = endlessUnlocksNow();
-  const ammoList = AMMO_IDS2.filter((id) => ammoOpen(id, totalStars(data)));   // 개편 판: 탄 일곱(24절) — ★로 연 것(출격 탄)
+  const ammoList = AMMO_IDS2.filter((id) => ammoOpenFor(data, id));   // 개편 판: 탄 일곱(24절) — ★로 연 것(출격 탄)
   // 39.7: 판 안의 탄 효과 카드는 일곱 다(★ 문턱은 출격 때 고르는 탄에만) — 안 연 탄은 무게 BUILD.fxLocked
   run.gun = gunForRun();
   // 출격 보급품(27절): 살 수 있는 것만(코인이 모자라면 안 든다) — 코인은 출격하는 순간(begin) 낸다
@@ -2135,6 +2135,7 @@ function settleEndless(st, id) {
   const e = st.endless;
   const paid = data.lastRunId !== id;
   const out = { paid, coins: 0, bosses: e.bosses | 0, record: false, prev: endlessBest().best, opened: [] };
+  const kingBefore = endlessKing(data);
   const before = endlessUnlocks(data, CARD.stageMax);   // 이 판의 기록으로 새로 열리는 것(결과 화면 '새로 열림')을 세려고
   if (paid) {
     out.coins = Math.round(endlessCoins(st, 10 * upgOf('coin') + FIN.coin * finLv(data, 'coin')) * petCoinMul(st) * milestoneMul(st));   // 57.7 최종 보급: 무한모드 코인 +FIN.coin%p씩 · 80절 이정표 배수
@@ -2160,6 +2161,7 @@ function settleEndless(st, id) {
     }
     data.endless = rec;
     out.opened = unlockedBy(before, endlessUnlocks(data, CARD.stageMax));
+    out.capUp = !kingBefore && endlessKing(data);   // 무한모드 첫 대왕 = 상한 한 칸(v2.84)
     data.stats.kills += st.stats.kills;
     data.stats.bossKills += out.bosses;
     data.stats.maxN = Math.max(data.stats.maxN, st.squad.peak);
@@ -2216,6 +2218,7 @@ function finishEndless() {
   if (e.relics && e.relics.length) lines.push(['유물', e.relics.map((id) => nb((RELICS[id] ? RELICS[id].name : id) + ((e.spent || []).includes(id) ? '(썼어요)' : ''))).join(' · ')]);
   // 이 판의 기록으로 새 단계가 열렸으면(캠페인의 '새 탄종 열림'과 같은 자리) — 다음 판 출발 카드가 한 줄로 다시 알린다
   if (got.opened.length) lines.push(['새로 열림', `${got.opened.join(', ')} — 다음 판부터`]);
+  if (got.capUp) lines.push(['첫 대왕!', `강화 ${upgMaxAt(capStage(data))}단계 · 영웅 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}`]);
   $('resStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   fillResDmg(true);   // 39.3: 무한모드 — 출처별 피해·잃은 병력·구간별 병력 곡선
   $('resNear').hidden = true;
@@ -3683,7 +3686,7 @@ function finish() {
   const cyc = (run && run.cycle) || 1;
   const P = prog(data, cyc);
   const prevStars = P.stars[L] | 0;
-  const starsBefore = allStars(data);   // 57.7: 이 판으로 올 별3 보상(+5단계 · +1레벨)이 열렸는지 — 결과 화면 한 줄(2회차 엔딩 보상은 엔딩 화면이 알린다)
+  const starsBefore = allStars(data);   // 이 판으로 올 별3이 됐는지 — 결과 화면 한 줄(v2.84: 상한 대신 펫 알 · 황금 장식)
   let coins = paid ? coinsFor(lv, s, won, stars, 10 * upgOf('coin')) * petCoinMul(s) : 0;
   // 펫 알: 2회차부터, 대왕 레벨(10의 배수)을 그 회차에서 처음 깰 때
   const egg = paid && won && cyc >= 2 && L % 10 === 0 && !prevStars;
@@ -3724,6 +3727,10 @@ function finish() {
   const newAmmo = AMMO_IDS2.filter((id) => AMMO[id].stars > (data.ammo.seen | 0) && starsNow >= AMMO[id].stars);
   const newGun = GUN_IDS.filter((id) => GUNS[id].stars > 0 && GUNS[id].stars > (data.ammo.seen | 0) && starsNow >= GUNS[id].stars);   // 새로 열린 총(탄종과 같은 별 문턱 기록을 쓴다)
   if (starsNow > (data.ammo.seen | 0)) data.ammo.seen = starsNow;
+  // 올 별3 보상(상한 대신 — 펫 알 · 마을 황금 장식) · 2회차 장 끝 해금(STORY.md 9절 — 먼저 닿는 쪽)
+  const gold = paid && won && !starsBefore && allStarsGift(data);
+  const c2Gift = paid && won && cyc === 2 && !prevStars ? C2_GIFTS.find((g) => g.L === L) : null;
+  data.pets.slots = Math.max(data.pets.slots | 0, c2PetSlots(data));
   if (anyInput && L === 1) data.tips.moved = 1;
   tutorial = false;
   $('tut').hidden = true;
@@ -3770,7 +3777,8 @@ function finish() {
   if (joined.length) lines.push(['새 영웅 합류', joined.map((id) => HEROES[id].name).join(', ')]);
   if (newAmmo.length) lines.push(['새 탄종 열림', newAmmo.map((id) => AMMO[id].name).join(', ') + ' — 강화 화면에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);
-  if (!starsBefore && allStars(data)) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 영웅 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}` : `2회차가 열리면 강화 +${CAPS.upgStep}단계 · 영웅 +${CAPS.heroStep}레벨 더`]);
+  if (gold) lines.push(['올 별3!', `펫 알 +${ALL_STARS_EGGS}개 · 마을 광장에 황금 장식이 걸려요`]);
+  if (c2Gift) lines.push([`2회차 ${c2Gift.L / 10}장 끝`, `${c2Gift.text} 열림!`]);
   $('resStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   fillResDmg(false);   // 39.3: 캠페인은 위 셋만
   renderNear(won);
@@ -4371,6 +4379,9 @@ function start(hotData) {
   const dropped = oldRun && oldRun.sim !== SIM && oldRun.id !== data.lastRunId ? oldRun : null;
   if (dropped) clearRun();
   // 이야기가 생기기 전에 진행한 저장: 지난 장면은 본 것으로 치고(지난 이야기에서 다시 본다) 한 번 알린다
+  // v2.84: 올 별3은 상한 대신 보상(이미 올 별3인 저장도 한 번) · 2회차 장 끝 펫 자리
+  if (allStarsGift(data)) { toast(`올 별3 보상 — 펫 알 +${ALL_STARS_EGGS}개 · 마을 광장에 황금 장식`, 3600); save(data); }
+  if ((data.pets.slots | 0) < c2PetSlots(data)) { data.pets.slots = c2PetSlots(data); save(data); }
   if (!data.story.init) {
     data.story.init = 1;
     if (!data.corrupt && (data.maxL > 1 || endedCycles(data) > 0)) storyMigrated = markPast(data) > 0;

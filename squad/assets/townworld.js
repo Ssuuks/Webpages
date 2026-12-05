@@ -540,7 +540,7 @@ export function createTownWorld({ host, onOpen }) {
   art.src = ATLAS_SRC;
 
   const btns = new Map();
-  let st = { ti: 0, phase: 'day', pop: 0, locked: {}, mates: [] };
+  let st = { ti: 0, phase: 'day', pop: 0, locked: {}, mates: [], gold: false };
   let G = graphOf(0);
   let groundKey = '', groundCv = null;
   let scale = 1, dpr = 1, padT = 0, padB = 0;
@@ -830,10 +830,10 @@ export function createTownWorld({ host, onOpen }) {
     g.fillStyle = '#A49C92'; g.fillRect(x - 12, y - 11, 24, 3);
     g.fillStyle = '#5E5850'; g.fillRect(x - 12, y - 1, 24, 1);
   }
-  function bunting(x0, y0, x1, y1, t) {
-    g.strokeStyle = '#5A4A3A'; g.lineWidth = 0.6;
+  function bunting(x0, y0, x1, y1, t, gold = false) {
+    g.strokeStyle = gold ? '#8A6A1A' : '#5A4A3A'; g.lineWidth = 0.6;
     g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + 8, x1, y1); g.stroke();
-    const cols = ['#D86A6A', '#E8C060', '#6A8ED8', '#7FB86A'];
+    const cols = gold ? ['#FFD84A', '#FFF0A0', '#E8A820', '#FFE27A'] : ['#D86A6A', '#E8C060', '#6A8ED8', '#7FB86A'];
     for (let i = 1; i < 12; i++) {
       const u = i / 12, x = (1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * (x0 + x1) / 2 + u * u * x1;
       const y = (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * ((y0 + y1) / 2 + 8) + u * u * y1;
@@ -1020,6 +1020,10 @@ export function createTownWorld({ host, onOpen }) {
     // 깃발 줄(광장 — 돌 단계부터)
     if (ti >= 2) bunting(PLAZA.x - 62, PLAZA.y - 26, PLAZA.x + 62, PLAZA.y - 30, t);
     if (ti >= 3) bunting(PLAZA.x - 50, PLAZA.y + 30, PLAZA.x + 54, PLAZA.y + 26, t + 1);
+    if (st.gold) {   // 올 별3 보상: 광장을 가로지르는 황금 깃발 줄 + 반짝임
+      bunting(PLAZA.x - 70, PLAZA.y - 6, PLAZA.x + 70, PLAZA.y - 10, t + 2, true);
+      if (!reduce) for (let i = 0; i < 6; i++) { const a = t * 1.3 + i * 1.05, r = 0.5 + 0.5 * Math.sin(a * 2.1); g.fillStyle = `rgba(255, 236, 140, ${0.35 + 0.5 * r})`; g.fillRect(PLAZA.x - 60 + i * 24 + Math.sin(a) * 4, PLAZA.y - 30 + Math.cos(a * 0.8) * 6, 1.5, 1.5); }
+    }
   }
   function drawBubble(t) {
     if (!bubble) return;

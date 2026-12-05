@@ -702,7 +702,9 @@ test('단계 해금(store.endlessUnlocks): 1회차 엔딩 → 1, + 무한모드 
     [{ ...ended1, endless: { best: 12, kings: 4 } }, 3, { unl: 3, flame: false, relics: openK(4), next: nextK(4) }],
     [{ ...ended1, endless: { best: 30, kings: 9 } }, 3, { unl: 3, flame: false, relics: R.RELIC_IDS, next: null }],
     // 2회차 엔딩: 화염병(무한모드 기록과 상관없이)
-    [{ ...ended2 }, 2, { unl: 1, flame: true, relics: [], next: { unl: 2, best: 2 } }],
+    // 2회차 엔딩 = 2회차 장 끝을 모두 지났다(STORY.md 9절 — 1장 끝 2단계, 3장 끝 3단계)
+    [{ ...ended2 }, 2, { unl: 2, flame: true, relics: [], next: null }],
+    [{ ...ended2 }, 3, { unl: 3, flame: true, relics: openK(0), next: nextK(0) }],
     [{ ...ended2, endless: { best: 6, kings: 5 } }, 5, { unl: 3, flame: true, relics: openK(5), next: nextK(5) }],
   ];
   for (const [o, m, want] of cases) {
@@ -2901,7 +2903,7 @@ test('저장: 엔드게임 필드는 더하기만 — 옛 저장(L60 이하·L60
   // 무한모드 해금 단계(단계 해금 기획서 1절): 1회차 엔딩을 봤으면 1단계(보스 뒤 3택 1) — 새 진행 화폐 없이 이미 저장하는 것으로 센다
   assert.equal(S.endlessStage(a), 0, '엔딩 전');
   assert.equal(S.endlessStage(b), 1, '1회차 엔딩 뒤');
-  assert.equal(S.endlessStage(round, C.CARD.stageMax), 1);
+  assert.equal(S.endlessStage(round, C.CARD.stageMax), 2, '2회차 1장 끝(L10)을 깼다 — STORY.md 9절 장 끝 해금(먼저 닿는 쪽)');
   assert.equal(S.endlessStage(b, 0), 0, '만든 단계(stageMax)를 넘지 않는다');
   assert.equal(S.endlessStage(c), 0);
 });
@@ -4564,7 +4566,7 @@ test('24절 — 새 탄 셋(개편 판만): 전격은 옆 좀비로 튀고(Lv5 �
   // 화면: 출격 탄종 화면은 일곱(새 탄은 '무한모드 전용'), 캠페인 출격은 보통탄
   const fs = require_('node:fs');
   const main = fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8');
-  assert.match(main, /return id && ammoOpen\(id, totalStars\(data\)\) && \(endless \|\| !AMMO\[id\]\.b2\) \? id : '';/);
+  assert.match(main, /return id && ammoOpenFor\(data, id\) && \(endless \|\| !AMMO\[id\]\.b2\) \? id : '';/);   // 별 또는 2회차 장 끝(store.ammoOpenFor)
   assert.match(main, /run\.ammo = ammoForRun\(true\);/);
 });
 test('20절 — 보스 패턴의 규칙: 넓은 내려찍기는 가장자리 한 칸만 남기고 예고가 더 길다 · 연속 내려찍기는 곧바로 지금 선 칸을 한 번 더 · 독침 세례는 보스 독침(병력의 hit만) · 돌진은 겨눈 뒤 다가온다 · 좀비 장벽은 빈틈 하나 난 줄. 처음 쓸 때 한 번 알린다', () => {
@@ -5785,7 +5787,7 @@ test('56절 — 보리(개편 판): 응급 간호는 게이트 밖 모든 손실
   assert.equal(C.rerollBase(s), R.BUILD.reroll);
 });
 
-test('57절 · 57.7 — 상한 단계: 1회차는 진행에 따라(10단계 · Lv5), 2회차가 열리면 진행 조건 없이 20단계 · Lv7, 2회차 엔딩 · 올 별3이 한 칸씩(+5단계 · +1레벨) — 둘 다면 최종 30단계 · Lv9(그 위로는 안 오른다)', async () => {
+test('57절 · 57.7 — 상한 단계: 1회차는 진행에 따라(10단계 · Lv5), 2회차가 열리면 진행 조건 없이 20단계 · Lv7, 2회차 엔딩 · 무한모드 첫 대왕이 한 칸씩(+5단계 · +1레벨) — 둘 다면 최종 30단계 · Lv9(그 위로는 안 오른다). 올 별3은 상한 대신 펫 알 · 황금 장식(v2.84)', async () => {
   const fs = await import('node:fs');
   const all3 = () => { const o = {}; for (let L = 1; L <= S.CYCLE_LEVELS; L++) o[L] = 3; return o; };
   const d = S.normalize(S.defaults());
@@ -5795,27 +5797,36 @@ test('57절 · 57.7 — 상한 단계: 1회차는 진행에 따라(10단계 · L
   assert.deepEqual([R.CAPS.upgOpen, R.CAPS.upgStep, R.CAPS.upgFinal, R.CAPS.heroOpen, R.CAPS.heroStep, R.CAPS.heroFinal], [20, 5, 30, 7, 1, 9]);
   assert.deepEqual([2, 3, 4].map(S.upgMaxAt), [20, 25, 30]);
   assert.deepEqual([2, 3, 4].map(S.heroMaxAt), [7, 8, 9]);
-  // 1회차 올 별3만으로는 1회차 동안 단계 1, 엔딩하면 2 + 올 별3 한 칸 = 3
+  // 올 별3은 상한을 올리지 않는다 — 1회차 올 별3 + 엔딩 = 2
   d.stars = all3();
   assert.ok(S.allStars(d) && !S.finalOpen(d));
-  assert.equal(S.capStage(d), 1, '엔딩 전에는 올 별3이어도 1회차 상한');
+  assert.equal(S.capStage(d), 1);
   d.maxL = S.CYCLE_LEVELS + 1;
-  assert.equal(S.capStage(S.normalize(d)), 3, '1회차 올 별3 + 엔딩 = 25단계 · Lv8');
-  // 1회차 엔딩(별 모자람) → 2: 2회차 L1 진행만으로 20 · Lv7
+  assert.equal(S.capStage(S.normalize(d)), 2, '올 별3은 상한 칸이 아니다');
+  // 올 별3 보상: 펫 알 셋 · 황금 장식(tips.gold) — 한 번만
+  const gd = S.normalize(d);
+  const eggs = gd.pets.eggs | 0;
+  assert.equal(S.allStarsGift(gd), true);
+  assert.equal(gd.pets.eggs, eggs + S.ALL_STARS_EGGS);
+  assert.equal(gd.tips.gold, 1);
+  assert.equal(S.allStarsGift(gd), false, '한 번만');
+  assert.equal(S.allStarsGift(S.normalize(S.defaults())), false, '올 별3이 아니면 없다');
+  // 1회차 엔딩 → 2: 2회차 L1 진행만으로 20 · Lv7
   const e = S.normalize({ ...S.defaults(), maxL: S.CYCLE_LEVELS + 1, stars: { 1: 3, 2: 2 } });
   assert.equal(S.endedCycles(e), 1);
   assert.equal(S.capStage(e), 2);
-  // 2회차 올 별3(엔딩 전) → 3
-  const f = S.normalize({ ...S.defaults(), maxL: S.CYCLE_LEVELS + 1, cycle: 2, cyc: { 2: { maxL: S.CYCLE_LEVELS, cur: S.CYCLE_LEVELS, stars: all3(), best: {}, fails: {} } } });
-  assert.equal(S.endedCycles(f), 1);
-  assert.ok(S.allStars(f) && !S.end2Done(f));
-  assert.equal(S.capStage(f), 3, '2회차 올 별3 한 칸');
-  // 2회차 엔딩만 → 3, 엔딩 + 올 별3 → 4(최종)
-  const g = S.normalize({ ...S.defaults(), maxL: S.CYCLE_LEVELS + 1, cycle: 3, cyc: { 2: { maxL: S.CYCLE_LEVELS + 1, cur: S.CYCLE_LEVELS, stars: {}, best: {}, fails: {} } } });
+  // 무한모드 첫 대왕(보스 6) → 3
+  const f = S.normalize({ ...e, endless: { ...e.endless, best: S.ENDLESS_KING - 1 } });
+  assert.equal(S.capStage(f), 2);
+  f.endless.best = S.ENDLESS_KING;
+  assert.ok(S.endlessKing(f) && !S.end2Done(f));
+  assert.equal(S.capStage(f), 3, '무한모드 첫 대왕 한 칸');
+  // 2회차 엔딩만 → 3, 엔딩 + 무한모드 첫 대왕 → 4(최종)
+  const g = S.normalize({ ...S.defaults(), maxL: S.CYCLE_LEVELS + 1, stars: all3(), cycle: 3, cyc: { 2: { maxL: S.CYCLE_LEVELS + 1, cur: S.CYCLE_LEVELS, stars: {}, best: {}, fails: {} } } });
   assert.equal(S.endedCycles(g), 2);
   assert.ok(S.end2Done(g) && !S.finalOpen(g));
-  assert.equal(S.capStage(g), 3, '2회차 엔딩 한 칸');
-  const h = S.normalize({ ...S.defaults(), maxL: S.CYCLE_LEVELS + 1, stars: all3(), cycle: 3, cyc: { 2: { maxL: S.CYCLE_LEVELS + 1, cur: S.CYCLE_LEVELS, stars: {}, best: {}, fails: {} } } });
+  assert.equal(S.capStage(g), 3, '2회차 엔딩 한 칸(올 별3이어도)');
+  const h = S.normalize({ ...g, endless: { ...g.endless, best: 9 } });
   assert.ok(S.finalOpen(h));
   assert.equal(S.capStage(h), 4, '둘 다 = 최종');
   assert.equal(S.upgMaxAt(S.capStage(h)), R.CAPS.upgFinal);
@@ -5834,7 +5845,7 @@ test('57절 · 57.7 — 상한 단계: 1회차는 진행에 따라(10단계 · L
   assert.ok(/upgInfo[\s\S]{0,200}upgState\(data/.test(main) && /heroLimit[\s\S]{0,200}heroLimitOf\(data\)/.test(main), '화면은 상한을 town.js에서 읽는다');
   assert.ok(/function upgState[\s\S]{0,200}capStage\(d\)/.test(townSrc) && /function heroLimitOf[\s\S]{0,200}capStage\(d\)/.test(townSrc), '상한은 capStage로');
   assert.ok(!main.includes('HERO_LV_PER_CYCLE'), '회차마다 +2 글이 남지 않는다');
-  assert.ok(main.includes('nextCapText') && main.includes('올 별3!') && main.includes('2회차 엔딩 보상'), '다음 단계 조건 · 결과 · 엔딩 화면 글');
+  assert.ok(main.includes('nextCapText') && main.includes('첫 대왕!') && main.includes('올 별3!') && main.includes('2회차 엔딩 보상'), '다음 단계 조건 · 결과(무한모드 첫 대왕 · 올 별3) · 엔딩 화면 글');
 });
 
 test('57.6절 — 방역이 막는 독안개: 안개는 화면에 깔리고(쌓인 단계 mutRaw로 그린다) 병력은 받는 단계(mutLv)만큼만 준다 — 1단계는 안 줄고 2단계는 1단계 몫', async () => {
