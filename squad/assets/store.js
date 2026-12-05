@@ -50,7 +50,8 @@ export function defaults() {
     call: { pity: 0, pick: 0, packDay: -1, packN: 0 },   // 무전탑: 천장 셈 · 고르는 신호(아직 안 준 것) · 부품 꾸러미를 산 날 · 그날 산 수
     /* 밤 행렬 · 수비대(STORY.md 7 · 11절 — PLAN.md 단계 5): guard는 첫 경보에 생긴다(guard.syncRaid — 그 전에는 null). 수비대는 줄지 않는다 */
     guard: null,                     // { n 병력, hurt 다친 수, heal 낫기까지 출격 수, gun · armor 공용 장비 단계, units [{ id, cls, grade, lv, xp, kit, hurt }], kits, bp 설계도, open 열린 병과, uid }
-    raid: { c: 1, done: {}, rec: {}, coin: [], woke: 0 },   // 이번 회차의 행렬(done: 경보 레벨 → 'direct' | 'pass'), 기록(rec — 회차를 넘어 남는다), 최근 캠페인 정산(B), 행렬에서 깨운 주민
+    raid: { c: 1, done: {}, rec: {}, coin: [], woke: 0, pend: [], news: [] },   // 이번 회차의 행렬(done: 경보 레벨 → 'direct' | 'auto' | 'hire' | 'pass' | 'lost'), 기록(rec — 회차를 넘어 남는다), 최근 캠페인 정산(B), 행렬에서 깨운 주민, 단계 6: pend 정리할 지나간 행렬 [{ c, k }] · news 정리 소식(화면이 보이고 지운다)
+    fort: { fac: {}, scar: [], sleep: 0, fixed: {} },   // 방어 시설(STORY.md 7.4 · 7.8 — 단계 6): 시설id → 단계, 침식 흔적(시설id), 잠든 주민 수, 고친 자리(판자 그림), gift(감시탑을 받았다)
     supply: { men: false, legend: false, revive: false, relic: '' },   // 무한모드 출격 보급품(ENDGAME.md 27절): 다음 출격에 살 것 — 출격하는 순간 코인을 내고 비운다           // 총 종류(ENDGAME.md 21절 — 무한모드 개편 판): 출격 때 들고 갈 총. 열림은 탄종처럼 모은 별로 센다
   };
 }
@@ -247,6 +248,7 @@ export function normalize(o) {
   out.town = { ...tw, day: clampInt(tw.day, 0, 1e9) };
   out.guard = fixGuard(o.guard);
   out.raid = fixRaid(o.raid);
+  out.fort = fixFort(o.fort);
   return out;
 }
 
@@ -272,6 +274,7 @@ function fixGuard(g) {
     gun: clampInt(g.gun, 1, 10), armor: clampInt(g.armor, 1, 10), units, kits: cnt(g.kits), bp,
     open: (Array.isArray(g.open) ? g.open : []).filter((c, i, l) => GUARD_CLS.includes(c) && l.indexOf(c) === i),
     uid: Math.max(clampInt(g.uid, 0, 1e6), units.length),
+    ...(g.train != null ? { train: clampInt(g.train, 0, 1e9) } : {}),
   };
 }
 function fixRaid(r) {
@@ -289,7 +292,22 @@ function fixRaid(r) {
     ...o, c: clampInt(o.c, 1, 1e4), done, rec,
     coin: (Array.isArray(o.coin) ? o.coin : []).map((x) => Math.floor(num(x))).filter((x) => x > 0).slice(-5),
     woke: Math.max(0, Math.floor(num(o.woke))),
+    pend: (Array.isArray(o.pend) ? o.pend : []).filter((x) => x && typeof x === 'object').map((x) => ({ c: clampInt(x.c, 1, 1e4), k: clampInt(x.k, 1, 12) })).slice(0, 24),
+    news: (Array.isArray(o.news) ? o.news : []).filter((x) => x && typeof x === 'object').slice(-6),
   };
+}
+
+/* 방어 시설 · 지면(단계 6): 아는 시설만 · 단계 1~3, 흔적은 지은 시설만(겹치지 않게), 잠든 주민 0 이상 정수 — 더 새 탭이 더한 칸은 그대로 */
+export const FORT_IDS = ['barricade', 'tower', 'lamp', 'bell', 'magazine', 'infirmary'];
+function fixFort(f) {
+  const o = f && typeof f === 'object' && !Array.isArray(f) ? f : {};
+  const fac = {}, fixed = {};
+  if (o.fac && typeof o.fac === 'object') for (const id of FORT_IDS) { const v = clampInt(o.fac[id], 0, 3); if (v) fac[id] = v; }
+  if (o.fixed && typeof o.fixed === 'object') for (const id of FORT_IDS) if (o.fixed[id]) fixed[id] = 1;
+  const scar = (Array.isArray(o.scar) ? o.scar : []).filter((id, i, l) => fac[id] && l.indexOf(id) === i);
+  const out = { ...o, fac, scar, sleep: Math.max(0, Math.floor(num(o.sleep))), fixed };
+  if (o.gift) out.gift = 1; else delete out.gift;
+  return out;
 }
 
 /* 동료 옮기기(STORY.md 4.7): mates가 없는 저장만 한 번 — 영웅 레벨 그대로 · 1성, 펫 성 = ⌈Lv/2⌉ · 신호 = 조각, 알 하나 = 부품 CALL.egg,

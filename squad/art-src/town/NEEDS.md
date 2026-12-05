@@ -29,6 +29,18 @@
 다른 AI에 줄 말(예):
 > pixel art, 3/4 top-down view like a strategy game town, post-apocalyptic survivor base, the same building in 4 upgrade stages from left to right (tent camp, wooden, stone, steel fortress), each stage larger, thick dark outline, light from top-left, plain flat white background, no ground tile under buildings, no text, wide spacing between buildings — **[훈련소 / 보급창 / 동료 숙소 설명]**
 
+## 우선순위 1.5 — 방어 시설(단계 6 — 새 건물) · 덩굴 · 판자
+
+지금 방어 시설(`SPOTS.fort` — 마을 왼쪽 아래, 문 마디 `f1`)은 코드 도트(`towerW` · `towerS` · `towerX` 망루 + 모래주머니 · 탐조등 · 드럼통)로 메웠다. 침식 흔적(보랏빛 덩굴) · 고친 자리(판자 · 반창고) · 잠든 주민(Zzz)도 `townworld.js`의 `marks()`가 코드로 그린다.
+
+| 파일 이름 | 무엇 | 내용 |
+| --- | --- | --- |
+| `fort.webp` | 방어 시설 네 단계 | 모래주머니 초소 + 나무 망대 → 나무 망루 + 탐조등 + 바리케이드 → 돌 보루 + 종탑 + 탄약 창고 → 강철 방어 거점(망루 · 탐조등 탑 · 종 · 적십자 천막) |
+| `marks.webp` | 덧그림 조각 | 건물에 감기는 보랏빛 덩굴 2~3종(작게 · 크게), 판자 덧댄 자국 · 반창고(X자) 2종, 'Zzz' 말풍선 없는 졸린 주민 1~2명 |
+
+- 덧그림 조각은 **배경 없이 따로따로**(건물 위에 얹는다). 덩굴은 아래쪽이 땅에 닿게.
+- 다른 AI에 줄 말(예): > pixel art, 3/4 top-down, post-apocalyptic survivor base defense post in 4 upgrade stages left to right (sandbag outpost with wooden lookout, wooden watchtower with searchlight and barricades, stone bastion with bell tower and ammo shed, steel fortified post with searchlight tower), each stage larger, thick dark outline, light from top-left, plain flat white background, no text, wide spacing
+
 ## 우선순위 2 — 주민 걷기 시트
 
 지금 주민은 한 장짜리 그림이 위아래로 통통 튄다(걷는 다리가 없다).

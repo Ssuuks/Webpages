@@ -138,10 +138,12 @@ test('새 일 점: 살 수 있는 강화 · 합류 영웅 · 호출할 부품 ·
   assert.equal(T.townDots(r, { petOpen: true }).radio, false);
 });
 
-test('건물 일곱 칸은 지금 화면을 그대로 연다(새 열림 조건 없음) · 단계 5의 수비대 막사가 여덟째', () => {
-  assert.deepEqual(T.BUILDINGS.map((b) => b.id), ['hq', 'camp', 'forge', 'depot', 'lodge', 'armory', 'radio', 'guard']);
+test('건물 일곱 칸은 지금 화면을 그대로 연다(새 열림 조건 없음) · 단계 5의 수비대 막사가 여덟째 · 단계 6의 방어 시설이 아홉째', () => {
+  assert.deepEqual(T.BUILDINGS.map((b) => b.id), ['hq', 'camp', 'forge', 'depot', 'lodge', 'armory', 'radio', 'guard', 'fort']);
   const opens = new Set(T.BUILDINGS.map((b) => b.opens));
-  assert.deepEqual([...opens].sort(), ['guard', 'hero', 'levels', 'pet', 'upg']);
+  assert.deepEqual([...opens].sort(), ['fort', 'guard', 'hero', 'levels', 'pet', 'upg']);
+  assert.equal(T.townDots(S.defaults(), { fortDot: true }).fort, true);
+  assert.equal(T.townDots(S.defaults(), {}).fort, false);
   // 수비대 막사의 점: 밤 행렬이 와 있을 때(main.js가 guard.js로 셈해 flags로 넘긴다)
   assert.equal(T.townDots(S.defaults(), { guardDot: true }).guard, true);
   assert.equal(T.townDots(S.defaults(), {}).guard, false);

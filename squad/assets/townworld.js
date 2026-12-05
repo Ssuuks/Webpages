@@ -30,6 +30,7 @@ export const NODES = {
   r5: [172, 666], r6: [136, 720], r7: [104, 776], d1: [214, 814], d2: [180, 842],
   y1: [440, 600], y2: [492, 600],
   g1: [330, 868],   // 수비대 막사 문(단계 5)
+  f1: [234, 870],   // 방어 시설 문(단계 6)
 };
 /* 길: 지나는 마디, 너비, 종류(main 큰길 · lane 골목길 · alley 샛길), 생기는 단계 */
 export const ROADS = [
@@ -43,6 +44,7 @@ export const ROADS = [
   { a: ['m5', 'n1', 'e4'], w: 7, kind: 'alley', from: 2 },
   { a: ['e2', 'y1', 'y2'], w: 8, kind: 'alley', from: 0 },
   { a: ['m1', 'g1'], w: 8, kind: 'alley', from: 0 },   // 성문 옆 수비대 막사(단계 5)
+  { a: ['m1', 'f1'], w: 8, kind: 'alley', from: 0 },   // 성문 서쪽 방어 시설(단계 6)
 ];
 /* 광장(모양은 타원 + 굽을 때 흔들림) */
 export const PLAZA = { x: 272, y: 608, rx: 66, ry: 40 };
@@ -64,6 +66,7 @@ export const SPOTS = {
   lodge: { x: 128, y: 570, door: 'r2' },
   depot: { x: 168, y: 840, door: 'd2' },
   guard: { x: 382, y: 864, door: 'g1' },   // 수비대 막사(단계 5): 성문 옆 — 밤 행렬이 오는 쪽
+  fort: { x: 196, y: 880, door: 'f1' },    // 방어 시설(단계 6): 성문 서쪽 — 안전모의 공작소 · 시설 칸
 };
 /* 단계마다 모습: [그림, dx, dy, 배율, 뒤집기] — 첫째가 몸채. 'p:'로 시작하면 코드 도트(townprops.js), 아니면 AI 아틀라스 */
 const P = (s, dx = 0, dy = 0, k = 1, flip = 0) => [s, dx, dy, k, flip];
@@ -99,6 +102,13 @@ export const LOOKS = {
     [P('p:hut2', 0, 0, 1.55), P('sandbag', -52, 4, 0.55), P('p:towerW', 48, 0, 1.1)],
     [P('p:cottage2', 0, 0, 1.45), P('sandbag', -56, 4, 0.6), P('p:towerS', 52, 0, 1.1), P('p:searchlight', 62, 2)],
     [P('p:cottage2', 0, 0, 1.55), P('sandbag', -58, 4, 0.62), P('p:towerS', 56, 0, 1.2), P('p:searchlight', 68, 2), P('p:barrel', -30, 8)],
+  ],
+  // 방어 시설(단계 6): 아틀라스 그림이 아직 없어 코드 도트(townprops.js)로 — 망루 · 모래주머니 · 탐조등(art-src/town/NEEDS.md에 주문)
+  fort: [
+    [P('p:towerW', 0, 0, 1.25), P('sandbag', -34, 4, 0.55), P('p:barrel', 30, 6)],
+    [P('p:towerW', 0, 0, 1.4), P('sandbag', -38, 4, 0.6), P('sandbag', 38, 4, 0.6, 1)],
+    [P('p:towerS', 0, 0, 1.3), P('sandbag', -40, 4, 0.6), P('p:searchlight', 34, 2)],
+    [P('p:towerX', 0, 0, 1.35), P('sandbag', -44, 4, 0.62), P('p:searchlight', 38, 2), P('p:barrel', -26, 10)],
   ],
   lodge: [
     [P('p:tentS', -14, 0, 1.5), P('p:tent', 34, -6, 1.1)],
@@ -172,7 +182,7 @@ export const PLACES = [
   { s: 'p:signpost', x: 330, y: 924, to: 1 },
   // 피난 캠프: 빈자리를 메운 천막 · 화덕 · 고물 더미(사람이 몰려 사는 느낌)
   { s: 'p:tentS', x: 130, y: 380, to: 0 }, { s: 'p:tent', x: 420, y: 340, to: 0, flip: 1 }, { s: 'p:tent', x: 160, y: 566, to: 0 },
-  { s: 'p:tentS', x: 470, y: 724, to: 0, flip: 1 }, { s: 'p:tent', x: 226, y: 878, to: 0 }, { s: 'p:tentS', x: 92, y: 760, to: 0 },
+  { s: 'p:tentS', x: 470, y: 724, to: 0, flip: 1 }, { s: 'p:tent', x: 452, y: 884, to: 0 }, { s: 'p:tentS', x: 92, y: 760, to: 0 },
   { s: 'p:fireRing', x: 430, y: 372, to: 0, flat: 1 }, { s: 'p:pot', x: 436, y: 370, to: 0 }, { s: 'p:pot2', x: 106, y: 600, to: 0 },
   { s: 'p:laundry1', x: 196, y: 404, to: 0 }, { s: 'p:cartW', x: 474, y: 470, to: 0, flip: 1 }, { s: 'p:sacks', x: 452, y: 478, to: 0 },
   { s: 'sandbag', x: 86, y: 322, k: 0.6, to: 0 }, { s: 'sandbag', x: 478, y: 310, k: 0.6, flip: 1, to: 0 }, { s: 'p:wreck', x: 524, y: 520, to: 0 },
@@ -924,6 +934,7 @@ export function createTownWorld({ host, onOpen }) {
           const [w] = sizeOf(s);
           if (i === 0) shadow(sp.x + dx, sp.y + dy, w * k * 0.9, 0.24);
           draw(s, sp.x + dx, sp.y + dy, k, flip, locked ? 0.5 : 1);
+          if (i === 0 && !locked) marks(id, sp.x + dx, sp.y + dy, w * k, t);
         } });
       });
     }
@@ -949,6 +960,35 @@ export function createTownWorld({ host, onOpen }) {
     for (const z of zombies) out.push({ y: z.y, f: () => { const c = zombieCanvas(Math.floor(z.f) % 4); if (c) { g.globalAlpha = 0.85; canvasDraw(c, z.x, z.y, 1, 0, 0.85); g.globalAlpha = 1; } } });
     out.sort((p, q) => p.y - q.y);
     return out;
+  }
+  /* 단계 6: 침식 흔적(보랏빛 덩굴) · 고친 자리(판자 · 반창고) · 잠든 주민(Zzz) — 건물 몸채 위에 */
+  function marks(id, x, y, w, t) {
+    const fixed = st.fixed && st.fixed[id], scar = st.scar && st.scar[id], sleep = st.sleep && st.sleep[id];
+    if (!fixed && !scar && !sleep) return;
+    const r = rng(id.length * 31 + 5);
+    if (fixed) {   // 판자 두 장 · 반창고
+      g.fillStyle = '#B98A55'; g.fillRect(Math.round(x - w * 0.3), Math.round(y - 14), 10, 3); g.fillRect(Math.round(x - w * 0.3) + 2, Math.round(y - 19), 10, 3);
+      g.fillStyle = '#5A3D22'; g.fillRect(Math.round(x - w * 0.3) + 1, Math.round(y - 13), 1, 1); g.fillRect(Math.round(x - w * 0.3) + 8, Math.round(y - 18), 1, 1);
+      g.fillStyle = '#F4D7B5'; g.fillRect(Math.round(x + w * 0.22), Math.round(y - 26), 7, 3); g.fillStyle = '#E8A0A0'; g.fillRect(Math.round(x + w * 0.22) + 3, Math.round(y - 26), 1, 3);
+    }
+    if (scar) {   // 땅에서 감아 오르는 덩굴 다섯 줄기 + 잎
+      for (let i = 0; i < 5; i++) {
+        let px = x - w * 0.42 + r() * w * 0.84, py = y;
+        const hgt = 18 + r() * 26;
+        for (let j = 0; j < hgt; j += 2) {
+          px += Math.sin((j + i * 7) * 0.35) * 0.9;
+          g.fillStyle = j % 6 === 0 ? '#C77DFF' : '#7B2FBE';
+          g.fillRect(Math.round(px), Math.round(py - j), 2, 2);
+          if (j % 8 === 4) { g.fillStyle = '#A35BE0'; g.fillRect(Math.round(px) + (i % 2 ? 2 : -3), Math.round(py - j), 3, 2); }
+        }
+      }
+    }
+    if (sleep) {   // 문 앞 Zzz
+      const bob = reduce ? 0 : Math.sin(t * 1.6) * 2;
+      g.fillStyle = '#E9D8FF';
+      const z = (zx, zy, s) => { g.fillRect(zx, zy, s, 1); g.fillRect(zx + s - 1 - Math.floor(s / 2), zy + Math.floor(s / 2), 1, 1); g.fillRect(zx, zy + s - 1, s, 1); };
+      z(Math.round(x + w * 0.32), Math.round(y - 30 + bob), 4); z(Math.round(x + w * 0.4), Math.round(y - 38 + bob), 5);
+    }
   }
   /* 불빛 · 연기 · 불똥 · 탐조등 */
   function effects(t) {

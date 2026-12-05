@@ -52,6 +52,14 @@ function subOf(d, id, flags) {
       const p = d.pets;
       return p.eggs > 0 ? `알 ${p.eggs}개!` : p.team.length > 1 ? `${PETS[p.team[0]].name} 외 ${p.team.length - 1}` : p.sel && PETS[p.sel] ? PETS[p.sel].name : '알에서 태어나요';
     }
+    case 'fort': {
+      if (!d.guard) return '첫 밤 행렬(레벨 5) 뒤에 열려요';
+      const f = d.fort || {};
+      if (f.scar && f.scar.length) return `침식 흔적 ${f.scar.length}곳 — 고쳐요`;
+      if (f.sleep > 0) return `잠든 주민 ${f.sleep}명`;
+      const n = Object.keys(f.fac || {}).length;
+      return n ? `시설 ${n}개` : '시설을 지어요';
+    }
     case 'guard': {
       const g = d.guard;
       if (!g || !(g.n > 0)) return '첫 밤 행렬(레벨 5) 뒤에 열려요';
@@ -100,7 +108,7 @@ export function createTownView({ root, host, onOpen }) {
     const dots = townDots(d, flags);
     for (const b of BUILDINGS) {
       const el = world.buttons.get(b.id);
-      const locked = (b.id === 'radio' && !flags.petOpen) || (b.id === 'guard' && !flags.guardOpen);
+      const locked = (b.id === 'radio' && !flags.petOpen) || ((b.id === 'guard' || b.id === 'fort') && !flags.guardOpen);
       const sub = subOf(d, b.id, flags);
       el.classList.toggle('locked', locked);
       el.disabled = locked;
@@ -109,7 +117,7 @@ export function createTownView({ root, host, onOpen }) {
       el.setAttribute('aria-label', `${b.name} — ${sub}${dots[b.id] ? ' · 새 일이 있어요' : ''}`);
     }
     tierNow = info.tier;
-    world.update({ ti: Math.max(0, TIER_ORDER.indexOf(info.tier)), phase: ph.id, pop: pop.total, locked: { radio: !flags.petOpen, guard: !flags.guardOpen }, mates: LEAD_IDS.filter((id) => heroLvOf(d, id) > 0) });
+    world.update({ ti: Math.max(0, TIER_ORDER.indexOf(info.tier)), phase: ph.id, pop: pop.total, locked: { radio: !flags.petOpen, guard: !flags.guardOpen, fort: !flags.guardOpen }, scar: { fort: !!(d.fort && d.fort.scar && d.fort.scar.length) }, fixed: { fort: !!(d.fort && d.fort.fixed && Object.keys(d.fort.fixed).length) }, sleep: { fort: d.fort ? d.fort.sleep | 0 : 0 }, mates: LEAD_IDS.filter((id) => heroLvOf(d, id) > 0) });
     return anyDot(dots);
   }
   return { render, prebake: () => prebake(tierNow), dotsOf: (d, flags) => townDots(d, flags), setActive: (on) => world.setActive(on) };
