@@ -5,6 +5,7 @@ import { createTownWorld, TIER_ORDER } from './townworld.js';
 import { HEROES, AMMO, LEAD_IDS } from './roster.js';
 import { heroLvOf, UPGRADES, prog, maxCycle } from './store.js';
 import { BUILDINGS, townPopInfo, townStageInfo, townDay, townDots, anyDot, nextStage, upgState, rescueOf, rescueTarget, dayPhase } from './town.js';
+import { hurtN } from './guard.js';
 
 const pad = (n) => String(n);
 /* 건물마다 한 줄 설명(무엇이 들어 있나) */
@@ -30,11 +31,13 @@ function subOf(d, id, flags) {
       if (f.scar && f.scar.length) return `침식 흔적 ${f.scar.length}곳 — 고쳐요`;
       if (f.sleep > 0) return `잠든 주민 ${f.sleep}명`;
       const n = Object.keys(f.fac || {}).length;
-      return n ? `시설 ${n}개` : '시설을 지어요';
+      return n ? `시설 ${n}개${Object.keys(f.fixed || {}).length ? ' · 복구됨' : ''}` : '시설을 지어요';
     }
     case 'guard': {
       const g = d.guard;
       if (!g || !(g.n > 0)) return '첫 밤 행렬(레벨 5) 뒤에 열려요';
+      const injured = hurtN(d);
+      if (injured) return `수비대 ${g.n}명 · 부상 ${injured}명`;
       return flags.guardDot ? '밤 행렬이 와요!' : `수비대 ${g.n}명 · 총 ${g.gun} · 방탄 ${g.armor}`;
     }
     default: return '';

@@ -1876,7 +1876,7 @@ export function createRenderer(cvs) {
     const pulse = (((time * (go ? 12 : 4)) | 0) & 1) ? 0.06 : 0;
     const zn = slamZone(band, radius(q.n));
     ctx.fillStyle = C.fill;
-    ctx.globalAlpha = (go ? 0.38 : 0.2) + pulse;
+    ctx.globalAlpha = (go ? 0.42 : 0.26) + pulse;
     groundQuad(zn.x0, zn.x1, q.z - 3.5, b.z - 0.5, 0.02);
     ctx.globalAlpha = 0.1;
     groundQuad(Math.max(zn.x0, band.x0 + 0.1), Math.min(zn.x1, band.x1 - 0.1), q.z - 3.5, b.z - 0.5, 0.021);
@@ -1884,10 +1884,14 @@ export function createRenderer(cvs) {
     groundQuad(zn.x0, zn.x1, q.z - 3.5, q.z - 3.5 + (b.z - q.z + 3) * k, 0.03);
     ctx.globalAlpha = 1;
     // 맞는 범위의 가장자리: 밝은 선(분대 중심이 이 선 밖이면 안전)
-    ctx.fillStyle = C.edge;
-    for (const xe of [zn.x0, zn.x1]) {
+    for (let inward = -1; inward <= 1; inward += 2) {
+      const xe = inward > 0 ? zn.x0 : zn.x1;
       if (Math.abs(xe) >= ROAD - 0.05) continue;
-      groundQuad(xe - 0.06, xe + 0.06, q.z - 3.5, b.z - 0.5, 0.035);
+      const dark = xe + inward * 0.24, light = xe + inward * 0.12;
+      ctx.fillStyle = OUT;
+      groundQuad(Math.min(xe, dark), Math.max(xe, dark), q.z - 3.5, b.z - 0.5, 0.035);
+      ctx.fillStyle = C.edge;
+      groundQuad(Math.min(xe, light), Math.max(xe, light), q.z - 3.5, b.z - 0.5, 0.036);
     }
     // 분대 쪽으로 행진하는 아래 화살표: 2px 두께의 V(팔 ~1.3u, 깊이 1.1u — 화면에서 납작해지지 않게) + 짙은 그림자 줄(V14). 돌진은 세 배 빠르게
     const xm = (band.x0 + band.x1) / 2, sp = C === BAND_COL.charge ? 18 : 6;
@@ -2131,12 +2135,15 @@ export function createRenderer(cvs) {
       ctx.fillRect(sx, sy, 1, 1);
     }
   }
-  /* 칸 글자 후보(원래 → '+' 뺀 것 → 'k'), 값마다 한 번만 만든다 */
+  /* 칸 글자 후보(부호가 있는 값 → 폭이 좁을 때 부호 없는 값), 값마다 한 번만 만든다 */
   function labelTexts(c) {
     const m = labelCache[c.op] || labelCache.add;
     let t = m.get(c.v);
     if (t === undefined) {
       t = compactTexts(c, []);
+      if (c.op === 'add' && c.v > 0) {
+        t.sort((a, b) => Number(b.startsWith('+')) - Number(a.startsWith('+')));
+      }
       if (m.size > 3000) m.clear();
       m.set(c.v, t);
     }
@@ -2146,7 +2153,7 @@ export function createRenderer(cvs) {
     if (!sel) return;
     selLbl.on = true; selLbl.x0 = x0; selLbl.y0 = y0; selLbl.x1 = x1; selLbl.y1 = y1;
   }
-  /* 칸 숫자: 판 폭에 맞는 가장 큰 글꼴. 좁으면 차례로 '+' 빼기 → 'k' → 작은 글꼴 → 판 전체 폭 → 외곽선 없는 촘촘한 글꼴,
+  /* 칸 숫자: 판 폭에 맞는 가장 큰 글꼴. 좁으면 작은 글꼴과 축약 숫자로 부호를 살린다.
      그래도 안 되면 ▲/▼만(먼 3칸 게이트가 빈 판으로 보이지 않게, V3·T3). 옆 칸 숫자와는 겹치지 않는다(R5) */
   function cellLabel(c, st, mx, my, pw, ph, sel) {
     const texts = labelTexts(c);
@@ -2189,28 +2196,21 @@ export function createRenderer(cvs) {
     }
     let size = '', scale = 1, t = txt;
     if (room >= 44 && ph >= 26 && font.measure(txt, 'big', 2) <= room) { size = 'big'; scale = 2; }
-    // '+'는 큰 글꼴로 '+N' 전체가 들어갈 때만 붙인다(그보다 좁으면 'N'·'Nk' — 파란 판과 ▲가 이미 '더하기').
-    // 다가오는 동안 'N' → '+N'으로 한 번만 바뀌고, '+'가 붙었다 떨어졌다 하지 않는다
-    const noPlus = c.op === 'add' && txt[0] === '+';
-    if (!size && room >= 15) {
-      for (let j = 0; j < texts.length && !size; j++) {
-        if (noPlus && texts[j][0] === '+') {
-          if (j === 0 && font.measure(txt, 'big', 1) <= room) { size = 'big'; t = txt; }
-          continue;
-        }
-        if (font.measure(texts[j], 'big', 1) <= room) { size = 'big'; t = texts[j]; }
-        else if (font.measure(texts[j], 'slim', 1) <= room) { size = 'slim'; t = texts[j]; }   // 가는 기호로 한 번 더
-      }
+    for (const candidate of texts) {
+      if (size) break;
+      if (room >= 15 && font.measure(candidate, 'big') <= room) size = 'big';
+      else if (room >= 15 && font.measure(candidate, 'slim') <= room) size = 'slim';
+      else if (ph >= 7 && font.measure(candidate, 'small') <= pw) size = 'small';
+      else if (ph >= 5 && font.measure(candidate, 'tight') <= pw) size = 'tight';
+      if (size) t = candidate;
     }
-    if (!size && ph >= 7) {
-      for (let j = 0; j < texts.length && !size; j++) if (!(noPlus && texts[j][0] === '+') && font.measure(texts[j], 'small') <= room + 2) { size = 'small'; t = texts[j]; }
-      // 판 전체 폭(기둥까지)을 쓴다
-      for (let j = 0; j < texts.length && !size; j++) if (!(noPlus && texts[j][0] === '+') && font.measure(texts[j], 'small') <= pw + 2) { size = 'small'; t = texts[j]; }
-    }
-    if (!size && ph >= 5) for (let j = 0; j < texts.length && !size; j++) if (!(noPlus && texts[j][0] === '+') && font.measure(texts[j], 'tight') <= pw) { size = 'tight'; t = texts[j]; }
     if (size) {
-      font.draw(ctx, t, mx, my, { size, scale, fill: '#FFFFFF', out: st.out });
       const lw = font.measure(t, size, scale), lh = font.height(size, scale);
+      if (scale === 2 && lw + 4 <= room && lh + 2 <= ph) {
+        ctx.fillStyle = st.out;
+        ctx.fillRect(Math.round(mx - lw / 2) - 2, Math.round(my - lh / 2), lw + 4, lh + 1);
+      }
+      font.draw(ctx, t, mx, my, { size, scale, fill: '#FFFFFF', out: st.out });
       const arw = st.arrow && (size === 'big' || size === 'slim') && ph > 22;
       if (arw) arrow(mx, my - (scale === 2 ? 14 : 9), st === PANEL.good);
       markSel(sel, mx - lw / 2, my - lh / 2 - (arw ? 6 : 0), mx + lw / 2, my + lh / 2);
@@ -3524,9 +3524,9 @@ export function createRenderer(cvs) {
     const x = Math.round(P.x - w / 2), y = Math.round(P.y - 20 - h / 2);
     const tierN = clamp(q.tier | 0, 0, WTIER.length - 1);   // 과부하 코일(유물)이면 4칸
     const top = tierN ? y - 5 : y;
-    // 게이트 앞에서는 35%로 흐리게, 고른 칸 숫자와 겹치면 아예 비켜 준다(반투명 상자가 숫자 위에 얼룩처럼 남지 않게, V7). 부드럽게 바뀐다
+    // 게이트 앞에서는 살짝 흐리게, 고른 칸 숫자와 겹치면 비켜 준다.
     let target = 1;
-    if (gateNear) target = selLbl.on && selLbl.x0 < x + w && selLbl.x1 > x && selLbl.y0 < y + h + 3 && selLbl.y1 > top ? 0 : 0.35;
+    if (gateNear) target = selLbl.on && selLbl.x0 < x + w && selLbl.x1 > x && selLbl.y0 < y + h + 3 && selLbl.y1 > top ? 0 : 0.66;
     pillA += (target - pillA) * Math.min(1, dt * 14);
     if (Math.abs(target - pillA) < 0.02) pillA = target;
     pill.on = true; pill.x0 = x; pill.x1 = x + w; pill.y0 = top; pill.y1 = y + h + 2;   // 안 그릴 때도 자리는 남긴다(떠오르는 숫자 기준)
@@ -3534,7 +3534,7 @@ export function createRenderer(cvs) {
     ctx.globalAlpha = pillA;
     ctx.fillStyle = OUT;
     ctx.fillRect(x + 2, y, w - 4, h); ctx.fillRect(x, y + 2, w, h - 4); ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
-    ctx.fillStyle = countTint > 0.1 ? '#2B5EB8' : countTint < -0.1 ? '#A92644' : '#3A3550';
+    ctx.fillStyle = countTint > 0.1 ? '#23488F' : countTint < -0.1 ? '#80223C' : '#2B253D';
     ctx.fillRect(x + 2, y + 1, w - 4, h - 2); ctx.fillRect(x + 1, y + 2, w - 2, h - 4);
     ctx.fillStyle = 'rgba(255,255,255,.22)';
     ctx.fillRect(x + 3, y + 2, w - 6, 1);

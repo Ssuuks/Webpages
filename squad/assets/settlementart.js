@@ -17,6 +17,14 @@ export const RAID_BACKDROP = './assets/town/story-procession.webp';
 export const RAID_GATES = './assets/town/scene-gates.webp';
 export const raidGateTile = (tier) => [tier * 224, 0, 224, 174];
 
+export function defenseBadge(state, label) {
+  const badge = document.createElement('span');
+  badge.className = 'defense-status';
+  badge.dataset.state = state;
+  badge.textContent = label;
+  return badge;
+}
+
 export function paintedPortrait(id, size, fallback) {
   const slot = PORTRAIT_SLOTS.indexOf(id);
   if (slot < 0) return fallback;

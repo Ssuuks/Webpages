@@ -542,6 +542,7 @@ const story = createStoryView({
 const raidView = createRaidView({
   data: () => data, save: () => save(data), sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
+  openFort: () => fortView.open('raid'),
   start: (level, st, meta) => startRaid(level, st, meta),
   fix: (st) => fortView.finish(st),
 });
@@ -1221,8 +1222,9 @@ function startRaid(level, st, meta) {
   tutorial = false;
   heroPickFromCard = false;
   $('tut').hidden = true;
-  $('hudLbl').textContent = '행렬';
-  $('hudL').textContent = meta.k;
+  $('hudLbl').textContent = meta.fix ? '복구 의뢰' : '행렬';
+  $('hudL').textContent = meta.fix ? '' : meta.k;
+  $('hudTime').hidden = true;
   $('bossBar').hidden = true;
   $('bossBar').classList.remove('rage');
   hideEta();
@@ -2891,11 +2893,14 @@ function updateTips(now) {
   showGuide(t.text, t.head || '안내', t.icon || '');
   void now;
 }
+function gateTip() {
+  if (!data.tips.pump) tip('gate', '큰 숫자 게이트로! 쏘면 숫자가 올라가요');
+}
 function watchTips() {
   const q = s.squad;
   for (const row of s.rows) {
     if (row.done || row.z - q.z > 34) continue;
-    tip('gate', '큰 숫자 게이트로! 쏘면 숫자가 올라가요');
+    gateTip();
     if (row.cells.some((c) => c.op === 'mul')) tip('mul', '×는 병력이 많을수록 유리해요');
     if (row.cells.some((c) => c.op === 'div')) tip('div', '÷2는 병력이 반으로 줄어요');
     if (row.cells.some((c) => c.op === 'unit')) tip('unitGate', '금색 게이트: 숫자만큼 병사가 늘고 특수병이 합류해요');
@@ -2928,7 +2933,7 @@ function handleEvents(ev) {
   for (const e of ev) {
     switch (e.t) {
       case 'shot': sfx.shot(s.squad.tier | 0); break;
-      case 'tick': sfx.gateTick(); tip('pump', '게이트를 쏘면 숫자가 올라가요!'); break;
+      case 'tick': sfx.gateTick(); gateTip(); break;
       case 'gate':
         if (e.after >= e.before) { sfx.gateGood(e.op === 'mul'); vibe(12); } else { sfx.gateBad(); vibe(35); }
         endTutorial();   // 첫 게이트를 지나면 손대지 않았어도 느린 진행을 끝낸다
@@ -3468,7 +3473,7 @@ function finish() {
   $('resHelp').dataset.n = helpN;
   $('resBackup').hidden = storageMode() === 'ok';
   $('resUpg').classList.toggle('glow', affordable);
-  $('hudCoins').textContent = compact(data.coins);
+  showHudCoins(data.coins);
   hudCache = '';
   markTownDot();
   show('scrResult');
@@ -3778,18 +3783,22 @@ function frame(now) {
 const idleState = { t: 0, L: 1, squad: { x: 0, z: 0, vz: 0, n: 0, tier: 0, sp: [] }, rows: [], props: [], saws: [], foes: [], spits: [], bullets: [], rockets: [], boss: null, hero: null, phase: 'run' };
 
 let hudCache = '';
+function showHudCoins(amount) {
+  $('hudCoins').textContent = compact(amount);
+  $('hudCoins').setAttribute('aria-label', `코인 ${amount.toLocaleString('ko')}`);
+}
 function updateHud() {
   const p = s.boss ? 1 : progress(s);
   $('hudBar').style.transform = `scaleX(${p})`;
-  const key = `${data.coins + s.stats.coins + (s.endless ? s.endless.bank : 0)}`;
-  if (key !== hudCache) { hudCache = key; $('hudCoins').textContent = key; }
+  const coins = data.coins + s.stats.coins + (s.endless ? s.endless.bank : 0);
+  if (coins !== hudCache) { hudCache = coins; showHudCoins(coins); }
   if (s.boss) { const k = `scaleX(${Math.max(0, s.boss.hp) / s.boss.max})`; $('bossFill').style.transform = k; $('bossGhost').style.transform = k; }
   if (mode === 'play') musicMood();
   updateEta();
   updateTime();
 }
 
-/* 보스전: 보스 막대 줄 끝에 '닿기까지 n초'(막대 앞의 '보스'와 이어 읽힌다 — 막대·특수병 칩·다가오는 보스를 가리지 않게).
+/* 보스전: 이름 옆에 '닿기까지 n초'(좁은 화면에서는 체력과 패턴을 다음 줄에 둔다).
    3초 이하면 빨갛게 깜빡이고, 맞붙으면 '맞붙었어요!' */
 let etaKey = '';
 function updateEta() {
