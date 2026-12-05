@@ -60,7 +60,7 @@ test('390×844 마을: 드래그 → 전체 보기 → 시설에서 건물 열�
       const overview = page.locator('#townOverview');
       await overview.click();
       await assert.equal(await overview.getAttribute('aria-pressed'), 'true');
-      await page.getByRole('button', { name: '시설' }).click();
+      await page.getByRole('button', { name: '시설', exact: true }).click();
       await page.locator('#townFacilities').waitFor({ state: 'visible' });
       await page.getByRole('button', { name: /훈련소|대장간|보급창|무기고|본부/ }).first().click();
       await page.getByRole('button', { name: '닫기' }).click();
