@@ -28,3 +28,70 @@ jobs:
         run: node --test squad/tests/sound.mjs
       - name: 마을(구조 · 단계 · 장면 표) 테스트
         run: node --test squad/tests/town.mjs
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 방어·수비대 테스트
+        run: node --test squad/tests/guard.mjs
+  defense:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 방어 시험
+        run: node --test squad/tests/defense.mjs
+  story:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 이야기 테스트
+        run: node --test squad/tests/story.mjs
+  mates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 동료 테스트
+        run: node --test squad/tests/mates.mjs
+  kits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 장비 테스트
+        run: node --test squad/tests/kits.mjs
+  learn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 학습 테스트
+        run: node --test squad/tests/learn.mjs
+  town-flow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright 설치
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: 마을 화면 흐름 테스트
+        run: node --test squad/tests/town-flow.mjs
