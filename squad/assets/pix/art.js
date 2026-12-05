@@ -749,6 +749,13 @@ export const HERO_ART = {
   mungchi: { back: 'hero_mungchi', portrait: 'face_mungchi', color: '#FF9F43', dark: '#B4561A' },
   bori: { back: 'hero_bori', portrait: 'face_bori', color: '#FF8FB8', dark: '#B03C70', band: '#D9558F' },   // band: 스킬 컷인 띠
   nabi: { back: 'hero_nabi', portrait: 'face_nabi', color: '#4FD1C5', dark: '#1F7A72' },
+  /* 단계 4: 고개 길의 여섯(색 = roster.js HEROES[id].color, dark = 이름표 · 컷인 그늘) */
+  fox: { back: 'hero_fox', portrait: 'face_fox', color: '#E8B86A', dark: '#8A5E2A' },
+  penguin: { back: 'hero_penguin', portrait: 'face_penguin', color: '#8FD3FF', dark: '#2B5E9A' },
+  cat: { back: 'hero_cat', portrait: 'face_cat', color: '#B9B4C8', dark: '#625C74' },
+  sprite: { back: 'hero_sprite', portrait: 'face_sprite', color: '#FF7A8A', dark: '#5E2248', band: '#B84A7E' },
+  newt: { back: 'hero_newt', portrait: 'face_newt', color: '#FF8A3C', dark: '#A84E12' },
+  puppy: { back: 'hero_puppy', portrait: 'face_puppy', color: '#FF9FD0', dark: '#B04A86', band: '#E070AE' },
 };
 
 /* 애니메이션 표(프레임 번호, 초당 프레임) */

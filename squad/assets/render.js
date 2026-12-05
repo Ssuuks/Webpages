@@ -37,7 +37,7 @@ export function shotAmmo(s) {
   if (fx) for (const a in AMMO_COL) if ((fx[a] | 0) > lv) { lv = fx[a] | 0; best = a; }
   return best;
 }
-const SKILL_LINE = { mungchi: '#FFD84A', bori: '#FF8FB8', nabi: '#7FF0E2' };   // 스킬 중 화면 가장자리 속도선
+const SKILL_LINE = { mungchi: '#FFD84A', bori: '#FF8FB8', nabi: '#7FF0E2', fox: '#FFB070', penguin: '#BFE8FF', cat: '#E6E0F4', sprite: '#F0A8C8', newt: '#FFC040', puppy: '#FFC8E8' };   // 스킬 중 화면 가장자리 속도선
 /* 충돌 크기 보기(?hitbox=1)의 색 — core.hitShapes가 돌려주는 모양 종류(k)마다 하나(tests/art.mjs가 장애물이 있는 판의 모든 k를 본다).
    분대(하늘색) · 적·톱날(분홍 타원) · 벽·장갑문·상자·철창(주황 선 — 분대 앞 끝이 닿는 순간 옆으로 겹치면) · 드럼통(빨간 선 — 닿으면 터진다, 분대는 안 다친다) ·
    폭발 반경(주황 원 — 가운데가 이 안인 좀비가 맞고, 이 원에 닿는 상자·철창이 부서진다) · 독침(연두) · 웅덩이(연보라) · 보스 몸통(노랑)·맞붙는 선(빨강) ·
@@ -1742,6 +1742,13 @@ export function createRenderer(cvs) {
           if (e.id === 'nabi') fx('glint', q.x + 0.22, 1.3, hz, 0.25);   // 총구
           break;
         }
+        /* 단계 4 고개 길 대장의 솜씨(판 안 글 없음 — 고리 · 반짝임만, 숫자는 늘 뜨는 +n · 피해 글자가 맡는다) */
+        case 'counter': ring(e.x, e.z, 0.2, 1.4, 0.25, '#FFB070', { thick: 2 }); burst(e.x, 1, e.z, 6, ['#FFB070', '#FFFFFF'], 2, 3); break;   // 모루 카운터: 튕겨 낸 자리
+        case 'shells': ring(e.x, e.z, 0.4, 4.2, e.T || 1, '#BFE8FF', { thick: 1 }); break;   // 방울 포격 요청: 떨어질 자리 표시
+        case 'paper': for (let k = 0; k < 6; k++) part(q.x + (Math.random() - 0.5) * 2, 1.4, q.z + 1, (Math.random() - 0.5) * 2, 2 + Math.random() * 2, 3, 0.8, k & 1 ? '#FFE070' : '#FFFFFF', 1, 0); break;   // 쪽지 일정 당기기: 종이가 앞 게이트로
+        case 'sale': burst(e.x, 1.5, e.z, 12, FX_COL.gold, 3, 4); break;   // 짤랑 떨이 세일: 앞에 놓인 할인 상자
+        case 'rope': ring(q.x, q.z, 0.3, R + 1, 0.3, '#D9B27A', { follow: 'sq', thick: 2 }); break;   // 이슬 끌어올려: 길의 것을 막았다
+        case 'song': part(q.x, 1.6, q.z, 0, 2, 0, 0.8, '#FFC040', 1, 0, 'star'); break;   // 영차 노동요: 특수병을 붙잡았다
         default:
       }
     }

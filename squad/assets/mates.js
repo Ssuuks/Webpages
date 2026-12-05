@@ -1,7 +1,7 @@
 /* 동료 · 덱 · 성 · 신호 · 공명 · 무전탑 호출(STORY.md 4 · 5 · 8.3 — PLAN.md 단계 3). DOM 없는 셈만 — 화면은 matesview.js.
    저장 칸: d.mates[id] = { lv, star, sig, res } · d.deck = { lead, sup } · d.parts · d.call = { pity, pick, packDay, packN } (store.js가 채운다).
    뽑기 난수는 판 밖(rnd 함수를 받는다) — 판의 결정성과 상관없다. 확률은 화면에 그대로 적는다 */
-import { MATES, MATE_IDS, HEROES, PETS, STAR_MAX, STAR_SIG, starPetLv, resCost, RES, CALL, matesEarned } from './roster.js';
+import { MATES, MATE_IDS, HEROES, PETS, STAR_MAX, STAR_SIG, STAR_TRAIT, starPetLv, resCost, RES, CALL, matesEarned } from './roster.js';
 import { heroLvOf, totalStars } from './store.js';
 
 export const mateOf = (d, id) => (d.mates && d.mates[id]) || null;
@@ -9,6 +9,8 @@ export const joined = (d, id) => !!mateOf(d, id);
 /* 지금 그 자리에 나갈 수 있나(키트가 있고 합류했다) — 대장은 레벨도 있어야 한다 */
 export const canLead = (d, id) => !!(MATES[id] && MATES[id].lead && HEROES[id] && joined(d, id) && heroLvOf(d, id) > 0);
 export const canSup = (d, id) => !!(MATES[id] && MATES[id].sup && PETS[id] && joined(d, id));
+/* 대장의 성 특성(단계 4 — core.heroStar와 같은 문턱): 3성 이상이면 그 성, 아니면 0(판에 필드가 안 생긴다) */
+export const leadStar = (d, id) => { const n = (mateOf(d, id) || {}).star | 0; return n >= STAR_TRAIT.first.star ? Math.min(STAR_MAX, n) : 0; };
 /* 지원 세기: 성 s = 펫 Lv 2s */
 export const supLv = (d, id) => starPetLv((mateOf(d, id) || {}).star || 1);
 

@@ -1,6 +1,6 @@
 /* 동료 숙소(scrHero) · 무전탑(scrPet) 화면(STORY.md 12절 · lore/SYSTEMS.md 3 · 8절 — PLAN.md 단계 3). 셈은 mates.js, 대사는 story.js.
    main.js는 ctx로 그리기 도구(얼굴 · 소리 · 알림 · 저장)만 넘긴다 — main.js를 키우지 않는다 */
-import { MATES, MATE_IDS, HEROES, PETS, CAPS, STAR_MAX, CALL, PET_SLOTS, heroCost } from './roster.js';
+import { MATES, MATE_IDS, HEROES, PETS, CAPS, STAR_MAX, STAR_TRAIT, CALL, PET_SLOTS, heroCost } from './roster.js';
 import { heroLvOf, addHeroLv } from './store.js';
 import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, stepUp, callOnce, callMany, givePick, callOdds, packLeft, buyPack, setLead, toggleSup, resPct } from './mates.js';
 import { MATE_LINES, RES_OPEN } from './story.js';
@@ -14,8 +14,7 @@ export function createMatesView(ctx) {
   let view = '';      // 숙소에서 보는 동료
   let radioView = ''; // 무전탑에서 보는 동료
   const D = () => ctx.data();
-  const PET_SCALE = { 1: 2, 2: 3, 3: 5 };   // 펫 얼굴은 그림이 작아 같은 칸에 한 단계 크게(옛 화면과 같게 — 단계 4의 얼굴 30×30 아홉이 오면 하나로)
-  const face = (id, scale) => (HEROES[id] ? ctx.faceEl(id, scale) : PETS[id] ? ctx.petFaceEl(id, PET_SCALE[scale] || scale) : el('span', 'fallback', '?'));
+  const face = (id, scale) => (HEROES[id] ? ctx.faceEl(id, scale) : el('span', 'fallback', '?'));   // 단계 4: 아홉 모두 30×30 얼굴
   const slots = () => (ctx.petOpen() ? D().pets.slots : 0);
   const done = () => { ctx.save(); ctx.renderTitle(); };
 
@@ -30,6 +29,12 @@ export function createMatesView(ctx) {
   /* 처음 받은 신호의 한 줄(호출 대사) */
   const firstLines = (ids) => ids.map((id) => `${MATES[id].name}: “${MATE_LINES[id].call}”`).join('\n');
 
+  /* 성 특성 한 줄(대장일 때 — 아홉 모두 같다): 닿은 것은 굵게 */
+  const traitLine = (st) => {
+    const F = STAR_TRAIT.first, Q = STAR_TRAIT.quick;
+    const a = `${F.star}성 첫 나팔(시작 게이지 ${Math.round(F.charge * 100)}%)`, b = `${Q.star}성 손발(스킬 대기 −${Math.round((1 - Q.cd) * 100)}%)`;
+    return `<small>성 특성 · ${st >= F.star ? `<b>${a}</b>` : a} · ${st >= Q.star ? `<b>${b}</b>` : b}</small>`;
+  };
   /* '대장일 때' · '지원일 때' 두 칸 */
   function roleBoxes(id, m) {
     const box = el('div', 'mate-roles');
@@ -39,14 +44,14 @@ export function createMatesView(ctx) {
     if (M.lead && H) {
       const lv = Math.max(1, heroLvOf(D(), id));
       lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>스킬 · ${H.skill.name}: ${H.skill.text(lv)}<br>패시브 · ${H.passive.name}: ${H.passive.text(lv)}` +
-        (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '') + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
-    } else lead.innerHTML = `<b>대장일 때</b>${M.soonLead} — 다음 업데이트에 와요`;
+        (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '') + `<br>${traitLine(m ? m.star : 1)}` + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
+    } else lead.innerHTML = '<b>대장일 때</b>—';
     const sup = el('div', 'skill-box');
     if (M.sup && P) {
       const lv = supLv(D(), id), st = m ? m.star : 1;
       sup.innerHTML = `<b>지원일 때 · ${dia(st)}</b>${P.fxName}: ${P.text(lv)}` + (st < STAR_MAX ? `<br><em>${st + 1}성: ${P.text(lv + 2)}</em>` : '') +
         `<br><small>“${P.line}” — 솜씨가 터지면 얼굴이 반짝여요</small>` + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
-    } else sup.innerHTML = `<b>지원일 때</b>${M.soonSup} — 다음 업데이트에 와요`;
+    } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;
   }

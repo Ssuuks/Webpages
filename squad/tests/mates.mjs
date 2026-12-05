@@ -78,12 +78,15 @@ test('새 저장 · 1회차 진행: 합류 조건대로(뭉치 L2 · 모루 L3 �
 
 test('한 덱에 같은 동료는 하나 · 지원은 열린 칸까지 · 대장은 대장 키트가 있는 동료만', () => {
   const d = S.normalize(oldSave());
-  assert.equal(M.setLead(d, 'fox'), false);   // 모루의 대장 키트는 단계 4
-  assert.equal(M.toggleSup(d, 'nabi', 2), false);   // 나비의 지원 솜씨도 단계 4
+  assert.deepEqual(d.deck, { lead: 'nabi', sup: ['fox', 'newt'] });
+  assert.equal(M.toggleSup(d, 'nabi', 2), false);   // 대장은 지원 칸에 못 든다
   assert.equal(M.toggleSup(d, 'penguin', 2), false);   // 칸이 찼다
-  assert.equal(M.toggleSup(d, 'fox', 2), true);   // 빼기
+  assert.equal(M.setLead(d, 'fox'), true);   // 단계 4: 모루도 대장 — 지원 칸에서 빠진다
+  assert.deepEqual(d.deck.sup, ['newt']);
   assert.equal(M.toggleSup(d, 'penguin', 2), true);
+  assert.equal(M.toggleSup(d, 'nabi', 2), false);   // 칸이 찼다(나비도 지원이 되지만)
   assert.deepEqual(d.deck.sup, ['newt', 'penguin']);
+  assert.equal(M.setLead(d, 'zzz'), false);
   assert.equal(M.setLead(d, 'bori'), true);
   assert.equal(d.heroes.sel, 'bori');   // 옛 칸에도 비친다
   // 저장에 같은 동료가 둘 들어 있어도 하나로

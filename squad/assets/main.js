@@ -17,13 +17,13 @@ import { saveRun, loadRun, clearRun, encodeBackup, decodeBackup } from './save.j
 import { PATCH } from './patch.js';
 import { upgState, heroLimitOf, bumpDay, rescueOf, rescueTarget, migrantsOf, townPop, townDots, anyDot, RESCUE } from './town.js';
 import { createTownView, rescueLine } from './townview.js';
-import { canSup, supLv, setLead, toggleSup, deckIds, resForRun, grantBoss, runSig, lapPick, sigLine, joinByProgress } from './mates.js';
+import { canSup, supLv, setLead, toggleSup, deckIds, resForRun, grantBoss, runSig, lapPick, sigLine, joinByProgress, leadStar } from './mates.js';
 import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { recordRoll } from './chronicle.js';
 import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
-import { HEROES, HERO_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, PET_IDS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
+import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, FX_NEW } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
@@ -456,7 +456,8 @@ function ownedHero(id) { return heroLvOf(data, id); }
 function heroForRun(L, cycle = 1) {
   const id = data.deck.lead;
   if ((cycle <= 1 && L < UNLOCK.hero) || !id || !ownedHero(id)) return null;
-  return { id, lv: ownedHero(id) };
+  const star = leadStar(data, id);   // 성 특성(단계 4 — 3성 이상만 판에 실린다)
+  return star ? { id, lv: ownedHero(id), star } : { id, lv: ownedHero(id) };
 }
 function faceEl(id, scale, cls = 'fallback') {
   try {
@@ -1382,17 +1383,17 @@ function renderLoad() {
   const endless = !!(run && run.mode === 'endless');
   const stars = totalStars(data);
   // 영웅
-  const heroes = HERO_IDS.filter((id) => ownedHero(id));
+  const heroes = LEAD_IDS.filter((id) => ownedHero(id));
   const heroOk = endless || runCycle > 1 || (run && run.L >= UNLOCK.hero);
   $('ldHeroWrap').hidden = !heroOk || !heroes.length;
   const hl = $('ldHero'); hl.textContent = '';
   for (const id of heroes) hl.appendChild(ldOpt(data.deck.lead === id, `${HEROES[id].name} Lv${ownedHero(id)}`, faceEl(id, 1), () => { setLead(data, id); }));
   // 지원(열린 칸만큼) — 성 ◆
-  const pets = petOpen() ? PET_IDS.filter((id) => canSup(data, id)) : [];
+  const pets = petOpen() ? SUP_IDS.filter((id) => canSup(data, id) && id !== data.deck.lead) : [];
   $('ldPetWrap').hidden = !pets.length;
   $('ldPetN').textContent = `${data.deck.sup.length}/${data.pets.slots}`;
   const pl = $('ldPet'); pl.textContent = '';
-  for (const id of pets) pl.appendChild(ldOpt(data.deck.sup.includes(id), `${PETS[id].name} ${'◆'.repeat(data.mates[id].star)}`, petFaceEl(id, 1), () => { if (!togglePet(id)) toast(`지원 칸은 ${data.pets.slots}칸이에요 — 하나를 빼고 넣어요`); }));
+  for (const id of pets) pl.appendChild(ldOpt(data.deck.sup.includes(id), `${PETS[id].name} ${'◆'.repeat(data.mates[id].star)}`, faceEl(id, 1), () => { if (!togglePet(id)) toast(`지원 칸은 ${data.pets.slots}칸이에요 — 하나를 빼고 넣어요`); }));
   // 탄종(캠페인 넷 · 무한모드 일곱)
   $('ldStars').textContent = `★ ${stars}`;
   const al = $('ldAmmo'); al.textContent = '';
@@ -1458,7 +1459,7 @@ function cardChip(hero, pet, heroOk) {
   const supN = endless && run.sup ? SUPPLY_IDS.filter((k) => run.sup[k]).length + (run.sup.relic ? 1 : 0) : 0;
   const parts = [hero ? `${HEROES[hero.id].name} Lv${hero.lv}` : '', pet ? PETS[pet.id].name : '', run.ammo ? AMMO[run.ammo].name : '', endless && run.gun && GUNS[run.gun] ? GUNS[run.gun].name : '', supN ? `보급 ${supN}` : '', endless && finSum() ? `최종 +${finSum()}` : ''].filter(Boolean);
   const stars = totalStars(data);
-  const any = (heroOk && HERO_IDS.some((id) => ownedHero(id))) || (petOpen() && PET_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpenOf(data, id)) || endless;
+  const any = (heroOk && LEAD_IDS.some((id) => ownedHero(id))) || (petOpen() && SUP_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpenOf(data, id)) || endless;
   chip.hidden = !any;
   if (!any) return;
   if (hero) chip.appendChild(faceEl(hero.id, 1));
@@ -3297,9 +3298,9 @@ function finish() {
   }
   // 진행으로 새 영웅이 합류했는지
   for (const id of heroesEarned(data.maxL, totalStars(data))) if (!data.heroes.lv[id]) data.heroes.lv[id] = 1;
-  const newMates = joinByProgress(data).filter((id) => !HEROES[id]);   // 단계 3: 동료 아홉의 합류(Lv1 · 1성). 고개 길 여섯의 합류 장면은 결과 화면 뒤에 나온다(story.playAfter — 단계 2)
+  const newMates = joinByProgress(data).filter((id) => !HERO_IDS.includes(id));   // 옛 영웅 셋은 '새 대장 합류' 줄로   // 단계 3: 동료 아홉의 합류(Lv1 · 1성). 고개 길 여섯의 합류 장면은 결과 화면 뒤에 나온다(story.playAfter — 단계 2)
   data.pets.slots = Math.max(data.pets.slots | 0, slotFloor(data));   // 2회차 장 끝에 열리는 지원 칸(먼저 닿는 쪽 — 코인으로 산 칸은 그대로)
-  if (!data.deck.lead) setLead(data, HERO_IDS.find((id) => ownedHero(id)) || '');
+  if (!data.deck.lead) setLead(data, LEAD_IDS.find((id) => ownedHero(id)) || '');
   const joined = HERO_IDS.filter((id) => ownedHero(id) && !before.has(id));
   // 모은 별로 새로 열린 탄종(한 번만 알린다)
   const starsNow = totalStars(data);

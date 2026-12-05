@@ -4,7 +4,7 @@
 import { rasterCanvas } from './pix/atlas.js';
 import { buildingRaster, TIER_IDS } from './pix/town.js';
 import { createTownWorld, TIER_ORDER } from './townworld.js';
-import { HEROES, PETS, AMMO, HERO_IDS } from './roster.js';
+import { HEROES, PETS, AMMO, LEAD_IDS } from './roster.js';
 import { heroLvOf, UPGRADES, prog, maxCycle } from './store.js';
 import { BUILDINGS, townPopInfo, townStageInfo, townDay, townDots, anyDot, nextStage, upgState, rescueOf, rescueTarget, dayPhase } from './town.js';
 
@@ -104,7 +104,7 @@ export function createTownView({ root, host, onOpen }) {
       el.setAttribute('aria-label', `${b.name} — ${sub}${dots[b.id] ? ' · 새 일이 있어요' : ''}`);
     }
     tierNow = info.tier;
-    world.update({ ti: Math.max(0, TIER_ORDER.indexOf(info.tier)), phase: ph.id, pop: pop.total, locked: { radio: !flags.petOpen }, mates: HERO_IDS.filter((id) => heroLvOf(d, id) > 0) });
+    world.update({ ti: Math.max(0, TIER_ORDER.indexOf(info.tier)), phase: ph.id, pop: pop.total, locked: { radio: !flags.petOpen }, mates: LEAD_IDS.filter((id) => heroLvOf(d, id) > 0) });
     return anyDot(dots);
   }
   return { render, prebake: () => prebake(tierNow), dotsOf: (d, flags) => townDots(d, flags), setActive: (on) => world.setActive(on) };

@@ -1,6 +1,6 @@
 /* 진행 저장 — 키는 'squad.v1' 그대로, v2는 필드를 더하기만 한다(옛 탭이 저장해도 새 필드가 남는다).
    localStorage가 막혀 있으면(사생활 보호 모드 등) 메모리로 계속 돈다. */
-import { HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAPS, PETS, PET_MAX_LV, PET_SLOTS, AMMO, RELICS, RELIC_IDS, GUNS, LEARN, LEARN_IDS, MATES, MATE_IDS, matesEarned, STAR_MAX, CALL, CHAPTER_UNLOCKS } from './roster.js';
+import { HEROES, HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAPS, PET_IDS, PET_MAX_LV, PET_SLOTS, AMMO, RELICS, RELIC_IDS, GUNS, LEARN, LEARN_IDS, MATES, MATE_IDS, matesEarned, STAR_MAX, CALL, CHAPTER_UNLOCKS } from './roster.js';
 import { SCENES } from './story.js';
 
 const KEY = 'squad.v1';
@@ -114,10 +114,12 @@ export const finOpenFor = (d, id) => upgLv(d, id) >= CAPS.upgFinal;
 export function addFin(d, id) { if (!d.fin) d.fin = { start: 0, fire: 0, coin: 0 }; d.fin[id] = (d.fin[id] | 0) + 1; }
 /* 대장 레벨: 단계 3부터는 mates[id].lv가 정본. 옛 칸(heroes.lv — 옛 탭이 Lv5로 자른다 · heroX)도 함께 올려 옛 탭이 읽어도 같게 둔다 */
 const legacyHeroLv = (d, id) => { const l = d.heroes.lv[id] | 0; return l + (l >= HERO_MAX_LV && d.heroX ? d.heroX[id] | 0 : 0); };
-export const heroLvOf = (d, id) => (d.mates && d.mates[id] && HERO_IDS.includes(id) ? Math.max(d.mates[id].lv | 0, legacyHeroLv(d, id)) : legacyHeroLv(d, id));
+/* 단계 4: 대장 키트가 있는 동료 아홉 모두 — 옛 칸(heroes.lv)은 옛 영웅 셋(HERO_IDS)만 */
+export const heroLvOf = (d, id) => (d.mates && d.mates[id] && HEROES[id] ? Math.max(d.mates[id].lv | 0, legacyHeroLv(d, id)) : legacyHeroLv(d, id));
 export function addHeroLv(d, id) {
   const next = heroLvOf(d, id) + 1;
   if (d.mates && d.mates[id]) d.mates[id].lv = next;
+  if (!HERO_IDS.includes(id)) return;
   if ((d.heroes.lv[id] | 0) < HERO_MAX_LV) d.heroes.lv[id] = Math.min(HERO_MAX_LV, next);
   else d.heroX[id] = next - HERO_MAX_LV;
 }
@@ -213,7 +215,7 @@ export function normalize(o) {
   const ps = o.pets && typeof o.pets === 'object' ? o.pets : {};
   const pets = { own: {}, sel: '', eggs: Math.max(0, Math.floor(num(ps.eggs))), pity: clampInt(ps.pity, 0, 99), got: num(ps.got) ? 1 : 0 };
   for (const id of Object.keys(ps.own && typeof ps.own === 'object' ? ps.own : {})) {
-    if (!PETS[id] || !ps.own[id]) continue;
+    if (!PET_IDS.includes(id) || !ps.own[id]) continue;   // 옛 펫 여섯만(핵심 셋의 지원 솜씨는 옛 칸에 안 든다)
     pets.own[id] = { lv: clampInt(ps.own[id].lv, 1, PET_MAX_LV), sh: Math.max(0, Math.floor(num(ps.own[id].sh))) };
   }
   pets.sel = pets.own[ps.sel] ? ps.sel : '';
@@ -274,7 +276,7 @@ function migrateMates(o, out) {
   // 덱: 대장은 대장 키트가 있는 합류한 동료, 지원은 지원 솜씨가 있는 합류한 동료(대장과 다른 · 한 번씩 · 열린 칸까지)
   const dk = had && o.deck && typeof o.deck === 'object' ? o.deck : { lead: out.heroes.sel, sup: out.pets.team };
   const canLead = (id) => MATES[id] && MATES[id].lead && mates[id];
-  const lead = canLead(dk.lead) ? dk.lead : canLead(out.heroes.sel) ? out.heroes.sel : MATE_IDS.find(canLead) || '';
+  const lead = canLead(dk.lead) ? dk.lead : canLead(out.heroes.sel) ? out.heroes.sel : HERO_IDS.find(canLead) || '';   // 저절로 고르는 대장은 옛 셋에서만(옛 저장의 덱 그대로 — 고개 길 여섯은 사람이 골랐을 때만)
   const sup = (Array.isArray(dk.sup) ? dk.sup : []).filter((id, i, l) => MATES[id] && MATES[id].sup && mates[id] && id !== lead && l.indexOf(id) === i).slice(0, out.pets.slots);
   out.deck = { lead, sup };
   out.heroes.sel = lead;
