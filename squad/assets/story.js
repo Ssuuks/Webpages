@@ -119,12 +119,13 @@ export const CARD_LINES = {
 
 /* ---------- 장면(STORY.md 3.4 · lore/SCENARIO.md) ----------
    { id, kind: 'scene' | 'tape' | 'band', grp(지난 이야기의 묶음 이름), title, when, lines }
-   when(언제): { unlock: 'first' } 처음 실행 · { join: 동료id } 합류하는 순간(joinByProgress) · { cycle, L, clear: true } 그 레벨을 깬 직후 ·
+   when(언제): { unlock: 'first' } 처음 실행(옛 꼴 — 지금 쓰는 장면은 없다) · { join: 동료id } 합류하는 순간(joinByProgress) · { cycle, L, clear: true } 그 레벨을 깬 직후 ·
                { cycle, L } 그 레벨 카드 앞 · { cycle, ending: true } 그 회차 엔딩 앞. 장 끝 대왕이면 기억할 이름(GRAVES)이 함께 적힌다(L = 10 · 장).
-   lines: { who, text } · { tape: n }(그 녹음 조각의 줄이 그 자리에 들어간다). 순서가 이야기의 차례다 — 같은 때에 걸린 장면은 이 차례로 나온다 */
+   lines: { who, text } · { tape: n }(그 녹음 조각의 줄이 그 자리에 들어간다). 순서가 이야기의 차례다 — 같은 때에 걸린 장면은 이 차례로 나온다.
+   recall: true — 지난 일을 돌아보는 회상(화면이 다르게 보일 수 있다). 프롤로그는 첫 출격(L1)을 이긴 결과 뒤에 '첫 출격 직전'의 회상으로 나온다(PLAN.md 3.6a) */
 export const SCENES = [
-  { id: 'prologue', grp: '프롤로그', title: '수를 세는 사람', when: { unlock: 'first' }, lines: [
-    { who: 'narr', text: '모래 고개 기슭의 피난 캠프. 아주 작은 목소리가 수를 센다.' },
+  { id: 'prologue', grp: '프롤로그', title: '수를 세는 사람', when: { cycle: 1, L: 1, clear: true }, recall: true, lines: [
+    { who: 'narr', text: '회상 — 첫 출격 직전, 모래 고개 기슭의 피난 캠프. 아주 작은 목소리가 수를 센다.' },
     { who: 'cmd', text: '…서른아홉, 마흔, 마흔하나. …하나, 둘, 셋…' },
     { who: 'narr', text: '확성기 잡음.' },
     { who: 'mungchi', text: '일어나! 일어나라고! …오, 눈 떴다! 방금 뭐 셌어? 숫자? 좋아, 너 오늘부터 지휘관!' },
@@ -132,6 +133,7 @@ export const SCENES = [
     { who: 'chief', text: '…자네, 어디서 본 얼굴인디.' },
     { who: 'chief', text: '길에 잠든 사람들이 천지여. 혼자 두지 마. 혼자 두면 먹혀.' },
     { who: 'mungchi', text: '많이 뭉칠수록 안 먹혀! 그래서 숫자부대야. 숫자부대, 돌격!' },
+    { who: 'narr', text: '다시 지금. 첫 출격에서 돌아온 피난 캠프.' },
   ] },
 
   { id: 'join_mungchi', grp: '1회차 1장 · 모래 고개', title: '뭉치 합류 — 피난 캠프', when: { join: 'mungchi' }, lines: [
