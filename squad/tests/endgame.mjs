@@ -5829,7 +5829,10 @@ test('57절 · 57.7 — 상한 단계: 1회차는 진행에 따라(10단계 · L
   }
   // 화면: 상한은 회차 진행이 아니라 단계로(upgInfo · heroLimit), 다음 단계 조건 한 줄(남은 보상만)
   const main = fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8');
-  assert.ok(/function upgInfo[\s\S]{0,400}capStage\(data\)/.test(main) && /function heroLimit[\s\S]{0,300}capStage\(data\)/.test(main), '상한은 capStage로');
+  // 상한 셈은 town.js(upgState · heroLimitOf)로 옮겼고 main.js는 그것을 부른다 — 둘 다 capStage로 센다
+  const townSrc = fs.readFileSync(new URL('../assets/town.js', import.meta.url), 'utf8');
+  assert.ok(/upgInfo[\s\S]{0,200}upgState\(data/.test(main) && /heroLimit[\s\S]{0,200}heroLimitOf\(data\)/.test(main), '화면은 상한을 town.js에서 읽는다');
+  assert.ok(/function upgState[\s\S]{0,200}capStage\(d\)/.test(townSrc) && /function heroLimitOf[\s\S]{0,200}capStage\(d\)/.test(townSrc), '상한은 capStage로');
   assert.ok(!main.includes('HERO_LV_PER_CYCLE'), '회차마다 +2 글이 남지 않는다');
   assert.ok(main.includes('nextCapText') && main.includes('올 별3!') && main.includes('2회차 엔딩 보상'), '다음 단계 조건 · 결과 · 엔딩 화면 글');
 });
