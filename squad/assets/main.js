@@ -11,7 +11,7 @@ import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
 import {
   load, save, wipe, normalize, probe, storageMode, keepBackup, readBackup, UPGRADES, upgCost, totalStars, seen, SAVE_V,
-  prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin, learnedOf,
+  prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
 import { saveRun, loadRun, clearRun, encodeBackup, decodeBackup } from './save.js';
 import { PATCH } from './patch.js';
@@ -20,6 +20,8 @@ import { createTownView, rescueLine } from './townview.js';
 import { canSup, supLv, setLead, toggleSup, deckIds, resForRun, grantBoss, runSig, lapPick, sigLine, joinByProgress } from './mates.js';
 import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
+import { createStoryView } from './storyview.js';
+import { recordRoll } from './chronicle.js';
 import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
 import { HEROES, HERO_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, PET_IDS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, FX_NEW } from './roster.js';
@@ -69,20 +71,19 @@ const finSum = () => finLv(data, 'start') + finLv(data, 'fire') + finLv(data, 'c
 /* 강화 · 영웅 상한의 상태(57절 상한 단계 — store.capStage)는 마을 점과 함께 읽으려고 town.js에 있다 */
 const upgInfo = (u) => upgState(data, u.id);
 const heroLimit = () => heroLimitOf(data);
-/* 다음 상한 단계를 여는 조건(강화·영웅 화면 한 줄 — kind: 'upg' · 'hero'). 57.7: 2회차 엔딩 · 올 별3이 한 칸씩. 최종이면 '' */
+/* 다음 상한 단계를 여는 조건(강화·영웅 화면 한 줄 — kind: 'upg' · 'hero'). 단계 2: 최종은 2회차 엔딩 하나로, 올 별3은 중간 단계(57.7). 최종이면 '' */
 function nextCapText(stage, kind) {
   const unit = (v) => (kind === 'hero' ? `Lv${v}` : `${v}단계`);
   const mx = kind === 'hero' ? heroMaxAt : upgMaxAt;
   if (stage === 1) return `레벨 ${CYCLE_LEVELS}${eul(CYCLE_LEVELS)} 깨고 2회차에 가면 ${unit(mx(2))}까지 바로 열려요`;
   if (stage >= 4) return '';
-  const step = kind === 'hero' ? `+${CAPS.heroStep}레벨` : `+${CAPS.upgStep}단계`;
   const p2 = data.cyc && data.cyc[2] ? Math.min(CYCLE_LEVELS, data.cyc[2].maxL - 1) : 0;
   let best = 0;
   for (let c = 1; c <= topCycle(); c++) best = Math.max(best, cycleStars(data, c));
   const need = [];
-  if (!end2Done(data)) need.push(`2회차를 끝내면(지금 ${p2}/${CYCLE_LEVELS}) ${step}`);
-  if (!allStars(data)) need.push(`한 회차를 모두 별 3개로 깨면(★ ${best}/${CYCLE_LEVELS * 3}) ${step}`);
-  return `${need.join(', ')} — 최종 ${unit(mx(4))}`;
+  if (!allStars(data)) need.push(`한 회차를 모두 별 3개로 깨면(★ ${best}/${CYCLE_LEVELS * 3}) ${unit(mx(3))}`);
+  need.push(`2회차 엔딩을 보면(지금 ${p2}/${CYCLE_LEVELS}) 최종 ${unit(mx(4))}`);
+  return need.join(', ');
 }
 
 /* ---------- 조작 ---------- */
@@ -251,6 +252,7 @@ function armHistory() {
 }
 window.addEventListener('popstate', () => {
   historyArmed = false;
+  if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
   if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
   if (!$('scrNotice').hidden) { $('scrNotice').hidden = true; armHistory(); return; }
@@ -327,7 +329,7 @@ function notice(title, text, buttons) {
 }
 
 /* ---------- 화면 전환 ---------- */
-const SCREENS = ['scrTown', 'scrLevels', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog'];
+const SCREENS = ['scrTown', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog'];
 function show(id) {
   for (const k of SCREENS) $(k).hidden = k !== id;
   townView.setActive(id === 'scrTown');   // 마을 주민은 마을이 보일 때만 걷는다
@@ -422,7 +424,7 @@ function startAttract() {
   // 뒤 배경은 늘 1회차 배치로(회차 표가 없는 회차의 그 자리 보정을 첫 화면에서 돌리지 않는다)
   const L = Math.min(CYCLE_LEVELS, curProg().cur);
   setTimeout(() => {
-    if (!['title', 'levels', 'hero', 'upg', 'set', 'backup', 'pet', 'ending'].includes(mode)) return;
+    if (!['title', 'levels', 'hero', 'upg', 'set', 'backup', 'pet', 'ending', 'past', 'roll'].includes(mode)) return;
     lv = prepareLevel(L);
     s = newGame(lv, { start: START_N + 2 * upgOf('start'), fire: upgOf('fire'), hero: heroForRun(L, data.cycle) });
     prevZ = s.squad.z;
@@ -506,6 +508,11 @@ const matesView = createMatesView({
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
 });
+/* 이야기(storyview.js — 단계 2): 대화 상자 · 지난 이야기 · 주민 명부. 장면은 story.js, 셈은 chronicle.js */
+const story = createStoryView({
+  data: () => data, save: () => save(data), sfx, faceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
+  open: (name, id) => { mode = name; show(id); armHistory(); },
+});
 const renderHero = () => matesView.renderHouse();
 const renderPet = () => matesView.renderRadio();
 
@@ -513,11 +520,14 @@ const renderPet = () => matesView.renderRadio();
 function newlyEarned() {
   return HERO_IDS.filter((id) => ownedHero(id) && !data.seenHeroes.includes(id));
 }
-const modalOpen = () => !$('scrJoin').hidden || !$('scrNotice').hidden;
+const modalOpen = () => !$('scrJoin').hidden || !$('scrNotice').hidden || story.isOpen();
 let joinAfter = null;   // 결과 화면에서 띄웠을 때: 닫은 뒤 이어서 할 일
 let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어에게 한 번
 function nextJoinNotice() {
   if (mode !== 'title' || modalOpen()) return;
+  // 이야기(단계 2): 처음 실행의 프롤로그 · 결과 화면 뒤에 못 본 장면(합류 · 새벽 · 장 끝)을 먼저 — 대장 합류 안내는 그 뒤에
+  const again = () => { renderTitle(); setTimeout(nextJoinNotice, 300); };
+  if (story.playFirst(again) || story.playAfter(again)) return;
   const id = newlyEarned()[0];
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote()) maybeNudge(); return; }
   openJoin(id);
@@ -547,10 +557,13 @@ function showBalanceNote() {
 }
 /* 93절 세계관: 처음 한 번(기존 플레이어에게도) — 좀비에게 빼앗긴 여섯 지역을 숫자부대가 되찾는다. 설정 → '이야기'로 다시 본다 */
 function showStoryNote() {
-  if (data.tips.story) return false;
+  if (data.tips.townStory) return false;
+  data.tips.townStory = 1;
   data.tips.story = 1;
   save(data);
-  notice('숫자부대 이야기', LORE.prologue, [{ label: '출격 준비!', primary: true }]);
+  // 단계 2: 새 플레이어는 프롤로그 장면이 대신한다. 이미 진행한 저장은 지난 장면을 본 것으로 치고 이 안내만 한 번
+  if (!((data.plays | 0) > 0 || data.maxL > 1)) return false;
+  notice('마을과 이야기가 생겼어요', '구한 사람이 마을 사람이 되고, 길 위의 이야기가 이어져요. 지난 장면은 본 것으로 쳤어요 — 본부(레벨 선택)의 ‘지난 이야기’에서 다시 볼 수 있고, ‘주민 명부’에서 구한 사람들을 만나요.', [{ label: '알겠어요', primary: true }]);
   return true;
 }
 /* 엔드게임이 생긴 것을 기존 플레이어(아직 엔딩 전)에게 한 번 알린다 */
@@ -607,7 +620,7 @@ const togglePet = (id) => toggleSup(data, id, data.pets.slots);
 /* 캠페인(data.ammo.sel)과 무한모드(data.ammo.selE)는 따로 고른다 — 무한모드 전용 탄(24절)은 무한모드 준비 화면에만 나온다 */
 function ammoForRun(endless = false) {
   const id = data.ammo && (endless ? data.ammo.selE : data.ammo.sel);
-  return id && ammoOpen(id, totalStars(data)) && (endless || !AMMO[id].b2) ? id : '';
+  return id && ammoOpenOf(data, id) && (endless || !AMMO[id].b2) ? id : '';
 }
 function renderAmmo() {
   const endless = false;   // 강화 화면은 캠페인 탄 넷 — 무한모드 탄은 무한모드 출격 카드의 '함께 출격'에서
@@ -619,7 +632,7 @@ function renderAmmo() {
   for (const id of ['', ...(endless ? AMMO_IDS2 : AMMO_IDS)]) {
     const A = { name: '보통탄', stars: 0, ...(id ? AMMO[id] : {}), ...ammoText(id) };
     if (A.good) A.good = A.good.replace('(무한모드 전용)', '');
-    const open = !id || ammoOpen(id, stars);
+    const open = !id || ammoOpenOf(data, id);
     const card = document.createElement('div');
     card.className = 'upg' + (open ? '' : ' locked');
     const head = document.createElement('div');
@@ -676,7 +689,12 @@ function startCycle(c) {
 }
 /* 엔딩 화면: 회차 c의 L60(대왕 곰곰이)을 깬 뒤 한 번. 이번 회차 요약 + 다음 회차·무한모드 안내 */
 let endingCycle = 0;
+/* 엔딩: 이야기 장면(1회차 '빈 탈' · 2회차 '폐장')을 먼저 보여 주고 엔딩 화면 */
 function openEnding(c) {
+  if (story.playEnding(c, () => openEndingScreen(c))) return;
+  openEndingScreen(c);
+}
+function openEndingScreen(c) {
   endingCycle = c;
   // 첫 엔딩 선물: 호출 하나(부품 CALL.parts — 무전탑 · 지원 칸은 여기서 처음 열린다). 옛 저장에서 알을 받은 적이 있으면(got) 이미 옮겼다
   if (!data.pets.got) { data.pets.got = 1; data.parts += CALL.parts; }
@@ -695,7 +713,7 @@ function openEnding(c) {
   $('endStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   // 57절 상한 단계: 1회차 엔딩 = 진행 조건 없이 20단계 · Lv7, 57.7 2회차 엔딩 · 올 별3이 한 칸씩(+5단계 · +1레벨) — 둘 다면 최종 30단계 · Lv9, 그 뒤 회차는 상한이 더 안 오른다
   const cs = capStage(data), capNow = `강화 ${upgMaxAt(cs)}단계 · 대장 Lv${heroMaxAt(cs)}`;
-  const capLeft = cs >= 4 ? ' — 최종' : `(${[!end2Done(data) ? '2회차 엔딩' : '', !allStars(data) ? '한 회차 올 별3' : ''].filter(Boolean).join(' · ')}마다 +${CAPS.upgStep}단계 · +${CAPS.heroStep}레벨 — 최종 ${CAPS.upgFinal}단계 · Lv${CAPS.heroFinal})`;
+  const capLeft = cs >= 4 ? ' — 최종' : `(2회차 엔딩이 최종 ${CAPS.upgFinal}단계 · Lv${CAPS.heroFinal}을 열어요${!allStars(data) ? ` · 한 회차 올 별3이면 먼저 ${upgMaxAt(3)}단계 · Lv${heroMaxAt(3)}` : ''})`;
   const capLine = c === 1 ? `${capNow}까지 바로 올릴 수 있어요${capLeft}`
     : c === 2 ? `2회차 엔딩 보상 — ${capNow}${capLeft}`
     : '';
@@ -1014,6 +1032,7 @@ function tryStart(L, opts = {}) {
   if (modalOpen()) return;
   const cyc = opts.cycle || data.cycle;
   opts = { ...opts, cycle: cyc };
+  if (!opts.quick && story.playCard(cyc, L, () => tryStart(L, opts))) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   const r = pendingRun();
   if (!r) { startLevel(L, opts); return; }
   if (r.mode === 'endless') {
@@ -1085,6 +1104,9 @@ function fillCard(L) {
   // 예전 '강한 보스' 문구는 태그가 없는 시뮬레이션에서만(수치가 같은데 약속하지 않게)
   // 72절: 2회차는 레벨마다 무한모드의 새 것 하나(1회차의 새 메커닉 글은 1회차에만)
   const learnId = runCycle === 2 ? learnAtLevel(L) : null;
+  const cl = story.cardLine(runCycle, L);   // 장의 첫 레벨 카드 한 줄(이야기 — story.js CARD_LINES)
+  $('cardStory').hidden = !cl;
+  $('cardStory').textContent = cl;
   const rl = rescueLine(data, runCycle, L);   // 구조 n/m — 구한 사람이 마을 사람이 된다(town.js)
   $('cardRescue').hidden = !rl;
   $('cardRescue').textContent = rl;
@@ -1100,6 +1122,7 @@ function fillCard(L) {
 function cardWait(L) {
   const intro = (runCycle > 1 ? runCycle === 2 && learnAtLevel(L) : NEW_THING[L]) || UNIT_IDS.some((k) => UNITS[k].unlock === L);
   if (intro) return 3000;
+  if (story.cardLine(runCycle, L)) return 2600;   // 장의 첫 레벨: 카드 한 줄을 읽을 시간
   const t = tagOf(L).tag;
   return t === 'hard' || t === 'super' ? 2200 : 1300;
 }
@@ -1374,11 +1397,11 @@ function renderLoad() {
   $('ldStars').textContent = `★ ${stars}`;
   const al = $('ldAmmo'); al.textContent = '';
   const curA = ammoForRun(endless);
-  const anyA = (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpen(id, stars));
+  const anyA = (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpenOf(data, id));
   $('ldAmmoWrap').hidden = !anyA;
   for (const id of ['', ...(endless ? AMMO_IDS2 : AMMO_IDS)]) {
     const A = id ? AMMO[id] : { name: '보통탄', color: '#C9CED6' };
-    const open = !id || ammoOpen(id, stars);
+    const open = !id || ammoOpenOf(data, id);
     const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = A.color || '#fff';
     al.appendChild(ldOpt(id === curA, open ? A.name : `${A.name} ★${A.stars}`, dot, () => { if (endless) data.ammo.selE = id; else data.ammo.sel = id; }, !open, open ? '' : `${A.name} — 별 ${A.stars}개를 모으면 열려요`));
   }
@@ -1435,7 +1458,7 @@ function cardChip(hero, pet, heroOk) {
   const supN = endless && run.sup ? SUPPLY_IDS.filter((k) => run.sup[k]).length + (run.sup.relic ? 1 : 0) : 0;
   const parts = [hero ? `${HEROES[hero.id].name} Lv${hero.lv}` : '', pet ? PETS[pet.id].name : '', run.ammo ? AMMO[run.ammo].name : '', endless && run.gun && GUNS[run.gun] ? GUNS[run.gun].name : '', supN ? `보급 ${supN}` : '', endless && finSum() ? `최종 +${finSum()}` : ''].filter(Boolean);
   const stars = totalStars(data);
-  const any = (heroOk && HERO_IDS.some((id) => ownedHero(id))) || (petOpen() && PET_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpen(id, stars)) || endless;
+  const any = (heroOk && HERO_IDS.some((id) => ownedHero(id))) || (petOpen() && PET_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpenOf(data, id)) || endless;
   chip.hidden = !any;
   if (!any) return;
   if (hero) chip.appendChild(faceEl(hero.id, 1));
@@ -1510,7 +1533,7 @@ function relicsFresh(U) {
 function relicFreshText(ids, U) {
   if (!ids.length) return '';
   const nm = ids.map((r) => RELICS[r].name).join(' · ');
-  const waitOf = (id) => (id === 'fourth' && !U.flame ? '화염병이 열리면' : id === 'pouch' && AMMO_IDS2.filter((a) => ammoOpen(a, totalStars(data))).length <= FX_SLOTS ? '탄종이 더 열리면' : '');
+  const waitOf = (id) => (id === 'fourth' && !U.flame ? '화염병이 열리면' : id === 'pouch' && AMMO_IDS2.filter((a) => ammoOpenOf(data, a)).length <= FX_SLOTS ? '탄종이 더 열리면' : '');
   // 조건은 유물마다(대왕 둘을 한 판에 잡으면 둘이 함께 열린다 — 마지막 것의 조건만 보면 '넷째 자리 · 부활 서약! 대왕을 잡으면…'처럼 틀린 말이 됐다)
   const later = ids.filter(waitOf), w0 = later.length ? waitOf(later[0]) : '';
   if (later.length === ids.length && later.every((id) => waitOf(id) === w0)) return `새 유물 ${nm}! ${w0} 대왕 뒤 유물 카드에 나와요`;
@@ -1651,7 +1674,7 @@ function prepareEndless() {
   // 단계 해금(store.endlessUnlocks 또는 시험 주소): 선형 단계(1 카드, 2 탄 효과·시너지 …), 화염병, 열린 유물, 별로 열린 탄종(탄종 바꾸기·탄 효과 카드의 후보).
   // 그 단계가 아닌 값은 newEndless가 버린다(1단계 판은 예전 그대로). 이어하기는 모두 스냅숏에서 온다
   const U = endlessUnlocksNow();
-  const ammoList = AMMO_IDS2.filter((id) => ammoOpen(id, totalStars(data)));   // 개편 판: 탄 일곱(24절) — ★로 연 것(출격 탄)
+  const ammoList = AMMO_IDS2.filter((id) => ammoOpenOf(data, id));   // 개편 판: 탄 일곱(24절) — ★로 연 것(출격 탄)
   // 39.7: 판 안의 탄 효과 카드는 일곱 다(★ 문턱은 출격 때 고르는 탄에만) — 안 연 탄은 무게 BUILD.fxLocked
   run.gun = gunForRun();
   // 출격 보급품(27절): 살 수 있는 것만(코인이 모자라면 안 든다) — 코인은 출격하는 순간(begin) 낸다
@@ -3256,6 +3279,7 @@ function finish() {
     P.maxL = Math.max(P.maxL, L + 1);
     P.cur = Math.max(P.cur, Math.min(CYCLE_LEVELS, L + 1));   // 지난 레벨을 다시 해도 '이어하기'는 앞으로만(회차의 끝은 L60)
     P.fails[L] = 0;
+    if (!prevStars) recordRoll(data, cyc, L, data.deck.lead);   // 주민 명부: 그 레벨을 처음 깬 대장(chronicle.js)
     if (cyc > data.cycle) data.cycle = cyc;
     data.stats.wins++;
     data.stats.bossKills++;
@@ -3273,12 +3297,14 @@ function finish() {
   }
   // 진행으로 새 영웅이 합류했는지
   for (const id of heroesEarned(data.maxL, totalStars(data))) if (!data.heroes.lv[id]) data.heroes.lv[id] = 1;
-  joinByProgress(data);   // 단계 3: 동료 아홉의 합류(Lv1 · 1성)
+  const newMates = joinByProgress(data).filter((id) => !HEROES[id]);   // 단계 3: 동료 아홉의 합류(Lv1 · 1성). 고개 길 여섯의 합류 장면은 결과 화면 뒤에 나온다(story.playAfter — 단계 2)
+  data.pets.slots = Math.max(data.pets.slots | 0, slotFloor(data));   // 2회차 장 끝에 열리는 지원 칸(먼저 닿는 쪽 — 코인으로 산 칸은 그대로)
   if (!data.deck.lead) setLead(data, HERO_IDS.find((id) => ownedHero(id)) || '');
   const joined = HERO_IDS.filter((id) => ownedHero(id) && !before.has(id));
   // 모은 별로 새로 열린 탄종(한 번만 알린다)
   const starsNow = totalStars(data);
-  const newAmmo = AMMO_IDS2.filter((id) => AMMO[id].stars > (data.ammo.seen | 0) && starsNow >= AMMO[id].stars);
+  const chAmmo = chapterUnlocks(data).ammo;   // 2회차 장 끝으로 이미 열린 탄종은 장 끝 띠가 알렸다
+  const newAmmo = AMMO_IDS2.filter((id) => AMMO[id].stars > (data.ammo.seen | 0) && starsNow >= AMMO[id].stars && !chAmmo.includes(id));
   const newGun = GUN_IDS.filter((id) => GUNS[id].stars > 0 && GUNS[id].stars > (data.ammo.seen | 0) && starsNow >= GUNS[id].stars);   // 새로 열린 총(탄종과 같은 별 문턱 기록을 쓴다)
   if (starsNow > (data.ammo.seen | 0)) data.ammo.seen = starsNow;
   if (anyInput && L === 1) data.tips.moved = 1;
@@ -3325,6 +3351,7 @@ function finish() {
   }
   if (egg) lines.push(['부품', `+${CALL.egg} (대왕 첫 격파)`]);
   if (joined.length) lines.push(['새 대장 합류', joined.map((id) => HEROES[id].name).join(', ')]);
+  if (newMates.length) lines.push(['새 동료 합류', `${newMates.map((id) => MATES[id].name).join(', ')} — 동료 숙소에서 만나요`]);
   if (newAmmo.length) lines.push(['새 탄종 열림', newAmmo.map((id) => AMMO[id].name).join(', ') + ' — 강화 화면에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);
   if (!starsBefore && allStars(data)) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 대장 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}` : `2회차가 열리면 강화 +${CAPS.upgStep}단계 · 대장 +${CAPS.heroStep}레벨 더`]);
@@ -3780,6 +3807,8 @@ on('logClear', () => {
     { label: '취소' },
   ]);
 });
+on('btnPast', () => story.openPast());
+on('btnRoll', () => story.openRoll());
 on('btnNotes', () => { sfx.click(); mode = 'notes'; renderNotes(); show('scrNotes'); armHistory(); });
 on('btnSet', () => { sfx.click(); mode = 'set'; renderSet(); show('scrSet'); armHistory(); });
 for (const b of document.querySelectorAll('[data-back]')) {
@@ -3789,6 +3818,7 @@ for (const b of document.querySelectorAll('[data-back]')) {
     if (to === 'pause') { mode = 'pause'; show('scrPause'); return; }
     if (to === 'result') { mode = 'result'; show('scrResult'); return; }
     if (to === 'set') { mode = 'set'; renderSet(); show('scrSet'); return; }
+    if (to === 'levels') { mode = 'levels'; renderLevels(); show('scrLevels'); return; }   // 지난 이야기 · 주민 명부 → 본부
     if (to === 'card') { heroPickFromCard = false; backToCard(); return; }
     goTitle();
   });
@@ -3838,30 +3868,36 @@ on('pSaveQuit', () => {
   toast(storageMode() === 'ok' ? '저장했어요. 타이틀에서 이어 할 수 있어요.' : '저장이 꺼져 있어서 이 창을 닫으면 사라져요', 2600);
   goTitle();
 });
+/* 결과 화면을 나갈 때: 못 본 이야기 장면(합류 · 깬 직후 · 장 끝)이 있으면 먼저 보여 주고 이어서 한다(story.playAfter — 단계 2) */
+const afterStory = (fn) => { if (!story.playAfter(fn)) fn(); };
 on('resPrimary', () => {
   if (isEndless()) { startEndless({ quick: true }); return; }
   const won = s.phase === 'won';
   if (won && lv.L >= CYCLE_LEVELS) {
     // 회차의 끝: 엔딩을 아직 안 봤으면 엔딩, 봤으면 다음 회차의 이어 할 레벨
     sfx.click();
-    if ((data.endSeen | 0) < runCycle) openEnding(runCycle); else startCycle(runCycle + 1);
+    afterStory(() => { if ((data.endSeen | 0) < runCycle) openEnding(runCycle); else startCycle(runCycle + 1); });
     return;
   }
   const next = won ? lv.L + 1 : lv.L;
   // 다시 도전은 카드 없이 바로 달린다(카드 내용은 짧은 알림으로)
   const opts = won ? { cycle: runCycle } : { quick: true, cycle: runCycle };
-  const id = newlyEarned()[0];
-  if (id) { sfx.click(); joinAfter = () => tryStart(next, opts); openJoin(id); return; }
-  tryStart(next, opts);
+  afterStory(() => {
+    const id = newlyEarned()[0];
+    if (id) { sfx.click(); joinAfter = () => tryStart(next, opts); openJoin(id); return; }
+    tryStart(next, opts);
+  });
 });
 on('resReplay', () => {
   // 별 채우기: 같은 레벨을 카드 없이 바로(새 영웅이 합류했으면 소개부터)
   const L = lv.L;
-  const id = newlyEarned()[0];
-  if (id) { sfx.click(); joinAfter = () => tryStart(L, { quick: true, cycle: runCycle }); openJoin(id); return; }
-  tryStart(L, { quick: true, cycle: runCycle });
+  afterStory(() => {
+    const id = newlyEarned()[0];
+    if (id) { sfx.click(); joinAfter = () => tryStart(L, { quick: true, cycle: runCycle }); openJoin(id); return; }
+    tryStart(L, { quick: true, cycle: runCycle });
+  });
 });
-on('resHelp', () => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle }));
+on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle })));
 on('resUpg', () => { sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
 on('resMenu', () => { sfx.click(); goTitle(); });
 on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBackup('make'); });

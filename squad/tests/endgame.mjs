@@ -701,9 +701,14 @@ test('단계 해금(store.endlessUnlocks): 1회차 엔딩 → 1, + 무한모드 
     [{ ...ended1, endless: { best: 12, kings: 3 } }, 3, { unl: 3, flame: false, relics: openK(3), next: nextK(3) }],
     [{ ...ended1, endless: { best: 12, kings: 4 } }, 3, { unl: 3, flame: false, relics: openK(4), next: nextK(4) }],
     [{ ...ended1, endless: { best: 30, kings: 9 } }, 3, { unl: 3, flame: false, relics: R.RELIC_IDS, next: null }],
-    // 2회차 엔딩: 화염병(무한모드 기록과 상관없이)
-    [{ ...ended2 }, 2, { unl: 1, flame: true, relics: [], next: { unl: 2, best: 2 } }],
-    [{ ...ended2, endless: { best: 6, kings: 5 } }, 5, { unl: 3, flame: true, relics: openK(5), next: nextK(5) }],
+    // 2회차 엔딩: 화염병(무한모드 기록과 상관없이). 단계 2: 2회차 장 끝이 '먼저 닿는 쪽' — 엔딩이면 무한모드 3단계 · 유물 전부(대왕 누적을 기다리지 않는다)
+    [{ ...ended2 }, 2, { unl: 2, flame: true, relics: [], next: null }],
+    [{ ...ended2 }, 3, { unl: 3, flame: true, relics: R.RELIC_IDS, next: null }],
+    [{ ...ended2, endless: { best: 6, kings: 5 } }, 5, { unl: 3, flame: true, relics: R.RELIC_IDS, next: null }],
+    // 2회차 1장 끝 = 2단계 · 3장 끝 = 3단계(유물은 대왕 누적 그대로 — 엔딩이 아니다)
+    [{ ...ended1, cyc: { 2: { maxL: 11 } } }, 3, { unl: 2, flame: false, relics: [], next: { unl: 3, best: 6 } }],
+    [{ ...ended1, cyc: { 2: { maxL: 31 } } }, 3, { unl: 3, flame: false, relics: openK(0), next: nextK(0) }],
+    [{ ...ended1, cyc: { 2: { maxL: 10 } } }, 3, { unl: 1, flame: false, relics: [], next: { unl: 2, best: 2 } }],
   ];
   for (const [o, m, want] of cases) {
     const d = sv(o);
