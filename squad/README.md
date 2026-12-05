@@ -218,7 +218,8 @@ node squad/tools/caltable.mjs --iters 0 --keep old-caltable.js --expect old-expe
 - `index.html` — 화면 뼈대와 스타일(메뉴·HUD·스킬 버튼)
 - `assets/core.js` — 시뮬레이션(DOM 없음): 레벨 생성, 고정 틱 갱신, 특수병과·영웅, 봇, 보정, 별·코인, 판 저장용 스냅숏
 - `assets/roster.js` — 영웅·특수병과 이름·소개·수치, 지역
-- `assets/town.js` · `assets/townview.js` · `assets/townworld.js` — 마을(시작 화면): 구조 · 주민 · 마을 단계 · 때의 셈(DOM 없음), 이름표 글, 둘러보는 장면(건물 자리 · 단계별 모습 · 장식 · 주민 걷기 · 불빛). 설계는 `PLAN.md` 3.1 · 3.1.5
+- `assets/town.js` · `assets/townview.js` · `assets/townworld.js` — 마을(시작 화면): 구조 · 주민 · 마을 단계 · 때의 셈(DOM 없음), 이름표 글, 둘러보는 장면(생활 공간 배치 · 길 그래프 · 단계별 모습 · 일하는 주민 · 불빛 · 카메라). 설계는 `PLAN.md` 3.1 · 3.1.5 · 3.1.6
+- `assets/pix/townprops.js` — 마을 소품 코드 도트(집 · 천막 · 생활 소품 · 담 · 망루 · 방어물)
 - `assets/townart.js` · `assets/town/atlas.webp` — 마을 그림 아틀라스(생성물, `tools/townart.py` — `art-src/town/`의 시트에서 오린다. Python 3 + Pillow)
 - `assets/caltable.js` — L1~300 보정 표와 L1~120 EXPECT 표(생성물, `tools/caltable.mjs`)
 - `assets/cyctable.js` — 2·3·4회차 L1~60 보정 표(4회차 표는 4회차부터 모든 회차가 쓴다 — 생성물, `tools/cyctable.mjs` — 1회차 표나 규칙을 바꾸면 다시 만든다. 4코어에서 회차마다 8~9분 — 72절부터 벽 검사 · 사람 기준 병력을 본다. `--cycles 3`처럼 한 회차만 다시 만들면 나머지 회차는 그대로 둔다)
