@@ -154,7 +154,7 @@
 |---|---|---|
 | 새 대장 세기 | `tools/herobench.mjs`(새로) | 1성 · 기대 레벨에서 뭉치와 승률 ±5%p |
 | 새 지원 세기 | `tools/petbench.mjs` | 지금 펫과 같은 틀(만렙 = 화력 강화 두세 단계) |
-| 공명 | `tools/endless.mjs --res n` | 공명 0은 지금 분포 그대로, 공명 5마다 한 구간 남짓 |
+| 공명 | `tools/endless.mjs --res n` | 공명 0은 지금 분포 그대로(필드 없음). 잰 값(0.1): 공명 10 ≈ 강화 +5단계(+0.8구간), 공명 20 +2.1구간 — STORY.md 4.5 |
 | 방어전 | `tools/raidtable.mjs`(새로) | 기본 수비대로 sloppy 봇 70~85% |
 | 코인 흐름 | `tools/coinflow.mjs`(새로) | 두 길 모두 강화가 `EXPECT`보다 늦지 않다 |
 | 판 규칙 | `node --test squad/tests/` | 해시 고정값 그대로 |

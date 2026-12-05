@@ -886,9 +886,9 @@ for (const id of MATE_IDS) MATES[id].joinText = MATES[id].join.type === 'stars' 
 export const STAR_MAX = 5;
 export const STAR_SIG = [5, 9, 13, 17];
 export const starPetLv = (star) => Math.max(1, Math.min(PET_MAX_LV, 2 * (star | 0)));
-/* 공명(STORY.md 4.5 — 5성 너머, 원정 판에만): n → n+1에 신호 resCost(n). sup: 지원 솜씨 확률 배율 몫 · lead: 대장 수치 배율 몫(공명 하나마다) · cut: 줄이는 몫의 끝 [초안 — tools/endless.mjs --res로 잰다] */
+/* 공명(STORY.md 4.5 — 5성 너머, 원정 판에만): n → n+1에 신호 resCost(n). sup: 지원 솜씨 확률 배율 몫 · lead: 대장 수치 배율 몫(공명 하나마다) · cut: 줄이는 몫의 끝 */
 export const resCost = (n) => 10 + 2 * Math.max(0, n | 0);
-export const RES = { sup: 0.03, lead: 0.02, cut: 0.9 };
+export const RES = { sup: 0.1, lead: 0.1, cut: 0.9 };   // 잰 값(STORY.md 4.5 표 — tools/endless.mjs --res, 128판): 초안 0.03 · 0.02는 공명 20에서도 도달 구간이 잡음 안이었다
 /* 무전탑 호출(STORY.md 4.6): 부품 parts → 동료 하나(아홉 가운데 고르게)의 신호 sig. pity번째 호출마다 '고르는 신호' pick을 더. 원정의 처음 닿는 바퀴도 고르는 신호 pick.
    pack: 부품 꾸러미(코인 → 부품, 출격 1번마다 per번까지 — 알 사기 자리). egg: 옛 알 하나 = 부품 몇 */
 export const CALL = { parts: 10, sig: 3, pity: 10, pick: 5, pack: { coins: 600, parts: 10, per: 2 }, egg: 10 };

@@ -116,7 +116,7 @@ export function resForRun(d, ids = deckIds(d)) {
   for (const id of ids) { const m = mateOf(d, id); if (m && m.res > 0) out[id] = m.res; }
   return Object.keys(out).length ? out : null;
 }
-/* 공명 n의 몫(화면 글): 지원 솜씨 확률 +3n% · 대장 수치 +2n% */
+/* 공명 n의 몫(화면 글): 지원 솜씨 확률 · 대장 수치 +RES·n */
 export const resPct = (n) => ({ sup: Math.round(RES.sup * n * 100), lead: Math.round(RES.lead * n * 100) });
 
 /* ---------- 원정 신호(STORY.md 4.5) ----------
