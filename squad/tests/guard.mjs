@@ -278,7 +278,8 @@ test('막사: 모집(상한 = 주민 ÷ 10) · 공용 장비 · 조 모집(칸) 
 test('저장: 필드 추가만 — 옛 저장은 guard null · raid 기본값, normalize를 두 번 해도 같다, 망가진 값은 고친다', () => {
   const old = S.normalize({ maxL: 12, stars: { 1: 3 } });
   assert.equal(old.guard, null);
-  assert.deepEqual(old.raid, { c: 1, done: {}, rec: {}, coin: [], woke: 0 });
+  assert.deepEqual(old.raid, { c: 1, done: {}, rec: {}, coin: [], woke: 0, pend: [], news: [] });
+  assert.deepEqual(old.fort, { fac: {}, scar: [], sleep: 0, fixed: {} });
   const d = upTo(33);
   G.syncRaid(d);
   G.winRaid(d, 1, 6, { p: 1 }, () => 0.5);

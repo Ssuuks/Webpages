@@ -3226,6 +3226,17 @@ export const RAID = {
   spLv: [1, 1, 2, 2, 3],   // 병과 조 등급 → 특수병 레벨
   bossM: 0.6, bossKill: 6, bossC: 1.4,   // 우두머리 체력 = 골든 도착 병력 × bossM의 화력 × bossKill초, 닿기까지 bossC × bossKill초
   cycStep: 1.6,            // 표에 없는 회차: 표의 마지막 회차 줄 × cycStep^(넘친 회차 수)
+  bossKill2: 4.5,          // 단계 6: 2회차부터는 우두머리 패턴 · 좁은 몸이 들어 우두머리전이 길다 — 기준 시간을 4.5초로
+  bossPow: 0.6,            // 단계 6: 우두머리 체력은 보정 배수의 mul^0.6만 따른다(2 · 3회차 판이 45초를 넘지 않게)
+  // 단계 6(STORY.md 7.2): 2회차부터 — 판 규칙은 그 회차의 것(physOf · 우두머리 패턴 cycBoss), 그 장까지 배운 적 둘을 졸개 every마리에 하나씩, 변이 mutN개
+  learnFoes: ['bomb', 'shield', 'cart', 'leap', 'heal', 'firez', 'mole', 'ice'],
+  learnEvery: 6, learnMax: 2,
+  muts: ['armor', 'rush', 'tunnel', 'sawroad', 'thieves', 'rollroad', 'minefield', 'fireroad'],   // 판을 만들 때 걸 수 있는 변이(roster.MUTATIONS — 1단계)
+  mutN: (c) => (c >= 3 ? 2 : c === 2 ? 1 : 0),   // 2회차 하나 · 순찰(메아리 행렬) 둘
+  // 단계 6: 복구 의뢰(STORY.md 7.8 — 마을 안 아주 짧은 판): 게이트 · 졸개 무리 · 게이트, 위협은 그 행렬 판의 fixMul, 우두머리는 짧게
+  fix: { plan: ['gate', 'drill', 'gate'], mul: 0.55, bossKill: 4 },
+  // 단계 6(STORY.md 7.4): 시설 · 소모품의 판 효과 — newRaid 옵션이 있을 때만(없으면 판 그대로)
+  fac: { wall: 0.05, lamp: 0.035, flare: 0.15, guardN: 0.1 },
 };
 /* 병과 조 → 방어전의 특수병(공병 · 정찰은 특수병이 아니다 — 공병은 바리케이드, 정찰은 화면에서 행렬을 미리 보인다) */
 export const RAID_SP = { sniper: 'sniper', heavy: 'rocket', medic: 'medic' };
@@ -3323,28 +3334,98 @@ const RAID_CHUNK = {
   },
 };
 /* 행렬 k · 회차 c의 판(레벨 한 판과 같은 모양의 객체). 같은 (k, c, 표) → 같은 판 */
-export function buildRaid(k0, c0 = 1) {
+/* 2회차부터의 행렬(STORY.md 7.2): 그 장까지 배운 적(2회차 — 경보 레벨 앞에서 배운 것, 3회차부터 다) 가운데 둘, 변이 mutN개. 같은 (k, c) → 늘 같다.
+   { learn: 아는 것(2회차 — LEARN_IDS 순, 다 알면 null), foes: [적 id], muts: [변이 id] } — 1회차는 null */
+export function raidTwist(k0, c0 = 1) {
   const k = raidK(k0), c = Math.max(1, Math.floor(c0) || 1);
+  if (c < 2) return null;
+  const L = raidL(k);
+  const knows = (id) => c > 2 || LEARN[id].L < L;
+  const g = { rs: hash(VERSION, 'raidtwist', Math.min(c, 3), k) };
+  const foes = shuffle(g, RAID.learnFoes.filter(knows)).slice(0, RAID.learnMax);
+  const muts = shuffle(g, RAID.muts.filter((id) => !MUT_NEED[id] || knows(MUT_NEED[id]))).slice(0, RAID.mutN(c));
+  return { learn: c > 2 ? null : learnList(LEARN_IDS.filter(knows)), foes, muts };
+}
+/* 배운 적: 졸개 learnEvery마리에 하나를 차례로 그 적으로(자폭 = 달려오는 몸, 도약 = 체력 ×) */
+function raidLearn(lv, ids) {
+  if (!ids.length) return;
+  let i = 0;
+  for (const f of lv.foes) {
+    if (f.kind !== 'grunt' || f.elite) continue;
+    if (++i % RAID.learnEvery) continue;
+    const id = ids[(i / RAID.learnEvery - 1) % ids.length];
+    if (id === 'bomb') { const B = FOE2.bomb; Object.assign(f, { kind: 'runner', r: FOE_BASE.runner.r, spd: B.spd, home: B.home, homeDist: FOE_BASE.runner.homeDist, elite: 'bomb' }); f.hp = f.max = Math.max(1, Math.round(f.hp * B.hp)); }
+    else if (id === 'leap') { f.elite = 'leap'; f.hp = f.max = Math.max(1, Math.round(f.hp * FOE2.leap.hp)); }
+    else f.elite = id === 'heal' ? 'healer' : id;
+  }
+}
+/* 변이(1단계) — 무한모드 mutSeg와 같은 모양을 판을 만들 때 건다 */
+function raidMutate(lv, g, ids, n0) {
+  const M = MUTATIONS;
+  const on = (id) => ids.includes(id);
+  if (on('armor') || on('rush') || on('tunnel')) {
+    let i = 0;
+    for (const f of lv.foes) {
+      if (f.kind !== 'grunt' || f.elite) continue;
+      i++;
+      if (on('armor') && i % M.armor.every[0] === 0) f.elite = 'shield';
+      else if (on('rush') && i % M.rush.every[0] === 1) { f.elite = 'leap'; f.hp = f.max = Math.max(1, Math.round(f.hp * FOE2.leap.hp)); }
+      else if (on('tunnel') && i % M.tunnel.every[0] === 2) f.elite = 'mole';
+    }
+  }
+  // 방어전은 게이트 줄이 둘뿐이라 변이마다 줄을 새로 고른다(같은 변이 안에서는 겹치지 않게)
+  let rows = [];
+  const fresh = () => { rows = lv.rows.filter((r) => r.src === 'gate' && r.z > 40 && r.z < lv.arenaZ - 14); return true; };
+  const pickRow = () => (rows.length ? rows.splice(Math.floor(rand(g) * rows.length), 1)[0] : null);
+  if (on('sawroad') && fresh()) for (let i = 0; i < M.sawroad.n[0]; i++) { const r = pickRow(); if (!r) break; lv.saws.push({ id: lv.nextId++, z: r.z - 7, x: U(g, -ROAD + 0.6, ROAD - 0.6), xa: -ROAD + 0.6, xb: ROAD - 0.6, spd: 5, dir: rand(g) < 0.5 ? 1 : -1, w: 1.1, trap: 1 }); }
+  if (on('thieves') && fresh()) for (let i = 0; i < M.thieves.n[0]; i++) {
+    const r = pickRow(); if (!r) break;
+    let ci = -1; r.cells.forEach((cl, j) => { if (cl.op === 'add' && cl.v > 0 && (ci < 0 || cl.v > r.cells[ci].v)) ci = j; });
+    if (ci < 0) continue;
+    const cl = r.cells[ci], T = FOE2.thief, hp = Math.max(1, Math.round(dps(n0, 0, lv.fireE || 0) * T.hp));
+    lv.foes.push({ id: lv.nextId++, kind: 'grunt', x: (cl.x0 + cl.x1) / 2, z: r.z - T.ahead, hp, max: hp, alive: true, awake: false, hitT: -9, cd: 0, seed: (rand(g) * 1000) | 0, ...FOE_BASE.grunt, spd: 0, home: 0, homeDist: 0, elite: 'thief', row: r.id, ci });
+  }
+  if (on('rollroad') && fresh()) for (let i = 0; i < M.rollroad.n[0]; i++) { const r = pickRow(); if (!r) break; const x = laneC(Math.floor(rand(g) * 3)); lv.props.push({ id: lv.nextId++, kind: 'drum', x0: x - 0.45, x1: x + 0.45, z: r.z + 8, hp: 5, max: 5, alive: true, hitT: -9, roll: TRAP3.roll.v }); }
+  if (on('minefield') && fresh()) for (let i = 0; i < M.minefield.n[0]; i++) {
+    const r = pickRow(); if (!r) break;
+    const K = TRAP3.mine, z = r.z + 12, gx = -ROAD + K.gap / 2 + 0.2 + rand(g) * (2 * ROAD - K.gap - 0.4);
+    for (let x = -ROAD + 0.4; x <= ROAD - 0.4; x += K.step) if (Math.abs(x - gx) > K.gap / 2) (lv.mines || (lv.mines = [])).push({ x, z });
+  }
+  if (on('fireroad') && fresh()) for (let i = 0; i < M.fireroad.n[0]; i++) { const r = pickRow(); if (!r) break; const side = rand(g) < 0.5 ? -1 : 1; (lv.fires || (lv.fires = [])).push({ x: side * ROAD / 2, z: r.z + 10, w: ROAD, len: TRAP3.fire.len }); }
+}
+/* 행렬 k · 회차 c의 판. opt.fix = 복구 의뢰(STORY.md 7.8 — 아주 짧은 판)
+   RCAP: 판 중 step이 바꾸므로 만들 때마다 그 판의 몸으로 건다(2회차부터 좁은 몸 — buildLevel과 같다). 앞서 돈 판에 따라 판이 달라지지 않게 */
+export function buildRaid(k0, c0 = 1, opt = {}) {
+  const prev = RCAP;
+  RCAP = !(opt && opt.fix) && Math.floor(c0) >= 2 ? BUILD.narrow : R_MAX;
+  try { return buildRaid0(k0, c0, opt); } finally { RCAP = prev; }
+}
+function buildRaid0(k0, c0, opt) {
+  const k = raidK(k0), c = Math.max(1, Math.floor(c0) || 1);
+  const fix = !!(opt && opt.fix);
   const row = raidRow(c, k);
   const look = raidLook(k);
   const p = levelParams(look);
   p.raid = k;
   p.maxMul = 1;   // 마지막 게이트 줄의 ×2 하나
-  p.bossKill = RAID.bossKill;
-  p.bossWalk = BOSS_WALK_DIST / (RAID.bossC * RAID.bossKill);
+  p.bossKill = fix ? RAID.fix.bossKill : c >= 2 ? RAID.bossKill2 : RAID.bossKill;
+  p.bossWalk = BOSS_WALK_DIST / (RAID.bossC * p.bossKill);
   p.boss = { mode: 'raid', m: RAID.bossM, c: RAID.bossC };
-  const threats = raidPlan(k, c);
+  const tw = fix ? null : raidTwist(k, c);
+  const threats = fix ? RAID.fix.plan.slice(1, -1) : raidPlan(k, c);
   const plan = ['gate', ...threats, 'gate'];
   p.chunks = plan.length;
   const n0 = Math.max(1, Math.round(row.n) || 1), FE = clamp(row.gun | 0, 0, RAID.gunMax);
-  const mul = row.mul > 0 ? row.mul : 1;
-  const g = { rs: hash(VERSION, 'raid', c, k) };
+  const mul = (row.mul > 0 ? row.mul : 1) * (fix ? RAID.fix.mul : 1);
+  const g = fix ? { rs: hash(VERSION, 'raidfix', c, k) } : { rs: hash(VERSION, 'raid', c, k) };
   const lv = {
-    L: look, attempt: 0, seed: hash(VERSION, 'raid-run', c, k), speed: p.speed, params: p, tag: p.tag,
+    L: look, attempt: 0, seed: fix ? hash(VERSION, 'raidfix-run', c, k) : hash(VERSION, 'raid-run', c, k), speed: p.speed, params: p, tag: p.tag,
     rows: [], foes: [], props: [], saws: [], plan, golden: [], chunks: [], nextId: 1,
     arenaZ: 0, bossHp: 0, par: 0, arrive: 0, helpStart: 0,
     startE: n0, fireE: FE, heroE: null, marks: [], bare: true, raid: { k, c, mul },
   };
+  if (fix) lv.raid.fix = 1;
+  if (tw) { lv.cycle = c; if (tw.learn) lv.learn = tw.learn; lv.raid.foes = tw.foes; lv.raid.muts = tw.muts; }   // 2회차부터: 그 회차의 판 규칙 · 우두머리 패턴(newGame → s.cyc · s.learn)
   lv.force = new Set();
   const ctx = { mulLeft: p.maxMul, reserve: 1, lessBad: look >= UNLOCK.div ? 1 : 0, late: false, last: false, force: lv.force, hold: [0, 0, 0], rows3: 0, mid3: 0, rows: 0 };
   let z = 34, ng = n0;
@@ -3369,6 +3450,7 @@ export function buildRaid(k0, c0 = 1) {
   }
   lv.arenaZ = z + 12;
   for (const r of lv.rows) for (const cl of r.cells) if (cl.cap0 != null) { cl.cap = cl.cap0; delete cl.cap0; }   // 높인 끝(MAX 칸)은 쓰지 않는다
+  if (tw) { raidLearn(lv, tw.foes); raidMutate(lv, { rs: hash(VERSION, 'raidmut', Math.min(c, 3), k) }, tw.muts, n0); }
   if (mul !== 1) {   // 보정 배수: 적 · 벽 · 상자 체력(게이트 숫자는 그대로)
     for (const f of lv.foes) f.hp = f.max = Math.max(1, Math.round(f.hp * mul));
     for (const pr of lv.props) pr.hp = pr.max = Math.max(1, Math.round(pr.max * mul));
@@ -3380,18 +3462,27 @@ export function buildRaid(k0, c0 = 1) {
   delete lv.gh;
   const Gn = lv.golden[lv.golden.length - 1] || n0;
   lv.arrive = Gn;
-  lv.bossHp = Math.max(30, Math.round(dps(Gn * RAID.bossM, 0, FE) * RAID.bossKill * bossHitFrac(Gn) * mul));
+  lv.bossHp = Math.max(30, Math.round(dps(Gn * RAID.bossM, 0, FE) * p.bossKill * bossHitFrac(Gn) * Math.pow(mul, RAID.bossPow) * (fix ? 1 : row.boss || 1)));   // row.boss: 45초를 넘던 칸만(raidtable.mjs)
   lv.missing = [];
   return lv;
 }
 /* 방어전 한 판의 상태. opt: { k, c, n(나가는 병력 — 다친 사람 빼고), gun, armor(공용 장비 단계), units: [{ cls, grade }](다치지 않은 병과 조), lead: { id }(덱의 대장) } */
+/* 단계 6 선택 옵션(STORY.md 7.4 — 없으면 판 그대로): fix(복구 의뢰 판), fire(탄약고 · 탄약 — 화력 +), wall(바리케이드 — 앞의 손실을 먼저 받는 수, 공병조에 더한다),
+   lamp(조명등 단계 — 적 · 벽 · 상자 체력 −lamp × 3.5%), medic(의무실 — 의무병 Lv1로 시작), guardN(임시 경비 — 시작 병력 +10%), flare(조명탄 — 우두머리 체력 −15%), armorUp(모래주머니 — 방탄 +) */
 export function newRaid(opt = {}) {
-  const lv = buildRaid(opt.k, opt.c);
-  const n = clamp(Math.floor(Number(opt.n)) || 1, 1, MAX_N);
+  const lv = buildRaid(opt.k, opt.c, { fix: !!opt.fix });
+  const F = RAID.fac;
+  const n1 = clamp(Math.floor(Number(opt.n)) || 1, 1, MAX_N);
+  const n = opt.guardN ? Math.min(MAX_N, n1 + Math.max(1, Math.round(n1 * F.guardN))) : n1;
   const lead = opt.lead && HEROES[opt.lead.id] ? { id: opt.lead.id, lv: RAID.heroLv } : null;
-  const s = newGame(lv, { start: n, fire: clamp(Math.floor(Number(opt.gun)) || 0, 0, RAID.gunMax), hero: lead });
+  const fire = clamp(Math.floor(Number(opt.gun)) || 0, 0, RAID.gunMax) + clamp(Math.floor(Number(opt.fire)) || 0, 0, 5);
+  const s = newGame(lv, { start: n, fire, hero: lead });
   s.mode = 'raid';
-  s.raid = { k: lv.raid.k, c: lv.raid.c, armor: clamp(Math.floor(Number(opt.armor)) || 0, 0, RAID.gunMax), wall: 0 };
+  s.raid = { k: lv.raid.k, c: lv.raid.c, armor: clamp(Math.floor(Number(opt.armor)) || 0, 0, RAID.gunMax) + clamp(Math.floor(Number(opt.armorUp)) || 0, 0, 5), wall: 0 };
+  if (lv.raid.fix) s.raid.fix = 1;
+  const lamp = clamp(Math.floor(Number(opt.lamp)) || 0, 0, 3);
+  if (lamp) { const m = 1 - F.lamp * lamp; for (const f of s.foes) f.hp = f.max = Math.max(1, Math.round(f.hp * m)); for (const pr of s.props) if (pr.max > 0) pr.hp = pr.max = Math.max(1, Math.round(pr.max * m)); }
+  if (opt.flare) s.bossHp = Math.max(30, Math.round(s.bossHp * (1 - F.flare)));
   // 병과 조: 병과마다 가장 높은 등급의 조 하나(저격 → 중화기 → 의무 차례로 SP_MAX까지), 공병은 바리케이드
   const best = {};
   for (const u of Array.isArray(opt.units) ? opt.units : []) {
@@ -3399,8 +3490,12 @@ export function newRaid(opt = {}) {
     const gr = clamp(Math.floor(Number(u.grade)) || 1, 1, RAID.spLv.length);
     if (!(best[u.cls] >= gr)) best[u.cls] = gr;
   }
-  for (const cls of Object.keys(RAID_SP)) if (best[cls] && s.squad.sp.length < SP_MAX) s.squad.sp.push({ id: s.nextId++, k: RAID_SP[cls], cd: 0.6, lv: RAID.spLv[best[cls] - 1] });
+  const spUp = opt.spUp && typeof opt.spUp === 'object' ? opt.spUp : {};   // 망원경 · 예비 탄통: 그 병과 특수병 +1레벨
+  for (const cls of Object.keys(RAID_SP)) if (best[cls] && s.squad.sp.length < SP_MAX) s.squad.sp.push({ id: s.nextId++, k: RAID_SP[cls], cd: 0.6, lv: Math.min(spLvMax(s), RAID.spLv[best[cls] - 1] + (spUp[cls] ? 1 : 0)) });
+  if (opt.medic && !best.medic && s.squad.sp.length < SP_MAX) s.squad.sp.push({ id: s.nextId++, k: 'medic', cd: 0.6, lv: 1 });
   if (best.engineer) s.raid.wall = Math.max(2, Math.round(n * RAID.wall * best.engineer));
+  const wl = clamp(Math.floor(Number(opt.wall)) || 0, 0, 3);
+  if (wl) s.raid.wall += Math.max(2, Math.round(n * F.wall * wl));
   return s;
 }
 
@@ -3446,6 +3541,7 @@ export function restore(o) {
     o.raid.c = Math.max(1, Math.floor(o.raid.c));
     o.raid.armor = clamp(Math.floor(o.raid.armor), 0, RAID.gunMax);
     o.raid.wall = Math.max(0, Math.floor(o.raid.wall));
+    if (o.raid.fix) o.raid.fix = 1; else delete o.raid.fix;
     o.mode = 'raid';
   }
   if (o.learn !== undefined) { const l = learnList(Array.isArray(o.learn) ? o.learn : null); if (l) o.learn = l; else delete o.learn; }   // 72절: 아는 것(모르는 id는 버리고, 다 알면 필드가 없다)
@@ -7335,6 +7431,7 @@ export function stateHash(s) {
       for (const r of s.rows) for (const c of r.cells) if (c.op === 'add') h = hash(h, c.step.toFixed(6));
     }
   }
-  if (s.raid) h = hash(h, 'raid', s.raid.k, s.raid.c, s.raid.armor, s.raid.wall);   // 방어전(mode 'raid' 판에만 — 없으면 해시 그대로)
+  if (s.raid) h = hash(h, 'raid', s.raid.k, s.raid.c, s.raid.armor, s.raid.wall);
+  if (s.raid && s.raid.fix) h = hash(h, 'fix');   // 복구 의뢰 판(단계 6 — 있을 때만)   // 방어전(mode 'raid' 판에만 — 없으면 해시 그대로)
   return h;
 }

@@ -1,6 +1,7 @@
 /* 밤 행렬 · 수비대(STORY.md 7.1~7.3 · 7.6~7.7, PLAN.md 3.5) — DOM 없는 셈.
    - 정예 · 대왕 레벨(L5k)이 회차에서 처음 열리는 밤(L5k−1 첫 클리어) 그 지역 터줏대감의 행렬이 온다. 회차마다 12번(행렬 k = 1~12).
-   - 막는 법은 이번 단계에서 '직접'(방어전 한 판 — core.newRaid)만. 막지 않은 채 다음 경보가 오면 앞의 행렬은 보상 없이 지나간다('pass').
+   - 막는 법은 셋 — 직접(방어전 한 판 — core.newRaid) · 자동 · 위임(defense.js). 막지 않은 채 다음 경보가 오면 앞의 행렬은 '지나감'('pass') —
+     defense.syncDefense가 수수료 · 보상 없는 자동 방어로 정리한다(지면 'lost' · 잠시의 상태).
    - 수비대(guard)는 줄지 않는다 — 진 방어의 부상은 '잠시 못 나가는' 상태(출격 몇 번 뒤 낫는다)다.
    - 저장: guard { n, hurt, heal, gun, armor, units, kits, bp, open, uid }, raid { c, done, rec, coin, woke } — store.normalize가 모양을, 여기 syncRaid가 결성 · 지나감을 맞춘다.
    판 규칙(core.js)은 읽기만 한다(행렬 판 · 표 · 경보 레벨). */
@@ -222,7 +223,7 @@ export function raidRecord(s, n0) {
   const r = {};
   if ((s.stats.lost | 0) === 0) r.p = 1;
   if (s.squad.n <= Math.max(1, GUARD.close * n0)) r.a = 1;
-  if (s.boss && s.boss.t <= GUARD.fast * RAID.bossKill) r.f = 1;
+  if (s.boss && s.boss.t <= GUARD.fast * (s.params && s.params.bossKill || RAID.bossKill)) r.f = 1;
   return r;
 }
 /* 직접 막았다: 보상 · 경험치 · 병과 조 열림 · 기록 · 비상 끝. rnd = 0~1 난수(설계도 30% — 화면은 Math.random, 시험은 고정값).
@@ -253,12 +254,12 @@ export function winRaid(d, c, k0, rec = {}, rnd = Math.random) {
 }
 /* 직접 막다 졌다: 병력 20%(다친 사람이 이미 그만큼이면 그대로)와 가장 센 다치지 않은 조 하나가 출격 2번(의무조가 있으면 1번) 쉰다.
    수비대는 줄지 않는다. 다시 하기는 무료 — 비상은 그대로 */
-export function loseRaid(d) {
+export function loseRaid(d, less = 0) {
   syncRaid(d);
   const g = d.guard;
   if (!g) return { hurt: 0, unit: '' };
   const med = g.units.some((u) => u.cls === 'medic' && !(u.hurt > 0));
-  const T = med ? GUARD.hurt.medic : GUARD.hurt.sorties;
+  const T = Math.max(1, (med ? GUARD.hurt.medic : GUARD.hurt.sorties) - Math.max(0, less | 0));   // 단계 6: 의무실 · 구급 상자는 한 번 빨리(defense.hurtLess — 1번 아래로는 안 간다)
   const before = g.hurt | 0;
   g.hurt = Math.min(g.n - 1, Math.max(before, Math.ceil(GUARD.hurt.frac * g.n)));
   if (g.hurt > 0) g.heal = Math.max(g.heal | 0, T);
@@ -295,9 +296,15 @@ export function syncRaid(d) {
   const had = JSON.stringify([d.raid || null, d.guard ? 1 : 0]);
   const R = ensureRaid(d);
   const c = raidCycle(d);
-  if (R.c !== c) { R.c = c; R.done = {}; }
+  // 단계 6: 막지 않은 채 지나간 행렬은 '정리할 것'(pend)으로 — defense.syncDefense가 수수료 · 보상 없는 자동 방어로 정리한다(수비대가 있을 때만)
+  const pend = (pc, pk) => { if (!d.guard) return; if (!Array.isArray(R.pend)) R.pend = []; if (!R.pend.some((x) => x.c === pc && x.k === pk)) R.pend.push({ c: pc, k: pk }); };
+  if (R.c !== c) {
+    const ot = raidTop(d, R.c);   // 앞 회차의 마지막 행렬(대왕)이 남아 있었으면
+    if (R.c < c && ot && !R.done[raidL(ot)]) pend(R.c, ot);
+    R.c = c; R.done = {};
+  }
   const top = raidTop(d, c);
-  for (let k = 1; k < top; k++) if (!R.done[raidL(k)]) R.done[raidL(k)] = 'pass';
+  for (let k = 1; k < top; k++) if (!R.done[raidL(k)]) { R.done[raidL(k)] = 'pass'; pend(c, k); }
   if (top && !d.guard) d.guard = formGuard(c, top);
   return had !== JSON.stringify([d.raid, d.guard ? 1 : 0]);
 }

@@ -187,6 +187,20 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .gd-bp { display: flex; flex-wrap: wrap; gap: 4px; font-size: 12px; }
 .gd-bp span { padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--muted); }
 .gd-bp span.on { background: rgba(255, 196, 92, 0.18); color: var(--amber); }
+.rd-cons { display: flex; flex-wrap: wrap; gap: 6px; }
+.rd-cons button { flex: 1 1 30%; min-width: 96px; padding: 6px 8px; border-radius: 10px; border: 2px solid var(--edge); background: rgba(255, 255, 255, 0.06); color: inherit; font: inherit; font-size: 12px; line-height: 1.3; text-align: left; }
+.rd-cons button b { display: block; font-size: 13px; }
+.rd-cons button.on { background: rgba(255, 196, 92, 0.2); border-color: var(--amber); }
+.rd-cons button:disabled { opacity: 0.45; }
+.rd-calc { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.25); font-size: 12.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.rd-side { display: grid; gap: 1px; line-height: 1.15; }
+.rd-side small { font-family: var(--body); font-size: 12px; font-weight: 700; opacity: 0.85; }
+.gd-kits { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.gd-kits button { padding: 3px 8px; border-radius: 999px; border: 2px solid var(--edge); background: rgba(255, 255, 255, 0.06); color: inherit; font: inherit; font-size: 11.5px; }
+.gd-kits button.on { background: rgba(255, 196, 92, 0.2); border-color: var(--amber); color: var(--amber); }
+.gd-sec .upg.scar { box-shadow: inset 0 0 0 3px rgba(170, 90, 230, 0.6); }
+.gd-sec .row2 { display: flex; gap: 6px; margin-top: 6px; }
+.gd-sec .row2 .btn { flex: 1; font-size: 15px; min-height: 48px; padding: 8px 10px; }
 .town-strip { position: relative; z-index: 2; width: min(420px, calc(100% - 20px)); margin: 0 auto max(10px, env(safe-area-inset-bottom)); background: rgba(20, 14, 38, 0.8); border: 3px solid var(--edge); border-radius: 18px; padding: 9px; gap: 7px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
 .town-strip .btn.primary { min-height: 54px; font-size: 25px; }
 .town-strip .btn.endless { min-height: 44px; font-size: 18px; }
@@ -1028,11 +1042,16 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <h2><span id="rdTitle">밤 행렬</span> <button class="back" id="rdBack" data-back="title">닫기</button></h2>
     <p class="muted" id="rdWhat"></p>
     <p class="raid-line" id="rdBoss"></p>
+    <div class="raid-box" id="rdTwist" hidden></div>
     <div class="raid-box" id="rdPlan" hidden></div>
     <div class="raid-box" id="rdGuard"></div>
     <div class="raid-box" id="rdReward"></div>
-    <div class="stack" style="margin-top:12px">
+    <div class="raid-box" id="rdConsBox"><h3>소모품 <small class="muted" id="rdConsN"></small></h3><div class="rd-cons" id="rdCons"></div></div>
+    <p class="rd-calc" id="rdCalc"></p>
+    <div class="stack" style="margin-top:10px">
       <button id="rdGo" class="btn primary" data-focus>직접 막기</button>
+      <button id="rdAuto" class="btn rd-side"><b>자동 방어</b><small id="rdAutoS"></small></button>
+      <button id="rdHire" class="btn rd-side"><b>완전 위임</b><small id="rdHireS"></small></button>
       <button id="rdBarracks" class="btn">수비대 막사</button>
       <p class="muted" id="rdNote" style="font-size:12px;text-align:center"></p>
     </div>
@@ -1045,6 +1064,15 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="raid-line" id="gdLine"></p>
     <div id="gdBody"></div>
     <button id="gdBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
+  </div>
+</section>
+
+<section id="scrFort" class="screen dim" hidden>
+  <div class="sheet">
+    <h2>방어 시설 <span class="coinchip" id="ftCoins">0</span> <span class="partchip" id="ftParts">부품 0</span></h2>
+    <p class="raid-line" id="ftLine"></p>
+    <div id="ftBody"></div>
+    <button id="ftBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
   </div>
 </section>
 

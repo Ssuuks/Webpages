@@ -151,6 +151,7 @@ export const BUILDINGS = [
   { id: 'armory', name: '무기고', who: '뭉치', opens: 'upg', only: 'ammo' },
   { id: 'radio', name: '무전탑', who: '방울', opens: 'pet' },
   { id: 'guard', name: '수비대 막사', who: '꼬마 도깨비', opens: 'guard' },   // 단계 5: 첫 행렬(수비대 결성) 뒤에 열린다 — 병력 모집 · 공용 장비 · 병과 조 · 승급
+  { id: 'fort', name: '방어 시설', who: '안전모', opens: 'fort' },   // 단계 6: 첫 행렬 뒤 — 시설 칸 · 짓기 · 침식 흔적 · 복구
 ];
 
 /* 새 일이 있는 건물(점) — 살 수 있는 강화 · 새로 합류한 영웅 · 호출할 부품 · 올릴 성. opt: { newHero(합류 안내를 아직 안 본 영웅이 있다), petOpen(무전탑이 열렸다) } */
@@ -168,7 +169,8 @@ export function townDots(d, opt = {}) {
   dots.lodge = !!opt.newHero || LEAD_IDS.some((id) => { const l = heroLvOf(d, id); return l > 0 && l < lim.cap && d.coins >= heroCost(l); });
   // 단계 3: 호출할 부품 · 줄 고르는 신호 · 올릴 수 있는 성/공명(신호가 다음 걸음만큼)
   dots.radio = !!opt.petOpen && ((d.parts | 0) >= CALL.parts || (d.call && d.call.pick > 0) || Object.values(d.mates || {}).some((m) => (m.sig | 0) >= (m.star < STAR_MAX ? STAR_SIG[m.star - 1] : resCost(m.res | 0))));
-  dots.guard = !!opt.guardDot;   // 단계 5: 밤 행렬이 와 있다(셈은 guard.js — main.js가 flags로 넘긴다)
+  dots.guard = !!opt.guardDot;
+  dots.fort = !!opt.fortDot;   // 단계 6: 고칠 곳(침식 흔적 · 잠든 주민)이 있다   // 단계 5: 밤 행렬이 와 있다(셈은 guard.js — main.js가 flags로 넘긴다)
   return dots;
 }
 export const anyDot = (dots) => Object.values(dots).some(Boolean);

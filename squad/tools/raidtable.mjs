@@ -55,7 +55,9 @@ async function main() {
       if (only.size && !only.has(`${c}:${k}`)) { if (rows[c][k]) guess = rows[c][k].mul; continue; }
       if (keep && rows[c][k]) guess = rows[c][k].mul;
       const g = base[c][k];
-      const tab = (mul) => ({ sim: C.SIM, rows: { [c]: { [k]: { ...g, mul } } } });
+      let boss = keep && rows[c][k] && rows[c][k].boss ? rows[c][k].boss : 0;   // 우두머리 체력 배수(45초를 넘는 칸만)
+      const tab = (mul) => ({ sim: C.SIM, rows: { [c]: { [k]: { ...g, mul, ...(boss ? { boss } : {}) } } } });
+      for (let pass = 0; ; pass++) {
       // 로그 이분법: 승률이 TARGET이 되는 mul(승률은 mul에 대해 줄어든다)
       const span = keep ? 1.5 : 4;
       let lo = Math.log(guess / span), hi = Math.log(guess * span), best = null;
@@ -69,20 +71,30 @@ async function main() {
       const mul = Math.round(best.mul * 1000) / 1000;
       const fin = await measure(pool, W, tab(mul), c, k, 2 * N, 777777);   // 다른 시드로 다시 잰다(표에 적는 값)
       guess = mul;
-      rows[c][k] = { n: g.n, gun: g.gun, armor: g.armor, units: g.units, mul, win: Math.round(fin.win * 1000) / 1000 };
+      // 45초를 넘으면 우두머리 체력을 넘친 만큼 줄이고 다시 잰다(PLAN.md 3.6 ⑤ — mul^0.6 다음 칸마다)
+      const len = median(fin.t), bt = median(fin.bossT);
+      if (len > 45 && pass < 2) {
+        const f = Math.max(0.4, (bt - (len - 43)) / Math.max(1, bt));
+        boss = Math.round(1000 * (boss || 1) * f) / 1000;
+        console.log(`  c${c} k${k}: ${len.toFixed(1)}초 — 우두머리 체력 × ${boss}로 다시`);
+        continue;
+      }
+      rows[c][k] = { n: g.n, gun: g.gun, armor: g.armor, units: g.units, mul, ...(boss ? { boss } : {}), win: Math.round(fin.win * 1000) / 1000 };
       const lv = (C.useRaid(tab(mul)), C.buildRaid(k, c));
-      const line = { c, k, L: C.raidL(k), kind: C.RAID.kinds[k - 1], n: g.n, gun: g.gun, armor: g.armor, units: g.units.map((u) => u.cls).join('·') || '-', mul, win: +(100 * fin.win).toFixed(1), len: +median(fin.t).toFixed(1), boss: +median(fin.bossT).toFixed(1), left: +median(fin.left).toFixed(2), run: +(lv.arenaZ / lv.speed).toFixed(1) };
+      const line = { c, k, L: C.raidL(k), kind: C.RAID.kinds[k - 1], ...(boss ? { bossMul: boss } : {}), n: g.n, gun: g.gun, armor: g.armor, units: g.units.map((u) => u.cls).join('·') || '-', mul, win: +(100 * fin.win).toFixed(1), len: +median(fin.t).toFixed(1), boss: +median(fin.bossT).toFixed(1), left: +median(fin.left).toFixed(2), run: +(lv.arenaZ / lv.speed).toFixed(1) };
       report = report.filter((x) => !(x.c === c && x.k === k));
       report.push(line);
       report.sort((a, b) => a.c - b.c || a.k - b.k);
-      console.log(`c${c} k${k} L${line.L} ${line.kind}  수비대 ${g.n}명 총${g.gun} 방탄${g.armor} 조 ${line.units}  mul ${mul}  승률 ${line.win}%  판 ${line.len}초(우두머리 ${line.boss}초)  남은 ${line.left}  (${Math.round((Date.now() - t0) / 1000)}s)`);
+      console.log(`c${c} k${k} L${line.L} ${line.kind}  수비대 ${g.n}명 총${g.gun} 방탄${g.armor} 조 ${line.units}  mul ${mul}${boss ? ` 우두머리×${boss}` : ''}  승률 ${line.win}%  판 ${line.len}초(우두머리 ${line.boss}초)  남은 ${line.left}  (${Math.round((Date.now() - t0) / 1000)}s)`);
+      break;
+      }
     }
   }
   pool.close();
   if (process.argv.includes('--dry')) return;
   const body = Object.entries(rows).map(([c, ks]) => `    ${c}: {\n${Object.entries(ks).map(([k, r]) => `      ${k}: ${JSON.stringify(r)},`).join('\n')}\n    },`).join('\n');
   fs.writeFileSync(new URL('../assets/raidtable.js', import.meta.url), `/* 방어전 표 — node squad/tools/raidtable.mjs 로 만든다(손으로 고치지 않는다).
-   rows[회차][행렬 k] = 기본 수비대(n 병력 · gun 총 · armor 방탄 · units 병과 조 — guard.baseGuards)와 보정 배수 mul(적 · 벽 · 우두머리 체력),
+   rows[회차][행렬 k] = 기본 수비대(n 병력 · gun 총 · armor 방탄 · units 병과 조 — guard.baseGuards)와 보정 배수 mul(적 · 벽 · 우두머리 체력), boss(45초를 넘던 칸만 — 우두머리 체력 배수),
    win = 그 값으로 sloppy0.1 봇(대장 뭉치 Lv3)이 이긴 몫(목표 ${TARGET} — ${BAND[0]}~${BAND[1]}). SIM이 다르면 쓰지 않고 초안 식(core.raidRow)으로 만든다. */
 export const RAID_TABLE = {
   sim: ${C.SIM},

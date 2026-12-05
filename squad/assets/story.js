@@ -47,6 +47,7 @@ export const WHO = {
   hareuruk: { name: '화르륵', color: '#FF6B3D' },
   gomgom: { name: '곰곰이', color: '#E8A0C8' },
   goblin: { name: '꼬마 도깨비', color: '#9BD86B' },
+  helmet: { name: '안전모', color: '#F2C14E' },   // 와장창이 놓고 간 안전모를 쓴 공사장 사람 — 방어 시설 · 복구(단계 6)
   folk: { name: '주민', color: '#E0D6C2' },
 };
 
@@ -414,7 +415,15 @@ export const RAID_LINES = {
   lost: { who: 'bori', text: '잠든 사람 이름 불러 줘요. 크게.' },
   hurt: { who: 'folk', text: '괜찮아요, 두 밤만 쉬면 돼요. 보리 선생님이 그랬어요.' },
   barracks: { who: 'goblin', text: '훈련은 세게! 집엔 꼭 가!' },
-  recruit: { who: 'mungchi', text: '머릿수 늘었다! 숫자는 거짓말 안 해!' },
+  recruit: { who: 'goblin', text: '머릿수 늘었다! 숫자는 거짓말 안 해!' },
+  // 단계 6(lore/CHARACTERS.md 4.4 · SCENARIO.md 5.2): 자동 · 위임 · 졌을 때 · 고쳤을 때 · 방어 시설
+  auto: { who: 'goblin', text: '지휘관 없어도 한다! …있으면 더 좋고!' },
+  hire: { who: 'puppy', text: '확실 경비 불렀어요, 단골님. 비싸요. 대신 확실해요. 아무도 안 구하고 쫓아내기만 하지만요.' },
+  hired: { who: 'puppy', text: '확실 경비 왔다 갔어요. 아무도 안 구하고 쫓아내기만 했어요. 확실하죠?' },
+  scar: { who: 'helmet', text: '덩굴 걷고 판자 댄다! 새로 짓자, 원래대로 말고!' },
+  fixed: { who: 'helmet', text: '판자 댔다! 흉터는 남겨 둬. 그것도 마을 얘기니까.' },
+  fort: { who: 'helmet', text: '울타리부터 세운다! 새로 짓자, 원래대로 말고!' },
+  tower: { who: 'goblin', text: '감시탑 섰다! 이제 우리끼리도 막아 본다!' },
   // 지역(0 모래 고개 ~ 5 놀이공원)의 터줏대감이 행렬을 이끌고 하는 말
   boss: [
     { who: 'urak', text: '마을? 거기도 고개야. 다들 처음으로 돌아가!' },
