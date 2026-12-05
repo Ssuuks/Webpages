@@ -1,0 +1,162 @@
+/* 마을 껍데기(STORY.md 3.3 · 6.2 · 6.3, PLAN.md 3.1) — DOM 없는 셈.
+   주민 수 · 마을 단계 · 다음 단계까지는 저장하지 않고 별 · 회차 진행에서 셈한다(옛 저장도 처음 여는 순간 그만큼의 마을이 선다).
+   저장하는 것은 `town: { day }`(출격 날짜 — 출격 1번 = 하루) 하나뿐이다.
+   판 규칙(core.js)은 건드리지 않는다 — 여기서 core에서 가져오는 것은 레벨 태그와 상한 식을 읽기만 한다. */
+import { levelTag, upgCap } from './core.js';
+import { heroCapC, heroCost, finCost, HERO_IDS } from './roster.js';
+import { capStage, endedCycles, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt, upgCost, finOpenFor, finLv, heroLvOf } from './store.js';
+
+/* ---------- 구조 = 주민(3.3) ---------- */
+/* 구조 대상 R(L): 보통 5 · 정예(어려움) 10 · 대왕(매우 어려움) 20. 별 1 = 첫 클리어 60%, 별 2 80%, 별 3 100%.
+   대왕을 깨면 지역 이주민 20 × 장(별과 상관없이). 회차마다 따로 센다 — 구조는 1 · 2회차 이야기의 몫이라 3회차(순찰)부터는 새 주민이 없다 */
+export const RESCUE = { normal: 5, hard: 10, super: 20, star: [0, 0.6, 0.8, 1], migrant: 20, cycles: 2 };
+export function rescueTarget(L) {
+  const t = levelTag(L).tag;
+  return t === 'super' ? RESCUE.super : t === 'hard' ? RESCUE.hard : RESCUE.normal;
+}
+const starsIn = (n) => Math.max(0, Math.min(3, n | 0));
+/* 별 n개로 구한 사람 수 */
+export const rescueOf = (L, stars) => Math.round(rescueTarget(L) * RESCUE.star[starsIn(stars)]);
+/* 대왕(10의 배수)을 깨서 이주해 오는 사람 수 — 별과 상관없이 깨기만 하면 */
+export const migrantsOf = (L, stars) => (starsIn(stars) > 0 && L >= 10 && L <= CYCLE_LEVELS && L % 10 === 0 ? RESCUE.migrant * (L / 10) : 0);
+/* 레벨 하나를 별 n개로 깼을 때 마을에 느는 사람(구조 + 이주민) */
+export const popOf = (L, stars) => rescueOf(L, stars) + migrantsOf(L, stars);
+
+/* 회차 c의 레벨별 별(그 회차의 진행으로 이미 깬 레벨은 적어도 별 1로 친다 — 별을 못 적던 옛 저장도 마을이 선다) */
+function starsOf(d, c, L) {
+  const P = c <= 1 ? d : d.cyc && d.cyc[c];
+  if (!P) return 0;
+  const st = (P.stars && P.stars[L]) | 0;
+  return starsIn(st || (L < (P.maxL | 0) ? 1 : 0));
+}
+/* 회차 c에서 구한 사람 { rescued, migrants } */
+export function cyclePop(d, c) {
+  let rescued = 0, migrants = 0;
+  for (let L = 1; L <= CYCLE_LEVELS; L++) {
+    const s = starsOf(d, c, L);
+    if (!s) continue;
+    rescued += rescueOf(L, s);
+    migrants += migrantsOf(L, s);
+  }
+  return { rescued, migrants };
+}
+/* 주민 수 { total, rescued, migrants } */
+export function townPopInfo(d) {
+  let rescued = 0, migrants = 0;
+  for (let c = 1; c <= Math.min(maxCycle(d), RESCUE.cycles); c++) {
+    const p = cyclePop(d, c);
+    rescued += p.rescued;
+    migrants += p.migrants;
+  }
+  return { total: rescued + migrants, rescued, migrants };
+}
+export const townPop = (d) => townPopInfo(d).total;
+
+/* ---------- 마을 단계 = 지금의 상한(6.3) ---------- */
+/* 단계 값은 지금 capStage 그대로다(1 = 1회차 엔딩 전, 2 = 1회차 엔딩, +2회차 엔딩, +올 별3). 이름 · 건물 그림 단계만 새로 붙는다 */
+export const TOWN_STAGES = [
+  null,
+  { n: 1, name: '피난 캠프', tier: 'tent' },
+  { n: 2, name: '고갯마을', tier: 'wood' },
+  { n: 3, name: '고갯읍', tier: 'stone' },
+  { n: 4, name: '고갯성', tier: 'steel' },
+];
+export const townStage = (d) => capStage(d);
+export const townStageInfo = (d) => TOWN_STAGES[Math.max(1, Math.min(4, townStage(d)))];
+
+/* 출격 날짜(출격 1번 = 하루) */
+export const townDay = (d) => Math.max(0, (d.town && d.town.day) | 0);
+export function bumpDay(d) {
+  if (!d.town || typeof d.town !== 'object') d.town = { day: 0 };
+  d.town.day = townDay(d) + 1;
+  return d.town.day;
+}
+
+/* ---------- 강화 · 영웅 상한의 상태(화면 main.js와 마을 점이 함께 읽는다) ---------- */
+/* 강화 하나 { lv, cap(지금 살 수 있는 끝), max(이 단계의 끝), canBuy, locked, maxed, at(더 올리려면 깨야 하는 레벨 — 1회차만), stage }.
+   1회차는 진행에 따라 10단계까지(예전 그대로), 2회차가 열리면 진행 조건 없이 20단계, 최종(2회차 엔딩 · 올 별3) 30단계 */
+export function upgState(d, id) {
+  const stage = capStage(d);
+  const lv = upgLv(d, id);
+  const max = upgMaxAt(stage);
+  const m = d.maxL;
+  const cap = stage === 1 ? Math.min(max, upgCap(m, 1)) : max;
+  const maxed = lv >= max;
+  const locked = !maxed && lv >= cap;
+  let at = 0;
+  if (locked) for (let k = m + 1; k <= CYCLE_LEVELS + 1; k++) if (upgCap(k, 1) > lv) { at = k - 1; break; }
+  return { lv, cap, max, maxed, locked, canBuy: !maxed && !locked, at, stage };
+}
+/* 영웅 레벨 상한: 지금 살 수 있는 끝(cap)과 이 단계의 끝(max), 더 올리려면 깨야 하는 레벨(at — 1회차만) */
+export function heroLimitOf(d) {
+  const stage = capStage(d);
+  const max = heroMaxAt(stage);
+  const m = d.maxL;
+  const cap = stage === 1 ? heroCapC(1, m) : max;
+  let at = 0;
+  if (cap < max) for (let k = m + 1; k <= CYCLE_LEVELS + 1; k++) if (heroCapC(1, k) > cap) { at = k - 1; break; }
+  return { cap, max, at, stage };
+}
+
+/* ---------- 다음 단계까지 ---------- */
+/* 1회차 안: 상한(강화 단계 · 영웅 레벨)이 더 오르는 가장 가까운 레벨 — { kind: 'level', at(깨야 하는 레벨), left(남은 레벨 수), ending(그게 1회차 엔딩이면) }.
+   그 뒤: { kind: 'end2' } 2회차 엔딩 · { kind: 'stars', have, need } 한 회차 올 별3 · 최종이면 null */
+export function nextStage(d) {
+  const stage = townStage(d);
+  if (stage === 1) {
+    const m = d.maxL;
+    const max = upgMaxAt(1);
+    const u0 = Math.min(max, upgCap(m, 1));
+    const h0 = heroCapC(1, m);
+    for (let k = m + 1; k <= CYCLE_LEVELS + 1; k++) {
+      if (k === CYCLE_LEVELS + 1 || Math.min(max, upgCap(k, 1)) > u0 || heroCapC(1, k) > h0) return { kind: 'level', at: k - 1, left: k - m, ending: k === CYCLE_LEVELS + 1 };
+    }
+    return { kind: 'level', at: CYCLE_LEVELS, left: 1, ending: true };
+  }
+  if (stage >= 4) return null;
+  const out = [];
+  if (endedCycles(d) < 2) out.push({ kind: 'end2' });
+  if (!(allStarsHave(d) >= CYCLE_LEVELS * 3)) out.push({ kind: 'stars', have: allStarsHave(d), need: CYCLE_LEVELS * 3 });
+  return out[0] || null;
+}
+/* 어느 회차든 가장 많이 모은 회차의 별(올 별3 = L1~60 모두 ★3 = 180) */
+function allStarsHave(d) {
+  let best = 0;
+  for (let c = 1; c <= maxCycle(d); c++) {
+    const st = (c === 1 ? d.stars : d.cyc && d.cyc[c] ? d.cyc[c].stars : null) || {};
+    let n = 0;
+    for (let L = 1; L <= CYCLE_LEVELS; L++) n += st[L] | 0;
+    best = Math.max(best, n);
+  }
+  return best;
+}
+
+/* ---------- 건물(6.2) — 1단계는 지금 화면을 그대로 연다 ---------- */
+/* opens: 어느 화면을 여나('levels' · 'upg' + only · 'hero' · 'pet'). 열림은 지금 화면이 열리는 조건 그대로(새 조건을 만들지 않는다) */
+export const BUILDINGS = [
+  { id: 'hq', name: '본부', who: '뭉치', opens: 'levels' },
+  { id: 'camp', name: '훈련소', who: '뭉치', opens: 'upg', only: 'start' },
+  { id: 'forge', name: '대장간', who: '대장장이', opens: 'upg', only: 'fire' },
+  { id: 'depot', name: '보급창', who: '촌장', opens: 'upg', only: 'coin' },
+  { id: 'lodge', name: '동료 숙소', who: '보리', opens: 'hero' },
+  { id: 'armory', name: '무기고', who: '뭉치', opens: 'upg', only: 'ammo' },
+  { id: 'radio', name: '무전탑', who: '방울', opens: 'pet' },
+];
+
+/* 새 일이 있는 건물(점) — 살 수 있는 강화 · 새로 합류한 영웅 · 받을 알. opt: { newHero(합류 안내를 아직 안 본 영웅이 있다), petOpen(무전탑이 열렸다) } */
+export function townDots(d, opt = {}) {
+  const dots = {};
+  const buy = (id) => {
+    if (finOpenFor(d, id) && upgLv(d, id) >= upgMaxAt(capStage(d))) return d.coins >= finCost(finLv(d, id));
+    const st = upgState(d, id);
+    return st.canBuy && d.coins >= upgCost(st.lv);
+  };
+  dots.camp = buy('start');
+  dots.forge = buy('fire');
+  dots.depot = buy('coin');
+  const lim = heroLimitOf(d);
+  dots.lodge = !!opt.newHero || HERO_IDS.some((id) => { const l = heroLvOf(d, id); return l > 0 && l < lim.cap && d.coins >= heroCost(l); });
+  dots.radio = !!opt.petOpen && (d.pets.eggs | 0) > 0;
+  return dots;
+}
+export const anyDot = (dots) => Object.values(dots).some(Boolean);

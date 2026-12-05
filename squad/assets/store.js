@@ -39,6 +39,7 @@ export function defaults() {
     pets: { own: {}, sel: '', team: [], slots: 1, eggs: 0, pity: 0, got: 0 },   // 펫: 가진 펫 → { lv, sh(조각) }, 고른 펫, 알 개수, 천장 세기, 받은 첫 알
     ammo: { sel: '', selE: '', seen: 0 },   // 탄종(ARSENAL.md 3절): 캠페인에 고른 탄종('' = 보통탄), 무한모드 준비 화면에서 고른 탄종(selE — 무한모드 전용 탄 포함), 열림 안내를 본 별 문턱. 열림은 저장하지 않고 모은 별로 센다
     gun: { sel: 'rifle' },
+    town: { day: 0 },                // 마을(STORY.md 11절 · PLAN.md 단계 1): 출격 날짜(출격 1번 = 하루). 주민 수 · 마을 단계는 저장하지 않고 별 · 회차 진행에서 셈한다(town.js)
     supply: { men: false, legend: false, revive: false, relic: '' },   // 무한모드 출격 보급품(ENDGAME.md 27절): 다음 출격에 살 것 — 출격하는 순간 코인을 내고 비운다           // 총 종류(ENDGAME.md 21절 — 무한모드 개편 판): 출격 때 들고 갈 총. 열림은 탄종처럼 모은 별로 센다
   };
 }
@@ -203,6 +204,9 @@ export function normalize(o) {
   out.supply = { men: su.men === true, legend: su.legend === true, revive: su.revive === true, relic: typeof su.relic === 'string' && su.relic.length < 24 ? su.relic : '' };
   const gn = o.gun && typeof o.gun === 'object' ? o.gun : {};
   out.gun = { sel: GUNS[gn.sel] ? gn.sel : 'rifle' };
+  // 마을: 알려진 칸은 값을 고치고, 더 새 탭이 더한 칸(꾸미기 · 광장 …)은 그대로 둔다
+  const tw = o.town && typeof o.town === 'object' && !Array.isArray(o.town) ? o.town : {};
+  out.town = { ...tw, day: clampInt(tw.day, 0, 1e9) };
   return out;
 }
 

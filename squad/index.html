@@ -126,22 +126,55 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
   background: #FFD84A; box-shadow: inset -3px -3px 0 #D08A12, 0 0 0 2px #3A2306;
 }
 
-/* 타이틀 */
-#scrTitle { justify-content: space-between; background: linear-gradient(180deg, rgba(20, 14, 38, 0.5) 0%, rgba(20, 14, 38, 0) 38%, rgba(20, 14, 38, 0) 50%, rgba(20, 14, 38, 0.86) 100%); }
+/* 마을(첫 화면) — 모래 고개 마을 땅 위에 건물 일곱 칸, 아래 띠에 이어하기 · 출격 · 무한모드 */
+#scrTown { justify-content: flex-start; gap: 8px; background: #3A2A4A; padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+#townBg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; image-rendering: crisp-edges; z-index: -1; pointer-events: none; }
+.town-head { width: min(420px, 100%); display: grid; gap: 5px; justify-items: center; }
+.town-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.logo-s { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; display: flex; gap: 6px; align-items: baseline; text-shadow: 0 3px 0 var(--edge), 2px 0 0 var(--edge), -2px 0 0 var(--edge), 0 -2px 0 var(--edge); }
+.logo-s .l1 { color: #FFFFFF; }
+.logo-s .l2 { color: var(--amber); transform: rotate(-4deg); display: inline-block; }
+.town-res { display: flex; align-items: center; gap: 8px; font-size: 14px; background: rgba(14, 10, 26, 0.66); border-radius: 999px; padding: 4px 12px; }
+.town-res .star-chip { color: #FFD84A; font-variant-numeric: tabular-nums; }
+.town-head .tag { margin: 0; font-size: 12px; padding: 3px 12px; }
+.town-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.town-chip { font: 700 12px var(--body); padding: 3px 10px; border-radius: 999px; background: rgba(14, 10, 26, 0.66); }
+.town-chip.stage { color: var(--amber); font-family: var(--display); font-weight: 400; font-size: 14px; }
+.town-next { font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; background: rgba(14, 10, 26, 0.5); border-radius: 999px; padding: 2px 10px; }
+.town-grid { width: min(420px, 100%); flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 138px)); align-content: center; gap: 8px; }
+.bld { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1px; min-height: 0; padding: 4px 2px 6px; border-radius: 14px; background: rgba(42, 34, 68, 0.84); border: 3px solid var(--edge); box-shadow: 0 3px 0 var(--edge); overflow: hidden; transition: transform 0.06s ease, box-shadow 0.06s ease; }
+button.bld:active { transform: translateY(3px); box-shadow: 0 0 0 var(--edge); }
+.bld-art { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.bld-art canvas { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; image-rendering: pixelated; image-rendering: crisp-edges; }
+.bld-name { font-family: var(--display); font-weight: 400; font-size: 15px; line-height: 1.1; text-shadow: 0 2px 0 var(--edge); }
+.bld-sub { font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--muted); text-align: center; }
+.bld.locked { opacity: 0.55; cursor: default; }
+.bld.lot { background: transparent; border: 3px dashed rgba(255, 246, 232, 0.28); box-shadow: none; }
+.bld.lot .bld-sub { color: rgba(255, 246, 232, 0.7); }
+.nudge { position: absolute; top: 5px; right: 5px; width: 13px; height: 13px; border-radius: 50%; background: #FF5D5D; box-shadow: 0 0 0 2px var(--edge); animation: nudge 1.4s ease-in-out infinite; pointer-events: none; }
+.btn .nudge { top: -5px; right: -5px; }
+@keyframes nudge { 50% { transform: scale(1.25); } }
+.town-strip { width: min(420px, 100%); background: rgba(20, 14, 38, 0.74); border: 3px solid var(--edge); border-radius: 18px; padding: 10px; gap: 8px; }
+.town-strip .btn.primary { min-height: 56px; font-size: 26px; }
+.town-strip .btn.endless { min-height: 46px; font-size: 18px; }
+.town-foot .btn { min-height: 40px; font-size: 14px; }
+.town-foot .btn small, .town-foot .btn span { font-family: var(--body); font-size: 12px; }
+@media (max-height: 700px) {
+  .logo-s { font-size: 26px; }
+  .town-head { gap: 3px; }
+  .bld-name { font-size: 14px; }
+  .town-strip { padding: 8px; gap: 6px; }
+  .town-strip .btn.primary { min-height: 50px; font-size: 24px; }
+  .town-strip .btn.endless { min-height: 40px; }
+}
 .logo { margin-top: 5vh; text-align: center; line-height: 0.95; }
 .logo .l1, .logo .l2 { display: block; font-family: var(--display); font-weight: 400; }
 .logo .l1 { font-size: clamp(50px, 16vw, 82px); color: #FFFFFF; text-shadow: 0 4px 0 var(--edge), 3px 0 0 var(--edge), -3px 0 0 var(--edge), 0 -3px 0 var(--edge); }
 .logo .l2 { font-size: clamp(62px, 21vw, 104px); color: var(--amber); transform: rotate(-4deg); margin-top: 2px; text-shadow: 0 6px 0 var(--amber-dark), 0 9px 0 var(--edge), 3px 0 0 var(--edge), -3px 0 0 var(--edge), 0 -3px 0 var(--edge); }
 .tag { margin: 12px auto 0; width: max-content; max-width: 92vw; text-align: center; font-size: 14px; font-weight: 600; text-shadow: 0 2px 2px rgba(0, 0, 0, 0.8); background: rgba(14, 10, 26, 0.62); border-radius: 999px; padding: 5px 14px; }
 .menu { width: min(380px, 100%); display: flex; flex-direction: column; gap: 10px; }
-.menu .btn.primary { min-height: 64px; font-size: 28px; }
 .menu .btn.endless { min-height: 52px; font-size: 20px; flex-direction: column; gap: 2px; line-height: 1.1; border-color: #B79CFF; }
 .menu .btn.endless small { font-family: var(--body); font-size: 12px; color: var(--muted); font-weight: 600; }
-.menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.menu-grid .btn { min-height: 56px; font-size: 15px; padding: 0 4px; flex-direction: column; gap: 2px; line-height: 1.1; }
-.menu-grid .btn small { font-family: var(--body); font-size: 11px; color: var(--muted); font-weight: 600; }
-.stars-total { text-align: center; font-size: 13px; color: var(--muted); }
-.stars-total b { color: #FFD84A; }
 .notes-link { display: block; margin: 2px auto 0; padding: 6px 12px; background: none; border: 0; color: var(--muted); font: 600 12px var(--body); text-decoration: underline; cursor: pointer; }
 .notes-meta { margin: -4px 0 10px; font-size: 13px; color: var(--muted); }
 .notes-list { margin: 0 0 6px; padding-left: 18px; font-size: 14px; line-height: 1.5; }
@@ -232,6 +265,7 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 .card .boss-line { margin-top: 4px; font-size: 14px; opacity: 0.85; }
 #bossName { white-space: nowrap; }
 .card .new { margin-top: 6px; font-family: var(--display); font-size: 18px; color: var(--amber); text-shadow: 0 2px 0 var(--edge); }
+.card .rescue { margin-top: 4px; font-size: 14px; font-weight: 700; color: #9FE8A8; background: rgba(14, 10, 26, 0.62); border-radius: 999px; padding: 2px 12px; text-shadow: 0 1px 2px #000; }
 .card .goal { margin-top: 2px; font-size: 13px; font-weight: 600; text-shadow: 0 1px 2px #000; }
 .card .unit-tip { margin: 6px auto 0; max-width: 300px; font-size: 13px; font-weight: 600; line-height: 1.45; background: rgba(14, 10, 26, 0.62); border-radius: 12px; padding: 6px 10px; }
 .sp-list { display: grid; gap: 6px; text-align: left; font-size: 13px; line-height: 1.4; }
@@ -643,12 +677,19 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <div id="zoneBanner" hidden role="status"><span id="zoneName"></span><b id="zoneDelta"></b><span id="zoneFrom"></span></div>
 <div id="infoPop" hidden role="dialog" aria-modal="true" aria-labelledby="infoHead"><div class="info-card"><b id="infoHead"></b><div id="infoBody"></div><button id="infoOk" class="btn small">닫기</button></div></div>
 
-<section id="scrTitle" class="screen" hidden>
-  <div>
-    <h1 class="logo"><span class="l1">숫자부대</span><span class="l2">돌격</span></h1>
+<section id="scrTown" class="screen" hidden data-tier="tent">
+  <canvas id="townBg" aria-hidden="true"></canvas>
+  <header class="town-head">
+    <div class="town-top">
+      <h1 class="logo-s"><span class="l1">숫자부대</span><span class="l2">돌격</span></h1>
+      <div class="town-res"><span class="coinchip" id="tCoins">0</span><b class="star-chip">★ <span id="tStars">0</span></b></div>
+    </div>
     <p class="tag" id="tTag"></p>
-  </div>
-  <div class="menu">
+    <div class="town-chips"><b class="town-chip stage" id="townStage"></b><span class="town-chip" id="townPop"></span><span class="town-chip" id="townDay"></span></div>
+    <p class="town-next" id="townNext"></p>
+  </header>
+  <div class="town-grid" id="townGrid" role="group" aria-label="마을 건물"></div>
+  <div class="menu town-strip">
     <button id="storeChip" hidden>저장 꺼짐 · 눌러서 확인</button>
     <div id="resumeCard" hidden>
       <b>작전 이어하기</b>
@@ -662,16 +703,11 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <button id="btnPlay" class="btn primary" data-focus><span id="tCycle" hidden></span>레벨 <span id="tPlayL">1</span> 출격</button>
     <div class="row end-row" id="endRow" hidden>
       <button id="btnEndless" class="btn endless">무한모드<small id="tEndless"></small></button>
-      <button id="btnPet" class="btn endless">펫<small id="tPet"></small></button>
     </div>
-    <div class="menu-grid">
-      <button id="btnLevels" class="btn">레벨</button>
-      <button id="btnHero" class="btn">영웅<small id="tHero">—</small></button>
-      <button id="btnUpg" class="btn">강화<small><span class="coinchip" id="tCoins">0</span></small></button>
-      <button id="btnSet" class="btn">설정</button>
+    <div class="row town-foot">
+      <button id="btnSet" class="btn small">설정</button>
+      <button id="btnNotes" class="btn small">패치 노트 · v<span id="tVer"></span></button>
     </div>
-    <p class="stars-total">모은 별 <b>★ <span id="tStars">0</span></b></p>
-    <button id="btnNotes" class="notes-link">패치 노트 · v<span id="tVer"></span></button>
   </div>
 </section>
 
@@ -694,11 +730,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrUpg" class="screen dim" hidden>
   <div class="sheet">
-    <h2>강화 <span class="coinchip" id="uCoins">0</span></h2>
+    <h2><span id="upgTitle">강화</span> <span class="coinchip" id="uCoins">0</span></h2>
     <div id="upgList" class="stack"></div>
+    <div id="upgAmmoBox">
     <h3>탄종 <small id="ammoStars" class="muted"></small></h3>
     <p class="muted" style="font-size:13px;margin:0 0 8px">캠페인에 들고 갈 탄종이에요. 별을 모으면 열려요. 별은 줄지 않아요. 좋은 점과 대신 잃는 점이 있어요. 출격 카드의 ‘함께 출격’에서도 고를 수 있어요(무한모드 탄종·총은 무한모드 출격 카드에서).</p>
     <div id="ammoList" class="stack"></div>
+    </div>
     <button id="upgBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
   </div>
 </section>
@@ -755,6 +793,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div class="big" id="cardL">1</div>
     <div class="region" id="cardRegion"></div>
     <div class="card-tag" id="cardTag" hidden></div>
+    <div class="rescue" id="cardRescue" hidden></div>
     <div class="new" id="cardNew"></div>
     <div class="boss-line" id="cardBoss"></div>
     <div class="goal" id="cardGoal"></div>
@@ -809,7 +848,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <button id="resReplay" class="btn" hidden>다시 하기</button>
       <button id="resHelp" class="btn" hidden></button>
       <button id="resBackup" class="btn small" hidden>백업 코드 복사(저장이 꺼져 있어요)</button>
-      <div class="row"><button id="resUpg" class="btn">강화</button><button id="resMenu" class="btn">메뉴로</button></div>
+      <div class="row"><button id="resUpg" class="btn">강화</button><button id="resMenu" class="btn" style="position:relative">마을로<i class="nudge" id="resDot" hidden></i></button></div>
     </div>
   </div>
 </section>
@@ -822,7 +861,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="muted" id="endNextInfo"></p>
     <p class="muted" id="endEndlessInfo"></p>
     <button id="endNext" class="btn primary" data-focus>2회차 시작</button>
-    <div class="row"><button id="endEndless" class="btn">무한모드</button><button id="endMenu" class="btn">메뉴로</button></div>
+    <div class="row"><button id="endEndless" class="btn">무한모드</button><button id="endMenu" class="btn">마을로</button></div>
   </div>
 </section>
 

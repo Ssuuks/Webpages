@@ -22,14 +22,15 @@
 
 | 무엇 | 어디 |
 |---|---|
-| 판 규칙 · 해시 | `assets/core.js` — `VERSION` · `SIM` 91~92, `newEndless` 2205, `newGame` 3106, `step` 3521, `parFor` 6656, `stateHash` 6778 |
+| 판 규칙 · 해시 | `assets/core.js` — `VERSION` · `SIM` 91~92, `newEndless` 2205, `newGame` 3116, `step` 3531, `parFor` 6694, `stateHash` 6816 |
 | 펫이 판에 드는 곳 | `core.js` 3150~3157(`opt.pets` → `s.pet` · `s.pets`, `petAvg`), `petP` 쓰는 곳 3364 · 3456 · 4197~4203 · 4828, 펫 해시 6806~6807 |
 | 영웅이 판에 드는 곳 | `core.js` `s.hero`(3120 둘레), `heroVal` 쓰는 곳 2249 · 3082 · 3162 · 3332 · 3421 |
 | 데이터 | `assets/roster.js` — `CAPS` 127, `HERO_COST` · `heroCost` · `heroCap` 160~163, `heroCapC` 168, `petP` 225, `HEROES` · `PETS` · `EGG` · `SHARD_COIN` · `PET_SLOTS` |
-| 저장 | `assets/store.js` — `defaults` 10(`heroes` 23 · `pets` 39), `normalize` 128(영웅 138~169 · 펫 185~196), `load` 209, `save` 224, `heroLvOf` 105, `endlessUnlocks` 72, `capStage` 304 · `heroMaxAt` 310 |
-| 화면 | `index.html` `section#scr*`(629~869: `scrTitle` · `scrLevels` · `scrHero` · `scrUpg` · `scrPet` · `scrResult` · `scrEnding` …), `main.js` `show()` 347 |
-| 정산 · 보상 | `main.js` 캠페인 `settleIfOver` 239, 원정 `settleEndless` 1991(이정표 알 2015), 원정 보스 알 3305, 첫 엔딩 알 `openEnding` 997~1000, 펫 열림 `petOpen` 675 · `endlessOpen` 1783 |
-| 시험 | `node --test squad/tests/` — `run.mjs`(규칙 · 저장 · 봇), `endgame.mjs`(해시 고정값 · 원정), `learn.mjs`(2회차 배움), `bosses.mjs` · `heroines.mjs` · `art.mjs` · `skins.mjs` · `sound.mjs` |
+| 저장 | `assets/store.js` — `defaults` 10(`heroes` 23 · `pets` 39 · `town` 끝), `normalize` 129(맨 끝에 `town`), `load` 213, `save` 228, `heroLvOf` 105, `endlessUnlocks` 73, `capStage` 308 · `heroMaxAt` 314 |
+| 화면 | `index.html` `section#scr*`(680~935: **`scrTown`(허브, 예전 `scrTitle`)** · `scrLevels` · `scrHero` · `scrUpg` · `scrPet` · `scrResult` · `scrEnding` …), `main.js` `show()` 328 · `goTitle` 344 · `renderTitle` 383(→ `townView.render`) · `openBuilding` 438 · `renderUpg` 1094 · `fillCard` 1387 · `begin` 2629(`bumpDay`) · `finish` 3539(구조 줄) |
+| 정산 · 보상 | `main.js` 캠페인 `settleIfOver` 220, 원정 `settleEndless` 2004, 첫 엔딩 알 `openEnding` 1001, 펫 열림 `petOpen` 679 · `endlessOpen` 1794 |
+| 마을 | `assets/town.js`(DOM 없는 셈: `rescueOf` · `townPop` · `townStage` · `nextStage` · `townDots` · `BUILDINGS` · `upgState` · `heroLimitOf` · `bumpDay`), `assets/townview.js`(DOM 그림 · `createTownView` · `rescueLine` · 쉬는 틈 `prebake`), `assets/pix/town.js`(건물 · 땅 도트: `buildingRaster` · `lotRaster` · `sceneRaster`) |
+| 시험 | `node --test squad/tests/*.mjs`(Node 22는 폴더를 모듈로 읽어 실패 — 파일 글로브) — `town.mjs`(마을 · 구조 · 저장), `run.mjs`(규칙 · 저장 · 봇), `endgame.mjs`(해시 고정값 · 원정), `learn.mjs`(2회차 배움), `bosses.mjs` · `heroines.mjs` · `art.mjs` · `skins.mjs` · `sound.mjs` |
 | 측정 | `tools/bench.mjs`(레벨 승률) · `petbench.mjs`(펫 세기) · `endless.mjs`(원정 도달 구간) · `caltable.mjs` · `cyctable.mjs`(보정 표) · `benchlib.mjs`(워커 · 봇) |
 
 ## 3. 단계
@@ -48,7 +49,7 @@
 
 3을 앞에 둔 까닭: 원정은 이미 열려 있고, 공명이 원정을 계속 도는 까닭이라 가장 먼저 손에 잡혀야 한다.
 
-### 3.1 단계 1 — 마을 껍데기(`STORY.md` 3.3 · 6.1~6.3 · 12)
+### 3.1 단계 1 — 마을 껍데기(`STORY.md` 3.3 · 6.1~6.3 · 12) — ✅ 완료(v2.81.0)
 
 - **새 파일** `assets/town.js`(DOM 없는 셈): `rescueOf(L, stars)`(R(L) 5 · 10 · 20, 별 60 · 80 · 100%) · `townPop(d)` · `townStage(d)`(지금 `capStage`와 같은 값) · 다음 단계까지 남은 레벨.
 - **화면**: `index.html`에 `section#scrTown`(허브). 첫 화면을 마을로 바꾸고, 지금 제목 화면의 큰 버튼(이어하기 · 출격 · 무한모드)을 마을 아래 띠로 옮긴다. 건물 = 지금 화면: 훈련소 · 대장간 · 보급창 = `scrUpg`를 항목별로 연다, 동료 숙소 = `scrHero` + 편성, 무전탑 = `scrPet`, 본부 = `scrLevels`.
