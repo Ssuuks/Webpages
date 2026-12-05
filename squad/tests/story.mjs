@@ -145,6 +145,11 @@ test('첫 출격(3.6a): 새 진행만 L1로 바로 — 진 판 · 판 중 저장
   assert.ok(f.tips.townStory && f.tips.endgame);
   assert.ok(K.firstSortie(f), '안내 표시만 — 첫 출격 판단은 그대로');
   assert.match(M, /if \(recallDue\(data\)\) fn = goTitle;/);
+  // 결과의 '마을로'와 뒤로 가기도 회상을 건너뛰지 않는다(#59 검토)
+  assert.match(M, /on\('resMenu', \(\) => \{ sfx\.click\(\); resultToTown\(\); \}\);/);
+  assert.match(M, /if \(mode === 'result'\) \{ resultToTown\(\); return; \}/);
+  assert.match(M, /function resultToTown\(\) \{\n  if \(!recallDue\(data\)\) \{ goTitle\(\); return; \}[\s\S]{0,80}afterStory\(goTitle\);/);
+  assert.ok(!/on\('res\w+', \(\) => \{[^\n]*goTitle\(\)/.test(M), '결과 버튼이 goTitle()로 바로 나가지 않는다');
   assert.ok(/!pendingRun\(\) && firstSortie/.test(M), '하던 판이 있으면 마을(이어 하기)부터');
 });
 

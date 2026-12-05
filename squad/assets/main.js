@@ -265,7 +265,7 @@ window.addEventListener('popstate', () => {
   if (!$('scrNotice').hidden) { $('scrNotice').hidden = true; armHistory(); return; }
   if (mode === 'play' || mode === 'pick') { pause(); armHistory(); return; }
   if (mode === 'pause' || mode === 'card') { armHistory(); return; }
-  if (mode === 'result') { goTitle(); return; }
+  if (mode === 'result') { resultToTown(); return; }   // 결과의 '마을로'와 같다(첫 승리 회상 포함)
   if (mode === 'title') return;
   // 하위 화면은 그 화면의 돌아가기 버튼과 똑같이(일시정지·카드·결과·설정으로 한 단계씩)
   const bk = document.querySelector('.screen:not([hidden]) [data-back]');
@@ -3955,6 +3955,12 @@ const afterStory = (fn) => {
   if (recallDue(data)) fn = goTitle;   // 첫 승리: 회상 프롤로그를 보고 마을로(다음 판은 마을에서 — 3.6a)
   if (!story.playAfter(fn)) fn();
 };
+/* 결과에서 마을로(마을로 버튼 · 뒤로 가기): 첫 승리 회상이 남았으면 보고 간다. 다른 장면은 지금처럼 건너뛴다(뒤에 다시 나온다) */
+function resultToTown() {
+  if (!recallDue(data)) { goTitle(); return; }
+  armHistory();   // 회상 중 뒤로 가기 = 건너뛰기
+  afterStory(goTitle);
+}
 on('resPrimary', () => {
   if (isEndless()) { startEndless({ quick: true }); return; }
   const won = s.phase === 'won';
@@ -3984,7 +3990,7 @@ on('resReplay', () => {
 });
 on('resHelp', () => afterStory(() => tryStart(lv.L, { support: Number($('resHelp').dataset.n) || 0, quick: true, cycle: runCycle })));
 on('resUpg', () => { sfx.click(); mode = 'upg'; upgOnly = ''; renderUpg(); show('scrUpg'); $('upgBack').dataset.back = 'result'; });
-on('resMenu', () => { sfx.click(); goTitle(); });
+on('resMenu', () => { sfx.click(); resultToTown(); });
 on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBackup('make'); });
 on('resumeGo', () => { sfx.click(); resumeRun(); });
 on('resumeDrop', () => { sfx.click(); $('resumeConfirm').hidden = false; });
