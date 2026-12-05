@@ -30,7 +30,7 @@ export function dueScenes(d, where) {
     if (where.kind === 'first') hit = w.unlock === 'first';
     else if (where.kind === 'card') hit = !!w.L && !w.clear && w.cycle === where.cycle && w.L === where.L;
     else if (where.kind === 'ending') hit = !!w.ending && w.cycle === where.cycle;
-    else if (where.kind === 'after') hit = (!!w.join || !!w.clear) && sceneReached(d, w);
+    else if (where.kind === 'after') hit = (!!w.join || !!w.clear || !!w.guard) && sceneReached(d, w);
     if (hit) out.push(sc);
   }
   return out;

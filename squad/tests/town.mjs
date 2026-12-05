@@ -138,10 +138,13 @@ test('새 일 점: 살 수 있는 강화 · 합류 영웅 · 호출할 부품 ·
   assert.equal(T.townDots(r, { petOpen: true }).radio, false);
 });
 
-test('건물 일곱 칸은 지금 화면을 그대로 연다(새 열림 조건 없음)', () => {
-  assert.deepEqual(T.BUILDINGS.map((b) => b.id), ['hq', 'camp', 'forge', 'depot', 'lodge', 'armory', 'radio']);
+test('건물 일곱 칸은 지금 화면을 그대로 연다(새 열림 조건 없음) · 단계 5의 수비대 막사가 여덟째', () => {
+  assert.deepEqual(T.BUILDINGS.map((b) => b.id), ['hq', 'camp', 'forge', 'depot', 'lodge', 'armory', 'radio', 'guard']);
   const opens = new Set(T.BUILDINGS.map((b) => b.opens));
-  assert.deepEqual([...opens].sort(), ['hero', 'levels', 'pet', 'upg']);
+  assert.deepEqual([...opens].sort(), ['guard', 'hero', 'levels', 'pet', 'upg']);
+  // 수비대 막사의 점: 밤 행렬이 와 있을 때(main.js가 guard.js로 셈해 flags로 넘긴다)
+  assert.equal(T.townDots(S.defaults(), { guardDot: true }).guard, true);
+  assert.equal(T.townDots(S.defaults(), {}).guard, false);
 });
 
 test('upgState · heroLimitOf는 main.js가 쓰던 값을 그대로 낸다', () => {
@@ -180,7 +183,7 @@ function checkSprite(s, where) {
   assert.ok(r[0] >= 0 && r[1] >= 0 && r[0] + r[2] <= ATLAS_W && r[1] + r[3] <= ATLAS_H && r[4] > 0 && r[5] > 0, s + ' 칸이 바르다');
 }
 
-test('장면: 건물 일곱 모두 자리 · 문 · 네 단계 모습이 있고, 누르는 자리는 그림과 따로 세계 안에 있다', () => {
+test('장면: 건물 여덟 모두 자리 · 문 · 네 단계 모습이 있고, 누르는 자리는 그림과 따로 세계 안에 있다', () => {
   assert.deepEqual(W.TIER_ORDER, T.TOWN_STAGES.slice(1).map((s) => s.tier), '단계 순서가 town.js와 같다');
   for (const b of T.BUILDINGS) {
     const sp = W.SPOTS[b.id];

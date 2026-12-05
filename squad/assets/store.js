@@ -48,6 +48,9 @@ export function defaults() {
     deck: { lead: '', sup: [] },     // 덱: 대장 하나 + 지원(열린 칸 pets.slots까지)
     parts: 0,                        // 부품(알이 나오던 자리)
     call: { pity: 0, pick: 0, packDay: -1, packN: 0 },   // 무전탑: 천장 셈 · 고르는 신호(아직 안 준 것) · 부품 꾸러미를 산 날 · 그날 산 수
+    /* 밤 행렬 · 수비대(STORY.md 7 · 11절 — PLAN.md 단계 5): guard는 첫 경보에 생긴다(guard.syncRaid — 그 전에는 null). 수비대는 줄지 않는다 */
+    guard: null,                     // { n 병력, hurt 다친 수, heal 낫기까지 출격 수, gun · armor 공용 장비 단계, units [{ id, cls, grade, lv, xp, kit, hurt }], kits, bp 설계도, open 열린 병과, uid }
+    raid: { c: 1, done: {}, rec: {}, coin: [], woke: 0 },   // 이번 회차의 행렬(done: 경보 레벨 → 'direct' | 'pass'), 기록(rec — 회차를 넘어 남는다), 최근 캠페인 정산(B), 행렬에서 깨운 주민
     supply: { men: false, legend: false, revive: false, relic: '' },   // 무한모드 출격 보급품(ENDGAME.md 27절): 다음 출격에 살 것 — 출격하는 순간 코인을 내고 비운다           // 총 종류(ENDGAME.md 21절 — 무한모드 개편 판): 출격 때 들고 갈 총. 열림은 탄종처럼 모은 별로 센다
   };
 }
@@ -242,7 +245,51 @@ export function normalize(o) {
   // 마을: 알려진 칸은 값을 고치고, 더 새 탭이 더한 칸(꾸미기 · 광장 …)은 그대로 둔다
   const tw = o.town && typeof o.town === 'object' && !Array.isArray(o.town) ? o.town : {};
   out.town = { ...tw, day: clampInt(tw.day, 0, 1e9) };
+  out.guard = fixGuard(o.guard);
+  out.raid = fixRaid(o.raid);
   return out;
+}
+
+/* 밤 행렬 · 수비대의 모양(STORY.md 11절): 숫자는 0 이상 정수, 아는 병과 · 결과만 — 더 새 탭이 더한 칸은 그대로 둔다. 결성 · 지나감은 guard.syncRaid */
+export const GUARD_CLS = ['sniper', 'heavy', 'engineer', 'medic', 'scout'];
+const RAID_DONE = ['direct', 'pass', 'auto', 'hire', 'lost'];
+function fixGuard(g) {
+  if (!g || typeof g !== 'object' || Array.isArray(g)) return null;
+  const n = clampInt(g.n, 1, 1e6);
+  const units = (Array.isArray(g.units) ? g.units : []).filter((u) => u && typeof u === 'object' && GUARD_CLS.includes(u.cls)).slice(0, 12).map((u, i) => {
+    const grade = clampInt(u.grade, 1, 5);
+    const xp = Math.max(0, Math.floor(num(u.xp)));
+    return { ...u, id: typeof u.id === 'string' && u.id.length < 12 ? u.id : 'u' + (i + 1), cls: u.cls, grade, xp, lv: Math.min(2 * grade, 1 + Math.floor(xp / 10)), kit: typeof u.kit === 'string' && u.kit.length < 24 ? u.kit : '', hurt: clampInt(u.hurt, 0, 9) };
+  });
+  const ids = new Set();
+  for (const u of units) { while (ids.has(u.id)) u.id += '+'; ids.add(u.id); }
+  const cnt = (o) => { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const k of Object.keys(o)) if (k.length < 24) { const v = Math.max(0, Math.floor(num(o[k]))); if (v) r[k] = v; } return r; };
+  const bp = {};
+  if (g.bp && typeof g.bp === 'object' && !Array.isArray(g.bp)) for (const k of Object.keys(g.bp)) if (k.length < 24 && g.bp[k]) bp[k] = 1;
+  const hurt = clampInt(g.hurt, 0, n - 1);
+  return {
+    ...g, n, hurt, heal: hurt ? clampInt(g.heal, 0, 9) : 0,
+    gun: clampInt(g.gun, 1, 10), armor: clampInt(g.armor, 1, 10), units, kits: cnt(g.kits), bp,
+    open: (Array.isArray(g.open) ? g.open : []).filter((c, i, l) => GUARD_CLS.includes(c) && l.indexOf(c) === i),
+    uid: Math.max(clampInt(g.uid, 0, 1e6), units.length),
+  };
+}
+function fixRaid(r) {
+  const o = r && typeof r === 'object' && !Array.isArray(r) ? r : {};
+  const done = {}, rec = {};
+  if (o.done && typeof o.done === 'object') for (const k of Object.keys(o.done)) if (/^\d{1,2}$/.test(k) && RAID_DONE.includes(o.done[k])) done[k] = o.done[k];
+  if (o.rec && typeof o.rec === 'object') for (const k of Object.keys(o.rec)) {
+    const v = o.rec[k];
+    if (!/^\d{1,2}$/.test(k) || !v || typeof v !== 'object') continue;
+    const f = {};
+    for (const key of ['p', 'a', 'f']) if (v[key]) f[key] = 1;
+    if (Object.keys(f).length) rec[k] = f;
+  }
+  return {
+    ...o, c: clampInt(o.c, 1, 1e4), done, rec,
+    coin: (Array.isArray(o.coin) ? o.coin : []).map((x) => Math.floor(num(x))).filter((x) => x > 0).slice(-5),
+    woke: Math.max(0, Math.floor(num(o.woke))),
+  };
 }
 
 /* 동료 옮기기(STORY.md 4.7): mates가 없는 저장만 한 번 — 영웅 레벨 그대로 · 1성, 펫 성 = ⌈Lv/2⌉ · 신호 = 조각, 알 하나 = 부품 CALL.egg,
@@ -419,6 +466,7 @@ export function ammoChapter(id) {
 export function sceneReached(d, when) {
   if (when.unlock === 'first') return (d.plays | 0) > 0 || (d.maxL | 0) > 1 || totalStars(d) > 0;
   if (when.join) return !!(d.mates && d.mates[when.join]);
+  if (when.guard) return !!(d.guard && d.guard.n > 0);   // 밤 행렬: 수비대가 생겼다(첫 경보 — guard.syncRaid)
   const c = when.cycle | 0;
   if (when.ending) return endedCycles(d) >= c;
   const P = c <= 1 ? d : d.cyc && d.cyc[c];

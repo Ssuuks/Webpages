@@ -45,6 +45,9 @@ export const WHO = {
   jangchang: { name: '와장창', color: '#C9A27A' },
   bogeul: { name: '뽀글이', color: '#B58CE0' },
   hareuruk: { name: '화르륵', color: '#FF6B3D' },
+  gomgom: { name: '곰곰이', color: '#E8A0C8' },
+  goblin: { name: '꼬마 도깨비', color: '#9BD86B' },
+  folk: { name: '주민', color: '#E0D6C2' },
 };
 
 /* ---------- 녹음 조각 여섯(STORY.md 10.4 · lore/SCENARIO.md 4.3) ----------
@@ -132,6 +135,16 @@ export const SCENES = [
 
   { id: 'join_mungchi', grp: '1회차 1장 · 모래 고개', title: '뭉치 합류 — 피난 캠프', when: { join: 'mungchi' }, lines: [
     { who: 'mungchi', text: '봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!' },
+  ] },
+  // 밤 행렬(STORY.md 7 · lore/SCENARIO.md 5.1 — PLAN.md 단계 5): 첫 경보에 수비대가 생기는 순간(when.guard — 결과 화면 뒤 · 방어 시트 앞)
+  { id: 'raid_form', grp: '1회차 1장 · 모래 고개', title: '첫 행렬 — 수비대 결성', when: { guard: true }, lines: [
+    { who: 'narr', text: '밤. 고개 아래에서 북소리. 등불을 든 사람들이 줄지어 올라온다. 고깔을 쓰고, 웃고, 눈을 감고 있다.' },
+    { who: 'bcast', text: '(멀리, 지지직) 손님 여러분~ 아직 대기 중인 분들을 모시러 갑니다~' },
+    { who: 'chief', text: '마을 사람을 데려가려는 거여. 축제로. …혼자 자는 집부터.' },
+    { who: 'mungchi', text: '부대는 방금 들어왔는데! 경비대! …경비대 있어?' },
+    { who: 'narr', text: '주민들이 하나둘 손을 든다. 지휘관이 센다.' },
+    { who: 'cmd', text: '…여덟, 아홉, 열.' },
+    { who: 'mungchi', text: '좋아, 오늘부터 수비대! 총은 이쪽 끝이 앞이야!' },
   ] },
   { id: 'join_fox', grp: '1회차 1장 · 모래 고개', title: '모루 합류 — 무너진 휴게소', when: { join: 'fox' }, lines: [
     { who: 'narr', text: '무너진 휴게소. 솥에서 국밥 냄새가 난다.' },
@@ -392,4 +405,23 @@ export const ROLL = {
     lava: ['퇴근 종이 안 울려서 계속 일했어요. 지금은 해 지면 손을 놓아요.', '풀무 소리가 심장 소리 같아요. 천천히 뛰어도 괜찮대요.', '일지 마지막 칸을 채우다 깼어요. 오늘 날짜를 아직도 못 적겠어요.', '쉬는 날을 써 본 게 몇 년 만인지. 어색해서 일부러 일했어요.', '뜨거운 건 이제 국만으로 충분해요.'],
     park: ['표를 끊었는데 입장을 못 했어요. 이제는 마을 문으로 들어왔네요.', '회전목마가 도는 소리가 들리면 아직 심장이 먼저 뛰어요.', '박수를 쳐야 하는 줄 알고 계속 쳤어요. 손바닥이 얼얼해요.', '불꽃놀이가 끝나면 집에 간다고 했는데… 이제 집이 있어요.', '기념품 가게에서 곰 인형을 샀어요. 어디 뒀더라… 찾아봐야죠.'],
   },
+};
+
+/* ---------- 밤 행렬(STORY.md 7 · lore/SCENARIO.md 5 · lore/CHARACTERS.md 4.4 · 6) — 방어 시트 · 막사 · 결과 한 줄 ---------- */
+export const RAID_LINES = {
+  sheet: { who: 'mungchi', text: '마을 문 앞이다! 한 명도 못 데려가!' },
+  won: { who: 'folk', text: '행렬에 우리 옆집 사람이 있었어요. 깨웠어요!' },
+  lost: { who: 'bori', text: '잠든 사람 이름 불러 줘요. 크게.' },
+  hurt: { who: 'folk', text: '괜찮아요, 두 밤만 쉬면 돼요. 보리 선생님이 그랬어요.' },
+  barracks: { who: 'goblin', text: '훈련은 세게! 집엔 꼭 가!' },
+  recruit: { who: 'mungchi', text: '머릿수 늘었다! 숫자는 거짓말 안 해!' },
+  // 지역(0 모래 고개 ~ 5 놀이공원)의 터줏대감이 행렬을 이끌고 하는 말
+  boss: [
+    { who: 'urak', text: '마을? 거기도 고개야. 다들 처음으로 돌아가!' },
+    { who: 'bingsu', text: '보초가 모자라~ 마을 사람 전부 보초로 세워 주마!' },
+    { who: 'jangchang', text: '이 마을 무허가! 철거 들어간다!' },
+    { who: 'bogeul', text: '이 마을도 숲으로 덮자~ 그럼 아무도 안 아파~' },
+    { who: 'hareuruk', text: '연료가 모자라! 마을에 사람 많다며?' },
+    { who: 'gomgom', text: '퍼레이드 손님 모집 중~ 마을 사람 전원 초대!' },
+  ],
 };

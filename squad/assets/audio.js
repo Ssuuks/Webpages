@@ -350,6 +350,14 @@ export const sfx = {
     tone(1047, 0.08, { type: 'square', vol: 0.06 });
     tone(1568, 0.16, { type: 'square', vol: 0.06, delay: 0.07 });
   },
+  /* 밤 행렬 경보(단계 5): 멀리서 다가오는 북 — 낮은 둥 둥 · 둥둥둥 */
+  drum() {
+    if (!ready('drum', 1500)) return;
+    [0, 0.42, 0.84, 1.0, 1.16].forEach((d, i) => {
+      tone(i < 2 ? 82 : 98, 0.28, { type: 'sine', vol: 0.2, slide: 0.55, delay: d, rev: 0.4 });
+      noise(0.12, { vol: 0.07, freq: 180, q: 1.2, kind: 'lowpass', delay: d });
+    });
+  },
   /* 몰이 알림(보스 앞 좀비 떼): 낮게 두 번 울리는 경보 */
   surge() {
     if (!ready('surge', 800)) return;
