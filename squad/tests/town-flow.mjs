@@ -5,9 +5,12 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
 import { defaults } from '../assets/store.js';
 import { syncRaid } from '../assets/guard.js';
+
+let chromium;
+try { ({ chromium } = await import('playwright')); }
+catch (error) { if (process.env.CI || error.code !== 'ERR_MODULE_NOT_FOUND') throw error; }
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
@@ -28,7 +31,8 @@ function serve() {
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
-test('390×844 마을: 드래그 → 전체 보기 → 시설에서 건물 열기/닫기 (빈 저장·수비대 저장)', async () => {
+test('390×844 마을: 드래그 → 전체 보기 → 시설에서 건물 열기/닫기 (빈 저장·수비대 저장)', async (t) => {
+  if (!chromium) { t.skip('로컬 Playwright가 없습니다. CI에서는 Playwright가 필수입니다.'); return; }
   const server = await serve();
   const { port } = server.address();
   const browser = await chromium.launch({ headless: true });
@@ -45,8 +49,7 @@ test('390×844 마을: 드래그 → 전체 보기 → 시설에서 건물 열�
         const save = defaults();
         save.maxL = 5; save.cur = 5;
         syncRaid(save);
-        const raw = JSON.stringify(save);
-        await context.addInitScript({ content: `localStorage.setItem('squad.v1', ${JSON.stringify(raw)});` });
+        await context.addInitScript({ content: `localStorage.setItem('squad.v1', ${JSON.stringify(JSON.stringify(save))});` });
       }
 
       await page.goto(`http://127.0.0.1:${port}/squad/`);
@@ -56,7 +59,7 @@ test('390×844 마을: 드래그 → 전체 보기 → 시설에서 건물 열�
       await world.dragTo(world, { sourcePosition: { x: 310, y: 620 }, targetPosition: { x: 85, y: 470 }, steps: 8 });
       const overview = page.getByRole('button', { name: '전체 보기' });
       await overview.click();
-      assert.equal(await overview.getAttribute('aria-pressed'), 'true');
+      await assert.equal(await overview.getAttribute('aria-pressed'), 'true');
       await page.getByRole('button', { name: '시설' }).click();
       await page.locator('#townFacilities').waitFor({ state: 'visible' });
       await page.getByRole('button', { name: /훈련소|대장간|보급창|무기고|본부/ }).first().click();
