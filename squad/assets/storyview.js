@@ -1,0 +1,262 @@
+/* 이야기 화면(STORY.md 3.4 · 6.4 — PLAN.md 단계 2): 대화 상자 · 장 끝 보상 띠 · 본부의 '지난 이야기' · '주민 명부'.
+   셈은 chronicle.js(DOM 없음), 글은 story.js. 여기는 DOM만 — main.js는 createStoryView에 그리기 도구(얼굴 · 효과음 · 화면 전환)를 넘기고 아래 몇 군데에서 부른다:
+   첫 실행(playFirst) · 레벨 카드 앞(playCard) · 결과 화면 뒤(playAfter) · 엔딩 앞(playEnding) · 레벨 카드 한 줄(cardLine) · 본부 버튼(openPast · openRoll).
+   판 안(캔버스)에는 글이 없다 — 대화는 판 밖의 DOM 상자에서만 뜬다. */
+import { WHO } from './story.js';
+import { MATES, BIOMES } from './roster.js';
+import { dueScenes, linesOf, markSeen, tapeNoisy, graveChOf, gravesOf, gravesListed, gravesTotal, lastLine, bandOf, cardLine, pastList, rollList, STORY_CYCLES, isSeen } from './chronicle.js';
+import { maxCycle } from './store.js';
+
+const $ = (id) => document.getElementById(id);
+
+export function createStoryView(ctx) {
+  /* ctx: { data, save, faceEl(id, scale), petFaceEl(id, scale), sfx, open(modeName, screenId), pop() 마을 주민 수 } */
+  const D = () => ctx.data();
+  const root = () => $('scrStory');
+  let queue = [];          // 이어서 보여 줄 장면
+  let cur = null;          // 지금 장면 { sc, lines, i, replay, noise }
+  let after = null;        // 다 끝난 뒤 이어서 할 일
+  let typing = 0;          // 글자가 나오는 타이머
+  let full = '';           // 지금 줄의 온전한 글
+  let shown = false;       // 지금 줄이 다 나왔나
+
+  const isOpen = () => !root().hidden;
+
+  /* 말하는 사람 얼굴: 얼굴이 있으면 그 그림, 없으면 이름 첫 글자 도장 */
+  function faceOf(who, scale) {
+    const w = WHO[who];
+    if (w && w.face === 'hero') return ctx.faceEl(who, scale);
+    if (w && w.face === 'pet') return ctx.petFaceEl(who, scale);
+    const sp = document.createElement('span');
+    sp.className = 'fallback';
+    sp.textContent = w && w.name ? w.name[0] : '·';
+    sp.style.color = (w && w.color) || '#fff';
+    return sp;
+  }
+  /* 잡음 — 글자를 ▒▓░로(공백 · 부호는 그대로 둔다). 같은 글은 늘 같은 잡음 */
+  const NOISE = '▒▓░▒▓▒░▓';
+  function scramble(text) {
+    let k = 0;
+    return Array.from(text).map((ch) => (/[\s.,!?…—“”'"()-]/.test(ch) ? ch : NOISE[(k++ * 7 + ch.charCodeAt(0)) % NOISE.length])).join('');
+  }
+
+  /* ---------- 대화 상자 ---------- */
+  function stopTyping() { if (typing) { clearInterval(typing); typing = 0; } }
+  function setText(text, instant) {
+    stopTyping();
+    full = text;
+    const el = $('storyText');
+    if (instant || D().set.low || text.length < 2) { el.textContent = text; shown = true; $('storyNext').hidden = false; return; }
+    shown = false;
+    $('storyNext').hidden = true;
+    const chars = Array.from(text);
+    let n = 0;
+    const step = Math.max(1, Math.ceil(chars.length / 40));   // 한 줄이 1초 안쪽으로
+    el.textContent = '';
+    typing = setInterval(() => {
+      n = Math.min(chars.length, n + step);
+      el.textContent = chars.slice(0, n).join('');
+      if (n >= chars.length) { stopTyping(); shown = true; $('storyNext').hidden = false; }
+    }, 28);
+  }
+  function renderLine() {
+    const { sc, lines, i } = cur;
+    const ln = lines[i];
+    const w = WHO[ln.who] || WHO.narr;
+    const box = $('storyBox');
+    box.className = `story-box st-${w.style || 'say'}${cur.noise ? ' noise' : ''}`;
+    $('storyBand').hidden = true;
+    $('storyLine').hidden = false;
+    $('storyTag').textContent = sc.grp ? `${sc.grp} · ${sc.title}` : sc.title;
+    const face = $('storyFace');
+    face.textContent = '';
+    face.hidden = !(WHO[ln.who] && w.name);
+    if (!face.hidden) face.appendChild(faceOf(ln.who, 2));
+    $('storyWho').textContent = w.name || '';
+    $('storyWho').style.color = w.color || '';
+    const noisy = cur.noise && ln.who !== 'sfx';
+    setText(noisy ? scramble(ln.text) : ln.text, noisy);
+    const dots = $('storyDots');
+    dots.textContent = lines.length <= 14 ? lines.map((_, k) => (k === i ? '●' : '○')).join('') : `${i + 1} / ${lines.length}`;
+    $('storyNext').textContent = i >= lines.length - 1 ? '탭해서 닫아요' : '탭해서 넘겨요 ▶';
+  }
+  function renderBand() {
+    const b = bandOf(cur.sc);
+    $('storyBox').className = 'story-box st-band';
+    $('storyLine').hidden = true;
+    $('storyBand').hidden = false;
+    $('storyTag').textContent = cur.sc.grp;
+    const el = $('storyBand');
+    el.textContent = '';
+    const h = document.createElement('div'); h.className = 'band-title'; h.textContent = b.title; el.appendChild(h);
+    const ul = document.createElement('ul');
+    for (const it of b.items) {
+      const li = document.createElement('li');
+      const nm = document.createElement('b'); nm.textContent = it.name;
+      const wh = document.createElement('span'); wh.textContent = it.where || '';
+      li.append(nm, wh);
+      ul.appendChild(li);
+    }
+    el.appendChild(ul);
+    stopTyping(); shown = true;
+    $('storyDots').textContent = '';
+    $('storyNext').hidden = false;
+    $('storyNext').textContent = '탭해서 닫아요';
+  }
+  /* 장면을 시작한다 — 보는 순간 '본 것'으로 적는다(건너뛰어도, 닫아도 다시 안 나온다. 지난 이야기에서 다시 본다) */
+  function startScene(sc, replay) {
+    const d = D();
+    let lines = sc.kind === 'band' ? [] : linesOf(sc);
+    const ch = graveChOf(sc);
+    if (ch && sc.kind !== 'band') {
+      const names = gravesOf(sc.when.cycle, ch);
+      if (names.length) lines = lines.concat([{ who: 'sys', text: `명부에 적혔어요 — ${names.map((g) => g.name || g.note).join(' · ')}`, grave: true }]);
+    }
+    cur = { sc, lines, i: 0, replay, noise: sc.kind === 'tape' && tapeNoisy(d, sc.tape) };
+    if (!replay && !isSeen(d, sc.id)) { markSeen(d, sc.id); ctx.save(); }
+    root().hidden = false;
+    if (sc.kind === 'band') renderBand(); else renderLine();
+  }
+  function nextScene() {
+    if (queue.length) { startScene(queue.shift().sc, queue.replay); return; }
+    close();
+  }
+  function close() {
+    stopTyping();
+    root().hidden = true;
+    cur = null;
+    const fn = after;
+    after = null;
+    if (fn) fn();
+  }
+  function advance() {
+    if (!cur) return;
+    if (!shown && cur.sc.kind !== 'band') { stopTyping(); $('storyText').textContent = cur.noise && cur.lines[cur.i].who !== 'sfx' ? scramble(full) : full; shown = true; $('storyNext').hidden = false; return; }
+    ctx.sfx.click();
+    if (cur.sc.kind === 'band' || cur.i >= cur.lines.length - 1) { nextScene(); return; }
+    cur.i++;
+    renderLine();
+  }
+  /* 건너뛰기: 이 장면을 닫고 다음 장면으로(보상 띠는 건너뛰지 않는다 — 한 장이라 짧다) */
+  function skip() {
+    if (!cur) return;
+    ctx.sfx.click();
+    nextScene();
+  }
+
+  /* scenes: SCENES의 항목 목록. done: 다 끝난 뒤. opt.replay: 지난 이야기에서 다시 보기(본 것으로 다시 적지 않는다). 보여 줄 것이 없으면 false */
+  function play(scenes, done, opt = {}) {
+    if (!scenes.length) return false;
+    if (isOpen()) return false;
+    queue = scenes.map((sc) => ({ sc }));
+    queue.replay = !!opt.replay;
+    after = done || null;
+    nextScene();
+    return true;
+  }
+  /* where에 걸린 장면이 있으면 보여 주고 done을 부른다. 없으면 false(done은 부르지 않는다 — 부르는 쪽이 이어서 한다) */
+  const playWhere = (where, done) => play(dueScenes(D(), where), done);
+
+  root().addEventListener('click', (e) => { if (e.target.closest('#storySkip')) skip(); else advance(); });
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen()) return;
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); advance(); }
+    else if (e.key === 'Escape') { e.preventDefault(); skip(); }
+  });
+
+  /* ---------- 지난 이야기 ---------- */
+  function renderPast() {
+    const d = D();
+    const box = $('pastList');
+    box.textContent = '';
+    const list = pastList(d);
+    let last = '';
+    let hidden = 0;
+    for (const { sc, open } of list) {
+      if (!open) { hidden++; continue; }
+      if (sc.grp !== last) { last = sc.grp; const h = document.createElement('h3'); h.textContent = sc.grp; box.appendChild(h); }
+      const b = document.createElement('button');
+      b.className = 'btn past-row';
+      const noisy = sc.kind === 'tape' && tapeNoisy(d, sc.tape);
+      b.textContent = `${sc.title}${noisy ? ' — 잡음뿐이에요' : ''}${isSeen(d, sc.id) ? '' : ' · 새 이야기'}`;
+      b.addEventListener('click', () => { ctx.sfx.click(); play([sc], () => {}, { replay: true }); });
+      box.appendChild(b);
+    }
+    $('pastMeta').textContent = hidden ? `아직 모르는 이야기가 ${hidden}개 남았어요` : '지금까지의 이야기를 모두 봤어요';
+    if (!list.some((x) => x.open)) box.textContent = '아직 들려줄 이야기가 없어요.';
+  }
+  function openPast() { ctx.sfx.click(); renderPast(); ctx.open('past', 'scrPast'); }
+
+  /* ---------- 주민 명부 ---------- */
+  let rollCycle = 1;
+  const biomeName = (L) => BIOMES[Math.floor((L - 1) / 10) % BIOMES.length].name;
+  function renderRoll() {
+    const d = D();
+    const tc = Math.min(STORY_CYCLES, maxCycle(d));
+    rollCycle = Math.max(1, Math.min(tc, rollCycle));
+    $('rollTabs').hidden = tc <= 1;
+    $('rollTab1').classList.toggle('on', rollCycle === 1);
+    $('rollTab2').classList.toggle('on', rollCycle === 2);
+    const list = rollList(d, rollCycle);
+    $('rollMeta').textContent = `마을 사람 ${ctx.pop()}명 · 이름 있는 주민 ${list.length}명`;
+    const box = $('rollList');
+    box.textContent = '';
+    let lastCh = 0;
+    for (const x of list) {
+      const ch = Math.floor((x.L - 1) / 10) + 1;
+      if (ch !== lastCh) { lastCh = ch; const h = document.createElement('h3'); h.textContent = `${ch}장 · ${biomeName(x.L)}`; box.appendChild(h); }
+      const card = document.createElement('div');
+      card.className = 'roll-card';
+      const face = document.createElement('div');
+      face.className = 'roll-face';
+      face.appendChild(faceOf(x.lead, 1));
+      const body = document.createElement('div');
+      body.className = 'roll-body';
+      const head = document.createElement('div');
+      const nm = document.createElement('b'); nm.textContent = x.anon ? `이름 모름 · ‘${x.name}’` : x.name;
+      const lvl = document.createElement('span'); lvl.className = 'roll-lv'; lvl.textContent = `레벨 ${x.L}`;
+      head.append(nm, lvl);
+      const info = document.createElement('div');
+      info.className = 'muted';
+      info.textContent = `${x.place} · ${x.state} · ${x.way} 깨웠어요(${MATES[x.lead].name}) · ${x.job}`;
+      const q = document.createElement('p');
+      q.className = 'roll-line';
+      q.textContent = `“${x.line}”`;
+      body.append(head, info, q);
+      card.append(face, body);
+      box.appendChild(card);
+    }
+    if (!list.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = '레벨을 처음 깰 때마다 구한 사람 가운데 이름 있는 한 사람이 여기 적혀요.'; box.appendChild(p); }
+    // 기억할 이름
+    const gb = $('rollGraves');
+    gb.textContent = '';
+    const gr = gravesListed(d, rollCycle);
+    const gh = document.createElement('h3');
+    gh.textContent = rollCycle === 1 ? '기억할 이름 — 돌아오지 못한 사람' : `기억할 이름 — 그날 밤의 41명 (${gr.filter((g) => g.name).length}/${gravesTotal(2)})`;
+    gb.appendChild(gh);
+    if (!gr.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = rollCycle === 1 ? '장의 대왕을 쓰러뜨릴 때, 돌아오지 못한 사람의 이름이 적혀요.' : '2회차 대왕을 쓰러뜨릴 때마다 그날 밤 돌아오지 못한 사람의 이름이 적혀요.'; gb.appendChild(p); }
+    const ul = document.createElement('ul');
+    ul.className = 'grave-list';
+    for (const g of gr) {
+      const li = document.createElement('li');
+      li.textContent = g.name ? `${g.name} — ${g.note}` : g.note;
+      ul.appendChild(li);
+    }
+    const ll = rollCycle === 2 ? lastLine(d) : null;
+    if (ll) { const li = document.createElement('li'); li.className = ll.state === 'done' ? 'done' : ''; li.textContent = ll.text; ul.appendChild(li); }
+    gb.appendChild(ul);
+  }
+  function openRoll() { ctx.sfx.click(); renderRoll(); ctx.open('roll', 'scrRoll'); }
+  $('rollTab1').addEventListener('click', () => { ctx.sfx.click(); rollCycle = 1; renderRoll(); });
+  $('rollTab2').addEventListener('click', () => { ctx.sfx.click(); rollCycle = 2; renderRoll(); });
+
+  return {
+    isOpen, skip, openPast, openRoll, play,
+    playFirst: (done) => playWhere({ kind: 'first' }, done),
+    playCard: (cycle, L, done) => playWhere({ kind: 'card', cycle, L }, done),
+    playAfter: (done) => playWhere({ kind: 'after' }, done),
+    playEnding: (cycle, done) => playWhere({ kind: 'ending', cycle }, done),
+    cardLine,
+    hasDue: (where) => dueScenes(D(), where).length > 0,
+  };
+}

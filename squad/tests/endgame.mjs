@@ -701,9 +701,14 @@ test('단계 해금(store.endlessUnlocks): 1회차 엔딩 → 1, + 무한모드 
     [{ ...ended1, endless: { best: 12, kings: 3 } }, 3, { unl: 3, flame: false, relics: openK(3), next: nextK(3) }],
     [{ ...ended1, endless: { best: 12, kings: 4 } }, 3, { unl: 3, flame: false, relics: openK(4), next: nextK(4) }],
     [{ ...ended1, endless: { best: 30, kings: 9 } }, 3, { unl: 3, flame: false, relics: R.RELIC_IDS, next: null }],
-    // 2회차 엔딩: 화염병(무한모드 기록과 상관없이)
-    [{ ...ended2 }, 2, { unl: 1, flame: true, relics: [], next: { unl: 2, best: 2 } }],
-    [{ ...ended2, endless: { best: 6, kings: 5 } }, 5, { unl: 3, flame: true, relics: openK(5), next: nextK(5) }],
+    // 2회차 엔딩: 화염병(무한모드 기록과 상관없이). 단계 2: 2회차 장 끝이 '먼저 닿는 쪽' — 엔딩이면 무한모드 3단계 · 유물 전부(대왕 누적을 기다리지 않는다)
+    [{ ...ended2 }, 2, { unl: 2, flame: true, relics: [], next: null }],
+    [{ ...ended2 }, 3, { unl: 3, flame: true, relics: R.RELIC_IDS, next: null }],
+    [{ ...ended2, endless: { best: 6, kings: 5 } }, 5, { unl: 3, flame: true, relics: R.RELIC_IDS, next: null }],
+    // 2회차 1장 끝 = 2단계 · 3장 끝 = 3단계(유물은 대왕 누적 그대로 — 엔딩이 아니다)
+    [{ ...ended1, cyc: { 2: { maxL: 11 } } }, 3, { unl: 2, flame: false, relics: [], next: { unl: 3, best: 6 } }],
+    [{ ...ended1, cyc: { 2: { maxL: 31 } } }, 3, { unl: 3, flame: false, relics: openK(0), next: nextK(0) }],
+    [{ ...ended1, cyc: { 2: { maxL: 10 } } }, 3, { unl: 1, flame: false, relics: [], next: { unl: 2, best: 2 } }],
   ];
   for (const [o, m, want] of cases) {
     const d = sv(o);
@@ -2901,7 +2906,7 @@ test('저장: 엔드게임 필드는 더하기만 — 옛 저장(L60 이하·L60
   // 무한모드 해금 단계(단계 해금 기획서 1절): 1회차 엔딩을 봤으면 1단계(보스 뒤 3택 1) — 새 진행 화폐 없이 이미 저장하는 것으로 센다
   assert.equal(S.endlessStage(a), 0, '엔딩 전');
   assert.equal(S.endlessStage(b), 1, '1회차 엔딩 뒤');
-  assert.equal(S.endlessStage(round, C.CARD.stageMax), 1);
+  assert.equal(S.endlessStage(round, C.CARD.stageMax), 2, '2회차 1장을 끝냈다(maxL 13) — 단계 2: 장 끝이 무한모드 2단계를 연다(먼저 닿는 쪽)');
   assert.equal(S.endlessStage(b, 0), 0, '만든 단계(stageMax)를 넘지 않는다');
   assert.equal(S.endlessStage(c), 0);
 });
@@ -4564,7 +4569,7 @@ test('24절 — 새 탄 셋(개편 판만): 전격은 옆 좀비로 튀고(Lv5 �
   // 화면: 출격 탄종 화면은 일곱(새 탄은 '무한모드 전용'), 캠페인 출격은 보통탄
   const fs = require_('node:fs');
   const main = fs.readFileSync(new URL('../assets/main.js', import.meta.url), 'utf8');
-  assert.match(main, /return id && ammoOpen\(id, totalStars\(data\)\) && \(endless \|\| !AMMO\[id\]\.b2\) \? id : '';/);
+  assert.match(main, /return id && ammoOpenOf\(data, id\) && \(endless \|\| !AMMO\[id\]\.b2\) \? id : '';/);
   assert.match(main, /run\.ammo = ammoForRun\(true\);/);
 });
 test('20절 — 보스 패턴의 규칙: 넓은 내려찍기는 가장자리 한 칸만 남기고 예고가 더 길다 · 연속 내려찍기는 곧바로 지금 선 칸을 한 번 더 · 독침 세례는 보스 독침(병력의 hit만) · 돌진은 겨눈 뒤 다가온다 · 좀비 장벽은 빈틈 하나 난 줄. 처음 쓸 때 한 번 알린다', () => {
@@ -5810,11 +5815,11 @@ test('57절 · 57.7 — 상한 단계: 1회차는 진행에 따라(10단계 · L
   assert.equal(S.endedCycles(f), 1);
   assert.ok(S.allStars(f) && !S.end2Done(f));
   assert.equal(S.capStage(f), 3, '2회차 올 별3 한 칸');
-  // 2회차 엔딩만 → 3, 엔딩 + 올 별3 → 4(최종)
+  // 단계 2(v2.84.0): 최종은 2회차 엔딩 하나 → 4(올 별3 없이), 올 별3은 중간 단계(3)만 연다
   const g = S.normalize({ ...S.defaults(), maxL: S.CYCLE_LEVELS + 1, cycle: 3, cyc: { 2: { maxL: S.CYCLE_LEVELS + 1, cur: S.CYCLE_LEVELS, stars: {}, best: {}, fails: {} } } });
   assert.equal(S.endedCycles(g), 2);
-  assert.ok(S.end2Done(g) && !S.finalOpen(g));
-  assert.equal(S.capStage(g), 3, '2회차 엔딩 한 칸');
+  assert.ok(S.end2Done(g) && S.finalOpen(g));
+  assert.equal(S.capStage(g), 4, '2회차 엔딩 하나로 최종');
   const h = S.normalize({ ...S.defaults(), maxL: S.CYCLE_LEVELS + 1, stars: all3(), cycle: 3, cyc: { 2: { maxL: S.CYCLE_LEVELS + 1, cur: S.CYCLE_LEVELS, stars: {}, best: {}, fails: {} } } });
   assert.ok(S.finalOpen(h));
   assert.equal(S.capStage(h), 4, '둘 다 = 최종');

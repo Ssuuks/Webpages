@@ -893,6 +893,18 @@ export const RES = { sup: 0.1, lead: 0.1, cut: 0.9 };   // 잰 값(STORY.md 4.5 
    pack: 부품 꾸러미(코인 → 부품, 출격 1번마다 per번까지 — 알 사기 자리). egg: 옛 알 하나 = 부품 몇 */
 export const CALL = { parts: 10, sig: 3, pity: 10, pick: 5, pack: { coins: 600, parts: 10, per: 2 }, egg: 10 };
 
+/* 2회차 장 끝 해금 시간표(STORY.md 9절 — 단계 2): 장 c(1~5)의 대왕을 2회차에서 깨면 열리는 것. 지금 조건(별 · 무한모드 기록 · 코인)도 그대로 두고 '먼저 닿는 쪽'으로 열린다.
+   unl: 무한모드 단계 해금(2 = 탄 효과 · 3 = 유물) · ammo: 탄종(별 문턱 대신) · slots: 지원 칸 수 · soon: 아직 없는 것(단계 7 · 8) — 장 끝 보상 띠가 '열렸어요'라고 말하지 않는다.
+   6장 끝 = 2회차 엔딩은 '전부'(최종 상한 · 화염병 · 유물 전부 · 최종 강화) — store.js가 따로 센다 */
+export const CHAPTER_UNLOCKS = [
+  null,
+  { unl: 2, slots: 2 },
+  { ammo: 'shock', soon: ['send'] },
+  { unl: 3, soon: ['lab'] },
+  { ammo: 'acid' },
+  { ammo: 'cure', slots: 3 },
+];
+
 /* 지역 */
 export const BIOMES = [
   { id: 'desert', name: '모래 고개', boss: { name: '우락이', kind: '모래 도깨비', title: '모래 고개의 골목대장', line: '내 방망이 맛 좀 볼래?' } },

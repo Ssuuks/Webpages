@@ -1,6 +1,7 @@
 /* 진행 저장 — 키는 'squad.v1' 그대로, v2는 필드를 더하기만 한다(옛 탭이 저장해도 새 필드가 남는다).
    localStorage가 막혀 있으면(사생활 보호 모드 등) 메모리로 계속 돈다. */
-import { HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAPS, PETS, PET_MAX_LV, PET_SLOTS, AMMO, RELICS, RELIC_IDS, GUNS, LEARN, LEARN_IDS, MATES, MATE_IDS, matesEarned, STAR_MAX, CALL } from './roster.js';
+import { HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAPS, PETS, PET_MAX_LV, PET_SLOTS, AMMO, RELICS, RELIC_IDS, GUNS, LEARN, LEARN_IDS, MATES, MATE_IDS, matesEarned, STAR_MAX, CALL, CHAPTER_UNLOCKS } from './roster.js';
+import { SCENES } from './story.js';
 
 const KEY = 'squad.v1';
 const BAK = 'squad.bak';
@@ -39,6 +40,8 @@ export function defaults() {
     pets: { own: {}, sel: '', team: [], slots: 1, eggs: 0, pity: 0, got: 0 },   // 펫: 가진 펫 → { lv, sh(조각) }, 고른 펫, 알 개수, 천장 세기, 받은 첫 알
     ammo: { sel: '', selE: '', seen: 0 },   // 탄종(ARSENAL.md 3절): 캠페인에 고른 탄종('' = 보통탄), 무한모드 준비 화면에서 고른 탄종(selE — 무한모드 전용 탄 포함), 열림 안내를 본 별 문턱. 열림은 저장하지 않고 모은 별로 센다
     gun: { sel: 'rifle' },
+    story: { seen: [] },             // 이야기(STORY.md 3.4 · 11절 — PLAN.md 단계 2): 본 장면 id(한 번만 보여 준다). 옛 저장은 처음 열 때 지난 장면을 본 것으로 친다(normalize)
+    roll: {},                        // 주민 명부(STORY.md 6.4): 1회차 레벨 → 그 레벨을 처음 깬 대장 id. 2회차부터는 cyc[c].roll(처음 쓸 때 생긴다). 나머지(이름 · 곳 · 한 줄)는 chronicle.js가 셈한다
     town: { day: 0 },                // 마을(STORY.md 11절 · PLAN.md 단계 1): 출격 날짜(출격 1번 = 하루). 주민 수 · 마을 단계는 저장하지 않고 별 · 회차 진행에서 셈한다(town.js)
     /* 동료(STORY.md 4 · 11절 — PLAN.md 단계 3): 옛 heroes · pets는 지우지 않고, 처음 열 때(mates가 없을 때) 한 번 옮긴다(normalize) */
     mates: {},                       // 동료id → { lv(대장 레벨), star(성 1~5), sig(쌓인 신호), res(공명) } — 합류한 동료만
@@ -79,9 +82,10 @@ export function endlessUnlocks(d, stageMax = 1) {
   const ended = endedCycles(d);
   const best = d.endless ? Math.max(0, d.endless.best | 0) : 0;
   const kings = Math.max(d.endless ? Math.max(0, d.endless.kings | 0) : 0, best >= 6 ? 1 : 0);
-  const ladder = ended < 1 ? 0 : best >= 6 ? 3 : best >= 2 ? 2 : 1;
+  /* 단계 2(STORY.md 9절): 2회차 장 끝이 '먼저 닿는 쪽' — 지금 조건(무한모드 기록)은 그대로 두고 둘 중 높은 쪽. 2회차 엔딩이면 유물은 전부(대왕 누적을 기다리지 않는다) */
+  const ladder = ended < 1 ? 0 : Math.max(best >= 6 ? 3 : best >= 2 ? 2 : 1, chapterUnlocks(d).unl);
   const unl = Math.max(0, Math.min(stageMax, ladder));
-  const relics = unl >= 3 ? RELIC_IDS.filter((id) => kings >= RELICS[id].kings) : [];
+  const relics = unl >= 3 ? (ended >= 2 ? RELIC_IDS.slice() : RELIC_IDS.filter((id) => kings >= RELICS[id].kings)) : [];
   let next = null;
   if (unl >= 1 && unl < Math.min(3, stageMax)) next = unl === 1 ? { unl: 2, best: 2 } : { unl: 3, best: 6 };
   else if (unl >= 3) { const id = RELIC_IDS.find((r) => !relics.includes(r)); if (id) next = { relic: id, kings: RELICS[id].kings }; }
@@ -137,6 +141,16 @@ export function probe() {
 const num = (v, d = 0) => (Number.isFinite(+v) ? +v : d);
 const clampInt = (v, a, b) => Math.max(a, Math.min(b, Math.floor(num(v, a))));
 
+/* 주민 명부 칸: 레벨(1~60) → 아는 동료 id */
+function fixRoll(r) {
+  const out = {};
+  if (r && typeof r === 'object') for (const k of Object.keys(r)) {
+    const L = Math.floor(+k);
+    if (L >= 1 && L <= CYCLE_LEVELS && typeof r[k] === 'string' && MATES[r[k]]) out[L] = r[k];
+  }
+  return out;
+}
+
 /* 값 범위를 고치고, 지난 진행으로 얻었어야 할 영웅을 채운다 */
 export function normalize(o) {
   const d = defaults();
@@ -187,6 +201,7 @@ export function normalize(o) {
   for (let c = 2; src[c] && typeof src[c] === 'object' && endedCycles(out) >= c - 1; c++) {
     const p = src[c];
     const q = { maxL: clampInt(p.maxL, 1, CYCLE_LEVELS + 1), cur: 1, stars: { ...(p.stars || {}) }, best: { ...(p.best || {}) }, fails: { ...(p.fails || {}) } };
+    if (p.roll && typeof p.roll === 'object') q.roll = fixRoll(p.roll);   // 주민 명부(2회차부터 — 쓴 적이 있을 때만 생긴다)
     q.cur = clampInt(p.cur, 1, Math.min(CYCLE_LEVELS, q.maxL));
     for (const k of Object.keys(q.stars)) q.stars[k] = clampInt(q.stars[k], 0, 3);
     out.cyc[c] = q;
@@ -203,7 +218,7 @@ export function normalize(o) {
   }
   pets.sel = pets.own[ps.sel] ? ps.sel : '';
   // 여러 마리 출격: slots(연 자리 수 1..PET_SLOTS.length), team(출격하는 펫 — 가진 것만 한 번씩, 자리 수까지). 예전 저장은 고른 한 마리로. sel은 늘 team의 첫 마리
-  pets.slots = clampInt(ps.slots, 1, PET_SLOTS.length);
+  pets.slots = Math.max(clampInt(ps.slots, 1, PET_SLOTS.length), slotFloor(out));   // 2회차 장 끝에 열리는 칸(CHAPTER_UNLOCKS — 코인으로 먼저 산 칸은 그대로)
   pets.team = (Array.isArray(ps.team) ? ps.team : pets.sel ? [pets.sel] : []).filter((id, i, l) => pets.own[id] && l.indexOf(id) === i).slice(0, pets.slots);
   pets.sel = pets.team[0] || '';
   out.pets = pets;
@@ -217,6 +232,11 @@ export function normalize(o) {
   const gn = o.gun && typeof o.gun === 'object' ? o.gun : {};
   out.gun = { sel: GUNS[gn.sel] ? gn.sel : 'rifle' };
   migrateMates(o, out);
+  // 이야기: 본 장면(모르는 id도 그대로 — 더 새 탭이 더한 것). 처음 여는 옛 저장은 지난 장면을 모두 본 것으로 치고 지난 이야기에 열어 둔다
+  const sty = o.story && typeof o.story === 'object' && Array.isArray(o.story.seen) ? o.story : null;
+  const seenIds = sty ? sty.seen.filter((id, i, l) => typeof id === 'string' && id.length < 40 && l.indexOf(id) === i).slice(0, 400) : SCENES.filter((sc) => sceneReached(out, sc.when)).map((sc) => sc.id);
+  out.story = { ...(sty || {}), seen: seenIds };
+  out.roll = fixRoll(o.roll);
   // 마을: 알려진 칸은 값을 고치고, 더 새 탭이 더한 칸(꾸미기 · 광장 …)은 그대로 둔다
   const tw = o.town && typeof o.town === 'object' && !Array.isArray(o.town) ? o.town : {};
   out.town = { ...tw, day: clampInt(tw.day, 0, 1e9) };
@@ -356,14 +376,52 @@ export function allStars(d) {
   return false;
 }
 export const end2Done = (d) => endedCycles(d) >= 2;
-export const finalOpen = (d) => end2Done(d) && allStars(d);
+/* 단계 2(STORY.md 9절): 최종 상한(30단계 · Lv9)은 2회차 엔딩 하나로 연다. 올 별3은 중간 단계(25 · Lv8)를 그대로 연다 — '올 별3 = 황금 꾸미기'로 바꾸는 것은 단계 7(옛 저장이 이미 연 상한은 줄지 않는다) */
+export const finalOpen = (d) => end2Done(d);
 export function capStage(d) {
   if (endedCycles(d) < 1) return 1;
-  return 2 + (end2Done(d) ? 1 : 0) + (allStars(d) ? 1 : 0);
+  return end2Done(d) ? 4 : allStars(d) ? 3 : 2;
 }
 /* 단계의 끝(강화 단계 · 영웅 레벨). 단계 1은 진행에 따라 그 안에서 열린다 */
 export const upgMaxAt = (stage) => (stage <= 1 ? 10 : Math.min(CAPS.upgFinal, CAPS.upgOpen + CAPS.upgStep * (stage - 2)));
 export const heroMaxAt = (stage) => (stage <= 1 ? HERO_MAX_LV : Math.min(CAPS.heroFinal, CAPS.heroOpen + CAPS.heroStep * (stage - 2)));
+
+/* ---------- 2회차 장 끝 해금(STORY.md 9절 — roster.CHAPTER_UNLOCKS) ----------
+   저장하지 않고 2회차 진행에서 셈한다. 지금 조건(별 · 무한모드 기록 · 코인)도 그대로라 '먼저 닿는 쪽'으로 열린다 */
+/* 2회차에서 끝낸 장 수(0~6): 장 c의 대왕(L10c)을 깼다 = 2회차 maxL > 10c. 6 = 2회차 엔딩 */
+export const chapterEnds = (d) => {
+  const p = d.cyc && d.cyc[2];
+  return p ? Math.max(0, Math.min(6, Math.floor(((p.maxL | 0) - 1) / 10))) : 0;
+};
+/* 끝낸 장들이 합쳐 연 것 { unl(무한모드 단계), slots(지원 칸), ammo: [탄종 id] } */
+export function chapterUnlocks(d) {
+  const out = { unl: 0, slots: 0, ammo: [] };
+  for (let c = 1; c <= Math.min(5, chapterEnds(d)); c++) {
+    const u = CHAPTER_UNLOCKS[c];
+    if (u.unl) out.unl = Math.max(out.unl, u.unl);
+    if (u.slots) out.slots = Math.max(out.slots, u.slots);
+    if (u.ammo) out.ammo.push(u.ammo);
+  }
+  return out;
+}
+/* 2회차 장 끝에 열리는 지원 칸 수(0 = 아직) — 코인으로 먼저 산 칸이 더 많으면 그쪽 */
+export const slotFloor = (d) => chapterUnlocks(d).slots;
+/* 탄종이 열렸나: 모은 별 문턱 또는 2회차 장 끝(먼저 닿는 쪽). ammoChapter = 그 탄종을 여는 2회차 장(없으면 0) */
+export const ammoOpenOf = (d, id) => !!AMMO[id] && (totalStars(d) >= AMMO[id].stars || chapterUnlocks(d).ammo.includes(id));
+export function ammoChapter(id) {
+  for (let c = 1; c < CHAPTER_UNLOCKS.length; c++) if (CHAPTER_UNLOCKS[c].ammo === id) return c;
+  return 0;
+}
+
+/* ---------- 이야기 장면의 때(story.js SCENES의 when) — 이 저장에서 이미 지났나 ---------- */
+export function sceneReached(d, when) {
+  if (when.unlock === 'first') return (d.plays | 0) > 0 || (d.maxL | 0) > 1 || totalStars(d) > 0;
+  if (when.join) return !!(d.mates && d.mates[when.join]);
+  const c = when.cycle | 0;
+  if (when.ending) return endedCycles(d) >= c;
+  const P = c <= 1 ? d : d.cyc && d.cyc[c];
+  return !!P && (P.maxL | 0) > (when.L | 0);   // 레벨 카드 앞 · 깬 직후 모두: 그 레벨을 깼으면 지난 것
+}
 
 /* 도감·통계 기록 */
 export function seen(data, kind, id) {

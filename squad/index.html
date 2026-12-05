@@ -549,6 +549,46 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 .restart-note { text-align: center; margin-top: -4px; }
 
 /* 합류 안내 */
+/* 이야기(storyview.js): 아래에 붙은 대화 상자 · 장 끝 보상 띠 · 지난 이야기 · 주민 명부 */
+.card .card-story { margin-top: 6px; max-width: 320px; font-size: 14px; line-height: 1.45; color: #E7DFFF; font-style: italic; text-align: center; text-shadow: 0 1px 2px #000; }
+.story-row { margin: 0 0 10px; }
+.story-row .btn { flex: 1; }
+#scrStory { z-index: 60; justify-content: flex-end; background: rgba(14, 10, 26, 0.72); padding-bottom: max(24px, env(safe-area-inset-bottom)); cursor: pointer; }
+.story-box { position: relative; width: min(420px, 100%); background: var(--panel); border: 3px solid var(--edge); border-radius: 20px; padding: 50px 16px 12px; box-shadow: 0 6px 0 var(--edge), 0 18px 50px rgba(0, 0, 0, 0.5); }
+.story-skip { position: absolute; top: 8px; right: 8px; min-height: 32px; height: 36px; font-size: 13px; padding: 0 12px; }
+.story-tag { position: absolute; top: 18px; left: 16px; right: 100px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.story-line { display: flex; gap: 12px; align-items: flex-start; min-height: 96px; }
+.story-face { flex: none; width: 72px; height: 72px; border-radius: 14px; }
+.story-face canvas { width: 64px; height: 64px; }
+.story-face .fallback { font-family: var(--display); font-size: 30px; }
+.story-body { flex: 1; min-width: 0; }
+.story-body b { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; margin-bottom: 4px; }
+.story-body p { font-size: 16px; line-height: 1.55; min-height: 3.1em; }
+.story-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.story-next { animation: story-blink 1.2s steps(2) infinite; }
+.story-box.st-narr .story-body p { font-style: italic; color: #D8D2F0; }
+.story-box.st-sfx .story-body p { font-size: 14px; color: var(--muted); font-style: italic; }
+.story-box.st-sys .story-body p { color: var(--amber); font-weight: 700; text-align: center; }
+.story-box.st-cmd .story-body p { font-family: var(--display); font-size: 22px; letter-spacing: 0.04em; color: #FFE38A; }
+.story-box.noise .story-body p { letter-spacing: 0.08em; animation: story-noise 0.18s steps(2) infinite; }
+.story-box.st-band { border-color: var(--amber); }
+.story-band .band-title { font-family: var(--display); font-size: 24px; color: var(--amber); margin-bottom: 8px; }
+.story-band ul { list-style: none; display: grid; gap: 8px; }
+.story-band li b { display: block; font-size: 20px; font-family: var(--display); font-weight: 400; }
+.story-band li span { font-size: 14px; color: var(--muted); }
+@keyframes story-blink { 50% { opacity: 0.35; } }
+@keyframes story-noise { 50% { transform: translateX(1px); opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) { .story-next, .story-box.noise .story-body p { animation: none; } }
+.past-row { display: block; width: 100%; text-align: left; margin: 0 0 6px; font-size: 16px; }
+.roll-card { display: flex; gap: 10px; padding: 8px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.roll-face { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: #2A2244; border: 2px solid var(--edge); overflow: hidden; }
+.roll-face canvas { width: 32px; height: 32px; }
+.roll-body { flex: 1; min-width: 0; }
+.roll-body b { font-size: 16px; }
+.roll-lv { margin-left: 8px; font-size: 12px; color: var(--muted); }
+.roll-line { font-size: 13px; color: #E7DFFF; margin-top: 2px; }
+.grave-list { list-style: none; display: grid; gap: 4px; font-size: 14px; }
+.grave-list li.done { text-decoration: line-through; color: var(--muted); }
 #scrJoin .sheet { text-align: center; }
 #scrJoin .portrait { margin: 6px auto 8px; width: 140px; height: 140px; }
 #scrJoin .portrait canvas { width: 128px; height: 128px; }
@@ -561,6 +601,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 .cyc-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .cyc-bar b { font-family: var(--display); font-size: 18px; color: var(--amber); font-weight: 400; }
 .cyc-bar .btn { min-width: 52px; }
+.cyc-bar .btn.on { background: var(--amber); color: #2a1a05; }
 #tCycle { font-size: 0.7em; }
 #endTitle { font-family: var(--display); font-size: 44px; text-align: center; color: var(--amber); line-height: 1.05; text-shadow: 0 4px 0 var(--amber-dark), 0 7px 0 var(--edge); }
 .end-line { text-align: center; font-size: 15px; }
@@ -732,7 +773,26 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   <div class="sheet">
     <h2>레벨 선택 <button class="back" data-back="title" data-focus>닫기</button></h2>
     <div id="cycBar" class="cyc-bar" hidden><button id="cycPrev" class="btn small" aria-label="앞 회차">◀</button><b id="cycName"></b><button id="cycNext" class="btn small" aria-label="다음 회차">▶</button></div>
+    <div class="row story-row"><button id="btnPast" class="btn small">지난 이야기</button><button id="btnRoll" class="btn small">주민 명부</button></div>
     <div id="levelGrid"></div>
+  </div>
+</section>
+
+<section id="scrPast" class="screen dim" hidden>
+  <div class="sheet">
+    <h2>지난 이야기 <button class="back" data-back="levels" data-focus>닫기</button></h2>
+    <p class="notes-meta" id="pastMeta"></p>
+    <div id="pastList"></div>
+  </div>
+</section>
+
+<section id="scrRoll" class="screen dim" hidden>
+  <div class="sheet">
+    <h2>주민 명부 <button class="back" data-back="levels" data-focus>닫기</button></h2>
+    <div id="rollTabs" class="cyc-bar" hidden><button id="rollTab1" class="btn small">1회차</button><button id="rollTab2" class="btn small">2회차</button></div>
+    <p class="notes-meta" id="rollMeta"></p>
+    <div id="rollList"></div>
+    <div id="rollGraves"></div>
   </div>
 </section>
 
@@ -810,6 +870,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div class="eyebrow" id="cardEyebrow">레벨</div>
     <div class="big" id="cardL">1</div>
     <div class="region" id="cardRegion"></div>
+    <div class="card-story" id="cardStory" hidden></div>
     <div class="card-tag" id="cardTag" hidden></div>
     <div class="rescue" id="cardRescue" hidden></div>
     <div class="new" id="cardNew"></div>
@@ -953,6 +1014,19 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <h2 id="noticeTitle"></h2>
     <p class="muted" id="noticeText" style="white-space: pre-line"></p>
     <div class="row" id="noticeBtns"></div>
+  </div>
+</section>
+
+<section id="scrStory" class="screen story" hidden role="dialog" aria-live="polite" aria-label="이야기">
+  <div class="story-box" id="storyBox">
+    <button id="storySkip" class="btn small story-skip">건너뛰기</button>
+    <div class="story-tag" id="storyTag"></div>
+    <div class="story-line" id="storyLine">
+      <div class="portrait story-face" id="storyFace"></div>
+      <div class="story-body"><b id="storyWho"></b><p id="storyText"></p></div>
+    </div>
+    <div class="story-band" id="storyBand" hidden></div>
+    <div class="story-foot"><span id="storyDots"></span><span class="story-next" id="storyNext">탭해서 넘겨요 ▶</span></div>
   </div>
 </section>
 

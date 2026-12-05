@@ -82,7 +82,7 @@ test('다음 단계 — 1회차 안은 레벨, 그 뒤는 2회차 엔딩 · 올 
   const d = cleared(1);
   assert.equal(T.nextStage(d).kind, 'end2');
   d.cyc = { 2: { maxL: L60 + 1, cur: L60, stars: {}, best: {}, fails: {} } };
-  assert.equal(T.nextStage(d).kind, 'stars');
+  assert.equal(T.nextStage(d), null, '단계 2: 2회차 엔딩 하나로 최종 — 다음 단계가 없다');
 });
 
 test('옛 저장을 열면 같은 마을이 서고, normalize는 town을 더하고 모르는 키는 잃지 않는다', () => {
