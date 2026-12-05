@@ -193,8 +193,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .rd-cons button.on { background: rgba(255, 196, 92, 0.2); border-color: var(--amber); }
 .rd-cons button:disabled { opacity: 0.45; }
 .rd-calc { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.25); font-size: 12.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-.rd-side { display: grid; gap: 1px; line-height: 1.15; }
-.rd-side small { font-family: var(--body); font-size: 12px; font-weight: 700; opacity: 0.85; }
 .gd-kits { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .gd-kits button { padding: 3px 8px; border-radius: 999px; border: 2px solid var(--edge); background: rgba(255, 255, 255, 0.06); color: inherit; font: inherit; font-size: 11.5px; }
 .gd-kits button.on { background: rgba(255, 196, 92, 0.2); border-color: var(--amber); color: var(--amber); }
@@ -1061,31 +1059,58 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrRaid" class="screen dim" hidden>
+<section id="scrRaid" class="screen dim" aria-labelledby="rdTitle" hidden>
   <div class="sheet raid-sheet">
     <div class="raid-banner-art"><canvas id="rdGate" aria-hidden="true" hidden></canvas>
-      <h2><span id="rdTitle">밤 행렬</span><button class="back" id="rdBack" data-back="title">닫기</button></h2>
+      <div class="raid-banner-copy">
+        <p id="rdArrival"></p>
+        <h2 id="rdTitle">밤 행렬</h2>
+      </div>
+      <button class="back" id="rdBack" data-back="title">닫기</button>
     </div>
-    <div class="raid-readiness">
-      <div><span>출전 병력</span><b id="rdReady"></b></div>
-      <div><span>부상</span><b id="rdHurt"></b></div>
-      <div><span>방어 보상 · 코인</span><b id="rdCoin"></b></div>
+    <div class="raid-readiness" role="group" aria-label="수비대 현황">
+      <div><span>출전 병력</span><b id="rdReady"></b><small>명</small></div>
+      <div><span>부상</span><b id="rdHurt"></b><small>명</small></div>
+      <div><span>직접 승리 보상</span><b id="rdCoin"></b><small>코인</small></div>
     </div>
-    <p class="muted" id="rdWhat"></p>
-    <p class="raid-line" id="rdBoss"></p>
-    <div class="raid-box" id="rdTwist" hidden></div>
-    <div class="raid-box" id="rdPlan" hidden></div>
-    <div class="raid-box" id="rdGuard"></div>
-    <div class="raid-box" id="rdReward"></div>
-    <div class="raid-box" id="rdConsBox"><h3>소모품 <small class="muted" id="rdConsN"></small></h3><div class="rd-cons" id="rdCons"></div></div>
-    <p class="rd-calc" id="rdCalc"></p>
-    <div class="stack" style="margin-top:10px">
-      <button id="rdGo" class="btn primary" data-focus>직접 막기</button>
-      <button id="rdAuto" class="btn rd-side"><b>자동 방어</b><small id="rdAutoS"></small></button>
-      <button id="rdHire" class="btn rd-side"><b>완전 위임</b><small id="rdHireS"></small></button>
-      <button id="rdBarracks" class="btn">수비대 막사</button>
-      <p class="muted" id="rdNote" style="font-size:12px;text-align:center"></p>
+    <div class="raid-threat">
+      <p id="rdWhat"></p>
+      <p><span>유리한 대비</span> <b id="rdGood"></b></p>
     </div>
+    <div class="raid-actions" role="group" aria-label="방어 방식">
+      <button id="rdGo" class="raid-action raid-action-direct" data-focus>
+        <b>직접 막기</b><strong id="rdGoCost"></strong>
+        <small>수비대를 이끌고 성문 밖으로 나가요</small>
+      </button>
+      <button id="rdAuto" class="raid-action">
+        <b>자동 방어</b><strong id="rdAutoOdds"></strong>
+        <small id="rdAutoS"></small>
+        <span class="raid-odds" aria-hidden="true" hidden><i></i></span>
+      </button>
+      <button id="rdHire" class="raid-action">
+        <b>완전 위임</b><strong id="rdHireOdds"></strong>
+        <small id="rdHireS"></small>
+      </button>
+    </div>
+    <details class="raid-detail" id="rdConsBox">
+      <summary>소모품 <span id="rdConsN"></span></summary>
+      <p>고른 소모품은 직접 방어와 자동 방어에 들어요.</p>
+      <div class="rd-cons" id="rdCons"></div>
+    </details>
+    <details class="raid-detail" id="rdIntel">
+      <summary>정찰 · 수비대 · 보상</summary>
+      <p class="raid-line" id="rdBoss"></p>
+      <div class="raid-box" id="rdTwist" hidden></div>
+      <div class="raid-box" id="rdPlan" hidden></div>
+      <div class="raid-box" id="rdGuard"></div>
+      <div class="raid-box" id="rdReward"></div>
+      <p class="raid-detail-note" id="rdNote"></p>
+    </details>
+    <details class="raid-detail" id="rdOdds">
+      <summary>자동 방어 확률 계산</summary>
+      <p class="rd-calc" id="rdCalc"></p>
+    </details>
+    <button id="rdBarracks" class="btn small">수비대 막사</button>
   </div>
 </section>
 
