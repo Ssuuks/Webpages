@@ -1,5 +1,7 @@
 # 마을 그림 — 더 필요한 것(그림 주문서)
 
+v2.86.1의 새 시트는 `facilities.webp`(훈련소 · 보급창 · 숙소), `defenses.webp`(성문 · 망루 · 담), `decor.webp`(마당 · 골목 소품)이다. 투명 격자를 `townart.py`의 `GRID_SPEC`으로 읽고 기존 시트와 함께 굽는다. 주민 보행 프레임은 현재 아틀라스의 앞·뒤 그림에서 만들고, 동료는 전투 시트의 프레임을 공유한다.
+
 지금 마을(`assets/townworld.js`, PLAN.md 3.1.6)은 AI 시트 다섯 장(`hq` · `forge` · `radio` · `lab` · `sheet`)과 코드 도트(`assets/pix/townprops.js`)로 그린다.
 아래 그림이 오면 코드 도트 · 임시 그림을 갈아 끼운다 — 배치 · 주민 · 길 · 탭은 그대로 두고 **`tools/townart.py`의 `SPEC` 한 줄 + `townworld.js`의 `LOOKS` · `PLACES`만** 고친다.
 
@@ -31,7 +33,7 @@
 
 ## 우선순위 1.5 — 방어 시설(단계 6 — 새 건물) · 덩굴 · 판자
 
-지금 방어 시설(`SPOTS.fort` — 마을 왼쪽 아래, 문 마디 `f1`)은 코드 도트(`towerW` · `towerS` · `towerX` 망루 + 모래주머니 · 탐조등 · 드럼통)로 메웠다. 침식 흔적(보랏빛 덩굴) · 고친 자리(판자 · 반창고) · 잠든 주민(Zzz)도 `townworld.js`의 `marks()`가 코드로 그린다.
+방어 시설은 단계마다 성문 왼쪽의 기존 구조를 사용한다. 누르는 자리와 보행 좌표는 `assets/townscene.js`에 있다. 침식 흔적(보랏빛 덩굴) · 고친 자리(판자 · 반창고) · 잠든 주민(Zzz)은 `assets/townworld.js`의 `drawFortMarks()`에서 덧그린다.
 
 | 파일 이름 | 무엇 | 내용 |
 | --- | --- | --- |

@@ -6,6 +6,7 @@ import { WHO } from './story.js';
 import { MATES, BIOMES } from './roster.js';
 import { dueScenes, linesOf, markSeen, tapeNoisy, graveChOf, gravesOf, gravesListed, gravesTotal, lastLine, bandOf, cardLine, pastList, rollList, STORY_CYCLES, isSeen } from './chronicle.js';
 import { maxCycle } from './store.js';
+import { SCENE_ART } from './settlementart.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -46,7 +47,7 @@ export function createStoryView(ctx) {
     stopTyping();
     full = text;
     const el = $('storyText');
-    if (instant || D().set.low || text.length < 2) { el.textContent = text; shown = true; $('storyNext').hidden = false; return; }
+    if (instant || D().set.low || window.matchMedia('(prefers-reduced-motion: reduce)').matches || text.length < 2) { el.textContent = text; shown = true; $('storyNext').hidden = false; return; }
     shown = false;
     $('storyNext').hidden = true;
     const chars = Array.from(text);
@@ -114,6 +115,17 @@ export function createStoryView(ctx) {
     }
     cur = { sc, lines, i: 0, replay, noise: sc.kind === 'tape' && tapeNoisy(d, sc.tape) };
     if (!replay && !isSeen(d, sc.id)) { markSeen(d, sc.id); ctx.save(); }
+    const art = $('storyIllustration');
+    const scene = Object.hasOwn(SCENE_ART, sc.id) ? SCENE_ART[sc.id] : '';
+    root().dataset.scene = scene;
+    root().classList.toggle('story-tape', sc.kind === 'tape');
+    art.hidden = true;
+    if (scene) {
+      art.onload = () => { if (root().dataset.scene === scene) art.hidden = false; };
+      art.onerror = () => { if (root().dataset.scene === scene) art.hidden = true; };
+      art.src = `./assets/town/story-${scene}.webp`;
+      if (art.complete && art.naturalWidth) art.hidden = false;
+    } else art.removeAttribute('src');
     root().hidden = false;
     if (sc.kind === 'band') renderBand(); else renderLine();
   }

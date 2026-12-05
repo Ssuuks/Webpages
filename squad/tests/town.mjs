@@ -164,6 +164,8 @@ test('upgState · heroLimitOf는 main.js가 쓰던 값을 그대로 낸다', () 
 import * as W from '../assets/townworld.js';
 import { SPRITES, ATLAS_W, ATLAS_H, ATLAS_SRC } from '../assets/townart.js';
 import { PROPS, propRaster } from '../assets/pix/townprops.js';
+import { LEAD_IDS } from '../assets/roster.js';
+import { SCENE_W, SCENE_H, TOWN_SCENES, sceneStation } from '../assets/townscene.js';
 
 test('마을의 때: 첫날은 낮, 출격마다 낮 → 노을 → 밤 → 새벽 → 낮', () => {
   const d = S.defaults();
@@ -185,7 +187,7 @@ function checkSprite(s, where) {
   assert.ok(r[0] >= 0 && r[1] >= 0 && r[0] + r[2] <= ATLAS_W && r[1] + r[3] <= ATLAS_H && r[4] > 0 && r[5] > 0, s + ' 칸이 바르다');
 }
 
-test('장면: 건물 여덟 모두 자리 · 문 · 네 단계 모습이 있고, 누르는 자리는 그림과 따로 세계 안에 있다', () => {
+test('장면: 건물 아홉 모두 자리 · 문 · 네 단계 모습이 있고, 누르는 자리는 그림과 따로 세계 안에 있다', () => {
   assert.deepEqual(W.TIER_ORDER, T.TOWN_STAGES.slice(1).map((s) => s.tier), '단계 순서가 town.js와 같다');
   for (const b of T.BUILDINGS) {
     const sp = W.SPOTS[b.id];
@@ -238,8 +240,8 @@ test('장면: 단계마다 길이 이어져 있고, 사람이 가는 자리(일�
   // 위로 올라갈수록 길이 늘거나 같다(마을이 커진다)
   const roads = (t) => W.ROADS.filter((r) => W.tierOk(r, t)).length;
   assert.ok(roads(0) <= roads(1) && roads(1) <= roads(2) && roads(2) <= roads(3));
-  // 동료 셋은 모두 자리가 있다
-  for (const id of ['mungchi', 'bori', 'nabi']) assert.ok(W.MATES[id], id);
+  // 합류할 수 있는 동료 모두에게 마을 일터나 쉬는 자리가 있다.
+  for (const id of LEAD_IDS) assert.ok(W.MATES[id], id);
 });
 
 test('장면: 네 단계는 모습이 다르다 — 담 · 건물 · 땅이 바뀐다', () => {
@@ -250,6 +252,30 @@ test('장면: 네 단계는 모습이 다르다 — 담 · 건물 · 땅이 바�
   const placesAt = (t) => W.PLACES.filter((o) => W.tierOk(o, t)).map((o) => o.s + o.x + ',' + o.y).join('|');
   assert.notEqual(placesAt(0), placesAt(3));
   assert.notDeepEqual(W.HOUSE_LOOK[0], W.HOUSE_LOOK[3]);
+  for (let t = 0; t < 4; t++) {
+    for (const piece of ['entry', 'lookout', 'rampart']) checkSprite(piece + t, '마을 방어 시설');
+  }
+});
+
+test('원화 마을: 시설 누르는 자리와 주민 경로가 네 원화에 맞고 오프라인에서 열린다', () => {
+  assert.deepEqual(TOWN_SCENES.map((scene) => scene.id), W.TIER_ORDER);
+  const shell = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const [tier, scene] of TOWN_SCENES.entries()) {
+    const art = fs.readFileSync(new URL('../' + scene.src.slice(2), import.meta.url));
+    assert.equal(art.toString('ascii', 8, 12), 'WEBP');
+    assert.ok(shell.includes(scene.src), scene.id + ' 원화가 오프라인 캐시에 있다');
+    for (const building of T.BUILDINGS) {
+      const { x, y, w, h } = scene.spots[building.id];
+      assert.ok(x >= 0 && y >= 0 && x + w <= SCENE_W && y + h <= SCENE_H, building.id);
+      assert.ok(W.route(scene.graph, 'gate', building.id, scene.points), building.id + '에 닿는다');
+    }
+    for (const [id, action] of Object.entries(W.STATIONS)) {
+      if (!W.tierOk(action, tier)) continue;
+      const duty = sceneStation(scene, id, action);
+      assert.ok(duty.x >= 0 && duty.x <= SCENE_W && duty.y >= 0 && duty.y <= SCENE_H, id);
+      assert.ok(W.route(scene.graph, 'gate', duty.node, scene.points), id + ' 일터에 닿는다');
+    }
+  }
 });
 
 test('장면: 주민 수는 2~MAX_FOLK, 땅은 같은 단계 · 때면 늘 같은 그림이고 빈 곳이 없다', () => {

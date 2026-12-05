@@ -16,7 +16,7 @@ SPEC의 f = 세계 단위 / 원본 픽셀. 세계는 너비 400 단위(townworld
 """
 import json, os, sys
 from collections import deque
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'art-src', 'town')
@@ -32,6 +32,88 @@ ERASE = {'radio': [(1228, 615, 1292, 680)]}
 SPEC = {}
 def add(name, sheet, rect, f, mn=900):
     SPEC[name] = (sheet, rect, f, mn)
+
+# 투명 시트는 연결된 덩어리 대신 고정 격자로 자른다. 폭은 월드 좌표 기준이다.
+GRID_SPEC = {
+    'facilities': (
+        ('camp', (91, 97, 100, 111)),
+        ('depot', (88, 97, 105, 113)),
+        ('lodge', (97, 108, 117, 125)),
+    ),
+    'decor': (
+        ('verge', (56, 70, 44, 62)),
+        ('furnish', (56, 55, 55, 38)),
+    ),
+    'defenses': (
+        ('entry', (74, 83, 92, 100)),
+        ('lookout', (30, 35, 41, 45)),
+        ('rampart', (28, 31, 36, 40)),
+    ),
+}
+
+def grid_sprites():
+    for sheet, rows in GRID_SPEC.items():
+        im = Image.open(os.path.join(SRC, sheet + '.webp')).convert('RGBA')
+        for row, (prefix, widths) in enumerate(rows):
+            for col, width in enumerate(widths):
+                cell = im.crop((col * im.width // 4, row * im.height // len(rows),
+                                (col + 1) * im.width // 4, (row + 1) * im.height // len(rows)))
+                alpha = cell.getchannel('A')
+                bounds = alpha.point(lambda a: 255 if a >= 48 else 0).getbbox()
+                if not bounds:
+                    raise ValueError(f'빈 그림: {sheet} {row},{col}')
+                cell = cell.crop(bounds)
+                height = round(width * cell.height / cell.width, 1)
+                sprite = cell.convert('RGBa').resize((width * DPR, round(height * DPR)), Image.LANCZOS).convert('RGBA')
+                yield f'{prefix}{col}', sprite, width, height
+
+
+# 원화 속 성문을 방어 브리핑과 전장에서도 쓴다. 좌표는 마을 검수 격자(768×512) 기준.
+GATES = (
+    ('tent', [(264, 369), (332, 351), (375, 349), (421, 357), (461, 375), (466, 471), (266, 471)],
+     [(336, 471), (337, 412), (352, 392), (374, 386), (397, 393), (411, 412), (412, 471)]),
+    ('wood', [(288, 373), (331, 348), (359, 337), (425, 368), (442, 472), (285, 472)],
+     [(337, 472), (334, 404), (345, 384), (361, 378), (385, 391), (398, 410), (399, 472)]),
+    ('stone', [(250, 363), (296, 365), (329, 374), (401, 361), (439, 383), (439, 501), (249, 501)],
+     [(303, 501), (305, 433), (320, 413), (344, 407), (367, 417), (386, 437), (386, 501)]),
+    ('steel', [(225, 371), (265, 357), (314, 349), (368, 360), (391, 356), (418, 372), (423, 488), (226, 488)],
+     [(277, 488), (277, 422), (294, 394), (318, 386), (341, 395), (360, 425), (360, 488)]),
+)
+
+
+def bake_scene_gates():
+    sheet = Image.new('RGBA', (224 * 4, 174))
+    out = os.path.dirname(OUT_IMG)
+    for i, (name, outline, opening) in enumerate(GATES):
+        source = Image.open(os.path.join(out, f'scene-{name}.webp')).convert('RGBA')
+        project = lambda points: [(round(x * source.width / 768), round(y * source.height / 512)) for x, y in points]
+        mask = Image.new('L', source.size)
+        draw = ImageDraw.Draw(mask)
+        draw.polygon(project(outline), fill=255)
+        draw.polygon(project(opening), fill=0)
+        source.putalpha(mask)
+        sprite = source.crop(mask.getbbox()).convert('RGBa')
+        sprite.thumbnail((224, 174), Image.LANCZOS)
+        sprite = sprite.convert('RGBA')
+        sheet.alpha_composite(sprite, (i * 224 + (224 - sprite.width) // 2, 174 - sprite.height))
+    sheet.save(os.path.join(out, 'scene-gates.webp'), quality=88, alpha_quality=100, method=6)
+
+
+def bake_companions():
+    source = Image.open(os.path.join(SRC, 'cast.webp')).convert('RGBA')
+    sheet = Image.new('RGBA', (216, 288))
+    for i in range(9):
+        x, y = i % 3, i // 3
+        cell = source.crop((x * source.width // 3, y * source.height // 3,
+                            (x + 1) * source.width // 3, (y + 1) * source.height // 3))
+        bounds = cell.getchannel('A').point(lambda a: 255 if a >= 48 else 0).getbbox()
+        if not bounds:
+            raise ValueError(f'빈 동료 그림: {x},{y}')
+        sprite = cell.crop(bounds).convert('RGBa')
+        sprite.thumbnail((68, 93), Image.LANCZOS)
+        sprite = sprite.convert('RGBA')
+        sheet.alpha_composite(sprite, (x * 72 + (72 - sprite.width) // 2, (y + 1) * 96 - sprite.height - 1))
+    sheet.save(os.path.join(os.path.dirname(OUT_IMG), 'town-cast.webp'), quality=89, alpha_quality=100, method=6)
 
 # 건물 넷 단계(천막 → 나무 → 돌 → 강철)
 for i, r in enumerate([(43, 264, 314, 508), (351, 196, 658, 516), (687, 124, 970, 524), (1001, 92, 1355, 538)]):
@@ -151,7 +233,7 @@ def main():
                 im.paste((0, 0, 0, 0), r)
             sheets[sheet] = (im, *components(im))
             print('keyed', sheet, file=sys.stderr)
-    sprites = []
+    sprites = list(grid_sprites())
     for name, (sheet, rect, f, mn) in SPEC.items():
         im, lab, comps = sheets[sheet]
         w = im.size[0]
@@ -197,7 +279,7 @@ def main():
         p = place[name]
         atlas.alpha_composite(img, (p[0], p[1]))
     os.makedirs(os.path.dirname(OUT_IMG), exist_ok=True)
-    atlas.save(OUT_IMG, quality=88, method=6, alpha_quality=90)
+    atlas.save(OUT_IMG, quality=78, method=6, alpha_quality=90)
     names = sorted(place)
     lines = ',\n'.join(f'  {n}: {json.dumps(list(place[n]))}' for n in names)
     js = ('/* tools/townart.py가 만든다 — 손으로 고치지 않는다. 마을 그림 아틀라스(assets/town/atlas.webp)의 칸.\n'
@@ -211,3 +293,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+    bake_scene_gates()
+    bake_companions()

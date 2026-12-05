@@ -10,12 +10,21 @@ import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas } from 
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { frameRaster, outline } from './pix/raster.js';
+import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
+import { RAID_BACKDROP, RAID_GATES, raidGateTile } from './settlementart.js';
 
 /* 화면 배치: 분대는 화면 높이 70%, 영웅은 그 바로 뒤(78% 안 — 엄지가 쉬는 아래쪽 버튼·안내는 비운다).
    카메라는 분대 24m 뒤(망원) — 분대를 아래에 두고 앞을 멀리·크게 본다(390×844에서 40m 앞 게이트 폭 25px), 분대 자리의 도트 크기는 그대로.
    far = 그리는 끝(카메라 깊이 m): 분대 앞 160m쯤까지 — 도로가 화면 17~18% 높이(지평선 바로 아래)까지 이어지고, 그 끝의 배율(px/m)은 예전 카메라의 끝(115)과 비슷하다.
    낮은 품질은 farLow(분대 앞 130m쯤 — 그릴 물건이 조금 적게) */
 const FIT = { at: 0.70, up: 20, back: 24, minHz: 0.075, far: 180, farLow: 150 };
+const RAID_GROUND = {
+  sky: ['#1b1730', '#352646', '#684363'],
+  sun: '#efd0a3', hillF: '#47344e', hillN: '#39283d', moon: true, stars: true,
+  ground: '#493944', ground2: '#382d3c', fog: '#523c56',
+  road: '#574951', road2: '#625156', curbA: '#7f645e', curbB: '#493640',
+  crack: '#46363e', line: '#7d6660',
+};
 const STEPS3 = [1, 0.75, 0.5];
 const STEPS4 = [1, 0.75, 0.5, 0.33];
 const biomeGroup = (n) => BIOME_GROUP.get(n) || '';   // 지역 시트 → 그 지역(아틀라스 묶음), 나머지는 ''(늘 남는 공용 페이지)
@@ -842,7 +851,26 @@ export function createRenderer(cvs) {
   function setCard(on) { cardOn = !!on; dirty = true; }
   function setHudTarget(x, y) { hudCss = x == null ? null : { x, y }; }
 
+  let raidGate = 0, raidEntry = null, raidAtlas = null, raidSky = null, paintedGates = null;
+  function setRaidGate(tier) {
+    raidGate = clamp(tier | 0, 0, 3);
+    if (raidAtlas || typeof Image === 'undefined') return;
+    raidAtlas = new Image();
+    raidAtlas.decoding = 'async';
+    raidAtlas.onload = () => { dirty = true; };
+    raidAtlas.src = TOWN_ATLAS;
+    raidSky = new Image();
+    raidSky.decoding = 'async';
+    raidSky.onload = () => { dirty = true; };
+    raidSky.src = RAID_BACKDROP;
+    paintedGates = new Image();
+    paintedGates.decoding = 'async';
+    paintedGates.onload = () => { dirty = true; };
+    paintedGates.src = RAID_GATES;
+  }
+
   function reset() {
+    raidEntry = null;
     for (const p of parts) p.on = false;
     nFree = 0; nLive = 0; spawnBudget = SPAWN_CAP;
     for (let i = MAX_PARTS - 1; i >= 0; i--) pFree[nFree++] = i;
@@ -1213,6 +1241,9 @@ export function createRenderer(cvs) {
         }
         case 'kill': {
           const big = e.kind === 'brute';
+          if ((big || e.elite) && !reduce && !lowFx()) {
+            ring(e.x, e.z, 0.22, big ? 1.8 : 1.25, 0.24, s.mode === 'raid' ? '#D7A5DC' : '#F4D2A3', { thick: 1 });
+          }
           fx('puff', e.x, big ? 0.9 : 0.5, e.z, big ? 0.4 : 0.3, { step: big ? 0 : 1 });
           const kc = e.elite ? ELITE_COL[e.elite].burst : e.kind === 'spit' ? FX_COL.purple : FOE_BURST[curBid] || FX_COL.green;
           if (e.by === 'drum' && lastBlast) {
@@ -4583,6 +4614,58 @@ export function createRenderer(cvs) {
     octx.fillText(H.name, X, Y + big * 0.95);
   }
 
+  function raidPiece(name, x, z, width, alpha = 1) {
+    const painted = name === 'gate' && paintedGates?.naturalWidth;
+    const image = painted ? paintedGates : raidAtlas;
+    if (!image?.naturalWidth || !project(view, x, 0, z)) return;
+    const tile = painted ? raidGateTile(raidGate) : TOWN_SPRITES[name === 'gate' ? `entry${raidGate}` : name];
+    const w = Math.round(width * P.s), h = Math.round(w * tile[3] / tile[2]);
+    if (w < 2 || h < 2 || P.x + w / 2 < 0 || P.x - w / 2 > BW || P.y - h > BH) return;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(image, tile[0], tile[1], tile[2], tile[3],
+      Math.round(P.x - w / 2), Math.round(P.y - h), w, h);
+    ctx.globalAlpha = 1;
+  }
+
+  function drawRaidApproach(s) {
+    if (raidEntry === null) raidEntry = s.squad.z + 13;
+    const skyline = Math.min(BH * 0.46, view.horizon + BH * 0.14);
+    if (raidSky?.naturalWidth) {
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.globalAlpha = 0.9;
+      ctx.drawImage(raidSky, 9, 88, 494, 180, 0, 0, BW, skyline);
+      const fade = ctx.createLinearGradient(0, skyline * 0.62, 0, skyline);
+      fade.addColorStop(0, 'transparent');
+      fade.addColorStop(1, '#523c56');
+      ctx.fillStyle = fade;
+      ctx.fillRect(0, skyline * 0.62, BW, skyline * 0.38);
+      ctx.restore();
+    }
+    // 열린 통로의 앞마당에서 출발한다. 성벽과 등불은 길 가장자리에 그린다.
+    const front = view.camZ + 4, far = view.camZ + view.zFar * 0.65;
+    for (let z = Math.floor(far / 11) * 11; z > front; z -= 11) {
+      const side = (Math.floor(z / 11) & 1) ? -1 : 1;
+      const a = Math.min(0.92, Math.max(0, (far - z) / 44));
+      if (Math.abs(z - raidEntry) < 10) continue;
+      raidPiece(`rampart${raidGate}`, side * (ROAD + 3.1), z, 7, a * 0.76);
+      if (Math.floor(z / 11) % 3 === 0) {
+        raidPiece('lamp', -side * (ROAD + 1.5), z, 1.4, a);
+        if (project(view, -side * (ROAD + 1.5), 2.1, z)) {
+          ctx.fillStyle = '#fdb699';
+          ctx.globalAlpha = a;
+          ctx.fillRect(Math.round(P.x), Math.round(P.y), Math.max(1, Math.round(P.s * 0.18)), 2);
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+    if (raidEntry > front) {
+      raidPiece(`rampart${raidGate}`, -(ROAD + 6), raidEntry, 13);
+      raidPiece(`rampart${raidGate}`, ROAD + 6, raidEntry, 13);
+      raidPiece('gate', 0, raidEntry, ROAD * 3.15);
+    }
+  }
+
   /* ---------- 한 프레임 ---------- */
   function draw(s, alpha, dt, prevZ) {
     if (!img) return;
@@ -4622,18 +4705,19 @@ export function createRenderer(cvs) {
     view.shakeY = shakeOn ? Math.round((Math.random() * 2 - 1) * 4 * t2) : 0;
 
     const tg0 = performance.now();
-    ground.draw(u32, BW, BH, view, bio, camX, quality);
+    ground.draw(u32, BW, BH, view, s.mode === 'raid' ? RAID_GROUND : bio, camX, quality);
     const tgm = performance.now();
     ctx.putImageData(img, 0, 0);
     const tg1 = performance.now();
     groundMs += (tgm - tg0 - groundMs) * 0.05;
     putMs += (tg1 - tgm - putMs) * 0.05;
     ctx.globalAlpha = 1;
+    if (s.mode === 'raid') drawRaidApproach(s);
     drawDecals(s, bio, qx, lag);
 
     // 정렬할 것 모으기
     nItems = 0;
-    scenery(bio);
+    if (s.mode !== 'raid') scenery(bio);
     const zMax = view.camZ + view.zFar;
     for (const row of s.rows) if (!row.done && row.z < zMax) push(row.z, 1, row);
     for (const p of s.props) if (p.alive && p.z < zMax && p.z > view.camZ + 1.5) push(p.z - 0.35, 2, p);
@@ -4810,7 +4894,7 @@ export function createRenderer(cvs) {
   function floatCompat(x, y, z, text, color) { float(x, y, z, String(text).replace('−', '-').replace('×', 'x').replace('÷', '/'), color || '#FFFFFF'); }
 
   const api = {
-    view, screen, resize, draw, events, reset, setQuality, setShake, setPreview, setFrozen, setCard, setHudTarget, setHitbox,
+    view, screen, resize, draw, events, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setHudTarget, setHitbox,
     get hitbox() { return hitboxOn; },
     portrait, petFace, icon, ready, prepBiome, burst: burstCompat, float: floatCompat,
     get info() {

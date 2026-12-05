@@ -13,15 +13,24 @@ import { propRaster, PROPS } from './pix/townprops.js';
 import { frameRaster, outline } from './pix/raster.js';
 import { HEROINE_SHEETS, OUT as HERO_OUT } from './pix/heroines.js';
 import { SHEETS } from './pix/art.js';
+import { MATES as ROSTER_MATES } from './roster.js';
+import { SCENE_W, SCENE_H, TOWN_SCENES, sceneStation } from './townscene.js';
+import { TOWN_CAST, townCastTile } from './settlementart.js';
 
-export const WORLD_W = 560;
-export const WORLD_H = 1000;
-export const HORIZON = 150;
+// 같은 입구와 일터를 더 얕은 원근에 놓아 이웃한 골목과 지붕을 한 화면에 담는다.
+const worldX = (x) => Math.round(x * 1.19);
+const worldY = (y) => Math.round(118 + (y - 150) * 0.67);
+const point = ([x, y]) => [worldX(x), worldY(y)];
+const located = (o) => ({ ...o, x: worldX(o.x), y: worldY(o.y) });
+const locations = (entries) => Object.fromEntries(Object.entries(entries).map(([id, o]) => [id, located(o)]));
+export const WORLD_W = worldX(560);
+export const WORLD_H = worldY(1000);
+export const HORIZON = worldY(150);
 export const TIER_ORDER = ['tent', 'wood', 'stone', 'steel'];
 export const MAX_FOLK = 14;
 
 /* ---------- 길 ---------- */
-export const NODES = {
+export const NODES = Object.fromEntries(Object.entries({
   out: [280, 1000], gate: [280, 902], m1: [274, 846], m2: [262, 784], m3: [266, 718], ps: [270, 652], pc: [272, 606], pn: [282, 566],
   m4: [294, 506], m5: [300, 452], hq: [300, 408],
   pe: [322, 612], e1: [364, 596], e2: [404, 566], e3: [440, 532], e4: [468, 474], e5: [488, 430], n1: [380, 452],
@@ -29,45 +38,49 @@ export const NODES = {
   pw: [224, 612], r1: [184, 598], r2: [148, 580], r3: [106, 516], r4: [86, 458], a1: [236, 504], a2: [176, 494],
   r5: [172, 666], r6: [136, 720], r7: [104, 776], d1: [214, 814], d2: [180, 842],
   y1: [440, 600], y2: [492, 600],
-  g1: [330, 868],   // 수비대 막사 문(단계 5)
-  f1: [234, 870],   // 방어 시설 문(단계 6)
-};
+  g1: [330, 868], f1: [234, 870], unloading: [224, 862],
+  market: [218, 694], marketEast: [335, 700], marketYard: [365, 667],
+  patrol: [366, 828], patrolEast: [432, 836],
+}).map(([id, xy]) => [id, point(xy)]));
 /* 길: 지나는 마디, 너비, 종류(main 큰길 · lane 골목길 · alley 샛길), 생기는 단계 */
 export const ROADS = [
-  { a: ['out', 'gate', 'm1', 'm2', 'm3', 'ps', 'pc', 'pn', 'm4', 'm5', 'hq'], w: 15, kind: 'main', from: 0 },
-  { a: ['pc', 'pe', 'e1', 'e2', 'e3', 'e4', 'e5'], w: 10, kind: 'lane', from: 0 },
-  { a: ['m3', 'w1', 'w2', 'w3', 'w4'], w: 10, kind: 'lane', from: 0 },
-  { a: ['pc', 'pw', 'r1', 'r2', 'r3', 'r4'], w: 10, kind: 'lane', from: 0 },
-  { a: ['m2', 'd1', 'd2'], w: 11, kind: 'lane', from: 0 },
+  { a: ['out', 'gate', 'm1', 'm2', 'm3', 'ps', 'pc', 'pn', 'm4', 'm5', 'hq'], w: 24, kind: 'main', from: 0 },
+  { a: ['pc', 'pe', 'e1', 'e2', 'e3', 'e4', 'e5'], w: 14, kind: 'lane', from: 0 },
+  { a: ['m3', 'w1', 'w2', 'w3', 'w4'], w: 14, kind: 'lane', from: 0 },
+  { a: ['pc', 'pw', 'r1', 'r2', 'r3', 'r4'], w: 14, kind: 'lane', from: 0 },
+  { a: ['m2', 'd1', 'd2', 'unloading', 'm1'], w: 14, kind: 'lane', from: 0 },
   { a: ['r1', 'r5', 'r6', 'r7'], w: 8, kind: 'alley', from: 0 },
   { a: ['m4', 'a1', 'a2', 'r3'], w: 7, kind: 'alley', from: 0 },
   { a: ['m5', 'n1', 'e4'], w: 7, kind: 'alley', from: 2 },
   { a: ['e2', 'y1', 'y2'], w: 8, kind: 'alley', from: 0 },
-  { a: ['m1', 'g1'], w: 8, kind: 'alley', from: 0 },   // 성문 옆 수비대 막사(단계 5)
-  { a: ['m1', 'f1'], w: 8, kind: 'alley', from: 0 },   // 성문 서쪽 방어 시설(단계 6)
+  { a: ['m1', 'g1'], w: 10, kind: 'alley', from: 0 },
+  { a: ['m1', 'f1'], w: 8, kind: 'alley', from: 0 },
+  { a: ['r5', 'market', 'm3'], w: 13, kind: 'lane', from: 1 },
+  { a: ['market', 'ps', 'marketEast', 'marketYard', 'e1'], w: 16, kind: 'lane', from: 2 },
+  { a: ['g1', 'patrol', 'patrolEast', 'w4'], w: 12, kind: 'lane', from: 3 },
 ];
 /* 광장(모양은 타원 + 굽을 때 흔들림) */
-export const PLAZA = { x: 272, y: 608, rx: 66, ry: 40 };
+export const PLAZA = located({ x: 272, y: 608, rx: 70, ry: 32 });
 /* 본부 언덕(평평한 단) · 무전탑 둔덕 */
-export const TERRACE = { x0: 206, x1: 394, y0: 296, y1: 414, face: 12 };
-export const KNOLL = { x: 494, y: 404, rx: 44, ry: 22 };
+export const TERRACE = { x0: worldX(206), x1: worldX(394), y0: worldY(285), y1: worldY(414), face: 10 };
+export const KNOLL = located({ x: 494, y: 404, rx: 42, ry: 18 });
 /* 성벽(닫힌 다각형 — 성문 자리 gap에서 끊긴다) */
-export const WALL = [[262, 900], [196, 896], [122, 884], [62, 850], [32, 780], [24, 670], [26, 550], [34, 430], [50, 316], [88, 244], [168, 214], [280, 204], [392, 212], [474, 236], [522, 292], [538, 410], [540, 548], [534, 686], [514, 796], [462, 866], [380, 894], [298, 900]];
-export const GATE = { x: 280, y: 904, w: 36 };
+export const WALL = [[258, 900], [196, 896], [122, 884], [62, 850], [32, 780], [24, 670], [26, 550], [34, 430], [50, 316], [88, 244], [168, 214], [280, 204], [392, 212], [474, 236], [522, 292], [538, 410], [540, 548], [534, 686], [514, 796], [462, 866], [380, 894], [302, 900]].map(point);
+export const GATE = located({ x: 280, y: 904, w: 52 });
 
 /* ---------- 건물 ---------- */
 /* 자리(그림 아래 가운데) · 문(길 마디) */
-export const SPOTS = {
+export const SPOTS = locations({
   hq: { x: 300, y: 398, door: 'hq' },
   radio: { x: 496, y: 412, door: 'e5' },
-  camp: { x: 452, y: 524, door: 'e3' },
+  camp: { x: 438, y: 540, door: 'e3' },
   forge: { x: 386, y: 744, door: 'w2' },
   armory: { x: 480, y: 812, door: 'w4' },
   lodge: { x: 128, y: 570, door: 'r2' },
   depot: { x: 168, y: 840, door: 'd2' },
-  guard: { x: 382, y: 864, door: 'g1' },   // 수비대 막사(단계 5): 성문 옆 — 밤 행렬이 오는 쪽
-  fort: { x: 196, y: 880, door: 'f1' },    // 방어 시설(단계 6): 성문 서쪽 — 안전모의 공작소 · 시설 칸
-};
+  guard: { x: 350, y: 878, door: 'g1' },
+  fort: { x: 196, y: 880, door: 'f1' },
+});
 /* 단계마다 모습: [그림, dx, dy, 배율, 뒤집기] — 첫째가 몸채. 'p:'로 시작하면 코드 도트(townprops.js), 아니면 AI 아틀라스 */
 const P = (s, dx = 0, dy = 0, k = 1, flip = 0) => [s, dx, dy, k, flip];
 export const LOOKS = {
@@ -86,16 +99,16 @@ export const LOOKS = {
   ],
   armory: [[P('lab0', 0, 0, 0.86)], [P('lab1', 0, 0, 0.8)], [P('lab2', 0, 0, 0.7), P('crates', -48, 4, 0.7)], [P('lab3', 0, 0, 0.68), P('crates', -50, 4, 0.7)]],
   camp: [
-    [P('p:tentG', 0, 0, 1.6), P('sandbag', 40, 4, 0.7)],
-    [P('scaffold', -16, 0, 1.25), P('p:tentG', 26, 2, 1.3), P('p:hay', -46, 6)],
-    [P('castle', 0, 0, 0.72), P('sandbag', 44, 8, 0.65)],
-    [P('castle', 0, 0, 0.82), P('sandbag', 50, 8, 0.7), P('sandbag', -50, 8, 0.7, 1)],
+    [P('camp0'), P('sandbag', 43, 3, 0.66)],
+    [P('camp1'), P('p:hay', -48, 5)],
+    [P('camp2'), P('sandbag', 47, 7, 0.7)],
+    [P('camp3'), P('p:target', 55, 9, 0.8)],
   ],
   depot: [
-    [P('stallR', 0, 0, 1.0), P('p:sacks', 44, 4), P('crates', -46, 4, 0.75)],
-    [P('stallR', -10, 0, 1.0), P('p:sacks', 40, 4), P('crates', -52, 4, 0.8), P('p:barrel', 54, -6)],
-    [P('post', 0, 0, 0.82), P('crates', 50, 6, 0.75), P('p:sacks', -50, 6)],
-    [P('post', 0, 0, 0.9), P('crates', 54, 6, 0.8), P('chest', -54, 6, 0.75), P('crate', 62, -6, 0.6)],
+    [P('depot0'), P('p:sacks', 43, 4)],
+    [P('depot1'), P('p:barrel', 48, 5)],
+    [P('depot2'), P('crates', 48, 6, 0.65)],
+    [P('depot3'), P('p:cartS', 56, 7)],
   ],
   guard: [
     [P('p:tentG', 0, 0, 1.6), P('sandbag', -46, 4, 0.5), P('p:towerW', 42, 0, 1.0)],
@@ -111,10 +124,10 @@ export const LOOKS = {
     [P('p:towerX', 0, 0, 1.35), P('sandbag', -44, 4, 0.62), P('p:searchlight', 38, 2), P('p:barrel', -26, 10)],
   ],
   lodge: [
-    [P('p:tentS', -14, 0, 1.5), P('p:tent', 34, -6, 1.1)],
-    [P('house', 0, 0, 0.78), P('p:pot', 36, 4)],
-    [P('house', 0, 0, 0.86), P('p:pot', 40, 4), P('p:pot2', -40, 4)],
-    [P('house', 0, 0, 0.9), P('p:pot', 44, 4), P('p:pot2', -44, 4), P('lamp', 50, 2, 0.7)],
+    [P('lodge0'), P('p:pot', 42, 4)],
+    [P('lodge1'), P('p:pot', 45, 6)],
+    [P('lodge2'), P('p:pot2', 48, 6)],
+    [P('lodge3'), P('lamp', 54, 7, 0.57)],
   ],
 };
 /* 누르는 자리(그림과 따로): [dx, dy(아래 기준 위로), w, h] — 없으면 몸채 그림 상자의 아래 85% */
@@ -127,14 +140,14 @@ export const FIRE = { forge: [[0.46, 0.78], [0.42, 0.62], [0.68, 0.7], [0.48, 0.
 /* 집 자리: 단계마다 집 모습, 주민 수가 늘면 하나씩 선다(need 명 이상 — 돌 단계부터는 모두) */
 export const HOUSES = [
   { x: 66, y: 446, need: 0 }, { x: 184, y: 470, need: 0 }, { x: 240, y: 480, need: 40 }, { x: 64, y: 650, need: 90 },
-  { x: 214, y: 712, need: 140 }, { x: 122, y: 652, need: 200 }, { x: 336, y: 846, need: 260 },
-];
+  { x: 195, y: 700, need: 140 }, { x: 122, y: 652, need: 200 }, { x: 322, y: 799, need: 260 },
+  { x: 76, y: 574, need: 320 }, { x: 140, y: 759, need: 430 },
+].map(located);
 export const HOUSE_LOOK = [['p:tent', 'p:tentS', 'p:tent'], ['p:hut', 'p:hut2', 'p:hut'], ['p:cottage', 'p:hut2', 'p:shop'], ['p:cottage2', 'p:cottage', 'p:shop']];
 /* 놓을 것: s 그림, x · y 자리, k 배율, from · to 단계, flip, glow(가로등 머리), anim, flat(땅에 굽는다) */
 export const PLACES = [
   // 성 밖 북쪽: 옛 놀이공원 관람차 · 마른 나무
-  { s: 'wheel', x: 110, y: 214, k: 0.72 },
-  { s: 'treeD', x: 210, y: 190, k: 0.5, flip: 1 }, { s: 'treeD', x: 430, y: 196, k: 0.55 },
+  { s: 'treeD', x: 40, y: 318, k: 0.65 }, { s: 'treeD', x: 526, y: 305, k: 0.55, flip: 1 },
   // 성 안 나무 · 덤불
   { s: 'treeP', x: 48, y: 372, k: 0.62, from: 1 }, { s: 'treeD', x: 48, y: 372, k: 0.6, to: 0 },
   { s: 'treeP', x: 518, y: 680, k: 0.6, from: 2 }, { s: 'treeD', x: 514, y: 680, k: 0.6, to: 1 },
@@ -150,7 +163,6 @@ export const PLACES = [
   // 광장 둘레
   { s: 'p:board', x: 340, y: 584 },
   { s: 'p:well', x: 226, y: 590, from: 1 },
-  { s: 'stallR', x: 224, y: 664, k: 0.72, from: 1 },
   { s: 'stallB', x: 326, y: 664, k: 0.72, from: 2 },
   { s: 'boothStar', x: 204, y: 566, k: 0.5, from: 3 },
   { s: 'p:bench', x: 312, y: 646, from: 1 }, { s: 'p:bench', x: 238, y: 560, from: 2 },
@@ -193,15 +205,36 @@ export const PLACES = [
   { s: 'p:deadBush', x: 440, y: 330, to: 1 }, { s: 'p:bush', x: 130, y: 560, from: 1 }, { s: 'p:bush', x: 486, y: 764, from: 1 }, { s: 'p:bush', x: 418, y: 470, from: 1 },
   { s: 'p:woodpile', x: 468, y: 700, from: 1 }, { s: 'p:bench', x: 436, y: 724, from: 1 }, { s: 'p:barrel', x: 152, y: 612, from: 1 },
   { s: 'p:cartS', x: 444, y: 690, from: 2 }, { s: 'p:sacks', x: 420, y: 704, from: 2 }, { s: 'p:pot2', x: 92, y: 474, from: 1 },
-];
+  // 입구 곁 마당과 길에는 그곳에서 쓰는 물건을 놓는다.
+  { s: 'furnish3', x: 121, y: 613 }, { s: 'p:laundry0', x: 89, y: 605, anim: 'laundry', to: 0 },
+  { s: 'p:workbench', x: 363, y: 755 }, { s: 'p:woodpile', x: 432, y: 752 },
+  { s: 'furnish2', x: 184, y: 867, k: 0.82 }, { s: 'lamp', x: 232, y: 878, k: 0.75, glow: 1 },
+  { s: 'lamp2', x: 313, y: 902, k: 0.75, glow: 1 }, { s: 'lamp', x: 248, y: 580, k: 0.76, glow: 1, to: 0 },
+  { s: 'p:pot', x: 144, y: 607, from: 1 }, { s: 'p:cart', x: 349, y: 680, from: 2 },
+  { s: 'furnish1', x: 387, y: 678, k: 0.9, from: 3 }, { s: 'p:bench', x: 406, y: 695, from: 3 },
+  { s: 'lamp2', x: 374, y: 838, k: 0.75, glow: 1, from: 3 },
+  // 숲의 가장자리, 언덕 받침, 길을 따라 생긴 마당과 쉼터.
+  { s: 'verge1', x: 33, y: 494, k: 0.82 }, { s: 'verge1', x: 526, y: 486, k: 0.77, flip: 1 },
+  { s: 'verge1', x: 71, y: 345, k: 0.86 }, { s: 'verge1', x: 440, y: 289, k: 0.86 },
+  { s: 'verge2', x: 165, y: 607, k: 0.85 }, { s: 'verge2', x: 375, y: 610, k: 0.73, from: 1 },
+  { s: 'verge3', x: 226, y: 433, k: 0.94 }, { s: 'verge3', x: 369, y: 428, k: 0.88, flip: 1 },
+  { s: 'furnish0', x: 201, y: 534, k: 0.91 }, { s: 'furnish0', x: 394, y: 691, k: 0.74, to: 1 },
+  { s: 'furnish0', x: 252, y: 391, k: 0.67, to: 0 }, { s: 'lamp2', x: 330, y: 419, k: 0.65, glow: 1, to: 1 },
+  { s: 'furnish2', x: 120, y: 857, k: 0.81 }, { s: 'furnish3', x: 219, y: 564, k: 0.73 },
+  { s: 'verge0', x: 73, y: 885, k: 1.1, from: 1 }, { s: 'verge0', x: 501, y: 862, k: 0.98, from: 2, flip: 1 },
+  { s: 'furnish1', x: 234, y: 683, k: 0.95, from: 1 }, { s: 'verge2', x: 218, y: 730, from: 2 },
+  { s: 'verge1', x: 27, y: 981, k: 1.15 }, { s: 'verge1', x: 538, y: 984, k: 1.13, flip: 1 },
+  { s: 'verge3', x: 83, y: 993, k: 1.04 }, { s: 'verge3', x: 477, y: 997, flip: 1 },
+  { s: 'verge2', x: 52, y: 943, k: 0.87 }, { s: 'verge2', x: 520, y: 950, k: 0.86 },
+].map(located);
 /* 광장 가운데: 모닥불 → 곰 인형(놀이공원에서 주워 온 마스코트) → 왕관 곰 동상 → 분수 */
 export const CENTER = [{ fire: 1 }, { s: 'bear', k: 0.5, crate: 1 }, { s: 'bearKing', k: 0.66, plinth: 1 }, { s: 'bearKing', k: 0.74, plinth: 1, fountain: 1 }];
 /* 연못(나무 단계부터) */
-export const POND = { x: 58, y: 730, rx: 24, ry: 12, from: 1 };
+export const POND = located({ x: 58, y: 730, rx: 27, ry: 13, from: 1 });
 
 /* ---------- 사람 ---------- */
 /* 일하는 자리: x · y(발), node(가까운 길 마디), face(up · down · left · right), pose, t[최소, 최대 초], from 단계, need(그 건물이 있어야) */
-export const STATIONS = {
+export const STATIONS = locations({
   anvil: { x: 352, y: 756, node: 'w2', face: 'right', pose: 'hammer', t: [6, 12] },
   logs: { x: 428, y: 762, node: 'w3', face: 'up', pose: 'work', t: [3, 6] },
   bench1: { x: 336, y: 760, node: 'w1', face: 'up', pose: 'work', t: [4, 8], from: 2 },
@@ -210,7 +243,7 @@ export const STATIONS = {
   train3: { x: 488, y: 616, node: 'y2', face: 'right', pose: 'train', t: [6, 12], dummy: 'd3', from: 2 },
   aim: { x: 486, y: 586, node: 'y2', face: 'right', pose: 'aim', t: [4, 8], from: 1 },
   yard: { x: 452, y: 590, node: 'y1', face: 'down', pose: 'speech', t: [5, 9] },
-  radio: { x: 480, y: 428, node: 'e5', face: 'up', pose: 'work', t: [6, 12], need: 'radio' },
+  radio: { x: 480, y: 428, node: 'e5', face: 'up', pose: 'signal', t: [6, 12], need: 'radio' },
   board: { x: 340, y: 596, node: 'pc', face: 'up', pose: 'read', t: [3, 6] },
   board2: { x: 326, y: 598, node: 'pc', face: 'up', pose: 'read', t: [3, 6] },
   well: { x: 226, y: 602, node: 'pw', face: 'up', pose: 'work', t: [3, 5], from: 1 },
@@ -237,16 +270,20 @@ export const STATIONS = {
   steps: { x: 300, y: 432, node: 'hq', face: 'down', pose: 'speech', t: [5, 9] },
   depot: { x: 196, y: 852, node: 'd2', face: 'left', pose: 'carry', t: [3, 6] },
   medic: { x: 412, y: 646, node: 'y1', face: 'right', pose: 'idle', t: [5, 9] },
-};
+  loading: { x: 222, y: 862, node: 'unloading', face: 'left', pose: 'carry', t: [2, 4] },
+  lodgeBench: { x: 121, y: 616, node: 'r2', face: 'down', pose: 'sit', t: [5, 9] },
+  marketYard: { x: 388, y: 685, node: 'marketYard', face: 'down', pose: 'carry', t: [5, 9], from: 2 },
+  patrol: { x: 370, y: 831, node: 'patrol', face: 'down', pose: 'guard', t: [8, 14], from: 3 },
+});
 /* 집 문 앞(들어가서 잠깐 안 보인다) — HOUSES 순서 */
-export const doorOf = (h) => ({ x: h.x - 2, y: h.y + 4, node: nearestNode(h.x, h.y + 6), face: 'up', pose: 'enter', t: [5, 12] });
+export const doorOf = (h, graph = graphOf(0)) => ({ x: h.x - 2, y: h.y + 4, node: nearestNode(h.x, h.y + 6, graph), face: 'up', pose: 'enter', t: [5, 12] });
 /* 맡은 일 — 단계 from부터, n명(단계별 [천막, 나무, 돌, 강철]) */
 export const ROLES = [
   { id: 'smith', name: '대장장이', kind: ['boy3F', ''], n: [1, 1, 1, 2], st: { anvil: 6, logs: 1, bench1: 2 }, lines: ['쇠는 뜨거울 때 쳐야죠!', '망치 소리 좋죠?', '화력이 또 올랐어요'] },
   { id: 'trainee', name: '훈련병', kind: ['helmF', 'helmB'], n: [1, 2, 3, 3], st: { train1: 4, train2: 4, train3: 4, aim: 2 }, lines: ['하나, 둘! 하나, 둘!', '오늘은 허수아비를 이겼어요', '다음 출격엔 저도!'] },
   { id: 'radio', name: '통신병', kind: ['officerF', ''], n: [1, 1, 1, 1], need: 'radio', st: { radio: 6, board: 1 }, lines: ['…치직… 신호 잡는 중', '먼 데서 누가 부르고 있어요', '오늘도 잡음뿐이에요'] },
-  { id: 'guard', name: '경비', kind: ['capF', 'capB'], n: [1, 1, 2, 3], st: { gate1: 4, gate2: 4, hqg1: 3, hqg2: 3 }, lines: ['성문 이상 없음!', '밖은 아직 위험해요', '교대는 언제죠…'] },
-  { id: 'porter', name: '짐꾼', kind: ['cap2F', 'cap2B'], n: [0, 1, 1, 2], st: { depot: 3, gate1: 0 }, cart: 1, lines: ['짐 지나가요!', '보급이 들어왔어요'] },
+  { id: 'guard', name: '경비', kind: ['capF', 'capB'], n: [1, 1, 2, 3], st: { gate1: 4, gate2: 4, hqg1: 3, hqg2: 3, patrol: 3 }, lines: ['성문 이상 없음!', '밖은 아직 위험해요', '교대는 언제죠…'] },
+  { id: 'porter', name: '짐꾼', kind: ['cap2F', 'cap2B'], n: [1, 1, 1, 2], st: { depot: 5, loading: 4, marketYard: 2 }, cart: 1, lines: ['짐 지나가요!', '보급이 들어왔어요'] },
   { id: 'vendor', name: '상인', kind: ['girlF', ''], n: [0, 1, 2, 2], st: { sell1: 4, sell2: 4 }, lines: ['싸게 드려요!', '오늘 들어온 통조림이에요'] },
 ];
 /* 주민 모습(앞 · 뒤)과 그 자리 */
@@ -256,7 +293,13 @@ export const FOLK_ST = { board: 2, board2: 2, well: 2, talk1: 3, talk2: 3, talk3
 export const MATES = {
   mungchi: { st: { steps: 4, yard: 3, talk1: 1, board: 1 }, lines: ['다들 집합! …아, 쉬는 시간이구나', '다음 출격, 내가 앞장선다!', '이 마을, 꼭 지킬 거야'] },
   bori: { st: { medic: 3, well: 2, talk3: 2, house: 2 }, lines: ['다친 사람 없죠? 있으면 바로 와요', '물은 끓여 마셔요!', '오늘은 반창고가 남았어요'] },
-  nabi: { st: { sit1: 4, aim: 3, sit2: 2 }, lines: ['하암… 깨우지 마', '저 과녁, 너무 가까워', '…자는 거 아니야. 감시 중이야'] },
+  nabi: { st: { lodgeBench: 2, sit1: 4, aim: 3, sit2: 2 }, lines: ['하암… 깨우지 마', '저 과녁, 너무 가까워', '…자는 거 아니야. 감시 중이야'] },
+  fox: { st: { train1: 4, yard: 2, lodgeBench: 2 }, lines: ['준비운동부터 해요.', '끝나면 따뜻한 거 먹고 가요.'] },
+  penguin: { st: { radio: 6, board: 3, talk2: 1 }, lines: ['오늘도 응답 대기 중이에요.', '잡음 사이로 목소리가 들렸어요.'] },
+  cat: { st: { board: 4, board2: 3, steps: 1 }, lines: ['구조 기록을 정리하고 있어요.', '이름이 빠졌으면 꼭 말해 줘요.'] },
+  sprite: { st: { crops: 4, pond: 3, fire1: 2, lodgeBench: 2 }, lines: ['잎이 한 장 더 났어요.', '여긴 바람이 조용하네요.'] },
+  newt: { st: { anvil: 3, bench1: 4, logs: 3 }, lines: ['공구는 쓰고 나면 제자리에!', '오늘은 이쪽부터 손볼게요.'] },
+  puppy: { st: { shop1: 4, marketYard: 3, loading: 3 }, lines: ['어서 와요, 단골님!', '오늘 장터에 사람 많겠는데요?'] },
 };
 export const LINES = {
   any: ['오늘도 수고했어요!', '지휘관님 오셨다!', '좀비가 줄었대요', '밥은 먹었어요?', '다음 출격도 조심해요'],
@@ -303,9 +346,13 @@ export function hitOf(id, ti) {
   const w = Math.max(56, b.w), h = Math.max(48, b.h * 0.85);   // 가는 그림(망루 등)도 손가락으로 누르기 쉽게
   return { x: b.x + b.w / 2 - w / 2, y: b.y + b.h - h, w, h };
 }
-export function nearestNode(x, y) {
+export function nearestNode(x, y, graph, points = NODES) {
   let best = null, bd = Infinity;
-  for (const [id, [nx, ny]] of Object.entries(NODES)) { const d = (nx - x) ** 2 + (ny - y) ** 2; if (d < bd) { bd = d; best = id; } }
+  for (const [id, [nx, ny]] of Object.entries(points)) {
+    if (graph && !graph[id].length) continue;
+    const d = (nx - x) ** 2 + (ny - y) ** 2;
+    if (d < bd) { bd = d; best = id; }
+  }
   return best;
 }
 /* 길 그래프(그 단계에 난 길만) */
@@ -319,10 +366,10 @@ export function graphOf(ti) {
   return G;
 }
 /* 가장 짧은 길(마디 수가 적고 거리가 짧은 — 다익스트라) */
-export function route(G, from, to) {
+export function route(G, from, to, points = NODES) {
   if (from === to) return [from];
   const dist = { [from]: 0 }, prev = {}, open = new Set([from]);
-  const len = (a, b) => Math.hypot(NODES[a][0] - NODES[b][0], NODES[a][1] - NODES[b][1]);
+  const len = (a, b) => Math.hypot(points[a][0] - points[b][0], points[a][1] - points[b][1]);
   while (open.size) {
     let u = null;
     for (const n of open) if (u === null || dist[n] < dist[u]) u = n;
@@ -347,8 +394,8 @@ export function pointInWall(x, y) {
   return inside;
 }
 /* 굽은 길: 마디를 지나는 캣멀-롬 곡선 위 점들 */
-export function curve(ids, step = 3) {
-  const pts = ids.map((id) => NODES[id]);
+export function curve(ids, step = 3, points = NODES) {
+  const pts = ids.map((id) => points[id]);
   const out = [];
   for (let i = 0; i + 1 < pts.length; i++) {
     const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
@@ -374,7 +421,7 @@ export function wallSlots(step) {
   }
   return out;
 }
-export const WALL_TOWERS = [[50, 316], [522, 292], [62, 850], [514, 796]];
+export const WALL_TOWERS = [[50, 316], [522, 292], [62, 850], [514, 796]].map(point);
 
 function rng(seed) {
   let a = seed >>> 0;
@@ -385,22 +432,30 @@ const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[
 
 /* ---------- 땅 굽기(1단위 = 1픽셀, 단계 × 때마다) ---------- */
 const GROUND = [
-  { in: ['#7E6A4C', '#8A7656', '#70603F'], road: ['#A08A62', '#806C4C'], plaza: ['#9C8660', '#7E6A4A'] },   // 천막: 밟힌 흙
-  { in: ['#5C6C42', '#66764A', '#50603A'], road: ['#9A8058', '#76623F'], plaza: ['#A08A62', '#7C6848'] },   // 나무: 풀 · 흙길
-  { in: ['#56693F', '#617649', '#4A5D37'], road: ['#9A948A', '#6E6862'], plaza: ['#A39C92', '#7A736A'] },   // 돌: 돌길
-  { in: ['#52673D', '#5D7347', '#465A35'], road: ['#A29C94', '#706A64'], plaza: ['#ADA69C', '#7E776E'] },   // 강철: 넓은 돌바닥
+  { in: ['#776355', '#8B7263', '#5F504C'], road: ['#9C806D', '#6C534D'], plaza: ['#9A826F', '#70584F'] },   // 천막: 밟힌 흙
+  { in: ['#626452', '#747457', '#50543D'], road: ['#9A8058', '#76623F'], plaza: ['#A08A62', '#7C6848'] },   // 나무: 풀 · 흙길
+  { in: ['#595D52', '#6D7059', '#494D43'], road: ['#9A948A', '#6E6862'], plaza: ['#A39C92', '#7A736A'] },   // 돌: 돌길
+  { in: ['#585C50', '#6A7057', '#444C43'], road: ['#A29C94', '#706A64'], plaza: ['#ADA69C', '#7E776E'] },   // 강철: 넓은 돌바닥
 ];
-const WASTE = ['#5E554C', '#685E54', '#544B44'];
-export function bakeGround(ti, phase) {
+const WASTE = ['#49404E', '#574D56', '#393240'];
+const DISTANT_LAND = './assets/town/ridge.webp';
+export function bakeGround(ti, phase, texture) {
   const W = WORLD_W, H = WORLD_H;
   const G = GROUND[ti];
   const L = PHASE_LOOK[phase] || PHASE_LOOK.day;
   const buf = new Uint8ClampedArray(W * H * 4);
   const put = (x, y, c) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4; buf[i] = c[0]; buf[i + 1] = c[1]; buf[i + 2] = c[2]; buf[i + 3] = 255; };
   const R = rng(97 + ti * 13);
+  const detail = (c, kind, x, y, amount = 0.28) => {
+    if (!texture) return c;
+    const k = (((y & 127) + (kind >> 1) * 128) * 256 + (x & 127) + (kind & 1) * 128) * 4;
+    const grain = (texture[k] + texture[k + 1] + texture[k + 2]) / 3;
+    const shift = (grain - 116) * amount;
+    return [c[0] + shift, c[1] + shift, c[2] + shift];
+  };
   // 하늘
   const st = hex(L.skyT), sb = hex(L.skyB);
-  for (let y = 0; y < HORIZON + 12; y++) {
+  for (let y = 0; y < HORIZON + 15; y++) {
     const t = y / (HORIZON + 12), band = Math.floor(t * 8) / 8, nb = Math.min(1, band + 1 / 8);
     for (let x = 0; x < W; x++) put(x, y, mix(st, sb, (t - band) * 8 > (((x + y) & 1) ? 0.66 : 0.33) ? nb : band));
   }
@@ -408,14 +463,14 @@ export function bakeGround(ti, phase) {
   const far = hex(L.far), near = hex(L.near);
   for (let x = 0; x < W; x++) {
     const m = HORIZON - 30 - Math.round(Math.sin(x * 0.011) * 14 + Math.sin(x * 0.037) * 6);
-    for (let y = m; y < HORIZON + 12; y++) put(x, y, mix(far, sb, 0.35));
+    for (let y = m; y < HORIZON + 15; y++) put(x, y, mix(far, sb, 0.35));
   }
   for (const [col, top] of [[far, 0], [near, 1]]) {
     let x = -4;
     while (x < W) {
       const bw = 8 + Math.floor(R() * 18), bh = Math.floor(R() * 32) + (top ? 6 : 12);
       const y0 = HORIZON + 4 - bh - (top ? 0 : 6), broken = R() < 0.5;
-      for (let xx = x; xx < x + bw; xx++) { const cut = broken ? Math.floor(Math.abs(Math.sin(xx * 1.7)) * 6) : 0; for (let yy = Math.floor(y0 + cut); yy < HORIZON + 12; yy++) put(xx, yy, col); }
+      for (let xx = x; xx < x + bw; xx++) { const cut = broken ? Math.floor(Math.abs(Math.sin(xx * 1.7)) * 6) : 0; for (let yy = Math.floor(y0 + cut); yy < HORIZON + 15; yy++) put(xx, yy, col); }
       if (bw > 10) for (let yy = Math.floor(y0) + 5; yy < HORIZON; yy += 6) for (let xx = x + 2; xx < x + bw - 2; xx += 4) if (R() < 0.3) put(xx, yy, phase === 'night' && R() < 0.25 ? [255, 210, 120] : mix(col, st, 0.5));
       x += bw + Math.floor(R() * 5);
     }
@@ -436,9 +491,10 @@ export function bakeGround(ti, phase) {
     for (let x = 0; x < W; x++) {
       if (y < edge(x)) continue;
       const n = noise(x, y) * 0.55 + noise(x * 3.7 + 31, y * 3.7 + 17) * 0.45 + ((((x >> 1) + (y >> 1)) & 1) ? 0.035 : -0.035);
-      const inside = pointInWall(x, y) || (ti === 0 && Math.hypot((x - 280) / 250, (y - 600) / 330) < 1);
+      const inside = pointInWall(x, y);
       const pal = inside ? gin : gout;
-      put(x, y, n > 0.64 ? pal[1] : n < 0.36 ? pal[2] : pal[0]);
+      const c = n > 0.65 ? pal[1] : n < 0.34 ? pal[2] : pal[0];
+      put(x, y, detail(c, inside ? (ti ? 1 : 0) : 3, x, y, inside ? 0.40 : 0.26));
     }
   }
   for (let x = 0; x < W; x++) { const e = edge(x); put(x, e, gin[2]); put(x, e + 1, mix(gin[2], far, 0.4)); }
@@ -447,7 +503,7 @@ export function bakeGround(ti, phase) {
   const flowers = [hex('#E8D27A'), hex('#E89AA8'), hex('#F4F0E4'), hex('#9CC0E8')];
   for (let i = 0; i < 900; i++) {
     const x = 2 + Math.floor(R() * (W - 4)), y = HORIZON + 14 + Math.floor(R() * (H - HORIZON - 16));
-    const inside = pointInWall(x, y) || (ti === 0 && Math.hypot((x - 280) / 250, (y - 600) / 330) < 1);
+    const inside = pointInWall(x, y);
     if (inside && ti >= 1 && R() < 0.12) { put(x, y, flowers[Math.floor(R() * (ti >= 3 ? 4 : 2))]); put(x, y + 1, gin[2]); continue; }
     if (!inside && R() < 0.2) { put(x, y, hex('#8A8178')); put(x + 1, y, hex('#6E655C')); put(x, y + 1, hex('#4A423C')); continue; }   // 자갈
     tuft(x, y, inside ? (R() < 0.5 ? gin[1] : gin[2]) : gout[R() < 0.5 ? 1 : 2]);
@@ -459,7 +515,7 @@ export function bakeGround(ti, phase) {
   const terr = (x, y) => { const rx = (T.x1 - T.x0) / 2, ry = (T.y1 - T.y0) / 2, cx = (T.x0 + T.x1) / 2, cy = (T.y0 + T.y1) / 2; return ((x - cx) / rx) ** 4 + ((y - cy) / ry) ** 4 <= 1; };
   for (let x = T.x0 - 2; x <= T.x1 + 2; x++) {
     let bottom = -1;
-    for (let y = T.y0 - 2; y <= T.y1 + 2; y++) if (terr(x, y)) { put(x, y, noise(x * 2, y * 2) > 0.62 ? mix(terrTop, [255, 255, 255], 0.06) : terrTop); bottom = y; }
+    for (let y = T.y0 - 2; y <= T.y1 + 2; y++) if (terr(x, y)) { put(x, y, detail(mix(terrTop, [255, 230, 191], noise(x * 1.6, y * 1.6) * 0.1), ti > 1 ? 2 : 0, x, y, 0.39)); bottom = y; }
     if (bottom < 0) continue;
     for (let fy = 1; fy <= T.face; fy++) {
       const y = bottom + fy, row = Math.floor(fy / 4);
@@ -484,7 +540,12 @@ export function bakeGround(ti, phase) {
   }
   // 훈련장 · 보급창 앞 · 대장간 앞: 다진 흙
   const yard = (cx, cy, rx, ry) => { for (let y = cy - ry; y <= cy + ry; y++) for (let x = cx - rx; x <= cx + rx; x++) { const e = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + (noise(x * 3, y * 3) - 0.5) * 0.5; if (e <= 1) put(x, y, e > 0.85 ? hex(G.road[1]) : mix(hex(G.road[0]), gin[0], 0.25)); } };
-  yard(466, 612, 62, 34); yard(374, 760, 44, 18); yard(196, 852, 46, 18);
+  yard(worldX(466), worldY(612), 63, 25);
+  yard(worldX(374), worldY(753), 57, 19);
+  yard(worldX(193), worldY(844), 56, 24);
+  yard(worldX(122), worldY(606), 49, 17);
+  if (ti >= 1) yard(worldX(227), worldY(679), 31, 18);
+  if (ti >= 2) yard(worldX(351), worldY(682), ti === 3 ? 66 : 44, 21);
   // 길
   const rc = hex(G.road[0]), rd = hex(G.road[1]);
   const painted = new Uint8Array(W * H);
@@ -495,7 +556,7 @@ export function bakeGround(ti, phase) {
     const stone = (ti >= 2 && r.kind === 'main') || ti === 3;
     for (let i = 0; i < pts.length; i++) {
       const [cx, cy] = pts[i];
-      if (ti === 0 && noise(cx * 1.7, cy * 1.7) < 0.28) continue;   // 피난 캠프: 끊긴 발자국 길
+      if (ti === 0 && r.kind !== 'main' && noise(cx * 1.7, cy * 1.7) < 0.35) continue;   // 피난 캠프: 끊긴 발자국 길
       const half = w / 2;
       for (let yy = -half; yy <= half; yy++) for (let xx = -half; xx <= half; xx++) {
         const e = (xx * xx + yy * yy) / (half * half);
@@ -506,8 +567,8 @@ export function bakeGround(ti, phase) {
         painted[py * W + px] = 1;
         if (stone) {
           const row = Math.floor(py / 4);
-          put(px, py, ((px + row * 3) % 7 === 0 || py % 4 === 0) ? rd : ((px * 7 + row * 13) % 11 === 0 ? mix(rc, [255, 255, 255], 0.12) : rc));
-        } else put(px, py, noise(px * 4, py * 4) > 0.72 ? rd : rc);
+          put(px, py, detail(texture ? rc : ((px + row * 3) % 7 === 0 || py % 4 === 0) ? rd : rc, 2, px, py, 0.53));
+        } else put(px, py, detail(mix(rc, rd, noise(px * 2.5, py * 2.5) * 0.55), 0, px, py, 0.42));
       }
     }
   }
@@ -517,7 +578,8 @@ export function bakeGround(ti, phase) {
     const e = ((x - PLAZA.x) / PLAZA.rx) ** 2 + ((y - PLAZA.y) / PLAZA.ry) ** 2 + (noise(x * 2, y * 2) - 0.5) * 0.25;
     if (e > 1) continue;
     if (e > 0.88) { put(x, y, pd); continue; }
-    if (ti < 2) { put(x, y, noise(x * 5, y * 5) > 0.7 ? pd : pc); continue; }
+    if (ti < 2) { put(x, y, detail(mix(pc, pd, noise(x * 5, y * 5) * 0.44), 0, x, y, 0.36)); continue; }
+    if (texture) { put(x, y, detail(pc, 2, x, y, 0.54)); continue; }
     const u = (x - PLAZA.x) / (ti === 3 ? 14 : 10) + (y - PLAZA.y) / 7, v = (x - PLAZA.x) / (ti === 3 ? 14 : 10) - (y - PLAZA.y) / 7;
     const fu = u - Math.floor(u), fv = v - Math.floor(v);
     if (fu < 0.08 || fv < 0.08) { put(x, y, pd); continue; }
@@ -543,7 +605,14 @@ export function createTownWorld({ host, onOpen }) {
   spots.className = 'tw-spots';
   spots.setAttribute('role', 'group');
   spots.setAttribute('aria-label', '마을 건물');
-  wrap.appendChild(spots);
+  const people = document.createElement('div');
+  people.className = 'tw-people';
+  const speech = document.createElement('div');
+  speech.className = 'tw-speech';
+  speech.setAttribute('role', 'status');
+  speech.hidden = true;
+  people.append(speech);
+  wrap.append(spots, people);
   host.textContent = '';
   host.appendChild(wrap);
   const cv = document.createElement('canvas');
@@ -557,19 +626,42 @@ export function createTownWorld({ host, onOpen }) {
   art.decoding = 'async';
   art.onload = () => { artOk = true; dirty = true; place(); frame(performance.now()); };
   art.src = ATLAS_SRC;
+  const vista = new Image();
+  vista.decoding = 'async';
+  vista.onload = () => { dirty = true; if (active) kick(); };
+  vista.src = DISTANT_LAND;
+  const cast = new Image();
+  cast.decoding = 'async';
+  cast.onload = () => { dirty = true; if (active) kick(); };
+  cast.src = TOWN_CAST;
 
   const btns = new Map();
   let st = { ti: 0, phase: 'day', pop: 0, locked: {}, mates: [] };
-  let G = graphOf(0);
-  let groundKey = '', groundCv = null;
-  let scale = 1, dpr = 1, padT = 0, padB = 0;
-  let active = false, wantActive = false, raf = 0, last = 0, dirty = true, centered = false;
+  let G = graphOf(0), points = NODES;
+  let scene = null, plate = null, overview = false;
+  const plates = new Map();
+  function useScene(next) {
+    scene = next;
+    points = next.points;
+    G = next.graph;
+    cameraMode = '';
+    agents = [];
+    zombies = [];
+    if (!plates.has(next.id)) {
+      const image = new Image();
+      image.decoding = 'async';
+      image.onload = () => { if (scene === next) { dirty = true; if (active) kick(); } };
+      image.src = next.src;
+      plates.set(next.id, image);
+    }
+    plate = plates.get(next.id);
+  }
+  let scale = 1, dpr = 1, padT = 0;
+  let active = false, wantActive = false, raf = 0, last = 0, dirty = true, cameraMode = '';
   const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const R = rng(4242);
-  let fallback = null;
   let agents = [], zombies = [], parts = [], bubble = null;
   let clock = 0;
-  const dummyHit = {};
 
   /* ---------- 그림 캐시(코드 도트 · 동료 · 좀비) ---------- */
   const cache = new Map();
@@ -610,18 +702,18 @@ export function createTownWorld({ host, onOpen }) {
       el.dataset.b = b.id;
       el.innerHTML = '<span class="tw-tag"><b class="tw-name"></b><small class="tw-sub"></small><i class="nudge" hidden></i></span>';
       el.querySelector('.tw-name').textContent = b.name;
-      el.addEventListener('click', (e) => { if (dragMoved) { e.preventDefault(); return; } onOpen(b); });
+      el.addEventListener('click', (e) => { if (dragMoved && e.detail) { e.preventDefault(); return; } onOpen(b); });
       spots.appendChild(el);
       btns.set(b.id, el);
     }
   }
   function place() {
     for (const [id, el] of btns) {
-      const h = hitOf(id, st.ti);
+      const h = scene?.spots[id] || hitOf(id, st.ti);
       el.style.left = (h.x * scale) + 'px';
       el.style.top = (h.y * scale) + 'px';
-      el.style.width = (h.w * scale) + 'px';
-      el.style.height = (h.h * scale) + 'px';
+      el.style.width = Math.max(44, h.w * scale) + 'px';
+      el.style.height = Math.max(44, h.h * scale) + 'px';
     }
   }
   function fitTags() {
@@ -630,6 +722,11 @@ export function createTownWorld({ host, onOpen }) {
     for (const el of btns.values()) {
       const tag = el.querySelector('.tw-tag');
       tag.style.setProperty('--dx', '0px');
+      const hit = el.getBoundingClientRect();
+      const center = (hit.left + hit.right) / 2;
+      const hidden = center < hr.left + 12 || center > hr.right - 12;
+      el.classList.toggle('label-offscreen', hidden);
+      if (hidden) continue;
       const r = tag.getBoundingClientRect();
       const dx = Math.max(0, hr.left + 4 - r.left) - Math.max(0, r.right - (hr.right - 4));
       if (dx) tag.style.setProperty('--dx', Math.round(dx) + 'px');
@@ -641,54 +738,54 @@ export function createTownWorld({ host, onOpen }) {
     const scr = host.parentNode;
     const sr = scr.getBoundingClientRect();
     if (!sr.width) return;
-    const head = scr.querySelector('.town-head'), strip = scr.querySelector('.town-strip');
-    padT = head ? Math.max(0, head.getBoundingClientRect().bottom - sr.top - 34) : 0;
-    padB = strip ? Math.max(0, sr.bottom - strip.getBoundingClientRect().top + 4) : 0;
-    const w = host.clientWidth;
-    scale = Math.max(Math.min(w / 400, 2), w / WORLD_W);
-    wrap.style.width = Math.round(WORLD_W * scale) + 'px';
-    wrap.style.height = Math.round(WORLD_H * scale) + 'px';
-    wrap.style.margin = `${Math.round(padT)}px 0 ${Math.round(padB)}px`;
+    const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return;
+    const wide = w >= 680 && w >= h;
+    const mode = wide ? 'wide' : 'portrait';
+    const changed = cameraMode !== mode;
+    const x = cameraMode && !changed ? (host.scrollLeft + w / 2) / scale : PLAZA.x;
+    const y = cameraMode && !changed ? (host.scrollTop + h / 2 - padT) / scale : PLAZA.y - 50;
+    scale = overview ? Math.min(w / SCENE_W, h / SCENE_H) :
+      wide ? Math.max(w / SCENE_W, h / SCENE_H) : Math.max(w / 360, h / (SCENE_H + 42));
+    padT = Math.max(0, (h - SCENE_H * scale) * 0.43);
+    wrap.style.width = Math.round(SCENE_W * scale) + 'px';
+    wrap.style.height = Math.round(SCENE_H * scale) + 'px';
+    wrap.style.margin = `${Math.round(padT)}px auto 0`;
+    if (wide) {
+      host.scrollLeft = Math.max(0, (SCENE_W * scale - w) / 2);
+      host.scrollTop = Math.max(0, (SCENE_H * scale - h) * 0.46);
+    } else {
+      host.scrollLeft = Math.max(0, (changed && scene ? scene.points.square[0] : x) * scale - w / 2);
+      host.scrollTop = changed ? 0 : Math.max(0, y * scale + padT - h / 2);
+    }
+    cameraMode = mode;
     dpr = Math.min(2, (typeof devicePixelRatio === 'number' && devicePixelRatio) || 1);
     const bw = Math.round(sr.width * dpr), bh = Math.round(sr.height * dpr);
     if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
     place();
     dirty = true;
   }
-  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { resize(); center(); frame(performance.now()); fitTags(); }).observe(host);
-  function center() {
-    if (centered || host.clientHeight <= 0) return;
-    centered = true;
-    const visH = host.clientHeight - padT - padB;
-    host.scrollTop = Math.max(0, 560 * scale + padT - padT - visH / 2);
-    host.scrollLeft = Math.max(0, (300 * scale) - host.clientWidth / 2);
-  }
-  host.addEventListener('scroll', () => { dirty = true; if (!raf) frame(performance.now()); }, { passive: true });
-  // 마우스로 끌어 둘러보기(손가락은 판이 스스로 굴린다)
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { resize(); if (active) frame(performance.now()); fitTags(); }).observe(host);
+  host.addEventListener('scroll', () => { fitTags(); dirty = true; if (!raf) frame(performance.now()); }, { passive: true });
   let drag = null, dragMoved = false;
-  host.addEventListener('pointerdown', (e) => {
+  host.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
     dragMoved = false;
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, sl: host.scrollLeft, st: host.scrollTop };
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, sl: host.scrollLeft, st: host.scrollTop };
   });
-  window.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (Math.abs(dx) + Math.abs(dy) > 5) dragMoved = true;
-    if (dragMoved) { host.scrollLeft = drag.sl - dx; host.scrollTop = drag.st - dy; }
+  window.addEventListener('pointermove', (event) => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 6) dragMoved = true;
+    if (!dragMoved) return;
+    host.scrollLeft = drag.sl - dx;
+    host.scrollTop = drag.st - dy;
   });
-  window.addEventListener('pointerup', () => { drag = null; setTimeout(() => { dragMoved = false; }, 0); });
-
-  function ground() {
-    const key = st.ti + ':' + st.phase;
-    if (key === groundKey && groundCv) return groundCv;
-    const B = bakeGround(st.ti, st.phase);
-    const c = document.createElement('canvas');
-    c.width = B.w; c.height = B.h;
-    c.getContext('2d').putImageData(new ImageData(B.data, B.w, B.h), 0, 0);
-    groundCv = c; groundKey = key;
-    return c;
+  function releaseDrag(event) {
+    if (drag?.id === event.pointerId) drag = null;
   }
+  window.addEventListener('pointerup', releaseDrag);
+  window.addEventListener('pointercancel', releaseDrag);
 
   /* ---------- 사람 ---------- */
   function stationsFor(map) {
@@ -702,28 +799,29 @@ export function createTownWorld({ host, onOpen }) {
     }
     return out;
   }
-  const houseList = () => HOUSES.filter((h, i) => i < 3 || st.ti >= 2 || st.pop >= h.need);
   function pick(a) {
     const opts = stationsFor(a.st);
     const free = opts.filter((o) => o.key === 'house' || o.key === a.at || !agents.some((b) => b !== a && b.goal === o.key));
-    const pool = free.length ? free : opts;
+    const available = free.length ? free : opts;
+    const next = available.filter((o) => o.key !== a.goal);
+    const pool = next.length ? next : available;
     let sum = 0; for (const o of pool) sum += o.w;
     let r = R() * sum;
     for (const o of pool) { r -= o.w; if (r <= 0) return o.key; }
     return pool.length ? pool[0].key : null;
   }
   function stationOf(a, key) {
-    if (key === 'house') { const hs = houseList(); const h = hs[a.home % hs.length]; return doorOf(h); }
-    return STATIONS[key];
+    const action = key === 'house' ? { face: 'up', pose: 'enter', t: [5, 12] } : STATIONS[key];
+    return sceneStation(scene, key, action, a.home);
   }
   function send(a) {
     const key = pick(a);
     if (!key) { a.state = 'act'; a.t = 3; return; }
     const S = stationOf(a, key);
     a.goal = key; a.stn = S;
-    const from = nearestNode(a.x, a.y);
-    const path = route(G, from, S.node) || [S.node];
-    a.path = path.map((id) => NODES[id].slice());
+    const from = nearestNode(a.x, a.y, G, points);
+    const path = route(G, from, S.node, points) || [S.node];
+    a.path = curve(path, 5, points).filter((_, i) => i > 0 || path.length === 1);
     a.path.push([S.x, S.y]);
     // 첫 마디가 등 뒤면 건너뛴다
     if (a.path.length > 2) { const [x0, y0] = a.path[0], [x1, y1] = a.path[1]; if (Math.hypot(x1 - a.x, y1 - a.y) < Math.hypot(x1 - x0, y1 - y0)) a.path.shift(); }
@@ -731,12 +829,15 @@ export function createTownWorld({ host, onOpen }) {
   }
   function spawn(def) {
     const a = { ...def, state: 'act', t: R() * 4, path: [], flip: R() < 0.5, back: false, step: R() * 4, alpha: 1, goal: null };
-    const key = pick(a) || 'board';
+    const starts = a.role === 'folk' ? ['fire1', 'fire2', 'talk1', 'talk2', 'well', 'board'] : Object.keys(a.st);
+    const available = stationsFor(a.st);
+    const first = starts.find((key) => key !== 'house' && available.some((o) => o.key === key) && !agents.some((b) => b.goal === key));
+    const key = first || pick(a) || 'board';
     a.goal = key; a.stn = stationOf(a, key);
     a.x = a.stn.x + (R() - 0.5) * 6; a.y = a.stn.y + (R() - 0.5) * 4;
-    if (a.stn.pose === 'enter') a.stn = STATIONS.board;
+    if (a.stn.pose === 'enter') a.stn = stationOf(a, 'board');
     arrive(a);
-    a.t *= R();
+    a.t = Math.max(3, a.t * (0.55 + R() * 0.45));
     return a;
   }
   function syncAgents() {
@@ -744,16 +845,24 @@ export function createTownWorld({ host, onOpen }) {
     for (const r of ROLES) {
       if (r.need && st.locked[r.need]) continue;
       const n = r.n[st.ti] | 0;
-      for (let i = 0; i < n; i++) want.push({ key: r.id + i, role: r.id, name: r.name, kind: r.kind, st: r.st, lines: r.lines, cart: r.cart, speed: 12 });
+      for (let i = 0; i < n; i++) want.push({ key: r.id + i, role: r.id, name: r.name, kind: r.kind, st: r.st, lines: r.lines, cart: r.cart, speed: r.id === 'porter' ? 19 : 14 });
     }
     for (const id of st.mates) { const M = MATES[id]; if (M) want.push({ key: 'mate:' + id, role: 'mate', mate: id, st: M.st, lines: M.lines, speed: 14, home: 0 }); }
     const nf = folkCount(st.pop);
     for (let i = 0; i < nf; i++) want.push({ key: 'folk' + i, role: 'folk', kind: FOLK[i % FOLK.length], st: FOLK_ST, speed: 9 + (i % 3) * 2, home: i });
     const keep = new Map(agents.map((a) => [a.key, a]));
-    agents = want.map((w) => { const old = keep.get(w.key); return old ? Object.assign(old, w) : spawn(w); });
+    agents = [];
+    for (const def of want) {
+      const old = keep.get(def.key);
+      agents.push(old ? Object.assign(old, def) : spawn(def));
+    }
     // 밤의 좀비(성 밖 남쪽)
-    const nz = st.phase === 'night' ? 3 + st.ti : st.phase === 'dusk' ? 1 : 0;
-    while (zombies.length < nz) zombies.push({ x: 30 + R() * 500, y: 950 + R() * 46, tx: 30 + R() * 500, t: R() * 3, f: R() * 4 });
+    const nz = st.alarm ? 5 + st.ti : st.phase === 'night' ? 3 + st.ti : st.phase === 'dusk' ? 1 : 0;
+    while (zombies.length < nz) {
+      const edge = [scene.points.outside[0] - 45, scene.points.outside[1]];
+      const range = 90;
+      zombies.push({ x: edge[0] + R() * range, y: edge[1] + R() * 17, min: edge[0], range, tx: edge[0] + R() * range, t: R() * 3, f: R() * 4 });
+    }
     zombies.length = nz;
   }
   function stepAgents(dt) {
@@ -761,7 +870,10 @@ export function createTownWorld({ host, onOpen }) {
       if (a.state === 'act') {
         a.t -= dt;
         if (a.stn && a.stn.pose === 'enter') a.alpha = Math.max(0, a.alpha - dt * 2);
-        if (a.stn && a.stn.pose === 'train' && Math.floor(clock * 1.6) !== a.beat) { a.beat = Math.floor(clock * 1.6); if (a.stn.dummy) dummyHit[a.stn.dummy] = clock; }
+        if (a.stn?.pose === 'train' && Math.floor(clock * 1.6) !== a.beat) {
+          a.beat = Math.floor(clock * 1.6);
+          sparks(a.x + 9, a.y - 7);
+        }
         if (a.stn && a.stn.pose === 'hammer' && Math.floor(clock * 1.8) !== a.beat) { a.beat = Math.floor(clock * 1.8); sparks(a.x + (a.flip ? -8 : 8), a.y - 6); }
         if (a.t <= 0) { a.alpha = 1; send(a); }
         continue;
@@ -774,13 +886,13 @@ export function createTownWorld({ host, onOpen }) {
       if (d <= v) { a.x = tgt[0]; a.y = tgt[1]; a.path.shift(); if (!a.path.length) arrive(a); continue; }
       a.x += (dx / d) * v; a.y += (dy / d) * v;
       if (Math.abs(dx) > 0.3) a.flip = dx < 0;
-      a.back = dy < -Math.abs(dx) * 0.7;
+      a.face = Math.abs(dy) > Math.abs(dx) * 0.72 ? (dy < 0 ? 'up' : 'down') : (dx < 0 ? 'left' : 'right');
       a.step += dt * 7;
     }
     for (const z of zombies) {
       if (z.t > 0) { z.t -= dt; continue; }
       const dx = z.tx - z.x;
-      if (Math.abs(dx) < 1) { z.tx = 30 + R() * 500; z.t = 1 + R() * 4; continue; }
+      if (Math.abs(dx) < 1) { z.tx = z.min + R() * z.range; z.t = 1 + R() * 4; continue; }
       z.x += Math.sign(dx) * 4 * dt; z.f += dt * 5;
     }
     for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g || 0) * dt; p.life -= dt; }
@@ -790,16 +902,12 @@ export function createTownWorld({ host, onOpen }) {
     a.state = 'act';
     const S = a.stn;
     a.t = S.t[0] + R() * (S.t[1] - S.t[0]);
-    a.back = S.face === 'up';
+    a.face = S.face || 'down';
     if (S.face === 'left') a.flip = true; else if (S.face === 'right') a.flip = false;
   }
   function sparks(x, y) {
     if (reduce || parts.length > 140) return;
     for (let i = 0; i < 5; i++) parts.push({ kind: 'spark', x, y, vx: (R() - 0.5) * 40, vy: -20 - R() * 30, g: 90, life: 0.35 + R() * 0.3 });
-  }
-  function smoke(x, y, big) {
-    if (reduce || parts.length > 140) return;
-    parts.push({ kind: 'smoke', x: x + (R() - 0.5) * 2, y, vx: 3 + R() * 3, vy: -8 - R() * 5, life: 2.4 + R(), r0: big ? 2.5 : 1.6 });
   }
 
   /* ---------- 한 장 그리기 ---------- */
@@ -833,55 +941,87 @@ export function createTownWorld({ host, onOpen }) {
     g.fillStyle = `rgba(24,16,32,${a})`;
     g.beginPath(); g.ellipse(x, y - 1, w / 2, Math.max(2, w / 7), 0, 0, Math.PI * 2); g.fill();
   }
-  function flame(x, y, t, s = 1) {
-    const f = Math.sin(t * 9) * 1.5;
-    g.fillStyle = '#E8603A'; g.beginPath(); g.moveTo(x - 6 * s, y); g.lineTo(x, y - (14 + f) * s); g.lineTo(x + 6 * s, y); g.fill();
-    g.fillStyle = '#FFD84A'; g.beginPath(); g.moveTo(x - 3 * s, y); g.lineTo(x, y - (8 - f) * s); g.lineTo(x + 3 * s, y); g.fill();
-  }
-  function plinth(x, y, fountain, t) {
-    if (fountain) {
-      g.fillStyle = '#6C665C'; g.beginPath(); g.ellipse(x, y, 30, 12, 0, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#4E8EC8'; g.beginPath(); g.ellipse(x, y - 1, 26, 9.5, 0, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#8CC4F0';
-      for (let i = 0; i < 3; i++) { const a = t * 0.8 + i * 2.1; g.fillRect(x + Math.cos(a) * 16, y - 1 + Math.sin(a) * 5, 4, 1); }
+  // 앞·뒤 시트에서 몸통과 발을 나눠 만든 보행 프레임. 이동 중에도 발 끝을 월드 좌표에 둔다.
+  const citizenFrames = new Map();
+  const stride = [0, 1, 0, -1];
+  function citizenFrame(name, side, frame, seated, source = art, rect = SPRITES[name]) {
+    const key = [name, side, frame, seated].join(':');
+    if (citizenFrames.has(key)) return citizenFrames.get(key);
+    if (!rect || !source.naturalWidth) return null;
+    const [sx, sy, sw, sh] = rect;
+    const c = document.createElement('canvas');
+    c.width = sw + 8;
+    c.height = sh + 4;
+    const ctx = c.getContext('2d');
+    const feet = Math.round(sh * 0.21);
+    const split = Math.floor(sw / 2);
+    const bodyWidth = side ? Math.round(sw * 0.82) : sw;
+    const bodyX = Math.round((c.width - bodyWidth) / 2);
+    const bodyHeight = sh - feet;
+    const swing = stride[frame] * 2;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(source, sx, sy, sw, bodyHeight, bodyX, seated ? feet - 1 : 0, bodyWidth, bodyHeight);
+    for (const [sourceX, sourceWidth, sign] of [[0, split, 1], [split, sw - split, -1]]) {
+      const destWidth = Math.round(sourceWidth * bodyWidth / sw);
+      ctx.drawImage(source, sx + sourceX, sy + bodyHeight, sourceWidth, feet,
+        bodyX + Math.round(sourceX * bodyWidth / sw) + (side ? swing * sign : 0),
+        bodyHeight + (seated ? 2 : swing * sign), destWidth, seated ? Math.round(feet * 0.72) : feet);
     }
-    g.fillStyle = '#7E766E'; g.fillRect(x - 12, y - 11, 24, 11);
-    g.fillStyle = '#A49C92'; g.fillRect(x - 12, y - 11, 24, 3);
-    g.fillStyle = '#5E5850'; g.fillRect(x - 12, y - 1, 24, 1);
-  }
-  function bunting(x0, y0, x1, y1, t) {
-    g.strokeStyle = '#5A4A3A'; g.lineWidth = 0.6;
-    g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + 8, x1, y1); g.stroke();
-    const cols = ['#D86A6A', '#E8C060', '#6A8ED8', '#7FB86A'];
-    for (let i = 1; i < 12; i++) {
-      const u = i / 12, x = (1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * (x0 + x1) / 2 + u * u * x1;
-      const y = (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * ((y0 + y1) / 2 + 8) + u * u * y1;
-      const sw = reduce ? 0 : Math.sin(t * 3 + i) * 0.8;
-      g.fillStyle = cols[i % 4]; g.beginPath(); g.moveTo(x - 2, y); g.lineTo(x + 2, y); g.lineTo(x + sw, y + 4); g.fill();
-    }
+    citizenFrames.set(key, c);
+    return c;
   }
 
-  /* 사람 한 명 */
+  function drawTool(a, pose, t, dir) {
+    if (pose !== 'hammer' && pose !== 'train' && pose !== 'signal') return;
+    const strike = !reduce && t * (pose === 'hammer' ? 1.8 : 1.6) % 1 < 0.28;
+    const x = a.x + dir * 6;
+    const y = a.y - 12;
+    g.save();
+    g.translate(x, y);
+    g.scale(dir, 1);
+    g.strokeStyle = '#483039';
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.lineTo(strike ? 8 : 4, strike ? 4 : -7);
+    g.stroke();
+    g.strokeStyle = pose === 'signal' ? '#96dad7' : pose === 'hammer' ? '#e7af71' : '#cf8e62';
+    g.lineWidth = 1.5;
+    g.stroke();
+    if (pose === 'hammer') {
+      g.fillStyle = '#d3b7ae';
+      g.fillRect(strike ? 7 : 3, strike ? 2 : -9, 5, 3);
+    }
+    g.restore();
+  }
+
   function drawAgent(a, t) {
     if (a.alpha <= 0.01) return;
-    const S = a.stn || {};
-    const acting = a.state === 'act';
-    const pose = acting ? S.pose : 'walk';
-    let ox = 0, oy = 0;
-    if (pose === 'walk' && !reduce) oy = Math.floor(a.step) % 2;
-    if (pose === 'hammer' && !reduce) oy = (Math.floor(t * 3.6) % 2) ? 1 : 0;
-    if (pose === 'train' && !reduce) ox = (Math.floor(t * 3.2) % 2) ? 2 : 0;
-    if (pose === 'work' && !reduce) oy = (Math.floor(t * 2) % 2);
-    if (pose === 'sit') oy = 3;
-    const dir = a.flip ? -1 : 1;
-    shadow(a.x, a.y, 10, 0.25 * a.alpha);
-    if (a.role === 'mate') {
-      const f = pose === 'walk' ? Math.floor(a.step) % 4 : pose === 'sit' ? 8 : (pose === 'speech' && !reduce) ? 11 + (Math.floor(t * 2) % 2) : 8 + (Math.floor(t * 1.5) % 2);
-      canvasDraw(heroCanvas(a.mate, f), a.x + ox * dir, a.y + oy, 1, a.flip ? 1 : 0, a.alpha);
+    const pose = a.state === 'act' ? a.stn?.pose : 'walk';
+    const face = a.face || 'down';
+    const side = face === 'left' || face === 'right';
+    const flip = face === 'left';
+    const dir = flip ? -1 : 1;
+    const step = pose === 'walk' && !reduce ? Math.floor(a.step) % 4 : 0;
+    shadow(a.x, a.y, 12, 0.38 * a.alpha);
+    const castTile = a.mate && townCastTile(a.mate);
+    if (castTile && cast.naturalWidth && face !== 'up') {
+      const frame = citizenFrame('cast:' + a.mate, side, step, pose === 'sit', cast, castTile);
+      canvasDraw(frame, a.x, a.y + 1, 0.265, flip, a.alpha);
+    } else if (a.role === 'mate') {
+      const front = face !== 'up';
+      const f = pose === 'walk' ? step + (front ? 4 : 0) : pose === 'speech' && !reduce ? 11 + (Math.floor(t * 3) % 2) : front ? 9 : 8;
+      const c = heroCanvas(a.mate, f);
+      if (side) {
+        g.save(); g.translate(a.x, a.y); g.scale(0.84, 1);
+        canvasDraw(c, 0, pose === 'sit' ? 1 : 0, 1.05, flip, a.alpha);
+        g.restore();
+      } else canvasDraw(c, a.x, a.y + (pose === 'sit' ? 2 : 0), 1.05, 0, a.alpha);
     } else {
-      const name = a.back && a.kind[1] ? a.kind[1] : a.kind[0];
-      atlasDraw(name, a.x + ox * dir, a.y + oy, 0.8, a.flip ? 1 : 0, a.alpha);
+      const name = face === 'up' && a.kind[1] ? a.kind[1] : a.kind[0];
+      canvasDraw(citizenFrame(name, side, step, pose === 'sit'), a.x, a.y + 2, 0.54, flip, a.alpha);
     }
+    drawTool(a, pose, t, dir);
     // 수레 · 짐
     if (a.cart && pose === 'walk') draw('p:cart', a.x + dir * 16, a.y + 1, 0.85, a.flip ? 1 : 0);
     if (pose === 'carry') draw('crate', a.x, a.y - 18, 0.45);
@@ -893,79 +1033,33 @@ export function createTownWorld({ host, onOpen }) {
     }
     if (pose === 'speech' && !reduce && Math.floor(t * 0.7) % 3 === 0) icon(a.x + 4, hy, '!');
     if (pose === 'sit' && a.mate === 'nabi' && !reduce) { g.fillStyle = '#E8F0FF'; g.font = '700 6px sans-serif'; const z = (t * 0.8) % 1; g.globalAlpha = 1 - z; g.fillText('z', a.x + 6 + z * 4, hy + 6 - z * 8); g.globalAlpha = 1; }
-    if (a.role === 'mate') nameTag(a.x, a.y + 3, MATE_NAME[a.mate] || a.mate);
   }
-  const MATE_NAME = { mungchi: '뭉치', bori: '보리', nabi: '나비' };
   function icon(x, y, s) {
     g.fillStyle = '#FFF6E8'; g.strokeStyle = '#2A2244'; g.lineWidth = 0.8;
     g.beginPath(); g.ellipse(x, y, 5, 3.6, 0, 0, Math.PI * 2); g.fill(); g.stroke();
     g.fillStyle = '#2A2244'; g.font = '700 6px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y + 0.3); g.textAlign = 'left';
   }
-  function nameTag(x, y, s) {
-    g.font = '700 6.5px "Gowun Dodum", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top';
-    g.lineWidth = 2; g.strokeStyle = 'rgba(20,14,34,0.85)'; g.strokeText(s, x, y);
-    g.fillStyle = '#FFE7A8'; g.fillText(s, x, y); g.textAlign = 'left';
+  function drawSpeech(view, t) {
+    if (bubble && (t > bubble.until || !agents.includes(bubble.a))) bubble = null;
+    speech.hidden = !bubble;
+    if (bubble) {
+      const { a, text } = bubble;
+      const x = Math.max(view.x0 + 90 / scale, Math.min(view.x1 - 90 / scale, a.x));
+      if (speech.textContent !== text) speech.textContent = text;
+      speech.style.transform = `translate(${Math.round(x * scale)}px,${Math.round((a.y - 31) * scale)}px) translate(-50%, -100%)`;
+    }
   }
 
-  /* 아래(y) 순으로 모은다 — 보이는 곳만 */
-  function drawables(t, view) {
-    const out = [];
-    const ti = st.ti;
-    const vis = (x, y, w = 160, h = 240) => x + w / 2 >= view.x0 && x - w / 2 <= view.x1 && y >= view.y0 && y - h <= view.y1;
-    for (const o of PLACES) {
-      if (o.flat || !tierOk(o, ti) || !vis(o.x, o.y)) continue;
-      let s = o.s;
-      if (o.anim === 'laundry') s = 'p:laundry' + (reduce ? 0 : Math.floor(t * 1.6) % 2);
-      if (o.anim === 'dummy') s = 'p:dummy' + (dummyHit[o.id] && t - dummyHit[o.id] < 0.25 ? 1 : 0);
-      out.push({ y: o.y, f: () => { const [w] = sizeOf(s); shadow(o.x, o.y, w * (o.k || 1) * 0.8, 0.16); draw(s, o.x, o.y, o.k || 1, o.flip); } });
-    }
-    houseList().forEach((h, i) => {
-      if (!vis(h.x, h.y)) return;
-      const look = HOUSE_LOOK[ti][i % HOUSE_LOOK[ti].length];
-      out.push({ y: h.y, f: () => { const [w] = sizeOf(look); shadow(h.x, h.y, w, 0.2); draw(look, h.x, h.y, 1, i % 2 && ti === 0 ? 1 : 0); } });
-    });
-    for (const id of Object.keys(SPOTS)) {
-      const sp = SPOTS[id];
-      const locked = !!st.locked[id];
-      lookOf(id, ti).forEach(([s, dx, dy, k, flip], i) => {
-        if (!vis(sp.x + dx, sp.y + dy, 200, 260)) return;
-        out.push({ y: sp.y + dy - (i ? 0 : 0.5), f: () => {
-          if (!artOk && fallback && i === 0 && !s.startsWith('p:')) { fallback(g, id, sp.x, sp.y); return; }
-          const [w] = sizeOf(s);
-          if (i === 0) shadow(sp.x + dx, sp.y + dy, w * k * 0.9, 0.24);
-          draw(s, sp.x + dx, sp.y + dy, k, flip, locked ? 0.5 : 1);
-          if (i === 0 && !locked) marks(id, sp.x + dx, sp.y + dy, w * k, t);
-        } });
-      });
-    }
-    // 성벽 · 망루 · 성문
-    if (ti >= 1) {
-      const seg = ti === 1 ? 'p:palisade' : ti === 2 ? 'p:wallS' : 'p:wallX';
-      const step = ti === 1 ? 8 : 12;
-      for (const [x, y] of wallSlots(step)) if (vis(x, y, 20, 30)) out.push({ y, f: () => draw(seg, x, y + 2) });
-      const tower = ti === 1 ? 'p:towerW' : ti === 2 ? 'p:towerS' : 'p:towerX';
-      for (const [x, y] of WALL_TOWERS) out.push({ y: y + 1, f: () => draw(tower, x, y + 4) });
-      for (const x of [GATE.x - GATE.w / 2 - 6, GATE.x + GATE.w / 2 + 6]) out.push({ y: GATE.y + 1, f: () => draw(tower, x, GATE.y + 4, 0.9) });
-      if (ti === 3) for (const [x, y] of [[GATE.x - 24, GATE.y - 40], [GATE.x + 24, GATE.y - 40]]) out.push({ y: GATE.y + 2, f: () => draw('p:searchlight', x, y, 0.8) });
-    }
-    // 광장 가운데
-    const C = CENTER[ti];
-    out.push({ y: PLAZA.y + 2, f: () => {
-      if (C.fire) { draw('p:fireRing', PLAZA.x, PLAZA.y + 4); flame(PLAZA.x, PLAZA.y + 1, t); return; }
-      if (C.plinth) plinth(PLAZA.x, PLAZA.y + 2, C.fountain, t);
-      if (C.crate) draw('crate', PLAZA.x, PLAZA.y + 2, 0.5);
-      atlasDraw(C.s, PLAZA.x, PLAZA.y + 2 - (C.plinth ? 10 : C.crate ? 12 : 0), C.k);
-    } });
-    for (const a of agents) if (vis(a.x, a.y, 30, 40)) out.push({ y: a.y, f: () => drawAgent(a, t) });
-    for (const z of zombies) out.push({ y: z.y, f: () => { const c = zombieCanvas(Math.floor(z.f) % 4); if (c) { g.globalAlpha = 0.85; canvasDraw(c, z.x, z.y, 1, 0, 0.85); g.globalAlpha = 1; } } });
-    out.sort((p, q) => p.y - q.y);
-    return out;
-  }
   /* 단계 6: 침식 흔적(보랏빛 덩굴) · 고친 자리(판자 · 반창고) · 잠든 주민(Zzz) — 건물 몸채 위에 */
-  function marks(id, x, y, w, t) {
-    const fixed = st.fixed && st.fixed[id], scar = st.scar && st.scar[id], sleep = st.sleep && st.sleep[id];
+  function drawFortMarks(t) {
+    if (st.locked.fort || !st.fort) return;
+    const { fixed, scar, sleep } = st.fort;
     if (!fixed && !scar && !sleep) return;
-    const r = rng(id.length * 31 + 5);
+    const spot = scene.spots.fort;
+    const x = spot.x + spot.w / 2;
+    const y = spot.y + spot.h * 0.75;
+    const w = spot.w * 0.6;
+    const r = rng(129);
     if (fixed) {   // 판자 두 장 · 반창고
       g.fillStyle = '#B98A55'; g.fillRect(Math.round(x - w * 0.3), Math.round(y - 14), 10, 3); g.fillRect(Math.round(x - w * 0.3) + 2, Math.round(y - 19), 10, 3);
       g.fillStyle = '#5A3D22'; g.fillRect(Math.round(x - w * 0.3) + 1, Math.round(y - 13), 1, 1); g.fillRect(Math.round(x - w * 0.3) + 8, Math.round(y - 18), 1, 1);
@@ -984,106 +1078,63 @@ export function createTownWorld({ host, onOpen }) {
       }
     }
     if (sleep) {   // 문 앞 Zzz
-      const bob = reduce ? 0 : Math.sin(t * 1.6) * 2;
+      const bob = reduce || st.low ? 0 : Math.sin(t * 1.6) * 2;
       g.fillStyle = '#E9D8FF';
       const z = (zx, zy, s) => { g.fillRect(zx, zy, s, 1); g.fillRect(zx + s - 1 - Math.floor(s / 2), zy + Math.floor(s / 2), 1, 1); g.fillRect(zx, zy + s - 1, s, 1); };
       z(Math.round(x + w * 0.32), Math.round(y - 30 + bob), 4); z(Math.round(x + w * 0.4), Math.round(y - 38 + bob), 5);
     }
   }
-  /* 불빛 · 연기 · 불똥 · 탐조등 */
-  function effects(t) {
-    const L = PHASE_LOOK[st.phase];
-    const ti = st.ti;
-    // 연기(굴뚝) — 낮에도
-    if (!reduce && Math.floor(t * 3) !== effects.tick) {
-      effects.tick = Math.floor(t * 3);
-      for (const id of Object.keys(SMOKE)) {
-        if (st.locked[id]) continue;
-        const b = boxOf(id, ti), p = SMOKE[id][ti];
-        if (p) smoke(b.x + b.w * p[0], b.y + b.h * p[1], id === 'forge');
-      }
-      if (ti >= 1) houseList().forEach((h, i) => { if (i % 2 === 0 && R() < 0.5) smoke(h.x + 6, h.y - 40, false); });
-      if (CENTER[ti].fire) smoke(PLAZA.x, PLAZA.y - 12, false);
+
+  function paintScene(t, cr, ox, oy) {
+    g.resetTransform();
+    g.fillStyle = '#201724';
+    g.fillRect(0, 0, cv.width, cv.height);
+    const leavesEdges = !plate?.naturalWidth || ox > 0 || oy > 0 || ox + SCENE_W * scale < cr.width - 1 || oy + SCENE_H * scale < cr.height - 1;
+    if (leavesEdges && vista.naturalWidth) {
+      g.filter = 'brightness(0.48)';
+      g.drawImage(vista, 0, 0, cv.width, cv.height);
+      g.filter = 'none';
     }
-    for (const p of parts) {
-      if (p.kind === 'smoke') {
-        const u = 1 - p.life / 3.2;
-        g.fillStyle = `rgba(${st.phase === 'night' ? '90,86,110' : '200,196,200'},${Math.max(0, 0.45 * (1 - u))})`;
-        g.beginPath(); g.arc(p.x, p.y, p.r0 + u * 5, 0, Math.PI * 2); g.fill();
-      }
+    if (!plate?.naturalWidth) return;
+    g.setTransform(scale * dpr, 0, 0, scale * dpr, ox * dpr, oy * dpr);
+    g.imageSmoothingEnabled = true;
+    g.filter = st.phase === 'night' ? 'brightness(0.66) saturate(0.84)' :
+      st.phase === 'dawn' ? 'brightness(1.05) saturate(0.81)' : 'none';
+    g.drawImage(plate, 0, 0, SCENE_W, SCENE_H);
+    g.filter = 'none';
+    drawFortMarks(t);
+    const view = { x0: -ox / scale, y0: -oy / scale, x1: (cr.width - ox) / scale, y1: (cr.height - oy) / scale };
+    for (const a of agents.slice().sort((p, q) => p.y - q.y)) {
+      if (a.x > view.x0 - 35 && a.x < view.x1 + 35 && a.y > view.y0 && a.y < view.y1 + 25) drawAgent(a, t);
     }
-    if (L.tint) {
-      g.globalCompositeOperation = 'multiply';
-      g.fillStyle = L.tint; g.fillRect(-50, -50, WORLD_W + 100, WORLD_H + 100);
-      g.globalCompositeOperation = 'source-over';
-    }
-    if (st.phase === 'night') {
-      const r = rng(7);
-      g.fillStyle = '#FFF6E0';
-      for (let i = 0; i < 60; i++) { const x = r() * WORLD_W, y = r() * (HORIZON - 40); g.globalAlpha = 0.4 + 0.6 * (reduce ? 1 : 0.5 + 0.5 * Math.sin(t * 2 + i)); g.fillRect(x, y, 1, 1); }
-      g.globalAlpha = 1;
-    }
-    g.globalCompositeOperation = 'lighter';
-    const glow = (x, y, r, a, col = '255,196,110') => {
-      if (a <= 0) return;
-      const gr = g.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(1, `rgba(${col},0)`);
-      g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+    for (const z of zombies) canvasDraw(zombieCanvas(Math.floor(z.f) % 4), z.x, z.y, 0.87, z.x > z.tx, 0.78);
+    const glow = (x, y, radius, color) => {
+      const rad = g.createRadialGradient(x, y, 0, x, y, radius);
+      rad.addColorStop(0, color);
+      rad.addColorStop(1, 'transparent');
+      g.fillStyle = rad;
+      g.fillRect(x - radius, y - radius, radius * 2, radius * 2);
     };
-    const flick = reduce ? 1 : 0.9 + Math.sin(t * 7.3) * 0.05 + Math.sin(t * 13.1) * 0.05;
-    // 화덕(낮에도 조금)
-    if (FIRE.forge[ti]) { const b = boxOf('forge', ti), p = FIRE.forge[ti]; glow(b.x + b.w * p[0], b.y + b.h * p[1], 22, (0.25 + 0.5 * L.glow) * flick, '255,130,60'); }
-    if (CENTER[ti].fire) glow(PLAZA.x, PLAZA.y - 4, 40, (0.2 + 0.5 * L.glow) * flick, '255,150,70');
-    for (const p of parts) if (p.kind === 'spark') { g.fillStyle = `rgba(255,${180 + Math.floor(R() * 60)},90,${Math.min(1, p.life * 3)})`; g.fillRect(p.x, p.y, 1, 1); }
-    if (L.glow) {
-      for (const o of PLACES) {
-        if (!o.glow || !tierOk(o, ti)) continue;
-        const [w, h] = sizeOf(o.s); const k = o.k || 1;
-        glow(o.x + (o.flip ? -1 : 1) * w * k * 0.1, o.y - h * k * 0.8, 16, 0.4 * L.glow * flick);
-      }
-      for (const id of Object.keys(SPOTS)) { if (st.locked[id]) continue; const b = boxOf(id, ti); glow(b.x + b.w / 2, b.y + b.h * 0.62, b.w * 0.4, 0.1 * L.glow); }
-      houseList().forEach((h) => glow(h.x, h.y - 12, 18, 0.14 * L.glow));
-      if (ti === 3 && st.phase === 'night') {
-        for (const [x, side] of [[GATE.x - 24, -1], [GATE.x + 24, 1]]) {
-          const a = (reduce ? 0.3 : Math.sin(t * 0.5 + (side > 0 ? 1.5 : 0)) * 0.6) + Math.PI / 2 + side * 0.25;
-          const y = GATE.y - 46;
-          const gr = g.createLinearGradient(x, y, x + Math.cos(a) * 110, y + Math.sin(a) * 110);
-          gr.addColorStop(0, 'rgba(255,250,210,0.35)'); gr.addColorStop(1, 'rgba(255,250,210,0)');
-          g.fillStyle = gr; g.beginPath(); g.moveTo(x, y);
-          g.lineTo(x + Math.cos(a - 0.16) * 110, y + Math.sin(a - 0.16) * 110); g.lineTo(x + Math.cos(a + 0.16) * 110, y + Math.sin(a + 0.16) * 110); g.fill();
-        }
-      }
+    const flicker = reduce || st.low ? 0.13 : 0.13 + Math.sin(t * 6) * 0.05;
+    g.globalCompositeOperation = 'screen';
+    for (const [x,y] of scene.lamps) glow(x, y, 18, `rgba(255,165,76,${flicker})`);
+    if (st.alarm) {
+      const [x,y] = scene.points.gate;
+      glow(x, y, 78, `rgba(213,83,166,${0.19 + flicker * 0.7})`);
+      glow(x - 37, y - 19, 21, 'rgba(255,89,135,0.45)');
+      glow(x + 44, y - 17, 21, 'rgba(255,89,135,0.45)');
     }
-    // 무전탑 신호
-    if (!st.locked.radio && ti >= 1) {
-      const b = boxOf('radio', ti);
-      const on = reduce || Math.sin(t * 3) > -0.2;
-      if (on) glow(b.x + b.w / 2, b.y + 4, 10, 0.45 + 0.4 * L.glow, ti === 3 ? '255,240,180' : '255,80,70');
-      if (!reduce) for (let i = 0; i < 2; i++) {
-        const u = ((t * 0.5 + i * 0.5) % 1);
-        g.strokeStyle = `rgba(160,230,255,${0.5 * (1 - u)})`; g.lineWidth = 1;
-        g.beginPath(); g.ellipse(b.x + b.w / 2, b.y + 6, 6 + u * 26, 3 + u * 12, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
-      }
+    if (!st.ti) {
+      const [x,y] = scene.points.fire;
+      glow(x, y - 23, 37, `rgba(255,143,60,${flicker * 1.55})`);
+    }
+    for (const p of parts) if (p.kind === 'spark') {
+      g.fillStyle = `rgba(255,201,105,${Math.min(1, p.life * 4)})`;
+      g.fillRect(p.x, p.y, 1.2, 1.2);
     }
     g.globalCompositeOperation = 'source-over';
-    // 깃발 줄(광장 — 돌 단계부터)
-    if (ti >= 2) bunting(PLAZA.x - 62, PLAZA.y - 26, PLAZA.x + 62, PLAZA.y - 30, t);
-    if (ti >= 3) bunting(PLAZA.x - 50, PLAZA.y + 30, PLAZA.x + 54, PLAZA.y + 26, t + 1);
-  }
-  function drawBubble(t) {
-    if (!bubble) return;
-    if (t > bubble.until || !agents.includes(bubble.a)) { bubble = null; return; }
-    const a = bubble.a;
-    g.font = '700 8px "Gowun Dodum", system-ui, sans-serif';
-    const lines = bubble.text.split('\n');
-    const tw = Math.max(...lines.map((s) => g.measureText(s).width));
-    const w = tw + 10, h = 12 * lines.length + 3;
-    const x = Math.max(4, Math.min(WORLD_W - w - 4, a.x - w / 2)), y = a.y - 34 - h;
-    g.fillStyle = '#FFF6E8'; g.strokeStyle = '#2A2244'; g.lineWidth = 1;
-    g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, 5); else g.rect(x, y, w, h); g.fill(); g.stroke();
-    g.beginPath(); g.moveTo(a.x - 3, y + h); g.lineTo(a.x, y + h + 5); g.lineTo(a.x + 3, y + h); g.fill();
-    g.textBaseline = 'top';
-    lines.forEach((s, i) => { g.fillStyle = i === 0 && lines.length > 1 ? '#B4561A' : '#2A2244'; g.fillText(s, x + 5, y + 2.5 + i * 12); });
+    drawSpeech(view, t);
+    dirty = false;
   }
 
   /* 화면 한 장: 캔버스는 화면에 붙어 있고, 세계는 굴린 만큼 옮겨 그린다 */
@@ -1093,28 +1144,14 @@ export function createTownWorld({ host, onOpen }) {
     const cr = cv.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
     if (!cr.width) return;
     const ox = wr.left - cr.left, oy = wr.top - cr.top;
-    const L = PHASE_LOOK[st.phase];
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    // 세계 밖: 위는 하늘색, 아래는 황무지
-    const gr = g.createLinearGradient(0, 0, 0, cv.height);
-    gr.addColorStop(0, L.skyT); gr.addColorStop(0.5, L.skyB); gr.addColorStop(0.51, '#4E463E'); gr.addColorStop(1, '#3A342E');
-    g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height);
-    g.setTransform(scale * dpr, 0, 0, scale * dpr, ox * dpr, oy * dpr);
-    g.imageSmoothingEnabled = false;
-    g.drawImage(ground(), 0, 0);
-    g.imageSmoothingEnabled = true;
-    g.imageSmoothingQuality = 'high';
-    const view = { x0: -ox / scale, y0: -oy / scale, x1: (cr.width - ox) / scale, y1: (cr.height - oy) / scale };
-    for (const d of drawables(t, view)) d.f();
-    effects(t);
-    drawBubble(t);
-    dirty = false;
+    if (scene) paintScene(t, cr, ox, oy);
   }
+
   function loop(now) {
     raf = 0;
     if (!active) return;
     const dt = Math.min(0.1, (now - (last || now)) / 1000);
-    if (now - last >= 45 || dirty) {
+    if (now - last >= (st.low ? 66 : 45) || dirty) {
       last = now;
       clock = now / 1000;
       if (!reduce) stepAgents(dt);
@@ -1133,11 +1170,11 @@ export function createTownWorld({ host, onOpen }) {
     for (const a of agents) { if (a.alpha < 0.5) continue; const d = Math.hypot(a.x - x, a.y - 10 - y); if (d < bd) { bd = d; best = a; } }
     if (!best) return;
     let text;
-    if (best.role === 'mate') text = `${MATE_NAME[best.mate]}\n${best.lines[Math.floor(R() * best.lines.length)]}`;
+    if (best.role === 'mate') text = `${ROSTER_MATES[best.mate]?.name || best.mate}\n${best.lines[Math.floor(R() * best.lines.length)]}`;
     else if (best.lines) text = `${best.name}\n${best.lines[Math.floor(R() * best.lines.length)]}`;
     else { const pool = [...LINES.any, ...(LINES[TIER_ORDER[st.ti]] || []), ...(st.phase === 'night' ? LINES.night : [])]; text = pool[Math.floor(R() * pool.length)]; }
     bubble = { a: best, text, until: performance.now() / 1000 + 3 };
-    if (best.state === 'walk') { best.state = 'act'; best.stn = { pose: 'idle', t: [3, 3], face: 'down' }; best.t = 3; best.back = false; }
+    if (best.state === 'walk') { best.state = 'act'; best.stn = { pose: 'idle', t: [3, 3], face: 'down' }; best.t = 3; best.face = 'down'; }
     else best.t = Math.max(best.t, 3);
     kick();
   });
@@ -1146,25 +1183,30 @@ export function createTownWorld({ host, onOpen }) {
   const api = {
     buttons: btns,
     setButtons: makeButtons,
-    setFallback(fn) { fallback = fn; },
+    setOverview(on) {
+      overview = on;
+      cameraMode = '';
+      resize();
+      fitTags();
+      kick();
+    },
     /* s: { ti, phase, pop, locked: { radio: true }, mates: ['mungchi', ...] } */
     update(s) {
-      const tierChanged = s.ti !== st.ti;
       st = { ...st, ...s };
-      if (tierChanged || !G) G = graphOf(st.ti);
+      const next = TOWN_SCENES[st.ti];
+      if (next !== scene) useScene(next);
       syncAgents();
-      if (tierChanged) for (const a of agents) { a.state = 'act'; a.t = R(); }
       resize();
-      center();
       frame(performance.now());
       fitTags();
     },
     setActive(on) {
       wantActive = !!on;
       active = wantActive && !document.hidden;
-      if (active) { resize(); center(); fitTags(); kick(); }
+      if (active) { resize(); fitTags(); kick(); }
     },
-    get artReady() { return artOk; },
+    get artReady() { return artOk && !!plate?.naturalWidth; },
+    get sceneReady() { return !!plate?.naturalWidth; },
     /* 시험 · 점검용: 지금 사람들 */
     get agents() { return agents.map((a) => ({ role: a.role, mate: a.mate, x: Math.round(a.x), y: Math.round(a.y), state: a.state, goal: a.goal })); },
   };

@@ -4,6 +4,8 @@
 import { buildRaid, newRaid, RAID } from './core.js';
 import { WHO, RAID_LINES, SCENES } from './story.js';
 import { isSeen } from './chronicle.js';
+import { townStageInfo } from './town.js';
+import { RAID_GATES, raidGateTile } from './settlementart.js';
 import {
   GUARD, CLASSES, CLASS, BLUEPRINTS, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardCap, unitSlots, unitLv, hurtN, guardReady, classOpen, hasScout,
   bpCount, baseB, recruitCost, gearCost, unitCost, promoteCost, buyRecruit, buyGear, hireUnit, promoteUnit, raidReward, raidRecord, winRaid, loseRaid, syncRaid,
@@ -27,6 +29,25 @@ export function createRaidView(ctx) {
   let last = null;        // 지난 방어전 { c, k } — 결과 화면의 '다시 막기'
   let barracksFrom = 'title';
   let pick = {};          // 고른 소모품 { guard, ammo, flare } — 시트를 새로 열면 비운다
+  let atlas;
+  function drawGate(card) {
+    const tier = townStageInfo(D()).n - 1;
+    const canvas = $(card);
+    const tile = raidGateTile(tier);
+    const paint = () => {
+      canvas.width = tile[2];
+      canvas.height = tile[3];
+      canvas.getContext('2d').drawImage(atlas, ...tile.slice(0, 4), 0, 0, tile[2], tile[3]);
+      canvas.hidden = false;
+    };
+    if (atlas?.naturalWidth) { paint(); return; }
+    if (!atlas) {
+      atlas = new Image();
+      atlas.decoding = 'async';
+      atlas.src = RAID_GATES;
+    }
+    atlas.addEventListener('load', paint, { once: true });
+  }
 
   const line = (el, L) => {
     el.textContent = '';
@@ -72,8 +93,8 @@ export function createRaidView(ctx) {
     band.hidden = !r;
     if (!r) return;
     const info = raidInfo(r.c, r.k);
-    $('raidBandT').textContent = `밤 행렬! — ${info.name} 행렬`;
-    $('raidBandS').textContent = `레벨 ${r.L} 경보 · ${REGION[info.region]}에서 마을로 와요 · 눌러서 막기`;
+    $('raidBandT').textContent = `밤 행렬 · ${info.name}`;
+    $('raidBandS').textContent = `${REGION[info.region]}에서 접근 중 · 레벨 ${r.L}`;
     band.setAttribute('aria-label', `밤 행렬이 와요 — ${info.name} 행렬, 눌러서 막기`);
     // 북소리: 경보마다 한 번(이 세션) — 마을이 실제로 보인 뒤에(renderTitle은 화면을 띄우기 전에도 불린다)
     const key = `${r.c}:${r.k}`;
@@ -100,6 +121,7 @@ export function createRaidView(ctx) {
   function fillSheet(r) {
     const d = D();
     const info = raidInfo(r.c, r.k);
+    drawGate('rdGate');
     $('rdTitle').textContent = `${r.c > 1 ? `${r.c}회차 · ` : ''}${r.k}번째 밤 행렬`;
     $('rdWhat').textContent = `${info.name} 행렬 — ${info.what}. 잘 맞는 것: ${info.good}`;
     line($('rdBoss'), RAID_LINES.boss[info.region] || RAID_LINES.sheet);
@@ -123,15 +145,17 @@ export function createRaidView(ctx) {
     }
     const g = d.guard;
     const ready = guardReady(d);
+    const rw = raidReward(d, r.c, r.k);
+    $('rdReady').textContent = ready.n.toLocaleString('ko');
+    $('rdHurt').textContent = hurtN(d).toLocaleString('ko');
+    $('rdCoin').textContent = rw.coin.toLocaleString('ko');
     const ul = box($('rdGuard'), '수비대');
-    const hurt = hurtN(d);
-    li(ul, `병력 ${ready.n}명${hurt ? ` (다친 ${hurt}명은 쉬어요)` : ''} · 총 ${g.gun}단계 · 방탄 ${g.armor}단계`);
+    li(ul, `총 ${g.gun}단계 · 방탄 ${g.armor}단계`);
     const units = g.units.map((u) => `${CLASS[u.cls].name} ${u.grade}등급${u.hurt > 0 ? '(쉬는 중)' : ''}`);
     li(ul, units.length ? `병과 조: ${units.join(' · ')}` : '병과 조 없음 — 막사에서 모집해요');
     if (d.deck && d.deck.lead) li(ul, '대장이 함께 나가요(대장 Lv3 고정 — 수비대가 주인공)');
-    const rw = raidReward(d, r.c, r.k);
     const ru = box($('rdReward'), '직접 막으면');
-    li(ru, `코인 +${rw.coin.toLocaleString('ko')} · 부품 +${rw.parts} · 병과 조 경험치 +${rw.xp}`);
+    li(ru, `부품 +${rw.parts} · 병과 조 경험치 +${rw.xp}`);
     if (rw.bp && rw.bp !== 'chance') li(ru, `설계도: ${BLUEPRINTS.find((b) => b.id === rw.bp).name}`);
     else if (rw.bp === 'chance') li(ru, `설계도: ${Math.round(100 * GUARD.reward.bpAgain)}% 확률로 새 설계도`);
     if (rw.woke) li(ru, `행렬에서 ${rw.woke}명을 깨워 주민으로`);
@@ -199,6 +223,7 @@ export function createRaidView(ctx) {
     if (!res.ok) { ctx.sfx.deny(); if (res.why) ctx.toast(res.why, 2200); return; }
     pick = {};
     ctx.save();
+    drawGate('rrGate');
     const info = raidInfo(r.c, r.k);
     const ul = box($('rrBody'), res.won ? '받은 것' : '마을');
     if (res.won) {
@@ -412,6 +437,7 @@ export function createRaidView(ctx) {
   function finish(s, run) {
     if (s.raid && s.raid.fix) { ctx.fix(s, run); return; }   // 복구 의뢰 판(fortview.js)
     const d = D();
+    drawGate('rrGate');
     const won = s.phase === 'won';
     const r = last || { c: s.raid.c, k: s.raid.k };
     const info = raidInfo(r.c, r.k);
@@ -442,6 +468,7 @@ export function createRaidView(ctx) {
       li(ul, `${info.name} 행렬은 아직 마을 앞에 있어요 — 다시 막을 수 있어요`);
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');
+    $('scrRaidRes').dataset.result = won ? 'won' : 'lost';
     $('rrAgain').hidden = won || !due();
     ctx.open('result', 'scrRaidRes');
   }
