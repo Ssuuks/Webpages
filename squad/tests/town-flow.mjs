@@ -57,7 +57,7 @@ test('390×844 마을: 드래그 → 전체 보기 → 시설에서 건물 열�
       await town.waitFor({ state: 'visible' });
       const world = page.locator('#townWorld');
       await world.dragTo(world, { sourcePosition: { x: 310, y: 620 }, targetPosition: { x: 85, y: 470 }, steps: 8 });
-      const overview = page.getByRole('button', { name: '전체 보기' });
+      const overview = page.locator('#townOverview');
       await overview.click();
       await assert.equal(await overview.getAttribute('aria-pressed'), 'true');
       await page.getByRole('button', { name: '시설' }).click();
