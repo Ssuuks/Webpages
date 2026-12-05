@@ -20,6 +20,7 @@ const REGION = ['모래 고개', '얼음 언덕', '공사장', '버섯 숲', '�
 const GEAR = { gun: { name: '공용 총', what: (t) => `총 ${t}단계 — 방어전 시작 화력` }, armor: { name: '방탄복', what: (t) => `방탄 ${t}단계 — 잃는 병사 −${Math.round(100 * (1 - 1 / (1 + RAID.armor * t)))}%` } };
 const FAC_NAME = { barricade: '바리케이드', tower: '감시탑', lamp: '조명등', bell: '종탑', magazine: '탄약고', infirmary: '의무실' };
 const REC = { p: '완벽(한 명도 안 잃음)', a: '아슬아슬', f: '우두머리 빨리' };
+const price = (coin, parts) => [coin ? `${coin.toLocaleString('ko')}코인` : '', parts ? `부품 ${parts}` : ''].filter(Boolean).join(' · ');
 
 export function createRaidView(ctx) {
   /* ctx: { data(), save(), sfx, vibe(p), toast(t, ms), story, open(mode, screenId), goTitle(), renderTitle(), start(level, state, meta), compact(n) } */
@@ -114,16 +115,20 @@ export function createRaidView(ctx) {
     if (form && !isSeen(D(), form.id) && ctx.story.play([form], () => openSheet())) return;
     cur = r;
     pick = {};
+    for (const id of ['rdConsBox', 'rdIntel', 'rdOdds']) $(id).open = false;
     ctx.sfx.click();
     fillSheet(r);
     ctx.open('raid', 'scrRaid');
+    $('rdTitle').closest('.sheet').scrollTop = 0;
   }
   function fillSheet(r) {
     const d = D();
     const info = raidInfo(r.c, r.k);
     drawGate('rdGate');
-    $('rdTitle').textContent = `${r.c > 1 ? `${r.c}회차 · ` : ''}${r.k}번째 밤 행렬`;
-    $('rdWhat').textContent = `${info.name} 행렬 — ${info.what}. 잘 맞는 것: ${info.good}`;
+    $('rdTitle').textContent = `${info.name} 행렬`;
+    $('rdArrival').textContent = `밤 행렬 · ${r.c > 1 ? `${r.c}회차 · ` : ''}${r.k}번째 · 레벨 ${r.L}`;
+    $('rdWhat').textContent = info.what;
+    $('rdGood').textContent = info.good;
     line($('rdBoss'), RAID_LINES.boss[info.region] || RAID_LINES.sheet);
     // 2회차부터: 배운 적 · 변이(메아리의 꾀)
     const tw = raidTwistInfo(r.c, r.k);
@@ -165,14 +170,14 @@ export function createRaidView(ctx) {
     $('rdNote').textContent = '져도 수비대는 줄지 않아요 — 다친 병사는 출격 두 번이면 나아요. 막지 않고 다음 경보가 오면 수비대가 혼자(보상 없이) 막아 봐요.';
   }
   /* 소모품 · 확률의 셈 한 줄 · 자동 · 위임 버튼 */
-  function fillSide(r) {
+  function fillSide(r, focusId) {
     const d = D();
     const B = baseB(d);
     pick = consFix(d, r.c, r.k, pick);
     const wrap = $('rdCons');
     wrap.textContent = '';
     const used = Object.values(pick).reduce((a, b) => a + b, 0);
-    $('rdConsN').textContent = `${used}/${DEF.consMax} · 자동 방어와 직접 방어에 함께 들어요`;
+    $('rdConsN').textContent = `${used}/${DEF.consMax} 선택`;
     for (const id of Object.keys(DEF.cons)) {
       const C = DEF.cons[id];
       const cur = pick[id] | 0;
@@ -184,35 +189,48 @@ export function createRaidView(ctx) {
       const b = document.createElement('b');
       b.textContent = `${C.name}${cur > 1 ? ` ×${cur}` : cur ? ' ✓' : ''}`;
       const sm = document.createElement('span');
-      sm.textContent = `${one.coin ? one.coin.toLocaleString('ko') + '코인' : `부품 ${one.parts}`} · ${C.what}`;
+      sm.textContent = `${price(one.coin, one.parts)} · ${C.what}`;
       bt.append(b, sm);
       const only = C.only && !consFix(d, r.c, r.k, { [id]: 1 })[id];
       bt.disabled = !!only || (!cur && !ok);
       if (only) sm.textContent = '정예 · 대왕 행렬에만';
       bt.setAttribute('aria-pressed', cur ? 'true' : 'false');
       bt.addEventListener('click', () => {
+        const focused = document.activeElement === bt;
         ctx.sfx.click();
         const next = consFix(d, r.c, r.k, { ...pick, [id]: cur + 1 });
         pick = next[id] > cur ? next : { ...pick, [id]: 0 };
-        fillSide(r);
+        fillSide(r, focused ? id : undefined);
       });
       wrap.appendChild(bt);
+      if (id === focusId) bt.focus({ preventScroll: true });
     }
     const calc = autoCalc(d, r.c, r.k, pick);
     $('rdCalc').textContent = calc.line;
     const cc = consCost(d, calc.cons, B);
-    const extra = (cc.coin ? ` + 소모품 ${cc.coin.toLocaleString('ko')}` : '') + (cc.parts ? ` · 부품 ${cc.parts}` : '');
+    const consPrice = price(cc.coin, cc.parts);
+    $('rdGoCost').textContent = consPrice ? `소모품 ${consPrice}` : '무료';
     const ab = $('rdAuto');
     const aOpen = autoOpen(d);
-    ab.disabled = !aOpen || d.coins < autoCost(d, B) + cc.coin || (d.parts | 0) < cc.parts;
-    $('rdAutoS').textContent = aOpen ? `막을 확률 ${Math.round(100 * calc.p)}% · ${autoCost(d, B).toLocaleString('ko')}코인${extra} · 막으면 보상 70%` : autoWhy(d);
+    const aCoin = autoCost(d, B) + cc.coin;
+    const odds = Math.round(100 * calc.p);
+    ab.disabled = !aOpen || d.coins < aCoin || (d.parts | 0) < cc.parts;
+    $('rdAutoOdds').textContent = aOpen ? `막을 확률 ${odds}%` : '잠김';
+    $('rdAutoS').textContent = aOpen
+      ? `${price(aCoin, cc.parts)}${consPrice ? ' (소모품 포함)' : ''} · ${ab.disabled ? '재화 부족' : '막으면 보상 70%'}`
+      : autoWhy(d);
+    const bar = ab.querySelector('.raid-odds');
+    bar.hidden = !aOpen;
+    bar.firstElementChild.style.width = `${odds}%`;
     const hb = $('rdHire');
     const hOpen = hireOpen(d);
-    hb.disabled = !hOpen || d.coins < hireCost(d, r.k, B);
+    const hCoin = hireCost(d, r.k, B);
+    hb.disabled = !hOpen || d.coins < hCoin;
+    $('rdHireOdds').textContent = hOpen ? '반드시 막음' : '잠김';
     const hw = sideReward(d, r.c, r.k, 'hire', B);
-    $('rdHireS').textContent = hOpen ? `반드시 · ${hireCost(d, r.k, B).toLocaleString('ko')}코인 · 돌려받는 코인 ${hw.coin.toLocaleString('ko')} · 깨운 사람 · 부품 없음` : '1회차 엔딩 뒤에 열려요';
-    const goCost = consCost(d, calc.cons, B);
-    $('rdGo').textContent = goCost.coin || goCost.parts ? `직접 막기(소모품 ${goCost.coin ? goCost.coin.toLocaleString('ko') + '코인' : ''}${goCost.parts ? ` 부품 ${goCost.parts}` : ''})` : '직접 막기';
+    $('rdHireS').textContent = hOpen
+      ? `${price(hCoin)} · ${hb.disabled ? '재화 부족' : `코인 ${hw.coin.toLocaleString('ko')} 돌려받음 · 구조·부품 없음`}`
+      : '1회차 엔딩 뒤에 열려요';
   }
   /* 자동 · 위임의 결과(방어전 결과 화면을 같이 쓴다) */
   function side(how) {
@@ -468,7 +486,6 @@ export function createRaidView(ctx) {
       li(ul, `${info.name} 행렬은 아직 마을 앞에 있어요 — 다시 막을 수 있어요`);
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');
-    $('scrRaidRes').dataset.result = won ? 'won' : 'lost';
     $('rrAgain').hidden = won || !due();
     ctx.open('result', 'scrRaidRes');
   }
