@@ -162,6 +162,31 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .nudge { position: absolute; top: 5px; right: 5px; width: 13px; height: 13px; border-radius: 50%; background: #FF5D5D; box-shadow: 0 0 0 2px var(--edge); animation: nudge 1.4s ease-in-out infinite; pointer-events: none; }
 .btn .nudge { top: -5px; right: -5px; }
 @keyframes nudge { 50% { transform: scale(1.25); } }
+/* 밤 행렬(단계 5): 비상 — 마을 위 보랏빛 · 띠, 방어 시트 · 수비대 막사 · 결과 */
+#scrTown.alarm::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 100%, rgba(150, 70, 220, 0.42), rgba(70, 30, 120, 0.18) 55%, rgba(40, 10, 70, 0.08)); animation: alarmGlow 2.6s ease-in-out infinite; }
+@keyframes alarmGlow { 50% { opacity: 0.55; } }
+.raid-band { position: relative; z-index: 3; pointer-events: auto; display: grid; gap: 1px; justify-items: center; width: min(420px, calc(100% - 20px)); margin: 4px auto 0; padding: 7px 12px; border-radius: 14px; border: 3px solid var(--edge); background: linear-gradient(#6C2FB0, #4A1D80); color: #FBEFFF; box-shadow: 0 0 0 2px rgba(214, 168, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.35); animation: bandBeat 1.2s ease-in-out infinite; }
+.raid-band b { font-family: var(--display); font-weight: 400; font-size: 19px; }
+.raid-band span { font-size: 12px; opacity: 0.9; }
+@keyframes bandBeat { 0%, 40%, 100% { transform: scale(1); } 20% { transform: scale(1.03); } }
+.raid-line { margin: 6px 0 2px; padding: 8px 10px; border-radius: 12px; background: rgba(214, 168, 255, 0.1); border-left: 4px solid #B58CE0; font-size: 13.5px; line-height: 1.45; }
+.raid-line b { font-weight: 700; margin-right: 4px; }
+.raid-box { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--panel2); border: 2px solid var(--edge); font-size: 13px; line-height: 1.55; }
+.raid-box h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 16px; color: var(--amber); }
+.raid-box ul { margin: 0; padding-left: 18px; }
+.raid-box .warn { color: #FF9F9F; }
+.raid-title { font-family: var(--display); font-size: 34px; text-align: center; }
+.raid-title.won { color: var(--amber); }
+.raid-title.lost { color: #D6A8FF; }
+.gd-sec { margin-top: 12px; }
+.gd-sec > h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 17px; }
+.gd-sec .upg { margin-top: 6px; }
+.gd-sec .upg.hurt { opacity: 0.7; }
+.gd-sec .buy { line-height: 1.1; padding: 4px 8px; }
+.gd-sec .buy small { display: block; margin-top: 2px; font-family: var(--body); font-size: 11px; font-weight: 700; opacity: 0.85; }
+.gd-bp { display: flex; flex-wrap: wrap; gap: 4px; font-size: 12px; }
+.gd-bp span { padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--muted); }
+.gd-bp span.on { background: rgba(255, 196, 92, 0.18); color: var(--amber); }
 .town-strip { position: relative; z-index: 2; width: min(420px, calc(100% - 20px)); margin: 0 auto max(10px, env(safe-area-inset-bottom)); background: rgba(20, 14, 38, 0.8); border: 3px solid var(--edge); border-radius: 18px; padding: 9px; gap: 7px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
 .town-strip .btn.primary { min-height: 54px; font-size: 25px; }
 .town-strip .btn.endless { min-height: 44px; font-size: 18px; }
@@ -745,6 +770,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="tag" id="tTag"></p>
     <div class="town-chips"><b class="town-chip stage" id="townStage"></b><span class="town-chip" id="townPop"></span><span class="town-chip" id="townDay"></span></div>
     <p class="town-next" id="townNext"></p>
+    <button id="raidBand" class="raid-band" hidden><b id="raidBandT">밤 행렬!</b><span id="raidBandS"></span></button>
   </header>
   <div class="town-world" id="townWorld"></div>
   <div class="menu town-strip">
@@ -994,6 +1020,42 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div id="petDetail"></div>
     <div class="hero-list" id="petList"></div>
     <button id="petBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
+  </div>
+</section>
+
+<section id="scrRaid" class="screen dim" hidden>
+  <div class="sheet">
+    <h2><span id="rdTitle">밤 행렬</span> <button class="back" id="rdBack" data-back="title">닫기</button></h2>
+    <p class="muted" id="rdWhat"></p>
+    <p class="raid-line" id="rdBoss"></p>
+    <div class="raid-box" id="rdPlan" hidden></div>
+    <div class="raid-box" id="rdGuard"></div>
+    <div class="raid-box" id="rdReward"></div>
+    <div class="stack" style="margin-top:12px">
+      <button id="rdGo" class="btn primary" data-focus>직접 막기</button>
+      <button id="rdBarracks" class="btn">수비대 막사</button>
+      <p class="muted" id="rdNote" style="font-size:12px;text-align:center"></p>
+    </div>
+  </div>
+</section>
+
+<section id="scrGuard" class="screen dim" hidden>
+  <div class="sheet">
+    <h2>수비대 막사 <span class="coinchip" id="gdCoins">0</span> <span class="partchip" id="gdParts">부품 0</span></h2>
+    <p class="raid-line" id="gdLine"></p>
+    <div id="gdBody"></div>
+    <button id="gdBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
+  </div>
+</section>
+
+<section id="scrRaidRes" class="screen dim" hidden>
+  <div class="sheet stack">
+    <div id="rrTitle" class="raid-title">막았어요!</div>
+    <p class="raid-line" id="rrLine"></p>
+    <div class="raid-box" id="rrBody"></div>
+    <button id="rrAgain" class="btn primary" hidden>다시 막기</button>
+    <button id="rrBarracks" class="btn">수비대 막사</button>
+    <button id="rrTown" class="btn" data-focus>마을로</button>
   </div>
 </section>
 

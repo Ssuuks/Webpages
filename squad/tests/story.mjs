@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import * as R from '../assets/roster.js';
 import * as S from '../assets/store.js';
 import * as T from '../assets/story.js';
+import { syncRaid } from '../assets/guard.js';
 import * as K from '../assets/chronicle.js';
 
 const SRC = (f) => fs.readFileSync(new URL(`../assets/${f}`, import.meta.url), 'utf8');
@@ -28,7 +29,7 @@ test('데이터: 장면 id는 하나뿐 · 때(when)는 정해진 모양 · 말�
   for (const sc of T.SCENES) {
     const w = sc.when;
     assert.ok(sc.title && typeof sc.title === 'string' || sc.kind === 'band', sc.id);
-    const shapes = [w.unlock === 'first', !!R.MATES[w.join], (w.cycle === 1 || w.cycle === 2) && Number.isInteger(w.L) && w.L >= 1 && w.L <= 60, (w.cycle === 1 || w.cycle === 2) && w.ending === true];
+    const shapes = [w.unlock === 'first', !!R.MATES[w.join], (w.cycle === 1 || w.cycle === 2) && Number.isInteger(w.L) && w.L >= 1 && w.L <= 60, (w.cycle === 1 || w.cycle === 2) && w.ending === true, w.guard === true && Object.keys(w).length === 1];   // guard: 수비대 결성(단계 5)
     assert.equal(shapes.filter(Boolean).length, 1, `${sc.id} when ${JSON.stringify(w)}`);
     if (sc.kind === 'band') assert.ok(sc.n >= 1 && sc.n <= 6 && T.BAND_ITEMS[sc.n], sc.id);
     for (const ln of sc.lines || []) {
@@ -252,6 +253,7 @@ test('끝까지: 어떤 장면도 놓치지 않는다 — 1 · 2회차를 지나
     P.stars[L] = Math.max(P.stars[L] | 0, 2);
     P.maxL = Math.max(P.maxL, L + 1);
     d.plays = (d.plays | 0) + 1;
+    syncRaid(d);   // main.js finish: 새 경보 · 수비대 결성(단계 5)
   };
   play({ kind: 'first' });
   for (const c of [1, 2]) {
@@ -260,6 +262,7 @@ test('끝까지: 어떤 장면도 놓치지 않는다 — 1 · 2회차를 지나
       clear(c, L);
       if (c === 1) for (const id of R.MATE_IDS) { const j = R.MATES[id].join; if (j.type === 'clear' && j.L === L && !d.mates[id]) d.mates[id] = { lv: 1, star: 1, sig: 0, res: 0 }; if (j.type === 'stars' && S.totalStars(d) >= j.n && !d.mates[id]) d.mates[id] = { lv: 1, star: 1, sig: 0, res: 0 }; }
       play({ kind: 'after' });
+      if (c === 1 && L <= 4) assert.equal(played.includes('raid_form'), L === 4, `결성 장면은 L4를 깬 결과 뒤(첫 경보 — L${L})`);
     }
     if (c === 1) d.maxL = 61; else d.cyc[2].maxL = 61;
     play({ kind: 'ending', cycle: c });
@@ -273,6 +276,7 @@ test('끝까지: 어떤 장면도 놓치지 않는다 — 1 · 2회차를 지나
   assert.equal(at('prologue'), 0);
   assert.ok(at('confession') < at('ending1') && at('ending1') < at('prologue2') && at('prologue2') < at('deulkkak') && at('deulkkak') < at('chief56') && at('chief56') < at('ending2'));
   assert.ok(at('tape1') < at('tape2') && at('tape2') < at('deulkkak') && at('tape4') < at('tape5') && at('tape5') < at('tape6'));
+  assert.ok(at('join_fox') < at('raid_form'), '여우 합류(L3) 뒤에 첫 밤 행렬(L4)');
   // 한 번 다 본 저장은 더 나올 것이 없다
   for (const where of [{ kind: 'first' }, { kind: 'after' }, { kind: 'ending', cycle: 1 }, { kind: 'ending', cycle: 2 }]) assert.deepEqual(K.dueScenes(d, where), []);
 });

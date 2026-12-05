@@ -22,6 +22,8 @@ import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { recordRoll } from './chronicle.js';
+import { syncRaid, healSortie, recordSettle } from './guard.js';
+import { createRaidView } from './raidview.js';
 import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, FX_NEW } from './roster.js';
@@ -37,6 +39,7 @@ const scr = () => renderer.screen || renderer.view;
 
 probe();
 let data = load();
+syncRaid(data);   // 밤 행렬(단계 5): 수비대 결성 · 지나간 행렬을 지금 진행에 맞춘다(멱등)
 let lv = null;          // 지금 레벨(보정 끝난 것)
 let s = null;           // 시뮬레이션 상태
 let mode = 'boot';      // boot title levels hero upg set backup card play pick pause result (pick: 무한모드 보스 뒤 3택 1)
@@ -240,6 +243,7 @@ window.addEventListener('pagehide', () => { if (!settleIfOver() && (mode === 'pl
 window.addEventListener('storage', (e) => {
   if (e.key !== 'squad.v1') return;
   data = load();
+  syncRaid(data);
   applySettings();
   if (mode === 'title') renderTitle();
 });
@@ -329,7 +333,7 @@ function notice(title, text, buttons) {
 }
 
 /* ---------- 화면 전환 ---------- */
-const SCREENS = ['scrTown', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog'];
+const SCREENS = ['scrTown', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes'];
 function show(id) {
   for (const k of SCREENS) $(k).hidden = k !== id;
   townView.setActive(id === 'scrTown');   // 마을 주민은 마을이 보일 때만 걷는다
@@ -397,6 +401,7 @@ function renderTitle() {
   $('storeChip').textContent = storageMode() === 'full' ? '저장 공간이 가득 찼어요' : '저장 꺼짐 · 눌러서 확인';
   // 무한모드·무전탑(펫): 엔딩 뒤(또는 시험용 주소 ?endless=1)에 열린다
   $('endRow').hidden = !endlessOpen();
+  raidView.renderBand();   // 밤 행렬 비상(raidview.js — 단계 5)
   townView.render(data, townFlags());   // 마을: 건물 · 주민 수 · 마을 단계 · 새 일 점(town.js · townview.js)
   const eb = endlessBest();
   $('tEndless').textContent = eb.runs ? `최고 기록 · 보스 ${eb.best}` : '죽을 때까지 이어지는 한 판';
@@ -424,7 +429,7 @@ function startAttract() {
   // 뒤 배경은 늘 1회차 배치로(회차 표가 없는 회차의 그 자리 보정을 첫 화면에서 돌리지 않는다)
   const L = Math.min(CYCLE_LEVELS, curProg().cur);
   setTimeout(() => {
-    if (!['title', 'levels', 'hero', 'upg', 'set', 'backup', 'pet', 'ending', 'past', 'roll'].includes(mode)) return;
+    if (!['title', 'levels', 'hero', 'upg', 'set', 'backup', 'pet', 'ending', 'past', 'roll', 'raid', 'guard'].includes(mode)) return;
     lv = prepareLevel(L);
     s = newGame(lv, { start: START_N + 2 * upgOf('start'), fire: upgOf('fire'), hero: heroForRun(L, data.cycle) });
     prevZ = s.squad.z;
@@ -433,7 +438,7 @@ function startAttract() {
 }
 
 /* ---------- 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 ---------- */
-const townFlags = () => ({ petOpen: endlessOpen(), newHero: newlyEarned().length > 0 });
+const townFlags = () => ({ petOpen: endlessOpen(), newHero: newlyEarned().length > 0, guardOpen: !!data.guard, guardDot: raidView.dot(data) });
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
 const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding });
@@ -445,6 +450,7 @@ function openBuilding(b) {
   if (b.opens === 'levels') openLevels();
   else if (b.opens === 'hero') openHero();
   else if (b.opens === 'pet') openPet();
+  else if (b.opens === 'guard') raidView.openBarracks();
   else openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
@@ -513,6 +519,12 @@ const matesView = createMatesView({
 const story = createStoryView({
   data: () => data, save: () => save(data), sfx, faceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
+});
+/* 밤 행렬(raidview.js — 단계 5): 비상 띠 · 방어 시트 · 수비대 막사 · 방어전 결과. 셈은 guard.js, 판은 core.newRaid */
+const raidView = createRaidView({
+  data: () => data, save: () => save(data), sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
+  open: (name, id) => { mode = name; show(id); armHistory(); },
+  start: (level, st, meta) => startRaid(level, st, meta),
 });
 const renderHero = () => matesView.renderHouse();
 const renderPet = () => matesView.renderRadio();
@@ -1177,6 +1189,37 @@ function startLevel(L, opts = {}) {
   }, 30);
 }
 
+/* 밤 행렬 방어전(단계 5 — raidview.js가 판을 만들어 넘긴다): 카드 없이 바로. 별 · 진행 · 이어 하기는 없다 */
+function startRaid(level, st, meta) {
+  attract = false;
+  support = 0;
+  tutorial = false;
+  heroPickFromCard = false;
+  $('tut').hidden = true;
+  $('hudLbl').textContent = '행렬';
+  $('hudL').textContent = meta.k;
+  $('bossBar').hidden = true;
+  $('bossBar').classList.remove('rage');
+  hideEta();
+  $('hudBar').style.transform = 'scaleX(0)';
+  $('spChips').textContent = '';
+  spKey = 0;
+  hudCache = '';
+  pointers.clear();
+  activeId = null;
+  ++startToken;
+  prepBiome(level.L);
+  lv = level;
+  run = { id: Math.random().toString(36).slice(2, 10), mode: 'raid', L: level.L, cycle: meta.c, k: meta.k, start: meta.n, fire: st.fireLv | 0, support: 0, hero: st.hero ? { id: st.hero.id, lv: st.hero.lv } : null, worst: null, arenaN: 0 };
+  par = 0;
+  s = st;
+  prevZ = s.squad.z;
+  renderer.reset();
+  sfx.click();
+  begin(level.L);
+  toast(`${meta.name} 행렬 · 수비대 ${meta.n}명`, 1800);
+}
+
 /* 보스 체력 막대는 보스 이름 띠(렌더러가 등장 0.2~1.6초에 HUD 바로 아래 그린다)가 지나간 뒤에 — 띠 글자와 겹치지 않게 */
 /* 보스 이름 옆 패턴 아이콘(23.5): 일반 보스 1개, 대왕은 다섯 — 켜짐(on)·지나감(past)·아직(next). 강화판은 + · ++ */
 const PAT_ICON = (k) => 'pat_' + (k === 'double' ? 'slam' : k);
@@ -1496,6 +1539,7 @@ const testRun = () => testUnl.unl != null || testUnl.relics != null || testUnl.h
 function endlessOpen() { return endedCycles(data) >= 1 || endlessParam; }
 function endlessBest() { const e = data.endless || {}; return { best: e.best | 0, bestN: Math.floor(Number(e.bestN) || 0), runs: e.runs | 0 }; }
 const isEndless = () => !!(run && run.mode === 'endless');
+const isRaid = () => !!(run && run.mode === 'raid');
 /* 이번 판에 여는 무한모드 빌드 해금 { unl, flame, relics, next }(store.endlessUnlocks — 저장에서 셈, 시험 주소가 있으면 그 값).
    unl 0이면 예전 그대로(카드 없음). 주소 시험 옵션으로 연 무한모드(엔딩 전)도 1단계로 친다. next: 다음에 열 것과 조건(출발 카드의 '다음:' 한 줄) */
 function endlessUnlocksNow() {
@@ -2367,7 +2411,7 @@ function begin(L) {
     toast([c ? `보급품 −${c.toLocaleString()}코인` : '', run.sup.relicFree ? `시작 유물 무료(남은 ${relicTix()}번)` : ''].filter(Boolean).join(' · '), 1800);
   }
   data.plays++;
-  bumpDay(data);   // 출격 1번 = 마을의 하루
+  if (!isRaid()) { bumpDay(data); healSortie(data); }   // 출격 1번 = 마을의 하루 · 다친 수비대가 한 출격만큼 낫는다(방어전은 그 밤의 일)
   save(data);
   // 카드가 떠 있는 동안 다른 앱으로 갔으면 멈춘 채로 시작
   if (blurred || document.hidden) pause();
@@ -2379,6 +2423,7 @@ function pause() {
   if (s && (s.phase === 'won' || s.phase === 'lost')) return;
   mode = 'pause';
   $('pRestart').textContent = isEndless() ? '여기서 끝내고 새로 시작' : '처음부터 다시';
+  $('pSaveQuit').textContent = isRaid() ? '그만두고 마을로' : '저장하고 나가기';
   pointers.clear();
   activeId = null;
   keys.left = keys.right = false;
@@ -2394,6 +2439,7 @@ function pSpMore() { const b = $('pSp'); b.classList.toggle('more', !b.hidden &&
 $('pSp').addEventListener('scroll', pSpMore, { passive: true });
 /* 일시정지의 '처음부터 다시': 첫 게이트를 지났으면 진 판으로 센다고 알리고, 3번째면 지원 받고 다시도 고를 수 있게 */
 function renderPauseRestart() {
+  if (isRaid()) { $('pHelp').hidden = true; $('pRestartNote').hidden = true; return; }   // 방어전 다시 하기는 무료
   if (isEndless()) {
     $('pHelp').hidden = true;
     const note = $('pRestartNote');
@@ -2696,6 +2742,7 @@ function resume() {
 /* ---------- 이어하기 ---------- */
 function saveRunNow() {
   if (!s || !run || attract || !(s.phase === 'run' || s.phase === 'arena')) return;
+  if (run.mode === 'raid') return;   // 방어전은 이어 하지 않는다(짧은 한 판 — 비상은 그대로 남는다)
   if (run.mode === 'endless') {
     saveRun({ v: 1, sim: SIM, mode: 'endless', id: run.id, at: Date.now(), L: s.L, seed: run.seed, start: run.start, fire: run.fire, support: 0, hero: run.hero, state: snapshot(s) });
     lastSaveT = s.t;
@@ -3178,6 +3225,7 @@ function handleEvents(ev) {
         combosShown = true;
         break;
       }
+      case 'rwall': if (!e.left) toast(`공병조 바리케이드가 무너졌어요 — ${e.n}명 몫을 막았어요`, 1800); break;   // 방어전 공병조(단계 5)
       case 'lose': sfx.lose(); vibe([60, 40, 90]); break;
       default:
     }
@@ -3249,6 +3297,7 @@ function logRun(st, quit = false, r = run) {
 function finish() {
   if (resultShown) return;
   resultShown = true;
+  if (s.mode === 'raid') { mode = 'result'; releaseWake(); hideEta(); raidView.finish(s, run); return; }   // 방어전(raidview.js) — 플레이 기록 · 별 · 진행에는 넣지 않는다
   logRun(s);
   mode = 'result';
   releaseWake();
@@ -3272,6 +3321,7 @@ function finish() {
   const newStars = paid ? Math.max(0, stars - prevStars) : 0;
   coins += newStars * 20;
   data.coins += coins;
+  if (paid) recordSettle(data, coins);   // 밤 행렬 값의 기준 B(최근 정산 다섯 — guard.js)
   const before = new Set(HERO_IDS.filter((id) => ownedHero(id)));
   if (!paid) { /* 이미 정산된 판 */ }
   else if (won) {
@@ -3299,7 +3349,8 @@ function finish() {
   // 진행으로 새 영웅이 합류했는지
   for (const id of heroesEarned(data.maxL, totalStars(data))) if (!data.heroes.lv[id]) data.heroes.lv[id] = 1;
   const newMates = joinByProgress(data).filter((id) => !HERO_IDS.includes(id));   // 옛 영웅 셋은 '새 대장 합류' 줄로   // 단계 3: 동료 아홉의 합류(Lv1 · 1성). 고개 길 여섯의 합류 장면은 결과 화면 뒤에 나온다(story.playAfter — 단계 2)
-  data.pets.slots = Math.max(data.pets.slots | 0, slotFloor(data));   // 2회차 장 끝에 열리는 지원 칸(먼저 닿는 쪽 — 코인으로 산 칸은 그대로)
+  data.pets.slots = Math.max(data.pets.slots | 0, slotFloor(data));
+  syncRaid(data);   // 새 경보(L5k가 열림) · 수비대 결성 · 지나간 행렬   // 2회차 장 끝에 열리는 지원 칸(먼저 닿는 쪽 — 코인으로 산 칸은 그대로)
   if (!data.deck.lead) setLead(data, LEAD_IDS.find((id) => ownedHero(id)) || '');
   const joined = HERO_IDS.filter((id) => ownedHero(id) && !before.has(id));
   // 모은 별로 새로 열린 탄종(한 번만 알린다)
@@ -3821,6 +3872,8 @@ for (const b of document.querySelectorAll('[data-back]')) {
     if (to === 'set') { mode = 'set'; renderSet(); show('scrSet'); return; }
     if (to === 'levels') { mode = 'levels'; renderLevels(); show('scrLevels'); return; }   // 지난 이야기 · 주민 명부 → 본부
     if (to === 'card') { heroPickFromCard = false; backToCard(); return; }
+    if (to === 'raid') { raidView.showSheet(); return; }   // 막사 → 방어 시트
+    if (to === 'raidres') { raidView.showResult(); return; }   // 막사 → 방어전 결과
     goTitle();
   });
 }
@@ -3844,6 +3897,7 @@ on('pResume', () => { sfx.click(); resume(); });
 /* 처음부터 다시(일시정지): 카드 없이 바로. 첫 게이트를 지난 뒤면 진 판으로 센다(3번이면 지원) — 그 전에는 공짜 */
 function restartRun(opts = {}) {
   if (!lv) return;
+  if (isRaid()) { raidView.restart(); return; }
   if (isEndless()) {
     // 무한모드: 지금 판을 정산(모은 코인을 받는다)하고 새 판
     if (s && s.endless && run) { const got = settleEndless(s, run.id); if (got.paid) logRun(s, true); if (got.coins > 0) toast(`코인 +${got.coins}`, 1400); }
@@ -3865,6 +3919,7 @@ on('pHelp', () => restartRun({ support: Number($('pHelp').dataset.n) || 0 }));
 on('pSet', () => { sfx.click(); mode = 'set'; $('setBack').dataset.back = 'pause'; renderSet(); show('scrSet'); armHistory(); });
 on('pSaveQuit', () => {
   sfx.click();
+  if (isRaid()) { toast('행렬은 아직 마을 앞에 있어요', 2000); goTitle(); return; }
   saveRunNow();
   toast(storageMode() === 'ok' ? '저장했어요. 타이틀에서 이어 할 수 있어요.' : '저장이 꺼져 있어서 이 창을 닫으면 사라져요', 2600);
   goTitle();

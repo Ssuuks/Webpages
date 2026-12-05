@@ -1685,6 +1685,7 @@ export function createRenderer(cvs) {
           if (time - cureT > 0.35 || e.boss) { cureT = time; float(e.x, 1.8, e.z, '+' + cureSum, '#FFE4EF', { out: '#B03C70', life: 0.8, vz: q.vz }); part(e.x, 1.2, e.z, 0, 2, q.vz || 0, 0.7, '#FF8FB8', 1, 0, 'heart'); cureSum = 0; if (!lowFx()) fx('rescue', e.x, 0, e.z, 0.6); }   // 94절: 사람으로 돌아온 이가 분대로 달려가 합류(분홍 빛 · 하트)
           break;
         case 'field': ring(q.x, q.z, 0.4, R + 1.2, 0.5, '#FF8FB8', { follow: 'sq', thick: 2 }); break;
+        case 'rwall': ring(e.x, e.z, 0.3, R + 0.8, 0.4, '#C9A46A', { thick: e.left ? 2 : 3 }); if (!e.left) burst(e.x, 0.6, e.z, 8, '#A8865A', 3, 3, 0.45); break;   // 방어전 공병조 바리케이드(단계 5): 앞의 손실을 받을 때 모래빛 고리, 무너지면 흙먼지
         case 'splash':
           // 작렬탄: 실제 둘레(e.r)만큼의 작은 고리(초당 12번까지만 그린다). 블랙홀(34절 전설)이면 바깥에서 안으로 말려 드는 보라 고리
           if (time - splashT > 0.08) { splashT = time; ring(e.x, e.z, 0.15, e.r, 0.18, '#FFB347'); burst(e.x, 0.6, e.z, 3, FX_COL.boom, 2.5, 2.5, 0.3); if (e.pull) ring(e.x, e.z, e.pull, 0.2, 0.3, '#B26BFF', { thick: 2 }); }

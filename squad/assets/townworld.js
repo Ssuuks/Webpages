@@ -29,6 +29,7 @@ export const NODES = {
   pw: [224, 612], r1: [184, 598], r2: [148, 580], r3: [106, 516], r4: [86, 458], a1: [236, 504], a2: [176, 494],
   r5: [172, 666], r6: [136, 720], r7: [104, 776], d1: [214, 814], d2: [180, 842],
   y1: [440, 600], y2: [492, 600],
+  g1: [330, 868],   // 수비대 막사 문(단계 5)
 };
 /* 길: 지나는 마디, 너비, 종류(main 큰길 · lane 골목길 · alley 샛길), 생기는 단계 */
 export const ROADS = [
@@ -41,6 +42,7 @@ export const ROADS = [
   { a: ['m4', 'a1', 'a2', 'r3'], w: 7, kind: 'alley', from: 0 },
   { a: ['m5', 'n1', 'e4'], w: 7, kind: 'alley', from: 2 },
   { a: ['e2', 'y1', 'y2'], w: 8, kind: 'alley', from: 0 },
+  { a: ['m1', 'g1'], w: 8, kind: 'alley', from: 0 },   // 성문 옆 수비대 막사(단계 5)
 ];
 /* 광장(모양은 타원 + 굽을 때 흔들림) */
 export const PLAZA = { x: 272, y: 608, rx: 66, ry: 40 };
@@ -61,6 +63,7 @@ export const SPOTS = {
   armory: { x: 480, y: 812, door: 'w4' },
   lodge: { x: 128, y: 570, door: 'r2' },
   depot: { x: 168, y: 840, door: 'd2' },
+  guard: { x: 382, y: 864, door: 'g1' },   // 수비대 막사(단계 5): 성문 옆 — 밤 행렬이 오는 쪽
 };
 /* 단계마다 모습: [그림, dx, dy, 배율, 뒤집기] — 첫째가 몸채. 'p:'로 시작하면 코드 도트(townprops.js), 아니면 AI 아틀라스 */
 const P = (s, dx = 0, dy = 0, k = 1, flip = 0) => [s, dx, dy, k, flip];
@@ -90,6 +93,12 @@ export const LOOKS = {
     [P('stallR', -10, 0, 1.0), P('p:sacks', 40, 4), P('crates', -52, 4, 0.8), P('p:barrel', 54, -6)],
     [P('post', 0, 0, 0.82), P('crates', 50, 6, 0.75), P('p:sacks', -50, 6)],
     [P('post', 0, 0, 0.9), P('crates', 54, 6, 0.8), P('chest', -54, 6, 0.75), P('crate', 62, -6, 0.6)],
+  ],
+  guard: [
+    [P('p:tentG', 0, 0, 1.6), P('sandbag', -46, 4, 0.5), P('p:towerW', 42, 0, 1.0)],
+    [P('p:hut2', 0, 0, 1.55), P('sandbag', -52, 4, 0.55), P('p:towerW', 48, 0, 1.1)],
+    [P('p:cottage2', 0, 0, 1.45), P('sandbag', -56, 4, 0.6), P('p:towerS', 52, 0, 1.1), P('p:searchlight', 62, 2)],
+    [P('p:cottage2', 0, 0, 1.55), P('sandbag', -58, 4, 0.62), P('p:towerS', 56, 0, 1.2), P('p:searchlight', 68, 2), P('p:barrel', -30, 8)],
   ],
   lodge: [
     [P('p:tentS', -14, 0, 1.5), P('p:tent', 34, -6, 1.1)],
@@ -163,7 +172,7 @@ export const PLACES = [
   { s: 'p:signpost', x: 330, y: 924, to: 1 },
   // 피난 캠프: 빈자리를 메운 천막 · 화덕 · 고물 더미(사람이 몰려 사는 느낌)
   { s: 'p:tentS', x: 130, y: 380, to: 0 }, { s: 'p:tent', x: 420, y: 340, to: 0, flip: 1 }, { s: 'p:tent', x: 160, y: 566, to: 0 },
-  { s: 'p:tentS', x: 470, y: 724, to: 0, flip: 1 }, { s: 'p:tent', x: 352, y: 862, to: 0 }, { s: 'p:tentS', x: 92, y: 760, to: 0 },
+  { s: 'p:tentS', x: 470, y: 724, to: 0, flip: 1 }, { s: 'p:tent', x: 226, y: 878, to: 0 }, { s: 'p:tentS', x: 92, y: 760, to: 0 },
   { s: 'p:fireRing', x: 430, y: 372, to: 0, flat: 1 }, { s: 'p:pot', x: 436, y: 370, to: 0 }, { s: 'p:pot2', x: 106, y: 600, to: 0 },
   { s: 'p:laundry1', x: 196, y: 404, to: 0 }, { s: 'p:cartW', x: 474, y: 470, to: 0, flip: 1 }, { s: 'p:sacks', x: 452, y: 478, to: 0 },
   { s: 'sandbag', x: 86, y: 322, k: 0.6, to: 0 }, { s: 'sandbag', x: 478, y: 310, k: 0.6, flip: 1, to: 0 }, { s: 'p:wreck', x: 524, y: 520, to: 0 },
