@@ -126,46 +126,55 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
   background: #FFD84A; box-shadow: inset -3px -3px 0 #D08A12, 0 0 0 2px #3A2306;
 }
 
-/* 마을(첫 화면) — 모래 고개 마을 땅 위에 건물 일곱 칸, 아래 띠에 이어하기 · 출격 · 무한모드 */
-#scrTown { justify-content: flex-start; gap: 8px; background: #3A2A4A; padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-#townBg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; image-rendering: crisp-edges; z-index: -1; pointer-events: none; }
-.town-head { width: min(420px, 100%); display: grid; gap: 5px; justify-items: center; }
-.town-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.logo-s { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; display: flex; gap: 6px; align-items: baseline; text-shadow: 0 3px 0 var(--edge), 2px 0 0 var(--edge), -2px 0 0 var(--edge), 0 -2px 0 var(--edge); }
+/* 마을(첫 화면) — 화면 가득 둘러보는 마을(캔버스는 뒤, 굴리는 판 #townWorld가 그 위) · 위에 자원 · 단계 · 주민, 아래 띠에 이어하기 · 출격 · 메뉴 */
+#scrTown { justify-content: space-between; padding: 0; overflow: hidden; background: linear-gradient(#2E2452, #3A2A4A); }
+#scrTown[data-phase="day"] { background: linear-gradient(#4E78AA, #3C4C64); }
+#scrTown[data-phase="dusk"] { background: linear-gradient(#3E2C66, #4A3046); }
+#scrTown[data-phase="night"] { background: linear-gradient(#0E0B22, #1A1632); }
+#scrTown[data-phase="dawn"] { background: linear-gradient(#5A5C94, #4A4462); }
+.town-head { position: relative; z-index: 2; width: 100%; display: grid; gap: 4px; justify-items: center; pointer-events: none; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 14px max(12px, env(safe-area-inset-left)); background: linear-gradient(rgba(14, 10, 26, 0.72), rgba(14, 10, 26, 0.38) 70%, rgba(14, 10, 26, 0)); }
+.town-head > * { pointer-events: auto; }
+.town-top { width: min(420px, 100%); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.logo-s { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1; display: flex; gap: 5px; align-items: baseline; text-shadow: 0 3px 0 var(--edge), 2px 0 0 var(--edge), -2px 0 0 var(--edge), 0 -2px 0 var(--edge); }
 .logo-s .l1 { color: #FFFFFF; }
 .logo-s .l2 { color: var(--amber); transform: rotate(-4deg); display: inline-block; }
-.town-res { display: flex; align-items: center; gap: 8px; font-size: 14px; background: rgba(14, 10, 26, 0.66); border-radius: 999px; padding: 4px 12px; }
+.town-res { display: flex; align-items: center; gap: 8px; font-size: 14px; background: rgba(14, 10, 26, 0.7); border-radius: 999px; padding: 4px 12px; }
 .town-res .star-chip { color: #FFD84A; font-variant-numeric: tabular-nums; }
-.town-head .tag { margin: 0; font-size: 12px; padding: 3px 12px; }
+.town-head .tag { display: none; }
 .town-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .town-chip { font: 700 12px var(--body); padding: 3px 10px; border-radius: 999px; background: rgba(14, 10, 26, 0.66); }
 .town-chip.stage { color: var(--amber); font-family: var(--display); font-weight: 400; font-size: 14px; }
-.town-next { font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; background: rgba(14, 10, 26, 0.5); border-radius: 999px; padding: 2px 10px; }
-.town-grid { width: min(420px, 100%); flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 138px)); align-content: center; gap: 8px; }
-.bld { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1px; min-height: 0; padding: 4px 2px 6px; border-radius: 14px; background: rgba(42, 34, 68, 0.84); border: 3px solid var(--edge); box-shadow: 0 3px 0 var(--edge); overflow: hidden; transition: transform 0.06s ease, box-shadow 0.06s ease; }
-button.bld:active { transform: translateY(3px); box-shadow: 0 0 0 var(--edge); }
-.bld-art { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
-.bld-art canvas { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; image-rendering: pixelated; image-rendering: crisp-edges; }
-.bld-name { font-family: var(--display); font-weight: 400; font-size: 15px; line-height: 1.1; text-shadow: 0 2px 0 var(--edge); }
-.bld-sub { font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--muted); text-align: center; }
-.bld.locked { opacity: 0.55; cursor: default; }
-.bld.lot { background: transparent; border: 3px dashed rgba(255, 246, 232, 0.28); box-shadow: none; }
-.bld.lot .bld-sub { color: rgba(255, 246, 232, 0.7); }
+.town-next { font-size: 11.5px; font-weight: 600; color: #E8DCF0; text-align: center; background: rgba(14, 10, 26, 0.5); border-radius: 999px; padding: 2px 10px; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6); }
+.town-world { position: absolute; inset: 0; z-index: 1; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
+.town-world::-webkit-scrollbar { display: none; }
+.tw-wrap { position: relative; flex: none; }
+.tw-canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.tw-spots { position: absolute; inset: 0; pointer-events: none; }
+.tw-spot { position: absolute; pointer-events: auto; background: transparent; border: 0; padding: 0; border-radius: 16px; touch-action: pan-x pan-y; -webkit-tap-highlight-color: transparent; }
+.tw-spot:active, .tw-spot:focus-visible { background: rgba(255, 236, 190, 0.14); outline: 2px dashed rgba(255, 216, 74, 0.8); outline-offset: -2px; }
+/* 이름표: 검은 상자 대신 나무 팻말 느낌의 작은 띠(건물 위에 떠 있고 누르는 자리는 그림과 따로) */
+.tw-tag { position: absolute; left: 50%; top: 0; transform: translate(calc(-50% + var(--dx, 0px)), -100%); display: flex; flex-direction: column; align-items: center; white-space: nowrap; background: linear-gradient(rgba(74, 48, 30, 0.9), rgba(52, 32, 22, 0.9)); border-radius: 6px; padding: 1px 7px 2px; pointer-events: none; box-shadow: 0 1px 0 rgba(255, 220, 160, 0.25) inset, 0 2px 3px rgba(0, 0, 0, 0.4); }
+.tw-name { font-family: var(--display); font-weight: 400; font-size: 12px; line-height: 1.1; color: #FFF0D2; text-shadow: 0 1px 0 #2A1608; }
+.tw-sub { font: 600 9.5px/1.1 var(--body); color: #E8C99A; }
+.tw-tag .nudge { top: -6px; right: -6px; width: 11px; height: 11px; }
+.tw-spot.locked { cursor: default; }
+.tw-spot.locked .tw-tag { opacity: 0.7; filter: grayscale(0.6); }
 .nudge { position: absolute; top: 5px; right: 5px; width: 13px; height: 13px; border-radius: 50%; background: #FF5D5D; box-shadow: 0 0 0 2px var(--edge); animation: nudge 1.4s ease-in-out infinite; pointer-events: none; }
 .btn .nudge { top: -5px; right: -5px; }
 @keyframes nudge { 50% { transform: scale(1.25); } }
-.town-strip { width: min(420px, 100%); background: rgba(20, 14, 38, 0.74); border: 3px solid var(--edge); border-radius: 18px; padding: 10px; gap: 8px; }
-.town-strip .btn.primary { min-height: 56px; font-size: 26px; }
-.town-strip .btn.endless { min-height: 46px; font-size: 18px; }
-.town-foot .btn { min-height: 40px; font-size: 14px; }
+.town-strip { position: relative; z-index: 2; width: min(420px, calc(100% - 20px)); margin: 0 auto max(10px, env(safe-area-inset-bottom)); background: rgba(20, 14, 38, 0.8); border: 3px solid var(--edge); border-radius: 18px; padding: 9px; gap: 7px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+.town-strip .btn.primary { min-height: 54px; font-size: 25px; }
+.town-strip .btn.endless { min-height: 44px; font-size: 18px; }
+.town-foot .btn { min-height: 38px; font-size: 14px; white-space: nowrap; }
 .town-foot .btn small, .town-foot .btn span { font-family: var(--body); font-size: 12px; }
 @media (max-height: 700px) {
-  .logo-s { font-size: 26px; }
-  .town-head { gap: 3px; }
-  .bld-name { font-size: 14px; }
-  .town-strip { padding: 8px; gap: 6px; }
-  .town-strip .btn.primary { min-height: 50px; font-size: 24px; }
-  .town-strip .btn.endless { min-height: 40px; }
+  .logo-s { font-size: 21px; }
+  .town-head { gap: 3px; padding-bottom: 10px; }
+  .town-next { display: none; }
+  .town-strip { padding: 7px; gap: 5px; }
+  .town-strip .btn.primary { min-height: 48px; font-size: 23px; }
+  .town-strip .btn.endless { min-height: 38px; }
+  .town-foot .btn { min-height: 34px; }
 }
 .logo { margin-top: 5vh; text-align: center; line-height: 0.95; }
 .logo .l1, .logo .l2 { display: block; font-family: var(--display); font-weight: 400; }
@@ -678,7 +687,6 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <div id="infoPop" hidden role="dialog" aria-modal="true" aria-labelledby="infoHead"><div class="info-card"><b id="infoHead"></b><div id="infoBody"></div><button id="infoOk" class="btn small">닫기</button></div></div>
 
 <section id="scrTown" class="screen" hidden data-tier="tent">
-  <canvas id="townBg" aria-hidden="true"></canvas>
   <header class="town-head">
     <div class="town-top">
       <h1 class="logo-s"><span class="l1">숫자부대</span><span class="l2">돌격</span></h1>
@@ -688,7 +696,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div class="town-chips"><b class="town-chip stage" id="townStage"></b><span class="town-chip" id="townPop"></span><span class="town-chip" id="townDay"></span></div>
     <p class="town-next" id="townNext"></p>
   </header>
-  <div class="town-grid" id="townGrid" role="group" aria-label="마을 건물"></div>
+  <div class="town-world" id="townWorld"></div>
   <div class="menu town-strip">
     <button id="storeChip" hidden>저장 꺼짐 · 눌러서 확인</button>
     <div id="resumeCard" hidden>

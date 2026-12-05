@@ -1,4 +1,4 @@
-/* node --test squad/tests/town.mjs — 마을 껍데기(PLAN.md 단계 1): 주민 · 마을 단계 · 다음 단계 · 점 · 저장 */
+/* node --test squad/tests/town.mjs — 마을(PLAN.md 단계 1 · 1.5): 주민 · 마을 단계 · 다음 단계 · 점 · 저장 · 장면 표 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -112,7 +112,7 @@ test('판 규칙은 그대로다 — core.js는 마을을 모르고, sw.js VERSI
   const patch = fs.readFileSync(new URL('../assets/patch.js', import.meta.url), 'utf8');
   const v = /VERSION = 'squad-v([\d.]+)'/.exec(sw)[1];
   assert.equal(/ver: '([\d.]+)'/.exec(patch)[1], v);
-  for (const f of ['./assets/town.js', './assets/townview.js', './assets/pix/town.js']) assert.ok(sw.includes(f), f + '는 SHELL에 있다');
+  for (const f of ['./assets/town.js', './assets/townview.js', './assets/pix/town.js', './assets/townworld.js', './assets/townart.js', './assets/pix/townprops.js', './assets/town/atlas.webp']) assert.ok(sw.includes(f), f + '는 SHELL에 있다');
 });
 
 test('새 일 점: 살 수 있는 강화 · 합류 영웅 · 알', () => {
@@ -145,4 +145,112 @@ test('upgState · heroLimitOf는 main.js가 쓰던 값을 그대로 낸다', () 
   const h = T.heroLimitOf(d);
   assert.ok(h.cap <= h.max);
   assert.equal(T.upgState(cleared(1), 'start').stage, 2);
+});
+
+/* ---------- 마을 장면(단계 1.5 — townworld.js · townart.js) ---------- */
+import * as W from '../assets/townworld.js';
+import { SPRITES, ATLAS_W, ATLAS_H, ATLAS_SRC } from '../assets/townart.js';
+import { PROPS, propRaster } from '../assets/pix/townprops.js';
+
+test('마을의 때: 첫날은 낮, 출격마다 낮 → 노을 → 밤 → 새벽 → 낮', () => {
+  const d = S.defaults();
+  const ids = [];
+  for (let i = 0; i < 5; i++) { ids.push(T.dayPhase(d).id); T.bumpDay(d); }
+  assert.deepEqual(ids, ['day', 'dusk', 'night', 'dawn', 'day']);
+  for (const p of T.DAY_PHASES) assert.ok(W.PHASE_LOOK[p.id], p.id + '의 색이 있다');
+});
+
+/* 그림 이름: 'p:'는 코드 도트(townprops.js), 아니면 AI 아틀라스 */
+function checkSprite(s, where) {
+  if (s.startsWith('p:')) {
+    const n = s.slice(2);
+    assert.ok(PROPS[n], `${where}: ${n}는 코드 도트에 있다`);
+    return;
+  }
+  const r = SPRITES[s];
+  assert.ok(r, `${where}: ${s}는 아틀라스에 있다`);
+  assert.ok(r[0] >= 0 && r[1] >= 0 && r[0] + r[2] <= ATLAS_W && r[1] + r[3] <= ATLAS_H && r[4] > 0 && r[5] > 0, s + ' 칸이 바르다');
+}
+
+test('장면: 건물 일곱 모두 자리 · 문 · 네 단계 모습이 있고, 누르는 자리는 그림과 따로 세계 안에 있다', () => {
+  assert.deepEqual(W.TIER_ORDER, T.TOWN_STAGES.slice(1).map((s) => s.tier), '단계 순서가 town.js와 같다');
+  for (const b of T.BUILDINGS) {
+    const sp = W.SPOTS[b.id];
+    assert.ok(sp && W.NODES[sp.door], b.id + ' 자리와 문 마디');
+    assert.equal(W.LOOKS[b.id].length, 4, b.id + ' 네 단계');
+    for (let t = 0; t < 4; t++) {
+      for (const p of W.lookOf(b.id, t)) checkSprite(p[0], `${b.id} ${t}단계`);
+      const bx = W.boxOf(b.id, t), h = W.hitOf(b.id, t);
+      assert.ok(bx.x >= -4 && bx.x + bx.w <= W.WORLD_W + 4 && bx.y >= 0 && bx.y + bx.h <= W.WORLD_H, `${b.id} ${t}단계는 세계 안`);
+      assert.ok(h.w >= 40 && h.h >= 30, `${b.id} ${t}단계 누르는 자리는 손가락만 하다(${Math.round(h.w)}×${Math.round(h.h)})`);
+    }
+  }
+  // 건물 크기가 다 같지 않다(본부가 가장 크다)
+  for (let t = 1; t < 4; t++) {
+    const area = (id) => { const bx = W.boxOf(id, t); return bx.w * bx.h; };
+    assert.ok(T.BUILDINGS.every((b) => b.id === 'hq' || area('hq') >= area(b.id)), `${t}단계: 본부가 가장 크다`);
+  }
+  const img = new URL('../' + ATLAS_SRC.replace('./', ''), import.meta.url);
+  const buf = fs.readFileSync(img);
+  assert.equal(buf.toString('ascii', 0, 4) + buf.toString('ascii', 8, 12), 'RIFFWEBP', 'atlas.webp가 있다');
+  assert.ok(buf.length < 700 * 1024, `아틀라스는 700KB 아래(${Math.round(buf.length / 1024)}KB)`);
+});
+
+test('장면: 풍경 · 집 · 광장 · 사람이 쓰는 그림은 모두 있다(코드 도트는 그려진다)', () => {
+  for (const o of W.PLACES) checkSprite(o.s, `놓을 것 ${o.s}@${o.x},${o.y}`);
+  for (const row of W.HOUSE_LOOK) for (const s of row) checkSprite(s, '집');
+  for (const c of W.CENTER) if (c.s) checkSprite(c.s, '광장 가운데');
+  for (const [f, b] of W.FOLK) { checkSprite(f, '주민'); if (b) checkSprite(b, '주민'); }
+  for (const r of W.ROLES) { checkSprite(r.kind[0], r.id); if (r.kind[1]) checkSprite(r.kind[1], r.id); }
+  for (const n of W.PROP_NAMES) {
+    const R = propRaster(n);
+    assert.ok(R && R.w > 0 && R.h > 0 && R.w <= 140 && R.h <= 140, n + ' 크기');
+    assert.ok(R.a.some(Boolean), n + '는 빈 그림이 아니다');
+    for (const c of R.a) if (c) { assert.match(c, /^#[0-9A-Fa-f]{6}$/, n + ' 색'); break; }
+  }
+});
+
+test('장면: 단계마다 길이 이어져 있고, 사람이 가는 자리(일터 · 집 문 · 건물 문)는 모두 걸어서 닿는다', () => {
+  for (let t = 0; t < 4; t++) {
+    const G = W.graphOf(t);
+    const reach = (n, what) => assert.ok(W.route(G, 'gate', n), `${t}단계: ${what}(${n})에 닿는다`);
+    for (const [id, s] of Object.entries(W.STATIONS)) if (W.tierOk(s, t)) reach(s.node, id);
+    for (const b of T.BUILDINGS) reach(W.SPOTS[b.id].door, b.id + ' 문');
+    for (const h of W.HOUSES) reach(W.doorOf(h).node, `집 ${h.x},${h.y}`);
+    // 일 · 동료가 고르는 자리는 STATIONS에 있다
+    for (const r of W.ROLES) for (const k of Object.keys(r.st)) assert.ok(W.STATIONS[k], `${r.id}: ${k}`);
+    for (const [id, m] of Object.entries(W.MATES)) for (const k of Object.keys(m.st)) assert.ok(k === 'house' || W.STATIONS[k], `${id}: ${k}`);
+    for (const k of Object.keys(W.FOLK_ST)) assert.ok(k === 'house' || W.STATIONS[k], `주민: ${k}`);
+  }
+  // 위로 올라갈수록 길이 늘거나 같다(마을이 커진다)
+  const roads = (t) => W.ROADS.filter((r) => W.tierOk(r, t)).length;
+  assert.ok(roads(0) <= roads(1) && roads(1) <= roads(2) && roads(2) <= roads(3));
+  // 동료 셋은 모두 자리가 있다
+  for (const id of ['mungchi', 'bori', 'nabi']) assert.ok(W.MATES[id], id);
+});
+
+test('장면: 네 단계는 모습이 다르다 — 담 · 건물 · 땅이 바뀐다', () => {
+  for (const b of T.BUILDINGS) {
+    const sig = [0, 1, 2, 3].map((t) => W.lookOf(b.id, t).map((p) => p[0]).join(','));
+    assert.ok(new Set(sig).size >= 3, `${b.id}: 단계마다 모습이 바뀐다`);
+  }
+  const placesAt = (t) => W.PLACES.filter((o) => W.tierOk(o, t)).map((o) => o.s + o.x + ',' + o.y).join('|');
+  assert.notEqual(placesAt(0), placesAt(3));
+  assert.notDeepEqual(W.HOUSE_LOOK[0], W.HOUSE_LOOK[3]);
+});
+
+test('장면: 주민 수는 2~MAX_FOLK, 땅은 같은 단계 · 때면 늘 같은 그림이고 빈 곳이 없다', () => {
+  assert.equal(W.folkCount(0), 2);
+  assert.equal(W.folkCount(840), W.MAX_FOLK);
+  assert.ok(W.folkCount(300) > W.folkCount(100));
+  const a = W.bakeGround(2, 'night'), b = W.bakeGround(2, 'night');
+  assert.equal(a.data.length, W.WORLD_W * W.WORLD_H * 4);
+  assert.ok(Buffer.from(a.data).equals(Buffer.from(b.data)), '같은 단계 · 때의 땅은 같다');
+  for (let t = 0; t < 4; t++) for (const p of Object.keys(W.PHASE_LOOK)) {
+    const g = W.bakeGround(t, p);
+    let holes = 0;
+    for (let i = 3; i < g.data.length; i += 4 * 97) if (g.data[i] !== 255) holes++;
+    assert.equal(holes, 0, `${t} ${p}: 땅에 빈 곳이 없다`);
+  }
+  assert.notDeepEqual(Buffer.from(W.bakeGround(0, 'day').data), Buffer.from(W.bakeGround(3, 'day').data), '천막과 강철의 땅이 다르다');
 });

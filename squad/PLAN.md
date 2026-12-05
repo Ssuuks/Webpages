@@ -29,7 +29,7 @@
 | 저장 | `assets/store.js` — `defaults` 10(`heroes` 23 · `pets` 39 · `town` 끝), `normalize` 129(맨 끝에 `town`), `load` 213, `save` 228, `heroLvOf` 105, `endlessUnlocks` 73, `capStage` 308 · `heroMaxAt` 314 |
 | 화면 | `index.html` `section#scr*`(680~935: **`scrTown`(허브, 예전 `scrTitle`)** · `scrLevels` · `scrHero` · `scrUpg` · `scrPet` · `scrResult` · `scrEnding` …), `main.js` `show()` 328 · `goTitle` 344 · `renderTitle` 383(→ `townView.render`) · `openBuilding` 438 · `renderUpg` 1094 · `fillCard` 1387 · `begin` 2629(`bumpDay`) · `finish` 3539(구조 줄) |
 | 정산 · 보상 | `main.js` 캠페인 `settleIfOver` 220, 원정 `settleEndless` 2004, 첫 엔딩 알 `openEnding` 1001, 펫 열림 `petOpen` 679 · `endlessOpen` 1794 |
-| 마을 | `assets/town.js`(DOM 없는 셈: `rescueOf` · `townPop` · `townStage` · `nextStage` · `townDots` · `BUILDINGS` · `upgState` · `heroLimitOf` · `bumpDay`), `assets/townview.js`(DOM 그림 · `createTownView` · `rescueLine` · 쉬는 틈 `prebake`), `assets/pix/town.js`(건물 · 땅 도트: `buildingRaster` · `lotRaster` · `sceneRaster`) |
+| 마을 | `assets/town.js`(DOM 없는 셈: `rescueOf` · `townPop` · `townStage` · `nextStage` · `townDots` · `BUILDINGS` · `upgState` · `heroLimitOf` · `bumpDay` · `dayPhase`), `assets/townview.js`(이름표 글 · 점 · `createTownView` · `rescueLine`), `assets/townworld.js`(장면: `SPOTS` · `LOOKS` · `DECOR` · `CENTER` · `FOLK` · `bakeGround` · `createTownWorld` — 주민 걷기 · 때 · 불빛), `assets/townart.js` + `assets/town/atlas.webp`(`tools/townart.py`가 `art-src/town/*.webp`에서 오려 만든다 — 손으로 고치지 않는다), `assets/pix/town.js`(그림을 못 불러올 때의 건물 도트 `buildingRaster`) |
 | 시험 | `node --test squad/tests/*.mjs`(Node 22는 폴더를 모듈로 읽어 실패 — 파일 글로브) — `town.mjs`(마을 · 구조 · 저장), `run.mjs`(규칙 · 저장 · 봇), `endgame.mjs`(해시 고정값 · 원정), `learn.mjs`(2회차 배움), `bosses.mjs` · `heroines.mjs` · `art.mjs` · `skins.mjs` · `sound.mjs` |
 | 측정 | `tools/bench.mjs`(레벨 승률) · `petbench.mjs`(펫 세기) · `endless.mjs`(원정 도달 구간) · `caltable.mjs` · `cyctable.mjs`(보정 표) · `benchlib.mjs`(워커 · 봇) |
 
@@ -58,6 +58,23 @@
 - **저장**: `town: { day }`(출격 날짜)만. 주민 수는 셈한다.
 - **시험** `tests/town.mjs`: 1회차 다 구하면 840명 · 별 1로만 672명, `townStage`가 `capStage`와 같다, 옛 저장을 열면 그만큼의 마을이 선다.
 - **끝**: 모든 지금 화면에 마을에서 닿는다. 해시 시험 통과.
+
+### 3.1.5 단계 1.5 — 둘러보는 마을 장면(사용자 요청 · 컨셉 아트) — ✅ 완료(v2.82.0)
+
+- **한 것**: 카드 칸을 걷어 내고 세로로 굴리는 마을 장면(`townworld.js`). 건물 일곱은 자리가 정해져 있고 마을 단계마다 모습이 바뀐다. 장식(가로등 · 나무 · 성문 · 감시탑 · 노점)이 단계마다 늘고, 광장 가운데는 모닥불 → 곰 인형 → 왕관 곰 동상 → 분수. 주민 도트는 주민 수만큼(2~12) 광장 · 건물 앞을 오가고, 누르면 한 마디. 때는 출격 날짜(`dayPhase`: 낮 → 노을 → 밤 → 새벽)로 바뀌고 노을 · 밤엔 가로등 · 창이 켜진다. 새 저장 필드는 없다.
+- **그림**: 사용자가 다른 AI로 그린 시트(`art-src/town/`)를 `tools/townart.py`가 오린다(배경 흘려 지우기 → 덩어리 고르기 → 테 깎기 → 줄여 한 장). 땅 · 하늘 · 광장 · 길은 코드로 굽는다. 그림을 못 불러오면 옛 건물 도트로 그린다.
+- **임시로 메운 곳(그림이 오면 `SPEC` · `LOOKS`만 고친다)**: 네 단계 시트가 있는 건물은 본부 · 대장간 · 무전탑 · 무기고(연구소 시트)뿐. 훈련소(비계 → 성채) · 보급창(노점 → 우체국) · 동료 숙소(낡은 집 하나를 키운다)는 단일 그림을 키우고 소품을 더한다. 주민은 한 장짜리(걷는 동작 없음 — 위아래로 통통 튄다).
+- **뒤로 미룬 것**: 동료 9명의 마을 도트 · 이름 있는 대사(단계 2~3), 수비 모드 성문 · 성벽(단계 5), 시장 · 의뢰 게시판(단계 7~8).
+
+### 3.1.6 단계 1.6 — 살아 있는 생존자 기지(사용자 요청 · 재설계) — ✅ 완료(v2.82.0)
+
+- **왜 다시 했나**: 1.5는 건물이 광장 둘레에 방사형으로 서고 사이가 비어 '건물 메뉴를 펼쳐 놓은' 느낌이었다 — 주민은 장식처럼 떠돌고 단계는 색만 바뀌었다. 기준을 '건물 중심'에서 '생활 공간 중심'으로 바꿨다.
+- **공간**: 세계 560×1000(+하늘). 가운데 본부 언덕(단 + 앞 절벽 · 계단) → 광장(게시판 · 우물 · 장터 · 모닥불/동상) → 생활 구역(서쪽 숙소 · 집 · 빨랫줄 · 텃밭 · 연못, 동쪽 훈련장 · 대장간 · 무기고, 남서쪽 보급창) → 바깥(담 · 망루 · 성문 · 출격로 · 담 밖 전쟁 흔적). 길은 마디 그래프(`NODES` · `ROADS`)를 캣멀-롬으로 굽혀 그리고, 골목은 단계가 오르면 난다. 소품은 코드 도트(`pix/townprops.js` — 집 · 천막 · 장작 · 수레 · 빨랫줄 · 우물 · 게시판 · 허수아비 · 담 · 망루 · 철조망 등)와 아틀라스 그림을 섞는다.
+- **사람**: 역할(대장장이 · 훈련병 · 통신병 · 경비 · 짐꾼 · 상인)은 일터(`STATIONS`)를 골라 길을 따라 걸어가서(다익스트라) 그 자리의 몸짓(망치질 · 허수아비 치기 · 겨누기 · 읽기 · 이야기 · 앉기 · 지키기 · 집에 들어가기)을 한다. 동료(가진 영웅)는 이름표를 달고 저마다의 자리로. 주민 수 = 2 + 주민/60(최대 14). 밤 · 노을엔 담 밖에 좀비가 어슬렁거린다. 누르면 한 마디.
+- **단계가 구조로 다르다**: 피난 캠프(천막 · 끊긴 발자국 길 · 바리케이드 · 모닥불) → 고갯마을(나무집 · 흙길 · 목책 · 나무 망루 · 장터 하나) → 고갯읍(돌집 · 돌 큰길 · 돌 광장 · 장터 둘 · 돌담 · 철조망) → 고갯성(성벽 · 탑 · 탐조등 · 분수 광장 · 모든 길이 돌).
+- **화면**: 마을이 화면을 가득 채우고(캔버스는 뒤 · 굴리는 판 `#townWorld`가 위), 위에 자원 · 단계 · 주민, 아래 띠에 출격 · 메뉴가 떠 있다. 손가락은 판이 스스로 굴리고 마우스는 끌어서. 누르는 자리(`hitOf`, 최소 56×48)는 그림과 따로. 이름표는 검은 상자 대신 작은 나무 팻말.
+- **시험**(`tests/town.mjs`): 쓰는 그림이 모두 있다, 단계마다 일터 · 집 문 · 건물 문이 걸어서 닿는다, 단계마다 건물 모습이 바뀐다, 본부가 가장 크다, 땅은 같은 단계 · 때면 같고 빈 곳이 없다.
+- **더 좋아지려면(그림)**: 훈련소 · 보급창 · 동료 숙소의 네 단계 시트, 주민 걷기 4방향 시트, 담 · 망루 · 성문 타일 시트가 오면 코드 도트를 갈아 끼운다(`LOOKS` · `PLACES`만 고친다). 자세한 주문서는 `art-src/town/NEEDS.md`.
 
 ### 3.2 단계 2 — 이야기 · 주민 명부 · 해금 시간표(`STORY.md` 3.4 · 6.4 · 9 · 10.4, `lore/SCENARIO.md`)
 
