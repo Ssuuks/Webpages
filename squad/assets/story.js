@@ -19,7 +19,7 @@ export const RES_OPEN = '공명이 열렸어요 — 원정에서 함께 싸울�
 
 
 /* ---------- 말하는 사람 ----------
-   face: 'hero' = renderer.portrait(id) · 'pet' = petFace(id) · '' = 얼굴 없음(이름 첫 글자 도장). style: 지문(narr) · 시스템 글(sys) · 소리(sfx) · 숫자가 지휘관의 목소리(cmd).
+   face: 'hero' = renderer.portrait(id)(단계 4부터 동료 아홉 모두) · 'pet' = petFace(id) · '' = 얼굴 없음(이름 첫 글자 도장). style: 지문(narr) · 시스템 글(sys) · 소리(sfx) · 숫자가 지휘관의 목소리(cmd).
    동료 아홉의 30×30 얼굴은 단계 4에서 새로 온다 — 그때까지 대장 셋(뭉치 · 보리 · 나비)은 영웅 얼굴, 고개 길 여섯은 펫 얼굴을 빌린다 */
 export const WHO = {
   narr: { name: '', style: 'narr' },
@@ -29,12 +29,12 @@ export const WHO = {
   mungchi: { name: '뭉치', face: 'hero', color: '#FFB347' },
   bori: { name: '보리', face: 'hero', color: '#8FD3FF' },
   nabi: { name: '나비', face: 'hero', color: '#C9B8FF' },
-  fox: { name: '모루', face: 'pet', color: '#FF8A5B' },
-  penguin: { name: '방울', face: 'pet', color: '#7FE3FF' },
-  cat: { name: '쪽지', face: 'pet', color: '#FFE38A' },
-  sprite: { name: '이슬', face: 'pet', color: '#9BE36B' },
-  newt: { name: '영차', face: 'pet', color: '#FF9F6B' },
-  puppy: { name: '짤랑', face: 'pet', color: '#FF8FB8' },
+  fox: { name: '모루', face: 'hero', color: '#FF8A5B' },
+  penguin: { name: '방울', face: 'hero', color: '#7FE3FF' },
+  cat: { name: '쪽지', face: 'hero', color: '#FFE38A' },
+  sprite: { name: '이슬', face: 'hero', color: '#9BE36B' },
+  newt: { name: '영차', face: 'hero', color: '#FF9F6B' },
+  puppy: { name: '짤랑', face: 'hero', color: '#FF8FB8' },
   chief: { name: '촌장 할머니', color: '#E8D9B0' },
   click: { name: '딸깍', color: '#B8C4D6' },
   haru: { name: '하루', color: '#F7C6D9' },

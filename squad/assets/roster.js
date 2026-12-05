@@ -113,8 +113,68 @@ export const HEROES = {
     passive: { name: '나비 눈', text: (lv) => `${HEROES.nabi.num.every}초마다 직접 저격(위력 ${pc(hv('nabi', 'snipe', lv))}%). 저격수가 있으면 대신 저격수 위력 +${pc(hv('nabi', 'boost', lv))}%(저격수 Lv3이면 +${pc(hv('nabi', 'boost', lv) * SYNERGY[2])}%)` },
     skill: { name: '벌처럼 쏜다', cd: 15, dur: 3, text: (lv) => `3초 동안 강한 적을 ${HEROES.nabi.num.shots}발 연속 저격(한 발 위력 ${pc(hv('nabi', 'shot', lv))}%, 보스전 추가 피해 한도 +${10 + 2 * (Math.max(1, Math.min(HERO_MAX_LV, lv)) - 1)}%)` },
   },
+  /* ---- 고개 길 여섯의 대장 키트(STORY.md 4.2 · PLAN.md 단계 4) — 짝 특수병은 없다(그 몫까지 키트 수치에 넣어 쟀다: tools/herobench.mjs).
+     판 규칙은 core.js의 그 id 길에서만 돈다(옛 판 해시 그대로). id는 옛 펫 id 그대로 ---- */
+  fox: {
+    name: '모루', role: '공격', color: '#E8B86A',
+    look: '짧게 친 모래빛 머리에 이마 붕대, 빨간 권투 글러브, 소매를 걷은 앞치마',
+    line: '맞는 건 자신 있어요. 빈틈은 더 잘 보고.',
+    unlock: { type: 'clear', L: 3, text: '레벨 3을 깨면 합류' },
+    num: { near: [1.3, 1.5], reach: 8, push: 3.5, stun: 1.2, boss: 0.8 },
+    passive: { name: '원투', text: (lv) => `앞 ${HEROES.fox.num.reach}m 안의 적에게 총알 피해 ×${hv('fox', 'near', lv).toFixed(2)}` },
+    skill: { name: '카운터', cd: 15, dur: 3, text: () => `3초 동안 닿는 좀비를 ${HEROES.fox.num.push}m 튕겨 내고 ${HEROES.fox.num.stun}초 멈춰요(병사를 안 잃어요 · 자폭 좀비는 그 자리에서 터져요). 보스는 ${HEROES.fox.num.boss}초 비틀` },
+  },
+  penguin: {
+    name: '방울', role: '공격', color: '#8FD3FF',
+    look: '귀까지 덮는 하늘색 털모자와 헤드셋, 등에 멘 커다란 무전기, 털 달린 파카',
+    line: '수신 양호! 좌표만 불러 주세요, 오버!',
+    unlock: { type: 'clear', L: 14, text: '레벨 14를 깨면 합류' },
+    num: { range: [1.15, 1.3], shell: [0.5, 0.75], shells: 6, r: 2.4, delay: 1 },
+    passive: { name: '좌표 수신', text: (lv) => `총알 사거리 ×${hv('penguin', 'range', lv).toFixed(2)}` },
+    skill: { name: '포격 요청', cd: 16, dur: 1.5, text: (lv) => `${HEROES.penguin.num.delay}초 뒤 앞의 넓은 칸에 포격 ${HEROES.penguin.num.shells}발(한 발 위력 ${pc(hv('penguin', 'shell', lv))}%, 반경 ${HEROES.penguin.num.r}m — 벽 · 상자에도 들어요)` },
+  },
+  cat: {
+    name: '쪽지', role: '운영', color: '#B9B4C8',
+    look: '단정한 회색 단발에 동그란 안경, 귀에 꽂은 연필, 메모지가 잔뜩 붙은 서류철',
+    line: '결재 났습니다. 바로 진행하겠습니다.',
+    unlock: { type: 'clear', L: 23, text: '레벨 23을 깨면 합류' },
+    num: { paper: [0.2, 0.35] },
+    passive: { name: '결재 서류', text: (lv) => `− · ÷ 게이트로 잃는 병사 −${pc(hv('cat', 'paper', lv))}%` },
+    skill: { name: '일정 당기기', cd: 16, dur: 0.5, text: () => '앞의 게이트 줄 하나의 덧셈 칸(빨간 칸 포함)을 끝까지 올려요' },
+  },
+  sprite: {
+    name: '이슬', role: '방어', color: '#FF7A8A',
+    look: '하나로 땋아 늘인 짙은 붉은 머리, 어깨에 감은 밧줄, 차 주전자를 매단 감시원 조끼',
+    line: '버텨. 내가 당길게.',
+    unlock: { type: 'clear', L: 33, text: '레벨 33을 깨면 합류' },
+    num: { rope: [0.42, 0.5], pull: [0.5, 0.6] },
+    passive: { name: '밧줄', text: (lv) => `길의 것(톱날 · 벽 · 상자 · 독침 · 웅덩이 · 독안개 · 낙석 · 지뢰 · 불)에 잃는 병사 −${pc(hv('sprite', 'rope', lv))}%` },
+    skill: { name: '끌어올려', cd: 16, dur: 2, text: (lv) => `방금 잃은 병사의 ${pc(hv('sprite', 'pull', lv))}%를 바로 되돌리고, 2초 동안 길의 것에 잃는 병사가 없어요` },
+  },
+  newt: {
+    name: '영차', role: '방어', color: '#FF8A3C',
+    look: '안전모를 비스듬히 쓴 주황 곱슬머리, 굵은 팔에 감은 수건, 등에 진 커다란 스패너',
+    line: '노동요 한 소절이면 다들 일어난다! 허허!',
+    unlock: { type: 'clear', L: 43, text: '레벨 43을 깨면 합류' },
+    num: { song: [0.5, 0.7], fire: [1.6, 1.9], cut: 0.5 },
+    passive: { name: '노동요', text: (lv) => `특수병이 쓰러지거나 떠날 일의 ${pc(hv('newt', 'song', lv))}%를 버텨요(호위 병사 손실 −)` },
+    skill: { name: '영차!', cd: 16, dur: 4, text: (lv) => `4초 동안 벽 · 보스에 잃는 병사 절반, 특수병 화력 ×${hv('newt', 'fire', lv).toFixed(2)}` },
+  },
+  puppy: {
+    name: '짤랑', role: '운영', color: '#FF9FD0',
+    look: '분홍 양갈래 머리에 매표소 모자, 목에 건 동전 지갑, 기념품이 주렁주렁 달린 앞치마',
+    line: '흥정은 예술이에요, 단골님~',
+    unlock: { type: 'clear', L: 53, text: '레벨 53을 깨면 합류' },
+    num: { deal: [0.2, 0.3], sale: [0.08, 0.12], ahead: 22 },
+    passive: { name: '흥정', text: (lv) => `보급 상자 · 금테 상자 · 행운 길에서 얻는 병사 +${pc(hv('puppy', 'deal', lv))}%` },
+    skill: { name: '떨이 세일', cd: 16, dur: 0.5, text: (lv) => `앞 ${HEROES.puppy.num.ahead}m 길에 보급 상자 하나(병력의 ${pc(hv('puppy', 'sale', lv))}% — 흥정도 들어요)` },
+  },
 };
-export const HERO_IDS = Object.keys(HEROES);
+/* 성 특성(STORY.md 4.4 — 대장일 때, 아홉 모두 같다): 3성 '첫 나팔' = 판 시작에 스킬 게이지 charge, 5성 '손발' = 스킬 대기 ×cd.
+   판에는 opt.hero.star → s.hero.star(3성 이상일 때만 필드가 생긴다 — 없으면 해시 그대로) */
+export const STAR_TRAIT = { first: { star: 3, charge: 0.5 }, quick: { star: 5, cd: 0.85 } };
+/* 옛 영웅 셋(옛 저장 heroes.lv · 합류 안내 · 진행 합류) — 대장으로 나갈 수 있는 동료 아홉은 LEAD_IDS */
+export const HERO_IDS = ['mungchi', 'bori', 'nabi'];
 /* 뭉치 돌격 나팔 충격파(개편 판 — 46.7): 앞 reach m · 분대 몸 옆 side m 안 좀비를 push m 밀어내고 stun초 멈춘다, 보스(앞 reach m 안)는 boss초 비틀 */
 export const HORN = { reach: 16, side: 3, push: 4, stun: 1, boss: 0.6 };
 export const HERO_MAX_LV = 5;          // 1회차의 레벨 상한(수치 num의 [Lv1, Lv5]가 가리키는 끝)
@@ -219,8 +279,25 @@ export const PETS = {
     line: '오늘 장사 짭짤한데?',
     fxName: '줍줍', text: (lv) => `판이 끝날 때 ${pp('puppy', lv)}% 확률로 받는 코인이 두 배`,
   },
+  /* ---- 핵심 셋의 지원 솜씨(STORY.md 4.2 · PLAN.md 단계 4 — 새 fx id, 판 규칙은 core.js의 그 fx 길에서만). 옛 펫 틀 그대로(p: [Lv1, Lv10]) ---- */
+  mungchi: {
+    name: '뭉치', fx: 'rally', p: [0.12, 0.6], color: '#FF9F43', mul: 1.3,
+    line: '거기 너! 이리 와! 숫자부대다!',
+    fxName: '응원 나팔', text: (lv) => `+ · × 게이트로 얻는 병사가 ${pp('mungchi', lv)}% 확률로 ${PETS.mungchi.mul}배`,
+  },
+  bori: {
+    name: '보리', fx: 'kit', p: [0.04, 0.2], color: '#FF8FB8',
+    line: '움직이지 마요, 붙여 줄게요.',
+    fxName: '응급 키트', text: (lv) => `게이트 밖에서 잃은 병사가 ${pp('bori', lv)}% 확률로 천천히 돌아와요`,
+  },
+  nabi: {
+    name: '나비', fx: 'snipe', p: [0.15, 0.6], color: '#4FD1C5', every: 2, dmg: 0.8,
+    line: '…저기. 큰 거.',
+    fxName: '먼 저격', text: (lv) => `${PETS.nabi.every}초마다 ${pp('nabi', lv)}% 확률로 가장 강한 적에게 한 발(분대 화력의 ${Math.round(PETS.nabi.dmg * 100)}%)`,
+  },
 };
-export const PET_IDS = Object.keys(PETS);
+/* 옛 펫 여섯(지역마다 한 마리 — 옛 알 · 옛 저장 pets.own). 지원으로 나갈 수 있는 동료 아홉은 SUP_IDS */
+export const PET_IDS = Object.keys(PETS).filter((id) => PETS[id].biome);
 /* 그 레벨의 발동 확률(0~1) */
 export function petP(id, lv) {
   const P = PETS[id];
@@ -864,21 +941,23 @@ export function comboText(id, g2) {
 export const PET_SLOTS = [0, 3000, 8000];
 
 /* ---------- 동료 아홉(STORY.md 4 · PLAN.md 단계 3) ----------
-   누구든 대장으로도 지원으로도 나간다 — 이 판(단계 3)에서 대장 키트가 있는 것은 뭉치 · 보리 · 나비(HEROES), 지원 솜씨가 있는 것은 고개 길 여섯(PETS).
-   나머지 자리(soon)는 단계 4에서 채운다. id는 그대로(옛 저장의 heroes · pets와 같은 id). 차례 = 합류 차례.
-   kind: 결(공격 · 방어 · 운영) · join: 합류(1회차 그 레벨을 깨면 / 별) · lead · sup: 지금 그 자리에 나갈 수 있나 · soonLead · soonSup: 단계 4에서 들 키트 이름 */
+   누구든 대장으로도 지원으로도 나간다 — 대장 키트는 HEROES, 지원 솜씨는 PETS(단계 4부터 아홉 모두). id는 그대로(옛 저장의 heroes · pets와 같은 id). 차례 = 합류 차례.
+   kind: 결(공격 · 방어 · 운영) · join: 합류(1회차 그 레벨을 깨면 / 별) · lead · sup: 그 자리에 나갈 수 있나 */
 export const MATES = {
-  mungchi: { name: '뭉치', kind: '운영', join: { type: 'clear', L: 2 }, lead: true, soonSup: '응원 나팔' },
-  fox: { name: '모루', kind: '공격', join: { type: 'clear', L: 3 }, sup: true, soonLead: '원투 · 카운터' },
-  bori: { name: '보리', kind: '방어', join: { type: 'clear', L: 8 }, lead: true, soonSup: '응급 키트' },
-  penguin: { name: '방울', kind: '공격', join: { type: 'clear', L: 14 }, sup: true, soonLead: '좌표 수신 · 포격 요청' },
-  nabi: { name: '나비', kind: '공격', join: { type: 'stars', n: 30 }, lead: true, soonSup: '먼 저격' },
-  cat: { name: '쪽지', kind: '운영', join: { type: 'clear', L: 23 }, sup: true, soonLead: '결재 서류 · 일정 당기기' },
-  sprite: { name: '이슬', kind: '방어', join: { type: 'clear', L: 33 }, sup: true, soonLead: '밧줄 · 끌어올려' },
-  newt: { name: '영차', kind: '방어', join: { type: 'clear', L: 43 }, sup: true, soonLead: '노동요 · 영차!' },
-  puppy: { name: '짤랑', kind: '운영', join: { type: 'clear', L: 53 }, sup: true, soonLead: '흥정 · 떨이 세일' },
+  mungchi: { name: '뭉치', kind: '운영', join: { type: 'clear', L: 2 }, lead: true, sup: true },
+  fox: { name: '모루', kind: '공격', join: { type: 'clear', L: 3 }, lead: true, sup: true },
+  bori: { name: '보리', kind: '방어', join: { type: 'clear', L: 8 }, lead: true, sup: true },
+  penguin: { name: '방울', kind: '공격', join: { type: 'clear', L: 14 }, lead: true, sup: true },
+  nabi: { name: '나비', kind: '공격', join: { type: 'stars', n: 30 }, lead: true, sup: true },
+  cat: { name: '쪽지', kind: '운영', join: { type: 'clear', L: 23 }, lead: true, sup: true },
+  sprite: { name: '이슬', kind: '방어', join: { type: 'clear', L: 33 }, lead: true, sup: true },
+  newt: { name: '영차', kind: '방어', join: { type: 'clear', L: 43 }, lead: true, sup: true },
+  puppy: { name: '짤랑', kind: '운영', join: { type: 'clear', L: 53 }, lead: true, sup: true },
 };
 export const MATE_IDS = Object.keys(MATES);
+/* 대장 키트(HEROES) · 지원 솜씨(PETS)가 있는 동료(합류 차례) — 단계 4부터 아홉 모두 */
+export const LEAD_IDS = MATE_IDS.filter((id) => HEROES[id]);
+export const SUP_IDS = MATE_IDS.filter((id) => PETS[id]);
 /* 진행으로 합류한 동료(1회차 그 레벨을 깼거나 별을 모았다 — 지난 진행에도 소급). maxL = 1회차의 열린 가장 높은 레벨 */
 export const matesEarned = (maxL, stars) => MATE_IDS.filter((id) => { const j = MATES[id].join; return j.type === 'stars' ? stars >= j.n : maxL > j.L; });
 for (const id of MATE_IDS) MATES[id].joinText = MATES[id].join.type === 'stars' ? `별 ${MATES[id].join.n}개를 모으면 합류` : `레벨 ${MATES[id].join.L}을 깨면 합류`;
