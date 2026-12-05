@@ -39,6 +39,8 @@ export function defaults() {
     pets: { own: {}, sel: '', team: [], slots: 1, eggs: 0, pity: 0, got: 0 },   // 펫: 가진 펫 → { lv, sh(조각) }, 고른 펫, 알 개수, 천장 세기, 받은 첫 알
     ammo: { sel: '', selE: '', seen: 0 },   // 탄종(ARSENAL.md 3절): 캠페인에 고른 탄종('' = 보통탄), 무한모드 준비 화면에서 고른 탄종(selE — 무한모드 전용 탄 포함), 열림 안내를 본 별 문턱. 열림은 저장하지 않고 모은 별로 센다
     gun: { sel: 'rifle' },
+    story: { seen: [], init: 0 },    // 이야기(STORY.md 3.4 · PLAN.md 단계 2): 본 장면 id, init = 이야기가 생긴 뒤 처음 열었다(옛 저장은 지난 장면을 본 것으로 친다)
+    roll: {},                        // 주민 명부(6.4): { 회차: { 레벨: 그 레벨을 처음 깬 대장 id('cmd' = 지휘관 혼자) } } — 이름 · 한 줄 등은 story.js가 셈한다
     town: { day: 0 },                // 마을(STORY.md 11절 · PLAN.md 단계 1): 출격 날짜(출격 1번 = 하루). 주민 수 · 마을 단계는 저장하지 않고 별 · 회차 진행에서 셈한다(town.js)
     supply: { men: false, legend: false, revive: false, relic: '' },   // 무한모드 출격 보급품(ENDGAME.md 27절): 다음 출격에 살 것 — 출격하는 순간 코인을 내고 비운다           // 총 종류(ENDGAME.md 21절 — 무한모드 개편 판): 출격 때 들고 갈 총. 열림은 탄종처럼 모은 별로 센다
   };
@@ -207,6 +209,18 @@ export function normalize(o) {
   // 마을: 알려진 칸은 값을 고치고, 더 새 탭이 더한 칸(꾸미기 · 광장 …)은 그대로 둔다
   const tw = o.town && typeof o.town === 'object' && !Array.isArray(o.town) ? o.town : {};
   out.town = { ...tw, day: clampInt(tw.day, 0, 1e9) };
+  // 이야기: 본 장면은 짧은 글 id만(겹치지 않게), 명부는 회차 → 레벨 → 대장 id(짧은 글)만 남긴다
+  const sy = o.story && typeof o.story === 'object' && !Array.isArray(o.story) ? o.story : {};
+  const seenIds = Array.isArray(sy.seen) ? sy.seen.filter((x, i, l) => typeof x === 'string' && x.length <= 32 && l.indexOf(x) === i) : [];
+  out.story = { ...sy, seen: seenIds, init: sy.init ? 1 : 0 };
+  const rl = o.roll && typeof o.roll === 'object' && !Array.isArray(o.roll) ? o.roll : {};
+  out.roll = {};
+  for (const c of Object.keys(rl)) {
+    if (!/^[1-9]\d?$/.test(c) || !rl[c] || typeof rl[c] !== 'object' || Array.isArray(rl[c])) continue;
+    const m = {};
+    for (const L of Object.keys(rl[c])) if (/^[1-9]\d{0,2}$/.test(L) && typeof rl[c][L] === 'string' && rl[c][L].length <= 16) m[L] = rl[c][L];
+    out.roll[c] = m;
+  }
   return out;
 }
 

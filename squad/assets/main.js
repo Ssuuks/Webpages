@@ -17,6 +17,7 @@ import { saveRun, loadRun, clearRun, encodeBackup, decodeBackup } from './save.j
 import { PATCH } from './patch.js';
 import { upgState, heroLimitOf, bumpDay, rescueOf, rescueTarget, migrantsOf, townPop, townDots, anyDot, RESCUE } from './town.js';
 import { createTownView, rescueLine } from './townview.js';
+import { SPEAKERS, CHAPTERS, dueScenes, markSeen, markPast, pastScenes, sceneLines, tapesOf, tapeLines, rememberOf, rollOf, noteLead } from './story.js';
 import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
 import { HEROES, HERO_IDS, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, PET_IDS, PET_MAX_LV, petCost, EGG, SHARD_COIN, petSpareShards, openEgg, openEggs, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, FX_NEW } from './roster.js';
@@ -248,6 +249,7 @@ function armHistory() {
 }
 window.addEventListener('popstate', () => {
   historyArmed = false;
+  if (!$('scrStory').hidden) { storyNext(true); armHistory(); return; }   // 이야기: 뒤로 가기 = 이 장면 건너뛰기
   if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
   if (!$('scrNotice').hidden) { $('scrNotice').hidden = true; armHistory(); return; }
@@ -324,7 +326,7 @@ function notice(title, text, buttons) {
 }
 
 /* ---------- 화면 전환 ---------- */
-const SCREENS = ['scrTown', 'scrLevels', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog'];
+const SCREENS = ['scrRoll', 'scrTown', 'scrLevels', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog'];
 function show(id) {
   for (const k of SCREENS) $(k).hidden = k !== id;
   townView.setActive(id === 'scrTown');   // 마을 주민은 마을이 보일 때만 걷는다
@@ -598,11 +600,12 @@ function renderHero() {
 function newlyEarned() {
   return HERO_IDS.filter((id) => ownedHero(id) && !data.seenHeroes.includes(id));
 }
-const modalOpen = () => !$('scrJoin').hidden || !$('scrNotice').hidden;
+const modalOpen = () => !$('scrJoin').hidden || !$('scrNotice').hidden || !$('scrStory').hidden;
 let joinAfter = null;   // 결과 화면에서 띄웠을 때: 닫은 뒤 이어서 할 일
 let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어에게 한 번
 function nextJoinNotice() {
   if (mode !== 'title' || modalOpen()) return;
+  if (playDue(() => setTimeout(nextJoinNotice, 300))) return;   // 이야기 장면이 먼저(본 뒤 이어서)
   const id = newlyEarned()[0];
   if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote()) maybeNudge(); return; }
   openJoin(id);
@@ -632,6 +635,13 @@ function showBalanceNote() {
 }
 /* 93절 세계관: 처음 한 번(기존 플레이어에게도) — 좀비에게 빼앗긴 여섯 지역을 숫자부대가 되찾는다. 설정 → '이야기'로 다시 본다 */
 function showStoryNote() {
+  if (storyMigrated) {
+    storyMigrated = false;
+    data.tips.story = 1;
+    save(data);
+    notice('이야기가 생겼어요', '숫자부대가 지나온 길에 이야기가 붙었어요. 이미 지나온 장면은 마을 아래 \'명부 · 이야기\'에서 다시 볼 수 있어요. 구한 사람들의 이름도 주민 명부에 적혀 있어요.', [{ label: '알겠어요', primary: true }]);
+    return true;
+  }
   if (data.tips.story) return false;
   data.tips.story = 1;
   save(data);
@@ -647,6 +657,123 @@ function showEndgameNote() {
   notice('끝이 생겼어요', `레벨 ${CYCLE_LEVELS}의 대왕 곰곰이를 물리치면 엔딩이에요. 그 뒤에는 더 센 2회차(강화·영웅 상한이 풀려요), 죽을 때까지 이어지는 무한모드, 함께 다니는 펫이 열려요.`, [{ label: '알겠어요', primary: true }]);
   return true;
 }
+/* ---------- 이야기 장면(story.js · STORY.md 3.4) — 판 밖에서만: 레벨 카드 앞 · 결과 뒤 · 마을 ---------- */
+let storyMigrated = false;
+let story = null;   // { list: [장면], i(장면), j(줄), lines, done, mark }
+function speakerFace(who) {
+  const S = SPEAKERS[who];
+  if (S && S.face === 'hero') return faceEl(who, 4);
+  const b = document.createElement('span');
+  b.className = 'badge';
+  b.textContent = S ? S.name[0] : '…';
+  b.style.color = S ? S.color : '#fff';
+  return b;
+}
+function storyShow() {
+  const sc = story.list[story.i];
+  const [who, text] = story.lines[story.j];
+  const S = SPEAKERS[who];
+  $('storyTitle').textContent = sc.title;
+  $('storyBox').classList.toggle('narr', !who);
+  $('storyFace').replaceChildren(who ? speakerFace(who) : '');
+  $('storyWho').textContent = S ? S.name : '';
+  $('storyWho').style.color = S ? S.color : '';
+  $('storyText').textContent = text;
+  $('storyStep').textContent = `${story.j + 1} / ${story.lines.length}`;
+}
+function storyOpenScene() {
+  const sc = story.list[story.i];
+  story.lines = sceneLines(data, sc);
+  story.j = 0;
+  if (story.mark) { markSeen(data, sc.id); if (sc.id === 'prologue') data.tips.story = 1; save(data); }
+  storyShow();
+}
+/* 장면들을 차례로 보인다. mark: 본 것으로 적는다(지난 이야기에서 다시 볼 때는 적지 않는다) */
+function playScenes(list, done, mark = true) {
+  if (!list.length) { if (done) done(); return; }
+  story = { list, i: 0, j: 0, lines: [], done, mark };
+  $('scrStory').hidden = false;
+  storyOpenScene();
+  sfx.click();
+}
+function storyNext(skipScene = false) {
+  if (!story) return;
+  if (!skipScene && story.j + 1 < story.lines.length) { story.j++; storyShow(); return; }
+  if (story.i + 1 < story.list.length) { story.i++; storyOpenScene(); return; }
+  const done = story.done;
+  story = null;
+  $('scrStory').hidden = true;
+  renderTitleSafe();
+  if (done) done();
+}
+const renderTitleSafe = () => { if (mode === 'title') renderTitle(); };
+/* 조건이 맞은 안 본 장면이 있으면 보이고 true(본 뒤 done) */
+function playDue(done) {
+  if (mode === 'play' || mode === 'pause' || mode === 'pick') return false;
+  const list = dueScenes(data);
+  if (!list.length || !$('scrStory').hidden) return false;
+  playScenes(list, done);
+  return true;
+}
+$('scrStory').addEventListener('click', (e) => { if (e.target.closest('#storySkip')) return; sfx.click(); storyNext(); });
+on('storySkip', () => { sfx.click(); storyNext(true); });
+window.addEventListener('keydown', (e) => {
+  if ($('scrStory').hidden) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); storyNext(); }
+  else if (e.key === 'Escape') { e.preventDefault(); storyNext(true); }
+}, true);
+
+/* ---------- 주민 명부 · 지난 이야기 · 기억할 이름(story.js · STORY.md 6.4 · 10.4) ---------- */
+let rollTab = 'roll';
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function openRoll(tab = 'roll') { sfx.click(); mode = 'roll'; rollTab = tab; renderRoll(); show('scrRoll'); armHistory(); }
+function renderRoll() {
+  for (const b of $('scrRoll').querySelectorAll('[data-tab]')) b.setAttribute('aria-pressed', String(b.dataset.tab === rollTab));
+  const list = $('rollList');
+  list.textContent = '';
+  if (rollTab === 'roll') {
+    const R = rollOf(data);
+    $('rollSum').textContent = `주민 ${townPop(data)}명 · 이름 있는 주민 ${R.length}명 — 레벨을 처음 깰 때마다 한 사람씩 적혀요`;
+    if (!R.length) list.innerHTML = '<p class="muted">아직 아무도 없어요. 레벨 1을 깨면 첫 주민이 와요.</p>';
+    list.innerHTML += R.map((r) => `<div class="roll-card"><b>${esc(r.name)}<span class="rl-lv">${r.c > 1 ? `${r.c}회차 · ` : ''}레벨 ${r.L}</span></b><small>${esc(r.where)} · ${esc(r.state)} · ${esc(r.how)}</small><small>맡은 일: ${esc(r.job)}</small><q>${esc(r.line)}</q></div>`).join('');
+  } else if (rollTab === 'story') {
+    const P = pastScenes(data);
+    const T = tapesOf(data);
+    $('rollSum').textContent = `지난 장면 ${P.length}개${T.length ? ` · 녹음 조각 ${T.length}/6` : ''} — 눌러서 다시 봐요`;
+    for (const sc of P) {
+      const b = document.createElement('button');
+      b.className = 'roll-card scene';
+      b.innerHTML = `<b>${esc(sc.title)}</b><small>${sc.weight === 'big' ? '큰 사건' : '장의 박자'} · ${sceneLines(data, sc).length}줄</small>`;
+      b.addEventListener('click', () => playScenes([sc], null, false));
+      list.appendChild(b);
+    }
+    if (T.length) {
+      const h = document.createElement('p'); h.className = 'roll-head'; h.textContent = '녹음 조각'; list.appendChild(h);
+      for (const t of T) {
+        const b = document.createElement('button');
+        b.className = 'roll-card scene';
+        b.innerHTML = `<b>조각 ${t.n} — ${esc(t.clear ? t.name : '잡음')}</b><small>${t.clear ? '되살린 소리' : '잡음뿐이에요 — 2회차 3장 끝에 되살아나요'}</small>`;
+        b.addEventListener('click', () => playScenes([{ id: 'tape' + t.n, title: `녹음 조각 ${t.n}`, lines: tapeLines(data, t.n) }], null, false));
+        list.appendChild(b);
+      }
+    }
+  } else {
+    const M = rememberOf(data);
+    const n2 = M.filter((m) => m.c === 2).length;
+    $('rollSum').textContent = `돌아오지 못한 사람들${n2 ? ` · 그날 밤의 이름 ${n2}/41` : ''}`;
+    if (!M.length) list.innerHTML = '<p class="muted">아직 적힌 이름이 없어요. 장의 대왕을 깨면 그 길에서 돌아오지 못한 사람이 적혀요.</p>';
+    const c1 = M.filter((m) => m.c === 1);
+    if (c1.length) list.innerHTML += `<p class="roll-head">1회차 — 침식된 길</p>` + c1.map((m) => `<div class="roll-card lost"><small>${CHAPTERS[m.ch]}</small><q>${esc(m.who)}</q></div>`).join('');
+    for (let ch = 0; ch < 6; ch++) {
+      const g = M.filter((m) => m.c === 2 && m.ch === ch);
+      if (g.length) list.innerHTML += `<p class="roll-head">2회차 ${ch + 1}장 — ${CHAPTERS[ch]}</p><div class="roll-names">${g.map((m) => `<span>${esc(m.who)}</span>`).join('')}</div>`;
+    }
+  }
+}
+for (const b of $('scrRoll').querySelectorAll('[data-tab]')) b.addEventListener('click', () => { sfx.click(); rollTab = b.dataset.tab; renderRoll(); $('rollList').parentElement.scrollTop = 0; });
+on('btnRoll', () => openRoll('roll'));
+on('townPop', () => openRoll('roll'));
+
 function openJoin(id) {
   const H = HEROES[id];
   const already = data.heroes.sel === id;
@@ -1335,6 +1462,7 @@ let support = 0;        // 연패 지원 병력
 /* 진행 중인 판이 있으면 먼저 물어본다 */
 function tryStart(L, opts = {}) {
   if (modalOpen()) return;
+  if (playDue(() => tryStart(L, opts))) return;   // 레벨 카드 앞: 그사이 열린 이야기 장면(새벽 · 고백 · 2회차 프롤로그 …)
   const cyc = opts.cycle || data.cycle;
   opts = { ...opts, cycle: cyc };
   const r = pendingRun();
@@ -3571,6 +3699,7 @@ function finish() {
     P.maxL = Math.max(P.maxL, L + 1);
     P.cur = Math.max(P.cur, Math.min(CYCLE_LEVELS, L + 1));   // 지난 레벨을 다시 해도 '이어하기'는 앞으로만(회차의 끝은 L60)
     P.fails[L] = 0;
+    if (!prevStars) noteLead(data, cyc, L, s.hero ? s.hero.id : '');   // 주민 명부: 이 레벨을 처음 깬 대장(story.js가 이름 · 한 줄을 셈한다)
     if (cyc > data.cycle) data.cycle = cyc;
     data.stats.wins++;
     data.stats.bossKills++;
@@ -4158,7 +4287,7 @@ on('resPrimary', () => {
   if (won && lv.L >= CYCLE_LEVELS) {
     // 회차의 끝: 엔딩을 아직 안 봤으면 엔딩, 봤으면 다음 회차의 이어 할 레벨
     sfx.click();
-    if ((data.endSeen | 0) < runCycle) openEnding(runCycle); else startCycle(runCycle + 1);
+    if ((data.endSeen | 0) < runCycle) { if (!playDue(() => openEnding(runCycle))) openEnding(runCycle); } else startCycle(runCycle + 1);
     return;
   }
   const next = won ? lv.L + 1 : lv.L;
@@ -4241,6 +4370,12 @@ function start(hotData) {
   const oldRun = loadRun();
   const dropped = oldRun && oldRun.sim !== SIM && oldRun.id !== data.lastRunId ? oldRun : null;
   if (dropped) clearRun();
+  // 이야기가 생기기 전에 진행한 저장: 지난 장면은 본 것으로 치고(지난 이야기에서 다시 본다) 한 번 알린다
+  if (!data.story.init) {
+    data.story.init = 1;
+    if (!data.corrupt && (data.maxL > 1 || endedCycles(data) > 0)) storyMigrated = markPast(data) > 0;
+    save(data);
+  }
   goTitle();
   if (dropped) toast(`게임이 업데이트돼서 하던 판(레벨 ${dropped.L})은 처음부터 다시 해요`, 3600);
   // 난이도 개편 뒤 처음 열었을 때 한 번: 기존 플레이어에게 무엇이 바뀌었는지

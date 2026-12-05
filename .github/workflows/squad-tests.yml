@@ -28,3 +28,5 @@ jobs:
         run: node --test squad/tests/sound.mjs
       - name: 마을(구조 · 단계 · 장면 표) 테스트
         run: node --test squad/tests/town.mjs
+      - name: 이야기(장면 · 명부 · 녹음 조각) 테스트
+        run: node --test squad/tests/story.mjs
