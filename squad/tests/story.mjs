@@ -81,9 +81,12 @@ test('멱등: 한 번 더 normalize해도 같다 · core.js · render.js는 이�
 
 test('장면의 때: 처음 · 합류 · 깬 직후 · 레벨 카드 앞 · 엔딩', () => {
   const d = n({});
-  assert.deepEqual(K.dueScenes(d, { kind: 'first' }).map((s) => s.id), ['prologue']);
+  assert.deepEqual(K.dueScenes(d, { kind: 'first' }), []);   // 첫 출격(3.6a): 처음 실행에는 장면이 없다 — 프롤로그는 L1을 깬 뒤
+  assert.deepEqual(K.dueScenes(d, { kind: 'after' }), []);
+  d.maxL = 2; d.stars[1] = 1; d.plays = 1;
+  assert.deepEqual(K.dueScenes(d, { kind: 'after' }).map((s) => s.id), ['prologue']);
   K.markSeen(d, 'prologue');
-  assert.deepEqual(K.dueScenes(d, { kind: 'first' }), []);
+  assert.deepEqual(K.dueScenes(d, { kind: 'after' }), []);
   // 1회차 10레벨 깬 직후
   const e = n(save(11));
   e.story.seen = [];
@@ -100,6 +103,54 @@ test('장면의 때: 처음 · 합류 · 깬 직후 · 레벨 카드 앞 · 엔�
   // 같은 장면은 두 번 나오지 않는다
   K.markSeen(f, 'ending1'); K.markSeen(f, 'ending1');
   assert.equal(f.story.seen.filter((x) => x === 'ending1').length, 1);
+});
+
+test('첫 출격(3.6a): 새 진행만 L1로 바로 — 진 판 · 판 중 저장 · 옛 저장은 마을부터, 첫 승리 뒤 회상 프롤로그 한 번', () => {
+  const pro = T.SCENES.find((s) => s.id === 'prologue');
+  assert.equal(T.SCENES[0], pro, '프롤로그가 이야기의 맨 앞');
+  assert.deepEqual(pro.when, { cycle: 1, L: 1, clear: true });
+  assert.equal(pro.recall, true);
+  assert.ok(pro.lines[0].text.includes('회상') && pro.lines.at(-1).who === 'narr', '회상으로 열고 지금으로 닫는다');
+  // 새 저장: 바로 L1, 아직 회상은 없다
+  const d = n({});
+  assert.ok(K.firstSortie(d));
+  assert.ok(!K.recallDue(d));
+  // 출격 한 번(begin이 plays를 센다) — 판 중 저장이든 진 판이든 다음 실행은 마을부터
+  d.plays = 1;
+  assert.ok(!K.firstSortie(d));
+  assert.ok(!K.recallDue(d), '진 판 뒤에는 프롤로그가 없다');
+  assert.ok(!K.firstSortie(n(JSON.parse(JSON.stringify(d)))));
+  // 첫 승리: 결과 뒤 회상 한 번 → 본 뒤에는 다시 없다
+  d.maxL = 2; d.stars[1] = 2;
+  assert.ok(K.recallDue(d));
+  assert.deepEqual(K.dueScenes(d, { kind: 'after' }).map((s) => s.id), ['prologue']);
+  K.markSeen(d, 'prologue');
+  assert.ok(!K.recallDue(d) && !K.firstSortie(d));
+  // 옛 저장: story 필드가 없으면 지나온 프롤로그는 본 것 — 다시 강제하지 않는다
+  for (const old of [n(save(2)), n(save(61)), n(save(61, 35))]) {
+    assert.ok(old.story.seen.includes('prologue'));
+    assert.ok(!K.firstSortie(old) && !K.recallDue(old));
+  }
+  // 옛 저장(story 있음) · 이미 프롤로그를 본 새 저장 · 별만 있는 저장도 L1로 끌어가지 않는다
+  assert.ok(!K.firstSortie(n({ story: { seen: ['prologue'] } })));
+  assert.ok(!K.firstSortie(n({ stars: { 1: 1 } })));
+  // 2회차 엔딩까지 간 저장 · 3회차는 프롤로그를 다시 부르지 않는다
+  assert.ok(!K.recallDue(n(save(61, 61))));
+  // main.js: 시작은 firstSortie로 L1(quick — 카드 없이), 결과 뒤는 recallDue면 마을로
+  const M = SRC('main.js');
+  assert.match(M, /firstSortie\(data\)\) \{ beginFirstSortie\(data\); startLevel\(1, \{ quick: true, cycle: 1 \}\); \}/);
+  // 옛 저장용 한 번 안내(마을과 이야기가 생겼다 · 끝이 생겼다)는 새 진행에 뜨지 않는다
+  const f = n({});
+  K.beginFirstSortie(f);
+  assert.ok(f.tips.townStory && f.tips.endgame);
+  assert.ok(K.firstSortie(f), '안내 표시만 — 첫 출격 판단은 그대로');
+  assert.match(M, /if \(recallDue\(data\)\) fn = goTitle;/);
+  // 결과의 '마을로'와 뒤로 가기도 회상을 건너뛰지 않는다(#59 검토)
+  assert.match(M, /on\('resMenu', \(\) => \{ sfx\.click\(\); resultToTown\(\); \}\);/);
+  assert.match(M, /if \(mode === 'result'\) \{ resultToTown\(\); return; \}/);
+  assert.match(M, /function resultToTown\(\) \{\n  if \(!recallDue\(data\)\) \{ goTitle\(\); return; \}[\s\S]{0,80}afterStory\(goTitle\);/);
+  assert.ok(!/on\('res\w+', \(\) => \{[^\n]*goTitle\(\)/.test(M), '결과 버튼이 goTitle()로 바로 나가지 않는다');
+  assert.ok(/!pendingRun\(\) && firstSortie/.test(M), '하던 판이 있으면 마을(이어 하기)부터');
 });
 
 test('녹음 조각 1 · 2는 2회차 3장 끝까지 잡음 — 딸깍 장면은 깨끗이 다시 튼다', () => {
