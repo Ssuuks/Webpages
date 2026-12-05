@@ -28,7 +28,7 @@ jobs:
         run: node --test squad/tests/sound.mjs
       - name: 마을(구조 · 단계 · 장면 표) 테스트
         run: node --test squad/tests/town.mjs
-  defense:
+  guard:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +37,15 @@ jobs:
           node-version: 22
       - name: 방어·수비대 테스트
         run: node --test squad/tests/guard.mjs
+  defense:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 방어 시험
+        run: node --test squad/tests/defense.mjs
   story:
     runs-on: ubuntu-latest
     steps:
