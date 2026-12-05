@@ -22,7 +22,7 @@ import { canSup, supLv, setLead, toggleSup, deckIds, resForRun, grantBoss, runSi
 import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
-import { recordRoll } from './chronicle.js';
+import { recordRoll, firstSortie, beginFirstSortie, recallDue } from './chronicle.js';
 import { healSortie, recordSettle } from './guard.js';
 import { syncDefense } from './defense.js';
 import { createFortView } from './fortview.js';
@@ -3951,7 +3951,10 @@ on('pSaveQuit', () => {
   goTitle();
 });
 /* 결과 화면을 나갈 때: 못 본 이야기 장면(합류 · 깬 직후 · 장 끝)이 있으면 먼저 보여 주고 이어서 한다(story.playAfter — 단계 2) */
-const afterStory = (fn) => { if (!story.playAfter(fn)) fn(); };
+const afterStory = (fn) => {
+  if (recallDue(data)) fn = goTitle;   // 첫 승리: 회상 프롤로그를 보고 마을로(다음 판은 마을에서 — 3.6a)
+  if (!story.playAfter(fn)) fn();
+};
 on('resPrimary', () => {
   if (isEndless()) { startEndless({ quick: true }); return; }
   const won = s.phase === 'won';
@@ -4045,6 +4048,8 @@ function start(hotData) {
   const dropped = oldRun && oldRun.sim !== SIM && oldRun.id !== data.lastRunId ? oldRun : null;
   if (dropped) clearRun();
   goTitle();
+  // 첫 출격(PLAN.md 3.6a): 새 진행은 메뉴 · 대화 없이 L1로 바로(첫 입력까지 느린 진행) — 손상 · 새 버전 저장 · 하던 판이 있으면 마을부터
+  if (!dropped && !data.corrupt && !(data.v > SAVE_V) && !pendingRun() && firstSortie(data)) { beginFirstSortie(data); startLevel(1, { quick: true, cycle: 1 }); }
   if (dropped) toast(`게임이 업데이트돼서 하던 판(레벨 ${dropped.L})은 처음부터 다시 해요`, 3600);
   // 난이도 개편 뒤 처음 열었을 때 한 번: 기존 플레이어에게 무엇이 바뀌었는지
   // (영웅 합류 안내 다음 차례에 — nextJoinNotice)
