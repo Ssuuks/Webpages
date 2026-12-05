@@ -29,7 +29,7 @@
 | 저장 | `assets/store.js` — `defaults` 10(`heroes` 23 · `pets` 39 · `town` 끝), `normalize` 129(맨 끝에 `town`), `load` 213, `save` 228, `heroLvOf` 105, `endlessUnlocks` 73, `capStage` 308 · `heroMaxAt` 314 |
 | 화면 | `index.html` `section#scr*`(680~935: **`scrTown`(허브, 예전 `scrTitle`)** · `scrLevels` · `scrHero` · `scrUpg` · `scrPet` · `scrResult` · `scrEnding` …), `main.js` `show()` 328 · `goTitle` 344 · `renderTitle` 383(→ `townView.render`) · `openBuilding` 438 · `renderUpg` 1094 · `fillCard` 1387 · `begin` 2629(`bumpDay`) · `finish` 3539(구조 줄) |
 | 정산 · 보상 | `main.js` 캠페인 `settleIfOver` 220, 원정 `settleEndless` 2004, 첫 엔딩 알 `openEnding` 1001, 펫 열림 `petOpen` 679 · `endlessOpen` 1794 |
-| 마을 | `assets/town.js`(DOM 없는 셈: `rescueOf` · `townPop` · `townStage` · `nextStage` · `townDots` · `BUILDINGS` · `upgState` · `heroLimitOf` · `bumpDay`), `assets/townview.js`(DOM 그림 · `createTownView` · `rescueLine` · 쉬는 틈 `prebake`), `assets/pix/town.js`(건물 · 땅 도트: `buildingRaster` · `lotRaster` · `sceneRaster`) |
+| 마을 | `assets/town.js`(DOM 없는 셈: `rescueOf` · `townPop` · `townStage` · `nextStage` · `townDots` · `BUILDINGS` · `upgState` · `heroLimitOf` · `bumpDay` · `dayPhase`), `assets/townview.js`(이름표 글 · 점 · `createTownView` · `rescueLine`), `assets/townworld.js`(장면: `SPOTS` · `LOOKS` · `DECOR` · `CENTER` · `FOLK` · `bakeGround` · `createTownWorld` — 주민 걷기 · 때 · 불빛), `assets/townart.js` + `assets/town/atlas.webp`(`tools/townart.py`가 `art-src/town/*.webp`에서 오려 만든다 — 손으로 고치지 않는다), `assets/pix/town.js`(그림을 못 불러올 때의 건물 도트 `buildingRaster`) |
 | 시험 | `node --test squad/tests/*.mjs`(Node 22는 폴더를 모듈로 읽어 실패 — 파일 글로브) — `town.mjs`(마을 · 구조 · 저장), `run.mjs`(규칙 · 저장 · 봇), `endgame.mjs`(해시 고정값 · 원정), `learn.mjs`(2회차 배움), `bosses.mjs` · `heroines.mjs` · `art.mjs` · `skins.mjs` · `sound.mjs` |
 | 측정 | `tools/bench.mjs`(레벨 승률) · `petbench.mjs`(펫 세기) · `endless.mjs`(원정 도달 구간) · `caltable.mjs` · `cyctable.mjs`(보정 표) · `benchlib.mjs`(워커 · 봇) |
 
@@ -58,6 +58,13 @@
 - **저장**: `town: { day }`(출격 날짜)만. 주민 수는 셈한다.
 - **시험** `tests/town.mjs`: 1회차 다 구하면 840명 · 별 1로만 672명, `townStage`가 `capStage`와 같다, 옛 저장을 열면 그만큼의 마을이 선다.
 - **끝**: 모든 지금 화면에 마을에서 닿는다. 해시 시험 통과.
+
+### 3.1.5 단계 1.5 — 둘러보는 마을 장면(사용자 요청 · 컨셉 아트) — ✅ 완료(v2.82.0)
+
+- **한 것**: 카드 칸을 걷어 내고 세로로 굴리는 마을 장면(`townworld.js`). 건물 일곱은 자리가 정해져 있고 마을 단계마다 모습이 바뀐다. 장식(가로등 · 나무 · 성문 · 감시탑 · 노점)이 단계마다 늘고, 광장 가운데는 모닥불 → 곰 인형 → 왕관 곰 동상 → 분수. 주민 도트는 주민 수만큼(2~12) 광장 · 건물 앞을 오가고, 누르면 한 마디. 때는 출격 날짜(`dayPhase`: 낮 → 노을 → 밤 → 새벽)로 바뀌고 노을 · 밤엔 가로등 · 창이 켜진다. 새 저장 필드는 없다.
+- **그림**: 사용자가 다른 AI로 그린 시트(`art-src/town/`)를 `tools/townart.py`가 오린다(배경 흘려 지우기 → 덩어리 고르기 → 테 깎기 → 줄여 한 장). 땅 · 하늘 · 광장 · 길은 코드로 굽는다. 그림을 못 불러오면 옛 건물 도트로 그린다.
+- **임시로 메운 곳(그림이 오면 `SPEC` · `LOOKS`만 고친다)**: 네 단계 시트가 있는 건물은 본부 · 대장간 · 무전탑 · 무기고(연구소 시트)뿐. 훈련소(비계 → 성채) · 보급창(노점 → 우체국) · 동료 숙소(낡은 집 하나를 키운다)는 단일 그림을 키우고 소품을 더한다. 주민은 한 장짜리(걷는 동작 없음 — 위아래로 통통 튄다).
+- **뒤로 미룬 것**: 동료 9명의 마을 도트 · 이름 있는 대사(단계 2~3), 수비 모드 성문 · 성벽(단계 5), 시장 · 의뢰 게시판(단계 7~8).
 
 ### 3.2 단계 2 — 이야기 · 주민 명부 · 해금 시간표(`STORY.md` 3.4 · 6.4 · 9 · 10.4, `lore/SCENARIO.md`)
 

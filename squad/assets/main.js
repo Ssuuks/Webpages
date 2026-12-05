@@ -327,6 +327,7 @@ function notice(title, text, buttons) {
 const SCREENS = ['scrTown', 'scrLevels', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog'];
 function show(id) {
   for (const k of SCREENS) $(k).hidden = k !== id;
+  townView.setActive(id === 'scrTown');   // 마을 주민은 마을이 보일 때만 걷는다
   $('hud').hidden = !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
   const touch = mode === 'play';
   $('touchL').hidden = !touch;
@@ -430,7 +431,7 @@ function startAttract() {
 const townFlags = () => ({ petOpen: endlessOpen(), newHero: newlyEarned().length > 0 });
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
-const townView = createTownView({ root: $('scrTown'), grid: $('townGrid'), onOpen: openBuilding });
+const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding });
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
 function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; heroView = data.heroes.sel; renderHero(); show('scrHero'); armHistory(); }
 function openUpg(only = '') { sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }

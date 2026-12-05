@@ -71,6 +71,14 @@ export function bumpDay(d) {
   d.town.day = townDay(d) + 1;
   return d.town.day;
 }
+/* 마을의 때: 출격 하루가 지날 때마다 낮 → 노을 → 밤 → 새벽(첫날은 낮). 저장하지 않고 날짜에서 센다 */
+export const DAY_PHASES = [
+  { id: 'day', name: '낮' },
+  { id: 'dusk', name: '노을' },
+  { id: 'night', name: '밤' },
+  { id: 'dawn', name: '새벽' },
+];
+export const dayPhase = (d) => DAY_PHASES[townDay(d) % DAY_PHASES.length];
 
 /* ---------- 강화 · 영웅 상한의 상태(화면 main.js와 마을 점이 함께 읽는다) ---------- */
 /* 강화 하나 { lv, cap(지금 살 수 있는 끝), max(이 단계의 끝), canBuy, locked, maxed, at(더 올리려면 깨야 하는 레벨 — 1회차만), stage }.
