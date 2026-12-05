@@ -21,8 +21,8 @@
 
 | ID | 할 일 | 역할 | 선행 | 상태 | PR |
 |---|---|---|---|---|---|
-| X-T1 | CI(`squad-tests.yml`)에 빠진 시험 `guard` · `defense` · `story` · `mates` · `kits` · `learn` 넣기(오래 걸리면 job 나누기) | 테스트 | — | 대기 | |
-| X-T2 | Playwright 화면 흐름 시험: 390×844 · 마을 드래그 → 전체 보기 → 시설 열고 닫기, 콘솔 오류 · 404 없음. 빈 저장 / 수비대 있는 저장 두 번 | 테스트 | — | 대기 | |
+| X-T1 | CI(`squad-tests.yml`)에 빠진 시험 `guard` · `defense` · `story` · `mates` · `kits` · `learn` 넣기(오래 걸리면 job 나누기) | 테스트 | — | 완료 | [#56](https://github.com/Ssuuks/Webpages/pull/56) |
+| X-T2 | Playwright 화면 흐름 시험: 390×844 · 마을 드래그 → 전체 보기 → 시설 열고 닫기, 콘솔 오류 · 404 없음. 새 저장(6a-E1 뒤로는 바로 L1 출격) / 첫 승리 뒤 저장 / 수비대 있는 저장 | 테스트 | — | 완료 | [#56](https://github.com/Ssuuks/Webpages/pull/56) |
 | X-U1 | 첫 설치 캐시 줄이기: 마을 원화 넷(장당 약 690KB) 중 지금 단계 한 장만 미리, 나머지는 볼 때 캐시. 못 받아도 마을이 깨지지 않게 | UX | — | 완료 | [#60](https://github.com/Ssuuks/Webpages/pull/60) |
 | X-U2 | 비주얼 업그레이드 계획: 완료 작업을 기록하고 다음 UX 항목의 순서와 완료 기준을 정리 | UX | — | 완료 | [#58](https://github.com/Ssuuks/Webpages/pull/58) |
 | X-U3 | 마을 원화 4단계, 주민·동료 보행, 전체 보기와 시설 바로가기, 동료 초상과 이야기 삽화 | UX | — | 완료 | [#52](https://github.com/Ssuuks/Webpages/pull/52) |

@@ -28,3 +28,31 @@ jobs:
         run: node --test squad/tests/sound.mjs
       - name: 마을(구조 · 단계 · 장면 표) 테스트
         run: node --test squad/tests/town.mjs
+  # 오래 걸리는 셈 시험은 나란히 돈다(하나가 실패해도 나머지 결과를 본다)
+  more:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [guard, defense, story, mates, kits, learn]
+    name: ${{ matrix.test }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ${{ matrix.test }} 테스트
+        run: node --test squad/tests/${{ matrix.test }}.mjs
+  town-flow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright 설치
+        run: |
+          npm install --no-save --package-lock=false playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: 화면 흐름 테스트(390×844 — 새 저장 · 마을 · 시설)
+        run: node --test squad/tests/town-flow.mjs
