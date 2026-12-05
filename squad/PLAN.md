@@ -22,16 +22,17 @@
 
 | 무엇 | 어디 |
 |---|---|
-| 판 규칙 · 해시 | `assets/core.js` — `VERSION` · `SIM` 91~92, `newEndless` 2205, `newGame` 3116, `step` 3531, `parFor` 6694, `stateHash` 6816 |
-| 펫이 판에 드는 곳 | `core.js` 3150~3157(`opt.pets` → `s.pet` · `s.pets`, `petAvg`), `petP` 쓰는 곳 3364 · 3456 · 4197~4203 · 4828, 펫 해시 6806~6807 |
-| 영웅이 판에 드는 곳 | `core.js` `s.hero`(3120 둘레), `heroVal` 쓰는 곳 2249 · 3082 · 3162 · 3332 · 3421 |
-| 데이터 | `assets/roster.js` — `CAPS` 127, `HERO_COST` · `heroCost` · `heroCap` 160~163, `heroCapC` 168, `petP` 225, `HEROES` · `PETS` · `EGG` · `SHARD_COIN` · `PET_SLOTS` |
-| 저장 | `assets/store.js` — `defaults` 10(`heroes` 23 · `pets` 39 · `town` 끝), `normalize` 129(맨 끝에 `town`), `load` 213, `save` 228, `heroLvOf` 105, `endlessUnlocks` 73, `capStage` 308 · `heroMaxAt` 314 |
-| 화면 | `index.html` `section#scr*`(680~935: **`scrTown`(허브, 예전 `scrTitle`)** · `scrLevels` · `scrHero` · `scrUpg` · `scrPet` · `scrResult` · `scrEnding` …), `main.js` `show()` 328 · `goTitle` 344 · `renderTitle` 383(→ `townView.render`) · `openBuilding` 438 · `renderUpg` 1094 · `fillCard` 1387 · `begin` 2629(`bumpDay`) · `finish` 3539(구조 줄) |
-| 정산 · 보상 | `main.js` 캠페인 `settleIfOver` 220, 원정 `settleEndless` 2004, 첫 엔딩 알 `openEnding` 1001, 펫 열림 `petOpen` 679 · `endlessOpen` 1794 |
+| 판 규칙 · 해시 | `assets/core.js` — `VERSION` · `SIM` 91~92, `newEndless` 2205(끝에 `resOf` 2260 → `s.res`), `newGame` 3126, `step` 3555, `parFor` 6718, `stateHash` 6840(공명 6870) |
+| 지원(옛 펫)이 판에 드는 곳 | `core.js` 3170~3174(`opt.pets` → `s.pet` · `s.pets`, `petAvg`), 공명 도우미 `resN` · `petPr` · `petOver` 3474~3476(원정 · `s.res`일 때만), `petPr` 쓰는 곳 3384 · 3490 · 4231~4237 · 4862, 캠페인은 그대로 `petP`, 지원 해시 6867~6869 |
+| 대장(옛 영웅)이 판에 드는 곳 | `core.js` `s.hero`(3139 — `opt.hero`), `heroVal` 2249 · 3102 · 3182, 원정 공명이 곱해지는 `heroV` 3479(쓰는 곳 3352 · 3441 · 3933 · 5384 · 5414 · 5801 · 5869 · 5900 · 5903) |
+| 데이터 | `assets/roster.js` — `HEROES` 82, `CAPS` 127, `HERO_COST` · `heroCost` · `heroCap` 160~163, `heroCapC` 168, `PETS` 191, `petP` 225, `EGG` 235 · `SHARD_COIN` 237(옛 저장 · 옛 탭에서만), `PET_SLOTS` 864, **동료** `MATES` 870 · `MATE_IDS` · `matesEarned` · `STAR_MAX` · `STAR_SIG` · `starPetLv` 886~888 · `resCost` 890 · `RES` 891 · `CALL` 894 |
+| 저장 | `assets/store.js` — `defaults` 10(`heroes` 23 · `pets` 39 · `town` 42 · `mates` · `deck` · `parts` · `call` 44~47), `endlessUnlocks` 78, `heroLvOf` 113(`mates`와 옛 `heroes.lv` 중 큰 값), `normalize` 141(맨 끝에 `town`, 그 앞 `migrateMates` 229 — 옛 `heroes` · `pets`를 동료로 옮기고 덱을 옛 필드에 비춘다), `load` 265, `save` 280, `capStage` 360 · `heroMaxAt` 366 |
+| 화면 | `index.html` `section#scr*`(698~951: **`scrTown`(허브)** · `scrLevels` · `scrHero`(동료 숙소, `#heroDeck`) · `scrUpg` · `scrPet`(무전탑, `#pParts`) · `scrResult` · `scrEnding` …), `main.js`(3,974줄) `show()` 331 · `goTitle` 348 · `renderTitle` 387(→ `townView.render`) · `openBuilding` 442 · `heroForRun` 454(덱 대장) · `matesView` 504 · `petsForRun` 597(덱 지원) · `renderUpg` 772 · `fillCard` 1065 · `begin` 2311(`bumpDay`) · `finish` 3225(구조 줄 · `joinByProgress`) |
+| 정산 · 보상 | `main.js` 캠페인 `settleIfOver` 223, 원정 `prepareEndless` 1642(`resForRun` → `opt.res` 1667) · `settleEndless` 1683(보스마다 부품 · `grantBoss`, 결과 '신호' 줄), 첫 엔딩 `openEnding` 679(부품), 지원 열림 `petOpen` 595 · `endlessOpen` 1472 |
 | 마을 | `assets/town.js`(DOM 없는 셈: `rescueOf` · `townPop` · `townStage` · `nextStage` · `townDots` · `BUILDINGS` · `upgState` · `heroLimitOf` · `bumpDay` · `dayPhase`), `assets/townview.js`(이름표 글 · 점 · `createTownView` · `rescueLine`), `assets/townworld.js`(장면: `SPOTS` · `LOOKS` · `DECOR` · `CENTER` · `FOLK` · `bakeGround` · `createTownWorld` — 주민 걷기 · 때 · 불빛), `assets/townart.js` + `assets/town/atlas.webp`(`tools/townart.py`가 `art-src/town/*.webp`에서 오려 만든다 — 손으로 고치지 않는다), `assets/pix/town.js`(그림을 못 불러올 때의 건물 도트 `buildingRaster`) |
-| 시험 | `node --test squad/tests/*.mjs`(Node 22는 폴더를 모듈로 읽어 실패 — 파일 글로브) — `town.mjs`(마을 · 구조 · 저장), `run.mjs`(규칙 · 저장 · 봇), `endgame.mjs`(해시 고정값 · 원정), `learn.mjs`(2회차 배움), `bosses.mjs` · `heroines.mjs` · `art.mjs` · `skins.mjs` · `sound.mjs` |
-| 측정 | `tools/bench.mjs`(레벨 승률) · `petbench.mjs`(펫 세기) · `endless.mjs`(원정 도달 구간) · `caltable.mjs` · `cyctable.mjs`(보정 표) · `benchlib.mjs`(워커 · 봇) |
+| 동료 · 덱 · 호출 | `assets/mates.js`(DOM 없는 셈: `mateOf` · `canLead` · `canSup` · `supLv` · `stepUp`(성 · 공명) · `addSig` · `callOnce` · `callMany` · `givePick` · `buyPack` · `setLead` · `toggleSup` · `resForRun` · `bossSig` · `grantBoss` · `sigLine` · `joinByProgress`), `assets/matesview.js`(`createMatesView` — 숙소 `renderHouse` · 무전탑 `renderRadio`), `assets/story.js`(대사: 지금은 `MATE_LINES`(호출 한 줄 · 5성 한 줄) · `RES_OPEN` — 단계 2 장면은 여기에 더한다) |
+| 시험 | `node --test squad/tests/*.mjs`(Node 22는 폴더를 모듈로 읽어 실패 — 파일 글로브, 다 도는 데 10분 남짓) — `mates.mjs`(동료 · 옮기기 · 덱 · 호출 · 원정 신호 · 공명 해시), `town.mjs`(마을 · 구조 · 저장), `run.mjs`(규칙 · 저장 · 봇), `endgame.mjs`(해시 고정값 · 원정), `learn.mjs`(2회차 배움), `bosses.mjs` · `heroines.mjs` · `art.mjs` · `skins.mjs` · `sound.mjs` |
+| 측정 | `tools/bench.mjs`(레벨 승률) · `petbench.mjs`(펫 세기) · `endless.mjs`(원정 도달 구간, `--pets id:lv,…` · `--res n`) · `caltable.mjs` · `cyctable.mjs`(보정 표) · `benchlib.mjs`(워커 · 봇) |
 
 ## 3. 단계
 
