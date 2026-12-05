@@ -1,0 +1,208 @@
+# 엔진 설계서 — 판 규칙 · 셈 · 저장 · 데이터
+
+엔진(판 규칙 · 셈 · 저장 · 데이터 · 측정)이 **어떻게 짜여 있고, 새 것을 어디에 어떤 꼴로 넣는지**를 정한다.
+무엇을 만드는지는 `STORY.md` · `lore/`가, 할 일과 차례는 `PLAN.md` 0절이, 남은 일 하나하나의 구현 지시는 [`work/`](work/README.md)가 정본이다.
+이 문서와 코드가 다르면 코드가 사실이다. 고친 사람이 이 문서를 같은 PR에서 고친다.
+
+## 0. 한눈에
+
+```
+                    ┌──────────── 화면(UX) ─────────────┐
+                    │ index.html · *view.js · render.js │   DOM · 캔버스 · 소리
+                    └──────────────▲────────────────────┘
+                                   │ 읽기 · 엔진 함수 부르기
+┌──────────────────────────────────┴───────────────────────────────────┐
+│ main.js — 판 흐름(시작 · 끝 · 정산 · 저장 부르기)은 엔진, 화면 열기 · 입력은 UX │
+└───────▲──────────────────▲──────────────────▲────────────────────────┘
+        │                  │                  │
+┌───────┴──────┐  ┌────────┴─────────┐  ┌─────┴──────────────────────────┐
+│ core.js      │  │ store.js save.js │  │ 셈 모듈(DOM 없음)               │
+│ 판 규칙 · 해시 │  │ 저장 · 모양 고치기 │  │ town mates chronicle guard     │
+│ (결정적)      │  │                  │  │ defense insight playlog        │
+└───────▲──────┘  └────────▲─────────┘  │ + 새로: village bond deco send  │
+        │                  │            │         quest lab               │
+┌───────┴──────────────────┴────────┐   └─────────────▲──────────────────┘
+│ 데이터: roster.js · story.js(글) ·  │─────────────────┘
+│ caltable · cyctable · raidtable    │
+└────────────────────────────────────┘
+```
+
+- **화살표는 한 방향**이다. 셈 모듈은 `core.js` · `store.js` · 데이터를 읽고, 화면을 모른다. `core.js`는 `roster.js`만 읽는다(저장 · 마을을 모른다).
+- 셈 모듈끼리는 아래에서 위로만 부른다: `town` ← `mates` · `chronicle` ← `guard` ← `defense` ← (새) `bond` ← `deco` · `quest` ← `send` · `lab` ← `village`(`send`는 `deco`를, `quest`는 `bond`를, `lab`은 `quest`를 부른다). 거꾸로 부르면 순환 import가 생긴다 — 특히 `chronicle`은 `bond`를 부르지 않는다(`bond`가 `chronicle.isSeen`을 부른다). 아래 모듈이 위 모듈의 저장 칸을 읽어야 하면 `store.js`의 작은 읽기 함수(예: `placedN`)를 쓴다.
+- **`village.js`(새로 — 6a-E2에서 만든다)** 가 마을의 하루를 한곳에 묶는다. `main.js`는 `village`의 함수 몇 개만 부르고, 새 기능은 `village` 안에 더한다. 그래서 단계가 늘어도 `main.js`가 커지지 않는다(3절).
+
+## 1. 지키는 것
+
+`PLAN.md` 1절이 정본이다. 엔진이 매일 부딪히는 것만 다시 적는다.
+
+| 약속 | 엔진에서 뜻하는 것 |
+|---|---|
+| 판 규칙 | `core.js`의 `SIM` · `VERSION`을 바꾸지 않는다. 새 규칙은 새 id · 새 `mode` · **선택 필드**로만. 선택 필드가 없으면 `stateHash`가 그대로(6절) |
+| 저장 | 키 `squad.v1`, 필드 **추가만**. `defaults()`에 기본값, `normalize()`에 모양 고치기. 모르는 칸은 버리지 않는다(더 새 탭이 쓴 것) |
+| 가진 것 | 별 · 강화 · 레벨 · 성 · 공명 · 주민 · 수비대 · 꾸미기 · 인연 점수는 줄지 않는다 |
+| 셈할 수 있으면 저장하지 않는다 | 주민 수 · 마을 단계 · 명부 · 새벽 지도 · 만족도 · 가진 꾸미기(진행으로 얻는 몫)는 저장에서 셈한다. 옛 저장도 처음 여는 순간 그만큼이 선다 |
+| DOM 없음 | 셈 모듈은 `document` · `window` · `localStorage`를 쓰지 않는다(`store.js` · `save.js`만 저장소를 안다) |
+| 글 | 대사 · 장면 · 한 줄은 `assets/story.js` 한곳. 셈 모듈의 이름(`name`) · 막힌 까닭(`why`) 같은 화면 글은 그 모듈의 데이터에 둔다(`guard.js` · `defense.js` 꼴) |
+| 숨은 난수 없음 | 저장을 바꾸는 셈은 저장에서 정해지는 굴림(`hash(VERSION, 이름표, …)`)을 쓴다. 사람이 누르는 뽑기(호출)만 `rnd = Math.random`을 받는다 — 그 확률은 화면에 적는다 |
+
+## 2. 하루의 흐름 — 어디서 무엇을 부르나
+
+| 때 | `main.js` 자리(함수 이름으로 찾는다) | 지금 부르는 것 | 새로 부를 것(`village.js`) |
+|---|---|---|---|
+| 부팅 · 다른 탭이 저장 | 맨 위 `syncDefense(data)` · `storage` 이벤트 | `load` → `normalize` → `syncDefense` | `village.onBoot(d)` — 모든 `sync*`를 차례로(멱등) |
+| 출격 시작 | `begin(L)` | `data.plays++` · `bumpDay` · `healSortie` | `village.onBegin(d, run)` — 날이 바뀐 몫(돌아온 파견 · 이주민 · 축제) |
+| 캠페인 판 끝 | `finish()` — 정산 · 별 · `recordRoll` · `joinByProgress` · `syncDefense` 뒤, `save` 앞 | `recordSettle` · `recordRoll` · `syncDefense` | `village.onFinish(d, res)` — 인연(함께 출격) · 현장 의뢰 판정 · 꾸미기 · 만족도. 돌려준 `news`를 결과 화면 · 마을이 쓴다 |
+| 원정 판 끝 | `settleEndless`의 `if (paid) { … }` 블록 끝(결과 화면 · 다른 탭 · 다시 시작이 모두 거친다) | `grantBoss` · 신호 | `village.onEndless(d, res)` — 인연(함께 출격) · 새벽 지도 꾸미기 · 연구소 판 밖 몫 |
+| 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)`(그 안에서 `winRaid` · `loseRaid`) 뒤, 복구 의뢰 판은 빼고 | `winRaid` · `loseRaid` | `village.onRaid(d, { won, lead })` — 대장 인연(7-E2) |
+| 마을을 열 때 | `nextJoinNotice()`의 알림 사슬(장면 · 합류 · 엔딩 · 안내 다음 — `showTownNews`) | `raidView.renderBand` · `townView.render` | `village.townNews(d)` — 쌓인 알림(인연 단계 · 파견 귀환 · 축제)을 하나씩 꺼내 지운다. UX가 6a-U1에서 마을 화면으로 옮긴다 |
+| 원정 출발 | `prepareEndless` | `resForRun` → `opt.res` | `village.labOpt(d)` → `opt.lab`(8-E3), `opt.dawn = 1`(8-E2 — 측정을 넘으면) |
+
+- `res`(판 끝에 넘기는 것)는 한 객체로 모은다: `{ mode: 'campaign' | 'endless', won, cycle, L, stars, prevStars, lead, sup: [], paid, s }`(`s` = 끝난 판 상태 — 의뢰 판정이 읽는다). `paid`가 거짓(다른 탭이 이미 정산)이면 `village`는 아무것도 주지 않는다.
+- `village`의 모든 함수는 `{ news: [...] }`를 돌려준다. 알림 하나는 `{ k: 'bond' | 'deco' | 'joy' | 'mig' | 'fest' | 'send' | 'quest' | 'lab', ... }`(id · 수만) — 화면 글은 `village.newsText(n)`이 그 모듈의 `newsText`로 만든다. 마을에서 보여 줄 알림은 `d.town.news`(최근 8개)에 쌓고 `townNews`가 꺼내며 비운다(`defense.takeNews`와 같은 꼴).
+- 캠페인 정산 코인의 덤(보급창 꾸미기 · 만족도 — 7-E1)은 `village.bonusCoins(d, coins)`를 `finish()`가 `recordSettle` 뒤에 더한다(밤 행렬의 B에는 넣지 않는다).
+
+## 3. 모듈 — 맡는 일
+
+**있는 것**(코드 지도는 `PLAN.md` 2절)
+
+| 모듈 | 맡는 일 | 저장 칸 |
+|---|---|---|
+| `core.js` | 판 규칙 · 시뮬레이션 · `stateHash` · 방어전 판 · 원정 판 | 없음(판 상태 `s`만) |
+| `roster.js` | 판 데이터(대장 · 지원 · 유물 · 탄종 · 지역 · 해금 표) | — |
+| `story.js` | 글: 장면 · 말하는 사람 · 녹음 조각 · 명부 풀 · 레벨 카드 한 줄 · 행렬 한 줄 | — |
+| `store.js` | `defaults` · `normalize`(모양) · 진행 셈(`prog` · `endedCycles` · `chapterEnds` · `capStage` · `sceneReached`) | 전부 |
+| `save.js` | 판 중 저장(이어 하기) · 백업 코드 | `squad.run` |
+| `town.js` | 주민 수 · 마을 단계 · 날짜 · 건물 표 · 점 | `town.day` |
+| `mates.js` | 동료 · 덱 · 성 · 신호 · 공명 · 호출 | `mates` `deck` `parts` `call` |
+| `chronicle.js` | 장면 차례 · 명부 · 기억할 이름 · 첫 출격(#59) | `story` `roll` |
+| `guard.js` | 밤 행렬 경보 · 수비대 · 방어 보상 · B | `guard` `raid` |
+| `defense.js` | 자동 · 위임 · 시설 · 소모품 · 지면 · 복구 · 훈련 | `fort` |
+
+**새로 만드는 것**(남은 일 — 4절의 작업지시서가 만든다)
+
+| 모듈 | 맡는 일 | 저장 칸 | 만드는 지시서 |
+|---|---|---|---|
+| `village.js` | 마을의 하루 묶음: `onBoot` · `onBegin` · `onFinish` · `onEndless` · `onRaid` · `townNews`. 셈은 하지 않고 아래 모듈을 차례로 부른다 | `town.news` | 6a-E2 |
+| `bond.js` | 인연 점수 · 단계 · 단계 한 줄 · 광장 방문 · 모닥불 · 인연 보상(짝 대사 · 결과 한 줄 · 외침) · 방어전 대장 | `bond` `town.camp` | 6a-E2 · 7-E2 |
+| `deco.js` | 꾸미기(얻는 곳 · 가진 것 · 놓기 · 상점) · 생활 시설 단계 · 만족도 · 이주민 · 축제 · 새벽 지도 · 가게 효과 | `town.place` `town.buy` `town.found` `town.mig` `town.wait` `town.fest` `town.got` `town.joy` | 7-E1 |
+| `send.js` | 파견(보내기 · 돌아오기 · 보상 굴림) | `send` | 7-E2 |
+| `quest.js` | 2회차 현장 의뢰 판정 · 현장 노트 | `quest` | 8-E1 |
+| `lab.js` | 연구소 단계 · 두 갈래 고르기 · 원정 옵션(`opt.lab`) | `lab` | 8-E3 |
+
+- 판 규칙에 닿는 새 것은 둘뿐이다: 원정 유물 풀(`opt.dawn` — 8-E2)과 연구소(`opt.lab` — 8-E3). 둘 다 `core.js`의 `newEndless`에 선택 필드로 든다.
+- 9-E1(진보스 글 · 엔딩 불꽃)은 `story.js` · `chronicle.js`에 더한다. 새 모듈은 없다.
+- 가게 효과 · 파견 칸처럼 아래 모듈의 셈에 꾸미기가 닿는 곳은 그 모듈에 한 줄로 넣는다: `mates.pityOf`(무전탑) · `defense.trainCost`(막사) · `bond`의 숙소 덤 · `mates.isAway`(파견 나간 동료는 덱에 못 넣는다).
+
+## 4. 공통 꼴
+
+새 셈 모듈은 `guard.js` · `defense.js`를 본으로 삼는다. 처음 쓰기 전에 둘을 한 번 읽는다.
+
+1. **머리 주석**: 무엇을 맡는지 · 어떤 저장 칸을 쓰는지 · 판 규칙은 읽기만 한다는 것을 3~6줄로.
+2. **수치는 모듈 맨 위 대문자 객체 하나**에 모은다(`GUARD` · `DEF` 꼴 — 예: `BOND` · `DECO` · `SEND` · `QUEST` · `LAB`). 수치마다 `// [초안]` 또는 잰 값의 출처를 단다. 수치를 바꿀 때는 이 객체만 고친다.
+3. **저장을 바꾸는 함수**는 `{ ok: true, ... }` 또는 `{ ok: false, why: '화면에 띄울 까닭' }`을 돌려준다. 실패하면 저장을 하나도 바꾸지 않는다(값을 먼저 확인하고 마지막에 쓴다).
+4. **`sync*(d)` 함수**(진행에 맞추기)는 멱등이다 — 두 번 불러도 결과가 같고, 바뀐 것이 있으면 `true`. 불러온 뒤 · 판 끝에 부른다.
+5. **`*Info(d, …)` 함수**는 화면에 줄 값만 담은 평범한 객체를 돌려준다(저장을 바꾸지 않는다). 화면은 이것만 보고 그린다.
+6. **굴림**: 저장을 바꾸는 굴림은 `hash(VERSION, '이름표', 날짜 · id …) >>> 0` ÷ 2³²(`defense.passRoll` 꼴). 그 확률을 `*Info`로 화면에 내준다.
+7. **저장 모양**: `store.js`에 `fixXxx(o)`를 두고 `normalize` 맨 끝에서 부른다. 숫자는 `clampInt` · `num`, 모르는 id는 버리고, 모르는 **칸**은 `...o`로 남긴다(`fixFort` 꼴). 기본값은 `defaults()`에 한 줄 주석과 함께.
+8. **import 차례**: 아래 모듈만 부른다(0절). 새 모듈이 `village.js`를 부르면 안 된다.
+9. **이름**: 파일 · 함수 · 저장 칸은 영어 소문자(`bondLv` · `town.place`), 화면 글은 한국어.
+
+## 5. 저장 스키마
+
+키 `squad.v1`(`SAVE_V = 2` 그대로). ★ = 남은 일이 더하는 칸. 모든 칸은 없을 때 기본값으로 채워진다.
+
+| 칸 | 모양 | 기본 | 고치는 곳 | 맡는 모듈 |
+|---|---|---|---|---|
+| 진행 | `maxL cur stars best fails cycle endSeen cyc` | 1회차 L1 | `normalize` | store |
+| 강화 · 대장 | `upg upgX fin heroes heroX` | 0 | `normalize` | store |
+| 원정 | `endless { best bestN runs unl kings rel bestT m5 m10 m20 rtix }` · `supply` · `gun` · `ammo` | 0 | `normalize` | store |
+| 동료 | `mates { id: { lv star sig res } }` · `deck { lead sup }` · `parts` · `call` | 진행으로 합류한 동료 | `migrateMates` | mates |
+| 이야기 | `story { seen: [] }` · `roll { L: id }` | 옛 저장은 지난 장면을 본 것으로 | `normalize` | chronicle |
+| 마을 | `town { day }` | `{ day: 0 }` | `normalize`(모르는 칸은 남긴다) | town |
+| ★ 마을 알림 | `town.news: [{ k, … }]`(최근 8) | `[]` | `fixTown`(새로) | village |
+| ★ 꾸미기 | `town.place { 건물id: [꾸미기id] }` · `town.buy { 꾸미기id: 개수 }`(상점) · `town.found { 꾸미기id: 1 }`(파견) | `{}` | `fixTown` | deco |
+| ★ 이주민 | `town.mig`(받은 수) · `town.wait`(비상으로 기다리는 수) · `town.fest`(마지막 축제 날) | 0 · 0 · −1 | `fixTown` | deco |
+| ★ 알린 것 | `town.got { 꾸미기id: 1 }`(알린 꾸미기) · `town.joy`(알린 만족도 단계) — **없을 수 있다**: 없으면 처음 한 번 지금 것으로 조용히 채운다(옛 저장에서 알림이 쏟아지지 않게) | 없음 | `fixTown` · `deco.syncDeco` | deco |
+| ★ 모닥불 | `town.camp`(마지막 모닥불 날) | −1 | `fixTown` | bond |
+| 수비대 | `guard`(첫 경보 전 `null`) · `raid` · `fort` | — | `fixGuard` · `fixRaid` · `fixFort` | guard · defense |
+| ★ 인연 | `bond { 동료id: { p 점수, s 본 단계, t 광장을 누른 날, q 들은 모닥불 수 } }` | `{}` | `fixBond`(새로) | bond |
+| ★ 파견 | `send: [{ id 동료, to 지역 0~5, back 돌아오는 날, at 보낸 날 }]` | `[]` | `fixSend`(새로) | send |
+| ★ 현장 의뢰 | `quest { L: 1 }`(2회차에서 이룬 레벨) | `{}` | `fixQuest`(새로) | quest |
+| ★ 연구소 | `lab: ['', '', '', '', '', '']`(단계마다 고른 갈래 id, '' = 아직) | `[]` | `fixLab`(새로) | lab |
+
+- **셈하는 것(저장하지 않는다)**: `townPop`(+ ★ 새벽 지도 이주민 · ★ 의뢰 구조 인원) · `townStage` · `rollOf` · `chapterEnds` · `baseB` · `raidDue` · ★ `bondLv` · ★ `decoOwned`(진행으로 얻은 꾸미기) · ★ `joyInfo`(만족도) · ★ `dawnMap` · ★ `notes`(현장 노트 = `quest` 수) · ★ `labOpen`.
+- `STORY.md` 11절의 `bond: { 동료id: 점수 }`는 이 표의 `bond { id: { p, … } }`로 넓혔다. `town.deco`는 `town.buy`(상점에서 산 것)로 이름을 바꾸고, 진행으로 얻는 꾸미기는 셈한다(같은 PR에서 `STORY.md` 11절을 고친다 — 7-E1).
+- 백업 코드(`SQD1.`)는 저장을 통째로 실으니 새 칸도 따라간다. 손대지 않는다.
+
+## 6. 판 규칙과 해시
+
+- 판은 `newGame(level, opt)` · `newEndless(opt)` · `newRaid(opt)`로 만든다. `opt`의 **선택 필드**가 판 상태 `s`에 필드를 만들고, 필드는 **값이 있을 때만** 생긴다.
+- `stateHash(s)`는 그 필드가 있을 때만 해시에 넣는다 — 예: `if (s.hero && s.hero.star) h = hash(h, 'star', s.hero.star)`. 그래서 옵션을 안 넘긴 판은 지문이 그대로다.
+- 지금 있는 선택 필드: 대장 성 특성 `s.hero.star` · 원정 공명 `s.res` · 방어전 `s.raid` · 최종 강화 `s.endless.fin` · 72절 배움 `s.learn` · 보급품 `s.endless.sup`.
+- ★ 새로 넣는 것: 원정 유물 풀 `s.endless.dawn`(8-E2) · 연구소 `s.endless.lab`(8-E3). 둘 다 `opt.build === 2`(개편 판)이고 `unl`이 맞는 판에만.
+- **새 선택 필드마다 시험 둘**: ① 옵션 없이 만든 판 = 지금 지문(이미 있는 고정값 시험이 그대로 통과) ② 옵션을 넣은 판은 지문이 다르고, 같은 옵션 · 같은 시드면 두 번 돌려도 같다.
+- `tests/endgame.mjs`의 해시 고정값이 바뀌면 **멈춘다** — 고정값을 고치지 않는다(`work/README.md` '멈출 때').
+
+## 7. 화면 약속 — UX가 부르는 함수
+
+엔진 PR은 이 표의 함수를 만들고, PR '요청' 절에 `@UX`로 어느 화면이 무엇을 부르면 되는지 적는다. 이름이 바뀌면 이 표를 고친다.
+
+| 화면 | 읽기(`*Info`) | 바꾸기(저장) | 지시서 |
+|---|---|---|---|
+| 마을 알림 | `village.townNews(d)` → `[{ k, … }]` | — | 6a-E2 |
+| 광장 방문 | `bond.plazaInfo(d)` → `{ open, day, who: [{ id, spot, line, tapped }] }` | `bond.tapPlaza(d, id)` | 6a-E2 |
+| 동료 숙소 인연 | `bond.bondInfo(d, id)` → `{ id, lv, name, p, next, lines }` + 7-E2 `perks: { deco, pair, win, shout }` | — | 6a-E2 · 7-E2 |
+| 모닥불 | `bond.campInfo(d)` → `{ open, due, id, q, a: [a1, a2], left }` | `bond.answerCamp(d, i)` → `{ reply, big }` | 7-E2 |
+| 짝 대사 · 결과 한 줄 · 외침 | `bond.pairLine(d, ids)` · `bond.winLine(d, id)` · `bond.shoutOf(d, id)` | — | 7-E2 |
+| 꾸미기 | `deco.decoInfo(d)` → `{ owned: [{ id, name, kind, biome, n, placed, from }], slots, place, shop: { open, why, items }, fx }` | `deco.place(d, bid, id)` · `deco.unplace(d, bid, i)` · `deco.buy(d, id)` | 7-E1 |
+| 만족도 · 생활 시설 | `deco.joyInfo(d)` → `{ score, stage, name, next, shops: [{ id, biome, lv, … }], coin, mig, fest }` | — | 7-E1 |
+| 새벽 지도 | `deco.dawnMap(d)` → `{ best, kings, mig, lands: [{ biome, name, loops, mon, sp }] }` | — | 7-E1 |
+| 무전탑 천장 | `mates.pityOf(d)`(꾸미기로 10 → 9) | — | 7-E1 |
+| 파견 | `send.sendInfo(d)` → `{ open, why, slots, out: [{ id, to, back, left }], can: [id], lands: [{ … parts, deco }] }` | `send.dispatch(d, id, to)` | 7-E2 |
+| 현장 의뢰 | `quest.questInfo(d, c, L)` → `{ on, shut, done, who, name, text }` · `quest.notesInfo(d)` → `{ n, of, list }` | — (판 끝에 `village`가 판정) | 8-E1 |
+| 연구소 | `lab.labInfo(d)` → `{ open, notes, rows: [{ n, need, a, b, pick, can }] }` | `lab.choose(d, n, id)` | 8-E3 |
+| 진보스 띠 · 패턴 띠 | `chronicle.bossBand(cycle, L, tag)` → `{ name, kind, title, line }` · `chronicle.patName(cycle, L, k)` | — | 9-E1 |
+| 엔딩 불꽃 · 경기장 한 줄 | `chronicle.linesOf(sc, d)`(불꽃 줄을 바꿔 넣는다 — `fireLine(d)`) · `chronicle.arenaLine(cycle, L, tag)` → `{ name, text }` | — | 9-E1 |
+
+## 8. 시험
+
+| 시험 파일 | 맡는 것 | 남은 일이 더하는 것 |
+|---|---|---|
+| `run.mjs` | 규칙 · 저장 · 버전 · 오프라인 캐시 목록 | 새 모듈이 `sw.js` `SHELL`에 있는지(이미 `main.js` import를 따라가며 본다) |
+| `endgame.mjs` | 해시 고정값 · 원정 | 없음 — 고정값이 그대로 통과해야 한다(8-E2 · 8-E3) |
+| ★ `bond.mjs` | (새로) 인연 · 광장 · 모닥불 · 인연 보상 · 파견 | 6a-E2 · 7-E2 |
+| ★ `deco.mjs` | (새로) 꾸미기 · 만족도 · 이주민 · 축제 · 새벽 지도 · 가게 효과 | 7-E1 |
+| ★ `quest.mjs` | (새로) 현장 의뢰(봇 표본 셋) | 8-E1 |
+| ★ `lab.mjs` | (새로) 원정 유물 풀 · 연구소(옵션 없음 = 지문 그대로 포함) | 8-E2 · 8-E3 |
+| ★ `finale.mjs` | (새로) 진보스 띠 글 · 패턴 띠 · 엔딩 불꽃 · 경기장 한 줄 | 9-E1 |
+
+- 새 기능의 시험은 **새 파일**에 넣는다(`AGENTS.md` 2절 — 있는 시험 파일은 테스트 역할의 것이다). 있는 시험의 기대값은 엔진이 바꾼 셈 때문에 달라질 때만 고친다(지시서가 그 줄을 말한 것만).
+
+- **새 칸마다 꼭 넣는 시험 다섯**: ① 빈 저장 `normalize(defaults())`에 기본값 ② 옛 저장(그 칸이 없는 저장 — `tests/story.mjs`의 `save(…)` 도우미 꼴)이 깨지지 않음 ③ `normalize` 두 번 = 한 번(멱등) ④ 이상한 값(음수 · 모르는 id · 배열 자리에 객체)을 고침 ⑤ 가진 것이 줄지 않음.
+- 새 시험 파일은 CI(`.github/workflows/squad-tests.yml`)에 넣지 않는다 — 테스트 역할(루나)이 넣는다. PR '요청'에 `@테스트`로 파일 이름을 적는다.
+- 돌리는 법은 `AGENTS.md` 6절(`node --test squad/tests/*.mjs` — 폴더를 넘기지 않는다).
+
+## 9. 측정
+
+| 무엇 | 도구 | 기준 |
+|---|---|---|
+| 코인 흐름(만족도 정산 보너스) | `tools/coinflow.mjs` | 강화가 `EXPECT`보다 늦어지지 않는다(지금 값과 차이 1 이내) — 7-E1 |
+| 원정 유물 풀 | `tools/endless.mjs --pair dawn`(새 옵션) | 같은 시드 짝 비교(`ENDGAME.md` 68.2 꼴): 잡은 보스 차이의 평균이 표준오차 2배 안 — 8-E2 |
+| 연구소 두 갈래 | `tools/endless.mjs --pair lab:n`(새 옵션) | 같은 단계의 두 갈래 짝 차이 ≤ 0.6보스(1~5단계 — 6단계는 판 밖) — 8-E3 |
+| 의뢰 이룰 거리 | `tools/questcheck.mjs`(새로 — 시험에는 표본 셋만) | 레벨마다 sloppy 봇 16판의 이긴 판에서 한 번 이상 이룬다 — 8-E1 |
+
+봇으로 재는 것은 승률과 도달 구간뿐이다. 재미 · 글맛은 사람이 직접 해 보고 정한다.
+
+## 10. 남은 엔진 일 지도
+
+| 차례 | 지시서 | 무엇 | 선행 | 판 규칙 | 새 저장 |
+|---|---|---|---|---|---|
+| 1 | [`work/6a-E2.md`](work/6a-E2.md) | `village.js` · 인연 축적 · 단계 한 줄 · 광장 방문 | #59(6a-E1) | 그대로 | `bond` `town.news` |
+| 2 | [`work/7-E1.md`](work/7-E1.md) | 꾸미기 · 생활 시설 · 만족도 · 이주민 · 축제 · 새벽 지도 | 6a-E2 | 그대로 | `town.place/buy/found/mig/wait/fest/got/joy` |
+| 3 | [`work/7-E2.md`](work/7-E2.md) | 모닥불 · 인연 보상 · 방어전 대장 인연 · 파견 | 7-E1 | 그대로 | `send` `town.camp` |
+| 4 | [`work/8-E1.md`](work/8-E1.md) | 현장 의뢰 · 현장 노트 | 6a-E2 | 그대로 | `quest` |
+| 5 | [`work/8-E2.md`](work/8-E2.md) | 원정 유물 풀(새벽이 온 지역) | — | `opt.dawn` | — |
+| 6 | [`work/8-E3.md`](work/8-E3.md) | 연구소 | 8-E1 · 8-E2 | `opt.lab` | `lab` |
+| 7 | [`work/9-E1.md`](work/9-E1.md) | 진보스 띠 글 · 패턴 띠 · 엔딩 불꽃 · 경기장 한 줄 | 6a-E2 | 그대로 | — |
+
+차례대로 하면 선행이 늘 앞에 있다. 실행하는 법은 [`work/README.md`](work/README.md).

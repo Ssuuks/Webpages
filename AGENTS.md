@@ -20,7 +20,7 @@
 
 | 주인 | 파일 (`squad/` 아래) |
 |---|---|
-| 엔진 | `assets/core.js` · `store.js` · `save.js` · `roster.js` · `town.js` · `guard.js` · `defense.js` · `mates.js` · `chronicle.js` · `story.js` · `insight.js` · `playlog.js` · `caltable.js` · `cyctable.js` · `raidtable.js` · `tools/`(`townart.py` 빼고) · `RULES.md` · `DESIGN.md`(판 → 화면 약속) · `ENDGAME.md` · `STORY.md` · `lore/` |
+| 엔진 | `assets/core.js` · `store.js` · `save.js` · `roster.js` · `town.js` · `guard.js` · `defense.js` · `mates.js` · `chronicle.js` · `story.js` · `insight.js` · `playlog.js` · `caltable.js` · `cyctable.js` · `raidtable.js` · (새로 만들 셈 모듈) `village.js` · `bond.js` · `deco.js` · `send.js` · `quest.js` · `lab.js` · `tools/`(`townart.py` 빼고) · `RULES.md` · `DESIGN.md`(판 → 화면 약속) · `ENGINE.md`(엔진 설계서) · `work/`(엔진 작업지시서) · `ENDGAME.md` · `STORY.md` · `lore/` |
 | UX | 화면 · 그림 전부: `assets/*view.js`(`townview` · `matesview` · `storyview` · `raidview` · `fortview`) · `render.js` · `view.js` · `townworld.js` · `townscene.js` · `townart.js` · `settlementart.js` · `pix/` · `audio.js` · `music.js` · `settlement.css` · `index.html` · `assets/town/` · `assets/fonts/` · 아이콘 · `art-src/` · `art-concepts/` · `tools/townart.py` · `manifest.webmanifest` |
 | 테스트 | `tests/` · `../.github/workflows/` |
 | 같이 | `PLAN.md` · `assets/main.js` · `assets/patch.js` · `sw.js` — 아래 규칙대로 |
@@ -60,6 +60,7 @@
 ```
 
 - 머지 전에 최신 `main`과 합쳐 충돌이 없게 한다. 남의 브랜치에 강제 푸시하지 않는다.
+- **이어 쌓기**: 같은 역할의 다음 일이 내 열린 PR에 기대면, 그 PR의 브랜치 위에서 새 브랜치를 만들어 이어 해도 된다(엔진의 `squad/work/` 지시서 차례가 이 꼴이다). 새 PR의 바탕(base)은 `main`이고, 본문 맨 위에 `앞 PR #n이 먼저 머지되어야 한다`고 적는다. 사람은 앞 PR부터 차례로 머지한다.
 - 루나는 엔진 · UX PR이 올라오면 전체 시험을 돌리고 결과를 PR 댓글로 남긴다. 고칠 것은 댓글로만 알리고 남의 브랜치에 직접 커밋하지 않는다.
 
 ## 6. 시험
