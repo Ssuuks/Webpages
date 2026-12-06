@@ -2,7 +2,7 @@
    저장 칸: d.mates[id] = { lv, star, sig, res } · d.deck = { lead, sup } · d.parts · d.call = { pity, pick, packDay, packN } (store.js가 채운다).
    뽑기 난수는 판 밖(rnd 함수를 받는다) — 판의 결정성과 상관없다. 확률은 화면에 그대로 적는다 */
 import { MATES, MATE_IDS, HEROES, PETS, STAR_MAX, STAR_SIG, STAR_TRAIT, starPetLv, resCost, RES, CALL, matesEarned } from './roster.js';
-import { heroLvOf, totalStars } from './store.js';
+import { heroLvOf, totalStars, placedN } from './store.js';
 
 export const mateOf = (d, id) => (d.mates && d.mates[id]) || null;
 export const joined = (d, id) => !!mateOf(d, id);
@@ -13,6 +13,10 @@ export const canSup = (d, id) => !!(MATES[id] && MATES[id].sup && PETS[id] && jo
 export const leadStar = (d, id) => { const n = (mateOf(d, id) || {}).star | 0; return n >= STAR_TRAIT.first.star ? Math.min(STAR_MAX, n) : 0; };
 /* 지원 세기: 성 s = 펫 Lv 2s */
 export const supLv = (d, id) => starPetLv((mateOf(d, id) || {}).star || 1);
+
+/* 무전탑 꾸미기(STORY.md 6.6 — 7-E1): radio에 n개 이상 놓으면 호출 천장이 cut만큼 짧아진다 [초안] */
+export const RADIO_DECO = { n: 2, cut: 1 };
+export const pityOf = (d) => CALL.pity - (placedN(d, 'radio') >= RADIO_DECO.n ? RADIO_DECO.cut : 0);
 
 /* 성 · 공명: 다음 걸음에 드는 신호(5성 전 = 성 올리기, 5성 = 공명 올리기) */
 export function nextStep(m) {
@@ -49,7 +53,7 @@ export function callOnce(d, rnd = Math.random) {
   const { first } = addSig(d, id, CALL.sig);
   d.call.pity = (d.call.pity | 0) + 1;
   let pick = 0;
-  if (d.call.pity >= CALL.pity) { d.call.pity = 0; pick = CALL.pick; d.call.pick = (d.call.pick | 0) + pick; }
+  if (d.call.pity >= pityOf(d)) { d.call.pity = 0; pick = CALL.pick; d.call.pick = (d.call.pick | 0) + pick; }
   return { id, sig: CALL.sig, pick, first };
 }
 /* n번 호출(가진 부품만큼) — 결과 합: { n, sig: { id: 신호 }, pick, first: [id] } */
