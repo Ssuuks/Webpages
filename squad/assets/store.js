@@ -53,6 +53,7 @@ export function defaults() {
     raid: { c: 1, done: {}, rec: {}, coin: [], woke: 0, pend: [], news: [] },   // 이번 회차의 행렬(done: 경보 레벨 → 'direct' | 'auto' | 'hire' | 'pass' | 'lost'), 기록(rec — 회차를 넘어 남는다), 최근 캠페인 정산(B), 행렬에서 깨운 주민, 단계 6: pend 정리할 지나간 행렬 [{ c, k }] · news 정리 소식(화면이 보이고 지운다)
     fort: { fac: {}, scar: [], sleep: 0, fixed: {} },   // 방어 시설(STORY.md 7.4 · 7.8 — 단계 6): 시설id → 단계, 침식 흔적(시설id), 잠든 주민 수, 고친 자리(판자 그림), gift(감시탑을 받았다)
     bond: {},                        // 인연(STORY.md 10.2 — bond.js): 동료id → { p 점수, s 알림을 낸 단계, t 광장에서 누른 날, q 들은 모닥불 수 }. 합류한 동료만
+    quest: {},                       // 현장 의뢰(STORY.md 10.1 — quest.js): 2회차에서 이룬 레벨 → 1(현장 노트)
     supply: { men: false, legend: false, revive: false, relic: '' },   // 무한모드 출격 보급품(ENDGAME.md 27절): 다음 출격에 살 것 — 출격하는 순간 코인을 내고 비운다           // 총 종류(ENDGAME.md 21절 — 무한모드 개편 판): 출격 때 들고 갈 총. 열림은 탄종처럼 모은 별로 센다
   };
 }
@@ -252,7 +253,15 @@ export function normalize(o) {
   out.fort = fixFort(o.fort);
   out.town = fixTown(out.town);
   out.bond = fixBond(o.bond, out, !(o.bond && typeof o.bond === 'object'));
+  out.quest = fixQuest(o.quest);
   return out;
+}
+
+/* 현장 의뢰(quest.js): 1~60 레벨 키만 · 값은 1 */
+function fixQuest(q) {
+  const res = {};
+  if (q && typeof q === 'object' && !Array.isArray(q)) for (const k of Object.keys(q)) { const L = +k; if (q[k] && Number.isInteger(L) && L >= 1 && L <= CYCLE_LEVELS) res[L] = 1; }
+  return res;
 }
 
 /* 밤 행렬 · 수비대의 모양(STORY.md 11절): 숫자는 0 이상 정수, 아는 병과 · 결과만 — 더 새 탭이 더한 칸은 그대로 둔다. 결성 · 지나감은 guard.syncRaid */

@@ -30,7 +30,7 @@
 | X-U5 | 모래 고개 전투 가독성: 게이트·분대·적·위험 예고를 390×844 실화면에서 비교하고 채택한 시안을 적용 | UX | — | 제안 | |
 | X-U6 | 수비대 막사·방어 시설: 병력·부상·침식·복구 상태가 읽히도록 밤 행렬 브리핑과 배치·아이콘을 맞춤 | UX | X-U4 | 제안 | |
 | X-U7 | 눈보라 기지 전장: 원경·중경·길가 소품에 지역의 악몽을 드러내고 모래 고개의 전투 가독성 기준을 검증 | UX | X-U5 | 제안 | |
-| X-E1 | 엔진 설계서 `ENGINE.md` · 남은 엔진 일 작업지시서 `work/`(6a-E2 · 7-E1 · 7-E2 · 8-E1 · 8-E2 · 8-E3 · 9-E1 — 한 세션에서 차례로, `work/README.md`) | 엔진 | — | 완료 | [#61](https://github.com/Ssuuks/Webpages/pull/61) |
+| X-E1 | 엔진 설계서 `ENGINE.md` · 남은 엔진 일 작업지시서 `work/`(6a-E2 · 7-E1 · 7-E2 · 8-E1 · 8-E2 · 8-E2b · 8-E3 · 9-E1 — 한 세션에서 차례로, `work/README.md`) | 엔진 | — | 완료 | [#61](https://github.com/Ssuuks/Webpages/pull/61) |
 | 6a-E1 | 첫 출격: 새 저장은 바로 L1, 첫 승리 정산 뒤 프롤로그를 회상으로. `story.seen` · 이어 하기 · 옛 저장 존중(3.6a) | 엔진 | — | 완료 | #59 |
 | 6a-E2 | 초기 인연: `village.js`(마을의 하루 묶음) · 합류 직후부터 쌓는 인연 셈 · 저장 `bond` · `town.news`, 인연 1~5 단계 한 줄, L2 이후 광장 방문 한 줄(스포일러 막기) — `work/6a-E2.md` | 엔진 | 6a-E1 | 완료 | #64 |
 | 6a-U1 | 첫 진입 화면 흐름 · 회상 프롤로그 연출 · 마을 한 줄 교류 표시 | UX | 6a-E1, 6a-E2 | 대기 | |
@@ -40,9 +40,10 @@
 | 7-E3 | 침식 흔적의 대상을 생활 시설 · 꾸미기 상점 · 의뢰 게시판으로 넓히기(`STORY.md` 7.8 침식 흔적 · v2.87.0 줄 — 지금은 방어 시설만) | 엔진 | 7-E1, 8-E1 | 제안 | |
 | 7-U1 | 광장 · 모닥불 화면, 꾸미기 놓기, 파견 화면, 필요한 그림 주문(`art-src/town/NEEDS.md`) | UX | 7-E1, 7-E2 | 대기 | |
 | 7-T1 | 단계 7 화면 흐름 시험 · 옛 저장에서 열기 | 테스트 | 7-U1 | 대기 | |
-| 8-E1 | 2회차 현장 의뢰 판정 · 현장 노트, 저장 `quest` · 레벨마다 이룰 거리 측정(3.8 — `work/8-E1.md`) | 엔진 | 6a-E2 | 대기 | |
+| 8-E1 | 2회차 현장 의뢰 판정 · 현장 노트, 저장 `quest` · 레벨마다 이룰 거리 측정(3.8 — `work/8-E1.md`) | 엔진 | 6a-E2 | 완료 | |
 | 8-E2 | 원정 유물 풀: 새벽이 온 지역의 유물 먼저(원정 선택 필드 `opt.dawn`) + 같은 시드 짝 비교 측정(3.8 — `work/8-E2.md`) | 엔진 | — | 대기 | |
-| 8-E3 | 연구소: 현장 노트로 여는 6단계 두 갈래(원정 선택 필드 `opt.lab`), 저장 `lab` + 두 갈래 짝 비교 측정(3.8 — `work/8-E3.md`) | 엔진 | 8-E1, 8-E2 | 대기 | |
+| 8-E2b | 지역 유물 한 칸 보장으로 8-E2 풀을 보정하고 64시드 짝 측정, 기준 통과 때만 원정 연결(`work/8-E2b.md`) | 엔진 | 8-E1, 8-E2(#63) | 대기 | |
+| 8-E3 | 연구소: 현장 노트로 여는 6단계 두 갈래(원정 선택 필드 `opt.lab`), 저장 `lab` + 두 갈래 짝 비교 측정(3.8 — `work/8-E3.md`) | 엔진 | 8-E1, 8-E2b | 대기 | |
 | 8-U1 | 의뢰 게시판 · 연구소 · 새벽 지도 화면 | UX | 8-E1 | 대기 | |
 | 8-T1 | 단계 8 화면 흐름 시험 | 테스트 | 8-U1 | 대기 | |
 | 9-U1 | 진보스 시트(≈0.75M px, 외피 단계마다 그림) · 2회차 보스 · 정예 팔레트, 굽기 시간 · 아틀라스 크기 재기(3.9) | UX | — | 완료 | [#62](https://github.com/Ssuuks/Webpages/pull/62) |
@@ -85,6 +86,7 @@
 | 정산 · 보상 | `main.js` 캠페인 `settleIfOver` 229, 원정 `prepareEndless` 1720(`resForRun` → `opt.res`) · `settleEndless` 1761(보스마다 부품 · `grantBoss`, 결과 '신호' 줄), 첫 엔딩 `openEnding` 716(→ 장면 뒤 `openEndingScreen`, 부품), 지원 열림 `petOpen` · `endlessOpen` 621, 탄종 열림은 `ammoOpenOf`(`ammoOpen` 대신), **방어전 보상 `guard.winRaid`(코인 2B · 부품 · 설계도 · 병과 · 깨운 주민 `raid.woke` → `townPopInfo`) · 진 방어 `loseRaid`(부상 — 줄지 않는다) · 자동 · 위임 보상 `defense.sideReward`(70% · 50%)** |
 | 마을 | `assets/town.js`(DOM 없는 셈: `rescueOf` · `townPop` · `townStage` · `nextStage` · `townDots` · `BUILDINGS`(아홉 — **`guard` 수비대 막사 · `fort` 방어 시설**) · `upgState` · `heroLimitOf` · `bumpDay` · `dayPhase`), `assets/townview.js`(이름표 글 · 점 · `createTownView` · `rescueLine`), `assets/townworld.js`(장면: `SPOTS`(**`guard` 성문 옆 · 문 마디 `g1`, `fort` 왼쪽 아래 · 문 마디 `f1`**) · `LOOKS` · **`marks`(덩굴 · 판자 · Zzz)** · `DECOR` · `CENTER` · `FOLK` · `bakeGround` · `createTownWorld` — 주민 걷기 · 때 · 불빛), `assets/townart.js` + `assets/town/atlas.webp`(`tools/townart.py`가 `art-src/town/*.webp`에서 오려 만든다 — 손으로 고치지 않는다), `assets/pix/town.js`(그림을 못 불러올 때의 건물 도트 `buildingRaster`) |
 | 마을 알림 · 인연 | `assets/village.js`(`onBoot` · `onBegin` · `onFinish` · `onEndless` · `townNews` · `newsText`) · `assets/bond.js`(`bondOf` · `bondLv` · `addBond` · `syncBond` · `sortieBond` · `plazaInfo` · `tapPlaza` · `bondInfo`) · `assets/story.js`(`BOND_LINES` · `PLAZA_LINES`) |
+| 현장 의뢰 | `assets/quest.js`(`QUESTS` · `questDone` · `judgeQuest` · `questInfo` · `notesInfo`) · `tools/questcheck.mjs`(2회차 봇 측정) · `town.RESCUE.quest`(의뢰 구조 인원) |
 | 동료 · 덱 · 호출 | `assets/mates.js`(DOM 없는 셈: `mateOf` · `canLead` · `canSup` · `leadStar`(성 특성 — 3성 이상만) · `supLv` · `stepUp`(성 · 공명) · `addSig` · `callOnce` · `callMany` · `givePick` · `buyPack` · `setLead` · `toggleSup` · `resForRun` · `bossSig` · `grantBoss` · `sigLine` · `joinByProgress`), `assets/matesview.js`(`createMatesView` — 숙소 `renderHouse` · 무전탑 `renderRadio`), `assets/story.js`(대사 436줄: `MATE_LINES`(호출 한 줄 · 5성 한 줄) · `RES_OPEN` · **`WHO` · `TAPES` · `SCENES` 37 · `CARD_LINES` · `UNLOCK_ITEMS` · `BAND_ITEMS` · `GRAVES` · `LAST_LINE` · `ROLL`**) |
 | 이야기 | `assets/chronicle.js`(DOM 없는 셈: **첫 출격 `firstSortie` · `beginFirstSortie` · `recallDue`(3.6a)** · `dueScenes` · `markSeen` · `linesOf` · `tapeNoisy` · `pastList` · `bandOf` · `cardLine` · `gravesListed` · `lastLine` · **`recordRoll` · `rollOf` · `rollList`**), `assets/storyview.js`(`createStoryView` — 대화 상자 · 보상 띠 · 지난 이야기 · 주민 명부), 2회차 장 끝 해금 데이터 `roster.js` `CHAPTER_UNLOCKS` 978 |
 | 밤 행렬 · 수비대 | `assets/guard.js`(DOM 없는 셈: `GUARD`(수치) · `CLASSES` · `RAID_KINDS` · `BLUEPRINTS` · `raidCycle` · `raidInfo` · `raidDue` · `guardCap` · `unitSlots` · `guardReady` · `baseB` · `recordSettle` · 막사 `buyRecruit` · `buyGear` · `hireUnit` · `promoteUnit` · 결과 `raidReward` · `raidRecord` · `winRaid` · `loseRaid` · `healSortie` · `formGuard` · `syncRaid`(결성 · 지나감 — 불러온 뒤 · 판 끝, 멱등) · `baseGuards`(표의 바탕)), `assets/raidview.js`(`createRaidView` — 비상 띠 · 북소리 · 방어 시트 · 막사 · 결과), `assets/raidtable.js`(`tools/raidtable.mjs`가 만든다 — 손으로 고치지 않는다), 대사 `story.js` `RAID_LINES` · 장면 `raid_form`, 소리 `audio.js` `sfx.drum`, 그림 `render.js` `rwall` |
@@ -231,7 +233,8 @@
 - **화면**: `8-U1`에서 의뢰 게시판·연구소·새벽 지도에 같은 지역 삽화와 아이콘을 쓴다. 의뢰 진행과 연구 선택, 지도 해금 상태는 기존 엔진 값과 함께 표시한다.
 - 원정 유물 풀: 원정 선택 필드로 넣고, 같은 시드 짝 비교(`ENDGAME.md` 68절 방식)로 도달 구간이 흔들리지 않는지 본다.
 - **저장**: `quest`, `lab`.
-- **엔진 지시서**: 현장 의뢰 `work/8-E1.md` · 원정 유물 풀 `work/8-E2.md` · 연구소 `work/8-E3.md`. 새벽 지도 셈(`deco.dawnMap`)은 7-E1에서 먼저 만든다.
+- **엔진 지시서**: 현장 의뢰 `work/8-E1.md` · 원정 유물 풀 `work/8-E2.md` · 원정 유물 한 칸 보정 `work/8-E2b.md` · 연구소 `work/8-E3.md`. 새벽 지도 셈(`deco.dawnMap`)은 7-E1에서 먼저 만든다.
+- v2.90.0(8-E1): `quest.js` — 2회차 레벨마다 현장 의뢰(끝난 판의 `stats`로 판정) · 현장 노트 = 이룬 수 · 구조 +3 · 대장 인연 +2 · 비상에 게시판 멈춤. 측정 `tools/questcheck.mjs`.
 
 ### 3.9 단계 9 — 진보스 · 그날 밤의 색(`STORY.md` 10.5)
 

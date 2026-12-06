@@ -9,7 +9,7 @@ import { capStage, endedCycles, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMax
 /* ---------- 구조 = 주민(3.3) ---------- */
 /* 구조 대상 R(L): 보통 5 · 정예(어려움) 10 · 대왕(매우 어려움) 20. 별 1 = 첫 클리어 60%, 별 2 80%, 별 3 100%.
    대왕을 깨면 지역 이주민 20 × 장(별과 상관없이). 회차마다 따로 센다 — 구조는 1 · 2회차 이야기의 몫이라 3회차(순찰)부터는 새 주민이 없다 */
-export const RESCUE = { normal: 5, hard: 10, super: 20, star: [0, 0.6, 0.8, 1], migrant: 20, cycles: 2 };
+export const RESCUE = { normal: 5, hard: 10, super: 20, star: [0, 0.6, 0.8, 1], migrant: 20, cycles: 2, quest: 3 };
 export function rescueTarget(L) {
   const t = levelTag(L).tag;
   return t === 'super' ? RESCUE.super : t === 'hard' ? RESCUE.hard : RESCUE.normal;
@@ -49,7 +49,8 @@ export function townPopInfo(d) {
     migrants += p.migrants;
   }
   const woke = d.raid ? Math.max(0, d.raid.woke | 0) : 0;   // 밤 행렬에서 깨운 사람(guard.winRaid — 1 · 2회차)
-  return { total: rescued + migrants + woke, rescued, migrants, woke };
+  const quest = d.quest ? Object.keys(d.quest).length * RESCUE.quest : 0;   // 현장 의뢰로 구한 사람(8-E1)
+  return { total: rescued + migrants + woke + quest, rescued, migrants, woke, quest };
 }
 export const townPop = (d) => townPopInfo(d).total;
 

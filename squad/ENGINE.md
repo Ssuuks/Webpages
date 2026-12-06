@@ -202,7 +202,8 @@
 | 3 | [`work/7-E2.md`](work/7-E2.md) | 모닥불 · 인연 보상 · 방어전 대장 인연 · 파견 | 7-E1 | 그대로 | `send` `town.camp` |
 | 4 | [`work/8-E1.md`](work/8-E1.md) | 현장 의뢰 · 현장 노트 | 6a-E2 | 그대로 | `quest` |
 | 5 | [`work/8-E2.md`](work/8-E2.md) | 원정 유물 풀(새벽이 온 지역) | — | `opt.dawn` | — |
-| 6 | [`work/8-E3.md`](work/8-E3.md) | 연구소 | 8-E1 · 8-E2 | `opt.lab` | `lab` |
-| 7 | [`work/9-E1.md`](work/9-E1.md) | 진보스 띠 글 · 패턴 띠 · 엔딩 불꽃 · 경기장 한 줄 | 6a-E2 | 그대로 | — |
+| 6 | [`work/8-E2b.md`](work/8-E2b.md) | 지역 유물 한 칸 보장 · 64시드 재측정 | 8-E1 · #63(8-E2) | `opt.dawn` 연결은 기준 통과 때만 | — |
+| 7 | [`work/8-E3.md`](work/8-E3.md) | 연구소 | 8-E1 · 8-E2b | `opt.lab` | `lab` |
+| 8 | [`work/9-E1.md`](work/9-E1.md) | 진보스 띠 글 · 패턴 띠 · 엔딩 불꽃 · 경기장 한 줄 | 6a-E2 | 그대로 | — |
 
 차례대로 하면 선행이 늘 앞에 있다. 실행하는 법은 [`work/README.md`](work/README.md).
