@@ -663,7 +663,7 @@ raid:  { c, done: { 레벨: 'direct' | 'auto' | 'hire' | 'lost' }, rec: { 레벨
 town:  { place: { 건물id: [꾸미기id, …] }, deco: { 꾸미기id: 개수 }, day, fest }   // 놓은 것 · 가진 것 · 출격 날짜
 story: { seen: [장면id, …] }               // 본 장면
 roll:  { 레벨: 대장id }                    // 주민 명부 — 그 레벨을 처음 깬 대장(회차마다)
-bond:  { 동료id: 점수 }                    // 인연
+bond:  { 동료id: { p, s, t, q } }          // 인연 — 점수 · 알림을 낸 단계 · 광장에서 누른 날 · 들은 모닥불 수
 quest: { 레벨: 1 }                         // 2회차 현장 의뢰를 이룬 레벨
 lab:   [갈래, …]                           // 연구소에서 고른 것
 send:  [{ id, to, back }]                  // 파견 — 동료 · 땅 · 돌아오는 날
