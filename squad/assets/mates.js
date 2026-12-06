@@ -92,9 +92,11 @@ export function buyPack(d) {
 
 /* ---------- 덱 ---------- */
 export const deckIds = (d) => [...(d.deck.lead ? [d.deck.lead] : []), ...d.deck.sup];
+/* 파견 나간 동료(send.js — 7-E2): 덱에 넣을 수 없다 */
+export const isAway = (d, id) => Array.isArray(d.send) && d.send.some((x) => x && x.id === id);
 /* 대장으로 세운다(지원에 있으면 뺀다) */
 export function setLead(d, id) {
-  if (!canLead(d, id)) return false;
+  if (!canLead(d, id) || isAway(d, id)) return false;
   d.deck.lead = id;
   d.deck.sup = d.deck.sup.filter((x) => x !== id);
   syncLegacy(d);
@@ -105,6 +107,7 @@ export function toggleSup(d, id, slots) {
   if (!canSup(d, id) || id === d.deck.lead) return false;
   const i = d.deck.sup.indexOf(id);
   if (i >= 0) d.deck.sup.splice(i, 1);
+  else if (isAway(d, id)) return false;
   else if (d.deck.sup.length < slots) d.deck.sup.push(id);
   else return false;
   syncLegacy(d);
