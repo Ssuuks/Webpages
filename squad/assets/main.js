@@ -306,15 +306,24 @@ function toast(text, ms = 2200) {
   toastT = setTimeout(() => { el.hidden = true; }, ms);
 }
 let arenaSpeechT = 0;
+/* 보스 등장 띠(0.2초 뒤부터 1.4초)가 지나간 뒤에 띄운다 — 띠의 이름·칭호·대사를 덮지 않게(보스 체력 막대와 같은 1.6초) */
 function showArenaSpeech(line) {
   const box = $('arenaSpeech');
   const speaker = $('arenaSpeaker');
-  speaker.textContent = line.name || '';
-  speaker.hidden = !line.name;
-  $('arenaWords').textContent = line.text;
-  box.hidden = false;
+  const owner = s;
   clearTimeout(arenaSpeechT);
-  arenaSpeechT = setTimeout(() => { box.hidden = true; }, 3800);
+  box.hidden = true;
+  const later = () => { arenaSpeechT = setTimeout(show, 1600); };
+  const show = () => {
+    if (s !== owner || mode !== 'play') return;
+    if (guideHold) { later(); return; }   // 안내가 판을 멈춘 동안은 띠도 멈춰 있다 — 닫히고 띠가 지나간 뒤에
+    speaker.textContent = line.name || '';
+    speaker.hidden = !line.name;
+    $('arenaWords').textContent = line.text;
+    box.hidden = false;
+    arenaSpeechT = setTimeout(() => { box.hidden = true; }, 3800);
+  };
+  later();
 }
 /* 46.3 특별 구간 끝 병력 증감 띠(가속 몰이·함정 길·미로·행운 길 끝, 보스 앞 '이번 구간 달리기') */
 let zoneT = 0;
@@ -363,6 +372,7 @@ function notice(title, text, buttons) {
 const SCREENS = ['scrTown', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
 function show(id) {
   for (const k of SCREENS) $(k).hidden = k !== id;
+  if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
   townView.setActive(id === 'scrTown');   // 마을 주민은 마을이 보일 때만 걷는다
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
   $('hud').hidden = !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
