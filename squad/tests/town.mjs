@@ -87,9 +87,9 @@ test('다음 단계 — 1회차 안은 레벨, 그 뒤는 2회차 엔딩 · 올 
 
 test('옛 저장을 열면 같은 마을이 서고, normalize는 town을 더하고 모르는 키는 잃지 않는다', () => {
   const o = S.normalize(JSON.parse(JSON.stringify(S.defaults())));
-  assert.deepEqual(o.town, { day: 0 });
+  assert.deepEqual(o.town, { day: 0, news: [], place: {}, buy: {}, found: {}, mig: 0, wait: 0, fest: -1 });
   const old = S.defaults(); delete old.town;
-  assert.deepEqual(S.normalize(old).town, { day: 0 });
+  assert.deepEqual(S.normalize(old).town, { day: 0, news: [], place: {}, buy: {}, found: {}, mig: 0, wait: 0, fest: -1 });
   const n = S.normalize({ ...S.defaults(), town: { day: 12, future: 'x' } });
   assert.equal(n.town.day, 12);
   assert.equal(n.town.future, 'x');
