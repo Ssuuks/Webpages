@@ -54,6 +54,7 @@ export function defaults() {
     fort: { fac: {}, scar: [], sleep: 0, fixed: {} },   // 방어 시설(STORY.md 7.4 · 7.8 — 단계 6): 시설id → 단계, 침식 흔적(시설id), 잠든 주민 수, 고친 자리(판자 그림), gift(감시탑을 받았다)
     bond: {},                        // 인연(STORY.md 10.2 — bond.js): 동료id → { p 점수, s 알림을 낸 단계, t 광장에서 누른 날, q 들은 모닥불 수 }. 합류한 동료만
     quest: {},                       // 현장 의뢰(STORY.md 10.1 — quest.js): 2회차에서 이룬 레벨 → 1(현장 노트)
+    send: [],                        // 파견(STORY.md 10.3 — send.js): [{ id, to, back, at }]
     lab: [],                         // 연구소(STORY.md 10.1 — lab.js): 단계마다 고른 갈래 id, '' = 아직
     supply: { men: false, legend: false, revive: false, relic: '' },   // 무한모드 출격 보급품(ENDGAME.md 27절): 다음 출격에 살 것 — 출격하는 순간 코인을 내고 비운다           // 총 종류(ENDGAME.md 21절 — 무한모드 개편 판): 출격 때 들고 갈 총. 열림은 탄종처럼 모은 별로 센다
   };
@@ -256,6 +257,7 @@ export function normalize(o) {
   out.bond = fixBond(o.bond, out, !(o.bond && typeof o.bond === 'object'));
   out.quest = fixQuest(o.quest);
   out.lab = fixLab(o.lab);
+  out.send = fixSend(o.send, out);
   return out;
 }
 
@@ -270,6 +272,16 @@ function fixQuest(q) {
 function fixLab(a) {
   const src = Array.isArray(a) ? a : [];
   return Array.from({ length: 6 }, (_, i) => (typeof src[i] === 'string' ? src[i] : ''));
+}
+
+/* 파견(send.js): 합류한 동료만 · 한 동료 한 번 · 셋까지. 모르는 칸은 그대로 */
+function fixSend(a, out) {
+  const res = [];
+  for (const x of Array.isArray(a) ? a : []) {
+    if (!x || typeof x !== 'object' || !out.mates[x.id] || res.some((y) => y.id === x.id)) continue;
+    res.push({ ...x, to: clampInt(x.to, 0, 5), back: Math.max(0, Math.floor(num(x.back))), at: Math.max(0, Math.floor(num(x.at))) });
+  }
+  return res.slice(0, 3);
 }
 
 /* 밤 행렬 · 수비대의 모양(STORY.md 11절): 숫자는 0 이상 정수, 아는 병과 · 결과만 — 더 새 탭이 더한 칸은 그대로 둔다. 결성 · 지나감은 guard.syncRaid */
@@ -341,7 +353,7 @@ function fixTown(t) {
   for (const [k, v] of Object.entries(obj(t.buy) || {})) { const n = clampInt(v, 0, 3); if (n) buy[k] = n; }
   const found = {};
   for (const [k, v] of Object.entries(obj(t.found) || {})) if (v) found[k] = 1;
-  const out = { ...t, news, place, buy, found, mig: Math.max(0, Math.floor(num(t.mig))), wait: Math.max(0, Math.floor(num(t.wait))), fest: Math.max(-1, Math.floor(num(t.fest, -1))) };
+  const out = { ...t, news, place, buy, found, mig: Math.max(0, Math.floor(num(t.mig))), wait: Math.max(0, Math.floor(num(t.wait))), fest: Math.max(-1, Math.floor(num(t.fest, -1))), camp: Math.floor(num(t.camp, -1)) };
   if (obj(t.got)) { out.got = {}; for (const k of Object.keys(t.got)) if (t.got[k]) out.got[k] = 1; } else delete out.got;
   if (t.joy != null && Number.isFinite(+t.joy)) out.joy = clampInt(t.joy, 1, 3); else delete out.joy;
   return out;
