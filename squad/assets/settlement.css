@@ -935,3 +935,112 @@
 @media (prefers-reduced-motion: reduce) {
   .story-box.story-fire .story-body p { text-shadow: none; }
 }
+
+/* 8-U1 · 마을의 현장 의뢰, 연구소, 원정 지도 */
+.field-screen { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+.field-sheet {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  background: #251c36;
+}
+.field-head, .field-actions {
+  flex: none;
+  padding: 10px 14px;
+  background: #30243f;
+}
+.field-head, .field-head > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.field-head { border-bottom: 1px solid #58486d; }
+.field-head h2 { color: #fff1dd; margin: 0; line-height: 1.1; }
+.field-head .hud-art { width: 34px; height: 34px; flex: none; }
+.field-head button { flex: none; }
+.field-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 12px 14px; }
+.field-actions { display: grid; border-top: 1px solid #58486d; padding-bottom: 14px; }
+.field-summary { display: grid; gap: 5px; margin-bottom: 12px; }
+.field-summary b, .field-summary label { color: var(--amber); font-weight: 700; }
+.field-summary progress { width: 100%; height: 8px; accent-color: var(--amber); }
+.field-summary p, .field-dawn-help { color: #e1d5ec; font-size: 13px; line-height: 1.55; }
+.field-regions, .field-dawn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.field-dawn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; gap: 8px; }
+.field-region-button, .field-land { overflow: hidden; border: 1px solid #625076; border-radius: 10px; background: #1d162b; }
+.field-region-button[aria-pressed="true"] { border-color: var(--amber); background: #513b40; box-shadow: inset 0 -2px var(--amber); }
+.field-region-tile { display: block; position: relative; isolation: isolate; }
+.field-region-art { display: block; width: 100%; image-rendering: pixelated; object-fit: cover; }
+.field-region-tile b {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 11px 2px 4px;
+  color: #fff7ee;
+  background: linear-gradient(transparent, #21182cf5 68%);
+  font-size: 12px;
+  text-align: center;
+}
+.field-region-button small, .field-land .field-state { display: block; padding: 3px 4px; font-size: 12px; text-align: center; }
+.field-list { display: grid; gap: 7px; list-style: none; }
+.field-quest, .field-research { width: 100%; padding: 9px 10px; border: 1px solid #655377; border-radius: 10px; background: #352843; text-align: left; }
+.field-quest { display: grid; gap: 4px; min-height: 52px; }
+.field-quest:disabled { cursor: default; }
+.field-row-head { display: flex; align-items: center; gap: 8px; }
+.field-row-head h3 { margin: 0; color: #fff1dd; }
+.field-row-head .field-region-art { width: 42px; height: 23px; border-radius: 4px; }
+.field-state { font-size: 12px; color: #eee0f6; }
+.field-row-head .field-state { margin-left: auto; }
+[data-state="done"] > .field-row-head .field-state, .field-land[data-state="done"] .field-state, .field-choice[aria-pressed="true"] .field-state { color: #c2f0a1; }
+.field-land[data-state="locked"] .field-region-art { filter: saturate(.37) brightness(.65); }
+.field-quest[data-state="locked"], .field-research[data-state="locked"] { background: #2a2238; }
+.field-quest[data-state="paused"] .field-state { color: #ffceab; }
+.field-effect { color: #e7deed; font-size: 13px; line-height: 1.35; }
+.field-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 7px; }
+.field-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-height: 64px;
+  padding: 8px;
+  border: 1px solid #88729b;
+  border-radius: 8px;
+  background: #453653;
+  text-align: left;
+}
+.field-choice[aria-pressed="true"] { border-color: #c2f0a1; background: #324139; }
+.field-choice:disabled { cursor: default; background: #32293f; border-color: #60516e; }
+.field-choice:disabled b, .field-choice:disabled .field-effect { color: #cbbdd6; }
+.field-choice small { margin-top: auto; }
+.field-dawn-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field-dawn-totals div { padding: 6px 8px; border-radius: 8px; background: #3b2d48; text-align: center; }
+.field-dawn-totals dt { color: #e1d5ec; font-size: 12px; }
+.field-dawn-totals dd { color: var(--amber); font: 24px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.field-dawn-help { margin: 8px 0; }
+.field-land .field-region-tile b { font-size: 14px; }
+.field-land .field-state { min-height: 31px; padding: 7px 4px; }
+.field-notice {
+  background: #2c203a;
+  border: 1px solid #9877b0;
+  border-radius: 10px;
+  padding: 7px 10px;
+  color: #f6e7ff;
+  font-size: 13px;
+  line-height: 1.45;
+}
+#fieldQuestAlert { margin-bottom: 8px; color: #ffceab; }
+.card-quest {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 6px;
+  max-width: 320px;
+  margin-top: 4px;
+  text-align: left;
+}
+.card-quest .hud-art { grid-row: 1 / span 2; width: 30px; height: 30px; }
+.card-quest > span { grid-column: 2; }
+.card-quest .field-card-pause { color: #ffceab; }
+#cardQuestBack { pointer-events: auto; margin-top: 5px; }
+#resFieldNews { margin-bottom: 9px; }

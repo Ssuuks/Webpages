@@ -769,8 +769,9 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     }
   }
   function place() {
+    const layout = scene || TOWN_SCENES[st.ti];
     for (const [id, el] of btns) {
-      const h = scene?.spots[id] || hitOf(id, st.ti);
+      const h = layout.spots[id];
       el.style.left = (h.x * scale) + 'px';
       el.style.top = (h.y * scale) + 'px';
       el.style.width = Math.max(44, h.w * scale) + 'px';
@@ -1194,6 +1195,7 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     g.strokeStyle = night ? '#806272' : '#ab8468';
     g.stroke(fallbackRoads);
     for (const [id, spot] of Object.entries(scene.spots)) {
+      if (id === 'quests' || id === 'lab') continue;
       const [sprite] = lookOf(id, st.ti)[0];
       const [w, h] = sizeOf(sprite);
       if (!w || !h) continue;
@@ -1223,6 +1225,10 @@ export function createTownWorld({ host, onOpen, onVisit }) {
       g.drawImage(plate, 0, 0, SCENE_W, SCENE_H);
       g.filter = 'none';
     } else drawFallback();
+    const board = scene.spots.quests;
+    if (!st.locked.quests) draw('p:board', board.x + board.w / 2, board.y + board.h, 1.35);
+    const lab = scene.spots.lab;
+    if (!st.locked.lab) draw('lab2', lab.x + lab.w / 2, lab.y + lab.h, 0.56);
     drawFortMarks(t);
     const view = { x0: -ox / scale, y0: -oy / scale, x1: (cr.width - ox) / scale, y1: (cr.height - oy) / scale };
     const castOnStreet = agents.slice();
