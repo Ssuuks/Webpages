@@ -599,13 +599,18 @@ export function bakeGround(ti, phase, texture) {
 }
 
 /* ---------- 그리기 ---------- */
-export function createTownWorld({ host, onOpen }) {
+const VISITOR_ANCHORS = {
+  plaza: ['square', 13, 13], lodge: ['housing', 8, 7], depot: ['loading', 18, 11],
+  forge: ['eastSquare', -20, 5], camp: ['upperLane', -3, -8], hq: ['northSquare', 0, 15],
+};
+
+export function createTownWorld({ host, onOpen, onVisit }) {
   const wrap = document.createElement('div');
   wrap.className = 'tw-wrap';
   const spots = document.createElement('div');
   spots.className = 'tw-spots';
   spots.setAttribute('role', 'group');
-  spots.setAttribute('aria-label', '마을 건물');
+  spots.setAttribute('aria-label', '마을 건물과 동료');
   const people = document.createElement('div');
   people.className = 'tw-people';
   const speech = document.createElement('div');
@@ -637,7 +642,8 @@ export function createTownWorld({ host, onOpen }) {
   cast.src = TOWN_CAST;
 
   const btns = new Map();
-  let st = { ti: 0, phase: 'day', pop: 0, locked: {}, mates: [] };
+  const visitors = new Map();
+  let st = { ti: 0, phase: 'day', pop: 0, locked: {}, mates: [], visits: [], visitDay: -1 };
   let G = graphOf(0), points = NODES;
   let scene = null, plate = null, overview = false, fallbackRoads = null;
   const plates = new Map();
@@ -734,6 +740,34 @@ export function createTownWorld({ host, onOpen }) {
       btns.set(b.id, el);
     }
   }
+  function syncVisitors() {
+    for (const [id, item] of visitors) {
+      if (st.visits.some((v) => v.id === id)) continue;
+      item.button.remove();
+      visitors.delete(id);
+    }
+    for (const visit of st.visits) {
+      const { id, spot, location, tapped } = visit;
+      const name = ROSTER_MATES[id].name;
+      if (!visitors.has(id)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'tw-visitor';
+        button.dataset.visitor = id;
+        button.addEventListener('click', (event) => {
+          event.stopPropagation();
+          if (!dragMoved || !event.detail) onVisit(id);
+        });
+        spots.append(button);
+        visitors.set(id, { button, actor: { role: 'mate', mate: id, visit: true, state: 'act', stn: { pose: 'idle' }, face: 'down', alpha: 1 } });
+      }
+      const item = visitors.get(id);
+      item.spot = spot;
+      item.button.textContent = (tapped ? '✓ ' : '… ') + name;
+      item.button.classList.toggle('talked', tapped);
+      item.button.setAttribute('aria-label', `${tapped ? '대화 다시 보기' : '이야기하기'} · ${name} · ${location}`);
+    }
+  }
   function place() {
     for (const [id, el] of btns) {
       const h = scene?.spots[id] || hitOf(id, st.ti);
@@ -741,6 +775,20 @@ export function createTownWorld({ host, onOpen }) {
       el.style.top = (h.y * scale) + 'px';
       el.style.width = Math.max(44, h.w * scale) + 'px';
       el.style.height = Math.max(44, h.h * scale) + 'px';
+    }
+    const counts = new Map();
+    for (const { spot } of visitors.values()) counts.set(spot, (counts.get(spot) || 0) + 1);
+    const placed = new Set();
+    for (const { spot, button, actor } of visitors.values()) {
+      const [node, dx, dy] = VISITOR_ANCHORS[spot] || VISITOR_ANCHORS.plaza;
+      const [x, y] = scene.points[node];
+      const spread = counts.get(spot) > 1 ? (placed.has(spot) ? 22 : -22) : 0;
+      placed.add(spot);
+      actor.x = x + dx + spread;
+      actor.y = y + dy;
+      button.style.left = Math.round(actor.x * scale) + 'px';
+      button.style.top = Math.round(actor.y * scale) + 'px';
+      button.style.height = Math.max(44, Math.round(25 * scale + 20)) + 'px';
     }
   }
   function fitTags() {
@@ -878,7 +926,7 @@ export function createTownWorld({ host, onOpen }) {
       const n = r.n[st.ti] | 0;
       for (let i = 0; i < n; i++) want.push({ key: r.id + i, role: r.id, name: r.name, kind: r.kind, st: r.st, lines: r.lines, cart: r.cart, speed: r.id === 'porter' ? 19 : 14 });
     }
-    for (const id of st.mates) { const M = MATES[id]; if (M) want.push({ key: 'mate:' + id, role: 'mate', mate: id, st: M.st, lines: M.lines, speed: 14, home: 0 }); }
+    for (const id of st.mates) { const M = MATES[id]; if (M && !visitors.has(id)) want.push({ key: 'mate:' + id, role: 'mate', mate: id, st: M.st, lines: M.lines, speed: 14, home: 0 }); }
     const nf = folkCount(st.pop);
     for (let i = 0; i < nf; i++) want.push({ key: 'folk' + i, role: 'folk', kind: FOLK[i % FOLK.length], st: FOLK_ST, speed: 9 + (i % 3) * 2, home: i });
     const keep = new Map(agents.map((a) => [a.key, a]));
@@ -1071,13 +1119,20 @@ export function createTownWorld({ host, onOpen }) {
     g.fillStyle = '#2A2244'; g.font = '700 6px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y + 0.3); g.textAlign = 'left';
   }
   function drawSpeech(view, t) {
-    if (bubble && (t > bubble.until || !agents.includes(bubble.a))) bubble = null;
+    if (bubble) {
+      const a = bubble.a;
+      const here = a.visit ? visitors.get(a.mate)?.actor === a : agents.includes(a);
+      if (t > bubble.until || !here) bubble = null;
+    }
     speech.hidden = !bubble;
     if (bubble) {
       const { a, text } = bubble;
-      const x = Math.max(view.x0 + 90 / scale, Math.min(view.x1 - 90 / scale, a.x));
+      speech.classList.toggle('tw-visit-speech', !!a.visit);
       if (speech.textContent !== text) speech.textContent = text;
-      speech.style.transform = `translate(${Math.round(x * scale)}px,${Math.round((a.y - 31) * scale)}px) translate(-50%, -100%)`;
+      const half = (speech.offsetWidth / 2 + 5) / scale;
+      const x = Math.max(view.x0 + half, Math.min(view.x1 - half, a.x));
+      const y = a.y - (a.visit ? Math.max(25 + 26 / scale, 50 / scale) : 31);
+      speech.style.transform = `translate(${Math.round(x * scale)}px,${Math.round(y * scale)}px) translate(-50%, -100%)`;
     }
   }
 
@@ -1170,7 +1225,9 @@ export function createTownWorld({ host, onOpen }) {
     } else drawFallback();
     drawFortMarks(t);
     const view = { x0: -ox / scale, y0: -oy / scale, x1: (cr.width - ox) / scale, y1: (cr.height - oy) / scale };
-    for (const a of agents.slice().sort((p, q) => p.y - q.y)) {
+    const castOnStreet = agents.slice();
+    for (const { actor } of visitors.values()) castOnStreet.push(actor);
+    for (const a of castOnStreet.sort((p, q) => p.y - q.y)) {
       if (a.x > view.x0 - 35 && a.x < view.x1 + 35 && a.y > view.y0 && a.y < view.y1 + 25) drawAgent(a, t);
     }
     for (const z of zombies) canvasDraw(zombieCanvas(Math.floor(z.f) % 4), z.x, z.y, 0.87, z.x > z.tx, 0.78);
@@ -1251,16 +1308,36 @@ export function createTownWorld({ host, onOpen }) {
     setButtons: makeButtons,
     setOverview(on) {
       overview = on;
+      wrap.classList.toggle('tw-overview', on);
+      if (bubble?.a.visit) bubble = null;
       cameraMode = '';
       resize();
       fitTags();
       kick();
     },
-    /* s: { ti, phase, pop, locked: { radio: true }, mates: ['mungchi', ...] } */
+    focusVisitor(id) {
+      const item = visitors.get(id);
+      if (!item) return;
+      host.scrollLeft = item.actor.x * scale - host.clientWidth / 2;
+      host.scrollTop = item.actor.y * scale + padT - host.clientHeight / 2;
+      item.button.focus({ preventScroll: true });
+      dirty = true;
+      kick();
+    },
+    sayVisitor(id, text) {
+      const a = visitors.get(id)?.actor;
+      if (!a) return;
+      bubble = { a, text, until: performance.now() / 1000 + 7 };
+      dirty = true;
+      kick();
+    },
+    /* s: 마을 상태와 오늘 정해진 방문자 */
     update(s) {
+      if (st.visitDay !== s.visitDay && bubble?.a.visit) bubble = null;
       st = { ...st, ...s };
       const next = TOWN_SCENES[st.ti];
       if (next !== scene) useScene(next);
+      syncVisitors();
       syncAgents();
       resize();
       frame(performance.now());
@@ -1268,6 +1345,7 @@ export function createTownWorld({ host, onOpen }) {
     },
     setActive(on) {
       if (on && !wantActive && scene && navigator.onLine && !plates.has(scene.id)) plate = loadPlate(scene, true);
+      if (!on && bubble?.a.visit) bubble = null;
       wantActive = !!on;
       active = wantActive && !document.hidden;
       if (active) { resize(); fitTags(); kick(); }

@@ -756,3 +756,119 @@
   .town-shortcut i.hud-art { width: 33px; height: 33px; }
 }
 #scrTown .tw-spot.label-offscreen .tw-tag { visibility: hidden; }
+
+/* 첫 귀환에서 보여 주는 시설 안내와 방문 동료 */
+.town-first-return {
+  justify-self: start;
+  width: fit-content;
+  max-width: calc(100% - 96px);
+  padding: 7px 10px;
+  border: 1px solid #ffd18a99;
+  border-radius: 8px;
+  background: #2b2135f5;
+  color: #ffe8c3;
+  font: 700 13px/1.35 var(--body);
+  word-break: keep-all;
+}
+#scrTown:has(.town-first-return:not([hidden])) #btnFacilities {
+  border-color: #ffe297;
+  box-shadow: 0 0 0 2px #eeb464, 0 4px 14px #2b1c32d9;
+}
+.town-visit-list {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.town-visit-list button {
+  min-height: 44px;
+  padding: 5px 10px;
+  border: 1px solid #86c8be9e;
+  border-radius: 9px;
+  background: #24313bed;
+  color: #e4fcf4;
+  font-size: 12px;
+  font-weight: 700;
+}
+.town-visit-list button::before {
+  content: '…';
+  display: inline-block;
+  margin-right: 6px;
+  color: #a4e0d4;
+}
+.town-news {
+  grid-column: 1 / -1;
+  display: flex;
+  width: min(365px, 100%);
+  justify-content: space-between;
+  align-items: start;
+  gap: 5px;
+  padding: 7px 5px 8px 11px;
+  border: 1px solid #e8bd827d;
+  border-radius: 9px;
+  background: #2a2136f5;
+  color: #fff0d6;
+  box-shadow: 0 4px 14px #2415308f;
+}
+.town-news b { color: #ffcf8d; font: 400 17px/1.2 var(--display); }
+.town-news p { margin-top: 3px; font-size: 13px; line-height: 1.4; word-break: keep-all; }
+.town-news button { flex: none; width: 44px; height: 44px; border-radius: 7px; color: inherit; font-size: 20px; }
+
+.tw-visitor {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 44px;
+  padding: 0 3px;
+  color: #e4fcf4;
+  font: 700 12px/1.5 var(--body);
+  white-space: nowrap;
+  touch-action: none;
+}
+.tw-visitor::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px 0 auto;
+  height: 19px;
+  border: 1px solid #a0e2d3b3;
+  border-radius: 6px;
+  background: #24313bf5;
+}
+.tw-visitor.talked { color: #e0eae5; }
+.tw-visitor.talked::before { border-color: #a4c5ad99; }
+.tw-visitor:focus-visible { outline: 2px solid #ffdc8f; border-radius: 7px; }
+.tw-overview .tw-visitor { visibility: hidden; }
+.tw-visit-speech {
+  max-width: min(225px, calc(100vw - 20px));
+  border-color: #5e8f83;
+  font-size: 14px;
+  word-break: keep-all;
+}
+
+#scrStory.story-recall .story-illustration {
+  filter: sepia(.36) saturate(.66) brightness(.91);
+}
+#scrStory.story-recall .story-box {
+  border-color: #bd955e;
+  border-top-color: #ffd297;
+  background: linear-gradient(150deg, #422f35fa, #281d28fa);
+}
+#scrStory.story-recall .story-tag { color: #ffdaa6; }
+
+.mate-bond {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 8px 9px;
+  border: 1px solid #80bbac65;
+  border-radius: 7px;
+  background: #27303b94;
+  color: #e7f7ed;
+  font-size: 12px;
+}
+.mate-bond > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+.mate-bond span { color: #c9e0d8; }
+.mate-bond progress { width: 100%; height: 8px; accent-color: #a5dccc; }
