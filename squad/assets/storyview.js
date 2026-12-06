@@ -17,6 +17,7 @@ export function createStoryView(ctx) {
   let queue = [];          // 이어서 보여 줄 장면
   let cur = null;          // 지금 장면 { sc, lines, i, replay, noise }
   let after = null;        // 다 끝난 뒤 이어서 할 일
+  let firstRecall = false;
   let typing = 0;          // 글자가 나오는 타이머
   let full = '';           // 지금 줄의 온전한 글
   let shown = false;       // 지금 줄이 다 나왔나
@@ -68,7 +69,11 @@ export function createStoryView(ctx) {
     box.className = `story-box st-${w.style || 'say'}${cur.noise ? ' noise' : ''}`;
     $('storyBand').hidden = true;
     $('storyLine').hidden = false;
-    $('storyTag').textContent = sc.grp ? `${sc.grp} · ${sc.title}` : sc.title;
+    const prologue = sc.id === 'prologue' && sc.recall;
+    const back = prologue && i === lines.length - 1;
+    root().classList.toggle('story-recall', !!sc.recall && !back);
+    const title = sc.grp ? `${sc.grp} · ${sc.title}` : sc.title;
+    $('storyTag').textContent = prologue ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.recall ? `회상 · ${sc.title}` : title;
     const face = $('storyFace');
     face.textContent = '';
     face.hidden = !(WHO[ln.who] && w.name);
@@ -79,7 +84,7 @@ export function createStoryView(ctx) {
     setText(noisy ? scramble(ln.text) : ln.text, noisy);
     const dots = $('storyDots');
     dots.textContent = lines.length <= 14 ? lines.map((_, k) => (k === i ? '●' : '○')).join('') : `${i + 1} / ${lines.length}`;
-    $('storyNext').textContent = i >= lines.length - 1 ? '탭해서 닫아요' : '탭해서 넘겨요 ▶';
+    $('storyNext').textContent = i >= lines.length - 1 ? (back && !cur.replay ? '탭해서 마을로' : '탭해서 닫아요') : '탭해서 넘겨요 ▶';
   }
   function renderBand() {
     const b = bandOf(cur.sc);
@@ -114,11 +119,13 @@ export function createStoryView(ctx) {
       if (names.length) lines = lines.concat([{ who: 'sys', text: `명부에 적혔어요 — ${names.map((g) => g.name || g.note).join(' · ')}`, grave: true }]);
     }
     cur = { sc, lines, i: 0, replay, noise: sc.kind === 'tape' && tapeNoisy(d, sc.tape) };
+    if (!replay && sc.id === 'prologue' && sc.recall) firstRecall = true;
     if (!replay && !isSeen(d, sc.id)) { markSeen(d, sc.id); ctx.save(); }
     const art = $('storyIllustration');
     const scene = Object.hasOwn(SCENE_ART, sc.id) ? SCENE_ART[sc.id] : '';
     root().dataset.scene = scene;
     root().classList.toggle('story-tape', sc.kind === 'tape');
+    root().classList.remove('story-recall');
     art.hidden = true;
     if (scene) {
       art.onload = () => { if (root().dataset.scene === scene) art.hidden = false; };
@@ -138,8 +145,11 @@ export function createStoryView(ctx) {
     root().hidden = true;
     cur = null;
     const fn = after;
+    const arrived = firstRecall;
     after = null;
+    firstRecall = false;
     if (fn) fn();
+    if (arrived) ctx.onFirstRecall?.();
   }
   function advance() {
     if (!cur) return;
