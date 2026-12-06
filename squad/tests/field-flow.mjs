@@ -57,6 +57,7 @@ function chapterTwoSave() {
   save.story.seen = SCENES.map((scene) => scene.id);
   save.seenSim = SIM;
   Object.assign(save.tips, { townStory: 1, story: 1, endgame: 1 });
+  save.nagged = 1;   // maxL ≥ 10의 백업 권하기 안내가 늦게 떠서 클릭을 가로막지 않게
   syncBond(save, []);
   // Run the actual settlement hook: L5's keep-half request becomes the fifth note and a town alert.
   const result = onFinish(save, {
@@ -82,6 +83,7 @@ function oldSave() {
   const save = defaults();
   save.maxL = 61; save.cur = 1; save.v = 1;
   for (const key of ['cycle', 'endSeen', 'cyc', 'endless', 'town', 'guard', 'raid', 'fort', 'bond', 'quest', 'lab']) delete save[key];
+  save.nagged = 1;   // 백업 권하기 안내가 게시판 클릭을 가로막지 않게
   return save;
 }
 
@@ -214,7 +216,9 @@ test('390×844: 8-U1 게시판·연구소·새벽 지도와 정산 알림, 1회�
         await page.locator('#scrQuests').waitFor({ state: 'visible' });
         assert.equal(await page.locator('#fieldQuestCount').innerText(), '현장 노트 0 / 60');
         assert.equal(await page.locator('#fieldQuestLab').isDisabled(), true);
-        assert.equal(await page.locator('#fieldQuestList .field-quest').count(), 60);
+        // 게시판은 한 지역(10레벨)씩 보여 준다 — 여섯 지역 탭 · 고른 지역의 의뢰 10개
+        assert.equal(await page.locator('#fieldQuestRegions .field-region-button').count(), 6);
+        assert.equal(await page.locator('#fieldQuestList .field-quest').count(), 10);
         assert.deepEqual(errors, [], '옛 저장에서 브라우저 오류');
       } finally { await context.close(); }
     });
