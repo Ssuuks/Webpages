@@ -118,7 +118,7 @@
 | 원정 | `endless { best bestN runs unl kings rel bestT m5 m10 m20 rtix }` · `supply` · `gun` · `ammo` | 0 | `normalize` | store |
 | 동료 | `mates { id: { lv star sig res } }` · `deck { lead sup }` · `parts` · `call` | 진행으로 합류한 동료 | `migrateMates` | mates |
 | 이야기 | `story { seen: [] }` · `roll { L: id }` | 옛 저장은 지난 장면을 본 것으로 | `normalize` | chronicle |
-| 마을 | `town { day, news, place, buy, found, mig, wait, fest, got?, joy? }` | `{ day: 0 }` 뒤 `fixTown`이 새 칸 채움 | `fixTown`(모르는 칸은 남긴다) | town · village · deco |
+| 마을 | `town { day, news, place, buy, found, mig, wait, fest, got?, joy?, camp }` | `{ day: 0 }` 뒤 `fixTown`이 새 칸 채움 | `fixTown`(모르는 칸은 남긴다) | town · village · deco |
 | ★ 마을 알림 | `town.news: [{ k, … }]`(최근 8) | `[]` | `fixTown` | village |
 | ★ 꾸미기 | `town.place { 건물id: [꾸미기id] }` · `town.buy { 꾸미기id: 개수 }`(상점) · `town.found { 꾸미기id: 1 }`(파견) | `{}` | `fixTown` | deco |
 | ★ 이주민 | `town.mig`(받은 수) · `town.wait`(비상으로 기다리는 수) · `town.fest`(마지막 축제 날) | 0 · 0 · −1 | `fixTown` | deco |
