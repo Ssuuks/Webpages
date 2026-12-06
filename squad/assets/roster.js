@@ -490,6 +490,8 @@ export const RELICS = {
 export const RELIC_TRIBE = { build: '빌드', grow: '성장', boss: '보스', land: '지형', luck: '운', live: '생존', rule: '규칙' };
 /* 77절(68.4): 개편 판의 새 판에 안 나오는 유물 — 병력만 주거나(지워진다 — 68.1) 고르기 · 다시 뽑기를 더 주는 것, 그리고 자리를 넘긴 것(부활 서약 → 근위대 · 폭약 배낭 → 화약 전문가) */
 export const RELIC_CUT = ['ladder', 'loot', 'dice', 'compass', 'megaphone', 'scope', 'lucky', 'coil', 'drum', 'manual', 'pledge', 'charge'];
+/* 8-E2(STORY.md 8.1): 원정 유물의 지역(BIOMES 차례) — 그 지역에 새벽을 가져온 바퀴에 먼저 나온다 */
+export const RELIC_REGION = { boots: 0, hoard: 0, cryo: 1, ward: 1, powder: 2, ap: 2, resonator: 3, pouch: 3, guard: 4, fourth: 5 };
 export const RELIC_IDS = Object.keys(RELICS);
 
 /* 적 변이(ENDGAME.md 18.6 — 빌드 개편 판의 무한모드): 대왕(6구간마다)을 잡으면 다음 바퀴의 변이가 무작위로 정해지고 바로 알려진다. 판 끝까지 쌓인다.

@@ -5,6 +5,7 @@
    (2: 탄 효과·탄종 상자·시너지 + 4구간부터 장애물(장갑문·폭발 드럼통·방패 정예) — core.CARD.stageMax까지. 장애물만 끄고 재려면 C.RUN_ORDER.obstacle = Infinity),
    --ammo는 별로 열린 탄종(기본 넷 다 — 탄종 카드 후보).
    3단계(유물 — 대왕 보스 뒤): --unl 3 [--relics all|compass,coil,…](열린 유물, 기본 all) [--hold ward,…](처음부터 가진 유물 — 유물마다 재 보기).
+   --dawn: 새벽 유물 풀(opt.dawn = 1) · --pair dawn: 같은 시드에서 dawn 없이/있이 두 판을 돌려 잡은 보스 차이(뒤 − 앞)를 잰다.
    --flame: 화염병 줄(4단계)을 연 판(특수병 카드·철창·금색 칸에 화염병이 나온다 — think는 화염병을 THINK.sp.flame으로 본다. '그 병과 우선' 고르기는 밸런스 때 더한다) */
 import * as C from '../assets/core.js';
 import * as R from '../assets/roster.js';
@@ -32,6 +33,11 @@ export function runEndless(opt, pol, maxSeg = 30, maxTicks = 60 * 60 * 30, pick 
   return out;
 }
 export const median = (a) => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[Math.floor((b.length - 1) / 2)] : 0; };
+const meanAndSE = (a) => {
+  const mean = a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+  const sd = a.length > 1 ? Math.sqrt(a.reduce((sum, x) => sum + (x - mean) ** 2, 0) / (a.length - 1)) : 0;
+  return { mean, se: sd / Math.sqrt(a.length || 1) };
+};
 
 /* ---------- 카드 고르기(사람 대리) ----------
    makePicker(name, seed, opt) → pick(s, offer, pol) → 카드 번호. pol은 runEndless가 넘기는 이동 봇('look'만 쓴다 — opt.pol이 있으면 그것).
@@ -216,6 +222,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const maxSeg = +arg('max', 30);
   const bots = arg('bots', 'sloppy0.1,sloppy0.3,idle,random').split(',');
   const cards = (arg('cards', '') || '').split(',').filter(Boolean);
+  const pair = arg('pair', '');
+  if (pair && pair !== 'dawn') throw new Error(`모르는 짝 비교: ${pair}`);
   const unl = +arg('unl', cards.length ? 1 : 0);
   const ammoOpen = (arg('ammo', AMMO_IDS.join(',')) || '').split(',').filter(Boolean);
   const ids = (v) => (v === 'all' ? RELIC_IDS.slice() : (v || '').split(',').filter((id) => RELICS[id]));
@@ -227,15 +235,23 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const name of bots) {
     for (const pk of cards.length ? cards : [null]) {
       const res = [];
+      const pairDiff = [];
       const t0 = Date.now();
       for (let i = 0; i < seeds; i++) {
-        const pol = makeBot(name, 1000 + i, { skill: true });
         const o = { seed: 77 + i * 13, start: C.START_N + 2 * Math.min(up, +arg('startup', up)), fire: up, hero: hero === 'none' ? null : { id: hero, lv: heroLv } };
         if (pets.length) o.pets = pets;
         if (resN > 0) { o.res = {}; for (const id of [...(o.hero ? [o.hero.id] : []), ...pets.map((q) => q.id)]) o.res[id] = resN; }   // 공명(STORY.md 4.5): 덱 전원에 같은 공명
         if (pk && flag('build')) o.build = 2;
         if (pk) { o.unl = unl; o.ammoOpen = ammoOpen; if (unl >= 3) { o.relicsOpen = relicsOpen; o.relics = hold; } if (flag('flame')) o.flame = true; }
-        res.push(runEndless(o, pol, maxSeg, undefined, pk ? makePicker(pk, 2000 + i) : null));
+        if (flag('dawn')) o.dawn = 1;
+        const run = (opt) => runEndless(opt, makeBot(name, 1000 + i, { skill: true }), maxSeg, undefined, pk ? makePicker(pk, 2000 + i) : null);
+        if (pair === 'dawn') {
+          const before = { ...o }; delete before.dawn;
+          const after = { ...o, dawn: 1 };
+          const a = run(before), b = run(after);
+          res.push(flag('dawn') ? b : a);
+          pairDiff.push(b.bosses - a.bosses);
+        } else res.push(run(o));
       }
       const b = res.map((r) => r.bosses);
       const hist = {};
@@ -246,7 +262,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const rh = {};
       for (const p of res.flatMap((r) => r.picks || [])) if (p.startsWith('relic:')) rh[p.slice(6)] = (rh[p.slice(6)] | 0) + 1;
       const rl = Object.keys(rh).length ? ` | 유물 ${Object.entries(rh).map(([k, v]) => `${k} ${v}`).join(' ')}` : '';
-      console.log(`${label} up${up}${resN ? ` res${resN}` : ''} 중앙 ${median(b)} 평균 ${(b.reduce((a, c) => a + c, 0) / b.length).toFixed(2)} 최소 ${Math.min(...b)} 최대 ${Math.max(...b)} | 분포 ${JSON.stringify(hist)} | 시간 중앙 ${Math.round(median(res.map((r) => r.t)))}초 코인 중앙 ${median(res.map((r) => r.coins))} | 경기장에서 죽음 ${res.filter((r) => r.arena).length}/${res.length}${ch}${rl} | ${Date.now() - t0}ms`);
+      const paired = pair === 'dawn' ? (() => { const x = meanAndSE(pairDiff); return ` | 짝 dawn: 평균 차 ${x.mean.toFixed(2)} · 표준오차 ${x.se.toFixed(2)} · n ${pairDiff.length}`; })() : '';
+      console.log(`${label} up${up}${resN ? ` res${resN}` : ''} 중앙 ${median(b)} 평균 ${(b.reduce((a, c) => a + c, 0) / b.length).toFixed(2)} 최소 ${Math.min(...b)} 최대 ${Math.max(...b)} | 분포 ${JSON.stringify(hist)} | 시간 중앙 ${Math.round(median(res.map((r) => r.t)))}초 코인 중앙 ${median(res.map((r) => r.coins))} | 경기장에서 죽음 ${res.filter((r) => r.arena).length}/${res.length}${ch}${rl} | ${Date.now() - t0}ms${paired}`);
       if (flag('trace')) for (const r of res.slice(0, 6)) console.log('   ', r.bosses, r.cause, r.arena ? 'arena' : 'run', 'ns', r.ns.join('→'), 'peak', r.peak, ...(r.picks ? ['picks', r.picks.join(',')] : []));
     }
   }

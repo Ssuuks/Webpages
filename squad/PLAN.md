@@ -41,7 +41,7 @@
 | 7-U1 | 광장 · 모닥불 화면, 꾸미기 놓기, 파견 화면, 필요한 그림 주문(`art-src/town/NEEDS.md`) | UX | 7-E1, 7-E2 | 대기 | |
 | 7-T1 | 단계 7 화면 흐름 시험 · 옛 저장에서 열기 | 테스트 | 7-U1 | 대기 | |
 | 8-E1 | 2회차 현장 의뢰 판정 · 현장 노트, 저장 `quest` · 레벨마다 이룰 거리 측정(3.8 — `work/8-E1.md`) | 엔진 | 6a-E2 | 완료 | [#65](https://github.com/Ssuuks/Webpages/pull/65) |
-| 8-E2 | 원정 유물 풀: 새벽이 온 지역의 유물 먼저(원정 선택 필드 `opt.dawn`) + 같은 시드 짝 비교 측정(3.8 — `work/8-E2.md`) | 엔진 | — | 대기 | |
+| 8-E2 | 원정 유물 풀: 새벽이 온 지역의 유물 먼저(원정 선택 필드 `opt.dawn`) + 같은 시드 짝 비교 측정(3.8 — `work/8-E2.md`) | 엔진 | — | 완료 — 연결 보류(측정) | [#63](https://github.com/Ssuuks/Webpages/pull/63) |
 | 8-E2b | 지역 유물 한 칸 보장으로 8-E2 풀을 보정하고 64시드 짝 측정, 기준 통과 때만 원정 연결(`work/8-E2b.md`) | 엔진 | 8-E1, 8-E2(#63) | 대기 | |
 | 8-E3 | 연구소: 현장 노트로 여는 6단계 두 갈래(원정 선택 필드 `opt.lab`), 저장 `lab` + 두 갈래 짝 비교 측정(3.8 — `work/8-E3.md`) | 엔진 | 8-E1, 8-E2b | 대기 | |
 | 8-U1 | 의뢰 게시판 · 연구소 · 새벽 지도 화면 | UX | 8-E1 | 대기 | |
@@ -75,7 +75,7 @@
 
 | 무엇 | 어디 |
 |---|---|
-| 판 규칙 · 해시 | `assets/core.js` — `VERSION` · `SIM` 92~93, `newEndless` 2206(끝에 `resOf` 2256 → `s.res`), `heroStar` 3127 · `newGame` 3129(성 특성 → `s.hero.star`), **밤 행렬 `RAID` 3205(단계 6: `bossPow` · `bossKill2` · `learnFoes` · `muts` · `mutN` · `fix` · `fac`) · `RAID_SP` 3242 · `raidL` · `raidLook` · `raidRow` 3253(표 `assets/raidtable.js` · 없으면 초안 식 — 줄의 `boss`는 45초를 넘던 칸만) · `raidMix` · `raidPlan` · `RAID_CHUNK` 3288 · `raidTwist` 3339(2회차부터 배운 적 · 변이) · `raidLearn` 3350 · `raidMutate` 3363 · `buildRaid` 3398(`RCAP`을 그 판의 몸으로 걸었다 푼다 → `buildRaid0`, `opt.fix` = 복구 의뢰 판) · `newRaid` 3472(`s.mode = 'raid'` · `s.raid`, 단계 6 선택 옵션 `fix` · `fire` · `wall` · `lamp` · `medic` · `guardN` · `flare` · `armorUp` · `spUp`)**, `lose` 3669(방어전의 공병조 바리케이드 · 방탄 — `s.raid`일 때만), `step` 3907, `parFor` 7236(키에 대장의 성), `stateHash` 7358(공명 · `star` · **`raid` · `raid.fix` 7435**는 필드가 있을 때만) |
+| 판 규칙 · 해시 | `assets/core.js` — `VERSION` · `SIM` 92~93, `newEndless` 2206(`opt.dawn` → `s.endless.dawn` 8-E2, 끝에 `resOf` 2256 → `s.res`), `heroStar` 3127 · `newGame` 3129(성 특성 → `s.hero.star`), **밤 행렬 `RAID` 3205(단계 6: `bossPow` · `bossKill2` · `learnFoes` · `muts` · `mutN` · `fix` · `fac`) · `RAID_SP` 3242 · `raidL` · `raidLook` · `raidRow` 3253(표 `assets/raidtable.js` · 없으면 초안 식 — 줄의 `boss`는 45초를 넘던 칸만) · `raidMix` · `raidPlan` · `RAID_CHUNK` 3288 · `raidTwist` 3339(2회차부터 배운 적 · 변이) · `raidLearn` 3350 · `raidMutate` 3363 · `buildRaid` 3398(`RCAP`을 그 판의 몸으로 걸었다 푼다 → `buildRaid0`, `opt.fix` = 복구 의뢰 판) · `newRaid` 3472(`s.mode = 'raid'` · `s.raid`, 단계 6 선택 옵션 `fix` · `fire` · `wall` · `lamp` · `medic` · `guardN` · `flare` · `armorUp` · `spUp`)**, `relicOfferB` 2882 (`e.dawn` → `roster.RELIC_REGION`), `lose` 3669(방어전의 공병조 바리케이드 · 방탄 — `s.raid`일 때만), `step` 3907, `parFor` 7236(키에 대장의 성), `stateHash` 7358(공명 · `star` · **`raid` · `raid.fix` 7435**는 필드가 있을 때만) |
 | 지원(옛 펫)이 판에 드는 곳 | `core.js` 3171~3175(`opt.pets` → `s.pet` · `s.pets`, `petAvg`), 공명 도우미 `resN` · `petPr` · `petOver` 3727~3729(원정 · `s.res`일 때만), `petPr` 쓰는 곳 3629 · 3744 · 4489~4495 · 5121, 캠페인은 그대로 `petP`, 지원 해시 7290~7293 |
 | 대장(옛 영웅)이 판에 드는 곳 | `core.js` `s.hero`(`newGame` — `opt.hero`), `heroVal`, 원정 공명이 곱해지는 `heroV`(`RES_HV`에 여섯의 수치 뜻), `heroDmg` 5641, **고개 길 여섯의 키트 `KIT_IDS` 5713 ~ `kitWants` 5808**(`kitLoss` · `songKeep` · `heroRange` · `counterHit` · `kitCast` · `shellsCall` · `pullGate` · `saleCrate` — 그 id일 때만 돈다, 부르는 곳은 `lose` · `gain` · `fire` · `hitFoe` · `foesUpdate` · `castHero` · `heroWants`), 핵심 셋의 지원 솜씨 `rallyMore` 5845 · `petSnipe` 5857 · 응급 키트(`lose` 안), `heroWants` 5872 |
 | 대장 그림 | `assets/pix/heroines.js`(아홉: 뒷모습 16×20 · 15장 — 어른 비율 머리 7 + 목 1 + 몸 10, 얼굴 30×30 · 2장 — 여섯은 보리 · 나비 얼굴 바탕에 덧그림, `HEROINE_SHEETS`), `assets/pix/art.js` `HERO_ART`(시트 이름 · 색), `render.js` `SKILL_LINE`(스킬 가장자리 선) · 키트 사건 그림(`counter` · `shells` · `paper` · `sale` · `rope` · `song`) |
@@ -234,6 +234,7 @@
 - 새벽 지도: `endless.best` · `endless.kings`에서 셈한다(새로 저장하지 않는다).
 - **화면**: `8-U1`에서 의뢰 게시판·연구소·새벽 지도에 같은 지역 삽화와 아이콘을 쓴다. 의뢰 진행과 연구 선택, 지도 해금 상태는 기존 엔진 값과 함께 표시한다.
 - 원정 유물 풀: 원정 선택 필드로 넣고, 같은 시드 짝 비교(`ENDGAME.md` 68절 방식)로 도달 구간이 흔들리지 않는지 본다.
+- v2.89.0(8-E2): `opt.dawn` → `s.endless.dawn`, `roster.RELIC_REGION`에 따라 새벽이 온 지역 유물을 먼저 낸다. 짝 비교 −1.42 ± 0.62보스(64시드)로 연결 보류.
 - **저장**: `quest`, `lab`.
 - **엔진 지시서**: 현장 의뢰 `work/8-E1.md` · 원정 유물 풀 `work/8-E2.md` · 원정 유물 한 칸 보정 `work/8-E2b.md` · 연구소 `work/8-E3.md`. 새벽 지도 셈(`deco.dawnMap`)은 7-E1에서 먼저 만든다.
 - v2.90.0(8-E1): `quest.js` — 2회차 레벨마다 현장 의뢰(끝난 판의 `stats`로 판정) · 현장 노트 = 이룬 수 · 구조 +3 · 대장 인연 +2 · 비상에 게시판 멈춤. 측정 `tools/questcheck.mjs`.
