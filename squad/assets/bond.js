@@ -4,7 +4,7 @@
    - 광장 방문: 1회차 L2를 깬 뒤, 출격 하루마다 동료 1~2명이 마을 어딘가에 온다(날짜 시드 — 같은 날이면 늘 같다). 누르면 한 줄 + 점수.
    - 저장: bond { id: { p, s, t, q } }(store.fixBond). 판 규칙은 건드리지 않는다. */
 import { VERSION, hash } from './core.js';
-import { endedCycles } from './store.js';
+import { endedCycles, placedN } from './store.js';
 import { townDay } from './town.js';
 import { isSeen } from './chronicle.js';
 import { joined } from './mates.js';
@@ -17,6 +17,8 @@ export const BOND = {
   plaza: 1,
   plazaFrom: 2,
   plazaTwo: 4,
+  lodge: { plaza: 2, lead: 4 },   // 동료 숙소 꾸미기가 이만큼 이상이면 광장 누르기 +1 · 함께 출격 대장 +1(7-E1) [초안]
+  spotW: 2,   // 광장 방문 자리: 놓은 꾸미기 하나마다 무게 +2(기본 1 — 7-E1) [초안]
 };
 
 const emptyBond = () => ({ p: 0, s: 0, t: -1, q: 0 });
@@ -63,7 +65,7 @@ export function syncBond(d, news = []) {
   return changed;
 }
 export function sortieBond(d, lead, sup = []) {
-  if (lead) addBond(d, lead, BOND.lead);
+  if (lead) addBond(d, lead, BOND.lead + (placedN(d, 'lodge') >= BOND.lodge.lead ? 1 : 0));
   const seen = new Set(lead ? [lead] : []);
   for (const id of Array.isArray(sup) ? sup : []) {
     if (!id || seen.has(id)) continue;
@@ -76,8 +78,11 @@ export function plazaOpen(d) {
 }
 /* 7-E1 can later bias this stable place choice toward placed decorations. */
 function spotOf(d, day, id) {
-  void d;
-  return PLAZA_SPOTS[(hash(VERSION, 'spot', day, id) >>> 0) % PLAZA_SPOTS.length];
+  const r = (hash(VERSION, 'spot', day, id) >>> 0) / 4294967296;
+  const weights = PLAZA_SPOTS.map((s) => 1 + BOND.spotW * placedN(d, s));
+  let pick = r * weights.reduce((a, n) => a + n, 0);
+  for (let i = 0; i < PLAZA_SPOTS.length; i++) { if (pick < weights[i]) return PLAZA_SPOTS[i]; pick -= weights[i]; }
+  return PLAZA_SPOTS[PLAZA_SPOTS.length - 1];
 }
 export function plazaInfo(d) {
   const day = townDay(d);
@@ -102,7 +107,7 @@ export function tapPlaza(d, id) {
   if (!visitor) return { ok: false, why: '오늘은 광장에 없어요' };
   const m = bondOf(d, id);
   if (visitor.tapped || m.t === townDay(d)) return { ok: false, why: '오늘은 벌써 이야기했어요' };
-  const points = addBond(d, id, BOND.plaza);
+  const points = addBond(d, id, BOND.plaza + (placedN(d, 'lodge') >= BOND.lodge.plaza ? 1 : 0));
   m.t = townDay(d);
   return { ok: true, from: points.from, to: points.to, line: visitor.line };
 }

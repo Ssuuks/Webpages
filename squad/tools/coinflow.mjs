@@ -1,4 +1,4 @@
-/* 1회차 코인 흐름(PLAN.md 3.6 · STORY.md 7.9) — node squad/tools/coinflow.mjs [--seeds 8] [--workers 4] [--json f]
+/* 1회차 코인 흐름(PLAN.md 3.6 · STORY.md 7.9) — node squad/tools/coinflow.mjs [--seeds 8] [--workers 4] [--joy] [--json f]
    sloppy0.1 봇이 L1~60 캠페인을 돌며(benchlib.campaign과 같은 규칙: 지면 다시, 3번 지면 지원, 코인으로 가장 싼 강화 · 영웅 레벨) 경보마다 행렬을 막는다.
    길 셋 — 강화가 기대 강화(EXPECT)보다 늦어지지 않는지(레벨마다 첫 시도 때 강화 단계 합)를 본다:
    - direct: 행렬은 모두 직접(이긴다고 본다 — 지면 다시 하기는 무료), 보상은 모두 수비대에(모집 → 조 → 공용 장비 → 시설) — 캠페인 코인과 따로
@@ -10,9 +10,11 @@ import fs from 'node:fs';
 import { C, S, R, makeBot, play, supportFor, upgMax, heroCapAt, parOf, starsOf, makePool, median } from './benchlib.mjs';
 import * as G from '../assets/guard.js';
 import * as D from '../assets/defense.js';
+import { decoCoins } from '../assets/deco.js';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const PATHS = ['direct', 'auto', 'auto2'];
+const JOY = process.argv.includes('--joy');
 
 /* 수비대 주머니로 쓰기: 저장의 코인 · 부품을 잠깐 주머니 것으로 바꿔 fn을 부른다 */
 function withPocket(d, pk, fn) {
@@ -56,7 +58,7 @@ export function flow(path, seed) {
       const stars = r.won ? (sup ? 1 : starsOf(par, r.fin, lv)) : 0;
       const prev = d.stars[L] | 0;
       const coins = C.coinsFor(lv, r.s, !!r.won, stars, 10 * u.coin) + Math.max(0, stars - prev) * 20;
-      d.coins += coins;
+      d.coins += coins + (JOY ? decoCoins(d, coins) : 0);   // --joy: 만족도 정산 덤(7-E1)
       G.recordSettle(d, coins);
       d.town.day++;
       G.healSortie(d);
