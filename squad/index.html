@@ -793,10 +793,16 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="tag" id="tTag" hidden></p>
     <p class="town-next" id="townNext"></p>
     <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
+    <div id="townVisitList" class="town-visit-list" role="group" aria-label="오늘 찾아온 동료" hidden></div>
+    <aside id="townNews" class="town-news" aria-label="마을 소식" hidden>
+      <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
+      <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
+    </aside>
   </header>
   <div class="town-world" id="townWorld" aria-label="마을 둘러보기"></div>
   <button id="townOverview" type="button" class="town-overview" aria-pressed="false">전체 보기</button>
   <div class="menu town-strip">
+    <p id="townFirstReturn" class="town-first-return" role="status" hidden>시설에서 마을 건물과 강화를 확인해요.</p>
     <button id="storeChip" hidden>저장 꺼짐 · 눌러서 확인</button>
     <div id="resumeCard" hidden>
       <b>작전 이어하기</b>
