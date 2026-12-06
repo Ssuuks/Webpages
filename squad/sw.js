@@ -7,7 +7,7 @@ const SHELL = [
   './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/font.js', './assets/pix/ground.js',
   './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/pets.js', './assets/pix/obstacles.js', './assets/pix/town.js',
   './assets/audio.js', './assets/music.js', './assets/store.js', './assets/save.js', './assets/roster.js', './assets/caltable.js', './assets/cyctable.js', './assets/insight.js', './assets/patch.js', './assets/playlog.js', './assets/town.js', './assets/townview.js', './assets/townworld.js', './assets/townart.js', './assets/pix/townprops.js', './assets/mates.js', './assets/matesview.js', './assets/story.js', './assets/chronicle.js', './assets/storyview.js', './assets/guard.js', './assets/raidview.js', './assets/raidtable.js', './assets/defense.js', './assets/fortview.js', './assets/village.js', './assets/bond.js', './assets/town/atlas.webp',
-  './assets/quest.js', './assets/lab.js', './assets/townscene.js', './assets/fonts/jua.woff', './assets/town/hud-icons.webp', './assets/town/scene-gates.webp', './assets/town/town-cast.webp',
+  './assets/quest.js', './assets/lab.js', './assets/fieldview.js', './assets/townscene.js', './assets/fonts/jua.woff', './assets/town/hud-icons.webp', './assets/town/scene-gates.webp', './assets/town/town-cast.webp',
   './assets/settlement.css', './assets/settlementart.js', './assets/town/ridge.webp',
   './assets/town/portraits.webp', './assets/town/story-camp.webp', './assets/town/story-procession.webp',
   './assets/town/story-campfire.webp', './assets/town/story-mask.webp', './assets/town/story-festival.webp', './assets/town/story-dawn.webp',
