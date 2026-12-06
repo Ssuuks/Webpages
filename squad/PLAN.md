@@ -35,7 +35,7 @@
 | 6a-E2 | 초기 인연: `village.js`(마을의 하루 묶음) · 합류 직후부터 쌓는 인연 셈 · 저장 `bond` · `town.news`, 인연 1~5 단계 한 줄, L2 이후 광장 방문 한 줄(스포일러 막기) — `work/6a-E2.md` | 엔진 | 6a-E1 | 완료 | #64 |
 | 6a-U1 | 첫 진입 화면 흐름 · 회상 프롤로그 연출 · 마을 한 줄 교류 표시 | UX | 6a-E1, 6a-E2 | 완료 | [#68](https://github.com/Ssuuks/Webpages/pull/68) |
 | 6a-T1 | 새 저장 · 옛 저장 · 판 중 이어 하기 · 실패 후 재시작 흐름을 브라우저로 시험 | 테스트 | 6a-U1 | 대기 | |
-| 7-E1 | 꾸미기 얻는 곳 · 놓는 칸 · 지역 세트 · 상점 · 생활 시설 · 만족도와 그 몫(이주민 · 정산 코인 · 축제) · 새벽 지도 셈, 저장 `town.place` · `town.buy` · `town.found` · `town.mig` · `town.wait` · `town.fest` · `town.got` · `town.joy`(3.7 — `work/7-E1.md`) | 엔진 | 6a-E2 | 완료 | [#73](https://github.com/Ssuuks/Webpages/pull/73) |
+| 7-E1 | 꾸미기 얻는 곳 · 놓는 칸 · 지역 세트 · 상점 · 생활 시설 · 만족도와 그 몫(이주민 · 정산 코인 · 축제) · 새벽 지도 셈, 저장 `town.place` · `town.buy` · `town.found` · `town.mig` · `town.wait` · `town.fest` · `town.got` · `town.joy`(3.7 — `work/7-E1.md`) | 엔진 | 6a-E2 | 완료 | [#75](https://github.com/Ssuuks/Webpages/pull/75) |
 | 7-E2 | 모닥불(질문 하나 · 답 둘) · 인연 보상(짝 대사 · 결과 한 줄 · 외침) · 방어전 대장 인연 · 파견 셈, 저장 `send` · `town.camp`(3.7 — `work/7-E2.md`) | 엔진 | 7-E1 | 대기 | |
 | 7-E3 | 침식 흔적의 대상을 생활 시설 · 꾸미기 상점 · 의뢰 게시판으로 넓히기(`STORY.md` 7.8 침식 흔적 · v2.87.0 줄 — 지금은 방어 시설만) | 엔진 | 7-E1, 8-E1 | 제안 | |
 | 7-U1 | 광장 · 모닥불 화면, 꾸미기 놓기, 파견 화면, 필요한 그림 주문(`art-src/town/NEEDS.md`) | UX | 7-E1, 7-E2 | 대기 | |
