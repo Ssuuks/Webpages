@@ -8,7 +8,7 @@
 import { RAID, raidK, raidL, raidRow, raidMix, raidTwist, hash, VERSION } from './core.js';
 import { MUTATIONS } from './roster.js';
 import { townStage } from './town.js';
-import { endedCycles } from './store.js';
+import { endedCycles, placedN } from './store.js';
 import {
   GUARD, CLASS, CLASSES, BP, guardOn, guardReady, hurtN, unitLv, unitMax, baseB, raidCycle, raidTop, raidDue, raidInfo, syncRaid, loseRaid,
 } from './guard.js';
@@ -33,6 +33,7 @@ export const DEF = {
   repair: { b: 1, parts: 5 },   // 복구 1B + 부품 5 — 흔적 하나를 걷고 잠든 주민을 깨운다
   facCost: [{ b: 1, parts: 0, bp: false }, { b: 2, parts: 10, bp: true }, { b: 3, parts: 20, bp: true }],   // 시설 1 · 2 · 3단계
   train: { b: 1, step: 0.25, xp: 10 },   // 훈련: 출격 1번(마을의 하루)마다 조 하나 — B × (1 + 0.25 × (등급 − 1)) = 1~2B, 경험치 +10
+  trainDeco: { cut: 0.05, max: 4 },   // 수비대 막사 꾸미기 하나마다 훈련 값 −5%(4개까지 — 7-E1) [초안]
   kit: { b: 1, parts: 5 },      // 전술 장비 만들기: 설계도가 있으면 1B + 부품 5
   towerAt: 30,                  // 1회차 3장 끝(L30 새벽)에 감시탑 1단계를 받는다 — 자동 방어가 열린다
 };
@@ -382,7 +383,7 @@ const today = (d) => (d.town && d.town.day) | 0;
 export const trainedToday = (d) => !!(d.guard && d.guard.train != null && d.guard.train === today(d));
 export function trainCost(d, u, B = baseB(d)) {
   if (!u) return null;
-  return { coin: up(B * DEF.train.b * (1 + DEF.train.step * (u.grade - 1))), xp: DEF.train.xp };
+  return { coin: up(B * DEF.train.b * (1 + DEF.train.step * (u.grade - 1)) * (1 - DEF.trainDeco.cut * Math.min(DEF.trainDeco.max, placedN(d, 'guard')))), xp: DEF.train.xp };
 }
 export function trainUnit(d, uid) {
   const g = d.guard;

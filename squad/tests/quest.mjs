@@ -18,7 +18,7 @@ test('저장 모양: 기본값 · 옛 저장 · 정리 · 멱등 · 가진 노�
   assert.deepEqual(n(S.defaults()).quest, {});
   const old = n({ maxL: 1, town: { day: 4 } });
   assert.deepEqual(old.quest, {});
-  assert.deepEqual(old.town, { day: 4 });
+  assert.deepEqual(old.town, { day: 4, news: [], place: {}, buy: {}, found: {}, mig: 0, wait: 0, fest: -1 });
   const fixed = n({ ...S.defaults(), quest: { 0: 1, 61: 1, x: 1, 5: 0, 7: 'y', 8: true } });
   assert.deepEqual(fixed.quest, { 7: 1, 8: 1 });
   assert.deepEqual(n(fixed), fixed);

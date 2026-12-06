@@ -3,6 +3,7 @@
 import { syncBond, sortieBond, newsText as bondText } from './bond.js';
 import { judgeQuest, newsText as questText } from './quest.js';
 import { labOpt, labMeta, newsText as labText } from './lab.js';
+import { syncDeco, dayDeco, decoCoins, newsText as decoText } from './deco.js';
 
 const keep = (d, list) => {
   if (!list.length) return;
@@ -10,9 +11,9 @@ const keep = (d, list) => {
   t.news = [...(Array.isArray(t.news) ? t.news : []), ...list].slice(-8);
 };
 /* 불러온 뒤(부팅 · 다른 탭) — 멱등 */
-export function onBoot(d) { const news = []; syncBond(d, news); keep(d, news); return { news }; }
+export function onBoot(d) { const news = []; syncBond(d, news); syncDeco(d, news); keep(d, news); return { news }; }
 /* 출격 시작(마을의 하루가 바뀐다 — 7-E1 · 7-E2가 채운다) */
-export function onBegin(d, run) { void run; return { news: [] }; }
+export function onBegin(d, run) { void run; const news = []; dayDeco(d, news); keep(d, news); return { news }; }
 /* 판 끝 — res: { mode, won, cycle, L, stars, prevStars, lead, sup, paid, s } */
 export function onFinish(d, res) {
   const news = [];
@@ -20,6 +21,7 @@ export function onFinish(d, res) {
   sortieBond(d, res.lead, res.sup || []);
   if (res.mode === 'campaign') judgeQuest(d, res, news);
   syncBond(d, news);
+  syncDeco(d, news);
   keep(d, news);
   return { news };
 }
@@ -29,9 +31,11 @@ export function onEndless(d, res) {
   sortieBond(d, res.lead, res.sup || []);
   labMeta(d, res, news);
   syncBond(d, news);
+  syncDeco(d, news);
   keep(d, news);
   return { news };
 }
+export const bonusCoins = (d, base) => decoCoins(d, base);   // 캠페인 정산 코인 덤(보급창 꾸미기 · 만족도)
 export { labOpt };
 /* 방어전 끝(7-E2가 채운다) */
 export function onRaid(d, res) { void d; void res; return { news: [] }; }
@@ -44,4 +48,4 @@ export function townNews(d, max = 8) {
   return out;
 }
 /* 알림 하나의 화면 글 */
-export function newsText(n) { return n && n.k === 'bond' ? bondText(n) : n && n.k === 'quest' ? questText(n) : n && n.k === 'lab' ? labText(n) : ''; }
+export function newsText(n) { return n && n.k === 'bond' ? bondText(n) : n && n.k === 'quest' ? questText(n) : n && n.k === 'lab' ? labText(n) : decoText(n); }
