@@ -87,7 +87,7 @@
 | 화면(UX) | `townview` · `townworld` · `townscene` · `townart` · `matesview`(숙소 · 무전탑 · 파견) · `decoview` · `fieldview`(의뢰 게시판 · 연구소 · 새벽 지도) · `storyview` · `raidview` · `fortview` · `render.js` · `view.js` · `index.html` |
 | 시험 | `node --test squad/tests/*.mjs`. v2.95.1 기준 시험 556개(통과 529 · 건너뜀 2 · todo 25 · 실패 0). 셈: `run` · `endgame`(해시 고정값) · `town` · `story` · `mates` · `kits` · `guard` · `defense` · `learn` · `bond` · `deco` · `quest` · `lab` · `finale`. 그림 · 소리: `art` · `heroines` · `skins` · `bosses` · `sound`. 브라우저: `town-flow` · `field-flow`. `bots.mjs`는 봇 도우미(시험 없음) |
 | 측정 도구 | `tools/`. `bench` · `raidtable` · `coinflow` · `herobench` · `petbench` · `endless`(`--res n` · `--pair dawn` · `--pair lab:n`) · `questcheck` · `caltable` · `cyctable` · `benchlib` |
-| 설계 · 지시서 · 기록 | `ENGINE.md`(모듈 · 하루 흐름 · 저장 스키마 · 화면 약속 · 측정) · `work/`(2차 지시서 — `work/README.md`) · `PLAN-ARCHIVE.md`(1차 기록) |
+| 설계 · 지시서 · 기록 | `ENGINE.md`(모듈 · 하루 흐름 · 저장 스키마 · 화면 약속 · 측정) · `work/`(2차 지시서 — `work/README.md`) · `work/GPT.md`(코드가 아닌 일 — ChatGPT 프롬프트, 답은 `work/gpt/`) · `PLAN-ARCHIVE.md`(1차 기록) |
 
 ## 3. 진척과 남은 일
 
@@ -178,6 +178,8 @@ UX(엔진 PR이 열리면 그 브랜치 위에서 먼저 시작해도 된다):
 | C 올 별3 | 9-E2(제안) | — | D1이 정해진 뒤 지시서 |
 | 끝 점검 | X-E4(제안) | — | `STORY.md` 16절의 [초안] 수치 |
 
+**코드가 아닌 일**(의뢰 설계 · 대사 · 결정 근거)은 [`work/GPT.md`](work/GPT.md)에 ChatGPT 프롬프트 열둘(G1 ~ G12)로 뽑았다. 사람이 빠른 답 · 딥리서치로 돌려 `work/gpt/G{n}.md`에 두면, 그 지시서를 돌리는 엔진 세션이 `GPT.md` 2절의 규칙대로 골라 넣는다. 안 돌려도 지시서는 그대로 돈다.
+
 **하지 않기로 한 것**(결정이 바뀌지 않는 한):
 
 - 원정 지도 가게 효과(D5)
@@ -186,7 +188,7 @@ UX(엔진 PR이 열리면 그 브랜치 위에서 먼저 시작해도 된다):
 
 ### 3.4 결정 — 사람이 정할 것
 
-모두 권하는 답으로 지시서를 썼다. 사람이 다른 답을 고르면 엔진 세션 프롬프트에 `D{n}: {답}` 한 줄을 넣는다. 그러면 그 지시서를 건너뛰거나 고친다.
+모두 권하는 답으로 지시서를 썼다. 사람이 다른 답을 고르면 엔진 세션 프롬프트에 `D{n}: {답}` 한 줄을 넣는다. 그러면 그 지시서를 건너뛰거나 고친다. 정하기 전에 근거가 필요하면 `work/GPT.md`의 딥리서치를 돌린다: D1 ← G7, D2 · D4 ← G9, D6 ← G1, D7 ← G10.
 
 | ID | 물음 | 선택지 | 권하는 답(지시서에 쓴 것) | 걸린 일 |
 |---|---|---|---|---|
