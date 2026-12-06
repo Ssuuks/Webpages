@@ -45,8 +45,9 @@
 | 8-E3 | 연구소: 현장 노트로 여는 6단계 두 갈래(원정 선택 필드 `opt.lab`), 저장 `lab` + 두 갈래 짝 비교 측정(3.8 — `work/8-E3.md`) | 엔진 | 8-E1, 8-E2 | 대기 | |
 | 8-U1 | 의뢰 게시판 · 연구소 · 새벽 지도 화면 | UX | 8-E1 | 대기 | |
 | 8-T1 | 단계 8 화면 흐름 시험 | 테스트 | 8-U1 | 대기 | |
-| 9-U1 | 진보스 시트(≈0.75M px, 외피 단계마다 그림) · 2회차 보스 · 정예 팔레트, 굽기 시간 · 아틀라스 크기 재기(3.9) | UX | — | 대기 | |
+| 9-U1 | 진보스 시트(≈0.75M px, 외피 단계마다 그림) · 2회차 보스 · 정예 팔레트, 굽기 시간 · 아틀라스 크기 재기(3.9) | UX | — | 완료 | [#62](https://github.com/Ssuuks/Webpages/pull/62) |
 | 9-E1 | 2회차 L60 이름 띠 · 패턴 띠 글 · 2회차 엔딩 불꽃 한 줄(인연이 가장 높은 동료) · 2회차 경기장 한 줄(3.9 — `work/9-E1.md`) | 엔진 | 6a-E2 | 대기 | |
+| 9-U2 | 9-E1 연결: 보스 등장 띠에 밤 방송 이름·칭호·대사, 경기장 한 줄 말풍선, 인연을 반영한 엔딩 불꽃 대사 | UX | 9-U1, 9-E1 | 제안 | |
 | 9-T1 | 진보스 · 엔딩 흐름 시험, 저사양 굽기 시간 확인 | 테스트 | 9-U1, 9-E1 | 대기 | |
 
 ### 비주얼 업그레이드 순서와 완료 기준
@@ -77,6 +78,7 @@
 | 지원(옛 펫)이 판에 드는 곳 | `core.js` 3171~3175(`opt.pets` → `s.pet` · `s.pets`, `petAvg`), 공명 도우미 `resN` · `petPr` · `petOver` 3727~3729(원정 · `s.res`일 때만), `petPr` 쓰는 곳 3629 · 3744 · 4489~4495 · 5121, 캠페인은 그대로 `petP`, 지원 해시 7290~7293 |
 | 대장(옛 영웅)이 판에 드는 곳 | `core.js` `s.hero`(`newGame` — `opt.hero`), `heroVal`, 원정 공명이 곱해지는 `heroV`(`RES_HV`에 여섯의 수치 뜻), `heroDmg` 5641, **고개 길 여섯의 키트 `KIT_IDS` 5713 ~ `kitWants` 5808**(`kitLoss` · `songKeep` · `heroRange` · `counterHit` · `kitCast` · `shellsCall` · `pullGate` · `saleCrate` — 그 id일 때만 돈다, 부르는 곳은 `lose` · `gain` · `fire` · `hitFoe` · `foesUpdate` · `castHero` · `heroWants`), 핵심 셋의 지원 솜씨 `rallyMore` 5845 · `petSnipe` 5857 · 응급 키트(`lose` 안), `heroWants` 5872 |
 | 대장 그림 | `assets/pix/heroines.js`(아홉: 뒷모습 16×20 · 15장 — 어른 비율 머리 7 + 목 1 + 몸 10, 얼굴 30×30 · 2장 — 여섯은 보리 · 나비 얼굴 바탕에 덧그림, `HEROINE_SHEETS`), `assets/pix/art.js` `HERO_ART`(시트 이름 · 색), `render.js` `SKILL_LINE`(스킬 가장자리 선) · 키트 사건 그림(`counter` · `shells` · `paper` · `sale` · `rope` · `song`) |
+| 회차 보스 그림 | `assets/pix/bosses.js` `BOSS_LOOKS`(마지막 퍼레이드 차 · 그날 밤 팔레트), `bossLookOf`(회차·모드), `paradeFrame`(외피·탈 낙하). `assets/render.js` `prepBoss`는 기존 지역 캐시에서 회차 시트를 쉬는 틈에 굽는다. |
 | 데이터 | `assets/roster.js` — `HEROES` 82(아홉 — 여섯은 `num` · `passive` · `skill`만, 짝 특수병 없음) · `STAR_TRAIT` 175 · `HERO_IDS` 177(옛 셋 — 합류 알림 · 옛 저장), `PETS` 251(옛 여섯 + 핵심 셋 `rally` · `kit` · `snipe`) · `PET_IDS` 300(옛 여섯 — 알 · `pets.own`), `LEAD_IDS` · `SUP_IDS` 959(동료 아홉 — 덱 · 화면은 이것), `CAPS` 187, `HERO_COST` · `heroCost` · `heroCap` 220~223, `heroCapC` 228, `petP` 302, `EGG` 312 · `SHARD_COIN` 314(옛 저장 · 옛 탭에서만), `PET_SLOTS` 941, **동료** `MATES` 946(아홉 모두 `lead` · `sup`) · `MATE_IDS` 957 · `matesEarned` · `STAR_MAX` · `STAR_SIG` · `starPetLv` 965~967 · `resCost` 969 · `RES` 970 · `CALL` 973 |
 | 저장 | `assets/store.js` — `defaults` 11(`heroes` · `pets` · `town` · `mates` · `deck` · `parts` · `call` · `story` · `roll` · **`guard` · `raid` 52~53 · `fort` 54**), `endlessUnlocks` 84(2회차 장 끝 `chapterUnlocks`와 '먼저 닿는 쪽'), `heroLvOf` 121(`mates`와 옛 `heroes.lv` 중 큰 값), `fixRoll` 150, `normalize` 160(`cyc[c].roll` · `pets.slots` 바닥 · 맨 끝에 `story`(옛 저장은 지난 장면을 본 것으로) · `roll` · **`guard` · `raid` · `fort`(`fixGuard` 258 · `fixRaid` 280 · `fixFort` 302 — 모양만, 결성 · 지나감은 `guard.syncRaid`, 정리 · 감시탑은 `defense.syncDefense`)**, 그 앞 `migrateMates` 316 — 옛 `heroes` · `pets`를 동료로 옮기고 덱을 옛 필드에 비춘다), `load` 352, `save` 367, `capStage` 430(1 · 2 · 3 올 별3 · 4 = 2회차 엔딩 — `finalOpen = end2Done`) · `heroMaxAt` 436, `chapterEnds` 441 · `chapterUnlocks` 446 · `slotFloor` 457 · `ammoOpenOf` 459 · `ammoChapter` · `sceneReached` 466(**`when.guard` — 수비대가 생겼다**) |
 | 화면 | `index.html` `section#scr*`(778~1090: `scrTown`(허브, **비상 띠 `#raidBand`**) · `scrLevels` · `scrHero`(동료 숙소, `#heroDeck`) · `scrUpg` · `scrPet`(무전탑, `#pParts`) · `scrResult` · `scrEnding` · **`scrRaid` 1040(방어 시트 — 꾀 `#rdTwist` · 소모품 `#rdCons` · 셈 `#rdCalc` · 버튼 `#rdAuto` · `#rdHire`) · `scrGuard`(수비대 막사) · `scrFort` 1070(방어 시설) · `scrRaidRes` 1079(방어전 · 자동 · 위임 · 복구 의뢰 결과)** …), `main.js`(4,096줄 — 시작 `start`가 첫 출격이면 L1로 바로, 결과 뒤 `afterStory`는 첫 승리면 회상 프롤로그 뒤 마을로) `show()` 339 · `goTitle` 356 · `renderTitle` 395(→ `raidView.renderBand` · `townView.render`) · `openBuilding` 451(**`guard` → 막사 · `fort` → `fortView.open`**) · `heroForRun` 465(덱 대장) · `matesView` 516 · `story` 522(`createStoryView`) · **`raidView` 527(`createRaidView` — `fix` 훅) · `fortView` 534(`createFortView`)** · `nextJoinNotice` 549(처음 · 결과 뒤 장면이 먼저) · `petsForRun` 633(덱 지원) · `renderUpg` 813 · `tryStart` 1054(레벨 카드 앞 장면) · `fillCard` 1107(카드 한 줄) · **`startRaid` 1203(방어전 · 복구 의뢰 — 카드 없이, 별 · 이어 하기 없음)** · `begin` 2389(`bumpDay` · **`healSortie` — 방어전은 빼고**) · `saveRunNow` 2753(방어전은 저장 안 함) · `finish` 3307(**방어전이면 `raidView.finish`로 — 복구 의뢰 판은 그 안에서 `fortView.finish`**, 구조 줄 · `recordSettle`(B) · **`syncDefense`** · `joinByProgress` · `recordRoll` · 지원 칸 바닥) · `restartRun` 3908(복구 의뢰는 `fortView.runFix`) · 결과 나가기 `resPrimary` 등은 `afterStory`로 못 본 장면을 먼저. 새 화면 `scrPast` · `scrRoll` · `scrStory`(대화 상자, `index.html`) |
@@ -236,6 +238,7 @@
 - 나머지 2회차 보스 · 정예는 팔레트 하나(밤 남색 · 보라 조명 · 붉은 전구 눈).
 - 2회차 엔딩 장면(`lore/SCENARIO.md` 4.7)과 마지막 화면 글.
 - **엔진 지시서**: `work/9-E1.md`(L60 이름 띠 · 패턴 띠 글 · 엔딩 불꽃 한 줄 · 경기장 한 줄 — 그림은 9-U1).
+- **화면**: 9-U1에서 2회차 L60 퍼레이드 차의 외피 3단계와 탈이 떨어지는 그림을 적용했다. 다른 2회차 보스와 순찰 L60은 기존 실루엣에 그날 밤 팔레트를 쓴다. [390×844 검수 화면](art-concepts/battle/parade-boss/README.md)
 
 ## 4. 측정 — 도구와 기준
 
