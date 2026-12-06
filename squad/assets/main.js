@@ -25,9 +25,10 @@ import { createStoryView } from './storyview.js';
 import { recordRoll, firstSortie, beginFirstSortie, recallDue, bossBand, patName, arenaLine } from './chronicle.js';
 import { healSortie, recordSettle } from './guard.js';
 import { syncDefense } from './defense.js';
-import { onBoot, onBegin, onFinish, onEndless, townNews, newsText, labOpt } from './village.js';
+import { onBoot, onBegin, onFinish, onEndless, townNews, newsText, labOpt, bonusCoins } from './village.js';
 import { plazaInfo, tapPlaza, bondInfo } from './bond.js';
 import { questInfo, notesInfo } from './quest.js';
+import { decoInfo, joyInfo, dawnMap, place as placeDeco, buy as buyDeco } from './deco.js';
 import { labInfo, choose as chooseLab } from './lab.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
@@ -3387,6 +3388,8 @@ function finish() {
   coins += newStars * 20;
   data.coins += coins;
   if (paid) recordSettle(data, coins);   // 밤 행렬 값의 기준 B(최근 정산 다섯 — guard.js)
+  const joyC = paid ? bonusCoins(data, coins) : 0;   // 보급창 꾸미기 · 만족도 덤(deco.js — 7-E1). B(recordSettle)에는 넣지 않는다
+  if (joyC) { data.coins += joyC; coins += joyC; }
   const before = new Set(HERO_IDS.filter((id) => ownedHero(id)));
   if (!paid) { /* 이미 정산된 판 */ }
   else if (won) {
@@ -4138,6 +4141,7 @@ window.__squad = {
   get hitbox() { return renderer.hitbox; }, set hitbox(v) { renderer.setHitbox(v); },
   get info() { return renderer.info; },   // 렌더러 상태(그리는 시간·늦은 굽기 수·아틀라스 페이지·들고 있는 지역 그림 등)
   prepBiome: (id) => renderer.prepBiome(id),   // 그 지역 그림을 쉬는 틈에 굽는다(오래 안 간 지역은 비운다 — 시험용)
+  deco: { info: () => decoInfo(data), joy: () => joyInfo(data), map: () => dawnMap(data), place: (b, id) => { const r = placeDeco(data, b, id); save(data); return r; }, buy: (id) => { const r = buyDeco(data, id); save(data); return r; } },
   village: { plaza: () => plazaInfo(data), tap: talkToVisitor, tapPlaza: (id) => { const r = tapPlaza(data, id); save(data); return r; }, bond: (id) => bondInfo(data, id), quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data), lab: () => labInfo(data), choose: (n, id) => { const r = chooseLab(data, n, id); save(data); return r; } },
 };
 if (hitboxParam) renderer.setHitbox(true);

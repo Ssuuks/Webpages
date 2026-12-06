@@ -14,20 +14,20 @@ const n = (o) => S.normalize(o);
 const joinedSave = (maxL = 4, extra = {}) => n({ maxL, ...extra });
 const cleanBond = () => ({ p: 0, s: 0, t: -1, q: 0 });
 
-test('저장 모양: 옛 저장은 town.news를 만들지 않고, 있는 알림만 정리하며 bond는 합류 동료만 둔다', () => {
+test('저장 모양: town 알림 · 새 칸은 옛 저장에도 맞추고 bond는 합류 동료만 둔다', () => {
   const fresh = n(S.defaults());
   assert.deepEqual(fresh.bond, {});
-  assert.deepEqual(fresh.town, { day: 0 });
+  assert.deepEqual(fresh.town, { day: 0, news: [], place: {}, buy: {}, found: {}, mig: 0, wait: 0, fest: -1 });
 
   const old = joinedSave(4);
   assert.deepEqual(old.bond.mungchi, { ...cleanBond(), s: 1 });
   assert.deepEqual(old.bond.fox, { ...cleanBond(), s: 1 });
-  assert.equal(Object.hasOwn(old.town, 'news'), false);
+  assert.deepEqual(old.town.news, []);
 
   const current = joinedSave(4, { bond: {} });
   assert.deepEqual(current.bond.mungchi, cleanBond());
   assert.deepEqual(current.bond.fox, cleanBond());
-  assert.equal(Object.hasOwn(current.town, 'news'), false);
+  assert.deepEqual(current.town.news, []);
   assert.deepEqual(n(current), n(n(current)));
 
   const news = Array.from({ length: 9 }, (_, i) => ({ k: 'k' + i, i }));

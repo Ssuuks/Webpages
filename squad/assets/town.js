@@ -1,10 +1,15 @@
 /* 마을 껍데기(STORY.md 3.3 · 6.2 · 6.3, PLAN.md 3.1) — DOM 없는 셈.
    주민 수 · 마을 단계 · 다음 단계까지는 저장하지 않고 별 · 회차 진행에서 셈한다(옛 저장도 처음 여는 순간 그만큼의 마을이 선다).
-   저장하는 것은 `town: { day }`(출격 날짜 — 출격 1번 = 하루) 하나뿐이다.
+   저장하는 것은 `town.day`(출격 날짜 — 출격 1번 = 하루)와 7-E1에서 더한 꾸미기 · 이주민 · 알림 칸이다.
    판 규칙(core.js)은 건드리지 않는다 — 여기서 core에서 가져오는 것은 레벨 태그와 상한 식을 읽기만 한다. */
 import { levelTag, upgCap } from './core.js';
 import { heroCapC, heroCost, finCost, LEAD_IDS, CALL, STAR_MAX, STAR_SIG, resCost } from './roster.js';
 import { capStage, endedCycles, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt, upgCost, finOpenFor, finLv, heroLvOf } from './store.js';
+
+/* 새벽 지도(STORY.md 8.2 — 7-E1): 원정 최고 기록에서 셈한다 — 저장하지 않는다. */
+export const DAWN = { mig: 10, loops: 5, mon: [2, 3, 5] };
+export const dawnLoops = (d, i) => { const b = Math.max(0, (d.endless && d.endless.best) | 0); return b > i ? Math.floor((b - 1 - i) / 6) + 1 : 0; };
+export function dawnPop(d) { let n = 0; for (let i = 0; i < 6; i++) n += Math.min(DAWN.loops, dawnLoops(d, i)) * DAWN.mig; return n; }
 
 /* ---------- 구조 = 주민(3.3) ---------- */
 /* 구조 대상 R(L): 보통 5 · 정예(어려움) 10 · 대왕(매우 어려움) 20. 별 1 = 첫 클리어 60%, 별 2 80%, 별 3 100%.
@@ -50,7 +55,9 @@ export function townPopInfo(d) {
   }
   const woke = d.raid ? Math.max(0, d.raid.woke | 0) : 0;   // 밤 행렬에서 깨운 사람(guard.winRaid — 1 · 2회차)
   const quest = d.quest ? Object.keys(d.quest).length * RESCUE.quest : 0;   // 현장 의뢰로 구한 사람(8-E1)
-  return { total: rescued + migrants + woke + quest, rescued, migrants, woke, quest };
+  const dawn = dawnPop(d);   // 새벽 지도 이주민(7-E1 — 셈)
+  const mig = Math.max(0, (d.town && d.town.mig) | 0);   // 만족도로 온 이주민(7-E1 — deco.dayDeco가 쌓는다)
+  return { total: rescued + migrants + woke + quest + dawn + mig, rescued, migrants, woke, quest, dawn, mig };
 }
 export const townPop = (d) => townPopInfo(d).total;
 

@@ -330,12 +330,24 @@ function fixFort(f) {
   return out;
 }
 
-/* 마을 알림(village.js — 최근 8개): news 칸이 있는 저장만 정리한다(옛 저장 모양은 그대로) */
+/* 마을(town.js · village.js · deco.js): 알림(최근 8) · 꾸미기 놓은 것 · 상점에서 산 것 · 파견에서 찾은 것 · 이주민 · 축제 · 알린 꾸미기 · 알린 만족도 단계.
+   모양만 고친다 — 꾸미기 id · 건물 id가 맞는지는 deco.js가 본다(store는 꾸미기 표를 모른다). 모르는 칸은 그대로 */
 function fixTown(t) {
-  if (!('news' in t)) return t;
+  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
   const news = (Array.isArray(t.news) ? t.news : []).filter((x) => x && typeof x === 'object' && typeof x.k === 'string').slice(-8);
-  return { ...t, news };
+  const place = {};
+  for (const [k, v] of Object.entries(obj(t.place) || {})) if (Array.isArray(v)) place[k] = v.filter((x) => typeof x === 'string').slice(0, 16);
+  const buy = {};
+  for (const [k, v] of Object.entries(obj(t.buy) || {})) { const n = clampInt(v, 0, 3); if (n) buy[k] = n; }
+  const found = {};
+  for (const [k, v] of Object.entries(obj(t.found) || {})) if (v) found[k] = 1;
+  const out = { ...t, news, place, buy, found, mig: Math.max(0, Math.floor(num(t.mig))), wait: Math.max(0, Math.floor(num(t.wait))), fest: Math.max(-1, Math.floor(num(t.fest, -1))) };
+  if (obj(t.got)) { out.got = {}; for (const k of Object.keys(t.got)) if (t.got[k]) out.got[k] = 1; } else delete out.got;
+  if (t.joy != null && Number.isFinite(+t.joy)) out.joy = clampInt(t.joy, 1, 3); else delete out.joy;
+  return out;
 }
+/* 건물 bid에 놓은 꾸미기 수(town.place — 7-E1). 가게 효과는 이 수로 셈한다 */
+export const placedN = (d, bid) => { const p = d.town && d.town.place && d.town.place[bid]; return Array.isArray(p) ? p.length : 0; };
 /* 인연(bond.js): 합류한 동료만 · 점수 0 이상 정수 · 알림 단계 0~5 · 누른 날 −1 이상. 옛 저장(칸이 없음)은 합류한 동료의 첫 단계 알림을 낸 것으로 친다(한꺼번에 아홉 줄이 뜨지 않게) */
 function fixBond(b, out, old) {
   const src = b && typeof b === 'object' && !Array.isArray(b) ? b : {};
