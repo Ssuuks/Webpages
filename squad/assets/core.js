@@ -1,4 +1,4 @@
-import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, FROST_BOSS, FX_BOSS, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext, RELIC_CUT, LEARN, LEARN_IDS, MUT_NEED, learnAtLevel, RES, STAR_TRAIT } from './roster.js';
+import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, FROST_BOSS, FX_BOSS, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext, RELIC_CUT, RELIC_REGION, LEARN, LEARN_IDS, MUT_NEED, learnAtLevel, RES, STAR_TRAIT } from './roster.js';
 import { CAL } from './caltable.js';
 import { CYC } from './cyctable.js';
 import { RAID_TABLE } from './raidtable.js';
@@ -2245,6 +2245,7 @@ export function newEndless(opt = {}) {
       if (ff || fd) { s.endless.fin = { fire: ff, def: fd }; if (ff) s.fireLv = finFireLv(s.fireLv, ff); }
       const sd = Math.max(0, Math.min(LV_SANE, Math.floor(Number(opt.sdef) || 0)));   // 71절(66.2): 시작 병력 강화 단계 → 게이트 밖 손실 방호(산 판에만 필드)
       if (sd) s.endless.sdef = sd;
+      if (opt.dawn && s.endless.relics) s.endless.dawn = 1;   // 8-E2(STORY.md 8.1): 원정 유물 풀 — 새벽이 온 지역의 유물 먼저(넘긴 판 · 유물 3단계에만 필드)
     }
     if (s.endless.bld && s.hero && s.hero.id === 'mungchi') {   // 46.7: 개편 판은 집합 나팔(newGame이 첫 구간 칸에 건 빠르기)을 되돌린다
       const mul = heroVal('mungchi', 'pump', s.hero.lv);
@@ -2886,7 +2887,14 @@ function relicOfferB(s) {
   if (!left.length) return null;
   const g = { rs: hash(VERSION, 'relic', e.seed >>> 0, e.seg, B.rrn) };
   const show = [], per = {};   // 같은 갈래는 둘까지(24절 — 고르기가 '어느 방향으로 갈까'가 되게)
-  for (const id of shuffle(g, left)) { const tr = RELICS[id].tribe || id; if ((per[tr] | 0) >= 2) continue; per[tr] = (per[tr] | 0) + 1; show.push(id); if (show.length >= RELIC.show) break; }
+  let order = shuffle(g, left);
+  if (e.dawn) {   // 8-E2: 이번 바퀴에 새벽이 온 지역 — 정예(3구간째) 뒤 0~2, 대왕(6구간째) 뒤 0~5. 그 유물을 먼저, 모자라면 나머지
+    const top = segInfo(e.seg).tag === 'super' ? 6 : 3;
+    const gd = { rs: hash(VERSION, 'relic', 'dawn', e.seed >>> 0, e.seg, B.rrn) };
+    const mine = order.filter((id) => (RELIC_REGION[id] ?? 9) < top);
+    order = [...shuffle(gd, mine), ...order.filter((id) => !mine.includes(id))];
+  }
+  for (const id of order) { const tr = RELICS[id].tribe || id; if ((per[tr] | 0) >= 2) continue; per[tr] = (per[tr] | 0) + 1; show.push(id); if (show.length >= RELIC.show) break; }
   return RELIC_IDS.filter((id) => show.includes(id)).map((r) => ({ k: 'relic', r }));
 }
 function makeOffer3(s) {
@@ -7421,6 +7429,7 @@ export function stateHash(s) {
   }
   if (s.endless && s.endless.flame) h = hash(h, 'flame');
   if (s.endless && s.endless.relicsOpen) h = hash(h, 'relics', s.endless.relicsOpen.join(','));
+  if (s.endless && s.endless.dawn) h = hash(h, 'dawn');   // 8-E2(넘긴 판에만)
   // 3단계 유물(연 판에만): 얻은 것·쓴 것, 최고 병력(화면의 위기 신호 문턱), 방패막이 막은 구간, 유물이 바꾼 상자 병력·덧셈 칸 빠르기
   if (s.endless && s.endless.relics) {
     const e = s.endless;
