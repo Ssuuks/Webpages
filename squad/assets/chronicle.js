@@ -2,9 +2,9 @@
    장면이 '지금 나올 차례인가'는 저장에서 셈한다(본 장면 story.seen에 없고, 때가 지났으면 차례). 그래서 탭을 닫아도 다음 기회에 이어서 나온다.
    주민 명부는 저장한 것이 '그 레벨을 처음 깬 대장'(roll) 하나뿐이고 이름 · 곳 · 침식 단계 · 깨운 길 · 맡은 일 · 한 줄은 시드(회차 · 레벨)로 셈한다 — 같은 저장에서 늘 같다.
    판 규칙(core.js)은 건드리지 않는다. 여기서 core에서 읽는 것은 레벨 태그뿐. */
-import { SCENES, TAPES, GRAVES, ROLL, LAST_LINE, CARD_LINES, BAND_ITEMS, UNLOCK_ITEMS } from './story.js';
+import { SCENES, TAPES, GRAVES, ROLL, LAST_LINE, CARD_LINES, BAND_ITEMS, UNLOCK_ITEMS, NIGHT_BOSS, FIRE_LINES, ARENA_LINES } from './story.js';
 import { prog, chapterEnds, endedCycles, sceneReached, totalStars, CYCLE_LEVELS } from './store.js';
-import { MATES, BIOMES } from './roster.js';
+import { MATES, BIOMES, bossNameOf, biomeOf, BOSS_PAT, MATE_IDS } from './roster.js';
 import { levelTag } from './core.js';
 
 const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
@@ -56,19 +56,52 @@ export function recallDue(d) {
 }
 
 /* 장면의 줄(녹음 조각이 들어간다) */
-export function linesOf(sc) {
+export function linesOf(sc, d = null) {
   const out = [];
   for (const ln of sc.lines || []) {
     if (ln.tape) {
       const t = TAPES[ln.tape];
       out.push({ who: 'sfx', text: `— ${t.title} —`, head: true });
       for (const x of t.lines) out.push(x);
+    } else if (ln.fire && d) {
+      const line = fireLine(d);
+      out.push(line ? { who: 'narr', text: line.text, fire: true } : ln);
     } else out.push(ln);
   }
   return out;
 }
 /* 녹음 조각 1 · 2는 2회차 3장 끝(딸깍)까지 잡음만 보인다 */
 export const tapeNoisy = (d, n) => !!(TAPES[n] && TAPES[n].noise) && chapterEnds(d) < 3;
+
+/* ---------- 2회차 엔딩 · 진보스 · 경기장(9-E1) ---------- */
+export function nightBoss(cycle, L) { return cycle === 2 && L === 60; }
+export function bossBand(cycle, L, tag = '') {
+  if (nightBoss(cycle, L)) return { name: NIGHT_BOSS.name, kind: NIGHT_BOSS.kind, title: NIGHT_BOSS.title, line: NIGHT_BOSS.line };
+  const boss = biomeOf(L).boss;
+  return boss ? { name: bossNameOf(L, tag), kind: boss.kind, title: boss.title, line: boss.line } : null;
+}
+export function patName(cycle, L, k) {
+  if (nightBoss(cycle, L) && NIGHT_BOSS.pat[k]) return NIGHT_BOSS.pat[k];
+  return BOSS_PAT[k] ? BOSS_PAT[k].name : k;
+}
+export function fireLine(d) {
+  if (!d || !d.mates || typeof d.mates !== 'object') return null;
+  let best = null;
+  for (const id of MATE_IDS) {
+    if (!d.mates[id]) continue;
+    const bond = d.bond && d.bond[id];
+    const stage = bond ? bond.s | 0 : 0;
+    const points = bond ? bond.p | 0 : 0;
+    if (stage < 3 || !FIRE_LINES[id]) continue;
+    if (!best || points > best.p) best = { id, p: points };
+  }
+  return best ? { who: 'narr', text: FIRE_LINES[best.id], id: best.id } : null;
+}
+export function arenaLine(cycle, L, tag) {
+  if (cycle !== 2 || (tag !== 'hard' && tag !== 'super')) return null;
+  const row = ARENA_LINES[Math.floor((L - 1) / 10)];
+  return row ? { name: row.name, text: row[tag] } : null;
+}
 
 /* ---------- 기억할 이름 ---------- */
 /* 장면이 적는 이름의 장(1~6, 없으면 0) — 장 끝 대왕을 깬 직후 장면과 2회차 엔딩 */
@@ -112,76 +145,4 @@ export function cardLine(cycle, L) {
 /* ---------- 지난 이야기 ---------- */
 /* 모든 장면(보상 띠 빼고)과 지금 열려 있나 — 본 것이거나 때가 지났다. 본부 '지난 이야기'가 읽는다 */
 export function pastList(d) {
-  return SCENES.filter((sc) => sc.kind !== 'band').map((sc) => ({ sc, open: isSeen(d, sc.id) || sceneReached(d, sc.when) }));
-}
-
-/* ---------- 주민 명부 ---------- */
-/* 레벨 첫 클리어에 '그 레벨을 처음 깬 대장'을 적는다(회차마다). 3회차부터는 새 주민이 없다 */
-export function recordRoll(d, cycle, L, leadId) {
-  if (cycle < 1 || cycle > STORY_CYCLES || L < 1 || L > CYCLE_LEVELS) return;
-  const P = prog(d, cycle);
-  const R = P.roll || (P.roll = {});
-  if (!R[L]) R[L] = MATES[leadId] ? leadId : 'mungchi';
-}
-
-/* 시드 */
-function hash(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return h >>> 0;
-}
-function rng(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6D2B79F5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-const POOL = [...ROLL.names.map((name) => ({ name, anon: false })), ...ROLL.nicks.map((name) => ({ name, anon: true }))];
-const permCache = {};
-/* 회차마다 이름이 겹치지 않게 섞은 순서(한 회차 60레벨 < 80) */
-function permOf(cycle) {
-  if (permCache[cycle]) return permCache[cycle];
-  const r = rng(hash(`roll|perm|${cycle}`));
-  const a = POOL.slice();
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return (permCache[cycle] = a);
-}
-const JOB_IDS = Object.keys(ROLL.jobs);
-const BIOME_KEYS = BIOMES.map((b) => b.id);
-const pick = (arr, r) => arr[Math.floor(r() * arr.length) % arr.length];
-
-/* 회차 c의 레벨 L에서 깨운 이름 있는 주민(깬 적이 없으면 null).
-   { cycle, L, name, anon(이름 모름 + 별명), place, state, way, job, line, lead(그 판의 대장 id), old(옛 저장 — 뭉치로 쳤다) } */
-export function rollOf(d, cycle, L) {
-  if (cycle < 1 || cycle > STORY_CYCLES || L < 1 || L > CYCLE_LEVELS) return null;
-  const P = cycle <= 1 ? d : d.cyc && d.cyc[cycle];
-  if (!P) return null;
-  if (!((P.stars && (P.stars[L] | 0) > 0) || (P.maxL | 0) > L)) return null;
-  const rec = P.roll && P.roll[L];
-  const lead = rec && MATES[rec] ? rec : 'mungchi';
-  const biome = BIOME_KEYS[Math.floor((L - 1) / 10) % BIOME_KEYS.length];
-  const r = rng(hash(`roll|${cycle}|${L}`));
-  const who = permOf(cycle)[L - 1];
-  const tag = levelTag(L).tag;
-  const high = tag === 'hard' || tag === 'super';
-  const way = tag === 'super' ? ROLL.way.super : ROLL.way[(MATES[lead] || MATES.mungchi).kind];
-  return {
-    cycle, L, name: who.name, anon: who.anon,
-    place: pick(ROLL.places[biome], r),
-    state: high ? ROLL.state.high : ROLL.state.low,
-    way,
-    job: ROLL.jobs[pick(JOB_IDS, r)],
-    line: pick(ROLL.lines[biome], r),
-    lead, old: !rec,
-  };
-}
-/* 회차 c의 이름 있는 주민 모두(레벨 순서) */
-export function rollList(d, cycle) {
-  const out = [];
-  for (let L = 1; L <= CYCLE_LEVELS; L++) { const x = rollOf(d, cycle, L); if (x) out.push(x); }
-  return out;
-}
+  return SCENES.filter((sc) => sc.kind !== 'band').map((sc) => ({ sc, open: isSeen(d, sc
