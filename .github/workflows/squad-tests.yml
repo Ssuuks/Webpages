@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [guard, defense, story, mates, kits, learn]
+        test: [guard, defense, story, mates, kits, learn, bond, deco]
     name: ${{ matrix.test }}
     steps:
       - uses: actions/checkout@v4
@@ -42,6 +42,7 @@ jobs:
         with:
           node-version: 22
       - name: ${{ matrix.test }} 테스트
+        if: ${{ (matrix.test != 'bond' && matrix.test != 'deco') || hashFiles(format('squad/tests/{0}.mjs', matrix.test)) != '' }}
         run: node --test squad/tests/${{ matrix.test }}.mjs
   town-flow:
     runs-on: ubuntu-latest

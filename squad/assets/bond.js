@@ -9,7 +9,7 @@ import { townDay } from './town.js';
 import { isSeen } from './chronicle.js';
 import { joined } from './mates.js';
 import { MATES, MATE_IDS } from './roster.js';
-import { BOND_NAMES, BOND_LINES, PLAZA_LINES, PLAZA_SPOTS } from './story.js';
+import { BOND_NAMES, BOND_LINES, PLAZA_LINES, PLAZA_SPOTS, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES } from './story.js';
 
 export const BOND = {
   need: [0, 10, 30, 60, 100],
@@ -19,6 +19,10 @@ export const BOND = {
   plazaTwo: 4,
   lodge: { plaza: 2, lead: 4 },   // 동료 숙소 꾸미기가 이만큼 이상이면 광장 누르기 +1 · 함께 출격 대장 +1(7-E1) [초안]
   spotW: 2,   // 광장 방문 자리: 놓은 꾸미기 하나마다 무게 +2(기본 1 — 7-E1) [초안]
+  campFrom: 10,        // 모닥불: 1회차 1장(L10)을 깬 뒤(maxL > 10) — 1회차를 끝냈으면 늘 열림
+  campEvery: 5,        // 출격 5번마다 한 번(답하기 전까지 남아 있다 — 출격을 막지 않는다)
+  camp: [3, 5],        // 답: [작게, 크게] 오르는 점수
+  raid: 2,             // 방어전을 대장으로 막았다
 };
 
 const emptyBond = () => ({ p: 0, s: 0, t: -1, q: 0 });
@@ -102,6 +106,58 @@ export function plazaInfo(d) {
   }
   return { open, day, who };
 }
+export function campOpen(d) { return (d.maxL | 0) > BOND.campFrom || endedCycles(d) >= 1; }
+/* 첫 모닥불은 해금 시점에서 5회 출격 뒤. 이후에는 answerCamp이 저장한 마지막 답 날짜를 쓴다.
+   이미 열린 옛 저장은 부팅 때 현재 날짜부터 새 주기를 시작한다. */
+export function initCamp(d) {
+  if (!campOpen(d)) return false;
+  if (!d.town || typeof d.town !== 'object' || Array.isArray(d.town)) d.town = { day: 0 };
+  const last = Number(d.town.camp);
+  if (Number.isFinite(last) && last >= 0) return false;
+  d.town.camp = townDay(d);
+  return true;
+}
+export function campWho(d) {
+  const pool = MATE_IDS.filter((id) => {
+    if (!joined(d, id)) return false;
+    const m = bondOf(d, id), line = CAMP_LINES[id] && CAMP_LINES[id][m.q | 0];
+    return !!line && lineOpen(d, line);
+  });
+  if (!pool.length) return '';
+  const q = Math.min(...pool.map((id) => bondOf(d, id).q | 0));
+  const first = pool.filter((id) => (bondOf(d, id).q | 0) === q);
+  return first[(hash(VERSION, 'camp', townDay(d)) >>> 0) % first.length] || '';
+}
+export function campInfo(d) {
+  const open = campOpen(d), day = townDay(d);
+  const raw = Number((d.town || {}).camp);
+  const last = Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : day;
+  const left = open ? Math.max(0, BOND.campEvery - (day - last)) : 0;
+  const id = open && left === 0 ? campWho(d) : '';
+  const line = id && CAMP_LINES[id] && CAMP_LINES[id][bondOf(d, id).q | 0];
+  const due = !!(open && left === 0 && id && line);
+  return { open, due, id: due ? id : '', q: due ? line.q : '', a: due ? line.a.map((x) => x[0]) : [], left };
+}
+export function answerCamp(d, i) {
+  const info = campInfo(d);
+  if (!info.due) return { ok: false, why: '아직 모닥불을 피울 때가 아니에요' };
+  if (i !== 0 && i !== 1) return { ok: false, why: '' };
+  const id = info.id, m = bondOf(d, id), line = CAMP_LINES[id][m.q | 0];
+  const big = i === line.big;
+  const points = addBond(d, id, BOND.camp[big ? 1 : 0]);
+  m.q = (m.q | 0) + 1;
+  if (!d.town || typeof d.town !== 'object' || Array.isArray(d.town)) d.town = { day: 0 };
+  d.town.camp = townDay(d);
+  return { ok: true, id, reply: line.a[i][1], big, from: points.from, to: points.to };
+}
+export function pairLine(d, ids) {
+  const roster = Array.isArray(ids) ? ids : [];
+  for (const pair of PAIR_LINES) if (pair.ids.every((id) => roster.includes(id) && bondOf(d, id)?.s >= 3)) return pair;
+  return null;
+}
+export function winLine(d, id) { return (bondOf(d, id)?.s | 0) >= 4 ? WIN_LINES[id] || '' : ''; }
+export function shoutOf(d, id) { return (bondOf(d, id)?.s | 0) >= 5 ? SHOUT_LINES[id] || '' : ''; }
+export function raidBond(d, lead) { if (lead) return addBond(d, lead, BOND.raid); return null; }
 export function tapPlaza(d, id) {
   const visitor = plazaInfo(d).who.find((x) => x.id === id);
   if (!visitor) return { ok: false, why: '오늘은 광장에 없어요' };
@@ -118,6 +174,7 @@ export function bondInfo(d, id) {
   return {
     id, lv, name: BOND_NAMES[lv], p: m.p,
     next: lv >= BOND.need.length ? null : BOND.need[lv],
+    perks: { deco: (m.s | 0) >= 2 ? `mate_${id}` : '', pair: (m.s | 0) >= 3, win: (m.s | 0) >= 4, shout: (m.s | 0) >= 5 },
     lines: (BOND_LINES[id] || []).slice(0, lv).filter((ln) => lineOpen(d, ln)).map((ln) => ln.text),
   };
 }

@@ -118,12 +118,12 @@
 | 원정 | `endless { best bestN runs unl kings rel bestT m5 m10 m20 rtix }` · `supply` · `gun` · `ammo` | 0 | `normalize` | store |
 | 동료 | `mates { id: { lv star sig res } }` · `deck { lead sup }` · `parts` · `call` | 진행으로 합류한 동료 | `migrateMates` | mates |
 | 이야기 | `story { seen: [] }` · `roll { L: id }` | 옛 저장은 지난 장면을 본 것으로 | `normalize` | chronicle |
-| 마을 | `town { day, news, place, buy, found, mig, wait, fest, got?, joy? }` | `{ day: 0 }` 뒤 `fixTown`이 새 칸 채움 | `fixTown`(모르는 칸은 남긴다) | town · village · deco |
+| 마을 | `town { day, news, place, buy, found, mig, wait, fest, got?, joy?, camp }` | `{ day: 0 }` 뒤 `fixTown`이 새 칸 채움 | `fixTown`(모르는 칸은 남긴다) | town · village · deco |
 | ★ 마을 알림 | `town.news: [{ k, … }]`(최근 8) | `[]` | `fixTown` | village |
 | ★ 꾸미기 | `town.place { 건물id: [꾸미기id] }` · `town.buy { 꾸미기id: 개수 }`(상점) · `town.found { 꾸미기id: 1 }`(파견) | `{}` | `fixTown` | deco |
 | ★ 이주민 | `town.mig`(받은 수) · `town.wait`(비상으로 기다리는 수) · `town.fest`(마지막 축제 날) | 0 · 0 · −1 | `fixTown` | deco |
 | ★ 알린 것 | `town.got { 꾸미기id: 1 }`(알린 꾸미기) · `town.joy`(알린 만족도 단계) — **없을 수 있다**: 없으면 처음 한 번 지금 것으로 조용히 채운다(옛 저장에서 알림이 쏟아지지 않게) | 없음 | `fixTown` · `deco.syncDeco` | deco |
-| ★ 모닥불 | `town.camp`(마지막 모닥불 날) | −1 | `fixTown` | bond |
+| ★ 모닥불 | `town.camp`(첫 해금 기준일, 이후 마지막 답한 날) | −1 | `fixTown` · `bond.initCamp` | bond · village |
 | 수비대 | `guard`(첫 경보 전 `null`) · `raid` · `fort` | — | `fixGuard` · `fixRaid` · `fixFort` | guard · defense |
 | ★ 인연 | `bond { 동료id: { p 점수, s 본 단계, t 광장을 누른 날, q 들은 모닥불 수 } }` | `{}` | `fixBond`(새로) | bond |
 | ★ 파견 | `send: [{ id 동료, to 지역 0~5, back 돌아오는 날, at 보낸 날 }]` | `[]` | `fixSend`(새로) | send |

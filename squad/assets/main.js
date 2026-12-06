@@ -25,8 +25,9 @@ import { createStoryView } from './storyview.js';
 import { recordRoll, firstSortie, beginFirstSortie, recallDue, bossBand, patName, arenaLine } from './chronicle.js';
 import { healSortie, recordSettle } from './guard.js';
 import { syncDefense } from './defense.js';
-import { onBoot, onBegin, onFinish, onEndless, townNews, newsText, labOpt, bonusCoins } from './village.js';
-import { plazaInfo, tapPlaza, bondInfo } from './bond.js';
+import { onBoot, onBegin, onFinish, onEndless, onRaid, townNews, newsText, labOpt, bonusCoins } from './village.js';
+import { plazaInfo, tapPlaza, bondInfo, campInfo, answerCamp } from './bond.js';
+import { sendInfo, dispatch } from './send.js';
 import { questInfo, notesInfo } from './quest.js';
 import { decoInfo, joyInfo, dawnMap, place as placeDeco, buy as buyDeco } from './deco.js';
 import { labInfo, choose as chooseLab } from './lab.js';
@@ -3411,7 +3412,7 @@ function logRun(st, quit = false, r = run) {
 function finish() {
   if (resultShown) return;
   resultShown = true;
-  if (s.mode === 'raid') { mode = 'result'; releaseWake(); hideEta(); raidView.finish(s, run); return; }   // 방어전(raidview.js) — 플레이 기록 · 별 · 진행에는 넣지 않는다
+  if (s.mode === 'raid') { mode = 'result'; releaseWake(); hideEta(); raidView.finish(s, run); if (!(s.raid && s.raid.fix)) { onRaid(data, { won: s.phase === 'won', lead: s.hero ? s.hero.id : '' }); save(data); } return; }   // 방어전(raidview.js) — 플레이 기록 · 별 · 진행에는 넣지 않는다 · 대장 인연(village.onRaid — 7-E2)
   logRun(s);
   mode = 'result';
   releaseWake();
@@ -4192,7 +4193,7 @@ window.__squad = {
   get info() { return renderer.info; },   // 렌더러 상태(그리는 시간·늦은 굽기 수·아틀라스 페이지·들고 있는 지역 그림 등)
   prepBiome: (id) => renderer.prepBiome(id),   // 그 지역 그림을 쉬는 틈에 굽는다(오래 안 간 지역은 비운다 — 시험용)
   deco: { info: () => decoInfo(data), joy: () => joyInfo(data), map: () => dawnMap(data), place: (b, id) => { const r = placeDeco(data, b, id); save(data); return r; }, buy: (id) => { const r = buyDeco(data, id); save(data); return r; } },
-  village: { plaza: () => plazaInfo(data), tap: talkToVisitor, tapPlaza: (id) => { const r = tapPlaza(data, id); save(data); return r; }, bond: (id) => bondInfo(data, id), quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data), lab: () => labInfo(data), choose: (n, id) => { const r = chooseLab(data, n, id); save(data); return r; } },
+  village: { plaza: () => plazaInfo(data), tap: talkToVisitor, tapPlaza: (id) => { const r = tapPlaza(data, id); save(data); return r; }, bond: (id) => bondInfo(data, id), camp: () => campInfo(data), answer: (i) => { const r = answerCamp(data, i); save(data); return r; }, send: () => sendInfo(data), dispatch: (id, to) => { const r = dispatch(data, id, to); save(data); return r; }, quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data), lab: () => labInfo(data), choose: (n, id) => { const r = chooseLab(data, n, id); save(data); return r; } },
 };
 if (hitboxParam) renderer.setHitbox(true);
 
