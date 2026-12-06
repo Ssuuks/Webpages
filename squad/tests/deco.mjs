@@ -22,7 +22,7 @@ const joy3 = (town = {}) => n({ maxL: 61, stars: starred(), town });
 
 test('저장 모양: 새 town 칸 · 옛 날짜 · 이상한 값 · 모르는 칸 · 두 번 정리', () => {
   const fresh = n(S.defaults());
-  assert.deepEqual(fresh.town, { day: 0, news: [], place: {}, buy: {}, found: {}, mig: 0, wait: 0, fest: -1 });
+  assert.deepEqual(fresh.town, { day: 0, news: [], place: {}, buy: {}, found: {}, mig: 0, wait: 0, fest: -1, camp: -1 });
   assert.equal(Object.hasOwn(fresh.town, 'got'), false);
   assert.equal(Object.hasOwn(fresh.town, 'joy'), false);
   const old = n({ ...S.defaults(), town: { day: 5 } });
