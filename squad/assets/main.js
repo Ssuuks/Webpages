@@ -41,6 +41,7 @@ import {
 const $ = (id) => document.getElementById(id);
 const cvs = $('cv');
 const renderer = createRenderer(cvs);
+renderer.setBossBand(bossBand);
 /* 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) */
 const scr = () => renderer.screen || renderer.view;
 
@@ -297,6 +298,17 @@ function toast(text, ms = 2200) {
   el.hidden = false;
   clearTimeout(toastT);
   toastT = setTimeout(() => { el.hidden = true; }, ms);
+}
+let arenaSpeechT = 0;
+function showArenaSpeech(line) {
+  const box = $('arenaSpeech');
+  const speaker = $('arenaSpeaker');
+  speaker.textContent = line.name || '';
+  speaker.hidden = !line.name;
+  $('arenaWords').textContent = line.text;
+  box.hidden = false;
+  clearTimeout(arenaSpeechT);
+  arenaSpeechT = setTimeout(() => { box.hidden = true; }, 3800);
 }
 /* 46.3 특별 구간 끝 병력 증감 띠(가속 몰이·함정 길·미로·행운 길 끝, 보스 앞 '이번 구간 달리기') */
 let zoneT = 0;
@@ -3153,7 +3165,7 @@ function handleEvents(ev) {
         bossQ = 4;
         { const band = bossBand(cyc, lv.L, tagOf(lv.L).tag); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
         setBossPats();
-        if (!s.endless) { const al = arenaLine(cyc, lv.L, tagOf(lv.L).tag); if (al) toast(al.name ? `${al.name}: ${al.text}` : al.text, 2600); }   // 9-E1: 2회차 경기장 — 작은 터줏대감 한 줄(DOM, 효과 없음)
+        if (!s.endless) { const al = arenaLine(cyc, lv.L, tagOf(lv.L).tag); if (al) showArenaSpeech(al); }   // 9-U2: 2회차 경기장 — 작은 터줏대감 말풍선
         showBossBarLater();
         if (run) run.arenaN = s.squad.n;
         tip('boss', '빨간 구역을 피하면서 보스를 쏘세요!');
