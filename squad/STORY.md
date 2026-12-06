@@ -663,14 +663,14 @@ call:  { pity }                            // 호출 천장 셈
 guard: { n, hurt, gun, armor, units: [{ id, cls, grade, lv, xp, kit, hurt }], kits: { 장비id: 개수 }, bp: { 설계도id: 1 } }   // 병력 · 다친 병력 · 공용 장비 단계 · 병과 조 · 전술 장비 · 설계도
 fort:  { fac: { 시설id: 단계 }, scar: [건물id, …], sleep: 0 }   // 방어 시설 · 침식 흔적 · 잠든 주민
 raid:  { c, done: { 레벨: 'direct' | 'auto' | 'hire' | 'lost' }, rec: { 레벨: 기록 }, coin: [최근 정산, …] }   // 이번 회차의 행렬 · B
-town:  { place: { 건물id: [꾸미기id, …] }, deco: { 꾸미기id: 개수 }, day, fest }   // 놓은 것 · 가진 것 · 출격 날짜
+town:  { day, news, place: { 건물id: [꾸미기id, …] }, buy: { 꾸미기id: 개수 }, found: { 꾸미기id: 1 }, mig, wait, fest, got, joy }   // 출격 날짜 · 알림 · 놓은 것 · 상점에서 산 것 · 파견에서 찾은 것 · 이주민 · 축제 날 · 알린 꾸미기 · 알린 만족도 단계 — 진행으로 얻는 꾸미기는 셈(deco.decoOwned)
 story: { seen: [장면id, …] }               // 본 장면
 roll:  { 레벨: 대장id }                    // 주민 명부 — 그 레벨을 처음 깬 대장(회차마다)
 bond:  { 동료id: { p, s, t, q } }          // 인연 — 점수 · 알림을 낸 단계 · 광장에서 누른 날 · 들은 모닥불 수
 quest: { 레벨: 1 }                         // 2회차 현장 의뢰를 이룬 레벨
 lab:   [갈래, …]                           // 연구소에서 고른 것
 send:  [{ id, to, back }]                  // 파견 — 동료 · 땅 · 돌아오는 날
-// 셈하는 것(store.js — 저장하지 않는다): townPop · townStage · dawnMap · satisfaction · rescueOf · rollOf · tapes · baseB · raidDue · guardCap · guardPower · raidOdds
+// 셈하는 것(store.js — 저장하지 않는다): townPop · townStage · dawnMap · joyInfo · rescueOf · rollOf · tapes · baseB · raidDue · guardCap · guardPower · raidOdds
 ```
 
 - 저장 키 `squad.v1`, 필드 추가만. `heroes` · `pets`는 남기고 처음 열 때 한 번 옮긴다(4.7). 백업 코드(`SQD1.`)는 저장을 통째로 실으니 새 필드도 그대로 간다.
