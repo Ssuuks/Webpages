@@ -4,6 +4,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import * as C from '../assets/core.js';
 import * as R from '../assets/roster.js';
+import * as S from '../assets/store.js';
+import * as L from '../assets/lab.js';
+import * as V from '../assets/village.js';
+import { saveRun, loadRun, clearRun } from '../assets/save.js';
 
 const base = (x = {}) => ({
   seed: 11, start: C.START_N, fire: 10, hero: { id: 'mungchi', lv: 5 }, build: 2, unl: 3,
@@ -82,4 +86,134 @@ test('정예 뒤: 남은 새벽 지역 후보가 없으면 원래 유물 순서�
 test('64시드 비교 통과: 실제 원정에 dawn을 연결한다', async () => {
   const main = await readFile(new URL('../assets/main.js', import.meta.url), 'utf8');
   assert.match(main, /build: 2, dawn: 1/);
+});
+
+const readyLab = (n = 0) => {
+  const d = S.defaults();
+  d.maxL = 61;
+  d.cyc[2] = { maxL: 31, cur: 31, stars: {}, best: {}, fails: {} };
+  for (let i = 1; i <= n; i++) d.quest[i] = 1;
+  return d;
+};
+
+test('연구소 선택 필드 없음은 지문 그대로다', () => {
+  const a = C.newEndless(base());
+  const empty = C.newEndless(base({ lab: [] }));
+  const ignored = C.newEndless(base({ lab: ['nope', 'coin'] }));
+  assert.equal(a.endless.lab, undefined);
+  assert.equal(empty.endless.lab, undefined);
+  assert.equal(ignored.endless.lab, undefined);
+  assert.equal(C.stateHash(a), C.stateHash(empty));
+  assert.equal(C.stateHash(a), C.stateHash(ignored));
+});
+
+test('열 갈래 하나씩만 판에 들고 중복 옵션은 결정적이다', () => {
+  const plain = C.newEndless(base());
+  for (const id of R.LAB_RUN) {
+    const a = C.newEndless(base({ lab: [id] }));
+    const b = C.newEndless(base({ lab: [id, id] }));
+    assert.deepEqual(a.endless.lab, [id], id);
+    assert.notEqual(C.stateHash(a), C.stateHash(plain), id);
+    assert.equal(C.stateHash(a), C.stateHash(b), id);
+  }
+});
+
+test('출발 갈래: 다시 뽑기 · 병력 · 총 · 별 · 탄 효과', () => {
+  const rr = C.newEndless(base({ lab: ['rr'] }));
+  const rr2 = C.newEndless(base({ lab: ['rr2'] }));
+  const men = C.newEndless(base({ lab: ['men'] }));
+  const gun = C.newEndless(base({ lab: ['gun2'] }));
+  const tier = C.newEndless(base({ lab: ['tier'] }));
+  const fx = C.newEndless(base({ ammo: 'rapid', lab: ['fx1'] }));
+  assert.equal(C.rerollsOf(rr), C.rerollsOf(C.newEndless(base())) + R.LAB.rr);
+  assert.equal(C.rerollsOf(rr2), C.rerollsOf(C.newEndless(base())) + R.LAB.rr2);
+  assert.equal(men.squad.n, Math.round(C.newEndless(base()).squad.n * (1 + R.LAB.men)));
+  assert.equal(C.bldOf(gun).gl[C.bldOf(gun).gt], R.lvNext(1));
+  assert.equal(tier.squad.tier, Math.min(C.tierMax(tier), C.newEndless(base()).squad.tier + 1));
+  assert.equal(fx.endless.fx[fx.ammo], R.lvNext(R.FX_BASE_LV));
+});
+
+test('넓은 탁자는 첫 보스 뒤 카드만 하나 더 준다', () => {
+  const s = C.newEndless(base({ lab: ['card4'] }));
+  const p = C.newEndless(base());
+  for (const bosses of [0, 1, 2]) {
+    s.endless.bosses = p.endless.bosses = bosses;
+    assert.equal(C.cardCount(s), C.cardCount(p) + (bosses === 1 ? R.LAB.card : 0));
+  }
+});
+
+test('저장 모양: 연구소는 늘 여섯 문자열 칸이고 멱등이다', () => {
+  const empty = S.normalize(S.defaults());
+  assert.deepEqual(empty.lab, ['', '', '', '', '', '']);
+  const old = S.normalize({ maxL: 1, town: { day: 4 } });
+  assert.deepEqual(old.lab, ['', '', '', '', '', '']);
+  assert.deepEqual(S.normalize(empty), empty);
+  assert.deepEqual(S.normalize({ ...empty, lab: [3, 'rr', null] }).lab, ['', 'rr', '', '', '', '']);
+  assert.deepEqual(S.normalize({ ...empty, lab: ['a', 'b', 'c', 'd', 'e', 'f', 'g'] }).lab, ['a', 'b', 'c', 'd', 'e', 'f']);
+});
+
+test('고르기: 2회차 3장 · 노트 문턱 · 단계별 두 id만 허용', () => {
+  assert.equal(L.choose(S.defaults(), 0, 'rr'), '2회차 3장을 끝내면 열려요');
+  const d = readyLab(4);
+  d.lab[0] = 'card4';
+  assert.equal(L.labOpen(d), true);
+  assert.equal(L.choose(d, 0, 'rr'), '현장 노트 5개가 필요해요');
+  assert.equal(d.lab[0], 'card4');
+  assert.equal(L.labPicks(d)[0], '', '노트가 모자라면 옛 선택도 감춘다');
+  d.quest[5] = 1;
+  assert.deepEqual(L.choose(d, 0, 'card4'), { ok: true });
+  assert.deepEqual(L.choose(d, 0, 'rr'), { ok: true });
+  const before = d.lab.slice();
+  assert.equal(L.choose(d, 0, 'crate'), '');
+  assert.equal(L.choose(d, 6, 'rr'), '');
+  assert.deepEqual(d.lab, before);
+  assert.deepEqual(L.labInfo(d).rows[0], { n: 0, need: 5, a: L.LAB_ROWS[0].a, b: L.LAB_ROWS[0].b, pick: 'rr', can: true });
+});
+
+test('원정 옵션은 열린 단계의 판 안 갈래만 싣는다', () => {
+  const d = readyLab(55);
+  d.lab = ['card4', 'crate', 'sp2', 'men', 'tier', 'coin'];
+  assert.deepEqual(L.labOpt(d), ['card4', 'crate', 'sp2', 'men', 'tier']);
+  assert.deepEqual(L.labOpt(S.defaults()), []);
+});
+
+test('유료 원정 정산: 코인 20% 또는 출전 동료마다 신호 +2, 미정산은 그대로', () => {
+  const d = S.defaults(); d.lab[5] = 'coin';
+  const news = [];
+  L.labMeta(d, { mode: 'endless', paid: true, coins: 500, lead: 'mungchi', sup: ['fox'] }, news);
+  assert.equal(d.coins, 100);
+  assert.deepEqual(news, [{ k: 'lab', coin: 100, sig: 0 }]);
+  assert.equal(V.newsText(news[0]), '연구소 — 원정 코인 +100');
+  const sig = S.defaults(); sig.lab[5] = 'sig';
+  sig.mates.mungchi = { lv: 1, star: 1, sig: 0, res: 0 };
+  sig.mates.fox = { lv: 1, star: 1, sig: 0, res: 0 };
+  const sigNews = [];
+  L.labMeta(sig, { mode: 'endless', paid: true, coins: 500, lead: 'mungchi', sup: ['fox'] }, sigNews);
+  assert.equal(sig.mates.mungchi.sig, 2);
+  assert.equal(sig.mates.fox.sig, 2);
+  assert.deepEqual(sigNews, [{ k: 'lab', coin: 0, sig: 4 }]);
+  const before = JSON.stringify([sig.coins, sig.mates, sig.town]);
+  L.labMeta(sig, { mode: 'endless', paid: false, coins: 500, lead: 'mungchi', sup: ['fox'] }, sigNews);
+  assert.equal(JSON.stringify([sig.coins, sig.mates, sig.town]), before);
+  assert.equal(sigNews.length, 1);
+});
+
+test('원정 이어 하기: e.lab과 지문이 저장·불러오기 뒤 유지된다', () => {
+  clearRun();
+  const s = C.newEndless(base({ lab: ['rr', 'crate'] }));
+  const h = C.stateHash(s);
+  saveRun({ v: 1, mode: 'endless', id: 'lab-test', L: 1, state: C.snapshot(s) });
+  const loaded = loadRun();
+  const copy = C.restore(loaded.state);
+  assert.deepEqual(copy.endless.lab, ['rr', 'crate']);
+  assert.equal(C.stateHash(copy), h);
+  clearRun();
+});
+
+test('실제 원정 연결과 정산이 labOpt·coins를 넘긴다', async () => {
+  const main = await readFile(new URL('../assets/main.js', import.meta.url), 'utf8');
+  assert.match(main, /const lab = labOpt\(data\)/);
+  assert.match(main, /\.\.\.\(lab\.length \? \{ lab \} : \{\}\)/);
+  assert.match(main, /onEndless\(data, \{[^}]*coins: out\.coins/s);
+  assert.match(main, /lab: \(\) => labInfo\(data\)/);
 });

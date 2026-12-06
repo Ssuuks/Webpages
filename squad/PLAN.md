@@ -43,7 +43,7 @@
 | 8-E1 | 2회차 현장 의뢰 판정 · 현장 노트, 저장 `quest` · 레벨마다 이룰 거리 측정(3.8 — `work/8-E1.md`) | 엔진 | 6a-E2 | 완료 | [#65](https://github.com/Ssuuks/Webpages/pull/65) |
 | 8-E2 | 원정 유물 풀: 새벽이 온 지역의 유물 먼저(원정 선택 필드 `opt.dawn`) + 같은 시드 짝 비교 측정(3.8 — `work/8-E2.md`) | 엔진 | — | 완료 — 연결 보류(측정) | [#63](https://github.com/Ssuuks/Webpages/pull/63) |
 | 8-E2b | 지역 유물 한 칸 보장으로 8-E2 풀을 보정하고 64시드 짝 측정, 기준 통과 때만 원정 연결(`work/8-E2b.md`) | 엔진 | 8-E1, 8-E2(#63) | 완료 — 연결(64시드 기준 통과) | [#66](https://github.com/Ssuuks/Webpages/pull/66) |
-| 8-E3 | 연구소: 현장 노트로 여는 6단계 두 갈래(원정 선택 필드 `opt.lab`), 저장 `lab` + 두 갈래 짝 비교 측정(3.8 — `work/8-E3.md`) | 엔진 | 8-E1, 8-E2b | 대기 | |
+| 8-E3 | 연구소: 현장 노트로 여는 6단계 두 갈래(원정 선택 필드 `opt.lab`), 저장 `lab` + 두 갈래 짝 비교 측정(3.8 — `work/8-E3.md`) | 엔진 | 8-E1, 8-E2b | 완료 | [#67](https://github.com/Ssuuks/Webpages/pull/67) |
 | 8-U1 | 의뢰 게시판 · 연구소 · 새벽 지도 화면 | UX | 8-E1 | 대기 | |
 | 8-T1 | 단계 8 화면 흐름 시험 | 테스트 | 8-U1 | 대기 | |
 | 9-U1 | 진보스 시트(≈0.75M px, 외피 단계마다 그림) · 2회차 보스 · 정예 팔레트, 굽기 시간 · 아틀라스 크기 재기(3.9) | UX | — | 완료 | [#62](https://github.com/Ssuuks/Webpages/pull/62) |
@@ -87,6 +87,7 @@
 | 마을 | `assets/town.js`(DOM 없는 셈: `rescueOf` · `townPop` · `townStage` · `nextStage` · `townDots` · `BUILDINGS`(아홉 — **`guard` 수비대 막사 · `fort` 방어 시설**) · `upgState` · `heroLimitOf` · `bumpDay` · `dayPhase`), `assets/townview.js`(이름표 글 · 점 · `createTownView` · `rescueLine`), `assets/townworld.js`(장면: `SPOTS`(**`guard` 성문 옆 · 문 마디 `g1`, `fort` 왼쪽 아래 · 문 마디 `f1`**) · `LOOKS` · **`marks`(덩굴 · 판자 · Zzz)** · `DECOR` · `CENTER` · `FOLK` · `bakeGround` · `createTownWorld` — 주민 걷기 · 때 · 불빛), `assets/townart.js` + `assets/town/atlas.webp`(`tools/townart.py`가 `art-src/town/*.webp`에서 오려 만든다 — 손으로 고치지 않는다), `assets/pix/town.js`(그림을 못 불러올 때의 건물 도트 `buildingRaster`) |
 | 마을 알림 · 인연 | `assets/village.js`(`onBoot` · `onBegin` · `onFinish` · `onEndless` · `townNews` · `newsText`) · `assets/bond.js`(`bondOf` · `bondLv` · `addBond` · `syncBond` · `sortieBond` · `plazaInfo` · `tapPlaza` · `bondInfo`) · `assets/story.js`(`BOND_LINES` · `PLAZA_LINES`) |
 | 현장 의뢰 | `assets/quest.js`(`QUESTS` · `questDone` · `judgeQuest` · `questInfo` · `notesInfo`) · `tools/questcheck.mjs`(2회차 봇 측정) · `town.RESCUE.quest`(의뢰 구조 인원) |
+| 연구소 | `assets/lab.js`(`LAB_ROWS` · `labOpen` · `labInfo` · `choose` · `labOpt` · `labMeta`), `roster.js` `LAB` · `LAB_RUN`, `core.js` `labOn` |
 | 동료 · 덱 · 호출 | `assets/mates.js`(DOM 없는 셈: `mateOf` · `canLead` · `canSup` · `leadStar`(성 특성 — 3성 이상만) · `supLv` · `stepUp`(성 · 공명) · `addSig` · `callOnce` · `callMany` · `givePick` · `buyPack` · `setLead` · `toggleSup` · `resForRun` · `bossSig` · `grantBoss` · `sigLine` · `joinByProgress`), `assets/matesview.js`(`createMatesView` — 숙소 `renderHouse` · 무전탑 `renderRadio`), `assets/story.js`(대사 436줄: `MATE_LINES`(호출 한 줄 · 5성 한 줄) · `RES_OPEN` · **`WHO` · `TAPES` · `SCENES` 37 · `CARD_LINES` · `UNLOCK_ITEMS` · `BAND_ITEMS` · `GRAVES` · `LAST_LINE` · `ROLL`**) |
 | 이야기 | `assets/chronicle.js`(DOM 없는 셈: **첫 출격 `firstSortie` · `beginFirstSortie` · `recallDue`(3.6a)** · `dueScenes` · `markSeen` · `linesOf` · `tapeNoisy` · `pastList` · `bandOf` · `cardLine` · `gravesListed` · `lastLine` · **`recordRoll` · `rollOf` · `rollList`**), `assets/storyview.js`(`createStoryView` — 대화 상자 · 보상 띠 · 지난 이야기 · 주민 명부), 2회차 장 끝 해금 데이터 `roster.js` `CHAPTER_UNLOCKS` 978 |
 | 첫 귀환·마을 교류 화면 | `storyview.js`(`renderLine` 회상·현재 표시, `onFirstRecall` 첫 귀환), `townview.js`(`showFirstReturn` · `showNews` · `renderVisits`), `townworld.js`(`focusVisitor` · `sayVisitor`), `matesview.js`(`bondProgress` 인연 단계·점수), `main.js`(`talkToVisitor` → `tapPlaza`) |
@@ -239,6 +240,7 @@
 - **저장**: `quest`, `lab`.
 - **엔진 지시서**: 현장 의뢰 `work/8-E1.md` · 원정 유물 풀 `work/8-E2.md` · 원정 유물 한 칸 보정 `work/8-E2b.md` · 연구소 `work/8-E3.md`. 새벽 지도 셈(`deco.dawnMap`)은 7-E1에서 먼저 만든다.
 - v2.90.0(8-E1): `quest.js` — 2회차 레벨마다 현장 의뢰(끝난 판의 `stats`로 판정) · 현장 노트 = 이룬 수 · 구조 +3 · 대장 인연 +2 · 비상에 게시판 멈춤. 측정 `tools/questcheck.mjs`.
+- v2.92.0(8-E3): 연구소(`lab.js` — 2회차 3장 끝, 노트 5 · 12 · 20 · 30 · 42 · 55) · 여섯 단계 두 갈래, 판 안 `opt.lab`, 판 밖 원정 코인 +20% ↔ 출전 동료마다 신호 +2. 짝 차이 평균 ± 표준오차: 1단계 −0.09 ± 0.97 · 2단계 +0.25 ± 0.70 · 3단계 +1.06 ± 1.03 · 4단계 +0.56 ± 1.06 · 5단계 +2.47 ± 1.28보스(각 32시드); 3 · 5단계는 기준 초과, 값은 정수 갈래라 유지하고 엔진 조정 요청.
 
 ### 3.9 단계 9 — 진보스 · 그날 밤의 색(`STORY.md` 10.5)
 

@@ -1,0 +1,57 @@
+/* 연구소(STORY.md 10.1 — 8-E3) — DOM 없는 셈. 2회차 3장 끝에 연다. 현장 노트(quest.notes)가 단계의 need에 닿으면 두 갈래 가운데 하나를 고른다(바꾸기 무료).
+   고른 것은 원정에만 든다: 판 안의 것은 labOpt → core opt.lab, 판 밖의 것(coin · sig)은 labMeta(원정 정산). 저장: lab ['', …] */
+import { chapterEnds } from './store.js';
+import { notes } from './quest.js';
+import { addSig } from './mates.js';
+
+export const LAB_OPEN = 3;   // 2회차 3장 끝(chapterEnds ≥ 3 — CHAPTER_UNLOCKS의 'lab')
+export const LAB_ROWS = [
+  { need: 5, a: { id: 'card4', name: '넓은 탁자', text: '첫 보스 뒤 카드 4장' }, b: { id: 'rr', name: '여분 주사위', text: '다시 뽑기 +1' } },
+  { need: 12, a: { id: 'crate', name: '튼튼한 상자', text: '보급 상자 병력 +20%' }, b: { id: 'trap', name: '함정 지도', text: '톱날 · 불 · 낙석 · 지뢰에 잃는 병사 −20%' } },
+  { need: 20, a: { id: 'sp2', name: '선임 특수병', text: '처음 얻는 특수병이 Lv2로 합류' }, b: { id: 'fx1', name: '탄약 연구', text: '출격 탄 효과 +1레벨' } },
+  { need: 30, a: { id: 'men', name: '든든한 출발', text: '출발 병력 +10%' }, b: { id: 'gun2', name: '총기 손질', text: '총 Lv2로 출발' } },
+  { need: 42, a: { id: 'tier', name: '별 하나 더', text: '총 ★ +1로 출발' }, b: { id: 'rr2', name: '주사위 한 줌', text: '다시 뽑기 +2' } },
+  { need: 55, a: { id: 'coin', name: '원정 장부', text: '원정 코인 +20%' }, b: { id: 'sig', name: '원정 무전', text: '원정에 나간 동료마다 신호 +2' } },
+];
+export const LAB_META = { coin: 0.2, sig: 2 };   // [초안]
+
+export const labOpen = (d) => chapterEnds(d) >= LAB_OPEN;
+export function labPicks(d) {
+  const have = Array.isArray(d.lab) ? d.lab : [];
+  const n = notes(d);
+  return LAB_ROWS.map((r, i) => n >= r.need && [r.a.id, r.b.id].includes(have[i]) ? have[i] : '');
+}
+export function labInfo(d) {
+  const open = labOpen(d), n = notes(d), picks = labPicks(d);
+  return { open, notes: n, rows: LAB_ROWS.map((r, i) => ({ n: i, need: r.need, a: r.a, b: r.b, pick: picks[i], can: open && n >= r.need })) };
+}
+export function choose(d, n, id) {
+  if (!labOpen(d)) return '2회차 3장을 끝내면 열려요';
+  if (!Number.isInteger(n) || n < 0 || n >= LAB_ROWS.length) return '';
+  const r = LAB_ROWS[n];
+  if (notes(d) < r.need) return `현장 노트 ${r.need}개가 필요해요`;
+  if (id !== r.a.id && id !== r.b.id) return '';
+  if (!Array.isArray(d.lab)) d.lab = ['', '', '', '', '', ''];
+  d.lab[n] = id;
+  return { ok: true };
+}
+export function labOpt(d) {
+  if (!labOpen(d)) return [];
+  return labPicks(d).filter((id) => id && id !== 'coin' && id !== 'sig');
+}
+export function labMeta(d, res, news = []) {
+  if (!res || res.mode !== 'endless' || !res.paid) return;
+  const picked = Array.isArray(d.lab) ? d.lab[5] : '';
+  let coin = 0, sig = 0;
+  if (picked === 'coin') {
+    coin = Math.round((res.coins | 0) * LAB_META.coin);
+    d.coins += coin;
+  } else if (picked === 'sig') {
+    const ids = [res.lead, ...(Array.isArray(res.sup) ? res.sup : [])];
+    for (const id of new Set(ids)) if (id && d.mates && d.mates[id]) { addSig(d, id, LAB_META.sig); sig += LAB_META.sig; }
+  }
+  if (coin || sig) news.push({ k: 'lab', coin, sig });
+}
+export function newsText(n) {
+  return n && n.k === 'lab' ? `연구소 — ${n.coin ? `원정 코인 +${n.coin}` : `동료 신호 +${n.sig}`}` : '';
+}
