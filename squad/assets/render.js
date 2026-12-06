@@ -6,6 +6,7 @@ import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, p
 import { HEROES, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
 import { gateAlts } from './insight.js';
 import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets, PET_ART } from './pix/art.js';
+import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas } from './pix/atlas.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
@@ -686,6 +687,10 @@ export function createRenderer(cvs) {
   const biomeCache = createBiomeCache(atlas, BIOME_KEEP, { ready, sheetsOf: biomeSheets, groupOf: biomeGroup, now: () => curBid });
   let touchedBid = '';
   const prepBiome = (bid) => biomeCache.prep(bid);
+  const prepBoss = (bid, sortie) => {
+    const look = bossLookOf(sortie, bid);
+    if (look) return biomeCache.prep(look);
+  };
 
   /* 프레임 상태 */
   let time = 0, prevTime = 0, f60 = 0, camX = 0, dolly = 0, fitted = -1, trauma = 0;
@@ -3037,6 +3042,10 @@ export function createRenderer(cvs) {
     if (b.clash) return B.stomp[((time * 6) | 0) & 1];
     return B.walk[((time * 4 * (b.enraged ? 1.25 : 1)) | 0) & 3];
   }
+  function bossBody(s, base) {
+    const look = bossLookOf(s, curBid);
+    return look && atlas.has(look) ? look : base;
+  }
   function drawBoss(s, b, lag, bio) {
     const walking = b.hp > 0 && !b.clash && !(b.stun > 0) && !b.dash;   // 넉백으로 비틀거리는 동안 · 돌진(겨누기 · 들이받기 — 93절) 중에는 걸음으로 앞당겨 그리지 않는다
     let z = walking ? b.z + b.walk * (b.enraged ? 1.25 : 1) * lag : b.z;
@@ -3057,7 +3066,9 @@ export function createRenderer(cvs) {
       }
     }
     const bs0 = skinOf('boss', curBid), bs = atlas.has(bs0) ? bs0 : 'boss';
-    const sh = atlas.sheet(bs);
+    const body = bossBody(s, bs);
+    const parade = body === PARADE_BOSS;
+    const sh = atlas.sheet(body);
     const want = (P.s * 6.4) / (sh.frames[0][0].h - 2);
     const st = pickStep(Math.min(1, want), lodBoss, STEPS4);
     lodBoss = st;
@@ -3091,16 +3102,17 @@ export function createRenderer(cvs) {
     const fr = bossFrame(s, b);
     // 피격: 흰 실루엣을 반투명(50%)으로 덧칠, 0.5초에 한 번(V9). 쓰러질 때의 두 번 번쩍임도 움직임 줄이기면 끈다(T10)
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
+    const spriteFrame = parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
     const white = b.hp > 0 ? flashBoss.on(-1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
-    atlas.draw(ctx, bs, fr, px, py, st, b.enraged ? 'rage' : '');
+    atlas.draw(ctx, body, spriteFrame, px, py, st, body === bs && b.enraged ? 'rage' : '');
     if (white) {
       const ga = ctx.globalAlpha;
       ctx.globalAlpha = ga * 0.5;
-      atlas.draw(ctx, bs, fr, px, py, st, 'white');
+      atlas.draw(ctx, parade ? body : bs, spriteFrame, px, py, st, 'white');
       ctx.globalAlpha = ga;
     }
     // 정예(5의 배수)·대왕(10의 배수): 머리에 왕관(자세마다 자리, 줄인 단계면 그 배율로) + 기운 반짝이 — 그림만
-    const tier = BOSS_TIER[bossTag];
+    const tier = parade ? null : BOSS_TIER[bossTag];
     if (tier) {
       const c = BOSS_CROWN[bs] && BOSS_CROWN[bs][fr];
       if (c && atlas.has(tier.crown)) atlas.draw(ctx, tier.crown, c[2], px + Math.round(c[0] * STEPS4[st]), py + Math.round(c[1] * STEPS4[st]), st, bossTag === 'hard' ? curBid : '');
@@ -4531,7 +4543,7 @@ export function createRenderer(cvs) {
     bossTitle = { c, ox: pad, oy };
   }
   /* 보스 등장 띠: 등장 0.2초 뒤부터 1.4초, 오른쪽에서 밀려 들어온다. 띠 색 = 보스 색, 대왕은 금 테두리. 작은 보스(lod .33) + 이름·대사 */
-  function drawBossCut(dt) {
+  function drawBossCut(s, dt) {
     if (!bossCut) return;
     bossCut.t += dt;
     const D = 1.4, t = bossCut.t - 0.2;
@@ -4554,7 +4566,9 @@ export function createRenderer(cvs) {
       ctx.fillRect(Math.round(xx) + slide, yy, 14 + (i % 3) * 8, 1);
     }
     const bs0 = skinOf('boss', curBid), bs = atlas.has(bs0) ? bs0 : 'boss';
-    const fr = atlas.get(bs, FR.boss.roar[((time * 8) | 0) & 1], 3);
+    const body = bossBody(s, bs);
+    const pose = FR.boss.roar[((time * 8) | 0) & 1];
+    const fr = atlas.get(body, body === PARADE_BOSS ? paradeFrame(pose) : pose, 3);
     const bx = slide + BW - 8 - fr.w, by = y0 + hh - 3 - fr.h;
     ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, bx, Math.max(y0 + 1, by), fr.w, fr.h);
     const o = overlay();
@@ -4823,7 +4837,7 @@ export function createRenderer(cvs) {
     }
     drawWarn();
     drawCut(rdt);
-    drawBossCut(rdt);
+    drawBossCut(s, rdt);
     if (flashA > 0) {
       ctx.fillStyle = flashCss;
       ctx.globalAlpha = Math.min(0.5, flashA);
@@ -4896,7 +4910,7 @@ export function createRenderer(cvs) {
   const api = {
     view, screen, resize, draw, events, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setHudTarget, setHitbox,
     get hitbox() { return hitboxOn; },
-    portrait, petFace, icon, ready, prepBiome, burst: burstCompat, float: floatCompat,
+    portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {
       return {
         BW, BH, K, dpr, cssPer, quality, frozen: frozenSet || stillFor > 0.25, reduce, pages: atlas.pages.length,

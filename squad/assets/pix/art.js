@@ -8,7 +8,7 @@ import { HEROINE_SHEETS } from './heroines.js';
 import { PET_SHEETS, PET_ART } from './pets.js';
 import { buildFoeSkins, FOE_ALTS, FOE_SKIN, FOE_BURST } from './foes.js';
 import { BIOME_EXTRA, BIOME_PATCH, PROP_SHEETS, PROP_WORLD_H } from './biomes.js';
-import { BOSS_SHEETS, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TEXT, BOSS_TIER } from './bosses.js';
+import { BOSS_SHEETS, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TEXT, BOSS_TIER, BOSS_LOOKS } from './bosses.js';
 import { OBST_SHEETS, OBST_WORLD_H } from './obstacles.js';
 
 export const OUT = '#2B1D2E';
@@ -850,8 +850,9 @@ Object.assign(BIOME, BIOME_EXTRA);
 /* 지역 → 종류 → 시트(보스는 아래에서 SKIN[bid].boss를 더한다). 시트가 없으면 기본 종류 이름 */
 export const SKIN = FOE_SKIN;
 export const skinOf = (kind, bid) => (SKIN[bid] && SKIN[bid][kind]) || kind;
-/* 그 지역에서 쓰는 시트(좀비 옷·보스·길가 소품) — renderer.prepBiome(bid)가 쉬는 틈에 굽는다 */
+/* 지역 기본 그림과 별도 페이지를 쓰는 회차 보스 — renderer.prepBiome이 쉬는 틈에 굽는다 */
 export function biomeSheets(bid) {
+  if (Object.hasOwn(BOSS_LOOKS, bid)) return [bid];
   const out = Object.values(SKIN[bid] || {});
   for (const p of (BIOME[bid] && BIOME[bid].props) || []) out.push(p);
   return out.filter((n, i) => SHEETS[n] && out.indexOf(n) === i);
@@ -859,7 +860,7 @@ export function biomeSheets(bid) {
 export { FOE_BURST };
 
 /* ---------------- 지역 보스(그래픽 업그레이드 2): 지역마다 다른 보스 + 정예·대왕 왕관 ---------------- */
-Object.assign(SHEETS, BOSS_SHEETS);   // 다른 지역 보스 다섯 + 왕관 둘('boss' = 사막 우락이는 위 SHEETS에 이미 있다)
+Object.assign(SHEETS, BOSS_SHEETS, BOSS_LOOKS);
 for (const [bid, sheet] of Object.entries(BOSS_SKIN)) if (sheet !== 'boss') (SKIN[bid] || (SKIN[bid] = {})).boss = sheet;
 /* 사막(기본) 밖의 지역에서만 쓰는 시트(좀비 옷·보스·길가 소품) — 부팅 때 굽지 않는다(보스 하나 ≈ 0.75M px, 여섯을 다 구우면 페이지 다섯 장).
    renderer.prepBiome(bid)가 그 지역에 가기 전에 쉬는 틈에 굽고, 그리는 쪽은 아직 없으면 기본 시트로 그린다 */
@@ -868,4 +869,8 @@ export const BIOME_ONLY = new Set(Object.keys(BIOME).filter((b) => b !== 'desert
 /* 지역 시트 → 그 지역(아틀라스 묶음 — 오래 안 간 지역을 비울 때 그 지역 그림만 빠지게, createBiomeCache). 시트 하나는 한 지역에만 쓴다(tests/art.mjs) */
 export const BIOME_GROUP = new Map();
 for (const b of Object.keys(BIOME)) if (b !== 'desert') for (const n of biomeSheets(b)) if (BIOME_ONLY.has(n) && !BIOME_GROUP.has(n)) BIOME_GROUP.set(n, b);
+for (const name of Object.keys(BOSS_LOOKS)) {
+  BIOME_ONLY.add(name);
+  BIOME_GROUP.set(name, name);
+}
 export { BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TEXT, BOSS_TIER, PET_ART };

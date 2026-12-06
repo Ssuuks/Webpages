@@ -1142,6 +1142,158 @@ for (const [k, fn] of Object.entries(CROWN_AT)) {
   BOSS_CROWN[k] = POSES.map((o) => { const c = fn(o); return c ? [c[0] - 54, c[1] + 1 - 104 + 1, c[2]] : null; });
 }
 
+/* 그날 밤의 색: 지역 시트는 그대로 읽고 명암을 남색·보라 계열에 옮긴다.
+   눈 두 색만 별도로 밝힌다. 정예와 대왕의 왕관은 기존 덧그림을 쓴다. */
+const NIGHT_RAMP = [
+  '#211C34', '#2D2746', '#38325A', '#443D6D', '#544982', '#645397',
+  '#755EAA', '#896CBB', '#9F7EC9', '#B596DA', '#CBB3E8', '#E8DAF5',
+];
+function nightPalette(pal) {
+  const colors = Object.fromEntries(Object.entries(pal).map(([key, color]) => {
+    const value = parseInt(color.slice(1), 16);
+    const luminance = 0.2126 * (value >> 16) + 0.7152 * ((value >> 8) & 255) + 0.0722 * (value & 255);
+    return [key, NIGHT_RAMP[Math.round(luminance * (NIGHT_RAMP.length - 1) / 255)]];
+  }));
+  return { ...colors, K: '#191529', e: '#FF82A5', E: '#B7356C' };
+}
+
+/* 마지막 퍼레이드 차: 지역 보스와 같은 몸통 폭과 발끝 닻.
+   손님과 바퀴 → 꽃수레 → 불꽃·금관 → 줄에 매달린 곰곰이 탈의 순서로 그린다. */
+const PARADE_PAL = {
+  K: '#22162D', a: '#3C294C', b: '#574173', B: '#927BB5',
+  c: '#483259', C: '#C86E9B', d: '#732B55', D: '#AF3C64',
+  g: '#886052', G: '#D89952', y: '#FFD478', Y: '#FFF2BF',
+  p: '#603589', P: '#A454DE', v: '#D18AFF', V: '#F5CFFF',
+  F: '#F68050', o: '#FFC566', r: '#E65A85',
+  m: '#92604F', M: '#D99965', n: '#EFC29A', W: '#FFF7E6',
+};
+function horn(g, x, y, lean) {
+  g.F(cap(x - lean * 9, y + 18, x, y + 1, 3.2, 2.3), 'g').rim(-1, 0, 'G');
+  g.F(poly([[x - lean * 5, y + 9], [x + lean * 4, y + 7], [x + lean * 8, y - 4], [x - lean * 9, y - 5]]), 'G');
+  g.sh(box(x - 12, y - 6, 24, 4), 'y').rim(0, 1, 'g');
+  g.F(ell(x - lean * 0.7, y - 3, 8.6, 4.2), 'y');
+  g.k(ell(x - lean * 0.7, y - 3.5, 6.6, 2.6), 'a');
+  g.k(ell(x, y - 3, 2.8, 1.3), 'V');
+}
+
+function paradeCart(stage, pose) {
+  const g = canvas();
+  const dead = stage === 3;
+  const lift = pose === 'windup' ? -5 : pose === 'impact' ? 5 : pose === 'roll1' ? 1 : 0;
+  const y = (offset) => offset + lift + (dead ? 4 : 0);
+  const flicker = pose === 'roll1' || pose === 'roar' ? 3 : 0;
+
+  for (const side of [-1, 1]) {
+    const wheel = CX + side * 27;
+    g.F(ell(wheel, 89, 13, 12), 'a').rim(-2, -1, 'B');
+    g.k(ell(wheel, 89, 9, 8), 'g');
+    g.k(ell(wheel, 89, 7, 6), 'K');
+    const spoke = side * (flicker ? 4 : 0);
+    g.line(wheel - 6, 89 - spoke, wheel + 6, 89 + spoke, 'G');
+    g.line(wheel + spoke, 83, wheel - spoke, 95, 'y');
+    g.k(ell(wheel, 89, 2.8, 2.8), 'G').px(wheel - 1, 88, 'Y');
+    g.path([[wheel + side * 4, 94], [wheel + side * 9, 101], [wheel + side * 13, 101]], 'B');
+
+    // 웃는 가면을 쓴 손님이 양쪽에서 수레를 민다.
+    const guest = CX + side * 40;
+    g.F(cap(guest, 85, guest - side * 4, 96, 5, 4), 'b').rim(-side, 0, 'B');
+    g.F(ell(guest + side, 81, 5.7, 6), 'n').rim(side, 1, 'm');
+    g.px(guest - 1, 80, 'K').px(guest + 2, 80, 'K');
+    g.path([[guest - 2, 82], [guest, 84], [guest + 3, 82]], 'd');
+  }
+
+  // 축제 장막, 꽃 장식, 전구 얼굴의 법랑판.
+  g.F(poly([[20, y(46)], [31, y(38)], [77, y(38)], [88, y(46)], [93, y(78)], [84, y(88)], [24, y(88)], [15, y(78)]]), 'd');
+  g.sh(box(12, y(43), 84, 7), 'C').rim(0, 2, 'a');
+  g.F(poly([[30, y(50)], [78, y(50)], [86, y(61)], [85, y(75)], [74, y(83)], [34, y(83)], [23, y(75)], [22, y(61)]]), 'G');
+  g.rim(-1, -1, 'Y').rim(1, 2, 'g');
+  g.F(ell(CX, y(65), 28, 14), 'a').rim(0, -1, 'b');
+  for (const x of [23, 33, 43, 54, 65, 75, 85]) {
+    const flowerY = y(84 + ((x % 3) - 1));
+    g.k(ell(x, flowerY, 4.8, 3.5), 'c');
+    g.k(ell(x - 1, flowerY, 3.6, 2.3), x & 1 ? 'C' : 'D');
+    g.px(x, flowerY - 1, 'y');
+  }
+  for (const eyeX of [42, 66]) {
+    const eyeY = y(60);
+    g.k(ell(eyeX, eyeY, 5.6, 4.6), 'd');
+    if (!dead) g.k(ell(eyeX, eyeY, 3.6, 3.2), stage === 2 && flicker ? 'r' : 'y').px(eyeX - 1, eyeY - 1, 'W');
+  }
+  const bulbs = stage === 0 ? [68, 72, 74, 75, 74, 72, 68]
+    : stage === 1 ? [69, 72, 74, 73, 70, 73, 75]
+      : [71, 71, 72 + flicker, 72 + flicker, 72 + flicker, 71, 71];
+  if (!dead) bulbs.forEach((height, i) => {
+    const x = 36 + i * 6;
+    g.k(ell(x, y(height), 2.7, 2.5), stage === 1 && (i === 3 || i === 5) ? 'd' : 'y');
+  });
+
+  // 스피커가 남은 자리에는 배선과 보라 불티가 드러난다.
+  const horns = [[30, 21, -1], [43, 13, -1], [54, 11, 1], [66, 13, 1], [79, 21, 1]];
+  horns.forEach(([x, top, lean], i) => {
+    if (stage === 0 || (stage === 1 && i > 0 && i < 4) || (stage === 2 && i === 2)) {
+      const tip = y(top) - (pose === 'windup' && i === 2 ? 3 : 0);
+      horn(g, x, tip, lean);
+      g.path([[x, tip - 5], [x + lean * 4, tip - 7 - flicker], [x + lean * 2, tip - 9 - flicker]], 'v');
+      g.px(x + lean * 5, tip - 10 - flicker, 'V');
+    } else {
+      g.path([[CX + (i - 2) * 7, y(42)], [x, y(top + 18)], [x + lean * 4, y(top + 15)]], 'g');
+      g.px(x + lean * 5, y(top + 14), 'P');
+    }
+  });
+  for (const side of [-1, 1]) {
+    const x = CX + side * 31;
+    const tip = y(43 - stage * 4 - flicker);
+    g.F(poly([[x - 7, y(55)], [x - 8, tip + 9], [x - 3, tip + 12], [x, tip], [x + 2, tip + 10], [x + 7, tip + 4], [x + 5, y(55)]]), 'P');
+    g.sh(box(x - 10, tip, 20, 10), 'v').rim(0, 2, 'p');
+    g.k(poly([[x - 5, y(57)], [x + 1, tip + 8], [x + 4, y(57)]]), 'F');
+    g.k(poly([[x - 2, y(57)], [x + 1, tip + 12], [x + 2, y(57)]]), 'o');
+  }
+  // 마지막 외피에는 가운데 줄만 남고, 쓰러질 때에는 탈이 수레 앞을 따라 떨어진다.
+  const maskY = dead ? (pose === 'fall' ? 64 : 90) : y(32) + (stage === 2 ? 7 : 0);
+  const mx = dead ? (pose === 'fall' ? 62 : 68) : CX;
+  if (!dead) {
+    g.line(CX, y(12), mx, maskY - 6, 'n');
+    if (stage < 2) g.line(43, y(20), mx - 9, maskY + 2, 'y');
+    if (stage === 0) g.line(66, y(20), mx + 9, maskY - 1 - flicker, 'y');
+    if (stage < 2) g.F(cap(mx + 5, maskY + 2, mx + 12, maskY - 1 - flicker, 2.1), 'M');
+  } else g.path([[CX, y(19)], [CX - 2, y(30)], [CX + 2, y(37)]], 'n');
+  for (const side of [-1, 1]) g.F(ell(mx + side * 6, maskY - 4, 3.7, 3.3), 'm').rim(-1, -1, 'M');
+  g.F(ell(mx, maskY, 7.9, 6.3), 'M').rim(1, 1, 'm');
+  g.k(ell(mx, maskY + 2, 4.7, 2.8), 'n');
+  g.px(mx - 3, maskY - 1, 'K').px(mx + 3, maskY - 1, 'K').px(mx, maskY + 1, 'a');
+  return g.out();
+}
+
+const PARADE_POSES = ['roll0', 'roll1', 'windup', 'impact', 'roar'];
+const PARADE_FRAME = [0, 1, 0, 1, 2, 3, 4, 4, 2, 3];
+const paradeFrames = [];
+for (const stage of [0, 1, 2, 3]) {
+  for (const pose of stage === 3 ? ['fall', 'rest'] : PARADE_POSES) {
+    let frame;
+    Object.defineProperty(paradeFrames, paradeFrames.length, { enumerable: true, get: () => frame ||= paradeCart(stage, pose) });
+  }
+}
+
+export const PARADE_BOSS = 'boss_parade';
+export const BOSS_LOOKS = Object.fromEntries(Object.values(BOSS_SKIN).map((name) => {
+  const { frames, pal, lod, detail } = BOSS_SHEETS[name];
+  return [name + '_night', { frames, pal: nightPalette(pal), lod, detail }];
+}));
+BOSS_LOOKS[PARADE_BOSS] = { frames: paradeFrames, pal: PARADE_PAL, lod: [1, 0.75, 0.5, 0.33], flash: true, detail: ['K', 'Y', 'y', 'v', 'W'] };
+
+export function bossLookOf(s, bid) {
+  if (s.endless) return '';
+  if (s.cyc === 2 && s.L === 60 && s.mode !== 'raid') return PARADE_BOSS;
+  if (s.cyc === 2 || (s.cyc > 2 && s.L === 60)) return BOSS_SKIN[bid] + '_night';
+  return '';
+}
+
+export function paradeFrame(pose, hpRatio = 1, fallTime = 0) {
+  if (hpRatio <= 0) return PARADE_POSES.length * 3 + (fallTime < 0.35 ? 0 : 1);
+  const stage = hpRatio < 0.2 ? 2 : hpRatio <= 0.5 ? 1 : 0;
+  return stage * PARADE_POSES.length + PARADE_FRAME[pose];
+}
+
 /* 이름·칭호·등장 대사(roster.js BIOMES[].boss) */
 export const BOSS_TEXT = {
   desert: { name: '우락이', kind: '모래 도깨비', title: '모래 고개의 골목대장', line: '내 방망이 맛 좀 볼래?' },

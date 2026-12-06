@@ -1235,7 +1235,7 @@ function startRaid(level, st, meta) {
   pointers.clear();
   activeId = null;
   ++startToken;
-  prepBiome(level.L);
+  prepBiome(level.L, meta.c, 'raid');
   lv = level;
   run = { id: Math.random().toString(36).slice(2, 10), mode: 'raid', L: level.L, cycle: meta.c, k: meta.k, start: meta.n, fire: st.fireLv | 0, support: 0, hero: st.hero ? { id: st.hero.id, lv: st.hero.lv } : null, worst: null, arenaN: 0, fix: !!meta.fix };
   par = 0;
@@ -1280,12 +1280,16 @@ function setBossPats() {
 }
 let bossBarFor = null;
 function showBossBarLater() { bossBarFor = s; setTimeout(() => { if (s && s === bossBarFor && s.boss) $('bossBar').hidden = false; }, 1600); }
-/* 그 지역 좀비 옷·보스·소품을 쉬는 틈에 굽기(그림만; 아직 덜 구웠으면 렌더러가 기본 그림으로 그린다) */
-const prepBiome = (L) => { if (renderer.prepBiome) renderer.prepBiome(biomeOf(Math.max(1, L | 0)).id); };
+/* 지역 그림과 그 회차의 보스 그림을 쉬는 틈에 굽는다 */
+function prepBiome(L, cyc = 1, mode = '') {
+  const bid = biomeOf(Math.max(1, L | 0)).id;
+  renderer.prepBiome(bid);
+  if (cyc >= 2) renderer.prepBoss(bid, { L, cyc, mode });
+}
 
 /* 레벨·영웅·강화로 이번 판을 준비하고 카드 뒤에 출발 장면을 깐다 */
 function prepareRun(L) {
-  prepBiome(L);   // 카드가 떠 있는 동안 굽는다(보스까지는 30초 넘게 남는다)
+  prepBiome(L, runCycle);   // 카드가 떠 있는 동안 굽는다(보스까지는 30초 넘게 남는다)
   lv = prepareLevel(L, runCycle);   // 회차 표가 없을 때(표의 SIM이 다를 때 — 4회차부터는 4회차 표)는 여기서 그 자리 보정이 돈다('준비 중…')
   const hero = heroForRun(L, runCycle);
   const base = START_N + 2 * upgOf('start');
@@ -2815,7 +2819,7 @@ function resumeRun() {
   lastSaveT = s.t;
   setHudLevel();
   $('bossName').textContent = bossNameOf(lv.L, tagOf(lv.L).tag);
-  prepBiome(lv.L);
+  prepBiome(lv.L, s.cyc, s.mode);
   $('bossBar').hidden = !(s.boss && !s.boss.dead);   // 무한모드: 쓰러진 보스(다음 구간·3택 1을 기다리는 중)의 빈 막대는 띄우지 않는다
   $('bossBar').classList.toggle('rage', !!(s.boss && s.boss.enraged));
   patKey = '';
@@ -3397,7 +3401,7 @@ function finish() {
   data.lastRunId = run ? run.id : '';
   save(data);
   clearRun();
-  if (won && L < CYCLE_LEVELS) prepBiome(L + 1);   // 다음 레벨이 새 지역이면 결과 화면이 떠 있는 동안 미리 굽는다
+  if (won && L < CYCLE_LEVELS) prepBiome(L + 1, runCycle);   // 결과 화면이 떠 있는 동안 다음 판 그림을 미리 굽는다
   if (won && L >= CYCLE_LEVELS) prepBiome(1);
 
   $('resTitle').textContent = won ? '승리!' : '전멸';
@@ -4057,7 +4061,7 @@ function start(hotData) {
   if (hotData && hotData.run && !loadRun()) saveRun(hotData.run);
   applySettings();
   resize();
-  prepBiome(curProg().cur);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
+  prepBiome(curProg().cur, data.cycle);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
   // 규칙(SIM)이 바뀌기 전에 저장한 판은 이어 할 수 없다 — 조용히 사라지지 않게 알린다(진 판으로 세지 않는다)
   const oldRun = loadRun();
   const dropped = oldRun && oldRun.sim !== SIM && oldRun.id !== data.lastRunId ? oldRun : null;
