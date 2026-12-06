@@ -566,3 +566,25 @@ export const PLAZA_LINES = {
 };
 /* 광장 방문 자리(엔진이 고르는 곳 — 화면이 그 건물 옆에 동료를 세운다) */
 export const PLAZA_SPOTS = ['plaza', 'lodge', 'depot', 'forge', 'camp', 'hq'];
+
+/* ---------- 현장 의뢰(STORY.md 10.1 — 8-E1) ----------
+   의뢰를 내는 사람: 2회차 장마다 그 지역에서 합류한 동료. 글은 의뢰의 꼴(quest.js QUESTS의 t)마다 틀 하나 */
+export const QUEST_WHO = ['fox', 'penguin', 'cat', 'sprite', 'newt', 'puppy'];
+export const QUEST_SRC = {
+  drum: '드럼통 폭발', saw: '톱날', bomb: '자폭 좀비 폭발', fire: '길의 불', rock: '낙석', mine: '지뢰', shell: '대포 포탄', charge: '폭약 배낭',
+  sniper: '저격수', rocket: '로켓병', flame: '화염병', hero: '대장 스킬',
+};
+export const QUEST_CAUSE = {
+  wall: '벽 · 장갑문', boss: '보스', slam: '내려찍기', stomp: '발 구르기', charge: '돌진', bomb: '자폭 좀비', drum: '드럼통', fire: '불',
+  mole: '땅굴 좀비', shell: '대포 포탄', saw: '톱날', mine: '지뢰', gate: '빨간 게이트',
+};
+export const QUEST_TEXT = {
+  kill: (q) => `${QUEST_SRC[q.key]}로 좀비 ${q.n}마리`,
+  safe: (q) => `${q.causes.map((c) => QUEST_CAUSE[c]).join(' · ')}에 한 명도 잃지 않고 이기기`,
+  flip: (q) => (q.n > 1 ? `빨간 게이트 ${q.n}번 역전` : '빨간 게이트 역전'),
+  crate: (q) => `보급 상자 ${q.n}개 열기`,
+  treasure: (q) => (q.n > 1 ? `갈림길 위험한 쪽 상자 ${q.n}개` : '갈림길 위험한 쪽 상자 열기'),
+  luck: () => '행운 길에서 중간 이상 상자',
+  sp: (q) => `특수병 ${q.n}명과 끝까지`,
+  keep: (q) => `병력을 최대의 ${Math.round(q.pct * 100)}% 넘게 지키고 이기기`,
+};
