@@ -7,6 +7,15 @@ import { heroLvOf, UPGRADES, prog, maxCycle } from './store.js';
 import { BUILDINGS, townPopInfo, townStageInfo, townDay, townDots, anyDot, nextStage, upgState, rescueOf, rescueTarget, dayPhase } from './town.js';
 import { hurtN } from './guard.js';
 import { BOND, plazaInfo } from './bond.js';
+import { labOpen } from './lab.js';
+import { notesInfo, questInfo, QUEST } from './quest.js';
+import { boardOpen, BOARD_LOCK, LAB_LOCK } from './fieldview.js';
+
+const FACILITIES = [
+  ...BUILDINGS,
+  { id: 'quests', name: '의뢰 게시판', opens: 'quests' },
+  { id: 'lab', name: '연구소', opens: 'lab' },
+];
 
 const pad = (n) => String(n);
 /* 건물마다 한 줄 설명(무엇이 들어 있나) */
@@ -26,6 +35,13 @@ function subOf(d, id, flags) {
       if (!flags.petOpen) return '1회차 엔딩 뒤에 열려요';
       return '호출 · 공명';
     }
+    case 'quests': {
+      if (!boardOpen(d)) return BOARD_LOCK;
+      if (questInfo(d, QUEST.cycle, 1).shut) return '비상 · 게시판 중지';
+      const { n, of } = notesInfo(d);
+      return `현장 노트 ${n}/${of}`;
+    }
+    case 'lab': return labOpen(d) ? '딸깍 · 원정 연구' : LAB_LOCK;
     case 'fort': {
       if (!d.guard) return '첫 밤 행렬(레벨 5) 뒤에 열려요';
       const f = d.fort || {};
@@ -64,7 +80,7 @@ export function rescueLine(d, cycle, L) {
 
 export function createTownView({ root, host, onOpen, onVisit }) {
   const world = createTownWorld({ host, onOpen, onVisit: speak });
-  world.setButtons(BUILDINGS);
+  world.setButtons(FACILITIES);
   const firstReturn = root.querySelector('#townFirstReturn');
   const news = root.querySelector('#townNews');
   const newsText = root.querySelector('#townNewsText');
@@ -143,7 +159,7 @@ export function createTownView({ root, host, onOpen, onVisit }) {
   }
   root.querySelector('#btnTownMates').addEventListener('click', () => onOpen(BUILDINGS.find((b) => b.id === 'lodge')));
   guard.addEventListener('click', () => onOpen(BUILDINGS.find((b) => b.id === 'guard')));
-  for (const building of BUILDINGS) {
+  for (const building of FACILITIES) {
     const button = document.createElement('button');
     const name = document.createElement('b');
     const detail = document.createElement('small');
@@ -170,12 +186,17 @@ export function createTownView({ root, host, onOpen, onVisit }) {
     const dots = townDots(d, flags);
     guard.disabled = !flags.guardOpen;
     guard.title = flags.guardOpen ? '수비대 막사' : '첫 밤 행렬에 열려요';
-    for (const b of BUILDINGS) {
+    const lockedById = {
+      radio: !flags.petOpen, guard: !flags.guardOpen, fort: !flags.guardOpen,
+      quests: !boardOpen(d), lab: !labOpen(d),
+    };
+    for (const b of FACILITIES) {
       const el = world.buttons.get(b.id);
-      const locked = (b.id === 'radio' && !flags.petOpen) || ((b.id === 'guard' || b.id === 'fort') && !flags.guardOpen);
+      const locked = !!lockedById[b.id];
       const sub = subOf(d, b.id, flags);
       el.classList.toggle('locked', locked);
       el.disabled = locked;
+      if (b.id === 'quests' || b.id === 'lab') el.hidden = locked;
       el.querySelector('.tw-sub').textContent = sub;
       el.querySelector('.nudge').hidden = !dots[b.id];
       el.setAttribute('aria-label', `${b.name} — ${sub}${dots[b.id] ? ' · 새 일이 있어요' : ''}`);
@@ -193,7 +214,7 @@ export function createTownView({ root, host, onOpen, onVisit }) {
       alarm: root.classList.contains('alarm'),
       low: d.set.low,
       pop: pop.total,
-      locked: { radio: !flags.petOpen, guard: !flags.guardOpen, fort: !flags.guardOpen },
+      locked: lockedById,
       fort: {
         scar: !!fort?.scar?.length,
         fixed: Object.keys(fort?.fixed || {}).length > 0,

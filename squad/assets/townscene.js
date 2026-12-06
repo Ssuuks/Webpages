@@ -20,6 +20,10 @@ const PATHS = [
 
 function scene(id, buildings, sites, lamps) {
   const points = entries(sites, point);
+  const [boardX, boardY] = sites.westSquare;
+  const [labX, labY] = sites.northWest;
+  buildings.quests = [boardX - 20, boardY - 16, 44, 40];
+  buildings.lab = [labX - 66, labY - 45, 66, 56];
   const spots = entries(buildings, ([x, y, w, h]) => ({ x, y: depth(y), w, h: depth(h) }));
   const graph = Object.fromEntries(Object.keys(points).map((key) => [key, []]));
   for (const path of PATHS) {

@@ -44,7 +44,7 @@
 | 8-E2 | 원정 유물 풀: 새벽이 온 지역의 유물 먼저(원정 선택 필드 `opt.dawn`) + 같은 시드 짝 비교 측정(3.8 — `work/8-E2.md`) | 엔진 | — | 완료 — 연결 보류(측정) | [#63](https://github.com/Ssuuks/Webpages/pull/63) |
 | 8-E2b | 지역 유물 한 칸 보장으로 8-E2 풀을 보정하고 64시드 짝 측정, 기준 통과 때만 원정 연결(`work/8-E2b.md`) | 엔진 | 8-E1, 8-E2(#63) | 완료 — 연결(64시드 기준 통과) | [#66](https://github.com/Ssuuks/Webpages/pull/66) |
 | 8-E3 | 연구소: 현장 노트로 여는 6단계 두 갈래(원정 선택 필드 `opt.lab`), 저장 `lab` + 두 갈래 짝 비교 측정(3.8 — `work/8-E3.md`) | 엔진 | 8-E1, 8-E2b | 완료 | [#67](https://github.com/Ssuuks/Webpages/pull/67) |
-| 8-U1 | 의뢰 게시판 · 연구소 · 새벽 지도 화면 | UX | 8-E1 | 대기 | |
+| 8-U1 | 의뢰 게시판 · 연구소 · 새벽 지도 화면 | UX | 8-E1, 8-E3 | 대기 | |
 | 8-T1 | 단계 8 화면 흐름 시험 | 테스트 | 8-U1 | 대기 | |
 | 9-U1 | 진보스 시트(≈0.75M px, 외피 단계마다 그림) · 2회차 보스 · 정예 팔레트, 굽기 시간 · 아틀라스 크기 재기(3.9) | UX | — | 완료 | [#62](https://github.com/Ssuuks/Webpages/pull/62) |
 | 9-E1 | 2회차 L60 이름 띠 · 패턴 띠 글 · 2회차 엔딩 불꽃 한 줄(인연이 가장 높은 동료) · 2회차 경기장 한 줄(3.9 — `work/9-E1.md`) | 엔진 | 6a-E2 | 완료 | [#69](https://github.com/Ssuuks/Webpages/pull/69) |
@@ -88,6 +88,7 @@
 | 마을 알림 · 인연 | `assets/village.js`(`onBoot` · `onBegin` · `onFinish` · `onEndless` · `townNews` · `newsText`) · `assets/bond.js`(`bondOf` · `bondLv` · `addBond` · `syncBond` · `sortieBond` · `plazaInfo` · `tapPlaza` · `bondInfo`) · `assets/story.js`(`BOND_LINES` · `PLAZA_LINES`) |
 | 현장 의뢰 | `assets/quest.js`(`QUESTS` · `questDone` · `judgeQuest` · `questInfo` · `notesInfo`) · `tools/questcheck.mjs`(2회차 봇 측정) · `town.RESCUE.quest`(의뢰 구조 인원) |
 | 연구소 | `assets/lab.js`(`LAB_ROWS` · `labOpen` · `labInfo` · `choose` · `labOpt` · `labMeta`), `roster.js` `LAB` · `LAB_RUN`, `core.js` `labOn` |
+| 의뢰 게시판 · 연구소 · 새벽 지도 화면 | `assets/fieldview.js`(`createFieldView` · 지역 삽화 · 출격 카드와 정산 알림), `townview.js` · `townscene.js`(광장과 시설 목록 진입), `index.html`(`scrQuests` · `scrLab` · `scrDawn`) |
 | 동료 · 덱 · 호출 | `assets/mates.js`(DOM 없는 셈: `mateOf` · `canLead` · `canSup` · `leadStar`(성 특성 — 3성 이상만) · `supLv` · `stepUp`(성 · 공명) · `addSig` · `callOnce` · `callMany` · `givePick` · `buyPack` · `setLead` · `toggleSup` · `resForRun` · `bossSig` · `grantBoss` · `sigLine` · `joinByProgress`), `assets/matesview.js`(`createMatesView` — 숙소 `renderHouse` · 무전탑 `renderRadio`), `assets/story.js`(대사 436줄: `MATE_LINES`(호출 한 줄 · 5성 한 줄) · `RES_OPEN` · **`WHO` · `TAPES` · `SCENES` 37 · `CARD_LINES` · `UNLOCK_ITEMS` · `BAND_ITEMS` · `GRAVES` · `LAST_LINE` · `ROLL` · `NIGHT_BOSS` · `FIRE_LINES` · `ARENA_LINES`**) |
 | 이야기 | `assets/chronicle.js`(DOM 없는 셈: **첫 출격 `firstSortie` · `beginFirstSortie` · `recallDue`(3.6a)** · `dueScenes` · `markSeen` · `linesOf(sc, d)` · `tapeNoisy` · `pastList` · `bandOf` · `cardLine` · `gravesListed` · `lastLine` · `bossBand` · `patName` · `fireLine` · `arenaLine` · **`recordRoll` · `rollOf` · `rollList`**), `assets/storyview.js`(`createStoryView` — 대화 상자 · 보상 띠 · 지난 이야기 · 주민 명부), 2회차 장 끝 해금 데이터 `roster.js` `CHAPTER_UNLOCKS` 978 |
 | 첫 귀환·마을 교류 화면 | `storyview.js`(`renderLine` 회상·현재 표시, `onFirstRecall` 첫 귀환), `townview.js`(`showFirstReturn` · `showNews` · `renderVisits`), `townworld.js`(`focusVisitor` · `sayVisitor`), `matesview.js`(`bondProgress` 인연 단계·점수), `main.js`(`talkToVisitor` → `tapPlaza`) |

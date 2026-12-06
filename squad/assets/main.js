@@ -29,6 +29,7 @@ import { onBoot, onBegin, onFinish, onEndless, townNews, newsText, labOpt } from
 import { plazaInfo, tapPlaza, bondInfo } from './bond.js';
 import { questInfo, notesInfo } from './quest.js';
 import { labInfo, choose as chooseLab } from './lab.js';
+import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
@@ -270,6 +271,11 @@ window.addEventListener('popstate', () => {
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
   if (!$('scrNotice').hidden) { $('scrNotice').hidden = true; armHistory(); return; }
   if (mode === 'play' || mode === 'pick') { pause(); armHistory(); return; }
+  if (mode === 'card' && !$('cardQuestBack').hidden) {
+    $('cardQuestBack').click();
+    if (mode !== 'title') armHistory();
+    return;
+  }
   if (mode === 'pause' || mode === 'card') { armHistory(); return; }
   if (mode === 'result') { resultToTown(); return; }   // 결과의 '마을로'와 같다(첫 승리 회상 포함)
   if (mode === 'title') return;
@@ -342,7 +348,7 @@ function notice(title, text, buttons) {
 }
 
 /* ---------- 화면 전환 ---------- */
-const SCREENS = ['scrTown', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort'];
+const SCREENS = ['scrTown', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
 function show(id) {
   for (const k of SCREENS) $(k).hidden = k !== id;
   townView.setActive(id === 'scrTown');   // 마을 주민은 마을이 보일 때만 걷는다
@@ -354,7 +360,7 @@ function show(id) {
   $('skillBtn').hidden = !(touch && s && s.hero);
   if (!touch) $('tip').hidden = true;
   // 3택 1도 일시정지처럼 멈춘 그림으로: 판이 멈춰 시뮬레이션 시간이 안 가니 렌더러도 0.25초 뒤 스스로 멈춘다 — 바로 멈춰 같은 그림을 다시 그리지 않는다
-  if (renderer.setFrozen) renderer.setFrozen(mode === 'pause' || mode === 'result' || mode === 'pick' || mode === 'title');   // 마을이 길을 가리는 동안(title)도 그리지 않는다
+  if (renderer.setFrozen) renderer.setFrozen(['pause', 'result', 'pick', 'title', 'quests', 'lab', 'dawn'].includes(mode));
   if (renderer.setCard) renderer.setCard(mode === 'card');   // 레벨 카드 뒤에는 병력 숫자·떠오르는 숫자를 그리지 않는다
   const focus = id && $(id).querySelector('[data-focus]');
   if (focus) setTimeout(() => focus.focus({ preventScroll: true }), 30);
@@ -464,6 +470,12 @@ const townFlags = () => ({ petOpen: endlessOpen(), newHero: newlyEarned().length
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
 const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onVisit: talkToVisitor });
+const fieldView = createFieldView({
+  data: () => data, save: () => save(data), sfx, toast,
+  open: (name, id) => { mode = name; show(id); armHistory(); },
+  startQuest: (L, cycle) => tryStart(L, { cycle, back: 'quests' }),
+  startExpedition: tryEndless,
+});
 function talkToVisitor(id) {
   const reply = tapPlaza(data, id);
   if (reply.ok) { sfx.click(); save(data); renderTitle(); }
@@ -479,6 +491,8 @@ function openBuilding(b) {
   else if (b.opens === 'pet') openPet();
   else if (b.opens === 'guard') raidView.openBarracks();
   else if (b.opens === 'fort') fortView.open();
+  else if (b.opens === 'quests') fieldView.openBoard();
+  else if (b.opens === 'lab') fieldView.openLab();
   else openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
@@ -842,7 +856,7 @@ function renderLevels() {
     if (L === P.cur && levelsCycle === data.cycle) b.classList.add('cur');
     // 지난 레벨을 골라도 '이어하기' 위치(cur)는 바꾸지 않는다
     const cyc = levelsCycle;
-    b.addEventListener('click', () => { sfx.click(); tryStart(L, { cycle: cyc }); });
+    b.addEventListener('click', () => { sfx.click(); tryStart(L, { cycle: cyc, back: 'levels' }); });
     grid.appendChild(b);
   }
 }
@@ -1200,6 +1214,9 @@ function startLevel(L, opts = {}) {
   if (run && run.mode === 'endless') run = null;
   $('hudLbl').textContent = '레벨';
   const tg = fillCard(L);
+  const hasQuest = fieldView.renderCard(data, runCycle, L);
+  $('cardQuestBack').hidden = !hasQuest;
+  $('cardQuestBack').dataset.back = opts.back || 'title';
   $('cardGoal').textContent = '준비 중…';
   $('cardHero').hidden = true;
   $('cardGo').classList.add('off');
@@ -1234,6 +1251,11 @@ function startLevel(L, opts = {}) {
   setTimeout(() => {
     if (token !== startToken || mode !== 'card') return;
     prepareRun(L);
+    if (hasQuest) {
+      $('cardGo').classList.remove('off');
+      $('cardGo').focus({ preventScroll: true });
+      return;
+    }
     const wait = Math.max(0, cardWait(L) - (performance.now() - t0));
     setTimeout(() => { if (token === startToken && mode === 'card') begin(L); }, wait);
   }, 30);
@@ -1719,6 +1741,9 @@ function startEndless(opts = {}) {
   $('cardRegion').textContent = `${BIOMES[0].name}부터 차례로`;
   $('cardTag').hidden = true;
   $('cardRescue').hidden = true;
+  $('cardStory').hidden = true;
+  $('cardQuest').hidden = true;
+  $('cardQuestBack').hidden = true;
   // 단계 해금: 새로 연 단계의 첫 판이면 그 안내 한 줄, 아니면 예전 글. 다음에 열 것이 있으면 '다음: 3구간에 닿기 — …'(캠페인 카드의 특수병 안내 자리)
   const U = endlessUnlocksNow();
   const fresh = stageFresh(U.unl);
@@ -1811,7 +1836,7 @@ function settleEndless(st, id) {
   if (storageMode() === 'ok') { const fresh = load(); if (!fresh.corrupt) data = fresh; }
   const e = st.endless;
   const paid = data.lastRunId !== id;
-  const out = { paid, coins: 0, bosses: e.bosses | 0, record: false, prev: endlessBest().best, opened: [] };
+  const out = { paid, coins: 0, bosses: e.bosses | 0, record: false, prev: endlessBest().best, opened: [], news: [] };
   const before = endlessUnlocks(data, CARD.stageMax);   // 이 판의 기록으로 새로 열리는 것(결과 화면 '새로 열림')을 세려고
   if (paid) {
     out.coins = Math.round(endlessCoins(st, 10 * upgOf('coin') + FIN.coin * finLv(data, 'coin')) * petCoinMul(st) * milestoneMul(st));   // 57.7 최종 보급: 무한모드 코인 +FIN.coin%p씩 · 80절 이정표 배수
@@ -1844,7 +1869,7 @@ function settleEndless(st, id) {
     data.stats.heroUses += st.stats.heroUses;
     data.stats.spUp += st.stats.spUp | 0;
     data.stats.flips += st.stats.flips | 0;
-    onEndless(data, { mode: 'endless', won: false, cycle: 0, L: 0, stars: 0, prevStars: 0, lead: st.hero ? st.hero.id : '', sup: petsOf(st).map((p) => p.id), paid: true, coins: out.coins, s: st });   // 마을의 하루(village.js)
+    out.news = onEndless(data, { mode: 'endless', won: false, cycle: 0, L: 0, stars: 0, prevStars: 0, lead: st.hero ? st.hero.id : '', sup: petsOf(st).map((p) => p.id), paid: true, coins: out.coins, s: st }).news;   // 마을의 하루(village.js)
   }
   data.lastRunId = id;
   save(data);
@@ -1897,6 +1922,7 @@ function finishEndless() {
   if (e.relics && e.relics.length) lines.push(['유물', e.relics.map((id) => nb((RELICS[id] ? RELICS[id].name : id) + ((e.spent || []).includes(id) ? '(썼어요)' : ''))).join(' · ')]);
   // 이 판의 기록으로 새 단계가 열렸으면(캠페인의 '새 탄종 열림'과 같은 자리) — 다음 판 출발 카드가 한 줄로 다시 알린다
   if (got.opened.length) lines.push(['새로 열림', `${got.opened.join(', ')} — 다음 판부터`]);
+  fieldView.renderResult(got.news, 'lab');
   $('resStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   fillResDmg(true);   // 39.3: 무한모드 — 출처별 피해·잃은 병력·구간별 병력 곡선
   $('resNear').hidden = true;
@@ -3416,7 +3442,7 @@ function finish() {
   const newMates = joinByProgress(data).filter((id) => !HERO_IDS.includes(id));   // 옛 영웅 셋은 '새 대장 합류' 줄로   // 단계 3: 동료 아홉의 합류(Lv1 · 1성). 고개 길 여섯의 합류 장면은 결과 화면 뒤에 나온다(story.playAfter — 단계 2)
   data.pets.slots = Math.max(data.pets.slots | 0, slotFloor(data));
   syncDefense(data);   // 새 경보(L5k가 열림) · 수비대 결성 · 지나간 행렬   // 2회차 장 끝에 열리는 지원 칸(먼저 닿는 쪽 — 코인으로 산 칸은 그대로)
-  onFinish(data, { mode: 'campaign', won, cycle: cyc, L, stars, prevStars, lead: s.hero ? s.hero.id : '', sup: petsOf(s).map((p) => p.id), paid, s });   // 마을의 하루(village.js): 함께 출격한 인연 · 단계 알림
+  const villageResult = onFinish(data, { mode: 'campaign', won, cycle: cyc, L, stars, prevStars, lead: s.hero ? s.hero.id : '', sup: petsOf(s).map((p) => p.id), paid, s });   // 마을의 하루(village.js): 함께 출격한 인연 · 단계 알림
   if (!data.deck.lead) setLead(data, LEAD_IDS.find((id) => ownedHero(id)) || '');
   const joined = HERO_IDS.filter((id) => ownedHero(id) && !before.has(id));
   // 모은 별로 새로 열린 탄종(한 번만 알린다)
@@ -3474,6 +3500,7 @@ function finish() {
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);
   if (!starsBefore && allStars(data)) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 대장 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}` : `2회차가 열리면 강화 +${CAPS.upgStep}단계 · 대장 +${CAPS.heroStep}레벨 더`]);
   $('resStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+  fieldView.renderResult(villageResult.news, 'quest');
   fillResDmg(false);   // 39.3: 캠페인은 위 셋만
   renderNear(won);
   const cause = !won && !anyInput
@@ -3908,7 +3935,7 @@ function on(id, fn) { $(id).addEventListener('click', (e) => { unlock(); fn(e); 
 on('btnPlay', () => tryStart(curProg().cur));
 on('cycPrev', () => { sfx.click(); levelsCycle--; renderLevels(); });
 on('cycNext', () => { sfx.click(); levelsCycle++; renderLevels(); });
-on('btnEndless', () => tryEndless());
+on('btnEndless', () => { if (!modalOpen() && endlessOpen()) fieldView.openDawn(); });
 on('pickReroll', () => rerollPick());
 on('endNext', () => { sfx.click(); mode = 'title'; startCycle(endingCycle + 1); });
 on('endEndless', () => { sfx.click(); mode = 'title'; goTitle(); tryEndless(); });
@@ -3942,6 +3969,7 @@ for (const b of document.querySelectorAll('[data-back]')) {
     if (to === 'result') { mode = 'result'; show('scrResult'); return; }
     if (to === 'set') { mode = 'set'; renderSet(); show('scrSet'); return; }
     if (to === 'levels') { mode = 'levels'; renderLevels(); show('scrLevels'); return; }   // 지난 이야기 · 주민 명부 → 본부
+    if (to === 'quests') { fieldView.openBoard(false); return; }
     if (to === 'card') { heroPickFromCard = false; backToCard(); return; }
     if (to === 'raid') { raidView.showSheet(); return; }   // 막사 → 방어 시트
     if (to === 'raidres') { raidView.showResult(); return; }   // 막사 → 방어전 결과
