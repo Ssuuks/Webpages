@@ -4,6 +4,7 @@ import { MATES, MATE_IDS, HEROES, PETS, CAPS, STAR_MAX, STAR_TRAIT, CALL, PET_SL
 import { heroLvOf, addHeroLv } from './store.js';
 import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, stepUp, callOnce, callMany, givePick, callOdds, packLeft, buyPack, setLead, toggleSup, resPct } from './mates.js';
 import { MATE_LINES, RES_OPEN } from './story.js';
+import { bondInfo } from './bond.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const dia = (n) => '◆'.repeat(n) + '◇'.repeat(Math.max(0, STAR_MAX - n));
@@ -60,6 +61,23 @@ export function createMatesView(ctx) {
     details.open = open;
     details.append(el('summary', '', '대장 · 지원 상세'), roleBoxes(id, mate));
     box.append(details);
+  }
+  function bondProgress(d, id) {
+    const bond = bondInfo(d, id);
+    if (!bond) return null;
+    const box = el('div', 'mate-bond');
+    const row = el('div');
+    row.append(el('b', '', `인연 ${bond.lv}단계 · ${bond.name}`));
+    row.append(el('span', '', bond.next === null ? '최고 단계' : `다음 단계까지 ${ko(bond.next - bond.p)}점`));
+    box.append(row);
+    if (bond.next !== null) {
+      const progress = el('progress');
+      progress.max = bond.next;
+      progress.value = bond.p;
+      progress.setAttribute('aria-label', `${MATES[id].name} 인연 점수`);
+      box.append(progress);
+    }
+    return box;
   }
 
   /* 동료 카드(아홉 칸) */
@@ -122,6 +140,8 @@ export function createMatesView(ctx) {
     if (HEROES[id]) info.appendChild(el('p', 'hero-line', `“${HEROES[id].line}”`));
     top.append(pf, info);
     box.appendChild(top);
+    const bond = bondProgress(d, id);
+    if (bond) box.append(bond);
 
     const act = el('div', 'stack');
     act.style.marginTop = '12px';

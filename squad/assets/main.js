@@ -463,7 +463,12 @@ function startAttract() {
 const townFlags = () => ({ petOpen: endlessOpen(), newHero: newlyEarned().length > 0, guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
-const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding });
+const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onVisit: talkToVisitor });
+function talkToVisitor(id) {
+  const reply = tapPlaza(data, id);
+  if (reply.ok) { sfx.click(); save(data); renderTitle(); }
+  return reply;
+}
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
 function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; matesView.setView(data.deck.lead); renderHero(); show('scrHero'); armHistory(); }
 function openUpg(only = '') { sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
@@ -543,6 +548,7 @@ const matesView = createMatesView({
 const story = createStoryView({
   data: () => data, save: () => save(data), sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
+  onFirstRecall: () => { if (mode === 'title') townView.showFirstReturn(); },
 });
 /* 밤 행렬(raidview.js — 단계 5): 비상 띠 · 방어 시트 · 수비대 막사 · 방어전 결과. 셈은 guard.js, 판은 core.newRaid */
 const raidView = createRaidView({
@@ -568,13 +574,14 @@ function newlyEarned() {
 const modalOpen = () => !$('scrJoin').hidden || !$('scrNotice').hidden || story.isOpen();
 let joinAfter = null;   // 결과 화면에서 띄웠을 때: 닫은 뒤 이어서 할 일
 let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어에게 한 번
-/* 마을 알림(village.js — 6a-E2 최소 연결): 장면 · 합류 · 안내 뒤에 하나씩 toast로. UX가 6a-U1에서 마을 화면으로 바꾼다 */
+/* 장면과 합류 안내 뒤에 마을 소식을 한 번에 하나 꺼낸다. */
 function showTownNews() {
+  if (!data.town.news?.length) return false;
   const tn = townNews(data, 1);
   if (!tn.length) return false;
   save(data);
   const t = newsText(tn[0]);
-  if (t) toast(t, 3600);
+  if (t) townView.showNews(t);
   return !!t;
 }
 function nextJoinNotice() {
@@ -1208,9 +1215,11 @@ function startLevel(L, opts = {}) {
   activeId = null;
   const token = ++startToken;
   if (opts.quick) {
+    const first = L === 1 && runCycle === 1 && firstSortie(data);
     sfx.click();
     prepareRun(L);
     begin(L);
+    if (first) return;
     const g = starGoals(par, lv);
     const bits = [`레벨 ${L}`];
     if (tg.label) bits.push(tg.label + (tg.coinMul > 1 ? ` 코인 ${mulText(tg.coinMul)}` : ''));
@@ -3479,9 +3488,10 @@ function finish() {
   }
   // 회차의 마지막 레벨(L60)을 깼으면: 엔딩(처음 한 번) → 다음 회차
   const lastWin = won && L >= CYCLE_LEVELS;
-  $('resPrimary').textContent = lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : `${cycName(cyc + 1)}로`) : won ? '다음 레벨' : '다시 도전';
+  const firstRecall = won && recallDue(data);
+  $('resPrimary').textContent = firstRecall ? '회상 보고 마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : `${cycName(cyc + 1)}로`) : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
-  const replay = won && stars < 3;
+  const replay = won && stars < 3 && !firstRecall;
   $('resReplay').hidden = !replay;
   if (replay) {
     const goal = stars >= 2 ? g.three : g.two;
@@ -4124,7 +4134,7 @@ window.__squad = {
   get hitbox() { return renderer.hitbox; }, set hitbox(v) { renderer.setHitbox(v); },
   get info() { return renderer.info; },   // 렌더러 상태(그리는 시간·늦은 굽기 수·아틀라스 페이지·들고 있는 지역 그림 등)
   prepBiome: (id) => renderer.prepBiome(id),   // 그 지역 그림을 쉬는 틈에 굽는다(오래 안 간 지역은 비운다 — 시험용)
-  village: { plaza: () => plazaInfo(data), tap: (id) => { const r = tapPlaza(data, id); save(data); return r; }, bond: (id) => bondInfo(data, id), quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data), lab: () => labInfo(data), choose: (n, id) => { const r = chooseLab(data, n, id); save(data); return r; } },
+  village: { plaza: () => plazaInfo(data), tap: talkToVisitor, tapPlaza: (id) => { const r = tapPlaza(data, id); save(data); return r; }, bond: (id) => bondInfo(data, id), quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data), lab: () => labInfo(data), choose: (n, id) => { const r = chooseLab(data, n, id); save(data); return r; } },
 };
 if (hitboxParam) renderer.setHitbox(true);
 
