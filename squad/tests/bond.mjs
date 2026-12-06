@@ -8,6 +8,9 @@ import * as T from '../assets/story.js';
 import * as K from '../assets/chronicle.js';
 import * as B from '../assets/bond.js';
 import * as V from '../assets/village.js';
+import * as Send from '../assets/send.js';
+import * as Deco from '../assets/deco.js';
+import { isAway, setLead, toggleSup } from '../assets/mates.js';
 
 const SRC = (f) => fs.readFileSync(new URL(`../assets/${f}`, import.meta.url), 'utf8');
 const n = (o) => S.normalize(o);
@@ -17,7 +20,7 @@ const cleanBond = () => ({ p: 0, s: 0, t: -1, q: 0 });
 test('저장 모양: town 알림 · 새 칸은 옛 저장에도 맞추고 bond는 합류 동료만 둔다', () => {
   const fresh = n(S.defaults());
   assert.deepEqual(fresh.bond, {});
-  assert.deepEqual(fresh.town, { day: 0, news: [], place: {}, buy: {}, found: {}, mig: 0, wait: 0, fest: -1 });
+  assert.deepEqual(fresh.town, { day: 0, news: [], place: {}, buy: {}, found: {}, mig: 0, wait: 0, fest: -1, camp: -1 });
 
   const old = joinedSave(4);
   assert.deepEqual(old.bond.mungchi, { ...cleanBond(), s: 1 });
@@ -173,4 +176,184 @@ test('연결: main.js가 마을 흐름을 부르고 새 모듈을 내보낸다',
   assert.match(main, /townNews\(data, 1\)/);
   assert.match(main, /village: \{ plaza:/);
   assert.equal(typeof V.onBoot, 'function');
+});
+
+test('파견 저장 모양: 빈 저장 · 옛 저장 · 중복 · 범위 · 모르는 동료 · 셋 제한', () => {
+  const fresh = n(S.defaults());
+  assert.deepEqual(fresh.send, []);
+  assert.equal(fresh.town.camp, -1);
+  const old = n({ maxL: 4, town: { day: 8 } });
+  assert.equal(old.town.day, 8);
+  assert.deepEqual(old.send, []);
+  const d = n({ ...S.defaults(), maxL: 61, send: [
+    { id: 'fox', to: 9, back: -1, at: -2, future: 'kept' },
+    { id: 'fox', to: 1, back: 2, at: 1 },
+    { id: 'mungchi', to: 0, back: 3, at: 1 },
+    { id: 'bori', to: 2, back: 4, at: 1 },
+    { id: 'nabi', to: 3, back: 5, at: 1 },
+    { id: 'unknown', to: 2, back: 3, at: 1 },
+    null,
+  ] });
+  assert.equal(d.send.length, 3);
+  assert.deepEqual(d.send[0], { id: 'fox', to: 5, back: 0, at: 0, future: 'kept' });
+  assert.deepEqual(n(d), d);
+});
+
+test('모닥불 열림과 차례: L10 닫힘 · L11 5일마다 · 첫 질문을 먼저 듣는다', () => {
+  const closed = joinedSave(10, { town: { day: 5, camp: -1 }, bond: {} });
+  assert.equal(B.campInfo(closed).open, false);
+  const d = joinedSave(11, { town: { day: 5, camp: -1 }, bond: {} });
+  const first = B.campInfo(d);
+  assert.equal(first.open, true);
+  assert.equal(first.due, true);
+  assert.equal(first.q, T.CAMP_LINES[first.id][0].q);
+  assert.deepEqual(first.a, T.CAMP_LINES[first.id][0].a.map((x) => x[0]));
+  const answer = B.answerCamp(d, 0);
+  assert.equal(answer.ok, true);
+  assert.equal(d.bond[first.id].q, 1);
+  assert.equal(d.town.camp, 5);
+  assert.equal(B.campInfo(d).due, false);
+  assert.equal(B.campInfo(d).left, 5);
+  d.town.day = 10;
+  const next = B.campInfo(d);
+  assert.equal(next.due, true);
+  assert.notEqual(next.id, first.id, '다른 동료의 첫 질문을 먼저 듣는다');
+});
+
+test('모닥불 점수: 큰 답 +5 · 작은 답 +3 · 잘못된 차례는 그대로', () => {
+  const big = joinedSave(11, { town: { day: 5, camp: -1 }, bond: {} });
+  let info = B.campInfo(big), line = T.CAMP_LINES[info.id][0], before = big.bond[info.id].p;
+  const a = B.answerCamp(big, line.big);
+  assert.equal(a.big, true);
+  assert.equal(big.bond[info.id].p, before + 5);
+  const small = joinedSave(11, { town: { day: 5, camp: -1 }, bond: {} });
+  info = B.campInfo(small); line = T.CAMP_LINES[info.id][0]; before = small.bond[info.id].p;
+  const b = B.answerCamp(small, 1 - line.big);
+  assert.equal(b.big, false);
+  assert.equal(small.bond[info.id].p, before + 3);
+  const invalid = joinedSave(11, { town: { day: 5, camp: -1 }, bond: {} });
+  const beforeInvalid = JSON.stringify(invalid);
+  assert.deepEqual(B.answerCamp(invalid, 2), { ok: false, why: '' });
+  assert.equal(JSON.stringify(invalid), beforeInvalid);
+});
+
+test('그늘 질문: 본 장면 전에는 후보에서 빠지고 본 뒤 나타난다', () => {
+  const d = joinedSave(11, { town: { day: 5, camp: -1 }, bond: {} });
+  for (const id of Object.keys(d.bond)) d.bond[id].q = 3;
+  d.bond.mungchi.q = 2;
+  assert.equal(B.campWho(d), '');
+  K.markSeen(d, 'confession');
+  assert.equal(B.campWho(d), 'mungchi');
+  d.bond.fox.q = 2;
+  assert.equal(B.campWho(d), 'fox', '모루의 셋째 질문은 장면 조건 없이 열린다');
+});
+
+test('인연 보상: 알린 단계 s로 짝 · 승리 · 외침을 열고 점수만으로 열지 않는다', () => {
+  const d = joinedSave(61, { bond: {} });
+  d.bond.mungchi.s = 3; d.bond.puppy.s = 3;
+  assert.deepEqual(B.pairLine(d, ['mungchi', 'puppy', 'fox']), T.PAIR_LINES[0]);
+  d.bond.puppy.s = 2;
+  assert.equal(B.pairLine(d, ['mungchi', 'puppy']), null);
+  d.bond.mungchi.p = 100; d.bond.mungchi.s = 3;
+  assert.equal(B.winLine(d, 'mungchi'), '');
+  assert.deepEqual(B.bondInfo(d, 'mungchi').perks, { deco: 'mate_mungchi', pair: true, win: false, shout: false });
+  d.bond.mungchi.s = 4;
+  assert.equal(B.winLine(d, 'mungchi'), T.WIN_LINES.mungchi);
+  d.bond.mungchi.s = 5;
+  assert.equal(B.shoutOf(d, 'mungchi'), T.SHOUT_LINES.mungchi);
+});
+
+test('방어전 대장 인연: 이긴 대장만 +2를 받고 패배와 미합류는 그대로', () => {
+  const d = joinedSave(4, { bond: {} });
+  V.onRaid(d, { won: true, lead: 'mungchi' });
+  assert.equal(d.bond.mungchi.p, 2);
+  const before = JSON.stringify(d.bond);
+  V.onRaid(d, { won: false, lead: 'mungchi' });
+  V.onRaid(d, { won: true, lead: 'not_joined' });
+  assert.equal(JSON.stringify(d.bond), before);
+});
+
+test('파견 열림과 막힘: 2회차 2장 · 새벽 땅 · 덱 · 중복 · 자리 · 무전탑 추가 칸', () => {
+  const shut = joinedSave(61, { cyc: { 2: { maxL: 20 } }, endless: { best: 0 }, bond: {} });
+  assert.equal(Send.sendInfo(shut).open, false);
+  assert.equal(Send.dispatch(shut, 'fox', 0).why, '2회차 2장을 끝내면 열려요');
+  const d = joinedSave(61, { cyc: { 2: { maxL: 21 } }, endless: { best: 0 }, bond: {} });
+  assert.equal(Send.sendInfo(d).why, '원정에서 새벽을 가져온 땅이 없어요');
+  d.endless.best = 1;
+  const lead = d.deck.lead, before = JSON.stringify(d);
+  assert.equal(Send.dispatch(d, lead, 0).why, '덱에 있는 동료는 보낼 수 없어요');
+  assert.equal(JSON.stringify(d), before);
+  assert.equal(Send.dispatch(d, 'fox', 0).ok, true);
+  const already = JSON.stringify(d);
+  assert.equal(Send.dispatch(d, 'fox', 0).why, '벌써 나가 있어요');
+  assert.equal(JSON.stringify(d), already);
+  d.send.push({ id: 'bori', to: 0, back: 3, at: 0 });
+  const freeMate = R.MATE_IDS.find((id) => id !== d.deck.lead && !d.deck.sup.includes(id) && !d.send.some((x) => x.id === id));
+  assert.equal(Send.dispatch(d, freeMate, 0).why, '파견 칸이 다 찼어요');
+  d.town.place.radio = ['shop_bench', 'shop_flower', 'shop_fence'];
+  assert.equal(Send.slotsOf(d), 3);
+  assert.equal(Send.sendInfo(d).slots, 3);
+});
+
+test('덱 막기: 나간 동료는 대장 · 지원에 못 넣고, 지원에서 빼기는 된다', () => {
+  const d = joinedSave(61, { bond: {} });
+  d.send = [{ id: 'fox', to: 0, back: 3, at: 0 }];
+  assert.equal(isAway(d, 'fox'), true);
+  assert.equal(setLead(d, 'fox'), false);
+  assert.equal(toggleSup(d, 'fox', 3), false);
+  d.deck.sup.push('fox');
+  assert.equal(toggleSup(d, 'fox', 3), true);
+  assert.equal(d.deck.sup.includes('fox'), false);
+  d.send = [];
+  assert.equal(toggleSup(d, 'fox', 3), true);
+  assert.equal(d.deck.sup.includes('fox'), true);
+});
+
+test('돌아오기: 3일째 보상은 고정되고 찾은 꾸미기를 같은 날 알린다', () => {
+  let at = 0;
+  while (at < 10000 && !(Send.roll('fox', 0, at, 'parts') < 0.3 && Send.roll('fox', 0, at, 'deco') < 0.2)) at++;
+  assert.ok(at < 10000, '표본에서 두 보상이 함께 나오는 날을 찾는다');
+  const make = () => {
+    const d = joinedSave(61, { cyc: { 2: { maxL: 21 } }, endless: { best: 1 }, bond: {} });
+    Deco.syncDeco(d, []);
+    d.town.day = 2;
+    d.send = [{ id: 'fox', to: 0, back: 3, at }];
+    return d;
+  };
+  const early = make();
+  V.onBegin(early, null);
+  assert.equal(early.send.length, 1);
+  const a = make(), b = structuredClone(a);
+  a.town.day = 3; b.town.day = 3;
+  const outA = V.onBegin(a, null), outB = V.onBegin(b, null);
+  assert.deepEqual(a, b);
+  assert.equal(a.send.length, 0);
+  assert.equal(a.coins, 300);
+  assert.equal(a.mates.fox.sig, 2);
+  assert.equal(a.parts, 5);
+  assert.equal(a.town.found.desert_s1, 1);
+  assert.ok(outA.news.some((x) => x.k === 'send'));
+  assert.ok(outA.news.some((x) => x.k === 'deco' && x.id === 'desert_s1'));
+  assert.deepEqual(outA.news, outB.news);
+});
+
+test('확률 표: 각 바퀴 설정과 600회 부품 굴림이 확률 범위에 든다', () => {
+  const d = joinedSave(61, { cyc: { 2: { maxL: 21 } }, endless: { best: 8 }, bond: {} });
+  const rows = Send.sendInfo(d).lands;
+  assert.ok(rows.length > 0);
+  for (const land of rows) {
+    assert.equal(land.parts, Send.SEND.pParts[land.loops - 1]);
+    assert.equal(land.deco, Send.SEND.pDeco[land.loops - 1]);
+  }
+  const land = rows[0], N = 600;
+  let got = 0;
+  for (let at = 0; at < N; at++) if (Send.roll('fox', land.to, at, 'parts') < land.parts) got++;
+  assert.ok(Math.abs(got / N - land.parts) <= 0.06, `p=${land.parts}, got=${got / N}`);
+});
+
+test('연결: main.js는 복구 의뢰가 아닌 방어전 정산 뒤 onRaid를 부른다', () => {
+  const main = SRC('main.js');
+  assert.match(main, /onRaid\(data, \{/);
+  assert.match(main, /if \(!\(s\.raid && s\.raid\.fix\)\)/);
+  assert.match(main, /sendInfo, dispatch/);
 });
