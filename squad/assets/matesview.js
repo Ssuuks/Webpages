@@ -1,10 +1,11 @@
 /* 동료 숙소(scrHero) · 무전탑(scrPet) 화면(STORY.md 12절 · lore/SYSTEMS.md 3 · 8절 — PLAN.md 단계 3). 셈은 mates.js, 대사는 story.js.
    main.js는 ctx로 그리기 도구(얼굴 · 소리 · 알림 · 저장)만 넘긴다 — main.js를 키우지 않는다 */
-import { MATES, MATE_IDS, HEROES, PETS, CAPS, STAR_MAX, STAR_TRAIT, CALL, PET_SLOTS, heroCost } from './roster.js';
+import { MATES, MATE_IDS, HEROES, PETS, BIOMES, CAPS, STAR_MAX, STAR_TRAIT, CALL, PET_SLOTS, heroCost } from './roster.js';
 import { heroLvOf, addHeroLv } from './store.js';
-import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, stepUp, callOnce, callMany, givePick, callOdds, packLeft, buyPack, setLead, toggleSup, resPct } from './mates.js';
+import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, stepUp, callOnce, callMany, givePick, callOdds, packLeft, buyPack, setLead, toggleSup, resPct, isAway, pityOf, deckIds } from './mates.js';
 import { MATE_LINES, RES_OPEN } from './story.js';
-import { bondInfo } from './bond.js';
+import { bondInfo, pairLine, shoutOf } from './bond.js';
+import { dispatch, sendInfo } from './send.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const dia = (n) => '◆'.repeat(n) + '◇'.repeat(Math.max(0, STAR_MAX - n));
@@ -41,17 +42,18 @@ export function createMatesView(ctx) {
     const box = el('div', 'mate-roles');
     const lead = el('div', 'skill-box');
     const H = HEROES[id], P = PETS[id], M = MATES[id];
+    const shout = shoutOf(D(), id);
     const rp = m && m.res ? resPct(m.res) : null;
     if (M.lead && H) {
       const lv = Math.max(1, heroLvOf(D(), id));
       lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>스킬 · ${H.skill.name}: ${H.skill.text(lv)}<br>패시브 · ${H.passive.name}: ${H.passive.text(lv)}` +
-        (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '') + `<br>${traitLine(m ? m.star : 1)}` + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
+        `<br><small>스킬 외침 · “${shout || H.line}”</small>` + (H.skillB ? `<br><small>원정에서는 ${H.passiveB.name}: ${H.passiveB.text(lv)}</small>` : '') + `<br>${traitLine(m ? m.star : 1)}` + (rp ? `<br><em>공명 ${m.res}: 원정에서 패시브 · 스킬 수치 +${rp.lead}%</em>` : '');
     } else lead.innerHTML = '<b>대장일 때</b>—';
     const sup = el('div', 'skill-box');
     if (M.sup && P) {
       const lv = supLv(D(), id), st = m ? m.star : 1;
       sup.innerHTML = `<b>지원일 때 · ${dia(st)}</b>${P.fxName}: ${P.text(lv)}` + (st < STAR_MAX ? `<br><em>${st + 1}성: ${P.text(lv + 2)}</em>` : '') +
-        `<br><small>“${P.line}” — 솜씨가 터지면 얼굴이 반짝여요</small>` + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+        `<br><small>스킬 외침 · “${shout || P.line}” — 솜씨가 터지면 얼굴이 반짝여요</small>` + (rp ? `<br><em>공명 ${m.res}: 원정에서 솜씨 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;
@@ -83,12 +85,17 @@ export function createMatesView(ctx) {
   /* 동료 카드(아홉 칸) */
   function card(id, cur, onPick, sub) {
     const d = D(), m = mateOf(d, id);
-    const b = el('button', 'hero-pick' + (id === cur ? ' sel' : '') + (m ? '' : ' locked'));
+    const away = isAway(d, id);
+    const currentShout = HEROES[id]?.line || PETS[id]?.line || MATE_LINES[id]?.call || '';
+    const b = el('button', 'hero-pick' + (id === cur ? ' sel' : '') + (m ? '' : ' locked') + (away ? ' away' : ''));
     b.setAttribute('aria-pressed', String(id === cur));
+    if (away) b.setAttribute('aria-label', `${MATES[id].name} · 파견 중`);
     b.appendChild(face(id, 2));
     b.appendChild(el('span', '', MATES[id].name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
     b.appendChild(el('small', 'mate-dia', m ? dia(m.star) + (m.res ? ` 공명 ${m.res}` : '') : MATES[id].joinText));
     if (m && sub) b.appendChild(el('small', '', sub(id, m)));
+    if (away) b.appendChild(el('small', 'mate-away', '파견 중'));
+    b.appendChild(el('small', 'mate-shout', `외침 · “${shoutOf(d, id) || currentShout}”`));
     b.addEventListener('click', () => { ctx.sfx.click(); onPick(id); });
     return b;
   }
@@ -124,6 +131,14 @@ export function createMatesView(ctx) {
         }));
       } else deck.appendChild(slot('', '잠김'));
     }
+    const pairBox = document.getElementById('heroPair');
+    pairBox.replaceChildren();
+    const pair = pairLine(d, deckIds(d));
+    pairBox.hidden = !pair;
+    if (pair) {
+      pairBox.append(el('b', '', '짝 대화'));
+      for (const [mate, text] of pair.lines) pairBox.append(el('p', '', `${MATES[mate].name}: “${text}”`));
+    }
     // 고른 동료
     const id = view, M = MATES[id], m = mateOf(d, id);
     const box = document.getElementById('heroDetail');
@@ -137,7 +152,8 @@ export function createMatesView(ctx) {
     info.appendChild(el('div', 'hero-name', M.name + (m && HEROES[id] ? ` Lv${heroLvOf(d, id)}` : '')));
     info.appendChild(el('span', 'hero-role', M.kind));
     info.appendChild(el('p', 'hero-line mate-dia', m ? `${dia(m.star)}${m.res ? ` · 공명 ${m.res}` : ''}` : `잠김 · ${M.joinText}`));
-    if (HEROES[id]) info.appendChild(el('p', 'hero-line', `“${HEROES[id].line}”`));
+    const currentShout = HEROES[id]?.line || PETS[id]?.line || MATE_LINES[id]?.call || '';
+    info.appendChild(el('p', 'hero-line mate-shout-detail', `스킬 외침 · “${shoutOf(d, id) || currentShout}”`));
     top.append(pf, info);
     box.appendChild(top);
     const bond = bondProgress(d, id);
@@ -164,15 +180,15 @@ export function createMatesView(ctx) {
           act.appendChild(up);
         }
         const isLead = d.deck.lead === id;
-        const sel = el('button', 'btn primary', isLead && !ctx.pickingForCard() ? '대장으로 출격 중' : '대장으로 출격');
-        sel.disabled = isLead && !ctx.pickingForCard();
-        sel.addEventListener('click', () => { setLead(d, id); ctx.sfx.click(); ctx.save(); if (ctx.pickForCard()) return; ctx.renderTitle(); renderHouse(); });
+        const sel = el('button', 'btn primary', isAway(d, id) ? '파견 중 · 대장으로 편성 불가' : isLead && !ctx.pickingForCard() ? '대장으로 출격 중' : '대장으로 출격');
+        sel.disabled = isAway(d, id) || (isLead && !ctx.pickingForCard());
+        sel.addEventListener('click', () => { if (!setLead(d, id)) { ctx.sfx.deny(); return; } ctx.sfx.click(); ctx.save(); if (ctx.pickForCard()) return; ctx.renderTitle(); renderHouse(); });
         act.appendChild(sel);
       }
       if (canSup(d, id)) {
         const inDeck = d.deck.sup.includes(id), n = slots();
-        const b = el('button', 'btn', inDeck ? '지원에서 빼기' : !n ? '지원 칸은 1회차 엔딩에 열려요' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
-        b.disabled = !inDeck && (!n || d.deck.sup.length >= n);
+        const b = el('button', 'btn', inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '지원 칸은 1회차 엔딩에 열려요' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
+        b.disabled = !inDeck && (isAway(d, id) || !n || d.deck.sup.length >= n);
         b.addEventListener('click', () => { if (!toggleSup(d, id, n)) { ctx.sfx.deny(); return; } ctx.sfx.click(); done(); renderHouse(); });
         act.appendChild(b);
       }
@@ -261,10 +277,64 @@ export function createMatesView(ctx) {
     call.appendChild(pk);
     const odds = el('p', 'muted');
     const pct = (callOdds() * 100).toFixed(1);
-    odds.textContent = `호출 하나: 동료 아홉 가운데 하나(각 ${pct}%)의 신호 ${CALL.sig}. ${CALL.pity}번째 호출마다 원하는 동료에게 줄 '고르는 신호' ${CALL.pick} — 지금 ${d.call.pity}/${CALL.pity}. ` +
+    const pity = pityOf(d);
+    odds.textContent = `호출 하나: 동료 아홉 가운데 하나(각 ${pct}%)의 신호 ${CALL.sig}. ${pity}번째 호출마다 원하는 동료에게 줄 '고르는 신호' ${CALL.pick} — 지금 ${d.call.pity}/${pity}. ` +
       `5성이 된 동료의 신호는 공명으로 가요. 신호는 원정에서 더 많이 와요(보스마다 덱 동료 하나 · 대왕마다 덱 전원 · 처음 닿는 바퀴마다 고르는 신호 ${CALL.pick}). 부품은 원정 보스 · 2회차 대왕 첫 격파에서도 얻어요.`;
     call.appendChild(odds);
+    renderSend();
   }
+
+  let sendMate = '';
+  function renderSend() {
+    const board = document.getElementById('sendBoard');
+    const d = D(), info = sendInfo(d);
+    const heading = el('h3', '', '파견');
+    heading.id = 'sendTitle';
+    board.replaceChildren(heading);
+    board.append(el('p', 'muted', `파견 중 ${info.out.length}/${info.slots}칸`));
+    if (info.out.length) {
+      const out = el('div', 'send-out-list');
+      for (const trip of info.out) {
+        const land = BIOMES[trip.to];
+        out.append(el('p', 'send-out', `${MATES[trip.id]?.name || '동료'} · ${land ? land.name : '알 수 없는 땅'} · 귀환까지 출격 ${trip.left}번`));
+      }
+      board.append(out);
+    }
+    if (info.why) board.append(el('p', 'field-notice', info.why));
+    if (!info.open || !info.lands.length) return;
+    if (!info.can.includes(sendMate)) sendMate = info.can[0] || '';
+    if (!info.can.length) {
+      board.append(el('p', 'muted', '파견할 수 있는 동료가 없어요. 덱 밖 동료가 필요해요.'));
+      return;
+    }
+    const mates = el('div', 'send-mates');
+    mates.setAttribute('role', 'group');
+    mates.setAttribute('aria-label', '파견할 동료');
+    for (const id of info.can) {
+      const button = el('button', 'btn small' + (sendMate === id ? ' selected' : ''), MATES[id].name);
+      button.type = 'button'; button.setAttribute('aria-pressed', String(sendMate === id));
+      button.addEventListener('click', () => { sendMate = id; renderSend(); });
+      mates.append(button);
+    }
+    board.append(mates, el('h4', '', '새벽이 온 땅'));
+    const lands = el('div', 'send-land-list');
+    for (const land of info.lands) {
+      const button = el('button', 'send-land');
+      button.type = 'button';
+      button.disabled = info.out.length >= info.slots;
+      button.append(el('b', '', `${land.name} · 새벽 ${land.loops}바퀴`));
+      button.append(el('small', '', `코인 +${land.coin} · 신호 +${land.sig}`));
+      button.append(el('small', '', `부품 ${Math.round(land.parts * 100)}% · 꾸미기 ${Math.round(land.deco * 100)}% · 아직 없는 꾸미기 ${land.left}종`));
+      button.addEventListener('click', () => {
+        const result = dispatch(d, sendMate, land.to);
+        if (!result.ok) { ctx.sfx.deny(); if (result.why) ctx.toast(result.why); return; }
+        ctx.sfx.click(); ctx.save(); renderRadio(); ctx.toast(`${MATES[sendMate].name}을 ${land.name}에 보냈어요`, 1600);
+      });
+      lands.append(button);
+    }
+    board.append(lands);
+  }
+
   function doCall(n) {
     const d = D();
     const r = callMany(d, n);

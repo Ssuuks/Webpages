@@ -18,6 +18,7 @@ import { PATCH } from './patch.js';
 import { paintedPortrait } from './settlementart.js';
 import { upgState, heroLimitOf, bumpDay, rescueOf, rescueTarget, migrantsOf, townPop, townStageInfo, townDots, anyDot, RESCUE } from './town.js';
 import { createTownView, rescueLine } from './townview.js';
+import { createDecoView } from './decoview.js';
 import { canSup, supLv, setLead, toggleSup, deckIds, resForRun, grantBoss, runSig, lapPick, sigLine, joinByProgress, leadStar } from './mates.js';
 import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
@@ -26,10 +27,10 @@ import { recordRoll, firstSortie, beginFirstSortie, recallDue, bossBand, patName
 import { healSortie, recordSettle } from './guard.js';
 import { syncDefense } from './defense.js';
 import { onBoot, onBegin, onFinish, onEndless, onRaid, townNews, newsText, labOpt, bonusCoins } from './village.js';
-import { plazaInfo, tapPlaza, bondInfo, campInfo, answerCamp } from './bond.js';
+import { plazaInfo, tapPlaza, bondInfo, campInfo, answerCamp, winLine, shoutOf } from './bond.js';
 import { sendInfo, dispatch } from './send.js';
 import { questInfo, notesInfo } from './quest.js';
-import { decoInfo, joyInfo, dawnMap, place as placeDeco, buy as buyDeco } from './deco.js';
+import { decoInfo, joyInfo, dawnMap, place as placeDeco, unplace as unplaceDeco, buy as buyDeco } from './deco.js';
 import { labInfo, choose as chooseLab } from './lab.js';
 import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
@@ -371,7 +372,7 @@ function notice(title, text, buttons) {
 }
 
 /* ---------- 화면 전환 ---------- */
-const SCREENS = ['scrTown', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
+const SCREENS = ['scrTown', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
 function show(id) {
   for (const k of SCREENS) $(k).hidden = k !== id;
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
@@ -384,7 +385,7 @@ function show(id) {
   $('skillBtn').hidden = !(touch && s && s.hero);
   if (!touch) $('tip').hidden = true;
   // 3택 1도 일시정지처럼 멈춘 그림으로: 판이 멈춰 시뮬레이션 시간이 안 가니 렌더러도 0.25초 뒤 스스로 멈춘다 — 바로 멈춰 같은 그림을 다시 그리지 않는다
-  if (renderer.setFrozen) renderer.setFrozen(['pause', 'result', 'pick', 'title', 'quests', 'lab', 'dawn'].includes(mode));
+  if (renderer.setFrozen) renderer.setFrozen(['pause', 'result', 'pick', 'title', 'quests', 'lab', 'dawn', 'deco'].includes(mode));
   if (renderer.setCard) renderer.setCard(mode === 'card');   // 레벨 카드 뒤에는 병력 숫자·떠오르는 숫자를 그리지 않는다
   const focus = id && $(id).querySelector('[data-focus]');
   if (focus) setTimeout(() => focus.focus({ preventScroll: true }), 30);
@@ -493,12 +494,36 @@ function startAttract() {
 const townFlags = () => ({ petOpen: endlessOpen(), newHero: newlyEarned().length > 0, guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
-const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onVisit: talkToVisitor });
+function openCamp() {
+  sfx.click();
+  const info = campInfo(data);
+  if (!info.due) {
+    toast(!info.open ? '첫 장을 깨면 모닥불이 열려요' : info.left ? `모닥불까지 출격 ${info.left}번 남았어요` : '오늘은 들을 이야기가 없어요', 1800);
+    return;
+  }
+  const id = info.id, name = MATES[id] ? MATES[id].name : '동료';
+  notice(`${name} · 모닥불`, info.q, info.a.map((answer, i) => ({
+    label: answer,
+    primary: i === 0,
+    fn: () => {
+      const result = answerCamp(data, i);
+      if (!result.ok) { if (result.why) toast(result.why); return; }
+      save(data);
+      renderTitle();
+      notice(`${name}의 대답`, result.reply, [{ label: '좋아요!', primary: true }]);
+    },
+  })));
+}
+const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onVisit: talkToVisitor, onCamp: openCamp });
 const fieldView = createFieldView({
   data: () => data, save: () => save(data), sfx, toast,
   open: (name, id) => { mode = name; show(id); armHistory(); },
   startQuest: (L, cycle) => tryStart(L, { cycle, back: 'quests' }),
   startExpedition: tryEndless,
+});
+const decoView = createDecoView({
+  data: () => data, save: () => save(data), sfx, toast,
+  open: (name, id) => { mode = name; show(id); armHistory(); },
 });
 function talkToVisitor(id) {
   const reply = tapPlaza(data, id);
@@ -517,6 +542,7 @@ function openBuilding(b) {
   else if (b.opens === 'fort') fortView.open();
   else if (b.opens === 'quests') fieldView.openBoard();
   else if (b.opens === 'lab') fieldView.openLab();
+  else if (b.opens === 'deco') decoView.open();
   else openUpg(b.only);
 }
 /* 결과 화면의 '마을로' — 마을에 새 일이 있으면 점만 찍는다 */
@@ -3524,6 +3550,16 @@ function finish() {
   if (newMates.length) lines.push(['새 동료 합류', `${newMates.map((id) => MATES[id].name).join(', ')} — 동료 숙소에서 만나요`]);
   if (newAmmo.length) lines.push(['새 탄종 열림', newAmmo.map((id) => AMMO[id].name).join(', ') + ' — 강화 화면에서 골라요']);
   if (newGun.length) lines.push(['새 총 열림', newGun.map((id) => GUNS[id].name).join(', ') + ' — 강화 화면에서 골라요(무한모드)']);
+  const leadId = s.hero && s.hero.id;
+  if (leadId && MATES[leadId]) {
+    const oldShout = HEROES[leadId]?.line || PETS[leadId]?.line || MATE_LINES[leadId]?.call || '';
+    const shout = shoutOf(data, leadId) || oldShout;
+    if (shout) lines.push(['스킬 외침', `${MATES[leadId].name}: “${shout}”`]);
+    if (won) {
+      const line = winLine(data, leadId);
+      if (line) lines.push(['인연', `${MATES[leadId].name}: ${line}`]);
+    }
+  }
   if (!starsBefore && allStars(data)) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 대장 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}` : `2회차가 열리면 강화 +${CAPS.upgStep}단계 · 대장 +${CAPS.heroStep}레벨 더`]);
   $('resStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   fieldView.renderResult(villageResult.news, 'quest');
@@ -4192,7 +4228,7 @@ window.__squad = {
   get hitbox() { return renderer.hitbox; }, set hitbox(v) { renderer.setHitbox(v); },
   get info() { return renderer.info; },   // 렌더러 상태(그리는 시간·늦은 굽기 수·아틀라스 페이지·들고 있는 지역 그림 등)
   prepBiome: (id) => renderer.prepBiome(id),   // 그 지역 그림을 쉬는 틈에 굽는다(오래 안 간 지역은 비운다 — 시험용)
-  deco: { info: () => decoInfo(data), joy: () => joyInfo(data), map: () => dawnMap(data), place: (b, id) => { const r = placeDeco(data, b, id); save(data); return r; }, buy: (id) => { const r = buyDeco(data, id); save(data); return r; } },
+  deco: { info: () => decoInfo(data), joy: () => joyInfo(data), map: () => dawnMap(data), place: (b, id) => { const r = placeDeco(data, b, id); save(data); return r; }, unplace: (b, i) => { const r = unplaceDeco(data, b, i); if (r.ok) save(data); return r; }, buy: (id) => { const r = buyDeco(data, id); save(data); return r; } },
   village: { plaza: () => plazaInfo(data), tap: talkToVisitor, tapPlaza: (id) => { const r = tapPlaza(data, id); save(data); return r; }, bond: (id) => bondInfo(data, id), camp: () => campInfo(data), answer: (i) => { const r = answerCamp(data, i); save(data); return r; }, send: () => sendInfo(data), dispatch: (id, to) => { const r = dispatch(data, id, to); save(data); return r; }, quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data), lab: () => labInfo(data), choose: (n, id) => { const r = chooseLab(data, n, id); save(data); return r; } },
 };
 if (hitboxParam) renderer.setHitbox(true);

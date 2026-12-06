@@ -823,6 +823,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <div id="endRow" hidden>
         <button id="btnEndless" class="town-menu-action" type="button"><b>원정 지도</b><small id="tEndless"></small></button>
       </div>
+      <button id="btnTownDecor" class="town-menu-action" type="button"><b>꾸미기</b><small>건물 · 광장 · 생활 시설</small></button>
       <button id="btnSet" class="town-menu-action" type="button"><b>설정</b></button>
       <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
     </div>
@@ -830,10 +831,43 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <button id="btnPlay" class="btn primary" data-focus><i class="hud-art hud-sortie" aria-hidden="true"></i><span><b>출격</b><small><span id="tCycle" hidden></span>레벨 <span id="tPlayL">1</span></small></span></button>
       <nav class="town-shortcuts" aria-label="마을 바로가기">
         <button id="btnFacilities" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townFacilities"><i class="hud-art hud-map" aria-hidden="true"></i>시설</button>
+        <button id="btnTownCamp" class="town-shortcut town-camp-shortcut" type="button" aria-label="모닥불"><i aria-hidden="true">♨</i>모닥불<span class="nudge" aria-hidden="true"></span></button>
         <button id="btnTownMates" class="town-shortcut" type="button"><i class="hud-art hud-mates" aria-hidden="true"></i>동료</button>
         <button id="btnTownGuard" class="town-shortcut" type="button"><i class="hud-art hud-guard" aria-hidden="true"></i>수비대</button>
         <button id="btnTownMenu" class="town-shortcut" type="button" aria-expanded="false" aria-controls="townMenu"><i class="hud-art hud-menu" aria-hidden="true"></i>메뉴</button>
       </nav>
+    </div>
+  </div>
+</section>
+
+<section id="scrDeco" class="screen dim field-screen" aria-labelledby="decoTitle" hidden>
+  <div class="sheet field-sheet">
+    <header class="field-head">
+      <div><i class="hud-art hud-parts" aria-hidden="true"></i><h2 id="decoTitle">꾸미기 · 생활 시설</h2></div>
+      <button class="btn small" data-back="title" data-focus>닫기</button>
+    </header>
+    <div id="decoBody" class="field-body">
+      <div class="deco-summary">
+        <b id="decoJoy"></b>
+        <p id="decoJoyDetail"></p>
+        <div id="decoLife" class="deco-life-list" aria-label="선 생활 시설" hidden></div>
+      </div>
+      <div class="deco-tabs" role="group" aria-label="꾸미기 화면">
+        <button class="btn small" id="decoPlaceTab" type="button" aria-pressed="true">놓기</button>
+        <button class="btn small" id="decoShopTab" type="button" aria-pressed="false">상점</button>
+      </div>
+      <section id="decoPlacePanel" aria-labelledby="decoPlaceTitle">
+        <h3>놓을 곳</h3>
+        <div id="decoTargets" class="deco-targets" role="group" aria-label="건물과 광장"></div>
+        <h3 id="decoPlaceTitle"></h3>
+        <div id="decoSlots" class="deco-slots" aria-label="꾸미기 칸"></div>
+        <h3>가진 꾸미기</h3>
+        <div id="decoInventory" class="deco-inventory" aria-label="가진 꾸미기"></div>
+      </section>
+      <section id="decoShopPanel" aria-label="꾸미기 상점" hidden>
+        <p id="decoShopWhy" class="field-notice" role="status" hidden></p>
+        <div id="decoShopItems" class="deco-shop-list"></div>
+      </section>
     </div>
   </div>
 </section>
@@ -869,6 +903,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   <div class="sheet">
     <h2>동료 숙소 <span class="coinchip" id="hCoins">0</span></h2>
     <div id="heroDeck" class="deck-row" aria-label="덱 — 대장 하나와 지원 칸"></div>
+    <div id="heroPair" class="hero-pair" aria-live="polite" hidden></div>
     <div class="hero-list" id="heroList" aria-label="동료 선택"></div>
     <div id="heroDetail"></div>
     <button id="heroBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
@@ -1120,6 +1155,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <div id="petEgg" class="pet-egg"></div>
     <div class="hero-list" id="petList" aria-label="동료 선택"></div>
     <div id="petDetail"></div>
+    <section id="sendBoard" class="send-board" aria-labelledby="sendTitle"></section>
     <button id="petBack" class="btn" data-back="title" style="width:100%;margin-top:14px" data-focus>돌아가기</button>
   </div>
 </section>
