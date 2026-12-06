@@ -1779,7 +1779,7 @@ function prepareEndless() {
   const learn = endlessParam ? null : learnedOf(data);
   restInfo = null; restAck = 0;   // 93절: 지난 판의 정비 보고를 들고 오지 않는다
   const res = resForRun(data, [...(hero ? [hero.id] : []), ...petsForRun().map((p) => p.id)]);   // 단계 3: 공명(원정 판에만 — 없으면 필드도 없다)
-  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
+  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, dawn: 1, ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
   lv = levelOfSeg();
   run.L = s.L;
   par = 0;

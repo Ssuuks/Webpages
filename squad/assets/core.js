@@ -2888,11 +2888,10 @@ function relicOfferB(s) {
   const g = { rs: hash(VERSION, 'relic', e.seed >>> 0, e.seg, B.rrn) };
   const show = [], per = {};   // 같은 갈래는 둘까지(24절 — 고르기가 '어느 방향으로 갈까'가 되게)
   let order = shuffle(g, left);
-  if (e.dawn) {   // 8-E2: 이번 바퀴에 새벽이 온 지역 — 정예(3구간째) 뒤 0~2, 대왕(6구간째) 뒤 0~5. 그 유물을 먼저, 모자라면 나머지
+  if (e.dawn) {   // 8-E2b: 새벽이 온 지역 유물 하나를 보장하고, 나머지는 기존 섞기 순서로 채운다
     const top = segInfo(e.seg).tag === 'super' ? 6 : 3;
-    const gd = { rs: hash(VERSION, 'relic', 'dawn', e.seed >>> 0, e.seg, B.rrn) };
     const mine = order.filter((id) => (RELIC_REGION[id] ?? 9) < top);
-    order = [...shuffle(gd, mine), ...order.filter((id) => !mine.includes(id))];
+    if (mine.length) order = [mine[0], ...order.filter((id) => id !== mine[0])];
   }
   for (const id of order) { const tr = RELICS[id].tribe || id; if ((per[tr] | 0) >= 2) continue; per[tr] = (per[tr] | 0) + 1; show.push(id); if (show.length >= RELIC.show) break; }
   return RELIC_IDS.filter((id) => show.includes(id)).map((r) => ({ k: 'relic', r }));

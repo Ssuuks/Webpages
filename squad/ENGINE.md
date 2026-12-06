@@ -55,7 +55,7 @@
 | 원정 판 끝 | `settleEndless`의 `if (paid) { … }` 블록 끝(결과 화면 · 다른 탭 · 다시 시작이 모두 거친다) | `grantBoss` · 신호 | `village.onEndless(d, res)` — 인연(함께 출격) · 새벽 지도 꾸미기 · 연구소 판 밖 몫 |
 | 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)`(그 안에서 `winRaid` · `loseRaid`) 뒤, 복구 의뢰 판은 빼고 | `winRaid` · `loseRaid` | `village.onRaid(d, { won, lead })` — 대장 인연(7-E2) |
 | 마을을 열 때 | `nextJoinNotice()`의 알림 사슬(장면 · 합류 · 엔딩 · 안내 다음 — `showTownNews`) | `raidView.renderBand` · `townView.render` | `village.townNews(d)` — 쌓인 알림(인연 단계 · 파견 귀환 · 축제)을 하나씩 꺼내 지운다. UX가 6a-U1에서 마을 화면으로 옮긴다 |
-| 원정 출발 | `prepareEndless` | `resForRun` → `opt.res` | `village.labOpt(d)` → `opt.lab`(8-E3), `opt.dawn = 1`(8-E2 — 측정을 넘으면) |
+| 원정 출발 | `prepareEndless` | `resForRun` → `opt.res` | `village.labOpt(d)` → `opt.lab`(8-E3), `opt.dawn = 1`(8-E2 · 8-E2b — 64시드 비교 기준 통과, 연결 완료) |
 
 - `res`(판 끝에 넘기는 것)는 한 객체로 모은다: `{ mode: 'campaign' | 'endless', won, cycle, L, stars, prevStars, lead, sup: [], paid, s }`(`s` = 끝난 판 상태 — 의뢰 판정이 읽는다). `paid`가 거짓(다른 탭이 이미 정산)이면 `village`는 아무것도 주지 않는다.
 - `village`의 모든 함수는 `{ news: [...] }`를 돌려준다. 알림 하나는 `{ k: 'bond' | 'deco' | 'joy' | 'mig' | 'fest' | 'send' | 'quest' | 'lab', ... }`(id · 수만) — 화면 글은 `village.newsText(n)`이 그 모듈의 `newsText`로 만든다. 마을에서 보여 줄 알림은 `d.town.news`(최근 8개)에 쌓고 `townNews`가 꺼내며 비운다(`defense.takeNews`와 같은 꼴).
@@ -89,7 +89,7 @@
 | `quest.js` | 2회차 현장 의뢰 판정 · 현장 노트 | `quest` | 8-E1 |
 | `lab.js` | 연구소 단계 · 두 갈래 고르기 · 원정 옵션(`opt.lab`) | `lab` | 8-E3 |
 
-- 판 규칙에 닿는 새 것은 둘뿐이다: 원정 유물 풀(`opt.dawn` — 8-E2)과 연구소(`opt.lab` — 8-E3). 둘 다 `core.js`의 `newEndless`에 선택 필드로 든다.
+- 판 규칙에 닿는 새 것은 둘뿐이다: 원정 유물 풀(`opt.dawn` — 8-E2 · 8-E2b)과 연구소(`opt.lab` — 8-E3). 둘 다 `core.js`의 `newEndless`에 선택 필드로 든다.
 - 9-E1(진보스 글 · 엔딩 불꽃)은 `story.js` · `chronicle.js`에 더한다. 새 모듈은 없다.
 - 가게 효과 · 파견 칸처럼 아래 모듈의 셈에 꾸미기가 닿는 곳은 그 모듈에 한 줄로 넣는다: `mates.pityOf`(무전탑) · `defense.trainCost`(막사) · `bond`의 숙소 덤 · `mates.isAway`(파견 나간 동료는 덱에 못 넣는다).
 
@@ -173,7 +173,7 @@
 | ★ `bond.mjs` | (새로) 인연 · 광장 · 모닥불 · 인연 보상 · 파견 | 6a-E2 · 7-E2 |
 | ★ `deco.mjs` | (새로) 꾸미기 · 만족도 · 이주민 · 축제 · 새벽 지도 · 가게 효과 | 7-E1 |
 | ★ `quest.mjs` | (새로) 현장 의뢰(봇 표본 셋) | 8-E1 |
-| ★ `lab.mjs` | (새로) 원정 유물 풀 · 연구소(옵션 없음 = 지문 그대로 포함) | 8-E2 · 8-E3 |
+| ★ `lab.mjs` | (새로) 원정 유물 풀 한 칸 보장 · 연구소(옵션 없음 = 지문 그대로 포함) | 8-E2 · 8-E2b · 8-E3 |
 | ★ `finale.mjs` | (새로) 진보스 띠 글 · 패턴 띠 · 엔딩 불꽃 · 경기장 한 줄 | 9-E1 |
 
 - 새 기능의 시험은 **새 파일**에 넣는다(`AGENTS.md` 2절 — 있는 시험 파일은 테스트 역할의 것이다). 있는 시험의 기대값은 엔진이 바꾼 셈 때문에 달라질 때만 고친다(지시서가 그 줄을 말한 것만).
@@ -187,7 +187,7 @@
 | 무엇 | 도구 | 기준 |
 |---|---|---|
 | 코인 흐름(만족도 정산 보너스) | `tools/coinflow.mjs` | 강화가 `EXPECT`보다 늦어지지 않는다(지금 값과 차이 1 이내) — 7-E1 |
-| 원정 유물 풀 | `tools/endless.mjs --pair dawn`(새 옵션) | 같은 시드 짝 비교(`ENDGAME.md` 68.2 꼴): 잡은 보스 차이의 평균이 표준오차 2배 안 — 8-E2 |
+| 원정 유물 풀 | `tools/endless.mjs --pair dawn`(새 옵션) | 같은 시드 짝 비교(`ENDGAME.md` 68.2 꼴): 잡은 보스 차이의 평균이 표준오차 2배 안 — 8-E2 −1.42 ± 0.62보스(64시드, 보류) · 8-E2b 0.00 ± 0.00보스(64시드, 기준 통과·연결) |
 | 연구소 두 갈래 | `tools/endless.mjs --pair lab:n`(새 옵션) | 같은 단계의 두 갈래 짝 차이 ≤ 0.6보스(1~5단계 — 6단계는 판 밖) — 8-E3 |
 | 의뢰 이룰 거리 | `tools/questcheck.mjs`(새로 — 시험에는 표본 셋만) | 레벨마다 sloppy 봇 16판의 이긴 판에서 한 번 이상 이룬다 — 8-E1 |
 
