@@ -56,3 +56,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: 화면 흐름 테스트(390×844 — 새 저장 · 마을 · 시설)
         run: node --test squad/tests/town-flow.mjs
+      - name: 단계 8 화면 흐름 테스트(390×844 — 의뢰 · 연구 · 새벽 · 옛 저장 · 비상)
+        run: node --test squad/tests/field-flow.mjs
