@@ -22,7 +22,7 @@ import { canSup, supLv, setLead, toggleSup, deckIds, resForRun, grantBoss, runSi
 import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
-import { recordRoll, firstSortie, beginFirstSortie, recallDue } from './chronicle.js';
+import { recordRoll, firstSortie, beginFirstSortie, recallDue, bossBand, patName, arenaLine } from './chronicle.js';
 import { healSortie, recordSettle } from './guard.js';
 import { syncDefense } from './defense.js';
 import { onBoot, onBegin, onFinish, onEndless, townNews, newsText, labOpt } from './village.js';
@@ -1174,7 +1174,7 @@ function fillCard(L) {
   $('cardNew').textContent = (learnId ? `새로 배우는 것 · ${LEARN[learnId].name}` : runCycle > 1 ? '' : NEW_THING[L]) || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
   const newUnit = UNIT_IDS.find((k) => UNITS[k].unlock === L);
   const bb = b.boss;
-  $('cardBoss').textContent = bb ? `보스: ${bossNameOf(L, tg.tag)} — ${bb.title}` : '';
+  { const band = bb ? bossBand(runCycle, L, tg.tag) : null; $('cardBoss').textContent = band ? `보스: ${band.name} — ${band.title}` : ''; }
   $('cardUnit').hidden = !newUnit;
   $('cardUnit').textContent = newUnit ? `${UNITS[newUnit].name}: ${UNITS[newUnit].desc}` : '';
   return tg;
@@ -1278,6 +1278,8 @@ const PAT_ICON = (k) => 'pat_' + (k === 'double' ? 'slam' : k);
 function patIcons(box, list, b) {
   box.textContent = '';
   const live = b && b.king ? b.pat || [] : null;
+  const cyc = (run && run.cycle) || runCycle;
+  const L = lv ? lv.L : 0;
   const sp = list.filter((p) => p.k !== 'slam' && p.k !== 'double').map((p) => p.k);
   const first = live && live.length ? sp.indexOf(live[0]) : 0;
   for (const p of list) {
@@ -1287,7 +1289,7 @@ function patIcons(box, list, b) {
     c.className = st;
     c.appendChild(iconEl(PAT_ICON(p.k), 2));
     if (p.up) { const u = document.createElement('sup'); u.textContent = p.up === 3 ? '++' : '+'; c.appendChild(u); }
-    const nm = BOSS_PAT[p.k] ? BOSS_PAT[p.k].name : p.k;
+    const nm = patName(cyc, L, p.k);
     c.title = nm;
     c.setAttribute('aria-label', `${nm}${p.up ? ' 강화' : ''}${st === 'past' ? ' (지나감)' : st === 'next' ? ' (아직)' : ''}`);
     box.appendChild(c);
@@ -2844,7 +2846,7 @@ function resumeRun() {
   tutorial = false;
   lastSaveT = s.t;
   setHudLevel();
-  $('bossName').textContent = bossNameOf(lv.L, tagOf(lv.L).tag);
+  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, tagOf(lv.L).tag); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
   prepBiome(lv.L, s.cyc, s.mode);
   $('bossBar').hidden = !(s.boss && !s.boss.dead);   // 무한모드: 쓰러진 보스(다음 구간·3택 1을 기다리는 중)의 빈 막대는 띄우지 않는다
   $('bossBar').classList.toggle('rage', !!(s.boss && s.boss.enraged));
@@ -2961,6 +2963,7 @@ function handleEvents(ev) {
   let combos = null, combosShown = false;
   let lost = null;   // 이번 묶음에서 폭발에 부서진 상자·철창(한 폭발에 둘이 나가도 알림은 한 줄)
   for (const e of ev) {
+    const cyc = (run && run.cycle) || runCycle;
     switch (e.t) {
       case 'shot': sfx.shot(s.squad.tier | 0); break;
       case 'tick': sfx.gateTick(); gateTip(); break;
@@ -3148,8 +3151,9 @@ function handleEvents(ev) {
       case 'boss':
         sfx.bossIn(tagOf(lv.L).tag === 'super');
         bossQ = 4;
-        $('bossName').textContent = bossNameOf(lv.L, tagOf(lv.L).tag);
+        { const band = bossBand(cyc, lv.L, tagOf(lv.L).tag); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
         setBossPats();
+        if (!s.endless) { const al = arenaLine(cyc, lv.L, tagOf(lv.L).tag); if (al) toast(al.name ? `${al.name}: ${al.text}` : al.text, 2600); }   // 9-E1: 2회차 경기장 — 작은 터줏대감 한 줄(DOM, 효과 없음)
         showBossBarLater();
         if (run) run.arenaN = s.squad.n;
         tip('boss', '빨간 구역을 피하면서 보스를 쏘세요!');
@@ -3174,7 +3178,7 @@ function handleEvents(ev) {
       case 'revive': if (e.id === 'supply') { sfx.heal(); vibe([40, 60, 40]); toast(`불굴 보급! ${fmtN(e.n)}명으로 되살아났어요`, 2200); } break;
       case 'stomp': sfx.stomp(); vibe(30); break;
       case 'field': sfx.power(1); vibe(25); toast('야전 병원 · 치료된 병사가 손실을 막았어요 (구간마다 한 번)', 1800); break;   // 24절 치료 + 의무병
-      case 'bossPhase': setBossPats(); toast(`대왕이 ${e.fresh.map((k) => BOSS_PAT[k] ? BOSS_PAT[k].name : k).join(' · ')}을(를) 꺼내요`, 1400); break;   // 대왕 문턱(23.4): 새 패턴 아이콘이 밝아진다
+      case 'bossPhase': setBossPats(); toast(`대왕이 ${e.fresh.map((k) => patName(cyc, lv.L, k)).join(' · ')}을(를) 꺼내요`, 1400); break;   // 대왕 문턱(23.4): 새 패턴 아이콘이 밝아진다
       case 'enrage': $('bossBar').classList.add('rage'); sfx.enrage(); vibe([30, 40, 30, 40, 60]); if (music) music.setMood(1, true); break;
       case 'bossDead':
         // 격파: 연쇄 폭발 → 큰 폭발 → 팡파르(sfx.bossDead, 3초 남짓). 보스 곡은 그동안 낮췄다가, 무한모드는 다음 구간 곡으로·캠페인은 결과 화면 곡으로 넘어간다

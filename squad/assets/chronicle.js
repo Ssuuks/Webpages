@@ -2,9 +2,9 @@
    장면이 '지금 나올 차례인가'는 저장에서 셈한다(본 장면 story.seen에 없고, 때가 지났으면 차례). 그래서 탭을 닫아도 다음 기회에 이어서 나온다.
    주민 명부는 저장한 것이 '그 레벨을 처음 깬 대장'(roll) 하나뿐이고 이름 · 곳 · 침식 단계 · 깨운 길 · 맡은 일 · 한 줄은 시드(회차 · 레벨)로 셈한다 — 같은 저장에서 늘 같다.
    판 규칙(core.js)은 건드리지 않는다. 여기서 core에서 읽는 것은 레벨 태그뿐. */
-import { SCENES, TAPES, GRAVES, ROLL, LAST_LINE, CARD_LINES, BAND_ITEMS, UNLOCK_ITEMS } from './story.js';
+import { SCENES, TAPES, GRAVES, ROLL, LAST_LINE, CARD_LINES, BAND_ITEMS, UNLOCK_ITEMS, NIGHT_BOSS, FIRE_LINES, ARENA_LINES } from './story.js';
 import { prog, chapterEnds, endedCycles, sceneReached, totalStars, CYCLE_LEVELS } from './store.js';
-import { MATES, BIOMES } from './roster.js';
+import { MATES, BIOMES, bossNameOf, biomeOf, BOSS_PAT, MATE_IDS } from './roster.js';
 import { levelTag } from './core.js';
 
 const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
@@ -56,19 +56,52 @@ export function recallDue(d) {
 }
 
 /* 장면의 줄(녹음 조각이 들어간다) */
-export function linesOf(sc) {
+export function linesOf(sc, d = null) {
   const out = [];
   for (const ln of sc.lines || []) {
     if (ln.tape) {
       const t = TAPES[ln.tape];
       out.push({ who: 'sfx', text: `— ${t.title} —`, head: true });
       for (const x of t.lines) out.push(x);
+    } else if (ln.fire && d) {
+      const line = fireLine(d);
+      out.push(line ? { who: 'narr', text: line.text, fire: true } : ln);
     } else out.push(ln);
   }
   return out;
 }
 /* 녹음 조각 1 · 2는 2회차 3장 끝(딸깍)까지 잡음만 보인다 */
 export const tapeNoisy = (d, n) => !!(TAPES[n] && TAPES[n].noise) && chapterEnds(d) < 3;
+
+/* ---------- 2회차 엔딩 · 진보스 · 경기장(9-E1) ---------- */
+export function nightBoss(cycle, L) { return cycle === 2 && L === 60; }
+export function bossBand(cycle, L, tag = '') {
+  if (nightBoss(cycle, L)) return { name: NIGHT_BOSS.name, kind: NIGHT_BOSS.kind, title: NIGHT_BOSS.title, line: NIGHT_BOSS.line };
+  const boss = biomeOf(L).boss;
+  return boss ? { name: bossNameOf(L, tag), kind: boss.kind, title: boss.title, line: boss.line } : null;
+}
+export function patName(cycle, L, k) {
+  if (nightBoss(cycle, L) && NIGHT_BOSS.pat[k]) return NIGHT_BOSS.pat[k];
+  return BOSS_PAT[k] ? BOSS_PAT[k].name : k;
+}
+export function fireLine(d) {
+  if (!d || !d.mates || typeof d.mates !== 'object') return null;
+  let best = null;
+  for (const id of MATE_IDS) {
+    if (!d.mates[id]) continue;
+    const bond = d.bond && d.bond[id];
+    const stage = bond ? bond.s | 0 : 0;
+    const points = bond ? bond.p | 0 : 0;
+    if (stage < 3 || !FIRE_LINES[id]) continue;
+    if (!best || points > best.p) best = { id, p: points };
+  }
+  return best ? { who: 'narr', text: FIRE_LINES[best.id], id: best.id } : null;
+}
+export function arenaLine(cycle, L, tag) {
+  if (cycle !== 2 || (tag !== 'hard' && tag !== 'super')) return null;
+  const row = ARENA_LINES[Math.floor((L - 1) / 10)];
+  return row ? { name: row.name, text: row[tag] } : null;
+}
 
 /* ---------- 기억할 이름 ---------- */
 /* 장면이 적는 이름의 장(1~6, 없으면 0) — 장 끝 대왕을 깬 직후 장면과 2회차 엔딩 */
