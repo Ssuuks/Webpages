@@ -25,9 +25,10 @@ import { createStoryView } from './storyview.js';
 import { recordRoll, firstSortie, beginFirstSortie, recallDue } from './chronicle.js';
 import { healSortie, recordSettle } from './guard.js';
 import { syncDefense } from './defense.js';
-import { onBoot, onBegin, onFinish, onEndless, townNews, newsText } from './village.js';
+import { onBoot, onBegin, onFinish, onEndless, townNews, newsText, labOpt } from './village.js';
 import { plazaInfo, tapPlaza, bondInfo } from './bond.js';
 import { questInfo, notesInfo } from './quest.js';
+import { labInfo, choose as chooseLab } from './lab.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
@@ -1779,7 +1780,8 @@ function prepareEndless() {
   const learn = endlessParam ? null : learnedOf(data);
   restInfo = null; restAck = 0;   // 93절: 지난 판의 정비 보고를 들고 오지 않는다
   const res = resForRun(data, [...(hero ? [hero.id] : []), ...petsForRun().map((p) => p.id)]);   // 단계 3: 공명(원정 판에만 — 없으면 필드도 없다)
-  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, dawn: 1, ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
+  const lab = labOpt(data);   // 연구소(village → lab.js — 8-E3): 고른 갈래 가운데 판 안의 것
+  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, dawn: 1, ...(lab.length ? { lab } : {}), ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
   lv = levelOfSeg();
   run.L = s.L;
   par = 0;
@@ -1831,7 +1833,7 @@ function settleEndless(st, id) {
     data.stats.heroUses += st.stats.heroUses;
     data.stats.spUp += st.stats.spUp | 0;
     data.stats.flips += st.stats.flips | 0;
-    onEndless(data, { mode: 'endless', won: false, cycle: 0, L: 0, stars: 0, prevStars: 0, lead: st.hero ? st.hero.id : '', sup: petsOf(st).map((p) => p.id), paid: true, s: st });   // 마을의 하루(village.js)
+    onEndless(data, { mode: 'endless', won: false, cycle: 0, L: 0, stars: 0, prevStars: 0, lead: st.hero ? st.hero.id : '', sup: petsOf(st).map((p) => p.id), paid: true, coins: out.coins, s: st });   // 마을의 하루(village.js)
   }
   data.lastRunId = id;
   save(data);
@@ -4122,7 +4124,7 @@ window.__squad = {
   get hitbox() { return renderer.hitbox; }, set hitbox(v) { renderer.setHitbox(v); },
   get info() { return renderer.info; },   // 렌더러 상태(그리는 시간·늦은 굽기 수·아틀라스 페이지·들고 있는 지역 그림 등)
   prepBiome: (id) => renderer.prepBiome(id),   // 그 지역 그림을 쉬는 틈에 굽는다(오래 안 간 지역은 비운다 — 시험용)
-  village: { plaza: () => plazaInfo(data), tap: (id) => { const r = tapPlaza(data, id); save(data); return r; }, bond: (id) => bondInfo(data, id), quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data) },
+  village: { plaza: () => plazaInfo(data), tap: (id) => { const r = tapPlaza(data, id); save(data); return r; }, bond: (id) => bondInfo(data, id), quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data), lab: () => labInfo(data), choose: (n, id) => { const r = chooseLab(data, n, id); save(data); return r; } },
 };
 if (hitboxParam) renderer.setHitbox(true);
 

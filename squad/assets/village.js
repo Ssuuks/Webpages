@@ -2,6 +2,7 @@
    돌려주는 것은 늘 { news: [...] } — 마을에서 보여 줄 알림은 d.town.news(최근 8개)에도 쌓는다. 화면 글은 newsText. */
 import { syncBond, sortieBond, newsText as bondText } from './bond.js';
 import { judgeQuest, newsText as questText } from './quest.js';
+import { labOpt, labMeta, newsText as labText } from './lab.js';
 
 const keep = (d, list) => {
   if (!list.length) return;
@@ -22,7 +23,16 @@ export function onFinish(d, res) {
   keep(d, news);
   return { news };
 }
-export const onEndless = onFinish;
+export function onEndless(d, res) {
+  const news = [];
+  if (!res || !res.paid) return { news };
+  sortieBond(d, res.lead, res.sup || []);
+  labMeta(d, res, news);
+  syncBond(d, news);
+  keep(d, news);
+  return { news };
+}
+export { labOpt };
 /* 방어전 끝(7-E2가 채운다) */
 export function onRaid(d, res) { void d; void res; return { news: [] }; }
 /* 마을을 열 때: 쌓인 알림을 max개까지 꺼낸다(나머지는 다음에) */
@@ -34,4 +44,4 @@ export function townNews(d, max = 8) {
   return out;
 }
 /* 알림 하나의 화면 글 */
-export function newsText(n) { return n && n.k === 'bond' ? bondText(n) : n && n.k === 'quest' ? questText(n) : ''; }
+export function newsText(n) { return n && n.k === 'bond' ? bondText(n) : n && n.k === 'quest' ? questText(n) : n && n.k === 'lab' ? labText(n) : ''; }

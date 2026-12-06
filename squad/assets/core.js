@@ -1,4 +1,4 @@
-import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, FROST_BOSS, FX_BOSS, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext, RELIC_CUT, RELIC_REGION, LEARN, LEARN_IDS, MUT_NEED, learnAtLevel, RES, STAR_TRAIT } from './roster.js';
+import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, FROST_BOSS, FX_BOSS, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext, RELIC_CUT, RELIC_REGION, LAB, LAB_RUN, LEARN, LEARN_IDS, MUT_NEED, learnAtLevel, RES, STAR_TRAIT } from './roster.js';
 import { CAL } from './caltable.js';
 import { CYC } from './cyctable.js';
 import { RAID_TABLE } from './raidtable.js';
@@ -2236,6 +2236,18 @@ export function newEndless(opt = {}) {
       if (learn) s.learn = learn;   // 72절: 아는 것(다 알면 필드가 없다 — 지문 그대로)
       const g = GUNS[opt.gun] ? opt.gun : 'rifle';   // 총 종류(21절): 출격 때 고른 총, Lv1 — 판 끝까지 그 총(48절: 총 바꾸기 없앰). gl = 총의 Lv, gp는 옛 필드(늘 '')
       Object.assign(s.endless.bld, { gt: g, gl: { [g]: 1 }, gp: '' });
+      // 8-E3 연구소(STORY.md 10.1): 고른 갈래(판 안의 것만 — 넘긴 판에만 필드). 출발 상태를 여기서 바꾸고, 판 안의 셋(card4 · crate · trap · sp2)은 labOn으로 읽는다
+      const lab = (Array.isArray(opt.lab) ? opt.lab : []).filter((id, i, l) => LAB_RUN.includes(id) && l.indexOf(id) === i);
+      if (lab.length) {
+        s.endless.lab = lab;
+        const B = s.endless.bld, q = s.squad;
+        if (lab.includes('rr')) B.rr += LAB.rr;
+        if (lab.includes('rr2')) B.rr += LAB.rr2;
+        if (lab.includes('men')) { q.n = Math.round(q.n * (1 + LAB.men)); q.peak = Math.max(q.peak, q.n); }
+        if (lab.includes('gun2')) B.gl[g] = lvNext(B.gl[g] || 1);
+        if (lab.includes('tier')) q.tier = Math.min(tierMax(s), q.tier + 1);
+        if (lab.includes('fx1') && s.ammo && s.endless.fx && s.endless.fx[s.ammo]) s.endless.fx[s.ammo] = lvNext(s.endless.fx[s.ammo]);
+      }
       s.endless.n0 = s.squad.n;   // 34절 의무병 전설 '응급 수혈'의 기준(구간을 시작한 병력 — startSegmentB가 고친다)
       // 출격 보급품(27절 — 산 판에만 필드가 생긴다): legend = 남은 전설 보장 수, revive = 남은 부활 수
       const so = opt.supply || {};
@@ -2378,6 +2390,7 @@ export const fxOf = (s) => (s && s.endless && s.endless.fx) || null;
    gun 무기 개조 레벨 · chg/dur 영웅 카드 · shield/armor 생존 카드 · shieldLeft 이번 구간에 남은 방패 · spec { 병과: 전문화 } · down 쓰러진 특수병 [{ k, lv }]
    rr 남은 다시 뽑기 · rrn 이번 카드에서 다시 뽑은 수 · pi 이번 보스 뒤 몇 번째 카드 · more 더 고를 카드 수 · curse 다음 구간 위협 배수 · rel 유물 카드를 볼 차례 */
 export const bldOf = (s) => (s && s.endless && s.endless.bld) || null;
+const labOn = (s, id) => !!(s.endless && s.endless.lab && s.endless.lab.includes(id));
 const comboIds = (s) => (bldOf(s) ? COMBO_IDS2 : COMBO_IDS);
 /* 탄 효과의 그 레벨 값(개편 판은 fx2Val) */
 export const fxV = (s, a, lv) => (bldOf(s) ? fx2Val(a, lv) : fxVal(a, lv));
@@ -2736,7 +2749,7 @@ export const heroUpOf = (tab, lv) => tab[clamp(Math.floor(lv || 1) - 5, 0, tab.l
 export const spMax = (s) => (relicOn(s, 'fourth') ? RELICS.fourth.slots : SP_MAX);
 export const spEscort = (s) => (relicOn(s, 'fourth') && !bldOf(s) ? RELICS.fourth.escort : SP_ESCORT);   // 개편 판 유물에는 '대신'이 없다(24절)
 /* 보스 뒤 카드 장 수(수집가의 가방이면 RELICS.bag.cards — 유물 카드 장 수는 그대로 RELIC.show) */
-export const cardCount = (s) => (bldOf(s) ? CARD.count + (relicOn(s, 'loot') ? RELICS.loot.n : 0) : relicOn(s, 'bag') ? RELICS.bag.cards : CARD.count);   // 개편 판: 전리품 자루면 +1장
+export const cardCount = (s) => (bldOf(s) ? CARD.count + (relicOn(s, 'loot') ? RELICS.loot.n : 0) + (labOn(s, 'card4') && (s.endless.bosses | 0) === 1 ? LAB.card : 0) : relicOn(s, 'bag') ? RELICS.bag.cards : CARD.count);   // 개편 판: 전리품 자루면 +1장 · 연구소 넓은 탁자는 첫 보스 뒤만
 /* 대왕이 아닌 무한모드 보스를 잡을 때 펫 알이 나올 확률(뽑기는 화면 쪽 — 시뮬레이션 밖의 난수). 대왕은 늘 하나 */
 export const eggP = (s) => (relicOn(s, 'bag') ? RELICS.bag.egg : EGG.pEndless);
 /* 방패막(유물): 구간마다 톱날·독침의 피해를 한 번 막는다 — 그 구간에서 처음 닿은 톱날(닿아 있는 동안 계속)이나 처음 맞은 독침 중 먼저 온 것.
@@ -3617,6 +3630,7 @@ export function restore(o) {
         e.obsSeen = Array.isArray(e.obsSeen) ? e.obsSeen.filter((k, i, l) => OBSTACLE_IDS.includes(k) && l.indexOf(k) === i) : [];
       } else { delete e.fx; delete e.obsSeen; }
       if (e.sup) { if (e.bld && typeof e.sup === 'object') e.sup = { legend: clamp(e.sup.legend | 0, 0, 1), revive: clamp(e.sup.revive | 0, 0, 1) }; else delete e.sup; }   // 출격 보급품(27절)
+      if (e.lab && !Array.isArray(e.lab)) delete e.lab;   // 8-E3 연구소(이어 하기)
       if (e.fin !== undefined) {   // 최종 강화(57.7): 개편 판만, 0 이상 정수 — 화력은 이미 s.fireLv에 들어 있다
         const fo = e.bld && e.fin && typeof e.fin === 'object' ? { fire: clamp(Math.floor(Number(e.fin.fire) || 0), 0, LV_SANE), def: clamp(Math.floor(Number(e.fin.def) || 0), 0, LV_SANE) } : null;
         if (fo && (fo.fire || fo.def)) e.fin = fo; else delete e.fin;
@@ -3676,6 +3690,7 @@ export const MED_CAUSE = new Set(['foe', 'brute', 'bomb', 'summon', 'spit', 'bos
 function lose(s, k, cause, x, z, sub) {
   const q = s.squad;
   if (k <= 0 || q.n <= 0) return;
+  if (labOn(s, 'trap') && LAB.trapBy.includes(cause)) { const a = k * LAB.trap + q.lossFrac; k = Math.floor(a); q.lossFrac = a - k; if (k <= 0) return; }   // 8-E3 연구소 '함정 지도'
   const soft = cause !== 'gate' && cause !== 'saw';
   const h = s.hero;
   if (h && KIT_IDS.has(h.id)) { k = kitLoss(s, h, k, cause); if (k <= 0) return; }   // 단계 4: 고개 길 여섯의 대장 키트(그 id일 때만)
@@ -3891,7 +3906,7 @@ function addSpecial(s, k, via, x, z, mul = 0) {
     return;
   }
   const on = combosBy(s, k);   // 2단계 판: 이 특수병으로 켜지는 시너지(1단계·캠페인 판은 늘 빈 목록)
-  q.sp.push({ id: s.nextId++, k, cd: 0.6, lv: bldOf(s) && relicOn(s, 'fourth') && q.sp.length === SP_MAX ? RELICS.fourth.lv : 1 });   // 77절: 넷째는 Lv2(표 3)로
+  q.sp.push({ id: s.nextId++, k, cd: 0.6, lv: bldOf(s) && relicOn(s, 'fourth') && q.sp.length === SP_MAX ? RELICS.fourth.lv : labOn(s, 'sp2') && !(s.stats.spGot | 0) ? LAB.sp : 1 });   // 77절: 넷째는 Lv2(표 3)로 · 8-E3: 첫 특수병
   s.stats.spGot++;
   emit(s, { t: 'spGet', k, via, x: x ?? q.x, z: z ?? q.z });
   if (h && HEROES[h.id].match === k) chargeHero(s, 0.25);
@@ -3902,6 +3917,7 @@ function addSpecial(s, k, via, x, z, mul = 0) {
 function gain(s, k, x, z, why) {
   const q = s.squad;
   if (why === 'crate' && s.hero && s.hero.id === 'puppy') k = Math.round(k * (1 + heroV(s, 'puppy', 'deal', s.hero.lv)));   // 단계 4 짤랑 '흥정'
+  if (why === 'crate' && labOn(s, 'crate')) k = Math.round(k * LAB.crate);   // 8-E3 연구소 '튼튼한 상자'
   const before = q.n;
   q.n = Math.min(nMax(s), q.n + k);
   s.stats.gained += q.n - before;
@@ -7429,6 +7445,7 @@ export function stateHash(s) {
   if (s.endless && s.endless.flame) h = hash(h, 'flame');
   if (s.endless && s.endless.relicsOpen) h = hash(h, 'relics', s.endless.relicsOpen.join(','));
   if (s.endless && s.endless.dawn) h = hash(h, 'dawn');   // 8-E2(넘긴 판에만)
+  if (s.endless && s.endless.lab) h = hash(h, 'lab', s.endless.lab.join(','));   // 8-E3(넘긴 판에만)
   // 3단계 유물(연 판에만): 얻은 것·쓴 것, 최고 병력(화면의 위기 신호 문턱), 방패막이 막은 구간, 유물이 바꾼 상자 병력·덧셈 칸 빠르기
   if (s.endless && s.endless.relics) {
     const e = s.endless;
