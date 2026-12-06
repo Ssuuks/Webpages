@@ -35,7 +35,7 @@
 | 6a-E2 | 초기 인연: `village.js`(마을의 하루 묶음) · 합류 직후부터 쌓는 인연 셈 · 저장 `bond` · `town.news`, 인연 1~5 단계 한 줄, L2 이후 광장 방문 한 줄(스포일러 막기) — `work/6a-E2.md` | 엔진 | 6a-E1 | 완료 | #64 |
 | 6a-U1 | 첫 진입 화면 흐름 · 회상 프롤로그 연출 · 마을 한 줄 교류 표시 | UX | 6a-E1, 6a-E2 | 완료 | [#68](https://github.com/Ssuuks/Webpages/pull/68) |
 | 6a-T1 | 새 저장 · 옛 저장 · 판 중 이어 하기 · 실패 후 재시작 흐름을 브라우저로 시험 | 테스트 | 6a-U1 | 대기 | |
-| 7-E1 | 꾸미기 얻는 곳 · 놓는 칸 · 지역 세트 · 상점 · 생활 시설 · 만족도와 그 몫(이주민 · 정산 코인 · 축제) · 새벽 지도 셈, 저장 `town.place` · `town.buy` · `town.found` · `town.mig` · `town.wait` · `town.fest` · `town.got` · `town.joy`(3.7 — `work/7-E1.md`) | 엔진 | 6a-E2 | 대기 | |
+| 7-E1 | 꾸미기 얻는 곳 · 놓는 칸 · 지역 세트 · 상점 · 생활 시설 · 만족도와 그 몫(이주민 · 정산 코인 · 축제) · 새벽 지도 셈, 저장 `town.place` · `town.buy` · `town.found` · `town.mig` · `town.wait` · `town.fest` · `town.got` · `town.joy`(3.7 — `work/7-E1.md`) | 엔진 | 6a-E2 | 완료 | |
 | 7-E2 | 모닥불(질문 하나 · 답 둘) · 인연 보상(짝 대사 · 결과 한 줄 · 외침) · 방어전 대장 인연 · 파견 셈, 저장 `send` · `town.camp`(3.7 — `work/7-E2.md`) | 엔진 | 7-E1 | 대기 | |
 | 7-E3 | 침식 흔적의 대상을 생활 시설 · 꾸미기 상점 · 의뢰 게시판으로 넓히기(`STORY.md` 7.8 침식 흔적 · v2.87.0 줄 — 지금은 방어 시설만) | 엔진 | 7-E1, 8-E1 | 제안 | |
 | 7-U1 | 광장 · 모닥불 화면, 꾸미기 놓기, 파견 화면, 필요한 그림 주문(`art-src/town/NEEDS.md`) | UX | 7-E1, 7-E2 | 대기 | |
@@ -76,6 +76,8 @@
 
 | 무엇 | 어디 |
 |---|---|
+| 꾸미기 · 생활 시설 · 만족도 | `assets/deco.js` — `DECOS` · `decoOwned` · `star3` · `slotsOf` · `placedOf` · `freeOf` · `place` · `unplace` · `buy` · `lifeInfo` · `joyInfo` · `dawnMap` · `syncDeco` · `dayDeco` · `newsText` |
+| 새벽 지도 · 마을 이주민 | `assets/town.js` — `DAWN` · `dawnLoops` · `dawnPop` · `townPopInfo`; `assets/store.js` — `fixTown` · `placedN`; `assets/mates.js` — `pityOf` |
 | 판 규칙 · 해시 | `assets/core.js` — `VERSION` · `SIM` 92~93, `newEndless` 2206(`opt.dawn` → `s.endless.dawn` 8-E2, 끝에 `resOf` 2256 → `s.res`), `heroStar` 3127 · `newGame` 3129(성 특성 → `s.hero.star`), **밤 행렬 `RAID` 3205(단계 6: `bossPow` · `bossKill2` · `learnFoes` · `muts` · `mutN` · `fix` · `fac`) · `RAID_SP` 3242 · `raidL` · `raidLook` · `raidRow` 3253(표 `assets/raidtable.js` · 없으면 초안 식 — 줄의 `boss`는 45초를 넘던 칸만) · `raidMix` · `raidPlan` · `RAID_CHUNK` 3288 · `raidTwist` 3339(2회차부터 배운 적 · 변이) · `raidLearn` 3350 · `raidMutate` 3363 · `buildRaid` 3398(`RCAP`을 그 판의 몸으로 걸었다 푼다 → `buildRaid0`, `opt.fix` = 복구 의뢰 판) · `newRaid` 3472(`s.mode = 'raid'` · `s.raid`, 단계 6 선택 옵션 `fix` · `fire` · `wall` · `lamp` · `medic` · `guardN` · `flare` · `armorUp` · `spUp`)**, `relicOfferB` 2882 (`e.dawn` → `roster.RELIC_REGION` 지역 유물 한 장 보장, 나머지는 기존 섞기 순서), `lose` 3669(방어전의 공병조 바리케이드 · 방탄 — `s.raid`일 때만), `step` 3907, `parFor` 7236(키에 대장의 성), `stateHash` 7358(공명 · `star` · **`raid` · `raid.fix` 7435**는 필드가 있을 때만) |
 | 지원(옛 펫)이 판에 드는 곳 | `core.js` 3171~3175(`opt.pets` → `s.pet` · `s.pets`, `petAvg`), 공명 도우미 `resN` · `petPr` · `petOver` 3727~3729(원정 · `s.res`일 때만), `petPr` 쓰는 곳 3629 · 3744 · 4489~4495 · 5121, 캠페인은 그대로 `petP`, 지원 해시 7290~7293 |
 | 대장(옛 영웅)이 판에 드는 곳 | `core.js` `s.hero`(`newGame` — `opt.hero`), `heroVal`, 원정 공명이 곱해지는 `heroV`(`RES_HV`에 여섯의 수치 뜻), `heroDmg` 5641, **고개 길 여섯의 키트 `KIT_IDS` 5713 ~ `kitWants` 5808**(`kitLoss` · `songKeep` · `heroRange` · `counterHit` · `kitCast` · `shellsCall` · `pullGate` · `saleCrate` — 그 id일 때만 돈다, 부르는 곳은 `lose` · `gain` · `fire` · `hitFoe` · `foesUpdate` · `castHero` · `heroWants`), 핵심 셋의 지원 솜씨 `rallyMore` 5845 · `petSnipe` 5857 · 응급 키트(`lose` 안), `heroWants` 5872 |
@@ -222,6 +224,8 @@
 - **끝**: 신규 저장에서 첫 입력으로 좌우 이동 가능, 첫 승리 뒤 프롤로그 한 번, 실패·재시작·기존 저장·판 중 이어하기 정상, 동료 편성 후 인연 축적, 스포일러 대사 차단. 기존 해시 및 저장 시험 통과. 코드 변경 시 실제 파일과 함수는 재확인한다.
 
 ### 3.7 단계 7 — 광장 · 모닥불 · 인연 · 꾸미기 · 만족도 · 파견(`STORY.md` 6.5~6.6 · 10.2~10.3)
+
+- v2.94.0 (7-E1): `deco.js` — 꾸미기(얻는 곳 셈 · 놓기 · 상점) · 생활 시설 · 만족도(이주민 · 정산 덤 · 축제) · 새벽 지도(`town.dawnPop`). 가게 효과: 보급창 코인 · 무전탑 천장(`mates.pityOf`) · 막사 훈련 값 · 숙소 인연.
 
 - 꾸미기를 얻는 곳(별 3 · 새벽 · 원정 · 인연 · 특별 전투 기록)과 놓는 칸, 지역 세트, 만족도 단계와 그 몫(이주민 · 정산 코인 · 축제 부품).
 - 광장 방문 · 모닥불(질문 하나 · 답 둘), 인연 1~5(단계마다 한두 줄 — `lore/CHARACTERS.md` 9절), 파견(출격 3번 뒤 돌아온다 — 신호 · 부품 · 꾸미기).
