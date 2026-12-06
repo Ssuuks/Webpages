@@ -38,7 +38,7 @@
 | 7-E1 | 꾸미기 얻는 곳 · 놓는 칸 · 지역 세트 · 상점 · 생활 시설 · 만족도와 그 몫(이주민 · 정산 코인 · 축제) · 새벽 지도 셈, 저장 `town.place` · `town.buy` · `town.found` · `town.mig` · `town.wait` · `town.fest` · `town.got` · `town.joy`(3.7 — `work/7-E1.md`) | 엔진 | 6a-E2 | 완료 | [#75](https://github.com/Ssuuks/Webpages/pull/75) |
 | 7-E2 | 모닥불(질문 하나 · 답 둘) · 인연 보상(짝 대사 · 결과 한 줄 · 외침) · 방어전 대장 인연 · 파견 셈, 저장 `send` · `town.camp`(3.7 — `work/7-E2.md`) | 엔진 | 7-E1 | 완료 | [#76](https://github.com/Ssuuks/Webpages/pull/76) |
 | 7-E3 | 침식 흔적의 대상을 생활 시설 · 꾸미기 상점 · 의뢰 게시판으로 넓히기(`STORY.md` 7.8 침식 흔적 · v2.87.0 줄 — 지금은 방어 시설만) | 엔진 | 7-E1, 8-E1 | 제안 | |
-| 7-U1 | 광장 · 모닥불 화면, 꾸미기 놓기, 파견 화면, 필요한 그림 주문(`art-src/town/NEEDS.md`) | UX | 7-E1, 7-E2 | 대기 | |
+| 7-U1 | 광장 · 모닥불 화면, 꾸미기 놓기, 파견 화면, 필요한 그림 주문(`art-src/town/NEEDS.md`) | UX | 7-E1, 7-E2 | 완료 | [#77](https://github.com/Ssuuks/Webpages/pull/77) |
 | 7-T1 | 단계 7 화면 흐름 시험 · 옛 저장에서 열기 | 테스트 | 7-U1 | 대기 | |
 | 8-E1 | 2회차 현장 의뢰 판정 · 현장 노트, 저장 `quest` · 레벨마다 이룰 거리 측정(3.8 — `work/8-E1.md`) | 엔진 | 6a-E2 | 완료 | [#65](https://github.com/Ssuuks/Webpages/pull/65) |
 | 8-E2 | 원정 유물 풀: 새벽이 온 지역의 유물 먼저(원정 선택 필드 `opt.dawn`) + 같은 시드 짝 비교 측정(3.8 — `work/8-E2.md`) | 엔진 | — | 완료 — 연결 보류(측정) | [#63](https://github.com/Ssuuks/Webpages/pull/63) |
