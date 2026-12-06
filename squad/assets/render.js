@@ -708,7 +708,7 @@ export function createRenderer(cvs) {
   let healSum = 0, healShown = -9, groundMs = 0, putMs = 0, drawMs = 0, hurtSeed = 0;
   let cut = null;        // 컷인 { t, id }
   let bossCut = null;    // 보스 등장 띠 { t }
-  let tagL = -1, bossTag = '', bossTitle = null, bossTitleKey = '';   // 이 레벨의 보스 등급(정예·대왕)과 미리 그린 이름
+  let tagL = -1, tagCycle = 1, bossTag = '', bossBandOf = null, bossTitle = null, bossTitleKey = '';   // 이 레벨의 보스 등급과 미리 그린 이름 띠
   let lookNext = 3;
   const SPAWN_CAP = 160;
   let spawnBudget = SPAWN_CAP;   // 그리기 한 번(+그 뒤 이벤트)에 새로 띄우는 파편 수 상한 — 폭발이 한꺼번에 터져도 프레임이 튀지 않게(V5)
@@ -852,6 +852,7 @@ export function createRenderer(cvs) {
   function setShake(on) { shakeOn = !!on; if (!on) trauma = 0; }
   function setPreview(on) { preview = !!on; dirty = true; }
   function setFrozen(on) { frozenSet = !!on; dirty = true; }
+  function setBossBand(fn) { bossBandOf = typeof fn === 'function' ? fn : null; bossTitleKey = ''; if (tagL > 0) idle(renderBossTitle); }
   /* 레벨 카드가 떠 있는 동안: 숫자 말풍선·떠오르는 숫자를 그리지 않는다(카드 글자와 겹치지 않게, V6) */
   function setCard(on) { cardOn = !!on; dirty = true; }
   function setHudTarget(x, y) { hudCss = x == null ? null : { x, y }; }
@@ -4514,32 +4515,68 @@ export function createRenderer(cvs) {
     else go();
   }
   function idleAfterReady() { idle(prepCut); }
-  /* 보스 이름(이 레벨 것)을 쉬는 틈에 미리 그려 둔다(컷인 제목과 같은 방식, 등장 순간에 글자를 그리지 않게) */
+  /* bossBand의 이름·칭호·등장 대사를 쉬는 틈에 미리 그린다 */
   function renderBossTitle() {
     if (typeof document === 'undefined' || !cssW || tagL < 1) return;
-    const b = biomeOf(tagL).boss;
-    if (!b) return;
+    const fromStory = bossBandOf ? bossBandOf(tagCycle, tagL, bossTag) : null;
+    const bio = biomeOf(tagL).boss;
+    const band = fromStory
+      ? { ...fromStory, line: tagCycle === 2 && tagL === 60 ? fromStory.line : (BOSS_TIER[bossTag]?.line || fromStory.line) }
+      : bio ? { name: bossNameOf(tagL, bossTag), title: bio.title, line: BOSS_TIER[bossTag]?.line || bio.line } : null;
+    if (!band) return;
     const { big, small } = titleFont();
-    const key = tagL + '|' + big + '|' + dpr;
+    const key = tagCycle + '|' + tagL + '|' + big + '|' + dpr;
     if (key === bossTitleKey) return;
     bossTitleKey = key;
-    const tier = BOSS_TIER[bossTag];
-    const name = bossNameOf(tagL, bossTag), line = tier && tier.line ? tier.line : b.line;
-    const lw1 = Math.max(3, big * 0.2), lw2 = Math.max(2, small * 0.25);
     const c = mkCanvas(1, 1);
     const g = c.getContext('2d');
-    const f1 = `${big}px Jua, "Black Han Sans", sans-serif`, f2 = `${small}px Jua, "Black Han Sans", sans-serif`;
-    g.font = f1; const w1 = g.measureText(name).width;
-    g.font = f2; const w2 = g.measureText(line).width;
-    const pad = Math.ceil(lw1) + 2;
-    c.width = Math.ceil(Math.max(w1, w2) + pad * 2);
-    c.height = Math.ceil(big * 0.95 + small + pad * 2 + big * 0.5);
+    const nameSize = Math.round(big * 0.86);
+    const titleSize = Math.round(small * 0.88);
+    const f1 = nameSize + 'px Jua, "Black Han Sans", sans-serif';
+    const f2 = titleSize + 'px Jua, "Black Han Sans", sans-serif';
+    const lineSize = Math.max(10, Math.round(small * 0.72));
+    const f3 = lineSize + 'px Jua, "Black Han Sans", sans-serif';
+    const maxW = Math.round(Math.max(big * 4, Math.min(BW * K * 0.56, cssW * dpr * 0.56)));
+    function wrap(text, font) {
+      if (!text) return [];
+      g.font = font;
+      const words = String(text).split(/\s+/);
+      const out = [];
+      let row = '';
+      for (const word of words) {
+        const next = row ? row + ' ' + word : word;
+        if (row && g.measureText(next).width > maxW) { out.push(row); row = word; }
+        else row = next;
+      }
+      if (row) out.push(row);
+      return out;
+    }
+    const rows = [{ text: band.name || '', size: nameSize, font: f1, color: bossTag === 'super' ? '#FFD84A' : '#FFF4B0' }];
+    for (const text of wrap(band.title, f2)) rows.push({ text, size: titleSize, font: f2, color: '#FFE4B5' });
+    for (const text of wrap(band.line, f3)) rows.push({ text, size: lineSize, font: f3, color: '#FFFFFF' });
+    const pad = Math.ceil(Math.max(3, big * 0.2)) + 2;
+    const gap = Math.max(2, Math.round(small * 0.12));
+    let width = 0, height = 0;
+    rows.forEach((row, i) => {
+      g.font = row.font;
+      width = Math.max(width, g.measureText(row.text).width);
+      height += row.size * 0.95 + (i < rows.length - 1 ? gap : 0);
+    });
+    c.width = Math.ceil(width + pad * 2);
+    c.height = Math.ceil(height + pad * 2);
     const oy = pad + big / 2;
     g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    g.font = f1; g.lineWidth = lw1; g.strokeStyle = OUT;
-    g.strokeText(name, pad, oy); g.fillStyle = bossTag === 'super' ? '#FFD84A' : '#FFF4B0'; g.fillText(name, pad, oy);
-    g.font = f2; g.lineWidth = lw2;
-    g.strokeText(line, pad, oy + big * 0.95); g.fillStyle = '#FFFFFF'; g.fillText(line, pad, oy + big * 0.95);
+    let y = pad;
+    for (const row of rows) {
+      g.font = row.font;
+      g.lineWidth = Math.max(2, row.size * 0.14);
+      g.strokeStyle = OUT;
+      const baseline = y + row.size * 0.48;
+      g.strokeText(row.text, pad, baseline);
+      g.fillStyle = row.color;
+      g.fillText(row.text, pad, baseline);
+      y += row.size * 0.95 + gap;
+    }
     bossTitle = { c, ox: pad, oy };
   }
   /* 보스 등장 띠: 등장 0.2초 뒤부터 1.4초, 오른쪽에서 밀려 들어온다. 띠 색 = 보스 색, 대왕은 금 테두리. 작은 보스(lod .33) + 이름·대사 */
@@ -4697,7 +4734,8 @@ export function createRenderer(cvs) {
     const q = s.squad;
     curBid = biomeOf(s.L || 1).id;
     if (curBid !== touchedBid) { touchedBid = curBid; biomeCache.touch(curBid); }   // 그리는 지역 = 가장 최근에 쓴 지역(비우기 차례)
-    if ((s.L || 1) !== tagL) { tagL = s.L || 1; bossTag = levelTag(tagL).tag; idle(renderBossTitle); }
+    const cycle = s.cyc || 1;
+    if ((s.L || 1) !== tagL || cycle !== tagCycle) { tagL = s.L || 1; tagCycle = cycle; bossTag = levelTag(tagL).tag; idle(renderBossTitle); }
     const bio = BIOME[curBid] || BIOME.desert;
     alpha = clamp(alpha || 0, 0, 1);
     const lag = (1 - alpha) * DT;
@@ -4908,7 +4946,7 @@ export function createRenderer(cvs) {
   function floatCompat(x, y, z, text, color) { float(x, y, z, String(text).replace('−', '-').replace('×', 'x').replace('÷', '/'), color || '#FFFFFF'); }
 
   const api = {
-    view, screen, resize, draw, events, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setHudTarget, setHitbox,
+    view, screen, resize, draw, events, reset, setRaidGate, setQuality, setShake, setPreview, setFrozen, setCard, setBossBand, setHudTarget, setHitbox,
     get hitbox() { return hitboxOn; },
     portrait, petFace, icon, ready, prepBiome, prepBoss, burst: burstCompat, float: floatCompat,
     get info() {

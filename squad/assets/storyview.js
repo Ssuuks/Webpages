@@ -66,7 +66,7 @@ export function createStoryView(ctx) {
     const ln = lines[i];
     const w = WHO[ln.who] || WHO.narr;
     const box = $('storyBox');
-    box.className = `story-box st-${w.style || 'say'}${cur.noise ? ' noise' : ''}`;
+    box.className = 'story-box st-' + (w.style || 'say') + (cur.noise ? ' noise' : '') + (ln.fire ? ' story-fire' : '');
     $('storyBand').hidden = true;
     $('storyLine').hidden = false;
     const prologue = sc.id === 'prologue' && sc.recall;
@@ -112,7 +112,7 @@ export function createStoryView(ctx) {
   /* 장면을 시작한다 — 보는 순간 '본 것'으로 적는다(건너뛰어도, 닫아도 다시 안 나온다. 지난 이야기에서 다시 본다) */
   function startScene(sc, replay) {
     const d = D();
-    let lines = sc.kind === 'band' ? [] : linesOf(sc);
+    let lines = sc.kind === 'band' ? [] : linesOf(sc, d);
     const ch = graveChOf(sc);
     if (ch && sc.kind !== 'band') {
       const names = gravesOf(sc.when.cycle, ch);
