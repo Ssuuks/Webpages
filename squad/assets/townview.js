@@ -6,7 +6,7 @@ import { HEROES, AMMO, LEAD_IDS, MATES } from './roster.js';
 import { heroLvOf, UPGRADES, prog, maxCycle } from './store.js';
 import { BUILDINGS, townPopInfo, townStageInfo, townDay, townDots, anyDot, nextStage, upgState, rescueOf, rescueTarget, dayPhase } from './town.js';
 import { hurtN } from './guard.js';
-import { BOND, plazaInfo } from './bond.js';
+import { BOND, campInfo, plazaInfo } from './bond.js';
 import { labOpen } from './lab.js';
 import { notesInfo, questInfo, QUEST } from './quest.js';
 import { boardOpen, BOARD_LOCK, LAB_LOCK } from './fieldview.js';
@@ -78,7 +78,7 @@ export function rescueLine(d, cycle, L) {
   return `구조 ${got}/${R}${more}`;
 }
 
-export function createTownView({ root, host, onOpen, onVisit }) {
+export function createTownView({ root, host, onOpen, onVisit, onCamp }) {
   const world = createTownWorld({ host, onOpen, onVisit: speak });
   world.setButtons(FACILITIES);
   const firstReturn = root.querySelector('#townFirstReturn');
@@ -158,6 +158,8 @@ export function createTownView({ root, host, onOpen, onVisit }) {
     }
   }
   root.querySelector('#btnTownMates').addEventListener('click', () => onOpen(BUILDINGS.find((b) => b.id === 'lodge')));
+  root.querySelector('#btnTownDecor').addEventListener('click', () => { selectPanel(null); onOpen({ opens: 'deco' }); });
+  root.querySelector('#btnTownCamp').addEventListener('click', onCamp);
   guard.addEventListener('click', () => onOpen(BUILDINGS.find((b) => b.id === 'guard')));
   for (const building of FACILITIES) {
     const button = document.createElement('button');
@@ -207,6 +209,13 @@ export function createTownView({ root, host, onOpen, onVisit }) {
     }
     const fort = d.fort;
     const plaza = plazaInfo(d);
+    const camp = campInfo(d);
+    const campButton = root.querySelector('#btnTownCamp');
+    campButton.querySelector('.nudge').hidden = !camp.due;
+    campButton.classList.toggle('novel', camp.due);
+    const campLabel = camp.due ? '모닥불 · 질문이 있어요' : !camp.open ? '모닥불 · 첫 장을 깨면 열려요' : camp.left ? `모닥불 · 출격 ${camp.left}번 뒤` : '모닥불 · 오늘의 대화를 마쳤어요';
+    campButton.setAttribute('aria-label', campLabel);
+    campButton.title = camp.due ? '동료가 기다려요' : !camp.open ? '첫 장을 깨면 열려요' : camp.left ? `다음 모닥불까지 출격 ${camp.left}번` : '오늘 들을 이야기가 없어요';
     renderVisits(plaza.who);
     world.update({
       ti: TIER_ORDER.indexOf(info.tier),

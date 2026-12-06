@@ -1,10 +1,11 @@
 /* 단계 8 마을 화면: 의뢰 게시판 · 연구소 · 새벽 지도. 판정과 저장은 엔진 함수로. */
-import { ROAD, segInfo } from './core.js';
+import { ROAD } from './core.js';
 import { BIOMES } from './roster.js';
 import { maxCycle } from './store.js';
 import { questInfo, notesInfo, QUEST } from './quest.js';
 import { choose, labInfo, labOpen, LAB_OPEN } from './lab.js';
 import { newsText } from './village.js';
+import { DECO_BY_ID, dawnMap } from './deco.js';
 import { BIOME, SHEETS } from './pix/art.js';
 import { createGround } from './pix/ground.js';
 import { frameRaster } from './pix/raster.js';
@@ -170,16 +171,17 @@ export function createFieldView({ data, save, open, startQuest, startExpedition,
   }
 
   function renderDawn() {
-    const { best, kings } = data().endless;
-    const last = best > 0 ? segInfo(best) : null;
-    $('fieldDawnBest').textContent = Math.max(0, best | 0).toLocaleString('ko');
-    $('fieldDawnKings').textContent = Math.max(0, kings | 0).toLocaleString('ko');
-    $('fieldDawnLands').replaceChildren(...BIOMES.map((_, i) => {
-      // 기존 원정 구간의 지역·바퀴를 기록에 펼쳐 보인다. 새벽 보상은 7-E1의 dawnMap에서 제공한다.
-      const loops = last ? last.loop + Number(i <= last.biome) : 0;
+    const map = dawnMap(data());
+    $('fieldDawnBest').textContent = Math.max(0, map.best | 0).toLocaleString('ko');
+    $('fieldDawnKings').textContent = Math.max(0, map.kings | 0).toLocaleString('ko');
+    $('fieldDawnLands').replaceChildren(...map.lands.map((land, i) => {
       const item = el('li', 'field-land');
-      item.dataset.state = loops ? 'done' : 'locked';
-      item.append(regionTile(i), el('span', 'field-state', loops ? `✓ 새벽 ${loops}바퀴` : '아직 새벽이 오지 않았어요'));
+      item.dataset.state = land.loops ? 'done' : 'locked';
+      item.append(regionTile(i), el('span', 'field-state', land.loops ? `✓ 새벽 ${land.loops}바퀴 · 기념비 ${land.mon}단계` : '아직 새벽이 오지 않았어요'));
+      if (land.loops) {
+        const deco = DECO_BY_ID[land.sp];
+        item.append(el('small', 'field-land-deco', `특산 꾸미기 · ${deco ? deco.name : '새벽의 기념품'}`));
+      }
       return item;
     }));
   }
