@@ -118,8 +118,8 @@
 | 원정 | `endless { best bestN runs unl kings rel bestT m5 m10 m20 rtix }` · `supply` · `gun` · `ammo` | 0 | `normalize` | store |
 | 동료 | `mates { id: { lv star sig res } }` · `deck { lead sup }` · `parts` · `call` | 진행으로 합류한 동료 | `migrateMates` | mates |
 | 이야기 | `story { seen: [] }` · `roll { L: id }` | 옛 저장은 지난 장면을 본 것으로 | `normalize` | chronicle |
-| 마을 | `town { day }` | `{ day: 0 }` | `normalize`(모르는 칸은 남긴다) | town |
-| ★ 마을 알림 | `town.news: [{ k, … }]`(최근 8) | 없음(첫 알림 때 생성) | `fixTown`(있을 때만 정리) | village |
+| 마을 | `town { day, news, place, buy, found, mig, wait, fest, got?, joy? }` | `{ day: 0 }` 뒤 `fixTown`이 새 칸 채움 | `fixTown`(모르는 칸은 남긴다) | town · village · deco |
+| ★ 마을 알림 | `town.news: [{ k, … }]`(최근 8) | `[]` | `fixTown` | village |
 | ★ 꾸미기 | `town.place { 건물id: [꾸미기id] }` · `town.buy { 꾸미기id: 개수 }`(상점) · `town.found { 꾸미기id: 1 }`(파견) | `{}` | `fixTown` | deco |
 | ★ 이주민 | `town.mig`(받은 수) · `town.wait`(비상으로 기다리는 수) · `town.fest`(마지막 축제 날) | 0 · 0 · −1 | `fixTown` | deco |
 | ★ 알린 것 | `town.got { 꾸미기id: 1 }`(알린 꾸미기) · `town.joy`(알린 만족도 단계) — **없을 수 있다**: 없으면 처음 한 번 지금 것으로 조용히 채운다(옛 저장에서 알림이 쏟아지지 않게) | 없음 | `fixTown` · `deco.syncDeco` | deco |
@@ -130,7 +130,7 @@
 | ★ 현장 의뢰 | `quest { L: 1 }`(2회차에서 이룬 레벨) | `{}` | `fixQuest`(새로) | quest |
 | ★ 연구소 | `lab: ['', '', '', '', '', '']`(단계마다 고른 갈래 id, '' = 아직) | `[]` | `fixLab`(새로) | lab |
 
-- **셈하는 것(저장하지 않는다)**: `townPop`(+ ★ 새벽 지도 이주민 · ★ 의뢰 구조 인원) · `townStage` · `rollOf` · `chapterEnds` · `baseB` · `raidDue` · ★ `bondLv` · ★ `decoOwned`(진행으로 얻은 꾸미기) · ★ `joyInfo`(만족도) · ★ `dawnMap` · ★ `notes`(현장 노트 = `quest` 수) · ★ `labOpen`.
+- **셈하는 것(저장하지 않는다)**: `townPop`(+ ★ 새벽 지도 이주민 · 만족도 이주민 · ★ 의뢰 구조 인원) · `townStage` · `rollOf` · `chapterEnds` · `baseB` · `raidDue` · ★ `bondLv` · ★ `decoOwned`(진행으로 얻은 꾸미기) · ★ `joyInfo`(만족도) · ★ `dawnMap` · ★ `notes`(현장 노트 = `quest` 수) · ★ `labOpen`.
 - `STORY.md` 11절의 `bond: { 동료id: 점수 }`는 이 표의 `bond { id: { p, … } }`로 넓혔다. `town.deco`는 `town.buy`(상점에서 산 것)로 이름을 바꾸고, 진행으로 얻는 꾸미기는 셈한다(같은 PR에서 `STORY.md` 11절을 고친다 — 7-E1).
 - 백업 코드(`SQD1.`)는 저장을 통째로 실으니 새 칸도 따라간다. 손대지 않는다.
 
