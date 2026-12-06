@@ -107,6 +107,16 @@ export function plazaInfo(d) {
   return { open, day, who };
 }
 export function campOpen(d) { return (d.maxL | 0) > BOND.campFrom || endedCycles(d) >= 1; }
+/* 첫 모닥불은 해금 시점에서 5회 출격 뒤. 이후에는 answerCamp이 저장한 마지막 답 날짜를 쓴다.
+   이미 열린 옛 저장은 부팅 때 현재 날짜부터 새 주기를 시작한다. */
+export function initCamp(d) {
+  if (!campOpen(d)) return false;
+  if (!d.town || typeof d.town !== 'object' || Array.isArray(d.town)) d.town = { day: 0 };
+  const last = Number(d.town.camp);
+  if (Number.isFinite(last) && last >= 0) return false;
+  d.town.camp = townDay(d);
+  return true;
+}
 export function campWho(d) {
   const pool = MATE_IDS.filter((id) => {
     if (!joined(d, id)) return false;
@@ -120,7 +130,8 @@ export function campWho(d) {
 }
 export function campInfo(d) {
   const open = campOpen(d), day = townDay(d);
-  const last = Number.isFinite(+(d.town || {}).camp) ? Math.floor(+(d.town || {}).camp) : -1;
+  const raw = Number((d.town || {}).camp);
+  const last = Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : day;
   const left = open ? Math.max(0, BOND.campEvery - (day - last)) : 0;
   const id = open && left === 0 ? campWho(d) : '';
   const line = id && CAMP_LINES[id] && CAMP_LINES[id][bondOf(d, id).q | 0];

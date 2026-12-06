@@ -199,10 +199,18 @@ test('파견 저장 모양: 빈 저장 · 옛 저장 · 중복 · 범위 · 모�
   assert.deepEqual(n(d), d);
 });
 
-test('모닥불 열림과 차례: L10 닫힘 · L11 5일마다 · 첫 질문을 먼저 듣는다', () => {
-  const closed = joinedSave(10, { town: { day: 5, camp: -1 }, bond: {} });
-  assert.equal(B.campInfo(closed).open, false);
-  const d = joinedSave(11, { town: { day: 5, camp: -1 }, bond: {} });
+test('모닥불 첫 주기: L10 정산 때 기준일을 잡고 day 4/5 경계에서 열린다', () => {
+  const d = joinedSave(10, { town: { day: 0, camp: -1 }, bond: {} });
+  V.onBoot(d);
+  assert.equal(B.campInfo(d).open, false);
+  assert.equal(d.town.camp, -1, '해금 전에는 첫 기준일을 잡지 않는다');
+  d.maxL = 11;
+  V.onFinish(d, { paid: true, mode: 'campaign', lead: '', sup: [] });
+  assert.equal(d.town.camp, 0, 'L10 해금 정산 날짜가 첫 기준일이다');
+  d.town.day = 4;
+  assert.equal(B.campInfo(d).due, false);
+  assert.equal(B.campInfo(d).left, 1);
+  d.town.day = 5;
   const first = B.campInfo(d);
   assert.equal(first.open, true);
   assert.equal(first.due, true);
@@ -214,24 +222,49 @@ test('모닥불 열림과 차례: L10 닫힘 · L11 5일마다 · 첫 질문을 
   assert.equal(d.town.camp, 5);
   assert.equal(B.campInfo(d).due, false);
   assert.equal(B.campInfo(d).left, 5);
+  d.town.day = 9;
+  assert.equal(B.campInfo(d).due, false);
+  assert.equal(B.campInfo(d).left, 1);
   d.town.day = 10;
   const next = B.campInfo(d);
   assert.equal(next.due, true);
   assert.notEqual(next.id, first.id, '다른 동료의 첫 질문을 먼저 듣는다');
 });
 
+test('모닥불 해금 직후와 열린 옛 저장: 현재 날짜부터 5회 출격을 센다', () => {
+  const unlock = joinedSave(10, { town: { day: 10, camp: -1 }, bond: {} });
+  V.onBoot(unlock);
+  assert.equal(unlock.town.camp, -1, '해금 전에는 기준일이 없다');
+  unlock.maxL = 11;
+  V.onFinish(unlock, { paid: true, mode: 'campaign', lead: '', sup: [] });
+  assert.equal(unlock.town.camp, 10);
+  assert.equal(B.campInfo(unlock).due, false, 'L10을 막 깬 직후에는 뜨지 않는다');
+  assert.equal(B.campInfo(unlock).left, 5);
+  unlock.town.day = 14;
+  assert.equal(B.campInfo(unlock).due, false);
+  unlock.town.day = 15;
+  assert.equal(B.campInfo(unlock).due, true);
+
+  const old = joinedSave(11, { town: { day: 10, camp: -1 }, bond: {} });
+  V.onBoot(old);
+  assert.equal(old.town.camp, 10, '이미 열린 저장은 부팅 날짜부터 첫 주기를 센다');
+  assert.equal(B.campInfo(old).due, false);
+  old.town.day = 15;
+  assert.equal(B.campInfo(old).due, true);
+});
+
 test('모닥불 점수: 큰 답 +5 · 작은 답 +3 · 잘못된 차례는 그대로', () => {
-  const big = joinedSave(11, { town: { day: 5, camp: -1 }, bond: {} });
+  const big = joinedSave(11, { town: { day: 5, camp: 0 }, bond: {} });
   let info = B.campInfo(big), line = T.CAMP_LINES[info.id][0], before = big.bond[info.id].p;
   const a = B.answerCamp(big, line.big);
   assert.equal(a.big, true);
   assert.equal(big.bond[info.id].p, before + 5);
-  const small = joinedSave(11, { town: { day: 5, camp: -1 }, bond: {} });
+  const small = joinedSave(11, { town: { day: 5, camp: 0 }, bond: {} });
   info = B.campInfo(small); line = T.CAMP_LINES[info.id][0]; before = small.bond[info.id].p;
   const b = B.answerCamp(small, 1 - line.big);
   assert.equal(b.big, false);
   assert.equal(small.bond[info.id].p, before + 3);
-  const invalid = joinedSave(11, { town: { day: 5, camp: -1 }, bond: {} });
+  const invalid = joinedSave(11, { town: { day: 5, camp: 0 }, bond: {} });
   const beforeInvalid = JSON.stringify(invalid);
   assert.deepEqual(B.answerCamp(invalid, 2), { ok: false, why: '' });
   assert.equal(JSON.stringify(invalid), beforeInvalid);
