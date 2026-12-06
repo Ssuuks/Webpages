@@ -1,0 +1,37 @@
+/* 마을의 하루(ENGINE.md 2절) — main.js가 부르는 곳은 여기 하나다. 셈은 하지 않고 셈 모듈을 차례로 부른다.
+   돌려주는 것은 늘 { news: [...] } — 마을에서 보여 줄 알림은 d.town.news(최근 8개)에도 쌓는다. 화면 글은 newsText. */
+import { syncBond, sortieBond, newsText as bondText } from './bond.js';
+import { judgeQuest, newsText as questText } from './quest.js';
+
+const keep = (d, list) => {
+  if (!list.length) return;
+  const t = d.town;
+  t.news = [...(Array.isArray(t.news) ? t.news : []), ...list].slice(-8);
+};
+/* 불러온 뒤(부팅 · 다른 탭) — 멱등 */
+export function onBoot(d) { const news = []; syncBond(d, news); keep(d, news); return { news }; }
+/* 출격 시작(마을의 하루가 바뀐다 — 7-E1 · 7-E2가 채운다) */
+export function onBegin(d, run) { void run; return { news: [] }; }
+/* 판 끝 — res: { mode, won, cycle, L, stars, prevStars, lead, sup, paid, s } */
+export function onFinish(d, res) {
+  const news = [];
+  if (!res || !res.paid) return { news };
+  sortieBond(d, res.lead, res.sup || []);
+  if (res.mode === 'campaign') judgeQuest(d, res, news);
+  syncBond(d, news);
+  keep(d, news);
+  return { news };
+}
+export const onEndless = onFinish;
+/* 방어전 끝(7-E2가 채운다) */
+export function onRaid(d, res) { void d; void res; return { news: [] }; }
+/* 마을을 열 때: 쌓인 알림을 max개까지 꺼낸다(나머지는 다음에) */
+export function townNews(d, max = 8) {
+  const t = d.town;
+  const all = Array.isArray(t.news) ? t.news : [];
+  const out = all.slice(0, max);
+  t.news = all.slice(max);
+  return out;
+}
+/* 알림 하나의 화면 글 */
+export function newsText(n) { return n && n.k === 'bond' ? bondText(n) : n && n.k === 'quest' ? questText(n) : ''; }

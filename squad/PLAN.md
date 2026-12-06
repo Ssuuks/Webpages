@@ -30,19 +30,20 @@
 | X-U5 | 모래 고개 전투 가독성: 게이트·분대·적·위험 예고를 390×844 실화면에서 비교하고 채택한 시안을 적용 | UX | — | 제안 | |
 | X-U6 | 수비대 막사·방어 시설: 병력·부상·침식·복구 상태가 읽히도록 밤 행렬 브리핑과 배치·아이콘을 맞춤 | UX | X-U4 | 제안 | |
 | X-U7 | 눈보라 기지 전장: 원경·중경·길가 소품에 지역의 악몽을 드러내고 모래 고개의 전투 가독성 기준을 검증 | UX | X-U5 | 제안 | |
-| X-E1 | 엔진 설계서 `ENGINE.md` · 남은 엔진 일 작업지시서 `work/`(6a-E2 · 7-E1 · 7-E2 · 8-E1 · 8-E2 · 8-E3 · 9-E1 — 한 세션에서 차례로, `work/README.md`) | 엔진 | — | 완료 | [#61](https://github.com/Ssuuks/Webpages/pull/61) |
+| X-E1 | 엔진 설계서 `ENGINE.md` · 남은 엔진 일 작업지시서 `work/`(6a-E2 · 7-E1 · 7-E2 · 8-E1 · 8-E2 · 8-E2b · 8-E3 · 9-E1 — 한 세션에서 차례로, `work/README.md`) | 엔진 | — | 완료 | [#61](https://github.com/Ssuuks/Webpages/pull/61) |
 | 6a-E1 | 첫 출격: 새 저장은 바로 L1, 첫 승리 정산 뒤 프롤로그를 회상으로. `story.seen` · 이어 하기 · 옛 저장 존중(3.6a) | 엔진 | — | 완료 | #59 |
-| 6a-E2 | 초기 인연: `village.js`(마을의 하루 묶음) · 합류 직후부터 쌓는 인연 셈 · 저장 `bond` · `town.news`, 인연 1~5 단계 한 줄, L2 이후 광장 방문 한 줄(스포일러 막기) — `work/6a-E2.md` | 엔진 | 6a-E1 | 대기 | |
-| 6a-U1 | 첫 진입 화면 흐름 · 회상 프롤로그 연출 · 마을 한 줄 교류 표시 | UX | 6a-E1, 6a-E2 | 대기 | |
+| 6a-E2 | 초기 인연: `village.js`(마을의 하루 묶음) · 합류 직후부터 쌓는 인연 셈 · 저장 `bond` · `town.news`, 인연 1~5 단계 한 줄, L2 이후 광장 방문 한 줄(스포일러 막기) — `work/6a-E2.md` | 엔진 | 6a-E1 | 완료 | #64 |
+| 6a-U1 | 첫 진입 화면 흐름 · 회상 프롤로그 연출 · 마을 한 줄 교류 표시 | UX | 6a-E1, 6a-E2 | 완료 | [#68](https://github.com/Ssuuks/Webpages/pull/68) |
 | 6a-T1 | 새 저장 · 옛 저장 · 판 중 이어 하기 · 실패 후 재시작 흐름을 브라우저로 시험 | 테스트 | 6a-U1 | 대기 | |
 | 7-E1 | 꾸미기 얻는 곳 · 놓는 칸 · 지역 세트 · 상점 · 생활 시설 · 만족도와 그 몫(이주민 · 정산 코인 · 축제) · 새벽 지도 셈, 저장 `town.place` · `town.buy` · `town.found` · `town.mig` · `town.wait` · `town.fest` · `town.got` · `town.joy`(3.7 — `work/7-E1.md`) | 엔진 | 6a-E2 | 대기 | |
 | 7-E2 | 모닥불(질문 하나 · 답 둘) · 인연 보상(짝 대사 · 결과 한 줄 · 외침) · 방어전 대장 인연 · 파견 셈, 저장 `send` · `town.camp`(3.7 — `work/7-E2.md`) | 엔진 | 7-E1 | 대기 | |
 | 7-E3 | 침식 흔적의 대상을 생활 시설 · 꾸미기 상점 · 의뢰 게시판으로 넓히기(`STORY.md` 7.8 침식 흔적 · v2.87.0 줄 — 지금은 방어 시설만) | 엔진 | 7-E1, 8-E1 | 제안 | |
 | 7-U1 | 광장 · 모닥불 화면, 꾸미기 놓기, 파견 화면, 필요한 그림 주문(`art-src/town/NEEDS.md`) | UX | 7-E1, 7-E2 | 대기 | |
 | 7-T1 | 단계 7 화면 흐름 시험 · 옛 저장에서 열기 | 테스트 | 7-U1 | 대기 | |
-| 8-E1 | 2회차 현장 의뢰 판정 · 현장 노트, 저장 `quest` · 레벨마다 이룰 거리 측정(3.8 — `work/8-E1.md`) | 엔진 | 6a-E2 | 대기 | |
+| 8-E1 | 2회차 현장 의뢰 판정 · 현장 노트, 저장 `quest` · 레벨마다 이룰 거리 측정(3.8 — `work/8-E1.md`) | 엔진 | 6a-E2 | 완료 | [#65](https://github.com/Ssuuks/Webpages/pull/65) |
 | 8-E2 | 원정 유물 풀: 새벽이 온 지역의 유물 먼저(원정 선택 필드 `opt.dawn`) + 같은 시드 짝 비교 측정(3.8 — `work/8-E2.md`) | 엔진 | — | 완료 — 연결 보류(측정) | [#63](https://github.com/Ssuuks/Webpages/pull/63) |
-| 8-E3 | 연구소: 현장 노트로 여는 6단계 두 갈래(원정 선택 필드 `opt.lab`), 저장 `lab` + 두 갈래 짝 비교 측정(3.8 — `work/8-E3.md`) | 엔진 | 8-E1, 8-E2 | 대기 | |
+| 8-E2b | 지역 유물 한 칸 보장으로 8-E2 풀을 보정하고 64시드 짝 측정, 기준 통과 때만 원정 연결(`work/8-E2b.md`) | 엔진 | 8-E1, 8-E2(#63) | 대기 | |
+| 8-E3 | 연구소: 현장 노트로 여는 6단계 두 갈래(원정 선택 필드 `opt.lab`), 저장 `lab` + 두 갈래 짝 비교 측정(3.8 — `work/8-E3.md`) | 엔진 | 8-E1, 8-E2b | 대기 | |
 | 8-U1 | 의뢰 게시판 · 연구소 · 새벽 지도 화면 | UX | 8-E1 | 대기 | |
 | 8-T1 | 단계 8 화면 흐름 시험 | 테스트 | 8-U1 | 대기 | |
 | 9-U1 | 진보스 시트(≈0.75M px, 외피 단계마다 그림) · 2회차 보스 · 정예 팔레트, 굽기 시간 · 아틀라스 크기 재기(3.9) | UX | — | 완료 | [#62](https://github.com/Ssuuks/Webpages/pull/62) |
@@ -84,8 +85,11 @@
 | 화면 | `index.html` `section#scr*`(778~1090: `scrTown`(허브, **비상 띠 `#raidBand`**) · `scrLevels` · `scrHero`(동료 숙소, `#heroDeck`) · `scrUpg` · `scrPet`(무전탑, `#pParts`) · `scrResult` · `scrEnding` · **`scrRaid` 1040(방어 시트 — 꾀 `#rdTwist` · 소모품 `#rdCons` · 셈 `#rdCalc` · 버튼 `#rdAuto` · `#rdHire`) · `scrGuard`(수비대 막사) · `scrFort` 1070(방어 시설) · `scrRaidRes` 1079(방어전 · 자동 · 위임 · 복구 의뢰 결과)** …), `main.js`(4,096줄 — 시작 `start`가 첫 출격이면 L1로 바로, 결과 뒤 `afterStory`는 첫 승리면 회상 프롤로그 뒤 마을로) `show()` 339 · `goTitle` 356 · `renderTitle` 395(→ `raidView.renderBand` · `townView.render`) · `openBuilding` 451(**`guard` → 막사 · `fort` → `fortView.open`**) · `heroForRun` 465(덱 대장) · `matesView` 516 · `story` 522(`createStoryView`) · **`raidView` 527(`createRaidView` — `fix` 훅) · `fortView` 534(`createFortView`)** · `nextJoinNotice` 549(처음 · 결과 뒤 장면이 먼저) · `petsForRun` 633(덱 지원) · `renderUpg` 813 · `tryStart` 1054(레벨 카드 앞 장면) · `fillCard` 1107(카드 한 줄) · **`startRaid` 1203(방어전 · 복구 의뢰 — 카드 없이, 별 · 이어 하기 없음)** · `begin` 2389(`bumpDay` · **`healSortie` — 방어전은 빼고**) · `saveRunNow` 2753(방어전은 저장 안 함) · `finish` 3307(**방어전이면 `raidView.finish`로 — 복구 의뢰 판은 그 안에서 `fortView.finish`**, 구조 줄 · `recordSettle`(B) · **`syncDefense`** · `joinByProgress` · `recordRoll` · 지원 칸 바닥) · `restartRun` 3908(복구 의뢰는 `fortView.runFix`) · 결과 나가기 `resPrimary` 등은 `afterStory`로 못 본 장면을 먼저. 새 화면 `scrPast` · `scrRoll` · `scrStory`(대화 상자, `index.html`) |
 | 정산 · 보상 | `main.js` 캠페인 `settleIfOver` 229, 원정 `prepareEndless` 1720(`resForRun` → `opt.res`) · `settleEndless` 1761(보스마다 부품 · `grantBoss`, 결과 '신호' 줄), 첫 엔딩 `openEnding` 716(→ 장면 뒤 `openEndingScreen`, 부품), 지원 열림 `petOpen` · `endlessOpen` 621, 탄종 열림은 `ammoOpenOf`(`ammoOpen` 대신), **방어전 보상 `guard.winRaid`(코인 2B · 부품 · 설계도 · 병과 · 깨운 주민 `raid.woke` → `townPopInfo`) · 진 방어 `loseRaid`(부상 — 줄지 않는다) · 자동 · 위임 보상 `defense.sideReward`(70% · 50%)** |
 | 마을 | `assets/town.js`(DOM 없는 셈: `rescueOf` · `townPop` · `townStage` · `nextStage` · `townDots` · `BUILDINGS`(아홉 — **`guard` 수비대 막사 · `fort` 방어 시설**) · `upgState` · `heroLimitOf` · `bumpDay` · `dayPhase`), `assets/townview.js`(이름표 글 · 점 · `createTownView` · `rescueLine`), `assets/townworld.js`(장면: `SPOTS`(**`guard` 성문 옆 · 문 마디 `g1`, `fort` 왼쪽 아래 · 문 마디 `f1`**) · `LOOKS` · **`marks`(덩굴 · 판자 · Zzz)** · `DECOR` · `CENTER` · `FOLK` · `bakeGround` · `createTownWorld` — 주민 걷기 · 때 · 불빛), `assets/townart.js` + `assets/town/atlas.webp`(`tools/townart.py`가 `art-src/town/*.webp`에서 오려 만든다 — 손으로 고치지 않는다), `assets/pix/town.js`(그림을 못 불러올 때의 건물 도트 `buildingRaster`) |
+| 마을 알림 · 인연 | `assets/village.js`(`onBoot` · `onBegin` · `onFinish` · `onEndless` · `townNews` · `newsText`) · `assets/bond.js`(`bondOf` · `bondLv` · `addBond` · `syncBond` · `sortieBond` · `plazaInfo` · `tapPlaza` · `bondInfo`) · `assets/story.js`(`BOND_LINES` · `PLAZA_LINES`) |
+| 현장 의뢰 | `assets/quest.js`(`QUESTS` · `questDone` · `judgeQuest` · `questInfo` · `notesInfo`) · `tools/questcheck.mjs`(2회차 봇 측정) · `town.RESCUE.quest`(의뢰 구조 인원) |
 | 동료 · 덱 · 호출 | `assets/mates.js`(DOM 없는 셈: `mateOf` · `canLead` · `canSup` · `leadStar`(성 특성 — 3성 이상만) · `supLv` · `stepUp`(성 · 공명) · `addSig` · `callOnce` · `callMany` · `givePick` · `buyPack` · `setLead` · `toggleSup` · `resForRun` · `bossSig` · `grantBoss` · `sigLine` · `joinByProgress`), `assets/matesview.js`(`createMatesView` — 숙소 `renderHouse` · 무전탑 `renderRadio`), `assets/story.js`(대사 436줄: `MATE_LINES`(호출 한 줄 · 5성 한 줄) · `RES_OPEN` · **`WHO` · `TAPES` · `SCENES` 37 · `CARD_LINES` · `UNLOCK_ITEMS` · `BAND_ITEMS` · `GRAVES` · `LAST_LINE` · `ROLL`**) |
 | 이야기 | `assets/chronicle.js`(DOM 없는 셈: **첫 출격 `firstSortie` · `beginFirstSortie` · `recallDue`(3.6a)** · `dueScenes` · `markSeen` · `linesOf` · `tapeNoisy` · `pastList` · `bandOf` · `cardLine` · `gravesListed` · `lastLine` · **`recordRoll` · `rollOf` · `rollList`**), `assets/storyview.js`(`createStoryView` — 대화 상자 · 보상 띠 · 지난 이야기 · 주민 명부), 2회차 장 끝 해금 데이터 `roster.js` `CHAPTER_UNLOCKS` 978 |
+| 첫 귀환·마을 교류 화면 | `storyview.js`(`renderLine` 회상·현재 표시, `onFirstRecall` 첫 귀환), `townview.js`(`showFirstReturn` · `showNews` · `renderVisits`), `townworld.js`(`focusVisitor` · `sayVisitor`), `matesview.js`(`bondProgress` 인연 단계·점수), `main.js`(`talkToVisitor` → `tapPlaza`) |
 | 밤 행렬 · 수비대 | `assets/guard.js`(DOM 없는 셈: `GUARD`(수치) · `CLASSES` · `RAID_KINDS` · `BLUEPRINTS` · `raidCycle` · `raidInfo` · `raidDue` · `guardCap` · `unitSlots` · `guardReady` · `baseB` · `recordSettle` · 막사 `buyRecruit` · `buyGear` · `hireUnit` · `promoteUnit` · 결과 `raidReward` · `raidRecord` · `winRaid` · `loseRaid` · `healSortie` · `formGuard` · `syncRaid`(결성 · 지나감 — 불러온 뒤 · 판 끝, 멱등) · `baseGuards`(표의 바탕)), `assets/raidview.js`(`createRaidView` — 비상 띠 · 북소리 · 방어 시트 · 막사 · 결과), `assets/raidtable.js`(`tools/raidtable.mjs`가 만든다 — 손으로 고치지 않는다), 대사 `story.js` `RAID_LINES` · 장면 `raid_form`, 소리 `audio.js` `sfx.drum`, 그림 `render.js` `rwall` |
 | 세 가지 방어 · 시설 · 복구(단계 6) | `assets/defense.js`(DOM 없는 셈: `DEF`(수치) · `FACS` · `KITS` · 확률 `raidOdds` · `raidKinds` · `powerOf` · `threatOf`(T = 기본 수비대의 P) · `guardPower` · `facShare` · 소모품 `consFix` · `consCost` · 셈 한 줄 `autoCalc` · `autoDefend` · `hireDefend` · `sideReward` · 지면 `applyLoss` · 정리 `passRoll` · `syncDefense`(결성 · 지나감 · 감시탑 선물 · 정리 — 불러온 뒤 · 판 끝, 멱등) · `takeNews` · 시설 `facCost` · `buildFac` · 복구 `repair` · `repairRun` · 방어전 옵션 `raidOpts` · `payCons` · `bellBack` · 막사 `trainUnit` · `craftKit` · `equipKit` · 시트 `raidTwistInfo`), `assets/fortview.js`(`createFortView` — 방어 시설 건물 · 복구 의뢰 판 · 그 결과), `assets/raidview.js`(방어 시트의 버튼 셋 · 소모품 · 셈 줄, 막사의 훈련 · 전술 장비, 정리 소식), 대사 `RAID_LINES` `auto` · `hire` · `hired` · `scar` · `fixed` · `fort` · `tower` · `WHO.helmet`(안전모) |
 | 시험 | `node --test squad/tests/*.mjs`(Node 22는 폴더를 모듈로 읽어 실패 — 파일 글로브, 다 도는 데 10분 남짓) — **`guard.mjs`(방어전 해시 · 옛 판 지문 · 결성 · 지나감 · 줄지 않는 수비대 · 저장 · 1회차 행렬 12번)**, **`defense.mjs`(확률 다섯 점 · 셈 글 · 지면 생기는 것 · 복구 · 판 옵션 해시 · 정리 · 시설 · 훈련 · 장비 · 2회차 꾀 · 표 보고)**, `kits.mjs`(아홉 대장 · 지원 · 성 특성 해시 · 옛 판 지문 · 덱 예), `mates.mjs`(동료 · 옮기기 · 덱 · 호출 · 원정 신호 · 공명 해시), `story.mjs`(장면 · 옛 저장 · 첫 출격 · 해금 시간표 · 명부 · 기억할 이름), `town.mjs`(마을 · 구조 · 저장), `run.mjs`(규칙 · 저장 · 봇), `endgame.mjs`(해시 고정값 · 원정), `learn.mjs`(2회차 배움), `bosses.mjs` · `heroines.mjs` · `art.mjs` · `skins.mjs` · `sound.mjs` |
@@ -203,14 +207,15 @@
 - **기획과 다르게 한 곳**: ① T = 그 행렬 기본 수비대(방어전 표의 줄)의 P ÷ 1.2 — 7.9의 T0 × 1.25^(k−1) 식 대신(방어전 표와 같은 수비대를 쓰니 따로 맞출 것이 없다). r0 = 1.0이면 'L35부터 자동만' 길이 37%만 막아 7.9 범위의 위 끝 1.2로. ② 방어 시설은 마을의 새 건물 '방어 시설'(안전모 — 사용자와 정했다, 임시 코드 도트 · 그림은 주문). ③ 시설의 방어전 판 효과를 판 규칙을 새로 넣지 않고 `newRaid` 옵션으로: 감시탑 '행렬이 45m 더 일찍 보인다' → 방어 시트에 행렬 구성이 보인다(정찰조와 같이), 조명등 '외피 −10%' → 적 · 벽 · 상자 체력 −3.5% × 단계(방어전 판에 외피가 없다), 종탑 = 잃은 병사의 10% × 단계가 결과에서 돌아온다, 탄약고 = 화력 +1(3단계 +2). ④ 침식 흔적의 대상은 방어 시설만(생활 시설 · 꾸미기 상점 · 의뢰 게시판이 아직 없다 — 단계 7 · 8에서 늘린다). 시설이 없으면 흔적도 없다. ⑤ 복구 의뢰 판은 20초 남짓(방어전 30~45초보다 짧게 — 기획은 1분 남짓). ⑥ 비상에 멈추는 것은 시설 짓기만(복구는 된다 — 나머지는 아직 없다). ⑦ 지나간 행렬의 정리가 막으면 기록은 '지나감'(보상 없음)으로 남고, 지면 '짐' + 지면 생기는 것. 굴림은 행렬마다 정해진 값(같은 저장을 다시 열어도 같다), 소식은 다음에 마을에서 한 줄. ⑧ 45초: mul^0.6만으로는 2 · 3회차 셋 · 넷이 남아 2회차부터 우두머리 기준 시간을 4.5초로, 그래도 넘는 세 칸(2회차 L5 · L15, 3회차 L5)은 표의 줄에 우두머리 체력 배수 `boss`(0.67~0.76). ⑨ 2회차 배운 적은 그 행렬의 레벨 전에 2회차에서 배운 것만(L5 행렬은 없다 · L10은 하나), 3회차부터 둘. ⑩ 훈련은 하루(출격 한 번)에 조 하나(조마다가 아니라 막사 전체). ⑪ 고친 버그(단계 5): `buildRaid`가 판 중 바뀌는 몸 상한(`RCAP`)을 다시 걸지 않아, 2회차 판을 돈 뒤 만든 방어전 판이 처음 만든 판과 달랐다(같은 입력 · 다른 해시) — 이제 그 판의 몸으로 걸었다 푼다.
 - **본 것(다음에 볼 것)**: 'L35부터 자동만' 길은 L35를 지면 나선이 생긴다 — 진 방어는 보상이 없고 T는 행렬마다 커져 확률이 65% → 15%까지(막은 시드는 끝까지 70~96%). 지금은 셈 한 줄 · 직접 막기로 끊게 두었다. 위로 보상(진 자동에도 경험치 일부)이나 부상 완화가 필요한지는 사람이 해 보고 정한다.
 
-### 3.6a 후속 작업 — 첫 출격 · 초기 인연 (첫 출격 ✅ v2.88.0 — 초기 인연은 6a-E2)
+### 3.6a 후속 작업 — 첫 출격 · 초기 인연 (첫 출격 ✅ v2.88.0 · 초기 인연 ✅ v2.89.0)
 
 - 신규 저장은 즉시 L1로 진입하고 첫 승리 정산 뒤 기존 프롤로그를 회상으로 재배치한다. 기존 `story.seen`과 이어하기를 존중하며 이미 지난 장면을 다시 강제하지 않는다.
   - **한 것(6a-E1)**: 프롤로그의 때를 `{ unlock: 'first' }` → `{ cycle: 1, L: 1, clear: true }`(결과 화면 뒤)로 옮기고 `recall: true`(회상)를 달았다. `chronicle.js` `firstSortie`(한 번도 출격 안 한 새 진행) · `beginFirstSortie`(옛 저장용 한 번 안내를 본 것으로) · `recallDue`(첫 승리 뒤 회상 차례). `main.js` `start`가 `firstSortie`면 카드 없이 L1(`startLevel(1, { quick })`), `afterStory`가 `recallDue`면 회상 뒤 다음 판 대신 마을로. 진 판 · 판 중 저장 뒤에는 마을부터(이어 하기). 저장 모양 · 해시는 그대로.
 - `main.js` · `chronicle.js` · `storyview.js` · `story.js`의 진입 및 장면 조건을 확인한다. `store.js`의 기존 저장 호환을 유지한다.
 - 초기 인연 축적과 L2 이후 선택형 마을 한 줄 교류를 먼저 구현한다. 1장 클리어 뒤 모닥불 및 나머지 보상은 단계 7에서 완성한다. 디자인 작업과 병합 후 실제 화면에 연결한다.
 - **화면**: `6a-U1`에서 첫 승리 뒤 회상에 기존 캠프 삽화를 활용하고, 첫 출격에는 좌우 조작과 게이트가 먼저 보이게 한다. 마을 한 줄 교류는 진행으로 열린 대사만 표시한다.
-- **엔진 지시서**: 6a-E2 → `work/6a-E2.md`(`village.js` · `bond.js`).
+- **화면**: 6a-U1에서 첫 승리의 버튼을 ‘회상 보고 마을로’로 바꿨다. 회상은 따뜻한 색과 표제로 표시하며, 첫 귀환에 시설 안내를 보여 준다. L2 뒤 마을에 온 동료는 건물 옆에서 만나고, 마을 소식과 동료 숙소에서 인연 진행을 확인한다. [390×844 검수 화면](art-concepts/story/README.md)
+- **한 것(6a-E2)**: `village.js`가 마을 알림과 하루 흐름을 묶고, `bond.js`가 인연 1~5단계 · 출격 점수 · 날짜로 정하는 광장 방문을 셈한다. `town.news`는 첫 알림 때 생긴다. 과거 대사는 본 장면 뒤에만 열린다. 글은 `story.js` `BOND_LINES` · `PLAZA_LINES`.
 - **끝**: 신규 저장에서 첫 입력으로 좌우 이동 가능, 첫 승리 뒤 프롤로그 한 번, 실패·재시작·기존 저장·판 중 이어하기 정상, 동료 편성 후 인연 축적, 스포일러 대사 차단. 기존 해시 및 저장 시험 통과. 코드 변경 시 실제 파일과 함수는 재확인한다.
 
 ### 3.7 단계 7 — 광장 · 모닥불 · 인연 · 꾸미기 · 만족도 · 파견(`STORY.md` 6.5~6.6 · 10.2~10.3)
@@ -231,7 +236,8 @@
 - 원정 유물 풀: 원정 선택 필드로 넣고, 같은 시드 짝 비교(`ENDGAME.md` 68절 방식)로 도달 구간이 흔들리지 않는지 본다.
 - v2.89.0(8-E2): `opt.dawn` → `s.endless.dawn`, `roster.RELIC_REGION`에 따라 새벽이 온 지역 유물을 먼저 낸다. 짝 비교 −1.42 ± 0.62보스(64시드)로 연결 보류.
 - **저장**: `quest`, `lab`.
-- **엔진 지시서**: 현장 의뢰 `work/8-E1.md` · 원정 유물 풀 `work/8-E2.md` · 연구소 `work/8-E3.md`. 새벽 지도 셈(`deco.dawnMap`)은 7-E1에서 먼저 만든다.
+- **엔진 지시서**: 현장 의뢰 `work/8-E1.md` · 원정 유물 풀 `work/8-E2.md` · 원정 유물 한 칸 보정 `work/8-E2b.md` · 연구소 `work/8-E3.md`. 새벽 지도 셈(`deco.dawnMap`)은 7-E1에서 먼저 만든다.
+- v2.90.0(8-E1): `quest.js` — 2회차 레벨마다 현장 의뢰(끝난 판의 `stats`로 판정) · 현장 노트 = 이룬 수 · 구조 +3 · 대장 인연 +2 · 비상에 게시판 멈춤. 측정 `tools/questcheck.mjs`.
 
 ### 3.9 단계 9 — 진보스 · 그날 밤의 색(`STORY.md` 10.5)
 

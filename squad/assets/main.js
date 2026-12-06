@@ -4,7 +4,7 @@ import {
   progress, radius, snapshot, restore, newEndless, endlessCoins, segInfo, upgCap, expectAt, petCoinMul,
   CARD, WEAPON, pickCard, offerOf, segKings, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
   RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, eggP, fxCan, flameOn,
-  nMax, fmtN, trimT, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollCards, rerollsOf, rerollNext, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, COMBO_HALF, bossPatsAt, LANES, SAW2, segMood, segBk,
+  nMax, fmtN, trimT, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollCards, rerollsOf, rerollNext, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, COMBO_HALF, bossPatsAt, LANES, SAW2, segMood, segBk, petsOf,
 } from './core.js';
 import { createRenderer, RELIC_COL, WTIER } from './render.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
@@ -25,6 +25,9 @@ import { createStoryView } from './storyview.js';
 import { recordRoll, firstSortie, beginFirstSortie, recallDue } from './chronicle.js';
 import { healSortie, recordSettle } from './guard.js';
 import { syncDefense } from './defense.js';
+import { onBoot, onBegin, onFinish, onEndless, townNews, newsText } from './village.js';
+import { plazaInfo, tapPlaza, bondInfo } from './bond.js';
+import { questInfo, notesInfo } from './quest.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
 import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
@@ -43,6 +46,7 @@ const scr = () => renderer.screen || renderer.view;
 probe();
 let data = load();
 syncDefense(data);   // 밤 행렬(단계 5 · 6): 수비대 결성 · 지나간 행렬 정리 · 감시탑을 지금 진행에 맞춘다(멱등)
+onBoot(data);   // 마을의 하루(village.js): 인연 단계 알림 맞추기(멱등)
 let lv = null;          // 지금 레벨(보정 끝난 것)
 let s = null;           // 시뮬레이션 상태
 let mode = 'boot';      // boot title levels hero upg set backup card play pick pause result (pick: 무한모드 보스 뒤 3택 1)
@@ -247,6 +251,7 @@ window.addEventListener('storage', (e) => {
   if (e.key !== 'squad.v1') return;
   data = load();
   syncDefense(data);
+  onBoot(data);
   applySettings();
   if (mode === 'title') renderTitle();
 });
@@ -457,7 +462,12 @@ function startAttract() {
 const townFlags = () => ({ petOpen: endlessOpen(), newHero: newlyEarned().length > 0, guardOpen: !!data.guard, guardDot: raidView.dot(data), fortDot: fortView.dot(data) });
 let upgOnly = '';   // 강화 화면이 보여 줄 칸: '' 모두 · start 훈련소 · fire 대장간 · coin 보급창 · ammo 무기고
 const UPG_TITLE = { '': '강화', start: '훈련소', fire: '대장간', coin: '보급창', ammo: '무기고' };
-const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding });
+const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onVisit: talkToVisitor });
+function talkToVisitor(id) {
+  const reply = tapPlaza(data, id);
+  if (reply.ok) { sfx.click(); save(data); renderTitle(); }
+  return reply;
+}
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
 function openHero() { sfx.click(); mode = 'hero'; heroPickFromCard = false; matesView.setView(data.deck.lead); renderHero(); show('scrHero'); armHistory(); }
 function openUpg(only = '') { sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
@@ -537,6 +547,7 @@ const matesView = createMatesView({
 const story = createStoryView({
   data: () => data, save: () => save(data), sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
+  onFirstRecall: () => { if (mode === 'title') townView.showFirstReturn(); },
 });
 /* 밤 행렬(raidview.js — 단계 5): 비상 띠 · 방어 시트 · 수비대 막사 · 방어전 결과. 셈은 guard.js, 판은 core.newRaid */
 const raidView = createRaidView({
@@ -562,13 +573,23 @@ function newlyEarned() {
 const modalOpen = () => !$('scrJoin').hidden || !$('scrNotice').hidden || story.isOpen();
 let joinAfter = null;   // 결과 화면에서 띄웠을 때: 닫은 뒤 이어서 할 일
 let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어에게 한 번
+/* 장면과 합류 안내 뒤에 마을 소식을 한 번에 하나 꺼낸다. */
+function showTownNews() {
+  if (!data.town.news?.length) return false;
+  const tn = townNews(data, 1);
+  if (!tn.length) return false;
+  save(data);
+  const t = newsText(tn[0]);
+  if (t) townView.showNews(t);
+  return !!t;
+}
 function nextJoinNotice() {
   if (mode !== 'title' || modalOpen()) return;
   // 이야기(단계 2): 처음 실행의 프롤로그 · 결과 화면 뒤에 못 본 장면(합류 · 새벽 · 장 끝)을 먼저 — 대장 합류 안내는 그 뒤에
   const again = () => { renderTitle(); setTimeout(nextJoinNotice, 300); };
   if (story.playFirst(again) || story.playAfter(again)) return;
   const id = newlyEarned()[0];
-  if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote()) maybeNudge(); return; }
+  if (!id) { if (!pendingEnding() && !showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge(); return; }
   openJoin(id);
 }
 /* 규칙(SIM)이 바뀔 때마다 기존 플레이어에게 그 사이 바뀐 것만 한 번 알린다. 키 = 그 규칙이 들어온 SIM */
@@ -1193,9 +1214,11 @@ function startLevel(L, opts = {}) {
   activeId = null;
   const token = ++startToken;
   if (opts.quick) {
+    const first = L === 1 && runCycle === 1 && firstSortie(data);
     sfx.click();
     prepareRun(L);
     begin(L);
+    if (first) return;
     const g = starGoals(par, lv);
     const bits = [`레벨 ${L}`];
     if (tg.label) bits.push(tg.label + (tg.coinMul > 1 ? ` 코인 ${mulText(tg.coinMul)}` : ''));
@@ -1817,6 +1840,7 @@ function settleEndless(st, id) {
     data.stats.heroUses += st.stats.heroUses;
     data.stats.spUp += st.stats.spUp | 0;
     data.stats.flips += st.stats.flips | 0;
+    onEndless(data, { mode: 'endless', won: false, cycle: 0, L: 0, stars: 0, prevStars: 0, lead: st.hero ? st.hero.id : '', sup: petsOf(st).map((p) => p.id), paid: true, s: st });   // 마을의 하루(village.js)
   }
   data.lastRunId = id;
   save(data);
@@ -2443,7 +2467,7 @@ function begin(L) {
     toast([c ? `보급품 −${c.toLocaleString()}코인` : '', run.sup.relicFree ? `시작 유물 무료(남은 ${relicTix()}번)` : ''].filter(Boolean).join(' · '), 1800);
   }
   data.plays++;
-  if (!isRaid()) { bumpDay(data); healSortie(data); }   // 출격 1번 = 마을의 하루 · 다친 수비대가 한 출격만큼 낫는다(방어전은 그 밤의 일)
+  if (!isRaid()) { bumpDay(data); healSortie(data); onBegin(data, run); }   // 출격 1번 = 마을의 하루 · 다친 수비대가 한 출격만큼 낫는다(방어전은 그 밤의 일)
   save(data);
   // 카드가 떠 있는 동안 다른 앱으로 갔으면 멈춘 채로 시작
   if (blurred || document.hidden) pause();
@@ -3386,6 +3410,7 @@ function finish() {
   const newMates = joinByProgress(data).filter((id) => !HERO_IDS.includes(id));   // 옛 영웅 셋은 '새 대장 합류' 줄로   // 단계 3: 동료 아홉의 합류(Lv1 · 1성). 고개 길 여섯의 합류 장면은 결과 화면 뒤에 나온다(story.playAfter — 단계 2)
   data.pets.slots = Math.max(data.pets.slots | 0, slotFloor(data));
   syncDefense(data);   // 새 경보(L5k가 열림) · 수비대 결성 · 지나간 행렬   // 2회차 장 끝에 열리는 지원 칸(먼저 닿는 쪽 — 코인으로 산 칸은 그대로)
+  onFinish(data, { mode: 'campaign', won, cycle: cyc, L, stars, prevStars, lead: s.hero ? s.hero.id : '', sup: petsOf(s).map((p) => p.id), paid, s });   // 마을의 하루(village.js): 함께 출격한 인연 · 단계 알림
   if (!data.deck.lead) setLead(data, LEAD_IDS.find((id) => ownedHero(id)) || '');
   const joined = HERO_IDS.filter((id) => ownedHero(id) && !before.has(id));
   // 모은 별로 새로 열린 탄종(한 번만 알린다)
@@ -3461,9 +3486,10 @@ function finish() {
   }
   // 회차의 마지막 레벨(L60)을 깼으면: 엔딩(처음 한 번) → 다음 회차
   const lastWin = won && L >= CYCLE_LEVELS;
-  $('resPrimary').textContent = lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : `${cycName(cyc + 1)}로`) : won ? '다음 레벨' : '다시 도전';
+  const firstRecall = won && recallDue(data);
+  $('resPrimary').textContent = firstRecall ? '회상 보고 마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : `${cycName(cyc + 1)}로`) : won ? '다음 레벨' : '다시 도전';
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
-  const replay = won && stars < 3;
+  const replay = won && stars < 3 && !firstRecall;
   $('resReplay').hidden = !replay;
   if (replay) {
     const goal = stars >= 2 ? g.three : g.two;
@@ -4106,6 +4132,7 @@ window.__squad = {
   get hitbox() { return renderer.hitbox; }, set hitbox(v) { renderer.setHitbox(v); },
   get info() { return renderer.info; },   // 렌더러 상태(그리는 시간·늦은 굽기 수·아틀라스 페이지·들고 있는 지역 그림 등)
   prepBiome: (id) => renderer.prepBiome(id),   // 그 지역 그림을 쉬는 틈에 굽는다(오래 안 간 지역은 비운다 — 시험용)
+  village: { plaza: () => plazaInfo(data), tap: talkToVisitor, tapPlaza: (id) => { const r = tapPlaza(data, id); save(data); return r; }, bond: (id) => bondInfo(data, id), quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data) },
 };
 if (hitboxParam) renderer.setHitbox(true);
 
