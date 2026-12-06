@@ -22,7 +22,7 @@
 
 | ID | 할 일 | 역할 | 선행 | 상태 | PR |
 |---|---|---|---|---|---|
-| X-E2 | 1차 점검 · `PLAN.md` 정리 · `PLAN-ARCHIVE.md` · 2차 작업지시서 일곱(`work/README.md`) · `ENGINE.md` 갱신 · `RULES.md`에서 되돌려진 두 줄 되살림 | 엔진 | — | 완료 | |
+| X-E2 | 1차 점검 · `PLAN.md` 정리 · `PLAN-ARCHIVE.md` · 2차 작업지시서 일곱(`work/README.md`) · `ENGINE.md` 갱신 · `RULES.md`에서 되돌려진 두 줄 되살림 · 코드가 아닌 일의 ChatGPT 프롬프트(`work/GPT.md`) | 엔진 | — | 완료 | [#78](https://github.com/Ssuuks/Webpages/pull/78) |
 | 7-E4 | 인연 · 알림 이음새. ① 읽기 함수가 저장을 안 바꾸게(`peekBond`) ② 인연 단계 기준을 알린 단계 하나로 ③ 광장 · 모닥불 뒤 바로 알림 ④ 알림 16개 · `newsLeft` ⑤ 잠긴 건물에 꾸미기 칸 없음(`placeOpen`) ⑥ 장 끝 띠에 파견 · 연구소 ⑦ 꾸미기 · 파견 점 — `work/7-E4.md` | 엔진 | — | 대기 | |
 | 7-E3 | 침식 흔적 대상을 생활 시설 · 꾸미기 상점 · 의뢰 게시판으로 넓히기(새 칸 `fort.mark`) — `work/7-E3.md` | 엔진 | 7-E4 | 대기 | |
 | 6-E2 | 방어 값 더 내주기: 다음 행렬까지 남은 레벨(`raidNext`) · 정찰 우두머리 패턴(`raidScout`) · 명부 '수비대' 장(`recList`) — `work/6-E2.md` | 엔진 | 7-E3 | 대기 | |
