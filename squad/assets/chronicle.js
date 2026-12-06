@@ -145,4 +145,76 @@ export function cardLine(cycle, L) {
 /* ---------- 지난 이야기 ---------- */
 /* 모든 장면(보상 띠 빼고)과 지금 열려 있나 — 본 것이거나 때가 지났다. 본부 '지난 이야기'가 읽는다 */
 export function pastList(d) {
-  return SCENES.filter((sc) => sc.kind !== 'band').map((sc) => ({ sc, open: isSeen(d, sc
+  return SCENES.filter((sc) => sc.kind !== 'band').map((sc) => ({ sc, open: isSeen(d, sc.id) || sceneReached(d, sc.when) }));
+}
+
+/* ---------- 주민 명부 ---------- */
+/* 레벨 첫 클리어에 '그 레벨을 처음 깬 대장'을 적는다(회차마다). 3회차부터는 새 주민이 없다 */
+export function recordRoll(d, cycle, L, leadId) {
+  if (cycle < 1 || cycle > STORY_CYCLES || L < 1 || L > CYCLE_LEVELS) return;
+  const P = prog(d, cycle);
+  const R = P.roll || (P.roll = {});
+  if (!R[L]) R[L] = MATES[leadId] ? leadId : 'mungchi';
+}
+
+/* 시드 */
+function hash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const POOL = [...ROLL.names.map((name) => ({ name, anon: false })), ...ROLL.nicks.map((name) => ({ name, anon: true }))];
+const permCache = {};
+/* 회차마다 이름이 겹치지 않게 섞은 순서(한 회차 60레벨 < 80) */
+function permOf(cycle) {
+  if (permCache[cycle]) return permCache[cycle];
+  const r = rng(hash(`roll|perm|${cycle}`));
+  const a = POOL.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return (permCache[cycle] = a);
+}
+const JOB_IDS = Object.keys(ROLL.jobs);
+const BIOME_KEYS = BIOMES.map((b) => b.id);
+const pick = (arr, r) => arr[Math.floor(r() * arr.length) % arr.length];
+
+/* 회차 c의 레벨 L에서 깨운 이름 있는 주민(깬 적이 없으면 null).
+   { cycle, L, name, anon(이름 모름 + 별명), place, state, way, job, line, lead(그 판의 대장 id), old(옛 저장 — 뭉치로 쳤다) } */
+export function rollOf(d, cycle, L) {
+  if (cycle < 1 || cycle > STORY_CYCLES || L < 1 || L > CYCLE_LEVELS) return null;
+  const P = cycle <= 1 ? d : d.cyc && d.cyc[cycle];
+  if (!P) return null;
+  if (!((P.stars && (P.stars[L] | 0) > 0) || (P.maxL | 0) > L)) return null;
+  const rec = P.roll && P.roll[L];
+  const lead = rec && MATES[rec] ? rec : 'mungchi';
+  const biome = BIOME_KEYS[Math.floor((L - 1) / 10) % BIOME_KEYS.length];
+  const r = rng(hash(`roll|${cycle}|${L}`));
+  const who = permOf(cycle)[L - 1];
+  const tag = levelTag(L).tag;
+  const high = tag === 'hard' || tag === 'super';
+  const way = tag === 'super' ? ROLL.way.super : ROLL.way[(MATES[lead] || MATES.mungchi).kind];
+  return {
+    cycle, L, name: who.name, anon: who.anon,
+    place: pick(ROLL.places[biome], r),
+    state: high ? ROLL.state.high : ROLL.state.low,
+    way,
+    job: ROLL.jobs[pick(JOB_IDS, r)],
+    line: pick(ROLL.lines[biome], r),
+    lead, old: !rec,
+  };
+}
+/* 회차 c의 이름 있는 주민 모두(레벨 순서) */
+export function rollList(d, cycle) {
+  const out = [];
+  for (let L = 1; L <= CYCLE_LEVELS; L++) { const x = rollOf(d, cycle, L); if (x) out.push(x); }
+  return out;
+}
