@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 30002)
+Total output lines: 1020
+
 /* 영웅·특수병과 명단 — 이름·소개·수치를 한곳에 둔다(시뮬레이션·화면·테스트가 함께 읽는다). DOM 없음. */
 
 /* 특수병과: 판 안에서만 얻는다(철창 구출, 금색 게이트). 분대에 최대 3명, 병과마다 1명.
@@ -490,6 +493,8 @@ export const RELICS = {
 export const RELIC_TRIBE = { build: '빌드', grow: '성장', boss: '보스', land: '지형', luck: '운', live: '생존', rule: '규칙' };
 /* 77절(68.4): 개편 판의 새 판에 안 나오는 유물 — 병력만 주거나(지워진다 — 68.1) 고르기 · 다시 뽑기를 더 주는 것, 그리고 자리를 넘긴 것(부활 서약 → 근위대 · 폭약 배낭 → 화약 전문가) */
 export const RELIC_CUT = ['ladder', 'loot', 'dice', 'compass', 'megaphone', 'scope', 'lucky', 'coil', 'drum', 'manual', 'pledge', 'charge'];
+/* 8-E2(STORY.md 8.1): 원정 유물의 지역(BIOMES 차례) — 그 지역에 새벽을 가져온 바퀴에 먼저 나온다 */
+export const RELIC_REGION = { boots: 0, hoard: 0, cryo: 1, ward: 1, powder: 2, ap: 2, resonator: 3, pouch: 3, guard: 4, fourth: 5 };
 export const RELIC_IDS = Object.keys(RELICS);
 
 /* 적 변이(ENDGAME.md 18.6 — 빌드 개편 판의 무한모드): 대왕(6구간마다)을 잡으면 다음 바퀴의 변이가 무작위로 정해지고 바로 알려진다. 판 끝까지 쌓인다.
@@ -558,7 +563,7 @@ export const BUILD = {
   curse: { p: 0.18, mul: 1.25, more: 2, from: 2 },   // 위험한 계약: from번째 보스 뒤부터 p 확률로 한 장 — 다음 구간 위협 ×mul, 대신 카드 more장 더
   relicMax: 5,          // 한 판 유물 수(예전 3)
   relicFrom: 3,         // 이 구간부터 정예·대왕 보스 뒤에 유물(예전 6 — 대왕만)
-  pouch: 3,             // 넓은 탄낭의 슬롯 — 58절: 4 → 3(탄 효과 둘이 곱으로 더 붙어 다른 유물보다 훨씬 셌다)   // 예전 3 — 증원 카드가 없어 대신 쪽도 없다
+ …2 tokens truncated…3,             // 넓은 탄낭의 슬롯 — 58절: 4 → 3(탄 효과 둘이 곱으로 더 붙어 다른 유물보다 훨씬 셌다)   // 예전 3 — 증원 카드가 없어 대신 쪽도 없다
   // 특수병 위력(쉽게 쓰러지는 만큼 세게): dmg 배수 × (1 + lv·(레벨 − 1)). 의무병은 레벨마다 좀비·보스에게 잃는 병사 ÷(1 + med·레벨), 회복 +50%
   sp: { sniper: { dmg: 2.2, lv: 0.45 },   // 74절(66.3): 규칙 5(저격에 탄 효과)로 저격 몫이 커져 3 → 2.2
    // 56절: 0.72 → 0.45(사람 판 v2.45.0 — 저격수 Lv16이 피해 32%, 예전 판 67% · 늦은 보스전 1~3초. 레벨마다 로켓 0.062 · 화염 0.31보다 훨씬 가팔랐다. 봇 저격 빌드 12.3 → 11.9(0.3) — 봇은 손실로 끝나 거의 그대로)
