@@ -14,13 +14,13 @@ export const TARGET = 0.78, BAND = [0.7, 0.85];
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 
 /* 워커 일감: 표 t로 행렬 (c, k)를 seeds[0]부터 count판 — { won, t[], bossT[], fin[] } */
-export function raidRuns(t, c, k, seed0, count, bot = 'sloppy0.1') {
+export function raidRuns(t, c, k, seed0, count, bot = 'sloppy0.1', fixedFront = false) {
   C.useRaid(t);
   const lv = C.buildRaid(k, c);
   const row = C.raidRow(c, k);
   const out = { won: 0, n: 0, t: [], bossT: [], left: [], arr: [] };
   for (let i = 0; i < count; i++) {
-    const s = C.newRaid({ k, c, n: row.n, gun: row.gun, armor: row.armor, units: row.units, lead: { id: 'mungchi' } });
+    const s = C.newRaid({ k, c, n: row.n, gun: row.gun, armor: row.armor, units: row.units, lead: { id: 'mungchi' }, fixedFront });
     const r = play(lv, makeBot(bot, seed0 + i), {}, { state: s, max: Math.ceil((lv.arenaZ / lv.speed + 60) / C.DT) });
     out.n++;
     if (r.won) { out.won++; out.t.push(r.t); out.bossT.push(r.bossT); out.left.push(r.fin / row.n); }
@@ -39,6 +39,19 @@ async function measure(pool, W, t, c, k, n, seed0) {
 }
 
 async function main() {
+  if (process.argv.includes('--fixed-front')) {
+    // Read-only comparison on independent seeds. Never overwrite the legacy table.
+    const n = +arg('n', 20), cycles = +arg('cycles', 3);
+    const only = new Set(String(arg('only', '')).split(',').filter(Boolean));
+    for (let c = 1; c <= cycles; c++) for (let k = 1; k <= C.RAID.n; k++) {
+      if (only.size && !only.has(`${c}:${k}`)) continue;
+      for (const fixed of [false, true]) {
+        const m = raidRuns(RAID_TABLE, c, k, 777777, n, 'sloppy0.1', fixed);
+        console.log(JSON.stringify({ c, k, fixedFront: fixed, n: m.n, win: m.won / m.n, medianSeconds: m.t.length ? median(m.t) : null, medianSurvival: m.left.length ? median(m.left) : null }));
+      }
+    }
+    return;
+  }
   const N = +arg('n', 200), CY = +arg('cycles', 3), W = +arg('workers', 4);
   const base = baseGuards(CY);
   const pool = makePool(W);
