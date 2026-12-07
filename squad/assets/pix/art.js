@@ -631,11 +631,11 @@ export const SHEETS = {
 
   saw: { pal: SAW_PAL, frames: [0, 1, 2, 3].map(sawOps), lod: [1, 0.75, 0.5] },
 
-  cactus: { pal: PROP_PAL, frames: [['...cc...', '..cCcc..', '..cccc.c', 'c.cdcc.c', 'c.cccc.c', 'cccccccc', '..cccc..', '..cCcc..', '..cccd..', '..cccc..']], lod: [1, 0.75, 0.5] },
-  rock: { pal: PROP_PAL, frames: [['..rrrr..', '.rRRrrr.', 'rRrrrrrr', 'rrrrrrrQ', 'rrrrrQQQ']], lod: [1, 0.75, 0.5] },
-  barrel: { pal: PROP_PAL, frames: [['.oooo.', 'oOOOOo', 'qqqqqq', 'oOOOOo', 'oooooo', 'qqqqqq', 'oooooo']], lod: [1, 0.75, 0.5] },
-  sign: { pal: PROP_PAL, frames: [['...y...', '..yyy..', '.yyKyy.', 'yyyKyyy', '.yyyyy.', '..yKy..', '...y...', '...g...', '...g...', '...g...', '...g...']], lod: [1, 0.75, 0.5] },
-  bush: { pal: PROP_PAL, frames: [['.t..t.t.', '..tt.t..', 't.tttt.t', '.tt..tt.', '..tttt..']], lod: [1, 0.75, 0.5] },
+  cactus: { pal: PROP_PAL, frames: [["........","..cCCd..","..dccd..","ccdCcddd","cccCcdcd","dcdCcdcd","dccCcdcd",".ddccdd.","..dcdd..","..dddd.."]], lod: [1, 0.75, 0.5] },
+  rock: { pal: PROP_PAL, frames: [["........","........",".rRrQ...","QQrQQrr.","QQQQQQQQ"]], lod: [1, 0.75, 0.5] },
+  barrel: { pal: PROP_PAL, frames: [["oqqqqq","qoqqqq","qooqqq","qoqqqq","qoooqq","qqqqqq","qoqqqq"]], lod: [1, 0.75, 0.5] },
+  sign: { pal: PROP_PAL, frames: [["...y...","..yyy..",".yyKyy.","yyyKyyy",".yyyyy.","..yKy..","...y...","...g...","...g...","...g...","...g..."]], lod: [1, 0.75, 0.5] },
+  bush: { pal: PROP_PAL, frames: [["........","...B.b..",".BbBBBb.","BbBBbBbb",".bbbbbb."]], lod: [1, 0.75, 0.5] },
   pine: { pal: PROP_PAL, frames: [['...W...', '..WGW..', '..GGG..', '.WGGGW.', '.GGHGG.', 'WGGGGGW', 'GGHGGHG', '.GGGGG.', '...t...', '...t...']], lod: [1, 0.75, 0.5] },
   pine2: { pal: PROP_PAL, frames: [['..W..', '.WGW.', '.GGG.', 'WGHGW', 'GGGGG', '..t..', '..t..']], lod: [1, 0.75, 0.5] },
   snowman: { pal: PROP_PAL, frames: [['..ttt..', '..ttt..', '.ttttt.', '.WWWWW.', 'WWKWKWW', 'WWWeWWW', '.WWWWW.', 'eeeeeee', 'WWWKWWs', 'WWWWWWs', 'WWWKWWs', '.WWWWs.']], lod: [1, 0.75, 0.5] },
