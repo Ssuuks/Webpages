@@ -1,0 +1,116 @@
+{
+  "id": "A59",
+  "date": "2026-12-07",
+  "status": "NO-NEW-ART",
+  "newArtCount": 0,
+  "baseCommit": "603b4a8c584b2ae92236abeb1651e5a8b78e3264",
+  "comparedCandidateCommit": "ea6a2e8525c4af18c9c0892cefe333259ab5cc4c",
+  "preserved": [
+    {
+      "path": "squad/assets/pix/art.js",
+      "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/pix/bosses.js",
+      "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/pix/pets.js",
+      "sha": "ec3a357a05dc51e5422bec3e19996621659c0a8f",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/pix/raster.js",
+      "sha": "2b6896f964c62a54fb973c607026a25177b043d1",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/render.js",
+      "sha": "35f2b8ffcf558af96cefca4effcd3766cbe05b6e",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/portraits.webp",
+      "sha": "ec88e32e23442c1736ae89070edb719b980de1a9",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/scene-gates.webp",
+      "sha": "86d0dec6cc6bed4c982370d9459ff3c00ac74287",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/scene-steel.webp",
+      "sha": "dd871926d469610f1647a20cb3cf41d607669f79",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/scene-stone.webp",
+      "sha": "ebabacef22263b6e8abc471e9939522e44f5d65c",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/scene-tent.webp",
+      "sha": "f64e234816ec702ed49028ab43985808885a9300",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/scene-wood.webp",
+      "sha": "740e39bb8fb0a0f3d1ff6bf7e0500bee97a689b0",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/story-camp.webp",
+      "sha": "0dc8eeba165f50d92f9de81d0da304f0071fbc8e",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/story-campfire.webp",
+      "sha": "2ef98893bed2e04329b1f7aa4a555a5e23acbcaa",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/story-dawn.webp",
+      "sha": "ab471ad2131fb4485b88765ca909c343779a316c",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/story-festival.webp",
+      "sha": "4381d6581dc4791c789ba8f37c095c067cc236c2",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/story-mask.webp",
+      "sha": "b784c5a416444f48387ba7633e441f343f9e8d52",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/story-procession.webp",
+      "sha": "2610bdffd8969b2c639d519a898979eabcb8fd18",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/town/town-cast.webp",
+      "sha": "480ed85cb17f8922c1c955bb826b2dc2c7e4353a",
+      "unchanged": true
+    },
+    {
+      "path": "squad/assets/view.js",
+      "sha": "324161ade099363336f4c8764f2e626e3f9befcf",
+      "unchanged": true
+    }
+  ],
+  "allRuntimeAssetBlobCount": 75,
+  "runtimeAssetChanges": [],
+  "checks": {
+    "parade": "boss_parade identifier in bosses.js; unchanged",
+    "crowns": "BOSS_CROWN metadata and render usage unchanged",
+    "petEgg": "PET_SHEETS.pet_egg and renderer usage unchanged",
+    "gateNumbers": "art/raster/render code blobs unchanged; direct visual check not performed",
+    "townAndStory": "All listed scene/story/portrait/SD image hashes unchanged"
+  },
+  "limits": "Hash preservation and code-symbol review only. No direct in-game screen verification of parade, crowns, gate digits, existing town/story assets. No new artwork requested. Any actual screen defect should become separate proposed task.",
+  "runtimeAdoption": false
+}

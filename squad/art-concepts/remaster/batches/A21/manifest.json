@@ -1,0 +1,125 @@
+{
+  "id": "A21",
+  "date": "2026-12-07",
+  "status": "NO-NEW-ART",
+  "newArtCount": 0,
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-source-v01.png",
+    "sha": "8a4510c50e5ce82143e285f78dd0ab63e563d5dd",
+    "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+  },
+  "selected": [
+    {
+      "scale": 1,
+      "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-size-test-18x18-v01.png",
+      "sha": "b470040cf4e803b12511d61746ddbb6040c7780e"
+    },
+    {
+      "scale": 2,
+      "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-density2x-test-v01.png",
+      "sha": "bfd476e3f12131a030ee8e75973d464531223bc4"
+    }
+  ],
+  "cell": [
+    18,
+    18
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "frames": 6,
+  "checks": {
+    "oneXAndTwoXVisual": true,
+    "twoXAlpha": [
+      0,
+      255
+    ],
+    "twoXBounds": [
+      [
+        5,
+        1,
+        29,
+        35
+      ],
+      [
+        5,
+        1,
+        30,
+        35
+      ],
+      [
+        5,
+        1,
+        30,
+        35
+      ],
+      [
+        5,
+        0,
+        30,
+        35
+      ],
+      [
+        5,
+        1,
+        29,
+        35
+      ],
+      [
+        5,
+        1,
+        29,
+        35
+      ]
+    ],
+    "footline": 35,
+    "allFramesNonempty": true
+  },
+  "decision": "Both v01/v02 1x/2x viewed; select v01 for larger readable silhouette and gold insignia. v02 retained as alternate. Runtime muzzle alignment separate.",
+  "runtimeAdoption": false,
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+  "alternate": {
+    "oneX": "sq10-size-test-v02.png",
+    "twoX": "sq10-density2x-test-v02.png",
+    "sha2x": "2396f2332968e48d86a39845b9c5922fc9bc7b75",
+    "twoXBounds": [
+      [
+        6,
+        1,
+        28,
+        35
+      ],
+      [
+        6,
+        1,
+        28,
+        35
+      ],
+      [
+        6,
+        0,
+        28,
+        35
+      ],
+      [
+        6,
+        1,
+        29,
+        35
+      ],
+      [
+        6,
+        1,
+        28,
+        35
+      ],
+      [
+        6,
+        1,
+        28,
+        35
+      ]
+    ]
+  }
+}

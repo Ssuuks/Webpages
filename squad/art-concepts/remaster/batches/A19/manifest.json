@@ -1,0 +1,136 @@
+{
+  "id": "A19",
+  "date": "2026-12-07",
+  "status": "CANDIDATE-DONE",
+  "sourcePolicy": "Reuse actual v13 individual prop crops; no generator",
+  "files": [
+    {
+      "kind": "cactus",
+      "source": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/cactus-crop-v04.png",
+      "sourceSha": "1836f64a6df059bf5ad70f9436d72e40af0aa20a",
+      "name": "cactus-64-v01.png",
+      "sha": "37b11d67aee8adca5d17c083166d30f6710300ef",
+      "bounds": [
+        8,
+        4,
+        55,
+        59
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "kind": "rock",
+      "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/rock-pile-crop-alpha-candidate-v03.png",
+      "sourceSha": "d815dda81175bfaac36ebe81f9e06e174254f048",
+      "name": "rock-64-v01.png",
+      "sha": "891e8dc5c5a03296d7b7781ea9a365b58bb1e24c",
+      "bounds": [
+        4,
+        37,
+        59,
+        59
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "kind": "barrel",
+      "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/barrel-crop-alpha-candidate-v03.png",
+      "sourceSha": "a6aeb0cdeafb282374f78c1bb3b53912b37c058c",
+      "name": "barrel-64-v01.png",
+      "sha": "71be96ed3e8361578f9152e9d6e89e0a6c49f755",
+      "bounds": [
+        9,
+        4,
+        54,
+        59
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "kind": "sign",
+      "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/sign-crop-alpha-candidate-v03.png",
+      "sourceSha": "dd5613e25dfdba3d1d24a2f43578ae42bcbbd448",
+      "name": "sign-64-v01.png",
+      "sha": "a49552cd45279be288135b4e21566b411b2ed21f",
+      "bounds": [
+        15,
+        4,
+        48,
+        59
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "kind": "bush",
+      "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/dry-grass-crop-alpha-candidate-v03.png",
+      "sourceSha": "3577f5d81f39b3d1f894afac6c7c25858f0e1f7e",
+      "name": "bush-64-v01.png",
+      "sha": "90690bea2c86756db825ccce7b7020c4c8d72f84",
+      "bounds": [
+        4,
+        30,
+        58,
+        59
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    }
+  ],
+  "checks": "All five actual PNGs viewed, fixed footline, nearest-neighbor resize, alpha threshold. Decoration barrel slightly muted (not explosive drum); sign remains decorative; no added nine unapproved props.",
+  "limits": "Actual renderer world-size and gameplay/obstacle differentiation remain separate UX gate.",
+  "runtimeAdoption": false
+}

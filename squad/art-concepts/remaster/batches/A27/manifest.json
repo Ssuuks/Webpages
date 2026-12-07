@@ -1,0 +1,82 @@
+{
+  "id": "A27",
+  "date": "2026-12-07",
+  "status": "NO-NEW-ART",
+  "newArtCount": 0,
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-source-v01.png",
+    "sha": "1b975b532b2ca823070963b4be2ebb06edaf29df",
+    "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+  },
+  "selected": [
+    {
+      "scale": 1,
+      "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-size-test-14x15-v01.png",
+      "sha": "4454deffcee3ea2a2bbf7c8475c70db46df4879c"
+    },
+    {
+      "scale": 2,
+      "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+      "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+    }
+  ],
+  "cell": [
+    14,
+    15
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "frames": 6,
+  "checks": {
+    "oneXAndTwoXVisual": true,
+    "twoXAlpha": [
+      0,
+      255
+    ],
+    "twoXBounds": [
+      [
+        6,
+        2,
+        21,
+        29
+      ],
+      [
+        6,
+        2,
+        21,
+        29
+      ],
+      [
+        6,
+        3,
+        21,
+        29
+      ],
+      [
+        5,
+        1,
+        21,
+        29
+      ],
+      [
+        3,
+        2,
+        23,
+        29
+      ],
+      [
+        2,
+        0,
+        24,
+        29
+      ]
+    ],
+    "footline": 29,
+    "allFramesNonempty": true
+  },
+  "decision": "Green skin/purple clothes, front-facing, 6 poses; retain engine hit/flash/LOD.",
+  "runtimeAdoption": false,
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+}

@@ -1,0 +1,82 @@
+{
+  "id": "A25",
+  "date": "2026-12-07",
+  "status": "NO-NEW-ART",
+  "newArtCount": 0,
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-source-v01.png",
+    "sha": "33b1b25a6c9fbd3f2ba4b6ab2a5a77e64090ae0d",
+    "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+  },
+  "selected": [
+    {
+      "scale": 1,
+      "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-size-test-v01.png",
+      "sha": "81393625ccc3589c3c36241cf260e700f83178fb"
+    },
+    {
+      "scale": 2,
+      "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-density2x-test-v01.png",
+      "sha": "cbaf32d76da0d374fbae54fa28ad901ff6180680"
+    }
+  ],
+  "cell": [
+    14,
+    14
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "frames": 6,
+  "checks": {
+    "oneXAndTwoXVisual": true,
+    "twoXAlpha": [
+      0,
+      255
+    ],
+    "twoXBounds": [
+      [
+        5,
+        0,
+        22,
+        27
+      ],
+      [
+        5,
+        0,
+        22,
+        27
+      ],
+      [
+        5,
+        0,
+        22,
+        27
+      ],
+      [
+        5,
+        0,
+        22,
+        27
+      ],
+      [
+        5,
+        0,
+        22,
+        27
+      ],
+      [
+        5,
+        0,
+        22,
+        27
+      ]
+    ],
+    "footline": 27,
+    "allFramesNonempty": true
+  },
+  "decision": "Olive cap and long rifle from source; slender barrel subtle at 1x, acceptable first pass; muzzle anchor remains runtime check.",
+  "runtimeAdoption": false,
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+}

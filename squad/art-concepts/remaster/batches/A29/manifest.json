@@ -1,0 +1,48 @@
+{
+  "id": "A29",
+  "date": "2026-12-07",
+  "status": "CANDIDATE-DONE",
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/enemies/spit/spit-density2x-test-v01.png",
+    "sha": "17314b56eeae2695835c6172922fda1a1b1ddb81"
+  },
+  "cleanGrid": {
+    "path": "squad/art-concepts/remaster/v13/enemies/spit/spit-clean-grid-v01.png",
+    "sha": "150414c9ad3fd3b8f77cb46659d61f1cd875ee12",
+    "verified": "actual image: projectile baked into fifth pose"
+  },
+  "files": [
+    {
+      "name": "spit-5f-projectile-separated-v01.png",
+      "sha": "999f80798794e3838202aed0be8ab29f82bb5569",
+      "dimensions": [
+        84,
+        60
+      ]
+    }
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "cell": [
+    28,
+    30
+  ],
+  "logical": [
+    12,
+    13
+  ],
+  "mapping": [
+    "0",
+    "1",
+    "2",
+    "3 prefire",
+    "4 fire (projectile removed)",
+    null
+  ],
+  "method": "Reuse first four poses; restore occluded body region of frame 4 from prior prefire pose, retain closed-eye attack expression and arms. Keep separate runtime projectile.",
+  "checks": "Actual edited 2x raster and 1x reduction viewed; source binary alpha maintained. Fifth pose restored from previous pose, sixth unused cell transparent.",
+  "limits": "Actual runtime projectile/telegraph timing and LOD not tested.",
+  "runtimeAdoption": false
+}

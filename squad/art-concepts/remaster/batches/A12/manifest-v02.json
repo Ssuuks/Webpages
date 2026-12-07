@@ -1,0 +1,126 @@
+{
+  "id": "A12",
+  "date": "2026-12-07",
+  "status": "PARTIAL",
+  "scope": "13 candidate poses, 0–12 only; final two cells intentionally transparent",
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/heroines/hero_sprite/hero_sprite-rear-clean-test-v11.png",
+    "sha": "3dbf9d443007dde84e0dc41d3236dfaa4d5fca6d",
+    "usage": "Actual decoded source pixels, source identity reviewed visually; not image generation"
+  },
+  "references": [
+    "squad/assets/pix/heroines.js",
+    "squad/lore/CHARACTERS.md",
+    "squad/assets/town/town-cast.webp",
+    "squad/assets/town/portraits.webp"
+  ],
+  "files": [
+    {
+      "name": "hero-sprite-13f-v01.png",
+      "sha": "c18c6b205021260ea4fbdf9d8ac258c9cc516ce5",
+      "dimensions": [
+        360,
+        264
+      ]
+    },
+    {
+      "name": "hero-sprite-walk-preview-v02.gif",
+      "sha": "70f03ff985f39821d036100566a50da4785e577b",
+      "dimensions": [
+        72,
+        88
+      ]
+    }
+  ],
+  "cell": [
+    72,
+    88
+  ],
+  "logical": [
+    16,
+    20
+  ],
+  "outlined": [
+    18,
+    22
+  ],
+  "grid": [
+    5,
+    3
+  ],
+  "mapping": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "flap0",
+    "flap1",
+    "flap2",
+    "flap3",
+    "idle0",
+    "idle1",
+    "KO",
+    "skill0",
+    "skill1",
+    null,
+    null
+  ],
+  "method": "Normalize actual rear master; derive alternate gait, flap, idle, prone and character-specific equipment overlay for skills.",
+  "checks": {
+    "actualRasterViewed": true,
+    "alpha": "binary transparent",
+    "allCandidateFeetBottom": 83,
+    "walkDiffPixels": [
+      1710,
+      1719,
+      1734,
+      1725
+    ],
+    "emptyCells": [
+      13,
+      14
+    ],
+    "gif": {
+      "frames": 4,
+      "delaysMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "changedPixelsToNext": [
+        1624,
+        1637,
+        1654,
+        1641
+      ],
+      "decoded": true,
+      "existingPreviewReused": false
+    },
+    "raster1xViewed": true,
+    "gitSheetReadback": true,
+    "opaquePixelCounts": [
+      1906,
+      1937,
+      1885,
+      1919,
+      1915,
+      1945,
+      1889,
+      1925,
+      1950,
+      1983,
+      677,
+      2568,
+      2491,
+      0,
+      0
+    ]
+  },
+  "limitations": [
+    "13/14 look and blink not produced, retain existing runtime code fallback.",
+    "KO is simplified rotated/compressed pose; skill props are first-pass overlays and arm anatomy/occlusion require visual review. Do not treat as fully approved.",
+    "1x raster and GIF bitstream checked, runtime/browser playback not tested."
+  ],
+  "runtimeAdoption": false
+}

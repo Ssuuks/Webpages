@@ -1,0 +1,82 @@
+{
+  "id": "A22",
+  "date": "2026-12-07",
+  "status": "NO-NEW-ART",
+  "newArtCount": 0,
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-source-v01.png",
+    "sha": "eccd003dfd53a59258b51acf3d36d6c832d9ed81",
+    "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+  },
+  "selected": [
+    {
+      "scale": 1,
+      "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-size-test-v01.png",
+      "sha": "59f952047d2f0d684b15d521d212080e5380cfa1"
+    },
+    {
+      "scale": 2,
+      "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-density2x-test-v01.png",
+      "sha": "075b944dca7d66f5728d366b61f645b882383e8b"
+    }
+  ],
+  "cell": [
+    22,
+    22
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "frames": 6,
+  "checks": {
+    "oneXAndTwoXVisual": true,
+    "twoXAlpha": [
+      0,
+      255
+    ],
+    "twoXBounds": [
+      [
+        3,
+        1,
+        39,
+        43
+      ],
+      [
+        4,
+        0,
+        39,
+        43
+      ],
+      [
+        4,
+        1,
+        39,
+        43
+      ],
+      [
+        3,
+        0,
+        39,
+        43
+      ],
+      [
+        3,
+        1,
+        39,
+        43
+      ],
+      [
+        3,
+        1,
+        39,
+        43
+      ]
+    ],
+    "footline": 43,
+    "allFramesNonempty": true
+  },
+  "decision": "Heavier armor and shoulder plates distinguish tier. Exact shield/muzzle occlusion and anchor remain runtime adoption checks.",
+  "runtimeAdoption": false,
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+}
