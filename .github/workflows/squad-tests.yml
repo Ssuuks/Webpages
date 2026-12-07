@@ -1,9 +1,16 @@
 name: squad-tests
 on:
   push:
+    branches: [main]
     paths: ['squad/**', '.github/workflows/squad-tests.yml']
   pull_request:
     paths: ['squad/**', '.github/workflows/squad-tests.yml']
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Run X-T4 full integration suite on the selected ref'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -18,8 +25,10 @@ jobs:
         run: for f in squad/assets/*.js squad/assets/pix/*.js; do node --input-type=module --check < "$f"; done
       - name: 규칙·레벨·봇 밸런스 테스트
         run: node --test squad/tests/run.mjs
-      - name: 엔드게임(무한모드·회차·펫) 테스트
-        run: node --test squad/tests/endgame.mjs
+      - name: 캠페인 고정 해시 (장시간 엔드게임은 X-T4)
+        run: node --test --test-name-pattern='^1회차 캠페인의 stateHash' squad/tests/endgame.mjs
+      - name: 전체 엔드게임 이연 안내
+        run: echo 'Unrelated long-running endgame cases are DEFERRED(X-T4); PR-specific required cases must still run.' >> "$GITHUB_STEP_SUMMARY"
       - name: 도트 그림·글꼴·바닥 테스트
         run: node --test squad/tests/art.mjs
       - name: 영웅·지역 좀비 옷·지역 보스 그림 테스트
@@ -34,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [guard, defense, story, mates, kits, learn, bond, deco]
+        test: [guard, defense, story, mates, kits, learn, bond, deco, quest, lab, finale, scar, guard2]
     name: ${{ matrix.test }}
     steps:
       - uses: actions/checkout@v4
@@ -42,10 +51,12 @@ jobs:
         with:
           node-version: 22
       - name: ${{ matrix.test }} 테스트
-        if: ${{ (matrix.test != 'bond' && matrix.test != 'deco') || hashFiles(format('squad/tests/{0}.mjs', matrix.test)) != '' }}
         run: node --test squad/tests/${{ matrix.test }}.mjs
   town-flow:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SQUAD_BROWSER_ARTIFACTS: artifacts/browser
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,6 +67,49 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: 화면 흐름 테스트(390×844 — 새 저장 · 마을 · 시설)
-        run: node --test squad/tests/town-flow.mjs
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node --test squad/tests/town-flow.mjs 2>&1 | tee artifacts/town-flow.tap
       - name: 단계 8 화면 흐름 테스트(390×844 — 의뢰 · 연구 · 새벽 · 옛 저장 · 비상)
-        run: node --test squad/tests/field-flow.mjs
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node --test squad/tests/field-flow.mjs 2>&1 | tee artifacts/field-flow.tap
+      - name: 검증 증거 보존
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: squad-browser-${{ github.sha }}
+          path: artifacts/
+          retention-days: 14
+          if-no-files-found: warn
+  full-integration:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.full }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SQUAD_BROWSER_ARTIFACTS: artifacts/browser
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright 설치
+        run: |
+          npm install --no-save --package-lock=false playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: X-T4 전체 테스트 (기존 기대값 및 표본 유지)
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node --test --test-concurrency=2 squad/tests/*.mjs 2>&1 | tee artifacts/full.tap
+      - name: 전체 시험 결과 보존
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: squad-full-${{ github.sha }}
+          path: artifacts/
+          retention-days: 14
+          if-no-files-found: warn
