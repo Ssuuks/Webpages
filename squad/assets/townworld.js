@@ -625,7 +625,7 @@ export function layoutTownDecor(scene, placed = {}, shops = []) {
   function tryPlace(item, center, w, h, maxR) {
     // Test nearest candidate rings first; stable ordering makes a render
     // of identical state independent of animation time and random state.
-    for (let rad=18; rad<=maxR; rad+=12) for (let i=0;i<16;i++) {
+    for (let rad=18; rad<=maxR; rad+=9) for (let i=0;i<16;i++) {
       const theta = Math.PI*2*i/16, x = Math.round(center[0]+rad*Math.cos(theta)), y = Math.round(center[1]+rad*.65*Math.sin(theta));
       const box = {x:x-w/2-2,y:y-h-2,w:w+4,h:h+4};
       if (box.x<8 || box.y<8 || box.x+box.w>SCENE_W-8 || box.y+box.h>SCENE_H-8) continue;
@@ -643,8 +643,8 @@ export function layoutTownDecor(scene, placed = {}, shops = []) {
     if (!def || (!shop.lv && !shop.scar)) continue;
     const [sprite,node] = def, [sw,sh] = sizeOf(sprite);
     if (!sw || !sh || !scene.points[node]) continue;
-    const k = Math.min(30/sw,32/sh);
-    tryPlace({id:shop.id,kind:'life',sprite,k,lv:shop.lv,scar:!!shop.scar},scene.points[node],sw*k,sh*k,108);
+    const k = Math.min(22/sw,24/sh);
+    tryPlace({id:shop.id,kind:'life',sprite,k,lv:shop.lv,scar:!!shop.scar},scene.points[node],sw*k,sh*k,144);
   }
   for (const [bid, items] of Object.entries(placed)) {
     const spot = scene.spots[bid], center = bid==='plaza' ? scene.points.square : spot ? [spot.x+spot.w/2,spot.y+spot.h] : null;
@@ -652,8 +652,8 @@ export function layoutTownDecor(scene, placed = {}, shops = []) {
     for (const id of items) {
       const rr = decoRaster(id);
       if (!rr) { omitted.push(id); continue; }
-      const k = Math.min(18/rr.w,22/rr.h);
-      tryPlace({id,kind:'deco',k,building:bid},center,rr.w*k,rr.h*k,96);
+      const k = Math.min(12/rr.w,16/rr.h);
+      tryPlace({id,kind:'deco',k,building:bid},center,rr.w*k,rr.h*k,132);
     }
   }
   return { items:out.sort((a,b)=>a.y-b.y), omitted };
@@ -777,7 +777,7 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     shadow(o.x,o.y,o.w*.85,.28);
     if (o.kind==='deco') canvasDraw(decorationCanvas(o.id),o.x,o.y,o.k);
     else {
-      draw(o.sprite,o.x,o.y,o.k,0,o.scar?.48:1);
+      draw(o.sprite,o.x,o.y,o.k,0,o.scar ? .48 : 1);
       // Small level lights, not another interactive facility or economy.
       g.fillStyle='#241A2C'; g.fillRect(Math.round(o.x-7),Math.round(o.y-o.h-5),14,5);
       if (o.scar) { g.fillStyle='#C77DFF'; g.fillRect(Math.round(o.x-5),Math.round(o.y-o.h-4),10,3); }
