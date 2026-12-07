@@ -1,0 +1,49 @@
+{
+  "id": "A04",
+  "date": "2026-12-07",
+  "status": "CANDIDATE-DONE",
+  "precedent": "A01 master v04 candidate accepted; no runtime adoption",
+  "references": [
+    {
+      "path": "squad/art-concepts/remaster/batches/A01/flame-master-v04.png",
+      "sha": "c20bacab97e252812d47c5b6a32228d0a36e5805"
+    },
+    {
+      "path": "squad/assets/pix/art.js",
+      "symbols": [
+        "FRONT_HAT",
+        "captive('flame')"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "name": "captive-flame-3f-v01.png",
+      "sha": "7d58cddc9bfac058761ea3bcb6cf8577ab01de4c"
+    }
+  ],
+  "method": "Code-based newly drawn front SD; reddish-brown hood with orange flame, blue uniform and charcoal accents consistent with approved candidate; hands wave left/right and crying. No image generator input.",
+  "cell": [
+    56,
+    60
+  ],
+  "logical": [
+    12,
+    13
+  ],
+  "outlined": [
+    14,
+    15
+  ],
+  "grid": [
+    3,
+    1
+  ],
+  "mapping": [
+    "left wave",
+    "right wave",
+    "sad"
+  ],
+  "checks": "Actual raster viewed; binary transparency, fixed boot line y55, no cage/attack/background. 1x/2x browser anchor check pending separate UX integration.",
+  "runtimeAdoption": false
+}

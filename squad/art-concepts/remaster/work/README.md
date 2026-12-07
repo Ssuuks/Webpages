@@ -7,7 +7,7 @@
 | [A01](A01.md) | 화염병 투척병 외형 정합 및 공격 (a~d) | CANDIDATE-DONE ([v04 후보](../batches/A01/manifest-v04.json); UX 적용 대기; #92 보존) | — |
 | [A02](A02.md) | 구조 저격병 | CANDIDATE-DONE ([3프레임 후보](../batches/A02/manifest.json); UX 적용 대기) | — |
 | [A03](A03.md) | 구조 로켓병 | CANDIDATE-DONE ([3프레임 후보](../batches/A03/manifest.json); UX 적용 대기) | — |
-| [A04](A04.md) | 구조 화염병 투척병 | AFTER-MASTER | A01a 외형 마스터 검수 통과 |
+| [A04](A04.md) | 구조 화염병 투척병 | CANDIDATE-DONE ([3프레임 후보](../batches/A04/manifest.json); UX 적용 대기) | A01a 외형 마스터 검수 통과 |
 | [A05](A05.md) | 로켓병 공격 연결 | CANDIDATE-DONE ([후보](../batches/A05/manifest.json)) | — |
 | [A06](A06.md) | 뭉치 전투 애니메이션 | PARTIAL ([후보](../batches/A06/manifest.json)) | — |
 | [A07](A07.md) | 보리 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
