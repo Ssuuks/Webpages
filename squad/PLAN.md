@@ -25,7 +25,7 @@
 | X-E2 | 1차 점검 · `PLAN.md` 정리 · `PLAN-ARCHIVE.md` · 2차 작업지시서 일곱(`work/README.md`) · `ENGINE.md` 갱신 · `RULES.md`에서 되돌려진 두 줄 되살림 · 코드가 아닌 일의 ChatGPT 프롬프트(`work/GPT.md`) | 엔진 | — | 완료 | [#78](https://github.com/Ssuuks/Webpages/pull/78) |
 | 7-E4 | 인연 · 알림 이음새. ① 읽기 함수가 저장을 안 바꾸게(`peekBond`) ② 인연 단계 기준을 알린 단계 하나로 ③ 광장 · 모닥불 뒤 바로 알림 ④ 알림 16개 · `newsLeft` ⑤ 잠긴 건물에 꾸미기 칸 없음(`placeOpen`) ⑥ 장 끝 띠에 파견 · 연구소 ⑦ 꾸미기 · 파견 점 — `work/7-E4.md` | 엔진 | — | 완료 | [#79](https://github.com/Ssuuks/Webpages/pull/79) |
 | 7-E3 | 침식 흔적 대상을 생활 시설 · 꾸미기 상점 · 의뢰 게시판으로 넓히기(새 칸 `fort.mark`) — `work/7-E3.md` | 엔진 | 7-E4 | 완료 | [#80](https://github.com/Ssuuks/Webpages/pull/80) |
-| 6-E2 | 방어 값 더 내주기: 다음 행렬까지 남은 레벨(`raidNext`) · 정찰 우두머리 패턴(`raidScout`) · 명부 '수비대' 장(`recList`) — `work/6-E2.md` | 엔진 | 7-E3 | 대기 | |
+| 6-E2 | 방어 값 더 내주기: 다음 행렬까지 남은 레벨(`raidNext`) · 정찰 우두머리 패턴(`raidScout`) · 명부 '수비대' 장(`recList`) — `work/6-E2.md` | 엔진 | 7-E3 | 완료 | [#81](https://github.com/Ssuuks/Webpages/pull/81) |
 | 8-E4 | 연구소 바로잡기: 잠긴 판 밖 몫 · 판 안 목록 · 죽은 키 정리, 128시드로 다시 재고 갈래 사다리 — `work/8-E4.md` | 엔진 | 6-E2 | 대기 | |
 | 8-E6 | 새벽 드러내기(D2): 유물 3택 가운데 새벽 몫(`dawnPick`) · 보스 처치 새벽 띠(`dawnBand`) — `work/8-E6.md` | 엔진 | 8-E4 | 대기 | |
 | X-E3 | 문서 맞추기: `README.md` 파일 · 시험 목록, `DESIGN.md` 판 → 화면 약속, `STORY.md` 낡은 줄 — `work/X-E3.md` | 엔진 | 8-E6 | 대기 | |
@@ -78,10 +78,10 @@
 | 현장 의뢰 | `quest.js`. `QUEST` · `QUESTS` · `questDone` · `boardShut` · `questInfo` · `notesInfo` · `judgeQuest`. 측정은 `tools/questcheck.mjs` |
 | 연구소 | `lab.js`. `LAB_ROWS` · `labOpen` · `labPicks` · `labInfo` · `choose` · `labOpt` · `labMeta`. 그리고 `roster.LAB` · `LAB_RUN`, `core.labOn` |
 | 동료 · 덱 · 호출 | `mates.js`. `mateOf` · `canLead` · `canSup` · `leadStar` · `supLv` · `pityOf` · `stepUp` · `addSig` · `callOnce` · `callMany` · `buyPack` · `setLead` · `toggleSup` · `resForRun` · `bossSig` · `grantBoss` · `joinByProgress` |
-| 밤 행렬 · 수비대 | `guard.js`. `GUARD` · `CLASSES` · `RAID_KINDS` · `BLUEPRINTS` · `raidInfo` · `raidCycle` · `raidDue` · `raidTop` · `guardOn` · `hasScout` · `recordSettle`. 막사는 `buyRecruit` · `buyGear` · `hireUnit` · `promoteUnit`, 결과는 `winRaid` · `loseRaid` · `raidRecord` · `healSortie`, 결성 · 지나감은 `syncRaid`. 방어전 표 `raidtable.js`는 도구가 만든다 |
+| 밤 행렬 · 수비대 | `guard.js`. `GUARD` · `CLASSES` · `RAID_KINDS` · `BLUEPRINTS` · `raidInfo` · `raidCycle` · `raidDue` · `raidTop` · `raidNext` · `raidScout` · `recList` · `guardOn` · `hasScout` · `recordSettle`. 막사는 `buyRecruit` · `buyGear` · `hireUnit` · `promoteUnit`, 결과는 `winRaid` · `loseRaid` · `raidRecord` · `healSortie`, 결성 · 지나감은 `syncRaid`. 방어전 표 `raidtable.js`는 도구가 만든다 |
 | 방어 · 시설 · 복구 | `defense.js`. `DEF` · `FACS` · `KITS` · `raidOdds` · `autoCalc` · `autoDefend` · `hireDefend` · `sideReward` · `applyLoss` · `setScarMore` · `scarred`(scar · mark) · `syncDefense` · `takeNews` · `buildFac` · `needRepair` · `repair` · `repairRun` · `raidOpts` · `payCons` · `trainUnit` · `craftKit` · `equipKit` · `raidTwistInfo` · `fortDot` |
 | 이야기 · 명부 | `chronicle.js`. `firstSortie` · `beginFirstSortie` · `recallDue` · `dueScenes` · `markSeen` · `linesOf` · `pastList` · `bandOf` · `cardLine` · `gravesListed` · `lastLine` · `bossBand` · `patName` · `fireLine` · `arenaLine` · `recordRoll` · `rollList` |
-| 글(대사 전부) | `story.js`. `SCENES` · `UNLOCK_ITEMS` · `CARD_LINES` · `RAID_LINES` · `BOND_LINES` · `PLAZA_LINES` · `CAMP_LINES` · `PAIR_LINES` · `WIN_LINES` · `SHOUT_LINES` · `JOY_LINES` · `QUEST_TEXT` · `NIGHT_BOSS` · `FIRE_LINES` · `ARENA_LINES` |
+| 글(대사 전부) | `story.js`. `SCENES` · `UNLOCK_ITEMS` · `CARD_LINES` · `RAID_LINES` · `BOND_LINES` · `PLAZA_LINES` · `CAMP_LINES` · `PAIR_LINES` · `WIN_LINES` · `SHOUT_LINES` · `JOY_LINES` · `QUEST_TEXT` · `GUARD_REC` · `NIGHT_BOSS` · `FIRE_LINES` · `ARENA_LINES` |
 | 판 기록 · 안내 | `playlog.js`(`SRC_NAME`은 처치 출처, `LOSS_NAME`은 잃은 까닭 — 의뢰 판정 키) · `insight.js`(결과 화면 안내) |
 | 판 흐름(같이 쓴다) | `main.js`. `start` · `tryStart` · `fillCard` · `begin` · `finish` · `prepareEndless` · `settleEndless` · `startRaid` · `openBuilding` · `talkToVisitor`(`village.tapPlaza`) · `openCamp`(`village.answerCamp`) · `showTownNews`. 엔진은 흐름 줄만 고치고 큰 일은 모듈로 뺀다 |
 | 화면(UX) | `townview` · `townworld` · `townscene` · `townart` · `matesview`(숙소 · 무전탑 · 파견) · `decoview` · `fieldview`(의뢰 게시판 · 연구소 · 새벽 지도) · `storyview` · `raidview` · `fortview` · `render.js` · `view.js` · `index.html` |
@@ -100,7 +100,7 @@
 | 3 | 동료 통합 · 호출 · 원정 신호 · 공명 | ✅ | 2.83.0 #45 |
 | 4 | 새 대장 여섯 · 새 지원 셋 · 성 특성 | ✅ | 2.85.0 #48 |
 | 5 | 밤 행렬 · 수비대 · 직접 방어전 | ✅ | 2.86.0 #49 |
-| 6 | 자동 · 위임 · 시설 · 소모품 · 지면 · 복구 | ✅. 다음 행렬 · 정찰 패턴 값이 빠짐(6-E2) | 2.87.0 #51 |
+| 6 | 자동 · 위임 · 시설 · 소모품 · 지면 · 복구 | ✅ | 2.87.0 #51 · 2.97.0 #81 |
 | 6a | 첫 출격 · 초기 인연 | ✅ | 2.88.0 #59 · 2.89.0 #64 · 화면 2.89.1 #68 |
 | 7 | 광장 · 모닥불 · 인연 · 꾸미기 · 만족도 · 파견 | ✅ 셈 · 화면. 남은 것: 마을 그림(7-U3) | 2.94.0 #75 · 2.95.0 #76 · 화면 2.95.1 #77 · 2.95.2 #79 · 2.96.0 #80 |
 | 8 | 현장 의뢰 · 연구소 · 새벽 지도 · 원정 유물 풀 | ⚠ 들어갔으나 흐려짐. 의뢰(8-E5) · 연구소(8-E4) · 새벽(8-E6) | 2.90.0 #65 · 2.90.1 #63 · 2.91.0 #66 · 2.92.0 #67 · 화면 #70 · 시험 #72 |

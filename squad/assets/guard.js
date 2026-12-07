@@ -5,9 +5,10 @@
    - 수비대(guard)는 줄지 않는다 — 진 방어의 부상은 '잠시 못 나가는' 상태(출격 몇 번 뒤 낫는다)다.
    - 저장: guard { n, hurt, heal, gun, armor, units, kits, bp, open, uid }, raid { c, done, rec, coin, woke } — store.normalize가 모양을, 여기 syncRaid가 결성 · 지나감을 맞춘다.
    판 규칙(core.js)은 읽기만 한다(행렬 판 · 표 · 경보 레벨). */
-import { RAID, RAID_SP, raidK, raidL, raidLook, raidRow, raidMix, raidPlan, expectAt, levelTag } from './core.js';
+import { RAID, RAID_SP, raidK, raidL, raidLook, raidRow, raidMix, raidPlan, expectAt, levelTag, newRaid, bossPats } from './core.js';
 import { townPop, townStage, RESCUE } from './town.js';
 import { maxCycle } from './store.js';
+import { BOSS_PAT } from './roster.js';
 
 /* ---------- 수치 [초안 — STORY.md 7.3 · 5.3 · 7.6] ---------- */
 export const GUARD = {
@@ -90,6 +91,15 @@ export function raidDue(d) {
   return done ? null : { c, k, L: raidL(k) };
 }
 export const raidDone = (d, c, k) => !!(d.raid && d.raid.c === c && d.raid.done && d.raid.done[raidL(k)]);
+/* 다음 밤 행렬(레벨 카드 · 마을): 진행 중인 회차에서 아직 경보가 오지 않은 첫 행렬과, 그 경보까지 깨야 할 레벨 수. 열둘을 다 맞았으면 null */
+export function raidNext(d) {
+  const c = maxCycle(d);
+  const k = raidTop(d, c) + 1;
+  if (k > RAID.n) return null;
+  const L = raidL(k);
+  const kind = RAID.kinds[k - 1];
+  return { c, k, L, left: Math.max(1, L - cycMaxL(d, c)), name: RAID_KINDS[kind].name };
+}
 
 /* ---------- 수비대 ---------- */
 export const guardOn = (d) => !!(d.guard && d.guard.n > 0);
@@ -107,6 +117,14 @@ export function guardReady(d) {
 }
 export const classOpen = (d, cls) => !!(d.guard && d.guard.open.includes(cls));
 export const hasScout = (d) => !!(d.guard && d.guard.units.some((u) => u.cls === 'scout' && !(u.hurt > 0)));
+/* 정찰 보고(방어 시트): 정찰조(다치지 않은)가 있으면 그 행렬 우두머리의 패턴 이름. 판을 하나 만들어 읽는다(같은 c · k면 늘 같다 — 캐시) */
+const scoutCache = new Map();
+export function raidScout(d, c, k0) {
+  if (!hasScout(d)) return { on: false, pats: [] };
+  const k = raidK(k0), key = `${c}:${k}`;
+  if (!scoutCache.has(key)) scoutCache.set(key, bossPats(newRaid({ c, k })).map((p) => ({ k: p.k, name: BOSS_PAT[p.k].name, up: p.up | 0 })));
+  return { on: true, pats: scoutCache.get(key) };
+}
 export const bpCount = (d) => (d.guard ? Object.keys(d.guard.bp).filter((id) => BP[id]).length : 0);
 
 /* ---------- 값 — B(STORY.md 5.3) ---------- */
@@ -251,6 +269,14 @@ export function winRaid(d, c, k0, rec = {}, rnd = Math.random) {
   if (Object.keys(got).length) R.rec[L] = { ...was, ...got };
   if (R.c === c) R.done[L] = 'direct';
   return { coin: rw.coin, parts: rw.parts, bp, xp: rw.xp, woke: rw.woke, open, rec: got };
+}
+/* 주민 명부 '수비대' 장(STORY.md 6.4 · 7.6): 특별 전투 기록이 든 행렬 — 레벨 차례. 기록 글은 GUARD_REC(story.js) */
+export function recList(d) {
+  const rec = (d.raid && d.raid.rec) || {};
+  return Object.keys(rec).map(Number).filter((L) => L > 0).sort((a, b) => a - b).map((L) => {
+    const r = rec[L] || {}, k = Math.round(L / 5);
+    return { L, k, name: RAID_KINDS[RAID.kinds[k - 1]] ? RAID_KINDS[RAID.kinds[k - 1]].name : '', got: ['p', 'a', 'f'].filter((x) => r[x]) };
+  });
 }
 /* 직접 막다 졌다: 병력 20%(다친 사람이 이미 그만큼이면 그대로)와 가장 센 다치지 않은 조 하나가 출격 2번(의무조가 있으면 1번) 쉰다.
    수비대는 줄지 않는다. 다시 하기는 무료 — 비상은 그대로 */
