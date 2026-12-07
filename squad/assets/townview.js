@@ -8,7 +8,7 @@ import { heroLvOf, UPGRADES, prog, maxCycle } from './store.js';
 import { BUILDINGS, TOWN_STAGES, townPopInfo, townStageInfo, townDay, townDots, anyDot, nextStage, upgState, rescueOf, rescueTarget, dayPhase } from './town.js';
 import { hurtN } from './guard.js';
 import { campInfo, plazaInfo } from './bond.js';
-import { decoDot } from './deco.js';
+import { decoDot, placedOf, slotsOf, PLACES, lifeInfo } from './deco.js';
 import { sendDot } from './send.js';
 import { labOpen } from './lab.js';
 import { notesInfo, questInfo, QUEST } from './quest.js';
@@ -298,8 +298,10 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     campButton.setAttribute('aria-label', campLabel);
     campButton.title = camp.due ? '동료가 기다려요' : !camp.open ? '첫 장을 깨면 열려요' : camp.left ? `다음 모닥불까지 출격 ${camp.left}번` : '오늘 들을 이야기가 없어요';
     renderVisits(plaza.who);
+    const placed = Object.fromEntries(PLACES.filter(id=>slotsOf(d,id)>0).map(id=>[id,placedOf(d,id)]));
+    const shops = lifeInfo(d);
     world.update({
-      ti,
+      ti, placed, shops,
       phase: ph.id,
       alarm: root.classList.contains('alarm'),
       low: d.set.low,
