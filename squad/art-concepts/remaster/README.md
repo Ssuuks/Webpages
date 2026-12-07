@@ -77,7 +77,7 @@ v13 전체 원본을 인수하기 전에 별도로 등록했던 16색 인덱스 
 - [ART_REVIEW.md](../../work/gpt/ART_REVIEW.md)
 - [G11.md](../../work/gpt/G11.md)
 
-ChatGPT 아트 제작 세션은 [NEXT_SESSION.md](NEXT_SESSION.md)의 아트 제작 세션 인수인계에 따라 미완료 그래픽 원본의 제작을 계속한다.
+ChatGPT 아트 제작은 [작업판](work/README.md)에서 ID 하나를 선택해 독립 지시서로 진행한다. [NEXT_SESSION.md](NEXT_SESSION.md)는 관리 세션의 시작점이며 생성 프롬프트가 아니다. [ART_PLAN.md](ART_PLAN.md)와 [PACKAGING.md](PACKAGING.md)는 관리·검수 전용이다.
 
 Codex UX 구현 및 검증 세션은 AR0~AR7의 구현 로드맵에 따라 변환, 실제 화면 검증, 성능 측정 및 게임 적용을 수행한다.
 
