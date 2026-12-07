@@ -1630,7 +1630,8 @@ function cardChip(hero, pet, heroOk) {
   chip.textContent = '';
   const endless = run.mode === 'endless';
   const supN = endless && run.sup ? SUPPLY_IDS.filter((k) => run.sup[k]).length + (run.sup.relic ? 1 : 0) : 0;
-  const parts = [hero ? `${HEROES[hero.id].name} Lv${hero.lv}` : '', pet ? PETS[pet.id].name : '', run.ammo ? AMMO[run.ammo].name : '', endless && run.gun && GUNS[run.gun] ? GUNS[run.gun].name : '', supN ? `보급 ${supN}` : '', endless && finSum() ? `최종 +${finSum()}` : ''].filter(Boolean);
+  const supportNames = petsForRun().map(({ id }) => PETS[id]?.name).filter(Boolean);
+  const parts = [hero ? `${HEROES[hero.id].name} Lv${hero.lv}` : '', supportNames.length ? `지원 ${supportNames.join('·')}` : '', run.ammo ? AMMO[run.ammo].name : '', endless && run.gun && GUNS[run.gun] ? GUNS[run.gun].name : '', supN ? `보급 ${supN}` : '', endless && finSum() ? `최종 +${finSum()}` : ''].filter(Boolean);
   const stars = totalStars(data);
   const any = (heroOk && LEAD_IDS.some((id) => ownedHero(id))) || (petOpen() && SUP_IDS.some((id) => canSup(data, id))) || (endless ? AMMO_IDS2 : AMMO_IDS).some((id) => ammoOpenOf(data, id)) || endless;
   chip.hidden = !any;
@@ -3302,7 +3303,7 @@ function handleEvents(ev) {
         break;
       case 'pet':
         if (e.fx === 'coin') sfx.coin();
-        tip('petFx', '지원 동료의 솜씨가 터지면 반짝여요');
+        tip('petFx', '지원 동료의 솜씨가 발동하면 해당 동료의 얼굴이 나타나요');
         break;
       case 'segStart': {
         lv = levelOfSeg();
