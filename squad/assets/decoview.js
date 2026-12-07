@@ -37,7 +37,9 @@ export function createDecoView(ctx) {
 
     const targetList = $('decoTargets');
     targetList.replaceChildren();
-    for (const item of targets) {
+    const openTargets = targets.filter((item) => (info.slots[item.id] || 0) > 0);
+    if (!openTargets.some((item) => item.id === target)) { target = openTargets[0]?.id || 'plaza'; selected = ''; }
+    for (const item of openTargets) {
       const button = el('button', 'btn small deco-target' + (target === item.id ? ' selected' : ''), item.name);
       button.type = 'button';
       button.setAttribute('aria-pressed', String(target === item.id));
@@ -45,7 +47,7 @@ export function createDecoView(ctx) {
       targetList.append(button);
     }
 
-    const current = targets.find((x) => x.id === target) || targets[0];
+    const current = openTargets.find((x) => x.id === target) || targets.find((x) => x.id === 'plaza');
     $('decoPlaceTitle').textContent = current.name + ' · ' + (info.place[target] || []).length + '/' + (info.slots[target] || 0) + '칸';
     const slots = $('decoSlots');
     slots.replaceChildren();
