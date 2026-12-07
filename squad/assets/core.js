@@ -3906,7 +3906,7 @@ function addSpecial(s, k, via, x, z, mul = 0) {
     return;
   }
   const on = combosBy(s, k);   // 2단계 판: 이 특수병으로 켜지는 시너지(1단계·캠페인 판은 늘 빈 목록)
-  q.sp.push({ id: s.nextId++, k, cd: 0.6, lv: bldOf(s) && relicOn(s, 'fourth') && q.sp.length === SP_MAX ? RELICS.fourth.lv : labOn(s, 'sp2') && !(s.stats.spGot | 0) ? LAB.sp : 1 });   // 77절: 넷째는 Lv2(표 3)로 · 8-E3: 첫 특수병
+  q.sp.push({ id: s.nextId++, k, cd: 0.6, lv: bldOf(s) && relicOn(s, 'fourth') && q.sp.length === SP_MAX ? RELICS.fourth.lv : labOn(s, 'sp2') && (s.stats.spGot | 0) < LAB.spN ? LAB.sp : 1 });   // 77절: 넷째는 Lv2(표 3)로 · 8-E3: 처음 얻는 특수병 LAB.spN명
   s.stats.spGot++;
   emit(s, { t: 'spGet', k, via, x: x ?? q.x, z: z ?? q.z });
   if (h && HEROES[h.id].match === k) chargeHero(s, 0.25);

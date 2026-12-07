@@ -3,6 +3,7 @@
 import { chapterEnds } from './store.js';
 import { notes } from './quest.js';
 import { addSig } from './mates.js';
+import { LAB_RUN } from './roster.js';
 
 export const LAB_OPEN = 3;   // 2회차 3장 끝(chapterEnds ≥ 3 — CHAPTER_UNLOCKS의 'lab')
 export const LAB_ROWS = [
@@ -37,11 +38,11 @@ export function choose(d, n, id) {
 }
 export function labOpt(d) {
   if (!labOpen(d)) return [];
-  return labPicks(d).filter((id) => id && id !== 'coin' && id !== 'sig');
+  return labPicks(d).filter((id) => id && LAB_RUN.includes(id));
 }
 export function labMeta(d, res, news = []) {
   if (!res || res.mode !== 'endless' || !res.paid) return;
-  const picked = Array.isArray(d.lab) ? d.lab[5] : '';
+  const picked = labOpen(d) ? labPicks(d)[5] : '';
   let coin = 0, sig = 0;
   if (picked === 'coin') {
     coin = Math.round((res.coins | 0) * LAB_META.coin);
