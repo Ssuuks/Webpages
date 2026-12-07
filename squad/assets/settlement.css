@@ -1124,3 +1124,12 @@
 .town-facility-list button.novel:not(:disabled) { border-color: #e9b67e; background: #e9b67e13; }
 .town-facility-list button:disabled .town-facility-icon { opacity: .6; filter: saturate(.35); }
 @media (max-width: 350px) { .town-facility-list button { grid-template-columns: 40px minmax(0,1fr); gap: 4px; padding: 6px; } .town-growth-steps li { font-size: 9px; } }
+
+/* 7-U2 — distinguish unread tasks and completed daily conversations. */
+.town-visit-list button.tapped { border-color: #d7b18160; background: #302839e8; color: var(--town-muted); }
+.town-visit-list button.tapped::before { content: '✓'; color: #a8cdb3; }
+.town-news-count { display: block; margin-top: 5px; color: #ffcf8d; font-size: 11px; }
+.town-news-count[hidden] { display: none; }
+.town-shortcut.novel { position: relative; }
+.town-shortcut.novel:not(.town-camp-shortcut)::after { content: ''; position: absolute; right: 5px; top: 5px; width: 8px; height: 8px; border: 1px solid #231a2e; border-radius: 50%; background: #ffb77d; pointer-events: none; }
+.town-menu-action.novel b::after { content: ' •'; color: #ffb77d; }
