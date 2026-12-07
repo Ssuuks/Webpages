@@ -44,12 +44,12 @@
 | [A38](A38.md) | 숲 좀비 변형 | HOLD · 4종 21프레임 준비 후보 ([manifest](../batches/A38/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U3 승인 |
 | [A39](A39.md) | 협곡 좀비 변형 | HOLD · 4종 21프레임 준비 후보 ([manifest](../batches/A39/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U3 승인 |
 | [A40](A40.md) | 놀이공원 좀비 변형 | HOLD · 4종 21프레임 준비 후보 ([manifest](../batches/A40/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U3 승인 |
-| [A41](A41.md) | 우락이 보스 | HOLD | X-U5 통과 + 10-U4 승인 |
-| [A42](A42.md) | 빙수 보스 | HOLD | X-U5 통과 + 10-U4 승인 |
-| [A43](A43.md) | 와장창 보스 | HOLD | X-U5 통과 + 10-U4 승인 |
-| [A44](A44.md) | 뽀글이 보스 | HOLD | X-U5 통과 + 10-U4 승인 |
-| [A45](A45.md) | 화르륵 보스 | HOLD | X-U5 통과 + 10-U4 승인 |
-| [A46](A46.md) | 곰곰이 보스 | HOLD | X-U5 통과 + 10-U4 승인 |
+| [A41](A41.md) | 우락이 보스 | HOLD · 일반/격노 2시트 22프레임 준비 후보 ([manifest](../batches/A41/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U4 승인 |
+| [A42](A42.md) | 빙수 보스 | HOLD · 일반/격노 2시트 22프레임 준비 후보 ([manifest](../batches/A42/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U4 승인 |
+| [A43](A43.md) | 와장창 보스 | HOLD · 일반/격노 2시트 22프레임 준비 후보 ([manifest](../batches/A43/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U4 승인 |
+| [A44](A44.md) | 뽀글이 보스 | HOLD · 일반/격노 2시트 22프레임 준비 후보 ([manifest](../batches/A44/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U4 승인 |
+| [A45](A45.md) | 화르륵 보스 | HOLD · 일반/격노 2시트 22프레임 준비 후보 ([manifest](../batches/A45/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U4 승인 |
+| [A46](A46.md) | 곰곰이 보스 | HOLD · 일반/격노 2시트 22프레임 준비 후보 ([manifest](../batches/A46/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U4 승인 |
 | [A47](A47.md) | 전투 장애물 및 구조물 | HOLD | X-U5 통과 + 10-U4 승인 |
 | [A48](A48.md) | 전투 FX 및 투사체 | HOLD | X-U5 통과 + 10-U4 승인 |
 | [A49](A49.md) | 펫 fox | HOLD | X-U5 통과 + UX 범위 별도 승인 |
