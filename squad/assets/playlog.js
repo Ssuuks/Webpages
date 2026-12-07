@@ -144,11 +144,12 @@ export function addPartsLog(event, ls) {
   } catch { /* 저장 공간 부족/차단: 진단만 생략 */ }
 }
 export function summarizeParts(events) {
-  const out = {};
+  const out = new Map();
   for (const e of events) {
     if (!e || typeof e.reason !== 'string' || !Number.isInteger(e.delta) || !e.delta) continue;
-    const row = out[e.reason] ||= { n: 0, in: 0, out: 0, net: 0 };
+    if (!out.has(e.reason)) out.set(e.reason, { n: 0, in: 0, out: 0, net: 0 });
+    const row = out.get(e.reason);
     row.n++; row.in += Math.max(0, e.delta); row.out += Math.max(0, -e.delta); row.net += e.delta;
   }
-  return out;
+  return Object.fromEntries(out);
 }
