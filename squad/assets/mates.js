@@ -4,6 +4,12 @@
 import { MATES, MATE_IDS, HEROES, PETS, STAR_MAX, STAR_SIG, STAR_TRAIT, starPetLv, resCost, RES, CALL, matesEarned } from './roster.js';
 import { heroLvOf, totalStars, placedN, endedCycles } from './store.js';
 
+import { partsEvent } from './playlog.js';
+
+/* 현재 캠페인 보상 계약(B11). 측정을 위한 추출이며 지급 조건/수치 변경 없음. */
+export const campaignParts = ({ paid, won, cycle, L, prevStars }) =>
+  paid && won && cycle >= 2 && L % 10 === 0 && !prevStars ? CALL.egg : 0;
+
 export const mateOf = (d, id) => (d.mates && d.mates[id]) || null;
 export const joined = (d, id) => !!mateOf(d, id);
 /* 지금 그 자리에 나갈 수 있나(키트가 있고 합류했다) — 대장은 레벨도 있어야 한다 */
@@ -49,6 +55,7 @@ export function addSig(d, id, n) {
 export function callOnce(d, rnd = Math.random) {
   if ((d.parts | 0) < CALL.parts) return null;
   d.parts -= CALL.parts;
+  partsEvent(d, 'call', -CALL.parts);
   const id = MATE_IDS[Math.min(MATE_IDS.length - 1, Math.floor(rnd() * MATE_IDS.length))];
   const { first } = addSig(d, id, CALL.sig);
   d.call.pity = (d.call.pity | 0) + 1;
@@ -87,6 +94,7 @@ export function buyPack(d) {
   d.call.packN++;
   d.coins -= CALL.pack.coins;
   d.parts += CALL.pack.parts;
+  partsEvent(d, 'pack', CALL.pack.parts);
   return true;
 }
 
