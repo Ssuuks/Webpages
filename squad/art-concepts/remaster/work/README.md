@@ -9,15 +9,15 @@
 | [A03](A03.md) | 구조 로켓병 | CANDIDATE-DONE ([3프레임 후보](../batches/A03/manifest.json); UX 적용 대기) | — |
 | [A04](A04.md) | 구조 화염병 투척병 | CANDIDATE-DONE ([3프레임 후보](../batches/A04/manifest.json); UX 적용 대기) | A01a 외형 마스터 검수 통과 |
 | [A05](A05.md) | 로켓병 공격 연결 | CANDIDATE-DONE ([후보](../batches/A05/manifest.json)) | — |
-| [A06](A06.md) | 뭉치 전투 애니메이션 | PARTIAL ([후보](../batches/A06/manifest.json)) | — |
-| [A07](A07.md) | 보리 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
-| [A08](A08.md) | 나비 전투 애니메이션 | PARTIAL ([걷기 4프레임/GIF](../batches/A08/manifest.json); 파일럿 검수 및 4–14 대기) | — |
-| [A09](A09.md) | 여우 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
-| [A10](A10.md) | 펭귄 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
-| [A11](A11.md) | 고양이 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
-| [A12](A12.md) | 스프라이트 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
-| [A13](A13.md) | 뉴트 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
-| [A14](A14.md) | 퍼피 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
+| [A06](A06.md) | 뭉치 전투 애니메이션 | CANDIDATE-DONE ([15프레임/GIF](../batches/A06/manifest.json)) | — |
+| [A07](A07.md) | 보리 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
+| [A08](A08.md) | 나비 전투 애니메이션 | PARTIAL ([걷기 파일럿 후보 통과](../batches/A08/manifest.json); 4–14 대기) | — |
+| [A09](A09.md) | 여우 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
+| [A10](A10.md) | 펭귄 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
+| [A11](A11.md) | 고양이 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
+| [A12](A12.md) | 스프라이트 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
+| [A13](A13.md) | 뉴트 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
+| [A14](A14.md) | 퍼피 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
 | [A15](A15.md) | 모래 고개 원경 | CANDIDATE-DONE ([후보](../batches/A15/manifest.json); X-U5 검증 대기) | — |
 | [A16](A16.md) | 모래 고개 중경 | CANDIDATE-DONE ([후보](../batches/A16/manifest.json); X-U5 검증 대기) | — |
 | [A17](A17.md) | 모래 고개 도로 | CANDIDATE-DONE ([후보](../batches/A17/manifest.json); X-U5 검증 대기) | — |

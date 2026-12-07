@@ -77,6 +77,25 @@
   ],
   "method": "Derive alternate boot lift from actual rear master. No generator or redesign. 0/2 neutral repeated, 1/3 alternate lifted boot. GIF encoded at 130 ms/frame.",
   "checks": "Actual PNG frames and GIF visual preview displayed; binary alpha, fixed footline, intact head/ribbon/rifle.",
-  "limitations": "Independent temporal playback verification pending; 4–14 missing. AFTER-PILOT IDs remain gated.",
-  "runtimeAdoption": false
+  "limitations": "Frames 4–14 still missing; animation amplitude modest, actual browser/runtime playback not tested. Candidate pilot only.",
+  "runtimeAdoption": false,
+  "pilotStatus": "PASS-CANDIDATE",
+  "gifCheck": {
+    "frames": 4,
+    "delaysMs": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "changedPixelsToNext": [
+      162,
+      162,
+      163,
+      163
+    ],
+    "decoder": "Actual GitHub GIF decoded, all frame pixel counts valid",
+    "raster1x2x": "visually checked",
+    "decision": "Modest alternate foot lift sufficient for first pass; this permits independent candidate preparation for AFTER-PILOT IDs, not runtime approval."
+  }
 }
