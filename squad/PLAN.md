@@ -28,7 +28,7 @@
 | 10-E4 | P0 자동 방어 실패·비상·복구와 정상 전투 진행 검증, 최소 회복안(D4) | 엔진 | 10-E1 | 대기 | |
 | 10-U1 | P0 AR0 A01~A59 후보/기존 실사용 매핑 및 결손 감사 | UX | — | 진행 | [#109](https://github.com/Ssuuks/Webpages/pull/109) |
 | 10-U2 | P0 AR1 공통 변환·아틀라스·앵커 계약, soldier·뭉치·grunt 실제 연결 | UX | 10-U1 | 진행 | [#109](https://github.com/Ssuuks/Webpages/pull/109) |
-| X-U5 | P0 AR2 모래 고개 대표 전투·HUD·정산 통합 및 실제 모바일 기술 검증 | UX | 10-U2 | 대기 | |
+| X-U5 | P0 AR2 모래 고개 대표 전투·HUD·정산 통합 및 실제 모바일 기술 검증 | UX | 10-U2 | 진행 | [#109](https://github.com/Ssuuks/Webpages/pull/109) |
 | X-U8 | P1 구형 동물 펫 전투 표시 및 사용자 문구 정리(인간 지원 동료 얼굴/효과, 저장·확률·해시 보존) | UX | — | 진행 | [#109](https://github.com/Ssuuks/Webpages/pull/109) |
 | X-T3 | P0 기존 quest/lab/finale/scar/guard2 CI 등록·현행 기대값 검증 | 테스트 | — | 대기 | |
 | 6a-T1 | P0 새/옛 저장·첫 전투·연속 출격·이어하기·오프라인 실제 브라우저 검사 | 테스트 | 6a-U1 | 대기 | |
