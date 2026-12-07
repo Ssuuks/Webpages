@@ -222,7 +222,9 @@ node squad/tools/caltable.mjs --iters 0 --keep old-caltable.js --expect old-expe
 - `index.html` — 화면 뼈대와 스타일(메뉴·HUD·스킬 버튼)
 - `assets/core.js` — 시뮬레이션(DOM 없음): 레벨 생성, 고정 틱 갱신, 특수병과·영웅, 봇, 보정, 별·코인, 판 저장용 스냅숏
 - `assets/roster.js` — 영웅·특수병과 이름·소개·수치, 지역
-- `assets/town.js` · `assets/townview.js` · `assets/townworld.js` — 마을(시작 화면): 구조 · 주민 · 마을 단계 · 때의 셈(DOM 없음), 이름표 글, 둘러보는 장면(생활 공간 배치 · 길 그래프 · 단계별 모습 · 일하는 주민 · 불빛 · 카메라). 설계는 `PLAN.md` 3.1 · 3.1.5 · 3.1.6
+- `assets/town.js` — 주민 수 · 마을 단계 · 날짜 · 건물 표 · 점
+- `assets/townview.js` — 마을 화면(시작 화면)의 이름표 글 · 점 · 장면에 넘길 값
+- `assets/townworld.js` — 둘러보는 마을 장면(생활 공간 배치 · 길 그래프 · 단계별 모습 · 일하는 주민 · 불빛 · 카메라). 설계는 `PLAN-ARCHIVE.md` 3.1 · 3.1.5 · 3.1.6
 - `assets/pix/townprops.js` — 마을 소품 코드 도트(집 · 천막 · 생활 소품 · 담 · 망루 · 방어물)
 - `assets/townart.js` · `assets/town/atlas.webp` — 마을 그림 아틀라스(생성물, `tools/townart.py` — `art-src/town/`의 시트에서 오린다. Python 3 + Pillow). 더 필요한 그림은 `art-src/town/NEEDS.md`
 - `assets/caltable.js` — L1~300 보정 표와 L1~120 EXPECT 표(생성물, `tools/caltable.mjs`)
@@ -231,6 +233,24 @@ node squad/tools/caltable.mjs --iters 0 --keep old-caltable.js --expect old-expe
 - `ENDGAME.md` — 엔드게임 기획서와 구현 결과(12절)
 - `assets/render.js`, `view.js`, `pix/` — 도트 렌더링, 카메라, 스프라이트(이미지 파일 없이 코드로 찍는다). `pix/art.js`가 모든 시트를 모으고, `pix/heroines.js`(영웅)·`foes.js`(지역 좀비 옷)·`biomes.js`(지역 땅·하늘·소품)·`bosses.js`(지역 보스·왕관·효과 색)는 art.js를 가져오지 않는 그림 모듈
 - `assets/main.js` — 루프, 조작, 화면 흐름, 안내, 이어하기
+- `assets/guard.js` — 밤 행렬 경보 · 수비대 · 방어 보상 · B · 다음 행렬 · 정찰 패턴 · 특별 기록 목록
+- `assets/defense.js` — 방어 · 시설 · 복구
+- `assets/chronicle.js` — 이야기 · 명부
+- `assets/village.js` — 마을의 하루
+- `assets/bond.js` — 인연 · 광장 · 모닥불
+- `assets/deco.js` — 꾸미기 · 생활 시설 · 만족도
+- `assets/send.js` — 파견
+- `assets/quest.js` — 현장 의뢰
+- `assets/lab.js` — 연구소
+- `assets/insight.js` — 결과 화면 안내
+- `assets/playlog.js` — 판 기록 · 처치 출처 · 잃은 까닭
+- `assets/storyview.js` — 이야기 화면 · 장 끝 보상 띠 · 지난 이야기 · 주민 명부
+- `assets/raidview.js` — 방어전 화면
+- `assets/fortview.js` — 수비대 막사 · 시설 · 복구 화면
+- `assets/fieldview.js` — 의뢰 게시판 · 연구소 · 새벽 지도
+- `assets/decoview.js` — 꾸미기 · 생활 시설 · 상점 화면
+- `assets/matesview.js` — 숙소 · 무전탑 · 파견
+- `assets/townscene.js` — 마을 장면의 건물 · 자리 · 보행 경로
 - `assets/audio.js`, `music.js` — WebAudio 합성 효과음(울림 포함), 구간이 흘러가고 판에 반응하는 8비트 배경 음악(위 '소리와 빛')
 - `assets/store.js` — 진행 저장(v2), 강화 표, 되돌리기용 보관
 - `assets/save.js` — 진행 중인 판 저장, 백업 코드 만들기·읽기
@@ -242,12 +262,35 @@ node squad/tools/caltable.mjs --iters 0 --keep old-caltable.js --expect old-expe
 ## 테스트
 
 ```sh
-node --test squad/tests/run.mjs    # 4코어에서 2분 반쯤(무거운 봇 묶음은 워커로 나눠 돈다)
-node --test squad/tests/endgame.mjs   # 엔드게임(무한모드·회차·펫): 4코어에서 2분쯤
-node --test squad/tests/art.mjs
-node --test squad/tests/heroines.mjs squad/tests/skins.mjs squad/tests/bosses.mjs
-node --test squad/tests/sound.mjs    # 음악 자료(마디 16칸·화음에 맞는 가락·음 높이·한 바퀴 길이)와 소리·빛 배선
+node --test squad/tests/*.mjs
 ```
+
+Node 22에서는 시험 폴더를 직접 넘기면 실패하므로 `*.mjs`로 파일을 지정한다.
+
+- `tests/art.mjs` — 도트 그림 · 아틀라스
+- `tests/bond.mjs` — 인연 · 광장 · 모닥불
+- `tests/bosses.mjs` — 지역 보스 그림
+- `tests/bots.mjs` — 봇 도우미(시험 없음)
+- `tests/deco.mjs` — 꾸미기 · 생활 시설 · 만족도
+- `tests/defense.mjs` — 방어 · 시설 · 복구
+- `tests/endgame.mjs` — 무한모드 · 회차 · 펫
+- `tests/field-flow.mjs` — Playwright 흐름: 현장 의뢰 · 연구소 · 새벽 지도
+- `tests/finale.mjs` — 진보스 · 엔딩 불꽃
+- `tests/guard.mjs` — 밤 행렬 · 수비대
+- `tests/guard2.mjs` — 다음 행렬 · 정찰 · 수비대 기록
+- `tests/heroines.mjs` — 영웅 그림
+- `tests/kits.mjs` — 대장 키트 사건
+- `tests/lab.mjs` — 연구소 갈래
+- `tests/learn.mjs` — 2회차 배움
+- `tests/mates.mjs` — 동료 · 덱 · 호출
+- `tests/quest.mjs` — 현장 의뢰
+- `tests/run.mjs` — 판 규칙 · 레벨 생성 · 저장
+- `tests/scar.mjs` — 침식 흔적
+- `tests/skins.mjs` — 지역 좀비 옷
+- `tests/sound.mjs` — 소리 · 음악
+- `tests/story.mjs` — 이야기 · 명부
+- `tests/town-flow.mjs` — Playwright 흐름: 마을
+- `tests/town.mjs` — 마을 · 날짜 · 구조
 
 게이트 계산, 레벨 생성 규칙(L1~60), 결정성(같은 입력 → 같은 상태 해시), 특수병과·영웅 규칙, SIM 9(MAX 칸은 L5부터·몰아 쏘면 파란 끝을 넘는 칸에만·빠르기 2~4배, 못 넘는 칸은 SIM 8 그대로·역전 이벤트 한 번·끝에서 capped, 같은 병과 → 레벨 업·Lv3 다음은 병사, 레벨별 저격·로켓·의무병 수치, 짝 효과 배수, 레벨 오른 특수병의 보스전 한도, 레벨이 든 스냅숏 왕복·레벨 없는 SIM 8 스냅숏, 배치는 SIM 8 그대로 — `bare`와 견주어 특수병의 병과와 MAX 칸만 다르다, 표의 `bare` 레벨 수), 판 저장 왕복, 저장 이전(v1→v2), 백업 코드, 오프라인 캐시 목록, 화면이 쓰는 내보내기(`levelTag`·`upgCap`·`bossEta`·`supportFor`·gate 이벤트의 `alt`), 보정 표가 최신인지를 본다. 난이도는 개선 계획(difficulty_targets 1·2단계)의 구간으로 본다.
 
