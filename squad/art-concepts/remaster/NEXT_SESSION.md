@@ -9,3 +9,5 @@
 5. 생성 참조 전달이 불가능하면 blocked로 기록. 보드 실패 시 다른 빈 채팅에서 한 번만 재시도. 이미 존재하는 후보는 재생성 금지.
 
 전체 설계 [ART_PLAN](ART_PLAN.md), 규격 [ART_SPEC](ART_SPEC.md), 기존 인수 기록 [PROGRESS](PROGRESS.md), 역사 보존 [v13 인수 문서](archive/NEXT_SESSION-v13.md). 생성 채팅에는 이 링크의 전체 내용을 전달하지 않는다. 구현은 PLAN의 UX AR 게이트를 따른다.
+
+6. 작업이 끝나면 [공통 종료 규칙](work/HANDOFF.md)에 따라 결과를 검토하고 다음 ID와 새 세션 필요 여부를 판단한 뒤, 다음 실행 프롬프트를 반드시 출력한다. 다음 관리 세션은 해당 ID 지시서와 HANDOFF.md를 함께 읽는다.
