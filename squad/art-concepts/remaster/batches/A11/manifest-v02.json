@@ -22,6 +22,14 @@
         360,
         264
       ]
+    },
+    {
+      "name": "hero-cat-walk-preview-v02.gif",
+      "sha": "87c9ca9447058980fafd2cbdfdc417fe53d4586d",
+      "dimensions": [
+        72,
+        88
+      ]
     }
   ],
   "cell": [
@@ -71,12 +79,48 @@
     "emptyCells": [
       13,
       14
+    ],
+    "gif": {
+      "frames": 4,
+      "delaysMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "changedPixelsToNext": [
+        1678,
+        1686,
+        1696,
+        1688
+      ],
+      "decoded": true,
+      "existingPreviewReused": false
+    },
+    "raster1xViewed": true,
+    "gitSheetReadback": true,
+    "opaquePixelCounts": [
+      1958,
+      1988,
+      1935,
+      1963,
+      1960,
+      1989,
+      1947,
+      1973,
+      1991,
+      2021,
+      691,
+      2324,
+      2452,
+      0,
+      0
     ]
   },
   "limitations": [
     "13/14 look and blink not produced, retain existing runtime code fallback.",
     "KO is simplified rotated/compressed pose; skill props are first-pass overlays and arm anatomy/occlusion require visual review. Do not treat as fully approved.",
-    "GIF and 1x/2x check follow in same batch; in-game validation and adoption separate."
+    "1x raster and GIF bitstream checked, runtime/browser playback not tested."
   ],
   "runtimeAdoption": false
 }

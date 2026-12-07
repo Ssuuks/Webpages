@@ -22,6 +22,14 @@
         360,
         264
       ]
+    },
+    {
+      "name": "hero-newt-walk-preview-v02.gif",
+      "sha": "132f8d24232d5f082510777c594a4f6d60dd4f56",
+      "dimensions": [
+        72,
+        88
+      ]
     }
   ],
   "cell": [
@@ -71,12 +79,48 @@
     "emptyCells": [
       13,
       14
+    ],
+    "gif": {
+      "frames": 4,
+      "delaysMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "changedPixelsToNext": [
+        1480,
+        1485,
+        1490,
+        1485
+      ],
+      "decoded": true,
+      "existingPreviewReused": false
+    },
+    "raster1xViewed": true,
+    "gitSheetReadback": true,
+    "opaquePixelCounts": [
+      1842,
+      1870,
+      1818,
+      1844,
+      1845,
+      1876,
+      1826,
+      1851,
+      1868,
+      1898,
+      652,
+      2627,
+      2259,
+      0,
+      0
     ]
   },
   "limitations": [
     "13/14 look and blink not produced, retain existing runtime code fallback.",
     "KO is simplified rotated/compressed pose; skill props are first-pass overlays and arm anatomy/occlusion require visual review. Do not treat as fully approved.",
-    "GIF and 1x/2x check follow in same batch; in-game validation and adoption separate."
+    "1x raster and GIF bitstream checked, runtime/browser playback not tested."
   ],
   "runtimeAdoption": false
 }

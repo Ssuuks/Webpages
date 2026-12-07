@@ -71,12 +71,52 @@
     "emptyCells": [
       13,
       14
+    ],
+    "gif": {
+      "frames": 4,
+      "delaysMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "changedPixelsToNext": [
+        175,
+        175,
+        172,
+        172
+      ],
+      "decoded": true,
+      "existingPreviewReused": true
+    },
+    "raster1xViewed": true,
+    "gitSheetReadback": true,
+    "opaquePixelCounts": [
+      2798,
+      2740,
+      2798,
+      2741,
+      2801,
+      2743,
+      2803,
+      2746,
+      2798,
+      2834,
+      926,
+      2691,
+      2581,
+      0,
+      0
     ]
   },
   "limitations": [
     "13/14 look and blink not produced, retain existing runtime code fallback.",
     "KO is simplified rotated/compressed pose; skill props are first-pass overlays and arm anatomy/occlusion require visual review. Do not treat as fully approved.",
-    "GIF and 1x/2x check follow in same batch; in-game validation and adoption separate."
+    "1x raster and GIF bitstream checked, runtime/browser playback not tested."
   ],
-  "runtimeAdoption": false
+  "runtimeAdoption": false,
+  "reusedPreview": {
+    "name": "hero-nabi-walk-preview-v01.gif",
+    "sha": "c8b0ebb61e8119188d7a8787cd622f82daacf492"
+  }
 }
