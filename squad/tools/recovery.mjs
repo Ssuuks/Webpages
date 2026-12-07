@@ -6,7 +6,7 @@
    Direct/free-repair combat is actually played by the existing bot in this tool.
    No game rules or save schema are changed. */
 import { pathToFileURL } from 'node:url';
-import { C, S, makeBot, play } from './benchlib.mjs';
+import { C, S, makeBot, play, parOf, starsOf } from './benchlib.mjs';
 import * as G from '../assets/guard.js';
 import * as D from '../assets/defense.js';
 import * as Q from '../assets/quest.js';
@@ -87,6 +87,20 @@ function direct(base,seed) {
   const result=r?fight(d,r,seed):null,after=status(d);
   return {before,result,after,delta:delta(before,after)};
 }
+// Actual one-campaign battle at EXPECT upgrades, without pretending to replay DOM/start or full economy.
+export function campaignProbe(base, seed) {
+  const d=clone(base), c=G.raidCycle(d), p=c===1?d:d.cyc[c], L=p.maxL;
+  const E=C.expectAt(L,c), lv=C.prepareLevel(L,c), hero=E.hero?{id:E.hero,lv:E.heroLv}:null;
+  const start=C.START_N+2*E.start;
+  bumpDay(d); G.healSortie(d);
+  const r=play(lv,makeBot('sloppy0.1',seed),{start,fire:E.fire,hero},{keep:true});
+  const won=r.s.phase==='won', prevStars=p.stars[L]||0, stars=won?starsOf(parOf(lv,start,E.fire,hero),r.fin,lv):0;
+  if(won){p.stars[L]=Math.max(prevStars,stars);p.maxL=Math.max(p.maxL,L+1);p.cur=p.maxL;D.syncDefense(d);}
+  const q={mode:'campaign',paid:true,won,cycle:c,L,prevStars,lead:'',s:r.s};
+  const shut=Q.boardShut(d,q), completed=Q.judgeQuest(d,q), notes=Q.notes(d);
+  const duplicate=Q.judgeQuest(d,{...q,paid:false});
+  return {c,L,expectedUpgrades:E,won,terminal:r.s.phase,seconds:r.t,stars,shut,completed,notes,duplicate,after:status(d)};
+}
 export function explore(base,seed) {
   const initial=status(base), outcomes={};
   for(const win of [true,false]){
@@ -102,7 +116,7 @@ export function explore(base,seed) {
     const noMoney=clone(first.d);noMoney.coins=0;noMoney.parts=0;
     outcomes[win?'firstWin':'firstLoss']={first:first.report,next,
       paid:paidRecovery(first.d),free:recovery(first.d,seed),freeWithoutFunds:recovery(noMoney,seed),
-      paidWithoutFunds:paidRecovery(noMoney)};
+      paidWithoutFunds:paidRecovery(noMoney),campaign:campaignProbe(first.d,C.hash('recovery-campaign',seed)>>>0)};
   }
   const hire=clone(base), before=status(hire), result=D.hireDefend(hire),after=status(hire);
   return {seed,initial,outcomes,direct:direct(base,C.hash('direct',seed)>>>0),hire:{before,result,after,delta:delta(before,after)}};
