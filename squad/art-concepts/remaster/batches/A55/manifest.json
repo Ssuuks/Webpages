@@ -1,0 +1,169 @@
+{
+  "id": "A55",
+  "date": "2026-12-08",
+  "runtimeAdoption": false,
+  "status": "HOLD-CANDIDATE-PREPARED",
+  "source": {
+    "path": "squad/assets/pix/heroines.js",
+    "sha": "1190c56dfc54bf9055d15b860d104d5bd558f581"
+  },
+  "reference": {
+    "path": "squad/assets/town/portraits.webp",
+    "sha": "ec88e32e23442c1736ae89070edb719b980de1a9"
+  },
+  "files": [
+    {
+      "id": "fox",
+      "name": "face-fox-portrait-palette-v01.png",
+      "sha": "095585982815d01091e12edc5bbbda7a98877ff9",
+      "dimensions": [
+        60,
+        30
+      ],
+      "cell": [
+        30,
+        30
+      ],
+      "mapping": [
+        "smile",
+        "shout"
+      ],
+      "changedRGBPixels": 446,
+      "opaquePixels": 1058,
+      "palettePatch": {
+        "H": "#D59A67",
+        "h": "#A66B40",
+        "b": "#754326",
+        "B": "#4B2D25",
+        "i": "#B78A4A",
+        "I": "#78502F",
+        "j": "#3E2821"
+      },
+      "alpha": "unchanged source glyph mask"
+    },
+    {
+      "id": "penguin",
+      "name": "face-penguin-portrait-palette-v01.png",
+      "sha": "3b612428aead38a6ac5fac58bcfe3261d64be8db",
+      "dimensions": [
+        60,
+        30
+      ],
+      "cell": [
+        30,
+        30
+      ],
+      "mapping": [
+        "smile",
+        "shout"
+      ],
+      "changedRGBPixels": 496,
+      "opaquePixels": 1202,
+      "palettePatch": {
+        "H": "#8190A9",
+        "h": "#515D78",
+        "b": "#363B54",
+        "B": "#25263B",
+        "q": "#435B8B",
+        "Q": "#8496B9",
+        "z": "#303D62"
+      },
+      "alpha": "unchanged source glyph mask"
+    },
+    {
+      "id": "cat",
+      "name": "face-cat-portrait-palette-v01.png",
+      "sha": "81fb0c9a7ce249822010f63d6671adcea2eff27e",
+      "dimensions": [
+        60,
+        30
+      ],
+      "cell": [
+        30,
+        30
+      ],
+      "mapping": [
+        "smile",
+        "shout"
+      ],
+      "changedRGBPixels": 470,
+      "opaquePixels": 1068,
+      "palettePatch": {
+        "H": "#8D7777",
+        "h": "#65545A",
+        "b": "#483A45",
+        "B": "#302833"
+      },
+      "alpha": "unchanged source glyph mask"
+    },
+    {
+      "id": "newt",
+      "name": "face-newt-portrait-palette-v01.png",
+      "sha": "1301728bae3ddb8333be66cbba1ed2f1298fd448",
+      "dimensions": [
+        60,
+        30
+      ],
+      "cell": [
+        30,
+        30
+      ],
+      "mapping": [
+        "smile",
+        "shout"
+      ],
+      "changedRGBPixels": 632,
+      "opaquePixels": 1194,
+      "palettePatch": {
+        "H": "#B28B60",
+        "h": "#806044",
+        "b": "#523C35",
+        "B": "#342B2D",
+        "y": "#C58A44",
+        "Y": "#F0CB8A",
+        "d": "#77503C"
+      },
+      "alpha": "unchanged source glyph mask"
+    },
+    {
+      "id": "puppy",
+      "name": "face-puppy-portrait-palette-v01.png",
+      "sha": "6cd26dd748a6d0126e7b10ce38d275a9d085ad47",
+      "dimensions": [
+        60,
+        30
+      ],
+      "cell": [
+        30,
+        30
+      ],
+      "mapping": [
+        "smile",
+        "shout"
+      ],
+      "changedRGBPixels": 572,
+      "opaquePixels": 1200,
+      "palettePatch": {
+        "H": "#E2AD86",
+        "h": "#BB805C",
+        "b": "#895238",
+        "B": "#5C3432",
+        "q": "#B57D74",
+        "Q": "#E0B1A3",
+        "z": "#7D4B4D"
+      },
+      "alpha": "unchanged source glyph mask"
+    }
+  ],
+  "retained": [
+    "mungchi",
+    "bori",
+    "nabi",
+    "sprite"
+  ],
+  "method": "Visually compare all nine original 30×30 two-frame faces with existing portraits. Five selected palette-only corrections toward approved portraits. Preserve source shapes, eyes/expressions (fox iris palette adjusted) and logical cell. No generation input atlas.",
+  "limits": [
+    "Face equipment geometry still differs in some cases (helmet/headset/goggles/ribbons), and full-body sprite matching not verified. Human mate identity retained.",
+    "Actual HUD/cutin readability and matching to A06–A14 rear candidates need UX review. No runtime adoption."
+  ]
+}

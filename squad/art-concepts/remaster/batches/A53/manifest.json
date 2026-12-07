@@ -1,0 +1,18 @@
+{
+  "id": "A53",
+  "date": "2026-12-08",
+  "runtimeAdoption": false,
+  "status": "SCOPE-EXCLUDED-PENDING-UX-CONFIRMATION",
+  "newArtCount": 0,
+  "legacyPet": "newt",
+  "currentMate": "영차",
+  "reason": "STORY.md §4.1/4.2: support mates do not appear as physical combat sprites. roster.MATES uses the same old IDs; main.petsForRun derives from deck.sup; store.migrateMates preserves old fields. README still documents legacy art drawn for six supports; render.js drawPet still draws PET_ART[pet.id]. Do not invest in new animal assets. Preserve saved data, effects and legacy fallback until UX resolves mismatch.",
+  "evidence": [
+    "squad/STORY.md §4.1, §4.2",
+    "squad/assets/main.js petsForRun/renderPet",
+    "squad/assets/roster.js MATES/SUP_IDS",
+    "squad/assets/render.js drawPet and case 13",
+    "squad/README.md 동료·덱 / 지원 솜씨"
+  ],
+  "remaining": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+}

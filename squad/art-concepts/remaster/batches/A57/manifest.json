@@ -1,0 +1,24 @@
+{
+  "id": "A57",
+  "date": "2026-12-08",
+  "runtimeAdoption": false,
+  "status": "HOLD-SCREEN-REVIEW-REQUIRED",
+  "newArtCount": 0,
+  "source": [
+    {
+      "path": "squad/assets/view.js",
+      "sha": "324161ade099363336f4c8764f2e626e3f9befcf"
+    },
+    {
+      "path": "squad/assets/settlement.css",
+      "sha": "695baaf4d5c0869b152b2e9eef521dd615c0fdc4"
+    }
+  ],
+  "existing": [
+    "squad/assets/town/hud-icons.webp",
+    "squad/assets/town/portraits.webp",
+    "squad/assets/town/town-cast.webp"
+  ],
+  "reason": "Existing high-quality reusable UI artwork visually reviewed; no actual result/growth/acquisition/next-sortie screen capture available. Cannot identify independent missing art reliably without actual screens. Do not invent UI assets.",
+  "remaining": "10-U5 real result/growth/acquisition/next-sortie mobile screen inspection and targeted visual gaps. Not complete."
+}

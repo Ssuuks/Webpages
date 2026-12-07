@@ -52,16 +52,16 @@
 | [A46](A46.md) | 곰곰이 보스 | HOLD · 일반/격노 2시트 22프레임 준비 후보 ([manifest](../batches/A46/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U4 승인 |
 | [A47](A47.md) | 전투 장애물 및 구조물 | HOLD · 6시트 준비 후보 ([manifest](../batches/A47/manifest.json)); 동적 실제 화면 검수 대기 | X-U5 통과 + 10-U4 승인 |
 | [A48](A48.md) | 전투 FX 및 투사체 | HOLD · 4시트 준비 후보 ([manifest](../batches/A48/manifest.json)); 동적 실제 화면 검수 대기 | X-U5 통과 + 10-U4 승인 |
-| [A49](A49.md) | 펫 fox | HOLD | X-U5 통과 + UX 범위 별도 승인 |
-| [A50](A50.md) | 펫 penguin | HOLD | X-U5 통과 + UX 범위 별도 승인 |
-| [A51](A51.md) | 펫 cat | HOLD | X-U5 통과 + UX 범위 별도 승인 |
-| [A52](A52.md) | 펫 sprite | HOLD | X-U5 통과 + UX 범위 별도 승인 |
-| [A53](A53.md) | 펫 newt | HOLD | X-U5 통과 + UX 범위 별도 승인 |
-| [A54](A54.md) | 펫 puppy | HOLD | X-U5 통과 + UX 범위 별도 승인 |
-| [A55](A55.md) | 동료 전투용 얼굴 9인 | HOLD | 10-U3/10-U5 승인 |
-| [A56](A56.md) | 전투 HUD 및 아이콘 | HOLD | 10-U5 승인 |
-| [A57](A57.md) | 정산·성장·획득 화면 | HOLD | 10-U5 승인 |
-| [A58](A58.md) | 마을 시설·장식·주민·fallback | HOLD | 7-U3 승인 |
+| [A49](A49.md) | 펫 fox | HOLD · 구형 펫 제작 제외 제안 (동료·지원 통합, UX 확인 대기) ([manifest](../batches/A49/manifest.json)) | X-U5 통과 + UX 범위 별도 승인 |
+| [A50](A50.md) | 펫 penguin | HOLD · 구형 펫 제작 제외 제안 (동료·지원 통합, UX 확인 대기) ([manifest](../batches/A50/manifest.json)) | X-U5 통과 + UX 범위 별도 승인 |
+| [A51](A51.md) | 펫 cat | HOLD · 구형 펫 제작 제외 제안 (동료·지원 통합, UX 확인 대기) ([manifest](../batches/A51/manifest.json)) | X-U5 통과 + UX 범위 별도 승인 |
+| [A52](A52.md) | 펫 sprite | HOLD · 구형 펫 제작 제외 제안 (동료·지원 통합, UX 확인 대기) ([manifest](../batches/A52/manifest.json)) | X-U5 통과 + UX 범위 별도 승인 |
+| [A53](A53.md) | 펫 newt | HOLD · 구형 펫 제작 제외 제안 (동료·지원 통합, UX 확인 대기) ([manifest](../batches/A53/manifest.json)) | X-U5 통과 + UX 범위 별도 승인 |
+| [A54](A54.md) | 펫 puppy | HOLD · 구형 펫 제작 제외 제안 (동료·지원 통합, UX 확인 대기) ([manifest](../batches/A54/manifest.json)) | X-U5 통과 + UX 범위 별도 승인 |
+| [A55](A55.md) | 동료 전투용 얼굴 9인 | HOLD · 얼굴 5시트 보정·4인 재사용; 실제 적용 대기 ([manifest](../batches/A55/manifest.json)) | 10-U3/10-U5 승인 |
+| [A56](A56.md) | 전투 HUD 및 아이콘 | HOLD · 기존 HUD 원화·코드 아이콘 재사용 검토; 실화면 선별 대기 ([manifest](../batches/A56/manifest.json)) | 10-U5 승인 |
+| [A57](A57.md) | 정산·성장·획득 화면 | HOLD · 실화면 결손 선별 대기 (기존 원화 재사용 우선) ([manifest](../batches/A57/manifest.json)) | 10-U5 승인 |
+| [A58](A58.md) | 마을 시설·장식·주민·fallback | HOLD · 기존 atlas·원화 재사용 검토; 실제 활성 슬롯/배경 검수 대기 ([manifest](../batches/A58/manifest.json)) | 7-U3 승인 |
 | [A59](A59.md) | 기존 고품질 자산 보존 검증 | NO-NEW-ART ([보존 검증](../batches/A59/manifest.json); 실화면 미검증) | — |
 
 ## 시작 방법
