@@ -4504,7 +4504,7 @@ export function createRenderer(cvs) {
       if (!H || !H.skill) continue;
       const c = mkCanvas(1, 1);
       const g = c.getContext('2d');
-      const f1 = `${big}px Jua, "Black Han Sans", sans-serif`, f2 = `${small}px Jua, "Black Han Sans", sans-serif`;
+      const f1 = `${big}px Jua, "Black Han Sans", "Gogae Jua", sans-serif`, f2 = `${small}px Jua, "Black Han Sans", "Gogae Jua", sans-serif`;
       g.font = f1; const w1 = g.measureText(H.skill.name + '!').width;
       g.font = f2; const w2 = g.measureText(H.name).width;
       const pad = Math.ceil(lw1) + 2;
@@ -4522,7 +4522,7 @@ export function createRenderer(cvs) {
   function prepCut() {
     overlay();
     const go = () => idle(renderTitles);
-    if (typeof document !== 'undefined' && document.fonts && document.fonts.load) document.fonts.load('28px Jua').then(go, go);
+    if (typeof document !== 'undefined' && document.fonts && document.fonts.load) Promise.allSettled([document.fonts.load('28px Jua'), document.fonts.load('28px "Gogae Jua"', '우락이')]).then(go);
     else go();
   }
   function idleAfterReady() { idle(prepCut); }
@@ -4543,10 +4543,10 @@ export function createRenderer(cvs) {
     const g = c.getContext('2d');
     const nameSize = Math.round(big * 0.86);
     const titleSize = Math.round(small * 0.88);
-    const f1 = nameSize + 'px Jua, "Black Han Sans", sans-serif';
-    const f2 = titleSize + 'px Jua, "Black Han Sans", sans-serif';
+    const f1 = nameSize + 'px Jua, "Black Han Sans", "Gogae Jua", sans-serif';
+    const f2 = titleSize + 'px Jua, "Black Han Sans", "Gogae Jua", sans-serif';
     const lineSize = Math.max(10, Math.round(small * 0.72));
-    const f3 = lineSize + 'px Jua, "Black Han Sans", sans-serif';
+    const f3 = lineSize + 'px Jua, "Black Han Sans", "Gogae Jua", sans-serif';
     const maxW = Math.round(Math.max(big * 4, Math.min(BW * K * 0.56, cssW * dpr * 0.56)));
     function wrap(text, font) {
       if (!text) return [];
@@ -4663,13 +4663,13 @@ export function createRenderer(cvs) {
     // 아직 제목을 미리 못 그렸으면(글꼴이 늦게 왔을 때) 바로 쓴다
     const { big, small } = titleFont();
     octx.textAlign = 'left'; octx.textBaseline = 'middle'; octx.lineJoin = 'round';
-    octx.font = `${big}px Jua, "Black Han Sans", sans-serif`;
+    octx.font = `${big}px Jua, "Black Han Sans", "Gogae Jua", sans-serif`;
     octx.lineWidth = Math.max(3, big * 0.2);
     octx.strokeStyle = OUT;
     octx.strokeText(H.skill.name + '!', X, Y);
     octx.fillStyle = '#FFF4B0';
     octx.fillText(H.skill.name + '!', X, Y);
-    octx.font = `${small}px Jua, "Black Han Sans", sans-serif`;
+    octx.font = `${small}px Jua, "Black Han Sans", "Gogae Jua", sans-serif`;
     octx.lineWidth = Math.max(2, small * 0.25);
     octx.strokeText(H.name, X, Y + big * 0.95);
     octx.fillStyle = '#FFFFFF';
