@@ -494,7 +494,7 @@ export const RELIC_CUT = ['ladder', 'loot', 'dice', 'compass', 'megaphone', 'sco
 export const RELIC_REGION = { boots: 0, hoard: 0, cryo: 1, ward: 1, powder: 2, ap: 2, resonator: 3, pouch: 3, guard: 4, fourth: 5 };
 /* 8-E3 연구소(STORY.md 10.1): 원정 판에 드는 갈래와 수치 [초안 — 같은 단계의 두 갈래를 같은 세기로 잰다(tools/endless.mjs --pair lab:n)].
    판 안의 것(LAB_RUN)만 core.newEndless opt.lab으로 들어간다. coin · sig는 판 밖(원정 정산 — lab.labMeta) */
-export const LAB = { card: 1, rr: 1, rr2: 2, crate: 1.2, trap: 0.8, trapBy: ['saw', 'trap', 'fire', 'rock', 'mine'], sp: 3, men: 0.1 };
+export const LAB = { card: 1, rr: 1, rr2: 2, crate: 1.2, trap: 0.8, trapBy: ['saw', 'fire', 'rock', 'mine'], sp: 3, spN: 1, men: 0.1 };
 export const LAB_RUN = ['card4', 'rr', 'crate', 'trap', 'sp2', 'fx1', 'men', 'gun2', 'tier', 'rr2'];
 export const RELIC_IDS = Object.keys(RELICS);
 

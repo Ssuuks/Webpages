@@ -172,19 +172,30 @@ test('고르기: 2회차 3장 · 노트 문턱 · 단계별 두 id만 허용', (
 
 test('원정 옵션은 열린 단계의 판 안 갈래만 싣는다', () => {
   const d = readyLab(55);
-  d.lab = ['card4', 'crate', 'sp2', 'men', 'tier', 'coin'];
+  d.lab = ['card4', 'crate', 'sp2', 'men', 'tier', 'coin', 'unknown'];
   assert.deepEqual(L.labOpt(d), ['card4', 'crate', 'sp2', 'men', 'tier']);
   assert.deepEqual(L.labOpt(S.defaults()), []);
 });
 
-test('유료 원정 정산: 코인 20% 또는 출전 동료마다 신호 +2, 미정산은 그대로', () => {
-  const d = S.defaults(); d.lab[5] = 'coin';
+test('판 밖 연구소 갈래는 잠금·노트 부족이면 무시하고, 열린 유료 원정만 정산한다', () => {
+  const locked = S.defaults(); locked.lab[5] = 'coin';
+  const lockedNews = [];
+  L.labMeta(locked, { mode: 'endless', paid: true, coins: 1000, lead: 'mungchi', sup: ['fox'] }, lockedNews);
+  assert.equal(locked.coins, 0);
+  assert.deepEqual(lockedNews, []);
+  const notesShort = readyLab(4); notesShort.lab[5] = 'coin';
+  const shortNews = [];
+  L.labMeta(notesShort, { mode: 'endless', paid: true, coins: 1000, lead: 'mungchi', sup: ['fox'] }, shortNews);
+  assert.equal(notesShort.coins, 0);
+  assert.deepEqual(shortNews, []);
+
+  const d = readyLab(55); d.lab[5] = 'coin';
   const news = [];
-  L.labMeta(d, { mode: 'endless', paid: true, coins: 500, lead: 'mungchi', sup: ['fox'] }, news);
-  assert.equal(d.coins, 100);
-  assert.deepEqual(news, [{ k: 'lab', coin: 100, sig: 0 }]);
-  assert.equal(V.newsText(news[0]), '연구소 — 원정 코인 +100');
-  const sig = S.defaults(); sig.lab[5] = 'sig';
+  L.labMeta(d, { mode: 'endless', paid: true, coins: 1000, lead: 'mungchi', sup: ['fox'] }, news);
+  assert.equal(d.coins, 200);
+  assert.deepEqual(news, [{ k: 'lab', coin: 200, sig: 0 }]);
+  assert.equal(V.newsText(news[0]), '연구소 — 원정 코인 +200');
+  const sig = readyLab(55); sig.lab[5] = 'sig';
   sig.mates.mungchi = { lv: 1, star: 1, sig: 0, res: 0 };
   sig.mates.fox = { lv: 1, star: 1, sig: 0, res: 0 };
   const sigNews = [];
@@ -196,6 +207,29 @@ test('유료 원정 정산: 코인 20% 또는 출전 동료마다 신호 +2, 미
   L.labMeta(sig, { mode: 'endless', paid: false, coins: 500, lead: 'mungchi', sup: ['fox'] }, sigNews);
   assert.equal(JSON.stringify([sig.coins, sig.mates, sig.town]), before);
   assert.equal(sigNews.length, 1);
+});
+
+test('함정 갈래의 원인 키는 실제 네 원인만 둔다', async () => {
+  assert.deepEqual(R.LAB.trapBy, ['saw', 'fire', 'rock', 'mine']);
+  const core = await readFile(new URL('../assets/core.js', import.meta.url), 'utf8');
+  for (const cause of R.LAB.trapBy) assert.match(core, new RegExp(`lose\\(s,[^;]*'${cause}'`), cause);
+  assert.ok(!R.LAB.trapBy.includes('trap'));
+});
+
+test('첫 특수병 갈래의 Lv2 인원은 LAB.spN으로 센다', async () => {
+  assert.ok(Number.isInteger(R.LAB.spN) && R.LAB.spN >= 1);
+  const core = await readFile(new URL('../assets/core.js', import.meta.url), 'utf8');
+  assert.match(core, /labOn\(s, 'sp2'\) && \(s\.stats\.spGot\s*\|\s*0\) < LAB\.spN/);
+});
+
+test('LAB.spN명이 Lv2로 합류하고 그다음은 Lv1이다', () => {
+  const s = C.newEndless(base({ lab: ['', '', 'sp2'] }));
+  const ids = R.UNIT_IDS.slice(0, 3);
+  for (const id of ids) {
+    s.endless.offer = [{ k: 'unit', u: id, n: 1 }];
+    C.pickCard(s, 0);
+  }
+  assert.deepEqual(s.squad.sp.map((u) => u.lv), ids.map((_, i) => i < R.LAB.spN ? R.LAB.sp : 1));
 });
 
 test('원정 이어 하기: e.lab과 지문이 저장·불러오기 뒤 유지된다', () => {
