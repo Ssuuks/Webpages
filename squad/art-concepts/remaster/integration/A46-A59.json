@@ -895,8 +895,10 @@
           "visualReviewed": true
         }
       ],
-      "decision": "retain existing; screen validation pending",
-      "limits": "Actual battle HUD layout, contrast, semantic color, click targets and gate digits not verified. Legacy pet egg no longer new-art target after mate/call migration. Preserve icons and numeric fonts; 10-U5 screen-based selection pending."
+      "decision": "PARTIAL CODE-APPLIED: existing HUD icons retained; small-screen progress and pause layout adapted",
+      "limits": "Actual battle HUD layout, contrast, semantic color, click targets and gate digits not verified. Legacy pet egg no longer new-art target after mate/call migration. Preserve icons and numeric fonts; 10-U5 screen-based selection pending.",
+      "runtimeArtifact": "squad/index.html",
+      "verification": "mobile HOLD"
     },
     {
       "id": "A57",
@@ -918,8 +920,10 @@
         "squad/assets/town/portraits.webp",
         "squad/assets/town/town-cast.webp"
       ],
-      "decision": "retain existing; screen validation pending",
-      "limits": "10-U5 real result/growth/acquisition/next-sortie mobile screen inspection and targeted visual gaps. Not complete."
+      "decision": "PARTIAL CODE-APPLIED: scrollable results details with always-visible next/upgrade/town actions and prioritized rewards; no economic or settlement changes",
+      "limits": "10-U5 real result/growth/acquisition/next-sortie mobile screen inspection and targeted visual gaps. Not complete.",
+      "runtimeArtifact": "squad/index.html, squad/assets/main.js",
+      "verification": "mobile HOLD"
     },
     {
       "id": "A58",
