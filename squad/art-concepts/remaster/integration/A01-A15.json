@@ -206,8 +206,11 @@
           "112ee11db513822cadac5d2fcfbb4cdc08ae54e1"
         ]
       ],
-      "decision": "existing runtime retained; candidate conversion/validation pending",
-      "limits": "Common scale chosen to fit wide skill poses; normal pose height around 60/88 px. Runtime and actual browser animation validation pending."
+      "decision": "CODE-APPLIED: original candidate PNG 15 frames converted to 24-color logical grid, all anchors bottom aligned, KO 14px height; existing hero pose contract retained; mobile verification HOLD",
+      "limits": "Common scale chosen to fit wide skill poses; normal pose height around 60/88 px. Runtime and actual browser animation validation pending.",
+      "runtimeArtifact": "squad/assets/pix/heroines.js",
+      "runtimeKey": "hero_mungchi",
+      "verification": "PNG SHA/decoder, frame counts and footprint checked; independent tests/mobile HOLD"
     },
     {
       "id": "A07",
@@ -668,8 +671,11 @@
         "path": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/far-ridge-strip-crop-v04.png",
         "sha": "20efc52f73e230a6c5d34f018842fb0eca37be62"
       },
-      "decision": "existing runtime retained; candidate conversion/validation pending",
-      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged."
+      "decision": "CODE-APPLIED: source alpha ridge reduced to 96-column far-height profile; original palette retained",
+      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged.",
+      "runtimeArtifact": "squad/assets/pix/ground.js",
+      "runtimeKey": "SAND_FAR",
+      "verification": "source SHA/PNG decoded, mobile HOLD"
     }
   ]
 }
