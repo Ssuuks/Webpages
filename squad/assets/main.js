@@ -1476,6 +1476,15 @@ function segSpark(st) {
   wrap.append(h, svg);
   return wrap;
 }
+// 결과 화면에 계산된 보상만 표시한다. 정산이나 저장은 이 함수에서 하지 않는다.
+function renderResultStats(lines) {
+  const stats = $('resStats');
+  const reward = (label) => label === '획득 코인' || label === '부품';
+  const unlock = (label) => ['새 대장 합류', '새 동료 합류', '새 탄종 열림', '새 총 열림', '새로 열림', '이정표 첫 보상', '신호'].includes(label);
+  const ordered = [...lines.filter(([a]) => reward(a)), ...lines.filter(([a]) => !reward(a))];
+  stats.innerHTML = ordered.map(([a, b]) => `<div class="${reward(a) ? 'res-reward' : unlock(a) ? 'res-unlock' : ''}"><span>${a}</span><b>${b}</b></div>`).join('');
+  $('resScroll').scrollTop = 0;
+}
 function fillResDmg(endless) {
   const el = $('resDmg');
   el.textContent = '';
@@ -1974,7 +1983,7 @@ function finishEndless() {
   // 이 판의 기록으로 새 단계가 열렸으면(캠페인의 '새 탄종 열림'과 같은 자리) — 다음 판 출발 카드가 한 줄로 다시 알린다
   if (got.opened.length) lines.push(['새로 열림', `${got.opened.join(', ')} — 다음 판부터`]);
   fieldView.renderResult(got.news, 'lab');
-  $('resStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+  renderResultStats(lines);
   fillResDmg(true);   // 39.3: 무한모드 — 출처별 피해·잃은 병력·구간별 병력 곡선
   $('resNear').hidden = true;
   const cause = CAUSE[s.cause] || CAUSE.foe;
@@ -3562,7 +3571,7 @@ function finish() {
     }
   }
   if (!starsBefore && allStars(data)) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 대장 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}` : `2회차가 열리면 강화 +${CAPS.upgStep}단계 · 대장 +${CAPS.heroStep}레벨 더`]);
-  $('resStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+  renderResultStats(lines);
   fieldView.renderResult(villageResult.news, 'quest');
   fillResDmg(false);   // 39.3: 캠페인은 위 셋만
   renderNear(won);
