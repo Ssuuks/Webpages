@@ -2,7 +2,7 @@
   "id": "A35",
   "region": "park",
   "date": "2026-12-07",
-  "status": "PARTIAL-HOLD",
+  "status": "HOLD-CANDIDATE-PREPARED",
   "runtimeAdoption": false,
   "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset.",
   "source": {
@@ -85,11 +85,155 @@
       "horizontalEdgeEqual": true,
       "anchor": "bottom row (y=63), x periodic",
       "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+    },
+    {
+      "name": "balloon-64-v01.png",
+      "sha": "7589394bea4bce5d34828245ddc609f372668e6f",
+      "kind": "balloon",
+      "dimensions": [
+        64,
+        64
+      ],
+      "bounds": [
+        18,
+        9,
+        44,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "sourceLogicalCell": [
+        9,
+        17
+      ],
+      "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+      "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+    },
+    {
+      "name": "booth-64-v01.png",
+      "sha": "585d21df4bd572063ff5faa3d68dc1da84e56723",
+      "kind": "booth",
+      "dimensions": [
+        64,
+        64
+      ],
+      "bounds": [
+        11,
+        21,
+        49,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "sourceLogicalCell": [
+        14,
+        13
+      ],
+      "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+      "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+    },
+    {
+      "name": "lamp2-64-v01.png",
+      "sha": "cd77cb480f7787040e1077cc7bb5446175f4aabc",
+      "kind": "lamp2",
+      "dimensions": [
+        64,
+        64
+      ],
+      "bounds": [
+        15,
+        12,
+        47,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "sourceLogicalCell": [
+        11,
+        16
+      ],
+      "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+      "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+    },
+    {
+      "name": "popcorn-64-v01.png",
+      "sha": "4b8fd660df47a077a2bd4bef0554b337d73fb58e",
+      "kind": "popcorn",
+      "dimensions": [
+        64,
+        64
+      ],
+      "bounds": [
+        16,
+        12,
+        51,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "sourceLogicalCell": [
+        10,
+        12
+      ],
+      "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+      "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+    },
+    {
+      "name": "teddy-64-v01.png",
+      "sha": "767e1c630393abb1ab9573c30f7b36b597a29ab6",
+      "kind": "teddy",
+      "dimensions": [
+        64,
+        64
+      ],
+      "bounds": [
+        16,
+        20,
+        47,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "sourceLogicalCell": [
+        8,
+        10
+      ],
+      "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+      "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
     }
   ],
   "remaining": [
-    "five individual props",
-    "actual horizon scale, parallax seam and mobile gameplay comparison"
+    "Visual quality at 390×844, actual world height, parallax seams and adoption checks; X-U5/X-U7 approval pending. Original code sprite fallback remains."
   ],
   "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
 }
