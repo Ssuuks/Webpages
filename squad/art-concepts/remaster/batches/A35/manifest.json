@@ -1,0 +1,239 @@
+{
+  "id": "A35",
+  "region": "park",
+  "date": "2026-12-07",
+  "status": "HOLD-CANDIDATE-PREPARED",
+  "runtimeAdoption": false,
+  "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset.",
+  "source": {
+    "path": "squad/assets/pix/biomes.js",
+    "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+  },
+  "files": [
+    {
+      "name": "park-road-tile-v01.png",
+      "sha": "442389888f253458d5fb3f9a50e7ce696fd55400",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "road",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          30.05,
+          32.98,
+          35.59
+        ],
+        "minSemanticDeltaE76": 38.23
+      }
+    },
+    {
+      "name": "park-ground-tile-v01.png",
+      "sha": "0b7827c0790f8c7bcf82c42a50034d31ce7ec92e",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "ground",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          33.68,
+          36.54,
+          39.1
+        ],
+        "minSemanticDeltaE76": 29.98
+      }
+    },
+    {
+      "name": "park-far-layer-v01.png",
+      "sha": "9e638298363c060bbef528ccc992afa611e48783",
+      "kind": "far",
+      "dimensions": [
+        192,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "horizontalEdgeEqual": true,
+      "anchor": "bottom row (y=63), x periodic",
+      "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+    },
+    {
+      "name": "park-mid-layer-v01.png",
+      "sha": "cbd1c9899dfc834e1c75608d2cbc05611a76fee1",
+      "kind": "mid",
+      "dimensions": [
+        192,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "horizontalEdgeEqual": true,
+      "anchor": "bottom row (y=63), x periodic",
+      "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+    },
+    {
+      "name": "balloon-64-v01.png",
+      "sha": "7589394bea4bce5d34828245ddc609f372668e6f",
+      "kind": "balloon",
+      "dimensions": [
+        64,
+        64
+      ],
+      "bounds": [
+        18,
+        9,
+        44,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "sourceLogicalCell": [
+        9,
+        17
+      ],
+      "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+      "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+    },
+    {
+      "name": "booth-64-v01.png",
+      "sha": "585d21df4bd572063ff5faa3d68dc1da84e56723",
+      "kind": "booth",
+      "dimensions": [
+        64,
+        64
+      ],
+      "bounds": [
+        11,
+        21,
+        49,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "sourceLogicalCell": [
+        14,
+        13
+      ],
+      "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+      "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+    },
+    {
+      "name": "lamp2-64-v01.png",
+      "sha": "cd77cb480f7787040e1077cc7bb5446175f4aabc",
+      "kind": "lamp2",
+      "dimensions": [
+        64,
+        64
+      ],
+      "bounds": [
+        15,
+        12,
+        47,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "sourceLogicalCell": [
+        11,
+        16
+      ],
+      "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+      "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+    },
+    {
+      "name": "popcorn-64-v01.png",
+      "sha": "4b8fd660df47a077a2bd4bef0554b337d73fb58e",
+      "kind": "popcorn",
+      "dimensions": [
+        64,
+        64
+      ],
+      "bounds": [
+        16,
+        12,
+        51,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "sourceLogicalCell": [
+        10,
+        12
+      ],
+      "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+      "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+    },
+    {
+      "name": "teddy-64-v01.png",
+      "sha": "767e1c630393abb1ab9573c30f7b36b597a29ab6",
+      "kind": "teddy",
+      "dimensions": [
+        64,
+        64
+      ],
+      "bounds": [
+        16,
+        20,
+        47,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "anchor": [
+        32,
+        59
+      ],
+      "sourceLogicalCell": [
+        8,
+        10
+      ],
+      "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+      "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+    }
+  ],
+  "remaining": [
+    "Visual quality at 390×844, actual world height, parallax seams and adoption checks; X-U5/X-U7 approval pending. Original code sprite fallback remains."
+  ],
+  "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
+}

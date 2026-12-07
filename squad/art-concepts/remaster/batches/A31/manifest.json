@@ -1,0 +1,199 @@
+{
+  "id": "A31",
+  "region": "snow",
+  "date": "2026-12-07",
+  "status": "HOLD-CANDIDATE-PREPARED",
+  "runtimeAdoption": false,
+  "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset.",
+  "source": {
+    "path": "squad/assets/pix/art.js",
+    "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+  },
+  "files": [
+    {
+      "name": "snow-road-tile-v01.png",
+      "sha": "7900e0382680786711a6058e253ee91a0d86ce52",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "road",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          35.44,
+          38.69,
+          41.26
+        ],
+        "minSemanticDeltaE76": 41.89
+      }
+    },
+    {
+      "name": "snow-ground-tile-v01.png",
+      "sha": "05979b2570099be38cdf7d68f6540122adc0c95d",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "ground",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          91.95,
+          94.74,
+          97.21
+        ],
+        "minSemanticDeltaE76": 39.74
+      }
+    },
+    {
+      "name": "pine-64-v01.png",
+      "sha": "83dfd64428912f58be8fb5395001c59260725ac4",
+      "dimensions": [
+        64,
+        64
+      ],
+      "kind": "pine",
+      "anchor": [
+        32,
+        59
+      ],
+      "bounds": [
+        12,
+        6,
+        47,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+    },
+    {
+      "name": "pine2-64-v01.png",
+      "sha": "b79cf0a33743ff2843129ade52b4bff14dd54057",
+      "dimensions": [
+        64,
+        64
+      ],
+      "kind": "pine2",
+      "anchor": [
+        32,
+        59
+      ],
+      "bounds": [
+        15,
+        21,
+        44,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+    },
+    {
+      "name": "snowman-64-v01.png",
+      "sha": "63ce8300c446ecbe7357bc1ae5b62e2dbbf63f86",
+      "dimensions": [
+        64,
+        64
+      ],
+      "kind": "snowman",
+      "anchor": [
+        32,
+        59
+      ],
+      "bounds": [
+        17,
+        9,
+        46,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+    },
+    {
+      "name": "ice-64-v01.png",
+      "sha": "f8930b97d1a1909b0b9e0dd08e0a184837a1be31",
+      "dimensions": [
+        64,
+        64
+      ],
+      "kind": "ice",
+      "anchor": [
+        32,
+        59
+      ],
+      "bounds": [
+        11,
+        36,
+        52,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+    },
+    {
+      "name": "drift-64-v01.png",
+      "sha": "59c4a6a9f4d737ad70e72b5c971229ddf0663d45",
+      "dimensions": [
+        64,
+        64
+      ],
+      "kind": "drift",
+      "anchor": [
+        32,
+        59
+      ],
+      "bounds": [
+        14,
+        46,
+        47,
+        59
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+    }
+  ],
+  "remaining": [
+    "far/mid existing candidates: seam and live-view checks; props world-scale and 390×844 validation"
+  ],
+  "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval.",
+  "reuse": [
+    {
+      "kind": "far",
+      "path": "squad/art-concepts/regions/snow-base-far-v01.webp",
+      "sha": "3747b520f733e4d126c467c9a1574d3b749509c6"
+    },
+    {
+      "kind": "mid",
+      "path": "squad/art-concepts/regions/snow-base-mid-v01.webp",
+      "sha": "9cbb2afeefe02d0fc82db1aefa1ba1575261e15c"
+    },
+    {
+      "kind": "additional props reference only",
+      "path": "squad/art-concepts/regions/snow-base-props-v01.webp",
+      "sha": "cb2911f7b2c2e06efd650463ca9885123c3e45ed"
+    }
+  ]
+}
