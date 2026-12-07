@@ -1,7 +1,7 @@
 {
   "id": "A03",
   "date": "2026-12-07",
-  "status": "PARTIAL",
+  "status": "CANDIDATE-DONE",
   "method": "Code-based hand-drawn procedural pixel art (new raster, not a copy of legacy runtime sprites), rear candidate visually inspected for silhouette/gear; front pose specification from art.js captive(). No image generator input.",
   "references": [
     {
@@ -49,7 +49,82 @@
     "visual": "Three front-facing frames, differentiated left/right arm and crying; no cage or background; equipment retained. Preview visually inspected at 112x120 per cell.",
     "alpha": "binary transparent alpha by construction",
     "footAnchor": "fixed boots at y=27 in 28x30 source, scaled to 56x60",
-    "limitations": "Exact runtime anchor and 1x/2x browser test pending; visual consistency with existing high-resolution art requires UX review."
+    "limitations": "Actual 1x/2x raster checked; exact runtime anchor integration and browser test remain separate UX adoption gate.",
+    "bounds": [
+      [
+        4,
+        4,
+        51,
+        55,
+        1956
+      ],
+      [
+        4,
+        4,
+        51,
+        55,
+        1904
+      ],
+      [
+        8,
+        4,
+        51,
+        55,
+        1872
+      ]
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "scaleBounds": {
+      "1": [
+        [
+          1,
+          1,
+          12,
+          13,
+          128
+        ],
+        [
+          1,
+          1,
+          12,
+          13,
+          126
+        ],
+        [
+          2,
+          1,
+          12,
+          13,
+          123
+        ]
+      ],
+      "2": [
+        [
+          2,
+          2,
+          25,
+          27,
+          489
+        ],
+        [
+          2,
+          2,
+          25,
+          27,
+          476
+        ],
+        [
+          4,
+          2,
+          25,
+          27,
+          468
+        ]
+      ]
+    }
   },
   "runtimeAdoption": false
 }

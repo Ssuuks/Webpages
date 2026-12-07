@@ -4,9 +4,9 @@
 
 | ID | 작업 | 상태 | 선행 |
 |---|---|---|---|
-| [A01](A01.md) | 화염병 투척병 외형 정합 및 공격 (a~d) | PARTIAL ([v03 후보](../batches/A01/manifest-v03.json); 1x/2x 검수 대기; #92 보존) | — |
-| [A02](A02.md) | 구조 저격병 | PARTIAL ([3프레임 후보](../batches/A02/manifest.json); 기술 검수 대기) | — |
-| [A03](A03.md) | 구조 로켓병 | PARTIAL ([3프레임 후보](../batches/A03/manifest.json); 기술 검수 대기) | — |
+| [A01](A01.md) | 화염병 투척병 외형 정합 및 공격 (a~d) | CANDIDATE-DONE ([v04 후보](../batches/A01/manifest-v04.json); UX 적용 대기; #92 보존) | — |
+| [A02](A02.md) | 구조 저격병 | CANDIDATE-DONE ([3프레임 후보](../batches/A02/manifest.json); UX 적용 대기) | — |
+| [A03](A03.md) | 구조 로켓병 | CANDIDATE-DONE ([3프레임 후보](../batches/A03/manifest.json); UX 적용 대기) | — |
 | [A04](A04.md) | 구조 화염병 투척병 | AFTER-MASTER | A01a 외형 마스터 검수 통과 |
 | [A05](A05.md) | 로켓병 공격 연결 | REVIEW | — |
 | [A06](A06.md) | 뭉치 전투 애니메이션 | REVIEW | — |
