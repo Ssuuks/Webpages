@@ -373,7 +373,8 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 #pSp.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }   /* 아래로 더 있다(main.js pSpMore) */
 .hero-cap { font-size: 13px; text-align: center; }
 .card-hero { pointer-events: auto; margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; background: var(--panel); border: 3px solid var(--edge); font-family: var(--display); font-size: 15px; box-shadow: 0 3px 0 var(--edge); }
-.card-hero canvas, .card-hero .fallback { width: 32px; height: 32px; border-radius: 50%; background: var(--panel2); }
+.card-hero { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.card-hero canvas, .card-hero .fallback { flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%; background: var(--panel2); }
 .card-go { pointer-events: auto; margin-top: 10px; }
 /* 숨은 동안에도 자리는 차지한다 — 칩을 누르는 순간 버튼이 나타나 칩이 밀리면 손을 뗄 때 칩 밖이 되어 눌림이 사라졌다 */
 .card-go.off { visibility: hidden; pointer-events: none; }
@@ -381,7 +382,11 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 
 /* HUD */
 #hud { position: fixed; left: 0; right: 0; top: 0; z-index: 10; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); pointer-events: none; }
-.hud-top { display: flex; align-items: center; gap: 10px; }
+.hud-top { display: flex; align-items: center; gap: 8px; }
+.hud-top > .prog { min-width: 24px; }
+#btnPause { flex: 0 0 44px; }
+.hud-coins { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 360px) { .hud-top { gap: 5px; } .hud-top .hud-lvl { font-size: 17px; } .hud-top #hudTime { font-size: 13px; } .hud-top .hud-coins { padding-inline: 5px; } }
 .hud-lvl { font-family: var(--display); font-size: 20px; text-shadow: 0 2px 0 var(--edge); white-space: nowrap; }
 #hudTime { font-size: 16px; opacity: .9; }   /* 80절 판 시간 */
 .prog { flex: 1; position: relative; height: 12px; border-radius: 6px; background: rgba(14, 10, 26, 0.65); border: 2px solid var(--edge); overflow: hidden; }
@@ -515,7 +520,25 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 #zoneBanner.near { border-color: #C0457A; }
 @keyframes zoneIn { from { transform: translate(-50%, 10px) scale(1.25); opacity: 0; } }
 
-/* 결과 */
+/* 결과 — 보상/전투 기록만 스크롤하고 다음 출격·강화·마을은 항상 하단에 둔다. */
+#scrResult > .sheet { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.result-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 18px 16px 8px; }
+.result-actions { flex: none; padding: 12px 16px 16px; background: var(--panel); border-top: 1px solid var(--line); }
+.result-actions .btn { min-height: 48px; }
+.result-scroll .result-extra { margin: 8px 0; }
+#resStats .res-reward { padding: 12px 10px; border: 1px solid rgba(255,201,60,.45); border-radius: 10px; background: rgba(255,201,60,.08); margin: 2px 0 6px; }
+#resStats .res-reward b { color: var(--amber); font-size: 18px; }
+#resStats .res-unlock { border-left: 2px solid var(--amber); padding-left: 8px; }
+#resStats b { min-width: 0; overflow-wrap: anywhere; }
+#resStats b span { white-space: normal; }
+@media (max-width: 360px), (max-height: 650px) {
+  .result-scroll { padding: 12px 12px 6px; }
+  .result-actions { padding: 10px 12px 12px; gap: 8px; }
+  .result-actions .btn { min-height: 44px; }
+  #scrResult #resTitle { font-size: 42px; }
+  #scrResult #resStars span { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { #resStars span { transition: none; } }
 #resTitle { font-family: var(--display); font-size: 56px; text-align: center; color: var(--amber); line-height: 1.05; text-shadow: 0 4px 0 var(--amber-dark), 0 7px 0 var(--edge); }
 #scrResult.lost #resTitle { color: var(--red); text-shadow: 0 4px 0 #A92644, 0 7px 0 var(--edge); }
 #resStars { display: flex; justify-content: center; gap: 10px; margin: 6px 0 10px; }
@@ -1077,18 +1100,22 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrResult" class="screen dim" hidden>
   <div class="sheet">
+    <div class="result-scroll" id="resScroll" tabindex="0" aria-label="전투 결과 상세">
     <div id="resTitle">승리!</div>
     <div id="resStars"><span>★</span><span>★</span><span>★</span></div>
     <div id="resCause" hidden></div>
     <div id="resNear" hidden></div>
     <div class="field-notice" id="resFieldNews" role="status" hidden></div>
     <div id="resStats"></div>
-    <div id="resDmg"></div>
-    <div class="stack">
-      <button id="resPrimary" class="btn primary" data-focus>다음 레벨</button>
+    <div class="stack result-extra">
       <button id="resReplay" class="btn" hidden>다시 하기</button>
       <button id="resHelp" class="btn" hidden></button>
       <button id="resBackup" class="btn small" hidden>백업 코드 복사(저장이 꺼져 있어요)</button>
+    </div>
+    <div id="resDmg"></div>
+    </div>
+    <div class="stack result-actions">
+      <button id="resPrimary" class="btn primary" data-focus>다음 레벨</button>
       <div class="row"><button id="resUpg" class="btn">강화</button><button id="resMenu" class="btn" style="position:relative">마을로<i class="nudge" id="resDot" hidden></i></button></div>
     </div>
   </div>
