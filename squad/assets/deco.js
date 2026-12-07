@@ -202,7 +202,7 @@ export const SCAR_NAMES = { shop: '꾸미기 상점', quests: '의뢰 게시판'
 export function scarList(d) {
   const f = d.fort || {};
   const name = (id) => (FAC[id] ? FAC[id].name : SCAR_NAMES[id] || (LIFE.find((x) => x.id === id) || {}).name || id);
-  return [...(Array.isArray(f.scar) ? f.scar : []), ...(Array.isArray(f.mark) ? f.mark : [])].map((id) => ({ id, name: name(id), fac: !!FAC[id] }));
+  return (Array.isArray(f.scar) ? f.scar : []).map((id) => ({ id, name: name(id), fac: !!FAC[id] }));
 }
 /* 놓지 않은 꾸미기가 있고 놓을 칸이 남았다 */
 export function decoDot(d) {
