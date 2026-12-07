@@ -1,3 +1,4 @@
+import { partsEvent } from './playlog.js';
 /* 파견(STORY.md 10.3 — 7-E2) — DOM 없는 셈. 덱에 넣지 않은 동료를 새벽 지도의 땅(town.dawnLoops ≥ 1)에 보내면 출격 SEND.days번 뒤 돌아온다.
    보상 굴림은 저장에서 정해진다(hash(VERSION, 이름표, id, 땅, 보낸 날)) — 확률은 sendInfo로 화면에. 저장: send [{ id, to, back, at }] · 찾은 꾸미기는 town.found(deco.js가 셈에 넣는다).
    send → deco 한 방향(deco는 send를 부르지 않는다). 판 규칙은 건드리지 않는다. */
@@ -86,6 +87,7 @@ export function daySend(d, news = []) {
     d.coins = (d.coins | 0) + coin;
     addSig(d, x.id, sig);
     d.parts = (d.parts | 0) + parts;
+    partsEvent(d, 'dispatch-return', parts, { to: x.to, mate: x.id });
     news.push({ k: 'send', id: x.id, to: x.to, coin, sig, parts, deco });
   }
   d.send = remain;
