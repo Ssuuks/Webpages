@@ -1,0 +1,306 @@
+{
+  "id": "A37",
+  "region": "city",
+  "date": "2026-12-07",
+  "status": "HOLD-CANDIDATE-PREPARED",
+  "runtimeAdoption": false,
+  "codeReference": "squad/assets/pix/foes.js FOE_BIOMES.city",
+  "baseRef": "6c275be1ebbb015f570a84507034e22c6d8ef319",
+  "method": "Decode existing inspected 2x candidate PNGs. Region palette remapping with spatially masked garment/head accent treatment preserving original shading, alpha and animation. Not a new painted master or exact recreation of every code accessory. No projectile baked into spit. No generator reference transfer.",
+  "files": [
+    {
+      "name": "grunt-city-2x-v01.png",
+      "sha": "55fc1a7ba6b545dc0da50750c968266e879827bf",
+      "kind": "grunt",
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+        "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+      },
+      "dimensions": [
+        84,
+        60
+      ],
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "mapping": [
+        "0 walk contact",
+        "1 walk passing",
+        "2 walk contact",
+        "3 walk passing",
+        "4 lunge windup",
+        "5 lunge"
+      ],
+      "alpha": "exact source alpha preserved, including transparent unused spit cell",
+      "bounds": [
+        [
+          6,
+          2,
+          21,
+          29
+        ],
+        [
+          6,
+          2,
+          21,
+          29
+        ],
+        [
+          6,
+          3,
+          21,
+          29
+        ],
+        [
+          5,
+          1,
+          21,
+          29
+        ],
+        [
+          3,
+          2,
+          23,
+          29
+        ],
+        [
+          2,
+          0,
+          24,
+          29
+        ]
+      ],
+      "footline": 29,
+      "anchorCandidate": [
+        14,
+        29
+      ],
+      "changedOpaquePixels": 1318,
+      "direction": "흰 셔츠·보라 넥타이색"
+    },
+    {
+      "name": "runner-city-2x-v01.png",
+      "sha": "8dfc0cdacb7c1a9e8153790ce16042a8ac877c38",
+      "kind": "runner",
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+        "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+      },
+      "dimensions": [
+        84,
+        60
+      ],
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "mapping": [
+        "0 walk contact",
+        "1 walk passing",
+        "2 walk contact",
+        "3 walk passing",
+        "4 lunge windup",
+        "5 lunge"
+      ],
+      "alpha": "exact source alpha preserved, including transparent unused spit cell",
+      "bounds": [
+        [
+          3,
+          0,
+          23,
+          29
+        ],
+        [
+          3,
+          0,
+          23,
+          29
+        ],
+        [
+          3,
+          0,
+          24,
+          29
+        ],
+        [
+          3,
+          0,
+          24,
+          29
+        ],
+        [
+          1,
+          3,
+          25,
+          29
+        ],
+        [
+          0,
+          3,
+          26,
+          29
+        ]
+      ],
+      "footline": 29,
+      "anchorCandidate": [
+        14,
+        29
+      ],
+      "changedOpaquePixels": 1369,
+      "direction": "주황 후드·청록 포인트"
+    },
+    {
+      "name": "spit-city-2x-v01.png",
+      "sha": "add2611ee6884f9c3af69a382dc6dfc4363e4486",
+      "kind": "spit",
+      "source": {
+        "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+        "sha": "999f80798794e3838202aed0be8ab29f82bb5569"
+      },
+      "dimensions": [
+        84,
+        60
+      ],
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "mapping": [
+        "0 idle",
+        "1 inflate",
+        "2 cheeks",
+        "3 prefire",
+        "4 fire projectile separated",
+        null
+      ],
+      "alpha": "exact source alpha preserved, including transparent unused spit cell",
+      "bounds": [
+        [
+          5,
+          1,
+          21,
+          29
+        ],
+        [
+          5,
+          0,
+          21,
+          29
+        ],
+        [
+          5,
+          0,
+          21,
+          29
+        ],
+        [
+          2,
+          2,
+          24,
+          29
+        ],
+        [
+          2,
+          2,
+          25,
+          29
+        ]
+      ],
+      "footline": 29,
+      "anchorCandidate": [
+        14,
+        29
+      ],
+      "changedOpaquePixels": 935,
+      "protectedGreenSourcePixels": 298,
+      "direction": "노란 모자색·회색 옷"
+    },
+    {
+      "name": "brute-city-2x-v01.png",
+      "sha": "e25bda5f2bc33eef8026201c781c247ae281739f",
+      "kind": "brute",
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+        "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+      },
+      "dimensions": [
+        120,
+        132
+      ],
+      "cell": [
+        60,
+        66
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "mapping": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "alpha": "exact source alpha preserved, including transparent unused spit cell",
+      "bounds": [
+        [
+          1,
+          4,
+          58,
+          65
+        ],
+        [
+          0,
+          5,
+          59,
+          65
+        ],
+        [
+          0,
+          6,
+          59,
+          65
+        ],
+        [
+          0,
+          5,
+          59,
+          65
+        ]
+      ],
+      "footline": 65,
+      "anchorCandidate": [
+        30,
+        65
+      ],
+      "changedOpaquePixels": 6074,
+      "direction": "노란 안전모색·무채색 작업복"
+    }
+  ],
+  "checks": {
+    "all20PNGsViewed": true,
+    "perFileEncodeDecodeExact": true,
+    "alphaMaskExactSource": true,
+    "boundsAndFootlineUnchangedFromSource": true,
+    "spitGreenSourcePixelsPreserved": 298
+  },
+  "limits": [
+    "Source candidate cell is padded relative to runtime logical frame; mapping/anchors are candidate only and not proven collision-equivalent to code sprite.",
+    "Regional accessory silhouettes (hats, mushrooms, goggles etc.) remain approximate because original alpha is preserved; original code skin remains fallback.",
+    "Exact runtime SPIT_TELL palette, variant a/b, hit flash, semantic color contrast, LOD, animation timing, 390×844 mobile gameplay and performance remain untested.",
+    "X-U5 and 10-U3 approval required before runtime adoption."
+  ]
+}

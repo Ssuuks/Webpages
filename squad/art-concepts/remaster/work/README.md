@@ -39,11 +39,11 @@
 | [A33](A33.md) | 숲 환경 | HOLD · 9개 준비 후보 ([manifest](../batches/A33/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
 | [A34](A34.md) | 협곡 환경 | HOLD · 9개 준비 후보 ([manifest](../batches/A34/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
 | [A35](A35.md) | 놀이공원 환경 | HOLD · 9개 준비 후보 ([manifest](../batches/A35/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
-| [A36](A36.md) | 눈보라 좀비 변형 | HOLD | X-U5 통과 + 10-U3 승인 |
-| [A37](A37.md) | 도시 좀비 변형 | HOLD | X-U5 통과 + 10-U3 승인 |
-| [A38](A38.md) | 숲 좀비 변형 | HOLD | X-U5 통과 + 10-U3 승인 |
-| [A39](A39.md) | 협곡 좀비 변형 | HOLD | X-U5 통과 + 10-U3 승인 |
-| [A40](A40.md) | 놀이공원 좀비 변형 | HOLD | X-U5 통과 + 10-U3 승인 |
+| [A36](A36.md) | 눈보라 좀비 변형 | HOLD · 4종 21프레임 준비 후보 ([manifest](../batches/A36/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U3 승인 |
+| [A37](A37.md) | 도시 좀비 변형 | HOLD · 4종 21프레임 준비 후보 ([manifest](../batches/A37/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U3 승인 |
+| [A38](A38.md) | 숲 좀비 변형 | HOLD · 4종 21프레임 준비 후보 ([manifest](../batches/A38/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U3 승인 |
+| [A39](A39.md) | 협곡 좀비 변형 | HOLD · 4종 21프레임 준비 후보 ([manifest](../batches/A39/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U3 승인 |
+| [A40](A40.md) | 놀이공원 좀비 변형 | HOLD · 4종 21프레임 준비 후보 ([manifest](../batches/A40/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U3 승인 |
 | [A41](A41.md) | 우락이 보스 | HOLD | X-U5 통과 + 10-U4 승인 |
 | [A42](A42.md) | 빙수 보스 | HOLD | X-U5 통과 + 10-U4 승인 |
 | [A43](A43.md) | 와장창 보스 | HOLD | X-U5 통과 + 10-U4 승인 |
