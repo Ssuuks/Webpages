@@ -584,7 +584,14 @@ const FX_PAL = {
    flash: 흰 실루엣도 굽는다.   alts: 팔레트를 바꾼 변형(이름 → 팔레트 또는 { pal, out }).
    out: 외곽선 색(null이면 없음).   detail: 줄일 때 우선할 색. */
 export const SHEETS = {
-  soldier: { pal: 'team', frames: crowdFrames(SOL_HEAD, SOL_BODY, 12), alts: { hurt: 'teamHurt' }, muzzle: [11, 3], muzzles: [[11, 4], [11, 3], [11, 4], [11, 3], [11, 4], [11, 5]] },
+  soldier: { pal: 'team', frames: [
+  ["............","..bbbbbb....",".bbhhbbbb...","bbhbbbbbbb..","bbbbbbbbbb.g","hbbbbbbbbb.g","snnnBBnnns.g",".BOOOOOOB..g","BBOOOOOOBc.g","sBOOOOOOBsg.",".nnnnnnnn...","..kk..kk...."],
+  ["..bbbbbb....",".bbhhbbbb...","bbhbbbbbbb..","bbbbbbbbbb.g","hbbbbbbbbb.g","sBBnnnnnBs.g",".BOOOOOOB..g","BBOOOOOOBc.g","sBOOOOOOBsg.",".nnnnnnnn...","..kk..nn....","......kk...."],
+  ["............","..bbbbbb....",".bbhhbbbb...","bbhbbbbbbb..","bbbbbbbbbb.g","hbbbbbbbbb.g","snnnBBnnns.g",".BOOOOOOB..g","BBOOOOOOBc.g","sBOOOOOOBsg.",".nnnnnnnn...","..kk..kk...."],
+  ["..bbbbbb....",".bbhhbbbb...","bbhbbbbbbb..","bbbbbbbbbb.g","hbbbbbbbbb.g","sBBnnnnnBs.g",".BOOOOOOB..g","BBOOOOOOBc.g","sBOOOOOOBsg.",".nnnnnnnn...","..nn..kk....","..kk........"],
+  ["............","..hbbbbb....",".bbhhbbbb...","hbhbbbbbbb..","hbbbbbbbbb.g","hhhbbbbbbb.g","snnnnBBnBs.g",".BOOOOOOB..g","cBOOOOOOBc.g","sBOOOOOOBsg.",".nnnnnnnn...","..kk..kk...."],
+  ["............","............","..bbbbbb....",".bbhhbbbb...","bbhbbbbbbb..","hbbbbbbbbb.g","bbbbbbbbbb.g","snnnBBnnns.g","BBOOOOOOBc.g","sBOOOOOOBsg.",".nnnnnnnn...","..kk..kk...."]
+], alts: { hurt: 'teamHurt' }, muzzle: [11, 3], muzzles: [[11, 4], [11, 3], [11, 4], [11, 3], [11, 4], [11, 5]] },
   medic: { pal: 'medic', frames: crowdFrames(MED_HEAD, MED_BODY, 12), alts: { glow: { pal: 'medic', out: '#FF6FA0' }, hurt: 'medicHurt' } },
   sniper: { pal: 'sniper', frames: crowdFrames(SNP_HEAD, SNP_BODY, 12), alts: { hurt: 'sniperHurt' }, muzzle: [11, 0] },
   rocket: {
@@ -607,7 +614,14 @@ export const SHEETS = {
   /* 펫(뒷모습 두 장 · 얼굴 한 장 · 알) — pix/pets.js */
   ...PET_SHEETS,
 
-  grunt: { pal: ZG, frames: zombieWalk(0).concat(Z_LUNGE), lod: [1, 0.75, 0.5], flash: true },
+  grunt: { pal: ZG, frames: [
+  ["............","...ggGGGG...","..gGGGLLGG..",".gGGLLGGGGg.",".GWWGGGGWWG.",".gWKGGgGKWg.",".gppGKKGppg.","..gGGGtGGG..",".gguuUuuuGG.","..GuuUUUUg..","...UUUUUU...","...llllll...","...ff..ff..."],
+  ["....gGGGGg..","...GGGGLLGg.","..GGGLLGGGG.","..GWWGGGGWW.","..GWKGgGGKW.","..GppGKKGpp.","...GGGGtGGg.",".ggUUUUuuGg.","..GuuUuUUG..","...UUUUUU...","...llllll...","...ff..ll...",".......ff..."],
+  ["............","...ggGGGG...","..GGGGLLGG..",".GGGLLGGGGG.",".GWWGGGGWWG.",".gWKGGgGKWg.",".gppGKKGppg.","..gGGGtGGG..",".gGuuUuuuGG.","..gUUUUUUG..","...UUUUUU...","...llllll...","...ff..ff..."],
+  ["..gggGGG....",".gGGGLLGG...",".GGLLGGGGG..",".WWGGGGWWG..",".WKGGGgKWG..",".ppGKKGppG..",".ggggtGGG...",".gguuUUuuGg.","..guuUuuuG..","...UUUUUU...","...llllll...","...ll..ff...","...ff......."],
+  ["............","...gGGGgg...","..GGGGLLgg..",".GGGLLGGGGg.",".GWWGGGGWWG.",".GWKGGgGKWg.",".gpGKKKKGpg.","gG.GmmmmG.Gg","GGuuUUUUuuGG","..guUUUUg...","...UUUUUU...","...llllll...","...ff..ff..."],
+  ["..ggGGgg....",".gGGGLLGg...","gGGLLGGGGg..","GWWGGGGWWg..","gWKGGGGKWg..","gpGKKKKGpg..","G.GmWWmG.G..","gGUUUuUUGg..",".gUUUUUUg...","..UuUUUu....","..llllll....","..ff..ff....","............"]
+], lod: [1, 0.75, 0.5], flash: true },
   runner: { pal: ZR, frames: zombieWalk(1).concat(Z_LUNGE), lod: [1, 0.75, 0.5], flash: true },
   spit: { pal: ZS, frames: [0, 1, 2, 3, 4].map(SPIT_ROWS), lod: [1, 0.75, 0.5], flash: true },
   brute: { pal: ZB, frames: [0, 1, 2, 3].map(bruteOps), lod: [1, 0.75, 0.5], flash: true },
