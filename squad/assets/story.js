@@ -708,3 +708,5 @@ export const SHOUT_LINES = {
   newt: '자, 다 같이— 쉬는 날까지 영차!',
   puppy: '떨이예요 떨이~ 단골님 몫은 평생 공짜!',
 };
+/* 주민 명부 '수비대' 장(6-E2): 특별 전투 기록 이름(STORY.md 7.6 — lore/GLOSSARY.md '특별 전투 기록') */
+export const GUARD_REC = { p: '완벽 방어 — 한 명도 흩어지지 않은 밤', a: '아슬아슬 — 마지막 몇 명이 지킨 밤', f: '우두머리 빨리 잡기 — 일찍 끝난 밤' };

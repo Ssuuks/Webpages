@@ -76,7 +76,7 @@
 | `town.js` | 주민 수 · 마을 단계 · 날짜 · 건물 표 · 점 | `town.day` |
 | `mates.js` | 동료 · 덱 · 성 · 신호 · 공명 · 호출 | `mates` `deck` `parts` `call` |
 | `chronicle.js` | 장면 차례 · 명부 · 기억할 이름 · 첫 출격(#59) | `story` `roll` |
-| `guard.js` | 밤 행렬 경보 · 수비대 · 방어 보상 · B | `guard` `raid` |
+| `guard.js` | 밤 행렬 경보 · 수비대 · 방어 보상 · B · 다음 행렬 · 정찰 패턴 · 특별 기록 목록 | `guard` `raid` |
 | `defense.js` | 자동 · 위임 · 시설 · 소모품 · 지면 · 복구 · 훈련 | `fort` |
 
 **1차에서 더한 것**(지시서는 `work/done/`)
@@ -92,7 +92,7 @@
 
 - 판 규칙에 닿은 것은 둘이다: 원정 유물 풀(`opt.dawn` — 8-E2 · 8-E2b)과 연구소(`opt.lab` — 8-E3). 둘 다 `core.js`의 `newEndless`에 선택 필드로 든다.
 - 9-E1(진보스 글 · 엔딩 불꽃)은 `story.js` · `chronicle.js`에 더했다.
-- **2차 지시서가 더하는 것**(새 모듈은 없다): `bond.peekBond` · `village.tapPlaza` · `village.answerCamp` · `village.newsLeft` · `deco.placeOpen` · `deco.decoDot` · `send.sendDot`(7-E4), `store.SCAR_MORE` · `defense.setScarMore` · `fort.mark` · `village.scarMore` · `deco.SCAR_NAMES` · `deco.scarList`(7-E3), `guard.raidNext` · `raidScout` · `recList`(6-E2), `core.dawnPick` · `chronicle.dawnBand`(8-E6), `tools/questmap.mjs` · `tools/questbot.mjs`(8-E5).
+- **2차 지시서가 더하는 것**(새 모듈은 없다): `bond.peekBond` · `village.tapPlaza` · `village.answerCamp` · `village.newsLeft` · `deco.placeOpen` · `deco.decoDot` · `send.sendDot`(7-E4), `store.SCAR_MORE` · `defense.setScarMore` · `fort.mark` · `village.scarMore` · `deco.SCAR_NAMES` · `deco.scarList`(7-E3), `guard.raidNext` · `raidScout` · `recList` · `story.GUARD_REC`(6-E2), `core.dawnPick` · `chronicle.dawnBand`(8-E6), `tools/questmap.mjs` · `tools/questbot.mjs`(8-E5).
 - 가게 효과 · 파견 칸처럼 아래 모듈의 셈에 꾸미기가 닿는 곳은 그 모듈에 한 줄로 넣는다: `mates.pityOf`(무전탑) · `defense.trainCost`(막사) · `bond`의 숙소 덤 · `mates.isAway`(파견 나간 동료는 덱에 못 넣는다).
 
 ## 4. 공통 꼴
@@ -169,7 +169,7 @@
 | 마을 알림 남은 수 · 건물 점 | `village.newsLeft(d)` · `deco.decoDot(d)` · `send.sendDot(d)` | — | 7-E4 |
 | 꾸미기 칸이 열렸나 | `deco.placeOpen(d, bid)`(잠긴 건물은 칸 0) | — | 7-E4 |
 | 침식 흔적 목록 | `deco.scarList(d)` → `[{ id, name, fac }]` | `defense.repair(d)`(방어 시설 흔적부터) | 7-E3 |
-| ☆ 다음 밤 행렬 · 정찰 · 수비대 장 | `guard.raidNext(d)` → `{ c, k, L, left, name } \| null` · `guard.raidScout(d, c, k)` → `{ on, pats: [{ k, name, up }] }` · `guard.recList(d)` → `[{ L, k, name, got }]` + `story.GUARD_REC` | — | 6-E2 |
+| 다음 밤 행렬 · 정찰 · 수비대 장 | `guard.raidNext(d)` → `{ c, k, L, left, name } \| null` · `guard.raidScout(d, c, k)` → `{ on, pats: [{ k, name, up }] }` · `guard.recList(d)` → `[{ L, k, name, got }]` + `story.GUARD_REC` | — | 6-E2 |
 | ☆ 새벽 몫 · 새벽 띠 | `core.dawnPick(s, offer)` → id \| '' · `chronicle.dawnBand(seg)` → `{ biome, text }` | — | 8-E6 |
 
 인연 단계 이름 · 단계 한 줄 · 짝 대사 · 결과 한 줄 · 외침은 알린 단계 `s`가 기준이고, 동료 꾸미기만 점수 단계(`bondLv`) 기준이다(이미 가진 꾸미기는 유지한다).
@@ -186,7 +186,7 @@
 | ★ `lab.mjs` | 원정 유물 풀 한 칸 보장 · 연구소(옵션 없음 = 지문 그대로 포함) | 8-E2 · 8-E2b · 8-E3 · ☆ 8-E4 · 8-E6 |
 | ★ `finale.mjs` | 진보스 띠 글 · 패턴 띠 · 엔딩 불꽃 · 경기장 한 줄 | 9-E1 |
 | `scar.mjs` | 방어 시설 밖 침식 흔적 · 복구 · 멈춘 서비스 | 7-E3 |
-| ☆ `guard2.mjs` | (새로) 다음 행렬 · 정찰 패턴 · 수비대 장 | 6-E2 |
+| `guard2.mjs` | 다음 행렬 · 정찰 패턴 · 수비대 장 | 6-E2 |
 
 - 새 기능의 시험은 **새 파일**에 넣는다(`AGENTS.md` 2절 — 있는 시험 파일은 테스트 역할의 것이다). 있는 시험의 기대값은 엔진이 바꾼 셈 때문에 달라질 때만 고친다(지시서가 그 줄을 말한 것만).
 
