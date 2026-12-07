@@ -1133,3 +1133,16 @@
 .town-shortcut.novel { position: relative; }
 .town-shortcut.novel:not(.town-camp-shortcut)::after { content: ''; position: absolute; right: 5px; top: 5px; width: 8px; height: 8px; border: 1px solid #231a2e; border-radius: 50%; background: #ffb77d; pointer-events: none; }
 .town-menu-action.novel b::after { content: ' •'; color: #ffb77d; }
+
+/* A58: the same small decoration raster appears in the inventory and world. */
+.deco-preview { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; }
+.deco-preview canvas { image-rendering: pixelated; }
+.deco-preview-copy { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.deco-item { grid-template-columns: 34px minmax(0,1fr); align-items: center; gap: 5px; }
+.deco-slot.occupied { display: grid; justify-items: center; align-content: center; gap: 3px; }
+.deco-shop-item { flex-wrap: wrap; justify-content: flex-start; }
+.deco-shop-item > div { flex: 1; overflow-wrap: anywhere; }
+.deco-shop-item button { margin-left: auto; }
+.deco-life.damaged { background: #452b50; border-color: #bd83c9; color: #edd5f6; }
+.town-growth-decor { color: var(--town-muted); font-size: 11px; margin: 0; line-height: 1.35; }
+@media (max-width: 350px) { .deco-item { grid-template-columns: 1fr; } .deco-shop-item { gap: 4px; } }
