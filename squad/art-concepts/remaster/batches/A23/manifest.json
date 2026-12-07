@@ -1,0 +1,82 @@
+{
+  "id": "A23",
+  "date": "2026-12-07",
+  "status": "NO-NEW-ART",
+  "newArtCount": 0,
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-source-v01.png",
+    "sha": "d3bd7bc930b5eedfef4363a750e1014ab5cdc09d",
+    "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+  },
+  "selected": [
+    {
+      "scale": 1,
+      "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-size-test-v01.png",
+      "sha": "9076bf921ea4921d31349bc9896151e61fde8bbc"
+    },
+    {
+      "scale": 2,
+      "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-density2x-test-v01.png",
+      "sha": "3cf065617fe91a679dfd76c99025629a53ce4f13"
+    }
+  ],
+  "cell": [
+    30,
+    22
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "frames": 6,
+  "checks": {
+    "oneXAndTwoXVisual": true,
+    "twoXAlpha": [
+      0,
+      255
+    ],
+    "twoXBounds": [
+      [
+        11,
+        0,
+        47,
+        43
+      ],
+      [
+        11,
+        1,
+        47,
+        43
+      ],
+      [
+        11,
+        1,
+        47,
+        43
+      ],
+      [
+        11,
+        1,
+        47,
+        43
+      ],
+      [
+        11,
+        1,
+        47,
+        43
+      ],
+      [
+        11,
+        1,
+        47,
+        43
+      ]
+    ],
+    "footline": 43,
+    "allFramesNonempty": true
+  },
+  "decision": "Tank tracks, gold markings, blue body and vertical barrel legible; physical muzzle/vehicle footprint separate runtime check.",
+  "runtimeAdoption": false,
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+}

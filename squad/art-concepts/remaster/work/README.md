@@ -22,18 +22,18 @@
 | [A16](A16.md) | 모래 고개 중경 | CANDIDATE-DONE ([후보](../batches/A16/manifest.json); X-U5 검증 대기) | — |
 | [A17](A17.md) | 모래 고개 도로 | CANDIDATE-DONE ([후보](../batches/A17/manifest.json); X-U5 검증 대기) | — |
 | [A18](A18.md) | 모래 고개 지면 | CANDIDATE-DONE ([후보](../batches/A18/manifest.json); X-U5 검증 대기) | — |
-| [A19](A19.md) | 모래 고개 기존 소품 | REVIEW | — |
-| [A20](A20.md) | 일반병 기존 후보 검수 | REVIEW | — |
-| [A21](A21.md) | 분대장 기존 후보 검수 | REVIEW | — |
-| [A22](A22.md) | 중장갑병 기존 후보 검수 | REVIEW | — |
-| [A23](A23.md) | 전차 기존 후보 검수 | REVIEW | — |
-| [A24](A24.md) | 의무병 기존 후보 검수 | REVIEW | — |
-| [A25](A25.md) | 저격병 기존 후보 검수 | REVIEW | — |
-| [A26](A26.md) | 구조 의무병 기존 후보 검수 | REVIEW | — |
-| [A27](A27.md) | 일반 좀비 기존 후보 검수 | REVIEW | — |
-| [A28](A28.md) | 질주 좀비 기존 후보 검수 | REVIEW | — |
-| [A29](A29.md) | 독침 좀비 기존 후보 검수 | REVIEW | — |
-| [A30](A30.md) | 거구 좀비 기존 후보 검수 | REVIEW | — |
+| [A19](A19.md) | 모래 고개 기존 소품 | CANDIDATE-DONE ([검수](../batches/A19/manifest.json)) | — |
+| [A20](A20.md) | 일반병 기존 후보 검수 | NO-NEW-ART ([검수](../batches/A20/manifest.json)) | — |
+| [A21](A21.md) | 분대장 기존 후보 검수 | NO-NEW-ART ([검수](../batches/A21/manifest.json)) | — |
+| [A22](A22.md) | 중장갑병 기존 후보 검수 | NO-NEW-ART ([검수](../batches/A22/manifest.json)) | — |
+| [A23](A23.md) | 전차 기존 후보 검수 | NO-NEW-ART ([검수](../batches/A23/manifest.json)) | — |
+| [A24](A24.md) | 의무병 기존 후보 검수 | NO-NEW-ART ([검수](../batches/A24/manifest.json)) | — |
+| [A25](A25.md) | 저격병 기존 후보 검수 | NO-NEW-ART ([검수](../batches/A25/manifest.json)) | — |
+| [A26](A26.md) | 구조 의무병 기존 후보 검수 | NO-NEW-ART ([검수](../batches/A26/manifest.json)) | — |
+| [A27](A27.md) | 일반 좀비 기존 후보 검수 | NO-NEW-ART ([검수](../batches/A27/manifest.json)) | — |
+| [A28](A28.md) | 질주 좀비 기존 후보 검수 | NO-NEW-ART ([검수](../batches/A28/manifest.json)) | — |
+| [A29](A29.md) | 독침 좀비 기존 후보 검수 | CANDIDATE-DONE ([검수](../batches/A29/manifest.json)) | — |
+| [A30](A30.md) | 거구 좀비 기존 후보 검수 | NO-NEW-ART ([검수](../batches/A30/manifest.json)) | — |
 | [A31](A31.md) | 눈보라 기지 환경 | HOLD | X-U5 통과 + X-U7 범위 승인 |
 | [A32](A32.md) | 도시 환경 | HOLD | X-U5 통과 + X-U7 범위 승인 |
 | [A33](A33.md) | 숲 환경 | HOLD | X-U5 통과 + X-U7 범위 승인 |

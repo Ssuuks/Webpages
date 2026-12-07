@@ -1,0 +1,82 @@
+{
+  "id": "A28",
+  "date": "2026-12-07",
+  "status": "NO-NEW-ART",
+  "newArtCount": 0,
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-source-v01.png",
+    "sha": "5a346c6261e5b8d955ff95c10a6b2c0cc939371f",
+    "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+  },
+  "selected": [
+    {
+      "scale": 1,
+      "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-size-test-v01.png",
+      "sha": "2e8b957e56151741c678206af93c7b47dbae5b19"
+    },
+    {
+      "scale": 2,
+      "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+      "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+    }
+  ],
+  "cell": [
+    14,
+    15
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "frames": 6,
+  "checks": {
+    "oneXAndTwoXVisual": true,
+    "twoXAlpha": [
+      0,
+      255
+    ],
+    "twoXBounds": [
+      [
+        3,
+        0,
+        23,
+        29
+      ],
+      [
+        3,
+        0,
+        23,
+        29
+      ],
+      [
+        3,
+        0,
+        24,
+        29
+      ],
+      [
+        3,
+        0,
+        24,
+        29
+      ],
+      [
+        1,
+        3,
+        25,
+        29
+      ],
+      [
+        0,
+        3,
+        26,
+        29
+      ]
+    ],
+    "footline": 29,
+    "allFramesNonempty": true
+  },
+  "decision": "Actual clean-grid inspected (505baa30656f2ec2d3ccb3ebceac5be4b496067c); orange-red hat/scarf, running and lunging, no baked dust. Keep engine dust separate.",
+  "runtimeAdoption": false,
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+}

@@ -1,0 +1,70 @@
+{
+  "id": "A30",
+  "date": "2026-12-07",
+  "status": "NO-NEW-ART",
+  "newArtCount": 0,
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-source-v01.png",
+    "sha": "e844feba2caf32aa029a9f147c8365b28efb81e3",
+    "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+  },
+  "selected": [
+    {
+      "scale": 1,
+      "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-size-test-v01.png",
+      "sha": "7de76fd24bdc779b14bfdaaa1e7443584bc3b04b"
+    },
+    {
+      "scale": 2,
+      "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+      "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+    }
+  ],
+  "cell": [
+    30,
+    33
+  ],
+  "grid": [
+    2,
+    2
+  ],
+  "frames": 4,
+  "checks": {
+    "oneXAndTwoXVisual": true,
+    "twoXAlpha": [
+      0,
+      255
+    ],
+    "twoXBounds": [
+      [
+        1,
+        4,
+        58,
+        65
+      ],
+      [
+        0,
+        5,
+        59,
+        65
+      ],
+      [
+        0,
+        6,
+        59,
+        65
+      ],
+      [
+        0,
+        5,
+        59,
+        65
+      ]
+    ],
+    "footline": 65,
+    "allFramesNonempty": true
+  },
+  "decision": "Broad silhouette and front-facing aggressive poses; 4 frames, no new art needed. Runtime collision box and LOD remain unchanged.",
+  "runtimeAdoption": false,
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+}

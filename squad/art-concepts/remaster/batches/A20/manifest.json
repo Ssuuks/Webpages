@@ -1,0 +1,82 @@
+{
+  "id": "A20",
+  "date": "2026-12-07",
+  "status": "NO-NEW-ART",
+  "newArtCount": 0,
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-source-v01.png",
+    "sha": "66c813dc1e0e4cc7aaee39e4a0935e9d9cd88767",
+    "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+  },
+  "selected": [
+    {
+      "scale": 1,
+      "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-size-test-14x14-v01.png",
+      "sha": "d607cbbda7cbe0bfd2e5cd73c701bf886bf88691"
+    },
+    {
+      "scale": 2,
+      "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-density2x-test-v01.png",
+      "sha": "c6392d786418b6429561356775da8c98b3881074"
+    }
+  ],
+  "cell": [
+    14,
+    14
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "frames": 6,
+  "checks": {
+    "oneXAndTwoXVisual": true,
+    "twoXAlpha": [
+      0,
+      255
+    ],
+    "twoXBounds": [
+      [
+        4,
+        0,
+        22,
+        27
+      ],
+      [
+        4,
+        0,
+        22,
+        27
+      ],
+      [
+        4,
+        0,
+        22,
+        27
+      ],
+      [
+        4,
+        0,
+        22,
+        27
+      ],
+      [
+        4,
+        1,
+        22,
+        27
+      ],
+      [
+        4,
+        0,
+        23,
+        27
+      ]
+    ],
+    "footline": 27,
+    "allFramesNonempty": true
+  },
+  "decision": "Blue uniform, rear view, small rifle visible; 4 walk+2 idle. Runtime muzzle metadata must be calibrated when adopting.",
+  "runtimeAdoption": false,
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+}

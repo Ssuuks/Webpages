@@ -1,0 +1,82 @@
+{
+  "id": "A24",
+  "date": "2026-12-07",
+  "status": "NO-NEW-ART",
+  "newArtCount": 0,
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/allies/medic/medic-source-v01.png",
+    "sha": "5f9ecb129092ad6e768176de64a32556cdeaa7e5",
+    "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+  },
+  "selected": [
+    {
+      "scale": 1,
+      "path": "squad/art-concepts/remaster/v13/allies/medic/medic-size-test-v01.png",
+      "sha": "ba65724ac8ebeffa748e9ab07c5061d4a2a8d6cb"
+    },
+    {
+      "scale": 2,
+      "path": "squad/art-concepts/remaster/v13/allies/medic/medic-density2x-test-v01.png",
+      "sha": "2a6de9f7c42844e3c542095680747306532ad5be"
+    }
+  ],
+  "cell": [
+    14,
+    14
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "frames": 6,
+  "checks": {
+    "oneXAndTwoXVisual": true,
+    "twoXAlpha": [
+      0,
+      255
+    ],
+    "twoXBounds": [
+      [
+        5,
+        0,
+        22,
+        27
+      ],
+      [
+        5,
+        0,
+        22,
+        27
+      ],
+      [
+        5,
+        0,
+        22,
+        27
+      ],
+      [
+        5,
+        0,
+        22,
+        27
+      ],
+      [
+        5,
+        0,
+        22,
+        27
+      ],
+      [
+        5,
+        0,
+        22,
+        27
+      ]
+    ],
+    "footline": 27,
+    "allFramesNonempty": true
+  },
+  "decision": "White/pink role recognizable. Existing glow/hurt runtime variants retained; derive/verify applied bitmap tint during UX adoption.",
+  "runtimeAdoption": false,
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+}

@@ -1,0 +1,64 @@
+{
+  "id": "A26",
+  "date": "2026-12-07",
+  "status": "NO-NEW-ART",
+  "newArtCount": 0,
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-source-v01.png",
+    "sha": "1da20434fc7cdaa6c0d1a58cf5df13d1f00b3ba2",
+    "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+  },
+  "selected": [
+    {
+      "scale": 1,
+      "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-1x-test-v01.png",
+      "sha": "bee1ff5f06f172505f6c63447ab5ea813046f4a3"
+    },
+    {
+      "scale": 2,
+      "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-2x-test-v01.png",
+      "sha": "e49c4aa272681e6506669b675b2d7ab761e79d17"
+    }
+  ],
+  "cell": [
+    14,
+    15
+  ],
+  "grid": [
+    3,
+    1
+  ],
+  "frames": 3,
+  "checks": {
+    "oneXAndTwoXVisual": true,
+    "twoXAlpha": [
+      0,
+      255
+    ],
+    "twoXBounds": [
+      [
+        4,
+        0,
+        23,
+        29
+      ],
+      [
+        4,
+        0,
+        22,
+        29
+      ],
+      [
+        5,
+        0,
+        22,
+        29
+      ]
+    ],
+    "footline": 29,
+    "allFramesNonempty": true
+  },
+  "decision": "Three front-facing poses, white/pink medic, no cage or attack; hand gesture and sad frame visible.",
+  "runtimeAdoption": false,
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+}
