@@ -1,0 +1,81 @@
+{
+  "id": "A09",
+  "date": "2026-12-07",
+  "status": "CANDIDATE-DONE",
+  "scope": "All 15 candidate cells populated; runtime UX acceptance pending.",
+  "supersedes": "manifest-v02.json",
+  "source": {
+    "name": "hero-fox-13f-v01.png",
+    "sha": "bf4f70fbfae8ae2941a206d1b369981f3f39b921"
+  },
+  "references": [
+    "manifest-v02.json (original source and validated four-frame walk GIF)",
+    "squad/assets/pix/heroines.js"
+  ],
+  "files": [
+    {
+      "name": "hero-fox-15f-v03.png",
+      "sha": "45f0fd1985d20b7339b049b059d5947161f7eb6c",
+      "dimensions": [
+        360,
+        264
+      ]
+    }
+  ],
+  "cell": [
+    72,
+    88
+  ],
+  "logical": [
+    16,
+    20
+  ],
+  "outlined": [
+    18,
+    22
+  ],
+  "grid": [
+    5,
+    3
+  ],
+  "mapping": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "flap0",
+    "flap1",
+    "flap2",
+    "flap3",
+    "idle0",
+    "idle1",
+    "KO",
+    "skill0",
+    "skill1",
+    "look",
+    "blink"
+  ],
+  "method": "Reuse existing candidate; rotate/resize idle pixels for improved KO; paint limited side profile and closed eye while retaining original body/hair/gear silhouette. Rebuild raised glove poses and remove lowered arm remnants.",
+  "checks": {
+    "frames": 15,
+    "alpha": [
+      0,
+      255
+    ],
+    "v02Raster1x2xViewed": true,
+    "all15NonemptyAtV02": true,
+    "footBottomV02": 83,
+    "lookBlinkDiff1x2x": [
+      2,
+      4
+    ],
+    "walkGif": "Reuse verified v02 manifest GIF; walking pixels unchanged.",
+    "remainingUX": "Actual mobile/browser and skill pose readability/occlusion, anchor/LOD"
+  },
+  "limitations": [
+    "Side profile and KO are simplified derivatives, not newly generated orthographic poses.",
+    "Skill poses except fox carried over with simplified props and possible arm occlusion. Runtime fallback remains. No claim of in-game acceptance.",
+    "Final v03 for sprite/puppy sampling-aligned eye; fox v03 raised arms corrected and visually inspected at export resolution."
+  ],
+  "runtimeAdoption": false
+}

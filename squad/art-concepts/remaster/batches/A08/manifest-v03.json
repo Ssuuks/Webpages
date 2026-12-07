@@ -1,0 +1,81 @@
+{
+  "id": "A08",
+  "date": "2026-12-07",
+  "status": "CANDIDATE-DONE",
+  "scope": "All 15 candidate cells populated; runtime UX acceptance pending.",
+  "supersedes": "manifest-v02.json",
+  "source": {
+    "name": "hero-nabi-13f-v01.png",
+    "sha": "54fdf80243a4b9fed6f28590b21b6d4f06bd6a7c"
+  },
+  "references": [
+    "manifest-v02.json (original source and validated four-frame walk GIF)",
+    "squad/assets/pix/heroines.js"
+  ],
+  "files": [
+    {
+      "name": "hero-nabi-15f-v02.png",
+      "sha": "952359c0fd35bcc4acd32ee4679fb6758eb70ee0",
+      "dimensions": [
+        360,
+        264
+      ]
+    }
+  ],
+  "cell": [
+    72,
+    88
+  ],
+  "logical": [
+    16,
+    20
+  ],
+  "outlined": [
+    18,
+    22
+  ],
+  "grid": [
+    5,
+    3
+  ],
+  "mapping": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "flap0",
+    "flap1",
+    "flap2",
+    "flap3",
+    "idle0",
+    "idle1",
+    "KO",
+    "skill0",
+    "skill1",
+    "look",
+    "blink"
+  ],
+  "method": "Reuse existing candidate; rotate/resize idle pixels for improved KO; paint limited side profile and closed eye while retaining original body/hair/gear silhouette. ",
+  "checks": {
+    "frames": 15,
+    "alpha": [
+      0,
+      255
+    ],
+    "v02Raster1x2xViewed": true,
+    "all15NonemptyAtV02": true,
+    "footBottomV02": 83,
+    "lookBlinkDiff1x2x": [
+      1,
+      4
+    ],
+    "walkGif": "Reuse verified v02 manifest GIF; walking pixels unchanged.",
+    "remainingUX": "Actual mobile/browser and skill pose readability/occlusion, anchor/LOD"
+  },
+  "limitations": [
+    "Side profile and KO are simplified derivatives, not newly generated orthographic poses.",
+    "Skill poses except fox carried over with simplified props and possible arm occlusion. Runtime fallback remains. No claim of in-game acceptance.",
+    "Final v03 for sprite/puppy sampling-aligned eye; fox v03 raised arms corrected and visually inspected at export resolution."
+  ],
+  "runtimeAdoption": false
+}
