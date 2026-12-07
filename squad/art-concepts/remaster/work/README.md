@@ -68,6 +68,8 @@
 **사용자 결정(2026-12-07):** 전반적 리마스터와 P1 결손 보완 범위는 유지한다. PRODUCTION_RULES.md 6절의 충분한 개선 기준(30→80 비유)을 적용하고 90~100을 위한 반복 제작은 하지 않는다. 작업판을 전체 순회하며 기존 후보 재사용과 결손 제작을 묶어서 실행한다. 실제 적용 승인과 진짜 선행 의존성은 유지하되, 승인된 범위의 독립 후보 준비와 런타임 적용 HOLD는 구분한다.
 [PRODUCTION_RULES.md](PRODUCTION_RULES.md)를 우선 적용. ID 하나 선택 → 단독 참조 확인 → 현재 세션에서 격리 가능한 경우 후보 제작, 아니면 단독 PNG와 이미지 전용 프롬프트 제공 또는 단순 대상의 텍스트/코드 기반 후보 제작. 동일 ID는 연속 제작 및 검수 가능. 첫 작업 A01a(마스터), 동료 파일럿 A08(걷기만). AFTER-MASTER는 A01a 통과 후 시작.
 
+비차단 품질 문제와 개선 아이디어는 [IMPROVEMENT_BACKLOG.md](IMPROVEMENT_BACKLOG.md)에 기록만 하고 다음 작업으로 진행한다(P1 결손은 별도 보완).
+
 ## 상태 갱신
 READY → IN-PROGRESS → INPUT-READY / PARTIAL / CANDIDATE-DONE / BLOCKED. INPUT-READY와 PARTIAL은 실질 결손 위주로 재개하되, 반복 실패 시 fallback/미해결 사유를 기록하고 다음 독립 ID로 진행한다. REVIEW는 NO-NEW-ART(근거 필요) 가능. 후보 완료는 UX 채택이 아니다. 사용자가 직접 머지한다.
 
