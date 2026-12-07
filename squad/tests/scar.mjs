@@ -83,14 +83,17 @@ test('옛 mark가 있어도 상점·의뢰·생활 시설은 정상 이용', () 
   assert.equal(shop.town.buy.shop_bench, 1);
   assert.equal(Deco.decoInfo(shop).shop.why, '');
 
-  const board = ended();
+  const board = S.defaults();
+  board.maxL = 4;
   board.fort.mark = ['quests'];
   const res = { mode: 'campaign', paid: true, won: true, cycle: 2, L: 2, prevStars: 0, lead: '', s: { squad: { n: 50, peak: 50 } } };
   assert.equal(Q.boardShut(board, res), false);
   assert.equal(Q.questInfo(board, 2, 2).shut, false);
   assert.equal(Q.questInfo(board, 2, 2).scar, false);
-  const clean = ended();
-  assert.equal(Q.judgeQuest(board, res), Q.judgeQuest(clean, res));
+  const clean = S.defaults();
+  clean.maxL = 4;
+  assert.equal(Q.judgeQuest(clean, res), true);
+  assert.equal(Q.judgeQuest(board, res), true);
   assert.deepEqual(board.quest, clean.quest);
 
   const life = ended();
