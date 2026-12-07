@@ -2690,12 +2690,15 @@
         "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
         "sheet": "boss"
       },
-      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "decision": "CODE-APPLIED: normal/rage exact candidate material colors over original 11-pose mask; 17,028 changed pixels, 24 paired palette entries, 4,186 encoded runs; no new atlas pages; night variant follows existing palette conversion.",
       "limits": [
         "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
         "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
         "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
-      ]
+      ],
+      "runtimeArtifact": "squad/assets/pix/bosses.js",
+      "runtimeKey": "boss; boss_night follows existing BOSS_LOOKS",
+      "verification": "original mask equal all 11 poses both variants; normal/rage mean DeltaE76 32.59, rage min bad-color DeltaE76 16.14; all LOD nonempty; mobile HOLD"
     },
     {
       "id": "A42",
