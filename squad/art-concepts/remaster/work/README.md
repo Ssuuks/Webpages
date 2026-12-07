@@ -10,14 +10,14 @@
 | [A04](A04.md) | 구조 화염병 투척병 | CANDIDATE-DONE ([3프레임 후보](../batches/A04/manifest.json); UX 적용 대기) | A01a 외형 마스터 검수 통과 |
 | [A05](A05.md) | 로켓병 공격 연결 | CANDIDATE-DONE ([후보](../batches/A05/manifest.json)) | — |
 | [A06](A06.md) | 뭉치 전투 애니메이션 | CANDIDATE-DONE ([15프레임/GIF](../batches/A06/manifest.json)) | — |
-| [A07](A07.md) | 보리 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A07/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
-| [A08](A08.md) | 나비 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A08/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | — |
-| [A09](A09.md) | 여우 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A09/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
-| [A10](A10.md) | 펭귄 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A10/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
-| [A11](A11.md) | 고양이 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A11/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
-| [A12](A12.md) | 스프라이트 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A12/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
-| [A13](A13.md) | 뉴트 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A13/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
-| [A14](A14.md) | 퍼피 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A14/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
+| [A07](A07.md) | 보리 전투 애니메이션 | CANDIDATE-DONE ([15프레임 후보](../batches/A07/manifest-v03.json); UX 적용 검수 대기) | A08 후보 파일럿 통과 |
+| [A08](A08.md) | 나비 전투 애니메이션 | CANDIDATE-DONE ([15프레임 후보](../batches/A08/manifest-v03.json); UX 적용 검수 대기) | — |
+| [A09](A09.md) | 여우 전투 애니메이션 | CANDIDATE-DONE ([15프레임 후보](../batches/A09/manifest-v03.json); UX 적용 검수 대기) | A08 후보 파일럿 통과 |
+| [A10](A10.md) | 펭귄 전투 애니메이션 | CANDIDATE-DONE ([15프레임 후보](../batches/A10/manifest-v03.json); UX 적용 검수 대기) | A08 후보 파일럿 통과 |
+| [A11](A11.md) | 고양이 전투 애니메이션 | CANDIDATE-DONE ([15프레임 후보](../batches/A11/manifest-v03.json); UX 적용 검수 대기) | A08 후보 파일럿 통과 |
+| [A12](A12.md) | 스프라이트 전투 애니메이션 | CANDIDATE-DONE ([15프레임 후보](../batches/A12/manifest-v03.json); UX 적용 검수 대기) | A08 후보 파일럿 통과 |
+| [A13](A13.md) | 뉴트 전투 애니메이션 | CANDIDATE-DONE ([15프레임 후보](../batches/A13/manifest-v03.json); UX 적용 검수 대기) | A08 후보 파일럿 통과 |
+| [A14](A14.md) | 퍼피 전투 애니메이션 | CANDIDATE-DONE ([15프레임 후보](../batches/A14/manifest-v03.json); UX 적용 검수 대기) | A08 후보 파일럿 통과 |
 | [A15](A15.md) | 모래 고개 원경 | CANDIDATE-DONE ([후보](../batches/A15/manifest.json); X-U5 검증 대기) | — |
 | [A16](A16.md) | 모래 고개 중경 | CANDIDATE-DONE ([후보](../batches/A16/manifest.json); X-U5 검증 대기) | — |
 | [A17](A17.md) | 모래 고개 도로 | CANDIDATE-DONE ([후보](../batches/A17/manifest.json); X-U5 검증 대기) | — |
