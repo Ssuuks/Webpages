@@ -2909,6 +2909,17 @@ function relicOfferB(s) {
   for (const id of order) { const tr = RELICS[id].tribe || id; if ((per[tr] | 0) >= 2) continue; per[tr] = (per[tr] | 0) + 1; show.push(id); if (show.length >= RELIC.show) break; }
   return RELIC_IDS.filter((id) => show.includes(id)).map((r) => ({ k: 'relic', r }));
 }
+/* 8-E6: 지금 유물 3택 가운데 새벽 몫(8-E2b가 보장한 한 장)의 id — 화면 표시용, 판을 바꾸지 않는다. 새벽 판이 아니거나 없으면 ''.
+   relicOfferB와 같은 섞기 순서에서 맨 앞의 지역 유물이 보장한 것이다(유물을 고르기 전에 부른다) */
+export function dawnPick(s, offer) {
+  const e = s && s.endless;
+  if (!e || !e.dawn || !e.relics || !Array.isArray(offer)) return '';
+  const top = segInfo(e.seg).tag === 'super' ? 6 : 3;
+  const shown = offer.map((o) => o && o.r).filter(Boolean);
+  const left = e.relicsOpen.filter((id) => !e.relics.includes(id) && relicFits(s, id));
+  const order = shuffle({ rs: hash(VERSION, 'relic', e.seed >>> 0, e.seg, e.bld.rrn) }, left);
+  return order.find((id) => (RELIC_REGION[id] ?? 9) < top && shown.includes(id)) || '';
+}
 function makeOffer3(s) {
   const e = s.endless, B = e.bld, q = s.squad;
   const g = { rs: hash(VERSION, 'card3', e.seed >>> 0, e.seg, B.pi, B.rrn) };

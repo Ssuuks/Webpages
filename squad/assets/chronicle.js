@@ -2,7 +2,7 @@
    장면이 '지금 나올 차례인가'는 저장에서 셈한다(본 장면 story.seen에 없고, 때가 지났으면 차례). 그래서 탭을 닫아도 다음 기회에 이어서 나온다.
    주민 명부는 저장한 것이 '그 레벨을 처음 깬 대장'(roll) 하나뿐이고 이름 · 곳 · 침식 단계 · 깨운 길 · 맡은 일 · 한 줄은 시드(회차 · 레벨)로 셈한다 — 같은 저장에서 늘 같다.
    판 규칙(core.js)은 건드리지 않는다. 여기서 core에서 읽는 것은 레벨 태그뿐. */
-import { SCENES, TAPES, GRAVES, ROLL, LAST_LINE, CARD_LINES, BAND_ITEMS, UNLOCK_ITEMS, NIGHT_BOSS, FIRE_LINES, ARENA_LINES } from './story.js';
+import { SCENES, TAPES, GRAVES, ROLL, LAST_LINE, CARD_LINES, BAND_ITEMS, UNLOCK_ITEMS, NIGHT_BOSS, FIRE_LINES, ARENA_LINES, DAWN_BAND } from './story.js';
 import { prog, chapterEnds, endedCycles, sceneReached, totalStars, CYCLE_LEVELS } from './store.js';
 import { MATES, BIOMES, bossNameOf, biomeOf, BOSS_PAT, MATE_IDS } from './roster.js';
 import { levelTag } from './core.js';
@@ -101,6 +101,12 @@ export function arenaLine(cycle, L, tag) {
   if (cycle !== 2 || (tag !== 'hard' && tag !== 'super')) return null;
   const row = ARENA_LINES[Math.floor((L - 1) / 10)];
   return row ? { name: row.name, text: row[tag] } : null;
+}
+
+/* 원정 구간 seg(1부터)의 보스를 잡았을 때 띠: 지역은 (seg − 1) % 6 */
+export function dawnBand(seg) {
+  const b = ((Math.max(1, seg | 0) - 1) % 6 + 6) % 6;
+  return { biome: b, text: DAWN_BAND[b] };
 }
 
 /* ---------- 기억할 이름 ---------- */

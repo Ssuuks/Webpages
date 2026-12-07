@@ -170,7 +170,7 @@
 | 꾸미기 칸이 열렸나 | `deco.placeOpen(d, bid)`(잠긴 건물은 칸 0) | — | 7-E4 |
 | 침식 흔적 목록 | `deco.scarList(d)` → `[{ id, name, fac }]` | `defense.repair(d)`(방어 시설 흔적부터) | 7-E3 |
 | 다음 밤 행렬 · 정찰 · 수비대 장 | `guard.raidNext(d)` → `{ c, k, L, left, name } \| null` · `guard.raidScout(d, c, k)` → `{ on, pats: [{ k, name, up }] }` · `guard.recList(d)` → `[{ L, k, name, got }]` + `story.GUARD_REC` | — | 6-E2 |
-| ☆ 새벽 몫 · 새벽 띠 | `core.dawnPick(s, offer)` → id \| '' · `chronicle.dawnBand(seg)` → `{ biome, text }` | — | 8-E6 |
+| 새벽 몫 · 새벽 띠 | `core.dawnPick(s, offer)` → id 또는 `''` · `chronicle.dawnBand(seg)` → `{ biome, text }` | — | 8-E6 |
 
 인연 단계 이름 · 단계 한 줄 · 짝 대사 · 결과 한 줄 · 외침은 알린 단계 `s`가 기준이고, 동료 꾸미기만 점수 단계(`bondLv`) 기준이다(이미 가진 꾸미기는 유지한다).
 
