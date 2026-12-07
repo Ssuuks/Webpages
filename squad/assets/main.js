@@ -1867,7 +1867,7 @@ function prepareEndless() {
   restInfo = null; restAck = 0;   // 93절: 지난 판의 정비 보고를 들고 오지 않는다
   const res = resForRun(data, [...(hero ? [hero.id] : []), ...petsForRun().map((p) => p.id)]);   // 단계 3: 공명(원정 판에만 — 없으면 필드도 없다)
   const lab = labOpt(data);   // 연구소(village → lab.js — 8-E3): 고른 갈래 가운데 판 안의 것
-  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, dawn: 1, ...(lab.length ? { lab } : {}), ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
+  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, ...(lab.length ? { lab } : {}), ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
   lv = levelOfSeg();
   run.L = s.L;
   par = 0;
@@ -3542,7 +3542,7 @@ function finish() {
     const gain = paid ? rescueOf(L, bestStars) - rescueOf(L, prevStars) : 0;
     const mig = paid ? migrantsOf(L, bestStars) - migrantsOf(L, prevStars) : 0;
     lines.push(['구조', `${rescueOf(L, bestStars)}/${rescueTarget(L)}명${gain > 0 ? ` (+${gain})` : ''}${stars < 3 && !support ? ` · ★${stars + 1}이면 ${rescueOf(L, stars + 1)}명` : ''}`]);
-    if (mig > 0) lines.push(['이주민', `+${mig}명 — 지역에 새벽이 왔어요`]);
+    if (mig > 0) lines.push(['이주민', `+${mig}명 — 지역에 여명이 왔어요`]);
     lines.push(['마을 사람', `${townPop(data)}명`]);
   }
   if (egg) lines.push(['부품', `+${CALL.egg} (대왕 첫 격파)`]);
