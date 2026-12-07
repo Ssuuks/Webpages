@@ -1,0 +1,1071 @@
+{
+  "scope": "10-U1 metadata mapping; actual code application separately stated",
+  "rows": [
+    {
+      "id": "A46",
+      "target": "BOSS_SKIN.park",
+      "manifest": "squad/art-concepts/remaster/batches/A46/manifest.json",
+      "manifestSha": "c9df73b8f798a1e0646a89e11ade1c1652fed2e0",
+      "files": [
+        {
+          "name": "boss_park-normal-11f-v01.png",
+          "sha": "200b62d4e22d48ec4ba73578baa1f87349d7fb28",
+          "variant": "normal",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        },
+        {
+          "name": "boss_park-rage-11f-v01.png",
+          "sha": "32201d43b9622025a38c6e3d91e5c98647e7f765",
+          "variant": "rage",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/bosses.js",
+        "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+        "sheet": "boss_park"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+        "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+        "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+      ]
+    },
+    {
+      "id": "A47",
+      "target": "obstacle sheets / drawWall drawDrum drawSaw drawCrate drawDoor",
+      "manifest": "squad/art-concepts/remaster/batches/A47/manifest.json",
+      "manifestSha": "7a53c92a10a07d7ab570562c41f2b4df0bcf7f51",
+      "files": [
+        {
+          "kind": "saw",
+          "name": "saw-2x-v01.png",
+          "sha": "bc2f3f2003cc74f9afb4bb02f69befecc5a9cd0e",
+          "dimensions": [
+            136,
+            34
+          ],
+          "cell": [
+            34,
+            34
+          ],
+          "frames": 4,
+          "mapping": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sourceCells": [
+            [
+              17,
+              17
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              17,
+              17
+            ]
+          ],
+          "offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceOpaque": [
+            157,
+            157,
+            157,
+            157
+          ],
+          "changedRGBPixels": 912,
+          "alphaExact2x": true,
+          "source": {
+            "path": "squad/assets/pix/art.js",
+            "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+          }
+        },
+        {
+          "kind": "drum",
+          "name": "drum-2x-v01.png",
+          "sha": "96e1658345310fe2c1e76927d4487bf9846aacd0",
+          "dimensions": [
+            52,
+            30
+          ],
+          "cell": [
+            26,
+            30
+          ],
+          "frames": 2,
+          "mapping": [
+            0,
+            1
+          ],
+          "sourceCells": [
+            [
+              13,
+              15
+            ],
+            [
+              13,
+              15
+            ]
+          ],
+          "offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceOpaque": [
+            185,
+            185
+          ],
+          "changedRGBPixels": 16,
+          "alphaExact2x": true,
+          "source": {
+            "path": "squad/assets/pix/obstacles.js",
+            "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+          }
+        },
+        {
+          "kind": "drumRoll",
+          "name": "drumRoll-2x-v01.png",
+          "sha": "ecb61d8430176759de8071c012583fd11e23a3e8",
+          "dimensions": [
+            104,
+            18
+          ],
+          "cell": [
+            26,
+            18
+          ],
+          "frames": 4,
+          "mapping": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sourceCells": [
+            [
+              13,
+              9
+            ],
+            [
+              13,
+              9
+            ],
+            [
+              13,
+              9
+            ],
+            [
+              13,
+              9
+            ]
+          ],
+          "offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceOpaque": [
+            113,
+            113,
+            113,
+            113
+          ],
+          "changedRGBPixels": 120,
+          "alphaExact2x": true,
+          "source": {
+            "path": "squad/assets/pix/obstacles.js",
+            "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+          }
+        },
+        {
+          "kind": "boulder",
+          "name": "boulder-2x-v01.png",
+          "sha": "9d27b3e47bcee021b0a04214476a9dd75ef08217",
+          "dimensions": [
+            44,
+            30
+          ],
+          "cell": [
+            44,
+            30
+          ],
+          "frames": 1,
+          "mapping": [
+            0
+          ],
+          "sourceCells": [
+            [
+              22,
+              15
+            ]
+          ],
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceOpaque": [
+            235
+          ],
+          "changedRGBPixels": 199,
+          "alphaExact2x": true,
+          "source": {
+            "path": "squad/assets/pix/obstacles.js",
+            "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+          }
+        },
+        {
+          "kind": "landmine",
+          "name": "landmine-2x-v01.png",
+          "sha": "225b6824b2f45e78c9d0f5d0d132bb03d21a635c",
+          "dimensions": [
+            44,
+            10
+          ],
+          "cell": [
+            22,
+            10
+          ],
+          "frames": 2,
+          "mapping": [
+            0,
+            1
+          ],
+          "sourceCells": [
+            [
+              11,
+              5
+            ],
+            [
+              11,
+              5
+            ]
+          ],
+          "offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceOpaque": [
+            42,
+            42
+          ],
+          "changedRGBPixels": 110,
+          "alphaExact2x": true,
+          "source": {
+            "path": "squad/assets/pix/obstacles.js",
+            "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+          }
+        },
+        {
+          "kind": "riotShield",
+          "name": "riotShield-2x-v01.png",
+          "sha": "165ec89a4190694ce5cc22b95356f77e0ee01415",
+          "dimensions": [
+            14,
+            12
+          ],
+          "cell": [
+            14,
+            12
+          ],
+          "frames": 1,
+          "mapping": [
+            0
+          ],
+          "sourceCells": [
+            [
+              7,
+              6
+            ]
+          ],
+          "offsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceOpaque": [
+            36
+          ],
+          "changedRGBPixels": 22,
+          "alphaExact2x": true,
+          "source": {
+            "path": "squad/assets/pix/obstacles.js",
+            "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+          }
+        }
+      ],
+      "retained": [
+        {
+          "kinds": [
+            "wall",
+            "door",
+            "crate",
+            "cage",
+            "wreck"
+          ],
+          "reason": "render.js uses actual projected world width and semantic icons/numbers; static bitmap replacement would risk collision mismatch. Preserve dynamic renderer; actual screen inspection still required."
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "No 390×844 gameplay, collision or lowFx performance validation. Code-based conservative refinement, not full replacement artwork.",
+        "X-U5 and 10-U4 approval required before runtime adoption. Remaining dynamic items are not marked complete."
+      ]
+    },
+    {
+      "id": "A48",
+      "target": "projectile sheets / drawFx drawRockets",
+      "manifest": "squad/art-concepts/remaster/batches/A48/manifest.json",
+      "manifestSha": "71f7f59c53e3706c6d73f3fcdcafb8fb3c3621c2",
+      "files": [
+        {
+          "kind": "puff",
+          "name": "puff-2x-v01.png",
+          "sha": "cb8f72dcedf9455c3f9d39015731af358d1d3d9f",
+          "dimensions": [
+            160,
+            40
+          ],
+          "cell": [
+            40,
+            40
+          ],
+          "frames": 4,
+          "mapping": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sourceCells": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceOpaque": [
+            54,
+            142,
+            75,
+            29
+          ],
+          "changedRGBPixels": 275,
+          "alphaExact2x": true,
+          "source": {
+            "path": "squad/assets/pix/art.js",
+            "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+          }
+        },
+        {
+          "kind": "boomfx",
+          "name": "boomfx-2x-v01.png",
+          "sha": "3c2eb677b3646e43bb58f80d648858f15af4bf5a",
+          "dimensions": [
+            80,
+            40
+          ],
+          "cell": [
+            40,
+            40
+          ],
+          "frames": 2,
+          "mapping": [
+            0,
+            1
+          ],
+          "sourceCells": [
+            [
+              16,
+              16
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "offsets": [
+            [
+              4,
+              4
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceOpaque": [
+            136,
+            208
+          ],
+          "changedRGBPixels": 246,
+          "alphaExact2x": true,
+          "source": {
+            "path": "squad/assets/pix/art.js",
+            "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+          }
+        },
+        {
+          "kind": "rocketShot",
+          "name": "rocketShot-2x-v01.png",
+          "sha": "292b388c1b4c85c2b6e39cc5eb35442454e4e4da",
+          "dimensions": [
+            12,
+            12
+          ],
+          "cell": [
+            6,
+            12
+          ],
+          "frames": 2,
+          "mapping": [
+            0,
+            1
+          ],
+          "sourceCells": [
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "sourceOpaque": [
+            10,
+            12
+          ],
+          "changedRGBPixels": 28,
+          "alphaExact2x": true,
+          "source": {
+            "path": "squad/assets/pix/art.js",
+            "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+          }
+        },
+        {
+          "kind": "bottle",
+          "name": "bottle-2x-v01.png",
+          "sha": "1b9720b01a73fd8cafbec118b792d3d547fdc1d8",
+          "dimensions": [
+            24,
+            12
+          ],
+          "cell": [
+            12,
+            12
+          ],
+          "frames": 2,
+          "mapping": [
+            0,
+            1
+          ],
+          "sourceCells": [
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "offsets": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "sourceOpaque": [
+            12,
+            14
+          ],
+          "changedRGBPixels": 30,
+          "alphaExact2x": true,
+          "source": {
+            "path": "squad/assets/pix/art.js",
+            "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+          }
+        }
+      ],
+      "retained": [
+        {
+          "kinds": [
+            "flash",
+            "spark",
+            "smoke",
+            "flick",
+            "glint",
+            "dust"
+          ],
+          "reason": "Source rasters inspected structurally: small short-lived shapes; retain code to preserve clarity and performance. No proof of actual-screen adequacy."
+        },
+        {
+          "kinds": [
+            "tracer",
+            "ring",
+            "burst",
+            "merge",
+            "split",
+            "death",
+            "skill",
+            "numbers"
+          ],
+          "reason": "Dynamic renderer effects/semantic digits; keep runtime geometry/timing and numerical content, actual screen validation pending."
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "No 390×844 gameplay, collision or lowFx performance validation. Code-based conservative refinement, not full replacement artwork.",
+        "X-U5 and 10-U4 approval required before runtime adoption. Remaining dynamic items are not marked complete."
+      ]
+    },
+    {
+      "id": "A49",
+      "target": "hero_fox / face_fox",
+      "manifest": "squad/art-concepts/remaster/batches/A49/manifest.json",
+      "manifestSha": "98e22ee982d459a84e15db2782ad1e245a1410d4",
+      "decision": "new animal excluded; render.js physical animal draw removed; human portrait event feedback connected; testing pending",
+      "limits": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+    },
+    {
+      "id": "A50",
+      "target": "hero_penguin / face_penguin",
+      "manifest": "squad/art-concepts/remaster/batches/A50/manifest.json",
+      "manifestSha": "97d423d582f6e12d447b7a086a54e6452055556f",
+      "decision": "new animal excluded; render.js physical animal draw removed; human portrait event feedback connected; testing pending",
+      "limits": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+    },
+    {
+      "id": "A51",
+      "target": "hero_cat / face_cat",
+      "manifest": "squad/art-concepts/remaster/batches/A51/manifest.json",
+      "manifestSha": "3d65beaae89cf3d5a8d479ee008ae1bdb6845edc",
+      "decision": "new animal excluded; render.js physical animal draw removed; human portrait event feedback connected; testing pending",
+      "limits": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+    },
+    {
+      "id": "A52",
+      "target": "hero_sprite / face_sprite",
+      "manifest": "squad/art-concepts/remaster/batches/A52/manifest.json",
+      "manifestSha": "a93530aaa4f6de8afe95edf6517b88c67e1ac939",
+      "decision": "new animal excluded; render.js physical animal draw removed; human portrait event feedback connected; testing pending",
+      "limits": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+    },
+    {
+      "id": "A53",
+      "target": "hero_newt / face_newt",
+      "manifest": "squad/art-concepts/remaster/batches/A53/manifest.json",
+      "manifestSha": "ef82e1f4eac387e9421154a2b148641a935537b0",
+      "decision": "new animal excluded; render.js physical animal draw removed; human portrait event feedback connected; testing pending",
+      "limits": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+    },
+    {
+      "id": "A54",
+      "target": "hero_puppy / face_puppy",
+      "manifest": "squad/art-concepts/remaster/batches/A54/manifest.json",
+      "manifestSha": "1b52662ab511e6e8ab400f1f14041276262a8ccd",
+      "decision": "new animal excluded; render.js physical animal draw removed; human portrait event feedback connected; testing pending",
+      "limits": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+    },
+    {
+      "id": "A55",
+      "target": "HERO_ART[*].portrait",
+      "manifest": "squad/art-concepts/remaster/batches/A55/manifest.json",
+      "manifestSha": "ad2034b456d51e4217473579cc63a8d5f57ff3ca",
+      "files": [
+        {
+          "id": "fox",
+          "name": "face-fox-portrait-palette-v01.png",
+          "sha": "095585982815d01091e12edc5bbbda7a98877ff9",
+          "dimensions": [
+            60,
+            30
+          ],
+          "cell": [
+            30,
+            30
+          ],
+          "mapping": [
+            "smile",
+            "shout"
+          ],
+          "changedRGBPixels": 446,
+          "opaquePixels": 1058,
+          "palettePatch": {
+            "H": "#D59A67",
+            "h": "#A66B40",
+            "b": "#754326",
+            "B": "#4B2D25",
+            "i": "#B78A4A",
+            "I": "#78502F",
+            "j": "#3E2821"
+          },
+          "alpha": "unchanged source glyph mask"
+        },
+        {
+          "id": "penguin",
+          "name": "face-penguin-portrait-palette-v01.png",
+          "sha": "3b612428aead38a6ac5fac58bcfe3261d64be8db",
+          "dimensions": [
+            60,
+            30
+          ],
+          "cell": [
+            30,
+            30
+          ],
+          "mapping": [
+            "smile",
+            "shout"
+          ],
+          "changedRGBPixels": 496,
+          "opaquePixels": 1202,
+          "palettePatch": {
+            "H": "#8190A9",
+            "h": "#515D78",
+            "b": "#363B54",
+            "B": "#25263B",
+            "q": "#435B8B",
+            "Q": "#8496B9",
+            "z": "#303D62"
+          },
+          "alpha": "unchanged source glyph mask"
+        },
+        {
+          "id": "cat",
+          "name": "face-cat-portrait-palette-v01.png",
+          "sha": "81fb0c9a7ce249822010f63d6671adcea2eff27e",
+          "dimensions": [
+            60,
+            30
+          ],
+          "cell": [
+            30,
+            30
+          ],
+          "mapping": [
+            "smile",
+            "shout"
+          ],
+          "changedRGBPixels": 470,
+          "opaquePixels": 1068,
+          "palettePatch": {
+            "H": "#8D7777",
+            "h": "#65545A",
+            "b": "#483A45",
+            "B": "#302833"
+          },
+          "alpha": "unchanged source glyph mask"
+        },
+        {
+          "id": "newt",
+          "name": "face-newt-portrait-palette-v01.png",
+          "sha": "1301728bae3ddb8333be66cbba1ed2f1298fd448",
+          "dimensions": [
+            60,
+            30
+          ],
+          "cell": [
+            30,
+            30
+          ],
+          "mapping": [
+            "smile",
+            "shout"
+          ],
+          "changedRGBPixels": 632,
+          "opaquePixels": 1194,
+          "palettePatch": {
+            "H": "#B28B60",
+            "h": "#806044",
+            "b": "#523C35",
+            "B": "#342B2D",
+            "y": "#C58A44",
+            "Y": "#F0CB8A",
+            "d": "#77503C"
+          },
+          "alpha": "unchanged source glyph mask"
+        },
+        {
+          "id": "puppy",
+          "name": "face-puppy-portrait-palette-v01.png",
+          "sha": "6cd26dd748a6d0126e7b10ce38d275a9d085ad47",
+          "dimensions": [
+            60,
+            30
+          ],
+          "cell": [
+            30,
+            30
+          ],
+          "mapping": [
+            "smile",
+            "shout"
+          ],
+          "changedRGBPixels": 572,
+          "opaquePixels": 1200,
+          "palettePatch": {
+            "H": "#E2AD86",
+            "h": "#BB805C",
+            "b": "#895238",
+            "B": "#5C3432",
+            "q": "#B57D74",
+            "Q": "#E0B1A3",
+            "z": "#7D4B4D"
+          },
+          "alpha": "unchanged source glyph mask"
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/heroines.js",
+        "sha": "1190c56dfc54bf9055d15b860d104d5bd558f581"
+      },
+      "retained": [
+        "mungchi",
+        "bori",
+        "nabi",
+        "sprite"
+      ],
+      "decision": "5 palette corrections connected in heroines.js, remaining portraits retained; execution pending",
+      "limits": [
+        "Face equipment geometry still differs in some cases (helmet/headset/goggles/ribbons), and full-body sprite matching not verified. Human mate identity retained.",
+        "Actual HUD/cutin readability and matching to A06–A14 rear candidates need UX review. No runtime adoption."
+      ]
+    },
+    {
+      "id": "A56",
+      "target": "ICONS / HUD / hud-icons.webp",
+      "manifest": "squad/art-concepts/remaster/batches/A56/manifest.json",
+      "manifestSha": "2a29c35b3a2cc7257312b86733d627ba31ef4b55",
+      "source": {
+        "path": "squad/assets/pix/art.js",
+        "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+      },
+      "existing": [
+        {
+          "path": "squad/assets/town/hud-icons.webp",
+          "sha": "432bbc49f35a79b2f0a9846796386968d1cc493e",
+          "visualReviewed": true
+        }
+      ],
+      "decision": "retain existing; screen validation pending",
+      "limits": "Actual battle HUD layout, contrast, semantic color, click targets and gate digits not verified. Legacy pet egg no longer new-art target after mate/call migration. Preserve icons and numeric fonts; 10-U5 screen-based selection pending."
+    },
+    {
+      "id": "A57",
+      "target": "index.html / main.js result & growth / settlement.css",
+      "manifest": "squad/art-concepts/remaster/batches/A57/manifest.json",
+      "manifestSha": "3d5a7bed337fe75891e1c080075ec68b36a80cc2",
+      "source": [
+        {
+          "path": "squad/assets/view.js",
+          "sha": "324161ade099363336f4c8764f2e626e3f9befcf"
+        },
+        {
+          "path": "squad/assets/settlement.css",
+          "sha": "695baaf4d5c0869b152b2e9eef521dd615c0fdc4"
+        }
+      ],
+      "existing": [
+        "squad/assets/town/hud-icons.webp",
+        "squad/assets/town/portraits.webp",
+        "squad/assets/town/town-cast.webp"
+      ],
+      "decision": "retain existing; screen validation pending",
+      "limits": "10-U5 real result/growth/acquisition/next-sortie mobile screen inspection and targeted visual gaps. Not complete."
+    },
+    {
+      "id": "A58",
+      "target": "townart.SPRITES / townscene / townview / atlas.webp",
+      "manifest": "squad/art-concepts/remaster/batches/A58/manifest.json",
+      "manifestSha": "81fd0b7d14539f0a56adaecd8a50d9d69d3b97f5",
+      "existing": [
+        {
+          "path": "squad/assets/town/atlas.webp",
+          "sha": "6a77b58e229483c5eaa987e750d5013f504537da",
+          "dimensions": [
+            2048,
+            1215
+          ],
+          "bytes": 691230,
+          "limitBytes": 716800,
+          "visualReviewed": true
+        },
+        {
+          "path": "squad/assets/town/town-cast.webp",
+          "sha": "480ed85cb17f8922c1c955bb826b2dc2c7e4353a",
+          "visualReviewed": true
+        },
+        {
+          "path": "squad/art-src/town/facilities.webp",
+          "sha": "4d9ce426621b8b9f424803ae117eb2de9d488a92",
+          "visualReviewed": true
+        },
+        {
+          "path": "squad/art-src/town/decor.webp",
+          "sha": "534829f0f229622976ac8db6fdbb625cd7f410bb",
+          "visualReviewed": true
+        },
+        {
+          "path": "squad/art-src/town/defenses.webp",
+          "sha": "9659b76e0c45aa15a0c064c80cdbbd7dd2b29cc2",
+          "visualReviewed": true
+        }
+      ],
+      "decision": "retain existing; screen validation pending",
+      "limits": "Atlas size and source mapping verified, raw visual review only. Some red/gray edge fringes visible in atlas (especially trees/stalls); whether visible in gameplay unknown. Active scene-by-scene coverage, 51 logical IDs, fallback composition and performance not fully verified. Do not declare no defect or rebuild all. 7-U3 real-screen selection pending."
+    },
+    {
+      "id": "A59",
+      "target": "preserve existing runtime assets",
+      "manifest": "squad/art-concepts/remaster/batches/A59/manifest.json",
+      "manifestSha": "1b214f5db653072bbec94036a945223ac840a188",
+      "preserved": [
+        {
+          "path": "squad/assets/pix/art.js",
+          "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/pix/bosses.js",
+          "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/pix/pets.js",
+          "sha": "ec3a357a05dc51e5422bec3e19996621659c0a8f",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/pix/raster.js",
+          "sha": "2b6896f964c62a54fb973c607026a25177b043d1",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/render.js",
+          "sha": "35f2b8ffcf558af96cefca4effcd3766cbe05b6e",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/portraits.webp",
+          "sha": "ec88e32e23442c1736ae89070edb719b980de1a9",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/scene-gates.webp",
+          "sha": "86d0dec6cc6bed4c982370d9459ff3c00ac74287",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/scene-steel.webp",
+          "sha": "dd871926d469610f1647a20cb3cf41d607669f79",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/scene-stone.webp",
+          "sha": "ebabacef22263b6e8abc471e9939522e44f5d65c",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/scene-tent.webp",
+          "sha": "f64e234816ec702ed49028ab43985808885a9300",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/scene-wood.webp",
+          "sha": "740e39bb8fb0a0f3d1ff6bf7e0500bee97a689b0",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/story-camp.webp",
+          "sha": "0dc8eeba165f50d92f9de81d0da304f0071fbc8e",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/story-campfire.webp",
+          "sha": "2ef98893bed2e04329b1f7aa4a555a5e23acbcaa",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/story-dawn.webp",
+          "sha": "ab471ad2131fb4485b88765ca909c343779a316c",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/story-festival.webp",
+          "sha": "4381d6581dc4791c789ba8f37c095c067cc236c2",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/story-mask.webp",
+          "sha": "b784c5a416444f48387ba7633e441f343f9e8d52",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/story-procession.webp",
+          "sha": "2610bdffd8969b2c639d519a898979eabcb8fd18",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/town/town-cast.webp",
+          "sha": "480ed85cb17f8922c1c955bb826b2dc2c7e4353a",
+          "unchanged": true
+        },
+        {
+          "path": "squad/assets/view.js",
+          "sha": "324161ade099363336f4c8764f2e626e3f9befcf",
+          "unchanged": true
+        }
+      ],
+      "decision": "retain existing; screen validation pending",
+      "limits": "Hash preservation and code-symbol review only. No direct in-game screen verification of parade, crowns, gate digits, existing town/story assets. No new artwork requested. Any actual screen defect should become separate proposed task."
+    }
+  ]
+}
