@@ -1,5 +1,5 @@
 import { partsEvent } from './playlog.js';
-/* 파견(STORY.md 10.3 — 7-E2) — DOM 없는 셈. 덱에 넣지 않은 동료를 새벽 지도의 땅(town.dawnLoops ≥ 1)에 보내면 출격 SEND.days번 뒤 돌아온다.
+/* 파견(STORY.md 10.3 — 7-E2) — DOM 없는 셈. 덱에 넣지 않은 동료를 여명의 지도의 땅(town.dawnLoops ≥ 1)에 보내면 출격 SEND.days번 뒤 돌아온다.
    보상 굴림은 저장에서 정해진다(hash(VERSION, 이름표, id, 땅, 보낸 날)) — 확률은 sendInfo로 화면에. 저장: send [{ id, to, back, at }] · 찾은 꾸미기는 town.found(deco.js가 셈에 넣는다).
    send → deco 한 방향(deco는 send를 부르지 않는다). 판 규칙은 건드리지 않는다. */
 import { VERSION, hash } from './core.js';
@@ -40,7 +40,7 @@ export function lands(d) {
 
 export function sendInfo(d) {
   const open = sendOpen(d), landList = lands(d);
-  const why = !open ? '2회차 2장을 끝내면 열려요' : !landList.length ? '원정에서 새벽을 가져온 땅이 없어요' : '';
+  const why = !open ? '2회차 2장을 끝내면 열려요' : !landList.length ? '원정에서 빛을 되찾은 땅이 없어요' : '';
   const day = townDay(d), out = Array.isArray(d.send) ? d.send : [];
   const deck = deckIds(d);
   return {
@@ -58,7 +58,7 @@ export function dispatch(d, id, to) {
   if (isAway(d, id)) return { ok: false, why: '벌써 나가 있어요' };
   const out = Array.isArray(d.send) ? d.send : [];
   if (out.length >= slotsOf(d)) return { ok: false, why: '파견 칸이 다 찼어요' };
-  if (!Number.isInteger(to) || dawnLoops(d, to) < 1 || !BIOMES[to]) return { ok: false, why: '아직 새벽이 오지 않은 땅이에요' };
+  if (!Number.isInteger(to) || dawnLoops(d, to) < 1 || !BIOMES[to]) return { ok: false, why: '아직 빛을 되찾지 못한 땅이에요' };
   const back = townDay(d) + SEND.days;
   if (!Array.isArray(d.send)) d.send = [];
   d.send.push({ id, to, back, at: townDay(d) });

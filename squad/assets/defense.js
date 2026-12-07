@@ -9,7 +9,7 @@ import { partsEvent } from './playlog.js';
 import { RAID, raidK, raidL, raidRow, raidMix, raidTwist, hash, VERSION } from './core.js';
 import { MUTATIONS } from './roster.js';
 import { townStage } from './town.js';
-import { endedCycles, placedN, SCAR_MORE } from './store.js';
+import { endedCycles, placedN } from './store.js';
 import {
   GUARD, CLASS, CLASSES, BP, guardOn, guardReady, hurtN, unitLv, unitMax, baseB, raidCycle, raidTop, raidDue, raidInfo, syncRaid, loseRaid,
 } from './guard.js';
@@ -74,10 +74,9 @@ export function ensureFort(d) {
   return d.fort;
 }
 export const facLv = (d, id) => (d.fort && d.fort.fac ? d.fort.fac[id] | 0 : 0);
-/* 7-E3: 방어 시설 밖 침식 대상 — village.js가 등록한다(등록이 없으면 방어 시설만 — 시험 · 옛 흐름 그대로) */
-let scarMore = () => [];
-export function setScarMore(fn) { scarMore = typeof fn === 'function' ? fn : () => []; }
-export const scarred = (d, id) => !!(d.fort && ((Array.isArray(d.fort.scar) && d.fort.scar.includes(id)) || (Array.isArray(d.fort.mark) && d.fort.mark.includes(id))));
+/* 10-E1: fort.mark는 옛 저장 이력만 보존한다. 확대 침식은 등록해도 활성화하지 않는다. */
+export function setScarMore(fn) { void fn; }
+export const scarred = (d, id) => !!(d.fort && Array.isArray(d.fort.scar) && d.fort.scar.includes(id));
 /* 쓸 수 있는 시설 단계(침식되면 0) */
 export const facOn = (d, id) => (scarred(d, id) ? 0 : facLv(d, id));
 export const facSlots = (d) => GUARD.slots[Math.max(1, Math.min(4, townStage(d)))];
@@ -211,14 +210,12 @@ export function applyLoss(d, c, k, R, rnd = Math.random) {
   if (R < DEF.deep) {
     const eng = d.guard && d.guard.units.some((u) => u.cls === 'engineer' && !(u.hurt > 0));
     const facs = FACS.filter((f) => facLv(d, f.id) > 0 && !scarred(d, f.id)).map((f) => f.id);
-    const more = scarMore(d).filter((id) => SCAR_MORE.includes(id) && !scarred(d, id));
-    const pool = [...facs, ...more];
+    const pool = facs;
     if (eng && pool.length) out.blocked = 'engineer';
     else if (pool.length) {
       const rest = pool.filter((id) => id !== 'barricade' && id !== 'tower');
       const id = pool.includes('barricade') ? 'barricade' : rest.length ? rest[Math.min(rest.length - 1, Math.floor(rnd() * rest.length))] : 'tower';
-      if (FAC[id]) { out.scar = id; fort.scar.push(id); }
-      else { out.mark = id; if (!Array.isArray(fort.mark)) fort.mark = []; fort.mark.push(id); }
+      out.scar = id; fort.scar.push(id);
     }
     const h = loseRaid(d, hurtLess(d));
     out.hurt = h.hurt;
@@ -339,16 +336,15 @@ export function buildFac(d, id) {
 }
 
 /* ---------- 복구(STORY.md 7.8) ---------- */
-export const needRepair = (d) => !!(d.fort && ((d.fort.scar && d.fort.scar.length) || (d.fort.mark && d.fort.mark.length) || d.fort.sleep > 0));
+export const needRepair = (d) => !!(d.fort && ((d.fort.scar && d.fort.scar.length) || d.fort.sleep > 0));
 export const repairCost = (d, B = baseB(d)) => ({ coin: up(B * DEF.repair.b), parts: DEF.repair.parts });
 /* 고친다: 흔적 하나(먼저 생긴 것)를 걷고 잠든 주민을 모두 깨운다. how = 'pay'(값) | 'run'(복구 의뢰 판을 이겼다 — 무료) */
 export function repair(d, how = 'pay') {
   if (!needRepair(d)) return { ok: false, why: '고칠 곳이 없어요' };
   if (how === 'pay') { const c = repairCost(d); const why = pay(d, c.coin, c.parts, 'repair'); if (why) return { ok: false, why }; }
   const fort = d.fort;
-  const id = fort.scar.shift() || (Array.isArray(fort.mark) && fort.mark.shift()) || '';
+  const id = fort.scar.shift() || '';
   if (id) fort.fixed[id] = 1;
-  if (Array.isArray(fort.mark) && !fort.mark.length) delete fort.mark;
   const woke = fort.sleep | 0;
   fort.sleep = 0;
   return { ok: true, fixed: id, woke };
