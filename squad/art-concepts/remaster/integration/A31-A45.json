@@ -1,0 +1,3025 @@
+{
+  "scope": "10-U1 metadata mapping; not runtime adoption",
+  "rows": [
+    {
+      "id": "A31",
+      "target": "BIOME.snow / ground / scenery",
+      "manifest": "squad/art-concepts/remaster/batches/A31/manifest.json",
+      "manifestSha": "904adb4f28f6574b517508809e71b81ffa6d34e4",
+      "files": [
+        {
+          "name": "snow-road-tile-v01.png",
+          "sha": "7900e0382680786711a6058e253ee91a0d86ce52",
+          "dimensions": [
+            32,
+            32
+          ],
+          "kind": "road",
+          "checks": {
+            "alpha": [
+              255,
+              255
+            ],
+            "oppositeEdgesEqual": true,
+            "Lstar": [
+              35.44,
+              38.69,
+              41.26
+            ],
+            "minSemanticDeltaE76": 41.89
+          }
+        },
+        {
+          "name": "snow-ground-tile-v01.png",
+          "sha": "05979b2570099be38cdf7d68f6540122adc0c95d",
+          "dimensions": [
+            32,
+            32
+          ],
+          "kind": "ground",
+          "checks": {
+            "alpha": [
+              255,
+              255
+            ],
+            "oppositeEdgesEqual": true,
+            "Lstar": [
+              91.95,
+              94.74,
+              97.21
+            ],
+            "minSemanticDeltaE76": 39.74
+          }
+        },
+        {
+          "name": "pine-64-v01.png",
+          "sha": "83dfd64428912f58be8fb5395001c59260725ac4",
+          "dimensions": [
+            64,
+            64
+          ],
+          "kind": "pine",
+          "anchor": [
+            32,
+            59
+          ],
+          "bounds": [
+            12,
+            6,
+            47,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+        },
+        {
+          "name": "pine2-64-v01.png",
+          "sha": "b79cf0a33743ff2843129ade52b4bff14dd54057",
+          "dimensions": [
+            64,
+            64
+          ],
+          "kind": "pine2",
+          "anchor": [
+            32,
+            59
+          ],
+          "bounds": [
+            15,
+            21,
+            44,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+        },
+        {
+          "name": "snowman-64-v01.png",
+          "sha": "63ce8300c446ecbe7357bc1ae5b62e2dbbf63f86",
+          "dimensions": [
+            64,
+            64
+          ],
+          "kind": "snowman",
+          "anchor": [
+            32,
+            59
+          ],
+          "bounds": [
+            17,
+            9,
+            46,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+        },
+        {
+          "name": "ice-64-v01.png",
+          "sha": "f8930b97d1a1909b0b9e0dd08e0a184837a1be31",
+          "dimensions": [
+            64,
+            64
+          ],
+          "kind": "ice",
+          "anchor": [
+            32,
+            59
+          ],
+          "bounds": [
+            11,
+            36,
+            52,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+        },
+        {
+          "name": "drift-64-v01.png",
+          "sha": "59c4a6a9f4d737ad70e72b5c971229ddf0663d45",
+          "dimensions": [
+            64,
+            64
+          ],
+          "kind": "drift",
+          "anchor": [
+            32,
+            59
+          ],
+          "bounds": [
+            14,
+            46,
+            47,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/art.js",
+        "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+      },
+      "reuse": [
+        {
+          "kind": "far",
+          "path": "squad/art-concepts/regions/snow-base-far-v01.webp",
+          "sha": "3747b520f733e4d126c467c9a1574d3b749509c6"
+        },
+        {
+          "kind": "mid",
+          "path": "squad/art-concepts/regions/snow-base-mid-v01.webp",
+          "sha": "9cbb2afeefe02d0fc82db1aefa1ba1575261e15c"
+        },
+        {
+          "kind": "additional props reference only",
+          "path": "squad/art-concepts/regions/snow-base-props-v01.webp",
+          "sha": "cb2911f7b2c2e06efd650463ca9885123c3e45ed"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
+    },
+    {
+      "id": "A32",
+      "target": "BIOME.city / ground / scenery",
+      "manifest": "squad/art-concepts/remaster/batches/A32/manifest.json",
+      "manifestSha": "2e6dafbe4150e669c45c96a23999713940bbcc82",
+      "files": [
+        {
+          "name": "city-road-tile-v01.png",
+          "sha": "9d2e06e83a7b2b8c7fea8943d3bf83aeae8d6bec",
+          "dimensions": [
+            32,
+            32
+          ],
+          "kind": "road",
+          "checks": {
+            "alpha": [
+              255,
+              255
+            ],
+            "oppositeEdgesEqual": true,
+            "Lstar": [
+              30.32,
+              33.36,
+              35.88
+            ],
+            "minSemanticDeltaE76": 47.63
+          }
+        },
+        {
+          "name": "city-ground-tile-v01.png",
+          "sha": "5d648bd1213cf8834b7804b5ad9bb3aa1d7a9298",
+          "dimensions": [
+            32,
+            32
+          ],
+          "kind": "ground",
+          "checks": {
+            "alpha": [
+              255,
+              255
+            ],
+            "oppositeEdgesEqual": true,
+            "Lstar": [
+              61.12,
+              64.57,
+              67.17
+            ],
+            "minSemanticDeltaE76": 47.02
+          }
+        },
+        {
+          "name": "city-far-layer-v01.png",
+          "sha": "4e2b7a02fdeba474db7bbb9f68f70ebc4a79e4d0",
+          "kind": "far",
+          "dimensions": [
+            192,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "horizontalEdgeEqual": true,
+          "anchor": "bottom row (y=63), x periodic",
+          "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+        },
+        {
+          "name": "city-mid-layer-v01.png",
+          "sha": "225e8630962907dcdb2f46a3cba3d6f883b890f4",
+          "kind": "mid",
+          "dimensions": [
+            192,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "horizontalEdgeEqual": true,
+          "anchor": "bottom row (y=63), x periodic",
+          "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+        },
+        {
+          "name": "car-64-v01.png",
+          "sha": "01afc62e12580d795de956112c23c504ebd824ce",
+          "kind": "car",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            8,
+            33,
+            55,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            16,
+            9
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "cone-64-v01.png",
+          "sha": "15d3f8863a09dd15b83aaf93998244d7d440ee8c",
+          "kind": "cone",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            22,
+            32,
+            41,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            5,
+            7
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "lamp-64-v01.png",
+          "sha": "d2fbe4b267283735398929aeb74ca06d2931a133",
+          "kind": "lamp",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            24,
+            22,
+            39,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            8,
+            19
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "rubble-64-v01.png",
+          "sha": "6b9691eed635451f0820a6d951551859ade1b0c0",
+          "kind": "rubble",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            8,
+            36,
+            55,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            12,
+            6
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "bin-64-v01.png",
+          "sha": "f3651586efcb2ad3cc6af87e13311376378e729c",
+          "kind": "bin",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            18,
+            24,
+            45,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            7,
+            9
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/biomes.js",
+        "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
+    },
+    {
+      "id": "A33",
+      "target": "BIOME.forest / ground / scenery",
+      "manifest": "squad/art-concepts/remaster/batches/A33/manifest.json",
+      "manifestSha": "a6bdd7676e9283551f3c22c7700c237b7f801103",
+      "files": [
+        {
+          "name": "forest-road-tile-v01.png",
+          "sha": "5c224d92ecbc59a5bccbb9c375cad863d286fb54",
+          "dimensions": [
+            32,
+            32
+          ],
+          "kind": "road",
+          "checks": {
+            "alpha": [
+              255,
+              255
+            ],
+            "oppositeEdgesEqual": true,
+            "Lstar": [
+              30.32,
+              33.2,
+              35.86
+            ],
+            "minSemanticDeltaE76": 49.15
+          }
+        },
+        {
+          "name": "forest-ground-tile-v01.png",
+          "sha": "cf577e12874eaa72c77b89e648cfcdc4e4d30848",
+          "dimensions": [
+            32,
+            32
+          ],
+          "kind": "ground",
+          "checks": {
+            "alpha": [
+              255,
+              255
+            ],
+            "oppositeEdgesEqual": true,
+            "Lstar": [
+              48.67,
+              51.75,
+              54.48
+            ],
+            "minSemanticDeltaE76": 75.45
+          }
+        },
+        {
+          "name": "forest-far-layer-v01.png",
+          "sha": "83c10cdc77b444de8a4e8ac0c6e27874354fcf58",
+          "kind": "far",
+          "dimensions": [
+            192,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "horizontalEdgeEqual": true,
+          "anchor": "bottom row (y=63), x periodic",
+          "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+        },
+        {
+          "name": "forest-mid-layer-v01.png",
+          "sha": "76e48abf8d1ea3a46e480062252285e42c0d8395",
+          "kind": "mid",
+          "dimensions": [
+            192,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "horizontalEdgeEqual": true,
+          "anchor": "bottom row (y=63), x periodic",
+          "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+        },
+        {
+          "name": "shroom-64-v01.png",
+          "sha": "7e60168e1a5ebe72f3b6e7a9991a5a6445726e89",
+          "kind": "shroom",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            8,
+            12,
+            55,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            12,
+            12
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "shroom2-64-v01.png",
+          "sha": "0e0f0f7c7cf54f2ac7b9ff5b0e15da035ac3f6ba",
+          "kind": "shroom2",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            10,
+            28,
+            53,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            11,
+            8
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "fern-64-v01.png",
+          "sha": "dea7dabe21f7484ee3d17b12c1e7e43eedaa3092",
+          "kind": "fern",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            10,
+            28,
+            53,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            11,
+            8
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "log-64-v01.png",
+          "sha": "18c5649b36e2d682fed890c219a799daaecb9787",
+          "kind": "log",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            11,
+            42,
+            52,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            14,
+            6
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "stump-64-v01.png",
+          "sha": "aea94f12d968cdff8654494487b8961d4129d588",
+          "kind": "stump",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            14,
+            32,
+            49,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            9,
+            7
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/biomes.js",
+        "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
+    },
+    {
+      "id": "A34",
+      "target": "BIOME.lava / ground / scenery",
+      "manifest": "squad/art-concepts/remaster/batches/A34/manifest.json",
+      "manifestSha": "44c701b2b70f5d37c6db8ddbcad1918b3ab4927e",
+      "files": [
+        {
+          "name": "lava-road-tile-v01.png",
+          "sha": "a79823ef1d0adac928b6916094ca10996be94b24",
+          "dimensions": [
+            32,
+            32
+          ],
+          "kind": "road",
+          "checks": {
+            "alpha": [
+              255,
+              255
+            ],
+            "oppositeEdgesEqual": true,
+            "Lstar": [
+              35.34,
+              38.6,
+              41.18
+            ],
+            "minSemanticDeltaE76": 47.02
+          }
+        },
+        {
+          "name": "lava-ground-tile-v01.png",
+          "sha": "140e2e8670a04eed3b8142b375d2046da9d96d66",
+          "dimensions": [
+            32,
+            32
+          ],
+          "kind": "ground",
+          "checks": {
+            "alpha": [
+              255,
+              255
+            ],
+            "oppositeEdgesEqual": true,
+            "Lstar": [
+              17.61,
+              21.11,
+              24.92
+            ],
+            "minSemanticDeltaE76": 48.25
+          }
+        },
+        {
+          "name": "lava-far-layer-v01.png",
+          "sha": "612fcf420562470ce0d4c6bbd42008bcf19b8de9",
+          "kind": "far",
+          "dimensions": [
+            192,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "horizontalEdgeEqual": true,
+          "anchor": "bottom row (y=63), x periodic",
+          "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+        },
+        {
+          "name": "lava-mid-layer-v01.png",
+          "sha": "1beebf58a0682ceace3b7a283cfed729ae0c7da8",
+          "kind": "mid",
+          "dimensions": [
+            192,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "horizontalEdgeEqual": true,
+          "anchor": "bottom row (y=63), x periodic",
+          "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+        },
+        {
+          "name": "lavarock-64-v01.png",
+          "sha": "b43efe460110d4a48c4c3f2a984c346d3bff3324",
+          "kind": "lavarock",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            12,
+            32,
+            51,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            10,
+            7
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "vent-64-v01.png",
+          "sha": "ab8a1dea96590f8760da358d82f9a4724bd7dc14",
+          "kind": "vent",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            14,
+            24,
+            49,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            9,
+            9
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "spike-64-v01.png",
+          "sha": "2568dbf387b96da773fc3bd0662a761597f0f7ca",
+          "kind": "spike",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            18,
+            12,
+            45,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            7,
+            12
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "pool-64-v01.png",
+          "sha": "a7cddf1c622f973022a721a0d3daae20943c3be5",
+          "kind": "pool",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            8,
+            48,
+            55,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            16,
+            4
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "deadtree-64-v01.png",
+          "sha": "1b975504ee8a802033f5d191ef1d5fe8ef47cd3f",
+          "kind": "deadtree",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            18,
+            18,
+            44,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            11,
+            14
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/biomes.js",
+        "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
+    },
+    {
+      "id": "A35",
+      "target": "BIOME.park / ground / scenery",
+      "manifest": "squad/art-concepts/remaster/batches/A35/manifest.json",
+      "manifestSha": "0e085da1dba55a8a1bbdc95c49c0f54450106eb0",
+      "files": [
+        {
+          "name": "park-road-tile-v01.png",
+          "sha": "442389888f253458d5fb3f9a50e7ce696fd55400",
+          "dimensions": [
+            32,
+            32
+          ],
+          "kind": "road",
+          "checks": {
+            "alpha": [
+              255,
+              255
+            ],
+            "oppositeEdgesEqual": true,
+            "Lstar": [
+              30.05,
+              32.98,
+              35.59
+            ],
+            "minSemanticDeltaE76": 38.23
+          }
+        },
+        {
+          "name": "park-ground-tile-v01.png",
+          "sha": "0b7827c0790f8c7bcf82c42a50034d31ce7ec92e",
+          "dimensions": [
+            32,
+            32
+          ],
+          "kind": "ground",
+          "checks": {
+            "alpha": [
+              255,
+              255
+            ],
+            "oppositeEdgesEqual": true,
+            "Lstar": [
+              33.68,
+              36.54,
+              39.1
+            ],
+            "minSemanticDeltaE76": 29.98
+          }
+        },
+        {
+          "name": "park-far-layer-v01.png",
+          "sha": "9e638298363c060bbef528ccc992afa611e48783",
+          "kind": "far",
+          "dimensions": [
+            192,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "horizontalEdgeEqual": true,
+          "anchor": "bottom row (y=63), x periodic",
+          "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+        },
+        {
+          "name": "park-mid-layer-v01.png",
+          "sha": "cbd1c9899dfc834e1c75608d2cbc05611a76fee1",
+          "kind": "mid",
+          "dimensions": [
+            192,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "horizontalEdgeEqual": true,
+          "anchor": "bottom row (y=63), x periodic",
+          "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+        },
+        {
+          "name": "balloon-64-v01.png",
+          "sha": "7589394bea4bce5d34828245ddc609f372668e6f",
+          "kind": "balloon",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            18,
+            9,
+            44,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            9,
+            17
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "booth-64-v01.png",
+          "sha": "585d21df4bd572063ff5faa3d68dc1da84e56723",
+          "kind": "booth",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            11,
+            21,
+            49,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            14,
+            13
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "lamp2-64-v01.png",
+          "sha": "cd77cb480f7787040e1077cc7bb5446175f4aabc",
+          "kind": "lamp2",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            15,
+            12,
+            47,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            11,
+            16
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "popcorn-64-v01.png",
+          "sha": "4b8fd660df47a077a2bd4bef0554b337d73fb58e",
+          "kind": "popcorn",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            16,
+            12,
+            51,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            10,
+            12
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        },
+        {
+          "name": "teddy-64-v01.png",
+          "sha": "767e1c630393abb1ab9573c30f7b36b597a29ab6",
+          "kind": "teddy",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bounds": [
+            16,
+            20,
+            47,
+            59
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "sourceLogicalCell": [
+            8,
+            10
+          ],
+          "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+          "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/biomes.js",
+        "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
+    },
+    {
+      "id": "A36",
+      "target": "grunt_snow runner_snow spit_snow brute_snow",
+      "manifest": "squad/art-concepts/remaster/batches/A36/manifest.json",
+      "manifestSha": "e80083d5f7dc1e8177adb87d1132547433258e50",
+      "files": [
+        {
+          "name": "grunt-snow-2x-v01.png",
+          "sha": "dd8dd4d297a1f6b54bfa9d4cc83fdfd69c232c10",
+          "kind": "grunt",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+            "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 walk contact",
+            "1 walk passing",
+            "2 walk contact",
+            "3 walk passing",
+            "4 lunge windup",
+            "5 lunge"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              3,
+              21,
+              29
+            ],
+            [
+              5,
+              1,
+              21,
+              29
+            ],
+            [
+              3,
+              2,
+              23,
+              29
+            ],
+            [
+              2,
+              0,
+              24,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 1318,
+          "direction": "서리 피부·보라/청록"
+        },
+        {
+          "name": "runner-snow-2x-v01.png",
+          "sha": "81e0d67fc379aa146c9b1ed9e5fffb53114bd3c4",
+          "kind": "runner",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+            "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 walk contact",
+            "1 walk passing",
+            "2 walk contact",
+            "3 walk passing",
+            "4 lunge windup",
+            "5 lunge"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              1,
+              3,
+              25,
+              29
+            ],
+            [
+              0,
+              3,
+              26,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 1369,
+          "direction": "연두 피부·주황·고글색 포인트"
+        },
+        {
+          "name": "spit-snow-2x-v01.png",
+          "sha": "a2a15a1ec0fb9f84beadf3c7947ef9ad64435038",
+          "kind": "spit",
+          "source": {
+            "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+            "sha": "999f80798794e3838202aed0be8ab29f82bb5569"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 idle",
+            "1 inflate",
+            "2 cheeks",
+            "3 prefire",
+            "4 fire projectile separated",
+            null
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              5,
+              1,
+              21,
+              29
+            ],
+            [
+              5,
+              0,
+              21,
+              29
+            ],
+            [
+              5,
+              0,
+              21,
+              29
+            ],
+            [
+              2,
+              2,
+              24,
+              29
+            ],
+            [
+              2,
+              2,
+              25,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 935,
+          "protectedGreenSourcePixels": 298,
+          "direction": "보라 피부·분홍 귀마개색 포인트"
+        },
+        {
+          "name": "brute-snow-2x-v01.png",
+          "sha": "912fd0000a16a34c1ff8ce089842e308ef209c2e",
+          "kind": "brute",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+            "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+          },
+          "dimensions": [
+            120,
+            132
+          ],
+          "cell": [
+            60,
+            66
+          ],
+          "grid": [
+            2,
+            2
+          ],
+          "mapping": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              1,
+              4,
+              58,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ],
+            [
+              0,
+              6,
+              59,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ]
+          ],
+          "footline": 65,
+          "anchorCandidate": [
+            30,
+            65
+          ],
+          "changedOpaquePixels": 6074,
+          "direction": "서리 피부·흰 털옷·갈색 머리"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Source candidate cell is padded relative to runtime logical frame; mapping/anchors are candidate only and not proven collision-equivalent to code sprite.",
+        "Regional accessory silhouettes (hats, mushrooms, goggles etc.) remain approximate because original alpha is preserved; original code skin remains fallback.",
+        "Exact runtime SPIT_TELL palette, variant a/b, hit flash, semantic color contrast, LOD, animation timing, 390×844 mobile gameplay and performance remain untested.",
+        "X-U5 and 10-U3 approval required before runtime adoption."
+      ]
+    },
+    {
+      "id": "A37",
+      "target": "grunt_city runner_city spit_city brute_city",
+      "manifest": "squad/art-concepts/remaster/batches/A37/manifest.json",
+      "manifestSha": "76fb92cfe40c0dadecabe05c87efd8e5e561d6d1",
+      "files": [
+        {
+          "name": "grunt-city-2x-v01.png",
+          "sha": "55fc1a7ba6b545dc0da50750c968266e879827bf",
+          "kind": "grunt",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+            "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 walk contact",
+            "1 walk passing",
+            "2 walk contact",
+            "3 walk passing",
+            "4 lunge windup",
+            "5 lunge"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              3,
+              21,
+              29
+            ],
+            [
+              5,
+              1,
+              21,
+              29
+            ],
+            [
+              3,
+              2,
+              23,
+              29
+            ],
+            [
+              2,
+              0,
+              24,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 1318,
+          "direction": "흰 셔츠·보라 넥타이색"
+        },
+        {
+          "name": "runner-city-2x-v01.png",
+          "sha": "8dfc0cdacb7c1a9e8153790ce16042a8ac877c38",
+          "kind": "runner",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+            "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 walk contact",
+            "1 walk passing",
+            "2 walk contact",
+            "3 walk passing",
+            "4 lunge windup",
+            "5 lunge"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              1,
+              3,
+              25,
+              29
+            ],
+            [
+              0,
+              3,
+              26,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 1369,
+          "direction": "주황 후드·청록 포인트"
+        },
+        {
+          "name": "spit-city-2x-v01.png",
+          "sha": "add2611ee6884f9c3af69a382dc6dfc4363e4486",
+          "kind": "spit",
+          "source": {
+            "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+            "sha": "999f80798794e3838202aed0be8ab29f82bb5569"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 idle",
+            "1 inflate",
+            "2 cheeks",
+            "3 prefire",
+            "4 fire projectile separated",
+            null
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              5,
+              1,
+              21,
+              29
+            ],
+            [
+              5,
+              0,
+              21,
+              29
+            ],
+            [
+              5,
+              0,
+              21,
+              29
+            ],
+            [
+              2,
+              2,
+              24,
+              29
+            ],
+            [
+              2,
+              2,
+              25,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 935,
+          "protectedGreenSourcePixels": 298,
+          "direction": "노란 모자색·회색 옷"
+        },
+        {
+          "name": "brute-city-2x-v01.png",
+          "sha": "e25bda5f2bc33eef8026201c781c247ae281739f",
+          "kind": "brute",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+            "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+          },
+          "dimensions": [
+            120,
+            132
+          ],
+          "cell": [
+            60,
+            66
+          ],
+          "grid": [
+            2,
+            2
+          ],
+          "mapping": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              1,
+              4,
+              58,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ],
+            [
+              0,
+              6,
+              59,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ]
+          ],
+          "footline": 65,
+          "anchorCandidate": [
+            30,
+            65
+          ],
+          "changedOpaquePixels": 6074,
+          "direction": "노란 안전모색·무채색 작업복"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Source candidate cell is padded relative to runtime logical frame; mapping/anchors are candidate only and not proven collision-equivalent to code sprite.",
+        "Regional accessory silhouettes (hats, mushrooms, goggles etc.) remain approximate because original alpha is preserved; original code skin remains fallback.",
+        "Exact runtime SPIT_TELL palette, variant a/b, hit flash, semantic color contrast, LOD, animation timing, 390×844 mobile gameplay and performance remain untested.",
+        "X-U5 and 10-U3 approval required before runtime adoption."
+      ]
+    },
+    {
+      "id": "A38",
+      "target": "grunt_forest runner_forest spit_forest brute_forest",
+      "manifest": "squad/art-concepts/remaster/batches/A38/manifest.json",
+      "manifestSha": "ef3130efd4891ab79db97c964bbe9b699d6ef024",
+      "files": [
+        {
+          "name": "grunt-forest-2x-v01.png",
+          "sha": "12962fc79c1dc7c5d6d4bc150c3752b6331f1b58",
+          "kind": "grunt",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+            "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 walk contact",
+            "1 walk passing",
+            "2 walk contact",
+            "3 walk passing",
+            "4 lunge windup",
+            "5 lunge"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              3,
+              21,
+              29
+            ],
+            [
+              5,
+              1,
+              21,
+              29
+            ],
+            [
+              3,
+              2,
+              23,
+              29
+            ],
+            [
+              2,
+              0,
+              24,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 1318,
+          "direction": "녹색 잎옷·보라 머리 포인트"
+        },
+        {
+          "name": "runner-forest-2x-v01.png",
+          "sha": "cf4d359987715ffaa908f1088f67878dec6a3ea8",
+          "kind": "runner",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+            "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 walk contact",
+            "1 walk passing",
+            "2 walk contact",
+            "3 walk passing",
+            "4 lunge windup",
+            "5 lunge"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              1,
+              3,
+              25,
+              29
+            ],
+            [
+              0,
+              3,
+              26,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 1369,
+          "direction": "연두 피부·주황·덩굴색"
+        },
+        {
+          "name": "spit-forest-2x-v01.png",
+          "sha": "6f2a7b9ce1f43bf681e132ef610edb9de22e2dfd",
+          "kind": "spit",
+          "source": {
+            "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+            "sha": "999f80798794e3838202aed0be8ab29f82bb5569"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 idle",
+            "1 inflate",
+            "2 cheeks",
+            "3 prefire",
+            "4 fire projectile separated",
+            null
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              5,
+              1,
+              21,
+              29
+            ],
+            [
+              5,
+              0,
+              21,
+              29
+            ],
+            [
+              5,
+              0,
+              21,
+              29
+            ],
+            [
+              2,
+              2,
+              24,
+              29
+            ],
+            [
+              2,
+              2,
+              25,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 935,
+          "protectedGreenSourcePixels": 298,
+          "direction": "크림 몸·갈색 머리"
+        },
+        {
+          "name": "brute-forest-2x-v01.png",
+          "sha": "147db875fa0b6f226276aca3b2124e11384df227",
+          "kind": "brute",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+            "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+          },
+          "dimensions": [
+            120,
+            132
+          ],
+          "cell": [
+            60,
+            66
+          ],
+          "grid": [
+            2,
+            2
+          ],
+          "mapping": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              1,
+              4,
+              58,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ],
+            [
+              0,
+              6,
+              59,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ]
+          ],
+          "footline": 65,
+          "anchorCandidate": [
+            30,
+            65
+          ],
+          "changedOpaquePixels": 6124,
+          "direction": "이끼색 머리와 갈색 껍질옷"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Source candidate cell is padded relative to runtime logical frame; mapping/anchors are candidate only and not proven collision-equivalent to code sprite.",
+        "Regional accessory silhouettes (hats, mushrooms, goggles etc.) remain approximate because original alpha is preserved; original code skin remains fallback.",
+        "Exact runtime SPIT_TELL palette, variant a/b, hit flash, semantic color contrast, LOD, animation timing, 390×844 mobile gameplay and performance remain untested.",
+        "X-U5 and 10-U3 approval required before runtime adoption."
+      ]
+    },
+    {
+      "id": "A39",
+      "target": "grunt_lava runner_lava spit_lava brute_lava",
+      "manifest": "squad/art-concepts/remaster/batches/A39/manifest.json",
+      "manifestSha": "f275a873b98af5f02a45c4869b308294eb7fc63a",
+      "files": [
+        {
+          "name": "grunt-lava-2x-v01.png",
+          "sha": "1a72a1eb54efad75458a8b3a88e5e8fee3dfc574",
+          "kind": "grunt",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+            "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 walk contact",
+            "1 walk passing",
+            "2 walk contact",
+            "3 walk passing",
+            "4 lunge windup",
+            "5 lunge"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              3,
+              21,
+              29
+            ],
+            [
+              5,
+              1,
+              21,
+              29
+            ],
+            [
+              3,
+              2,
+              23,
+              29
+            ],
+            [
+              2,
+              0,
+              24,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 1318,
+          "direction": "잿빛 피부·불씨색·보라 옷"
+        },
+        {
+          "name": "runner-lava-2x-v01.png",
+          "sha": "8b760779a08cec9c8af9fee678b7b15149b5fd45",
+          "kind": "runner",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+            "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 walk contact",
+            "1 walk passing",
+            "2 walk contact",
+            "3 walk passing",
+            "4 lunge windup",
+            "5 lunge"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              1,
+              3,
+              25,
+              29
+            ],
+            [
+              0,
+              3,
+              26,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 1369,
+          "direction": "재색 피부·주황·노란 불씨색"
+        },
+        {
+          "name": "spit-lava-2x-v01.png",
+          "sha": "e02f2f30e659adb385fedeecf470db1d68bf53b2",
+          "kind": "spit",
+          "source": {
+            "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+            "sha": "999f80798794e3838202aed0be8ab29f82bb5569"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 idle",
+            "1 inflate",
+            "2 cheeks",
+            "3 prefire",
+            "4 fire projectile separated",
+            null
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              5,
+              1,
+              21,
+              29
+            ],
+            [
+              5,
+              0,
+              21,
+              29
+            ],
+            [
+              5,
+              0,
+              21,
+              29
+            ],
+            [
+              2,
+              2,
+              24,
+              29
+            ],
+            [
+              2,
+              2,
+              25,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 935,
+          "protectedGreenSourcePixels": 298,
+          "direction": "보라 피부·흑요석색 옷"
+        },
+        {
+          "name": "brute-lava-2x-v01.png",
+          "sha": "cc918e114ca76e81d79aa073f46c78f68e2e4297",
+          "kind": "brute",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+            "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+          },
+          "dimensions": [
+            120,
+            132
+          ],
+          "cell": [
+            60,
+            66
+          ],
+          "grid": [
+            2,
+            2
+          ],
+          "mapping": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              1,
+              4,
+              58,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ],
+            [
+              0,
+              6,
+              59,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ]
+          ],
+          "footline": 65,
+          "anchorCandidate": [
+            30,
+            65
+          ],
+          "changedOpaquePixels": 6074,
+          "direction": "재색 피부·현무암 조끼색·불씨색"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Source candidate cell is padded relative to runtime logical frame; mapping/anchors are candidate only and not proven collision-equivalent to code sprite.",
+        "Regional accessory silhouettes (hats, mushrooms, goggles etc.) remain approximate because original alpha is preserved; original code skin remains fallback.",
+        "Exact runtime SPIT_TELL palette, variant a/b, hit flash, semantic color contrast, LOD, animation timing, 390×844 mobile gameplay and performance remain untested.",
+        "X-U5 and 10-U3 approval required before runtime adoption."
+      ]
+    },
+    {
+      "id": "A40",
+      "target": "grunt_park runner_park spit_park brute_park",
+      "manifest": "squad/art-concepts/remaster/batches/A40/manifest.json",
+      "manifestSha": "1ad32fdf1877c6d52c9d72c8ee2a82a27f351063",
+      "files": [
+        {
+          "name": "grunt-park-2x-v01.png",
+          "sha": "a247bce6ebe4d52b72ba14bc8400543b4083619d",
+          "kind": "grunt",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+            "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 walk contact",
+            "1 walk passing",
+            "2 walk contact",
+            "3 walk passing",
+            "4 lunge windup",
+            "5 lunge"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              3,
+              21,
+              29
+            ],
+            [
+              5,
+              1,
+              21,
+              29
+            ],
+            [
+              3,
+              2,
+              23,
+              29
+            ],
+            [
+              2,
+              0,
+              24,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 1318,
+          "direction": "분홍/노랑 머리·보라 옷"
+        },
+        {
+          "name": "runner-park-2x-v01.png",
+          "sha": "0de7ac627d9c34d4671a266c72dab18fed6665ea",
+          "kind": "runner",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+            "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 walk contact",
+            "1 walk passing",
+            "2 walk contact",
+            "3 walk passing",
+            "4 lunge windup",
+            "5 lunge"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              1,
+              3,
+              25,
+              29
+            ],
+            [
+              0,
+              3,
+              26,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 1369,
+          "direction": "주황/크림 줄무늬"
+        },
+        {
+          "name": "spit-park-2x-v01.png",
+          "sha": "4c26d22cfa31af3337d17cf99cb4231787e06e54",
+          "kind": "spit",
+          "source": {
+            "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+            "sha": "999f80798794e3838202aed0be8ab29f82bb5569"
+          },
+          "dimensions": [
+            84,
+            60
+          ],
+          "cell": [
+            28,
+            30
+          ],
+          "grid": [
+            3,
+            2
+          ],
+          "mapping": [
+            "0 idle",
+            "1 inflate",
+            "2 cheeks",
+            "3 prefire",
+            "4 fire projectile separated",
+            null
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              5,
+              1,
+              21,
+              29
+            ],
+            [
+              5,
+              0,
+              21,
+              29
+            ],
+            [
+              5,
+              0,
+              21,
+              29
+            ],
+            [
+              2,
+              2,
+              24,
+              29
+            ],
+            [
+              2,
+              2,
+              25,
+              29
+            ]
+          ],
+          "footline": 29,
+          "anchorCandidate": [
+            14,
+            29
+          ],
+          "changedOpaquePixels": 935,
+          "protectedGreenSourcePixels": 298,
+          "direction": "분홍 솜사탕색 머리"
+        },
+        {
+          "name": "brute-park-2x-v01.png",
+          "sha": "10e326cf4c367761e5d05eb467a10e2e1f816e0e",
+          "kind": "brute",
+          "source": {
+            "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+            "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+          },
+          "dimensions": [
+            120,
+            132
+          ],
+          "cell": [
+            60,
+            66
+          ],
+          "grid": [
+            2,
+            2
+          ],
+          "mapping": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "alpha": "exact source alpha preserved, including transparent unused spit cell",
+          "bounds": [
+            [
+              1,
+              4,
+              58,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ],
+            [
+              0,
+              6,
+              59,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ]
+          ],
+          "footline": 65,
+          "anchorCandidate": [
+            30,
+            65
+          ],
+          "changedOpaquePixels": 6074,
+          "direction": "분홍/크림 차력사색 옷"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Source candidate cell is padded relative to runtime logical frame; mapping/anchors are candidate only and not proven collision-equivalent to code sprite.",
+        "Regional accessory silhouettes (hats, mushrooms, goggles etc.) remain approximate because original alpha is preserved; original code skin remains fallback.",
+        "Exact runtime SPIT_TELL palette, variant a/b, hit flash, semantic color contrast, LOD, animation timing, 390×844 mobile gameplay and performance remain untested.",
+        "X-U5 and 10-U3 approval required before runtime adoption."
+      ]
+    },
+    {
+      "id": "A41",
+      "target": "boss (desert)",
+      "manifest": "squad/art-concepts/remaster/batches/A41/manifest.json",
+      "manifestSha": "ce36983fb4826a36a336e3f188e78a5a4956f88c",
+      "files": [
+        {
+          "name": "boss-normal-11f-v01.png",
+          "sha": "6aa6fc5eef5e5de44199f1b784d6c5fd982ceea0",
+          "variant": "normal",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        },
+        {
+          "name": "boss-rage-11f-v01.png",
+          "sha": "66bba4af0aa45d9f1b90a8f4c6ba8c3b6d3c03d0",
+          "variant": "rage",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/bosses.js",
+        "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+        "sheet": "boss"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+        "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+        "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+      ]
+    },
+    {
+      "id": "A42",
+      "target": "BOSS_SKIN.snow",
+      "manifest": "squad/art-concepts/remaster/batches/A42/manifest.json",
+      "manifestSha": "3323a3001c7e84cfc825a89f2eee7f8055d099d9",
+      "files": [
+        {
+          "name": "boss_snow-normal-11f-v01.png",
+          "sha": "64d66a772b10b989534cc3b3748eee25a2a1b2fc",
+          "variant": "normal",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        },
+        {
+          "name": "boss_snow-rage-11f-v01.png",
+          "sha": "c5bf71ca5f5b69fe68dcf88ce8c6ffc2b18ece22",
+          "variant": "rage",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/bosses.js",
+        "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+        "sheet": "boss_snow"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+        "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+        "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+      ]
+    },
+    {
+      "id": "A43",
+      "target": "BOSS_SKIN.city",
+      "manifest": "squad/art-concepts/remaster/batches/A43/manifest.json",
+      "manifestSha": "6fea606a228262bc575ade1897ee3a9892bd17a0",
+      "files": [
+        {
+          "name": "boss_city-normal-11f-v01.png",
+          "sha": "a8b53a816f9ce58b740e438ef25339f0c53b4306",
+          "variant": "normal",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        },
+        {
+          "name": "boss_city-rage-11f-v01.png",
+          "sha": "39e45d30083e7bd342bc874dd0d0385a7d77475e",
+          "variant": "rage",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/bosses.js",
+        "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+        "sheet": "boss_city"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+        "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+        "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+      ]
+    },
+    {
+      "id": "A44",
+      "target": "BOSS_SKIN.forest",
+      "manifest": "squad/art-concepts/remaster/batches/A44/manifest.json",
+      "manifestSha": "e526b2d70d8e609054d88ee04d88fcf4d6fad554",
+      "files": [
+        {
+          "name": "boss_forest-normal-11f-v01.png",
+          "sha": "71ec9fbfd4a153ca52b53d63f035ef04e45fe636",
+          "variant": "normal",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        },
+        {
+          "name": "boss_forest-rage-11f-v01.png",
+          "sha": "527cfa73f001e1b8483151d242a69f218b6a746c",
+          "variant": "rage",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/bosses.js",
+        "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+        "sheet": "boss_forest"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+        "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+        "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+      ]
+    },
+    {
+      "id": "A45",
+      "target": "BOSS_SKIN.lava",
+      "manifest": "squad/art-concepts/remaster/batches/A45/manifest.json",
+      "manifestSha": "615e01b68fb577e6075d33653cd03cfce91c48ef",
+      "files": [
+        {
+          "name": "boss_lava-normal-11f-v01.png",
+          "sha": "850e958c9ce3a7c2b2f6c73a2ebda474c2a7b6df",
+          "variant": "normal",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        },
+        {
+          "name": "boss_lava-rage-11f-v01.png",
+          "sha": "fb72ca09d9498c5f1cda7d0daa6ea3f16c13fae6",
+          "variant": "rage",
+          "dimensions": [
+            432,
+            312
+          ],
+          "grid": [
+            4,
+            3
+          ],
+          "cell": [
+            108,
+            104
+          ],
+          "mapping": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "windup",
+            "slam",
+            "roar0",
+            "roar1",
+            "stomp0",
+            "stomp1",
+            "dead",
+            null
+          ]
+        }
+      ],
+      "source": {
+        "path": "squad/assets/pix/bosses.js",
+        "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+        "sheet": "boss_lava"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+        "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+        "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+      ]
+    }
+  ]
+}
