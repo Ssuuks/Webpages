@@ -50,8 +50,8 @@
 | [A44](A44.md) | 뽀글이 보스 | HOLD · 일반/격노 2시트 22프레임 준비 후보 ([manifest](../batches/A44/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U4 승인 |
 | [A45](A45.md) | 화르륵 보스 | HOLD · 일반/격노 2시트 22프레임 준비 후보 ([manifest](../batches/A45/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U4 승인 |
 | [A46](A46.md) | 곰곰이 보스 | HOLD · 일반/격노 2시트 22프레임 준비 후보 ([manifest](../batches/A46/manifest.json)); 실제 적용 대기 | X-U5 통과 + 10-U4 승인 |
-| [A47](A47.md) | 전투 장애물 및 구조물 | HOLD | X-U5 통과 + 10-U4 승인 |
-| [A48](A48.md) | 전투 FX 및 투사체 | HOLD | X-U5 통과 + 10-U4 승인 |
+| [A47](A47.md) | 전투 장애물 및 구조물 | HOLD · 6시트 준비 후보 ([manifest](../batches/A47/manifest.json)); 동적 실제 화면 검수 대기 | X-U5 통과 + 10-U4 승인 |
+| [A48](A48.md) | 전투 FX 및 투사체 | HOLD · 4시트 준비 후보 ([manifest](../batches/A48/manifest.json)); 동적 실제 화면 검수 대기 | X-U5 통과 + 10-U4 승인 |
 | [A49](A49.md) | 펫 fox | HOLD | X-U5 통과 + UX 범위 별도 승인 |
 | [A50](A50.md) | 펫 penguin | HOLD | X-U5 통과 + UX 범위 별도 승인 |
 | [A51](A51.md) | 펫 cat | HOLD | X-U5 통과 + UX 범위 별도 승인 |

@@ -1,0 +1,256 @@
+{
+  "id": "A48",
+  "date": "2026-12-07",
+  "status": "HOLD-PARTIAL-CANDIDATE-PREPARED",
+  "runtimeAdoption": false,
+  "method": "Render code source raster, preserve every source opaque 2×2 block and non-material color. Subpixel contour shading of selected material colors. Raw cells only, existing outline, timing and world scale remain runtime responsibilities.",
+  "files": [
+    {
+      "kind": "puff",
+      "name": "puff-2x-v01.png",
+      "sha": "cb8f72dcedf9455c3f9d39015731af358d1d3d9f",
+      "dimensions": [
+        160,
+        40
+      ],
+      "cell": [
+        40,
+        40
+      ],
+      "frames": 4,
+      "mapping": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceCells": [
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sourceOpaque": [
+        54,
+        142,
+        75,
+        29
+      ],
+      "changedRGBPixels": 275,
+      "alphaExact2x": true,
+      "source": {
+        "path": "squad/assets/pix/art.js",
+        "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+      }
+    },
+    {
+      "kind": "boomfx",
+      "name": "boomfx-2x-v01.png",
+      "sha": "3c2eb677b3646e43bb58f80d648858f15af4bf5a",
+      "dimensions": [
+        80,
+        40
+      ],
+      "cell": [
+        40,
+        40
+      ],
+      "frames": 2,
+      "mapping": [
+        0,
+        1
+      ],
+      "sourceCells": [
+        [
+          16,
+          16
+        ],
+        [
+          20,
+          20
+        ]
+      ],
+      "offsets": [
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sourceOpaque": [
+        136,
+        208
+      ],
+      "changedRGBPixels": 246,
+      "alphaExact2x": true,
+      "source": {
+        "path": "squad/assets/pix/art.js",
+        "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+      }
+    },
+    {
+      "kind": "rocketShot",
+      "name": "rocketShot-2x-v01.png",
+      "sha": "292b388c1b4c85c2b6e39cc5eb35442454e4e4da",
+      "dimensions": [
+        12,
+        12
+      ],
+      "cell": [
+        6,
+        12
+      ],
+      "frames": 2,
+      "mapping": [
+        0,
+        1
+      ],
+      "sourceCells": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sourceOpaque": [
+        10,
+        12
+      ],
+      "changedRGBPixels": 28,
+      "alphaExact2x": true,
+      "source": {
+        "path": "squad/assets/pix/art.js",
+        "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+      }
+    },
+    {
+      "kind": "bottle",
+      "name": "bottle-2x-v01.png",
+      "sha": "1b9720b01a73fd8cafbec118b792d3d547fdc1d8",
+      "dimensions": [
+        24,
+        12
+      ],
+      "cell": [
+        12,
+        12
+      ],
+      "frames": 2,
+      "mapping": [
+        0,
+        1
+      ],
+      "sourceCells": [
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "offsets": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "sourceOpaque": [
+        12,
+        14
+      ],
+      "changedRGBPixels": 30,
+      "alphaExact2x": true,
+      "source": {
+        "path": "squad/assets/pix/art.js",
+        "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+      }
+    }
+  ],
+  "retained": [
+    {
+      "kinds": [
+        "flash",
+        "spark",
+        "smoke",
+        "flick",
+        "glint",
+        "dust"
+      ],
+      "reason": "Source rasters inspected structurally: small short-lived shapes; retain code to preserve clarity and performance. No proof of actual-screen adequacy."
+    },
+    {
+      "kinds": [
+        "tracer",
+        "ring",
+        "burst",
+        "merge",
+        "split",
+        "death",
+        "skill",
+        "numbers"
+      ],
+      "reason": "Dynamic renderer effects/semantic digits; keep runtime geometry/timing and numerical content, actual screen validation pending."
+    }
+  ],
+  "checks": {
+    "candidateImagesViewed": true,
+    "alphaExact2x": true,
+    "nonMaterialPalettePreserved": true
+  },
+  "limits": [
+    "No 390×844 gameplay, collision or lowFx performance validation. Code-based conservative refinement, not full replacement artwork.",
+    "X-U5 and 10-U4 approval required before runtime adoption. Remaining dynamic items are not marked complete."
+  ]
+}
