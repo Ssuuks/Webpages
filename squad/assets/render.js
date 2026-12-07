@@ -3,9 +3,9 @@
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
 import { makeView, fitView, project, P } from './view.js';
 import { TRAP3, shutOpen, FORK_TAPER, LANE_X, ROAD, radius, cellGood, applyOp, pickCell, BULLET_SPEED, DT, slamZone, SPIT_R, POOL_R, SQUAD_DEPTH, hitShapes, levelTag, fxCan, doorMul, shieldMul, mutLv, mutRaw, laneAt, relicOn, TERRAIN, hideDistOf, forkPeek, tierMax, nMax, radiusCap, enhN } from './core.js';
-import { HEROES, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
+import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './roster.js';
 import { gateAlts } from './insight.js';
-import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets, PET_ART } from './pix/art.js';
+import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
 import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas } from './pix/atlas.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
@@ -698,7 +698,9 @@ export function createRenderer(cvs) {
   let shownN = 0, countPop = 0, countTint = 0, lastN = -1, pillA = 1;
   let lastS = null, lastT = -1, stillFor = 0;
   let hurtAt = -9, bossImpactT = -9, roarT = -9, bossIntroT = -9, bossDeath = null, enrageT = -9;
-  let petT = -9;       // 펫 효과가 터진 때(core 'pet' 이벤트)
+  // 지원 솜씨의 표시 상태만 보관한다. fx는 roster에서 동료 id와 일대일 대응한다.
+  const supportByFx = new Map(Object.entries(PETS).map(([id, p]) => [p.fx, id]));
+  const supportAt = new Map();
   let surgeT = -9;   // 몰이 알림(core 'surge' 이벤트): 화면 양옆에서 안쪽을 가리키는 붉은 화살표가 잠깐 깜박인다
   let stompT = -9;     // 보스 짓밟기(길 전체 땅 흔들림 표시)
   let hitboxOn = false; // 충돌 크기 보기(?hitbox=1, __squad.hitbox)
@@ -889,7 +891,7 @@ export function createRenderer(cvs) {
     dolly = 0; layout();   // 보스전 렌즈를 되돌린다(R1)
     hurtAt = -9; bossImpactT = -9; roarT = -9; bossIntroT = -9; bossDeath = null; enrageT = -9; surgeT = -9; stompT = -9;
     castT = -9; castRun = false; castArena = false; healT = -9; rocketT = -9; snipeT = -9; readyT = -9; healSum = 0; healShown = -9; flameT = -9;
-    cut = null; bossCut = null; clearOverlay();
+    cut = null; bossCut = null; supportAt.clear(); clearOverlay();
     lodScen.clear(); lodFoe.clear(); lodSaw.clear(); lodCage.clear(); lodBoss = undefined;
     flashFoe.clear(); flashBoss.clear(); hitSeen.clear(); tickAt.clear(); bruteStep.clear(); spSeen.clear(); pendingGet.length = 0;
     for (const f of flips) f.on = false;
@@ -1481,8 +1483,8 @@ export function createRenderer(cvs) {
           shake(0.8);
           break;
         case 'pet':
-          // 펫 효과가 터졌다: 펫이 통 튀고 반짝(크리티컬·멀리·넓게는 총구 쪽 금빛, 막아 주기는 초록 방패 고리, 기운 내는 별, 줍줍은 코인)
-          petT = time;
+          // 기존 솜씨 FX를 그대로 두고 발동한 인간 동료 얼굴만 잠깐 표시한다.
+          if (supportByFx.has(e.fx)) supportAt.set(supportByFx.get(e.fx), time);
           if (e.fx === 'block') ring(e.x, e.z, 0.3, 1.6, 0.3, '#7CE07A', { thick: 2 });
           else if (e.fx === 'cheer') part(e.x, 1.2, e.z, 0, 2.2, 0, 0.6, '#FFD84A', 1, 0, 'star');
           else if (e.fx === 'coin') burst(e.x, 2, e.z, 16, FX_COL.gold, 4, 4);
@@ -3451,24 +3453,33 @@ export function createRenderer(cvs) {
     // 저격수 조준 반짝임(쿨이 거의 다 찼을 때)
     if (m.k === 'sniper' && typeof m.cd === 'number' && m.cd < 0.18 && m.cd > 0 && (f60 & 2)) atlas.draw(ctx, 'glint', 0, P.x + 6, py - 14);
   }
-  /* 펫: 영웅 뒤 오른쪽을 따라다닌다(영웅이 없으면 그 자리). 효과가 터지면(core 'pet' 이벤트) 통 튀며 반짝인다 */
-  function drawPet(s, pet, qx, R, i = 0) {
-    const art = PET_ART[pet.id];
-    if (!art || !atlas.has(art.back)) return;
-    const q = sq;
-    const z = heroZ(q, R) - 0.55 - 0.3 * i;   // 여러 마리(i번째)는 한 줄로 조금씩 뒤·옆에
-    const x = qx + (s.hero ? 0.95 : 0) + 0.7 * i;
-    if (!project(view, x, 0, z)) return;
-    const moving = q.vz > 0.5 && s.phase !== 'won' && s.phase !== 'lost';
-    const fr = moving ? ((time * 8) | 0) & 1 : 0;
-    const pt = time - petT;
-    let py = P.y;
-    if (pt >= 0 && pt < 0.3) py -= Math.round(Math.sin((pt / 0.3) * Math.PI) * 5);
-    else if (s.phase === 'won') py -= Math.round(Math.abs(Math.sin(time * 8 + 1)) * 3);
-    ctx.fillStyle = 'rgba(43,29,46,.28)';
-    ellipse(P.x, P.y, 0.4 * P.s, 0.15 * P.s);
-    const r = atlas.draw(ctx, art.back, fr, P.x, py);
-    if (pt >= 0 && pt < 0.35 && (f60 & 2)) atlas.draw(ctx, 'glint', 1, P.x + 4, Math.round(py) - r.ay - 1);
+  /* 지원 동료는 전장에 서지 않는다. 발동한 얼굴만 HUD 아래 왼쪽에 짧게 표시.
+     동시 발동은 서로 다른 칸, 같은 동료의 연속 발동은 기존 칸을 갱신한다.
+     이미 구운 인간 초상만 사용하여 lateBakes와 추가 이미지 로딩을 피한다. */
+  function drawSupportFaces() {
+    const D = 0.85, size = 14, gap = 3;
+    let i = 0;
+    for (const [id, at] of supportAt) {
+      const age = time - at;
+      if (age >= D) { supportAt.delete(id); continue; }
+      const art = HERO_ART[id];
+      if (!art || !atlas.has(art.portrait) || age < 0 || i >= 3) continue;
+      const r = atlas.get(art.portrait, 0);
+      const y = band().y0 + band().hh + 3 + i++ * (size + gap + 4);
+      const x = 4;
+      ctx.globalAlpha = Math.min(1, (D - age) / 0.16);
+      ctx.fillStyle = OUT;
+      ctx.fillRect(x, y, size + 4, size + 4);
+      ctx.fillStyle = art.color;
+      ctx.fillRect(x + 1, y + 1, size + 2, size + 2);
+      ctx.fillStyle = '#2B1D2E';
+      ctx.fillRect(x + 2, y + 2, size, size);
+      const scale = Math.min(size / r.w, size / r.h);
+      const w = Math.max(1, Math.round(r.w * scale)), h = Math.max(1, Math.round(r.h * scale));
+      ctx.drawImage(r.img, r.sx, r.sy, r.w, r.h,
+        x + 2 + Math.floor((size - w) / 2), y + 2 + Math.floor((size - h) / 2), w, h);
+      ctx.globalAlpha = 1;
+    }
   }
   function drawHero(s, h, qx, R) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
@@ -4803,7 +4814,6 @@ export function createRenderer(cvs) {
     const sp = sq.sp;
     if (q.n > 0) for (let i = 0; i < sp.length; i++) push(slotPos(sq, i, R, qx).z, 7, sp[i], i);
     if (s.hero && (q.n > 0 || s.phase === 'lost')) push(heroZ(sq, R), 8, s.hero);
-    if (s.pet && (q.n > 0 || s.phase === 'lost')) { push(heroZ(sq, R) - 0.55, 13, s.pet, 0); if (s.pets) for (let i = 0; i < s.pets.length; i++) push(heroZ(sq, R) - 0.55 - 0.3 * (i + 1), 13, s.pets[i], i + 1); }
     const nOrd = sortItems();
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)
     for (let j = 0; j < nOrd; j++) { const it = items[sortKeys[j] & 1023]; if (it.k === 10) drawScenery(it.o, it.i, it.x, it.z); }
@@ -4825,7 +4835,6 @@ export function createRenderer(cvs) {
         case 12: drawMember(s, it.o, qx, true); break;
         case 7: drawSpecial(s, it.o, it.i, qx, R); break;
         case 8: drawHero(s, it.o, qx, R); break;
-        case 13: drawPet(s, it.o, qx, R, it.i | 0); break;
         case 9: drawFlag(s, it.i, qx, R, it.z); break;
         case 11: if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha, true); break;
         default:
@@ -4876,6 +4885,7 @@ export function createRenderer(cvs) {
     drawWarn();
     drawCut(rdt);
     drawBossCut(s, rdt);
+    if (!cardOn && s.t > 0) drawSupportFaces();
     if (flashA > 0) {
       ctx.fillStyle = flashCss;
       ctx.globalAlpha = Math.min(0.5, flashA);
@@ -4932,9 +4942,10 @@ export function createRenderer(cvs) {
     const pal = typeof sh.pal === 'string' ? PAL[sh.pal] : sh.pal;
     return rasterCanvas(outline(frameRaster(sh.frames[0], pal), OUT), Math.max(1, scale | 0));
   }
-  /* 펫 얼굴(고르기·키우기 화면), id 'egg'는 알 */
+  /* 구형 API는 유지하되 동료 id는 인간 얼굴을 반환한다. 옛 알 그림만 호환용. */
   function petFace(id, scale = 3) {
-    const sh = SHEETS[id === 'egg' ? 'pet_egg' : (PET_ART[id] || PET_ART.fox).face];
+    if (id !== 'egg') return portrait(id, scale);
+    const sh = SHEETS.pet_egg;
     return rasterCanvas(outline(frameRaster(sh.frames[0], sh.pal), OUT), Math.max(1, scale | 0));
   }
   function icon(name, scale = 2) {
