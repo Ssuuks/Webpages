@@ -3527,27 +3527,37 @@ export function newRaid(opt = {}) {
   if (best.engineer) s.raid.wall = Math.max(2, Math.round(n * RAID.wall * best.engineer));
   const wl = clamp(Math.floor(Number(opt.wall)) || 0, 0, 3);
   if (wl) s.raid.wall += Math.max(2, Math.round(n * F.wall * wl));
-  if (opt.fixedFront === true && !s.raid.fix) initRaidFront(s, lamp);
+  if (opt.fixedFront === true && !s.raid.fix) initRaidFront(s, lamp, lv);
   return s;
 }
 
 /* D8: opt-in candidate, stationary world. The legacy raid table remains a
    comparison baseline, not a measured fixed-front difficulty table. */
-export const RAID_FRONT = Object.freeze({ spawnZ: WAKE, lineZ: -2 });
-function initRaidFront(s, lamp) {
+export const RAID_FRONT = Object.freeze({ spawnZ: 36, lineZ: -2 });
+function initRaidFront(s, lamp, lv) {
+  const first = Math.min(...lv.foes.map(f => f.z)), last = Math.max(...lv.foes.map(f => f.z));
+  const bossAt = s.arenaZ / s.speed;
+  // Provisional stationary-wave budget, independent of the player's current upgrades.
+  // Preserve the lamp/flare reductions and the old wave composition, not the runner HP budget.
+  const ref = raidRow(s.raid.c, s.raid.k), refD = dps(ref.n, 0, ref.gun);
+  const raw = lv.foes.reduce((n, f) => n + f.hp, 0);
+  const p = Math.min(1, Math.max(0, (ref.n - 10) / 161));
+  const scale = refD * (12 + 18 * p) / Math.max(1, raw);
+  s.bossHp = Math.max(30, Math.round(s.bossHp * refD * (6 + 2 * p) / lv.bossHp));
+  s.bossRef = ref.n;
   const pending = s.foes.map((f) => {
-    const at = Math.max(0, (f.z - RAID_FRONT.spawnZ) / s.speed);
-    const foe = { ...f, z: Math.min(f.z, RAID_FRONT.spawnZ), awake: true, spd: f.spd + s.speed };
+    const at = 0.5 + (f.z - first) / Math.max(1, last - first) * (bossAt - 11);
+    const hp = Math.max(1, Math.round(f.hp * scale));
+    const foe = { ...f, hp, max: hp, z: RAID_FRONT.spawnZ, awake: true, spd: f.kind === 'spit' ? 4 : f.spd + 2 };
     // Gate thieves have no gate to steal from; retain the enemy as a normal advancing grunt.
-    if (foe.elite === 'thief') { delete foe.elite; delete foe.row; delete foe.ci; foe.spd = FOE_BASE.grunt.spd + s.speed; }
+    if (foe.elite === 'thief') { delete foe.elite; delete foe.row; delete foe.ci; foe.spd = FOE_BASE.grunt.spd + 2; }
     return { at, foe };
   }).sort((a, b) => a.at - b.at || a.foe.id - b.foe.id);
   s.raid.front = { pending, bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ, lineZ: RAID_FRONT.lineZ, lamp };
   s.squad.z = 0;
   s.squad.vz = 0;
   s.stopZ = 0;
-  // No travelling gates or road traps in the candidate. Retain old timing/HP for
-  // comparison; actual balance and lost gate bonuses require independent measurement.
+  // No travelling gates or road traps. Candidate difficulty requires independent calibration.
   s.rows = []; s.foes = []; s.props = []; s.saws = []; s.marks = [];
   delete s.mines; delete s.flames; delete s.rocks; delete s.winds;
 }
@@ -6750,6 +6760,7 @@ function raidFrontTarget(s, R) {
   const q = s.squad, H = hitHalf(R);
   const foes = s.foes.filter((f) => f.alive && f.z > s.raid.front.lineZ && f.z < WAKE);
   const candidates = [...CANDS, q.x, ...foes.map((f) => clamp(f.x, -EDGE, EDGE))];
+  const damage = dps(q.n, q.tier, s.fireLv);
   let best = -Infinity, target = q.x;
   for (const x of candidates) {
     const travel = moveTime(x - q.x);
@@ -6757,7 +6768,7 @@ function raidFrontTarget(s, R) {
     for (const f of foes) {
       const eta = Math.max(0.05, (f.z - s.raid.front.lineZ) / Math.max(1, f.spd));
       const covered = Math.max(0, 1 - Math.abs(f.x - x) / (R + f.r + 0.3));
-      if (eta > travel && f.z < BULLET_RANGE + 4) value += covered * Math.min(f.hp, dps(q.n, q.tier, s.fireLv) * (eta - travel)) / (1 + eta);
+      if (eta > travel && f.z < BULLET_RANGE + 4) value += covered * Math.min(f.hp, damage * (eta - travel)) / (1 + eta);
     }
     for (const sp of s.spits) {
       const at = travel + 0.05 < sp.t ? x : q.x;
