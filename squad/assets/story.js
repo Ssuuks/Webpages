@@ -1,6 +1,6 @@
 /* 이야기 · 대사 한곳(PLAN.md 1절 — 한국어는 DOM에서만, 판 안(캔버스)에는 글이 없다). 글의 정본은 lore/(CHARACTERS.md · SCENARIO.md). 글과 조건만 — 셈은 chronicle.js, 화면은 storyview.js.
    단계 3: 동료의 '호출' 한 줄(그 동료의 신호를 처음 받을 때)과 5성 한 줄(공명이 열릴 때).
-   단계 2: 장면(SCENES) · 말하는 사람(WHO) · 녹음 조각(TAPES) · 기억할 이름(GRAVES) · 주민 명부 풀(ROLL) · 레벨 카드 한 줄(CARD_LINES) · 장 끝 보상 띠 글(UNLOCK_ITEMS) */
+   단계 2: 장면(SCENES) · 말하는 사람(WHO) · 녹음 조각(TAPES) · 기억할 이름(GRAVES) · 주민 명부 풀(ROLL) · 레벨 카드 한 줄(CARD_LINES) · 장 끝 보상 띠 글(UNLOCK_ITEMS) · 원정 새벽 띠(DAWN_BAND) */
 import { CAPS } from './roster.js';
 /* lore/CHARACTERS.md 3 · 5.2절 '호출(신호)' 그대로, star5는 같은 문서 5.3절 */
 export const MATE_LINES = {
@@ -710,3 +710,6 @@ export const SHOUT_LINES = {
 };
 /* 주민 명부 '수비대' 장(6-E2): 특별 전투 기록 이름(STORY.md 7.6 — lore/GLOSSARY.md '특별 전투 기록') */
 export const GUARD_REC = { p: '완벽 방어 — 한 명도 흩어지지 않은 밤', a: '아슬아슬 — 마지막 몇 명이 지킨 밤', f: '우두머리 빨리 잡기 — 일찍 끝난 밤' };
+
+/* 원정 보스 처치 띠(STORY.md 8장 머리 — 8-E6): 구간의 지역(BIOMES 차례)마다 한 줄 */
+export const DAWN_BAND = ['모래 고개를 닮은 땅에 새벽!', '눈보라 기지를 닮은 땅에 새벽!', '무너진 도시를 닮은 땅에 새벽!', '버섯 숲을 닮은 땅에 새벽!', '용암 협곡을 닮은 땅에 새벽!', '한밤 놀이공원을 닮은 땅에 새벽!'];

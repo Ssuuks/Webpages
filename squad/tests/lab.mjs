@@ -1,4 +1,4 @@
-/* node --test squad/tests/lab.mjs — 원정 유물 풀 · 연구소(PLAN.md 8-E2 · 8-E3) */
+/* node --test squad/tests/lab.mjs — 원정 유물 풀 · 연구소 · 새벽 표시(PLAN.md 8-E2 · 8-E3 · 8-E4 · 8-E6) */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -7,6 +7,8 @@ import * as R from '../assets/roster.js';
 import * as S from '../assets/store.js';
 import * as L from '../assets/lab.js';
 import * as V from '../assets/village.js';
+import * as CH from '../assets/chronicle.js';
+import * as STORY from '../assets/story.js';
 import { saveRun, loadRun, clearRun } from '../assets/save.js';
 
 const base = (x = {}) => ({
@@ -81,6 +83,36 @@ test('정예 뒤: 남은 새벽 지역 후보가 없으면 원래 유물 순서�
     return C.relicOfferFor(s).map((x) => x.r);
   };
   assert.deepEqual(make(true), make(false));
+});
+
+test('새벽 몫: 64시드 정예·대왕의 보장 유물을 읽고 판 상태는 그대로 둔다', () => {
+  for (let seed = 1; seed <= 64; seed++) for (const seg of [3, 6]) {
+    const s = C.newEndless(base({ seed, dawn: 1 }));
+    s.endless.seg = seg;
+    const offer = C.relicOfferFor(s);
+    assert.ok(Array.isArray(offer), `${seed}/${seg}: 유물 3택`);
+    const before = C.stateHash(s);
+    const id = C.dawnPick(s, offer);
+    assert.equal(C.stateHash(s), before, `${seed}/${seg}: 판 상태`);
+    assert.ok(id === '' || offer.some((o) => o.r === id), `${seed}/${seg}: ${id} ∉ ${offer.map((o) => o.r)}`);
+    const top = seg === 6 ? 6 : 3;
+    if (id) assert.ok((R.RELIC_REGION[id] ?? 9) < top, `${seed}/${seg}: ${id}`);
+    if (offer.some((o) => (R.RELIC_REGION[o.r] ?? 9) < top)) assert.ok(id, `${seed}/${seg}: 지역 후보가 있는데 빈 값`);
+  }
+});
+
+test('새벽 몫은 새벽이 없는 판에서 빈 값이다', () => {
+  const s = C.newEndless(base({ seed: 4 }));
+  s.endless.seg = 3;
+  const offer = C.relicOfferFor(s);
+  assert.equal(C.dawnPick(s, offer), '');
+});
+
+test('원정 새벽 띠는 구간 지역과 BIOMES 차례를 따른다', () => {
+  assert.deepEqual(CH.dawnBand(1), { biome: 0, text: STORY.DAWN_BAND[0] });
+  assert.equal(CH.dawnBand(7).biome, 0);
+  assert.equal(CH.dawnBand(6).biome, 5);
+  for (let i = 0; i < R.BIOMES.length; i++) assert.ok(STORY.DAWN_BAND[i].startsWith(R.BIOMES[i].name));
 });
 
 test('64시드 비교 통과: 실제 원정에 dawn을 연결한다', async () => {
