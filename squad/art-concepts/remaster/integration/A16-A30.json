@@ -20,8 +20,11 @@
         "path": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/mid-ridge-strip-left-crop-v04.png",
         "sha": "4e7b534e51b15d59f9751c6526764cb81758083d"
       },
-      "decision": "existing runtime retained; candidate conversion/validation pending",
-      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged."
+      "decision": "CODE-APPLIED: source alpha ridge reduced to 96-column mid-height profile; original palette retained",
+      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged.",
+      "runtimeArtifact": "squad/assets/pix/ground.js",
+      "runtimeKey": "SAND_NEAR",
+      "verification": "source SHA/PNG decoded, mobile HOLD"
     },
     {
       "id": "A17",
@@ -50,8 +53,11 @@
         "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-road-repeat-test-v03.png",
         "sha": "44e383603bdd75696887c0be5f6ed8336f4a2bb7"
       },
-      "decision": "existing runtime retained; candidate conversion/validation pending",
-      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged."
+      "decision": "CODE-APPLIED: source lower-luminance tile mask (16x16) sampled on world grid, existing road colors and marks retained",
+      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged.",
+      "runtimeArtifact": "squad/assets/pix/ground.js",
+      "runtimeKey": "SAND_ROAD",
+      "verification": "source SHA/PNG decoded, mobile/performance HOLD"
     },
     {
       "id": "A18",
@@ -80,8 +86,11 @@
         "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-sand-repeat-test-v03.png",
         "sha": "960bea0e97a73f1d03564d2017fa5dac67e12ef1"
       },
-      "decision": "existing runtime retained; candidate conversion/validation pending",
-      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged."
+      "decision": "CODE-APPLIED: source lower-luminance tile mask (16x16) drives world-fixed sand grain, existing palette retained",
+      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged.",
+      "runtimeArtifact": "squad/assets/pix/ground.js",
+      "runtimeKey": "SAND_GRAIN",
+      "verification": "source SHA/PNG decoded, mobile/performance HOLD"
     },
     {
       "id": "A19",
@@ -249,8 +258,11 @@
           "sha": "c6392d786418b6429561356775da8c98b3881074"
         }
       ],
-      "decision": "existing runtime retained; candidate conversion/validation pending",
-      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+      "decision": "CODE-APPLIED: candidate shading projected onto legacy mask/semantic palette; highlights and per-frame muzzle unchanged; not full candidate silhouette adoption",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+      "runtimeArtifact": "squad/assets/pix/art.js",
+      "runtimeKey": "soldier",
+      "verification": "6 frames, 46 pixel key changes; identical mask/shape; mobile HOLD"
     },
     {
       "id": "A21",
@@ -487,8 +499,11 @@
           "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
         }
       ],
-      "decision": "existing runtime retained; candidate conversion/validation pending",
-      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+      "decision": "CODE-APPLIED: candidate shading projected onto legacy mask/semantic palette; eyes/cheeks/mouth/shirt region/LOD unchanged; not full candidate silhouette adoption",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+      "runtimeArtifact": "squad/assets/pix/art.js",
+      "runtimeKey": "grunt",
+      "verification": "6 frames, 30 pixel key changes; identical mask/shape; mobile HOLD"
     },
     {
       "id": "A28",
