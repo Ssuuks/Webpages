@@ -4,10 +4,10 @@
 
 | ID | 작업 | 상태 | 선행 |
 |---|---|---|---|
-| [A01](A01.md) | 화염병 투척병 공격 | BLOCKED ([검수 기록](../batches/A01/manifest.json)) | 외형 정본 결정 및 단독 참조 확보 |
+| [A01](A01.md) | 화염병 투척병 외형 정합 및 공격 (a~d) | READY (재작업; #92 검수 보존) | — |
 | [A02](A02.md) | 구조 저격병 | READY | — |
 | [A03](A03.md) | 구조 로켓병 | READY | — |
-| [A04](A04.md) | 구조 화염병 투척병 | READY | — |
+| [A04](A04.md) | 구조 화염병 투척병 | AFTER-MASTER | A01a 외형 마스터 검수 통과 |
 | [A05](A05.md) | 로켓병 공격 연결 | REVIEW | — |
 | [A06](A06.md) | 뭉치 전투 애니메이션 | REVIEW | — |
 | [A07](A07.md) | 보리 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
@@ -65,10 +65,10 @@
 | [A59](A59.md) | 기존 고품질 자산 보존 검증 | REVIEW | — |
 
 ## 시작 방법
-관리 세션에서 ID 하나 선택 → 그 지시서만 열기 → 허용 경로에서 해당 대상 단독 참조 추출 → 새 이미지 채팅에 단독 PNG와 해당 동작군 생성 조건만 첨부. 이미지 채팅은 GitHub 전체 읽기/보드 열기/ZIP 작업을 하지 않는다. 이미지 확보 후 검수 세션에서 [PACKAGING](../PACKAGING.md)에 따라 신규분 정리. 첫 검증 A01, 동료 파일럿 A08(걷기만).
+[PRODUCTION_RULES.md](PRODUCTION_RULES.md)를 우선 적용. ID 하나 선택 → 단독 참조 확인 → 현재 세션에서 격리 가능한 경우 후보 제작, 아니면 단독 PNG와 이미지 전용 프롬프트 제공 또는 단순 대상의 텍스트/코드 기반 후보 제작. 동일 ID는 연속 제작 및 검수 가능. 첫 작업 A01a(마스터), 동료 파일럿 A08(걷기만). AFTER-MASTER는 A01a 통과 후 시작.
 
 ## 상태 갱신
-READY → IN-PROGRESS → CANDIDATE-DONE 또는 BLOCKED. REVIEW는 NO-NEW-ART(근거 필요) 가능. 후보 완료는 UX 채택이 아니다. 사용자가 직접 머지한다.
+READY → IN-PROGRESS → INPUT-READY / PARTIAL / CANDIDATE-DONE / BLOCKED. INPUT-READY와 PARTIAL은 동일 작업 우선 재개. REVIEW는 NO-NEW-ART(근거 필요) 가능. 후보 완료는 UX 채택이 아니다. 사용자가 직접 머지한다.
 
 ## 작업 종료 (필수)
 모든 작업은 [HANDOFF.md](HANDOFF.md)에 따라 결과 검토, 상태 기록, 다음 ID 선택, 현재/새 세션 판단 및 다음 실행 프롬프트 출력까지 수행해야 종료된다. 이미지 생성 채팅에는 이 규칙 자체를 입력하지 않는다. PARTIAL은 결손을 기록하고 다음 실행에서 이어서 처리한다.
