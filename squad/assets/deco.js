@@ -6,7 +6,7 @@
 import { BIOMES, MATES, MATE_IDS } from './roster.js';
 import { endedCycles, maxCycle, allStars, placedN } from './store.js';
 import { townStage, townDay, BUILDINGS, dawnLoops, dawnPop, DAWN } from './town.js';
-import { raidDue } from './guard.js';
+import { guardOn, raidDue } from './guard.js';
 import { pityOf } from './mates.js';
 import { DEF } from './defense.js';
 import { bondLv } from './bond.js';
@@ -103,7 +103,14 @@ export function decoOwned(d) {
   }
   return out;
 }
+/* 꾸미기를 놓을 수 있는 건물(화면의 잠금과 같다 — townview lockedById): 무전탑은 1회차 엔딩 뒤, 막사 · 방어 시설은 수비대 결성 뒤 */
+export function placeOpen(d, bid) {
+  if (bid === 'radio') return endedCycles(d) >= 1;
+  if (bid === 'guard' || bid === 'fort') return guardOn(d);
+  return PLACES.includes(bid);
+}
 export function slotsOf(d, bid) {
+  if (!placeOpen(d, bid)) return 0;
   if (!PLACES.includes(bid)) return 0;
   return townStage(d) * (bid === 'plaza' ? 2 : 1);
 }
@@ -117,6 +124,7 @@ export function freeOf(d, id, owned = decoOwned(d)) {
   return Math.max(0, n);
 }
 export function place(d, bid, id) {
+  if (!placeOpen(d, bid)) return { ok: false, why: '아직 열리지 않은 건물이에요' };
   if (!PLACES.includes(bid)) return { ok: false, why: '거기에는 놓을 수 없어요' };
   if (!DECO_BY_ID[id]) return { ok: false, why: '모르는 꾸미기예요' };
   if (!freeOf(d, id)) return { ok: false, why: '남은 것이 없어요' };
@@ -187,6 +195,12 @@ export function decoInfo(d) {
     shop: { open: shopOpen(d), why: shopWhy, items: DECOS.filter((x) => x.kind === 'shop').map((x) => ({ id: x.id, name: x.name, price: x.price, n: (t.buy && t.buy[x.id]) | 0, max: DECO.shopMax })) },
     fx: { coin: coinPct(d, owned), pity: pityOf(d), train: DEF.trainDeco.cut * Math.min(DEF.trainDeco.max, placedN(d, 'guard')) * 100, lodge: placedN(d, 'lodge') },
   };
+}
+/* 놓지 않은 꾸미기가 있고 놓을 칸이 남았다 */
+export function decoDot(d) {
+  const owned = decoOwned(d);
+  const free = DECOS.some((x) => freeOf(d, x.id, owned) > 0);
+  return free && PLACES.some((bid) => slotsOf(d, bid) > placedOf(d, bid).length);
 }
 const townOf = (d) => {
   if (!d.town || typeof d.town !== 'object' || Array.isArray(d.town)) d.town = { day: 0 };

@@ -50,16 +50,16 @@
 | 때 | `main.js` 자리(함수 이름으로 찾는다) | 부르는 것 |
 |---|---|---|
 | 부팅 · 다른 탭이 저장 | 맨 위 · `storage` 이벤트 | `load` → `normalize` → `syncDefense` → `village.onBoot(d)`(모든 `sync*`를 차례로 — 멱등) |
-| 출격 시작 | `begin(L)`(방어전 판은 빼고) | `bumpDay` · `healSortie` · `village.onBegin(d, run)` — 날이 바뀐 몫(돌아온 파견 · 이주민 · 축제 · 꾸미기 · 인연 단계) |
+| 출격 시작 | `begin(L)`(방어전 판은 빼고) | `bumpDay` · `healSortie` · `village.onBegin(d, run)` — `dayDeco` · `daySend` 뒤 인연 단계, 꾸미기 순서로 맞춘다 |
 | 캠페인 판 끝 | `finish()` — 정산 · 별 · `recordRoll` · `joinByProgress` 뒤, `save` 앞 | `recordSettle` · `village.bonusCoins` · `syncDefense` · `village.onFinish(d, res)` — 인연(함께 출격) · 현장 의뢰 판정 · 꾸미기 · 만족도. 돌려준 `news`를 결과 화면 · 마을이 쓴다 |
 | 원정 판 끝 | `settleEndless`의 `paid` 블록 끝(결과 화면 · 다른 탭 · 다시 시작이 모두 거친다) | `grantBoss` · 신호 · `village.onEndless(d, res)` — 인연 · 새벽 지도 꾸미기 · 연구소 판 밖 몫 |
-| 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤(복구 의뢰 판은 빼고) | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 |
-| 마을을 열 때 | 알림 사슬의 `showTownNews`(장면 · 합류 · 엔딩 · 안내 다음) | `village.townNews(d, 1)` — 쌓인 알림을 하나 꺼내 지운다. 7-E4가 '알림 n개 더'(`village.newsLeft`)를 더한다 |
-| 광장 · 모닥불 | `talkToVisitor` · `openCamp` | 지금은 `bond.tapPlaza` · `bond.answerCamp`를 바로 부른다. 7-E4가 `village.tapPlaza` · `village.answerCamp`(인연 단계 · 꾸미기 알림까지)로 바꾼다 |
+| 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤(복구 의뢰 판은 빼고) | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 뒤 늘 인연 · 꾸미기 · 기다린 이주민을 맞춘다 |
+| 마을을 열 때 | 알림 사슬의 `showTownNews`(장면 · 합류 · 엔딩 · 안내 다음) | `village.townNews(d, 1)` — 쌓인 알림을 하나 꺼내 지운다. `village.newsLeft(d)`가 남은 수를 낸다 |
+| 광장 · 모닥불 | `talkToVisitor` · `openCamp` | `village.tapPlaza` · `village.answerCamp` — 오른 인연 단계 · 꾸미기를 바로 알리고 `gain` · `news`를 돌려준다 |
 | 원정 출발 | `prepareEndless` | `resForRun` → `opt.res` · `village.labOpt(d)` → `opt.lab` · `opt.dawn = 1`(8-E2b에서 연결) |
 
 - `res`(판 끝에 넘기는 것)는 한 객체로 모은다: `{ mode: 'campaign' | 'endless', won, cycle, L, stars, prevStars, lead, sup: [], paid, s }`(`s` = 끝난 판 상태 — 의뢰 판정이 읽는다). `paid`가 거짓(다른 탭이 이미 정산)이면 `village`는 아무것도 주지 않는다.
-- `village`의 모든 함수는 `{ news: [...] }`를 돌려준다. 알림 하나는 `{ k: 'bond' | 'deco' | 'joy' | 'mig' | 'fest' | 'send' | 'quest' | 'lab', ... }`(id · 수만) — 화면 글은 `village.newsText(n)`이 그 모듈의 `newsText`로 만든다. 마을에서 보여 줄 알림은 `d.town.news`(최근 8개 — 7-E4가 16개로 늘린다)에 쌓고 `townNews`가 꺼내며 비운다(`defense.takeNews`와 같은 꼴).
+- 마을에서 보여 줄 알림은 `d.town.news`(최근 16개, `village.NEWS_MAX`)에 쌓고 `townNews`가 꺼내며 비운다(`defense.takeNews`와 같은 꼴). 화면은 `newsLeft`로 남은 수를 안다. 마을 하루 훅은 `{ news: [...] }`를 돌려주며, 광장 · 모닥불 뒤에도 인연 · 꾸미기 알림을 함께 돌려준다. 알림 하나는 `{ k: 'bond' | 'deco' | 'joy' | 'mig' | 'fest' | 'send' | 'quest' | 'lab', ... }`(id · 수만) — 화면 글은 `village.newsText(n)`이 그 모듈의 `newsText`로 만든다.
 - 캠페인 정산 코인의 덤(보급창 꾸미기 · 만족도 — 7-E1)은 `village.bonusCoins(d, coins)`를 `finish()`가 `recordSettle` 뒤에 더한다(밤 행렬의 B에는 넣지 않는다).
 
 ## 3. 모듈 — 맡는 일
@@ -83,8 +83,8 @@
 
 | 모듈 | 맡는 일 | 저장 칸 | 만든 일 |
 |---|---|---|---|
-| `village.js` | 마을의 하루 묶음: `onBoot` · `onBegin` · `onFinish` · `onEndless` · `onRaid` · `townNews`. 셈은 하지 않고 아래 모듈을 차례로 부른다 | `town.news` | 6a-E2(#64) |
-| `bond.js` | 인연 점수 · 단계 · 단계 한 줄 · 광장 방문 · 모닥불 · 인연 보상(짝 대사 · 결과 한 줄 · 외침) · 방어전 대장 | `bond` `town.camp` | 6a-E2(#64) · 7-E2(#76) |
+| `village.js` | 마을의 하루 묶음: `onBoot` · `onBegin` · `onFinish` · `onEndless` · `onRaid` · `tapPlaza` · `answerCamp` · `NEWS_MAX` · `newsLeft` · `townNews`. 셈은 하지 않고 아래 모듈을 차례로 부른다 | `town.news` | 6a-E2(#64) · 7-E4 |
+| `bond.js` | 인연 점수 · 읽기 전용 `peekBond` · 단계 · 단계 한 줄 · 광장 방문 · 모닥불 · 인연 보상(짝 대사 · 결과 한 줄 · 외침) · 방어전 대장 | `bond` `town.camp` | 6a-E2(#64) · 7-E2(#76) · 7-E4 |
 | `deco.js` | 꾸미기(얻는 곳 · 가진 것 · 놓기 · 상점) · 생활 시설 단계 · 만족도 · 이주민 · 축제 · 새벽 지도 · 가게 효과 | `town.place` `town.buy` `town.found` `town.mig` `town.wait` `town.fest` `town.got` `town.joy` | 7-E1(#75) |
 | `send.js` | 파견(보내기 · 돌아오기 · 보상 굴림) | `send` | 7-E2(#76) |
 | `quest.js` | 2회차 현장 의뢰 판정 · 현장 노트 | `quest` | 8-E1(#65) |
@@ -153,9 +153,9 @@
 | 화면 | 읽기(`*Info`) | 바꾸기(저장) | 지시서 |
 |---|---|---|---|
 | 마을 알림 | `village.townNews(d)` → `[{ k, … }]` | — | 6a-E2 |
-| 광장 방문 | `bond.plazaInfo(d)` → `{ open, day, who: [{ id, spot, line, tapped }] }` | `bond.tapPlaza(d, id)` | 6a-E2 |
-| 동료 숙소 인연 | `bond.bondInfo(d, id)` → `{ id, lv, name, p, next, lines }` + 7-E2 `perks: { deco, pair, win, shout }` | — | 6a-E2 · 7-E2 |
-| 모닥불 | `bond.campInfo(d)` → `{ open, due, id, q, a: [a1, a2], left }` | `bond.answerCamp(d, i)` → `{ reply, big }` | 7-E2 |
+| 광장 방문 | `bond.plazaInfo(d)` → `{ open, day, who: [{ id, spot, line, tapped }] }` | `village.tapPlaza(d, id)` → `{ ok, from, to, line, gain, news }` | 6a-E2 · 7-E4 |
+| 동료 숙소 인연 | `bond.bondInfo(d, id)` → `{ id, lv(알린 단계), name, p, next, ready, wait, perks, lines }` | — | 6a-E2 · 7-E2 · 7-E4 |
+| 모닥불 | `bond.campInfo(d)` → `{ open, due, id, q, a: [a1, a2], left }` | `village.answerCamp(d, i)` → `{ ok, reply, big, gain, news }` | 7-E2 · 7-E4 |
 | 짝 대사 · 결과 한 줄 · 외침 | `bond.pairLine(d, ids)` · `bond.winLine(d, id)` · `bond.shoutOf(d, id)` | — | 7-E2 |
 | 꾸미기 | `deco.decoInfo(d)` → `{ owned: [{ id, name, kind, biome, n, placed, from }], slots, place, shop: { open, why, items }, fx }` | `deco.place(d, bid, id)` · `deco.unplace(d, bid, i)` · `deco.buy(d, id)` | 7-E1 |
 | 만족도 · 생활 시설 | `deco.joyInfo(d)` → `{ score, stage, name, next, shops: [{ id, biome, lv, … }], coin, mig, fest }` | — | 7-E1 |
@@ -166,11 +166,13 @@
 | 연구소 | `lab.labInfo(d)` → `{ open, notes, rows: [{ n, need, a, b, pick, can }] }` | `lab.choose(d, n, id)` | 8-E3 |
 | 진보스 띠 · 패턴 띠 | `chronicle.bossBand(cycle, L, tag)` → `{ name, kind, title, line }` · `chronicle.patName(cycle, L, k)` | — | 9-E1 |
 | 엔딩 불꽃 · 경기장 한 줄 | `chronicle.linesOf(sc, d)`(불꽃 줄을 바꿔 넣는다 — `fireLine(d)`) · `chronicle.arenaLine(cycle, L, tag)` → `{ name, text }` | — | 9-E1 |
-| ☆ 마을 알림 남은 수 · 건물 점 | `village.newsLeft(d)` · `deco.decoDot(d)` · `send.sendDot(d)` | 광장 · 모닥불은 `village.tapPlaza(d, id)` → `{ …, gain, news }` · `village.answerCamp(d, i)` → `{ …, gain, news }` | 7-E4 |
-| ☆ 꾸미기 칸이 열렸나 | `deco.placeOpen(d, bid)`(잠긴 건물은 칸 0) | — | 7-E4 |
+| 마을 알림 남은 수 · 건물 점 | `village.newsLeft(d)` · `deco.decoDot(d)` · `send.sendDot(d)` | — | 7-E4 |
+| 꾸미기 칸이 열렸나 | `deco.placeOpen(d, bid)`(잠긴 건물은 칸 0) | — | 7-E4 |
 | ☆ 침식 흔적 목록 | `deco.scarList(d)` → `[{ id, name, fac }]` | `defense.repair(d)`(방어 시설 흔적부터) | 7-E3 |
 | ☆ 다음 밤 행렬 · 정찰 · 수비대 장 | `guard.raidNext(d)` → `{ c, k, L, left, name } \| null` · `guard.raidScout(d, c, k)` → `{ on, pats: [{ k, name, up }] }` · `guard.recList(d)` → `[{ L, k, name, got }]` + `story.GUARD_REC` | — | 6-E2 |
 | ☆ 새벽 몫 · 새벽 띠 | `core.dawnPick(s, offer)` → id \| '' · `chronicle.dawnBand(seg)` → `{ biome, text }` | — | 8-E6 |
+
+인연 단계 이름 · 단계 한 줄 · 짝 대사 · 결과 한 줄 · 외침은 알린 단계 `s`가 기준이고, 동료 꾸미기만 점수 단계(`bondLv`) 기준이다(이미 가진 꾸미기는 유지한다).
 
 ## 8. 시험
 

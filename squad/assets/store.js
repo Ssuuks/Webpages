@@ -342,11 +342,11 @@ function fixFort(f) {
   return out;
 }
 
-/* 마을(town.js · village.js · deco.js): 알림(최근 8) · 꾸미기 놓은 것 · 상점에서 산 것 · 파견에서 찾은 것 · 이주민 · 축제 · 알린 꾸미기 · 알린 만족도 단계.
+/* 마을(town.js · village.js · deco.js): 알림(최근 16 — village.NEWS_MAX와 같게) · 꾸미기 놓은 것 · 상점에서 산 것 · 파견에서 찾은 것 · 이주민 · 축제 · 알린 꾸미기 · 알린 만족도 단계.
    모양만 고친다 — 꾸미기 id · 건물 id가 맞는지는 deco.js가 본다(store는 꾸미기 표를 모른다). 모르는 칸은 그대로 */
 function fixTown(t) {
   const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
-  const news = (Array.isArray(t.news) ? t.news : []).filter((x) => x && typeof x === 'object' && typeof x.k === 'string').slice(-8);
+  const news = (Array.isArray(t.news) ? t.news : []).filter((x) => x && typeof x === 'object' && typeof x.k === 'string').slice(-16);
   const place = {};
   for (const [k, v] of Object.entries(obj(t.place) || {})) if (Array.isArray(v)) place[k] = v.filter((x) => typeof x === 'string').slice(0, 16);
   const buy = {};

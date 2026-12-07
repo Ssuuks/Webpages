@@ -10,7 +10,7 @@ import * as B from '../assets/bond.js';
 import * as V from '../assets/village.js';
 import * as Send from '../assets/send.js';
 import * as Deco from '../assets/deco.js';
-import { isAway, setLead, toggleSup } from '../assets/mates.js';
+import { isAway, setLead, toggleSup, pityOf } from '../assets/mates.js';
 
 const SRC = (f) => fs.readFileSync(new URL(`../assets/${f}`, import.meta.url), 'utf8');
 const n = (o) => S.normalize(o);
@@ -33,9 +33,10 @@ test('저장 모양: town 알림 · 새 칸은 옛 저장에도 맞추고 bond�
   assert.deepEqual(current.town.news, []);
   assert.deepEqual(n(current), n(n(current)));
 
-  const news = Array.from({ length: 9 }, (_, i) => ({ k: 'k' + i, i }));
+  const news = Array.from({ length: 17 }, (_, i) => ({ k: 'k' + i, i }));
   const normalized = n({ ...S.defaults(), town: { day: 7, news } });
-  assert.deepEqual(normalized.town.news, news.slice(-8));
+  assert.deepEqual(normalized.town.news, news.slice(-16));
+  assert.equal(V.newsLeft(normalized), 16);
   assert.deepEqual(n({ ...S.defaults(), town: { day: 0, news: 'bad' } }).town.news, []);
 
   const bad = joinedSave(4, { bond: {
@@ -389,4 +390,128 @@ test('연결: main.js는 복구 의뢰가 아닌 방어전 정산 뒤 onRaid를 
   assert.match(main, /onRaid\(data, \{/);
   assert.match(main, /if \(!\(s\.raid && s\.raid\.fix\)\)/);
   assert.match(main, /sendInfo, dispatch/);
+  assert.match(main, /bonusCoins, tapPlaza, answerCamp } from '\.\/village\.js'/);
+  assert.doesNotMatch(main, /tapPlaza, answerCamp[^\n]*from '\.\/bond\.js'/);
+});
+
+test('읽기 함수: 인연 칸이 비어 있어도 저장을 만들거나 바꾸지 않는다', () => {
+  const d = joinedSave(61, { bond: {} });
+  d.bond = {};
+  const before = JSON.stringify(d);
+  Deco.decoInfo(d);
+  Deco.joyInfo(d);
+  Send.sendInfo(d);
+  B.plazaInfo(d);
+  B.campInfo(d);
+  B.bondInfo(d, 'mungchi');
+  B.pairLine(d, ['mungchi', 'bori']);
+  V.bonusCoins(d, 100);
+  assert.deepEqual(B.peekBond(d, 'mungchi'), cleanBond());
+  assert.equal(B.peekBond(d, 'not_joined'), null);
+  assert.equal(JSON.stringify(d), before);
+});
+
+test('단계 이름과 보상: 점수는 찼지만 장면 전이면 알린 단계에서 기다린다', () => {
+  const d = joinedSave(61, { bond: {} });
+  d.mates.nabi = { lv: 1, star: 1, sig: 0, res: 0 };
+  d.bond.nabi = cleanBond();
+  const index = T.BOND_LINES.nabi.findIndex((line) => line.need);
+  assert.ok(index >= 0, '나비에게 장면 조건이 있는 단계가 있다');
+  const blocked = T.BOND_LINES.nabi[index];
+  d.bond.nabi.p = 100;
+  d.bond.nabi.s = index;
+  assert.equal(B.bondLv(d, 'nabi'), 5);
+  B.syncBond(d, []);
+  let info = B.bondInfo(d, 'nabi');
+  assert.equal(info.lv, index);
+  assert.equal(info.ready, true);
+  assert.equal(info.wait, blocked.need);
+  assert.equal(info.perks.win, false);
+  assert.equal(info.lines.length, info.lv);
+
+  K.markSeen(d, blocked.need);
+  B.syncBond(d, []);
+  info = B.bondInfo(d, 'nabi');
+  assert.ok(info.lv > index);
+  assert.equal(info.ready, false);
+});
+
+test('광장 뒤 바로 알림: 실제 오른 점수와 꾸미기 보너스를 돌려준다', () => {
+  const d = joinedSave(4, { bond: {} });
+  for (const mate of Object.values(d.bond)) mate.s = 1;
+  d.town.place.lodge = ['shop_bench', 'shop_flower'];
+  const id = B.plazaInfo(d).who[0].id;
+  d.bond[id].p = B.BOND.need[1] - B.BOND.plaza - 1;
+  const r = V.tapPlaza(d, id);
+  assert.equal(r.ok, true);
+  assert.equal(r.gain, B.BOND.plaza + 1);
+  assert.ok(r.news.some((x) => x.k === 'bond' && x.id === id));
+  assert.ok(d.town.news.some((x) => x.k === 'bond' && x.id === id));
+  const points = d.bond[id].p;
+  assert.equal(V.tapPlaza(d, id).ok, false);
+  assert.equal(d.bond[id].p, points);
+});
+
+test('모닥불 뒤 바로 알림: 큰 답과 작은 답의 실제 오른 점수를 돌려준다', () => {
+  for (const big of [true, false]) {
+    const d = joinedSave(11, { town: { day: 5, camp: 0 }, bond: {} });
+    for (const mate of Object.values(d.bond)) mate.s = 1;
+    const info = B.campInfo(d), line = T.CAMP_LINES[info.id][0];
+    const gain = B.BOND.camp[big ? 1 : 0];
+    d.bond[info.id].p = B.BOND.need[1] - gain;
+    const answer = big ? line.big : 1 - line.big;
+    const r = V.answerCamp(d, answer);
+    assert.equal(r.ok, true);
+    assert.equal(r.big, big);
+    assert.equal(r.gain, gain);
+    assert.ok(r.news.some((x) => x.k === 'bond' && x.id === info.id));
+    assert.ok(d.town.news.some((x) => x.k === 'bond' && x.id === info.id));
+  }
+});
+
+test('출격 시작: 인연 단계 알림이 동료 꾸미기 알림보다 먼저 쌓인다', () => {
+  const d = joinedSave(11, { town: { day: 5, camp: 0 }, bond: {} });
+  for (const mate of Object.values(d.bond)) mate.s = 1;
+  Deco.syncDeco(d, []);
+  const info = B.campInfo(d), line = T.CAMP_LINES[info.id][0];
+  d.bond[info.id].p = B.BOND.need[1] - B.BOND.camp[1];
+  B.answerCamp(d, line.big);
+  const out = V.onBegin(d, null);
+  const bondAt = out.news.findIndex((x) => x.k === 'bond' && x.id === info.id);
+  const decoAt = out.news.findIndex((x) => x.k === 'deco' && x.id === `mate_${info.id}`);
+  assert.ok(bondAt >= 0);
+  assert.ok(decoAt >= 0);
+  assert.ok(bondAt < decoAt);
+});
+
+test('방어전 뒤: 대장이 없어도 꾸미기와 기다린 이주민을 맞춘다', () => {
+  const d = joinedSave(4, { town: { wait: 2 }, bond: {} });
+  V.onRaid(d, { won: true, lead: '' });
+  assert.equal(d.town.wait, 0);
+  assert.equal(d.town.mig, 2);
+});
+
+test('잠긴 건물: radio · guard · fort 칸을 막되 이미 놓은 꾸미기는 보존한다', () => {
+  const d = joinedSave(10, { town: { place: { radio: ['shop_bench', 'shop_flower'] } }, bond: {} });
+  assert.equal(Deco.slotsOf(d, 'radio'), 0);
+  assert.deepEqual(Deco.place(d, 'radio', 'shop_bench'), { ok: false, why: '아직 열리지 않은 건물이에요' });
+  assert.equal(pityOf(d), R.CALL.pity);
+  assert.equal(Deco.slotsOf(d, 'guard'), 0);
+  assert.equal(Deco.slotsOf(d, 'fort'), 0);
+  assert.deepEqual(n(d).town.place.radio, ['shop_bench', 'shop_flower']);
+});
+
+test('장 끝 띠: 2장에 파견, 3장에 연구소가 보인다', () => {
+  assert.ok(K.bandOf({ n: 2 }).items.some((item) => item.id === 'send'));
+  assert.ok(K.bandOf({ n: 3 }).items.some((item) => item.id === 'lab'));
+});
+
+test('건물 점: 놓을 꾸미기와 칸, 아직 읽지 않은 파견 귀환을 알린다', () => {
+  const d = joinedSave(11, { bond: {} });
+  assert.equal(Deco.decoDot(d), true);
+  const owned = Deco.decoOwned(d);
+  d.town.place.plaza = Object.entries(owned).flatMap(([id, count]) => Array.from({ length: count }, () => id));
+  assert.equal(Deco.decoDot(d), false);
+  d.town.news = [{ k: 'send', id: 'fox' }];
+  assert.equal(Send.sendDot(d), true);
 });

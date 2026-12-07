@@ -32,8 +32,15 @@ export function bondOf(d, id) {
   if (!d.bond[id] || typeof d.bond[id] !== 'object' || Array.isArray(d.bond[id])) d.bond[id] = emptyBond();
   return d.bond[id];
 }
+/* 읽기 전용: 저장을 바꾸지 않는다(없으면 빈 값). 합류 안 한 동료는 null */
+export function peekBond(d, id) {
+  if (!joined(d, id)) return null;
+  const bonds = d.bond && typeof d.bond === 'object' && !Array.isArray(d.bond) ? d.bond : null;
+  const m = bonds && bonds[id];
+  return m && typeof m === 'object' && !Array.isArray(m) ? m : emptyBond();
+}
 export function bondLv(d, id) {
-  const m = bondOf(d, id);
+  const m = peekBond(d, id);
   if (!m) return 0;
   return BOND.need.filter((need) => m.p >= need).length;
 }
@@ -101,7 +108,7 @@ export function plazaInfo(d) {
     const id = pool.splice(index, 1)[0];
     const lines = (PLAZA_LINES[id] || []).filter((ln) => lineOpen(d, ln));
     const line = lines.length ? lines[(hash(VERSION, 'pline', day, id) >>> 0) % lines.length].text : '';
-    const m = bondOf(d, id);
+    const m = peekBond(d, id);
     who.push({ id, spot: spotOf(d, day, id), line, tapped: m.t === day });
   }
   return { open, day, who };
@@ -120,12 +127,12 @@ export function initCamp(d) {
 export function campWho(d) {
   const pool = MATE_IDS.filter((id) => {
     if (!joined(d, id)) return false;
-    const m = bondOf(d, id), line = CAMP_LINES[id] && CAMP_LINES[id][m.q | 0];
+    const m = peekBond(d, id), line = CAMP_LINES[id] && CAMP_LINES[id][m.q | 0];
     return !!line && lineOpen(d, line);
   });
   if (!pool.length) return '';
-  const q = Math.min(...pool.map((id) => bondOf(d, id).q | 0));
-  const first = pool.filter((id) => (bondOf(d, id).q | 0) === q);
+  const q = Math.min(...pool.map((id) => peekBond(d, id).q | 0));
+  const first = pool.filter((id) => (peekBond(d, id).q | 0) === q);
   return first[(hash(VERSION, 'camp', townDay(d)) >>> 0) % first.length] || '';
 }
 export function campInfo(d) {
@@ -134,7 +141,7 @@ export function campInfo(d) {
   const last = Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : day;
   const left = open ? Math.max(0, BOND.campEvery - (day - last)) : 0;
   const id = open && left === 0 ? campWho(d) : '';
-  const line = id && CAMP_LINES[id] && CAMP_LINES[id][bondOf(d, id).q | 0];
+  const line = id && CAMP_LINES[id] && CAMP_LINES[id][peekBond(d, id).q | 0];
   const due = !!(open && left === 0 && id && line);
   return { open, due, id: due ? id : '', q: due ? line.q : '', a: due ? line.a.map((x) => x[0]) : [], left };
 }
@@ -144,38 +151,43 @@ export function answerCamp(d, i) {
   if (i !== 0 && i !== 1) return { ok: false, why: '' };
   const id = info.id, m = bondOf(d, id), line = CAMP_LINES[id][m.q | 0];
   const big = i === line.big;
-  const points = addBond(d, id, BOND.camp[big ? 1 : 0]);
+  const gain = BOND.camp[big ? 1 : 0];
+  const points = addBond(d, id, gain);
   m.q = (m.q | 0) + 1;
   if (!d.town || typeof d.town !== 'object' || Array.isArray(d.town)) d.town = { day: 0 };
   d.town.camp = townDay(d);
-  return { ok: true, id, reply: line.a[i][1], big, from: points.from, to: points.to };
+  return { ok: true, id, reply: line.a[i][1], big, from: points.from, to: points.to, gain };
 }
 export function pairLine(d, ids) {
   const roster = Array.isArray(ids) ? ids : [];
-  for (const pair of PAIR_LINES) if (pair.ids.every((id) => roster.includes(id) && bondOf(d, id)?.s >= 3)) return pair;
+  for (const pair of PAIR_LINES) if (pair.ids.every((id) => roster.includes(id) && peekBond(d, id)?.s >= 3)) return pair;
   return null;
 }
-export function winLine(d, id) { return (bondOf(d, id)?.s | 0) >= 4 ? WIN_LINES[id] || '' : ''; }
-export function shoutOf(d, id) { return (bondOf(d, id)?.s | 0) >= 5 ? SHOUT_LINES[id] || '' : ''; }
+export function winLine(d, id) { return (peekBond(d, id)?.s | 0) >= 4 ? WIN_LINES[id] || '' : ''; }
+export function shoutOf(d, id) { return (peekBond(d, id)?.s | 0) >= 5 ? SHOUT_LINES[id] || '' : ''; }
 export function raidBond(d, lead) { if (lead) return addBond(d, lead, BOND.raid); return null; }
 export function tapPlaza(d, id) {
   const visitor = plazaInfo(d).who.find((x) => x.id === id);
   if (!visitor) return { ok: false, why: '오늘은 광장에 없어요' };
   const m = bondOf(d, id);
   if (visitor.tapped || m.t === townDay(d)) return { ok: false, why: '오늘은 벌써 이야기했어요' };
-  const points = addBond(d, id, BOND.plaza + (placedN(d, 'lodge') >= BOND.lodge.plaza ? 1 : 0));
+  const gain = BOND.plaza + (placedN(d, 'lodge') >= BOND.lodge.plaza ? 1 : 0);
+  const points = addBond(d, id, gain);
   m.t = townDay(d);
-  return { ok: true, from: points.from, to: points.to, line: visitor.line };
+  return { ok: true, from: points.from, to: points.to, line: visitor.line, gain };
 }
 export function bondInfo(d, id) {
-  const m = bondOf(d, id);
+  const m = peekBond(d, id);
   if (!m) return null;
-  const lv = bondLv(d, id);
+  const lv = Math.max(0, m.s | 0), score = bondLv(d, id);
+  const wait = score > lv ? (BOND_LINES[id] && BOND_LINES[id][lv] && BOND_LINES[id][lv].need) || '' : '';
   return {
     id, lv, name: BOND_NAMES[lv], p: m.p,
     next: lv >= BOND.need.length ? null : BOND.need[lv],
-    perks: { deco: (m.s | 0) >= 2 ? `mate_${id}` : '', pair: (m.s | 0) >= 3, win: (m.s | 0) >= 4, shout: (m.s | 0) >= 5 },
-    lines: (BOND_LINES[id] || []).slice(0, lv).filter((ln) => lineOpen(d, ln)).map((ln) => ln.text),
+    ready: score > lv,
+    wait,
+    perks: { deco: score >= 2 ? `mate_${id}` : '', pair: lv >= 3, win: lv >= 4, shout: lv >= 5 },
+    lines: (BOND_LINES[id] || []).slice(0, lv).map((ln) => ln.text),
   };
 }
 export function newsText(n) {

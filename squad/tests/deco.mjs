@@ -84,7 +84,7 @@ test('놓기: 단계별 칸 · 중복 · 빈 자리 · 잘못된 요청은 저�
   assert.equal(D.slotsOf(d, 'depot'), 1);
   assert.equal(D.slotsOf(d, 'plaza'), 2);
   assert.equal(D.place(d, 'depot', 'desert_base').ok, true);
-  assert.deepEqual(D.place(d, 'radio', 'desert_base'), { ok: false, why: '남은 것이 없어요' });
+  assert.deepEqual(D.place(d, 'radio', 'desert_base'), { ok: false, why: '아직 열리지 않은 건물이에요' });
   assert.deepEqual(D.place(d, 'depot', 'snow_base'), { ok: false, why: '칸이 다 찼어요' });
   assert.equal(D.place(d, 'plaza', 'snow_base').ok, true);
   for (const [bid, id] of [['unknown', 'desert_base'], ['hq', 'unknown'], ['hq', 'park_base']]) {
@@ -209,7 +209,7 @@ test('가게 효과: 보급창 코인 · 무전탑 천장 · 막사 훈련 · �
   const depot = n({ maxL: 21, town: { place: { depot: ['desert_base', 'snow_base'] } } });
   assert.equal(D.coinPct(depot), 2);
   assert.equal(V.bonusCoins(depot, 1000), 20);
-  const radio = n({ maxL: 21, parts: CALL.parts * 9, town: { place: { radio: ['desert_base', 'snow_base'] } } });
+  const radio = n({ maxL: 61, parts: CALL.parts * 9, town: { place: { radio: ['desert_base', 'snow_base'] } } });
   assert.equal(M.pityOf(radio), CALL.pity - 1);
   const calls = Array.from({ length: 9 }, () => M.callOnce(radio, () => 0));
   assert.equal(calls[8].pick, CALL.pick);
