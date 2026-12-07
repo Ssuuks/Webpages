@@ -27,7 +27,7 @@
 | 7-E3 | 침식 흔적 대상을 생활 시설 · 꾸미기 상점 · 의뢰 게시판으로 넓히기(새 칸 `fort.mark`) — `work/7-E3.md` | 엔진 | 7-E4 | 완료 | [#80](https://github.com/Ssuuks/Webpages/pull/80) |
 | 6-E2 | 방어 값 더 내주기: 다음 행렬까지 남은 레벨(`raidNext`) · 정찰 우두머리 패턴(`raidScout`) · 명부 '수비대' 장(`recList`) — `work/6-E2.md` | 엔진 | 7-E3 | 완료 | [#81](https://github.com/Ssuuks/Webpages/pull/81) |
 | 8-E4 | 연구소 바로잡기: 잠긴 판 밖 몫 · 판 안 목록 · 죽은 키 정리, 128시드로 다시 재고 갈래 사다리 — `work/8-E4.md` | 엔진 | 6-E2 | 완료 | [#82](https://github.com/Ssuuks/Webpages/pull/82) |
-| 8-E6 | 새벽 드러내기(D2): 유물 3택 가운데 새벽 몫(`dawnPick`) · 보스 처치 새벽 띠(`dawnBand`) — `work/8-E6.md` | 엔진 | 8-E4 | 대기 | |
+| 8-E6 | 새벽 드러내기(D2): 유물 3택 가운데 새벽 몫(`dawnPick`) · 보스 처치 새벽 띠(`dawnBand`) — `work/8-E6.md` | 엔진 | 8-E4 | 완료 | [#85](https://github.com/Ssuuks/Webpages/pull/85) |
 | X-E3 | 문서 맞추기: `README.md` 파일 · 시험 목록, `DESIGN.md` 판 → 화면 약속, `STORY.md` 낡은 줄 — `work/X-E3.md` | 엔진 | 8-E6 | 대기 | |
 | 8-E5 | 현장 의뢰 다시 짜기(D6): 배치에서 기회를 세어 의뢰를 정하고, 의뢰를 노리는 봇으로 이룰 수 있는지 본다 — `work/8-E5.md`(Opus 세션을 따로 연다) | 엔진 | — | 대기 | |
 | 9-E2 | 올 별3 동료 특별 장면(D1 — 글이 드는 일이라 D1이 정해진 뒤 지시서부터) | 엔진 | D1 | 제안 | |
@@ -67,7 +67,7 @@
 
 | 무엇 | 어디 |
 |---|---|
-| 판 규칙 · 해시 | `core.js`. `VERSION` · `SIM` · `newGame`(대장 성 → `s.hero.star`) · `newEndless`(선택 필드 `opt.res` → `s.res`, `opt.dawn` → `s.endless.dawn`, `opt.lab` → `s.endless.lab`) · `relicOfferB`(새벽 지역 유물 한 장) · `labOn`. 밤 행렬은 `RAID` · `raidRow` · `buildRaid` · `newRaid`(`s.mode = 'raid'` · `s.raid`). 그 밖에 `lose` · `step` · 키트 `KIT_IDS` ~ `kitWants` · `parFor` · `stateHash`(새 필드는 있을 때만 셈에 든다) |
+| 판 규칙 · 해시 | `core.js`. `VERSION` · `SIM` · `newGame`(대장 성 → `s.hero.star`) · `newEndless`(선택 필드 `opt.res` → `s.res`, `opt.dawn` → `s.endless.dawn`, `opt.lab` → `s.endless.lab`) · `relicOfferB`(새벽 지역 유물 한 장) · `dawnPick`(보장된 새벽 유물 id, 읽기만) · `labOn`. 밤 행렬은 `RAID` · `raidRow` · `buildRaid` · `newRaid`(`s.mode = 'raid'` · `s.raid`). 그 밖에 `lose` · `step` · 키트 `KIT_IDS` ~ `kitWants` · `parFor` · `stateHash`(새 필드는 있을 때만 셈에 든다) |
 | 데이터 | `roster.js`. `HEROES` · `MATES` · `LEAD_IDS` · `SUP_IDS` · `STAR_TRAIT` · `RES` · `CALL` · `RELICS` · `RELIC_REGION` · `LAB` · `LAB_RUN` · `BOSS_PAT` · `LEARN` · `CHAPTER_UNLOCKS` · `BIOMES` |
 | 저장 | `store.js`. `defaults` · `normalize`(맨 끝의 `fixTown` · `fixGuard` · `fixRaid` · `fixFort` · `fixRoll`은 모양만 고치고 여러 번 불러도 같다) · `migrateMates` · `load` · `save`. 진행 셈은 `endedCycles` · `maxCycle` · `capStage` · `chapterEnds` · `chapterUnlocks` · `sceneReached`, 그 밖에 `FORT_IDS` · `SCAR_MORE` · `placedN` |
 | 마을의 하루 | `village.js`. `onBoot` · `onBegin` · `onFinish` · `onEndless` · `onRaid` · `tapPlaza` · `answerCamp` · `NEWS_MAX` · `newsLeft` · `scarMore` · `bonusCoins` · `townNews` · `newsText`. 하루 훅은 모두 여기를 거친다 |
@@ -80,8 +80,8 @@
 | 동료 · 덱 · 호출 | `mates.js`. `mateOf` · `canLead` · `canSup` · `leadStar` · `supLv` · `pityOf` · `stepUp` · `addSig` · `callOnce` · `callMany` · `buyPack` · `setLead` · `toggleSup` · `resForRun` · `bossSig` · `grantBoss` · `joinByProgress` |
 | 밤 행렬 · 수비대 | `guard.js`. `GUARD` · `CLASSES` · `RAID_KINDS` · `BLUEPRINTS` · `raidInfo` · `raidCycle` · `raidDue` · `raidTop` · `raidNext` · `raidScout` · `recList` · `guardOn` · `hasScout` · `recordSettle`. 막사는 `buyRecruit` · `buyGear` · `hireUnit` · `promoteUnit`, 결과는 `winRaid` · `loseRaid` · `raidRecord` · `healSortie`, 결성 · 지나감은 `syncRaid`. 방어전 표 `raidtable.js`는 도구가 만든다 |
 | 방어 · 시설 · 복구 | `defense.js`. `DEF` · `FACS` · `KITS` · `raidOdds` · `autoCalc` · `autoDefend` · `hireDefend` · `sideReward` · `applyLoss` · `setScarMore` · `scarred`(scar · mark) · `syncDefense` · `takeNews` · `buildFac` · `needRepair` · `repair` · `repairRun` · `raidOpts` · `payCons` · `trainUnit` · `craftKit` · `equipKit` · `raidTwistInfo` · `fortDot` |
-| 이야기 · 명부 | `chronicle.js`. `firstSortie` · `beginFirstSortie` · `recallDue` · `dueScenes` · `markSeen` · `linesOf` · `pastList` · `bandOf` · `cardLine` · `gravesListed` · `lastLine` · `bossBand` · `patName` · `fireLine` · `arenaLine` · `recordRoll` · `rollList` |
-| 글(대사 전부) | `story.js`. `SCENES` · `UNLOCK_ITEMS` · `CARD_LINES` · `RAID_LINES` · `BOND_LINES` · `PLAZA_LINES` · `CAMP_LINES` · `PAIR_LINES` · `WIN_LINES` · `SHOUT_LINES` · `JOY_LINES` · `QUEST_TEXT` · `GUARD_REC` · `NIGHT_BOSS` · `FIRE_LINES` · `ARENA_LINES` |
+| 이야기 · 명부 | `chronicle.js`. `firstSortie` · `beginFirstSortie` · `recallDue` · `dueScenes` · `markSeen` · `linesOf` · `pastList` · `bandOf` · `cardLine` · `gravesListed` · `lastLine` · `bossBand` · `patName` · `fireLine` · `arenaLine` · `dawnBand` · `recordRoll` · `rollList` |
+| 글(대사 전부) | `story.js`. `SCENES` · `UNLOCK_ITEMS` · `CARD_LINES` · `RAID_LINES` · `BOND_LINES` · `PLAZA_LINES` · `CAMP_LINES` · `PAIR_LINES` · `WIN_LINES` · `SHOUT_LINES` · `JOY_LINES` · `QUEST_TEXT` · `GUARD_REC` · `DAWN_BAND` · `NIGHT_BOSS` · `FIRE_LINES` · `ARENA_LINES` |
 | 판 기록 · 안내 | `playlog.js`(`SRC_NAME`은 처치 출처, `LOSS_NAME`은 잃은 까닭 — 의뢰 판정 키) · `insight.js`(결과 화면 안내) |
 | 판 흐름(같이 쓴다) | `main.js`. `start` · `tryStart` · `fillCard` · `begin` · `finish` · `prepareEndless` · `settleEndless` · `startRaid` · `openBuilding` · `talkToVisitor`(`village.tapPlaza`) · `openCamp`(`village.answerCamp`) · `showTownNews`. 엔진은 흐름 줄만 고치고 큰 일은 모듈로 뺀다 |
 | 화면(UX) | `townview` · `townworld` · `townscene` · `townart` · `matesview`(숙소 · 무전탑 · 파견) · `decoview` · `fieldview`(의뢰 게시판 · 연구소 · 새벽 지도) · `storyview` · `raidview` · `fortview` · `render.js` · `view.js` · `index.html` |
