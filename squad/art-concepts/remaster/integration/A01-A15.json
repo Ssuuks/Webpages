@@ -1,0 +1,675 @@
+{
+  "scope": "10-U1 metadata mapping; not runtime adoption",
+  "rows": [
+    {
+      "id": "A01",
+      "target": "flame",
+      "manifest": "squad/art-concepts/remaster/batches/A01/manifest-v04.json",
+      "manifestSha": "3ff347af848957de27e465f74fb9451efc9a9435",
+      "cell": [
+        56,
+        56
+      ],
+      "logical": [
+        12,
+        12
+      ],
+      "frames": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "idle0",
+        "idle1",
+        "windup",
+        "throw"
+      ],
+      "files": [
+        {
+          "name": "flame-remaster-8f-v04.png",
+          "sha": "079f7a7db4a70ff9bab3691560a3f2bba5f7fe2a"
+        },
+        {
+          "name": "flame-master-v04.png",
+          "sha": "c20bacab97e252812d47c5b6a32228d0a36e5805"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending"
+    },
+    {
+      "id": "A02",
+      "target": "captive_sniper",
+      "manifest": "squad/art-concepts/remaster/batches/A02/manifest.json",
+      "manifestSha": "161a8466c725d7352a2334e856f35b6099c9b04d",
+      "cell": [
+        56,
+        60
+      ],
+      "logical": [
+        12,
+        13
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "frames": [
+        "left wave",
+        "right wave",
+        "sad/tears"
+      ],
+      "files": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A02/captive-sniper-3f-v01.png",
+          "sha": "9249426e7dc8829f3f0e247d64ae89bf734d2c2f"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending"
+    },
+    {
+      "id": "A03",
+      "target": "captive_rocket",
+      "manifest": "squad/art-concepts/remaster/batches/A03/manifest.json",
+      "manifestSha": "1fe37f1ac6398bb9151ea3470d92cfce8ea79edb",
+      "cell": [
+        56,
+        60
+      ],
+      "logical": [
+        12,
+        13
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "frames": [
+        "left wave",
+        "right wave",
+        "sad/tears"
+      ],
+      "files": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A03/captive-rocket-3f-v01.png",
+          "sha": "854797473e0dea4a102f29d72bccacea8d1fed73"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending"
+    },
+    {
+      "id": "A04",
+      "target": "captive_flame",
+      "manifest": "squad/art-concepts/remaster/batches/A04/manifest.json",
+      "manifestSha": "6c3cf994b874fd6237bcf250c82776f5b085b104",
+      "cell": [
+        56,
+        60
+      ],
+      "logical": [
+        12,
+        13
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "frames": [
+        "left wave",
+        "right wave",
+        "sad"
+      ],
+      "files": [
+        {
+          "name": "captive-flame-3f-v01.png",
+          "sha": "7d58cddc9bfac058761ea3bcb6cf8577ab01de4c"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending"
+    },
+    {
+      "id": "A05",
+      "target": "rocket",
+      "manifest": "squad/art-concepts/remaster/batches/A05/manifest.json",
+      "manifestSha": "219434f06a61b89cfcd17f0bb03751e45f6488ab",
+      "cell": [
+        56,
+        56
+      ],
+      "logical": [
+        12,
+        12
+      ],
+      "grid": [
+        8,
+        1
+      ],
+      "frames": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "idle0",
+        "idle1",
+        "aim",
+        "fire"
+      ],
+      "files": [
+        [
+          "rocket-remaster-8f-v01.png",
+          "f7daa0aa9645c22b3ea25610e5673a1f31eaa1ae"
+        ]
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Movement and attack helmet details remain different; pose-dependent launcher direction and approximately 1 logical-pixel horizontal center difference. Runtime muzzle/anchor and 1x/2x adoption checks pending."
+    },
+    {
+      "id": "A06",
+      "target": "hero_mungchi",
+      "manifest": "squad/art-concepts/remaster/batches/A06/manifest.json",
+      "manifestSha": "f8cb09639f2f3dd152635ac580f24f98638cdd68",
+      "cell": [
+        72,
+        88
+      ],
+      "logical": [
+        16,
+        20
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "frames": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "flap0",
+        "flap1",
+        "flap2",
+        "flap3",
+        "idle0",
+        "idle1",
+        "KO",
+        "skill0",
+        "skill1",
+        "look",
+        "blink"
+      ],
+      "files": [
+        [
+          "hero-mungchi-15f-v01.png",
+          "8d430ab6710937ff09df92d39630b5b77898ed91"
+        ],
+        [
+          "hero-mungchi-walk-preview-v01.gif",
+          "112ee11db513822cadac5d2fcfbb4cdc08ae54e1"
+        ]
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Common scale chosen to fit wide skill poses; normal pose height around 60/88 px. Runtime and actual browser animation validation pending."
+    },
+    {
+      "id": "A07",
+      "target": "hero_bori",
+      "manifest": "squad/art-concepts/remaster/batches/A07/manifest-v03.json",
+      "manifestSha": "37d88ce2ed2404bd1f595caa009d0e5f831b766d",
+      "cell": [
+        72,
+        88
+      ],
+      "logical": [
+        16,
+        20
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "frames": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "flap0",
+        "flap1",
+        "flap2",
+        "flap3",
+        "idle0",
+        "idle1",
+        "KO",
+        "skill0",
+        "skill1",
+        "look",
+        "blink"
+      ],
+      "files": [
+        {
+          "name": "hero-bori-15f-v02.png",
+          "sha": "a2c7267a01c2c815d98b77eb3605b7e053b7e521",
+          "dimensions": [
+            360,
+            264
+          ]
+        }
+      ],
+      "source": {
+        "name": "hero-bori-13f-v01.png",
+        "sha": "2594e103d6713a216c64ebcacdd8531f7841107a"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Side profile and KO are simplified derivatives, not newly generated orthographic poses.",
+        "Skill poses except fox carried over with simplified props and possible arm occlusion. Runtime fallback remains. No claim of in-game acceptance.",
+        "Final v03 for sprite/puppy sampling-aligned eye; fox v03 raised arms corrected and visually inspected at export resolution."
+      ]
+    },
+    {
+      "id": "A08",
+      "target": "hero_nabi",
+      "manifest": "squad/art-concepts/remaster/batches/A08/manifest-v03.json",
+      "manifestSha": "da1147e7e889ec34c5e81bc3fb56000211c00258",
+      "cell": [
+        72,
+        88
+      ],
+      "logical": [
+        16,
+        20
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "frames": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "flap0",
+        "flap1",
+        "flap2",
+        "flap3",
+        "idle0",
+        "idle1",
+        "KO",
+        "skill0",
+        "skill1",
+        "look",
+        "blink"
+      ],
+      "files": [
+        {
+          "name": "hero-nabi-15f-v02.png",
+          "sha": "952359c0fd35bcc4acd32ee4679fb6758eb70ee0",
+          "dimensions": [
+            360,
+            264
+          ]
+        }
+      ],
+      "source": {
+        "name": "hero-nabi-13f-v01.png",
+        "sha": "54fdf80243a4b9fed6f28590b21b6d4f06bd6a7c"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Side profile and KO are simplified derivatives, not newly generated orthographic poses.",
+        "Skill poses except fox carried over with simplified props and possible arm occlusion. Runtime fallback remains. No claim of in-game acceptance.",
+        "Final v03 for sprite/puppy sampling-aligned eye; fox v03 raised arms corrected and visually inspected at export resolution."
+      ]
+    },
+    {
+      "id": "A09",
+      "target": "hero_fox",
+      "manifest": "squad/art-concepts/remaster/batches/A09/manifest-v03.json",
+      "manifestSha": "524a07895d6cc859f706d706270060d8dc2b31f3",
+      "cell": [
+        72,
+        88
+      ],
+      "logical": [
+        16,
+        20
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "frames": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "flap0",
+        "flap1",
+        "flap2",
+        "flap3",
+        "idle0",
+        "idle1",
+        "KO",
+        "skill0",
+        "skill1",
+        "look",
+        "blink"
+      ],
+      "files": [
+        {
+          "name": "hero-fox-15f-v03.png",
+          "sha": "45f0fd1985d20b7339b049b059d5947161f7eb6c",
+          "dimensions": [
+            360,
+            264
+          ]
+        }
+      ],
+      "source": {
+        "name": "hero-fox-13f-v01.png",
+        "sha": "bf4f70fbfae8ae2941a206d1b369981f3f39b921"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Side profile and KO are simplified derivatives, not newly generated orthographic poses.",
+        "Skill poses except fox carried over with simplified props and possible arm occlusion. Runtime fallback remains. No claim of in-game acceptance.",
+        "Final v03 for sprite/puppy sampling-aligned eye; fox v03 raised arms corrected and visually inspected at export resolution."
+      ]
+    },
+    {
+      "id": "A10",
+      "target": "hero_penguin",
+      "manifest": "squad/art-concepts/remaster/batches/A10/manifest-v03.json",
+      "manifestSha": "528f4efa63eca327ea79be0fd0b4b1b99f29107b",
+      "cell": [
+        72,
+        88
+      ],
+      "logical": [
+        16,
+        20
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "frames": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "flap0",
+        "flap1",
+        "flap2",
+        "flap3",
+        "idle0",
+        "idle1",
+        "KO",
+        "skill0",
+        "skill1",
+        "look",
+        "blink"
+      ],
+      "files": [
+        {
+          "name": "hero-penguin-15f-v02.png",
+          "sha": "0faa3d7b28c5576616eb0abf9d8984cfd46388da",
+          "dimensions": [
+            360,
+            264
+          ]
+        }
+      ],
+      "source": {
+        "name": "hero-penguin-13f-v01.png",
+        "sha": "8d51dc0f957a2d8d684ae4c0067ed49a24ce36b6"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Side profile and KO are simplified derivatives, not newly generated orthographic poses.",
+        "Skill poses except fox carried over with simplified props and possible arm occlusion. Runtime fallback remains. No claim of in-game acceptance.",
+        "Final v03 for sprite/puppy sampling-aligned eye; fox v03 raised arms corrected and visually inspected at export resolution."
+      ]
+    },
+    {
+      "id": "A11",
+      "target": "hero_cat",
+      "manifest": "squad/art-concepts/remaster/batches/A11/manifest-v03.json",
+      "manifestSha": "d2f51ffe7e6c13c4d464cec30536feb5734801e0",
+      "cell": [
+        72,
+        88
+      ],
+      "logical": [
+        16,
+        20
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "frames": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "flap0",
+        "flap1",
+        "flap2",
+        "flap3",
+        "idle0",
+        "idle1",
+        "KO",
+        "skill0",
+        "skill1",
+        "look",
+        "blink"
+      ],
+      "files": [
+        {
+          "name": "hero-cat-15f-v02.png",
+          "sha": "3f034fb63e36ce6156094ba57251fae4645c30f5",
+          "dimensions": [
+            360,
+            264
+          ]
+        }
+      ],
+      "source": {
+        "name": "hero-cat-13f-v01.png",
+        "sha": "916df587cfdde612b704fe6c55ce8b0fcb5304e8"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Side profile and KO are simplified derivatives, not newly generated orthographic poses.",
+        "Skill poses except fox carried over with simplified props and possible arm occlusion. Runtime fallback remains. No claim of in-game acceptance.",
+        "Final v03 for sprite/puppy sampling-aligned eye; fox v03 raised arms corrected and visually inspected at export resolution."
+      ]
+    },
+    {
+      "id": "A12",
+      "target": "hero_sprite",
+      "manifest": "squad/art-concepts/remaster/batches/A12/manifest-v03.json",
+      "manifestSha": "308a937b1b73e45c245c8e0c6d4d396424836d38",
+      "cell": [
+        72,
+        88
+      ],
+      "logical": [
+        16,
+        20
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "frames": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "flap0",
+        "flap1",
+        "flap2",
+        "flap3",
+        "idle0",
+        "idle1",
+        "KO",
+        "skill0",
+        "skill1",
+        "look",
+        "blink"
+      ],
+      "files": [
+        {
+          "name": "hero-sprite-15f-v03.png",
+          "sha": "bc754b6abe4a9fabd55f4f7e0152d738e85d167e",
+          "dimensions": [
+            360,
+            264
+          ]
+        }
+      ],
+      "source": {
+        "name": "hero-sprite-13f-v01.png",
+        "sha": "c18c6b205021260ea4fbdf9d8ac258c9cc516ce5"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Side profile and KO are simplified derivatives, not newly generated orthographic poses.",
+        "Skill poses except fox carried over with simplified props and possible arm occlusion. Runtime fallback remains. No claim of in-game acceptance.",
+        "Final v03 for sprite/puppy sampling-aligned eye; fox v03 raised arms corrected and visually inspected at export resolution."
+      ]
+    },
+    {
+      "id": "A13",
+      "target": "hero_newt",
+      "manifest": "squad/art-concepts/remaster/batches/A13/manifest-v03.json",
+      "manifestSha": "e035299024b4486b55cade1c7f784dbdf5e5dcf3",
+      "cell": [
+        72,
+        88
+      ],
+      "logical": [
+        16,
+        20
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "frames": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "flap0",
+        "flap1",
+        "flap2",
+        "flap3",
+        "idle0",
+        "idle1",
+        "KO",
+        "skill0",
+        "skill1",
+        "look",
+        "blink"
+      ],
+      "files": [
+        {
+          "name": "hero-newt-15f-v02.png",
+          "sha": "9b5da7632c72388f74e77c141f8818546bd288f8",
+          "dimensions": [
+            360,
+            264
+          ]
+        }
+      ],
+      "source": {
+        "name": "hero-newt-13f-v01.png",
+        "sha": "4a147dc15e5fec1a8d18ace44cd5648baab68a03"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Side profile and KO are simplified derivatives, not newly generated orthographic poses.",
+        "Skill poses except fox carried over with simplified props and possible arm occlusion. Runtime fallback remains. No claim of in-game acceptance.",
+        "Final v03 for sprite/puppy sampling-aligned eye; fox v03 raised arms corrected and visually inspected at export resolution."
+      ]
+    },
+    {
+      "id": "A14",
+      "target": "hero_puppy",
+      "manifest": "squad/art-concepts/remaster/batches/A14/manifest-v03.json",
+      "manifestSha": "bfde9d7ba806af54a6d212e1976b45b7b4f6d142",
+      "cell": [
+        72,
+        88
+      ],
+      "logical": [
+        16,
+        20
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "frames": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "flap0",
+        "flap1",
+        "flap2",
+        "flap3",
+        "idle0",
+        "idle1",
+        "KO",
+        "skill0",
+        "skill1",
+        "look",
+        "blink"
+      ],
+      "files": [
+        {
+          "name": "hero-puppy-15f-v03.png",
+          "sha": "b9b020b84c14df0e54d24afbfa511305fbf32106",
+          "dimensions": [
+            360,
+            264
+          ]
+        }
+      ],
+      "source": {
+        "name": "hero-puppy-13f-v01.png",
+        "sha": "8026d2aa5119e04b3601c63651b80d2632f0f139"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": [
+        "Side profile and KO are simplified derivatives, not newly generated orthographic poses.",
+        "Skill poses except fox carried over with simplified props and possible arm occlusion. Runtime fallback remains. No claim of in-game acceptance.",
+        "Final v03 for sprite/puppy sampling-aligned eye; fox v03 raised arms corrected and visually inspected at export resolution."
+      ]
+    },
+    {
+      "id": "A15",
+      "target": "desert far hills",
+      "manifest": "squad/art-concepts/remaster/batches/A15/manifest.json",
+      "manifestSha": "c379171d75b83cc6f8fa021dc1bef8a75ce3c9c4",
+      "files": [
+        {
+          "name": "sand-pass-far-ridge-v01.png",
+          "sha": "7ec28f8c3a0d53e9856315d0d2fbfe2e5e5c07b9",
+          "dimensions": [
+            384,
+            128
+          ]
+        }
+      ],
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/far-ridge-strip-crop-v04.png",
+        "sha": "20efc52f73e230a6c5d34f018842fb0eca37be62"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged."
+    }
+  ]
+}
