@@ -32,10 +32,11 @@ test('저장: fort.mark는 SCAR_MORE만 중복 없이 남기고 빈 칸·옛 저
 
 test('대상: 새 확대 침식 없음, 바리케이드·공병조 차례와 R 문턱은 그대로', () => {
   const d = ended();
+  assert.equal(D.facLv(d, 'tower'), 1);
   const out = D.applyLoss(d, 1, 3, 0.5, () => 0);
   assert.equal(out.mark, '');
-  assert.equal(out.scar, '');
-  assert.deepEqual(d.fort.scar, []);
+  assert.equal(out.scar, 'tower');
+  assert.deepEqual(d.fort.scar, ['tower']);
   assert.equal(d.fort.mark, undefined);
 
   const barricade = ended();
@@ -108,11 +109,15 @@ test('옛 mark가 있어도 상점·의뢰·생활 시설은 정상 이용', () 
 
 test('복구: 방어 시설만 복구하고 옛 mark는 비용 없이 보존', () => {
   const d = ended();
+  d.fort.fac.lamp = 1;
   d.fort.scar = ['lamp'];
+  d.fort.fixed.shop = 1;
   d.fort.mark = ['diner'];
   assert.equal(D.needRepair(d), true);
   assert.equal(D.repair(d, 'run').fixed, 'lamp');
   assert.deepEqual(d.fort.mark, ['diner']);
+  assert.equal(d.fort.fixed.shop, 1);
+  assert.equal(d.fort.fixed.lamp, 1);
   assert.equal(D.needRepair(d), false);
   const snapshot = structuredClone(d);
   assert.equal(D.repair(d, 'pay').ok, false);
