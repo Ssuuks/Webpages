@@ -146,7 +146,9 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
   });
   const growthGoal = document.createElement('p');
   growthGoal.className = 'town-growth-goal';
-  growth.append(growthSteps, growthGoal);
+  const growthDecor = document.createElement('p');
+  growthDecor.className = 'town-growth-decor';
+  growth.append(growthSteps, growthGoal, growthDecor);
   list.before(growth);
   const shortcuts = new Map();
   const guard = root.querySelector('#btnTownGuard');
@@ -316,6 +318,10 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
       visits,
       visitDay: plaza.day,
     });
+    const decor = world.decorations;
+    const count = Object.values(placed).reduce((n, items)=>n+items.length,0);
+    const lifeN = shops.filter(x=>x.lv>0).length;
+    growthDecor.textContent = `배치 장식 ${count}개 · 생활 시설 ${lifeN}곳${decor.omitted.length ? ` · 공간 부족으로 ${decor.omitted.length}개 그림 생략` : ''}`;
     return anyDot(dots);
   }
   return {
