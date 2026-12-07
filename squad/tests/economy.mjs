@@ -15,7 +15,7 @@ test('B11: only paid first king wins from cycle 2 grant parts',()=>{
   const b=baseline();
   assert.deepEqual(b.campaign.map(x=>x.first),[0,6*CALL.egg]);
   assert.deepEqual(b.campaign.map(x=>x.repeat),[0,0]);
-  assert.equal(b.puppy.canLead,true);assert.equal(b.puppy.canSup,true);
+  assert.equal(b.puppy.canLead,true);assert.equal(b.puppy.hasSupportKit,true);
   assert.equal(b.puppy.costs[5],1750);assert.equal(b.puppy.costs[7],4350);
   assert.equal(b.puppy.starSignals,44);assert.equal(b.puppy.resonance10,190);
 });
