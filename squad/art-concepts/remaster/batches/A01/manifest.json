@@ -1,0 +1,67 @@
+{
+  "id": "A01",
+  "date": "2026-12-07",
+  "status": "BLOCKED",
+  "new_art_count": 0,
+  "generated_image_count": 0,
+  "scope": "Attack frames 6 windup and 7 throw; preserve 0–5",
+  "references": [
+    {
+      "path": "squad/assets/pix/art.js",
+      "blob_sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5",
+      "verified": "FLM_WIND, FLM_THROW, FLAME palette, SHEETS.flame, ANIM.flame.throw"
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/flame/flame-movement-source-v02.png",
+      "blob_sha": "38ab73861b47fc6fdeef793ec9b57f70427c2cc2",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "verified": "Decoded actual RGBA pixels and visually inspected six rear poses. First cell alpha >=128 bounds inclusive [35,169,352,571].",
+      "generator_delivery": false
+    }
+  ],
+  "target": {
+    "frame_mapping": {
+      "6": "crouched windup, held green bottle",
+      "7": "extended empty hand, bottle separate FX"
+    },
+    "logical_cell": [
+      12,
+      12
+    ],
+    "outlined_cell": [
+      14,
+      14
+    ],
+    "sheet_grid": [
+      2,
+      1
+    ]
+  },
+  "checks": {
+    "existing_movement": "preserved; six poses visible",
+    "existing_attack_art": "No separate attack candidate in v13/allies/flame directory; code fallback frames already exist",
+    "rear_view": "reference matches",
+    "hood": "FAIL: olive helmet instead of reddish-brown hood with flame emblem",
+    "bottle": "FAIL: brown instead of green",
+    "backpack": "FAIL: olive utility pack instead of charcoal fuel pack with flame emblem",
+    "new_frames": "not produced",
+    "alpha_cell_anchor": "not applicable to new frames; source has alpha",
+    "image_isolation": "No generation call; source sheet viewed for audit only; standalone PNG not attached to an isolated generation session",
+    "runtime_adoption": "not performed"
+  },
+  "blockers": [
+    "Existing movement source conflicts with required code-canonical identity; producing attacks alone would cause discontinuity.",
+    "No guaranteed transfer of an isolated source PNG to a separate image-generation session in this turn."
+  ],
+  "resolution": "User approval required: preserve current movement and amend art direction, or authorize separate corrected 0–5 movement candidate before A01. Do not overwrite current assets. Recommend code-canonical identity.",
+  "next": {
+    "id": "A02",
+    "reason": "READY, independent; permits isolated code-front render as reference, unlike A01's conflicting movement source. A08 pilot remains high priority but its known appearance conflict warrants review.",
+    "session": "new management session, then separate clean image generation chat"
+  },
+  "files": [],
+  "packaging": "none; no new art"
+}
