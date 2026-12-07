@@ -186,7 +186,7 @@
     }
   ],
   "checks": {
-    "alpha": "source mask preserved in candidate arrays before PNG encoding",
+    "alpha": "exact source mask verified by re-fetching both committed PNG files and decoding indexed pixels; blank cell transparent",
     "footline": 101,
     "anchorRaw": [
       54,
@@ -262,10 +262,16 @@
     "lodNonemptyAllPosesBothVariants": true,
     "normalRageWalk0MeanDeltaE76": 38.69,
     "normalPaletteMinSemanticDeltaE76": 29.54,
-    "ragePaletteMinSemanticDeltaE76": 24.01
+    "ragePaletteMinSemanticDeltaE76": 24.01,
+    "committedPNGRecheck": {
+      "ref": "ea12181400ecd32b701776aabfd96132f279cca2",
+      "normalAndRage": true,
+      "opaquePixelsPerSheet": 72861,
+      "changedRGBPixelsPerSheet": 14142
+    }
   },
   "limits": [
-    "Visual check of representative poses in normal and rage variants; not a full in-engine test.",
+    "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
     "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
     "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
   ]
