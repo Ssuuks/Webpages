@@ -224,8 +224,11 @@
           ]
         }
       ],
-      "decision": "existing runtime retained; candidate conversion/validation pending",
-      "limits": "Actual renderer world-size and gameplay/obstacle differentiation remain separate UX gate."
+      "decision": "PARTIAL CODE-APPLIED: actual five PNGs decoded, four adopted (cactus, rock, barrel, bush); sign retains original warning silhouette/mark after conversion comparison. Barrel rim/bands, rock height and grass tufts corrected in logical cells.",
+      "limits": "Actual renderer world-size and gameplay/obstacle differentiation remain separate UX gate.",
+      "runtimeArtifact": "squad/assets/pix/art.js",
+      "runtimeKey": "cactus rock barrel bush; sign retained",
+      "verification": "source SHA + PNG decode; all cells/LOD nonempty; barrel dominant color vs explosive drum DeltaE76 42.90; mobile HOLD"
     },
     {
       "id": "A20",
