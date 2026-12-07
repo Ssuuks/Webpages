@@ -1,0 +1,30 @@
+{
+  "id": "A15",
+  "date": "2026-12-07",
+  "status": "CANDIDATE-DONE",
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/far-ridge-strip-crop-v04.png",
+    "sha": "20efc52f73e230a6c5d34f018842fb0eca37be62"
+  },
+  "files": [
+    {
+      "name": "sand-pass-far-ridge-v01.png",
+      "sha": "7ec28f8c3a0d53e9856315d0d2fbfe2e5e5c07b9",
+      "dimensions": [
+        384,
+        128
+      ]
+    }
+  ],
+  "method": "Existing crop pixels; sky masked by color boundary, resampled to 384×128, low contrast adjustment, horizontal edge harmonization.",
+  "checks": {
+    "alpha": [
+      0,
+      255
+    ],
+    "leftRightEdgesEqual": true,
+    "visual": "Low-contrast distant mountains, transparent sky. No independent ruin detail."
+  },
+  "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged.",
+  "runtimeAdoption": false
+}

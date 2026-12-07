@@ -1,0 +1,130 @@
+{
+  "id": "A02",
+  "date": "2026-12-07",
+  "status": "CANDIDATE-DONE",
+  "method": "Code-based hand-drawn procedural pixel art (new raster, not a copy of legacy runtime sprites), rear candidate visually inspected for silhouette/gear; front pose specification from art.js captive(). No image generator input.",
+  "references": [
+    {
+      "path": "squad/assets/pix/art.js",
+      "symbols": [
+        "FRONT_HAT",
+        "captive('sniper')"
+      ]
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-source-v01.png",
+      "sha": "33b1b25a6c9fbd3f2ba4b6ab2a5a77e64090ae0d",
+      "usage": "visual design check only"
+    }
+  ],
+  "files": [
+    {
+      "path": "squad/art-concepts/remaster/batches/A02/captive-sniper-3f-v01.png",
+      "sha": "9249426e7dc8829f3f0e247d64ae89bf734d2c2f"
+    }
+  ],
+  "grid": [
+    3,
+    1
+  ],
+  "cell": [
+    56,
+    60
+  ],
+  "logical": [
+    12,
+    13
+  ],
+  "outlined": [
+    14,
+    15
+  ],
+  "scale": 4,
+  "frameMapping": [
+    "left wave",
+    "right wave",
+    "sad/tears"
+  ],
+  "checks": {
+    "visual": "Three front-facing frames, differentiated left/right arm and crying; no cage or background; equipment retained. Preview visually inspected at 112x120 per cell.",
+    "alpha": "binary transparent alpha by construction",
+    "footAnchor": "fixed boots at y=27 in 28x30 source, scaled to 56x60",
+    "limitations": "Actual 1x/2x raster checked; exact runtime anchor integration and browser test remain separate UX adoption gate.",
+    "bounds": [
+      [
+        4,
+        4,
+        51,
+        55,
+        1824
+      ],
+      [
+        4,
+        4,
+        51,
+        55,
+        1796
+      ],
+      [
+        6,
+        4,
+        49,
+        55,
+        1744
+      ]
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "scaleBounds": {
+      "1": [
+        [
+          1,
+          1,
+          12,
+          13,
+          115
+        ],
+        [
+          1,
+          1,
+          12,
+          13,
+          114
+        ],
+        [
+          1,
+          1,
+          11,
+          13,
+          109
+        ]
+      ],
+      "2": [
+        [
+          2,
+          2,
+          25,
+          27,
+          456
+        ],
+        [
+          2,
+          2,
+          25,
+          27,
+          449
+        ],
+        [
+          3,
+          2,
+          24,
+          27,
+          436
+        ]
+      ]
+    }
+  },
+  "runtimeAdoption": false
+}

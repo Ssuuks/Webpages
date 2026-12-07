@@ -1,0 +1,130 @@
+{
+  "id": "A03",
+  "date": "2026-12-07",
+  "status": "CANDIDATE-DONE",
+  "method": "Code-based hand-drawn procedural pixel art (new raster, not a copy of legacy runtime sprites), rear candidate visually inspected for silhouette/gear; front pose specification from art.js captive(). No image generator input.",
+  "references": [
+    {
+      "path": "squad/assets/pix/art.js",
+      "symbols": [
+        "FRONT_HAT",
+        "captive('rocket')"
+      ]
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/rocket/rocket-movement-source-v02.png",
+      "sha": "7997d50ef7e8783225bdf1afcceec042fad0d6a8",
+      "usage": "visual design check only"
+    }
+  ],
+  "files": [
+    {
+      "path": "squad/art-concepts/remaster/batches/A03/captive-rocket-3f-v01.png",
+      "sha": "854797473e0dea4a102f29d72bccacea8d1fed73"
+    }
+  ],
+  "grid": [
+    3,
+    1
+  ],
+  "cell": [
+    56,
+    60
+  ],
+  "logical": [
+    12,
+    13
+  ],
+  "outlined": [
+    14,
+    15
+  ],
+  "scale": 4,
+  "frameMapping": [
+    "left wave",
+    "right wave",
+    "sad/tears"
+  ],
+  "checks": {
+    "visual": "Three front-facing frames, differentiated left/right arm and crying; no cage or background; equipment retained. Preview visually inspected at 112x120 per cell.",
+    "alpha": "binary transparent alpha by construction",
+    "footAnchor": "fixed boots at y=27 in 28x30 source, scaled to 56x60",
+    "limitations": "Actual 1x/2x raster checked; exact runtime anchor integration and browser test remain separate UX adoption gate.",
+    "bounds": [
+      [
+        4,
+        4,
+        51,
+        55,
+        1956
+      ],
+      [
+        4,
+        4,
+        51,
+        55,
+        1904
+      ],
+      [
+        8,
+        4,
+        51,
+        55,
+        1872
+      ]
+    ],
+    "alphaValues": [
+      0,
+      255
+    ],
+    "scaleBounds": {
+      "1": [
+        [
+          1,
+          1,
+          12,
+          13,
+          128
+        ],
+        [
+          1,
+          1,
+          12,
+          13,
+          126
+        ],
+        [
+          2,
+          1,
+          12,
+          13,
+          123
+        ]
+      ],
+      "2": [
+        [
+          2,
+          2,
+          25,
+          27,
+          489
+        ],
+        [
+          2,
+          2,
+          25,
+          27,
+          476
+        ],
+        [
+          4,
+          2,
+          25,
+          27,
+          468
+        ]
+      ]
+    }
+  },
+  "runtimeAdoption": false
+}

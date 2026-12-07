@@ -1,0 +1,173 @@
+{
+  "id": "A06",
+  "title": "뭉치 기존 15프레임 정규화",
+  "files": [
+    [
+      "hero-mungchi-15f-v01.png",
+      "8d430ab6710937ff09df92d39630b5b77898ed91"
+    ],
+    [
+      "hero-mungchi-walk-preview-v01.gif",
+      "112ee11db513822cadac5d2fcfbb4cdc08ae54e1"
+    ]
+  ],
+  "status": "CANDIDATE-DONE",
+  "cell": [
+    72,
+    88
+  ],
+  "logical": [
+    16,
+    20
+  ],
+  "grid": [
+    5,
+    3
+  ],
+  "mapping": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "flap0",
+    "flap1",
+    "flap2",
+    "flap3",
+    "idle0",
+    "idle1",
+    "KO",
+    "skill0",
+    "skill1",
+    "look",
+    "blink"
+  ],
+  "bounds": [
+    [
+      15,
+      23,
+      57,
+      83
+    ],
+    [
+      16,
+      22,
+      56,
+      83
+    ],
+    [
+      15,
+      24,
+      57,
+      83
+    ],
+    [
+      15,
+      23,
+      57,
+      83
+    ],
+    [
+      14,
+      24,
+      58,
+      83
+    ],
+    [
+      14,
+      26,
+      58,
+      83
+    ],
+    [
+      15,
+      24,
+      57,
+      83
+    ],
+    [
+      15,
+      24,
+      57,
+      83
+    ],
+    [
+      15,
+      24,
+      57,
+      83
+    ],
+    [
+      15,
+      24,
+      57,
+      83
+    ],
+    [
+      7,
+      43,
+      65,
+      83
+    ],
+    [
+      14,
+      22,
+      58,
+      83
+    ],
+    [
+      4,
+      21,
+      67,
+      83
+    ],
+    [
+      15,
+      22,
+      57,
+      83
+    ],
+    [
+      15,
+      23,
+      57,
+      83
+    ]
+  ],
+  "refs": [
+    [
+      "v13/heroines/hero_mungchi/hero_mungchi-source-v01.png",
+      "6546f76659b2a609b7d96e860d2eb7956c84f7c3"
+    ],
+    [
+      "squad/assets/town/town-cast.webp",
+      "480ed85cb17f8922c1c955bb826b2dc2c7e4353a"
+    ],
+    [
+      "squad/assets/town/portraits.webp",
+      "ec88e32e23442c1736ae89070edb719b980de1a9"
+    ]
+  ],
+  "method": "Existing 5x3 source, one common scale and fixed footline for all 15 cells; no new design. Lore and approved town/portrait visually checked.",
+  "limits": "Common scale chosen to fit wide skill poses; normal pose height around 60/88 px. Runtime and actual browser animation validation pending.",
+  "date": "2026-12-07",
+  "runtimeAdoption": false,
+  "alpha": "binary transparent alpha by construction",
+  "review": "actual PNG candidate viewed; source art preserved",
+  "gifCheck": {
+    "frames": 4,
+    "delaysMs": [
+      130,
+      130,
+      130,
+      130
+    ],
+    "changedPixelsToNext": [
+      1660,
+      1612,
+      1487,
+      1559
+    ],
+    "decoder": "GIF pixel data decoded independently of PNG export",
+    "raster1x2x": "visually checked"
+  }
+}

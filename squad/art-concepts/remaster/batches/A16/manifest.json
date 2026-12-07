@@ -1,0 +1,30 @@
+{
+  "id": "A16",
+  "date": "2026-12-07",
+  "status": "CANDIDATE-DONE",
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/mid-ridge-strip-left-crop-v04.png",
+    "sha": "4e7b534e51b15d59f9751c6526764cb81758083d"
+  },
+  "files": [
+    {
+      "name": "sand-pass-mid-ridge-v01.png",
+      "sha": "e7a6de69b66615ed7716a4abfbe08e5ba5a57e7d",
+      "dimensions": [
+        384,
+        128
+      ]
+    }
+  ],
+  "method": "Existing crop pixels; sky masked, resized, horizontal edge harmonization.",
+  "checks": {
+    "alpha": [
+      0,
+      255
+    ],
+    "leftRightEdgesEqual": true,
+    "visual": "Warm, clearer middle distance ridges. Some extracted peak edge shapes simplified."
+  },
+  "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged.",
+  "runtimeAdoption": false
+}

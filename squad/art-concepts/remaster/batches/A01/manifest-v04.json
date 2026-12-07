@@ -1,0 +1,222 @@
+{
+  "id": "A01",
+  "date": "2026-12-07",
+  "status": "CANDIDATE-DONE",
+  "supersedes": "manifest-v03.json",
+  "method": "Reorder v03 original frames [1,2,3,4,0,5,6,7] for four steps and two stable idle frames; compress upper portion of former frame 4 to restore top margin; stationary frame 5 used as master. No new character redesign.",
+  "files": [
+    {
+      "name": "flame-remaster-8f-v04.png",
+      "sha": "079f7a7db4a70ff9bab3691560a3f2bba5f7fe2a"
+    },
+    {
+      "name": "flame-master-v04.png",
+      "sha": "c20bacab97e252812d47c5b6a32228d0a36e5805"
+    }
+  ],
+  "mapping": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "idle0",
+    "idle1",
+    "windup",
+    "throw"
+  ],
+  "cell": [
+    56,
+    56
+  ],
+  "logical": [
+    12,
+    12
+  ],
+  "outlined": [
+    14,
+    14
+  ],
+  "alpha": [
+    0,
+    255
+  ],
+  "bounds": [
+    [
+      8,
+      2,
+      45,
+      51,
+      1097
+    ],
+    [
+      7,
+      2,
+      46,
+      51,
+      1103
+    ],
+    [
+      8,
+      2,
+      45,
+      51,
+      1114
+    ],
+    [
+      7,
+      2,
+      45,
+      51,
+      1086
+    ],
+    [
+      8,
+      2,
+      45,
+      51,
+      1154
+    ],
+    [
+      8,
+      1,
+      45,
+      51,
+      1136
+    ],
+    [
+      8,
+      9,
+      45,
+      51,
+      987
+    ],
+    [
+      8,
+      2,
+      47,
+      51,
+      1194
+    ]
+  ],
+  "scaleBounds": {
+    "1": [
+      [
+        2,
+        0,
+        10,
+        12,
+        68
+      ],
+      [
+        2,
+        0,
+        10,
+        12,
+        69
+      ],
+      [
+        2,
+        0,
+        10,
+        12,
+        71
+      ],
+      [
+        2,
+        0,
+        10,
+        12,
+        69
+      ],
+      [
+        2,
+        0,
+        10,
+        12,
+        71
+      ],
+      [
+        2,
+        0,
+        10,
+        12,
+        74
+      ],
+      [
+        2,
+        2,
+        10,
+        12,
+        58
+      ],
+      [
+        2,
+        0,
+        11,
+        12,
+        75
+      ]
+    ],
+    "2": [
+      [
+        4,
+        1,
+        22,
+        25,
+        271
+      ],
+      [
+        3,
+        1,
+        22,
+        25,
+        280
+      ],
+      [
+        4,
+        1,
+        22,
+        25,
+        276
+      ],
+      [
+        3,
+        1,
+        22,
+        25,
+        277
+      ],
+      [
+        4,
+        1,
+        22,
+        25,
+        293
+      ],
+      [
+        4,
+        0,
+        22,
+        25,
+        282
+      ],
+      [
+        4,
+        4,
+        22,
+        25,
+        249
+      ],
+      [
+        4,
+        1,
+        23,
+        25,
+        299
+      ]
+    ]
+  },
+  "footBottom": 51,
+  "checks": "Visible rear character and motion, stable footline, alpha and 1x/2x raster check; hood remains helmet-like, throw simplified. Runtime anchor alignment/browser and adoption still separate UX gate.",
+  "runtimeAdoption": false
+}

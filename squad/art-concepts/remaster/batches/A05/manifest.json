@@ -1,0 +1,99 @@
+{
+  "id": "A05",
+  "title": "로켓병 이동·공격 연결",
+  "files": [
+    [
+      "rocket-remaster-8f-v01.png",
+      "f7daa0aa9645c22b3ea25610e5673a1f31eaa1ae"
+    ]
+  ],
+  "status": "CANDIDATE-DONE",
+  "cell": [
+    56,
+    56
+  ],
+  "logical": [
+    12,
+    12
+  ],
+  "grid": [
+    8,
+    1
+  ],
+  "mapping": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "idle0",
+    "idle1",
+    "aim",
+    "fire"
+  ],
+  "bounds": [
+    [
+      15,
+      4,
+      50,
+      51
+    ],
+    [
+      15,
+      4,
+      50,
+      51
+    ],
+    [
+      15,
+      4,
+      50,
+      51
+    ],
+    [
+      15,
+      4,
+      50,
+      51
+    ],
+    [
+      14,
+      4,
+      51,
+      51
+    ],
+    [
+      15,
+      4,
+      50,
+      51
+    ],
+    [
+      10,
+      4,
+      47,
+      51
+    ],
+    [
+      11,
+      4,
+      50,
+      51
+    ]
+  ],
+  "refs": [
+    [
+      "v13/allies/rocket/rocket-movement-source-v02.png",
+      "7997d50ef7e8783225bdf1afcceec042fad0d6a8"
+    ],
+    [
+      "v13/allies/rocket/rocket-attack-source-v01.png",
+      "b0c0d77ac9e906d7a703338f611af892d6f486cc"
+    ]
+  ],
+  "method": "Existing source crops, footline normalization, olive helmet recolor to orange, existing two attack poses retained. No generator.",
+  "limits": "Movement and attack helmet details remain different; pose-dependent launcher direction and approximately 1 logical-pixel horizontal center difference. Runtime muzzle/anchor and 1x/2x adoption checks pending.",
+  "date": "2026-12-07",
+  "runtimeAdoption": false,
+  "alpha": "binary transparent alpha by construction",
+  "review": "actual PNG candidate viewed; source art preserved"
+}

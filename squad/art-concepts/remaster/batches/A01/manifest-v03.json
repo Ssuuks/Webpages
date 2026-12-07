@@ -1,0 +1,60 @@
+{
+  "id": "A01",
+  "status": "PARTIAL",
+  "date": "2026-12-07",
+  "base": "cc6556a063ff1a48266e9badcd77e0151df083cb",
+  "method": "Existing v13 palette candidate nearest-neighbor resampling and localized pixel recoloring; crouch and empty-hand throw derived from same sprite; no image generator used.",
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/allies/flame/flame-movement-palette-candidate-v02.png",
+    "sha": "8d5031dc9c6a4ef5661bf94943f4c879e57f2cbf"
+  },
+  "files": [
+    {
+      "path": "squad/art-concepts/remaster/batches/A01/flame-remaster-8f-v03.png",
+      "sha": "1f974df1be813ae95fd9b156859667e0e828d791"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A01/flame-master-v03.png",
+      "sha": "aa4643f654271bc6fc678e6789fb7a73e8f5764c"
+    }
+  ],
+  "mapping": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "idle0",
+    "idle1",
+    "windup",
+    "throw"
+  ],
+  "cell": [
+    56,
+    56
+  ],
+  "logical": [
+    12,
+    12
+  ],
+  "outlined": [
+    14,
+    14
+  ],
+  "scale": 4,
+  "grid": [
+    8,
+    1
+  ],
+  "masterFrame": 4,
+  "footAnchor": [
+    25,
+    51
+  ],
+  "checks": {
+    "alpha": "RGBA binary alpha, transparent background",
+    "visual": "8 frames visually inspected at exported resolution; rear silhouette and orange flame markings retained; green tint and charcoal pack applied",
+    "limitations": "Helmet-like hood silhouette retained; throw is a simple derived empty-hand pose; 1x/2x and in-game anchor tests pending; idle and walk semantic sequencing needs review."
+  },
+  "runtimeAdoption": false,
+  "next": "A02/A03 independent; A04 after master approval; preserve previous manifest."
+}
