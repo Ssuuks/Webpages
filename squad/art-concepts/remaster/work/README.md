@@ -11,7 +11,7 @@
 | [A05](A05.md) | 로켓병 공격 연결 | CANDIDATE-DONE ([후보](../batches/A05/manifest.json)) | — |
 | [A06](A06.md) | 뭉치 전투 애니메이션 | PARTIAL ([후보](../batches/A06/manifest.json)) | — |
 | [A07](A07.md) | 보리 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
-| [A08](A08.md) | 나비 전투 애니메이션 | READY | — |
+| [A08](A08.md) | 나비 전투 애니메이션 | PARTIAL ([걷기 4프레임/GIF](../batches/A08/manifest.json); 파일럿 검수 및 4–14 대기) | — |
 | [A09](A09.md) | 여우 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
 | [A10](A10.md) | 펭귄 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
 | [A11](A11.md) | 고양이 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
