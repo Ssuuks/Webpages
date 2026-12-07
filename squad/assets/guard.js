@@ -1,3 +1,4 @@
+import { partsEvent } from './playlog.js';
 /* 밤 행렬 · 수비대(STORY.md 7.1~7.3 · 7.6~7.7, PLAN.md 3.5) — DOM 없는 셈.
    - 정예 · 대왕 레벨(L5k)이 회차에서 처음 열리는 밤(L5k−1 첫 클리어) 그 지역 터줏대감의 행렬이 온다. 회차마다 12번(행렬 k = 1~12).
    - 막는 법은 셋 — 직접(방어전 한 판 — core.newRaid) · 자동 · 위임(defense.js). 막지 않은 채 다음 경보가 오면 앞의 행렬은 '지나감'('pass') —
@@ -173,11 +174,12 @@ export function promoteCost(d, u, B = baseB(d)) {
 }
 
 /* ---------- 막사에서 하는 일(저장을 바꾼다 — 성공하면 { ok: true }, 아니면 { ok: false, why }) ---------- */
-const pay = (d, coin, parts = 0) => {
+const pay = (d, coin, parts = 0, reason = '') => {
   if (d.coins < coin) return '코인이 모자라요';
   if ((d.parts | 0) < parts) return '부품이 모자라요';
   d.coins -= coin;
   d.parts = (d.parts | 0) - parts;
+  partsEvent(d, reason, -parts);
   return '';
 };
 export function buyRecruit(d) {
@@ -192,7 +194,7 @@ export function buyGear(d, id) {
   if (id !== 'gun' && id !== 'armor') return { ok: false, why: '' };
   const c = gearCost(d, id);
   if (!c) return { ok: false, why: '가장 높은 단계예요' };
-  const why = pay(d, c.coin, c.parts);
+  const why = pay(d, c.coin, c.parts, 'guard-gear');
   if (why) return { ok: false, why };
   d.guard[id] = c.t;
   return { ok: true, t: c.t };
@@ -203,7 +205,7 @@ export function hireUnit(d, cls) {
   if (!classOpen(d, cls)) return { ok: false, why: `${raidL(CLASS[cls].k)} 행렬을 막으면 열려요` };
   if (g.units.length >= unitSlots(d)) return { ok: false, why: '조 칸이 다 찼어요 — 마을이 커지면 늘어요' };
   const c = unitCost(d);
-  const why = pay(d, c.coin, c.parts);
+  const why = pay(d, c.coin, c.parts, 'guard-unit');
   if (why) return { ok: false, why };
   g.uid = (g.uid | 0) + 1;
   g.units.push({ id: 'u' + g.uid, cls, grade: 1, lv: 1, xp: 0, kit: '', hurt: 0 });
@@ -216,7 +218,7 @@ export function promoteUnit(d, uid) {
   if (!c) return { ok: false, why: '가장 높은 등급이에요' };
   if (!c.ready) return { ok: false, why: `레벨 ${2 * u.grade}이 되면 — 방어전을 직접 막을 때마다 올라요` };
   if (!c.bpOk) return { ok: false, why: `설계도 ${c.bp}장이 있어야 해요` };
-  const why = pay(d, c.coin, c.parts);
+  const why = pay(d, c.coin, c.parts, 'guard-promote');
   if (why) return { ok: false, why };
   u.grade = c.to;
   u.lv = unitLv(u);
@@ -253,6 +255,7 @@ export function winRaid(d, c, k0, rec = {}, rnd = Math.random) {
   const rw = raidReward(d, c, k);
   d.coins += rw.coin;
   d.parts = (d.parts | 0) + rw.parts;
+  partsEvent(d, 'raid-direct', rw.parts, { cycle: c, k });
   let bp = '';
   if (rw.bp === 'chance') {
     if (rnd() < GUARD.reward.bpAgain) { const left = BLUEPRINTS.filter((b) => !g.bp[b.id]); bp = left[Math.min(left.length - 1, Math.floor(rnd() * left.length))].id; }
