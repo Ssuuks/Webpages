@@ -1,6 +1,7 @@
 /* 꾸미기 · 생활 시설 · 상점 화면(7-U1) — 셈은 deco.js, 저장은 엔진 함수에 맡긴다. */
 import { BUILDINGS } from './town.js';
 import { buy, decoInfo, joyInfo, place, unplace } from './deco.js';
+import { decoRaster } from './pix/townprops.js';
 
 const el = (tag, cls, text) => {
   const node = document.createElement(tag);
@@ -15,6 +16,27 @@ export function createDecoView(ctx) {
   const targets = [...BUILDINGS.map(({ id, name }) => ({ id, name })), { id: 'plaza', name: '광장' }];
   let target = 'plaza';
   let selected = '';
+  const previews = new Map();
+  function preview(id) {
+    if (!previews.has(id)) {
+      const rr = decoRaster(id);
+      previews.set(id, rr || null);
+    }
+    const rr = previews.get(id), box = el('span', 'deco-preview');
+    box.setAttribute('aria-hidden', 'true');
+    if (!rr) return box;
+    const canvas = document.createElement('canvas');
+    canvas.width = rr.w; canvas.height = rr.h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return box;
+    for (let y=0;y<rr.h;y++) for (let x=0;x<rr.w;x++) {
+      const color=rr.get(x,y);
+      if (color) { ctx.fillStyle=color; ctx.fillRect(x,y,1,1); }
+    }
+    const k=Math.min(32/rr.w,32/rr.h);
+    canvas.style.width=(rr.w*k)+'px'; canvas.style.height=(rr.h*k)+'px';
+    box.append(canvas); return box;
+  }
 
   function chooseTab(shop) {
     $('decoPlacePanel').hidden = shop;
@@ -30,8 +52,8 @@ export function createDecoView(ctx) {
     $('decoJoyDetail').textContent = '만족도 점수 ' + num(joy.score) + ' · 캠페인 코인 +' + joy.coin + '% · 보유 ' + num(d.coins) + '코인';
     const lives = $('decoLife');
     lives.replaceChildren();
-    for (const shop of joy.shops.filter((x) => x.lv > 0)) {
-      lives.append(el('span', 'deco-life', shop.name + ' · ' + shop.lv + '단계'));
+    for (const shop of joy.shops.filter((x) => x.lv > 0 || x.scar)) {
+      lives.append(el('span', 'deco-life' + (shop.scar ? ' damaged' : ''), shop.name + ' · ' + (shop.scar ? '복구 필요' : shop.lv + '단계')));
     }
     lives.hidden = lives.childElementCount === 0;
 
@@ -64,6 +86,7 @@ export function createDecoView(ctx) {
       const button = el('button', 'deco-slot occupied', item ? item.name + ' · 빼기' : '꾸미기 · 빼기');
       button.type = 'button';
       button.setAttribute('aria-label', (item ? item.name : '꾸미기') + ' 칸에서 빼기');
+      button.prepend(preview(id));
       button.addEventListener('click', () => {
         const result = unplace(d, target, rawIndex);
         if (!result.ok) { ctx.sfx.deny(); return; }
@@ -96,7 +119,9 @@ export function createDecoView(ctx) {
       button.type = 'button';
       button.disabled = available <= 0;
       button.setAttribute('aria-pressed', String(selected === item.id));
-      button.append(el('b', '', item.name), el('small', '', item.from + ' · 가진 ' + item.n + ' · 놓음 ' + item.placed + ' · 남음 ' + available));
+      const copy=el('span','deco-preview-copy');
+      copy.append(el('b', '', item.name), el('small', '', item.from + ' · 가진 ' + item.n + ' · 놓음 ' + item.placed + ' · 남음 ' + available));
+      button.append(preview(item.id),copy);
       button.addEventListener('click', () => { selected = selected === item.id ? '' : item.id; render(); });
       inventory.append(button);
     }
@@ -120,7 +145,7 @@ export function createDecoView(ctx) {
         if (!result.ok) { ctx.sfx.deny(); if (result.why) ctx.toast(result.why); return; }
         ctx.sfx.buy(); ctx.save(); ctx.toast(item.name + '을 샀어요'); render();
       });
-      row.append(detail, button);
+      row.append(preview(item.id), detail, button);
       shopList.append(row);
     }
   }
