@@ -6,6 +6,7 @@ import { raidDue } from './guard.js';
 import { MATES } from './roster.js';
 import { QUEST_WHO, QUEST_TEXT } from './story.js';
 import { RESCUE } from './town.js';
+import { scarred } from './defense.js';
 
 export const QUEST = { cycle: 2, bond: 2 };   // [초안]
 export const QUESTS = {
@@ -88,6 +89,7 @@ export function questDone(q, s) {
 }
 export const notes = (d) => Object.keys(d.quest || {}).length;
 export function boardShut(d, res) {
+  if (scarred(d, 'quests')) return true;
   const due = raidDue(d);
   if (!due) return false;
   return !(due.c === res.cycle && due.L === res.L + 1 && !res.prevStars);
@@ -96,7 +98,7 @@ export function questInfo(d, c, L) {
   const q = QUESTS[L];
   if (c !== QUEST.cycle || !q) return { on: false };
   const who = QUEST_WHO[Math.floor((L - 1) / 10)];
-  return { on: true, shut: !!raidDue(d), done: !!(d.quest || {})[L], who, name: MATES[who].name, text: QUEST_TEXT[q.t](q) };
+  return { on: true, shut: !!raidDue(d) || scarred(d, 'quests'), scar: scarred(d, 'quests'), done: !!(d.quest || {})[L], who, name: MATES[who].name, text: QUEST_TEXT[q.t](q) };
 }
 export function notesInfo(d) {
   return { n: notes(d), of: 60, list: Array.from({ length: 60 }, (_, i) => ({ L: i + 1, done: !!(d.quest || {})[i + 1] })) };
