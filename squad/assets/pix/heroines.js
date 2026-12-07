@@ -882,10 +882,11 @@ export const HEROINE_SHEETS = {
   face_mungchi: { pal: MUNGCHI, frames: [munFace(EYE_OPEN, GRIN), munFace(EYE_OPEN, SHOUT)] },
   face_bori: { pal: BORI, frames: [boriFace(EYE_OPEN, SMILE), boriFace(EYE_OPEN, SHOUT)] },
   face_nabi: { pal: NABI, frames: [nabiFace(EYE_SLEEPY, SLEEPY), nabiFace(EYE_OPEN, SHOUT)] },
-  face_fox: { pal: FOX, frames: [foxFace(EYE_OPEN, GRIN), foxFace(EYE_OPEN, SHOUT)] },
-  face_penguin: { pal: PENGUIN, frames: [penguinFace(EYE_OPEN, SMILE), penguinFace(EYE_OPEN, SHOUT)] },
-  face_cat: { pal: CAT, frames: [catFace(EYE_OPEN, SLEEPY), catFace(EYE_OPEN, SHOUT)] },
+  // A55: portrait-only palette corrections from inspected candidates; battle frames retain original palettes.
+  face_fox: { pal: { ...FOX, H: '#D59A67', h: '#A66B40', b: '#754326', B: '#4B2D25', i: '#B78A4A', I: '#78502F', j: '#3E2821' }, frames: [foxFace(EYE_OPEN, GRIN), foxFace(EYE_OPEN, SHOUT)] },
+  face_penguin: { pal: { ...PENGUIN, H: '#8190A9', h: '#515D78', b: '#363B54', B: '#25263B', q: '#435B8B', Q: '#8496B9', z: '#303D62' }, frames: [penguinFace(EYE_OPEN, SMILE), penguinFace(EYE_OPEN, SHOUT)] },
+  face_cat: { pal: { ...CAT, H: '#8D7777', h: '#65545A', b: '#483A45', B: '#302833' }, frames: [catFace(EYE_OPEN, SLEEPY), catFace(EYE_OPEN, SHOUT)] },
   face_sprite: { pal: SPRITE, frames: [spriteFace(EYE_OPEN, SMILE), spriteFace(EYE_OPEN, SHOUT)] },
-  face_newt: { pal: NEWT, frames: [newtFace(EYE_OPEN, GRIN), newtFace(EYE_OPEN, SHOUT)] },
-  face_puppy: { pal: PUPPY, frames: [puppyFace(EYE_OPEN, SMILE), puppyFace(EYE_OPEN, SHOUT)] },
+  face_newt: { pal: { ...NEWT, H: '#B28B60', h: '#806044', b: '#523C35', B: '#342B2D', y: '#C58A44', Y: '#F0CB8A', d: '#77503C' }, frames: [newtFace(EYE_OPEN, GRIN), newtFace(EYE_OPEN, SHOUT)] },
+  face_puppy: { pal: { ...PUPPY, H: '#E2AD86', h: '#BB805C', b: '#895238', B: '#5C3432', q: '#B57D74', Q: '#E0B1A3', z: '#7D4B4D' }, frames: [puppyFace(EYE_OPEN, SMILE), puppyFace(EYE_OPEN, SHOUT)] },
 };
