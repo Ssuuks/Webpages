@@ -1318,7 +1318,7 @@ function startRaid(level, st, meta) {
   tutorial = false;
   heroPickFromCard = false;
   $('tut').hidden = true;
-  $('hudLbl').textContent = meta.fix ? '복구 의뢰' : '행렬';
+  $('hudLbl').textContent = meta.fix ? '복구 의뢰' : st.raid?.front ? '고정 방어(시험)' : '행렬';
   $('hudL').textContent = meta.fix ? '' : meta.k;
   $('hudTime').hidden = true;
   $('bossBar').hidden = true;
