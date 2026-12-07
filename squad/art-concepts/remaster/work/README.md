@@ -69,3 +69,6 @@
 
 ## 상태 갱신
 READY → IN-PROGRESS → CANDIDATE-DONE 또는 BLOCKED. REVIEW는 NO-NEW-ART(근거 필요) 가능. 후보 완료는 UX 채택이 아니다. 사용자가 직접 머지한다.
+
+## 작업 종료 (필수)
+모든 작업은 [HANDOFF.md](HANDOFF.md)에 따라 결과 검토, 상태 기록, 다음 ID 선택, 현재/새 세션 판단 및 다음 실행 프롬프트 출력까지 수행해야 종료된다. 이미지 생성 채팅에는 이 규칙 자체를 입력하지 않는다. PARTIAL은 결손을 기록하고 다음 실행에서 이어서 처리한다.
