@@ -24,7 +24,7 @@ export function baseline() {
     campaign, firstEndingGift:R.CALL.parts,
     supply:{ direct:GUARD.reward.parts, auto:DEF.reward.auto.parts, hire:DEF.reward.hire.parts, pack:R.CALL.pack, dispatch:{ parts:SEND.parts, p:SEND.pParts, duplicateDeco:SEND.pDeco }, festival:{ parts:DECO.festParts, every:DECO.festEvery }, endlessEgg:R.CALL.egg },
     consume:{ call:R.CALL.parts, unit:GUARD.unit.parts, promote:GUARD.promote.parts, gear:{ from:GUARD.gear.partsFrom, step:GUARD.gear.parts }, facility:DEF.facCost.map(x=>x.parts), repair:DEF.repair.parts, kit:DEF.kit.parts, flare:DEF.cons.flare.parts },
-    puppy:{ joined:joined.mates.puppy, canLead:canLead(joined,'puppy'), canSup:canSup(joined,'puppy'), supportLv:supLv(joined,'puppy'), firstLeadCost:0, costs:Object.fromEntries([1,5,7,8,9].map(x=>[x,levelCost(x)])), starSignals:R.STAR_SIG.reduce((a,b)=>a+b,0), resonance10:Array.from({length:10},(_,i)=>R.resCost(i)).reduce((a,b)=>a+b,0) }
+    puppy:{ joined:joined.mates.puppy, canLead:canLead(joined,'puppy'), hasSupportKit:canSup(joined,'puppy'), supportSlotNote:'지원 칸 해금은 별도; L53 시점 즉시 편성 가능을 뜻하지 않음', supportLv:supLv(joined,'puppy'), firstLeadCost:0, costs:Object.fromEntries([1,5,7,8,9].map(x=>[x,levelCost(x)])), starSignals:R.STAR_SIG.reduce((a,b)=>a+b,0), resonance10:Array.from({length:10},(_,i)=>R.resCost(i)).reduce((a,b)=>a+b,0) }
   };
 }
 // 동일 L54 기대 강화, 동일 봇 시드. 연속 5회 출격(패배하면 같은 레벨), 기존 대장 vs 새 대장.
@@ -41,10 +41,10 @@ export function experience(seed, id, heroLv) {
     const won=!!r.won, stars=won?starsOf(parOf(lv,start,E.fire,hero),r.fin,lv):0;
     const income=C.coinsFor(lv,r.s,won,stars,10*E.coin)+Math.max(0,stars-(starsBy[L]||0))*20;
     gross+=income;
-    attempts.push({ attempt:i,L,won,stars,income,gross,wins:wins+Number(won),netAfterInitialUpgrade:gross-levelCost(heroLv),terminalPhase:r.s.phase });
+    attempts.push({ attempt:i,L,won,stars,income,gross,wins:wins+Number(won),netAfterInitialUpgrade:gross-(id==='puppy'?levelCost(heroLv):0),terminalPhase:r.s.phase });
     if(won){starsBy[L]=Math.max(starsBy[L]||0,stars);wins++;L++;}
   }
-  return {seed,id,heroLv,initialUpgrade:levelCost(heroLv),checkpoints:attempts.filter(a=>[1,3,5].includes(a.attempt)),attempts};
+  return {seed,id,heroLv,initialUpgrade:id==='puppy'?levelCost(heroLv):0,checkpoints:attempts.filter(a=>[1,3,5].includes(a.attempt)),attempts};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const arg=(name,def)=>{const i=process.argv.indexOf('--'+name);return i<0?def:process.argv[i+1]};
