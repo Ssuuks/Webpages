@@ -84,3 +84,6 @@ DR3/DR4/DR7은 계약 확정 후 독립 작업 병행 가능. 엔진→UX PR 순
 ## 8. 재개 프롬프트
 
 > 숫자부대 돌격의 후속 마을 방어전 리마스터 총괄이다. 최신 main의 AGENTS.md, squad/PLAN.md, squad/work/DEFENSE-REMASTER.md 및 기존 D8 지시서를 읽어라. 현 리마스터 완료와 DR0 착수 승인을 먼저 확인하라. DR0 최신 코드/경제/저장/에셋 감사와 DR1의 근거 기반 심층 리서치부터 수행해 DR2 대안을 제시하라. 기존 시설의 실제 전투 효과와 마을·전투 외형 연동을 핵심으로 삼고 신규 화폐·복잡한 배치를 당연한 전제로 두지 마라. 사용자 결정 전 시설 효과/재화 수치/새 엔진 규칙을 확정 또는 구현하지 마라.
+
+## 9. 2026-12-08 별도 기획 준비 인수
+사용자가 현 리마스터 완료 전 계획 인수·연구·디자인 준비를 명시적으로 승인했다. 1절의 선행 게이트 및 PLAN의 DR0 보류(정식 구현 착수)는 유지한다. 이번에는 별도 브랜치에서 기준선 감사/리서치/설계 초안만 작성한다. 실제 에셋 생산·게임 코드·수치 적용 없음. 기준 main `aed903eb24b774c0aea08044e9757cc27a00c097`, #117/#118 open. [감사·연구](defense-remaster/RESEARCH.md) · [기획 후보](defense-remaster/DESIGN.md) · [경제](defense-remaster/ECONOMY.md) · [UX](defense-remaster/UX.md) · [ART](defense-remaster/ART.md) · [미결 결정](defense-remaster/DECISIONS.md) · [인수](defense-remaster/HANDOFF.md). 기존 4절에서 제안한 work/gpt/DEFENSE-RESEARCH.md 대신 이 폴더의 RESEARCH.md를 사용해 중복 문서를 만들지 않는다. 현 D8 최종 적용 및 실측 이후 다시 감사하고 승인 게이트 충족 전 DR0 완료 처리 금지.
