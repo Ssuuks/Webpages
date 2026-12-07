@@ -88,9 +88,9 @@
 | `deco.js` | 꾸미기(얻는 곳 · 가진 것 · 놓기 · 상점) · 생활 시설 단계 · 만족도 · 이주민 · 축제 · 새벽 지도 · 가게 효과 | `town.place` `town.buy` `town.found` `town.mig` `town.wait` `town.fest` `town.got` `town.joy` | 7-E1(#75) |
 | `send.js` | 파견(보내기 · 돌아오기 · 보상 굴림) | `send` | 7-E2(#76) |
 | `quest.js` | 2회차 현장 의뢰 판정 · 현장 노트 | `quest` | 8-E1(#65) |
-| `lab.js` | 연구소 단계 · 두 갈래 고르기 · 원정 옵션(`opt.lab`) | `lab` | 8-E3(#67) |
+| `lab.js` | 연구소 단계 · 두 갈래 고르기 · 원정 옵션(`opt.lab`) | `lab` | 8-E3(#67) · 8-E4(#82) |
 
-- 판 규칙에 닿은 것은 둘이다: 원정 유물 풀(`opt.dawn` — 8-E2 · 8-E2b)과 연구소(`opt.lab` — 8-E3). 둘 다 `core.js`의 `newEndless`에 선택 필드로 든다.
+- 판 규칙에 닿은 것은 둘이다: 원정 유물 풀(`opt.dawn` — 8-E2 · 8-E2b)과 연구소(`opt.lab` — 8-E3 · 8-E4). 둘 다 `core.js`의 `newEndless`에 선택 필드로 든다.
 - 9-E1(진보스 글 · 엔딩 불꽃)은 `story.js` · `chronicle.js`에 더했다.
 - **2차 지시서가 더하는 것**(새 모듈은 없다): `bond.peekBond` · `village.tapPlaza` · `village.answerCamp` · `village.newsLeft` · `deco.placeOpen` · `deco.decoDot` · `send.sendDot`(7-E4), `store.SCAR_MORE` · `defense.setScarMore` · `fort.mark` · `village.scarMore` · `deco.SCAR_NAMES` · `deco.scarList`(7-E3), `guard.raidNext` · `raidScout` · `recList` · `story.GUARD_REC`(6-E2), `core.dawnPick` · `chronicle.dawnBand`(8-E6), `tools/questmap.mjs` · `tools/questbot.mjs`(8-E5).
 - 가게 효과 · 파견 칸처럼 아래 모듈의 셈에 꾸미기가 닿는 곳은 그 모듈에 한 줄로 넣는다: `mates.pityOf`(무전탑) · `defense.trainCost`(막사) · `bond`의 숙소 덤 · `mates.isAway`(파견 나간 동료는 덱에 못 넣는다).

@@ -26,7 +26,7 @@
 | 7-E4 | 인연 · 알림 이음새. ① 읽기 함수가 저장을 안 바꾸게(`peekBond`) ② 인연 단계 기준을 알린 단계 하나로 ③ 광장 · 모닥불 뒤 바로 알림 ④ 알림 16개 · `newsLeft` ⑤ 잠긴 건물에 꾸미기 칸 없음(`placeOpen`) ⑥ 장 끝 띠에 파견 · 연구소 ⑦ 꾸미기 · 파견 점 — `work/7-E4.md` | 엔진 | — | 완료 | [#79](https://github.com/Ssuuks/Webpages/pull/79) |
 | 7-E3 | 침식 흔적 대상을 생활 시설 · 꾸미기 상점 · 의뢰 게시판으로 넓히기(새 칸 `fort.mark`) — `work/7-E3.md` | 엔진 | 7-E4 | 완료 | [#80](https://github.com/Ssuuks/Webpages/pull/80) |
 | 6-E2 | 방어 값 더 내주기: 다음 행렬까지 남은 레벨(`raidNext`) · 정찰 우두머리 패턴(`raidScout`) · 명부 '수비대' 장(`recList`) — `work/6-E2.md` | 엔진 | 7-E3 | 완료 | [#81](https://github.com/Ssuuks/Webpages/pull/81) |
-| 8-E4 | 연구소 바로잡기: 잠긴 판 밖 몫 · 판 안 목록 · 죽은 키 정리, 128시드로 다시 재고 갈래 사다리 — `work/8-E4.md` | 엔진 | 6-E2 | 대기 | |
+| 8-E4 | 연구소 바로잡기: 잠긴 판 밖 몫 · 판 안 목록 · 죽은 키 정리, 128시드로 다시 재고 갈래 사다리 — `work/8-E4.md` | 엔진 | 6-E2 | 완료 | [#82](https://github.com/Ssuuks/Webpages/pull/82) |
 | 8-E6 | 새벽 드러내기(D2): 유물 3택 가운데 새벽 몫(`dawnPick`) · 보스 처치 새벽 띠(`dawnBand`) — `work/8-E6.md` | 엔진 | 8-E4 | 대기 | |
 | X-E3 | 문서 맞추기: `README.md` 파일 · 시험 목록, `DESIGN.md` 판 → 화면 약속, `STORY.md` 낡은 줄 — `work/X-E3.md` | 엔진 | 8-E6 | 대기 | |
 | 8-E5 | 현장 의뢰 다시 짜기(D6): 배치에서 기회를 세어 의뢰를 정하고, 의뢰를 노리는 봇으로 이룰 수 있는지 본다 — `work/8-E5.md`(Opus 세션을 따로 연다) | 엔진 | — | 대기 | |
@@ -76,7 +76,7 @@
 | 꾸미기 · 생활 시설 · 만족도 | `deco.js`. `DECOS` · `LIFE` · `decoOwned` · `star3` · `placeOpen` · `slotsOf` · `place` · `unplace` · `shopOpen` · `buy` · `lifeInfo` · `SCAR_NAMES` · `scarList` · `joyInfo` · `decoCoins` · `dawnMap` · `decoInfo` · `decoDot` · `syncDeco` · `dayDeco` |
 | 파견 | `send.js`. `SEND` · `sendOpen` · `slotsOf` · `lands` · `sendInfo` · `dispatch` · `roll` · `daySend` · `sendDot`. 그리고 `mates.isAway` |
 | 현장 의뢰 | `quest.js`. `QUEST` · `QUESTS` · `questDone` · `boardShut` · `questInfo` · `notesInfo` · `judgeQuest`. 측정은 `tools/questcheck.mjs` |
-| 연구소 | `lab.js`. `LAB_ROWS` · `labOpen` · `labPicks` · `labInfo` · `choose` · `labOpt` · `labMeta`. 그리고 `roster.LAB` · `LAB_RUN`, `core.labOn` |
+| 연구소 | `lab.js`. `LAB_ROWS` · `labOpen` · `labPicks` · `labInfo` · `choose` · `labOpt` · `labMeta`. 그리고 `roster.LAB`(`trapBy` · `spN`) · `LAB_RUN`, `core.labOn` · `addSpecial` |
 | 동료 · 덱 · 호출 | `mates.js`. `mateOf` · `canLead` · `canSup` · `leadStar` · `supLv` · `pityOf` · `stepUp` · `addSig` · `callOnce` · `callMany` · `buyPack` · `setLead` · `toggleSup` · `resForRun` · `bossSig` · `grantBoss` · `joinByProgress` |
 | 밤 행렬 · 수비대 | `guard.js`. `GUARD` · `CLASSES` · `RAID_KINDS` · `BLUEPRINTS` · `raidInfo` · `raidCycle` · `raidDue` · `raidTop` · `raidNext` · `raidScout` · `recList` · `guardOn` · `hasScout` · `recordSettle`. 막사는 `buyRecruit` · `buyGear` · `hireUnit` · `promoteUnit`, 결과는 `winRaid` · `loseRaid` · `raidRecord` · `healSortie`, 결성 · 지나감은 `syncRaid`. 방어전 표 `raidtable.js`는 도구가 만든다 |
 | 방어 · 시설 · 복구 | `defense.js`. `DEF` · `FACS` · `KITS` · `raidOdds` · `autoCalc` · `autoDefend` · `hireDefend` · `sideReward` · `applyLoss` · `setScarMore` · `scarred`(scar · mark) · `syncDefense` · `takeNews` · `buildFac` · `needRepair` · `repair` · `repairRun` · `raidOpts` · `payCons` · `trainUnit` · `craftKit` · `equipKit` · `raidTwistInfo` · `fortDot` |
