@@ -40,6 +40,7 @@ export const SEMANTIC = {
 /* ---------------- 지역 팔레트 ---------------- */
 export const BIOME = {
   desert: {
+    terrainArt: 'sand-pass',
     sky: ['#2E2350', '#5B3A6E', '#A0517A', '#E8835A', '#FFB86B'],
     sun: '#FFE7A8', hillF: '#8A5272', hillN: '#5E3A5E',
     ground: '#E6B77C', ground2: '#CF9A62', fog: '#F0A877',
