@@ -53,12 +53,43 @@
         ],
         "minSemanticDeltaE76": 75.45
       }
+    },
+    {
+      "name": "forest-far-layer-v01.png",
+      "sha": "83c10cdc77b444de8a4e8ac0c6e27874354fcf58",
+      "kind": "far",
+      "dimensions": [
+        192,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "horizontalEdgeEqual": true,
+      "anchor": "bottom row (y=63), x periodic",
+      "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+    },
+    {
+      "name": "forest-mid-layer-v01.png",
+      "sha": "76e48abf8d1ea3a46e480062252285e42c0d8395",
+      "kind": "mid",
+      "dimensions": [
+        192,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "horizontalEdgeEqual": true,
+      "anchor": "bottom row (y=63), x periodic",
+      "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
     }
   ],
   "remaining": [
-    "far",
-    "mid",
-    "props"
+    "five individual props",
+    "actual horizon scale, parallax seam and mobile gameplay comparison"
   ],
   "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
 }

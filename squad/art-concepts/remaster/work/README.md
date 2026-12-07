@@ -35,10 +35,10 @@
 | [A29](A29.md) | 독침 좀비 기존 후보 검수 | CANDIDATE-DONE ([검수](../batches/A29/manifest.json)) | — |
 | [A30](A30.md) | 거구 좀비 기존 후보 검수 | NO-NEW-ART ([검수](../batches/A30/manifest.json)) | — |
 | [A31](A31.md) | 눈보라 기지 환경 | HOLD · 7개 준비 후보 ([manifest](../batches/A31/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
-| [A32](A32.md) | 도시 환경 | HOLD · 2개 준비 후보 ([manifest](../batches/A32/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
-| [A33](A33.md) | 숲 환경 | HOLD · 2개 준비 후보 ([manifest](../batches/A33/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
-| [A34](A34.md) | 협곡 환경 | HOLD · 2개 준비 후보 ([manifest](../batches/A34/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
-| [A35](A35.md) | 놀이공원 환경 | HOLD · 2개 준비 후보 ([manifest](../batches/A35/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
+| [A32](A32.md) | 도시 환경 | HOLD · 4개 준비 후보 ([manifest](../batches/A32/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
+| [A33](A33.md) | 숲 환경 | HOLD · 4개 준비 후보 ([manifest](../batches/A33/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
+| [A34](A34.md) | 협곡 환경 | HOLD · 4개 준비 후보 ([manifest](../batches/A34/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
+| [A35](A35.md) | 놀이공원 환경 | HOLD · 4개 준비 후보 ([manifest](../batches/A35/manifest.json)); 실제 적용 대기 | X-U5 통과 + X-U7 범위 승인 |
 | [A36](A36.md) | 눈보라 좀비 변형 | HOLD | X-U5 통과 + 10-U3 승인 |
 | [A37](A37.md) | 도시 좀비 변형 | HOLD | X-U5 통과 + 10-U3 승인 |
 | [A38](A38.md) | 숲 좀비 변형 | HOLD | X-U5 통과 + 10-U3 승인 |

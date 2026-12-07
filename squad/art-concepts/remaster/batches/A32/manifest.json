@@ -53,12 +53,43 @@
         ],
         "minSemanticDeltaE76": 47.02
       }
+    },
+    {
+      "name": "city-far-layer-v01.png",
+      "sha": "4e2b7a02fdeba474db7bbb9f68f70ebc4a79e4d0",
+      "kind": "far",
+      "dimensions": [
+        192,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "horizontalEdgeEqual": true,
+      "anchor": "bottom row (y=63), x periodic",
+      "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+    },
+    {
+      "name": "city-mid-layer-v01.png",
+      "sha": "225e8630962907dcdb2f46a3cba3d6f883b890f4",
+      "kind": "mid",
+      "dimensions": [
+        192,
+        64
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "horizontalEdgeEqual": true,
+      "anchor": "bottom row (y=63), x periodic",
+      "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
     }
   ],
   "remaining": [
-    "far",
-    "mid",
-    "props"
+    "five individual props",
+    "actual horizon scale, parallax seam and mobile gameplay comparison"
   ],
   "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
 }
