@@ -7,7 +7,9 @@ import { HEROES, AMMO, LEAD_IDS, MATES } from './roster.js';
 import { heroLvOf, UPGRADES, prog, maxCycle } from './store.js';
 import { BUILDINGS, TOWN_STAGES, townPopInfo, townStageInfo, townDay, townDots, anyDot, nextStage, upgState, rescueOf, rescueTarget, dayPhase } from './town.js';
 import { hurtN } from './guard.js';
-import { BOND, campInfo, plazaInfo } from './bond.js';
+import { campInfo, plazaInfo } from './bond.js';
+import { decoDot } from './deco.js';
+import { sendDot } from './send.js';
 import { labOpen } from './lab.js';
 import { notesInfo, questInfo, QUEST } from './quest.js';
 import { boardOpen, BOARD_LOCK, LAB_LOCK } from './fieldview.js';
@@ -101,17 +103,22 @@ export function rescueLine(d, cycle, L) {
   return `구조 ${got}/${R}${more}`;
 }
 
-export function createTownView({ root, host, onOpen, onVisit, onCamp }) {
+export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClose }) {
   const world = createTownWorld({ host, onOpen, onVisit: speak });
   world.setButtons(FACILITIES);
   const firstReturn = root.querySelector('#townFirstReturn');
   const news = root.querySelector('#townNews');
   const newsText = root.querySelector('#townNewsText');
   const visitList = root.querySelector('#townVisitList');
+  const newsClose = root.querySelector('#townNewsClose');
+  const newsCount = document.createElement('small');
+  newsCount.className = 'town-news-count';
+  newsText.after(newsCount);
   let visits = [], visitKey = '';
-  root.querySelector('#townNewsClose').addEventListener('click', () => {
+  newsClose.addEventListener('click', () => {
     news.hidden = true;
-    root.querySelector('#btnPlay').focus({ preventScroll: true });
+    if (onNewsClose?.()) newsClose.focus({ preventScroll: true });
+    else root.querySelector('#btnPlay').focus({ preventScroll: true });
   });
   const panels = [
     { toggle: root.querySelector('#btnFacilities'), body: root.querySelector('#townFacilities'), close: root.querySelector('#townFacilitiesClose') },
@@ -180,21 +187,22 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp }) {
     const reply = visit.tapped ? visit : onVisit(id);
     if (!visit.tapped && !reply.ok) return;
     const line = reply.line || '오늘 이야기를 나눴어요.';
-    const reward = visit.tapped ? '' : `\n인연 +${BOND.plaza}`;
+    const reward = !visit.tapped && reply.gain > 0 ? `\n인연 +${reply.gain}` : '';
     world.sayVisitor(id, `${MATES[id].name}\n${line}${reward}`);
   }
   function renderVisits(who) {
     visits = who.map((visit) => ({ ...visit, location: BUILDINGS.find((b) => b.id === visit.spot)?.name || '광장' }));
-    const key = visits.map(({ id, spot }) => `${id}:${spot}`).join();
+    const key = visits.map(({ id, spot, tapped }) => `${id}:${spot}:${!!tapped}`).join();
     if (key === visitKey) return;
     visitKey = key;
     visitList.replaceChildren();
     visitList.hidden = !visits.length;
-    for (const { id, location } of visits) {
+    for (const { id, location, tapped } of visits) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = `${MATES[id].name} · ${location}`;
-      button.setAttribute('aria-label', `마을에서 ${MATES[id].name} 찾기 · ${location}`);
+      button.textContent = `${MATES[id].name} · ${location}${tapped ? ' · 대화 완료' : ''}`;
+      button.classList.toggle('tapped', !!tapped);
+      button.setAttribute('aria-label', `마을에서 ${MATES[id].name} 찾기 · ${location}${tapped ? ' · 대화 다시 보기' : ' · 이야기하기'}`);
       button.addEventListener('click', () => {
         selectPanel(null);
         if (overview.getAttribute('aria-pressed') === 'true') setOverview(false);
@@ -250,6 +258,12 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp }) {
       else el.removeAttribute('aria-current');
     });
     const dots = townDots(d, flags);
+    dots.radio = !!(dots.radio || (flags.petOpen && sendDot(d)));
+    const hasDecor = decoDot(d);
+    root.querySelector('#btnTownDecor').classList.toggle('novel', hasDecor);
+    root.querySelector('#btnTownMenu').classList.toggle('novel', hasDecor);
+    root.querySelector('#btnTownMenu').setAttribute('aria-label', hasDecor ? '메뉴 · 놓을 꾸미기가 있어요' : '메뉴');
+    root.querySelector('#btnFacilities').classList.toggle('novel', anyDot(dots));
     guard.disabled = !flags.guardOpen;
     guard.title = flags.guardOpen ? '수비대 막사' : '첫 밤 행렬에 열려요';
     const lockedById = {
@@ -306,7 +320,12 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp }) {
     render,
     dotsOf: (d, flags) => townDots(d, flags),
     showFirstReturn() { firstReturn.hidden = false; },
-    showNews(text) { news.hidden = false; newsText.textContent = text; },
+    showNews(text, remaining = 0) {
+      news.hidden = false; newsText.textContent = text;
+      newsCount.hidden = remaining <= 0;
+      newsCount.textContent = remaining > 0 ? `알림 ${remaining}개 더` : '';
+      newsClose.setAttribute('aria-label', remaining > 0 ? '다음 마을 소식' : '마을 소식 닫기');
+    },
     setActive(on) {
       if (!on) {
         selectPanel(null);
