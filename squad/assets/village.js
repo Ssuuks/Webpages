@@ -1,12 +1,23 @@
 /* 마을의 하루(ENGINE.md 2절) — main.js가 부르는 곳은 여기 하나다. 셈은 하지 않고 셈 모듈을 차례로 부른다.
    돌려주는 것은 늘 { news: [...] } — 마을에서 보여 줄 알림은 d.town.news(최근 16개)에도 쌓는다. 화면 글은 newsText. */
 import { syncBond, sortieBond, raidBond, initCamp, tapPlaza as bondTap, answerCamp as bondAnswer, newsText as bondText } from './bond.js';
-import { judgeQuest, newsText as questText } from './quest.js';
+import { QUEST, judgeQuest, newsText as questText } from './quest.js';
 import { labOpt, labMeta, newsText as labText } from './lab.js';
-import { syncDeco, dayDeco, decoCoins, newsText as decoText } from './deco.js';
+import { syncDeco, dayDeco, decoCoins, shopOpen, lifeInfo, newsText as decoText } from './deco.js';
 import { daySend, newsText as sendText } from './send.js';
+import { setScarMore } from './defense.js';
+import { maxCycle } from './store.js';
 
 export const NEWS_MAX = 16;   // 마을 알림 보관 수(ENGINE.md 2절)
+/* 7-E3 침식 대상(방어 시설 밖): 열린 것만 — 꾸미기 상점(1회차 엔딩 뒤) · 의뢰 게시판(2회차) · 생활 시설(1단계 이상) */
+export function scarMore(d) {
+  return [
+    ...(shopOpen(d) ? ['shop'] : []),
+    ...(maxCycle(d) >= QUEST.cycle ? ['quests'] : []),
+    ...lifeInfo(d).filter((x) => x.lv > 0).map((x) => x.id),
+  ];
+}
+setScarMore(scarMore);
 const keep = (d, list) => {
   if (!list.length) return;
   const t = d.town;

@@ -329,15 +329,19 @@ function fixRaid(r) {
   };
 }
 
-/* 방어 시설 · 지면(단계 6): 아는 시설만 · 단계 1~3, 흔적은 지은 시설만(겹치지 않게), 잠든 주민 0 이상 정수 — 더 새 탭이 더한 칸은 그대로 */
+/* 방어 시설 · 지면(단계 6): 아는 시설만 · 단계 1~3, fort.scar는 지은 시설만(겹치지 않게), fort.mark는 SCAR_MORE만(중복 없이), 잠든 주민 0 이상 정수 — 더 새 탭이 더한 칸은 그대로 */
 export const FORT_IDS = ['barricade', 'tower', 'lamp', 'bell', 'magazine', 'infirmary'];
+/* 7-E3: 방어 시설 밖 침식 대상(fort.mark) — 꾸미기 상점 · 의뢰 게시판 · 생활 시설(deco.LIFE id와 같다 — 시험이 본다) */
+export const SCAR_MORE = ['shop', 'quests', 'diner', 'ice', 'works', 'tea', 'spa', 'gift'];
 function fixFort(f) {
   const o = f && typeof f === 'object' && !Array.isArray(f) ? f : {};
   const fac = {}, fixed = {};
   if (o.fac && typeof o.fac === 'object') for (const id of FORT_IDS) { const v = clampInt(o.fac[id], 0, 3); if (v) fac[id] = v; }
-  if (o.fixed && typeof o.fixed === 'object') for (const id of FORT_IDS) if (o.fixed[id]) fixed[id] = 1;
+  if (o.fixed && typeof o.fixed === 'object') for (const id of [...FORT_IDS, ...SCAR_MORE]) if (o.fixed[id]) fixed[id] = 1;
   const scar = (Array.isArray(o.scar) ? o.scar : []).filter((id, i, l) => fac[id] && l.indexOf(id) === i);
   const out = { ...o, fac, scar, sleep: Math.max(0, Math.floor(num(o.sleep))), fixed };
+  const mark = (Array.isArray(o.mark) ? o.mark : []).filter((id, i, l) => SCAR_MORE.includes(id) && l.indexOf(id) === i);
+  if (mark.length) out.mark = mark; else delete out.mark;
   if (o.gift) out.gift = 1; else delete out.gift;
   return out;
 }

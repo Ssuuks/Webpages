@@ -92,7 +92,7 @@
 
 - 판 규칙에 닿은 것은 둘이다: 원정 유물 풀(`opt.dawn` — 8-E2 · 8-E2b)과 연구소(`opt.lab` — 8-E3). 둘 다 `core.js`의 `newEndless`에 선택 필드로 든다.
 - 9-E1(진보스 글 · 엔딩 불꽃)은 `story.js` · `chronicle.js`에 더했다.
-- **2차 지시서가 더하는 것**(새 모듈은 없다): `bond.peekBond` · `village.tapPlaza` · `village.answerCamp` · `village.newsLeft` · `deco.placeOpen` · `deco.decoDot` · `send.sendDot`(7-E4), `defense`의 `fort.mark` · `village.scarMore` · `deco.scarList`(7-E3), `guard.raidNext` · `raidScout` · `recList`(6-E2), `core.dawnPick` · `chronicle.dawnBand`(8-E6), `tools/questmap.mjs` · `tools/questbot.mjs`(8-E5).
+- **2차 지시서가 더하는 것**(새 모듈은 없다): `bond.peekBond` · `village.tapPlaza` · `village.answerCamp` · `village.newsLeft` · `deco.placeOpen` · `deco.decoDot` · `send.sendDot`(7-E4), `store.SCAR_MORE` · `defense.setScarMore` · `fort.mark` · `village.scarMore` · `deco.SCAR_NAMES` · `deco.scarList`(7-E3), `guard.raidNext` · `raidScout` · `recList`(6-E2), `core.dawnPick` · `chronicle.dawnBand`(8-E6), `tools/questmap.mjs` · `tools/questbot.mjs`(8-E5).
 - 가게 효과 · 파견 칸처럼 아래 모듈의 셈에 꾸미기가 닿는 곳은 그 모듈에 한 줄로 넣는다: `mates.pityOf`(무전탑) · `defense.trainCost`(막사) · `bond`의 숙소 덤 · `mates.isAway`(파견 나간 동료는 덱에 못 넣는다).
 
 ## 4. 공통 꼴
@@ -127,7 +127,7 @@
 | ★ 알린 것 | `town.got { 꾸미기id: 1 }`(알린 꾸미기) · `town.joy`(알린 만족도 단계) — **없을 수 있다**: 없으면 처음 한 번 지금 것으로 조용히 채운다(옛 저장에서 알림이 쏟아지지 않게) | 없음 | `fixTown` · `deco.syncDeco` | deco |
 | ★ 모닥불 | `town.camp`(첫 해금 기준일, 이후 마지막 답한 날) | −1 | `fixTown` · `bond.initCamp` | bond · village |
 | 수비대 | `guard`(첫 경보 전 `null`) · `raid` · `fort` | — | `fixGuard` · `fixRaid` · `fixFort` | guard · defense |
-| ☆ 침식 흔적(방어 시설 밖) | `fort.mark: [id]` — 생활 시설 · `shop` · `quests`. **없을 수 있다**(비면 지운다) · `fort.fixed`가 그 id도 받는다 | 없음 | `fixFort` | defense — 7-E3 |
+| 침식 흔적(방어 시설 밖) | `fort.mark: [id]` — `shop` · `quests` · 생활 시설 id. **없을 수 있다**(비면 지운다) · `fort.fixed`가 `SCAR_MORE` id도 받는다 | 없음 | `fixFort` | defense — 7-E3 |
 | ★ 인연 | `bond { 동료id: { p 점수, s 본 단계, t 광장을 누른 날, q 들은 모닥불 수 } }` | `{}` | `fixBond` | bond |
 | ★ 파견 | `send: [{ id 동료, to 지역 0~5, back 돌아오는 날, at 보낸 날 }]` | `[]` | `fixSend` | send |
 | ★ 현장 의뢰 | `quest { L: 1 }`(2회차에서 이룬 레벨) | `{}` | `fixQuest` | quest |
@@ -168,7 +168,7 @@
 | 엔딩 불꽃 · 경기장 한 줄 | `chronicle.linesOf(sc, d)`(불꽃 줄을 바꿔 넣는다 — `fireLine(d)`) · `chronicle.arenaLine(cycle, L, tag)` → `{ name, text }` | — | 9-E1 |
 | 마을 알림 남은 수 · 건물 점 | `village.newsLeft(d)` · `deco.decoDot(d)` · `send.sendDot(d)` | — | 7-E4 |
 | 꾸미기 칸이 열렸나 | `deco.placeOpen(d, bid)`(잠긴 건물은 칸 0) | — | 7-E4 |
-| ☆ 침식 흔적 목록 | `deco.scarList(d)` → `[{ id, name, fac }]` | `defense.repair(d)`(방어 시설 흔적부터) | 7-E3 |
+| 침식 흔적 목록 | `deco.scarList(d)` → `[{ id, name, fac }]` | `defense.repair(d)`(방어 시설 흔적부터) | 7-E3 |
 | ☆ 다음 밤 행렬 · 정찰 · 수비대 장 | `guard.raidNext(d)` → `{ c, k, L, left, name } \| null` · `guard.raidScout(d, c, k)` → `{ on, pats: [{ k, name, up }] }` · `guard.recList(d)` → `[{ L, k, name, got }]` + `story.GUARD_REC` | — | 6-E2 |
 | ☆ 새벽 몫 · 새벽 띠 | `core.dawnPick(s, offer)` → id \| '' · `chronicle.dawnBand(seg)` → `{ biome, text }` | — | 8-E6 |
 
@@ -185,7 +185,7 @@
 | ★ `quest.mjs` | 현장 의뢰(봇 표본 셋) | 8-E1 · ☆ 8-E5(표 전체 기준 · 의도 봇 표본) |
 | ★ `lab.mjs` | 원정 유물 풀 한 칸 보장 · 연구소(옵션 없음 = 지문 그대로 포함) | 8-E2 · 8-E2b · 8-E3 · ☆ 8-E4 · 8-E6 |
 | ★ `finale.mjs` | 진보스 띠 글 · 패턴 띠 · 엔딩 불꽃 · 경기장 한 줄 | 9-E1 |
-| ☆ `scar.mjs` | (새로) 방어 시설 밖 침식 흔적 · 복구 · 멈춘 서비스 | 7-E3 |
+| `scar.mjs` | 방어 시설 밖 침식 흔적 · 복구 · 멈춘 서비스 | 7-E3 |
 | ☆ `guard2.mjs` | (새로) 다음 행렬 · 정찰 패턴 · 수비대 장 | 6-E2 |
 
 - 새 기능의 시험은 **새 파일**에 넣는다(`AGENTS.md` 2절 — 있는 시험 파일은 테스트 역할의 것이다). 있는 시험의 기대값은 엔진이 바꾼 셈 때문에 달라질 때만 고친다(지시서가 그 줄을 말한 것만).
