@@ -1,0 +1,604 @@
+{
+  "scope": "10-U1 metadata mapping; not runtime adoption",
+  "rows": [
+    {
+      "id": "A16",
+      "target": "desert near hills",
+      "manifest": "squad/art-concepts/remaster/batches/A16/manifest.json",
+      "manifestSha": "77899156f5e3ff3878ea8da61a21a0a79a720eff",
+      "files": [
+        {
+          "name": "sand-pass-mid-ridge-v01.png",
+          "sha": "e7a6de69b66615ed7716a4abfbe08e5ba5a57e7d",
+          "dimensions": [
+            384,
+            128
+          ]
+        }
+      ],
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/mid-ridge-strip-left-crop-v04.png",
+        "sha": "4e7b534e51b15d59f9751c6526764cb81758083d"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged."
+    },
+    {
+      "id": "A17",
+      "target": "desert road",
+      "manifest": "squad/art-concepts/remaster/batches/A17/manifest.json",
+      "manifestSha": "1b4223e9980cba6b6ef5c9905860af8826c13e1c",
+      "files": [
+        {
+          "name": "sand-pass-road-tile-v01.png",
+          "sha": "166713f7c9fe585e320df86b477e450a540c63fa",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "name": "sand-pass-road-repeat-v01.png",
+          "sha": "f61a5f79fcc60c587f8027e6fc0273c7cd1e4537",
+          "dimensions": [
+            64,
+            64
+          ]
+        }
+      ],
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-road-repeat-test-v03.png",
+        "sha": "44e383603bdd75696887c0be5f6ed8336f4a2bb7"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged."
+    },
+    {
+      "id": "A18",
+      "target": "desert ground",
+      "manifest": "squad/art-concepts/remaster/batches/A18/manifest.json",
+      "manifestSha": "d8ecad343f79276f73769c1349b852a3348ca5ec",
+      "files": [
+        {
+          "name": "sand-pass-sand-tile-v01.png",
+          "sha": "05a06e65c84c35235c1f54e2a043a7abd17e0577",
+          "dimensions": [
+            16,
+            16
+          ]
+        },
+        {
+          "name": "sand-pass-sand-repeat-v01.png",
+          "sha": "7fc258012b6d58cd3de4a424e6a8397c6245d6c6",
+          "dimensions": [
+            64,
+            64
+          ]
+        }
+      ],
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-sand-repeat-test-v03.png",
+        "sha": "960bea0e97a73f1d03564d2017fa5dac67e12ef1"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged."
+    },
+    {
+      "id": "A19",
+      "target": "desert props: cactus rock barrel sign bush",
+      "manifest": "squad/art-concepts/remaster/batches/A19/manifest.json",
+      "manifestSha": "3991dc79a0962e15b7bfc45d1cc4f5fb0a9a328f",
+      "files": [
+        {
+          "kind": "cactus",
+          "source": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/cactus-crop-v04.png",
+          "sourceSha": "1836f64a6df059bf5ad70f9436d72e40af0aa20a",
+          "name": "cactus-64-v01.png",
+          "sha": "37b11d67aee8adca5d17c083166d30f6710300ef",
+          "bounds": [
+            8,
+            4,
+            55,
+            59
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "cell": [
+            64,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ]
+        },
+        {
+          "kind": "rock",
+          "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/rock-pile-crop-alpha-candidate-v03.png",
+          "sourceSha": "d815dda81175bfaac36ebe81f9e06e174254f048",
+          "name": "rock-64-v01.png",
+          "sha": "891e8dc5c5a03296d7b7781ea9a365b58bb1e24c",
+          "bounds": [
+            4,
+            37,
+            59,
+            59
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "cell": [
+            64,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ]
+        },
+        {
+          "kind": "barrel",
+          "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/barrel-crop-alpha-candidate-v03.png",
+          "sourceSha": "a6aeb0cdeafb282374f78c1bb3b53912b37c058c",
+          "name": "barrel-64-v01.png",
+          "sha": "71be96ed3e8361578f9152e9d6e89e0a6c49f755",
+          "bounds": [
+            9,
+            4,
+            54,
+            59
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "cell": [
+            64,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ]
+        },
+        {
+          "kind": "sign",
+          "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/sign-crop-alpha-candidate-v03.png",
+          "sourceSha": "dd5613e25dfdba3d1d24a2f43578ae42bcbbd448",
+          "name": "sign-64-v01.png",
+          "sha": "a49552cd45279be288135b4e21566b411b2ed21f",
+          "bounds": [
+            15,
+            4,
+            48,
+            59
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "cell": [
+            64,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ]
+        },
+        {
+          "kind": "bush",
+          "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/dry-grass-crop-alpha-candidate-v03.png",
+          "sourceSha": "3577f5d81f39b3d1f894afac6c7c25858f0e1f7e",
+          "name": "bush-64-v01.png",
+          "sha": "90690bea2c86756db825ccce7b7020c4c8d72f84",
+          "bounds": [
+            4,
+            30,
+            58,
+            59
+          ],
+          "anchor": [
+            32,
+            59
+          ],
+          "cell": [
+            64,
+            64
+          ],
+          "alpha": [
+            0,
+            255
+          ]
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Actual renderer world-size and gameplay/obstacle differentiation remain separate UX gate."
+    },
+    {
+      "id": "A20",
+      "target": "soldier",
+      "manifest": "squad/art-concepts/remaster/batches/A20/manifest.json",
+      "manifestSha": "69be23b0bd87be68c729485b175d8c8e0c96ed8c",
+      "cell": [
+        14,
+        14
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "frames": 6,
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-source-v01.png",
+        "sha": "66c813dc1e0e4cc7aaee39e4a0935e9d9cd88767",
+        "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+      },
+      "selected": [
+        {
+          "scale": 1,
+          "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-size-test-14x14-v01.png",
+          "sha": "d607cbbda7cbe0bfd2e5cd73c701bf886bf88691"
+        },
+        {
+          "scale": 2,
+          "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-density2x-test-v01.png",
+          "sha": "c6392d786418b6429561356775da8c98b3881074"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+    },
+    {
+      "id": "A21",
+      "target": "sq10",
+      "manifest": "squad/art-concepts/remaster/batches/A21/manifest.json",
+      "manifestSha": "f06c12babeb74a2e31afe9400bba3e1e2bac5ce2",
+      "cell": [
+        18,
+        18
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "frames": 6,
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-source-v01.png",
+        "sha": "8a4510c50e5ce82143e285f78dd0ab63e563d5dd",
+        "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+      },
+      "selected": [
+        {
+          "scale": 1,
+          "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-size-test-18x18-v01.png",
+          "sha": "b470040cf4e803b12511d61746ddbb6040c7780e"
+        },
+        {
+          "scale": 2,
+          "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-density2x-test-v01.png",
+          "sha": "bfd476e3f12131a030ee8e75973d464531223bc4"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+    },
+    {
+      "id": "A22",
+      "target": "sq100",
+      "manifest": "squad/art-concepts/remaster/batches/A22/manifest.json",
+      "manifestSha": "7faf82eaa668ea410d039ae5ac10619555b5c941",
+      "cell": [
+        22,
+        22
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "frames": 6,
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-source-v01.png",
+        "sha": "eccd003dfd53a59258b51acf3d36d6c832d9ed81",
+        "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+      },
+      "selected": [
+        {
+          "scale": 1,
+          "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-size-test-v01.png",
+          "sha": "59f952047d2f0d684b15d521d212080e5380cfa1"
+        },
+        {
+          "scale": 2,
+          "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-density2x-test-v01.png",
+          "sha": "075b944dca7d66f5728d366b61f645b882383e8b"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+    },
+    {
+      "id": "A23",
+      "target": "sq1000",
+      "manifest": "squad/art-concepts/remaster/batches/A23/manifest.json",
+      "manifestSha": "39dae6e380225c54e0a57fb89b432f261fb1ec10",
+      "cell": [
+        30,
+        22
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "frames": 6,
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-source-v01.png",
+        "sha": "d3bd7bc930b5eedfef4363a750e1014ab5cdc09d",
+        "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+      },
+      "selected": [
+        {
+          "scale": 1,
+          "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-size-test-v01.png",
+          "sha": "9076bf921ea4921d31349bc9896151e61fde8bbc"
+        },
+        {
+          "scale": 2,
+          "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-density2x-test-v01.png",
+          "sha": "3cf065617fe91a679dfd76c99025629a53ce4f13"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+    },
+    {
+      "id": "A24",
+      "target": "medic",
+      "manifest": "squad/art-concepts/remaster/batches/A24/manifest.json",
+      "manifestSha": "2405a5c1ce3ffed8ca87e4db87df833610e241fa",
+      "cell": [
+        14,
+        14
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "frames": 6,
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/allies/medic/medic-source-v01.png",
+        "sha": "5f9ecb129092ad6e768176de64a32556cdeaa7e5",
+        "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+      },
+      "selected": [
+        {
+          "scale": 1,
+          "path": "squad/art-concepts/remaster/v13/allies/medic/medic-size-test-v01.png",
+          "sha": "ba65724ac8ebeffa748e9ab07c5061d4a2a8d6cb"
+        },
+        {
+          "scale": 2,
+          "path": "squad/art-concepts/remaster/v13/allies/medic/medic-density2x-test-v01.png",
+          "sha": "2a6de9f7c42844e3c542095680747306532ad5be"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+    },
+    {
+      "id": "A25",
+      "target": "sniper",
+      "manifest": "squad/art-concepts/remaster/batches/A25/manifest.json",
+      "manifestSha": "da8d29f82c5e7a3e50872f0e18cb9a8ab1e15578",
+      "cell": [
+        14,
+        14
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "frames": 6,
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-source-v01.png",
+        "sha": "33b1b25a6c9fbd3f2ba4b6ab2a5a77e64090ae0d",
+        "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+      },
+      "selected": [
+        {
+          "scale": 1,
+          "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-size-test-v01.png",
+          "sha": "81393625ccc3589c3c36241cf260e700f83178fb"
+        },
+        {
+          "scale": 2,
+          "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-density2x-test-v01.png",
+          "sha": "cbaf32d76da0d374fbae54fa28ad901ff6180680"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+    },
+    {
+      "id": "A26",
+      "target": "captive_medic",
+      "manifest": "squad/art-concepts/remaster/batches/A26/manifest.json",
+      "manifestSha": "5d68fe07c5e1eb984b86e7ec722381777e0d9118",
+      "cell": [
+        14,
+        15
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "frames": 3,
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-source-v01.png",
+        "sha": "1da20434fc7cdaa6c0d1a58cf5df13d1f00b3ba2",
+        "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+      },
+      "selected": [
+        {
+          "scale": 1,
+          "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-1x-test-v01.png",
+          "sha": "bee1ff5f06f172505f6c63447ab5ea813046f4a3"
+        },
+        {
+          "scale": 2,
+          "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-2x-test-v01.png",
+          "sha": "e49c4aa272681e6506669b675b2d7ab761e79d17"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+    },
+    {
+      "id": "A27",
+      "target": "grunt",
+      "manifest": "squad/art-concepts/remaster/batches/A27/manifest.json",
+      "manifestSha": "65e84c903b9056c352714803ed7fb24518403266",
+      "cell": [
+        14,
+        15
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "frames": 6,
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-source-v01.png",
+        "sha": "1b975b532b2ca823070963b4be2ebb06edaf29df",
+        "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+      },
+      "selected": [
+        {
+          "scale": 1,
+          "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-size-test-14x15-v01.png",
+          "sha": "4454deffcee3ea2a2bbf7c8475c70db46df4879c"
+        },
+        {
+          "scale": 2,
+          "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+          "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+    },
+    {
+      "id": "A28",
+      "target": "runner",
+      "manifest": "squad/art-concepts/remaster/batches/A28/manifest.json",
+      "manifestSha": "7793b3f15a1ec900c98ce98d910af3157ae5d14a",
+      "cell": [
+        14,
+        15
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "frames": 6,
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-source-v01.png",
+        "sha": "5a346c6261e5b8d955ff95c10a6b2c0cc939371f",
+        "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+      },
+      "selected": [
+        {
+          "scale": 1,
+          "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-size-test-v01.png",
+          "sha": "2e8b957e56151741c678206af93c7b47dbae5b19"
+        },
+        {
+          "scale": 2,
+          "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+          "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+    },
+    {
+      "id": "A29",
+      "target": "spit",
+      "manifest": "squad/art-concepts/remaster/batches/A29/manifest.json",
+      "manifestSha": "1704573e0f3b4bf8c6036dc2ee67a11f6d0afc82",
+      "cell": [
+        28,
+        30
+      ],
+      "logical": [
+        12,
+        13
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "frames": [
+        "0",
+        "1",
+        "2",
+        "3 prefire",
+        "4 fire (projectile removed)",
+        null
+      ],
+      "files": [
+        {
+          "name": "spit-5f-projectile-separated-v01.png",
+          "sha": "999f80798794e3838202aed0be8ab29f82bb5569",
+          "dimensions": [
+            84,
+            60
+          ]
+        }
+      ],
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/enemies/spit/spit-density2x-test-v01.png",
+        "sha": "17314b56eeae2695835c6172922fda1a1b1ddb81"
+      },
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Actual runtime projectile/telegraph timing and LOD not tested."
+    },
+    {
+      "id": "A30",
+      "target": "brute",
+      "manifest": "squad/art-concepts/remaster/batches/A30/manifest.json",
+      "manifestSha": "8e465e6ae3c9624c830fc119309e9791c0bed53b",
+      "cell": [
+        30,
+        33
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "source": {
+        "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-source-v01.png",
+        "sha": "e844feba2caf32aa029a9f147c8365b28efb81e3",
+        "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+      },
+      "selected": [
+        {
+          "scale": 1,
+          "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-size-test-v01.png",
+          "sha": "7de76fd24bdc779b14bfdaaa1e7443584bc3b04b"
+        },
+        {
+          "scale": 2,
+          "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+          "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+        }
+      ],
+      "decision": "existing runtime retained; candidate conversion/validation pending",
+      "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+    }
+  ]
+}
