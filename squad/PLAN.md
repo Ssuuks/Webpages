@@ -28,7 +28,7 @@
 | 6-E2 | 방어 값 더 내주기: 다음 행렬까지 남은 레벨(`raidNext`) · 정찰 우두머리 패턴(`raidScout`) · 명부 '수비대' 장(`recList`) — `work/6-E2.md` | 엔진 | 7-E3 | 완료 | [#81](https://github.com/Ssuuks/Webpages/pull/81) |
 | 8-E4 | 연구소 바로잡기: 잠긴 판 밖 몫 · 판 안 목록 · 죽은 키 정리, 128시드로 다시 재고 갈래 사다리 — `work/8-E4.md` | 엔진 | 6-E2 | 완료 | [#82](https://github.com/Ssuuks/Webpages/pull/82) |
 | 8-E6 | 새벽 드러내기(D2): 유물 3택 가운데 새벽 몫(`dawnPick`) · 보스 처치 새벽 띠(`dawnBand`) — `work/8-E6.md` | 엔진 | 8-E4 | 완료 | [#85](https://github.com/Ssuuks/Webpages/pull/85) |
-| X-E3 | 문서 맞추기: `README.md` 파일 · 시험 목록, `DESIGN.md` 판 → 화면 약속, `STORY.md` 낡은 줄 — `work/X-E3.md` | 엔진 | 8-E6 | 대기 | |
+| X-E3 | 문서 맞추기: `README.md` 파일 · 시험 목록, `DESIGN.md` 판 → 화면 약속, `STORY.md` 낡은 줄 — `work/X-E3.md` | 엔진 | 8-E6 | 완료 | [#86](https://github.com/Ssuuks/Webpages/pull/86) |
 | 8-E5 | 현장 의뢰 다시 짜기(D6): 배치에서 기회를 세어 의뢰를 정하고, 의뢰를 노리는 봇으로 이룰 수 있는지 본다 — `work/8-E5.md`(Opus 세션을 따로 연다) | 엔진 | — | 대기 | |
 | 9-E2 | 올 별3 동료 특별 장면(D1 — 글이 드는 일이라 D1이 정해진 뒤 지시서부터) | 엔진 | D1 | 제안 | |
 | X-E4 | 2차 끝 점검: 남은 [초안] 수치 재기(`STORY.md` 16절) · 지시서 사이 틈 다시 보기 | 엔진 | 8-E5, X-E3 | 제안 | |
