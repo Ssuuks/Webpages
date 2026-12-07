@@ -18,10 +18,10 @@
 | [A12](A12.md) | 스프라이트 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
 | [A13](A13.md) | 뉴트 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
 | [A14](A14.md) | 퍼피 전투 애니메이션 | AFTER-PILOT | A08 걷기 파일럿 통과 |
-| [A15](A15.md) | 모래 고개 원경 | READY | — |
-| [A16](A16.md) | 모래 고개 중경 | READY | — |
-| [A17](A17.md) | 모래 고개 도로 | READY | — |
-| [A18](A18.md) | 모래 고개 지면 | READY | — |
+| [A15](A15.md) | 모래 고개 원경 | CANDIDATE-DONE ([후보](../batches/A15/manifest.json); X-U5 검증 대기) | — |
+| [A16](A16.md) | 모래 고개 중경 | CANDIDATE-DONE ([후보](../batches/A16/manifest.json); X-U5 검증 대기) | — |
+| [A17](A17.md) | 모래 고개 도로 | CANDIDATE-DONE ([후보](../batches/A17/manifest.json); X-U5 검증 대기) | — |
+| [A18](A18.md) | 모래 고개 지면 | CANDIDATE-DONE ([후보](../batches/A18/manifest.json); X-U5 검증 대기) | — |
 | [A19](A19.md) | 모래 고개 기존 소품 | REVIEW | — |
 | [A20](A20.md) | 일반병 기존 후보 검수 | REVIEW | — |
 | [A21](A21.md) | 분대장 기존 후보 검수 | REVIEW | — |

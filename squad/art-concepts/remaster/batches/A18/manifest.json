@@ -1,0 +1,35 @@
+{
+  "id": "A18",
+  "date": "2026-12-07",
+  "status": "CANDIDATE-DONE",
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-sand-repeat-test-v03.png",
+    "sha": "960bea0e97a73f1d03564d2017fa5dac67e12ef1"
+  },
+  "files": [
+    {
+      "name": "sand-pass-sand-tile-v01.png",
+      "sha": "05a06e65c84c35235c1f54e2a043a7abd17e0577",
+      "dimensions": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "sand-pass-sand-repeat-v01.png",
+      "sha": "7fc258012b6d58cd3de4a424e6a8397c6245d6c6",
+      "dimensions": [
+        64,
+        64
+      ]
+    }
+  ],
+  "method": "Reuse existing 16×16 sand texture; opposite edge pixel averaging and 4×4 repeat preview.",
+  "checks": {
+    "oppositeEdgesEqual": true,
+    "meanLstar": 73.59356076850759,
+    "visual": "Dry sand texture, no road or decoration; repeat preview visually inspected."
+  },
+  "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged.",
+  "runtimeAdoption": false
+}
