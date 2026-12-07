@@ -1,0 +1,64 @@
+{
+  "id": "A34",
+  "region": "lava",
+  "date": "2026-12-07",
+  "status": "PARTIAL-HOLD",
+  "runtimeAdoption": false,
+  "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset.",
+  "source": {
+    "path": "squad/assets/pix/biomes.js",
+    "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+  },
+  "files": [
+    {
+      "name": "lava-road-tile-v01.png",
+      "sha": "a79823ef1d0adac928b6916094ca10996be94b24",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "road",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          35.34,
+          38.6,
+          41.18
+        ],
+        "minSemanticDeltaE76": 47.02
+      }
+    },
+    {
+      "name": "lava-ground-tile-v01.png",
+      "sha": "140e2e8670a04eed3b8142b375d2046da9d96d66",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "ground",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          17.61,
+          21.11,
+          24.92
+        ],
+        "minSemanticDeltaE76": 48.25
+      }
+    }
+  ],
+  "remaining": [
+    "far",
+    "mid",
+    "props"
+  ],
+  "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
+}

@@ -1,0 +1,64 @@
+{
+  "id": "A33",
+  "region": "forest",
+  "date": "2026-12-07",
+  "status": "PARTIAL-HOLD",
+  "runtimeAdoption": false,
+  "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset.",
+  "source": {
+    "path": "squad/assets/pix/biomes.js",
+    "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+  },
+  "files": [
+    {
+      "name": "forest-road-tile-v01.png",
+      "sha": "5c224d92ecbc59a5bccbb9c375cad863d286fb54",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "road",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          30.32,
+          33.2,
+          35.86
+        ],
+        "minSemanticDeltaE76": 49.15
+      }
+    },
+    {
+      "name": "forest-ground-tile-v01.png",
+      "sha": "cf577e12874eaa72c77b89e648cfcdc4e4d30848",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "ground",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          48.67,
+          51.75,
+          54.48
+        ],
+        "minSemanticDeltaE76": 75.45
+      }
+    }
+  ],
+  "remaining": [
+    "far",
+    "mid",
+    "props"
+  ],
+  "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
+}

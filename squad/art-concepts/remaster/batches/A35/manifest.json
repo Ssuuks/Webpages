@@ -1,0 +1,64 @@
+{
+  "id": "A35",
+  "region": "park",
+  "date": "2026-12-07",
+  "status": "PARTIAL-HOLD",
+  "runtimeAdoption": false,
+  "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset.",
+  "source": {
+    "path": "squad/assets/pix/biomes.js",
+    "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+  },
+  "files": [
+    {
+      "name": "park-road-tile-v01.png",
+      "sha": "442389888f253458d5fb3f9a50e7ce696fd55400",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "road",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          30.05,
+          32.98,
+          35.59
+        ],
+        "minSemanticDeltaE76": 38.23
+      }
+    },
+    {
+      "name": "park-ground-tile-v01.png",
+      "sha": "0b7827c0790f8c7bcf82c42a50034d31ce7ec92e",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "ground",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          33.68,
+          36.54,
+          39.1
+        ],
+        "minSemanticDeltaE76": 29.98
+      }
+    }
+  ],
+  "remaining": [
+    "far",
+    "mid",
+    "props"
+  ],
+  "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
+}

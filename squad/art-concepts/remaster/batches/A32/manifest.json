@@ -1,0 +1,64 @@
+{
+  "id": "A32",
+  "region": "city",
+  "date": "2026-12-07",
+  "status": "PARTIAL-HOLD",
+  "runtimeAdoption": false,
+  "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset.",
+  "source": {
+    "path": "squad/assets/pix/biomes.js",
+    "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+  },
+  "files": [
+    {
+      "name": "city-road-tile-v01.png",
+      "sha": "9d2e06e83a7b2b8c7fea8943d3bf83aeae8d6bec",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "road",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          30.32,
+          33.36,
+          35.88
+        ],
+        "minSemanticDeltaE76": 47.63
+      }
+    },
+    {
+      "name": "city-ground-tile-v01.png",
+      "sha": "5d648bd1213cf8834b7804b5ad9bb3aa1d7a9298",
+      "dimensions": [
+        32,
+        32
+      ],
+      "kind": "ground",
+      "checks": {
+        "alpha": [
+          255,
+          255
+        ],
+        "oppositeEdgesEqual": true,
+        "Lstar": [
+          61.12,
+          64.57,
+          67.17
+        ],
+        "minSemanticDeltaE76": 47.02
+      }
+    }
+  ],
+  "remaining": [
+    "far",
+    "mid",
+    "props"
+  ],
+  "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval."
+}
