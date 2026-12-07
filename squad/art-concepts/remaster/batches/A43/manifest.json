@@ -1,0 +1,278 @@
+{
+  "id": "A43",
+  "status": "HOLD-CANDIDATE-PREPARED",
+  "date": "2026-12-07",
+  "runtimeAdoption": false,
+  "source": {
+    "path": "squad/assets/pix/bosses.js",
+    "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+    "sheet": "boss_city"
+  },
+  "method": "Code-rendered frames with directional internal material highlight/shadow and restrained texture; same source alpha and pose geometry. Existing detail palette and outer contour retained. Normal and rage variants use corresponding code palettes with semantic distance guard; no generative image or external reference used.",
+  "files": [
+    {
+      "name": "boss_city-normal-11f-v01.png",
+      "sha": "a8b53a816f9ce58b740e438ef25339f0c53b4306",
+      "variant": "normal",
+      "dimensions": [
+        432,
+        312
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        108,
+        104
+      ],
+      "mapping": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "windup",
+        "slam",
+        "roar0",
+        "roar1",
+        "stomp0",
+        "stomp1",
+        "dead",
+        null
+      ]
+    },
+    {
+      "name": "boss_city-rage-11f-v01.png",
+      "sha": "39e45d30083e7bd342bc874dd0d0385a7d77475e",
+      "variant": "rage",
+      "dimensions": [
+        432,
+        312
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        108,
+        104
+      ],
+      "mapping": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "windup",
+        "slam",
+        "roar0",
+        "roar1",
+        "stomp0",
+        "stomp1",
+        "dead",
+        null
+      ]
+    }
+  ],
+  "frameChecks": [
+    {
+      "pose": "walk0",
+      "bounds": [
+        0,
+        2,
+        107,
+        101
+      ],
+      "opaquePixels": 6236
+    },
+    {
+      "pose": "walk1",
+      "bounds": [
+        0,
+        3,
+        107,
+        101
+      ],
+      "opaquePixels": 6250
+    },
+    {
+      "pose": "walk2",
+      "bounds": [
+        0,
+        2,
+        107,
+        101
+      ],
+      "opaquePixels": 6236
+    },
+    {
+      "pose": "walk3",
+      "bounds": [
+        0,
+        3,
+        107,
+        101
+      ],
+      "opaquePixels": 6250
+    },
+    {
+      "pose": "windup",
+      "bounds": [
+        3,
+        0,
+        104,
+        101
+      ],
+      "opaquePixels": 7044
+    },
+    {
+      "pose": "slam",
+      "bounds": [
+        4,
+        5,
+        103,
+        101
+      ],
+      "opaquePixels": 6127
+    },
+    {
+      "pose": "roar0",
+      "bounds": [
+        0,
+        1,
+        106,
+        101
+      ],
+      "opaquePixels": 6349
+    },
+    {
+      "pose": "roar1",
+      "bounds": [
+        0,
+        1,
+        106,
+        101
+      ],
+      "opaquePixels": 6361
+    },
+    {
+      "pose": "stomp0",
+      "bounds": [
+        0,
+        1,
+        107,
+        101
+      ],
+      "opaquePixels": 6222
+    },
+    {
+      "pose": "stomp1",
+      "bounds": [
+        4,
+        1,
+        103,
+        101
+      ],
+      "opaquePixels": 6330
+    },
+    {
+      "pose": "dead",
+      "bounds": [
+        1,
+        7,
+        105,
+        101
+      ],
+      "opaquePixels": 6425
+    }
+  ],
+  "checks": {
+    "alpha": "exact source mask verified by re-fetching both committed PNG files and decoding indexed pixels; blank cell transparent",
+    "footline": 101,
+    "anchorRaw": [
+      54,
+      103
+    ],
+    "runtimeOutlinedAnchor": [
+      55,
+      105
+    ],
+    "crownAnchors": [
+      [
+        0,
+        -81,
+        0
+      ],
+      [
+        0,
+        -80,
+        0
+      ],
+      [
+        0,
+        -81,
+        0
+      ],
+      [
+        0,
+        -80,
+        0
+      ],
+      [
+        0,
+        -82,
+        0
+      ],
+      [
+        0,
+        -78,
+        0
+      ],
+      [
+        0,
+        -85,
+        0
+      ],
+      [
+        0,
+        -86,
+        0
+      ],
+      [
+        0,
+        -82,
+        0
+      ],
+      [
+        0,
+        -83,
+        0
+      ],
+      [
+        -12,
+        -70,
+        1
+      ]
+    ],
+    "lod": [
+      1,
+      0.75,
+      0.5,
+      0.33
+    ],
+    "lodNonemptyAllPosesBothVariants": true,
+    "normalRageWalk0MeanDeltaE76": 22.58,
+    "normalPaletteMinSemanticDeltaE76": 22.15,
+    "ragePaletteMinSemanticDeltaE76": 22.15,
+    "committedPNGRecheck": {
+      "ref": "ea12181400ecd32b701776aabfd96132f279cca2",
+      "normalAndRage": true,
+      "opaquePixelsPerSheet": 69830,
+      "changedRGBPixelsPerSheet": 8974
+    }
+  },
+  "limits": [
+    "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+    "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+    "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+  ]
+}

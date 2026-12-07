@@ -1,0 +1,338 @@
+{
+  "id": "A47",
+  "date": "2026-12-07",
+  "status": "HOLD-PARTIAL-CANDIDATE-PREPARED",
+  "runtimeAdoption": false,
+  "method": "Render code source raster, preserve every source opaque 2×2 block and non-material color. Subpixel contour shading of selected material colors. Raw cells only, existing outline, timing and world scale remain runtime responsibilities.",
+  "files": [
+    {
+      "kind": "saw",
+      "name": "saw-2x-v01.png",
+      "sha": "bc2f3f2003cc74f9afb4bb02f69befecc5a9cd0e",
+      "dimensions": [
+        136,
+        34
+      ],
+      "cell": [
+        34,
+        34
+      ],
+      "frames": 4,
+      "mapping": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceCells": [
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sourceOpaque": [
+        157,
+        157,
+        157,
+        157
+      ],
+      "changedRGBPixels": 912,
+      "alphaExact2x": true,
+      "source": {
+        "path": "squad/assets/pix/art.js",
+        "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+      }
+    },
+    {
+      "kind": "drum",
+      "name": "drum-2x-v01.png",
+      "sha": "96e1658345310fe2c1e76927d4487bf9846aacd0",
+      "dimensions": [
+        52,
+        30
+      ],
+      "cell": [
+        26,
+        30
+      ],
+      "frames": 2,
+      "mapping": [
+        0,
+        1
+      ],
+      "sourceCells": [
+        [
+          13,
+          15
+        ],
+        [
+          13,
+          15
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sourceOpaque": [
+        185,
+        185
+      ],
+      "changedRGBPixels": 16,
+      "alphaExact2x": true,
+      "source": {
+        "path": "squad/assets/pix/obstacles.js",
+        "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+      }
+    },
+    {
+      "kind": "drumRoll",
+      "name": "drumRoll-2x-v01.png",
+      "sha": "ecb61d8430176759de8071c012583fd11e23a3e8",
+      "dimensions": [
+        104,
+        18
+      ],
+      "cell": [
+        26,
+        18
+      ],
+      "frames": 4,
+      "mapping": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceCells": [
+        [
+          13,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          13,
+          9
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sourceOpaque": [
+        113,
+        113,
+        113,
+        113
+      ],
+      "changedRGBPixels": 120,
+      "alphaExact2x": true,
+      "source": {
+        "path": "squad/assets/pix/obstacles.js",
+        "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+      }
+    },
+    {
+      "kind": "boulder",
+      "name": "boulder-2x-v01.png",
+      "sha": "9d27b3e47bcee021b0a04214476a9dd75ef08217",
+      "dimensions": [
+        44,
+        30
+      ],
+      "cell": [
+        44,
+        30
+      ],
+      "frames": 1,
+      "mapping": [
+        0
+      ],
+      "sourceCells": [
+        [
+          22,
+          15
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "sourceOpaque": [
+        235
+      ],
+      "changedRGBPixels": 199,
+      "alphaExact2x": true,
+      "source": {
+        "path": "squad/assets/pix/obstacles.js",
+        "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+      }
+    },
+    {
+      "kind": "landmine",
+      "name": "landmine-2x-v01.png",
+      "sha": "225b6824b2f45e78c9d0f5d0d132bb03d21a635c",
+      "dimensions": [
+        44,
+        10
+      ],
+      "cell": [
+        22,
+        10
+      ],
+      "frames": 2,
+      "mapping": [
+        0,
+        1
+      ],
+      "sourceCells": [
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          5
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sourceOpaque": [
+        42,
+        42
+      ],
+      "changedRGBPixels": 110,
+      "alphaExact2x": true,
+      "source": {
+        "path": "squad/assets/pix/obstacles.js",
+        "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+      }
+    },
+    {
+      "kind": "riotShield",
+      "name": "riotShield-2x-v01.png",
+      "sha": "165ec89a4190694ce5cc22b95356f77e0ee01415",
+      "dimensions": [
+        14,
+        12
+      ],
+      "cell": [
+        14,
+        12
+      ],
+      "frames": 1,
+      "mapping": [
+        0
+      ],
+      "sourceCells": [
+        [
+          7,
+          6
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "sourceOpaque": [
+        36
+      ],
+      "changedRGBPixels": 22,
+      "alphaExact2x": true,
+      "source": {
+        "path": "squad/assets/pix/obstacles.js",
+        "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+      }
+    }
+  ],
+  "retained": [
+    {
+      "kinds": [
+        "wall",
+        "door",
+        "crate",
+        "cage",
+        "wreck"
+      ],
+      "reason": "render.js uses actual projected world width and semantic icons/numbers; static bitmap replacement would risk collision mismatch. Preserve dynamic renderer; actual screen inspection still required."
+    }
+  ],
+  "checks": {
+    "candidateImagesViewed": true,
+    "alphaExact2x": true,
+    "nonMaterialPalettePreserved": true
+  },
+  "limits": [
+    "No 390×844 gameplay, collision or lowFx performance validation. Code-based conservative refinement, not full replacement artwork.",
+    "X-U5 and 10-U4 approval required before runtime adoption. Remaining dynamic items are not marked complete."
+  ]
+}

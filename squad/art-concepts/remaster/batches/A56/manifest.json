@@ -1,0 +1,20 @@
+{
+  "id": "A56",
+  "date": "2026-12-08",
+  "runtimeAdoption": false,
+  "status": "HOLD-EXISTING-ART-REVIEWED",
+  "newArtCount": 0,
+  "source": {
+    "path": "squad/assets/pix/art.js",
+    "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+  },
+  "existing": [
+    {
+      "path": "squad/assets/town/hud-icons.webp",
+      "sha": "432bbc49f35a79b2f0a9846796386968d1cc493e",
+      "visualReviewed": true
+    }
+  ],
+  "checks": "Code icon definitions contain 4 special units, ammo icons, relics, boss pattern warning icons, general reward icons. Existing painted HUD atlas has 8 cells, visually inspected. No identified static-art absence requiring speculative new images.",
+  "limits": "Actual battle HUD layout, contrast, semantic color, click targets and gate digits not verified. Legacy pet egg no longer new-art target after mate/call migration. Preserve icons and numeric fonts; 10-U5 screen-based selection pending."
+}
