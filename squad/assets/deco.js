@@ -1,3 +1,4 @@
+import { partsEvent } from './playlog.js';
 /* 꾸미기 · 생활 시설 · 만족도 · 이주민 · 축제 · 새벽 지도(STORY.md 6.5 · 6.6 · 8.2 — 7-E1) — DOM 없는 셈.
    - 진행으로 얻는 꾸미기는 저장하지 않고 셈한다(decoOwned): 장 끝 · 별 3 · 새벽 지도 · 인연 2 · 특별 전투 기록 · 모든 별 3. 파견에서 찾은 것은 town.found, 상점에서 산 것은 town.buy.
    - 놓기: town.place { 건물id: [꾸미기id] } — 칸 = 마을 단계(광장은 두 배). 가게 효과(경제 · 편의만): 보급창 코인 · 무전탑 천장(mates.pityOf) · 수비대 막사 훈련 값(defense.trainCost) · 동료 숙소 인연(bond.js).
@@ -231,7 +232,7 @@ export function dayDeco(d, news = []) {
   const n = Math.max(0, Math.min(DECO.joyMig[stage - 1], DECO.migMax - (t.mig | 0) - (t.wait | 0)));
   if (n > 0) { if (raidDue(d)) t.wait = (t.wait | 0) + n; else t.mig = (t.mig | 0) + n; }
   if (stage === 3 && endedCycles(d) >= 1 && townDay(d) - t.fest >= DECO.festEvery) {
-    d.parts = (d.parts | 0) + DECO.festParts; t.fest = townDay(d); news.push({ k: 'fest', parts: DECO.festParts });
+    d.parts = (d.parts | 0) + DECO.festParts; partsEvent(d, 'festival', DECO.festParts); t.fest = townDay(d); news.push({ k: 'fest', parts: DECO.festParts });
   }
 }
 export function newsText(n) {
