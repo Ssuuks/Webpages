@@ -1,0 +1,1723 @@
+[
+  {
+    "id": "soldier",
+    "source": "allies/soldier/soldier-source-v01.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "target_test_size": [
+      14,
+      14
+    ],
+    "frames": 6,
+    "expected_order": "walk0, walk1, walk2, walk3, idle0, idle1",
+    "alpha_cutoff": 128,
+    "bounds": [
+      [
+        2,
+        0,
+        12,
+        14
+      ],
+      [
+        2,
+        0,
+        12,
+        14
+      ],
+      [
+        2,
+        0,
+        12,
+        14
+      ],
+      [
+        2,
+        0,
+        12,
+        14
+      ],
+      [
+        2,
+        0,
+        12,
+        14
+      ],
+      [
+        2,
+        0,
+        12,
+        14
+      ]
+    ],
+    "scale": 0.03598971722365039,
+    "status": "candidate; size test only; not game-ready",
+    "note": "Original already has outlines; do not apply another outline. Foot alignment estimated from silhouette bottom; muzzle, exact per-frame bounds, palette alts, collision and animation not verified.",
+    "density2x_test": "allies/soldier/soldier-density2x-test-v01.png"
+  },
+  {
+    "id": "sq10",
+    "source": "allies/sq10/sq10-source-v01.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "target_test_size": [
+      18,
+      18
+    ],
+    "frames": 6,
+    "expected_order": "walk0, walk1, walk2, walk3, idle0, idle1",
+    "alpha_cutoff": 128,
+    "bounds": [
+      [
+        2,
+        1,
+        15,
+        18
+      ],
+      [
+        2,
+        0,
+        15,
+        18
+      ],
+      [
+        2,
+        0,
+        15,
+        18
+      ],
+      [
+        2,
+        0,
+        15,
+        18
+      ],
+      [
+        2,
+        1,
+        15,
+        18
+      ],
+      [
+        2,
+        1,
+        15,
+        18
+      ]
+    ],
+    "scale": 0.04603580562659847,
+    "status": "candidate; size test only; not game-ready",
+    "note": "Original already has outlines; do not apply another outline. Foot alignment estimated from silhouette bottom; muzzle, exact per-frame bounds, palette alts, collision and animation not verified.",
+    "density2x_test": "allies/sq10/sq10-density2x-test-v01.png"
+  },
+  {
+    "id": "hero_mungchi",
+    "source": "heroines/hero_mungchi/hero_mungchi-source-v01.png",
+    "source_size": [
+      1619,
+      971
+    ],
+    "grid": [
+      5,
+      3
+    ],
+    "target_test_size": [
+      18,
+      22
+    ],
+    "frames": 15,
+    "expected_order": "walk0–3, flutter0–3, idle0–1, ko, cast0–1, look, blink",
+    "alpha_cutoff": 128,
+    "bounds": [
+      [
+        3,
+        5,
+        15,
+        22
+      ],
+      [
+        3,
+        5,
+        15,
+        22
+      ],
+      [
+        3,
+        5,
+        15,
+        22
+      ],
+      [
+        3,
+        5,
+        15,
+        22
+      ],
+      [
+        2,
+        5,
+        15,
+        22
+      ],
+      [
+        2,
+        6,
+        15,
+        22
+      ],
+      [
+        3,
+        5,
+        15,
+        22
+      ],
+      [
+        3,
+        5,
+        15,
+        22
+      ],
+      [
+        3,
+        5,
+        15,
+        22
+      ],
+      [
+        3,
+        5,
+        15,
+        22
+      ],
+      [
+        0,
+        10,
+        17,
+        22
+      ],
+      [
+        2,
+        5,
+        15,
+        22
+      ],
+      [
+        0,
+        4,
+        18,
+        22
+      ],
+      [
+        3,
+        5,
+        15,
+        22
+      ],
+      [
+        3,
+        5,
+        15,
+        22
+      ]
+    ],
+    "scale": 0.06642066420664207,
+    "status": "candidate; size test only; not game-ready",
+    "note": "Original already has outlines; do not apply another outline. Foot alignment estimated from silhouette bottom; muzzle, exact per-frame bounds, palette alts, collision and animation not verified.",
+    "density2x_test": "heroines/hero_mungchi/hero_mungchi-density2x-test-v01.png"
+  },
+  {
+    "id": "grunt",
+    "source": "enemies/grunt/grunt-source-v01.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "target_test_size": [
+      14,
+      15
+    ],
+    "frames": 6,
+    "expected_order": "walk0–3, lunge0–1",
+    "alpha_cutoff": 128,
+    "bounds": [
+      [
+        3,
+        1,
+        11,
+        15
+      ],
+      [
+        3,
+        1,
+        11,
+        15
+      ],
+      [
+        3,
+        1,
+        11,
+        15
+      ],
+      [
+        3,
+        1,
+        11,
+        15
+      ],
+      [
+        2,
+        1,
+        12,
+        15
+      ],
+      [
+        1,
+        0,
+        13,
+        15
+      ]
+    ],
+    "scale": 0.03275109170305677,
+    "status": "candidate; size test only; not game-ready",
+    "note": "Original already has outlines; do not apply another outline. Foot alignment estimated from silhouette bottom; muzzle, exact per-frame bounds, palette alts, collision and animation not verified.",
+    "density2x_test": "enemies/grunt/grunt-density2x-test-v01.png"
+  },
+  {
+    "id": "sq10",
+    "version": "v02",
+    "source": "allies/sq10/sq10-source-v02.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "source_grid": [
+      3,
+      2
+    ],
+    "selected_source_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "target_test_size": [
+      18,
+      18
+    ],
+    "frames": 6,
+    "expected_order": "walk0, walk1, walk2, walk3, idle0, idle1",
+    "alpha_cutoff": 128,
+    "bounds": [
+      [
+        3,
+        0,
+        15,
+        18
+      ],
+      [
+        3,
+        0,
+        15,
+        18
+      ],
+      [
+        3,
+        0,
+        15,
+        18
+      ],
+      [
+        3,
+        0,
+        15,
+        18
+      ],
+      [
+        3,
+        0,
+        15,
+        18
+      ],
+      [
+        3,
+        0,
+        15,
+        18
+      ]
+    ],
+    "status": "candidate; static test only; not game-ready",
+    "note": "Alternative design, prior sq10 v01 retained. Check foot, muzzle, alternating steps.",
+    "size_test": "allies/sq10/sq10-size-test-v02.png",
+    "density2x_test": "allies/sq10/sq10-density2x-test-v02.png"
+  },
+  {
+    "id": "sq100",
+    "version": "v01",
+    "source": "allies/sq100/sq100-source-v01.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "source_grid": [
+      3,
+      2
+    ],
+    "selected_source_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "target_test_size": [
+      22,
+      22
+    ],
+    "frames": 6,
+    "expected_order": "walk0, walk1, walk2, walk3, idle0, idle1",
+    "alpha_cutoff": 128,
+    "bounds": [
+      [
+        2,
+        1,
+        20,
+        22
+      ],
+      [
+        2,
+        0,
+        20,
+        22
+      ],
+      [
+        2,
+        0,
+        20,
+        22
+      ],
+      [
+        2,
+        0,
+        20,
+        22
+      ],
+      [
+        2,
+        1,
+        20,
+        22
+      ],
+      [
+        2,
+        1,
+        20,
+        22
+      ]
+    ],
+    "status": "candidate; static test only; not game-ready",
+    "note": "Shield obscures gun: muzzle and silhouette must be revised before integration.",
+    "size_test": "allies/sq100/sq100-size-test-v01.png",
+    "density2x_test": "allies/sq100/sq100-density2x-test-v01.png"
+  },
+  {
+    "id": "sq1000",
+    "version": "v01",
+    "source": "allies/sq1000/sq1000-source-v01.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "source_grid": [
+      3,
+      2
+    ],
+    "selected_source_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "target_test_size": [
+      30,
+      22
+    ],
+    "frames": 6,
+    "expected_order": "drive0, drive1, drive2, drive3, idle0, idle1",
+    "alpha_cutoff": 128,
+    "bounds": [
+      [
+        5,
+        0,
+        24,
+        22
+      ],
+      [
+        5,
+        0,
+        24,
+        22
+      ],
+      [
+        5,
+        1,
+        24,
+        22
+      ],
+      [
+        5,
+        1,
+        24,
+        22
+      ],
+      [
+        5,
+        0,
+        24,
+        22
+      ],
+      [
+        5,
+        1,
+        24,
+        22
+      ]
+    ],
+    "status": "candidate; static test only; not game-ready",
+    "note": "Source is taller than current wide tank envelope; requires aspect-ratio redesign rather than stretching.",
+    "size_test": "allies/sq1000/sq1000-size-test-v01.png",
+    "density2x_test": "allies/sq1000/sq1000-density2x-test-v01.png"
+  },
+  {
+    "id": "runner",
+    "version": "v01",
+    "source": "enemies/runner/runner-source-v01.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "source_grid": [
+      3,
+      2
+    ],
+    "selected_source_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "target_test_size": [
+      14,
+      15
+    ],
+    "frames": 6,
+    "expected_order": "walk0, walk1, walk2, walk3, lunge0, lunge1",
+    "alpha_cutoff": 128,
+    "bounds": [
+      [
+        1,
+        0,
+        12,
+        15
+      ],
+      [
+        1,
+        0,
+        12,
+        15
+      ],
+      [
+        1,
+        0,
+        12,
+        15
+      ],
+      [
+        1,
+        0,
+        12,
+        15
+      ],
+      [
+        1,
+        2,
+        13,
+        15
+      ],
+      [
+        0,
+        2,
+        14,
+        15
+      ]
+    ],
+    "status": "candidate; static test only; not game-ready",
+    "note": "Orange-red hood should shift toward semantic orange; dust and speed marks must be removed; footprint and posture unverified.",
+    "size_test": "enemies/runner/runner-size-test-v01.png",
+    "density2x_test": "enemies/runner/runner-density2x-test-v01.png"
+  },
+  {
+    "id": "spit",
+    "version": "v01",
+    "source": "enemies/spit/spit-source-v01.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "source_grid": [
+      3,
+      2
+    ],
+    "selected_source_frames": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "target_test_size": [
+      14,
+      15
+    ],
+    "frames": 5,
+    "expected_order": "idle0, idle1, tell0, tell1, tell2",
+    "alpha_cutoff": 128,
+    "bounds": [
+      [
+        3,
+        0,
+        11,
+        15
+      ],
+      [
+        3,
+        0,
+        11,
+        15
+      ],
+      [
+        3,
+        0,
+        11,
+        15
+      ],
+      [
+        1,
+        1,
+        13,
+        15
+      ],
+      [
+        1,
+        1,
+        13,
+        15
+      ]
+    ],
+    "status": "candidate; static test only; not game-ready",
+    "note": "Five-frame mapping provisional only. First poses show walking instead of belly inflation. Remove projectile; recreate tell frames with progressive belly brightness. Purple skin retained.",
+    "size_test": "enemies/spit/spit-size-test-v01.png",
+    "density2x_test": "enemies/spit/spit-density2x-test-v01.png"
+  },
+  {
+    "id": "brute",
+    "version": "v01",
+    "source": "enemies/brute/brute-source-v01.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "source_grid": [
+      3,
+      2
+    ],
+    "selected_source_frames": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "grid": [
+      2,
+      2
+    ],
+    "target_test_size": [
+      30,
+      33
+    ],
+    "frames": 4,
+    "expected_order": "walk0, walk1, walk2, walk3",
+    "alpha_cutoff": 128,
+    "bounds": [
+      [
+        0,
+        2,
+        29,
+        33
+      ],
+      [
+        0,
+        2,
+        30,
+        33
+      ],
+      [
+        0,
+        3,
+        30,
+        33
+      ],
+      [
+        0,
+        2,
+        30,
+        33
+      ]
+    ],
+    "status": "candidate; static test only; not game-ready",
+    "note": "Last two attack poses excluded from existing four-frame contract; attack pose used by code requires review. Dark gray clothing may need matching existing palette.",
+    "size_test": "enemies/brute/brute-size-test-v01.png",
+    "density2x_test": "enemies/brute/brute-density2x-test-v01.png"
+  },
+  {
+    "id": "sand-pass-environment-v03",
+    "status": "candidate cropped from concept board; not runtime tested",
+    "files": [
+      {
+        "path": "regions/sand-pass/props/barrel-crop-alpha-candidate-v03.png",
+        "size": [
+          39,
+          48
+        ]
+      },
+      {
+        "path": "regions/sand-pass/props/barrier-crop-alpha-candidate-v03.png",
+        "size": [
+          84,
+          51
+        ]
+      },
+      {
+        "path": "regions/sand-pass/props/crate-crop-alpha-candidate-v03.png",
+        "size": [
+          46,
+          48
+        ]
+      },
+      {
+        "path": "regions/sand-pass/props/dry-grass-crop-alpha-candidate-v03.png",
+        "size": [
+          90,
+          48
+        ]
+      },
+      {
+        "path": "regions/sand-pass/props/fence-crop-alpha-candidate-v03.png",
+        "size": [
+          81,
+          51
+        ]
+      },
+      {
+        "path": "regions/sand-pass/props/rock-pile-crop-alpha-candidate-v03.png",
+        "size": [
+          92,
+          37
+        ]
+      },
+      {
+        "path": "regions/sand-pass/props/rubble-crop-alpha-candidate-v03.png",
+        "size": [
+          126,
+          46
+        ]
+      },
+      {
+        "path": "regions/sand-pass/props/sandbags-crop-alpha-candidate-v03.png",
+        "size": [
+          92,
+          54
+        ]
+      },
+      {
+        "path": "regions/sand-pass/props/sign-crop-alpha-candidate-v03.png",
+        "size": [
+          30,
+          50
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-battle-mockup-crop-v03.png",
+        "size": [
+          229,
+          450
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-cracked-road-crop-v03.png",
+        "size": [
+          46,
+          46
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-cracked-road-repeat-test-v03.png",
+        "size": [
+          16,
+          16
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-far-crop-v03.png",
+        "size": [
+          287,
+          131
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-mid-crop-v03.png",
+        "size": [
+          336,
+          131
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-near-crop-v03.png",
+        "size": [
+          238,
+          131
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-props-crop-v03.png",
+        "size": [
+          555,
+          126
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-road-crop-v03.png",
+        "size": [
+          47,
+          48
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-road-repeat-test-indexed-v03.png",
+        "size": [
+          16,
+          16
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-road-repeat-test-v03.png",
+        "size": [
+          16,
+          16
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-rock-crop-v03.png",
+        "size": [
+          47,
+          48
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-rock-repeat-test-v03.png",
+        "size": [
+          16,
+          16
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-sand-alt-crop-v03.png",
+        "size": [
+          47,
+          48
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-sand-alt-repeat-test-v03.png",
+        "size": [
+          16,
+          16
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-sand-crop-v03.png",
+        "size": [
+          48,
+          48
+        ]
+      },
+      {
+        "path": "regions/sand-pass/sand-pass-sand-repeat-test-v03.png",
+        "size": [
+          16,
+          16
+        ]
+      }
+    ],
+    "upload_test": {
+      "pr": "https://github.com/Ssuuks/Webpages/pull/87",
+      "files": [
+        "allies/soldier/soldier-size-test-indexed-v01.png",
+        "regions/sand-pass/sand-pass-road-repeat-test-indexed-v03.png"
+      ],
+      "hash_verified": true
+    }
+  },
+  {
+    "id": "medic",
+    "source": "allies/medic/medic-source-v01.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "target_test_size": [
+      14,
+      14
+    ],
+    "frames": 6,
+    "expected_order": "walk0, walk1, walk2, walk3, idle0, idle1",
+    "alpha_cutoff": 128,
+    "status": "candidate; size test only; not game-ready",
+    "note": "White/pink medic equipment. Foot alignment estimated; verify frame semantics, hurt and glow variants, outline contract and gameplay appearance.",
+    "density2x_test": "allies/medic/medic-density2x-test-v01.png"
+  },
+  {
+    "id": "sand-pass-environment-v04",
+    "source": "regions/sand-pass/v04/sand-pass-env-source-v04.png",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "crops": {
+      "sky-strip": [
+        10,
+        0,
+        1524,
+        89
+      ],
+      "far-ridge-strip": [
+        10,
+        89,
+        1524,
+        150
+      ],
+      "mid-ridge-strip-left": [
+        12,
+        149,
+        1000,
+        224
+      ],
+      "rock-arch-strip": [
+        1020,
+        201,
+        1530,
+        337
+      ],
+      "sand-tile-a": [
+        19,
+        365,
+        109,
+        462
+      ],
+      "sand-tile-b": [
+        117,
+        365,
+        205,
+        462
+      ],
+      "cracked-tile": [
+        212,
+        365,
+        304,
+        462
+      ],
+      "road-tile": [
+        310,
+        365,
+        402,
+        462
+      ],
+      "fence": [
+        660,
+        605,
+        859,
+        702
+      ],
+      "road-barrier": [
+        869,
+        618,
+        1005,
+        700
+      ],
+      "sandbags": [
+        1210,
+        620,
+        1372,
+        702
+      ],
+      "crate": [
+        1378,
+        623,
+        1439,
+        699
+      ],
+      "barrel": [
+        1446,
+        625,
+        1510,
+        699
+      ],
+      "lantern-post": [
+        658,
+        707,
+        742,
+        854
+      ],
+      "warning-sign": [
+        839,
+        714,
+        911,
+        854
+      ],
+      "cactus": [
+        423,
+        656,
+        496,
+        742
+      ],
+      "wrecked-car": [
+        463,
+        875,
+        669,
+        985
+      ]
+    },
+    "status": "candidate crops; not independently generated; not seamless or integration-tested",
+    "note": "Some layer crops may retain parts of adjacent scenery or soft alpha. Use as raw material, not final atlas. Road markings and tile seams need cleanup."
+  },
+  {
+    "id": "special-class-reference",
+    "status": "reference only; not production",
+    "note": "Generated mixed lineup with incorrect camera, equipment, extra classes and invented characters. Do not use as approved design or count as completed sprites."
+  },
+  {
+    "id": "sniper",
+    "version": "v01",
+    "source": "allies/sniper/sniper-source-v01.png",
+    "source_sha256": "8f5e95d65f2988073c82fd94ee8dda3098be2e3e3a6cd23848e5a54feb6211ed",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "frames": 6,
+    "expected_order": "walk0, walk1, walk2, walk3, idle0, idle1",
+    "target_test_size": [
+      14,
+      14
+    ],
+    "density2x_cell": [
+      28,
+      28
+    ],
+    "alpha_cutoff": 128,
+    "source_bounds": [
+      [
+        113,
+        16,
+        402,
+        464
+      ],
+      [
+        101,
+        14,
+        389,
+        463
+      ],
+      [
+        97,
+        14,
+        385,
+        463
+      ],
+      [
+        117,
+        16,
+        405,
+        464
+      ],
+      [
+        100,
+        16,
+        390,
+        464
+      ],
+      [
+        98,
+        16,
+        390,
+        464
+      ]
+    ],
+    "bounds": [
+      [
+        2,
+        0,
+        11,
+        14
+      ],
+      [
+        2,
+        0,
+        11,
+        14
+      ],
+      [
+        2,
+        0,
+        11,
+        14
+      ],
+      [
+        2,
+        0,
+        11,
+        14
+      ],
+      [
+        2,
+        0,
+        11,
+        14
+      ],
+      [
+        2,
+        0,
+        11,
+        14
+      ]
+    ],
+    "bounds2x": [
+      [
+        5,
+        0,
+        23,
+        28
+      ],
+      [
+        5,
+        0,
+        23,
+        28
+      ],
+      [
+        5,
+        0,
+        23,
+        28
+      ],
+      [
+        5,
+        0,
+        23,
+        28
+      ],
+      [
+        5,
+        0,
+        23,
+        28
+      ],
+      [
+        5,
+        0,
+        23,
+        28
+      ]
+    ],
+    "size_test": "allies/sniper/sniper-size-test-v01.png",
+    "density2x_test": "allies/sniper/sniper-density2x-test-v01.png",
+    "status": "candidate; static and extracted frame loop preview only; not game-ready",
+    "generation_brief": "Rear-facing chibi sniper, olive/khaki helmet and uniform, long rifle viewer-right, dark plum outline, 3x2 grid; walk four, idle two; no text or UI.",
+    "note": "Rifle height shrinks body at fixed 14x14 cell. Existing sniper muzzle [11,0] before outline; candidate muzzle location, semantic palette, hurt variant, LOD, frame timing, collision and integration must be validated. Walk/idle GIFs are visual previews, not engine output."
+  },
+  {
+    "id": "phase2-v05-generation-status",
+    "status": "partial",
+    "accepted_new_candidates": [
+      "sniper"
+    ],
+    "pending": [
+      "rocket",
+      "flame",
+      "captive_medic",
+      "captive_sniper",
+      "captive_rocket",
+      "captive_flame",
+      "other 8 existing heroines"
+    ],
+    "note": "Four returned composite boards rejected: wrong game name, invented character designs, camera, false completion/file-count/archive claims. Not included in archive. No new repository commit or runtime testing."
+  },
+  {
+    "id": "rocket",
+    "source": "allies/rocket/rocket-movement-source-v02.png",
+    "source_size": [
+      2172,
+      724
+    ],
+    "source_grid": [
+      6,
+      1
+    ],
+    "candidate_frames": 6,
+    "target_frames": 8,
+    "target_test_size": [
+      14,
+      14
+    ],
+    "status": "partial movement candidate, not game-ready",
+    "palette_candidate": "allies/rocket/rocket-movement-palette-candidate-v02.png",
+    "note": "Helmet-only approximate palette correction from olive toward orange/terracotta; inspect edge and straps. Source six movement poses are not verified walk0–3 + idle0–1. Exact foot/muzzle, attack states and palette alts pending. No changes to runtime."
+  },
+  {
+    "id": "flame",
+    "source": "allies/flame/flame-movement-source-v02.png",
+    "source_size": [
+      2172,
+      724
+    ],
+    "source_grid": [
+      6,
+      1
+    ],
+    "candidate_frames": 6,
+    "target_frames": 8,
+    "target_test_size": [
+      14,
+      14
+    ],
+    "status": "partial movement candidate, not game-ready",
+    "palette_candidate": "allies/flame/flame-movement-palette-candidate-v02.png",
+    "note": "Helmet-only approximate palette correction from olive toward orange/terracotta; inspect edge and straps. Source six movement poses are not verified walk0–3 + idle0–1. Exact foot/muzzle, attack states and palette alts pending. No changes to runtime."
+  },
+  {
+    "id": "rocket_attack",
+    "source": "allies/rocket/rocket-attack-source-v01.png",
+    "source_grid": [
+      2,
+      1
+    ],
+    "frames": 2,
+    "status": "separate attack candidate only",
+    "note": "Orange helmet and upright launcher differ from movement art; aiming pose is not a verified crouch. Detached muzzle flash may be removed by largest-component filter. Do not concatenate without continuity review."
+  },
+  {
+    "id": "phase2-v06-status",
+    "status": "partial",
+    "new_candidates": [
+      "rocket movement 6",
+      "rocket attack 2",
+      "flame movement 6"
+    ],
+    "pending": [
+      "rocket movement/attack continuity",
+      "flame wind/throw",
+      "all four special-unit front-facing captive variants",
+      "other 8 existing heroines"
+    ],
+    "note": "Rejected false-completion composite board; no GitHub or runtime changes."
+  },
+  {
+    "id": "captive_medic",
+    "source": "allies/captive_medic/captive_medic-source-v01.png",
+    "source_size": [
+      2172,
+      724
+    ],
+    "grid": [
+      3,
+      1
+    ],
+    "frames": 3,
+    "expected_order": "wave0, wave1, sad",
+    "target_test_size": [
+      14,
+      15
+    ],
+    "alpha_cutoff": 128,
+    "status": "candidate; static size test only",
+    "note": "Existing captive() in pix/art.js: 12x13 pre-outline, 3 frames. Front white helmet/pink cross; rear medic reference v04. Largest connected component removes detached gesture marks. Anchors and exact palette/runtime remain unverified.",
+    "density2x_test": "allies/captive_medic/captive_medic-2x-test-v01.png"
+  },
+  {
+    "id": "phase2-v07-status",
+    "status": "partial",
+    "new_candidates": [
+      "captive_medic 3 front poses"
+    ],
+    "pending": [
+      "captive_sniper",
+      "captive_rocket",
+      "captive_flame",
+      "flame wind/throw",
+      "rocket movement/attack continuity",
+      "8 other existing heroines"
+    ],
+    "note": "Repeated unrelated composite boards rejected and excluded; no GitHub or game changes."
+  },
+  {
+    "id": "hero_bori",
+    "source": "heroines/hero_bori/hero_bori-movement-source-v01.png",
+    "source_sha256": "6c9add5a2bd626c6013a3f280475a99678a6e5a2fe315ab65925bf04cb1fe21c",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "source_grid": [
+      3,
+      2
+    ],
+    "source_bounds": [
+      [
+        109,
+        32,
+        446,
+        468
+      ],
+      [
+        69,
+        32,
+        429,
+        468
+      ],
+      [
+        45,
+        32,
+        384,
+        463
+      ],
+      [
+        109,
+        26,
+        468,
+        467
+      ],
+      [
+        76,
+        26,
+        420,
+        458
+      ],
+      [
+        47,
+        26,
+        392,
+        458
+      ]
+    ],
+    "candidate_frames": 6,
+    "target_frames": 15,
+    "target_cell_with_outline": [
+      18,
+      22
+    ],
+    "density2x_cell": [
+      36,
+      44
+    ],
+    "alpha_cutoff": 128,
+    "status": "partial rear movement/idle candidate; not game-ready",
+    "references": [
+      "squad/assets/town/town-cast.webp",
+      "squad/assets/pix/heroines.js: boriSheet, HEROINE_PAL"
+    ],
+    "generation_brief": "Rear-view Bori with pink twin-tails, white bows and heart nurse cap, white/pink dress and heart-shaped medical bag. No weapon. 3x2 movement/idle grid.",
+    "note": "Source is six poses only. Existing contract 0–3 walk, 4–7 flutter walk, 8–9 idle, 10 faint, 11–12 skill, 13 look back, 14 blink. No verified mapping of first four source poses to all walk phases; last two idle candidates. Missing flutter, faint, skill and turn/blink. Bag size, twin-tail length and existing SD color/rear silhouette need review. Foot alignment estimated from bounding box. Existing automatic outline may duplicate source outline."
+  },
+  {
+    "id": "phase2-v08-status",
+    "new_candidates": [
+      "hero_bori movement/idle 6"
+    ],
+    "pending": [
+      "hero_bori remaining 9 poses and pose mapping",
+      "hero_nabi and other six companions",
+      "captive_sniper/rocket/flame",
+      "flame attack",
+      "rocket continuity"
+    ],
+    "note": "Three unrelated composite boards rejected. They contained invented characters and false completion counts. No runtime or GitHub changes."
+  },
+  {
+    "id": "hero_nabi",
+    "source": "heroines/reference/nabi-fox-penguin-rear-master-source-v01.png",
+    "source_size": [
+      2172,
+      724
+    ],
+    "source_cell": 0,
+    "source_crop": "heroines/hero_nabi/hero_nabi-rear-master-crop-v01.png",
+    "target_test_size": [
+      18,
+      22
+    ],
+    "frames": 1,
+    "expected_order": "representative rear idle candidate only; not mapped to production frame index",
+    "alpha_cutoff": 128,
+    "bounds": [
+      3,
+      0,
+      15,
+      22
+    ],
+    "size_test": "heroines/hero_nabi/hero_nabi-rear-master-18x22-test-v01.png",
+    "density2x_test": "heroines/hero_nabi/hero_nabi-rear-master-36x44-test-v01.png",
+    "status": "static candidate; remaining 14 poses not produced; no integration",
+    "note": "Long mint hair, pink butterfly ribbon, tan coat and rifle; SD coat preferred over older navy coat definition. Rifle muzzle and hair shade still need visual check. Original outline retained; foot alignment estimated, actual anchor and semantic tests pending."
+  },
+  {
+    "id": "hero_fox",
+    "source": "heroines/reference/nabi-fox-penguin-rear-master-source-v01.png",
+    "source_size": [
+      2172,
+      724
+    ],
+    "source_cell": 1,
+    "source_crop": "heroines/hero_fox/hero_fox-rear-master-crop-v01.png",
+    "target_test_size": [
+      18,
+      22
+    ],
+    "frames": 1,
+    "expected_order": "representative rear idle candidate only; not mapped to production frame index",
+    "alpha_cutoff": 128,
+    "bounds": [
+      2,
+      0,
+      15,
+      22
+    ],
+    "size_test": "heroines/hero_fox/hero_fox-rear-master-18x22-test-v01.png",
+    "density2x_test": "heroines/hero_fox/hero_fox-rear-master-36x44-test-v01.png",
+    "status": "static candidate; remaining 14 poses not produced; no integration",
+    "note": "Brown tied hair and red boxing gloves; outfit is a tactical approximation of the existing village SD. Apron/waist design needs reconciliation. Original outline retained; foot alignment estimated, actual anchor and semantic tests pending."
+  },
+  {
+    "id": "hero_penguin",
+    "source": "heroines/reference/nabi-fox-penguin-rear-master-source-v01.png",
+    "source_size": [
+      2172,
+      724
+    ],
+    "source_cell": 2,
+    "source_crop": "heroines/hero_penguin/hero_penguin-rear-master-crop-v01.png",
+    "target_test_size": [
+      18,
+      22
+    ],
+    "frames": 1,
+    "expected_order": "representative rear idle candidate only; not mapped to production frame index",
+    "alpha_cutoff": 128,
+    "bounds": [
+      2,
+      0,
+      15,
+      22
+    ],
+    "size_test": "heroines/hero_penguin/hero_penguin-rear-master-18x22-test-v01.png",
+    "density2x_test": "heroines/hero_penguin/hero_penguin-rear-master-36x44-test-v01.png",
+    "status": "static candidate; remaining 14 poses not produced; no integration",
+    "note": "Dark navy hair, headset and fur-lined navy coat consistent with village SD; radio backpack from code is not clearly visible and should be added after reference check. Original outline retained; foot alignment estimated, actual anchor and semantic tests pending."
+  },
+  {
+    "id": "hero_cat",
+    "source": "heroines/hero_cat/hero_cat-rear-master-source-v01.png",
+    "source_sha256": "c5fc6d22d05441f23a9176b4073e4bb135c81d834d51268f6ca3eba539243682",
+    "source_size": [
+      1122,
+      1402
+    ],
+    "source_bbox": [
+      237,
+      66,
+      864,
+      1338
+    ],
+    "source_crop": "heroines/hero_cat/hero_cat-rear-master-crop-v01.png",
+    "target_test_size": [
+      18,
+      22
+    ],
+    "density2x_test_size": [
+      36,
+      44
+    ],
+    "frames": 1,
+    "target_frames": 15,
+    "alpha_cutoff": 128,
+    "status": "static rear candidate, not game-ready",
+    "references": [
+      "squad/assets/town/town-cast.webp",
+      "squad/assets/pix/heroines.js: HEROINE_LOOK.cat"
+    ],
+    "generation_brief": "Single human female office worker from rear, gray-brown rounded bob, white blouse, plum vest and skirt, clipboard. Transparent background.",
+    "size_test": "heroines/hero_cat/hero_cat-rear-master-18x22-test-v01.png",
+    "density2x_test": "heroines/hero_cat/hero_cat-rear-master-36x44-test-v01.png",
+    "note": "Human silhouette achieved; clipboard and plum clothing preserve primary traits, glasses/ear pencil and exact existing SD styling need verification. Single idle pose only; remaining 14 frames not produced. Foot anchor estimated, original outline retained."
+  },
+  {
+    "id": "phase2-v10-status",
+    "new_candidates": [
+      "hero_cat rear idle 1"
+    ],
+    "pending": [
+      "hero_sprite",
+      "hero_newt",
+      "hero_puppy",
+      "remaining companion animations",
+      "captive_sniper/rocket/flame",
+      "flame attack",
+      "rocket continuity"
+    ],
+    "note": "Repeated group generations contained animal ears/tails/wings or invented designs and were rejected. No GitHub or runtime changes."
+  },
+  {
+    "id": "hero_sprite",
+    "source": "heroines/hero_sprite/hero_sprite-rear-master-source-v11.png",
+    "source_board": null,
+    "source_crop_box": null,
+    "source_sha256": "edb46b715e8ca02bfa39f837446fa8f81baedb5814f852ca349445f8b38e5ac9",
+    "source_crop": "heroines/hero_sprite/hero_sprite-rear-clean-test-v11.png",
+    "frames": 1,
+    "target_frames": 15,
+    "target_test_size": [
+      18,
+      22
+    ],
+    "density2x_test_size": [
+      36,
+      44
+    ],
+    "size_test": "heroines/hero_sprite/hero_sprite-rear-18x22-test-v11.png",
+    "density2x_test": "heroines/hero_sprite/hero_sprite-rear-36x44-test-v11.png",
+    "status": "static candidate, not game-ready",
+    "note": "Independent transparent original. Red single braid, green vest, rope and kettle retained. Exact SD outfit and foot anchor require verification. No animation, integration, or runtime testing."
+  },
+  {
+    "id": "hero_newt",
+    "source": "heroines/hero_newt/hero_newt-rear-board-crop-v11.png",
+    "source_board": "heroines/reference/three-human-companions-board-source-v11.png",
+    "source_crop_box": [
+      449,
+      393,
+      560,
+      563
+    ],
+    "source_sha256": "c02829e35fc60a25af5755af8039a160d9a025333ecbe30a537c5131aa9d4d5b",
+    "source_crop": "heroines/hero_newt/hero_newt-rear-clean-test-v11.png",
+    "frames": 1,
+    "target_frames": 15,
+    "target_test_size": [
+      18,
+      22
+    ],
+    "density2x_test_size": [
+      36,
+      44
+    ],
+    "size_test": "heroines/hero_newt/hero_newt-rear-18x22-test-v11.png",
+    "density2x_test": "heroines/hero_newt/hero_newt-rear-36x44-test-v11.png",
+    "status": "low-resolution board-derived silhouette test; provisional reference only, not independent master or production frame",
+    "note": "Board crop, not independent original. Human rear walking pose; orange curls and yellow helmet present; wrench and actual SD costume need reconciliation. No animation, integration, or runtime testing."
+  },
+  {
+    "id": "hero_puppy",
+    "source": "heroines/hero_puppy/hero_puppy-rear-board-crop-v11.png",
+    "source_board": "heroines/reference/three-human-companions-board-source-v11.png",
+    "source_crop_box": [
+      449,
+      650,
+      560,
+      817
+    ],
+    "source_sha256": "81f9c26fef099b2f2a01388955f2c73b0189d47781f8282c109127136426d5fa",
+    "source_crop": "heroines/hero_puppy/hero_puppy-rear-clean-test-v11.png",
+    "frames": 1,
+    "target_frames": 15,
+    "target_test_size": [
+      18,
+      22
+    ],
+    "density2x_test_size": [
+      36,
+      44
+    ],
+    "size_test": "heroines/hero_puppy/hero_puppy-rear-18x22-test-v11.png",
+    "density2x_test": "heroines/hero_puppy/hero_puppy-rear-36x44-test-v11.png",
+    "status": "low-resolution board-derived silhouette test; provisional reference only, not independent master or production frame",
+    "note": "Board crop, not independent original. Human rear walking pose; brown hair and pink bow present; ticket-office cap/attire and coin purse need reconciliation. No animation, integration, or runtime testing."
+  },
+  {
+    "id": "phase2-v11-status",
+    "independent_rear_candidates": 7,
+    "board_reference_only": [
+      "hero_newt",
+      "hero_puppy"
+    ],
+    "pending": [
+      "hero_newt independent original",
+      "hero_puppy independent original",
+      "remaining companion frames",
+      "captive_sniper/rocket/flame",
+      "flame attack",
+      "rocket continuity"
+    ],
+    "note": "Generated boards contain false progress/file count claims; reference only. No GitHub or runtime changes."
+  },
+  {
+    "id": "hero_newt",
+    "version": "v12",
+    "source": "heroines/hero_newt/hero_newt-rear-master-source-v12.png",
+    "source_size": [
+      1122,
+      1402
+    ],
+    "source_sha256": "19305442499f567ef55dc7ca0d46860ff2ceadeea0c4adf9f094d0eb8815e0be",
+    "source_bbox": [
+      273,
+      118,
+      838,
+      1336
+    ],
+    "source_crop": "heroines/hero_newt/hero_newt-rear-master-crop-v12.png",
+    "frames": 1,
+    "target_frames": 15,
+    "target_test_size": [
+      18,
+      22
+    ],
+    "density2x_test_size": [
+      36,
+      44
+    ],
+    "size_test": "heroines/hero_newt/hero_newt-rear-18x22-test-v12.png",
+    "density2x_test": "heroines/hero_newt/hero_newt-rear-36x44-test-v12.png",
+    "status": "independent rear pose candidate; not game-ready; supersedes board crop for reference",
+    "alpha_cutoff": 128,
+    "note": "Orange curls, yellow helmet, ochre overalls and large silver wrench. Slight stepped stance; not confirmed idle. Exact village SD and anchors pending. No animation/runtime integration."
+  },
+  {
+    "id": "phase2-v12-status",
+    "independent_rear_candidates": 8,
+    "board_reference_only": [
+      "hero_puppy"
+    ],
+    "pending": [
+      "hero_puppy independent original",
+      "remaining companion frames",
+      "captive_sniper/rocket/flame",
+      "flame attack",
+      "rocket continuity"
+    ],
+    "note": "Composite boards rejected. Puppy generation failed with image tool error. No GitHub or runtime changes."
+  },
+  {
+    "id": "hero_puppy",
+    "version": "v13",
+    "source": "heroines/hero_puppy/hero_puppy-rear-master-source-v13.png",
+    "source_size": [
+      1122,
+      1402
+    ],
+    "source_sha256": "c4094c9d23d0999f3f43f90c257eef5cffafd280bc3bc2aeaf35b53bcdac197f",
+    "source_bbox": [
+      239,
+      117,
+      862,
+      1298
+    ],
+    "source_crop": "heroines/hero_puppy/hero_puppy-rear-master-crop-v13.png",
+    "frames": 1,
+    "target_frames": 15,
+    "target_test_size": [
+      18,
+      22
+    ],
+    "density2x_test_size": [
+      36,
+      44
+    ],
+    "size_test": "heroines/hero_puppy/hero_puppy-rear-18x22-test-v13.png",
+    "density2x_test": "heroines/hero_puppy/hero_puppy-rear-36x44-test-v13.png",
+    "status": "independent rear pose candidate; not game-ready; supersedes board crop for reference",
+    "alpha_cutoff": 128,
+    "note": "Brown hair, pink ribbon, burgundy ticket attendant uniform, coin pouch. No animal ears or tail. Exact village SD and anchors pending. Nabi walk attempt returned unrelated board and was rejected."
+  },
+  {
+    "id": "phase2-v13-status",
+    "independent_rear_candidates": 9,
+    "board_reference_only": [],
+    "pending": [
+      "remaining companion frames",
+      "captive_sniper/rocket/flame",
+      "flame attack",
+      "rocket continuity",
+      "runtime checks"
+    ],
+    "review": "remaster_v13_review.png",
+    "note": "All nine have non-board representative candidates, not full animations. No GitHub or runtime changes."
+  }
+]

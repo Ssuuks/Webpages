@@ -1,0 +1,1623 @@
+{
+  "schema_version": 1,
+  "bundle": "remaster_v13",
+  "source_repository": "Ssuuks/Webpages",
+  "source_ref": "main",
+  "source_commit": "1bd6d23ad02f3dda2ebf9d4067eb372a74f07f73",
+  "source_directory": "squad/art-concepts/remaster/v13",
+  "archive_count": 8,
+  "expected_extracted_file_count": 192,
+  "extracted_file_count": 192,
+  "total_uncompressed_bytes": 69641792,
+  "verification": {
+    "zip_crc": "passed for all 8 archives",
+    "member_crc_and_size": "passed for every extracted member",
+    "sha256_inventory": "passed; extracted files match source archive members",
+    "duplicate_paths": "none",
+    "unsafe_paths_or_symlinks": "none"
+  },
+  "archives": [
+    {
+      "name": "remaster_v13_pack_01.zip",
+      "size_bytes": 9104654,
+      "sha256": "ddcfc307da6bef9d805215c9b833da2fc704bbbff9f2c3fa93cdb4aa4ab17467",
+      "git_blob_sha1": "28e4ccbbabc2b0175371f74ab99d8e21c6269a63",
+      "entry_count": 35,
+      "uncompressed_bytes": 9442583
+    },
+    {
+      "name": "remaster_v13_pack_02.zip",
+      "size_bytes": 9100834,
+      "sha256": "a3ba5b3e0547a236e83629f58dba6b23aad923794b03e429ffbc036998c45e43",
+      "git_blob_sha1": "d6bf68fa82c4225e8f1b37e115e7a80215aaffca",
+      "entry_count": 13,
+      "uncompressed_bytes": 9157434
+    },
+    {
+      "name": "remaster_v13_pack_03.zip",
+      "size_bytes": 9367112,
+      "sha256": "598d7ff5807454fc7f1a88e2284066b51d77bc255537c0a177180a9078c25392",
+      "git_blob_sha1": "d8858491fe59a513c41155361cab48a2fa132554",
+      "entry_count": 17,
+      "uncompressed_bytes": 9423521
+    },
+    {
+      "name": "remaster_v13_pack_04.zip",
+      "size_bytes": 8928643,
+      "sha256": "4031afa70e3e0cf81000f79d91a283c3259a9f5c602e675c53d487b40b665cce",
+      "git_blob_sha1": "3f089c9751b0fd65ec9cca11e98ac41c1ebad420",
+      "entry_count": 18,
+      "uncompressed_bytes": 9080238
+    },
+    {
+      "name": "remaster_v13_pack_05.zip",
+      "size_bytes": 7039857,
+      "sha256": "71e19bd8a78c573f2d0a042ec1bd1990b63919169e99b17c1dc901f37a498d08",
+      "git_blob_sha1": "d85fcc4858b8ecf939ea8a5026eee14016ce0550",
+      "entry_count": 31,
+      "uncompressed_bytes": 7435889
+    },
+    {
+      "name": "remaster_v13_pack_06.zip",
+      "size_bytes": 7397891,
+      "sha256": "98492105a80817e5e863b75d586c80c4d17f0af54e58cf195cba5414357c0cbe",
+      "git_blob_sha1": "07eb60dd6984efe59592dc186cdde6badf509ff8",
+      "entry_count": 5,
+      "uncompressed_bytes": 7467396
+    },
+    {
+      "name": "remaster_v13_pack_07.zip",
+      "size_bytes": 9263037,
+      "sha256": "d1cab373d8c79714607426d95a2ab7e3a6be2942838274594370861adea313d6",
+      "git_blob_sha1": "4565a647a00a9bd9301af41e3f21acdb224f6fb0",
+      "entry_count": 20,
+      "uncompressed_bytes": 9841189
+    },
+    {
+      "name": "remaster_v13_pack_08.zip",
+      "size_bytes": 7686842,
+      "sha256": "b5e053fc05c8c906fb4c86eb00f6c6dbedca1c25e0068d4fec20c1efea996f55",
+      "git_blob_sha1": "5e997ec1e74377108ac8f7722a172a9d9a3798b9",
+      "entry_count": 53,
+      "uncompressed_bytes": 7793542
+    }
+  ],
+  "files": [
+    {
+      "path": "v13/README.md",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "README.md",
+      "size_bytes": 9682,
+      "crc32": "332e28ef",
+      "sha256": "b18ac73ffb791a6564ae55712df7e0016964bdb072042067a09794066c31dd3f"
+    },
+    {
+      "path": "v13/allies/captive_medic/captive_medic-1x-test-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/captive_medic/captive_medic-1x-test-v01.png",
+      "size_bytes": 1390,
+      "crc32": "506284ce",
+      "sha256": "5638c3d874e1bc7538f0168de89862917503b0ea07039496d02bd25476b52c93"
+    },
+    {
+      "path": "v13/allies/captive_medic/captive_medic-2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/captive_medic/captive_medic-2x-test-v01.png",
+      "size_bytes": 4648,
+      "crc32": "e51faeb6",
+      "sha256": "f32f85c6354375a6e793669fdd224e1158d6896c1ba74dcbfe54b0f8da5aa561"
+    },
+    {
+      "path": "v13/allies/captive_medic/captive_medic-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/captive_medic/captive_medic-clean-grid-v01.png",
+      "size_bytes": 507944,
+      "crc32": "9f712f0c",
+      "sha256": "2c17fe94df3e6b608d9d20841659a648b9c6cd4e0712e4081bd8fe9fbc1f190f"
+    },
+    {
+      "path": "v13/allies/captive_medic/captive_medic-source-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/captive_medic/captive_medic-source-v01.png",
+      "size_bytes": 817627,
+      "crc32": "81e3df28",
+      "sha256": "ff89a6fed7dbc3cc6a229c031630c65eecd7db54a4e19bb8bcf4998e7d4e3661"
+    },
+    {
+      "path": "v13/allies/flame/flame-movement-1x-test-v02.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/flame/flame-movement-1x-test-v02.png",
+      "size_bytes": 2024,
+      "crc32": "8b5968e6",
+      "sha256": "6d31912c2aae3a8ca5c211bc9fa5a895d82b8edbdd3144c014ee3e3fb1493dce"
+    },
+    {
+      "path": "v13/allies/flame/flame-movement-2x-test-v02.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/flame/flame-movement-2x-test-v02.png",
+      "size_bytes": 7027,
+      "crc32": "464981df",
+      "sha256": "15bcbdcf228c11d7a5cf5c72d28aa848ac5a680806c43451d37d4ed886b1b488"
+    },
+    {
+      "path": "v13/allies/flame/flame-movement-clean-grid-v02.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/flame/flame-movement-clean-grid-v02.png",
+      "size_bytes": 268106,
+      "crc32": "6ebd63af",
+      "sha256": "67c0017c101466f97c7e91b4ad9f16edfbfd14412d4d98ad57a92b17e94e926c"
+    },
+    {
+      "path": "v13/allies/flame/flame-movement-palette-candidate-v02.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/flame/flame-movement-palette-candidate-v02.png",
+      "size_bytes": 264121,
+      "crc32": "1eb6be0a",
+      "sha256": "5234cc8ac200fb51bca3234d897b81c41091f989e23a6a63a1c2035e6db54b62"
+    },
+    {
+      "path": "v13/allies/flame/flame-movement-preview-v02.gif",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/flame/flame-movement-preview-v02.gif",
+      "size_bytes": 14438,
+      "crc32": "53182cc6",
+      "sha256": "c554963cf4159236f1f0cf9157f690dd1c12aac10aa44e33f4071f5996c8b5ce"
+    },
+    {
+      "path": "v13/allies/flame/flame-movement-source-v02.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/flame/flame-movement-source-v02.png",
+      "size_bytes": 779073,
+      "crc32": "855b47e7",
+      "sha256": "402869a95adbf29121b6e6ddcf95413d897ea4d330f55c26151834e71ed939ec"
+    },
+    {
+      "path": "v13/allies/medic/medic-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/medic/medic-clean-grid-v01.png",
+      "size_bytes": 601981,
+      "crc32": "55ce9eba",
+      "sha256": "60967b4d6e5d16a3d34df0f616afa738d2b2d168b9761170aa51046e03335c2e"
+    },
+    {
+      "path": "v13/allies/medic/medic-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/medic/medic-density2x-test-v01.png",
+      "size_bytes": 7388,
+      "crc32": "65e7deb9",
+      "sha256": "fc1f75ef52561b3ded56c7eb1419b7e0bb90feb98f28a146cfeea2857f9e4d8f"
+    },
+    {
+      "path": "v13/allies/medic/medic-size-test-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/medic/medic-size-test-v01.png",
+      "size_bytes": 2194,
+      "crc32": "a2d59cdf",
+      "sha256": "9257e11497c1329ece7abc1ab3d126adbd160279ea2b39ce0eecacaecdb8e472"
+    },
+    {
+      "path": "v13/allies/medic/medic-source-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/medic/medic-source-v01.png",
+      "size_bytes": 1481696,
+      "crc32": "48c62a0f",
+      "sha256": "d5bea5e30f96be4260fbc67e939861ee4b99b3c4ca6b78aa6403f044577c965e"
+    },
+    {
+      "path": "v13/allies/rocket/rocket-attack-1x-test-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/rocket/rocket-attack-1x-test-v01.png",
+      "size_bytes": 988,
+      "crc32": "a6843743",
+      "sha256": "3a30c18c5ddd4e43cfd1b3b3fdaefc01ea382ecff9c1a2e0903e18f6902b5235"
+    },
+    {
+      "path": "v13/allies/rocket/rocket-attack-2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/rocket/rocket-attack-2x-test-v01.png",
+      "size_bytes": 2967,
+      "crc32": "87c86349",
+      "sha256": "a07a970f5f5d230d5b8a16499f4807b649344b7d90270add85a4a63861b6bab6"
+    },
+    {
+      "path": "v13/allies/rocket/rocket-attack-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/rocket/rocket-attack-clean-grid-v01.png",
+      "size_bytes": 112346,
+      "crc32": "269714f7",
+      "sha256": "defa4eff8aca4f69670b5afcb6f9cdfeda6ed8cf4bf4a1b9bcf1d9869731c137"
+    },
+    {
+      "path": "v13/allies/rocket/rocket-attack-source-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/rocket/rocket-attack-source-v01.png",
+      "size_bytes": 646760,
+      "crc32": "96f0c91f",
+      "sha256": "4c49a97bcb9b648b6948643630ea9b4c6b3acdccb6020ef74b6db64e514914ca"
+    },
+    {
+      "path": "v13/allies/rocket/rocket-movement-1x-test-v02.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/rocket/rocket-movement-1x-test-v02.png",
+      "size_bytes": 2331,
+      "crc32": "51f51347",
+      "sha256": "e5a1ef0a83ccf914b3f3547b3cb367b2e0f35bae4283d6458f7c222bb9c81a85"
+    },
+    {
+      "path": "v13/allies/rocket/rocket-movement-2x-test-v02.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/rocket/rocket-movement-2x-test-v02.png",
+      "size_bytes": 7433,
+      "crc32": "c73b2089",
+      "sha256": "aae5752ab228fa4bd1c24866a6d0d96471d99004c02d048ffa5d65414f16f8b9"
+    },
+    {
+      "path": "v13/allies/rocket/rocket-movement-clean-grid-v02.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/rocket/rocket-movement-clean-grid-v02.png",
+      "size_bytes": 294060,
+      "crc32": "d3f54081",
+      "sha256": "75fcb42058471c87c49d2c83e62c29d6d291d0a6e2a8bd09cdba46c8da38dde1"
+    },
+    {
+      "path": "v13/allies/rocket/rocket-movement-palette-candidate-v02.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/rocket/rocket-movement-palette-candidate-v02.png",
+      "size_bytes": 289834,
+      "crc32": "ce0126e3",
+      "sha256": "69e1630767024e100c03b9cc0d5824eb08543ed7a25a3f1266b99b6d86fa0310"
+    },
+    {
+      "path": "v13/allies/rocket/rocket-movement-preview-v02.gif",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/rocket/rocket-movement-preview-v02.gif",
+      "size_bytes": 16348,
+      "crc32": "4a2d35a9",
+      "sha256": "61c6ff8f4079195a10ffc7e6bb9e71be6ee7445241db73caa5a67db2cff6d91c"
+    },
+    {
+      "path": "v13/allies/rocket/rocket-movement-source-v02.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/rocket/rocket-movement-source-v02.png",
+      "size_bytes": 769428,
+      "crc32": "c4dd5908",
+      "sha256": "3e7b17a72fcd36ce917b620453d427763f61943423f3673b9da4f34f5418cff1"
+    },
+    {
+      "path": "v13/allies/sniper/sniper-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/sniper/sniper-clean-grid-v01.png",
+      "size_bytes": 573249,
+      "crc32": "e21747d1",
+      "sha256": "92b651f6ecd998ca6e6777ff873d439d720a8be7f755d9e3b5745546f2afd2eb"
+    },
+    {
+      "path": "v13/allies/sniper/sniper-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/sniper/sniper-density2x-test-v01.png",
+      "size_bytes": 6792,
+      "crc32": "0beb1f8c",
+      "sha256": "343e7d693b2ae0375720fba73031f0152a5a7104435aca11985045c8cdeaafab"
+    },
+    {
+      "path": "v13/allies/sniper/sniper-idle-preview-v01.gif",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/sniper/sniper-idle-preview-v01.gif",
+      "size_bytes": 11595,
+      "crc32": "cbf40999",
+      "sha256": "f291b027819a541005333c8f3fcc22604ba604dd7f4edda2348e76f50d6eeef8"
+    },
+    {
+      "path": "v13/allies/sniper/sniper-size-test-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/sniper/sniper-size-test-v01.png",
+      "size_bytes": 1969,
+      "crc32": "e9d5e088",
+      "sha256": "1e4b1f528d89e0f761540273836038edd91ef4f584c0a9fe003fe85692ec277c"
+    },
+    {
+      "path": "v13/allies/sniper/sniper-source-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/sniper/sniper-source-v01.png",
+      "size_bytes": 1412772,
+      "crc32": "9e08632d",
+      "sha256": "8f5e95d65f2988073c82fd94ee8dda3098be2e3e3a6cd23848e5a54feb6211ed"
+    },
+    {
+      "path": "v13/allies/sniper/sniper-walk-preview-v01.gif",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/sniper/sniper-walk-preview-v01.gif",
+      "size_bytes": 22946,
+      "crc32": "36441845",
+      "sha256": "5b882a892dc2133b34dd34a950679386c9f476b047cbb50126b5a94eab408c82"
+    },
+    {
+      "path": "v13/allies/soldier/soldier-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/soldier/soldier-clean-grid-v01.png",
+      "size_bytes": 492057,
+      "crc32": "4f86e1fa",
+      "sha256": "7011fe08aab7fcba8326641b7939376387f242a5233104eaa671881bd3c7ce93"
+    },
+    {
+      "path": "v13/allies/soldier/soldier-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/soldier/soldier-density2x-test-v01.png",
+      "size_bytes": 6857,
+      "crc32": "85b15ff7",
+      "sha256": "f8a127ce3f7999b93bbae7da9480e0130d6aaa0bd56fb8b62cd5af49fd29624a"
+    },
+    {
+      "path": "v13/allies/soldier/soldier-size-test-14x14-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/soldier/soldier-size-test-14x14-v01.png",
+      "size_bytes": 1994,
+      "crc32": "4ccb53ca",
+      "sha256": "f0f8b2887f3bfcdd1808a6482b6314d9424c922a1934dca6d7272b04fe92e279"
+    },
+    {
+      "path": "v13/allies/soldier/soldier-size-test-indexed-v01.png",
+      "source_archive": "remaster_v13_pack_01.zip",
+      "source_member": "allies/soldier/soldier-size-test-indexed-v01.png",
+      "size_bytes": 518,
+      "crc32": "7122d2a0",
+      "sha256": "5ac0ebe96f0decb597d5b22132453c37d823b984920f54e1f149e902277d0741"
+    },
+    {
+      "path": "v13/allies/soldier/soldier-source-v01.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/soldier/soldier-source-v01.png",
+      "size_bytes": 1524523,
+      "crc32": "94bb28c1",
+      "sha256": "a874ba6ca35bd9b15638807bce96bf0d51917d3565da904a2ff044d2c9cfed48"
+    },
+    {
+      "path": "v13/allies/sq10/sq10-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq10/sq10-clean-grid-v01.png",
+      "size_bytes": 566221,
+      "crc32": "3f2955a3",
+      "sha256": "979b491729bad4a178953f3d5322b1ce7038d80fa365be16b2e0a6f1db679b1b"
+    },
+    {
+      "path": "v13/allies/sq10/sq10-clean-grid-v02.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq10/sq10-clean-grid-v02.png",
+      "size_bytes": 787540,
+      "crc32": "1bd123fb",
+      "sha256": "59558d1646d365f58c31eff0a0319da6709c8135033baeab632c110ef4aa5283"
+    },
+    {
+      "path": "v13/allies/sq10/sq10-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq10/sq10-density2x-test-v01.png",
+      "size_bytes": 13158,
+      "crc32": "de16b9f7",
+      "sha256": "de13c0eb274f86b797e116b1641ea57832dea81a9ed53a7839c4a974a915a610"
+    },
+    {
+      "path": "v13/allies/sq10/sq10-density2x-test-v02.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq10/sq10-density2x-test-v02.png",
+      "size_bytes": 10514,
+      "crc32": "788e3562",
+      "sha256": "4740de4903bd2a76346475fa837aa32189b0ffcb5e1a50d5e7b8b18ffbaf8c53"
+    },
+    {
+      "path": "v13/allies/sq10/sq10-size-test-18x18-v01.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq10/sq10-size-test-18x18-v01.png",
+      "size_bytes": 3911,
+      "crc32": "07e9d2e5",
+      "sha256": "36c0e8acfbc328c326ce9ff95d76791b2d74e648d0bba71336c67511b443175c"
+    },
+    {
+      "path": "v13/allies/sq10/sq10-size-test-v02.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq10/sq10-size-test-v02.png",
+      "size_bytes": 3355,
+      "crc32": "283b885d",
+      "sha256": "f67d70c2e5c87cdb111cadcf2036b6350ee2ea399998c5dbde63f62924c9a5c3"
+    },
+    {
+      "path": "v13/allies/sq10/sq10-source-v01.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq10/sq10-source-v01.png",
+      "size_bytes": 1399819,
+      "crc32": "8d305e49",
+      "sha256": "27f693889d4e65651990ad4e402756f7e10d2cf0491a9570b8bb22b32e6b8777"
+    },
+    {
+      "path": "v13/allies/sq10/sq10-source-v02.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq10/sq10-source-v02.png",
+      "size_bytes": 1676575,
+      "crc32": "58fc4a87",
+      "sha256": "821b346427b28ff412f4d2eb2e5d0284ec15150ae82d51cb158ee8bcf5888f0f"
+    },
+    {
+      "path": "v13/allies/sq100/sq100-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq100/sq100-clean-grid-v01.png",
+      "size_bytes": 1180478,
+      "crc32": "59779021",
+      "sha256": "66a30923ad6a757c5db6e329d19a24d6dde83b265876daa00c8d0e2da7d762f7"
+    },
+    {
+      "path": "v13/allies/sq100/sq100-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq100/sq100-density2x-test-v01.png",
+      "size_bytes": 21428,
+      "crc32": "3a962f11",
+      "sha256": "86273adfadd69bbbd093cae0bc254f27536122b6df9a2d61518a4754f8ea5072"
+    },
+    {
+      "path": "v13/allies/sq100/sq100-size-test-v01.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq100/sq100-size-test-v01.png",
+      "size_bytes": 6138,
+      "crc32": "63c63aed",
+      "sha256": "6185b7bc226b3604d1a01e5184b14d17c227ee1ea4c4961a735e5b47418b3338"
+    },
+    {
+      "path": "v13/allies/sq100/sq100-source-v01.png",
+      "source_archive": "remaster_v13_pack_02.zip",
+      "source_member": "allies/sq100/sq100-source-v01.png",
+      "size_bytes": 1963774,
+      "crc32": "779b383f",
+      "sha256": "58ac3793156b2f28880a0720575e3642d3cac5dffa5d2fbd0478603a5aaa8d0f"
+    },
+    {
+      "path": "v13/allies/sq1000/sq1000-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "allies/sq1000/sq1000-clean-grid-v01.png",
+      "size_bytes": 1009243,
+      "crc32": "34cc8a57",
+      "sha256": "d06a655faf59dfc8093d8efbb3f18af6c6c14175124281aaf22622a2a5536c3c"
+    },
+    {
+      "path": "v13/allies/sq1000/sq1000-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "allies/sq1000/sq1000-density2x-test-v01.png",
+      "size_bytes": 18573,
+      "crc32": "3e9695ee",
+      "sha256": "8f5392b7e9e3da1dfb848ce951162a00bd7a6c8382e2a8cde2c8cfd9ee8465a6"
+    },
+    {
+      "path": "v13/allies/sq1000/sq1000-size-test-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "allies/sq1000/sq1000-size-test-v01.png",
+      "size_bytes": 5602,
+      "crc32": "1aeaa979",
+      "sha256": "986711afb6cbb818389cf267a12a1a9c9f60fe20dd0c4ade876c38f53a1bc277"
+    },
+    {
+      "path": "v13/allies/sq1000/sq1000-source-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "allies/sq1000/sq1000-source-v01.png",
+      "size_bytes": 1816898,
+      "crc32": "0a907df9",
+      "sha256": "0d37d354444708dbb9758b1e93813ae9f220cc3b932f1ef151b354c316155475"
+    },
+    {
+      "path": "v13/density-comparison-v02.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "density-comparison-v02.png",
+      "size_bytes": 96963,
+      "crc32": "fa63d601",
+      "sha256": "527119946dd35bac36ce5a744134ea4f517b70b9ff3fb8ba1e9ab4eb6a38f226"
+    },
+    {
+      "path": "v13/density-comparison.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "density-comparison.png",
+      "size_bytes": 45487,
+      "crc32": "1f88a4a5",
+      "sha256": "0439f38ed86dadb0bcb3c319de4bc07c335ee397af5563ad7a752806821e3b2d"
+    },
+    {
+      "path": "v13/enemies/brute/brute-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "enemies/brute/brute-clean-grid-v01.png",
+      "size_bytes": 992997,
+      "crc32": "753b6bca",
+      "sha256": "6fb3dfe49e661d13dbdc781755edc0ef0a3cc1e6befc22d12309f57a65ea483e"
+    },
+    {
+      "path": "v13/enemies/brute/brute-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "enemies/brute/brute-density2x-test-v01.png",
+      "size_bytes": 29243,
+      "crc32": "79b218f9",
+      "sha256": "926cf655675e6e7d9fd0a5bc45548c08866aabbddcddd3e1c6c2f8a1f0c158d9"
+    },
+    {
+      "path": "v13/enemies/brute/brute-size-test-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "enemies/brute/brute-size-test-v01.png",
+      "size_bytes": 8462,
+      "crc32": "7b06c8df",
+      "sha256": "0232c648905500ddc0ba083afed341878de3ff171241fe25765f3f7fbd6506c2"
+    },
+    {
+      "path": "v13/enemies/brute/brute-source-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "enemies/brute/brute-source-v01.png",
+      "size_bytes": 2126270,
+      "crc32": "7e787bed",
+      "sha256": "256b110541308aece8bc91a8d64ea63cc87dc18b7ce9559a9463e51bd99ce4bb"
+    },
+    {
+      "path": "v13/enemies/grunt/grunt-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "enemies/grunt/grunt-clean-grid-v01.png",
+      "size_bytes": 754868,
+      "crc32": "efc10f22",
+      "sha256": "6b5df4076e043a4f8ba91dda7b4c22b16ea0d6c15ec96e1be8f67947c078d1b7"
+    },
+    {
+      "path": "v13/enemies/grunt/grunt-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "enemies/grunt/grunt-density2x-test-v01.png",
+      "size_bytes": 7426,
+      "crc32": "cbd8cfa7",
+      "sha256": "0d2a9b57edcc0ed3e05c4cdfaaad92c6750b73a23b2099a8f37889354aaeb532"
+    },
+    {
+      "path": "v13/enemies/grunt/grunt-size-test-14x15-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "enemies/grunt/grunt-size-test-14x15-v01.png",
+      "size_bytes": 2133,
+      "crc32": "1e284ab1",
+      "sha256": "f343b716634fc468cb12750d0fea25022b3e53d57ed5b782c5c4775523cdfb05"
+    },
+    {
+      "path": "v13/enemies/grunt/grunt-source-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "enemies/grunt/grunt-source-v01.png",
+      "size_bytes": 1689750,
+      "crc32": "70ff2b6e",
+      "sha256": "ba16463a3fbf9509d9d7ff229069edd499092aec1dea60c729c0c7f4bc12b656"
+    },
+    {
+      "path": "v13/enemies/runner/runner-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "enemies/runner/runner-clean-grid-v01.png",
+      "size_bytes": 809151,
+      "crc32": "8891de12",
+      "sha256": "ce5d1d9bef3efb806d0361e3d3c20b73c16ee1dfa1f431d7afa09480c1857ba1"
+    },
+    {
+      "path": "v13/enemies/runner/runner-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "enemies/runner/runner-density2x-test-v01.png",
+      "size_bytes": 8038,
+      "crc32": "bb07d160",
+      "sha256": "2ab74a84839077c1674b0e2f20e3010d087c5d0529908a296be78d7ed38bb079"
+    },
+    {
+      "path": "v13/enemies/runner/runner-size-test-v01.png",
+      "source_archive": "remaster_v13_pack_03.zip",
+      "source_member": "enemies/runner/runner-size-test-v01.png",
+      "size_bytes": 2417,
+      "crc32": "df003dcd",
+      "sha256": "28a14b112275b03e076fab0624b0262759526a5def58245374b51b4bc80d85a6"
+    },
+    {
+      "path": "v13/enemies/runner/runner-source-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "enemies/runner/runner-source-v01.png",
+      "size_bytes": 1792982,
+      "crc32": "b246a7fb",
+      "sha256": "5c6d0d7862df11f24732302fd2276d4d1589a6f6f3104c239f9a30a1224d2ed7"
+    },
+    {
+      "path": "v13/enemies/spit/spit-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "enemies/spit/spit-clean-grid-v01.png",
+      "size_bytes": 809807,
+      "crc32": "993fa3d5",
+      "sha256": "14014b750f94fb40d65e636bd1910ecaebcf7e60da3b11fe16d1717a6e0d748f"
+    },
+    {
+      "path": "v13/enemies/spit/spit-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "enemies/spit/spit-density2x-test-v01.png",
+      "size_bytes": 7134,
+      "crc32": "c008d232",
+      "sha256": "e6741823efd479376c50def5adf83984adcf0620366de053cf7eba8c89294c77"
+    },
+    {
+      "path": "v13/enemies/spit/spit-size-test-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "enemies/spit/spit-size-test-v01.png",
+      "size_bytes": 1988,
+      "crc32": "b2858a0e",
+      "sha256": "ef1580d04367e284d41811b6cf8c5cc3462379d76417097551f5d356abada224"
+    },
+    {
+      "path": "v13/enemies/spit/spit-source-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "enemies/spit/spit-source-v01.png",
+      "size_bytes": 1833940,
+      "crc32": "800b623e",
+      "sha256": "20fc40ff35d40ddd2a1ba6f1392aeda3aca953470f01c5fd580b75d1ee5af690"
+    },
+    {
+      "path": "v13/environment-review-v03.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "environment-review-v03.png",
+      "size_bytes": 422273,
+      "crc32": "805193ff",
+      "sha256": "f4eb114cb181a9241b32ba105707db80592186f27551a92381a96b1886c61952"
+    },
+    {
+      "path": "v13/heroines/hero_bori/hero_bori-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_bori/hero_bori-clean-grid-v01.png",
+      "size_bytes": 901676,
+      "crc32": "cbdbab6d",
+      "sha256": "ab88996d6e9b50ef510ac073fdf4ea4577e77ed10780bf9fd5886665fc3b02a2"
+    },
+    {
+      "path": "v13/heroines/hero_bori/hero_bori-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_bori/hero_bori-density2x-test-v01.png",
+      "size_bytes": 17994,
+      "crc32": "852b2ecc",
+      "sha256": "22afd9dc149eb759b5ca545119f279df7bcb7425d342c372b89bc425ca1e5469"
+    },
+    {
+      "path": "v13/heroines/hero_bori/hero_bori-movement-source-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_bori/hero_bori-movement-source-v01.png",
+      "size_bytes": 1831182,
+      "crc32": "eebce294",
+      "sha256": "6c9add5a2bd626c6013a3f280475a99678a6e5a2fe315ab65925bf04cb1fe21c"
+    },
+    {
+      "path": "v13/heroines/hero_bori/hero_bori-size-test-18x22-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_bori/hero_bori-size-test-18x22-v01.png",
+      "size_bytes": 5204,
+      "crc32": "d1f3c8a1",
+      "sha256": "a5d11ca7d4e3d16c71a7c90717d5ec0e4bd91b854511cf8dabd995b2798825cc"
+    },
+    {
+      "path": "v13/heroines/hero_bori/hero_bori-walk-preview-v01.gif",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_bori/hero_bori-walk-preview-v01.gif",
+      "size_bytes": 30234,
+      "crc32": "7e3c9b84",
+      "sha256": "e2a691df2aece0088562940c28ef542e429695231b43fb437f472a7e63ab35f4"
+    },
+    {
+      "path": "v13/heroines/hero_cat/hero_cat-rear-master-18x22-test-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_cat/hero_cat-rear-master-18x22-test-v01.png",
+      "size_bytes": 730,
+      "crc32": "9a6c4fae",
+      "sha256": "6d930c43d653aa389c2b30e586bbbb9fa90d17758b0b9ff38dbf184c9fef14bc"
+    },
+    {
+      "path": "v13/heroines/hero_cat/hero_cat-rear-master-36x44-test-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_cat/hero_cat-rear-master-36x44-test-v01.png",
+      "size_bytes": 2219,
+      "crc32": "080158d4",
+      "sha256": "736c0aae5547c0959f0efebce57666317b5ac9d7372d3fe83875ea704e60f224"
+    },
+    {
+      "path": "v13/heroines/hero_cat/hero_cat-rear-master-crop-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_cat/hero_cat-rear-master-crop-v01.png",
+      "size_bytes": 500308,
+      "crc32": "665d082c",
+      "sha256": "e531d53ee7a5f4044d1996866b71a4de8f532da989c32411d30d967d1a236155"
+    },
+    {
+      "path": "v13/heroines/hero_cat/hero_cat-rear-master-source-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_cat/hero_cat-rear-master-source-v01.png",
+      "size_bytes": 675300,
+      "crc32": "c7198b58",
+      "sha256": "c5fc6d22d05441f23a9176b4073e4bb135c81d834d51268f6ca3eba539243682"
+    },
+    {
+      "path": "v13/heroines/hero_fox/hero_fox-rear-master-18x22-test-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_fox/hero_fox-rear-master-18x22-test-v01.png",
+      "size_bytes": 833,
+      "crc32": "8502f515",
+      "sha256": "3f2b65bd557bd182c9beb18066ca0cc181df854625ebafbb79676e560127e7e1"
+    },
+    {
+      "path": "v13/heroines/hero_fox/hero_fox-rear-master-36x44-test-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_fox/hero_fox-rear-master-36x44-test-v01.png",
+      "size_bytes": 2621,
+      "crc32": "6b485d12",
+      "sha256": "b0e4b7605037fc8b254fca22ee66290b4c6203e734309f87212f7fd00ae49d7a"
+    },
+    {
+      "path": "v13/heroines/hero_fox/hero_fox-rear-master-crop-v01.png",
+      "source_archive": "remaster_v13_pack_04.zip",
+      "source_member": "heroines/hero_fox/hero_fox-rear-master-crop-v01.png",
+      "size_bytes": 243813,
+      "crc32": "38200f0a",
+      "sha256": "569e96eabf06b3cdbb6971ac4a45fad0ec16853f1ed42da621ed3bcda110624a"
+    },
+    {
+      "path": "v13/heroines/hero_mungchi/hero_mungchi-clean-grid-v01.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_mungchi/hero_mungchi-clean-grid-v01.png",
+      "size_bytes": 966479,
+      "crc32": "8c7f90f7",
+      "sha256": "9ec21d461919bad56cf1be838e414b78aa36abecb0c40ce4e9bd7c8cf6710fab"
+    },
+    {
+      "path": "v13/heroines/hero_mungchi/hero_mungchi-density2x-test-v01.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_mungchi/hero_mungchi-density2x-test-v01.png",
+      "size_bytes": 28055,
+      "crc32": "032af248",
+      "sha256": "60cf0a9a5e9513a7ae21b39403f1302b7119d393460d6f47dba32fc542068a6f"
+    },
+    {
+      "path": "v13/heroines/hero_mungchi/hero_mungchi-size-test-18x22-v01.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_mungchi/hero_mungchi-size-test-18x22-v01.png",
+      "size_bytes": 8177,
+      "crc32": "91743f79",
+      "sha256": "322930078af2469f1a1a7fe9d04ccd04ac887853e47e203011b770d387c3cfae"
+    },
+    {
+      "path": "v13/heroines/hero_mungchi/hero_mungchi-source-v01.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_mungchi/hero_mungchi-source-v01.png",
+      "size_bytes": 1423358,
+      "crc32": "d834a9dc",
+      "sha256": "830690cde9a6a6dc0a1dfd37cd186a3fe0dfe65ed73c5f06a59ef7261ff41190"
+    },
+    {
+      "path": "v13/heroines/hero_nabi/hero_nabi-rear-master-18x22-test-v01.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_nabi/hero_nabi-rear-master-18x22-test-v01.png",
+      "size_bytes": 920,
+      "crc32": "be2c7851",
+      "sha256": "5323eb67e847b0c516818f92f0ab6f20dd7bca3bd98bc9b33c6b9203161b3492"
+    },
+    {
+      "path": "v13/heroines/hero_nabi/hero_nabi-rear-master-36x44-test-v01.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_nabi/hero_nabi-rear-master-36x44-test-v01.png",
+      "size_bytes": 2998,
+      "crc32": "61b53a9b",
+      "sha256": "bd84e0fc84407264ba1d3a3b05a33e21c633850d7d54943e3461451c389a5684"
+    },
+    {
+      "path": "v13/heroines/hero_nabi/hero_nabi-rear-master-crop-v01.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_nabi/hero_nabi-rear-master-crop-v01.png",
+      "size_bytes": 272432,
+      "crc32": "f9520413",
+      "sha256": "6b7960a3ed25014ac19bcca0cbe039ac208e458732cf3a379ad8beb5bec128f3"
+    },
+    {
+      "path": "v13/heroines/hero_newt/hero_newt-rear-18x22-test-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_newt/hero_newt-rear-18x22-test-v11.png",
+      "size_bytes": 827,
+      "crc32": "0586dc01",
+      "sha256": "aff0b1b20390b8abb98a932675bbffcdc8527fa4daf727499d34a81f0654bba6"
+    },
+    {
+      "path": "v13/heroines/hero_newt/hero_newt-rear-18x22-test-v12.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_newt/hero_newt-rear-18x22-test-v12.png",
+      "size_bytes": 716,
+      "crc32": "5e465628",
+      "sha256": "29d2782c142df36a4569ddfe44cc10f89f637f4896cfb3fcbe78af711815c17f"
+    },
+    {
+      "path": "v13/heroines/hero_newt/hero_newt-rear-36x44-test-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_newt/hero_newt-rear-36x44-test-v11.png",
+      "size_bytes": 2574,
+      "crc32": "fc9aaf3b",
+      "sha256": "f7e4930e827f39422555244f4358b82655527fd5b811c2d47d6750bd17623c61"
+    },
+    {
+      "path": "v13/heroines/hero_newt/hero_newt-rear-36x44-test-v12.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_newt/hero_newt-rear-36x44-test-v12.png",
+      "size_bytes": 2177,
+      "crc32": "2971bb18",
+      "sha256": "bd15665bf08b1790028d16cc843c4043067e01160c37ae2ba8351efcb4ae3df6"
+    },
+    {
+      "path": "v13/heroines/hero_newt/hero_newt-rear-board-crop-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_newt/hero_newt-rear-board-crop-v11.png",
+      "size_bytes": 38687,
+      "crc32": "b008d595",
+      "sha256": "c02829e35fc60a25af5755af8039a160d9a025333ecbe30a537c5131aa9d4d5b"
+    },
+    {
+      "path": "v13/heroines/hero_newt/hero_newt-rear-clean-test-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_newt/hero_newt-rear-clean-test-v11.png",
+      "size_bytes": 24361,
+      "crc32": "693aba0f",
+      "sha256": "205704a5f7117d2304873c038a572b2ce22ff046e81f4fea573f5a8dc4955dd5"
+    },
+    {
+      "path": "v13/heroines/hero_newt/hero_newt-rear-master-crop-v12.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_newt/hero_newt-rear-master-crop-v12.png",
+      "size_bytes": 589608,
+      "crc32": "77768e99",
+      "sha256": "8a90956bb6188581551ecca31693b49bba43290734145cf9a9cfa0f7a8443173"
+    },
+    {
+      "path": "v13/heroines/hero_newt/hero_newt-rear-master-source-v12.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_newt/hero_newt-rear-master-source-v12.png",
+      "size_bytes": 687438,
+      "crc32": "a71b066b",
+      "sha256": "19305442499f567ef55dc7ca0d46860ff2ceadeea0c4adf9f094d0eb8815e0be"
+    },
+    {
+      "path": "v13/heroines/hero_penguin/hero_penguin-rear-master-18x22-test-v01.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_penguin/hero_penguin-rear-master-18x22-test-v01.png",
+      "size_bytes": 901,
+      "crc32": "6791fd2c",
+      "sha256": "6250807c81c832c7dfedf716b46c3a29c859deefcd2d2529e3a5958868955eca"
+    },
+    {
+      "path": "v13/heroines/hero_penguin/hero_penguin-rear-master-36x44-test-v01.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_penguin/hero_penguin-rear-master-36x44-test-v01.png",
+      "size_bytes": 2701,
+      "crc32": "9bde7258",
+      "sha256": "a35a71095994e76855e95f91d2df3223c95f1a1af149b2d8c8692b01865fc820"
+    },
+    {
+      "path": "v13/heroines/hero_penguin/hero_penguin-rear-master-crop-v01.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_penguin/hero_penguin-rear-master-crop-v01.png",
+      "size_bytes": 233666,
+      "crc32": "6c4da84b",
+      "sha256": "f43e98aa56e50fb43a712d5c6c65e8fb65f5cffe55c93d76d06acdc10e99be5b"
+    },
+    {
+      "path": "v13/heroines/hero_puppy/hero_puppy-rear-18x22-test-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_puppy/hero_puppy-rear-18x22-test-v11.png",
+      "size_bytes": 904,
+      "crc32": "1451b653",
+      "sha256": "664484f0a0803cd025055c294bae44d439dcec75440f22b46c1735a932c15f6a"
+    },
+    {
+      "path": "v13/heroines/hero_puppy/hero_puppy-rear-18x22-test-v13.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_puppy/hero_puppy-rear-18x22-test-v13.png",
+      "size_bytes": 813,
+      "crc32": "3f3bbed2",
+      "sha256": "1d462396fccdcd3fd2e942db8099d975ebccf53e32393d2b08464461ee026e2b"
+    },
+    {
+      "path": "v13/heroines/hero_puppy/hero_puppy-rear-36x44-test-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_puppy/hero_puppy-rear-36x44-test-v11.png",
+      "size_bytes": 2840,
+      "crc32": "f653e8ee",
+      "sha256": "85b732ed842cf3bf6bc4bbe5a028c405294bfe8ca462debe3772aea105750e8b"
+    },
+    {
+      "path": "v13/heroines/hero_puppy/hero_puppy-rear-36x44-test-v13.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_puppy/hero_puppy-rear-36x44-test-v13.png",
+      "size_bytes": 2353,
+      "crc32": "29c3a86f",
+      "sha256": "61fa3d7b646a43d1b5d5e73fbbf70cd48dc3abeab6522c8a253c76f735ea0ca7"
+    },
+    {
+      "path": "v13/heroines/hero_puppy/hero_puppy-rear-board-crop-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_puppy/hero_puppy-rear-board-crop-v11.png",
+      "size_bytes": 37989,
+      "crc32": "b073d179",
+      "sha256": "81f9c26fef099b2f2a01388955f2c73b0189d47781f8282c109127136426d5fa"
+    },
+    {
+      "path": "v13/heroines/hero_puppy/hero_puppy-rear-clean-test-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_puppy/hero_puppy-rear-clean-test-v11.png",
+      "size_bytes": 23282,
+      "crc32": "267250e9",
+      "sha256": "22996750bda479fe2ea0e6b9325480339b50f585d227c7eafade56037d7c9cb7"
+    },
+    {
+      "path": "v13/heroines/hero_puppy/hero_puppy-rear-master-crop-v13.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_puppy/hero_puppy-rear-master-crop-v13.png",
+      "size_bytes": 544284,
+      "crc32": "81dcdf50",
+      "sha256": "e7ce34423100158f37edad1e6112085198cc024fff905259ff61d92d19923fc6"
+    },
+    {
+      "path": "v13/heroines/hero_puppy/hero_puppy-rear-master-source-v13.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_puppy/hero_puppy-rear-master-source-v13.png",
+      "size_bytes": 654783,
+      "crc32": "d6953b6a",
+      "sha256": "c4094c9d23d0999f3f43f90c257eef5cffafd280bc3bc2aeaf35b53bcdac197f"
+    },
+    {
+      "path": "v13/heroines/hero_sprite/hero_sprite-rear-18x22-test-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_sprite/hero_sprite-rear-18x22-test-v11.png",
+      "size_bytes": 718,
+      "crc32": "d8e91e39",
+      "sha256": "ddad8f34e2e1e4b8e076704ff2c21ba82fe14287dca0cedd30742b79215c48f7"
+    },
+    {
+      "path": "v13/heroines/hero_sprite/hero_sprite-rear-36x44-test-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_sprite/hero_sprite-rear-36x44-test-v11.png",
+      "size_bytes": 2304,
+      "crc32": "7601b04b",
+      "sha256": "e28854ce8c6504d097abceafe4ecf6b21bcb67e66bc5030c52931ab7f27b47c0"
+    },
+    {
+      "path": "v13/heroines/hero_sprite/hero_sprite-rear-clean-test-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_sprite/hero_sprite-rear-clean-test-v11.png",
+      "size_bytes": 442618,
+      "crc32": "f6e26736",
+      "sha256": "ce5f95123f985921a667574f62579fdbc7cb9c730cc47233c30f5a45e342cc09"
+    },
+    {
+      "path": "v13/heroines/hero_sprite/hero_sprite-rear-master-source-v11.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/hero_sprite/hero_sprite-rear-master-source-v11.png",
+      "size_bytes": 550316,
+      "crc32": "05c780c8",
+      "sha256": "edb46b715e8ca02bfa39f837446fa8f81baedb5814f852ca349445f8b38e5ac9"
+    },
+    {
+      "path": "v13/heroines/reference/nabi-fox-penguin-rear-master-source-v01.png",
+      "source_archive": "remaster_v13_pack_05.zip",
+      "source_member": "heroines/reference/nabi-fox-penguin-rear-master-source-v01.png",
+      "size_bytes": 886610,
+      "crc32": "5d434400",
+      "sha256": "a8154270648dbdb77d3f56d131e92751d6af1572196ad6787b78d47a3e26776c"
+    },
+    {
+      "path": "v13/heroines/reference/three-human-companions-board-source-v11.png",
+      "source_archive": "remaster_v13_pack_06.zip",
+      "source_member": "heroines/reference/three-human-companions-board-source-v11.png",
+      "size_bytes": 2619831,
+      "crc32": "25a97fed",
+      "sha256": "b4440fed8fabb86d3b5a95241d6d4f0fe3104d292341dd324592704abed3668a"
+    },
+    {
+      "path": "v13/manifest.json",
+      "source_archive": "remaster_v13_pack_06.zip",
+      "source_member": "manifest.json",
+      "size_bytes": 38741,
+      "crc32": "8880b902",
+      "sha256": "111ab67e374132c97138c25e4d95f347e6f3059f1d746c1aa57a7128d7fe7f9f"
+    },
+    {
+      "path": "v13/props-review-v03.png",
+      "source_archive": "remaster_v13_pack_06.zip",
+      "source_member": "props-review-v03.png",
+      "size_bytes": 84017,
+      "crc32": "50a285b7",
+      "sha256": "e5351a10df4c7b2a5f03408163cb54b736c51109b602e83b1eaf205715c595a6"
+    },
+    {
+      "path": "v13/reference-only/grunt-rejected-less-cute-v00.png",
+      "source_archive": "remaster_v13_pack_06.zip",
+      "source_member": "reference-only/grunt-rejected-less-cute-v00.png",
+      "size_bytes": 1695836,
+      "crc32": "ee815cb7",
+      "sha256": "d03539ac7eb34bae367cbfaf93ffab60332877a6d2bcde735bd597d55ccf49ed"
+    },
+    {
+      "path": "v13/reference-only/phase2/phase2-board-rejected-v01.png",
+      "source_archive": "remaster_v13_pack_06.zip",
+      "source_member": "reference-only/phase2/phase2-board-rejected-v01.png",
+      "size_bytes": 3028971,
+      "crc32": "cc7e207b",
+      "sha256": "2abaed2693bec17379043d3ace7fcc24e45d677717a4c76609ec598353d6b109"
+    },
+    {
+      "path": "v13/reference-only/phase2/phase2-board-rejected-v02.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "reference-only/phase2/phase2-board-rejected-v02.png",
+      "size_bytes": 2910204,
+      "crc32": "14b688da",
+      "sha256": "a0c4e0a94b9728129baa0bb48480ff8e6606d5a34502c09fda1cbaa343fd1914"
+    },
+    {
+      "path": "v13/reference-only/phase2/special-class-expanded-rejected-v01.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "reference-only/phase2/special-class-expanded-rejected-v01.png",
+      "size_bytes": 1856668,
+      "crc32": "135b0789",
+      "sha256": "3946b7d349299ef630ec883eb62a2e471c57367eaab852f67346257989938d4a"
+    },
+    {
+      "path": "v13/reference-only/phase2/special-class-side-facing-reference-v01.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "reference-only/phase2/special-class-side-facing-reference-v01.png",
+      "size_bytes": 1176052,
+      "crc32": "af984132",
+      "sha256": "cd410723bdd0ab4c06eb9d3808c8b724da50f6851f38ab30539770801b43b900"
+    },
+    {
+      "path": "v13/reference-only/runner-side-blue-rejected-v01.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "reference-only/runner-side-blue-rejected-v01.png",
+      "size_bytes": 1097608,
+      "crc32": "e8b3a526",
+      "sha256": "973bad7eba7d86ae4722e66cd587ffc816df43ff4400456f162b89a480515273"
+    },
+    {
+      "path": "v13/reference-only/runner-side-orange-v01.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "reference-only/runner-side-orange-v01.png",
+      "size_bytes": 582784,
+      "crc32": "5ced734d",
+      "sha256": "2f1a257ff0cc3469d033998fa3c053f20aa64496679ed0d2a8e81eb31e4f2abe"
+    },
+    {
+      "path": "v13/reference-only/zombie-helmet-side-v01.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "reference-only/zombie-helmet-side-v01.png",
+      "size_bytes": 578162,
+      "crc32": "8a5407fb",
+      "sha256": "9d86c32d90e4df46055ad2726ef35369ff202fed2b655915222c5982edd21d67"
+    },
+    {
+      "path": "v13/reference-only/zombie-side-cute-v01.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "reference-only/zombie-side-cute-v01.png",
+      "size_bytes": 562781,
+      "crc32": "095be6bf",
+      "sha256": "1699654a37dc8db8043d405318c4d0cf6fc251907688dbf48e10fe59ef5f212e"
+    },
+    {
+      "path": "v13/reference-only/zombie-soldier-side-v01.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "reference-only/zombie-soldier-side-v01.png",
+      "size_bytes": 444141,
+      "crc32": "76425bf2",
+      "sha256": "06ca283431d5d0e6102ab8b868cdee9c7236883c3adfcd5085bc17d4f68ae059"
+    },
+    {
+      "path": "v13/regions/sand-pass/README.md",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/README.md",
+      "size_bytes": 748,
+      "crc32": "885ccdce",
+      "sha256": "e11b02b38047a6819cf8b74a652d0d9a083ddc18ed0841121364678fc14d7469"
+    },
+    {
+      "path": "v13/regions/sand-pass/props/barrel-crop-alpha-candidate-v03.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/props/barrel-crop-alpha-candidate-v03.png",
+      "size_bytes": 5005,
+      "crc32": "3dd2a9f8",
+      "sha256": "53d22861e6495f9d8f8121364128c02cbc3e9673a5e589785a6f7c16d71cbf06"
+    },
+    {
+      "path": "v13/regions/sand-pass/props/barrier-crop-alpha-candidate-v03.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/props/barrier-crop-alpha-candidate-v03.png",
+      "size_bytes": 9841,
+      "crc32": "b3da4feb",
+      "sha256": "f4c0f9244027ce462e91b07d6753a9d32550c61f5335d9e6e60e088c44b866c5"
+    },
+    {
+      "path": "v13/regions/sand-pass/props/crate-crop-alpha-candidate-v03.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/props/crate-crop-alpha-candidate-v03.png",
+      "size_bytes": 5441,
+      "crc32": "d60366d6",
+      "sha256": "108e057e52a1abea75e64e307a1bef83a50e49d37518b787a938eb7baa0bc043"
+    },
+    {
+      "path": "v13/regions/sand-pass/props/dry-grass-crop-alpha-candidate-v03.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/props/dry-grass-crop-alpha-candidate-v03.png",
+      "size_bytes": 9370,
+      "crc32": "1e0ed7c0",
+      "sha256": "e3127cbc9883cbc02da05b49112881d9b06f4f2ce41792217b79752ff55fddc5"
+    },
+    {
+      "path": "v13/regions/sand-pass/props/fence-crop-alpha-candidate-v03.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/props/fence-crop-alpha-candidate-v03.png",
+      "size_bytes": 12110,
+      "crc32": "91f41df5",
+      "sha256": "06d2f0d102c6f882a0e3a8e7df2b48fce10f894850502151ce7c3acd248a228d"
+    },
+    {
+      "path": "v13/regions/sand-pass/props/rock-pile-crop-alpha-candidate-v03.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/props/rock-pile-crop-alpha-candidate-v03.png",
+      "size_bytes": 7225,
+      "crc32": "1bc91ab8",
+      "sha256": "1951305b54f865760b837b44af6be1a25551f13ca16fde964be73980b4226c6f"
+    },
+    {
+      "path": "v13/regions/sand-pass/props/rubble-crop-alpha-candidate-v03.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/props/rubble-crop-alpha-candidate-v03.png",
+      "size_bytes": 12539,
+      "crc32": "5b473705",
+      "sha256": "1cf2b09cc4bfbcbd81d9fdae518665266d527efcc29a6bf94424e6bea48246db"
+    },
+    {
+      "path": "v13/regions/sand-pass/props/sandbags-crop-alpha-candidate-v03.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/props/sandbags-crop-alpha-candidate-v03.png",
+      "size_bytes": 11368,
+      "crc32": "54528b49",
+      "sha256": "6bb211d7d8ad838fe21275a59faa88aab5d7894ba9eb5ee78604c83fef923b0b"
+    },
+    {
+      "path": "v13/regions/sand-pass/props/sign-crop-alpha-candidate-v03.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/props/sign-crop-alpha-candidate-v03.png",
+      "size_bytes": 3427,
+      "crc32": "6c3a295d",
+      "sha256": "e5675cf74606165f73990d13bab6b67a32a75342635e78f4a27b17a71433c518"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-battle-mockup-crop-v03.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/sand-pass-battle-mockup-crop-v03.png",
+      "size_bytes": 208352,
+      "crc32": "f757d596",
+      "sha256": "474ede90a4b92865525baeee4135c68714ad2df31eaf21c5bc90ebb8ad360934"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-battle-reference-v01.png",
+      "source_archive": "remaster_v13_pack_07.zip",
+      "source_member": "regions/sand-pass/sand-pass-battle-reference-v01.png",
+      "size_bytes": 347363,
+      "crc32": "103f3299",
+      "sha256": "f285f5842309e19c7e73d5103f7007dd5fffd1225a17e4ceb53ccfb5c8bf1288"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-board-reference-v01.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-board-reference-v01.png",
+      "size_bytes": 2592822,
+      "crc32": "17d88f33",
+      "sha256": "4fa3cb4a5aedff3fb0cdd86ee8b17ad277c37962dab2b24b3727a43c8777b7c9"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-cracked-road-crop-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-cracked-road-crop-v03.png",
+      "size_bytes": 4233,
+      "crc32": "56634b74",
+      "sha256": "bd66b5f3ad47a36e13346e6105c6bfa4a60217d11501a2c6b9beb04fa41c161e"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-cracked-road-repeat-test-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-cracked-road-repeat-test-v03.png",
+      "size_bytes": 640,
+      "crc32": "c3969142",
+      "sha256": "9ce9755ac2157a2d3c5fbacaa64d105bfb72cc0ddb262fd0a5cc0bab5588fbd7"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-cracked-road-swatch-v01.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-cracked-road-swatch-v01.png",
+      "size_bytes": 5009,
+      "crc32": "a5bb106d",
+      "sha256": "ff8f037b05974c26ef8f0d6514b2394f14db7560616932957966c6250047163f"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-far-crop-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-far-crop-v03.png",
+      "size_bytes": 67289,
+      "crc32": "acb53834",
+      "sha256": "b715a201a0f61cea58151b221b6e047fd0544f954e48552ba051380212f2b3c9"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-far-reference-v01.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-far-reference-v01.png",
+      "size_bytes": 35274,
+      "crc32": "767b9e52",
+      "sha256": "1cf205e72111d070acfb3ca17b86babd587d7388717aa2443873b8bd3aa75eb3"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-mid-crop-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-mid-crop-v03.png",
+      "size_bytes": 86143,
+      "crc32": "248dddcf",
+      "sha256": "843c4043cd0377595b7b2aea39be9845d19072ec72cb8c2dba623aa1cbdeaa7b"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-mid-reference-v01.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-mid-reference-v01.png",
+      "size_bytes": 46448,
+      "crc32": "5a3bb2ef",
+      "sha256": "d48af6b1b79781105811f252e6c1f02b6b751bd7ce920cfc87612757b2024c5a"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-near-crop-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-near-crop-v03.png",
+      "size_bytes": 62270,
+      "crc32": "9339d5a3",
+      "sha256": "a7671952f470ff3b4d9485d2e5e711727e848fa5524ee8e7158fc6eb37f0cb9f"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-near-reference-v01.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-near-reference-v01.png",
+      "size_bytes": 46326,
+      "crc32": "79346977",
+      "sha256": "5cbf703c1c420f9e30849b10b014ceb187a2163354ff232514b21f6eb0250245"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-props-crop-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-props-crop-v03.png",
+      "size_bytes": 114488,
+      "crc32": "5ca63131",
+      "sha256": "eb47a23d94ee5d298d0a5b1175b68e634f9e7b63fc64e1cdadf43570d87b9e56"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-props-reference-v01.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-props-reference-v01.png",
+      "size_bytes": 111565,
+      "crc32": "f05fcb83",
+      "sha256": "7ecfcc98c3d979cdac37ea30e51548b9c2b832fa1fc8dd5c7f23d15c3f288c04"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-road-crop-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-road-crop-v03.png",
+      "size_bytes": 4048,
+      "crc32": "bc9c4f67",
+      "sha256": "1b854d7eb14112b4a8e518079d6331772a92c444a4a34af41c86112640b310a4"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-road-repeat-test-indexed-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-road-repeat-test-indexed-v03.png",
+      "size_bytes": 249,
+      "crc32": "b569cc33",
+      "sha256": "e75fb5b1dc6897739b1c8426bb0fc590ce164e7fe7b10007387b0986979a6e42"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-road-repeat-test-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-road-repeat-test-v03.png",
+      "size_bytes": 447,
+      "crc32": "a03b814a",
+      "sha256": "97dd7c59164893c254f9909fc62eb00e84f7c2d96d1b5e9646bd2662a04642de"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-road-swatch-v01.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-road-swatch-v01.png",
+      "size_bytes": 4113,
+      "crc32": "176e5f1d",
+      "sha256": "55512222f7bae984f7fbcbcb5876b4807090494aef5120441c4af5095bf4965c"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-rock-crop-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-rock-crop-v03.png",
+      "size_bytes": 4361,
+      "crc32": "3ce6c1aa",
+      "sha256": "8b3a488355869dd27c1af8c3fafaa0c7cbf58c183a0b3d55630382668ddb6fdc"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-rock-repeat-test-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-rock-repeat-test-v03.png",
+      "size_bytes": 585,
+      "crc32": "052005fa",
+      "sha256": "888ab9ec28f1b026d83ed46e66cbf42bb7c48650e30c087196d02453f00c4706"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-rock-swatch-v01.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-rock-swatch-v01.png",
+      "size_bytes": 4694,
+      "crc32": "40cf0648",
+      "sha256": "5de35c12f68236f89f610283d6deed927693942bab4aea357709c7df1f250acd"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-sand-alt-crop-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-sand-alt-crop-v03.png",
+      "size_bytes": 4361,
+      "crc32": "ddc118d3",
+      "sha256": "fe564e73f246361fd2fdb81b13a42390193583139c4ef2dbd5759922162318d1"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-sand-alt-repeat-test-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-sand-alt-repeat-test-v03.png",
+      "size_bytes": 646,
+      "crc32": "eaed7c89",
+      "sha256": "78b930db58464c2901a99b55fcc163f7619cfa025656ab353814e01683db6017"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-sand-crop-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-sand-crop-v03.png",
+      "size_bytes": 4240,
+      "crc32": "e7150b6d",
+      "sha256": "de5288201efbf3ddfebd03f4b5802162956d90fdd24ecd4e09e8596810590341"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-sand-repeat-test-v03.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-sand-repeat-test-v03.png",
+      "size_bytes": 626,
+      "crc32": "2edb8df3",
+      "sha256": "c5ed7201e97588ccff7a1d6adda9c489268d776916df3b936ca002aea71914de"
+    },
+    {
+      "path": "v13/regions/sand-pass/sand-pass-sand-swatch-v01.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/sand-pass-sand-swatch-v01.png",
+      "size_bytes": 4706,
+      "crc32": "d91d199b",
+      "sha256": "0457bd507dbe062ba7d522903de7ffe3863f231943c517c8a184eb66b462944f"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/barrel-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/barrel-crop-v04.png",
+      "size_bytes": 10635,
+      "crc32": "7ac10486",
+      "sha256": "962dbfeac21bd1e54a29292beb26845bac9416a6a950f1e14f3e76172561181f"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/cactus-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/cactus-crop-v04.png",
+      "size_bytes": 13746,
+      "crc32": "6f16569a",
+      "sha256": "fd9e98d70cb0b335854ddd286ceb25ef33ae6a03cb7cbb3be031906ceb8ec5fe"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/cracked-tile-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/cracked-tile-crop-v04.png",
+      "size_bytes": 19734,
+      "crc32": "d42bf2e6",
+      "sha256": "e06561fec00a8a788c900466fdadfd54afda844cee51c9d3418ba953c0f41b97"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/crate-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/crate-crop-v04.png",
+      "size_bytes": 10234,
+      "crc32": "0541481d",
+      "sha256": "2183d05c0b2ba40eb276736b6ea67254dc206aaa4a9b787ac9e0f167266038bf"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/far-ridge-strip-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/far-ridge-strip-crop-v04.png",
+      "size_bytes": 115777,
+      "crc32": "880f1827",
+      "sha256": "1688988a89e705ce6008fa7b867d1ed34b548332b2ecea02e952d832afc6596f"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/fence-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/fence-crop-v04.png",
+      "size_bytes": 50336,
+      "crc32": "b1f6286e",
+      "sha256": "39346027c57b6abae2aa766111be7a5908634d7d9bc84888899a7387144908e7"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/lantern-post-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/lantern-post-crop-v04.png",
+      "size_bytes": 20680,
+      "crc32": "e3256fc3",
+      "sha256": "a00b732338363316f2499d3436f63f0091040e0a8f85abf2647d4e57240f5f5b"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/mid-ridge-strip-left-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/mid-ridge-strip-left-crop-v04.png",
+      "size_bytes": 109519,
+      "crc32": "b1d1b106",
+      "sha256": "aa84d5469682a500b1191635d5b5883f49ac3f05c7a5485f4275335a241f70fe"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/road-barrier-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/road-barrier-crop-v04.png",
+      "size_bytes": 24536,
+      "crc32": "bb608bee",
+      "sha256": "9af4dcb3bed4b3707a78674b5a5ef7f3ca42a31176d583e1971dc99d5495f10d"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/road-tile-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/road-tile-crop-v04.png",
+      "size_bytes": 16910,
+      "crc32": "da89c2d9",
+      "sha256": "485fb10efa9e428b4c02e533e8158c6e95a18ca4231c589cc8df8a6c5c3a3df5"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/rock-arch-strip-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/rock-arch-strip-crop-v04.png",
+      "size_bytes": 131687,
+      "crc32": "71ae3e1e",
+      "sha256": "1e08c75bb1afb2e23015a2f146fe4f8cc256281a2122dc74c52fcda1d7c8a745"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/sand-pass-env-source-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/sand-pass-env-source-v04.png",
+      "size_bytes": 2635282,
+      "crc32": "b3d8ce83",
+      "sha256": "5f8fb56401ba6aad78f32438480aa5b265aa01328bdfb9eafa6d071495286bf0"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/sand-tile-a-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/sand-tile-a-crop-v04.png",
+      "size_bytes": 17749,
+      "crc32": "7f884770",
+      "sha256": "cfc95f9991dd730a34a786ddcb9f294a64f6c1040b2cd1d9f80f8ff401995350"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/sand-tile-b-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/sand-tile-b-crop-v04.png",
+      "size_bytes": 18229,
+      "crc32": "c47e18ca",
+      "sha256": "8b124323e0a92698a70a70718a9e96a7589566f988ec1166907425b4e48bd4bc"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/sandbags-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/sandbags-crop-v04.png",
+      "size_bytes": 29248,
+      "crc32": "90ee1383",
+      "sha256": "e72daa3645ff3c6ad3d10d967dfcb9930ef7cbbd8231f542b84846534ac35870"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/sky-strip-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/sky-strip-crop-v04.png",
+      "size_bytes": 168569,
+      "crc32": "4fd65aa5",
+      "sha256": "5b66d8fb4d644f67a893eb291fb75cf68a8e9a377d75a2fbd066c51961246617"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/warning-sign-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/warning-sign-crop-v04.png",
+      "size_bytes": 18368,
+      "crc32": "b52a247d",
+      "sha256": "e8bb1affdc097448a2d49af1a2a405407a7236003b2665f1017d04b2cc5d1070"
+    },
+    {
+      "path": "v13/regions/sand-pass/v04/wrecked-car-crop-v04.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "regions/sand-pass/v04/wrecked-car-crop-v04.png",
+      "size_bytes": 48770,
+      "crc32": "9efb91d1",
+      "sha256": "7bb04fb0f301cf5ec165e361e6e7e0c1fb9a5ea46f470af020555b9b8e04b22e"
+    },
+    {
+      "path": "v13/remaster_v04_review.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "remaster_v04_review.png",
+      "size_bytes": 304188,
+      "crc32": "7b775bfa",
+      "sha256": "a9bb3c4c0b1d0160f1b439e3d35f2ee791c3dde583b7be0b41814db8e42a1a4e"
+    },
+    {
+      "path": "v13/remaster_v05_review.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "remaster_v05_review.png",
+      "size_bytes": 32064,
+      "crc32": "89d08f67",
+      "sha256": "c489e1281d4490e502fe6f121378866d1a9e3c9dc14e511ecc744c2ffa4ff31f"
+    },
+    {
+      "path": "v13/remaster_v06_review.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "remaster_v06_review.png",
+      "size_bytes": 44634,
+      "crc32": "8e256e33",
+      "sha256": "e593b95ecb1fb73c3769860aa7866520fe43a0300158b23b4e536570b4e9e8a2"
+    },
+    {
+      "path": "v13/remaster_v07_review.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "remaster_v07_review.png",
+      "size_bytes": 44196,
+      "crc32": "1577618a",
+      "sha256": "744d0a8665e0660c6033a26356070c4a3f9e9799e4593a7cbb8a84e9dbac7f35"
+    },
+    {
+      "path": "v13/remaster_v08_review.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "remaster_v08_review.png",
+      "size_bytes": 42171,
+      "crc32": "0213bec2",
+      "sha256": "598be6cc9da36451f0a6a2dcbf616d3157c7bb323bc433820094ecde0460ae5d"
+    },
+    {
+      "path": "v13/remaster_v09_review.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "remaster_v09_review.png",
+      "size_bytes": 237049,
+      "crc32": "d6878b70",
+      "sha256": "cb55bd6efcf030abff4da971a36ac4fd5d7b6acfc1de772f50ace1ff7917beaf"
+    },
+    {
+      "path": "v13/remaster_v10_review.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "remaster_v10_review.png",
+      "size_bytes": 54464,
+      "crc32": "1bc46e42",
+      "sha256": "b24588c075bd95bd4ffbe777dcb585ee16d76ff2b1ff760ff40a08a25a8fc36d"
+    },
+    {
+      "path": "v13/remaster_v11_review.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "remaster_v11_review.png",
+      "size_bytes": 118560,
+      "crc32": "9ebc8c3a",
+      "sha256": "420646c1287be2cfcee0a4a54cae225fe358ac346834608351e290b5553ba2d3"
+    },
+    {
+      "path": "v13/remaster_v12_review.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "remaster_v12_review.png",
+      "size_bytes": 108624,
+      "crc32": "c1a35eff",
+      "sha256": "3f2fa5c9bbad368c250982d37a444beb729cfcd5efd220811fea7ece5fdff675"
+    },
+    {
+      "path": "v13/remaster_v13_review.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "remaster_v13_review.png",
+      "size_bytes": 68941,
+      "crc32": "bb1d98d6",
+      "sha256": "bd585c1db3a038477c25a61f4b5f19365c7fa5557c89d868812a499389cdd61f"
+    },
+    {
+      "path": "v13/size-test-contact-sheet.png",
+      "source_archive": "remaster_v13_pack_08.zip",
+      "source_member": "size-test-contact-sheet.png",
+      "size_bytes": 73059,
+      "crc32": "4aea0048",
+      "sha256": "d10f01a4d8429b4be734faaefa4e945dd3a11a934d554d6da826608c07a824b0"
+    }
+  ]
+}
