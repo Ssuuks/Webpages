@@ -65,10 +65,11 @@
 | [A59](A59.md) | 기존 고품질 자산 보존 검증 | REVIEW | — |
 
 ## 시작 방법
+**사용자 결정(2026-12-07):** 전반적 리마스터와 P1 결손 보완 범위는 유지한다. PRODUCTION_RULES.md 6절의 충분한 개선 기준(30→80 비유)을 적용하고 90~100을 위한 반복 제작은 하지 않는다. 작업판을 전체 순회하며 기존 후보 재사용과 결손 제작을 묶어서 실행한다. 실제 적용 승인과 진짜 선행 의존성은 유지하되, 승인된 범위의 독립 후보 준비와 런타임 적용 HOLD는 구분한다.
 [PRODUCTION_RULES.md](PRODUCTION_RULES.md)를 우선 적용. ID 하나 선택 → 단독 참조 확인 → 현재 세션에서 격리 가능한 경우 후보 제작, 아니면 단독 PNG와 이미지 전용 프롬프트 제공 또는 단순 대상의 텍스트/코드 기반 후보 제작. 동일 ID는 연속 제작 및 검수 가능. 첫 작업 A01a(마스터), 동료 파일럿 A08(걷기만). AFTER-MASTER는 A01a 통과 후 시작.
 
 ## 상태 갱신
-READY → IN-PROGRESS → INPUT-READY / PARTIAL / CANDIDATE-DONE / BLOCKED. INPUT-READY와 PARTIAL은 동일 작업 우선 재개. REVIEW는 NO-NEW-ART(근거 필요) 가능. 후보 완료는 UX 채택이 아니다. 사용자가 직접 머지한다.
+READY → IN-PROGRESS → INPUT-READY / PARTIAL / CANDIDATE-DONE / BLOCKED. INPUT-READY와 PARTIAL은 실질 결손 위주로 재개하되, 반복 실패 시 fallback/미해결 사유를 기록하고 다음 독립 ID로 진행한다. REVIEW는 NO-NEW-ART(근거 필요) 가능. 후보 완료는 UX 채택이 아니다. 사용자가 직접 머지한다.
 
 ## 작업 종료 (필수)
 모든 작업은 [HANDOFF.md](HANDOFF.md)에 따라 결과 검토, 상태 기록, 다음 ID 선택, 현재/새 세션 판단 및 다음 실행 프롬프트 출력까지 수행해야 종료된다. 이미지 생성 채팅에는 이 규칙 자체를 입력하지 않는다. PARTIAL은 결손을 기록하고 다음 실행에서 이어서 처리한다.
