@@ -1,0 +1,82 @@
+{
+  "id": "A14",
+  "date": "2026-12-07",
+  "status": "PARTIAL",
+  "scope": "13 candidate poses, 0–12 only; final two cells intentionally transparent",
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/heroines/hero_puppy/hero_puppy-rear-master-crop-v13.png",
+    "sha": "5a33f5b8ceb711b955c2a1a97fa474c972b7b722",
+    "usage": "Actual decoded source pixels, source identity reviewed visually; not image generation"
+  },
+  "references": [
+    "squad/assets/pix/heroines.js",
+    "squad/lore/CHARACTERS.md",
+    "squad/assets/town/town-cast.webp",
+    "squad/assets/town/portraits.webp"
+  ],
+  "files": [
+    {
+      "name": "hero-puppy-13f-v01.png",
+      "sha": "8026d2aa5119e04b3601c63651b80d2632f0f139",
+      "dimensions": [
+        360,
+        264
+      ]
+    }
+  ],
+  "cell": [
+    72,
+    88
+  ],
+  "logical": [
+    16,
+    20
+  ],
+  "outlined": [
+    18,
+    22
+  ],
+  "grid": [
+    5,
+    3
+  ],
+  "mapping": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "flap0",
+    "flap1",
+    "flap2",
+    "flap3",
+    "idle0",
+    "idle1",
+    "KO",
+    "skill0",
+    "skill1",
+    null,
+    null
+  ],
+  "method": "Normalize actual rear master; derive alternate gait, flap, idle, prone and character-specific equipment overlay for skills.",
+  "checks": {
+    "actualRasterViewed": true,
+    "alpha": "binary transparent",
+    "allCandidateFeetBottom": 83,
+    "walkDiffPixels": [
+      1923,
+      1934,
+      1945,
+      1934
+    ],
+    "emptyCells": [
+      13,
+      14
+    ]
+  },
+  "limitations": [
+    "13/14 look and blink not produced, retain existing runtime code fallback.",
+    "KO is simplified rotated/compressed pose; skill props are first-pass overlays and arm anatomy/occlusion require visual review. Do not treat as fully approved.",
+    "GIF and 1x/2x check follow in same batch; in-game validation and adoption separate."
+  ],
+  "runtimeAdoption": false
+}

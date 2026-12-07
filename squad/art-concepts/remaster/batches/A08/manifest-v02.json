@@ -1,0 +1,82 @@
+{
+  "id": "A08",
+  "date": "2026-12-07",
+  "status": "PARTIAL",
+  "scope": "13 candidate poses, 0–12 only; final two cells intentionally transparent",
+  "source": {
+    "path": "squad/art-concepts/remaster/batches/A08/hero-nabi-walk-4f-v01.png",
+    "sha": "8b2c33c9bca617d6786e0b5f1329265180cff801",
+    "usage": "Actual decoded source pixels, source identity reviewed visually; not image generation"
+  },
+  "references": [
+    "squad/assets/pix/heroines.js",
+    "squad/lore/CHARACTERS.md",
+    "squad/assets/town/town-cast.webp",
+    "squad/assets/town/portraits.webp"
+  ],
+  "files": [
+    {
+      "name": "hero-nabi-13f-v01.png",
+      "sha": "54fdf80243a4b9fed6f28590b21b6d4f06bd6a7c",
+      "dimensions": [
+        360,
+        264
+      ]
+    }
+  ],
+  "cell": [
+    72,
+    88
+  ],
+  "logical": [
+    16,
+    20
+  ],
+  "outlined": [
+    18,
+    22
+  ],
+  "grid": [
+    5,
+    3
+  ],
+  "mapping": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "flap0",
+    "flap1",
+    "flap2",
+    "flap3",
+    "idle0",
+    "idle1",
+    "KO",
+    "skill0",
+    "skill1",
+    null,
+    null
+  ],
+  "method": "Preserve prior verified 0–3 exactly; derive remaining poses from that source.",
+  "checks": {
+    "actualRasterViewed": true,
+    "alpha": "binary transparent",
+    "allCandidateFeetBottom": 83,
+    "walkDiffPixels": [
+      176,
+      176,
+      174,
+      174
+    ],
+    "emptyCells": [
+      13,
+      14
+    ]
+  },
+  "limitations": [
+    "13/14 look and blink not produced, retain existing runtime code fallback.",
+    "KO is simplified rotated/compressed pose; skill props are first-pass overlays and arm anatomy/occlusion require visual review. Do not treat as fully approved.",
+    "GIF and 1x/2x check follow in same batch; in-game validation and adoption separate."
+  ],
+  "runtimeAdoption": false
+}

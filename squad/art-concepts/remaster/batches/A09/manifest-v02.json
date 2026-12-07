@@ -1,0 +1,82 @@
+{
+  "id": "A09",
+  "date": "2026-12-07",
+  "status": "PARTIAL",
+  "scope": "13 candidate poses, 0–12 only; final two cells intentionally transparent",
+  "source": {
+    "path": "squad/art-concepts/remaster/v13/heroines/hero_fox/hero_fox-rear-master-crop-v01.png",
+    "sha": "6a78e3979a66c1a5c1d79c288d2918646dff04ba",
+    "usage": "Actual decoded source pixels, source identity reviewed visually; not image generation"
+  },
+  "references": [
+    "squad/assets/pix/heroines.js",
+    "squad/lore/CHARACTERS.md",
+    "squad/assets/town/town-cast.webp",
+    "squad/assets/town/portraits.webp"
+  ],
+  "files": [
+    {
+      "name": "hero-fox-13f-v01.png",
+      "sha": "bf4f70fbfae8ae2941a206d1b369981f3f39b921",
+      "dimensions": [
+        360,
+        264
+      ]
+    }
+  ],
+  "cell": [
+    72,
+    88
+  ],
+  "logical": [
+    16,
+    20
+  ],
+  "outlined": [
+    18,
+    22
+  ],
+  "grid": [
+    5,
+    3
+  ],
+  "mapping": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "flap0",
+    "flap1",
+    "flap2",
+    "flap3",
+    "idle0",
+    "idle1",
+    "KO",
+    "skill0",
+    "skill1",
+    null,
+    null
+  ],
+  "method": "Normalize actual rear master; derive alternate gait, flap, idle, prone and character-specific equipment overlay for skills.",
+  "checks": {
+    "actualRasterViewed": true,
+    "alpha": "binary transparent",
+    "allCandidateFeetBottom": 83,
+    "walkDiffPixels": [
+      2005,
+      2021,
+      2030,
+      2014
+    ],
+    "emptyCells": [
+      13,
+      14
+    ]
+  },
+  "limitations": [
+    "13/14 look and blink not produced, retain existing runtime code fallback.",
+    "KO is simplified rotated/compressed pose; skill props are first-pass overlays and arm anatomy/occlusion require visual review. Do not treat as fully approved.",
+    "GIF and 1x/2x check follow in same batch; in-game validation and adoption separate."
+  ],
+  "runtimeAdoption": false
+}

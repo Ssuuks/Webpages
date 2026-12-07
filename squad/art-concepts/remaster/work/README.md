@@ -10,14 +10,14 @@
 | [A04](A04.md) | 구조 화염병 투척병 | CANDIDATE-DONE ([3프레임 후보](../batches/A04/manifest.json); UX 적용 대기) | A01a 외형 마스터 검수 통과 |
 | [A05](A05.md) | 로켓병 공격 연결 | CANDIDATE-DONE ([후보](../batches/A05/manifest.json)) | — |
 | [A06](A06.md) | 뭉치 전투 애니메이션 | CANDIDATE-DONE ([15프레임/GIF](../batches/A06/manifest.json)) | — |
-| [A07](A07.md) | 보리 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
-| [A08](A08.md) | 나비 전투 애니메이션 | PARTIAL ([걷기 파일럿 후보 통과](../batches/A08/manifest.json); 4–14 대기) | — |
-| [A09](A09.md) | 여우 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
-| [A10](A10.md) | 펭귄 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
-| [A11](A11.md) | 고양이 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
-| [A12](A12.md) | 스프라이트 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
-| [A13](A13.md) | 뉴트 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
-| [A14](A14.md) | 퍼피 전투 애니메이션 | READY (A08 후보 파일럿 통과; 런타임 승인 별도) | A08 후보 파일럿 통과 |
+| [A07](A07.md) | 보리 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A07/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
+| [A08](A08.md) | 나비 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A08/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | — |
+| [A09](A09.md) | 여우 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A09/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
+| [A10](A10.md) | 펭귄 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A10/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
+| [A11](A11.md) | 고양이 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A11/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
+| [A12](A12.md) | 스프라이트 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A12/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
+| [A13](A13.md) | 뉴트 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A13/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
+| [A14](A14.md) | 퍼피 전투 애니메이션 | PARTIAL ([13포즈 후보](../batches/A14/manifest-v02.json); 13–14 결손 및 특수 자세 검수) | A08 후보 파일럿 통과 |
 | [A15](A15.md) | 모래 고개 원경 | CANDIDATE-DONE ([후보](../batches/A15/manifest.json); X-U5 검증 대기) | — |
 | [A16](A16.md) | 모래 고개 중경 | CANDIDATE-DONE ([후보](../batches/A16/manifest.json); X-U5 검증 대기) | — |
 | [A17](A17.md) | 모래 고개 도로 | CANDIDATE-DONE ([후보](../batches/A17/manifest.json); X-U5 검증 대기) | — |
@@ -71,7 +71,7 @@
 비차단 품질 문제와 개선 아이디어는 [IMPROVEMENT_BACKLOG.md](IMPROVEMENT_BACKLOG.md)에 기록만 하고 다음 작업으로 진행한다(P1 결손은 별도 보완).
 
 ## 상태 갱신
-READY → IN-PROGRESS → INPUT-READY / PARTIAL / CANDIDATE-DONE / BLOCKED. INPUT-READY와 PARTIAL은 실질 결손 위주로 재개하되, 반복 실패 시 fallback/미해결 사유를 기록하고 다음 독립 ID로 진행한다. REVIEW는 NO-NEW-ART(근거 필요) 가능. 후보 완료는 UX 채택이 아니다. 사용자가 직접 머지한다.
+READY → IN-PROGRESS → INPUT-READY / PARTIAL / CANDIDATE-DONE / BLOCKED. INPUT-READY와 PARTIAL은 실질 결손 위주로 재개하되, 반복 실패 시 fallback/미해결 사유를 기록하고 다음 독립 ID로 진행한다. REVIEW는 NO-NEW-ART(근거 필요) 가능. 후보 완료는 UX 채택이 아니다. 사용자가 직접 머지한다. 사용자 결정(2026-12-07): 같은 세션의 신규 아트 후보는 작업별 batches 기록을 유지하면서 단일 누적 PR로 묶는다.
 
 ## 작업 종료 (필수)
 모든 작업은 [HANDOFF.md](HANDOFF.md)에 따라 결과 검토, 상태 기록, 다음 ID 선택, 현재/새 세션 판단 및 다음 실행 프롬프트 출력까지 수행해야 종료된다. 이미지 생성 채팅에는 이 규칙 자체를 입력하지 않는다. PARTIAL은 결손을 기록하고 다음 실행에서 이어서 처리한다.
