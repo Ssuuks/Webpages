@@ -1,0 +1,51 @@
+name: quest-8e5-gate (verification only)
+on:
+  push:
+    branches: [chat/test-engine-gates-e1-e4]
+    paths: ['.github/workflows/quest-8e5-gate.yml']
+permissions:
+  contents: read
+jobs:
+  questmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 85b724fa6361a7883cf6581a8e285eb4eed79656
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          test "$(git rev-parse HEAD)" = 85b724fa6361a7883cf6581a8e285eb4eed79656
+          mkdir -p artifacts
+          node squad/tools/questmap.mjs --levels 1-60 --json artifacts/questmap.json > /dev/null
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync("artifacts/questmap.json"));if(r.rows.length!==60)throw Error("incomplete map");console.log("60/60 actual initial maps");'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: questmap-60
+          path: artifacts/
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        level: [2,3,7,19,28,36,37,46]
+    name: screen-L${{ matrix.level }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 85b724fa6361a7883cf6581a8e285eb4eed79656
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          test "$(git rev-parse HEAD)" = 85b724fa6361a7883cf6581a8e285eb4eed79656
+          mkdir -p artifacts
+          set -o pipefail
+          node squad/tools/quest-intent.mjs "${{ matrix.level }}" screen | tee artifacts/quest.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quest-screen-L${{ matrix.level }}
+          path: artifacts/
