@@ -9,6 +9,7 @@ test('DR shared actual growth driver from defaults, first alert no forced victor
  assert.equal(g.raids[0]?.k,1);assert.ok(g.raids[0].attempts.length>=1);
  assert.equal(g.raids[0].before.maxL,5);
  assert.equal(g.raids[0].before.guard.n,10);
+ assert.equal(g.raids[0].attempts.length,1);
  assert.ok(g.raids[0].attempts.every(a=>a.settled));
  assert.equal(g.raids[0].result.won,g.raids[0].attempts.at(-1).won);
  assert.deepEqual(normalize(g.save).fort,g.save.fort);
@@ -24,8 +25,15 @@ test('DR normal-growth first-cycle pilot and actual-owned paired checkpoints', {
  console.log('DR3_GROWTH_PILOT '+JSON.stringify(p));
  assert.ok(p.reached&&p.end.coins>=0&&p.end.parts>=0);
  assert.ok(p.stuck||p.end.maxL>=61);
+ for(const a of p.alerts)assert.equal(new Set(a.attemptLevels).size,a.attemptLevels.length);
  for(const c of p.checkpoints){
   assert.equal(c.control.n,config.combat.newExploration.n);
   assert.equal(c.facilities.n,c.control.n);assert.equal(c.idleFacilities.n,c.control.n);
  }
+});
+
+test('DR retry pilot never immediately retries injured guard', {timeout:180000},()=>{
+ const p=growthPilot('direct',config.economy.newPilotSeeds.from+1,'mixed',{maxL:10,pairedN:config.combat.newExploration.n});
+ console.log('DR3_EARLY_PILOT '+JSON.stringify(p));
+ for(const a of p.alerts)for(let i=1;i<a.attemptLevels.length;i++)assert.ok(a.attemptLevels[i]>a.attemptLevels[i-1]);
 });

@@ -41,7 +41,7 @@ export function growthFlow(path,seed,strategy='mixed',opt={}){
  const cycles=opt.cycles??policy.cycles,maxL=opt.maxL??60;
  if(!Number.isInteger(cycles)||cycles<1||cycles>2||!Number.isInteger(maxL)||maxL<1||maxL>60||(cycles>1&&maxL!==60))throw Error('invalid growth horizon');
  const effectConfig=opt.effectConfig??config.combat.effectCandidates;
- let budget=0,attempted=new Set(),purchases=[],repairs=[],serial=0;
+ let budget=0,attempted=new Map(),purchases=[],repairs=[],serial=0;
  const rng={rs:C.hash('dr-growth',seed)>>>0},rnd=()=>C.rand(rng);
  const take=(d,cost,fn,id,c,L)=>{
   if(!cost||cost.coin>Math.min(d.coins,budget)||((cost.parts||0)>d.parts))return false;
@@ -119,35 +119,43 @@ export function growthFlow(path,seed,strategy='mixed',opt={}){
   afterLevel(d,c,L,out){
    repair(d,c,L,out);
    const due=G.raidDue(d),key=due?due.c+':'+due.k:null;
-   if(!due||attempted.has(key)){invest(d,c,L);return;}
-   attempted.add(key);
-   const before=snapshot(d),row={c:due.c,k:due.k,L,maxL:d.maxL,how:path,before,attempts:[],purchases:[]};
+   if(!due){invest(d,c,L);return;}
+   let row=attempted.get(key);
+   if(row&&(row.how==='skip'||row.result?.won||row.attempts.length>=policy.raidAttempts)){invest(d,c,L);return;}
+   if(row&&(d.guard.heal>0||d.guard.units.some(u=>u.hurt>0))){invest(d,c,L);return;}
    const startIndex=purchases.length;
+   // Guard upgrades are legal during an alert. Facilities remain blocked by buildFac.
+   // Buy before the actual attempt; use the earmark, not a synthesized loadout.
+   invest(d,c,L);
+   if(!row){
+    row={c:due.c,k:due.k,L,maxL:d.maxL,how:path,before:snapshot(d),attempts:[],purchases:[],budgetBefore:budget};
+    attempted.set(key,row);out.raids.push(row);
+   }
    // The actual alert is recorded even when skipped or a fee is unaffordable.
    // No assumed direct win. For insufficient paid options, fall back to direct.
    let res=null;
    if(path==='skip'){row.how='skip';}
    else{
-    if(path==='hire'&&D.hireOpen(d)){row.how='hire';res=D.hireDefend(d);}
-    else if((path==='auto'||path==='auto2')&&due.k>=7&&D.autoOpen(d)){row.how='auto';res=D.autoDefend(d,{},rnd,effectConfig);}
+    if(!row.attempts.length&&path==='hire'&&D.hireOpen(d)){row.how='hire';res=D.hireDefend(d);}
+    else if(!row.attempts.length&&(path==='auto'||path==='auto2')&&due.k>=7&&D.autoOpen(d)){row.how='auto';res=D.autoDefend(d,{},rnd,effectConfig);}
     if(!res?.ok){
      if(res)row.paidFailure=res.why;
      row.how='direct';
-     for(let a=1;a<=policy.raidAttempts;a++){
+     // One attempt per campaign checkpoint, then actual sortie healing before retry.
+     // Keep the first alert snapshot for paired tests and record each attempt's real loadout.
+     {
+      const a=row.attempts.length+1;
       const ready=G.guardReady(d),ro=D.raidOpts(d,due.c,due.k,{}),lv=C.buildRaid(due.k,due.c);
       const s=C.newRaid({...ready,...ro.opt,k:due.k,c:due.c,lead:d.deck?.lead?{id:d.deck.lead}:null,fixedFront:true,facilityConfig:effectConfig}),start=s.squad.n;
       const r=play(lv,makeBot('sloppy0.1',C.hash('dr-raid',seed,due.c,due.k,a)>>>0),{},{state:s,max:Math.ceil((lv.arenaZ/lv.speed+60)/C.DT)});
       const actual=settleTrialDirect(d,s,'growth:'+seed+':'+key+':'+a,start,rnd);
-      row.attempts.push({won:!!r.won,t:r.t,fin:r.fin,start,cause:r.cause,settled:actual.ok,stats:getFacilityResultStats(s)});
-      res=actual;if(!actual.ok||r.won||!['won','lost'].includes(s.phase))break;
-      // Guard purchases may be possible in alarm; facilities are blocked by the actual build API.
-      invest(d,c,L);
+      row.attempts.push({a,L,guard:ready,lead:d.deck?.lead||null,won:!!r.won,t:r.t,fin:r.fin,start,cause:r.cause,settled:actual.ok,stats:getFacilityResultStats(s)});
+      res=actual;
      }
     }
    }
    if(res?.ok&&res.won&&(row.how==='direct'||path==='auto'))budget+=res.coin||0;
-   row.result=res;invest(d,c,L);row.purchases=purchases.slice(startIndex);row.after={coins:d.coins,parts:d.parts,fac:{...d.fort.fac},scar:d.fort.scar.slice(),guard:G.guardReady(d),due:G.raidDue(d)};
-   out.raids.push(row);
+   row.result=res;invest(d,c,L);row.purchases.push(...purchases.slice(startIndex));row.after={coins:d.coins,parts:d.parts,fac:{...d.fort.fac},scar:d.fort.scar.slice(),guard:G.guardReady(d),due:G.raidDue(d)};
   }
  };
  const result=flow(path,seed,driver);result.purchases=purchases;result.repairs=repairs;return result;
@@ -164,13 +172,16 @@ export function growthPilot(path,seed,strategy,{cycles=1,maxL=60,pairedN=config.
   const fd=rows.reduce((a,r)=>a+r.stats.reduce((x,y)=>x+y.damage,0),0);
   return {n:rows.length,wins:wins.length,medianWinSeconds:med,meanWinSeconds:wins.length?wins.reduce((a,r)=>a+r.t,0)/wins.length:null,meanFin:rows.length?rows.reduce((a,r)=>a+r.fin,0)/rows.length:null,damage:dmg,facilityDamage:fd,facilityDamageShare:dmg?fd/dmg:null};
  };
- const checkpoints=run.raids.filter(r=>[7,10,12].includes(r.k)).map(r=>{
+ const checkpoints=run.raids.filter(r=>[1,2,7,10,12].includes(r.k)).map(r=>{
   const d=r.before,layout=getDefenseLayout(d),guard=G.guardReady(d);
   const pairs=compareOwned(d,r.c,r.k,pairedN,seed0,{effectConfig});
   const idle=compareOwned(d,r.c,r.k,pairedN,seed0,{effectConfig,bot:'idle'});
-  return {c:r.c,k:r.k,maxL:r.maxL,guard,layout:layout.map(f=>({id:f.id,level:f.level,active:f.active})),coins:d.coins,parts:d.parts,B:G.baseB(d),blueprints:Object.keys(d.guard.bp).sort(),actualAttempts:r.attempts.map(a=>({won:a.won,t:a.t,fin:a.fin,cause:a.cause})),control:summarize(pairs.filter(x=>!x.trial)),facilities:summarize(pairs.filter(x=>x.trial)),idleControl:summarize(idle.filter(x=>!x.trial)),idleFacilities:summarize(idle.filter(x=>x.trial))};
+  const ref=C.raidRow(r.c,r.k);
+  // Reference only on the two early cells, not a rerun of the D8 matrix.
+  const refControl=r.c===1&&r.k<=2?summarize(compare(r.c,r.k,pairedN,seed0,[],1).filter(x=>!x.trial)):null;
+  return {c:r.c,k:r.k,maxL:r.maxL,guard,lead:d.deck?.lead||null,guardCap:G.guardCap(d),reference:{n:ref.n,gun:ref.gun,armor:ref.armor,units:ref.units,lead:'mungchi'},refControl,layout:layout.map(f=>({id:f.id,level:f.level,active:f.active})),coins:d.coins,parts:d.parts,B:G.baseB(d),blueprints:Object.keys(d.guard.bp).sort(),actualAttempts:r.attempts.map(a=>({L:a.L,guard:a.guard,lead:a.lead,won:a.won,t:a.t,fin:a.fin,cause:a.cause})),control:summarize(pairs.filter(x=>!x.trial)),facilities:summarize(pairs.filter(x=>x.trial)),idleControl:summarize(idle.filter(x=>!x.trial)),idleFacilities:summarize(idle.filter(x=>x.trial))};
  });
- return {status:'EXPLORATORY_NOT_ACCEPTANCE',policy:run.policy,stuck:run.stuck||null,reached:run.levels.at(-1)||null,alerts:run.raids.map(r=>({c:r.c,k:r.k,how:r.how,won:r.result?.won??null,attempts:r.attempts.length,fac:r.before.fort.fac,coins:r.before.coins,parts:r.before.parts})),purchases:run.purchases.filter(p=>FACILITY_IDS.includes(p.id)),end:{coins:run.save.coins,parts:run.save.parts,fac:run.save.fort?.fac||{},maxL:run.save.maxL},checkpoints};
+ return {status:'EXPLORATORY_NOT_ACCEPTANCE',policy:run.policy,stuck:run.stuck||null,reached:run.levels.at(-1)||null,alerts:run.raids.map(r=>({c:r.c,k:r.k,how:r.how,won:r.result?.won??null,attempts:r.attempts.length,attemptLevels:r.attempts.map(a=>a.L),guard:G.guardReady(r.before),lead:r.before.deck?.lead||null,budget:r.budgetBefore,fac:r.before.fort.fac,coins:r.before.coins,parts:r.before.parts})),purchases:run.purchases.filter(p=>FACILITY_IDS.includes(p.id)),guardPurchases:run.purchases.filter(p=>!FACILITY_IDS.includes(p.id)),end:{coins:run.save.coins,parts:run.save.parts,fac:run.save.fort?.fac||{},maxL:run.save.maxL},checkpoints};
 }
 if(process.argv[1]&&new URL(import.meta.url).pathname===process.argv[1]){
  const args=process.argv.slice(2);

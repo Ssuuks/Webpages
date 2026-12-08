@@ -259,13 +259,14 @@
     "raidHorizon": 24,
     "realSettlementRequired": true,
     "growthPolicy": {
-      "status": "PILOT_POLICY_TEST_B_REVIEW",
+      "status": "PILOT_POLICY_V2_TEST_B_REVIEW",
       "cycles": 2,
       "campaignAttempts": 12,
       "raidAttempts": 3,
       "campaignDefenseShare": 0.25,
       "maxPurchasesPerCheckpoint": 80,
-      "notes": "Single real wallet; 25% actual campaign settlement earmark after formation plus direct reward (auto mode gross reward after fee); no forced wins, actual repair battle, actual ownership snapshots, no optional pet/equipment/quest-claim automation. Compare same actual save with/without facilities and control bot; no global enemy increase."
+      "notes": "Single real wallet; 25% actual campaign settlement earmark after formation plus direct reward (auto mode gross reward after fee); no forced wins, actual repair battle, actual ownership snapshots, no optional pet/equipment/quest-claim automation. Compare same actual save with/without facilities and control bot; no global enemy increase.",
+      "retryPolicy": "One direct attempt per natural campaign checkpoint; retry only after actual healSortie and no remaining guard/unit injury; cap three per alert. Guard investment before attempt. No synthetic resources, no automatic settlement win."
     }
   },
   "constraints": {
