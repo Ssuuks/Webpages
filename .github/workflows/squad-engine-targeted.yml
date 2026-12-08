@@ -1,0 +1,55 @@
+name: squad-engine-targeted
+# Supplemental exact-head evidence without changing another worker's branch.
+# Never substitutes for the automatic squad-tests PR checks.
+on:
+  workflow_dispatch:
+    inputs:
+      target_sha:
+        description: 'Exact 40-character commit SHA in this repository'
+        type: string
+        required: true
+      test:
+        description: 'Select one required engine regression'
+        type: choice
+        options: [economy, recovery, raidfront]
+        required: true
+permissions:
+  contents: read
+jobs:
+  targeted-engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TARGET_SHA: ${{ inputs.target_sha }}
+      TEST_NAME: ${{ inputs.test }}
+    steps:
+      - name: Validate exact SHA and test selection
+        shell: bash
+        run: |
+          [[ "$TARGET_SHA" =~ ^[a-fA-F0-9]{40}$ ]] || exit 1
+          case "$TEST_NAME" in economy|recovery|raidfront) ;; *) exit 1 ;; esac
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run selected test on exact target (missing file is an error)
+        shell: bash
+        run: |
+          actual="$(git rev-parse HEAD)"
+          [[ "$actual" == "${TARGET_SHA,,}" ]] || exit 1
+          file="squad/tests/$TEST_NAME.mjs"
+          printf 'Target: %s\nTest: %s\n' "$actual" "$file" | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p artifacts
+          set -o pipefail
+          node --test "$file" 2>&1 | tee "artifacts/$TEST_NAME.tap"
+      - name: Preserve targeted test evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: targeted-engine-${{ inputs.target_sha }}-${{ inputs.test }}
+          path: artifacts/
+          retention-days: 14
+          if-no-files-found: warn
