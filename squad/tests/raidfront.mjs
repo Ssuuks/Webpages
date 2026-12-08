@@ -131,6 +131,11 @@ test('D8: offline candidates require complete, in-band exploration and never mut
   assert.throws(() => frontVerificationTable(report, [...cells, { c: 1, k: 2 }]), /missing/);
   assert.throws(() => frontVerificationTable({ ...report, rows: [row,row] }, cells), /duplicate/);
   assert.throws(() => frontVerificationTable({ ...report, seed0: FRONT_VERIFY_SEED }, cells), /invalid/);
+  const replay = { ...report, seed0: 889100, rows: [{ ...row, seed0: 889100 }] };
+  assert.deepEqual(frontVerificationTable(replay, cells).rows[1][1].front, { wave: 1.2, boss: 1.1 });
+  const overlap = { ...report, seed0: FRONT_VERIFY_SEED - 1, rows: [{ ...row, seed0: FRONT_VERIFY_SEED - 1 }] };
+  assert.throws(() => frontVerificationTable(overlap, cells), /invalid/);
+  assert.throws(() => frontVerificationTable({ ...report, rows: [{ ...row, seed0: 889100 }] }, cells), /invalid/);
   assert.throws(() => frontVerificationTable({ ...report, rows: [{...row, candidate: {...row.candidate, won: 19, win: .95, inBand: true}}] }, cells), /outside target/);
   assert.throws(() => frontVerificationTable({ ...report, rows: [{...row, candidate: {...row.candidate, medianSeconds: 46}}] }, cells), /outside target/);
 });

@@ -101,13 +101,15 @@ export async function calibrateFront(pool, W, c, k, n = 200) {
 }
 // An exploration report is evidence for a candidate, not a runtime balance table.
 export function frontVerificationTable(report, cells, base = RAID_TABLE) {
-  if (!report || report.kind !== 'exploratory' || report.seed0 !== FRONT_EXPLORE_SEED ||
-      !Number.isSafeInteger(report.n) || report.n < 1 || !Array.isArray(report.rows)) throw new Error('invalid exploration report');
+  if (!report || report.kind !== 'exploratory' || !Number.isSafeInteger(report.seed0) ||
+      !Number.isSafeInteger(report.n) || report.n < 1 || !Number.isSafeInteger(report.seed0 + report.n - 1) ||
+      !(report.seed0 + report.n <= FRONT_VERIFY_SEED || report.seed0 >= FRONT_VERIFY_SEED + FRONT_VERIFY_N) ||
+      !Array.isArray(report.rows)) throw new Error('invalid exploration report (seed range must be disjoint from verification)');
   const byCell = new Map();
   for (const row of report.rows) {
     const key = row.c + ':' + row.k;
     const x = row.candidate;
-    if (byCell.has(key) || row.kind !== 'exploratory' || row.seed0 !== FRONT_EXPLORE_SEED ||
+    if (byCell.has(key) || row.kind !== 'exploratory' || row.seed0 !== report.seed0 ||
         row.n !== report.n || !x || x.n !== report.n ||
         !Number.isFinite(x.wave) || x.wave <= 0 || !Number.isFinite(x.boss) || x.boss <= 0)
       throw new Error('invalid/duplicate exploration row ' + key);
