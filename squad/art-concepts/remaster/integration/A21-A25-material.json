@@ -1,0 +1,77 @@
+[
+  {
+    "id": "A21",
+    "name": "sq10",
+    "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-size-test-18x18-v01.png",
+    "sha": "b470040cf4e803b12511d61746ddbb6040c7780e",
+    "cell": [
+      18,
+      18
+    ],
+    "frames": 6,
+    "changed": 110,
+    "mask": "unchanged",
+    "protectedKeys": "all except hbB/oO",
+    "expr": "sq10Frames()"
+  },
+  {
+    "id": "A22",
+    "name": "sq100",
+    "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-size-test-v01.png",
+    "sha": "59f952047d2f0d684b15d521d212080e5380cfa1",
+    "cell": [
+      22,
+      22
+    ],
+    "frames": 6,
+    "changed": 177,
+    "mask": "unchanged",
+    "protectedKeys": "all except hbB/oO",
+    "expr": "hvFrames()"
+  },
+  {
+    "id": "A23",
+    "name": "sq1000",
+    "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-size-test-v01.png",
+    "sha": "9076bf921ea4921d31349bc9896151e61fde8bbc",
+    "cell": [
+      30,
+      22
+    ],
+    "frames": 6,
+    "changed": 271,
+    "mask": "unchanged",
+    "protectedKeys": "all except hbB/oO",
+    "expr": "tankFrames()"
+  },
+  {
+    "id": "A24",
+    "name": "medic",
+    "path": "squad/art-concepts/remaster/v13/allies/medic/medic-size-test-v01.png",
+    "sha": "ba65724ac8ebeffa748e9ab07c5061d4a2a8d6cb",
+    "cell": [
+      14,
+      14
+    ],
+    "frames": 6,
+    "changed": 48,
+    "mask": "unchanged",
+    "protectedKeys": "all except hbB/oO",
+    "expr": "crowdFrames(MED_HEAD, MED_BODY, 12)"
+  },
+  {
+    "id": "A25",
+    "name": "sniper",
+    "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-size-test-v01.png",
+    "sha": "81393625ccc3589c3c36241cf260e700f83178fb",
+    "cell": [
+      14,
+      14
+    ],
+    "frames": 6,
+    "changed": 43,
+    "mask": "unchanged",
+    "protectedKeys": "all except hbB/oO",
+    "expr": "crowdFrames(SNP_HEAD, SNP_BODY, 12)"
+  }
+]
