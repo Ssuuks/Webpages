@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - pr: '113'
-            sha: 5d12709e46bfaa8f8800f9ae52a75d6693bb25ca
+            sha: 883a1a49713e7809b51922ac0d50cfc816879bf8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -57,6 +57,16 @@ jobs:
             }:await evidence(ctx,page,'engine-gate-'+gate,scenario,errors);`;
           if(!before.includes(from))throw Error('fixture patch did not match');
           fs.writeFileSync(file,before.replace(from,to));
+          const s=fs.readFileSync(file,'utf8');
+          const anchor="assert.equal(after.lastRunId,'same-king-ci');";
+          if(!s.includes(anchor))throw Error('missing settlement assertions');
+          const checks=`const texts=await Promise.all([a.page,b.page].map(p=>p.locator('#scrResult').innerText()));
+                assert.equal(texts.filter(t=>/부품\\s*\\+10/.test(t)).length,1,'only one tab shows parts reward');
+                assert.equal(texts.filter(t=>/획득 코인\\s*\\+90/.test(t)).length,1,'only one tab shows coin reward');
+                assert.equal(texts.filter(t=>/획득 코인\\s*\\+0/.test(t)).length,1,'other tab shows zero');
+                assert.equal(texts.filter(t=>/현장 의뢰 완료/.test(t)).length,1,'quest result once');
+                assert.equal(after.coins,before.coins+90);`;
+          fs.writeFileSync(file,s.replace(anchor,checks+'\\n'+anchor));
           NODE
           mkdir -p artifacts
           set -o pipefail
@@ -67,3 +77,56 @@ jobs:
           name: gate-${{ matrix.pr }}-browser
           path: game/artifacts/
           retention-days: 14
+  dawn-confirm:
+    name: gate-112-independent-${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a94aeee12d07ce56bce9a6d5652a8c87839ff8f1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fixed independent holdout and controls
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          test "$(git rev-parse HEAD)" = a94aeee12d07ce56bce9a6d5652a8c87839ff8f1
+          mkdir -p artifacts
+          set -o pipefail
+          node squad/tools/dawn-confirm.mjs --shard "$SHARD" | tee "artifacts/dawn-$SHARD.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dawn-confirm-${{ matrix.shard }}
+          path: artifacts/
+          retention-days: 14
+  dawn-summary:
+    needs: dawn-confirm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a94aeee12d07ce56bce9a6d5652a8c87839ff8f1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dawn-confirm-*
+          merge-multiple: true
+          path: artifacts
+      - name: Fixed analysis, no adaptive sample extension
+        run: |
+          set -o pipefail
+          node squad/tools/dawn-confirm.mjs --summarize artifacts/dawn-{0,1,2,3}.jsonl | tee artifacts/summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dawn-confirm-summary
+          path: artifacts/summary.json
