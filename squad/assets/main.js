@@ -286,7 +286,7 @@ window.addEventListener('popstate', () => {
   if (mode === 'result') { resultToTown(); return; }   // 결과의 '마을로'와 같다(첫 승리 회상 포함)
   if (mode === 'title') return;
   // 하위 화면은 그 화면의 돌아가기 버튼과 똑같이(일시정지·카드·결과·설정으로 한 단계씩)
-  const bk = document.querySelector('.screen:not([hidden]) [data-back]');
+  const bk = document.querySelector('.screen:not([hidden]):not([inert]) [data-back]');
   if (bk) bk.click(); else goTitle();
   if (mode !== 'title') armHistory();
 });
@@ -375,19 +375,30 @@ function notice(title, text, buttons) {
 
 /* ---------- 화면 전환 ---------- */
 const SCREENS = ['scrTown', 'scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrCard', 'scrPick', 'scrPause', 'scrResult', 'scrEnding', 'scrPet', 'scrLoad', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn'];
+// 시설과 하위 화면은 진입한 장소를 유지한다. 실제 출격/전투/정산은 마을 배경을 끊는다.
+const TOWN_SUBSCREENS = new Set(['scrDeco', 'scrLevels', 'scrPast', 'scrRoll', 'scrHero', 'scrUpg', 'scrSet', 'scrBackup', 'scrEnding', 'scrPet', 'scrNotes', 'scrLog', 'scrRaid', 'scrGuard', 'scrRaidRes', 'scrFort', 'scrQuests', 'scrLab', 'scrDawn']);
+let townSceneVisible = false;
 function show(id) {
-  for (const k of SCREENS) $(k).hidden = k !== id;
+  // 의뢰 출격 카드에서 게시판으로 돌아올 때도 마을로 복귀한다.
+  townSceneVisible = id === 'scrTown' || id === 'scrQuests' || (townSceneVisible && TOWN_SUBSCREENS.has(id));
+  const townUnderlay = townSceneVisible && id !== 'scrTown';
+  const town = $('scrTown');
+  for (const k of SCREENS) $(k).hidden = k !== id && !(k === 'scrTown' && townUnderlay);
+  town.inert = townUnderlay;   // 아래 마을의 터치·키보드 포커스·접근성 탐색을 차단
+  town.style.zIndex = townUnderlay ? '19' : '';
+  // display:none은 렌더러의 캔버스 크기 계약에 영향을 줄 수 있으므로 visibility만 바꾼다.
+  $('cv').style.visibility = townSceneVisible ? 'hidden' : '';
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
-  townView.setActive(id === 'scrTown');   // 마을 주민은 마을이 보일 때만 걷는다
+  townView.setActive(id === 'scrTown');   // 시설 뒤의 마을은 현재 카메라 위치에서 정지
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
-  $('hud').hidden = !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
+  $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
   const touch = mode === 'play';
   $('touchL').hidden = !touch;
   $('touchR').hidden = !touch;
   $('skillBtn').hidden = !(touch && s && s.hero);
   if (!touch) $('tip').hidden = true;
   // 3택 1도 일시정지처럼 멈춘 그림으로: 판이 멈춰 시뮬레이션 시간이 안 가니 렌더러도 0.25초 뒤 스스로 멈춘다 — 바로 멈춰 같은 그림을 다시 그리지 않는다
-  if (renderer.setFrozen) renderer.setFrozen(['pause', 'result', 'pick', 'title', 'quests', 'lab', 'dawn', 'deco'].includes(mode));
+  if (renderer.setFrozen) renderer.setFrozen(townSceneVisible || ['pause', 'result', 'pick', 'title', 'quests', 'lab', 'dawn', 'deco'].includes(mode));
   if (renderer.setCard) renderer.setCard(mode === 'card');   // 레벨 카드 뒤에는 병력 숫자·떠오르는 숫자를 그리지 않는다
   const focus = id && $(id).querySelector('[data-focus]');
   if (focus) setTimeout(() => focus.focus({ preventScroll: true }), 30);
@@ -1338,7 +1349,7 @@ function startRaid(level, st, meta) {
   tutorial = false;
   heroPickFromCard = false;
   $('tut').hidden = true;
-  $('hudLbl').textContent = meta.fix ? '복구 의뢰' : st.raid?.front ? '고정 방어(시험)' : '행렬';
+  $('hudLbl').textContent = meta.fix ? '복구 의뢰' : st.raid?.front ? '고정 방어' : '행렬';
   $('hudL').textContent = meta.fix ? '' : meta.k;
   $('hudTime').hidden = true;
   $('bossBar').hidden = true;
@@ -3923,7 +3934,7 @@ function frame(now) {
     if (tutorial && mode === 'play') scale = Math.min(scale, 0.35);
     if (!attract) { const w = wallT.get(s) || { play: 0, pick: 0 }; if (mode === 'play') w.play += dtReal; else if (mode === 'pick') w.pick += dtReal; wallT.set(s, w); }   // 플레이 기록 v3: 실제로 든 시간(판 · 카드 고르기)
     if (mode === 'play' && !attract && offerOf(s)) openPick();   // 떠 있는 카드(이어하기 등) — 고를 때까지 판은 멈춰 있다
-    if ((mode === 'play' && !guideHold) || (attract && mode !== 'title')) {   // 마을(mode 'title')이 길을 가리는 동안은 뒤의 봇 판을 돌리지 않는다
+    if ((mode === 'play' && !guideHold) || (attract && !townSceneVisible)) {   // 마을과 그 시설 뒤에서는 자동 시연 전투를 진행하지 않는다
       acc += dtReal * scale;
       let n = 0;
       while (acc >= DT && n < 5) {

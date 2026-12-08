@@ -343,7 +343,7 @@ test('10-U6 fixedRaid: actual touch, owned facilities, stationary camera and nat
         await context.addInitScript({content:`localStorage.setItem('squad.v1', ${JSON.stringify(JSON.stringify(save))});`});
         const page=await context.newPage(), errors=[];
         page.on('pageerror',e=>errors.push(e.message));
-        await page.goto(`http://127.0.0.1:${server.address().port}/squad/?fixedRaid=1`);
+        await page.goto(`http://127.0.0.1:${server.address().port}/squad/`);
         await page.locator('#raidBand').waitFor({state:'visible'});
         await page.waitForTimeout(SETTLE);
         await page.locator('#raidBand').tap();
@@ -368,7 +368,25 @@ test('10-U6 fixedRaid: actual touch, owned facilities, stationary camera and nat
         if(win)await page.evaluate(()=>{window.__squad.auto=true;});
         // Sample the camera continuously, including the boss transition, without mutating combat state.
         await page.evaluate(()=>{window.__raidCameraTrace=[];const sample=()=>{const a=window.__squad;if(a.mode!=='play')return;window.__raidCameraTrace.push({camera:a.info.camera,boss:!!a.state.boss});requestAnimationFrame(sample)};sample()});
-        await page.locator('#scrRaidRes').waitFor({state:'visible',timeout:120000});
+        // Real first-time guides pause the simulation. Acknowledge them through the actual UI.
+        // Keep the same 120s overall deadline and all natural result assertions.
+        const deadline=Date.now()+120000, guides=[];
+        const snapshot=()=>page.evaluate(()=>{const a=window.__squad;return {mode:a.mode,phase:a.state?.phase,tick:a.state?.tick,t:a.state?.t,endT:a.state?.endT,head:document.querySelector('#guideHead')?.textContent,text:document.querySelector('#guideText')?.textContent,visible:!document.querySelector('#guide').hidden};});
+        try {
+          while(Date.now()<deadline && !(await page.locator('#scrRaidRes').isVisible())){
+            if(await page.locator('#guide').isVisible()){
+              const beforeGuide=await snapshot();
+              await page.waitForTimeout(350);
+              const paused=await snapshot();
+              guides.push({before:beforeGuide,paused});
+              assert.equal(paused.t,beforeGuide.t,'visible guide pauses natural combat');
+              await page.locator('#guideOk').tap({timeout:Math.max(1,deadline-Date.now())});
+              await page.locator('#guide').waitFor({state:'hidden',timeout:Math.max(1,deadline-Date.now())});
+              console.log('D8 guide acknowledged',JSON.stringify(guides.at(-1)));
+            }else await page.waitForTimeout(100);
+          }
+          assert.ok(await page.locator('#scrRaidRes').isVisible(),'natural settlement within 120s');
+        }catch(error){console.error('D8 settlement diagnostic',JSON.stringify({state:await snapshot(),guides,errors}));throw error;}
         const result=await page.evaluate(()=>{const a=window.__squad,d=a.data;return {phase:a.state.phase,coins:d.coins,parts:d.parts,bp:Object.keys(d.guard.bp),done:{...d.raid.done},trace:window.__raidCameraTrace}});
         assert.equal(result.phase,win?'won':'lost');
         assert.ok(result.trace.length>0);

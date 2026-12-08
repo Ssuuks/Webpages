@@ -311,8 +311,8 @@ export function createRaidView(ctx) {
     }
     const opt = { ...guardReady(d), ...ro.opt, k: r.k, c: r.c, lead: d.deck && d.deck.lead ? { id: d.deck.lead } : null };
     const level = buildRaid(r.k, r.c);
-    // D8 preview: explicit opt-in until the new balance and mobile gates pass.
-    const fixedFront = typeof location !== 'undefined' && new URLSearchParams(location.search).get('fixedRaid') === '1';
+    // D8 direct defense is the default. Explicit fixedRaid=0 retains the legacy diagnostic route.
+    const fixedFront = typeof location === 'undefined' || new URLSearchParams(location.search).get('fixedRaid') !== '0';
     const st = newRaid({ ...opt, fixedFront });
     last = { c: r.c, k: r.k };
     ctx.start(level, st, { c: r.c, k: r.k, n: st.squad.n, name: raidInfo(r.c, r.k).name });
