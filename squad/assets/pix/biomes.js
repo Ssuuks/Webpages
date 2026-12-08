@@ -13,6 +13,7 @@ const AIM = 'rgba(255,250,230,.07)';
 
 export const BIOME_EXTRA = {
   city: {
+    terrainArt: 'city',
     sky: ['#1E2238', '#33405A', '#55687A', '#8E9C98', '#C7CDB4'],
     sun: '#FFE9B0', hillF: '#4A5568', hillN: '#343B4C', hills: 'blocks',
     ground: '#A9A396', ground2: '#8F897E', fog: '#B4B8AC',
@@ -22,6 +23,7 @@ export const BIOME_EXTRA = {
     weather: { kind: 'ash', col: ['#C9CED6', '#E8ECF2'], n: 40, low: 20, vy: 0.45, sway: 4, swayF: 0.9, big: 1.35 },
   },
   forest: {
+    terrainArt: 'forest',
     sky: ['#1F3A3A', '#2F5A4E', '#4E8466', '#8DBB7A', '#D6E8A0'],
     sun: '#FFF6C8', hillF: '#3F6E52', hillN: '#2C5040', hills: 'domes',
     ground: '#6F8A44', ground2: '#5C7438', fog: '#A8BC8A',
@@ -31,6 +33,7 @@ export const BIOME_EXTRA = {
     weather: { kind: 'spores', col: ['#F4FFB0', '#C9E36A'], n: 26, low: 14, vy: -0.28, sway: 6, swayF: 1.1, big: 1.3 },
   },
   lava: {
+    terrainArt: 'lava',
     sky: ['#1C1428', '#38203A', '#5E2E44', '#9A4A48', '#E0844E'],
     sun: '#FFD08A', hillF: '#3A2A36', hillN: '#261C26', hills: 'peaks',
     ground: '#352830', ground2: '#5A3E3A', fog: '#7A5458',
@@ -40,6 +43,7 @@ export const BIOME_EXTRA = {
     weather: { kind: 'embers', col: ['#FFB347', '#FFD84A'], n: 30, low: 16, vy: -0.55, sway: 3, swayF: 2.2, big: 1.35, flicker: true },
   },
   park: {
+    terrainArt: 'park',
     sky: ['#120E2A', '#1E1A44', '#2E2860', '#4A3A7A', '#7A4E8E'],
     sun: '#FFF4C8', moon: true, stars: true, hillF: '#2A2050', hillN: '#1C1638', hills: 'fair',
     ground: '#724A84', ground2: '#5E3E6E', fog: '#6A5288',
@@ -52,7 +56,7 @@ export const BIOME_EXTRA = {
 /* 기존 두 지역에 더할 키(사막: 모래 언덕, 눈: 지금 눈) — art.js BIOME.desert/snow에 Object.assign */
 export const BIOME_PATCH = {
   desert: { hills: 'dunes' },
-  snow: { hills: 'dunes', weather: { kind: 'snow', col: ['#FFFFFF'], n: 40, low: 20, vy: 1, sway: 3, swayF: 1.5, big: 1.2 } },
+  snow: { terrainArt: 'snow', hills: 'dunes', weather: { kind: 'snow', col: ['#FFFFFF'], n: 40, low: 20, vy: 1, sway: 3, swayF: 1.5, big: 1.2 } },
 };
 
 /* ---------------- 소품 팔레트(지역마다) ---------------- */
