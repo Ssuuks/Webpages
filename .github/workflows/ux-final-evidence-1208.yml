@@ -1,0 +1,89 @@
+name: final UX independent evidence (temporary)
+on:
+  pull_request:
+    paths: ['.github/workflows/ux-final-evidence-1208.yml', '.github/scripts/ux-final-browser.mjs']
+permissions:
+  contents: read
+jobs:
+  graphics-125:
+    if: github.head_ref == 'chat/test-ux-final-evidence-1208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c4f7167e68563954aeb6ec2ab2b4890bddc1915
+          path: game
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 94ed2a7659786f4da9bd3456fe3055f65f9c9db9
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install identical Chromium for target and baseline
+        run: |
+          npm install --no-save --package-lock=false playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Six regions, native renderer snapshots and RAF benchmark
+        working-directory: game
+        env:
+          SQUAD_BROWSER_ARTIFACTS: /tmp/ux125/target
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ux125
+          git rev-parse HEAD | tee /tmp/ux125/target-sha.txt
+          cp ../harness/.github/scripts/ux-final-browser.mjs squad/tests/
+          node --test squad/tests/ux-final-browser.mjs 2>&1 | tee /tmp/ux125/target.tap
+      - name: Same runner baseline performance workload
+        if: always()
+        working-directory: baseline
+        env:
+          SQUAD_BROWSER_ARTIFACTS: /tmp/ux125/baseline
+          UX_BASELINE: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ux125
+          git rev-parse HEAD | tee /tmp/ux125/baseline-sha.txt
+          cp ../harness/.github/scripts/ux-final-browser.mjs squad/tests/
+          node --test squad/tests/ux-final-browser.mjs 2>&1 | tee /tmp/ux125/baseline.tap
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux125-six-region-3c4f7167
+          path: /tmp/ux125
+  growth-114:
+    if: github.head_ref == 'chat/test-ux-final-evidence-1208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SQUAD_BROWSER_ARTIFACTS: artifacts/browser
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 17686b388d849b211b9576ff3fef6d7688b23c06
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Existing growth test, corrected fixture only
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          git rev-parse HEAD | tee artifacts/checkout.txt
+          node --test --test-name-pattern='114:' squad/tests/town-flow.mjs 2>&1 | tee artifacts/growth.tap
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux114-growth-17686b3
+          path: artifacts
