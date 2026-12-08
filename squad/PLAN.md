@@ -28,7 +28,7 @@
 | 10-E1 | P0 생활시설·상점·의뢰 침식 확대 비활성화 및 기존 mark 저장 호환(7-E3 후속) | 엔진 | — | 완료 | [#111](https://github.com/Ssuuks/Webpages/pull/111) |
 | 10-E2 | P0 여명 지도·유물 선택 분리(D2③), 실제 사용자 문구 여명 통일 | 엔진 | — | 진행 | [#112](https://github.com/Ssuuks/Webpages/pull/112) |
 | 10-E3 | P0 캠페인 부품 지급 로그·B11 및 후반 동료 체험 비용 실측(수치 변경은 별도) | 엔진 | — | 진행 | [#113](https://github.com/Ssuuks/Webpages/pull/113) |
-| 10-E4 | P0 자동 방어 실패·비상·복구와 정상 전투 진행 검증, 최소 회복안(D4) | 엔진 | 10-E1 | 대기 | |
+| 10-E4 | P0 자동 방어 실패·비상·복구와 정상 전투 진행 검증, 최소 회복안(D4) | 엔진 | 10-E1 | 진행 | [#115](https://github.com/Ssuuks/Webpages/pull/115) |
 | 10-U1 | P0 AR0 A01~A59 후보/기존 실사용 매핑 및 결손 감사 | UX | — | 진행 | [#109](https://github.com/Ssuuks/Webpages/pull/109) |
 | 10-U2 | P0 AR1 공통 변환·아틀라스·앵커 계약, soldier·뭉치·grunt 실제 연결 | UX | 10-U1 | 진행 | [#109](https://github.com/Ssuuks/Webpages/pull/109) |
 | X-U5 | P0 AR2 모래 고개 대표 전투·HUD·정산 통합 및 실제 모바일 기술 검증 | UX | 10-U2 | 진행 | [#109](https://github.com/Ssuuks/Webpages/pull/109) |
