@@ -11,6 +11,7 @@ import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas } from 
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { frameRaster, outline } from './pix/raster.js';
+import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
 import { RAID_BACKDROP, RAID_GATES, raidGateTile } from './settlementart.js';
 
@@ -639,6 +640,12 @@ export function createRenderer(cvs) {
   const view = makeView();
   const screen = { w: 0, h: 0, col: 0 };
   const atlas = createAtlas({ groupOf: biomeGroup });   // 지역 시트는 지역마다 제 페이지에(오래 안 간 지역을 통째로 비운다)
+  const facilityArt = new Map();
+  for(const id of FACILITY_ART_IDS) for(let lv=1;lv<=3;lv++){
+    const key=id+':'+lv;
+    facilityArt.set(key,atlas.rasterRec('facility:'+key,()=>facilityRaster(id,lv),true));
+  }
+  atlas.flush();
   const font = createFont(atlas);
   const ground = createGround();
   let BW = 0, BH = 0, VW = 0, VH = 0, K = 1, dpr = 1, cssPer = 1, cssW = 0, cssH = 0;
@@ -861,7 +868,7 @@ export function createRenderer(cvs) {
   function setHudTarget(x, y) { hudCss = x == null ? null : { x, y }; }
 
   let raidGate = 0, raidEntry = null, raidAtlas = null, raidSky = null, paintedGates = null;
-  let raidFacilities = {}, raidFacilityDrawn = [];
+  let raidFacilities = {}, raidFacilityDrawn = [], facilityFx=[], facilityEvents=0, facilityStates=[];
   function setRaidGate(tier, facilities = {}) {
     raidGate = clamp(tier | 0, 0, 3);
     // Display-only snapshot of actual active owned facilities, never infer ownership from combat wall/armor.
@@ -884,7 +891,7 @@ export function createRenderer(cvs) {
 
   function reset() {
     raidEntry = null;
-    raidFacilities = {}; raidFacilityDrawn = [];
+    raidFacilities = {}; raidFacilityDrawn = []; facilityFx=[]; facilityEvents=0; facilityStates=[];
     for (const p of parts) p.on = false;
     nFree = 0; nLive = 0; spawnBudget = SPAWN_CAP;
     for (let i = MAX_PARTS - 1; i >= 0; i--) pFree[nFree++] = i;
@@ -1221,6 +1228,12 @@ export function createRenderer(cvs) {
     const R = radius(Math.max(1, q.n));
     const sp = q.sp || [];
     for (const e of ev) {
+      if(s.raid?.facilityState && typeof e.t==='string' && e.t.startsWith('fac_') && FACILITY_ART_IDS.includes(e.id)){
+        facilityEvents++;
+        if(facilityFx.length>=64)facilityFx.shift();
+        facilityFx.push({...e,drawTick:s.tick});
+        continue;
+      }
       switch (e.t) {
         case 'gate': {
           const good = e.after >= e.before;
@@ -4758,7 +4771,32 @@ export function createRenderer(cvs) {
       // The two flank anchors stay put throughout every wave and the boss fight.
       raidPiece(`rampart${raidGate}`, side * (ROAD - 0.35), z + 7, 2.2);
       raidPiece(`rampart${raidGate}`, side * (ROAD + 0.5), z + 14, 2.2, 0.84);
-      if (raidFacilities.lamp && front.lamp > 0) shown('lamp', 'lamp', side * (ROAD - 0.25), z + 10, 0.9);
+      if (!s.raid.facilities && raidFacilities.lamp && front.lamp > 0) shown('lamp', 'lamp', side * (ROAD - 0.25), z + 10, 0.9);
+    }
+    if(Array.isArray(s.raid.facilities)){
+      facilityStates=s.raid.facilities.map(f=>({id:f.id,level:f.level,state:f.state,cdTicks:f.cdTicks,hp:f.hp,maxHp:f.maxHp,uses:f.uses}));
+      for(const f of [...s.raid.facilities].sort((a,b)=>b.z-a.z)){
+        const art=facilityArt.get(f.id+':'+f.level); if(!art)continue;
+        for(const [dx,dz] of f.parts||[[0,0]]){
+          if(!project(view,f.x+dx,0,f.z+dz))continue;
+          const w=Math.max(3,Math.round((f.id==='barricade'?2.8:1.65)*P.s)),h=Math.max(3,Math.round(w*art.h/art.w));
+          const x=Math.round(P.x-w/2),y=Math.round(P.y-h);
+          if(x+w<0||x>=BW||y>=BH||y+h<0)continue;
+          ctx.save();
+          const broken=f.state==='BROKEN', inactive=f.state==='INACTIVE'||!f.active;
+          ctx.globalAlpha=broken?.43:inactive?.55:1;
+          ctx.drawImage(art.img,art.sx,art.sy,art.w,art.h,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h);
+          ctx.globalAlpha=1;
+          if(!inactive&&!broken){
+            ctx.fillStyle='#241A2C';ctx.fillRect(x,y-3,w,2);
+            const ratio=f.maxHp>0?Math.max(0,Math.min(1,f.hp/f.maxHp)):f.cdTicks>0?Math.max(0,1-f.cdTicks/(f.spec?.cd||f.cdTicks)):1;
+            ctx.fillStyle=f.cdTicks>0?'#D8B36D':'#8EE6B1';ctx.fillRect(x,y-3,Math.round(w*ratio),2);
+          }else{ctx.strokeStyle='#D78D88';ctx.beginPath();ctx.moveTo(x,y+2);ctx.lineTo(x+w,y+h-2);ctx.stroke();}
+          ctx.restore();
+          if(f.active&&!raidFacilityDrawn.includes(f.id))raidFacilityDrawn.push(f.id);
+        }
+      }
+      return;
     }
     if (raidFacilities.barricade) {
       const fence = s.raid.wall > 0 ? 'fence' : 'fenceBroken';
@@ -4768,6 +4806,37 @@ export function createRenderer(cvs) {
     if (raidFacilities.tower) shown('tower', `lookout${raidFacilities.tower - 1}`, -ROAD * 0.78, z + 17, 2.0);
     // Existing equipment/support effects: no extra weapon fire, HP or rules.
     if (raidFacilities.magazine) shown('magazine', 'crates', ROAD * 0.78, z + 17, 1.35);
+  }
+
+  function drawFacilityFx(s){
+    if(!s.raid?.facilityState)return;
+    const tick=s.tick;
+    facilityFx=facilityFx.filter(e=>tick-e.drawTick<=Math.max(24,(e.impactTick||0)-e.drawTick));
+    const at=(x,z,y=0)=>project(view,x,y,z)?[P.x,P.y]:null;
+    ctx.save();
+    for(const e of facilityFx){
+      const age=tick-e.drawTick,origin=at(e.x,e.z,1.0),target=Number.isFinite(e.hitX)&&Number.isFinite(e.hitZ)?at(e.hitX,e.hitZ,.4):null;
+      ctx.globalAlpha=Math.max(.15,1-age/25);
+      if(e.t==='fac_fire'&&origin&&target&&age<12){
+        ctx.strokeStyle=e.id==='mg_tower'?'#FFE18B':'#93DBF9';ctx.lineWidth=1;ctx.beginPath();
+        ctx.moveTo(...origin);ctx.lineTo(...target);ctx.stroke();
+        ctx.fillStyle='#FFF4CB';ctx.fillRect(origin[0]-2,origin[1]-2,4,4);
+      }else if(e.t==='fac_projectile'&&origin&&target&&tick<=e.impactTick){
+        const t=Math.max(0,Math.min(1,age/Math.max(1,e.impactTick-e.drawTick)));
+        ctx.globalAlpha=1;ctx.fillStyle='#FFCA74';
+        ctx.fillRect(Math.round(origin[0]+(target[0]-origin[0])*t)-1,Math.round(origin[1]+(target[1]-origin[1])*t-Math.sin(Math.PI*t)*45)-1,3,3);
+      }else if(e.t==='fac_activate'&&target){
+        ctx.strokeStyle='#FFA755';ctx.lineWidth=2;ctx.beginPath();ctx.arc(target[0],target[1],3+age*.65,0,Math.PI*2);ctx.stroke();
+        if(age<6){ctx.fillStyle='#FFF2BA';ctx.fillRect(target[0]-3,target[1]-3,6,6);}
+      }else if(e.t==='fac_hit'&&target&&age<10){
+        ctx.fillStyle='#FFE6A1';ctx.fillRect(target[0]-1,target[1]-1,3,3);
+      }else if(origin && ['fac_light','fac_reserve','fac_stabilize','fac_supply','fac_mark','fac_damage','fac_break'].includes(e.t)){
+        ctx.strokeStyle=e.t==='fac_damage'||e.t==='fac_break'?'#E57D73':e.t==='fac_light'?'#FFE49A':'#8DE5C2';
+        ctx.beginPath();ctx.arc(origin[0],origin[1],4+age*.4,0,Math.PI*2);ctx.stroke();
+        ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(origin[0]-2,origin[1]-2,4,4);
+      }
+    }
+    ctx.restore();
   }
 
   /* ---------- 한 프레임 ---------- */
@@ -4902,6 +4971,7 @@ export function createRenderer(cvs) {
     drawRockets(s, lag, qx, R);
     if (s.phase !== 'won' && s.phase !== 'lost') drawBullets(s, alpha);   // 끝난 판의 총알은 멈춰 있으니 그리지 않는다
     drawTracers(rdt);
+    drawFacilityFx(s);
     for (const r of rings) if (r.on) { r.t += rdt; if (r.t >= r.dur) r.on = false; }
     for (const c of scorches) if (c.on) { c.t += rdt; if (c.t >= c.T) c.on = false; }
     drawFx(s, rdt, qx);
@@ -5011,7 +5081,7 @@ export function createRenderer(cvs) {
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
-        raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn] },
+        raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), events: facilityEvents },
         squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
       };
     },

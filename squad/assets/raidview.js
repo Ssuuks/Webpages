@@ -12,7 +12,7 @@ import {
 } from './guard.js';
 import {
   DEF, KITS, KIT, autoCalc, autoOpen, autoWhy, hireOpen, autoCost, hireCost, sideReward, autoDefend, hireDefend, consFix, consCost, raidOpts, payCons,
-  raidTwistInfo, hurtLess, bellBack, facOn, takeNews, trainCost, trainUnit, trainedToday, kitCost, craftKit, equipKit, syncDefense,
+  raidTwistInfo, hurtLess, bellBack, facOn, FAC, getDefenseLayout, getFacilityResultStats, takeNews, trainCost, trainUnit, trainedToday, kitCost, craftKit, equipKit, syncDefense,
 } from './defense.js';
 
 const $ = (id) => document.getElementById(id);
@@ -169,6 +169,8 @@ export function createRaidView(ctx) {
     const units = g.units.map((u) => `${CLASS[u.cls].name} ${u.grade}등급${u.hurt > 0 ? '(쉬는 중)' : ''}`);
     li(ul, units.length ? `병과 조: ${units.join(' · ')}` : '병과 조 없음 — 막사에서 모집해요');
     if (d.deck && d.deck.lead) li(ul, '대장이 함께 나가요(대장 Lv3 고정 — 수비대가 주인공)');
+    const layout=getDefenseLayout(d);
+    if(layout.length)li(ul,'시설: '+layout.map(f=>FAC[f.id].name+' Lv'+f.level+(f.active?'':' (침식)')).join(' · '));
     const ru = box($('rdReward'), '직접 막으면');
     li(ru, `부품 +${rw.parts} · 병과 조 경험치 +${rw.xp}`);
     if (rw.bp && rw.bp !== 'chance') li(ru, `설계도: ${BLUEPRINTS.find((b) => b.id === rw.bp).name}`);
@@ -510,7 +512,7 @@ export function createRaidView(ctx) {
       for (const id of res.open) li(ul, `새 병과: ${CLASS[id].name} — 막사에서 모집해요`);
       const recs = Object.keys(res.rec).map((k) => REC[k]);
       if (recs.length) li(ul, `새 기록: ${recs.join(' · ')}`);
-      const back = bellBack(d, s.stats.lost | 0);
+      const back = s.raid.facilityState ? 0 : bellBack(d, s.stats.lost | 0);
       li(ul, `남은 병력 ${s.squad.n}명(나갈 때 ${(run && run.start) || s.squad.n}명)${back ? ` · 종탑 소리에 ${back}명이 돌아왔어요` : ''}`);
     } else {
       const res = loseRaid(d, hurtLess(d));
@@ -523,6 +525,19 @@ export function createRaidView(ctx) {
       li(ul, `${info.name} 행렬은 아직 마을 앞에 있어요 — 다시 막을 수 있어요`);
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');
+    const stats=getFacilityResultStats(s);
+    if(stats.length){
+      const h=document.createElement('h3');h.textContent='시설의 전투 기여';el.append(h);
+      const list=document.createElement('ul');list.className='facility-results';el.append(list);
+      for(const f of stats){
+        const items=[];
+        if(f.damage>0)items.push('피해 '+Math.round(f.damage).toLocaleString('ko'));
+        if(f.absorbed>0)items.push('흡수 '+f.absorbed+'명');
+        if(f.returned>0)items.push('복귀 '+f.returned+'명');
+        if(f.activations>0)items.push('작동 '+f.activations+'회');
+        li(list,FAC[f.id].name+' Lv'+f.level+' · '+(items.join(' · ')||'작동 기록 없음')+(f.state==='BROKEN'?' · 파손 (다음 전투 복구)':f.state==='INACTIVE'?' · 침식':''));
+      }
+    }
     $('rrAgain').hidden = won || !due();
     ctx.open('result', 'scrRaidRes');
   }

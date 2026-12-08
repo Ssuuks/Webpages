@@ -9,7 +9,7 @@
      - 때: 출격 날짜(town.js dayPhase)로 낮 → 노을 → 밤 → 새벽. 노을 · 밤엔 창 · 가로등 · 화덕이 켜진다.
    그림: 큰 건물 · 일부 소품은 AI 시트 아틀라스(townart.js), 집 · 천막 · 생활 소품 · 벽은 코드 도트(pix/townprops.js), 동료는 영웅 뒷모습 시트. */
 import { SPRITES, ATLAS_SRC } from './townart.js';
-import { propRaster, decoRaster, PROPS } from './pix/townprops.js';
+import { propRaster, decoRaster, PROPS, facilityRaster, FACILITY_ART_IDS } from './pix/townprops.js';
 import { frameRaster, outline } from './pix/raster.js';
 import { HEROINE_SHEETS, OUT as HERO_OUT } from './pix/heroines.js';
 import { SHEETS } from './pix/art.js';
@@ -768,6 +768,27 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     if (!cache.has(k)) { const Rr = propRaster(n); cache.set(k, Rr ? rasterToCanvas(Rr) : null); }
     return cache.get(k);
   }
+  function defenseCanvas(id,lv) {
+    const key='defense:'+id+':'+lv;
+    if(!cache.has(key)){const rr=facilityRaster(id,lv);cache.set(key,rr?rasterToCanvas(rr):null);}
+    return cache.get(key);
+  }
+  function defenseItems() {
+    if(!scene || st.locked.fort) return [];
+    const [gx,gy]=scene.points.gate;
+    // Fixed display anchors along either flank of gate; no storage or player placement.
+    const offsets={barricade:[-52,14],tower:[-100,-12],lamp:[-33,-10],bell:[-137,15],magazine:[100,-12],infirmary:[137,15],mg_tower:[-82,30],mortar:[82,30]};
+    return (st.defenseFacilities||[]).filter(f=>FACILITY_ART_IDS.includes(f.id)).map(f=>{
+      const [dx,dy]=offsets[f.id],x=gx+dx,y=Math.min(SCENE_H-3,gy+dy);
+      return {...f,x,y,w:34,h:50,kind:'defense'};
+    });
+  }
+  function drawDefenseFacility(o) {
+    shadow(o.x,o.y,26,.28);
+    canvasDraw(defenseCanvas(o.id,o.level),o.x,o.y,.8,0,o.active?1:.48);
+    g.fillStyle=o.active?'#FFD88A':'#C77DFF';
+    for(let i=0;i<o.level;i++)g.fillRect(Math.round(o.x-5+i*4),Math.round(o.y-43),3,3);
+  }
   function decorationCanvas(id) {
     const key = 'deco:' + id;
     if (!cache.has(key)) { const rr = decoRaster(id); cache.set(key, rr ? rasterToCanvas(rr) : null); }
@@ -1306,9 +1327,10 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     const castOnStreet = agents.map(actor=>({actor,y:actor.y}));
     for (const { actor } of visitors.values()) castOnStreet.push({actor,y:actor.y});
     for (const item of decorations.items) castOnStreet.push({item,y:item.y});
+    for (const item of defenseItems()) castOnStreet.push({item,y:item.y});
     for (const {actor:a,item:o} of castOnStreet.sort((p,q)=>p.y-q.y)) {
       if (a && a.x > view.x0 - 35 && a.x < view.x1 + 35 && a.y > view.y0 && a.y < view.y1 + 25) drawAgent(a,t);
-      if (o && o.x+o.w/2>=view.x0 && o.x-o.w/2<=view.x1 && o.y>=view.y0 && o.y-o.h-5<=view.y1) drawDecoration(o);
+      if (o && o.x+o.w/2>=view.x0 && o.x-o.w/2<=view.x1 && o.y>=view.y0 && o.y-o.h-5<=view.y1) (o.kind==='defense'?drawDefenseFacility(o):drawDecoration(o));
     }
     for (const z of zombies) canvasDraw(zombieCanvas(Math.floor(z.f) % 4), z.x, z.y, 0.87, z.x > z.tx, 0.78);
     const glow = (x, y, radius, color) => {

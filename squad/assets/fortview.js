@@ -3,8 +3,11 @@
 import { buildRaid, newRaid } from './core.js';
 import { WHO, RAID_LINES } from './story.js';
 import { GUARD, guardOn, guardReady, baseB, raidDue } from './guard.js';
-import { DEF, FACS, FAC, facLv, scarred, facSlots, facCount, facCost, buildFac, needRepair, repairCost, repair, repairRun, syncDefense } from './defense.js';
+import { DEF, FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, buildFac, needRepair, repairCost, repair, repairRun, syncDefense } from './defense.js';
 import { defenseBadge } from './settlementart.js';
+import { FACILITY_UNLOCK, FACILITY_BP } from './facilities.js';
+import { facilityRaster } from './pix/townprops.js';
+import { rasterCanvas } from './pix/atlas.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -120,34 +123,45 @@ export function createFortView(ctx) {
     }
     // 시설
     const slots = facSlots(d);
-    const s1 = sec(body, `시설 (${facCount(d)}/${slots}칸)`);
+    const s1 = sec(body, `일반 시설 (${facCount(d)}/${slots}칸)`);
+    const dedicated = sec(body, '공격 시설 · 전용 슬롯 2칸');
     const alarm = !!raidDue(d);
-    if (alarm) note(s1, '비상 중에는 시설을 지을 수 없어요.').id = 'ftAlarm';
+    if (alarm) { note(s1, '비상 중에는 건설·강화할 수 없어요.').id = 'ftAlarm'; note(dedicated, '비상 중에는 건설·강화할 수 없어요.'); }
     for (const F of FACS) {
       const lv = facLv(d, F.id);
       const c = facCost(d, F.id, B);
       const sc = scarred(d, F.id);
       const title = `${F.name}${lv ? ` ${lv}단계` : ''}`;
       let why = '';
-      if (sc) why = '침식부터 복구';
+      if (!facUnlocked(d,F.id)) why = `레벨 ${FACILITY_UNLOCK[F.id]} 도달 시 해금`;
+      else if (sc) why = '침식부터 복구';
       else if (!c) why = '최고 단계';
-      else if (c.lv === 1 && facCount(d) >= slots) why = '시설 칸이 찼어요';
-      else if (!c.bpOk) why = `${F.name} 설계도 필요`;
+      else if (c.lv === 1 && !F.dedicated && facCount(d) >= slots) why = '시설 칸이 찼어요';
+      else if (!c.bpOk) why = `${FAC[FACILITY_BP[F.id] || F.id].name} 설계도 필요`;
       else {
         const short = missing(d, c);
         if (short) why = `${short} 부족`;
       }
       const btn = { label: c ? (lv ? `${c.lv}단계로` : '짓기') : '최고 단계', sub: c ? cost(c.coin, c.parts) : '', disabled: alarm || !!why };
-      const eff = `자동: ${F.auto} · 방어전: ${F.direct}`;
-      const facility = card(s1, title, eff, btn, () => { const r = buildFac(D(), F.id); act(r, r.ok ? `${F.name} ${r.lv}단계!` : ''); }, false, sc ? 'scar' : '');
+      const effects={barricade:'충돌 손실 흡수 · 파손되면 멈춤',tower:'정찰 표식과 지원 사격',lamp:'범위 내 적 접근 지연',bell:'위기 시 예비 병력 복귀',magazine:'일시 사격 지원',infirmary:'제한된 병력 회복',mg_tower:'근거리 연속 사격',mortar:'지연 범위 포격'};
+      const eff = effects[F.id];
+      const facility = card(F.dedicated ? dedicated : s1, title, eff, btn, () => { const r = buildFac(D(), F.id, lv); act(r, r.ok ? `${F.name} ${r.lv}단계!` : ''); }, false, sc ? 'scar' : '');
+      facility.dataset.facility = F.id;
+      facility.dataset.level = String(lv);
       const head = facility.querySelector('.upg-head');
+      const art = rasterCanvas(facilityRaster(F.id, lv || 1));
+      art.style.cssText='width:34px;height:50px;object-fit:contain;image-rendering:pixelated;flex:none;opacity:'+(lv?1:.45);
+      art.setAttribute('aria-hidden','true');head.prepend(art);
+      if (F.dedicated) head.append(defenseBadge(lv?'fixed':'locked',lv?'전용 1/1':'전용 0/1'));
+      if (!lv) head.append(defenseBadge('locked','미보유'));
       if (sc) head.append(defenseBadge('scar', '침식'));
       else if (fort.fixed?.[F.id]) head.append(defenseBadge('fixed', '복구됨'));
       else if (F.id === 'tower' && fort.gift && lv === 1) head.append(defenseBadge('fixed', '받은 시설'));
       if (why && (c || sc)) facility.append(defenseBadge(sc ? 'scar' : 'locked', why));
       else if (alarm && c) facility.querySelector('.buy').setAttribute('aria-describedby', 'ftAlarm');
     }
-    note(s1, `1단계는 코인만, 2 · 3단계는 코인 + 부품 + 그 시설의 설계도(행렬을 처음 직접 막으면 얻어요). 시설 몫 F = 바리케이드 · 감시탑 · 조명등 단계마다 +${Math.round(100 * DEF.fac)}%.`);
+    note(s1, '1단계는 코인만, 2 · 3단계는 코인 + 부품 + 설계도가 필요해요. 전투 중 파손은 다음 방어전에 기본 복구돼요.');
+    note(dedicated, '각 공격 시설은 일반 시설 칸을 차지하지 않아요. 강화 설계도는 카드에 표시돼요.');
     if (slots < GUARD.slots[GUARD.slots.length - 1]) note(s1, '마을이 커지면 시설 칸이 늘어요(고갯마을 3 · 고갯읍 4 · 고갯성 6).');
   }
   const fixedText = (r) => (r.fixed ? `${FAC[r.fixed].name}의 덩굴을 걷었어요` : '잠든 주민이 깼어요') + (r.woke ? ` · ${r.woke}명이 깨어났어요` : '');
