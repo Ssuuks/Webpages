@@ -1,0 +1,121 @@
+name: independent targeted evidence (temporary)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/independent-targeted-1208.yml'
+      - '.github/scripts/independent-scar-browser.mjs'
+permissions:
+  contents: read
+jobs:
+  scar-browser:
+    if: github.head_ref == 'chat/test-independent-gates-1208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3141c62b70c0547f8a86854207b46bfd6b834c80
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Actual browser at pinned 111 head
+        working-directory: game
+        env:
+          SQUAD_BROWSER_ARTIFACTS: /tmp/scar-evidence/browser
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/scar-evidence
+          git rev-parse HEAD | tee /tmp/scar-evidence/checkout.txt
+          test "$(git rev-parse HEAD)" = "3141c62b70c0547f8a86854207b46bfd6b834c80"
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          cp ../harness/.github/scripts/independent-scar-browser.mjs squad/tests/
+          node --test squad/tests/independent-scar-browser.mjs 2>&1 | tee /tmp/scar-evidence/test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scar-111-3141c62
+          path: /tmp/scar-evidence
+  recovery:
+    if: github.head_ref == 'chat/test-independent-gates-1208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1af2221dd4a3b92faa5aaf09ae0bea1126948884
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Actual recovery economy measurement
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD | tee evidence/checkout.txt
+          test "$(git rev-parse HEAD)" = "1af2221dd4a3b92faa5aaf09ae0bea1126948884"
+          node squad/tools/recovery.mjs --seeds 8 > evidence/recovery.json
+          node -e 'const x=require("./evidence/recovery.json"); console.log(JSON.stringify(x.groups,null,2)); if(x.runs.length!==32||x.groups.some(g=>g.n!==8))process.exit(1)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-115-1af2221
+          path: evidence
+  raidfront:
+    if: github.head_ref == 'chat/test-independent-gates-1208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - shard: 1
+            cells: '1:3,1:4,1:6'
+          - shard: 2
+            cells: '1:7,1:8,1:9'
+          - shard: 3
+            cells: '1:10,1:11,1:12'
+          - shard: 4
+            cells: '2:1,2:2,2:3'
+          - shard: 5
+            cells: '2:4,2:5,2:6'
+          - shard: 6
+            cells: '2:8,2:9,2:10'
+          - shard: 7
+            cells: '2:11,2:12,3:3'
+          - shard: 8
+            cells: '3:4,3:5,3:6'
+          - shard: 9
+            cells: '3:7,3:8,3:9'
+          - shard: 10
+            cells: '3:10,3:11,3:12'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 02ba97045f9b6f7c8166a87f10e0d8b95201d5ed
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Strict independent candidate check, 400 per cell
+        env:
+          CELLS: ${{ matrix.cells }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD | tee evidence/checkout.txt
+          test "$(git rev-parse HEAD)" = "02ba97045f9b6f7c8166a87f10e0d8b95201d5ed"
+          printf '%s\n' "$CELLS" > evidence/cells.txt
+          node squad/tools/raidtable.mjs --fixed-front --n 400 --workers 4 --front-candidates squad/tools/raidfront-exploration-889100.json --strict --only "$CELLS" --out evidence/independent.json 2>&1 | tee evidence/test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raidfront-117-02ba970-shard-${{ matrix.shard }}
+          path: evidence
