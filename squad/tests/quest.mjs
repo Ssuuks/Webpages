@@ -10,6 +10,8 @@ import * as Town from '../assets/town.js';
 import * as Q from '../assets/quest.js';
 import * as V from '../assets/village.js';
 import { questLevel } from '../tools/questcheck.mjs';
+import { C, makeBot, play, seedOf } from '../tools/benchlib.mjs';
+import { questBot } from '../tools/questbot.mjs';
 import * as Lab from '../assets/lab.js';
 
 const n = (o) => S.normalize(o);
@@ -99,11 +101,23 @@ test('비상: 진행 중에는 게시판이 멈추고 그 경보를 연 판만 �
   assert.equal(Q.judgeQuest(d, first), true);
 });
 
-test('봇 표본: 2회차 L2 · L7 · L18 각각 이긴 판과 이룬 판이 하나 이상이다', () => {
-  for (const L of [2, 7, 18]) {
-    const r = questLevel(L, 8, 'sloppy0.1');
-    assert.ok(r.wins > 0, `L${L}: 이긴 판 없음`);
-    assert.ok(r.done > 0, `L${L}: 이룬 판 없음`);
+test('봇 표본: 동일 8시드 L2 의도 봇과 기존 L7 · L18 일반 봇 각각 승리·의뢰 완료', () => {
+  const L=2, lv=C.prepareLevel(L,2), co=C.expectLoadout(L,2), goal=Q.QUESTS[L];
+  const baseline=questLevel(L,8,'sloppy0.1');
+  let wins=0,done=0;
+  for(let i=0;i<8;i++){
+    const seed=seedOf('sloppy0.1',L,i);
+    const intent=questBot(makeBot('sloppy0.1',seed,{skill:true}),goal,{seed:C.hash('quest-intent',seed),window:30});
+    const r=play(lv,intent,co,{keep:true});
+    if(r.won){wins++;if(Q.questDone(goal,r.s))done++;}
+  }
+  assert.ok(baseline.wins > 0,'L2 일반 전투 승리');
+  assert.ok(wins >= baseline.wins,'L2 의도적 목표가 승리를 막지 않는다');
+  assert.ok(done > 0,'L2 새 목표의 실제 완료');
+  for (const L of [7,18]) {
+    const r=questLevel(L,8,'sloppy0.1');
+    assert.ok(r.wins > 0,`L${L}: 이긴 판 없음`);
+    assert.ok(r.done > 0,`L${L}: 이룬 판 없음`);
   }
 });
 
