@@ -1,0 +1,27 @@
+name: DR settlement final independent evidence
+on:
+  push:
+    branches: [chat/test-dr-settlement-final]
+jobs:
+  settlement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      - name: Only changed settlement race
+        env:
+          SQUAD_BROWSER_ARTIFACTS: artifacts/browser
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node --test --test-name-pattern='^DR settlement race' squad/tests/dr-mobile.mjs 2>&1 | tee artifacts/dr-settlement.tap
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dr-settlement-final-evidence
+          path: artifacts/
