@@ -65,6 +65,7 @@ let slowUntil = 0;
 let slowScale = 1;
 let tutorial = false;   // 1레벨 첫 입력 전 느린 진행
 let resultShown = false;
+let finishPending = null; // ordinary result settlement waiting for the same-origin Web Lock
 let frameTimes = [];
 let autoLow = false;
 let wake = null;
@@ -238,8 +239,8 @@ window.addEventListener('focus', () => {
   if (mode === 'pick') { pickAt = performance.now(); pickArm = null; }   // 창으로 돌아오는 클릭·알림창을 닫는 손가락이 카드를 고르지 않게(숨김에서 돌아올 때와 같이)
 });
 /* 승패가 정해진 뒤 결과 화면 전(1~2초 연출 중)에 페이지를 떠나면 그 자리에서 정산한다 */
-function settleIfOver() {
-  if (mode === 'play' && s && !attract && (s.phase === 'won' || s.phase === 'lost')) { finish(); return true; }
+function settleIfOver(unloading = false) {
+  if (s && (mode === 'play' || finishPending === s) && !attract && (s.phase === 'won' || s.phase === 'lost')) { finish(unloading); return true; }
   return false;
 }
 document.addEventListener('visibilitychange', () => {
@@ -251,7 +252,7 @@ document.addEventListener('visibilitychange', () => {
   } else if (mode === 'play') requestWake();
   else if (mode === 'pick') { pickAt = performance.now(); pickArm = null; requestWake(); }   // 돌아오며 화면을 누른 손가락이 카드를 고르지 않게
 });
-window.addEventListener('pagehide', () => { if (!settleIfOver() && (mode === 'play' || mode === 'pause' || mode === 'pick')) saveRunNow(); });
+window.addEventListener('pagehide', () => { if (!settleIfOver(true) && (mode === 'play' || mode === 'pause' || mode === 'pick')) saveRunNow(); });
 /* 다른 탭에서 진행이 바뀌면(같은 게임을 두 탭에 열었을 때) 어느 화면에서든 다시 읽는다.
    판 진행(run·par·지원)은 따로 있어서, 판 도중에 읽어도 그 판은 그대로 이어진다. */
 window.addEventListener('storage', (e) => {
@@ -1922,8 +1923,7 @@ function settleEndless(st, id) {
     data.stats.flips += st.stats.flips | 0;
     out.news = onEndless(data, { mode: 'endless', won: false, cycle: 0, L: 0, stars: 0, prevStars: 0, lead: st.hero ? st.hero.id : '', sup: petsOf(st).map((p) => p.id), paid: true, coins: out.coins, s: st }).news;   // 마을의 하루(village.js)
   }
-  data.lastRunId = id;
-  save(data);
+  if (paid) { data.lastRunId = id; save(data); }
   return out;
 }
 /* 정산 앞뒤의 해금(store.endlessUnlocks)을 비교해 새로 열린 것의 이름들: 단계(2 탄 효과·…, 3 유물)와 그 뒤 하나씩 열리는 유물.
@@ -1937,7 +1937,8 @@ function unlockedBy(a, b) {
 function finishEndless() {
   const e = s.endless;
   const got = settleEndless(s, run ? run.id : '');
-  clearRun();
+  if (got.paid) logRun(s);
+  clearSettledRun(run ? run.id : '');
   tutorial = false;
   $('tut').hidden = true;
   $('resTitle').textContent = '무한모드 끝';
@@ -1955,10 +1956,11 @@ function finishEndless() {
   if (bldOf(s) && ((e.perfect | 0) || (e.close | 0))) lines.push(['보스전', [e.perfect ? `완벽 ${e.perfect}번` : '', e.close ? `아슬아슬 ${e.close}번` : ''].filter(Boolean).join(' · ')]);   // 74절
   if (got.msEggs) lines.push(['이정표 첫 보상', `부품 +${CALL.egg * got.msEggs}${got.msRelics ? ` · 시작 유물 무료 ${got.msRelics}번` : ''}`]);
   { const m = s.stats.mesh; if (m) { const t = MESH_IDS.filter((k) => m[k]).map((k) => `${MESH_NAME[k]} ${m[k]}`).join(' · '); if (t) lines.push(['맞물림', t]); } }   // 80절(66.9)
-  if (run && run.eggs) lines.push(['부품', `+${CALL.egg * run.eggs}`]);
+  if (!got.paid) lines.push(['정산', '다른 탭에서 이미 완료']);
+  if (got.paid && run && run.eggs) lines.push(['부품', `+${CALL.egg * run.eggs}`]);
   // 단계 3: 덱 동료마다 받은 신호와 다음 성 · 공명까지(STORY.md 8.3)
-  { const deck = deckOfRun(s), sig = runSig(deck, got.bosses); const ids = deck.filter((id) => sig[id]); if (petOpen() && ids.length) lines.push(['신호', ids.map((id) => nb(sigLine(data, id, sig[id]))).join('<br>')]); }
-  { const lp = petOpen() ? lapPick(got.prev, got.bosses) : 0; if (lp) lines.push(['처음 닿은 바퀴', `고르는 신호 +${lp} — 무전탑에서 줘요`]); }
+  { const deck = deckOfRun(s), sig = runSig(deck, got.bosses); const ids = deck.filter((id) => sig[id]); if (got.paid && petOpen() && ids.length) lines.push(['신호', ids.map((id) => nb(sigLine(data, id, sig[id]))).join('<br>')]); }
+  { const lp = got.paid && petOpen() ? lapPick(got.prev, got.bosses) : 0; if (lp) lines.push(['처음 닿은 바퀴', `고르는 신호 +${lp} — 무전탑에서 줘요`]); }
   const cards = (e.picks || []).filter((p) => !p.startsWith('relic:'));   // 유물(3·5단계)은 카드가 아니라 제 줄로
   if (cards.length) lines.push(['고른 카드', pickSummary(cards)]);
   if (bldOf(s)) {   // 개편 판: 빌드 줄 — 총 · 탄 · 특수병 이름을 등급 색으로(23.6)
@@ -3436,11 +3438,40 @@ function logRun(st, quit = false, r = run) {
   const w = wallT.get(st);
   try { const en = entryOf(st, { ver: PATCH.ver, sim: SIM, cycle: r && r.cycle, sup: r && r.sup ? { ...r.sup } : null, quit, wall: w ? { play: Math.round(w.play), pick: Math.round(w.pick) } : null, bot: !!window.__squad.auto }); addLog(en); shipLog(); } catch { /* 기록은 놀이를 막지 않는다 */ }
 }
-function finish() {
+// The existing lastRunId read/check/write remains synchronous inside the lock.
+// Do not queue raid settlement, memory-only saves or actual pagehide: keep their old synchronous path.
+// Web Locks are optional in older/non-secure browsers. This is a narrow normal-result fix, not a storage transaction system.
+function finish(unloading = false) {
+  if (resultShown || !s) return;
+  if (finishPending === s && !unloading) return;
+  if (unloading || s.mode === 'raid' || !run?.id || storageMode() !== 'ok' || !navigator.locks?.request) { finishNow(); return; }
+  const state = s, id = run.id;
+  finishPending = state;
+  let entered = false;
+  const current = () => s === state && run?.id === id && !resultShown;
+  const release = () => { if (finishPending === state) finishPending = null; };
+  try {
+    navigator.locks.request('squad.v1:settlement', () => {
+      entered = true;
+      if (current()) finishNow();
+    }).catch(error => {
+      if (!entered && current()) finishNow();
+      else if (entered) console.error(error);
+    }).finally(release);
+  } catch {
+    release();
+    if (current()) finishNow();
+  }
+}
+// Do not erase a different tab's newly started run when showing an already settled result.
+function clearSettledRun(id) {
+  const snap = loadRun();
+  if (!snap || snap.id === id) clearRun();
+}
+function finishNow() {
   if (resultShown) return;
   resultShown = true;
   if (s.mode === 'raid') { mode = 'result'; releaseWake(); hideEta(); raidView.finish(s, run); if (!(s.raid && s.raid.fix)) { onRaid(data, { won: s.phase === 'won', lead: s.hero ? s.hero.id : '' }); save(data); } return; }   // 방어전(raidview.js) — 플레이 기록 · 별 · 진행에는 넣지 않는다 · 대장 인연(village.onRaid — 7-E2)
-  logRun(s);
   mode = 'result';
   releaseWake();
   hideEta();
@@ -3451,6 +3482,7 @@ function finish() {
   // 다른 탭이 이미 정산(또는 포기)한 판이면 결과만 보여 주고 보상은 다시 주지 않는다
   if (storageMode() === 'ok') { const fresh = load(); if (!fresh.corrupt) data = fresh; }
   const paid = !(run && data.lastRunId === run.id);
+  if (paid) logRun(s);
   const stars = won ? (support ? 1 : starsFor(par, n, true, lv)) : 0;
   const cyc = (run && run.cycle) || 1;
   const P = prog(data, cyc);
@@ -3492,26 +3524,25 @@ function finish() {
     data.stats.flips += s.stats.flips | 0;
   }
   // 진행으로 새 영웅이 합류했는지
-  for (const id of heroesEarned(data.maxL, totalStars(data))) if (!data.heroes.lv[id]) data.heroes.lv[id] = 1;
-  const newMates = joinByProgress(data).filter((id) => !HERO_IDS.includes(id));   // 옛 영웅 셋은 '새 대장 합류' 줄로   // 단계 3: 동료 아홉의 합류(Lv1 · 1성). 고개 길 여섯의 합류 장면은 결과 화면 뒤에 나온다(story.playAfter — 단계 2)
-  data.pets.slots = Math.max(data.pets.slots | 0, slotFloor(data));
-  syncDefense(data);   // 새 경보(L5k가 열림) · 수비대 결성 · 지나간 행렬   // 2회차 장 끝에 열리는 지원 칸(먼저 닿는 쪽 — 코인으로 산 칸은 그대로)
+  if (paid) for (const id of heroesEarned(data.maxL, totalStars(data))) if (!data.heroes.lv[id]) data.heroes.lv[id] = 1;
+  const newMates = paid ? joinByProgress(data).filter((id) => !HERO_IDS.includes(id)) : [];   // 옛 영웅 셋은 '새 대장 합류' 줄로   // 단계 3: 동료 아홉의 합류(Lv1 · 1성). 고개 길 여섯의 합류 장면은 결과 화면 뒤에 나온다(story.playAfter — 단계 2)
+  if (paid) data.pets.slots = Math.max(data.pets.slots | 0, slotFloor(data));
+  if (paid) syncDefense(data);   // 새 경보(L5k가 열림) · 수비대 결성 · 지나간 행렬   // 2회차 장 끝에 열리는 지원 칸(먼저 닿는 쪽 — 코인으로 산 칸은 그대로)
   const villageResult = onFinish(data, { mode: 'campaign', won, cycle: cyc, L, stars, prevStars, lead: s.hero ? s.hero.id : '', sup: petsOf(s).map((p) => p.id), paid, s });   // 마을의 하루(village.js): 함께 출격한 인연 · 단계 알림
-  if (!data.deck.lead) setLead(data, LEAD_IDS.find((id) => ownedHero(id)) || '');
+  if (paid && !data.deck.lead) setLead(data, LEAD_IDS.find((id) => ownedHero(id)) || '');
   const joined = HERO_IDS.filter((id) => ownedHero(id) && !before.has(id));
   // 모은 별로 새로 열린 탄종(한 번만 알린다)
   const starsNow = totalStars(data);
   const chAmmo = chapterUnlocks(data).ammo;   // 2회차 장 끝으로 이미 열린 탄종은 장 끝 띠가 알렸다
-  const newAmmo = AMMO_IDS2.filter((id) => AMMO[id].stars > (data.ammo.seen | 0) && starsNow >= AMMO[id].stars && !chAmmo.includes(id));
-  const newGun = GUN_IDS.filter((id) => GUNS[id].stars > 0 && GUNS[id].stars > (data.ammo.seen | 0) && starsNow >= GUNS[id].stars);   // 새로 열린 총(탄종과 같은 별 문턱 기록을 쓴다)
-  if (starsNow > (data.ammo.seen | 0)) data.ammo.seen = starsNow;
-  if (anyInput && L === 1) data.tips.moved = 1;
+  const newAmmo = paid ? AMMO_IDS2.filter((id) => AMMO[id].stars > (data.ammo.seen | 0) && starsNow >= AMMO[id].stars && !chAmmo.includes(id)) : [];
+  const newGun = paid ? GUN_IDS.filter((id) => GUNS[id].stars > 0 && GUNS[id].stars > (data.ammo.seen | 0) && starsNow >= GUNS[id].stars) : [];   // 새로 열린 총(탄종과 같은 별 문턱 기록을 쓴다)
+  if (paid && starsNow > (data.ammo.seen | 0)) data.ammo.seen = starsNow;
+  if (paid && anyInput && L === 1) data.tips.moved = 1;
   tutorial = false;
   $('tut').hidden = true;
   // 정산 → 판 번호 기록 → 저장 → 이어하기 지우기(같은 판을 두 번 정산하지 않게)
-  data.lastRunId = run ? run.id : '';
-  save(data);
-  clearRun();
+  if (paid) { data.lastRunId = run ? run.id : ''; save(data); }
+  clearSettledRun(run ? run.id : '');
   if (won && L < CYCLE_LEVELS) prepBiome(L + 1, runCycle);   // 결과 화면이 떠 있는 동안 다음 판 그림을 미리 굽는다
   if (won && L >= CYCLE_LEVELS) prepBiome(1);
 
@@ -3530,7 +3561,7 @@ function finish() {
     lines.push(['남은 병력', `${n}명`]);
     lines.push(['★★★ 기준', `${g.three}명`]);
     if (support) lines.push(['지원 병력 사용', '별 최대 1개']);
-    if (s.squad.sp.length) lines.push(['살아남은 특수병', `${s.squad.sp.length}명 · +${3 * s.squad.sp.length}코인`]);
+    if (s.squad.sp.length) lines.push(['살아남은 특수병', `${s.squad.sp.length}명` + (paid ? ` · +${3 * s.squad.sp.length}코인` : '')]);
     if (s.stats.flips > 0) lines.push(['빨간 게이트 역전', `${s.stats.flips}번`]);
     // 별을 다 못 받았으면 어디서 놓쳤는지 한 줄
     if (stars < 3 && !support && run && run.worst) lines.push(['가장 아까운 게이트', `${run.worst.k}번째 줄 −${run.worst.m}명`]);
@@ -3538,7 +3569,8 @@ function finish() {
     lines.push(['진행', `${Math.round(progress(s) * 100)}%`]);
   }
   lines.push(['처치', `${s.stats.kills}`]);
-  lines.push(['획득 코인', `+${coins}` + (tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (petCoinMul(s) > 1 ? ' · 줍줍! 두 배' : '')]);
+  if (!paid) lines.push(['정산', '다른 탭에서 이미 완료']);
+  lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && petCoinMul(s) > 1 ? ' · 줍줍! 두 배' : '')]);
   if (won && cyc <= RESCUE.cycles) {   // 구조 = 마을 사람(town.js — 별 1 60% · 별 2 80% · 별 3 100%, 대왕이면 이주민)
     const bestStars = P.stars[L] | 0;
     const gain = paid ? rescueOf(L, bestStars) - rescueOf(L, prevStars) : 0;
@@ -3562,7 +3594,7 @@ function finish() {
       if (line) lines.push(['인연', `${MATES[leadId].name}: ${line}`]);
     }
   }
-  if (!starsBefore && allStars(data)) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 대장 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}` : `2회차가 열리면 강화 +${CAPS.upgStep}단계 · 대장 +${CAPS.heroStep}레벨 더`]);
+  if (paid && !starsBefore && allStars(data)) lines.push(['올 별3!', endedCycles(data) >= 1 ? `강화 ${upgMaxAt(capStage(data))}단계 · 대장 Lv${heroMaxAt(capStage(data))}까지 올릴 수 있어요${finalOpen(data) ? ' — 최종' : ''}` : `2회차가 열리면 강화 +${CAPS.upgStep}단계 · 대장 +${CAPS.heroStep}레벨 더`]);
   $('resStats').innerHTML = lines.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
   fieldView.renderResult(villageResult.news, 'quest');
   fillResDmg(false);   // 39.3: 캠페인은 위 셋만
