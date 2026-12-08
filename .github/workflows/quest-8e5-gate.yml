@@ -13,10 +13,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - level: 27
-            q: '{"t":"kill","key":"drum","n":2}'
-          - level: 38
+          - level: 4
+            q: '{"t":"crate","n":1}'
+          - level: 5
+            q: '{"t":"flip","n":2}'
+          - level: 12
+            q: '{"t":"flip","n":2}'
+          - level: 13
+            q: '{"t":"safe","causes":["drum"]}'
+          - level: 25
+            q: '{"t":"safe","causes":["slam"]}'
+          - level: 30
+            q: '{"t":"safe","causes":["charge"]}'
+          - level: 31
+            q: '{"t":"crate","n":3}'
+          - level: 42
+            q: '{"t":"safe","causes":["mine"]}'
+          - level: 45
             q: '{"t":"treasure","n":1}'
+          - level: 55
+            q: '{"t":"safe","causes":["slam"]}'
     name: confirm-L${{ matrix.level }}
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Independent 64 pairs, frozen candidate from 16-pair screen
+      - name: Confirm only screened candidates with no observed loss of notes on intentional route
         env:
           LEVEL: ${{ matrix.level }}
           QUEST: ${{ matrix.q }}
