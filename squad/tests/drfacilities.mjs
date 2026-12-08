@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as C from '../assets/core.js';
+import {getDefenseLayout,FACILITY_IDS,FACILITY_TRIAL,initRaidFacilities,stepRaidFacilities,absorbFacilityContact,recordFacilityLoss,getFacilityResultStats} from '../assets/facilities.js';
+import { normalize, defaults } from '../assets/store.js';
+import {facCount,facUnlocked,buildFac} from '../assets/defense.js';
+import fs from 'node:fs';
+const layout=getDefenseLayout({fort:{fac:Object.fromEntries(FACILITY_IDS.map(id=>[id,1]))}});
+test('DR candidate config and runtime default agree',()=>assert.deepEqual(FACILITY_TRIAL,JSON.parse(fs.readFileSync(new URL('../tools/dr3-config.json',import.meta.url),'utf8')).combat.effectCandidates));
+test('DR ownership normalized, independent slots, lock and no purchase mutation',()=>{const d=normalize({...defaults(),fort:{fac:{barricade:2,mg_tower:1,mortar:2},scar:[]}});assert.equal(d.fort.fac.mortar,2);assert.equal(facCount(d),1);assert.deepEqual(normalize(d).fort,d.fort);d.maxL=29;assert.equal(facUnlocked(d,'mg_tower'),false);const before=JSON.stringify(d);assert.equal(buildFac(d,'mg_tower').ok,false);assert.equal(JSON.stringify(d),before);});
+test('DR wall break is transient and does not consume engineer wall',()=>{const opt={k:6,c:1,n:100,gun:1,fixedFront:true,units:[{cls:'engineer',grade:1}],facilities:layout};const s=C.newRaid(opt),w=s.raid.wall,f=s.raid.facilities[0];assert.equal(absorbFacilityContact(s,f.hp+2,0,-2),2);assert.equal(f.state,'BROKEN');assert.equal(s.raid.wall,w);assert.equal(C.newRaid(opt).raid.facilities[0].state,'READY');});
+test('DR real engine deterministic and legacy ignores candidate',()=>{const opt={k:6,c:1,n:100,gun:1,fixedFront:true,facilities:layout};const a=C.newRaid(opt),b=C.newRaid(opt);for(let i=0;i<1200;i++){C.step(a,{tx:0});C.step(b,{tx:0});}assert.equal(C.stateHash(a),C.stateHash(b));assert.ok(getFacilityResultStats(a).some(f=>f.activations>0));assert.equal(C.newRaid({...opt,fixedFront:false}).raid.facilities,undefined);assert.equal(C.newRaid({...opt,fix:true}).raid.facilities,undefined);});
+test('DR loss ledger reserves disjoint integer shares',()=>{const s={raid:{},squad:{n:100},tick:0,ev:[],foes:[]};initRaidFacilities(s,layout,10);s.squad.n=50;recordFacilityLoss(s,50,30,true);assert.equal(s.raid.facilityState.ledger.eligible,20);const ops={hit(){},bossHit(){},gain(n){s.squad.n+=n;}};stepRaidFacilities(s,ops);const l=s.raid.facilityState.ledger;assert.ok(l.returned>0);assert.equal(l.eligible+l.returned+l.unrecoverable,l.lost);});

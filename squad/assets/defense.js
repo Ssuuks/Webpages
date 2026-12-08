@@ -1,3 +1,5 @@
+import { NEW_FACILITY_IDS, FACILITY_UNLOCK, FACILITY_BP, getDefenseLayout, getFacilityAutoScore } from './facilities.js';
+export { getDefenseLayout, getFacilityResultStats } from './facilities.js';
 import { partsEvent } from './playlog.js';
 /* 세 가지 방어 · 방어 시설 · 소모품 · 지면 · 복구 · 훈련 · 전술 장비(STORY.md 5.3 · 7.4~7.5 · 7.8~7.9, PLAN.md 3.6) — DOM 없는 셈.
    - 자동 방어의 확률: P = 병력(다친 사람 빼고) × 총 배율 × 방탄 배율 × (1 + 병과 조 몫의 합), R = P × (1 + F) ÷ T + S, R → 확률(다섯 점을 곧게 잇는다).
@@ -45,7 +47,9 @@ export const FACS = [
   { id: 'lamp', name: '조명등', f: true, auto: '시설 몫 +5% · 질주 행렬에 +5% 더', direct: '방어전 적 체력 −3.5%(단계마다)' },
   { id: 'bell', name: '종탑', f: false, auto: '지면 잠든 주민이 바로 깨요', direct: '방어전에서 잃은 병사 일부가 끝에 돌아와요' },
   { id: 'magazine', name: '탄약고', f: false, auto: '탄약 소모품 2개까지 · 값 −20%', direct: '방어전 화력 +1(3단계 +2)' },
-  { id: 'infirmary', name: '의무실', f: false, auto: '부상이 출격 1번 빨리 나아요', direct: '방어전에 의무병 하나로 시작해요' },
+  { id: 'infirmary', name: '의무실', f: false, auto: '부상이 출격 1번 빨리 나아요', direct: '부상 병력 일부를 회복해요' },
+  { id:'mg_tower',name:'기관총탑',f:false,auto:'독립 시설 전력',direct:'근거리 연속 사격',dedicated:true },
+  { id:'mortar',name:'박격포',f:false,auto:'독립 시설 전력',direct:'군집에 지연 범위 공격',dedicated:true },
 ];
 export const FAC = Object.fromEntries(FACS.map((f) => [f.id, f]));
 /* 전술 장비(STORY.md 7.3) — 설계도 id와 같다. bonus = 자동 방어에서 그 조 몫에 더한다 */
@@ -80,7 +84,7 @@ export const scarred = (d, id) => !!(d.fort && Array.isArray(d.fort.scar) && d.f
 /* 쓸 수 있는 시설 단계(침식되면 0) */
 export const facOn = (d, id) => (scarred(d, id) ? 0 : facLv(d, id));
 export const facSlots = (d) => GUARD.slots[Math.max(1, Math.min(4, townStage(d)))];
-export const facCount = (d) => FACS.filter((f) => facLv(d, f.id) > 0).length;
+export const facCount = (d) => FACS.filter((f) => !f.dedicated && facLv(d, f.id) > 0).length;
 
 /* ---------- 확률(STORY.md 7.5) ---------- */
 export function raidOdds(R) {
@@ -160,24 +164,25 @@ export function consCost(d, cons, B = baseB(d)) {
 export const consShare = (cons) => Object.keys(cons).reduce((a, id) => a + DEF.cons[id].r * cons[id], 0);
 const f2 = (x) => x.toFixed(2);
 /* 자동 방어의 셈 — { P, F, S, T, R, p, line(방어 시트에 그대로 적는 한 줄) }. cons = 고른 소모품(consFix를 거친다) */
-export function autoCalc(d, c, k, pick = {}) {
+export function autoCalc(d, c, k, pick = {}, facilityConfig) {
   const pw = guardPower(d, c, k);
   const F = facShare(d, pw.kinds);
   const cons = consFix(d, c, k, pick);
   const S = consShare(cons);
   const T = threatOf(c, k);
-  const R0 = (pw.P * (1 + F)) / T;
+  const Q=facilityConfig?getFacilityAutoScore(getDefenseLayout(d),T,pw.kinds.all,facilityConfig):0;
+  const R0 = facilityConfig?(pw.P+Q)/T:(pw.P * (1 + F)) / T;
   const R = R0 + S;
   const p = raidOdds(R);
   const g = d.guard || { gun: 1, armor: 1 };
   const parts = [`병력 ${pw.n}명`, `총 ${g.gun}단계 ${f2(pw.gm)}`, `방탄 ${g.armor}단계 ${f2(pw.am)}`];
   if (pw.share > 0) parts.push(`병과 조 ${f2(1 + pw.share)}`);
-  if (F > 0) parts.push(`시설 ${f2(1 + F)}`);
-  let line = `${parts.join(' × ')} ÷ 위협 ${Math.round(T)} = ${f2(R0)}`;
+  if (!facilityConfig&&F > 0) parts.push(`시설 ${f2(1 + F)}`);
+  let line = `${facilityConfig?'('+parts.join(' × ')+' + 시설 '+f2(Q)+')':parts.join(' × ')} ÷ 위협 ${Math.round(T)} = ${f2(R0)}`;
   const cs = Object.keys(cons).map((id) => `${DEF.cons[id].name}${cons[id] > 1 ? ` ×${cons[id]}` : ''} +${f2(DEF.cons[id].r * cons[id])}`);
   if (cs.length) line += ` · ${cs.join(' · ')}`;
   line += ` → R ${f2(R)} → 막을 확률 ${Math.round(100 * p)}%`;
-  return { P: pw.P, F, S, T, R0, R, p, cons, line, kinds: pw.kinds };
+  return { P: pw.P, F:facilityConfig?0:F, ...(facilityConfig?{Q}:{}), S, T, R0, R, p, cons, line, kinds: pw.kinds };
 }
 
 /* ---------- 무엇이 열렸나 · 값 ---------- */
@@ -317,17 +322,20 @@ export function facCost(d, id, B = baseB(d)) {
   const lv = facLv(d, id) + 1;
   if (lv > DEF.facCost.length) return null;
   const C = DEF.facCost[lv - 1];
-  const have = !!(d.guard && d.guard.bp && d.guard.bp[id]);
+  const have = !!(d.guard && d.guard.bp && d.guard.bp[FACILITY_BP[id]||id]);
   return { lv, coin: up(B * C.b), parts: C.parts, bp: C.bp, bpOk: !C.bp || have };
 }
-export function buildFac(d, id) {
+export const facUnlocked=(d,id)=>!NEW_FACILITY_IDS.includes(id)||(d.maxL|0)>=FACILITY_UNLOCK[id];
+export function buildFac(d, id, expectedLv) {
   if (!FAC[id]) return { ok: false, why: '' };
+  if(!facUnlocked(d,id))return {ok:false,why:'아직 건설할 수 없어요'};
+  if(expectedLv!==undefined&&expectedLv!==facLv(d,id))return {ok:false,why:'시설 단계가 바뀌었어요'};
   if (!guardOn(d)) return { ok: false, why: '첫 밤 행렬 뒤에 지을 수 있어요' };
   if (raidDue(d)) return { ok: false, why: '비상이에요 — 행렬을 막은 뒤에 지어요' };
   if (scarred(d, id)) return { ok: false, why: '침식 흔적부터 걷어요' };
   const c = facCost(d, id);
   if (!c) return { ok: false, why: '가장 높은 단계예요' };
-  if (c.lv === 1 && facCount(d) >= facSlots(d)) return { ok: false, why: '시설 칸이 다 찼어요 — 마을이 커지면 늘어요' };
+  if (c.lv === 1 && !FAC[id].dedicated && facCount(d) >= facSlots(d)) return { ok: false, why: '시설 칸이 다 찼어요 — 마을이 커지면 늘어요' };
   if (!c.bpOk) return { ok: false, why: `${FAC[id].name} 설계도가 있어야 해요` };
   const why = pay(d, c.coin, c.parts, 'facility');
   if (why) return { ok: false, why };
@@ -373,6 +381,8 @@ export function raidOpts(d, c, k, pick = {}) {
   const spUp = {};
   for (const u of ready) { if (u.kit === 'scope' && u.cls === 'sniper') spUp.sniper = 1; if (u.kit === 'ammo' && u.cls === 'heavy') spUp.heavy = 1; }
   if (Object.keys(spUp).length) o.spUp = spUp;
+  o.facilities=getDefenseLayout(d);
+  o.facilityAmmo=cons.ammo|0;
   return { opt: o, cons };
 }
 /* 직접 방어전을 시작할 때 소모품 값을 낸다(지면 다시 할 때도 그 판의 몫을 낸다) */
