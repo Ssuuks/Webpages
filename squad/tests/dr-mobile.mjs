@@ -327,3 +327,111 @@ test('DR mobile: natural facility damage/break and free retry recovery',{timeout
     });
   }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 });
+
+
+// Test A: current-version side/direct settlement interleavings. No save or result
+// is fabricated; test scheduling only delays storage notification relative to UI click.
+import {autoCalc,autoCost,hireCost,sideReward} from '../assets/defense.js';
+function settlementFixture(hire){
+  const d=fixture({L:hire?61:46,levels:{tower:3,barricade:3,mg_tower:3,mortar:3},alarm:true,n:120,gun:10});
+  if(hire){
+    d.endSeen=1;d.cycle=2;d.cyc[2]={maxL:6,cur:6,stars:{1:3,2:3,3:3,4:3,5:3},best:{},fails:{}};
+    d.raid={...d.raid,c:2,done:{},pend:[]};syncRaid(d);
+    d.story.seen=SCENES.map(s=>s.id);d.town.news=[];
+  }
+  return d;
+}
+async function briefing(page){
+  await page.locator('#raidBand').tap();await page.locator('#scrRaid').waitFor({state:'visible'});
+}
+async function sibling(page,url,errors){
+  const wait=page.waitForEvent('popup');
+  await page.evaluate(url=>{window.__drRacePeer=window.open(url,'drRacePeer');},url);
+  const peer=await wait;
+  peer.on('pageerror',e=>errors.push(e.message));
+  await peer.locator('#scrTown').waitFor({state:'visible'});await peer.waitForTimeout(SETTLE);
+  return peer;
+}
+function quoteCheck(d,brief){
+  const due=raidDue(d),calc=autoCalc(d,due.c,due.k,{});
+  assert.ok(calc.Q>0);assert.equal(calc.F,0);
+  assert.equal(brief.line,calc.line);assert.equal(brief.odds,'막을 확률 '+Math.round(100*calc.p)+'%');
+}
+async function readBrief(page){return page.evaluate(()=>({line:document.querySelector('#rdCalc').textContent,odds:document.querySelector('#rdAutoOdds').textContent}));}
+async function resultFlag(page){return page.evaluate(()=>({visible:!document.querySelector('#scrRaidRes').hidden,title:document.querySelector('#rrTitle').textContent}));}
+test('DR settlement race: same-version auto/hire contenders and stale side after natural direct win',{timeout:360000},async t=>{
+  if(!chromium)throw Error('Playwright unavailable');
+  const server=await serve(),browser=await chromium.launch({headless:true});
+  try{
+    for(const [first,second] of [['rdAuto','rdAuto'],['rdHire','rdHire'],['rdAuto','rdHire']]){
+      await t.test(first+' versus '+second,async()=>{
+        await session(browser,server,settlementFixture(first==='rdHire'||second==='rdHire'),'race-'+first+'-'+second,async({page,rec,url,errors})=>{
+          const peer=await sibling(page,url,errors);await briefing(page);await briefing(peer);
+          const before=await saved(page),due=raidDue(before);
+          assert.ok(due);quoteCheck(before,await readBrief(page));
+          assert.equal(await page.locator('#'+first).isEnabled(),true);
+          assert.equal(await peer.locator('#'+second).isEnabled(),true);
+          // Same-origin two windows, one browser task: no intervening storage event.
+          // Actual DOM click handlers, not direct calls to engine or store.
+          const observed=await page.evaluate(([a,b,L])=>{
+            const peer=window.__drRacePeer;
+            const done=w=>w.__squad.data.raid.done[L]||null;
+            const initial=[done(window),done(peer)];
+            document.getElementById(a).click();
+            const between=[done(window),done(peer)];
+            peer.document.getElementById(b).click();
+            return {initial,between,immediate:[done(window),done(peer)]};
+          },[first,second,due.L]);
+          await page.waitForTimeout(1000);
+          const results=[await resultFlag(page),await resultFlag(peer)],after=await saved(page);
+          console.log('DR settlement side race',JSON.stringify({first,second,due,observed,results,before:{coins:before.coins,parts:before.parts,woke:before.raid.woke},after:{coins:after.coins,parts:after.parts,woke:after.raid.woke,done:after.raid.done[due.L]}}));
+          await rec.capture('side-race-result');
+          assert.deepEqual(observed.initial,[null,null]);
+          assert.equal(results.filter(x=>x.visible).length,1,'two independent side results for one alert');
+          const done=after.raid.done[due.L];
+          assert.ok(['auto','hire','lost'].includes(done));
+          const cost=done==='hire'?hireCost(before,due.k):autoCost(before);
+          const rw=done==='lost'?{coin:0,parts:0}:sideReward(before,due.c,due.k,done);
+          assert.equal(after.coins,before.coins-cost+rw.coin);
+          assert.equal(after.parts,before.parts+rw.parts);
+        });
+      });
+    }
+    for(const side of ['rdAuto','rdHire']){
+      await t.test('natural direct win versus stale '+side,async()=>{
+        await session(browser,server,settlementFixture(side==='rdHire'),'race-direct-'+side,async({page,rec,url,errors})=>{
+          const peer=await sibling(page,url,errors);await briefing(peer);
+          const before=await saved(page),due=raidDue(before);
+          assert.ok(due);assert.equal(await peer.locator('#'+side).isEnabled(),true);
+          // At storage notification arrival, run the already-enabled side button
+          // before the normal non-capture listener reloads its stale in-memory data.
+          // This models a queued user click just before delivery of the notification.
+          await peer.evaluate(({L,side})=>{
+            window.__drRaceObserved=null;
+            window.addEventListener('storage',e=>{
+              if(e.key!=='squad.v1'||!e.newValue||window.__drRaceObserved)return;
+              const committed=JSON.parse(e.newValue);
+              if(committed.raid?.done?.[L]!=='direct')return;
+              const stale=window.__squad.data.raid.done[L]||null;
+              window.__drRaceObserved={stale,committed:{coins:committed.coins,parts:committed.parts,claim:committed.raid.drSettled,done:committed.raid.done[L]}};
+              document.getElementById(side).click();
+            },{capture:true});
+          },{L:due.L,side});
+          await beginRaid(page);const camera=await touchRaid(page);
+          const r=await natural(page,rec,true,camera);assert.equal(r.end.phase,'won');
+          await peer.waitForFunction(()=>window.__drRaceObserved!==null,null,{timeout:10000});
+          await page.waitForTimeout(1000);
+          const observed=await peer.evaluate(()=>window.__drRaceObserved),after=await saved(page),result=await resultFlag(peer);
+          console.log('DR settlement direct race',JSON.stringify({side,due,observed,result,after:{coins:after.coins,parts:after.parts,claim:after.raid.drSettled,done:after.raid.done[due.L]}}));
+          assert.equal(observed.stale,null,'must exercise stale tab before storage listener');
+          assert.equal(result.visible,false,'stale side must not show a second settlement');
+          assert.equal(after.raid.done[due.L],'direct');
+          assert.equal(after.coins,observed.committed.coins);assert.equal(after.parts,observed.committed.parts);
+          assert.deepEqual(after.raid.drSettled,observed.committed.claim);
+          const rw=raidReward(before,due.c,due.k);
+          assert.equal(after.coins,before.coins+rw.coin);assert.equal(after.parts,before.parts+rw.parts);
+        });
+      });
+    }
+  }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
+});
