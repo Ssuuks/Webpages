@@ -6,7 +6,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defaults, totalStars } from '../assets/store.js';
+import { defaults, totalStars, sceneReached } from '../assets/store.js';
 import { raidDue, syncRaid } from '../assets/guard.js';
 import { joinByProgress } from '../assets/mates.js';
 import { heroesEarned, HERO_IDS } from '../assets/roster.js';
@@ -80,9 +80,31 @@ function emergencySave() {
   return save;
 }
 
+// These facility tests start from a player who has already seen the progress-related
+// onboarding. Match town-flow's playedSave instead of leaving defaults().story empty.
+function markProgressNoticesSeen(save) {
+  joinByProgress(save);
+  syncRaid(save);
+  save.seenHeroes = heroesEarned(save.maxL, totalStars(save));
+  save.story.seen = SCENES.filter((sc) => sceneReached(save, sc.when)).map((sc) => sc.id);
+  save.seenSim = SIM;
+  Object.assign(save.tips, { townStory: 1, story: 1, endgame: 1 });
+  return save;
+}
+
+function firstCycleSave() {
+  const save = defaults();
+  save.maxL = 4; save.cur = 4; save.stars = { 1: 2, 2: 2, 3: 2 };
+  save.plays = 3;
+  return markProgressNoticesSeen(save);
+}
+
 function oldSave() {
   const save = defaults();
   save.maxL = 61; save.cur = 1; save.v = 1;
+  // Preserve already-read story/notice fields; the older facility fields below
+  // remain absent and must still be migrated by the real loader.
+  markProgressNoticesSeen(save);
   for (const key of ['cycle', 'endSeen', 'cyc', 'endless', 'town', 'guard', 'raid', 'fort', 'bond', 'quest', 'lab']) delete save[key];
   save.nagged = 1;   // 백업 권하기 안내가 게시판 클릭을 가로막지 않게
   return save;
@@ -98,7 +120,14 @@ test('8-T1 저장 꾸러미: 실제 의뢰 정산·비상·옛 저장 상태', (
   assert.ok(raidDue(emergency));
   assert.equal(questInfo(emergency, 2, 1).shut, true);
 
+  const first = firstCycleSave();
+  assert.equal(first.cycle, 1);
+  assert.ok(first.story.seen.includes('prologue'));
+  assert.ok(SCENES.filter((sc) => sceneReached(first, sc.when)).every((sc) => first.story.seen.includes(sc.id)));
+
   const old = oldSave();
+  assert.equal(old.v, 1);
+  assert.ok(old.story.seen.includes('prologue'));
   assert.equal(old.quest, undefined);
   assert.equal(old.lab, undefined);
   assert.equal(old.cyc, undefined);
@@ -194,9 +223,7 @@ test('390×844: 8-U1 게시판·연구소·새벽 지도와 정산 알림, 1회�
     });
 
     await t.test('1회차에는 게시판과 연구소가 잠겨 있다', async () => {
-      const save = defaults();
-      save.maxL = 4; save.cur = 4; save.stars = { 1: 2, 2: 2, 3: 2 };
-      const { context, page, errors, record } = await openPage(browser, port, save, 'first-cycle');
+      const { context, page, errors, record } = await openPage(browser, port, firstCycleSave(), 'first-cycle');
       try {
         await page.locator('#btnFacilities').click();
         assert.equal(await page.locator('#townFacilityList').getByRole('button', { name: /의뢰 게시판/ }).isDisabled(), true);
