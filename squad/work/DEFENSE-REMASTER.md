@@ -90,3 +90,7 @@ DR3/DR4/DR7은 계약 확정 후 독립 작업 병행 가능. 엔진→UX PR 순
 
 ## 10. 사용자 기획 결정 (2026-12-08)
 DR-D1~5 모두 승인. 정본은 [DECISIONS.md](defense-remaster/DECISIONS.md). 기존 6종 개편 및 기관총탑·박격포 모두 도입; 지정 위치 자동 배치와 신규 공격시설 전용 슬롯; 수비대 중심/독립 시설 보조; 판 내 파손은 다음 방어에서 기본 복구; 기존 설계도·마을 진행 조건 재사용. 구현 순서는 기관총탑 대표 검증 후 박격포(두 시설 모두 범위에 포함). 세부 효과·가격·성장/해금 시점·슬롯 수·비상 시 건설·기존 침식과의 정합화는 미확정. 정식 DR0~10 착수/에셋 생산/실사용 적용은 현 리마스터 완료 및 별도 승인 전 HOLD. 이번 PR은 문서만 수정한다.
+
+## 11. 심층 리서치 상세 기획 인수 (2026-12-08)
+PR #121에 심층 리서치의 DR-P1~5 준비 결과를 기존 7개 역할 문서로 통합했다. DR-P1 시설 8종 상태/역할/상성/전력, DR-P2 경제·해금·승계/자동, DR-P3 모바일 UX/와이어프레임, DR-P4 24개 논리 외형·공용 FX/재사용, DR-P5 엔진/저장/검증/실행 단위. [DESIGN](defense-remaster/DESIGN.md) · [ECONOMY](defense-remaster/ECONOMY.md) · [UX](defense-remaster/UX.md) · [ART](defense-remaster/ART.md) · [HANDOFF](defense-remaster/HANDOFF.md) · [RESEARCH](defense-remaster/RESEARCH.md) · [DECISIONS](defense-remaster/DECISIONS.md).
+기획 준비 상세 문서 작성 완료, 상세 제안은 PROPOSED. 사용자 승인 DR-D1~5 유지. 실제 구현/수치/에셋 생산/시험 PASS/머지 없음. 최신 main 0cb7c4c, #120 merged, #117/#118 Draft 확인(2026-12-08 조회 시점). D8 107/108은 과거 탐색 미달, 기존 70~85% 및 30~45초 합격 목표·시드/표본 그대로. DR0~10 정식 실행 HOLD, PLAN 변경 없음. 최신 D8 및 X-E4/X-T4/X-T5 완료·독립 검증·별도 사용자 착수 승인 이후 재감사. 미결은 수치/정확한 해금·앵커, 기존 침식/부상/경보 중 준비 및 저장 schema. 기획자 추천을 구현 확정값으로 사용하지 않는다.

@@ -40,3 +40,22 @@
 
 ## 후속 사용자 결정 연결
 2026-12-08 DR-D1~5 승인 내용은 DECISIONS.md를 정본으로 한다. 이 문서의 과거 연구 후보·기준선은 역사 기록으로 유지하며 새 구현 상태로 해석하지 않는다.
+
+## 3. 2026-12-08 심층 리서치 보고서 인수
+심층 리서치 공개 웹 조사 보고서를 제공받아 PR #121 문서에 통합. 아래 외부 출처와 관찰은 해당 보고서 근거이며 이번 반영 세션에서 외부 영상을 직접 재생하거나 출처 전부 재검증한 것은 아님.
+| 사례 | 추가 근거 | 채택 / 제외 |
+|---|---|---|
+| Thronefall | 개발자 인터뷰에서 사전 정의 건물/슬롯으로 레벨 설계와 복잡도 제어 | 지정 자동 배치, 투자 순서 선택 / 전투별 재건설·자유 배치 제외 |
+| Kingdom Two Crowns | 공식 micro strategy, 2.0 망루/궁수 배치 조정; 제3자 Nookrium 후원 영상 챕터 5:10 건설, 9:38 첫 공격, 11:30 확장 | 영구 실물 성장과 전선 / 영토·생산·주민 직업 제외. 챕터는 흐름 근거만, 실제 AI 수치 검증 아님 |
+| The Last Spell | 개발자 2023 영웅 중심/자동 방어 과성능 경고, 2021 발리스타·투석기 자료 | 수비대 주력과 독립 보조 행동 / 시설 스팸 최적해 제외 |
+| They Are Billions | 개발자 인터뷰/PC Gamer 연쇄 방어선 붕괴 | 접촉/돌파/파손 시각 인과 / 영구 파괴·연쇄 실패 제외 |
+| Kingdom Rush/Genesis | 2026 devlog #21/#28 개별 타워 레벨링을 글로벌 성장으로 환원 | 역할 실루엣·단순 Lv1~3 / 개별 복잡한 스킬트리·전투 중 업그레이드 제외 |
+추가 출처(심층 리서치 보고서 제공 URL):
+- [Thronefall 개발자 인터뷰](https://www.gamedeveloper.com/design/mastering-minimalism-and-layering-complexity-with-strategy-game-thronefall)
+- [Kingdom Two Crowns 공식](https://kingdomthegame.com/kingdom-two-crowns/), [2.0 공지](https://store.steampowered.com/news/posts/?appids=701160&enddate=1733234968&feed=steam_community_announcements), [Nookrium 챕터 영상](https://www.youtube.com/watch?v=XSSqFNJqSpE)
+- [The Last Spell 개발자 패치](https://store.steampowered.com/news/posts/?appids=1105670&enddate=1681997389&feed=steam_community_announcements), [개발 블로그](https://lastspell.com/new-features-2/)
+- [They Are Billions 인터뷰](https://store.steampowered.com/news/posts/?appids=644930&enddate=1516621022)
+- [Ironhide Genesis Devlog #21](https://www.ironhidegames.com/News/Details/502), [#28](https://www.ironhidegames.com/News/Details/522)
+- [Apple 터치 가이드](https://developer.apple.com/design/tips/), [휴대용 게임 UI](https://developer.apple.com/videos/play/meet-with-apple/243/), [접근성](https://developer.apple.com/design/human-interface-guidelines/accessibility), [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+### 기준선 재확인 (GitHub 연결 세션)
+main HEAD 0cb7c4c14388771f82369d9be7de48bc733ddff0, #120 merged, #117 Draft head 5d98bfe4a600f6f7a385c082c0609e5290180dff, #118 Draft head 3902955fe0d34b933faf060764bb02d3cb229567, #121 Draft head de478a7a029cff453837616ab11cde13b1eea193(이 통합 전). 최신 AGENTS/PLAN/CHAT-FIRST에서 DR0 보류, X-E4/X-T4/X-T5 선행 및 기준 보존 확인. #117 PR 본문의 36×3 탐색 107/108, 34.5~44.6s 및 V8 5/5(정식 Node CI 대체 아님) 기록 확인. 해당 결과는 탐색 당시 증거이고 최신 head 독립 PASS 아님. 목표 70~85%, 30~45초 그대로; 연구 보고서의 목표 미승계 문구는 기존 목표 완화로 해석 금지. 심층 리서치에서 main SHA를 확인 못했던 한계를 본 메타데이터 조회로 보완했으나 현재 코드 전체 재감사/실제 플레이·경제 시뮬레이션·아트 픽셀/최신 용량 실측은 하지 않음. 최초 aed903e 감사의 행 번호/수치는 역사 기준, DR0에서 최종 D8 및 선행 코드 재감사.
