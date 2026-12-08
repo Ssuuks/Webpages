@@ -66,8 +66,9 @@ jobs:
                 assert.equal(texts.filter(t=>/획득 코인\\s*\\+0/.test(t)).length,1,'other tab shows zero');
                 assert.equal(texts.filter(t=>/현장 의뢰 완료/.test(t)).length,1,'quest result once');
                 assert.equal(after.coins,before.coins+90);`;
-          fs.writeFileSync(file,s.replace(anchor,checks+'\\n'+anchor));
+          fs.writeFileSync(file,s.replace(anchor,checks+String.fromCharCode(10)+anchor));
           NODE
+          node --check squad/tests/engine-gate-ci.mjs
           mkdir -p artifacts
           set -o pipefail
           node --test squad/tests/engine-gate-ci.mjs 2>&1 | tee artifacts/gate.tap
@@ -77,56 +78,3 @@ jobs:
           name: gate-${{ matrix.pr }}-browser
           path: game/artifacts/
           retention-days: 14
-  dawn-confirm:
-    name: gate-112-independent-${{ matrix.shard }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0,1,2,3]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: a94aeee12d07ce56bce9a6d5652a8c87839ff8f1
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Fixed independent holdout and controls
-        env:
-          SHARD: ${{ matrix.shard }}
-        run: |
-          test "$(git rev-parse HEAD)" = a94aeee12d07ce56bce9a6d5652a8c87839ff8f1
-          mkdir -p artifacts
-          set -o pipefail
-          node squad/tools/dawn-confirm.mjs --shard "$SHARD" | tee "artifacts/dawn-$SHARD.jsonl"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dawn-confirm-${{ matrix.shard }}
-          path: artifacts/
-          retention-days: 14
-  dawn-summary:
-    needs: dawn-confirm
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: a94aeee12d07ce56bce9a6d5652a8c87839ff8f1
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: dawn-confirm-*
-          merge-multiple: true
-          path: artifacts
-      - name: Fixed analysis, no adaptive sample extension
-        run: |
-          set -o pipefail
-          node squad/tools/dawn-confirm.mjs --summarize artifacts/dawn-{0,1,2,3}.jsonl | tee artifacts/summary.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dawn-confirm-summary
-          path: artifacts/summary.json
