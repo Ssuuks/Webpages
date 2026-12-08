@@ -40,7 +40,7 @@
 | 판 규칙 | `core.js`의 `SIM` · `VERSION`을 바꾸지 않는다. 새 규칙은 새 id · 새 `mode` · **선택 필드**로만. 선택 필드가 없으면 `stateHash`가 그대로(6절) |
 | 저장 | 키 `squad.v1`, 필드 **추가만**. `defaults()`에 기본값, `normalize()`에 모양 고치기. 모르는 칸은 버리지 않는다(더 새 탭이 쓴 것) |
 | 가진 것 | 별 · 강화 · 레벨 · 성 · 공명 · 주민 · 수비대 · 꾸미기 · 인연 점수는 줄지 않는다 |
-| 셈할 수 있으면 저장하지 않는다 | 주민 수 · 마을 단계 · 명부 · 새벽 지도 · 만족도 · 가진 꾸미기(진행으로 얻는 몫)는 저장에서 셈한다. 옛 저장도 처음 여는 순간 그만큼이 선다 |
+| 셈할 수 있으면 저장하지 않는다 | 주민 수 · 마을 단계 · 명부 · 여명의 지도 · 만족도 · 가진 꾸미기(진행으로 얻는 몫)는 저장에서 셈한다. 옛 저장도 처음 여는 순간 그만큼이 선다 |
 | DOM 없음 | 셈 모듈은 `document` · `window` · `localStorage`를 쓰지 않는다(`store.js` · `save.js`만 저장소를 안다) |
 | 글 | 대사 · 장면 · 한 줄은 `assets/story.js` 한곳. 셈 모듈의 이름(`name`) · 막힌 까닭(`why`) 같은 화면 글은 그 모듈의 데이터에 둔다(`guard.js` · `defense.js` 꼴) |
 | 숨은 난수 없음 | 저장을 바꾸는 셈은 저장에서 정해지는 굴림(`hash(VERSION, 이름표, …)`)을 쓴다. 사람이 누르는 뽑기(호출)만 `rnd = Math.random`을 받는다 — 그 확률은 화면에 적는다 |
@@ -52,7 +52,7 @@
 | 부팅 · 다른 탭이 저장 | 맨 위 · `storage` 이벤트 | `load` → `normalize` → `syncDefense` → `village.onBoot(d)`(모든 `sync*`를 차례로 — 멱등) |
 | 출격 시작 | `begin(L)`(방어전 판은 빼고) | `bumpDay` · `healSortie` · `village.onBegin(d, run)` — `dayDeco` · `daySend` 뒤 인연 단계, 꾸미기 순서로 맞춘다 |
 | 캠페인 판 끝 | `finish()` — 정산 · 별 · `recordRoll` · `joinByProgress` 뒤, `save` 앞 | `recordSettle` · `village.bonusCoins` · `syncDefense` · `village.onFinish(d, res)` — 인연(함께 출격) · 현장 의뢰 판정 · 꾸미기 · 만족도. 돌려준 `news`를 결과 화면 · 마을이 쓴다 |
-| 원정 판 끝 | `settleEndless`의 `paid` 블록 끝(결과 화면 · 다른 탭 · 다시 시작이 모두 거친다) | `grantBoss` · 신호 · `village.onEndless(d, res)` — 인연 · 새벽 지도 꾸미기 · 연구소 판 밖 몫 |
+| 원정 판 끝 | `settleEndless`의 `paid` 블록 끝(결과 화면 · 다른 탭 · 다시 시작이 모두 거친다) | `grantBoss` · 신호 · `village.onEndless(d, res)` — 인연 · 여명의 지도 꾸미기 · 연구소 판 밖 몫 |
 | 방어전 끝 | `finish()` 첫머리의 방어전 줄 — `raidView.finish(s, run)` 뒤(복구 의뢰 판은 빼고) | `winRaid` · `loseRaid` · `village.onRaid(d, { won, lead })` — 대장 인연 뒤 늘 인연 · 꾸미기 · 기다린 이주민을 맞춘다 |
 | 마을을 열 때 | 알림 사슬의 `showTownNews`(장면 · 합류 · 엔딩 · 안내 다음) | `village.townNews(d, 1)` — 쌓인 알림을 하나 꺼내 지운다. `village.newsLeft(d)`가 남은 수를 낸다 |
 | 광장 · 모닥불 | `talkToVisitor` · `openCamp` | `village.tapPlaza` · `village.answerCamp` — 오른 인연 단계 · 꾸미기를 바로 알리고 `gain` · `news`를 돌려준다 |
@@ -85,7 +85,7 @@
 |---|---|---|---|
 | `village.js` | 마을의 하루 묶음: `onBoot` · `onBegin` · `onFinish` · `onEndless` · `onRaid` · `tapPlaza` · `answerCamp` · `NEWS_MAX` · `newsLeft` · `townNews`. 셈은 하지 않고 아래 모듈을 차례로 부른다 | `town.news` | 6a-E2(#64) · 7-E4 |
 | `bond.js` | 인연 점수 · 읽기 전용 `peekBond` · 단계 · 단계 한 줄 · 광장 방문 · 모닥불 · 인연 보상(짝 대사 · 결과 한 줄 · 외침) · 방어전 대장 | `bond` `town.camp` | 6a-E2(#64) · 7-E2(#76) · 7-E4 |
-| `deco.js` | 꾸미기(얻는 곳 · 가진 것 · 놓기 · 상점) · 생활 시설 단계 · 만족도 · 이주민 · 축제 · 새벽 지도 · 가게 효과 | `town.place` `town.buy` `town.found` `town.mig` `town.wait` `town.fest` `town.got` `town.joy` | 7-E1(#75) |
+| `deco.js` | 꾸미기(얻는 곳 · 가진 것 · 놓기 · 상점) · 생활 시설 단계 · 만족도 · 이주민 · 축제 · 여명의 지도 · 가게 효과 | `town.place` `town.buy` `town.found` `town.mig` `town.wait` `town.fest` `town.got` `town.joy` | 7-E1(#75) |
 | `send.js` | 파견(보내기 · 돌아오기 · 보상 굴림) | `send` | 7-E2(#76) |
 | `quest.js` | 2회차 현장 의뢰 판정 · 현장 노트 | `quest` | 8-E1(#65) |
 | `lab.js` | 연구소 단계 · 두 갈래 고르기 · 원정 옵션(`opt.lab`) | `lab` | 8-E3(#67) · 8-E4(#82) |
@@ -133,7 +133,7 @@
 | ★ 현장 의뢰 | `quest { L: 1 }`(2회차에서 이룬 레벨) | `{}` | `fixQuest` | quest |
 | ★ 연구소 | `lab: ['', '', '', '', '', '']`(단계마다 고른 갈래 id, '' = 아직) | `[]` | `fixLab` | lab |
 
-- **셈하는 것(저장하지 않는다)**: `townPop`(+ ★ 새벽 지도 이주민 · 만족도 이주민 · ★ 의뢰 구조 인원) · `townStage` · `rollOf` · `chapterEnds` · `baseB` · `raidDue` · ★ `bondLv` · ★ `decoOwned`(진행으로 얻은 꾸미기) · ★ `joyInfo`(만족도) · ★ `dawnMap` · ★ `notes`(현장 노트 = `quest` 수) · ★ `labOpen`.
+- **셈하는 것(저장하지 않는다)**: `townPop`(+ ★ 여명의 지도 이주민 · 만족도 이주민 · ★ 의뢰 구조 인원) · `townStage` · `rollOf` · `chapterEnds` · `baseB` · `raidDue` · ★ `bondLv` · ★ `decoOwned`(진행으로 얻은 꾸미기) · ★ `joyInfo`(만족도) · ★ `dawnMap` · ★ `notes`(현장 노트 = `quest` 수) · ★ `labOpen`.
 - `STORY.md` 11절의 `bond: { 동료id: 점수 }`는 이 표의 `bond { id: { p, … } }`로 넓혔다. `town.deco`는 `town.buy`(상점에서 산 것)로 이름을 바꾸고, 진행으로 얻는 꾸미기는 셈한다(7-E1).
 - 백업 코드(`SQD1.`)는 저장을 통째로 실으니 새 칸도 따라간다. 손대지 않는다.
 
@@ -159,7 +159,7 @@
 | 짝 대사 · 결과 한 줄 · 외침 | `bond.pairLine(d, ids)` · `bond.winLine(d, id)` · `bond.shoutOf(d, id)` | — | 7-E2 |
 | 꾸미기 | `deco.decoInfo(d)` → `{ owned: [{ id, name, kind, biome, n, placed, from }], slots, place, shop: { open, why, items }, fx }` | `deco.place(d, bid, id)` · `deco.unplace(d, bid, i)` · `deco.buy(d, id)` | 7-E1 |
 | 만족도 · 생활 시설 | `deco.joyInfo(d)` → `{ score, stage, name, next, shops: [{ id, biome, lv, … }], coin, mig, fest }` | — | 7-E1 |
-| 새벽 지도 | `deco.dawnMap(d)` → `{ best, kings, mig, lands: [{ biome, name, loops, mon, sp }] }` | — | 7-E1 |
+| 여명의 지도 | `deco.dawnMap(d)` → `{ best, kings, mig, lands: [{ biome, name, loops, mon, sp }] }` | — | 7-E1 |
 | 무전탑 천장 | `mates.pityOf(d)`(꾸미기로 10 → 9) | — | 7-E1 |
 | 파견 | `send.sendInfo(d)` → `{ open, why, slots, out: [{ id, to, back, left }], can: [id], lands: [{ … parts, deco }] }` | `send.dispatch(d, id, to)` | 7-E2 |
 | 현장 의뢰 | `quest.questInfo(d, c, L)` → `{ on, shut, done, who, name, text }` · `quest.notesInfo(d)` → `{ n, of, list }` | — (판 끝에 `village`가 판정) | 8-E1 |
@@ -170,7 +170,7 @@
 | 꾸미기 칸이 열렸나 | `deco.placeOpen(d, bid)`(잠긴 건물은 칸 0) | — | 7-E4 |
 | 침식 흔적 목록 | `deco.scarList(d)` → `[{ id, name, fac }]` | `defense.repair(d)`(방어 시설 흔적부터) | 7-E3 |
 | 다음 밤 행렬 · 정찰 · 수비대 장 | `guard.raidNext(d)` → `{ c, k, L, left, name } \| null` · `guard.raidScout(d, c, k)` → `{ on, pats: [{ k, name, up }] }` · `guard.recList(d)` → `[{ L, k, name, got }]` + `story.GUARD_REC` | — | 6-E2 |
-| 새벽 몫 · 새벽 띠 | `core.dawnPick(s, offer)` → id 또는 `''` · `chronicle.dawnBand(seg)` → `{ biome, text }` | — | 8-E6 |
+| 구 원정·연구용 여명 몫 · 여명 띠 | `core.dawnPick(s, offer)` → id 또는 `''` (신규 원정 미주입) · `chronicle.dawnBand(seg)` → `{ biome, text }` | — | 8-E6 |
 
 인연 단계 이름 · 단계 한 줄 · 짝 대사 · 결과 한 줄 · 외침은 알린 단계 `s`가 기준이고, 동료 꾸미기만 점수 단계(`bondLv`) 기준이다(이미 가진 꾸미기는 유지한다).
 
@@ -181,7 +181,7 @@
 | `run.mjs` | 규칙 · 저장 · 버전 · 오프라인 캐시 목록 | 새 모듈이 `sw.js` `SHELL`에 있는지(이미 `main.js` import를 따라가며 본다) |
 | `endgame.mjs` | 해시 고정값 · 원정 | 없음 — 고정값이 그대로 통과해야 한다 |
 | ★ `bond.mjs` | 인연 · 광장 · 모닥불 · 인연 보상 · 파견 | 6a-E2 · 7-E2 · ☆ 7-E4(이음새) |
-| ★ `deco.mjs` | 꾸미기 · 만족도 · 이주민 · 축제 · 새벽 지도 · 가게 효과 | 7-E1 |
+| ★ `deco.mjs` | 꾸미기 · 만족도 · 이주민 · 축제 · 여명의 지도 · 가게 효과 | 7-E1 |
 | ★ `quest.mjs` | 현장 의뢰(봇 표본 셋) | 8-E1 · ☆ 8-E5(표 전체 기준 · 의도 봇 표본) |
 | ★ `lab.mjs` | 원정 유물 풀 한 칸 보장 · 연구소(옵션 없음 = 지문 그대로 포함) | 8-E2 · 8-E2b · 8-E3 · ☆ 8-E4 · 8-E6 |
 | ★ `finale.mjs` | 진보스 띠 글 · 패턴 띠 · 엔딩 불꽃 · 경기장 한 줄 | 9-E1 |

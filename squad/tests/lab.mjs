@@ -112,12 +112,42 @@ test('원정 새벽 띠는 구간 지역과 BIOMES 차례를 따른다', () => {
   assert.deepEqual(CH.dawnBand(1), { biome: 0, text: STORY.DAWN_BAND[0] });
   assert.equal(CH.dawnBand(7).biome, 0);
   assert.equal(CH.dawnBand(6).biome, 5);
+  assert.equal(CH.dawnBand(12).biome, 5);
+  assert.deepEqual(STORY.DAWN_BAND, ['모래 고개를 닮은 땅에 여명을!', '눈보라 기지를 닮은 땅에 여명을!', '무너진 도시를 닮은 땅에 여명을!', '버섯 숲을 닮은 땅에 여명을!', '용암 협곡을 닮은 땅에 여명을!', '한밤 놀이공원을 닮은 땅에 여명을!']);
+  assert.ok(STORY.DAWN_BAND.every(t => t.length <= 20));
   for (let i = 0; i < R.BIOMES.length; i++) assert.ok(STORY.DAWN_BAND[i].startsWith(R.BIOMES[i].name));
 });
 
-test('64시드 비교 통과: 실제 원정에 dawn을 연결한다', async () => {
+test('신규 원정: prepareEndless는 기존 유물 풀을 쓰고 dawn을 주입하지 않는다', async () => {
   const main = await readFile(new URL('../assets/main.js', import.meta.url), 'utf8');
-  assert.match(main, /build: 2, dawn: 1/);
+  const start = main.slice(main.indexOf('function prepareEndless() {'), main.indexOf('function settleEndless('));
+  assert.match(start, /s = newEndless\(/);
+  assert.doesNotMatch(start, /\bdawn\s*:/);
+  for (let seed = 1; seed <= 64; seed++) for (const seg of [3, 6, 9, 12]) {
+    const s = C.newEndless(base({ seed }));
+    s.endless.seg = seg;
+    const offer = C.relicOfferFor(s);
+    assert.equal(s.endless.dawn, undefined);
+    assert.equal(C.dawnPick(s, offer), '');
+    assert.deepEqual(offer.map(o => o.r), offers(seed, seg, { dawn: 0 }));
+  }
+});
+test('옛 원정: 저장된 dawn·선택 유물·카드 제안·지문은 이어하기 뒤 유지된다', () => {
+  clearRun();
+  try {
+    const s = C.newEndless(base({ dawn: 1, relics: ['boots'] }));
+    s.endless.seg = 3;
+    s.endless.offer = C.relicOfferFor(s);
+    const h = C.stateHash(s);
+    const expected = C.dawnPick(s, s.endless.offer);
+    saveRun({ v: 1, mode: 'endless', id: 'legacy-dawn-test', L: 1, state: C.snapshot(s) });
+    const copy = C.restore(loadRun().state);
+    assert.equal(copy.endless.dawn, 1);
+    assert.deepEqual(copy.endless.relics, s.endless.relics);
+    assert.deepEqual(copy.endless.offer, s.endless.offer);
+    assert.equal(C.dawnPick(copy, copy.endless.offer), expected);
+    assert.equal(C.stateHash(copy), h);
+  } finally { clearRun(); }
 });
 
 const readyLab = (n = 0) => {

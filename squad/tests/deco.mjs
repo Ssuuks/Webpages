@@ -173,7 +173,7 @@ test('알림: 옛 저장은 조용히 맞추고, 새 꾸미기 · 만족도 상�
   assert.ok(old.town.got.desert_base);
   old.maxL = 21;
   const finish = V.onFinish(old, { paid: true, mode: 'campaign', lead: '', sup: [] });
-  assert.deepEqual(finish.news.filter((x) => x.k === 'deco'), [{ k: 'deco', id: 'snow_base', from: '장 끝 새벽' }]);
+  assert.deepEqual(finish.news.filter((x) => x.k === 'deco'), [{ k: 'deco', id: 'snow_base', from: '장 끝 여명' }]);
   assert.equal(V.onBoot(old).news.some((x) => x.k === 'deco'), false);
 
   const rise = joy3({ joy: 1 });

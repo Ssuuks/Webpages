@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../assets/core.js';
+import { RAID_TABLE } from '../assets/raidtable.js';
+import { raidSeedChunks, raidRuns, measure, FRONT_VERIFY_SEED, FRONT_VERIFY_N, frontSummary } from '../tools/raidtable.mjs';
 
 /* D8 candidate: the old raid table/test remains the legacy control. */
 test('D8: stationary squad, timed enemies advance on a fixed world, no travelling gates', () => {
@@ -75,4 +77,43 @@ test('D8: stationary enemy budget does not grow when the player upgrades', () =>
   const a = C.newRaid(opt), b = C.newRaid({ ...opt, n: 100, gun: 10 });
   assert.deepEqual(a.raid.front.pending, b.raid.front.pending);
   assert.equal(a.bossHp, b.bossHp);
+});
+
+test('D8: candidate tuning is separate from legacy and preserves lamp/flare and wave schedule', () => {
+  const opts = { k: 1, c: 1, n: 10, gun: 1, fixedFront: true };
+  const before = C.newRaid({ ...opts, fixedFront: false });
+  const normal = C.newRaid(opts), reduced = C.newRaid({ ...opts, lamp: 3, flare: true });
+  assert.deepEqual(C.raidFrontTuning(1, 1), { wave: 1.23, boss: 1.1 });
+  assert.deepEqual(C.raidFrontTuning(1, 5), { wave: 1.33, boss: 1 });
+  assert.deepEqual(C.raidFrontTuning(2, 7), { wave: 1.19, boss: 1 });
+  assert.ok(reduced.bossHp < normal.bossHp);
+  assert.ok(reduced.raid.front.pending.reduce((a,p)=>a+p.foe.hp,0) < normal.raid.front.pending.reduce((a,p)=>a+p.foe.hp,0));
+  assert.deepEqual(reduced.raid.front.pending.map(p=>p.at), normal.raid.front.pending.map(p=>p.at));
+  const override = { ...RAID_TABLE, rows: { ...RAID_TABLE.rows, 1: { ...RAID_TABLE.rows[1], 1: { ...RAID_TABLE.rows[1][1], front: { wave: 2, boss: 2 } } } } };
+  try {
+    C.useRaid(override);
+    assert.deepEqual(C.snapshot(C.newRaid({ ...opts, fixedFront: false })), C.snapshot(before));
+    const harder = C.newRaid(opts);
+    assert.ok(harder.bossHp > normal.bossHp);
+    assert.ok(harder.raid.front.pending.reduce((a,p)=>a+p.foe.hp,0) > normal.raid.front.pending.reduce((a,p)=>a+p.foe.hp,0));
+  } finally { C.useRaid(RAID_TABLE); }
+});
+test('D8: parallel verification partitions exactly 400 independent seeds, no empty or duplicate jobs', async () => {
+  assert.equal(FRONT_VERIFY_N, 400);
+  assert.equal(FRONT_VERIFY_SEED, 777777);
+  for (const W of [1,3,4,7,401]) {
+    const parts = raidSeedChunks(FRONT_VERIFY_SEED, FRONT_VERIFY_N, W);
+    assert.ok(parts.every(p=>p.count>0));
+    assert.deepEqual(parts.flatMap(p=>Array.from({length:p.count},(_,i)=>p.seed0+i)), Array.from({length:400},(_,i)=>777777+i));
+  }
+  const pool = { run: async job=>raidRuns(...job.args) };
+  const serial = raidRuns(RAID_TABLE,1,1,FRONT_VERIFY_SEED,3,'sloppy0.1',true,true);
+  const parallel = await measure(pool,2,RAID_TABLE,1,1,3,FRONT_VERIFY_SEED,true,true);
+  assert.deepEqual(parallel.raw,serial.raw);
+  assert.deepEqual(parallel.t,serial.t);
+  assert.equal(parallel.won,serial.won);
+  assert.equal(frontSummary({n:400,won:280,win:.7,t:[30],bossT:[1],arr:[],left:[]}).inBand,true);
+  assert.equal(frontSummary({n:400,won:340,win:.85,t:[45],bossT:[1],arr:[],left:[]}).inBand,true);
+  assert.equal(frontSummary({n:400,won:341,win:.8525,t:[45],bossT:[1],arr:[],left:[]}).inBand,false);
+  assert.equal(frontSummary({n:400,won:320,win:.8,t:[45.01],bossT:[1],arr:[],left:[]}).inBand,false);
 });

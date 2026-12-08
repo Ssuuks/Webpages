@@ -3534,6 +3534,22 @@ export function newRaid(opt = {}) {
 /* D8: opt-in candidate, stationary world. The legacy raid table remains a
    comparison baseline, not a measured fixed-front difficulty table. */
 export const RAID_FRONT = Object.freeze({ spawnZ: 36, lineZ: -2 });
+// D8 exploration candidates, not an accepted balance table. Unmeasured cells
+// retain the previous candidate (1,1) until the independent 36-cell gate.
+// Separate from RAID_TABLE: legacy raid/automatic defense must not inherit these.
+const RAID_FRONT_TUNE = Object.freeze({
+  '1:1': Object.freeze({ wave: 1.23, boss: 1.10 }),
+  '1:5': Object.freeze({ wave: 1.33, boss: 1.00 }),
+  '2:7': Object.freeze({ wave: 1.19, boss: 1.00 }),
+});
+export function raidFrontTuning(c, k) {
+  const key = Math.max(1, Math.floor(c) || 1) + ':' + raidK(k);
+  // Offline raidtable.mjs can supply a candidate via the existing useRaid hook.
+  const override = raidRow(c, k).front;
+  if (override && Number.isFinite(override.wave) && override.wave > 0 &&
+      Number.isFinite(override.boss) && override.boss > 0) return { wave: override.wave, boss: override.boss };
+  return { ...(RAID_FRONT_TUNE[key] || { wave: 1, boss: 1 }) };
+}
 function initRaidFront(s, lamp, lv) {
   const first = Math.min(...lv.foes.map(f => f.z)), last = Math.max(...lv.foes.map(f => f.z));
   const bossAt = s.arenaZ / s.speed;
@@ -3542,8 +3558,9 @@ function initRaidFront(s, lamp, lv) {
   const ref = raidRow(s.raid.c, s.raid.k), refD = dps(ref.n, 0, ref.gun);
   const raw = lv.foes.reduce((n, f) => n + f.hp, 0);
   const p = Math.min(1, Math.max(0, (ref.n - 10) / 161));
-  const scale = refD * (12 + 18 * p) / Math.max(1, raw);
-  s.bossHp = Math.max(30, Math.round(s.bossHp * refD * (6 + 2 * p) / lv.bossHp));
+  const tune = raidFrontTuning(s.raid.c, s.raid.k);
+  const scale = refD * (12 + 18 * p) / Math.max(1, raw) * tune.wave;
+  s.bossHp = Math.max(30, Math.round(s.bossHp * refD * (6 + 2 * p) / lv.bossHp * tune.boss));
   s.bossRef = ref.n;
   const pending = s.foes.map((f) => {
     const at = 0.5 + (f.z - first) / Math.max(1, last - first) * (bossAt - 11);

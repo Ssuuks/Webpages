@@ -215,7 +215,7 @@ bullet.c(크리티컬) · bullet.r(사거리) · bullet.w(넓게 쏘기로 더�
 | `s.mode = 'raid'` · `s.raid { k, c, armor, wall, fix? }` | 방어전 · 복구 의뢰 판(`newRaid`) | 성벽 `rwall` · 행렬 우두머리 · 결과(`raidview`) |
 | `s.hero.star` | 대장 3성 이상 | 성 특성(첫 나팔 · 손발) |
 | `s.res` | 원정 · 공명 1 이상 | (그림 없음 — 셈만) |
-| `s.endless.dawn` | 원정 · 새벽 풀 | 유물 카드 새벽 표시 `dawnPick`(8-E6) |
+| `s.endless.dawn` | 구 원정 이어하기·연구 옵션 전용(10-E2) | 신규 원정 미주입, 여명 몫 카드 표시 금지; `dawnPick`은 구 판 호환·연구용 |
 | `s.endless.lab` | 원정 · 연구소 갈래 | (그림 없음) |
 | 키트 사건(`emit` `t:` `counter` · `shells` · `paper` · `sale` · `rope` · `song`) | 고개 길 여섯의 대장 | `render.js` 키트 그림 |
 | `bossPat` 사건 · `chronicle.bossBand` | 보스 패턴 · 2회차 L60 밤 방송 | 이름 띠 · 패턴 띠 |

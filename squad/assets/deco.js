@@ -1,5 +1,6 @@
-/* 꾸미기 · 생활 시설 · 만족도 · 이주민 · 축제 · 새벽 지도(STORY.md 6.5 · 6.6 · 8.2 — 7-E1) — DOM 없는 셈.
-   - 진행으로 얻는 꾸미기는 저장하지 않고 셈한다(decoOwned): 장 끝 · 별 3 · 새벽 지도 · 인연 2 · 특별 전투 기록 · 모든 별 3. 파견에서 찾은 것은 town.found, 상점에서 산 것은 town.buy.
+import { partsEvent } from './playlog.js';
+/* 꾸미기 · 생활 시설 · 만족도 · 이주민 · 축제 · 여명의 지도(STORY.md 6.5 · 6.6 · 8.2 — 7-E1) — DOM 없는 셈.
+   - 진행으로 얻는 꾸미기는 저장하지 않고 셈한다(decoOwned): 장 끝 · 별 3 · 여명의 지도 · 인연 2 · 특별 전투 기록 · 모든 별 3. 파견에서 찾은 것은 town.found, 상점에서 산 것은 town.buy.
    - 놓기: town.place { 건물id: [꾸미기id] } — 칸 = 마을 단계(광장은 두 배). 가게 효과(경제 · 편의만): 보급창 코인 · 무전탑 천장(mates.pityOf) · 수비대 막사 훈련 값(defense.trainCost) · 동료 숙소 인연(bond.js).
    - 만족도 = 꾸미기 점수 + 생활 시설 점수 — 가진 것이 줄지 않으니 내려가지 않는다.
    - 판 규칙은 건드리지 않는다. */
@@ -27,7 +28,7 @@ export const DECO = {
 };
 export const JOY_NAMES = ['', '보통', '활기', '축제'];
 
-const REGION = [   // [장 끝, 별3 ①, 별3 ②, 별3 ③, 새벽 지도 특산]
+const REGION = [   // [장 끝, 별3 ①, 별3 ②, 별3 ③, 여명의 지도 특산]
   ['고개 이정표', '선인장 화분', '낙타 풍경', '모래시계 분수', '사막 장미 돌'],
   ['기지 깃발', '눈사람', '얼음 등불', '털모자 빨랫줄', '오로라 유리병'],
   ['도시 표지판', '꽃 심은 신호등', '고깔 화단', '버스 정류장 의자', '멈춘 시계탑 바늘'],
@@ -60,7 +61,7 @@ export const DECOS = [
   { id: 'shop_well', name: '우물', kind: 'shop', price: 2000 },
 ];
 export const DECO_BY_ID = Object.fromEntries(DECOS.map((x) => [x.id, x]));
-export const FROM = { base: '장 끝 새벽', star: '별 3', sp: '새벽 지도', mate: '인연', rec: '특별 전투 기록', gold: '모든 별 3', shop: '상점', found: '파견' };
+export const FROM = { base: '장 끝 여명', star: '별 3', sp: '여명의 지도', mate: '인연', rec: '특별 전투 기록', gold: '모든 별 3', shop: '상점', found: '파견' };
 /* 생활 시설(STORY.md 6.2) — 1회차 그 지역의 장을 끝내면(장 끝 꾸미기) 선다. 단계 = 그 지역 꾸미기 수(DECO.life) */
 export const LIFE = [
   { id: 'diner', name: '휴게소 식당', biome: 0 }, { id: 'ice', name: '빙수 가게', biome: 1 }, { id: 'works', name: '공사장', biome: 2 },
@@ -202,7 +203,7 @@ export const SCAR_NAMES = { shop: '꾸미기 상점', quests: '의뢰 게시판'
 export function scarList(d) {
   const f = d.fort || {};
   const name = (id) => (FAC[id] ? FAC[id].name : SCAR_NAMES[id] || (LIFE.find((x) => x.id === id) || {}).name || id);
-  return [...(Array.isArray(f.scar) ? f.scar : []), ...(Array.isArray(f.mark) ? f.mark : [])].map((id) => ({ id, name: name(id), fac: !!FAC[id] }));
+  return (Array.isArray(f.scar) ? f.scar : []).map((id) => ({ id, name: name(id), fac: !!FAC[id] }));
 }
 /* 놓지 않은 꾸미기가 있고 놓을 칸이 남았다 */
 export function decoDot(d) {
@@ -231,7 +232,7 @@ export function dayDeco(d, news = []) {
   const n = Math.max(0, Math.min(DECO.joyMig[stage - 1], DECO.migMax - (t.mig | 0) - (t.wait | 0)));
   if (n > 0) { if (raidDue(d)) t.wait = (t.wait | 0) + n; else t.mig = (t.mig | 0) + n; }
   if (stage === 3 && endedCycles(d) >= 1 && townDay(d) - t.fest >= DECO.festEvery) {
-    d.parts = (d.parts | 0) + DECO.festParts; t.fest = townDay(d); news.push({ k: 'fest', parts: DECO.festParts });
+    d.parts = (d.parts | 0) + DECO.festParts; partsEvent(d, 'festival', DECO.festParts); t.fest = townDay(d); news.push({ k: 'fest', parts: DECO.festParts });
   }
 }
 export function newsText(n) {

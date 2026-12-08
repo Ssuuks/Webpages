@@ -4,6 +4,7 @@
    저장은 '이미 본 것'(지난 장면 · 합류 안내 · 난이도 · 한 번 안내)을 채워 둔다. 늦게 뜨는 창이 클릭을 가로채면 결과가 그때그때 달라지기 때문이다.
    그 뒤에도 창이 뜨면 시험이 실패한다(마을을 덮는 창이 새로 생겼다는 뜻). */
 import test from 'node:test';
+import { evidence, touchPan } from './helpers/browser-evidence.mjs';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -69,6 +70,7 @@ test('390×844: 새 저장은 바로 L1, 진행한 저장은 마을 드래그 �
     for (const scenario of SCENARIOS) {
       await t.test(scenario.name, async () => {
         const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+        let record;
         try {
           const errors = [];
           const page = await context.newPage();
@@ -76,6 +78,7 @@ test('390×844: 새 저장은 바로 L1, 진행한 저장은 마을 드래그 �
           page.on('console', (message) => { if (message.type() === 'error') errors.push(`console: ${message.text()}`); });
           page.on('response', (response) => { if (response.status() === 404) errors.push(`404: ${response.url()}`); });
 
+          record = await evidence(context, page, 'town-flow', scenario.name, errors);
           if (scenario.save) {
             const save = scenario.save();
             if (scenario.guard) assert.ok(save.guard && save.guard.n > 0, '수비대 저장인데 수비대가 결성되지 않았다');
@@ -87,6 +90,7 @@ test('390×844: 새 저장은 바로 L1, 진행한 저장은 마을 드래그 �
             await page.locator('#hud').waitFor({ state: 'visible' });
             assert.equal(await page.evaluate(() => window.__squad.state && window.__squad.state.L), 1, '새 저장은 레벨 1로 바로 출격');
             assert.equal(await page.locator('#scrTown').isVisible(), false, '새 저장은 마을을 거치지 않는다');
+            await record.capture('first-battle');
             assert.deepEqual(errors, [], `${scenario.name}에서 브라우저 오류`);
             return;
           }
@@ -96,22 +100,28 @@ test('390×844: 새 저장은 바로 L1, 진행한 저장은 마을 드래그 �
           await page.waitForTimeout(SETTLE);
           for (const sel of OVERLAYS) assert.equal(await page.locator(sel).isVisible(), false, `${scenario.name}: ${sel} 창이 마을을 덮었다`);
 
+          await record.capture('town-before-pan');
           const world = page.locator('#townWorld');
           await world.dragTo(world, { sourcePosition: { x: 310, y: 620 }, targetPosition: { x: 85, y: 470 }, steps: 8 });
+          await touchPan(page, world);
+          await record.capture('town-after-touch');
           const overview = page.locator('#townOverview');
-          await overview.click();
+          await overview.tap();
           assert.equal(await overview.getAttribute('aria-pressed'), 'true');
-          await page.getByRole('button', { name: '시설', exact: true }).click();
+          await record.capture('overview');
+          await page.getByRole('button', { name: '시설', exact: true }).tap();
           const facilities = page.locator('#townFacilities');
           await facilities.waitFor({ state: 'visible' });
-          await page.locator('#townFacilityList').getByRole('button', { name: /본부/ }).first().click();
+          await record.capture('facilities');
+          await page.locator('#townFacilityList').getByRole('button', { name: /본부/ }).first().tap();
           await facilities.waitFor({ state: 'hidden' });
           const opened = page.locator('section.screen:not([hidden])').filter({ has: page.getByRole('button', { name: '닫기' }) }).last();
-          await opened.getByRole('button', { name: '닫기' }).first().click();
+          await record.capture('building');
+          await opened.getByRole('button', { name: '닫기' }).first().tap();
           await town.waitFor({ state: 'visible' });
           assert.deepEqual(errors, [], `${scenario.name}에서 브라우저 오류`);
         } finally {
-          await context.close();
+          try { await record?.finish(); } finally { await context.close(); }
         }
       });
     }

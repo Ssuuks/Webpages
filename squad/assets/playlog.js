@@ -121,3 +121,35 @@ export function summarize(log, ver = '') {
   out.mean = r1(end.reduce((a, x) => a + x.bosses, 0) / end.length);
   return out;
 }
+
+// 10-E3: 별도 로컬 경제 진단. 게임 저장·판 해시·기존 업로드 기록에 넣지 않는다.
+// 관측자는 선택적이며 실패해도 보상/소비를 막지 않는다.
+export const PARTS_LOG_KEY = 'squad-partslog';
+export const PARTS_LOG_MAX = 600;
+let partsObserver = null;
+export function setPartsObserver(fn) { partsObserver = typeof fn === 'function' ? fn : null; }
+export function partsEvent(d, reason, delta, meta = {}) {
+  if (!partsObserver || !Number.isInteger(delta) || !delta) return;
+  try { partsObserver({ reason, delta, balance: d.parts | 0, cycle: d.cycle | 0, day: d.town?.day | 0, ...meta }); } catch { /* 진단 실패는 놀이를 막지 않는다 */ }
+}
+export function loadPartsLog(ls) {
+  try { const a = JSON.parse((ls ?? globalThis.localStorage).getItem(PARTS_LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; }
+}
+export function addPartsLog(event, ls) {
+  try {
+    ls ??= globalThis.localStorage;
+    const a = loadPartsLog(ls);
+    a.push({ ...event, at: Date.now() });
+    ls.setItem(PARTS_LOG_KEY, JSON.stringify(a.slice(-PARTS_LOG_MAX)));
+  } catch { /* 저장 공간 부족/차단: 진단만 생략 */ }
+}
+export function summarizeParts(events) {
+  const out = new Map();
+  for (const e of events) {
+    if (!e || typeof e.reason !== 'string' || !Number.isInteger(e.delta) || !e.delta) continue;
+    if (!out.has(e.reason)) out.set(e.reason, { n: 0, in: 0, out: 0, net: 0 });
+    const row = out.get(e.reason);
+    row.n++; row.in += Math.max(0, e.delta); row.out += Math.max(0, -e.delta); row.net += e.delta;
+  }
+  return Object.fromEntries(out);
+}

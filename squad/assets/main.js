@@ -19,7 +19,7 @@ import { paintedPortrait } from './settlementart.js';
 import { upgState, heroLimitOf, bumpDay, rescueOf, rescueTarget, migrantsOf, townPop, townStageInfo, townDots, anyDot, RESCUE } from './town.js';
 import { createTownView, rescueLine } from './townview.js';
 import { createDecoView } from './decoview.js';
-import { canSup, supLv, setLead, toggleSup, deckIds, resForRun, grantBoss, runSig, lapPick, sigLine, joinByProgress, leadStar } from './mates.js';
+import { canSup, supLv, setLead, toggleSup, deckIds, resForRun, grantBoss, campaignParts, runSig, lapPick, sigLine, joinByProgress, leadStar } from './mates.js';
 import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
@@ -35,7 +35,7 @@ import { labInfo, choose as chooseLab } from './lab.js';
 import { createFieldView } from './fieldview.js';
 import { createFortView } from './fortview.js';
 import { createRaidView } from './raidview.js';
-import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME } from './playlog.js';
+import { entryOf, addLog, loadLog, clearLog, summarize, SRC_NAME, LOSS_NAME, partsEvent, setPartsObserver, addPartsLog } from './playlog.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, HERO_MAX_LV, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, heroCapC, heroesEarned, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoOpen, ammoText, AMMO_IDS2,
   FX_LV_SOFT, FX_SLOTS, fxText, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, OBSTACLES, LEARN, learnAtLevel, BUILD, RARITY, BOSS_PAT, RELIC_TRIBE, fx2Text, SP_EVO, SP_EVO2, awk, ENH, enhStr, legK, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, lvShow, GUN_EVO, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS, FX_NEW } from './roster.js';
 import {
@@ -51,6 +51,7 @@ const scr = () => renderer.screen || renderer.view;
 
 probe();
 let data = load();
+setPartsObserver((event) => { if (!testRun()) addPartsLog(event); });
 syncDefense(data);   // 밤 행렬(단계 5 · 6): 수비대 결성 · 지나간 행렬 정리 · 감시탑을 지금 진행에 맞춘다(멱등)
 onBoot(data);   // 마을의 하루(village.js): 인연 단계 알림 맞추기(멱등)
 let lv = null;          // 지금 레벨(보정 끝난 것)
@@ -822,7 +823,7 @@ function openEnding(c) {
 function openEndingScreen(c) {
   endingCycle = c;
   // 첫 엔딩 선물: 호출 하나(부품 CALL.parts — 무전탑 · 지원 칸은 여기서 처음 열린다). 옛 저장에서 알을 받은 적이 있으면(got) 이미 옮겼다
-  if (!data.pets.got) { data.pets.got = 1; data.parts += CALL.parts; }
+  if (!data.pets.got) { data.pets.got = 1; data.parts += CALL.parts; partsEvent(data, 'first-ending', CALL.parts, { cycle: c }); }
   data.endSeen = Math.max(data.endSeen | 0, c);
   save(data);
   mode = 'ending';
@@ -1867,7 +1868,7 @@ function prepareEndless() {
   restInfo = null; restAck = 0;   // 93절: 지난 판의 정비 보고를 들고 오지 않는다
   const res = resForRun(data, [...(hero ? [hero.id] : []), ...petsForRun().map((p) => p.id)]);   // 단계 3: 공명(원정 판에만 — 없으면 필드도 없다)
   const lab = labOpt(data);   // 연구소(village → lab.js — 8-E3): 고른 갈래 가운데 판 안의 것
-  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, dawn: 1, ...(lab.length ? { lab } : {}), ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
+  s = newEndless({ seed, start: start2, fire: run.fire, fin: run.fin, sdef: upgOf('start'), hero, pets: petsForRun(), ...(res ? { res } : {}), build: 2, ...(lab.length ? { lab } : {}), ammo: run.ammo, gun: run.gun, unl: U.unl, ammoOpen: AMMO_IDS2.slice(), ammoStar: ammoList, flame: U.flame, relicsOpen: U.relics, ...(learn ? { learn } : {}), ...(hold.length ? { relics: hold } : {}), ...(sup.legend || sup.revive ? { supply: { legend: sup.legend, revive: sup.revive } } : {}) });
   lv = levelOfSeg();
   run.L = s.L;
   par = 0;
@@ -1908,7 +1909,7 @@ function settleEndless(st, id) {
       out.msRelics = 0;
       MILESTONE.forEach((o, i) => { const k = ['m5', 'm10', 'm20'][i]; if (st.t >= o.t) { if (!(rec[k] | 0)) { out.msEggs += o.eggs; out.msRelics += o.relics | 0; } rec[k] = (rec[k] | 0) + 1; } });
       if (out.msRelics) rec.rtix = (rec.rtix | 0) + out.msRelics;   // 87절: 시작 유물 보급 무료
-      if (out.msEggs) data.parts += CALL.egg * out.msEggs;   // 이정표 첫 보상(알 자리 → 부품)
+      if (out.msEggs) { const amount = CALL.egg * out.msEggs; data.parts += amount; partsEvent(data, 'endless-milestone', amount); }   // 이정표 첫 보상(알 자리 → 부품)
     }
     data.endless = rec;
     out.opened = unlockedBy(before, endlessUnlocks(data, CARD.stageMax));
@@ -3285,7 +3286,7 @@ function handleEvents(ev) {
           // 단계 3: 덱 동료의 신호(보스마다 하나씩 차례로 · 대왕은 전원 · 처음 닿는 바퀴는 고르는 신호) — 부품과 함께 바로 저장한다
           if (petOpen()) {
             const egg = e.tag === 'super' || Math.random() < eggP(s);
-            if (egg) { data.parts += CALL.egg; if (run) run.eggs = (run.eggs | 0) + 1; }
+            if (egg) { data.parts += CALL.egg; partsEvent(data, e.tag === 'super' ? 'endless-king' : 'endless-boss', CALL.egg, { seg: nb }); if (run) run.eggs = (run.eggs | 0) + 1; }
             const g = grantBoss(data, deckOfRun(s), nb, eb.best);
             save(data);
             saveRunNow();
@@ -3457,8 +3458,9 @@ function finish() {
   const starsBefore = allStars(data);   // 57.7: 이 판으로 올 별3 보상(+5단계 · +1레벨)이 열렸는지 — 결과 화면 한 줄(2회차 엔딩 보상은 엔딩 화면이 알린다)
   let coins = paid ? coinsFor(lv, s, won, stars, 10 * upgOf('coin')) * petCoinMul(s) : 0;
   // 부품(알 자리 — 알 하나 = 부품 CALL.egg): 2회차부터, 대왕 레벨(10의 배수)을 그 회차에서 처음 깰 때
-  const egg = paid && won && cyc >= 2 && L % 10 === 0 && !prevStars;
-  if (egg) data.parts += CALL.egg;
+  const partReward = campaignParts({ paid, won, cycle: cyc, L, prevStars });
+  const egg = partReward > 0;
+  if (egg) { data.parts += partReward; partsEvent(data, 'campaign-king-first', partReward, { cycle: cyc, L }); }
   const newStars = paid ? Math.max(0, stars - prevStars) : 0;
   coins += newStars * 20;
   data.coins += coins;
@@ -3542,7 +3544,7 @@ function finish() {
     const gain = paid ? rescueOf(L, bestStars) - rescueOf(L, prevStars) : 0;
     const mig = paid ? migrantsOf(L, bestStars) - migrantsOf(L, prevStars) : 0;
     lines.push(['구조', `${rescueOf(L, bestStars)}/${rescueTarget(L)}명${gain > 0 ? ` (+${gain})` : ''}${stars < 3 && !support ? ` · ★${stars + 1}이면 ${rescueOf(L, stars + 1)}명` : ''}`]);
-    if (mig > 0) lines.push(['이주민', `+${mig}명 — 지역에 새벽이 왔어요`]);
+    if (mig > 0) lines.push(['이주민', `+${mig}명 — 지역에 여명이 왔어요`]);
     lines.push(['마을 사람', `${townPop(data)}명`]);
   }
   if (egg) lines.push(['부품', `+${CALL.egg} (대왕 첫 격파)`]);
