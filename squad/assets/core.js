@@ -1,3 +1,4 @@
+import { initRaidFacilities, absorbFacilityContact, recordFacilityLoss, facilitySupplyRate, facilityMoveRate, stepRaidFacilities, damageFacilityOnBreach } from './facilities.js';
 import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, FROST_BOSS, FX_BOSS, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext, RELIC_CUT, RELIC_REGION, LAB, LAB_RUN, LEARN, LEARN_IDS, MUT_NEED, learnAtLevel, RES, STAR_TRAIT } from './roster.js';
 import { CAL } from './caltable.js';
 import { CYC } from './cyctable.js';
@@ -3501,6 +3502,8 @@ function buildRaid0(k0, c0, opt) {
 /* 단계 6 선택 옵션(STORY.md 7.4 — 없으면 판 그대로): fix(복구 의뢰 판), fire(탄약고 · 탄약 — 화력 +), wall(바리케이드 — 앞의 손실을 먼저 받는 수, 공병조에 더한다),
    lamp(조명등 단계 — 적 · 벽 · 상자 체력 −lamp × 3.5%), medic(의무실 — 의무병 Lv1로 시작), guardN(임시 경비 — 시작 병력 +10%), flare(조명탄 — 우두머리 체력 −15%), armorUp(모래주머니 — 방탄 +) */
 export function newRaid(opt = {}) {
+  const dr=opt.fixedFront===true&&!opt.fix&&Array.isArray(opt.facilities)&&opt.facilities.some(f=>f&&f.level>0);
+  if(dr)opt={...opt,fire:opt.facilityAmmo??0,wall:0,lamp:0,medic:0};
   const lv = buildRaid(opt.k, opt.c, { fix: !!opt.fix });
   const F = RAID.fac;
   const n1 = clamp(Math.floor(Number(opt.n)) || 1, 1, MAX_N);
@@ -3528,6 +3531,7 @@ export function newRaid(opt = {}) {
   const wl = clamp(Math.floor(Number(opt.wall)) || 0, 0, 3);
   if (wl) s.raid.wall += Math.max(2, Math.round(n * F.wall * wl));
   if (opt.fixedFront === true && !s.raid.fix) initRaidFront(s, lamp, lv);
+  if(dr){const ref=raidRow(s.raid.c,s.raid.k);initRaidFacilities(s,opt.facilities,dps(ref.n,0,ref.gun),opt.facilityConfig);}
   return s;
 }
 
@@ -3863,6 +3867,7 @@ function lose(s, k, cause, x, z, sub) {
       if (k <= 0) return;
     }
   }
+  const poolBefore=q.pool;
   const before = q.n;
   const real = Math.min(q.n, k);
   q.n -= real;
@@ -3898,6 +3903,7 @@ function lose(s, k, cause, x, z, sub) {
       escort(s);
       return;
     }
+    if(s.raid?.facilityState)recordFacilityLoss(s,real,0,false);
     s.cause = cause;
     // 플레이 기록(32절): 전멸한 곳 — 무엇에(cause·sub), 어느 구간·레벨, 보스전이었나(보스 등급·켜진 패턴)
     const bb = s.boss && s.boss.hp > 0 ? s.boss : null;
@@ -3924,6 +3930,7 @@ function lose(s, k, cause, x, z, sub) {
       if (back > 0) { pk.procs += back; q.pool += back; emit(s, { t: 'pet', fx: 'kit', n: back, x: x ?? q.x, z: z ?? q.z }); }
     }
   }
+  if(s.raid?.facilityState){q.pool=Math.min(q.pool,poolBefore+real);recordFacilityLoss(s,real,q.pool-poolBefore,cause!=='gate'&&sub!=='stomp');}
   if (soft && q.sp.length && (sub === 'slam' || real >= Math.max(3, Math.ceil(0.15 * before)))) {
     const e2 = s.endless;
     if (B && relicOn(s, 'guard') && (e2.guardSeg !== e2.seg ? (e2.guardSeg = e2.seg, e2.guardN = 0, true) : true) && e2.guardN < RELICS.guard.n) {   // 77절 근위대: 특수병 대신 호위 병사
@@ -4129,6 +4136,7 @@ export function step(s, input) {
   spitsUpdate(s, R);
   if (s.pools) poolsUpdate(s, R);
   if (wiped(s)) return s;
+  if(s.raid?.facilityState)stepRaidFacilities(s,{hit:(f,d,id)=>hitFoe(s,f,d,'facility',id),bossHit:(b,d,id)=>{dmgLog(s,id,Math.min(d,b.hp));b.hp-=d;b.hitT=s.t;},gain:(n,id)=>gain(s,n,q.x,q.z,id)});
   if (s.hero) heroUpdate(s, input);
   if (s.boss) {
     // 특수병·영웅이 보스에게 더 줄 수 있는 몫: 병사 화력의 +BONUS_CAP까지(나비는 레벨마다 +NABI_CAP, 저격수·로켓병·화염병은 Lv1 위 레벨마다 +SP_LV_CAP)
@@ -4388,7 +4396,7 @@ function foesUpdate(s, R) {
           emit(s, { t: 'spitFire', x: f.x, z: f.z });
         }
       }
-      if (s.raid?.front && f.spd > 0) f.z -= f.spd * DT;
+      if (s.raid?.front && f.spd > 0) f.z -= f.spd * DT * (s.raid.facilityState?facilityMoveRate(s,f):1);
     } else {
       if (frostEvo2 && f.slowT > s.t && !(f.freezeT > s.t) && s.t - (f.slowFrom ?? s.t) >= frzAfter) { f.freezeT = s.t + frzT; f.slowFrom = s.t + frzT; }   // 빙결 Lv10: 느려진 채 3초가 지나면 1초 얼어붙는다
       if (f.freezeT > s.t) continue;
@@ -4399,7 +4407,7 @@ function foesUpdate(s, R) {
       if (f.holdT > s.t) { /* 46.7 돌격 나팔에 밀려 멈춘 동안: 걷지 않는다(닿으면 그대로 문다) */ }
       else if (f.elite === 'leap' && f.lp !== 3 && leapStep(s, f, dz)) { /* 도약 좀비(46.6): 웅크리기·뛰기 동안은 걷지 않는다 */ }
       else {
-        f.z -= (f.slowT > s.t ? f.spd * (1 - slowK) : f.spd) * rushK * DT;   // 빙결탄에 맞은 동안 느리다(slowT가 없으면 그대로), 질주(변이)면 더 빠르다
+        f.z -= (f.slowT > s.t ? f.spd * (1 - slowK) : f.spd) * rushK * DT * (s.raid?.facilityState?facilityMoveRate(s,f):1);   // 빙결탄에 맞은 동안 느리다(slowT가 없으면 그대로), 질주(변이)면 더 빠르다
         if (dz < f.homeDist) {
           const d = q.x - f.x;
           const m = f.home * DT;
@@ -4422,6 +4430,7 @@ function foesUpdate(s, R) {
       if (f.slowT > s.t && legOn(s, 'frost')) { cost = Math.max(1, Math.round(cost * (1 - frostArmor(s)))); emit(s, { t: 'shatter', x: f.x, z: f.z, r: 1.2, k: 2 }); }   // 34절 전설 '얼음 갑옷': 느려진 좀비는 닿으면 얼어 부서진다 — 61절: 안 잃던 것을 −50%(두 장 −75%)로
       if (legOn(s, 'flame') && s.flames && s.flames.some((zn) => inFire(zn, q.x, q.z))) cost = Math.max(1, Math.round(cost * (1 - ENH.flame.legend.v)));   // 34절 전설 '불꽃 방패'
       const medic = f.slowT > s.t && s.endless && s.endless.bld && comboOn(s, 'frostMedic');   // (큰 피해는 특수병을 쓰러뜨리므로 맞기 전에 본다)
+      if(s.raid?.facilityState){cost=absorbFacilityContact(s,cost,f.x,f.z);if(breach)damageFacilityOnBreach(s,cost,f.x,f.z);}
       if (cost > 0) lose(s, cost, s.phase === 'arena' ? 'summon' : f.elite === 'bomb' ? 'bomb' : f.kind === 'brute' ? 'brute' : 'foe', f.x, f.z);
       if (f.slowT > s.t && s.endless && s.endless.bld && fx.frost) {   // 느려진 좀비가 닿으면 터진다: 희귀 강화 '얼음 폭탄' + 빙결 넘침(21.10 — 느려지는 시간이 4초를 넘친 몫)
         const sh = (enhN(s, 'frost', 'r') ? ENH.frost.rare.v * enhV(s, 'frost', 'r') : 0) + fx2Val('frost', fx.frost).shatter;
@@ -4687,6 +4696,7 @@ function fire(s, R) {
   const rr = enhV(s, 'rapid', 'r'), fr = enhV(s, 'flame', 'r');
   if (rr && q.rushT > s.t) rateK *= 1 + (ENH.rapid.rare.v - 1) * rr;   // 희귀 강화 '신바람': 좀비를 잡으면 잠깐 더 빨리
   if (fr && s.flames && s.flames.some((zn) => inFire(zn, q.x, q.z))) rateK *= 1 + (ENH.flame.rare.v - 1) * fr;   // 희귀 강화 '뜨거운 기운': 불 지대 위에서 더 빨리
+  if(s.raid?.facilityState)rateK*=facilitySupplyRate(s);
   q.fireAcc += DT * rateK;
   // 총 종류(개편 판 — 21절): 초당 일제 사격(hz)·발 수·퍼짐·사거리. 소총 Lv1은 예전 총과 똑같다(hz 10 · volleySize · ±(R + 0.3) · 30m)
   const G = gunOf(s), gv = G ? G.v : null;
@@ -5305,7 +5315,7 @@ function fxDeath(s, f, by) {
 function dmgLog(s, by, d, f) { const m = s.stats.dmg; if (m && d > 0) m[by || '?'] = (m[by || '?'] || 0) + d; lxDmg(s, by || '?', d, f || 'boss'); }
 function hitFoe(s, f, dmg, by, tag) {
   if (f.elite === 'mole' && !f.up && !s.blastNow) return false;   // 83절: 땅속에서는 폭발만 든다(규칙 1)
-  if (f.markT > s.t) dmg *= 1 + ENH.sniper.legend.v * legK2(s, 'sniper');   // 34절 저격수 전설 '약점 표시'
+  if (by!=='facility' && f.markT > s.t) dmg *= 1 + ENH.sniper.legend.v * legK2(s, 'sniper');   // 34절 저격수 전설 '약점 표시'
   if (f.elite === 'ice') { if (by === 'gun') dmg *= TRAP3.ice.gun; }   // 81절 얼음 좀비: 총알 ×0.7(폭발 ×2는 blastFoe)
   if (by === 'gun') {
     const B = bldOf(s);
@@ -6188,7 +6198,7 @@ function snipeTarget(s, near, far) {
     if (!f.alive) continue;
     const dz = f.z - q.z;
     if (dz < near || dz > far) continue;
-    const sc = f.hp * (SNIPE_W[f.kind] || 1);
+    const sc = f.hp * (SNIPE_W[f.kind] || 1) * (s.raid?.facilityState&&f.facMarkUntil>s.tick?2:1);
     if (sc > bestScore || (sc === bestScore && f.id < best.o.id)) { bestScore = sc; best = { kind: 'foe', o: f }; }
   }
   if (best) return best;
@@ -7598,6 +7608,7 @@ export function stateHash(s) {
     h = hash(h, 'fixed-front', f.bossAt, f.spawnZ, f.lineZ, f.lamp, f.pending.length);
     for (const p of f.pending) h = hash(h, p.at, p.foe.id, p.foe.x, p.foe.z, p.foe.hp, p.foe.kind, p.foe.spd);
   }
+  if(s.raid?.facilityState)h=hash(h,'DR',JSON.stringify(s.raid.facilities),JSON.stringify(s.raid.facilityState),JSON.stringify(s.foes.map(f=>[f.id,f.facMarkUntil||0])),s.boss?.facMarkUntil||0);
   if (s.raid && s.raid.fix) h = hash(h, 'fix');   // 복구 의뢰 판(단계 6 — 있을 때만)   // 방어전(mode 'raid' 판에만 — 없으면 해시 그대로)
   return h;
 }

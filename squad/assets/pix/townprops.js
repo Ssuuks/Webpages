@@ -491,3 +491,44 @@ export function decoRaster(id) {
   }
   return outline(R, OUT);
 }
+
+/* DR7: shared, bounded pixel-art facility tiles. UI only; no simulation values. */
+export const FACILITY_ART_IDS = ['barricade','tower','lamp','bell','magazine','infirmary','mg_tower','mortar'];
+export const FACILITY_ART_LABEL = {barricade:'벽',tower:'감시',lamp:'조명',bell:'종',magazine:'탄약',infirmary:'의무',mg_tower:'기관총',mortar:'박격포'};
+export function facilityRaster(id, level=1) {
+  const lv=Math.max(1,Math.min(3,level|0)), R=new Raster(32,48);
+  const m=[WOOD,STONE,METAL][lv-1], dark='#241A2C', gold='#F5CC75', white='#F1E8D6', red='#C65350';
+  const copy=(src,x,y)=>{if(!src)return;for(let j=0;j<src.h;j++)for(let i=0;i<src.w;i++){const c=src.a[j*src.w+i];if(c)R.px(x+i,y+j,c);}};
+  const base=()=>{R.rect(3,43,26,4,m.lo);R.rect(4,42,24,2,m.hi);};
+  const crate=(x,y)=>{R.rect(x,y,9,8,WOOD.mid);R.rect(x,y,9,1,WOOD.hi);R.rect(x,y+7,9,1,WOOD.dk);R.line(x,y,x+8,y+7,WOOD.lo);};
+  if(id==='barricade'){
+    const tile=lv===1?palisade():stoneWall(lv===3);
+    copy(tile,2,47-tile.h);copy(tile,16,47-tile.h);
+    if(lv===3){R.rect(2,32,28,3,METAL.hi);R.rect(2,40,28,2,METAL.lo);}
+  }else if(id==='tower'){
+    const tile=lv===1?woodTower():wallTower(lv===3);copy(tile,3,48-tile.h);if(lv>=2)R.rect(12,8,8,2,gold);
+  }else if(id==='lamp'){
+    base();R.rect(14,21-lv*3,4,22+lv*3,m.mid);R.rect(14,21-lv*3,1,22+lv*3,m.hi);
+    for(let k=0;k<lv;k++){const x=lv===1?16:9+k*7;R.rect(x-4,14-lv*2,8,7,m.lo);R.ell(x,17-lv*2,3,2.5,white);R.px(x,16-lv*2,'#FFFFFF');}
+  }else if(id==='bell'){
+    base();R.rect(5,15,4,28,m.mid);R.rect(23,15,4,28,m.mid);R.rect(4,13,24,4,m.lo);R.rect(4,13,24,1,m.hi);
+    R.ell(16,26,7+lv,8,gold);R.rect(8-lv,32,16+lv*2,3,'#A97535');R.rect(15,35,3,4,gold);
+    if(lv>1){R.rect(3,9,26,4,m.hi);R.rect(12,6,8,3,m.mid);}
+  }else if(id==='magazine'){
+    base();R.rect(4,25-lv*3,24,17+lv*3,m.mid);R.rect(4,25-lv*3,24,3,m.hi);R.rect(6,28-lv*3,20,13+lv*3,m.lo);
+    crate(7,34);crate(17,34);if(lv>=2)crate(12,25);if(lv===3)R.rect(4,26,24,2,METAL.hi);
+  }else if(id==='infirmary'){
+    base();const tile=lv===1?tent(18,CANVAS):house(20,10,14+lv*2,8,m,CANVAS,{door:true});
+    copy(tile,Math.floor((32-tile.w)/2),43-tile.h);R.rect(10,26,12,11,white);R.rect(14,27,4,9,red);R.rect(11,30,10,3,red);
+  }else if(id==='mg_tower'){
+    base();R.rect(6,29,20,13,m.mid);R.rect(6,29,20,2,m.hi);R.rect(10,23,12,8,METAL.lo);R.rect(10,23,12,2,METAL.hi);
+    for(let k=0;k<lv;k++){const x=16+4*k-2*(lv-1);R.rect(x-1,10,3,17,METAL.lo);R.rect(x-1,10,1,16,METAL.hi);R.rect(x-2,9,5,3,dark);}
+    if(lv>=2){R.rect(4,26,5,11,m.lo);R.rect(23,26,5,11,m.lo);}if(lv===3)R.rect(6,37,20,3,METAL.hi);
+  }else if(id==='mortar'){
+    base();R.ell(16,38,12,5,m.lo);R.ell(16,37,10,4,m.mid);
+    R.line(7,38,15,20,m.hi);R.line(25,38,18,20,m.hi);
+    R.rect(12,9-lv,8,25+lv,METAL.lo);R.rect(12,9-lv,2,25+lv,METAL.hi);R.ell(16,9-lv,5,2,METAL.hi);R.ell(16,9-lv,3,1,dark);
+    if(lv>=2)R.rect(10,20,12,3,m.hi);if(lv===3){crate(2,35);crate(22,35);}
+  }else return null;
+  return outline(R, OUT);
+}

@@ -7,6 +7,7 @@ import * as C from '../assets/core.js';
 import * as S from '../assets/store.js';
 import * as G from '../assets/guard.js';
 import * as D from '../assets/defense.js';
+import { FACILITY_BP } from '../assets/facilities.js';
 import { RAID_LINES, WHO } from '../assets/story.js';
 import { BUILDINGS } from '../assets/town.js';
 
@@ -58,7 +59,7 @@ test('위협 T = 그 행렬 기본 수비대(방어전 표와 같은 수비대)�
   assert.ok(T[11] > 5 * T[0], T.join(' '));
 });
 
-test('셈 글: 방어 시트에 적는 한 줄의 수가 그대로 셈이다(곱 ÷ 위협 = R0, + 소모품 = R, 확률은 R의 다섯 점)', () => {
+test('셈 글: 방어 시트에 적는 한 줄의 수가 그대로 셈이다((수비대 + 시설) ÷ 위협 = R0, + 소모품 = R, 확률은 R의 다섯 점)', () => {
   const d = at33();
   d.coins = 99999;
   D.ensureFort(d).fac.barricade = 1;
@@ -72,7 +73,10 @@ test('셈 글: 방어 시트에 적는 한 줄의 수가 그대로 셈이다(곱
   const [R, pct] = nums(/R ([\d.]+) → 막을 확률 (\d+)%/);
   const share = /병과 조 ([\d.]+)/.test(a.line) ? nums(/병과 조 ([\d.]+)/)[0] : 1;
   assert.equal(n, d.guard.n - G.hurtN(d));
-  assert.ok(Math.abs((n * gm * am * share * fac) / T - R0) < 0.03, `${n}×${gm}×${am}×${share}×${fac}÷${T} ≈ ${R0}`);
+  assert.ok(Math.abs((n * gm * am * share + fac) / T - R0) < 0.03, `(${n}×${gm}×${am}×${share}+${fac})÷${T} ≈ ${R0}`);
+  assert.equal(a.F,0); assert.ok(near(a.R0,(a.P+a.Q)/a.T));
+  const legacy=D.autoCalc(d,1,6,{guard:1,ammo:1},null);
+  assert.ok(near(legacy.R0,legacy.P*(1+legacy.F)/legacy.T));
   assert.equal(R0, +a.R0.toFixed(2));
   assert.equal(R, +a.R.toFixed(2));
   assert.ok(near(a.R - a.R0, 0.15, 1e-9), '임시 경비 0.10 + 탄약 0.05');
@@ -302,7 +306,10 @@ test('raidOpts: 저장의 시설 · 고른 소모품 · 단 장비가 판 옵션
   d.guard.units = [{ id: 'a', cls: 'sniper', grade: 1, xp: 0, lv: 1, kit: 'scope', hurt: 0 }, { id: 'b', cls: 'heavy', grade: 1, xp: 0, lv: 1, kit: 'sandbag', hurt: 0 }];
   const { opt, cons } = D.raidOpts(d, 1, 6, { guard: 1, ammo: 2, flare: 1 });
   assert.deepEqual(cons, { guard: 1, ammo: 2 }, '조명탄은 정예 · 대왕만, 탄약고가 있으면 탄약 2개');
-  assert.deepEqual(opt, { fire: 3, wall: 2, lamp: 1, medic: 1, guardN: 1, armorUp: 1, spUp: { sniper: 1 } });
+  const { facilities, facilityAmmo, ...legacy } = opt;
+  assert.deepEqual(legacy, { fire: 3, wall: 2, lamp: 1, medic: 1, guardN: 1, armorUp: 1, spUp: { sniper: 1 } });
+  assert.deepEqual(facilities,D.getDefenseLayout(d));
+  assert.equal(facilityAmmo,2);
   d.fort.scar.push('barricade');
   assert.equal(D.raidOpts(d, 1, 6).opt.wall, undefined);
   // 소모품은 3개까지
@@ -429,6 +436,7 @@ test('글: 안전모(방어 시설)가 명부에 있다 · 새 대사(자동 · 
   for (const id of ['auto', 'hire', 'hired', 'scar', 'fixed', 'fort', 'tower']) assert.ok(RAID_LINES[id] && WHO[RAID_LINES[id].who] && RAID_LINES[id].text, id);
   const b = BUILDINGS.find((x) => x.id === 'fort');
   assert.ok(b && b.opens === 'fort' && b.who === '안전모');
-  for (const f of D.FACS) assert.ok(G.BP[f.id] || G.BLUEPRINTS.some((x) => x.id === f.id), f.id);
+  for (const f of D.FACS) assert.ok(G.BP[FACILITY_BP[f.id]||f.id], f.id);
+  assert.equal(G.BLUEPRINTS.length,12);
   for (const k of D.KITS) assert.ok(G.BLUEPRINTS.some((x) => x.id === k.id), k.id);
 });
