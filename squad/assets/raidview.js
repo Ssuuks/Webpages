@@ -175,6 +175,7 @@ export function createRaidView(ctx) {
     li(ru, `부품 +${rw.parts} · 병과 조 경험치 +${rw.xp}`);
     if (rw.bp && rw.bp !== 'chance') li(ru, `설계도: ${BLUEPRINTS.find((b) => b.id === rw.bp).name}`);
     else if (rw.bp === 'chance') li(ru, `설계도: ${Math.round(100 * GUARD.reward.bpAgain)}% 확률로 새 설계도`);
+    if (rw.bp) li(ru, '설계도는 직접 방어 승리 보상이에요 — 자동·위임 방어에서는 받을 수 없어요.');
     if (rw.woke) li(ru, `행렬에서 ${rw.woke}명을 깨워 주민으로`);
     const open = CLASSES.filter((x) => x.k === r.k && !classOpen(d, x.id));
     if (open.length) li(ru, `새 병과: ${open.map((x) => x.name).join(' · ')}`);

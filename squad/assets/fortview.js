@@ -1,8 +1,8 @@
 /* 방어 시설 건물 화면(STORY.md 7.4 · 7.8 — PLAN.md 단계 6): 시설 칸(마을 단계 2 · 3 · 4 · 6) · 짓기 · 단계 올리기 · 침식 흔적 · 잠든 주민 · 복구(값 / 복구 의뢰 판).
    셈은 defense.js(DOM 없음), 판은 core.newRaid({ fix: 1 }), 대사는 story.js RAID_LINES. main.js는 건물(openFort) · 판 끝(finish)에서 부른다. */
-import { buildRaid, newRaid } from './core.js';
+import { buildRaid, newRaid, raidL } from './core.js';
 import { WHO, RAID_LINES } from './story.js';
-import { GUARD, guardOn, guardReady, baseB, raidDue } from './guard.js';
+import { GUARD, BLUEPRINTS, guardOn, guardReady, baseB, raidDue } from './guard.js';
 import { DEF, FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, needRepair, repairCost, repair, repairRun, syncDefense } from './defense.js';
 import { defenseBadge } from './settlementart.js';
 import { FACILITY_UNLOCK, FACILITY_BP } from './facilities.js';
@@ -164,7 +164,15 @@ export function createFortView(ctx) {
       const art = rasterCanvas(facilityRaster(F.id, lv || 1));
       art.style.cssText='width:34px;height:50px;object-fit:contain;image-rendering:pixelated;flex:none;opacity:'+(lv?1:.45);
       art.setAttribute('aria-hidden','true');head.prepend(art);
-      if (F.dedicated) head.append(defenseBadge(lv?'fixed':'locked',lv?'전용 1/1':'전용 0/1'));
+      if (F.dedicated) {
+        head.append(defenseBadge(lv?'fixed':'locked',lv?'전용 1/1':'전용 0/1'));
+        const bpId=FACILITY_BP[F.id], bpIndex=BLUEPRINTS.findIndex(b=>b.id===bpId);
+        if(bpIndex>=0){
+          const bp=BLUEPRINTS[bpIndex];
+          note(facility,`해금: L${FACILITY_UNLOCK[F.id]} 경보 종료 후 건설 · 2·3단계 강화: ${bp.name} 설계도 (L${raidL(bpIndex+1)} 행렬 직접 방어 승리)`);
+          note(facility,d.guard?.bp?.[bpId]?'필요 설계도 보유 중':'설계도 미보유 · 자동·위임 방어에서는 설계도를 얻지 못해요.');
+        }
+      }
       if (!lv) head.append(defenseBadge('locked','미보유'));
       if (sc) head.append(defenseBadge('scar', '침식'));
       else if (fort.fixed?.[F.id]) head.append(defenseBadge('fixed', '복구됨'));
@@ -173,7 +181,7 @@ export function createFortView(ctx) {
       else if (alarm && c) facility.querySelector('.buy').setAttribute('aria-describedby', 'ftAlarm');
     }
     note(s1, '1단계는 코인만, 2 · 3단계는 코인 + 부품 + 설계도가 필요해요. 전투 중 파손은 다음 방어전에 기본 복구돼요.');
-    note(dedicated, '각 공격 시설은 일반 시설 칸을 차지하지 않아요. 강화 설계도는 카드에 표시돼요.');
+    note(dedicated, '각 공격 시설은 일반 시설 칸을 차지하지 않아요. 일반 시설과 같은 가격으로 지어요. 설계도를 놓쳤다면 이후 직접 방어 보상의 새 설계도 획득 기회를 확인하세요.');
     if (slots < GUARD.slots[GUARD.slots.length - 1]) note(s1, '마을이 커지면 시설 칸이 늘어요(고갯마을 3 · 고갯읍 4 · 고갯성 6).');
   }
   const fixedText = (r) => (r.fixed ? `${FAC[r.fixed].name}의 덩굴을 걷었어요` : '잠든 주민이 깼어요') + (r.woke ? ` · ${r.woke}명이 깨어났어요` : '');
