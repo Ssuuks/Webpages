@@ -1,0 +1,115 @@
+name: engine-gates-e1-e4 (verification only)
+on:
+  push:
+    branches: [chat/test-engine-gates-e1-e4]
+    paths: ['.github/workflows/engine-gates-e1-e4.yml', '.github/engine-gates/**']
+  pull_request:
+    paths: ['.github/workflows/engine-gates-e1-e4.yml', '.github/engine-gates/**']
+permissions:
+  contents: read
+jobs:
+  browser:
+    name: gate-${{ matrix.pr }}-browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pr: '111'
+            sha: 3141c62b70c0547f8a86854207b46bfd6b834c80
+          - pr: '112'
+            sha: 69bc3e9584bcd888c657fc4513d9ccf3e830b410
+          - pr: '113'
+            sha: 5d12709e46bfaa8f8800f9ae52a75d6693bb25ca
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          path: game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify pinned checkout and install browser
+        working-directory: game
+        env:
+          EXPECTED: ${{ matrix.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          npm install --no-save --package-lock=false playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Run only missing browser gate
+        working-directory: game
+        env:
+          ENGINE_GATE: ${{ matrix.pr }}
+          SQUAD_BROWSER_ARTIFACTS: artifacts/browser
+        run: |
+          cp ../.github/engine-gates/browser.mjs squad/tests/engine-gate-ci.mjs
+          mkdir -p artifacts
+          set -o pipefail
+          node --test squad/tests/engine-gate-ci.mjs 2>&1 | tee artifacts/gate.tap
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-${{ matrix.pr }}-browser
+          path: game/artifacts/
+          retention-days: 14
+  dawn-exploration:
+    name: gate-112-dawn-shard-${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 69bc3e9584bcd888c657fc4513d9ccf3e830b410
+          path: game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 32 new paired runs (exploration, not TOST)
+        working-directory: game
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          test "$(git rev-parse HEAD)" = 69bc3e9584bcd888c657fc4513d9ccf3e830b410
+          cp ../.github/engine-gates/dawn.mjs squad/tests/engine-dawn-ci.mjs
+          mkdir -p artifacts
+          set -o pipefail
+          node squad/tests/engine-dawn-ci.mjs | tee artifacts/dawn.jsonl
+          test "$(wc -l < artifacts/dawn.jsonl)" -eq 32
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-112-dawn-${{ matrix.shard }}
+          path: game/artifacts/
+          retention-days: 14
+  recovery:
+    name: gate-115-recovery-8
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1af2221dd4a3b92faa5aaf09ae0bea1126948884
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Existing recovery measurement (8 seeds, before merge only evidence)
+        run: |
+          test "$(git rev-parse HEAD)" = 1af2221dd4a3b92faa5aaf09ae0bea1126948884
+          mkdir -p artifacts
+          set -o pipefail
+          node squad/tools/recovery.mjs --seeds 8 | tee artifacts/recovery.json
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync("artifacts/recovery.json"));if(r.runs.length!==32)throw Error("missing recovery scenarios");console.log("32 controlled runs, not balance PASS");'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-115-recovery-8
+          path: artifacts/
+          retention-days: 14
