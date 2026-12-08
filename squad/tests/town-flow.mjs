@@ -326,3 +326,94 @@ test('114: 모바일 성장·원화 실패·잠긴 장식·알림 16개 FIFO', {
     }
   }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 });
+
+
+// #138 independent mobile contract. Production files are unchanged from the UX head.
+test('138: mobile town underlay, inert, camera restoration and real sortie', {timeout:120000}, async t=>{
+  if(!chromium){t.skip('로컬 Playwright 없음');return;}
+  const server=await serve(), browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  const record=await evidence(context,page,'ux138','mobile-underlay',errors);
+  const world=page.locator('#townWorld');
+  const snapshot=()=>page.evaluate(()=>{
+    const town=document.querySelector('#scrTown'), w=document.querySelector('#townWorld'), cv=document.querySelector('#cv'), s=window.__squad.state;
+    return {hidden:town.hidden,inert:town.inert,z:town.style.zIndex,canvas:getComputedStyle(cv).visibility,hud:document.querySelector('#hud').hidden,
+      x:w.scrollLeft,y:w.scrollTop,tick:s?.tick,t:s?.t,phase:s?.phase,mode:window.__squad.mode};
+  });
+  const camera=p=>[p.x,p.y];
+  const clock=p=>[p.tick,p.t,p.phase];
+  async function underlay(id,at) {
+    await page.locator('#'+id).waitFor({state:'visible'});
+    const a=await snapshot();
+    assert.equal(a.hidden,false);assert.equal(a.inert,true);assert.equal(a.z,'19');
+    assert.equal(a.canvas,'hidden');assert.equal(a.hud,true);
+    assert.deepEqual(camera(a),camera(at),'town camera retained behind '+id);
+    const focused=await page.evaluate(()=>{const b=document.querySelector('#btnPlay');b.focus();return document.activeElement===b});
+    assert.equal(focused,false,'inert town cannot receive focus');
+    await page.waitForTimeout(700);
+    const b=await snapshot();
+    assert.deepEqual(clock(b),clock(a),'attract battle clock must not advance behind '+id);
+    assert.deepEqual(camera(b),camera(a));
+    await record.capture(id);
+  }
+  async function restored(at) {
+    await page.waitForFunction(()=>!document.querySelector('#scrTown').inert&&!document.querySelector('#scrTown').hidden);
+    const a=await snapshot();
+    assert.deepEqual(camera(a),camera(at),'town camera restored');
+    assert.equal(a.z,'');assert.equal(a.canvas,'hidden');assert.equal(a.hud,true);
+  }
+  try {
+    const save=playedSave({maxL:5,plays:4,stars:{1:2,2:2,3:2,4:2}});
+    await context.addInitScript({content:'localStorage.setItem("squad.v1",'+JSON.stringify(JSON.stringify(save))+');'});
+    await page.goto('http://127.0.0.1:'+server.address().port+'/squad/');
+    await page.locator('#scrTown').waitFor({state:'visible'});
+    await page.waitForTimeout(SETTLE);
+    await touchPan(page,world);
+    const p=await snapshot();
+    assert.ok(p.t!==undefined || p.tick!==undefined,'attract state exists');
+    await page.waitForTimeout(700);
+    assert.deepEqual(clock(await snapshot()),clock(p),'town itself stops attract');
+    await page.locator('#btnFacilities').tap();
+    await page.locator('#townFacilityList').getByRole('button',{name:/본부/}).first().tap();
+    await underlay('scrLevels',p);
+    await page.locator('#btnPast').tap();
+    await underlay('scrPast',p);
+    await page.locator('#scrPast [data-back]').tap();
+    await underlay('scrLevels',p);
+    await page.locator('#scrLevels [data-back]').tap();
+    await restored(p);
+    await touchPan(page,world);
+    const hq=page.locator('.tw-spot[data-b="hq"]');
+    await hq.scrollIntoViewIfNeeded();
+    const direct=await snapshot();
+    await hq.tap();
+    await underlay('scrLevels',direct);
+    await page.locator('#scrLevels [data-back]').tap();
+    await restored(direct);
+    await page.locator('#btnPlay').tap();
+    await page.locator('#scrCard').waitFor({state:'visible'});
+    const card=await snapshot();
+    assert.equal(card.hidden,true);assert.equal(card.inert,false);assert.equal(card.canvas,'visible');
+    await page.locator('#cardGo:not(.off)').tap({timeout:10000}).catch(async e=>{
+      if(await page.evaluate(()=>window.__squad.mode)!=='play')throw e;
+    });
+    await page.waitForFunction(()=>window.__squad.mode==='play');
+    const live=await snapshot();
+    assert.equal(live.hidden,true);assert.equal(live.inert,false);assert.equal(live.canvas,'visible');assert.equal(live.hud,false);
+    for(let i=0;i<5&&await page.locator('#guide').isVisible();i++){await page.waitForTimeout(350);await page.locator('#guideOk').tap();await page.waitForTimeout(350);}
+    await page.locator('#btnPause').tap();
+    await page.locator('#scrPause').waitFor({state:'visible'});
+    await page.locator('#pSet').tap();
+    await page.locator('#scrSet').waitFor({state:'visible'});
+    const setting=await snapshot();
+    assert.equal(setting.hidden,true);assert.equal(setting.inert,false);assert.equal(setting.canvas,'visible');
+    await page.locator('#setBack').tap();
+    await page.locator('#pResume').tap();
+    await page.waitForFunction(()=>window.__squad.mode==='play');
+    assert.equal((await snapshot()).canvas,'visible');
+    assert.deepEqual(errors,[]);
+    await record.capture('actual-battle-return');
+  }finally{try{await record.finish();}finally{await context.close();await browser.close();await new Promise(resolve=>server.close(resolve));}}
+});
