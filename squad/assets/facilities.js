@@ -3,7 +3,7 @@ export const FACILITY_IDS=Object.freeze(['barricade','tower','lamp','bell','maga
 export const NEW_FACILITY_IDS=Object.freeze(['mg_tower','mortar']);
 export const FACILITY_UNLOCK=Object.freeze({mg_tower:30,mortar:45});
 export const FACILITY_BP=Object.freeze({mg_tower:'tower',mortar:'magazine'});
-export const FACILITY_TRIAL=Object.freeze(Object.fromEntries(Object.entries({"barricade":{"hp":0.18,"auto":0.045},"tower":{"cd":420,"range":22,"damage":0.12,"mark":240,"auto":0.035},"lamp":{"range":12,"slow":0.2,"auto":0.035},"bell":{"threshold":0.55,"reserve":0.12,"auto":0.025},"magazine":{"cd":720,"duration":180,"rate":0.2,"auto":0.03},"infirmary":{"cd":180,"heal":0.035,"budget":0.16,"auto":0.03},"mg_tower":{"cd":24,"range":16,"damage":0.065,"auto":0.055},"mortar":{"cd":240,"min":8,"range":32,"radius":3.5,"delay":75,"damage":0.36,"auto":0.055}}).map(([id,v])=>[id,Object.freeze(v)])));
+export const FACILITY_TRIAL=Object.freeze(Object.fromEntries(Object.entries({"barricade":{"hp":0.18,"auto":0.045},"tower":{"cd":420,"range":22,"damage":0.12,"mark":240,"auto":0.035,"hp":0.1},"lamp":{"range":12,"slow":0.2,"auto":0.035,"hp":0.1},"bell":{"threshold":0.55,"reserve":0.12,"auto":0.025,"hp":0.1},"magazine":{"cd":720,"duration":180,"rate":0.2,"auto":0.03,"hp":0.1},"infirmary":{"cd":180,"heal":0.035,"budget":0.16,"auto":0.03,"hp":0.1},"mg_tower":{"cd":24,"range":16,"damage":0.065,"auto":0.055,"hp":0.1,"burst":3,"burstGap":6},"mortar":{"cd":240,"min":8,"range":32,"radius":3.5,"delay":75,"damage":0.36,"auto":0.055,"hp":0.1}}).map(([id,v])=>[id,Object.freeze(v)])));
 const ANCHORS={barricade:[0,-2,[[-3.3,0],[3.3,0]]],tower:[-3.9,15],lamp:[0,8,[[-4.75,0],[4.75,0]]],bell:[-3.8,-4],magazine:[3.9,15],infirmary:[3.8,-4],mg_tower:[-4.1,3],mortar:[4.1,3]};
 const level=v=>Math.max(0,Math.min(3,Math.floor(Number(v)||0)));
 export function getDefenseLayout(data){
@@ -13,7 +13,7 @@ export function getDefenseLayout(data){
 export function getFacilityAutoScore(layout,T,kinds=[],config=FACILITY_TRIAL){return T*layout.reduce((a,f)=>a+(f.active?(config[f.id]?.auto||0)*f.level*(f.id==='lamp'&&kinds.includes('rush')?1.25:1):0),0);}
 export function initRaidFacilities(s,layout,refD,config=FACILITY_TRIAL){
  const byId=new Map((Array.isArray(layout)?layout:[]).map(f=>[f.id,f])),n=s.squad.n,list=[];
- for(const id of FACILITY_IDS){const f=byId.get(id),lv=level(f?.level);if(!lv)continue;const [x,z,parts]=ANCHORS[id],p=config[id]||FACILITY_TRIAL[id];const hp=Math.max(1,Math.round(n*(id==='barricade'?p.hp:.10)*(1+.3*(lv-1))));list.push({id,level:lv,active:f.active===true,slot:NEW_FACILITY_IDS.includes(id)?id:'legacy',x,z,parts:(parts||[[0,0]]).map(a=>a.slice()),state:f.active===true?'READY':'INACTIVE',hp,maxHp:hp,cdTicks:0,burstLeft:0,uses:0,targetId:null,contribution:{damage:0,absorbed:0,returned:0,activations:0},spec:{...p}});}
+ for(const id of FACILITY_IDS){const f=byId.get(id),lv=level(f?.level);if(!lv)continue;const [x,z,parts]=ANCHORS[id],p=config[id]||FACILITY_TRIAL[id];const hp=Math.max(1,Math.round(n*p.hp*(1+.3*(lv-1))));list.push({id,level:lv,active:f.active===true,slot:NEW_FACILITY_IDS.includes(id)?id:'legacy',x,z,parts:(parts||[[0,0]]).map(a=>a.slice()),state:f.active===true?'READY':'INACTIVE',hp,maxHp:hp,cdTicks:0,burstLeft:0,uses:0,targetId:null,contribution:{damage:0,absorbed:0,returned:0,activations:0},spec:{...p}});}
  if(!list.some(f=>f.active))return;
  s.raid.facilities=list;s.raid.facilityState={seq:0,initialN:n,refD,projectiles:[],supplyUntil:0,supplyRate:0,ledger:{lost:0,eligible:0,returned:0,unrecoverable:0,medReturned:0},bossBudget:0};
 }
@@ -50,10 +50,10 @@ export function stepRaidFacilities(s,{hit,bossHit,gain}){
   if(!list.length){f.targetId=null;f.burstLeft=0;continue;}
   let o=list[0];if(f.id==='mortar'){const count=a=>list.filter(b=>dist(a,b)<=p.radius).length;o=list.slice().sort((a,b)=>count(b)-count(a)||a.z-b.z||(a.id??-1)-(b.id??-1))[0];}
   f.targetId=o===s.boss?-1:o.id;f.cdTicks=p.cd;
-  if(f.id==='mg_tower'){if(!f.burstLeft)f.burstLeft=3;f.burstLeft--;f.cdTicks=f.burstLeft?5:Math.max(1,p.cd-10);}
+  if(f.id==='mg_tower'){if(!f.burstLeft)f.burstLeft=p.burst;f.burstLeft--;f.cdTicks=f.burstLeft?p.burstGap-1:Math.max(1,p.cd-(p.burst-1)*(p.burstGap-1));}
   if(f.id==='tower'){o.facMarkUntil=s.tick+p.mark;event(s,f,'fac_mark',{targetId:f.targetId,untilTick:o.facMarkUntil});}
   if(f.id==='mortar'){const at=s.tick+p.delay;r.projectiles.push({id:f.id,at,x:o.x,z:o.z,radius:p.radius,damage:r.refD*p.damage*scale});activation(s,f,'fac_projectile',{targetId:f.targetId,impactTick:at,hitX:o.x,hitZ:o.z});}
-  else{activation(s,f,'fac_fire',{targetId:f.targetId,hitX:o.x,hitZ:o.z});damage(s,f,o,r.refD*p.damage*scale/(f.id==='mg_tower'?3:1),hit,bossHit);}
+  else{activation(s,f,'fac_fire',{targetId:f.targetId,hitX:o.x,hitZ:o.z});damage(s,f,o,r.refD*p.damage*scale/(f.id==='mg_tower'?p.burst:1),hit,bossHit);}
  }
 }
 export function getFacilityResultStats(s){return (s.raid?.facilities||[]).map(f=>({id:f.id,level:f.level,state:f.state,...f.contribution}));}
