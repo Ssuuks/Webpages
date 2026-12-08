@@ -118,6 +118,7 @@ export const GLYPH_PAIRS = [
   ['#FFF09A', PANEL.unit.out], ['#FFF09A', OUT], ['#DDF3FF', PANEL.good.out], ['#FFD0C4', PANEL.bad.out], ['#FFC2B3', PANEL.bad.out],
   ['#C9F5B8', '#1E5A2E'], ['#FFE38A', OUT], ['#FFE08A', OUT], ['#FFFFFF', '', ['tight']], [PANEL.unit.out, '', ['tight']],
   ['#FFE4EF', '#B03C70'],   // 치료탄(24절) 합류 숫자
+  ['#D8FFC8', '#1E5A2E'], ['#FF5E7A', OUT], // squad special count and stolen gate indicator
 ];
 
 /* 버퍼 크기 규칙(순수 함수): 폰 비율 기둥 폭 / K 가 190px(160~220)에 가장 가까운 정수 K.
@@ -4522,7 +4523,7 @@ export function createRenderer(cvs) {
   function prepCut() {
     overlay();
     const go = () => idle(renderTitles);
-    if (typeof document !== 'undefined' && document.fonts && document.fonts.load) Promise.allSettled([document.fonts.load('28px Jua'), document.fonts.load('28px "Gogae Jua"', '우락이')]).then(go);
+    if (typeof document !== 'undefined' && document.fonts && document.fonts.load) Promise.allSettled([document.fonts.load('28px Jua'), document.fonts.load('28px "Gogae Jua"', HEROES.mungchi.name)]).then(go);
     else go();
   }
   function idleAfterReady() { idle(prepCut); }
