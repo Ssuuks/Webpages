@@ -94,16 +94,40 @@ const buy=(page,id)=>card(page,id).locator('button.buy');
 const saved=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('squad.v1')));
 const economic=d=>({coins:d.coins,parts:d.parts,fac:d.fort.fac,scar:d.fort.scar});
 const info=page=>page.evaluate(()=>window.__squad.info);
-async function captureTown(page,rec,expected){
-  await page.waitForFunction(ids=>ids.every(id=>window.__townWorld?.defenseFacilities.drawn.includes(id)),Object.keys(expected),{timeout:10000});
-  const x=await page.evaluate(()=>window.__townWorld.defenseFacilities);
-  assert.deepEqual(sort(x.items.map(f=>f.id)),sort(Object.keys(expected)));
-  assert.deepEqual(sort(x.drawn),sort(Object.keys(expected)));
-  for(const f of x.items)assert.equal(f.level,expected[f.id]);
-  await page.locator('#townOverview').tap();
-  await rec.capture('town-overview');
-  await page.locator('#townOverview').tap();
-  return x;
+async function captureTown(page,rec,expected,scar=[]){
+  // Ownership is independent of viewport culling. Validate it before switching view.
+  const snapshot=()=>page.evaluate(()=>({viewport:{width:innerWidth,height:innerHeight},overviewPressed:document.querySelector('#townOverview')?.getAttribute('aria-pressed'),world:window.__townWorld?.defenseFacilities}));
+  try{
+    await page.waitForFunction(()=>Array.isArray(window.__townWorld?.defenseFacilities.items),null,{timeout:10000});
+    const initial=(await snapshot()).world;
+    assert.deepEqual(sort(initial.items.map(f=>f.id)),sort(Object.keys(expected)));
+    for(const f of initial.items){
+      assert.equal(f.level,expected[f.id],f.id+' level');
+      assert.equal(f.active,!scar.includes(f.id),f.id+' active');
+    }
+    await page.locator('#townOverview').tap();
+    await page.waitForFunction(ids=>{
+      const w=window.__townWorld?.defenseFacilities;
+      return w?.view?.overview===true&&ids.every(id=>w.drawn.includes(id));
+    },Object.keys(expected),{timeout:10000});
+    const measured=await snapshot(),x=measured.world;
+    assert.equal(measured.overviewPressed,'true');
+    assert.equal(x.view.overview,true);
+    assert.deepEqual(sort(x.drawn),sort(Object.keys(expected)));
+    assert.deepEqual(sort(x.items.map(f=>f.id)),sort(Object.keys(expected)));
+    for(const f of x.items){
+      assert.equal(f.level,expected[f.id],f.id+' overview level');
+      assert.equal(f.active,!scar.includes(f.id),f.id+' overview active');
+    }
+    console.log('DR town overview observed',JSON.stringify(measured));
+    await rec.capture('town-overview');
+    await page.locator('#townOverview').tap();
+    await page.waitForFunction(()=>window.__townWorld?.defenseFacilities.view?.overview===false,null,{timeout:10000});
+    return x;
+  }catch(error){
+    console.error('DR town diagnostic',JSON.stringify(await snapshot()));
+    throw error;
+  }
 }
 async function beginRaid(page){
   await page.locator('#raidBand').tap();
@@ -178,7 +202,7 @@ test('DR mobile: real 8x3 pixels, ownership and battle render at every level', {
     for(const lv of [1,2,3])await t.test('all eight Lv'+lv,async()=>{
       const levels=Object.fromEntries(IDS.map(id=>[id,lv])),scar=lv===2?['lamp','mortar']:[];
       await session(browser,server,fixture({levels,scar,alarm:true}),'all-lv'+lv,async({page,rec})=>{
-        const town=await captureTown(page,rec,levels);
+        const town=await captureTown(page,rec,levels,scar);
         assert.deepEqual(sort(town.items.filter(f=>!f.active).map(f=>f.id)),sort(scar));
         await fort(page);
         for(const id of IDS){
@@ -224,7 +248,7 @@ test('DR mobile: sparse and all-inactive ownership are not fake active facilitie
   try{
     const levels={tower:2,mortar:1},scar=Object.keys(levels);
     await session(browser,server,fixture({levels,scar,alarm:true}),'all-inactive',async({page,rec})=>{
-      await captureTown(page,rec,levels);await fort(page);
+      await captureTown(page,rec,levels,scar);await fort(page);
       for(const id of IDS.filter(id=>!levels[id])){
         assert.equal(await card(page,id).getAttribute('data-level'),'0');assert.match(await card(page,id).innerText(),/미보유/);
       }

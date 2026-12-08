@@ -783,7 +783,8 @@ export function createTownWorld({ host, onOpen, onVisit }) {
       return {...f,x,y,w:34,h:50,kind:'defense'};
     });
   }
-  let defenseDrawn=[];
+  // Diagnostics distinguish ownership from the actually painted viewport. Never report offscreen tiles as drawn.
+  let defenseDrawn=[], defenseView=null;
   function drawDefenseFacility(o) {
     defenseDrawn.push(o.id);
     shadow(o.x,o.y,26,.28);
@@ -1326,7 +1327,7 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     if (!st.locked.lab) draw('lab2', lab.x + lab.w / 2, lab.y + lab.h, 0.56);
     drawFortMarks(t);
     const view = { x0: -ox / scale, y0: -oy / scale, x1: (cr.width - ox) / scale, y1: (cr.height - oy) / scale };
-    defenseDrawn=[];
+    defenseDrawn=[]; defenseView={...view,overview,scale};
     const castOnStreet = agents.map(actor=>({actor,y:actor.y}));
     for (const { actor } of visitors.values()) castOnStreet.push({actor,y:actor.y});
     for (const item of decorations.items) castOnStreet.push({item,y:item.y});
@@ -1458,7 +1459,7 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     },
     get artReady() { return artOk && !!plate?.naturalWidth; },
     get sceneReady() { return !!plate?.naturalWidth; },
-    get defenseFacilities() { return {items:defenseItems().map(o=>({...o})),drawn:[...defenseDrawn]}; },
+    get defenseFacilities() { return {items:defenseItems().map(o=>({...o})),drawn:[...defenseDrawn],view:defenseView?{...defenseView}:null}; },
     get decorations() { return {items:decorations.items.map(o=>({...o,box:{...o.box}})),omitted:[...decorations.omitted]}; },
     /* 시험 · 점검용: 지금 사람들 */
     get agents() { return agents.map((a) => ({ role: a.role, mate: a.mate, x: Math.round(a.x), y: Math.round(a.y), state: a.state, goal: a.goal })); },
