@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../assets/core.js';
 import { RAID_TABLE } from '../assets/raidtable.js';
-import { raidSeedChunks, raidRuns, measure, FRONT_VERIFY_SEED, FRONT_VERIFY_N, frontSummary } from '../tools/raidtable.mjs';
+import { raidSeedChunks, raidRuns, measure, FRONT_VERIFY_SEED, FRONT_VERIFY_N, frontSummary, frontVerificationTable, FRONT_EXPLORE_SEED } from '../tools/raidtable.mjs';
 
 /* D8 candidate: the old raid table/test remains the legacy control. */
 test('D8: stationary squad, timed enemies advance on a fixed world, no travelling gates', () => {
@@ -116,4 +116,21 @@ test('D8: parallel verification partitions exactly 400 independent seeds, no emp
   assert.equal(frontSummary({n:400,won:340,win:.85,t:[45],bossT:[1],arr:[],left:[]}).inBand,true);
   assert.equal(frontSummary({n:400,won:341,win:.8525,t:[45],bossT:[1],arr:[],left:[]}).inBand,false);
   assert.equal(frontSummary({n:400,won:320,win:.8,t:[45.01],bossT:[1],arr:[],left:[]}).inBand,false);
+});
+
+test('D8: offline candidates require complete, in-band exploration and never mutate the legacy table', () => {
+  const row = { c: 1, k: 1, kind: 'exploratory', seed0: FRONT_EXPLORE_SEED, n: 20,
+    candidate: { wave: 1.2, boss: 1.1, n: 20, won: 16, win: .8, medianSeconds: 39 } };
+  const report = { kind: 'exploratory', seed0: FRONT_EXPLORE_SEED, n: 20, rows: [row] };
+  const cells = [{ c: 1, k: 1 }];
+  const before = JSON.stringify(RAID_TABLE);
+  const table = frontVerificationTable(report, cells);
+  assert.deepEqual(table.rows[1][1].front, { wave: 1.2, boss: 1.1 });
+  assert.equal(JSON.stringify(RAID_TABLE), before);
+  assert.equal(table.rows[1][2], RAID_TABLE.rows[1][2]);
+  assert.throws(() => frontVerificationTable(report, [...cells, { c: 1, k: 2 }]), /missing/);
+  assert.throws(() => frontVerificationTable({ ...report, rows: [row,row] }, cells), /duplicate/);
+  assert.throws(() => frontVerificationTable({ ...report, seed0: FRONT_VERIFY_SEED }, cells), /invalid/);
+  assert.throws(() => frontVerificationTable({ ...report, rows: [{...row, candidate: {...row.candidate, won: 19, win: .95, inBand: true}}] }, cells), /outside target/);
+  assert.throws(() => frontVerificationTable({ ...report, rows: [{...row, candidate: {...row.candidate, medianSeconds: 46}}] }, cells), /outside target/);
 });

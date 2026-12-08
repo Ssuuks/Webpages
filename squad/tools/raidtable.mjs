@@ -81,7 +81,7 @@ export async function calibrateFront(pool, W, c, k, n = 200) {
     const trial = { wave, boss, ...frontSummary(m) }; trials.push(trial); return trial;
   }
   const score = x => Math.abs(x.win - TARGET) + (x.medianSeconds === null ? 1 : Math.max(0, x.medianSeconds - 45, 30 - x.medianSeconds) / 10);
-  const best = () => trials.slice().sort((a,b) => score(a)-score(b))[0];
+  const best = () => trials.slice().sort((a,b) => Number(b.inBand)-Number(a.inBand) || score(a)-score(b))[0];
   await sample(1, 1);
   for (let it = 0; it < 9; it++) {
     const m = await sample((lo + hi) / 2, 1);
@@ -99,6 +99,32 @@ export async function calibrateFront(pool, W, c, k, n = 200) {
   }
   return { c, k, kind: 'exploratory', seed0: FRONT_EXPLORE_SEED, n, candidate: best(), trials };
 }
+// An exploration report is evidence for a candidate, not a runtime balance table.
+export function frontVerificationTable(report, cells, base = RAID_TABLE) {
+  if (!report || report.kind !== 'exploratory' || report.seed0 !== FRONT_EXPLORE_SEED ||
+      !Number.isSafeInteger(report.n) || report.n < 1 || !Array.isArray(report.rows)) throw new Error('invalid exploration report');
+  const byCell = new Map();
+  for (const row of report.rows) {
+    const key = row.c + ':' + row.k;
+    const x = row.candidate;
+    if (byCell.has(key) || row.kind !== 'exploratory' || row.seed0 !== FRONT_EXPLORE_SEED ||
+        row.n !== report.n || !x || x.n !== report.n ||
+        !Number.isFinite(x.wave) || x.wave <= 0 || !Number.isFinite(x.boss) || x.boss <= 0)
+      throw new Error('invalid/duplicate exploration row ' + key);
+    byCell.set(key, x);
+  }
+  const rows = { ...base.rows };
+  for (const {c,k} of cells) {
+    const key = c + ':' + k, x = byCell.get(key);
+    if (!x || !base.rows[c]?.[k]) throw new Error('missing exploration row ' + key);
+    // Recompute eligibility rather than trusting the report's inBand flag.
+    if (!Number.isInteger(x.won) || x.won < 0 || x.won > x.n || x.win !== x.won / x.n ||
+        x.win < BAND[0] || x.win > BAND[1] || !Number.isFinite(x.medianSeconds) ||
+        x.medianSeconds < 30 || x.medianSeconds > 45) throw new Error('exploration outside target ' + key);
+    rows[c] = { ...rows[c], [k]: { ...rows[c][k], front: { wave: x.wave, boss: x.boss } } };
+  }
+  return { ...base, rows };
+}
 function frontCells(cycles, only) {
   if (!Number.isInteger(cycles) || cycles < 1 || cycles > 3) throw new Error('front cycles must be 1..3');
   const cells = [];
@@ -114,6 +140,9 @@ async function main() {
     if (strict && (calibrate || n !== FRONT_VERIFY_N)) throw new Error('--strict requires independent --fixed-front --n 400');
     const only = new Set(String(arg('only', '')).split(',').filter(Boolean));
     const cells = frontCells(cycles, only);
+    const candidatesPath = arg('front-candidates', '');
+    if (process.argv.includes('--front-candidates') && (!candidatesPath || calibrate)) throw new Error('--front-candidates requires --fixed-front and an exploration JSON path');
+    const verificationTable = candidatesPath ? frontVerificationTable(JSON.parse(fs.readFileSync(candidatesPath, 'utf8')), cells) : RAID_TABLE;
     const pool = makePool(Math.min(W, n)), report = [];
     try {
       for (const {c,k} of cells) {
@@ -122,8 +151,11 @@ async function main() {
           report.push(row); console.log(JSON.stringify(row)); continue;
         }
         for (const fixed of [false, true]) {
-          const m = await measure(pool, W, RAID_TABLE, c, k, n, FRONT_VERIFY_SEED, fixed, true);
-          const row = { c, k, fixedFront: fixed, seed0: FRONT_VERIFY_SEED, ...frontSummary(m) };
+          const table = fixed ? verificationTable : RAID_TABLE;
+          const m = await measure(pool, W, table, c, k, n, FRONT_VERIFY_SEED, fixed, true);
+          C.useRaid(table);
+          const row = { c, k, fixedFront: fixed, seed0: FRONT_VERIFY_SEED,
+            ...(fixed ? { tuning: C.raidFrontTuning(c, k) } : {}), ...frontSummary(m) };
           report.push({ ...row, raw: m.raw });
           console.log(JSON.stringify(row));
         }
@@ -133,6 +165,7 @@ async function main() {
     const full = !calibrate && cells.length === 36 && n === FRONT_VERIFY_N;
     const result = { kind: calibrate ? 'exploratory' : n === FRONT_VERIFY_N ? 'independent-seed-comparison' : 'partial-comparison',
       cells: cells.length, n, seed0: calibrate ? FRONT_EXPLORE_SEED : FRONT_VERIFY_SEED, full,
+      candidateSource: candidatesPath ? 'exploration-report (offline only)' : 'runtime',
       passedCells: calibrate ? null : fixed.filter(x => x.inBand).length,
       allSelectedPass: !calibrate && n === FRONT_VERIFY_N && fixed.length === cells.length && fixed.every(x => x.inBand),
       rows: report };
