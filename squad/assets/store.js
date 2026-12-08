@@ -322,6 +322,7 @@ function fixRaid(r) {
   }
   return {
     ...o, c: clampInt(o.c, 1, 1e4), done, rec,
+    ...(Array.isArray(o.drSettled)?{drSettled:[...new Set(o.drSettled.filter(id=>typeof id==='string'&&id.length>0&&id.length<=80))].slice(-64)}:{}),
     coin: (Array.isArray(o.coin) ? o.coin : []).map((x) => Math.floor(num(x))).filter((x) => x > 0).slice(-5),
     woke: Math.max(0, Math.floor(num(o.woke))),
     pend: (Array.isArray(o.pend) ? o.pend : []).filter((x) => x && typeof x === 'object').map((x) => ({ c: clampInt(x.c, 1, 1e4), k: clampInt(x.k, 1, 12) })).slice(0, 24),
@@ -330,7 +331,7 @@ function fixRaid(r) {
 }
 
 /* 방어 시설 · 지면(단계 6): 아는 시설만 · 단계 1~3, fort.scar는 지은 시설만(겹치지 않게), fort.mark는 SCAR_MORE만(중복 없이), 잠든 주민 0 이상 정수 — 더 새 탭이 더한 칸은 그대로 */
-export const FORT_IDS = ['barricade', 'tower', 'lamp', 'bell', 'magazine', 'infirmary'];
+export const FORT_IDS = ['barricade', 'tower', 'lamp', 'bell', 'magazine', 'infirmary','mg_tower','mortar'];
 /* 7-E3: 방어 시설 밖 침식 대상(fort.mark) — 꾸미기 상점 · 의뢰 게시판 · 생활 시설(deco.LIFE id와 같다 — 시험이 본다) */
 export const SCAR_MORE = ['shop', 'quests', 'diner', 'ice', 'works', 'tea', 'spa', 'gift'];
 function fixFort(f) {

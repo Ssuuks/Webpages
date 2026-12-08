@@ -11,14 +11,14 @@ import {
   bpCount, baseB, recruitCost, gearCost, unitCost, promoteCost, buyRecruit, buyGear, hireUnit, promoteUnit, raidReward, raidRecord, winRaid, loseRaid, syncRaid,
 } from './guard.js';
 import {
-  DEF, KITS, KIT, autoCalc, autoOpen, autoWhy, hireOpen, autoCost, hireCost, sideReward, autoDefend, hireDefend, consFix, consCost, raidOpts, payCons,
-  raidTwistInfo, hurtLess, bellBack, facOn, takeNews, trainCost, trainUnit, trainedToday, kitCost, craftKit, equipKit, syncDefense,
+  DEF, KITS, KIT, autoCalc, autoOpen, autoWhy, hireOpen, autoCost, hireCost, sideReward, consFix, consCost, raidOpts, payCons,
+  raidTwistInfo, hurtLess, raidBellReturned, facOn, FAC, getDefenseLayout, getFacilityResultStats, takeNews, trainCost, trainUnit, trainedToday, kitCost, craftKit, equipKit, syncDefense,
 } from './defense.js';
 
 const $ = (id) => document.getElementById(id);
 const REGION = ['모래 고개', '얼음 언덕', '공사장', '버섯 숲', '공장 지대', '놀이공원'];
 const GEAR = { gun: { name: '공용 총', what: (t) => `총 ${t}단계 — 방어전 시작 화력` }, armor: { name: '방탄복', what: (t) => `방탄 ${t}단계 — 잃는 병사 −${Math.round(100 * (1 - 1 / (1 + RAID.armor * t)))}%` } };
-const FAC_NAME = { barricade: '바리케이드', tower: '감시탑', lamp: '조명등', bell: '종탑', magazine: '탄약고', infirmary: '의무실' };
+const FAC_NAME = { barricade: '바리케이드', tower: '감시탑', lamp: '조명등', bell: '종탑', magazine: '탄약고', infirmary: '의무실', mg_tower:'기관총탑', mortar:'박격포' };
 const REC = { p: '완벽(한 명도 안 잃음)', a: '아슬아슬', f: '우두머리 빨리' };
 const fmt = (n) => n.toLocaleString('ko');
 const price = (coin, parts) => [coin ? `${fmt(coin)}코인` : '', parts ? `부품 ${fmt(parts)}` : ''].filter(Boolean).join(' · ');
@@ -33,6 +33,7 @@ export function createRaidView(ctx) {
   let cur = null;         // 지금 시트의 행렬 { c, k, L }
   let last = null;        // 지난 방어전 { c, k } — 결과 화면의 '다시 막기'
   let barracksFrom = 'title';
+  let sideBusy = false;
   let pick = {};          // 고른 소모품 { guard, ammo, flare } — 시트를 새로 열면 비운다
   let returnFocus = '';
   let sheetScroll = 0;
@@ -169,10 +170,13 @@ export function createRaidView(ctx) {
     const units = g.units.map((u) => `${CLASS[u.cls].name} ${u.grade}등급${u.hurt > 0 ? '(쉬는 중)' : ''}`);
     li(ul, units.length ? `병과 조: ${units.join(' · ')}` : '병과 조 없음 — 막사에서 모집해요');
     if (d.deck && d.deck.lead) li(ul, '대장이 함께 나가요(대장 Lv3 고정 — 수비대가 주인공)');
+    const layout=getDefenseLayout(d);
+    if(layout.length)li(ul,'시설: '+layout.map(f=>FAC[f.id].name+' Lv'+f.level+(f.active?'':' (침식)')).join(' · '));
     const ru = box($('rdReward'), '직접 막으면');
     li(ru, `부품 +${rw.parts} · 병과 조 경험치 +${rw.xp}`);
     if (rw.bp && rw.bp !== 'chance') li(ru, `설계도: ${BLUEPRINTS.find((b) => b.id === rw.bp).name}`);
     else if (rw.bp === 'chance') li(ru, `설계도: ${Math.round(100 * GUARD.reward.bpAgain)}% 확률로 새 설계도`);
+    if (rw.bp) li(ru, '설계도는 직접 방어 승리 보상이에요 — 자동·위임 방어에서는 받을 수 없어요.');
     if (rw.woke) li(ru, `행렬에서 ${rw.woke}명을 깨워 주민으로`);
     const open = CLASSES.filter((x) => x.k === r.k && !classOpen(d, x.id));
     if (open.length) li(ru, `새 병과: ${open.map((x) => x.name).join(' · ')}`);
@@ -224,7 +228,7 @@ export function createRaidView(ctx) {
     const cc = consCost(d, calc.cons, B);
     const consPrice = price(cc.coin, cc.parts);
     const directShort = shortfall(d, cc.coin, cc.parts);
-    $('rdGo').disabled = !!directShort;
+    $('rdGo').disabled = sideBusy || !!directShort;
     $('rdGoCost').hidden = !directShort;
     $('rdGoCost').textContent = directShort ? '재화 부족' : '';
     $('rdGoS').textContent = consPrice
@@ -235,7 +239,7 @@ export function createRaidView(ctx) {
     const aCoin = autoCost(d, B) + cc.coin;
     const odds = Math.round(100 * calc.p);
     const autoShort = shortfall(d, aCoin, cc.parts);
-    ab.disabled = !aOpen || !!autoShort;
+    ab.disabled = sideBusy || !aOpen || !!autoShort;
     $('rdAutoOdds').textContent = aOpen ? `막을 확률 ${odds}%` : '잠김';
     $('rdAutoS').textContent = aOpen
       ? `${price(aCoin, cc.parts)}${consPrice ? ' (소모품 포함)' : ''}${autoShort ? ` · ${autoShort} 부족` : ''}`
@@ -249,7 +253,7 @@ export function createRaidView(ctx) {
     const hOpen = hireOpen(d);
     const hCoin = hireCost(d, r.k, B);
     const hireShort = shortfall(d, hCoin);
-    hb.disabled = !hOpen || !!hireShort;
+    hb.disabled = sideBusy || !hOpen || !!hireShort;
     $('rdHireOdds').textContent = hOpen ? '반드시 막음' : '잠김';
     const hw = sideReward(d, r.c, r.k, 'hire', B);
     $('rdHireS').textContent = hOpen
@@ -259,14 +263,27 @@ export function createRaidView(ctx) {
     $('rdHireReward').textContent = hOpen ? `코인 ${fmt(hw.coin)} 돌려받음 · 구조·부품 없음` : '';
   }
   /* 자동 · 위임의 결과(방어전 결과 화면을 같이 쓴다) */
-  function side(how) {
-    const d = D();
+  async function side(how) {
+    if(sideBusy)return;
     const r = cur || due();
     if (!r) { ctx.goTitle(); return; }
-    const res = how === 'auto' ? autoDefend(d, pick) : hireDefend(d);
-    if (!res.ok) { fillSide(r); ctx.sfx.deny(); if (res.why) ctx.toast(res.why, 2200); return; }
+    sideBusy=true;
+    const selected={...pick};
+    $('rdGo').disabled=$('rdAuto').disabled=$('rdHire').disabled=true;
+    let res;
+    try{res=await ctx.settleSideRaid(how,r,selected);}
+    catch(e){console.error(e);res={ok:false,why:'저장을 다시 확인해 주세요'};}
+    finally{sideBusy=false;}
+    if(!res.ok){
+      ctx.sfx.deny();
+      if(!$('scrRaid').hidden){if(res.stale)ctx.goTitle();else fillSide(r);}
+      if(res.why)ctx.toast(res.why,2200);
+      return;
+    }
     pick = {};
-    ctx.save();
+    // The lock owner already saved; never write the result again in the view.
+    if($('scrRaid').hidden)return;
+    const d = D();
     drawGate('rrGate');
     const info = raidInfo(r.c, r.k);
     const ul = box($('rrBody'), res.won ? '받은 것' : '마을');
@@ -297,6 +314,7 @@ export function createRaidView(ctx) {
     ctx.open('result', 'scrRaidRes');
   }
   function go() {
+    if(sideBusy)return;
     const r = cur || due();
     if (!r) { ctx.goTitle(); return; }
     start(r);
@@ -510,7 +528,7 @@ export function createRaidView(ctx) {
       for (const id of res.open) li(ul, `새 병과: ${CLASS[id].name} — 막사에서 모집해요`);
       const recs = Object.keys(res.rec).map((k) => REC[k]);
       if (recs.length) li(ul, `새 기록: ${recs.join(' · ')}`);
-      const back = bellBack(d, s.stats.lost | 0);
+      const back = s.raid.front ? 0 : raidBellReturned(s,d);
       li(ul, `남은 병력 ${s.squad.n}명(나갈 때 ${(run && run.start) || s.squad.n}명)${back ? ` · 종탑 소리에 ${back}명이 돌아왔어요` : ''}`);
     } else {
       const res = loseRaid(d, hurtLess(d));
@@ -523,6 +541,19 @@ export function createRaidView(ctx) {
       li(ul, `${info.name} 행렬은 아직 마을 앞에 있어요 — 다시 막을 수 있어요`);
     }
     $('rrTitle').className = 'raid-title ' + (won ? 'won' : 'lost');
+    const stats=getFacilityResultStats(s);
+    if(stats.length){
+      const h=document.createElement('h3');h.textContent='시설의 전투 기여';el.append(h);
+      const list=document.createElement('ul');list.className='facility-results';el.append(list);
+      for(const f of stats){
+        const items=[];
+        if(f.damage>0)items.push('피해 '+Math.round(f.damage).toLocaleString('ko'));
+        if(f.absorbed>0)items.push('흡수 '+f.absorbed+'명');
+        if(f.returned>0)items.push('복귀 '+f.returned+'명');
+        if(f.activations>0)items.push('작동 '+f.activations+'회');
+        li(list,FAC[f.id].name+' Lv'+f.level+' · '+(items.join(' · ')||'작동 기록 없음')+(f.state==='BROKEN'?' · 파손 (다음 전투 복구)':f.state==='INACTIVE'?' · 침식':''));
+      }
+    }
     $('rrAgain').hidden = won || !due();
     ctx.open('result', 'scrRaidRes');
   }

@@ -7,6 +7,7 @@ import { HEROES, AMMO, LEAD_IDS, MATES } from './roster.js';
 import { heroLvOf, UPGRADES, prog, maxCycle } from './store.js';
 import { BUILDINGS, TOWN_STAGES, townPopInfo, townStageInfo, townDay, townDots, anyDot, nextStage, upgState, rescueOf, rescueTarget, dayPhase } from './town.js';
 import { hurtN } from './guard.js';
+import { getDefenseLayout } from './facilities.js';
 import { campInfo, plazaInfo } from './bond.js';
 import { decoDot, placedOf, slotsOf, PLACES, lifeInfo } from './deco.js';
 import { sendDot } from './send.js';
@@ -303,7 +304,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     const placed = Object.fromEntries(PLACES.filter(id=>slotsOf(d,id)>0).map(id=>[id,placedOf(d,id)]));
     const shops = lifeInfo(d);
     world.update({
-      ti, placed, shops,
+      ti, placed, shops, defenseFacilities: getDefenseLayout(d),
       phase: ph.id,
       alarm: root.classList.contains('alarm'),
       low: d.set.low,

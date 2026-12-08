@@ -1,7 +1,7 @@
 /* 패치 노트(타이틀 아래 '패치 노트' — 반영됐는지 확인용). ver는 sw.js의 VERSION('squad-v' + ver)과 같게 올린다(tests/run.mjs가 본다).
    지난 판의 기록은 남기지 않는다 — 이번 판에 바뀐 것만 */
 export const PATCH = {
-  ver: '2.99.1',
+  ver: '2.100.1',
   date: '2026-12-09',
   groups: [
     { title: '전투 그래픽 리마스터', items: [
