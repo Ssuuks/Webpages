@@ -1,0 +1,102 @@
+name: D8 independent correction evidence (temporary)
+on:
+  pull_request:
+    paths: ['.github/workflows/d8-recheck-1208.yml']
+permissions:
+  contents: read
+jobs:
+  corrected-cell:
+    if: github.head_ref == 'chat/test-d8-recheck-1208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        cell: ['1:4', '1:8', '1:11', '2:2', '2:5', '2:11', '2:12', '3:2', '3:4', '3:5', '3:6']
+    env:
+      CELL: ${{ matrix.cell }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 619de7148ccad87054cf7c03fd140e55d323cf12
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recheck only rejected candidate cells
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD | tee evidence/checkout.txt
+          if [ "$CELL" = "1:8" ]; then
+            printf '%s\n' '{"kind":"exploratory","seed0":889000,"n":200,"rows":[{"c":1,"k":8,"kind":"exploratory","seed0":889000,"n":200,"candidate":{"wave":3,"boss":1,"n":200,"won":164,"win":0.82,"medianSeconds":35.25,"inBand":true}}]}' > evidence/exploration.json
+          elif [ "$CELL" = "3:2" ]; then
+            cp squad/tools/raidfront-exploration-3-2-889000.json evidence/exploration.json
+          else
+            node squad/tools/raidtable.mjs --calibrate-front --n 200 --workers 4 --only "$CELL" --out evidence/exploration.json | tee evidence/explore.log
+          fi
+          # Existing tool validates exploration and independent seed ranges.
+          node squad/tools/raidtable.mjs --fixed-front --n 400 --workers 4 --strict --only "$CELL" --front-candidates evidence/exploration.json --out evidence/verify.json | tee evidence/verify.log
+      - name: Additional untouched holdout on corrected 3:2
+        if: always() && matrix.cell == '3:2'
+        run: |
+          set -euo pipefail
+          cat > squad/tools/_independent-holdout.mjs <<'EOF'
+          import fs from 'node:fs';
+          import {makePool} from './benchlib.mjs';
+          import {frontVerificationTable,measure,frontSummary} from './raidtable.mjs';
+          const t=frontVerificationTable(JSON.parse(fs.readFileSync('evidence/exploration.json','utf8')),[{c:3,k:2}]);
+          const pool=makePool(4);
+          try {
+            const m=await measure(pool,4,t,3,2,400,990000,true,true);
+            const report={seed0:990000,...frontSummary(m),raw:m.raw};
+            fs.writeFileSync('evidence/holdout.json',JSON.stringify(report,null,2));
+            console.log(JSON.stringify({...report,raw:undefined}));
+            if(!report.inBand)process.exitCode=1;
+          }finally{pool.close()}
+          EOF
+          node squad/tools/_independent-holdout.mjs | tee evidence/holdout.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d8-correction-${{ strategy.job-index }}
+          path: evidence
+  missing-legacy:
+    if: github.head_ref == 'chat/test-d8-recheck-1208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 619de7148ccad87054cf7c03fd140e55d323cf12
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Only five remaining legacy comparisons, same 400 seeds
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/checkout.txt
+          cat > squad/tools/_legacy-evidence.mjs <<'EOF'
+          import fs from 'node:fs';
+          import {makePool} from './benchlib.mjs';
+          import {RAID_TABLE} from '../assets/raidtable.js';
+          import {measure,frontSummary} from './raidtable.mjs';
+          const pool=makePool(4),rows=[];
+          try {
+            for(const [c,k] of [[1,1],[1,2],[1,5],[2,7],[3,1]]){
+              const m=await measure(pool,4,RAID_TABLE,c,k,400,777777,false,true);
+              const row={c,k,fixedFront:false,seed0:777777,...frontSummary(m),raw:m.raw};
+              rows.push(row);fs.writeFileSync('evidence/legacy.json',JSON.stringify(rows,null,2));
+              console.log(JSON.stringify({...row,raw:undefined}));
+            }
+          }finally{pool.close()}
+          EOF
+          node squad/tools/_legacy-evidence.mjs | tee evidence/legacy.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d8-missing-legacy
+          path: evidence
