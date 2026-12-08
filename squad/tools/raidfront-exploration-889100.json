@@ -1,0 +1,587 @@
+{
+  "kind": "exploratory",
+  "seed0": 889100,
+  "n": 24,
+  "cells": 36,
+  "engineHead": "52ab20291b18d2d11bd61619d0baf20d1dedd7b9",
+  "bot": "sloppy0.1",
+  "evidence": "Selected exploratory trial summaries, measured with exact source modules in isolated V8; not raw trial records, not independent verification or acceptance. Representative runtime rows replayed at dd752d79ef9e0d98175bd3fc2aa8b4e2387d0a50. All non-representative candidates offline only.",
+  "rows": [
+    {
+      "c": 1,
+      "k": 1,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.23,
+        "boss": 1.1,
+        "n": 24,
+        "won": 20,
+        "win": 0.8333333333333334,
+        "medianSeconds": 39.82,
+        "inBand": true
+      }
+    },
+    {
+      "c": 1,
+      "k": 2,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 2.2,
+        "boss": 1,
+        "n": 24,
+        "won": 20,
+        "win": 0.8333333333333334,
+        "medianSeconds": 38.62,
+        "inBand": true
+      }
+    },
+    {
+      "c": 1,
+      "k": 3,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 2,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 37.75,
+        "inBand": true
+      }
+    },
+    {
+      "c": 1,
+      "k": 4,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.75,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 38.58,
+        "inBand": true
+      }
+    },
+    {
+      "c": 1,
+      "k": 5,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.33,
+        "boss": 1,
+        "n": 24,
+        "won": 20,
+        "win": 0.8333333333333334,
+        "medianSeconds": 36.45,
+        "inBand": true
+      }
+    },
+    {
+      "c": 1,
+      "k": 6,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 2.2,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 36.6,
+        "inBand": true
+      }
+    },
+    {
+      "c": 1,
+      "k": 7,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 0.975,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 36.23,
+        "inBand": true
+      }
+    },
+    {
+      "c": 1,
+      "k": 8,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 3.132,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 35.15,
+        "inBand": true
+      }
+    },
+    {
+      "c": 1,
+      "k": 9,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 2.288,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 37.62,
+        "inBand": true
+      }
+    },
+    {
+      "c": 1,
+      "k": 10,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.538,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 36.72,
+        "inBand": true
+      }
+    },
+    {
+      "c": 1,
+      "k": 11,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.093,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 36.92,
+        "inBand": true
+      }
+    },
+    {
+      "c": 1,
+      "k": 12,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 2.288,
+        "boss": 1,
+        "n": 24,
+        "won": 18,
+        "win": 0.75,
+        "medianSeconds": 42.62,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 1,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.937,
+        "boss": 1,
+        "n": 24,
+        "won": 18,
+        "win": 0.75,
+        "medianSeconds": 41.87,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 2,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.937,
+        "boss": 1,
+        "n": 24,
+        "won": 20,
+        "win": 0.8333333333333334,
+        "medianSeconds": 43.78,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 3,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.45,
+        "boss": 1.15,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 41.58,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 4,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.35,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 40.98,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 5,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.304,
+        "boss": 1,
+        "n": 24,
+        "won": 20,
+        "win": 0.8333333333333334,
+        "medianSeconds": 37.78,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 6,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.6,
+        "boss": 1,
+        "n": 24,
+        "won": 18,
+        "win": 0.75,
+        "medianSeconds": 37.68,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 7,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.19,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 41,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 8,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 2.218,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 40.92,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 9,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 2.897,
+        "boss": 1,
+        "n": 24,
+        "won": 20,
+        "win": 0.8333333333333334,
+        "medianSeconds": 39.28,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 10,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.538,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 42.48,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 11,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.21,
+        "boss": 1,
+        "n": 24,
+        "won": 20,
+        "win": 0.8333333333333334,
+        "medianSeconds": 39.38,
+        "inBand": true
+      }
+    },
+    {
+      "c": 2,
+      "k": 12,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 2.359,
+        "boss": 1,
+        "n": 24,
+        "won": 18,
+        "win": 0.75,
+        "medianSeconds": 44.02,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 1,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.119,
+        "boss": 0.65,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 43.65,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 2,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.65,
+        "boss": 0.55,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 44.22,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 3,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.116,
+        "boss": 1,
+        "n": 24,
+        "won": 18,
+        "win": 0.75,
+        "medianSeconds": 42.57,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 4,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.187,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 43.28,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 5,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.163,
+        "boss": 1.3,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 42.12,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 6,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.257,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 39.22,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 7,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.069,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 41.88,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 8,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.785,
+        "boss": 1.1,
+        "n": 24,
+        "won": 18,
+        "win": 0.75,
+        "medianSeconds": 41.18,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 9,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.538,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 39.58,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 10,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.538,
+        "boss": 1,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 40.68,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 11,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.35,
+        "boss": 1,
+        "n": 24,
+        "won": 20,
+        "win": 0.8333333333333334,
+        "medianSeconds": 43.32,
+        "inBand": true
+      }
+    },
+    {
+      "c": 3,
+      "k": 12,
+      "kind": "exploratory",
+      "seed0": 889100,
+      "n": 24,
+      "candidate": {
+        "wave": 1.735,
+        "boss": 0.7,
+        "n": 24,
+        "won": 19,
+        "win": 0.7916666666666666,
+        "medianSeconds": 43.17,
+        "inBand": true
+      }
+    }
+  ]
+}

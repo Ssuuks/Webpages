@@ -219,3 +219,8 @@ bullet.c(크리티컬) · bullet.r(사거리) · bullet.w(넓게 쏘기로 더�
 | `s.endless.lab` | 원정 · 연구소 갈래 | (그림 없음) |
 | 키트 사건(`emit` `t:` `counter` · `shells` · `paper` · `sale` · `rope` · `song`) | 고개 길 여섯의 대장 | `render.js` 키트 그림 |
 | `bossPat` 사건 · `chronicle.bossBand` | 보스 패턴 · 2회차 L60 밤 방송 | 이름 띠 · 패턴 띠 |
+
+### D8 고정 전선 후보 화면 계약
+
+- `s.raid.front`가 있을 때만 고정 방어전: 수비대 z=0, 앞쪽 적의 z는 감소, `front.spawnZ`는 등장 경계, `front.lineZ`는 마을 방어선. `front.pending`은 미등장 적이므로 그리지 않는다. `progress(s)`는 시간 기준이다.
+- 카메라의 x/z 및 렌즈는 고정, 시설은 world 좌표로 배치한다. 기존 `raid.wall`이 남아 있을 때만 바리케이드, `front.lamp`가 양수일 때 조명등을 표현한다. 포탑 공격 기능은 아직 없다. 복구/기존 방어는 기존 렌더러 경로.
