@@ -1,0 +1,184 @@
+{
+  "id": "B02",
+  "status": "implemented-awaiting-independent-verification",
+  "inputCommit": "a143dc3e9a0bf93f90ffd912468c7f4019d8cfd7",
+  "authoring": "boss-design.mjs",
+  "design": "Original costume pixel-art redesign, exact inherited pose alpha mask. Not image-model art; full indexed raster source sheets.",
+  "dimensions": [
+    432,
+    312
+  ],
+  "cell": [
+    108,
+    104
+  ],
+  "grid": [
+    4,
+    3
+  ],
+  "poseOrder": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "windup",
+    "slam",
+    "roar0",
+    "roar1",
+    "stomp0",
+    "stomp1",
+    "dead",
+    null
+  ],
+  "files": [
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_city-normal-11f-v02.png",
+      "sha": "0f7769ced409067e68e571a991d1a47dc888bc6a",
+      "bytes": 135352,
+      "boss": "boss_city",
+      "variant": "normal"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_city-rage-11f-v02.png",
+      "sha": "15cf4c83d2fbeb32f7db7e2fae2565ab4f576b87",
+      "bytes": 135346,
+      "boss": "boss_city",
+      "variant": "rage"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_forest-normal-11f-v02.png",
+      "sha": "42188dc0982e39d9ca00929851f8113e114de37f",
+      "bytes": 135340,
+      "boss": "boss_forest",
+      "variant": "normal"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_forest-rage-11f-v02.png",
+      "sha": "70e00fe9810ca9ab5c61665d6293297f15ca4ad8",
+      "bytes": 135337,
+      "boss": "boss_forest",
+      "variant": "rage"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_lava-normal-11f-v02.png",
+      "sha": "75f9e7f462adca0063db64d3b48dfaa3b9da6ed0",
+      "bytes": 135295,
+      "boss": "boss_lava",
+      "variant": "normal"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_lava-rage-11f-v02.png",
+      "sha": "a51a33970af695331e4db62f0fca8049e3c9cf15",
+      "bytes": 135298,
+      "boss": "boss_lava",
+      "variant": "rage"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_park-normal-11f-v02.png",
+      "sha": "9c1ec80a8ac13122a43565636ce78e6a0b685f31",
+      "bytes": 135331,
+      "boss": "boss_park",
+      "variant": "normal"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_park-rage-11f-v02.png",
+      "sha": "5abb170c0629eee2b6932315ffd9c04ffae77285",
+      "bytes": 135331,
+      "boss": "boss_park",
+      "variant": "rage"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_snow-normal-11f-v02.png",
+      "sha": "fd9f5320e52a19a2068921365c174f53f4c18499",
+      "bytes": 135319,
+      "boss": "boss_snow",
+      "variant": "normal"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_snow-rage-11f-v02.png",
+      "sha": "2989bcd83ab5a733bf9b4c9f94f549feb2becb5c",
+      "bytes": 135316,
+      "boss": "boss_snow",
+      "variant": "rage"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss-comparison-v02.png",
+      "sha": "8c75df5dbf4ebd6f087b7f30b508f1fa213f7ef9",
+      "bytes": 606953
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss-normal-11f-v02.png",
+      "sha": "2d8b6b3677e35b0099d2b2504f380cffa36b8142",
+      "bytes": 135379,
+      "boss": "boss",
+      "variant": "normal"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss-rage-11f-v02.png",
+      "sha": "f341517c1b7888fc51fd7a36fca118b89d2e6915",
+      "bytes": 135373,
+      "boss": "boss",
+      "variant": "rage"
+    }
+  ],
+  "validation": {
+    "frameCount": 132,
+    "exactAlphaMasks": 132,
+    "nonemptyLOD": 528,
+    "changedPercent": {
+      "boss": [
+        67.52,
+        67.52
+      ],
+      "boss_snow": [
+        82.84,
+        82.84
+      ],
+      "boss_city": [
+        66.43,
+        66.43
+      ],
+      "boss_forest": [
+        72.95,
+        72.95
+      ],
+      "boss_lava": [
+        83.22,
+        82.63
+      ],
+      "boss_park": [
+        81.5,
+        81.5
+      ]
+    },
+    "rageDeltaEWalk0": {
+      "boss": [
+        22.5,
+        21.81
+      ],
+      "boss_snow": [
+        23.57,
+        22.8
+      ],
+      "boss_city": [
+        23.57,
+        22.79
+      ],
+      "boss_forest": [
+        22,
+        21.75
+      ],
+      "boss_lava": [
+        33.75,
+        32.64
+      ],
+      "boss_park": [
+        35.06,
+        34.36
+      ]
+    },
+    "rageSemanticRedViolations": 0,
+    "normalSemanticBlueViolations": 0,
+    "limitations": "Isolated JS/raster checks only; in-browser combat, CI and independent tests pending. Night and parade unchanged."
+  }
+}

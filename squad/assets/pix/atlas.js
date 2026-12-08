@@ -8,6 +8,7 @@
    - 묶음(group): opt.groupOf(시트 이름)이 이름을 주는 시트(지역 그림)는 그 묶음만의 큰 페이지에 굽는다 — evict(묶음)이 그 페이지를 통째로 버려
      오래 안 간 지역 그림을 비운다(createBiomeCache). 묶음이 없는 시트·글자·아이콘은 늘 남는다. */
 import { SHEETS, PAL, OUT, ICONS, ICON_PAL_EXPORT } from './art.js';
+import { BOSS_DIRECT } from './boss-direct.js';
 import { Raster, frameRaster, outline, downscale, silhouette, toRGBA, rgb } from './raster.js';
 
 const PAGE = 1024;
@@ -406,7 +407,33 @@ const DIRECT_SOURCE = {
   "face_puppy": ["------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74------------------------------------------------------------------------------------------------------------b57d74e0b1a3e0b1a3b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d747d4b4d------------------------------------------------------------------------------------------b57d74e0b1a3b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d747d4b4d------------------------------------------------------------------------------------ffd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84a------------------------------------------------------------------------------bb805cd08a12ffd84affd84affd84affd84affd84afff09affd84affd84affd84affd84affd84affd84affd84affd84ad08a12895238------------------------------------------------------------------bb805c7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d895238------------------------------------------------------------bb805ce2ad86bb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805c895238895238------------------------------------------------------------bb805ce2ad86bb805cbb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238895238------------------------------------------------------ffb0ccffb0cce2ad86bb805cbb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238ffb0ccffb0cc------------------------------------------------------bb805ce2ad86bb805cbb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238895238------------------------------------895238bb805ce2ad86------bb805cbb805cbb805cbb805cbb805c895238ffd2aebb805cbb805c895238ffd2aebb805cbb805c895238ffd2aebb805cbb805c895238bb805c895238------e2ad86bb805c895238------------bb805cbb805ce2ad86------bb805cbb805cedb08cbb805c895238edb08cedb08cedb08c895238edb08cedb08cedb08c895238edb08cedb08cedb08c895238edb08cbb805c895238------e2ad86bb805cbb805c------------895238bb805cbb805c------bb805cbb805cffd2ae2b1d2e2b1d2e2b1d2e2b1d2e2b1d2effd2aeffd2aeffd2aeffd2ae2b1d2e2b1d2e2b1d2e2b1d2e2b1d2effd2aebb805c895238------bb805cbb805c895238------------bb805cbb805ce2ad86------bb805cbb805c2b1d2e2b1d2effffffffffff2a80702b1d2effd2aeffd2aeffd2aeffd2ae2b1d2e2a8070ffffffffffff2b1d2e2b1d2ebb805c895238------e2ad86bb805cbb805c------------895238bb805cbb805c------bb805cbb805cffd2ae2a8070ffffffffffff18403a18403affd2aeffd2aeffd2aeffd2ae18403a18403affffffffffff2a8070ffd2aebb805c895238------bb805cbb805c895238------------------bb805cbb805c------bb805cbb805cffd2ae2a80702a80702a807018403a18403affd2aeffd2aeffd2aeffd2ae18403a18403a2a80702a80702a8070ffd2aebb805c895238------bb805cbb805c------------------895238bb805cbb805c------bb805cbb805cffd2ae2a80705ac0a85ac0a8ffffff2a8070ffd2aeffd2aeffd2aeffd2ae2a8070ffffff5ac0a85ac0a82a8070ffd2aebb805c895238------bb805cbb805c895238------------bb805cbb805c------------bb805c895238ff8fa8ffd2ae5ac0a85ac0a85ac0a8ffd2aeffd2aeffd2aeffd2aeffd2aeffd2ae5ac0a85ac0a85ac0a8ffd2aeff8fa8895238895238------------bb805cbb805c------------895238bb805c------------bb805cbb805c895238ff8fa8ffd2aeff8fa8ffd2aeffd2aeffd2aeffd2aeffd2aeffd2aeffd2aeffd2aeff8fa8ffd2aeff8fa8895238bb805c895238------------bb805c895238------------------bb805cbb805c------bb805cbb805cbb805c895238edb08cffd2aeffd2aeffd2ae9e4a6effd2aeffd2ae9e4a6effd2aeffd2aeffd2aeedb08c895238bb805cbb805c895238------bb805cbb805c------------------------------895238------bb805cbb805cbb805cbb805c895238edb08cffd2aeffd2aeffd2ae9e4a6e9e4a6effd2aeffd2aeffd2aeedb08c895238bb805cbb805cbb805c895238------895238------------------------------------------------------895238bb805cbb805cbb805c895238895238edb08cffd2aeffd2aeffd2aeffd2aeedb08c895238895238bb805cbb805cbb805c895238------------------------------------------------------------------------------895238895238895238------------------edb08cedb08cedb08cedb08c------------------895238895238895238------------------------------------------------------------------------------7a5ac87a5ac87a5ac8fff6e0fff6e0fff6e0fff6e0ffd2aeffd2aeffd2aeffd2aeffd2aefff6e0fff6e0fff6e0fff6e07a5ac87a5ac87a5ac8------------------------------------------------------7a5ac87a5ac87a5ac8fff6e0fff6e0fff6e0fff6e0fff6e0fff6e0fff6e0ffd84affd84affd84affd84afff6e0fff6e0fff6e0fff6e0fff6e0fff6e07a5ac87a5ac87a5ac8------------------------------------7a5ac87a5ac87a5ac87a5ac8fff6e0fff6e0fff6e0fff6e0fff6e0fff6e0ffd84affd84afff09afff09affd84affd84afff6e0fff6e0fff6e0fff6e0fff6e07a5ac87a5ac87a5ac87a5ac8------------------------7a5ac87a5ac87a5ac87a5ac88fd3fffff6e0fff6e0fff6e0fff6e0fff6e0fff6e0ffd84affd84ad08a12ffd84affd84afff6e0fff6e0fff6e0fff6e0fff6e0fff6e09ae08a7a5ac87a5ac87a5ac87a5ac8------------7a5ac87a5ac87a5ac87a5ac87a5ac8ffb0ccfff6e0fff6e0fff6e0fff6e0fff6e0fff6e0fff6e0ffd84affd84affd84affd84afff6e0fff6e0fff6e0fff6e0fff6e0fff6e08fd3ff7a5ac87a5ac87a5ac87a5ac8------","------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74------------------------------------------------------------------------------------------------------------b57d74e0b1a3e0b1a3b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d747d4b4d------------------------------------------------------------------------------------------b57d74e0b1a3b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d74b57d747d4b4d------------------------------------------------------------------------------------ffd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84affd84a------------------------------------------------------------------------------bb805cd08a12ffd84affd84affd84affd84affd84afff09affd84affd84affd84affd84affd84affd84affd84affd84ad08a12895238------------------------------------------------------------------bb805c7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d7d4b4d895238------------------------------------------------------------bb805ce2ad86bb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805cbb805c895238895238------------------------------------------------------------bb805ce2ad86bb805cbb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238895238------------------------------------------------------ffb0ccffb0cce2ad86bb805cbb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238ffb0ccffb0cc------------------------------------------------------bb805ce2ad86bb805cbb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238bb805cbb805cbb805c895238895238------------------------------------895238bb805ce2ad86------bb805cbb805cbb805cbb805cbb805c895238ffd2aebb805cbb805c895238ffd2aebb805cbb805c895238ffd2aebb805cbb805c895238bb805c895238------e2ad86bb805c895238------------bb805cbb805ce2ad86------bb805cbb805cedb08cbb805c895238edb08cedb08cedb08c895238edb08cedb08cedb08c895238edb08cedb08cedb08c895238edb08cbb805c895238------e2ad86bb805cbb805c------------895238bb805cbb805c------bb805cbb805cffd2ae2b1d2e2b1d2e2b1d2e2b1d2e2b1d2effd2aeffd2aeffd2aeffd2ae2b1d2e2b1d2e2b1d2e2b1d2e2b1d2effd2aebb805c895238------bb805cbb805c895238------------bb805cbb805ce2ad86------bb805cbb805c2b1d2e2b1d2effffffffffff2a80702b1d2effd2aeffd2aeffd2aeffd2ae2b1d2e2a8070ffffffffffff2b1d2e2b1d2ebb805c895238------e2ad86bb805cbb805c------------895238bb805cbb805c------bb805cbb805cffd2ae2a8070ffffffffffff18403a18403affd2aeffd2aeffd2aeffd2ae18403a18403affffffffffff2a8070ffd2aebb805c895238------bb805cbb805c895238------------------bb805cbb805c------bb805cbb805cffd2ae2a80702a80702a807018403a18403affd2aeffd2aeffd2aeffd2ae18403a18403a2a80702a80702a8070ffd2aebb805c895238------bb805cbb805c------------------895238bb805cbb805c------bb805cbb805cffd2ae2a80705ac0a85ac0a8ffffff2a8070ffd2aeffd2aeffd2aeffd2ae2a8070ffffff5ac0a85ac0a82a8070ffd2aebb805c895238------bb805cbb805c895238------------bb805cbb805c------------bb805c895238ff8fa8ffd2ae5ac0a85ac0a85ac0a8ffd2aeffd2aeffd2aeffd2aeffd2aeffd2ae5ac0a85ac0a85ac0a8ffd2aeff8fa8895238895238------------bb805cbb805c------------895238bb805c------------bb805cbb805c895238ff8fa8ffd2aeff8fa8ffd2aeffd2aeffd2aeffd2aeffd2aeffd2aeffd2aeffd2aeff8fa8ffd2aeff8fa8895238bb805c895238------------bb805c895238------------------bb805cbb805c------bb805cbb805cbb805c895238edb08cffd2aeffd2aeffd2ae7a2e4a7a2e4a7a2e4a7a2e4affd2aeffd2aeffd2aeedb08c895238bb805cbb805c895238------bb805cbb805c------------------------------895238------bb805cbb805cbb805cbb805c895238edb08cffd2aeffd2ae7a2e4aff8fa8ff8fa87a2e4affd2aeffd2aeedb08c895238bb805cbb805cbb805c895238------895238------------------------------------------------------895238bb805cbb805cbb805c895238895238edb08cffd2ae7a2e4a7a2e4affd2aeedb08c895238895238bb805cbb805cbb805c895238------------------------------------------------------------------------------895238895238895238------------------edb08cedb08cedb08cedb08c------------------895238895238895238------------------------------------------------------------------------------7a5ac87a5ac87a5ac8fff6e0fff6e0fff6e0fff6e0ffd2aeffd2aeffd2aeffd2aeffd2aefff6e0fff6e0fff6e0fff6e07a5ac87a5ac87a5ac8------------------------------------------------------7a5ac87a5ac87a5ac8fff6e0fff6e0fff6e0fff6e0fff6e0fff6e0fff6e0ffd84affd84affd84affd84afff6e0fff6e0fff6e0fff6e0fff6e0fff6e07a5ac87a5ac87a5ac8------------------------------------7a5ac87a5ac87a5ac87a5ac8fff6e0fff6e0fff6e0fff6e0fff6e0fff6e0ffd84affd84afff09afff09affd84affd84afff6e0fff6e0fff6e0fff6e0fff6e07a5ac87a5ac87a5ac87a5ac8------------------------7a5ac87a5ac87a5ac87a5ac88fd3fffff6e0fff6e0fff6e0fff6e0fff6e0fff6e0ffd84affd84ad08a12ffd84affd84afff6e0fff6e0fff6e0fff6e0fff6e0fff6e09ae08a7a5ac87a5ac87a5ac87a5ac8------------7a5ac87a5ac87a5ac87a5ac87a5ac8ffb0ccfff6e0fff6e0fff6e0fff6e0fff6e0fff6e0fff6e0ffd84affd84affd84affd84afff6e0fff6e0fff6e0fff6e0fff6e0fff6e08fd3ff7a5ac87a5ac87a5ac87a5ac8------"]
 };
 
-function sourceRaster(name, i, base, pal, variantPal) {
+/* Exact B02 v02 source PNG pixels (A41-A46 pose masks) before the existing outline/LOD/flash bake.
+   Special night/parade looks retain their own palette/animation contracts. */
+export function directBossRaster(name, i, variant = '') {
+  const source = BOSS_DIRECT[name]?.[variant === '' ? 'normal' : variant];
+  if (!source) return null;
+  const encoded = source.frames[i];
+  if (!encoded) throw new Error('missing direct boss frame: ' + name + ':' + variant + ':' + i);
+  const raw = atob(encoded), R = new Raster(108, 104);
+  let p = 0;
+  for (let j = 0; j < raw.length; j += 2) {
+    const n = raw.charCodeAt(j), index = raw.charCodeAt(j + 1);
+    if (!n || index >= source.palette.length || p + n > R.a.length) throw new Error('bad direct boss run');
+    R.a.fill(source.palette[index], p, p + n);
+    p += n;
+  }
+  if (p !== R.a.length) throw new Error('incomplete direct boss frame');
+  return R;
+}
+
+export function sourceRaster(name, i, base, pal, variantPal, variant = '') {
+  const boss = directBossRaster(name, i, variant);
+  if (boss) {
+    if (boss.w !== base.w || boss.h !== base.h || boss.a.some((c, j) => !!c !== !!base.a[j])) {
+      throw new Error('direct boss geometry mismatch: ' + name + ':' + i);
+    }
+    return boss;
+  }
   const raw = DIRECT_SOURCE[name]?.[i];
   if (!raw || raw.length !== base.w * base.h * 6) return base;
   const R = new Raster(base.w, base.h);
@@ -431,6 +458,27 @@ function sourceRaster(name, i, base, pal, variantPal) {
   return R;
 }
 
+
+/* Four special-unit icons use already adopted front-facing rescue sprites.
+   Same 9x9 logical cell and existing one-pixel outline as the legacy icons. */
+export function combatIconRaster(name) {
+  const key = ['medic', 'sniper', 'rocket', 'flame'].includes(name) ? 'captive_' + name : '';
+  if (key) {
+    const raw = DIRECT_SOURCE[key]?.[0];
+    if (raw?.length === 12 * 13 * 6) {
+      const R = new Raster(9, 9);
+      for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) {
+        const sx = Math.floor((x + 0.5) * 12 / 9);
+        const sy = Math.floor((y + 0.5) * 10 / 9);
+        const j = (sy * 12 + sx) * 6;
+        const c = raw.slice(j, j + 6);
+        if (c !== '------') R.a[y * 9 + x] = '#' + c;
+      }
+      return outline(R, OUT);
+    }
+  }
+  return outline(frameRaster(ICONS[name] || ICONS.star, ICON_PAL_EXPORT), OUT);
+}
 
 /* 래스터를 RGBA 버퍼(폭 stride)의 (x, y)에 그대로 쓴다 */
 function writeRGBA(data, stride, R, x, y) {
@@ -570,7 +618,7 @@ export function createAtlas(opt = {}) {
     for (const [vn, vp, vo] of variants) {
       const list = [];
       for (let i = 0; i < sh.frames.length; i++) {
-        const base = sourceRaster(name, i, frameRaster(sh.frames[i], vp), pal, vp);
+        const base = sourceRaster(name, i, frameRaster(sh.frames[i], vp), pal, vp, vn);
         const per = [];
         for (const k of lods) {
           let R = k >= 1 ? base : downscale(base, k, detail);
@@ -642,7 +690,7 @@ export function createAtlas(opt = {}) {
     return r;
   }
   function icon(name) {
-    return rasterRec('icon:' + name, () => outline(frameRaster(ICONS[name], ICON_PAL_EXPORT), OUT));
+    return rasterRec('icon:' + name, () => combatIconRaster(name));
   }
 
   /* 쉬는 틈에 나머지 굽기: 시트 이름 또는 함수(작은 일) 목록. 한 번에 쉬는 시간만큼(4~40ms, 기본 8ms) */

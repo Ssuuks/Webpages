@@ -7,13 +7,13 @@ import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './
 import { gateAlts } from './insight.js';
 import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, ICON_PAL_EXPORT, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_CROWN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
 import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
-import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas } from './pix/atlas.js';
+import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas, sourceRaster, combatIconRaster } from './pix/atlas.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
 import { createGround } from './pix/ground.js';
 import { frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
-import { RAID_BACKDROP, RAID_GATES, raidGateTile } from './settlementart.js';
+import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
 
 /* 화면 배치: 분대는 화면 높이 70%, 영웅은 그 바로 뒤(78% 안 — 엄지가 쉬는 아래쪽 버튼·안내는 비운다).
    카메라는 분대 24m 뒤(망원) — 분대를 아래에 두고 앞을 멀리·크게 본다(390×844에서 40m 앞 게이트 폭 25px), 분대 자리의 도트 크기는 그대로.
@@ -672,6 +672,35 @@ export function createRenderer(cvs) {
 
   /* 굽기는 모두 쉬는 틈에(부팅 중 긴 작업 없이). 글자·아이콘(닫힌 집합)을 먼저, 그다음 자주 쓰는 시트, 나머지.
      준비(ready)가 끝난 뒤에는 그리는 중에 아틀라스에 굽는 일이 없다(T1·T7). */
+  // Reuse the existing painted front portraits (same 3x3 order as settlementart).
+  // Downsample once to the established 32x32 face cell, including the 1px border.
+  // No new image requests in a battle frame, no changes to the simulation.
+  const paintedFaces = new Map();
+  const portraitReady = new Promise((resolve) => {
+    if (typeof Image !== 'function') { resolve(false); return; }
+    const image = new Image();
+    image.onload = () => {
+      try {
+        const ids = ['mungchi', 'bori', 'nabi', 'fox', 'penguin', 'cat', 'sprite', 'newt', 'puppy'];
+        if (image.naturalWidth !== 576 || image.naturalHeight !== 576) { resolve(false); return; }
+        ids.forEach((id, slot) => {
+          const c = mkCanvas(32, 32), g = c.getContext('2d');
+          g.fillStyle = OUT; g.fillRect(0, 0, 32, 32);
+          g.imageSmoothingEnabled = true;
+          g.imageSmoothingQuality = 'high';
+          g.drawImage(image, (slot % 3) * 192, Math.floor(slot / 3) * 192, 192, 192, 1, 1, 30, 30);
+          paintedFaces.set(id, { img: c, sx: 0, sy: 0, w: 32, h: 32 });
+        });
+        dirty = true;
+        resolve(true);
+      } catch { paintedFaces.clear(); resolve(false); }
+    };
+    image.onerror = () => resolve(false);
+    image.src = PORTRAITS_SRC;
+  });
+  function faceRecord(id, art, frame = 0) {
+    return paintedFaces.get(id) || atlas.get(art.portrait, frame);
+  }
   let readyResolve;
   const ready = new Promise((r) => { readyResolve = r; });
   {
@@ -682,7 +711,7 @@ export function createRenderer(cvs) {
       ...first,
       ...Object.keys(SHEETS).filter((n) => !first.includes(n) && !BIOME_ONLY.has(n)),
     ];
-    atlas.bakeIdle(tasks, () => { readyResolve(true); idleAfterReady(); });
+    atlas.bakeIdle(tasks, () => { portraitReady.then(() => { readyResolve(true); idleAfterReady(); }); });
   }
   ensureJua();
   /* 지역 시트(좀비 옷·보스·길가 소품)는 그 지역에 가기 전에 쉬는 틈에 굽는다(부팅 때 여섯 보스를 다 굽지 않게 — 보스 하나 ≈ 0.75M px).
@@ -3484,7 +3513,7 @@ export function createRenderer(cvs) {
       if (age >= D) { supportAt.delete(id); continue; }
       const art = HERO_ART[id];
       if (!art || !atlas.has(art.portrait) || age < 0 || i >= 3) continue;
-      const r = atlas.get(art.portrait, 0);
+      const r = faceRecord(id, art, 0);
       const y = band().y0 + band().hh + 3 + i++ * (size + gap + 4);
       const x = 4;
       ctx.globalAlpha = Math.min(1, (D - age) / 0.16);
@@ -4667,7 +4696,7 @@ export function createRenderer(cvs) {
       const xx = ((i * 53 + time * 420) % (BW + 60)) - 30;
       ctx.fillRect(Math.round(xx) + slide, yy, 14 + (i % 3) * 8, 1);
     }
-    const fr = atlas.get(art.portrait, SHEETS[art.portrait].frames.length > 1 ? 1 : 0);   // 얼굴 [0 미소, 1 외침]
+    const fr = faceRecord(cut.id, art, SHEETS[art.portrait].frames.length > 1 ? 1 : 0);   // painted face, legacy expression fallback
     const sc = Math.max(1, Math.min(BW >= 170 ? 3 : 2, Math.floor((hh - 4) / fr.h)));
     const px = slide + 6, py = y0 + Math.round((hh - fr.h * sc) / 2);
     ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, px, py, fr.w * sc, fr.h * sc);
@@ -5057,7 +5086,17 @@ export function createRenderer(cvs) {
     const art = HERO_ART[id] || HERO_ART.mungchi;
     const sh = SHEETS[art.portrait];
     const pal = typeof sh.pal === 'string' ? PAL[sh.pal] : sh.pal;
-    return rasterCanvas(outline(frameRaster(sh.frames[0], pal), OUT), Math.max(1, scale | 0));
+    const n = Math.max(1, scale | 0);
+    const c = rasterCanvas(outline(sourceRaster(art.portrait, 0, frameRaster(sh.frames[0], pal), pal, pal), OUT), n);
+    const paint = () => {
+      const fr = paintedFaces.get(id);
+      if (!fr) return;
+      const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+      g.imageSmoothingEnabled = false;
+      g.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, 0, 0, c.width, c.height);
+    };
+    if (paintedFaces.has(id)) paint(); else portraitReady.then(paint);
+    return c;
   }
   /* 구형 API는 유지하되 동료 id는 인간 얼굴을 반환한다. 옛 알 그림만 호환용. */
   function petFace(id, scale = 3) {
@@ -5066,8 +5105,7 @@ export function createRenderer(cvs) {
     return rasterCanvas(outline(frameRaster(sh.frames[0], sh.pal), OUT), Math.max(1, scale | 0));
   }
   function icon(name, scale = 2) {
-    const rows = ICONS[name] || ICONS.star;
-    return rasterCanvas(outline(frameRaster(rows, ICON_PAL_EXPORT), OUT), Math.max(1, scale | 0));
+    return rasterCanvas(combatIconRaster(name), Math.max(1, scale | 0));
   }
   /* 예전 API 호환: 효과 직접 띄우기 */
   function burstCompat(x, y, z, n, color) { burst(x, y, z, n, color || '#FFFFFF'); }
