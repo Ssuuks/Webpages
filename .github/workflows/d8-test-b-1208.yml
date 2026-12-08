@@ -15,42 +15,10 @@ jobs:
       max-parallel: 18
       matrix:
         include:
-          - cell: '1:4'
-            mode: correct
-          - cell: '1:11'
-            mode: correct
-          - cell: '2:2'
-            mode: correct
-          - cell: '2:5'
-            mode: correct
-          - cell: '2:11'
-            mode: correct
-          - cell: '2:12'
-            mode: correct
-          - cell: '3:4'
-            mode: correct
-          - cell: '3:5'
-            mode: correct
-          - cell: '3:6'
-            mode: correct
           - cell: '1:8'
-            mode: formal
-          - cell: '3:2'
-            mode: formal
-          - cell: '3:2'
-            mode: extra
-          - cell: '1:1'
-            mode: legacy
-          - cell: '1:2'
-            mode: legacy
-          - cell: '1:5'
-            mode: legacy
-          - cell: '2:7'
-            mode: legacy
-          - cell: '3:1'
-            mode: legacy
-          - cell: '3:2'
-            mode: legacy
+            mode: retry
+          - cell: '3:5'
+            mode: retry
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,7 +60,7 @@ jobs:
               save('legacy.json',{c,k,fixedFront:false,seed0:FRONT_VERIFY_SEED,...await run(RAID_TABLE,FRONT_VERIFY_N,FRONT_VERIFY_SEED,false)});
             } else {
               let candidateReport;
-              if(cell==='1:8'){
+              if(cell==='1:8'&&mode!=='retry'){
                 candidateReport=report({wave:3,boss:1,n:N,won:164,win:0.82,medianSeconds:35.25,inBand:true});
                 candidateReport.evidence='Engine V8 N200 selected candidate; no duplicate exploration; original evidence PR #117 comment 7505421113';
               } else if(cell==='3:2'){
@@ -112,7 +80,7 @@ jobs:
                 const score=x=>Math.abs(x.win-TARGET);
                 const best=()=>trials.filter(x=>x.inBand).sort((a,b)=>score(a)-score(b))[0];
                 // Nearby candidates first, using only exploration outcomes to guide later trials.
-                let wave=old.wave*(1+initialDirection*0.03), boss=old.boss, low=null, high=null;
+                let wave=cell==='1:8'?3.066:1.177, boss=old.boss, low=cell==='1:8'?3.0:1.168, high=cell==='1:8'?3.132:1.198;
                 for(let i=0;i<7;i++){
                   const x=await sample(wave,boss);
                   if(x.inBand&&score(x)<=0.02)break;
@@ -140,6 +108,11 @@ jobs:
                 const row={c,k,fixedFront:true,seed0:seed,tuning:t.rows[c][k].front,...await run(t,FRONT_VERIFY_N,seed,true)};
                 save('verification.json',row);
                 if(!row.inBand)process.exitCode=1;
+                else if(mode==='retry'){
+                  const extra={c,k,fixedFront:true,seed0:990000,tuning:t.rows[c][k].front,...await run(t,FRONT_VERIFY_N,990000,true)};
+                  save('extra-verification.json',extra);
+                  if(!extra.inBand)process.exitCode=1;
+                }
               }
             }
           } finally {pool.close();}
