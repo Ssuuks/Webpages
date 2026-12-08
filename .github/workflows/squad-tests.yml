@@ -64,6 +64,29 @@ jobs:
           node-version: 22
       - name: ${{ matrix.test }} 테스트
         run: node --test squad/tests/${{ matrix.test }}.mjs
+      # These regressions are introduced by separate engine PRs. Reuse the
+      # existing guard runner/check; do not require files on older branches.
+      - name: Additional engine regressions (when present)
+        if: ${{ matrix.test == 'guard' && !cancelled() }}
+        shell: bash
+        run: |
+          failed=0
+          for test in economy recovery raidfront; do
+            file="squad/tests/$test.mjs"
+            if [[ -f "$file" ]]; then
+              echo "::group::$file"
+              if node --test "$file"; then
+                echo "- $file: PASS" >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "- $file: FAIL" >> "$GITHUB_STEP_SUMMARY"
+                failed=1
+              fi
+              echo "::endgroup::"
+            else
+              echo "- $file: not present at checkout (not applicable, not PASS)" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          exit "$failed"
   town-flow:
     if: ${{ github.event_name != 'workflow_dispatch' || (!inputs.full && (inputs.scope == 'standard' || inputs.scope == 'browser')) }}
     runs-on: ubuntu-latest
