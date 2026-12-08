@@ -3527,7 +3527,97 @@ export function newRaid(opt = {}) {
   if (best.engineer) s.raid.wall = Math.max(2, Math.round(n * RAID.wall * best.engineer));
   const wl = clamp(Math.floor(Number(opt.wall)) || 0, 0, 3);
   if (wl) s.raid.wall += Math.max(2, Math.round(n * F.wall * wl));
+  if (opt.fixedFront === true && !s.raid.fix) initRaidFront(s, lamp, lv);
   return s;
+}
+
+/* D8: opt-in candidate, stationary world. The legacy raid table remains a
+   comparison baseline, not a measured fixed-front difficulty table. */
+export const RAID_FRONT = Object.freeze({ spawnZ: 36, lineZ: -2 });
+// D8: all 36 independently verified candidates (Test B, #117 comment 7506558825).
+// Separate from RAID_TABLE: legacy raid/automatic defense must not inherit these.
+const RAID_FRONT_TUNE = Object.freeze({
+  '1:1': Object.freeze({ wave: 1.23, boss: 1.1 }),
+  '1:2': Object.freeze({ wave: 2.2, boss: 1 }),
+  '1:3': Object.freeze({ wave: 2, boss: 1 }),
+  '1:4': Object.freeze({ wave: 1.487, boss: 1 }),
+  '1:5': Object.freeze({ wave: 1.33, boss: 1 }),
+  '1:6': Object.freeze({ wave: 2.2, boss: 1 }),
+  '1:7': Object.freeze({ wave: 0.975, boss: 1 }),
+  '1:8': Object.freeze({ wave: 3.05, boss: 1 }),
+  '1:9': Object.freeze({ wave: 2.288, boss: 1 }),
+  '1:10': Object.freeze({ wave: 1.538, boss: 1 }),
+  '1:11': Object.freeze({ wave: 1.104, boss: 1 }),
+  '1:12': Object.freeze({ wave: 2.288, boss: 1 }),
+  '2:1': Object.freeze({ wave: 1.937, boss: 1 }),
+  '2:2': Object.freeze({ wave: 1.945, boss: 1 }),
+  '2:3': Object.freeze({ wave: 1.45, boss: 1.15 }),
+  '2:4': Object.freeze({ wave: 1.35, boss: 1 }),
+  '2:5': Object.freeze({ wave: 1.276, boss: 1 }),
+  '2:6': Object.freeze({ wave: 1.6, boss: 1 }),
+  '2:7': Object.freeze({ wave: 1.19, boss: 1 }),
+  '2:8': Object.freeze({ wave: 2.218, boss: 1 }),
+  '2:9': Object.freeze({ wave: 2.897, boss: 1 }),
+  '2:10': Object.freeze({ wave: 1.538, boss: 1 }),
+  '2:11': Object.freeze({ wave: 1.246, boss: 1 }),
+  '2:12': Object.freeze({ wave: 2.388, boss: 1 }),
+  '3:1': Object.freeze({ wave: 1.119, boss: 0.65 }),
+  '3:2': Object.freeze({ wave: 1.672, boss: 0.38 }),
+  '3:3': Object.freeze({ wave: 1.116, boss: 1 }),
+  '3:4': Object.freeze({ wave: 1.122, boss: 1 }),
+  '3:5': Object.freeze({ wave: 1.177, boss: 1.3 }),
+  '3:6': Object.freeze({ wave: 1.321, boss: 1 }),
+  '3:7': Object.freeze({ wave: 1.069, boss: 1 }),
+  '3:8': Object.freeze({ wave: 1.785, boss: 1.1 }),
+  '3:9': Object.freeze({ wave: 1.538, boss: 1 }),
+  '3:10': Object.freeze({ wave: 1.538, boss: 1 }),
+  '3:11': Object.freeze({ wave: 1.35, boss: 1 }),
+  '3:12': Object.freeze({ wave: 1.735, boss: 0.7 }),
+});
+export function raidFrontTuning(c, k) {
+  const key = Math.max(1, Math.floor(c) || 1) + ':' + raidK(k);
+  // Offline raidtable.mjs can supply a candidate via the existing useRaid hook.
+  const override = raidRow(c, k).front;
+  if (override && Number.isFinite(override.wave) && override.wave > 0 &&
+      Number.isFinite(override.boss) && override.boss > 0) return { wave: override.wave, boss: override.boss };
+  return { ...(RAID_FRONT_TUNE[key] || { wave: 1, boss: 1 }) };
+}
+function initRaidFront(s, lamp, lv) {
+  const first = Math.min(...lv.foes.map(f => f.z)), last = Math.max(...lv.foes.map(f => f.z));
+  const bossAt = s.arenaZ / s.speed;
+  // Provisional stationary-wave budget, independent of the player's current upgrades.
+  // Preserve the lamp/flare reductions and the old wave composition, not the runner HP budget.
+  const ref = raidRow(s.raid.c, s.raid.k), refD = dps(ref.n, 0, ref.gun);
+  const raw = lv.foes.reduce((n, f) => n + f.hp, 0);
+  const p = Math.min(1, Math.max(0, (ref.n - 10) / 161));
+  const tune = raidFrontTuning(s.raid.c, s.raid.k);
+  const scale = refD * (12 + 18 * p) / Math.max(1, raw) * tune.wave;
+  s.bossHp = Math.max(30, Math.round(s.bossHp * refD * (6 + 2 * p) / lv.bossHp * tune.boss));
+  s.bossRef = ref.n;
+  const pending = s.foes.map((f) => {
+    const at = 0.5 + (f.z - first) / Math.max(1, last - first) * (bossAt - 11);
+    const hp = Math.max(1, Math.round(f.hp * scale));
+    const foe = { ...f, hp, max: hp, z: RAID_FRONT.spawnZ, awake: true, spd: f.kind === 'spit' ? 4 : f.spd + 2 };
+    // Gate thieves have no gate to steal from; retain the enemy as a normal advancing grunt.
+    if (foe.elite === 'thief') { delete foe.elite; delete foe.row; delete foe.ci; foe.spd = FOE_BASE.grunt.spd + 2; }
+    return { at, foe };
+  }).sort((a, b) => a.at - b.at || a.foe.id - b.foe.id);
+  s.raid.front = { pending, bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ, lineZ: RAID_FRONT.lineZ, lamp };
+  s.squad.z = 0;
+  s.squad.vz = 0;
+  s.stopZ = 0;
+  // No travelling gates or road traps. Candidate difficulty requires independent calibration.
+  s.rows = []; s.foes = []; s.props = []; s.saws = []; s.marks = [];
+  delete s.mines; delete s.flames; delete s.rocks; delete s.winds;
+}
+function advanceRaidFront(s) {
+  const front = s.raid.front;
+  s.squad.vz = 0;
+  if (s.phase !== 'run') return;
+  while (front.pending.length && front.pending[0].at <= s.t) {
+    s.foes.push(front.pending.shift().foe);
+  }
+  if (s.t >= front.bossAt && !front.pending.length) enterArena(s);
 }
 
 /* 판 중간 저장: 상태는 평범한 JSON이라 그대로 복제한다(이번 틱 이벤트만 비운다) */
@@ -3573,6 +3663,13 @@ export function restore(o) {
     o.raid.armor = clamp(Math.floor(o.raid.armor), 0, RAID.gunMax);
     o.raid.wall = Math.max(0, Math.floor(o.raid.wall));
     if (o.raid.fix) o.raid.fix = 1; else delete o.raid.fix;
+    if (o.raid.front !== undefined) {
+      const f = o.raid.front;
+      if (o.raid.fix || !f || !Array.isArray(f.pending) || !Number.isFinite(f.bossAt) || f.bossAt <= 0 ||
+          f.lineZ !== RAID_FRONT.lineZ || f.spawnZ !== RAID_FRONT.spawnZ || q.z !== 0 || q.vz !== 0 ||
+          f.pending.some((p) => !p || !Number.isFinite(p.at) || p.at < 0 || !p.foe ||
+            !Number.isFinite(p.foe.id) || !Number.isFinite(p.foe.z) || !Number.isFinite(p.foe.hp))) return null;
+    }
     o.mode = 'raid';
   }
   if (o.learn !== undefined) { const l = learnList(Array.isArray(o.learn) ? o.learn : null); if (l) o.learn = l; else delete o.learn; }   // 72절: 아는 것(모르는 id는 버리고, 다 알면 필드가 없다)
@@ -4006,8 +4103,9 @@ export function step(s, input) {
       if (q.x > hi) { if (c < 2 && ladderUse(s, q.vx > 0.5)) q.x = LANE_X[c] + hitHalf(R) + 0.15; else { q.x = hi; if (q.vx > 0) q.vx = 0; } }
     }
   }
-  /* 전진 */
-  if (s.phase === 'run') {
+  /* 전진 — D8 직접 방어전은 시간에 따라 적만 전진한다. */
+  if (s.raid?.front) advanceRaidFront(s);
+  else if (s.phase === 'run') {
     const zPrev = q.z;
     q.vz = runV(s);
     q.z += q.vz * DT;
@@ -4127,7 +4225,7 @@ function enterArena(s) {
     if (h.charge >= 1 && h.act <= 0) emit(s, { t: 'heroReady', id: h.id });
   }
   // 남은 잡몹은 정리한다(경기장에서는 보스에게 집중)
-  for (const f of s.foes) if (f.alive && f.z > s.stopZ + 4) f.alive = false;
+  if (!s.raid?.front) for (const f of s.foes) if (f.alive && f.z > s.stopZ + 4) f.alive = false;
   emit(s, { t: 'boss' });
 }
 
@@ -4290,6 +4388,7 @@ function foesUpdate(s, R) {
           emit(s, { t: 'spitFire', x: f.x, z: f.z });
         }
       }
+      if (s.raid?.front && f.spd > 0) f.z -= f.spd * DT;
     } else {
       if (frostEvo2 && f.slowT > s.t && !(f.freezeT > s.t) && s.t - (f.slowFrom ?? s.t) >= frzAfter) { f.freezeT = s.t + frzT; f.slowFrom = s.t + frzT; }   // 빙결 Lv10: 느려진 채 3초가 지나면 1초 얼어붙는다
       if (f.freezeT > s.t) continue;
@@ -4310,8 +4409,9 @@ function foesUpdate(s, R) {
       if (s.lanes) { const l = laneAt(s, f.z); if (l) { const [lo, hi] = laneBounds(l, laneCell(fx0), f.z, f.r); f.x = clamp(f.x, lo, hi); } }   // 칸막이(22절): 좀비도 칸을 못 넘는다
     }
     if (f.elite === 'mole' && !f.up) { if (f.z < q.z - 6) f.alive = false; continue; }   // 83절: 땅속 땅굴 좀비는 물지 않는다(지나가면 사라진다)
-    if (touches(f.x - q.x, f.z - q.z, hitHalf(R), SQUAD_DEPTH * R, f.r * FOE_HX, f.r)) {
-      if (s.hero && s.hero.id === 'fox' && s.hero.act > 0 && f.kind !== 'spit') { counterHit(s, f, R); continue; }   // 단계 4 모루 '카운터': 닿는 좀비를 튕겨 낸다
+    const breach = !!s.raid?.front && f.z <= s.raid.front.lineZ;
+    if (breach || touches(f.x - q.x, f.z - q.z, hitHalf(R), SQUAD_DEPTH * R, f.r * FOE_HX, f.r)) {
+      if (!breach && s.hero && s.hero.id === 'fox' && s.hero.act > 0 && f.kind !== 'spit') { counterHit(s, f, R); continue; }   // 단계 4 모루 '카운터': 닿는 좀비를 튕겨 낸다
       f.alive = false;
       emit(s, { t: 'bite', kind: f.kind, x: f.x, z: f.z });
       let cost = contactCost(f.hp);
@@ -6557,6 +6657,7 @@ export function botTarget(s, opt = {}) {
   const R = radius(q.n);
   const sight = opt.sight ?? 40;
   if (s.phase === 'arena' && s.boss) return bossDodge(s, R);
+  if (s.raid?.front) return raidFrontTarget(s, R);
   const D = dps(q.n, q.tier, s.fireLv);
   const vz = Math.max(1, q.vz);
   const span = R + 0.3;
@@ -6703,6 +6804,29 @@ export function botTarget(s, opt = {}) {
 }
 
 /* 보스전: 보스 정면(총알이 맞는 곳)에 서고, 내려찍기 예고가 뜨면 구역 밖으로. 비켜설 곳이 둘이면 제때 닿는 곳 중 보스에 가까운 쪽 */
+function raidFrontTarget(s, R) {
+  // A breach anywhere on the line costs troops: aim at advancing enemies, not empty lanes.
+  const q = s.squad, H = hitHalf(R);
+  const foes = s.foes.filter((f) => f.alive && f.z > s.raid.front.lineZ && f.z < WAKE);
+  const candidates = [...CANDS, q.x, ...foes.map((f) => clamp(f.x, -EDGE, EDGE))];
+  const damage = dps(q.n, q.tier, s.fireLv);
+  let best = -Infinity, target = q.x;
+  for (const x of candidates) {
+    const travel = moveTime(x - q.x);
+    let value = -0.02 * Math.abs(x - q.x);
+    for (const f of foes) {
+      const eta = Math.max(0.05, (f.z - s.raid.front.lineZ) / Math.max(1, f.spd));
+      const covered = Math.max(0, 1 - Math.abs(f.x - x) / (R + f.r + 0.3));
+      if (eta > travel && f.z < BULLET_RANGE + 4) value += covered * Math.min(f.hp, damage * (eta - travel)) / (1 + eta);
+    }
+    for (const sp of s.spits) {
+      const at = travel + 0.05 < sp.t ? x : q.x;
+      if (Math.abs(at - sp.x) < H + (sp.r || SPIT_R)) value -= q.n * SOLDIER_HP;
+    }
+    if (value > best) { best = value; target = x; }
+  }
+  return target;
+}
 function bossDodge(s, R) {
   const q = s.squad;
   const b = s.boss;
@@ -7352,6 +7476,7 @@ export function bossEta(s) {
 /* 진행률(0~1) — 보스전이면 보스 체력으로 */
 export function progress(s) {
   if (s.boss) return 1;
+  if (s.raid?.front) return clamp(s.t / s.raid.front.bossAt, 0, 1);
   const z0 = s.endless ? s.endless.z0 : 0;   // 무한모드: 이번 구간의 출발 자리부터
   return clamp((s.squad.z - z0) / (s.arenaZ - z0), 0, 1);
 }
@@ -7468,6 +7593,11 @@ export function stateHash(s) {
     }
   }
   if (s.raid) h = hash(h, 'raid', s.raid.k, s.raid.c, s.raid.armor, s.raid.wall);
+  if (s.raid?.front) {
+    const f = s.raid.front;
+    h = hash(h, 'fixed-front', f.bossAt, f.spawnZ, f.lineZ, f.lamp, f.pending.length);
+    for (const p of f.pending) h = hash(h, p.at, p.foe.id, p.foe.x, p.foe.z, p.foe.hp, p.foe.kind, p.foe.spd);
+  }
   if (s.raid && s.raid.fix) h = hash(h, 'fix');   // 복구 의뢰 판(단계 6 — 있을 때만)   // 방어전(mode 'raid' 판에만 — 없으면 해시 그대로)
   return h;
 }
