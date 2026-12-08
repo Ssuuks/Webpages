@@ -71,7 +71,7 @@ jobs:
         shell: bash
         run: |
           failed=0
-          for test in economy recovery raidfront; do
+          for test in economy recovery raidfront drfacilities; do
             file="squad/tests/$test.mjs"
             if [[ -f "$file" ]]; then
               echo "::group::$file"
@@ -113,6 +113,12 @@ jobs:
           mkdir -p artifacts
           set -o pipefail
           node --test squad/tests/field-flow.mjs 2>&1 | tee artifacts/field-flow.tap
+      - name: DR 신규 모바일 시설 검증
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node --test squad/tests/dr-mobile.mjs 2>&1 | tee artifacts/dr-mobile.tap
       - name: 검증 증거 보존
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
