@@ -1,0 +1,113 @@
+{
+  "method": "Original PNGs decoded with Adler32; exact masks match 108x104 frames; preserve detail, top row and semantic colors; paired material keys and run-length encoding; lazy frames and LOD retained.",
+  "sources": [
+    {
+      "r": "snow",
+      "v": "normal",
+      "sha": "64d66a772b10b989534cc3b3748eee25a2a1b2fc",
+      "path": "squad/art-concepts/remaster/batches/A42/boss_snow-normal-11f-v01.png"
+    },
+    {
+      "r": "snow",
+      "v": "rage",
+      "sha": "c5bf71ca5f5b69fe68dcf88ce8c6ffc2b18ece22",
+      "path": "squad/art-concepts/remaster/batches/A42/boss_snow-rage-11f-v01.png"
+    },
+    {
+      "r": "city",
+      "v": "normal",
+      "sha": "a8b53a816f9ce58b740e438ef25339f0c53b4306",
+      "path": "squad/art-concepts/remaster/batches/A43/boss_city-normal-11f-v01.png"
+    },
+    {
+      "r": "city",
+      "v": "rage",
+      "sha": "39e45d30083e7bd342bc874dd0d0385a7d77475e",
+      "path": "squad/art-concepts/remaster/batches/A43/boss_city-rage-11f-v01.png"
+    },
+    {
+      "r": "forest",
+      "v": "normal",
+      "sha": "71ec9fbfd4a153ca52b53d63f035ef04e45fe636",
+      "path": "squad/art-concepts/remaster/batches/A44/boss_forest-normal-11f-v01.png"
+    },
+    {
+      "r": "forest",
+      "v": "rage",
+      "sha": "527cfa73f001e1b8483151d242a69f218b6a746c",
+      "path": "squad/art-concepts/remaster/batches/A44/boss_forest-rage-11f-v01.png"
+    },
+    {
+      "r": "lava",
+      "v": "normal",
+      "sha": "850e958c9ce3a7c2b2f6c73a2ebda474c2a7b6df",
+      "path": "squad/art-concepts/remaster/batches/A45/boss_lava-normal-11f-v01.png"
+    },
+    {
+      "r": "lava",
+      "v": "rage",
+      "sha": "fb72ca09d9498c5f1cda7d0daa6ea3f16c13fae6",
+      "path": "squad/art-concepts/remaster/batches/A45/boss_lava-rage-11f-v01.png"
+    },
+    {
+      "r": "park",
+      "v": "normal",
+      "sha": "200b62d4e22d48ec4ba73578baa1f87349d7fb28",
+      "path": "squad/art-concepts/remaster/batches/A46/boss_park-normal-11f-v01.png"
+    },
+    {
+      "r": "park",
+      "v": "rage",
+      "sha": "32201d43b9622025a38c6e3d91e5c98647e7f765",
+      "path": "squad/art-concepts/remaster/batches/A46/boss_park-rage-11f-v01.png"
+    }
+  ],
+  "stats": [
+    {
+      "region": "snow",
+      "frames": 11,
+      "maskPixels": 68906,
+      "changed": 13526,
+      "protectedCount": 0,
+      "pairs": 17,
+      "normalRageMean": 21.37
+    },
+    {
+      "region": "city",
+      "frames": 11,
+      "maskPixels": 69830,
+      "changed": 8974,
+      "protectedCount": 0,
+      "pairs": 15,
+      "normalRageMean": 22.58
+    },
+    {
+      "region": "forest",
+      "frames": 11,
+      "maskPixels": 81796,
+      "changed": 17152,
+      "protectedCount": 0,
+      "pairs": 16,
+      "normalRageMean": 21.93
+    },
+    {
+      "region": "lava",
+      "frames": 11,
+      "maskPixels": 71970,
+      "changed": 10802,
+      "protectedCount": 0,
+      "pairs": 14,
+      "normalRageMean": 21.44
+    },
+    {
+      "region": "park",
+      "frames": 11,
+      "maskPixels": 72861,
+      "changed": 14142,
+      "protectedCount": 0,
+      "pairs": 16,
+      "normalRageMean": 38.69
+    }
+  ],
+  "verification": "Actual frame generation, mask, palette coverage, changed key counts, mean deltaE >=20, rage semantic deltaE >=15 verified in V8. Node/browser CI pending."
+}

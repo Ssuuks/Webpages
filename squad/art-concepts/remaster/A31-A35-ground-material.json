@@ -1,0 +1,58 @@
+{
+  "method": "32x32 RGB(A) original, 2x2 RGB luminance sum (2126R+7152G+722B), inclusive 64th smallest, 16x16 world-grid mask",
+  "sourceRef": "9cd49f4bef758a286267dd30c31fead335646694",
+  "regions": {
+    "snow": {
+      "sourcePaths": [
+        "squad/art-concepts/remaster/batches/A31/snow-road-tile-v01.png",
+        "squad/art-concepts/remaster/batches/A31/snow-ground-tile-v01.png"
+      ],
+      "activeCells": [
+        68,
+        85
+      ]
+    },
+    "city": {
+      "sourcePaths": [
+        "squad/art-concepts/remaster/batches/A32/city-road-tile-v01.png",
+        "squad/art-concepts/remaster/batches/A32/city-ground-tile-v01.png"
+      ],
+      "activeCells": [
+        71,
+        73
+      ]
+    },
+    "forest": {
+      "sourcePaths": [
+        "squad/art-concepts/remaster/batches/A33/forest-road-tile-v01.png",
+        "squad/art-concepts/remaster/batches/A33/forest-ground-tile-v01.png"
+      ],
+      "activeCells": [
+        70,
+        72
+      ]
+    },
+    "lava": {
+      "sourcePaths": [
+        "squad/art-concepts/remaster/batches/A34/lava-road-tile-v01.png",
+        "squad/art-concepts/remaster/batches/A34/lava-ground-tile-v01.png"
+      ],
+      "activeCells": [
+        70,
+        76
+      ]
+    },
+    "park": {
+      "sourcePaths": [
+        "squad/art-concepts/remaster/batches/A35/park-road-tile-v01.png",
+        "squad/art-concepts/remaster/batches/A35/park-ground-tile-v01.png"
+      ],
+      "activeCells": [
+        69,
+        68
+      ]
+    }
+  },
+  "runtime": "squad/assets/pix/ground.js",
+  "validation": "PNG decoded with Adler32 validation; mask sizes checked; runtime browser and CI pending"
+}
