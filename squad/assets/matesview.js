@@ -70,12 +70,12 @@ export function createMatesView(ctx) {
     const box = el('div', 'mate-bond');
     const row = el('div');
     row.append(el('b', '', `인연 ${bond.lv}단계 · ${bond.name}`));
-    row.append(el('span', '', bond.next === null ? '최고 단계' : `다음 단계까지 ${ko(bond.next - bond.p)}점`));
+    row.append(el('span', '', bond.next === null ? '최고 단계' : bond.ready ? '다음 단계 — 이야기를 기다려요' : `다음 단계까지 ${ko(Math.max(0, bond.next - bond.p))}점`));
     box.append(row);
     if (bond.next !== null) {
       const progress = el('progress');
       progress.max = bond.next;
-      progress.value = bond.p;
+      progress.value = Math.min(bond.next, Math.max(0, bond.p));
       progress.setAttribute('aria-label', `${MATES[id].name} 인연 점수`);
       box.append(progress);
     }
