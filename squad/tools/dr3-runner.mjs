@@ -153,9 +153,29 @@ export function growthFlow(path,seed,strategy='mixed',opt={}){
  const result=flow(path,seed,driver);result.purchases=purchases;result.repairs=repairs;return result;
 }
 
+// Compact paired report from a legal, naturally reached alert. No acceptance
+// claim from pilot samples and no prefilled fixture if the campaign stalls.
+export function growthPilot(path,seed,strategy,{cycles=1,maxL=60,pairedN=config.combat.newExploration.n,seed0=config.combat.newExploration.seedStart,effectConfig=config.combat.effectCandidates}={}){
+ const run=growthFlow(path,seed,strategy,{cycles,maxL,effectConfig});
+ const summarize=rows=>{
+  const wins=rows.filter(r=>r.won),times=wins.map(r=>r.t).sort((a,b)=>a-b);
+  const med=times.length?(times.length%2?times[times.length>>1]:(times[times.length/2-1]+times[times.length/2])/2):null;
+  const dmg=rows.reduce((a,r)=>a+Object.values(r.damage||{}).reduce((x,y)=>x+y,0),0);
+  const fd=rows.reduce((a,r)=>a+r.stats.reduce((x,y)=>x+y.damage,0),0);
+  return {n:rows.length,wins:wins.length,medianWinSeconds:med,meanWinSeconds:wins.length?wins.reduce((a,r)=>a+r.t,0)/wins.length:null,meanFin:rows.length?rows.reduce((a,r)=>a+r.fin,0)/rows.length:null,damage:dmg,facilityDamage:fd,facilityDamageShare:dmg?fd/dmg:null};
+ };
+ const checkpoints=run.raids.filter(r=>[7,10,12].includes(r.k)).map(r=>{
+  const d=r.before,layout=getDefenseLayout(d),guard=G.guardReady(d);
+  const pairs=compareOwned(d,r.c,r.k,pairedN,seed0,{effectConfig});
+  const idle=compareOwned(d,r.c,r.k,pairedN,seed0,{effectConfig,bot:'idle'});
+  return {c:r.c,k:r.k,maxL:r.maxL,guard,layout:layout.map(f=>({id:f.id,level:f.level,active:f.active})),coins:d.coins,parts:d.parts,B:G.baseB(d),blueprints:Object.keys(d.guard.bp).sort(),actualAttempts:r.attempts.map(a=>({won:a.won,t:a.t,fin:a.fin,cause:a.cause})),control:summarize(pairs.filter(x=>!x.trial)),facilities:summarize(pairs.filter(x=>x.trial)),idleControl:summarize(idle.filter(x=>!x.trial)),idleFacilities:summarize(idle.filter(x=>x.trial))};
+ });
+ return {status:'EXPLORATORY_NOT_ACCEPTANCE',policy:run.policy,stuck:run.stuck||null,reached:run.levels.at(-1)||null,alerts:run.raids.map(r=>({c:r.c,k:r.k,how:r.how,won:r.result?.won??null,attempts:r.attempts.length,fac:r.before.fort.fac,coins:r.before.coins,parts:r.before.parts})),purchases:run.purchases.filter(p=>FACILITY_IDS.includes(p.id)),end:{coins:run.save.coins,parts:run.save.parts,fac:run.save.fort?.fac||{},maxL:run.save.maxL},checkpoints};
+}
 if(process.argv[1]&&new URL(import.meta.url).pathname===process.argv[1]){
  const args=process.argv.slice(2);
- if(args[0]==='growth'){const [,path='direct',seed='101',strategy='mixed',cycles='1',maxL='60']=args;console.log(JSON.stringify(growthFlow(path,+seed,strategy,{cycles:+cycles,maxL:+maxL})));}
+ if(args[0]==='pilot'){const [,path='direct',seed='101',strategy='mixed',n='24']=args;console.log(JSON.stringify(growthPilot(path,+seed,strategy,{pairedN:+n})));}
+ else if(args[0]==='growth'){const [,path='direct',seed='101',strategy='mixed',cycles='1',maxL='60']=args;console.log(JSON.stringify(growthFlow(path,+seed,strategy,{cycles:+cycles,maxL:+maxL})));}
  else{const [c=1,k=6,n=config.combat.newExploration.n]=args.map(Number);console.log(JSON.stringify(compare(c,k,n)));}
 }
 
