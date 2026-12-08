@@ -1,4 +1,4 @@
-/* node --test squad/tests/scar.mjs — 방어 시설 밖 침식 흔적(STORY.md 7.8 — 7-E3) */
+/* node --test squad/tests/scar.mjs — 확대 침식 비활성 및 옛 저장 호환(10-E1) */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../assets/store.js';
@@ -30,13 +30,14 @@ test('저장: fort.mark는 SCAR_MORE만 중복 없이 남기고 빈 칸·옛 저
   assert.deepEqual(S.SCAR_MORE.slice(2), Deco.LIFE.map((x) => x.id));
 });
 
-test('대상: 새 열린 대상은 fort.mark에, 바리케이드·공병조 차례와 R 문턱은 그대로', () => {
+test('대상: 새 확대 침식 없음, 바리케이드·공병조 차례와 R 문턱은 그대로', () => {
   const d = ended();
+  assert.equal(D.facLv(d, 'tower'), 1);
   const out = D.applyLoss(d, 1, 3, 0.5, () => 0);
-  assert.equal(out.mark, 'shop');
-  assert.equal(out.scar, '');
-  assert.deepEqual(d.fort.scar, []);
-  assert.deepEqual(d.fort.mark, ['shop']);
+  assert.equal(out.mark, '');
+  assert.equal(out.scar, 'tower');
+  assert.deepEqual(d.fort.scar, ['tower']);
+  assert.equal(d.fort.mark, undefined);
 
   const barricade = ended();
   barricade.fort.fac.barricade = 1;
@@ -45,6 +46,7 @@ test('대상: 새 열린 대상은 fort.mark에, 바리케이드·공병조 차�
   assert.equal(hit.mark, '');
 
   const engineer = ended();
+  engineer.fort.fac.lamp = 1;
   engineer.guard.units = [{ id: 'e', cls: 'engineer', hurt: 0, kit: '' }];
   const blocked = D.applyLoss(engineer, 1, 3, 0.5, () => 0);
   assert.equal(blocked.blocked, 'engineer');
@@ -58,10 +60,11 @@ test('대상: 새 열린 대상은 fort.mark에, 바리케이드·공병조 차�
   assert.deepEqual(shallow.fort.mark, undefined);
 });
 
-test('등록이 없으면 옛 방어 시설만 대상으로 하고 등록 함수를 되돌린다', () => {
+test('옛 등록 API로도 확대 침식을 재활성화할 수 없다', () => {
   const d = ended();
   d.fort.fac = {};
-  D.setScarMore(null);
+  D.setScarMore(() => ['shop', 'quests', 'diner']);
+  assert.deepEqual(V.scarMore(d), []);
   try {
     const out = D.applyLoss(d, 1, 3, 0.5, () => 0);
     assert.equal(out.scar, '');
@@ -72,58 +75,69 @@ test('등록이 없으면 옛 방어 시설만 대상으로 하고 등록 함수
   }
 });
 
-test('멈춤: 상점 구입·의뢰 판정은 막히고 생활 시설 단계만 0으로 셈한다', () => {
+test('옛 mark가 있어도 상점·의뢰·생활 시설은 정상 이용', () => {
   const shop = ended();
   shop.coins = 10000;
   shop.raid.done[60] = 'direct';
   shop.fort.mark = ['shop'];
-  assert.deepEqual(Deco.buy(shop, 'shop_bench'), { ok: false, why: '침식 흔적 — 방어 시설에서 고치면 다시 열려요' });
-  assert.equal(Deco.decoInfo(shop).shop.why, '침식 흔적 — 방어 시설에서 고치면 다시 열려요');
+  assert.equal(Deco.buy(shop, 'shop_bench').ok, true);
+  assert.equal(shop.town.buy.shop_bench, 1);
+  assert.equal(Deco.decoInfo(shop).shop.why, '');
 
-  const board = ended();
+  const board = S.defaults();
+  board.maxL = 4;
   board.fort.mark = ['quests'];
   const res = { mode: 'campaign', paid: true, won: true, cycle: 2, L: 2, prevStars: 0, lead: '', s: { squad: { n: 50, peak: 50 } } };
-  assert.equal(Q.boardShut(board, res), true);
-  assert.equal(Q.questInfo(board, 2, 2).shut, true);
-  assert.equal(Q.questInfo(board, 2, 2).scar, true);
-  assert.equal(Q.judgeQuest(board, res), false);
-  assert.deepEqual(board.quest, {});
+  assert.equal(Q.boardShut(board, res), false);
+  assert.equal(Q.questInfo(board, 2, 2).shut, false);
+  assert.equal(Q.questInfo(board, 2, 2).scar, false);
+  const clean = S.defaults();
+  clean.maxL = 4;
+  assert.equal(Q.judgeQuest(clean, res), true);
+  assert.equal(Q.judgeQuest(board, res), true);
+  assert.deepEqual(board.quest, clean.quest);
 
   const life = ended();
   const before = Deco.lifeInfo(life).find((x) => x.id === 'diner');
   assert.equal(before.lv, 1);
   life.fort.mark = ['diner'];
   const after = Deco.lifeInfo(life).find((x) => x.id === 'diner');
-  assert.equal(after.lv, 0);
-  assert.equal(after.scar, true);
-  assert.equal(Deco.joyScore(life), Deco.joyScore({ ...life, fort: { ...life.fort, mark: [] } }) - Deco.DECO.pt.life);
+  assert.equal(after.lv, before.lv);
+  assert.equal(after.scar, false);
+  assert.equal(Deco.joyScore(life), Deco.joyScore({ ...life, fort: { ...life.fort, mark: [] } }));
 });
 
-test('복구: 방어 시설 흔적부터 걷고, 새 흔적은 고친 기록에 남긴 뒤 mark 칸을 지운다', () => {
+test('복구: 방어 시설만 복구하고 옛 mark는 비용 없이 보존', () => {
   const d = ended();
+  d.fort.fac.lamp = 1;
   d.fort.scar = ['lamp'];
+  d.fort.fixed.shop = 1;
   d.fort.mark = ['diner'];
   assert.equal(D.needRepair(d), true);
   assert.equal(D.repair(d, 'run').fixed, 'lamp');
   assert.deepEqual(d.fort.mark, ['diner']);
-  assert.equal(D.repair(d, 'run').fixed, 'diner');
-  assert.equal(d.fort.fixed.diner, 1);
-  assert.equal(Object.hasOwn(d.fort, 'mark'), false);
+  assert.equal(d.fort.fixed.shop, 1);
+  assert.equal(d.fort.fixed.lamp, 1);
+  assert.equal(D.needRepair(d), false);
+  const snapshot = structuredClone(d);
+  assert.equal(D.repair(d, 'pay').ok, false);
+  assert.deepEqual(d, snapshot);
 
   const marked = ended();
   marked.fort.mark = ['shop'];
-  assert.equal(D.needRepair(marked), true);
+  assert.equal(D.needRepair(marked), false);
+  assert.equal(D.fortDot(marked), false);
+  const snapshot2 = structuredClone(marked);
+  assert.equal(D.repair(marked, 'run').ok, false);
+  assert.deepEqual(marked, snapshot2);
 });
 
-test('이름: scarList는 방어 시설부터 이름을 붙이고 SCAR_MORE 생활 시설 순서를 맞춘다', () => {
+test('이름: scarList는 활성 방어 시설만 반환', () => {
   const d = ended();
   d.fort.scar = ['lamp'];
   d.fort.mark = ['shop', 'quests', 'diner'];
   assert.deepEqual(Deco.scarList(d), [
     { id: 'lamp', name: '조명등', fac: true },
-    { id: 'shop', name: '꾸미기 상점', fac: false },
-    { id: 'quests', name: '의뢰 게시판', fac: false },
-    { id: 'diner', name: '휴게소 식당', fac: false },
   ]);
   assert.ok(Deco.scarList(d).every((x) => x.name));
 });
