@@ -1,6 +1,6 @@
 {
   "id": "DR3-DR4-shared-v0",
-  "status": "DRAFT_TRIAL_NOT_APPROVED",
+  "status": "APPROVED_UNLOCK_PRICE_SLOTS_COMBAT_HOLD",
   "baselineMain": "b61ca2ddb56515939054353455e49c21954db3b2",
   "startGate": {
     "mergedPRs": [
@@ -46,7 +46,12 @@
       ]
     },
     "requireNoRaidDue": true,
-    "freeGift": false
+    "freeGift": false,
+    "approved": {
+      "mg_tower": 30,
+      "mortar": 45,
+      "afterAlarm": true
+    }
   },
   "price": {
     "existing": [
@@ -107,7 +112,8 @@
         }
       ]
     },
-    "runAlternativesOnlyIfAProblem": true
+    "runAlternativesOnlyIfAProblem": true,
+    "approved": "A"
   },
   "slots": {
     "existing": [
@@ -118,7 +124,8 @@
     ],
     "mg_tower": 1,
     "mortar": 1,
-    "preserveFreeTowerOverflow": true
+    "preserveFreeTowerOverflow": true,
+    "approved": true
   },
   "combat": {
     "effectCandidates": {
@@ -250,7 +257,16 @@
       2
     ],
     "raidHorizon": 24,
-    "realSettlementRequired": true
+    "realSettlementRequired": true,
+    "growthPolicy": {
+      "status": "PILOT_POLICY_TEST_B_REVIEW",
+      "cycles": 2,
+      "campaignAttempts": 12,
+      "raidAttempts": 3,
+      "campaignDefenseShare": 0.25,
+      "maxPurchasesPerCheckpoint": 80,
+      "notes": "Single real wallet; 25% actual campaign settlement earmark after formation plus direct reward (auto mode gross reward after fee); no forced wins, actual repair battle, actual ownership snapshots, no optional pet/equipment/quest-claim automation. Compare same actual save with/without facilities and control bot; no global enemy increase."
+    }
   },
   "constraints": {
     "keepLegacyEffectsOnlyInBaseline": true,

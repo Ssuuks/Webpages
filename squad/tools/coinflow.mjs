@@ -33,7 +33,9 @@ function spendGuard(d, pk) {
   });
 }
 
-export function flow(path, seed) {
+// Optional DR driver uses this same campaign loop, actual save, and real raid settlement.
+// Historical flow(path,seed) remains available; its optimistic direct results are not DR evidence.
+export function flow(path, seed, driver = null) {
   const bot = 'sloppy0.1';
   const d = S.defaults();
   d.maxL = 1;
@@ -43,20 +45,32 @@ export function flow(path, seed) {
   const rnd = () => C.rand(rs);
   const totalStars = () => Object.values(d.stars).reduce((a, b) => a + b, 0);
   const out = { path, seed, levels: [], raids: [] };
-  for (let L = 1; L <= 60; L++) {
-    const lv = C.prepareLevel(L);
+  if(driver)driver.boot(d);
+  const cycles=driver?.cycles??1,maxL=driver?.maxL??60;
+  campaign: for(let c=1;c<=cycles;c++) for (let L = 1; L <= maxL; L++) {
+    const P=driver?S.prog(d,c):d;
+    const lv = C.prepareLevel(L,c);
     let a = 0;
     for (;;) {
       a++;
       const id = heroes.sel;
-      const hero = L >= C.UNLOCK.hero && id && heroes.lv[id] ? { id, lv: heroes.lv[id] } : null;
-      const base = C.START_N + 2 * u.start;
-      const sup = (fails[L] | 0) >= 3 ? supportFor(lv, { start: base, fire: u.fire }) : 0;
-      const par = parOf(lv, base, u.fire, hero);
-      if (a === 1) out.levels.push({ L, sum: u.start + u.fire + u.coin, upg: { ...u }, hero: hero ? hero.lv : 0 });
-      const r = play(lv, makeBot(bot, C.hash('camp', bot, seed, L, a) >>> 0), { start: base + sup, fire: u.fire, hero }, { keep: true });
+      const load=driver?driver.loadout(d,c,L):{hero:L>=C.UNLOCK.hero&&id&&heroes.lv[id]?{id,lv:heroes.lv[id]}:null,base:C.START_N+2*u.start,fire:u.fire,coin:u.coin};
+      const {hero,base,fire}=load;
+      const sup = ((driver?P.fails[L]:fails[L]) | 0) >= 3 ? supportFor(lv, { start: base, fire }) : 0;
+      const par = parOf(lv, base, fire, hero);
+      if (a === 1) {const upg=driver?Object.fromEntries(S.UPGRADES.map(x=>[x.id,S.upgLv(d,x.id)])):{...u};out.levels.push({...(driver?{c}:{}),L,sum:upg.start+upg.fire+upg.coin,upg,hero:hero?hero.lv:0});}
+      if(driver)driver.begin(d,c,L,a);
+      const seedRun=driver?C.hash('dr-camp',bot,seed,c,L,a):C.hash('camp',bot,seed,L,a);
+      const r = play(lv, makeBot(bot, seedRun >>> 0), { start: base + sup, fire, hero }, { keep: true });
       const stars = r.won ? (sup ? 1 : starsOf(par, r.fin, lv)) : 0;
-      const prev = d.stars[L] | 0;
+      const prev = P.stars[L] | 0;
+      if(driver){
+        driver.settleCampaign(d,P,{c,L,a,r,stars,prev,load,lv});
+        driver.spendCampaign(d,c,L,!!r.won);
+        if(r.won)break;
+        if(a>=driver.campaignAttempts){out.stuck={c,L};break;}
+        continue;
+      }
       const coins = C.coinsFor(lv, r.s, !!r.won, stars, 10 * u.coin) + Math.max(0, stars - prev) * 20;
       d.coins += coins + (JOY ? decoCoins(d, coins) : 0);   // --joy: 만족도 정산 덤(7-E1)
       G.recordSettle(d, coins);
@@ -78,7 +92,8 @@ export function flow(path, seed) {
       if (r.won) break;
       if (a >= 12) { out.stuck = L; break; }
     }
-    if (out.stuck) break;
+    if (out.stuck) break campaign;
+    if(driver){driver.afterLevel(d,c,L,out);continue;}
     // 지면 생긴 것은 무료 복구 의뢰로 고친다(짧은 판 — 거의 이긴다고 본다)
     while (D.needRepair(d)) D.repair(d, 'run');
     // 경보: 새로 열린 L5k
@@ -103,6 +118,7 @@ export function flow(path, seed) {
   }
   const g = d.guard;
   out.guard = g ? { n: g.n, gun: g.gun, armor: g.armor, units: g.units.map((x) => x.cls).join('·'), fac: { ...d.fort.fac }, scar: d.fort.scar.slice() } : null;
+  if(driver){out.save=structuredClone(d);out.policy=driver.policy;}
   return out;
 }
 
