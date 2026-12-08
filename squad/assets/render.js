@@ -858,8 +858,12 @@ export function createRenderer(cvs) {
   function setHudTarget(x, y) { hudCss = x == null ? null : { x, y }; }
 
   let raidGate = 0, raidEntry = null, raidAtlas = null, raidSky = null, paintedGates = null;
-  function setRaidGate(tier) {
+  let raidFacilities = {}, raidFacilityDrawn = [];
+  function setRaidGate(tier, facilities = {}) {
     raidGate = clamp(tier | 0, 0, 3);
+    // Display-only snapshot of actual active owned facilities, never infer ownership from combat wall/armor.
+    raidFacilities = Object.fromEntries(Object.entries(facilities).filter(([,lv]) => Number.isInteger(lv) && lv > 0 && lv <= 3));
+    raidFacilityDrawn = [];
     if (raidAtlas || typeof Image === 'undefined') return;
     raidAtlas = new Image();
     raidAtlas.decoding = 'async';
@@ -877,6 +881,7 @@ export function createRenderer(cvs) {
 
   function reset() {
     raidEntry = null;
+    raidFacilities = {}; raidFacilityDrawn = [];
     for (const p of parts) p.on = false;
     nFree = 0; nLive = 0; spawnBudget = SPAWN_CAP;
     for (let i = MAX_PARTS - 1; i >= 0; i--) pFree[nFree++] = i;
@@ -4677,6 +4682,7 @@ export function createRenderer(cvs) {
     ctx.drawImage(image, tile[0], tile[1], tile[2], tile[3],
       Math.round(P.x - w / 2), Math.round(P.y - h), w, h);
     ctx.globalAlpha = 1;
+    return true;
   }
 
   function drawRaidApproach(s) {
@@ -4722,6 +4728,10 @@ export function createRenderer(cvs) {
   // D8: immutable world anchors. No fake turret fire or unowned facility effect.
   function drawFixedRaidLine(s) {
     const front = s.raid.front, z = front.lineZ;
+    raidFacilityDrawn = [];
+    const shown = (id, sprite, x, depth, width) => {
+      if (raidPiece(sprite, x, depth, width) && !raidFacilityDrawn.includes(id)) raidFacilityDrawn.push(id);
+    };
     if (project(view, -ROAD, 0, z)) {
       const x0 = P.x, y0 = P.y;
       if (project(view, ROAD, 0, z)) {
@@ -4736,12 +4746,16 @@ export function createRenderer(cvs) {
       // The two flank anchors stay put throughout every wave and the boss fight.
       raidPiece(`rampart${raidGate}`, side * (ROAD - 0.35), z + 7, 2.2);
       raidPiece(`rampart${raidGate}`, side * (ROAD + 0.5), z + 14, 2.2, 0.84);
-      if (front.lamp > 0) raidPiece('lamp', side * (ROAD - 0.25), z + 10, 0.9);
+      if (raidFacilities.lamp && front.lamp > 0) shown('lamp', 'lamp', side * (ROAD - 0.25), z + 10, 0.9);
     }
-    if (s.raid.wall > 0) {
-      raidPiece('fence', -ROAD * 0.66, z, ROAD * 0.6);
-      raidPiece('fence', ROAD * 0.66, z, ROAD * 0.6);
+    if (raidFacilities.barricade) {
+      const fence = s.raid.wall > 0 ? 'fence' : 'fenceBroken';
+      shown('barricade', fence, -ROAD * 0.66, z, ROAD * 0.6);
+      shown('barricade', fence, ROAD * 0.66, z, ROAD * 0.6);
     }
+    if (raidFacilities.tower) shown('tower', `lookout${raidFacilities.tower - 1}`, -ROAD * 0.78, z + 17, 2.0);
+    // Existing equipment/support effects: no extra weapon fire, HP or rules.
+    if (raidFacilities.magazine) shown('magazine', 'crates', ROAD * 0.78, z + 17, 1.35);
   }
 
   /* ---------- 한 프레임 ---------- */
@@ -4985,6 +4999,7 @@ export function createRenderer(cvs) {
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
+        raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn] },
         squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
       };
     },
