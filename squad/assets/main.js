@@ -25,7 +25,7 @@ import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { recordRoll, firstSortie, beginFirstSortie, recallDue, bossBand, patName, arenaLine } from './chronicle.js';
 import { healSortie, recordSettle } from './guard.js';
-import { syncDefense } from './defense.js';
+import { syncDefense, FACS, facOn } from './defense.js';
 import { onBoot, onBegin, onFinish, onEndless, onRaid, townNews, newsLeft, newsText, labOpt, bonusCoins, tapPlaza, answerCamp } from './village.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf } from './bond.js';
 import { sendInfo, dispatch } from './send.js';
@@ -1349,7 +1349,7 @@ function startRaid(level, st, meta) {
   tutorial = false;
   heroPickFromCard = false;
   $('tut').hidden = true;
-  $('hudLbl').textContent = meta.fix ? '복구 의뢰' : '행렬';
+  $('hudLbl').textContent = meta.fix ? '복구 의뢰' : st.raid?.front ? '고정 방어' : '행렬';
   $('hudL').textContent = meta.fix ? '' : meta.k;
   $('hudTime').hidden = true;
   $('bossBar').hidden = true;
@@ -1369,7 +1369,8 @@ function startRaid(level, st, meta) {
   s = st;
   prevZ = s.squad.z;
   renderer.reset();
-  renderer.setRaidGate(townStageInfo(data).n - 1);
+  renderer.setRaidGate(townStageInfo(data).n - 1, st.raid?.front
+    ? Object.fromEntries(FACS.map(({id}) => [id, facOn(data,id)])) : {});
   sfx.click();
   begin(level.L);
   toast(meta.label || `${meta.name} 행렬 · 수비대 ${meta.n}명`, 1800);

@@ -861,8 +861,12 @@ export function createRenderer(cvs) {
   function setHudTarget(x, y) { hudCss = x == null ? null : { x, y }; }
 
   let raidGate = 0, raidEntry = null, raidAtlas = null, raidSky = null, paintedGates = null;
-  function setRaidGate(tier) {
+  let raidFacilities = {}, raidFacilityDrawn = [];
+  function setRaidGate(tier, facilities = {}) {
     raidGate = clamp(tier | 0, 0, 3);
+    // Display-only snapshot of actual active owned facilities, never infer ownership from combat wall/armor.
+    raidFacilities = Object.fromEntries(Object.entries(facilities).filter(([,lv]) => Number.isInteger(lv) && lv > 0 && lv <= 3));
+    raidFacilityDrawn = [];
     if (raidAtlas || typeof Image === 'undefined') return;
     raidAtlas = new Image();
     raidAtlas.decoding = 'async';
@@ -880,6 +884,7 @@ export function createRenderer(cvs) {
 
   function reset() {
     raidEntry = null;
+    raidFacilities = {}; raidFacilityDrawn = [];
     for (const p of parts) p.on = false;
     nFree = 0; nLive = 0; spawnBudget = SPAWN_CAP;
     for (let i = MAX_PARTS - 1; i >= 0; i--) pFree[nFree++] = i;
@@ -2844,11 +2849,12 @@ export function createRenderer(cvs) {
       return;
     }
     const moving = f.kind !== 'spit' && f.awake && f.lp !== 1 && f.lp !== 2;   // 도약 좀비(46.6)는 웅크리기·뛰기 동안 걸음을 앞질러 그리지 않는다
-    const z = moving ? f.z + f.spd * lag : f.z;
+    const approachingSpit = !!s.raid?.front && f.kind === 'spit' && f.spd > 0;
+    const z = moving || approachingSpit ? f.z + f.spd * lag : f.z;
     const hop = f.lp === 2 ? Math.sin(Math.PI * clamp((s.t - f.lpT) / 0.35, 0, 1)) * 1.5 : 0;   // 뛰는 동안 포물선
     if (hop > 0 && project(view, f.x, 0, z)) { ctx.fillStyle = bio.shadow; ellipse(P.x, P.y, Math.max(2, f.r * P.s), Math.max(1, f.r * 0.36 * P.s)); }
     if (!project(view, f.x, hop, z)) return;
-    const a = fadeIn(P.d);
+    const a = fadeIn(P.d) * (s.raid?.front ? clamp((s.raid.front.spawnZ - z) / 5, 0, 1) : 1);
     if (!a) return;
     const sk = skinOf(f.kind, curBid);
     const sheet = atlas.has(sk) ? sk : f.kind;   // 그 지역 시트를 아직 굽지 않았으면 기본(그리는 중에는 굽지 않는다)
@@ -4688,10 +4694,11 @@ export function createRenderer(cvs) {
     ctx.drawImage(image, tile[0], tile[1], tile[2], tile[3],
       Math.round(P.x - w / 2), Math.round(P.y - h), w, h);
     ctx.globalAlpha = 1;
+    return true;
   }
 
   function drawRaidApproach(s) {
-    if (raidEntry === null) raidEntry = s.squad.z + 13;
+    if (!s.raid?.front && raidEntry === null) raidEntry = s.squad.z + 13;
     const skyline = Math.min(BH * 0.46, view.horizon + BH * 0.14);
     if (raidSky?.naturalWidth) {
       ctx.save();
@@ -4705,6 +4712,7 @@ export function createRenderer(cvs) {
       ctx.fillRect(0, skyline * 0.62, BW, skyline * 0.38);
       ctx.restore();
     }
+    if (s.raid?.front) { drawFixedRaidLine(s); return; }
     // 열린 통로의 앞마당에서 출발한다. 성벽과 등불은 길 가장자리에 그린다.
     const front = view.camZ + 4, far = view.camZ + view.zFar * 0.65;
     for (let z = Math.floor(far / 11) * 11; z > front; z -= 11) {
@@ -4727,6 +4735,39 @@ export function createRenderer(cvs) {
       raidPiece(`rampart${raidGate}`, ROAD + 6, raidEntry, 13);
       raidPiece('gate', 0, raidEntry, ROAD * 3.15);
     }
+  }
+
+  // D8: immutable world anchors. No fake turret fire or unowned facility effect.
+  function drawFixedRaidLine(s) {
+    const front = s.raid.front, z = front.lineZ;
+    raidFacilityDrawn = [];
+    const shown = (id, sprite, x, depth, width) => {
+      if (raidPiece(sprite, x, depth, width) && !raidFacilityDrawn.includes(id)) raidFacilityDrawn.push(id);
+    };
+    if (project(view, -ROAD, 0, z)) {
+      const x0 = P.x, y0 = P.y;
+      if (project(view, ROAD, 0, z)) {
+        ctx.save();
+        ctx.strokeStyle = '#D9BD83';
+        ctx.lineWidth = Math.max(2, BW * 0.009);
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(P.x, P.y); ctx.stroke();
+        ctx.restore();
+      }
+    }
+    for (const side of [-1, 1]) {
+      // The two flank anchors stay put throughout every wave and the boss fight.
+      raidPiece(`rampart${raidGate}`, side * (ROAD - 0.35), z + 7, 2.2);
+      raidPiece(`rampart${raidGate}`, side * (ROAD + 0.5), z + 14, 2.2, 0.84);
+      if (raidFacilities.lamp && front.lamp > 0) shown('lamp', 'lamp', side * (ROAD - 0.25), z + 10, 0.9);
+    }
+    if (raidFacilities.barricade) {
+      const fence = s.raid.wall > 0 ? 'fence' : 'fenceBroken';
+      shown('barricade', fence, -ROAD * 0.66, z, ROAD * 0.6);
+      shown('barricade', fence, ROAD * 0.66, z, ROAD * 0.6);
+    }
+    if (raidFacilities.tower) shown('tower', `lookout${raidFacilities.tower - 1}`, -ROAD * 0.78, z + 17, 2.0);
+    // Existing equipment/support effects: no extra weapon fire, HP or rules.
+    if (raidFacilities.magazine) shown('magazine', 'crates', ROAD * 0.78, z + 17, 1.35);
   }
 
   /* ---------- 한 프레임 ---------- */
@@ -4752,21 +4793,24 @@ export function createRenderer(cvs) {
     alpha = clamp(alpha || 0, 0, 1);
     const lag = (1 - alpha) * DT;
     // 카메라(보스전에는 뒤로 빠진다. 다시 시작하면 reset에서 되돌린다)
-    const wantDolly = s.boss ? 1 : 0;
-    if (dolly !== wantDolly) {
+    const fixedRaid = !!s.raid?.front;
+    const wantDolly = fixedRaid || s.boss ? 1 : 0;
+    if (fixedRaid) dolly = wantDolly; // no zoom transition when the boss appears
+    else if (dolly !== wantDolly) {
       dolly += (wantDolly - dolly) * Math.min(1, rdt * 1.6);
       if (Math.abs(wantDolly - dolly) < 0.002) dolly = wantDolly;
     }
     if (dolly !== fitted) layout();
     const qx = q.x - (q.vx || 0) * lag;
     sq.x = qx; sq.z = q.z - (q.vz || 0) * lag; sq.vz = q.vz || 0; sq.vx = q.vx || 0; sq.n = q.n; sq.tier = q.tier || 0; sq.sp = q.sp || []; sq.pool = q.pool || 0;
-    camX += (qx * 0.35 - camX) * Math.min(1, rdt * 8);
+    if (fixedRaid) camX = 0;
+    else camX += (qx * 0.35 - camX) * Math.min(1, rdt * 8);
     view.camX = camX;
-    view.camZ = prevZ + (q.z - prevZ) * alpha - view.back;
+    view.camZ = fixedRaid ? -view.back : prevZ + (q.z - prevZ) * alpha - view.back;
     trauma = Math.max(0, trauma - rdt * 1.6);
     const t2 = trauma * trauma;
-    view.shakeX = shakeOn ? Math.round((Math.random() * 2 - 1) * 4 * t2) : 0;
-    view.shakeY = shakeOn ? Math.round((Math.random() * 2 - 1) * 4 * t2) : 0;
+    view.shakeX = shakeOn && !fixedRaid ? Math.round((Math.random() * 2 - 1) * 4 * t2) : 0;
+    view.shakeY = shakeOn && !fixedRaid ? Math.round((Math.random() * 2 - 1) * 4 * t2) : 0;
 
     const tg0 = performance.now();
     ground.draw(u32, BW, BH, view, s.mode === 'raid' ? RAID_GROUND : bio, camX, quality);
@@ -4966,6 +5010,8 @@ export function createRenderer(cvs) {
         BW, BH, K, dpr, cssPer, quality, frozen: frozenSet || stillFor > 0.25, reduce, pages: atlas.pages.length,
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
+        camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
+        raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn] },
         squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
       };
     },
