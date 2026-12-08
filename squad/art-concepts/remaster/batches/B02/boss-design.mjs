@@ -17,11 +17,11 @@ const schemes={
   trim:['#304F5D','#628F96','#A1D0C8','#E6F3DC'],cloth:['#31404C','#486473','#75919A'],hot:['#603B51','#AC7180','#E8B9A0','#FFF1CC'],crest:['#304F5D','#77B3AA','#D9F1DC']},
  boss_city:{
   normal:{7:'#779267',10:'#495F43',13:'#C2D399',16:'#D3A63B',19:'#9A6B22',22:'#F0CD70',28:'#D17E31',31:'#9B552C',34:'#C4C8C7',37:'#727B78',40:'#4D5557',43:'#31393D',46:'#69594A',49:'#443E35',67:'#838D8D',70:'#505D60',73:'#B5C0BE'},
-  rage:{7:'#D9AB78',10:'#8E6242',13:'#F0CF9F',16:'#EAD78C',19:'#B89949',22:'#FFF0BA',28:'#D8C45F',31:'#A78B36',34:'#E0C9C9',37:'#AA8B9C',40:'#8E587A',43:'#57364E',46:'#8A536B',49:'#573447',67:'#C69DAA',70:'#825E72',73:'#E4CAD4'},
-  trim:['#403537','#935321','#DA8733','#FFE4A0'],cloth:['#2F383A','#4E5958','#88978F'],hot:['#593447','#A36586','#F1CF72','#FFF4CD'],crest:['#30383C','#CCA35D','#FFF4CB']},
+  rage:{7:'#D9AB78',10:'#8E6242',13:'#F0CF9F',16:'#E9E1D5',19:'#A9949C',22:'#FFF5E3',28:'#E8D9AC',31:'#A38A68',34:'#E0C9C9',37:'#AA8B9C',40:'#8E587A',43:'#57364E',46:'#8A536B',49:'#573447',67:'#C69DAA',70:'#825E72',73:'#E4CAD4'},
+  trim:['#403537','#935321','#DA8733','#FFE4A0'],cloth:['#2F383A','#4E5958','#88978F'],hot:['#593447','#A36586','#FFF1CB','#FFFFFF'],crest:['#30383C','#CCA35D','#FFF4CB']},
  boss_forest:{
   normal:{7:'#407A69',10:'#285644',13:'#7DB492',16:'#2B4B45',19:'#F7E6BE',22:'#CEAC78',25:'#E1C294',28:'#A8794B',31:'#E1B879',34:'#C09360',37:'#F8E2AE',40:'#916541',43:'#5F8F4F',46:'#345C3F',49:'#9DC66D',61:'#699D62',64:'#466D47'},
-  rage:{7:'#B79B3F',10:'#8C6428',13:'#E6C86B',16:'#59402C',19:'#F7E6BE',22:'#D9B08B',25:'#E3B69A',28:'#AD7654',31:'#E2A56D',34:'#C78A51',37:'#FFE0A9',40:'#A86742',43:'#B67F39',46:'#704F2C',49:'#D7AA57',61:'#93A751',64:'#666E37'},
+  rage:{7:'#D5A841',10:'#A17430',13:'#F2D37A',16:'#674027',19:'#F7E6BE',22:'#D9B08B',25:'#E3B69A',28:'#AD7654',31:'#E2A56D',34:'#C78A51',37:'#FFE0A9',40:'#A86742',43:'#B67F39',46:'#704F2C',49:'#D7AA57',61:'#93A751',64:'#666E37'},
   trim:['#304C39','#678747','#A8BA68','#E7DDB0'],cloth:['#573E36','#876044','#B88A58'],hot:['#523C2E','#A47530','#D8AC57','#F9E7A1'],crest:['#304D38','#94B95B','#E1DF91']},
  boss_lava:{
   normal:{7:'#282637',10:'#46405B',13:'#77617D',16:'#A58B9D',19:'#DE943F',22:'#F3C169',25:'#F6D985',28:'#FFF1C3',31:'#776C85',34:'#534B65',37:'#FFF1C3',40:'#F4B45B',43:'#DE943F',46:'#EFC16B',49:'#F6D985',52:'#FFF1C3'},
@@ -39,7 +39,7 @@ function unpack(raw){let b=atob(raw),a=new Uint8Array(W*H),p=0;for(let j=0;j<b.l
 function encode(a){let raw='';for(let i=0;i<a.length;){let j=i+1;while(j<a.length&&a[j]===a[i]&&j-i<255)j++;raw+=String.fromCharCode(j-i,a[i]);i=j}return btoa(raw);}
 function designFrame(name, pose, source, colors, scheme, rage){
  const a=unpack(source), out=Array.from(a,k=>colors[k]), by=BOB[pose], dead=pose===10;
- const t=rage?scheme.hot:scheme.trim, c=rage&&name==='boss_city'?['#4A3047','#805B78','#C29BB0']:rage&&name==='boss_park'?['#58374F','#A3698C','#D9A6BB']:scheme.cloth, g=scheme.crest;
+ const t=rage?scheme.hot:scheme.trim, c=rage&&name==='boss_city'?['#4D2B47','#AD789C','#E1C7D5']:rage&&name==='boss_park'?['#58374F','#A3698C','#D9A6BB']:scheme.cloth, g=scheme.crest;
  // Source mask and dark perimeter remain untouched. All new graphics are
  // original solid graphic shapes, not changes to source lighting.
  const put=(x,y,col)=>{if(x<0||x>=W||y<0||y>=H)return;let i=y*W+x;if(a[i]>3)out[i]=col;};
