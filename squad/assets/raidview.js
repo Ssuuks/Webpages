@@ -12,13 +12,13 @@ import {
 } from './guard.js';
 import {
   DEF, KITS, KIT, autoCalc, autoOpen, autoWhy, hireOpen, autoCost, hireCost, sideReward, autoDefend, hireDefend, consFix, consCost, raidOpts, payCons,
-  raidTwistInfo, hurtLess, bellBack, facOn, FAC, getDefenseLayout, getFacilityResultStats, takeNews, trainCost, trainUnit, trainedToday, kitCost, craftKit, equipKit, syncDefense,
+  raidTwistInfo, hurtLess, raidBellReturned, facOn, FAC, getDefenseLayout, getFacilityResultStats, takeNews, trainCost, trainUnit, trainedToday, kitCost, craftKit, equipKit, syncDefense,
 } from './defense.js';
 
 const $ = (id) => document.getElementById(id);
 const REGION = ['모래 고개', '얼음 언덕', '공사장', '버섯 숲', '공장 지대', '놀이공원'];
 const GEAR = { gun: { name: '공용 총', what: (t) => `총 ${t}단계 — 방어전 시작 화력` }, armor: { name: '방탄복', what: (t) => `방탄 ${t}단계 — 잃는 병사 −${Math.round(100 * (1 - 1 / (1 + RAID.armor * t)))}%` } };
-const FAC_NAME = { barricade: '바리케이드', tower: '감시탑', lamp: '조명등', bell: '종탑', magazine: '탄약고', infirmary: '의무실' };
+const FAC_NAME = { barricade: '바리케이드', tower: '감시탑', lamp: '조명등', bell: '종탑', magazine: '탄약고', infirmary: '의무실', mg_tower:'기관총탑', mortar:'박격포' };
 const REC = { p: '완벽(한 명도 안 잃음)', a: '아슬아슬', f: '우두머리 빨리' };
 const fmt = (n) => n.toLocaleString('ko');
 const price = (coin, parts) => [coin ? `${fmt(coin)}코인` : '', parts ? `부품 ${fmt(parts)}` : ''].filter(Boolean).join(' · ');
@@ -512,7 +512,7 @@ export function createRaidView(ctx) {
       for (const id of res.open) li(ul, `새 병과: ${CLASS[id].name} — 막사에서 모집해요`);
       const recs = Object.keys(res.rec).map((k) => REC[k]);
       if (recs.length) li(ul, `새 기록: ${recs.join(' · ')}`);
-      const back = s.raid.facilityState ? 0 : bellBack(d, s.stats.lost | 0);
+      const back = s.raid.front ? 0 : raidBellReturned(s,d);
       li(ul, `남은 병력 ${s.squad.n}명(나갈 때 ${(run && run.start) || s.squad.n}명)${back ? ` · 종탑 소리에 ${back}명이 돌아왔어요` : ''}`);
     } else {
       const res = loseRaid(d, hurtLess(d));

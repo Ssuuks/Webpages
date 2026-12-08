@@ -1,4 +1,4 @@
-import { NEW_FACILITY_IDS, FACILITY_UNLOCK, FACILITY_BP, getDefenseLayout, getFacilityAutoScore } from './facilities.js';
+import { NEW_FACILITY_IDS, FACILITY_UNLOCK, FACILITY_BP, FACILITY_TRIAL, getDefenseLayout, getFacilityAutoScore } from './facilities.js';
 export { getDefenseLayout, getFacilityResultStats } from './facilities.js';
 import { partsEvent } from './playlog.js';
 /* 세 가지 방어 · 방어 시설 · 소모품 · 지면 · 복구 · 훈련 · 전술 장비(STORY.md 5.3 · 7.4~7.5 · 7.8~7.9, PLAN.md 3.6) — DOM 없는 셈.
@@ -42,11 +42,11 @@ export const DEF = {
 };
 /* 방어 시설(STORY.md 7.4) — 설계도 id와 같다 */
 export const FACS = [
-  { id: 'barricade', name: '바리케이드', f: true, auto: '시설 몫 +5% · 지면 침식 흔적을 먼저 받아요', direct: '방어전 첫 충돌 손실을 먼저 받아요' },
-  { id: 'tower', name: '감시탑', f: true, auto: '시설 몫 +5% · 자동 방어가 열려요', direct: '방어 시트에 행렬 구성이 보여요' },
-  { id: 'lamp', name: '조명등', f: true, auto: '시설 몫 +5% · 질주 행렬에 +5% 더', direct: '방어전 적 체력 −3.5%(단계마다)' },
-  { id: 'bell', name: '종탑', f: false, auto: '지면 잠든 주민이 바로 깨요', direct: '방어전에서 잃은 병사 일부가 끝에 돌아와요' },
-  { id: 'magazine', name: '탄약고', f: false, auto: '탄약 소모품 2개까지 · 값 −20%', direct: '방어전 화력 +1(3단계 +2)' },
+  { id: 'barricade', name: '바리케이드', f: true, auto: '독립 시설 전력 · 지면 침식 흔적을 먼저 받아요', direct: '충돌 손실 흡수 · 파손되면 멈춰요' },
+  { id: 'tower', name: '감시탑', f: true, auto: '독립 시설 전력 · 자동 방어가 열려요', direct: '정찰 표식과 지원 사격' },
+  { id: 'lamp', name: '조명등', f: true, auto: '독립 시설 전력 · 질주 행렬에 유리', direct: '범위 내 적 접근 지연' },
+  { id: 'bell', name: '종탑', f: false, auto: '지면 잠든 주민이 바로 깨요', direct: '위기 시 예비 병력이 돌아와요' },
+  { id: 'magazine', name: '탄약고', f: false, auto: '탄약 소모품 2개까지 · 값 −20%', direct: '주기적으로 사격을 지원해요' },
   { id: 'infirmary', name: '의무실', f: false, auto: '부상이 출격 1번 빨리 나아요', direct: '부상 병력 일부를 회복해요' },
   { id:'mg_tower',name:'기관총탑',f:false,auto:'독립 시설 전력',direct:'근거리 연속 사격',dedicated:true },
   { id:'mortar',name:'박격포',f:false,auto:'독립 시설 전력',direct:'군집에 지연 범위 공격',dedicated:true },
@@ -163,10 +163,11 @@ export function consCost(d, cons, B = baseB(d)) {
 }
 export const consShare = (cons) => Object.keys(cons).reduce((a, id) => a + DEF.cons[id].r * cons[id], 0);
 const f2 = (x) => x.toFixed(2);
-/* 자동 방어의 셈 — { P, F, S, T, R, p, line(방어 시트에 그대로 적는 한 줄) }. cons = 고른 소모품(consFix를 거친다) */
-export function autoCalc(d, c, k, pick = {}, facilityConfig) {
+/* 자동 방어 DR: R=(P+Q)/T+S. null config is the historical multiplier control. */
+// DR default uses independent facility power Q; null explicitly selects historical control for measurements.
+export function autoCalc(d, c, k, pick = {}, facilityConfig = FACILITY_TRIAL) {
   const pw = guardPower(d, c, k);
-  const F = facShare(d, pw.kinds);
+  const F = facilityConfig ? 0 : facShare(d, pw.kinds);
   const cons = consFix(d, c, k, pick);
   const S = consShare(cons);
   const T = threatOf(c, k);
@@ -239,13 +240,13 @@ const news = (d, n) => { const R = d.raid; if (!Array.isArray(R.news)) R.news = 
 
 /* ---------- 자동 · 위임(저장을 바꾼다 — { ok, ... } | { ok: false, why }) ---------- */
 /* 자동 방어: 1.5B + 소모품을 내고 확률대로. 막으면 코인 70% · 부품 3 · 경험치 70% · 깨운 사람 70%, 지면 보상 없음 · 잠시의 상태. 비상은 막든 지든 끝난다 */
-export function autoDefend(d, pick = {}, rnd = Math.random) {
+export function autoDefend(d, pick = {}, rnd = Math.random, facilityConfig) {
   syncRaid(d);
   const r = raidDue(d);
   if (!r) return { ok: false, why: '막을 행렬이 없어요' };
   if (!autoOpen(d)) return { ok: false, why: autoWhy(d) };
   const B = baseB(d);
-  const calc = autoCalc(d, r.c, r.k, pick);
+  const calc = autoCalc(d, r.c, r.k, pick, facilityConfig);
   const cc = consCost(d, calc.cons, B);
   const why = pay(d, autoCost(d, B) + cc.coin, cc.parts, 'raid-auto-cons');
   if (why) return { ok: false, why };
@@ -287,7 +288,7 @@ export const passRoll = (c, k) => (hash(VERSION, 'raidpass', c, raidK(k)) >>> 0)
 
 /* ---------- 진행에 맞추기(불러온 뒤 · 판 끝 — 멱등) ---------- */
 /* guard.syncRaid(결성 · 지나감) + 감시탑 선물(1회차 L30 새벽) + 지나간 행렬 정리(수수료 · 보상 없는 자동 방어 — 지면 잠시의 상태). 바뀐 것이 있으면 true */
-export function syncDefense(d) {
+export function syncDefense(d, facilityConfig) {
   let ch = syncRaid(d);
   const fort = ensureFort(d);
   if (guardOn(d) && !facLv(d, 'tower') && !fort.gift && ((d.maxL | 0) > DEF.towerAt || endedCycles(d) >= 1)) {
@@ -299,7 +300,7 @@ export function syncDefense(d) {
   if (R && Array.isArray(R.pend) && R.pend.length) {
     for (const x of R.pend) {
       if (!guardOn(d)) break;
-      const calc = autoCalc(d, x.c, x.k, {});
+      const calc = autoCalc(d, x.c, x.k, {}, facilityConfig);
       const won = passRoll(x.c, x.k) < calc.p;
       const n = { c: x.c, k: x.k, how: 'pass', won, R: +calc.R.toFixed(2), p: +calc.p.toFixed(2) };
       if (!won) {
@@ -454,3 +455,6 @@ export const fortDot = (d) => needRepair(d);
 /* 자동 방어 기대값(도구 · 시험): 1.5B를 내고 확률 p로 1.4B */
 export const autoExpect = (d, c, k) => { const B = baseB(d), a = autoCalc(d, c, k, {}); return { p: a.p, net: a.p * sideReward(d, c, k, 'auto', B).coin - autoCost(d, B) }; };
 export { guardReady };
+
+// DR results must report actual returned troops, never recalculate from the current save.
+export const raidBellReturned=(s,d)=>s.raid?.front?(s.raid.facilities?.find(f=>f.id==='bell')?.contribution.returned||0):bellBack(d,s.stats.lost|0);

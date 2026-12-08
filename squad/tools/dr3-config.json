@@ -131,35 +131,43 @@
         "range": 22,
         "damage": 0.12,
         "mark": 240,
-        "auto": 0.035
+        "auto": 0.035,
+        "hp": 0.1
       },
       "lamp": {
         "range": 12,
         "slow": 0.2,
-        "auto": 0.035
+        "auto": 0.035,
+        "hp": 0.1
       },
       "bell": {
         "threshold": 0.55,
         "reserve": 0.12,
-        "auto": 0.025
+        "auto": 0.025,
+        "hp": 0.1
       },
       "magazine": {
         "cd": 720,
         "duration": 180,
         "rate": 0.2,
-        "auto": 0.03
+        "auto": 0.03,
+        "hp": 0.1
       },
       "infirmary": {
         "cd": 180,
         "heal": 0.035,
         "budget": 0.16,
-        "auto": 0.03
+        "auto": 0.03,
+        "hp": 0.1
       },
       "mg_tower": {
         "cd": 24,
         "range": 16,
         "damage": 0.065,
-        "auto": 0.055
+        "auto": 0.055,
+        "hp": 0.1,
+        "burst": 3,
+        "burstGap": 6
       },
       "mortar": {
         "cd": 240,
@@ -168,7 +176,8 @@
         "radius": 3.5,
         "delay": 75,
         "damage": 0.36,
-        "auto": 0.055
+        "auto": 0.055,
+        "hp": 0.1
       }
     },
     "effectConfigOwner": "DR4 engine",

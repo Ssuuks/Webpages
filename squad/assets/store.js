@@ -322,6 +322,7 @@ function fixRaid(r) {
   }
   return {
     ...o, c: clampInt(o.c, 1, 1e4), done, rec,
+    ...(Array.isArray(o.drSettled)?{drSettled:[...new Set(o.drSettled.filter(id=>typeof id==='string'&&id.length>0&&id.length<=80))].slice(-64)}:{}),
     coin: (Array.isArray(o.coin) ? o.coin : []).map((x) => Math.floor(num(x))).filter((x) => x > 0).slice(-5),
     woke: Math.max(0, Math.floor(num(o.woke))),
     pend: (Array.isArray(o.pend) ? o.pend : []).filter((x) => x && typeof x === 'object').map((x) => ({ c: clampInt(x.c, 1, 1e4), k: clampInt(x.k, 1, 12) })).slice(0, 24),

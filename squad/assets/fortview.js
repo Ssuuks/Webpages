@@ -3,7 +3,7 @@
 import { buildRaid, newRaid } from './core.js';
 import { WHO, RAID_LINES } from './story.js';
 import { GUARD, guardOn, guardReady, baseB, raidDue } from './guard.js';
-import { DEF, FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, buildFac, needRepair, repairCost, repair, repairRun, syncDefense } from './defense.js';
+import { DEF, FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, needRepair, repairCost, repair, repairRun, syncDefense } from './defense.js';
 import { defenseBadge } from './settlementart.js';
 import { FACILITY_UNLOCK, FACILITY_BP } from './facilities.js';
 import { facilityRaster } from './pix/townprops.js';
@@ -62,6 +62,18 @@ export function createFortView(ctx) {
     }
     parent.appendChild(c);
     return c;
+  }
+  let purchasing=false;
+  async function purchase(id,lv,name){
+    if(purchasing)return;
+    purchasing=true;
+    render();
+    try{
+      const res=await ctx.purchaseFacility(id,lv);
+      if(res.ok){ctx.sfx.coin();ctx.toast(name+' '+res.lv+'단계!',1800);}
+      else{ctx.sfx.deny();if(res.why)ctx.toast(res.why,2200);}
+    }catch(error){ctx.sfx.deny();ctx.toast('저장 상태를 확인한 뒤 다시 시도해 주세요.',2200);console.error('facility purchase',error);}
+    finally{purchasing=false;render();}
   }
   function act(res, okText) {
     if (!res.ok) { ctx.sfx.deny(); if (res.why) ctx.toast(res.why, 2200); return; }
@@ -142,10 +154,10 @@ export function createFortView(ctx) {
         const short = missing(d, c);
         if (short) why = `${short} 부족`;
       }
-      const btn = { label: c ? (lv ? `${c.lv}단계로` : '짓기') : '최고 단계', sub: c ? cost(c.coin, c.parts) : '', disabled: alarm || !!why };
+      const btn = { label: c ? (lv ? `${c.lv}단계로` : '짓기') : '최고 단계', sub: c ? cost(c.coin, c.parts) : '', disabled: purchasing || alarm || !!why };
       const effects={barricade:'충돌 손실 흡수 · 파손되면 멈춤',tower:'정찰 표식과 지원 사격',lamp:'범위 내 적 접근 지연',bell:'위기 시 예비 병력 복귀',magazine:'일시 사격 지원',infirmary:'제한된 병력 회복',mg_tower:'근거리 연속 사격',mortar:'지연 범위 포격'};
       const eff = effects[F.id];
-      const facility = card(F.dedicated ? dedicated : s1, title, eff, btn, () => { const r = buildFac(D(), F.id, lv); act(r, r.ok ? `${F.name} ${r.lv}단계!` : ''); }, false, sc ? 'scar' : '');
+      const facility = card(F.dedicated ? dedicated : s1, title, eff, btn, () => purchase(F.id,lv,F.name), false, sc ? 'scar' : '');
       facility.dataset.facility = F.id;
       facility.dataset.level = String(lv);
       const head = facility.querySelector('.upg-head');

@@ -868,7 +868,7 @@ export function createRenderer(cvs) {
   function setHudTarget(x, y) { hudCss = x == null ? null : { x, y }; }
 
   let raidGate = 0, raidEntry = null, raidAtlas = null, raidSky = null, paintedGates = null;
-  let raidFacilities = {}, raidFacilityDrawn = [], facilityFx=[], facilityEvents=0, facilityStates=[];
+  let raidFacilities = {}, raidFacilityDrawn = [], facilityFx=[], facilityEvents=0, facilityStates=[], facilityOwnedDrawn=[], facilityEventTypes={};
   function setRaidGate(tier, facilities = {}) {
     raidGate = clamp(tier | 0, 0, 3);
     // Display-only snapshot of actual active owned facilities, never infer ownership from combat wall/armor.
@@ -891,7 +891,7 @@ export function createRenderer(cvs) {
 
   function reset() {
     raidEntry = null;
-    raidFacilities = {}; raidFacilityDrawn = []; facilityFx=[]; facilityEvents=0; facilityStates=[];
+    raidFacilities = {}; raidFacilityDrawn = []; facilityFx=[]; facilityEvents=0; facilityStates=[]; facilityOwnedDrawn=[]; facilityEventTypes={};
     for (const p of parts) p.on = false;
     nFree = 0; nLive = 0; spawnBudget = SPAWN_CAP;
     for (let i = MAX_PARTS - 1; i >= 0; i--) pFree[nFree++] = i;
@@ -1229,7 +1229,7 @@ export function createRenderer(cvs) {
     const sp = q.sp || [];
     for (const e of ev) {
       if(s.raid?.facilityState && typeof e.t==='string' && e.t.startsWith('fac_') && FACILITY_ART_IDS.includes(e.id)){
-        facilityEvents++;
+        facilityEvents++; facilityEventTypes[e.t]=(facilityEventTypes[e.t]||0)+1;
         if(facilityFx.length>=64)facilityFx.shift();
         facilityFx.push({...e,drawTick:s.tick});
         continue;
@@ -4753,7 +4753,7 @@ export function createRenderer(cvs) {
   // D8: immutable world anchors. No fake turret fire or unowned facility effect.
   function drawFixedRaidLine(s) {
     const front = s.raid.front, z = front.lineZ;
-    raidFacilityDrawn = [];
+    raidFacilityDrawn = []; facilityOwnedDrawn=[];
     const shown = (id, sprite, x, depth, width) => {
       if (raidPiece(sprite, x, depth, width) && !raidFacilityDrawn.includes(id)) raidFacilityDrawn.push(id);
     };
@@ -4789,10 +4789,12 @@ export function createRenderer(cvs) {
           ctx.globalAlpha=1;
           if(!inactive&&!broken){
             ctx.fillStyle='#241A2C';ctx.fillRect(x,y-3,w,2);
-            const ratio=f.maxHp>0?Math.max(0,Math.min(1,f.hp/f.maxHp)):f.cdTicks>0?Math.max(0,1-f.cdTicks/(f.spec?.cd||f.cdTicks)):1;
-            ctx.fillStyle=f.cdTicks>0?'#D8B36D':'#8EE6B1';ctx.fillRect(x,y-3,Math.round(w*ratio),2);
+            const ratio=f.maxHp>0?Math.max(0,Math.min(1,f.hp/f.maxHp)):1;
+            ctx.fillStyle='#8EE6B1';ctx.fillRect(x,y-3,Math.round(w*ratio),2);
+            if(f.cdTicks>0){ctx.fillStyle='#241A2C';ctx.fillRect(x,y-6,w,2);ctx.fillStyle='#D8B36D';ctx.fillRect(x,y-6,Math.round(w*Math.max(0,Math.min(1,1-f.cdTicks/(f.spec?.cd||f.cdTicks)))),2);}
           }else{ctx.strokeStyle='#D78D88';ctx.beginPath();ctx.moveTo(x,y+2);ctx.lineTo(x+w,y+h-2);ctx.stroke();}
           ctx.restore();
+          if(!facilityOwnedDrawn.includes(f.id))facilityOwnedDrawn.push(f.id);
           if(f.active&&!raidFacilityDrawn.includes(f.id))raidFacilityDrawn.push(f.id);
         }
       }
@@ -5081,7 +5083,7 @@ export function createRenderer(cvs) {
         groundMs: +groundMs.toFixed(2), putMs: +putMs.toFixed(2), drawMs: +drawMs.toFixed(2),
         lateBakes: atlas.lateBakes, sealed: atlas.sealed, biomes: atlas.groups(), parts: nLive, hitbox: hitboxOn,
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
-        raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), events: facilityEvents },
+        raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
         squad: { units: units.length, fading: fading.length, comp: fComp ? fComp.join(',') : '', rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
       };
     },
