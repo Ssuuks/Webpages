@@ -90,12 +90,12 @@ test('125: six-region production renderer and bounded cache/LOD, mobile Chromium
             r.draw(s,0,elapsed,prev);elapsed=0;frames++;
             const inf=r.info;maxPages=Math.max(maxPages,inf.pages);maxGroups=Math.max(maxGroups,inf.biomes.length);
             const q=s.squad.z;
-            const near=o=>o.z>q+1&&o.z<q+20&&!o.passed;
+            const near=o=>o.z>q+1&&o.z<q+20&&!o.passed&&o.alive!==false;
             const obs=s.props.filter(near),foes=s.foes.filter(near);
             for(const o of obs)obstacleKinds.add(o.kind);
             for(const o of foes)foeKinds.add(o.kind);
             if(!captured.has('road')&&obs.length&&foes.length){shot(bid+'-road');captured.add('road');minColors=Math.min(minColors,colors());}
-            if(s.boss&&s.boss.hp>0&&!s.boss.enraged&&s.stats.bossT>1&&!captured.has('normal')){shot(bid+'-normal');captured.add('normal');minColors=Math.min(minColors,colors());}
+            if(s.boss&&s.boss.hp>0&&!s.boss.enraged&&s.boss.t>1&&!captured.has('normal')){shot(bid+'-normal');captured.add('normal');minColors=Math.min(minColors,colors());}
             if(s.boss&&s.boss.hp>0&&s.boss.enraged&&!captured.has('rage')){shot(bid+'-rage');captured.add('rage');minColors=Math.min(minColors,colors());}
             if(ev){shot(bid+'-event-'+ev.t);captured.add(ev.t);}
           }
@@ -111,19 +111,22 @@ test('125: six-region production renderer and bounded cache/LOD, mobile Chromium
         r.reset();r.setQuality(quality);r.setFrozen(false);
         const s=make(35,n);
         const prev=s.squad.z;
-        const before=C.stateHash(s);
+        let hashUnchanged=true;
         const frames=[],cost=[];
         let last;
         await new Promise(resolve=>{let i=0;function tick(now){
+          // Advance the controlled clock outside draw so the frozen-frame optimization cannot skew timing.
+          s.t+=1/60;
+          const before=C.stateHash(s);
           const start=performance.now();
-          // draw only: game state must stay unchanged; active world time for rendering.
           r.draw(s,0,1/60,prev);
           const end=performance.now();
+          hashUnchanged &&= before===C.stateHash(s);
           if(i>=12){if(last!==undefined)frames.push(now-last);cost.push(end-start);}
           last=now;if(++i<102)requestAnimationFrame(tick);else resolve();
         }requestAnimationFrame(tick);});
         const inf=r.info;
-        bench.push({quality,n,frames:frames.length,median:pct(frames,.5),p95:pct(frames,.95),drawP95:pct(cost,.95),info:inf,hashUnchanged:before===C.stateHash(s)});
+        bench.push({quality,n,frames:frames.length,median:pct(frames,.5),p95:pct(frames,.95),drawP95:pct(cost,.95),info:inf,hashUnchanged});
         if(!baseline)shot('lod-'+quality+'-'+n);
       }
       return {initial,rows,bench,shots,final:r.info};
