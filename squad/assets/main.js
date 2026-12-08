@@ -24,8 +24,8 @@ import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { recordRoll, firstSortie, beginFirstSortie, recallDue, bossBand, patName, arenaLine } from './chronicle.js';
-import { healSortie, recordSettle, claimDirectRaidSettlement } from './guard.js';
-import { syncDefense, FACS, facOn, buildFac } from './defense.js';
+import { healSortie, recordSettle, claimDirectRaidSettlement, raidDue } from './guard.js';
+import { syncDefense, FACS, facOn, buildFac, autoDefend, hireDefend } from './defense.js';
 import { onBoot, onBegin, onFinish, onEndless, onRaid, townNews, newsLeft, newsText, labOpt, bonusCoins, tapPlaza, answerCamp } from './village.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf } from './bond.js';
 import { sendInfo, dispatch } from './send.js';
@@ -629,8 +629,30 @@ const story = createStoryView({
 });
 /* 밤 행렬(raidview.js — 단계 5): 비상 띠 · 방어 시트 · 수비대 막사 · 방어전 결과. 셈은 guard.js, 판은 core.newRaid */
 let settlingFixedRaid = false;
+// Side defense uses the same writer lock as direct settlement and facility purchase.
+// Re-read inside the lock; the displayed alert must still be the active alert.
+async function settleSideRaid(how,expected,pick) {
+  const transact=()=>{
+    if(storageMode()==='ok'){
+      const fresh=load();
+      if(fresh.corrupt)return {ok:false,why:'저장을 확인해 주세요'};
+      data=fresh;
+    }
+    const r=raidDue(data);
+    if(!r||r.c!==expected.c||r.k!==expected.k)
+      return {ok:false,stale:true,why:'이미 정산됐거나 지난 행렬이에요'};
+    const res=how==='auto'?autoDefend(data,pick):hireDefend(data);
+    if(res.ok)save(data);
+    return res;
+  };
+  if(storageMode()==='ok'&&navigator.locks?.request){
+    try{return await navigator.locks.request('squad.v1:settlement',transact);}
+    catch(e){console.error(e);return {ok:false,why:'저장을 다시 확인해 주세요'};}
+  }
+  return transact();
+}
 const raidView = createRaidView({
-  data: () => data, save: () => { if(!settlingFixedRaid) save(data); }, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
+  data: () => data, save: () => { if(!settlingFixedRaid) save(data); }, settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
   start: (level, st, meta) => startRaid(level, st, meta),
