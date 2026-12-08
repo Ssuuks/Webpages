@@ -326,3 +326,176 @@ test('114: 모바일 성장·원화 실패·잠긴 장식·알림 16개 FIFO', {
     }
   }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 });
+
+
+// #138 independent mobile contract. Production files are unchanged from the UX head.
+test('138: mobile town underlay, inert, camera restoration and real sortie', {timeout:240000}, async t=>{
+  if(!chromium){t.skip('로컬 Playwright 없음');return;}
+  const server=await serve(), browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  const record=await evidence(context,page,'ux138','mobile-underlay',errors);
+  const world=page.locator('#townWorld');
+  const snapshot=()=>page.evaluate(()=>{
+    const town=document.querySelector('#scrTown'), w=document.querySelector('#townWorld'), cv=document.querySelector('#cv'), s=window.__squad.state;
+    return {hidden:town.hidden,inert:town.inert,z:town.style.zIndex,canvas:getComputedStyle(cv).visibility,hud:document.querySelector('#hud').hidden,
+      x:w.scrollLeft,y:w.scrollTop,tick:s?.tick,t:s?.t,phase:s?.phase,mode:window.__squad.mode};
+  });
+  const camera=p=>[p.x,p.y];
+  const clock=p=>[p.tick,p.t,p.phase];
+  async function underlay(id,at) {
+    await page.locator('#'+id).waitFor({state:'visible'});
+    const a=await snapshot();
+    assert.equal(a.hidden,false);assert.equal(a.inert,true);assert.equal(a.z,'19');
+    assert.equal(a.canvas,'hidden');assert.equal(a.hud,true);
+    assert.deepEqual(camera(a),camera(at),'town camera retained behind '+id);
+    const focused=await page.evaluate(()=>{const b=document.querySelector('#btnPlay');b.focus();return document.activeElement===b});
+    assert.equal(focused,false,'inert town cannot receive focus');
+    await page.waitForTimeout(700);
+    const b=await snapshot();
+    assert.deepEqual(clock(b),clock(a),'attract battle clock must not advance behind '+id);
+    assert.deepEqual(camera(b),camera(a));
+    await record.capture(id);
+  }
+  async function restored(at) {
+    await page.waitForFunction(()=>!document.querySelector('#scrTown').inert&&!document.querySelector('#scrTown').hidden);
+    const a=await snapshot();
+    assert.deepEqual(camera(a),camera(at),'town camera restored');
+    assert.equal(a.z,'');assert.equal(a.canvas,'hidden');assert.equal(a.hud,true);
+  }
+  try {
+    const save=playedSave({maxL:5,plays:4,stars:{1:2,2:2,3:2,4:2}});
+    await context.addInitScript({content:'localStorage.setItem("squad.v1",'+JSON.stringify(JSON.stringify(save))+');'});
+    await page.goto('http://127.0.0.1:'+server.address().port+'/squad/');
+    await page.locator('#scrTown').waitFor({state:'visible'});
+    await page.waitForTimeout(SETTLE);
+    await touchPan(page,world);
+    const p=await snapshot();
+    assert.ok(p.t!==undefined || p.tick!==undefined,'attract state exists');
+    await page.waitForTimeout(700);
+    assert.deepEqual(clock(await snapshot()),clock(p),'town itself stops attract');
+    await page.locator('#btnFacilities').tap();
+    await page.locator('#townFacilityList').getByRole('button',{name:/본부/}).first().tap();
+    await underlay('scrLevels',p);
+    // A physical-coordinate touch while the underlay is inert must not reach the town.
+    const point=await page.evaluate(()=>{
+      const w=document.querySelector('#townWorld').getBoundingClientRect();
+      const town=document.querySelector('#scrTown');
+      window.__townInputEvents=0;
+      for(const name of ['pointerdown','touchstart','click'])town.addEventListener(name,()=>window.__townInputEvents++,true);
+      for(let y=Math.max(2,Math.ceil(w.top)+8);y<Math.min(innerHeight-2,w.bottom);y+=13)
+        for(let x=Math.max(2,Math.ceil(w.left)+8);x<Math.min(innerWidth-2,w.right);x+=13){
+          const el=document.elementFromPoint(x,y);
+          if(el && !town.contains(el) && !el.closest('button,a,input,select,textarea,[role="button"],summary,label'))return {x,y};
+        }
+      return null;
+    });
+    assert.ok(point,'test requires a non-control coordinate over town world');
+    await page.touchscreen.tap(point.x,point.y);
+    assert.equal(await page.evaluate(()=>window.__townInputEvents),0,'physical touch must not reach inert town');
+    assert.equal((await snapshot()).mode,'levels');
+    assert.deepEqual(camera(await snapshot()),camera(p));
+    await page.locator('#btnPast').tap();
+    await underlay('scrPast',p);
+    await page.evaluate(()=>history.back());
+    await underlay('scrLevels',p);
+    await page.locator('#scrLevels [data-back]').tap();
+    await restored(p);
+    await touchPan(page,world);
+    const hq=page.locator('.tw-spot[data-b="hq"]');
+    await hq.scrollIntoViewIfNeeded();
+    const direct=await snapshot();
+    await hq.tap();
+    await underlay('scrLevels',direct);
+    await page.locator('#scrLevels [data-back]').tap();
+    await restored(direct);
+    await page.locator('#btnPlay').tap();
+    await page.locator('#scrCard').waitFor({state:'visible'});
+    const card=await snapshot();
+    assert.equal(card.hidden,true);assert.equal(card.inert,false);assert.equal(card.canvas,'visible');
+    await page.locator('#cardGo:not(.off)').tap({timeout:10000}).catch(async e=>{
+      if(await page.evaluate(()=>window.__squad.mode)!=='play')throw e;
+    });
+    await page.waitForFunction(()=>window.__squad.mode==='play');
+    const live=await snapshot();
+    assert.equal(live.hidden,true);assert.equal(live.inert,false);assert.equal(live.canvas,'visible');assert.equal(live.hud,false);
+    for(let i=0;i<5&&await page.locator('#guide').isVisible();i++){await page.waitForTimeout(350);await page.locator('#guideOk').tap();await page.waitForTimeout(350);}
+    await page.locator('#btnPause').tap();
+    await page.locator('#scrPause').waitFor({state:'visible'});
+    await page.locator('#pSet').tap();
+    await page.locator('#scrSet').waitFor({state:'visible'});
+    const setting=await snapshot();
+    assert.equal(setting.hidden,true);assert.equal(setting.inert,false);assert.equal(setting.canvas,'visible');
+    await page.locator('#setBack').tap();
+    await page.locator('#pResume').tap();
+    await page.waitForFunction(()=>window.__squad.mode==='play');
+    assert.equal((await snapshot()).canvas,'visible');
+    assert.deepEqual(errors,[]);
+    await record.capture('actual-battle-return');
+    // Continue natural ticks with the production bot; never inject phase/result.
+    await page.evaluate(()=>{window.__squad.auto=true});
+    const deadline=Date.now()+120000;
+    while(!await page.locator('#scrResult').isVisible()&&Date.now()<deadline){
+      if(await page.locator('#guide').isVisible()){
+        await page.waitForTimeout(300);await page.locator('#guideOk').tap();
+      }
+      if(await page.locator('#scrStory').isVisible()){
+        const skip=page.locator('#scrStory').getByRole('button',{name:/건너뛰기/});
+        if(await skip.isVisible())await skip.tap();
+      }
+      await page.waitForTimeout(250);
+    }
+    const end=await page.evaluate(()=>{const a=window.__squad,s=a.state;return {mode:a.mode,phase:s?.phase,tick:s?.tick,t:s?.t,endT:s?.endT,guide:!document.querySelector('#guide').hidden,head:document.querySelector('#guideHead').textContent,text:document.querySelector('#guideText').textContent}});
+    assert.ok(await page.locator('#scrResult').isVisible(),JSON.stringify({end,errors}));
+    assert.ok(['won','lost'].includes(end.phase));
+    assert.equal((await snapshot()).hidden,true);assert.equal((await snapshot()).canvas,'visible');
+    await page.locator('#resUpg').tap();
+    await page.locator('#scrUpg').waitFor({state:'visible'});
+    assert.equal((await snapshot()).hidden,true);assert.equal((await snapshot()).canvas,'visible');
+    await page.locator('#upgBack').tap();
+    await page.locator('#scrResult').waitFor({state:'visible'});
+    assert.deepEqual(errors,[]);
+    await record.capture('natural-result-upgrade-return');
+  }finally{try{await record.finish();}finally{await context.close();await browser.close();await new Promise(resolve=>server.close(resolve));}}
+});
+
+
+// Auto defense uses the real side-settlement path; outcome can legitimately be win or loss.
+test('138: town underlay survives automatic raid result and barracks', {timeout:90000}, async t=>{
+  if(!chromium){t.skip('로컬 Playwright 없음');return;}
+  const server=await serve(),browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  const record=await evidence(context,page,'ux138','automatic-defense',errors);
+  const snap=()=>page.evaluate(()=>{const town=document.querySelector('#scrTown'),w=document.querySelector('#townWorld');return {hidden:town.hidden,inert:town.inert,canvas:getComputedStyle(document.querySelector('#cv')).visibility,x:w.scrollLeft,y:w.scrollTop}});
+  try{
+    const save=playedSave({maxL:5,plays:4,stars:{1:2,2:2,3:2,4:2}});
+    save.coins=100000;save.guard.n=80;save.fort.fac={tower:1};
+    await context.addInitScript({content:'localStorage.setItem("squad.v1",'+JSON.stringify(JSON.stringify(save))+');'});
+    await page.goto('http://127.0.0.1:'+server.address().port+'/squad/');
+    await page.locator('#raidBand').waitFor({state:'visible'});
+    await page.waitForTimeout(SETTLE);
+    await touchPan(page,page.locator('#townWorld'));
+    const before=await snap();
+    await page.locator('#raidBand').tap();
+    await page.locator('#scrRaid').waitFor({state:'visible'});
+    assert.equal(await page.locator('#rdAuto').isEnabled(),true,'fixture must have an operational watchtower and funds');
+    await page.locator('#rdAuto').tap();
+    await page.locator('#scrRaidRes').waitFor({state:'visible'});
+    assert.match(await page.locator('#rrTitle').innerText(),/막았어요|못 막았어요/);
+    assert.deepEqual(await snap(),{...before,inert:true});
+    await record.capture('auto-result');
+    await page.locator('#rrBarracks').tap();
+    await page.locator('#scrGuard').waitFor({state:'visible'});
+    assert.deepEqual(await snap(),{...before,inert:true});
+    await page.locator('#gdBack').tap();
+    await page.locator('#scrRaidRes').waitFor({state:'visible'});
+    await page.locator('#rrTown').tap();
+    await page.waitForFunction(()=>!document.querySelector('#scrTown').hidden&&!document.querySelector('#scrTown').inert);
+    assert.deepEqual(await snap(),before);
+    assert.deepEqual(errors,[]);
+    await record.capture('auto-raid-town-return');
+  }finally{try{await record.finish();}finally{await context.close();await browser.close();await new Promise(resolve=>server.close(resolve));}}
+});
