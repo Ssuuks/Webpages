@@ -1,4 +1,5 @@
 import test from 'node:test';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import * as C from '../assets/core.js';
 import { RAID_TABLE } from '../assets/raidtable.js';
@@ -164,4 +165,39 @@ test('D8: checkpoint cannot claim completion before legacy and fixed results exi
   assert.equal(both.allSelectedPass,true);
   assert.equal(both.full,false);
   assert.equal(frontReport([legacy,fixed,{...legacy,k:2},{...fixed,k:2,inBand:false}],cells,400,false).allSelectedPass,false);
+});
+
+// Independent Test B values are preserved verbatim as an offline evidence fixture.
+test('D8: all 36 default runtime rows equal independent candidates; legacy and repair are separate', () => {
+  const expected = JSON.parse(fs.readFileSync(new URL('../tools/raidfront-verified-36.json', import.meta.url), 'utf8'));
+  assert.equal(Object.keys(expected).length, 36);
+  const base = JSON.stringify(RAID_TABLE);
+  C.useRaid(RAID_TABLE);
+  try {
+    for (let c = 1; c <= 3; c++) for (let k = 1; k <= 12; k++) {
+      const key = c + ':' + k, [wave,boss] = expected[key];
+      assert.ok(Number.isFinite(wave) && wave > 0 && Number.isFinite(boss) && boss > 0, key);
+      assert.deepEqual(C.raidFrontTuning(c,k), {wave,boss}, key);
+      const row = RAID_TABLE.rows[c][k];
+      assert.equal(row.front, undefined, key);
+      const opts = {c,k,n:row.n,gun:row.gun,armor:row.armor,units:row.units,lead:{id:'mungchi'}};
+      const fixed = C.newRaid({...opts,fixedFront:true});
+      const legacy = C.snapshot(C.newRaid(opts));
+      const repair = C.snapshot(C.newRaid({...opts,fix:true,fixedFront:true}));
+      assert.ok(fixed.raid.front && fixed.raid.front.pending.length, key);
+      assert.equal(fixed.squad.z,0,key);
+      assert.equal(fixed.squad.vz,0,key);
+      assert.equal(legacy.raid.front,undefined,key);
+      assert.equal(repair.raid.front,undefined,key);
+      const override = {...RAID_TABLE,rows:{...RAID_TABLE.rows,[c]:{...RAID_TABLE.rows[c],[k]:{...row,front:{wave,boss}}}}};
+      C.useRaid(override);
+      assert.deepEqual(C.snapshot(C.newRaid({...opts,fixedFront:true})),C.snapshot(fixed),key);
+      assert.deepEqual(C.snapshot(C.newRaid(opts)),legacy,key);
+      assert.deepEqual(C.snapshot(C.newRaid({...opts,fix:true,fixedFront:true})),repair,key);
+      C.useRaid(RAID_TABLE);
+    }
+    assert.equal(JSON.stringify(RAID_TABLE),base);
+    // Beyond the verified 1–3 cycle range, retain the previous fallback.
+    assert.deepEqual(C.raidFrontTuning(4,1),{wave:1,boss:1});
+  } finally { C.useRaid(RAID_TABLE); }
 });
