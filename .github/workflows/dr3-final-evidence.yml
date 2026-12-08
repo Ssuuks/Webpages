@@ -1,0 +1,53 @@
+name: DR3 final economic evidence (test only)
+on:
+  push:
+    branches: [chat/test-dr3-final-economy-20261209]
+permissions:
+  contents: read
+jobs:
+  economy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - path: direct
+            strategy: guard_first
+            cycles: 1
+          - path: auto
+            strategy: mixed
+            cycles: 1
+          - path: hire
+            strategy: mixed
+            cycles: 2
+    name: ${{ matrix.path }}-${{ matrix.strategy }}
+    env:
+      DR_PATH: ${{ matrix.path }}
+      DR_STRATEGY: ${{ matrix.strategy }}
+      DR_CYCLES: ${{ matrix.cycles }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exact common runner, no numerical or product modification
+        run: |
+          git rev-parse HEAD
+          git diff --stat 534d33fc0df3f0a3fb8e4b5d3a14c177c078e28c HEAD
+          node --input-type=module <<'JS'
+          import {growthFlow,config,trialAuto} from './squad/tools/dr3-runner.mjs';
+          import * as G from './squad/assets/guard.js';
+          import * as D from './squad/assets/defense.js';
+          import assert from 'node:assert/strict';
+          const path=process.env.DR_PATH,strategy=process.env.DR_STRATEGY,cycles=Number(process.env.DR_CYCLES),seed=config.economy.newPilotSeeds.from;
+          const a=growthFlow(path,seed,strategy,{cycles,maxL:60});
+          const facilities=['barricade','tower','lamp','bell','magazine','infirmary','mg_tower','mortar'];
+          const raids=a.raids.map(x=>({c:x.c,k:x.k,L:x.L,maxL:x.maxL,how:x.how,result:x.result,paidFailure:x.paidFailure,attempts:x.attempts.map(t=>({L:t.L,won:t.won,t:t.t,fin:t.fin,start:t.start,settled:t.settled})),B:G.baseB(x.before),fee:x.how==='hire'?D.hireCost(x.before,x.k):x.how==='auto'?D.autoCost(x.before):0,autoP:x.how==='auto'?trialAuto(x.before,x.c,x.k).p:null,before:{coins:x.before.coins,parts:x.before.parts,fac:x.before.fort.fac,guard:G.guardReady(x.before),bp:Object.keys(x.before.guard.bp)},after:x.after}));
+          const ps=a.purchases.filter(p=>facilities.includes(p.id));
+          const investments=a.purchases.reduce((o,p)=>{const k=facilities.includes(p.id)?'facility':'guard';o[k].coins+=p.coin;o[k].parts+=p.parts||0;return o},{facility:{coins:0,parts:0},guard:{coins:0,parts:0}});
+          const end={cycle:a.save.cycle,maxL:a.save.maxL,coins:a.save.coins,parts:a.save.parts,guard:G.guardReady(a.save),fac:a.save.fort?.fac,bp:Object.keys(a.save.guard?.bp||{})};
+          console.log('DR3_FINAL_ECONOMY '+JSON.stringify({path,strategy,cycles,seed,stuck:a.stuck||null,reached:a.levels.at(-1),end,raids,purchases:ps,investments,repairs:a.repairs}));
+          assert.ok(end.coins>=0&&end.parts>=0);
+          assert.ok(raids.every(x=>x.attempts.every(t=>t.settled)));
+          JS
