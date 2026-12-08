@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {growthFlow,compareOwned,growthPilot,config} from '../tools/dr3-runner.mjs';
+import {growthFlow,compareOwned,growthPilot,referenceInvestmentPilot,config} from '../tools/dr3-runner.mjs';
 import {defaults,normalize} from '../assets/store.js';
 test('DR shared actual growth driver from defaults, first alert no forced victory',()=>{
  const g=growthFlow('direct',101,'mixed',{cycles:1,maxL:5});
@@ -36,4 +36,10 @@ test('DR retry pilot never immediately retries injured guard', {timeout:180000},
  const p=growthPilot('direct',config.economy.newPilotSeeds.from+1,'mixed',{maxL:10,pairedN:config.combat.newExploration.n});
  console.log('DR3_EARLY_PILOT '+JSON.stringify(p));
  for(const a of p.alerts)for(let i=1;i<a.attemptLevels.length;i++)assert.ok(a.attemptLevels[i]>a.attemptLevels[i-1]);
+});
+
+test('DR pre-registered representative legal Lv1 investment exploration', {timeout:180000},()=>{
+ const result=referenceInvestmentPilot();console.log('DR3_REFERENCE_INVESTMENT '+JSON.stringify(result));
+ assert.equal(result.length,config.combat.judgment.referenceInvestedExploration.cells.length);
+ for(const r of result){assert.equal(r.off.n,24);assert.equal(r.on.n,24);}
 });

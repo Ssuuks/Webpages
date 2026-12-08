@@ -1,6 +1,6 @@
 {
   "id": "DR3-DR4-shared-v0",
-  "status": "APPROVED_UNLOCK_PRICE_SLOTS_COMBAT_HOLD",
+  "status": "APPROVED_JUDGMENT_SCOPE_COMBAT_RECOMMENDATION_PENDING_APPROVAL",
   "baselineMain": "b61ca2ddb56515939054353455e49c21954db3b2",
   "startGate": {
     "mergedPRs": [
@@ -214,7 +214,86 @@
       "seedStart": 779000,
       "n": 400
     },
-    "paired": true
+    "paired": true,
+    "judgment": {
+      "approvedBy": "https://github.com/Ssuuks/Webpages/pull/144#issuecomment-7532071240",
+      "reference": {
+        "guard": "C.raidRow(c,k), lead mungchi, fixedFront true, no purchased facility or consumables",
+        "winRate": [
+          0.7,
+          0.85
+        ],
+        "meanWinSeconds": [
+          30,
+          45
+        ],
+        "reuseD8_36_ifUnchanged": true
+      },
+      "investment": {
+        "winRateUpperCap": null,
+        "metrics": [
+          "same-save off/on wins",
+          "winning seconds",
+          "survivors",
+          "actual cost",
+          "facility effect ledger",
+          "idle vs controlled"
+        ],
+        "doNotNerfForHighWinRate": true
+      },
+      "facilityShareHypothesisOnly": true,
+      "forbidden": [
+        "global enemy strengthening",
+        "player-power difficulty scaling",
+        "posthoc fixture changes",
+        "duplicate simulator"
+      ],
+      "referenceInvestedExploration": {
+        "status": "PREREGISTERED_BEFORE_RUN",
+        "seedStart": 889200,
+        "n": 24,
+        "cells": [
+          {
+            "c": 1,
+            "k": 7,
+            "ids": [
+              "barricade",
+              "lamp",
+              "tower",
+              "mg_tower"
+            ],
+            "level": 1
+          },
+          {
+            "c": 1,
+            "k": 10,
+            "ids": [
+              "barricade",
+              "lamp",
+              "tower",
+              "mg_tower",
+              "mortar"
+            ],
+            "level": 1
+          },
+          {
+            "c": 1,
+            "k": 12,
+            "ids": [
+              "barricade",
+              "lamp",
+              "tower",
+              "mg_tower",
+              "mortar"
+            ],
+            "level": 1
+          }
+        ],
+        "purpose": "Legal representative Lv1 owned investment, based on reached IDs in seed101; off is exact D8 reference, on is explicit investment effect, not a second uninvested reference; evaluate both separately. No tuning selection from holdout."
+      },
+      "recommendation": "KEEP_CURRENT_EFFECT_CANDIDATES_PENDING_FINAL_APPROVAL",
+      "approvalStatus": "NOT_FINAL_NUMERICAL_APPROVAL"
+    }
   },
   "economy": {
     "baselineSeeds": {
