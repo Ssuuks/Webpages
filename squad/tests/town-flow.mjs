@@ -142,7 +142,7 @@ test('114: 모바일 성장·원화 실패·잠긴 장식·알림 16개 FIFO', {
   const server=await serve(), browser=await chromium.launch({headless:true});
   const stars=n=>Object.fromEntries(Array.from({length:60},(_,i)=>[i+1,n]));
   try {
-    for(const [name,ended,all3] of [['camp',0,false],['village',1,false],['town',2,false],['castle',2,true]]){
+    for(const [name,ended,all3] of [['camp',0,false],['village',1,false],['town',1,true],['castle',2,true]]){
       const fixture=playedSave({maxL:ended?61:2,plays:ended?60:1,stars:ended?stars(all3?3:2):{1:2}});
       fixture.cycle=ended+1; fixture.endSeen=ended; fixture.nagged=1;
       if(ended===2) fixture.cyc[2]={maxL:61,cur:61,stars:stars(2),best:{},fails:{}};
