@@ -47,3 +47,34 @@ test('separate diagnostic log bounded; save data not changed; unavailable storag
   const d=defaults(), before=structuredClone(d);
   partsEvent(d,'none',1);assert.deepEqual(d,before);
 });
+
+test('B11: same campaign reward from stale tabs is one diagnostic event; other rewards remain distinct',()=>{
+  const data=new Map(), ls={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+  const reward={reason:'campaign-king-first',delta:CALL.egg,balance:CALL.egg,runId:'same-run',cycle:2,L:10};
+  const d=defaults(); d.parts=CALL.egg;
+  setPartsObserver(e=>addPartsLog(e,ls));
+  try {
+    // Two finish callers that both computed paid=true from a stale save.
+    partsEvent(d,reward.reason,reward.delta,{runId:reward.runId,cycle:2,L:10});
+    partsEvent(d,reward.reason,reward.delta,{runId:reward.runId,cycle:2,L:10});
+    assert.equal(loadPartsLog(ls).length,1);
+    assert.equal(summarizeParts(loadPartsLog(ls))[reward.reason].in,CALL.egg);
+  } finally { setPartsObserver(null); }
+  // The storage read itself can interleave with another tab's write.
+  data.clear();
+  let interleave=true;
+  const stale={getItem(k){const old=ls.getItem(k);if(interleave){interleave=false;addPartsLog(reward,ls);}return old;},setItem:ls.setItem};
+  addPartsLog(reward,stale);
+  assert.equal(loadPartsLog(ls).length,1);
+  // Raw exported duplicates are also suppressed; old rows without IDs are not guessed at.
+  const old={reason:reward.reason,delta:CALL.egg,cycle:2,L:10};
+  const events=[reward,{...reward,at:123},{...reward,runId:'different-run'},old,old];
+  assert.equal(summarizeParts(events)[reward.reason].n,4);
+  ls.setItem(PARTS_LOG_KEY,JSON.stringify(events));
+  assert.equal(loadPartsLog(ls).length,4);
+  // A repeatable purchase does not get deduped even if metadata is identical.
+  addPartsLog({reason:'call',delta:-CALL.parts,runId:'same-run'},ls);
+  addPartsLog({reason:'call',delta:-CALL.parts,runId:'same-run'},ls);
+  assert.equal(summarizeParts(loadPartsLog(ls)).call.n,2);
+  assert.equal(d.parts,CALL.egg);
+});

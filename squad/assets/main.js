@@ -3460,7 +3460,7 @@ function finish() {
   // 부품(알 자리 — 알 하나 = 부품 CALL.egg): 2회차부터, 대왕 레벨(10의 배수)을 그 회차에서 처음 깰 때
   const partReward = campaignParts({ paid, won, cycle: cyc, L, prevStars });
   const egg = partReward > 0;
-  if (egg) { data.parts += partReward; partsEvent(data, 'campaign-king-first', partReward, { cycle: cyc, L }); }
+  if (egg) { data.parts += partReward; partsEvent(data, 'campaign-king-first', partReward, { cycle: cyc, L, runId: run?.id }); }
   const newStars = paid ? Math.max(0, stars - prevStars) : 0;
   coins += newStars * 20;
   data.coins += coins;

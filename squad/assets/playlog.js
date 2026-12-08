@@ -132,20 +132,38 @@ export function partsEvent(d, reason, delta, meta = {}) {
   if (!partsObserver || !Number.isInteger(delta) || !delta) return;
   try { partsObserver({ reason, delta, balance: d.parts | 0, cycle: d.cycle | 0, day: d.town?.day | 0, ...meta }); } catch { /* 진단 실패는 놀이를 막지 않는다 */ }
 }
+// The same resumed campaign run may finish in two tabs from stale snapshots.
+ // A first-king reward is one logical event per run/cycle/level, even if both
+ // tabs reached the observer. Unkeyed historical events and repeatable purchases
+ // remain distinct. This is diagnostic deduplication, not an atomic save lock.
+function partsIdentity(e) {
+  return e?.reason === 'campaign-king-first' && typeof e.runId === 'string' && e.runId.length > 0 &&
+    Number.isInteger(e.cycle) && Number.isInteger(e.L) && Number.isInteger(e.delta) && e.delta > 0
+    ? JSON.stringify([e.reason, e.runId, e.cycle, e.L]) : null;
+}
+function uniqueParts(events) {
+  const seen = new Set();
+  return events.filter(e => {
+    const key = partsIdentity(e);
+    if (key === null) return true;
+    if (seen.has(key)) return false;
+    seen.add(key); return true;
+  });
+}
 export function loadPartsLog(ls) {
-  try { const a = JSON.parse((ls ?? globalThis.localStorage).getItem(PARTS_LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; }
+  try { const a = JSON.parse((ls ?? globalThis.localStorage).getItem(PARTS_LOG_KEY) || '[]'); return Array.isArray(a) ? uniqueParts(a) : []; } catch { return []; }
 }
 export function addPartsLog(event, ls) {
   try {
     ls ??= globalThis.localStorage;
     const a = loadPartsLog(ls);
     a.push({ ...event, at: Date.now() });
-    ls.setItem(PARTS_LOG_KEY, JSON.stringify(a.slice(-PARTS_LOG_MAX)));
+    ls.setItem(PARTS_LOG_KEY, JSON.stringify(uniqueParts(a).slice(-PARTS_LOG_MAX)));
   } catch { /* 저장 공간 부족/차단: 진단만 생략 */ }
 }
 export function summarizeParts(events) {
   const out = new Map();
-  for (const e of events) {
+  for (const e of uniqueParts(events)) {
     if (!e || typeof e.reason !== 'string' || !Number.isInteger(e.delta) || !e.delta) continue;
     if (!out.has(e.reason)) out.set(e.reason, { n: 0, in: 0, out: 0, net: 0 });
     const row = out.get(e.reason);
