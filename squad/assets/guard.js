@@ -91,6 +91,8 @@ export function raidDue(d) {
   const done = R && R.c === c && R.done ? R.done[raidL(k)] : '';
   return done ? null : { c, k, L: raidL(k) };
 }
+// Fixed-front settlement claim: current alert and unique attempt, including failed retries.
+export function claimDirectRaidSettlement(d,c,k,id){const r=raidDue(d);if(!r||r.c!==c||r.k!==k||typeof id!=='string'||!id||!d.raid)return false;const seen=Array.isArray(d.raid.drSettled)?d.raid.drSettled:[];if(seen.includes(id))return false;d.raid.drSettled=[...seen,id].slice(-64);return true;}
 export const raidDone = (d, c, k) => !!(d.raid && d.raid.c === c && d.raid.done && d.raid.done[raidL(k)]);
 /* 다음 밤 행렬(레벨 카드 · 마을): 진행 중인 회차에서 아직 경보가 오지 않은 첫 행렬과, 그 경보까지 깨야 할 레벨 수. 열둘을 다 맞았으면 null */
 export function raidNext(d) {
