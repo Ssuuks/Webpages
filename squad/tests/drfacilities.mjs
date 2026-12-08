@@ -116,3 +116,28 @@ test('Test A: all purchase failures are no-op; dedicated slots and exact level c
   const alarm=defaults();alarm.maxL=46;syncDefense(alarm);alarm.coins=1e8;alarm.parts=999;assert.ok(raidDue(alarm));refuse(alarm,'mg_tower',0);
   assert.deepEqual(normalize(d).fort,d.fort);
 });
+
+// DR regression: default auto uses additive Q, no legacy multiplication, and inactive ownership remains visible.
+import {autoCalc,raidBellReturned} from '../assets/defense.js';
+test('DR default auto Q is independent of guard upgrades and excludes inactive facilities',()=>{
+ const d=ready();d.fort.fac={tower:1,mg_tower:1,mortar:1};d.fort.scar=['mortar'];
+ const a=autoCalc(d,1,9),legacy=autoCalc(d,1,9,{},null);
+ assert.equal(a.F,0);assert.ok(a.Q>0);assert.equal(a.R0,(a.P+a.Q)/a.T);
+ assert.equal(legacy.R0,legacy.P*(1+legacy.F)/legacy.T);
+ d.guard.n+=10;const b=autoCalc(d,1,9);assert.equal(a.Q,b.Q);assert.ok(b.P>a.P);
+ d.fort.scar=['tower','mg_tower','mortar'];assert.equal(autoCalc(d,1,9).Q,0);
+});
+test('DR all-inactive ownership is visible without effects or phantom bell return',()=>{
+ const d=ready();d.fort.fac={bell:2,lamp:1};d.fort.scar=['bell','lamp'];
+ const o={k:9,c:1,n:100,gun:1,fixedFront:true},a=C.newRaid(o);
+ const b=C.newRaid({...o,facilities:getDefenseLayout(d),wall:3,fire:3,lamp:3,medic:1,facilityAmmo:0});
+ assert.equal(b.raid.facilities.length,2);assert.ok(b.raid.facilities.every(f=>f.state==='INACTIVE'));
+ assert.equal(b.raid.facilityState,undefined);assert.equal(b.raid.front.lamp,a.raid.front.lamp);
+ for(let i=0;i<180;i++){C.step(a,{tx:0});C.step(b,{tx:0});}assert.equal(C.stateHash(a),C.stateHash(b));
+ d.fort.scar=[];b.stats.lost=50;assert.equal(raidBellReturned(b,d),0);
+});
+test('DR result bell uses actual recorded return even if save changes',()=>{
+ const d=ready(),c=single('bell');c.s.raid.front={};c.s.squad.n=50;recordFacilityLoss(c.s,50,0,true);
+ stepRaidFacilities(c.s,c.ops);d.fort.fac.bell=3;
+ c.s.stats={lost:50};assert.equal(raidBellReturned(c.s,d),c.f.contribution.returned);assert.ok(raidBellReturned(c.s,d)>0);
+});

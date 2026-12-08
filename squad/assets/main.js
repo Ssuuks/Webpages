@@ -25,7 +25,7 @@ import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { recordRoll, firstSortie, beginFirstSortie, recallDue, bossBand, patName, arenaLine } from './chronicle.js';
 import { healSortie, recordSettle, claimDirectRaidSettlement } from './guard.js';
-import { syncDefense, FACS, facOn } from './defense.js';
+import { syncDefense, FACS, facOn, buildFac } from './defense.js';
 import { onBoot, onBegin, onFinish, onEndless, onRaid, townNews, newsLeft, newsText, labOpt, bonusCoins, tapPlaza, answerCamp } from './village.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf } from './bond.js';
 import { sendInfo, dispatch } from './send.js';
@@ -628,16 +628,29 @@ const story = createStoryView({
   onFirstRecall: () => { if (mode === 'title') townView.showFirstReturn(); },
 });
 /* 밤 행렬(raidview.js — 단계 5): 비상 띠 · 방어 시트 · 수비대 막사 · 방어전 결과. 셈은 guard.js, 판은 core.newRaid */
+let settlingFixedRaid = false;
 const raidView = createRaidView({
-  data: () => data, save: () => save(data), sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
+  data: () => data, save: () => { if(!settlingFixedRaid) save(data); }, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
   start: (level, st, meta) => startRaid(level, st, meta),
   fix: (st) => fortView.finish(st),
 });
 /* 방어 시설 · 복구(fortview.js — 단계 6). 셈은 defense.js, 복구 의뢰 판은 core.newRaid({ fix }) */
+// Purchase and normal settlement share the same current-version writer lock.
+// UI passes the displayed level and does not save a second time after this resolves.
+async function purchaseFacility(id,expectedLv) {
+  const transact=()=>{
+    if(storageMode()==='ok'){const fresh=load();if(fresh.corrupt)return {ok:false,why:'저장을 확인해 주세요'};data=fresh;}
+    const res=buildFac(data,id,expectedLv);
+    if(res.ok)save(data);
+    return res;
+  };
+  if(storageMode()==='ok'&&navigator.locks?.request){try{return await navigator.locks.request('squad.v1:settlement',transact);}catch(e){console.error(e);return {ok:false,why:'저장을 다시 확인해 주세요'};}}
+  return transact();
+}
 const fortView = createFortView({
-  data: () => data, save: () => save(data), sfx, toast, compact, goTitle: () => goTitle(),
+  data: () => data, save: () => save(data), purchaseFacility, sfx, toast, compact, goTitle: () => goTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   start: (level, st, meta) => startRaid(level, st, meta),
 });
@@ -3511,7 +3524,7 @@ function clearSettledRun(id) {
 function finishNow() {
   if (resultShown) return;
   resultShown = true;
-  if (s.mode === 'raid') { if(s.raid?.front){if(storageMode()==='ok'){const fresh=load();if(!fresh.corrupt)data=fresh;}if(!claimDirectRaidSettlement(data,s.raid.c,s.raid.k,run?.id)){goTitle();toast('이미 정산됐거나 지난 행렬이에요',2200);return;}} mode = 'result'; releaseWake(); hideEta(); raidView.finish(s, run); if (!(s.raid && s.raid.fix)) { onRaid(data, { won: s.phase === 'won', lead: s.hero ? s.hero.id : '' }); save(data); } return; }   // 방어전(raidview.js) — 플레이 기록 · 별 · 진행에는 넣지 않는다 · 대장 인연(village.onRaid — 7-E2)
+  if (s.mode === 'raid') { if(s.raid?.front){if(storageMode()==='ok'){const fresh=load();if(!fresh.corrupt)data=fresh;}if(!claimDirectRaidSettlement(data,s.raid.c,s.raid.k,run?.id)){goTitle();toast('이미 정산됐거나 지난 행렬이에요',2200);return;}} mode = 'result'; releaseWake(); hideEta(); settlingFixedRaid=!!s.raid?.front; try { raidView.finish(s, run); if (!(s.raid && s.raid.fix)) { onRaid(data, { won: s.phase === 'won', lead: s.hero ? s.hero.id : '' }); save(data); } } finally { settlingFixedRaid=false; } return; }   // 방어전(raidview.js) — 플레이 기록 · 별 · 진행에는 넣지 않는다 · 대장 인연(village.onRaid — 7-E2)
   mode = 'result';
   releaseWake();
   hideEta();

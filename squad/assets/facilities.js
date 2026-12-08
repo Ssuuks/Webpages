@@ -14,8 +14,10 @@ export function getFacilityAutoScore(layout,T,kinds=[],config=FACILITY_TRIAL){re
 export function initRaidFacilities(s,layout,refD,config=FACILITY_TRIAL){
  const byId=new Map((Array.isArray(layout)?layout:[]).map(f=>[f.id,f])),n=s.squad.n,list=[];
  for(const id of FACILITY_IDS){const f=byId.get(id),lv=level(f?.level);if(!lv)continue;const [x,z,parts]=ANCHORS[id],p=config[id]||FACILITY_TRIAL[id];const hp=Math.max(1,Math.round(n*p.hp*(1+.3*(lv-1))));list.push({id,level:lv,active:f.active===true,slot:NEW_FACILITY_IDS.includes(id)?id:'legacy',x,z,parts:(parts||[[0,0]]).map(a=>a.slice()),state:f.active===true?'READY':'INACTIVE',hp,maxHp:hp,cdTicks:0,burstLeft:0,uses:0,targetId:null,contribution:{damage:0,absorbed:0,returned:0,activations:0},spec:{...p}});}
+ if(!list.length)return;
+ s.raid.facilities=list; // ownership remains visible even if every facility is inactive
  if(!list.some(f=>f.active))return;
- s.raid.facilities=list;s.raid.facilityState={seq:0,initialN:n,refD,projectiles:[],supplyUntil:0,supplyRate:0,ledger:{lost:0,eligible:0,returned:0,unrecoverable:0,medReturned:0},bossBudget:0};
+ s.raid.facilityState={seq:0,initialN:n,refD,projectiles:[],supplyUntil:0,supplyRate:0,ledger:{lost:0,eligible:0,returned:0,unrecoverable:0,medReturned:0},bossBudget:0};
 }
 const runtime=s=>s.raid?.facilityState;
 const active=(s,id)=>s.raid?.facilities?.find(f=>f.id===id&&f.state==='READY');
@@ -48,7 +50,7 @@ export function stepRaidFacilities(s,{hit,bossHit,gain}){
   let list=targets(s,f);const b=s.boss;if(b?.hp>0&&dist(f,b)<=p.range&&dist(f,b)>=(p.min||0))list.push(b);
   if(f.id==='mg_tower')list=list.filter(o=>Math.abs(o.x-f.x)<=6&&o.z>=f.z-4);
   if(!list.length){f.targetId=null;f.burstLeft=0;continue;}
-  let o=list[0];if(f.id==='mortar'){const count=a=>list.filter(b=>dist(a,b)<=p.radius).length;o=list.slice().sort((a,b)=>count(b)-count(a)||a.z-b.z||(a.id??-1)-(b.id??-1))[0];}
+  let o=list[0];if(f.id==='mortar'){const count=a=>list.filter(b=>dist(a,b)<=p.radius).length;o=list.slice().sort((a,b)=>count(b)-count(a)||Number(b.facMarkUntil>s.tick)-Number(a.facMarkUntil>s.tick)||a.z-b.z||(a.id??-1)-(b.id??-1))[0];}
   f.targetId=o===s.boss?-1:o.id;f.cdTicks=p.cd;
   if(f.id==='mg_tower'){if(!f.burstLeft)f.burstLeft=p.burst;f.burstLeft--;f.cdTicks=f.burstLeft?p.burstGap-1:Math.max(1,p.cd-(p.burst-1)*(p.burstGap-1));}
   if(f.id==='tower'){o.facMarkUntil=s.tick+p.mark;event(s,f,'fac_mark',{targetId:f.targetId,untilTick:o.facMarkUntil});}
