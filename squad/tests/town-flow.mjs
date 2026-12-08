@@ -120,3 +120,57 @@ test('390×844: 새 저장은 바로 L1, 진행한 저장은 마을 드래그 �
     await new Promise((resolve, reject) => server.close((err) => err ? reject(err) : resolve()));
   }
 });
+
+
+test('10-U6 fixedRaid: actual touch, owned facilities, stationary camera and natural settlement', {timeout:240000}, async t => {
+  if (!chromium) {t.skip('로컬 Playwright 없음');return;}
+  const server=await serve(), browser=await chromium.launch({headless:true});
+  try {
+    for(const win of [true,false]) await t.test(win?'owned facilities / win':'engineer wall without owned facility / loss',async()=>{
+      const save=playedSave({maxL:5,plays:4,stars:{1:2,2:2,3:2,4:2}});
+      save.guard.n=win?80:1;save.guard.gun=win?10:0;save.guard.armor=win?10:0;
+      save.guard.units=win?[]:[{id:'u1',cls:'engineer',grade:1,lv:1,xp:0,kit:'',hurt:0}];
+      if(!win){save.guard.open.push('engineer');save.guard.uid=1;}
+      save.fort.fac=win?{barricade:1,lamp:1,tower:1,magazine:1}:{};
+      const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+      try {
+        await context.addInitScript({content:`localStorage.setItem('squad.v1', ${JSON.stringify(JSON.stringify(save))});`});
+        const page=await context.newPage(), errors=[];
+        page.on('pageerror',e=>errors.push(e.message));
+        await page.goto(`http://127.0.0.1:${server.address().port}/squad/?fixedRaid=1`);
+        await page.locator('#raidBand').waitFor({state:'visible'});
+        await page.waitForTimeout(SETTLE);
+        await page.locator('#raidBand').tap();
+        const before=await page.evaluate(()=>{const d=window.__squad.data;return {coins:d.coins,parts:d.parts,bp:Object.keys(d.guard.bp),done:{...d.raid.done}}});
+        await page.locator('#rdGo').tap();
+        await page.waitForFunction(()=>window.__squad.state?.raid?.front&&window.__squad.mode==='play');
+        const owned=win?['barricade','lamp','magazine','tower']:[];
+        await page.waitForFunction(owned=>owned.every(id=>window.__squad.info.raidFacilities.drawn.includes(id)),owned,{timeout:15000});
+        const start=await page.evaluate(()=>({camera:window.__squad.info.camera,x:window.__squad.state.squad.x,fac:window.__squad.info.raidFacilities,wall:window.__squad.state.raid.wall}));
+        assert.deepEqual(Object.keys(start.fac.active).sort(),owned);
+        assert.deepEqual([...start.fac.drawn].sort(),owned);
+        if(!win) assert.ok(start.wall>0,'engineer wall exists independently of ownership');
+        const cv=await page.locator('#cv').boundingBox(); assert.ok(cv);
+        const client=await context.newCDPSession(page);
+        const x=cv.x+cv.width*.16,y=cv.y+cv.height*.65;
+        await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+        await page.waitForTimeout(650);
+        await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+        const moved=await page.evaluate(()=>({camera:window.__squad.info.camera,x:window.__squad.state.squad.x}));
+        assert.ok(Math.abs(moved.x-start.x)>.1,'real mobile touch changes squad x');
+        assert.deepEqual(moved.camera,start.camera,'stationary camera while squad moves');
+        if(win)await page.evaluate(()=>{window.__squad.auto=true;});
+        // Sample the camera continuously, including the boss transition, without mutating combat state.
+        await page.evaluate(()=>{window.__raidCameraTrace=[];const sample=()=>{const a=window.__squad;if(a.mode!=='play')return;window.__raidCameraTrace.push({camera:a.info.camera,boss:!!a.state.boss});requestAnimationFrame(sample)};sample()});
+        await page.locator('#scrRaidRes').waitFor({state:'visible',timeout:120000});
+        const result=await page.evaluate(()=>{const a=window.__squad,d=a.data;return {phase:a.state.phase,coins:d.coins,parts:d.parts,bp:Object.keys(d.guard.bp),done:{...d.raid.done},trace:window.__raidCameraTrace}});
+        assert.equal(result.phase,win?'won':'lost');
+        assert.ok(result.trace.length>0);
+        for(const row of result.trace)assert.deepEqual(row.camera,start.camera);
+        if(win){assert.ok(result.trace.some(row=>row.boss));assert.ok(result.coins>before.coins);assert.ok(result.parts>before.parts);assert.ok(result.bp.length>before.bp.length);assert.ok(Object.values(result.done).includes('direct'));}
+        else {assert.equal(result.coins,before.coins);assert.equal(result.parts,before.parts);assert.deepEqual(result.bp,before.bp);assert.deepEqual(result.done,before.done);assert.ok(await page.locator('#rrAgain').isVisible());}
+        assert.deepEqual(errors,[]);
+      }finally{await context.close();}
+    });
+  }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
+});
