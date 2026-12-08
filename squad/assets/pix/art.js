@@ -40,6 +40,7 @@ export const SEMANTIC = {
 /* ---------------- 지역 팔레트 ---------------- */
 export const BIOME = {
   desert: {
+    terrainArt: 'sand-pass',
     sky: ['#2E2350', '#5B3A6E', '#A0517A', '#E8835A', '#FFB86B'],
     sun: '#FFE7A8', hillF: '#8A5272', hillN: '#5E3A5E',
     ground: '#E6B77C', ground2: '#CF9A62', fog: '#F0A877',
@@ -584,7 +585,14 @@ const FX_PAL = {
    flash: 흰 실루엣도 굽는다.   alts: 팔레트를 바꾼 변형(이름 → 팔레트 또는 { pal, out }).
    out: 외곽선 색(null이면 없음).   detail: 줄일 때 우선할 색. */
 export const SHEETS = {
-  soldier: { pal: 'team', frames: crowdFrames(SOL_HEAD, SOL_BODY, 12), alts: { hurt: 'teamHurt' }, muzzle: [11, 3], muzzles: [[11, 4], [11, 3], [11, 4], [11, 3], [11, 4], [11, 5]] },
+  soldier: { pal: 'team', frames: [
+  ["............","..HHhhhh....",".HHHHhhhh...","hhHhhhhhhb..","hhhhhhhhbb.g","hbbhhhbbbb.g","sBBBccBBBs.g",".cOooooOc..g","ccOooooOcc.g","scOOOOOOcsg.",".nnnnnnnn...","..kk..kk...."],
+  ["..HHhhhh....",".HHHHhhhh...","hhHhhhhhhb..","hhhhhhhhbb.g","hbbhhhbbbb.g","sBBBBBBBBs.g",".cOooooOc..g","ccOooooOcc.g","scOOOOOOcsg.",".nnnnnnnn...","..kk..nn....","......kk...."],
+  ["............","..HHhhhh....",".HHHHhhhh...","hhHhhhhhhb..","hhhhhhhhbb.g","hbbhhhbbbb.g","sBBBccBBBs.g",".cOooooOc..g","ccOooooOcc.g","scOOOOOOcsg.",".nnnnnnnn...","..kk..kk...."],
+  ["..Hhhhhh....",".HHHHhhhh...","hhHhhhhhhb..","hhhhhhhhbb.g","hbbhhhbbbb.g","sBBBBBBBBs.g",".cOooooOc..g","ccOooooOcc.g","scOOOOOOcsg.",".nnnnnnnn...","..nn..kk....","..kk........"],
+  ["............","..hHHhhh....",".HHHHhhhh...","hhHhhhhhhb..","hhhhhhhhbb.g","hhhbhhhbbb.g","sBBBBBBBBs.g",".cOooooOc..g","ccOooooOcc.g","scOOOOOOcsg.",".nnnnnnnn...","..kk..kk...."],
+  ["............","............","..Hhhhhh....",".HHHHhhhh...","hhHhhhhhhb..","hbbhhhbbbb.g","Hhhhhhhbbb.g","sBBBccBBBs.g","ccOooooOcc.g","scOOOOOOcsg.",".nnnnnnnn...","..kk..kk...."]
+], alts: { hurt: 'teamHurt' }, muzzle: [11, 3], muzzles: [[11, 4], [11, 3], [11, 4], [11, 3], [11, 4], [11, 5]] },
   medic: { pal: 'medic', frames: crowdFrames(MED_HEAD, MED_BODY, 12), alts: { glow: { pal: 'medic', out: '#FF6FA0' }, hurt: 'medicHurt' } },
   sniper: { pal: 'sniper', frames: crowdFrames(SNP_HEAD, SNP_BODY, 12), alts: { hurt: 'sniperHurt' }, muzzle: [11, 0] },
   rocket: {
@@ -607,7 +615,14 @@ export const SHEETS = {
   /* 펫(뒷모습 두 장 · 얼굴 한 장 · 알) — pix/pets.js */
   ...PET_SHEETS,
 
-  grunt: { pal: ZG, frames: zombieWalk(0).concat(Z_LUNGE), lod: [1, 0.75, 0.5], flash: true },
+  grunt: { pal: ZG, frames: [
+  ["............","...gggggg...","..ggggLLgg..",".gggLLggggg.",".GWWggggWWG.",".gWKggggKWg.",".gppgKKgppg.","..ggggtggg..",".gguuuuuugg.","..guUuuuug..","...uuuuUU...","...llllll...","...ff..ff..."],
+  ["....ggGggg..","...ggggLLgg.","..gggLLgggG.","..gWWggggWW.","..GWKggggKW.","..gppgKKgpp.","...ggggtggg.",".gguuuuuugg.","..guUuuuug..","...uuuuUU...","...llllll...","...ff..ll...",".......ff..."],
+  ["............","...gggGgg...","..ggggLLgg..",".GggLLggggG.",".GWWggggWWG.",".gWKggggKWg.",".gppgKKgppg.","..ggggtggg..",".gguuuuuugg.","..guUuuuug..","...uuuuUU...","...llllll...","...ff..ff..."],
+  ["..ggggGg....",".ggggLLgg...",".GgLLggggg..",".WWggggWWg..",".WKggggKWg..",".ppgKKgppG..",".ggggtggg...",".gguuuuuugg.","..guUuuuug..","...uuuuuu...","...llllll...","...ll..ff...","...ff......."],
+  ["............","...ggGGgg...","..ggggLLgg..",".gggLLggggg.",".GWWggggWWG.",".GWKggggKWg.",".gpgKKKKgpg.","gg.gmmmmg.gg","gguuuuuuuugg","..guUuuug...","...uuuUuU...","...llllll...","...ff..ff..."],
+  ["..ggGGgg....",".ggggLLgg...","gggLLgggGg..","GWWggggWWg..","gWKggggKWg..","gpgKKKKgpg..","g.gmWWmg.g..","gguuuuuugg..",".guUuuuug...","..uuuuuu....","..llllll....","..ff..ff....","............"]
+], lod: [1, 0.75, 0.5], flash: true },
   runner: { pal: ZR, frames: zombieWalk(1).concat(Z_LUNGE), lod: [1, 0.75, 0.5], flash: true },
   spit: { pal: ZS, frames: [0, 1, 2, 3, 4].map(SPIT_ROWS), lod: [1, 0.75, 0.5], flash: true },
   brute: { pal: ZB, frames: [0, 1, 2, 3].map(bruteOps), lod: [1, 0.75, 0.5], flash: true },
@@ -616,11 +631,11 @@ export const SHEETS = {
 
   saw: { pal: SAW_PAL, frames: [0, 1, 2, 3].map(sawOps), lod: [1, 0.75, 0.5] },
 
-  cactus: { pal: PROP_PAL, frames: [['...cc...', '..cCcc..', '..cccc.c', 'c.cdcc.c', 'c.cccc.c', 'cccccccc', '..cccc..', '..cCcc..', '..cccd..', '..cccc..']], lod: [1, 0.75, 0.5] },
-  rock: { pal: PROP_PAL, frames: [['..rrrr..', '.rRRrrr.', 'rRrrrrrr', 'rrrrrrrQ', 'rrrrrQQQ']], lod: [1, 0.75, 0.5] },
-  barrel: { pal: PROP_PAL, frames: [['.oooo.', 'oOOOOo', 'qqqqqq', 'oOOOOo', 'oooooo', 'qqqqqq', 'oooooo']], lod: [1, 0.75, 0.5] },
-  sign: { pal: PROP_PAL, frames: [['...y...', '..yyy..', '.yyKyy.', 'yyyKyyy', '.yyyyy.', '..yKy..', '...y...', '...g...', '...g...', '...g...', '...g...']], lod: [1, 0.75, 0.5] },
-  bush: { pal: PROP_PAL, frames: [['.t..t.t.', '..tt.t..', 't.tttt.t', '.tt..tt.', '..tttt..']], lod: [1, 0.75, 0.5] },
+  cactus: { pal: PROP_PAL, frames: [["........","..cCCd..","..dccd..","ccdCcddd","cccCcdcd","dcdCcdcd","dccCcdcd",".ddccdd.","..dcdd..","..dddd.."]], lod: [1, 0.75, 0.5] },
+  rock: { pal: PROP_PAL, frames: [["........","..rRr...",".rRrQr..","QrRQQrr.","QQQQQQQQ"]], lod: [1, 0.75, 0.5] },
+  barrel: { pal: PROP_PAL, frames: [[".oooo.","oOOoqq","qqqqqq","oOoqqq","oOOoqq","qqqqqq",".oooo."]], lod: [1, 0.75, 0.5] },
+  sign: { pal: PROP_PAL, frames: [["...y...","..yyy..",".yyKyy.","yyyKyyy",".yyyyy.","..yKy..","...y...","...g...","...g...","...g...","...g..."]], lod: [1, 0.75, 0.5] },
+  bush: { pal: PROP_PAL, frames: [["....B...","...B.b..",".BbBBBb.","BbBBbBbb",".bbbbbb."]], lod: [1, 0.75, 0.5] },
   pine: { pal: PROP_PAL, frames: [['...W...', '..WGW..', '..GGG..', '.WGGGW.', '.GGHGG.', 'WGGGGGW', 'GGHGGHG', '.GGGGG.', '...t...', '...t...']], lod: [1, 0.75, 0.5] },
   pine2: { pal: PROP_PAL, frames: [['..W..', '.WGW.', '.GGG.', 'WGHGW', 'GGGGG', '..t..', '..t..']], lod: [1, 0.75, 0.5] },
   snowman: { pal: PROP_PAL, frames: [['..ttt..', '..ttt..', '.ttttt.', '.WWWWW.', 'WWKWKWW', 'WWWeWWW', '.WWWWW.', 'eeeeeee', 'WWWKWWs', 'WWWWWWs', 'WWWKWWs', '.WWWWs.']], lod: [1, 0.75, 0.5] },
