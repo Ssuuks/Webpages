@@ -206,11 +206,11 @@
           "112ee11db513822cadac5d2fcfbb4cdc08ae54e1"
         ]
       ],
-      "decision": "CODE-APPLIED: original candidate PNG 15 frames converted to 24-color logical grid, all anchors bottom aligned, KO 14px height; existing hero pose contract retained; mobile verification HOLD",
+      "decision": "CODE-APPLIED: 15 candidate frames / 24-color logical grid, original lower-leg and foot anchor restored in all 14 upright frames; KO unchanged; browser HOLD",
       "limits": "Common scale chosen to fit wide skill poses; normal pose height around 60/88 px. Runtime and actual browser animation validation pending.",
       "runtimeArtifact": "squad/assets/pix/heroines.js",
       "runtimeKey": "hero_mungchi",
-      "verification": "PNG SHA/decoder, frame counts and footprint checked; independent tests/mobile HOLD"
+      "verification": "Original foot masks preserved; existing test expectations unchanged. Browser validation pending."
     },
     {
       "id": "A07",
