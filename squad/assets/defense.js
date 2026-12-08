@@ -1,3 +1,4 @@
+import { partsEvent } from './playlog.js';
 /* 세 가지 방어 · 방어 시설 · 소모품 · 지면 · 복구 · 훈련 · 전술 장비(STORY.md 5.3 · 7.4~7.5 · 7.8~7.9, PLAN.md 3.6) — DOM 없는 셈.
    - 자동 방어의 확률: P = 병력(다친 사람 빼고) × 총 배율 × 방탄 배율 × (1 + 병과 조 몫의 합), R = P × (1 + F) ÷ T + S, R → 확률(다섯 점을 곧게 잇는다).
      T(행렬의 위협) = 그 행렬 기본 수비대(raidtable.js — 방어전 표와 같은 수비대)의 P ÷ DEF.r0 — 기본 수비대는 시설 · 소모품 없이 R = r0.
@@ -8,7 +9,7 @@
 import { RAID, raidK, raidL, raidRow, raidMix, raidTwist, hash, VERSION } from './core.js';
 import { MUTATIONS } from './roster.js';
 import { townStage } from './town.js';
-import { endedCycles, placedN, SCAR_MORE } from './store.js';
+import { endedCycles, placedN } from './store.js';
 import {
   GUARD, CLASS, CLASSES, BP, guardOn, guardReady, hurtN, unitLv, unitMax, baseB, raidCycle, raidTop, raidDue, raidInfo, syncRaid, loseRaid,
 } from './guard.js';
@@ -60,11 +61,12 @@ export const KIT = Object.fromEntries(KITS.map((k) => [k.id, k]));
 export const KING_KINDS = ['horde', 'ambush', 'toxic', 'elite'];
 
 const up = (x) => Math.max(1, Math.ceil(x));
-const pay = (d, coin, parts = 0) => {
+const pay = (d, coin, parts = 0, reason = '') => {
   if (d.coins < coin) return '코인이 모자라요';
   if ((d.parts | 0) < parts) return '부품이 모자라요';
   d.coins -= coin;
   d.parts = (d.parts | 0) - parts;
+  partsEvent(d, reason, -parts);
   return '';
 };
 export function ensureFort(d) {
@@ -72,10 +74,9 @@ export function ensureFort(d) {
   return d.fort;
 }
 export const facLv = (d, id) => (d.fort && d.fort.fac ? d.fort.fac[id] | 0 : 0);
-/* 7-E3: 방어 시설 밖 침식 대상 — village.js가 등록한다(등록이 없으면 방어 시설만 — 시험 · 옛 흐름 그대로) */
-let scarMore = () => [];
-export function setScarMore(fn) { scarMore = typeof fn === 'function' ? fn : () => []; }
-export const scarred = (d, id) => !!(d.fort && ((Array.isArray(d.fort.scar) && d.fort.scar.includes(id)) || (Array.isArray(d.fort.mark) && d.fort.mark.includes(id))));
+/* 10-E1: fort.mark는 옛 저장 이력만 보존한다. 확대 침식은 등록해도 활성화하지 않는다. */
+export function setScarMore(fn) { void fn; }
+export const scarred = (d, id) => !!(d.fort && Array.isArray(d.fort.scar) && d.fort.scar.includes(id));
 /* 쓸 수 있는 시설 단계(침식되면 0) */
 export const facOn = (d, id) => (scarred(d, id) ? 0 : facLv(d, id));
 export const facSlots = (d) => GUARD.slots[Math.max(1, Math.min(4, townStage(d)))];
@@ -209,14 +210,12 @@ export function applyLoss(d, c, k, R, rnd = Math.random) {
   if (R < DEF.deep) {
     const eng = d.guard && d.guard.units.some((u) => u.cls === 'engineer' && !(u.hurt > 0));
     const facs = FACS.filter((f) => facLv(d, f.id) > 0 && !scarred(d, f.id)).map((f) => f.id);
-    const more = scarMore(d).filter((id) => SCAR_MORE.includes(id) && !scarred(d, id));
-    const pool = [...facs, ...more];
+    const pool = facs;
     if (eng && pool.length) out.blocked = 'engineer';
     else if (pool.length) {
       const rest = pool.filter((id) => id !== 'barricade' && id !== 'tower');
       const id = pool.includes('barricade') ? 'barricade' : rest.length ? rest[Math.min(rest.length - 1, Math.floor(rnd() * rest.length))] : 'tower';
-      if (FAC[id]) { out.scar = id; fort.scar.push(id); }
-      else { out.mark = id; if (!Array.isArray(fort.mark)) fort.mark = []; fort.mark.push(id); }
+      out.scar = id; fort.scar.push(id);
     }
     const h = loseRaid(d, hurtLess(d));
     out.hurt = h.hurt;
@@ -243,7 +242,7 @@ export function autoDefend(d, pick = {}, rnd = Math.random) {
   const B = baseB(d);
   const calc = autoCalc(d, r.c, r.k, pick);
   const cc = consCost(d, calc.cons, B);
-  const why = pay(d, autoCost(d, B) + cc.coin, cc.parts);
+  const why = pay(d, autoCost(d, B) + cc.coin, cc.parts, 'raid-auto-cons');
   if (why) return { ok: false, why };
   const won = rnd() < calc.p;
   const L = raidL(r.k);
@@ -252,6 +251,7 @@ export function autoDefend(d, pick = {}, rnd = Math.random) {
     const rw = sideReward(d, r.c, r.k, 'auto', B);
     d.coins += rw.coin;
     d.parts = (d.parts | 0) + rw.parts;
+    partsEvent(d, 'raid-auto', rw.parts, { cycle: r.c, k: r.k });
     giveXp(d, rw.xp);
     d.raid.woke = (d.raid.woke | 0) + rw.woke;
     Object.assign(res, rw, { open: opens(d, r.k) });
@@ -329,23 +329,22 @@ export function buildFac(d, id) {
   if (!c) return { ok: false, why: '가장 높은 단계예요' };
   if (c.lv === 1 && facCount(d) >= facSlots(d)) return { ok: false, why: '시설 칸이 다 찼어요 — 마을이 커지면 늘어요' };
   if (!c.bpOk) return { ok: false, why: `${FAC[id].name} 설계도가 있어야 해요` };
-  const why = pay(d, c.coin, c.parts);
+  const why = pay(d, c.coin, c.parts, 'facility');
   if (why) return { ok: false, why };
   ensureFort(d).fac[id] = c.lv;
   return { ok: true, lv: c.lv };
 }
 
 /* ---------- 복구(STORY.md 7.8) ---------- */
-export const needRepair = (d) => !!(d.fort && ((d.fort.scar && d.fort.scar.length) || (d.fort.mark && d.fort.mark.length) || d.fort.sleep > 0));
+export const needRepair = (d) => !!(d.fort && ((d.fort.scar && d.fort.scar.length) || d.fort.sleep > 0));
 export const repairCost = (d, B = baseB(d)) => ({ coin: up(B * DEF.repair.b), parts: DEF.repair.parts });
 /* 고친다: 흔적 하나(먼저 생긴 것)를 걷고 잠든 주민을 모두 깨운다. how = 'pay'(값) | 'run'(복구 의뢰 판을 이겼다 — 무료) */
 export function repair(d, how = 'pay') {
   if (!needRepair(d)) return { ok: false, why: '고칠 곳이 없어요' };
-  if (how === 'pay') { const c = repairCost(d); const why = pay(d, c.coin, c.parts); if (why) return { ok: false, why }; }
+  if (how === 'pay') { const c = repairCost(d); const why = pay(d, c.coin, c.parts, 'repair'); if (why) return { ok: false, why }; }
   const fort = d.fort;
-  const id = fort.scar.shift() || (Array.isArray(fort.mark) && fort.mark.shift()) || '';
+  const id = fort.scar.shift() || '';
   if (id) fort.fixed[id] = 1;
-  if (Array.isArray(fort.mark) && !fort.mark.length) delete fort.mark;
   const woke = fort.sleep | 0;
   fort.sleep = 0;
   return { ok: true, fixed: id, woke };
@@ -379,7 +378,7 @@ export function raidOpts(d, c, k, pick = {}) {
 /* 직접 방어전을 시작할 때 소모품 값을 낸다(지면 다시 할 때도 그 판의 몫을 낸다) */
 export function payCons(d, cons) {
   const cc = consCost(d, cons);
-  const why = pay(d, cc.coin, cc.parts);
+  const why = pay(d, cc.coin, cc.parts, 'raid-direct-cons');
   return why ? { ok: false, why } : { ok: true, ...cc };
 }
 /* 종탑: 방어전에서 잃은 병사 일부가 판 끝에 돌아온다(단계마다 10% — 결과 화면의 남은 병력) */
@@ -413,7 +412,7 @@ export function craftKit(d, id) {
   if (!g || !KIT[id]) return { ok: false, why: '' };
   if (!g.bp[id]) return { ok: false, why: `${KIT[id].name} 설계도가 있어야 해요` };
   const c = kitCost(d);
-  const why = pay(d, c.coin, c.parts);
+  const why = pay(d, c.coin, c.parts, 'guard-kit');
   if (why) return { ok: false, why };
   g.kits[id] = (g.kits[id] | 0) + 1;
   return { ok: true };

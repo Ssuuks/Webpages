@@ -14,42 +14,200 @@ export const TARGET = 0.78, BAND = [0.7, 0.85];
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 
 /* 워커 일감: 표 t로 행렬 (c, k)를 seeds[0]부터 count판 — { won, t[], bossT[], fin[] } */
-export function raidRuns(t, c, k, seed0, count, bot = 'sloppy0.1', fixedFront = false) {
+export function raidRuns(t, c, k, seed0, count, bot = 'sloppy0.1', fixedFront = false, raw = false) {
   C.useRaid(t);
   const lv = C.buildRaid(k, c);
   const row = C.raidRow(c, k);
-  const out = { won: 0, n: 0, t: [], bossT: [], left: [], arr: [] };
+  const out = { won: 0, n: 0, t: [], bossT: [], left: [], arr: [], ...(raw ? { raw: [] } : {}) };
   for (let i = 0; i < count; i++) {
     const s = C.newRaid({ k, c, n: row.n, gun: row.gun, armor: row.armor, units: row.units, lead: { id: 'mungchi' }, fixedFront });
     const r = play(lv, makeBot(bot, seed0 + i), {}, { state: s, max: Math.ceil((lv.arenaZ / lv.speed + 60) / C.DT) });
     out.n++;
     if (r.won) { out.won++; out.t.push(r.t); out.bossT.push(r.bossT); out.left.push(r.fin / row.n); }
     if (r.arr >= 0) out.arr.push(r.arr / row.n);
+    if (raw) out.raw.push({ seed: seed0 + i, won: r.won, t: r.t, bossT: r.bossT, arr: r.arr, fin: r.fin, cause: r.cause });
   }
   return out;
 }
 
-async function measure(pool, W, t, c, k, n, seed0) {
-  const per = Math.ceil(n / W);
-  const parts = await Promise.all(Array.from({ length: W }, (_, i) => pool.run({ kind: 'call', module: import.meta.url, fn: 'raidRuns', args: [t, c, k, seed0 + i * per, Math.min(per, n - i * per)] })));
-  const o = { won: 0, n: 0, t: [], bossT: [], left: [], arr: [] };
-  for (const p of parts) { o.won += p.won; o.n += p.n; for (const key of ['t', 'bossT', 'left', 'arr']) o[key].push(...p[key]); }
+// Deterministic contiguous seed partitions, with no empty/negative jobs.
+export function raidSeedChunks(seed0, n, workers) {
+  if (!Number.isSafeInteger(seed0) || !Number.isSafeInteger(n) || n < 1 ||
+      !Number.isSafeInteger(workers) || workers < 1 || !Number.isSafeInteger(seed0 + n - 1)) throw new Error('invalid seed/count/workers');
+  const W = Math.min(n, workers), q = Math.floor(n / W), r = n % W;
+  let seed = seed0;
+  return Array.from({ length: W }, (_, i) => {
+    const count = q + (i < r ? 1 : 0), part = { seed0: seed, count };
+    seed += count; return part;
+  });
+}
+export async function measure(pool, W, t, c, k, n, seed0, fixedFront = false, raw = false) {
+  const parts = await Promise.all(raidSeedChunks(seed0, n, W).map(p =>
+    pool.run({ kind: 'call', module: import.meta.url, fn: 'raidRuns', args: [t, c, k, p.seed0, p.count, 'sloppy0.1', fixedFront, raw] })));
+  const o = { won: 0, n: 0, t: [], bossT: [], left: [], arr: [], ...(raw ? { raw: [] } : {}) };
+  for (const p of parts) { o.won += p.won; o.n += p.n; for (const key of ['t', 'bossT', 'left', 'arr', ...(raw ? ['raw'] : [])]) o[key].push(...p[key]); }
+  if (o.n !== n || (raw && (o.raw.length !== n || o.raw.some((r, i) => r.seed !== seed0 + i)))) throw new Error('incomplete/duplicate seed partition');
   o.win = o.won / o.n;
   return o;
 }
 
-async function main() {
-  if (process.argv.includes('--fixed-front')) {
-    // Read-only comparison on independent seeds. Never overwrite the legacy table.
-    const n = +arg('n', 20), cycles = +arg('cycles', 3);
-    const only = new Set(String(arg('only', '')).split(',').filter(Boolean));
-    for (let c = 1; c <= cycles; c++) for (let k = 1; k <= C.RAID.n; k++) {
-      if (only.size && !only.has(`${c}:${k}`)) continue;
-      for (const fixed of [false, true]) {
-        const m = raidRuns(RAID_TABLE, c, k, 777777, n, 'sloppy0.1', fixed);
-        console.log(JSON.stringify({ c, k, fixedFront: fixed, n: m.n, win: m.won / m.n, medianSeconds: m.t.length ? median(m.t) : null, medianSurvival: m.left.length ? median(m.left) : null }));
-      }
+export const FRONT_VERIFY_N = 400, FRONT_VERIFY_SEED = 777777, FRONT_EXPLORE_SEED = 889000;
+export function frontSummary(m) {
+  const len = m.t.length ? median(m.t) : null;
+  return { n: m.n, won: m.won, win: m.win, medianSeconds: len,
+    medianBossSeconds: m.bossT.length ? median(m.bossT) : null,
+    medianArrival: m.arr.length ? median(m.arr) : null,
+    medianSurvival: m.left.length ? median(m.left) : null,
+    inBand: m.win >= BAND[0] && m.win <= BAND[1] && len !== null && len >= 30 && len <= 45 };
+}
+function frontCandidateTable(c, k, wave, boss) {
+  const row = RAID_TABLE.rows[c]?.[k];
+  if (!row) throw new Error('missing legacy comparison row ' + c + ':' + k);
+  return { ...RAID_TABLE, rows: { ...RAID_TABLE.rows, [c]: { ...RAID_TABLE.rows[c], [k]: { ...row, front: { wave, boss } } } } };
+}
+// Read-only exploration; it never writes the runtime candidate or legacy table.
+// Health rounding and boss interactions are not strictly monotone: bracket first,
+// then check boss multipliers at nearby wave budgets. Only independent seeds can pass.
+export async function calibrateFront(pool, W, c, k, n = 200) {
+  let lo = 0.5, hi = 2.8;
+  const trials = [], seen = new Set();
+  const round = x => Math.round(x * 1000) / 1000;
+  async function sample(wave, boss) {
+    wave = round(wave); boss = round(boss);
+    const key = wave + ':' + boss;
+    if (seen.has(key)) return trials.find(x => x.wave === wave && x.boss === boss);
+    seen.add(key);
+    const m = await measure(pool, W, frontCandidateTable(c, k, wave, boss), c, k, n, FRONT_EXPLORE_SEED, true);
+    const trial = { wave, boss, ...frontSummary(m) }; trials.push(trial); return trial;
+  }
+  const score = x => Math.abs(x.win - TARGET) + (x.medianSeconds === null ? 1 : Math.max(0, x.medianSeconds - 45, 30 - x.medianSeconds) / 10);
+  const best = () => trials.slice().sort((a,b) => Number(b.inBand)-Number(a.inBand) || score(a)-score(b))[0];
+  await sample(1, 1);
+  for (let it = 0; it < 9; it++) {
+    const m = await sample((lo + hi) / 2, 1);
+    if (m.win > TARGET) lo = m.wave; else hi = m.wave;
+    if (m.inBand && Math.abs(m.win - TARGET) <= .02) break;
+  }
+  if (!best().inBand || Math.abs(best().win - TARGET) > .02) {
+    const ordered = trials.slice().sort((a,b) => score(a)-score(b));
+    const above = ordered.find(x => x.win >= TARGET), below = ordered.find(x => x.win < TARGET);
+    for (const x of [above, below].filter(Boolean)) {
+      const b = x.medianSeconds > 45 && x.medianBossSeconds > 0 ?
+        Math.max(.4, (x.medianBossSeconds - (x.medianSeconds - 43)) / x.medianBossSeconds) : 1;
+      for (const m of [b * .8, b * .9, b, b * 1.1, b * 1.2, b * 1.35]) await sample(x.wave, m);
     }
+  }
+  return { c, k, kind: 'exploratory', seed0: FRONT_EXPLORE_SEED, n, candidate: best(), trials };
+}
+// An exploration report is evidence for a candidate, not a runtime balance table.
+export function frontVerificationTable(report, cells, base = RAID_TABLE) {
+  if (!report || report.kind !== 'exploratory' || !Number.isSafeInteger(report.seed0) ||
+      !Number.isSafeInteger(report.n) || report.n < 1 || !Number.isSafeInteger(report.seed0 + report.n - 1) ||
+      !(report.seed0 + report.n <= FRONT_VERIFY_SEED || report.seed0 >= FRONT_VERIFY_SEED + FRONT_VERIFY_N) ||
+      !Array.isArray(report.rows)) throw new Error('invalid exploration report (seed range must be disjoint from verification)');
+  const byCell = new Map();
+  for (const row of report.rows) {
+    const key = row.c + ':' + row.k;
+    const x = row.candidate;
+    if (byCell.has(key) || row.kind !== 'exploratory' || row.seed0 !== report.seed0 ||
+        row.n !== report.n || !x || x.n !== report.n ||
+        !Number.isFinite(x.wave) || x.wave <= 0 || !Number.isFinite(x.boss) || x.boss <= 0)
+      throw new Error('invalid/duplicate exploration row ' + key);
+    byCell.set(key, x);
+  }
+  const rows = { ...base.rows };
+  for (const {c,k} of cells) {
+    const key = c + ':' + k, x = byCell.get(key);
+    if (!x || !base.rows[c]?.[k]) throw new Error('missing exploration row ' + key);
+    // Recompute eligibility rather than trusting the report's inBand flag.
+    if (!Number.isInteger(x.won) || x.won < 0 || x.won > x.n || x.win !== x.won / x.n ||
+        x.win < BAND[0] || x.win > BAND[1] || !Number.isFinite(x.medianSeconds) ||
+        x.medianSeconds < 30 || x.medianSeconds > 45) throw new Error('exploration outside target ' + key);
+    rows[c] = { ...rows[c], [k]: { ...rows[c][k], front: { wave: x.wave, boss: x.boss } } };
+  }
+  return { ...base, rows };
+}
+// An explicit later report may replace a cell using a larger, disjoint exploration sample.
+export function frontVerificationReports(reports, cells, base = RAID_TABLE) {
+  if (!reports.length) throw new Error('missing exploration reports');
+  const byCell = new Map();
+  for (const report of reports) {
+    frontVerificationTable(report, [], base); // validate each report's own seed/count contract
+    for (const row of report.rows) byCell.set(row.c + ':' + row.k, report);
+  }
+  let table = base;
+  for (const cell of cells) {
+    const report = byCell.get(cell.c + ':' + cell.k);
+    if (!report) throw new Error('missing exploration row ' + cell.c + ':' + cell.k);
+    table = frontVerificationTable(report, [cell], table);
+  }
+  return table;
+}
+export function frontReport(rows, cells, n, calibrate, candidateFiles = []) {
+  const fixed = rows.filter(x => x.fixedFront === true);
+  const completed = cells.filter(({c,k}) => calibrate
+    ? rows.some(x => x.c === c && x.k === k)
+    : [false,true].every(f => rows.some(x => x.c === c && x.k === k && x.fixedFront === f))).length;
+  const complete = completed === cells.length && rows.length === cells.length * (calibrate ? 1 : 2);
+  return { kind: calibrate ? 'exploratory' : n === FRONT_VERIFY_N ? 'independent-seed-comparison' : 'partial-comparison',
+    cells: cells.length, completedCells: completed, complete, n,
+    seed0: calibrate ? FRONT_EXPLORE_SEED : FRONT_VERIFY_SEED,
+    full: !calibrate && complete && cells.length === 36 && n === FRONT_VERIFY_N,
+    candidateSource: candidateFiles.length ? 'exploration-report (offline only)' : 'runtime',
+    ...(candidateFiles.length ? { candidateFiles } : {}),
+    passedCells: calibrate ? null : fixed.filter(x => x.inBand).length,
+    allSelectedPass: !calibrate && complete && n === FRONT_VERIFY_N && fixed.length === cells.length && fixed.every(x => x.inBand),
+    rows };
+}
+function frontCells(cycles, only) {
+  if (!Number.isInteger(cycles) || cycles < 1 || cycles > 3) throw new Error('front cycles must be 1..3');
+  const cells = [];
+  for (let c=1;c<=cycles;c++) for (let k=1;k<=C.RAID.n;k++) if (!only.size || only.has(c+':'+k)) cells.push({c,k});
+  if (!cells.length || (only.size && only.size !== cells.length)) throw new Error('invalid --only front cell');
+  return cells;
+}
+async function main() {
+  if (process.argv.includes('--fixed-front') || process.argv.includes('--calibrate-front')) {
+    const calibrate = process.argv.includes('--calibrate-front'), strict = process.argv.includes('--strict');
+    const n = +arg('n', calibrate ? 200 : 20), cycles = +arg('cycles', 3), W = +arg('workers', 4);
+    raidSeedChunks(FRONT_VERIFY_SEED, n, W);
+    if (strict && (calibrate || n !== FRONT_VERIFY_N)) throw new Error('--strict requires independent --fixed-front --n 400');
+    const only = new Set(String(arg('only', '')).split(',').filter(Boolean));
+    const cells = frontCells(cycles, only);
+    const candidatesPath = arg('front-candidates', '');
+    if (process.argv.includes('--front-candidates') && (!candidatesPath || calibrate)) throw new Error('--front-candidates requires --fixed-front and an exploration JSON path');
+    const candidateFiles = candidatesPath ? candidatesPath.split(',').filter(Boolean) : [];
+    if (candidatesPath && !candidateFiles.length) throw new Error('empty candidate report list');
+    const verificationTable = candidateFiles.length
+      ? frontVerificationReports(candidateFiles.map(p => JSON.parse(fs.readFileSync(p, 'utf8'))), cells) : RAID_TABLE;
+    const pool = makePool(Math.min(W, n)), report = [];
+    const out = arg('out', '');
+    const checkpoint = () => {
+      const result = frontReport(report, cells, n, calibrate, candidateFiles);
+      if (out) { fs.writeFileSync(out + '.tmp', JSON.stringify(result, null, 2)); fs.renameSync(out + '.tmp', out); }
+      return result;
+    };
+    try {
+      for (const {c,k} of cells) {
+        if (calibrate) {
+          const row = await calibrateFront(pool, W, c, k, n);
+          report.push(row); checkpoint(); console.log(JSON.stringify(row)); continue;
+        }
+        for (const fixed of [false, true]) {
+          const table = fixed ? verificationTable : RAID_TABLE;
+          const m = await measure(pool, W, table, c, k, n, FRONT_VERIFY_SEED, fixed, true);
+          C.useRaid(table);
+          const row = { c, k, fixedFront: fixed, seed0: FRONT_VERIFY_SEED,
+            ...(fixed ? { tuning: C.raidFrontTuning(c, k) } : {}), ...frontSummary(m) };
+          report.push({ ...row, raw: m.raw });
+          checkpoint();
+          console.log(JSON.stringify(row));
+        }
+      }
+    } finally { pool.close(); }
+    const result = checkpoint();
+    console.log(JSON.stringify({ ...result, rows: undefined }));
+    if (strict && !result.allSelectedPass) process.exitCode = 1;
     return;
   }
   const N = +arg('n', 200), CY = +arg('cycles', 3), W = +arg('workers', 4);

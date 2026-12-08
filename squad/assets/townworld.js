@@ -9,7 +9,7 @@
      - 때: 출격 날짜(town.js dayPhase)로 낮 → 노을 → 밤 → 새벽. 노을 · 밤엔 창 · 가로등 · 화덕이 켜진다.
    그림: 큰 건물 · 일부 소품은 AI 시트 아틀라스(townart.js), 집 · 천막 · 생활 소품 · 벽은 코드 도트(pix/townprops.js), 동료는 영웅 뒷모습 시트. */
 import { SPRITES, ATLAS_SRC } from './townart.js';
-import { propRaster, PROPS } from './pix/townprops.js';
+import { propRaster, decoRaster, PROPS } from './pix/townprops.js';
 import { frameRaster, outline } from './pix/raster.js';
 import { HEROINE_SHEETS, OUT as HERO_OUT } from './pix/heroines.js';
 import { SHEETS } from './pix/art.js';
@@ -604,6 +604,61 @@ const VISITOR_ANCHORS = {
   forge: ['eastSquare', -20, 5], camp: ['upperLane', -3, -8], hq: ['northSquare', 0, 15],
 };
 
+/* A58: deterministic scene-only placement. Keep small ornaments clear of
+   building hit rectangles, graph roads, existing lamps and each other.
+   A crowded old save keeps all items; only ornaments with a clear visual
+   position are drawn. No position is written to the save. */
+const LIFE_ART = {
+  diner: ['stallR', 'westSquare'], ice: ['stallB', 'eastSquare'],
+  works: ['p:workbench', 'loading'], tea: ['p:shop', 'housing'],
+  spa: ['p:well', 'northWest'], gift: ['boothStar', 'northEast'],
+};
+export function layoutTownDecor(scene, placed = {}, shops = []) {
+  const out = [], omitted = [];
+  const buildings = Object.values(scene.spots);
+  const roads = Object.entries(scene.graph).flatMap(([a, links]) => links.filter(b => a < b).map(b => [scene.points[a], scene.points[b]]));
+  const dist = (x, y, a, b) => {
+    const dx = b[0]-a[0], dy = b[1]-a[1], t = Math.max(0, Math.min(1, ((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy || 1)));
+    return Math.hypot(x-a[0]-t*dx, y-a[1]-t*dy);
+  };
+  const overlaps = (a,b) => a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
+  function tryPlace(item, center, w, h, maxR) {
+    // Test nearest candidate rings first; stable ordering makes a render
+    // of identical state independent of animation time and random state.
+    for (let rad=18; rad<=maxR; rad+=9) for (let i=0;i<16;i++) {
+      const theta = Math.PI*2*i/16, x = Math.round(center[0]+rad*Math.cos(theta)), y = Math.round(center[1]+rad*.65*Math.sin(theta));
+      const box = {x:x-w/2-2,y:y-h-2,w:w+4,h:h+4};
+      if (box.x<8 || box.y<8 || box.x+box.w>SCENE_W-8 || box.y+box.h>SCENE_H-8) continue;
+      if (buildings.some(b=>overlaps(box,b)) || out.some(o=>overlaps(box,o.box))) continue;
+      if (scene.lamps.some(p=>Math.hypot(x-p[0],y-p[1])<14)) continue;
+      if (roads.some(([a,b])=>dist(x,y,a,b)<w/2+8 || dist(x,y-h/2,a,b)<w/2+6)) continue;
+      out.push({...item,x,y,w,h,box}); return;
+    }
+    omitted.push(item.id);
+  }
+  // Larger life-facility markers first. The same existing facilities are
+  // illustrated at every tier; their size and level reflect engine lifeInfo.
+  for (const shop of shops) {
+    const def = LIFE_ART[shop.id];
+    if (!def || (!shop.lv && !shop.scar)) continue;
+    const [sprite,node] = def, [sw,sh] = sizeOf(sprite);
+    if (!sw || !sh || !scene.points[node]) continue;
+    const k = Math.min(22/sw,24/sh);
+    tryPlace({id:shop.id,kind:'life',sprite,k,lv:shop.lv,scar:!!shop.scar},scene.points[node],sw*k,sh*k,144);
+  }
+  for (const [bid, items] of Object.entries(placed)) {
+    const spot = scene.spots[bid], center = bid==='plaza' ? scene.points.square : spot ? [spot.x+spot.w/2,spot.y+spot.h] : null;
+    if (!center) continue;
+    for (const id of items) {
+      const rr = decoRaster(id);
+      if (!rr) { omitted.push(id); continue; }
+      const k = Math.min(12/rr.w,16/rr.h);
+      tryPlace({id,kind:'deco',k,building:bid},center,rr.w*k,rr.h*k,132);
+    }
+  }
+  return { items:out.sort((a,b)=>a.y-b.y), omitted };
+}
+
 export function createTownWorld({ host, onOpen, onVisit }) {
   const wrap = document.createElement('div');
   wrap.className = 'tw-wrap';
@@ -643,7 +698,8 @@ export function createTownWorld({ host, onOpen, onVisit }) {
 
   const btns = new Map();
   const visitors = new Map();
-  let st = { ti: 0, phase: 'day', pop: 0, locked: {}, mates: [], visits: [], visitDay: -1 };
+  let st = { ti: 0, phase: 'day', pop: 0, locked: {}, mates: [], visits: [], visitDay: -1, placed: {}, shops: [] };
+  let decorations = {items:[], omitted:[]};
   let G = graphOf(0), points = NODES;
   let scene = null, plate = null, overview = false, fallbackRoads = null;
   const plates = new Map();
@@ -711,6 +767,22 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     const k = 'p:' + n;
     if (!cache.has(k)) { const Rr = propRaster(n); cache.set(k, Rr ? rasterToCanvas(Rr) : null); }
     return cache.get(k);
+  }
+  function decorationCanvas(id) {
+    const key = 'deco:' + id;
+    if (!cache.has(key)) { const rr = decoRaster(id); cache.set(key, rr ? rasterToCanvas(rr) : null); }
+    return cache.get(key);
+  }
+  function drawDecoration(o) {
+    shadow(o.x,o.y,o.w*.85,.28);
+    if (o.kind==='deco') canvasDraw(decorationCanvas(o.id),o.x,o.y,o.k);
+    else {
+      draw(o.sprite,o.x,o.y,o.k,0,o.scar ? .48 : 1);
+      // Small level lights, not another interactive facility or economy.
+      g.fillStyle='#241A2C'; g.fillRect(Math.round(o.x-7),Math.round(o.y-o.h-5),14,5);
+      if (o.scar) { g.fillStyle='#C77DFF'; g.fillRect(Math.round(o.x-5),Math.round(o.y-o.h-4),10,3); }
+      else for (let i=0;i<o.lv;i++) { g.fillStyle='#FFD88A'; g.fillRect(Math.round(o.x-5+i*4),Math.round(o.y-o.h-4),3,3); }
+    }
   }
   function heroCanvas(id, f) {
     const k = 'h:' + id + ':' + f;
@@ -1231,10 +1303,12 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     if (!st.locked.lab) draw('lab2', lab.x + lab.w / 2, lab.y + lab.h, 0.56);
     drawFortMarks(t);
     const view = { x0: -ox / scale, y0: -oy / scale, x1: (cr.width - ox) / scale, y1: (cr.height - oy) / scale };
-    const castOnStreet = agents.slice();
-    for (const { actor } of visitors.values()) castOnStreet.push(actor);
-    for (const a of castOnStreet.sort((p, q) => p.y - q.y)) {
-      if (a.x > view.x0 - 35 && a.x < view.x1 + 35 && a.y > view.y0 && a.y < view.y1 + 25) drawAgent(a, t);
+    const castOnStreet = agents.map(actor=>({actor,y:actor.y}));
+    for (const { actor } of visitors.values()) castOnStreet.push({actor,y:actor.y});
+    for (const item of decorations.items) castOnStreet.push({item,y:item.y});
+    for (const {actor:a,item:o} of castOnStreet.sort((p,q)=>p.y-q.y)) {
+      if (a && a.x > view.x0 - 35 && a.x < view.x1 + 35 && a.y > view.y0 && a.y < view.y1 + 25) drawAgent(a,t);
+      if (o && o.x+o.w/2>=view.x0 && o.x-o.w/2<=view.x1 && o.y>=view.y0 && o.y-o.h-5<=view.y1) drawDecoration(o);
     }
     for (const z of zombies) canvasDraw(zombieCanvas(Math.floor(z.f) % 4), z.x, z.y, 0.87, z.x > z.tx, 0.78);
     const glow = (x, y, radius, color) => {
@@ -1343,6 +1417,7 @@ export function createTownWorld({ host, onOpen, onVisit }) {
       st = { ...st, ...s };
       const next = TOWN_SCENES[st.ti];
       if (next !== scene) useScene(next);
+      decorations = layoutTownDecor(scene,st.placed,st.shops);
       syncVisitors();
       syncAgents();
       resize();
@@ -1358,6 +1433,7 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     },
     get artReady() { return artOk && !!plate?.naturalWidth; },
     get sceneReady() { return !!plate?.naturalWidth; },
+    get decorations() { return {items:decorations.items.map(o=>({...o,box:{...o.box}})),omitted:[...decorations.omitted]}; },
     /* 시험 · 점검용: 지금 사람들 */
     get agents() { return agents.map((a) => ({ role: a.role, mate: a.mate, x: Math.round(a.x), y: Math.round(a.y), state: a.state, goal: a.goal })); },
   };

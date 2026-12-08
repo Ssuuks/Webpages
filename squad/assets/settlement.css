@@ -1107,3 +1107,42 @@
   .deco-inventory, .deco-shop-list, .send-land-list { grid-template-columns: 1fr; }
   #scrHero .mate-shout, #scrPet .mate-shout { font-size: 8px; }
 }
+
+/* 7-U3 / A58 — show the existing town artwork in the facility picker. */
+.town-growth { display: grid; gap: 6px; padding: 8px; margin: 0 0 9px; border: 1px solid #d7b18155; border-radius: 9px; background: #160f2266; }
+.town-growth-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; list-style: none; margin: 0; padding: 0; }
+.town-growth-steps li { display: grid; justify-items: center; align-content: end; gap: 4px; min-width: 0; padding: 4px 2px; border-bottom: 2px solid #d7b18135; color: var(--town-muted); font-size: 10px; line-height: 1.2; text-align: center; }
+.town-growth-steps li:not(.reached) .town-facility-art { opacity: .52; filter: saturate(.35); }
+.town-growth-steps li.reached { border-color: #d7b181b0; }
+.town-growth-steps li[aria-current=step] { color: var(--town-paper); border-color: #ffdb80; background: #d7b18115; border-radius: 5px 5px 0 0; font-weight: 700; }
+.town-growth-goal { color: var(--town-paper); font-size: 12px; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
+.town-facility-list button { display: grid; grid-template-columns: 40px minmax(0,1fr); align-items: center; gap: 7px; min-height: 60px; }
+.town-facility-icon { display: grid; place-items: center; width: 40px; height: 44px; }
+.town-facility-art { display: block; background-image: url('./town/atlas.webp'); background-repeat: no-repeat; flex: none; }
+.town-facility-copy { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.town-facility-list small { line-height: 1.35; font-size: 11px; }
+.town-facility-list button.novel:not(:disabled) { border-color: #e9b67e; background: #e9b67e13; }
+.town-facility-list button:disabled .town-facility-icon { opacity: .6; filter: saturate(.35); }
+@media (max-width: 350px) { .town-facility-list button { grid-template-columns: 40px minmax(0,1fr); gap: 4px; padding: 6px; } .town-growth-steps li { font-size: 9px; } }
+
+/* 7-U2 — distinguish unread tasks and completed daily conversations. */
+.town-visit-list button.tapped { border-color: #d7b18160; background: #302839e8; color: var(--town-muted); }
+.town-visit-list button.tapped::before { content: '✓'; color: #a8cdb3; }
+.town-news-count { display: block; margin-top: 5px; color: #ffcf8d; font-size: 11px; }
+.town-news-count[hidden] { display: none; }
+.town-shortcut.novel { position: relative; }
+.town-shortcut.novel:not(.town-camp-shortcut)::after { content: ''; position: absolute; right: 5px; top: 5px; width: 8px; height: 8px; border: 1px solid #231a2e; border-radius: 50%; background: #ffb77d; pointer-events: none; }
+.town-menu-action.novel b::after { content: ' •'; color: #ffb77d; }
+
+/* A58: the same small decoration raster appears in the inventory and world. */
+.deco-preview { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; }
+.deco-preview canvas { image-rendering: pixelated; }
+.deco-preview-copy { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.deco-item { grid-template-columns: 34px minmax(0,1fr); align-items: center; gap: 5px; }
+.deco-slot.occupied { display: grid; justify-items: center; align-content: center; gap: 3px; }
+.deco-shop-item { flex-wrap: wrap; justify-content: flex-start; }
+.deco-shop-item > div { flex: 1; overflow-wrap: anywhere; }
+.deco-shop-item button { margin-left: auto; }
+.deco-life.damaged { background: #452b50; border-color: #bd83c9; color: #edd5f6; }
+.town-growth-decor { color: var(--town-muted); font-size: 11px; margin: 0; line-height: 1.35; }
+@media (max-width: 350px) { .deco-item { grid-template-columns: 1fr; } .deco-shop-item { gap: 4px; } }

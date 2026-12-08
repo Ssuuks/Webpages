@@ -312,7 +312,7 @@ test('파견 열림과 막힘: 2회차 2장 · 새벽 땅 · 덱 · 중복 · �
   assert.equal(Send.sendInfo(shut).open, false);
   assert.equal(Send.dispatch(shut, 'fox', 0).why, '2회차 2장을 끝내면 열려요');
   const d = joinedSave(61, { cyc: { 2: { maxL: 21 } }, endless: { best: 0 }, bond: {} });
-  assert.equal(Send.sendInfo(d).why, '원정에서 새벽을 가져온 땅이 없어요');
+  assert.equal(Send.sendInfo(d).why, '원정에서 빛을 되찾은 땅이 없어요');
   d.endless.best = 1;
   const lead = d.deck.lead, before = JSON.stringify(d);
   assert.equal(Send.dispatch(d, lead, 0).why, '덱에 있는 동료는 보낼 수 없어요');

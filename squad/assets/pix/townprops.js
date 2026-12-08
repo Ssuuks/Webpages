@@ -425,3 +425,69 @@ export function propRaster(name) {
   const R = f();
   return FLAT.has(name) ? R : outline(R, OUT);
 }
+
+
+// A58: small placed keepsakes. Existing props are reused where the named object
+// matches; the remaining items have deliberately small, distinct code-dot motifs.
+// No asset fetch or new atlas page is required.
+const DECO_FORMS = {
+  desert: ['signpost','cactus','chime','fountain','gem'],
+  snow: ['pole','snowman','lantern','laundry0','bottle'],
+  city: ['signpost','signal','cone','bench','clock'],
+  forest: ['signpost','mushroom','bottle','swing','lantern'],
+  lava: ['fireRing','gem','cairn','fountain','gem'],
+  park: ['ticket','horse','balloon','wheel','garland'],
+  mate: { mungchi:'horn', bori:'pot', nabi:'cushion', fox:'cauldron', penguin:'antenna', cat:'board', sprite:'tea', newt:'drum', puppy:'shelf' },
+  rec: { p:'shield', a:'pole', f:'trophy' },
+  gold: { statue:'statue', gate:'gate', lamp:'lantern' },
+  shop: { bench:'bench', flower:'pot2', fence:'palisade', flag:'garland', lamp:'lantern', well:'well' },
+};
+const DECO_TINT = { desert:'#D7AC67', snow:'#A7D7EA', city:'#E89B65', forest:'#8CBF80', lava:'#D47B5D', park:'#C3A3DD', mate:'#D8AE86', rec:'#C4B6DA', gold:'#F2CE70', shop:'#E0C38F' };
+export function decoRaster(id) {
+  const split = typeof id === 'string' ? id.indexOf('_') : -1;
+  if (split < 0) return null;
+  const group = id.slice(0, split), part = id.slice(split + 1), table = DECO_FORMS[group];
+  if (!table) return null;
+  const idx = ['base','s1','s2','s3','sp'].indexOf(part);
+  const form = Array.isArray(table) ? table[idx] : table[part];
+  if (!form) return null;
+  if (PROPS[form]) return propRaster(form);
+  const R = new Raster(16, 19), a = DECO_TINT[group], d = '#735748', l = '#F8E4BE', m = '#A68B6D', g = '#729B75', b = '#6C9CB5';
+  const q = (x,y,w,h,c=a) => R.rect(x,y,w,h,c);
+  const e = (x,y,rx,ry,c=a) => R.ell(x,y,rx,ry,c);
+  const line = (x,y,X,Y,c=d) => R.line(x,y,X,Y,c);
+  const base = () => { q(3,16,10,2,d); q(4,15,8,1,m); };
+  switch (form) {
+    case 'cactus': q(5,12,6,5,d); q(6,3,4,10,g); q(3,6,3,4,g); q(10,8,3,3,g); q(7,3,1,9,l); break;
+    case 'chime': q(3,3,10,2,d); q(4,5,1,7,l); q(7,5,1,9,a); q(10,5,1,6,l); q(5,14,6,2,a); break;
+    case 'fountain': e(8,15,7,3,d); e(8,14,6,2,b); q(7,6,2,8,m); e(8,7,4,2,b); q(7,3,2,4,l); break;
+    case 'gem': poly(R,[[3,13],[5,5],[10,3],[14,10],[11,16],[5,16]],a); poly(R,[[5,5],[10,3],[9,10],[3,13]],l); base(); break;
+    case 'snowman': e(8,13,5,4,l); e(8,7,3.5,3,l); q(5,3,6,2,d); q(6,1,4,3,d); q(7,6,1,1,d); q(9,7,3,1,a); q(4,10,8,1,b); break;
+    case 'lantern': q(7,3,2,13,d); q(4,5,8,2,d); q(5,7,6,5,a); q(6,8,3,3,l); q(4,12,8,1,d); base(); break;
+    case 'bottle': q(6,3,4,3,d); q(5,6,6,3,b); e(8,12,5,5,a); q(5,9,1,5,l); base(); break;
+    case 'signal': q(7,4,2,12,d); q(5,3,6,9,d); q(6,4,4,2,'#D88572'); q(6,7,4,2,l); q(6,10,4,1,g); base(); break;
+    case 'cone': poly(R,[[8,3],[13,16],[3,16]],a); q(5,11,6,2,l); base(); break;
+    case 'clock': q(7,8,2,8,d); e(8,6,5,5,d); e(8,6,4,4,l); line(8,6,8,3); line(8,6,10,7); base(); break;
+    case 'mushroom': q(7,9,3,7,l); e(8,7,6,4,a); q(5,5,2,1,l); q(10,7,1,1,l); base(); break;
+    case 'swing': line(3,16,5,3); line(13,16,11,3); q(4,3,8,2,d); q(6,5,1,8,m); q(10,5,1,8,m); q(6,13,5,2,a); break;
+    case 'cairn': e(8,15,6,2,d); e(8,11,4.5,3,m); e(8,6,3,2.5,a); q(7,4,2,1,l); break;
+    case 'ticket': q(3,4,10,11,a); q(4,5,8,2,l); q(5,9,6,1,d); q(5,12,4,1,d); base(); break;
+    case 'horse': q(7,3,2,13,d); q(4,9,7,4,a); q(10,5,3,5,a); q(12,4,1,2,l); q(4,13,2,3,a); q(9,12,2,4,a); base(); break;
+    case 'balloon': e(5,5,3,4,a); e(11,6,3,4,l); line(5,9,8,16); line(11,10,8,16); base(); break;
+    case 'wheel': e(8,8,7,7,d); e(8,8,6,6,a); e(8,8,4,4,null); line(2,8,14,8); line(8,2,8,14); line(8,9,4,16); line(8,9,12,16); base(); break;
+    case 'garland': q(2,4,1,13,d); q(13,4,1,13,d); line(2,5,8,8); line(8,8,13,5); q(4,6,2,3,a); q(7,8,2,3,l); q(10,6,2,3,b); break;
+    case 'horn': q(6,9,3,7,d); poly(R,[[4,6],[13,3],[13,12],[4,9]],a); q(12,4,1,7,l); base(); break;
+    case 'cushion': e(8,14,7,3,d); e(8,12,6,4,a); q(5,10,5,1,l); break;
+    case 'cauldron': e(8,12,6,4,d); e(8,9,5,2,m); q(2,9,2,2,d); q(12,9,2,2,d); q(5,16,6,1,d); break;
+    case 'antenna': q(7,5,2,11,d); line(2,6,13,6,m); line(4,3,11,9,m); line(4,9,11,3,m); q(7,4,2,2,a); base(); break;
+    case 'tea': q(2,10,12,3,m); q(3,13,2,4,d); q(11,13,2,4,d); q(5,6,4,4,a); q(9,7,2,2,l); q(6,5,2,1,l); break;
+    case 'drum': e(8,7,6,3,l); q(2,7,12,8,a); e(8,15,6,2,d); line(3,8,6,14,l); line(9,8,12,14,l); break;
+    case 'shelf': q(2,3,12,14,d); q(3,4,10,5,m); q(3,11,10,4,m); q(4,5,3,4,a); q(9,6,3,3,l); q(5,12,5,2,b); break;
+    case 'shield': poly(R,[[3,4],[13,4],[12,11],[8,15],[4,11]],a); q(7,5,2,8,l); q(5,8,6,2,l); base(); break;
+    case 'trophy': e(8,6,4,5,a); q(2,3,2,5,l); q(12,3,2,5,l); q(7,10,2,6,a); base(); break;
+    case 'statue': e(8,5,4,4,a); q(4,8,8,6,a); q(3,9,2,4,l); q(7,2,2,3,l); q(4,14,8,2,d); base(); break;
+    case 'gate': q(2,5,3,12,a); q(11,5,3,12,a); q(2,3,12,3,l); q(5,6,6,2,a); break;
+    default: return null;
+  }
+  return outline(R, OUT);
+}

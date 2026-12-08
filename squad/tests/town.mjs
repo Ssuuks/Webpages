@@ -163,7 +163,8 @@ test('upgState · heroLimitOf는 main.js가 쓰던 값을 그대로 낸다', () 
 /* ---------- 마을 장면(단계 1.5 — townworld.js · townart.js) ---------- */
 import * as W from '../assets/townworld.js';
 import { SPRITES, ATLAS_W, ATLAS_H, ATLAS_SRC } from '../assets/townart.js';
-import { PROPS, propRaster } from '../assets/pix/townprops.js';
+import { PROPS, propRaster, decoRaster } from '../assets/pix/townprops.js';
+import { DECOS, LIFE, PLACES } from '../assets/deco.js';
 import { LEAD_IDS } from '../assets/roster.js';
 import { SCENE_W, SCENE_H, TOWN_SCENES, sceneStation } from '../assets/townscene.js';
 
@@ -292,4 +293,53 @@ test('장면: 주민 수는 2~MAX_FOLK, 땅은 같은 단계 · 때면 늘 같�
     assert.equal(holes, 0, `${t} ${p}: 땅에 빈 곳이 없다`);
   }
   assert.notDeepEqual(Buffer.from(W.bakeGround(0, 'day').data), Buffer.from(W.bakeGround(3, 'day').data), '천막과 강철의 땅이 다르다');
+});
+
+/* A58: actual decoration raster and deterministic scene placement contract. */
+test('꾸미기: 모든 기존 ID는 비어 있지 않은 소형 도트가 있다', () => {
+  for (const { id } of DECOS) {
+    const r = decoRaster(id);
+    assert.ok(r && r.count() > 0, id);
+    assert.ok(!r.a.includes('#FF00FF'), id + ' palette');
+    assert.ok(r.w > 0 && r.h > 0, id + ' size');
+  }
+  assert.equal(decoRaster('unknown_item'), null);
+});
+test('꾸미기: 네 마을의 최대 배치 슬롯과 생활 시설은 경로와 건물에 겹치지 않는다', () => {
+  const ids = DECOS.map(x => x.id);
+  const shops = LIFE.map(x => ({ ...x, lv: 3, scar: false }));
+  const overlaps = (a,b) => a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
+  for (const [i,scene] of TOWN_SCENES.entries()) {
+    for (let shift=0;shift<ids.length;shift++) {
+      let n=shift;
+      const placed = Object.fromEntries(PLACES.map(id=>[id,Array.from({length:(i+1)*(id==='plaza'?2:1)},()=>ids[n++%ids.length])]));
+      const before=JSON.stringify({placed,shops});
+      const result=W.layoutTownDecor(scene,placed,shops);
+      const expected=Object.values(placed).flat().length+shops.length;
+      assert.equal(result.items.length,expected,scene.id+' '+shift);
+      assert.equal(result.omitted.length,0);
+      assert.equal(JSON.stringify({placed,shops}),before,'view must not mutate state');
+      for (const [j,item] of result.items.entries()) {
+        const {box}=item;
+        assert.ok(box.x>=8 && box.y>=8 && box.x+box.w<=SCENE_W-8 && box.y+box.h<=SCENE_H-8);
+        assert.ok(!Object.values(scene.spots).some(b=>overlaps(box,b)));
+        assert.ok(!result.items.slice(0,j).some(o=>overlaps(box,o.box)));
+        for (const [a,links] of Object.entries(scene.graph)) for (const b of links) {
+          const p=scene.points[a],q=scene.points[b],dx=q[0]-p[0],dy=q[1]-p[1];
+          const dist=(x,y)=>{ const t=Math.max(0,Math.min(1,((x-p[0])*dx+(y-p[1])*dy)/(dx*dx+dy*dy||1))); return Math.hypot(x-p[0]-t*dx,y-p[1]-t*dy); };
+          assert.ok(dist(item.x,item.y)>=item.w/2+8);
+          assert.ok(dist(item.x,item.y-item.h/2)>=item.w/2+6);
+        }
+      }
+      if (shift===0) assert.deepEqual(W.layoutTownDecor(scene,placed,shops),result);
+    }
+  }
+});
+test('꾸미기: 비활성 생활 시설은 그리지 않고 침식 시설은 기존 상태를 표시한다', () => {
+  const scene=TOWN_SCENES[0];
+  const res=W.layoutTownDecor(scene,{},[{id:'diner',lv:0,scar:false},{id:'ice',lv:0,scar:true}]);
+  assert.equal(res.items.length,1);
+  assert.equal(res.items[0].id,'ice');
+  assert.equal(res.items[0].scar,true);
+  assert.equal(res.items[0].lv,0);
 });
