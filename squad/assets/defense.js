@@ -239,13 +239,13 @@ const news = (d, n) => { const R = d.raid; if (!Array.isArray(R.news)) R.news = 
 
 /* ---------- 자동 · 위임(저장을 바꾼다 — { ok, ... } | { ok: false, why }) ---------- */
 /* 자동 방어: 1.5B + 소모품을 내고 확률대로. 막으면 코인 70% · 부품 3 · 경험치 70% · 깨운 사람 70%, 지면 보상 없음 · 잠시의 상태. 비상은 막든 지든 끝난다 */
-export function autoDefend(d, pick = {}, rnd = Math.random) {
+export function autoDefend(d, pick = {}, rnd = Math.random, facilityConfig) {
   syncRaid(d);
   const r = raidDue(d);
   if (!r) return { ok: false, why: '막을 행렬이 없어요' };
   if (!autoOpen(d)) return { ok: false, why: autoWhy(d) };
   const B = baseB(d);
-  const calc = autoCalc(d, r.c, r.k, pick);
+  const calc = autoCalc(d, r.c, r.k, pick, facilityConfig);
   const cc = consCost(d, calc.cons, B);
   const why = pay(d, autoCost(d, B) + cc.coin, cc.parts, 'raid-auto-cons');
   if (why) return { ok: false, why };
@@ -287,7 +287,7 @@ export const passRoll = (c, k) => (hash(VERSION, 'raidpass', c, raidK(k)) >>> 0)
 
 /* ---------- 진행에 맞추기(불러온 뒤 · 판 끝 — 멱등) ---------- */
 /* guard.syncRaid(결성 · 지나감) + 감시탑 선물(1회차 L30 새벽) + 지나간 행렬 정리(수수료 · 보상 없는 자동 방어 — 지면 잠시의 상태). 바뀐 것이 있으면 true */
-export function syncDefense(d) {
+export function syncDefense(d, facilityConfig) {
   let ch = syncRaid(d);
   const fort = ensureFort(d);
   if (guardOn(d) && !facLv(d, 'tower') && !fort.gift && ((d.maxL | 0) > DEF.towerAt || endedCycles(d) >= 1)) {
@@ -299,7 +299,7 @@ export function syncDefense(d) {
   if (R && Array.isArray(R.pend) && R.pend.length) {
     for (const x of R.pend) {
       if (!guardOn(d)) break;
-      const calc = autoCalc(d, x.c, x.k, {});
+      const calc = autoCalc(d, x.c, x.k, {}, facilityConfig);
       const won = passRoll(x.c, x.k) < calc.p;
       const n = { c: x.c, k: x.k, how: 'pass', won, R: +calc.R.toFixed(2), p: +calc.p.toFixed(2) };
       if (!won) {

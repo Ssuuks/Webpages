@@ -24,7 +24,7 @@ import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { recordRoll, firstSortie, beginFirstSortie, recallDue, bossBand, patName, arenaLine } from './chronicle.js';
-import { healSortie, recordSettle } from './guard.js';
+import { healSortie, recordSettle, claimDirectRaidSettlement } from './guard.js';
 import { syncDefense, FACS, facOn } from './defense.js';
 import { onBoot, onBegin, onFinish, onEndless, onRaid, townNews, newsLeft, newsText, labOpt, bonusCoins, tapPlaza, answerCamp } from './village.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf } from './bond.js';
@@ -3479,12 +3479,12 @@ function logRun(st, quit = false, r = run) {
   try { const en = entryOf(st, { ver: PATCH.ver, sim: SIM, cycle: r && r.cycle, sup: r && r.sup ? { ...r.sup } : null, quit, wall: w ? { play: Math.round(w.play), pick: Math.round(w.pick) } : null, bot: !!window.__squad.auto }); addLog(en); shipLog(); } catch { /* 기록은 놀이를 막지 않는다 */ }
 }
 // The existing lastRunId read/check/write remains synchronous inside the lock.
-// Do not queue raid settlement, memory-only saves or actual pagehide: keep their old synchronous path.
+// Queue fixed-front settlement too; legacy/repair, memory-only and actual pagehide remain synchronous.
 // Web Locks are optional in older/non-secure browsers. This is a narrow normal-result fix, not a storage transaction system.
 function finish(unloading = false) {
   if (resultShown || !s) return;
   if (finishPending === s && !unloading) return;
-  if (unloading || s.mode === 'raid' || !run?.id || storageMode() !== 'ok' || !navigator.locks?.request) { finishNow(); return; }
+  if (unloading || (s.mode === 'raid'&&!s.raid?.front) || !run?.id || storageMode() !== 'ok' || !navigator.locks?.request) { finishNow(); return; }
   const state = s, id = run.id;
   finishPending = state;
   let entered = false;
@@ -3511,7 +3511,7 @@ function clearSettledRun(id) {
 function finishNow() {
   if (resultShown) return;
   resultShown = true;
-  if (s.mode === 'raid') { mode = 'result'; releaseWake(); hideEta(); raidView.finish(s, run); if (!(s.raid && s.raid.fix)) { onRaid(data, { won: s.phase === 'won', lead: s.hero ? s.hero.id : '' }); save(data); } return; }   // 방어전(raidview.js) — 플레이 기록 · 별 · 진행에는 넣지 않는다 · 대장 인연(village.onRaid — 7-E2)
+  if (s.mode === 'raid') { if(s.raid?.front){if(storageMode()==='ok'){const fresh=load();if(!fresh.corrupt)data=fresh;}if(!claimDirectRaidSettlement(data,s.raid.c,s.raid.k,run?.id)){goTitle();toast('이미 정산됐거나 지난 행렬이에요',2200);return;}} mode = 'result'; releaseWake(); hideEta(); raidView.finish(s, run); if (!(s.raid && s.raid.fix)) { onRaid(data, { won: s.phase === 'won', lead: s.hero ? s.hero.id : '' }); save(data); } return; }   // 방어전(raidview.js) — 플레이 기록 · 별 · 진행에는 넣지 않는다 · 대장 인연(village.onRaid — 7-E2)
   mode = 'result';
   releaseWake();
   hideEta();
