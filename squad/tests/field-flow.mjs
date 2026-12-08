@@ -250,6 +250,13 @@ test('390×844: 8-U1 게시판·연구소·새벽 지도와 정산 알림, 1회�
       const save = oldSave();
       const { context, page, errors, record } = await openPage(browser, port, save, 'old-save');
       try {
+        // Missing endSeen on a cleared legacy save intentionally opens the ending
+        // at boot (main.pendingEnding). Use the real return-to-town control.
+        await page.locator('#scrEnding').waitFor({ state: 'visible' });
+        await record.capture('legacy-pending-ending');
+        assert.equal(await page.evaluate(() => window.__squad.data.endSeen), 1);
+        await page.locator('#endMenu').click();
+        await page.locator('#scrTown').waitFor({ state: 'visible' });
         await page.locator('#btnFacilities').click();
         await page.locator('#townFacilityList').getByRole('button', { name: /의뢰 게시판/ }).click();
         await page.locator('#scrQuests').waitFor({ state: 'visible' });
