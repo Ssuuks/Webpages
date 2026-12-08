@@ -1,0 +1,1682 @@
+{
+  "baseline": "f053b0834bd9b95afa6cd174ec788e4959692ce6",
+  "upstream": "bd4a8f3f473348b276fa219bc633952e3fd50c41",
+  "stats": {
+    "candidates": 80,
+    "applied": 76,
+    "retained": 4,
+    "sheets": 68,
+    "frames": 313,
+    "pixels": 3571,
+    "ridgeProfiles": 8
+  },
+  "method": "PNG blobs decoded with Adler32 checksum; source luminance grafted into existing material groups; exact 2x source block averaging for obstacle/FX. Original logical dimensions and alpha masks re-rasterized and checked for each sheet. Background candidate alpha profiles blended with original procedural heights, semantic palette unchanged. No new PNGs.",
+  "records": [
+    {
+      "id": "A07",
+      "name": "hero_bori",
+      "mode": "hero",
+      "path": "squad/art-concepts/remaster/batches/A07/hero-bori-15f-v02.png",
+      "sha": "a2c7267a01c2c815d98b77eb3605b7e053b7e521",
+      "cell": [
+        72,
+        88
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "changed": 260,
+      "frames": 15,
+      "status": "applied"
+    },
+    {
+      "id": "A08",
+      "name": "hero_nabi",
+      "mode": "hero",
+      "path": "squad/art-concepts/remaster/batches/A08/hero-nabi-15f-v02.png",
+      "sha": "952359c0fd35bcc4acd32ee4679fb6758eb70ee0",
+      "cell": [
+        72,
+        88
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "changed": 434,
+      "frames": 15,
+      "status": "applied"
+    },
+    {
+      "id": "A09",
+      "name": "hero_fox",
+      "mode": "hero",
+      "path": "squad/art-concepts/remaster/batches/A09/hero-fox-15f-v03.png",
+      "sha": "45f0fd1985d20b7339b049b059d5947161f7eb6c",
+      "cell": [
+        72,
+        88
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "changed": 174,
+      "frames": 15,
+      "status": "applied"
+    },
+    {
+      "id": "A10",
+      "name": "hero_penguin",
+      "mode": "hero",
+      "path": "squad/art-concepts/remaster/batches/A10/hero-penguin-15f-v02.png",
+      "sha": "0faa3d7b28c5576616eb0abf9d8984cfd46388da",
+      "cell": [
+        72,
+        88
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "changed": 58,
+      "frames": 15,
+      "status": "applied"
+    },
+    {
+      "id": "A11",
+      "name": "hero_cat",
+      "mode": "hero",
+      "path": "squad/art-concepts/remaster/batches/A11/hero-cat-15f-v02.png",
+      "sha": "3f034fb63e36ce6156094ba57251fae4645c30f5",
+      "cell": [
+        72,
+        88
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "changed": 253,
+      "frames": 15,
+      "status": "applied"
+    },
+    {
+      "id": "A12",
+      "name": "hero_sprite",
+      "mode": "hero",
+      "path": "squad/art-concepts/remaster/batches/A12/hero-sprite-15f-v03.png",
+      "sha": "bc754b6abe4a9fabd55f4f7e0152d738e85d167e",
+      "cell": [
+        72,
+        88
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "changed": 323,
+      "frames": 15,
+      "status": "applied"
+    },
+    {
+      "id": "A13",
+      "name": "hero_newt",
+      "mode": "hero",
+      "path": "squad/art-concepts/remaster/batches/A13/hero-newt-15f-v02.png",
+      "sha": "9b5da7632c72388f74e77c141f8818546bd288f8",
+      "cell": [
+        72,
+        88
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "changed": 211,
+      "frames": 15,
+      "status": "applied"
+    },
+    {
+      "id": "A14",
+      "name": "hero_puppy",
+      "mode": "hero",
+      "path": "squad/art-concepts/remaster/batches/A14/hero-puppy-15f-v03.png",
+      "sha": "b9b020b84c14df0e54d24afbfa511305fbf32106",
+      "cell": [
+        72,
+        88
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "changed": 227,
+      "frames": 15,
+      "status": "applied"
+    },
+    {
+      "id": "A47",
+      "name": "saw",
+      "mode": "exact",
+      "path": "squad/art-concepts/remaster/batches/A47/saw-2x-v01.png",
+      "sha": "bc2f3f2003cc74f9afb4bb02f69befecc5a9cd0e",
+      "cell": [
+        34,
+        34
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "sourceCells": [
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          17,
+          17
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "changed": 321,
+      "frames": 4,
+      "status": "applied"
+    },
+    {
+      "id": "A47",
+      "name": "drum",
+      "mode": "exact",
+      "path": "squad/art-concepts/remaster/batches/A47/drum-2x-v01.png",
+      "sha": "96e1658345310fe2c1e76927d4487bf9846aacd0",
+      "cell": [
+        26,
+        30
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "sourceCells": [
+        [
+          13,
+          15
+        ],
+        [
+          13,
+          15
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "changed": 8,
+      "frames": 2,
+      "status": "applied"
+    },
+    {
+      "id": "A47",
+      "name": "drumRoll",
+      "mode": "exact",
+      "path": "squad/art-concepts/remaster/batches/A47/drumRoll-2x-v01.png",
+      "sha": "ecb61d8430176759de8071c012583fd11e23a3e8",
+      "cell": [
+        26,
+        18
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "sourceCells": [
+        [
+          13,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          13,
+          9
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "changed": 56,
+      "frames": 4,
+      "status": "applied"
+    },
+    {
+      "id": "A47",
+      "name": "boulder",
+      "mode": "exact",
+      "path": "squad/art-concepts/remaster/batches/A47/boulder-2x-v01.png",
+      "sha": "9d27b3e47bcee021b0a04214476a9dd75ef08217",
+      "cell": [
+        44,
+        30
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "sourceCells": [
+        [
+          22,
+          15
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "changed": 60,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A47",
+      "name": "landmine",
+      "mode": "exact",
+      "path": "squad/art-concepts/remaster/batches/A47/landmine-2x-v01.png",
+      "sha": "225b6824b2f45e78c9d0f5d0d132bb03d21a635c",
+      "cell": [
+        22,
+        10
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "sourceCells": [
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          5
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "changed": 16,
+      "frames": 2,
+      "status": "applied"
+    },
+    {
+      "id": "A47",
+      "name": "riotShield",
+      "mode": "exact",
+      "path": "squad/art-concepts/remaster/batches/A47/riotShield-2x-v01.png",
+      "sha": "165ec89a4190694ce5cc22b95356f77e0ee01415",
+      "cell": [
+        14,
+        12
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "sourceCells": [
+        [
+          7,
+          6
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "changed": 6,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A48",
+      "name": "puff",
+      "mode": "exact",
+      "path": "squad/art-concepts/remaster/batches/A48/puff-2x-v01.png",
+      "sha": "cb8f72dcedf9455c3f9d39015731af358d1d3d9f",
+      "cell": [
+        40,
+        40
+      ],
+      "grid": [
+        4,
+        1
+      ],
+      "sourceCells": [
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "changed": 138,
+      "frames": 4,
+      "status": "applied"
+    },
+    {
+      "id": "A48",
+      "name": "boomfx",
+      "mode": "exact",
+      "path": "squad/art-concepts/remaster/batches/A48/boomfx-2x-v01.png",
+      "sha": "3c2eb677b3646e43bb58f80d648858f15af4bf5a",
+      "cell": [
+        40,
+        40
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "sourceCells": [
+        [
+          16,
+          16
+        ],
+        [
+          20,
+          20
+        ]
+      ],
+      "offsets": [
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "changed": 188,
+      "frames": 2,
+      "status": "applied"
+    },
+    {
+      "id": "A48",
+      "name": "rocketShot",
+      "mode": "exact",
+      "path": "squad/art-concepts/remaster/batches/A48/rocketShot-2x-v01.png",
+      "sha": "292b388c1b4c85c2b6e39cc5eb35442454e4e4da",
+      "cell": [
+        6,
+        12
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "sourceCells": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "changed": 14,
+      "frames": 2,
+      "status": "applied"
+    },
+    {
+      "id": "A48",
+      "name": "bottle",
+      "mode": "exact",
+      "path": "squad/art-concepts/remaster/batches/A48/bottle-2x-v01.png",
+      "sha": "1b9720b01a73fd8cafbec118b792d3d547fdc1d8",
+      "cell": [
+        12,
+        12
+      ],
+      "grid": [
+        2,
+        1
+      ],
+      "sourceCells": [
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "offsets": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "changed": 18,
+      "frames": 2,
+      "status": "applied"
+    },
+    {
+      "id": "A01",
+      "name": "flame",
+      "mode": "ally",
+      "path": "squad/art-concepts/remaster/batches/A01/flame-remaster-8f-v04.png",
+      "sha": "079f7a7db4a70ff9bab3691560a3f2bba5f7fe2a",
+      "cell": [
+        56,
+        56
+      ],
+      "changed": 20,
+      "frames": 8,
+      "status": "applied"
+    },
+    {
+      "id": "A02",
+      "name": "captive_sniper",
+      "mode": "ally",
+      "path": "squad/art-concepts/remaster/batches/A02/captive-sniper-3f-v01.png",
+      "sha": "9249426e7dc8829f3f0e247d64ae89bf734d2c2f",
+      "cell": [
+        56,
+        60
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "changed": 20,
+      "frames": 3,
+      "status": "applied"
+    },
+    {
+      "id": "A03",
+      "name": "captive_rocket",
+      "mode": "ally",
+      "path": "squad/art-concepts/remaster/batches/A03/captive-rocket-3f-v01.png",
+      "sha": "854797473e0dea4a102f29d72bccacea8d1fed73",
+      "cell": [
+        56,
+        60
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "changed": 17,
+      "frames": 3,
+      "status": "applied"
+    },
+    {
+      "id": "A04",
+      "name": "captive_flame",
+      "mode": "ally",
+      "path": "squad/art-concepts/remaster/batches/A04/captive-flame-3f-v01.png",
+      "sha": "7d58cddc9bfac058761ea3bcb6cf8577ab01de4c",
+      "cell": [
+        56,
+        60
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "changed": 16,
+      "frames": 3,
+      "status": "applied"
+    },
+    {
+      "id": "A05",
+      "name": "rocket",
+      "mode": "ally",
+      "path": "squad/art-concepts/remaster/batches/A05/rocket-remaster-8f-v01.png",
+      "sha": "f7daa0aa9645c22b3ea25610e5673a1f31eaa1ae",
+      "cell": [
+        56,
+        56
+      ],
+      "grid": [
+        8,
+        1
+      ],
+      "changed": 28,
+      "frames": 8,
+      "status": "applied"
+    },
+    {
+      "id": "A26",
+      "name": "captive_medic",
+      "mode": "ally",
+      "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-1x-test-v01.png",
+      "sha": "bee1ff5f06f172505f6c63447ab5ea813046f4a3",
+      "cell": [
+        14,
+        15
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "changed": 15,
+      "frames": 3,
+      "status": "applied"
+    },
+    {
+      "id": "A28",
+      "name": "runner",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-size-test-v01.png",
+      "sha": "2e8b957e56151741c678206af93c7b47dbae5b19",
+      "cell": [
+        14,
+        15
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 20,
+      "frames": 6,
+      "status": "applied"
+    },
+    {
+      "id": "A29",
+      "name": "spit",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+      "sha": "999f80798794e3838202aed0be8ab29f82bb5569",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 16,
+      "frames": 5,
+      "status": "applied"
+    },
+    {
+      "id": "A30",
+      "name": "brute",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-size-test-v01.png",
+      "sha": "7de76fd24bdc779b14bfdaaa1e7443584bc3b04b",
+      "cell": [
+        30,
+        33
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "changed": 34,
+      "frames": 4,
+      "status": "applied"
+    },
+    {
+      "id": "A36",
+      "name": "grunt_snow",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A36/grunt-snow-2x-v01.png",
+      "sha": "dd8dd4d297a1f6b54bfa9d4cc83fdfd69c232c10",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 11,
+      "frames": 6,
+      "status": "applied"
+    },
+    {
+      "id": "A36",
+      "name": "runner_snow",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A36/runner-snow-2x-v01.png",
+      "sha": "81e0d67fc379aa146c9b1ed9e5fffb53114bd3c4",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 17,
+      "frames": 6,
+      "status": "applied"
+    },
+    {
+      "id": "A36",
+      "name": "spit_snow",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A36/spit-snow-2x-v01.png",
+      "sha": "a2a15a1ec0fb9f84beadf3c7947ef9ad64435038",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 11,
+      "frames": 5,
+      "status": "applied"
+    },
+    {
+      "id": "A36",
+      "name": "brute_snow",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A36/brute-snow-2x-v01.png",
+      "sha": "912fd0000a16a34c1ff8ce089842e308ef209c2e",
+      "cell": [
+        60,
+        66
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "changed": 48,
+      "frames": 4,
+      "status": "applied"
+    },
+    {
+      "id": "A37",
+      "name": "grunt_city",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A37/grunt-city-2x-v01.png",
+      "sha": "55fc1a7ba6b545dc0da50750c968266e879827bf",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 17,
+      "frames": 6,
+      "status": "applied"
+    },
+    {
+      "id": "A37",
+      "name": "runner_city",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A37/runner-city-2x-v01.png",
+      "sha": "8dfc0cdacb7c1a9e8153790ce16042a8ac877c38",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 19,
+      "frames": 6,
+      "status": "applied"
+    },
+    {
+      "id": "A37",
+      "name": "spit_city",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A37/spit-city-2x-v01.png",
+      "sha": "add2611ee6884f9c3af69a382dc6dfc4363e4486",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 16,
+      "frames": 5,
+      "status": "applied"
+    },
+    {
+      "id": "A37",
+      "name": "brute_city",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A37/brute-city-2x-v01.png",
+      "sha": "e25bda5f2bc33eef8026201c781c247ae281739f",
+      "cell": [
+        60,
+        66
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "changed": 31,
+      "frames": 4,
+      "status": "applied"
+    },
+    {
+      "id": "A38",
+      "name": "grunt_forest",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A38/grunt-forest-2x-v01.png",
+      "sha": "12962fc79c1dc7c5d6d4bc150c3752b6331f1b58",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 20,
+      "frames": 6,
+      "status": "applied"
+    },
+    {
+      "id": "A38",
+      "name": "runner_forest",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A38/runner-forest-2x-v01.png",
+      "sha": "cf4d359987715ffaa908f1088f67878dec6a3ea8",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 9,
+      "frames": 6,
+      "status": "applied"
+    },
+    {
+      "id": "A38",
+      "name": "spit_forest",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A38/spit-forest-2x-v01.png",
+      "sha": "6f2a7b9ce1f43bf681e132ef610edb9de22e2dfd",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 15,
+      "frames": 5,
+      "status": "applied"
+    },
+    {
+      "id": "A38",
+      "name": "brute_forest",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A38/brute-forest-2x-v01.png",
+      "sha": "147db875fa0b6f226276aca3b2124e11384df227",
+      "cell": [
+        60,
+        66
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "changed": 48,
+      "frames": 4,
+      "status": "applied"
+    },
+    {
+      "id": "A39",
+      "name": "grunt_lava",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A39/grunt-lava-2x-v01.png",
+      "sha": "1a72a1eb54efad75458a8b3a88e5e8fee3dfc574",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 25,
+      "frames": 6,
+      "status": "applied"
+    },
+    {
+      "id": "A39",
+      "name": "runner_lava",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A39/runner-lava-2x-v01.png",
+      "sha": "8b760779a08cec9c8af9fee678b7b15149b5fd45",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 17,
+      "frames": 6,
+      "status": "applied"
+    },
+    {
+      "id": "A39",
+      "name": "spit_lava",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A39/spit-lava-2x-v01.png",
+      "sha": "e02f2f30e659adb385fedeecf470db1d68bf53b2",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 11,
+      "frames": 5,
+      "status": "applied"
+    },
+    {
+      "id": "A39",
+      "name": "brute_lava",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A39/brute-lava-2x-v01.png",
+      "sha": "cc918e114ca76e81d79aa073f46c78f68e2e4297",
+      "cell": [
+        60,
+        66
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "changed": 35,
+      "frames": 4,
+      "status": "applied"
+    },
+    {
+      "id": "A40",
+      "name": "grunt_park",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A40/grunt-park-2x-v01.png",
+      "sha": "a247bce6ebe4d52b72ba14bc8400543b4083619d",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 19,
+      "frames": 6,
+      "status": "applied"
+    },
+    {
+      "id": "A40",
+      "name": "runner_park",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A40/runner-park-2x-v01.png",
+      "sha": "0de7ac627d9c34d4671a266c72dab18fed6665ea",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 14,
+      "frames": 6,
+      "status": "applied"
+    },
+    {
+      "id": "A40",
+      "name": "spit_park",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A40/spit-park-2x-v01.png",
+      "sha": "4c26d22cfa31af3337d17cf99cb4231787e06e54",
+      "cell": [
+        28,
+        30
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "changed": 9,
+      "frames": 5,
+      "status": "applied"
+    },
+    {
+      "id": "A40",
+      "name": "brute_park",
+      "mode": "foe",
+      "path": "squad/art-concepts/remaster/batches/A40/brute-park-2x-v01.png",
+      "sha": "10e326cf4c367761e5d05eb467a10e2e1f816e0e",
+      "cell": [
+        60,
+        66
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "changed": 26,
+      "frames": 4,
+      "status": "applied"
+    },
+    {
+      "id": "A31",
+      "name": "pine",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A31/pine-64-v01.png",
+      "sha": "83dfd64428912f58be8fb5395001c59260725ac4",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 11,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A31",
+      "name": "pine2",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A31/pine2-64-v01.png",
+      "sha": "b79cf0a33743ff2843129ade52b4bff14dd54057",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 4,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A31",
+      "name": "snowman",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A31/snowman-64-v01.png",
+      "sha": "63ce8300c446ecbe7357bc1ae5b62e2dbbf63f86",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 0,
+      "frames": 1,
+      "status": "retained: no eligible material change"
+    },
+    {
+      "id": "A31",
+      "name": "ice",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A31/ice-64-v01.png",
+      "sha": "f8930b97d1a1909b0b9e0dd08e0a184837a1be31",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 3,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A31",
+      "name": "drift",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A31/drift-64-v01.png",
+      "sha": "59c4a6a9f4d737ad70e72b5c971229ddf0663d45",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 0,
+      "frames": 1,
+      "status": "retained: no eligible material change"
+    },
+    {
+      "id": "A32",
+      "name": "city_far",
+      "mode": "ridge",
+      "path": "squad/art-concepts/remaster/batches/A32/city-far-layer-v01.png",
+      "sha": "4e2b7a02fdeba474db7bbb9f68f70ebc4a79e4d0",
+      "cell": [
+        192,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 96,
+      "status": "applied"
+    },
+    {
+      "id": "A32",
+      "name": "city_mid",
+      "mode": "ridge",
+      "path": "squad/art-concepts/remaster/batches/A32/city-mid-layer-v01.png",
+      "sha": "225e8630962907dcdb2f46a3cba3d6f883b890f4",
+      "cell": [
+        192,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 96,
+      "status": "applied"
+    },
+    {
+      "id": "A32",
+      "name": "car",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A32/car-64-v01.png",
+      "sha": "01afc62e12580d795de956112c23c504ebd824ce",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 15,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A32",
+      "name": "cone",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A32/cone-64-v01.png",
+      "sha": "15d3f8863a09dd15b83aaf93998244d7d440ee8c",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 0,
+      "frames": 1,
+      "status": "retained: no eligible material change"
+    },
+    {
+      "id": "A32",
+      "name": "lamp",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A32/lamp-64-v01.png",
+      "sha": "d2fbe4b267283735398929aeb74ca06d2931a133",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 2,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A32",
+      "name": "rubble",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A32/rubble-64-v01.png",
+      "sha": "6b9691eed635451f0820a6d951551859ade1b0c0",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 10,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A32",
+      "name": "bin",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A32/bin-64-v01.png",
+      "sha": "f3651586efcb2ad3cc6af87e13311376378e729c",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 12,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A33",
+      "name": "forest_far",
+      "mode": "ridge",
+      "path": "squad/art-concepts/remaster/batches/A33/forest-far-layer-v01.png",
+      "sha": "83c10cdc77b444de8a4e8ac0c6e27874354fcf58",
+      "cell": [
+        192,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 96,
+      "status": "applied"
+    },
+    {
+      "id": "A33",
+      "name": "forest_mid",
+      "mode": "ridge",
+      "path": "squad/art-concepts/remaster/batches/A33/forest-mid-layer-v01.png",
+      "sha": "76e48abf8d1ea3a46e480062252285e42c0d8395",
+      "cell": [
+        192,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 96,
+      "status": "applied"
+    },
+    {
+      "id": "A33",
+      "name": "shroom",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A33/shroom-64-v01.png",
+      "sha": "7e60168e1a5ebe72f3b6e7a9991a5a6445726e89",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 17,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A33",
+      "name": "shroom2",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A33/shroom2-64-v01.png",
+      "sha": "0e0f0f7c7cf54f2ac7b9ff5b0e15da035ac3f6ba",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 1,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A33",
+      "name": "fern",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A33/fern-64-v01.png",
+      "sha": "dea7dabe21f7484ee3d17b12c1e7e43eedaa3092",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 11,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A33",
+      "name": "log",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A33/log-64-v01.png",
+      "sha": "18c5649b36e2d682fed890c219a799daaecb9787",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 12,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A33",
+      "name": "stump",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A33/stump-64-v01.png",
+      "sha": "aea94f12d968cdff8654494487b8961d4129d588",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 7,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A34",
+      "name": "lava_far",
+      "mode": "ridge",
+      "path": "squad/art-concepts/remaster/batches/A34/lava-far-layer-v01.png",
+      "sha": "612fcf420562470ce0d4c6bbd42008bcf19b8de9",
+      "cell": [
+        192,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 96,
+      "status": "applied"
+    },
+    {
+      "id": "A34",
+      "name": "lava_mid",
+      "mode": "ridge",
+      "path": "squad/art-concepts/remaster/batches/A34/lava-mid-layer-v01.png",
+      "sha": "1beebf58a0682ceace3b7a283cfed729ae0c7da8",
+      "cell": [
+        192,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 96,
+      "status": "applied"
+    },
+    {
+      "id": "A34",
+      "name": "lavarock",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A34/lavarock-64-v01.png",
+      "sha": "b43efe460110d4a48c4c3f2a984c346d3bff3324",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 14,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A34",
+      "name": "vent",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A34/vent-64-v01.png",
+      "sha": "ab8a1dea96590f8760da358d82f9a4724bd7dc14",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 10,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A34",
+      "name": "spike",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A34/spike-64-v01.png",
+      "sha": "2568dbf387b96da773fc3bd0662a761597f0f7ca",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 12,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A34",
+      "name": "pool",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A34/pool-64-v01.png",
+      "sha": "a7cddf1c622f973022a721a0d3daae20943c3be5",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 15,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A34",
+      "name": "deadtree",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A34/deadtree-64-v01.png",
+      "sha": "1b975504ee8a802033f5d191ef1d5fe8ef47cd3f",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 8,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A35",
+      "name": "park_far",
+      "mode": "ridge",
+      "path": "squad/art-concepts/remaster/batches/A35/park-far-layer-v01.png",
+      "sha": "9e638298363c060bbef528ccc992afa611e48783",
+      "cell": [
+        192,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 96,
+      "status": "applied"
+    },
+    {
+      "id": "A35",
+      "name": "park_mid",
+      "mode": "ridge",
+      "path": "squad/art-concepts/remaster/batches/A35/park-mid-layer-v01.png",
+      "sha": "cbd1c9899dfc834e1c75608d2cbc05611a76fee1",
+      "cell": [
+        192,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 96,
+      "status": "applied"
+    },
+    {
+      "id": "A35",
+      "name": "balloon",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A35/balloon-64-v01.png",
+      "sha": "7589394bea4bce5d34828245ddc609f372668e6f",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 14,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A35",
+      "name": "booth",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A35/booth-64-v01.png",
+      "sha": "585d21df4bd572063ff5faa3d68dc1da84e56723",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 0,
+      "frames": 1,
+      "status": "retained: no eligible material change"
+    },
+    {
+      "id": "A35",
+      "name": "lamp2",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A35/lamp2-64-v01.png",
+      "sha": "cd77cb480f7787040e1077cc7bb5446175f4aabc",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 9,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A35",
+      "name": "popcorn",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A35/popcorn-64-v01.png",
+      "sha": "4b8fd660df47a077a2bd4bef0554b337d73fb58e",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 3,
+      "frames": 1,
+      "status": "applied"
+    },
+    {
+      "id": "A35",
+      "name": "teddy",
+      "mode": "prop",
+      "path": "squad/art-concepts/remaster/batches/A35/teddy-64-v01.png",
+      "sha": "767e1c630393abb1ab9573c30f7b36b597a29ab6",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "changed": 12,
+      "frames": 1,
+      "status": "applied"
+    }
+  ],
+  "retainedExisting": [
+    "Snow far/mid procedural background: existing WebP candidates and existing code retained; no new snow layer adoption",
+    "Desert warning sign, dynamic wall/door/crate/cage/wreck and existing FX primitives remain in runtime",
+    "A49–A54 animal images excluded; A55–A59 unchanged"
+  ],
+  "verification": "V8 frame raster dimension and alpha checks passed individually. Source syntax parsed. Full Node/Playwright and visual performance verification pending."
+}
