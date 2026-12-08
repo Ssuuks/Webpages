@@ -1,6 +1,6 @@
 /* 패치 노트 — 이번 변경만 기록. */
 export const PATCH = {
-  ver: '2.98.1',
+  ver: '2.98.2',
   date: '2026-12-08',
   groups: [
     { title: '모래 고개 리마스터', items: [
