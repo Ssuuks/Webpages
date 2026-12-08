@@ -17,19 +17,19 @@ const schemes={
   trim:['#304F5D','#628F96','#A1D0C8','#E6F3DC'],cloth:['#31404C','#486473','#75919A'],hot:['#603B51','#AC7180','#E8B9A0','#FFF1CC'],crest:['#304F5D','#77B3AA','#D9F1DC']},
  boss_city:{
   normal:{7:'#779267',10:'#495F43',13:'#C2D399',16:'#D3A63B',19:'#9A6B22',22:'#F0CD70',28:'#D17E31',31:'#9B552C',34:'#C4C8C7',37:'#727B78',40:'#4D5557',43:'#31393D',46:'#69594A',49:'#443E35',67:'#838D8D',70:'#505D60',73:'#B5C0BE'},
-  rage:{7:'#B7BD69',10:'#797D3E',13:'#E1D88C',16:'#EAC864',19:'#B78536',22:'#F8E39F',28:'#D6AD41',31:'#9D7432',34:'#DAD0B6',37:'#A59782',40:'#705365',43:'#473647',46:'#72565D',49:'#49323F',67:'#9C9690',70:'#6C6264',73:'#DAC7B2'},
-  trim:['#403537','#935321','#DA8733','#FFE4A0'],cloth:['#2F383A','#4E5958','#88978F'],hot:['#594044','#A27A38','#E0B454','#FFF0B8'],crest:['#30383C','#CCA35D','#FFF4CB']},
+  rage:{7:'#D9AB78',10:'#8E6242',13:'#F0CF9F',16:'#EAD78C',19:'#B89949',22:'#FFF0BA',28:'#D8C45F',31:'#A78B36',34:'#E0C9C9',37:'#AA8B9C',40:'#8E587A',43:'#57364E',46:'#8A536B',49:'#573447',67:'#C69DAA',70:'#825E72',73:'#E4CAD4'},
+  trim:['#403537','#935321','#DA8733','#FFE4A0'],cloth:['#2F383A','#4E5958','#88978F'],hot:['#593447','#A36586','#F1CF72','#FFF4CD'],crest:['#30383C','#CCA35D','#FFF4CB']},
  boss_forest:{
   normal:{7:'#407A69',10:'#285644',13:'#7DB492',16:'#2B4B45',19:'#F7E6BE',22:'#CEAC78',25:'#E1C294',28:'#A8794B',31:'#E1B879',34:'#C09360',37:'#F8E2AE',40:'#916541',43:'#5F8F4F',46:'#345C3F',49:'#9DC66D',61:'#699D62',64:'#466D47'},
   rage:{7:'#B79B3F',10:'#8C6428',13:'#E6C86B',16:'#59402C',19:'#F7E6BE',22:'#D9B08B',25:'#E3B69A',28:'#AD7654',31:'#E2A56D',34:'#C78A51',37:'#FFE0A9',40:'#A86742',43:'#B67F39',46:'#704F2C',49:'#D7AA57',61:'#93A751',64:'#666E37'},
   trim:['#304C39','#678747','#A8BA68','#E7DDB0'],cloth:['#573E36','#876044','#B88A58'],hot:['#523C2E','#A47530','#D8AC57','#F9E7A1'],crest:['#304D38','#94B95B','#E1DF91']},
  boss_lava:{
   normal:{7:'#282637',10:'#46405B',13:'#77617D',16:'#A58B9D',19:'#DE943F',22:'#F3C169',25:'#F6D985',28:'#FFF1C3',31:'#776C85',34:'#534B65',37:'#FFF1C3',40:'#F4B45B',43:'#DE943F',46:'#EFC16B',49:'#F6D985',52:'#FFF1C3'},
-  rage:{7:'#43313D',10:'#6C4259',13:'#9E686B',16:'#D19B7E',19:'#F4CF87',22:'#FFE9B6',25:'#FFF4D3',28:'#FFFFFF',31:'#8E7485',34:'#695264',37:'#FFFFFF',40:'#FFE4A8',43:'#F4CC83',46:'#F7D390',49:'#FFEBC1',52:'#FFFFFF'},
-  trim:['#352D47','#6E5D7F','#9A83A2','#E4C4A3'],cloth:['#282637','#49415D','#786581'],hot:['#4F303D','#966251','#E2A763','#FFF2BF'],crest:['#6B3E38','#F4B05B','#FFF3BE']},
+  rage:{7:'#5D3C2E',10:'#92653E',13:'#D0A35C',16:'#E2C894',19:'#F4CF87',22:'#FFE9B6',25:'#FFF4D3',28:'#FFFFFF',31:'#B28E68',34:'#85664B',37:'#FFFFFF',40:'#FFE4A8',43:'#F4CC83',46:'#F7D390',49:'#FFEBC1',52:'#FFFFFF'},
+  trim:['#352D47','#6E5D7F','#9A83A2','#E4C4A3'],cloth:['#282637','#49415D','#786581'],hot:['#57382D','#A77B41','#E8C779','#FFF2BF'],crest:['#6B3E38','#F4B05B','#FFF3BE']},
  boss_park:{
   normal:{7:'#8577A0',10:'#595071',13:'#BDB0D0',16:'#493D60',19:'#E4CCB6',22:'#C6ABC5',25:'#E7C363',28:'#B88E42',31:'#4E405F',34:'#649A8E',37:'#3C6E6C',40:'#332D48',43:'#8B7B9F',49:'#649A8E',52:'#3C6E6C',55:'#E7C363',58:'#B88E42',61:'#C2DFCC',64:'#70A99C',67:'#B8BEC8',70:'#3B2F49'},
-  rage:{7:'#C994A8',10:'#875C7B',13:'#E8BBC4',16:'#63415D',19:'#F2D7BC',22:'#E0A8BA',25:'#E7C363',28:'#B88E42',31:'#684357',34:'#B681A0',37:'#805878',40:'#4E334D',43:'#B58CA4',49:'#B681A0',52:'#805878',55:'#E7C363',58:'#B88E42',61:'#F1D0C7',64:'#C99C9F',67:'#D5C5CA',70:'#513748'},
+  rage:{7:'#D8B66D',10:'#A07840',13:'#F0D69A',16:'#755333',19:'#F5E4C5',22:'#E9C28C',25:'#E7C363',28:'#B88E42',31:'#654631',34:'#AB6F91',37:'#784766',40:'#4E334D',43:'#BC91AA',49:'#AB6F91',52:'#784766',55:'#E7C363',58:'#B88E42',61:'#F1D0C7',64:'#C99C9F',67:'#D5C5CA',70:'#513748'},
   trim:['#3B304B','#71577B','#B48DB0','#F3D9B5'],cloth:['#354E51','#528477','#81AD99'],hot:['#52374E','#9D6687','#D5A0B7','#FFE6BC'],crest:['#4F394E','#DBB760','#FFF0B8']}
 };
 const clamp=n=>Math.min(255,Math.max(0,Math.round(n)));
@@ -39,7 +39,7 @@ function unpack(raw){let b=atob(raw),a=new Uint8Array(W*H),p=0;for(let j=0;j<b.l
 function encode(a){let raw='';for(let i=0;i<a.length;){let j=i+1;while(j<a.length&&a[j]===a[i]&&j-i<255)j++;raw+=String.fromCharCode(j-i,a[i]);i=j}return btoa(raw);}
 function designFrame(name, pose, source, colors, scheme, rage){
  const a=unpack(source), out=Array.from(a,k=>colors[k]), by=BOB[pose], dead=pose===10;
- const t=rage?scheme.hot:scheme.trim, c=scheme.cloth, g=scheme.crest;
+ const t=rage?scheme.hot:scheme.trim, c=rage&&name==='boss_city'?['#4A3047','#805B78','#C29BB0']:rage&&name==='boss_park'?['#58374F','#A3698C','#D9A6BB']:scheme.cloth, g=scheme.crest;
  // Source mask and dark perimeter remain untouched. All new graphics are
  // original solid graphic shapes, not changes to source lighting.
  const put=(x,y,col)=>{if(x<0||x>=W||y<0||y>=H)return;let i=y*W+x;if(a[i]>3)out[i]=col;};
