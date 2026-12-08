@@ -1,0 +1,49 @@
+{
+  "kind": "exploratory",
+  "seed0": 889000,
+  "n": 200,
+  "cells": 1,
+  "engineHead": "02ba97045f9b6f7c8166a87f10e0d8b95201d5ed",
+  "bot": "sloppy0.1",
+  "evidence": "Exact engine modules, isolated V8 ESM import/export adaptation and JSON clone shim; Node CI/worker not used. Selected exploratory trial only. Independent fixed-front candidate replay at 777777..778176: 295/400, median 42.38s, seed order verified; raw not retained, no legacy comparison. Prior full candidate report preserved; this file explicitly replaces only 3:2 when passed last.",
+  "rows": [
+    {
+      "c": 3,
+      "k": 2,
+      "kind": "exploratory",
+      "seed0": 889000,
+      "n": 200,
+      "candidate": {
+        "wave": 1.672,
+        "boss": 0.38,
+        "n": 200,
+        "won": 149,
+        "win": 0.745,
+        "medianSeconds": 42.58,
+        "medianBossSeconds": 10.42,
+        "medianArrival": 0.27485380116959063,
+        "medianSurvival": 0.22807017543859648,
+        "inBand": true
+      }
+    }
+  ],
+  "verification": {
+    "kind": "fixed-front-candidate-v8",
+    "seed0": 777777,
+    "n": 400,
+    "won": 295,
+    "win": 0.7375,
+    "medianSeconds": 42.38,
+    "medianBossSeconds": 10.22,
+    "medianArrival": 0.2807017543859649,
+    "medianSurvival": 0.22807017543859648,
+    "inBand": true,
+    "seedCheck": true,
+    "wallSeconds": 120.583,
+    "losses": {
+      "boss": 43,
+      "foe": 56,
+      "summon": 6
+    }
+  }
+}
