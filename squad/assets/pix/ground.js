@@ -64,6 +64,14 @@ function seg(U, row, BW, a, b, ci, mask) {
   if (b > BW) b = BW;
   if (b > a) fillPat(U, row, a, b, ci, mask);
 }
+// A15~A18: existing transparent ridge/texture PNGs reduced to fixed profiles/masks.
+// Runtime colours and fog remain the original semantic-safe biome palette.
+const SAND_FAR = [23,23,21,19,19,20,19,20,23,26,27,27,26,25,24,25,25,25,28,30,29,27,26,25,21,21,24,25,27,27,26,23,20,21,23,25,27,28,27,26,25,24,24,24,23,20,19,20,22,22,22,22,24,23,21,20,19,20,23,25,26,25,25,26,27,29,28,26,25,25,25,25,23,23,22,21,14,13,20,23,23,23,24,24,24,21,18,22,24,27,28,28,28,26,23,23];
+const SAND_NEAR = [13,13,13,13,13,13,14,14,14,14,14,15,15,14,14,13,13,13,13,13,13,12,11,11,10,9,9,8,6,5,5,6,6,9,10,11,12,13,13,13,14,14,14,15,15,15,15,15,14,13,13,13,13,12,12,11,10,8,6,6,7,8,9,10,11,12,13,13,14,14,14,14,14,13,13,12,11,10,6,6,10,11,12,13,13,13,13,14,13,12,11,10,11,12,13,13];
+const SAND_ROAD = [1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1];
+const SAND_GRAIN = [1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,0,1,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,1,1,0,0,1,1,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1];
+const tileAt = (tile,x,z) => tile[((z & 15) << 4) | (x & 15)];
+const ridgeAt = (ridge,x) => ridge[((x % ridge.length) + ridge.length) % ridge.length];
 const R = Math.round;
 /* 안개가 시작하는 깊이(안개 끝 far에 대한 비율) */
 const FOG0 = 0.61;
@@ -81,7 +89,7 @@ export function createGround() {
       sky: b.sky.map(u), sun: u(b.sun), hillF: u(b.hillF), hillN: u(b.hillN),
       g1: u(b.ground), g2: u(b.ground2), fog: u(b.fog), road: u(b.road), road2: u(b.road2),
       curbA: u(b.curbA), curbB: u(b.curbB), line: u(b.line),
-      hills: b.hills || 'dunes', moon: !!b.moon, stars: !!b.stars,
+      hills: b.terrainArt === 'sand-pass' ? 'sand-pass' : b.hills || 'dunes', moon: !!b.moon, stars: !!b.stars,
     };
     p.roadMix = lerpU32(p.road, p.road2, 0.5);
     p.curbMix = lerpU32(p.curbA, p.curbB, 0.5);
@@ -134,6 +142,11 @@ export function createGround() {
     const uF = x + off, uN = x + Math.round(off * 1.6);
     let fh, nh, glow = 0;
     switch (style) {
+      case 'sand-pass': {
+        fh = ridgeAt(SAND_FAR, Math.floor(uF / 2));
+        nh = ridgeAt(SAND_NEAR, Math.floor(uN / 2));
+        break;
+      }
       case 'blocks': {
         // 건물: 12칸마다 하나(폭 7~11), 납작한 지붕·부서진 꼭대기·안테나
         const c = Math.floor(uF / 12), pos = uF - c * 12, h = hash2(c, 71);
@@ -323,13 +336,22 @@ export function createGround() {
             const wx = xc / 1.5;
             if (wx > -ROAD - 0.7 && wx < ROAD + 0.7) continue;
             const nv = NOISE[zr | (xc & 63)];
-            if (nv < 46) { const px = cx + (wx + (nv & 7) * 0.08 - vx) * s; seg(u32, row, BW, R(px), R(px + len), nv < 14 ? EDGE : G2, mask); }
+            if (p.hills === 'sand-pass' ? tileAt(SAND_GRAIN, xc, zc) && nv < 155 : nv < 46) { const px = cx + (wx + (nv & 7) * 0.08 - vx) * s; seg(u32, row, BW, R(px), R(px + len), nv < 14 ? EDGE : G2, mask); }
           }
         }
       }
       // 도로 + 속도감 띠(4u)
       const xRL = cx + (-ROAD - vx) * s, xRR = cx + (ROAD - vx) * s;
       seg(u32, row, BW, R(xRL), R(xRR), span < 1.6 ? ((Math.floor(wz / 4) & 1) ? ROAD2 : ROAD1) : ROADMIX, mask);
+      // 사막 후보의 어두운 입자만 월드 격자에 찍는다. 기존 도로색·연석·점선·안개 유지.
+      if (p.hills === 'sand-pass' && hiQ && s > 5 && span < 0.8) {
+        const zz = Math.floor(wz * 2), zn = Math.floor((camZ + dzA) * 2);
+        if (zz !== zn) for (let xx = Math.ceil((-ROAD + 0.6) * 2); xx < (ROAD - 0.6) * 2; xx++) {
+          if (!tileAt(SAND_ROAD, xx, zz)) continue;
+          const px = cx + (xx * 0.5 - vx) * s;
+          seg(u32, row, BW, R(px), R(px + (s > 12 ? 2 : 1)), ROAD1, mask);
+        }
+      }
       // 도로 금(드문드문)
       if (hiQ && s > 5) {
         const zc = Math.floor(wz * 2), zn = Math.floor((camZ + dzA) * 2);

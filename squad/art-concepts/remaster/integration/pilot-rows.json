@@ -1,0 +1,1008 @@
+{
+  "status": "candidate-only; runtime geometry and visual gates pending",
+  "candidates": [
+    {
+      "id": "soldier",
+      "source": "squad/art-concepts/remaster/v13/allies/soldier/soldier-size-test-14x14-v01.png",
+      "sha": "d607cbbda7cbe0bfd2e5cd73c701bf886bf88691",
+      "scale": 0.8571428571428571,
+      "sourceUnion": [
+        2,
+        0,
+        11,
+        13
+      ],
+      "logical": [
+        12,
+        12
+      ],
+      "sourceCell": [
+        14,
+        14
+      ],
+      "frames": [
+        {
+          "pose": "walk0",
+          "sourceBounds": [
+            2,
+            0,
+            11,
+            13
+          ],
+          "logicalBounds": [
+            2,
+            0,
+            9,
+            11
+          ],
+          "opaque": 68,
+          "rows": [
+            "...ggBn.....",
+            "..gGcBnn....",
+            "..BBBBnn....",
+            "..nnnnnn....",
+            "...KnnKKnK..",
+            "..ggnnngn...",
+            "..nnngnng...",
+            "..KKnnnK....",
+            "..nnnnnK....",
+            "...nnnnK....",
+            "...nKKK.....",
+            "...KKKK....."
+          ]
+        },
+        {
+          "pose": "walk1",
+          "sourceBounds": [
+            2,
+            0,
+            11,
+            13
+          ],
+          "logicalBounds": [
+            2,
+            0,
+            9,
+            11
+          ],
+          "opaque": 67,
+          "rows": [
+            "...ggBn.....",
+            "..gGcBBn....",
+            "..BBBBnn....",
+            "..nnnnnn....",
+            "...KnnKKnK..",
+            "..ggnnngn...",
+            "..nnngnng...",
+            "..KKnnnK....",
+            "..nnnnnK....",
+            "..KnnKnK....",
+            "...nKKK.....",
+            "...KK......."
+          ]
+        },
+        {
+          "pose": "walk2",
+          "sourceBounds": [
+            2,
+            0,
+            11,
+            13
+          ],
+          "logicalBounds": [
+            2,
+            0,
+            9,
+            11
+          ],
+          "opaque": 66,
+          "rows": [
+            "...ggBn.....",
+            "..gGcBnn....",
+            "..BBBBnn....",
+            "..nnnnnn....",
+            "...KnnKKnK..",
+            "..ggnnngn...",
+            "..nnngnng...",
+            "..KKnnnK....",
+            "..nnnnnK....",
+            "...nKnnK....",
+            "...nKKK.....",
+            "...KK......."
+          ]
+        },
+        {
+          "pose": "walk3",
+          "sourceBounds": [
+            2,
+            0,
+            11,
+            13
+          ],
+          "logicalBounds": [
+            2,
+            0,
+            9,
+            11
+          ],
+          "opaque": 66,
+          "rows": [
+            "...GBBn.....",
+            "..gGcBnn....",
+            "..BBBBnn....",
+            "..nnnnnn....",
+            "...KnnKKnK..",
+            "..ggnnngn...",
+            "..nnngnng...",
+            "..KKnnKK....",
+            "..nnKnnK....",
+            "...nKnnK....",
+            "...KKKn.....",
+            ".....KK....."
+          ]
+        },
+        {
+          "pose": "idle0",
+          "sourceBounds": [
+            2,
+            0,
+            11,
+            13
+          ],
+          "logicalBounds": [
+            1,
+            0,
+            9,
+            11
+          ],
+          "opaque": 71,
+          "rows": [
+            "...ggBn.....",
+            "..gGcBBn....",
+            "..BBBBnn....",
+            "..nnnnnn....",
+            "...KnnKKnK..",
+            "..Ggnnngn...",
+            ".nnnngngg...",
+            "..KKnnKKg...",
+            "..nnKKKK....",
+            "..KnnnnK....",
+            "...nnKn.....",
+            "...KKKK....."
+          ]
+        },
+        {
+          "pose": "idle1",
+          "sourceBounds": [
+            2,
+            0,
+            11,
+            13
+          ],
+          "logicalBounds": [
+            2,
+            0,
+            9,
+            11
+          ],
+          "opaque": 68,
+          "rows": [
+            "...GgBn.....",
+            "..gGcBBn....",
+            "..nBBBnn....",
+            "..nnnnnn....",
+            "...KnnKKnK..",
+            "..Ggnnngn...",
+            "..nnngnnn...",
+            "..KKnnKK....",
+            "..knnnnK....",
+            "...nnnnK....",
+            "...nnKn.....",
+            "...KKKK....."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grunt",
+      "source": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-size-test-14x15-v01.png",
+      "sha": "4454deffcee3ea2a2bbf7c8475c70db46df4879c",
+      "scale": 0.8666666666666667,
+      "sourceUnion": [
+        1,
+        0,
+        12,
+        14
+      ],
+      "logical": [
+        12,
+        13
+      ],
+      "sourceCell": [
+        14,
+        15
+      ],
+      "frames": [
+        {
+          "pose": "walk0",
+          "sourceBounds": [
+            3,
+            1,
+            10,
+            14
+          ],
+          "logicalBounds": [
+            2,
+            1,
+            9,
+            12
+          ],
+          "opaque": 59,
+          "rows": [
+            "............",
+            ".....kkk....",
+            "....Ummmk...",
+            "...mmmmmm...",
+            "..fkmmGGkK..",
+            "...fkGgGk...",
+            "...kkGGmf...",
+            "....UUmGG...",
+            "....GUSGGG..",
+            "...GGmmm....",
+            "....kmkf....",
+            ".....GkK....",
+            ".....kK....."
+          ]
+        },
+        {
+          "pose": "walk1",
+          "sourceBounds": [
+            3,
+            1,
+            10,
+            14
+          ],
+          "logicalBounds": [
+            2,
+            1,
+            9,
+            12
+          ],
+          "opaque": 61,
+          "rows": [
+            "............",
+            ".....kfk....",
+            "....Ummmk...",
+            "...mmmmmkK..",
+            "..fkkmGGkK..",
+            "...fkGgGk...",
+            "...kkGmmf...",
+            "....UUmGG...",
+            "...GGUSmGG..",
+            "...Gkkmf....",
+            "....kGkK....",
+            "....fmfK....",
+            ".....f......"
+          ]
+        },
+        {
+          "pose": "walk2",
+          "sourceBounds": [
+            3,
+            1,
+            10,
+            14
+          ],
+          "logicalBounds": [
+            2,
+            1,
+            9,
+            12
+          ],
+          "opaque": 64,
+          "rows": [
+            "............",
+            ".....kfk....",
+            "...kUmmmk...",
+            "..KkmmmmkK..",
+            "..fkmmGGkK..",
+            "...fkGgGk...",
+            "...kkGGGk...",
+            "....UUmGG...",
+            "...GGUSGGG..",
+            "...gkmUmk...",
+            "....kmkf....",
+            ".....GkK....",
+            ".....kf....."
+          ]
+        },
+        {
+          "pose": "walk3",
+          "sourceBounds": [
+            3,
+            1,
+            10,
+            14
+          ],
+          "logicalBounds": [
+            2,
+            1,
+            9,
+            12
+          ],
+          "opaque": 62,
+          "rows": [
+            "............",
+            ".....kfk....",
+            "...kUmmmk...",
+            "..fkmmmmkK..",
+            "..fkkmGGkK..",
+            "...kkGgGk...",
+            "...kkGmmf...",
+            "....gUmGG...",
+            "...gGmSGGG..",
+            "...gkmmm....",
+            ".....Gkf....",
+            "....fmfK....",
+            ".....f......"
+          ]
+        },
+        {
+          "pose": "lunge0",
+          "sourceBounds": [
+            2,
+            1,
+            11,
+            14
+          ],
+          "logicalBounds": [
+            1,
+            1,
+            10,
+            12
+          ],
+          "opaque": 74,
+          "rows": [
+            "............",
+            "....kff.....",
+            "...mUmmm....",
+            "..kmmmmmk...",
+            "..fkmmGGfK..",
+            "..KkkGgkk...",
+            "...kkGGGk...",
+            "..kGGGmUGk..",
+            ".GGGmUUmGGG.",
+            "..G.mUUm.G..",
+            "...kmkfkf...",
+            "...kmkKk....",
+            "...kk..f...."
+          ]
+        },
+        {
+          "pose": "lunge1",
+          "sourceBounds": [
+            1,
+            0,
+            12,
+            14
+          ],
+          "logicalBounds": [
+            1,
+            0,
+            10,
+            12
+          ],
+          "opaque": 87,
+          "rows": [
+            ".....ff.....",
+            "...mmmmmm...",
+            "..kmUmmmmf..",
+            ".fkmmmmGmf..",
+            "..fkkGGGkf..",
+            "..fkkGgGkk..",
+            ".GkkGGmGmkG.",
+            ".GGGUmmUGGG.",
+            "..kfkUSmfk..",
+            "...kmmmmf...",
+            "...mGkKk....",
+            "..Kkk.Kf....",
+            "...fK......."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hero_mungchi",
+      "source": "squad/art-concepts/remaster/batches/A06/hero-mungchi-15f-v01.png",
+      "sha": "8d430ab6710937ff09df92d39630b5b77898ed91",
+      "scale": 0.25,
+      "sourceUnion": [
+        4,
+        21,
+        67,
+        83
+      ],
+      "logical": [
+        16,
+        20
+      ],
+      "sourceCell": [
+        72,
+        88
+      ],
+      "frames": [
+        {
+          "pose": "walk0",
+          "sourceBounds": [
+            15,
+            23,
+            57,
+            83
+          ],
+          "logicalBounds": [
+            3,
+            4,
+            13,
+            19
+          ],
+          "opaque": 111,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            ".......K........",
+            ".....nnnNv......",
+            "....VVnnnNN.....",
+            "...KnnnnNNK.....",
+            "...kINNNvkM.....",
+            "....kkMkMkK.....",
+            "...kIbBBBbkkk...",
+            "...kMIIbBBjsm...",
+            "....kkNmNkkSmK..",
+            "....kkMkkMK.K...",
+            "...kNKKNKKm.....",
+            "...mmNImkvMK....",
+            "....vnMKnN......",
+            "....kMkKMk......",
+            ".....KNKV.......",
+            ".....KKKK......."
+          ]
+        },
+        {
+          "pose": "walk1",
+          "sourceBounds": [
+            16,
+            22,
+            56,
+            83
+          ],
+          "logicalBounds": [
+            3,
+            4,
+            12,
+            19
+          ],
+          "opaque": 110,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "......KKK.......",
+            "....KVnnnNv.....",
+            "....nVnnnNN.....",
+            "....nNnNNNk.....",
+            "...kIkkkkMk.....",
+            "....kkkKkMj.....",
+            "...KIbbbEEkmm...",
+            "...kkMMBkkksm...",
+            "....mIKBKIkkk...",
+            "....kvNvNvk.....",
+            "...mSKkkkKk.....",
+            "...kVNkKmMK.....",
+            "....KmKkMKk.....",
+            ".....KKKkK......",
+            ".....KKKkK......",
+            ".......KK......."
+          ]
+        },
+        {
+          "pose": "walk2",
+          "sourceBounds": [
+            15,
+            24,
+            57,
+            83
+          ],
+          "logicalBounds": [
+            3,
+            5,
+            13,
+            19
+          ],
+          "opaque": 111,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            ".....NnnNv......",
+            "....VVnnnNN.....",
+            "...KNnnnNNK.....",
+            "...kmNNNvmk.....",
+            "....KkkkMkK.....",
+            "...kbbBBBbkkk...",
+            "...jMBBbMBksS...",
+            "....kkMmkkkmmK..",
+            "...KkkkKkMK.....",
+            "...mkKKKKKmK....",
+            "...MNnkkkNK.....",
+            "....MnMknVk.....",
+            "....KkkKkK......",
+            ".....KMKK.......",
+            ".....KKKK......."
+          ]
+        },
+        {
+          "pose": "walk3",
+          "sourceBounds": [
+            15,
+            23,
+            57,
+            83
+          ],
+          "logicalBounds": [
+            3,
+            4,
+            13,
+            19
+          ],
+          "opaque": 111,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            ".......K........",
+            "....vnnnNv......",
+            "....nVnnnNN.....",
+            "...KnnnnNNN.....",
+            "...kIkNvkMM.....",
+            "....kkkkkkK.....",
+            "...jbbbbEbkkM...",
+            "...kMBBbMBMwS...",
+            "....kkKkKkkmmK..",
+            "...kkkNNkMK.....",
+            "...SmKkKkkM.....",
+            "...kKnkkMNK.....",
+            "....kkMvmmk.....",
+            "....KKNKKK......",
+            ".....KKKK.......",
+            ".......KKK......"
+          ]
+        },
+        {
+          "pose": "flap0",
+          "sourceBounds": [
+            14,
+            24,
+            58,
+            83
+          ],
+          "logicalBounds": [
+            2,
+            5,
+            13,
+            19
+          ],
+          "opaque": 115,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            ".....NNNNv......",
+            "....NVnnnNN.....",
+            "....NnnnNNN.....",
+            "...KIkNNNkIK....",
+            "....KkMkMkk.....",
+            "...KBbBBBbBkm...",
+            "...KkBBbBBkSSK..",
+            "....KkNbNkkkmK..",
+            "....NkkKkkkk....",
+            "..KnnMkkkkkNK...",
+            "..KnmKNkMNkmk...",
+            "...MKKmMmK.kK...",
+            ".....KKKMK......",
+            "......KKk.......",
+            ".......KK......."
+          ]
+        },
+        {
+          "pose": "flap1",
+          "sourceBounds": [
+            14,
+            26,
+            58,
+            83
+          ],
+          "logicalBounds": [
+            2,
+            5,
+            13,
+            19
+          ],
+          "opaque": 107,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "......KNN.......",
+            "....NVVnnNv.....",
+            "....NnnnnNN.....",
+            "....mNNNNNkk....",
+            "....kMkkkMk.....",
+            "....kIMkkMBKk...",
+            "....MIbbEIMmwK..",
+            "....KkkMkkMmSk..",
+            "....KIkkkMkKK...",
+            "...NnNKvKKNNK...",
+            "..KmVmvkkvkMk...",
+            "....kKkKkk......",
+            "......KKkK......",
+            "......KKKK......",
+            "........KK......"
+          ]
+        },
+        {
+          "pose": "flap2",
+          "sourceBounds": [
+            15,
+            24,
+            57,
+            83
+          ],
+          "logicalBounds": [
+            2,
+            5,
+            13,
+            19
+          ],
+          "opaque": 111,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            ".....vNNNv......",
+            "....NVnnnNN.....",
+            "....NnnnNNN.....",
+            "...KmNNNNNmK....",
+            "....kkkkkkk.....",
+            "...jmbBMBIBKk...",
+            "...KMBBbBBkSsK..",
+            "....KMKmNkkmSN..",
+            "....kkkKkBkK....",
+            "...NNNkNKvK.....",
+            "..KmmkkkMNMk....",
+            "...kKNmKkmkk....",
+            ".....KKVKv......",
+            "......KKK.......",
+            ".......KK......."
+          ]
+        },
+        {
+          "pose": "flap3",
+          "sourceBounds": [
+            15,
+            24,
+            57,
+            83
+          ],
+          "logicalBounds": [
+            2,
+            5,
+            13,
+            19
+          ],
+          "opaque": 116,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            ".....NNNNv......",
+            "....NSnnnNv.....",
+            "....NnnnnNN.....",
+            "...KbkNNNkmK....",
+            "....kkMkMkK.....",
+            "...jmbBBBbMMm...",
+            "...KMBIbBBkwSK..",
+            "....KMNbNMkMmK..",
+            "....kMkvkMkK....",
+            "...MNkkkKvk.....",
+            "..KmmNkkkNkk....",
+            "...kKNnkmnkK....",
+            ".....kMKkk......",
+            ".....KMKkK......",
+            ".....KKKKK......"
+          ]
+        },
+        {
+          "pose": "idle0",
+          "sourceBounds": [
+            15,
+            24,
+            57,
+            83
+          ],
+          "logicalBounds": [
+            3,
+            5,
+            13,
+            19
+          ],
+          "opaque": 111,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "....KnNNNv......",
+            "....VVnnnNK.....",
+            "...KnnnnNNK.....",
+            "...kmNNNNmk.....",
+            "....jkkkkkK.....",
+            "...kbbBBbbkMk...",
+            "...kBEBbBBkwm...",
+            "....kkMmkkkmVK..",
+            "....kBkNkMK.....",
+            "...kkvKKKkm.....",
+            "...mmNkkNNMK....",
+            "....vnMknNK.....",
+            "....kMkKMk......",
+            ".....KkKk.......",
+            ".....KKKK......."
+          ]
+        },
+        {
+          "pose": "idle1",
+          "sourceBounds": [
+            15,
+            24,
+            57,
+            83
+          ],
+          "logicalBounds": [
+            3,
+            5,
+            13,
+            19
+          ],
+          "opaque": 109,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            ".....NNNNv......",
+            "....nVnnnNv.....",
+            "...KnnnnNNK.....",
+            "...KmNNNNmk.....",
+            "....kMMkMkK.....",
+            "...kIbBBIbkMk...",
+            "...kBbIbBBKwm...",
+            "....KjkMKKMmmK..",
+            "....kIKKkIK.....",
+            "...MkvKvKKM.....",
+            "...kkNkkNNk.....",
+            "....knMknMK.....",
+            "....KkkKkK......",
+            ".....KkKk.......",
+            ".....KKKK......."
+          ]
+        },
+        {
+          "pose": "ko",
+          "sourceBounds": [
+            7,
+            43,
+            65,
+            83
+          ],
+          "logicalBounds": [
+            1,
+            9,
+            15,
+            19
+          ],
+          "opaque": 95,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "......KK........",
+            "....kVnnnN......",
+            "....nnNNNNv.....",
+            "...kMkkkkKk.....",
+            "....kBBBBMk.....",
+            "...kbBMMMbBK....",
+            "...kjKmmKkkk....",
+            ".mMMmMkkmNkmMVk.",
+            ".mMKkKvkKkkkmsnk",
+            "..KKkKKkNKKKkVMK",
+            "....KK.KK......."
+          ]
+        },
+        {
+          "pose": "skill0",
+          "sourceBounds": [
+            14,
+            22,
+            58,
+            83
+          ],
+          "logicalBounds": [
+            2,
+            4,
+            13,
+            19
+          ],
+          "opaque": 114,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "......KK........",
+            "....NnnnN.......",
+            "...VVnnnNK.I.I..",
+            "..KnnnnNMkMmk...",
+            "..kMvNNkMKSsN...",
+            "...kkkMkBkMVK...",
+            "...jbBIbBkM.....",
+            "...kBBBMMkk.....",
+            "....kkkkMk......",
+            "..KmkkNNv.......",
+            "...mkNkkNv......",
+            "....Nnkknnk.....",
+            "...kmnkNmkK.....",
+            "....KkvNKk......",
+            "....Kk..Kk......",
+            "....KK..KKK....."
+          ]
+        },
+        {
+          "pose": "skill1",
+          "sourceBounds": [
+            4,
+            21,
+            67,
+            83
+          ],
+          "logicalBounds": [
+            0,
+            4,
+            15,
+            19
+          ],
+          "opaque": 143,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            ".....NNN.....b..",
+            "...NnnnnN...bIIb",
+            "..NSnnnNN....IiI",
+            "..NnnnNNkKMSK.Bi",
+            "..kkNvkmkkmsm.Ib",
+            "...kkkkMEkkMK...",
+            "MMKBBBbEBkm.....",
+            "MsmkMMBkMkk.....",
+            ".KkNIkMkIk......",
+            "....KKvvK.......",
+            ".KNNkkmMNNNv....",
+            ".kMMnnkknkMkK...",
+            "...kmmNMnmK.....",
+            "....KKKkkK......",
+            "....Kk..KMK.....",
+            "....KK..KKK....."
+          ]
+        },
+        {
+          "pose": "look",
+          "sourceBounds": [
+            15,
+            22,
+            57,
+            83
+          ],
+          "logicalBounds": [
+            3,
+            4,
+            13,
+            19
+          ],
+          "opaque": 116,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            ".......KK.......",
+            ".....NNnVN......",
+            "...vNnnnNK......",
+            "...NnnNvMmN.B...",
+            "...KNNMIkkK.BB..",
+            "....kkkBBMK.....",
+            "...kbbbbIS.K....",
+            "...kBBBkMmkSM...",
+            "....kkkkkImsm...",
+            "....KkKNKkKkK...",
+            "...KmKkMKKm.....",
+            "...kmNkkkNk.....",
+            "....vnVknNK.....",
+            "....KMMKMkK.....",
+            ".....KNKNK......",
+            ".....KKKKK......"
+          ]
+        },
+        {
+          "pose": "blink",
+          "sourceBounds": [
+            15,
+            23,
+            57,
+            83
+          ],
+          "logicalBounds": [
+            3,
+            4,
+            13,
+            19
+          ],
+          "opaque": 109,
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            ".......KK.......",
+            ".....NNnVk......",
+            "....NnnnNv......",
+            "...vnNNvkmN.....",
+            "...KKKmIKMK.....",
+            "....kkkBmmk.....",
+            "...KbbbbmSKK....",
+            "...kkBBkMm.Sm...",
+            ".....BkKmmmsSK..",
+            "....KKNKkkkKK...",
+            "....mkkkkkm.....",
+            "....kNMkNNk.....",
+            "....KnmknnK.....",
+            ".....kmkMkK.....",
+            ".....KkKNK......",
+            ".....KKKKK......"
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
