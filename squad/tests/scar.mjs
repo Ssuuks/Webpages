@@ -87,7 +87,7 @@ test('옛 mark가 있어도 상점·의뢰·생활 시설은 정상 이용', () 
   const board = S.defaults();
   board.maxL = 4;
   board.fort.mark = ['quests'];
-  const res = { mode: 'campaign', paid: true, won: true, cycle: 2, L: 2, prevStars: 0, lead: '', s: { squad: { n: 50, peak: 50 } } };
+  const res = { mode: 'campaign', paid: true, won: true, cycle: 2, L: 2, prevStars: 0, lead: '', s: { squad: { n: 50, peak: 50 }, stats: { flips: 2 } } };
   assert.equal(Q.boardShut(board, res), false);
   assert.equal(Q.questInfo(board, 2, 2).shut, false);
   assert.equal(Q.questInfo(board, 2, 2).scar, false);

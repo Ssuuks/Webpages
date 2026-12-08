@@ -26,7 +26,7 @@ import { createStoryView } from './storyview.js';
 import { recordRoll, firstSortie, beginFirstSortie, recallDue, bossBand, patName, arenaLine } from './chronicle.js';
 import { healSortie, recordSettle } from './guard.js';
 import { syncDefense } from './defense.js';
-import { onBoot, onBegin, onFinish, onEndless, onRaid, townNews, newsText, labOpt, bonusCoins, tapPlaza, answerCamp } from './village.js';
+import { onBoot, onBegin, onFinish, onEndless, onRaid, townNews, newsLeft, newsText, labOpt, bonusCoins, tapPlaza, answerCamp } from './village.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf } from './bond.js';
 import { sendInfo, dispatch } from './send.js';
 import { questInfo, notesInfo } from './quest.js';
@@ -512,11 +512,11 @@ function openCamp() {
       if (!result.ok) { if (result.why) toast(result.why); return; }
       save(data);
       renderTitle();
-      notice(`${name}의 대답`, result.reply, [{ label: '좋아요!', primary: true }]);
+      notice(`${name}의 대답`, result.reply + (result.gain > 0 ? `\n인연 +${result.gain}` : ''), [{ label: '좋아요!', primary: true, fn: () => { if (result.news?.length) showTownNews(); } }]);
     },
   })));
 }
-const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onVisit: talkToVisitor, onCamp: openCamp });
+const townView = createTownView({ root: $('scrTown'), host: $('townWorld'), onOpen: openBuilding, onVisit: talkToVisitor, onCamp: openCamp, onNewsClose: dismissTownNews });
 const fieldView = createFieldView({
   data: () => data, save: () => save(data), sfx, toast,
   open: (name, id) => { mode = name; show(id); armHistory(); },
@@ -529,7 +529,7 @@ const decoView = createDecoView({
 });
 function talkToVisitor(id) {
   const reply = tapPlaza(data, id);
-  if (reply.ok) { sfx.click(); save(data); renderTitle(); }
+  if (reply.ok) { sfx.click(); save(data); renderTitle(); if (reply.news?.length) showTownNews(); }
   return reply;
 }
 function openLevels() { sfx.click(); mode = 'levels'; levelsCycle = data.cycle; renderLevels(); show('scrLevels'); armHistory(); }
@@ -640,15 +640,33 @@ function newlyEarned() {
 const modalOpen = () => !$('scrJoin').hidden || !$('scrNotice').hidden || story.isOpen();
 let joinAfter = null;   // 결과 화면에서 띄웠을 때: 닫은 뒤 이어서 할 일
 let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어에게 한 번
-/* 장면과 합류 안내 뒤에 마을 소식을 한 번에 하나 꺼낸다. */
+/* 마을 소식은 FIFO. 화면을 떠나더라도 확인하지 않은 소식은 큐에 남는다.
+   저장 변경은 기존 엔진 townNews() 호출로만 한다. */
+let shownTownNews = null;
 function showTownNews() {
-  if (!data.town.news?.length) return false;
-  const tn = townNews(data, 1);
-  if (!tn.length) return false;
-  save(data);
-  const t = newsText(tn[0]);
-  if (t) townView.showNews(t);
-  return !!t;
+  if (mode !== 'title' || modalOpen()) return false;
+  while (newsLeft(data)) {
+    const next = data.town.news[0], text = newsText(next);
+    if (text) {
+      shownTownNews = next;
+      townView.showNews(text, newsLeft(data) - 1);
+      return true;
+    }
+    // 알 수 없는 옛 알림은 막힌 큐를 풀기 위해 기존 소비 API로 넘긴다.
+    townNews(data, 1);
+    save(data);
+  }
+  shownTownNews = null;
+  return false;
+}
+function dismissTownNews() {
+  if (shownTownNews && data.town.news?.[0] === shownTownNews) {
+    townNews(data, 1);
+    save(data);
+    renderTitle();
+  }
+  shownTownNews = null;
+  return showTownNews();
 }
 function nextJoinNotice() {
   if (mode !== 'title' || modalOpen()) return;

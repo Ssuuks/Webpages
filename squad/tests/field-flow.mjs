@@ -60,11 +60,11 @@ function chapterTwoSave() {
   Object.assign(save.tips, { townStory: 1, story: 1, endgame: 1 });
   save.nagged = 1;   // maxL ≥ 10의 백업 권하기 안내가 늦게 떠서 클릭을 가로막지 않게
   syncBond(save, []);
-  // Run the actual settlement hook: L5's keep-half request becomes the fifth note and a town alert.
+  // Run the actual settlement hook: L5's independently confirmed two-flip request becomes the fifth note and a town alert.
   const result = onFinish(save, {
     mode: 'campaign', won: true, cycle: 2, L: 5, stars: 2, prevStars: 0,
     lead: '', sup: [], paid: true,
-    s: { squad: { n: 10, peak: 10 }, stats: {} },
+    s: { squad: { n: 10, peak: 10 }, stats: { flips: 2 } },
   });
   assert.equal(save.quest[5], 1, 'fixture settlement should complete L5 request');
   assert.ok(result.news.some((news) => news.k === 'quest' && news.L === 5));

@@ -248,3 +248,81 @@ test('109: 자연 보스 전이와 지원 0/1/3, 외부 글꼴 차단', {timeout
     assert.deepEqual(errors,[]);
   } finally {await record.finish();await context.close();await browser.close();await new Promise(resolve=>server.close(resolve));}
 });
+
+
+// #114: actual saved progression, canvas fallback, locked legacy placement,
+// real touch pan and the full 16-item FIFO. Fixtures are not performance claims.
+test('114: 모바일 성장·원화 실패·잠긴 장식·알림 16개 FIFO', {timeout:180000}, async t=>{
+  if (!chromium) { t.skip('로컬 Playwright가 없습니다. CI에서는 Playwright가 필수입니다.'); return; }
+  const {onBoot,newsText}=await import('../assets/village.js');
+  const {townStageInfo,townPopInfo}=await import('../assets/town.js');
+  const {lifeInfo}=await import('../assets/deco.js');
+  const server=await serve(), browser=await chromium.launch({headless:true});
+  const stars=n=>Object.fromEntries(Array.from({length:60},(_,i)=>[i+1,n]));
+  try {
+    for(const [name,ended,all3] of [['camp',0,false],['village',1,false],['town',1,true],['castle',2,true]]){
+      const fixture=playedSave({maxL:ended?61:2,plays:ended?60:1,stars:ended?stars(all3?3:2):{1:2}});
+      fixture.cycle=ended+1; fixture.endSeen=ended; fixture.nagged=1;
+      if(ended===2) fixture.cyc[2]={maxL:61,cur:61,stars:stars(2),best:{},fails:{}};
+      fixture.story.seen=SCENES.map(sc=>sc.id);
+      joinByProgress(fixture); syncRaid(fixture);
+      fixture.seenHeroes=heroesEarned(fixture.maxL,totalStars(fixture));
+      fixture.town.place={hq:['shop_bench'],radio:['shop_flower']};
+      fixture.town.buy={shop_bench:1,shop_flower:1};
+      onBoot(fixture);
+      const queue=Array.from({length:16},(_,i)=>({k:'mig',n:i+1}));
+      fixture.town.news=name==='camp'?queue:[];
+      const expected=townStageInfo(fixture);
+      assert.equal(expected.tier,({camp:'tent',village:'wood',town:'stone',castle:'steel'})[name]);
+      const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+      const page=await context.newPage(), errors=[];
+      page.on('pageerror',e=>errors.push(e.message));
+      let failed=0;
+      // Force failure only for town scene plates; the facility atlas stays available.
+      if(name==='camp') await context.route(/\/assets\/town\/scene-[^/]+\.webp(?:\?.*)?$/,route=>{failed++;return route.abort();});
+      const record=await evidence(context,page,'ux114',name,errors);
+      try {
+        await context.addInitScript({content:`localStorage.setItem('squad.v1', ${JSON.stringify(JSON.stringify(fixture))});`});
+        await page.goto('http://127.0.0.1:'+server.address().port+'/squad/');
+        await page.locator('#scrTown').waitFor({state:'visible'});
+        await page.waitForFunction(()=>!!window.__townWorld);
+        const stage=await page.evaluate(()=>({tier:document.querySelector('#scrTown').dataset.tier,stage:document.querySelector('#townStage').textContent,pop:document.querySelector('#townPop').textContent,decor:window.__townWorld.decorations}));
+        assert.equal(stage.tier,expected.tier);assert.equal(stage.stage,expected.name);
+        assert.equal(Number(stage.pop.replace(/\D/g,'')),townPopInfo(fixture).total);
+        assert.ok(stage.decor.items.some(x=>x.kind==='deco'&&x.id==='shop_bench'&&x.building==='hq'));
+        assert.equal(stage.decor.items.some(x=>x.kind==='deco'&&x.building==='radio'),ended>0);
+        assert.deepEqual(await page.evaluate(()=>window.__squad.data.town.place.radio),['shop_flower']);
+        assert.deepEqual(stage.decor.items.filter(x=>x.kind==='life').map(x=>[x.id,x.lv]).sort(),lifeInfo(fixture).filter(x=>x.lv>0).map(x=>[x.id,x.lv]).sort());
+        if(name==='camp'){
+          await page.locator('#townNews').waitFor({state:'visible'});
+          for(let i=0;i<queue.length;i++){
+            assert.equal(await page.locator('#townNewsText').innerText(),newsText(queue[i]));
+            assert.equal(await page.evaluate(()=>window.__squad.data.town.news.length),16-i);
+            await page.locator('#townNewsClose').tap();
+          }
+          await page.locator('#townNews').waitFor({state:'hidden'});
+          assert.equal(await page.evaluate(()=>window.__squad.data.town.news.length),0);
+          assert.ok(failed>0,'scene request really failed');
+          assert.equal(await page.evaluate(()=>window.__townWorld.sceneReady),false);
+          const drawn=await page.locator('.tw-canvas').evaluate(cv=>{
+            const data=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+            const colors=new Set();for(let i=0;i<data.length;i+=4*97)colors.add(data[i]*65536+data[i+1]*256+data[i+2]);
+            return colors.size;
+          });
+          assert.ok(drawn>8,'fallback canvas has actual drawn content');
+          await touchPan(page,page.locator('#townWorld'));
+          await record.capture('failed-plate-touch-fallback');
+        }else{
+          await page.waitForFunction(()=>window.__townWorld.sceneReady,{},{timeout:15000});
+          await record.capture('actual-scene');
+        }
+        await page.locator('#btnFacilities').tap();
+        await page.locator('#townFacilities').waitFor({state:'visible'});
+        assert.equal(await page.locator('.town-growth [aria-current="step"]').innerText(),expected.name);
+        assert.match(await page.locator('.town-growth-decor').innerText(),new RegExp('배치 장식 '+(ended?2:1)+'개'));
+        await record.capture('growth-facilities');
+        assert.deepEqual(errors,[]);
+      } finally{try{await record.finish();}finally{await context.close();}}
+    }
+  }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
+});
