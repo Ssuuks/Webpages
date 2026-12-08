@@ -224,6 +224,27 @@ test('109: 자연 보스 전이와 지원 0/1/3, 외부 글꼴 차단', {timeout
       if(row.cycle===1 || row.L===30) assert.ok(row.events.slamWarn&&row.events.slam,JSON.stringify(row));
       if(row.cycle>=2){assert.ok(row.king);assert.deepEqual(row.phases,[0,1,2,3]);}
     }
+    // Exercise actual saved-deck normalization and the app's prepareRun path,
+    // separately from the deterministic renderer replay above.
+    for(const ids of [[],['fox'],['fox','penguin','cat']]){
+      const fixture=playedSave({maxL:61,plays:60,stars:Object.fromEntries(Array.from({length:60},(_,i)=>[i+1,3]))});
+      fixture.endSeen=1; fixture.cycle=2; fixture.nagged=1;
+      fixture.pets.slots=3;
+      fixture.mates.mungchi={lv:5,star:5,sig:0,res:0};
+      for(const id of ['fox','penguin','cat'])fixture.mates[id]={lv:5,star:5,sig:0,res:0};
+      fixture.deck={lead:'mungchi',sup:ids};
+      await page.evaluate(save=>localStorage.setItem('squad.v1',JSON.stringify(save)),fixture);
+      await page.reload();
+      await page.waitForFunction(()=>!!window.__squad);
+      const deck=await page.evaluate(async()=>{
+        const {petsOf}=await import('./assets/core.js');
+        window.__squad.startLevel(5,{quick:true,cycle:1});
+        return {saved:window.__squad.data.deck.sup,active:petsOf(window.__squad.state).map(p=>({id:p.id,lv:p.lv}))};
+      });
+      assert.deepEqual(deck.saved,ids);
+      assert.deepEqual(deck.active,ids.map(id=>({id,lv:10})));
+      await record.capture('saved-deck-'+ids.length);
+    }
     assert.deepEqual(errors,[]);
   } finally {await record.finish();await context.close();await browser.close();await new Promise(resolve=>server.close(resolve));}
 });
