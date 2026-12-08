@@ -127,6 +127,38 @@ export function frontVerificationTable(report, cells, base = RAID_TABLE) {
   }
   return { ...base, rows };
 }
+// An explicit later report may replace a cell using a larger, disjoint exploration sample.
+export function frontVerificationReports(reports, cells, base = RAID_TABLE) {
+  if (!reports.length) throw new Error('missing exploration reports');
+  const byCell = new Map();
+  for (const report of reports) {
+    frontVerificationTable(report, [], base); // validate each report's own seed/count contract
+    for (const row of report.rows) byCell.set(row.c + ':' + row.k, report);
+  }
+  let table = base;
+  for (const cell of cells) {
+    const report = byCell.get(cell.c + ':' + cell.k);
+    if (!report) throw new Error('missing exploration row ' + cell.c + ':' + cell.k);
+    table = frontVerificationTable(report, [cell], table);
+  }
+  return table;
+}
+export function frontReport(rows, cells, n, calibrate, candidateFiles = []) {
+  const fixed = rows.filter(x => x.fixedFront === true);
+  const completed = cells.filter(({c,k}) => calibrate
+    ? rows.some(x => x.c === c && x.k === k)
+    : [false,true].every(f => rows.some(x => x.c === c && x.k === k && x.fixedFront === f))).length;
+  const complete = completed === cells.length && rows.length === cells.length * (calibrate ? 1 : 2);
+  return { kind: calibrate ? 'exploratory' : n === FRONT_VERIFY_N ? 'independent-seed-comparison' : 'partial-comparison',
+    cells: cells.length, completedCells: completed, complete, n,
+    seed0: calibrate ? FRONT_EXPLORE_SEED : FRONT_VERIFY_SEED,
+    full: !calibrate && complete && cells.length === 36 && n === FRONT_VERIFY_N,
+    candidateSource: candidateFiles.length ? 'exploration-report (offline only)' : 'runtime',
+    ...(candidateFiles.length ? { candidateFiles } : {}),
+    passedCells: calibrate ? null : fixed.filter(x => x.inBand).length,
+    allSelectedPass: !calibrate && complete && n === FRONT_VERIFY_N && fixed.length === cells.length && fixed.every(x => x.inBand),
+    rows };
+}
 function frontCells(cycles, only) {
   if (!Number.isInteger(cycles) || cycles < 1 || cycles > 3) throw new Error('front cycles must be 1..3');
   const cells = [];
@@ -144,13 +176,22 @@ async function main() {
     const cells = frontCells(cycles, only);
     const candidatesPath = arg('front-candidates', '');
     if (process.argv.includes('--front-candidates') && (!candidatesPath || calibrate)) throw new Error('--front-candidates requires --fixed-front and an exploration JSON path');
-    const verificationTable = candidatesPath ? frontVerificationTable(JSON.parse(fs.readFileSync(candidatesPath, 'utf8')), cells) : RAID_TABLE;
+    const candidateFiles = candidatesPath ? candidatesPath.split(',').filter(Boolean) : [];
+    if (candidatesPath && !candidateFiles.length) throw new Error('empty candidate report list');
+    const verificationTable = candidateFiles.length
+      ? frontVerificationReports(candidateFiles.map(p => JSON.parse(fs.readFileSync(p, 'utf8'))), cells) : RAID_TABLE;
     const pool = makePool(Math.min(W, n)), report = [];
+    const out = arg('out', '');
+    const checkpoint = () => {
+      const result = frontReport(report, cells, n, calibrate, candidateFiles);
+      if (out) { fs.writeFileSync(out + '.tmp', JSON.stringify(result, null, 2)); fs.renameSync(out + '.tmp', out); }
+      return result;
+    };
     try {
       for (const {c,k} of cells) {
         if (calibrate) {
           const row = await calibrateFront(pool, W, c, k, n);
-          report.push(row); console.log(JSON.stringify(row)); continue;
+          report.push(row); checkpoint(); console.log(JSON.stringify(row)); continue;
         }
         for (const fixed of [false, true]) {
           const table = fixed ? verificationTable : RAID_TABLE;
@@ -159,20 +200,12 @@ async function main() {
           const row = { c, k, fixedFront: fixed, seed0: FRONT_VERIFY_SEED,
             ...(fixed ? { tuning: C.raidFrontTuning(c, k) } : {}), ...frontSummary(m) };
           report.push({ ...row, raw: m.raw });
+          checkpoint();
           console.log(JSON.stringify(row));
         }
       }
     } finally { pool.close(); }
-    const fixed = report.filter(x => x.fixedFront === true);
-    const full = !calibrate && cells.length === 36 && n === FRONT_VERIFY_N;
-    const result = { kind: calibrate ? 'exploratory' : n === FRONT_VERIFY_N ? 'independent-seed-comparison' : 'partial-comparison',
-      cells: cells.length, n, seed0: calibrate ? FRONT_EXPLORE_SEED : FRONT_VERIFY_SEED, full,
-      candidateSource: candidatesPath ? 'exploration-report (offline only)' : 'runtime',
-      passedCells: calibrate ? null : fixed.filter(x => x.inBand).length,
-      allSelectedPass: !calibrate && n === FRONT_VERIFY_N && fixed.length === cells.length && fixed.every(x => x.inBand),
-      rows: report };
-    const out = arg('out', '');
-    if (out) fs.writeFileSync(out, JSON.stringify(result, null, 2));
+    const result = checkpoint();
     console.log(JSON.stringify({ ...result, rows: undefined }));
     if (strict && !result.allSelectedPass) process.exitCode = 1;
     return;

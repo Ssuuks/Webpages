@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../assets/core.js';
 import { RAID_TABLE } from '../assets/raidtable.js';
-import { raidSeedChunks, raidRuns, measure, FRONT_VERIFY_SEED, FRONT_VERIFY_N, frontSummary, frontVerificationTable, FRONT_EXPLORE_SEED } from '../tools/raidtable.mjs';
+import { raidSeedChunks, raidRuns, measure, FRONT_VERIFY_SEED, FRONT_VERIFY_N, frontSummary, frontVerificationTable, frontVerificationReports, frontReport, FRONT_EXPLORE_SEED } from '../tools/raidtable.mjs';
 
 /* D8 candidate: the old raid table/test remains the legacy control. */
 test('D8: stationary squad, timed enemies advance on a fixed world, no travelling gates', () => {
@@ -138,4 +138,30 @@ test('D8: offline candidates require complete, in-band exploration and never mut
   assert.throws(() => frontVerificationTable({ ...report, rows: [{ ...row, seed0: 889100 }] }, cells), /invalid/);
   assert.throws(() => frontVerificationTable({ ...report, rows: [{...row, candidate: {...row.candidate, won: 19, win: .95, inBand: true}}] }, cells), /outside target/);
   assert.throws(() => frontVerificationTable({ ...report, rows: [{...row, candidate: {...row.candidate, medianSeconds: 46}}] }, cells), /outside target/);
+});
+
+
+test('D8: explicit exploration correction can use a different sample without changing legacy', () => {
+  const make = (n, seed0, wave, k) => ({kind:'exploratory',n,seed0,rows:[{c:1,k,kind:'exploratory',n,seed0,candidate:{wave,boss:1,n,won:n*.75,win:.75,medianSeconds:40}}]});
+  const first = make(24,889100,1.2,1), second = make(200,889000,1.3,1), other = make(24,889100,2,2);
+  const cells = [{c:1,k:1},{c:1,k:2}], before = JSON.stringify(RAID_TABLE);
+  const table = frontVerificationReports([first,other,second],cells);
+  assert.deepEqual(table.rows[1][1].front,{wave:1.3,boss:1});
+  assert.deepEqual(table.rows[1][2].front,{wave:2,boss:1});
+  assert.equal(JSON.stringify(RAID_TABLE),before);
+  assert.throws(()=>frontVerificationReports([first,second],cells),/missing/);
+  assert.throws(()=>frontVerificationReports([first,other,make(200,777777,1.3,1)],cells),/invalid/);
+});
+test('D8: checkpoint cannot claim completion before legacy and fixed results exist', () => {
+  const cells = [{c:1,k:1},{c:1,k:2}];
+  const legacy = {c:1,k:1,fixedFront:false}, fixed = {c:1,k:1,fixedFront:true,inBand:true};
+  const partial = frontReport([legacy,fixed],cells,400,false);
+  assert.equal(partial.completedCells,1);
+  assert.equal(partial.complete,false);
+  assert.equal(partial.allSelectedPass,false);
+  const both = frontReport([legacy,fixed,{...legacy,k:2},{...fixed,k:2}],cells,400,false);
+  assert.equal(both.complete,true);
+  assert.equal(both.allSelectedPass,true);
+  assert.equal(both.full,false);
+  assert.equal(frontReport([legacy,fixed,{...legacy,k:2},{...fixed,k:2,inBand:false}],cells,400,false).allSelectedPass,false);
 });
