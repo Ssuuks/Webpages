@@ -47,6 +47,7 @@ function playedSave({ maxL, plays, stars }) {
   const save = defaults();
   save.maxL = maxL; save.cur = maxL; save.plays = plays; save.stars = stars;
   joinByProgress(save);
+  save.acquisitions = []; // historical already-owned fixture; BR5 new ownership tested separately
   syncRaid(save);
   save.seenHeroes = heroesEarned(save.maxL, totalStars(save));
   save.story.seen = SCENES.filter((sc) => sceneReached(save, sc.when)).map((sc) => sc.id);
@@ -265,7 +266,7 @@ test('114: 모바일 성장·원화 실패·잠긴 장식·알림 16개 FIFO', {
       fixture.cycle=ended+1; fixture.endSeen=ended; fixture.nagged=1;
       if(ended===2) fixture.cyc[2]={maxL:61,cur:61,stars:stars(2),best:{},fails:{}};
       fixture.story.seen=SCENES.map(sc=>sc.id);
-      joinByProgress(fixture); syncRaid(fixture);
+      joinByProgress(fixture); fixture.acquisitions = []; syncRaid(fixture);
       fixture.seenHeroes=heroesEarned(fixture.maxL,totalStars(fixture));
       fixture.town.place={hq:['shop_bench'],radio:['shop_flower']};
       fixture.town.buy={shop_bench:1,shop_flower:1};
