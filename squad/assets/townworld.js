@@ -1432,7 +1432,7 @@ export function createTownWorld({ host, onOpen, onVisit }) {
       const cr = cv.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
       const x = a.x * scale + wr.left, y = a.y * scale + wr.top;
       if (!cr.width || !cr.height || x < cr.left || x > cr.right || y < cr.top || y > cr.bottom) return false;
-      bubble = {a,text,until:performance.now()/1000+5};
+      bubble = {a,text:[text,a.lines?.[0]].filter(Boolean).join('\n'),until:performance.now()/1000+5};
       dirty = true; frame(performance.now()); kick();
       return true;
     },
