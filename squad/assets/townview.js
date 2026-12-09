@@ -330,6 +330,15 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     dotsOf: (d, flags) => townDots(d, flags),
     showFirstReturn() { firstReturn.hidden = false; },
     closePanels() { selectPanel(null); },
+    showSettlement(id, name, role) {
+      const cue = root.querySelector('#brSettlementCue');
+      cue.hidden = false;
+      root.querySelector('#brSettlementName').textContent = name+' · 마을 정착';
+      root.querySelector('#brSettlementRole').textContent = role;
+      if (!world.focusMate(id,name)) { cue.hidden = true; return false; }
+      return true;
+    },
+    hideSettlement() { root.querySelector('#brSettlementCue').hidden = true; },
     hideNews() { news.hidden = true; },
     showNews(text, remaining = 0, action = null) {
       news.hidden = false; newsText.textContent = text;
@@ -345,6 +354,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
         selectPanel(null);
         firstReturn.hidden = true;
         news.hidden = true;
+        root.querySelector('#brSettlementCue').hidden = true;
       }
       world.setActive(on);
     },
