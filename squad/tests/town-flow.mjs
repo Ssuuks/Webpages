@@ -302,6 +302,7 @@ test('114: 모바일 성장·원화 실패·잠긴 장식·알림 16개 FIFO', {
             await page.locator('#townNewsClose').tap();
           }
           await page.locator('#townNews').waitFor({state:'hidden'});
+          await page.waitForFunction(()=>window.__squad.data.town.news.length===0);
           assert.equal(await page.evaluate(()=>window.__squad.data.town.news.length),0);
           assert.ok(failed>0,'scene request really failed');
           assert.equal(await page.evaluate(()=>window.__townWorld.sceneReady),false);
@@ -398,4 +399,60 @@ test('10-U6 fixedRaid: actual touch, owned facilities, stationary camera and nat
       }finally{await context.close();}
     });
   }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
+});
+
+
+// BR5/6 current-version writer lock: real campaign settlement of the same
+// saved run in two tabs. No fabricated result, receipt, coin or progression.
+test('BR5/6 same saved L2 run two tabs; pending receipt reload/offline and stale news ack',{timeout:180000},async t=>{
+  if(!chromium){t.skip('Playwright required in CI');return;}
+  const server=await serve(),browser=await chromium.launch({headless:true});
+  const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  const url='http://127.0.0.1:'+server.address().port+'/squad/';
+  try{
+    const p=await ctx.newPage(),seed=playedSave({maxL:2,plays:1,stars:{1:3}});
+    seed.upg={start:10,fire:10,coin:0};
+    // Seed only once, so peer/reload uses the same actual storage.
+    await p.goto(url);
+    await p.evaluate(d=>{localStorage.setItem('squad.v1',JSON.stringify(d));localStorage.removeItem('squad.run.v1');},seed);
+    await p.reload();await p.waitForFunction(()=>window.__squad?.mode==='title');
+    await p.evaluate(()=>{window.__squad.auto=true;window.__squad.startLevel(2,{quick:true});});
+    await p.waitForFunction(()=>window.__squad.mode==='play');
+    await p.locator('#btnPause').click();await p.waitForFunction(()=>window.__squad.mode==='pause');
+    const runId=await p.evaluate(()=>JSON.parse(localStorage.getItem('squad.run.v1')).id);
+    const q=await ctx.newPage();await q.goto(url);
+    await q.waitForFunction(()=>window.__squad?.mode==='title');
+    await q.locator('#resumeGo').click();await q.waitForFunction(()=>window.__squad.mode==='pause');
+    assert.equal(await q.evaluate(()=>JSON.parse(localStorage.getItem('squad.run.v1')).id),runId);
+    await q.evaluate(()=>{window.__squad.auto=true;});
+    // Pause/resume is real UI; the shared run id is untouched.
+    await Promise.all([p.locator('#pResume').click(),q.locator('#pResume').click()]);
+    await Promise.all([p.waitForFunction(()=>window.__squad.mode==='result',null,{timeout:90000}),q.waitForFunction(()=>window.__squad.mode==='result',null,{timeout:90000})]);
+    const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('squad.v1')));
+    assert.equal(saved.lastRunId,runId);assert.equal(saved.maxL,3);
+    assert.equal(saved.stats.wins,seed.stats.wins+1);
+    assert.equal(saved.acquisitions.length,1);assert.equal(saved.acquisitions[0].id,'mungchi');
+    assert.equal(saved.acquisitions[0].runId,runId);
+    const token=saved.acquisitions[0].token;
+    // Before explicit confirmation both tabs read the same pending right.
+    await p.reload();await p.waitForFunction(tok=>window.__squad?.br.acquisitions().some(x=>x.token===tok),token);
+    await q.reload();await q.waitForFunction(tok=>window.__squad?.br.acquisitions().some(x=>x.token===tok),token);
+    // Localhost is a secure context; explicitly install the production SW for offline test.
+    await p.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;});
+    await p.reload();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+    await ctx.setOffline(true);await p.reload();
+    await p.waitForFunction(tok=>window.__squad?.br.acquisitions().some(x=>x.token===tok),token);
+    await ctx.setOffline(false);
+    const result=await Promise.all([p.evaluate(t=>window.__squad.br.confirmAcquisition(t),token),q.evaluate(t=>window.__squad.br.confirmAcquisition(t),token)]);
+    assert.equal(result.filter(x=>x.changed).length,1);
+    const final=await p.evaluate(()=>JSON.parse(localStorage.getItem('squad.v1')));
+    assert.equal(final.acquisitions.length,1);assert.equal(final.acquisitions[0].acknowledged,true);
+    assert.deepEqual(final.mates,saved.mates);
+    assert.equal(final.coins,saved.coins);
+    const news=await p.evaluate(()=>window.__squad.br.news());
+    if(news){
+      const results=await Promise.all([p.evaluate(t=>window.__squad.br.confirmNews(t),news.token),q.evaluate(t=>window.__squad.br.confirmNews(t),news.token)]);
+      assert.equal(results.filter(x=>x.changed).length,1);
+    }
+  }finally{await ctx.close();await browser.close();await new Promise(resolve=>server.close(resolve));}
 });
