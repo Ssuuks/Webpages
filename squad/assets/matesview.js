@@ -79,6 +79,33 @@ export function createMatesView(ctx) {
       progress.setAttribute('aria-label', `${MATES[id].name} 인연 점수`);
       box.append(progress);
     }
+    // Existing unlocked bond lines only. BR4 will pass approved expanded data
+    // through the same interface; the renderer selects one display form.
+    if (ctx.storyGuard?.({mate:id})) {
+      const episodes = Array.from({length:5},(_,i)=>ctx.bondEpisode?.(id,i+1)).filter(Boolean);
+      if (episodes.length) {
+        const details = el('details','br-bond-replay');
+        details.append(el('summary','','인연 이야기 다시 보기'));
+        const tabs = el('div','row'), content = el('div','br-bond-lines');
+        const choose = episode => {
+          const useCompact = episode.kind === 'expanded' && episode.compactFallback?.length &&
+            (window.innerHeight <= 640 || episode.lines.length > 6);
+          const lines = useCompact ? episode.compactFallback : episode.lines;
+          content.replaceChildren();
+          for (const line of lines || []) {
+            const who = MATES[line.who]?.name;
+            content.append(el('p','',who ? who+' · '+line.text : line.text));
+          }
+          for (const b of tabs.children) b.setAttribute('aria-pressed',String(Number(b.dataset.lv)===episode.lv));
+        };
+        for (const episode of episodes) {
+          const b=el('button','btn small',episode.lv+'단계');
+          b.type='button'; b.dataset.lv=String(episode.lv);
+          b.addEventListener('click',()=>choose(episode)); tabs.append(b);
+        }
+        details.append(tabs,content); choose(episodes[episodes.length-1]); box.append(details);
+      }
+    }
     return box;
   }
 
@@ -181,6 +208,7 @@ export function createMatesView(ctx) {
         }
         const isLead = d.deck.lead === id;
         const sel = el('button', 'btn primary', isAway(d, id) ? '파견 중 · 대장으로 편성 불가' : isLead && !ctx.pickingForCard() ? '대장으로 출격 중' : '대장으로 출격');
+        sel.dataset.brDeck = 'lead';
         sel.disabled = isAway(d, id) || (isLead && !ctx.pickingForCard());
         sel.addEventListener('click', () => { if (!setLead(d, id)) { ctx.sfx.deny(); return; } ctx.sfx.click(); ctx.save(); if (ctx.pickForCard()) return; ctx.renderTitle(); renderHouse(); });
         act.appendChild(sel);
@@ -188,6 +216,7 @@ export function createMatesView(ctx) {
       if (canSup(d, id)) {
         const inDeck = d.deck.sup.includes(id), n = slots();
         const b = el('button', 'btn', inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '지원 칸은 1회차 엔딩에 열려요' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
+        b.dataset.brDeck = 'support';
         b.disabled = !inDeck && (isAway(d, id) || !n || d.deck.sup.length >= n);
         b.addEventListener('click', () => { if (!toggleSup(d, id, n)) { ctx.sfx.deny(); return; } ctx.sfx.click(); done(); renderHouse(); });
         act.appendChild(b);
