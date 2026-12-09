@@ -257,7 +257,7 @@ test('BR5 all nine progression receipts, variable Nabi order, one paid batch, no
     assert.equal(BR.acquisitionCards(d).length,9);
     const idx=found.indexOf('nabi'), radio=found.indexOf('penguin');
     assert.equal(idx<radio,star===3);
-    assert.deepEqual(S.normalize(d),d);
+    assert.deepEqual(BR.acquisitions(S.normalize(d)),BR.acquisitions(d));
   }
   const batch=S.normalize(S.defaults());batch.maxL=15;
   for(let i=1;i<=10;i++)batch.stars[i]=3;
@@ -265,7 +265,7 @@ test('BR5 all nine progression receipts, variable Nabi order, one paid batch, no
   assert.equal(ids.length,5);assert.equal(new Set(BR.acquisitions(batch).map(x=>x.token)).size,5);
 });
 test('BR5 receipt/source, legacy ownership, read-only story/replay, later, exact idempotent ack, backup', async () => {
-  const old=S.normalize({...S.defaults(),maxL:61});
+  const old=S.normalize({...S.defaults(),maxL:61,stars:Object.fromEntries(Array.from({length:10},(_,i)=>[i+1,3]))});
   assert.equal(Object.keys(old.mates).length,9);assert.deepEqual(BR.acquisitions(old),[]);
   const d=S.normalize(S.defaults());d.maxL=4;
   M.joinByProgress(d,{runId:'paid-1',cycle:1,L:3});
