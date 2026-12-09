@@ -1,34 +1,18 @@
-# BR3 보리(bori) 독립 시나리오 원고
+# BR4 보리(bori) 독립 시나리오 원고 — 사용자 승인 리디자인
 
-- 기준 main: d35a39df859b7e3f4e34b21b7f92a2aa5cc842aa (#149·#150·#152·#153·#154 머지 확인; v2.100.1 제품 규칙 유지).
-- 2026-12-09 사용자 방향 승인: 모루와 중복되는 갭 모에·휴식형 인연 성장 대신 좀비 연구에 열중하는 의학 오타쿠/매드 사이언티스트 계열, 실제 의료 윤리와 냉정한 판단을 유지. 연구 성과는 이미 있는 육성 수치 상승에 연결. 별도 밸런스 변경 없음. 최종 문장 사용자 검토 전.
-- 변경 범위: 이 문서 한 파일. 신규 장면·표정·물건·조건은 구현 후보, 치료 결과/새 세계관 사실 아님.
-- 근거: AGENTS.md, BASE-REMASTER.md, CANON/TIMELINE/RELATIONSHIPS/WRITING-GUIDE, context/bori, cast/mungchi 및 cast/fox 관련 승인 구간, lore/CHARACTERS §3.2·5.2·9, SCENARIO, WORLD R6~8, STORY §§3~4·7, assets/story.js·roster.js·core.js·mates.js·bond.js·chronicle.js·townworld.js·townscene.js·raidview.js·defense.js·main.js 관련 계약.
+- 2026-12-10 사용자 결정: 25세, 7년 전 18세 학생, 3년 전 22세 간호대학생/보건소 실습, 현재 간호사. 손 그림자·손 근육 관찰 소재 폐기. 인연 1~5 재집필. 기존 BR3 #155 56개 ID와 제품 키트 보존.
+- 최신 BR4-WORLD-PLAN / BR4-CONTENT-PROGRESSION 우선. 1회차 인간 정체·미러월드 확증 금지. C2-P01 최초 인간 회복. 신규 세계관·엔진·전투·수치 변경 없음.
+- 원본 외형 직접 확인: assets/town/portraits.webp, art-src/town/cast.webp 및 roster.js. 실제 제품 코드는 현행 계약으로만 기록. 공통 정본/manifest/타 캐릭터 파일은 총괄 소유.
 
 ## A. 인물과 연기
 
-31세, 고개 보건소 야간 간호사, 방어형. 하트 간호모·흰 리본·솜사탕빛 트윈테일·하트 가방·볼 반창고·손등 이름 기존 디자인 보존. 콜사인은 보건소 단골의 별명. 깐깐하고 직설적이며 다정하다. 해요체, 화나면 '~하세요', 지휘관님. 커피를 끊었다며 몰래 마시는 습관. 지휘관은 기존 숫자/모닥불 답 둘 외 신규 발화 없음. 인연은 우정·신뢰.
+25세 성인 여성, 고개 보건소 간호사, 방어형. 7년 전 18세 학생, 3년 전 22세 간호대학생으로 보건소 실습; 이후 자격 취득과 근무, 현재 25세. 3년 전 첫 환자들의 원인 불명 수면 증상을 실습 중 관찰했다. 당시 의료진도 이유를 알지 못했고 보리는 독자 진단·귀가 지시를 하지 않았다. 첫 환자의 구체 신원·생사 및 우락이와의 연결은 여기서 확정하지 않는다.
 
-**좀비를 쓰러뜨리는 법보다 사람이 어떻게 돌아오는지 알고 싶어 하는 간호사.** 변이체 움직임을 보면 물음표를 그리고, 다른 사람의 관찰이 자신의 결론을 고쳐 주면 즐거워한다. 새로운 현상을 보는 즐거움, 잘한 일을 칭찬받는 기쁨, 손 그림자 놀이와 산책 같은 일상. 보리는 모르는 것을 모른다고 말할 줄 안다. 실제 환자 앞에서는 호기심보다 구조와 안위 우선. 사람을 검체/실험 대상으로 만들지 않고 위험한 자기실험, 강압적 치료, 실제 해부/폭력 묘사, 새로운 치료법 확정 금지. 웃음은 자신의 몰입과 그림 실수에 향한다. 변이체가 사람일 가능성을 잊지 않는다.
+상냥하고 귀여운데 인체·의학·특이 증상·변이에만 유난히 몰입하는 의학 오타쿠. 몬스터도 신기하고 귀여운 대상으로 본다. 자기 취향을 부끄러워하지 않고 상대도 즐길 거라 기대한다. 실제 환자 앞에서는 진지하고 유능하며 안위 우선. 으뜸의 지적 우월감·난해한 논증, 이슬의 자연물·탐험, 모루의 힘·승부와 구분한다. 연구 성과나 죄책감 극복을 인연의 종착점으로 강제하지 않는다. 해요체, 어머!, 헤헤, 지휘관님. 화나면 짧고 단호한 지시. 커피를 끊었다며 몰래 마시는 버릇 보존.
 
-- 뭉치: 두려워도 앞장서는 용기. 보리는 앞장서려는 사람을 멈춰 세워 판단할 수 있는 전문가. 자기 몸을 부수는 성장 아님.
-- 모루: 강함·장난·승부욕·작은 인형. 보리는 지식의 발견/수정 자체를 즐김. 특정 상대 앞에서 부드러워지는 것/함께 쉬기가 인연의 중심이 아님. 리본/새 소품 취향 확장은 보류.
-- 나비: 멀리서 잔재와 사람을 구별하는 사수. 보리는 가까이서 상태를 살피되 안전 우선. 방울의 수다와는 관심 대상/집중 상황이 다름.
-- 쪽지: 기록 자체와 정확한 업무; 보리는 가설과 관찰. 이슬: 기억과 생활 지식, 약초; 보리의 임상 판단과 구분. 딸깍: 기계/음향과 연구소의 실제 담당; 보리에게 연구소 소유권·신규 기술 해금권을 주지 않음. 영차·짤랑의 호탕함/거래와 구분.
-- 과거: 3년 전 생존자와 유족을 수면 장애로 판단해 귀가시킴. 첫 환자 중 우락이의 상실은 dawn1_1에서. 첫 환자 구체 고백은 그 이후만. 연구 출발의 후회와 현재의 진짜 즐거움을 둘 다 보존. 끝은 만능 치료법이 아니라 아는 것과 모르는 것을 구분하여 동료와 지식을 공유하는 사람. 실제로 돌아올 수 없는 사람도 이름을 남김.
-- 대표 '이 사람은 깨울 수 있어요. 저 사람은… 이름만 적어 둬요.'는 lore의 핵심 표현. 현행 dawn1_1은 후반 '이 사람은… 이름만 적어 둬요.'만 사용한다. 총괄 소유 원문 유지, 별도 장면에서 구조 결과를 새로 확정하지 않음.
+기존 하트 간호모, 분홍 트윈테일, 흰 리본, 반창고, 하트 가방, 분홍·흰 간호복, 갈색 벨트·부츠와 성인 체형 보존. 현대 병원복으로 교체하지 않는다. 손 그림자·손 근육 관찰·손 자체 클로즈업을 대표 소재에서 폐기. 청진기 등 핵심 소품은 표정/거리/행동 위주로 연출한다.
 
-### 참고 연구(관측 근거와 창작 판단 분리)
-
-| 사례 | 확인된 자료 / 팬덤 관측 | 채택 / 배제 |
-|---|---|---|
-| 약사의 혼잣말 마오마오 | [공식 애니 캐릭터](https://kusuriyanohitorigoto.jp/season2/character/index.php), [스퀘어에닉스 원작 소개](https://magazine.jp.square-enix.com/biggangan/introduction/kusuriya/); [전격 온라인 2025 독자 투표](https://dengekionline.com/article/202507/47344)에서 지성과 독특한 집착·외형 대비를 좋아하는 독자 응답; [애니메이트 타임즈 독자 앙케트](https://www.animatetimes.com/news/details.php?id=1793871040) | 관심 분야의 몰입, 독특한 표정, 지식욕 채택; 독 집착/자기실험/원작 외형·장면·연애 배제 |
-| 진격의 거인 한지 조에 | 작품의 거인 연구와 책임감은 사례 해석; [네토라보 2023년 11월 조사 소개](https://nlab.itmedia.co.jp/research/articles/2954607/)에서 리더로서의 매력 및 퇴장 아쉬움을 말하는 응답 | 두려운 대상에 대한 탐구욕과 책임감 대비; 위험한 접근·포획 실험·원작 인물 관계 복제 금지 |
-| 원피스 니코 로빈 | [팬 토론 사례](https://www.reddit.com/r/OnePiece/comments/1e6mug0)에서 무심한 블랙유머를 즐긴다는 일부 반응 | 진지한데 주변과 관점이 다른 코미디; 환자 상실을 희화화하지 않음 |
-| 슈타인즈 게이트 마키세 크리스 | [공식 게임 소개](https://steinsgate.jp/reboot/en-us/)의 연구자 설정; 지적 자부심은 창작 해석 | 의견 수정과 지적 교류; 논쟁적 츤데레/원작 기술과 관계 배제 |
-| 원신 쿠키 시노부 | [HoYoWiki 캐릭터](https://wiki.hoyolab.com/pc/genshin/entry/2256), [HoYoLAB 지원 가이드](https://www.hoyolab.com/article/5556278)의 치유·부두목 역할 | 지원 성능과 집단에서의 권위; 잔소리/문제 해결에만 존재하는 인물 배제 |
-
-매체별 독자 투표와 게시물은 해당 표본만 의미. 실제 작품 전체 팬덤의 인기 원인이나 보리의 미래 인기를 확정하지 않는다. 앞선 탐색의 나이팅게일·켈시·리자 호크아이는 권위/전문성 비교 후보였고 본 방향의 핵심은 위 검증 링크에 한정한다. 모든 대사/설정은 독립 창작.
+인연은 취향 공유→과거 이해→선물→무자각 설렘→형태와 무관한 애정. 보리 인연4~5에 한해 사용자 승인 범위의 은근한 친밀감. 직접 고백, 공식 연애/지휘관 감정 확정, 노골적 성적 농담·노출 금지. 지휘관 신규 직접 대사·외형 확정 금지. 검진은 건전한 진료로도 자연스럽게 읽혀야 한다.
 
 ## B. 실제 플레이와 성장 계약
 
@@ -50,89 +34,91 @@
 
 ### 공통 표시 및 공개 계약
 
-L8 클리어 maxL>8, 실제 소유 Lv1/1성. 발견/정착은 새 후보; 기존 join_bori after 순서 유지, 지급/카드 ack/seen 분리. 첫 L1 즉시, 신규 판/선택/보상 없음. 단계 임계 p=[0,10,30,60,100], s 공개, q 질문, t 광장 날짜 의미 불변. 인연4/5·camp3 need:dawn1_1, 앞 단계 잠김 시 후속 보류 및 p 축적 유지. 기존 모닥불 답 둘/인덱스/big=0/5·3점 보존. 광장 maxL>2, 방문/탭 보상 기존. PAIR_LINES 기존 첫 매치 양쪽 덱 및 s>=3; 새로운 생활 pair는 별도 후보. WIN s>=4, SHOUT s>=5, 실제 참여 및 시전 구분. 선택적 열람·skip·replay 읽기 전용; 강제 재생/열람 조건으로 성장 차단 없음. 엔딩 후 새 해금은 회상/중립 대체, 과거 재생과 구분. 신규 복수 guard/trigger는 BR4/5 요청.
+현행 제품 L8 클리어 소유는 이력이다. BR4 발견(C1-P01 L8 전후 후보)→NPC 정착/의료 서비스→누적 별 전투 소유(35 후보, 미확정)→편성 분리. 필수 메인·서비스 및 일반 생활은 전투 소유·별·인연과 독립; 실제 현장·정착 가드. 개인 인연·모닥불은 실제 전투 소유 이후 유지(보리의 잠정 편집 결정, 총괄 확인). 신규 조건명 discovered/settled/actuallyRead는 기획 의사 표기, 실제 API 아님.
 
-공개 게이트: dawn1_1 이전 첫 환자 구체 고백 금지; tape1/2 잡음과 deulkkak 해독 분리; lastline 이전 지휘관 정체 금지; tape5/dawn2_5 이전 전체 인과 금지; chief56 이전 촌장 공개 자백 대체 금지. ending1/ending2/배웅/불꽃 로직 그대로. 인연 열람은 메인 전제 아님. 지휘관 실명/새 대사/하루 얼굴·새 목소리 없음. 연구 장면에 신규 생존자·실험 성공·치료 성능 보장 없음. 모든 지문은 양식화된 생활/그림이며 새 메인 사건이 아님.
+인연 p=[0,10,30,60,100], s/q/t, 보상/저장 유지. 첫 환자 내용은 인연2로 이동; C1-P01 완료(dawn1_1) 공개 가드를 2부터 적용하는 편집 제안. 기존 4/5 가드 유지, 3은 순서 일관성을 위해 같은 가드 후보. 이미 s가 높은 구 저장에서도 민감한 인연2 노출은 실제 공개 전 차단, s/p 회수 금지. 점수 축적과 선택적 실제 열람은 별도. 모닥불 질문/선택지/5·3점/big 그대로. 일반 광장 대사는 현행 인연별 변화 없음; 향후 공통 시스템으로만 연동. 짝 s≥3, WIN s≥4, SHOUT s≥5 및 실제 참여 유지. 원문/확장/compact 중 활성화된 한 형태만 표시. 기존 원문은 비교 이력이며 폐기된 내용 재노출 금지. 회상·다시보기 읽기 전용; 메인 진행에 개인 이벤트 열람·편성 강제 금지.
+
+C1-P06 승리 파티로 완전히 종료. 구조 무전/재방문/통로/미러월드/인간 최초 확증은 C2-P01. C2-P01 우락이 회복은 모루·보리와 총괄 월드 작가 소유. C1 dawn1_1 기존 인간/사망 대사 폐기 요청; C1 빙수 인간 정체 반응도 교체. lastline 이전 지휘관 정체 및 이름 금지, tape/deulkkak/사고 인과/촌장 공개 순서 유지. 인연5는 평범한 가정법 농담이며 비정상 맥박이나 정체 인식 금지. 치료탄은 C2-P06 으뜸 공동 연구, 별도 연구/포획/검진 시스템 없음.
 
 ## C. 장면 원고 (56개)
 
-### br_bori_discover — 발견 — 그 사람들 아직 자요
+### br_bori_discover — 발견 — 고개 보건소
 
 ```yaml
 sceneID: "br_bori_discover"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 L8 카드 전 컷인 후보; 미구현"
-event: "before_existing_L8_sortie"
-condition: "1회차 L8 최초 카드 진입 AND maxL=8 AND NOT joined(bori); 기존 전투 바로 진행 가능"
+runtimeMapping: "신규 L8 전후 발견 컷인 후보; 전투 소유와 독립"
+event: "c1_p01_discovery"
+condition: "C1-P01 보건소 발견 앵커 AND NOT discovered(bori); 정확한 레벨 후보 L8"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "1회차 L8 클리어 전"
+cycleLStars: "C1-P01 L8 전후 후보; 별 불필요"
 location: "고개 보건소 앞"
 cast: ["bori","cmd"]
-purpose: "구조 전문가의 첫인상; 기존 첫 말 보존"
-conflictActionDecision: ["잠든 사람들 곁에서 총을 든 부대를 발견","외피만 부수도록 요청","안전한 곳에서 상태 확인 준비"]
-lines: [{"who":"narr","text":"고개 보건소. 잠든 사람들 사이에서 보리가 고개를 든다."},{"who":"bori","text":"쏘지 마요! …아니, 쏴요. 외피만 깨요. 이 사람들 아직 자는 거예요."},{"who":"bori","text":"쓰러진 사람은 제가 볼게요. 길부터 열어 주세요."}]
-cue: "보건소와 가방; 기존 출격으로 전환"
-estimatedReadingSeconds: 12
+purpose: "의료인과 엉뚱한 취향의 첫인상"
+conflictActionDecision: ["부대 상태 확인","몬스터에 대한 엉뚱한 관심"]
+lines: [{"who":"narr","text":"고개 보건소 앞. 보리가 보건소 앞에 도착한 부대를 향해 구급 가방을 들고 나온다."},{"who":"bori","text":"어머, 다치신 분 계세요? 움직이실 수 있는 분은 이쪽으로 오세요."},{"who":"narr","text":"보리가 부대의 상태를 살피고, 멀어지는 몬스터 쪽으로 시선을 돌린다."},{"who":"bori","text":"그런데 방금 그 아이, 정말 신기하게 생겼네요."},{"who":"bori","text":"다리가 저렇게 짧은데 어떻게 그렇게 빨리 뛰는 걸까요?"}]
+cue: "구급 가방과 전문적 표정에서 반색으로; 실제 전투에 없는 구조 인원 추가 금지"
+estimatedReadingSeconds: 25
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "발견 생략 시 join_bori에 기존 첫 말 보존. 양쪽에서 같은 문장을 연속 표시하지 않음. 새로운 전투 목표/환자 수/성공 결과 없음."
+variants: "기존 전투 흐름을 가로막지 않음. 발견 누락 시 중립 지문으로 보완. 몬스터의 인간 정체나 회복 가능성 확증 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.join_bori","WORLD R7/R8","BASE-REMASTER §2"]
 ```
 
-### join_bori — 합류 — 저도 갈게요
+### join_bori — 전투 합류 — 현장에 가고 싶어요
 
 ```yaml
 sceneID: "join_bori"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "SCENES.join_bori 기존 when.join 유지, after 큐"
+runtimeMapping: "SCENES.join_bori ID 보존; BR4 실제 소유 후 after 큐 후보"
 event: "after_existing_join"
-condition: "joined(bori) AND NOT seen(join_bori) AND 기존 after 큐"
+condition: "discovered(bori) AND settled(bori) AND joined(bori) AND NOT seen(join_bori); 지급은 별 조건 확정 후 별도"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
-location: "고개 보건소"
+cycleLStars: "누적 별 35 후보, 확정 아님; 의료 서비스는 독립"
+location: "마을 보건소"
 cast: ["bori","cmd"]
-purpose: "숫자부대가 길을 열고 보리는 판단한다; 자발적 합류"
-conflictActionDecision: ["외피를 깨는 부대와 만남","혼자 보건소에서 기다리는 한계를 인식","함께 출격하기로 결정"]
-lines: [{"who":"narr","text":"보리가 잠든 사람들 곁에서 구급 가방을 챙긴다."},{"who":"bori","text":"외피가 깨져도 바로 깨어나는 건 아니에요. 그 뒤를 볼 사람이 필요해요."},{"who":"bori","text":"지휘관님, 다른 데도 이렇게 길을 열고 다니세요?"},{"who":"narr","text":"지휘관이 고개를 끄덕인다."},{"who":"bori","text":"그럼 저도 갈게요. 여기서 기다려서는 못 만나는 사람들을 보고 싶어요."},{"who":"bori","text":"처치도 제가 맡을게요. 이쪽은 제가 자신 있거든요."}]
-cue: "획득 카드 별도: 실제 Lv1/1성, 방어, 응급처치/괜찮아 주사/응급 키트. 편성은 명시 선택."
-estimatedReadingSeconds: 22
+purpose: "자발적 전투 합류"
+conflictActionDecision: ["현장 의료의 필요","개인적 호기심","출격 자원"]
+lines: [{"who":"bori","text":"지휘관님, 다음 출격에는 저도 데려가 주세요!"},{"who":"bori","text":"환자가 생기면 현장에서 바로 처치하는 게 좋으니까요."},{"who":"bori","text":"그리고 출격할 때마다 신기한 아이들을 그렇게 많이 만나신다면서요? 저도 보고 싶어요!"},{"who":"narr","text":"보리가 구급 가방을 단단히 멘다."},{"who":"bori","text":"걱정 마세요. 간호는 제가 전문가니까요."}]
+cue: "기존 획득 카드/편성 명시 선택; 새 보상 없음"
+estimatedReadingSeconds: 20
 skipReplay: "기존 seen 시작 시 기록, skip/지난 이야기 유지; 지급은 joinByProgress; 카드 ack 별도"
-variants: "발견 누락 시 앞에 원래 지문과 첫 대사를 삽입(총 8줄). 구형 소유자 강제 재지급/팝업 없음. 구조 인원과 남은 환자 상태 확정 금지. L10 원문 사람 가르기/우락이 사건 대체 금지."
+variants: "기존 L8 지급은 현행 제품 이력. 발견/정착/소유/ack/seen 독립; 구 저장 재지급 금지. 기존 잘못된 첫 대사 재사용 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 156~159","roster.js MATES","mates.js joinByProgress","chronicle.js dueScenes"]
 originalLine: "고개 보건소. 잠든 사람들 사이에서 누군가 고개를 든다. / 쏘지 마요! …아니, 쏴요. 외피만 깨요. 이 사람들 아직 자는 거예요."
 ```
 
-### br_bori_settle — 정착 — 제 방에는 놀러 오셔도 돼요
+### br_bori_settle — 정착 — 보건소를 열었어요
 
 ```yaml
 sceneID: "br_bori_settle"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 정착 큐 후보; 현재 없음"
-event: "first_town_return_after_join"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(join_bori) AND town_open AND 정착 큐 eligible"
-requiredJoins: ["bori"]
-requiredSeen: ["join_bori"]
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
-location: "열린 숙소 앞 또는 광장"
+runtimeMapping: "정착 큐 후보; 의료 서비스와 전투 소유 분리"
+event: "first_town_return_after_discovery"
+condition: "discovered(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND town_open AND 정착 큐 eligible"
+requiredJoins: []
+requiredSeen: []
+cycleLStars: "C1-P01 발견 후 정착; 별 불필요"
+location: "임시 보건소 또는 광장"
 cast: ["bori","cmd"]
-purpose: "가방을 푸는 보리; 연구와 개인 생활이 같이 있는 마을"
-conflictActionDecision: ["작은 짐 정리","관찰 그림을 붙이려다 통행 방향 고려","놀러 오라는 초대"]
-lines: [{"who":"narr","text":"보리가 구급 가방과 종이를 내려놓는다. 종이에는 길에서 본 좀비의 그림이 있다."},{"who":"bori","text":"여기다 붙이면 좀비 종류별로 한눈에 보겠네요."},{"who":"narr","text":"지휘관이 사람들이 지나가는 쪽을 가리킨다."},{"who":"bori","text":"아, 맞다. 밤에 보면 놀라겠죠? 제 자리 안쪽에 붙일게요."},{"who":"bori","text":"지휘관님은 언제든 놀러 오세요. 재미있는 거 발견하면 보여 드릴게요."}]
-cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
+purpose: "생활 역할과 취향"
+conflictActionDecision: ["진료 자리 마련","귀여운 그림 장식","초대"]
+lines: [{"who":"bori","text":"지휘관님! 이제 여기서 진료할 거예요."},{"who":"bori","text":"다치면 언제든 오세요. 안 다쳐도 놀러 오시고요!"},{"who":"narr","text":"보건소 벽에 몬스터 그림이 여러 장 붙어 있다."},{"who":"bori","text":"아, 저 그림들이요? 환자분들이 무서워하시길래 제일 귀여운 것들만 남겼어요."},{"who":"narr","text":"지휘관이 그림들을 다시 바라본다."},{"who":"bori","text":"예쁘죠?"}]
+cue: "기존 보건소 배경 또는 광장 지문"
 estimatedReadingSeconds: 20
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "실내 맵/전시 시설 없음. 종이·장소 지문 후보; 시설 잠금이면 광장. 엔딩 후 첫 정착 강제 재생 없음."
+variants: "정착 자체를 선택 컷인 열람이나 전투 보유로 잠그지 않는다. 신규 시설/진료 시스템 없음."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["BASE-REMASTER §2","townworld.js MATES.bori","context/bori.md"]
 ```
 
-### br_bori_bond_01 — 이상한 그림
+### br_bori_bond_01 — 귀여움 순위
 
 ```yaml
 sceneID: "br_bori_bond_01"
@@ -140,27 +126,27 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "BOND_LINES.bori[0]; 기존 s=1 및 p≥0; 확장 표시 BR4/5 후보"
 event: "bond_stage_1"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND 기존 공개 단계 s≥1; 선택 열람"
+condition: "joined(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND s≥1; 선택 열람"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
-location: "안전한 마을 광장 또는 열린 기존 station"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
+location: "마을 광장"
 cast: ["bori","cmd"]
-purpose: "기이한 호기심, 환자와 관찰 대상 구분"
-conflictActionDecision: ["낯선 좀비 그림을 보고 멈춘 지휘관","보리가 관찰의 재미를 공유","지휘관도 궁금해하는 것을 보고 다음 그림을 보여 줌"]
-lines: [{"who":"narr","text":"보리가 종이에 좀비의 모습을 그리고 있다. 지휘관이 걸음을 멈춘다."},{"who":"bori","text":"어, 지휘관님! 이거 보세요. 출격 때 본 좀비예요."},{"who":"bori","text":"다리는 이렇게 생겼는데 어떻게 균형을 잡는 걸까요? 하루 종일 생각했어요."},{"who":"narr","text":"지휘관이 종이를 가까이 들여다본다. 보리가 반색하며 다른 그림도 꺼낸다."},{"who":"bori","text":"재밌죠? 다른 분들은 여기까지만 보면 슬슬 가시던데."},{"who":"bori","text":"다음에 궁금한 게 보이면 저한테도 알려 주세요. 멀리서 보시고요. 위험한 건 안 돼요."}]
-cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 29
+purpose: "취향 공유"
+conflictActionDecision: ["취향 공유","지휘관의 비언어적 반응","보리의 자연스러운 반응"]
+lines: [{"who":"narr","text":"보리가 탁자에 몬스터 그림을 잔뜩 펼쳐 놓고 있다."},{"who":"bori","text":"어머, 지휘관님! 마침 잘 오셨어요."},{"who":"bori","text":"둘 중에 어느 쪽이 더 귀여워요?"},{"who":"narr","text":"한쪽은 눈이 유난히 크고, 다른 쪽은 다리가 여섯 개 달려 있다. 지휘관이 한 장을 가리킨다."},{"who":"bori","text":"역시! 저도 얘가 더 귀엽다고 생각했어요."},{"who":"bori","text":"특히 이 다리요. 관절이 반대로 꺾이는 게 너무 귀엽지 않아요?"},{"who":"narr","text":"보리가 신이 나서 가방을 뒤적인다."},{"who":"bori","text":"그럼 얘랑 얘 중에서는요? 잠깐만요. 아직 서른 장 정도 더 있어요!"}]
+cue: "탁자에 펼친 그림과 눈을 반짝이는 보리. 중거리, 그림은 탁자에 두고 손가락 클로즈업 없이 표정과 선택 행동 중심."
+estimatedReadingSeconds: 33
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "이전 인연 장면 완독 불필요. 기존 알림 1회 소비; 확장/compact/원문 중 하나만. 소품 부재 시 compact. 폐장 뒤에도 순찰 기록의 그림을 보는 회상형으로 동일 문장 사용; 새 악몽 발생 단정 금지."
+variants: "확장/compact 중 하나만; 기존 원문은 이력으로만 보존. 이전 인연 완독 불필요. 선택 열람·스킵·읽기 전용 다시보기; 새 보상 없음. 그림의 실제 적 모델과 맞지 않으면 소품 작화 후보로 제한."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js BOND_LINES.bori 453~459","bond.js BOND/lineOpen/syncBond","WRITING-GUIDE 인연 확장형"]
-compactFallback: [{"who":"bori","text":"지휘관님, 좀비 관찰하다 보면 정말 신기한 게 많아요. 이상한 걸 보시면 꼭 알려 주세요. 멀리서요!"}]
+compactFallback: [{"who":"bori","text":"지휘관님도 얘가 더 귀엽죠? 역시! 잠깐만요, 아직 서른 장 정도 더 있어요!"}]
 originalLine: "지휘관님, 맥박 좀 볼게요. …빠르네요. 처음엔 다 그래요."
-lateUnlock: "폐장 뒤에도 순찰 기록의 그림을 보는 회상형으로 동일 문장 사용; 새 악몽 발생 단정 금지."
+lateUnlock: "폐장 후 옛 출격 그림을 보는 일상으로 동일 대사."
 ```
 
-### br_bori_bond_02 — 보리 선생님의 손 그림자
+### br_bori_bond_02 — 이름이 있었어요
 
 ```yaml
 sceneID: "br_bori_bond_02"
@@ -168,27 +154,28 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "BOND_LINES.bori[1]; 기존 s=2 및 p≥10; 확장 표시 BR4/5 후보"
 event: "bond_stage_2"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND 기존 공개 단계 s≥2; 선택 열람"
+condition: "joined(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND s≥2 AND seen(dawn1_1); 선택 열람"
 requiredJoins: ["bori"]
-requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
-location: "안전한 마을 광장 또는 열린 기존 station"
+requiredSeen: ["dawn1_1"]
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
+location: "보건소 창가"
 cast: ["bori","cmd"]
-purpose: "의학 지식을 놀이로 바꾸는 즐거움; 보리도 한 수 배우고 싶어함"
-conflictActionDecision: ["쉬는 시간에 보리가 손 그림자 놀이를 시작","지휘관의 뜻밖의 모양을 따라 해 봄","스스로 잘 안 되는 것을 즐기며 놀이를 이어감"]
-lines: [{"who":"narr","text":"등불 앞에서 보리가 손으로 토끼 그림자를 만든다."},{"who":"bori","text":"지휘관님, 이것 보세요. 손가락 두 개만 이렇게 접으면 토끼가 돼요."},{"who":"narr","text":"지휘관이 두 손을 겹쳐 새 그림자를 만든다. 벽 위로 날개가 펄럭인다."},{"who":"bori","text":"어머, 그건 어떻게 했어요? 잠깐만요. 손가락 좀 다시 보여 주세요."},{"who":"narr","text":"보리가 따라 하다가 날개 한쪽을 접고 웃는다."},{"who":"bori","text":"저, 사람 손은 잘 안다고 생각했는데 이런 건 처음 해 봐요."},{"who":"bori","text":"한 번만 더요. 이번엔 저도 제대로 날려 볼래요!"}]
-cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 22
+purpose: "과거와 탐구 계기"
+conflictActionDecision: ["과거와 탐구 계기","지휘관의 비언어적 반응","보리의 자연스러운 반응"]
+lines: [{"who":"narr","text":"보리가 오래된 환자 기록을 정리하고 있다."},{"who":"bori","text":"3년 전에는 저도 학생이었어요. 보건소에서 실습하고 있었거든요."},{"who":"bori","text":"아무리 자도 피곤하다거나, 꿈에서 깨기 힘들다는 분들이 찾아오셨어요."},{"who":"bori","text":"그런데 아무도 이유를 몰랐어요. 평범한 수면 문제인 줄 알고 돌아가시는 분들을 봤죠."},{"who":"narr","text":"보리가 낡은 기록 한 장을 내려다본다."},{"who":"bori","text":"늘 같은 시간에 오시던 분도 있었고, 올 때마다 간식을 챙겨 주시던 분도 있었어요."},{"who":"bori","text":"다들 이름이 있었고, 제가 잘 아는 분들이었어요."},{"who":"bori","text":"그래서 공부하기 시작했어요. 대체 무슨 일이 일어나고 있는 건지 알고 싶어서요."},{"who":"bori","text":"지금은…… 너무 좋아하게 된 것 같지만요."},{"who":"narr","text":"보리가 멋쩍게 웃는다."}]
+cue: "오래된 환자 기록을 무릎이나 탁자에 둔 보리. 따뜻한 오후 햇살, 아련한 표정. 이름·환자 외형 비식별."
+estimatedReadingSeconds: 45
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "이전 인연 장면 완독 불필요. 기존 알림 1회 소비; 확장/compact/원문 중 하나만. 등불/그림자 연출 불가 시 compact 또는 지문. 엔딩 뒤도 일상 놀이로 가능."
+variants: "확장/compact 중 하나만; 기존 원문은 이력으로만 보존. 이전 인연 완독 불필요. 선택 열람·스킵·읽기 전용 다시보기; 새 보상 없음. 실습 당시 의료진 판단, 보리 독자 진단/귀가 지시 아님. 첫 환자와 우락이 연결/인간 정체 확증 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js BOND_LINES.bori 453~459","bond.js BOND/lineOpen/syncBond","WRITING-GUIDE 인연 확장형"]
-compactFallback: [{"who":"bori","text":"지휘관님, 손 그림자 만들어 본 적 있어요? 저는 토끼밖에 못 만들겠어요. 다른 것도 같이 해 봐요."}]
+compactFallback: [{"who":"bori","text":"실습 때 이상한 증상으로 오신 분들이 있었어요. 그때부터 공부했죠. 지금은 너무 좋아하게 된 것 같지만요."}]
 originalLine: "보건소 약장 이름표 붙이는 거 도와줄래요? 지휘관님 글씨 반듯하네요."
-lateUnlock: "엔딩 뒤에도 등불 앞 놀이로 독립 완결. 이전 인연 열람/신규 악몽 필요 없음."
+lateUnlock: "폐장 후에도 3년 전 회상으로 독립 완결."
+need: "dawn1_1"
 ```
 
-### br_bori_bond_03 — 틀린 건 지울게요
+### br_bori_bond_03 — 생일선물
 
 ```yaml
 sceneID: "br_bori_bond_03"
@@ -196,27 +183,28 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "BOND_LINES.bori[2]; 기존 s=3 및 p≥30; 확장 표시 BR4/5 후보"
 event: "bond_stage_3"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND 기존 공개 단계 s≥3; 선택 열람"
+condition: "joined(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND s≥3 AND seen(dawn1_1); 선택 열람"
 requiredJoins: ["bori"]
-requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
-location: "안전한 마을 광장 또는 열린 기존 station"
+requiredSeen: ["dawn1_1"]
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
+location: "보건소"
 cast: ["bori","cmd"]
-purpose: "공동 관찰에서 생긴 신뢰; 전문가가 수정에 기뻐함"
-conflictActionDecision: ["서로 다른 관찰을 같은 사실로 분류","지휘관이 관찰 위치 차이를 짚음","잘못된 결론을 지우고 둘의 기록을 남김"]
-lines: [{"who":"narr","text":"보리가 출격 때 본 움직임을 그림 두 장으로 정리한다."},{"who":"bori","text":"이렇게 생긴 변이체는 다 같은 방식으로 움직이는 것 같아요."},{"who":"narr","text":"지휘관이 두 그림 아래에 각각 다른 관찰 위치를 가리킨다. 보리가 다시 들여다본다."},{"who":"bori","text":"아, 보는 방향이 달랐구나. 이것만으로 같다고 하면 안 되겠네요."},{"who":"narr","text":"보리가 결론에 줄을 긋고 그림은 그대로 둔다."},{"who":"bori","text":"아, 이제 다시 보고 싶어졌어요. 다음엔 어느 쪽에서 봤는지도 적어 둘게요."},{"who":"bori","text":"지휘관님이 본 것도 같이 적을게요. 제 눈으로 다 볼 수는 없으니까요."}]
-cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 31
+purpose: "특별한 선물과 애착"
+conflictActionDecision: ["특별한 선물과 애착","지휘관의 비언어적 반응","보리의 자연스러운 반응"]
+lines: [{"who":"narr","text":"지휘관이 조사 목적으로 가져온 몬스터의 탈피 껍질을 보리에게 건넨다."},{"who":"bori","text":"어머! 지휘관님, 오늘 제 생일인 거 어떻게 아셨어요?!"},{"who":"narr","text":"보리가 탈피 껍질을 조심스럽게 들어 올린다."},{"who":"bori","text":"세상에…… 이렇게 온전한 건 처음 봐요!"},{"who":"bori","text":"여기 보세요. 발가락 모양까지 그대로 남아 있어요!"},{"who":"narr","text":"지휘관이 설명하려다가 입을 다문다."},{"who":"bori","text":"정말 감사합니다. 평생 소중하게 간직할게요!"},{"who":"narr","text":"보리가 행복한 얼굴로 탈피 껍질을 품에 안는다."}]
+cue: "상반신 중심, 특이한 관절과 여러 마디가 남은 반투명한 허물을 품에 안고 행복해하는 보리. 보석·사체·결정체 아님. 손 클로즈업 금지."
+estimatedReadingSeconds: 30
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "이전 인연 장면 완독 불필요. 기존 알림 1회 소비; 확장/compact/원문 중 하나만. 소품 부재 시 compact. 종이 속 과거 출격을 돌아보는 장면. 현재 변이 발생/새 치료 성공 단정 금지."
+variants: "확장/compact 중 하나만; 기존 원문은 이력으로만 보존. 이전 인연 완독 불필요. 선택 열람·스킵·읽기 전용 다시보기; 새 보상 없음. 생일이라는 장면 내 설정만, 실제 달력/아이템 지급/조사 해명 불필요."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js BOND_LINES.bori 453~459","bond.js BOND/lineOpen/syncBond","WRITING-GUIDE 인연 확장형"]
-compactFallback: [{"who":"bori","text":"제가 놓친 걸 지휘관님이 보셨네요. 틀린 결론은 지우고, 두 사람이 본 건 다 남겨 둘게요."}]
+compactFallback: [{"who":"bori","text":"어머! 지휘관님, 오늘 제 생일인 거 어떻게 아셨어요?! 이렇게 온전한 허물은 처음 봐요! 정말 감사해요!"}]
 originalLine: "트럭 짐칸에서 붕대 감을 때 지휘관님이 잡아 주니까 손이 안 떨려요."
-lateUnlock: "종이 속 과거 출격을 돌아보는 장면. 현재 변이 발생/새 치료 성공 단정 금지."
+lateUnlock: "폐장 후에는 보관해 둔 옛 조사 자료를 가져온 생일 일상으로 동일 장면. 새 침식 발생 단정 금지."
+need: "dawn1_1"
 ```
 
-### br_bori_bond_04 — 그때는 몰랐어요
+### br_bori_bond_04 — 정기 건강검진
 
 ```yaml
 sceneID: "br_bori_bond_04"
@@ -224,28 +212,28 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "BOND_LINES.bori[3]; 기존 s=4 및 p≥60; 확장 표시 BR4/5 후보"
 event: "bond_stage_4"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND 기존 공개 단계 s≥4 AND seen(dawn1_1); 선택 열람"
+condition: "joined(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND s≥4 AND seen(dawn1_1); 선택 열람"
 requiredJoins: ["bori"]
 requiredSeen: ["dawn1_1"]
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
-location: "안전한 마을 광장 또는 열린 기존 station"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
+location: "보건소"
 cast: ["bori","cmd"]
-purpose: "과거 고백과 탐구의 출발점; 변명 대신 책임"
-conflictActionDecision: ["우락이 사건 이후 명부를 봄","첫 환자를 집에 보낸 사실을 고백","모르는 것을 인정하며 다음 판단을 계속하겠다고 선택"]
-lines: [{"who":"narr","text":"보리가 명부를 펼친다. 지휘관이 곁에 앉는다."},{"who":"bori","text":"3년 전에 잠에서 깨기 힘들다고 찾아온 분들이 있었어요. 제가 집에 돌려보냈어요. 수면 문제인 줄 알았거든요."},{"who":"bori","text":"우락이가 그중 한 분이었어요. 그때 제가 알았던 것만으로는 지금처럼 판단할 수 없었어요."},{"who":"bori","text":"그래도 제 앞에 왔던 사람인데, 혼자 보냈다는 건 안 없어지네요."},{"who":"narr","text":"보리가 관찰 그림을 명부 옆에 놓는다."},{"who":"bori","text":"그래서 알고 싶었어요. 어디까지 돌아올 수 있는지. 왜 어떤 분은 돌아오지 못하는지."},{"who":"bori","text":"요즘은 알아내는 과정도 좋아요. 다음 사람을 볼 때 조금이라도 더 잘 판단하고 싶어요."}]
-cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
+purpose: "의학적 익숙함과 무자각 설렘"
+conflictActionDecision: ["의학적 익숙함과 무자각 설렘","지휘관의 비언어적 반응","보리의 자연스러운 반응"]
+lines: [{"who":"narr","text":"보리가 청진기를 꺼낸다."},{"who":"bori","text":"자, 힘 빼세요. 숨 크게 들이마시고요."},{"who":"bori","text":"좋아요. 아주 건강한 소리네요."},{"who":"bori","text":"심장이 쉬지도 않고 하루에 십만 번 가까이 뛴다는 거 아세요? 생각해 보면 정말 신기하지 않아요?"},{"who":"narr","text":"지휘관이 청진기를 가리킨다."},{"who":"bori","text":"어머, 제 것도 들어 보고 싶으세요? 좋아요!"},{"who":"narr","text":"보리가 청진기를 건네고 지휘관 쪽으로 몸을 가까이한다."},{"who":"bori","text":"어때요? 잘 들려요?"},{"who":"narr","text":"지휘관이 맥박이 빠르다는 표시를 한다."},{"who":"bori","text":"……조금 빠르다고요?"},{"who":"narr","text":"보리의 볼이 살짝 붉어진다."},{"who":"bori","text":"제가 너무 신나서 그런가 봐요. 헤헤."}]
+cue: "최우선 독립 CG. 청진기를 건넨 뒤 가까이 다가오는 근거리 POV, 기존 간호복, 옅은 홍조와 자연스러운 미소. 노출·성적 행위·손 접점 클로즈업 없음."
 estimatedReadingSeconds: 36
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "이전 인연 장면 완독 불필요. 기존 알림 1회 소비; 확장/compact/원문 중 하나만. 소품 부재 시 compact. ending2 이후 회상으로만 표시: '그때는 왜 그런지 몰랐어요. 그래서 지금도 모르는 건 모른다고 적어요.' 기존 사건/배웅 재발생 없음."
+variants: "확장/compact 중 하나만; 기존 원문은 이력으로만 보존. 이전 인연 완독 불필요. 선택 열람·스킵·읽기 전용 다시보기; 새 보상 없음. 정상 지휘관 검진과 보리의 일시적 설렘만. 지휘관의 비정상 맥박/정체 추론 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js BOND_LINES.bori 453~459","bond.js BOND/lineOpen/syncBond","WRITING-GUIDE 인연 확장형"]
-compactFallback: [{"who":"bori","text":"첫 환자들을 집에 보낸 건 저예요. 다시는 모르는 걸 아는 척하고 판단하지 않으려고 공부해요."}]
+compactFallback: [{"who":"bori","text":"어머, 제 심장 소리도 들어 보실래요? ……조금 빠르다고요? 제가 너무 신나서 그런가 봐요. 헤헤."}]
 originalLine: "첫 환자들, 집에 보낸 거 저예요. 그래서 이제 아무도 혼자 안 보내요. …지휘관님도요."
-lateUnlock: "ending2 이후 회상으로만 표시: '그때는 왜 그런지 몰랐어요. 그래서 지금도 모르는 건 모른다고 적어요.' 기존 사건/배웅 재발생 없음."
+lateUnlock: "폐장 후 일상 검진으로 동일 대사."
 need: "dawn1_1"
 ```
 
-### br_bori_bond_05 — 다음 사람에게
+### br_bori_bond_05 — 오히려 좋아요
 
 ```yaml
 sceneID: "br_bori_bond_05"
@@ -253,24 +241,24 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "BOND_LINES.bori[4]; 기존 s=5 및 p≥100; 확장 표시 BR4/5 후보"
 event: "bond_stage_5"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND 기존 공개 단계 s≥5 AND seen(dawn1_1); 선택 열람"
+condition: "joined(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND s≥5 AND seen(dawn1_1); 선택 열람"
 requiredJoins: ["bori"]
 requiredSeen: ["dawn1_1"]
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
-location: "안전한 마을 광장 또는 열린 기존 station"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
+location: "마을 벤치"
 cast: ["bori","cmd"]
-purpose: "연구 성취를 나누고 판단의 책임을 함께 지는 변화"
-conflictActionDecision: ["혼자 읽을 수 있는 난해한 관찰 노트","지휘관이 이해하기 어렵다고 표시","보리가 누구나 읽을 수 있는 자료로 바꾸고 동료 의견을 받음"]
-lines: [{"who":"narr","text":"보리가 지휘관에게 빽빽한 관찰 노트를 내민다."},{"who":"bori","text":"제가 없어도 다른 분들이 참고할 수 있게 정리했어요. 어때요?"},{"who":"narr","text":"지휘관이 첫 장을 오래 들여다보다 고개를 갸웃한다."},{"who":"bori","text":"…네, 저만 읽을 수 있겠네요. 다시 할게요."},{"who":"narr","text":"보리가 빈 종이를 꺼내 그림과 짧은 문장을 나누어 적는다."},{"who":"bori","text":"확인한 것, 아직 모르는 것. 이 둘부터 구분하면 되겠어요."},{"who":"bori","text":"다른 분들에게도 보여 줄래요. 저보다 먼저 좋은 방법을 발견하면 가르쳐 달라고요."},{"who":"bori","text":"지휘관님, 다음 장도 같이 봐 주세요. 이제 혼자 알고 끝내기엔 너무 아까워요."}]
-cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 33
+purpose: "형태와 무관한 애정"
+conflictActionDecision: ["형태와 무관한 애정","지휘관의 비언어적 반응","보리의 자연스러운 반응"]
+lines: [{"who":"narr","text":"보리가 지휘관과 나란히 앉아 몬스터 그림을 보고 있다."},{"who":"bori","text":"그러고 보니 지휘관님. 만약에 지휘관님도 좀비가 되시면 어떨까요?"},{"who":"narr","text":"보리가 잠시 생각한다."},{"who":"bori","text":"저는 괜찮아요. 어떤 모습이 되셔도 지휘관님은 지휘관님인걸요."},{"who":"narr","text":"보리가 지휘관을 바라본다."},{"who":"bori","text":"눈이 하나 더 생겨도 좋고, 팔이 네 개가 돼도……."},{"who":"narr","text":"보리의 표정이 점점 밝아진다."},{"who":"bori","text":"……어? 오히려 좋은데요?"},{"who":"narr","text":"보리가 해맑게 웃는다."},{"who":"bori","text":"아, 그래도 지금 모습도 정말 좋아해요!"}]
+cue: "노을 속 벤치에서 지휘관을 바라보며 웃는 보리. 그림은 무릎에. 지휘관 외형·변이·그림자·정체 암시 연출 금지."
+estimatedReadingSeconds: 31
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "이전 인연 장면 완독 불필요. 기존 알림 1회 소비; 확장/compact/원문 중 하나만. 소품 부재 시 compact. 폐장 이후에는 옛 기록을 정리해 순찰대에 참고용으로 남기는 현재형; 치료 보장/새 스킬/시설 없음."
+variants: "확장/compact 중 하나만; 기존 원문은 이력으로만 보존. 이전 인연 완독 불필요. 선택 열람·스킵·읽기 전용 다시보기; 새 보상 없음. 가정법 농담만. 직접 고백·관계 확정·지휘관 감정 확정 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js BOND_LINES.bori 453~459","bond.js BOND/lineOpen/syncBond","WRITING-GUIDE 인연 확장형"]
-compactFallback: [{"who":"bori","text":"이제 저 혼자만 알면 아까워요. 제가 확인한 것과 아직 모르는 걸 다른 분들도 볼 수 있게 적을래요."}]
+compactFallback: [{"who":"bori","text":"어떤 모습이 되셔도 지휘관님은 지휘관님인걸요. ……어? 오히려 좋은데요?"}]
 originalLine: "약속해요. 지휘관님 이름도 제가 적을게요. 구한 사람 쪽에요."
-lateUnlock: "폐장 이후에는 옛 기록을 정리해 순찰대에 참고용으로 남기는 현재형; 치료 보장/새 스킬/시설 없음."
+lateUnlock: "폐장 후 옛 출격 그림을 보는 일상으로 동일 대사."
 need: "dawn1_1"
 ```
 
@@ -285,7 +273,7 @@ event: "existing_camp_question"
 condition: "joined(bori) AND 기존 campInfo.due 및 q=0"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 모닥불 UI"
 cast: ["bori","cmd"]
 purpose: "수면 관심; 실제 답 존중"
@@ -297,7 +285,7 @@ skipReplay: "기존 답변/닫기 계약; 재생에서 점수나 q 변경 없음
 variants: "기존 campOpen/maxL>10 또는 1회차 종료, 5회 출격, 5/3점·q 업데이트 유지; 엔딩 뒤도 현재형 약속/과거 회상. 새 지휘관 발화 없음."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js CAMP_LINES.bori 640~643","bond.js campInfo/answerCamp"]
-answers: [{"choice":"다섯 시간쯤","response":"…그건 적어요. 오늘은 좀 더 자요."},{"choice":"여덟 시간!","response":"좋네요. 계속 그렇게 자요."}]
+answers: [{"choice":"다섯 시간쯤","response":"어머, 그건 적어요. 오늘은 좀 더 자요."},{"choice":"여덟 시간!","response":"좋네요! 계속 그렇게 자요."}]
 big: 0
 originalLine: {"q":"지휘관님, 잠은 몇 시간 자요? 솔직하게요.","a":[["다섯 시간쯤","…적어요. 오늘은 제가 불 끌게요. 일찍 자요."],["여덟 시간!","거짓말. 눈 밑이 다 말해요. 그래도 노력은 인정할게요."]],"big":0}
 ```
@@ -313,7 +301,7 @@ event: "existing_camp_question"
 condition: "joined(bori) AND 기존 campInfo.due 및 q=1"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 모닥불 UI"
 cast: ["bori","cmd"]
 purpose: "보리도 자신의 상태를 숨기지 않겠다는 약속"
@@ -325,7 +313,7 @@ skipReplay: "기존 답변/닫기 계약; 재생에서 점수나 q 변경 없음
 variants: "기존 campOpen/maxL>10 또는 1회차 종료, 5회 출격, 5/3점·q 업데이트 유지; 엔딩 뒤도 현재형 약속/과거 회상. 새 지휘관 발화 없음."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js CAMP_LINES.bori 640~643","bond.js campInfo/answerCamp"]
-answers: [{"choice":"응, 너한테 제일 먼저","response":"좋아요. 제가 아플 때도 먼저 말씀드릴게요."},{"choice":"참을 수 있어","response":"참을 수 있는 거랑 괜찮은 건 달라요. 말은 꼭 해 주세요."}]
+answers: [{"choice":"응, 너한테 제일 먼저","response":"헤헤, 약속했어요. 저도 먼저 말씀드릴게요."},{"choice":"참을 수 있어","response":"참는 거 말고요! 아프면 꼭 말해 주세요."}]
 big: 0
 originalLine: {"q":"아프면 아프다고 말할 거죠?","a":[["응, 너한테 제일 먼저","…약속했어요. 저도 지휘관님한테 제일 먼저 말할게요."],["참을 수 있어","참는 거 말고요. 그거 제일 나쁜 처방이에요."]],"big":0}
 ```
@@ -341,10 +329,10 @@ event: "existing_camp_question"
 condition: "joined(bori) AND 기존 campInfo.due 및 q=2 AND seen(dawn1_1)"
 requiredJoins: ["bori"]
 requiredSeen: ["dawn1_1"]
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 모닥불 UI"
 cast: ["bori","cmd"]
-purpose: "과거를 이해하고 동행"
+purpose: "첫 환자 경험 이후 타인의 후회에 공감; 보리 독자 진료 책임 확정 없음"
 conflictActionDecision: ["기존 질문","기존 답 선택","보리의 반응"]
 lines: [{"who":"bori","text":"지휘관님, 누굴 혼자 보냈다가 후회한 적 있어요?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
@@ -359,7 +347,7 @@ originalLine: {"q":"지휘관님, 누굴 혼자 보냈다가 후회한 적 있�
 need: "dawn1_1"
 ```
 
-### br_bori_daily_01 — 이름 존중; 구조 인원 단정 제거
+### br_bori_daily_01 — 몬스터 취향
 
 ```yaml
 sceneID: "br_bori_daily_01"
@@ -367,25 +355,25 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.bori[0]"
 event: "plaza_line_or_optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "이름 존중; 구조 인원 단정 제거"
+purpose: "몬스터 취향"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"이름 적을 때는 꼭 다시 확인해요. 한 글자라도 틀리면 그분 이름이 아니잖아요."}]
+lines: [{"who":"bori","text":"저번에 본 아이는 입이 세 개였어요! 하품할 때는 어떻게 하는 걸까요?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 originalLine: "명부에 오늘 이름 셋 더 적었어요. 다 깨어 있는 사람이에요."
 ```
 
-### br_bori_daily_02 — 기존 취향 개그 보존
+### br_bori_daily_02 — 커피
 
 ```yaml
 sceneID: "br_bori_daily_02"
@@ -393,25 +381,25 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.bori[1]"
 event: "plaza_line_or_optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "기존 취향 개그 보존"
+purpose: "커피"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
 lines: [{"who":"bori","text":"커피 끊었어요. 이건 보리차예요. …색이 진하다고요? 기분 탓이에요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 originalLine: "커피 끊었어요. 이건 보리차예요. …색이 진하다고요? 기분 탓이에요."
 ```
 
-### br_bori_daily_03 — 상대 상태 단정 제거
+### br_bori_daily_03 — 물
 
 ```yaml
 sceneID: "br_bori_daily_03"
@@ -419,25 +407,25 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.bori[2]"
 event: "plaza_line_or_optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "상대 상태 단정 제거"
+purpose: "물"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
 lines: [{"who":"bori","text":"지휘관님, 물 드실래요? 저도 지금 마시려고요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 3
+estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 originalLine: "지휘관님, 물 마셨어요? 안 마셨죠. 여기요."
 ```
 
-### br_bori_daily_04 — 모루의 기술에 대한 존중; 동의 먼저
+### br_bori_daily_04 — 모루와 식사
 
 ```yaml
 sceneID: "br_bori_daily_04"
@@ -445,26 +433,26 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.bori[3]"
 event: "plaza_line_or_optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND joined(fox)"
-requiredJoins: ["bori","fox"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND 모루 정착·현장 가능"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "모루의 기술에 대한 존중; 동의 먼저"
+purpose: "모루와 식사"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"모루 씨, 글러브 벗었을 때 손 모양 정말 궁금해요. 다음에 시간 되면 보여 주세요. 아, 밥 먹고요."}]
+lines: [{"who":"bori","text":"모루 씨가 오늘도 밥을 너무 많이 주셨어요. 맛있어서 다 먹었지만요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 7
+estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["모루 작가 (요청)","총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 originalLine: "모루 씨, 밥을 산처럼 주지 마요. …저도 한 그릇만 더요."
 mate: "fox"
 ```
 
-### br_bori_daily_05 — 평상시 직업
+### br_bori_daily_05 — 직업
 
 ```yaml
 sceneID: "br_bori_daily_05"
@@ -472,25 +460,25 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "townworld.MATES.bori.lines[0]"
 event: "town_agent_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "평상시 직업"
+purpose: "직업"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"다친 분 있으면 여기로 오세요. 괜히 참지 말고요."}]
+lines: [{"who":"bori","text":"다치면 혼나요! …그래도 다치면 바로 와요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 4
+estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 originalLine: "다친 사람 없죠? 있으면 바로 와요"
 ```
 
-### br_bori_daily_06 — 원문 보존
+### br_bori_daily_06 — 위생
 
 ```yaml
 sceneID: "br_bori_daily_06"
@@ -498,19 +486,19 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "townworld.MATES.bori.lines[1]"
 event: "town_agent_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND well 사용 가능"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "원문 보존"
+purpose: "위생"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
 lines: [{"who":"bori","text":"물은 끓여 마셔요!"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 originalLine: "물은 끓여 마셔요!"
@@ -524,25 +512,25 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "townworld.MATES.bori.lines[2]"
 event: "town_agent_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "작은 만족"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
 lines: [{"who":"bori","text":"반창고 붙일 때 주름 안 잡히면 기분 좋아요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 3
+estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 originalLine: "오늘은 반창고가 남았어요"
 ```
 
-### br_bori_daily_08 — 탐구 몰입
+### br_bori_daily_08 — 관찰
 
 ```yaml
 sceneID: "br_bori_daily_08"
@@ -550,24 +538,24 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "탐구 몰입"
+purpose: "관찰"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"이 그림만 보면 무릎이 왜 저쪽으로 꺾이는지 모르겠어요. 아, 궁금해."}]
+lines: [{"who":"bori","text":"뼈가 없는 것처럼 움직이던데, 어떻게 서 있는 걸까요? 아, 궁금해."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 ```
 
-### br_bori_daily_09 — 자기객관화
+### br_bori_daily_09 — 그림
 
 ```yaml
 sceneID: "br_bori_daily_09"
@@ -575,24 +563,24 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "자기객관화"
+purpose: "그림"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"좀비 그림 잘 그리게 됐어요. 그려 달라고 하는 분이 아무도 없지만요."}]
+lines: [{"who":"bori","text":"좀비 그림 잘 그리게 됐어요. 그려 달라는 분은 아무도 없지만요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 ```
 
-### br_bori_daily_10 — 평범한 휴식
+### br_bori_daily_10 — 휴식
 
 ```yaml
 sceneID: "br_bori_daily_10"
@@ -600,24 +588,24 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "평범한 휴식"
+purpose: "휴식"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"오늘은 그냥 햇볕 쬐러 나왔어요. 종이는 안 가져왔어요. …한 장만요."}]
+lines: [{"who":"bori","text":"오늘은 아무것도 안 하고 쉴 거예요. 의학책 읽는 건 쉬는 거죠?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 ```
 
-### br_bori_daily_11 — 순간적 흥분
+### br_bori_daily_11 — 몰입
 
 ```yaml
 sceneID: "br_bori_daily_11"
@@ -625,24 +613,24 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND 상황 적합"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "순간적 흥분"
+purpose: "몰입"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"지휘관님, 저 지금 좋은 생각 났어요. 잠깐만요, 잊어버리기 전에!"}]
+lines: [{"who":"bori","text":"어머, 벌써 저녁이에요? 점심은 먹었던가……?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 5
+estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 ```
 
-### br_bori_daily_12 — 정직한 전문성
+### br_bori_daily_12 — 의료 전문성
 
 ```yaml
 sceneID: "br_bori_daily_12"
@@ -650,24 +638,24 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "정직한 전문성"
+purpose: "의료 전문성"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"제가 모른다고 말하면 정말 모르는 거예요. 그러니까 같이 알아봐요."}]
+lines: [{"who":"bori","text":"참지 말고 어디가 아픈지 말씀해 주세요. 천천히 들을게요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 ```
 
-### br_bori_daily_13 — 사람과 연구의 대비
+### br_bori_daily_13 — 귀여운 취향
 
 ```yaml
 sceneID: "br_bori_daily_13"
@@ -675,24 +663,24 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "사람과 연구의 대비"
+purpose: "귀여운 취향"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"이거 제가 그린 사람 발이에요. …왜 좀비 발부터 생각하세요?"}]
+lines: [{"who":"bori","text":"이 아이는 화나면 몸이 동그래져요. 너무 귀엽지 않아요?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 ```
 
-### br_bori_daily_14 — 성취감
+### br_bori_daily_14 — 칭찬
 
 ```yaml
 sceneID: "br_bori_daily_14"
@@ -700,24 +688,24 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND 상황 적합"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "성취감"
+purpose: "칭찬"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"저 칭찬 좋아해요. 잘한 건 잘했다고 말해 주세요."}]
+lines: [{"who":"bori","text":"저 칭찬 좋아해요. 잘한 건 잘했다고 말해 주세요!"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 ```
 
-### br_bori_daily_15 — 비직업 일상
+### br_bori_daily_15 — 산책
 
 ```yaml
 sceneID: "br_bori_daily_15"
@@ -725,19 +713,19 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "비직업 일상"
+purpose: "산책"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
 lines: [{"who":"bori","text":"오늘 바람 좋네요. 지휘관님, 한 바퀴 걸어요?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 3
+estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 ```
@@ -750,10 +738,10 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "개인적 즐거움"
@@ -762,12 +750,12 @@ lines: [{"who":"bori","text":"가끔은 아무 생각 없이 맛있는 거 먹�
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 ```
 
-### br_bori_daily_17 — 배움의 즐거움
+### br_bori_daily_17 — 발견
 
 ```yaml
 sceneID: "br_bori_daily_17"
@@ -775,24 +763,24 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
 event: "optional_ambient"
-condition: "joined(bori) AND 실제 현장 가능·비경보"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "배움의 즐거움"
+purpose: "발견"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"다른 분이 설명해 주는 걸 듣는 것도 재밌어요. 제가 아는 것만으로는 부족하니까요."}]
+lines: [{"who":"bori","text":"지휘관님! 오늘 정말 신기한 걸 봤어요. 잠깐 시간 있으세요?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 6
+estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "시설/상대/상황 부재 시 생략; 추가 행동/의료 효과 없음. 기존 광장 배열 조건/하루 탭 보상 불변. 동일 소재 연속 노출 피함."
+variants: "소품/상대/상황 부재 시 생략. 실제 적 외형 단정이 곤란하면 옛 그림에 대한 말로 처리. 기존 하루 보상 불변; 공통 대화 후보. 반복 노출 피함."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","bond.js plazaInfo/tapPlaza"]
 ```
 
-### br_bori_pair_puppy_01 — 주인 있는 물건
+### br_bori_pair_puppy_01 — 판매 불가
 
 ```yaml
 sceneID: "br_bori_pair_puppy_01"
@@ -800,19 +788,19 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 생활형 교류 후보; 기존 PAIR_LINES 배열 변경 없음"
 event: "optional_town_pair"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND joined(puppy) AND 둘 다 실제 현장 가능 AND 안전 station 예약"
-requiredJoins: ["bori","puppy"]
-requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND 짤랑 정착·현장 가능 AND actuallyRead(br_bori_bond_03) AND 안전 station 예약"
+requiredJoins: []
+requiredSeen: ["br_bori_bond_03"]
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["puppy","bori"]
-purpose: "가격이 아니라 주인을 구분하는 장사꾼과 간호사; 상호 존중"
-conflictActionDecision: ["이름표 달린 물건을 상품과 혼동","보리가 설명하고 짤랑이 분류 방식을 제안","보리가 일을 맡김"]
-lines: [{"who":"narr","text":"짤랑이 보리의 물건 더미에서 낡은 컵을 집어 든다."},{"who":"puppy","text":"어머, 이건 물건 상태가 영 별론데요. 따로 빼 둔 이유 있어요?"},{"who":"bori","text":"주인이 잠들어 있어요. 돌려주려고 이름 적어 둔 거예요."},{"who":"puppy","text":"그럼 제일 좋은 자리에 둬야죠. 이런 건 찾으러 오는 손님이 있는 물건이니까."},{"who":"narr","text":"짤랑이 이름표가 잘 보이도록 컵을 돌려 놓는다."},{"who":"bori","text":"아, 이렇게 두면 찾기 쉽겠네요. 다른 것도 같이 봐 주실래요?"},{"who":"puppy","text":"단골님한테 하는 서비스예요. 맡겨만 주세요~"}]
-cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 28
+purpose: "소중한 선물과 장사꾼의 엉뚱한 해석"
+conflictActionDecision: ["가격 질문","판매 거절","짤랑의 가치 오해"]
+lines: [{"who":"narr","text":"짤랑이 보리의 탈피 껍질을 발견한다."},{"who":"puppy","text":"어머, 이건 얼마짜리 물건이에요?"},{"who":"bori","text":"그건 안 팔아요. 제가 제일 좋아하는 거거든요!"},{"who":"puppy","text":"가격도 안 들어 보시고요?"},{"who":"bori","text":"그럼요!"},{"who":"puppy","text":"……그 정도로 귀한 물건이라니."},{"who":"narr","text":"짤랑이 갑자기 진지한 표정으로 껍질을 살핀다."}]
+cue: "허물과 서로 다른 표정; 손 접점 연출 불필요"
+estimatedReadingSeconds: 18
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "소품은 단일 지문 후보; 실제 재화/상점 판매/환자 상태 추가 없음. 상대 부재나 경보면 보류. 엔딩 이후에는 이미 주인이 있는 물건의 분류로 중립 대체: '주인이 있어요. 찾으러 오면 돌려주려고요.'"
+variants: "인연3 미열람/부재/경보 시 생략. 실제 판매·소유권 변경·신규 아이템 없음. 기존 PAIR_LINES 별도 보존."
 crossReview: ["짤랑 작가 (요청)","총괄 (요청)"]
 canonRefs: ["RELATIONSHIPS.md 짤랑–보리","CHARACTERS.md §5.2 짤랑","townworld station"]
 ```
@@ -823,21 +811,21 @@ canonRefs: ["RELATIONSHIPS.md 짤랑–보리","CHARACTERS.md §5.2 짤랑","tow
 sceneID: "br_bori_progress_01"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.dawn1_1 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(dawn1_1) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(dawn1_1) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+requiredJoins: []
 requiredSeen: ["dawn1_1"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "우락이 이후의 구체적 여운"
+purpose: "우락이 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"…오늘은 그분 이름부터 적을게요. 다른 이야기는 나중에 해요."}]
+lines: [{"who":"bori","text":"금관이 깨지자 그렇게 사라지다니…… 처음 보는 일이에요. 그림으로라도 남겨 둘게요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 4
+estimatedReadingSeconds: 7
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_1"]
 ```
@@ -848,21 +836,21 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_1"]
 sceneID: "br_bori_progress_02"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.dawn1_2 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(dawn1_2) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(dawn1_2) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+requiredJoins: []
 requiredSeen: ["dawn1_2"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "빙수 이후의 구체적 여운"
+purpose: "빙수 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"기지장님은 새벽에도 그 자리를 떠나지 않았어요. 금관을 부수는 것만으로 돌아오지 못하는 분도 있는 거죠."}]
+lines: [{"who":"bori","text":"추운 데 다녀오신 분들, 따뜻한 데서 좀 쉬세요. 어디 불편하시면 바로 오시고요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 7
+estimatedReadingSeconds: 6
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_2"]
 ```
@@ -873,21 +861,21 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_2"]
 sceneID: "br_bori_progress_03"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.dawn1_3 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(dawn1_3) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(dawn1_3) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+requiredJoins: []
 requiredSeen: ["dawn1_3"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "와장창 이후의 구체적 여운"
+purpose: "와장창 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"겉이 원래대로 보인다고 괜찮은 건 아니에요. 상태를 다시 확인해야죠."}]
+lines: [{"who":"bori","text":"겉으로 멀쩡해 보여도 안심하면 안 돼요. 다들 상태를 한번 확인해요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_3"]
 ```
@@ -898,71 +886,71 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_3"]
 sceneID: "br_bori_progress_04"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.dawn1_4 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(dawn1_4) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(dawn1_4) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+requiredJoins: []
 requiredSeen: ["dawn1_4"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "뽀글이 이후의 구체적 여운"
+purpose: "뽀글이 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"잊으면 편해진다고요? 그래도 이름까지 없애지는 않았으면 좋겠어요."}]
+lines: [{"who":"bori","text":"저런 버섯도 있었네요. 신기하긴 한데, 아무거나 드시면 안 돼요!"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_4"]
 ```
 
-### br_bori_progress_05 — 빈 탈 이후
+### br_bori_progress_05 — 승리 파티
 
 ```yaml
 sceneID: "br_bori_progress_05"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.ending1 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(ending1) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(ending1) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+requiredJoins: []
 requiredSeen: ["ending1"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "빈 탈 이후의 구체적 여운"
+purpose: "승리 파티"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"길 너머에도 사람이 있다면 알아야 할 게 더 많겠네요. 가방부터 다시 챙길게요."}]
+lines: [{"who":"bori","text":"이제 다들 좀 쉬어도 되겠네요! 오늘은 다치지 말고 신나게 노세요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 6
+estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.ending1"]
 ```
 
-### br_bori_progress_06 — 축제의 밤 이후
+### br_bori_progress_06 — 2회차 무전 이후
 
 ```yaml
 sceneID: "br_bori_progress_06"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.prologue2 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(prologue2) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(prologue2) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+requiredJoins: []
 requiredSeen: ["prologue2"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "축제의 밤 이후의 구체적 여운"
+purpose: "2회차 무전 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"방송을 듣고 멈춰 선 분들이 있었죠. 그런 일이 또 생기면 옆 사람 이름부터 불러 주세요."}]
+lines: [{"who":"bori","text":"지휘관님, 구급 가방부터 챙길게요. 구조 신호라면 제가 빠질 수 없죠."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.prologue2"]
 ```
@@ -973,21 +961,21 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.prologue2"]
 sceneID: "br_bori_progress_07"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.dawn2_1 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(dawn2_1) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(dawn2_1) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+requiredJoins: []
 requiredSeen: ["dawn2_1"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "두 번째 우락이 이후의 구체적 여운"
+purpose: "두 번째 우락이 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"이번에도 끝까지 기다리는 분들이 있었어요. 돌아오지 못한 사람을 억지로 깨웠다고 적지는 않을게요."}]
+lines: [{"who":"bori","text":"……정말 돌아오셨어요. 이제부터가 중요해요. 제가 계속 상태를 살필게요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 7
+estimatedReadingSeconds: 6
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn2_1"]
 ```
@@ -998,21 +986,21 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn2_1"]
 sceneID: "br_bori_progress_08"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.deulkkak 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(deulkkak) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(deulkkak) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+requiredJoins: []
 requiredSeen: ["deulkkak"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "해독 이후의 구체적 여운"
+purpose: "해독 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
 lines: [{"who":"bori","text":"그 목소리 때문에 아직도 기다리는 분들이 있어요. 무슨 일이 있었는지 끝까지 알아야겠어요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 6
+estimatedReadingSeconds: 7
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.deulkkak"]
 ```
@@ -1023,21 +1011,21 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.deulkkak"]
 sceneID: "br_bori_progress_09"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.lastline 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(lastline) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(lastline) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+requiredJoins: []
 requiredSeen: ["lastline"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "마지막 줄 이후의 구체적 여운"
+purpose: "마지막 줄 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
 lines: [{"who":"bori","text":"지휘관님이 세던 숫자에 그런 뜻이 있었군요. …이제 지휘관님 이름도 다른 분들과 같이 기억할게요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 7
+estimatedReadingSeconds: 8
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.lastline"]
 ```
@@ -1048,21 +1036,21 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.lastline"]
 sceneID: "br_bori_progress_10"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.dawn2_5 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(dawn2_5) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(dawn2_5) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+requiredJoins: []
 requiredSeen: ["dawn2_5"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "사고 인과 공개 이후의 구체적 여운"
+purpose: "사고 인과 공개 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
 lines: [{"who":"bori","text":"점검을 미루는 결정이 그렇게 많은 사람에게 닿았군요. 아는 걸 외면하는 건 안 돼요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 6
+estimatedReadingSeconds: 7
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn2_5"]
 ```
@@ -1073,21 +1061,21 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn2_5"]
 sceneID: "br_bori_progress_11"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.chief56 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(chief56) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(chief56) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+requiredJoins: []
 requiredSeen: ["chief56"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "촌장 공개 자백 이후의 구체적 여운"
+purpose: "촌장 공개 자백 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
 lines: [{"who":"bori","text":"촌장님이 직접 말씀하셨죠. 그 말을 없던 일로 하지는 않을 거예요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.chief56"]
 ```
@@ -1098,21 +1086,21 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.chief56"]
 sceneID: "br_bori_progress_12"
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 진행 반응 후보; SCENES.ending2 원문 보존"
+runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "joined(bori) AND 실제 현장 가능·비경보 AND seen(ending2) AND 최신 공개 사건 우선"
-requiredJoins: ["bori"]
+condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(ending2) AND 최신 공개 사건 우선"
+requiredJoins: []
 requiredSeen: ["ending2"]
-cycleLStars: "TIMELINE 해당 기존 scene seen; 레벨만으로 우회 금지"
+cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
-purpose: "폐장 이후의 구체적 여운"
+purpose: "폐장 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
 lines: [{"who":"bori","text":"이제 명부에 새로 들어오는 분들에게 여기서 어떻게 지내고 싶은지부터 물어볼래요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응이 우선. 해당 사건 전·경보·현장 불가 시 표시 금지. 엔딩 이후 이전 반응 재발생 금지. 과거 장면 다시보기는 당시 맥락."
+variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.ending2"]
 ```
@@ -1128,7 +1116,7 @@ event: "existing_or_candidate_call"
 condition: "joined(bori) AND 최초 호출/신호, 기존 이벤트 조건"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "기존 최초 신호에서 전투 정체성 표현"
@@ -1154,14 +1142,14 @@ event: "existing_or_candidate_star5"
 condition: "joined(bori) AND 기존 최초 5성 이벤트; 과거 게이트와 독립"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "기존 5성 도달에서 전투 정체성 표현"
 conflictActionDecision: ["실제 발생한 해당 이벤트","보리의 반응","전문성/성취감 표현"]
-lines: [{"who":"bori","text":"저 이제 제법 잘하죠? 배운 건 아끼지 않고 나눠 줄게요."}]
+lines: [{"who":"bori","text":"헤헤, 이제 저한테 맡기시면 안심이죠?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 4
+estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
@@ -1180,14 +1168,14 @@ event: "existing_or_candidate_lead"
 condition: "joined(bori) AND 실제 출격 대장 bori; 무손실 약속 없음"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "대장 출격에서 전투 정체성 표현"
 conflictActionDecision: ["실제 발생한 해당 이벤트","보리의 반응","전문성/성취감 표현"]
-lines: [{"who":"bori","text":"길은 지휘관님이 봐 주세요. 저는 사람들 상태를 볼게요."}]
+lines: [{"who":"bori","text":"다친 분들은 제 뒤로 오세요!"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 4
+estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
@@ -1205,14 +1193,14 @@ event: "existing_or_candidate_medic"
 condition: "joined(bori) AND 실제 대장 bori 및 살아 있는 의무병 참가 확인; 시작 시 미참가면 표시 금지"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "의무병 연계에서 전투 정체성 표현"
 conflictActionDecision: ["실제 발생한 해당 이벤트","보리의 반응","전문성/성취감 표현"]
-lines: [{"who":"bori","text":"의무병 선생님들, 손발 맞춰 봐요. 제가 아는 건 다 알려 드릴게요."}]
+lines: [{"who":"bori","text":"의무병 선생님들, 오늘도 잘 부탁해요!"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 5
+estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
@@ -1230,7 +1218,7 @@ event: "existing_or_candidate_sup"
 condition: "joined(bori) AND 실제 지원 bori; 고정 방어 지원 덱 없음"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "지원 출격에서 전투 정체성 표현"
@@ -1256,7 +1244,7 @@ event: "existing_or_candidate_cast"
 condition: "joined(bori) AND 실제 heroCast bori; 회복 성공 단정 없음"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "기본 스킬에서 전투 정체성 표현"
@@ -1282,12 +1270,12 @@ event: "existing_or_candidate_shout"
 condition: "joined(bori) AND 실제 대장 bori 스킬 및 s≥5; 기존 컷인/외침 계약"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "인연5 외침에서 전투 정체성 표현"
 conflictActionDecision: ["실제 발생한 해당 이벤트","보리의 반응","전문성/성취감 표현"]
-lines: [{"who":"bori","text":"괜찮아요! 제가 보고 있어요!"}]
+lines: [{"who":"bori","text":"걱정 마세요! 제가 여기 있잖아요!"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
@@ -1308,12 +1296,12 @@ event: "existing_or_candidate_heal"
 condition: "joined(bori) AND 실제 bori 원인 회복 및 병력 증가 검증 가능할 때만; 공용 heal 이벤트만으로 귀속 금지"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "회복 성공에서 전투 정체성 표현"
 conflictActionDecision: ["실제 발생한 해당 이벤트","보리의 반응","전문성/성취감 표현"]
-lines: [{"who":"bori","text":"좋아요! 돌아온 분들부터 다시 대열에 서요!"}]
+lines: [{"who":"bori","text":"좋아요! 천천히 일어나세요!"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
@@ -1333,14 +1321,14 @@ event: "existing_or_candidate_win"
 condition: "joined(bori) AND 실제 대장 bori 승리 및 s≥4"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "일반 승리에서 전투 정체성 표현"
 conflictActionDecision: ["실제 발생한 해당 이벤트","보리의 반응","전문성/성취감 표현"]
-lines: [{"who":"bori","text":"잘 싸우셨어요! 돌아가서 상태 확인하고, 저도 기분 좋게 쉴래요."}]
+lines: [{"who":"bori","text":"수고하셨어요! 자, 돌아가서 상태부터 볼까요?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 5
+estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
@@ -1359,7 +1347,7 @@ event: "existing_or_candidate_three"
 condition: "joined(bori) AND 실제 일반 출격 별3 및 대장 bori; 기존 결과 외침 우선, 중복 출력 금지"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "별3 승리에서 전투 정체성 표현"
@@ -1385,14 +1373,14 @@ event: "existing_or_candidate_lose"
 condition: "joined(bori) AND 실제 결과 및 참가 확인; 전원 생환/치료 보장 금지"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "패배에서 전투 정체성 표현"
 conflictActionDecision: ["실제 발생한 해당 이벤트","보리의 반응","전문성/성취감 표현"]
-lines: [{"who":"bori","text":"지금은 정비부터 해요. 다음에 뭘 조심해야 할지 같이 봐요."}]
+lines: [{"who":"bori","text":"괜찮아요. 지금은 정비부터 해요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 4
+estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
@@ -1411,14 +1399,14 @@ event: "existing_or_candidate_return"
 condition: "joined(bori) AND 실제 출격 종료 및 bori 참가/현장 확인"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "귀환에서 전투 정체성 표현"
 conflictActionDecision: ["실제 발생한 해당 이벤트","보리의 반응","전문성/성취감 표현"]
-lines: [{"who":"bori","text":"오늘 본 것 중에 궁금한 게 있어요. 정리하고 나면 같이 봐요."}]
+lines: [{"who":"bori","text":"어머, 오늘도 신기한 아이가 많았어요!"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 4
+estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
@@ -1436,14 +1424,14 @@ event: "existing_or_candidate_level"
 condition: "joined(bori) AND 실제 대장 레벨 증가 후만; 새 효과 또는 성공 보장 아님"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 숙소 카드/결과/컷인; 전투 캔버스 신규 글 금지"
 cast: ["bori"]
 purpose: "육성에서 전투 정체성 표현"
 conflictActionDecision: ["실제 발생한 해당 이벤트","보리의 반응","전문성/성취감 표현"]
-lines: [{"who":"bori","text":"다음 출격 때는 더 잘할 수 있을 거예요. 연습한 보람이 있었으면 좋겠네요!"}]
+lines: [{"who":"bori","text":"새로운 걸 배우는 건 언제나 즐거워요!"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 5
+estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
@@ -1458,10 +1446,10 @@ owner: "bori"
 status: "proposed"
 runtimeMapping: "RAID_LINES.lost; 기존 패배 결과의 보리 화자 가드 BR4 요청"
 event: "raid_lost_result"
-condition: "실제 방어 패배 AND joined(bori) AND 보리 현장 가능; 직접 참여를 요구하지 않는 마을 대응"
-requiredJoins: ["bori"]
+condition: "실제 방어 패배 AND settled(bori) AND 보리 현장 가능; 전투 소유/편성 불필요"
+requiredJoins: []
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "잠든 사람에게 이름 불러 주기; 조기 미합류 충돌 방지"
@@ -1487,7 +1475,7 @@ event: "existing_ending_fire"
 condition: "기존 ending2 후일담 선택에서 bori 선정 (인연 3 이상 최고; 기존 tie/fallback 유지)"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "기존 maxL>8; 추가 회차/별 조건 없음"
+cycleLStars: "BR4 발견/정착 또는 별 전투 소유 조건; 정확한 별 수 HOLD"
 location: "기존 엔딩 불꽃"
 cast: ["cmd"]
 purpose: "판단의 책임을 잊지 않되 기록할 일이 없는 밤을 맞음"
@@ -1502,19 +1490,51 @@ canonRefs: ["story.js FIRE_LINES.bori 603","CANON ending2","TIMELINE","chronicle
 originalLine: "밤. 진짜 불꽃놀이. 보리가 명부를 덮고 지휘관 옆에 앉는다. 오늘 밤은 아무도 적지 않아도 된다."
 ```
 
-## D. 교차 검수 및 BR4 인계
+## D. 후반 대화 및 교차 검수 인계
 
-- 모루 소유 br_fox_pair_bori_01: 식사 장면의 상호 돌봄과 compact의 식사 약속 자연스러움 PASS. 다만 '모루 씨도 제가 돌봐야 할 사람이에요'는 환자화될 수 있으므로 총괄 최소 교정 후보 '모루 씨 것도 식겠어요. 같이 먹어요.' 원고 직접 변경 없음.
-- 모루 소유 br_fox_pair_bori_02: 손 휴식 권고, 모루의 반응, 단호한 호명 PASS. 실제 부상·피로 수치 추가 없음. 모루의 동의/전문성 존중 보존. 같은 휴식 사건을 보리 인연으로 반복하지 않음. 보리의 PLAZA_LINES.bori[3]은 별도 소유, 의학적 관심/모루의 동의 가드로 제안.
-- 이슬 소유 약초/명부: 이슬이 생활 지식·기억을, 보리는 관찰과 판단을 맡음. 실제 치료 효과 추가 금지. 이슬 원고 미작성/미검수, 향후 교차 검수 요청.
-- 보리 소유: br_bori_pair_puppy_01만 신규 집필. 짤랑 말투 및 소품 장면은 향후 짤랑 작가 교차 검수 요청. 3~5개 교류 목표는 위 소유·검수 참여 4개 합산, 중복 원고 없음.
-- 진행: dawn1_1 원문 '이 사람은… 이름만 적어 둬요.' 및 lore 완전형 보존; 메인 장면은 직접 수정 없음. 2회차 lastline, chief56, ending2 기존 보리 발화 및 순서 유지. 불꽃 원문 보존.
-- BR4: 기존 원문 보존(커피/물/호출/기본 외침/캠프3/불꽃), 교정(WIN/별3/패배 무손실·광장 인원 단정·캠프1 상대 답 무시·5성/SHOUT 절대 보장), 추가(발견/정착/확장 인연/생활/진행/육성/효과 조건 후보), 폐기 후보(중복 잔소리/반복 휴식/새 귀여운 취향). 실제 장면별 매핑은 위 블록. 기존 s/p/q/t·보상·기존 id 유지, 확장/compact/원문 선택 단일 표시. 원문 비교와 대체가 둘 다 표시되지 않도록 manifest. camp 답 자체와 big 변경 금지. 신규 다중 guard와 조건별 반응 API 필요 여부 엔진 검토. 효과 성공은 실제 gain 귀속 없으면 구현 HOLD. 시설 세부/현장 가드/소품 미구현 HOLD.
-- BR5/10/11: 신규 발견 스킵 및 복구 저장, L8 소유 1회, 카드 ack, 늦은 정착, s 선행 축적·need 잠김, 모닥불 q 순서/5·3점, PAIR 첫 매치, 경보 우선, 390×844에서 텍스트 및 스킵/재생, 2회차 및 ending2 늦은 해금, 실제 출격 대장/지원/의무병/시전·회복 성공 분리, 직접/자동/위임 참여 가드, 제품 회귀는 구현 SHA에서 검증.
+### 건강검진 — 공통 인연 연동 대화 후보 (독립 scene ID 추가 없음)
+| 조건 | 대사 |
+|---|---|
+| C1 중반 이후 실제 진행·정착 | 지휘관님도 나중에 제대로 건강검진 한번 받아 보세요. 제가 해 드릴게요! |
+| C2 진행 후반·정착 | 요즘 지휘관님이 너무 바쁘셔서 건강검진 한번 하기도 어렵네요. |
+| 인연4 실제 열람 이후 | 지휘관님, 오늘 검진하는 날인 거 잊지 않으셨죠? 헤헤. |
+| 인연5 및 인연4 실제 열람 이후 | 지휘관님 검진은 이제 저도 익숙해요. 어디가 약한지도 다 알거든요. |
+| 인연5 및 인연4 실제 열람 이후 | 저도 건강검진 받으라고요? 그럼 이번에도 지휘관님이 해 주시는 거예요? |
 
-## E. 자체 문서 검수
+후반 대사는 후보 풀의 대체 대사이며 일반 광장에 무조건 추가하지 않는다. 실제 열람 전 검진 경험 가정 금지. 단계별 강제 교체/검진 시스템·신규 점수 없음.
 
-- 블록별 상황→행동→반응→변화 점검: 발견/합류는 실제 구조 성공 수를 만들지 않음; bond1 발견의 즐거움, bond2 업무 밖의 손 그림자 놀이, bond3 관찰 판단 교정, bond4 과거 고백, bond5 지식 공유. 첫 독해로 사건/행동 이유 전달되는지 확인. bond4 길이는 핵심 인물의 과거 고백에 필요; bond5 8줄은 실제 행동의 변화 필요. 모든 장면의 이전 인연 완독 불필요.
-- 캐릭터 차별: 뭉치의 자기희생, 모루의 여유/힘/놀이형 친밀감, 쪽지의 기록 자체, 딸깍의 기계 연구와 구별. 변이체 관찰은 안전한 그림/기록, 환자보다 연구 우선 금지. 반복 커피 농담은 원문 한 줄만 유지.
-- 공개/실제 계약: 4/5/캠프3 게이트 유지; 진행 반응은 기존 seen 기반. 원정 회복·전멸·stomp·gate 예외 기록; 무손실/생환을 확정하는 일반 결과 제거. 원문 키 보존. 보리 미합류 방어 패배 화자는 BR4 교정 요청.
-- PASS(문서 자체): ID 중복 없음, 기존 BOND/CAMP 배열 위치/점수/게이트 유지, 타인 소유 장면 중복 집필 없음, 주요 이벤트와 기존 능력 연결, 변경 범위 1파일. 사용자 최종 문장 승인 및 총괄/타 작가 검수는 요청 상태. 전체 승인 원고 전 줄 대조·실제 실행 미실시; 제품 테스트/CI PASS를 주장하지 않음. 실제 신규 UI/trigger/시설 세부 및 gain 귀속은 구현 HOLD.
+### 타인 소유 교류 후보 (총괄/상대 작가 검토, 신규 ID/실제 장면 미등록)
+
+모루 식사 기존 장면을 살리고 손 근육 관찰은 폐기:
+- 모루: 보리 선생님, 오늘은 밥 두 공기예요.
+- 보리: 모루 씨는 하루에 얼마나 드시는 거예요?
+- 모루: 왜요? 많이 먹으면 안 돼요?
+- 보리: 아뇨! 그렇게 먹고도 근육으로 가는 게 너무 신기해서요.
+- 모루: ……밥 먹어요, 그냥.
+기존 br_fox_pair_bori_01/02 소유권 및 의료 휴식 장면 유지. 새 식사 후보는 중복 채택하지 않는다.
+
+이슬 교류 후보: 실제 두 NPC 정착·현장 가능, 안전한 소품만.
+- 이슬: 보리! 이상하게 생긴 거 찾았어!
+- 보리: 어머! 어디서 찾았어요?!
+- 이슬: 역시 보리한테 가져오길 잘했어!
+- 보리: 다음에는 저도 데려가 주세요!
+기존 약초/명부 공동 장면과 분리 또는 선택 채택.
+
+으뜸 교류 후보: C1 엔딩 정착 이후, 양쪽 NPC 현장 가능.
+- 보리: 으뜸 씨! 이 아이 관절 구조 좀 보세요. 너무 귀엽지 않아요?
+- 으뜸: 생체역학적으로 대단히 비효율적인 구조군.
+- 보리: 그쵸? 그런데도 잘 움직인다니까요!
+- 으뜸: ……흥미롭네. 자료 좀 줘 봐.
+정확한 말투·공동 연구 장면은 으뜸 작가/총괄 검수. C2 치료탄 연구는 기존 승인 앵커 이후. 신규 치료 효과/탄종/연구 시설 확정 없음.
+
+## E. 아트 인계
+
+인연마다 독립 CG 한 장 목표. 04 검진(근거리 POV, 은근한 홍조) → 03 생일선물(허물을 안고 기뻐함) → 01 귀여움 순위(탁자와 그림) → 05 노을 벤치 → 02 기록과 창가 순 권장. 모든 CG에 손 클로즈업을 강요하지 말고 핵심 행동과 얼굴·표정·거리감 중심. 손 그림자/손 근육 관찰은 신규 제작하지 않는다. 기본 제품 원화의 색·체형·복장 유지; 25세 성인 인상. 기존 제작물은 삭제하지 않고 재사용 판단은 아트 총괄 소유. 이전 BR3 인연2/3/4/5 이미지와 동일 ID를 무조건 연결하지 말고 장면 제목·내용·manifest를 교체 검증한다.
+
+## F. 변경 범위 및 검수
+
+- 기존 56개 ID 유지, 발견/정착/전투 소유 분리, 인연5편과 compact 재집필, 모닥불 3개 질문/선택지/보상 보존, 일상 17개 검토, 공동 장면 1개 재집필, 진행 반응 12개 정합, 전투/성장/불꽃 15개 검토. 기존 좋은 호출·지원·기본 스킬·3성·불꽃 문구 유지.
+- 기존 원문 필드는 이력이다. 폐기한 첫 대사, 손 그림자, 손 관찰, 인간 정체/사망을 앞당기는 구 BR3 내용을 실제 노출하지 않는다.
+- 총괄 요청: CANON, CHARACTERS, WRITING-GUIDE, BR4 scene manifest 및 context의 31세/첫 환자/인연 방향/정착과 소유 조건/국소 친밀감 예외/아트 보드 갱신. 해당 파일들은 이 독립 작가 PR에서 직접 수정하지 않는다. 기존 38 메인 ID의 C1 인간 정체 노출과 C1 엔딩 무전 분리는 월드 총괄 담당.
+- 실제 개인 인연 소유 조건 및 인연2~3 dawn1_1 가드의 구 저장 이행, 공통 인연 연동 대화/실제 열람 조건 구현은 HOLD. 35별 후보 미확정. 기존 제품 기술·수치·해시·저장·정산 불변.
+- 이 PR은 문서 납품이며 제품 적용·브라우저·전투 회귀 PASS가 아니다. 실제 에셋 생성 없음. 독립 검토 및 필수 CI 후 사용자 머지.
