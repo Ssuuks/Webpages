@@ -1,12 +1,62 @@
 # BR-A1 모루 원화 갤러리
 
+대표 전신·국밥 배식·인연 3에 **v02 후보**를 추가했다. v01과 v02는 아래에서 비교할 수 있다. 최종 디자인 채택은 사용자 검토 뒤 결정한다.
+
+제품 초상의 갈색 포니테일·주황 머리띠·탱크탑과 탄탄한 체형을 기준으로 삼았다. 전신과 배식에서 탱크탑이 보이게 하고, 훈련에서는 팔과 어깨가 과도하게 커 보이는 표현을 줄였다.
+
+[제품 원화](https://github.com/Ssuuks/Webpages/blob/b3b1663c646e4a67274eb259240c66c9033b2c7e/squad/assets/town/portraits.webp) · [장면 및 파일 정보](manifest.json) · [작업 대기열](queue.json)
+
+## v01과 v02 비교
+
+### 대표 전신
+
+기본 탱크탑이 드러나고 어깨·팔을 제품 초상에 가까운 체형으로 조정.
+
+| v01 | v02 후보 |
+| --- | --- |
+| ![v01 대표 전신](moru-fullbody-sol-v01.webp) | ![v02 대표 전신](moru-fullbody-sol-v02.webp) |
+| [PNG](originals/moru-fullbody-sol-v01.png) · [WebP](moru-fullbody-sol-v01.webp) | [PNG](originals/moru-fullbody-sol-v02.png) · [WebP](moru-fullbody-sol-v02.webp) · [생성 지시서](prompts/fullbody-v02.txt) |
+
+탱크탑과 허리 앞치마, 포니테일·주황 머리띠·뺨 붕대·붉은 글러브 확인. 팔과 어깨가 v01보다 가볍고 양쪽 부츠까지 보인다. 어깨 수건과 손목 붕대는 제품 초상에서 따라온 소품.
+
+### 국밥 한 그릇
+
+탱크탑 위에 앞치마를 착용하고 국밥 그릇과 손이 한 화면에 들어오게 조정.
+
+| v01 | v02 후보 |
+| --- | --- |
+| ![v01 국밥 한 그릇](moru-serving-sol-v01.webp) | ![v02 국밥 한 그릇](moru-serving-sol-v02.webp) |
+| [PNG](originals/moru-serving-sol-v01.png) · [WebP](moru-serving-sol-v01.webp) | [PNG](originals/moru-serving-sol-v02.png) · [WebP](moru-serving-sol-v02.webp) · [생성 지시서](prompts/serving-v02.txt) |
+
+민소매 탱크탑 위 앞치마가 보이고, 팔 실루엣과 국밥 그릇·손동작을 확인했다. 그릇 전체가 들어오며 포니테일 윗부분은 화면 가장자리에 닿는다.
+
+### 좋은 눈을 가졌네요
+
+격투가다운 체형을 유지하면서 팔의 부피와 근육 표현을 줄이고 연습 글러브를 내미는 동작으로 조정.
+
+| v01 | v02 후보 |
+| --- | --- |
+| ![v01 좋은 눈을 가졌네요](moru-bond-03-sol-v01.webp) | ![v02 좋은 눈을 가졌네요](moru-bond-03-sol-v02.webp) |
+| [PNG](originals/moru-bond-03-sol-v01.png) · [WebP](moru-bond-03-sol-v01.webp) | [PNG](originals/moru-bond-03-sol-v02.png) · [WebP](moru-bond-03-sol-v02.webp) · [생성 지시서](prompts/bond-03-v02.txt) |
+
+팔꿈치를 굽혀 글러브를 어깨 옆까지 내미는 자세와 차콜 탱크탑, 약간 웃는 표정을 확인했다. 어깨와 팔이 탄탄하게 보이면서 v01의 과장된 근육 분할과 잽 실루엣은 완화됐다.
+
+## 유지한 장면
+
+- **내 거예요** 수선한 곰 인형을 당당하게 보여 주는 손동작과 미소가 강인한 외형과 대비된다. 생활용 겉셔츠를 유지했다.
+- **마지막 경기** 밤에 글러브를 손질하며 고백하는 장면의 옷과 자세가 감정을 전달한다.
+- **오늘은 나랑 놀아요** 편한 반소매 차림, 장난기 있는 미소, 벗어 둔 글러브가 훈련 뒤의 여유를 보여 준다.
+
+## v01 제작분 및 기존 포즈
+
+
 신규 후보 6장과 기존 포즈 2건. 공개 조건은 [manifest](manifest.json), 생성 순서는 [작업 대기열](queue.json)을 따른다. 제품 적용은 총괄 검수 뒤 결정한다.
 
 모루의 [단독 대표 모티브](https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-base-v02.webp)는 #177 단독 초상이다. 제품 초상과 전투 도트의 갈색 포니테일·주황 머리띠·붉은 글러브를 기준으로 삼았다. 승인 원고의 외형 문구와 실제 그림이 다른 부분은 기존 그림의 헤어스타일을 따르고 앞치마는 직업 장면에 사용했다.
 
 [승인 모루 원고](https://github.com/Ssuuks/Webpages/blob/b3b1663c646e4a67274eb259240c66c9033b2c7e/squad/work/base-remaster/cast/fox.md) · [Google Drive 원화](https://drive.google.com/drive/folders/179r6Vh3VV-J4E_Tn7hFy9sJyOITK5wpC)
 
-## 신규 원화
+### v01 원화
 
 ### 대표 전신
 
@@ -70,7 +120,7 @@
 
 [원본 PNG](originals/moru-bond-05-sol-v01.png) · [WebP](moru-bond-05-sol-v01.webp) · [생성 지시서](prompts/bond-05.txt)
 
-## 재사용 포즈
+### 재사용 포즈
 
 ### 기존 권투 가드
 
@@ -88,7 +138,7 @@
 
 [기존 WebP](https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-bear-v01.webp) · [기존 공용 PNG](https://drive.google.com/file/d/12E0CM9CX20ebaqa6QEDqTMIjI3uTecTK/view?usp=drivesdk)
 
-## 제작 기록
+### v01 제작 기록
 
 호출 6회, 시트 오생성 0회, 완료 후 재생성 0회, 사용자 추가 개입 0회.
 호출마다 현재 장면 지시서와 고정 모티브 PNG 한 장을 명시했고, 검수와 파일 저장을 끝낸 후 다음 장면으로 진행했다. 생성 서비스 내부의 문맥 격리 여부는 확인할 수 없다.

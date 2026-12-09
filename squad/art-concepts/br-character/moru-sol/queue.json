@@ -34,5 +34,23 @@
     "status": "DONE",
     "attempts": 1,
     "prompt": "prompts/bond-05.txt"
+  },
+  {
+    "id": "fullbody-v02",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/fullbody-v02.txt"
+  },
+  {
+    "id": "serving-v02",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/serving-v02.txt"
+  },
+  {
+    "id": "bond-03-v02",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/bond-03-v02.txt"
   }
 ]
