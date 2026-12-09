@@ -1073,12 +1073,15 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     pairNext=clock+5;
     const candidates=agents.filter(a=>duties[a.mate]&&a.state==='act'&&a.at&&a.alpha>.9&&!visitors.has(a.mate));
     const pairs=[['bori','fox'],['bori','penguin'],['fox','penguin']];
-    const ids=pairs[Math.floor(R()*pairs.length)];
+    const available=pairs.filter(ids=>ids.every(id=>candidates.some(a=>a.mate===id)));
+    if(!available.length)return;
+    const ids=available[Math.floor(R()*available.length)];
     const actors=ids.map(id=>candidates.find(a=>a.mate===id));
     if(actors.some(a=>!a))return;
-    const keys=['talk1','talk2'];
-    const plans=actors.map((a,i)=>plan(a,keys[i]));
-    if(plans.some(p=>!p))return;
+    const slots=st.ti===1 ? [['talk1','talk2'],['talk3','talk4']] : [['talk1','talk2']];
+    let keys,plans;
+    for(const choice of slots){const ps=actors.map((a,i)=>plan(a,choice[i]));if(ps.every(Boolean)){keys=choice;plans=ps;break;}}
+    if(!plans)return;
     // Reserve both destinations synchronously before either actor advances.
     let travel=0;
     for(let i=0;i<2;i++){
@@ -1485,7 +1488,8 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     else if (best.lines) text = `${best.name}\n${best.lines[Math.floor(R() * best.lines.length)]}`;
     else { const pool = [...LINES.any, ...(LINES[TIER_ORDER[st.ti]] || []), ...(st.phase === 'night' ? LINES.night : [])]; text = pool[Math.floor(R() * pool.length)]; }
     bubble = { a: best, text, until: performance.now() / 1000 + 3 };
-    if (best.state === 'walk') { best.state = 'act'; best.stn = { pose: 'idle', t: [3, 3], face: 'down' }; best.t = 3; best.face = 'down'; }
+    if (best.pair) releasePair();
+    if (best.state === 'walk') { idle(best); best.face = 'down'; }
     else best.t = Math.max(best.t, 3);
     kick();
   });
