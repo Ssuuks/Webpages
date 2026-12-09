@@ -1,0 +1,38 @@
+[
+  {
+    "id": "fullbody",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/fullbody.txt"
+  },
+  {
+    "id": "serving",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/serving.txt"
+  },
+  {
+    "id": "bond-03",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/bond-03.txt"
+  },
+  {
+    "id": "bond-02",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/bond-02.txt"
+  },
+  {
+    "id": "bond-04",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/bond-04.txt"
+  },
+  {
+    "id": "bond-05",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/bond-05.txt"
+  }
+]
