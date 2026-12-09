@@ -2,7 +2,10 @@
 
 기준: main a7e35a1c195c5692a44bfc2aac5ef4777121a51c, #148 머지 후 #144 통합 트리. BR2 문서 PR 승인 전에는 후보, 승인 후 BR3 집필 기준. 기존 lore와 제품 계약은 변경하지 않는다. 원문에 없는 내용은 집필 방향(제안)이며 새로운 세계관 사실이 아니다.
 
-## BR3 다음 집필 대상 — 방울 (2026-12-09)
+## #157 인수 상태 — 방울 집필 완료
+사용자 승인 cast/penguin.md(merge 483df977, head 2862f70b, 56블록)가 최신 방향. 아래 시작 지시는 이력 보존용, 재집필 금지. BR4에서 뭉치 pair 선별, 나비/쪽지 교차 검수, 인연2 초기 시설/나비 조건·실제 전투 결과 가드 및 확장 표시만 검토.
+
+## BR3 이전 집필 지시 (2026-12-09, 이력)
 #150·153·155 승인 원고와 WRITING-GUIDE의 차별성 중간 검수를 읽고 방울 한 명만 착수. 기존 명랑함/수다/귀 밝음과 사흘 무응답 경험 유지, 뭉치의 장난·책임감, 모루의 승부·놀이, 보리의 연구 집착과 구별할 관계/일상 매력을 연구한다. 실제 HEROES.penguin 좌표 수신(사거리 1.15~1.3), 포격 요청(CD16, dur1.5, delay1, 6발, r2.4), PETS.penguin 멀리 쏘기(p7~35%, 해당 일제 사격 사거리1.5배) 및 core 실제 모드/효과/참여/예외 확인. townworld radio/board/talk2, ending1 이전 휴대 무전기; 실제 타워 조건 확인. 나비 별30 비고정 합류, deulkkak 이전 나비 과거 제한. 기존 bond2의 나비·무전탑 전제 교정 후보 필수. 뭉치 소유 pair 2개 교차 검수, 방울 소유 나비·쪽지 공동 장면 작성. 웹 사례 연구 및 실제 장면/대사 사용자 검토 후 집필, 기존 경량 서사 보존. 아래 기존 '연구 반복 금지'는 공통 세계관 연구를 뜻하며 개인 매력 연구는 필수.
 
 ## 인물 잠금
@@ -15,7 +18,7 @@
 - 교차 책임: nabi와 담요/좌표, cat 점심 메모 교류는 penguin 소유; mungchi 음량 시험은 mungchi 소유.
 - 기존 키트/후일담/게이트: 좌표 수신·포격 요청/멀리 쏘기. ending1 무전탑 개통 기존 담당; FIRE_LINES 무전기를 끄고 쉼. bond2 기존 나비/무전탑 언급 조건 보강 필수.
 
-## 시작 프롬프트 (전체 복사 가능)
+## 이전 시작 프롬프트 (이력 보존 — 실행하지 않음)
 너는 숫자부대 돌격 BR3 방울 전담 작가다. GitHub Ssuuks/Webpages에서 BR2 공통 정본 PR의 사용자 머지를 확인하고 동일 승인 SHA의 AGENTS.md, squad/work/BASE-REMASTER.md, squad/work/base-remaster/{CANON,TIMELINE,RELATIONSHIPS,WRITING-GUIDE}.md 및 context/penguin.md를 읽어라. 최신 main이 해당 승인본을 포함하는지도 확인하라. squad/lore/CHARACTERS.md의 방울 항목, SCENARIO, WORLD, STORY와 assets/story.js의 join_penguin, MATE_LINES, BOND_LINES, PLAZA_LINES, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES, FIRE_LINES 및 roster/mates/bond/chronicle의 해당 계약을 확인하고 집필한다. 승인본과 현재 main의 차이가 핵심 설정에 영향을 주면 총괄에게 기록하라.
 
 담당: 방울(penguin), 24세, 공격, 눈보라 기지 막내 통신병. 합류 L14 클리어(maxL>14). 명랑한 해요체+무전어, 오버/수신 양호, 지휘관님. 말 많고 귀 밝음. 혼자 통신실에서 사흘 대답 없는 무전을 들음(경량 그늘). 응답 확인 습관→침묵도 안심하고 받아들임. 나비의 개인 대기 응답 deulkkak 전 금지; 자기 사흘은 join 후 인연4/캠프3. ending1 전 무전탑 개통 가정 금지. 통신실 무전기 불과 실제 응답으로 발견/합류; 수신 확인 후 마을 통신 역할. 나비가 없으면 이름/언니 직접 상호작용 없이 완결. 휴대 무전기를 사용. nabi와 담요/좌표, cat 점심 메모 교류는 penguin 소유; mungchi 음량 시험은 mungchi 소유. 좌표 수신·포격 요청/멀리 쏘기. ending1 무전탑 개통 기존 담당; FIRE_LINES 무전기를 끄고 쉼. bond2 기존 나비/무전탑 언급 조건 보강 필수.
