@@ -6,7 +6,7 @@
     175,
     176
   ],
-  "status": "candidate-partial; nine base portrait crops and six core-trio full-body action crops supplied; no product integration",
+  "status": "candidate-partial; nine base portrait crops and eight full-body action crops across four characters supplied; no product integration",
   "references": [
     {
       "path": "squad/assets/town/portraits.webp",
@@ -565,6 +565,89 @@
       "blob_sha": "dff8d85e1122d6064ead30f15b7011ca8b44e2f0",
       "product_applied": false,
       "review": "지정석·휴식 참고. 옆자리 가리키는 동작은 미제작; 배경과 소품이 일체형이라 투명 스프라이트 아님."
+    },
+    {
+      "id": "br_a1_fox_guard_v01",
+      "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+      "character": "fox",
+      "purpose": "전신 행동·표정 및 A2 캐릭터 외형 참고 후보",
+      "related_scenes": [
+        "br_fox_sortie"
+      ],
+      "scene_mapping_status": "참고만; 실제 장면 적용 별도 검수",
+      "candidate_scene_conditions": [
+        {
+          "id": "br_fox_sortie",
+          "condition": "joined(fox) AND 실제 모루 대장 편성 출격 전"
+        }
+      ],
+      "expression_pose": "자신감 있는 미소·양손 권투 가드·전신",
+      "props": "붉은 글러브·주황 머리띠·수건",
+      "appearance_reference": "기존 초상 갈색 묶은 머리·주황 머리띠·근육·빨간 글러브",
+      "source_cast": "squad/work/base-remaster/cast/fox.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "source_sheet": "squad/art-concepts/br-character/fox-poses-v01.webp",
+      "crop_px": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "original_status": "PNG in private Drive BR-A1/fox-poses-v01.png; GitHub converted WebP only",
+      "conversion_status": "WebP RGB Q90; 불투명 단색 배경; 768×1024",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "bytes": 85544,
+      "sha256": "24d3947054525d4d7d0e77ccfd407da09591269fbbea149bffb8093f91c6c9b6",
+      "blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
+      "product_applied": false,
+      "review": "권투 자세 후보; 원고와 기존 초상 의상 차이, 하의/신발/목걸이 세부 검수 필요. 능력 효과나 제품 동작 확정 아님."
+    },
+    {
+      "id": "br_a1_fox_bear_v01",
+      "path": "squad/art-concepts/br-character/fox-bear-v01.webp",
+      "character": "fox",
+      "purpose": "전신 행동·표정 및 A2 캐릭터 외형 참고 후보",
+      "related_scenes": [
+        "br_fox_bond_02",
+        "br_fox_daily_10"
+      ],
+      "scene_mapping_status": "참고만; 실제 장면 적용 별도 검수",
+      "candidate_scene_conditions": [
+        {
+          "id": "br_fox_bond_02",
+          "condition": "joined(fox) AND syncBond next=2 AND p>=10; 확장 현장 컷은 안전·현장 가능시에만"
+        },
+        {
+          "id": "br_fox_daily_10",
+          "condition": "joined(fox) AND 실제 방문/현장 가능·비경보"
+        }
+      ],
+      "expression_pose": "상자에 앉아 작은 곰 인형을 끌어안고 웃는 전신",
+      "props": "작은 곰 인형·붉은 글러브·수건·솥",
+      "appearance_reference": "기존 초상 갈색 묶은 머리·주황 머리띠·근육·빨간 글러브",
+      "source_cast": "squad/work/base-remaster/cast/fox.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "source_sheet": "squad/art-concepts/br-character/fox-poses-v01.webp",
+      "crop_px": [
+        768,
+        0,
+        1536,
+        1024
+      ],
+      "original_status": "PNG in private Drive BR-A1/fox-poses-v01.png; GitHub converted WebP only",
+      "conversion_status": "WebP RGB Q90; 불투명 단색 배경; 768×1024",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "bytes": 114132,
+      "sha256": "de807b10d969b81c74e02adff55d3b2d30d403f2a92646657c6c0eae47df73d5",
+      "blob_sha": "065b6249d6699a341eabceddbbd9e7e571f14cc7",
+      "product_applied": false,
+      "review": "인연2의 당당한 인형 취향과 생활 레퍼런스. 실제 수선·삐뚤어진 귀 지문과 다른 행동이므로 장면 완성본 아님. 인연2 조건 및 일상 소품/현장 가드 유지. 배경/상자 포함."
     }
   ],
   "remaining": [],
@@ -577,11 +660,12 @@
     "Google Drive 원본 PNG 2장 및 변환본 저장 완료. 변환 WebP 11개 GitHub blob SHA 로컬 바이트와 일치. 원본 PNG는 GitHub 미등록.",
     "원본 시트와 기존 v01 3인 시트 보존. 기존 SD 및 전투 변경 없음.",
     "추가 전신/포즈 생성안 7e65a7be는 기존 외형·직업을 바꾼 오생성으로 폐기, GitHub/Drive 납품 대상 아님.",
-    "core-trio 6컷+1시트 WebP의 Git blob SHA 7/7 로컬과 일치. 원본 PNG는 Drive 보존. 추가 모루/방울/쪽지 시도 두 장 c8405f4e, 0556abe2는 인포그래픽 오생성으로 제외. 그림에 표시된 가짜 완료 수치/대사는 제품 사실이 아님."
+    "core-trio 6컷+1시트 WebP의 Git blob SHA 7/7 로컬과 일치. 원본 PNG는 Drive 보존. 추가 모루/방울/쪽지 시도 두 장 c8405f4e, 0556abe2는 인포그래픽 오생성으로 제외. 그림에 표시된 가짜 완료 수치/대사는 제품 사실이 아님.",
+    "모루 전신 2컷+1시트 WebP Git blob SHA 3/3 로컬 일치. 원본 PNG Drive 저장. 방울 2회 및 쪽지 1회 생성 시도 b5bb1469, 803180b4, 7ce0322e 는 외형/역할·형식 불일치로 폐기, 등록 없음."
   ],
   "pending": [
-    "나머지 6인 전신/직업·일상 자세; 핵심 3인 추가 정밀 표정과 복장",
-    "전 인물 독립 고해상도 투명 전신, 표정·소품 분리본",
+    "나머지 5인(방울·쪽지·이슬·영차·짤랑) 전신/직업·일상 자세",
+    "전 인물 독립 고해상도 투명 전신, 추가 감정별 표정·인연 복장·소품 분리본",
     "연령·의상·소품·장면별 정확한 자세 최종 사용자 승인",
     "제품 적용 및 독립 검증"
   ],
@@ -624,6 +708,20 @@
       "original_status": "PNG original in private Drive BR-A1/core-trio-poses-v01.png; GitHub converted WebP only",
       "generation": "76e057b6-d0ca-4680-b18a-e761d21d0a69",
       "status": "three-character six-pose candidate sheet; not approved"
+    },
+    {
+      "path": "squad/art-concepts/br-character/fox-poses-v01.webp",
+      "blob_sha": "113785741466e52c50c876087ed1858676be3922",
+      "sha256": "37b8e50929f987124a3006916527664236314aab0ff1ac4547b3d67bc79b6ae4",
+      "original_px": [
+        1536,
+        1024
+      ],
+      "original_sha256": "5cb4decea77dd60decac460f4fad1df0f111e3b1990c0465ed71914fb4bdb987",
+      "original_status": "PNG in private Drive BR-A1/fox-poses-v01.png; GitHub converted WebP only",
+      "generation": "65bcfcf6-90b2-4701-a243-9b4f25cb8544",
+      "status": "two full-body poses, candidate only",
+      "bytes": 197026
     }
   ]
 }
