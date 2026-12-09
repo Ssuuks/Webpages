@@ -42,6 +42,7 @@ function playedSave({ maxL, plays, stars }) {
   const save = defaults();
   save.maxL = maxL; save.cur = maxL; save.plays = plays; save.stars = stars;
   joinByProgress(save);
+  save.acquisitions = []; // historical already-owned fixture; BR5 new ownership tested separately
   syncRaid(save);
   save.seenHeroes = heroesEarned(save.maxL, totalStars(save));
   save.story.seen = SCENES.filter((sc) => sceneReached(save, sc.when)).map((sc) => sc.id);
