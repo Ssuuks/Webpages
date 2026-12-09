@@ -1,0 +1,1453 @@
+# BR3 쪽지(cat) — 독립 시나리오 원고
+
+기준 main `16c2888f3e127d54855474d12fb6a5109745b715` (#163 출시 종결 포함, #161·#162 머지 확인). 서사 조사 기준 `fcd80044`. 사용자 2026-12-09 승인: 완벽주의 전술 참모, 놀이도 일처럼 열심히 하는 진지한 코미디, 회의체 자체를 기획하는 부조리, 살짝 허당, 인연4 배경 자체 설명. 함정 해체 및 시설 강화는 별도 엔진 변경 요청으로 분리. 본 PR은 cast/cat.md 한 파일만; 구현 HOLD.
+
+## A. 캐릭터·연기
+32세 성인 여성, 본사 기획팀 대리, 운영, L23. 단정한 회색 단발/동그란 안경/귀의 연필/메모가 붙은 서류철. 해요체·하십시오체, 지휘관에게 깍듯하되 의견을 숨기지 않는다. 핵심은 **무엇이든 제대로 해내고 싶어 하는 사람**. 계획이 맞으면 활짝 기뻐하고, 놀 때도 진지하며, 자기 계획이 너무 당연한 한 가지를 빠뜨리면 멋쩍어한다. 회의주의는 냉소가 아니라 회의(會議)를 즐기는 부조리: 회의를 위한 회의를 기획하되 실전에서는 불필요한 절차를 줄이고 제때 결정한다. 업무 외 취향은 종이비행기·색종이·소풍·작은 행사. 허당은 저위험 놀이에 한정, 인명/전투 전문성 훼손 금지. 지나친 직장 용어 반복 금지. 독립적인 판단과 우정: 지휘관의 승인 대상이 아니라 공동 기획자로 관계 변화. 과거는 허위 경위서 한 줄뿐, 새로운 비극 금지.
+
+### 연구 근거 (2026-12-09 확인)
+| 참고 | 확인 사실/팬덤 근거 | 채택 / 배제 |
+|---|---|---|
+| 유우카(블루 아카이브) | [공식 라이선스 상품사 발표](https://prtimes.jp/main/html/rd/p/000000987.000042572.html) 회계 담당; [게임8](https://game8.jp/blue-archive/643737) 체육대회 승부욕; [팬 창작 게시물](https://www.reddit.com/r/BlueArchive/comments/1ezcixy) 노아와 놀림·반응 | 능숙함과 사적 승부욕/정색; 학생/연애/소비 통제 배제 |
+| 리자 호크아이 | [영화 공식 캐릭터](https://wwws.warnerbros.co.jp/hagarenmovie/character/); [네토라보 2024 50대 남성 투표](https://nlab.itmedia.co.jp/research/articles/3058666/) 1위, 해당 표본에 한함 | 상관에게도 이의를 제기하는 강단; 전쟁 죄책감 확대/저격/연애 배제 |
+| 고바야시 | [방송사 소개](https://www.asahi.co.jp/anime/maidragon/index.html) 성인 직장인과 비일상 생활; [출판사 작품 소개](https://www.futabasha.co.jp/maidragon/introduction/) 메이드 취향 및 관계 | 직업 외 즐거움, 현실적 반응; 음주/메이드 집착 복제 금지 |
+| 크로마티 고교 사천왕 | [망가피디아 작품 소개](https://mangapedia.com/%E9%AD%81%21%21%EF%BC%81%E3%82%AF%E3%83%AD%E3%83%9E%E3%83%86%E3%82%A3%E9%AB%98%E6%A0%A1-dol33ewo3) 오인 사천왕의 진지한 회의; [honto 독자 리뷰](https://honto.jp/ebook/pd-review_0629947645_192.html) 회의 개그 회상 | 사소한 목적과 과도한 진지함의 대비, 회의체 기획; 기존 에피소드·대사·외형 복제 금지 |
+팬 해석은 개별 사례, 투표는 특정 표본, 캐릭터 인기의 인과 입증 아님. 공식 설정과 2차 기사·팬 창작을 구분. 이전 제안의 기타 레퍼런스는 이번 원고의 근거로 채택하지 않음.
+
+### 기존 캐릭터 차별성
+뭉치의 자기희생 대신 조율과 공동 성취, 모루의 신체적 강함/인형 대신 계획·놀이의 과도한 성실함, 보리의 가설·발견 대신 실행과 결과, 방울의 사교성 대신 환경 조성, 나비의 무심함 대신 능동적 준비와 진지함. 영차는 현장 숙련, 쪽지는 운용 계획. 이슬의 차/휴식은 이슬 소유. 뭉치식 트라우마 극복 또는 인연 전 단계 휴식 설교 금지.
+
+## B. 실제 능력 및 변경 요청 분리
+- roster.js HEROES.cat paper [0.2,0.35] Lv1~5, heroEff 이후 점감: Lv3 27.5%, Lv7 40.4%, Lv9 43.856%. core kitLoss는 cause gate이면 감소(음수 add 포함, 보스/길의 함정/좀비 피해 일반 감소 아님). cutK 분수 누적 반영. 원정 공명 heroV의 cut 상한 0.9. 
+- 일정 당기기 기본 cd16/dur0.5, pullGate는 미통과 row 중 q.z+1 초과 가장 가까운 줄의 add 칸만 cap까지(음수 칸 포함, cap이 양수면 뒤집음), mul/div/unit 제외. kitWants 자동은 보스 제외, 거리 6~32m, add의 cap-v>=3. 3성 첫 충전 50%, 5성 cd 배율 0.85 등 기존 공통 계약 유지. 수동 허용과 자동 조건 구분; 결과 이벤트 paper가 실제 증가를 항상 뜻하지 않음.
+- PETS.cat wide p6~30% 내부 Lv1~10 선형, 동료 성은 Lv2s 환산: 1~5성 8.7/14.0/19.3/24.7/30%. 실제 일제 사격별 확률 판정, 추가 탄환 양옆, 기존 중앙 밀도 유지, 폭 1.5배; 평균 모드는 기대값 피해 보정, 항상 화력 1.5배 아님. 원정 공명 별도 적용.
+- 캠페인/원정에는 대장/지원 개별 편성; 원정만 공명. newRaid는 덱 대장 Lv3 고정, 지원을 전달하지 않음. initRaidFront에서 rows=[]; 고정 방어전 쪽지 게이트 효과 없음. legacy diagnostic/복구는 별도 경로, 고정 방어와 혼동 금지.
+- townworld MATES.cat board:4/board2:3/steps:1, read/read/speech, 3~6/3~6/5~9초. 세 station 자체 from/need 없음; stationsFor는 tier/locked 확인, pick 점유·직전 자리 제외 및 가중치 적용, 방문 이벤트 중 일반 NPC 제외. 신규 연출은 안전 위치, 기존 초상/지문 우선. 사무실·회의장 신규 시설 전제 금지.
+- joined L23 maxL>23; joinByProgress Lv1/1성. BOND.need [0,10,30,60,100], 공개 s/점수 별개, need dawn1_3 유지. CAMP q/두 답/big/점수/주기 불변. WIN s>=4는 무손실 아님. 실제 게임/CI는 이번 문서 작업에서 실행하지 않음.
+
+### 사용자 요청 — 참모 능력 강화 (별도 엔진 설계 HOLD, 현행 아님)
+현행 고정 방어에서 고유 능력 공백 확인. 기본 제안: 일반·원정 일정 당기기에 해체 가능한 전방 함정 1~2개 제거 후보(우선순위·대상 타입·거리·재현성·난수·이벤트는 엔진 정의). 이슬은 이미 발생한 손실/길의 위험 대응, 쪽지는 사전 제거. 기존 보상 상자·벽·보스·필수 학습 장애물 제거 금지; 겹침/중복 처리 검증. 고정 방어전 대장 cat 전용으로 시설 운용 효율 상시 +15%, 액티브 4초 +30%, 기본 cd16 검토 후보. 현재 숫자는 미승인/미측정; 중첩·시설별 효과·파손된 시설 제외·상한·0시설 때의 처리·자동 발동·UI·기존 legacy/복구 영향 명세 필요. 지원 wide 유지, 지원 슬롯 없는 방어전에서 발동 주장 금지. 영구 강화/가격·재화 할인/자동·위임 확률 변경은 현 제안 제외. DR 기준 수비대 70~85%, 30~45초 및 성장 승률 허용의 기존 결정 유지; 기존 기준 및 cat 편성/비편성 비교, no-cat 해시·저장·경제 무변경 검증. 능력 승인·구현·테스트는 총괄/엔진 별도 PR. 본 원고는 미구현 효과를 단정하지 않음.
+
+## C. 장면 원고
+기존 표시 계약 유지. 모든 신규 컷/소품/장면별 조건은 구현 후보; 미지원 시 기존 원문 또는 compactFallback. 지휘관은 새 대사 없음. 인연은 우정·신뢰. sceneID는 제안 ID이며 기존 저장 ID를 새로 매핑하지 않음.
+
+### br_cat_discover — 발견 — 아직 마감 전입니다
+
+```yaml
+sceneID: "br_cat_discover"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 L23 card 전 후보; 미노출 시 join_cat에 발견 지문 통합"
+event: "discover"
+condition: "cycle=1 AND L=23 AND NOT joined(cat) AND 실제 출격 전"
+requiredJoins: []
+requiredSeen: []
+cycleLStars: "1회차 L23 출격 전; 발견 컷 미구현"
+location: "무너진 도시 본사 사무실"
+cast: ["narr","cat"]
+purpose: "발견 — 아직 마감 전입니다"
+conflictActionDecision: ["반복 업무","폐허 확인","현실을 인식하고 자리에서 일어남"]
+lines: [{"who":"narr","text":"무너진 본사 사무실. 책상 위에 날짜가 지난 서류가 쌓여 있다."},{"who":"cat","text":"안녕하십니까. 방문 목적이 어떻게 되십니까?"},{"who":"narr","text":"지휘관이 밖의 무너진 건물을 가리킨다. 쪽지가 서류와 창밖을 번갈아 본다."},{"who":"cat","text":"……잠시만요. 제가 여기서 뭘 하고 있었죠?"},{"who":"narr","text":"쪽지가 책상에서 일어나 문 쪽으로 향한다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 17
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "발견 전 컷이 불가능하거나 이미 소유한 저장은 join_cat 지문으로만 회상; 출격 지연/별도 전투 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### join_cat — 합류 — 제가 하고 싶은 일
+
+```yaml
+sceneID: "join_cat"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "SCENES.join_cat 기존 when.join 유지"
+event: "join_cat"
+condition: "기존 joinByProgress로 소유; 결과 뒤 dueScenes; maxL>23"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "본사 사무실"
+cast: ["narr","cat"]
+purpose: "합류 — 제가 하고 싶은 일"
+conflictActionDecision: ["업무 반복에서 현실로","부대의 행동을 확인","자발적으로 합류"]
+lines: [{"who":"narr","text":"본사 사무실. 먼지 쌓인 책상 사이에서 누가 서류를 정리하고 있다."},{"who":"cat","text":"안녕하세요. 오늘이 며칠인지… 마감이… 아, 회사가 없구나. 와."},{"who":"narr","text":"쪽지가 서류철을 닫고 돌아가는 숫자부대를 바라본다."},{"who":"cat","text":"저도 같이 가겠습니다. 사람들이 힘을 합쳐서 일을 해내는 건 제가 잘해요."},{"who":"cat","text":"이번에는 제가 하고 싶은 일을 찾아보고 싶습니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 19
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설·동료·현장 조건 불충족 시 생략 또는 기존 중립 원문. 늦은 해금 시 현재형 또는 명시적 회상. 신규 저장/점수 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "안녕하세요. 오늘이 며칠인지… 마감이… 아, 회사가 없구나. 와."
+compactFallback: "아, 회사가 없구나. 와. 저도 같이 가겠습니다. 제가 잘하는 일이 있어요."
+```
+
+### br_cat_settle — 정착 — 회의는 짧게
+
+```yaml
+sceneID: "br_cat_settle"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 획득 후 정착 큐 후보"
+event: "settle"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND join_cat seen"
+requiredJoins: ["cat"]
+requiredSeen: ["join_cat"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["narr","cat"]
+purpose: "정착 — 회의는 짧게"
+conflictActionDecision: ["생활 불편 관찰","즉시 개선","회의를 할 기회가 사라져 아쉬움"]
+lines: [{"who":"narr","text":"쪽지가 마을 게시판 앞에서 주민들이 서로 다른 시간에 식사를 찾는 모습을 본다."},{"who":"cat","text":"식사 시간을 한눈에 볼 수 있게 해 둘게요."},{"who":"narr","text":"종이 한 장을 붙인다. 보기 쉽게 시간과 장소를 나눈다."},{"who":"cat","text":"자, 이제 회의만 하면 됩니다."},{"who":"narr","text":"지휘관이 이미 완성된 게시물을 가리킨다."},{"who":"cat","text":"…아, 필요 없네요. 조금 아쉽습니다."}]
+cue: "일 잘하는 모습 먼저; 마지막 작은 아쉬움. 게시물은 지문용."
+estimatedReadingSeconds: 18
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설·동료·현장 조건 불충족 시 생략 또는 기존 중립 원문. 늦은 해금 시 현재형 또는 명시적 회상. 신규 저장/점수 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_bond_01 — 완벽한 배식
+
+```yaml
+sceneID: "br_cat_bond_01"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "BOND_LINES.cat[0] 기존 위치; p=0/s=1; 확장 또는 compact 하나만"
+event: "bond_01"
+condition: "joined(cat) AND 기존 syncBond 순서 p>=0"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["narr","cat"]
+purpose: "완벽한 배식"
+conflictActionDecision: ["정확한 배분","본인 몫 누락","지휘관의 배려를 받아 함께 먹음"]
+lines: [{"who":"narr","text":"쪽지가 주민들에게 간식을 나눠 주고, 지휘관이 마지막 접시를 건넨다."},{"who":"cat","text":"정확합니다! 하나도 남지 않았어요!"},{"who":"narr","text":"지휘관이 쪽지 앞의 빈 접시를 가리킨다."},{"who":"cat","text":"……저를 인원수에 넣지 않았군요."},{"who":"narr","text":"지휘관이 자신의 간식을 반으로 나눈다."},{"who":"cat","text":"감사합니다. 다음엔 제 몫도 넣을게요. 같이 먹어요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 17
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "이전 인연 사건 열람 불필요. 늦은 해금·폐장 뒤에도 회상 또는 현재형 광장 장면. 보상/일정/행사 시스템/서명 UI 신규 없음. 소품 미구현이면 지문과 compact 사용."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "안녕하십니까. 오늘부터 지휘관님 일정 관리를 맡겠습니다. …제가 하고 싶어서요."
+compactFallback: "계획대로 됐어요! …제 몫을 빼먹었군요. 같이 먹어도 될까요?"
+```
+
+### br_cat_bond_02 — 종이비행기 대회
+
+```yaml
+sceneID: "br_cat_bond_02"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "BOND_LINES.cat[1] 기존 위치; p=10/s=2; 확장 또는 compact 하나만"
+event: "bond_02"
+condition: "joined(cat) AND 기존 syncBond 순서 p>=10"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["narr","cat"]
+purpose: "종이비행기 대회"
+conflictActionDecision: ["함께 놀이","패배에 진지하게 재도전","승리의 기쁨을 감추지 못하고 다음 놀이를 청함"]
+lines: [{"who":"narr","text":"쪽지가 종이비행기를 접어 보여 준다. 지휘관이 날린 비행기가 더 멀리 간다."},{"who":"cat","text":"잠깐만요. 한 번 더요."},{"who":"narr","text":"다음날, 쪽지가 날개를 바꾼 종이비행기를 들고 찾아온다."},{"who":"cat","text":"오늘은 이길 자신 있습니다."},{"who":"narr","text":"이번에는 쪽지의 비행기가 조금 더 멀리 날아간다."},{"who":"cat","text":"이겼다!"},{"who":"narr","text":"쪽지가 양 주먹을 쥐었다가 자세를 고친다."},{"who":"cat","text":"내일도 하실 거죠?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 19
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "이전 인연 사건 열람 불필요. 늦은 해금·폐장 뒤에도 회상 또는 현재형 광장 장면. 보상/일정/행사 시스템/서명 UI 신규 없음. 소품 미구현이면 지문과 compact 사용."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "본부 서류함 정리, 같이 하시겠습니까? 「버릴 것」 칸이 비어 있어서 좋네요."
+compactFallback: "오늘은 제가 이겼어요! …내일도 하실 거죠?"
+```
+
+### br_cat_bond_03 — 소풍 계획서
+
+```yaml
+sceneID: "br_cat_bond_03"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "BOND_LINES.cat[2] 기존 위치; p=30/s=3; 확장 또는 compact 하나만"
+event: "bond_03"
+condition: "joined(cat) AND 기존 syncBond 순서 p>=30"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["narr","cat"]
+purpose: "소풍 계획서"
+conflictActionDecision: ["예상치 못한 바람","함께 쫓다가 새로운 장소 발견","스스로 일정을 바꾸고 즐거움을 공유"]
+lines: [{"who":"narr","text":"쪽지가 준비한 소풍 도중 바람에 일정표가 날아간다."},{"who":"cat","text":"안 돼요! 오후 일정이 전부 적혀 있는데!"},{"who":"narr","text":"둘이 종이를 쫓다가 꽃이 핀 안전한 마을 가장자리에 닿는다."},{"who":"cat","text":"이런 데가 있었나요?"},{"who":"narr","text":"쪽지가 종이를 주워 주머니에 넣는다."},{"who":"cat","text":"일정 변경입니다. 여기서 점심 먹어요."},{"who":"cat","text":"제가 만든 계획인데, 제가 바꿔도 되잖아요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 18
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "이전 인연 사건 열람 불필요. 늦은 해금·폐장 뒤에도 회상 또는 현재형 광장 장면. 보상/일정/행사 시스템/서명 UI 신규 없음. 소품 미구현이면 지문과 compact 사용."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "트럭 위에서는 메모를 못 합니다. 흔들려서요. 그래서 그냥 지휘관님 옆에서 쉽니다."
+compactFallback: "일정 변경입니다. 여기서 점심 먹어요. 제가 만든 계획이니까요."
+```
+
+### br_cat_bond_04 — 그 보고서를 쓴 사람
+
+```yaml
+sceneID: "br_cat_bond_04"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "BOND_LINES.cat[3] 기존 위치; p=60/s=4; 확장 또는 compact 하나만"
+event: "bond_04"
+condition: "joined(cat) AND 기존 syncBond 순서 p>=60 AND isSeen(dawn1_3)"
+requiredJoins: ["cat"]
+requiredSeen: ["dawn1_3"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["narr","cat"]
+purpose: "그 보고서를 쓴 사람"
+conflictActionDecision: ["사고 경위와 직무를 자체 설명","허위 문구의 작성 책임 인정","상호 이의를 허용하는 동료 관계"]
+lines: [{"who":"narr","text":"쪽지가 종이에 경위서의 한 문장을 다시 적는다."},{"who":"cat","text":"놀이공원에서 사고가 난 날, 저는 본사 기획팀에 있었습니다."},{"who":"cat","text":"상부에서 단순 정전으로 보고하라고 했어요. 돌아오지 못한 사람도 있었는데요."},{"who":"cat","text":"경위서의 ‘사상자 없음’. 이 문장을 제가 쳤습니다."},{"who":"cat","text":"그때는 결재받은 대로 쓰면 제 책임이 아니라고 생각했어요."},{"who":"narr","text":"쪽지가 종이를 뒤집는다."},{"who":"cat","text":"지휘관님. 앞으로 제가 틀렸을 때는 꼭 틀렸다고 해 주세요."},{"who":"cat","text":"저도 지휘관님이 틀렸을 때 그렇게 하겠습니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 26
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "이전 인연 사건 열람 불필요. 늦은 해금·폐장 뒤에도 회상 또는 현재형 광장 장면. 보상/일정/행사 시스템/서명 UI 신규 없음. 사본을 실제 획득했다고 전제하지 않고 현장에서 문장을 다시 씀; tape5 인과 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "경위서의 「사상자 없음」, 제가 쳤습니다. 지금은 그 칸을 고쳐 쓰고 싶습니다."
+compactFallback: "놀이공원 사고 때 ‘사상자 없음’을 제가 썼습니다. 앞으로는 서로 틀린 건 틀렸다고 해요."
+```
+
+### br_cat_bond_05 — 공동 기획자
+
+```yaml
+sceneID: "br_cat_bond_05"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "BOND_LINES.cat[4] 기존 위치; p=100/s=5; 확장 또는 compact 하나만"
+event: "bond_05"
+condition: "joined(cat) AND 기존 syncBond 순서 p>=100 AND isSeen(dawn1_3)"
+requiredJoins: ["cat"]
+requiredSeen: ["dawn1_3"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["narr","cat"]
+purpose: "공동 기획자"
+conflictActionDecision: ["스스로 행사 선택","상관 대신 공동 기획자로 초대","쪽지다운 열정과 유머로 관계 확립"]
+lines: [{"who":"narr","text":"쪽지가 주민들을 위한 작은 축하 행사의 계획서를 펼친다."},{"who":"cat","text":"이번에는 누구의 지시도 받지 않았습니다. 그냥 제가 하고 싶어서 준비했어요."},{"who":"narr","text":"지휘관에게 연필을 내민다."},{"who":"cat","text":"결재란은 없습니다. 공동 기획자란에 표시해 주세요."},{"who":"narr","text":"지휘관이 이름 대신 작은 표시를 남긴다."},{"who":"cat","text":"좋습니다! 그럼 준비 회의를 시작하겠습니다. 자료는 열두 장입니다."},{"who":"narr","text":"지휘관이 두꺼운 종이 뭉치를 다시 바라본다."},{"who":"cat","text":"왜요? 축제인데 그 정도는 준비해야죠!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 25
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "이전 인연 사건 열람 불필요. 늦은 해금·폐장 뒤에도 회상 또는 현재형 광장 장면. 보상/일정/행사 시스템/서명 UI 신규 없음. 작은 표시만, 지휘관 실명 없음. 행사 성사/보상은 약속하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "약속드리겠습니다. 다음 보고서는 사실대로 쓰겠습니다. 서명은 같이 해 주십시오."
+compactFallback: "결재란은 없습니다. 공동 기획자란에 표시해 주세요. 준비 회의 자료는 열두 장입니다."
+```
+
+### br_cat_camp_01 — 쉬기
+
+```yaml
+sceneID: "br_cat_camp_01"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "CAMP_LINES.cat[0] q=0; 기존 두 답과 big=0, campWho/answerCamp 유지"
+event: "camp_01"
+condition: "joined(cat) AND 기존 campInfo.due AND q=0"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 모닥불"
+cast: ["cat"]
+purpose: "쉬기"
+conflictActionDecision: ["장면의 실제 조건 확인","쉬기에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"지휘관님, 할 일 목록에 「쉬기」를 적어도 될까요?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 질문·선택지·q·big·보상/주기 고정. 응답 교정만 후보. 회상 조건은 기존 need 유지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "맨 위요? …알겠습니다. 손이 떨리지만 적겠습니다. / 역시 그렇죠. …아니, 오늘은 제가 먼저 적어 보겠습니다."
+choices: [["맨 위에 적어","맨 위요? …좋습니다. 첫 번째로 쉬겠습니다."],["다 끝내고 적어","그러면 또 못 쉴 것 같네요. 오늘은 먼저 적겠습니다."]]
+big: 0
+```
+
+### br_cat_camp_02 — 회의 없는 하루
+
+```yaml
+sceneID: "br_cat_camp_02"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "CAMP_LINES.cat[1] q=1; 기존 두 답과 big=0, campWho/answerCamp 유지"
+event: "camp_02"
+condition: "joined(cat) AND 기존 campInfo.due AND q=1"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 모닥불"
+cast: ["cat"]
+purpose: "회의 없는 하루"
+conflictActionDecision: ["장면의 실제 조건 확인","회의 없는 하루에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"회의 없는 하루, 상상해 보신 적 있습니까?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 질문·선택지·q·big·보상/주기 고정. 응답 교정만 후보. 회상 조건은 기존 need 유지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "…오늘이요? 메모해 두겠습니다. 「회의 없음 — 첫날」. / 그렇죠. 그럼 오늘 회의 안건은 「간식」으로 하겠습니다."
+choices: [["오늘이 그날이야","…그럼 오늘은 회의 대신 같이 산책해요."],["회의도 필요해","그렇죠. 그럼 오늘 회의 안건은 「간식」으로 하겠습니다."]]
+big: 0
+```
+
+### br_cat_camp_03 — 시키는 대로 한 일
+
+```yaml
+sceneID: "br_cat_camp_03"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "CAMP_LINES.cat[2] q=2; 기존 두 답과 big=0, campWho/answerCamp 유지"
+event: "camp_03"
+condition: "joined(cat) AND 기존 campInfo.due AND q=2 AND isSeen(dawn1_3)"
+requiredJoins: ["cat"]
+requiredSeen: ["dawn1_3"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 모닥불"
+cast: ["cat"]
+purpose: "시키는 대로 한 일"
+conflictActionDecision: ["장면의 실제 조건 확인","시키는 대로 한 일에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"지휘관님, 시키는 대로 한 일도 제 탓인가요?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 질문·선택지·q·big·보상/주기 고정. 응답 교정만 후보. 회상 조건은 기존 need 유지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "…네. 이번엔 제 손으로 고칠게요. / 그 말, 메모해 둘게요. 자주 꺼내 보게."
+choices: [["같이 고쳐 쓰자","놀이공원 사고 경위서의 ‘사상자 없음’은 제가 쳤어요. 이번엔 제 손으로 사실대로 쓸게요."],["네 탓 아냐","위에서 시켰지만 경위서는 제가 썼습니다. 그건 잊지 않을게요. 말씀은 고맙습니다."]]
+big: 0
+```
+
+### br_cat_daily_01 — 게시판
+
+```yaml
+sceneID: "br_cat_daily_01"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "광장 기존 PLAZA_LINES.cat[0] 교정"
+event: "daily_01"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board"
+cast: ["cat"]
+purpose: "게시판"
+conflictActionDecision: ["장면의 실제 조건 확인","게시판에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"글씨가 삐뚤어서 다시 붙였습니다. …예, 원래대로가 아니라 더 보기 좋게요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "광장 게시판 글씨가 삐뚤어서 다시 붙였습니다. …예, 원래대로가 아니라 더 낫게요."
+```
+
+### br_cat_daily_02 — 빈 일정
+
+```yaml
+sceneID: "br_cat_daily_02"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "PLAZA_LINES.cat[1] 교정"
+event: "daily_02"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board2"
+cast: ["cat"]
+purpose: "빈 일정"
+conflictActionDecision: ["장면의 실제 조건 확인","빈 일정에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"오늘 할 일: 없음. 아주 어렵게 작성한 계획입니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "오늘 할 일: 없음. 처음 써 봅니다. 손이 떨리네요."
+```
+
+### br_cat_daily_03 — 점심
+
+```yaml
+sceneID: "br_cat_daily_03"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "PLAZA_LINES.cat[2] 교정"
+event: "daily_03"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능 AND joined(fox)"
+requiredJoins: ["cat","fox"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board"
+cast: ["cat"]
+purpose: "점심"
+conflictActionDecision: ["장면의 실제 조건 확인","점심에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"모루 님이 점심을 또 주셨습니다. 배부르다고 했더니 내일 먹으라고 하시네요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "모루 님이 점심을 세 번 주셨습니다. 거절하는 법을 메모해야겠습니다."
+```
+
+### br_cat_daily_04 — 온천
+
+```yaml
+sceneID: "br_cat_daily_04"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "PLAZA_LINES.cat[3] 원문 보존"
+event: "daily_04"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능 AND isSeen(dawn1_5) AND 실제 온천 개방/방문 맥락 확인"
+requiredJoins: ["cat"]
+requiredSeen: ["dawn1_5"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장"
+cast: ["cat"]
+purpose: "온천"
+conflictActionDecision: ["장면의 실제 조건 확인","온천에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"온천에서 30분이나 아무것도 안 했어요. 기록입니다. 메모해 둘게요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "온천에서 30분이나 아무것도 안 했어요. 기록입니다. 메모해 둘게요."
+```
+
+### br_cat_daily_05 — 명부
+
+```yaml
+sceneID: "br_cat_daily_05"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "townworld.MATES.cat.lines 교정"
+event: "daily_05"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board"
+cast: ["cat"]
+purpose: "명부"
+conflictActionDecision: ["장면의 실제 조건 확인","명부에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"이름이 빠졌으면 꼭 말씀해 주세요. 한 분씩 확인할게요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "이름이 빠졌으면 꼭 말해 줘요."
+```
+
+### br_cat_daily_06 — 구조
+
+```yaml
+sceneID: "br_cat_daily_06"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "townworld.MATES.cat.lines 보존"
+event: "daily_06"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board"
+cast: ["cat"]
+purpose: "구조"
+conflictActionDecision: ["장면의 실제 조건 확인","구조에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"구조 기록을 정리하고 있어요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "구조 기록을 정리하고 있어요."
+```
+
+### br_cat_daily_07 — 안경
+
+```yaml
+sceneID: "br_cat_daily_07"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_07"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board2"
+cast: ["cat"]
+purpose: "안경"
+conflictActionDecision: ["장면의 실제 조건 확인","안경에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"안경 못 보셨습니까? …아, 쓰고 있네요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_08 — 연필
+
+```yaml
+sceneID: "br_cat_daily_08"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_08"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board2"
+cast: ["cat"]
+purpose: "연필"
+conflictActionDecision: ["장면의 실제 조건 확인","연필에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"이 연필은 너무 짧아졌어요. 그래도 손에 익어서 버리기 싫네요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_09 — 간식
+
+```yaml
+sceneID: "br_cat_daily_09"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_09"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board"
+cast: ["cat"]
+purpose: "간식"
+conflictActionDecision: ["장면의 실제 조건 확인","간식에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"저는 감자도 좋고 고구마도 좋습니다. 문제는 둘 중 어느 걸 먼저 먹느냐입니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_10 — 소풍
+
+```yaml
+sceneID: "br_cat_daily_10"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_10"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board"
+cast: ["cat"]
+purpose: "소풍"
+conflictActionDecision: ["장면의 실제 조건 확인","소풍에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"소풍 준비는 다 끝났어요. …참가자를 모집하는 걸 깜빡했군요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_11 — 종이비행기
+
+```yaml
+sceneID: "br_cat_daily_11"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_11"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board2"
+cast: ["cat"]
+purpose: "종이비행기"
+conflictActionDecision: ["장면의 실제 조건 확인","종이비행기에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"이건 결재 서류가 아닙니다. 잘 날아가는 종이를 골라 놓은 거예요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_12 — 햇볕
+
+```yaml
+sceneID: "br_cat_daily_12"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_12"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board"
+cast: ["cat"]
+purpose: "햇볕"
+conflictActionDecision: ["장면의 실제 조건 확인","햇볕에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"여긴 오후에 햇볕이 잘 들어요. 저도 이 시간이 좋습니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_13 — 박수
+
+```yaml
+sceneID: "br_cat_daily_13"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_13"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "steps"
+cast: ["cat"]
+purpose: "박수"
+conflictActionDecision: ["장면의 실제 조건 확인","박수에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"박수 소리가 마음에 들어요. 모두 기다리던 일이 잘 끝났다는 소리잖아요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_14 — 일정표
+
+```yaml
+sceneID: "br_cat_daily_14"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_14"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board2"
+cast: ["cat"]
+purpose: "일정표"
+conflictActionDecision: ["장면의 실제 조건 확인","일정표에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"비 오는 날에는 비 오는 날에 맞춰 놀면 되죠. 신발만 잘 말리면 됩니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_15 — 정리
+
+```yaml
+sceneID: "br_cat_daily_15"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_15"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "steps"
+cast: ["cat"]
+purpose: "정리"
+conflictActionDecision: ["장면의 실제 조건 확인","정리에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"한 번에 옮기지 마세요. 두 사람이 나눠 들면 두 번 갈 필요도 없잖아요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_16 — 칭찬
+
+```yaml
+sceneID: "br_cat_daily_16"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_16"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board"
+cast: ["cat"]
+purpose: "칭찬"
+conflictActionDecision: ["장면의 실제 조건 확인","칭찬에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"제 계획이 좋았다고요? …한 번 더 말씀해 주시겠습니까?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_17 — 회의체
+
+```yaml
+sceneID: "br_cat_daily_17"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_17"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "steps"
+cast: ["cat"]
+purpose: "회의체"
+conflictActionDecision: ["장면의 실제 조건 확인","회의체에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"오늘 안건은 앞으로 열 회의의 종류와 참석자 선정입니다. 정기 회의도 아직 없어서요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 6
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_18 — 장식
+
+```yaml
+sceneID: "br_cat_daily_18"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 생활 후보"
+event: "daily_18"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 실제 station 이용 가능"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board2"
+cast: ["cat"]
+purpose: "장식"
+conflictActionDecision: ["장면의 실제 조건 확인","장식에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"색종이는 보라색이 좋습니다. 이유요? 그냥 예쁘잖아요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_daily_19 — 회의를 만드는 회의
+
+```yaml
+sceneID: "br_cat_daily_19"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 짧은 생활 컷; 방울 기존 두 소유 장면과 별개"
+event: "daily_19"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND 지휘관과 안전한 생활 컷"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "board 또는 steps"
+cast: ["narr","cat"]
+purpose: "회의를 만드는 회의"
+conflictActionDecision: ["회의 완료","결정된 실무 안건 없음","회의체 구성 자체가 목적이었다는 반전"]
+lines: [{"who":"narr","text":"쪽지가 만족스러운 얼굴로 종이를 정리한다."},{"who":"cat","text":"오늘 회의는 성공적이었습니다."},{"who":"narr","text":"지휘관이 아직 비어 있는 안건 칸을 가리킨다."},{"who":"cat","text":"아, 오늘은 앞으로 무슨 회의를 열지 정하는 회의였거든요."},{"who":"cat","text":"첫 정기 회의는 다음 주로 잡았습니다."}]
+cue: "본인은 전혀 농담하지 않음. 실제 일정 시스템 없음."
+estimatedReadingSeconds: 13
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설·동료·현장 조건 불충족 시 생략 또는 기존 중립 원문. 늦은 해금 시 현재형 또는 명시적 회상. 신규 저장/점수 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_pair_newt_01 — 시간표와 공구
+
+```yaml
+sceneID: "br_cat_pair_newt_01"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 교류; cat owner"
+event: "pair_newt_01"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND joined(newt) AND 둘 다 현장 가능 AND 공동 안전 station"
+requiredJoins: ["cat","newt"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 안전 지상; 열린 실제 작업 장소는 보조"
+cast: ["cat","newt","narr"]
+purpose: "시간표와 공구"
+conflictActionDecision: ["시간 견적","현장 이동 시간 발견","서로 전문성 인정"]
+lines: [{"who":"cat","text":"이 작업은 한 시간이면 끝나겠습니까?"},{"who":"newt","text":"그 정도면 되겠지. 공구를 가져오는 시간은 빼고 말일세."},{"who":"narr","text":"쪽지가 작업 순서를 다시 살펴본다."},{"who":"cat","text":"아. 그럼 공구를 미리 갖다 놓을게요."},{"who":"newt","text":"허허, 일할 줄 아는 양반이구먼!"},{"who":"cat","text":"그 말씀, 듣기 좋네요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 14
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설·동료·현장 조건 불충족 시 생략 또는 기존 중립 원문. 늦은 해금 시 현재형 또는 명시적 회상. 신규 저장/점수 없음."
+crossReview: ["총괄","newt 작가","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_pair_newt_02 — 14시 영차
+
+```yaml
+sceneID: "br_cat_pair_newt_02"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "PAIR_LINES 기존 cat/newt 쌍 배열 위치 보존"
+event: "pair_newt_02"
+condition: "joined(cat) AND joined(newt) AND 실제 덱 양쪽 공개 s>=3 AND 기존 첫 매칭"
+requiredJoins: ["cat","newt"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 전투 후 결과 교류"
+cast: ["newt","cat"]
+purpose: "14시 영차"
+conflictActionDecision: ["장면의 실제 조건 확인","14시 영차에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"newt","text":"쪽지 양반, 오늘 일정표에 노래 한 소절 넣어 두게!"},{"who":"cat","text":"…「14시 영차」로 적어 두겠습니다. 참석 필수입니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 7
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "원문 보존 후보. 실제 강제 참석 없음. 영차 작가 후속 검수 필요."
+crossReview: ["newt 작가","총괄"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "쪽지 양반, 오늘 일정표에 노래 한 소절 넣어 두게! / …「14시 영차」로 적어 두겠습니다. 참석 필수입니다."
+```
+
+### br_cat_progress_01 — 와장창의 새벽
+
+```yaml
+sceneID: "br_cat_progress_01"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
+event: "progress_01"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(dawn1_3)"
+requiredJoins: ["cat"]
+requiredSeen: ["dawn1_3"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["cat"]
+purpose: "와장창의 새벽"
+conflictActionDecision: ["장면의 실제 조건 확인","와장창의 새벽에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"무너진 도시에서 원래대로 돌아갈 수 없다는 걸 봤습니다. 여기서는 더 나은 방법을 찾을게요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 6
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_progress_02 — 이름이 남은 숲
+
+```yaml
+sceneID: "br_cat_progress_02"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
+event: "progress_02"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(dawn1_4)"
+requiredJoins: ["cat"]
+requiredSeen: ["dawn1_4"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["cat"]
+purpose: "이름이 남은 숲"
+conflictActionDecision: ["장면의 실제 조건 확인","이름이 남은 숲에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"이름을 잊어버리지 않도록 서로 확인해요. 빈칸은 함부로 채우지 않겠습니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_progress_03 — 멈춘 발전소
+
+```yaml
+sceneID: "br_cat_progress_03"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
+event: "progress_03"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(dawn1_5)"
+requiredJoins: ["cat"]
+requiredSeen: ["dawn1_5"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["cat"]
+purpose: "멈춘 발전소"
+conflictActionDecision: ["장면의 실제 조건 확인","멈춘 발전소에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"발전소가 멈췄네요. 이제 끝난 일을 억지로 다시 시작할 필요는 없겠어요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_progress_04 — 빈 탈 이후
+
+```yaml
+sceneID: "br_cat_progress_04"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
+event: "progress_04"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(ending1)"
+requiredJoins: ["cat"]
+requiredSeen: ["ending1"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["cat"]
+purpose: "빈 탈 이후"
+conflictActionDecision: ["장면의 실제 조건 확인","빈 탈 이후에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"끝났다고 하기엔 아직 모르는 게 너무 많습니다. 확인할 일부터 하나씩 정리하죠."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_progress_05 — 불꽃 녹음
+
+```yaml
+sceneID: "br_cat_progress_05"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
+event: "progress_05"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(tape1)"
+requiredJoins: ["cat"]
+requiredSeen: ["tape1"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["cat"]
+purpose: "불꽃 녹음"
+conflictActionDecision: ["장면의 실제 조건 확인","불꽃 녹음에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"불꽃이 터지던 때의 녹음이군요. 들리는 것과 추측한 것은 구분해 적겠습니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_progress_06 — 송신탑의 딸깍
+
+```yaml
+sceneID: "br_cat_progress_06"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
+event: "progress_06"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(deulkkak)"
+requiredJoins: ["cat"]
+requiredSeen: ["deulkkak"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["cat"]
+purpose: "송신탑의 딸깍"
+conflictActionDecision: ["장면의 실제 조건 확인","송신탑의 딸깍에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"계속 기다리라는 방송이 왜 이어졌는지 이제 조금 알겠어요. 기다리는 사람이 있다는 이유만으로 계속 기다리게 할 순 없죠."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 8
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_progress_07 — 마지막 줄
+
+```yaml
+sceneID: "br_cat_progress_07"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
+event: "progress_07"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(lastline)"
+requiredJoins: ["cat"]
+requiredSeen: ["lastline"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["cat"]
+purpose: "마지막 줄"
+conflictActionDecision: ["장면의 실제 조건 확인","마지막 줄에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"추모비의 마지막 줄은 아직 돌아오지 못한 사람의 기록이었군요. 이름을 섣불리 확정하지 말고 함께 확인해요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 7
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_progress_08 — 발전소 녹음
+
+```yaml
+sceneID: "br_cat_progress_08"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
+event: "progress_08"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(tape5)"
+requiredJoins: ["cat"]
+requiredSeen: ["tape5"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["cat"]
+purpose: "발전소 녹음"
+conflictActionDecision: ["장면의 실제 조건 확인","발전소 녹음에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"발전소 점검이 축제 뒤로 미뤄졌다는 기록이 나왔습니다. 이제 확인된 사실부터 남기죠."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 6
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_progress_09 — 촌장의 이야기
+
+```yaml
+sceneID: "br_cat_progress_09"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
+event: "progress_09"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(chief56)"
+requiredJoins: ["cat"]
+requiredSeen: ["chief56"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["cat"]
+purpose: "촌장의 이야기"
+conflictActionDecision: ["장면의 실제 조건 확인","촌장의 이야기에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"촌장님이 직접 그날 밤 이야기를 해 주셨네요. 이제는 누구도 같은 이유로 기다리게 하지 않겠습니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 7
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_progress_10 — 폐장 이후
+
+```yaml
+sceneID: "br_cat_progress_10"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
+event: "progress_10"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(ending2)"
+requiredJoins: ["cat"]
+requiredSeen: ["ending2"]
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "광장 board/board2 또는 실제 안전한 지상 자리"
+cast: ["cat"]
+purpose: "폐장 이후"
+conflictActionDecision: ["장면의 실제 조건 확인","폐장 이후에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"이제 폐장입니다. 내일은 주민들이 원하는 일을 먼저 물어봐야겠어요. 저도 하고 싶은 일이 많거든요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 7
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_combat_call — 호출 확인
+
+```yaml
+sceneID: "br_cat_combat_call"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "MATE_LINES.cat.call"
+event: "combat_call"
+condition: "joined(cat) AND 실제 최초 호출/신호 대사 조건"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "호출 확인"
+conflictActionDecision: ["장면의 실제 조건 확인","호출 확인에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"호출 확인했습니다. 일정 비워 두겠습니다. …제 일정 원래 비었죠."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "호출 확인했습니다. 일정 비워 두겠습니다. …제 일정 원래 비었죠."
+```
+
+### br_cat_combat_star5 — 5성
+
+```yaml
+sceneID: "br_cat_combat_star5"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "MATE_LINES.cat.star5"
+event: "combat_star5"
+condition: "joined(cat) AND 실제 stepUp의 star5"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "5성"
+conflictActionDecision: ["장면의 실제 조건 확인","5성에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"손발이 맞는다는 게 이런 거군요. 메모해 두겠습니다. 굵게."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "손발이 맞는다는 게 이런 거군요. 메모해 두겠습니다. 굵게."
+```
+
+### br_cat_combat_lead — 대장 출격
+
+```yaml
+sceneID: "br_cat_combat_lead"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 대장 출격 후보"
+event: "combat_lead"
+condition: "joined(cat) AND 실제 일반/원정 대장 cat"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "대장 출격"
+conflictActionDecision: ["장면의 실제 조건 확인","대장 출격에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"준비는 끝났습니다. 이제 움직이시죠."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_combat_paper — 손실 감소
+
+```yaml
+sceneID: "br_cat_combat_paper"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 결과형 후보; kitLoss cause gate"
+event: "combat_paper"
+condition: "joined(cat) AND 실제 게이트 손실 감소 확인 가능할 때만"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "손실 감소"
+conflictActionDecision: ["장면의 실제 조건 확인","손실 감소에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"예상보다 적게 잃었습니다. 다음 구간도 살펴보죠."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_combat_skill — 일정 당기기
+
+```yaml
+sceneID: "br_cat_combat_skill"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "HEROES.cat.line / skill; 기존 컷인·아이콘 유지"
+event: "combat_skill"
+condition: "joined(cat) AND 실제 paper 이벤트 AND 덧셈 칸 증가 확인; 일반/원정"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "일정 당기기"
+conflictActionDecision: ["장면의 실제 조건 확인","일정 당기기에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"다음 구간, 준비 완료했습니다!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "결재 났습니다. 바로 진행하겠습니다."
+```
+
+### br_cat_combat_sup — 지원 출격
+
+```yaml
+sceneID: "br_cat_combat_sup"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "PETS.cat.line"
+event: "combat_sup"
+condition: "joined(cat) AND 실제 지원 편성 또는 wide proc"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "지원 출격"
+conflictActionDecision: ["장면의 실제 조건 확인","지원 출격에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"양옆 커버, 들어갑니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "양옆 커버, 들어갑니다."
+```
+
+### br_cat_combat_win — 승리
+
+```yaml
+sceneID: "br_cat_combat_win"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "WIN_LINES.cat"
+event: "combat_win"
+condition: "joined(cat) AND 기존 승리 AND 공개 인연 s>=4 등 원래 조건"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "승리"
+conflictActionDecision: ["장면의 실제 조건 확인","승리에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"좋은 결과입니다. 잃은 것까지 빠짐없이 기록하겠습니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "보고서: 사상자 없음. …이번엔 사실입니다."
+```
+
+### br_cat_combat_lose — 패배
+
+```yaml
+sceneID: "br_cat_combat_lose"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 결과 후보"
+event: "combat_lose"
+condition: "joined(cat) AND 실제 패배 AND cat 대장/지원 참여"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "패배"
+conflictActionDecision: ["장면의 실제 조건 확인","패배에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"어디서 어긋났는지부터 확인하죠."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_combat_level — 대장 성장
+
+```yaml
+sceneID: "br_cat_combat_level"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 육성 후보"
+event: "combat_level"
+condition: "joined(cat) AND 실제 대장 레벨 상승"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "대장 성장"
+conflictActionDecision: ["장면의 실제 조건 확인","대장 성장에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"이제 조금 더 복잡한 계획도 세울 수 있겠어요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_combat_shout — 인연5 외침
+
+```yaml
+sceneID: "br_cat_combat_shout"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "SHOUT_LINES.cat"
+event: "combat_shout"
+condition: "joined(cat) AND 기존 공개 인연 s>=5 및 실제 출력 경로"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "인연5 외침"
+conflictActionDecision: ["장면의 실제 조건 확인","인연5 외침에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"준비한 대로! 이번에도 같이 해냅시다!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "결재 났습니다. 서명은 같이 하셨습니다!"
+```
+
+### br_cat_combat_raid — 직접 방어전
+
+```yaml
+sceneID: "br_cat_combat_raid"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 일반 방어전 대사 후보"
+event: "combat_raid"
+condition: "joined(cat) AND 실제 fixedFront AND 대장 cat"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "직접 방어전"
+conflictActionDecision: ["장면의 실제 조건 확인","직접 방어전에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"시설 상태 확인했습니다. 각자 맡은 곳에 집중하세요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_combat_return — 귀환
+
+```yaml
+sceneID: "br_cat_combat_return"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "신규 귀환 후보"
+event: "combat_return"
+condition: "joined(cat) AND 실제 정산 완료 AND 참여 cat"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 카드/결과/동료 숙소; 판 중 신규 텍스트 금지"
+cast: ["cat"]
+purpose: "귀환"
+conflictActionDecision: ["장면의 실제 조건 확인","귀환에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"돌아왔네요. 다음 출격은 밥부터 먹고 준비합시다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 3
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_cat_fire — 불꽃
+
+```yaml
+sceneID: "br_cat_fire"
+owner: "cat"
+status: "proposed"
+runtimeMapping: "FIRE_LINES.cat 원문 보존"
+event: "fire"
+condition: "기존 ending2 FIRE_LINES 선출 조건; 인연3+ 최고 동료 등 기존 로직"
+requiredJoins: ["cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+location: "기존 엔딩 불꽃 장면"
+cast: ["narr"]
+purpose: "불꽃"
+conflictActionDecision: ["장면의 실제 조건 확인","불꽃에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"narr","text":"밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「오늘 할 일: 불꽃 보기.」 지휘관 옆에서 끝까지 본다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
+estimatedReadingSeconds: 7
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "두 엔딩·선출 조건 보존. 인연5 열람 필수로 만들지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「오늘 할 일: 불꽃 보기.」 지휘관 옆에서 끝까지 본다."
+```
+
+## D. 교차 검수 및 선별
+- 방울 소유 br_penguin_pair_cat_01: 공개 점심 항목 오해, 쪽지의 깍듯한 설명과 항목 보완이 자연스럽다. PASS(쪽지 관점); 사적 엿보기 원문은 채택 제외.
+- 방울 소유 br_penguin_pair_cat_02: 날짜·핵심 정보를 먼저 전달하는 공지 개선, 쪽지가 방울의 전달 능력을 인정하는 장면. PASS(쪽지 관점), 둘 다 합류·현장·공동 station 조건. 원고 수정/중복 없음.
+- 영차 cat 소유 교류 2개(신규 1, 원문 1); 영차 작가 검수 HOLD. tape5 전 사고 인과 금지. 이슬 소유 차/메모 교류는 기존 PAIR_LINES의 차와 메모 의미 보존; 이슬 작가 검수 HOLD, 중복 원고 없음.
+- 와장창·안전모·운영 무전·chief56/두 엔딩은 총괄 소유. deulkkak 전 운영 무전 정체, lastline 전 지휘관 정체, tape5 전 점검 지연 전체 인과 금지. 인연4/5·camp3 need dawn1_3 유지. 인연4 자체 설명으로 선행 사건 세부 기억 불필요; 알고 있던 인원의 수/점검 지연 구체 정보 추가 금지.
+- 원문 보존: join_cat 핵심 반응, 호출, 5성, 영차 기존 pair, FIRE_LINES, 기존 온천(개방 확인), 캠프 질문/답/순서/big. 교정: WIN 무손실 단정, BOND 각 단계, 공개 게시판/일상, CAMP 응답. 신규: 발견/정착, 인연 확장, 코미디 생활/진행/결과 후보. 폐기: 업무 능력 자체를 실패 개그로 만드는 안, 모든 인연을 휴식으로 만드는 안, 사적 메모 엿보기.
+- 회의를 만드는 회의: 회의체 구성 자체가 실제 목적이므로 단순히 결론 없는 회의를 반복하는 인물은 아님. 놀이에서만 과잉 기획을 코미디로 쓰고 실제 위기에서 절차가 구조를 방해하는 모습 금지.
+- BR4 통합: 확장/compact 중 하나, 같은 종이비행기/배식/소풍/회의 개그 연속 노출 방지. 개인 소품/표정/공동 컷은 BR5/7/10 UX·엔진 HOLD; 실물 재화/신규 시설/일정 기능 아님. 기존 인연·점수·정산·보상·세계관·버전 유지.
+## E. 자체 문서 검수
+기계 검사: sceneID 고유, owner cat, 공개 가드 필수 블록, 지휘관 새 발화 없음, 두 답과 big 유지, 인연 fallback/originalLine 보유, 외부 계정 멘션 없음. 수동 편집 검수: 각 인연의 사건/행동/관계 변화, 개그와 실전 분리, 배경 설명, 타 캐릭터 소유권과 현행 능력 불일치 방지. 독립 통합 검수 및 실제 UI/전투는 미실행(HOLD); 이 문서는 제품 구현/출시 승인 아님.
