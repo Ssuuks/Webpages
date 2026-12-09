@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "track": "BR-A1",
+  "character_id": "fox",
+  "display_name": "모루",
+  "branch": "chat/ux-br-a1-moru",
+  "source_main_commit": "21add531adfb7befc899b4e22e2e0976b672c04b",
+  "source_files": [
+    {
+      "path": "squad/work/base-remaster/cast/fox.md",
+      "commit_sha": "21add531adfb7befc899b4e22e2e0976b672c04b",
+      "blob_sha": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
+      "role": "approved appearance, story scenes, and disclosure conditions"
+    },
+    {
+      "path": "squad/art-concepts/br-character/fox-base-v02.webp",
+      "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "blob_sha": "6bee89f063f26bedd243f3817789c86d8a933f3b",
+      "role": "existing base candidate reviewed; not used as generated motif"
+    },
+    {
+      "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+      "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
+      "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
+    },
+    {
+      "path": "squad/art-concepts/br-character/fox-bear-v01.webp",
+      "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "blob_sha": "065b6249d6699a341eabceddbbd9e7e571f14cc7",
+      "role": "existing teddy-bear-rest candidate reviewed; not reused due to approved-cast mismatch"
+    },
+    {
+      "path": "squad/art-concepts/br-character/fox-poses-v01.webp",
+      "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "blob_sha": "113785741466e52c50c876087ed1858676be3922",
+      "role": "comparison only; multi-pose sheet was not a generation input"
+    }
+  ],
+  "reference_motif_commit": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+  "assets": [
+    {
+      "asset_id": "br_a1_fox_keyart_v01",
+      "asset_scene_id": "br_fox_keyart",
+      "narrative_scene_id": null,
+      "title": "모루 대표 전신",
+      "disclosure_condition": "art reference",
+      "motif_image": {
+        "path": "squad/art-concepts/br-character/moru/originals/moru-keyart-v01.png",
+        "git_blob_sha": "627bdfa29b953c3c68660253963ab43e9e01cb53",
+        "reference_input": {
+          "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+          "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+          "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
+          "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
+        }
+      },
+      "github_original_path": "squad/art-concepts/br-character/moru/originals/moru-keyart-v01.png",
+      "github_webp_path": "squad/art-concepts/br-character/moru/moru-keyart-v01.webp",
+      "google_drive_original_url": "https://drive.google.com/file/d/1CCpG7hcCm_j0Np3UAlVULP0-RPjGdYLD/view",
+      "original": {
+        "dimensions": [
+          1086,
+          1448
+        ],
+        "bytes": 2667848,
+        "sha256": "002cceb6c9d3ae5ad33967a005e68d3aaa9b8425a6d981421dc8c2346a0f735d",
+        "git_blob_sha": "627bdfa29b953c3c68660253963ab43e9e01cb53",
+        "first_entered_commit_sha": null
+      },
+      "webp": {
+        "dimensions": [
+          1086,
+          1448
+        ],
+        "bytes": 309348,
+        "sha256": "3074e63d7ea161f01c069bae745b98cb424d35890c2b937b2f807f859b1b7fe8",
+        "git_blob_sha": "bdc40dadd9c399c7ff16d0f85f70022cfc70babf"
+      },
+      "production_status": "new",
+      "quality_review": {
+        "status": "PASS",
+        "notes": "PASS — full body in frame, core approved identifiers visible; baseline motif"
+      },
+      "product_applied": false
+    },
+    {
+      "asset_id": "br_a1_fox_bond_01_v01",
+      "asset_scene_id": "br_fox_bond_01",
+      "narrative_scene_id": "br_fox_bond_01",
+      "title": "두 손 써도 돼요",
+      "disclosure_condition": "bond stage 1 candidate; no campaign spoiler",
+      "motif_image": {
+        "path": "squad/art-concepts/br-character/moru/originals/moru-keyart-v01.png",
+        "git_blob_sha": "627bdfa29b953c3c68660253963ab43e9e01cb53",
+        "reference_input": {
+          "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+          "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+          "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
+          "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
+        }
+      },
+      "github_original_path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-01.png",
+      "github_webp_path": "squad/art-concepts/br-character/moru/br-fox-bond-01.webp",
+      "google_drive_original_url": "https://drive.google.com/file/d/1kD8a8PcUtRxtoxwavkdrxCbBYz_jHB8p/view",
+      "original": {
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2741987,
+        "sha256": "86706abf6a220242ba1762fbf9d16a3337211f35c47cb95c64cc217819229d94",
+        "git_blob_sha": "24dba7dd1750cc280153f608f1ed820af4c9f8d7",
+        "first_entered_commit_sha": null
+      },
+      "webp": {
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 341232,
+        "sha256": "9a21153d8e20042e6f427572e8f2c960d0f8f58f9ab63c74ead6974a4a88f6d6",
+        "git_blob_sha": "f49857d1dc9005bb93ba7570c2bdd4d679406aba"
+      },
+      "production_status": "new",
+      "quality_review": {
+        "status": "PASS",
+        "notes": "PASS — arm-wrestling play and laugh readable; Commander remains non-identifiable"
+      },
+      "product_applied": false
+    },
+    {
+      "asset_id": "br_a1_fox_bond_02_v01",
+      "asset_scene_id": "br_fox_bond_02",
+      "narrative_scene_id": "br_fox_bond_02",
+      "title": "내 거예요",
+      "disclosure_condition": "bond stage 2 candidate; no campaign spoiler",
+      "motif_image": {
+        "path": "squad/art-concepts/br-character/moru/originals/moru-keyart-v01.png",
+        "git_blob_sha": "627bdfa29b953c3c68660253963ab43e9e01cb53",
+        "reference_input": {
+          "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+          "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+          "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
+          "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
+        }
+      },
+      "github_original_path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-02.png",
+      "github_webp_path": "squad/art-concepts/br-character/moru/br-fox-bond-02.webp",
+      "google_drive_original_url": "https://drive.google.com/file/d/1obxA70q9uURJYCAfO-cYKAzi494eXSqb/view",
+      "original": {
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2492803,
+        "sha256": "e1b2db75fa6284ed1b08d059f3fdf687ee4e13b2dc615ea83e389bbde9de60a0",
+        "git_blob_sha": "19814867379efd483a699b37a5d34666978a5645",
+        "first_entered_commit_sha": null
+      },
+      "webp": {
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 264766,
+        "sha256": "a385251a2459105a425e1f15b8657961fe19a92989c481742e0f52d9068ba1d1",
+        "git_blob_sha": "9247a921ec2f43399ae762798d695010edeb6afc"
+      },
+      "production_status": "new",
+      "quality_review": {
+        "status": "PASS",
+        "notes": "PASS — sewing action, single teddy bear, unembarrassed expression readable"
+      },
+      "product_applied": false
+    },
+    {
+      "asset_id": "br_a1_fox_bond_03_v01",
+      "asset_scene_id": "br_fox_bond_03",
+      "narrative_scene_id": "br_fox_bond_03",
+      "title": "좋은 눈을 가졌네요",
+      "disclosure_condition": "bond stage 3 candidate; no campaign spoiler",
+      "motif_image": {
+        "path": "squad/art-concepts/br-character/moru/originals/moru-keyart-v01.png",
+        "git_blob_sha": "627bdfa29b953c3c68660253963ab43e9e01cb53",
+        "reference_input": {
+          "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+          "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+          "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
+          "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
+        }
+      },
+      "github_original_path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-03.png",
+      "github_webp_path": "squad/art-concepts/br-character/moru/br-fox-bond-03.webp",
+      "google_drive_original_url": "https://drive.google.com/file/d/1R6bC5lNht-bKebOjkcrrVY8lPXzuY9DD/view",
+      "original": {
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2530497,
+        "sha256": "88da73d71e8efc643c4d00ad2539d389cb22a45ea2d031158ebf556d7296580d",
+        "git_blob_sha": "8a218116ae069cf948394eb55fcff898424f509d",
+        "first_entered_commit_sha": null
+      },
+      "webp": {
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 277324,
+        "sha256": "db1ed49784305b9a60f7c241b511042b8e9dee69282ab1f346c590b9d2da30ee",
+        "git_blob_sha": "d4f3ea4fd83f359b89eec1355f3d0841617efd61"
+      },
+      "production_status": "new",
+      "quality_review": {
+        "status": "PASS",
+        "notes": "PASS — gentle training read; no injuries/enemy/HUD; Commander appearance not shown"
+      },
+      "product_applied": false
+    },
+    {
+      "asset_id": "br_a1_fox_bond_04_v01",
+      "asset_scene_id": "br_fox_bond_04",
+      "narrative_scene_id": "br_fox_bond_04",
+      "title": "마지막 경기",
+      "disclosure_condition": "bond stage 4 or later only; personal fear disclosure",
+      "motif_image": {
+        "path": "squad/art-concepts/br-character/moru/originals/moru-keyart-v01.png",
+        "git_blob_sha": "627bdfa29b953c3c68660253963ab43e9e01cb53",
+        "reference_input": {
+          "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+          "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+          "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
+          "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
+        }
+      },
+      "github_original_path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-04.png",
+      "github_webp_path": "squad/art-concepts/br-character/moru/br-fox-bond-04.webp",
+      "google_drive_original_url": "https://drive.google.com/file/d/1YzyZTJkaaDZF8iAykLpEWxsFQ1DwQOjj/view",
+      "original": {
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2272082,
+        "sha256": "5081f04618934baf77fdae3ab888932cee638cc6196a14952cf4c4d6c46b3251",
+        "git_blob_sha": "d873af713eecaf4d31c903aba51f4a2c6a276e4b",
+        "first_entered_commit_sha": null
+      },
+      "webp": {
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 213664,
+        "sha256": "f4f0ebfe2dc6ed43596cfd112f91a2380228607252c5c9994cfae40e82c3c8af",
+        "git_blob_sha": "e454a722174b5916d3f3a6bc874d95a43125da09"
+      },
+      "production_status": "new",
+      "quality_review": {
+        "status": "PASS",
+        "notes": "PASS — present-day restrained vulnerability; no tears or invented match details"
+      },
+      "product_applied": false
+    },
+    {
+      "asset_id": "br_a1_fox_bond_05_v01",
+      "asset_scene_id": "br_fox_bond_05",
+      "narrative_scene_id": "br_fox_bond_05",
+      "title": "오늘은 나랑 놀아요",
+      "disclosure_condition": "bond stage 5 candidate only",
+      "motif_image": {
+        "path": "squad/art-concepts/br-character/moru/originals/moru-keyart-v01.png",
+        "git_blob_sha": "627bdfa29b953c3c68660253963ab43e9e01cb53",
+        "reference_input": {
+          "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+          "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+          "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
+          "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
+        }
+      },
+      "github_original_path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-05.png",
+      "github_webp_path": "squad/art-concepts/br-character/moru/br-fox-bond-05.webp",
+      "google_drive_original_url": "https://drive.google.com/file/d/1AbgEkVB-5KWBlNJsuPY13oUgcErZQmI1/view",
+      "original": {
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2560858,
+        "sha256": "77d86b3861fa366e2d8970c6295ab411e6a1ce330963a074cf07038c1f581a85",
+        "git_blob_sha": "4490d7275fc1a2ae1c4289975bf034d7a30f59aa",
+        "first_entered_commit_sha": null
+      },
+      "webp": {
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 289988,
+        "sha256": "9b89fffc6536d5a96345f046be524428e3542dfffd97214581975069a936b13d",
+        "git_blob_sha": "43ea56a7a3770aa7acea909f8c39f03c957fd2d7"
+      },
+      "production_status": "new",
+      "quality_review": {
+        "status": "PASS",
+        "notes": "PASS — relaxed post-training invitation; no romance or forced movement"
+      },
+      "product_applied": false
+    }
+  ],
+  "reuse_audit": [
+    {
+      "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+      "decision": "not reused",
+      "reason": "existing candidate has long ponytail/orange headband/white training top and cargo trousers; approved cast specifies short sandy hair, forehead bandage and work apron",
+      "blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04"
+    },
+    {
+      "path": "squad/art-concepts/br-character/fox-bear-v01.webp",
+      "decision": "not reused",
+      "reason": "same candidate appearance conflict; new teddy-bear scene generated from approved key art",
+      "blob_sha": "065b6249d6699a341eabceddbbd9e7e571f14cc7"
+    }
+  ],
+  "generation_log": {
+    "new_success_images": 6,
+    "existing_reuse_images": 0,
+    "total_image_generation_attempts": 6,
+    "multi_panel_failures": 0,
+    "repeat_generation_of_completed_scene": 0,
+    "additional_user_interventions": 0
+  },
+  "runtime_changes": false,
+  "notes": [
+    "All character art remains candidate-only; no game runtime/product integration.",
+    "Narrative scene definitions in fox.md are proposed; bond 4 and bond 5 illustrations must follow their listed disclosure gates."
+  ]
+}
