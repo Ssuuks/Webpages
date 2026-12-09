@@ -7,7 +7,7 @@
 
 ## A. 인물의 목소리 및 공개 잠금
 
-29세 성인 여성, 운영, 퍼레이드 진행 요원→경비대 대장. 귤빛 단발·장교 모자·노랑 스카프·확성기. 목소리는 부대 최강, 용기는 연습 중. 겁날수록 목소리가 커지지만 도망가지는 않는다. 문장을 짧게 끊고 안내 방송처럼 앞말을 던진 뒤 작은 실수를 인정한다. 모든 줄에 느낌표나 '지휘관!'을 붙이지 않는다. 농담은 자신에게 향하고 구조 대상/상실을 희화화하지 않는다. 평상시 행동은 줄 정리, 소품 확인, 작은 음량 시험, 사람을 기다리는 일; 보리의 치료·방울의 통신·짤랑의 거래를 대신하지 않는다.
+29세 성인 여성, 운영, 퍼레이드 진행 요원→경비대 대장. 귤빛 단발·장교 모자·노랑 스카프·확성기. 목소리는 부대 최강, 용기는 연습 중. 겁날수록 목소리가 커지지만 도망가지는 않는다. 문장을 짧게 끊고 안내 방송처럼 앞말을 던진 뒤 작은 실수를 인정한다. 모든 줄에 느낌표나 '지휘관!'을 붙이지 않는다. 대사는 상황과 행동의 인과가 성립하고 실제 사람이 말할 법한 문장이어야 한다. 감정을 설명하기 위해 뜻 모호한 비유나 억지 말장난을 사용하지 않는다. 첫 독해로 행동의 이유와 상대에게 원하는 바가 전달되는지 확인한다. 농담은 자신에게 향하고 구조 대상/상실을 희화화하지 않는다. 평상시 행동은 줄 정리, 소품 확인, 작은 음량 시험, 사람을 기다리는 일; 보리의 치료·방울의 통신·짤랑의 거래를 대신하지 않는다.
 
 편집자 전용 사실(플레이어 표시 금지): 하루의 부탁으로 사람들을 이끌어 살렸지만 하루를 두고 왔다. 구한 인원수는 모른다. confession 이전에는 평범한 옛 직업만, 하루 이름·약속·탈출/구체 사고·생사 언급 금지. confession 이후에도 사고 인과는 tape5, 지휘관 정체는 lastline, 촌장 공개 자인은 chief56, 마지막 배웅/아침은 ending2까지 잠근다. 41명과 하루를 합산하지 않고 지휘관 실명/새 대사/하루의 새 얼굴과 대사를 만들지 않는다. 친밀도는 우정·신뢰. 인연4/5와 캠프3은 기존 need:confession 유지; 선행 점수만으로 열지 않는다.
 
@@ -44,8 +44,8 @@ cycleLStars: "1회차 L1 승리 뒤, L2 클리어 전; 별 무관"
 location: "피난 캠프 입구"
 cast: ["mungchi","cmd"]
 purpose: "이미 만난 진행 요원을 동료 후보로 발견; 구조의 이유를 짧게 체험"
-conflictActionDecision: ["돌아오는 사람을 맞이할 준비가 서툴다","확성기 줄을 펴고 대기선을 만든다","다음 출격에서 돌아오는 사람을 함께 맞이하자고 제안"]
-lines: [{"who":"narr","text":"뭉치가 모래 위에 짧은 줄을 긋는다. 확성기 줄이 발에 엉킨다."},{"who":"mungchi","text":"자, 돌아오면 이쪽으로! 줄은 짧고 목소리는 길게!"},{"who":"mungchi","text":"…혼자 서 있는 사람은 줄 앞에 세우자. 찾기 쉽게."},{"who":"mungchi","text":"지휘관! 다음에도 네가 세고 내가 부를까?"},{"who":"narr","text":"뭉치가 확성기를 고쳐 멘다."}]
+conflictActionDecision: ["돌아오는 사람을 맞이할 준비가 서툴다","확성기 줄을 펴고 대기선을 만든다","혼자 돌아온 사람을 곁에 두고 일행을 찾아 준다"]
+lines: [{"who":"narr","text":"뭉치가 모래 위에 짧은 줄을 긋는다. 확성기 줄이 발에 엉킨다."},{"who":"mungchi","text":"자, 돌아오면 이쪽으로! 줄 맞춰서 천천히!"},{"who":"mungchi","text":"혼자 돌아온 사람은 내 옆에 서. 일행이 오면 같이 찾아보자."},{"who":"mungchi","text":"지휘관! 다음에도 네가 세고 내가 부를까?"},{"who":"narr","text":"뭉치가 확성기를 고쳐 멘다."}]
 cue: "줄을 풀고 입구 쪽을 가리킨다; 과장된 미소 뒤 잠깐 주춤"
 estimatedReadingSeconds: 13
 skipReplay: "선택 컷, L2 카드 진입 즉시 허용; 읽기 전용 재생"
@@ -70,7 +70,7 @@ location: "피난 캠프, 실제 결과 뒤"
 cast: ["mungchi","cmd","folk"]
 purpose: "구조된 사람을 숫자가 아니라 함께할 사람으로 받아들이고 뭉치가 앞장을 선택"
 conflictActionDecision: ["돌아온 사람 한 명이 줄 끝에서 망설인다","지휘관이 그 사람 몫까지 수를 센다","뭉치가 스스로 부대원 곁에 서기로 한다"]
-lines: [{"who":"narr","text":"돌아온 사람 하나가 줄 끝에서 발을 멈춘다. 뭉치가 확성기를 든다."},{"who":"mungchi","text":"자, 이쪽으로! 어… 줄에 서기 싫으면 옆에 서도 돼!"},{"who":"narr","text":"지휘관이 줄 밖의 사람 쪽으로 손을 펴고, 숫자를 하나 더 센다."},{"who":"mungchi","text":"…아, 저 사람도 우리 부대구나."},{"who":"mungchi","text":"나도 여기 설래. 무섭긴 한데, 맨 앞이면 뒤에 몇 명 있는지 알잖아!"},{"who":"mungchi","text":"봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!"}]
+lines: [{"who":"narr","text":"돌아온 사람 하나가 줄 끝에서 발을 멈춘다. 뭉치가 확성기를 든다."},{"who":"mungchi","text":"자, 이쪽으로! 어… 줄에 서기 싫으면 옆에 서도 돼!"},{"who":"narr","text":"지휘관이 줄 밖의 사람 쪽으로 손을 펴고, 숫자를 하나 더 센다."},{"who":"mungchi","text":"…아, 저 사람도 우리 부대구나."},{"who":"mungchi","text":"나도 같이 갈래! 무섭긴 한데, 길 잃은 사람들이 내 목소리를 듣고 찾아올 수 있잖아."},{"who":"mungchi","text":"봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!"}]
 cue: "확성기 내렸다 다시 들기; 줄 밖 사람의 손짓, 지휘관 고개 끄덕임"
 estimatedReadingSeconds: 17
 skipReplay: "기존 scene seen은 시작/스킵 포함; 지급과 별도. 지난 이야기 읽기 전용; 카드 확인은 별도 큐 요청"
@@ -426,7 +426,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "생활 속 점검·허세·배려"
 conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"인원 점검! …빨랫줄에 매달린 건 빼고!"}]
+lines: [{"who":"mungchi","text":"인원 점검! 어, 빨랫줄에 걸린 옷을 사람으로 셌네!"}]
 cue: "빨랫줄 쪽을 보다가 손 내림"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
@@ -451,7 +451,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "생활 속 점검·허세·배려"
 conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"이 끈은 내 확성기 거야. 매듭 세 개! 하나면 불안하거든."}]
+lines: [{"who":"mungchi","text":"확성기 끈 다시 묶었어. 뛰다가 떨어뜨리면 큰일이잖아!"}]
 cue: "끈 매듭 확인"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
@@ -476,8 +476,8 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "생활 속 점검·허세·배려"
 conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"자, 오른쪽을 보시면~ 아, 나도 오른쪽으로 돌 뻔했다!"}]
-cue: "몸 반 바퀴 돌다 멈춤"
+lines: [{"who":"mungchi","text":"자, 오른쪽을 보시면~ 앗, 내 오른쪽 말고 너희 오른쪽!"}]
+cue: "맞은편 사람 기준으로 손을 바꿔 가리킴"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -601,7 +601,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "생활 속 점검·허세·배려"
 conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"확성기 닦았더니 내 얼굴이 보여. 표정 연습도 된다!"}]
+lines: [{"who":"mungchi","text":"확성기 닦고 있어. 입 대는 데는 깨끗해야지!"}]
 cue: "마른 천으로 닦기"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
@@ -626,7 +626,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "생활 속 점검·허세·배려"
 conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"물 한 모금! 큰 목소리도 목이 있어야 나오지."}]
+lines: [{"who":"mungchi","text":"물 좀 마실게. 아침부터 떠들었더니 목이 말라!"}]
 cue: "물컵 들기"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
@@ -701,8 +701,8 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "생활 속 점검·허세·배려"
 conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"누가 내 자리 표시 옆에 점 찍었어? 좋아, 옆 자리도 생겼네!"}]
-cue: "빈 자리 쪽 손짓"
+lines: [{"who":"mungchi","text":"내 옆에 앉을 자리도 만들어 놨어. 지휘관, 쉬었다 가!"}]
+cue: "옆 자리를 가리킴"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -726,8 +726,8 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "생활 속 점검·허세·배려"
 conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"조용히 걸어 볼까? 하나, 둘… 으악, 모래 소리도 크다!"}]
-cue: "발끝으로 걷기"
+lines: [{"who":"mungchi","text":"쉿, 쉬는 사람 있잖아. 오늘은 확성기 없이 점검할 거야!"}]
+cue: "확성기를 끄고 조용히 걸음"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -751,7 +751,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "생활 속 점검·허세·배려"
 conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"대장은 쉬는 것도 시범 보여야 돼! …자, 딱 한 모금만 더."}]
+lines: [{"who":"mungchi","text":"대장도 쉬는 시간은 있어야지! 나도 잠깐 앉을래."}]
 cue: "물컵 옆에 앉기"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
@@ -949,10 +949,10 @@ requiredSeen: ["dawn1_3"]
 cycleLStars: "1회차 3장 새벽 이후; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "모르는 것을 단정하지 않기"
+purpose: "확인되지 않은 정보를 단정하지 않기"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"기록에 빈칸 있다고 아무 숫자나 채우면 안 돼. 빈칸도 세어야지."}]
-cue: "빈칸을 가리킴"
+lines: [{"who":"mungchi","text":"명부에 확인 안 된 사람이 있으면 다시 찾아보자. 대충 적으면 안 돼!"}]
+cue: "명부를 가리킴"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "쪽지의 과거/책임 대사 없음; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
@@ -974,10 +974,10 @@ requiredSeen: ["dawn1_4"]
 cycleLStars: "1회차 4장 새벽 이후; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "숫자보다 이름"
+purpose: "이름과 응답으로 서로 확인"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"지휘관! 이름 부르면 고개 한 번씩 돌리기! 숫자 세기 전에."}]
-cue: "고개를 돌림"
+lines: [{"who":"mungchi","text":"이름 부르면 손 들어 줘! 누가 대답 안 했는지 확인해야 하니까."}]
+cue: "손을 들며 시범"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "추모비 마지막 줄/신원 금지; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
@@ -1024,10 +1024,10 @@ requiredSeen: ["confession"]
 cycleLStars: "1회차 L56 고백 이후, ending1 전; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "첫 고백 이후의 침묵"
-conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"하루 이름을 불렀더니… 조금 조용해졌어. 내 목소리가."}]
-cue: "확성기를 끔"
+purpose: "고백 뒤 두려움을 인정하고 동료에게 도움 요청"
+conflictActionDecision: ["고백 이후 곰곰이를 마주할 두려움","지휘관에게 직접 도움 요청","생사나 결말 단정 없이 함께 가기로 한다"]
+lines: [{"who":"mungchi","text":"하루 얘기 들어 줘서 고마워. 곰곰이를 만나러 갈 땐 내 옆에 있어 줘."}]
+cue: "확성기를 내려놓고 지휘관을 바라봄"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "생사·부활·사고 전모 금지; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
@@ -1049,13 +1049,13 @@ requiredSeen: ["ending1"]
 cycleLStars: "1회차 엔딩 이후, ending2 전; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "빈 탈을 지닌 채 살아가기"
+purpose: "빈 탈을 버리지 못하는 마음과 2회차 광장 배치 연결"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"탈은 걸어 두자. 다시 쓸 사람을 기다리자는 건 아니야. …그냥, 잘 보이는 데."}]
+lines: [{"who":"mungchi","text":"이 탈, 광장에 걸어 둘래. …아직 버릴 수는 없겠어."}]
 cue: "광장 쪽을 바라봄"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
-variants: "prologue2의 광장 빈 탈 배치와 연결; 새 물건 상태 변경 금지; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
+variants: "prologue2의 광장 빈 탈 배치와 연결; 아직 작별하지 못한 감정 유지; 새 물건 상태 변경 금지"
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","story.js SCENES.ending1","CANON.md"]
 ```
@@ -1076,7 +1076,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "지휘관의 셈을 존중"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"지휘관, 네가 셀 때 난 옆에 있을게. 네 몫까지 대신 세진 않을게."}]
+lines: [{"who":"mungchi","text":"지휘관, 네가 사람들 셀 때 난 곁에 있을게. 혼자 두지 않을 거야."}]
 cue: "지휘관 옆에 섬"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
@@ -1226,8 +1226,8 @@ location: "기존 호출/성장/편성/결과/마을 화면; 전투 캔버스 �
 cast: ["mungchi"]
 purpose: "결과 중립화"
 conflictActionDecision: ["실제 이벤트","해당 사건에만 반응","보상·수치·결과 변화 없음"]
-lines: [{"who":"mungchi","text":"인원 점검! 지휘관, 숫자 같이 보자. …돌아올 자리는 남겨 뒀어!"}]
-cue: "결과 숫자 쪽 손짓"
+lines: [{"who":"mungchi","text":"이겼다! 지휘관, 남은 인원부터 확인하자. 흩어진 사람도 찾아야지!"}]
+cue: "인원 확인을 위해 주변을 살핌"
 estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "현행 winLine은 승리만, 무손실 아님. 기존 문구 '다 셌어! 한 명도 안 빠졌어. …이번엔 진짜로.'는 일반 승리에 폐기 후보. 별3 후보도 무손실 주장 금지. 동시 결과 후보는 1개만 선택"
@@ -1301,7 +1301,7 @@ location: "기존 호출/성장/편성/결과/마을 화면; 전투 캔버스 �
 cast: ["mungchi"]
 purpose: "별3 성취"
 conflictActionDecision: ["실제 이벤트","해당 사건에만 반응","보상·수치·결과 변화 없음"]
-lines: [{"who":"mungchi","text":"별 셋! 지휘관, 오늘 숫자는 크게 써도 되겠다!"}]
+lines: [{"who":"mungchi","text":"별 셋이다! 지휘관, 오늘은 우리 부대 자랑 좀 해도 되지?"}]
 cue: "별 결과 표시 쪽 손짓"
 estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
