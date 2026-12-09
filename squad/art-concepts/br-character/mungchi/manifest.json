@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "track": "BR-A1",
+  "character": "mungchi",
+  "status": "PARTIAL_HOLD",
+  "source_main": "45d4e344a540369c461cb3af5b6e825b49d79157",
+  "source_prs": [
+    {
+      "number": 182,
+      "merge": "b3b1663c646e4a67274eb259240c66c9033b2c7e"
+    },
+    {
+      "number": 177,
+      "head": "cc6a0ab573f48650dfb175f73df530257c87f90f"
+    }
+  ],
+  "source_cast": "squad/work/base-remaster/cast/mungchi.md",
+  "appearance_reference": {
+    "candidate_path": "squad/art-concepts/br-character/mungchi-base-v02.webp",
+    "candidate_ref": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+    "candidate_blob": "488074aa78f9d0763268b4c4e8bb577608c0725c",
+    "product_references": [
+      {
+        "path": "squad/assets/town/portraits.webp",
+        "blob": "ec88e32e23442c1736ae89070edb719b980de1a9",
+        "inspection": "첫 셀 직접 시각 확인; 별도 crop 생성 미실행"
+      },
+      {
+        "path": "squad/assets/town/town-cast.webp",
+        "blob": "480ed85cb17f8922c1c955bb826b2c7e4353a",
+        "inspection": "첫 셀 직접 시각 확인; 별도 crop 생성 미실행"
+      },
+      {
+        "path": "squad/art-src/town/cast.webp",
+        "blob": "5350eaa788bdcc43936a996901f95f797c8a72a4",
+        "inspection": "첫 셀 직접 시각 확인"
+      },
+      {
+        "path": "squad/art-concepts/remaster/batches/A06/hero-mungchi-15f-v01.png",
+        "blob": "8d430ab6710937ff09df92d39630b5b77898ed91",
+        "inspection": "뭉치 단독 전투 원화 시트 직접 열람; 실제 런타임 캔버스 검수 미실행"
+      },
+      {
+        "path": "squad/assets/pix/heroines.js",
+        "blob": "db133da95dc4e5c40b1e8ec03475c5a17db18aa3",
+        "inspection": "정의 머리 확인; 제품 미변경"
+      }
+    ],
+    "notes": "귤빛 단발·남색 장교모·노랑 스카프·확성기·견장 유지. #177 후보의 긴 하의/코트는 원화 후보이며 SD의 밝은 하의/황동 확성기와 달라 정본 외형 변경 승인 아님."
+  },
+  "drive_folder": "https://drive.google.com/drive/folders/1RY9z-_6aihH722z7QpEKHUjee-24dV7k",
+  "assets": [
+    {
+      "id": "br_a1_mungchi_hero_v01",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp",
+      "reuse": false,
+      "purpose": "개별 고해상도 대표 전신, 기본 밝은 표정 및 소품·복장 참고",
+      "related_scenes": [
+        "join_mungchi"
+      ],
+      "candidate_scene_condition": "기존 합류 실제 지급 후, when.join=mungchi / 기존 sceneReached 순서 보존. 대표 원화 열람 hook 별도.",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "appearance_reference": {
+        "path": "squad/art-concepts/br-character/mungchi-base-v02.webp",
+        "ref": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "blob_sha": "488074aa78f9d0763268b4c4e8bb577608c0725c"
+      },
+      "original": {
+        "name": "mungchi-hero-v01.png",
+        "drive_id": "1WldJfJm3903bhVmSOEs4TIjDe6vnxGA9",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "bytes": 2205810,
+        "sha256": "3ec2a0622d90853aca7f728846cdfe078e6b10238afb83a4c514318d383d29ce",
+        "mode": "RGBA",
+        "verified": "Drive metadata checksum and byte size match local"
+      },
+      "conversion": {
+        "name": "mungchi-hero-v01.webp",
+        "drive_id": "1Gac-upG5uiG4sRhIsdjYkQg4Dt5CGpI9",
+        "dimensions": [
+          768,
+          1152
+        ],
+        "bytes": 168412,
+        "sha256": "87a47278e3eb44d01dd2499808b53e9e0acaa5d6d2b8deb62d0397afb91723e8",
+        "blob_sha": "731a56f9c0f88caa6821c784be601e30a1075929",
+        "mode": "RGBA WebP Q87",
+        "verified": "Drive checksum/size 및 Git create_blob SHA 로컬과 일치"
+      },
+      "quality_status": "CANDIDATE_HOLD",
+      "review": "신규 단독 전신 생성 성공. 외형 식별 요소 일치. 바지·코트·별 모자 등 #177 후보 계승, 제품 SD와 차이. 알파 존재(원본 alpha 0 약56.8%, 최대254), 배경 분리 최종 검수 및 게임 내 표시 미실행. 다른 표정/CG 대체 완료 아님.",
+      "product_applied": false
+    }
+  ],
+  "reused_assets": [
+    {
+      "id": "br_a1_mungchi_base_v02",
+      "path": "squad/art-concepts/br-character/mungchi-base-v02.webp",
+      "character": "mungchi",
+      "purpose": "기본 대화/캐릭터 소개 초상 후보 및 A2 외형 참고",
+      "related_scenes": [
+        "join_mungchi"
+      ],
+      "scene_mapping_status": "후보; 실제 표시 hook 별도, 승인 장면 조건 유지",
+      "expression_pose": "자신감 있는 웃음·확성기",
+      "props": "확성기",
+      "appearance_reference": "귤빛 단발·남색 장교모·노랑 스카프",
+      "source_cast": "squad/work/base-remaster/cast/mungchi.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "original_status": "v02 PNG in private Drive; individual crop derived, not independently generated",
+      "conversion_status": "336×505 WebP RGB Q88; opaque background; separator removed",
+      "dimensions": [
+        336,
+        505
+      ],
+      "bytes": 50060,
+      "sha256": "d7bdf76adca950f42cfc4487809b54afe1fd00b7bcf0fae8ecc76ebf8a6cdbf6",
+      "blob_sha": "488074aa78f9d0763268b4c4e8bb577608c0725c",
+      "product_applied": false,
+      "review": "표정 대비(비장함·피로·안도) 미제작",
+      "candidate_scene_condition": "기존 when.join='mungchi' (sceneReached), 실제 소유; 신규 합류 결과 뒤; prologue 기존 순서 유지",
+      "source_ref": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "reuse": true,
+      "quality_status": "REFERENCE_ONLY",
+      "review_verified": "개별 이미지 실제 열람 및 exact ref blob 일치. 기존 SHA256은 #177 manifest 인수값, 독립 재계산하지 않음.",
+      "delivery_path": null,
+      "dependency": "후속 실제 적용 시 #177 파일 머지 또는 별도 승인 복사 필요. 본 PR 신규 원화 파일은 독립."
+    },
+    {
+      "id": "br_a1_mungchi_command_v01",
+      "path": "squad/art-concepts/br-character/mungchi-command-v01.webp",
+      "character": "mungchi",
+      "purpose": "전신·행동·표정 및 A2 레퍼런스 후보; 장면 CG 완성본 아님",
+      "related_scenes": [
+        "br_mungchi_skill"
+      ],
+      "scene_mapping_status": "시각 연출 참고만; 원고 장면 조건과 정확한 동작 별도 검수",
+      "candidate_scene_conditions": [
+        {
+          "id": "br_mungchi_skill",
+          "condition": "joined(mungchi) AND 실제 대장=mungchi; 기술 소개 또는 판 밖 컷인, 전투 캔버스 글 금지"
+        }
+      ],
+      "expression_pose": "확성기로 앞을 가리키며 지휘하는 전신",
+      "props": "확성기, 장교모, 스카프",
+      "appearance_reference": "귤빛 단발·남색 장교모·노랑 스카프",
+      "source_cast": "squad/work/base-remaster/cast/mungchi.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "source_sheet": "squad/art-concepts/br-character/core-trio-poses-v01.webp",
+      "crop_px": [
+        4,
+        3,
+        398,
+        642
+      ],
+      "original_status": "PNG original in private Drive BR-A1/core-trio-poses-v01.png; GitHub converted WebP only",
+      "conversion_status": "WebP Q90 RGB; opaque background; panel border removed",
+      "dimensions": [
+        394,
+        639
+      ],
+      "bytes": 48062,
+      "sha256": "f26821b1da4245e1589715414d049e694e365c5fdd75a47c4c3e3faaf521e43e",
+      "blob_sha": "87792c010f22a9fc86eb88e0b259bda7cf51b303",
+      "product_applied": false,
+      "review": "지휘 자세 참고. 원고의 단호한 무표정 대신 웃음이 강하여 해당 스킬 장면 최종 채택 보류. 하의·코트는 후보.",
+      "source_ref": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "reuse": true,
+      "quality_status": "REFERENCE_ONLY",
+      "review_verified": "개별 이미지 실제 열람 및 exact ref blob 일치. 기존 SHA256은 #177 manifest 인수값, 독립 재계산하지 않음.",
+      "delivery_path": null,
+      "dependency": "후속 실제 적용 시 #177 파일 머지 또는 별도 승인 복사 필요. 본 PR 신규 원화 파일은 독립."
+    },
+    {
+      "id": "br_a1_mungchi_rest_v01",
+      "path": "squad/art-concepts/br-character/mungchi-rest-v01.webp",
+      "character": "mungchi",
+      "purpose": "전신·행동·표정 및 A2 레퍼런스 후보; 장면 CG 완성본 아님",
+      "related_scenes": [
+        "br_mungchi_bond_05"
+      ],
+      "scene_mapping_status": "시각 연출 참고만; 원고 장면 조건과 정확한 동작 별도 검수",
+      "candidate_scene_conditions": [
+        {
+          "id": "br_mungchi_bond_05",
+          "condition": "joined(mungchi) AND syncBond next=5 AND p>=100 AND seen(confession)"
+        }
+      ],
+      "expression_pose": "확성기를 내려놓고 앉아 편안하게 웃는 전신",
+      "props": "확성기, 접이식 의자",
+      "appearance_reference": "귤빛 단발·남색 장교모·노랑 스카프",
+      "source_cast": "squad/work/base-remaster/cast/mungchi.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "source_sheet": "squad/art-concepts/br-character/core-trio-poses-v01.webp",
+      "crop_px": [
+        4,
+        647,
+        398,
+        1308
+      ],
+      "original_status": "PNG original in private Drive BR-A1/core-trio-poses-v01.png; GitHub converted WebP only",
+      "conversion_status": "WebP Q90 RGB; opaque background; panel border removed",
+      "dimensions": [
+        394,
+        661
+      ],
+      "bytes": 54770,
+      "sha256": "92c64207cd63efd2763b4f493b178dafec8d12689183cb3fb20234e099aea7dc",
+      "blob_sha": "08fe7d751f80a9fde9eb8c33166d342e1a924a29",
+      "product_applied": false,
+      "review": "휴식 연출 참고. 인연5 원고의 담담한 표정과는 다름. confession 이후 장면 조건 보존.",
+      "source_ref": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "reuse": true,
+      "quality_status": "REFERENCE_ONLY",
+      "review_verified": "개별 이미지 실제 열람 및 exact ref blob 일치. 기존 SHA256은 #177 manifest 인수값, 독립 재계산하지 않음.",
+      "delivery_path": null,
+      "dependency": "후속 실제 적용 시 #177 파일 머지 또는 별도 승인 복사 필요. 본 PR 신규 원화 파일은 독립."
+    }
+  ],
+  "pending": [
+    {
+      "id": "br_mungchi_bond_01",
+      "condition": "joined(mungchi) AND syncBond next=1 AND p>=0 AND maxL>2",
+      "need": "빵을 먹다 한 입 권하는 장난스러운 일상 CG",
+      "status": "MISSING"
+    },
+    {
+      "id": "br_mungchi_bond_02",
+      "condition": "joined(mungchi) AND syncBond next=2 AND p>=10 AND maxL>2",
+      "need": "피로 표정/행동 원화 및 물, 지문 우선",
+      "status": "MISSING"
+    },
+    {
+      "id": "br_mungchi_bond_03",
+      "condition": "joined(mungchi) AND syncBond next=3 AND p>=30 AND maxL>2",
+      "need": "캠프 입구, 웃음 없는 얼굴과 확성기를 꽉 쥔 떨리는 손",
+      "status": "MISSING"
+    },
+    {
+      "id": "br_mungchi_bond_04",
+      "condition": "joined(mungchi) AND syncBond next=4 AND p>=60 AND maxL>2 AND seen(confession)",
+      "need": "모자를 무릎에 놓고 고개를 숙인 개인 CG",
+      "status": "MISSING"
+    },
+    {
+      "id": "br_mungchi_bond_05",
+      "condition": "joined(mungchi) AND syncBond next=5 AND p>=100 AND maxL>2 AND seen(confession)",
+      "need": "확성기를 내려놓고 지휘관을 향한 담담한 생환 약속; 기존 rest는 연출 참고",
+      "status": "MISSING"
+    }
+  ],
+  "other_gaps": [
+    "웃음 없는 단호한 위험 지휘 전신",
+    "일상 별도 복장",
+    "장난/집중/단호/피로·불안/담담한 미소 표정의 개별 변형",
+    "확성기·모자·빵·물 개별 소품",
+    "투명 배경 제품 적합성 확인",
+    "기존 제품 초상/마을 SD 개별 crop 및 실제 런타임 전투 스프라이트 표시 검수"
+  ],
+  "rejected_generations": [
+    {
+      "gen_id": "594e3575-27a2-44ec-b35d-e082489174a3",
+      "reason": "단독 bond03 요청이 다인 아닌 단일 캐릭터 통합 인포그래픽으로 생성됨; 복장/구도 혼입; 납품 제외"
+    },
+    {
+      "gen_id": "906e8232-500b-4225-9103-c146c1cc317c",
+      "reason": "개별 초상 재열람 후에도 통합 시트 반복; 납품 제외, CG 제작 새 세션 이관"
+    }
+  ],
+  "guards": [
+    "L56 confession 전 하루 이름/얼굴/사고/약속 금지",
+    "지휘관 외형/성별 임의 확정 금지",
+    "A2 메인 confession/퍼레이드 중복 금지",
+    "tape5/lastline/chief56/ending2 공개 조건 유지",
+    "인연4/5 confession seen 가드, 늦은 열람 회상형",
+    "제품 런타임, 엔진, 저장, SW, 버전, 기존 전투 그래픽, PLAN, 공통 manifest 불변"
+  ],
+  "validation": {
+    "new_files": 1,
+    "originals_verified": 1,
+    "converted_drive_verified": 1,
+    "github_blob_verified": 1,
+    "visual_review": "후보 검토, 승인 아님",
+    "product_tests": "NOT_RUN (비제품 에셋)",
+    "independent_review": "HOLD",
+    "product_applied": false
+  }
+}
