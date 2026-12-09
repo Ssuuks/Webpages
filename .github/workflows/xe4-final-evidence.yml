@@ -1,0 +1,49 @@
+name: X-E4 remaining normal-growth evidence (do not merge)
+on:
+  push:
+    branches: [chat/test-xe4-final-20261209]
+    paths: ['.github/workflows/xe4-final-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  growth-gap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 36f1856256ac870f1f2333cd7e195fbd8edd12ca
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Existing direct mixed growth path through cycle 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 36f1856256ac870f1f2333cd7e195fbd8edd12ca
+          mkdir -p artifacts
+          node --input-type=module <<'NODE' | tee artifacts/xe4-summary.json
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {growthFlow} from './squad/tools/dr3-runner.mjs';
+          import * as S from './squad/assets/store.js';
+          import * as Q from './squad/assets/quest.js';
+          import * as L from './squad/assets/lab.js';
+          import * as M from './squad/assets/mates.js';
+          import * as R from './squad/assets/roster.js';
+          const run=growthFlow('direct',101,'mixed',{cycles:2});
+          const d=run.save;
+          fs.writeFileSync('artifacts/xe4-growth.json',JSON.stringify(run));
+          const result={seed:101,path:'direct',strategy:'mixed',stuck:run.stuck||null,reached:run.levels.at(-1),end:{cycle:d.cycle,maxL:d.maxL,coins:d.coins,parts:d.parts,upg:Object.fromEntries(S.UPGRADES.map(x=>[x.id,S.upgLv(d,x.id)])),heroes:d.heroes,deck:d.deck,fac:d.fort.fac,notes:Q.notes(d),missing:Q.notesInfo(d).list.filter(x=>!x.done).map(x=>x.L),lab:L.labInfo(d),mates:R.MATE_IDS.map(id=>({id,joined:M.joined(d,id),canLead:M.canLead(d,id),canSup:M.canSup(d,id),mate:M.mateOf(d,id)}))},alerts:run.raids.map(a=>({c:a.c,k:a.k,how:a.how,won:a.result?.won,attempts:a.attempts.length,settled:a.attempts.every(x=>x.settled)})),repairs:run.repairs};
+          console.log(JSON.stringify(result));
+          assert.ok(d.coins>=0&&d.parts>=0);
+          assert.ok(run.raids.every(a=>a.attempts.every(x=>x.settled)));
+          assert.ok(!run.stuck && run.levels.at(-1)?.c===2 && run.levels.at(-1)?.L===60,'normal growth did not reach cycle 2 L60');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: xe4-growth-36f1856256ac870f1f2333cd7e195fbd8edd12ca
+          path: artifacts/
+          retention-days: 14
