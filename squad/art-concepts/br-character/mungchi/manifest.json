@@ -93,6 +93,49 @@
       "quality_status": "CANDIDATE_HOLD",
       "review": "신규 단독 전신 생성 성공. 외형 식별 요소 일치. 바지·코트·별 모자 등 #177 후보 계승, 제품 SD와 차이. 알파 존재(원본 alpha 0 약56.8%, 최대254), 배경 분리 최종 검수 및 게임 내 표시 미실행. 다른 표정/CG 대체 완료 아님.",
       "product_applied": false
+    },
+    {
+      "id": "br_a1_mungchi_bond_03_v01",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-03-v01.webp",
+      "reuse": false,
+      "purpose": "인연3 개인 CG: 어두운 캠프 입구의 두려움과 책임감",
+      "related_scenes": [
+        "br_mungchi_bond_03"
+      ],
+      "candidate_scene_condition": "joined(mungchi) AND syncBond next=3 AND p>=30 AND maxL>2",
+      "visibility": "제작자 전용; 플레이어 미노출. 인연3 조건에서만 후보. 하루/사고 회상/지휘관 외형 없음.",
+      "appearance_reference": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp",
+        "ref": "7f2d1ccb6cf175ecb3027f7af6a36e218419d36a",
+        "blob_sha": "731a56f9c0f88caa6821c784be601e30a1075929"
+      },
+      "original": {
+        "name": "mungchi-bond-03-v01.png",
+        "drive_id": "1jywLvhlZVrul4oKsRCXLczPB_TAvN1VE",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2071226,
+        "sha256": "e3252bf8814d95f3c708e0484ffcdaaa6239573e57ee60d4e25ae7b36646a4a9",
+        "verified": "Drive metadata size and SHA256 match local"
+      },
+      "conversion": {
+        "name": "mungchi-bond-03-v01.webp",
+        "drive_id": "1seqfiWaeWKJ5YomfpyyLLAdiaEP9tTT-",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 170866,
+        "sha256": "5d642d1751dafffd69adb04b50eec2ab93020930e935e479b58afa5416c798ab",
+        "blob_sha": "3d01ed978b6a5d4366222c7e3e862fbf0ffcc8b9",
+        "mode": "RGB WebP Q88",
+        "verified": "Drive size/SHA256, Git blob SHA match local"
+      },
+      "quality_status": "CANDIDATE_HOLD",
+      "review": "독립 단일 장면. 장교모·스카프·확성기·단발 일치, 긴장 표정 및 어두운 입구, 따뜻한 등불. 눈가의 습기와 땀은 원고의 공포 연출 후보. 가로 CG 세로 화면 배치 및 실제 장면 표시 미검증. 제품 적용 없음.",
+      "product_applied": false
     }
   ],
   "reused_assets": [
@@ -234,12 +277,6 @@
       "status": "MISSING"
     },
     {
-      "id": "br_mungchi_bond_03",
-      "condition": "joined(mungchi) AND syncBond next=3 AND p>=30 AND maxL>2",
-      "need": "캠프 입구, 웃음 없는 얼굴과 확성기를 꽉 쥔 떨리는 손",
-      "status": "MISSING"
-    },
-    {
       "id": "br_mungchi_bond_04",
       "condition": "joined(mungchi) AND syncBond next=4 AND p>=60 AND maxL>2 AND seen(confession)",
       "need": "모자를 무릎에 놓고 고개를 숙인 개인 CG",
@@ -279,10 +316,10 @@
     "제품 런타임, 엔진, 저장, SW, 버전, 기존 전투 그래픽, PLAN, 공통 manifest 불변"
   ],
   "validation": {
-    "new_files": 1,
-    "originals_verified": 1,
-    "converted_drive_verified": 1,
-    "github_blob_verified": 1,
+    "new_files": 2,
+    "originals_verified": 2,
+    "converted_drive_verified": 2,
+    "github_blob_verified": 2,
     "visual_review": "후보 검토, 승인 아님",
     "product_tests": "NOT_RUN (비제품 에셋)",
     "independent_review": "HOLD",
