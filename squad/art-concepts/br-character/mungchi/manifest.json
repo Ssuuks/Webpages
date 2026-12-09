@@ -305,6 +305,14 @@
     {
       "gen_id": "906e8232-500b-4225-9103-c146c1cc317c",
       "reason": "개별 초상 재열람 후에도 통합 시트 반복; 납품 제외, CG 제작 새 세션 이관"
+    },
+    {
+      "gen_id": "2b5064db-7624-4a7c-b5aa-c14a386288ad",
+      "reason": "인연1 단독 장면 대신 흰색 군복 통합 캐릭터 시트 생성; 외형 및 레이아웃 불일치; Drive/GitHub 미등록"
+    },
+    {
+      "gen_id": "447c534b-fa5a-41a5-a05d-f994860ce448",
+      "reason": "개별 base-v02 재입력 후에도 인연1 단독 장면 대신 통합 시트; 지휘관 외형 노출 및 하의 변경 후보 포함; 납품 제외. 반복 중단, 장면별 새 세션 권고"
     }
   ],
   "guards": [
@@ -320,7 +328,7 @@
     "originals_verified": 2,
     "converted_drive_verified": 2,
     "github_blob_verified": 2,
-    "visual_review": "후보 검토, 승인 아님",
+    "visual_review": "대표 전신 및 인연3 단독 후보 확인; 인연1 실패 2회 제외; 제품/독립 승인 전",
     "product_tests": "NOT_RUN (비제품 에셋)",
     "independent_review": "HOLD",
     "product_applied": false
