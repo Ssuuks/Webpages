@@ -1,5 +1,32 @@
 # BR-A1 모루 원화 갤러리
 
+## 시선과 구도 비교 v04
+
+대표 전신은 정면, 훈련은 화면 왼쪽을 향한다. 훈련에서는 모루를 화면 오른쪽에 배치하고 왼쪽에 상대가 있을 공간을 두었다. 배식은 그릇을 내려다보는 v03을 유지했다.
+
+[아래를 보는 배식 v03](moru-serving-sol-v03.webp) · [장면 및 파일 정보](manifest.json)
+
+### 대표 전신
+
+| 기존 v02 | v04 구도 후보 |
+| --- | --- |
+| ![v02 대표 전신](moru-fullbody-sol-v02.webp) | ![v04 대표 전신](moru-fullbody-sol-v04.webp) |
+| [PNG](originals/moru-fullbody-sol-v02.png) · [WebP](moru-fullbody-sol-v02.webp) | [PNG](originals/moru-fullbody-sol-v04.png) · [WebP](moru-fullbody-sol-v04.webp) · [편집 지시서](prompts/fullbody-v04.txt) |
+
+코와 양쪽 눈이 정면을 향하고 카메라를 곧게 본다. 양개문 중심에 서서 한 손을 허리에 얹고 다른 손에 붉은 글러브를 든다. 머리와 두 부츠가 프레임 안에 들어온다.
+
+### 좋은 눈을 가졌네요
+
+| 기존 v03 | v04 구도 후보 |
+| --- | --- |
+| ![v03 좋은 눈을 가졌네요](moru-bond-03-sol-v03.webp) | ![v04 좋은 눈을 가졌네요](moru-bond-03-sol-v04.webp) |
+| [PNG](originals/moru-bond-03-sol-v03.png) · [WebP](moru-bond-03-sol-v03.webp) | [PNG](originals/moru-bond-03-sol-v04.png) · [WebP](moru-bond-03-sol-v04.webp) · [편집 지시서](prompts/bond-03-v04.txt) |
+
+모루를 화면 오른쪽에 배치했다. 얼굴과 눈, 들어 올린 글러브가 모두 화면 왼쪽을 향하고 차양 아래 상대가 설 공간을 비웠다. 보이는 쪽 뺨에 붕대가 그려져 v03과 착용 쪽이 다르게 읽힌다.
+
+## 이전 표정·체형·복장 제작분
+
+
 ## 표정 비교 v03
 
 대표 전신 v02의 자신만만한 웃음, 배식의 편안함, 훈련에서 상대를 살피는 집중이 각각 다르게 보이도록 했다. 전신은 v02를 기준으로 두고 배식과 훈련의 표정·시선·고개 각도를 수정했다.

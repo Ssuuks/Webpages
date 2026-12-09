@@ -64,5 +64,17 @@
     "status": "DONE",
     "attempts": 1,
     "prompt": "prompts/bond-03-v03.txt"
+  },
+  {
+    "id": "fullbody-v04",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/fullbody-v04.txt"
+  },
+  {
+    "id": "bond-03-v04",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/bond-03-v04.txt"
   }
 ]

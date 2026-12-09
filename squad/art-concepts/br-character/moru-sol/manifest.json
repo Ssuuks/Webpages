@@ -938,6 +938,145 @@
         "bytes": 2674053,
         "sha256": "43afbcfa4b3ccac46cb8139d3c0ebddcf4bc5d1dfcccf86a44b5b99e665df8bc"
       }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_fullbody_v04",
+      "title": "대표 전신",
+      "description": "휴게소 문 앞. 앞치마를 맨 모루가 두 글러브를 한 손에 들고 손님을 맞는다.",
+      "scene": {
+        "id": "join_fox",
+        "condition": "joined(fox) AND NOT seen(join_fox) AND 기존 after 큐"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v02.png",
+        "bytes": 2632489,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "cfe19f528ce71476ba6bdb15a72952e69239227c14c1dae678cccc8072003fc4",
+        "blob_sha": "ee46df6d7cc56d16147a9bb3aef8e5057211055e",
+        "commit_sha": "090638dc05f9ae9f334841ca33bb83073d53e99c",
+        "actual_input": "해당 장면의 기존 PNG 한 장을 외형 기준으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/090638dc05f9ae9f334841ca33bb83073d53e99c/squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v02.png"
+      },
+      "product_applied": false,
+      "usage": "L3 합류 캐릭터 카드 후보. 같은 장면의 배식 CG와 별도 용도.",
+      "variant": "v04",
+      "revision_of": "br_a1_fox_sol_fullbody_v02",
+      "adoption": "pending_user_selection",
+      "review": "코와 양쪽 눈이 정면을 향하고 카메라를 곧게 본다. 양개문 중심에 서서 한 손을 허리에 얹고 다른 손에 붉은 글러브를 든다. 머리와 두 부츠가 프레임 안에 들어온다.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "Redesign the supplied adult Moru full-body illustration as a genuinely FRONT-FACING character portrait. Draw her head on the central axis, nose directed straight at the viewer, both eyes equally visible and looking directly out, head upright without a three-quarter turn. Camera exactly square to her face and shoulders. Let her give an open confident grin, playful and welcoming. A distinct full-body pose: standing squarely in the center of the inn's open double doorway, one boot subtly forward, one hand resting at the waist apron, the other holding the pair of red boxing gloves at knee level. Preserve her exact adult identity, warm complexion, crossed cheek bandage, orange headband, brown high ponytail, off-white athletic tank with dark trim, rust apron, toned athletic body and brown boots. Use the reference's warm hand-inked anime illustration finish. Vertical 2:3 frame with clear margin above the hair and below both boots. A single complete illustration with no lettering, panels, or inset portraits.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/fullbody-v04.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "코와 양쪽 눈이 정면을 향하고 카메라를 곧게 본다. 양개문 중심에 서서 한 손을 허리에 얹고 다른 손에 붉은 글러브를 든다. 머리와 두 부츠가 프레임 안에 들어온다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v04.png",
+        "bytes": 2740767,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "d1f3c3254052c8975608d24885d838e856360f6f97cd52de4331b7b7863ce5f7",
+        "blob_sha": "9ddee2ecf465ab3e1db6e40986b43940f0059720"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v04.webp",
+        "bytes": 425746,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "a719efc9222efe09d593102bc3ad32d346d4eaa5bb59c93562fd1f7f4cfda207",
+        "blob_sha": "beecf11f864e55b6f39223590f26a81f4bdfd0f3"
+      },
+      "drive_original": {
+        "id": "1iuZ4o1TkdHcPE_2YQmPySvtWMrYkHGjh",
+        "url": "https://drive.google.com/file/d/1iuZ4o1TkdHcPE_2YQmPySvtWMrYkHGjh/view?usp=drivesdk",
+        "bytes": 2740767,
+        "sha256": "d1f3c3254052c8975608d24885d838e856360f6f97cd52de4331b7b7863ce5f7"
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_03_v04",
+      "title": "좋은 눈을 가졌네요",
+      "description": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+      "scene": {
+        "id": "br_fox_bond_03",
+        "condition": "joined(fox) AND syncBond next=3 AND p>=30; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v03.png",
+        "bytes": 2674053,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "43afbcfa4b3ccac46cb8139d3c0ebddcf4bc5d1dfcccf86a44b5b99e665df8bc",
+        "blob_sha": "f4f4f1759ccf7a519b6a880a4f3299a585140434",
+        "commit_sha": "090638dc05f9ae9f334841ca33bb83073d53e99c",
+        "actual_input": "해당 장면의 기존 PNG 한 장을 외형 기준으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/090638dc05f9ae9f334841ca33bb83073d53e99c/squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v03.png"
+      },
+      "product_applied": false,
+      "variant": "v04",
+      "revision_of": "br_a1_fox_sol_bond_03_v03",
+      "adoption": "pending_user_selection",
+      "review": "모루를 화면 오른쪽에 배치했다. 얼굴과 눈, 들어 올린 글러브가 모두 화면 왼쪽을 향하고 차양 아래 상대가 설 공간을 비웠다. 보이는 쪽 뺨에 붕대가 그려져 v03과 착용 쪽이 다르게 읽힌다.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "Recompose the supplied adult Moru boxing lesson as an entirely new LEFT-FACING camera setup. Place Moru on the RIGHT half of the wide frame, and place the empty space where the offscreen trainee stands on the LEFT half of the frame. Left means the viewer's left edge of the finished image. Her nose points viewer-left and both her eyes and attention are aimed viewer-left, past the raised red glove positioned immediately to the LEFT of her nose. The camera sees her in a clear left-facing three-quarter profile, not front-facing. She holds the raised glove at shoulder height with a visibly bent elbow in a stationary lesson gesture, the other glove near her ribs. Lips closed and neutral, attentive eyes, focused coach giving a moment for the learner to read the opening. Compose anew, not a pixel mirror: build a diagonal fence behind the right-hand character and put a canvas awning and clear practice space on the left. Preserve her distinct crossed cheek bandage, brown ponytail, orange headband, athletic feminine build, charcoal tank top, warm inked anime finish and two worn red gloves. Daylight practice yard, 16:9 game CG, single illustration, one woman, no visible trainee, attack effects, insets or text.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-03-v04.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "모루를 화면 오른쪽에 배치했다. 얼굴과 눈, 들어 올린 글러브가 모두 화면 왼쪽을 향하고 차양 아래 상대가 설 공간을 비웠다. 보이는 쪽 뺨에 붕대가 그려져 v03과 착용 쪽이 다르게 읽힌다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v04.png",
+        "bytes": 3079985,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "32f0ea90b7de2c6d6b746a39b46f8ebd07dec5f7550ddadec288b92507ac73aa",
+        "blob_sha": "0654effc53907fc9f51b0efefc38c61e14769398"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v04.webp",
+        "bytes": 518618,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "7d93ec3d6e6bf471898bca4fae288cb2bc56a9e6855ba2fb2730bca9ca0b60eb",
+        "blob_sha": "2dd17a7b13b62b4e2e94e21926c297142a462890"
+      },
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "drive_original": {
+        "id": "1FCVER_GPDJuqSBfW7VFY68EpcKm1YORJ",
+        "url": "https://drive.google.com/file/d/1FCVER_GPDJuqSBfW7VFY68EpcKm1YORJ/view?usp=drivesdk",
+        "bytes": 3079985,
+        "sha256": "32f0ea90b7de2c6d6b746a39b46f8ebd07dec5f7550ddadec288b92507ac73aa"
+      }
     }
   ],
   "design_revision_v02": {
@@ -996,6 +1135,22 @@
     ],
     "retained_expression_anchor": "br_a1_fox_sol_fullbody_v02",
     "generation_context": "각 호출에 해당 장면의 v02 PNG와 장면별 표정 편집 지시서만 명시했다. 생성 서비스 내부 문맥은 직접 검증하지 못했다.",
+    "counters": {
+      "new_done": 2,
+      "attempts": 2,
+      "user_interventions": 0
+    },
+    "unfinished": []
+  },
+  "composition_revision_v04": {
+    "status": "pending_user_selection",
+    "compares_to_commit": "090638dc05f9ae9f334841ca33bb83073d53e99c",
+    "revised_assets": [
+      "br_a1_fox_sol_fullbody_v04",
+      "br_a1_fox_sol_bond_03_v04"
+    ],
+    "retained_downward_gaze": "br_a1_fox_sol_serving_v03",
+    "generation_context": "각 호출에 해당 장면의 기존 PNG 한 장과 새 구도 지시서만 명시했다. 생성 서비스 내부 문맥은 직접 검증하지 못했다.",
     "counters": {
       "new_done": 2,
       "attempts": 2,
