@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "track": "BR-A1",
+  "character": "bori",
+  "sourceMain": "537f8268fa600be8c76bde88738ca1d1bb2829e5",
+  "workOrder": {
+    "pr": 193,
+    "ref": "2674aa75b5a7ee65008a8d4d75a13a72d4813632",
+    "path": "squad/art-concepts/br-character/ART-DIRECTOR-BOARD.md",
+    "section": "공통 Work 실행 계약 및 W1"
+  },
+  "sourceCast": {
+    "path": "squad/work/base-remaster/cast/bori.md",
+    "ref": "537f8268fa600be8c76bde88738ca1d1bb2829e5",
+    "gitBlobSha": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199"
+  },
+  "productionNotes": {
+    "path": "squad/art-concepts/br-character/moru-sol/ART-PRODUCTION-NOTES.md",
+    "ref": "537f8268fa600be8c76bde88738ca1d1bb2829e5",
+    "gitBlobSha": "bb3c51eb80e56dbd460f55ac3686244d1bec1463"
+  },
+  "driveFolder": {
+    "id": "1A99EQPij87EgtZFQeTfknj49Jz1dkEo_",
+    "url": "https://drive.google.com/drive/folders/1A99EQPij87EgtZFQeTfknj49Jz1dkEo_"
+  },
+  "references": [
+    {
+      "path": "squad/assets/town/portraits.webp",
+      "gitBlobSha": "ec88e32e23442c1736ae89070edb719b980de1a9",
+      "purpose": "제품 초상. 둘째 열, 첫 행 192×192를 단독 크롭해 대표 원화 1장 입력",
+      "ref": "537f8268fa600be8c76bde88738ca1d1bb2829e5",
+      "reusePolicy": "existing product reference"
+    },
+    {
+      "path": "squad/art-src/town/cast.webp",
+      "gitBlobSha": "5350eaa788bdcc43936a996901f95f797c8a72a4",
+      "purpose": "마을 SD 전신 원화의 치마·부츠·가방 실루엣",
+      "ref": "537f8268fa600be8c76bde88738ca1d1bb2829e5",
+      "reusePolicy": "existing product reference"
+    },
+    {
+      "path": "squad/assets/town/town-cast.webp",
+      "gitBlobSha": "480ed85cb17f8922c1c955bb826b2dc2c7e4353a",
+      "purpose": "제품 마을 SD",
+      "ref": "537f8268fa600be8c76bde88738ca1d1bb2829e5",
+      "reusePolicy": "existing product reference"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A07/hero-bori-15f-v02.png",
+      "gitBlobSha": "a2c7267a01c2c815d98b77eb3605b7e053b7e521",
+      "purpose": "보리 전투 스프라이트 비교",
+      "ref": "537f8268fa600be8c76bde88738ca1d1bb2829e5",
+      "reusePolicy": "existing product reference"
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/heroines/hero_bori/hero_bori-movement-source-v01.png",
+      "gitBlobSha": "40193d06892c13aeaeea2db30588b8d7ee977166",
+      "purpose": "보리 전투 스프라이트 원화 비교",
+      "ref": "537f8268fa600be8c76bde88738ca1d1bb2829e5",
+      "reusePolicy": "existing product reference"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori-base-v02.webp",
+      "gitBlobSha": "b10174b5db19e2a7c54035448bbd662156dcd6b4",
+      "purpose": "대화 초상 후보. 표정과 하네스 디테일 참고",
+      "ref": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "reusePolicy": "reference or optional reuse; requires asset from PR #177 only if later selected"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori-medic-v01.webp",
+      "gitBlobSha": "6dfa69968a48219c2f02d62b4e62931ab9d429f9",
+      "purpose": "붕대 및 의료 가방을 펼치는 직업 행동 재사용 후보. 실제 처치 성공을 보여 주는 용도와 분리",
+      "ref": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "reusePolicy": "reference or optional reuse; requires asset from PR #177 only if later selected"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori-research-v01.webp",
+      "gitBlobSha": "8a7564be4384711e240ea9f0cf62bee0938b3747",
+      "purpose": "관찰에 들뜬 표정 참고. 시험관 포즈에는 인연 매핑 없음",
+      "ref": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "reusePolicy": "reference or optional reuse; requires asset from PR #177 only if later selected"
+    },
+    {
+      "path": "squad/art-concepts/br-character/representative-fox-bori-nabi-v01.png",
+      "gitBlobSha": "4f8378131fb33bf6f457b53c279870f85020866c",
+      "purpose": "보리 가운데 패널 비교만. 안경 및 시험관 정본 미확정",
+      "ref": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "reusePolicy": "reference or optional reuse; requires asset from PR #177 only if later selected"
+    }
+  ],
+  "sceneCoverage": [
+    {
+      "sceneId": "br_bori_bond_01",
+      "status": "CG_DELIVERED",
+      "owner": "bori",
+      "mapping": "BOND_LINES.bori[0]",
+      "requiredJoins": [
+        "bori"
+      ],
+      "requiredSeen": [],
+      "minExistingStage": 1,
+      "existingBondPoints": 0,
+      "existingMaxLGreaterThan": 8,
+      "availability": [
+        "실제 현장 가능",
+        "비경보",
+        "선택 열람"
+      ],
+      "latestGuard": "이전 인연 열람 불필요. 상세 BR4 NPC 정착/전투 소유 조건은 별도이며 여기서 변경하지 않는다."
+    },
+    {
+      "sceneId": "br_bori_bond_02",
+      "status": "CG_DELIVERED",
+      "owner": "bori",
+      "mapping": "BOND_LINES.bori[1]",
+      "requiredJoins": [
+        "bori"
+      ],
+      "requiredSeen": [],
+      "minExistingStage": 2,
+      "existingBondPoints": 10,
+      "existingMaxLGreaterThan": 8,
+      "availability": [
+        "실제 현장 가능",
+        "비경보",
+        "선택 열람"
+      ],
+      "latestGuard": "이전 인연 열람 불필요. 상세 BR4 NPC 정착/전투 소유 조건은 별도이며 여기서 변경하지 않는다."
+    },
+    {
+      "sceneId": "br_bori_bond_03",
+      "status": "PROPOSED_DIALOGUE_FALLBACK",
+      "owner": "bori",
+      "mapping": "BOND_LINES.bori[2]",
+      "requiredJoins": [
+        "bori"
+      ],
+      "requiredSeen": [],
+      "minExistingStage": 3,
+      "existingBondPoints": 30,
+      "existingMaxLGreaterThan": 8,
+      "availability": [
+        "실제 현장 가능",
+        "비경보",
+        "선택 열람"
+      ],
+      "latestGuard": "이전 인연 열람 불필요. 상세 BR4 NPC 정착/전투 소유 조건은 별도이며 여기서 변경하지 않는다."
+    },
+    {
+      "sceneId": "br_bori_bond_04",
+      "status": "PROPOSED_DIALOGUE_FALLBACK",
+      "owner": "bori",
+      "mapping": "BOND_LINES.bori[3]",
+      "requiredJoins": [
+        "bori"
+      ],
+      "requiredSeen": [
+        "dawn1_1"
+      ],
+      "minExistingStage": 4,
+      "existingBondPoints": 60,
+      "existingMaxLGreaterThan": 8,
+      "availability": [
+        "실제 현장 가능",
+        "비경보",
+        "선택 열람"
+      ],
+      "latestGuard": "첫 환자 고백은 dawn1_1 이후. C2-P01 우락이 회복 및 인간 정체 확증 전에는 신원을 지문·명부·외형으로 확정하지 않는다. cast의 우락이 직접 식별 대사와 BR4 공개 순서는 서사 총괄 확인 대상."
+    },
+    {
+      "sceneId": "br_bori_bond_05",
+      "status": "CG_DELIVERED",
+      "owner": "bori",
+      "mapping": "BOND_LINES.bori[4]",
+      "requiredJoins": [
+        "bori"
+      ],
+      "requiredSeen": [
+        "dawn1_1"
+      ],
+      "minExistingStage": 5,
+      "existingBondPoints": 100,
+      "existingMaxLGreaterThan": 8,
+      "availability": [
+        "실제 현장 가능",
+        "비경보",
+        "선택 열람"
+      ],
+      "latestGuard": "dawn1_1 이후. 이전 인연 열람 불필요. 실제 치료·회복·신원 확증은 표현하지 않는다."
+    }
+  ],
+  "gaps": [
+    {
+      "scenes": [
+        "br_bori_bond_03",
+        "br_bori_bond_04"
+      ],
+      "decision": "진지한 대화용 초상과 기존 배경·원고 지문을 우선 제안. 채택 및 실제 표시 검수 대기."
+    },
+    {
+      "scenes": [],
+      "decision": "직업 행동은 #177 medic 후보 재사용 권고. A2 우락이 회복과 메인 사건은 A2 담당."
+    }
+  ],
+  "excluded": [
+    {
+      "sceneId": "br_bori_bond_05",
+      "version": "v01",
+      "reason": "식물 연구처럼 읽히고 핵심 도식이 하단에 몰림. v02로 교체. 납품 수량 제외."
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "br_a1_bori_keyart_v01",
+      "character": "bori",
+      "purpose": "대표 의료 전신",
+      "expressionPose": "가방 끈을 잡고 밝게 맞이하는 보리",
+      "props": "의료 가방, 실용적 붉은 스카프와 무릎 길이 유니폼",
+      "outfit": "제품 초상 기반 크림 의무복, 붉은 스카프, 하네스, 하트 간호모, 오른쪽 볼 반창고",
+      "source": {
+        "path": "squad/assets/town/portraits.webp",
+        "ref": "537f8268fa600be8c76bde88738ca1d1bb2829e5",
+        "crop": [
+          192,
+          0,
+          384,
+          192
+        ],
+        "inputCount": 1
+      },
+      "sceneIds": [],
+      "visibility": "production review only",
+      "sourceStatus": "Drive verified",
+      "convertedStatus": "VERIFIED_BLOB",
+      "reviewStatus": "REVIEW_HOLD",
+      "selectionStatus": "SELECT_HOLD",
+      "productApplied": false,
+      "reuse": false,
+      "inspection": "얼굴, 의무 가방, 두 부츠 확인. 상하 여백이 작아 UI 적용 시 contain 권고.",
+      "original": {
+        "name": "bori-keyart-v01.png",
+        "id": "15PkTq1bIf8THUd3WRLeEKT5FtdULRQJM",
+        "url": "https://drive.google.com/file/d/15PkTq1bIf8THUd3WRLeEKT5FtdULRQJM/view?usp=drivesdk",
+        "bytes": 2182890,
+        "sha256": "ac3775ee6635e919c1d9fb6a8e1760805bb87889d36c21d4dd72219e2c1e8134",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alpha": true
+      },
+      "converted": {
+        "path": "squad/art-concepts/br-character/bori/bori-keyart-v01.webp",
+        "gitBlobSha": "782391903aa4e6492573ae7d03a2433e5689f325",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alpha": true,
+        "bytes": 277930,
+        "sha256": "d95d1ac983c8edcddbc8abccbe71ecded6fb179e36cbd3ea5dc82c56fceeaef3",
+        "status": "verified Git blob bytes and local conversion"
+      },
+      "generation": {
+        "mode": "Work image generation",
+        "prompt": "One independent full-length vertical game character illustration of the same visibly adult 31-year-old field nurse as the single image reference. Use reference for identity: identical lively pink-red eyes, cheek bandage on HER RIGHT cheek (viewer left in frontal view), warm pink high wavy twin ponytails with small cream ribbon ties, her off-white peaked nurse cap with one centered muted red heart and stripe, berry-red scarf, weathered cream collared field medical uniform with berry-red trim and original canvas brown harness. The rest of outfit is a practical knee-length layered cream and rose medical uniform, charcoal tights and scuffed brown mid-calf lace-up work boots, medium-sized cream-and-red canvas first aid satchel with straps and warm-red badge. Lean-average natural adult proportions, modest clothing, no exaggerated anatomy. Relaxed standing ready for rounds, one hand holding the satchel strap close to her waist and one at her side, slight three-quarter torso, head nearly frontal, bright familiar smile and alert kind eyes. Entire cap, hair, both boots, both hands and satchel fit at center with generous margin top and bottom. Polished vintage hand-painted anime game character art, rich directional amber key light, subtle ink texture, strong clear silhouette. True transparent background. No framing, lettering, pedestal, extra characters, weapon, glasses or test tubes."
+      }
+    },
+    {
+      "assetId": "br_a1_bori_bond_01_v01",
+      "character": "bori",
+      "purpose": "이상한 그림",
+      "expressionPose": "지휘관이 다가오자 반색하며 그림의 무릎을 연필로 가리킴",
+      "props": "두 장의 관찰 그림, 연필",
+      "outfit": "제품 초상 기반 크림 의무복, 붉은 스카프, 하네스, 하트 간호모, 오른쪽 볼 반창고",
+      "source": {
+        "assetId": "br_a1_bori_keyart_v01",
+        "inputCount": 1,
+        "sourceDriveId": "15PkTq1bIf8THUd3WRLeEKT5FtdULRQJM"
+      },
+      "sceneIds": [
+        "br_bori_bond_01"
+      ],
+      "visibility": "production review only",
+      "sourceStatus": "Drive verified",
+      "convertedStatus": "VERIFIED_BLOB",
+      "reviewStatus": "REVIEW_HOLD",
+      "selectionStatus": "SELECT_HOLD",
+      "productApplied": false,
+      "reuse": false,
+      "inspection": "390px에서 표정·연필 끝·변이체 다리가 읽힘. 모자 상단 여유가 작아 가로 원본 비율 유지 권고.",
+      "original": {
+        "name": "bori-bond-01-v01.png",
+        "id": "1KsTAUWhAWYMUwCWYYgnPeUaqkM_ToXOV",
+        "url": "https://drive.google.com/file/d/1KsTAUWhAWYMUwCWYYgnPeUaqkM_ToXOV/view?usp=drivesdk",
+        "bytes": 3277799,
+        "sha256": "9b50644493ae8cb8ef34050e42ad02ebef4c47908127097f3dadca78e1919279",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "alpha": false
+      },
+      "converted": {
+        "path": "squad/art-concepts/br-character/bori/bori-bond-01-v01.webp",
+        "gitBlobSha": "b7a9f9d1918e9a7da1c78349cee1d6bbf6f21d11",
+        "dimensions": [
+          1664,
+          936
+        ],
+        "alpha": false,
+        "bytes": 481762,
+        "sha256": "1486eff627d7011ebce3c7b9e6183a519883b949c725e9a6ee689ce862c7baa3",
+        "status": "verified Git blob bytes and local conversion"
+      },
+      "generation": {
+        "mode": "Work image generation",
+        "prompt": "One independent landscape 16:9 anime game event illustration, no border, text, logos or watermark. Match the one identity/outfit reference faithfully: same 31-year-old field nurse, lively pink-red eyes, warm pink high wavy twin-tails with cream ribbon ties, cream nurse cap with centered red heart, small diagonal beige bandage on her RIGHT cheek (viewer left when frontal), berry scarf, weathered cream medical uniform and original brown harness. Vintage painted anime style, fine ink linework and a clear silhouette. Keep face, hands and key story prop in central safe area and clear of lower 15% dialogue overlay; no other identifiable people. Sunny village clinic porch. Medium three-quarter shot, nurse frame-left with her right cheek visible, leaning over a low wooden counter toward the unseen observer. She offers a loose cream sheet tilted toward camera, with one bold charcoal study of an imaginary shambling zombie in profile with comically knobby, misaligned legs and small balance arcs around its feet; a second sheet peeks from behind it. She pinches the paper edge with one hand and points a pencil to the creature's awkward knee with the other, eyes lifted toward the viewer with bright delighted recognition, open lively smile and raised brows, as if thrilled someone stopped to look. The page and her delighted face are equal readable focal points. Clear spacious pale daytime values, rustic unbusy porch. The zombie only exists as a flat drawing. No specimen, eyewear, or medical procedure."
+      }
+    },
+    {
+      "assetId": "br_a1_bori_bond_02_v01",
+      "character": "bori",
+      "purpose": "보리 선생님의 손 그림자",
+      "expressionPose": "새 그림자를 따라 하다가 한쪽 날개를 접고 웃음",
+      "props": "등불, 양손, 벽의 새 그림자",
+      "outfit": "제품 초상 기반 크림 의무복, 붉은 스카프, 하네스, 하트 간호모, 오른쪽 볼 반창고",
+      "source": {
+        "assetId": "br_a1_bori_keyart_v01",
+        "inputCount": 1,
+        "sourceDriveId": "15PkTq1bIf8THUd3WRLeEKT5FtdULRQJM"
+      },
+      "sceneIds": [
+        "br_bori_bond_02"
+      ],
+      "visibility": "production review only",
+      "sourceStatus": "Drive verified",
+      "convertedStatus": "VERIFIED_BLOB",
+      "reviewStatus": "REVIEW_HOLD",
+      "selectionStatus": "SELECT_HOLD",
+      "productApplied": false,
+      "reuse": false,
+      "inspection": "390px에서 양 손목·벽의 새 그림자·웃음이 함께 읽힘. 토끼와 지휘관 시범은 지문.",
+      "original": {
+        "name": "bori-bond-02-v01.png",
+        "id": "1eW2k0uHtBGhfBhFtOIOnndV3lk_HMVjK",
+        "url": "https://drive.google.com/file/d/1eW2k0uHtBGhfBhFtOIOnndV3lk_HMVjK/view?usp=drivesdk",
+        "bytes": 2974749,
+        "sha256": "d7ff3330ee06b0015aecd936359adf49251da566949c492944096ddd3d42f1e0",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "alpha": false
+      },
+      "converted": {
+        "path": "squad/art-concepts/br-character/bori/bori-bond-02-v01.webp",
+        "gitBlobSha": "814aa471decc3c1cbe976ee3e6ba7bca9e41f55b",
+        "dimensions": [
+          1664,
+          936
+        ],
+        "alpha": false,
+        "bytes": 356906,
+        "sha256": "2f991ed0c51c834b5edf5d24687ec58d5f53486550885a69a4494caf00f3e7f2",
+        "status": "verified Git blob bytes and local conversion"
+      },
+      "generation": {
+        "mode": "Work image generation",
+        "prompt": "One independent landscape 16:9 anime game event illustration, no border, text, logos or watermark. Match the one identity/outfit reference faithfully: same 31-year-old field nurse, lively pink-red eyes, warm pink high wavy twin-tails with cream ribbon ties, cream nurse cap with centered red heart, small diagonal beige bandage on her RIGHT cheek (viewer left when frontal), berry scarf, weathered cream medical uniform and original brown harness. Vintage painted anime style, fine ink linework and a clear silhouette. Keep face, hands and key story prop in central safe area and clear of lower 15% dialogue overlay; no other identifiable people. Warm evening at the quiet village clinic. Medium-wide lateral view. The nurse sits on the left in three-quarter view with her right cheek visible, sends a delighted sideways glance toward the wall, raised eyebrows and a crooked spontaneous laughing smile. Her two raised hands overlap to attempt an awkward bird silhouette, one fan of fingers tilted lower, physically forward of a single low amber lamp. To her right, the lamplight projects ONE unmistakably dark bird HAND SHADOW onto the plain plaster, with one wing folded and both thumb/body and finger contours apparent. Keep light source low at far left, hands clearly in the path between lamp and wall. Both wrists and their connection to her arms are visible, anatomically believable, and the shadow is a single flat shape on the wall; no birds in the room and no extra silhouette. Clean warm-dark silhouette contrast so her playfulness, raised hands, and lopsided shadow read together even small."
+      }
+    },
+    {
+      "assetId": "br_a1_bori_focus_v01",
+      "character": "bori",
+      "purpose": "진지한 대화용 표정",
+      "expressionPose": "기록을 내려다보며 판단을 되짚는 차분한 얼굴",
+      "props": "기본 의무복",
+      "outfit": "제품 초상 기반 크림 의무복, 붉은 스카프, 하네스, 하트 간호모, 오른쪽 볼 반창고",
+      "source": {
+        "assetId": "br_a1_bori_keyart_v01",
+        "inputCount": 1,
+        "sourceDriveId": "15PkTq1bIf8THUd3WRLeEKT5FtdULRQJM"
+      },
+      "sceneIds": [
+        "br_bori_bond_03",
+        "br_bori_bond_04"
+      ],
+      "visibility": "production review only",
+      "sourceStatus": "Drive verified",
+      "convertedStatus": "VERIFIED_BLOB",
+      "reviewStatus": "REVIEW_HOLD",
+      "selectionStatus": "SELECT_HOLD",
+      "productApplied": false,
+      "reuse": false,
+      "inspection": "390px급 크기에서 합성 배경 위 얼굴과 알파 확인. 명부 및 환자 내용은 원고 지문으로 제공.",
+      "original": {
+        "name": "bori-focus-v01.png",
+        "id": "1P9bsghS085GXyRnT4j1hltNG445oehl8",
+        "url": "https://drive.google.com/file/d/1P9bsghS085GXyRnT4j1hltNG445oehl8/view?usp=drivesdk",
+        "bytes": 2902742,
+        "sha256": "3dd3340203746346b4d1e54345de02909178bc983988de055b3bf86827ef859f",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alpha": true
+      },
+      "converted": {
+        "path": "squad/art-concepts/br-character/bori/bori-focus-v01.webp",
+        "gitBlobSha": "9f65d52b11d42b86f65c18d51aa3bc36687d2074",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alpha": true,
+        "bytes": 542158,
+        "sha256": "7e997b53701df9c1d58577b8b8feab10cc12a92259b849e3c2b29c07f9315b9e",
+        "status": "verified Git blob bytes and local conversion"
+      },
+      "generation": {
+        "mode": "Work image generation",
+        "prompt": "A single vertical chest-up dialogue portrait of the exact same adult 31-year-old field nurse in the reference, head and shoulders wholly visible with ample framing margin. Preserve her pink high wavy twin ponytails with cream ribbons, cream red heart nurse cap, beige diagonal bandage on HER RIGHT cheek (left of image), warm pink eyes, berry scarf, modest cream-and-rose field uniform and brown straps. She has paused to reconsider a judgment: eyes slightly down-left toward a notebook below frame, inner eyebrows faintly raised, lips gently closed in a neutral line, shoulders relaxed, the expression attentive, humane and composed. Realistic adult anime proportions, warm muted clinic window light, clean hand-painted game character art, fine ink and light paper texture. Uncluttered transparent background, framed separately as a dialogue bust. No tears, injured person, treatment, text or eyewear."
+      }
+    },
+    {
+      "assetId": "br_a1_bori_bond_05_v02",
+      "character": "bori",
+      "purpose": "다음 사람에게",
+      "expressionPose": "빽빽한 기록을 쉬운 그림과 물음표로 다시 써 건넴",
+      "props": "기존 관찰 노트, 두 칸으로 정리한 종이, 연필",
+      "outfit": "제품 초상 기반 크림 의무복, 붉은 스카프, 하네스, 하트 간호모, 오른쪽 볼 반창고",
+      "source": {
+        "assetId": "br_a1_bori_keyart_v01",
+        "inputCount": 1,
+        "sourceDriveId": "15PkTq1bIf8THUd3WRLeEKT5FtdULRQJM"
+      },
+      "sceneIds": [
+        "br_bori_bond_05"
+      ],
+      "visibility": "production review only",
+      "sourceStatus": "Drive verified",
+      "convertedStatus": "VERIFIED_BLOB",
+      "reviewStatus": "REVIEW_HOLD",
+      "selectionStatus": "SELECT_HOLD",
+      "productApplied": false,
+      "reuse": false,
+      "inspection": "390px에서 빽빽한 이전 노트·단순한 새 도식·건네는 손이 읽힘. 새 종이 아래 여백 일부는 하단 대사 영역과 겹치므로 중앙 크롭 금지.",
+      "original": {
+        "name": "bori-bond-05-v02.png",
+        "id": "1Le4hT1Eo2_1jIlm9FvC7IxqCImaloQxd",
+        "url": "https://drive.google.com/file/d/1Le4hT1Eo2_1jIlm9FvC7IxqCImaloQxd/view?usp=drivesdk",
+        "bytes": 2996852,
+        "sha256": "f402ad0904e141572678e40ba34cca3dbfed4fbb70556ab620b79f483a4b61dd",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "alpha": false
+      },
+      "converted": {
+        "path": "squad/art-concepts/br-character/bori/bori-bond-05-v02.webp",
+        "gitBlobSha": "1313c5c475f8ac4105a76964ee736a38db970a39",
+        "dimensions": [
+          1664,
+          936
+        ],
+        "alpha": false,
+        "bytes": 418782,
+        "sha256": "681af8e02a91b99b9a464a1b2838644892fa3c4a5bf54f7ab6a69245f38176ef",
+        "status": "verified Git blob bytes and local conversion"
+      },
+      "generation": {
+        "mode": "Work image generation",
+        "prompt": "Single landscape 16:9 hand-painted anime game event illustration. The one provided picture is a reference for the nurse only; same adult face, pink twin ponytails, cream heart cap, cream ribbon ties, beige bandage on her RIGHT cheek, berry scarf and worn cream field uniform. In the quiet village clinic, the nurse shares a rewritten observation page with an unseen reader, looking at them with a small warm closed-mouth smile. Three-quarter view from the reader side, pulled back to a medium shot with visible breathing room above the complete cap and below the full page. Set her face in the upper-right central region and the desk at mid-height. Her left hand turns the new cream sheet toward viewer, her right hand holds a pencil over it. In a big box on the new sheet is a simple recognizable sticklike cartoon zombie in profile, shambling with one bent knee and two arrows showing gait direction; in the adjacent box there is one hand-drawn question mark. An older packed notebook with tiny repeated shambler gait sketches lies open beside it. Show the clear new figure and question mark above the bottom quarter of the image. No botanical studies, herbs in drawings, flowers, remedies, weapons, patients, glasses, names, or other characters. Keep close resemblance to original hand-painted anime with amber afternoon light, subtle ink texture and clean silhouettes. A thoughtful moment of showing someone how to read the data and inviting them to look closer."
+      }
+    }
+  ]
+}
