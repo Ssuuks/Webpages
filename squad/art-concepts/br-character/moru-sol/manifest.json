@@ -1323,11 +1323,30 @@
         "대표 전신": "br_a1_fox_sol_fullbody_v04",
         "국밥 배식": "br_a1_fox_sol_serving_v03",
         "인연 2 · 인형 수선": "br_a1_fox_sol_bond_02_v01",
-        "인연 3 · 훈련": "br_a1_fox_sol_bond_03_v05",
+        "인연 3 · 훈련": "br_a1_fox_sol_bond_03_v02",
         "인연 4 · 마지막 경기": "br_a1_fox_sol_bond_04_v01",
         "인연 5 · 오늘은 나랑 놀아요": "br_a1_fox_sol_bond_05_v01"
       },
-      "optional_detail": "br_a1_fox_sol_bond_02_v05"
+      "optional_detail": "br_a1_fox_sol_bond_02_v05",
+      "selection_priority": [
+        "인연 사건의 핵심 행동과 관계 변화",
+        "모루의 캐릭터 매력",
+        "추가 컷이 주는 새 정보"
+      ],
+      "multi_cut_options": {
+        "br_fox_bond_02": {
+          "primary": "br_a1_fox_sol_bond_02_v01",
+          "optional": "br_a1_fox_sol_bond_02_v05",
+          "cue": "귀가 좀 삐뚤어졌네",
+          "purpose": "수선한 귀의 디테일을 처음 보여 줄 때"
+        },
+        "br_fox_bond_03": {
+          "primary": "br_a1_fox_sol_bond_03_v02",
+          "optional": "br_a1_fox_sol_bond_03_v05",
+          "cue": "훈련장 첫 진입",
+          "purpose": "훈련 장소나 상대와의 거리 소개가 필요한 경우에만 도입으로 사용"
+        }
+      }
     }
   }
 }
