@@ -27,6 +27,8 @@
 
 ## C. 장면 원고 (YAML 집필 스키마)
 
+사용자 추가 승인 방향: 인연 1~5는 각각 작은 사건을 가진 선택형 에피소드로 확장한다. 공통 WRITING-GUIDE의 현행 1~2줄 규격과 차이가 있어 BR4 승인 전 확장형은 후보로만 취급한다. `compactFallback`은 기존 1~2줄 UI에 적용할 교정 대안, `originalLine`은 원문 비교용이다. 세 형태를 동시에 노출하지 않는다. 기존 인연 점수·단계·need·알림 소비는 불변이며, 장면을 읽지 않아도 성장에 영향 없다. 다른 캐릭터에 동일 분량 강제하지 않는다.
+
 각 블록은 독립 매핑. status=preserve는 원문 유지, correction은 교정 후보, proposed는 신규/확장 후보. 읽기 시간은 예상치이며 자동 진행 아님. 조건의 실제 API/복수 guard·신규 큐는 BR4/5 검토 사항. 연출 소품이 없으면 배치나 소비를 새로 요구하지 않으며 안전한 대체 또는 생략. 신규 장면은 사용자의 탭으로 진행한다.
 
 ### br_mungchi_discover
@@ -109,24 +111,26 @@ canonRefs: ["BASE-REMASTER.md §2","STORY.md §6 건물표","context/mungchi.md"
 ```yaml
 sceneID: "br_mungchi_bond_01"
 owner: "mungchi"
-status: "preserve"
-runtimeMapping: "BOND_LINES.mungchi[0] 그대로; 문서 매핑 ID"
+status: "proposed"
+runtimeMapping: "BOND_LINES.mungchi[0] 기존 단계/need 유지; compact 대체 후보, 확장 장면은 BR4 승인 및 새 표시 계약 필요"
 event: "bond_stage_news"
 condition: "joined(mungchi) AND syncBond next=1 AND p>=0"
 requiredJoins: ["mungchi"]
 requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
-location: "기존 인연 알림/숙소 화면; 지문 속 장소는 회상/제안"
-cast: ["mungchi"]
-purpose: "처음 함께 셈"
-conflictActionDecision: ["신뢰의 거리","기존 대사로 손발 맞춤","강제 고백 없음"]
-lines: [{"who":"mungchi","text":"지휘관! 인원 점검 같이 하자! …아, 둘이면 금방 끝나네. 하하."}]
-cue: "손가락 둘 펴기"
-estimatedReadingSeconds: 5
+location: "열린 캠프 휴식 자리"
+cast: ["mungchi","cmd"]
+purpose: "둘이 먹는 저녁 — 일을 떠나 함께 시간을 보내는 첫 우정"
+conflictActionDecision: ["혼자 급히 식사를 마치려 한다","지휘관이 곁에 앉는다","서두르지 않고 함께 먹는다"]
+lines: [{"who":"narr","text":"뭉치가 서서 빵을 먹다가 지휘관을 발견한다."},{"who":"mungchi","text":"어? 너도 아직 저녁 안 먹었어?"},{"who":"mungchi","text":"나 원래 밥은 빨리 먹어. 다음 일이 자꾸 생각나거든."},{"who":"narr","text":"지휘관이 옆 자리를 가리킨다."},{"who":"mungchi","text":"그래, 오늘은 같이 먹자. 일은 먹고 나서 하지 뭐."}]
+cue: "옆에 앉음; 빵은 연출용"
+estimatedReadingSeconds: 16
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
-variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 기존 공개 완료 저장은 새 알림 없음"
+variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. "
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
+originalLine: "지휘관! 인원 점검 같이 하자! …아, 둘이면 금방 끝나네. 하하."
+compactFallback: [{"who":"mungchi","text":"지휘관, 아직 밥 안 먹었어? 그럼 같이 먹자. 오늘은 나도 천천히 먹을래."}]
 ```
 
 ### br_mungchi_bond_02
@@ -134,24 +138,26 @@ canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi
 ```yaml
 sceneID: "br_mungchi_bond_02"
 owner: "mungchi"
-status: "preserve"
-runtimeMapping: "BOND_LINES.mungchi[1] 그대로; 문서 매핑 ID"
+status: "proposed"
+runtimeMapping: "BOND_LINES.mungchi[1] 기존 단계/need 유지; compact 대체 후보, 확장 장면은 BR4 승인 및 새 표시 계약 필요"
 event: "bond_stage_news"
 condition: "joined(mungchi) AND syncBond next=2 AND p>=10"
 requiredJoins: ["mungchi"]
 requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
-location: "기존 인연 알림/숙소 화면; 지문 속 장소는 회상/제안"
-cast: ["mungchi"]
-purpose: "역할 나누기"
-conflictActionDecision: ["신뢰의 거리","기존 대사로 손발 맞춤","강제 고백 없음"]
-lines: [{"who":"mungchi","text":"광장에서 확성기 연습 할 건데 같이 할래? 너는 숫자만 세. 내가 크게 외칠게!"}]
-cue: "확성기 건네려다 되가져오기"
-estimatedReadingSeconds: 5
+location: "광장 또는 캠프 휴식 자리"
+cast: ["mungchi","cmd"]
+purpose: "작은 공연 — 옛 진행 요원의 솜씨와 일상의 즐거움을 나눔"
+conflictActionDecision: ["인사 자세를 연습한다","지휘관이 박수를 친다","관객 앞에서 즐겁게 진행한다"]
+lines: [{"who":"narr","text":"뭉치가 광장 한쪽에서 인사 자세를 연습한다."},{"who":"mungchi","text":"자, 손님 여러분! 오늘도 즐겁게 놀다 가세요! …어때? 예전엔 이렇게 일했어."},{"who":"narr","text":"지휘관이 박수를 친다."},{"who":"mungchi","text":"앗, 관객 한 분 감사합니다! 다음에도 꼭 와 주세요."},{"who":"mungchi","text":"하하, 오랜만에 하니까 재밌네."}]
+cue: "모자를 살짝 들고 인사"
+estimatedReadingSeconds: 16
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
-variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 기존 공개 완료 저장은 새 알림 없음"
+variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. "
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
+originalLine: "광장에서 확성기 연습 할 건데 같이 할래? 너는 숫자만 세. 내가 크게 외칠게!"
+compactFallback: [{"who":"mungchi","text":"자, 손님 여러분! …예전엔 이렇게 일했어. 네가 박수 쳐 주니까 오랜만에 신나네."}]
 ```
 
 ### br_mungchi_bond_03
@@ -159,24 +165,26 @@ canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi
 ```yaml
 sceneID: "br_mungchi_bond_03"
 owner: "mungchi"
-status: "preserve"
-runtimeMapping: "BOND_LINES.mungchi[2] 그대로; 문서 매핑 ID"
+status: "proposed"
+runtimeMapping: "BOND_LINES.mungchi[2] 기존 단계/need 유지; compact 대체 후보, 확장 장면은 BR4 승인 및 새 표시 계약 필요"
 event: "bond_stage_news"
 condition: "joined(mungchi) AND syncBond next=3 AND p>=30"
 requiredJoins: ["mungchi"]
 requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
-location: "기존 인연 알림/숙소 화면; 지문 속 장소는 회상/제안"
-cast: ["mungchi"]
-purpose: "등을 맡김"
-conflictActionDecision: ["신뢰의 거리","기존 대사로 손발 맞춤","강제 고백 없음"]
-lines: [{"who":"mungchi","text":"트럭 위에서 보니까 길이 짧아 보여. 지휘관이 세어 주면 더 짧아."}]
-cue: "트럭을 바라보다 어깨 힘 풀기"
-estimatedReadingSeconds: 5
+location: "캠프 출입구의 안전한 쪽"
+cast: ["mungchi","cmd"]
+purpose: "무서워도 함께 — 허세 뒤의 두려움을 인정하고 동료에게 의지함"
+conflictActionDecision: ["어두운 길 앞에서 주춤한다","지휘관이 곁에 선다","무섭다고 인정하고 함께 가기로 한다"]
+lines: [{"who":"narr","text":"뭉치가 어두운 길을 바라보다 한 걸음 물러선다."},{"who":"mungchi","text":"나 앞장서는 거 좋아하는 줄 알지? 사실 어두운 데는 아직 무서워."},{"who":"narr","text":"지휘관이 뭉치 옆에 선다."},{"who":"mungchi","text":"…다음에 나갈 때도 이렇게 옆에 있어 줄래?"},{"who":"mungchi","text":"네가 같이 가면 나도 할 수 있을 것 같아."}]
+cue: "주춤하다 나란히 섬; 실제 출격 없음"
+estimatedReadingSeconds: 16
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
-variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 기존 공개 완료 저장은 새 알림 없음"
+variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. "
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
+originalLine: "트럭 위에서 보니까 길이 짧아 보여. 지휘관이 세어 주면 더 짧아."
+compactFallback: [{"who":"mungchi","text":"사실 어두운 길은 아직 무서워. 그래도 네가 같이 가면 훨씬 든든해."}]
 ```
 
 ### br_mungchi_bond_04
@@ -184,24 +192,26 @@ canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi
 ```yaml
 sceneID: "br_mungchi_bond_04"
 owner: "mungchi"
-status: "preserve"
-runtimeMapping: "BOND_LINES.mungchi[3] 그대로; 문서 매핑 ID"
+status: "proposed"
+runtimeMapping: "BOND_LINES.mungchi[3] 기존 단계/need 유지; compact 대체 후보, 확장 장면은 BR4 승인 및 새 표시 계약 필요"
 event: "bond_stage_news"
 condition: "joined(mungchi) AND syncBond next=4 AND p>=60 AND seen(confession)"
 requiredJoins: ["mungchi"]
 requiredSeen: ["confession"]
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
-location: "기존 인연 알림/숙소 화면; 지문 속 장소는 회상/제안"
-cast: ["mungchi"]
-purpose: "고백 이후 이름을 말할 용기"
-conflictActionDecision: ["신뢰의 거리","기존 대사로 손발 맞춤","강제 고백 없음"]
-lines: [{"who":"mungchi","text":"하루 얘기, 처음 한 게 너라서 다행이야. 이제 그 이름 부르는 거 조금 덜 무서워."}]
-cue: "확성기 끄고 낮은 목소리"
-estimatedReadingSeconds: 5
+location: "캠프의 조용한 휴식 자리"
+cast: ["mungchi","cmd"]
+purpose: "들어 줘서 고마워 — 고백 뒤 죄책감을 말하고 도움을 받아들임"
+conflictActionDecision: ["고백 뒤에도 자책이 남는다","지휘관에게 마음을 털어놓는다","혼자 감당하지 않기로 한다"]
+lines: [{"who":"narr","text":"뭉치가 모자를 무릎 위에 놓고 지휘관 옆에 앉는다."},{"who":"mungchi","text":"하루 얘기 있잖아. 너한테 말하고 나니까 그동안 혼자 끙끙댔다는 생각이 들더라."},{"who":"mungchi","text":"내가 그때 다른 방법을 찾았으면 어땠을까, 아직도 그런 생각을 해."},{"who":"narr","text":"지휘관이 자리에서 일어나지 않고 곁에 남는다."},{"who":"mungchi","text":"…들어 줘서 고마워. 또 힘들어지면 너한테 얘기할게."}]
+cue: "모자를 내려놓고 차분하게 앉음"
+estimatedReadingSeconds: 16
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
-variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 기존 공개 완료 저장은 새 알림 없음"
+variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. confession 이후; ending1/2 뒤에도 성립, 생사·배웅 여부 단정 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
+originalLine: "하루 얘기, 처음 한 게 너라서 다행이야. 이제 그 이름 부르는 거 조금 덜 무서워."
+compactFallback: [{"who":"mungchi","text":"하루 얘기 들어 줘서 고마워. 앞으로 혼자 감당하기 힘들면 너한테 얘기할게."}]
 ```
 
 ### br_mungchi_bond_05
@@ -209,24 +219,26 @@ canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi
 ```yaml
 sceneID: "br_mungchi_bond_05"
 owner: "mungchi"
-status: "preserve"
-runtimeMapping: "BOND_LINES.mungchi[4] 그대로; 문서 매핑 ID"
+status: "proposed"
+runtimeMapping: "BOND_LINES.mungchi[4] 기존 단계/need 유지; compact 대체 후보, 확장 장면은 BR4 승인 및 새 표시 계약 필요"
 event: "bond_stage_news"
 condition: "joined(mungchi) AND syncBond next=5 AND p>=100 AND seen(confession)"
 requiredJoins: ["mungchi"]
 requiredSeen: ["confession"]
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
-location: "기존 인연 알림/숙소 화면; 지문 속 장소는 회상/제안"
-cast: ["mungchi"]
-purpose: "함께 끝내겠다는 약속"
-conflictActionDecision: ["신뢰의 거리","기존 대사로 손발 맞춤","강제 고백 없음"]
-lines: [{"who":"mungchi","text":"약속할게. 이번엔 안 도망가. 끝까지 같이 세. 마지막 한 명까지!"}]
-cue: "옆에 나란히 서기"
-estimatedReadingSeconds: 5
+location: "캠프 휴식 자리"
+cast: ["mungchi","cmd"]
+purpose: "이번엔 내가 곁에 — 받은 배려를 돌려주며 상호 신뢰 확립"
+conflictActionDecision: ["지휘관이 잠시 쉬려 한다","뭉치가 옆에 앉고 기다린다","서로 힘들 때 함께하겠다고 약속한다"]
+lines: [{"who":"narr","text":"지휘관이 앉자 뭉치도 확성기를 내려놓고 옆에 앉는다."},{"who":"mungchi","text":"오늘은 좀 쉬어. 나도 같이 있을게."},{"who":"mungchi","text":"맨날 네가 나 챙겨 주잖아. 너도 힘들 때 있지?"},{"who":"narr","text":"뭉치가 서두르지 않고 곁에 앉아 있는다."},{"who":"mungchi","text":"앞으로 힘들면 혼자 참지 말자. 나도 네 편이니까."}]
+cue: "확성기를 내려놓고 나란히 앉음"
+estimatedReadingSeconds: 16
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
-variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 기존 공개 완료 저장은 새 알림 없음"
+variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. confession 이후; ending1/2 뒤에도 성립, 생사·배웅 여부 단정 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
+originalLine: "약속할게. 이번엔 안 도망가. 끝까지 같이 세. 마지막 한 명까지!"
+compactFallback: [{"who":"mungchi","text":"너도 힘들 때 혼자 참지 마. 나도 네 편이니까."}]
 ```
 
 ### br_mungchi_camp_01
@@ -424,10 +436,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"인원 점검! 어, 빨랫줄에 걸린 옷을 사람으로 셌네!"}]
-cue: "빨랫줄 쪽을 보다가 손 내림"
+purpose: "식사"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"나 아까 밥 먹었는데 또 배고파. 뛰어다니면 원래 그런 거지?"}]
+cue: "배를 쓰다듬음"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -474,10 +486,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"자, 오른쪽을 보시면~ 앗, 내 오른쪽 말고 너희 오른쪽!"}]
-cue: "맞은편 사람 기준으로 손을 바꿔 가리킴"
+purpose: "옛 직업"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"예전엔 종일 웃으면서 손님을 맞았어. 퇴근할 때는 볼이 아팠다니까!"}]
+cue: "볼을 문지름"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -499,10 +511,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"오늘은 소리 없이 집합 연습! …앗, 방금 내가 소리 질렀네."}]
-cue: "손짓 후 입 가리기"
+purpose: "날씨"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"바람이 세네. 오늘은 모자를 손으로 잡고 다녀야겠다."}]
+cue: "모자 챙을 잡음"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -549,10 +561,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"바닥에 선 그었어. 줄 설 때 발끝만 맞추면 돼!"}]
-cue: "바닥 선 손짓"
+purpose: "마을 정리"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"광장에 돌이 있길래 옆으로 치웠어. 밤에 넘어지면 위험하잖아."}]
+cue: "길 가장자리 가리킴"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -574,10 +586,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"저녁 점검은 한 번만! …한 번 더 하면 안 돼?"}]
-cue: "손가락 하나 펴고 망설임"
+purpose: "휴식"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"어제 너무 늦게 잤나 봐. 아침에 일어나는데 눈이 안 떠지더라."}]
+cue: "하품"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -599,10 +611,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"확성기 닦고 있어. 입 대는 데는 깨끗해야지!"}]
-cue: "마른 천으로 닦기"
+purpose: "복장"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"스카프 빨았더니 기분 좋다! 이 색이 제일 마음에 들어."}]
+cue: "스카프 정리"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -624,10 +636,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"물 좀 마실게. 아침부터 떠들었더니 목이 말라!"}]
-cue: "물컵 들기"
+purpose: "식사"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"따뜻한 밥 먹고 나면 기운이 나더라. 지휘관도 끼니 거르지 마!"}]
+cue: "식사 권하는 손짓"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -649,10 +661,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"자, 오늘의 공연은 여기까지! 박수는 작게!"}]
-cue: "두 손을 살짝 맞댐"
+purpose: "공연"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"오늘 지나가는 사람한테 인사했더니 웃어 주더라. 별거 아닌데 기분 좋네."}]
+cue: "웃으며 손 흔듦"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -674,10 +686,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"깃발이 펄럭이면 괜히 신나. 내가 먼저 흔들게!"}]
-cue: "작은 깃발 손짓"
+purpose: "여가"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"나 춤은 잘 못 춰. 박수 치는 건 자신 있어!"}]
+cue: "박수 두 번"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -699,10 +711,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"내 옆에 앉을 자리도 만들어 놨어. 지휘관, 쉬었다 가!"}]
-cue: "옆 자리를 가리킴"
+purpose: "동행"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"지휘관, 마을 한 바퀴 같이 걸을래? 오늘은 천천히 가자."}]
+cue: "손짓; 실제 이동 강제 없음"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -749,10 +761,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"대장도 쉬는 시간은 있어야지! 나도 잠깐 앉을래."}]
-cue: "물컵 옆에 앉기"
+purpose: "수면"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"오늘은 일찍 잘 거야. 아침에 나 못 일어나면 깨워 줘!"}]
+cue: "기지개"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -774,10 +786,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "생활 속 점검·허세·배려"
-conflictActionDecision: ["평범한 생활 소품","짧은 몸짓/말","다른 사람을 맞이할 준비"]
-lines: [{"who":"mungchi","text":"오늘은 이름 먼저, 숫자는 그다음! 둘 다 잊으면 안 되지."}]
-cue: "명부를 보는 흉내"
+purpose: "주민"
+conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
+lines: [{"who":"mungchi","text":"새로 온 사람한테 어디서 쉬면 되는지 알려 줬어. 처음 오면 헤맬 수 있잖아."}]
+cue: "캠프 방향 안내"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
@@ -849,13 +861,13 @@ requiredSeen: ["ending1"]
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "실제 열린 무전탑 앞; 잠김/동선 차단이면 광장"
 cast: ["mungchi","penguin"]
-purpose: "점검을 통제가 아닌 응답으로 바꿈"
-conflictActionDecision: ["뭉치가 먼저 대답까지 대신하려 함","방울이 한 박자 기다리자고 제안","뭉치가 기다렸다 실제 응답에만 표시"]
-lines: [{"who":"mungchi","text":"자, 점검! 방울, 수신 양호! …앗, 내가 네 대답까지 했네."},{"who":"penguin","text":"한 번만 기다려 주세요. 수신 양호! 오버!"},{"who":"narr","text":"뭉치가 빈 칸에 동그라미를 그린다."},{"who":"mungchi","text":"좋아! 이제 네 목소리 들었으니까 체크!"}]
-cue: "종이 빈 칸, 무전기 들기, 응답 뒤 체크 표시"
-estimatedReadingSeconds: 12
+purpose: "통신이 잘 안 되는 상황에서 방울의 안내를 받아 해결"
+conflictActionDecision: ["휴대 무전기로 광장 양쪽에서 연습하나 목소리가 끊긴다","방울의 안내로 뭉치가 가까운 안전 위치로 이동한다","정상 응답 확인 뒤 서로 역할을 인정한다"]
+lines: [{"who":"narr","text":"광장 양쪽에서 휴대 무전기로 연락하는 연습 중, 뭉치의 말이 중간에 끊긴다."},{"who":"penguin","text":"뭉치님, 잘 안 들려요! 조금 가까운 곳에서 다시 말해 주세요. 오버!"},{"who":"narr","text":"뭉치가 광장 가운데로 몇 걸음 옮겨 다시 무전을 건다."},{"who":"mungchi","text":"방울, 여기서는 들려? 오버!"},{"who":"penguin","text":"네, 이제 잘 들려요! 수신 양호, 오버!"},{"who":"mungchi","text":"됐다! 연락 안 되면 무조건 크게 외치는 게 답은 아니구나. 방울, 덕분에 배웠어."}]
+cue: "기존 안전 station 내 짧은 이동 또는 이동 지문; 무전기 시험"
+estimatedReadingSeconds: 20
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
-variants: "무전탑 잠김이면 휴대 무전기/광장; 상대 부재/경보 시 생략. 실제 호출·파견·명부·저장 상태를 조작하지 않음. 나비 합류 불필요"
+variants: "휴대 무전기 사용 연습의 연출뿐; 실제 무전탑 성능/고장/호출·파견 상태 변경 없음. 안전한 이동/소품 표현이 어려우면 지문 대체 또는 생략. 방울 부재/경보 시 생략. 나비 합류 불필요. 첫 장면 시청 여부와 독립."
 crossReview: ["방울 (상대 대사·행동 검수 요청)","총괄 (요청)"]
 canonRefs: ["RELATIONSHIPS.md 뭉치–방울","STORY.md §6 건물표","story.js ending1"]
 ```
@@ -874,10 +886,10 @@ requiredSeen: ["raid_form"]
 cycleLStars: "첫 결성 이후 경보 해제된 안전한 마을; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "수비대의 차분한 점검"
+purpose: "수비대 결성 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"경보가 울린다고 다 뛰면 엉켜! 나부터 천천히, 하나씩!"}]
-cue: "손바닥으로 진정"
+lines: [{"who":"mungchi","text":"수비대가 생겼으니 출격해도 마을에 남아서 지켜 줄 사람이 있겠네. 조금 마음이 놓여!"}]
+cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "경보 중 강제 발화 금지; 기존 RAID_LINES 우선; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
@@ -893,16 +905,16 @@ owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
 event: "town_progress_line"
-condition: "joined(mungchi) AND seen(dawn1_1) AND 마을에서 뭉치 현장 가능"
-requiredJoins: ["mungchi"]
+condition: "joined(mungchi) AND seen(dawn1_1) AND 마을에서 뭉치 현장 가능 AND joined(bori)"
+requiredJoins: ["mungchi","bori"]
 requiredSeen: ["dawn1_1"]
 cycleLStars: "1회차 1장 새벽 이후; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "구조와 휴식"
+purpose: "첫 환자 상실 이후 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"오늘은 노래 한 소절만! …아니, 듣고 싶은 사람만 들어."}]
-cue: "손을 흔들다 내림"
+lines: [{"who":"mungchi","text":"보리 얘기 듣고 보니 환자를 집에 보내는 게 늘 쉬운 결정은 아니었겠더라. 힘들었겠다."}]
+cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "새벽 장면의 보리 과거/상실 수치 언급 금지; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
@@ -924,10 +936,10 @@ requiredSeen: ["dawn1_2"]
 cycleLStars: "1회차 2장 새벽 이후; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "응답의 중요성"
+purpose: "레이더·지워진 무전 이후 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"대답이 늦으면 한 번 더 부르자. 내 목소리부터 줄이고!"}]
-cue: "확성기 음량 낮춤"
+lines: [{"who":"mungchi","text":"기지에서 지워진 무전 기록을 찾았잖아. 누가 무슨 말을 했는지 꼭 알아내면 좋겠어."}]
+cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "나비·방울의 동시 소유 전제 없음; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
@@ -949,10 +961,10 @@ requiredSeen: ["dawn1_3"]
 cycleLStars: "1회차 3장 새벽 이후; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "확인되지 않은 정보를 단정하지 않기"
+purpose: "경위서 단서 이후 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"명부에 확인 안 된 사람이 있으면 다시 찾아보자. 대충 적으면 안 돼!"}]
-cue: "명부를 가리킴"
+lines: [{"who":"mungchi","text":"그 경위서, 사실대로 쓴 건지 확인해야겠어. 기록이 틀리면 사람을 찾기도 어려워지니까."}]
+cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "쪽지의 과거/책임 대사 없음; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
@@ -974,10 +986,10 @@ requiredSeen: ["dawn1_4"]
 cycleLStars: "1회차 4장 새벽 이후; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "이름과 응답으로 서로 확인"
+purpose: "추모비 이후 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"이름 부르면 손 들어 줘! 누가 대답 안 했는지 확인해야 하니까."}]
-cue: "손을 들며 시범"
+lines: [{"who":"mungchi","text":"추모비에 이름이 적혀 있더라. 가족들은 얼마나 오래 기다렸을까."}]
+cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "추모비 마지막 줄/신원 금지; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
@@ -999,10 +1011,10 @@ requiredSeen: ["dawn1_5"]
 cycleLStars: "1회차 5장 새벽 이후; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "허세와 조심"
+purpose: "발전소 일지 이후 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"불빛 예쁘다고 너무 가까이 가지 마! …나도 여기서 볼래."}]
-cue: "불빛에서 한 걸음 물러남"
+lines: [{"who":"mungchi","text":"발전소 일지에 적힌 시간, 20시 41분이었지? 그때 무슨 일이 있었는지 더 알아봐야겠어."}]
+cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "사고 인과/점검 연기 확정 금지; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
@@ -1024,10 +1036,10 @@ requiredSeen: ["confession"]
 cycleLStars: "1회차 L56 고백 이후, ending1 전; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "고백 뒤 두려움을 인정하고 동료에게 도움 요청"
+purpose: "고백 이후 직접 반응"
 conflictActionDecision: ["고백 이후 곰곰이를 마주할 두려움","지휘관에게 직접 도움 요청","생사나 결말 단정 없이 함께 가기로 한다"]
 lines: [{"who":"mungchi","text":"하루 얘기 들어 줘서 고마워. 곰곰이를 만나러 갈 땐 내 옆에 있어 줘."}]
-cue: "확성기를 내려놓고 지휘관을 바라봄"
+cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "생사·부활·사고 전모 금지; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
@@ -1049,13 +1061,13 @@ requiredSeen: ["ending1"]
 cycleLStars: "1회차 엔딩 이후, ending2 전; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "빈 탈을 버리지 못하는 마음과 2회차 광장 배치 연결"
+purpose: "빈 탈 이후 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"이 탈, 광장에 걸어 둘래. …아직 버릴 수는 없겠어."}]
-cue: "광장 쪽을 바라봄"
+lines: [{"who":"mungchi","text":"탈을 보니까 마음이 복잡해. 아직은 버릴 수 없겠어."}]
+cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
-variants: "prologue2의 광장 빈 탈 배치와 연결; 아직 작별하지 못한 감정 유지; 새 물건 상태 변경 금지"
+variants: "빈 탈에 대한 감정만; 실제 탈 소유/광장 배치는 기존 prologue2에 위임. lastline/ending2 최신 공개 반응 우선."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","story.js SCENES.ending1","CANON.md"]
 ```
@@ -1074,13 +1086,13 @@ requiredSeen: ["lastline"]
 cycleLStars: "2회차 L40 정체 공개 이후, ending2 전; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "지휘관의 셈을 존중"
+purpose: "지휘관 정체 이후 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"지휘관, 네가 사람들 셀 때 난 곁에 있을게. 혼자 두지 않을 거야."}]
-cue: "지휘관 옆에 섬"
+lines: [{"who":"mungchi","text":"지휘관, 네가 그날 사람들을 구하려고 했다는 걸 이제 알았어. 그동안 혼자 얼마나 힘들었을까."}]
+cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
-variants: "본명/촌장 공개 책임 선행 금지; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
+variants: "lastline 이후만; 지휘관 실명/촌장 공개 책임 선행 금지; 최신 공개 게이트 우선."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","story.js SCENES.lastline","CANON.md"]
 ```
@@ -1099,10 +1111,10 @@ requiredSeen: ["ending2"]
 cycleLStars: "2회차 엔딩 이후 또는 순찰·원정; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "끝을 일상으로 받아들임"
+purpose: "마지막 퍼레이드 이후 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"자, 오늘 공연 끝! 내일은 내일 순서로! …이제 확성기 좀 쉬자."}]
-cue: "확성기를 내려놓음"
+lines: [{"who":"mungchi","text":"오늘 퍼레이드, 끝까지 함께해 줘서 고마워. 이제 우리도 좀 쉬자."}]
+cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "불꽃 및 폐장 장면 이후만; 새 메인 강제 재생 없음; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
@@ -1174,9 +1186,9 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "기존 호출/성장/편성/결과/마을 화면; 전투 캔버스 신규 글 없음"
 cast: ["mungchi"]
-purpose: "출격"
+purpose: "두려움을 인정하며 책임지는 출격"
 conflictActionDecision: ["실제 이벤트","해당 사건에만 반응","보상·수치·결과 변화 없음"]
-lines: [{"who":"mungchi","text":"앞장은 내 자리지. 무섭냐고? 무섭지! 그러니까 크게 간다!"}]
+lines: [{"who":"mungchi","text":"무섭냐고? 당연히 무섭지! 그래도 같이 가자. 내가 앞장설게!"}]
 cue: "모자 고쳐 쓰기"
 estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
@@ -1199,9 +1211,9 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "기존 호출/성장/편성/결과/마을 화면; 전투 캔버스 신규 글 없음"
 cast: ["mungchi"]
-purpose: "돌격 나팔의 허세"
+purpose: "돌격 나팔로 병력을 이끄는 책임감"
 conflictActionDecision: ["실제 이벤트","해당 사건에만 반응","보상·수치·결과 변화 없음"]
-lines: [{"who":"mungchi","text":"전원 돌격! …나 말고 너희 먼저!"}]
+lines: [{"who":"mungchi","text":"전원, 나를 따라와! 흩어지지 마!"}]
 cue: "확성기 아이콘"
 estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
@@ -1224,10 +1236,10 @@ requiredSeen: ["confession"]
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "기존 호출/성장/편성/결과/마을 화면; 전투 캔버스 신규 글 없음"
 cast: ["mungchi"]
-purpose: "결과 중립화"
+purpose: "무손실 단정 없는 승리"
 conflictActionDecision: ["실제 이벤트","해당 사건에만 반응","보상·수치·결과 변화 없음"]
-lines: [{"who":"mungchi","text":"이겼다! 지휘관, 남은 인원부터 확인하자. 흩어진 사람도 찾아야지!"}]
-cue: "인원 확인을 위해 주변을 살핌"
+lines: [{"who":"mungchi","text":"이겼다! 지휘관, 일단 다친 사람부터 확인하자."}]
+cue: "주변을 살핌"
 estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "현행 winLine은 승리만, 무손실 아님. 기존 문구 '다 셌어! 한 명도 안 빠졌어. …이번엔 진짜로.'는 일반 승리에 폐기 후보. 별3 후보도 무손실 주장 금지. 동시 결과 후보는 1개만 선택"
@@ -1249,10 +1261,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "기존 호출/성장/편성/결과/마을 화면; 전투 캔버스 신규 글 없음"
 cast: ["mungchi"]
-purpose: "패배/구조 의지"
+purpose: "패배 뒤 안전과 동료 우선"
 conflictActionDecision: ["실제 이벤트","해당 사건에만 반응","보상·수치·결과 변화 없음"]
-lines: [{"who":"mungchi","text":"트럭 불 켜! 흩어진 애들 다 데리고 와. 다— 데리고 와!"}]
-cue: "확성기 들고 트럭 가리킴"
+lines: [{"who":"mungchi","text":"일단 안전한 곳으로 돌아가자! 다친 사람부터 살피자."}]
+cue: "후퇴 방향을 안내하는 손짓"
 estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "조건 불충족 시 생략. 다른 대장/미참여/지원 잠금에 대사 강제 없음"
@@ -1274,9 +1286,9 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "기존 호출/성장/편성/결과/마을 화면; 전투 캔버스 신규 글 없음"
 cast: ["mungchi"]
-purpose: "휴식"
+purpose: "귀환 후 휴식"
 conflictActionDecision: ["실제 이벤트","해당 사건에만 반응","보상·수치·결과 변화 없음"]
-lines: [{"who":"mungchi","text":"자, 돌아왔어! 줄 풀고 물부터 마셔. 점검은 내가 할게!"}]
+lines: [{"who":"mungchi","text":"돌아왔다! 다들 수고했어. 물 마시고 좀 쉬자!"}]
 cue: "물컵 가리키기"
 estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
@@ -1395,12 +1407,12 @@ canonRefs: ["story.js 306~322, 600~602","chronicle.js linesOf/fireLine","CANON.m
 
 | 분류 | 채택 기준 |
 |---|---|
-| 보존 | prologue, raid_form, confession 및 두 엔딩 전체; 기존 bond 5 / camp 3 / plaza 4 / call / star5 / shout / raid sheet / FIRE_LINES. 기존 PAIR_LINES[0] 상대 소유 |
+| 보존 | prologue, raid_form, confession 및 두 엔딩 전체; 기존 bond 5의 점수·공개·단계 계약(원문은 originalLine에 보관) / camp 3 / plaza 4 / call / star5 / shout / raid sheet / FIRE_LINES. 기존 PAIR_LINES[0] 상대 소유 |
 | 교정 | WIN_LINES 일반 승리의 무손실 단정 폐기 후보. 별3 견본도 무손실 단정 제거; 실제 이번 결과 별3일 때만. 일반 WIN과 별3 후보는 중복 노출 금지 |
-| 확장/신규 | discover, join 확장, settle; daily 신규 16, 방울 pair 2, progress 10, 편성·기술 소개·패배·귀환 후보. 선택 채택, 자동 추가 금지 |
+| 확장/신규 | discover, join 확장, settle; bond 5의 소형 에피소드 및 compact 대안; daily 신규 16, 방울 pair 2, progress 10, 편성·기술 소개·패배·귀환 후보. 선택 채택, 자동 추가 금지 |
 | 제외 | 고백 전 하루 이름/구체 사고, 새 하루 목소리·얼굴, 새 과거/구조 인원 수, 인연 리셋, 별과 성 혼동, 수비대 실제 병력/시설/소비 변화, 전투 중 글 |
 
-BR4 manifest 요청: 기존 ID/SCENES 배열 및 q/s 보존; 최초 발견은 선택적 표시, 합류는 실제 지급 결과 이후, 획득 확인과 seen 분리, 신규 정착은 첫 마을 복귀 시 안전한 큐. progress는 seen과 후속 장면 상태로 최신 공개 우선, 미구현 복수 guard는 BR4/5 요청; 현재 lineOpen은 단일 need/mate만 지원. 기존 plaza 위치/방문자 선택과 하루 1회 점수 불변. pair 2개는 현재 station 지원 및 예약/해제 계약을 UX/엔진과 검증 전 runtime에 넣지 않음. 호출은 신호, 성5는 star, 인연5는 s이며 서로 대체 불가. 390×844 사용자 탭, 장면 건너뛰기, 텍스트 큐 경합은 BR4/5/10. 원정·순찰에서는 메인 사건 신규 반복 없음.
+BR4 manifest 요청: 인연 확장형 5개는 공통 가이드 분량 예외 후보로 총괄 검토; 미승인 또는 기존 UI만 사용 시 compactFallback/기존 원문 중 하나만 채택.  기존 ID/SCENES 배열 및 q/s 보존; 최초 발견은 선택적 표시, 합류는 실제 지급 결과 이후, 획득 확인과 seen 분리, 신규 정착은 첫 마을 복귀 시 안전한 큐. progress는 seen과 후속 장면 상태로 최신 공개 우선, 미구현 복수 guard는 BR4/5 요청; 현재 lineOpen은 단일 need/mate만 지원. 기존 plaza 위치/방문자 선택과 하루 1회 점수 불변. pair 2개는 현재 station 지원 및 예약/해제 계약을 UX/엔진과 검증 전 runtime에 넣지 않음. 호출은 신호, 성5는 star, 인연5는 s이며 서로 대체 불가. 390×844 사용자 탭, 장면 건너뛰기, 텍스트 큐 경합은 BR4/5/10. 원정·순찰에서는 메인 사건 신규 반복 없음.
 
 ## F. 검수 매트릭스
 
