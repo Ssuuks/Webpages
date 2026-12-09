@@ -329,8 +329,12 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     render,
     dotsOf: (d, flags) => townDots(d, flags),
     showFirstReturn() { firstReturn.hidden = false; },
-    showNews(text, remaining = 0) {
+    hideNews() { news.hidden = true; },
+    showNews(text, remaining = 0, action = null) {
       news.hidden = false; newsText.textContent = text;
+      const move = root.querySelector('#brNewsMove');
+      move.hidden = !action?.destination;
+      move.textContent = action?.label || '이동';
       newsCount.hidden = remaining <= 0;
       newsCount.textContent = remaining > 0 ? `알림 ${remaining}개 더` : '';
       newsClose.setAttribute('aria-label', remaining > 0 ? '다음 마을 소식' : '마을 소식 닫기');
