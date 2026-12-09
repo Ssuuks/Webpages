@@ -14,7 +14,7 @@
 - 웃음 연기: 평소 자신만만한 미소, 좋은 반례를 발견하면 눈이 크게 뜨이는 집중, 오류 정정은 담담, 인연4는 입을 다물고 수첩을 펼친 채 정면을 보지 않음. 인연5는 평소와 같은 오만한 미소. 갑자기 상냥해지지 않는다.
 
 ### 학술 표현 검수 (편집자용, 플레이어에게 자동 노출하지 않음)
-[NIST 통계 검정](https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm), [p값/임계값](https://itl.nist.gov/div898/handbook/prc/section1/prc131.htm), [귀류법](https://iep.utm.edu/reductio/), [ceteris paribus](https://plato.stanford.edu/entries/ceteris-paribus/), [ad hoc와 반증 가능성](https://plato.stanford.edu/entries/prediction-accommodation/) 확인. 인연2는 사전 결정된 표본 수/기각역의 놀이용 시험을 다 끝내고 귀무가설을 기각한다(유의할 때까지 임의 추가하는 선택적 중단을 정식 통계로 정당화하지 않음). '통계적 유의성이 확보될 때까지'는 캐릭터의 말이며 뒤에 이미 정해 둔 시험 묶음을 보여 준다. 인연5의 공리는 과학적으로 검증된 명제가 아니라 계획의 규범적 출발점이라는 비유. 가설 기각 ≠ 참의 증명. 한계효용 체감은 총효용 감소와 다르고 추가 주문과 논리적으로 양립함(모루 장면의 이상치 주장은 장난스러운 사후 합리화). 정보 압축은 의미 손실 가능성, 필요조건/충분조건은 구별, 귀류는 가정으로부터 모순, ad hoc는 개별 사례를 위한 임시 수정, ceteris paribus는 다른 조건 동일, a fortiori는 더 강한 근거에서의 추론, ab initio는 처음부터, modus tollens는 후건 부정으로 전건 부정, 최소작용/엔트로피는 맥락 없이 만능 비유로 사용하지 않는다. 기타 일반 전문 용어는 문맥 검토(개별 출처 전수 감사 아님).
+[NIST 통계 검정](https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm), [p값/임계값](https://itl.nist.gov/div898/handbook/prc/section1/prc131.htm), [귀류법](https://iep.utm.edu/reductio/), [ceteris paribus](https://plato.stanford.edu/entries/ceteris-paribus/), [ad hoc와 반증 가능성](https://plato.stanford.edu/entries/prediction-accommodation/) 확인. 인연2는 사전 결정된 표본 수/기각역의 놀이용 시험을 다 끝내고 귀무가설을 기각한다(유의할 때까지 임의 추가하는 선택적 중단을 정식 통계로 정당화하지 않음). '통계적 유의성이 확보될 때까지'는 캐릭터의 말이며 뒤에 이미 정해 둔 시험 묶음을 보여 준다. 인연5의 공리는 과학적으로 검증된 명제가 아니라 계획의 규범적 출발점이라는 비유. 가설 기각 ≠ 참의 증명. 한계효용 체감은 총효용 감소와 다르고 추가 주문과 논리적으로 양립함(모루 장면의 이상치 주장은 장난스러운 사후 합리화). 정보 압축은 의미 손실 가능성, 필요조건/충분조건은 구별, 귀류는 가정으로부터 모순, ad hoc는 개별 사례를 위한 임시 수정, ceteris paribus는 다른 조건 동일, a fortiori는 더 강한 근거에서의 추론, ab initio는 처음부터, modus tollens는 후건 부정으로 전건 부정, non sequitur는 전제로부터 결론이 따라오지 않는 논리적 비약, post hoc ergo propter hoc는 선후 관계만으로 인과를 단정하는 오류, 최소작용/엔트로피는 맥락 없이 만능 비유로 사용하지 않는다. 기타 일반 전문 용어는 문맥 검토(개별 출처 전수 감사 아님).
 
 ### 관계 차별화 / 기존 9인 + 딸깍
 | 상대 | 으뜸에게 보이는 면과 공동 사건 | 기존 역할의 보존 |
@@ -395,7 +395,7 @@ location: "작업대/정리"
 cast: ["eutteum"]
 purpose: "서랍의 철학"
 conflictActionDecision: ["서랍의 철학","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"분류 불가능한 사물의 존재를 인정했어. 그래서 '기타'라는 서랍을 만들었지. 무능한 명명법이지만."}]
+lines: [{"who":"eutteum","text":"상호 배타성과 완전성을 동시에 만족시키는 분류 체계라니, 일상용품에 요구하기엔 가혹하군. 그래서 잔여 범주를 만들었어. …기타 서랍 말이야."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -520,7 +520,7 @@ location: "광장"
 cast: ["eutteum"]
 purpose: "좋은 질문"
 conflictActionDecision: ["좋은 질문","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"방금 질문은 흥미롭군. 전제가 잘못됐다는 사실을 제외하면 말이야."}]
+lines: [{"who":"eutteum","text":"논증의 전제부터 성립하지 않는데 결론에 반박할 필요가 있나? Non sequitur. …그래도 질문 자체는 흥미롭군."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -595,7 +595,7 @@ location: "어질러진 작업대"
 cast: ["eutteum"]
 purpose: "귀류"
 conflictActionDecision: ["귀류","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"내가 아무 일도 하지 않는다고 가정하지. 그 경우 이 작업대는 지금보다 정돈돼 있겠지. …가정부터 기각해."}]
+lines: [{"who":"eutteum","text":"정리란 눈에 보이는 물건을 전부 없애는 거라고? 그 정의대로라면 작업대를 통째로 버리는 게 최적해잖아. Reductio ad absurdum. 정의부터 다시 해."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 9
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -873,7 +873,7 @@ location: "국밥집"
 cast: ["narr","eutteum","fox"]
 purpose: "한계효용"
 conflictActionDecision: ["한계효용","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"모루가 으뜸 앞에 국밥을 놓는다."},{"who":"eutteum","text":"다른 조건이 동일하다면 소비 단위가 늘어날수록 추가 효용은 체감하는 경향이 있어. 두 번째 그릇의 만족도는 첫 번째보다 작겠지."},{"who":"narr","text":"으뜸이 국밥을 다 먹고 빈 그릇을 들어 올린다."},{"who":"eutteum","text":"한 그릇 더."},{"who":"fox","text":"두 번째는 별로라며?"},{"who":"eutteum","text":"총효용이 감소한다고 말한 적은 없어. …그리고 네 국밥은 이상치야."}]
+lines: [{"who":"narr","text":"모루가 으뜸 앞에 국밥을 놓는다."},{"who":"eutteum","text":"Ceteris paribus, 소비 단위가 증가할수록 한계효용은 체감하는 경향이 있어. 두 번째 그릇의 효용 증분은 첫 번째보다 작겠지."},{"who":"narr","text":"으뜸이 국밥을 다 먹고 빈 그릇을 들어 올린다."},{"who":"eutteum","text":"한 그릇 더."},{"who":"fox","text":"두 번째는 별로라며?"},{"who":"eutteum","text":"총효용이 감소한다고 말한 적은 없어. …그리고 네 국밥은 이상치야."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 25
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -1167,7 +1167,7 @@ location: "마을 연구 작업대/현장 기록 열람"
 cast: ["narr","eutteum"]
 purpose: "관측의 경계"
 conflictActionDecision: ["관측의 경계","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"딸깍이 확인한 관측 기록이 전달된다. 으뜸은 검증되지 않은 항목을 가려 둔다."},{"who":"eutteum","text":"相関을 인과로 치환하면 연구의 출발점부터 오염돼. 확인 가능한 현상만 이용한다."},{"who":"eutteum","text":"전격 효과. 인접 대상에 영향을 전달하는 가상의 응용으로 범위를 제한하겠어."},{"who":"eutteum","text":"미해독 기록은 기록 담당의 영역이야. 결과를 기다리지. 추측을 성과로 제출할 취미는 없으니까."}]
+lines: [{"who":"narr","text":"딸깍이 확인한 관측 기록이 전달된다. 으뜸은 검증되지 않은 항목을 가려 둔다."},{"who":"eutteum","text":"상관관계를 인과로 치환하면 연구의 출발점부터 오염돼. Post hoc ergo propter hoc의 오류도 경계해야지. 확인 가능한 현상만 이용한다."},{"who":"eutteum","text":"전격 효과. 인접 대상에 영향을 전달하는 가상의 응용으로 범위를 제한하겠어."},{"who":"eutteum","text":"미해독 기록은 기록 담당의 영역이야. 결과를 기다리지. 추측을 성과로 제출할 취미는 없으니까."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 26
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
