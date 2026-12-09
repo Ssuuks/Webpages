@@ -194,7 +194,7 @@ location: "광장 board 또는 talk2; 실제 도착 가능한 안전한 지상 �
 cast: ["penguin"]
 purpose: "실제 전투 판단을 사후 회상으로 표현; 음량/수신 거리 연습 대신 전달 우선순위; 대장 미편성 시 자기 포격 사용 주장 금지"
 conflictActionDecision: ["해당 실제 조건 또는 생활 상황 확인","방울이 반응","다음 행동 또는 관계의 의미 표현"]
-lines: [{"who":"narr","text":"출격이 끝난 뒤 방울이 작전 지도를 가리킨다."},{"who":"penguin","text":"아까 저쪽에 적이 많았는데, 이쪽에도 덩치 큰 녀석이 있었죠."},{"who":"penguin","text":"제가 둘을 한꺼번에 말하면 어느 쪽부터 보실지 헷갈려요."},{"who":"narr","text":"방울이 큰 무리 쪽을 짚고, 지도를 보며 목소리를 낮춘다."},{"who":"penguin","text":"전방 적 밀집. 좌표 확인. 포격 준비."},{"who":"penguin","text":"이렇게요. 제 얘기가 끝날 때쯤이면 적이 이미 와 있겠죠? 그러니까 일할 땐 짧게!"},{"who":"penguin","text":"평소에도 그렇게 하라구요? …그건 좀 어려운데요!"}]
+lines: [{"who":"narr","text":"방울이 작전 지도를 가리킨다."},{"who":"penguin","text":"예를 들어 저쪽에 적이 많고, 이쪽에도 덩치 큰 녀석이 있다고 해요."},{"who":"penguin","text":"제가 둘을 한꺼번에 말하면 어느 쪽부터 보실지 헷갈려요."},{"who":"narr","text":"방울이 큰 무리 쪽을 짚고, 지도를 보며 목소리를 낮춘다."},{"who":"penguin","text":"전방 적 밀집. 좌표 확인. 포격 준비."},{"who":"penguin","text":"이렇게요. 제 얘기가 끝날 때쯤이면 적이 이미 와 있겠죠? 그러니까 일할 땐 짧게!"},{"who":"penguin","text":"근데 평소에도 이렇게 짧게 말하면… 아, 그건 좀 어려운데요!"}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 25
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
@@ -232,7 +232,7 @@ originalLine: "통신실에 혼자 있을 때 대답 없는 무전을 사흘 들
 compactFallback: [{"who":"penguin","text":"급하지 않은 일은 한 번만 부를게요. 지휘관님 볼일 끝나면 광장에서 만나요!"}]
 ```
 
-### br_penguin_bond_05 — 오늘은 지휘관님 차례
+### br_penguin_bond_05 — 오늘은 제가 듣는 차례
 
 ```yaml
 sceneID: "br_penguin_bond_05"
@@ -1256,7 +1256,7 @@ location: "기존 호출/성/성장/출격 카드/스킬 컷인/결과/귀환 UI
 cast: ["penguin"]
 purpose: "지휘관 목소리/숨소리 수신 단정 교정; 성 특성 및 지원 확률 연결"
 conflictActionDecision: ["해당 실제 조건 또는 생활 상황 확인","방울이 반응","다음 행동 또는 관계의 의미 표현"]
-lines: [{"who":"penguin","text":"이제 짧게 보내도 다들 알아들어요. 우리 손발 진짜 잘 맞네요!"}]
+lines: [{"who":"penguin","text":"신호가 짧아져도 뜻이 잘 통해요. 우리 손발 진짜 잘 맞네요!"}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 4
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
