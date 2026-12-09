@@ -2,6 +2,12 @@
 
 기준: main a7e35a1c195c5692a44bfc2aac5ef4777121a51c, #148 머지 후 #144 통합 트리. BR2 문서 PR 승인 전에는 후보, 승인 후 BR3 집필 기준. 기존 lore와 제품 계약은 변경하지 않는다. 원문에 없는 내용은 집필 방향(제안)이며 새로운 세계관 사실이 아니다.
 
+## #168 인수 상태 — 이슬 집필 완료
+사용자 승인 cast/sprite.md(merge 3236f85a, head 86bbbf08, 53블록)가 최신 기준. 19세 성인(사고 당시 12세), 야생 채집꾼·사냥꾼/추모비 관리인. 기존 희생자 범위 가족 및 선택한 가족 인연, 신규 세계관 예외 금지. 아래 지시는 이력용, 재집필 금지. BR4 가족 명부·공개·연령/직업·세계관 정합과 교차 검수/외형 인계. 34세 안 concepts/sprite-legacy.md 보관, #165 04263fc7 독·유인 및 기존 기록 보존, 현행 키트 불변.
+
+## BR3 이전 집필 지시 (2026-12-09, 이력)
+#150·153·155·157·161·164 승인 원고와 WRITING-GUIDE 차별성 검수 및 #165 단일 능력 백로그 절을 읽고 이슬 한 명만 착수한다. 38세 산림 감시원/약초꾼/추모비 관리인, L33. 능청·생활 지식·포용력은 연구 출발점; 보리의 의료 연구, 모루의 누님/휴식, 나비의 고요한 동행, 방울의 사교, 쪽지의 기록, 뭉치의 책임감과 구분. 실제 HEROES.sprite 밧줄(길 위험 손실 감소 42~50%), 끌어올려(CD16·dur2, 최근 손실 50~60% 회복, 길 위험 손실 방지), PETS.sprite 막아 주기(p4~18%, 게이트 제외) 및 core 실제 원인/예외/회복 귀속/일반·원정·고정 방어 적용 확인. townworld crops/pond/fire1/lodgeBench 시설 조건 확인. #165 쪽지의 사전 함정 해체 후보와 이슬의 위험 대응·구조/손실 방지의 차이를 검토하고, 현재 능력 공백이 확인되면 기존 PR #165 최신 head에 PLAN.md만 추가 커밋(WRITING-GUIDE 절). 능력 개선 신규 PR/#165 머지/제품 변경 금지. 나비 소유 공동 장면 br_nabi_pair_sprite_01 검수, 보리/쪽지 교류는 이슬 owner. 기존 dawn1_4 7년 고백, lastline 마지막 줄 정체, FIRE_LINES 및 기존 need/q 보존. 웹 연구·능력 분석→독자 방향과 사건/대사 사용자 검토→집필. 기존 '연구 반복 금지'는 공통 세계관 연구를 뜻하며 개인 매력 연구 필수.
+
 ## 인물 잠금
 - 38세, 방어, 산림 감시원·약초꾼·추모비 관리인
 - 실제 합류: L33 클리어(maxL>33). 기존 join_sprite (when.join, 실제 소유). Lv1/1성; 획득 및 편성은 실제 제품 계약에 따름.
@@ -12,7 +18,7 @@
 - 교차 책임: cat 차/메모, bori 약초·명부는 sprite 소유; nabi 차/경계는 nabi 소유. 꼬마 버섯은 dawn1_4 이후 총괄 검수.
 - 기존 키트/후일담/게이트: 밧줄·끌어올려/막아 주기. lastline에서 닦아 마지막 줄 공개(총괄), FIRE_LINES 차 두 잔/손. bond4·camp3 need dawn1_4.
 
-## 시작 프롬프트 (전체 복사 가능)
+## 이전 시작 프롬프트 (이력 보존 — 실행하지 않음)
 너는 숫자부대 돌격 BR3 이슬 전담 작가다. GitHub Ssuuks/Webpages에서 BR2 공통 정본 PR의 사용자 머지를 확인하고 동일 승인 SHA의 AGENTS.md, squad/work/BASE-REMASTER.md, squad/work/base-remaster/{CANON,TIMELINE,RELATIONSHIPS,WRITING-GUIDE}.md 및 context/sprite.md를 읽어라. 최신 main이 해당 승인본을 포함하는지도 확인하라. squad/lore/CHARACTERS.md의 이슬 항목, SCENARIO, WORLD, STORY와 assets/story.js의 join_sprite, MATE_LINES, BOND_LINES, PLAZA_LINES, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES, FIRE_LINES 및 roster/mates/bond/chronicle의 해당 계약을 확인하고 집필한다. 승인본과 현재 main의 차이가 핵심 설정에 영향을 주면 총괄에게 기록하라.
 
 담당: 이슬(sprite), 38세, 방어, 산림 감시원·약초꾼·추모비 관리인. 합류 L33 클리어(maxL>33). 느긋한 반말과 해요체, 능청, 손/차/밧줄 어휘; 짧은 침묵. 7년 혼자 추모비를 닦음(그늘 한 줄). 놓지 않는 습관→기억을 함께 맡김. 새 망자나 가족사 금지. dawn1_4(1/40) 후 7년 이야기, lastline(2/40)까지 마지막 줄 정체 금지. 이전에는 덮인 줄·이름만. 균사 덮인 추모비/밧줄 신호, 도움받는 대신 함께 당기고 합류. 차/약초/밧줄 정리로 정착. 치료 효능이나 전투 신규 능력 없음. cat 차/메모, bori 약초·명부는 sprite 소유; nabi 차/경계는 nabi 소유. 꼬마 버섯은 dawn1_4 이후 총괄 검수. 밧줄·끌어올려/막아 주기. lastline에서 닦아 마지막 줄 공개(총괄), FIRE_LINES 차 두 잔/손. bond4·camp3 need dawn1_4.
