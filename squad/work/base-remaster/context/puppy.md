@@ -2,10 +2,13 @@
 
 기준: main a7e35a1c195c5692a44bfc2aac5ef4777121a51c, #148 머지 후 #144 통합 트리. BR2 문서 PR 승인 전에는 후보, 승인 후 BR3 집필 기준. 기존 lore와 제품 계약은 변경하지 않는다. 원문에 없는 내용은 집필 방향(제안)이며 새로운 세계관 사실이 아니다.
 
-## BR3 마지막 집필 대상 — 짤랑 (2026-12-09)
+## #172 인수 상태 — 짤랑 집필 완료
+승인 cast/puppy.md(head 97bccb84, 56블록, 총괄 참조4)가 최신 기준. 30세 수전노·해맑은 얀데레, 기존 갈색 웨이브 양갈래/분홍 리본/모자·유니폼 유지. 인연4 진심과 인연5 밝은 반전, daily_21/22 실제 반전 열람 조건 HOLD. 이전 성숙 누님계/유부녀계 안은 비정본 concepts/puppy-legacy.md, 공학계는 concepts/physical-scientist.md 보관. #165 고정 방어 보급 후보 5bf7c65a, 현행 키트 불변. BR3 재집필 금지; 아래 문서는 이력이다.
+
+## BR3 이전 집필 지시 (이력)
 #169 영차 39세 확정·머지, 8인 429블록 승인. WRITING-GUIDE #169와 TIMELINE #168 확인. 영차의 털털한 아줌마/아재 개그/직접 밈/희귀 수줍음을 짤랑에게 복제하지 않는다. 상인의 능숙한 화술·생활력·흥정·단골 관리, 직업 밖 취향과 관계 변화를 연구. HEROES.puppy 흥정(상자/행운 길 병력 +20~30%), 떨이 세일(CD16/dur0.5, 앞22m 상자/병력 8~12%, 흥정 연계), PETS.puppy 줍줍(p5~25%, 판 종료 코인 배수)의 실제 정산·난수·자동/위임/원정·고정 방어·예외 확인. townworld shop1/marketYard/loading 실제 개방 조건 확인. 현행 유지안/능력 공백 비교, 개선이 필요하면 #165 최신 head PLAN.md만 추가 커밋, 기존 쪽지/이슬/영차 보존. 경제·정산 중복·해시·재화 유입 검증 우선, 신규 능력 PR/머지/제품 변경 금지. 보리 소유 br_bori_pair_puppy_01 검수, 뭉치 사진/표 owner 짤랑, 메인 총괄. 사용자 방향과 사건·대사 승인 후 cast/puppy.md 독립 PR. #166 이후 실제 receipt·알림 계약도 확인; 신규 제품 구현 금지.
 
-## 후속 BR3 사용자 확정 방향 — 짤랑
+## 이전 BR3 성숙 상인 후보 (폐기·별도 백업 이력)
 30세 성인 여성, 기존 매표소·기념품 가게. 성숙하고 풍만한 외형, 유부녀계/아줌마계의 여유·생활력·능글맞음·애교·흥정·단골 관리. 실제 결혼/배우자/가족 신설 금지. 방울의 순수한 사교, 이슬의 자연 호기심, 영차의 호탕함과 구별되는 상인의 화술·사람 심리·돈으로 환산할 수 없는 가치. 기존 우정·신뢰, 마지막 표, 공개/합류/경제·두 엔딩 보존. 영차 완료 후 8인 차별성·실제 능력·외형 후보 및 사용자 승인 후 집필. #165 단일 백로그, 제품 변경 금지.
 
 ## 인물 잠금
@@ -18,7 +21,7 @@
 - 교차 책임: mungchi 사진/표 장면 puppy 소유; bori 물품 정리 bori 소유. 확실 경비·촌장·하루는 총괄 검수.
 - 기존 키트/후일담/게이트: 흥정·떨이 세일/줍줍. ending1 확실 경비 연락처/완전 위임 해금, FIRE_LINES 공짜. bond4/5·camp3 need ending1.
 
-## 시작 프롬프트 (전체 복사 가능)
+## 이전 시작 프롬프트 (실행하지 않음)
 너는 숫자부대 돌격 BR3 짤랑 전담 작가다. GitHub Ssuuks/Webpages에서 BR2 공통 정본 PR의 사용자 머지를 확인하고 동일 승인 SHA의 AGENTS.md, squad/work/BASE-REMASTER.md, squad/work/base-remaster/{CANON,TIMELINE,RELATIONSHIPS,WRITING-GUIDE}.md 및 context/puppy.md를 읽어라. 최신 main이 해당 승인본을 포함하는지도 확인하라. squad/lore/CHARACTERS.md의 짤랑 항목, SCENARIO, WORLD, STORY와 assets/story.js의 join_puppy, MATE_LINES, BOND_LINES, PLAZA_LINES, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES, FIRE_LINES 및 roster/mates/bond/chronicle의 해당 계약을 확인하고 집필한다. 승인본과 현재 main의 차이가 핵심 설정에 영향을 주면 총괄에게 기록하라.
 
 담당: 짤랑(puppy), 30세, 운영, 공원 매표소·기념품 가게, 뭉치 옛 동료. 합류 L53 클리어(maxL>53). 넉살·애교 해요체, 단골님/할인/외상/흥정, 진지하면 짧음. 그날 마지막 표를 팔았고 손님 얼굴 기억(그늘 한 줄). 값 매기기→값 없는 배웅. 새 부채/가족/고의 은폐 금지. confession(1/56) 전 하루 이름/약속 언급 금지. ending1 후 마지막 표 고백, prologue2 방송 인지, chief56 전 촌장 공개 책임 선취 금지. 매표소 창구/뭉치 옛 동료 재회, 표 농담 뒤 실제 자발 합류. 가게 진열/손님 맞이. 사진에 하루 얼굴/이름 노출 금지. mungchi 사진/표 장면 puppy 소유; bori 물품 정리 bori 소유. 확실 경비·촌장·하루는 총괄 검수. 흥정·떨이 세일/줍줍. ending1 확실 경비 연락처/완전 위임 해금, FIRE_LINES 공짜. bond4/5·camp3 need ending1.
