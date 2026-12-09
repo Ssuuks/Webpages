@@ -715,6 +715,13 @@ const brActions = {
   confirmNews: token => brWrite(d => BR.acknowledgeNews(d,token)),
   // UX supplies an existing synchronous screen opener; true only after it opened
   // the resolved screen/target. Failure, stale token, or later keeps the FIFO.
+  // Alarm is a separate read-only route. It never consumes the village FIFO.
+  moveAlarm: (token, open) => brWrite(d => {
+    const desc = BR.alarmAction(d);
+    if (!desc || desc.token !== token || typeof open !== 'function') return {ok:false,changed:false,why:'stale'};
+    try { return {ok:open({...desc}) === true,changed:false}; }
+    catch { return {ok:false,changed:false,why:'route'}; }
+  }),
   moveNews: (token, open) => brWrite(d => {
     const desc = BR.newsAction(d);
     if (!desc || desc.token !== token || !desc.destination || typeof open !== 'function') return {ok:false,changed:false,why:'stale'};
