@@ -2,7 +2,10 @@
 
 기준: main a7e35a1c195c5692a44bfc2aac5ef4777121a51c, #148 머지 후 #144 통합 트리. BR2 문서 PR 승인 전에는 후보, 승인 후 BR3 집필 기준. 기존 lore와 제품 계약은 변경하지 않는다. 원문에 없는 내용은 집필 방향(제안)이며 새로운 세계관 사실이 아니다.
 
-## 인물 잠금
+## #153 인수 상태 (2026-12-09)
+**BR3 모루 집필 완료.** 사용자 승인 cast/fox.md (merge 6871dfea, head 2dd66116, 52블록)가 최신 캐릭터 방향과 실제 스킬 연결의 기준이다. 아래 BR2 컨텍스트는 이력이며 재집필하지 않는다. 보리·나비·영차의 교차 검수와 BR4 표시/가드 검토만 남았다. 신규 곰 인형·표정·생활 소품은 연출 후보, 제품 구현 완료 아님.
+
+## 인물 잠금 (BR2 이력)
 - 35세, 공격, 휴게소 주인·전직 권투 선수
 - 실제 합류: L3 클리어(maxL>3). 기존 join_fox (when.join, 실제 소유). Lv1/1성; 획득 및 편성은 실제 제품 계약에 따름.
 - 말투/행동: 무뚝뚝한 해요체/반말 혼합, 짧은 행동형 말. 음식·턱·어깨·코너 어휘.
@@ -12,7 +15,7 @@
 - 교차 책임: bori와 배식, nabi와 식사/낮잠은 fox 소유. newt 협력은 newt 소유. 상대 소유 가드.
 - 기존 키트/후일담/게이트: 원투·카운터/크리티컬. FIRE_LINES 국 두 그릇과 주머니 수건. 인연/캠프 기존 q 순서 유지.
 
-## 시작 프롬프트 (전체 복사 가능)
+## 이전 시작 프롬프트 (이력 보존 — 실행하지 않음)
 너는 숫자부대 돌격 BR3 모루 전담 작가다. GitHub Ssuuks/Webpages에서 BR2 공통 정본 PR의 사용자 머지를 확인하고 동일 승인 SHA의 AGENTS.md, squad/work/BASE-REMASTER.md, squad/work/base-remaster/{CANON,TIMELINE,RELATIONSHIPS,WRITING-GUIDE}.md 및 context/fox.md를 읽어라. 최신 main이 해당 승인본을 포함하는지도 확인하라. squad/lore/CHARACTERS.md의 모루 항목, SCENARIO, WORLD, STORY와 assets/story.js의 join_fox, MATE_LINES, BOND_LINES, PLAZA_LINES, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES, FIRE_LINES 및 roster/mates/bond/chronicle의 해당 계약을 확인하고 집필한다. 승인본과 현재 main의 차이가 핵심 설정에 영향을 주면 총괄에게 기록하라.
 
 담당: 모루(fox), 35세, 공격, 휴게소 주인·전직 권투 선수. 합류 L3 클리어(maxL>3). 무뚝뚝한 해요체/반말 혼합, 짧은 행동형 말. 음식·턱·어깨·코너 어휘. 7년간 기다리는 가족에게 국밥 제공. 마지막 경기 스스로 수건 던짐(그늘 한 줄). 포기하지 않음→타인 곁에서 끝까지 서되 휴식도 받아들임. join_fox 이후 기존 인연4/캠프3에서 수건 이야기. 사고 전체나 가족 비극 새로 추가 금지. 무너진 휴게소 문을 연 기존 출격 결과를 통해 구조; 먼저 먹으라고 하는 방식으로 환대하고 본인이 합류 선택; 솥/그릇/벤치 정착. 새 상점·식량 재화 없음. bori와 배식, nabi와 식사/낮잠은 fox 소유. newt 협력은 newt 소유. 상대 소유 가드. 원투·카운터/크리티컬. FIRE_LINES 국 두 그릇과 주머니 수건. 인연/캠프 기존 q 순서 유지.
