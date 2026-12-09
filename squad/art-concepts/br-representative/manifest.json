@@ -1913,5 +1913,488 @@
       "front/side animation visual identity and mask refinement; runtime performance not run"
     ],
     "rejected": "second ImageGen concept board invented background and different identities; not included or used"
-  }
+  },
+  "alternativeAtlases": [
+    {
+      "id": "BA-v2",
+      "output": "converted/ba-variants-v2.webp",
+      "blob": "7f4e92f820cc14d22748a7ee976af9e5c5b33148",
+      "sha256": "ecec5495255febc149cb21445adc6245e07752b3077979548333962f8ffc941e",
+      "bytes": 5788,
+      "px": [
+        256,
+        112
+      ],
+      "source": {
+        "generator": "ImageGen",
+        "genId": "41872aba-e2ba-4fa7-a087-f3f4c06a8eec",
+        "px": [
+          1199,
+          1312
+        ],
+        "sha256": "f2da70ddc0bd639728940be839e9098075bf96d1dbab9c88458c7e524c71803c",
+        "rawOriginal": "chat/container only; not committed"
+      },
+      "transform": "2×3 crop; alpha>120 connected-component selection, dilate 2px, alpha<32 clear; Lanczos fit to cell minus 4px; bottom align 2px pad; WebP quality48 alpha55",
+      "status": "alternative-only; not selected or applied; existing BA assets/captures unchanged",
+      "cells": [
+        {
+          "id": "BA01-tent",
+          "concept": "천막 의료 준비대: 기록·붕대·대야",
+          "sourceCrop": [
+            0,
+            0,
+            600,
+            437
+          ],
+          "trimBox": [
+            38,
+            15,
+            524,
+            423
+          ],
+          "cell": [
+            6,
+            8,
+            52,
+            46
+          ],
+          "draw": [
+            26,
+            23
+          ],
+          "pivot": [
+            13,
+            22
+          ],
+          "tier": [
+            "tent"
+          ],
+          "phase": "baked original dusk; runtime phase tint not yet applied",
+          "visibleState": "existing station available, no new click or economy",
+          "placement": [
+            {
+              "tier": "tent",
+              "gridAnchor": [
+                225,
+                238
+              ],
+              "sceneAnchor": [
+                225,
+                200.8125
+              ],
+              "sceneRect": [
+                212,
+                178.8125,
+                26,
+                23
+              ],
+              "originalCrop": [
+                461.54,
+                389.5,
+                56.6,
+                50.1
+              ],
+              "groundFootprint": [
+                215.12,
+                197.8125,
+                19.76,
+                5
+              ],
+              "roadCenterDistance": 14.67,
+              "hitOverlap": [
+                "lodge"
+              ],
+              "drAnchorIntersection": false,
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+            }
+          ],
+          "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",
+          "plannedPath": "squad/assets/town/br-representative-atlas.webp",
+          "alpha": "RGBA 2px intended padding; slight edge speckles visible in enlarged preview; final edge inspection HOLD",
+          "status": "alternative-only"
+        },
+        {
+          "id": "BA01-wood",
+          "concept": "목재 의료 연구 선반: 약병·관찰 표본·책",
+          "sourceCrop": [
+            600,
+            0,
+            1199,
+            437
+          ],
+          "trimBox": [
+            46,
+            37,
+            523,
+            422
+          ],
+          "cell": [
+            68,
+            2,
+            56,
+            52
+          ],
+          "draw": [
+            28,
+            26
+          ],
+          "pivot": [
+            14,
+            25
+          ],
+          "tier": [
+            "wood"
+          ],
+          "phase": "baked original dusk; runtime phase tint not yet applied",
+          "visibleState": "existing station available, no new click or economy",
+          "placement": [
+            {
+              "tier": "wood",
+              "gridAnchor": [
+                224,
+                247
+              ],
+              "sceneAnchor": [
+                224,
+                208.4063
+              ],
+              "sceneRect": [
+                210,
+                183.4063,
+                28,
+                26
+              ],
+              "originalCrop": [
+                457.19,
+                399.5,
+                60.96,
+                56.63
+              ],
+              "groundFootprint": [
+                213.36,
+                205.4063,
+                21.28,
+                5
+              ],
+              "roadCenterDistance": 12.49,
+              "hitOverlap": [
+                "lodge"
+              ],
+              "drAnchorIntersection": false,
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+            }
+          ],
+          "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",
+          "plannedPath": "squad/assets/town/br-representative-atlas.webp",
+          "alpha": "RGBA 2px intended padding; slight edge speckles visible in enlarged preview; final edge inspection HOLD",
+          "status": "alternative-only"
+        },
+        {
+          "id": "BA02-tent",
+          "concept": "천막 통신 기록대: 탑 기능 해금 전 수신 연출 금지",
+          "sourceCrop": [
+            0,
+            437,
+            600,
+            875
+          ],
+          "trimBox": [
+            15,
+            22,
+            556,
+            428
+          ],
+          "cell": [
+            136,
+            6,
+            48,
+            48
+          ],
+          "draw": [
+            24,
+            24
+          ],
+          "pivot": [
+            12,
+            23
+          ],
+          "tier": [
+            "tent"
+          ],
+          "phase": "baked original dusk; runtime phase tint not yet applied",
+          "visibleState": "static locked tower surroundings, no receive",
+          "placement": [
+            {
+              "tier": "tent",
+              "gridAnchor": [
+                582,
+                148
+              ],
+              "sceneAnchor": [
+                582,
+                124.875
+              ],
+              "sceneRect": [
+                570,
+                101.875,
+                24,
+                24
+              ],
+              "originalCrop": [
+                1240.94,
+                221.91,
+                52.25,
+                52.28
+              ],
+              "groundFootprint": [
+                572.88,
+                121.875,
+                18.240000000000002,
+                5
+              ],
+              "roadCenterDistance": 28.05,
+              "hitOverlap": [
+                "radio"
+              ],
+              "drAnchorIntersection": false,
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+            }
+          ],
+          "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",
+          "plannedPath": "squad/assets/town/br-representative-atlas.webp",
+          "alpha": "RGBA 2px intended padding; slight edge speckles visible in enlarged preview; final edge inspection HOLD",
+          "status": "alternative-only"
+        },
+        {
+          "id": "BA02-wood",
+          "concept": "목재 통신 작업대: 무전기·헤드셋·기록",
+          "sourceCrop": [
+            600,
+            437,
+            1199,
+            875
+          ],
+          "trimBox": [
+            32,
+            26,
+            534,
+            428
+          ],
+          "cell": [
+            198,
+            0,
+            52,
+            54
+          ],
+          "draw": [
+            26,
+            27
+          ],
+          "pivot": [
+            13,
+            26
+          ],
+          "tier": [
+            "wood"
+          ],
+          "phase": "baked original dusk; runtime phase tint not yet applied",
+          "visibleState": "static patch; receive only if actual radio unlocked",
+          "placement": [
+            {
+              "tier": "wood",
+              "gridAnchor": [
+                572,
+                148
+              ],
+              "sceneAnchor": [
+                572,
+                124.875
+              ],
+              "sceneRect": [
+                559,
+                98.875,
+                26,
+                27
+              ],
+              "originalCrop": [
+                1216.99,
+                215.37,
+                56.6,
+                58.81
+              ],
+              "groundFootprint": [
+                562.12,
+                121.875,
+                19.76,
+                5
+              ],
+              "roadCenterDistance": 23.97,
+              "hitOverlap": [
+                "radio"
+              ],
+              "drAnchorIntersection": false,
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+            }
+          ],
+          "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",
+          "plannedPath": "squad/assets/town/br-representative-atlas.webp",
+          "alpha": "RGBA 2px intended padding; slight edge speckles visible in enlarged preview; final edge inspection HOLD",
+          "status": "alternative-only"
+        },
+        {
+          "id": "BA03-tent",
+          "concept": "천막 훈련 도구 거치대: 글러브·샌드백",
+          "sourceCrop": [
+            0,
+            875,
+            600,
+            1312
+          ],
+          "trimBox": [
+            61,
+            25,
+            493,
+            410
+          ],
+          "cell": [
+            6,
+            64,
+            52,
+            46
+          ],
+          "draw": [
+            26,
+            23
+          ],
+          "pivot": [
+            13,
+            22
+          ],
+          "tier": [
+            "tent"
+          ],
+          "phase": "baked original dusk; runtime phase tint not yet applied",
+          "visibleState": "existing station available, no new click or economy",
+          "placement": [
+            {
+              "tier": "tent",
+              "gridAnchor": [
+                158,
+                155
+              ],
+              "sceneAnchor": [
+                158,
+                130.7813
+              ],
+              "sceneRect": [
+                145,
+                108.78129999999999,
+                26,
+                23
+              ],
+              "originalCrop": [
+                315.68,
+                236.95,
+                56.6,
+                50.1
+              ],
+              "groundFootprint": [
+                148.12,
+                127.78129999999999,
+                19.76,
+                5
+              ],
+              "roadCenterDistance": 33.17,
+              "hitOverlap": [
+                "camp"
+              ],
+              "drAnchorIntersection": false,
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+            }
+          ],
+          "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",
+          "plannedPath": "squad/assets/town/br-representative-atlas.webp",
+          "alpha": "RGBA 2px intended padding; slight edge speckles visible in enlarged preview; final edge inspection HOLD",
+          "status": "alternative-only"
+        },
+        {
+          "id": "BA03-wood",
+          "concept": "목재 공용 조리 작업대: 솥·그릇·글러브",
+          "sourceCrop": [
+            600,
+            875,
+            1199,
+            1312
+          ],
+          "trimBox": [
+            0,
+            26,
+            541,
+            414
+          ],
+          "cell": [
+            67,
+            56,
+            58,
+            54
+          ],
+          "draw": [
+            29,
+            27
+          ],
+          "pivot": [
+            14.5,
+            26
+          ],
+          "tier": [
+            "wood"
+          ],
+          "phase": "baked original dusk; runtime phase tint not yet applied",
+          "visibleState": "existing station available, no new click or economy",
+          "placement": [
+            {
+              "tier": "wood",
+              "gridAnchor": [
+                153,
+                149
+              ],
+              "sceneAnchor": [
+                153,
+                125.7188
+              ],
+              "sceneRect": [
+                138.5,
+                99.7188,
+                29,
+                27
+              ],
+              "originalCrop": [
+                301.53,
+                217.21,
+                63.14,
+                58.81
+              ],
+              "groundFootprint": [
+                141.98,
+                122.7188,
+                22.04,
+                5
+              ],
+              "roadCenterDistance": 34.51,
+              "hitOverlap": [
+                "camp"
+              ],
+              "drAnchorIntersection": false,
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+            }
+          ],
+          "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",
+          "plannedPath": "squad/assets/town/br-representative-atlas.webp",
+          "alpha": "RGBA 2px intended padding; slight edge speckles visible in enlarged preview; final edge inspection HOLD",
+          "status": "alternative-only"
+        }
+      ]
+    }
+  ]
 }
