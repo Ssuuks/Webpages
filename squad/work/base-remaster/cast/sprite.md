@@ -9,7 +9,7 @@
 - 차별: 뭉치는 부대를 지키는 책임, 모루는 힘과 승부, 보리는 관찰의 원리·의료 윤리, 방울은 사람/소식, 나비는 조용한 동행, 쪽지는 계획/회의. 이슬은 숲·탐험의 즐거움, 자신의 생활 영역을 내주며 가족을 선택하는 관계. 영차의 호탕함·술, 짤랑의 성숙한 상인 매력과 구별. 보리에게는 관찰 사실을 제공하되 연구자처럼 분석하지 않는다.
 
 ### 참고 및 채택 범위
-기존 조사 인수, 전면 반복 금지. [VIZ 헌터×헌터](https://www.viz.com/hunter-x-hunter) 모험을 떠나는 곤의 호기심과 행동력; [Spike Chunsoft 메이드 인 어비스 게임 소개](https://www.spike-chunsoft.com/news/made-in-abyss-binary-star-falling-into-darkness-notebook-introduced-original-story-to-feature-characters-from-made-in-abyss/) 리코와 탐험·발견 소재; [디즈니 작품 소개](https://go-60de6c82-be11-98e1-4d6c-c65a234eee95.dizney.io/disneyvideos/animatedfilms/studioghibli/princessnews.html) 산의 야생 성장 설정(인간 적대·늑대 양육은 배제). 센시의 생활력은 유지하되 조언자형 성격은 백업에 남긴다. 참고는 작품 소개 및 작가의 해석으로 팬덤 인기 인과·순위 입증 아님. 캐릭터 외형·대사·구체 서사 복제 없음. 이전 세션의 팬 반응 출처 전체는 인수하지 못해 추가 인기 주장은 하지 않는다.
+기존 조사 인수, 전면 반복 금지. [VIZ 헌터×헌터](https://www.viz.com/hunter-x-hunter) 모험을 떠나는 곤의 호기심과 행동력; [Spike Chunsoft 메이드 인 어비스 게임 소개](https://www.spike-chunsoft.com/news/made-in-abyss-binary-star-falling-into-darkness-notebook-introduced-original-story-to-feature-characters-from-made-in-abyss/) 리코와 탐험·발견 소재; [디즈니 작품 소개](https://go-60de6c82-be11-98e1-4d6c-c65a234eee95.disney.io/disneyvideos/animatedfilms/studioghibli/princessnews.html) 산의 야생 성장 설정(인간 적대·늑대 양육은 배제). 센시의 생활력은 유지하되 조언자형 성격은 백업에 남긴다. 참고는 작품 소개 및 작가의 해석으로 팬덤 인기 인과·순위 입증 아님. 캐릭터 외형·대사·구체 서사 복제 없음. 이전 세션의 팬 반응 출처 전체는 인수하지 못해 추가 인기 주장은 하지 않는다.
 
 ## B. 실제 키트와 후속 피벗 구분
 | 현행 | 실제 처리 |
@@ -206,7 +206,7 @@ location: "안전한 추모비 장면 후보; 현장 미지원 시 회상"
 cast: ["narr","sprite"]
 purpose: "가족의 이름"
 conflictActionDecision: ["추모비 돌봄","지휘관이 함께 닦음","가족 기억을 나눔"]
-lines: [{"who":"narr","text":"이슬이 평소와 달리 말없이 추모비를 닦는다. 지휘관이 옆에 놓인 천을 집는다."},{"who":"sprite","text":"여기는 내가 닦을게. 다른 데 부탁해."},{"who":"narr","text":"두 사람은 각자의 자리를 닦는다. 이슬은 비석의 한 부분에서 손을 멈춘다."},{"who":"sprite","text":"우리 가족 이름이 여기 있어. 7년 전 사고 때 잃었어."},{"who":"sprite","text":"그때부터 숲에서 살았어. 여기는 오래 닦아 왔고."},{"who":"narr","text":"지휘관은 이름을 묻지 않고 옆을 계속 닦는다."},{"who":"sprite","text":"고마워. 여기 같이 와 주는 사람은 처음이야."},{"who":"sprite","text":"다음에 올 땐 천 두 장 가져오자."}]
+lines: [{"who":"narr","text":"이슬이 평소와 달리 말없이 추모비를 닦는다. 지휘관이 옆에 놓인 천을 집는다."},{"who":"sprite","text":"여기는 내가 닦을게. 다른 데 부탁해."},{"who":"narr","text":"두 사람은 각자의 자리를 닦는다. 이슬은 비석의 한 부분에서 손을 멈춘다."},{"who":"sprite","text":"우리 가족 이름이 여기 있어. 7년 전 사고 때 잃었어."},{"who":"sprite","text":"그때부터 숲에서 살았어. 여기는 오래 닦아 왔고."},{"who":"narr","text":"지휘관은 이름을 묻지 않고 옆을 계속 닦는다."},{"who":"sprite","text":"고마워. 혼자 할 때보다 훨씬 좋다."},{"who":"sprite","text":"다음에 올 땐 천 두 장 가져오자."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 26
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -234,7 +234,7 @@ location: "안전한 숲속 거처 후보; 현장 미지원 시 기존 초상·�
 cast: ["narr","sprite"]
 purpose: "우리 집에 가자"
 conflictActionDecision: ["자기 보금자리로 초대","함께 먹을 자리를 마련","지휘관을 스스로 가족으로 선택"]
-lines: [{"who":"narr","text":"이슬이 지휘관을 숲속 작은 거처로 데려간다. 입구에는 새로 정리한 자리가 하나 더 있다."},{"who":"sprite","text":"짜잔! 여기 내 집이야. 네 자리도 만들었어!"},{"who":"narr","text":"이슬이 바구니에서 마을에서 챙긴 빵 두 조각을 꺼내 나눈다."},{"who":"sprite","text":"전엔 뭐든 하나면 됐거든. 요즘은 두 개씩 챙겨."},{"who":"sprite","text":"너 올 거 생각하면 하나만 가져가기 아까워."},{"who":"narr","text":"지휘관이 빵을 받아 이슬 옆에 앉는다."},{"who":"sprite","text":"지휘관, 우리 이제 가족 같아. 난 네가 내 가족이면 좋겠어."},{"who":"sprite","text":"다음에 숲 갈 때도 같이 가자! 그리고 늦으면 밥 먼저 먹지 말기!"}]
+lines: [{"who":"narr","text":"이슬이 지휘관을 숲속 작은 거처로 데려간다. 입구에는 새로 정리한 자리가 하나 더 있다."},{"who":"sprite","text":"짜잔! 여기 내 집이야. 네 자리도 만들었어!"},{"who":"narr","text":"이슬이 바구니에서 마을에서 챙긴 빵 두 조각을 꺼내 나눈다."},{"who":"sprite","text":"전엔 뭐든 하나면 됐거든. 요즘은 두 개씩 챙겨."},{"who":"sprite","text":"너 올 거 생각하면 하나만 가져가기 아까워."},{"who":"narr","text":"지휘관이 빵을 받아 이슬 옆에 앉는다."},{"who":"sprite","text":"지휘관, 나한테 넌 이제 가족이야."},{"who":"sprite","text":"다음에 숲 갈 때도 같이 가자! 늦으면 내 몫도 남겨 두고!"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 28
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
