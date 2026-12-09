@@ -1421,6 +1421,21 @@ export function createTownWorld({ host, onOpen, onVisit }) {
       fitTags();
       kick();
     },
+    // Presentation only: focus the already present actor, never spawn/teleport
+    // or invoke a visitor reward. A failed visual cue must leave its receipt pending.
+    focusMate(id, text) {
+      if (!active || st.alarm || !artOk || !cv.width || !host.clientWidth) return false;
+      const a = visitors.get(id)?.actor || agents.find(x=>x.mate===id);
+      if (!a || a.alpha < .5 || a.stn?.pose === 'enter') return false;
+      host.scrollLeft = a.x * scale - host.clientWidth / 2;
+      host.scrollTop = a.y * scale + padT - host.clientHeight / 2;
+      const cr = cv.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+      const x = a.x * scale + wr.left, y = a.y * scale + wr.top;
+      if (!cr.width || !cr.height || x < cr.left || x > cr.right || y < cr.top || y > cr.bottom) return false;
+      bubble = {a,text,until:performance.now()/1000+5};
+      dirty = true; frame(performance.now()); kick();
+      return true;
+    },
     focusVisitor(id) {
       const item = visitors.get(id);
       if (!item) return;
