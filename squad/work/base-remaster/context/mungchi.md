@@ -2,7 +2,10 @@
 
 기준: main a7e35a1c195c5692a44bfc2aac5ef4777121a51c, #148 머지 후 #144 통합 트리. BR2 문서 PR 승인 전에는 후보, 승인 후 BR3 집필 기준. 기존 lore와 제품 계약은 변경하지 않는다. 원문에 없는 내용은 집필 방향(제안)이며 새로운 세계관 사실이 아니다.
 
-## 인물 잠금
+## #150 인수 상태 (2026-12-09)
+**BR3 뭉치 집필 완료.** 최종 원고 `../cast/mungchi.md` (merge 99912316, head fc36a670, 54개 블록)가 사용자 승인된 집필 결과다. 기존 BR2 컨텍스트 및 시작 프롬프트는 이력용으로 보존하며 재집필 지시로 사용하지 않는다. BR4 총괄과 방울/짤랑 교차 검수자는 원고 A의 사용자 추가 연기 방향과 인연 1~5, 실제 공동 장면을 기준으로 한다. 평소 유쾌하고 위기에서는 비장하며 과도한 책임감으로 스스로를 몰아붙이나 자신도 지켜야 할 동료임을 받아들이는 감정선이 확정된 방향이다. 구체 설정·구현 충돌만 최소 수정한다. 인연 확장형/compactFallback/회상형 대안은 WRITING-GUIDE의 #150 보강 기준을 따른다. 기존 공개·합류·엔딩 계약 불변.
+
+## 인물 잠금 (BR2 이력)
 - 29세, 운영, 퍼레이드 진행 요원→경비대 대장
 - 실제 합류: L2 클리어(maxL>2), prologue는 L1 승리 뒤 회상. 기존 join_mungchi (when.join, 실제 소유). Lv1/1성; 획득 및 편성은 실제 제품 계약에 따름.
 - 말투/행동: 큰 반말·느낌표·퍼레이드 진행 어휘; 겁날수록 큰 목소리; 지휘관!.
@@ -12,7 +15,7 @@
 - 교차 책임: puppy(상대 소유), penguin(공동 owner), 하루/촌장/지휘관은 총괄 검수. 짤랑 사진 scene은 puppy 소유.
 - 기존 키트/후일담/게이트: 집합 나팔·돌격 나팔/응원 나팔, 화염병 짝; FIRE_LINES는 확성기 내려놓고 함께 셈. 기존 bond4/5 및 camp3 need confession.
 
-## 시작 프롬프트 (전체 복사 가능)
+## 이전 시작 프롬프트 (이력 보존 — 실행하지 않음)
 너는 숫자부대 돌격 BR3 뭉치 전담 작가다. GitHub Ssuuks/Webpages에서 BR2 공통 정본 PR의 사용자 머지를 확인하고 동일 승인 SHA의 AGENTS.md, squad/work/BASE-REMASTER.md, squad/work/base-remaster/{CANON,TIMELINE,RELATIONSHIPS,WRITING-GUIDE}.md 및 context/mungchi.md를 읽어라. 최신 main이 해당 승인본을 포함하는지도 확인하라. squad/lore/CHARACTERS.md의 뭉치 항목, SCENARIO, WORLD, STORY와 assets/story.js의 join_mungchi, MATE_LINES, BOND_LINES, PLAZA_LINES, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES, FIRE_LINES 및 roster/mates/bond/chronicle의 해당 계약을 확인하고 집필한다. 승인본과 현재 main의 차이가 핵심 설정에 영향을 주면 총괄에게 기록하라.
 
 담당: 뭉치(mungchi), 29세, 운영, 퍼레이드 진행 요원→경비대 대장. 합류 L2 클리어(maxL>2), prologue는 L1 승리 뒤 회상. 큰 반말·느낌표·퍼레이드 진행 어휘; 겁날수록 큰 목소리; 지휘관!. 하루가 시켜 사람들을 이끌어 살렸으나 하루를 두고 왔다. 허세/끝을 두려워함→끝까지 함께 세고 배웅. 인원 점검과 확성기로 행동을 표현. confession(1/56) 전 하루 이름/약속/구체적 사고 금지; ending1 빈 탈, ending2 마지막 퍼레이드의 순서 유지. 캠프에서 지휘관을 깨운 prologue 재진술 금지. L2에서는 지휘관이 구조받은 사람을 부대원으로 인정하고 뭉치가 앞장서기로 선택; 확성기 점검/인원 확인으로 정착. 기존 첫 행렬 raid_form은 총괄 소유. puppy(상대 소유), penguin(공동 owner), 하루/촌장/지휘관은 총괄 검수. 짤랑 사진 scene은 puppy 소유. 집합 나팔·돌격 나팔/응원 나팔, 화염병 짝; FIRE_LINES는 확성기 내려놓고 함께 셈. 기존 bond4/5 및 camp3 need confession.
