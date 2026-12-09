@@ -52,5 +52,17 @@
     "status": "DONE",
     "attempts": 1,
     "prompt": "prompts/bond-03-v02.txt"
+  },
+  {
+    "id": "serving-v03",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/serving-v03.txt"
+  },
+  {
+    "id": "bond-03-v03",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/bond-03-v03.txt"
   }
 ]

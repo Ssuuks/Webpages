@@ -1,5 +1,32 @@
 # BR-A1 모루 원화 갤러리
 
+## 표정 비교 v03
+
+대표 전신 v02의 자신만만한 웃음, 배식의 편안함, 훈련에서 상대를 살피는 집중이 각각 다르게 보이도록 했다. 전신은 v02를 기준으로 두고 배식과 훈련의 표정·시선·고개 각도를 수정했다.
+
+[대표 전신 v02 보기](moru-fullbody-sol-v02.webp) · [장면 및 파일 정보](manifest.json)
+
+### 국밥 한 그릇
+
+| v02 | v03 표정 후보 |
+| --- | --- |
+| ![v02 국밥 한 그릇](moru-serving-sol-v02.webp) | ![v03 국밥 한 그릇](moru-serving-sol-v03.webp) |
+| [PNG](originals/moru-serving-sol-v02.png) · [WebP](moru-serving-sol-v02.webp) | [PNG](originals/moru-serving-sol-v03.png) · [WebP](moru-serving-sol-v03.webp) · [편집 지시서](prompts/serving-v03.txt) |
+
+그릇으로 내려간 시선, 고개를 숙인 각도, 입을 다문 작은 미소를 확인했다. 국밥과 손, 탱크탑과 앞치마가 화면에 들어온다. 머리 윗부분은 v02처럼 화면 가장자리에 닿는다.
+
+### 좋은 눈을 가졌네요
+
+| v02 | v03 표정 후보 |
+| --- | --- |
+| ![v02 좋은 눈을 가졌네요](moru-bond-03-sol-v02.webp) | ![v03 좋은 눈을 가졌네요](moru-bond-03-sol-v03.webp) |
+| [PNG](originals/moru-bond-03-sol-v02.png) · [WebP](moru-bond-03-sol-v02.webp) | [PNG](originals/moru-bond-03-sol-v03.png) · [WebP](moru-bond-03-sol-v03.webp) · [편집 지시서](prompts/bond-03-v03.txt) |
+
+고개를 오른쪽으로 돌려 글러브 너머를 보는 옆얼굴, 좁힌 눈매와 다문 입을 확인했다. 몸과 글러브 자세, 탱크탑과 훈련장 구도를 유지했다.
+
+## 체형과 복장 제작분 v02
+
+
 대표 전신·국밥 배식·인연 3에 **v02 후보**를 추가했다. v01과 v02는 아래에서 비교할 수 있다. 최종 디자인 채택은 사용자 검토 뒤 결정한다.
 
 제품 초상의 갈색 포니테일·주황 머리띠·탱크탑과 탄탄한 체형을 기준으로 삼았다. 전신과 배식에서 탱크탑이 보이게 하고, 훈련에서는 팔과 어깨가 과도하게 커 보이는 표현을 줄였다.

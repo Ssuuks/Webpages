@@ -794,6 +794,150 @@
         "bytes": 2865223,
         "sha256": "1ed2a609913eb1342744499037694bf77250b16cb6ea613b702a93ada9a83587"
       }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_serving_v03",
+      "title": "국밥 한 그릇",
+      "description": "휴게소에서 방금 도착한 손님 앞으로 따뜻한 국밥을 내려놓는다.",
+      "scene": {
+        "id": "join_fox",
+        "condition": "joined(fox) AND NOT seen(join_fox) AND 기존 after 큐"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v02.png",
+        "bytes": 2527974,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "0e673e5001456ff00ec4428072fc685a3f782535d926869f38089f7cedf1b008",
+        "blob_sha": "0540b75103269bef5b570c19f7371aff3ac85f48",
+        "commit_sha": "5d20f2237f75e959e7ad952f3492b173588071c0",
+        "actual_input": "해당 v02 장면의 PNG 한 장을 편집 대상으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/5d20f2237f75e959e7ad952f3492b173588071c0/squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v02.png"
+      },
+      "product_applied": false,
+      "variant": "v03",
+      "revision_of": "br_a1_fox_sol_serving_v02",
+      "adoption": "pending_user_selection",
+      "review": "그릇으로 내려간 시선, 고개를 숙인 각도, 입을 다문 작은 미소를 확인했다. 국밥과 손, 탱크탑과 앞치마가 화면에 들어온다. 머리 윗부분은 v02처럼 화면 가장자리에 닿는다.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "Edit the supplied wide game illustration of adult Moru serving gukbap. Change the character's expression, eye direction and head angle. Turn her face into a gentle three-quarter profile angled down toward the bowl. Her gaze follows the bowl and her own placing hand. Lower her upper eyelids and relax her brows. Her mouth is CLOSED with a very slight, tender asymmetrical smile, zero visible teeth. This is the unguarded little smile she has while making sure the guest gets their meal, without looking toward the camera. Make the downward angle and shut lips unequivocally readable at thumbnail size. Keep the same specific facial anatomy, cross-shaped cheek bandage, adult age, orange headband, high brown ponytail, attractive athletic proportions, sleeveless tank and apron. Preserve the 16:9 single scene, hands, bowl, setting, lighting and linework. Keep the entire bowl visible. One illustration.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/serving-v03.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "그릇으로 내려간 시선, 고개를 숙인 각도, 입을 다문 작은 미소를 확인했다. 국밥과 손, 탱크탑과 앞치마가 화면에 들어온다. 머리 윗부분은 v02처럼 화면 가장자리에 닿는다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v03.png",
+        "bytes": 2353208,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "3e43938f884e95b61556ffdfbe1f1c03b7fd62bf2dc39fde41a6ea670615999f",
+        "blob_sha": "855c61af6457a55e3ee2ea4cd8c10179818ace5f"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-serving-sol-v03.webp",
+        "bytes": 316616,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "36a0e250dcd946e7becb2b6f89e186124e7264f507c60e036862a9e348d73e49",
+        "blob_sha": "85163f898c07f3252cce8d06ba25bef2fc0c0f4f"
+      },
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "drive_original": {
+        "id": "1Q_bn5YSjnBbFFWFUUJiBGjPEiu5M5Qhq",
+        "url": "https://drive.google.com/file/d/1Q_bn5YSjnBbFFWFUUJiBGjPEiu5M5Qhq/view?usp=drivesdk",
+        "bytes": 2353208,
+        "sha256": "3e43938f884e95b61556ffdfbe1f1c03b7fd62bf2dc39fde41a6ea670615999f"
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_03_v03",
+      "title": "좋은 눈을 가졌네요",
+      "description": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+      "scene": {
+        "id": "br_fox_bond_03",
+        "condition": "joined(fox) AND syncBond next=3 AND p>=30; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v02.png",
+        "bytes": 2865223,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "1ed2a609913eb1342744499037694bf77250b16cb6ea613b702a93ada9a83587",
+        "blob_sha": "5790a1af57e260d1814880246e30265eaeeebaae",
+        "commit_sha": "5d20f2237f75e959e7ad952f3492b173588071c0",
+        "actual_input": "해당 v02 장면의 PNG 한 장을 편집 대상으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/5d20f2237f75e959e7ad952f3492b173588071c0/squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v02.png"
+      },
+      "product_applied": false,
+      "variant": "v03",
+      "revision_of": "br_a1_fox_sol_bond_03_v02",
+      "adoption": "pending_user_selection",
+      "review": "고개를 오른쪽으로 돌려 글러브 너머를 보는 옆얼굴, 좁힌 눈매와 다문 입을 확인했다. 몸과 글러브 자세, 탱크탑과 훈련장 구도를 유지했다.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "Edit the supplied wide game illustration of adult Moru training with red boxing gloves. Change her head orientation, eye direction, eyebrows and mouth to show quiet, analytical concentration. While her body remains in place, turn her face to screen RIGHT to a distinctly side-on three-quarter angle, chin slightly tucked. She is tracking the imagined learner's glove position just beyond her raised glove, not making eye contact with the viewer. Narrow the eyes attentively and draw the brows together a little. Her CLOSED lips rest neutrally with NO smile, and her cheek and jaw remain relaxed. This is an observant coach about to offer a correction, never grimacing, angry, or strained. Make the narrower eyes, neutral mouth and directional gaze read clearly at thumbnail size. Preserve her facial identity, cross-shaped cheek bandage, orange headband, brown ponytail, feminine athletic physique, charcoal tank top, bent-elbow practice pose and both gloves. Keep the same outdoor practice yard and the original single wide composition. One illustration.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-03-v03.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "고개를 오른쪽으로 돌려 글러브 너머를 보는 옆얼굴, 좁힌 눈매와 다문 입을 확인했다. 몸과 글러브 자세, 탱크탑과 훈련장 구도를 유지했다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v03.png",
+        "bytes": 2674053,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "43afbcfa4b3ccac46cb8139d3c0ebddcf4bc5d1dfcccf86a44b5b99e665df8bc",
+        "blob_sha": "f4f4f1759ccf7a519b6a880a4f3299a585140434"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v03.webp",
+        "bytes": 396692,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "27aa83feb9a7a3f7f82a12047f0486dac8e5ad194d58f2d4ac090f8dc493df79",
+        "blob_sha": "0c697dd32dfed91a1811f17a60ad0fe4f43741d4"
+      },
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "drive_original": {
+        "id": "1-_YLVX68SjAA2DGyPrulAFfJOB82bBLr",
+        "url": "https://drive.google.com/file/d/1-_YLVX68SjAA2DGyPrulAFfJOB82bBLr/view?usp=drivesdk",
+        "bytes": 2674053,
+        "sha256": "43afbcfa4b3ccac46cb8139d3c0ebddcf4bc5d1dfcccf86a44b5b99e665df8bc"
+      }
     }
   ],
   "design_revision_v02": {
@@ -840,6 +984,22 @@
       "user_interventions": 0,
       "sheet_misgenerations": 0,
       "regenerated_after_done": 0
+    },
+    "unfinished": []
+  },
+  "expression_revision_v03": {
+    "status": "pending_user_selection",
+    "compares_to_commit": "5d20f2237f75e959e7ad952f3492b173588071c0",
+    "revised_assets": [
+      "br_a1_fox_sol_serving_v03",
+      "br_a1_fox_sol_bond_03_v03"
+    ],
+    "retained_expression_anchor": "br_a1_fox_sol_fullbody_v02",
+    "generation_context": "각 호출에 해당 장면의 v02 PNG와 장면별 표정 편집 지시서만 명시했다. 생성 서비스 내부 문맥은 직접 검증하지 못했다.",
+    "counters": {
+      "new_done": 2,
+      "attempts": 2,
+      "user_interventions": 0
     },
     "unfinished": []
   }
