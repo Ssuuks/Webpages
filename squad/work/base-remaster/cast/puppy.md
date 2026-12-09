@@ -1467,7 +1467,7 @@ lines: [{"who":"narr","text":"밤. 진짜 불꽃놀이. 짤랑이 지휘관 옆�
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
-variants: "기존 선정 규칙 그대로; 인연5 열람/추가 조건 신설 금지. 기존 엔딩 진행 도중 seen 시점과 충돌하지 않게 BR4 대조."
+variants: "chronicle.js fireLine 87~98: 실제 소유 동료 중 공개 s>=3 및 FIRE_LINES 보유, p 최대(동률 기존 순서). 기존 선정 규칙 그대로; 인연5 열람/추가 조건 신설 금지. 기존 엔딩 진행 도중 seen 시점과 충돌하지 않게 BR4 대조."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
@@ -1477,7 +1477,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 - 보리 소유 br_bori_pair_puppy_01 실제 원고 검토: 컵의 상태를 평가하다 주인이 잠들었다는 말을 듣고 좋은 자리에 이름표가 보이도록 둔다. 물건의 값보다 소유/주인을 아끼는 짤랑의 핵심과 일치(PASS 짤랑 관점). 보리에게 단골 호칭을 쓰는 마지막 줄은 영업용 일반 호칭으로 이해 가능; 지휘관 전용 호칭을 강화할 경우 총괄에게 “이건 진열 서비스예요. 맡겨만 주세요~” 최소 교정 후보. 원고 직접 변경 없음. 늦은 엔딩 대체/실제 소유·현장·비경보 조건 유지.
 - 뭉치 daily_04 실제 원문은 사진 판매 농담이며 사진 쌍과 일치(PASS 짤랑 관점). 뭉치 작가의 신규 사진/표 장면 상대 검수는 요청 상태, 독립 승인으로 위장하지 않는다. PAIR[0] 기존 보존. 사진·표·daily_03/04의 반복은 BR4 선별, 사진 실제 판매/차감 없음. 하루의 얼굴/이름/약속 금기와 L56 confession 유지.
 - 8인 원고 파일 실제 조회로 54+52+56+56+50+55+53+53=429 sceneID 확인. 기존 원고의 모든 장면을 문장 단위로 재심사한 것은 아님; 차별성 및 소유 공동 장면 우선 검토. 본 파일 56 sceneID(총괄 소유 보존 참조 4개 포함; 독립 신규/교정/보존 후보 52개). 누계 문서 블록 485, 9인 완료는 사용자 머지 후 확정. 4개 총괄 참조는 신규 runtime ID가 아니다.
-- 아트: BR01-EXECUTION §2 인벤토리 및 §5 HERO_ROLES, settlementart.js PORTRAIT_SLOTS[8] / assets/town/portraits.webp, render.js 683~685 9인 576×576 전투 초상 atlas 확인. townworld shop1/read·marketYard/carry·loading/carry 실제 연결. 세부 최신 아트 manifest와 전투 초상 파일 경로/원본 픽셀 시각 대조는 아트 담당 HOLD(이번에 직접 이미지 열람 못 함). 현재 사용자 제공 외형 유지. 기본 얼굴 재사용 우선. 우선 후보 ① 동전 반짝 눈/세기 ② 공짜 충격 ③ 미소+어두운 눈 ④ 무표정(인연4만 우선) ⑤ 상자/이름표/장부/표. 소품 텍스트는 UI/지문, 픽셀 글자 굽기 금지. 동전 가방/리본/모자 식별성 유지, 195×422 전투 및 390×844 마을 가독성/앵커/기존 팔레트·실루엣 검수 후 제작. 에셋 생성·제품 그래픽 수정 없음.
+- 아트: BR01-EXECUTION §2 인벤토리 및 §5 HERO_ROLES, settlementart.js PORTRAIT_SLOTS[8] / assets/town/portraits.webp, render.js 683~685 9인 576×576 전투 초상 atlas 확인. townworld shop1/read·marketYard/carry·loading/carry 실제 연결. settlementart.js TOWN_CAST=assets/town/town-cast.webp, 전투 render.js 699도 PORTRAITS_SRC=assets/town/portraits.webp를 사용. #147 B02 manifest 경로 art-concepts/remaster/batches/B02/manifest.json 조회. 최신 원본 픽셀 시각 대조는 아트 담당 HOLD(이번에 직접 이미지 열람 못 함). 현재 사용자 제공 외형 유지. 기본 얼굴 재사용 우선. 우선 후보 ① 동전 반짝 눈/세기 ② 공짜 충격 ③ 미소+어두운 눈 ④ 무표정(인연4만 우선) ⑤ 상자/이름표/장부/표. 소품 텍스트는 UI/지문, 픽셀 글자 굽기 금지. 동전 가방/리본/모자 식별성 유지, 195×422 전투 및 390×844 마을 가독성/앵커/기존 팔레트·실루엣 검수 후 제작. 에셋 생성·제품 그래픽 수정 없음.
 - 이전 성숙 누님계 concepts/puppy-legacy.md(9cc81e03), 과학계 concepts/physical-scientist.md(a9e20703), branch chat/engine-br3-puppy-concepts head a9e20703 확인. 별도 비정본 후보, 현재 9인 혼합 금지. 이슬 이전 백업 유지.
 - 보존: 합류 trigger, FIRE_LINES, MATE_LINES, HEROES/PETS 줄, PAIR[0], 모닥불 3번 원문·답/need, 메인 연락처/방송/경비. 교정 후보: join 농담에서 마지막 표 표현 삭제(고백과 분리), BOND 1~5, CAMP1/2 대꾸, PLAZA 사진 조건/구매 표현, WIN 전원 귀가 삭제. 신규: 선택 생활/진행/실패/발동 결과 후보. 폐기: 기존 성숙 누님 연기/할인으로 착해지는 교훈, 실제 청구/감시/소유권·전원 생존 보장 및 근거 없는 새 능력. 원문은 각 블록/실제 소스에서 확인 가능.
 - BR4: 공개 조건(특히 ending2 후 늦은 인연4/캠프3, 기존 1~5 점수/순서), 고인연 일상 신규 guard, 사진 mate 가드, 공동 station·실제 참여 가능, 대사 짧은 fallback/확장 하나만 표시, 기존 replay/seen/receipt/큐를 manifest에 정합. 사용자 제공 숫자 횟수는 이야기 연출이지 방문 추적/기록 기능 아님. 인연5의 이름표는 강한 애착의 희극적 상징이지 지휘관 자유를 제한하지 않는다. 마지막 FIRE 원문 우선 보존.
