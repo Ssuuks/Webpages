@@ -329,6 +329,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     render,
     dotsOf: (d, flags) => townDots(d, flags),
     showFirstReturn() { firstReturn.hidden = false; },
+    closePanels() { selectPanel(null); },
     hideNews() { news.hidden = true; },
     showNews(text, remaining = 0, action = null) {
       news.hidden = false; newsText.textContent = text;
