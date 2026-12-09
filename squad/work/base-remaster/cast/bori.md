@@ -58,7 +58,7 @@ location: "고개 보건소 앞"
 cast: ["bori","cmd"]
 purpose: "의료인과 엉뚱한 취향의 첫인상"
 conflictActionDecision: ["부대 상태 확인","몬스터에 대한 엉뚱한 관심"]
-lines: [{"who":"narr","text":"고개 보건소 앞. 보리가 길에서 돌아온 부대를 향해 구급 가방을 들고 나온다."},{"who":"bori","text":"어머, 다치신 분 계세요? 움직이실 수 있는 분은 이쪽으로 오세요."},{"who":"narr","text":"보리가 부대의 상태를 살피고, 멀어지는 몬스터 쪽으로 시선을 돌린다."},{"who":"bori","text":"그런데 방금 그 아이, 정말 신기하게 생겼네요."},{"who":"bori","text":"다리가 저렇게 짧은데 어떻게 그렇게 빨리 뛰는 걸까요?"}]
+lines: [{"who":"narr","text":"고개 보건소 앞. 보리가 보건소 앞에 도착한 부대를 향해 구급 가방을 들고 나온다."},{"who":"bori","text":"어머, 다치신 분 계세요? 움직이실 수 있는 분은 이쪽으로 오세요."},{"who":"narr","text":"보리가 부대의 상태를 살피고, 멀어지는 몬스터 쪽으로 시선을 돌린다."},{"who":"bori","text":"그런데 방금 그 아이, 정말 신기하게 생겼네요."},{"who":"bori","text":"다리가 저렇게 짧은데 어떻게 그렇게 빨리 뛰는 걸까요?"}]
 cue: "구급 가방과 전문적 표정에서 반색으로; 실제 전투에 없는 구조 인원 추가 금지"
 estimatedReadingSeconds: 25
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
@@ -201,6 +201,7 @@ canonRefs: ["story.js BOND_LINES.bori 453~459","bond.js BOND/lineOpen/syncBond",
 compactFallback: [{"who":"bori","text":"어머! 지휘관님, 오늘 제 생일인 거 어떻게 아셨어요?! 이렇게 온전한 허물은 처음 봐요! 정말 감사해요!"}]
 originalLine: "트럭 짐칸에서 붕대 감을 때 지휘관님이 잡아 주니까 손이 안 떨려요."
 lateUnlock: "폐장 후에는 보관해 둔 옛 조사 자료를 가져온 생일 일상으로 동일 장면. 새 침식 발생 단정 금지."
+need: "dawn1_1"
 ```
 
 ### br_bori_bond_04 — 정기 건강검진
