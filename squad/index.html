@@ -824,6 +824,10 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="town-next" id="townNext"></p>
     <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
     <div id="townVisitList" class="town-visit-list" role="group" aria-label="오늘 찾아온 동료" hidden></div>
+    <aside id="brSettlementCue" class="town-news br-settlement" aria-label="동료 정착" hidden>
+      <div><b id="brSettlementName"></b><p id="brSettlementRole" role="status"></p></div>
+      <div class="br-news-actions"><button id="brSettlementHouse" type="button">숙소</button><button id="brSettlementConfirm" type="button">확인</button><button id="brSettlementLater" type="button">나중에</button></div>
+    </aside>
     <aside id="townNews" class="town-news" aria-label="마을 소식" hidden>
       <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
       <div class="br-news-actions"><button id="townNewsClose" type="button" aria-label="마을 소식 확인">확인</button><button id="brNewsMove" type="button" hidden>이동</button><button id="brNewsLater" type="button">나중에</button></div>
