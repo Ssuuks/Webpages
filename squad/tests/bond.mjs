@@ -547,7 +547,7 @@ test('BR6 FIFO 16, duplicate payload distinct, legacy normalize, later/failed mo
   assert.equal(V.newsLeft(old),0);
 });
 test('BR6 all kinds route to existing destinations with current lock/ownership/away gates; no reward effects',()=>{
-  const d=n({...S.defaults(),maxL:61,cyc:{2:{maxL:32}},quest:{1:1},bond:{fox:{p:0,s:1,q:0,t:-1}},town:{day:20,found:{desert_base:1}}});
+  const d=n({...S.defaults(),maxL:61,cyc:{2:{maxL:32}},raid:{c:2,done:{30:'direct'}},quest:{1:1},bond:{fox:{p:0,s:1,q:0,t:-1}},town:{day:20,found:{desert_base:1}}});
   const action=(payload)=>{
     V.townNews(d,16);appendNews(d.town,[payload]);
     const before=JSON.stringify(d),desc=BR.newsAction(d);
@@ -561,6 +561,9 @@ test('BR6 all kinds route to existing destinations with current lock/ownership/a
   d.fort={...(d.fort||{}),scar:['quests']};
   assert.equal(action({k:'quest',L:1}).destination,'town');
   d.fort.scar=[];
+  delete d.raid.done[30];
+  assert.equal(action({k:'quest',L:1}).reason,'alarm');
+  d.raid.done[30]='direct';
   assert.equal(action({k:'quest',L:999}).destination,null);
   assert.equal(action({k:'send',id:'fox',to:0}).destination,'radio');
   d.send=[{id:'fox',to:0,back:30}];
