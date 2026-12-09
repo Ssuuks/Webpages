@@ -6,7 +6,7 @@
     175,
     176
   ],
-  "status": "candidate-partial; all nine base portrait crops supplied, no product integration",
+  "status": "candidate-partial; nine base portrait crops and six core-trio full-body action crops supplied; no product integration",
   "references": [
     {
       "path": "squad/assets/town/portraits.webp",
@@ -321,6 +321,250 @@
       "product_applied": false,
       "review": "반전 소품은 별도 비공개; 인연5 실제 열람 전 미노출",
       "candidate_scene_condition": "joined(puppy) AND dueScenes(after join) AND NOT seen(join_puppy)"
+    },
+    {
+      "id": "br_a1_mungchi_command_v01",
+      "path": "squad/art-concepts/br-character/mungchi-command-v01.webp",
+      "character": "mungchi",
+      "purpose": "전신·행동·표정 및 A2 레퍼런스 후보; 장면 CG 완성본 아님",
+      "related_scenes": [
+        "br_mungchi_skill"
+      ],
+      "scene_mapping_status": "시각 연출 참고만; 원고 장면 조건과 정확한 동작 별도 검수",
+      "candidate_scene_conditions": [
+        {
+          "id": "br_mungchi_skill",
+          "condition": "joined(mungchi) AND 실제 대장=mungchi; 기술 소개 또는 판 밖 컷인, 전투 캔버스 글 금지"
+        }
+      ],
+      "expression_pose": "확성기로 앞을 가리키며 지휘하는 전신",
+      "props": "확성기, 장교모, 스카프",
+      "appearance_reference": "귤빛 단발·남색 장교모·노랑 스카프",
+      "source_cast": "squad/work/base-remaster/cast/mungchi.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "source_sheet": "squad/art-concepts/br-character/core-trio-poses-v01.webp",
+      "crop_px": [
+        4,
+        3,
+        398,
+        642
+      ],
+      "original_status": "PNG original in private Drive BR-A1/core-trio-poses-v01.png; GitHub converted WebP only",
+      "conversion_status": "WebP Q90 RGB; opaque background; panel border removed",
+      "dimensions": [
+        394,
+        639
+      ],
+      "bytes": 48062,
+      "sha256": "f26821b1da4245e1589715414d049e694e365c5fdd75a47c4c3e3faaf521e43e",
+      "blob_sha": "87792c010f22a9fc86eb88e0b259bda7cf51b303",
+      "product_applied": false,
+      "review": "지휘 자세 참고. 원고의 단호한 무표정 대신 웃음이 강하여 해당 스킬 장면 최종 채택 보류. 하의·코트는 후보."
+    },
+    {
+      "id": "br_a1_bori_medic_v01",
+      "path": "squad/art-concepts/br-character/bori-medic-v01.webp",
+      "character": "bori",
+      "purpose": "전신·행동·표정 및 A2 레퍼런스 후보; 장면 CG 완성본 아님",
+      "related_scenes": [
+        "br_bori_settle"
+      ],
+      "scene_mapping_status": "시각 연출 참고만; 원고 장면 조건과 정확한 동작 별도 검수",
+      "candidate_scene_conditions": [
+        {
+          "id": "br_bori_settle",
+          "condition": "joined(bori) AND 실제 현장 가능·비경보 AND seen(join_bori) AND town_open AND 정착 큐 eligible"
+        }
+      ],
+      "expression_pose": "무릎을 꿇고 구급 가방에서 붕대 준비",
+      "props": "붕대, 구급 가방",
+      "appearance_reference": "분홍 트윈테일·하트 간호모·볼 반창고",
+      "source_cast": "squad/work/base-remaster/cast/bori.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "source_sheet": "squad/art-concepts/br-character/core-trio-poses-v01.webp",
+      "crop_px": [
+        404,
+        3,
+        795,
+        642
+      ],
+      "original_status": "PNG original in private Drive BR-A1/core-trio-poses-v01.png; GitHub converted WebP only",
+      "conversion_status": "WebP Q90 RGB; opaque background; panel border removed",
+      "dimensions": [
+        391,
+        639
+      ],
+      "bytes": 59948,
+      "sha256": "6178ddd42abd72eef9a73a484f340a517d2265a1b0f28d58886b26a8dca4b9a9",
+      "blob_sha": "6dfa69968a48219c2f02d62b4e62931ab9d429f9",
+      "product_applied": false,
+      "review": "의료인 자세·소품 참고; 정착 원고의 행동과 동일하지 않음. 오염 자국은 과도한 상처/피 표현 없이 수정 검토."
+    },
+    {
+      "id": "br_a1_nabi_watch_v01",
+      "path": "squad/art-concepts/br-character/nabi-watch-v01.webp",
+      "character": "nabi",
+      "purpose": "전신·행동·표정 및 A2 레퍼런스 후보; 장면 CG 완성본 아님",
+      "related_scenes": [
+        "br_nabi_combat_sortie_lead"
+      ],
+      "scene_mapping_status": "시각 연출 참고만; 원고 장면 조건과 정확한 동작 별도 검수",
+      "candidate_scene_conditions": [
+        {
+          "id": "br_nabi_combat_sortie_lead",
+          "condition": "joined(nabi) AND 실제 나비 lead"
+        }
+      ],
+      "expression_pose": "서서 소총을 들고 경계하는 전신",
+      "props": "소총, 배낭, 나비 리본",
+      "appearance_reference": "민트 장발·분홍 나비 리본·황갈색 외투",
+      "source_cast": "squad/work/base-remaster/cast/nabi.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "source_sheet": "squad/art-concepts/br-character/core-trio-poses-v01.webp",
+      "crop_px": [
+        801,
+        3,
+        1196,
+        642
+      ],
+      "original_status": "PNG original in private Drive BR-A1/core-trio-poses-v01.png; GitHub converted WebP only",
+      "conversion_status": "WebP Q90 RGB; opaque background; panel border removed",
+      "dimensions": [
+        395,
+        639
+      ],
+      "bytes": 53736,
+      "sha256": "ab7017276b4e85936350ee805ce87b02adc1b80d88e013ae516f1080dd945899",
+      "blob_sha": "b6f998b121f338e188d84d238b0fa181cb8d94c8",
+      "product_applied": false,
+      "review": "출격 카드 후보, 조준 자세는 별도. 장비·의상 디테일 검수 필요."
+    },
+    {
+      "id": "br_a1_mungchi_rest_v01",
+      "path": "squad/art-concepts/br-character/mungchi-rest-v01.webp",
+      "character": "mungchi",
+      "purpose": "전신·행동·표정 및 A2 레퍼런스 후보; 장면 CG 완성본 아님",
+      "related_scenes": [
+        "br_mungchi_bond_05"
+      ],
+      "scene_mapping_status": "시각 연출 참고만; 원고 장면 조건과 정확한 동작 별도 검수",
+      "candidate_scene_conditions": [
+        {
+          "id": "br_mungchi_bond_05",
+          "condition": "joined(mungchi) AND syncBond next=5 AND p>=100 AND seen(confession)"
+        }
+      ],
+      "expression_pose": "확성기를 내려놓고 앉아 편안하게 웃는 전신",
+      "props": "확성기, 접이식 의자",
+      "appearance_reference": "귤빛 단발·남색 장교모·노랑 스카프",
+      "source_cast": "squad/work/base-remaster/cast/mungchi.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "source_sheet": "squad/art-concepts/br-character/core-trio-poses-v01.webp",
+      "crop_px": [
+        4,
+        647,
+        398,
+        1308
+      ],
+      "original_status": "PNG original in private Drive BR-A1/core-trio-poses-v01.png; GitHub converted WebP only",
+      "conversion_status": "WebP Q90 RGB; opaque background; panel border removed",
+      "dimensions": [
+        394,
+        661
+      ],
+      "bytes": 54770,
+      "sha256": "92c64207cd63efd2763b4f493b178dafec8d12689183cb3fb20234e099aea7dc",
+      "blob_sha": "08fe7d751f80a9fde9eb8c33166d342e1a924a29",
+      "product_applied": false,
+      "review": "휴식 연출 참고. 인연5 원고의 담담한 표정과는 다름. confession 이후 장면 조건 보존."
+    },
+    {
+      "id": "br_a1_bori_research_v01",
+      "path": "squad/art-concepts/br-character/bori-research-v01.webp",
+      "character": "bori",
+      "purpose": "전신·행동·표정 및 A2 레퍼런스 후보; 장면 CG 완성본 아님",
+      "related_scenes": [
+        "br_bori_daily_08",
+        "br_bori_daily_11"
+      ],
+      "scene_mapping_status": "시각 연출 참고만; 원고 장면 조건과 정확한 동작 별도 검수",
+      "candidate_scene_conditions": [
+        {
+          "id": "br_bori_daily_08",
+          "condition": "joined(bori) AND 실제 현장 가능·비경보"
+        },
+        {
+          "id": "br_bori_daily_11",
+          "condition": "joined(bori) AND 실제 현장 가능·비경보 AND 상황 적합"
+        }
+      ],
+      "expression_pose": "앉아 노트와 색 있는 시험관을 살펴보며 즐거워하는 전신",
+      "props": "노트, 시험관, 의료 상자",
+      "appearance_reference": "분홍 트윈테일·하트 간호모·볼 반창고",
+      "source_cast": "squad/work/base-remaster/cast/bori.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "source_sheet": "squad/art-concepts/br-character/core-trio-poses-v01.webp",
+      "crop_px": [
+        404,
+        647,
+        795,
+        1308
+      ],
+      "original_status": "PNG original in private Drive BR-A1/core-trio-poses-v01.png; GitHub converted WebP only",
+      "conversion_status": "WebP Q90 RGB; opaque background; panel border removed",
+      "dimensions": [
+        391,
+        661
+      ],
+      "bytes": 66872,
+      "sha256": "88b45de94a4115175b559c9d15955208d71d7501569c3d60ae59667afd8810e2",
+      "blob_sha": "8a7564be4384711e240ea9f0cf62bee0938b3747",
+      "product_applied": false,
+      "review": "연구 몰입 레퍼런스. 시험관은 미확정 소품이며 새 치료 효과나 실제 약품 확정 금지; 붉은 오염 자국 수정 검토."
+    },
+    {
+      "id": "br_a1_nabi_bench_v01",
+      "path": "squad/art-concepts/br-character/nabi-bench-v01.webp",
+      "character": "nabi",
+      "purpose": "전신·행동·표정 및 A2 레퍼런스 후보; 장면 CG 완성본 아님",
+      "related_scenes": [
+        "br_nabi_bond_02",
+        "br_nabi_daily_01"
+      ],
+      "scene_mapping_status": "시각 연출 참고만; 원고 장면 조건과 정확한 동작 별도 검수",
+      "candidate_scene_conditions": [
+        {
+          "id": "br_nabi_bond_02",
+          "condition": "joined(nabi) AND 기존 단계 p>=10 및 syncBond 순서"
+        },
+        {
+          "id": "br_nabi_daily_01",
+          "condition": "joined(nabi) AND present(nabi) AND 기존 plaza guard AND quiet AND 열린 광장/휴식 중"
+        }
+      ],
+      "expression_pose": "벤치에 앉아 턱을 괴고 희미하게 웃는 전신",
+      "props": "벤치, 나비 리본",
+      "appearance_reference": "민트 장발·분홍 나비 리본·황갈색 외투",
+      "source_cast": "squad/work/base-remaster/cast/nabi.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "source_sheet": "squad/art-concepts/br-character/core-trio-poses-v01.webp",
+      "crop_px": [
+        801,
+        647,
+        1196,
+        1308
+      ],
+      "original_status": "PNG original in private Drive BR-A1/core-trio-poses-v01.png; GitHub converted WebP only",
+      "conversion_status": "WebP Q90 RGB; opaque background; panel border removed",
+      "dimensions": [
+        395,
+        661
+      ],
+      "bytes": 57114,
+      "sha256": "255ccc19e5e08006b463738e798862e6ba4b308f08b5cc80ec94edb9d19d78c8",
+      "blob_sha": "dff8d85e1122d6064ead30f15b7011ca8b44e2f0",
+      "product_applied": false,
+      "review": "지정석·휴식 참고. 옆자리 가리키는 동작은 미제작; 배경과 소품이 일체형이라 투명 스프라이트 아님."
     }
   ],
   "remaining": [],
@@ -332,12 +576,13 @@
     "V02는 얼굴/상반신 기본 초상 후보; 전신·표정·인연 복장 완료 아님.",
     "Google Drive 원본 PNG 2장 및 변환본 저장 완료. 변환 WebP 11개 GitHub blob SHA 로컬 바이트와 일치. 원본 PNG는 GitHub 미등록.",
     "원본 시트와 기존 v01 3인 시트 보존. 기존 SD 및 전투 변경 없음.",
-    "추가 전신/포즈 생성안 7e65a7be는 기존 외형·직업을 바꾼 오생성으로 폐기, GitHub/Drive 납품 대상 아님."
+    "추가 전신/포즈 생성안 7e65a7be는 기존 외형·직업을 바꾼 오생성으로 폐기, GitHub/Drive 납품 대상 아님.",
+    "core-trio 6컷+1시트 WebP의 Git blob SHA 7/7 로컬과 일치. 원본 PNG는 Drive 보존. 추가 모루/방울/쪽지 시도 두 장 c8405f4e, 0556abe2는 인포그래픽 오생성으로 제외. 그림에 표시된 가짜 완료 수치/대사는 제품 사실이 아님."
   ],
   "pending": [
-    "9인 독립 고해상도 전신/투명 분리본",
-    "인연별 표정/직업 행동/전투와 일상 포즈/복장 및 소품 변형",
-    "연령·소품·의상 원본 대비 최종 승인",
+    "나머지 6인 전신/직업·일상 자세; 핵심 3인 추가 정밀 표정과 복장",
+    "전 인물 독립 고해상도 투명 전신, 표정·소품 분리본",
+    "연령·의상·소품·장면별 정확한 자세 최종 사용자 승인",
     "제품 적용 및 독립 검증"
   ],
   "sourceSheets": [
@@ -366,6 +611,19 @@
       "original_status": "PNG in private Drive BR-A1/cast-reference-v02.png; GitHub converted WebP only",
       "generation": "3884c231-0a59-402c-a3c1-86ee1dc27c05",
       "status": "base portrait candidate sheet, not approved"
+    },
+    {
+      "path": "squad/art-concepts/br-character/core-trio-poses-v01.webp",
+      "blob_sha": "aa6a26404ff49d8481b31a6fe37af93787993a61",
+      "sha256": "7a15969e2deb602e0d5886726983b34951606fb49f2eee3dafa20bd90f1bb145",
+      "original_px": [
+        1199,
+        1312
+      ],
+      "original_sha256": "fff8081485a27e2a8fde15ad6d8d58e4b9c13fb325519c62888ba53993cf443d",
+      "original_status": "PNG original in private Drive BR-A1/core-trio-poses-v01.png; GitHub converted WebP only",
+      "generation": "76e057b6-d0ca-4680-b18a-e761d21d0a69",
+      "status": "three-character six-pose candidate sheet; not approved"
     }
   ]
 }
