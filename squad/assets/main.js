@@ -275,6 +275,7 @@ window.addEventListener('popstate', () => {
   historyArmed = false;
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
   if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
+  if (mode === 'title' && shownSettlement) { finishBrSettlement(false); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
   if (!$('scrNotice').hidden) { $('scrNotice').hidden = true; armHistory(); return; }
   if (mode === 'play' || mode === 'pick') { pause(); armHistory(); return; }
@@ -390,6 +391,7 @@ function show(id) {
   // display:none은 렌더러의 캔버스 크기 계약에 영향을 줄 수 있으므로 visibility만 바꾼다.
   $('cv').style.visibility = townSceneVisible ? 'hidden' : '';
   if (mode !== 'play') { clearTimeout(arenaSpeechT); $('arenaSpeech').hidden = true; }   // 9-U2: 판 화면을 떠나면 경기장 말풍선을 거둔다
+  if (id !== 'scrTown') shownSettlement = null;
   townView.setActive(id === 'scrTown');   // 시설 뒤의 마을은 현재 카메라 위치에서 정지
   $('hud').dataset.battle = s?.mode === 'raid' ? 'raid' : '';
   $('hud').hidden = townSceneVisible || !(mode === 'play' || mode === 'pause' || mode === 'card' || mode === 'pick' || mode === 'result');
@@ -620,6 +622,7 @@ const TAG_LINE = {
 /* 동료 숙소 · 무전탑(matesview.js — 단계 3): 그리기 도구만 넘긴다 */
 const matesView = createMatesView({
   data: () => data, save: () => save(data), sfx, vibe, toast, notice, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
+  bondEpisode: (id,lv,episode) => brActions.bondEpisode(id,lv,episode), storyGuard: gate => brActions.storyGuard(gate),
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
 });
@@ -683,6 +686,7 @@ const renderPet = () => matesView.renderRadio();
 
 /* 새로 합류한 영웅 안내(한 명씩) */
 const deferredSettlements = new Set();
+let shownSettlement = null, settlementWritePending = false;
 let deferredNews = null;
 const deferredAcquisitions = new Set();  // session-only: later/back never acknowledge ownership
 function newlyEarned() {
@@ -711,7 +715,8 @@ const brActions = {
   acquisitions: () => BR.acquisitionCards(data),
   settlements: () => BR.settlementCards(data),
   mate: id => BR.mateDetail(data,id), life: () => BR.lifeSnapshot(data),
-  bondEpisode: (id,lv) => BR.bondEpisode(data,id,lv),
+  storyGuard: gate => BR.storyGuard(data,gate),
+  bondEpisode: (id,lv,episode) => BR.bondEpisode(data,id,lv,episode),
   news: () => BR.newsAction(data), alarm: () => BR.alarmAction(data),
   confirmAcquisition: token => brWrite(d => BR.acknowledgeAcquisition(d,token)),
   confirmSettlement: token => brWrite(d => BR.confirmSettlement(d,token)),
@@ -734,7 +739,7 @@ const brActions = {
   }),
 };
 let joinWritePending = false;
-const modalOpen = () => joinWritePending || !$('scrJoin').hidden || !$('scrNotice').hidden || !$('infoPop').hidden || story.isOpen();
+const modalOpen = () => joinWritePending || settlementWritePending || !$('scrJoin').hidden || !$('scrNotice').hidden || !$('infoPop').hidden || story.isOpen();
 let joinAfter = null;   // 결과 화면에서 띄웠을 때: 닫은 뒤 이어서 할 일
 let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어에게 한 번
 /* 마을 소식은 FIFO. 화면을 떠나더라도 확인하지 않은 소식은 큐에 남는다.
@@ -747,6 +752,10 @@ function refreshBrEntries() {
   $('brPendingCount').textContent = '합류 '+n+'명 · 정착 '+settlements+'명';
   $('btnBrNews').hidden = !brActions.news();
   $('btnBrAlarm').hidden = !brActions.alarm();
+  $('btnTownMenu').classList.toggle('br-pending', n + settlements > 0 || !!brActions.news());
+  if (shownSettlement && !brActions.settlements().some(x=>x.token===shownSettlement.token && x.eligible)) {
+    shownSettlement = null; townView.hideSettlement();
+  }
 }
 const BR_REASON = {locked:'아직 시설이 열리지 않았어요.', alarm:'방어 경보 중이에요.', scar:'시설 복구가 필요해요.', away:'동료가 파견 중이에요.', missing:'현재 대상이 없어요.', 'completed-or-missing':'이미 처리했거나 의뢰가 없어요.', 'already-placed':'이미 배치한 꾸미기예요.', unavailable:'지금은 이 활동을 할 수 없어요.'};
 function openBrDestination(desc) {
@@ -781,9 +790,10 @@ async function moveBrAlarm() {
 }
 function showTownNews() {
   if (mode !== 'title' || modalOpen()) return false;
+  if (shownSettlement) return true;
   if (newsWritePending) return true;
   const head = BR.newsHead(data);
-  if (!head) { shownTownNews = null; return false; }
+  if (!head) { shownTownNews = null; townView.hideNews(); return false; }
   if (deferredNews === head.token) { townView.hideNews(); return true; }
   const text = newsText(head.news);
   if (text) {
@@ -817,7 +827,7 @@ async function dismissTownNews() {
   return showTownNews();
 }
 function nextJoinNotice() {
-  if (mode !== 'title' || modalOpen()) return;
+  if (mode !== 'title' || modalOpen() || shownSettlement) return;
   // 이야기(단계 2): 처음 실행의 프롤로그 · 결과 화면 뒤에 못 본 장면(합류 · 새벽 · 장 끝)을 먼저 — 대장 합류 안내는 그 뒤에
   const again = () => { renderTitle(); setTimeout(nextJoinNotice, 300); };
   if (story.playFirst(again) || story.playAfter(again)) return;
@@ -825,7 +835,7 @@ function nextJoinNotice() {
   if (!id) {
     if (pendingEnding()) return;
     const settle = brActions.settlements().find(x=>x.eligible && !deferredSettlements.has(x.token));
-    if (settle) { openSettlement(settle); return; }
+    if (settle && openSettlement(settle)) return;
     if (!showStoryNote() && !showBalanceNote() && !showEndgameNote() && !showTownNews()) maybeNudge();
     return;
   }
@@ -885,15 +895,16 @@ function paintBrCard(card, kind) {
   $('joinName').textContent = m.name+' · Lv'+m.lv+' · '+m.star+'성';
   $('joinLine').textContent = kind === 'settlement' ? '마을 생활 · '+BR_TOWN_ROLE[id] : H?.line ? '“'+H.line+'”' : m.role;
   $('joinSkill').textContent = ['역할 · '+m.role,'대장 · '+m.leadSkill,'지원 · '+m.supportSkill,'마을 · '+BR_TOWN_ROLE[id],m.away?'현재 파견 중':m.lead?'현재 대장':m.support?'현재 지원':!m.supportOpen?'지원은 첫 엔딩 이후 열려요':'숙소에서 편성을 확인하세요'].join('\n');
-  $('joinTake').hidden = kind === 'settlement';
+  $('joinTake').hidden = kind === 'settlement' || !(m.canLead || m.canSupport);
   $('joinHouse').hidden = false;
   $('joinConfirm').textContent = kind === 'settlement' ? '정착 확인' : '확인';
   $('joinLater').hidden = false;
   el.dataset.id = id; el.dataset.receipt = card.token; el.dataset.kind = kind;
+  if (mode === 'title') townView.closePanels();
   el.hidden = false;
   townView.hideNews();
   armHistory();
-  setTimeout(() => { if (!el.hidden && el.dataset.receipt === card.token) $(kind === 'settlement'?'joinHouse':'joinTake').focus({preventScroll:true}); },30);
+  setTimeout(() => { if (!el.hidden && el.dataset.receipt === card.token) $($('joinTake').hidden?'joinHouse':'joinTake').focus({preventScroll:true}); },30);
   if(kind === 'acquisition') sfx.join();
   return true;
 }
@@ -902,22 +913,49 @@ function openJoin(id) {
   if (card) paintBrCard(card,'acquisition');
 }
 function openSettlement(card) {
-  if (mode !== 'title' || !card.eligible) return false;
-  return paintBrCard(card,'settlement');
+  if (mode !== 'title' || modalOpen() || !card.eligible) return false;
+  const mate = brActions.mate(card.id);
+  if (!mate || mate.away) return false;
+  townView.closePanels();
+  townView.hideNews();
+  shownTownNews = null;
+  if (!townView.showSettlement(card.id,mate.name,BR_TOWN_ROLE[card.id])) {
+    deferredSettlements.add(card.token); return false;
+  }
+  shownSettlement = {id:card.id,token:card.token};
+  return true;
+}
+async function finishBrSettlement(confirm, house = false) {
+  const card = shownSettlement;
+  if (!card || settlementWritePending || $('brSettlementCue').hidden) return;
+  settlementWritePending = true;
+  // Acknowledgement is an explicit action after an actual rendered actor cue.
+  // If an alarm/dispatch began meanwhile, the engine refuses and retains it.
+  let result = {ok:true};
+  if (confirm) result = await brActions.confirmSettlement(card.token);
+  else deferredSettlements.add(card.token);
+  shownSettlement = null; townView.hideSettlement(); settlementWritePending = false;
+  if (!result.ok) {
+    deferredSettlements.add(card.token);
+    if(result.why!=='stale') toast('아직 정착 확인을 할 수 없어요.');
+  }
+  if (mode !== 'title') return;
+  renderTitle();
+  if (house && brActions.mate(card.id)) { openHero(card.id); return; }
+  setTimeout(nextJoinNotice,100);
 }
 async function closeJoin(take, destination = '') {
   const el = $('scrJoin');
   if (el.hidden || joinWritePending) return;
   joinWritePending = true;
-  const token = el.dataset.receipt, id = el.dataset.id, settlement = el.dataset.kind === 'settlement';
+  const token = el.dataset.receipt, id = el.dataset.id;
   const after = joinAfter;
   joinAfter = null;
-  const deferred = settlement ? deferredSettlements : deferredAcquisitions;
-  // Deferral does not write. A settlement is acknowledged only by an explicit
-  // action on the visible cue, never by acquisition confirmation or navigation.
+  const deferred = deferredAcquisitions;
+  // Deferral does not write. Ownership and explicit deck choice are independent.
   let result = {ok:true};
   if (!take) deferred.add(token);
-  else result = await (settlement ? brActions.confirmSettlement(token) : brActions.confirmAcquisition(token));
+  else result = await brActions.confirmAcquisition(token);
   el.hidden = true;
   joinWritePending = false;
   if (!result.ok) {
@@ -929,7 +967,12 @@ async function closeJoin(take, destination = '') {
     // The existing house offers explicit leader/support controls. Merely
     // opening it never changes the deck. Both paths focus the acquired mate.
     if (mode !== 'title') { mode = 'title'; show('scrTown'); }
-    openHero(id); return;
+    openHero(id);
+    if (destination === 'formation') {
+      const action = $('heroDetail').querySelector('button[data-br-deck]:not(:disabled)');
+      if (action) { action.scrollIntoView({block:'nearest'}); action.focus({preventScroll:true}); }
+    }
+    return;
   }
   if (after) {
     const next = newlyEarned()[0];
@@ -942,7 +985,18 @@ function reopenBrPending() {
   if (mode !== 'title' || modalOpen()) return;
   townView.closePanels();
   deferredAcquisitions.clear(); deferredSettlements.clear();
-  nextJoinNotice();
+  if (shownSettlement) return;
+  if (brActions.acquisitions().length) { nextJoinNotice(); return; }
+  const pending = brActions.settlements();
+  if (!pending.length) return;
+  const eligible = pending.find(x=>x.eligible);
+  if (eligible && openSettlement(eligible)) return;
+  const card = eligible || pending[0], mate = brActions.mate(card.id);
+  if (!mate) return;
+  notice(mate.name+' · 정착 대기',mate.away?'파견에서 돌아온 뒤 마을에서 만날 수 있어요.':brActions.alarm()?'방어 경보가 끝난 뒤 마을에서 만날 수 있어요.':'지금은 마을에서 만날 수 없어요. 숙소에서는 정보를 볼 수 있어요.',[
+    {label:'숙소에서 만나기',primary:true,fn:()=>openHero(card.id)},
+    {label:'나중에'},
+  ]);
 }
 
 /* ---------- 지원(단계 3 — 덱의 지원 칸, 판에는 지금 펫 자리로: 성 s = 펫 Lv 2s) ---------- */
@@ -4402,9 +4456,12 @@ on('joinTake', () => { sfx.click(); closeJoin(true,'formation'); });
 on('joinHouse', () => { sfx.click(); closeJoin(true,'house'); });
 on('joinConfirm', () => { sfx.click(); closeJoin(true); });
 on('btnBrPending', reopenBrPending);
-on('btnBrNews', () => { if (modalOpen()) return; deferredNews = null; townView.closePanels(); showTownNews(); });
+on('btnBrNews', () => { if (modalOpen()) return; if (shownSettlement) { deferredSettlements.add(shownSettlement.token); shownSettlement = null; townView.hideSettlement(); } deferredNews = null; townView.closePanels(); showTownNews(); });
 on('btnBrAlarm', () => { if (modalOpen()) return; townView.closePanels(); moveBrAlarm(); });
 on('brNewsMove', moveBrNews);
+on('brSettlementConfirm', () => finishBrSettlement(true));
+on('brSettlementHouse', () => finishBrSettlement(true,true));
+on('brSettlementLater', () => finishBrSettlement(false));
 on('brNewsLater', () => { deferredNews = shownTownNews; shownTownNews = null; townView.hideNews(); refreshBrEntries(); });
 on('joinLater', () => { sfx.click(); closeJoin(false); });
 on('storeChip', () => {
