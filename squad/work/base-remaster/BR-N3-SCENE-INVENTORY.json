@@ -1,5 +1,5 @@
 {
-  "schema": "BR-N3 manuscript inventory v1",
+  "schema": "BR-N3 manuscript inventory v1.1",
   "base": "13283ac19df6c142c9c5c220c32c3b33f14ae18f",
   "legacyManifest": {
     "path": "BR4-SCENE-MANIFEST.json",
@@ -97,7 +97,9 @@
       ],
       "cue": "CG 후보 P1: 거대 기계/으깬 계란/온전한 계란. 표정은 진지한 불만, 안전한 생활 발명",
       "skipReplay": "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "joined(eutteum) AND syncBond 순서 p>=0 AND C2 엔딩 완료",
+      "effectiveReveal": "실제 전투 소유(eutteum) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_eutteum_bond_02",
@@ -121,7 +123,9 @@
       ],
       "cue": "CG 후보 P1: 해 질 녘 퍼즐이 쌓인 탁자, 입가에 즐거운 미소. 실제 퍼즐 기능 불필요",
       "skipReplay": "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "joined(eutteum) AND syncBond 순서 p>=10 AND C2 엔딩 완료",
+      "effectiveReveal": "실제 전투 소유(eutteum) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_eutteum_bond_03",
@@ -145,7 +149,9 @@
       ],
       "cue": "CG 후보 P1: 서로 다른 두 필체의 연구 수첩. 이름/사진/친구 외형 금지",
       "skipReplay": "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "joined(eutteum) AND syncBond 순서 p>=30 AND C2 엔딩 완료",
+      "effectiveReveal": "실제 전투 소유(eutteum) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_eutteum_bond_04",
@@ -169,7 +175,9 @@
       ],
       "cue": "CG P1: 연구 수첩과 미완 계획서. 무표정·굳은 손, 눈물/위로 강요 없음",
       "skipReplay": "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "joined(eutteum) AND syncBond 순서 p>=60 AND C2 엔딩 완료",
+      "effectiveReveal": "실제 전투 소유(eutteum) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_eutteum_bond_05",
@@ -193,7 +201,9 @@
       ],
       "cue": "A1 핵심 CG P0: 계획서가 중심, 으뜸의 손과 오만한 미소, 지휘관 비식별 POV. 글자는 UI 별도. REVISION I의 내용/책임자 추정 금지",
       "skipReplay": "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "joined(eutteum) AND syncBond 순서 p>=100 AND C2 엔딩 완료",
+      "effectiveReveal": "실제 전투 소유(eutteum) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_eutteum_camp_01",
@@ -214,7 +224,9 @@
       ],
       "cue": "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD",
       "skipReplay": "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=0",
+      "effectiveReveal": "실제 전투 소유(eutteum) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_eutteum_camp_02",
@@ -235,7 +247,9 @@
       ],
       "cue": "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD",
       "skipReplay": "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=1",
+      "effectiveReveal": "실제 전투 소유(eutteum) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_eutteum_camp_03",
@@ -256,7 +270,9 @@
       ],
       "cue": "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD",
       "skipReplay": "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=2",
+      "effectiveReveal": "실제 전투 소유(eutteum) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_eutteum_daily_01",
@@ -524,7 +540,9 @@
       ],
       "cue": "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD",
       "skipReplay": "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음.",
-      "disposition": "원고 인수; 개별 채택/제품 적용 HOLD"
+      "disposition": "원고 인수; 개별 채택/제품 적용 HOLD",
+      "effectiveCondition": "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보 AND 인연2 실제 열람 AND joined(eutteum)",
+      "effectiveReveal": "해당 인연 실제 열람 이후만, seen/skip 대체 금지"
     },
     {
       "id": "br_eutteum_daily_15",
@@ -621,7 +639,9 @@
       ],
       "cue": "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD",
       "skipReplay": "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음.",
-      "disposition": "원고 인수; 개별 채택/제품 적용 HOLD"
+      "disposition": "원고 인수; 개별 채택/제품 적용 HOLD",
+      "effectiveCondition": "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보 AND 인연5 실제 열람 AND joined(eutteum)",
+      "effectiveReveal": "해당 인연 실제 열람 이후만, seen/skip 대체 금지"
     },
     {
       "id": "br_eutteum_pair_mungchi_01",
@@ -1076,7 +1096,7 @@
       ],
       "cue": "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD",
       "skipReplay": "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음.",
-      "disposition": "실제 소유/편성/효과·결과 가드; 제품 HOLD"
+      "disposition": "사용자 승인 키트 A, 실제 발동·수치/컷인/표시 구현 HOLD"
     },
     {
       "id": "br_eutteum_combat_07",
@@ -1269,7 +1289,9 @@
       ],
       "cue": "A1 인연01 핵심 CG: 밝은 표정과 손등 갸루피스, 머리핀, 어깨 가까이의 1인칭 구도. 카메라 손/프레임 선택. 지휘관 외형 없음.",
       "skipReplay": "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "D AND S AND O; 기존 인연 1단계 실제 개방(후보)",
+      "effectiveReveal": "실제 전투 소유(click) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_click_bond_02",
@@ -1291,7 +1313,9 @@
       ],
       "cue": "A1 인연02: 무릎 또는 탁자 위 낡은 패션 잡지, 여러 색 천/장신구, 가까이 몸을 기울인 웃음. 실존 브랜드·글자 불필요.",
       "skipReplay": "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "D AND S AND O; 기존 인연 2단계 실제 개방(후보)",
+      "effectiveReveal": "실제 전투 소유(click) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_click_bond_03",
@@ -1313,7 +1337,9 @@
       ],
       "cue": "A1 인연03: 처마 바깥 빗줄기, 젖은 앞머리/물기, 빵과 예쁜 천, 솔직하게 웃는 딸깍. 실제 비 렌더러 불필요.",
       "skipReplay": "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "D AND S AND O; 기존 인연 3단계 실제 개방(후보)",
+      "effectiveReveal": "실제 전투 소유(click) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_click_bond_04",
@@ -1335,7 +1361,9 @@
       ],
       "cue": "A1 인연04 P0: 실제 같은 얼굴/은회색 짧은 머리, 진한 아이라인·립·인조 속눈썹 없는 생얼, 조금 흐트러진 헤어, 넉넉한 생활복, 얼굴을 가렸다가 부끄럽게 웃음. 연령/외형을 어린 인물처럼 변경 금지. 개인 감상용 CG, 지휘관 POV.",
       "skipReplay": "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "D AND S AND O; 기존 인연 4단계 실제 개방(후보)",
+      "effectiveReveal": "실제 전투 소유(click) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_click_bond_05",
@@ -1357,7 +1385,9 @@
       ],
       "cue": "A1 인연05 최우선 핵심 CG: 해 질 녘의 따뜻한 역광, 성인 딸깍이 단정히 꾸민 데이트복(기존 단발/색/헤드폰은 소지 또는 목에 걸침), 뺨에 옅은 홍조, 가볍게 풀린 입꼬리와 직접 시선. 1인칭 근접 구도; 지휘관 얼굴/신체 식별 금지. 과장된 윙크·갸루피스보다 손을 내린 순간, 눈빛·거리·미소가 핵심. 셔터 전/후 2표정 파생 우선 후보. 키스·노골적 성적 묘사·고백·연인 확정 없음.",
       "skipReplay": "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "D AND S AND O; 기존 인연 5단계 실제 개방(후보)",
+      "effectiveReveal": "실제 전투 소유(click) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_click_camp_01",
@@ -1378,7 +1408,9 @@
       ],
       "cue": "초상/지문 우선, 소품/동작은 구현 후보",
       "skipReplay": "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "D AND S AND O; 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=0",
+      "effectiveReveal": "실제 전투 소유(click) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_click_camp_02",
@@ -1399,7 +1431,9 @@
       ],
       "cue": "초상/지문 우선, 소품/동작은 구현 후보",
       "skipReplay": "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "D AND S AND O; 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=1",
+      "effectiveReveal": "실제 전투 소유(click) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_click_camp_03",
@@ -1420,7 +1454,9 @@
       ],
       "cue": "초상/지문 우선, 소품/동작은 구현 후보",
       "skipReplay": "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.",
-      "disposition": "선택 인연; NPC 자격·실제 열람 가드 HOLD"
+      "disposition": "사용자 확정: 전투 소유 후 선택 인연/모닥불, 기존 단계·점수·보상 및 실제 열람 구현 HOLD",
+      "effectiveCondition": "D AND S AND O; 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=2",
+      "effectiveReveal": "실제 전투 소유(click) 및 기존 인연 단계·순번 조건 충족 전 에피소드/CG/썸네일/점수/보상 미노출"
     },
     {
       "id": "br_click_daily_morning",
@@ -1486,7 +1522,8 @@
       ],
       "cue": "초상/지문 우선, 소품/동작은 구현 후보",
       "skipReplay": "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.",
-      "disposition": "원고 인수; 개별 채택/제품 적용 HOLD"
+      "disposition": "원고 인수; 개별 채택/제품 적용 HOLD",
+      "effectiveReveal": "일반 꾸미기 NPC 일상 허용, 생얼/생활복 인연4 파생만 O AND br_click_bond_04 실제 열람 이후"
     },
     {
       "id": "br_click_daily_shop",
@@ -2598,5 +2635,12 @@
       "skipReplay": "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.",
       "disposition": "실제 소유/편성/효과·결과 가드; 제품 HOLD"
     }
-  ]
+  ],
+  "userDecision": {
+    "date": "2026-12-10",
+    "clickAge": 28,
+    "eutteumKit": "A (선택 탄종 고유 효과 강화)",
+    "bondEligibility": "두 인물 실제 전투 소유 후 개인 인연1~5 및 모닥불; NPC 관계 자격/무점수 우회 없음",
+    "sourcePolicy": "원저자 condition/runtimeMapping/requiredSeen 등 원본 보존; effectiveCondition 및 effectiveReveal 우선. NPC 메인/일상/공동 생활 독립, 인연 후일담 실제 열람 필요."
+  }
 }
