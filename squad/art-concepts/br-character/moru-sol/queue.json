@@ -88,5 +88,11 @@
     "status": "DONE",
     "attempts": 1,
     "prompt": "prompts/bond-02-v05.txt"
+  },
+  {
+    "id": "bond-02-v06",
+    "status": "DONE",
+    "attempts": 1,
+    "prompt": "prompts/bond-02-v06.txt"
   }
 ]

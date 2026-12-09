@@ -1221,6 +1221,78 @@
       "variant": "v05",
       "revision_of": "br_a1_fox_sol_bond_02_v01",
       "adoption": "pending_user_selection"
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_02_v06",
+      "title": "내 거예요",
+      "description": "모루가 수선을 끝낸 곰 인형을 탁자에 세워 조금 삐뚤어진 귀를 보여 준다.",
+      "scene": {
+        "id": "br_fox_bond_02",
+        "condition": "joined(fox) AND syncBond next=2 AND p>=10; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v04.png",
+        "bytes": 2740767,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "d1f3c3254052c8975608d24885d838e856360f6f97cd52de4331b7b7863ce5f7",
+        "blob_sha": "9ddee2ecf465ab3e1db6e40986b43940f0059720",
+        "commit_sha": "38e9f299184243480764b89b98a06989e9118146",
+        "actual_input": "정면 전신 v04 한 장을 체형과 외형 기준으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/38e9f299184243480764b89b98a06989e9118146/squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v04.png"
+      },
+      "product_applied": false,
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "One standalone 16:9 story illustration for adult Moru's teddy-bear repair event. Use the single attached approved-design illustration as identity and physique reference only. Keep Moru's mature feminine face, brown high ponytail, vivid orange headband, cheek adhesive bandage, warm complexion, and compact lightly toned athletic build. She is an attractive adult former boxer with balanced shoulders and lean arms, as in the reference. Her wrists and forearms are normal size; no exaggerated bulk, strong muscle segmentation, or perspective enlargement. She wears her cream athletic tank top with dark edges, with an optional light open charcoal work vest. No gloves.\nAt a modest village timber bench, Moru sits upright, comfortably and matter-of-factly showing the offscreen visitor her own little teddy bear just after repairing it. Frame her face and the bear together at eye level in a natural medium shot from a few steps away. Show her whole face and headband, meeting the visitor with a small, unapologetic smile: \"It's mine. Cute, isn't it?\" Do not render any words. On the table, beside her face in the composition, the small worn cream teddy with a faded red ribbon sits upright, its slightly crooked freshly repaired ear and a few obvious stitches visible. One relaxed hand steadies the bear and the other lightly gestures to the ear, elbows close to the body at the same depth as her torso. A small spool and clipped thread on the table cue the completed repair. Make the face and toy immediately legible together at phone size, with uncluttered warm afternoon timber backdrop. Use the warm inked anime style of the reference, natural proportions, a single image, no inset or panel, no other figure.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-02-v06.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "v01보다 팔과 어깨의 부피를 줄이고, 얼굴과 인형을 비슷한 거리에 배치했다. 모루의 작은 미소, 귀를 짚는 손과 수선 자국이 함께 읽힌다. 포니테일 윗부분은 화면 경계에 닿는다. v05와 연속 사용 시 인형의 천 색과 몸통 실밥 차이를 확인한다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v06.png",
+        "bytes": 2589729,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "feffd233a8542163b2e5d504d3df25025dc18c1d818f037773bcc67cd412b38c",
+        "blob_sha": "165100af1d0f4c3a9968f8d0b247cc8a279e2b32"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-02-sol-v06.webp",
+        "bytes": 378588,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "e8f6d167c398696baa3476dc32c099a42a1bd4b1cdd254bc1d327b3ed7494ead",
+        "blob_sha": "523731ac0495b7f8c1f7a124e221170987489cf0"
+      },
+      "drive_original": {
+        "id": "1q-lFl8BGADoI15V0Goz-OUUraZSVepaa",
+        "url": "https://drive.google.com/file/d/1q-lFl8BGADoI15V0Goz-OUUraZSVepaa/view?usp=drivesdk",
+        "bytes": 2589729,
+        "sha256": "feffd233a8542163b2e5d504d3df25025dc18c1d818f037773bcc67cd412b38c"
+      },
+      "review": "v01보다 팔과 어깨의 부피를 줄이고, 얼굴과 인형을 비슷한 거리에 배치했다. 모루의 작은 미소, 귀를 짚는 손과 수선 자국이 함께 읽힌다. 포니테일 윗부분은 화면 경계에 닿는다. v05와 연속 사용 시 인형의 천 색과 몸통 실밥 차이를 확인한다.",
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "variant": "v06",
+      "revision_of": "br_a1_fox_sol_bond_02_v01",
+      "adoption": "pending_user_selection"
     }
   ],
   "design_revision_v02": {
@@ -1322,7 +1394,8 @@
       "primary": {
         "대표 전신": "br_a1_fox_sol_fullbody_v04",
         "국밥 배식": "br_a1_fox_sol_serving_v03",
-        "인연 3 · 훈련": "br_a1_fox_sol_bond_03_v02"
+        "인연 3 · 훈련": "br_a1_fox_sol_bond_03_v02",
+        "인연 2 · 인형 수선": "br_a1_fox_sol_bond_02_v06"
       },
       "optional_detail": "br_a1_fox_sol_bond_02_v05",
       "selection_priority": [
@@ -1333,12 +1406,12 @@
       ],
       "multi_cut_options": {
         "br_fox_bond_02": {
-          "primary": null,
+          "primary": "br_a1_fox_sol_bond_02_v06",
           "optional": "br_a1_fox_sol_bond_02_v05",
           "cue": "귀가 좀 삐뚤어졌네",
           "purpose": "수선한 귀의 디테일을 처음 보여 줄 때",
           "status": "backup_only",
-          "requires": "체형 기준을 통과한 단일 대표 컷"
+          "requires": "귀를 언급하는 대사에서 수선 자국을 강조하는 연출"
         },
         "br_fox_bond_03": {
           "primary": "br_a1_fox_sol_bond_03_v02",
@@ -1349,10 +1422,6 @@
         }
       },
       "single_cut_hold": {
-        "인연 2 · 인형 수선": {
-          "archived_reference": "br_a1_fox_sol_bond_02_v01",
-          "reason": "초기 v01 체형. 체형 조정 후 단일 대표 컷 후보 미확보."
-        },
         "인연 4 · 마지막 경기": {
           "archived_reference": "br_a1_fox_sol_bond_04_v01",
           "reason": "초기 v01 체형. 체형 조정 후 단일 대표 컷 후보 미확보."
@@ -1363,5 +1432,15 @@
         }
       }
     }
+  },
+  "replacement_v06": {
+    "status": "pending_user_selection",
+    "production_status": "closed",
+    "asset_id": "br_a1_fox_sol_bond_02_v06",
+    "previous_hold": {
+      "archived_reference": "br_a1_fox_sol_bond_02_v01",
+      "reason": "초기 v01 체형. 체형 조정 후 단일 대표 컷 후보 미확보."
+    },
+    "attempts": 1
   }
 }
