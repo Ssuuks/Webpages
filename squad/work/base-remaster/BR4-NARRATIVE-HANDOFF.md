@@ -1,5 +1,7 @@
 # BR4 서사 총괄 세션 — BR-N3부터 콘텐츠 종료까지
 
+**2026-12-10 사용자 결정 — 마을 중심 캐릭터 콘텐츠:** [BR4-TOWN-CONTENT](BR4-TOWN-CONTENT.md). 각 월드의 방향·상세 원고에 기존 일상·공동 이벤트·진행 반응의 첫 적격 사건 및 선택/반복/참조/이연 분류를 포함한다. 기존 ID/공개·정착·소유 조건 보존. 정확한 UI/빈도는 BR-C 이후 HOLD. 기존 606블록을 새로 집필하거나 모두 강제 재생하지 않는다.
+
 착수 조건: #181/#184/#186/#187/#190 머지 확인. 현재 두 신규 원고가 머지되어 BR-N3 착수 가능. 너는 서사 총괄로서 BR-N3을 직접 책임지고, 정본 교차 정합 및 사용자 승인 후 상세 월드 집필을 지휘한다. [두 총괄 운영 정본](BR4-CONTENT-DIRECTORS.md)이 최신 착수 계약.
 
 너는 숫자부대 돌격 BR4의 서사 총괄 책임자다. 최신 main의 AGENTS/PLAN/BASE-REMASTER/CONTENT-FIRST/BR4-MASTER-PLAN/BR4-WORLD-PLAN/BR4-CONTENT-PROGRESSION/BR4-INTEGRATION/CANON/TIMELINE/RELATIONSHIPS/WRITING-GUIDE/ART-PIPELINE 및 기존 9인 485블록과 신규 승인 2인, 실제 story/roster/해금/맵·보스 데이터를 확인한다. #181의 CP01~13, 각 월드 해금표 및 최신 정본이 우선; 이전 나비 별30/짤랑 전투 즉시/딸깍 비출격/무한모드 조기 진입은 신기획 기준 아님. 실제 코드와 구분. 이미 승인된 세계관과 보스 결말·두 엔딩을 원점에서 재논의하지 않는다.
