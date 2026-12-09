@@ -174,7 +174,8 @@ test('연결: main.js가 마을 흐름을 부르고 새 모듈을 내보낸다',
   assert.match(main, /onBegin\(data, run\)/);
   assert.match(main, /onFinish\(data, \{/);
   assert.match(main, /onEndless\(data, \{/);
-  assert.match(main, /townNews\(data, 1\)/);
+  assert.match(main, /brActions\.confirmNews\(head\.token\)/);
+  assert.match(main, /BR\.acknowledgeNews\(d,token\)/);
   assert.match(main, /village: \{ plaza:/);
   assert.equal(typeof V.onBoot, 'function');
 });
@@ -514,4 +515,79 @@ test('건물 점: 놓을 꾸미기와 칸, 아직 읽지 않은 파견 귀환을
   assert.equal(Deco.decoDot(d), false);
   d.town.news = [{ k: 'send', id: 'fox' }];
   assert.equal(Send.sendDot(d), true);
+});
+
+
+// BR6: sidecar identity preserves the original FIFO payload and old consumer.
+import * as BR from '../assets/br.js';
+import { appendNews, newsHead } from '../assets/brstate.js';
+test('BR6 FIFO 16, duplicate payload distinct, legacy normalize, later/failed move/stale head',()=>{
+  const d=n(S.defaults());
+  appendNews(d.town,Array.from({length:20},()=>({k:'mig',n:1})));
+  assert.equal(V.newsLeft(d),16);
+  const head=newsHead(d);
+  assert.equal(newsHead(n(d)).token,head.token);
+  const prior=JSON.stringify(d);
+  assert.equal(BR.newsAction(d).destination,null);
+  assert.equal(BR.acknowledgeNews(d,head.token,{kind:'later'}).changed,false);
+  assert.equal(BR.acknowledgeNews(d,head.token,{kind:'move',opened:false,destination:'town',targetId:null}).ok,false);
+  assert.equal(JSON.stringify(d),prior);
+  assert.equal(BR.acknowledgeNews(d,head.token).changed,true);
+  assert.notEqual(newsHead(d).token,head.token);
+  assert.equal(BR.acknowledgeNews(d,head.token).ok,false);
+  assert.equal(V.newsLeft(d),15);
+  V.townNews(d,15);appendNews(d.town,[{k:'mig',n:1}]);
+  assert.notEqual(newsHead(d).token,head.token);
+  const old=n({...S.defaults(),town:{day:0,news:[{k:'unknown'},{k:'joy',lv:2}]}});
+  assert.equal(BR.newsAction(old).kind,'unknown');
+  assert.equal(BR.acknowledgeNews(old,newsHead(old).token).ok,true);
+  const joy=BR.newsAction(old);assert.equal(joy.destination,'town');
+  assert.equal(BR.acknowledgeNews(old,joy.token,{kind:'move',opened:true,destination:'lab',targetId:null}).ok,false);
+  assert.equal(BR.acknowledgeNews(old,joy.token,{kind:'move',opened:true,destination:'town',targetId:null}).ok,true);
+  assert.equal(V.newsLeft(old),0);
+});
+test('BR6 all kinds route to existing destinations with current lock/ownership/away gates; no reward effects',()=>{
+  const d=n({...S.defaults(),maxL:61,cyc:{2:{maxL:32}},quest:{1:1},bond:{fox:{p:0,s:1,q:0,t:-1}},town:{day:20,found:{desert_base:1}}});
+  const action=(payload)=>{
+    V.townNews(d,16);appendNews(d.town,[payload]);
+    const before=JSON.stringify(d),desc=BR.newsAction(d);
+    assert.equal(JSON.stringify(d),before);
+    assert.ok(desc.destination===null||BR.DESTINATIONS.includes(desc.destination));
+    return desc;
+  };
+  assert.equal(action({k:'bond',id:'fox',lv:1}).destination,'mate');
+  assert.equal(action({k:'bond',id:'missing',lv:1}).destination,null);
+  assert.equal(action({k:'quest',L:1}).destination,'quests');
+  d.fort={...(d.fort||{}),scar:['quests']};
+  assert.equal(action({k:'quest',L:1}).destination,'town');
+  d.fort.scar=[];
+  assert.equal(action({k:'quest',L:999}).destination,null);
+  assert.equal(action({k:'send',id:'fox',to:0}).destination,'radio');
+  d.send=[{id:'fox',to:0,back:30}];
+  assert.equal(action({k:'send',id:'fox',to:0}).destination,'mate');
+  assert.equal(BR.lifeSnapshot(d).mates.find(x=>x.id==='fox').present,false);
+  d.send=[];
+  assert.equal(action({k:'lab',coin:1}).destination,'lab');
+  assert.equal(action({k:'deco',id:'desert_base'}).destination,'deco');
+  assert.equal(action({k:'deco',id:'missing'}).destination,null);
+  assert.equal(action({k:'joy',lv:2}).destination,'town');
+  assert.equal(action({k:'mig',n:2}).destination,null);
+  assert.equal(action({k:'fest',parts:10}).destination,null);
+  const snapshot=JSON.stringify({coins:d.coins,parts:d.parts,mates:d.mates,bond:d.bond,quest:d.quest,townDay:d.town.day});
+  BR.acknowledgeNews(d,newsHead(d).token);
+  assert.equal(JSON.stringify({coins:d.coins,parts:d.parts,mates:d.mates,bond:d.bond,quest:d.quest,townDay:d.town.day}),snapshot);
+  const early=n({...S.defaults(),maxL:4});
+  appendNews(early.town,[{k:'lab',coin:1}]);
+  assert.equal(BR.newsAction(early).destination,'town');
+  assert.equal(BR.alarmAction(early),null);
+});
+test('BR5/7 bond episode is optional, read-only, guarded and mutually exclusive',()=>{
+  const d=n({...S.defaults(),maxL:4,bond:{fox:{p:30,s:3,q:0,t:-1}}});
+  const before=JSON.stringify(d);
+  const example={gate:{mate:'mungchi'},lines:[{who:'fox',text:'test only'},{who:'narr',text:'test only'}],compactFallback:[{who:'fox',text:'compact only'}]};
+  assert.equal(BR.bondEpisode(d,'fox',1,example).kind,'expanded');
+  assert.equal(BR.bondEpisode(d,'fox',1,{...example,gate:{mate:'puppy'}}).kind,'original');
+  assert.equal(BR.bondEpisode(d,'fox',4,example),null);
+  assert.equal(BR.storyGuard(d,{need:'ending2'}),false);
+  assert.equal(JSON.stringify(d),before);
 });
