@@ -33,10 +33,10 @@ N3 사용자 검토에서 필요한 결정: (1) 딸깍 28세 확정 여부 (2) N
 |---|---|---|
 | A1 으뜸 | 대표 원화·초상·전신·SD; br_eutteum_bond_05 PROJECT SALUS | 성인22, 보라 높은 포니테일/금안/검정·보라 비대칭 실험복. 지휘관 비식별 POV. 계획서 글자는 별도 레이어. 친구 얼굴·사진 금지. C1 파티 후 첫 공개. 전투 키트 효과는 승인 후. |
 | A1 딸깍 | 대표 원화·초상·전신·SD, br_click_bond_01~05(04 생얼 생활복, 05 노을 데이트 우선), br_click_join 히든 전투 원화 | 기존 은회색 단발·헤드폰·스위치 조끼, 성인. 04 동일 얼굴/편안함, 05 시선·홍조·거리. 카메라 승인 전 포즈/지문 대체. C2-P03 이전 신원 금지, 전투 원화는 히든 획득 뒤만. |
-| A2 메인 총괄 | br_eutteum_discover/settle/join 및 progress_c2_01~06의 메인 연계, br_click_discover/progress_tapes/progress_chief56/progress_ending | 1회차 파티 완결, 송신탑 해독, 귀가 방송은 기존 원문 및 한 sceneID 한 owner. 개인 원화 재사용. 신규 CG 장수는 월드 승인 후 확정. br_click_join은 A1(중복 금지). |
+| A2 메인 총괄 | br_eutteum_discover 및 progress_c2_01~06의 메인 연계, br_click_discover/progress_tapes/progress_chief56/progress_ending | 1회차 파티 완결, 송신탑 해독, 귀가 방송은 기존 원문 및 한 sceneID 한 owner. 개인 원화 재사용. 신규 CG 장수는 월드 승인 후 확정. br_click_join은 A1(중복 금지). |
 | A3 | 연구 작업대/기존 연구소/광장·무전탑 소품 | 기존 시설 자산 재사용 먼저; 필수 신규 건물 없음. |
 
-으뜸 개인 합류의 표시 원화는 A1, 메인 파티/엔딩에 들어가는 지문·CG는 A2(한 sceneID의 최종 담당은 승인 장면별 아트 총괄이 배정). 기존 아트 파일·ART-DIRECTOR-BOARD는 직접 변경하지 않는다. P1 표현·소품 후보는 기존 cast I/H 참조, 선택 P2 이연. 실제 파일/검수/채택은 아트 총괄 기록.
+으뜸 개인 정착·전투 합류(br_eutteum_settle/join)의 표시 원화는 A1, 별도의 메인 파티/엔딩 CG는 A2. 기존 sceneID 재사용·중복 제작 금지; 독립 메인 CG의 ID는 월드 승인 때 배정. 기존 아트 파일·ART-DIRECTOR-BOARD는 직접 변경하지 않는다. P1 표현·소품 후보는 기존 cast I/H 참조, 선택 P2 이연. 실제 파일/검수/채택은 아트 총괄 기록.
 
 ## 4. 12월드 서사 작업판
 
