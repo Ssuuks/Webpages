@@ -2,6 +2,7 @@
    localStorage가 막혀 있으면(사생활 보호 모드 등) 메모리로 계속 돈다. */
 import { HEROES, HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAPS, PET_IDS, PET_MAX_LV, PET_SLOTS, AMMO, RELICS, RELIC_IDS, GUNS, LEARN, LEARN_IDS, MATES, MATE_IDS, matesEarned, STAR_MAX, CALL, CHAPTER_UNLOCKS } from './roster.js';
 import { SCENES } from './story.js';
+import { normalizeAcquisitions, normalizeNews } from './brstate.js';
 
 const KEY = 'squad.v1';
 const BAK = 'squad.bak';
@@ -22,6 +23,7 @@ export function defaults() {
     fails: {},        // 레벨 → 연속 실패 수
     plays: 0,
     heroes: { sel: '', lv: {} },     // 합류한 영웅 → 레벨
+    acquisitions: [],                // BR5: actual new ownership receipts, not story seen or legacy migration
     seenHeroes: [],                  // 합류 안내를 본 영웅
     codex: { foe: [], unit: [], hero: [], biome: [] },
     stats: { wins: 0, kills: 0, bossKills: 0, maxN: 0, spGot: 0, heroUses: 0, resumes: 0, spUp: 0, flips: 0 },   // spUp·flips: SIM 9(특수병 레벨 업·빨간 게이트 역전)
@@ -242,6 +244,7 @@ export function normalize(o) {
   const gn = o.gun && typeof o.gun === 'object' ? o.gun : {};
   out.gun = { sel: GUNS[gn.sel] ? gn.sel : 'rifle' };
   migrateMates(o, out);
+  out.acquisitions = normalizeAcquisitions(o.acquisitions, out);
   // 이야기: 본 장면(모르는 id도 그대로 — 더 새 탭이 더한 것). 처음 여는 옛 저장은 지난 장면을 모두 본 것으로 치고 지난 이야기에 열어 둔다
   const sty = o.story && typeof o.story === 'object' && Array.isArray(o.story.seen) ? o.story : null;
   const seenIds = sty ? sty.seen.filter((id, i, l) => typeof id === 'string' && id.length < 40 && l.indexOf(id) === i).slice(0, 400) : SCENES.filter((sc) => sceneReached(out, sc.when)).map((sc) => sc.id);
@@ -351,14 +354,15 @@ function fixFort(f) {
    모양만 고친다 — 꾸미기 id · 건물 id가 맞는지는 deco.js가 본다(store는 꾸미기 표를 모른다). 모르는 칸은 그대로 */
 function fixTown(t) {
   const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
-  const news = (Array.isArray(t.news) ? t.news : []).filter((x) => x && typeof x === 'object' && typeof x.k === 'string').slice(-16);
+  // BR6 sidecar normalization retains FIFO identity even after reload.
+  const news = normalizeNews({ ...t });
   const place = {};
   for (const [k, v] of Object.entries(obj(t.place) || {})) if (Array.isArray(v)) place[k] = v.filter((x) => typeof x === 'string').slice(0, 16);
   const buy = {};
   for (const [k, v] of Object.entries(obj(t.buy) || {})) { const n = clampInt(v, 0, 3); if (n) buy[k] = n; }
   const found = {};
   for (const [k, v] of Object.entries(obj(t.found) || {})) if (v) found[k] = 1;
-  const out = { ...t, news, place, buy, found, mig: Math.max(0, Math.floor(num(t.mig))), wait: Math.max(0, Math.floor(num(t.wait))), fest: Math.max(-1, Math.floor(num(t.fest, -1))), camp: Math.floor(num(t.camp, -1)) };
+  const out = { ...news, place, buy, found, mig: Math.max(0, Math.floor(num(t.mig))), wait: Math.max(0, Math.floor(num(t.wait))), fest: Math.max(-1, Math.floor(num(t.fest, -1))), camp: Math.floor(num(t.camp, -1)) };
   if (obj(t.got)) { out.got = {}; for (const k of Object.keys(t.got)) if (t.got[k]) out.got[k] = 1; } else delete out.got;
   if (t.joy != null && Number.isFinite(+t.joy)) out.joy = clampInt(t.joy, 1, 3); else delete out.joy;
   return out;
