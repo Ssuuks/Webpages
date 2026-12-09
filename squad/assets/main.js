@@ -28,6 +28,7 @@ import { healSortie, recordSettle, claimDirectRaidSettlement, raidDue } from './
 import { syncDefense, FACS, facOn, buildFac, autoDefend, hireDefend } from './defense.js';
 import { onBoot, onBegin, onFinish, onEndless, onRaid, townNews, newsLeft, newsText, labOpt, bonusCoins, tapPlaza, answerCamp } from './village.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf } from './bond.js';
+import * as BR from './br.js';
 import { sendInfo, dispatch } from './send.js';
 import { questInfo, notesInfo } from './quest.js';
 import { decoInfo, joyInfo, dawnMap, place as placeDeco, unplace as unplaceDeco, buy as buyDeco } from './deco.js';
@@ -680,38 +681,86 @@ const renderHero = () => matesView.renderHouse();
 const renderPet = () => matesView.renderRadio();
 
 /* 새로 합류한 영웅 안내(한 명씩) */
+const deferredAcquisitions = new Set();  // session-only: later/back never acknowledge ownership
 function newlyEarned() {
-  return HERO_IDS.filter((id) => ownedHero(id) && !data.seenHeroes.includes(id));
+  return BR.pendingAcquisitions(data).filter(x => !deferredAcquisitions.has(x.token)).map(x => x.id);
 }
+/* New UI writes use the existing settlement lock, never a second lock domain.
+   A callback is synchronous inside the lock; never await a screen animation here. */
+async function brWrite(fn) {
+  const transact = () => {
+    if (storageMode() === 'ok') {
+      const fresh = load();
+      if (fresh.corrupt) return {ok:false,changed:false,why:'corrupt'};
+      data = fresh; syncDefense(data); onBoot(data);
+    }
+    const result = fn(data);
+    if (result.changed) save(data);
+    return result;
+  };
+  if (storageMode() === 'ok' && navigator.locks?.request) {
+    try { return await navigator.locks.request('squad.v1:settlement', transact); }
+    catch(e) { console.error(e); return {ok:false,changed:false,why:'lock'}; }
+  }
+  return transact();
+}
+const brActions = {
+  acquisitions: () => BR.acquisitionCards(data),
+  settlements: () => BR.settlementCards(data),
+  mate: id => BR.mateDetail(data,id), life: () => BR.lifeSnapshot(data),
+  bondEpisode: (id,lv) => BR.bondEpisode(data,id,lv),
+  news: () => BR.newsAction(data), alarm: () => BR.alarmAction(data),
+  confirmAcquisition: token => brWrite(d => BR.acknowledgeAcquisition(d,token)),
+  confirmSettlement: token => brWrite(d => BR.confirmSettlement(d,token)),
+  confirmNews: token => brWrite(d => BR.acknowledgeNews(d,token)),
+  // UX supplies an existing synchronous screen opener; true only after it opened
+  // the resolved screen/target. Failure, stale token, or later keeps the FIFO.
+  moveNews: (token, open) => brWrite(d => {
+    const desc = BR.newsAction(d);
+    if (!desc || desc.token !== token || !desc.destination || typeof open !== 'function') return {ok:false,changed:false,why:'stale'};
+    let opened = false;
+    try { opened = open({...desc}) === true; } catch { /* retain news */ }
+    return BR.acknowledgeNews(d,token,{kind:'move',opened,destination:desc.destination,targetId:desc.targetId});
+  }),
+};
 const modalOpen = () => !$('scrJoin').hidden || !$('scrNotice').hidden || story.isOpen();
 let joinAfter = null;   // 결과 화면에서 띄웠을 때: 닫은 뒤 이어서 할 일
 let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어에게 한 번
 /* 마을 소식은 FIFO. 화면을 떠나더라도 확인하지 않은 소식은 큐에 남는다.
    저장 변경은 기존 엔진 townNews() 호출로만 한다. */
 let shownTownNews = null;
+let newsWritePending = false;
 function showTownNews() {
   if (mode !== 'title' || modalOpen()) return false;
-  while (newsLeft(data)) {
-    const next = data.town.news[0], text = newsText(next);
-    if (text) {
-      shownTownNews = next;
-      townView.showNews(text, newsLeft(data) - 1);
-      return true;
+  if (newsWritePending) return true;
+  const head = BR.newsHead(data);
+  if (!head) { shownTownNews = null; return false; }
+  const text = newsText(head.news);
+  if (text) {
+    shownTownNews = head.token;
+    townView.showNews(text, head.remaining);
+    return true;
+  }
+  // Unknown old news: consume only the exact head, under the same lock.
+  newsWritePending = true;
+  brActions.confirmNews(head.token).then(result => {
+    newsWritePending = false;
+    if (mode === 'title' && (result.ok || result.why === 'stale')) {
+      renderTitle(); showTownNews();
     }
-    // 알 수 없는 옛 알림은 막힌 큐를 풀기 위해 기존 소비 API로 넘긴다.
-    townNews(data, 1);
-    save(data);
-  }
-  shownTownNews = null;
-  return false;
+  });
+  return true;
 }
-function dismissTownNews() {
-  if (shownTownNews && data.town.news?.[0] === shownTownNews) {
-    townNews(data, 1);
-    save(data);
-    renderTitle();
-  }
+async function dismissTownNews() {
+  if (newsWritePending || !shownTownNews) return false;
+  const token = shownTownNews;
   shownTownNews = null;
+  newsWritePending = true;
+  const result = await brActions.confirmNews(token);
+  newsWritePending = false;
+  if (mode !== 'title') return false;
+  renderTitle();
+  if (!result.ok && result.why !== 'stale') { toast('저장을 다시 확인해 주세요'); return false; }
   return showTownNews();
 }
 function nextJoinNotice() {
@@ -767,10 +816,12 @@ function showEndgameNote() {
   return true;
 }
 function openJoin(id) {
+  const receipt = BR.pendingAcquisitions(data).find(x => x.id === id);
+  if (!receipt) return;
   const H = HEROES[id];
   const already = data.deck.lead === id;
   $('joinTake').textContent = already ? '좋아요!' : '지금 데려가기';
-  $('joinLater').hidden = already;
+  $('joinLater').hidden = false;
   const face = $('joinFace');
   face.textContent = '';
   face.appendChild(townFaceEl(id, 4));
@@ -779,15 +830,34 @@ function openJoin(id) {
   $('joinSkill').innerHTML = `<b>${H.skill.name}</b>${H.skill.text(1)}<br><small>게이지가 다 차면 화면 아래 가운데 대장 버튼${FINE ? '(또는 Space 키)' : ''}을 눌러요</small>`;
   $('scrJoin').hidden = false;
   $('scrJoin').dataset.id = id;
+  $('scrJoin').dataset.receipt = receipt.token;
   setTimeout(() => { if (!$('scrJoin').hidden) $('joinTake').focus({ preventScroll: true }); }, 30);
   sfx.join();
 }
-function closeJoin(take) {
-  const id = $('scrJoin').dataset.id;
-  $('scrJoin').hidden = true;
-  if (id && !data.seenHeroes.includes(id)) data.seenHeroes.push(id);
-  if (take && id) setLead(data, id);
-  save(data);
+async function closeJoin(take) {
+  const el = $('scrJoin');
+  if (el.hidden) return;
+  const token = el.dataset.receipt;
+  el.hidden = true;
+  // Back/later are not confirmation. Keep the pending receipt across reload.
+  if (!take) deferredAcquisitions.add(token);
+  const result = await brWrite(d => {
+    const receipt = BR.pendingAcquisitions(d).find(x => x.token === token);
+    if (!receipt) return {ok:false,changed:false,why:'stale'};
+    let changed = false;
+    // Historical seenHeroes remains the legacy three-character seen flag only.
+    if (HERO_IDS.includes(receipt.id) && !d.seenHeroes.includes(receipt.id)) {
+      d.seenHeroes.push(receipt.id); changed = true;
+    }
+    if (!take) return {ok:true,changed};
+    const ack = BR.acknowledgeAcquisition(d,token);
+    // Existing button explicitly chooses the leader; no implicit deck change.
+    if (ack.ok && ack.changed && d.deck.lead !== receipt.id) setLead(d,receipt.id);
+    return {...ack,changed:changed || ack.changed};
+  });
+  if (!result.ok && result.why !== 'stale') {
+    deferredAcquisitions.add(token); toast('저장을 다시 확인해 주세요');
+  }
   const after = joinAfter;
   joinAfter = null;
   if (after) { after(); return; }
@@ -3600,7 +3670,7 @@ function finishNow() {
   }
   // 진행으로 새 영웅이 합류했는지
   if (paid) for (const id of heroesEarned(data.maxL, totalStars(data))) if (!data.heroes.lv[id]) data.heroes.lv[id] = 1;
-  const newMates = paid ? joinByProgress(data).filter((id) => !HERO_IDS.includes(id)) : [];   // 옛 영웅 셋은 '새 대장 합류' 줄로   // 단계 3: 동료 아홉의 합류(Lv1 · 1성). 고개 길 여섯의 합류 장면은 결과 화면 뒤에 나온다(story.playAfter — 단계 2)
+  const newMates = paid ? joinByProgress(data, { runId: run?.id, cycle: cyc, L }).filter((id) => !HERO_IDS.includes(id)) : [];   // 옛 영웅 셋은 '새 대장 합류' 줄로   // 단계 3: 동료 아홉의 합류(Lv1 · 1성). 고개 길 여섯의 합류 장면은 결과 화면 뒤에 나온다(story.playAfter — 단계 2)
   if (paid) data.pets.slots = Math.max(data.pets.slots | 0, slotFloor(data));
   if (paid) syncDefense(data);   // 새 경보(L5k가 열림) · 수비대 결성 · 지나간 행렬   // 2회차 장 끝에 열리는 지원 칸(먼저 닿는 쪽 — 코인으로 산 칸은 그대로)
   const villageResult = onFinish(data, { mode: 'campaign', won, cycle: cyc, L, stars, prevStars, lead: s.hero ? s.hero.id : '', sup: petsOf(s).map((p) => p.id), paid, s });   // 마을의 하루(village.js): 함께 출격한 인연 · 단계 알림
@@ -4331,6 +4401,7 @@ fontsReady.then(() => {
 
 /* 테스트·디버그용 */
 window.__squad = {
+  br: brActions, // existing debug/verification surface; production UI shares the callbacks above
   auto: false, get state() { return s; }, set state(v) { s = v; }, get mode() { return mode; }, get data() { return data; },
   startLevel, startEndless, radius, UNLOCK, skill() { skillPressed = true; }, pick(i) { choosePick(i); },
   // 충돌 크기 보기: 시뮬레이션이 재는 모양을 그림 위에 그린다(주소에 ?hitbox=1 을 붙여도 켜진다)
