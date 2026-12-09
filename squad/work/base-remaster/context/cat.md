@@ -2,7 +2,10 @@
 
 기준: main a7e35a1c195c5692a44bfc2aac5ef4777121a51c, #148 머지 후 #144 통합 트리. BR2 문서 PR 승인 전에는 후보, 승인 후 BR3 집필 기준. 기존 lore와 제품 계약은 변경하지 않는다. 원문에 없는 내용은 집필 방향(제안)이며 새로운 세계관 사실이 아니다.
 
-## BR3 다음 집필 대상 — 쪽지 (2026-12-09)
+## #164 인수 상태 — 쪽지 집필 완료
+사용자 승인 cast/cat.md(merge 2e43c0b4, head 39175d51, 55블록)가 최신 기준. 아래 시작 지시는 이력용, 재집필 금지. #165 X-E7의 함정 해체·시설 운용 강화는 현행 아닌 후속 백로그, 별도 통합 검토까지 제품 구현/수치 변경 금지. 방울 2개 교차 검수 인수, 영차/이슬 상대 검수 및 BR4 반복 연출·공개 조건·실제 표시만 검토.
+
+## BR3 이전 집필 지시 (2026-12-09, 이력)
 #150·153·155·157·161 승인 원고와 WRITING-GUIDE 차별성 검수 읽고 쪽지 한 명만 착수. 실제 HEROES.cat 결재 서류(−·÷ 게이트 손실 20~35% 감소), 일정 당기기(CD16·dur0.5, 앞 게이트 줄 덧셈 칸/빨간 칸 포함 최대치), PETS.cat 넓게 쏘기(p6~30%, 해당 일제 사격 폭1.5배), core 실제 대상/발동/게이트 예외·방어 차이 확인. townworld board/board2/steps 등 실사용 조건. 회사말·기록 자체만으로 매력을 설명하지 않고, 사무적 유머와 독자적 취향/결점/관계성 및 운영 능력의 연결을 연구한다. 방울 소유 공동 장면 2개 검수, 영차 owner 교류는 쪽지 소유, 이슬 소유 차/메모는 추후 교차 검수. 인연4/5·camp3 need:dawn1_3 유지, tape5 이전 공동 사고 인과 금지, WIN 무손실 단정 교정. 웹 연구/능력 분석→독자 방향·핵심 사건·대사 사용자 협의→집필. 기존 '연구 반복 금지'는 공통 세계관 연구를 뜻하며 개인 매력 연구 필수.
 
 ## 인물 잠금
@@ -15,7 +18,7 @@
 - 교차 책임: newt 시간표/점검은 cat 소유(공동 책임 인과 tape5 뒤); sprite 차는 sprite 소유; penguin 메모는 penguin 소유. 와장창/안전모 총괄 검수.
 - 기존 키트/후일담/게이트: 결재 서류·일정 당기기/넓게 쏘기. FIRE_LINES 메모 덮기. bond4/5·camp3 need dawn1_3. WIN 사상자 없음 무조건 진술 금지.
 
-## 시작 프롬프트 (전체 복사 가능)
+## 이전 시작 프롬프트 (이력 보존 — 실행하지 않음)
 너는 숫자부대 돌격 BR3 쪽지 전담 작가다. GitHub Ssuuks/Webpages에서 BR2 공통 정본 PR의 사용자 머지를 확인하고 동일 승인 SHA의 AGENTS.md, squad/work/BASE-REMASTER.md, squad/work/base-remaster/{CANON,TIMELINE,RELATIONSHIPS,WRITING-GUIDE}.md 및 context/cat.md를 읽어라. 최신 main이 해당 승인본을 포함하는지도 확인하라. squad/lore/CHARACTERS.md의 쪽지 항목, SCENARIO, WORLD, STORY와 assets/story.js의 join_cat, MATE_LINES, BOND_LINES, PLAZA_LINES, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES, FIRE_LINES 및 roster/mates/bond/chronicle의 해당 계약을 확인하고 집필한다. 승인본과 현재 main의 차이가 핵심 설정에 영향을 주면 총괄에게 기록하라.
 
 담당: 쪽지(cat), 32세, 운영, 본사 기획팀 대리. 합류 L23 클리어(maxL>23). 깍듯한 해요체/하십시오체, 회사말·메모, 일정/결재/기록. 은근한 웃음. 시키는 대로 허위 경위서 '사상자 없음' 타이핑(그늘 한 줄). 원래대로 강박→사실 기록/스스로 쉬기. dawn1_3(1/30) 뒤 타이핑 고백; deulkkak 전 운영 무전 정체 금지; tape5 전 점검 인과 확정 금지. 본사 사무실에서 마감/서류 정리 반복, 실제 출격으로 현실 복귀; 스스로 마을 기록 맡기로. 명부/게시판 메모. 실제 연구소 전제 금지. newt 시간표/점검은 cat 소유(공동 책임 인과 tape5 뒤); sprite 차는 sprite 소유; penguin 메모는 penguin 소유. 와장창/안전모 총괄 검수. 결재 서류·일정 당기기/넓게 쏘기. FIRE_LINES 메모 덮기. bond4/5·camp3 need dawn1_3. WIN 사상자 없음 무조건 진술 금지.
