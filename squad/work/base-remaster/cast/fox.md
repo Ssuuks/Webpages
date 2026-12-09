@@ -1,0 +1,1383 @@
+# BR3 모루(fox) 독립 시나리오 원고
+
+- 기준 main: 36f1856256ac870f1f2333cd7e195fbd8edd12ca (#149·#150·#152 머지 확인, 제품 v2.100.1).
+- 사용자 2026-12-09 방향 승인 후 집필한 검토 원고. 제품 코드, 정본, 저장, 보상·성·별·인연·경제·전투·버전 변경 없음.
+- 출처: AGENTS, BASE-REMASTER, CANON/TIMELINE/RELATIONSHIPS/WRITING-GUIDE, context/fox, 승인 cast/mungchi; CHARACTERS §5.2/§8, SCENARIO §3, WORLD R2/R10, STORY; story.js, roster.js, core.js, mates.js, store.js, bond.js, chronicle.js, storyview.js, main.js, townworld.js.
+- 아래 신규 생활 사건/소품/대사/guard는 집필 후보이고 현재 구현된 기능이 아니다. 핵심 세계관, 타인의 과거·속마음 및 메인 사건은 총괄 소유.
+
+## A. 인물·연기·전투 정체성
+
+35세 성인 여성, 공격형, 전직 권투 선수·고개 휴게소 주인. 짧은 모래빛 머리, 이마 붕대, 빨간 글러브, 소매 걷은 앞치마의 기존 외형 보존. 7년간 가족을 기다리는 사람들에게 무료 국밥 제공. 마지막 경기에서는 스스로 수건을 던졌으며 그 이유는 두려움이었다(기존 인연4/캠프3에서만 공개). 새 부상·가족 비극·선수 전적 추가 금지. 지휘관의 신규 발화 및 연애/성적 농담 금지.
+
+**강한 자신을 좋아하고 그 힘을 동료에게 쓰는 누님.** 평소 무뚝뚝하고 느긋한 해요체, 긴급/전투 때 짧은 반말과 단호한 지시. 얼굴보다 턱과 어깨를 살피는 습관. 의외로 승부욕과 장난기가 있고, 작은 곰 인형을 좋아한다(사용자 승인 방향의 신규 생활 취향; 인형은 단일 연출 소품, 재화·시설 아님). 취향을 부끄러워하거나 근육을 개그 대상으로 삼지 않는다. 강적 앞에서 입꼬리가 올라가고, 좋은 기술을 보면 동료에게 감탄한다. 말로 위로하기보다 옆에 앉고, 지휘관에게도 장난을 걸고, 보리의 전문성 앞에서는 순순히 따른다. 나비의 원거리 재주를 인정한다. 영차와의 힘겨루기/휴식은 영차 소유라 여기서 별도 장면 작성하지 않는다.
+
+성장: 필요한 사람을 돕는 동료 → 함께 놀 수 있는 친구 → 전문성과 취향을 나누는 관계 → 과거 두려움을 인정 → 끝까지 해야 한다는 강박에서 벗어나 내일 다시 도전할 여유, 함께 있고 싶어서 시간을 보내는 우정. 뭉치의 죄책감/자기희생 구조를 반복하지 않는다. 핵심 인물보다 가벼운 그늘 유지. 전투에서 호쾌하지만 전투광·무모한 돌진·피해 무시는 아니다.
+
+참고 방향(사용자 검토 완료): 니카이도의 생활력과 우정, 노이의 강함과 친근함, 미르코의 전투 자신감, 마키의 갭 모에, 발사의 성숙한 판단력. 기존 IP 대사/외형/관계/장면 복제 없이 독자 캐릭터로 집필.
+
+| 실제 능력 (roster.js 118~126, 252~256 / core.js) | 서사 및 UX 연기 후보 |
+|---|---|
+| 원투: 앞 8m 총알 피해 ×1.3~1.5(Lv1~5 기본) | 거리와 빈틈을 읽는 전직 선수. 주먹 자체의 추가 타격이라고 설명하지 않음. |
+| 카운터: 기본 CD15초·3초, 접촉 좀비 3.5m 간격 밀침·1.2초 정지, 범위 내 보스 0.8초 비틀 | 가드 자세→접촉 받아치기→짧은 묵직한 충격. 독침/방어선 breach 등 예외(core 4422); 무적·전역 보호·실제 전원 생환 주장 금지. 보스 비틀은 시전 시 실제 범위 확인. |
+| 지원 크리티컬: 지원 Lv1~10 기준 2~10% 확률 총알 2배, 보스 포함 | 동료에게 빈틈을 짚는 기술. 나비와 상호 전문성 인정; 신규 전용 시너지/수치 없음. |
+| 기존 station train1/yard/lodgeBench (townworld.js 298) | 훈련·장난·휴식. 실제 사용 가능 station과 소유/현장/경보 가드; 신규 훈련 경제 없음. |
+
+제품 안 새 전투 글 금지. 출격/보스 카드·결과·기존 스킬 컷인/표정 후보만. 카운터 시전과 실제 접촉 효과를 구별하고 보스 격노·승리 여부를 임의 생성하지 않는다. 기존 5성/호출/인연의 독립 조건 때문에 수건 고백을 조기에 드러내는 star5/승리 문구를 교정한다.
+
+## B. 계약 및 편집 기준
+
+- L3 클리어(maxL>3) → joinByProgress Lv1/1성 지급, join_fox when.join 기존 결과 뒤 큐. 발견/정착/획득 확인은 연출 후보, 소유를 지연하거나 보상을 다시 지급하지 않는다. 첫 L1 즉시 출격 및 다른 SCENES 순서 불변.
+- 인연 [0,10,30,60,100], BOND_LINES.fox 기존 5개에는 need/mate 없음; 공개는 인연4/캠프3의 기존 경로를 유지. 인연4 앞서 캠프3을 읽어도 자연스러워야 한다. join seen을 새 단계 게이트로 추가하지 않는다(기존 알림이 먼저 나오는 상황은 compact로 안전 처리). 1~5 확장/compact/원문 중 단일 표시; s는 공개 단계, p 점수, q 모닥불 인덱스, t 광장 날짜. 새 보상·스킵/읽기 의무 없음.
+- 모닥불 기존 q 순서/질문/답 선택 텍스트/ big=0 및 점수 5/3 유지. maxL>10 또는 1회차 완료, 5회 출격 주기. 광장 maxL>2 또는 1회차 완료, 기존 방문·탭 1일 1회 보상. 기존 PAIR_LINES 첫 매치·양쪽 덱 및 s>=3; 신규 생활 교류는 별도 후보.
+- 모든 신규 다인 생활 장면은 상대 소유 및 실제 현장 가능(파견 등 부재 시 생략), 안전 station, 비경보. 기존 결과 대사는 기존 실제 참여 조건. 보리/나비 교차 검수는 아직 미승인. 영차 owner에 교차 요청만.
+- ending2 이후 신규 공개 시 회상형 또는 현재 상태 대체 사용; 과거 재생은 당시 장면으로 읽기 전용. 두 엔딩/41명 배웅/불꽃 선택 로직 보존. 실명·하루·사고 진실 선공개 없음.
+- 지문은 신규 소품 존재를 확정하는 런타임 사실이 아니라 연출 후보. 아래 YAML 각 블록은 집필 manifest용, 제품 JSON 아님. estimatedReadingSeconds는 예상치이며 자동 진행 시간 아님.
+
+## C. 장면 원고 (52개)
+
+### br_fox_discover
+
+```yaml
+sceneID: "br_fox_discover"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 L3 카드 전 컷인 요청"
+event: "before_existing_L3_sortie"
+condition: "1회차 L3 최초 카드 진입 AND maxL=3 AND NOT joined(fox); 기존 전투 즉시 진행 가능"
+requiredJoins: []
+requiredSeen: []
+cycleLStars: "1회차 L3 클리어 전"
+location: "모래 고개 무너진 휴게소 문 밖"
+cast: ["fox","cmd"]
+purpose: "닫힌 문 너머에서도 침착하게 상황을 살피는 모루 발견"
+conflictActionDecision: ["문이 막힘","밖의 위험을 먼저 확인하도록 요청","안에서 기다림"]
+lines: [{"who":"narr","text":"무너진 휴게소의 닫힌 문 안쪽에서 두드리는 소리가 들린다."},{"who":"fox","text":"거기 사람 있어요? 여기 문이 안 열려요."},{"who":"fox","text":"안에서 밀어 봤는데 꼼짝도 안 하네요."},{"who":"narr","text":"모루가 문에서 한 걸음 물러난다."},{"who":"fox","text":"밖에 위험한 게 있으면 먼저 처리해요. 나는 여기서 기다릴게요."}]
+cue: "닫힌 문·목소리; 기존 L3 전투로 바로 전환"
+estimatedReadingSeconds: 13
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "발견 누락/복구/이미 보유 시 생략; join_fox 자체 완결. 별도 전투·구조 목표·시간 제한·보상 없음. 카드 전 컷인 미구현이면 합류 장면만."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js SCENES.join_fox 152~155","BASE-REMASTER.md §2","chronicle.js dueScenes"]
+```
+
+### join_fox
+
+```yaml
+sceneID: "join_fox"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "기존 SCENES.join_fox when.join fox 유지; 기존 결과 뒤 큐"
+event: "after_existing_join"
+condition: "joined(fox) AND NOT seen(join_fox) AND 기존 after 큐"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "무너진 휴게소"
+cast: ["fox","cmd"]
+purpose: "구조 뒤 환대와 자발적 동행"
+conflictActionDecision: ["문을 열어 줌","식사를 권하고 부대의 목적 확인","자기 전문성을 보태기로 결정"]
+lines: [{"who":"narr","text":"무너진 휴게소의 문이 열린다. 솥에서 국밥 냄새가 난다."},{"who":"fox","text":"…문 열어 줘서 고마워요. 배고프죠? 일단 먹고 얘기해요."},{"who":"fox","text":"여기서 가족 기다리는 사람들한테 밥을 줬어요. 벌써 7년 됐네요."},{"who":"narr","text":"모루가 그릇을 내려놓고 지휘관의 장비를 살핀다."},{"who":"fox","text":"다른 사람들도 구하러 다니는 거예요?"},{"who":"narr","text":"지휘관이 고개를 끄덕인다."},{"who":"fox","text":"그럼 나도 갈게요. 밥은 해 줄 수 있고, 싸우는 것도 자신 있으니까."}]
+cue: "기존 정산 뒤 문 열림 지문; 획득 카드는 별도 실제 소유 Lv1/1성·공격/원투/카운터/크리티컬"
+estimatedReadingSeconds: 22
+skipReplay: "기존 scene seen 시작 시 기록/스킵/지난 이야기 유지; 지급은 joinByProgress, 카드 확인 별도; 대장 교체 명시 선택만"
+variants: "발견을 건너뛰어도 첫 두 줄로 상황 완결. 늦은 재생은 당시 회상. 구형 보유자는 신규 지급/강제 카드 없음. 후속 경보 동시 발생 시 기존 SCENES 큐 순서 유지."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js 152~155","roster.js MATES/matesEarned","mates.js joinByProgress","chronicle.js dueScenes","main.js 3603"]
+originalLine: "무너진 휴게소. 솥에서 국밥 냄새가 난다. / …문 열어 줘서 고마워요. 배고프죠? 일단 먹고 얘기해요."
+```
+
+### br_fox_settle
+
+```yaml
+sceneID: "br_fox_settle"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 정착 큐 요청; 현재 없음"
+event: "first_town_return_after_join"
+condition: "joined(fox) AND seen(join_fox) AND town_open AND 신규 정착 큐 eligible AND 현장 가능·비경보"
+requiredJoins: ["fox"]
+requiredSeen: ["join_fox"]
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "광장 또는 열린 숙소 벤치 곁"
+cast: ["fox","cmd"]
+purpose: "의자 하나 더 — 자신의 생활 자리도 갖는 사람"
+conflictActionDecision: ["흔들리는 의자","고쳐서 지휘관에게 앉아 보게 함","자신의 자리도 마련하기로 함"]
+lines: [{"who":"narr","text":"모루가 흔들리는 의자 다리 밑에 나무 조각을 끼운다."},{"who":"fox","text":"여기 앉아 봐요. 이제 안 흔들릴 거예요."},{"who":"narr","text":"지휘관이 앉는다. 모루가 의자 다리를 한 번 더 확인한다."},{"who":"fox","text":"됐네. 하나 더 만들어야겠어요."},{"who":"fox","text":"나도 앉아야 하잖아요."}]
+cue: "의자 확인; 신규 건물·꾸미기 지급 없음"
+estimatedReadingSeconds: 13
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "숙소 잠김이면 캠프 안전 지점; 의자 연출 불가 시 생략. 기존 보유/늦은 해금은 강제 정착 재생 금지. 인연1이 먼저 표시되어도 각각 독립."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["context/fox.md","WRITING-GUIDE.md"]
+```
+
+### br_fox_bond_01 — 두 손 써도 돼요
+
+```yaml
+sceneID: "br_fox_bond_01"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "BOND_LINES.fox[0]; 기존 단계·need/mate 없음 유지; 확장 선택 열람은 BR4/5 요청"
+event: "bond_stage_news"
+condition: "joined(fox) AND syncBond next=1 AND p>=0; 확장 현장 컷은 안전·현장 가능시에만"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "캠프의 안전한 휴식/연습 자리"
+cast: ["fox","cmd"]
+purpose: "근력·장난기·지휘관과 대등한 놀이"
+conflictActionDecision: ["팔씨름 제안","두 손도 허용","승부보다 함께 노는 재미"]
+lines: [{"who":"narr","text":"모루가 탁자에 팔꿈치를 올리고 빈자리를 가리킨다."},{"who":"fox","text":"팔씨름 할래요? 두 손 써도 돼요."},{"who":"narr","text":"지휘관이 두 손으로 모루의 손을 잡고 힘을 준다. 모루의 팔은 거의 움직이지 않는다."},{"who":"fox","text":"잠깐, 벌써 시작한 거예요?"},{"who":"narr","text":"지휘관이 손을 놓고 모루를 노려본다. 모루가 웃음을 터뜨린다."},{"who":"fox","text":"하하! 알았어요. 다음 판은 힘 좀 빼 줄게요."}]
+cue: "평소 무표정에서 크게 웃음; 팔씨름 결과는 서사 지문뿐"
+estimatedReadingSeconds: 16
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "기존 p/s/q/t·보상·알림 FIFO 불변. 기존 알림은 지연하지 않고 compact 가능; 확장/compact/원문 하나만. 앞 장면 열람 불필요. 소품/현장 불가면 compact. ending2 이후 신규 공개: 팔씨름은 언제든 환영이에요. 두 손 써도 돼요. …지난번 결과랑은 상관없어요. (과거 재생은 당시 장면). "
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js BOND_LINES.fox 467~473","bond.js BOND/lineOpen/syncBond","TIMELINE.md fox","WRITING-GUIDE.md 인연 확장형"]
+title: "두 손 써도 돼요"
+compactFallback: [{"who":"fox","text":"팔씨름 할래요? 두 손 써도 돼요. …벌써 시작한 거예요? 하하!"}]
+originalLine: "지휘관, 밥은 먹었어요? …안 먹은 얼굴이네. 앉아요."
+```
+
+### br_fox_bond_02 — 내 거예요
+
+```yaml
+sceneID: "br_fox_bond_02"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "BOND_LINES.fox[1]; 기존 단계·need/mate 없음 유지; 확장 선택 열람은 BR4/5 요청"
+event: "bond_stage_news"
+condition: "joined(fox) AND syncBond next=2 AND p>=10; 확장 현장 컷은 안전·현장 가능시에만"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "광장 또는 열린 숙소 휴식 자리"
+cast: ["fox","cmd"]
+purpose: "귀여운 취향을 숨기지 않는 갭 모에"
+conflictActionDecision: ["인형의 솔기가 터짐","직접 수선하다 지휘관에게 들킴","자신의 취향을 당당히 인정하고 함께 고름"]
+lines: [{"who":"narr","text":"모루가 작은 곰 인형의 터진 솔기를 꿰매고 있다. 지휘관이 발걸음을 멈춘다."},{"who":"fox","text":"…왜요?"},{"who":"narr","text":"지휘관이 인형을 가리킨다."},{"who":"fox","text":"내 거예요. 귀엽잖아요."},{"who":"narr","text":"모루가 마무리한 실을 자르고 인형을 세워 보인다. 귀가 한쪽으로 기울었다."},{"who":"fox","text":"귀가 좀 삐뚤어졌네. …이것도 귀엽죠?"}]
+cue: "인형 소품; 당당한 표정에서 작게 웃음"
+estimatedReadingSeconds: 16
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "기존 p/s/q/t·보상·알림 FIFO 불변. 기존 알림은 지연하지 않고 compact 가능; 확장/compact/원문 하나만. 앞 장면 열람 불필요. 소품/현장 불가면 compact. ending2 이후 신규 공개: 이 인형 내 거예요. 귀가 삐뚤어진 게 오히려 귀엽죠? (과거 재생은 당시 장면). "
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js BOND_LINES.fox 467~473","bond.js BOND/lineOpen/syncBond","TIMELINE.md fox","WRITING-GUIDE.md 인연 확장형"]
+title: "내 거예요"
+compactFallback: [{"who":"fox","text":"이 인형 내 거예요. 귀가 좀 삐뚤어졌는데, 이것도 귀엽죠?"}]
+originalLine: "휴게소 솥 다시 걸었어요. 같이 국 끓여요. 간은 지휘관이 봐요."
+```
+
+### br_fox_bond_03 — 좋은 눈을 가졌네요
+
+```yaml
+sceneID: "br_fox_bond_03"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "BOND_LINES.fox[2]; 기존 단계·need/mate 없음 유지; 확장 선택 열람은 BR4/5 요청"
+event: "bond_stage_news"
+condition: "joined(fox) AND syncBond next=3 AND p>=30; 확장 현장 컷은 안전·현장 가능시에만"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "캠프의 안전한 휴식/연습 자리"
+cast: ["fox","cmd"]
+purpose: "원투·크리티컬의 거리 감각과 관찰력; 동료의 기술을 인정"
+conflictActionDecision: ["지휘관의 연습 타격을 읽음","어깨 움직임을 설명","지휘관이 자세를 고쳐 한 번 성공"]
+lines: [{"who":"narr","text":"모루가 글러브를 끼고 지휘관의 가벼운 연습 타격을 받아 낸다."},{"who":"fox","text":"어깨가 먼저 움직여요. 그래서 어디로 칠지 다 보여요."},{"who":"fox","text":"힘 빼고, 이번엔 내 손이 움직이는 쪽을 봐요."},{"who":"narr","text":"모루가 글러브를 내밀자 지휘관이 빈쪽을 짚는다."},{"who":"fox","text":"오. 방금 좋았어요."},{"who":"fox","text":"덩치 큰 놈도 빈틈은 있어요. 잘 보고, 그때 치는 거예요."},{"who":"fox","text":"좋은 눈을 가졌네요, 지휘관."}]
+cue: "훈련용 가벼운 터치, 피해·수치 없음"
+estimatedReadingSeconds: 21
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "기존 p/s/q/t·보상·알림 FIFO 불변. 기존 알림은 지연하지 않고 compact 가능; 확장/compact/원문 하나만. 앞 장면 열람 불필요. 소품/현장 불가면 compact. ending2 이후 신규 공개: 덩치 큰 놈도 빈틈은 있어요. 훈련할 때 지휘관 눈이 참 좋더라고요. (과거 재생은 당시 장면). "
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js BOND_LINES.fox 467~473","bond.js BOND/lineOpen/syncBond","TIMELINE.md fox","WRITING-GUIDE.md 인연 확장형"]
+title: "좋은 눈을 가졌네요"
+compactFallback: [{"who":"fox","text":"덩치 큰 놈도 빈틈은 있어요. 잘 보고, 그때 치는 거예요. 지휘관도 감이 좋네요."}]
+originalLine: "트럭에서 보니까 지휘관 어깨가 굳었어요. 주먹 쥘 때 숨 쉬어요."
+```
+
+### br_fox_bond_04 — 마지막 경기
+
+```yaml
+sceneID: "br_fox_bond_04"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "BOND_LINES.fox[3]; 기존 단계·need/mate 없음 유지; 확장 선택 열람은 BR4/5 요청"
+event: "bond_stage_news"
+condition: "joined(fox) AND syncBond next=4 AND p>=60; 확장 현장 컷은 안전·현장 가능시에만"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "캠프의 안전한 휴식/연습 자리"
+cast: ["fox","cmd"]
+purpose: "강자에게도 있었던 두려움; 기존 경기 그늘 한 줄만 확장"
+conflictActionDecision: ["글러브 손질","스스로 수건을 던진 기억을 말함","현재도 모든 답을 알지는 못함을 인정"]
+lines: [{"who":"narr","text":"모루가 글러브의 끈을 풀어 손질한다."},{"who":"fox","text":"나 선수 때 꽤 잘했어요. 상대 움직임 읽는 건 자신 있었고."},{"who":"fox","text":"근데 마지막 경기에서는 내가 먼저 수건을 던졌어요."},{"who":"fox","text":"질 것 같아서가 아니라, 무서워서."},{"who":"narr","text":"모루가 글러브를 내려놓는다."},{"who":"fox","text":"그 뒤로는 뭐든 쉽게 포기하기 싫더라고요."},{"who":"fox","text":"…나도 겁날 때가 있어요. 좀 의외죠?"}]
+cue: "글러브 내려놓기; 담담하게, 눈물·새 비극 없음"
+estimatedReadingSeconds: 21
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "기존 p/s/q/t·보상·알림 FIFO 불변. 기존 알림은 지연하지 않고 compact 가능; 확장/compact/원문 하나만. 앞 장면 열람 불필요. 소품/현장 불가면 compact. ending2 이후 신규 공개: 마지막 경기에서 내가 수건을 던졌어요. 무서웠거든요. 한동안은 그게 마음에 걸렸어요. (과거 재생은 당시 장면). 기존 캠프3 선행 가능: 처음 말한다는 표현 없음; join_fox 연출 미열람에도 인연4 알림 단계 유지, 경기 공개용 기존 경로 외 금지."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js BOND_LINES.fox 467~473","bond.js BOND/lineOpen/syncBond","TIMELINE.md fox","WRITING-GUIDE.md 인연 확장형"]
+title: "마지막 경기"
+compactFallback: [{"who":"fox","text":"마지막 경기, 수건은 내가 던졌어요. 질 것 같아서가 아니라 무서워서. 그 뒤로는 쉽게 포기하기 싫었어요."}]
+originalLine: "마지막 경기, 수건은 내가 던졌어요. 질 것 같아서가 아니라 무서워서. …처음 말해요."
+```
+
+### br_fox_bond_05 — 오늘은 나랑 놀아요
+
+```yaml
+sceneID: "br_fox_bond_05"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "BOND_LINES.fox[4]; 기존 단계·need/mate 없음 유지; 확장 선택 열람은 BR4/5 요청"
+event: "bond_stage_news"
+condition: "joined(fox) AND syncBond next=5 AND p>=100; 확장 현장 컷은 안전·현장 가능시에만"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "캠프의 안전한 휴식/연습 자리"
+cast: ["fox","cmd"]
+purpose: "그만두는 것이 끝이 아니라는 여유; 필요한 관계에서 함께 있고 싶은 우정"
+conflictActionDecision: ["대련 뒤 지휘관이 손을 내림","모루가 먼저 훈련 종료","다음 훈련을 남겨 두고 함께 놀자고 제안"]
+lines: [{"who":"narr","text":"가벼운 대련을 마친 지휘관이 숨을 고르며 손을 내린다."},{"who":"fox","text":"오늘은 여기까지 할까요?"},{"who":"narr","text":"모루가 글러브를 벗는다."},{"who":"fox","text":"예전에는 뭐든 끝까지 해야 직성이 풀렸거든요."},{"who":"fox","text":"요즘은 내일 다시 하면 된다는 생각이 들어요."},{"who":"narr","text":"모루가 지휘관을 향해 웃는다."},{"who":"fox","text":"자, 훈련 끝. 이제 나랑 놀러 가요."}]
+cue: "먼저 글러브 벗고 활짝 웃음; 강제 이동 없음"
+estimatedReadingSeconds: 20
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "기존 p/s/q/t·보상·알림 FIFO 불변. 기존 알림은 지연하지 않고 compact 가능; 확장/compact/원문 하나만. 앞 장면 열람 불필요. 소품/현장 불가면 compact. ending2 이후 신규 공개: 예전엔 끝까지 해야 직성이 풀렸는데, 이제 내일도 있잖아요. 오늘은 나랑 좀 놀아요. (과거 재생은 당시 장면). "
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js BOND_LINES.fox 467~473","bond.js BOND/lineOpen/syncBond","TIMELINE.md fox","WRITING-GUIDE.md 인연 확장형"]
+title: "오늘은 나랑 놀아요"
+compactFallback: [{"who":"fox","text":"오늘은 여기까지. 내일 다시 하면 되잖아요. 자, 훈련 끝. 이제 나랑 놀러 가요."}]
+originalLine: "끝까지 코너에 서 줄게요. 지휘관이 수건 찾으면 내가 숨길 거예요."
+```
+
+### br_fox_camp_01
+
+```yaml
+sceneID: "br_fox_camp_01"
+owner: "fox"
+status: "preserve"
+runtimeMapping: "CAMP_LINES.fox[0], q=0, big=0; 기존 답 두 개/순서/점수 유지"
+event: "camp_answer"
+condition: "joined(fox) AND campInfo.due AND id=fox AND q=0; campOpen 및 출격5회 주기"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 모닥불 화면"
+cast: ["fox","cmd"]
+purpose: "식사 취향 기억"
+conflictActionDecision: ["기존 질문","기존 두 선택지 중 하나","각 답에 맞는 응답"]
+lines: [{"who":"fox","text":"지휘관, 국밥에 깍두기 국물 넣어요, 안 넣어요?"}]
+cue: "기존 선택 UI 그대로"
+estimatedReadingSeconds: 8
+skipReplay: "현행 answerCamp 한 번만 q 증가·기존 3/5점; 추가 지급/강제 답변 없음; 재생하면 읽기 전용"
+variants: "ending2 이후도 회상으로 성립; 인연4 미열람 가능. 모닥불 질문 재배열 금지. 기존 질문·답 선택 문구 보존."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js CAMP_LINES.fox 650~654","bond.js campOpen/campWho/campInfo/answerCamp"]
+choices: [{"choice":"넣어","reply":"…알았어요. 다음부터 지휘관 그릇엔 미리 넣어 둘게요.","big":true,"gain":5},{"choice":"안 넣어","reply":"깔끔하네. 그럼 깍두기는 따로 많이.","big":false,"gain":3}]
+originalLine: ["…알았어요. 다음부터 지휘관 그릇엔 미리 넣어 둘게요.","깔끔하네. 그럼 깍두기는 따로 많이."]
+```
+
+### br_fox_camp_02
+
+```yaml
+sceneID: "br_fox_camp_02"
+owner: "fox"
+status: "correction"
+runtimeMapping: "CAMP_LINES.fox[1], q=1, big=0; 기존 답 두 개/순서/점수 유지"
+event: "camp_answer"
+condition: "joined(fox) AND campInfo.due AND id=fox AND q=1; campOpen 및 출격5회 주기"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 모닥불 화면"
+cast: ["fox","cmd"]
+purpose: "선택을 존중하는 지도"
+conflictActionDecision: ["기존 질문","기존 두 선택지 중 하나","각 답에 맞는 응답"]
+lines: [{"who":"fox","text":"주먹 쥐는 법 알려 줄까요? 엄지는 밖으로."}]
+cue: "기존 선택 UI 그대로"
+estimatedReadingSeconds: 8
+skipReplay: "현행 answerCamp 한 번만 q 증가·기존 3/5점; 추가 지급/강제 답변 없음; 재생하면 읽기 전용"
+variants: "ending2 이후도 회상으로 성립; 인연4 미열람 가능. 모닥불 질문 재배열 금지. 기존 질문·답 선택 문구 보존."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js CAMP_LINES.fox 650~654","bond.js campOpen/campWho/campInfo/answerCamp"]
+choices: [{"choice":"가르쳐 줘","reply":"좋아요. 힘은 빼고, 엄지만 밖으로. …그렇지. 잘하네요.","big":true,"gain":5},{"choice":"난 괜찮아","reply":"그래요. 나중에 배우고 싶어지면 말해요.","big":false,"gain":3}]
+originalLine: ["좋아요. 세게 쥐는 게 아니라 단단하게. …그렇지.","그래요. 지휘관 주먹은 내가 대신 쥘게요."]
+```
+
+### br_fox_camp_03
+
+```yaml
+sceneID: "br_fox_camp_03"
+owner: "fox"
+status: "correction"
+runtimeMapping: "CAMP_LINES.fox[2], q=2, big=0; 기존 답 두 개/순서/점수 유지"
+event: "camp_answer"
+condition: "joined(fox) AND campInfo.due AND id=fox AND q=2; campOpen 및 출격5회 주기"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 모닥불 화면"
+cast: ["fox","cmd"]
+purpose: "마지막 경기 그늘의 기존 공개 경로"
+conflictActionDecision: ["기존 질문","기존 두 선택지 중 하나","각 답에 맞는 응답"]
+lines: [{"who":"fox","text":"지휘관, 수건 던지고 싶었던 적 있어요?"}]
+cue: "기존 선택 UI 그대로"
+estimatedReadingSeconds: 8
+skipReplay: "현행 answerCamp 한 번만 q 증가·기존 3/5점; 추가 지급/강제 답변 없음; 재생하면 읽기 전용"
+variants: "ending2 이후도 회상으로 성립; 인연4 미열람 가능. 모닥불 질문 재배열 금지. 기존 질문·답 선택 문구 보존."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js CAMP_LINES.fox 650~654","bond.js campOpen/campWho/campInfo/answerCamp"]
+choices: [{"choice":"있어. 안 던졌어","reply":"…그랬군요. 나도 겁나서 그만둔 경기가 있어요. 다음에도 힘들면 말해요.","big":true,"gain":5},{"choice":"없어","reply":"부럽네. 나는 마지막 경기에서 그랬어요. 그래도 지금은 이렇게 같이 있네요.","big":false,"gain":3}]
+originalLine: ["…나도 이번엔 안 던질게.","부럽네. 그럼 옆에서 보고 배울게요."]
+```
+
+### br_fox_daily_01
+
+```yaml
+sceneID: "br_fox_daily_01"
+owner: "fox"
+status: "preserve"
+runtimeMapping: "PLAZA_LINES.fox[0]"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"고개 너머에서 온 사람들, 다 배고픈 얼굴이었어요. 국 두 솥 끓였어요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+originalLine: "고개 너머에서 온 사람들, 다 배고픈 얼굴이었어요. 국 두 솥 끓였어요."
+```
+
+### br_fox_daily_02
+
+```yaml
+sceneID: "br_fox_daily_02"
+owner: "fox"
+status: "preserve"
+runtimeMapping: "PLAZA_LINES.fox[1]"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보 AND 실제 벤치 있음"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"광장 벤치 고쳤어요. 앉아 봐요. …안 부서지죠?"}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+originalLine: "광장 벤치 고쳤어요. 앉아 봐요. …안 부서지죠?"
+```
+
+### br_fox_daily_03
+
+```yaml
+sceneID: "br_fox_daily_03"
+owner: "fox"
+status: "correction"
+runtimeMapping: "PLAZA_LINES.fox[2]"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보 AND joined(nabi)"
+requiredJoins: ["fox","nabi"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"나비 씨랑 있으면 조용해서 좋아요. 굳이 무슨 말을 안 해도 되고."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+originalLine: "나비 씨가 또 밥 먹다 잠들었어요. 깨우지 마요, 다 먹은 거 같으니까."
+```
+
+### br_fox_daily_04
+
+```yaml
+sceneID: "br_fox_daily_04"
+owner: "fox"
+status: "correction"
+runtimeMapping: "PLAZA_LINES.fox[3]"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보 AND joined(bori)"
+requiredJoins: ["fox","bori"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"보리 선생님한테는 못 이겨요. 안 된다면 진짜 안 되는 거니까."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+originalLine: "보리 선생님이 살찐대요. 그래서 반찬을 늘렸어요. 밥은 그대로."
+```
+
+### br_fox_daily_05
+
+```yaml
+sceneID: "br_fox_daily_05"
+owner: "fox"
+status: "preserve"
+runtimeMapping: "townworld.js fox.lines[0]"
+event: "ambient_station"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보 AND train1 사용 가능"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"준비운동부터 해요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+originalLine: "준비운동부터 해요."
+```
+
+### br_fox_daily_06
+
+```yaml
+sceneID: "br_fox_daily_06"
+owner: "fox"
+status: "preserve"
+runtimeMapping: "townworld.js fox.lines[1]"
+event: "ambient_station"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"끝나면 따뜻한 거 먹고 가요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+originalLine: "끝나면 따뜻한 거 먹고 가요."
+```
+
+### br_fox_daily_07
+
+```yaml
+sceneID: "br_fox_daily_07"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보 AND 실제 짐 소품·상대"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"무거워요? 이리 줘 봐요. …이게 무겁다고요?"}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_daily_08
+
+```yaml
+sceneID: "br_fox_daily_08"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"지휘관, 내기할래요? 이번엔 힘 쓰는 거 말고."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_daily_09
+
+```yaml
+sceneID: "br_fox_daily_09"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"저쪽 그늘 좋아요. 자리 있으면 같이 앉아요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_daily_10
+
+```yaml
+sceneID: "br_fox_daily_10"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 개인 취향/갭 모에"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"작은 곰 인형 봤어요? 내가 어디다 뒀더라."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_daily_11
+
+```yaml
+sceneID: "br_fox_daily_11"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 개인 취향/갭 모에"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"바느질은 어렵네요. 실이 자꾸 손가락에 엉켜요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_daily_12
+
+```yaml
+sceneID: "br_fox_daily_12"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보 AND 실제 칭찬 동작/맥락"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 개인 취향/갭 모에"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"예쁘다고요? …그렇게까지 말 안 해도 되는데."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_daily_13
+
+```yaml
+sceneID: "br_fox_daily_13"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보 AND 실제 연출 내기 패배"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"오늘은 내가 졌어요. …내일 다시 하죠."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_daily_14
+
+```yaml
+sceneID: "br_fox_daily_14"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"밥 먹고 바로 뛰지 마요. 그건 나도 싫어요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_daily_15
+
+```yaml
+sceneID: "br_fox_daily_15"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보 AND 실제 의자 있음"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"아, 이 의자 좋네. 딱 내 크기예요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_daily_16
+
+```yaml
+sceneID: "br_fox_daily_16"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"뭐 해요? 재밌어 보이는데 나도 끼워 줘요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_daily_17
+
+```yaml
+sceneID: "br_fox_daily_17"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"팔은 튼튼한데 매듭은 영 안 되네요. 이거 좀 봐 줄래요?"}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_daily_18
+
+```yaml
+sceneID: "br_fox_daily_18"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
+event: "plaza_or_optional_ambient"
+condition: "joined(fox) AND 실제 방문/현장 가능·비경보 AND 실제 지휘관 웃음 연출"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "짧은 생활 반응 — 성격·일상/친근함"
+conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
+lines: [{"who":"fox","text":"지휘관은 웃을 때가 낫네요. 어깨도 덜 올라가고."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "일상 한 줄; 기존 광장 tap 1일 1회/점수 보존. 해당 맥락·소품이 없으면 표시하지 않음; 인형은 연출 소품. ambient 독립 보상 없음."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js plazaInfo/tapPlaza"]
+```
+
+### br_fox_pair_bori_01
+
+```yaml
+sceneID: "br_fox_pair_bori_01"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "기존 PAIR_LINES[1] 교정 후보; compactFallback 두 줄만 기존 결과 UI, 확장 마을 큐는 별도 요청"
+event: "pair_line_or_optional_town_pair"
+condition: "joined(fox) AND joined(bori); 결과형은 기존 덱 양쪽 s>=3 및 첫 매치; 생활형은 둘 다 안전 현장·비경보·station 예약"
+requiredJoins: ["fox","bori"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","bori"]
+purpose: "서로 돌보는 관계; 일방적 배식 탈피"
+conflictActionDecision: ["보리의 식사가 식음","모루가 식사를 권함","보리가 모루도 함께 먹도록 권함"]
+lines: [{"who":"narr","text":"모루가 식은 그릇을 보리 앞에 놓는다."},{"who":"fox","text":"선생님 밥 식었어요. 다른 사람들 챙기기 전에 좀 먹어요."},{"who":"bori","text":"모루 씨는 드셨어요?"},{"who":"fox","text":"이따 먹으려고요."},{"who":"bori","text":"그럼 같이 먹어요. 모루 씨도 제가 돌봐야 할 사람이에요."},{"who":"fox","text":"…그릇 하나 더 가져올게요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 15
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "상대/시설/소품 부재·경보·파견 중 보류 또는 중립 대체; 연출용 소품만"
+crossReview: ["보리 작가 (요청)","총괄 (요청)"]
+canonRefs: ["RELATIONSHIPS.md fox/bori","story.js PAIR_LINES[1] 684","bond.js pairLine"]
+compactFallback: [{"who":"fox","text":"보리 선생님, 오늘은 같이 밥 먹어요."},{"who":"bori","text":"좋아요. 모루 씨 것도 꼭 챙겨 오세요."}]
+originalLine: ["보리 선생님, 오늘은 밥 두 공기예요. 의사 말 안 들을 거예요.","…반 공기만 더요. 그 이상은 처방 거부예요."]
+```
+
+### br_fox_pair_bori_02
+
+```yaml
+sceneID: "br_fox_pair_bori_02"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 문서 후보; 현행 자동 표시 없음"
+event: "optional_town_scene"
+condition: "joined(fox) AND joined(bori) AND 둘 다 현장 가능·비경보·안전 station"
+requiredJoins: ["fox","bori"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","bori"]
+purpose: "강자도 전문가 앞에서는 순순히 따르는 갭"
+conflictActionDecision: ["보리가 훈련 뒤 손을 살핌","휴식 권고","모루가 장난스레 항변하다 수용"]
+lines: [{"who":"narr","text":"훈련을 마친 모루가 글러브를 벗자 보리가 손을 살핀다."},{"who":"bori","text":"오늘은 여기까지 하세요. 손 좀 쉬게 해요."},{"who":"fox","text":"이 정도는 멀쩡한데요."},{"who":"bori","text":"모루 씨."},{"who":"narr","text":"모루가 글러브를 내려놓는다."},{"who":"fox","text":"…네."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 12
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "신규 생활 후보; 실제 부상·진료·피로 수치 없음. 보리의 전문적 권고만. 보리 부재 시 생략."
+crossReview: ["보리 작가 (요청)","총괄 (요청)"]
+canonRefs: ["RELATIONSHIPS.md fox/bori","context/fox.md"]
+```
+
+### br_fox_pair_nabi_01
+
+```yaml
+sceneID: "br_fox_pair_nabi_01"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 문서 후보; 현행 자동 표시 없음"
+event: "optional_town_scene"
+condition: "joined(fox) AND joined(nabi) AND 둘 다 현장 가능·비경보·안전 station"
+requiredJoins: ["fox","nabi"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","nabi"]
+purpose: "서로 편한 식사 자리와 과묵한 우정"
+conflictActionDecision: ["나비가 북적이는 자리를 피함","모루가 조용한 자리를 제안","나비가 다음 식사도 함께하자고 함"]
+lines: [{"who":"narr","text":"나비가 식사 자리에 서 있다가 사람이 적은 쪽을 바라본다."},{"who":"fox","text":"여기 시끄러워요?"},{"who":"nabi","text":"…조금."},{"who":"fox","text":"그럼 저쪽에서 먹어요. 나도 조용한 게 좋아요."},{"who":"narr","text":"두 사람이 그릇을 들고 자리를 옮긴다."},{"who":"nabi","text":"…내일도 여기서 먹을래."},{"who":"fox","text":"그래요. 자리 잡아 놓을게요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 15
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "나비 별30 소유만 확인; 합류 순서·기지 과거·무전 진실 단정 금지. 안전한 공동 식사, 혼자 방치하지 않음. 신규 PAIR_LINES 자동 삽입 금지."
+crossReview: ["나비 작가 (요청)","총괄 (요청)"]
+canonRefs: ["RELATIONSHIPS.md fox/nabi","story.js PLAZA_LINES.nabi/fox","TIMELINE.md 나비 비선형"]
+```
+
+### br_fox_pair_nabi_02
+
+```yaml
+sceneID: "br_fox_pair_nabi_02"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 문서 후보; 현행 자동 표시 없음"
+event: "optional_town_scene"
+condition: "joined(fox) AND joined(nabi) AND 둘 다 현장 가능·비경보 AND 실제 열린 aim/안전 훈련 station"
+requiredJoins: ["fox","nabi"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","nabi"]
+purpose: "근거리 관찰과 원거리 저격의 상호 인정"
+conflictActionDecision: ["나비가 먼 과녁을 맞힘","모루가 감탄","서로 맡을 거리를 인정"]
+lines: [{"who":"narr","text":"나비가 먼 과녁을 맞힌다. 모루가 과녁과 나비를 번갈아 본다."},{"who":"fox","text":"그렇게 먼 게 보여요?"},{"who":"nabi","text":"…보여."},{"who":"fox","text":"대단하네. 나는 가까이 와야 자신 있는데."},{"who":"nabi","text":"…그럼 가까운 건 네가 맡아."},{"who":"fox","text":"좋아. 그렇게 하죠."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 13
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "과녁 미개방이면 생략. 덱 조합·추가 공격 효과·강제 출격 없음. 실제 근접/저격 역할 인정만."
+crossReview: ["나비 작가 (요청)","총괄 (요청)"]
+canonRefs: ["RELATIONSHIPS.md fox/nabi","roster.js HEROES.fox/nabi","townworld.js aim"]
+```
+
+### br_fox_progress_01
+
+```yaml
+sceneID: "br_fox_progress_01"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
+event: "progress_reaction"
+condition: "joined(fox) AND seen(raid_form) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
+requiredJoins: ["fox"]
+requiredSeen: ["raid_form"]
+cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "첫 수비대의 구체 결과에 반응"
+conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
+lines: [{"who":"fox","text":"북소리 나면 혼자 밖으로 나가지 마요. 필요한 거 있으면 같이 챙겨요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["TIMELINE.md","story.js SCENES.raid_form","CANON.md"]
+```
+
+### br_fox_progress_02
+
+```yaml
+sceneID: "br_fox_progress_02"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
+event: "progress_reaction"
+condition: "joined(fox) AND seen(dawn1_1) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
+requiredJoins: ["fox"]
+requiredSeen: ["dawn1_1"]
+cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "우락이 무너짐의 구체 결과에 반응"
+conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
+lines: [{"who":"fox","text":"고개에서 기다리는 얼굴은 많이 봤어요. …오늘은 이름을 잊지 말아요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_1","CANON.md"]
+```
+
+### br_fox_progress_03
+
+```yaml
+sceneID: "br_fox_progress_03"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
+event: "progress_reaction"
+condition: "joined(fox) AND seen(dawn1_2) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
+requiredJoins: ["fox"]
+requiredSeen: ["dawn1_2"]
+cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "레이더와 기지장의 구체 결과에 반응"
+conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
+lines: [{"who":"fox","text":"기계는 멈췄는데 자리는 못 떠났네요. 오늘은 돌아온 사람들부터 챙겨요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_2","CANON.md"]
+```
+
+### br_fox_progress_04
+
+```yaml
+sceneID: "br_fox_progress_04"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
+event: "progress_reaction"
+condition: "joined(fox) AND seen(dawn1_3) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
+requiredJoins: ["fox"]
+requiredSeen: ["dawn1_3"]
+cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "경위서와 송신탑의 구체 결과에 반응"
+conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
+lines: [{"who":"fox","text":"귀가 미확인이라니. 고개에서 기다리는 사람들한테도 저런 말만 했을까요?"}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_3","CANON.md"]
+```
+
+### br_fox_progress_05
+
+```yaml
+sceneID: "br_fox_progress_05"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
+event: "progress_reaction"
+condition: "joined(fox) AND seen(dawn1_4) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
+requiredJoins: ["fox"]
+requiredSeen: ["dawn1_4"]
+cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "이름과 추모비의 구체 결과에 반응"
+conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
+lines: [{"who":"fox","text":"이름이 적혀 있으면 누가 기다리는지도 알 수 있겠죠. 지워지지 않게 해요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_4","CANON.md"]
+```
+
+### br_fox_progress_06
+
+```yaml
+sceneID: "br_fox_progress_06"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
+event: "progress_reaction"
+condition: "joined(fox) AND seen(ending1) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
+requiredJoins: ["fox"]
+requiredSeen: ["ending1"]
+cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "빈 탈·밤이 남음의 구체 결과에 반응"
+conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
+lines: [{"who":"fox","text":"길은 열렸는데 하늘은 아직 밤이네요. 다음에 갈 때도 나 불러요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["TIMELINE.md","story.js SCENES.ending1","CANON.md"]
+```
+
+### br_fox_progress_07
+
+```yaml
+sceneID: "br_fox_progress_07"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
+event: "progress_reaction"
+condition: "joined(fox) AND seen(dawn2_1) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
+requiredJoins: ["fox"]
+requiredSeen: ["dawn2_1"]
+cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "기다리는 줄 풀림의 구체 결과에 반응"
+conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
+lines: [{"who":"fox","text":"기다리던 사람이 안 돌아오면 어디로 가야 할지 모르겠죠. 고개에서 그런 얼굴을 많이 봤어요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["TIMELINE.md","story.js SCENES.dawn2_1","CANON.md"]
+```
+
+### br_fox_progress_08
+
+```yaml
+sceneID: "br_fox_progress_08"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
+event: "progress_reaction"
+condition: "joined(fox) AND seen(ending2) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
+requiredJoins: ["fox"]
+requiredSeen: ["ending2"]
+cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
+location: "안전한 캠프 광장 또는 열린 기존 station"
+cast: ["fox","cmd"]
+purpose: "폐장 완료의 구체 결과에 반응"
+conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
+lines: [{"who":"fox","text":"이제 기다리라는 방송은 안 나오겠네요. 오늘은 여기서 천천히 먹어요."}]
+cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "폐장 이후만; 기존 엔딩 불꽃과 동시 중복 금지."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["TIMELINE.md","story.js SCENES.ending2","CANON.md"]
+```
+
+### br_fox_call
+
+```yaml
+sceneID: "br_fox_call"
+owner: "fox"
+status: "preserve"
+runtimeMapping: "MATE_LINES.fox.call"
+event: "call"
+condition: "joined(fox) AND 기존 최초 신호 획득"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 호출/성/출격 카드/결과/마을 UI 해당 경로"
+cast: ["fox","cmd"]
+purpose: "전투 전문성과 자신감 — call"
+conflictActionDecision: ["실제 이벤트","해당 역할의 짧은 반응","전투 규칙·결과 불변"]
+lines: [{"who":"fox","text":"불렀어요? 도시락 싸 갈게."}]
+cue: "기존 컷인/결과/아이콘 활용; 판 중 새 글 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "신규 표시 경로는 BR4/5 요청; 실제 참여·결과 확인 불가하면 생략. 카운터 미발동/전원 귀환/완벽 방어를 단정하지 않음. 호출은 신규 영입이 아님."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.fox","main.js 3372,3663~3669","bond.js winLine/shoutOf"]
+originalLine: "불렀어요? 도시락 싸 갈게."
+```
+
+### br_fox_star5
+
+```yaml
+sceneID: "br_fox_star5"
+owner: "fox"
+status: "correction"
+runtimeMapping: "MATE_LINES.fox.star5"
+event: "star5"
+condition: "joined(fox) AND 기존 5성 도달 1회"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 호출/성/출격 카드/결과/마을 UI 해당 경로"
+cast: ["fox","cmd"]
+purpose: "전투 전문성과 자신감 — star5"
+conflictActionDecision: ["실제 이벤트","해당 역할의 짧은 반응","전투 규칙·결과 불변"]
+lines: [{"who":"fox","text":"이제 손발이 좀 맞네요. 다음에도 같이 가요."}]
+cue: "기존 컷인/결과/아이콘 활용; 판 중 새 글 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "신규 표시 경로는 BR4/5 요청; 실제 참여·결과 확인 불가하면 생략. 카운터 미발동/전원 귀환/완벽 방어를 단정하지 않음. 호출은 신규 영입이 아님."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.fox","main.js 3372,3663~3669","bond.js winLine/shoutOf"]
+originalLine: "손발 다 맞았네. 수건은 안 던져요. 같이 끝까지."
+```
+
+### br_fox_sortie
+
+```yaml
+sceneID: "br_fox_sortie"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 출격 카드/컷인 후보"
+event: "sortie"
+condition: "joined(fox) AND 실제 모루 대장 편성 출격 전"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 호출/성/출격 카드/결과/마을 UI 해당 경로"
+cast: ["fox","cmd"]
+purpose: "전투 전문성과 자신감 — sortie"
+conflictActionDecision: ["실제 이벤트","해당 역할의 짧은 반응","전투 규칙·결과 불변"]
+lines: [{"who":"fox","text":"좋아요. 앞은 내가 맡죠."}]
+cue: "기존 컷인/결과/아이콘 활용; 판 중 새 글 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "신규 표시 경로는 BR4/5 요청; 실제 참여·결과 확인 불가하면 생략. 카운터 미발동/전원 귀환/완벽 방어를 단정하지 않음. 호출은 신규 영입이 아님."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.fox","main.js 3372,3663~3669","bond.js winLine/shoutOf"]
+```
+
+### br_fox_hero_base
+
+```yaml
+sceneID: "br_fox_hero_base"
+owner: "fox"
+status: "preserve"
+runtimeMapping: "HEROES.fox.line"
+event: "hero_base"
+condition: "joined(fox) AND 현행 결과 외침/대장 기본 문구"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 호출/성/출격 카드/결과/마을 UI 해당 경로"
+cast: ["fox","cmd"]
+purpose: "전투 전문성과 자신감 — hero_base"
+conflictActionDecision: ["실제 이벤트","해당 역할의 짧은 반응","전투 규칙·결과 불변"]
+lines: [{"who":"fox","text":"맞는 건 자신 있어요. 빈틈은 더 잘 보고."}]
+cue: "기존 컷인/결과/아이콘 활용; 판 중 새 글 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "신규 표시 경로는 BR4/5 요청; 실제 참여·결과 확인 불가하면 생략. 카운터 미발동/전원 귀환/완벽 방어를 단정하지 않음. 호출은 신규 영입이 아님."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.fox","main.js 3372,3663~3669","bond.js winLine/shoutOf"]
+originalLine: "맞는 건 자신 있어요. 빈틈은 더 잘 보고."
+```
+
+### br_fox_shout
+
+```yaml
+sceneID: "br_fox_shout"
+owner: "fox"
+status: "correction"
+runtimeMapping: "SHOUT_LINES.fox"
+event: "shout"
+condition: "joined(fox) AND 실제 대장 참여 및 s>=5, 기존 결과 외침"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 호출/성/출격 카드/결과/마을 UI 해당 경로"
+cast: ["fox","cmd"]
+purpose: "전투 전문성과 자신감 — shout"
+conflictActionDecision: ["실제 이벤트","해당 역할의 짧은 반응","전투 규칙·결과 불변"]
+lines: [{"who":"fox","text":"들어와 봐. …거기까지."}]
+cue: "기존 컷인/결과/아이콘 활용; 판 중 새 글 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "신규 표시 경로는 BR4/5 요청; 실제 참여·결과 확인 불가하면 생략. 카운터 미발동/전원 귀환/완벽 방어를 단정하지 않음. 호출은 신규 영입이 아님."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.fox","main.js 3372,3663~3669","bond.js winLine/shoutOf"]
+originalLine: "들어와 봐. 코너엔 내가 있어."
+```
+
+### br_fox_support
+
+```yaml
+sceneID: "br_fox_support"
+owner: "fox"
+status: "preserve"
+runtimeMapping: "PETS.fox.line"
+event: "support"
+condition: "joined(fox) AND 실제 지원 역할 문구; 표시 계약 확인"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 호출/성/출격 카드/결과/마을 UI 해당 경로"
+cast: ["fox","cmd"]
+purpose: "전투 전문성과 자신감 — support"
+conflictActionDecision: ["실제 이벤트","해당 역할의 짧은 반응","전투 규칙·결과 불변"]
+lines: [{"who":"fox","text":"빈틈 보인다. 거기!"}]
+cue: "기존 컷인/결과/아이콘 활용; 판 중 새 글 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "신규 표시 경로는 BR4/5 요청; 실제 참여·결과 확인 불가하면 생략. 카운터 미발동/전원 귀환/완벽 방어를 단정하지 않음. 호출은 신규 영입이 아님."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.fox","main.js 3372,3663~3669","bond.js winLine/shoutOf"]
+originalLine: "빈틈 보인다. 거기!"
+```
+
+### br_fox_win
+
+```yaml
+sceneID: "br_fox_win"
+owner: "fox"
+status: "correction"
+runtimeMapping: "WIN_LINES.fox"
+event: "win"
+condition: "joined(fox) AND 실제 모루 대장 승리 및 s>=4"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 호출/성/출격 카드/결과/마을 UI 해당 경로"
+cast: ["fox","cmd"]
+purpose: "전투 전문성과 자신감 — win"
+conflictActionDecision: ["실제 이벤트","해당 역할의 짧은 반응","전투 규칙·결과 불변"]
+lines: [{"who":"fox","text":"좋았어. 이제 돌아가죠."}]
+cue: "기존 컷인/결과/아이콘 활용; 판 중 새 글 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "신규 표시 경로는 BR4/5 요청; 실제 참여·결과 확인 불가하면 생략. 카운터 미발동/전원 귀환/완벽 방어를 단정하지 않음. 호출은 신규 영입이 아님."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.fox","main.js 3372,3663~3669","bond.js winLine/shoutOf"]
+originalLine: "끝까지 섰어요. 수건은 오늘도 내 주머니에."
+```
+
+### br_fox_lose
+
+```yaml
+sceneID: "br_fox_lose"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 패배 결과 후보"
+event: "lose"
+condition: "joined(fox) AND 실제 모루 대장 패배"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 호출/성/출격 카드/결과/마을 UI 해당 경로"
+cast: ["fox","cmd"]
+purpose: "전투 전문성과 자신감 — lose"
+conflictActionDecision: ["실제 이벤트","해당 역할의 짧은 반응","전투 규칙·결과 불변"]
+lines: [{"who":"fox","text":"오늘은 여기까지. 다시 준비해요."}]
+cue: "기존 컷인/결과/아이콘 활용; 판 중 새 글 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "신규 표시 경로는 BR4/5 요청; 실제 참여·결과 확인 불가하면 생략. 카운터 미발동/전원 귀환/완벽 방어를 단정하지 않음. 호출은 신규 영입이 아님."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.fox","main.js 3372,3663~3669","bond.js winLine/shoutOf"]
+```
+
+### br_fox_return
+
+```yaml
+sceneID: "br_fox_return"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 귀환/휴식 반응"
+event: "return"
+condition: "joined(fox) AND 실제 모루 참여 출격 종료·마을 복귀·현장 가능"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 호출/성/출격 카드/결과/마을 UI 해당 경로"
+cast: ["fox","cmd"]
+purpose: "전투 전문성과 자신감 — return"
+conflictActionDecision: ["실제 이벤트","해당 역할의 짧은 반응","전투 규칙·결과 불변"]
+lines: [{"who":"fox","text":"수고했어요. 일단 좀 앉아요."}]
+cue: "기존 컷인/결과/아이콘 활용; 판 중 새 글 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "신규 표시 경로는 BR4/5 요청; 실제 참여·결과 확인 불가하면 생략. 카운터 미발동/전원 귀환/완벽 방어를 단정하지 않음. 호출은 신규 영입이 아님."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.fox","main.js 3372,3663~3669","bond.js winLine/shoutOf"]
+```
+
+### br_fox_boss
+
+```yaml
+sceneID: "br_fox_boss"
+owner: "fox"
+status: "proposed"
+runtimeMapping: "신규 보스 카드/결과 컷인 후보"
+event: "boss"
+condition: "joined(fox) AND 실제 보스전 + 모루 대장 참여 + 해당 기존 카드/결과 확인"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "기존 호출/성/출격 카드/결과/마을 UI 해당 경로"
+cast: ["fox","cmd"]
+purpose: "전투 전문성과 자신감 — boss"
+conflictActionDecision: ["실제 이벤트","해당 역할의 짧은 반응","전투 규칙·결과 불변"]
+lines: [{"who":"fox","text":"오. 저건 좀 치겠는데?"}]
+cue: "기존 컷인/결과/아이콘 활용; 판 중 새 글 없음"
+estimatedReadingSeconds: 5
+skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
+variants: "신규 표시 경로는 BR4/5 요청; 실제 참여·결과 확인 불가하면 생략. 카운터 미발동/전원 귀환/완벽 방어를 단정하지 않음. 호출은 신규 영입이 아님."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.fox","main.js 3372,3663~3669","bond.js winLine/shoutOf"]
+```
+
+### br_fox_fire
+
+```yaml
+sceneID: "br_fox_fire"
+owner: "fox"
+status: "correction"
+runtimeMapping: "FIRE_LINES.fox 한 줄 교정 후보; chronicle.fireLine 선택 로직 및 ending2 원문 구조 유지"
+event: "ending2_fire"
+condition: "기존 ending2 불꽃 후일담에서 fireLine이 fox 선택; 추가 인연 열람 전제 없음"
+requiredJoins: ["fox"]
+requiredSeen: []
+cycleLStars: "기존 maxL>3; 별·회차 무관"
+location: "마을의 진짜 불꽃놀이"
+cast: ["fox","cmd"]
+purpose: "국 두 그릇과 함께 있는 일상의 회수; 수건 공개 경로와 독립"
+conflictActionDecision: ["불꽃놀이","모루가 두 그릇을 들고 옆에 앉음","천천히 함께 즐김"]
+lines: [{"who":"narr","text":"밤. 진짜 불꽃놀이. 모루가 국 두 그릇을 들고 와 지휘관 옆에 앉는다. 「오늘은 천천히 먹어요.」 모루가 하늘을 올려다본다."}]
+cue: "기존 불꽃과 국 두 그릇; 신규 결말/분기 없음"
+estimatedReadingSeconds: 8
+skipReplay: "기존 ending2/지난 이야기 처리 그대로; 새 보상 없음"
+variants: "기존 문장 보존도 가능; 편집 권장은 수건을 생략한 이 후보. 개인 인연/캠프 미열람이어도 자연스러움. 다른 인물 선택 시 기존 로직 그대로."
+crossReview: ["총괄 (요청)"]
+canonRefs: ["story.js FIRE_LINES.fox 605","chronicle.js fireLine/linesOf","CANON.md ending2"]
+originalLine: "밤. 진짜 불꽃놀이. 모루가 국 두 그릇을 들고 와 지휘관 옆에 앉는다. 수건은 주머니에 그대로 있다."
+```
+
+## D. 교차 검수와 구현 인계
+
+- 보리 작가: br_fox_pair_bori_01/02의 전문성, 말투 및 상호 돌봄 검수. 기존 PLAZA_LINES.bori의 모루 언급은 보리 소유이므로 직접 수정하지 않음.
+- 나비 작가: br_fox_pair_nabi_01/02의 과묵함, 실제 별30 소유·합류 비고정, 안전한 과녁/식사 자리 검수. 기존 PLAZA_LINES.nabi의 식사 농담은 나비 소유.
+- 영차 작가: 공동 작업/휴식 장면은 영차 소유. 서로 무리한 힘겨루기 뒤 쉬는 가벼운 장면은 후보로 제안하되 새 공동 과거나 실제 부상 금지. 원고 제출 후 모루 대사 교차 검수.
+- BR4/5: 3개 합류 흐름/5개 인연/4개 생활 pair의 선택 큐, 실제 station/소품/상대 부재/late-unlock, 복수 가드·알림 소비·seen/ack 분리. 기존 MATE_LINES/PAIR_LINES/PLAZA_LINES의 배열 위치와 q/s 보존. 확장형 중 하나만 노출. 기존 HEROES/PETS 수치나 설명, 제품 버전 변경 요청 없음. 신규 카운터 표정/충격 연출은 기존 이벤트 활용 가능한지 UX가 검증; 보스 카드와 스킬 발동 시점 혼동 금지.
+- 폐기 후보: 원문 인연5 '수건 숨길 거예요'(상대 의사 무시), 기존 star5/승리 수건 언급(개인 공개 경로 우회 가능), 반복적 과식/낮잠 농담. 원문은 비교 필드에 보존. 기존 합류 대표 대사·원투/지원 기본 문구·호출·국밥 모닥불·벤치 대사는 유지 권장. 최종 채택은 BR4 및 사용자 검토.
+- 점검: 각 인연은 놀이→취향→기술→고백→여유의 다른 사건; 인연5는 앞 장면 열람 없이 이해 가능. 모루 자신의 새 비극 없음. 지휘관 새 발화 0. 인연4 및 캠프3 외 수건 고백 없음. 일상 신규 소품·상황이 없으면 생략. 메인 반응은 실제 seen 기반. 확장형, 신규 장면/복수 guard는 미구현으로 HOLD(제품 구현 단계); 문서 원고 검토와 구분. 제품 테스트/모바일·CI 실행 없음(문서 전용); 교차 작가 승인·BR4 최종 통합 검수 미완료.
+
