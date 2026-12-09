@@ -6,7 +6,7 @@
     175,
     176
   ],
-  "status": "candidate-partial; nine base portrait crops and eight full-body action crops across four characters supplied; no product integration",
+  "status": "candidate-partial; nine base portraits and nine action/full-body candidates across five characters; no product integration",
   "references": [
     {
       "path": "squad/assets/town/portraits.webp",
@@ -648,6 +648,44 @@
       "blob_sha": "065b6249d6699a341eabceddbbd9e7e571f14cc7",
       "product_applied": false,
       "review": "인연2의 당당한 인형 취향과 생활 레퍼런스. 실제 수선·삐뚤어진 귀 지문과 다른 행동이므로 장면 완성본 아님. 인연2 조건 및 일상 소품/현장 가드 유지. 배경/상자 포함."
+    },
+    {
+      "id": "br_a1_penguin_radio_v01",
+      "path": "squad/art-concepts/br-character/penguin-radio-v01.webp",
+      "character": "penguin",
+      "purpose": "단독 고해상도 전신·직업 자세 및 A2 캐릭터 외형 참고 후보",
+      "related_scenes": [
+        "br_penguin_depart",
+        "br_penguin_shell"
+      ],
+      "scene_mapping_status": "시각 참고만; 실제 표시 조건 별도 검수",
+      "candidate_scene_conditions": [
+        {
+          "id": "br_penguin_depart",
+          "condition": "joined(penguin) AND 실제 일반 출격/원정/직접 방어의 대장 방울"
+        },
+        {
+          "id": "br_penguin_shell",
+          "condition": "joined(penguin) AND 실제 대장 방울 heroCast AND 공개 s>=5"
+        }
+      ],
+      "expression_pose": "진지하게 무전하며 헤드셋에 손을 댄 서 있는 전신",
+      "props": "헤드셋·휴대 무전기·털 파카",
+      "appearance_reference": "분리 개별 초상 penguin-base-v02.webp 직접 열람 후 단일 인물 생성; 남색 단발·파란 헤드셋·파란 털 파카",
+      "source_cast": "squad/work/base-remaster/cast/penguin.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "generation": "bd325d82-6b72-4605-a6a3-7706a8b07254",
+      "original_status": "PNG 1024×1536 in private Drive BR-A1/penguin-radio-v01.png; SHA256 108d85fcc8f2ea77eb76fdc8c5628194a4ae6964f6671b7c5a63021a2774e0e7",
+      "conversion_status": "WebP RGB Q90; 불투명 단색 배경",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 129866,
+      "sha256": "51968610959431be491e6f94527dfc4db1090b8bb1bf30ca4e03fa7face41305",
+      "blob_sha": "c0cc8ef5785b43fbe2d95016e2b6c71ddc5a4fa1",
+      "product_applied": false,
+      "review": "개별 입력 시험 성공; 얼굴·주요 색·직업 유지. 추가 랜턴·패치·하의는 후보, 승인 전 정본 아님. 웃는 일상 자세 및 투명화 미완료."
     }
   ],
   "remaining": [],
@@ -661,11 +699,12 @@
     "원본 시트와 기존 v01 3인 시트 보존. 기존 SD 및 전투 변경 없음.",
     "추가 전신/포즈 생성안 7e65a7be는 기존 외형·직업을 바꾼 오생성으로 폐기, GitHub/Drive 납품 대상 아님.",
     "core-trio 6컷+1시트 WebP의 Git blob SHA 7/7 로컬과 일치. 원본 PNG는 Drive 보존. 추가 모루/방울/쪽지 시도 두 장 c8405f4e, 0556abe2는 인포그래픽 오생성으로 제외. 그림에 표시된 가짜 완료 수치/대사는 제품 사실이 아님.",
-    "모루 전신 2컷+1시트 WebP Git blob SHA 3/3 로컬 일치. 원본 PNG Drive 저장. 방울 2회 및 쪽지 1회 생성 시도 b5bb1469, 803180b4, 7ce0322e 는 외형/역할·형식 불일치로 폐기, 등록 없음."
+    "모루 전신 2컷+1시트 WebP Git blob SHA 3/3 로컬 일치. 원본 PNG Drive 저장. 방울 2회 및 쪽지 1회 생성 시도 b5bb1469, 803180b4, 7ce0322e 는 외형/역할·형식 불일치로 폐기, 등록 없음.",
+    "사용자 지적 반영: 전체 시트 대신 방울 개별 초상만 직전에 열람하고 단독 전신 행동 생성. 이전 종합판 오생성 없이 단일 그림 성공(1회 시험). Git blob SHA 로컬 일치. 생성 모델의 다른 대화 문맥 완전 차단은 보장되지 않음."
   ],
   "pending": [
-    "나머지 5인(방울·쪽지·이슬·영차·짤랑) 전신/직업·일상 자세",
-    "전 인물 독립 고해상도 투명 전신, 추가 감정별 표정·인연 복장·소품 분리본",
+    "쪽지·이슬·영차·짤랑 전신/직업·일상 자세; 방울 일상 자세",
+    "전 인물 투명 전신, 추가 감정별 표정·인연 복장·소품 분리본",
     "연령·의상·소품·장면별 정확한 자세 최종 사용자 승인",
     "제품 적용 및 독립 검증"
   ],
