@@ -643,8 +643,15 @@ test('BR5/6 actual browser callbacks, guaranteed duplicate FIFO, fresh fallback 
     assert.equal((await read(p)).token,first.token);
     assert.deepEqual((await brRaw(holder)).town.news,before.town.news);
     // Test-only external state transition, NOT a reward or a result injection.
-    // Queue the real click first, then change scar while a different page holds
-    // the writer lock. The opener must receive the freshly resolved fallback.
+    // The queued click must re-resolve against a valid, persisted L30 alarm.
+    // A fabricated quests scar would be removed by store.fixFort().
+    const normalizedState=page=>page.evaluate(async()=>{
+      const S=await import('./assets/store.js'),G=await import('./assets/guard.js');
+      const d=S.load(),town=document.querySelector('#scrTown'),guard=document.querySelector('#scrGuard');
+      return {raid:d.raid,fort:d.fort,cycle:d.cycle,due:G.raidDue(d),guardOn:G.guardOn(d),
+        news:window.__squad?.br.news(),alarm:window.__squad?.br.alarm(),
+        screen:{mode:window.__squad?.mode,townHidden:town?.hidden,townInert:town?.inert,guardHidden:guard?.hidden}};
+    });
     await brHold(holder);
     await p.evaluate(token=>{
       window.__brMove=window.__squad.br.moveNews(token,d=>{
@@ -653,18 +660,33 @@ test('BR5/6 actual browser callbacks, guaranteed duplicate FIFO, fresh fallback 
       });
     },first.token);
     await brWaitPending(holder,1);
-    await holder.evaluate(()=>{const d=JSON.parse(localStorage.getItem('squad.v1'));d.fort.scar=['quests'];localStorage.setItem('squad.v1',JSON.stringify(d));});
-    await brRelease(holder);
+    let activated;
+    try{
+      await holder.evaluate(()=>{
+        const d=JSON.parse(localStorage.getItem('squad.v1'));
+        if(d.raid.c!==2||d.raid.done[30]!=='direct')throw Error('expected resolved cycle 2 L30 alarm');
+        delete d.raid.done[30];
+        localStorage.setItem('squad.v1',JSON.stringify(d));
+      });
+      activated=await normalizedState(p);
+      assert.deepEqual(activated.due,{c:2,k:6,L:30},JSON.stringify(activated));
+      assert.equal(activated.guardOn,true,JSON.stringify(activated));
+    }finally{
+      await brRelease(holder);
+    }
     const moved=await p.evaluate(async()=>({result:await window.__brMove,desc:window.__brMoved}));
-    assert.equal(moved.result.changed,true);assert.equal(moved.desc.destination,'town');assert.equal(moved.desc.reason,'scar');
+    console.log('BR56 fresh alarm fallback',JSON.stringify({first,activated,moved,normalized:await normalizedState(p)}));
+    assert.equal(moved.result.changed,true);
+    assert.equal(moved.desc.destination,'town');
+    assert.equal(moved.desc.reason,'alarm');
     const second=await read(p);assert.ok(second);assert.notEqual(second.token,first.token);
     assert.equal((await p.evaluate(t=>window.__squad.br.confirmNews(t),first.token)).ok,false);
     assert.equal((await read(p)).token,second.token);
-    // Active alarm does not consume the other FIFO item. Actual existing
-    // barracks opener (not an invented CTA or a simulated battle).
-    await holder.evaluate(()=>{const d=JSON.parse(localStorage.getItem('squad.v1'));delete d.raid.done[30];localStorage.setItem('squad.v1',JSON.stringify(d));});
+    // The same active alarm does not consume the other FIFO item. Actual
+    // existing barracks opener (not an invented CTA or a simulated battle).
     await brWait(p,()=>!!window.__squad.br.alarm());
     const alarm=await p.evaluate(()=>window.__squad.br.alarm());assert.equal(alarm.destination,'guard');
+    assert.equal(alarm.token,'alarm:2:6');
     const alarmMove=await p.evaluate(t=>window.__squad.br.moveAlarm(t,d=>{
       if(d.destination!=='guard')return false;
       document.querySelector('#btnTownGuard').click();
@@ -683,7 +705,15 @@ test('BR5/6 actual browser callbacks, guaranteed duplicate FIFO, fresh fallback 
     for(const key of ['coins','parts','mates','deck','bond','quest','lab','acquisitions'])assert.deepEqual(final[key],before[key],key+' changed on news ack');
     console.log('BR56 exact FIFO/route result',JSON.stringify({first,second,bad,moved,alarm,alarmMove,stale,confirms}));
   }catch(error){
-    console.error('BR56 news diagnostic',JSON.stringify(await Promise.all([p,q].filter(Boolean).map(brDiag))));
+    console.error('BR56 news diagnostic',JSON.stringify(await Promise.all([p,q].filter(Boolean).map(async page=>{
+      try{return {tab:await brDiag(page),normalized:await page.evaluate(async()=>{
+        const S=await import('./assets/store.js'),G=await import('./assets/guard.js'),d=S.load();
+        return {raid:d.raid,fort:d.fort,cycle:d.cycle,due:G.raidDue(d),guardOn:G.guardOn(d),
+          moved:window.__brMoved,news:window.__squad?.br.news(),alarm:window.__squad?.br.alarm(),
+          townHidden:document.querySelector('#scrTown')?.hidden,townInert:document.querySelector('#scrTown')?.inert,
+          guardHidden:document.querySelector('#scrGuard')?.hidden};
+      })};}catch(e){return {diagnosticError:String(e)};}
+    }))));
     throw error;
   }finally{
     if(env)await env.ctx.close();
