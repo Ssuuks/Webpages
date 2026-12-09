@@ -1154,3 +1154,11 @@
 .town-news #brNewsMove { color:#ffcf8d; border:1px solid currentColor; }
 .br-route-focus { outline:2px solid #ffcf8d; outline-offset:-2px; }
 @media (max-width:380px) { .town-news { flex-wrap:wrap; } .town-news .br-news-actions { width:100%; } }
+
+#btnTownMenu.br-pending { outline:1px solid #ffcf8d; outline-offset:-2px; }
+.br-settlement b { color:#a4e0d4; }
+.br-bond-replay { margin-top:8px; }
+.br-bond-replay summary { cursor:pointer; padding:8px 0; }
+.br-bond-lines { white-space:pre-line; overflow-wrap:anywhere; }
+.br-bond-lines p { margin:6px 0; }
+.br-bond-replay [aria-pressed="true"] { outline:1px solid #ffcf8d; }
