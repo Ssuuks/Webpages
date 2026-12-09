@@ -975,7 +975,7 @@ location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]
 purpose: "불꽃 녹음"
 conflictActionDecision: ["장면의 실제 조건 확인","불꽃 녹음에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
-lines: [{"who":"cat","text":"불꽃이 터지던 때의 녹음이군요. 들리는 것과 추측한 것은 구분해 적겠습니다."}]
+lines: [{"who":"cat","text":"녹음에 잡음이 많네요. 지금은 들리는 것만 적어 두겠습니다."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -1025,7 +1025,7 @@ location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]
 purpose: "마지막 줄"
 conflictActionDecision: ["장면의 실제 조건 확인","마지막 줄에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
-lines: [{"who":"cat","text":"추모비의 마지막 줄은 아직 돌아오지 못한 사람의 기록이었군요. 이름을 섣불리 확정하지 말고 함께 확인해요."}]
+lines: [{"who":"cat","text":"추모비의 마지막 줄이 지휘관님 이름이었다니요. 이제 그 줄에 왜 이름이 있었는지 알겠습니다."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
