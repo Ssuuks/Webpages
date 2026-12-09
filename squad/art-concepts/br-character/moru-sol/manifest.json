@@ -1,0 +1,1446 @@
+{
+  "character": "fox",
+  "branch": "chat/ux-br-a1-moru-sol",
+  "delivery_base": "21add531adfb7befc899b4e22e2e0976b672c04b",
+  "source_prs": [
+    177,
+    182
+  ],
+  "canon_commit_sha": "b3b1663c646e4a67274eb259240c66c9033b2c7e",
+  "cast_path": "squad/work/base-remaster/cast/fox.md",
+  "reference": {
+    "path": "squad/art-concepts/br-character/fox-base-v02.webp",
+    "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+    "url": "https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-base-v02.webp",
+    "dimensions": [
+      336,
+      508
+    ],
+    "bytes": 47788,
+    "sha256": "9aac36e178b8b9fee3a558a274733c4c928205bad03c96fd910c8630a140c678",
+    "blob_sha": "6bee89f063f26bedd243f3817789c86d8a933f3b",
+    "actual_input": "GitHub WebP를 픽셀 변경 없이 PNG로 디코딩하여 단일 참조 이미지로 첨부.",
+    "input_sha256": "e9e92b925fab72dd93b4058df120d61d95fed86a55867367e73ad201e053e6c5"
+  },
+  "drive_folder": "https://drive.google.com/drive/folders/179r6Vh3VV-J4E_Tn7hFy9sJyOITK5wpC",
+  "product_applied": false,
+  "generation_context": "각 호출에 현행 지시서와 고정 PNG 경로 하나를 명시. 서비스 내부 문맥의 완전 격리는 검증하지 못함.",
+  "counters": {
+    "new_done": 6,
+    "reused": 2,
+    "attempts": 6,
+    "sheet_misgenerations": 0,
+    "regenerated_after_done": 0,
+    "user_interventions": 0
+  },
+  "unfinished": [],
+  "assets": [
+    {
+      "asset_id": "br_a1_fox_sol_fullbody_v01",
+      "title": "대표 전신",
+      "description": "휴게소 문 앞. 앞치마를 맨 모루가 두 글러브를 한 손에 들고 손님을 맞는다.",
+      "scene": {
+        "id": "join_fox",
+        "condition": "joined(fox) AND NOT seen(join_fox) AND 기존 after 큐"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/fox-base-v02.webp",
+        "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "url": "https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-base-v02.webp",
+        "dimensions": [
+          336,
+          508
+        ],
+        "bytes": 47788,
+        "sha256": "9aac36e178b8b9fee3a558a274733c4c928205bad03c96fd910c8630a140c678",
+        "blob_sha": "6bee89f063f26bedd243f3817789c86d8a933f3b",
+        "actual_input": "GitHub WebP를 픽셀 변경 없이 PNG로 디코딩하여 단일 참조 이미지로 첨부.",
+        "input_sha256": "e9e92b925fab72dd93b4058df120d61d95fed86a55867367e73ad201e053e6c5"
+      },
+      "product_applied": false,
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/fullbody.txt",
+        "prompt": "Create one standalone anime game illustration. The sole reference image is the identity and art-style model for the same 35-year-old woman. Keep her confident angular face, amber-brown eyes, brown high ponytail with swept layered fringe, orange headband, warm complexion and broad, strongly muscular boxer’s build. Express her age through the face and posture. Preserve the reference’s warm inked painterly anime style, emphasizing selective clean lines, simple shadow masses, matte skin and worn tactile cloth. Keep the narrative gesture readable at small size. No lettering, border, watermark, panel, collage, design sheet or auxiliary views. Show only this woman. Any person she addresses stays entirely out of frame.\n\nOne vertical 2:3 full-length character illustration, crown to both boots visible with breathing space. At the entrance of a modest roadside rest stop, Moru takes a relaxed, solid stance with her weight on one leg, giving a slight knowing smile. Rolled-sleeve pale work shirt, russet canvas waist apron tied over dark work trousers, scuffed brown boots. A well-worn matched pair of red boxing gloves hangs by a loop from one hand at her side. Distinct broad shoulders and strong forearms show through her work clothes. Plain pale sandstone doorway in soft morning light behind her, with quiet earth tones and sparse detail. Face, apron silhouette and both boots all read clearly. No boxing guard.\n",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "전신과 부츠 양쪽, 앞치마와 붉은 글러브, 갈색 포니테일·주황 머리띠·강한 체형 및 단일 장면 확인."
+          }
+        ]
+      },
+      "usage": "L3 합류 캐릭터 카드 후보. 같은 장면의 배식 CG와 별도 용도.",
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v01.png",
+        "bytes": 2854601,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "a1fd7e7af5d5699a335c5688ce49fd0000433a5d5f64c5312a155a9f5ca91374",
+        "blob_sha": "cb77450231f54f2e7a75fa67ca353650d54f5ddf"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v01.webp",
+        "bytes": 410896,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "d5be773f566f90c70d30625aad71cffdb0ee6612b2c4944a3b93a3d91f5d771e",
+        "blob_sha": "e340fbab0eff98a75b0877ce7c54d8d9327ae8d7"
+      },
+      "drive_original": {
+        "id": "1UtIvI4sXlV87klPmvbvFF7Sm2rgPDhYM",
+        "url": "https://drive.google.com/file/d/1UtIvI4sXlV87klPmvbvFF7Sm2rgPDhYM/view?usp=drivesdk",
+        "sha256": "a1fd7e7af5d5699a335c5688ce49fd0000433a5d5f64c5312a155a9f5ca91374",
+        "bytes": 2854601
+      },
+      "review": "전신과 부츠 양쪽, 앞치마와 붉은 글러브, 갈색 포니테일·주황 머리띠·강한 체형 및 단일 장면 확인."
+    },
+    {
+      "asset_id": "br_a1_fox_sol_serving_v01",
+      "title": "국밥 한 그릇",
+      "description": "휴게소에서 방금 도착한 손님 앞으로 따뜻한 국밥을 내려놓는다.",
+      "scene": {
+        "id": "join_fox",
+        "condition": "joined(fox) AND NOT seen(join_fox) AND 기존 after 큐"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/fox-base-v02.webp",
+        "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "url": "https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-base-v02.webp",
+        "dimensions": [
+          336,
+          508
+        ],
+        "bytes": 47788,
+        "sha256": "9aac36e178b8b9fee3a558a274733c4c928205bad03c96fd910c8630a140c678",
+        "blob_sha": "6bee89f063f26bedd243f3817789c86d8a933f3b",
+        "actual_input": "GitHub WebP를 픽셀 변경 없이 PNG로 디코딩하여 단일 참조 이미지로 첨부.",
+        "input_sha256": "e9e92b925fab72dd93b4058df120d61d95fed86a55867367e73ad201e053e6c5"
+      },
+      "product_applied": false,
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/serving.txt",
+        "prompt": "Create one standalone anime game illustration. The sole reference image is the identity and art-style model for the same 35-year-old woman. Keep her confident angular face, amber-brown eyes, brown high ponytail with swept layered fringe, orange headband, warm complexion and broad, strongly muscular boxer’s build. Express her age through the face and posture. Preserve the reference’s warm inked painterly anime style, emphasizing selective clean lines, simple shadow masses, matte skin and worn tactile cloth. Keep the narrative gesture readable at small size. No lettering, border, watermark, panel, collage, design sheet or auxiliary views. Show only this woman. Any person she addresses stays entirely out of frame.\n\nOne wide 16:9 narrative game CG. Inside a weathered roadside rest stop, from the guest’s eye level across a rough wooden counter, Moru sets down a single ceramic bowl of steaming Korean gukbap, rice and soup in the same bowl. Capture her hand still steadying the rim and the quiet matter-of-fact welcome in her face. Her rolled-sleeve cream work shirt and faded russet apron are practical. One deep stockpot sits farther back to the side. Warm dry daylight enters an open doorway and picks out the steam, never obscuring her eyes. Medium shot, character and bowl in the middle, natural lived-in wear with restrained detail.\n",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "국밥과 손동작, 앞치마·근육형 실루엣·표정, 화면 밖 상대 및 단일 장면 확인. 밀착 프레이밍으로 머리 끝과 그릇 밑단 일부는 화면 경계에 닿음."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v01.png",
+        "bytes": 2683759,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "6c515794ceab534bb6527b91ad41765c9a1bd1bb26b4c5dbc2a785f49b69119c",
+        "blob_sha": "a8b1b017bb050cd3c5f7f26a7f0065087d5f0133"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-serving-sol-v01.webp",
+        "bytes": 353630,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "b73632c769a6b162791649211e00ca1f856a21cf9200d5d4355d6167bf1334d0",
+        "blob_sha": "6e5d0f42a4e7060a5399ac4b0c269223a3d9a25c"
+      },
+      "drive_original": {
+        "id": "11CLMJZzcsEu9I2L2moAaN6ylqayE3EPZ",
+        "url": "https://drive.google.com/file/d/11CLMJZzcsEu9I2L2moAaN6ylqayE3EPZ/view?usp=drivesdk",
+        "sha256": "6c515794ceab534bb6527b91ad41765c9a1bd1bb26b4c5dbc2a785f49b69119c",
+        "bytes": 2683759
+      },
+      "review": "국밥과 손동작, 앞치마·근육형 실루엣·표정, 화면 밖 상대 및 단일 장면 확인. 밀착 프레이밍으로 머리 끝과 그릇 밑단 일부는 화면 경계에 닿음.",
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ]
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_03_v01",
+      "title": "좋은 눈을 가졌네요",
+      "description": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+      "scene": {
+        "id": "br_fox_bond_03",
+        "condition": "joined(fox) AND syncBond next=3 AND p>=30; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/fox-base-v02.webp",
+        "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "url": "https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-base-v02.webp",
+        "dimensions": [
+          336,
+          508
+        ],
+        "bytes": 47788,
+        "sha256": "9aac36e178b8b9fee3a558a274733c4c928205bad03c96fd910c8630a140c678",
+        "blob_sha": "6bee89f063f26bedd243f3817789c86d8a933f3b",
+        "actual_input": "GitHub WebP를 픽셀 변경 없이 PNG로 디코딩하여 단일 참조 이미지로 첨부.",
+        "input_sha256": "e9e92b925fab72dd93b4058df120d61d95fed86a55867367e73ad201e053e6c5"
+      },
+      "product_applied": false,
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-03.txt",
+        "prompt": "Create one standalone anime game illustration. The sole reference image is the identity and art-style model for the same 35-year-old woman. Keep her confident angular face, amber-brown eyes, brown high ponytail with swept layered fringe, orange headband, warm complexion and broad, strongly muscular boxer’s build. Express her age through the face and posture. Preserve the reference’s warm inked painterly anime style, emphasizing selective clean lines, simple shadow masses, matte skin and worn tactile cloth. Keep the narrative gesture readable at small size. No lettering, border, watermark, panel, collage, design sheet or auxiliary views. Show only this woman. Any person she addresses stays entirely out of frame.\n\nOne wide 16:9 narrative game CG of a calm, serious boxing practice lesson on a packed-earth training patch in the camp. Moru wears a dark slate athletic tank and loose work trousers. She has just seen her offscreen partner spot an opening. Show a medium side three-quarter view from the partner’s eye level, Moru extending one worn red glove partway as a stationary practice target, the other held close. Her eyes are alert, eyebrows intent and then faintly pleased, shoulders loose, feet grounded. Arena is an improvised calm practice corner, with a plain fence and open space to screen left. Cool early morning light, simple readable shapes. There is no contact, impact, enemy, attack effect or second figure.\n",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "내민 글러브와 여유 있는 시선, 연습장·단일 인물 확인. 팔이 지시보다 곧게 뻗어 글러브 표적과 잽의 중간처럼 보이나 접촉과 효과는 없음. 목의 운동용 수건에는 고백 장면의 문맥이 없음."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v01.png",
+        "bytes": 2483479,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "a3857996fec2ed6922f9c4875c7a805a01d754579dbf89e9b39a3d568fe69ceb",
+        "blob_sha": "6547b274f4bf6bb25a8c717d8b4452ab5fb682f7"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v01.webp",
+        "bytes": 281846,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "d03339d9cd1be2fe493deb97a2a271e3107ef6e318c933113442d5f810824600",
+        "blob_sha": "5b93341c094c57d1304857cd62a4fd8fb4f11652"
+      },
+      "drive_original": {
+        "id": "1jYcYWdNxQKzDOd3Ow8J95GbBbF7Lrjte",
+        "url": "https://drive.google.com/file/d/1jYcYWdNxQKzDOd3Ow8J95GbBbF7Lrjte/view?usp=drivesdk",
+        "sha256": "a3857996fec2ed6922f9c4875c7a805a01d754579dbf89e9b39a3d568fe69ceb",
+        "bytes": 2483479
+      },
+      "review": "내민 글러브와 여유 있는 시선, 연습장·단일 인물 확인. 팔이 지시보다 곧게 뻗어 글러브 표적과 잽의 중간처럼 보이나 접촉과 효과는 없음. 목의 운동용 수건에는 고백 장면의 문맥이 없음.",
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ]
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_02_v01",
+      "title": "내 거예요",
+      "description": "모루가 수선을 끝낸 곰 인형을 탁자에 세워 조금 삐뚤어진 귀를 보여 준다.",
+      "scene": {
+        "id": "br_fox_bond_02",
+        "condition": "joined(fox) AND syncBond next=2 AND p>=10; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/fox-base-v02.webp",
+        "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "url": "https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-base-v02.webp",
+        "dimensions": [
+          336,
+          508
+        ],
+        "bytes": 47788,
+        "sha256": "9aac36e178b8b9fee3a558a274733c4c928205bad03c96fd910c8630a140c678",
+        "blob_sha": "6bee89f063f26bedd243f3817789c86d8a933f3b",
+        "actual_input": "GitHub WebP를 픽셀 변경 없이 PNG로 디코딩하여 단일 참조 이미지로 첨부.",
+        "input_sha256": "e9e92b925fab72dd93b4058df120d61d95fed86a55867367e73ad201e053e6c5"
+      },
+      "product_applied": false,
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-02.txt",
+        "prompt": "Create one standalone anime game illustration. The sole reference image is the identity and art-style model for the same 35-year-old woman. Keep her confident angular face, amber-brown eyes, brown high ponytail with swept layered fringe, orange headband, warm complexion and broad, strongly muscular boxer’s build. Express her age through the face and posture. Preserve the reference’s warm inked painterly anime style, emphasizing selective clean lines, simple shadow masses, matte skin and worn tactile cloth. Keep the narrative gesture readable at small size. No lettering, border, watermark, panel, collage, design sheet or auxiliary views. Show only this woman. Any person she addresses stays entirely out of frame.\n\nOne wide 16:9 narrative game CG at a bench near the village lodging. Moru has just finished mending a small well-loved cloth teddy bear. Wearing a charcoal rolled-sleeve overshirt over a cream tee, she sets the small bear upright on the tabletop, holding its side gently with one bare hand as she proudly shows its slightly crooked ear and a short line of repair stitches. A small spool and short cut thread lie on the table, with no needle sticking out. She glances toward the offscreen visitor with a tiny unapologetic smile. Work-worn fingers and delicate repair are the focus. Chest-up three-quarter angle, afternoon window light, soft timber and canvas shapes. The bear stays on the tabletop away from her face.\n",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "귀의 수선 실밥, 실타래, 탁자 위의 인형을 보여 주는 손과 당당한 미소 확인. 기준보다 크게 웃는 표정이지만 곰 인형을 껴안는 기존 휴식 컷과 구별됨."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v01.png",
+        "bytes": 2596988,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "83c881f9f1587f2c8ab20b9810f17eb6441ed98a7d70cfc3a3a7fa5b22faf4f8",
+        "blob_sha": "d137c2b85517266f33dd3e4845bf835033d57f9c"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-02-sol-v01.webp",
+        "bytes": 329452,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "9dc562286a281fe17e269f78145960dbeb1aba1a2dbfea589385ae6130dc1d3a",
+        "blob_sha": "f525adb10c359aafc9e6ac88cf52caccb3ad3010"
+      },
+      "drive_original": {
+        "id": "1U9NN5Tg8NU_V-jlqw0c_vVSZBczYl1gt",
+        "url": "https://drive.google.com/file/d/1U9NN5Tg8NU_V-jlqw0c_vVSZBczYl1gt/view?usp=drivesdk",
+        "sha256": "83c881f9f1587f2c8ab20b9810f17eb6441ed98a7d70cfc3a3a7fa5b22faf4f8",
+        "bytes": 2596988
+      },
+      "review": "귀의 수선 실밥, 실타래, 탁자 위의 인형을 보여 주는 손과 당당한 미소 확인. 기준보다 크게 웃는 표정이지만 곰 인형을 껴안는 기존 휴식 컷과 구별됨.",
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ]
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_04_v01",
+      "title": "마지막 경기",
+      "description": "모루가 글러브 곁에서 두려웠던 기억을 털어놓는다.",
+      "scene": {
+        "id": "br_fox_bond_04",
+        "condition": "joined(fox) AND syncBond next=4 AND p>=60; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/fox-base-v02.webp",
+        "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "url": "https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-base-v02.webp",
+        "dimensions": [
+          336,
+          508
+        ],
+        "bytes": 47788,
+        "sha256": "9aac36e178b8b9fee3a558a274733c4c928205bad03c96fd910c8630a140c678",
+        "blob_sha": "6bee89f063f26bedd243f3817789c86d8a933f3b",
+        "actual_input": "GitHub WebP를 픽셀 변경 없이 PNG로 디코딩하여 단일 참조 이미지로 첨부.",
+        "input_sha256": "e9e92b925fab72dd93b4058df120d61d95fed86a55867367e73ad201e053e6c5"
+      },
+      "product_applied": false,
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-04.txt",
+        "prompt": "Create one standalone anime game illustration. The sole reference image is the identity and art-style model for the same 35-year-old woman. Keep her confident angular face, amber-brown eyes, brown high ponytail with swept layered fringe, orange headband, warm complexion and broad, strongly muscular boxer’s build. Express her age through the face and posture. Preserve the reference’s warm inked painterly anime style, emphasizing selective clean lines, simple shadow masses, matte skin and worn tactile cloth. Keep the narrative gesture readable at small size. No lettering, border, watermark, panel, collage, design sheet or auxiliary views. Show only this woman. Any person she addresses stays entirely out of frame.\n\nOne wide 16:9 narrative game CG. On a quiet training bench inside the camp shelter late in the evening, Moru has just set a worn red lace-up boxing glove down after loosening its laces. One bare hand rests near the glove. She wears a muted indigo cotton work shirt with loose rolled sleeves. Her shoulders loosen and her gaze settles low for a beat as she admits a fear to someone outside frame. Dry eyes, held breath, composed, vulnerable only through the small change in posture. Profile three-quarter at bench level. Weak lamplight touches the glove and face, the empty shelter falls into cool gray. Depict only this present conversation. No boxing ring, flashback, injuries, crying or towel.\n",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "내려놓은 글러브, 풀린 끈과 내려간 시선으로 담담한 고백을 표현. 뒤쪽에 걸린 천은 희미한 배경이며 회상·링·수건 투척·눈물 없음. 인연 4 구간 전용."
+          }
+        ]
+      },
+      "spoiler_guard": "고백 컷은 인연4 재생 구간 전용. 같은 사실의 기존 공개 경로는 캠프3. 빠른 공개 및 범용 썸네일 금지.",
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-04-sol-v01.png",
+        "bytes": 2145704,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "9e055eabf038f979e983377b20a90a51dba410c05dba1938cf8c40a49a52cb79",
+        "blob_sha": "22ec0dcdd3b44299ceecf63c70b0fa9f700c9f38"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-04-sol-v01.webp",
+        "bytes": 199290,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "2fc45f02e81388a2982da0b987ef8a4369a9ee320c78c8d425d66d3b727747d4",
+        "blob_sha": "370a63ea938fbe2c5af99b7d701a7fca3eb76e68"
+      },
+      "drive_original": {
+        "id": "1U7zaoK4IiOER4lSjPj_ep31KJP9ZOjyO",
+        "url": "https://drive.google.com/file/d/1U7zaoK4IiOER4lSjPj_ep31KJP9ZOjyO/view?usp=drivesdk",
+        "sha256": "9e055eabf038f979e983377b20a90a51dba410c05dba1938cf8c40a49a52cb79",
+        "bytes": 2145704
+      },
+      "review": "내려놓은 글러브, 풀린 끈과 내려간 시선으로 담담한 고백을 표현. 뒤쪽에 걸린 천은 희미한 배경이며 회상·링·수건 투척·눈물 없음. 인연 4 구간 전용.",
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ]
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_05_v01",
+      "title": "오늘은 나랑 놀아요",
+      "description": "모루가 먼저 훈련을 끝내고 웃으며 함께 시간을 보내자고 한다.",
+      "scene": {
+        "id": "br_fox_bond_05",
+        "condition": "joined(fox) AND syncBond next=5 AND p>=100; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/fox-base-v02.webp",
+        "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "url": "https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-base-v02.webp",
+        "dimensions": [
+          336,
+          508
+        ],
+        "bytes": 47788,
+        "sha256": "9aac36e178b8b9fee3a558a274733c4c928205bad03c96fd910c8630a140c678",
+        "blob_sha": "6bee89f063f26bedd243f3817789c86d8a933f3b",
+        "actual_input": "GitHub WebP를 픽셀 변경 없이 PNG로 디코딩하여 단일 참조 이미지로 첨부.",
+        "input_sha256": "e9e92b925fab72dd93b4058df120d61d95fed86a55867367e73ad201e053e6c5"
+      },
+      "product_applied": false,
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-05.txt",
+        "prompt": "Create one standalone anime game illustration. The sole reference image is the identity and art-style model for the same 35-year-old woman. Keep her confident angular face, amber-brown eyes, brown high ponytail with swept layered fringe, orange headband, warm complexion and broad, strongly muscular boxer’s build. Express her age through the face and posture. Preserve the reference’s warm inked painterly anime style, emphasizing selective clean lines, simple shadow masses, matte skin and worn tactile cloth. Keep the narrative gesture readable at small size. No lettering, border, watermark, panel, collage, design sheet or auxiliary views. Show only this woman. Any person she addresses stays entirely out of frame.\n\nOne wide 16:9 narrative game CG. After easy practice at an outdoor village training corner, Moru has already taken both red gloves off. The pair rests plainly on the low fence beside her. In a muted olive athletic tee with cuffed short sleeves and charcoal training pants, she turns at the open gate toward her offscreen companion, smiling broadly and loosely pointing with one bare thumb along a path away from training, inviting them to spend the rest of the afternoon together. Natural broad shoulders and relaxed posture, head and face visible, 3/4 mid-length view. Warm late-day light, an unremarkable village path and canvas awnings, open space in the direction she’s heading. No towel, fight, cheering crowds, fireworks or scene text.\n",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "벗어 둔 붉은 글러브 한 쌍, 편한 차림, 열린 문, 크게 웃는 표정과 손짓 확인. 엄지가 길의 방향을 정확히 가리키기보다 어깨 너머를 가리키지만 훈련 종료 동작은 분명함."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-05-sol-v01.png",
+        "bytes": 2816474,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "a80149f07db2d0ceba1495dc77a1697d224b3aa88873dc23c8227da0cc3bd5a6",
+        "blob_sha": "f122a06e07f8e46e956e721cdb62dcf35ad264dd"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-05-sol-v01.webp",
+        "bytes": 413814,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "ebea7a9a2011e380099a331ae97dd6730d65993b1ac14c87629a2154902d8912",
+        "blob_sha": "b1e30d9f041382c2b878f252cd76cceca77d354a"
+      },
+      "drive_original": {
+        "id": "1zf4iai7rhbxlkFe0LOUDbnu2Yh4ZtnHx",
+        "url": "https://drive.google.com/file/d/1zf4iai7rhbxlkFe0LOUDbnu2Yh4ZtnHx/view?usp=drivesdk",
+        "sha256": "a80149f07db2d0ceba1495dc77a1697d224b3aa88873dc23c8227da0cc3bd5a6",
+        "bytes": 2816474
+      },
+      "review": "벗어 둔 붉은 글러브 한 쌍, 편한 차림, 열린 문, 크게 웃는 표정과 손짓 확인. 엄지가 길의 방향을 정확히 가리키기보다 어깨 너머를 가리키지만 훈련 종료 동작은 분명함.",
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ]
+    },
+    {
+      "asset_id": "br_a1_fox_guard_v01",
+      "title": "기존 권투 가드",
+      "description": "자신감 있는 기본 가드 전신. 출격 포즈 참고. 하의·신발·소품 세부는 총괄 검수 대상.",
+      "scene": {
+        "id": "br_fox_sortie",
+        "condition": "joined(fox) AND 실제 모루 대장 편성 출격 전"
+      },
+      "source": "reused_link",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+        "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "url": "https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-guard-v01.webp",
+        "dimensions": [
+          768,
+          1024
+        ],
+        "bytes": 85544,
+        "sha256": "24d3947054525d4d7d0e77ccfd407da09591269fbbea149bffb8093f91c6c9b6",
+        "blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04"
+      },
+      "generation": null,
+      "original": null,
+      "webp": {
+        "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+        "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "url": "https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-guard-v01.webp",
+        "dimensions": [
+          768,
+          1024
+        ],
+        "bytes": 85544,
+        "sha256": "24d3947054525d4d7d0e77ccfd407da09591269fbbea149bffb8093f91c6c9b6",
+        "blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04"
+      },
+      "product_applied": false,
+      "review": "자신감 있는 기본 가드 전신. 출격 포즈 참고. 하의·신발·소품 세부는 총괄 검수 대상.",
+      "drive_original": {
+        "id": "12E0CM9CX20ebaqa6QEDqTMIjI3uTecTK",
+        "url": "https://drive.google.com/file/d/12E0CM9CX20ebaqa6QEDqTMIjI3uTecTK/view?usp=drivesdk",
+        "scope": "prior shared two-pose PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "sha256": "5cb4decea77dd60decac460f4fad1df0f111e3b1990c0465ed71914fb4bdb987",
+        "bytes": 1930097
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_bear_v01",
+      "title": "기존 곰 인형 휴식",
+      "description": "인형을 안고 쉬는 일상 포즈 참고. 수선 장면과 손동작이 달라 인연 2에는 새 수선 컷을 연결.",
+      "scene": {
+        "id": "br_fox_daily_10",
+        "condition": "joined(fox) AND 실제 방문/현장 가능·비경보"
+      },
+      "source": "reused_link",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/fox-bear-v01.webp",
+        "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "url": "https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-bear-v01.webp",
+        "dimensions": [
+          768,
+          1024
+        ],
+        "bytes": 114132,
+        "sha256": "de807b10d969b81c74e02adff55d3b2d30d403f2a92646657c6c0eae47df73d5",
+        "blob_sha": "065b6249d6699a341eabceddbbd9e7e571f14cc7"
+      },
+      "generation": null,
+      "original": null,
+      "webp": {
+        "path": "squad/art-concepts/br-character/fox-bear-v01.webp",
+        "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "url": "https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/fox-bear-v01.webp",
+        "dimensions": [
+          768,
+          1024
+        ],
+        "bytes": 114132,
+        "sha256": "de807b10d969b81c74e02adff55d3b2d30d403f2a92646657c6c0eae47df73d5",
+        "blob_sha": "065b6249d6699a341eabceddbbd9e7e571f14cc7"
+      },
+      "product_applied": false,
+      "review": "인형을 안고 쉬는 일상 포즈 참고. 수선 장면과 손동작이 달라 인연 2에는 새 수선 컷을 연결.",
+      "drive_original": {
+        "id": "12E0CM9CX20ebaqa6QEDqTMIjI3uTecTK",
+        "url": "https://drive.google.com/file/d/12E0CM9CX20ebaqa6QEDqTMIjI3uTecTK/view?usp=drivesdk",
+        "scope": "prior shared two-pose PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "sha256": "5cb4decea77dd60decac460f4fad1df0f111e3b1990c0465ed71914fb4bdb987",
+        "bytes": 1930097
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_fullbody_v02",
+      "title": "대표 전신",
+      "description": "휴게소 문 앞. 앞치마를 맨 모루가 두 글러브를 한 손에 들고 손님을 맞는다.",
+      "scene": {
+        "id": "join_fox",
+        "condition": "joined(fox) AND NOT seen(join_fox) AND 기존 after 큐"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/assets/town/portraits.webp",
+        "commit_sha": "b3b1663c646e4a67274eb259240c66c9033b2c7e",
+        "url": "https://github.com/Ssuuks/Webpages/blob/b3b1663c646e4a67274eb259240c66c9033b2c7e/squad/assets/town/portraits.webp",
+        "dimensions": [
+          576,
+          576
+        ],
+        "bytes": 110018,
+        "sha256": "0539a9f0395f52ee22773df3c670e77ed95b88228063969caa74eac86c67b3ec",
+        "blob_sha": "ec88e32e23442c1736ae89070edb719b980de1a9",
+        "crop_px": [
+          0,
+          192,
+          192,
+          384
+        ],
+        "input_dimensions": [
+          192,
+          192
+        ],
+        "input_sha256": "13cd5df9a534dd9c8235b73401c7dca3b06bc55387509a27083e4fe1fe7bb565",
+        "actual_input": "제품 초상 시트에서 모루 한 칸을 PNG로 잘라 단일 이미지로 첨부."
+      },
+      "product_applied": false,
+      "usage": "L3 합류 캐릭터 카드 후보. 같은 장면의 배식 CG와 별도 용도.",
+      "variant": "v02",
+      "revision_of": "br_a1_fox_sol_fullbody_v01",
+      "adoption": "pending_user_selection",
+      "review": "탱크탑과 허리 앞치마, 포니테일·주황 머리띠·뺨 붕대·붉은 글러브 확인. 팔과 어깨가 v01보다 가볍고 양쪽 부츠까지 보인다. 어깨 수건과 손목 붕대는 제품 초상에서 따라온 소품.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/fullbody-v02.txt",
+        "prompt": "Create one standalone full-resolution anime story illustration of Moru, the same adult 35-year-old boxer and innkeeper as in the sole attached product portrait. Use this portrait as the identity, physique and costume anchor. Keep the brown high ponytail with swept fringe, vivid orange headband, warm complexion, amber-brown eyes and the small crossed cheek bandage. Match her attractive feminine face, lively eyes and compact athletic silhouette from the portrait: lightly defined shoulders, gently toned arms, tapered waist and balanced adult proportions. Arms look strong in action with smooth, simple contours. Her smile has a touch of mischief and warmth. Draw in readable hand-inked anime lines and painterly patches of warm color, with restrained texture and natural lighting. Use full-resolution drawing and avoid pixelation. Single composition and one subject. Any other person remains outside frame. No text, border, watermark, panels or auxiliary views.\n\nPortrait 2:3 game character illustration, full body from ponytail to both boots with margin. In the doorway of a modest roadside rest stop, Moru stands easily, weight on one leg, and gives a sidelong welcoming smile. She wears her fitted off-white athletic tank top with charcoal trim, practical cropped brown work trousers and worn leather boots. Tie a rust canvas waist apron over the trousers, leaving her tank neckline and bare shoulders visible. In her lowered hand, hang her two old red boxing gloves from their straps. Village doorway with sandstone and timber, quiet morning light, simple shapes. Emphasize the attractive grounded silhouette, cheerful face and visible tank top. No overshirt, guard pose, bodybuilder proportions or thick vascular muscle detail.\n",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "탱크탑과 허리 앞치마, 포니테일·주황 머리띠·뺨 붕대·붉은 글러브 확인. 팔과 어깨가 v01보다 가볍고 양쪽 부츠까지 보인다. 어깨 수건과 손목 붕대는 제품 초상에서 따라온 소품."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v02.png",
+        "bytes": 2632489,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "cfe19f528ce71476ba6bdb15a72952e69239227c14c1dae678cccc8072003fc4",
+        "blob_sha": "ee46df6d7cc56d16147a9bb3aef8e5057211055e"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v02.webp",
+        "bytes": 373746,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "0f8f7500e279b1d7782332d641766434f7dfe10d78d652b5b29f86800ee51c56",
+        "blob_sha": "104bbd0e558973bee98da45368ebb274260ea842"
+      },
+      "drive_original": {
+        "id": "12aRz4t8aLmJjWmycytWLMSGViX9tVlyi",
+        "url": "https://drive.google.com/file/d/12aRz4t8aLmJjWmycytWLMSGViX9tVlyi/view?usp=drivesdk",
+        "bytes": 2632489,
+        "sha256": "cfe19f528ce71476ba6bdb15a72952e69239227c14c1dae678cccc8072003fc4"
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_serving_v02",
+      "title": "국밥 한 그릇",
+      "description": "휴게소에서 방금 도착한 손님 앞으로 따뜻한 국밥을 내려놓는다.",
+      "scene": {
+        "id": "join_fox",
+        "condition": "joined(fox) AND NOT seen(join_fox) AND 기존 after 큐"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/assets/town/portraits.webp",
+        "commit_sha": "b3b1663c646e4a67274eb259240c66c9033b2c7e",
+        "url": "https://github.com/Ssuuks/Webpages/blob/b3b1663c646e4a67274eb259240c66c9033b2c7e/squad/assets/town/portraits.webp",
+        "dimensions": [
+          576,
+          576
+        ],
+        "bytes": 110018,
+        "sha256": "0539a9f0395f52ee22773df3c670e77ed95b88228063969caa74eac86c67b3ec",
+        "blob_sha": "ec88e32e23442c1736ae89070edb719b980de1a9",
+        "crop_px": [
+          0,
+          192,
+          192,
+          384
+        ],
+        "input_dimensions": [
+          192,
+          192
+        ],
+        "input_sha256": "13cd5df9a534dd9c8235b73401c7dca3b06bc55387509a27083e4fe1fe7bb565",
+        "actual_input": "제품 초상 시트에서 모루 한 칸을 PNG로 잘라 단일 이미지로 첨부."
+      },
+      "product_applied": false,
+      "variant": "v02",
+      "revision_of": "br_a1_fox_sol_serving_v01",
+      "adoption": "pending_user_selection",
+      "review": "민소매 탱크탑 위 앞치마가 보이고, 팔 실루엣과 국밥 그릇·손동작을 확인했다. 그릇 전체가 들어오며 포니테일 윗부분은 화면 가장자리에 닿는다.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/serving-v02.txt",
+        "prompt": "Create one standalone full-resolution anime story illustration of Moru, the same adult 35-year-old boxer and innkeeper as in the sole attached product portrait. Use this portrait as the identity, physique and costume anchor. Keep the brown high ponytail with swept fringe, vivid orange headband, warm complexion, amber-brown eyes and the small crossed cheek bandage. Match her attractive feminine face, lively eyes and compact athletic silhouette from the portrait: lightly defined shoulders, gently toned arms, tapered waist and balanced adult proportions. Arms look strong in action with smooth, simple contours. Her smile has a touch of mischief and warmth. Draw in readable hand-inked anime lines and painterly patches of warm color, with restrained texture and natural lighting. Use full-resolution drawing and avoid pixelation. Single composition and one subject. Any other person remains outside frame. No text, border, watermark, panels or auxiliary views.\n\nWide 16:9 narrative game CG inside her roadside rest stop. Across a wooden counter, Moru is setting down one bowl of steaming Korean gukbap for the offscreen diner. Her bare hand steadies the side of the bowl. She wears the reference's off-white sleeveless athletic tank top, clearly visible at the shoulders and neckline, underneath a faded russet canvas bib apron with narrow straps. No sleeves or outer shirt. Her eyes lift toward the diner with a quietly pleased, welcoming smile. Medium view from the guest's eye level. Keep the entire bowl and her placing hand within the safe center area, with a modest margin above her head. Soft daylight and an old stockpot off to one side. Suggest fine wrist and forearm tone without exaggeration. Wisps of steam stay below her face.\n",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "민소매 탱크탑 위 앞치마가 보이고, 팔 실루엣과 국밥 그릇·손동작을 확인했다. 그릇 전체가 들어오며 포니테일 윗부분은 화면 가장자리에 닿는다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v02.png",
+        "bytes": 2527974,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "0e673e5001456ff00ec4428072fc685a3f782535d926869f38089f7cedf1b008",
+        "blob_sha": "0540b75103269bef5b570c19f7371aff3ac85f48"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-serving-sol-v02.webp",
+        "bytes": 350626,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "dc33f7801e5334655f45ce66657054b1143ac2c10cd11aaba528bde3f86c2586",
+        "blob_sha": "30959c97ab55fffd799170ff61e89968d66f6967"
+      },
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "drive_original": {
+        "id": "1EW5Vd84FemiHqyRVUn5z9lf-lF2n7wwr",
+        "url": "https://drive.google.com/file/d/1EW5Vd84FemiHqyRVUn5z9lf-lF2n7wwr/view?usp=drivesdk",
+        "bytes": 2527974,
+        "sha256": "0e673e5001456ff00ec4428072fc685a3f782535d926869f38089f7cedf1b008"
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_03_v02",
+      "title": "좋은 눈을 가졌네요",
+      "description": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+      "scene": {
+        "id": "br_fox_bond_03",
+        "condition": "joined(fox) AND syncBond next=3 AND p>=30; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/assets/town/portraits.webp",
+        "commit_sha": "b3b1663c646e4a67274eb259240c66c9033b2c7e",
+        "url": "https://github.com/Ssuuks/Webpages/blob/b3b1663c646e4a67274eb259240c66c9033b2c7e/squad/assets/town/portraits.webp",
+        "dimensions": [
+          576,
+          576
+        ],
+        "bytes": 110018,
+        "sha256": "0539a9f0395f52ee22773df3c670e77ed95b88228063969caa74eac86c67b3ec",
+        "blob_sha": "ec88e32e23442c1736ae89070edb719b980de1a9",
+        "crop_px": [
+          0,
+          192,
+          192,
+          384
+        ],
+        "input_dimensions": [
+          192,
+          192
+        ],
+        "input_sha256": "13cd5df9a534dd9c8235b73401c7dca3b06bc55387509a27083e4fe1fe7bb565",
+        "actual_input": "제품 초상 시트에서 모루 한 칸을 PNG로 잘라 단일 이미지로 첨부."
+      },
+      "product_applied": false,
+      "variant": "v02",
+      "revision_of": "br_a1_fox_sol_bond_03_v01",
+      "adoption": "pending_user_selection",
+      "review": "팔꿈치를 굽혀 글러브를 어깨 옆까지 내미는 자세와 차콜 탱크탑, 약간 웃는 표정을 확인했다. 어깨와 팔이 탄탄하게 보이면서 v01의 과장된 근육 분할과 잽 실루엣은 완화됐다.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-03-v02.txt",
+        "prompt": "Create one standalone full-resolution anime story illustration of Moru, the same adult 35-year-old boxer and innkeeper as in the sole attached product portrait. Use this portrait as the identity, physique and costume anchor. Keep the brown high ponytail with swept fringe, vivid orange headband, warm complexion, amber-brown eyes and the small crossed cheek bandage. Match her attractive feminine face, lively eyes and compact athletic silhouette from the portrait: lightly defined shoulders, gently toned arms, tapered waist and balanced adult proportions. Arms look strong in action with smooth, simple contours. Her smile has a touch of mischief and warmth. Draw in readable hand-inked anime lines and painterly patches of warm color, with restrained texture and natural lighting. Use full-resolution drawing and avoid pixelation. Single composition and one subject. Any other person remains outside frame. No text, border, watermark, panels or auxiliary views.\n\nWide 16:9 story CG of a calm boxing lesson on packed earth in the village training corner. Moru wears a fitted charcoal athletic tank with practical earth-tone training trousers. She holds one battered red glove gently forward beside shoulder height as an easy stationary target, with the elbow clearly bent and the other red glove close to her ribs. Relaxed shoulder line. Softly defined, compact upper arms. Her focused eyes and small approving smile show she has just seen the offscreen learner spot an opening. Three-quarter view from the partner's eye level with a simple fence and open space on the learner's side. Cool clear morning, face and hands readable with safe margins. No extended punch, impact, movement effect, opponent, neck towel or overshirt.\n",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "팔꿈치를 굽혀 글러브를 어깨 옆까지 내미는 자세와 차콜 탱크탑, 약간 웃는 표정을 확인했다. 어깨와 팔이 탄탄하게 보이면서 v01의 과장된 근육 분할과 잽 실루엣은 완화됐다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v02.png",
+        "bytes": 2865223,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "1ed2a609913eb1342744499037694bf77250b16cb6ea613b702a93ada9a83587",
+        "blob_sha": "5790a1af57e260d1814880246e30265eaeeebaae"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v02.webp",
+        "bytes": 444702,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "1565abecfbea10cf645c3ed944a7545cd545662b22e4292ed2fa3d0ed2798b09",
+        "blob_sha": "d25763aec28708bfb6b76fd3474ff64db04b9034"
+      },
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "drive_original": {
+        "id": "1_kBQApevJSGhFdk_saBLDxJX_xRK4jfU",
+        "url": "https://drive.google.com/file/d/1_kBQApevJSGhFdk_saBLDxJX_xRK4jfU/view?usp=drivesdk",
+        "bytes": 2865223,
+        "sha256": "1ed2a609913eb1342744499037694bf77250b16cb6ea613b702a93ada9a83587"
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_serving_v03",
+      "title": "국밥 한 그릇",
+      "description": "휴게소에서 방금 도착한 손님 앞으로 따뜻한 국밥을 내려놓는다.",
+      "scene": {
+        "id": "join_fox",
+        "condition": "joined(fox) AND NOT seen(join_fox) AND 기존 after 큐"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v02.png",
+        "bytes": 2527974,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "0e673e5001456ff00ec4428072fc685a3f782535d926869f38089f7cedf1b008",
+        "blob_sha": "0540b75103269bef5b570c19f7371aff3ac85f48",
+        "commit_sha": "5d20f2237f75e959e7ad952f3492b173588071c0",
+        "actual_input": "해당 v02 장면의 PNG 한 장을 편집 대상으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/5d20f2237f75e959e7ad952f3492b173588071c0/squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v02.png"
+      },
+      "product_applied": false,
+      "variant": "v03",
+      "revision_of": "br_a1_fox_sol_serving_v02",
+      "adoption": "pending_user_selection",
+      "review": "그릇으로 내려간 시선, 고개를 숙인 각도, 입을 다문 작은 미소를 확인했다. 국밥과 손, 탱크탑과 앞치마가 화면에 들어온다. 머리 윗부분은 v02처럼 화면 가장자리에 닿는다.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "Edit the supplied wide game illustration of adult Moru serving gukbap. Change the character's expression, eye direction and head angle. Turn her face into a gentle three-quarter profile angled down toward the bowl. Her gaze follows the bowl and her own placing hand. Lower her upper eyelids and relax her brows. Her mouth is CLOSED with a very slight, tender asymmetrical smile, zero visible teeth. This is the unguarded little smile she has while making sure the guest gets their meal, without looking toward the camera. Make the downward angle and shut lips unequivocally readable at thumbnail size. Keep the same specific facial anatomy, cross-shaped cheek bandage, adult age, orange headband, high brown ponytail, attractive athletic proportions, sleeveless tank and apron. Preserve the 16:9 single scene, hands, bowl, setting, lighting and linework. Keep the entire bowl visible. One illustration.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/serving-v03.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "그릇으로 내려간 시선, 고개를 숙인 각도, 입을 다문 작은 미소를 확인했다. 국밥과 손, 탱크탑과 앞치마가 화면에 들어온다. 머리 윗부분은 v02처럼 화면 가장자리에 닿는다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v03.png",
+        "bytes": 2353208,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "3e43938f884e95b61556ffdfbe1f1c03b7fd62bf2dc39fde41a6ea670615999f",
+        "blob_sha": "855c61af6457a55e3ee2ea4cd8c10179818ace5f"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-serving-sol-v03.webp",
+        "bytes": 316616,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "36a0e250dcd946e7becb2b6f89e186124e7264f507c60e036862a9e348d73e49",
+        "blob_sha": "85163f898c07f3252cce8d06ba25bef2fc0c0f4f"
+      },
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "drive_original": {
+        "id": "1Q_bn5YSjnBbFFWFUUJiBGjPEiu5M5Qhq",
+        "url": "https://drive.google.com/file/d/1Q_bn5YSjnBbFFWFUUJiBGjPEiu5M5Qhq/view?usp=drivesdk",
+        "bytes": 2353208,
+        "sha256": "3e43938f884e95b61556ffdfbe1f1c03b7fd62bf2dc39fde41a6ea670615999f"
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_03_v03",
+      "title": "좋은 눈을 가졌네요",
+      "description": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+      "scene": {
+        "id": "br_fox_bond_03",
+        "condition": "joined(fox) AND syncBond next=3 AND p>=30; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v02.png",
+        "bytes": 2865223,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "1ed2a609913eb1342744499037694bf77250b16cb6ea613b702a93ada9a83587",
+        "blob_sha": "5790a1af57e260d1814880246e30265eaeeebaae",
+        "commit_sha": "5d20f2237f75e959e7ad952f3492b173588071c0",
+        "actual_input": "해당 v02 장면의 PNG 한 장을 편집 대상으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/5d20f2237f75e959e7ad952f3492b173588071c0/squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v02.png"
+      },
+      "product_applied": false,
+      "variant": "v03",
+      "revision_of": "br_a1_fox_sol_bond_03_v02",
+      "adoption": "pending_user_selection",
+      "review": "고개를 오른쪽으로 돌려 글러브 너머를 보는 옆얼굴, 좁힌 눈매와 다문 입을 확인했다. 몸과 글러브 자세, 탱크탑과 훈련장 구도를 유지했다.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "Edit the supplied wide game illustration of adult Moru training with red boxing gloves. Change her head orientation, eye direction, eyebrows and mouth to show quiet, analytical concentration. While her body remains in place, turn her face to screen RIGHT to a distinctly side-on three-quarter angle, chin slightly tucked. She is tracking the imagined learner's glove position just beyond her raised glove, not making eye contact with the viewer. Narrow the eyes attentively and draw the brows together a little. Her CLOSED lips rest neutrally with NO smile, and her cheek and jaw remain relaxed. This is an observant coach about to offer a correction, never grimacing, angry, or strained. Make the narrower eyes, neutral mouth and directional gaze read clearly at thumbnail size. Preserve her facial identity, cross-shaped cheek bandage, orange headband, brown ponytail, feminine athletic physique, charcoal tank top, bent-elbow practice pose and both gloves. Keep the same outdoor practice yard and the original single wide composition. One illustration.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-03-v03.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "고개를 오른쪽으로 돌려 글러브 너머를 보는 옆얼굴, 좁힌 눈매와 다문 입을 확인했다. 몸과 글러브 자세, 탱크탑과 훈련장 구도를 유지했다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v03.png",
+        "bytes": 2674053,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "43afbcfa4b3ccac46cb8139d3c0ebddcf4bc5d1dfcccf86a44b5b99e665df8bc",
+        "blob_sha": "f4f4f1759ccf7a519b6a880a4f3299a585140434"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v03.webp",
+        "bytes": 396692,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "27aa83feb9a7a3f7f82a12047f0486dac8e5ad194d58f2d4ac090f8dc493df79",
+        "blob_sha": "0c697dd32dfed91a1811f17a60ad0fe4f43741d4"
+      },
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "drive_original": {
+        "id": "1-_YLVX68SjAA2DGyPrulAFfJOB82bBLr",
+        "url": "https://drive.google.com/file/d/1-_YLVX68SjAA2DGyPrulAFfJOB82bBLr/view?usp=drivesdk",
+        "bytes": 2674053,
+        "sha256": "43afbcfa4b3ccac46cb8139d3c0ebddcf4bc5d1dfcccf86a44b5b99e665df8bc"
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_fullbody_v04",
+      "title": "대표 전신",
+      "description": "휴게소 문 앞. 앞치마를 맨 모루가 두 글러브를 한 손에 들고 손님을 맞는다.",
+      "scene": {
+        "id": "join_fox",
+        "condition": "joined(fox) AND NOT seen(join_fox) AND 기존 after 큐"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v02.png",
+        "bytes": 2632489,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "cfe19f528ce71476ba6bdb15a72952e69239227c14c1dae678cccc8072003fc4",
+        "blob_sha": "ee46df6d7cc56d16147a9bb3aef8e5057211055e",
+        "commit_sha": "090638dc05f9ae9f334841ca33bb83073d53e99c",
+        "actual_input": "해당 장면의 기존 PNG 한 장을 외형 기준으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/090638dc05f9ae9f334841ca33bb83073d53e99c/squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v02.png"
+      },
+      "product_applied": false,
+      "usage": "L3 합류 캐릭터 카드 후보. 같은 장면의 배식 CG와 별도 용도.",
+      "variant": "v04",
+      "revision_of": "br_a1_fox_sol_fullbody_v02",
+      "adoption": "pending_user_selection",
+      "review": "코와 양쪽 눈이 정면을 향하고 카메라를 곧게 본다. 양개문 중심에 서서 한 손을 허리에 얹고 다른 손에 붉은 글러브를 든다. 머리와 두 부츠가 프레임 안에 들어온다.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "Redesign the supplied adult Moru full-body illustration as a genuinely FRONT-FACING character portrait. Draw her head on the central axis, nose directed straight at the viewer, both eyes equally visible and looking directly out, head upright without a three-quarter turn. Camera exactly square to her face and shoulders. Let her give an open confident grin, playful and welcoming. A distinct full-body pose: standing squarely in the center of the inn's open double doorway, one boot subtly forward, one hand resting at the waist apron, the other holding the pair of red boxing gloves at knee level. Preserve her exact adult identity, warm complexion, crossed cheek bandage, orange headband, brown high ponytail, off-white athletic tank with dark trim, rust apron, toned athletic body and brown boots. Use the reference's warm hand-inked anime illustration finish. Vertical 2:3 frame with clear margin above the hair and below both boots. A single complete illustration with no lettering, panels, or inset portraits.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/fullbody-v04.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "코와 양쪽 눈이 정면을 향하고 카메라를 곧게 본다. 양개문 중심에 서서 한 손을 허리에 얹고 다른 손에 붉은 글러브를 든다. 머리와 두 부츠가 프레임 안에 들어온다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v04.png",
+        "bytes": 2740767,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "d1f3c3254052c8975608d24885d838e856360f6f97cd52de4331b7b7863ce5f7",
+        "blob_sha": "9ddee2ecf465ab3e1db6e40986b43940f0059720"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v04.webp",
+        "bytes": 425746,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "a719efc9222efe09d593102bc3ad32d346d4eaa5bb59c93562fd1f7f4cfda207",
+        "blob_sha": "beecf11f864e55b6f39223590f26a81f4bdfd0f3"
+      },
+      "drive_original": {
+        "id": "1iuZ4o1TkdHcPE_2YQmPySvtWMrYkHGjh",
+        "url": "https://drive.google.com/file/d/1iuZ4o1TkdHcPE_2YQmPySvtWMrYkHGjh/view?usp=drivesdk",
+        "bytes": 2740767,
+        "sha256": "d1f3c3254052c8975608d24885d838e856360f6f97cd52de4331b7b7863ce5f7"
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_03_v04",
+      "title": "좋은 눈을 가졌네요",
+      "description": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+      "scene": {
+        "id": "br_fox_bond_03",
+        "condition": "joined(fox) AND syncBond next=3 AND p>=30; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v03.png",
+        "bytes": 2674053,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "43afbcfa4b3ccac46cb8139d3c0ebddcf4bc5d1dfcccf86a44b5b99e665df8bc",
+        "blob_sha": "f4f4f1759ccf7a519b6a880a4f3299a585140434",
+        "commit_sha": "090638dc05f9ae9f334841ca33bb83073d53e99c",
+        "actual_input": "해당 장면의 기존 PNG 한 장을 외형 기준으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/090638dc05f9ae9f334841ca33bb83073d53e99c/squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v03.png"
+      },
+      "product_applied": false,
+      "variant": "v04",
+      "revision_of": "br_a1_fox_sol_bond_03_v03",
+      "adoption": "pending_user_selection",
+      "review": "모루를 화면 오른쪽에 배치했다. 얼굴과 눈, 들어 올린 글러브가 모두 화면 왼쪽을 향하고 차양 아래 상대가 설 공간을 비웠다. 보이는 쪽 뺨에 붕대가 그려져 v03과 착용 쪽이 다르게 읽힌다.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "Recompose the supplied adult Moru boxing lesson as an entirely new LEFT-FACING camera setup. Place Moru on the RIGHT half of the wide frame, and place the empty space where the offscreen trainee stands on the LEFT half of the frame. Left means the viewer's left edge of the finished image. Her nose points viewer-left and both her eyes and attention are aimed viewer-left, past the raised red glove positioned immediately to the LEFT of her nose. The camera sees her in a clear left-facing three-quarter profile, not front-facing. She holds the raised glove at shoulder height with a visibly bent elbow in a stationary lesson gesture, the other glove near her ribs. Lips closed and neutral, attentive eyes, focused coach giving a moment for the learner to read the opening. Compose anew, not a pixel mirror: build a diagonal fence behind the right-hand character and put a canvas awning and clear practice space on the left. Preserve her distinct crossed cheek bandage, brown ponytail, orange headband, athletic feminine build, charcoal tank top, warm inked anime finish and two worn red gloves. Daylight practice yard, 16:9 game CG, single illustration, one woman, no visible trainee, attack effects, insets or text.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-03-v04.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "모루를 화면 오른쪽에 배치했다. 얼굴과 눈, 들어 올린 글러브가 모두 화면 왼쪽을 향하고 차양 아래 상대가 설 공간을 비웠다. 보이는 쪽 뺨에 붕대가 그려져 v03과 착용 쪽이 다르게 읽힌다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v04.png",
+        "bytes": 3079985,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "32f0ea90b7de2c6d6b746a39b46f8ebd07dec5f7550ddadec288b92507ac73aa",
+        "blob_sha": "0654effc53907fc9f51b0efefc38c61e14769398"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v04.webp",
+        "bytes": 518618,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "7d93ec3d6e6bf471898bca4fae288cb2bc56a9e6855ba2fb2730bca9ca0b60eb",
+        "blob_sha": "2dd17a7b13b62b4e2e94e21926c297142a462890"
+      },
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "drive_original": {
+        "id": "1FCVER_GPDJuqSBfW7VFY68EpcKm1YORJ",
+        "url": "https://drive.google.com/file/d/1FCVER_GPDJuqSBfW7VFY68EpcKm1YORJ/view?usp=drivesdk",
+        "bytes": 3079985,
+        "sha256": "32f0ea90b7de2c6d6b746a39b46f8ebd07dec5f7550ddadec288b92507ac73aa"
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_03_v05",
+      "title": "좋은 눈을 가졌네요",
+      "description": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+      "scene": {
+        "id": "br_fox_bond_03",
+        "condition": "joined(fox) AND syncBond next=3 AND p>=30; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v04.png",
+        "bytes": 3079985,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "32f0ea90b7de2c6d6b746a39b46f8ebd07dec5f7550ddadec288b92507ac73aa",
+        "blob_sha": "0654effc53907fc9f51b0efefc38c61e14769398",
+        "commit_sha": "bf5e1d159110d26755b0c8029756f83fef1dc141",
+        "actual_input": "해당 장면의 기존 PNG 한 장을 외형 기준으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/bf5e1d159110d26755b0c8029756f83fef1dc141/squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v04.png"
+      },
+      "product_applied": false,
+      "variant": "v05",
+      "revision_of": "br_a1_fox_sol_bond_03_v04",
+      "adoption": "pending_user_selection",
+      "review": "모루가 화면 오른쪽에서 왼쪽을 향하고 머리부터 두 부츠까지 들어온다. 인물 높이는 화면의 약 절반이며, 차양·마당·울타리가 훈련 공간을 먼저 보여 준다. 작은 화면에서는 표정 세부가 약해져 장소 도입 컷에 적합하다.",
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "Create an environmental wide establishing shot for the same adult Moru boxing lesson. Use the supplied image for character identity, charcoal tank top, dark brown trousers, auburn ponytail, orange headband and red gloves. The camera has stepped at least six meters back. Moru is FULL BODY, both boots visible, on the far RIGHT third, and only about 38 percent of the frame's HEIGHT. She looks toward viewer-left, one red glove raised on a bent elbow, demonstrating a tiny pause for the unseen learner. Leave the center and left as an open practice lane of packed earth and quiet fence, with a shade awning creating a strong foreground diagonal. Add a near corner post and distant foothills so the three layers of depth read at thumbnail size. Top and sides show open space; avoid a bust cut, close-up, or face filling the frame. The right cheek adhesive bandage can be hidden at this viewing angle; do not add an obvious patch on the visible cheek. Same warm line-and-color anime game illustration style, clear morning light, 16:9. One illustration, a single adult woman, no text, no visible trainee, no inset panels.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-03-v05.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "모루가 화면 오른쪽에서 왼쪽을 향하고 머리부터 두 부츠까지 들어온다. 인물 높이는 화면의 약 절반이며, 차양·마당·울타리가 훈련 공간을 먼저 보여 준다. 작은 화면에서는 표정 세부가 약해져 장소 도입 컷에 적합하다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v05.png",
+        "bytes": 3122729,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "e8fc0b5997862b735ab35003fde896d2fa3b04a9a402fda3490c9fa945e19107",
+        "blob_sha": "9e75600a6c16ca3dc6eb1bbb08d428c3236535f5"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v05.webp",
+        "bytes": 555482,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "4e288760f37a6f3722ed275fda0ea45ba8f0c4b9b483c582cc460c1914b90b30",
+        "blob_sha": "7b09733a7017a0703c14d5dbb0bc8ba952727d22"
+      },
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "drive_original": {
+        "id": "1zJKD_TE2I7A7f8vdM2679hrlbCYtRbWA",
+        "url": "https://drive.google.com/file/d/1zJKD_TE2I7A7f8vdM2679hrlbCYtRbWA/view?usp=drivesdk",
+        "bytes": 3122729,
+        "sha256": "e8fc0b5997862b735ab35003fde896d2fa3b04a9a402fda3490c9fa945e19107"
+      }
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_02_v05",
+      "title": "내 거예요",
+      "description": "모루가 수선을 끝낸 곰 인형을 탁자에 세워 조금 삐뚤어진 귀를 보여 준다.",
+      "scene": {
+        "id": "br_fox_bond_02",
+        "condition": "joined(fox) AND syncBond next=2 AND p>=10; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v01.png",
+        "bytes": 2596988,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "83c881f9f1587f2c8ab20b9810f17eb6441ed98a7d70cfc3a3a7fa5b22faf4f8",
+        "blob_sha": "d137c2b85517266f33dd3e4845bf835033d57f9c",
+        "commit_sha": "bf5e1d159110d26755b0c8029756f83fef1dc141",
+        "actual_input": "해당 장면의 기존 PNG 한 장을 외형 기준으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/bf5e1d159110d26755b0c8029756f83fef1dc141/squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v01.png"
+      },
+      "product_applied": false,
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "Recompose this adult Moru teddy-bear repair scene into a single intimate 16:9 INSERT SHOT at the wooden tabletop. Extreme foreground focus on her bare boxer hands and the small worn cloth teddy, not a centered face portrait. The bear sits on the table and occupies the central third of the image. One broad hand cradles its back and the other curls its index finger gently under the slightly crooked mended ear to show exactly three visible repair stitches. Her fingers have realistic simple anatomy, gentle grip. Keep a tiny spool and a short strand of clipped thread nearby. Show only a partial glimpse of Moru's softly smiling mouth and chin in the upper left corner, with a strand of chestnut hair and charcoal rolled fabric; the eyes and top of the head intentionally remain outside the crop. The cloth bear, asymmetrical ear and tenderness of her hands tell the story. Natural warm afternoon light, quiet soft wood around her hands, readable contrast and warm inked anime style. One frame, no text, inset, other figure, extra hand, loose needle, hugging pose or second doll.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-02-v05.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "탁자 가까이에서 두 손과 곰 인형의 삐뚤어진 귀, 수선 실밥이 먼저 보인다. 얼굴은 입가만 의도적으로 남겼다. 실밥 수는 지시보다 많지만 수선을 마친 행동이 분명하다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v05.png",
+        "bytes": 2452941,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "ea5767f2848b8f3f4b2fd067fca389994470186224b68de5246561045bac6f94",
+        "blob_sha": "8cb378277ebccf0409c31b0f946607c12afcc884"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-02-sol-v05.webp",
+        "bytes": 302384,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "59d327de990124e79349f0d3658bf0058da292b2df77839c9a1add47ffc47376",
+        "blob_sha": "d1593f11d5fde072a26dc38f30fc86f54dce215d"
+      },
+      "drive_original": {
+        "id": "1cUeBRIIsA4rA9IjizXGn8ShrRqJ-zC7y",
+        "url": "https://drive.google.com/file/d/1cUeBRIIsA4rA9IjizXGn8ShrRqJ-zC7y/view?usp=drivesdk",
+        "bytes": 2452941,
+        "sha256": "ea5767f2848b8f3f4b2fd067fca389994470186224b68de5246561045bac6f94"
+      },
+      "review": "탁자 가까이에서 두 손과 곰 인형의 삐뚤어진 귀, 수선 실밥이 먼저 보인다. 얼굴은 입가만 의도적으로 남겼다. 실밥 수는 지시보다 많지만 수선을 마친 행동이 분명하다.",
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "variant": "v05",
+      "revision_of": "br_a1_fox_sol_bond_02_v01",
+      "adoption": "pending_user_selection"
+    },
+    {
+      "asset_id": "br_a1_fox_sol_bond_02_v06",
+      "title": "내 거예요",
+      "description": "모루가 수선을 끝낸 곰 인형을 탁자에 세워 조금 삐뚤어진 귀를 보여 준다.",
+      "scene": {
+        "id": "br_fox_bond_02",
+        "condition": "joined(fox) AND syncBond next=2 AND p>=10; 확장 현장 컷은 안전·현장 가능시에만"
+      },
+      "source": "generated",
+      "status": "DONE",
+      "reference": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v04.png",
+        "bytes": 2740767,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sha256": "d1f3c3254052c8975608d24885d838e856360f6f97cd52de4331b7b7863ce5f7",
+        "blob_sha": "9ddee2ecf465ab3e1db6e40986b43940f0059720",
+        "commit_sha": "38e9f299184243480764b89b98a06989e9118146",
+        "actual_input": "정면 전신 v04 한 장을 체형과 외형 기준으로 첨부.",
+        "url": "https://github.com/Ssuuks/Webpages/blob/38e9f299184243480764b89b98a06989e9118146/squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v04.png"
+      },
+      "product_applied": false,
+      "generation": {
+        "tool": "Work ImageGen",
+        "prompt": "One standalone 16:9 story illustration for adult Moru's teddy-bear repair event. Use the single attached approved-design illustration as identity and physique reference only. Keep Moru's mature feminine face, brown high ponytail, vivid orange headband, cheek adhesive bandage, warm complexion, and compact lightly toned athletic build. She is an attractive adult former boxer with balanced shoulders and lean arms, as in the reference. Her wrists and forearms are normal size; no exaggerated bulk, strong muscle segmentation, or perspective enlargement. She wears her cream athletic tank top with dark edges, with an optional light open charcoal work vest. No gloves.\nAt a modest village timber bench, Moru sits upright, comfortably and matter-of-factly showing the offscreen visitor her own little teddy bear just after repairing it. Frame her face and the bear together at eye level in a natural medium shot from a few steps away. Show her whole face and headband, meeting the visitor with a small, unapologetic smile: \"It's mine. Cute, isn't it?\" Do not render any words. On the table, beside her face in the composition, the small worn cream teddy with a faded red ribbon sits upright, its slightly crooked freshly repaired ear and a few obvious stitches visible. One relaxed hand steadies the bear and the other lightly gestures to the ear, elbows close to the body at the same depth as her torso. A small spool and clipped thread on the table cue the completed repair. Make the face and toy immediately legible together at phone size, with uncluttered warm afternoon timber backdrop. Use the warm inked anime style of the reference, natural proportions, a single image, no inset or panel, no other figure.\n",
+        "prompt_path": "squad/art-concepts/br-character/moru-sol/prompts/bond-02-v06.txt",
+        "attempts": [
+          {
+            "status": "PASS",
+            "review": "v01보다 팔과 어깨의 부피를 줄이고, 얼굴과 인형을 비슷한 거리에 배치했다. 모루의 작은 미소, 귀를 짚는 손과 수선 자국이 함께 읽힌다. 포니테일 윗부분은 화면 경계에 닿는다. v05와 연속 사용 시 인형의 천 색과 몸통 실밥 차이를 확인한다."
+          }
+        ]
+      },
+      "original": {
+        "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v06.png",
+        "bytes": 2589729,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "sha256": "feffd233a8542163b2e5d504d3df25025dc18c1d818f037773bcc67cd412b38c",
+        "blob_sha": "165100af1d0f4c3a9968f8d0b247cc8a279e2b32"
+      },
+      "webp": {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-bond-02-sol-v06.webp",
+        "bytes": 378588,
+        "dimensions": [
+          1664,
+          936
+        ],
+        "sha256": "e8f6d167c398696baa3476dc32c099a42a1bd4b1cdd254bc1d327b3ed7494ead",
+        "blob_sha": "523731ac0495b7f8c1f7a124e221170987489cf0"
+      },
+      "drive_original": {
+        "id": "1q-lFl8BGADoI15V0Goz-OUUraZSVepaa",
+        "url": "https://drive.google.com/file/d/1q-lFl8BGADoI15V0Goz-OUUraZSVepaa/view?usp=drivesdk",
+        "bytes": 2589729,
+        "sha256": "feffd233a8542163b2e5d504d3df25025dc18c1d818f037773bcc67cd412b38c"
+      },
+      "review": "v01보다 팔과 어깨의 부피를 줄이고, 얼굴과 인형을 비슷한 거리에 배치했다. 모루의 작은 미소, 귀를 짚는 손과 수선 자국이 함께 읽힌다. 포니테일 윗부분은 화면 경계에 닿는다. v05와 연속 사용 시 인형의 천 색과 몸통 실밥 차이를 확인한다.",
+      "webp_crop": [
+        4,
+        2,
+        1668,
+        938
+      ],
+      "variant": "v06",
+      "revision_of": "br_a1_fox_sol_bond_02_v01",
+      "adoption": "pending_user_selection"
+    }
+  ],
+  "design_revision_v02": {
+    "status": "pending_user_selection",
+    "compares_to_commit": "5eb81a916195febbb1714f542a1b9e10e56a3b71",
+    "reference": {
+      "path": "squad/assets/town/portraits.webp",
+      "commit_sha": "b3b1663c646e4a67274eb259240c66c9033b2c7e",
+      "url": "https://github.com/Ssuuks/Webpages/blob/b3b1663c646e4a67274eb259240c66c9033b2c7e/squad/assets/town/portraits.webp",
+      "dimensions": [
+        576,
+        576
+      ],
+      "bytes": 110018,
+      "sha256": "0539a9f0395f52ee22773df3c670e77ed95b88228063969caa74eac86c67b3ec",
+      "blob_sha": "ec88e32e23442c1736ae89070edb719b980de1a9",
+      "crop_px": [
+        0,
+        192,
+        192,
+        384
+      ],
+      "input_dimensions": [
+        192,
+        192
+      ],
+      "input_sha256": "13cd5df9a534dd9c8235b73401c7dca3b06bc55387509a27083e4fe1fe7bb565",
+      "actual_input": "제품 초상 시트에서 모루 한 칸을 PNG로 잘라 단일 이미지로 첨부."
+    },
+    "generation_context": "각 호출에 현행 지시서와 제품 초상에서 분리한 모루 PNG 한 장을 지정했다. 생성 서비스 내부의 문맥 격리는 검증하지 못했다.",
+    "revised_assets": [
+      "br_a1_fox_sol_fullbody_v02",
+      "br_a1_fox_sol_serving_v02",
+      "br_a1_fox_sol_bond_03_v02"
+    ],
+    "retained_v01": {
+      "br_a1_fox_sol_bond_02_v01": "수선한 곰 인형을 당당하게 보여 주는 손동작과 미소가 강인한 외형과 대비된다. 생활용 겉셔츠를 유지했다.",
+      "br_a1_fox_sol_bond_04_v01": "밤에 글러브를 손질하며 고백하는 장면의 옷과 자세가 감정을 전달한다.",
+      "br_a1_fox_sol_bond_05_v01": "편한 반소매 차림, 장난기 있는 미소, 벗어 둔 글러브가 훈련 뒤의 여유를 보여 준다."
+    },
+    "counters": {
+      "new_done": 3,
+      "attempts": 3,
+      "user_interventions": 0,
+      "sheet_misgenerations": 0,
+      "regenerated_after_done": 0
+    },
+    "unfinished": []
+  },
+  "expression_revision_v03": {
+    "status": "pending_user_selection",
+    "compares_to_commit": "5d20f2237f75e959e7ad952f3492b173588071c0",
+    "revised_assets": [
+      "br_a1_fox_sol_serving_v03",
+      "br_a1_fox_sol_bond_03_v03"
+    ],
+    "retained_expression_anchor": "br_a1_fox_sol_fullbody_v02",
+    "generation_context": "각 호출에 해당 장면의 v02 PNG와 장면별 표정 편집 지시서만 명시했다. 생성 서비스 내부 문맥은 직접 검증하지 못했다.",
+    "counters": {
+      "new_done": 2,
+      "attempts": 2,
+      "user_interventions": 0
+    },
+    "unfinished": []
+  },
+  "composition_revision_v04": {
+    "status": "pending_user_selection",
+    "compares_to_commit": "090638dc05f9ae9f334841ca33bb83073d53e99c",
+    "revised_assets": [
+      "br_a1_fox_sol_fullbody_v04",
+      "br_a1_fox_sol_bond_03_v04"
+    ],
+    "retained_downward_gaze": "br_a1_fox_sol_serving_v03",
+    "generation_context": "각 호출에 해당 장면의 기존 PNG 한 장과 새 구도 지시서만 명시했다. 생성 서비스 내부 문맥은 직접 검증하지 못했다.",
+    "counters": {
+      "new_done": 2,
+      "attempts": 2,
+      "user_interventions": 0
+    },
+    "unfinished": []
+  },
+  "final_review_v05": {
+    "status": "pending_user_selection",
+    "compares_to_commit": "bf5e1d159110d26755b0c8029756f83fef1dc141",
+    "revised_assets": [
+      "br_a1_fox_sol_bond_03_v05",
+      "br_a1_fox_sol_bond_02_v05"
+    ],
+    "production_status": "closed",
+    "generation_context": "각 호출에 해당 장면의 기존 PNG 한 장과 새 구도 지시서만 명시했다. 생성 서비스 내부 문맥은 직접 검증하지 못했다.",
+    "counters": {
+      "new_done": 2,
+      "attempts": 2,
+      "user_interventions": 0
+    },
+    "unfinished": [],
+    "gallery_recommendation": {
+      "status": "pending_user_selection",
+      "primary": {
+        "대표 전신": "br_a1_fox_sol_fullbody_v04",
+        "국밥 배식": "br_a1_fox_sol_serving_v03",
+        "인연 3 · 훈련": "br_a1_fox_sol_bond_03_v02",
+        "인연 2 · 인형 수선": "br_a1_fox_sol_bond_02_v06"
+      },
+      "optional_detail": "br_a1_fox_sol_bond_02_v05",
+      "selection_priority": [
+        "제품 원화에 맞춘 외형·체형 검수",
+        "인연 사건의 핵심 행동과 관계 변화",
+        "모루의 캐릭터 매력",
+        "추가 컷이 주는 새 정보"
+      ],
+      "multi_cut_options": {
+        "br_fox_bond_02": {
+          "primary": "br_a1_fox_sol_bond_02_v06",
+          "optional": "br_a1_fox_sol_bond_02_v05",
+          "cue": "귀가 좀 삐뚤어졌네",
+          "purpose": "수선한 귀의 디테일을 처음 보여 줄 때",
+          "status": "backup_only",
+          "requires": "귀를 언급하는 대사에서 수선 자국을 강조하는 연출"
+        },
+        "br_fox_bond_03": {
+          "primary": "br_a1_fox_sol_bond_03_v02",
+          "optional": "br_a1_fox_sol_bond_03_v05",
+          "cue": "훈련장 첫 진입",
+          "purpose": "훈련 장소나 상대와의 거리 소개가 필요한 경우에만 도입으로 사용",
+          "status": "backup_only"
+        }
+      },
+      "single_cut_hold": {
+        "인연 4 · 마지막 경기": {
+          "archived_reference": "br_a1_fox_sol_bond_04_v01",
+          "reason": "초기 v01 체형. 체형 조정 후 단일 대표 컷 후보 미확보."
+        },
+        "인연 5 · 오늘은 나랑 놀아요": {
+          "archived_reference": "br_a1_fox_sol_bond_05_v01",
+          "reason": "초기 v01 체형. 체형 조정 후 단일 대표 컷 후보 미확보."
+        }
+      }
+    }
+  },
+  "replacement_v06": {
+    "status": "pending_user_selection",
+    "production_status": "closed",
+    "asset_id": "br_a1_fox_sol_bond_02_v06",
+    "previous_hold": {
+      "archived_reference": "br_a1_fox_sol_bond_02_v01",
+      "reason": "초기 v01 체형. 체형 조정 후 단일 대표 컷 후보 미확보."
+    },
+    "attempts": 1
+  }
+}
