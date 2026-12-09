@@ -11,7 +11,9 @@
 
 편집자 전용 사실(플레이어 표시 금지): 하루의 부탁으로 사람들을 이끌어 살렸지만 하루를 두고 왔다. 구한 인원수는 모른다. confession 이전에는 평범한 옛 직업만, 하루 이름·약속·탈출/구체 사고·생사 언급 금지. confession 이후에도 사고 인과는 tape5, 지휘관 정체는 lastline, 촌장 공개 자인은 chief56, 마지막 배웅/아침은 ending2까지 잠근다. 41명과 하루를 합산하지 않고 지휘관 실명/새 대사/하루의 새 얼굴과 대사를 만들지 않는다. 친밀도는 우정·신뢰. 인연4/5와 캠프3은 기존 need:confession 유지; 선행 점수만으로 열지 않는다.
 
-감정 곡선: L1 이미 지휘관을 깨운 사람 → L2 구조받은 사람 곁에 스스로 선다 → 일상 점검의 허세와 배려 → 방울에게 응답을 기다리는 법을 익힘 → L56 처음 이름을 말함 → 빈 탈을 인정하기 어렵지만 다음 길에 나섬 → 마지막 퍼레이드와 배웅 → 확성기를 내려놓고 일상을 이어 감. 발견은 프롤로그 재연 금지; 선택으로 소유 취소 없음. 전투 중 새로운 대화 없음.
+감정 곡선: L1 이미 지휘관을 깨운 사람 → L2 구조받은 사람 곁에 스스로 선다 → 밝은 일상과 과도한 책임감의 대비 → 먼저 지치면 안 된다는 강박과 마지막까지 남겠다는 각오 → L56 죄책감의 이유 공개 → 자신도 동료라는 사실을 받아들임 → 빈 탈과 마지막 퍼레이드, 배웅 → 확성기를 내려놓고 일상을 이어 감.
+
+사용자 추가 연기 방향: 평소에는 겁이 많고 장난스러우나 위험 앞에서는 웃음기가 사라지고 짧고 단호한 지시로 전환한다. 자신이 앞장서고 마지막까지 남겠다는 책임감이 강박으로 변해, 피로와 휴식을 무시하려는 모습을 보인다. 이는 영웅적 능력이나 트라우마 치료법이 아니라 죄책감이 남긴 결함이다. 상처나 자해를 직접 연출하지 않고 숨 가쁨·떨리는 손·표정 변화·쉬지 못하는 행동으로 표현한다. 인연4에서 이유를 공개하고 인연5에서 스스로도 구해야 할 동료임을 깨닫는다. 이 인연은 선택 서사이며 메인 고백과 엔딩에 새 필수 사건을 추가하지 않는다. ending2 뒤 늦은 인연 개방은 회상형 대안으로 완결 감정을 되돌리지 않는다.  발견은 프롤로그 재연 금지; 선택으로 소유 취소 없음. 전투 중 새로운 대화 없음.
 
 ## B. 기존 메인 장면 보존 계약 (총괄 소유, 편집 없음)
 
@@ -95,10 +97,10 @@ requiredSeen: ["join_mungchi"]
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "열린 동료 숙소 앞 또는 캠프 광장"
 cast: ["mungchi","cmd"]
-purpose: "확성기와 점검으로 마을의 역할을 확보"
+purpose: "마을의 역할 확보와 과도한 책임감의 가벼운 전조"
 conflictActionDecision: ["정리할 자리가 아직 없다","점검 표시를 세우고 동료의 빈 자리를 남긴다","돌아올 때마다 맞이하겠다고 한다"]
-lines: [{"who":"narr","text":"뭉치가 확성기를 바닥에 놓았다가 다시 집는다."},{"who":"mungchi","text":"여기 내 자리 맞지? 자, 점검은 아침에! 저녁에도!"},{"who":"mungchi","text":"…아니, 잠 잘 때는 안 할게."},{"who":"narr","text":"확성기 옆에 빈 자리 하나를 남겨 둔다."},{"who":"mungchi","text":"지휘관, 돌아올 때 여기로 와. 내가 제일 먼저 알아볼게!"}]
-cue: "확성기 세워 두기, 손바닥으로 옆 자리 털기"
+lines: [{"who":"narr","text":"뭉치가 확성기를 바닥에 놓았다가 다시 집는다."},{"who":"mungchi","text":"여기 내 자리 맞지? 그럼 돌아오는 사람들은 내가 맞이할게!"},{"who":"mungchi","text":"아침이든 밤이든 내가 있을게. …아, 잠은 언제 자지?"},{"who":"narr","text":"뭉치가 웃으며 확성기를 고쳐 멘다."},{"who":"mungchi","text":"지휘관, 돌아오면 나한테 꼭 얼굴 보여 줘!"}]
+cue: "밝게 웃다 출입구를 바라봄"
 estimatedReadingSeconds: 13
 skipReplay: "선택 컷; 획득 카드 확인/닫기와 분리, 지급 없음; 읽기 전용 회상만"
 variants: "숙소 잠김/동선 차단이면 광장 안전 지점. 같은 정산 여러 합류는 기존 SCENES 순서 및 큐 우선순위; 과거 보유자는 신규 획득으로 취급하지 않음. 경보/부재 시 보류 또는 생략"
@@ -120,17 +122,17 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "열린 캠프 휴식 자리"
 cast: ["mungchi","cmd"]
-purpose: "둘이 먹는 저녁 — 일을 떠나 함께 시간을 보내는 첫 우정"
-conflictActionDecision: ["혼자 급히 식사를 마치려 한다","지휘관이 곁에 앉는다","서두르지 않고 함께 먹는다"]
-lines: [{"who":"narr","text":"뭉치가 서서 빵을 먹다가 지휘관을 발견한다."},{"who":"mungchi","text":"어? 너도 아직 저녁 안 먹었어?"},{"who":"mungchi","text":"나 원래 밥은 빨리 먹어. 다음 일이 자꾸 생각나거든."},{"who":"narr","text":"지휘관이 옆 자리를 가리킨다."},{"who":"mungchi","text":"그래, 오늘은 같이 먹자. 일은 먹고 나서 하지 뭐."}]
-cue: "옆에 앉음; 빵은 연출용"
+purpose: "둘이 먹는 저녁 — 평소의 식탐과 친근함, 쉬지 못하는 성격의 작은 전조"
+conflictActionDecision: ["함께 식사 중에도 다음 일을 생각한다","지휘관이 옆 자리를 가리킨다","잠깐 함께 먹기로 한다"]
+lines: [{"who":"narr","text":"뭉치가 빵을 먹다가 지휘관을 보고 웃는다."},{"who":"mungchi","text":"지휘관! 이거 맛있다. 내 거 한 입 먹을래? …한 입만이야!"},{"who":"narr","text":"뭉치가 서둘러 일어나려다 지휘관이 가리킨 옆 자리를 본다."},{"who":"mungchi","text":"아, 벌써 점검 갈 시간이네. …조금 늦어도 괜찮겠지?"},{"who":"mungchi","text":"좋아! 대신 내 빵은 반 이상 먹으면 안 된다!"}]
+cue: "빵을 내밀고 옆에 앉음; 연출용"
 estimatedReadingSeconds: 16
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
 variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. "
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
 originalLine: "지휘관! 인원 점검 같이 하자! …아, 둘이면 금방 끝나네. 하하."
-compactFallback: [{"who":"mungchi","text":"지휘관, 아직 밥 안 먹었어? 그럼 같이 먹자. 오늘은 나도 천천히 먹을래."}]
+compactFallback: [{"who":"mungchi","text":"지휘관, 빵 한 입 먹을래? …한 입만이야!"}]
 ```
 
 ### br_mungchi_bond_02
@@ -145,19 +147,19 @@ condition: "joined(mungchi) AND syncBond next=2 AND p>=10"
 requiredJoins: ["mungchi"]
 requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
-location: "광장 또는 캠프 휴식 자리"
+location: "캠프의 안전한 연습 자리"
 cast: ["mungchi","cmd"]
-purpose: "작은 공연 — 옛 진행 요원의 솜씨와 일상의 즐거움을 나눔"
-conflictActionDecision: ["인사 자세를 연습한다","지휘관이 박수를 친다","관객 앞에서 즐겁게 진행한다"]
-lines: [{"who":"narr","text":"뭉치가 광장 한쪽에서 인사 자세를 연습한다."},{"who":"mungchi","text":"자, 손님 여러분! 오늘도 즐겁게 놀다 가세요! …어때? 예전엔 이렇게 일했어."},{"who":"narr","text":"지휘관이 박수를 친다."},{"who":"mungchi","text":"앗, 관객 한 분 감사합니다! 다음에도 꼭 와 주세요."},{"who":"mungchi","text":"하하, 오랜만에 하니까 재밌네."}]
-cue: "모자를 살짝 들고 인사"
-estimatedReadingSeconds: 16
+purpose: "마지막 연습 — 밝은 허세 아래 체력이 한계인데도 쉬지 못하는 모습을 처음 발견"
+conflictActionDecision: ["연습을 마치고 지친 상태에서도 쉬지 못한다","지휘관이 물을 권한다","평소의 웃음이 사라지고 과도한 책임감이 드러난다"]
+lines: [{"who":"narr","text":"뭉치가 광장 가장자리에서 달리기 연습을 마친다. 숨이 가쁘다."},{"who":"mungchi","text":"하하! 봤어? 아직 멀쩡해. 이 정도쯤이야!"},{"who":"narr","text":"뭉치가 다시 출발하려 하자 지휘관이 물을 건넨다."},{"who":"mungchi","text":"…잠깐만. 한 번 더 하고 마실게."},{"who":"narr","text":"뭉치가 웃음을 거두고 출발선을 바라본다."},{"who":"mungchi","text":"내가 먼저 지치면, 뒤에 있는 사람들은 누가 데리고 와?"}]
+cue: "숨을 고르며 물을 받지 못하고 망설임; 반복 훈련 자체는 지문으로만, 실제 운동량/부상/능력치 없음"
+estimatedReadingSeconds: 20
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
-variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. "
+variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음.  ending2 이후 처음 열릴 경우 과거에 느낀 마음을 회상하는 compact 대체만 사용(새로운 과로 재발 단정 금지): 예전엔 내가 먼저 지치면 안 된다고 생각했어. 이제는 쉴 때 쉬어야 한다는 것도 알아."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
 originalLine: "광장에서 확성기 연습 할 건데 같이 할래? 너는 숫자만 세. 내가 크게 외칠게!"
-compactFallback: [{"who":"mungchi","text":"자, 손님 여러분! …예전엔 이렇게 일했어. 네가 박수 쳐 주니까 오랜만에 신나네."}]
+compactFallback: [{"who":"mungchi","text":"아직 쉴 때 아니야. 내가 먼저 지치면 뒤에 있는 사람들은 누가 데리고 와?"}]
 ```
 
 ### br_mungchi_bond_03
@@ -172,19 +174,19 @@ condition: "joined(mungchi) AND syncBond next=3 AND p>=30"
 requiredJoins: ["mungchi"]
 requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
-location: "캠프 출입구의 안전한 쪽"
+location: "캠프 출입구의 안전한 안쪽"
 cast: ["mungchi","cmd"]
-purpose: "무서워도 함께 — 허세 뒤의 두려움을 인정하고 동료에게 의지함"
-conflictActionDecision: ["어두운 길 앞에서 주춤한다","지휘관이 곁에 선다","무섭다고 인정하고 함께 가기로 한다"]
-lines: [{"who":"narr","text":"뭉치가 어두운 길을 바라보다 한 걸음 물러선다."},{"who":"mungchi","text":"나 앞장서는 거 좋아하는 줄 알지? 사실 어두운 데는 아직 무서워."},{"who":"narr","text":"지휘관이 뭉치 옆에 선다."},{"who":"mungchi","text":"…다음에 나갈 때도 이렇게 옆에 있어 줄래?"},{"who":"mungchi","text":"네가 같이 가면 나도 할 수 있을 것 같아."}]
-cue: "주춤하다 나란히 섬; 실제 출격 없음"
-estimatedReadingSeconds: 16
+purpose: "마지막 사람이 들어올 때까지 — 자신의 두려움보다 동료의 안전을 우선하는 비장함과 강박"
+conflictActionDecision: ["어둠이 두려워 주저한다","동료들을 먼저 보내고 자신은 끝까지 남겠다는 각오를 밝힌다","지휘관의 동행을 받아들인다"]
+lines: [{"who":"narr","text":"뭉치가 어두운 길을 보며 확성기를 꽉 쥔다. 평소와 달리 말이 없다."},{"who":"mungchi","text":"지휘관, 나는 어두운 데가 무서워. 솔직히 지금도 도망치고 싶어."},{"who":"narr","text":"뭉치가 캠프 입구에서 한 걸음 앞으로 나온다."},{"who":"mungchi","text":"그래도 출격할 땐 내가 먼저 갈게. 돌아올 때는 내가 마지막에 올 거야."},{"who":"mungchi","text":"누가 남았는데 나부터 들어올 수는 없잖아."},{"who":"narr","text":"지휘관이 뭉치 곁에 선다. 뭉치가 확성기를 쥔 손에 힘을 푼다."},{"who":"mungchi","text":"…그래. 네가 같이 있어 주면 좋겠어."}]
+cue: "밝은 표정→굳은 얼굴, 떨리는 손; 캠프 안전 구역 내 연출만"
+estimatedReadingSeconds: 24
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
-variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. "
+variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음.  ending2 이후 처음 열릴 경우 과거에 느낀 마음을 회상하는 compact 대체만 사용(새로운 과로 재발 단정 금지): 그때는 내가 마지막에 돌아와야만 한다고 생각했어. 이제는 나까지 무사히 돌아오려고 해."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
 originalLine: "트럭 위에서 보니까 길이 짧아 보여. 지휘관이 세어 주면 더 짧아."
-compactFallback: [{"who":"mungchi","text":"사실 어두운 길은 아직 무서워. 그래도 네가 같이 가면 훨씬 든든해."}]
+compactFallback: [{"who":"mungchi","text":"출격할 땐 내가 먼저 갈게. 돌아올 땐 마지막에 올 거야. 누가 남았는데 나부터 들어올 수는 없잖아."}]
 ```
 
 ### br_mungchi_bond_04
@@ -201,17 +203,17 @@ requiredSeen: ["confession"]
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "캠프의 조용한 휴식 자리"
 cast: ["mungchi","cmd"]
-purpose: "들어 줘서 고마워 — 고백 뒤 죄책감을 말하고 도움을 받아들임"
-conflictActionDecision: ["고백 뒤에도 자책이 남는다","지휘관에게 마음을 털어놓는다","혼자 감당하지 않기로 한다"]
-lines: [{"who":"narr","text":"뭉치가 모자를 무릎 위에 놓고 지휘관 옆에 앉는다."},{"who":"mungchi","text":"하루 얘기 있잖아. 너한테 말하고 나니까 그동안 혼자 끙끙댔다는 생각이 들더라."},{"who":"mungchi","text":"내가 그때 다른 방법을 찾았으면 어땠을까, 아직도 그런 생각을 해."},{"who":"narr","text":"지휘관이 자리에서 일어나지 않고 곁에 남는다."},{"who":"mungchi","text":"…들어 줘서 고마워. 또 힘들어지면 너한테 얘기할게."}]
-cue: "모자를 내려놓고 차분하게 앉음"
-estimatedReadingSeconds: 16
+purpose: "쉬는 게 무서워 — L56 고백 이후 무리하는 이유가 죄책감이었다는 사실을 드러냄"
+conflictActionDecision: ["고백 뒤에도 죄책감 때문에 쉬지 못하는 이유를 인정한다","지휘관 앞에서 허세를 내려놓는다","자책을 말하고 도움을 받을 여지를 연다"]
+lines: [{"who":"narr","text":"뭉치가 모자를 무릎 위에 놓고 한동안 아무 말 없이 앉아 있다."},{"who":"mungchi","text":"하루를 두고 온 뒤로, 나 혼자 편하게 쉬고 있으면 그날 생각이 나."},{"who":"mungchi","text":"조금만 더 버텼으면, 조금만 더 빨랐으면 달랐을까 싶어서."},{"who":"mungchi","text":"그래서 자꾸 무리하게 돼. 이번에는 내가 먼저 지치면 안 된다는 생각밖에 안 들어."},{"who":"narr","text":"지휘관이 떠나지 않고 뭉치의 곁에 앉는다."},{"who":"mungchi","text":"…네 앞에서는 괜찮은 척 안 해도 되지?"}]
+cue: "확성기 없이 낮은 목소리; 시선 아래로"
+estimatedReadingSeconds: 23
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
-variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. confession 이후; ending1/2 뒤에도 성립, 생사·배웅 여부 단정 금지."
+variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. confession 이후; ending1/2 뒤에도 성립, 생사·배웅 여부 단정 금지. ending2 이후 첫 공개 시 '하루를 두고 온 뒤로 한동안 쉬는 것도 힘들었어. 너한테 얘기할 수 있어서 다행이야.' 회상형 compact만 사용."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
 originalLine: "하루 얘기, 처음 한 게 너라서 다행이야. 이제 그 이름 부르는 거 조금 덜 무서워."
-compactFallback: [{"who":"mungchi","text":"하루 얘기 들어 줘서 고마워. 앞으로 혼자 감당하기 힘들면 너한테 얘기할게."}]
+compactFallback: [{"who":"mungchi","text":"하루를 두고 온 뒤로 쉬고 있으면 그날 생각이 나. …네 앞에서는 괜찮은 척 안 해도 되지?"}]
 ```
 
 ### br_mungchi_bond_05
@@ -228,17 +230,17 @@ requiredSeen: ["confession"]
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "캠프 휴식 자리"
 cast: ["mungchi","cmd"]
-purpose: "이번엔 내가 곁에 — 받은 배려를 돌려주며 상호 신뢰 확립"
-conflictActionDecision: ["지휘관이 잠시 쉬려 한다","뭉치가 옆에 앉고 기다린다","서로 힘들 때 함께하겠다고 약속한다"]
-lines: [{"who":"narr","text":"지휘관이 앉자 뭉치도 확성기를 내려놓고 옆에 앉는다."},{"who":"mungchi","text":"오늘은 좀 쉬어. 나도 같이 있을게."},{"who":"mungchi","text":"맨날 네가 나 챙겨 주잖아. 너도 힘들 때 있지?"},{"who":"narr","text":"뭉치가 서두르지 않고 곁에 앉아 있는다."},{"who":"mungchi","text":"앞으로 힘들면 혼자 참지 말자. 나도 네 편이니까."}]
-cue: "확성기를 내려놓고 나란히 앉음"
-estimatedReadingSeconds: 16
+purpose: "나까지 돌아와야지 — 책임감을 포기하지 않고 자기 자신도 구해야 할 동료로 받아들임"
+conflictActionDecision: ["자신만 희생하면 된다는 생각의 모순을 깨닫는다","지휘관도 자신을 구하려 할 것임을 인정한다","책임과 생환을 함께 약속한다"]
+lines: [{"who":"narr","text":"뭉치가 확성기를 챙기다가 지휘관 옆에 앉는다."},{"who":"mungchi","text":"전에는 나만 끝까지 버티면 된다고 생각했어."},{"who":"mungchi","text":"근데 내가 쓰러지면 나를 데리러 올 사람이 생기잖아. 너도 그럴 거고."},{"who":"narr","text":"뭉치가 지휘관을 똑바로 바라본다."},{"who":"mungchi","text":"앞장은 여전히 내가 설 거야. 그건 내가 맡은 일이니까."},{"who":"mungchi","text":"대신 나까지 무사히 돌아올게. 약속할게."}]
+cue: "담담한 표정으로 지휘관을 바라본 뒤 확성기를 내려놓음"
+estimatedReadingSeconds: 20
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
-variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. confession 이후; ending1/2 뒤에도 성립, 생사·배웅 여부 단정 금지."
+variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. confession 이후; ending1/2 뒤에도 성립, 생사·배웅 여부 단정 금지. 인연2/3 장면을 실제 읽지 않았어도 독립 성립; 전투 성능/복귀 성공 보장 아님."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
 originalLine: "약속할게. 이번엔 안 도망가. 끝까지 같이 세. 마지막 한 명까지!"
-compactFallback: [{"who":"mungchi","text":"너도 힘들 때 혼자 참지 마. 나도 네 편이니까."}]
+compactFallback: [{"who":"mungchi","text":"앞장은 여전히 내가 설 거야. 대신 나까지 무사히 돌아올게. 약속할게."}]
 ```
 
 ### br_mungchi_camp_01
@@ -1036,9 +1038,9 @@ requiredSeen: ["confession"]
 cycleLStars: "1회차 L56 고백 이후, ending1 전; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "고백 이후 직접 반응"
+purpose: "고백 이후 두려움에도 곰곰이를 마주하기로 결심"
 conflictActionDecision: ["고백 이후 곰곰이를 마주할 두려움","지휘관에게 직접 도움 요청","생사나 결말 단정 없이 함께 가기로 한다"]
-lines: [{"who":"mungchi","text":"하루 얘기 들어 줘서 고마워. 곰곰이를 만나러 갈 땐 내 옆에 있어 줘."}]
+lines: [{"who":"mungchi","text":"곰곰이를 만나러 가는 건 솔직히 무서워. 그래도 이번엔 피하지 않을 거야. 지휘관, 같이 가 줘."}]
 cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
@@ -1086,9 +1088,9 @@ requiredSeen: ["lastline"]
 cycleLStars: "2회차 L40 정체 공개 이후, ending2 전; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "지휘관 정체 이후 직접 반응"
+purpose: "지휘관의 정체를 알고 자기와 같은 과도한 책임감을 돌아봄"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"지휘관, 네가 그날 사람들을 구하려고 했다는 걸 이제 알았어. 그동안 혼자 얼마나 힘들었을까."}]
+lines: [{"who":"mungchi","text":"지휘관, 너도 그날 사람들을 구하려고 남았구나. 앞으로는 우리 둘 다 무사히 돌아오자."}]
 cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
@@ -1111,9 +1113,9 @@ requiredSeen: ["ending2"]
 cycleLStars: "2회차 엔딩 이후 또는 순찰·원정; 실제 seen 기준, 레벨만으로 대체 금지"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
-purpose: "마지막 퍼레이드 이후 직접 반응"
+purpose: "마지막 퍼레이드 이후 책임을 다하고 비로소 휴식을 받아들임"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"오늘 퍼레이드, 끝까지 함께해 줘서 고마워. 이제 우리도 좀 쉬자."}]
+lines: [{"who":"mungchi","text":"오늘은 끝까지 함께했네. 고마워, 지휘관. …이제 좀 쉬어도 되겠다."}]
 cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
@@ -1186,10 +1188,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "기존 호출/성장/편성/결과/마을 화면; 전투 캔버스 신규 글 없음"
 cast: ["mungchi"]
-purpose: "두려움을 인정하며 책임지는 출격"
+purpose: "위기 직전 웃음을 거두는 대장의 각오"
 conflictActionDecision: ["실제 이벤트","해당 사건에만 반응","보상·수치·결과 변화 없음"]
-lines: [{"who":"mungchi","text":"무섭냐고? 당연히 무섭지! 그래도 같이 가자. 내가 앞장설게!"}]
-cue: "모자 고쳐 쓰기"
+lines: [{"who":"mungchi","text":"자, 다들 내 뒤로. 내가 먼저 갈게."}]
+cue: "웃음기 없이 앞을 바라봄; 기존 편성/판 밖에서만"
 estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "조건 불충족 시 생략. 다른 대장/미참여/지원 잠금에 대사 강제 없음"
@@ -1211,9 +1213,9 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "기존 호출/성장/편성/결과/마을 화면; 전투 캔버스 신규 글 없음"
 cast: ["mungchi"]
-purpose: "돌격 나팔로 병력을 이끄는 책임감"
+purpose: "위험 앞에서 먼저 나서는 대장의 짧고 단호한 지시"
 conflictActionDecision: ["실제 이벤트","해당 사건에만 반응","보상·수치·결과 변화 없음"]
-lines: [{"who":"mungchi","text":"전원, 나를 따라와! 흩어지지 마!"}]
+lines: [{"who":"mungchi","text":"내가 길을 열게. 전원, 따라와!"}]
 cue: "확성기 아이콘"
 estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
@@ -1261,10 +1263,10 @@ requiredSeen: []
 cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
 location: "기존 호출/성장/편성/결과/마을 화면; 전투 캔버스 신규 글 없음"
 cast: ["mungchi"]
-purpose: "패배 뒤 안전과 동료 우선"
+purpose: "패배 뒤 남은 사람을 안전하게 이끄는 비장함"
 conflictActionDecision: ["실제 이벤트","해당 사건에만 반응","보상·수치·결과 변화 없음"]
-lines: [{"who":"mungchi","text":"일단 안전한 곳으로 돌아가자! 다친 사람부터 살피자."}]
-cue: "후퇴 방향을 안내하는 손짓"
+lines: [{"who":"mungchi","text":"후퇴한다. 다친 사람부터 챙겨. 내가 뒤를 맡을게."}]
+cue: "후퇴 방향 안내; 실제 전투/병력 변화 없음"
 estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "조건 불충족 시 생략. 다른 대장/미참여/지원 잠금에 대사 강제 없음"
