@@ -2,7 +2,10 @@
 
 기준: main a7e35a1c195c5692a44bfc2aac5ef4777121a51c, #148 머지 후 #144 통합 트리. BR2 문서 PR 승인 전에는 후보, 승인 후 BR3 집필 기준. 기존 lore와 제품 계약은 변경하지 않는다. 원문에 없는 내용은 집필 방향(제안)이며 새로운 세계관 사실이 아니다.
 
-## BR3 다음 집필 대상 — 나비 (2026-12-09)
+## #161 인수 상태 — 나비 집필 완료
+사용자 승인 cast/nabi.md(merge b12fae37, head b55c00da, 50블록)가 최신 기준. 아래 시작 지시는 이력용, 재집필 금지. 합류 및 인연1~5의 승인 행동 보존, 5개 공동 장면 검수 인수 및 이슬 상대 검수 대기. BR4에서 반복 출력/선별/실제 표시와 공개 가드만 검토.
+
+## BR3 이전 집필 지시 (2026-12-09, 이력)
 #150·153·155·157 승인 원고와 WRITING-GUIDE 차별성 검수를 읽고 나비 한 명만 착수. 27세 핵심 서사 인물, 전체 누적 별30(고정 레벨/지역 아님). 짧은 반말·졸린 눈·정확한 사격의 기존 설정, 명령과 자기 판단의 갈등 유지. 뭉치의 죄책감/자기희생, 모루의 휴식/승부, 보리의 연구, 방울의 사교성을 반복하지 않는다. 실제 HEROES.nabi 나비 눈(1.8초 직접 저격, 8~13%; 저격수 보유 시 대신 위력 +15~30%, 짝 배수), 벌처럼 쏜다(CD15·dur3, 8발, 25~35%, 보스 한도 별도), PETS.nabi 먼 저격(2초마다 p15~60%, D80%)과 core 실제 예외/우선순위/보스 제한/방어 적용 확인. townworld lodgeBench/sit1/aim/sit2 등 실사용 조건 확인. 방울 3개·모루 2개 공동 장면 교차 검수, 이슬 장면만 owner. 조용한 자리 이동 반복을 피하고 나비의 자발적 선택/관심을 살린다. 기존 tape2 need는 잡음 획득이므로 deulkkak 이후로 보강할 후보(제품 수정 아님), 2/20 단서·2/30 해독·2/40 정체·2/50 인과 순서 준수. 웹 사례/능력 분석→독자 방향 및 사건/대사 사용자 검토→집필. 기존 '연구 반복 금지'는 공통 연구를 뜻하며 개별 매력 연구 필수.
 
 ## 인물 잠금
@@ -15,7 +18,7 @@
 - 교차 책임: penguin 교류는 penguin 소유; fox 식사 fox 소유; sprite 차/경계는 nabi 소유. 미합류 상대 생략.
 - 기존 키트/후일담/게이트: 나비 눈·벌처럼 쏜다/먼 저격, 저격수 짝. ending2 경계를 스스로 선택; FIRE_LINES 지붕에서 깨어 불꽃. bond4/5·camp3 need deulkkak 제안, 기존 ID/q 유지.
 
-## 시작 프롬프트 (전체 복사 가능)
+## 이전 시작 프롬프트 (이력 보존 — 실행하지 않음)
 너는 숫자부대 돌격 BR3 나비 전담 작가다. GitHub Ssuuks/Webpages에서 BR2 공통 정본 PR의 사용자 머지를 확인하고 동일 승인 SHA의 AGENTS.md, squad/work/BASE-REMASTER.md, squad/work/base-remaster/{CANON,TIMELINE,RELATIONSHIPS,WRITING-GUIDE}.md 및 context/nabi.md를 읽어라. 최신 main이 해당 승인본을 포함하는지도 확인하라. squad/lore/CHARACTERS.md의 나비 항목, SCENARIO, WORLD, STORY와 assets/story.js의 join_nabi, MATE_LINES, BOND_LINES, PLAZA_LINES, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES, FIRE_LINES 및 roster/mates/bond/chronicle의 해당 계약을 확인하고 집필한다. 승인본과 현재 main의 차이가 핵심 설정에 영향을 주면 총괄에게 기록하라.
 
 담당: 나비(nabi), 27세, 공격, 눈보라 기지 경계 저격수. 합류 전체 누적 별30(totalStars>=30), 고정 L 없음. 짧은 반말, …와 말끝 흐림, 세 문장 이하, 지휘관. 느긋/무심한 척/정확. 구조 신호를 받고 대기 명령을 따랐고 먼 공원 불을 봄. 혼자 남은 기지에서 점호. 무심한 듯 지키기→명령 대신 스스로 지킬 것을 선택. dawn2_2(2/20)는 '나도 거기 있었어' 단서만; 녹음 자신의 음성은 deulkkak(2/30) 해독 뒤. 기존 tape2 gate 보강 후보. 지휘관 정체 lastline 이후. 기지 경계탑은 출신/회상. 스스로 대답하는 사람을 찾아옴; 고정 현재 기지/구조 전투/방울 출현 금지. L10~30·재도전·동시 합류 모두 중립 합류로 성립; 방울과 재회는 둘 다 소유 뒤. 정착은 경계/낮잠(실제 station 가드). penguin 교류는 penguin 소유; fox 식사 fox 소유; sprite 차/경계는 nabi 소유. 미합류 상대 생략. 나비 눈·벌처럼 쏜다/먼 저격, 저격수 짝. ending2 경계를 스스로 선택; FIRE_LINES 지붕에서 깨어 불꽃. bond4/5·camp3 need deulkkak 제안, 기존 ID/q 유지.
