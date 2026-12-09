@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "track": "BR-A1",
+  "source_main": "edc9334a1aee60a518c041ecdb9ebb9c240a846c",
+  "source_prs": [
+    175,
+    176
+  ],
+  "status": "candidate-partial",
+  "references": [
+    {
+      "path": "squad/assets/town/portraits.webp",
+      "sha": "ec88e32e23442c1736ae89070edb719b980de1a9"
+    },
+    {
+      "path": "squad/art-src/town/cast.webp",
+      "sha": "5350eaa788bdcc43936a996901f95f797c8a72a4"
+    },
+    {
+      "path": "squad/assets/town/town-cast.webp",
+      "sha": "480ed85cb17f8922c1c955bb826b2dc2c7e4353a"
+    }
+  ],
+  "assets": [
+    {
+      "id": "br_a1_fox_reference_v01",
+      "path": "squad/art-concepts/br-character/representative-fox-bori-nabi-v01.png",
+      "character": "fox",
+      "purpose": "서사 일러스트 스타일 후보 및 이벤트 CG 담당 레퍼런스; 공유 3인 시트",
+      "panel": 1,
+      "related_scenes": [],
+      "scene_mapping_status": "미확정; 구체 인연 장면 공개 가드 별도",
+      "expression_pose": "여유로운 미소, 권투 가드",
+      "props": "곰 인형, 수건, 글러브",
+      "appearance_reference": "기존 갈색 묶은 머리·주황 스카프·빨간 글러브",
+      "source_cast": "squad/work/base-remaster/cast/fox.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "original_status": "generated PNG original",
+      "conversion_status": "none; panel crop not supplied",
+      "product_applied": false,
+      "blob_sha": "4f8378131fb33bf6f457b53c279870f85020866c",
+      "review": "candidate; not approved; 보리 안경은 비정본 연구 자세 후보, 나비 의상 일부 차이 검토, 모루 기존 그림 우선"
+    },
+    {
+      "id": "br_a1_bori_reference_v01",
+      "path": "squad/art-concepts/br-character/representative-fox-bori-nabi-v01.png",
+      "character": "bori",
+      "purpose": "서사 일러스트 스타일 후보 및 이벤트 CG 담당 레퍼런스; 공유 3인 시트",
+      "panel": 2,
+      "related_scenes": [],
+      "scene_mapping_status": "미확정; 구체 인연 장면 공개 가드 별도",
+      "expression_pose": "연구 발견의 웃음, 임상 집중",
+      "props": "시험관, 기록판, 의료 가방",
+      "appearance_reference": "분홍 트윈테일·하트 간호모·볼 반창고",
+      "source_cast": "squad/work/base-remaster/cast/bori.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "original_status": "generated PNG original",
+      "conversion_status": "none; panel crop not supplied",
+      "product_applied": false,
+      "blob_sha": "4f8378131fb33bf6f457b53c279870f85020866c",
+      "review": "candidate; not approved; 보리 안경은 비정본 연구 자세 후보, 나비 의상 일부 차이 검토, 모루 기존 그림 우선"
+    },
+    {
+      "id": "br_a1_nabi_reference_v01",
+      "path": "squad/art-concepts/br-character/representative-fox-bori-nabi-v01.png",
+      "character": "nabi",
+      "purpose": "서사 일러스트 스타일 후보 및 이벤트 CG 담당 레퍼런스; 공유 3인 시트",
+      "panel": 3,
+      "related_scenes": [],
+      "scene_mapping_status": "미확정; 구체 인연 장면 공개 가드 별도",
+      "expression_pose": "반달눈, 희미한 미소",
+      "props": "쌍안경, 소총, 배낭",
+      "appearance_reference": "민트색 긴 머리·분홍 나비 리본·황갈색 외투",
+      "source_cast": "squad/work/base-remaster/cast/nabi.md",
+      "visibility": "제작자 전용; 플레이어 미노출",
+      "original_status": "generated PNG original",
+      "conversion_status": "none; panel crop not supplied",
+      "product_applied": false,
+      "blob_sha": "4f8378131fb33bf6f457b53c279870f85020866c",
+      "review": "candidate; not approved; 보리 안경은 비정본 연구 자세 후보, 나비 의상 일부 차이 검토, 모루 기존 그림 우선"
+    }
+  ],
+  "remaining": [
+    "mungchi",
+    "penguin",
+    "cat",
+    "sprite",
+    "newt",
+    "puppy"
+  ],
+  "notes": [
+    "기존 SD/전투 스프라이트 재사용, 변경 없음",
+    "대표 3인 시트는 단독 투명 전신 및 인연별 표정·복장 납품을 대체하지 않음",
+    "원고와 기존 그림이 충돌할 경우 실제 승인 그림의 식별성을 우선한 후보이며 최종 승인 필요",
+    "짤랑 후기 반전 소품과 이슬 추모 공개 가드 유지; 제품 미적용"
+  ]
+}
