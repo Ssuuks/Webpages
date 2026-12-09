@@ -1,17 +1,17 @@
 # BR-N2 딸깍(click) — 여기 여기 붙어라!
 
-2026-12-10 KST 사용자 방향 승인 인수. 기준 main `21add531adfb7befc899b4e22e2e0976b672c04b`, #184 머지 확인(140ba449). 독립 검토 원고. **캐릭터·능력 구조 방향 승인 ≠ 전체 문장 승인 ≠ 수치/구현 승인.** 제품 코드·공통 정본·기존 cast·PLAN·공용 manifest 불변. 이 원고에서 정한 세부 사건/복장/나이/표시 방식은 채택 후보이다.
+2026-12-10 KST 사용자 방향 승인 인수. 기준 main `21add531adfb7befc899b4e22e2e0976b672c04b`, #184 머지 확인(140ba449). 독립 검토 원고. **2026-12-10 사용자 캐릭터·능력 구조 및 최종 인연 방향 승인, 대사 최종 정돈 완료. 세부 수치/공통 정본 구현은 별도 승인.** 제품 코드·공통 정본·기존 cast·PLAN·공용 manifest 불변. 인연1~5의 갸루피스·추구미·원영적 긍정·생얼·데이트와 설렘은 최종 채택 방향. 세부 복장/나이/표시 구현은 후보이다.
 
 ## A. 최종 캐릭터 결론 및 연기
 
 - 콜사인 딸깍(click), 성인 여성. 28세 추천(사고 당시 21세; 기존 36세는 하향 승인, 정확한 나이는 별도 검토). 놀이공원 방송실 음향 기사 겸 DJ. 음향 장비·마이크·녹음 복원·주민 방송, 광장 축제/공연 담당. 가수/보컬 캐릭터가 아니다. 노래 실력, 춤 실력, 가수 경력은 설정하지 않는다.
 - **가볍고 정이 많은 극외향형 갸루. 사람들과 함께 있는 것이 제일 즐겁다.** 화려한 자기애·유행과 꾸미기에 대한 관심·소비의 충동·소소한 허영·참견과 낙천성이 웃음의 원천. 상대를 무시해서가 아니라 자기도 모르게 자기 기준으로 이야기를 받아들인다. 호의를 강요하지 않고 명확한 거절은 받아들인다. 타인의 고통을 개그로 소비하거나 무조건 낙관하라고 요구하지 않는다.
 - 사람의 감정에 쉽게 공감하며 맛있는 음식과 예쁜 물건, 재미있는 장소를 나누고 싶어 한다. 사고 전에도 그런 사람이었다. 밝음은 트라우마의 가면이 아니며 철이 들어야 완성되는 인물이 아니다. 직업 실무는 기본 설정으로 두되 '평소 바보/위기에는 천재 프로' 반전의 반복 금지. 슬퍼하거나 놀라거나 따뜻하게 말을 건넬 때도 딸깍이다.
-- 말투: 한국어 중심, 친한 사람에겐 반말(촌장과 처음 만나는 주민은 상황에 따른 해요체), 지휘관 호칭 '지휘관 씨', 친해지면 '우리 지휘관'. 어미를 늘이는 하이톤, 짧은 반문, 과장된 리액션, 엉뚱한 맥락 전환. '야호~!'는 인사에만 가끔 쓰고, 일상적으로 통하는 일본어 추임새도 한 장면에 필요할 때만. 한국어 문장마다 슬랭 삽입, '~쨩/미나상/오네가이'의 기계적 사용, '야호 안녕' 이중 인사, 무의미한 외국어 억양/받침 흉내 금지. 가벼운 존댓말, 진짜 감탄, 당당한 자기애만으로도 식별되어야 한다. 실존 연예인의 말·음성·외형을 복제하지 않는다.
+- 말투: 한국어 중심, 친한 사람에겐 반말(촌장과 처음 만나는 주민은 상황에 따른 해요체), 지휘관 호칭 '지휘관 씨', 친해지면 '우리 지휘관'. 어미를 늘이는 하이톤, 짧은 반문, 과장된 리액션, 엉뚱한 맥락 전환. '야호~!'는 인사에만 가끔 쓰고, 일본어 추임새는 꼭 필요한 맥락에만. 최종 원고에서는 억지 한본어를 제거하고 '야호~', '에~', '아~' 등 자연스러운 짧은 반응과 현대 생활 어휘(추구미·시밀러룩·럭키)를 필요한 장면에만 사용한다. 한국어 문장마다 슬랭 삽입, '~쨩/미나상/오네가이'의 기계적 사용, '야호 안녕' 이중 인사, 무의미한 외국어 억양/받침 흉내 금지. 가벼운 존댓말, 진짜 감탄, 당당한 자기애만으로도 식별되어야 한다. 실존 연예인의 말·음성·외형을 복제하지 않는다.
 - 대표 대사: “에~? 세상 망했다고 안 놀 거야? 우리 아직 살아 있잖아!” (안전한 일상 맥락 한정; 재난 현장이나 추모의 말을 끊는 데 쓰지 않는다.) “나 오늘 좀 예쁘지 않아? 아, 어제도 예뻤구나.” “에? 돈 없어? 아까까진 있었는데?” “다음 마을까지만 같이 가면 안 돼?”
 - 갸루피스, 큰 헤드폰, 밝은 화장, 장신구·사진·브런치·축제 진행. DJ 장비로 음반을 고르고 틀지만 직접 노래하거나 노래 실력 개그에 의존하지 않는다. '신도시 맘'은 생활감과 사교성의 연기 참고일 뿐 결혼/출산/배우자/자녀 설정 아님. 실제 사치품 공급·부동산·휴대전화 서비스가 존재한다는 세계관 변경 금지. 폐허에서 회수/수리한 소품, 천과 간식 등 현존 자원 활용.
 - 외형: 기존 문서의 짧은 은회색 단발·큰 헤드폰·스위치가 달린 작업 조끼 보존. 웜톤 피부(옅은 태닝 후보), 호박빛 눈/아이라인, 실버·검정·골드와 마젠타 포인트, 큰 귀걸이, 네일, 허리선이 드러나는 성인 스트리트웨어/카고 하의 후보. 건강한 성인 실루엣과 자신감 있는 포즈, 노골적 성적 장면 없음. 방울의 통신 장비/하늘색 겨울옷, 쪽지의 회색 단발/안경/사무복과 구분. 헤어/색/복장 최종 아트 승인 별도.
-- 관계 목표: 모든 주민에게 열려 있는 사교성 → 지휘관도 자연스럽게 자신의 생활에 포함 → 별도의 관객 없이 둘이서 시간을 보내고 싶어 함. 연애 고백/성적 농담 없이 우정·신뢰. 지휘관 신규 발화·외형·실명 없음.
+- 관계 목표: 모든 주민에게 열려 있는 사교성 → 지휘관도 자연스럽게 자신의 생활에 포함 → 별도의 관객 없이 둘이서 시간을 보내고 싶어 함. 인연1~4는 일상·우정·신뢰; 인연5에는 사용자 승인 범위의 데이트와 가벼운 연애적 설렘을 적극 표현한다. 지휘관의 연애 감정, 공식 연인 관계, 직접적인 사랑 고백/성적 농담은 확정하지 않는다. 지휘관 신규 발화·외형·실명 없음.
 
 ### 승인 과정에서 수합한 매력 사례 및 선택 근거
 
@@ -20,7 +20,10 @@
 | 사용자가 지정한 NIKKE 루피 | 화려함과 자기애, 적극적 친밀감, 쇼핑/생활 소재 | 의상·말·상업 방송/개별 설정 복제 |
 | 사용자가 제공한 리센느 미나미 갸루 콘셉트 / 거제 야호 사례 | 지역/생활 맥락과 과장된 인사의 부조화, 상대가 걱정하는데 예상 밖으로 받아치는 리듬, 간결하고 기억되는 어미·제스처 | 억지 한본어, 실존 인물 성대모사, 밈 문구의 반복·복제, 확인되지 않은 조회수/인기 인과 |
 | 사용자 비유 '신도시 맘' | 브런치, 생활 수다, 동네 자랑, 과시와 인정의 공존 | 부모/배우자 설정, 특정 집단 비하 |
-| 기존 승인 cast 10인 | 으뜸의 논증과 다른 사고방식, 방울의 소식과 다른 공동 놀이, 영차의 돌봄과 다른 동년배 친구 감각 | 누구나 위기에 갑자기 유능해지는 반복, 연애, 타 인물의 기존 대사 교체 |
+| 기존 승인 cast 10인 | 으뜸의 논증과 다른 사고방식, 방울의 소식과 다른 공동 놀이, 영차의 돌봄과 다른 동년배 친구 감각 | 누구나 위기에 갑자기 유능해지는 반복, 공식 연인 관계 강제, 타 인물의 기존 대사 교체 |
+
+| 갸루계 오타쿠물(그 비스크 돌은 사랑을 한다, 오타쿠에게 상냥한 갸루는 없다!? 등) | 상대의 취향에 관심을 보이는 친화력, 함께 보내는 일상과 편안해지는 거리 | 원작 장면·외형 복제, 억지 관계 단계, 파라파라를 대표 행동으로 강제 |
+| 사용자 승인 원영적 마인드/요즘 젊은 여성 생활 | 추구미·시밀러룩·갸루피스·생얼 부끄러움, 상황을 낙관적으로 전환하되 머리 망한 현실도 인정 | 유행어 남발, 실존 인물 외형·음성 복제, 강제 긍정 |
 
 사례 근거는 이번 세션에서 이미 검토한 사용자 제공 설명 및 링크, 정본/실제 코드와 승인 원고이다. 추가 외부 매력 조사 반복 없음; 조회수/인기 수치 독립 검증하지 않았고 원고 근거로 사용하지 않는다. 사용자 제공 참고: [거제신문](https://www.geojenews.co.kr/news/articleView.html?idxno=97086), [여성센스 영상](https://www.facebook.com/iwomansense/videos/1890890271430232/). 링크는 참고 출처이며 본 원고에서 외부 영상 직접 재생 검증을 주장하지 않는다.
 
@@ -43,7 +46,7 @@
 
 ## C. 장면 계약
 
-아래 안정 ID는 신규 문서 매핑이며 기존 story.js ID를 교체하지 않는다. D=NPC발견(기존 deulkkak의 정보 공개 및 실제 정착 조건을 확인), S=정착/실제 현장/비경보, O=전투 소유, R=해당 모드·실제 결과 및 참여, E=2회차 엔딩 완료. 발견 장면의 의무 정보는 기존 메인 큐에 유지; 선택 생활/인연/합류 표시가 필수 서사·보상·진행을 막지 않는다. 지휘관은 말하지 않으며 POV/손짓도 비식별. 대사 상대는 실제 소유/현장 가드(으뜸은 NPC 정착 확인). 타 원고에 없는 상대 신규 대사는 교차 검수 후보이며 수정하지 않는다. 이름 없는 주민은 지문으로만 표현한다. 야호는 몇 번의 대표 인사에 한정. 게임 실제 소품/위치/시간대 미지원 시 초상과 지문/compact 대체. 브런치·사진·패션·방송 소품은 생활 연출이지 신규 시스템/아이템/카메라 기능의 요구가 아니다.
+아래 안정 ID는 신규 문서 매핑이며 기존 story.js ID를 교체하지 않는다. D=NPC발견(기존 deulkkak의 정보 공개 및 실제 정착 조건을 확인), S=정착/실제 현장/비경보, O=전투 소유, R=해당 모드·실제 결과 및 참여, E=2회차 엔딩 완료. 발견 장면의 의무 정보는 기존 메인 큐에 유지; 선택 생활/인연/합류 표시가 필수 서사·보상·진행을 막지 않는다. 지휘관은 말하지 않으며 POV/손짓도 비식별. 대사 상대는 실제 소유/현장 가드(으뜸은 NPC 정착 확인). 타 원고에 없는 상대 신규 대사는 교차 검수 후보이며 수정하지 않는다. 이름 없는 주민은 지문으로만 표현한다. 야호는 몇 번의 대표 인사에 한정. 게임 실제 소품/위치/시간대 미지원 시 초상과 지문/compact 대체. 브런치·사진·패션·방송 소품은 생활 연출이지 신규 시스템/아이템/카메라 기능의 요구가 아니다. 회수·수리한 작은 카메라는 총괄 승인 후보, 실제 사진과 지휘관 반사상은 보여주지 않음. 소품 미승인 시 기념 포즈와 CG로 대체. 인연5 설렘은 사용자 승인된 국소 예외로 총괄 공통 정본 정합 전까지 다른 캐릭터에 자동 확장하지 않음.
 
 ## D. 발견·정착·전투 합류 및 인연
 
@@ -90,7 +93,7 @@ location: "마을 광장"
 cast: ["narr","click"]
 purpose: "우리 동네 좋다"
 conflictActionDecision: ["상황 또는 실제 사건 확인","우리 동네 좋다","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"광장으로 나온 딸깍이 길을 따라 걸으며 주민들에게 손을 흔든다. 한 주민이 천을 널고 다른 주민이 빈 의자를 닦는다."},{"who":"click","text":"여기 완전 살기 좋다! 저기 뭐 만드는 데야? 밥은 어디서 먹어?"},{"who":"narr","text":"지휘관이 식당 쪽을 가리킨다."},{"who":"click","text":"아, 가자 가자! 나 여기 아는 사람부터 만들어야겠어."},{"who":"narr","text":"잠시 후 딸깍은 모르는 주민 옆에 앉아 빵을 반으로 나눈다."},{"who":"click","text":"이거 맛있지 않아요? 내일도 여기서 봐요!"}]
+lines: [{"who":"narr","text":"광장으로 나온 딸깍이 길을 따라 걸으며 주민들에게 손을 흔든다. 한 주민이 천을 널고 다른 주민이 빈 의자를 닦는다."},{"who":"click","text":"여기 완전 살기 좋다! 저기 뭐 만드는 데야? 밥은 어디서 먹어?"},{"who":"narr","text":"지휘관이 식당 쪽을 가리킨다."},{"who":"click","text":"아, 가자 가자! 나 여기 친구부터 사귀어야겠어."},{"who":"narr","text":"잠시 후 딸깍은 모르는 주민 옆에 앉아 빵을 반으로 나눈다."},{"who":"click","text":"이거 맛있지 않아요? 내일도 여기서 봐요!"}]
 cue: "A1 첫 생활 컷/밝은 미소; 기존 광장 배경"
 estimatedReadingSeconds: 25
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -117,7 +120,7 @@ location: "광장 출격 준비 장소"
 cast: ["narr","click"]
 purpose: "나도 갈래!"
 conflictActionDecision: ["상황 또는 실제 사건 확인","나도 갈래!","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"출격 준비를 하는 부대에 딸깍이 작은 휴대용 확성기를 들고 다가온다. 이미 장비를 챙겼다."},{"who":"click","text":"맨날 나 빼고 놀러 다니는 거 너무한 거 아냐?"},{"who":"narr","text":"지휘관이 장비를 바라보자 딸깍이 웃으며 스위치를 보여 준다."},{"who":"click","text":"나도 갈래. 이거 챙겼어!"},{"who":"click","text":"사람 많이 모으면 되잖아. 나 그런 거 좋아해."},{"who":"narr","text":"딸깍이 부대원들 쪽으로 가서 손을 크게 흔든다."},{"who":"click","text":"여기 여기~! 출발하기 전에 다 모여 봐!"}]
+lines: [{"who":"narr","text":"출격 준비를 하는 부대에 딸깍이 작은 휴대용 확성기를 들고 다가온다. 이미 장비를 챙겼다."},{"who":"click","text":"맨날 나 빼고 다니는 거 너무한 거 아냐?"},{"who":"narr","text":"지휘관이 장비를 바라보자 딸깍이 웃으며 스위치를 보여 준다."},{"who":"click","text":"나도 갈래. 이거 챙겼어!"},{"who":"click","text":"사람 모으는 거 내가 진짜 좋아하잖아."},{"who":"narr","text":"딸깍이 부대원들 쪽으로 가서 손을 크게 흔든다."},{"who":"click","text":"여기 여기~! 출발하기 전에 다 모여 봐!"}]
 cue: "A1 전투 원화 최초 공개/확성기 스위치·갸루피스; 공식 획득 UI 별도"
 estimatedReadingSeconds: 25
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -125,10 +128,10 @@ variants: "엔딩 및 마지막 별 정산 동시 발생 시 메인 큐 후 표�
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "맨날 나 빼고 놀러 다니는 거 너무한 거 아냐? 나도 갈래! 이거 챙겼어!"
+compactFallback: "맨날 나 빼고 다니는 거 너무한 거 아냐? 나도 갈래! 이거 챙겼어!"
 ```
 
-### br_click_bond_01 — 갸루 데뷔
+### br_click_bond_01 — 우리 좀 귀엽지 않아?
 
 ```yaml
 sceneID: "br_click_bond_01"
@@ -142,20 +145,20 @@ requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장 벤치"
 cast: ["narr","click"]
-purpose: "갸루 데뷔"
-conflictActionDecision: ["심심한 옷을 발견","두 사람의 장신구와 갸루피스","일상을 함께할 친구로 대함"]
-lines: [{"who":"narr","text":"딸깍이 천과 반짝이는 머리핀을 여러 개 펼쳐 놓았다. 지휘관에게 손짓한다."},{"who":"click","text":"지휘관 씨! 잠깐만. 오늘 옷 좀 심심하지 않아?"},{"who":"narr","text":"딸깍이 머리핀을 자기 머리에 꽂고 나서 다른 색을 지휘관 쪽에 내민다."},{"who":"click","text":"어머, 이거 두 개가 세트인가 봐. 하나 가져!"},{"who":"narr","text":"지휘관이 받아 들자 딸깍은 거울 대신 반짝이는 금속 판을 세우고 자세를 잡는다."},{"who":"click","text":"자, 이렇게. 손등이 앞에 오게 브이~"},{"who":"narr","text":"지휘관도 손으로 브이를 만든다. 딸깍이 한참 웃는다."},{"who":"click","text":"아~ 귀여워! 이제 우리 같이 다녀야겠다."}]
-cue: "A1 인연01: 금속 거울 앞 갸루피스/머리핀, 지휘관 손만 또는 POV"
-estimatedReadingSeconds: 31
+purpose: "우리 좀 귀엽지 않아?"
+conflictActionDecision: ["머리핀으로 먼저 다가감","갸루피스를 함께 하며 기념 촬영","둘의 첫 추억을 스스로 간직함"]
+lines: [{"who":"narr","text":"딸깍이 광장 벤치에 앉아 머리핀 두 개를 번갈아 꽂아 본다. 지휘관이 지나가자 빈자리를 톡톡 두드린다."},{"who":"click","text":"야호~! 잠깐만, 이리 와 봐."},{"who":"narr","text":"딸깍이 마음에 든 머리핀 하나를 건네고 회수한 작은 카메라를 들어 올린다."},{"who":"click","text":"지휘관 씨, 갸루피스 알아?"},{"who":"narr","text":"그녀가 손등을 앞으로 향하게 브이를 만든다."},{"who":"click","text":"아냐아냐, 손 이렇게! 어, 맞아!"},{"who":"narr","text":"셔터 소리가 나고 딸깍이 사진을 확인한다."},{"who":"click","text":"아~ 뭐야, 우리 좀 귀엽지 않아?"},{"who":"click","text":"이거 내가 갖고 있을래!"}]
+cue: "A1 인연01 핵심 CG: 밝은 표정과 손등 갸루피스, 머리핀, 어깨 가까이의 1인칭 구도. 카메라 손/프레임 선택. 지휘관 외형 없음."
+estimatedReadingSeconds: 29
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
-variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 열람 중복 보상 없음."
+variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 카메라는 폐허에서 회수·수리한 기념 촬영 소품 후보. 촬영/저장/사진 보상 기능 요구 없음. 실제 사진·거울에 지휘관 외형/얼굴/실명 노출 금지; 플레이어 POV, 딸깍 단독 컷·사진 뒷면/프레임/셔터 지문 대체. 카메라 설정 미승인 시 사진 대신 같은 포즈를 잡는 지문·CG로 완결."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "이거 두 개가 세트인가 봐. 하나 가져! 자, 이렇게 손등이 앞에 오게 브이~"
+compactFallback: "지휘관 씨, 갸루피스 알아? 아니아니, 손등이 앞으로 오게! 아~ 뭐야, 우리 좀 귀엽지 않아?"
 ```
 
-### br_click_bond_02 — 브런치 야호
+### br_click_bond_02 — 추구미가 너무 많아
 
 ```yaml
 sceneID: "br_click_bond_02"
@@ -167,22 +170,22 @@ condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 2단계 실제 �
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
-location: "식당 앞 탁자/광장"
+location: "광장 테이블/실제 열린 휴게 공간"
 cast: ["narr","click"]
-purpose: "브런치 야호"
-conflictActionDecision: ["두 사람 브런치","초대를 계속 늘려 자기 몫 사라짐","지휘관도 나누고 다음 모임을 기약"]
-lines: [{"who":"narr","text":"딸깍이 빵과 음료를 천 위에 예쁘게 차려 놓았다. 두 사람 몫이다."},{"who":"click","text":"앉아! 오늘 우리 브런치 하는 거야. 나 이거 차리는 데 한참 걸렸어."},{"who":"narr","text":"지나가는 주민을 보자 딸깍이 손을 흔든다."},{"who":"click","text":"어머, 안 먹었어요? 여기 앉아요!"},{"who":"narr","text":"딸깍은 또 다른 주민을 부른다. 빵을 반으로, 다시 반으로 나눈다. 어느새 탁자 주위가 가득하다."},{"who":"click","text":"잠깐만. 나 오늘 빵 한 입도 못 먹었어."},{"who":"narr","text":"지휘관이 남겨 둔 자기 빵을 반으로 나눠 건넨다."},{"who":"click","text":"아~ 뭐야, 나 지금 되게 감동했잖아."},{"who":"click","text":"근데 다음엔 큰 탁자 쓰자. 사람 더 부르게!"}]
-cue: "A1 인연02: 천/빵/빈 접시, 따뜻한 생활 CG; 군중은 배경 처리"
-estimatedReadingSeconds: 34
+purpose: "추구미가 너무 많아"
+conflictActionDecision: ["자신의 여러 취향을 솔직하게 보여줌","지휘관의 선택도 반갑게 받아들임","같이 꾸미는 일을 다음 약속으로 만듦"]
+lines: [{"who":"narr","text":"딸깍이 폐허에서 가져온 오래된 패션 잡지를 펼쳐 놓고 있다. 접어 둔 페이지가 절반이 넘는다."},{"who":"click","text":"나 요즘 이런 느낌 너무 좋더라. 아, 근데 이것도 예쁘고…."},{"who":"click","text":"에~ 나 추구미가 너무 많은데?"},{"who":"narr","text":"지휘관이 잡지 한 귀퉁이를 가리키자 딸깍이 고개를 바짝 가까이 댄다."},{"who":"click","text":"오, 이거 좋아? 잠깐만. 이거랑 이 색 같이 하면 예쁘겠다."},{"who":"narr","text":"두 장을 나란히 펴 놓고 딸깍이 자기 장신구를 위에 올려 본다."},{"who":"click","text":"어? 그럼 우리 시밀러룩 할 수 있겠다!"},{"who":"click","text":"나 이런 거 상상하는 것만으로도 재밌어. 다음에 또 골라 줘!"}]
+cue: "A1 인연02: 무릎 또는 탁자 위 낡은 패션 잡지, 여러 색 천/장신구, 가까이 몸을 기울인 웃음. 실존 브랜드·글자 불필요."
+estimatedReadingSeconds: 33
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
-variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 열람 중복 보상 없음."
+variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 실제 의상 변경/수집/보상 없음. 잡지는 가상 삽화 또는 천 조각으로 대체. 지휘관의 고정 외형/성별/취향 설정 금지."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "나 오늘 빵 한 입도 못 먹었어. …아~ 뭐야, 감동했잖아. 다음엔 큰 탁자 쓰자!"
+compactFallback: "에~ 나 추구미가 너무 많아. 어? 이거 같이 하면 시밀러룩 되겠다! 다음에 또 골라 줘!"
 ```
 
-### br_click_bond_03 — 광장 디스코
+### br_click_bond_03 — 오히려 좋아
 
 ```yaml
 sceneID: "br_click_bond_03"
@@ -194,22 +197,22 @@ condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 3단계 실제 �
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
-location: "광장 작은 DJ 테이블"
+location: "광장 인근 안전한 처마 아래"
 cast: ["narr","click"]
-purpose: "광장 디스코"
-conflictActionDecision: ["작은 춤을 보여줌","실수를 같이 따라 하며 웃음","주민이 함께 즐기는 공연"]
-lines: [{"who":"narr","text":"작은 음악이 흐른다. 딸깍은 손으로 박자를 맞추며 지휘관을 부른다."},{"who":"click","text":"지휘관 씨, 나 이거 연습했어. 따라 해 봐!"},{"who":"narr","text":"딸깍이 팔을 두 번 접고 옆으로 돌다가 자기 헤드폰 줄에 걸려 멈춘다."},{"who":"click","text":"어? 이 부분은 원래 없었는데."},{"who":"narr","text":"지휘관이 같은 동작을 일부러 따라 한다. 딸깍이 웃음을 터뜨린다."},{"who":"click","text":"아~ 그거 좋다! 우리 안무로 하자."},{"who":"narr","text":"구경하던 주민 몇 명도 동작을 따라 한다. 딸깍이 음반을 바꾸고 손을 흔든다."},{"who":"click","text":"한 번 더! 잘할 필요 없어. 재밌으면 됐어!"}]
-cue: "A1 인연03 DJ 테이블 옆 동작, 춤은 취미; 실제 음악/애니메이션 미지원 시 정지 컷"
-estimatedReadingSeconds: 30
+purpose: "오히려 좋아"
+conflictActionDecision: ["소풍이 갑작스러운 비로 엉킴","불편함은 인정하고 즐길 만한 점을 발견","망한 머리까지 웃으며 둘의 추억으로 만듦"]
+lines: [{"who":"narr","text":"딸깍은 예쁜 천과 간식을 챙겨 지휘관과 소풍을 나왔다. 천을 펴자마자 굵은 빗방울이 떨어진다."},{"who":"click","text":"아~ 비 온다! 나 오늘 머리 진짜 잘됐는데!"},{"who":"narr","text":"딸깍은 간식 바구니를 안고 지휘관과 함께 처마 밑으로 뛰어간다."},{"who":"click","text":"아, 잠깐만. 근데 밖에 있었으면 더웠을 거 아냐?"},{"who":"narr","text":"처마 밑으로 선선한 바람이 분다. 딸깍이 바구니를 열어 빵을 두 개 꺼낸다."},{"who":"click","text":"여기 시원하고, 비 오는 것도 예쁘고, 빵도 안 젖었어."},{"who":"click","text":"우리 완전 럭키잖아~!"},{"who":"narr","text":"딸깍이 물에 젖은 앞머리를 손끝으로 정리해 보더니 웃는다."},{"who":"click","text":"아, 머리는 망했다."},{"who":"click","text":"근데 이건 찍어야 돼. 오늘 너무 웃겨!"}]
+cue: "A1 인연03: 처마 바깥 빗줄기, 젖은 앞머리/물기, 빵과 예쁜 천, 솔직하게 웃는 딸깍. 실제 비 렌더러 불필요."
+estimatedReadingSeconds: 36
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
-variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 열람 중복 보상 없음."
+variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 카메라는 폐허에서 회수·수리한 기념 촬영 소품 후보. 촬영/저장/사진 보상 기능 요구 없음. 실제 사진·거울에 지휘관 외형/얼굴/실명 노출 금지; 플레이어 POV, 딸깍 단독 컷·사진 뒷면/프레임/셔터 지문 대체. 카메라 설정 미승인 시 사진 대신 같은 포즈를 잡는 지문·CG로 완결. 날씨는 선택 장면 지문/CG 내부의 사건일 뿐 실제 판 날씨·마을 시간 상태를 변경하지 않음."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "아~ 그 동작 좋다! 우리 안무로 하자. 한 번 더! 잘할 필요 없어."
+compactFallback: "여기 시원하고, 비 오는 것도 예쁘고, 빵도 안 젖었어. 우리 완전 럭키잖아~! …아, 머리는 망했다."
 ```
 
-### br_click_bond_04 — 신청곡 받아요
+### br_click_bond_04 — 너니까 괜찮아
 
 ```yaml
 sceneID: "br_click_bond_04"
@@ -221,22 +224,22 @@ condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 4단계 실제 �
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
-location: "무전탑 방송 책상"
+location: "휴게 공간 앞 벤치 또는 실제 열린 숙소의 공용 공간"
 cast: ["narr","click"]
-purpose: "신청곡 받아요"
-conflictActionDecision: ["평범한 주민 사연","남의 일인데도 눈물과 웃음","감사를 직접 나누자고 권함"]
-lines: [{"who":"narr","text":"딸깍은 신청곡 종이 몇 장을 펼친다. 한 주민이 멀리 일하러 간 친구에게 잘 지내냐고 물어 달라는 짧은 쪽지를 남겼다."},{"who":"click","text":"어~ 저도 그분 요즘 못 뵀는데. 듣고 계시려나?"},{"who":"narr","text":"다음 종이는 매일 아침 밥을 챙겨 주는 이웃에게 고맙다는 내용이다."},{"who":"click","text":"아, 잠깐만. 나 오늘 화장 진짜 잘됐는데…"},{"who":"narr","text":"딸깍이 눈가를 톡톡 두드리며 지휘관에게 손을 내민다. 지휘관이 휴지를 건넨다."},{"who":"click","text":"이런 건 왜 나한테 몰래 보내? 직접 말하면 서로 얼마나 좋겠어."},{"who":"narr","text":"딸깍은 다시 마이크를 켠다."},{"who":"click","text":"두 분, 이 방송 끝나면 같이 밥 한번 드세요. 저도 갈래요!"},{"who":"narr","text":"딸깍이 웃으며 다음 종이를 펼친다."}]
-cue: "A1 인연04: 편지·휴지·살짝 번진 화장, 눈물 맺힌 웃음; 실존곡/가사 없음"
-estimatedReadingSeconds: 38
+purpose: "너니까 괜찮아"
+conflictActionDecision: ["꾸미지 않은 모습을 들켜 당황","지휘관에게는 편한 얼굴을 보여주기로 함","신나게 놀지 않아도 함께하는 편안함"]
+lines: [{"who":"narr","text":"쉬는 날. 딸깍은 헐렁한 생활복에 머리도 대충 묶어 넘긴 채 간식 봉지를 뜯고 있다. 지휘관을 발견하자 두 손으로 얼굴을 가린다."},{"who":"click","text":"아악! 잠깐만!"},{"who":"click","text":"나 오늘 눈썹도 안 그렸어!"},{"who":"narr","text":"딸깍이 손가락 사이로 지휘관을 살피다 고개를 돌린다."},{"who":"click","text":"아~ 진짜 보지 마아…."},{"who":"narr","text":"잠시 뒤 딸깍은 얼굴을 가리던 손을 내리고 옆자리를 비워 준다."},{"who":"click","text":"…뭐 어때. 너잖아."},{"who":"click","text":"나 오늘 아무것도 하기 싫어. 이리 와, 같이 뒹굴자."},{"who":"narr","text":"딸깍이 간식 봉지를 지휘관 쪽으로 밀어 준다."},{"who":"click","text":"근데 이건 맛있어. 너도 먹어 봐!"}]
+cue: "A1 인연04 P0: 실제 같은 얼굴/은회색 짧은 머리, 진한 아이라인·립·인조 속눈썹 없는 생얼, 조금 흐트러진 헤어, 넉넉한 생활복, 얼굴을 가렸다가 부끄럽게 웃음. 연령/외형을 어린 인물처럼 변경 금지. 개인 감상용 CG, 지휘관 POV."
+estimatedReadingSeconds: 32
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
-variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 열람 중복 보상 없음."
+variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 생활복 딸깍의 선택 노출은 인연4 실제 열람 확인 및 총괄/UX 가드 승인 후에만. 소품/시설 불가 시 광장 가장자리로 대체. 생얼은 웃음거리/외모 평가가 아니라 신뢰의 표현."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "아, 잠깐만. 나 오늘 화장 진짜 잘됐는데… 지휘관 씨, 휴지 좀. 두 분, 같이 밥 한번 드세요!"
+compactFallback: "나 오늘 눈썹도 안 그렸어! 아~ 보지 마아…. …뭐 어때. 너잖아. 이리 와, 과자 먹자."
 ```
 
-### br_click_bond_05 — 청취자 한 명
+### br_click_bond_05 — 오늘은 데이트
 
 ```yaml
 sceneID: "br_click_bond_05"
@@ -248,19 +251,19 @@ condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 5단계 실제 �
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
-location: "무전탑 옆 조용한 벤치/방송 부스"
+location: "안전한 광장·마을 산책길, 마지막은 노을 드는 벤치"
 cast: ["narr","click"]
-purpose: "청취자 한 명"
-conflictActionDecision: ["평소엔 많은 청취자","귀환한 한 사람을 위해 자리를 남김","가만히 함께 있는 즐거움"]
-lines: [{"who":"narr","text":"늦은 시간. 지휘관이 마을로 돌아오자 딸깍이 무전탑 앞에서 손을 흔든다. 작은 스피커 옆에 따뜻한 음료 두 잔이 있다."},{"who":"click","text":"왔다~! 이쪽으로 와. 오늘 청취자 한 명이야."},{"who":"narr","text":"딸깍이 실제 주민 방송과 분리된 작은 마이크를 켠다."},{"who":"click","text":"지휘관 씨, 오늘도 진짜 수고했어."},{"who":"click","text":"뭐 했는지는 내일 얘기해 줘. 오늘은 그냥 앉아 있어."},{"who":"narr","text":"딸깍이 한 잔을 건네고 스피커의 음량을 낮춘다. 둘은 잠깐 아무 말도 하지 않는다."},{"who":"click","text":"나 오늘 방송은 끝났는데, 그냥 너 올 때까지 있고 싶더라구."},{"who":"narr","text":"딸깍이 자기 컵을 들어 살짝 부딪친다."},{"who":"click","text":"내일 또 놀자~"}]
-cue: "A1 인연05: 저녁/두 컵/작은 스피커/부드러운 미소, 지휘관 비식별 POV"
-estimatedReadingSeconds: 35
+purpose: "오늘은 데이트"
+conflictActionDecision: ["당당하게 둘만의 데이트 약속을 주도","다른 사람도 좋아하지만 오늘은 지휘관과 시간을 보내기로 선택","사진을 찍는 가까운 거리에서 예상 못한 설렘, 자연스러운 미소"]
+lines: [{"who":"narr","text":"딸깍은 평소보다 한껏 꾸미고 광장 입구에서 기다린다. 지휘관을 보자 반갑게 손을 흔든다."},{"who":"click","text":"야호~! 왔어? 오늘 우리 데이트하는 날이잖아!"},{"who":"narr","text":"지나가던 주민이 손을 흔들며 합류하려 한다. 딸깍이 웃으며 손을 모은다."},{"who":"click","text":"아~ 미안! 오늘은 내가 먼저 약속 잡았어. 내일 같이 놀자!"},{"who":"narr","text":"딸깍이 지휘관에게 손을 내민다. 두 사람은 광장을 돌아 간식을 나누고 마을길을 걷는다."},{"who":"click","text":"아~ 오늘 진짜 재밌다. 벌써 해 지네?"},{"who":"narr","text":"노을이 내려앉자 딸깍이 작은 카메라를 꺼낸다. 두 사람이 가까이 나란히 앉는다."},{"who":"click","text":"좀 더 가까이 와 봐. 더더~!"},{"who":"narr","text":"딸깍은 평소처럼 갸루피스를 하려다가 손을 내린다. 지휘관 쪽으로 고개를 돌린 채 잠깐 말이 없어진다."},{"who":"click","text":"…아, 뭐야."},{"who":"click","text":"나 왜 떨리지?"},{"who":"narr","text":"딸깍이 살짝 붉어진 얼굴로 웃는다. 카메라를 낮추고 지휘관을 바라본다."},{"who":"click","text":"잠깐만. 한 장만 더 찍자."},{"who":"click","text":"이번엔… 그냥 이렇게."}]
+cue: "A1 인연05 최우선 핵심 CG: 해 질 녘의 따뜻한 역광, 성인 딸깍이 단정히 꾸민 데이트복(기존 단발/색/헤드폰은 소지 또는 목에 걸침), 뺨에 옅은 홍조, 가볍게 풀린 입꼬리와 직접 시선. 1인칭 근접 구도; 지휘관 얼굴/신체 식별 금지. 과장된 윙크·갸루피스보다 손을 내린 순간, 눈빛·거리·미소가 핵심. 셔터 전/후 2표정 파생 우선 후보. 키스·노골적 성적 묘사·고백·연인 확정 없음."
+estimatedReadingSeconds: 52
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
-variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 열람 중복 보상 없음."
+variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 카메라는 폐허에서 회수·수리한 기념 촬영 소품 후보. 촬영/저장/사진 보상 기능 요구 없음. 실제 사진·거울에 지휘관 외형/얼굴/실명 노출 금지; 플레이어 POV, 딸깍 단독 컷·사진 뒷면/프레임/셔터 지문 대체. 카메라 설정 미승인 시 사진 대신 같은 포즈를 잡는 지문·CG로 완결. 앞 인연1 열람 여부와 무관하게 독립적으로 성립. 딸깍의 설렘만 표현, 지휘관의 연애 감정/고백/연인 관계 단정 없음. 2026-12-10 사용자 승인한 가벼운 연애적 분위기 예외; 공통 정본 정합 총괄."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "오늘 청취자 한 명이야. 지휘관 씨, 오늘도 진짜 수고했어. …내일 또 놀자~"
+compactFallback: "오늘 우리 데이트하는 날이잖아! …좀 더 가까이 와 봐. 더더~! …아, 뭐야. 나 왜 떨리지?"
 ```
 
 ## E. 모닥불·마을 일상 및 공동 생활
@@ -290,7 +293,7 @@ crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "혼자 맛있는 거 먹을 때 누구 생각나?"
-answers: [["친구들","그치? 다음에 다 같이 먹자. 내 몫도 챙겨 놓을게!"],["아무도","에~ 그래? 그럼 다음엔 나 생각해 줘. 같이 먹게!"]]
+answers: [["친구들","그치? 다음에 다 같이 먹자. 이번엔 나도 꼭 한 입 먹어야지!"],["아무도","에~ 그래? 그럼 다음엔 나 생각해 줘. 같이 먹게!"]]
 big: 0
 ```
 
@@ -319,7 +322,7 @@ crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "이 동네에서 제일 좋은 게 뭐 같아?"
-answers: [["사람들","소레나~! 여기선 나가면 꼭 아는 얼굴이 있잖아."],["조용한 밤","아~ 그건 좀 인정. 오늘은 음악 작게 틀까?"]]
+answers: [["사람들","그치~! 여기선 나가면 꼭 아는 얼굴이 있잖아."],["조용한 밤","아~ 그건 좀 인정. 오늘은 음악 작게 틀까?"]]
 big: 0
 ```
 
@@ -368,7 +371,7 @@ location: "무전탑"
 cast: ["narr","click"]
 purpose: "아침 방송"
 conflictActionDecision: ["상황 또는 실제 사건 확인","아침 방송","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"오늘 아침 주민 방송."},{"who":"click","text":"숫자마을 여러분, 야호~! 날씨 좋으면 빨래도 좀 내놔요. 광장에서 봐요!"}]
+lines: [{"who":"narr","text":"오늘 아침 주민 방송."},{"who":"click","text":"숫자마을 야호~! 오늘 날씨 좋으면 빨래도 널어요. 이따 광장에서 봐요!"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -376,7 +379,7 @@ variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. �
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "숫자마을 여러분, 야호~! 날씨 좋으면 빨래도 좀 내놔요. 광장에서 봐요!"
+compactFallback: "숫자마을 야호~! 오늘 날씨 좋으면 빨래도 널어요. 이따 광장에서 봐요!"
 ```
 
 ### br_click_daily_food — 빵 한 조각
@@ -395,7 +398,7 @@ location: "식당 앞"
 cast: ["narr","click"]
 purpose: "빵 한 조각"
 conflictActionDecision: ["상황 또는 실제 사건 확인","빵 한 조각","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"빵을 두 조각으로 나눔."},{"who":"click","text":"이거 진짜 맛있다. 지휘관 씨, 먹어 봐! 아냐, 나 이미 한 입 먹었어."}]
+lines: [{"who":"narr","text":"빵을 두 조각으로 나눔."},{"who":"click","text":"이거 진짜 맛있어! 지휘관 씨, 먹어 봐. 아, 나 먹던 건 말고 이쪽!"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -403,7 +406,7 @@ variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. �
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "이거 진짜 맛있다. 지휘관 씨, 먹어 봐! 아냐, 나 이미 한 입 먹었어."
+compactFallback: "이거 진짜 맛있어! 지휘관 씨, 먹어 봐. 아, 나 먹던 건 말고 이쪽!"
 ```
 
 ### br_click_daily_fashion — 오늘의 비주얼
@@ -503,7 +506,7 @@ location: "광장"
 cast: ["narr","click"]
 purpose: "우리 동네"
 conflictActionDecision: ["상황 또는 실제 사건 확인","우리 동네","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"마을을 둘러보다 벤치를 가리킴."},{"who":"click","text":"여기 의자까지 생겼어? 어머, 우리 완전 좋은 동네 사네."}]
+lines: [{"who":"narr","text":"마을을 둘러보다 벤치를 가리킴."},{"who":"click","text":"여기 벤치까지 생겼어? 어머, 우리 동네 갈수록 예뻐지는데?"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -511,7 +514,7 @@ variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. �
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "여기 의자까지 생겼어? 어머, 우리 완전 좋은 동네 사네."
+compactFallback: "여기 벤치까지 생겼어? 어머, 우리 동네 갈수록 예뻐지는데?"
 ```
 
 ### br_click_daily_plaza — 자리 있어요
@@ -530,7 +533,7 @@ location: "광장"
 cast: ["narr","click"]
 purpose: "자리 있어요"
 conflictActionDecision: ["상황 또는 실제 사건 확인","자리 있어요","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"주민에게 빈 의자를 내어 줌."},{"who":"click","text":"여기 한 자리 있어요! 아, 우리 원래 몰랐어요? 지금 알면 되죠!"}]
+lines: [{"who":"narr","text":"주민에게 빈 의자를 내어 줌."},{"who":"click","text":"여기 자리 있어요! 아, 처음 뵙죠? 그럼 지금부터 친구 해요!"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -538,7 +541,7 @@ variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. �
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "여기 한 자리 있어요! 아, 우리 원래 몰랐어요? 지금 알면 되죠!"
+compactFallback: "여기 자리 있어요! 아, 처음 뵙죠? 그럼 지금부터 친구 해요!"
 ```
 
 ### br_click_daily_radio — 신청곡 통
@@ -611,7 +614,7 @@ location: "무전탑"
 cast: ["narr","click"]
 purpose: "공지 읽기"
 conflictActionDecision: ["상황 또는 실제 사건 확인","공지 읽기","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"쪽지의 공지 원고를 펼침."},{"who":"click","text":"주민 여러분, 공지 말씀드려요. 아, 이건 중요한 거니까 끝까지 들어 주세요."}]
+lines: [{"who":"narr","text":"쪽지의 공지 원고를 펼침."},{"who":"click","text":"주민 여러분~ 오늘 공지 있어요! 아, 이건 꼭 끝까지 들어 주세요."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -619,7 +622,7 @@ variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. �
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "주민 여러분, 공지 말씀드려요. 아, 이건 중요한 거니까 끝까지 들어 주세요."
+compactFallback: "주민 여러분~ 오늘 공지 있어요! 아, 이건 꼭 끝까지 들어 주세요."
 ```
 
 ### br_click_daily_party — 저녁에 뭐 해
@@ -757,7 +760,7 @@ originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "아~ 아까 날씨 좋았는데! 이따 또 널면 되지 뭐."
 ```
 
-### br_click_daily_memo — 사진 없이 추억
+### br_click_daily_memo — 오늘도 추억 하나
 
 ```yaml
 sceneID: "br_click_daily_memo"
@@ -771,9 +774,9 @@ requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "광장"
 cast: ["narr","click"]
-purpose: "사진 없이 추억"
+purpose: "오늘도 추억 하나"
 conflictActionDecision: ["상황 또는 실제 사건 확인","사진 없이 추억","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"narr","text":"장식 옆에 모인 사람들을 둘러봄."},{"who":"click","text":"아, 이 조합 너무 좋은데? 다들 기억해 둬. 다음에도 이렇게 놀자!"}]
+lines: [{"who":"narr","text":"딸깍이 장식 옆에 모인 사람들을 둘러본다."},{"who":"click","text":"아, 오늘 이 조합 너무 좋다! 다음에도 이렇게 놀자."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -781,7 +784,7 @@ variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. �
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "아, 이 조합 너무 좋은데? 다들 기억해 둬. 다음에도 이렇게 놀자!"
+compactFallback: "아, 오늘 이 조합 너무 좋다! 다음에도 이렇게 놀자."
 ```
 
 ### br_click_pair_mungchi_01 — 축제 회의
@@ -827,7 +830,7 @@ location: "식당"
 cast: ["click","fox"]
 purpose: "브런치 국밥"
 conflictActionDecision: ["상대의 생활 행동","동네 식사의 생활 개그","함께할 방법을 찾거나 요청 수용"]
-lines: [{"who":"click","text":"모루 언니, 오늘은 브런치 먹으러 왔어!"},{"who":"fox","text":"국밥은 있는데."},{"who":"click","text":"그럼 국밥 브런치! 밥 조금 예쁘게 담아 줘."},{"who":"fox","text":"그릇은 늘 그 그릇이야."},{"who":"click","text":"아~ 그게 또 요즘 느낌이잖아."}]
+lines: [{"who":"click","text":"모루 언니, 오늘은 브런치 먹으러 왔어!"},{"who":"fox","text":"국밥은 있는데."},{"who":"click","text":"그럼 국밥 브런치네! 언니, 예쁘게 좀 담아 줘."},{"who":"fox","text":"그릇은 늘 그 그릇이야."},{"who":"click","text":"아~ 맞네. 이런 게 또 감성이잖아."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 11
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -854,7 +857,7 @@ location: "광장/보건소 앞"
 cast: ["click","bori","narr"]
 purpose: "화장품 상담"
 conflictActionDecision: ["상대의 생활 행동","좋아하는 것과 안전 판단 분리","함께할 방법을 찾거나 요청 수용"]
-lines: [{"who":"click","text":"보리, 나 이거 바르면 어려 보일까?"},{"who":"bori","text":"성분을 먼저 봐야 하는데요. 어디서 구했어요?"},{"who":"click","text":"예뻐서 샀어!"},{"who":"narr","text":"보리가 용기 표기를 확인한다."},{"who":"click","text":"아, 알았어. 확인할 때까지 안 바를게. 근데 통은 진짜 예쁘지?"}]
+lines: [{"who":"click","text":"보리, 나 이거 바르면 더 예뻐질까?"},{"who":"bori","text":"성분을 먼저 봐야 하는데요. 어디서 구했어요?"},{"who":"click","text":"예뻐서 샀어!"},{"who":"narr","text":"보리가 용기 표기를 확인한다."},{"who":"click","text":"아, 알았어. 확인할 때까지 안 바를게. 근데 통은 진짜 예쁘지?"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 13
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -862,7 +865,7 @@ variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/�
 crossReview: ["총괄","엔진","UX","bori 원고 담당(요청)"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "보리, 나 이거 바르면 어려 보일까?"
+compactFallback: "보리, 나 이거 바르면 더 예뻐질까?"
 ```
 
 ### br_click_pair_penguin_01 — 방송과 무전
@@ -881,7 +884,7 @@ location: "무전탑"
 cast: ["penguin","click","narr"]
 purpose: "방송과 무전"
 conflictActionDecision: ["상대의 생활 행동","외부 통신과 주민 방송의 분업","함께할 방법을 찾거나 요청 수용"]
-lines: [{"who":"penguin","text":"지휘관님! 외부 통신 들어왔어요."},{"who":"click","text":"오~ 주민 방송은 잠깐 끌게."},{"who":"narr","text":"방울이 외부 무전을 마친 뒤 딸깍 쪽에 고개를 끄덕인다."},{"who":"click","text":"이제 우리 저녁 행사 공지해도 돼?"},{"who":"penguin","text":"네! 저도 같이 들을래요."},{"who":"click","text":"그럼 너 신청곡 먼저 받아 줄게!"}]
+lines: [{"who":"penguin","text":"지휘관님! 외부 통신 들어왔어요."},{"who":"click","text":"아, 그럼 내 쪽은 잠깐 끌게."},{"who":"narr","text":"방울이 외부 무전을 마친 뒤 딸깍 쪽에 고개를 끄덕인다."},{"who":"click","text":"이제 우리 저녁 행사 공지해도 돼?"},{"who":"penguin","text":"네! 저도 같이 들을래요."},{"who":"click","text":"그럼 너 신청곡 먼저 받아 줄게!"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 15
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -889,7 +892,7 @@ variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/�
 crossReview: ["총괄","엔진","UX","penguin 원고 담당(요청)"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "오~ 주민 방송은 잠깐 끌게."
+compactFallback: "아, 그럼 내 쪽은 잠깐 끌게."
 ```
 
 ### br_click_pair_nabi_01 — 춤은 안 춰
@@ -935,7 +938,7 @@ location: "광장"
 cast: ["cat","click","narr"]
 purpose: "공동시설"
 conflictActionDecision: ["상대의 생활 행동","맥락 충돌과 실제 공지 협의","함께할 방법을 찾거나 요청 수용"]
-lines: [{"who":"cat","text":"광장은 주민 공동시설이지 개인 공연장이 아닙니다."},{"who":"click","text":"에? 쪽지도 춤추면 공동시설이잖아."},{"who":"cat","text":"그런 의미가 아닙니다. 시간과 음량을 먼저 정하죠."},{"who":"click","text":"좋아! 그럼 끝나고 다 같이 커피도 마시자."},{"who":"narr","text":"쪽지는 일정표를 펼친다."}]
+lines: [{"who":"cat","text":"광장은 주민 공동시설이지 개인 공연장이 아닙니다."},{"who":"click","text":"에? 그럼 쪽지도 같이 놀면 되잖아."},{"who":"cat","text":"그런 의미가 아닙니다. 시간과 음량을 먼저 정하죠."},{"who":"click","text":"좋아! 그럼 끝나고 다 같이 커피도 마시자."},{"who":"narr","text":"쪽지는 일정표를 펼친다."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 14
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -943,7 +946,7 @@ variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/�
 crossReview: ["총괄","엔진","UX","cat 원고 담당(요청)"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "에? 쪽지도 춤추면 공동시설이잖아."
+compactFallback: "에? 그럼 쪽지도 같이 놀면 되잖아."
 ```
 
 ### br_click_pair_sprite_01 — 꽃 장식
@@ -1043,7 +1046,7 @@ location: "연구소 앞/광장"
 cast: ["eutteum","click","narr"]
 purpose: "어디까지 이해했어"
 conflictActionDecision: ["상대의 생활 행동","지적 우월감이 작동하지 않는 친화력","함께할 방법을 찾거나 요청 수용"]
-lines: [{"who":"eutteum","text":"내가 방금 설명한 것 중 어디까지 이해했지?"},{"who":"click","text":"처음에 자기소개한 데까지!"},{"who":"narr","text":"으뜸이 잠깐 말을 멈춘다."},{"who":"click","text":"근데 너 말할 때 되게 행복해 보인다. 머리도 예뻐."},{"who":"eutteum","text":"…논지와는 관계없는 관찰이군."},{"who":"click","text":"그래? 아무튼 좋다구~"}]
+lines: [{"who":"eutteum","text":"내가 방금 설명한 것 중 어디까지 이해했지?"},{"who":"click","text":"처음에 자기소개한 데까지!"},{"who":"narr","text":"으뜸이 잠깐 말을 멈춘다."},{"who":"click","text":"근데 너 말할 때 되게 행복해 보인다. 머리도 예뻐."},{"who":"eutteum","text":"…논지와는 관계없는 관찰이군."},{"who":"click","text":"그래? 근데 머리 어디서 묶었어? 진짜 예쁘다."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 14
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -1079,6 +1082,60 @@ crossReview: ["총괄","엔진","UX","chief 원고 담당(요청)"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "할머니, 무슨 노래 좋아하세요?"
+```
+
+### br_click_daily_brunch — 브런치 야호
+
+```yaml
+sceneID: "br_click_daily_brunch"
+owner: "click"
+status: "proposed"
+runtimeMapping: "NPC 생활 선택 확장 에피소드 후보; 기존 인연에서 이관, 점수/보상 없음"
+event: "idle"
+condition: "D AND S; 실제 방송/광장 현장 및 비경보"
+requiredJoins: []
+requiredSeen: ["deulkkak"]
+cycleLStars: "C2-P03 발견 후, 전투 별 조건 없음"
+location: "식당 앞 탁자/광장"
+cast: ["narr","click"]
+purpose: "브런치 야호"
+conflictActionDecision: ["두 사람 브런치","초대를 계속 늘려 자기 몫 사라짐","지휘관도 나누고 다음 모임을 기약"]
+lines: [{"who":"narr","text":"딸깍이 빵과 음료를 천 위에 예쁘게 차려 놓았다. 두 사람 몫이다."},{"who":"click","text":"앉아! 오늘 우리 브런치 하는 거야. 나 이거 차리는 데 한참 걸렸어."},{"who":"narr","text":"지나가는 주민을 보자 딸깍이 손을 흔든다."},{"who":"click","text":"어머, 안 먹었어요? 여기 앉아요!"},{"who":"narr","text":"딸깍은 또 다른 주민을 부른다. 빵을 반으로, 다시 반으로 나눈다. 어느새 탁자 주위가 가득하다."},{"who":"click","text":"잠깐만. 나 오늘 빵 한 입도 못 먹었어."},{"who":"narr","text":"지휘관이 남겨 둔 자기 빵을 반으로 나눠 건넨다."},{"who":"click","text":"아~ 뭐야, 나 지금 되게 감동했잖아."},{"who":"click","text":"근데 다음엔 큰 탁자 쓰자. 사람 더 부르게!"}]
+cue: "A1 선택 생활 컷: 빵을 나누고 빈 접시. P1."
+estimatedReadingSeconds: 34
+skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
+variants: "인연 단계와 무관한 선택 생활 사건; 실제 소품/방송 조건 미지원 시 초상/지문 대체. 신규 보상 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
+compactFallback: "나 오늘 빵 한 입도 못 먹었어. …아~ 뭐야, 감동했잖아. 다음엔 큰 탁자 쓰자!"
+```
+
+### br_click_daily_requests — 신청곡 받아요
+
+```yaml
+sceneID: "br_click_daily_requests"
+owner: "click"
+status: "proposed"
+runtimeMapping: "NPC 생활 선택 확장 에피소드 후보; 기존 인연에서 이관, 점수/보상 없음"
+event: "idle"
+condition: "D AND S; 실제 방송/광장 현장 및 비경보"
+requiredJoins: []
+requiredSeen: ["deulkkak"]
+cycleLStars: "C2-P03 발견 후, 전투 별 조건 없음"
+location: "무전탑 방송 책상"
+cast: ["narr","click"]
+purpose: "신청곡 받아요"
+conflictActionDecision: ["평범한 주민 사연","남의 일인데도 눈물과 웃음","감사를 직접 나누자고 권함"]
+lines: [{"who":"narr","text":"딸깍은 신청곡 종이 몇 장을 펼친다. 한 주민이 멀리 일하러 간 친구에게 잘 지내냐고 물어 달라는 짧은 쪽지를 남겼다."},{"who":"click","text":"어~ 저도 그분 요즘 못 뵀는데. 듣고 계시려나?"},{"who":"narr","text":"다음 종이는 매일 아침 밥을 챙겨 주는 이웃에게 고맙다는 내용이다."},{"who":"click","text":"아, 잠깐만. 나 오늘 화장 진짜 잘됐는데…"},{"who":"narr","text":"딸깍이 눈가를 톡톡 두드리며 지휘관에게 손을 내민다. 지휘관이 휴지를 건넨다."},{"who":"click","text":"이런 건 왜 나한테 몰래 보내? 직접 말하면 서로 얼마나 좋겠어."},{"who":"narr","text":"딸깍은 다시 마이크를 켠다."},{"who":"click","text":"두 분, 이 방송 끝나면 같이 밥 한번 드세요. 저도 갈래요!"},{"who":"narr","text":"딸깍이 웃으며 다음 종이를 펼친다."}]
+cue: "A1 선택 생활 컷: 신청 사연, 휴지, 눈물 맺힌 웃음. P1."
+estimatedReadingSeconds: 38
+skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
+variants: "인연 단계와 무관한 선택 생활 사건; 실제 소품/방송 조건 미지원 시 초상/지문 대체. 신규 보상 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
+compactFallback: "아, 잠깐만. 나 오늘 화장 진짜 잘됐는데… 지휘관 씨, 휴지 좀. 두 분, 같이 밥 한번 드세요!"
 ```
 
 ## F. 메인 반응 및 전투·성장
@@ -1342,7 +1399,7 @@ location: "기존 출격/결과/편성/컷인 UI"
 cast: ["click"]
 purpose: "원정 출격"
 conflictActionDecision: ["상황 또는 실제 사건 확인","원정 출격","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"click","text":"우리 오늘 대체 몇 명이랑 노는 거야?"}]
+lines: [{"who":"click","text":"우리 오늘 몇 명까지 모일까? 완전 기대돼!"}]
 cue: "기존 카드·초상·짧은 결과 자막; 캔버스 장문 금지"
 estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -1350,7 +1407,7 @@ variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전�
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "우리 오늘 대체 몇 명이랑 노는 거야?"
+compactFallback: "우리 오늘 몇 명까지 모일까? 완전 기대돼!"
 ```
 
 ### br_click_combat_guard — 방어전
@@ -1504,7 +1561,7 @@ location: "기존 출격/결과/편성/컷인 UI"
 cast: ["click"]
 purpose: "패배"
 conflictActionDecision: ["상황 또는 실제 사건 확인","패배","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"click","text":"괜찮아. 일단 다친 데 봐야지. 돌아가자."}]
+lines: [{"who":"click","text":"아… 속상해. 일단 다친 데부터 보자. 돌아가자."}]
 cue: "기존 카드·초상·짧은 결과 자막; 캔버스 장문 금지"
 estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -1512,7 +1569,7 @@ variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전�
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "괜찮아. 일단 다친 데 봐야지. 돌아가자."
+compactFallback: "아… 속상해. 일단 다친 데부터 보자. 돌아가자."
 ```
 
 ### br_click_combat_upgrade — 강화
@@ -1693,7 +1750,7 @@ location: "기존 출격/결과/편성/컷인 UI"
 cast: ["click"]
 purpose: "지원 외침"
 conflictActionDecision: ["상황 또는 실제 사건 확인","지원 외침","딸깍의 반응과 관계/생활 표현"]
-lines: [{"who":"click","text":"다 같이 가는 거야~!"}]
+lines: [{"who":"click","text":"여기 있어~! 같이 가!"}]
 cue: "기존 카드·초상·짧은 결과 자막; 캔버스 장문 금지"
 estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -1701,7 +1758,7 @@ variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전�
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
-compactFallback: "다 같이 가는 거야~!"
+compactFallback: "여기 있어~! 같이 가!"
 ```
 
 ### br_click_fire — 내일 또 놀자
@@ -1752,21 +1809,23 @@ A1 소유 후보 `squad/art-concepts/br-character/click/`; 공용 manifest는 �
 | 우선 | 대상 | 내용/공개 |
 |---|---|---|
 | P0 | 대표 상반신·전신·초상·SD | 28세 후보 성인, 은회색 단발, 대형 헤드폰, 스위치 작업 조끼, 당당한 미소. 건강한 여성 실루엣. 발견 전 미노출. |
-| P0 | 개인 인연 CG 01~05 | 갸루피스/브런치/광장 DJ·춤/신청 사연 눈물/두 컵의 개인 방송. 장면별 기존 배경 재사용, 지휘관 비식별 POV, 실제 핵심 소품. |
+| P0 | 개인 인연 CG 01~05 | 갸루피스 사진/패션 잡지와 추구미/비 오는 소풍의 럭키 마인드/생얼과 생활복/둘만의 데이트·사진 직전 설렘. 인연04·05 핵심 CG 우선. 장면별 기존 배경 재사용, 지휘관 비식별 POV, 실제 핵심 소품. 인연05는 대사보다 눈빛·홍조·거리·노을·미소 중심; 별도 셔터 전후 표정 파생 후보. |
 | P0 | 히든 전투 원화 및 대장·지원 초상/스킬 컷인 | 휴대 마이크 또는 소형 확성기, 스위치 켜며 손 흔듦; 의용군이 모이는 기존 병력 표현. 가수/음파/비트 드롭 이펙트 금지. 획득 전 전투 원화 미노출. |
-| P1 | 표정 | 기본 웃음, 과장 놀람, 자기애 미소, 엉뚱한 의문, 웃음 터짐, 남의 사연에 울먹임, 고립 후 반가움, 조용한 배웅. '유능한 프로' 한 표정에 몰지 않음. |
+| P1 | 표정 | 기본 웃음, 과장 놀람, 자기애 미소, 엉뚱한 의문, 웃음 터짐, 남의 사연에 울먹임, 생얼을 가린 당황/편안한 웃음, 가까운 순간의 가벼운 홍조와 자연스러운 미소, 고립 후 반가움, 조용한 배웅. '유능한 프로' 한 표정에 몰지 않음. |
 | P1 | 직업·생활 행동 | 음반 고르기/믹싱, 마이크/종이 신청곡, 광장 손 흔듦·갸루피스·간식·장신구, 무전탑 헤드폰/녹음. 별도 방송국 건물 불필요. |
 | P1 | 스프라이트·FX | 이동/대기/기본 사격/소집 컷인, 지원 정비 작은 표정. 195×422 전투·390×844 마을 가독성/앵커/동료별 팔레트. |
-| P2 | 생활복 변형 | 기존 조끼/헤드폰 유지 가능한 캐주얼; 노골적 성적 장면·실존 아이돌 복제 금지. |
+| P0 | 인연04 생활복·생얼, 인연05 데이트복 | 동일 얼굴·성인 나이 보존, 04 화장/장신구를 덜어 낸 편한 복장, 05 데이트에 신경 쓴 별도 복장. 인연04 실제 열람 후에만 생활복 일상 노출 후보. |
+| P1 | 브런치/신청곡 생활 컷 | 종전 인연2·4 소재는 선택 일상으로 이관. 인연 보상과 독립. |
 A2 총괄: 송신탑 발견/기존 녹음 해독, 촌장·뭉치 책임 인정, 엔딩 귀가 방송, 군중 공동 CG. A1은 개인 인연/히든 합류 중심. 한 sceneID 한 owner. 원본 Drive/GitHub 실제 파일·SHA·manifest·시각 검수 증거 별도 PR. 실제 없는 에셋을 완료로 기록하지 않음.
 
 ## I. 음악형 전투 백업 — 미채택, 미래 독립 캐릭터용
 이전 딸깍 후보였던 BPM UP(연사력), BEAT DROP(광역 음파), ENCORE(일제 사격의 추가 타격), 리듬 주기마다 발생하는 음파와 액티브 주기 단축, 속사/카드 시너지는 가수·아이돌 등 향후 음악/무대 중심 신규 캐릭터 연구의 비채택 소재로만 보존. 딸깍 능력/원화/노래 실력에 적용 금지. 향후 캐릭터 추가/세계관·기능·밸런스 승인 없음. 동일 효과 재귀 발동/게이트·확률 탄종·성능 위험은 미래 검증 항목. #183 DLC와 자동 연결하지 않음.
 
 ## J. 총괄 인계 및 자체 검수
-- 원고 분량: 신규 문서 블록 62개(발견/정착/전투 합류 3, 인연 5, 모닥불 3, 생활 16, 공동 11, 진행 6, 전투/성장 17, 불꽃 1). 기존 메인 원문 참조도 포함하며 모두 구현된 이벤트라는 뜻이 아니다. 문서용 화자·지문 199줄. ID 및 필수 필드, 화자 배열 정적 검증.
+- 최종 인연1~5 재집필: 갸루피스→추구미 공유→비 오는 소풍에서 원영적 긍정→생얼을 보여주는 편안함→둘만의 데이트와 가까운 순간의 설렘. 파라파라 중심안 및 억지 관계 진전 폐기. 사진 축적은 일상 소품 후보일 뿐 최종 인연 결말은 아님. 종전 브런치/신청곡 사연은 선택 생활로 이관. 기존 5개 인연 ID 보존. 
+- 원고 분량: 신규 문서 블록 64개(발견/정착/전투 합류 3, 인연 5, 모닥불 3, 생활 18, 공동 11, 진행 6, 전투/성장 17, 불꽃 1). 기존 메인 원문 참조도 포함하며 모두 구현된 이벤트라는 뜻이 아니다. 문서용 화자·지문 225줄. ID 및 필수 필드, 화자 배열 정적 검증.
 - N3 정합 필요: CANON/CHARACTERS 기존 36세·내향적 기계 연구자 → 갸루, 정확 연령 28세 후보 검토; 연구소 담당 으뜸·무전탑 공동, 외부 통신 방울/주민 방송 딸깍, 광장 공지 쪽지, 기존 시설/해금/재화 보존. C2-P03 NPC/전투 권리 분리 및 C1+C2 올3성 조건, 기존 allStars/강화 상한과 신규 판정 분리. 2회차 레벨 수 확정 후 데이터 매핑. 기존 eutteum.md 및 다른 cast의 딸깍 역할 교차 정합은 총괄 소유, 본 PR은 손대지 않음.
 - NPC 인연 자격은 미승인 세부 구현 후보. 숨은 전투 보상 미노출과 미소유 인연 접근 둘 다 만족하도록 기존 관계 저장/보상/UI를 검토. 지원의 일반/방어전 효과는 미정(기본 없음), 엔진 제안 전 별도 보너스 추가 금지. 3~5%/10→15%는 예시이며 사용자가 최종 배율 승인한 바 없음. 소집량 UI +N은 실제 계산과 일치해야 한다.
-- 메인 deulkkak/tape2~6/lastline/chief56/ending2 원문·41명+하루/지휘관/두 엔딩 보존. '다들, 잘 가요'는 총괄 검토 후보이며 기존 엔딩을 대체하지 않음. C1 딸깍 신원·음성·전투/미러 확증 금지. 지휘관 새 발화/외형, 하루 새 대사·얼굴 없음. 연애/노골적인 성적 표현/실존 가사·밈 복제 없음.
+- 메인 deulkkak/tape2~6/lastline/chief56/ending2 원문·41명+하루/지휘관/두 엔딩 보존. '다들, 잘 가요'는 총괄 검토 후보이며 기존 엔딩을 대체하지 않음. C1 딸깍 신원·음성·전투/미러 확증 금지. 지휘관 새 발화/외형, 하루 새 대사·얼굴 없음. 사용자 승인 범위의 인연5 데이트·설렘은 허용, 직접 고백·공식 연인 관계·노골적인 성적 표현/실존 가사·밈 복제 없음. CANON/WRITING-GUIDE의 우정·신뢰 제한과 해당 국소 예외를 N3 총괄이 정합하고 다른 캐릭터의 기존 승인 관계는 변경하지 않음.
 - 실제 정적 근거: AGENTS.md, PLAN.md, BR-N2-CLICK, WRITING-GUIDE, CANON, BR4-MASTER-PLAN, BR4-WORLD-PLAN, BR4-CONTENT-PROGRESSION, ART-PIPELINE, STORY, CHARACTERS, SCENARIO, cast 9인 및 eutteum; story.js/roster.js/mates.js/lab.js/town.js/store.js/core.js/bond.js/ENDGAME.md와 위 이미지 조회. 승인 cast 10인 관계·역할 중심 확인이지 전체 485+ 블록 문장 재감사 아님. 새 원고의 상대 대사는 교차 검수 요청.
-- 문서 스키마/ID/발화/공개·조건 검토만. 실제 전투/모바일/CI 실행 미수행; 제품 PASS 아님. 사용자 최종 원고 검토 후 N3에서 정합, 이후 아트/BR4 및 엔진 구현. 직접 머지 금지.
+- 문서 스키마/ID/발화/공개·조건 검토만. 실제 전투/모바일/CI 실행 미수행; 제품 PASS 아님. 사용자 최종 인연 방향 및 집필 종결 승인(2026-12-10)에 따라 N3 총괄 정합으로 인계. 이후 아트/BR4 및 엔진 구현. 공통 정본 예외·NPC 인연 자격·카메라/생얼 공개 조건·세부 수치와 모드별 지원은 총괄 검토 대상이며 이 PR 범위에서 확정하지 않음. 직접 머지 금지.
