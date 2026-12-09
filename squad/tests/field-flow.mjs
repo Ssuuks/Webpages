@@ -53,6 +53,7 @@ function chapterTwoSave() {
   save.quest = { 1: 1, 2: 1, 3: 1, 4: 1 };
   save.lab = ['', '', '', '', '', ''];
   joinByProgress(save);
+  save.acquisitions = []; // historical already-owned fixture; BR5 new ownership tested separately
   clearedRaids(save, 2);
   save.seenHeroes = heroesEarned(save.maxL, totalStars(save));
   save.story.seen = SCENES.map((scene) => scene.id);
@@ -84,6 +85,7 @@ function emergencySave() {
 // onboarding. Match town-flow's playedSave instead of leaving defaults().story empty.
 function markProgressNoticesSeen(save) {
   joinByProgress(save);
+  save.acquisitions = []; // historical already-owned fixture; BR5 new ownership tested separately
   syncRaid(save);
   save.seenHeroes = heroesEarned(save.maxL, totalStars(save));
   save.story.seen = SCENES.filter((sc) => sceneReached(save, sc.when)).map((sc) => sc.id);
