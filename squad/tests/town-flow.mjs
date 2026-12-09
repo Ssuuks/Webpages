@@ -297,6 +297,7 @@ test('114: 모바일 성장·원화 실패·잠긴 장식·알림 16개 FIFO', {
         if(name==='camp'){
           await page.locator('#townNews').waitFor({state:'visible'});
           for(let i=0;i<queue.length;i++){
+            await page.waitForFunction(({remaining,text})=>window.__squad.data.town.news.length===remaining&&!document.querySelector('#townNews').hidden&&document.querySelector('#townNewsText').innerText===text,{remaining:16-i,text:newsText(queue[i])});
             assert.equal(await page.locator('#townNewsText').innerText(),newsText(queue[i]));
             assert.equal(await page.evaluate(()=>window.__squad.data.town.news.length),16-i);
             await page.locator('#townNewsClose').tap();
@@ -413,9 +414,8 @@ test('BR5/6 same saved L2 run two tabs; pending receipt reload/offline and stale
     const p=await ctx.newPage(),seed=playedSave({maxL:2,plays:1,stars:{1:3}});
     seed.upg={start:10,fire:10,coin:0};
     // Seed only once, so peer/reload uses the same actual storage.
-    await p.goto(url);
-    await p.evaluate(d=>{localStorage.setItem('squad.v1',JSON.stringify(d));localStorage.removeItem('squad.run.v1');},seed);
-    await p.reload();await p.waitForFunction(()=>window.__squad?.mode==='title');
+    await ctx.addInitScript(d=>{if(localStorage.getItem('squad.v1')===null)localStorage.setItem('squad.v1',JSON.stringify(d));},seed);
+    await p.goto(url);await p.waitForFunction(()=>window.__squad?.mode==='title');
     await p.evaluate(()=>{window.__squad.auto=true;window.__squad.startLevel(2,{quick:true});});
     await p.waitForFunction(()=>window.__squad.mode==='play');
     await p.locator('#btnPause').click();await p.waitForFunction(()=>window.__squad.mode==='pause');
