@@ -53,7 +53,8 @@
           "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
           "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
           "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
-        }
+        },
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "github_original_path": "squad/art-concepts/br-character/moru/originals/moru-keyart-v01.png",
       "github_webp_path": "squad/art-concepts/br-character/moru/moru-keyart-v01.webp",
@@ -66,7 +67,7 @@
         "bytes": 2667848,
         "sha256": "002cceb6c9d3ae5ad33967a005e68d3aaa9b8425a6d981421dc8c2346a0f735d",
         "git_blob_sha": "627bdfa29b953c3c68660253963ab43e9e01cb53",
-        "first_entered_commit_sha": null
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "webp": {
         "dimensions": [
@@ -98,7 +99,8 @@
           "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
           "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
           "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
-        }
+        },
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "github_original_path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-01.png",
       "github_webp_path": "squad/art-concepts/br-character/moru/br-fox-bond-01.webp",
@@ -111,7 +113,7 @@
         "bytes": 2741987,
         "sha256": "86706abf6a220242ba1762fbf9d16a3337211f35c47cb95c64cc217819229d94",
         "git_blob_sha": "24dba7dd1750cc280153f608f1ed820af4c9f8d7",
-        "first_entered_commit_sha": null
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "webp": {
         "dimensions": [
@@ -143,7 +145,8 @@
           "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
           "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
           "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
-        }
+        },
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "github_original_path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-02.png",
       "github_webp_path": "squad/art-concepts/br-character/moru/br-fox-bond-02.webp",
@@ -156,7 +159,7 @@
         "bytes": 2492803,
         "sha256": "e1b2db75fa6284ed1b08d059f3fdf687ee4e13b2dc615ea83e389bbde9de60a0",
         "git_blob_sha": "19814867379efd483a699b37a5d34666978a5645",
-        "first_entered_commit_sha": null
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "webp": {
         "dimensions": [
@@ -188,7 +191,8 @@
           "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
           "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
           "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
-        }
+        },
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "github_original_path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-03.png",
       "github_webp_path": "squad/art-concepts/br-character/moru/br-fox-bond-03.webp",
@@ -201,7 +205,7 @@
         "bytes": 2530497,
         "sha256": "88da73d71e8efc643c4d00ad2539d389cb22a45ea2d031158ebf556d7296580d",
         "git_blob_sha": "8a218116ae069cf948394eb55fcff898424f509d",
-        "first_entered_commit_sha": null
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "webp": {
         "dimensions": [
@@ -233,7 +237,8 @@
           "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
           "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
           "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
-        }
+        },
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "github_original_path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-04.png",
       "github_webp_path": "squad/art-concepts/br-character/moru/br-fox-bond-04.webp",
@@ -246,7 +251,7 @@
         "bytes": 2272082,
         "sha256": "5081f04618934baf77fdae3ab888932cee638cc6196a14952cf4c4d6c46b3251",
         "git_blob_sha": "d873af713eecaf4d31c903aba51f4a2c6a276e4b",
-        "first_entered_commit_sha": null
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "webp": {
         "dimensions": [
@@ -278,7 +283,8 @@
           "commit_sha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
           "git_blob_sha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
           "role": "visual style and build reference only; appearance conflicts resolved in favor of approved cast/fox.md"
-        }
+        },
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "github_original_path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-05.png",
       "github_webp_path": "squad/art-concepts/br-character/moru/br-fox-bond-05.webp",
@@ -291,7 +297,7 @@
         "bytes": 2560858,
         "sha256": "77d86b3861fa366e2d8970c6295ab411e6a1ce330963a074cf07038c1f581a85",
         "git_blob_sha": "4490d7275fc1a2ae1c4289975bf034d7a30f59aa",
-        "first_entered_commit_sha": null
+        "first_entered_commit_sha": "b605c8b498148e2ed14786ed69358d011c0d82ca"
       },
       "webp": {
         "dimensions": [
