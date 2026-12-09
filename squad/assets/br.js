@@ -50,7 +50,8 @@ export function lifeSnapshot(d) {
 /* Only existing public gates; no author manuscript imported into runtime.
    BR4 supplies approved data. Multi-line, compact and original are mutually exclusive. */
 export function storyGuard(d, gate = {}) {
-  if (!gate || typeof gate !== 'object') return false;
+  if (!gate || typeof gate !== 'object' || Array.isArray(gate)) return false;
+  if(Object.keys(gate).some(k=>!['need','mate','present','noAlarm','ended','facility'].includes(k)))return false;
   const list = v => v == null ? [] : Array.isArray(v) ? v : [v];
   if (!list(gate.need).every(id=>typeof id==='string' && isSeen(d,id))) return false;
   if (!list(gate.mate).every(id=>knownMate(id)&&joined(d,id))) return false;
