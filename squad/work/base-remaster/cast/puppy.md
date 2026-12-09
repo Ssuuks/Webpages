@@ -1,11 +1,11 @@
-# BR3 짤랑(puppy) — 제 보물은 비매품이에요
+# BR3 짤랑(puppy) — 새로운 취미
 
 기준 main e15d562863dd4e82280dbd0e5a358a3961c009fa. #169·#170 머지 및 기존 8인 429블록 확인. #165 별도 열린 능력 백로그의 짤랑 보급 후보 유지(5bf7c65a). 사용자 승인 수전노·얀데레형으로 집필; CANON/context의 이전 성숙형 방향은 BR4 정합 대상. 이 파일은 문서 후보이며 제품 변경/구현 승인 아님.
 
 ## A. 인물·연기·관계
 - 30세 여성(사고 당시 23세), 운영형, 매표소·기념품 가게 직원, 뭉치 옛 동료, L53 클리어 합류. 갈색 웨이브 양갈래·분홍 리본·버건디 모자/유니폼·크림 재킷, 동전 지갑과 입장권, 밝은 SD 실루엣. 사용자가 지정한 현 그림을 유지. 가족/배우자 신설 없음.
 - 해요체, 단골님(뭉치에게는 옛 동료 반말 허용). 동전 세기의 순수한 즐거움, 무엇이든 가격을 매기는 버릇, 능숙한 흥정·물자 분류·고객 기억, 자신의 보물을 끔찍하게 아낀다. 영리하고 실무에 유능하다. 웃음의 종류는 기본 환한 웃음/돈 앞의 반짝임/의미심장한 웃음/드문 무표정. 무조건 웃거나 질투만 하지 않는다.
-- 초반 돈 60/집착 40, 후반 반대의 연기 가이드(실제 수치 아님). 인연1 청구서의 황당함→2 동전에 이름 붙이는 애착→3 매출 대신 단골 방문을 세는 반전→4 마지막 표와 다시 돌아올 사람→5 동전보다 귀한 비매품. 인연 이후에도 돈을 열렬히 좋아한다. 소유욕은 자기 보물/스스로 준비한 자리와 이름표, 말장난/선물/우선순위에 표현한다. 실제 타인 폭력·감시 기능·자유 박탈·거래 강요 없음. 지휘관의 나이·성별·연애 확정 금지. 기존 우정/신뢰 계약 유지.
+- 초반 돈 60/집착 40, 후반 반대의 연기 가이드(실제 수치 아님). 인연1 청구서→2 동전 이름→3 매출 대신 방문 횟수→4 돈보다 사람의 귀환이 중요하다는 진심 어린 성장→5 일기·사진·기념품 수집의 반전. 돈을 좋아하는 성격과 보급 실무는 유지하되 개인적인 셈의 대상만 바뀐다. 직접적인 독점/소유권 선언보다 정상적인 말과 과도한 수집의 불일치로 광기를 암시한다. 인연4는 감동, 인연5는 평소의 환한 미소와 밝은 분위기 유지. 실제 감시·촬영·기록 기능·폭력·자유 박탈·거래 강요 없음. 지휘관의 나이·성별·연애 확정 금지. 기존 우정/신뢰 계약 유지.
 - 편집자용 사실: 7년 전 사고의 마지막 표를 팔았고 손님 얼굴을 기억한다. 판매가 사고 원인이라는 죄책감/고의 은폐/신규 희생자/부채/가족 없음. 7년 전 씨앗→3년 전 초기 증상→반년 전 대확산→현재; 개인이 모든 인과를 안다고 가정하지 않는다. confession 이전 하루 이름/약속/얼굴 금지. ending1 뒤 마지막 표 고백, prologue2 방송 인지, lastline/tape5/chief56 및 두 엔딩 보존. 기억을 배웅하는 메인은 총괄 소유.
 - 차별성: 방울은 사람/소식 자체가 즐거우나 짤랑은 거래와 자신이 아끼는 대상에 선택적으로 열중. 보리는 지식/생물에, 짤랑은 소유물에 광적. 쪽지의 기록은 공적인 절차/회의, 짤랑은 개인 취향과 장사. 뭉치는 책임/용기, 모루는 승부/힘, 나비는 고요한 동행, 이슬은 자연/가족, 영차는 현장/털털함. 이들의 포옹·가족·지정석/따라가기·과도한 회의·자기희생을 그대로 반복하지 않는다. 승인 원고 8개 직접 수정 금지.
 
@@ -16,7 +16,7 @@
 | 안나, 파이어 엠블렘 | [히어로즈 공식 사령관 안나](https://guide.fire-emblem-heroes.com/en-GB/00001003000001-2/)는 돈에 민감하지만 믿을 수 있는 지휘관, [각성 안나 공식](https://guide.fire-emblem-heroes.com/en-GB/10049005000526-2/)는 활달한 여행 상인. 서로 다른 안나임. | 돈 농담을 해도 전문성/전투 기여가 신뢰를 뒷받침. 상점 진열·재고 확보로 행동을 구체화. |
 | 가사이 유노, 미래일기 | [공식 인물](https://future-diary.tv/chara/2nd.html) 특정인에 관한 일기, [공식 소개](https://future-diary.tv/story/introduction.html) 맹목적 사랑과 강력함. [팬 투표](https://rancolle.com/ranking/uid21_1724455918/item/uid21_1560004687) 해당 회차 1위 및 얀데레 호평 댓글; 자발적 소표본/대표성 미확인. | 매출 장부인 줄 알았는데 단골 기록이라는 반전, 밝은 표정과 내용의 불일치. 실제 추적/강제/폭력 및 로맨스·원문 복제 제외. |
 | 나미, 원피스 | [공식 인물](https://one-piece.com/character/nami/index.html): 재물 선호는 원래 성향이며 동료 신뢰와 공존. [애니메! 애니메! 2024 독자 설문](https://s.animeanime.jp/article/2024/03/04/83183.html): 돈 좋아하는 캐릭터 2위, 독자들은 돈 앞에서 눈이 빛나는 모습 등을 언급. | 돈을 좋아하는 성격을 끝까지 유지하면서 최우선 가치 변화. 새 비극/고향 몸값 등 이식 금지. |
-| 류구 레나, 쓰르라미 울 적에 | [애니 공식](https://higurashianime.com/chara02.html), [원작 공식](https://07th-expansion.net/hig_gensaku): 귀여운 물건을 보면 가져가고 싶어 하는 극단적 모드. [공식 굿즈 판매](https://www.geestore.com/detail/id/00000131210)는 대표 대사 상품화 사례, 인기 순위 증거 아님. | 소유욕을 구체 사물과 반복되는 짧은 어휘로 드러냄. 위험한 행동이 아니라 비매품 이름표/상자라는 독자적 소품. |
+| 류구 레나, 쓰르라미 울 적에 | [애니 공식](https://higurashianime.com/chara02.html), [원작 공식](https://07th-expansion.net/hig_gensaku): 귀여운 물건을 보면 가져가고 싶어 하는 극단적 모드. [공식 굿즈 판매](https://www.geestore.com/detail/id/00000131210)는 대표 대사 상품화 사례, 인기 순위 증거 아님. | 소유욕을 구체 사물과 반복되는 짧은 어휘로 드러냄. 위험한 행동이 아니라 사진·일기·기념품을 과하게 모으는 독자적 소품. |
 | 추가 독자 반응 | [2024 돈 좋아하는 인물 설문](https://s.animeanime.jp/article/2024/03/04/83183.html): 전형적 돈 개그의 과장된 신체 반응/공짜에 대한 반응이 호평. | 표현의 즉시 이해 가능성이 중요하다는 설계 가설. 독자 설문은 전체 시장 인기, 인과, 짤랑 흥행을 입증하지 않는다. |
 공식·팬 자료에서 가져온 것은 연기 구조뿐. 특정 작품의 대사/디자인/사건을 복제하지 않는다. 원작자 의도/매출/전체 선호 통계는 확인되지 않았다.
 
@@ -210,18 +210,18 @@ location: "광장 안전 자리 또는 초상/지문"
 cast: ["narr","puppy"]
 purpose: "환불할 수 없는 표"
 conflictActionDecision: ["단계별 구체적 사건","환불할 수 없는 표","짤랑의 자발적 태도/애착 변화"]
-lines: [{"who":"narr","text":"짤랑이 오래된 입장권 한 장을 손끝으로 편다."},{"who":"puppy","text":"그날 밤 마지막 표를 제가 팔았어요."},{"who":"puppy","text":"돈도 받았고, 손님들 얼굴도 전부 기억해요."},{"who":"narr","text":"짤랑이 표를 내려놓는다. 웃음이 사라진다."},{"who":"puppy","text":"장사가 끝나면 손님은 집으로 돌아가는 거잖아요."},{"who":"narr","text":"짤랑이 지휘관의 소매 끝을 가볍게 잡았다가 놓는다."},{"who":"puppy","text":"그러니까 단골님은 꼭 돌아오셔야 해요. 꼭이요."}]
-cue: "입장권·드문 무표정·소매 행동 후보; 초상/지문 우선"
-estimatedReadingSeconds: 25
+lines: [{"who":"narr","text":"짤랑이 오래된 입장권 한 장을 손끝으로 편다."},{"who":"puppy","text":"그날 밤 마지막 표를 제가 팔았어요."},{"who":"puppy","text":"돈도 받았고, 손님들 얼굴도 전부 기억해요."},{"who":"narr","text":"짤랑이 표를 내려놓는다. 웃음이 사라진다."},{"who":"puppy","text":"그때는 표를 많이 파는 게 제일 좋은 일이었거든요."},{"who":"puppy","text":"지금은 한 장도 못 팔아도 괜찮으니까, 다들 무사히 집에 돌아갔으면 좋겠어요."},{"who":"puppy","text":"그 손님들 배웅할 때 저도 함께할게요."},{"who":"narr","text":"짤랑이 입장권을 소중하게 접어 넣고 미소 짓는다."}]
+cue: "입장권·드문 무표정에서 따뜻한 미소로; 불길한 예고 금지. 초상/지문 우선"
+estimatedReadingSeconds: 30
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
-variants: "ending2 후 늦은 해금: '그날 표를 팔았던 손님들 얼굴은 아직 기억해요. …단골님도 앞으로 꼭 돌아오셔야 해요.' 과거 배웅 다시 발생 금지. 늦은 해금에도 독립 성립; 다시보기는 당시 맥락 읽기 전용."
+variants: "ending2 후 늦은 해금: 마지막 표 회상은 유지, '그 손님들을 함께 배웅할 수 있어서 정말 다행이었어요.'로 교체. 과거 배웅 다시 발생 금지. 늦은 해금에도 독립 성립; 다시보기는 당시 맥락 읽기 전용."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "그날 밤 마지막 표 판 거 저예요. 표 산 손님 얼굴 다 기억해요. …다 세어 봤어요."
-compactFallback: "그날 밤 마지막 표를 제가 팔았어요. 손님들 얼굴도 다 기억해요. …단골님은 꼭 돌아오셔야 해요."
+compactFallback: "그날 밤 마지막 표를 제가 팔았어요. 지금은 한 장도 못 팔아도 괜찮으니까 다들 무사히 집에 돌아갔으면 좋겠어요."
 ```
 
-### br_puppy_bond_05 — 비매품
+### br_puppy_bond_05 — 새로운 취미
 
 ```yaml
 sceneID: "br_puppy_bond_05"
@@ -233,19 +233,19 @@ condition: "joined(puppy) AND syncBond 순서 p>=100 AND seen(ending1)"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
 cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
-location: "광장 안전 자리 또는 초상/지문"
+location: "가게 안쪽(신규 실내 구현 없이 기존 안전 자리의 초상/지문으로 성립)"
 cast: ["narr","puppy"]
-purpose: "비매품"
-conflictActionDecision: ["단계별 구체적 사건","비매품","짤랑의 자발적 태도/애착 변화"]
-lines: [{"who":"narr","text":"짤랑이 보물 상자를 열고 동전 이름표 옆의 가장 큰 이름표를 보여 준다. '지휘관님 — 비매품'."},{"who":"puppy","text":"제 보물 1호가 바뀌었어요."},{"who":"puppy","text":"왕짤랑이는 2등이에요. 그래도 너무너무 예쁘지만요!"},{"who":"narr","text":"짤랑이 이름표를 손가락으로 톡 두드린다."},{"who":"puppy","text":"얼마냐고요? 전 재산을 줘도 안 팔아요."},{"who":"puppy","text":"후후. 단골님은 제 평생 비매품이에요."},{"who":"narr","text":"짤랑이 상자를 덮고 지휘관 쪽으로 밀어 놓는다."},{"who":"puppy","text":"물론 이 상자는 제 거예요. 그건 헷갈리시면 안 돼요~"}]
-cue: "상자·비매품 이름표·환한 웃음 후보; 초상/지문 우선"
-estimatedReadingSeconds: 32
+purpose: "새로운 취미"
+conflictActionDecision: ["단계별 구체적 사건","새로운 취미","짤랑의 자발적 태도/애착 변화"]
+lines: [{"who":"puppy","text":"단골님! 저 이제 매출 장부 안 써요!"},{"who":"puppy","text":"세상에는 돈보다 소중한 게 있다는 걸 깨달았거든요."},{"who":"narr","text":"짤랑이 자랑스럽게 빈 금고를 보여 준다. 그토록 아끼던 동전들도 평범한 서랍에 옮겨 놓았다."},{"who":"puppy","text":"요즘은 새로운 취미도 생겼어요. 보여 드릴까요?"},{"who":"narr","text":"짤랑이 가게 안쪽의 커튼을 걷는다."},{"who":"narr","text":"벽면을 가득 채운 지휘관의 사진. 날짜별로 정리된 수십 권의 일기장. 지휘관이 무심코 건넸던 물건들이 작은 유리 상자에 보관되어 있다."},{"who":"puppy","text":"역시 사람은 추억을 쌓으면서 살아야 하나 봐요."},{"who":"puppy","text":"아, 오늘 사진도 아직 안 찍었네요!"},{"who":"narr","text":"짤랑이 평소와 다름없는 밝은 표정으로 카메라를 꺼낸다."}]
+cue: "빈 금고→커튼→사진 벽·일기·유리 상자→카메라; 처음부터 끝까지 밝은 표정/평소 음악. 지문에 반전 필수, 신규 아트 HOLD"
+estimatedReadingSeconds: 36
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
-variants: "상자는 짤랑 소유, 이름표는 애착의 표현이지 지휘관 소유권이 아님. 인연2 미열람도 이해 가능(동전 이름표 함께 표시). 엔딩 이후 동일 가능. 늦은 해금에도 독립 성립; 다시보기는 당시 맥락 읽기 전용."
+variants: "개인적인 매출 셈 습관의 변화이며 실제 상점 운영/경제/업무 장부 폐지 아님. 사진·일기·물건은 기존 세계관 내 연출 소품이며 실제 플레이 로그나 촬영/추적 기능 없음. 인연2 미열람 및 엔딩 이후에도 독립 성립. 다시보기는 당시 맥락 읽기 전용. 초상/지문만으로 반전 전달."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "약속해요. 그 손님들 배웅할 때 단골님 옆에 있을게요. 이건 공짜예요."
-compactFallback: "제 보물 1호가 바뀌었어요. 단골님은 평생 비매품이에요. 전 재산을 줘도 안 팔아요!"
+compactFallback: "저 이제 매출 장부 안 써요! 돈보다 추억이 소중하니까요. 이 벽에 있는 사진이랑 일기장은 전부 단골님 이야기예요. 아, 오늘 사진도 찍어야죠!"
 ```
 
 ## D. 모닥불
@@ -754,16 +754,16 @@ location: "실제 열린 station/광장"
 cast: ["puppy"]
 purpose: "단골 확인"
 conflictActionDecision: ["기존 또는 제안 상황","단골 확인","대사/행동으로 캐릭터 표현"]
-lines: [{"who":"puppy","text":"어디 다녀오셨어요? 저는 여기 있었어요. 아주, 아주 오래 기다렸답니다~"}]
+lines: [{"who":"puppy","text":"어머, 오늘은 한참 늦으셨네요! 아, 시계는 안 봤어요."}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
-estimatedReadingSeconds: 6
+estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
-variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD. 고인연 guard 미지원 시 미채택."
+variants: "실제 방문 시간 계측 없음. 현재 장면의 가벼운 농담; 복구/늦은 해금 시 '오늘도 오셨네요! 기다리고 있었어요~'. 신규 idle 풀은 승인 전 HOLD. 고인연 guard 미지원 시 미채택."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
-### br_puppy_daily_18 — 예약 장부
+### br_puppy_daily_18 — 새로운 기록
 
 ```yaml
 sceneID: "br_puppy_daily_18"
@@ -777,9 +777,9 @@ requiredSeen: []
 cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
-purpose: "예약 장부"
-conflictActionDecision: ["기존 또는 제안 상황","예약 장부","대사/행동으로 캐릭터 표현"]
-lines: [{"who":"puppy","text":"단골님 시간은 값이 너무 비싸요. 그래서 제 장부엔 따로 적어 둬요."}]
+purpose: "새로운 기록"
+conflictActionDecision: ["기존 또는 제안 상황","새로운 기록","대사/행동으로 캐릭터 표현"]
+lines: [{"who":"puppy","text":"매출 말고도 기록할 게 생겼어요. 아주 사소한 것들이요."}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
@@ -788,7 +788,7 @@ crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
-### br_puppy_daily_19 — 질투 농담
+### br_puppy_daily_19 — 단골 몫
 
 ```yaml
 sceneID: "br_puppy_daily_19"
@@ -802,9 +802,9 @@ requiredSeen: []
 cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
-purpose: "질투 농담"
-conflictActionDecision: ["기존 또는 제안 상황","질투 농담","대사/행동으로 캐릭터 표현"]
-lines: [{"who":"puppy","text":"다른 가게에서도 단골 소리 들으시면 곤란한데요. 제가 단골 호칭을 먼저 등록했거든요~"}]
+purpose: "단골 몫"
+conflictActionDecision: ["기존 또는 제안 상황","단골 몫","대사/행동으로 캐릭터 표현"]
+lines: [{"who":"puppy","text":"단골님 몫은 따로 챙겨 놨어요. 다른 손님이 아무리 비싸게 사겠다고 해도 안 팔아요~"}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
@@ -813,7 +813,7 @@ crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
-### br_puppy_daily_20 — 보물 두 종류
+### br_puppy_daily_20 — 돈보다 소중한 것
 
 ```yaml
 sceneID: "br_puppy_daily_20"
@@ -827,34 +827,9 @@ requiredSeen: ["ending1"]
 cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
-purpose: "보물 두 종류"
-conflictActionDecision: ["기존 또는 제안 상황","보물 두 종류","대사/행동으로 캐릭터 표현"]
-lines: [{"who":"puppy","text":"동전은 하나씩 늘어나는데 단골님은 하나밖에 없어요. 참 비경제적인 보물이죠?"}]
-cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
-estimatedReadingSeconds: 6
-skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
-variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD. 고인연 guard 미지원 시 미채택."
-crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
-```
-
-### br_puppy_daily_21 — 비매품 확인
-
-```yaml
-sceneID: "br_puppy_daily_21"
-owner: "puppy"
-status: "proposed"
-runtimeMapping: "신규 고인연 후보; 표시/조건 HOLD"
-event: "idle"
-condition: "joined(puppy) AND 현장 가능·비경보 AND 공개 s>=5 (신규 guard HOLD)"
-requiredJoins: ["puppy"]
-requiredSeen: ["ending1"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
-location: "실제 열린 station/광장"
-cast: ["puppy"]
-purpose: "비매품 확인"
-conflictActionDecision: ["기존 또는 제안 상황","비매품 확인","대사/행동으로 캐릭터 표현"]
-lines: [{"who":"puppy","text":"제 보물 1호, 오늘도 반품 불가예요. 후후, 농담이에요. 돌아오시면 그걸로 됐어요."}]
+purpose: "돈보다 소중한 것"
+conflictActionDecision: ["기존 또는 제안 상황","돈보다 소중한 것","대사/행동으로 캐릭터 표현"]
+lines: [{"who":"puppy","text":"돈으로 살 수 없는 것들이 생각보다 많더라고요. 제가 그걸 이제야 알았어요."}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
@@ -863,7 +838,32 @@ crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
-### br_puppy_daily_22 — 동전과 단골
+### br_puppy_daily_21 — 하루의 일기
+
+```yaml
+sceneID: "br_puppy_daily_21"
+owner: "puppy"
+status: "proposed"
+runtimeMapping: "신규 고인연 후보; 표시/조건 HOLD"
+event: "idle"
+condition: "joined(puppy) AND 현장 가능·비경보 AND 공개 s>=5 AND seen(br_puppy_bond_05) (신규 guard HOLD)"
+requiredJoins: ["puppy"]
+requiredSeen: ["ending1","br_puppy_bond_05"]
+cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+location: "실제 열린 station/광장"
+cast: ["puppy"]
+purpose: "하루의 일기"
+conflictActionDecision: ["기존 또는 제안 상황","하루의 일기","대사/행동으로 캐릭터 표현"]
+lines: [{"who":"puppy","text":"예전에는 하루가 끝나면 돈을 셌는데, 요즘은 단골님 일기를 써요. 훨씬 행복해요!"}]
+cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
+estimatedReadingSeconds: 7
+skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
+variants: "인연5 반전 공개 후에만 표시. 실제 거래/장부/예약/방문추적/구매이력 기능 없음. 장면 속 기억/소품이며 실제 이용 여부와 무관. 신규 idle 풀은 승인 전 HOLD. 공개 guard 미지원 시 미채택."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_puppy_daily_22 — 첫 영수증
 
 ```yaml
 sceneID: "br_puppy_daily_22"
@@ -871,19 +871,19 @@ owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 고인연 후보; 표시/조건 HOLD"
 event: "idle"
-condition: "joined(puppy) AND 현장 가능·비경보 AND 공개 s>=5 (신규 guard HOLD)"
+condition: "joined(puppy) AND 현장 가능·비경보 AND 공개 s>=5 AND seen(br_puppy_bond_05) (신규 guard HOLD)"
 requiredJoins: ["puppy"]
-requiredSeen: ["ending1"]
+requiredSeen: ["ending1","br_puppy_bond_05"]
 cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
 location: "실제 열린 station/광장"
 cast: ["puppy"]
-purpose: "동전과 단골"
-conflictActionDecision: ["기존 또는 제안 상황","동전과 단골","대사/행동으로 캐릭터 표현"]
-lines: [{"who":"puppy","text":"단골님이 오시면 동전 세다가도 멈춰요. 얼마나 대단한 일인지 아시겠죠?"}]
+purpose: "첫 영수증"
+conflictActionDecision: ["기존 또는 제안 상황","첫 영수증","대사/행동으로 캐릭터 표현"]
+lines: [{"who":"puppy","text":"이 영수증이요? 단골님이 저한테 처음으로 물건을 사 주신 날 거예요. 원본은 따로 보관하고 있어요."}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
-estimatedReadingSeconds: 6
+estimatedReadingSeconds: 8
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
-variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD. 고인연 guard 미지원 시 미채택."
+variants: "인연5 반전 공개 후에만 표시. 실제 거래/장부/예약/방문추적/구매이력 기능 없음. 장면 속 기억/소품이며 실제 이용 여부와 무관. 신규 idle 풀은 승인 전 HOLD. 공개 guard 미지원 시 미채택."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
@@ -1477,8 +1477,8 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 - 보리 소유 br_bori_pair_puppy_01 실제 원고 검토: 컵의 상태를 평가하다 주인이 잠들었다는 말을 듣고 좋은 자리에 이름표가 보이도록 둔다. 물건의 값보다 소유/주인을 아끼는 짤랑의 핵심과 일치(PASS 짤랑 관점). 보리에게 단골 호칭을 쓰는 마지막 줄은 영업용 일반 호칭으로 이해 가능; 지휘관 전용 호칭을 강화할 경우 총괄에게 “이건 진열 서비스예요. 맡겨만 주세요~” 최소 교정 후보. 원고 직접 변경 없음. 늦은 엔딩 대체/실제 소유·현장·비경보 조건 유지.
 - 뭉치 daily_04 실제 원문은 사진 판매 농담이며 사진 쌍과 일치(PASS 짤랑 관점). 뭉치 작가의 신규 사진/표 장면 상대 검수는 요청 상태, 독립 승인으로 위장하지 않는다. PAIR[0] 기존 보존. 사진·표·daily_03/04의 반복은 BR4 선별, 사진 실제 판매/차감 없음. 하루의 얼굴/이름/약속 금기와 L56 confession 유지.
 - 8인 원고 파일 실제 조회로 54+52+56+56+50+55+53+53=429 sceneID 확인. 기존 원고의 모든 장면을 문장 단위로 재심사한 것은 아님; 차별성 및 소유 공동 장면 우선 검토. 본 파일 56 sceneID(총괄 소유 보존 참조 4개 포함; 독립 신규/교정/보존 후보 52개). 누계 문서 블록 485, 9인 완료는 사용자 머지 후 확정. 4개 총괄 참조는 신규 runtime ID가 아니다.
-- 아트: BR01-EXECUTION §2 인벤토리 및 §5 HERO_ROLES, settlementart.js PORTRAIT_SLOTS[8] / assets/town/portraits.webp, render.js 683~685 9인 576×576 전투 초상 atlas 확인. townworld shop1/read·marketYard/carry·loading/carry 실제 연결. settlementart.js TOWN_CAST=assets/town/town-cast.webp, 전투 render.js 699도 PORTRAITS_SRC=assets/town/portraits.webp를 사용. #147 B02 manifest 경로 art-concepts/remaster/batches/B02/manifest.json 조회. 최신 원본 픽셀 시각 대조는 아트 담당 HOLD(이번에 직접 이미지 열람 못 함). 현재 사용자 제공 외형 유지. 기본 얼굴 재사용 우선. 우선 후보 ① 동전 반짝 눈/세기 ② 공짜 충격 ③ 미소+어두운 눈 ④ 무표정(인연4만 우선) ⑤ 상자/이름표/장부/표. 소품 텍스트는 UI/지문, 픽셀 글자 굽기 금지. 동전 가방/리본/모자 식별성 유지, 195×422 전투 및 390×844 마을 가독성/앵커/기존 팔레트·실루엣 검수 후 제작. 에셋 생성·제품 그래픽 수정 없음.
+- 아트: BR01-EXECUTION §2 인벤토리 및 §5 HERO_ROLES, settlementart.js PORTRAIT_SLOTS[8] / assets/town/portraits.webp, render.js 683~685 9인 576×576 전투 초상 atlas 확인. townworld shop1/read·marketYard/carry·loading/carry 실제 연결. settlementart.js TOWN_CAST=assets/town/town-cast.webp, 전투 render.js 699도 PORTRAITS_SRC=assets/town/portraits.webp를 사용. #147 B02 manifest 경로 art-concepts/remaster/batches/B02/manifest.json 조회. 최신 원본 픽셀 시각 대조는 아트 담당 HOLD(이번에 직접 이미지 열람 못 함). 현재 사용자 제공 외형 유지. 기본 얼굴 재사용 우선. 우선 후보 ① 동전 반짝 눈/세기 ② 공짜 충격 ③ 인연5도 기본 환한 미소 유지(어두운 눈/공포 효과 금지) ④ 무표정→따뜻한 미소(인연4만 우선) ⑤ 빈 금고/커튼/사진 벽/일기/유리 상자/카메라/입장권. 지휘관 사진은 확정 외형·성별 없이 뒷모습/실루엣 또는 지문으로 표현. 소품 텍스트는 UI/지문, 픽셀 글자 굽기 금지. 동전 가방/리본/모자 식별성 유지, 195×422 전투 및 390×844 마을 가독성/앵커/기존 팔레트·실루엣 검수 후 제작. 에셋 생성·제품 그래픽 수정 없음.
 - 이전 성숙 누님계 concepts/puppy-legacy.md(9cc81e03), 과학계 concepts/physical-scientist.md(a9e20703), branch chat/engine-br3-puppy-concepts head a9e20703 확인. 별도 비정본 후보, 현재 9인 혼합 금지. 이슬 이전 백업 유지.
 - 보존: 합류 trigger, FIRE_LINES, MATE_LINES, HEROES/PETS 줄, PAIR[0], 모닥불 3번 원문·답/need, 메인 연락처/방송/경비. 교정 후보: join 농담에서 마지막 표 표현 삭제(고백과 분리), BOND 1~5, CAMP1/2 대꾸, PLAZA 사진 조건/구매 표현, WIN 전원 귀가 삭제. 신규: 선택 생활/진행/실패/발동 결과 후보. 폐기: 기존 성숙 누님 연기/할인으로 착해지는 교훈, 실제 청구/감시/소유권·전원 생존 보장 및 근거 없는 새 능력. 원문은 각 블록/실제 소스에서 확인 가능.
-- BR4: 공개 조건(특히 ending2 후 늦은 인연4/캠프3, 기존 1~5 점수/순서), 고인연 일상 신규 guard, 사진 mate 가드, 공동 station·실제 참여 가능, 대사 짧은 fallback/확장 하나만 표시, 기존 replay/seen/receipt/큐를 manifest에 정합. 사용자 제공 숫자 횟수는 이야기 연출이지 방문 추적/기록 기능 아님. 인연5의 이름표는 강한 애착의 희극적 상징이지 지휘관 자유를 제한하지 않는다. 마지막 FIRE 원문 우선 보존.
+- BR4: 공개 조건(특히 ending2 후 늦은 인연4/캠프3, 기존 1~5 점수/순서), 고인연 일상 신규 guard, 사진 mate 가드, 공동 station·실제 참여 가능, 대사 짧은 fallback/확장 하나만 표시, 기존 replay/seen/receipt/큐를 manifest에 정합. 사용자 제공 숫자 횟수는 이야기 연출이지 방문 추적/기록 기능 아님. 인연5의 사진·일기 반전은 정상적인 성장 대사와 과잉 수집의 대비로 전달하며 직접 독점 선언/공포 효과 금지. daily_21/22는 인연5 실제 열람 뒤만 선택(guard 미지원 시 HOLD). 지휘관 외형 확정 금지, 신규 실내/촬영/로그/거래 기능 금지. 마지막 FIRE 원문 우선 보존.
 - BR4 총괄: CANON/TIMELINE/RELATIONSHIPS/context/roster look의 이전 성숙형·분홍 머리 설명과 현재 사용자 외형 및 성격 정합, 이슬/영차 기존 승인 반영, 9인 관계·공개 시점·그래픽 통합 및 #165 누적 능력 후보 별도 검토. 능력 후보 수치 채택은 별도 승인/Test B. 제품 구현 HOLD, 제품 테스트/CI 독립 판정은 이 문서 검수와 분리. 기존 제품 코드, 경제, 저장, 결정론, 점수·보상, 두 엔딩 변경 없음.
