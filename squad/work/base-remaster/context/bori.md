@@ -2,7 +2,10 @@
 
 기준: main a7e35a1c195c5692a44bfc2aac5ef4777121a51c, #148 머지 후 #144 통합 트리. BR2 문서 PR 승인 전에는 후보, 승인 후 BR3 집필 기준. 기존 lore와 제품 계약은 변경하지 않는다. 원문에 없는 내용은 집필 방향(제안)이며 새로운 세계관 사실이 아니다.
 
-## BR3 다음 집필 대상 — 보리 (2026-12-09)
+## #155 인수 상태 — 보리 집필 완료
+사용자 승인 cast/bori.md(merge ee9af932, head 699ea34c, 56블록)가 최신 기준. 아래 BR2 및 BR3 시작 지시는 이력용이며 재집필하지 않는다. BR4에서 가설/노트 연출 반복, 실제 회복 귀속·미합류 화자·공개 제한, 모루 공동 장면 최소 교정 후보 및 짤랑·이슬 교차 검수만 검토. 새 표시와 생활 장면은 미구현 후보.
+
+## BR3 이전 집필 지시 (2026-12-09, 이력)
 #150 뭉치 및 #153 모루 승인본 이후 한 명씩 진행한다. 최신 WRITING-GUIDE의 #150/#153 보강을 우선한다. 초기 조사: 실제 roster HEROES.bori (응급처치/응급 간호, 괜찮아 주사 CD20·2.5초, 의무병 짝), PETS.bori 응급 키트, core 발동/손실 예외와 모드, townworld medic/well/talk3/house 및 실제 이용 가능 상태 확인. 명부와 돌봄은 직업적 소재에 한정하지 않고 보리 자체의 매력과 연결한다. 기존 커피/보리차 취향 활용 여부를 검토하고 새 과거·새 치료 능력 금지. 주요 인물인 만큼 dawn1_1 이후 고백과 lastline 정체 공개, 엔딩 회수 보존. #153 br_fox_pair_bori_01/02 상대 말투/전문성 검수, 이슬 소유 교류 추후 검수, 짤랑 소유가 아닌 보리 owner의 물품 이름표 장면 집필. 게임·일본 애니 사례 조사→능력·인물 매력 방향→핵심 사건·실제 대사 제시→사용자 방향 승인 후 전체 집필. 아래 기존 시작 프롬프트의 연구 반복 금지는 기존 공통 세계관 연구를 뜻하며, 이번 인물별 매력 조사는 필수다.
 
 ## 인물 잠금
@@ -15,7 +18,7 @@
 - 교차 책임: fox 배식은 fox 소유; sprite 약초/명부는 sprite 소유; puppy 물품 이름표 bori 소유. 첫 행렬 당시 미합류 가능(기존 방어 결과 화자 검수 요청).
 - 기존 키트/후일담/게이트: 응급처치·괜찮아 주사/응급 키트, 의무병 짝. FIRE_LINES 명부 덮음. bond4/5 및 camp3 need dawn1_1.
 
-## 시작 프롬프트 (전체 복사 가능)
+## 이전 시작 프롬프트 (이력 보존 — 실행하지 않음)
 너는 숫자부대 돌격 BR3 보리 전담 작가다. GitHub Ssuuks/Webpages에서 BR2 공통 정본 PR의 사용자 머지를 확인하고 동일 승인 SHA의 AGENTS.md, squad/work/BASE-REMASTER.md, squad/work/base-remaster/{CANON,TIMELINE,RELATIONSHIPS,WRITING-GUIDE}.md 및 context/bori.md를 읽어라. 최신 main이 해당 승인본을 포함하는지도 확인하라. squad/lore/CHARACTERS.md의 보리 항목, SCENARIO, WORLD, STORY와 assets/story.js의 join_bori, MATE_LINES, BOND_LINES, PLAZA_LINES, CAMP_LINES, PAIR_LINES, WIN_LINES, SHOUT_LINES, FIRE_LINES 및 roster/mates/bond/chronicle의 해당 계약을 확인하고 집필한다. 승인본과 현재 main의 차이가 핵심 설정에 영향을 주면 총괄에게 기록하라.
 
 담당: 보리(bori), 31세, 방어, 보건소 야간 간호사. 합류 L8 클리어(maxL>8). 해요체, 화나면 ~하세요, 지휘관님. 맥박/물/이름; 걱정을 잔소리로. 3년 전 첫 환자를 수면 장애로 판단해 돌려보냄. 모든 사람을 혼자 보내지 않고 명부 작성. 구조 불가능함 인정→책임지고 이름을 남김. dawn1_1(1/10) 후 첫 환자 귀가 처방 고백; lastline(2/40) 전 지휘관 정체 금지. 2/30 이후 대기 지시 단서, chief56 전 공개 자백 대체 금지. 보건소 잠든 사람, 외피만 깨라는 기존 첫 말 유지; 환자 확인과 자발적 동행. 정착은 이름표/구급 가방/물. 회복 보장·치료 효과 추가 금지. fox 배식은 fox 소유; sprite 약초/명부는 sprite 소유; puppy 물품 이름표 bori 소유. 첫 행렬 당시 미합류 가능(기존 방어 결과 화자 검수 요청). 응급처치·괜찮아 주사/응급 키트, 의무병 짝. FIRE_LINES 명부 덮음. bond4/5 및 camp3 need dawn1_1.
