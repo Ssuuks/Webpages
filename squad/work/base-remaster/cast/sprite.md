@@ -1,0 +1,1395 @@
+# BR3 이슬(sprite) — 숲에서 만난 가족
+
+기준 main `2e43c0b448e515d6beb56191d3e037267bd340a0`, #164 머지, #165·#167 미머지 확인. 사용자 2026-12-09 방향: 기존 34세 생활형 기인보다 어린 야생아, 버섯·독 유지, 7년 전 가족을 잃고 숲에서 살며 추모비를 아낌, 지휘관을 새 가족으로 받아들이는 서사로 집필. 작가 선정 19세(당시 12세), 채집꾼·사냥꾼. 이름/ID/L33/방어/두 엔딩 불변. 공통 정본은 아직 38세·산림 감시원·신규 가족사 금지이므로 **BR4에서 사용자 변경 사항에 대한 명시적 정본 승인·정합 필요**. 본 원고는 사용자 방향에 따른 문서 후보이며 제품 적용 HOLD.
+
+## A. 캐릭터와 연기
+19세 성인 여성. 짙은 붉은 땋은 머리, 밧줄, 주전자를 매단 기존 조끼는 유지 우선(사냥/채집 용도); 직업은 숲의 채집꾼·사냥꾼 겸 추모비 관리. 외형 연령 변화는 별도 아트 검토. 숲에서는 능숙하고 마을의 관습에는 익숙하지 않다. 호기심이 생기면 먼저 달려가고 발견한 것을 자랑하며, 좋아하는 것에는 솔직하다. 짧고 경쾌한 반말, 주민에게 자연스러운 해요체. 무조건 소리 지르거나 유아처럼 말하지 않는다. 신기한 생물, 비, 나무, 탐험, 야생 요리, 이름 붙이기를 좋아한다. 버섯·독은 가상의 게임 소재이며 현실 채집/식독 판별법·제조법 없음. 위험에는 판단이 빠르고, 소중한 것을 건드리면 단호해진다. 타인을 모르는 게 아니라 생활 경험이 다르다. 모르는 것은 질문하고 마을 생활도 즐긴다.
+- 7년 전 사고로 가족을 잃은 후 숲에서 자랐고 추모비를 아꼈다. 가족은 기존 41명 희생자 범위 안에서만 설정(구성·이름·사망 장면 미정, 총괄 대조); 새로운 사망자나 사고 인과 없음. 혼자 숲에서 산 기간의 구체적 경로·거처·침식 이후 생존 과정은 미정. R2의 혼자부터 삼켜지는 규칙에 예외/면역을 만들지 않으며 마지막 반년의 생존은 총괄 검토. 가족 과거 공개는 dawn1_4 이후 인연4/캠프3에만; lastline/tape5 이전 금기 보존. 주된 성격은 밝고 독립적, 비극은 한 장면의 그늘. 지휘관이 과거 가족을 대체하거나 법적 입양/연애/양육자가 된다는 뜻이 아님. 이슬이 자발적으로 선택한 가족 관계, 함께 먹고 돌아올 곳을 나누는 행동이 종착점.
+- 이전 34세 센시·호로형 전문가/밧줄 구조형은 [별도 콘셉트 백업](https://github.com/Ssuuks/Webpages/blob/8e0698b19089d7fbf21d1e674b8e342055df38b0/squad/work/base-remaster/concepts/sprite-legacy.md)에 보존(별도 브랜치, 미머지). 신규 인물 채택·로스터/키트 이관 없음. 이슬과 취미가 맞지만 서로 다른 방식으로 자연을 즐기는 친구 관계 후보.
+- 차별: 뭉치는 부대를 지키는 책임, 모루는 힘과 승부, 보리는 관찰의 원리·의료 윤리, 방울은 사람/소식, 나비는 조용한 동행, 쪽지는 계획/회의. 이슬은 숲·탐험의 즐거움, 자신의 생활 영역을 내주며 가족을 선택하는 관계. 영차의 호탕함·술, 짤랑의 성숙한 상인 매력과 구별. 보리에게는 관찰 사실을 제공하되 연구자처럼 분석하지 않는다.
+
+### 참고 및 채택 범위
+기존 조사 인수, 전면 반복 금지. [VIZ 헌터×헌터](https://www.viz.com/hunter-x-hunter) 모험을 떠나는 곤의 호기심과 행동력; [Spike Chunsoft 메이드 인 어비스 게임 소개](https://www.spike-chunsoft.com/news/made-in-abyss-binary-star-falling-into-darkness-notebook-introduced-original-story-to-feature-characters-from-made-in-abyss/) 리코와 탐험·발견 소재; [디즈니 작품 소개](https://go-60de6c82-be11-98e1-4d6c-c65a234eee95.dizney.io/disneyvideos/animatedfilms/studioghibli/princessnews.html) 산의 야생 성장 설정(인간 적대·늑대 양육은 배제). 센시의 생활력은 유지하되 조언자형 성격은 백업에 남긴다. 참고는 작품 소개 및 작가의 해석으로 팬덤 인기 인과·순위 입증 아님. 캐릭터 외형·대사·구체 서사 복제 없음. 이전 세션의 팬 반응 출처 전체는 인수하지 못해 추가 인기 주장은 하지 않는다.
+
+## B. 실제 키트와 후속 피벗 구분
+| 현행 | 실제 처리 |
+|---|---|
+| 밧줄 | roster.js 145~152/core.js 5955~5963. Lv1~5 42~50% ROAD_CAUSE(saw,wall,crate,drum,spit,pool,fog,fire,rock,mine,mole) 손실 감소. 접촉·보스 직접·게이트 제외. |
+| 끌어올려 | 기본 CD16/2초. kitCast 5994~5997: 게이트 외 최근 실제 손실 q.recent의 50~60% 회복, pool 차감, recent 초기화. 2초 ROAD_CAUSE 차단. 전멸 부활 없음. |
+| 막아 주기 | roster PETS.sprite 267~270: 내부 Lv1~10 4~18% 병사 단위 게이트 외 손실 예방. 동료 성에 따라 내부 레벨 변환; 원정 공명 별도. |
+| 고정 방어 | newRaid 3504~3535: 대장 Lv3 고정, 지원 미전달. initRaidFront 이동 게이트/장애물 제거. 일부 독침/오염 웅덩이 및 recent 회복 유효. 구조 역할 공백. |
+| 생활 | townworld.js MATES.sprite: crops:4(tier1+), pond:3(tier1+), fire1:2(tier0), lodgeBench:2(별도 tier 제한 없음). 잠김·점유 시 기존 안전 지상/초상·지문, 현장 불가 시 생략. |
+
+후속 후보 (별도 #165/총괄 승인·실측, **현재 스킬 아님**): A 현행 구조 보완 보존, B 기존 일부+함정, C 유인·독·사냥 중심 전면 피벗 우선 연구. 사용자 지적: 일반 출격은 분대가 전진하므로 적만 정지/감속하면 오히려 접촉. 적을 진행 방향 앞쪽(큰 z, 아군 뒤가 아님)으로 충분히 멀리 보내거나 측면으로 유인. 같은 유인 버섯을 일반/원정에서는 후퇴·접촉 회피, 고정 전면에서는 집결·방어선 접근 통제로 이원화. roster의 passiveB/skillB 기존 선례는 개편 원정용; 고정 방어는 별도 s.raid.front 분기 필요. 기존 skill/자동 발동 kitWants/설명/시각/해시 모두 동시 검토, 레거시·복구판 별도.
+- 패시브 '독버섯'(접촉 피해 약화), 액티브 '유인 버섯'(전방 후퇴/방어 집결), 지원 '발목 덫'(접촉 예방/제한적 후퇴) 후보. 기존 구조 키트의 이관과 전체 수치 미승인. 독은 약화 중심, 과도한 직접 피해 배제. 단순 정지·감속이 공격 모드에서 실제 안전 시간/접촉 감소를 만드는지 비교. 고정 목표에 모은 뒤 공격 재개, 보스 이동 강제 금지·제한적 약화 검토.
+- core foesUpdate 4369~4434에서 slowT는 원정 빙결/접촉 손실/조합과 결합, holdT는 닿으면 문다; 독침 별도 이동, 도약·땅굴·도둑·자폭 및 보스 예외. 별도 상태·결정론적 대상/위치·유인 속도/거리·사거리·화면/게이트/칸막이/방어선 경계·중복 제어·자동 조건·보스 패턴·상태 저장/복구·timeout 검증. 조명등 facilityMoveRate와 감속 중첩 제한, 박격포 군집 연계·방울 포격 차별화. 비이슬 기존 해시/저장/경제/정산/보상 보존; DR 기준 70~85%/30~45초 및 성장 고승률 허용 유지. 미실측 수치 확정 금지.
+- 현행 대사는 밧줄·구조와 모순되지 않게 작성. 유인/독 효과를 확정하는 대사는 후속 전투 후보 블록만. 원고 채택은 제품 능력 변경 승인 아님.
+
+## C. 장면 원고
+모든 신규 ID는 집필용, 런타임·저장 ID 신규 생성 아님. 캐릭터 소유/현장/시설/경보 가드 적용. 지휘관 신규 발화 없음(기존 모닥불 두 답만). 실제 전투·보상·경제·정산 결과를 만들지 않으며 소품은 지문. 확장/compact/원문 중 한 형태만, 스킵/읽기 전용 재생. 늦은 해금 시 중립 대체 또는 명시적 회상, 재지급·강제 재생 금지. 인연 단계 [0,10,30,60,100] 및 p/s, 캠프 q·big·두 답, plaza t, 기존 seen 의미 유지. 각 장면 cue는 구현 요청; 새 UI 없으면 compact/지문 우선.
+
+### br_sprite_discover — 숲의 주인
+
+```yaml
+sceneID: "br_sprite_discover"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 1회차 L33 카드 전 후보; 놓치면 join_sprite에서 발견 회상"
+event: "discover"
+condition: "cycle=1 AND L=33 AND NOT joined(sprite) AND 실제 출격 전"
+requiredJoins: []
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "버섯 숲의 안전한 길목"
+cast: ["narr","sprite"]
+purpose: "숲의 주인"
+conflictActionDecision: ["신호탄","비석 보호와 길 안내","새 사람에 대한 호기심"]
+lines: [{"who":"narr","text":"숲에서 신호탄이 올라온다. 나뭇가지 너머로 붉은 머리가 불쑥 나타난다."},{"who":"sprite","text":"야! 여기야!"},{"who":"narr","text":"이슬이 바위 뒤의 균사 덮인 비석 쪽을 가리킨다."},{"who":"sprite","text":"저쪽은 비석이 있어. 밟지 말고 이쪽 길로 와!"},{"who":"sprite","text":"와, 사람이 이렇게 많이 왔어! 너희 어디서 왔어?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 15
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "발견 컷 미지원/이미 합류 저장은 생략하고 join_sprite만. 새 전투·출격 지연 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### join_sprite — 나도 구경 갈래
+
+```yaml
+sceneID: "join_sprite"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "SCENES.join_sprite 기존 when.join 보존"
+event: "join_sprite"
+condition: "실제 joinByProgress 소유 AND maxL>33 AND 결과 뒤 dueScenes"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "균사에 덮인 숲 속 추모비"
+cast: ["narr","sprite"]
+purpose: "나도 구경 갈래"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"narr","text":"균사에 덮인 비석을 닦던 이슬이 부대를 발견하고 일어선다."},{"who":"sprite","text":"신호탄 보고 왔구나! 줄 하나 던져 줄래?"},{"who":"narr","text":"지휘관이 밧줄 끝을 건넨다. 둘이 함께 비석 앞을 정리한다."},{"who":"sprite","text":"오! 둘이 하니까 엄청 빠르네."},{"who":"narr","text":"이슬이 버섯 바구니와 주전자를 챙긴다."},{"who":"sprite","text":"너희 마을에는 뭐가 있어? 나도 구경 갈래!"},{"who":"sprite","text":"숲길은 내가 알아. 필요하면 언제든 알려 줄게!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 20
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설·현장 미충족 시 안전한 지상/compact 또는 생략; 늦은 해금은 명시적 회상·현재형 중립 대체. 신규 저장/재화 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "숲 속 추모비. 균사에 덮인 비석을 누군가 천으로 닦고 있다. / 신호탄 보고 왔구나. 줄 하나 던져 줄래? …아니, 내가 당길게. 버티기만 해."
+compactFallback: "신호탄 보고 왔구나! 줄 하나 던져 줄래? …오, 둘이 하니까 빠르네! 너희 마을도 구경할래."
+```
+
+### br_sprite_settle — 침대보다 좋은 자리
+
+```yaml
+sceneID: "br_sprite_settle"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 정착 큐 후보"
+event: "settle"
+condition: "joined(sprite) AND join_sprite seen AND town_open AND NOT alarm AND 현장 가능"
+requiredJoins: ["sprite"]
+requiredSeen: ["join_sprite"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 숙소/광장 지상 대체"
+cast: ["narr","sprite"]
+purpose: "침대보다 좋은 자리"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"narr","text":"이슬이 푹신한 침구를 만져 보고 눈을 동그랗게 뜬다."},{"who":"sprite","text":"와! 바닥이 아닌데도 이렇게 푹신해?"},{"who":"narr","text":"이슬이 눕더니 벌떡 일어난다."},{"who":"sprite","text":"이상해. 몸이 자꾸 빠지는 기분이야."},{"who":"narr","text":"지휘관이 접어 둔 담요와 평평한 자리를 가리킨다."},{"who":"sprite","text":"아, 이거면 되겠다! 내일은 저 푹신한 것도 다시 해 볼래!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 17
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "숙소/침구 소품 없으면 지상 담요 지문 또는 compact. 실제 시설/숙박 기능 추가 없음. 엔딩 후 회상."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+compactFallback: "마을 침대는 너무 푹신해! 오늘은 담요로 잘래. 내일 다시 누워 봐야지."
+```
+
+### br_sprite_bond_01 — 세상에서 제일 큰 개구리
+
+```yaml
+sceneID: "br_sprite_bond_01"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "BOND_LINES.sprite[0] 기존 위치; 확장 또는 compact 중 하나"
+event: "bond_01"
+condition: "joined(sprite) AND 기존 syncBond 순서 p>=0; 열람 자체로 후속 단계 차단 금지"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "pond tier1+ 또는 안전한 광장 지문"
+cast: ["narr","sprite"]
+purpose: "세상에서 제일 큰 개구리"
+conflictActionDecision: ["신기한 생물 자랑","지휘관 반응 관찰","함께 구경하는 즐거움"]
+lines: [{"who":"narr","text":"이슬이 연못 옆에서 손짓한다."},{"who":"sprite","text":"지휘관! 빨리 와 봐! 진짜 큰 거 찾았어!"},{"who":"narr","text":"잎 위의 커다란 개구리가 폴짝 뛰자 지휘관이 한 발 물러난다."},{"who":"sprite","text":"푸하하! 너도 깜짝 놀라는구나!"},{"who":"narr","text":"이슬이 개구리와 조금 떨어져 쪼그려 앉는다."},{"who":"sprite","text":"여기서 보면 안 도망가. 다음에 또 찾으면 너부터 부를게!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 17
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설·현장 미충족 시 안전한 지상/compact 또는 생략; 늦은 해금은 명시적 회상·현재형 중립 대체. 신규 저장/재화 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "왔구나. 차 한 잔 해. 손 줘 봐… 굳은살이 꽤 있네."
+compactFallback: "지휘관! 엄청 큰 개구리 찾았어! 다음에 또 보이면 너부터 부를게."
+bondStage: 1
+```
+
+### br_sprite_bond_02 — 비 오는 날의 탐험
+
+```yaml
+sceneID: "br_sprite_bond_02"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "BOND_LINES.sprite[1] 기존 위치; 확장 또는 compact 중 하나"
+event: "bond_02"
+condition: "joined(sprite) AND 기존 syncBond 순서 p>=10; 열람 자체로 후속 단계 차단 금지"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "안전한 마을 가장자리/비가림 지문"
+cast: ["narr","sprite"]
+purpose: "비 오는 날의 탐험"
+conflictActionDecision: ["비를 반김","함께 희귀 풍경 관찰","다음 놀이 약속"]
+lines: [{"who":"narr","text":"빗소리를 듣고 이슬이 벌떡 일어난다."},{"who":"sprite","text":"비 온다! 가자, 비 올 때만 나오는 녀석이 있어!"},{"who":"narr","text":"이슬은 지휘관과 비를 피할 수 있는 곳에서 물웅덩이 옆의 버섯을 구경한다."},{"who":"sprite","text":"저거 봐! 아까는 없었는데 벌써 올라왔어."},{"who":"sprite","text":"맑은 날엔 어디에나 사람이 있잖아. 비 오는 날엔 이런 걸 우리끼리 볼 수 있어."},{"who":"narr","text":"이슬이 양팔을 펴고 웃는다."},{"who":"sprite","text":"다음에 비 오면 또 같이 나오자!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 22
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "실제 날씨/비가림 없으면 비가 왔던 날의 명시적 회상; 비 상태 API 가정 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "숲길 같이 걸을래? 버섯 따는 거 말고, 그냥 걷는 거."
+compactFallback: "비 올 때만 나오는 녀석이 있어! 다음에 비 오면 또 같이 구경하자."
+bondStage: 2
+```
+
+### br_sprite_bond_03 — 주인 있는 보물
+
+```yaml
+sceneID: "br_sprite_bond_03"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "BOND_LINES.sprite[2] 기존 위치; 확장 또는 compact 중 하나"
+event: "bond_03"
+condition: "joined(sprite) AND 기존 syncBond 순서 p>=30; 열람 자체로 후속 단계 차단 금지"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["narr","sprite"]
+purpose: "주인 있는 보물"
+conflictActionDecision: ["자기 수집품 발견","지휘관의 물건을 우선 찾아 줌","소중한 물건을 존중"]
+lines: [{"who":"narr","text":"이슬이 광장에서 예쁜 돌을 주워 모은다. 지휘관은 작은 손수건을 찾느라 주위를 살핀다."},{"who":"sprite","text":"뭐 찾아? 아까 저쪽에 천 같은 게 있었는데!"},{"who":"narr","text":"이슬이 바구니를 내려놓고 지휘관과 함께 주변을 살핀다. 접힌 손수건을 발견해 건넨다."},{"who":"sprite","text":"이거 맞지?"},{"who":"narr","text":"지휘관이 손수건을 털어 접는다."},{"who":"sprite","text":"아끼는 거구나. 그럼 찾길 잘했다!"},{"who":"narr","text":"이슬은 바구니를 다시 든다."},{"who":"sprite","text":"내 보물도 보여 줄게. 이 돌은 개구리 얼굴 닮았어!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 23
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "손수건은 장면용 일반 소품, 지휘관의 과거/이름/실제 분실 인벤토리 없음. 소품 불가 시 지문."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "트럭에서 밧줄 정리할 때 네가 끝을 잡아 주면 금방이야."
+compactFallback: "찾던 거 이거 맞지? 아끼는 거면 찾아야지! 이제 내 보물도 보여 줄게."
+bondStage: 3
+```
+
+### br_sprite_bond_04 — 가족의 이름
+
+```yaml
+sceneID: "br_sprite_bond_04"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "BOND_LINES.sprite[3] 기존 위치; 확장 또는 compact 중 하나"
+event: "bond_04"
+condition: "joined(sprite) AND 기존 syncBond 순서 p>=60 AND seen(dawn1_4); 열람 자체로 후속 단계 차단 금지"
+requiredJoins: ["sprite"]
+requiredSeen: ["dawn1_4"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "안전한 추모비 장면 후보; 현장 미지원 시 회상"
+cast: ["narr","sprite"]
+purpose: "가족의 이름"
+conflictActionDecision: ["추모비 돌봄","지휘관이 함께 닦음","가족 기억을 나눔"]
+lines: [{"who":"narr","text":"이슬이 평소와 달리 말없이 추모비를 닦는다. 지휘관이 옆에 놓인 천을 집는다."},{"who":"sprite","text":"여기는 내가 닦을게. 다른 데 부탁해."},{"who":"narr","text":"두 사람은 각자의 자리를 닦는다. 이슬은 비석의 한 부분에서 손을 멈춘다."},{"who":"sprite","text":"우리 가족 이름이 여기 있어. 7년 전 사고 때 잃었어."},{"who":"sprite","text":"그때부터 숲에서 살았어. 여기는 오래 닦아 왔고."},{"who":"narr","text":"지휘관은 이름을 묻지 않고 옆을 계속 닦는다."},{"who":"sprite","text":"고마워. 여기 같이 와 주는 사람은 처음이야."},{"who":"sprite","text":"다음에 올 땐 천 두 장 가져오자."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 26
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "dawn1_4 전 확장/compact 모두 금지. 구체 이름·마지막 줄·사고 상세 없음. ending2 이후에는 예전 비석을 함께 닦던 기억을 회상하거나 이름을 돌보는 현재의 중립 문장. 가족 구성/첫 방문의 사실은 총괄 검수."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "추모비, 7년을 혼자 닦았어. 이제 같이 닦을 사람이 생겨서… 좀 쑥스럽네."
+compactFallback: "우리 가족 이름이 여기 있어. 7년 전 사고 때 잃었어. 다음에 올 땐 천 두 장 가져오자."
+bondStage: 4
+```
+
+### br_sprite_bond_05 — 우리 집에 가자
+
+```yaml
+sceneID: "br_sprite_bond_05"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "BOND_LINES.sprite[4] 기존 위치; 확장 또는 compact 중 하나"
+event: "bond_05"
+condition: "joined(sprite) AND 기존 syncBond 순서 p>=100; 열람 자체로 후속 단계 차단 금지"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "안전한 숲속 거처 후보; 현장 미지원 시 기존 초상·지문"
+cast: ["narr","sprite"]
+purpose: "우리 집에 가자"
+conflictActionDecision: ["자기 보금자리로 초대","함께 먹을 자리를 마련","지휘관을 스스로 가족으로 선택"]
+lines: [{"who":"narr","text":"이슬이 지휘관을 숲속 작은 거처로 데려간다. 입구에는 새로 정리한 자리가 하나 더 있다."},{"who":"sprite","text":"짜잔! 여기 내 집이야. 네 자리도 만들었어!"},{"who":"narr","text":"이슬이 바구니에서 마을에서 챙긴 빵 두 조각을 꺼내 나눈다."},{"who":"sprite","text":"전엔 뭐든 하나면 됐거든. 요즘은 두 개씩 챙겨."},{"who":"sprite","text":"너 올 거 생각하면 하나만 가져가기 아까워."},{"who":"narr","text":"지휘관이 빵을 받아 이슬 옆에 앉는다."},{"who":"sprite","text":"지휘관, 우리 이제 가족 같아. 난 네가 내 가족이면 좋겠어."},{"who":"sprite","text":"다음에 숲 갈 때도 같이 가자! 그리고 늦으면 밥 먼저 먹지 말기!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 28
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "거처/이동/빵은 장면 소품. 기존 점수·재화·동행 없음. 이전 인연 미열람이어도 집 초대 자체 완결. 종료 후 신규 해금은 마을에서 빵 두 몫을 나누며 현재의 가족 선언(추모비·과거 재고백 없음). 지휘관의 동의 발화/법적 입양/연애 단정 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "약속. 네가 놓치는 손은 내가 잡을게. 한번 잡은 건 안 놔."
+compactFallback: "요즘은 네 몫까지 두 개씩 챙겨. 지휘관, 나한테 넌 가족이야. 우리 다음에도 같이 밥 먹자!"
+bondStage: 5
+```
+
+### br_sprite_camp_01 — 차 취향
+
+```yaml
+sceneID: "br_sprite_camp_01"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "CAMP_LINES.sprite[0] 기존 q 순서/답 둘/big 유지"
+event: "camp_01"
+condition: "joined(sprite) AND 실제 campInfo/q=0 AND 기존 주기"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "fire1 또는 실제 모닥불 UI"
+cast: ["sprite"]
+purpose: "차 취향"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"차 마실래? 쓴 거, 단 거."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "선택은 기존 두 답만; 3/5점·q 소비·주기 유지. 둘 중 선택한 대꾸만 표시. 종료 후 회상/중립 대체, 가족 공개 게이트 불변."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+camp: {"q":"차 마실래? 쓴 거, 단 거.","a":[["쓴 거","진짜? 나도 쓴 거 좋아해! 다음엔 두 잔 우려야겠다."],["단 거","그럼 달게 해 줄게! 나도 한 모금만."]],"big":1}
+```
+
+### br_sprite_camp_02 — 손바닥
+
+```yaml
+sceneID: "br_sprite_camp_02"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "CAMP_LINES.sprite[1] 기존 q 순서/답 둘/big 유지"
+event: "camp_02"
+condition: "joined(sprite) AND 실제 campInfo/q=1 AND 기존 주기"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "fire1 또는 실제 모닥불 UI"
+cast: ["sprite"]
+purpose: "손바닥"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"손 줘 봐. …이 굳은살, 뭘 오래 잡았던 거야?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "선택은 기존 두 답만; 3/5점·q 소비·주기 유지. 둘 중 선택한 대꾸만 표시. 종료 후 회상/중립 대체, 가족 공개 게이트 불변."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+camp: {"q":"손 줘 봐. …이 굳은살, 뭘 오래 잡았던 거야?","a":[["사람들 손","그랬구나. 너한테 손 내밀면 잘 잡아 주겠네!"],["몰라, 그냥 생겼어","그럴 수도 있지! 내 손도 봐. 밧줄 많이 잡아서 이렇게 됐어."]],"big":0}
+```
+
+### br_sprite_camp_03 — 기억
+
+```yaml
+sceneID: "br_sprite_camp_03"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "CAMP_LINES.sprite[2] 기존 q 순서/답 둘/big 유지"
+event: "camp_03"
+condition: "joined(sprite) AND 실제 campInfo/q=2 AND 기존 주기 AND seen(dawn1_4)"
+requiredJoins: ["sprite"]
+requiredSeen: ["dawn1_4"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "fire1 또는 실제 모닥불 UI"
+cast: ["sprite"]
+purpose: "기억"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"지휘관은 잊는 게 편해, 기억하는 게 편해?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "선택은 기존 두 답만; 3/5점·q 소비·주기 유지. 둘 중 선택한 대꾸만 표시. 종료 후 회상/중립 대체, 가족 공개 게이트 불변."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+camp: {"q":"지휘관은 잊는 게 편해, 기억하는 게 편해?","a":[["기억할래","나도. 우리 가족 이름, 가끔 같이 봐 줘."],["잊고 싶어","그래도 괜찮아. 오늘은 그냥 같이 불 보자."]],"big":0,"need":"dawn1_4"}
+```
+
+### br_sprite_daily_01 — 밭의 손님
+
+```yaml
+sceneID: "br_sprite_daily_01"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_01"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "crops tier1+"
+cast: ["sprite"]
+purpose: "밭의 손님"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"이 잎 뒤에 뭐가 숨어 있는지 알아? 아, 벌써 도망갔다!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_02 — 연못
+
+```yaml
+sceneID: "br_sprite_daily_02"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_02"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "pond tier1+"
+cast: ["sprite"]
+purpose: "연못"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"개구리 우는 소리 들려? 저 녀석들 밤엔 더 시끄러워!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_03 — 모닥불
+
+```yaml
+sceneID: "br_sprite_daily_03"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_03"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "fire1"
+cast: ["sprite"]
+purpose: "모닥불"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"불 앞에 앉으면 숲에서 자던 생각 나. 여기선 바닥이 따뜻하네!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_04 — 벤치
+
+```yaml
+sceneID: "br_sprite_daily_04"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_04"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "lodgeBench"
+cast: ["sprite"]
+purpose: "벤치"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"이 의자 위에선 졸아도 안 떨어지겠다. 좋은데?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_05 — 독특한 음식
+
+```yaml
+sceneID: "br_sprite_daily_05"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_05"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm AND joined(bori)"
+requiredJoins: ["sprite","bori"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "fire1"
+cast: ["sprite"]
+purpose: "독특한 음식"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"오늘 저녁은 숲에서 가져온 거야. 먹는 건 보리한테 확인받았어!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_06 — 광장 약초
+
+```yaml
+sceneID: "br_sprite_daily_06"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "PLAZA_LINES.sprite[0] 교정/보존; 원래 가드 유지"
+event: "daily_06"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "crops tier1+"
+cast: ["sprite"]
+purpose: "광장 약초"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"먹으면 안 되는 것도 있으니까 이쪽은 건드리지 마요."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_07 — 차 한 잔
+
+```yaml
+sceneID: "br_sprite_daily_07"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "PLAZA_LINES.sprite[1] 교정/보존; 원래 가드 유지"
+event: "daily_07"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "fire1"
+cast: ["sprite"]
+purpose: "차 한 잔"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"차 우렸어. 한 잔 남았는데… 네 거야."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_08 — 줄넘기
+
+```yaml
+sceneID: "br_sprite_daily_08"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "PLAZA_LINES.sprite[2] 교정/보존; 원래 가드 유지"
+event: "daily_08"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "안전한 광장"
+cast: ["sprite"]
+purpose: "줄넘기"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"내 밧줄로 줄넘기 하길래 나도 해 봤어. 의외로 어렵더라!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_09 — 온천
+
+```yaml
+sceneID: "br_sprite_daily_09"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "PLAZA_LINES.sprite[3] 교정/보존; 원래 가드 유지"
+event: "daily_09"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm AND joined(cat) AND seen(dawn1_5)"
+requiredJoins: ["sprite","cat"]
+requiredSeen: ["dawn1_5"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 온천 개방 확인"
+cast: ["sprite"]
+purpose: "온천"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"쪽지가 온천에서 졸았어. 축하해 줘야겠다. 처음이래."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. dawn1_5 및 cat mate와 실제 온천 개방 모두 필요; 원문 자동 사용 금지."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_10 — 빵
+
+```yaml
+sceneID: "br_sprite_daily_10"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_10"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "광장"
+cast: ["sprite"]
+purpose: "빵"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"빵은 진짜 신기해. 숲에서는 이런 냄새가 안 나거든."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_11 — 돌
+
+```yaml
+sceneID: "br_sprite_daily_11"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_11"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "광장"
+cast: ["sprite"]
+purpose: "돌"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"이 돌 봐! 달걀 닮았지? 깨면 안 돼, 내 보물이야!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_12 — 비
+
+```yaml
+sceneID: "br_sprite_daily_12"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_12"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "광장"
+cast: ["sprite"]
+purpose: "비"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"맑은 날엔 어디에나 사람이 있잖아. 비 오는 날이 더 재밌어."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_13 — 이름 붙이기
+
+```yaml
+sceneID: "br_sprite_daily_13"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_13"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 나무 보이는 안전 지상"
+cast: ["sprite"]
+purpose: "이름 붙이기"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"저 나무는 콧수염 나무야. 가지가 꼭 수염처럼 생겼잖아!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_14 — 인사
+
+```yaml
+sceneID: "br_sprite_daily_14"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_14"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "광장"
+cast: ["sprite"]
+purpose: "인사"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"다들 아침마다 인사하네. 나도 해 볼게! 안녕하세요!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_15 — 장난
+
+```yaml
+sceneID: "br_sprite_daily_15"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_15"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "광장"
+cast: ["sprite"]
+purpose: "장난"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"으악! …너 방금 일부러 놀래켰지? 다음엔 내가 이긴다!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_16 — 질문
+
+```yaml
+sceneID: "br_sprite_daily_16"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_16"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "광장"
+cast: ["sprite"]
+purpose: "질문"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"이 빗자루로 바닥을 쓴다고? 아, 그래서 한쪽이 닳았구나!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_17 — 잠자리
+
+```yaml
+sceneID: "br_sprite_daily_17"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_17"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "숙소 실제 개방"
+cast: ["sprite"]
+purpose: "잠자리"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"어제는 침대에서 잤어. 이제 좀 익숙해졌나 봐!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_18 — 나뭇잎
+
+```yaml
+sceneID: "br_sprite_daily_18"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_18"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "광장"
+cast: ["sprite"]
+purpose: "나뭇잎"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"이 잎은 예뻐서 주웠어. 쓸모는 없어!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_19 — 찾아온 손님
+
+```yaml
+sceneID: "br_sprite_daily_19"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_19"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "광장"
+cast: ["sprite"]
+purpose: "찾아온 손님"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"왔어? 잘됐다! 오늘 뭘 구경할까?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_daily_20 — 두 몫
+
+```yaml
+sceneID: "br_sprite_daily_20"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
+event: "daily_20"
+condition: "joined(sprite) AND 실제 열린 안전 장소 AND NOT alarm AND 공개 bond.s>=5 (신규 후보 가드)"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "fire1"
+cast: ["sprite"]
+purpose: "두 몫"
+conflictActionDecision: ["일상","자기 취향/행동 표현"]
+lines: [{"who":"sprite","text":"네 몫 남겨 뒀어. 같이 먹으면 더 맛있거든."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_pair_bori_01 — 숲의 관찰 기록
+
+```yaml
+sceneID: "br_sprite_pair_bori_01"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 생활 교류 후보; 기존 덱 PAIR_LINES와 별개"
+event: "pair_bori_01"
+condition: "joined(sprite) AND joined(bori) AND present_both AND town_open AND quiet"
+requiredJoins: ["sprite","bori"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 광장/밭 안전 자리"
+cast: ["narr","bori","sprite"]
+purpose: "숲의 관찰 기록"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"narr","text":"이슬이 잎과 버섯 모양을 그린 종이를 보리에게 보여 준다."},{"who":"bori","text":"이쪽은 다른 날에도 같은 자리에서 보셨어요?"},{"who":"sprite","text":"응! 비 오고 나면 저 바위 옆에 잔뜩 있어."},{"who":"bori","text":"좋아요, 다음엔 그 자리를 같이 관찰해요. 기록도 비교해 보고요!"},{"who":"sprite","text":"좋아! 도시락 싸 갈까?"},{"who":"bori","text":"제가 준비할게요. 모르는 건 먹지 말고요."},{"who":"sprite","text":"오! 연구하러 가는 소풍이네!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 19
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "양쪽 소유/현장 불가 시 생략. 실제 독 효과·의료 효능·연구/재화 지급 없음."
+crossReview: ["총괄","bori","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_pair_bori_02 — 이름표가 있는 바구니
+
+```yaml
+sceneID: "br_sprite_pair_bori_02"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 생활 교류 후보; 이름 관리 역할 공유"
+event: "pair_bori_02"
+condition: "joined(sprite) AND joined(bori) AND present_both AND town_open AND quiet"
+requiredJoins: ["sprite","bori"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "안전한 광장"
+cast: ["narr","sprite","bori"]
+purpose: "이름표가 있는 바구니"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"narr","text":"보리가 관찰 기록 옆에 이름표를 놓는다. 이슬은 자신이 가져온 식재료 바구니를 내민다."},{"who":"sprite","text":"이름을 모르겠어서 내가 붙여 봤어. 동글이, 꼬불이, 뾰족이!"},{"who":"bori","text":"구별은 쉽네요! 발견한 장소와 날짜도 같이 적어 주실래요?"},{"who":"sprite","text":"좋아. 다음에 찾으면 헷갈리지 않겠다."},{"who":"narr","text":"두 사람이 각자의 기록을 나란히 놓고 확인한다."},{"who":"sprite","text":"모르는 건 모른다고 써 두자. 나중에 같이 찾아보면 되니까!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 22
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "실제 명부 UI/약초 효능 변경 없음. 두 사람 이름 관리의 생활 축소판; 사고 명단/이름 공개 없음. 부재 시 생략."
+crossReview: ["총괄","bori","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_pair_cat_01 — 차 마시는 회의
+
+```yaml
+sceneID: "br_sprite_pair_cat_01"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "PAIR_LINES[기존 ids sprite,cat] 전투 덱 쌍 교정 후보: 실제 첫 매치·양쪽 덱 s>=3"
+event: "pair_cat_01"
+condition: "실제 pairLine 첫 매칭 AND 양쪽 실제 덱 AND s>=3"
+requiredJoins: ["sprite","cat"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite","cat"]
+purpose: "차 마시는 회의"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"쪽지! 메모 그만하고 차 한 잔 하자!"},{"who":"cat","text":"휴식 시간은 정해 두겠습니다. 몇 분이 좋으십니까?"},{"who":"sprite","text":"그럼 회의하자. 차를 얼마나 더 마실지!"},{"who":"cat","text":"좋습니다. 우선 회의 시간을 정하겠습니다."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 11
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "현행 결과 UI 두 줄 한정 시 compact. 생활 컷으로 채택한다면 별도 현장 가드 필요; 결과와 생활 중복 노출 금지."
+crossReview: ["총괄","cat","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "쪽지, 메모 그만하고 차 한 잔. 손 떨려. / …메모 하나만요. 「이슬 님 차 — 맛있음」. 끝났습니다."
+compactFallback: "이슬: 쪽지! 차를 얼마나 더 마실지 회의하자! / 쪽지: 좋습니다. 우선 회의 시간을 정하겠습니다."
+```
+
+### br_sprite_progress_first_forest — 숲이 좋아
+
+```yaml
+sceneID: "br_sprite_progress_first_forest"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
+event: "progress_first_forest"
+condition: "joined(sprite) AND 실제 1회차 L34~40 출격 전/귀환 후"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "숲이 좋아"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"여기부터 내가 아는 길이야! 조심해서 가자."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_progress_first_residual — 이름을 남기자
+
+```yaml
+sceneID: "br_sprite_progress_first_residual"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
+event: "progress_first_residual"
+condition: "joined(sprite) AND seen(dawn1_4) AND 실제 1회차 L40 이후 회수"
+requiredJoins: ["sprite"]
+requiredSeen: ["dawn1_4"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "이름을 남기자"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"이름은 그대로 남겨 두자. 지워 버리면 다시 찾기 어려우니까."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_progress_first_return — 마을의 아침
+
+```yaml
+sceneID: "br_sprite_progress_first_return"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
+event: "progress_first_return"
+condition: "joined(sprite) AND seen(dawn1_4) AND 실제 해당 장 귀환"
+requiredJoins: ["sprite"]
+requiredSeen: ["dawn1_4"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "마을의 아침"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"이제 숲길이 좀 편해졌네! 마을에 돌아가면 쉬었다 가자."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_progress_ending_one — 다음 소풍
+
+```yaml
+sceneID: "br_sprite_progress_ending_one"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
+event: "progress_ending_one"
+condition: "joined(sprite) AND seen(ending1)"
+requiredJoins: ["sprite"]
+requiredSeen: ["ending1"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "다음 소풍"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"길은 되찾았는데 저쪽 하늘은 아직 밤이네. 그럼 다음에도 같이 가자!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 5
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_progress_second_forest — 달라진 숲
+
+```yaml
+sceneID: "br_sprite_progress_second_forest"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
+event: "progress_second_forest"
+condition: "joined(sprite) AND cycle=2 AND 실제 L31~40 진입"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "달라진 숲"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"아는 숲인데도 풍경이 달라. 이번에는 눈 크게 뜨고 가야겠어."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_progress_lastline — 지휘관의 자리
+
+```yaml
+sceneID: "br_sprite_progress_lastline"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
+event: "progress_lastline"
+condition: "joined(sprite) AND seen(lastline) AND 실제 메인 장면 이후"
+requiredJoins: ["sprite"]
+requiredSeen: ["lastline"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "지휘관의 자리"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"이제 찾았으니까 다행이야. 우리 마을에 같이 돌아가자."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_progress_chief — 출구
+
+```yaml
+sceneID: "br_sprite_progress_chief"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
+event: "progress_chief"
+condition: "joined(sprite) AND seen(chief56) AND 실제 이후"
+requiredJoins: ["sprite"]
+requiredSeen: ["chief56"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "출구"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"이제 밖으로 나갈 길을 열 수 있겠지. 나도 같이 갈래."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_progress_ending_two — 돌아갈 집
+
+```yaml
+sceneID: "br_sprite_progress_ending_two"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
+event: "progress_ending_two"
+condition: "joined(sprite) AND seen(ending2)"
+requiredJoins: ["sprite"]
+requiredSeen: ["ending2"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "돌아갈 집"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"이제 밤이 끝났네! 집에 가자. 오늘은 맛있는 거 먹자."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_progress_patrol — 다시 숲으로
+
+```yaml
+sceneID: "br_sprite_progress_patrol"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
+event: "progress_patrol"
+condition: "joined(sprite) AND cycle>=3 AND seen(ending2)"
+requiredJoins: ["sprite"]
+requiredSeen: ["ending2"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "다시 숲으로"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"순찰 갈 때 나도 불러! 오늘은 또 뭐가 자랐을까?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_battle_call — 호출
+
+```yaml
+sceneID: "br_sprite_battle_call"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "MATE_LINES.sprite.call 기존 호출 조건"
+event: "battle_call"
+condition: "joined(sprite) AND 기존 신호/호출 성공"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "호출"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"불렀어? 오늘도 재밌는 데 가는 거야?"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "불렀어? 밧줄 챙겼어."
+```
+
+### br_sprite_battle_star5 — 5성
+
+```yaml
+sceneID: "br_sprite_battle_star5"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "MATE_LINES.sprite.star5 기존 최초 5성"
+event: "battle_star5"
+condition: "joined(sprite) AND 실제 최초 5성"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "5성"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"이제 숲길 어디든 같이 갈 수 있겠다!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "이제 네 손 굳은살 다 외웠어. 안 놔."
+```
+
+### br_sprite_battle_sortie — 출격
+
+```yaml
+sceneID: "br_sprite_battle_sortie"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 출격 전 대장/참여 가드 후보"
+event: "battle_sortie"
+condition: "joined(sprite) AND 실제 참여 출격"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "출격"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"좋아! 길은 내가 볼게."}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_battle_skill — 현행 끌어올려
+
+```yaml
+sceneID: "br_sprite_battle_skill"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 기존 kitCast 성공 컷인 후보"
+event: "battle_skill"
+condition: "joined(sprite) AND 실제 이슬 대장 스킬 시전"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "현행 끌어올려"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"잡아! 내가 당길게!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_battle_danger — 위험
+
+```yaml
+sceneID: "br_sprite_battle_danger"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 실제 위험 예고/참여 컷인 후보"
+event: "battle_danger"
+condition: "joined(sprite) AND 실제 감지 가능한 위험; 참여 가드"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "위험"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"잠깐! 이쪽은 위험해. 비켜!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_battle_win — 승리
+
+```yaml
+sceneID: "br_sprite_battle_win"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "WIN_LINES.sprite 기존 s>=4 승리"
+event: "battle_win"
+condition: "joined(sprite) AND 실제 기존 선택 조건"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "승리"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"끝났다! 자, 마을로 돌아가자!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "하나도 안 놓쳤어. 다 잡았어."
+```
+
+### br_sprite_battle_shout — 외침
+
+```yaml
+sceneID: "br_sprite_battle_shout"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "SHOUT_LINES.sprite 기존 s>=5"
+event: "battle_shout"
+condition: "joined(sprite) AND 실제 기존 선택 조건"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "외침"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"버텨! 내가 잡고 있어!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "버텨. 네 손은 내가 잡았어."
+```
+
+### br_sprite_battle_return — 귀환
+
+```yaml
+sceneID: "br_sprite_battle_return"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "신규 실제 귀환 결과 후보"
+event: "battle_return"
+condition: "joined(sprite) AND 실제 이슬 참여 귀환"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "귀환"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"오늘도 재밌는 게 많았어. 다음에 또 가자!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_battle_future_lure — 유인 스킬 후속
+
+```yaml
+sceneID: "br_sprite_battle_future_lure"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "미구현 능력 전용 HOLD; 현행 사용 금지"
+event: "battle_future_lure"
+condition: "joined(sprite) AND 후속 엔진 승인·실측·유인 실제 발동"
+requiredJoins: ["sprite"]
+requiredSeen: []
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "실제 열린 안전한 광장 또는 기존 초상/지문"
+cast: ["sprite"]
+purpose: "유인 스킬 후속"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"sprite","text":"이쪽 냄새 좋아하지? 자, 저리 가!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 4
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "미승인 제품 효과, 현행 출력 금지. 후속 실제 시전/효과 발생 계약에 맞춰 재검수."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+```
+
+### br_sprite_fire — 진짜 불꽃놀이
+
+```yaml
+sceneID: "br_sprite_fire"
+owner: "sprite"
+status: "proposed"
+runtimeMapping: "FIRE_LINES.sprite 기존 선정 및 ending2 후일담 보존; 메인 ending2 수정 금지"
+event: "fire"
+condition: "joined(sprite) AND seen(ending2) AND 기존 FIRE_LINES 선정 조건"
+requiredJoins: ["sprite"]
+requiredSeen: ["ending2"]
+cycleLStars: "전체 회차; 실제 소유·기존 진행·공개 조건 유지"
+location: "밤, 실제 불꽃놀이 후일담"
+cast: ["narr","sprite"]
+purpose: "진짜 불꽃놀이"
+conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
+lines: [{"who":"narr","text":"이슬이 차 두 잔을 가져와 지휘관 옆에 앉는다."},{"who":"sprite","text":"숲에선 이런 구경 못 했는데. 같이 보니까 좋다!"},{"who":"narr","text":"이슬이 지휘관의 손을 잡고 하늘을 올려다본다."},{"who":"sprite","text":"우리 집에 가자. 내일도 같이 밥 먹자!"}]
+cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
+estimatedReadingSeconds: 12
+skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
+variants: "기존 인연 열람을 엔딩 선행으로 강제 금지. bond5 미열람에도 함께 돌아갈 집이라는 생활 대사로 완결. 법적 가족/입양/연애 확정 없음; 기존 엔딩 사건/실명 불변."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+originalLine: "밤. 진짜 불꽃놀이. 이슬이 차 두 잔을 우려 와 지휘관 옆에 앉는다. 잡은 손은 놓지 않는다."
+compactFallback: "밤. 이슬이 차 두 잔을 들고 지휘관 옆에 앉아 손을 잡는다. 「우리 집에 가자. 내일도 같이 밥 먹자!」"
+```
+
+## D. 교차 검수 및 채택 구분
+- 나비 소유 br_nabi_pair_sprite_01: 기존 대사 '바람이야. 저쪽은 바람이 자주 돌아.' / '그래. 같이 보자.'는 야생 감각 및 말투와 부합. 이슬 작가 검토 PASS(자연스러움/지식); 공동 현장/나무 시야/안전 조건은 구현 HOLD. 원고 수정·중복 집필 없음. 보리 2개/쪽지 1개는 상대 작가 및 총괄 교차 검수 요청.
+- 뽀글이/꼬마 버섯 및 lastline은 총괄 소유. br_sprite_progress_first_residual은 dawn1_4 이후 중립 반응만; 기존 ARENA_LINES[3]·명부·사고 진실 수정 없음. lastline 이후 반응은 지휘관 이름을 말하지 않는다.
+- 기존 유지: join_sprite ID/소유 L33, BOND_LINES 5개 위치와 need:dawn1_4, CAMP_LINES 질문 순서/답 2/big/need, PLAZA_LINES 4개 위치·온천 상대/seen 가드, PAIR 첫 매칭, FIRE 차 두 잔·손, 실제 WIN/SHOUT 표시 계약. 교정: 38→19세/직업/가족 관계는 총괄 정본 승인 대상, 기존 WIN의 무손실 과장 제거; 기존 구조 대사는 현행 효과 일치. 신규: 발견·정착·확장 인연·생활·교류/진행/컷인 후보. 보류/폐기: 34세 전문가 콘셉트는 별도 백업; 실제 신능력·날씨·숲 거처·공동 행동·정착 큐는 구현 HOLD. 구체 가족 이름·수·사고 세부·R2 생존 설명은 확정하지 않음.
+- 원고와 제품 내 관계: 지휘관은 이슬이 선택한 가족으로 표현하되 새 대사/이름/법적 입양/연애·타 동료 관계 강제 없음. 과거 가족은 dawn1_4 뒤에만; 마지막 줄 정체는 기존 lastline만, 전체 인과 tape5 뒤 기존 메인만. 기존 희생자 수/엔딩 불변.
+- BR4: 정본 context/CANON/TIMELINE/RELATIONSHIPS/CHARACTERS/외형 변경 점검 및 기존 41명 명부와 가족사 충돌 검토. R2 규칙/나이·세계 시간 정합, 7년간 전 기간 완전 고립·면역으로 확정 금지. 캐릭터별 독립 원고 우선, 승인된 여섯 원고 재집필 금지. BR5/10: 실제 보유 및 공개 단계, 늦은 해금·복수 알림·스킵/재생·재접속, 390×844, 현장/가드/연출 지원, 기존 점수·저장·경제 불변 확인. 현재 제품 적용 HOLD.
+
+## E. 자체 검수
+- 문서 구조: 53개 블록, 고유 sceneID, owner sprite, 기존 join 및 인연 5·모닥불 3·일상 20·공동 소유 3(나비 1 교차 검수 별도)·진행 9·전투 9·불꽃 1. 지휘관 발화 없음, 인연 원문/compact 포함, 캠프 답 2/big 보존, family 공개 블록 dawn1_4/기존 단계 가드 유지. 실제 현행 구조와 신규 유인 구분.
+- 수동 인과: 인연1 자랑→공동 구경, 2 비 속 탐험→다음 놀이, 3 발견→남의 물건 존중, 4 공동 추모→신뢰, 5 집·두 몫→새 가족. 미열람 전제 없이 각 사건 완결. 강요/훈계/일방적 돌봄 지양. 기존 나비의 벤치/옆자리와 구별되는 집·식사·가족. 방울의 사람 중심 사교와 달리 자연에 대한 호기심. 소품/날씨/실제 장소는 미구현 가드 및 지문 대체. 
+- 한계: 과거 가족 설정은 기존 금지와 충돌하므로 사용자 방향 승인만으로 공통 정본이 수정된 것은 아님. 총괄 정본/명부 검수, 상대 작가 교차 승인 및 실제 UI/전투 테스트 미실시(HOLD). 이번 작업은 문서만. 제품 코드/버전/테스트 수정·머지 없음.
