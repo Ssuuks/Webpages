@@ -118,6 +118,7 @@ export function createFieldView({ data, save, open, startQuest, startExpedition,
       button.disabled = L > max || info.shut;
       const top = el('span', 'field-row-head');
       top.append(el('b', '', `레벨 ${L}`), el('span', 'field-state', locked ? '잠김' : info.done ? '✓ 완료' : info.shut ? '중지' : '미완료'));
+      button.dataset.questLevel = String(L);
       button.dataset.state = locked ? 'locked' : info.done ? 'done' : info.shut ? 'paused' : 'available';
       button.append(top, el('span', 'field-effect', locked ? '이 레벨을 열면 의뢰가 보여요.' : `${info.name} · ${info.text}`));
       button.addEventListener('click', () => { sfx.click(); startQuest(L, QUEST.cycle); });
@@ -208,6 +209,17 @@ export function createFieldView({ data, save, open, startQuest, startExpedition,
       renderBoard();
       open('quests', 'scrQuests');
       if (reset) $('fieldQuestBody').scrollTop = 0;
+    },
+    focusQuest(L) {
+      if (!boardOpen(data()) || !Number.isInteger(L) || L < 1 || L > BIOMES.length * CHAPTER_SIZE) return false;
+      region = Math.floor((L - 1) / CHAPTER_SIZE);
+      renderBoard();
+      const target = boardList.querySelector(`[data-quest-level="${L}"]`);
+      if (!target) return false;
+      open('quests', 'scrQuests');
+      target.classList.add('br-route-focus');
+      target.scrollIntoView({block:'nearest'});
+      return !$('scrQuests').hidden && target.isConnected;
     },
     openLab,
     openDawn() {
