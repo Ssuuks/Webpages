@@ -136,7 +136,7 @@ owner: "click"
 status: "proposed"
 runtimeMapping: "BOND_LINES.click[0] 신규 매핑; NPC 자격 HOLD"
 event: "bond"
-condition: "D AND S AND NPC 관계 자격 또는 O; 기존 인연 1단계 실제 개방(후보)"
+condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 1단계 실제 개방(후보)"
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -163,7 +163,7 @@ owner: "click"
 status: "proposed"
 runtimeMapping: "BOND_LINES.click[1] 신규 매핑; NPC 자격 HOLD"
 event: "bond"
-condition: "D AND S AND NPC 관계 자격 또는 O; 기존 인연 2단계 실제 개방(후보)"
+condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 2단계 실제 개방(후보)"
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -190,7 +190,7 @@ owner: "click"
 status: "proposed"
 runtimeMapping: "BOND_LINES.click[2] 신규 매핑; NPC 자격 HOLD"
 event: "bond"
-condition: "D AND S AND NPC 관계 자격 또는 O; 기존 인연 3단계 실제 개방(후보)"
+condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 3단계 실제 개방(후보)"
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -217,7 +217,7 @@ owner: "click"
 status: "proposed"
 runtimeMapping: "BOND_LINES.click[3] 신규 매핑; NPC 자격 HOLD"
 event: "bond"
-condition: "D AND S AND NPC 관계 자격 또는 O; 기존 인연 4단계 실제 개방(후보)"
+condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 4단계 실제 개방(후보)"
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -244,7 +244,7 @@ owner: "click"
 status: "proposed"
 runtimeMapping: "BOND_LINES.click[4] 신규 매핑; NPC 자격 HOLD"
 event: "bond"
-condition: "D AND S AND NPC 관계 자격 또는 O; 기존 인연 5단계 실제 개방(후보)"
+condition: "D AND S AND (NPC 관계 자격 OR O); 기존 인연 5단계 실제 개방(후보)"
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -273,7 +273,7 @@ owner: "click"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.click[0] 신규 q 후보"
 event: "camp"
-condition: "D AND S AND NPC 관계 자격 또는 O; 기존 모닥불 자격/순번"
+condition: "D AND S AND (NPC 관계 자격 OR O); 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=0"
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -290,7 +290,7 @@ crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "혼자 맛있는 거 먹을 때 누구 생각나?"
-campAnswers: [["친구들","그치? 다음에 다 같이 먹자. 내 몫도 챙겨 놓을게!"],["아무도","에~ 그래? 그럼 다음엔 나 생각해 줘. 같이 먹게!"]]
+answers: [["친구들","그치? 다음에 다 같이 먹자. 내 몫도 챙겨 놓을게!"],["아무도","에~ 그래? 그럼 다음엔 나 생각해 줘. 같이 먹게!"]]
 big: 0
 ```
 
@@ -302,7 +302,7 @@ owner: "click"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.click[1] 신규 q 후보"
 event: "camp"
-condition: "D AND S AND NPC 관계 자격 또는 O; 기존 모닥불 자격/순번"
+condition: "D AND S AND (NPC 관계 자격 OR O); 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=1"
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -319,7 +319,7 @@ crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "이 동네에서 제일 좋은 게 뭐 같아?"
-campAnswers: [["사람들","소레나~! 여기선 나가면 꼭 아는 얼굴이 있잖아."],["조용한 밤","아~ 그건 좀 인정. 오늘은 음악 작게 틀까?"]]
+answers: [["사람들","소레나~! 여기선 나가면 꼭 아는 얼굴이 있잖아."],["조용한 밤","아~ 그건 좀 인정. 오늘은 음악 작게 틀까?"]]
 big: 0
 ```
 
@@ -331,7 +331,7 @@ owner: "click"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.click[2] 신규 q 후보"
 event: "camp"
-condition: "D AND S AND NPC 관계 자격 또는 O; 기존 모닥불 자격/순번"
+condition: "D AND S AND (NPC 관계 자격 OR O); 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=2"
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -348,7 +348,7 @@ crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "우리 오늘 무슨 분위기로 놀까?"
-campAnswers: [["신나게","좋아! 의자부터 치우자. 다칠라."],["조용하게","그럼 여기서 간식 먹자. 나 오늘은 그냥 옆에 있을래."]]
+answers: [["신나게","좋아! 의자부터 치우자. 다칠라."],["조용하게","그럼 여기서 간식 먹자. 나 오늘은 그냥 옆에 있을래."]]
 big: 0
 ```
 
@@ -676,7 +676,7 @@ originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "힘들어? 그럼 여기 앉자. 아무것도 안 해도 돼."
 ```
 
-### br_click_daily_return — 오카에리 대신
+### br_click_daily_return — 왔다~!
 
 ```yaml
 sceneID: "br_click_daily_return"
@@ -690,8 +690,8 @@ requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
 location: "귀환 장소"
 cast: ["narr","click"]
-purpose: "오카에리 대신"
-conflictActionDecision: ["상황 또는 실제 사건 확인","오카에리 대신","딸깍의 반응과 관계/생활 표현"]
+purpose: "왔다~!"
+conflictActionDecision: ["상황 또는 실제 사건 확인","왔다~!","딸깍의 반응과 관계/생활 표현"]
 lines: [{"who":"narr","text":"돌아온 지휘관에게 손을 흔듦."},{"who":"click","text":"왔다~! 나 진짜 심심했잖아. 일단 밥 먹었어?"}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 5
@@ -1764,6 +1764,7 @@ A2 총괄: 송신탑 발견/기존 녹음 해독, 촌장·뭉치 책임 인정, 
 이전 딸깍 후보였던 BPM UP(연사력), BEAT DROP(광역 음파), ENCORE(일제 사격의 추가 타격), 리듬 주기마다 발생하는 음파와 액티브 주기 단축, 속사/카드 시너지는 가수·아이돌 등 향후 음악/무대 중심 신규 캐릭터 연구의 비채택 소재로만 보존. 딸깍 능력/원화/노래 실력에 적용 금지. 향후 캐릭터 추가/세계관·기능·밸런스 승인 없음. 동일 효과 재귀 발동/게이트·확률 탄종·성능 위험은 미래 검증 항목. #183 DLC와 자동 연결하지 않음.
 
 ## J. 총괄 인계 및 자체 검수
+- 원고 분량: 신규 문서 블록 62개(발견/정착/전투 합류 3, 인연 5, 모닥불 3, 생활 16, 공동 11, 진행 6, 전투/성장 17, 불꽃 1). 기존 메인 원문 참조도 포함하며 모두 구현된 이벤트라는 뜻이 아니다. 문서용 화자·지문 199줄. ID 및 필수 필드, 화자 배열 정적 검증.
 - N3 정합 필요: CANON/CHARACTERS 기존 36세·내향적 기계 연구자 → 갸루, 정확 연령 28세 후보 검토; 연구소 담당 으뜸·무전탑 공동, 외부 통신 방울/주민 방송 딸깍, 광장 공지 쪽지, 기존 시설/해금/재화 보존. C2-P03 NPC/전투 권리 분리 및 C1+C2 올3성 조건, 기존 allStars/강화 상한과 신규 판정 분리. 2회차 레벨 수 확정 후 데이터 매핑. 기존 eutteum.md 및 다른 cast의 딸깍 역할 교차 정합은 총괄 소유, 본 PR은 손대지 않음.
 - NPC 인연 자격은 미승인 세부 구현 후보. 숨은 전투 보상 미노출과 미소유 인연 접근 둘 다 만족하도록 기존 관계 저장/보상/UI를 검토. 지원의 일반/방어전 효과는 미정(기본 없음), 엔진 제안 전 별도 보너스 추가 금지. 3~5%/10→15%는 예시이며 사용자가 최종 배율 승인한 바 없음. 소집량 UI +N은 실제 계산과 일치해야 한다.
 - 메인 deulkkak/tape2~6/lastline/chief56/ending2 원문·41명+하루/지휘관/두 엔딩 보존. '다들, 잘 가요'는 총괄 검토 후보이며 기존 엔딩을 대체하지 않음. C1 딸깍 신원·음성·전투/미러 확증 금지. 지휘관 새 발화/외형, 하루 새 대사·얼굴 없음. 연애/노골적인 성적 표현/실존 가사·밈 복제 없음.
