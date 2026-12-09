@@ -723,7 +723,8 @@ const brActions = {
     return BR.acknowledgeNews(d,token,{kind:'move',opened,destination:desc.destination,targetId:desc.targetId});
   }),
 };
-const modalOpen = () => !$('scrJoin').hidden || !$('scrNotice').hidden || story.isOpen();
+let joinWritePending = false;
+const modalOpen = () => joinWritePending || !$('scrJoin').hidden || !$('scrNotice').hidden || story.isOpen();
 let joinAfter = null;   // 결과 화면에서 띄웠을 때: 닫은 뒤 이어서 할 일
 let balanceNote = false;   // 난이도 개편 뒤 처음: 기존 플레이어에게 한 번
 /* 마을 소식은 FIFO. 화면을 떠나더라도 확인하지 않은 소식은 큐에 남는다.
@@ -836,7 +837,8 @@ function openJoin(id) {
 }
 async function closeJoin(take) {
   const el = $('scrJoin');
-  if (el.hidden) return;
+  if (el.hidden || joinWritePending) return;
+  joinWritePending = true;
   const token = el.dataset.receipt;
   el.hidden = true;
   // Back/later are not confirmation. Keep the pending receipt across reload.
@@ -855,6 +857,7 @@ async function closeJoin(take) {
     if (ack.ok && ack.changed && d.deck.lead !== receipt.id) setLead(d,receipt.id);
     return {...ack,changed:changed || ack.changed};
   });
+  joinWritePending = false;
   if (!result.ok && result.why !== 'stale') {
     deferredAcquisitions.add(token); toast('저장을 다시 확인해 주세요');
   }
