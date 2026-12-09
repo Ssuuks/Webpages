@@ -733,6 +733,7 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     return image;
   }
   function useScene(next) {
+    releasePair();
     scene = next;
     fallbackRoads = null;
     points = next.points;
@@ -964,57 +965,132 @@ export function createTownWorld({ host, onOpen, onVisit }) {
   window.addEventListener('pointercancel', releaseDrag);
 
   /* ---------- 사람 ---------- */
+  // BR7: view-only duties; names match the BR8 representative manifest.
+  const duties = {
+    bori: {medic:6,board2:3,well:3,lodgeBench:2,talk1:1,house:1},
+    penguin: {radio:6,board:5,board2:3,talk2:2,fire1:1,lodgeBench:1,house:1},
+    fox: {train1:6,train2:4,yard:3,fire2:3,lodgeBench:2,talk1:1,house:1},
+  };
+  let pair = null, pairNext = 0;
+  const rest = k => /^(house|lodgeBench|sit|fire|talk)/.test(k);
+  const safe = k => /^(house|lodgeBench|sit|gate)/.test(k);
   function stationsFor(map) {
     const out = [];
     for (const [k, w] of Object.entries(map)) {
-      if (k === 'house') { out.push({ key: 'house', w }); continue; }
+      if (!w) continue;
+      if (k === 'house') { out.push({key:k,w}); continue; }
       const s = STATIONS[k];
-      if (!s || !tierOk(s, st.ti) || !w) continue;
-      if (s.need && st.locked[s.need]) continue;
-      out.push({ key: k, w });
+      if (!s || !tierOk(s, st.ti)) continue;
+      const f = st.life?.facilities?.[s.need];
+      if (s.need && (st.locked[s.need] || f?.locked || f?.scar)) continue;
+      out.push({key:k,w});
     }
     return out;
   }
-  function pick(a) {
-    const opts = stationsFor(a.st);
-    const free = opts.filter((o) => o.key === 'house' || o.key === a.at || !agents.some((b) => b !== a && b.goal === o.key));
-    const available = free.length ? free : opts;
-    const next = available.filter((o) => o.key !== a.goal);
-    const pool = next.length ? next : available;
-    let sum = 0; for (const o of pool) sum += o.w;
-    let r = R() * sum;
-    for (const o of pool) { r -= o.w; if (r <= 0) return o.key; }
-    return pool.length ? pool[0].key : null;
+  function options(a) {
+    const representative = st.ti <= 1 && duties[a.mate];
+    const map = st.alarm && a.mate ? {house:3,lodgeBench:3,sit1:2,sit2:2,gate1:1}
+      : representative || a.st;
+    return stationsFor(map).map(o => ({...o,w:o.w * (!representative || st.alarm ? 1 :
+      st.phase === 'night' ? (rest(o.key) ? 5 : o.key === 'radio' ? 1 : .12) :
+      st.phase === 'dusk' ? (rest(o.key) || o.key === 'yard' ? 4 : .8) :
+      st.phase === 'dawn' ? (rest(o.key) ? 2 : 1) : (rest(o.key) ? .6 : 2))}));
   }
-  function stationOf(a, key) {
-    const action = key === 'house' ? { face: 'up', pose: 'enter', t: [5, 12] } : STATIONS[key];
-    return sceneStation(scene, key, action, a.home);
+  function free(key,a) {
+    return !agents.some(b=>b!==a && (b.goal===key || b.at===key));
+  }
+  function pick(a) {
+    const opts = options(a).filter(o=>free(o.key,a));
+    const next = opts.filter(o=>o.key!==a.goal && o.key!==a.lastDuty);
+    const pool = next.length ? next : opts;
+    let r=R()*pool.reduce((n,o)=>n+o.w,0);
+    for(const o of pool){r-=o.w;if(r<=0)return o.key;}
+    return pool[0]?.key || null;
+  }
+  function stationOf(a,key) {
+    const base = key==='house' ? {face:'up',pose:'enter',t:[5,12]} : STATIONS[key];
+    const S=sceneStation(scene,key,base,a.home);
+    if(st.ti<=1 && !st.alarm && duties[a.mate]){
+      const action = a.mate==='bori' ? {medic:a.lastAction==='bandage'?'offerWater':'bandage',well:'offerWater',board2:'research'} :
+        a.mate==='penguin' ? {radio:'receive',board:'writeLog',board2:'writeLog'} :
+        {train1:'punch',train2:'punch',yard:'serveMeal',fire2:'serveMeal'};
+      S.lifeAction=action[key] || null;
+      if(S.lifeAction==='serveMeal') S.pose='work';
+      if(S.lifeAction==='bandage'||S.lifeAction==='offerWater') S.pose='work';
+    }
+    return S;
+  }
+  function plan(a,key) {
+    if(!free(key,a))return null;
+    const S=stationOf(a,key), from=a.anchor || nearestNode(a.x,a.y,G,points);
+    if(!points[from] || !points[S.node])return null;
+    const nodes=route(G,from,S.node,points);
+    if(!nodes || nodes.some((n,i)=>!points[n] || (i && !G[nodes[i-1]]?.includes(n))))return null;
+    return {S,path:[...nodes.map(n=>[...points[n],n]),[S.x,S.y,null]]};
+  }
+  function startPath(a,key,p) {
+    a.goal=key;a.stn=p.S;a.path=p.path;a.state='walk';a.alpha=1;
+    a.depart=[a.x,a.y];
+  }
+  function idle(a) {
+    a.path=[];a.goal=a.at||null;a.stn={pose:'idle',face:a.face,t:[2,4]};a.state='act';a.t=2+R()*2;a.alpha=1;
   }
   function send(a) {
-    const key = pick(a);
-    if (!key) { a.state = 'act'; a.t = 3; return; }
-    const S = stationOf(a, key);
-    a.goal = key; a.stn = S;
-    const from = nearestNode(a.x, a.y, G, points);
-    const path = route(G, from, S.node, points) || [S.node];
-    a.path = curve(path, 5, points).filter((_, i) => i > 0 || path.length === 1);
-    a.path.push([S.x, S.y]);
-    // 첫 마디가 등 뒤면 건너뛴다
-    if (a.path.length > 2) { const [x0, y0] = a.path[0], [x1, y1] = a.path[1]; if (Math.hypot(x1 - a.x, y1 - a.y) < Math.hypot(x1 - x0, y1 - y0)) a.path.shift(); }
-    a.state = 'walk';
+    const key=pick(a), p=key && plan(a,key);
+    if(!p){idle(a);return;}
+    startPath(a,key,p);
   }
   function spawn(def) {
-    const a = { ...def, state: 'act', t: R() * 4, path: [], flip: R() < 0.5, back: false, step: R() * 4, alpha: 1, goal: null };
-    const starts = a.role === 'folk' ? ['fire1', 'fire2', 'talk1', 'talk2', 'well', 'board'] : Object.keys(a.st);
-    const available = stationsFor(a.st);
-    const first = starts.find((key) => key !== 'house' && available.some((o) => o.key === key) && !agents.some((b) => b.goal === key));
-    const key = first || pick(a) || 'board';
-    a.goal = key; a.stn = stationOf(a, key);
-    a.x = a.stn.x + (R() - 0.5) * 6; a.y = a.stn.y + (R() - 0.5) * 4;
-    if (a.stn.pose === 'enter') a.stn = stationOf(a, 'board');
-    arrive(a);
-    a.t = Math.max(3, a.t * (0.55 + R() * 0.45));
+    const a={...def,state:'act',t:3,path:[],flip:R()<.5,back:false,step:R()*4,alpha:1,goal:null,at:null};
+    const key=options(a).find(o=>o.key!=='house'&&free(o.key,a))?.key;
+    if(key){
+      a.goal=key;a.stn=stationOf(a,key);a.x=a.stn.x;a.y=a.stn.y;a.anchor=a.stn.node;arrive(a);
+    }else{
+      // When workstations are full, wait on an existing graph node, never
+      // claim a duplicate station or invent a shortcut through buildings.
+      const ns=Object.keys(points).filter(n=>G[n]?.length);
+      const n=ns.find(n=>agents.every(b=>Math.hypot(b.x-points[n][0],b.y-points[n][1])>10))||ns[agents.length%ns.length];
+      a.anchor=n;[a.x,a.y]=points[n];idle(a);
+    }
     return a;
+  }
+  function releasePair() {
+    if(!pair)return;
+    for(const a of pair.actors){a.pair=false;idle(a);}
+    pair=null;pairNext=clock+24+R()*12;
+  }
+  function tickPair() {
+    if(pair){
+      if(st.alarm || st.ti>1 || pair.actors.some(a=>!agents.includes(a)||visitors.has(a.mate)) || clock>pair.deadline){releasePair();return;}
+      if(!pair.until && pair.actors.every(a=>a.state==='act'&&a.at===a.goal)){
+        for(const a of pair.actors){a.stn={...a.stn,pose:'talk',lifeAction:null};}
+        pair.until=clock+4;
+      }
+      if(pair.until && clock>=pair.until)releasePair();
+      return;
+    }
+    if(st.alarm||st.ti>1||reduce||clock<pairNext)return;
+    pairNext=clock+5;
+    const candidates=agents.filter(a=>duties[a.mate]&&a.state==='act'&&a.at&&a.alpha>.9&&!visitors.has(a.mate));
+    const pairs=[['bori','fox'],['bori','penguin'],['fox','penguin']];
+    const available=pairs.filter(ids=>ids.every(id=>candidates.some(a=>a.mate===id)));
+    if(!available.length)return;
+    const ids=available[Math.floor(R()*available.length)];
+    const actors=ids.map(id=>candidates.find(a=>a.mate===id));
+    if(actors.some(a=>!a))return;
+    const slots=st.ti===1 ? [['talk1','talk2'],['talk3','talk4']] : [['talk1','talk2']];
+    let keys,plans;
+    for(const choice of slots){const ps=actors.map((a,i)=>plan(a,choice[i]));if(ps.every(Boolean)){keys=choice;plans=ps;break;}}
+    if(!plans)return;
+    // Reserve both destinations synchronously before either actor advances.
+    let travel=0;
+    for(let i=0;i<2;i++){
+      const a=actors[i],p=plans[i];let x=a.x,y=a.y,d=0;
+      for(const q of p.path){d+=Math.hypot(q[0]-x,q[1]-y);[x,y]=q;}
+      travel=Math.max(travel,d/(a.speed||14));
+    }
+    pair={actors,deadline:clock+travel+12,until:0};
+    actors.forEach((a,i)=>{a.pair=true;startPath(a,keys[i],plans[i]);});
   }
   function syncAgents() {
     const want = [];
@@ -1027,11 +1103,10 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     const nf = folkCount(st.pop);
     for (let i = 0; i < nf; i++) want.push({ key: 'folk' + i, role: 'folk', kind: FOLK[i % FOLK.length], st: FOLK_ST, speed: 9 + (i % 3) * 2, home: i });
     const keep = new Map(agents.map((a) => [a.key, a]));
-    agents = [];
-    for (const def of want) {
-      const old = keep.get(def.key);
-      agents.push(old ? Object.assign(old, def) : spawn(def));
-    }
+    agents = want.filter(def=>keep.has(def.key)).map(def=>Object.assign(keep.get(def.key),def));
+    if(pair && pair.actors.some(a=>!agents.includes(a)))releasePair();
+    for(const def of want) if(!keep.has(def.key))agents.push(spawn(def));
+    for(const a of agents) if(a.goal && (!stationsFor({[a.goal]:1}).length || (st.alarm&&a.mate&&!safe(a.goal))))idle(a);
     // 밤의 좀비(성 밖 남쪽)
     const nz = st.alarm ? 5 + st.ti : st.phase === 'night' ? 3 + st.ti : st.phase === 'dusk' ? 1 : 0;
     while (zombies.length < nz) {
@@ -1042,8 +1117,10 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     zombies.length = nz;
   }
   function stepAgents(dt) {
+    tickPair();
     for (const a of agents) {
       if (a.state === 'act') {
+        if(a.pair)continue;
         a.t -= dt;
         if (a.stn && a.stn.pose === 'enter') a.alpha = Math.max(0, a.alpha - dt * 2);
         if (a.stn?.pose === 'train' && Math.floor(clock * 1.6) !== a.beat) {
@@ -1059,8 +1136,9 @@ export function createTownWorld({ host, onOpen, onVisit }) {
       if (!tgt) { arrive(a); continue; }
       const dx = tgt[0] - a.x, dy = tgt[1] - a.y, d = Math.hypot(dx, dy);
       const v = (a.speed || 10) * dt;
-      if (d <= v) { a.x = tgt[0]; a.y = tgt[1]; a.path.shift(); if (!a.path.length) arrive(a); continue; }
+      if (d <= v) { a.x = tgt[0]; a.y = tgt[1]; if(tgt[2])a.anchor=tgt[2]; a.path.shift(); if (!a.path.length) arrive(a); continue; }
       a.x += (dx / d) * v; a.y += (dy / d) * v;
+      if(a.at && a.depart && Math.hypot(a.x-a.depart[0],a.y-a.depart[1])>5)a.at=null;
       if (Math.abs(dx) > 0.3) a.flip = dx < 0;
       a.face = Math.abs(dy) > Math.abs(dx) * 0.72 ? (dy < 0 ? 'up' : 'down') : (dx < 0 ? 'left' : 'right');
       a.step += dt * 7;
@@ -1077,6 +1155,8 @@ export function createTownWorld({ host, onOpen, onVisit }) {
   function arrive(a) {
     a.state = 'act';
     const S = a.stn;
+    a.at=a.goal; if(S.node)a.anchor=S.node; a.lastDuty=a.goal; a.lastAction=S.lifeAction||a.lastAction;
+    if(a.pair)S.pose='idle';
     a.t = S.t[0] + R() * (S.t[1] - S.t[0]);
     a.face = S.face || 'down';
     if (S.face === 'left') a.flip = true; else if (S.face === 'right') a.flip = false;
@@ -1198,6 +1278,11 @@ export function createTownWorld({ host, onOpen, onVisit }) {
       canvasDraw(citizenFrame(name, side, step, pose === 'sit'), a.x, a.y + 2, 0.54, flip, a.alpha);
     }
     drawTool(a, pose, t, dir);
+    // BR8 adapter point: existing props only until the reviewed atlas is merged.
+    if(a.state==='act' && !st.alarm && st.ti<=1){
+      const prop={bandage:'bottle',offerWater:'bottle',research:'board',writeLog:'board',serveMeal:'cauldron'}[a.stn?.lifeAction];
+      if(prop)draw('p:'+prop,a.x+dir*9,a.y-7,.52);
+    }
     // 수레 · 짐
     if (a.cart && pose === 'walk') draw('p:cart', a.x + dir * 16, a.y + 1, 0.85, a.flip ? 1 : 0);
     if (pose === 'carry') draw('crate', a.x, a.y - 18, 0.45);
@@ -1403,11 +1488,12 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     else if (best.lines) text = `${best.name}\n${best.lines[Math.floor(R() * best.lines.length)]}`;
     else { const pool = [...LINES.any, ...(LINES[TIER_ORDER[st.ti]] || []), ...(st.phase === 'night' ? LINES.night : [])]; text = pool[Math.floor(R() * pool.length)]; }
     bubble = { a: best, text, until: performance.now() / 1000 + 3 };
-    if (best.state === 'walk') { best.state = 'act'; best.stn = { pose: 'idle', t: [3, 3], face: 'down' }; best.t = 3; best.face = 'down'; }
+    if (best.pair) releasePair();
+    if (best.state === 'walk') { idle(best); best.face = 'down'; }
     else best.t = Math.max(best.t, 3);
     kick();
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) active = false; else if (wantActive) { active = true; kick(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { releasePair(); active = false; } else if (wantActive) { active = true; kick(); } });
 
   const api = {
     buttons: btns,
@@ -1420,6 +1506,21 @@ export function createTownWorld({ host, onOpen, onVisit }) {
       resize();
       fitTags();
       kick();
+    },
+    // Presentation only: focus the already present actor, never spawn/teleport
+    // or invoke a visitor reward. A failed visual cue must leave its receipt pending.
+    focusMate(id, text) {
+      if (!active || st.alarm || !artOk || !cv.width || !host.clientWidth) return false;
+      const a = visitors.get(id)?.actor || agents.find(x=>x.mate===id);
+      if (!a || a.alpha < .5 || a.stn?.pose === 'enter') return false;
+      host.scrollLeft = a.x * scale - host.clientWidth / 2;
+      host.scrollTop = a.y * scale + padT - host.clientHeight / 2;
+      const cr = cv.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+      const x = a.x * scale + wr.left, y = a.y * scale + wr.top;
+      if (!cr.width || !cr.height || x < cr.left || x > cr.right || y < cr.top || y > cr.bottom) return false;
+      bubble = {a,text:[text,a.lines?.[0]].filter(Boolean).join('\n'),until:performance.now()/1000+5};
+      dirty = true; frame(performance.now()); kick();
+      return true;
     },
     focusVisitor(id) {
       const item = visitors.get(id);
@@ -1440,6 +1541,7 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     /* s: 마을 상태와 오늘 정해진 방문자 */
     update(s) {
       if (st.visitDay !== s.visitDay && bubble?.a.visit) bubble = null;
+      if(s.alarm || s.ti!==st.ti || s.phase!==st.phase) releasePair();
       st = { ...st, ...s };
       const next = TOWN_SCENES[st.ti];
       if (next !== scene) useScene(next);
@@ -1451,6 +1553,7 @@ export function createTownWorld({ host, onOpen, onVisit }) {
       fitTags();
     },
     setActive(on) {
+      if(!on)releasePair();
       if (on && !wantActive && scene && navigator.onLine && !plates.has(scene.id)) plate = loadPlate(scene, true);
       if (!on && bubble?.a.visit) bubble = null;
       wantActive = !!on;
@@ -1462,7 +1565,7 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     get defenseFacilities() { return {items:defenseItems().map(o=>({...o})),drawn:[...defenseDrawn],view:defenseView?{...defenseView}:null}; },
     get decorations() { return {items:decorations.items.map(o=>({...o,box:{...o.box}})),omitted:[...decorations.omitted]}; },
     /* 시험 · 점검용: 지금 사람들 */
-    get agents() { return agents.map((a) => ({ role: a.role, mate: a.mate, x: Math.round(a.x), y: Math.round(a.y), state: a.state, goal: a.goal })); },
+    get agents() { return agents.map((a) => ({ role: a.role, mate: a.mate, x: Math.round(a.x), y: Math.round(a.y), state: a.state, goal: a.goal, at:a.at, anchor:a.anchor, action:a.stn?.lifeAction||null, pair:!!a.pair })); },
   };
   if (typeof window !== 'undefined') window.__townWorld = api;
   return api;

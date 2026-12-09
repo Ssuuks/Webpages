@@ -649,7 +649,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 .roll-line { font-size: 13px; color: #E7DFFF; margin-top: 2px; }
 .grave-list { list-style: none; display: grid; gap: 4px; font-size: 14px; }
 .grave-list li.done { text-decoration: line-through; color: var(--muted); }
-#scrJoin .sheet { text-align: center; }
+#scrJoin .sheet { text-align: center; max-height: calc(100% - 16px); overflow-y: auto; overscroll-behavior: contain; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+ #scrJoin .btn { min-height: 44px; }
+ #scrJoin #joinSkill { text-align: left; white-space: pre-line; line-height: 1.45; }
+ #scrJoin #joinTitle { color: #ffcf8d; }
+ #scrJoin:not([hidden]) .portrait { animation: br-arrive .36s ease-out both; }
+ @keyframes br-arrive { from { opacity: .55; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+ @media (prefers-reduced-motion: reduce) { #scrJoin:not([hidden]) .portrait { animation: none; } }
 #scrJoin .portrait { margin: 6px auto 8px; width: 140px; height: 140px; }
 #scrJoin .portrait canvas { width: 128px; height: 128px; }
 .end-row .btn { flex: 1; min-width: 0; }
@@ -818,9 +824,13 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
     <p class="town-next" id="townNext"></p>
     <button id="raidBand" class="raid-band" hidden><i aria-hidden="true">!</i><span><b id="raidBandT">밤 행렬</b><small id="raidBandS"></small></span><i aria-hidden="true">›</i></button>
     <div id="townVisitList" class="town-visit-list" role="group" aria-label="오늘 찾아온 동료" hidden></div>
+    <aside id="brSettlementCue" class="town-news br-settlement" aria-label="동료 정착" hidden>
+      <div><b id="brSettlementName"></b><p id="brSettlementRole" role="status"></p></div>
+      <div class="br-news-actions"><button id="brSettlementHouse" type="button">숙소</button><button id="brSettlementConfirm" type="button">확인</button><button id="brSettlementLater" type="button">나중에</button></div>
+    </aside>
     <aside id="townNews" class="town-news" aria-label="마을 소식" hidden>
       <div><b>마을 소식</b><p id="townNewsText" role="status"></p></div>
-      <button id="townNewsClose" type="button" aria-label="마을 소식 닫기">×</button>
+      <div class="br-news-actions"><button id="townNewsClose" type="button" aria-label="마을 소식 확인">확인</button><button id="brNewsMove" type="button" hidden>이동</button><button id="brNewsLater" type="button">나중에</button></div>
     </aside>
   </header>
   <div class="town-world" id="townWorld" aria-label="마을 둘러보기"></div>
@@ -846,6 +856,9 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
       <div id="endRow" hidden>
         <button id="btnEndless" class="town-menu-action" type="button"><b>원정 지도</b><small id="tEndless"></small></button>
       </div>
+      <button id="btnBrPending" class="town-menu-action" type="button" hidden><b>새 동료</b><small id="brPendingCount"></small></button>
+      <button id="btnBrNews" class="town-menu-action" type="button" hidden><b>마을 소식 다시 보기</b></button>
+      <button id="btnBrAlarm" class="town-menu-action" type="button" hidden><b>방어 경보 · 수비대</b></button>
       <button id="btnTownDecor" class="town-menu-action" type="button"><b>꾸미기</b><small>건물 · 광장 · 생활 시설</small></button>
       <button id="btnSet" class="town-menu-action" type="button"><b>설정</b></button>
       <button id="btnNotes" class="town-menu-action" type="button"><b>패치 노트</b><small>v<span id="tVer"></span></small></button>
@@ -1286,15 +1299,17 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   </div>
 </section>
 
-<section id="scrJoin" class="screen dim" hidden>
+<section id="scrJoin" class="screen dim" role="dialog" aria-modal="true" aria-labelledby="joinTitle" hidden>
   <div class="sheet stack">
-    <div id="joinTitle">새 대장 합류!</div>
+    <h2 id="joinTitle">동료 합류 완료!</h2>
     <div class="portrait" id="joinFace"></div>
     <div class="hero-name" id="joinName"></div>
     <p class="hero-line" id="joinLine"></p>
     <div class="skill-box" id="joinSkill"></div>
-    <button id="joinTake" class="btn primary" data-focus>지금 데려가기</button>
-    <button id="joinLater" class="btn">나중에</button>
+    <button id="joinTake" class="btn primary" data-focus>편성하기</button>
+    <button id="joinHouse" class="btn">숙소에서 만나기</button>
+    <button id="joinConfirm" class="btn">확인</button>
+    <button id="joinLater" class="btn">나중에 확인하기</button>
   </div>
 </section>
 

@@ -1,6 +1,7 @@
 /* 마을 화면(PLAN.md 단계 1 · 1.5) — 둘러보는 마을 장면(townworld.js) + 위 글(단계 · 주민 · 날짜). 판 규칙 · 저장은 건드리지 않고 저장(data)을 읽어 그리기만 한다.
    건물을 누르면 지금 화면을 그대로 연다(열고 닫는 일은 main.js의 onOpen) — 이 파일은 이름표 글 · 점 · 장면에 넘길 값만 맡는다.
    마을 단계가 오르면 원화와 그 안의 동선이 함께 바뀐다. */
+import { lifeSnapshot } from './br.js';
 import { createTownWorld, TIER_ORDER, lookOf } from './townworld.js';
 import { SPRITES, ATLAS_W, ATLAS_H } from './townart.js';
 import { HEROES, AMMO, LEAD_IDS, MATES } from './roster.js';
@@ -300,7 +301,9 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     const campLabel = camp.due ? '모닥불 · 질문이 있어요' : !camp.open ? '모닥불 · 첫 장을 깨면 열려요' : camp.left ? `모닥불 · 출격 ${camp.left}번 뒤` : '모닥불 · 오늘의 대화를 마쳤어요';
     campButton.setAttribute('aria-label', campLabel);
     campButton.title = camp.due ? '동료가 기다려요' : !camp.open ? '첫 장을 깨면 열려요' : camp.left ? `다음 모닥불까지 출격 ${camp.left}번` : '오늘 들을 이야기가 없어요';
-    renderVisits(plaza.who);
+    const life = lifeSnapshot(d);
+    const present = new Set(life.mates.filter(m => m.present).map(m => m.id));
+    renderVisits(plaza.who.filter(v => present.has(v.id)));
     const placed = Object.fromEntries(PLACES.filter(id=>slotsOf(d,id)>0).map(id=>[id,placedOf(d,id)]));
     const shops = lifeInfo(d);
     world.update({
@@ -315,7 +318,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
         fixed: Object.keys(fort?.fixed || {}).length > 0,
         sleep: fort?.sleep | 0,
       },
-      mates: LEAD_IDS.filter((id) => heroLvOf(d, id) > 0),
+      mates: [...present], life,
       visits,
       visitDay: plaza.day,
     });
@@ -329,8 +332,22 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
     render,
     dotsOf: (d, flags) => townDots(d, flags),
     showFirstReturn() { firstReturn.hidden = false; },
-    showNews(text, remaining = 0) {
+    closePanels() { selectPanel(null); },
+    showSettlement(id, name, role) {
+      const cue = root.querySelector('#brSettlementCue');
+      cue.hidden = false;
+      root.querySelector('#brSettlementName').textContent = name+' · 마을 정착';
+      root.querySelector('#brSettlementRole').textContent = role;
+      if (!world.focusMate(id,name)) { cue.hidden = true; return false; }
+      return true;
+    },
+    hideSettlement() { root.querySelector('#brSettlementCue').hidden = true; },
+    hideNews() { news.hidden = true; },
+    showNews(text, remaining = 0, action = null) {
       news.hidden = false; newsText.textContent = text;
+      const move = root.querySelector('#brNewsMove');
+      move.hidden = !action?.destination;
+      move.textContent = action?.label || '이동';
       newsCount.hidden = remaining <= 0;
       newsCount.textContent = remaining > 0 ? `알림 ${remaining}개 더` : '';
       newsClose.setAttribute('aria-label', remaining > 0 ? '다음 마을 소식' : '마을 소식 닫기');
@@ -340,6 +357,7 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
         selectPanel(null);
         firstReturn.hidden = true;
         news.hidden = true;
+        root.querySelector('#brSettlementCue').hidden = true;
       }
       world.setActive(on);
     },

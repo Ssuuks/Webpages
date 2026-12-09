@@ -1146,3 +1146,19 @@
 .deco-life.damaged { background: #452b50; border-color: #bd83c9; color: #edd5f6; }
 .town-growth-decor { color: var(--town-muted); font-size: 11px; margin: 0; line-height: 1.35; }
 @media (max-width: 350px) { .deco-item { grid-template-columns: 1fr; } .deco-shop-item { gap: 4px; } }
+
+/* BR6: allow readable action labels without shrinking touch targets. */
+.town-news .br-news-actions { display:flex; flex-wrap:wrap; gap:4px; justify-content:flex-end; }
+.town-news .br-news-actions button { width:auto; min-width:44px; min-height:44px; padding:4px 8px; font-size:12px; background:#3b3740; }
+.town-news .br-news-actions button[hidden] { display:none; }
+.town-news #brNewsMove { color:#ffcf8d; border:1px solid currentColor; }
+.br-route-focus { outline:2px solid #ffcf8d; outline-offset:-2px; }
+@media (max-width:380px) { .town-news { flex-wrap:wrap; } .town-news .br-news-actions { width:100%; } }
+
+#btnTownMenu.br-pending { outline:1px solid #ffcf8d; outline-offset:-2px; }
+.br-settlement b { color:#a4e0d4; }
+.br-bond-replay { margin-top:8px; }
+.br-bond-replay summary { cursor:pointer; padding:8px 0; }
+.br-bond-lines { white-space:pre-line; overflow-wrap:anywhere; }
+.br-bond-lines p { margin:6px 0; }
+.br-bond-replay [aria-pressed="true"] { outline:1px solid #ffcf8d; }

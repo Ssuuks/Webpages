@@ -117,6 +117,7 @@ export function createDecoView(ctx) {
       const available = Math.max(0, item.n - item.placed);
       const button = el('button', 'deco-item' + (selected === item.id ? ' selected' : ''));
       button.type = 'button';
+      button.dataset.decoId = item.id;
       button.disabled = available <= 0;
       button.setAttribute('aria-pressed', String(selected === item.id));
       const copy=el('span','deco-preview-copy');
@@ -153,6 +154,14 @@ export function createDecoView(ctx) {
   $('decoPlaceTab').addEventListener('click', () => chooseTab(false));
   $('decoShopTab').addEventListener('click', () => chooseTab(true));
   return {
+    focusItem(id) {
+      if (!decoInfo(ctx.data()).owned.some(x => x.id === id && x.n > x.placed)) return false;
+      chooseTab(false); selected = id; render();
+      const item = [...$('decoInventory').querySelectorAll('[data-deco-id]')].find(x=>x.dataset.decoId===id);
+      if (!item || item.disabled) return false;
+      ctx.open('deco','scrDeco'); item.classList.add('br-route-focus'); item.scrollIntoView({block:'nearest'});
+      return !$('scrDeco').hidden && item.isConnected;
+    },
     open() { ctx.sfx.click(); selected = ''; chooseTab(false); render(); ctx.open('deco', 'scrDeco'); $('decoBody').scrollTop = 0; },
   };
 }
