@@ -1322,29 +1322,44 @@
       "primary": {
         "대표 전신": "br_a1_fox_sol_fullbody_v04",
         "국밥 배식": "br_a1_fox_sol_serving_v03",
-        "인연 2 · 인형 수선": "br_a1_fox_sol_bond_02_v01",
-        "인연 3 · 훈련": "br_a1_fox_sol_bond_03_v02",
-        "인연 4 · 마지막 경기": "br_a1_fox_sol_bond_04_v01",
-        "인연 5 · 오늘은 나랑 놀아요": "br_a1_fox_sol_bond_05_v01"
+        "인연 3 · 훈련": "br_a1_fox_sol_bond_03_v02"
       },
       "optional_detail": "br_a1_fox_sol_bond_02_v05",
       "selection_priority": [
+        "제품 원화에 맞춘 외형·체형 검수",
         "인연 사건의 핵심 행동과 관계 변화",
         "모루의 캐릭터 매력",
         "추가 컷이 주는 새 정보"
       ],
       "multi_cut_options": {
         "br_fox_bond_02": {
-          "primary": "br_a1_fox_sol_bond_02_v01",
+          "primary": null,
           "optional": "br_a1_fox_sol_bond_02_v05",
           "cue": "귀가 좀 삐뚤어졌네",
-          "purpose": "수선한 귀의 디테일을 처음 보여 줄 때"
+          "purpose": "수선한 귀의 디테일을 처음 보여 줄 때",
+          "status": "backup_only",
+          "requires": "체형 기준을 통과한 단일 대표 컷"
         },
         "br_fox_bond_03": {
           "primary": "br_a1_fox_sol_bond_03_v02",
           "optional": "br_a1_fox_sol_bond_03_v05",
           "cue": "훈련장 첫 진입",
-          "purpose": "훈련 장소나 상대와의 거리 소개가 필요한 경우에만 도입으로 사용"
+          "purpose": "훈련 장소나 상대와의 거리 소개가 필요한 경우에만 도입으로 사용",
+          "status": "backup_only"
+        }
+      },
+      "single_cut_hold": {
+        "인연 2 · 인형 수선": {
+          "archived_reference": "br_a1_fox_sol_bond_02_v01",
+          "reason": "초기 v01 체형. 체형 조정 후 단일 대표 컷 후보 미확보."
+        },
+        "인연 4 · 마지막 경기": {
+          "archived_reference": "br_a1_fox_sol_bond_04_v01",
+          "reason": "초기 v01 체형. 체형 조정 후 단일 대표 컷 후보 미확보."
+        },
+        "인연 5 · 오늘은 나랑 놀아요": {
+          "archived_reference": "br_a1_fox_sol_bond_05_v01",
+          "reason": "초기 v01 체형. 체형 조정 후 단일 대표 컷 후보 미확보."
         }
       }
     }
