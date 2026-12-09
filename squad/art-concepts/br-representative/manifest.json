@@ -1904,13 +1904,16 @@
       "both binary blob SHAs equal local files",
       "atlas rects and 72×96 action cells checked",
       "actual original background bytes embedded in static SVG; no regenerated scene",
-      "candidate graph centerline distances, hit overlap and DR rectangles calculated"
+      "candidate graph centerline distances, hit overlap and DR rectangles calculated",
+      "BA-v2 static comparison source-equivalence: 6/6 source backgrounds, cast, v1 atlas and overlays byte-for-byte retained; 3 correct-tier BA substitutions each; same 4 camera views; no dangling SVG hrefs",
+      "Local Pillow decoded representative-atlas.webp 256x168, ba-variants-v2.webp 256x112, actions-overlay.png 288x288 as RGBA; alpha>0 pixels 12287, 9321, 3362 respectively; not a fringe/visual pass"
     ],
     "hold": [
       "raw full-size generated PNG in repository",
       "browser-rendered SVG visual inspection, PNG raster export, source swatches, exact occlusion and ground footprint",
       "actual mobile normal progression baseline and DR10/BR5/BR7/G1",
-      "front/side animation visual identity and mask refinement; runtime performance not run"
+      "front/side animation visual identity and mask refinement; runtime performance not run",
+      "BA-v2 visual comparison render and selection; static structural check is not browser evidence"
     ],
     "rejected": "second ImageGen concept board invented background and different identities; not included or used"
   },
@@ -1936,7 +1939,7 @@
         "rawOriginal": "chat/container only; not committed"
       },
       "transform": "2×3 crop; alpha>120 connected-component selection, dilate 2px, alpha<32 clear; Lanczos fit to cell minus 4px; bottom align 2px pad; WebP quality48 alpha55",
-      "status": "alternative-only; not selected or applied; existing BA assets/captures unchanged",
+      "status": "alternative-only; 6 v1/v2 matched static comparisons supplied; visual selection pending",
       "cells": [
         {
           "id": "BA01-tent",
@@ -2006,7 +2009,8 @@
                 "lodge"
               ],
               "drAnchorIntersection": false,
-              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes",
+              "capture": "captures/compare-tent-bori.svg"
             }
           ],
           "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",
@@ -2082,7 +2086,8 @@
                 "lodge"
               ],
               "drAnchorIntersection": false,
-              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes",
+              "capture": "captures/compare-wood-bori.svg"
             }
           ],
           "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",
@@ -2158,7 +2163,8 @@
                 "radio"
               ],
               "drAnchorIntersection": false,
-              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes",
+              "capture": "captures/compare-tent-penguin.svg"
             }
           ],
           "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",
@@ -2234,7 +2240,8 @@
                 "radio"
               ],
               "drAnchorIntersection": false,
-              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes",
+              "capture": "captures/compare-wood-penguin.svg"
             }
           ],
           "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",
@@ -2310,7 +2317,8 @@
                 "camp"
               ],
               "drAnchorIntersection": false,
-              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes",
+              "capture": "captures/compare-tent-fox.svg"
             }
           ],
           "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",
@@ -2386,7 +2394,8 @@
                 "camp"
               ],
               "drAnchorIntersection": false,
-              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes"
+              "occlusion": "candidate front overlay, existing roof/rail/depth clip required if visual overlap; no hit changes",
+              "capture": "captures/compare-wood-fox.svg"
             }
           ],
           "consumer": "future townworld draw/sceneStation, noninteractive; no runtime registration",

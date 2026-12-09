@@ -24,3 +24,14 @@
 
 ## BA v2 대체 후보 (추가 제작)
 [실제 WebP 아틀라스](converted/ba-variants-v2.webp) · 256×112 · 5,788B · 동일 BA 6셀 및 draw/pivot 계약. 보리의 의료 연구 선반, 방울의 통신 기록대, 모루의 훈련 거치대·조리 작업대 강화. 기존 BA 6종을 대체 검토하는 후보이며 중복 설치하거나 범위를 늘리지 않는다. 원본 합성/실제 모바일 검증은 미완료; 기존 비교 SVG는 v1이다. 원본 생성 PNG는 채팅 보관, 변환 바이너리 GitHub 등록. 제품 등록·버전 변경 없음. manifest의 alternativeAtlases 참조.
+
+## BA v1/v2 동일 원화 비교
+6개 비교 SVG를 추가했다. 각 파일의 v1·v2 overview/normal zoom은 기존 원본 배경·캐스트·소품·위치·카메라를 유지하며 해당 tier의 BA 3개만 대체한다. 기존 원본 대비 v1 비교 6장은 보존한다. 6/6 파일의 원본 data URI 동일성, tier별 정확히 3개 교체, 카메라 동일성, SVG 참조 무결성 검증. 실제 브라우저 표시 확인 및 선택은 HOLD.
+
+| 인물 | 천막 v1/v2 | 목재 v1/v2 |
+|---|---|---|
+| 보리 | [비교](captures/compare-tent-bori.svg) | [비교](captures/compare-wood-bori.svg) |
+| 방울 | [비교](captures/compare-tent-penguin.svg) | [비교](captures/compare-wood-penguin.svg) |
+| 모루 | [비교](captures/compare-tent-fox.svg) | [비교](captures/compare-wood-fox.svg) |
+
+잔여: 고해상도 원본 직접 등록, 실제 배경 렌더/색상 swatch/접지/가림 검증, 캐릭터 팔 마스크 개선과 역할 식별, 실제 제품 모바일 및 성능. 동일 수량의 BA 대안을 양산하지 않는다. BP04/BP05는 대체 후보이며 배경 비교에서 현재 미사용. G1 및 DR10/BR5/7 승인 전 범위 확대·런타임 등록 금지.
