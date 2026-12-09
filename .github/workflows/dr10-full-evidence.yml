@@ -1,0 +1,43 @@
+name: DR10 final full-integration evidence (do not merge)
+on:
+  push:
+    branches: [chat/test-dr10-full-20261209]
+    paths: ['.github/workflows/dr10-full-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  full-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SQUAD_BROWSER_ARTIFACTS: artifacts/browser
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 36f1856256ac870f1f2333cd7e195fbd8edd12ca
+          persist-credentials: false
+      - name: Confirm exact release candidate
+        run: |
+          test "$(git rev-parse HEAD)" = 36f1856256ac870f1f2333cd7e195fbd8edd12ca
+          git rev-parse HEAD
+          git status --porcelain
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright 설치
+        run: |
+          npm install --no-save --package-lock=false playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: X-T4 전체 테스트 (기존 기대값 및 표본 유지)
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node --test --test-concurrency=2 squad/tests/*.mjs 2>&1 | tee artifacts/full.tap
+      - name: 전체 시험 결과 보존
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: squad-full-36f1856256ac870f1f2333cd7e195fbd8edd12ca
+          path: artifacts/
+          retention-days: 14
+          if-no-files-found: warn
