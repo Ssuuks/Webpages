@@ -231,3 +231,68 @@ test('이어하기: 공명이 든 원정 판도 스냅숏 왕복 뒤 같은 판'
   assert.deepEqual(t.res, { fox: 5 });
   assert.equal(C.stateHash(t), C.stateHash(s));
 });
+
+
+// BR5: acquisition rights and presentation are independent. The existing
+// first-signal return value, growth and join criteria remain unchanged.
+import * as BR from '../assets/br.js';
+import { encodeBackup, decodeBackup } from '../assets/save.js';
+import { markSeen, dueScenes } from '../assets/chronicle.js';
+test('BR5 all nine progression receipts, variable Nabi order, one paid batch, no duplicate', () => {
+  for (const star of [1,3]) {
+    const d=S.normalize(S.defaults()), found=[];
+    for(let L=1;L<=60;L++){
+      d.maxL=L+1;d.stars[L]=star;
+      const ids=M.joinByProgress(d,{runId:'run-'+L,cycle:1,L});
+      found.push(...ids);
+      assert.deepEqual(M.joinByProgress(d,{runId:'run-'+L,cycle:1,L}),[]);
+      for(const id of ids){
+        assert.deepEqual(d.mates[id],{lv:1,star:1,sig:0,res:0});
+        const card=BR.acquisitionCards(d).find(x=>x.id===id);
+        assert.equal(card.source,'progress');assert.equal(card.L,L);
+        assert.equal(card.runId,'run-'+L);assert.equal(card.mate.lv,1);
+      }
+    }
+    assert.equal(found.length,9);assert.equal(new Set(found).size,9);
+    assert.equal(BR.acquisitionCards(d).length,9);
+    const idx=found.indexOf('nabi'), radio=found.indexOf('penguin');
+    assert.equal(idx<radio,star===3);
+    assert.deepEqual(BR.acquisitions(S.normalize(d)),BR.acquisitions(d));
+  }
+  const batch=S.normalize(S.defaults());batch.maxL=15;
+  for(let i=1;i<=10;i++)batch.stars[i]=3;
+  const ids=M.joinByProgress(batch,{runId:'batch',cycle:1,L:14});
+  assert.equal(ids.length,5);assert.equal(new Set(BR.acquisitions(batch).map(x=>x.token)).size,5);
+});
+test('BR5 receipt/source, legacy ownership, read-only story/replay, later, exact idempotent ack, backup', async () => {
+  const old=S.normalize({...S.defaults(),maxL:61,stars:Object.fromEntries(Array.from({length:10},(_,i)=>[i+1,3]))});
+  assert.equal(Object.keys(old.mates).length,9);assert.deepEqual(BR.acquisitions(old),[]);
+  const d=S.normalize(S.defaults());d.maxL=4;
+  M.joinByProgress(d,{runId:'paid-1',cycle:1,L:3});
+  const [first,second]=BR.acquisitionCards(d);assert.equal(first.id,'mungchi');assert.equal(second.id,'fox');
+  const before=JSON.stringify(d);first.mate.bond.p=999;first.acknowledged=true;
+  assert.equal(JSON.stringify(d),before);
+  markSeen(d,'join_mungchi');dueScenes(d,{kind:'after'});
+  assert.equal(BR.acquisitionCards(d).length,2);
+  const backup=await decodeBackup(await encodeBackup(d));
+  const loaded=S.normalize(backup.data);
+  assert.equal(BR.acquisitionCards(loaded)[0].token,first.token);
+  const ownership=JSON.stringify({mates:loaded.mates,deck:loaded.deck,coins:loaded.coins,bond:loaded.bond,seen:loaded.story.seen});
+  assert.equal(BR.acknowledgeAcquisition(loaded,'wrong').ok,false);
+  assert.equal(BR.confirmSettlement(loaded,second.token).ok,false);
+  assert.equal(BR.acknowledgeAcquisition(loaded,second.token).changed,true);
+  assert.equal(BR.acknowledgeAcquisition(loaded,second.token).changed,false);
+  assert.deepEqual(BR.acquisitionCards(loaded).map(x=>x.id),['mungchi']);
+  assert.equal(BR.settlementCards(loaded)[0].id,'fox');
+  loaded.send=[{id:'fox',to:0,back:10}];assert.equal(BR.confirmSettlement(loaded,second.token).ok,false);
+  loaded.send=[];assert.equal(BR.confirmSettlement(loaded,second.token).changed,true);
+  assert.equal(BR.confirmSettlement(loaded,second.token).changed,false);
+  assert.equal(JSON.stringify({mates:loaded.mates,deck:loaded.deck,coins:loaded.coins,bond:loaded.bond,seen:loaded.story.seen}),ownership);
+  assert.equal(BR.acquisitionCards(S.normalize(loaded))[0].token,first.token);
+  // Actual new signal ownership is distinct from an existing mate's first signal.
+  const sig=S.normalize(S.defaults());sig.parts=R.CALL.parts;
+  M.callOnce(sig,()=>0);sig.call.pick=5;M.givePick(sig,'fox');M.addSig(sig,'bori',2);M.grantBoss(sig,['penguin'],1,0);
+  assert.deepEqual(BR.acquisitions(sig).map(x=>[x.id,x.source]),[['mungchi','call'],['fox','pick'],['bori','signal'],['penguin','boss']]);
+  M.addSig(sig,'bori',2);assert.equal(BR.acquisitions(sig).length,4);
+  assert.deepEqual(BR.acquisitions(S.normalize({...sig,acquisitions:[...sig.acquisitions,{id:'unknown',token:'fake',source:'progress'},sig.acquisitions[0]]})),BR.acquisitions(sig));
+});

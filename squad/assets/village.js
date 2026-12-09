@@ -6,13 +6,13 @@ import { labOpt, labMeta, newsText as labText } from './lab.js';
 import { syncDeco, dayDeco, decoCoins, newsText as decoText } from './deco.js';
 import { daySend, newsText as sendText } from './send.js';
 
-export const NEWS_MAX = 16;   // 마을 알림 보관 수(ENGINE.md 2절)
+import { NEWS_MAX, appendNews, takeNews } from './brstate.js';
+export { NEWS_MAX };   // 마을 알림 보관 수(ENGINE.md 2절)
 /* 10-E1: 확대 침식 대상 없음(옛 호출 호환). */
 export function scarMore(d) { void d; return []; }
 const keep = (d, list) => {
   if (!list.length) return;
-  const t = d.town;
-  t.news = [...(Array.isArray(t.news) ? t.news : []), ...list].slice(-NEWS_MAX);
+  appendNews(d.town, list);
 };
 /* 마을에서 동료와 이야기한 뒤(광장 · 모닥불) — 오른 단계 · 꾸미기를 바로 알린다 */
 function onTalk(d) { const news = []; syncBond(d, news); syncDeco(d, news); keep(d, news); return news; }
@@ -57,11 +57,7 @@ export function onRaid(d, res) {
 }
 /* 마을을 열 때: 쌓인 알림을 max개까지 꺼낸다(나머지는 다음에) */
 export function townNews(d, max = 8) {
-  const t = d.town;
-  const all = Array.isArray(t.news) ? t.news : [];
-  const out = all.slice(0, max);
-  t.news = all.slice(max);
-  return out;
+  return takeNews(d.town, max);
 }
 export const newsLeft = (d) => (Array.isArray(d.town && d.town.news) ? d.town.news.length : 0);
 /* 알림 하나의 화면 글 */

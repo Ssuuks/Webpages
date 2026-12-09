@@ -47,6 +47,7 @@ function playedSave({ maxL, plays, stars }) {
   const save = defaults();
   save.maxL = maxL; save.cur = maxL; save.plays = plays; save.stars = stars;
   joinByProgress(save);
+  save.acquisitions = []; // historical already-owned fixture; BR5 new ownership tested separately
   syncRaid(save);
   save.seenHeroes = heroesEarned(save.maxL, totalStars(save));
   save.story.seen = SCENES.filter((sc) => sceneReached(save, sc.when)).map((sc) => sc.id);
@@ -265,7 +266,7 @@ test('114: 모바일 성장·원화 실패·잠긴 장식·알림 16개 FIFO', {
       fixture.cycle=ended+1; fixture.endSeen=ended; fixture.nagged=1;
       if(ended===2) fixture.cyc[2]={maxL:61,cur:61,stars:stars(2),best:{},fails:{}};
       fixture.story.seen=SCENES.map(sc=>sc.id);
-      joinByProgress(fixture); syncRaid(fixture);
+      joinByProgress(fixture); fixture.acquisitions = []; syncRaid(fixture);
       fixture.seenHeroes=heroesEarned(fixture.maxL,totalStars(fixture));
       fixture.town.place={hq:['shop_bench'],radio:['shop_flower']};
       fixture.town.buy={shop_bench:1,shop_flower:1};
@@ -296,11 +297,13 @@ test('114: 모바일 성장·원화 실패·잠긴 장식·알림 16개 FIFO', {
         if(name==='camp'){
           await page.locator('#townNews').waitFor({state:'visible'});
           for(let i=0;i<queue.length;i++){
+            await page.waitForFunction(({remaining,text})=>window.__squad.data.town.news.length===remaining&&!document.querySelector('#townNews').hidden&&document.querySelector('#townNewsText').innerText===text,{remaining:16-i,text:newsText(queue[i])});
             assert.equal(await page.locator('#townNewsText').innerText(),newsText(queue[i]));
             assert.equal(await page.evaluate(()=>window.__squad.data.town.news.length),16-i);
             await page.locator('#townNewsClose').tap();
           }
           await page.locator('#townNews').waitFor({state:'hidden'});
+          await page.waitForFunction(()=>window.__squad.data.town.news.length===0);
           assert.equal(await page.evaluate(()=>window.__squad.data.town.news.length),0);
           assert.ok(failed>0,'scene request really failed');
           assert.equal(await page.evaluate(()=>window.__townWorld.sceneReady),false);
@@ -397,4 +400,323 @@ test('10-U6 fixedRaid: actual touch, owned facilities, stationary camera and nat
       }finally{await context.close();}
     });
   }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
+});
+
+
+// BR5/6: keep the real blur/visibility/guide guards, but schedule contention
+// at the settlement lock, not by expecting two foreground fights at once.
+const BR_LOCK='squad.v1:settlement';
+const brWait=(page,fn,arg,timeout=15000)=>page.waitForFunction(fn,arg,{timeout,polling:100});
+const brRaw=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('squad.v1')));
+const brDiag=page=>page.evaluate(async()=>({
+  mode:window.__squad?.mode,phase:window.__squad?.state?.phase,t:window.__squad?.state?.t,
+  tick:window.__squad?.state?.tick,endT:window.__squad?.state?.endT,
+  hidden:document.hidden,focus:document.hasFocus(),guide:!document.querySelector('#guide')?.hidden,
+  guideText:document.querySelector('#guideText')?.textContent,
+  lastRunId:JSON.parse(localStorage.getItem('squad.v1')||'{}').lastRunId,
+  locks:await navigator.locks?.query(),events:window.__brTabEvents?.slice(-12)
+}));
+async function brContext(browser,server,seed){
+  const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  const origin='http://127.0.0.1:'+server.address().port,url=origin+'/squad/';
+  await ctx.addInitScript(d=>{
+    if(localStorage.getItem('squad.v1')===null)localStorage.setItem('squad.v1',JSON.stringify(d));
+    window.__brTabEvents=[];
+    const log=kind=>window.__brTabEvents.push({kind,hidden:document.hidden,focus:document.hasFocus(),mode:window.__squad?.mode,t:window.__squad?.state?.t});
+    for(const event of ['blur','focus'])window.addEventListener(event,()=>{log(event);queueMicrotask(()=>log(event+'-after'));});
+    document.addEventListener('visibilitychange',()=>{log('visibility');queueMicrotask(()=>log('visibility-after'));});
+  },seed);
+  // Same-origin blank page is only a scheduling gate. No product state/lock
+  // implementation is patched and no terminal combat state is injected.
+  await ctx.route(origin+'/__br56_lock',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>BR56 lock gate</title>'}));
+  const holder=await ctx.newPage();await holder.goto(origin+'/__br56_lock');
+  const newGamePage=async()=>{
+    const page=await ctx.newPage();await page.goto(url);
+    await brWait(page,()=>window.__squad?.mode==='title');
+    return page;
+  };
+  return {ctx,holder,newGamePage};
+}
+async function brHold(holder){
+  await holder.evaluate(name=>{
+    window.__brHeld=false;
+    window.__brDone=navigator.locks.request(name,()=>new Promise(release=>{window.__brRelease=release;window.__brHeld=true;}));
+  },BR_LOCK);
+  await brWait(holder,()=>window.__brHeld);
+}
+async function brRelease(holder){
+  await holder.evaluate(async()=>{window.__brRelease();await window.__brDone;window.__brHeld=false;});
+}
+const brPending=holder=>holder.evaluate(async name=>(await navigator.locks.query()).pending.filter(x=>x.name===name).length,BR_LOCK);
+async function brWaitPending(holder,count){
+  await brWait(holder,async ({name,count})=>(await navigator.locks.query()).pending.filter(x=>x.name===name).length===count,{name:BR_LOCK,count});
+}
+async function brDriveWin(page,holder,count,label){
+  await page.bringToFront();
+  await page.evaluate(()=>{window.__squad.auto=true;});
+  const deadline=Date.now()+65000;
+  const samples=[];let lastSample=0;
+  while(Date.now()<deadline){
+    const state=await brDiag(page);
+    if(Date.now()-lastSample>=3000){samples.push(state);lastSample=Date.now();}
+    const pending=await brPending(holder);
+    if(pending===count){
+      assert.equal(state.phase,'won',label+' must reach natural victory before queueing');
+      console.log('BR56 natural settlement queued',JSON.stringify({label,state,pending,samples}));
+      return;
+    }
+    assert.ok(pending<count,label+' unexpected extra settlement request');
+    if(state.mode==='result')throw Error(label+' bypassed held settlement lock');
+    if(state.mode==='pause'){
+      await page.bringToFront();
+      await page.locator('#pResume').click({timeout:5000});
+    }else if(state.mode==='play'&&state.guide){
+      // Real first-time guide pauses the simulation; obey its 250ms guard.
+      await page.waitForTimeout(300);
+      if(await page.locator('#guide').isVisible())await page.locator('#guideOk').click({timeout:5000});
+    }
+    await page.waitForTimeout(100);
+  }
+  console.error('BR56 drive timeout',JSON.stringify({label,samples,final:await brDiag(page),pending:await brPending(holder)}));
+  throw Error(label+' did not reach natural settlement under held lock');
+}
+async function brExpectedCoins(page,L,par){
+  return page.evaluate(async ({L,par})=>{
+    const C=await import('./assets/core.js'),S=await import('./assets/store.js'),V=await import('./assets/village.js');
+    const d=S.load(),s=window.__squad.state,lv=C.prepareLevel(L,1);
+    const stars=C.starsFor(par,s.squad.n,true,lv);
+    const base=C.coinsFor(lv,s,true,stars,10*S.upgLv(d,'coin'))*C.petCoinMul(s)+20*Math.max(0,stars-(d.stars[L]||0));
+    return {stars,delta:base+V.bonusCoins(d,base)};
+  },{L,par});
+}
+async function brJoin(page){
+  await page.bringToFront();
+  const deadline=Date.now()+20000;
+  while(Date.now()<deadline){
+    if(await page.locator('#scrJoin').isVisible())return;
+    if(await page.locator('#scrStory').isVisible())await page.locator('#storySkip').click();
+    else await page.waitForTimeout(100);
+  }
+  throw Error('acquisition modal did not appear: '+JSON.stringify(await brDiag(page)));
+}
+const brReceipt=(page,id)=>page.evaluate(id=>window.__squad.br.acquisitions().find(x=>x.id===id),id);
+const brSavedRun=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('squad.run.v1')||'null'));
+
+test('BR5/6 real L2 same saved run, cross L3 settlement/old receipt ack, offline and UI deferral',{timeout:240000},async t=>{
+  if(!chromium){t.skip('Playwright required in CI');return;}
+  const server=await serve(),browser=await chromium.launch({headless:true});
+  let env,p,q;
+  try{
+    const seed=playedSave({maxL:2,plays:1,stars:{1:3}});
+    seed.upg={start:10,fire:10,coin:0};
+    env=await brContext(browser,server,seed);
+    const {holder,newGamePage}=env;
+    p=await newGamePage();await p.bringToFront();
+    await p.evaluate(()=>{window.__squad.auto=true;window.__squad.startLevel(2,{quick:true});});
+    await brWait(p,()=>window.__squad.mode==='play');
+    await p.locator('#btnPause').click();await brWait(p,()=>window.__squad.mode==='pause');
+    const original=await brSavedRun(p);assert.ok(original?.id);assert.equal(original.L,2);
+    q=await newGamePage();await q.bringToFront();
+    await q.locator('#resumeGo').click();await brWait(q,()=>window.__squad.mode==='pause');
+    assert.equal((await brSavedRun(q)).id,original.id);
+    await brHold(holder);
+    // Instrument the old simultaneous-play assumption before correcting it.
+    await p.bringToFront();await p.locator('#pResume').click();
+    await p.waitForTimeout(350);
+    const foreground=await brDiag(p);
+    await q.bringToFront();await q.locator('#pResume').click();
+    await q.waitForTimeout(750);
+    console.log('BR56 original foreground assumption',JSON.stringify({foreground,p:await brDiag(p),q:await brDiag(q),pending:await brPending(holder)}));
+    // Two actual settlements queue in a known order, each after a foreground
+    // natural victory. Losing focus never forces a fake victory or a save.
+    await brDriveWin(p,holder,1,'L2 first tab');
+    await brDriveWin(q,holder,2,'L2 peer');
+    const before=await brRaw(holder),expected=await brExpectedCoins(p,2,original.par);
+    assert.notEqual(before.lastRunId,original.id);
+    assert.equal(before.maxL,2);assert.equal(before.acquisitions.length,0);
+    assert.equal(before.stats.wins,seed.stats.wins);
+    await brRelease(holder);
+    await Promise.all([p,q].map(page=>brWait(page,()=>window.__squad.mode==='result')));
+    const saved=await brRaw(holder);
+    assert.equal(saved.lastRunId,original.id);assert.equal(saved.maxL,3);
+    assert.equal(saved.stats.wins,before.stats.wins+1);
+    assert.equal(saved.coins,before.coins+expected.delta);
+    assert.equal(saved.stars[2],expected.stars);
+    assert.equal(saved.acquisitions.length,1);assert.equal(saved.acquisitions[0].id,'mungchi');
+    assert.equal(saved.acquisitions[0].runId,original.id);
+    assert.equal(saved.acquisitions[0].acknowledged,false);assert.ok(saved.mates.mungchi);
+    const token=saved.acquisitions[0].token;
+    console.log('BR56 L2 same-run result',JSON.stringify({runId:original.id,before:{coins:before.coins,wins:before.stats.wins},after:{coins:saved.coins,wins:saved.stats.wins,maxL:saved.maxL},expected,token}));
+    // Actual story skip and back gesture while the original run's history is armed.
+    await p.bringToFront();await p.locator('#resMenu').click();await brJoin(p);
+    assert.equal((await brReceipt(p,'mungchi')).token,token);
+    await p.evaluate(()=>history.back());
+    await brWait(p,()=>document.querySelector('#scrJoin').hidden);
+    assert.equal((await brReceipt(p,'mungchi')).token,token);
+    // Replay is read-only; use the actual existing HQ/past-story screen.
+    await p.locator('#btnFacilities').click();
+    await p.locator('#townFacilityList').getByRole('button',{name:/본부/}).first().click();
+    await p.locator('#btnPast').click();
+    const replayBefore=await brRaw(holder);
+    await p.locator('#pastList .past-row').filter({hasText:'뭉치 합류'}).click();
+    await p.locator('#storySkip').click();await brWait(p,()=>document.querySelector('#scrStory').hidden);
+    const replayAfter=await brRaw(holder);
+    assert.deepEqual(replayAfter.acquisitions,replayBefore.acquisitions);
+    assert.deepEqual(replayAfter.story,replayBefore.story);
+    assert.deepEqual(replayAfter.mates,replayBefore.mates);
+    // Existing SW, genuine offline navigation and pending receipt recovery.
+    await p.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;});
+    await p.reload();await brWait(p,()=>!!navigator.serviceWorker.controller);
+    await env.ctx.setOffline(true);await p.reload();
+    await brWait(p,t=>window.__squad?.br.acquisitions().some(x=>x.token===t),token);
+    await brJoin(p);await p.locator('#joinLater').click();
+    await brWait(p,()=>document.querySelector('#scrJoin').hidden);
+    assert.equal((await brReceipt(p,'mungchi')).token,token);
+    assert.equal((await brRaw(holder)).acquisitions[0].acknowledged,false);
+    await env.ctx.setOffline(false);
+    // L3 new ownership and an older L2 receipt ack cross the SAME writer lock.
+    // q stays on its real result screen; no new run/receipt or reward is seeded.
+    await p.bringToFront();
+    await p.evaluate(()=>{window.__squad.auto=true;window.__squad.startLevel(3,{quick:true});});
+    await brWait(p,()=>window.__squad.mode==='play');
+    await p.locator('#btnPause').click();await brWait(p,()=>window.__squad.mode==='pause');
+    const next=await brSavedRun(p);assert.equal(next.L,3);assert.notEqual(next.id,original.id);
+    await brHold(holder);
+    await brDriveWin(p,holder,1,'L3 new acquisition');
+    await q.evaluate(t=>{window.__brAck=window.__squad.br.confirmAcquisition(t);},token);
+    await brWaitPending(holder,2);
+    // A duplicate confirmation queues behind the first without changing deck.
+    await q.evaluate(t=>{window.__brAck2=window.__squad.br.confirmAcquisition(t);},token);
+    await brWaitPending(holder,3);
+    const crossBefore=await brRaw(holder),crossExpected=await brExpectedCoins(p,3,next.par);
+    assert.equal(crossBefore.acquisitions[0].acknowledged,false);
+    await brRelease(holder);
+    await brWait(p,()=>window.__squad.mode==='result');
+    const ack=await q.evaluate(()=>Promise.all([window.__brAck,window.__brAck2]));
+    assert.equal(ack.filter(x=>x.changed).length,1);assert.ok(ack.every(x=>x.ok));
+    const final=await brRaw(holder);
+    assert.equal(final.lastRunId,next.id);assert.equal(final.maxL,4);
+    assert.equal(final.stats.wins,crossBefore.stats.wins+1);
+    assert.equal(final.coins,crossBefore.coins+crossExpected.delta);
+    assert.equal(final.stars[3],crossExpected.stars);
+    assert.equal(final.acquisitions.length,2);
+    assert.equal(final.acquisitions[0].token,token);assert.equal(final.acquisitions[0].acknowledged,true);
+    assert.equal(final.acquisitions[1].id,'fox');assert.equal(final.acquisitions[1].runId,next.id);
+    assert.equal(final.acquisitions[1].acknowledged,false);assert.ok(final.mates.fox);
+    assert.deepEqual(final.deck,crossBefore.deck);
+    console.log('BR56 crossed settlement/ack',JSON.stringify({runId:next.id,ack,expected:crossExpected,receipts:final.acquisitions}));
+  }catch(error){
+    console.error('BR56 tab diagnostic',JSON.stringify(await Promise.all([p,q].filter(Boolean).map(brDiag))));
+    throw error;
+  }finally{
+    if(env)await env.ctx.close();
+    await browser.close();await new Promise(resolve=>server.close(resolve));
+  }
+});
+
+test('BR5/6 actual browser callbacks, guaranteed duplicate FIFO, fresh fallback and separate alarm',{timeout:90000},async t=>{
+  if(!chromium){t.skip('Playwright required in CI');return;}
+  const server=await serve(),browser=await chromium.launch({headless:true});
+  let env,p,q;
+  try{
+    const S=await import('../assets/store.js'),V=await import('../assets/village.js'),B=await import('../assets/brstate.js');
+    let seed=playedSave({maxL:61,plays:60,stars:Object.fromEntries(Array.from({length:60},(_,i)=>[i+1,3]))});
+    seed.cyc={2:{maxL:32,cur:32,stars:{},best:{},fails:{}}};seed.cycle=2;seed.endSeen=1;
+    seed.raid={...seed.raid,c:2,done:Object.fromEntries([5,10,15,20,25,30].map(L=>[L,'direct']))};
+    seed.quest={1:1};seed=S.normalize(seed);
+    seed.story.seen=SCENES.filter(sc=>sceneReached(seed,sc.when)).map(sc=>sc.id);
+    V.onBoot(seed);V.townNews(seed,16);B.appendNews(seed.town,[{k:'quest',L:1},{k:'quest',L:1}]);
+    env=await brContext(browser,server,seed);
+    const {holder,newGamePage}=env;
+    p=await newGamePage();q=await newGamePage();await p.bringToFront();
+    const read=page=>page.evaluate(()=>window.__squad.br.news());
+    const first=await read(p);assert.ok(first);assert.equal(first.destination,'quests');assert.equal(first.targetId,1);
+    const before=await brRaw(holder);
+    assert.equal(before.town.news.length,2);assert.deepEqual(before.town.news[0],before.town.news[1]);
+    const bad=await p.evaluate(async token=>{
+      const br=window.__squad.br,seen=[];
+      const f=await br.moveNews(token,d=>{seen.push(d);return false;});
+      const e=await br.moveNews(token,d=>{seen.push(d);throw Error('intentional test opener failure');});
+      return {f,e,seen};
+    },first.token);
+    assert.equal(bad.seen.length,2);assert.ok(!bad.f.ok&&!bad.e.ok);
+    assert.equal((await read(p)).token,first.token);
+    assert.deepEqual((await brRaw(holder)).town.news,before.town.news);
+    // Test-only external state transition, NOT a reward or a result injection.
+    // The queued click must re-resolve against a valid, persisted L30 alarm.
+    // A fabricated quests scar would be removed by store.fixFort().
+    const normalizedState=page=>page.evaluate(async()=>{
+      const S=await import('./assets/store.js'),G=await import('./assets/guard.js');
+      const d=S.load(),town=document.querySelector('#scrTown'),guard=document.querySelector('#scrGuard');
+      return {raid:d.raid,fort:d.fort,cycle:d.cycle,due:G.raidDue(d),guardOn:G.guardOn(d),
+        news:window.__squad?.br.news(),alarm:window.__squad?.br.alarm(),
+        screen:{mode:window.__squad?.mode,townHidden:town?.hidden,townInert:town?.inert,guardHidden:guard?.hidden}};
+    });
+    await brHold(holder);
+    await p.evaluate(token=>{
+      window.__brMove=window.__squad.br.moveNews(token,d=>{
+        window.__brMoved=d;
+        return d.destination==='town'&&!document.querySelector('#scrTown').hidden&&!document.querySelector('#scrTown').inert;
+      });
+    },first.token);
+    await brWaitPending(holder,1);
+    let activated;
+    try{
+      await holder.evaluate(()=>{
+        const d=JSON.parse(localStorage.getItem('squad.v1'));
+        if(d.raid.c!==2||d.raid.done[30]!=='direct')throw Error('expected resolved cycle 2 L30 alarm');
+        delete d.raid.done[30];
+        localStorage.setItem('squad.v1',JSON.stringify(d));
+      });
+      activated=await normalizedState(p);
+      assert.deepEqual(activated.due,{c:2,k:6,L:30},JSON.stringify(activated));
+      assert.equal(activated.guardOn,true,JSON.stringify(activated));
+    }finally{
+      await brRelease(holder);
+    }
+    const moved=await p.evaluate(async()=>({result:await window.__brMove,desc:window.__brMoved}));
+    console.log('BR56 fresh alarm fallback',JSON.stringify({first,activated,moved,normalized:await normalizedState(p)}));
+    assert.equal(moved.result.changed,true);
+    assert.equal(moved.desc.destination,'town');
+    assert.equal(moved.desc.reason,'alarm');
+    const second=await read(p);assert.ok(second);assert.notEqual(second.token,first.token);
+    assert.equal((await p.evaluate(t=>window.__squad.br.confirmNews(t),first.token)).ok,false);
+    assert.equal((await read(p)).token,second.token);
+    // The same active alarm does not consume the other FIFO item. Actual
+    // existing barracks opener (not an invented CTA or a simulated battle).
+    await brWait(p,()=>!!window.__squad.br.alarm());
+    const alarm=await p.evaluate(()=>window.__squad.br.alarm());assert.equal(alarm.destination,'guard');
+    assert.equal(alarm.token,'alarm:2:6');
+    const alarmMove=await p.evaluate(t=>window.__squad.br.moveAlarm(t,d=>{
+      if(d.destination!=='guard')return false;
+      document.querySelector('#btnTownGuard').click();
+      return window.__squad.mode==='guard'&&!document.querySelector('#scrGuard').hidden;
+    }),alarm.token);
+    assert.equal(alarmMove.ok,true);assert.equal((await read(p)).token,second.token);
+    await holder.evaluate(()=>{const d=JSON.parse(localStorage.getItem('squad.v1'));d.raid.done[30]='direct';localStorage.setItem('squad.v1',JSON.stringify(d));});
+    const stale=await p.evaluate(async t=>{
+      let called=false;const result=await window.__squad.br.moveAlarm(t,()=>{called=true;return true;});return {result,called};
+    },alarm.token);
+    assert.equal(stale.result.ok,false);assert.equal(stale.called,false);assert.equal((await read(p)).token,second.token);
+    const confirms=await Promise.all([p,q].map(page=>page.evaluate(t=>window.__squad.br.confirmNews(t),second.token)));
+    assert.equal(confirms.filter(x=>x.changed).length,1);
+    const final=await brRaw(holder);
+    assert.deepEqual(final.town.news,[]);
+    for(const key of ['coins','parts','mates','deck','bond','quest','lab','acquisitions'])assert.deepEqual(final[key],before[key],key+' changed on news ack');
+    console.log('BR56 exact FIFO/route result',JSON.stringify({first,second,bad,moved,alarm,alarmMove,stale,confirms}));
+  }catch(error){
+    console.error('BR56 news diagnostic',JSON.stringify(await Promise.all([p,q].filter(Boolean).map(async page=>{
+      try{return {tab:await brDiag(page),normalized:await page.evaluate(async()=>{
+        const S=await import('./assets/store.js'),G=await import('./assets/guard.js'),d=S.load();
+        return {raid:d.raid,fort:d.fort,cycle:d.cycle,due:G.raidDue(d),guardOn:G.guardOn(d),
+          moved:window.__brMoved,news:window.__squad?.br.news(),alarm:window.__squad?.br.alarm(),
+          townHidden:document.querySelector('#scrTown')?.hidden,townInert:document.querySelector('#scrTown')?.inert,
+          guardHidden:document.querySelector('#scrGuard')?.hidden};
+      })};}catch(e){return {diagnosticError:String(e)};}
+    }))));
+    throw error;
+  }finally{
+    if(env)await env.ctx.close();
+    await browser.close();await new Promise(resolve=>server.close(resolve));
+  }
 });

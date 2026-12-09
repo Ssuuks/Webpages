@@ -5,6 +5,7 @@ import { MATES, MATE_IDS, HEROES, PETS, STAR_MAX, STAR_SIG, STAR_TRAIT, starPetL
 import { heroLvOf, totalStars, placedN, endedCycles } from './store.js';
 
 import { partsEvent } from './playlog.js';
+import { recordAcquisition } from './brstate.js';
 
 /* 현재 캠페인 보상 계약(B11). 측정을 위한 추출이며 지급 조건/수치 변경 없음. */
 export const campaignParts = ({ paid, won, cycle, L, prevStars }) =>
@@ -41,9 +42,9 @@ export function stepUp(d, id) {
 }
 
 /* 신호 받기: 합류하지 않은 동료면 1성으로 둔다(호출은 1회차 엔딩부터라 보통은 모두 합류했다). first = 그 동료의 신호를 처음 받았다(한 줄 대사 — d.tips) */
-export function addSig(d, id, n) {
+export function addSig(d, id, n, source = 'signal') {
   if (!MATES[id] || !(n > 0)) return { first: false };
-  if (!d.mates[id]) d.mates[id] = { lv: 1, star: 1, sig: 0, res: 0 };
+  if (!d.mates[id]) { d.mates[id] = { lv: 1, star: 1, sig: 0, res: 0 }; recordAcquisition(d, id, source); }
   d.mates[id].sig += n;
   const k = 'sig_' + id, first = !d.tips[k];
   if (first) d.tips[k] = 1;
@@ -57,7 +58,7 @@ export function callOnce(d, rnd = Math.random) {
   d.parts -= CALL.parts;
   partsEvent(d, 'call', -CALL.parts);
   const id = MATE_IDS[Math.min(MATE_IDS.length - 1, Math.floor(rnd() * MATE_IDS.length))];
-  const { first } = addSig(d, id, CALL.sig);
+  const { first } = addSig(d, id, CALL.sig, 'call');
   d.call.pity = (d.call.pity | 0) + 1;
   let pick = 0;
   if (d.call.pity >= pityOf(d)) { d.call.pity = 0; pick = CALL.pick; d.call.pick = (d.call.pick | 0) + pick; }
@@ -81,7 +82,7 @@ export function givePick(d, id, n = d.call.pick) {
   const k = Math.min(d.call.pick | 0, Math.max(0, n | 0));
   if (!k || !MATES[id]) return null;
   d.call.pick -= k;
-  return { n: k, ...addSig(d, id, k) };
+  return { n: k, ...addSig(d, id, k, 'pick') };
 }
 /* 호출 확률(화면에 적는다) — 아홉 가운데 하나 */
 export const callOdds = () => 1 / MATE_IDS.length;
@@ -159,7 +160,7 @@ export const lapPick = (prevBest, bosses) => CALL.pick * Math.max(0, Math.floor(
 /* 보스 b 하나의 몫을 저장에 넣는다(판 도중 — 이어하기로 두 번 받지 않게 부르는 쪽이 바로 저장한다). 돌려주는 것: { sig: { id: n }, pick, first: [id] } */
 export function grantBoss(d, deck, b, prevBest) {
   const sig = bossSig(deck, b), first = [];
-  for (const [id, n] of Object.entries(sig)) if (addSig(d, id, n).first) first.push(id);
+  for (const [id, n] of Object.entries(sig)) if (addSig(d, id, n, 'boss').first) first.push(id);
   const pick = b % KING_EVERY === 0 && b > prevBest ? CALL.pick : 0;
   if (pick) d.call.pick = (d.call.pick | 0) + pick;
   return { sig, pick, first };
@@ -172,8 +173,8 @@ export function sigLine(d, id, n) {
   return `${MATES[id].name} +${n}${goal}`;
 }
 /* 진행으로 합류한 동료를 Lv1 · 1성으로(판이 끝난 뒤 — store.normalize도 같은 일을 한다) */
-export function joinByProgress(d) {
+export function joinByProgress(d, origin = {}) {
   const out = [];
-  for (const id of matesEarned(d.maxL, totalStars(d))) if (!d.mates[id]) { d.mates[id] = { lv: 1, star: 1, sig: 0, res: 0 }; out.push(id); }
+  for (const id of matesEarned(d.maxL, totalStars(d))) if (!d.mates[id]) { d.mates[id] = { lv: 1, star: 1, sig: 0, res: 0 }; recordAcquisition(d, id, 'progress', origin); out.push(id); }
   return out;
 }
