@@ -136,6 +136,332 @@
       "quality_status": "CANDIDATE_HOLD",
       "review": "독립 단일 장면. 장교모·스카프·확성기·단발 일치, 긴장 표정 및 어두운 입구, 따뜻한 등불. 눈가의 습기와 땀은 원고의 공포 연출 후보. 가로 CG 세로 화면 배치 및 실제 장면 표시 미검증. 제품 적용 없음.",
       "product_applied": false
+    },
+    {
+      "id": "br_a1_mungchi_bond_01_v01",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-01-v01.webp",
+      "reuse": false,
+      "purpose": "빵을 한 입 권하는 장난스러운 인연1 CG",
+      "related_scenes": [
+        "br_mungchi_bond_01"
+      ],
+      "scene_id": "br_mungchi_bond_01",
+      "candidate_scene_condition": "joined(mungchi) AND syncBond next=1 AND p>=0 AND maxL>2",
+      "requiredSeen": [],
+      "visibility": "제작자 전용; 플레이어 미노출. 승인된 장면 조건 및 기존 공개 순서 보존.",
+      "appearance_reference": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-03-v01.webp",
+        "ref": "ee87f4b6abeb0b126d451ca879571b319b3bfef8",
+        "blob_sha": "3d01ed978b6a5d4366222c7e3e862fbf0ffcc8b9"
+      },
+      "source_generation": {
+        "file_id": "file_00000000ea7481f5bd87375e72e459ac",
+        "gen_id": "74039995-d74a-4615-8518-4d37a4cff6b1",
+        "selection": "기존 독립 생성 원본; 신규 생성/품질 보정/크롭 없음"
+      },
+      "original": {
+        "name": "mungchi-bond-01-v01.png",
+        "drive_id": "1Hc_PQSHsKIRRtJ2hhmgoK9ipc_Ow-E2s",
+        "path": "Drive/mungchi/mungchi-bond-01-v01.png",
+        "url": "https://drive.google.com/file/d/1Hc_PQSHsKIRRtJ2hhmgoK9ipc_Ow-E2s/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2453944,
+        "sha256": "a391c13198e9a2f8e7375990ae41be905e28a8d0ee7b86b645761065d038b659",
+        "verified": "Drive metadata SHA256/size와 로컬 PNG 일치"
+      },
+      "conversion": {
+        "name": "mungchi-bond-01-v01.webp",
+        "drive_id": "1YPGRwWe0B6JCcPIxh8WC4KiZjSYFwKFG",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-01-v01.webp",
+        "url": "https://drive.google.com/file/d/1YPGRwWe0B6JCcPIxh8WC4KiZjSYFwKFG/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 264592,
+        "sha256": "d35146bf8bddd0dd60618460ece14d3b02915761683ad417b945d1069818d695",
+        "blob_sha": "4881e227d0690f3a9e00668e4a13bfebdb4f5566",
+        "mode": "RGB WebP Q88; 원본 크기 유지",
+        "verified": "Drive SHA256/size 및 Git create_blob SHA가 로컬 파일과 일치; 로컬 재디코딩 PASS"
+      },
+      "quality_status": "CANDIDATE_HOLD",
+      "review": "단독 인물, 빵·장난스러운 미소. 양손에 빵, 오후 조명(원고 저녁)의 세부 차이 기록.",
+      "product_applied": false
+    },
+    {
+      "id": "br_a1_mungchi_bond_02_v01",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-02-v01.webp",
+      "reuse": false,
+      "purpose": "훈련 후 물을 마시며 땀을 닦는 인연2 CG",
+      "related_scenes": [
+        "br_mungchi_bond_02"
+      ],
+      "scene_id": "br_mungchi_bond_02",
+      "candidate_scene_condition": "joined(mungchi) AND syncBond next=2 AND p>=10 AND maxL>2",
+      "requiredSeen": [],
+      "visibility": "제작자 전용; 플레이어 미노출. 승인된 장면 조건 및 기존 공개 순서 보존.",
+      "appearance_reference": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-03-v01.webp",
+        "ref": "ee87f4b6abeb0b126d451ca879571b319b3bfef8",
+        "blob_sha": "3d01ed978b6a5d4366222c7e3e862fbf0ffcc8b9"
+      },
+      "source_generation": {
+        "file_id": "file_00000000042c821194e87706c8efd629",
+        "gen_id": "8811fbd8-927f-4ff3-8b47-64e715eb6c4d",
+        "selection": "기존 독립 생성 원본; 신규 생성/품질 보정/크롭 없음"
+      },
+      "original": {
+        "name": "mungchi-bond-02-v01.png",
+        "drive_id": "1JfnkHBbVYz9uCv7uf1jFc9ZESWU6-4BX",
+        "path": "Drive/mungchi/mungchi-bond-02-v01.png",
+        "url": "https://drive.google.com/file/d/1JfnkHBbVYz9uCv7uf1jFc9ZESWU6-4BX/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2381762,
+        "sha256": "2f1d09e152332f887f60a3c56e5add4ac3881045955788129e6475d98a207f39",
+        "verified": "Drive metadata SHA256/size와 로컬 PNG 일치"
+      },
+      "conversion": {
+        "name": "mungchi-bond-02-v01.webp",
+        "drive_id": "1_McgCytIClZ9LHzk7Bm3RB6XZd8kmmEp",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-02-v01.webp",
+        "url": "https://drive.google.com/file/d/1_McgCytIClZ9LHzk7Bm3RB6XZd8kmmEp/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 230616,
+        "sha256": "3f382ed560669d4ea7c996cf99962425f193d71a4f67d5d868162444d080c428",
+        "blob_sha": "2106b4ac88c0571da301901dd1d739186813676d",
+        "mode": "RGB WebP Q88; 원본 크기 유지",
+        "verified": "Drive SHA256/size 및 Git create_blob SHA가 로컬 파일과 일치; 로컬 재디코딩 PASS"
+      },
+      "quality_status": "CANDIDATE_HOLD",
+      "review": "단독 인물, 피로·물·걷은 소매. 원고는 물을 받기 전 망설임이 핵심이므로 해당 대사와 동시에 표시하지 않고 휴식 연출 후보로 인계.",
+      "product_applied": false
+    },
+    {
+      "id": "br_a1_mungchi_bond_04_v01",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-04-v01.webp",
+      "reuse": false,
+      "purpose": "모자를 무릎에 놓고 슬픔과 죄책감을 드러내는 인연4 CG",
+      "related_scenes": [
+        "br_mungchi_bond_04"
+      ],
+      "scene_id": "br_mungchi_bond_04",
+      "candidate_scene_condition": "joined(mungchi) AND syncBond next=4 AND p>=60 AND maxL>2 AND seen(confession)",
+      "requiredSeen": [
+        "confession"
+      ],
+      "visibility": "제작자 전용; 플레이어 미노출. 승인된 장면 조건 및 기존 공개 순서 보존.",
+      "appearance_reference": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-03-v01.webp",
+        "ref": "ee87f4b6abeb0b126d451ca879571b319b3bfef8",
+        "blob_sha": "3d01ed978b6a5d4366222c7e3e862fbf0ffcc8b9"
+      },
+      "source_generation": {
+        "file_id": "file_000000002f188206a224b803ae4f7a8b",
+        "gen_id": "3785e2cd-a41a-4c13-82a2-f4daa4dd0178",
+        "selection": "기존 독립 생성 원본; 신규 생성/품질 보정/크롭 없음"
+      },
+      "original": {
+        "name": "mungchi-bond-04-v01.png",
+        "drive_id": "1KbOB101n5cW8R5SssuJwTlJaxelIdxRY",
+        "path": "Drive/mungchi/mungchi-bond-04-v01.png",
+        "url": "https://drive.google.com/file/d/1KbOB101n5cW8R5SssuJwTlJaxelIdxRY/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2175093,
+        "sha256": "545f47baf7ce700ec2b193a76a61ea894d7b105a9a86ec15dad50d9a08456dbf",
+        "verified": "Drive metadata SHA256/size와 로컬 PNG 일치"
+      },
+      "conversion": {
+        "name": "mungchi-bond-04-v01.webp",
+        "drive_id": "1z9T0W8cmNwDVee1PK_05aSVC_Gj2UNS1",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-04-v01.webp",
+        "url": "https://drive.google.com/file/d/1z9T0W8cmNwDVee1PK_05aSVC_Gj2UNS1/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 202796,
+        "sha256": "aaaa8444733c09e66e4ef44f8b3f937c1afc1f9177cea3713bca898c1eef1b3e",
+        "blob_sha": "fa7e4394095678e8dcc3b62698adcf4c675486b6",
+        "mode": "RGB WebP Q88; 원본 크기 유지",
+        "verified": "Drive SHA256/size 및 Git create_blob SHA가 로컬 파일과 일치; 로컬 재디코딩 PASS"
+      },
+      "quality_status": "CANDIDATE_HOLD",
+      "review": "단독 인물, 고개·모자·눈물·등불. 하루/지휘관 외형 없음. confession 이후 전용, ending2 후 최초 공개 시 원고 회상형 compact 유지.",
+      "product_applied": false
+    },
+    {
+      "id": "br_a1_mungchi_bond_05_v01",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-05-v01.webp",
+      "reuse": false,
+      "purpose": "아침 벤치에서 확성기를 내려놓고 담담하게 미소 짓는 인연5 CG",
+      "related_scenes": [
+        "br_mungchi_bond_05"
+      ],
+      "scene_id": "br_mungchi_bond_05",
+      "candidate_scene_condition": "joined(mungchi) AND syncBond next=5 AND p>=100 AND maxL>2 AND seen(confession)",
+      "requiredSeen": [
+        "confession"
+      ],
+      "visibility": "제작자 전용; 플레이어 미노출. 승인된 장면 조건 및 기존 공개 순서 보존.",
+      "appearance_reference": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-03-v01.webp",
+        "ref": "ee87f4b6abeb0b126d451ca879571b319b3bfef8",
+        "blob_sha": "3d01ed978b6a5d4366222c7e3e862fbf0ffcc8b9"
+      },
+      "source_generation": {
+        "file_id": "file_00000000c9288209a4651aee80870a2c",
+        "gen_id": "693a1b5e-eeee-404a-b010-eda240c44c95",
+        "selection": "기존 독립 생성 원본; 신규 생성/품질 보정/크롭 없음"
+      },
+      "original": {
+        "name": "mungchi-bond-05-v01.png",
+        "drive_id": "1hidme-cs4V3zVsFV5iOIsExyA_-YcelS",
+        "path": "Drive/mungchi/mungchi-bond-05-v01.png",
+        "url": "https://drive.google.com/file/d/1hidme-cs4V3zVsFV5iOIsExyA_-YcelS/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2393879,
+        "sha256": "67dcd5953095180100824c6318dd89137117baef6af7eab50b728d175b154b7c",
+        "verified": "Drive metadata SHA256/size와 로컬 PNG 일치"
+      },
+      "conversion": {
+        "name": "mungchi-bond-05-v01.webp",
+        "drive_id": "1xt8Q2YGH8nNSvUaIUGunyRzuKY16FHGW",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-05-v01.webp",
+        "url": "https://drive.google.com/file/d/1xt8Q2YGH8nNSvUaIUGunyRzuKY16FHGW/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 253802,
+        "sha256": "a8aa6739293cc27b7077c51aa9d59ebe312ebc4adec6b56485dcf3c7bf8a1525",
+        "blob_sha": "07770ff5883a74c806b853f20e93fc2017f66e30",
+        "mode": "RGB WebP Q88; 원본 크기 유지",
+        "verified": "Drive SHA256/size 및 Git create_blob SHA가 로컬 파일과 일치; 로컬 재디코딩 PASS"
+      },
+      "quality_status": "CANDIDATE_HOLD",
+      "review": "단독 인물, 확성기·담담한 미소. 하루/지휘관 외형 없음. confession 이후 전용; ending2 자체 재현 또는 선공개 금지.",
+      "product_applied": false
+    },
+    {
+      "id": "br_a1_mungchi_command_cg_v01",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-command-cg-v01.webp",
+      "reuse": false,
+      "purpose": "위급 상황에서 웃음 없이 확성기를 들고 지휘하는 CG",
+      "related_scenes": [
+        "br_mungchi_skill"
+      ],
+      "scene_id": "br_mungchi_skill",
+      "candidate_scene_condition": "joined(mungchi) AND 실제 대장=mungchi; 기술 소개 또는 판 밖 컷인, 전투 캔버스 글 금지",
+      "requiredSeen": [],
+      "visibility": "제작자 전용; 플레이어 미노출. 승인된 장면 조건 및 기존 공개 순서 보존.",
+      "appearance_reference": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-03-v01.webp",
+        "ref": "ee87f4b6abeb0b126d451ca879571b319b3bfef8",
+        "blob_sha": "3d01ed978b6a5d4366222c7e3e862fbf0ffcc8b9"
+      },
+      "source_generation": {
+        "file_id": "file_0000000001a4821195097ebbd916a6e1",
+        "gen_id": "7133a4f8-c574-4920-ae1f-f3390c8691c3",
+        "selection": "기존 독립 생성 원본; 신규 생성/품질 보정/크롭 없음"
+      },
+      "original": {
+        "name": "mungchi-command-cg-v01.png",
+        "drive_id": "1UeQNTadUM-TP-UOjuWbXmbPEnHpA9X1G",
+        "path": "Drive/mungchi/mungchi-command-cg-v01.png",
+        "url": "https://drive.google.com/file/d/1UeQNTadUM-TP-UOjuWbXmbPEnHpA9X1G/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2244898,
+        "sha256": "4cab1a13bda73b2ff44d7053e6ffb8bd9efba9838f97ce4aeb3af567ee8e278f",
+        "verified": "Drive metadata SHA256/size와 로컬 PNG 일치"
+      },
+      "conversion": {
+        "name": "mungchi-command-cg-v01.webp",
+        "drive_id": "15nj2CWUJx-8FW9nnPNDOAHBbL5lCij4Z",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-command-cg-v01.webp",
+        "url": "https://drive.google.com/file/d/15nj2CWUJx-8FW9nnPNDOAHBbL5lCij4Z/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 213534,
+        "sha256": "f56e39abc13994bc9cf66b0b0e4dc624f3b394371b1ea91a104f33f7b7516c92",
+        "blob_sha": "593c86922704400da52da6dad42b1e41f6fec165",
+        "mode": "RGB WebP Q88; 원본 크기 유지",
+        "verified": "Drive SHA256/size 및 Git create_blob SHA가 로컬 파일과 일치; 로컬 재디코딩 PASS"
+      },
+      "quality_status": "CANDIDATE_HOLD",
+      "review": "단독 인물, 단호한 표정·정식 장교복·지휘 자세. 상반신 가로 CG이며 전신 대체 아님. 배경 화재는 특정 정본 사건 단정 금지.",
+      "product_applied": false
+    },
+    {
+      "id": "br_a1_mungchi_breakfast_v01",
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-breakfast-v01.webp",
+      "reuse": false,
+      "purpose": "아침 식사 준비, 빵 바구니를 들고 환하게 웃는 일상 CG",
+      "related_scenes": [],
+      "scene_id": null,
+      "candidate_scene_condition": "미배정: 제작자 전용. 총괄 장면 매핑 승인 전 플레이어 공개 금지.",
+      "requiredSeen": [],
+      "visibility": "제작자 전용; 플레이어 미노출. 승인된 장면 조건 및 기존 공개 순서 보존.",
+      "appearance_reference": {
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-03-v01.webp",
+        "ref": "ee87f4b6abeb0b126d451ca879571b319b3bfef8",
+        "blob_sha": "3d01ed978b6a5d4366222c7e3e862fbf0ffcc8b9"
+      },
+      "source_generation": {
+        "file_id": "file_00000000c6348209b5eb51daba888f1f",
+        "gen_id": "40c0e74a-04f0-4be4-9c49-25d30fe8d414",
+        "selection": "기존 독립 생성 원본; 신규 생성/품질 보정/크롭 없음"
+      },
+      "original": {
+        "name": "mungchi-breakfast-v01.png",
+        "drive_id": "1kw7GR-6wlowGGuoU-cHhdtbANkWjprKx",
+        "path": "Drive/mungchi/mungchi-breakfast-v01.png",
+        "url": "https://drive.google.com/file/d/1kw7GR-6wlowGGuoU-cHhdtbANkWjprKx/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 2495407,
+        "sha256": "6c9acb61ba2408944d9a1bbe92fd1edde8ef6dad263896d5aa4615114ecd06a8",
+        "verified": "Drive metadata SHA256/size와 로컬 PNG 일치"
+      },
+      "conversion": {
+        "name": "mungchi-breakfast-v01.webp",
+        "drive_id": "1nouUaypIVCpR70DVqcDLhfdttnpUQF2u",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-breakfast-v01.webp",
+        "url": "https://drive.google.com/file/d/1nouUaypIVCpR70DVqcDLhfdttnpUQF2u/view",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bytes": 278642,
+        "sha256": "19a558d67ca7c01df34c4f406647ef925bd2fb28bfe18158acc29ad9450297c3",
+        "blob_sha": "a3c3d396dc01ae391c6fc09439a5392c5b711674",
+        "mode": "RGB WebP Q88; 원본 크기 유지",
+        "verified": "Drive SHA256/size 및 Git create_blob SHA가 로컬 파일과 일치; 로컬 재디코딩 PASS"
+      },
+      "quality_status": "CANDIDATE_HOLD",
+      "review": "단독 인물, 일상복·빵 바구니. 최초 정상 독립본 채택, 이후 유사 재시도 4장 제외. 승인 장면 ID 미배정, 새 서사나 공개 hook 생성 금지.",
+      "product_applied": false
     }
   ],
   "reused_assets": [
@@ -268,34 +594,47 @@
       "id": "br_mungchi_bond_01",
       "condition": "joined(mungchi) AND syncBond next=1 AND p>=0 AND maxL>2",
       "need": "빵을 먹다 한 입 권하는 장난스러운 일상 CG",
-      "status": "MISSING"
+      "status": "DELIVERED_CANDIDATE",
+      "asset_id": "br_a1_mungchi_bond_01_v01",
+      "delivery_path": "squad/art-concepts/br-character/mungchi/mungchi-bond-01-v01.webp",
+      "note": "파일 납품 완료; 장면 매핑/독립/런타임 검수 전. 기존 condition 보존."
     },
     {
       "id": "br_mungchi_bond_02",
       "condition": "joined(mungchi) AND syncBond next=2 AND p>=10 AND maxL>2",
       "need": "피로 표정/행동 원화 및 물, 지문 우선",
-      "status": "MISSING"
+      "status": "DELIVERED_CANDIDATE",
+      "asset_id": "br_a1_mungchi_bond_02_v01",
+      "delivery_path": "squad/art-concepts/br-character/mungchi/mungchi-bond-02-v01.webp",
+      "note": "파일 납품 완료; 장면 매핑/독립/런타임 검수 전. 기존 condition 보존."
     },
     {
       "id": "br_mungchi_bond_04",
       "condition": "joined(mungchi) AND syncBond next=4 AND p>=60 AND maxL>2 AND seen(confession)",
       "need": "모자를 무릎에 놓고 고개를 숙인 개인 CG",
-      "status": "MISSING"
+      "status": "DELIVERED_CANDIDATE",
+      "asset_id": "br_a1_mungchi_bond_04_v01",
+      "delivery_path": "squad/art-concepts/br-character/mungchi/mungchi-bond-04-v01.webp",
+      "note": "파일 납품 완료; 장면 매핑/독립/런타임 검수 전. 기존 condition 보존."
     },
     {
       "id": "br_mungchi_bond_05",
       "condition": "joined(mungchi) AND syncBond next=5 AND p>=100 AND maxL>2 AND seen(confession)",
       "need": "확성기를 내려놓고 지휘관을 향한 담담한 생환 약속; 기존 rest는 연출 참고",
-      "status": "MISSING"
+      "status": "DELIVERED_CANDIDATE",
+      "asset_id": "br_a1_mungchi_bond_05_v01",
+      "delivery_path": "squad/art-concepts/br-character/mungchi/mungchi-bond-05-v01.webp",
+      "note": "파일 납품 완료; 장면 매핑/독립/런타임 검수 전. 기존 condition 보존."
     }
   ],
   "other_gaps": [
-    "웃음 없는 단호한 위험 지휘 전신",
-    "일상 별도 복장",
+    "웃음 없는 단호한 위험 지휘 전신: 가로 CG 납품 완료, 전신 별도 결손 유지",
+    "일상 별도 복장: 가로 CG 내 표현 확보; 독립 전신 시트 미제작",
     "장난/집중/단호/피로·불안/담담한 미소 표정의 개별 변형",
     "확성기·모자·빵·물 개별 소품",
     "투명 배경 제품 적합성 확인",
-    "기존 제품 초상/마을 SD 개별 crop 및 실제 런타임 전투 스프라이트 표시 검수"
+    "기존 제품 초상/마을 SD 개별 crop 및 실제 런타임 전투 스프라이트 표시 검수",
+    "작전 지도 검토 및 저녁 순찰: 독립 성공 원본 없음(MISSING), 통합 시트 사용 금지, 재생성 없음."
   ],
   "rejected_generations": [
     {
@@ -313,6 +652,46 @@
     {
       "gen_id": "447c534b-fa5a-41a5-a05d-f994860ce448",
       "reason": "개별 base-v02 재입력 후에도 인연1 단독 장면 대신 통합 시트; 지휘관 외형 노출 및 하의 변경 후보 포함; 납품 제외. 반복 중단, 장면별 새 세션 권고"
+    },
+    {
+      "gen_id": "f0e2cd01-58d3-4e53-b7d2-59ca17e85e7a",
+      "reason": "아침 벤치/지휘/훈련 통합 시트; 납품 제외"
+    },
+    {
+      "gen_id": "d637cb1b-8c4f-4752-b58f-bced4fd8de20",
+      "reason": "아침 벤치/지휘/훈련 통합 시트 재시도; 납품 제외"
+    },
+    {
+      "gen_id": "c035d685-0459-4d55-a4e5-ba19f55d332d",
+      "reason": "식사/작전/순찰 통합 시트; 납품 제외"
+    },
+    {
+      "gen_id": "32a4c8c5-981b-4051-bb9d-70c883d77b36",
+      "reason": "식사/작전/순찰 통합 시트; 납품 제외"
+    },
+    {
+      "gen_id": "5bb30b6d-b94a-4aa7-bcb6-e7650dbde6b2",
+      "reason": "작전 요청에서 통합 시트 오생성; 납품 제외"
+    },
+    {
+      "gen_id": "b9bce556-ed20-47b3-bbd0-285edbaa7481",
+      "reason": "작전 요청에서 통합 시트 오생성; 납품 제외"
+    },
+    {
+      "gen_id": "cfcad859-b5e0-4d96-8f83-54da942e9ac5",
+      "reason": "작전 요청에서 식사 중복 생성; 납품 제외"
+    },
+    {
+      "gen_id": "6e855177-feb9-4e6f-828c-8cabd8bbabd8",
+      "reason": "작전 요청에서 식사 중복 생성; 납품 제외"
+    },
+    {
+      "gen_id": "33cc558e-42a7-48cb-8a76-ef099195ce8f",
+      "reason": "작전 요청에서 식사 중복 생성; 납품 제외"
+    },
+    {
+      "gen_id": "982898b3-3370-407b-9e97-f28867632c68",
+      "reason": "작전 요청에서 식사 중복 생성; 납품 제외"
     }
   ],
   "guards": [
@@ -324,13 +703,42 @@
     "제품 런타임, 엔진, 저장, SW, 버전, 기존 전투 그래픽, PLAN, 공통 manifest 불변"
   ],
   "validation": {
-    "new_files": 2,
-    "originals_verified": 2,
-    "converted_drive_verified": 2,
-    "github_blob_verified": 2,
-    "visual_review": "대표 전신 및 인연3 단독 후보 확인; 인연1 실패 2회 제외; 제품/독립 승인 전",
+    "new_files": 8,
+    "originals_verified": 8,
+    "converted_drive_verified": 8,
+    "github_blob_verified": 8,
+    "visual_review": "기존 대표 전신/인연3 및 새 독립 6장 시각 확인; 중복/통합/오생성 제외. 인연1~5 CG 파일 확보; 작전/순찰 누락. 제품 및 독립 승인 전",
     "product_tests": "NOT_RUN (비제품 에셋)",
     "independent_review": "HOLD",
     "product_applied": false
+  },
+  "delivery_2026_12_09": {
+    "scope": "기존 생성물 수합만",
+    "source_head": "ee87f4b6abeb0b126d451ca879571b319b3bfef8",
+    "added_assets": 6,
+    "reused_existing_assets": [
+      "br_a1_mungchi_hero_v01",
+      "br_a1_mungchi_bond_03_v01"
+    ],
+    "missing": [
+      {
+        "scene": "작전 지도 검토",
+        "scene_id": null,
+        "status": "MISSING",
+        "reason": "독립 성공본 없음; 통합/다른 장면만 생성됨"
+      },
+      {
+        "scene": "저녁 순찰",
+        "scene_id": null,
+        "status": "MISSING",
+        "reason": "독립 생성 미실행; 통합 시트만 존재"
+      }
+    ],
+    "excluded": {
+      "integrated_sheets": 6,
+      "duplicate_or_wrong_scene": 4,
+      "reference_input": 1
+    },
+    "notes": "선별 6장 원본 PNG와 WebP는 Drive 보관; WebP 6장 Git 등록. 게임 코드/공통 문서 수정 없음. 외형 최종 승인 및 실제 표시 검수 별도. 기존 대표 전신과 인연3 exact head blob 재확인. 추가 이미지 생성 없음."
   }
 }
