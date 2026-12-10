@@ -376,7 +376,7 @@ originalLine: "고개 너머에서 온 사람들, 다 배고픈 얼굴이었어�
 
 ```yaml
 sceneID: "br_fox_daily_02"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L6~9","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P03 L5~9","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","notes":["Prior firstOfferCandidate: P02 L6~9; P03 recommendation only if unread. Eligibility unchanged."]}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "PLAZA_LINES.fox[1]"
@@ -615,7 +615,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_11"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P03 L10~14"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -1007,7 +1007,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_2","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_04"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_3","phaseFloorCandidate":"C1-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C1-P03 L20 dawn1_3 이후","phaseFloorCandidate":"C1-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H","firstOfferCandidate":"P03 L20 이후"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -1020,7 +1020,7 @@ location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "경위서와 송신탑의 구체 결과에 반응"
 conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
-lines: [{"who":"fox","text":"귀가 미확인이라니. 고개에서 기다리는 사람들한테도 저런 말만 했을까요?"}]
+lines: [{"who":"narr","text":"모루가 경위서의 사상자 없음이라는 문장을 바라본다."},{"who":"fox","text":"고개에서는 가족이 돌아오길 기다리는 분들이 그렇게 많았는데…."},{"who":"fox","text":"…정말 아무 일도 없었을까요?"}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
 estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
