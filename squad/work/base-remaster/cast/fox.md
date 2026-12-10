@@ -41,7 +41,7 @@
 
 ```yaml
 sceneID: "br_fox_discover"
-placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 L5 pre","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"M"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 L5 pre","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"M","sceneCraftReview":"C1-P01_context_action_memory_user_approved"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "L5 최초 카드 전 발견 컷; 구현 후속"
@@ -53,8 +53,8 @@ cycleLStars: "C1-P01 L5 클리어 전"
 location: "모래 고개 무너진 휴게소 문 밖"
 cast: ["fox","cmd"]
 purpose: "닫힌 문 너머에서도 침착하게 상황을 살피는 모루 발견"
-conflictActionDecision: ["문이 막힘","밖의 위험을 먼저 확인하도록 요청","안에서 기다림"]
-lines: [{"who":"narr","text":"무너진 휴게소의 닫힌 문 안쪽에서 두드리는 소리가 들린다."},{"who":"fox","text":"거기 사람 있어요? 여기 문이 안 열려요."},{"who":"fox","text":"안에서 밀어 봤는데 꼼짝도 안 하네요."},{"who":"narr","text":"모루가 문에서 한 걸음 물러난다."},{"who":"fox","text":"밖에 위험한 게 있으면 먼저 처리해요. 나는 여기서 기다릴게요."}]
+conflictActionDecision: ["문 밖 잔해로 출입 차단","밖의 위험을 먼저 확인하도록 요청","안의 주민을 챙기며 기다림"]
+lines: [{"who":"narr","text":"무너진 휴게소의 닫힌 문 안쪽에서 두드리는 소리가 들린다."},{"who":"fox","text":"거기 사람 있어요? 문 앞에 뭐가 걸린 것 같은데."},{"who":"narr","text":"모루가 문에서 한 걸음 물러난다."},{"who":"fox","text":"밖에 위험한 게 있으면 먼저 처리해요. 안에 있는 사람들은 제가 챙길게요."}]
 cue: "닫힌 문·목소리; L5 전투로 바로 전환"
 estimatedReadingSeconds: 13
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
@@ -67,7 +67,7 @@ canonRefs: ["story.js SCENES.join_fox 152~155","BASE-REMASTER.md §2","chronicle
 
 ```yaml
 sceneID: "join_fox"
-placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 L5 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"I"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 L5 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"I","sceneCraftReview":"C1-P01_context_action_memory_user_approved"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "기존 SCENES.join_fox when.join fox 유지; 기존 결과 뒤 큐"
@@ -79,10 +79,10 @@ cycleLStars: "C1-P01 L5 승리 뒤; 별 무관"
 location: "무너진 휴게소"
 cast: ["fox","cmd"]
 purpose: "구조 뒤 환대와 자발적 동행"
-conflictActionDecision: ["문을 열어 줌","식사를 권하고 부대의 목적 확인","자기 전문성을 보태기로 결정"]
-lines: [{"who":"narr","text":"무너진 휴게소의 문이 열린다. 솥에서 국밥 냄새가 난다."},{"who":"fox","text":"…문 열어 줘서 고마워요. 배고프죠? 일단 먹고 얘기해요."},{"who":"fox","text":"여기서 가족 기다리는 사람들한테 밥을 줬어요. 벌써 7년 됐네요."},{"who":"narr","text":"모루가 그릇을 내려놓고 지휘관의 장비를 살핀다."},{"who":"fox","text":"다른 사람들도 구하러 다니는 거예요?"},{"who":"narr","text":"지휘관이 고개를 끄덕인다."},{"who":"fox","text":"그럼 나도 갈게요. 밥은 해 줄 수 있고, 싸우는 것도 자신 있으니까."}]
-cue: "기존 정산 뒤 문 열림 지문; 획득 카드는 별도 실제 소유 Lv1/1성·공격/원투/카운터/크리티컬"
-estimatedReadingSeconds: 22
+conflictActionDecision: ["문이 열리고 좀비가 접근","권투 원투로 물리친 뒤 태연하게 국밥을 권함","부대 목적 확인 뒤 자발적 동행"]
+lines: [{"who":"narr","text":"무너진 휴게소의 문이 열린다. 문 밖에 나온 모루에게 좀비 하나가 달려든다."},{"who":"narr","text":"모루가 한 걸음 내딛고 가볍게 원투를 날린다. 좀비가 나가떨어진다."},{"who":"narr","text":"모루는 아무렇지도 않게 글러브를 벗는다. 솥에서 국밥 냄새가 나고 모루가 그릇을 내민다."},{"who":"fox","text":"…문 열어 줘서 고마워요. 배고프죠? 일단 먹고 얘기해요."},{"who":"fox","text":"여기서 가족 기다리는 사람들한테 밥을 줬어요. 벌써 7년 됐네요."},{"who":"narr","text":"모루가 그릇을 내려놓고 지휘관의 장비를 살핀다."},{"who":"fox","text":"다른 사람들도 구하러 다니는 거예요?"},{"who":"narr","text":"지휘관이 고개를 끄덕인다."},{"who":"fox","text":"그럼 나도 갈게요. 밥은 해 줄 수 있고, 싸우는 것도 자신 있으니까."}]
+cue: "정산 뒤 짧은 기존 초상/지문으로 원투와 국밥 대비. 연출용 좀비이며 추가 전투/처치/보상 없음. 획득 카드는 별도 실제 소유 Lv1/1성·공격/원투/카운터/크리티컬"
+estimatedReadingSeconds: 30
 skipReplay: "기존 scene seen 시작 시 기록/스킵/지난 이야기 유지; 지급은 joinByProgress, 카드 확인 별도; 대장 교체 명시 선택만"
 variants: "발견을 건너뛰어도 첫 두 줄로 상황 완결. 늦은 재생은 당시 회상. 구형 보유자는 신규 지급/강제 카드 없음. 모루 및 주민 동행, 마을 정착은 L15 이후."
 crossReview: ["총괄 (요청)"]
