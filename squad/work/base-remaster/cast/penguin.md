@@ -53,7 +53,7 @@
 
 ```yaml
 sceneID: "br_penguin_discover"
-placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_user_direction_approved","anchor":"C1-P02 L15 pre","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"M"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_user_direction_approved","anchor":"C1-P02 L15 pre","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"M","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "L14 기존 카드 앞 선택 발견 후보; 현행 별도 scene 없음"
@@ -65,10 +65,10 @@ cycleLStars: "C1-P02 L15 전; 별 무관"
 location: "눈보라 기지 통신실 안, 짧은 회상형 컷"
 cast: ["penguin"]
 purpose: "통신실 밖의 발소리"
-conflictActionDecision: ["무전 중 실제 발소리 인지","문 너머에 위치 알림","기존 L14 출격으로 전환"]
-lines: [{"who":"narr","text":"기지 통신실. 무전기의 불빛이 깜빡인다."},{"who":"penguin","text":"여기는 기지 통신실. 들리시는 분 계세요?"},{"who":"narr","text":"문 너머로 여러 사람의 발소리가 들린다."},{"who":"penguin","text":"…어? 밖에서 들렸는데?"},{"who":"penguin","text":"여기 사람 있어요! 통신실이에요!"}]
+conflictActionDecision: ["무전 응답 부재","문 밖 실제 발소리 인지","문으로 달려가 위치 알림"]
+lines: [{"who":"narr","text":"기지 통신실. 무전기의 불빛이 깜빡인다."},{"who":"penguin","text":"여기는 기지 통신실. 들리시는 분 계세요?"},{"who":"narr","text":"무전기에서는 잡음만 들린다. 방울이 송신 버튼을 다시 누른다."},{"who":"penguin","text":"수신 가능한 분은 아무 말씀이라도 해 주세요. 오버."},{"who":"narr","text":"잠시 후 문 너머로 발소리가 들린다."},{"who":"penguin","text":"…어?"},{"who":"narr","text":"방울이 헤드셋을 벗고 문으로 달려간다."},{"who":"penguin","text":"여기 사람 있어요! 통신실이에요!"}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
-estimatedReadingSeconds: 11
+estimatedReadingSeconds: 18
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "카드 컷을 놓치거나 이미 소유하면 생략; join_penguin 자체 완결. 전투 중 구조/문 개방 미리 확정 금지. 나비 필요 없음."
 crossReview: ["총괄 (요청)"]
@@ -79,7 +79,7 @@ canonRefs: ["SCENARIO.md 1회차 2장","story.js join_penguin","chronicle.js due
 
 ```yaml
 sceneID: "br_penguin_join"
-placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_user_direction_approved","anchor":"C1-P02 L15 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"I"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_user_direction_approved","anchor":"C1-P02 L15 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"I","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "SCENES.join_penguin (ID/배열/when.join 유지)"
@@ -92,11 +92,11 @@ location: "기지 통신실, 기존 합류 회상"
 cast: ["penguin"]
 purpose: "진짜 사람이 왔어요"
 conflictActionDecision: ["해당 실제 조건 또는 생활 상황 확인","방울이 반응","다음 행동 또는 관계의 의미 표현"]
-lines: [{"who":"narr","text":"기지 통신실. 꺼진 줄 알았던 무전기에 불이 들어온다. 문 너머의 사람들을 보고 방울이 헤드셋을 벗는다."},{"who":"penguin","text":"수신, 수신! 진짜 사람 목소리다… 아, 울면 안 되는데. 오버!"},{"who":"penguin","text":"다들 어디서 오셨어요? 그쪽에도 사람이 많아요?"},{"who":"narr","text":"방울이 무전기를 등에 멘다."},{"who":"penguin","text":"저도 같이 가면 안 돼요? 통신은 제가 맡을게요. 잘해요, 저!"}]
+lines: [{"who":"narr","text":"통신실 문이 열리고 방울이 실제로 들어온 사람들을 본다. 헤드셋을 벗는다."},{"who":"penguin","text":"수신, 수신! 진짜 사람 목소리다… 아, 울면 안 되는데. 오버!"},{"who":"penguin","text":"다들 어디서 오셨어요? 그쪽에도 사람이 많아요?"},{"who":"narr","text":"방울이 무전기를 등에 멘다."},{"who":"penguin","text":"저도 같이 가면 안 돼요? 통신은 제가 맡을게요. 잘해요, 저!"}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 19
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "runtime join_penguin와 동일 합류 사건의 단일 확장 원본. 나비는 L10 선합류; 실제 재회 시 SCENARIO의 짧은 연결만 사용. 구 저장/미보유 대체 가능. Lv1·1성 지급 및 편성 선택, 스킵/회상 시 소유 변경 없음."
+variants: "runtime join_penguin과 동일 합류 사건의 단일 확장 원본. 실제 나비/방울 동시 현장·소유 성립 시 두 번째 대사 뒤 조건부 연결: 방울 ‘언니!’ / 나비 ‘……여기 있었네.’ / 방울이 반갑게 손을 흔든다. 부재·구 저장·재회 이미 표시 시 이 연결 생략. 기존 소유/편성 독립, Lv1·1성 지급, 스킵/회상 시 소유 변경 없음. 앞 발견 미열람에도 본문 완결."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.join_penguin","mates.js joinByProgress","roster.js MATES","TIMELINE.md"]
 originalLine: "기지 통신실. 꺼진 줄 알았던 무전기에 불이 들어온다. / 수신, 수신! 진짜 사람 목소리다… 아, 울면 안 되는데. 오버!"
@@ -1005,7 +1005,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_progress_01"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"H","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"H","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1016,11 +1016,11 @@ requiredSeen: ["dawn1_2"]
 cycleLStars: "기존 L14 클리어(maxL>14) 소유 기준; 현재 L 강제 없음"
 location: "광장 board 또는 talk2; 실제 도착 가능한 안전한 지상 자리"
 cast: ["penguin"]
-purpose: "실제 메인 사건의 구체적 반응; 필수 진실은 메인 소유"
+purpose: "빙수의 교대 발화 여운; 다른 음성 식별/새 진실 없음"
 conflictActionDecision: ["해당 실제 조건 또는 생활 상황 확인","방울이 반응","다음 행동 또는 관계의 의미 표현"]
-lines: [{"who":"penguin","text":"교대가 왔다고 하셨죠. …그분 목소리는 잊지 않을래요."}]
+lines: [{"who":"narr","text":"방울이 휴대 무전기를 내려놓고 잠시 스피커 쪽을 바라본다."},{"who":"penguin","text":"교대가 왔다고 하셨죠."},{"who":"narr","text":"방울이 다시 무전기를 챙긴다."},{"who":"penguin","text":"…그 목소리는 잊지 않을래요."}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
-estimatedReadingSeconds: 4
+estimatedReadingSeconds: 8
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. 2회차 이전 방송 진실/나비 대기 응답/deulkkak 이전 음성 특정 금지. 기존 사건 미열람 시 생략."
 crossReview: ["총괄 (요청)"]
