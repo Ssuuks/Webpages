@@ -4,7 +4,7 @@
 
 ## 1. 배포·기술 방향
 
-- 기본 제안: 기존 브라우저 JS ESM + Canvas 기술 자산 유지, 신규 프로젝트 분리. 정적 파일로 빌드/배포, 로컬 저장, DOM-free 테스트. 현행 제품을 읽기 전용 비교판으로 남긴다.
+- 기본 제안: 기존 브라우저 JS ESM + Canvas 기술 자산 유지, 신규 프로젝트 분리. 정적 파일로 빌드/배포, 로컬 저장, DOM-free 테스트. 현행 제품을 읽기 전용 비교판으로 남긴다. 같은 origin의 경로 분리만으로 저장/CacheStorage 격리가 되지 않으므로 앱별 저장 namespace, cache 이름, service worker scope, manifest id/start_url 및 기존 root SW 영향 검증. 최초 V0에서 PWA 등록을 필수로 하지 않는다.
 - 신규 경로 후보 A: 같은 repo의 별도 앱 경로(예: squad-next/). 독립 entry/build/test/save/PWA cache; 기존 코드 직접 import 금지, 채택 자산은 독립 복사 또는 명시적 공유 데이터 경로. 기존 lore/아트 SSOT는 복제하지 않고 compiler가 읽는다. 추천안.
 - B: 별도 신규 repo. 제품 분리 강하지만 원고·아트 공급과 PR 연계 비용 증가. C: 기존 squad/를 즉시 대체. 현재 동시 집필/아트 PR 및 비교 테스트에 충돌 위험, 출시 시점 전 비추천.
 - TypeScript 선택은 코딩 모델 제안: JS+JSDoc 또는 TS 둘 다 가능. schema 검증과 타입 계약 우선. React/게임 프레임워크/ECS/서버 도입은 실질 이득 증명 전 제외. 새 앱 URL, 경로, 저장 prefix, 배포 전환은 승인 사항.
@@ -34,6 +34,7 @@ type SceneId = string
 type ActorId = string
 type RunId = string
 type CommandId = string
+type OccurrenceId = string // repeatable scene trigger identity, not just sceneId
 
 type GameState = {
   campaign: { cleared: Record<StageId, {bestStars:number}>, milestones: string[] }
@@ -43,11 +44,16 @@ type GameState = {
   village: {visualTier:string, population:number, facilities:Record<string, unknown>, alarm:unknown}
   economy: {balances:Record<string, number>, items:Record<string, number>}
   growth: unknown; relationship: unknown; research: unknown; dispatch: unknown
-  content: { completed:SceneId[], viewed:SceneId[], skipped:SceneId[], choices:Record<string,string> }
-  receipts: unknown // 구현 시 범위/보존 정책 정의
+  guard: unknown // 수비대 병과/훈련/부상/장비, 영구 방어 상태
+  content: {
+    pending: Record<OccurrenceId, unknown> // 발생 근거/당시 facts/우선순위
+    history: Record<OccurrenceId, unknown> // sceneId, variant, read/skip/choice
+    acknowledgedGrants: string[] // 지급 receipt와 독립인 카드 확인
+  }
+  receipts: unknown // run/alarm/one-time grant key와 command 처리 기록
 }
 type SaveEnvelope = {
-  schemaVersion:number; revision:number; game:GameState
+  schemaVersion:number; revision:number; catalogVersion:string; game:GameState
   active: ActiveActivity | null
 }
 type StageDef = {
@@ -56,17 +62,19 @@ type StageDef = {
 }
 type BattleConfig = {
   runId:RunId; mode:'campaign'|'patrol'|'endless'|'defense'
-  stageId:StageId|null; encounterId:string; rulesVersion:string; seed:number
+  stageId:StageId|null; encounterId:string; rulesVersion:string; catalogVersion:string; seed:number
+  alarmId?:string // defense일 때 필수; 같은 경보에 여러 시도 가능
   loadoutSnapshot:unknown; initialStats:unknown
 }
 type BattleResult = {
   runId:RunId; mode:BattleConfig['mode']; stageId:StageId|null
   outcome:'win'|'loss'|'aborted'; stars:number
   participants:ActorId[]; metrics:unknown; actualRescues:number
+  alarmId?:string; outcomeFacts:unknown // 판 내 실제 발생 사건/시설·병과 기여 등
 }
 type ActiveActivity =
   | {kind:'battle', config:BattleConfig, snapshot:unknown}
-  | {kind:'scene', sceneId:SceneId, variantId:string|null, cursor:number, context:unknown}
+  | {kind:'scene', occurrenceId:OccurrenceId, sceneId:SceneId, variantId:string|null, cursor:number, context:unknown, continuation:unknown}
   | {kind:'settlement', result:BattleResult}
 ```
 
@@ -86,7 +94,17 @@ commit(expectedRevision:number, next:SaveEnvelope): Promise<boolean>
 
 실행 순서: (1) 최신 저장 읽기/이미 처리된 command 또는 run 확인 → (2) 자격·revision·자원 검증 → (3) 복제된 상태에서 순수 도메인 계산 → (4) 정산/receipt/다음 activity를 함께 저장 → (5) commit 성공 후 표시/음향. 실패 시 영구 상태 변동 및 성공 화면 금지. 중복 run 정산은 원래 receipt 반환; 오래된 명령은 거부 또는 최신 상태에 명시적으로 재검증. 저장 adapter 후보 IndexedDB 단일 transaction 또는 검증된 신규 저장 구현; 기존 localStorage 방식을 무조건 계승하지 않는다. 웹 저장 한도·오프라인·브라우저 종료·동시 탭 검증 후 결정. 새 게임에 구 저장 키 접근 없음.
 
-난수: 시드 생성(시스템 entropy)과 결정론적 RNG 분리. 전투 시드와 경제 transaction 시드 독립. 같은 command 재시도 시 결과가 바뀌지 않도록 seed를 command/저장 revision과 함께 고정하며 보상 확률을 UI 재시도로 재추첨하지 않음. wall clock은 파견 등 시간 정책에만 명시 입력. 전투 snapshot은 새 rulesVersion/seed/RNG/state/input 위치만 저장, 구 snapshot restore 분기 없음.
+난수: 시드 생성(시스템 entropy)과 결정론적 RNG 분리. 전투 시드와 경제 transaction 시드 독립. 동일 시도의 commandId와 seed는 revision 충돌/재시도로 바꾸지 않는다. 신규 seed의 의도적 새 시도는 이전 시도 결과가 확정되거나 안전하게 취소된 뒤만 가능. 보상 확률을 UI 재시도로 재추첨하지 않음. wall clock은 파견 등 시간 정책에만 명시 입력. 전투 snapshot은 새 rulesVersion/seed/RNG/state/input 위치만 저장, 구 snapshot restore 분기 없음.
+
+### 4.1 실행 흐름 및 정산 불변조건
+
+- 앱의 title/menu/town 등 화면 상태는 표시 책임, active activity는 재개/정산 책임이다. P01 L15 이전에는 마을 진입 불가. 출격 전 필수 장면이 있으면 continuation에 출격 요청을 저장한다. 스킵 또는 완주 후 동일 요청으로 진행하며 메뉴 복귀/취소 시 명시적으로 폐기. 시작 승인 전 소비되지 않은 비용을 임의로 차감하지 않는다.
+- 출격 명령은 해금·편성·자원을 검증하고 runId/고정 config/초기 snapshot 및 필요한 지출을 commit한 다음 전투를 시작한다. UI가 result/outcome/stars/reward를 임의로 만들어 제출하지 않는다. application이 소유한 simulation 또는 저장된 terminal snapshot에서 결과를 산출한다.
+- 전투 종료는 동일 runId의 terminal snapshot 또는 pending settlement를 복구 가능한 상태로 기록한다. 정산 commit에는 결과의 campaign/성장/경제/소유/경보 변화, 지급 키, 당시 facts, pending 사건, 후속 activity를 함께 포함. commit 실패 시 결과를 유지하고 같은 run으로 재시도하며 화면에 지급 완료로 표시하지 않는다.
+- checkpoint는 active runId와 진행 순번/tick이 일치할 때만 기록한다. 이전 탭/이전 run의 checkpoint가 새 activity나 정산을 덮어쓰지 못한다. active 전투를 이어받을 때 탭 소유권 또는 revision CAS 정책으로 단일 작성자를 보장한다. 매 tick 영구 저장 금지; 주기/visibility change/terminal 등의 checkpoint와 허용 rollback 범위는 구현 실측 후 정의한다.
+- 방어 alarmId는 발생 건, attempt runId는 직접/자동/위임 시도, commandId는 명령 재전송 식별자다. 방어 실패 뒤 허용된 새 시도는 가능하나 성공 처리된 경보의 이중 보상/부상/손실 반영은 불가. 동일 경보에 오래된 자동/위임/직접 결과가 경합해도 승인 정책에 따른 한 결과만 유효.
+- receipt는 일회성 지급/정산/거래의 중복 방지를 위한 내구성 있는 키와 결과 요약으로 최소화한다. 단기 command 재전송 로그를 제한할 수는 있으나 삭제로 이미 완료된 run/일회 지급이 재실행될 수 없어야 한다. 조회 가능한 오래된 거래 이력 전체를 영구 저장하도록 강제하지 않는다.
+- 신규 앱 버전과 content catalog/rules identity를 기록한다. 원고/밸런스 수정이 진행 중 장면의 cursor나 판을 바꾸지 않게 동일 실행 데이터로 재개하거나 승인된 안전 종료/롤백 정책을 사용한다. 기존 출시 제품으로부터의 migration은 없음. 신규 개발 중 schema 변경 처리 및 출시 후 버전 정책은 별도 결정(자동 삭제 금지).
 
 ## 5. 일반/방어 전투 공유 계약
 
@@ -120,7 +138,21 @@ eligible(scene:SceneDef, state:GameState, context:unknown): boolean
 offer(trigger:string, state:GameState, context:unknown): SceneId[]
 ```
 
-조건 fact는 registry에서 타입/값/출처를 검증한 것만 허용. unknown/미확정은 build error 또는 HOLD, JS eval 금지. scene context는 실제 승패/참가/공개/현장 facts 및 확정된 variant; 종료 후 장면을 다시 열면 기존 기록을 읽기만 하고 현재 조건을 재평가해 다른 보상/서사를 만들지 않는다.
+조건 fact는 registry에서 타입/값/출처를 검증한 것만 허용. unknown/미확정은 build error 또는 HOLD, JS eval 금지. 런타임에서 누락 fact는 false로 치환하여 NOT으로 뒤집지 않는다; 오류 상태를 전파하고 전체 조건을 fail closed. 실제 false와 데이터 불명/오류를 구분. all/any 빈 배열 등 의미 불명 입력은 validator 거부. scene context는 실제 승패/참가/공개/현장 facts 및 확정된 variant; 종료 후 장면을 다시 열면 기존 기록을 읽기만 하고 현재 조건을 재평가해 다른 보상/서사를 만들지 않는다.
+
+### 6.1 사건·표시·읽기·선택의 분리
+
+- 세계에서 발생한 사건/진행 milestone은 campaign/village 등 도메인 소유. 장면 occurrence는 이를 보여 주는 기록. 필수 메인 사건 진행은 장면 표시 완료 또는 skip 후 이어지는 continuation으로 처리할 수 있지만 optional 실제 열람/선택에 종속되지 않으며 보상을 지급하는 임의 대사 명령은 없다.
+- occurrenceId는 단발 장면의 경우 고정 sceneId, 반복의 경우 승인된 trigger key(정산 run/방어 alarm/생활 순번 등)와 sceneId의 조합으로 생성. 반복 처리와 알림 이월에도 동일 trigger key 재사용. 장면 trigger 등록 시 당시 결과/참가자와 의미 앵커를 확정하고, 실제 시작 시에는 현재 현장/파견/경보/공개 자격을 별도로 재검사한다. 부적격이면 승인된 defer/recall/omit 적용.
+- 표시 시작/중단은 실제 열람 아님. 완주(read)와 skip은 서로 다른 상태이며 skip 후에는 필수 읽기 가드가 열리지 않는다. 정식 미열람 장면의 재개 또는 재열람을 허용하는 경우만 read 상태 갱신 가능; 지난 이야기 replay는 선택/보상/해금/열람 상태를 변경하지 않는다. 이 정책의 세부 허용 여부는 원고 승인에 따름.
+- 선택은 유효한 scene occurrence와 현재 step/option을 검증한 별도 command로 한 번만 확정. 해당 응답과 점수/보상/다음 cursor를 한 commit으로 저장. 선택하지 않은 상태에서 skip하면 임의 답변 또는 보상 생성 금지. 필수 선택에서 skip 허용 여부는 승인 정책으로 정의하고 fixture에서 검증.
+- 합류 카드는 이미 commit된 지급 receipt를 표시/확인하는 UX이며 닫기/다시 열기/읽기 여부로 소유가 변경되지 않는다. 핵심 메인 큐와 선택 추천 큐를 분리하되 저장된 pending occurrence를 중복 생성하지 않는다.
+
+### 6.2 콘텐츠 빌드 및 SSOT 경계
+
+- SCENARIO가 메인 순서/참조, cast 원본이 개별 대사/조건, 성장 정책이 보상/해금, 승인 asset manifest가 에셋의 소유자. 단일 원본을 연결해 실행 데이터로 생성한다. 기존 source index의 수동 편집이나 원고의 대사를 새 코드에 수기 복사하지 않는다.
+- 기존 MD의 자연어 후보를 그대로 자동 번역하지 않는다. 현재 원고의 기계 판독 가능한 metadata를 사용하고, 불충분하면 소유 원본에 검수 가능한 구조화 필드/실행 명령을 추가한다(서사 총괄 승인). 원문과 구조화 필드가 동일 사실을 충돌되게 정의하지 않도록 validator 및 의미 검수. effectiveCondition 승인 가드를 인수하되 구 녹음 전용 조건은 현재 승인 공개 앵커 없이는 실행 금지. source index는 입력 추적 보조이며 채택 승인 자체가 아님.
+- 생성 산출물은 source digest/승인 범위/schema version/catalog digest를 기록하고 재생성 --check, ID·참조·조건 타입·stage 집합/필수 자산·공개 경계·후보 제외 검증. 필수 공개 앵커 미결이면 해당 콘텐츠의 release build를 HOLD; 테스트 fixture는 release bundle에 포함하지 않는다. 원고 변경 시 사람이 승인한 구조화 입력을 갱신하고 자동 재생성한다.
 
 SceneStep 최소: say(speaker,portrait,expression,text), narrate(text), background(asset), cg(asset), fade, sound, center, choice(options), emphasis. 장면 완주/skip/실제 열람·선택 확정은 공통 실행기 소유. replay는 별도 읽기 전용 세션. 경제/소유/필수 해금은 본문 명령이나 CG 클릭이 아니라 별도 gameplay command의 결과. 선택 응답은 최초 정식 scene에서만 validation/commit. 메인 사건 도중 optional scene interrupt 금지, 미열람 optional 보류/회상 정책 유지.
 
@@ -128,7 +160,7 @@ SceneStep 최소: say(speaker,portrait,expression,text), narrate(text), backgrou
 
 1. 신규 빈 앱과 clean GameState, 신규 catalog 최소 fixture(프롤로그/P01 첫 판), command/revision/save adapter, 테스트 진입점.
 2. 최소 전투 kernel + 게이트·이동·자동 사격 + 결과, 실제 플레이 입력 및 renderer projection. A/B 독립 sim, 고정 seed 검증.
-3. 출격 전 장면→전투→정산→후속 장면→마을 최소 수직 통합. C09 전체(P02 첫 방어 포함) 전 조기 확인.
+3. 첫 수직 통합 V0: P01 프롤로그→L1 실제 플레이→정산→뭉치 지급/합류→다음 출격. 마을을 미리 열지 않는다. V1: P01 L15 실제 진행→마을 정착·보리 의료 및 성장. C09의 P02 첫 방어는 V1 이후 통합.
 4. 방어 모드/시설, 모닥불·인연·경제·성장·무한모드 등을 공통 계약 위에서 병렬 확장, 승인 본편 데이터는 각 단계 채택.
 5. C09 전체 통합 후 실제 아트/콘텐츠 전량 및 C10 신규 기준 검증.
 
