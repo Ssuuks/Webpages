@@ -1,0 +1,26 @@
+name: squad design inputs
+on:
+  pull_request:
+    paths:
+      - 'squad/work/base-remaster/BR-C-DESIGN-INPUTS.*'
+      - 'squad/work/base-remaster/build-design-input.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node squad/work/base-remaster/build-design-input.mjs --check
+      - name: Render all design packs under bounded source budget
+        run: |
+          for i in 01 02 03 04 05 06 07 08 09 10; do
+            node squad/work/base-remaster/build-design-input.mjs DIP-$i --source --max-source-chars 6000 > /tmp/DIP-$i.md
+            test -s /tmp/DIP-$i.md
+          done

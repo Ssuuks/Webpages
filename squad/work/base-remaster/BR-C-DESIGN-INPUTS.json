@@ -1,0 +1,1598 @@
+{
+  "version": 1,
+  "legacyPin": "750602fb368266199fee85a6b9f1f95bf94d0d76",
+  "requirementsPath": "squad/work/base-remaster/BR-C-REQUIREMENTS.md",
+  "assetsPath": "squad/work/base-remaster/BR-C-ASSET-INVENTORY.md",
+  "deliveryPath": "squad/work/base-remaster/BR-C-DELIVERY-PLAN.md",
+  "contractPR": {
+    "number": 235,
+    "head": "bab5e05048d6e43ba37f7487f61e0804531d4f27",
+    "note": "작성 시 OPEN. current checkout에 병합/승인된 파일이 있을 때만 읽는다. 미머지 계약은 확정 코드로 취급 금지."
+  },
+  "scope": "설계 입력 준비; 기술 확정/기능 구현/출시 승인 아님. legacyPin은 비교 자료, 최신 owner 원본이 승인 사실 소유. 관찰·추천·미결 분리.",
+  "packs": [
+    {
+      "id": "DIP-01",
+      "title": "콘텐츠 컴파일러",
+      "work": [
+        "C00",
+        "C01",
+        "V0-02",
+        "V0-03"
+      ],
+      "milestone": "V0",
+      "req": [
+        "DT01",
+        "EV01",
+        "EV02",
+        "ST02",
+        "SV03",
+        "AS01",
+        "HL01"
+      ],
+      "assets": [
+        "A03",
+        "A12",
+        "A18",
+        "A21"
+      ],
+      "contracts": [
+        "squad-next/src/contracts/catalog.ts",
+        "squad-next/src/contracts/condition.ts",
+        "squad-next/tests/catalog.test.mjs"
+      ],
+      "facts": [
+        "현재 색인기는 cast의 sceneID/placement/owner/metadata/sourceBlob/sourceLine을 추출하며 이전 행 누락을 막는다. 실행 카탈로그가 아니다. 신규 제품은 이 추적 가치는 살리되 구 런타임 ID 마이그레이션을 강제하지 않는다.",
+        "V0 소유 원본은 SCENARIO의 prologue와 cast/mungchi.md의 join_mungchi. br_mungchi_discover는 reference_only. placement.state와 승인 참조가 실제 선택 기준이며 단순 status:'approved' 입력을 신뢰하면 안 된다.",
+        "원고 조건에는 자연어, effectiveCondition, requiredSeen, placement 및 variants가 혼재한다. 일부는 구설정이므로 원고 총괄이 현행 의미를 확정해야 한다. 승인된 구조화 필드만 컴파일한다.",
+        "#235의 parseCatalog는 구조/참조/immutable 확인까지만 수행한다. source digest, 실제 원본 승인, kit/encounter/실물 asset 존재, source-to-runtime trace는 아직 없다."
+      ],
+      "reuse": [
+        "build-content-index의 블록 경계/중복 ID/원본 blob 추적",
+        "catalog/condition validator 및 부정 테스트"
+      ],
+      "reject": [
+        "606개 전부 자동 채택",
+        "LLM 자연어를 매 빌드마다 실행 조건으로 변환",
+        "기존 story.js 대사를 정본으로 사용",
+        "출시 bundle에 fixture 포함"
+      ],
+      "decisions": [
+        {
+          "q": "기계 판독 필드와 원고 배치의 정본을 어디에 둘까?",
+          "options": [
+            "owner MD 내 한정된 runtime metadata",
+            "별도 실행 데이터 파일 및 원고 참조"
+          ],
+          "recommendation": "owner MD 내 구조화 필드 우선. 원고 소유자가 승인하며 실행 compiler는 결정론적으로 변환. 별도 데이터는 수치/encounter처럼 본래 별도 소유인 경우만.",
+          "needs": "SCENARIO prologue와 join_mungchi 실제 metadata의 손실 없는 매핑"
+        },
+        {
+          "q": "필수 CG가 아직 미채택일 때?",
+          "options": [
+            "승인 대체 연출을 명시하고 진행",
+            "해당 슬라이스 HOLD"
+          ],
+          "recommendation": "둘 다 정책으로 지원. 임의 fallback은 금지.",
+          "needs": "아트 승인 및 실제 파일 대조"
+        }
+      ],
+      "handoff": [
+        "parse/build/check 세 단계 경계 및 sourceDigest 계산 규칙",
+        "V0 실제 두 scene의 source→catalog 추적과 approved-only 실패 fixture",
+        "encounter/kit/asset 참조 검증 책임 확정"
+      ],
+      "checks": [
+        "V17~19",
+        "Q05/Q07",
+        "I01"
+      ],
+      "sources": [
+        {
+          "kind": "legacy",
+          "path": "squad/work/base-remaster/build-content-index.mjs",
+          "start": 1,
+          "end": 48,
+          "anchor": "function scan(",
+          "why": "색인기 전체가 작으므로 직접 인수. source hash/중복/기존 행 누락 검증 확인."
+        },
+        {
+          "kind": "owner",
+          "path": "squad/lore/SCENARIO.md",
+          "anchor": "### C1-P01 모래 고개",
+          "length": 26,
+          "why": "최신 승인 L1/L2 기믹 및 합류 순서. 현재 checkout을 읽고 다시 승인 상태 확인."
+        },
+        {
+          "kind": "owner",
+          "path": "squad/work/base-remaster/cast/mungchi.md",
+          "anchor": "### join_mungchi",
+          "length": 26,
+          "why": "실제 합류 원고 및 placement. 직전 discover는 reference_only."
+        },
+        {
+          "kind": "owner",
+          "path": "squad/work/base-remaster/BR4-CONTENT-SOURCE-OF-TRUTH.md",
+          "anchor": "## 2. 원고 YAML 확장",
+          "length": 14,
+          "why": "effectiveCondition/placement의 소유 계약."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/story.mjs",
+          "start": 25,
+          "end": 45,
+          "anchor": "test('데이터: 장면 id",
+          "why": "ID/화자 유효성 테스트 의미만 이식."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/work/base-remaster/BR4-REWORK-SOURCE-INDEX.json",
+          "why": "생성 인덱스. 전체 덤프 금지; 해당 ID만 읽기."
+        }
+      ]
+    },
+    {
+      "id": "DIP-02",
+      "title": "영구 상태·IndexedDB·정산",
+      "work": [
+        "C02",
+        "C08",
+        "V0-04",
+        "V0-09",
+        "V0-12"
+      ],
+      "milestone": "V0",
+      "req": [
+        "SV01",
+        "SV02",
+        "SV03",
+        "ST01",
+        "ST02",
+        "ST03",
+        "ST04",
+        "BT06",
+        "GR04"
+      ],
+      "assets": [
+        "A09",
+        "A19",
+        "A20",
+        "A21"
+      ],
+      "contracts": [
+        "squad-next/src/contracts/save.ts",
+        "squad-next/src/contracts/battle.ts",
+        "squad-next/tests/save-contract.suite.mjs",
+        "squad-next/tests/v0-acceptance.test.mjs"
+      ],
+      "facts": [
+        "기존 save.js는 run snapshot과 backup, main.js는 run 생성·저장·재개·정산을 연결한다. main의 lastRunId 및 구 normalize는 신규 멱등 계약으로 옮기지 않는다.",
+        "구 main prepareRun은 Math.random으로 runId, Date.now로 snapshot 시점을 만든다. 신규 entropy와 deterministic RNG를 분리하고 run/command seed 재시도 때 고정한다.",
+        "starsFor는 패배 시 0, coinsFor는 패배도 일부 코인 및 kill/수집 보상이 가능하다. 패배를 무보상으로 단정하면 기존 의미를 깨뜨린다.",
+        "새 저장 계약은 GameState/active/receipt/epoch를 소유. writer epoch는 단순 read로 얻지 못하고 사용자 명시 takeover로만 갱신. 동일 transaction에서 revision+epoch+active guard를 검사하고 oncomplete 후 성공 표시."
+      ],
+      "reuse": [
+        "별/보상 산식의 독립 입력화",
+        "기존 재접속/실패/중복 테스트의 시나리오",
+        "run 결과와 지급 receipt의 구분"
+      ],
+      "reject": [
+        "구 localStorage key 접근",
+        "legacy migration/SIM hash",
+        "UI 제출 결과",
+        "lastRunId 하나로 모든 정산 중복 판단"
+      ],
+      "decisions": [
+        {
+          "q": "저장 atomic 단위?",
+          "options": [
+            "단일 envelope 레코드(초기)",
+            "여러 object store를 한 transaction으로 갱신"
+          ],
+          "recommendation": "V0 단일 envelope로 시작, 크기와 쓰기 시간 실측 후 분리. 어떤 분리에서도 결과/권리/receipt는 한 transaction.",
+          "needs": "checkpoint 크기·빈도, 탭 전환/새로고침/브라우저 종료 실측"
+        },
+        {
+          "q": "active catalog/rules 버전 불일치?",
+          "options": [
+            "기존 실행 데이터로 복구",
+            "명시적 안전 롤백/종료"
+          ],
+          "recommendation": "새 제품 버전 정책으로 둘 중 승인; silent reset 금지.",
+          "needs": "스냅샷 schema, 구 버전 데이터 제공 여부"
+        }
+      ],
+      "handoff": [
+        "initialize/read/commit/takeOver 구현, 활성 activity guard와 버전 검사",
+        "출격 비용→checkpoint→terminal pending→정산/receipt/scene 발생을 1회 원자적으로 연결",
+        "신규 IDB 실제 adapter에 계약 suite 등록 및 failure injection"
+      ],
+      "checks": [
+        "V05~06",
+        "V11~16",
+        "Q02/Q03/Q06",
+        "I11/I12"
+      ],
+      "sources": [
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 7437,
+          "end": 7462,
+          "anchor": "export function starsFor(",
+          "why": "별 목표 및 실제 승패 보상 산식. 전역 L 의존은 신규 stage 정책으로 치환."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/main.js",
+          "start": 1536,
+          "end": 1556,
+          "anchor": "function prepareRun(",
+          "why": "출격 구성과 기존 runId 생성 경로."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/main.js",
+          "start": 3037,
+          "end": 3073,
+          "anchor": "function saveRunNow(",
+          "why": "구 snapshot/복구 경계."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/main.js",
+          "start": 3629,
+          "end": 3705,
+          "anchor": "lastRunId",
+          "why": "구 정산 흐름과 저장/clear 순서의 참고."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/save.js",
+          "start": 1,
+          "end": 35,
+          "anchor": "export function saveRun(",
+          "why": "구 저장 방식 참고만."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/economy.mjs",
+          "start": 51,
+          "end": 80,
+          "anchor": "same campaign reward from stale tabs",
+          "why": "동시 탭 관찰 검증 의미."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/recovery.mjs",
+          "start": 9,
+          "end": 64,
+          "anchor": "same-save auto win/loss",
+          "why": "무자금 거절·실패 회복·경보 해결 의미."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/sw.js",
+          "start": 23,
+          "end": 47,
+          "anchor": "k.startsWith('squad-')",
+          "why": "신규 DB와 별개로 CacheStorage prefix 격리."
+        }
+      ]
+    },
+    {
+      "id": "DIP-03",
+      "title": "공통 사건 실행·인연/모닥불",
+      "work": [
+        "C03",
+        "C04",
+        "V0-08"
+      ],
+      "milestone": "V0 최소 / V1~V3 확장",
+      "req": [
+        "EV01",
+        "EV02",
+        "EV03",
+        "EV04",
+        "EV05",
+        "EV06",
+        "EV07",
+        "EV08",
+        "VN01",
+        "VN02",
+        "VN03",
+        "VN04",
+        "VN05",
+        "ST03",
+        "GR01",
+        "TW03"
+      ],
+      "assets": [
+        "A11",
+        "A12",
+        "A16",
+        "A21"
+      ],
+      "contracts": [
+        "squad-next/src/contracts/condition.ts",
+        "squad-next/src/contracts/catalog.ts",
+        "squad-next/src/contracts/save.ts",
+        "squad-next/tests/catalog.test.mjs"
+      ],
+      "facts": [
+        "기존 storyview.startScene은 replay가 아니면 시작 시 markSeen/save. 신규 요구는 occurrence, 실제 완주/read, skip, ack, choice와 지급을 분리.",
+        "bond.js는 점수, 잠긴 대사 앞 멈춤, 실제 소유/현장, 출격/모닥불 순번과 응답 사례를 제공한다. 구 story.js 문자열과 seen의 의미는 그대로 복제하지 않는다.",
+        "메인 사건 진행은 선택 열람·소유·인연·성급에 막히지 않는다. optional 사건은 현재 현장/경보/파견 조건에 따라 이월/회상/생략. 반복 발생 key와 발생 당시 facts를 저장하고 replay는 상태 불변.",
+        "#235 Condition은 unknown을 전체 표현식에서 fail closed. scene variant/cursor/choice commit 및 full policy는 후속 설계."
+      ],
+      "reuse": [
+        "bond 점수/순번과 유효 응답 fixture",
+        "storyview의 컷/대사/초상 표시 경험",
+        "원고에 승인된 cue와 네 종류의 policy"
+      ],
+      "reject": [
+        "4종 별도 실행기",
+        "read on start",
+        "경제 변경 대사 명령",
+        "구 tape 및 과거 seen 이행"
+      ],
+      "decisions": [
+        {
+          "q": "필수/선택 발생과 실행 큐를 어떻게 모델링?",
+          "options": [
+            "공통 occurrence+두 가지 우선 흐름",
+            "4종 스케줄러"
+          ],
+          "recommendation": "공통 occurrence, 필수 continuation 및 선택 추천. 정책만 분리.",
+          "needs": "repeat trigger key, 동시 발생 우선순위/이월 검증"
+        },
+        {
+          "q": "선택/스킵 도중 중단?",
+          "options": [
+            "cursor/선택을 정산과 원자 저장",
+            "장면 종료 때 일괄 저장"
+          ],
+          "recommendation": "선택 확정은 즉시 원자 commit. read는 완주만.",
+          "needs": "원고별 실제 필수 선택·skip 허용"
+        }
+      ],
+      "handoff": [
+        "occurrence 생성/offer/start/advance/skip/choice/replay 상태 전이표",
+        "당시 facts와 현재 eligibility 분리, 원본 owner cue→player 명령 매핑",
+        "승리 정산 지급 카드와 scene read를 독립 검증"
+      ],
+      "checks": [
+        "V01/V02/V17~19",
+        "Q04/Q05",
+        "I06/I07/I12"
+      ],
+      "sources": [
+        {
+          "kind": "legacy",
+          "path": "squad/assets/storyview.js",
+          "start": 113,
+          "end": 160,
+          "anchor": "markSeen(d, sc.id)",
+          "why": "기존 read-on-start 위험과 진행 구현."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/bond.js",
+          "start": 14,
+          "end": 86,
+          "anchor": "export function sortieBond(",
+          "why": "점수/순서/출격 및 조건 후보."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/bond.js",
+          "start": 116,
+          "end": 160,
+          "anchor": "export function answerCamp(",
+          "why": "모닥불 주기/응답 사례."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/br.js",
+          "start": 41,
+          "end": 80,
+          "anchor": "export function storyGuard(",
+          "why": "현장/공개 가드 사례, 구 구조 이식 금지."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/bond.mjs",
+          "start": 54,
+          "end": 98,
+          "anchor": "함께 출격",
+          "why": "단계·지원 중복·멱등 조건."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/bond.mjs",
+          "start": 258,
+          "end": 289,
+          "anchor": "모닥불 점수",
+          "why": "답변 경계 및 미공개 질문."
+        },
+        {
+          "kind": "owner",
+          "path": "squad/work/base-remaster/BR4-CONTENT-SOURCE-OF-TRUTH.md",
+          "anchor": "## 마을 이벤트의 현재 배치 계약",
+          "length": 5,
+          "why": "현재 선택/공동/인연 배치 계약."
+        }
+      ]
+    },
+    {
+      "id": "DIP-04",
+      "title": "일반 전투·보스·캐릭터 키트",
+      "work": [
+        "C05",
+        "V0-05",
+        "V0-06",
+        "V0-11"
+      ],
+      "milestone": "V0 우선",
+      "req": [
+        "BT01",
+        "BT02",
+        "BT03",
+        "BT04",
+        "BT06",
+        "GR02",
+        "ST02"
+      ],
+      "assets": [
+        "A01",
+        "A02",
+        "A03",
+        "A08",
+        "A09",
+        "A21"
+      ],
+      "contracts": [
+        "squad-next/src/contracts/battle.ts",
+        "squad-next/src/contracts/catalog.ts",
+        "squad-next/src/battle/common/math.ts",
+        "squad-next/tests/math.test.mjs"
+      ],
+      "facts": [
+        "core.step은 전역 RCAP 설정 뒤 이동·게이트·투사체·시설·hero/특수병 등을 한 틱에 실행한다. 순서 및 충돌 의미는 보존하되 전체 step/전역을 복사하지 않는다.",
+        "buildLevel은 L/회차, RCAP/LEARN_ON/TEACH 및 기대 강화/테이블에 결합. 신규 월드/판 수/해금과 충돌하므로 old 전역 L 보정표는 비교 자료.",
+        "V0 L1: 소총/보통탄, 좌우/자동사격, +/−, 실제 보스 종료. L2: × 첫 경험 및 뭉치 스킬의 실제 효과. 기존 L3 × 도입과 다르다.",
+        "기존 newGame은 pet 별도 RNG, 구 해시 호환 분기를 포함한다. 새 구조에서 시뮬레이션/경제/시각 RNG 분리, 단일 actor kit 모델, deterministic input tick을 지킨다."
+      ],
+      "reuse": [
+        "touches/moveTime/fairWarn 및 수식",
+        "pickCell/rowsUpdate, fire/bulletsUpdate/hitFoe, bossUpdate, heroUpdate/castHero의 효과 단위",
+        "roster 소총/뭉치 후보 산식과 기존 봇"
+      ],
+      "reject": [
+        "거대 newGame/step 전체 포팅",
+        "legacy hash·고정 전역 L",
+        "V0 이후 보스 패턴 전량 선행",
+        "기존 튜토리얼 순서를 승인 원고보다 우선"
+      ],
+      "decisions": [
+        {
+          "q": "V0 스테이지 제작?",
+          "options": [
+            "작은 승인 encounter 데이터 직접 작성",
+            "기존 절차 생성 전체 이식"
+          ],
+          "recommendation": "작은 데이터와 검증된 기믹 산식을 먼저 연결, 전체 생성기는 V1 재보정 후.",
+          "needs": "실제 stage/보스 수치와 파라미터 승인, 난이도 표본"
+        },
+        {
+          "q": "공통 전투 상태?",
+          "options": [
+            "모드별 상태/루프, 공통 계산",
+            "범용 모드 step 및 공통 entity"
+          ],
+          "recommendation": "D05 확정에 따라 전자. shared 계산은 실제 동일한 것만.",
+          "needs": "runner tick order, 입력/rules snapshot, 종료/복구 불변조건"
+        }
+      ],
+      "handoff": [
+        "V0 runner config/encounter registry + fixed tick order/terminal result",
+        "좌우·게이트·발사·hit·보스·스킬 최소 모듈 및 source 함수 의존성",
+        "동일 seed/input A/B·프레임 독립, 자연 승리/패배, L2 스킬 실제 효과"
+      ],
+      "checks": [
+        "V03~10",
+        "Q01",
+        "I01"
+      ],
+      "sources": [
+        {
+          "kind": "owner",
+          "path": "squad/lore/SCENARIO.md",
+          "anchor": "### C1-P01 모래 고개",
+          "length": 26,
+          "why": "최신 승인 L1/L2 기믹 및 합류 순서. 현재 checkout을 읽고 다시 승인 상태 확인."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 100,
+          "end": 165,
+          "anchor": "export function touches(",
+          "why": "공정 예고/이동/접촉 함수 후보."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 1737,
+          "end": 1785,
+          "anchor": "function buildLevel0(",
+          "why": "레벨 생성의 전역 의존성 증거."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 4045,
+          "end": 4160,
+          "anchor": "RCAP = capFor(s)",
+          "why": "틱 순서와 RCAP/모드 결합."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 4241,
+          "end": 4273,
+          "anchor": "function rowsUpdate(",
+          "why": "게이트 접촉 처리."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 4366,
+          "end": 4405,
+          "anchor": "function foesUpdate(",
+          "why": "일반 적 이동/접촉 entry."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 4687,
+          "end": 4729,
+          "anchor": "function fire(",
+          "why": "발사 entry."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 4774,
+          "end": 4812,
+          "anchor": "function bulletsUpdate(",
+          "why": "투사체 entry."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 5316,
+          "end": 5367,
+          "anchor": "function hitFoe(",
+          "why": "피해 처리 entry."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 5696,
+          "end": 5737,
+          "anchor": "function bossUpdate(",
+          "why": "보스 전이 entry."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 5873,
+          "end": 5955,
+          "anchor": "function castHero(",
+          "why": "뭉치 액티브·게이지 후보."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/roster.js",
+          "start": 82,
+          "end": 108,
+          "anchor": "export const HEROES",
+          "why": "뭉치 능력 표의 구 수치 비교."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/run.mjs",
+          "start": 32,
+          "end": 92,
+          "anchor": "결정성: 같은 입력이면 같은 상태",
+          "why": "산식·결정론·입력 불변 테스트."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/kits.mjs",
+          "start": 32,
+          "end": 61,
+          "anchor": "스킬을 쓰고",
+          "why": "실제 대장/지원 스킬 테스트의 의미."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/assets/core.js",
+          "why": "full file을 읽지 말고 필요 함수의 추가 의존만 조사. 3161 newGame, 4201 enterArena, 5468 slamHits, 6645 steer, 6883 botInput, 7200 humanBot."
+        }
+      ]
+    },
+    {
+      "id": "DIP-05",
+      "title": "무한모드·구간 성장·유물",
+      "work": [
+        "C05",
+        "C08",
+        "C09"
+      ],
+      "milestone": "V3",
+      "req": [
+        "BT01",
+        "BT03",
+        "BT05",
+        "BT06",
+        "GR05",
+        "SV02",
+        "HL02"
+      ],
+      "assets": [
+        "A04",
+        "A08",
+        "A09",
+        "A21"
+      ],
+      "contracts": [
+        "squad-next/src/contracts/battle.ts",
+        "squad-next/src/contracts/save.ts"
+      ],
+      "facts": [
+        "기존 buildSegment는 현재 병력/성장/지역과 seed로 구간을 구성, RCAP/LEARN_ON 전역을 사용한다. newEndless는 단계별 카드/탄종/시너지/유물 및 legacy 해시 분기가 혼재.",
+        "pickCard/makeOfferB/nextSegment/trimB가 카드 선택, 신규 구간, 엔티티 크기 관리의 후보. 실제 판 내 성장의 의미는 유지하고 과거 여러 버전 동시 지원은 제외.",
+        "신규 본편 무한모드 진입은 C2 완결 이후. C1 엔딩 즉시 해금 및 DLC 전용 장비/인연6·7은 실행 금지."
+      ],
+      "reuse": [
+        "구간 생성·카드 offer/reroll·유물/시너지 효과",
+        "전투 상태 이월·메모리 제한·결정론 fixture",
+        "최신 build 기준 효과 데이터 후보"
+      ],
+      "reject": [
+        "구 무한모드 버전별 분기 전체",
+        "C1 엔딩 unlock",
+        "DLC 장비/진명 임의 구현"
+      ],
+      "decisions": [
+        {
+          "q": "runner와 endless 관계?",
+          "options": [
+            "공통 runner 계산/스테이지 루프 재사용 + endless progression owner",
+            "단일 모드 step"
+          ],
+          "recommendation": "전자를 우선; 카드 대기/구간 전이/성장은 endless 소유.",
+          "needs": "실제 공통 루프와 상태 경계, pause tick 및 선택 입력"
+        },
+        {
+          "q": "어떤 카드/유물/탄종 세대를 인수?",
+          "options": [
+            "최신 승인 빌드 선별",
+            "기존 전 세대 유지"
+          ],
+          "recommendation": "승인 목표/개별 효과에 맞는 1세대 선택, HOLD 수치는 별도 승인.",
+          "needs": "신규 C2 해금·실제 탄종 8종/유물 정책 확인"
+        }
+      ],
+      "handoff": [
+        "endless 전용 config/result/checkpoint 확장",
+        "segment/offer/choice/reroll/finish의 상태표 및 deterministic resume",
+        "실제 수치 및 상한은 최신 승인과 재보정"
+      ],
+      "checks": [
+        "Q01/Q07",
+        "I10/I12",
+        "V3 무한모드 실제 완주/재접속"
+      ],
+      "sources": [
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 1930,
+          "end": 1985,
+          "anchor": "function buildSegment0(",
+          "why": "구간 적 예산/전역 상태."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 2207,
+          "end": 2269,
+          "anchor": "export function newEndless(",
+          "why": "구간 세대별 상태 분기."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 2855,
+          "end": 2886,
+          "anchor": "export function pickCard(",
+          "why": "카드 선택 entry."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 2971,
+          "end": 3038,
+          "anchor": "function makeOfferB(",
+          "why": "최신 offer/재추첨/선택."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 3039,
+          "end": 3142,
+          "anchor": "function nextSegment(",
+          "why": "메모리 제한·구간 전이."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/endgame.mjs",
+          "start": 59,
+          "end": 116,
+          "anchor": "무한모드 구간은 그 순간의 병력",
+          "why": "구간 생성/공정성 후보."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/endgame.mjs",
+          "start": 117,
+          "end": 199,
+          "anchor": "무한모드 이어하기",
+          "why": "보스 뒤 성장·결정론·복구/크기."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/assets/roster.js",
+          "why": "BUILD/RELICS/COMBOS 및 최신 효과 표 확인. 전 세대 필드/구 펫 구조 이식 금지."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/work/base-remaster/DLC-ROADMAP.md",
+          "why": "DLC 제외 경계 확인."
+        }
+      ]
+    },
+    {
+      "id": "DIP-06",
+      "title": "방어전·수비대·시설·자동/위임",
+      "work": [
+        "C06",
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "milestone": "V2",
+      "req": [
+        "DF01",
+        "DF02",
+        "DF03",
+        "DF04",
+        "ST04",
+        "GR04",
+        "SV01",
+        "SV02"
+      ],
+      "assets": [
+        "A05",
+        "A06",
+        "A07",
+        "A21"
+      ],
+      "contracts": [
+        "squad-next/src/contracts/battle.ts",
+        "squad-next/src/contracts/save.ts"
+      ],
+      "facts": [
+        "D8 고정 방어선은 stationary squad, 시간제 적 웨이브, 돌파 피해, 자연 보스 종료. core newRaid가 구 이동형과 고정형을 함께 구성하므로 고정형만 새 모드로 분리.",
+        "시설 8종: barricade,tower,lamp,bell,magazine,infirmary,mg_tower,mortar. FACILITY_TRIAL 효과와 손실 ledger, 판 내 damage/recovery, 지정/전용 슬롯. 구 FACILITY_UNLOCK=30/45는 현재 C2 정책으로 바뀐다.",
+        "autoCalc와 applyLoss/autoDefend/hireDefend가 power/threat/cost/reward 및 영구 mutation을 섞는다. Math.random 기본 인자 제거, 계산 결과를 공통 저장 정산으로 전달.",
+        "승인 D8/DR 비교 기준 수비대 70~85%/30~45초, 성장에 따른 높은 승률 허용. 36셀 old baseline은 신규 분량/투자 조건에서 재측정. dr3-config에는 과거 후보 상태 문구가 남아 있으므로 config만으로 사용자 최종 수치 승인 판정 금지.",
+        "첫 직접 방어 P02 L5, P03 자동, 후속 승인 앵커 위임. alarmId는 경보, runId는 시도, commandId는 명령 재전송. 실패 뒤 허용 재시도와 성공 해결 1회를 구분."
+      ],
+      "reuse": [
+        "D8 wave/boss/tuning 및 DR 시설 효과·ledger",
+        "guard power/auto odds/비용·손실 계산의 순수 함수",
+        "36셀 검증·paired 투자/growthFlow fixture"
+      ],
+      "reject": [
+        "구 이동형 raid",
+        "기존 maxL 해금 강제",
+        "시설 전투 파손을 영구 scar로 저장",
+        "자동/위임 결과를 UI에서 직접 commit"
+      ],
+      "decisions": [
+        {
+          "q": "시설 상태 경계?",
+          "options": [
+            "battle runtime과 persistent facility ownership 분리",
+            "한 구조로 공유"
+          ],
+          "recommendation": "전자는 판 내 피해와 영구 경보 실패 결과를 분리한다. 효과 함수만 이식.",
+          "needs": "대상·사거리·tick 단위·분배 ledger의 명세"
+        },
+        {
+          "q": "직접/자동/위임 정산?",
+          "options": [
+            "각자 계산 후 동일 outcome delta/receipt",
+            "각 방식별 저장 mutation"
+          ],
+          "recommendation": "공통 alarm/attempt 정산, 확률/비용 정책은 모드별 순수 계산.",
+          "needs": "실패 재시도·부상/주민·무자금/무료 회복 정책 및 경쟁 테스트"
+        },
+        {
+          "q": "밸런스 이식?",
+          "options": [
+            "기존 숫자 고정",
+            "기존 기준/산식으로 새 표본 재측정"
+          ],
+          "recommendation": "후자. 사용자 승인 성장 고승률 유지, V2 가용 시설/병과/투자와 맞춤.",
+          "needs": "실제 36셀 매핑 및 대표 시드/실측 증거"
+        }
+      ],
+      "handoff": [
+        "DefenseFactory/Projection/Result 및 alarm persistent state schema",
+        "8시설 별 effect, ledger conservation, transient vs persistent loss",
+        "대표 36셀 신규 표본, 자연 종료, 실제 직접·자동·위임/회복 검증"
+      ],
+      "checks": [
+        "I04",
+        "Q01/Q03/Q06",
+        "D8/DR 36셀 재측정"
+      ],
+      "sources": [
+        {
+          "kind": "legacy",
+          "path": "squad/assets/facilities.js",
+          "start": 2,
+          "end": 61,
+          "anchor": "export const FACILITY_IDS",
+          "why": "8시설 스펙·배치·효과·손실 ledger 전체."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 3285,
+          "end": 3308,
+          "anchor": "export function raidPlan(",
+          "why": "웨이브 구성 표."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/core.js",
+          "start": 3504,
+          "end": 3620,
+          "anchor": "function initRaidFront(",
+          "why": "고정 방어 진입, 36셀 tuning."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/defense.js",
+          "start": 168,
+          "end": 242,
+          "anchor": "export function autoCalc(",
+          "why": "전력·확률·비용·손실 계산."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/defense.js",
+          "start": 243,
+          "end": 290,
+          "anchor": "export function autoDefend(",
+          "why": "자동/위임 mutation 경계."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/guard.js",
+          "start": 65,
+          "end": 116,
+          "anchor": "claimDirectRaidSettlement",
+          "why": "경보/attempt/guard readiness."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/raidfront.mjs",
+          "start": 9,
+          "end": 82,
+          "anchor": "stationary squad",
+          "why": "고정 방어·돌파·자연 종료·투자 독립."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/drfacilities.mjs",
+          "start": 10,
+          "end": 19,
+          "anchor": "DR loss ledger",
+          "why": "파손·재접속·ledger/경합 테스트."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/drfacilities.mjs",
+          "start": 31,
+          "end": 97,
+          "anchor": "individual tower/MG/mortar",
+          "why": "시설별 실제 효과와 conservation."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tools/dr3-runner.mjs",
+          "start": 15,
+          "end": 47,
+          "anchor": "export function compareOwned(",
+          "why": "paired 비교/성장 실측 진입."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/tools/dr3-config.json",
+          "why": "후보/기준/seed. 상태 문구와 최종 승인 이력 분리."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/tests/dr-mobile.mjs",
+          "why": "시설8×3 실제 화면/자연 파손/복구/정산 경쟁."
+        }
+      ]
+    },
+    {
+      "id": "DIP-07",
+      "title": "마을·NPC·서비스·외형",
+      "work": [
+        "C07",
+        "C08"
+      ],
+      "milestone": "V1",
+      "req": [
+        "TW01",
+        "TW02",
+        "TW03",
+        "ST01",
+        "ST02",
+        "ST04",
+        "GR03",
+        "GR04",
+        "DF01"
+      ],
+      "assets": [
+        "A10",
+        "A13",
+        "A17",
+        "A18",
+        "A21"
+      ],
+      "contracts": [
+        "squad-next/src/contracts/save.ts",
+        "squad-next/src/contracts/catalog.ts"
+      ],
+      "facts": [
+        "기존 townStage는 capStage, townPop은 별/구 전역 L에서 계산된다. 외형 tier, population, 서비스 unlock, 소유/상한을 독립으로 모델링해야 한다.",
+        "townworld.graphOf/route/curve 및 마을 배경·동선은 재사용 후보. 기존 townworld/townview의 표시와 서비스 자격 결합은 query로 재구성.",
+        "P01 L10 보리 NPC 동행, L15 정착/의료 서비스, 전투 소유는 실제 별50. 으뜸 NPC의 보장형 개발은 소유와 독립. optional 읽기가 필수 서비스/마을을 막지 않음.",
+        "마을 처음 열리는 P01 L15 전까지 화면 미해금. 기존 구 L2 마을 또는 전역 L/장수 기반 가드 사용 금지."
+      ],
+      "reuse": [
+        "마을 그래프/경로·배경 및 상호작용 UI",
+        "주민/서비스 계산 사례(정책 검증 후)",
+        "실제 모바일 드래그/시설 접근 검증"
+      ],
+      "reject": [
+        "townStage=capStage 강제",
+        "NPC 정착=전투 소유",
+        "미승인 인물의 서비스/스포일러 노출"
+      ],
+      "decisions": [
+        {
+          "q": "마을의 상태 모델?",
+          "options": [
+            "NPC lifecycle/ownership/availability와 facility/service/visual 별도",
+            "기존 town tier 하나"
+          ],
+          "recommendation": "별도 authoritative 필드/파생 query. 중복 저장 방지.",
+          "needs": "정착·파견·경보·외형 전이, 인과 및 사용자 승인"
+        },
+        {
+          "q": "마을 화면 이식?",
+          "options": [
+            "그래프/표현 부분 이식",
+            "townworld 전체 복사"
+          ],
+          "recommendation": "데이터/route/아트 선택 이식, 독립 DOM query.",
+          "needs": "실제 pathing/camera/memory 모바일 검증"
+        }
+      ],
+      "handoff": [
+        "village/NPC/service 타입과 command/query 확장",
+        "P01 L15 필수 장면 종료/선택 열람 독립, 보리 별49/50",
+        "경보·파견·현장 가드 및 승인된 마을 에셋 연결"
+      ],
+      "checks": [
+        "I03/I05/I06/I08",
+        "Q04",
+        "V20/V21"
+      ],
+      "sources": [
+        {
+          "kind": "owner",
+          "path": "squad/lore/SCENARIO.md",
+          "anchor": "### C1-P01 모래 고개",
+          "length": 26,
+          "why": "최신 승인 L1/L2 기믹 및 합류 순서. 현재 checkout을 읽고 다시 승인 상태 확인."
+        },
+        {
+          "kind": "owner",
+          "path": "squad/work/base-remaster/BR4-CONTENT-PROGRESSION.md",
+          "anchor": "## 2. 획득 구조와 단계 계약",
+          "length": 28,
+          "why": "NPC/소유 분리 및 최신 승인 해금."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/town.js",
+          "start": 38,
+          "end": 95,
+          "anchor": "export function townPopInfo(",
+          "why": "주민/외형/day 계산 경계."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/town.js",
+          "start": 153,
+          "end": 184,
+          "anchor": "export const BUILDINGS",
+          "why": "건물/service 표시 후보."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/townworld.js",
+          "start": 350,
+          "end": 405,
+          "anchor": "export function route(",
+          "why": "동선·pathing 순수 부분."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/town-flow.mjs",
+          "start": 65,
+          "end": 137,
+          "anchor": "390×844",
+          "why": "실제 모바일 이동·시설 접근 절차."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/assets/townview.js",
+          "why": "기존 화면 구성만 참고."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/work/base-remaster/ART-PIPELINE.md",
+          "why": "채택·누락 대체·장면 매핑 승인 원본."
+        }
+      ]
+    },
+    {
+      "id": "DIP-08",
+      "title": "성장·편성·경제·연구·호출/파견",
+      "work": [
+        "C08",
+        "C02",
+        "C07"
+      ],
+      "milestone": "V0 뭉치 지급 / V1~V3 확장",
+      "req": [
+        "GR01",
+        "GR02",
+        "GR03",
+        "GR04",
+        "GR05",
+        "ST01",
+        "ST04",
+        "BT03",
+        "BT05",
+        "HL01",
+        "HL02"
+      ],
+      "assets": [
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A21"
+      ],
+      "contracts": [
+        "squad-next/src/contracts/save.ts",
+        "squad-next/src/contracts/catalog.ts",
+        "squad-next/src/contracts/battle.ts"
+      ],
+      "facts": [
+        "기존 mates는 소유/lead/support/호출/신호/공명과 HEROES/PETS 별도 표를 참조한다. 신규 11인 actor/kit 단일 모델과 별/성급/레벨 구분.",
+        "callOnce/callMany는 Math.random 기본 인자, 비용과 영구 상태 mutation. 신규 command id/seed 고정, debit/credit/guarantee/receipt의 원자 정산. 숨은 캐릭터의 조건 우회 호출 불가.",
+        "기존 ammoOpen은 stars 기반, 기존 labOpen은 chapterEnds 기반. 신규 반복 연구와 C2 진행 보장 탄종 개발을 분리하며 으뜸 서비스는 전투 소유에 막히지 않는다.",
+        "딸깍 지급은 실제 승인 C1+C2 stage 집합의 모두 3성, C3/선택 열람 무관. 불완전 catalog는 보상 불가. 구 전역 L/고정 stage count로 계산하지 않는다."
+      ],
+      "reuse": [
+        "기존 총기/탄종/병과/능력/비용 표의 승인 효과",
+        "신호/호출/편성·파견 산식과 경계 fixture",
+        "별/성급 분리 및 실제 보상 시나리오"
+      ],
+      "reject": [
+        "구 heroes/pets migration",
+        "호출로 hidden 우회",
+        "미승인 11인 최종 키트/가격/쿨다운 확정",
+        "DLC 확장"
+      ],
+      "decisions": [
+        {
+          "q": "획득/편성 상태?",
+          "options": [
+            "roster ownership + kit registry + 별도 NPC",
+            "기존 영웅/펫/동료 병행"
+          ],
+          "recommendation": "신규 단일 roster 및 명시적 leader/support capability.",
+          "needs": "캐릭터별 승인 키트와 지원 slot/cap"
+        },
+        {
+          "q": "경제·확률 처리?",
+          "options": [
+            "순수 quote/plan + 중앙 atomic commit",
+            "화면/서비스 직접 mutation"
+          ],
+          "recommendation": "전자의 최소 구조. 현재 기준에 없는 정확한 수치 보류.",
+          "needs": "승인 통화/가격곡선/호출 pool/보장 정책, loss reward"
+        },
+        {
+          "q": "보장형 연구?",
+          "options": [
+            "진행 entitlement 별도, 선택 연구 독립",
+            "단일 연구 포인트 공용"
+          ],
+          "recommendation": "보장형 unlock 독립, 데이터로 해금.",
+          "needs": "C2 최종 탄종8 및 각 앵커"
+        }
+      ],
+      "handoff": [
+        "growth/economy/service contracts와 fixture, one-owner ledger",
+        "순수 cost/effect/eligible 및 application transaction",
+        "숨은 지급/경계/재시도·동일 seed·자원부족 검증"
+      ],
+      "checks": [
+        "V05/V06",
+        "I05/I08/I09/I10",
+        "Q02/Q05"
+      ],
+      "sources": [
+        {
+          "kind": "owner",
+          "path": "squad/work/base-remaster/BR4-CONTENT-PROGRESSION.md",
+          "anchor": "## 2. 획득 구조와 단계 계약",
+          "length": 28,
+          "why": "NPC/소유 분리 및 최신 승인 해금."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/mates.js",
+          "start": 11,
+          "end": 98,
+          "anchor": "export function callOnce(",
+          "why": "재화/호출/신호/공명 후보."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/mates.js",
+          "start": 103,
+          "end": 138,
+          "anchor": "export function toggleSup(",
+          "why": "편성/부재/지원 경계."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/mates.js",
+          "start": 143,
+          "end": 180,
+          "anchor": "export function grantBoss(",
+          "why": "무한 성장 지급/기존 join 참고."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/roster.js",
+          "start": 215,
+          "end": 249,
+          "anchor": "export function heroVal(",
+          "why": "키트/성장/구 레벨 가드 후보."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/roster.js",
+          "start": 355,
+          "end": 420,
+          "anchor": "export const AMMO",
+          "why": "기존 탄 효과/구 별 해금."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/roster.js",
+          "start": 785,
+          "end": 815,
+          "anchor": "export const GUNS",
+          "why": "총기 3종과 진화 후보."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/lab.js",
+          "start": 8,
+          "end": 55,
+          "anchor": "export function choose(",
+          "why": "연구 선택/비용/효과 사례."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/send.js",
+          "start": 41,
+          "end": 96,
+          "anchor": "export function dispatch(",
+          "why": "파견 자격/정산·시드 사례."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/mates.mjs",
+          "start": 79,
+          "end": 152,
+          "anchor": "호출: 부품",
+          "why": "편성·성급·호출 비용/보장 의미."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/economy.mjs",
+          "start": 9,
+          "end": 39,
+          "anchor": "successful parts transactions",
+          "why": "거래 실패 무변경/관찰 독립."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/assets/quest.js",
+          "why": "퀘스트/노트 정책 승인 확인."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/assets/deco.js",
+          "why": "상점/장식 거래와 배치 정책 확인."
+        }
+      ]
+    },
+    {
+      "id": "DIP-09",
+      "title": "Canvas/DOM·아트·음향·입력",
+      "work": [
+        "C04",
+        "C07",
+        "C09",
+        "V0-07",
+        "V0-08"
+      ],
+      "milestone": "V0~V3",
+      "req": [
+        "VN01",
+        "VN02",
+        "VN03",
+        "VN04",
+        "VN05",
+        "AS01",
+        "BT02",
+        "BT04",
+        "TW01",
+        "TW02",
+        "TW03"
+      ],
+      "assets": [
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A21"
+      ],
+      "contracts": [
+        "squad-next/src/contracts/battle.ts",
+        "squad-next/src/contracts/catalog.ts",
+        "squad-next/src/contracts/save.ts"
+      ],
+      "facts": [
+        "render.js의 createRenderer/formationPlan/slotPos는 시각 자산과 old sim/roster에 결합. 새 immutable projection을 사용하고 렌더는 게임 RNG/상태를 변경하지 않는다.",
+        "기존 195×422 논리 화면/픽셀 에셋·LOD·아틀라스는 성능 비교 시작점. 390×844/실기기 화면에서 터치·resize·배경전환·실제 프레임 검증.",
+        "audio.js unlock/sfx, music.js SONGS/createMusic은 독립 가치 높음. 사용자 제스처 unlock/무음, 배경 suspend, cue dedupe. 새 게임 tick에 오디오 시간이 개입하면 안 된다.",
+        "manifest에는 RECOMMENDED/REFERENCE/ALTERNATIVE/BACKUP/SUPERSEDED 등 상태가 혼재. 실물 파일·채택·공개 검수 없이 candidate를 런타임에 넣지 않는다. V0 SW 등록 없음; old SW가 squad- 접두사를 삭제한다."
+      ],
+      "reuse": [
+        "투영/formation/LOD 및 atlas/raster sprites",
+        "기존 독립 음향·음악 파싱",
+        "실제 모바일 입력/성능/보스 시트 테스트"
+      ],
+      "reject": [
+        "old render 전체를 new engine에 import",
+        "렌더 frame이 sim tick·RNG를 소비",
+        "후보 아트 무단 채택",
+        "기존 SW/cache 이름 공유"
+      ],
+      "decisions": [
+        {
+          "q": "렌더 입력?",
+          "options": [
+            "작은 typed projection + 시각 cue",
+            "BattleState 직접 전달"
+          ],
+          "recommendation": "projection. 매 틱 deep clone하지 않고 read-only view/snapshot 정책 실측.",
+          "needs": "gate/보스/hero 상태·sprite id, 보간/충돌 anchor"
+        },
+        {
+          "q": "해상도/아트 대체?",
+          "options": [
+            "기존 195×422 비교 후 실측 조정",
+            "전량 고해상도 신규 제작"
+          ],
+          "recommendation": "전자를 우선하고 채택된 에셋 및 명시 대체.",
+          "needs": "실제 대상 기기/성능·누락 P0/P1"
+        },
+        {
+          "q": "입력/오디오 프레임 시간?",
+          "options": [
+            "tick input queue, render/audio 독립",
+            "RAF delta로 전투 진행"
+          ],
+          "recommendation": "고정 tick/visibility policy와 음향 독립.",
+          "needs": "터치 취소/스킬 1회/프레임 편차/재개 검증"
+        }
+      ],
+      "handoff": [
+        "V0 canvas/HUD/scene DOM의 projection contract·input mapping",
+        "manifest 채택 체크와 asset cache/LOD/오디오 cue",
+        "실제 화면 캡처/성능 증거; UI가 결과/권리 생성하지 않음"
+      ],
+      "checks": [
+        "V03/V09/V10/V18~22",
+        "Q01/Q06",
+        "I01/I12"
+      ],
+      "sources": [
+        {
+          "kind": "legacy",
+          "path": "squad/assets/render.js",
+          "start": 615,
+          "end": 705,
+          "anchor": "export function createRenderer(",
+          "why": "formation/renderer/face 준비."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/settlementart.js",
+          "start": 1,
+          "end": 45,
+          "anchor": "export const SCENE_ART",
+          "why": "구 초상/CG 참조 사례."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/audio.js",
+          "start": 12,
+          "end": 65,
+          "anchor": "export function unlock(",
+          "why": "WebAudio 초기화/중단."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/music.js",
+          "start": 12,
+          "end": 48,
+          "anchor": "export function parseBar(",
+          "why": "가락 parsing 순수 함수."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/assets/music.js",
+          "start": 214,
+          "end": 260,
+          "anchor": "export function createMusic(",
+          "why": "음악 전환/실행 entry."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/bosses.mjs",
+          "start": 40,
+          "end": 114,
+          "anchor": "보스 몸통",
+          "why": "시트·색·충돌 앵커 의미."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/sound.mjs",
+          "start": 11,
+          "end": 90,
+          "anchor": "곡: 구간이 여럿",
+          "why": "음악 parser·시트와 상태 연계."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/town-flow.mjs",
+          "start": 65,
+          "end": 137,
+          "anchor": "390×844",
+          "why": "실제 모바일 접점 검증."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/sw.js",
+          "start": 23,
+          "end": 47,
+          "anchor": "k.startsWith('squad-')",
+          "why": "cache 위험."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/assets/pix/atlas.js",
+          "why": "atlas directBossRaster/sourceRaster/combatIconRaster/createAtlas/createBiomeCache 선택 이식."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/art-concepts/br-character/manifest.json",
+          "why": "채택 상태 및 실제 파일은 아트 총괄 검수. full JSON 덤프 금지."
+        }
+      ]
+    },
+    {
+      "id": "DIP-10",
+      "title": "수직 통합·독립 테스트·출시 인수",
+      "work": [
+        "C09",
+        "C10",
+        "V0-10",
+        "V0-12",
+        "V0-13"
+      ],
+      "milestone": "V0~V3",
+      "req": [
+        "EV03",
+        "BT06",
+        "DF01",
+        "ST02",
+        "ST03",
+        "ST04",
+        "SV01",
+        "SV02",
+        "SV03",
+        "DT01",
+        "AS01",
+        "HL01",
+        "HL02"
+      ],
+      "assets": [
+        "A19",
+        "A20",
+        "A21"
+      ],
+      "contracts": [
+        "squad-next/requirements-map.json",
+        "squad-next/tests/v0-acceptance.test.mjs",
+        "squad-next/tests/save-contract.suite.mjs"
+      ],
+      "facts": [
+        "V0 D06은 L1 실제 승리·뭉치 지급·L2 스킬 실제 효과까지. 프롤로그나 모의 결과만으로 통과 아님. V1 P01 15판·정착/의료, V2 P02 첫 방어/P03 자동, V3 본편 전체. 각 슬라이스 승인 후 실제 연결.",
+        "기존 town-flow 실제 browser 테스트는 입력·저장·receipt/알림 경합 검증 경험. 구 DOM ID/fixture/legacy hash를 신규 PASS 조건으로 재사용하지 않는다.",
+        "기존 #117 D8 등 검증은 역사 증거. 신규 exact head 테스트, 통계 표본/seed/실제 모바일 증거가 필요. #235 contract CI PASS는 제품 V0 PASS가 아니다.",
+        "S-DONE/A-DONE은 전체 콘텐츠 통합 완료/출시 게이트. 별도 착수 승인이 필요한 기능 범위 및 실제 출시 승인 유지. P2 백로그, 30→80."
+      ],
+      "reuse": [
+        "기존 실제 browser 입력·재접속·경합 테스트 절차",
+        "bot/seed/paired 검증 도구 및 비교 기준",
+        "신규 V01~22/I01~12/Q01~07 검증 registry"
+      ],
+      "reject": [
+        "fixture 승리 주입으로 실제 플레이 PASS",
+        "TODO/skip PASS",
+        "기존 CI 통과를 신규 제품 PASS로 대체",
+        "전수 반복/90→100 품질 과잉"
+      ],
+      "decisions": [
+        {
+          "q": "V0 테스트 순서?",
+          "options": [
+            "작은 수직 통합별 실제 테스트",
+            "모듈 완성 뒤 일괄 통합"
+          ],
+          "recommendation": "D07에 따라 슬라이스마다 C09. 실제 동작→실패 주입→모바일, 필요한 CI만 반복.",
+          "needs": "각 슬라이스 PASS/HOLD 증거와 실제 실행 가능 환경"
+        },
+        {
+          "q": "실측 자원 배분?",
+          "options": [
+            "P0/P1 위험 우선·대표 seed",
+            "전 조합 무한 반복"
+          ],
+          "recommendation": "대표/경계/회귀 먼저, 승인 난이도 밴드의 독립 표본 확대.",
+          "needs": "baseline과 표본 명세, 실제 타깃 기기"
+        }
+      ],
+      "handoff": [
+        "42 Req ID→실행 경로/검증 ID/evidence table",
+        "실제 브라우저 테스트 및 실패 주입/결정론/새 저장 격리",
+        "최신 exact-head CI와 P0/P1 HOLD, 다음 역할의 최소 인계"
+      ],
+      "checks": [
+        "V01~22",
+        "I01~12",
+        "Q01~07",
+        "S-DONE/A-DONE/G1/G2"
+      ],
+      "sources": [
+        {
+          "kind": "legacy",
+          "path": "squad/tests/town-flow.mjs",
+          "start": 505,
+          "end": 560,
+          "anchor": "BR5/6 real L2 same saved run",
+          "why": "실제 run/scene/receipt 흐름."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/town-flow.mjs",
+          "start": 577,
+          "end": 616,
+          "anchor": "SAME writer lock",
+          "why": "동시 receipt/쓰기 검증."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/town-flow.mjs",
+          "start": 617,
+          "end": 657,
+          "anchor": "actual browser callbacks",
+          "why": "실제 콜백/중복/경보."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/raidfront.mjs",
+          "start": 102,
+          "end": 170,
+          "anchor": "400 independent seeds",
+          "why": "표본 분할/재현/미완료 방지."
+        },
+        {
+          "kind": "legacy",
+          "path": "squad/tests/recovery.mjs",
+          "start": 9,
+          "end": 64,
+          "anchor": "cashless auto/hire refusal",
+          "why": "정산·회복·무변경 검증."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/tests/bots.mjs",
+          "why": "대리 봇은 인간 아님, 검증 정책 및 한계 확인."
+        },
+        {
+          "kind": "navigation",
+          "path": "squad/tools/benchlib.mjs",
+          "why": "기존 bench 정책/표본/seed 도구 선별 이식."
+        },
+        {
+          "kind": "owner",
+          "path": "squad/work/base-remaster/BR-C-DELIVERY-PLAN.md",
+          "anchor": "### 1.2 V0 실행 슬라이스",
+          "length": 30,
+          "why": "현재 착수 범위와 V0 13작업/22검수. 실제 승인 확인."
+        }
+      ]
+    }
+  ]
+}
