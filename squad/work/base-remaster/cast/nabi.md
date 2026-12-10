@@ -58,7 +58,7 @@
 
 ```yaml
 sceneID: "join_nabi"
-placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_user_direction_approved","anchor":"C1-P02 L10 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"I"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_user_direction_approved","anchor":"C1-P02 L10 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"I","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "SCENES.join_nabi 기존 ID 교정"
@@ -70,10 +70,10 @@ cycleLStars: "C1-P02 L10 승리; 별30 폐기, 기존 보유 권리 보존"
 location: "눈보라 기지 경계탑, 승리 결과 뒤"
 cast: ["nabi","cmd","narr"]
 purpose: "스스로 동료를 선택; 능청스러운 첫인상"
-conflictActionDecision: ["소리를 듣고 부대를 찾음","직접 합류 요청","저격 실력에 자신감을 보임"]
-lines: [{"who":"narr","text":"거대한 저격총을 멘 나비가 부대에 다가온다."},{"who":"nabi","text":"너희가 그 시끄러운 부대야?"},{"who":"nabi","text":"멀리서도 다 들리더라."},{"who":"nabi","text":"나도 데려가. 혼자는 이제 지겨워."},{"who":"narr","text":"나비가 자연스럽게 지휘관 옆에 선다."},{"who":"nabi","text":"저격은 잘해. 나머진 기대하지 마."}]
-cue: "졸린 반달눈; 마지막에 총을 어깨에 얹음"
-estimatedReadingSeconds: 11
+conflictActionDecision: ["경계탑 저격 행동은 SCENARIO L10 출격 전 컷","승리 뒤 스스로 내려와 합류 요청","나른한 태도와 실력 대비"]
+lines: [{"who":"narr","text":"경계탑에서 내려온 나비가 거대한 저격총을 어깨에 멘 채 부대에 다가온다."},{"who":"nabi","text":"너희가 그 시끄러운 부대야?"},{"who":"nabi","text":"멀리서도 다 들리더라."},{"who":"nabi","text":"나도 데려가. 혼자는 이제 지겨워."},{"who":"narr","text":"나비가 자연스럽게 지휘관 옆에 선다."},{"who":"nabi","text":"저격은 잘해. 나머진 기대하지 마."}]
+cue: "졸린 반달눈, 경계탑과 총신의 앞선 연출 연결; 선택 컷 미열람이어도 독립 완결"
+estimatedReadingSeconds: 14
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "P02 L10 고정 진행 지급, 기존 보유자 중복 지급 금지; 스킵/회상은 소유 변경 없음. 방울 소유/편성/읽기 비필수."
 crossReview: ["총괄"]
@@ -907,7 +907,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c1_snow"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"R","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"R","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "1회차 2장 종료 뒤; 선택 반응 후보, 메인 원문 보존"
@@ -918,11 +918,11 @@ requiredSeen: []
 cycleLStars: "1회차 L20 이후; 늦은 합류 회상"
 location: "기존 장면/귀환/광장"
 cast: ["nabi"]
-purpose: "진행 상태에 맞는 나비의 선택"
+purpose: "고립된 기지와 사람이 있는 마을의 대비; 새로운 과거 사건 공개 없음"
 conflictActionDecision: ["실제 사건 확인","짧은 반응","다음 행동"]
-lines: [{"who":"nabi","text":"여긴 익숙해. 바람부터 다르거든."}]
+lines: [{"who":"narr","text":"나비가 광장에서 바람에 흔들리는 깃발을 바라본다."},{"who":"nabi","text":"기지에선 바람 소리만 들릴 때가 많았어."},{"who":"narr","text":"광장 쪽에서 주민들의 웃음소리가 들린다."},{"who":"nabi","text":"…여긴 좀 시끄럽네."},{"who":"nabi","text":"뭐, 나쁘진 않아."}]
 cue: "기본 표정; 중요한 때 눈 뜨기 후보"
-estimatedReadingSeconds: 3
+estimatedReadingSeconds: 13
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "이미 지역이 소개된 뒤; 기지 이름 설명은 메인에 맡김; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
