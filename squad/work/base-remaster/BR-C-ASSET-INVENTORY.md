@@ -30,6 +30,10 @@ P=계산/데이터/표시 자산 선별 이식; R=새 계약으로 재설계하�
 | A20 | main.js:243 settleIfOver,635 settleSideRaid,1536 prepareRun,1938 startEndless,2042 settleEndless,3037 saveRunNow | R | 호출 흐름과 예외/정산 경합만 참고. 신규 app flow, command, commit 인터페이스. 새 제품에서 main.js 전체 import 금지 | 출격/정산/취소/재시도/재접속 수직 통합 |
 | A21 | tests/*,tools/benchlib.mjs,tools/dr3-runner.mjs,tools/dr3-config.json,tools/recovery.mjs | P/R | 의미 있는 테스트·자동 봇·측정표·시드 및 성장 pilot 선별 이식, legacy 고정 해시·마이그레이션·파일 문자열 assertion 제외 | §3 및 신규 exact head |
 
+## 1.1 독립 기술검토 인수 (D08)
+
+21개 ID 유지. 우선 이식 A01/A15/A16(3); 선별 추출 A02/A04~A11/A13/A14/A17/A21(13); 신규 작성·참고 A12/A19/A20(3); 정밀 인수 대기 A03/A18(2). 16/21은 재사용 후보 자산군 수이지 코드 복사율 또는 실제 이식 완료율이 아니다. A03은 stage/난이도 재보정 후, A18은 총괄의 채택 manifest/실물 검수 후 인수. 동일 산식과 입력·결과 사례를 보존하되 신규 도메인 계약 및 승인 콘텐츠가 우선한다. 이전 제품의 버전/검증 pin과 최신 소스 버전이 다르면 이식별 실제 source SHA/테스트 증거를 C00에서 고정한다.
+
 ## 2. 실제 코드에서 추가 확인한 구조 위험
 
 - core.step(4045)에서 모듈 전역 RCAP을 capFor(s)로 바꾸고 radius(277) 등이 이를 사용한다. 서로 다른 두 세션을 교대로 진행하거나 렌더/조회가 개입할 때 전역 상태 의존 위험. 신규 계산은 context 또는 명시 매개변수; 동일한 A/B 독립 실행 결과와 interleave 결과 비교.
@@ -38,6 +42,8 @@ P=계산/데이터/표시 자산 선별 이식; R=새 계약으로 재설계하�
 - facilities.js의 runtime 함수는 s.raid/s.squad/s.foes를 직접 변경하며 callback으로 damage/gain 연계. 효과 자체는 검증 가치 높고 API는 새 모드 상태에 맞춰 추출. 무조건 공통 entity framework로 만들 필요 없음.
 - render.js가 core/roster/insight 및 pix 여러 모듈 import. 그대로 복사 시 신규 엔진이 구 상태와 키에 종속. projection 형식 고정 후 렌더 자산 부분 이식.
 - guard.js/defense.js가 core/store/town/roster를 import해 진행·경제·전투가 결합되어 있다. 경보/정산·시설/병과 소유와 전투 상태 분리. 기존 코드의 실제 결함률/성능 저하를 입증한 것은 아님.
+
+- 기존 sw.js activate는 squad- 접두사의 다른 캐시를 삭제한다. 신규 앱은 해당 접두사 금지, 별도 IndexedDB 이름/SW scope/manifest identity, V0 SW 미등록. 실제 격리 검증은 Q06.
 
 ## 3. 검증 자산 인수 기준
 

@@ -2,7 +2,7 @@
 
 2026-12-11 최신 사용자 결정: 개발 자산이 있는 신규 개발. 기존 제품의 하위호환·데이터 마이그레이션은 하지 않는다. 목표 [BR-C-REQUIREMENTS](BR-C-REQUIREMENTS.md) 기준. 이전 구현 확장안은 이 문서 개정으로 대체한다. AS-IS 조사 기준 #227 main 6705221; 요구사항 초판 420610d, 사용자 범위 개정 7bef2fe. 제품 코드 수정/착수 승인 아님.
 
-세부 인수 자료: [개발 자산 인벤토리](BR-C-ASSET-INVENTORY.md) A01~A21 및 [신규 엔진 인터페이스 계약](BR-C-ENGINE-CONTRACT.md). 이 두 문서는 C00~C02 선행 제안이며 실제 구현 승인 아님.
+세부 인수 자료: [개발 자산 인벤토리](BR-C-ASSET-INVENTORY.md) A01~A21 및 [신규 엔진 인터페이스 계약](BR-C-ENGINE-CONTRACT.md). D01~D08은 엔진 계약 §1에서 사용자 승인되었으며 실제 구현 승인은 별개다.
 
 ## 1. AS-IS는 참고 프로토타입이다
 
@@ -31,7 +31,7 @@
 
 | AS-IS 근거 | 문제/설계 위험 | TO-BE 대응 |
 |---|---|---|
-| core.js 7615행, 일반·무한·고정 방어 규칙 한 모듈 | 변경 파급 및 모드 조건 결합; 줄 수 자체만으로 결함 단정하지 않음 | 시뮬레이션 공통 커널 + 모드별 명시적 규칙/스테이지 생성 |
+| core.js 7615행, 일반·무한·고정 방어 규칙 한 모듈 | 변경 파급 및 모드 조건 결합; 줄 수 자체만으로 결함 단정하지 않음 | 모드별 전투 루프 + 공통 계산/스테이지 데이터 |
 | main.js 4430행, 출격·저장·정산·UI·이벤트 흐름 | 오케스트레이션과 표시, 상태 변경이 섞임 | 명시적 앱 흐름 상태 머신, 도메인 명령 및 단일 저장 경로 |
 | store.prog/endedCycles/chapterEnds, CYCLE_LEVELS=60 | 숫자/위치가 사건 의미와 해금에 결합 | campaign catalog + stable stage/milestone ID |
 | roster/mates/store/BR의 영웅·펫·동료·편성 중복 표현 | 신규 캐릭터 추가 시 여러 표현과 가드 동기화 위험 | 캐릭터 정의, 소유·성장 상태, 편성의 독립 모델 |
@@ -90,15 +90,15 @@
 | HL01 | HOLD | 미확정 판 수·키트·경제·빈도 승인 후 |
 | HL02 | HOLD | DLC·미니 보스 세부 별도 승인 |
 
-## 5. TO-BE 아키텍처 (초안, 기술 결정은 코딩 총괄)
+## 5. TO-BE 아키텍처 (D01~D08 승인 반영)
 
-브라우저 클라이언트 게임 기준. 서버/DB/복잡한 프레임워크는 필요성 증명 전 도입하지 않는다. 현재 JS/Canvas 기반의 유효 자산을 이식하기 쉬우므로 언어/런타임 전환은 기본 전제 아님. 실제 파일/폴더 이름과 전투 공통화 수준은 코딩 총괄이 결정하며 사용자 승인된 기능 요구사항을 우선한다.
+브라우저 모듈러 모놀리스. [확정 기술 결정](BR-C-ENGINE-CONTRACT.md) §1을 따른다. TypeScript/Vite, Canvas 2D+DOM, IndexedDB. 서버 및 복잡한 프레임워크는 도입하지 않는다. 실제 파일 수를 설계 KPI로 삼지 않는다.
 
 ```text
 authoring/   MD 원본 및 빌드 시 compiler/검증
 data/        승인 stage, encounter, actor, event, service, asset catalog
 domain/      campaign, roster, growth, economy, village, defense, content
-simulation/  순수 combat kernel + runner/endless/defense 규칙
+simulation/  runner/endless/defense 루프 + 순수 공통 계산
 application/ game flow, commands, settlement, scene scheduler, query
 infra/       신규 save/snapshot, audio, asset loader, browser adapters
 ui/          battle renderer, village view, scene player, menus/HUD
@@ -124,7 +124,7 @@ tests/       unit, deterministic, scenario, mobile/benchmark
 
 ### E03/E04 — 전투 재구성
 
-- 공통 커널 후보: fixed-step, seeded RNG, 이동·충돌·투사체, 피해·상태 효과, entity lifecycle, visual event output. runner와 defense의 고유 웨이브·진행/종료·시설·게이트는 별도 모드 규칙. 공통화로 복잡성이 증가하면 순수 계산 함수 단위만 공유.
+- D05: 각 모드 전투 루프와 동일 외부 I/O 계약. fixed-step, seeded RNG, 이동·충돌·투사체·피해·상태 효과 중 실제 같은 계산만 공유한다. runner/endless는 동일 이동 전투를 재사용할 수 있고 defense의 웨이브·진행/종료·시설은 독립. 하나의 범용 step을 강제하지 않는다.
 - core/defense/facilities의 검증된 산식, 적/무기/병종/시설 테이블, 보스 행동 및 D8/DR 데이터는 기능 단위 이식. 기존 giant core를 새 코드의 필수 의존으로 두지 않는다. 새 설계에서 필요한 공통 기능 먼저 계약 후 코드 수용. 기존 60/10 레벨, legacy raid, 구 펫·영웅 이중 표현은 신규 제품에 필요 없다.
 - renderer/pix/audio 및 90시트 등 실제 승인 파일은 재사용 후보; 에셋 채택은 아트 manifest와 실물 확인 우선. 내부 해상도, 모바일 예산은 기존 제품 실측을 참고하여 새 기준 설정.
 
@@ -136,7 +136,7 @@ tests/       unit, deterministic, scenario, mobile/benchmark
 
 ## 6. 신규 제품 개발 방식
 
-권장: 기존 제품을 기준 SHA/태그 또는 읽기 전용 참조로 보존하고, 별도 개발 경로 또는 브랜치에서 신규 제품 골격 작성. 기존 공개 버전 및 저장과 혼동하지 않도록 분리. 신규 디렉터리/배포 URL/최종 교체 방식은 코딩 총괄이 사용자와 결정. 기존 제품 코드를 즉시 삭제하거나 배포를 전환하지 않는다.
+D01 승인: 같은 저장소의 squad-next/ 신규 앱. 기존 제품은 기준 SHA/태그 또는 읽기 전용 참조로 보존. 신규 URL/최종 배포 교체 방식은 별도 승인. 제품 코드·배포를 지금 수정하지 않는다.
 
 1. 목표 도메인·상태·인터페이스와 검증 전략 고정.
 2. 기존 자산 단위 인벤토리(이식/재작성/폐기/HOLD 및 의존성·테스트 증거).
@@ -146,4 +146,20 @@ tests/       unit, deterministic, scenario, mobile/benchmark
 
 ## 7. 검증 자산 및 제약
 
-tests/run.mjs, endgame.mjs, bosses.mjs, kits.mjs, mates.mjs, bond.mjs, story.mjs, town-flow.mjs, drfacilities.mjs, raidfront.mjs, recovery.mjs 등의 유효 시나리오/봇/fixture/성능 측정 재사용. 레거시 저장 변환·기존 해시 숫자·특정 구 파일/함수 구조 검사 등은 신규 제품 합격 조건에서 제외한다. 기존 승인 D8/DR 성능·정산·시설 기여, 일반 전투/무한 성장의 기능 및 공정성은 새 테스트로 검증. 원본 테스트와 결과는 참고 이력으로 보존. 실제 테스트/브라우저/CI 실행 없음; 구조 문제는 관찰된 결합에 대한 평가이며 전수 결함 판정 아님. 세부 원고·자산·키트/밸런스·프로젝트 경로/기술 스택은 HOLD 또는 제안. 구현 승인 전 제품 수정 없음.
+tests/run.mjs, endgame.mjs, bosses.mjs, kits.mjs, mates.mjs, bond.mjs, story.mjs, town-flow.mjs, drfacilities.mjs, raidfront.mjs, recovery.mjs 등의 유효 시나리오/봇/fixture/성능 측정 재사용. 레거시 저장 변환·기존 해시 숫자·특정 구 파일/함수 구조 검사 등은 신규 제품 합격 조건에서 제외한다. 기존 승인 D8/DR 성능·정산·시설 기여, 일반 전투/무한 성장의 기능 및 공정성은 새 테스트로 검증. 원본 테스트와 결과는 참고 이력으로 보존. 실제 테스트/브라우저/CI 실행 없음; 구조 문제는 관찰된 결합에 대한 평가이며 전수 결함 판정 아님. 세부 원고·자산·키트/밸런스와 배포 전환은 HOLD 또는 제안. 경로/기술 스택은 D01~D08 승인 계약 참조. 구현 승인 전 제품 수정 없음.
+
+## 8. 독립 기술검토 결과 (2026-12-11)
+
+기준 main `010b951c74616e03b138901cc481873093b649c1` / #231. 판정: 설계 조건부 적합 → D01~D08 사용자 선택으로 핵심 기술 결정 확정. 실제 코드 이식 및 출시 적합 판정은 미실행. 42개 요구사항 및 21개 자산군 ID를 유지한다. 출시 P0/P1과 V0 개발 순서는 분리한다.
+
+| 중요도 | 발견/위험 및 조치 | 인수 증거 |
+|---|---|---|
+| P0 | 기존 sw.js activate의 squad- 캐시 삭제 필터: 새 앱 캐시 접두사 분리, V0 SW 제외 | Q06 |
+| P0 | 저장·정산 원자성, 두 탭 최신 revision 재조회 경쟁: IndexedDB CAS + 작성권 epoch, 완료 후 성공 표시 | Q02/Q03/Q06 |
+| P0 | core.js RCAP 가변 전역·applyOp unknown fallback, defense.js 기본 Math.random: 인스턴스 설정·명시적 연산·시드 주입 | Q01, V0 |
+| P0 | storyview 시작 시 seen 저장, 구 tape/공개 가드: 발생·표시·완주·skip·선택·권리 분리, 미승인/unknown fail closed | Q04/Q05 |
+| P1 | core.step의 모드 혼합, render.js의 core/roster 의존: 모드별 루프 및 읽기 전용 projection, 산식·표현만 선별 | Q01 |
+| P1 | build-content-index.mjs는 출처 추적기이지 실행 컴파일러 아님: 승인된 구조화 필드만 결정론적 컴파일 | Q05/Q07 |
+| P1 | V0에서 실제 보스·L2 스킬 효과 누락 위험: D06 및 C09의 조기 수직 통합 | V0 인수 |
+
+검토 범위: core/defense/facilities/storyview/render/save/sw 및 대표 테스트, 색인 생성기, P01 승인 원고 정적 확인. 구조상 위험이지 기존 제품 실제 장애 입증 아님. 기존 v2.100.1 출시 검증 이력과 최신 sw.js v2.101.0 표기가 다르므로 이식 기준 제품 SHA 및 해당 시험 증거를 C00에서 재고정한다. 전체 소스 의존성·아트 실물·실제 테스트/모바일 성능 미검증. 기술 검토를 반복 문서화하지 말고 승인된 게이트 이후 V0로 검증한다.
