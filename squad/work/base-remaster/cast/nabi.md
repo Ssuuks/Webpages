@@ -58,24 +58,24 @@
 
 ```yaml
 sceneID: "join_nabi"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P02","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_user_direction_approved","anchor":"C1-P02 L10 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"I","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "SCENES.join_nabi 기존 ID 교정"
-event: "join"
-condition: "joined(nabi) AND 기존 합류 정산 후"
+event: "after_C1_P02_L10_victory"
+condition: "C1-P02 L10 승리 AND joined(nabi); 지급/표시 독립"
 requiredJoins: ["nabi"]
 requiredSeen: []
-cycleLStars: "누적 별30 실제 획득; L10~30 가능, 재도전/다중 합류/기존 저장 포함"
-location: "귀환/합류 화면; 지역 비고정"
+cycleLStars: "C1-P02 L10 승리; 별30 폐기, 기존 보유 권리 보존"
+location: "눈보라 기지 경계탑, 승리 결과 뒤"
 cast: ["nabi","cmd","narr"]
 purpose: "스스로 동료를 선택; 능청스러운 첫인상"
-conflictActionDecision: ["소리를 듣고 부대를 찾음","직접 합류 요청","저격 실력에 자신감을 보임"]
-lines: [{"who":"narr","text":"거대한 저격총을 멘 나비가 부대에 다가온다."},{"who":"nabi","text":"너희가 그 시끄러운 부대야?"},{"who":"nabi","text":"멀리서도 다 들리더라."},{"who":"nabi","text":"나도 데려가. 혼자는 이제 지겨워."},{"who":"narr","text":"나비가 자연스럽게 지휘관 옆에 선다."},{"who":"nabi","text":"저격은 잘해. 나머진 기대하지 마."}]
-cue: "졸린 반달눈; 마지막에 총을 어깨에 얹음"
-estimatedReadingSeconds: 11
+conflictActionDecision: ["경계탑 저격 행동은 SCENARIO L10 출격 전 컷","승리 뒤 스스로 내려와 합류 요청","나른한 태도와 실력 대비"]
+lines: [{"who":"narr","text":"경계탑에서 내려온 나비가 거대한 저격총을 어깨에 멘 채 부대에 다가온다."},{"who":"nabi","text":"너희가 그 시끄러운 부대야?"},{"who":"nabi","text":"멀리서도 다 들리더라."},{"who":"nabi","text":"나도 데려가. 혼자는 이제 지겨워."},{"who":"narr","text":"나비가 자연스럽게 지휘관 옆에 선다."},{"who":"nabi","text":"저격은 잘해. 나머진 기대하지 마."}]
+cue: "졸린 반달눈, 경계탑과 총신의 앞선 연출 연결; 선택 컷 미열람이어도 독립 완결"
+estimatedReadingSeconds: 14
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
-variants: "지휘관 옆에 서는 컷 미지원 시 대사만. 고정 눈보라 기지, 구조 성공, 방울 동시 출연 금지."
+variants: "P02 L10 고정 진행 지급, 기존 보유자 중복 지급 금지; 스킵/회상은 소유 변경 없음. 방울 소유/편성/읽기 비필수."
 crossReview: ["총괄"]
 canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 originalLine: "…너희가 그 시끄러운 부대? 기지가 너무 조용해서. 대답하는 사람이 있는 데로 왔어. / 혼자면 먹혀."
@@ -85,7 +85,7 @@ originalLine: "…너희가 그 시끄러운 부대? 기지가 너무 조용해�
 
 ```yaml
 sceneID: "br_nabi_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P02","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L10 이후 안전 귀환","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T","firstOfferCandidate":"P02 L10 안전 귀환","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "신규 정착 큐 후보; 현재 없음"
@@ -93,7 +93,7 @@ event: "first_town_return_after_join"
 condition: "joined(nabi) AND seen(join_nabi) AND town_open AND present(nabi) AND quiet"
 requiredJoins: ["nabi"]
 requiredSeen: ["join_nabi"]
-cycleLStars: "전체 회차; 현재 소유/조건 기준"
+cycleLStars: "P02 L10 지급 이후 안전 귀환; 실제 소유/현장 가드 유지"
 location: "광장/실제 열린 벤치"
 cast: ["nabi","cmd","narr"]
 purpose: "휴식 장소를 먼저 고름"
@@ -335,7 +335,7 @@ big: 0
 
 ```yaml
 sceneID: "br_nabi_daily_01"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.nabi[0] 보존"
@@ -361,7 +361,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_02"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -413,7 +413,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_04"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -491,7 +491,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_07"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -517,7 +517,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_08"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -543,7 +543,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_09"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -699,7 +699,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_15"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.nabi[2] 보존"
@@ -725,7 +725,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_16"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.nabi[3] 보존"
@@ -907,22 +907,22 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c1_snow"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_2","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"R","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "1회차 2장 종료 뒤; 선택 반응 후보, 메인 원문 보존"
 event: "progress_reaction"
-condition: "joined(nabi) AND 기존 2장 종료 및 나비 소유"
+condition: "joined(nabi) AND seen(dawn1_2) AND 실제 현장 가능·비경보 AND 최신 사건 맥락"
 requiredJoins: ["nabi"]
 requiredSeen: []
 cycleLStars: "1회차 L20 이후; 늦은 합류 회상"
 location: "기존 장면/귀환/광장"
 cast: ["nabi"]
-purpose: "진행 상태에 맞는 나비의 선택"
+purpose: "고립된 기지와 사람이 있는 마을의 대비; 새로운 과거 사건 공개 없음"
 conflictActionDecision: ["실제 사건 확인","짧은 반응","다음 행동"]
-lines: [{"who":"nabi","text":"여긴 익숙해. 바람부터 다르거든."}]
+lines: [{"who":"narr","text":"나비가 광장에서 바람에 흔들리는 깃발을 바라본다."},{"who":"nabi","text":"기지에선 바람 소리만 들릴 때가 많았어."},{"who":"narr","text":"광장 쪽에서 주민들의 웃음소리가 들린다."},{"who":"nabi","text":"…여긴 좀 시끄럽네."},{"who":"nabi","text":"뭐, 나쁘진 않아."}]
 cue: "기본 표정; 중요한 때 눈 뜨기 후보"
-estimatedReadingSeconds: 3
+estimatedReadingSeconds: 13
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "이미 지역이 소개된 뒤; 기지 이름 설명은 메인에 맡김; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]

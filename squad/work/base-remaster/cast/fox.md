@@ -94,7 +94,7 @@ originalLine: "무너진 휴게소. 솥에서 국밥 냄새가 난다. / …문 
 
 ```yaml
 sceneID: "br_fox_settle"
-placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"T"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"T","firstOfferCandidate":"P01 town_open / P02 진입","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 정착 큐 요청; 현재 없음"
@@ -349,7 +349,7 @@ originalLine: ["…나도 이번엔 안 던질게.","부럽네. 그럼 옆에서
 
 ```yaml
 sceneID: "br_fox_daily_01"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01","firstOfferCandidate":"P01 town_open / P02 진입","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "PLAZA_LINES.fox[0]"
@@ -376,7 +376,7 @@ originalLine: "고개 너머에서 온 사람들, 다 배고픈 얼굴이었어�
 
 ```yaml
 sceneID: "br_fox_daily_02"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L6~9","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "PLAZA_LINES.fox[1]"
@@ -403,7 +403,7 @@ originalLine: "광장 벤치 고쳤어요. 앉아 봐요. …안 부서지죠?"
 
 ```yaml
 sceneID: "br_fox_daily_03"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "fox"
 status: "correction"
 runtimeMapping: "PLAZA_LINES.fox[2]"
@@ -457,7 +457,7 @@ originalLine: "보리 선생님이 살찐대요. 그래서 반찬을 늘렸어�
 
 ```yaml
 sceneID: "br_fox_daily_05"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01","firstOfferCandidate":"P01 town_open / P02 진입","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "townworld.js fox.lines[0]"
@@ -484,7 +484,7 @@ originalLine: "준비운동부터 해요."
 
 ```yaml
 sceneID: "br_fox_daily_06"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01","firstOfferCandidate":"P02 L1~4","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "townworld.js fox.lines[1]"
@@ -511,7 +511,7 @@ originalLine: "끝나면 따뜻한 거 먹고 가요."
 
 ```yaml
 sceneID: "br_fox_daily_07"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01","firstOfferCandidate":"P02 L1~4","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -589,7 +589,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_10"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01","firstOfferCandidate":"P02 L1~4","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -823,7 +823,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_pair_bori_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"B","anchor":"both_eligible_present","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","One form only: compact result OR optional expanded life scene."]}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"B","anchor":"both_eligible_present","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","One form only: compact result OR optional expanded life scene."],"firstOfferCandidate":"P02 L6~9","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "기존 PAIR_LINES[1] 교정 후보; compactFallback 두 줄만 기존 결과 UI, 확장 마을 큐는 별도 요청"
@@ -877,7 +877,7 @@ canonRefs: ["RELATIONSHIPS.md fox/bori","context/fox.md"]
 
 ```yaml
 sceneID: "br_fox_pair_nabi_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."],"firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 문서 후보; 현행 자동 표시 없음"
@@ -929,7 +929,7 @@ canonRefs: ["RELATIONSHIPS.md fox/nabi","roster.js HEROES.fox/nabi","townworld.j
 
 ```yaml
 sceneID: "br_fox_progress_01"
-placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"raid_form","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"T"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L5 첫 결성 이후 안전 귀환","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T","firstOfferCandidate":"P02 L6~9","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -937,16 +937,16 @@ event: "progress_reaction"
 condition: "town_open AND joined(fox) AND seen(raid_form) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
 requiredJoins: ["fox"]
 requiredSeen: ["raid_form"]
-cycleLStars: "C1-P02 이후 첫 방어 실제 결성 뒤; 정확한 앵커 HOLD"
+cycleLStars: "C1-P02 L5 이후 실제 수비대 결성 및 안전 복귀"
 location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "첫 수비대의 구체 결과에 반응"
 conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
-lines: [{"who":"fox","text":"북소리 나면 혼자 밖으로 나가지 마요. 필요한 거 있으면 같이 챙겨요."}]
+lines: [{"who":"narr","text":"모루가 국밥집 입구에 놓인 빈 의자를 안쪽으로 옮긴다."},{"who":"fox","text":"다음에 북소리 나면 여기로 와요. 혼자 밖에 나가지 말고."},{"who":"fox","text":"필요한 거 있으면 같이 챙겨요."}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
-estimatedReadingSeconds: 5
+estimatedReadingSeconds: 9
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
-variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
+variants: "실제 안전한 국밥집/현장 가능 시. 시설/소품 불가 시 기존 한 줄 반응으로 대체. 실제 방어 승리·목격/생존 수 단정 금지; 다음 큰 사건 이후 회상/생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","story.js SCENES.raid_form","CANON.md"]
 ```
@@ -955,7 +955,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.raid_form","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_02"
-placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"R"}
+placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"R","firstOfferCandidate":"P01 town_open / P02 진입","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -981,7 +981,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_1","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_03"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_2","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"H","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -992,11 +992,11 @@ requiredSeen: ["dawn1_2"]
 cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
 location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
-purpose: "레이더와 기지장의 구체 결과에 반응"
+purpose: "기지 귀환자를 돌보는 현재 행동; 빙수의 생사·정체 확증 없음"
 conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
-lines: [{"who":"fox","text":"기계는 멈췄는데 자리는 못 떠났네요. 오늘은 돌아온 사람들부터 챙겨요."}]
+lines: [{"who":"narr","text":"모루가 국밥을 그릇에 담아 돌아온 사람들에게 내놓는다."},{"who":"fox","text":"오늘은 돌아온 사람들부터 챙겨요."},{"who":"fox","text":"추운 데서 고생했잖아요. 식기 전에 먹어요."}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
-estimatedReadingSeconds: 5
+estimatedReadingSeconds: 9
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
 variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
 crossReview: ["총괄 (요청)"]

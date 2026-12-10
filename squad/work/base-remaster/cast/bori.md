@@ -74,15 +74,15 @@ canonRefs: ["story.js SCENES.join_bori","WORLD R7/R8","BASE-REMASTER §2"]
 
 ```yaml
 sceneID: "join_bori"
-placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / accumulated stars","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","정착 후 전투 소유 분리 승인; 실제 별 수 HOLD."],"flowCandidate":"T"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_user_direction_approved","anchor":"P01 정착 완료 AND 누적 별50","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","정착 후 전투 소유 분리 승인; 실제 별 수 HOLD.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "SCENES.join_bori ID 보존; BR4 실제 소유 후 after 큐 후보"
 event: "after_existing_join"
-condition: "discovered(bori) AND settled(bori) AND town_open AND joined(bori) AND NOT seen(join_bori); 지급은 누적 별 조건 확정 후"
+condition: "discovered(bori) AND settled(bori) AND town_open AND 누적 실제 별50 이상 AND joined(bori) AND NOT seen(join_bori); 지급과 표시 독립"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "P01 정착 이후 누적 별 조건; 기존 35 후보 재산정 HOLD; 의료 서비스 독립"
+cycleLStars: "P01 정착 이후 누적 별50 이상; 재도전 최고별만, 기존 권리 보존"
 location: "마을 보건소"
 cast: ["bori","cmd"]
 purpose: "자발적 전투 합류"
@@ -91,7 +91,7 @@ lines: [{"who":"bori","text":"지휘관님, 다음 출격에는 저도 데려가
 cue: "기존 획득 카드/편성 명시 선택; 새 보상 없음"
 estimatedReadingSeconds: 20
 skipReplay: "기존 seen 시작 시 기록, skip/지난 이야기 유지; 지급은 joinByProgress; 카드 ack 별도"
-variants: "기존 L8 지급은 현행 제품 이력. 발견/정착/소유/ack/seen 독립; 구 저장 재지급 금지. 기존 잘못된 첫 대사 재사용 금지."
+variants: "기존 L8 지급은 제품 이력. 발견/정착/실제 누적 별50/소유/ack/seen 독립; 구 저장 권리 보존 및 재지급 금지. 기존 잘못된 첫 대사 재사용 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 156~159","roster.js MATES","mates.js joinByProgress","chronicle.js dueScenes"]
 originalLine: "고개 보건소. 잠든 사람들 사이에서 누군가 고개를 든다. / 쏘지 마요! …아니, 쏴요. 외피만 깨요. 이 사람들 아직 자는 거예요."
@@ -101,7 +101,7 @@ originalLine: "고개 보건소. 잠든 사람들 사이에서 누군가 고개�
 
 ```yaml
 sceneID: "br_bori_settle"
-placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"I"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"I","firstOfferCandidate":"P01 town_open / P02 진입","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "정착 큐 후보; 의료 서비스와 전투 소유 분리"
@@ -364,7 +364,7 @@ need: "dawn1_1"
 
 ```yaml
 sceneID: "br_bori_daily_01"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01","firstOfferCandidate":"P02 L1~4","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.bori[0]"
@@ -391,7 +391,7 @@ originalLine: "명부에 오늘 이름 셋 더 적었어요. 다 깨어 있는 �
 
 ```yaml
 sceneID: "br_bori_daily_02"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01","firstOfferCandidate":"P01 town_open / P02 진입","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.bori[1]"
@@ -445,7 +445,7 @@ originalLine: "지휘관님, 물 마셨어요? 안 마셨죠. 여기요."
 
 ```yaml
 sceneID: "br_bori_daily_04"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L6~9","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.bori[3]"
@@ -473,7 +473,7 @@ mate: "fox"
 
 ```yaml
 sceneID: "br_bori_daily_05"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01","firstOfferCandidate":"P01 town_open / P02 진입","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "townworld.MATES.bori.lines[0]"
@@ -500,7 +500,7 @@ originalLine: "다친 사람 없죠? 있으면 바로 와요"
 
 ```yaml
 sceneID: "br_bori_daily_06"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01","firstOfferCandidate":"P02 L1~4","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "townworld.MATES.bori.lines[1]"
@@ -527,7 +527,7 @@ originalLine: "물은 끓여 마셔요!"
 
 ```yaml
 sceneID: "br_bori_daily_07"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L6~9","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "townworld.MATES.bori.lines[2]"
@@ -554,7 +554,7 @@ originalLine: "오늘은 반창고가 남았어요"
 
 ```yaml
 sceneID: "br_bori_daily_08"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -658,7 +658,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_12"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01","firstOfferCandidate":"P02 L1~4","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -840,7 +840,7 @@ canonRefs: ["RELATIONSHIPS.md 짤랑–보리","CHARACTERS.md §5.2 짤랑","tow
 
 ```yaml
 sceneID: "br_bori_progress_01"
-placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"I"}
+placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"I","firstOfferCandidate":"P01 town_open / P02 진입","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -853,9 +853,9 @@ location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "우락이 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"금관이 깨지자 그렇게 사라지다니…… 처음 보는 일이에요. 그림으로라도 남겨 둘게요."}]
+lines: [{"who":"narr","text":"보리가 보건소에서 우락이의 그림 옆에 금관 그림을 그려 넣는다."},{"who":"bori","text":"금관이 깨지자 그렇게 사라지다니…… 처음 보는 일이에요."},{"who":"narr","text":"보리가 그림 아래에 작은 물음표를 적는다."},{"who":"bori","text":"그림으로라도 남겨 둘게요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 7
+estimatedReadingSeconds: 10
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "최신 반응 우선. 사건 전·경보·현장 불가 시 생략. 직접 미목격 시 보고를 듣고 기록한다는 지문으로 처리. C1 인간 정체/미러 확증 금지. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
@@ -866,7 +866,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_1"]
 
 ```yaml
 sceneID: "br_bori_progress_02"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_2","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"R","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -879,9 +879,9 @@ location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "빙수 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"추운 데 다녀오신 분들, 따뜻한 데서 좀 쉬세요. 어디 불편하시면 바로 오시고요."}]
+lines: [{"who":"narr","text":"보리가 보건소에 따뜻한 물을 준비한다."},{"who":"bori","text":"추운 데 다녀오신 분들, 따뜻한 데서 좀 쉬세요."},{"who":"bori","text":"어디 불편하시면 바로 오시고요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 6
+estimatedReadingSeconds: 8
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
