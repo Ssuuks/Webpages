@@ -55,6 +55,7 @@ NPC 정착(C1 엔딩) → 개발 서비스(C2 각 지역) → 엔딩 지급(별 
 
 ```yaml
 sceneID: "br_eutteum_discover"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-END","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "C1 ending1 파티 후일담 신규 후보; 총괄 큐 HOLD"
@@ -82,6 +83,7 @@ compactFallback: "으뜸. 명실상부한 당대 최고의 지성이자 발명�
 
 ```yaml
 sceneID: "br_eutteum_settle"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-END","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "C1 NPC 정착 큐 후보"
@@ -109,6 +111,7 @@ compactFallback: "좌측은 미검증, 우측은 검증 완료. 가운데는 내
 
 ```yaml
 sceneID: "br_eutteum_join"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C2-END","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 엔딩 지급(총괄/엔진) 후 획득 카드; 장면 스킵으로 지급 취소 금지"
@@ -136,6 +139,8 @@ compactFallback: "내 기술의 운용을 남에게 일임할 수는 없지. 앞
 
 ```yaml
 sceneID: "br_eutteum_bond_01"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=0 AND C2 엔딩 완료"
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 BOND_LINES.eutteum[0] 후보; 점수 need 기존 배열"
@@ -163,6 +168,8 @@ compactFallback: "기술적 정체의 전형이지. …너 같은 사람들이 �
 
 ```yaml
 sceneID: "br_eutteum_bond_02"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=10 AND C2 엔딩 완료"
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 BOND_LINES.eutteum[1] 후보; 점수 need 기존 배열"
@@ -190,6 +197,8 @@ compactFallback: "……귀무가설 기각. 내일 다시 하자."
 
 ```yaml
 sceneID: "br_eutteum_bond_03"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=30 AND C2 엔딩 완료"
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 BOND_LINES.eutteum[2] 후보; 점수 need 기존 배열"
@@ -217,6 +226,8 @@ compactFallback: "오만하고 독선적이었어. 사소한 논리적 비약도
 
 ```yaml
 sceneID: "br_eutteum_bond_04"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=60 AND C2 엔딩 완료"
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 BOND_LINES.eutteum[3] 후보; 점수 need 기존 배열"
@@ -244,6 +255,8 @@ compactFallback: "내가 몇 년 동안 해결하지 못한 문제를, 그 애�
 
 ```yaml
 sceneID: "br_eutteum_bond_05"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "joined(eutteum) AND syncBond 순서 p>=100 AND C2 엔딩 완료"
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 BOND_LINES.eutteum[4] 후보; 점수 need 기존 배열"
@@ -274,6 +287,8 @@ compactFallback: "그 비합리적인 신뢰를 내 계획의 공리로 채택�
 
 ```yaml
 sceneID: "br_eutteum_camp_01"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+effectiveCondition: "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=0"
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.eutteum[0] 신규 후보"
@@ -301,6 +316,8 @@ big: 0
 
 ```yaml
 sceneID: "br_eutteum_camp_02"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+effectiveCondition: "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=1"
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.eutteum[1] 신규 후보"
@@ -328,6 +345,8 @@ big: 0
 
 ```yaml
 sceneID: "br_eutteum_camp_03"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+effectiveCondition: "joined(eutteum) AND campInfo.due AND 대상 eutteum AND q=2"
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.eutteum[2] 신규 후보"
@@ -358,6 +377,7 @@ NPC 정착 이후 실제 현장 조건 충족 시 아래 생활 원고 이용 �
 
 ```yaml
 sceneID: "br_eutteum_daily_01"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -383,6 +403,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_02"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -408,6 +429,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_03"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -433,6 +455,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_04"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -458,6 +481,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_05"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -483,6 +507,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_06"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -508,6 +533,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_07"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -533,6 +559,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_08"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -558,6 +585,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_09"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -583,6 +611,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_10"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-END"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -608,6 +637,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_11"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -633,6 +663,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_12"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -658,6 +689,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_13"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -683,6 +715,8 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_14"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"actualReadRequired":["br_eutteum_bond_02"],"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
+effectiveCondition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보 AND 인연2 실제 열람 AND joined(eutteum)"
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -708,6 +742,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_15"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -733,6 +768,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_16"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"eutteum","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -758,6 +794,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_17"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -783,6 +820,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_18"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -808,6 +846,8 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_daily_19"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R5","anchor":"after_settle_and_existing_guard","publicBondCandidate":5,"requiresActualCombatOwnership":true,"actualReadRequired":["br_eutteum_bond_05"],"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
+effectiveCondition: "NPC정착(eutteum) AND 실제 현장 가능 AND 비경보 AND 인연5 실제 열람 AND joined(eutteum)"
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "NPC/소유 이후 생활 idle 후보; 실제 무점수/소유 plaza 표시 분리"
@@ -836,6 +876,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_pair_mungchi_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"B","anchor":"both_eligible_present","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 컷; 결과 PAIR_LINES와 별개, 필수 서사 아님"
@@ -861,6 +902,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_pair_fox_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 컷; 결과 PAIR_LINES와 별개, 필수 서사 아님"
@@ -873,7 +915,7 @@ location: "국밥집"
 cast: ["narr","eutteum","fox"]
 purpose: "한계효용"
 conflictActionDecision: ["한계효용","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"모루가 으뜸 앞에 국밥을 놓는다."},{"who":"eutteum","text":"Ceteris paribus, 소비 단위가 증가할수록 한계효용은 체감하는 경향이 있어. 두 번째 그릇의 효용 증분은 첫 번째보다 작겠지."},{"who":"narr","text":"으뜸이 국밥을 다 먹고 빈 그릇을 들어 올린다."},{"who":"eutteum","text":"한 그릇 더."},{"who":"fox","text":"두 번째는 별로라며?"},{"who":"eutteum","text":"총효용이 감소한다고 말한 적은 없어. …그리고 네 국밥은 이상치야."}]
+lines: [{"who":"narr","text":"모루가 으뜸 앞에 국밥을 놓는다."},{"who":"eutteum","text":"Ceteris paribus, 소비 단위가 증가할수록 한계효용은 체감하는 경향이 있어. 두 번째 그릇의 효용 증분은 첫 번째보다 작겠지."},{"who":"narr","text":"으뜸이 국밥을 다 먹고 빈 그릇을 들어 올린다."},{"who":"eutteum","text":"한 그릇 더."},{"who":"fox","text":"두 번째는 별로라면서요?"},{"who":"eutteum","text":"총효용이 감소한다고 말한 적은 없어. …그리고 네 국밥은 이상치야."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 25
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -886,6 +928,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_pair_bori_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"L","anchor":"later_context","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 컷; 결과 PAIR_LINES와 별개, 필수 서사 아님"
@@ -898,7 +941,7 @@ location: "보건소/실제 정착"
 cast: ["eutteum","bori","narr"]
 purpose: "개체 간 편차"
 conflictActionDecision: ["개체 간 편차","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"수면 요구량의 개체 간 편차를 고려하지 않은 일률적인 권고는 과학적으로 조악해."},{"who":"bori","text":"그러니까 으뜸의 검사 결과로 얘기하는 거야."},{"who":"narr","text":"보리가 으뜸 자신의 검사표를 내민다."},{"who":"eutteum","text":"……주장의 경험적 근거가 내 데이터라면 반박의 여지가 없군."},{"who":"bori","text":"오늘은 쉬어."},{"who":"eutteum","text":"내일 오전까지는 연구실 폐쇄. 데이터가 더 나빠지면 연구에도 손실이니까."}]
+lines: [{"who":"eutteum","text":"수면 요구량의 개체 간 편차를 고려하지 않은 일률적인 권고는 과학적으로 조악해."},{"who":"bori","text":"그러니까 으뜸 씨 검사 결과로 얘기하는 거예요."},{"who":"narr","text":"보리가 으뜸 자신의 검사표를 내민다."},{"who":"eutteum","text":"……주장의 경험적 근거가 내 데이터라면 반박의 여지가 없군."},{"who":"bori","text":"오늘은 쉬세요."},{"who":"eutteum","text":"내일 오전까지는 연구실 폐쇄. 데이터가 더 나빠지면 연구에도 손실이니까."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 24
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -911,6 +954,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_pair_newt_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 컷; 결과 PAIR_LINES와 별개, 필수 서사 아님"
@@ -923,7 +967,7 @@ location: "작업장"
 cast: ["narr","newt","eutteum"]
 purpose: "경계조건"
 conflictActionDecision: ["경계조건","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"으뜸이 완성한 안전한 생활 장치를 작업실 밖으로 옮기려 한다. 문틀에 걸린다."},{"who":"newt","text":"야, 이거 문으로 못 나가겠는데?"},{"who":"eutteum","text":"설계상의 오류는 아니야. 장치 자체의 기능적 요구조건은 전부 충족했어."},{"who":"newt","text":"문은 요구조건 아니었냐?"},{"who":"narr","text":"으뜸이 문틀을 한 번 보고, 완성품을 한 번 본다."},{"who":"eutteum","text":"영차. 문의 확장을 건의하지."},{"who":"newt","text":"기계부터 분해해."},{"who":"eutteum","text":"……비가역적 개축보다 가역적 분해가 우선이라는 건 인정하지."}]
+lines: [{"who":"narr","text":"으뜸이 완성한 안전한 생활 장치를 작업실 밖으로 옮기려 한다. 문틀에 걸린다."},{"who":"newt","text":"허허, 이거 문으로 못 나가겠는데?"},{"who":"eutteum","text":"설계상의 오류는 아니야. 장치 자체의 기능적 요구조건은 전부 충족했어."},{"who":"newt","text":"문은 요구조건이 아니었나?"},{"who":"narr","text":"으뜸이 문틀을 한 번 보고, 완성품을 한 번 본다."},{"who":"eutteum","text":"영차. 문의 확장을 건의하지."},{"who":"newt","text":"기계부터 분해하게."},{"who":"eutteum","text":"……비가역적 개축보다 가역적 분해가 우선이라는 건 인정하지."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 29
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -936,6 +980,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_pair_cat_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 컷; 결과 PAIR_LINES와 별개, 필수 서사 아님"
@@ -948,7 +993,7 @@ location: "행정부/광장"
 cast: ["narr","eutteum","cat"]
 purpose: "의사결정의 비용"
 conflictActionDecision: ["의사결정의 비용","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"공용 물품의 위치를 정하는 작은 회의가 시작된다."},{"who":"eutteum","text":"집단적 의사결정은 정보 교환 비용을 수반해. 가장 유능한 구성원에게 권한을 위임하면 그 비용을 상당히 절감할 수 있지."},{"who":"cat","text":"그래서 누가 결정하는데?"},{"who":"eutteum","text":"논의할 필요가 있나? 나."},{"who":"cat","text":"좋아. 그럼 이 상자들 위치도 네가 하나씩 정하고 이름표도 달아."},{"who":"narr","text":"쪽지가 쌓인 상자들을 가리킨다."},{"who":"eutteum","text":"……업무의 집행까지 집중시키자는 주장은 한 적 없어."}]
+lines: [{"who":"narr","text":"공용 물품의 위치를 정하는 작은 회의가 시작된다."},{"who":"eutteum","text":"집단적 의사결정은 정보 교환 비용을 수반해. 가장 유능한 구성원에게 권한을 위임하면 그 비용을 상당히 절감할 수 있지."},{"who":"cat","text":"그래서 누가 결정합니까?"},{"who":"eutteum","text":"논의할 필요가 있나? 나."},{"who":"cat","text":"좋습니다. 그럼 이 상자들 위치도 하나씩 정하고 이름표도 달아 주세요."},{"who":"narr","text":"쪽지가 쌓인 상자들을 가리킨다."},{"who":"eutteum","text":"……업무의 집행까지 집중시키자는 주장은 한 적 없어."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 29
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -961,6 +1006,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_pair_nabi_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Quality pass: independent multi-line optional scene reserved for growth. Only nabi must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."]}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 컷; 결과 PAIR_LINES와 별개, 필수 서사 아님"
@@ -973,7 +1019,7 @@ location: "안전한 시험 기록대"
 cast: ["narr","eutteum","nabi"]
 purpose: "무손실 압축"
 conflictActionDecision: ["무손실 압축","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"나비가 시험 기록을 내민다."},{"who":"eutteum","text":"어땠지?"},{"who":"nabi","text":"맞아."},{"who":"eutteum","text":"극단적인 정보 압축이군. 명중 여부만 추출하고 그 외의 관측값은 전부 소거했어."},{"who":"eutteum","text":"부가적인 관측 사항은?"},{"who":"nabi","text":"없어."},{"who":"narr","text":"으뜸이 기록지를 들여다본다. 실제 수치는 빠짐없이 적혀 있다."},{"who":"eutteum","text":"……구두 통신은 손실 압축, 문서는 무손실이라. 적합한 통신 규약이군."}]
+lines: [{"who":"narr","text":"나비가 시험 기록을 내민다."},{"who":"eutteum","text":"어땠지?"},{"who":"nabi","text":"…맞혔어."},{"who":"eutteum","text":"극단적인 정보 압축이군. 명중 여부만 추출하고 그 외의 관측값은 전부 소거했어."},{"who":"eutteum","text":"부가적인 관측 사항은?"},{"who":"nabi","text":"없어."},{"who":"narr","text":"으뜸이 기록지를 들여다본다. 실제 수치는 빠짐없이 적혀 있다."},{"who":"eutteum","text":"……구두 통신은 손실 압축, 문서는 무손실이라. 적합한 통신 규약이군."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 22
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -986,6 +1032,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_pair_penguin_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 컷; 결과 PAIR_LINES와 별개, 필수 서사 아님"
@@ -998,7 +1045,7 @@ location: "통신소/실제 안내"
 cast: ["eutteum","penguin","narr"]
 purpose: "전달의 대상"
 conflictActionDecision: ["전달의 대상","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"eutteum","text":"보고서의 인식론적 전제와 관측의 불확실성을 명시해. 자의적인 생략은 금지야."},{"who":"penguin","text":"이걸 마을 사람들한테 그대로 읽어 주라고?"},{"who":"narr","text":"방울이 으뜸의 보고서에서 주민에게 필요한 행동 안내를 따로 뽑아 보여 준다."},{"who":"eutteum","text":"원문 보존에 행동 지침을 병기했군. 의미의 훼손이 없다면 효율적인 이중 채널이야."}]
+lines: [{"who":"eutteum","text":"보고서의 인식론적 전제와 관측의 불확실성을 명시해. 자의적인 생략은 금지야."},{"who":"penguin","text":"이걸 마을 사람들한테 그대로 읽어 드리라고요?"},{"who":"narr","text":"방울이 으뜸의 보고서에서 주민에게 필요한 행동 안내를 따로 뽑아 보여 준다."},{"who":"eutteum","text":"원문 보존에 행동 지침을 병기했군. 의미의 훼손이 없다면 효율적인 이중 채널이야."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 22
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -1011,6 +1058,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_pair_sprite_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"L","anchor":"later_context","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 컷; 결과 PAIR_LINES와 별개, 필수 서사 아님"
@@ -1036,6 +1084,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_pair_puppy_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"eutteum","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 컷; 결과 PAIR_LINES와 별개, 필수 서사 아님"
@@ -1061,6 +1110,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_pair_click_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"L","anchor":"later_context","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After deulkkak verified record; NPC settled suffices."]}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 컷; 결과 PAIR_LINES와 별개, 필수 서사 아님"
@@ -1105,6 +1155,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_progress_c2_01"
+placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"dawn2_1_recovery_confirmed","notes":["Piercing entry unlock precedes this post-recovery scene; explosive after research. Do not delay piercing."],"flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "C2-P01 관통·작렬 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
@@ -1130,6 +1181,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_progress_c2_02"
+placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"C2-P02_test_record","flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "C2-P02 빙결 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
@@ -1155,6 +1207,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_progress_c2_03"
+placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak_verified_record","flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "C2-P03 전격 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
@@ -1180,6 +1233,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_progress_c2_04"
+placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"C2-P04_forest_residual_reveal","flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "C2-P04 부식 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
@@ -1205,6 +1259,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_progress_c2_05"
+placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"C2-P05_evacuation_shutdown_safety_review","flowCandidate":"I"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "C2-P05 속사 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
@@ -1230,6 +1285,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_progress_c2_06"
+placement: {"state":"draft","kind":"progress","role":"MAIN_SERVICE_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"C2-P06_bori_review_healing_ammo_before_final","notes":["Mandatory healing ammo independent of optional SALUS bond5 and ownership."],"flowCandidate":"M"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "C2-P06 치료탄 해금 관련 메인 대화 후보; 실제 지급 트리거 별도"
@@ -1258,6 +1314,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_combat_01"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "MATE_LINES.eutteum.call"
@@ -1283,6 +1340,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_combat_02"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "MATE_LINES.eutteum.star5"
@@ -1308,6 +1366,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_combat_03"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "HEROES.eutteum.line 후보"
@@ -1333,6 +1392,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_combat_04"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "PETS.eutteum.line 후보"
@@ -1358,6 +1418,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_combat_05"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "출격 전 카드 후보"
@@ -1383,6 +1444,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_combat_06"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "SHOUT_LINES.eutteum 후보; 실제 효과 컷인만"
@@ -1408,6 +1470,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_combat_07"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "결과/효과 알림 후보"
@@ -1433,6 +1496,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_combat_08"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "WIN_LINES.eutteum"
@@ -1458,6 +1522,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_combat_09"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "결과 카드 후보"
@@ -1483,6 +1548,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_combat_10"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "강화 결과 카드 후보"
@@ -1508,6 +1574,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGR
 
 ```yaml
 sceneID: "br_eutteum_combat_11"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "eutteum"
 status: "proposed"
 runtimeMapping: "FIRE_LINES 후보; 기존 최고 p/s>=3 선정 불변, 엔딩 신규 지급 직후는 대개 미선정"

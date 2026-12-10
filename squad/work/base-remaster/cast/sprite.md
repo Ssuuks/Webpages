@@ -42,6 +42,7 @@
 
 ```yaml
 sceneID: "br_sprite_discover"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P04","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 1회차 L33 카드 전 후보; 놓치면 join_sprite에서 발견 회상"
@@ -67,6 +68,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "join_sprite"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P04","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "SCENES.join_sprite 기존 when.join 보존"
@@ -94,6 +96,7 @@ compactFallback: "신호탄 보고 왔구나! 요즘 숲길에 좀비가 부쩍 
 
 ```yaml
 sceneID: "br_sprite_settle"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P04","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 정착 큐 후보"
@@ -120,6 +123,7 @@ compactFallback: "마을 침대는 너무 푹신해! 오늘은 담요로 잘래.
 
 ```yaml
 sceneID: "br_sprite_bond_01"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "BOND_LINES.sprite[0] 기존 위치; 확장 또는 compact 중 하나"
@@ -148,6 +152,7 @@ bondStage: 1
 
 ```yaml
 sceneID: "br_sprite_bond_02"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "BOND_LINES.sprite[1] 기존 위치; 확장 또는 compact 중 하나"
@@ -176,6 +181,7 @@ bondStage: 2
 
 ```yaml
 sceneID: "br_sprite_bond_03"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "BOND_LINES.sprite[2] 기존 위치; 확장 또는 compact 중 하나"
@@ -204,6 +210,7 @@ bondStage: 3
 
 ```yaml
 sceneID: "br_sprite_bond_04"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "BOND_LINES.sprite[3] 기존 위치; 확장 또는 compact 중 하나"
@@ -232,6 +239,7 @@ bondStage: 4
 
 ```yaml
 sceneID: "br_sprite_bond_05"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "BOND_LINES.sprite[4] 기존 위치; 확장 또는 compact 중 하나"
@@ -260,6 +268,7 @@ bondStage: 5
 
 ```yaml
 sceneID: "br_sprite_camp_01"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.sprite[0] 기존 q 순서/답 둘/big 유지"
@@ -286,6 +295,7 @@ camp: {"q":"차 마실래? 쓴 거, 단 거.","a":[["쓴 거","진짜? 나도 �
 
 ```yaml
 sceneID: "br_sprite_camp_02"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.sprite[1] 기존 q 순서/답 둘/big 유지"
@@ -312,6 +322,7 @@ camp: {"q":"손 줘 봐. …이 굳은살, 뭘 오래 잡았던 거야?","a":[["
 
 ```yaml
 sceneID: "br_sprite_camp_03"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.sprite[2] 기존 q 순서/답 둘/big 유지"
@@ -338,6 +349,7 @@ camp: {"q":"지휘관은 잊는 게 편해, 기억하는 게 편해?","a":[["기
 
 ```yaml
 sceneID: "br_sprite_daily_01"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P04"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -363,6 +375,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_02"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P04"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -388,6 +401,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_03"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P04"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -413,6 +427,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_04"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -438,6 +453,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_05"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -463,6 +479,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_06"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P04"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.sprite[0] 교정/보존; 원래 가드 유지"
@@ -488,6 +505,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_07"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.sprite[1] 교정/보존; 원래 가드 유지"
@@ -513,6 +531,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_08"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.sprite[2] 교정/보존; 원래 가드 유지"
@@ -538,6 +557,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_09"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.sprite[3] 교정/보존; 원래 가드 유지"
@@ -563,6 +583,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_10"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P04"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -588,6 +609,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_11"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -613,6 +635,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_12"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -638,6 +661,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_13"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -663,6 +687,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_14"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -688,6 +713,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_15"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -713,6 +739,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_16"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -738,6 +765,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_17"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -763,6 +791,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_18"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -788,6 +817,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_19"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -813,6 +843,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_daily_20"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R5","anchor":"after_settle_and_existing_guard","publicBondCandidate":5,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 PLAZA/town 생활 후보; 별도 채택"
@@ -838,6 +869,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_pair_bori_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 생활 교류 후보; 기존 덱 PAIR_LINES와 별개"
@@ -863,6 +895,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_pair_bori_02"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"sprite","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 생활 교류 후보; 이름 관리 역할 공유"
@@ -888,6 +921,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_pair_cat_01"
+placement: {"state":"draft","kind":"pair","role":"EXISTING_RESULT_HOOK","review":"cross_review_inherited_placement_first_pass","band":"RESULT","anchor":"actual_pairLine_first_match_both_public_s3","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Corrected against current source: actual deck pairLine result, not new town event or star lock."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "PAIR_LINES[기존 ids sprite,cat] 전투 덱 쌍 교정 후보: 실제 첫 매치·양쪽 덱 s>=3"
@@ -915,6 +949,7 @@ compactFallback: "이슬: 쪽지! 차를 얼마나 더 마실지 회의하자! /
 
 ```yaml
 sceneID: "br_sprite_progress_first_forest"
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"C1-P04_after_join","flowCandidate":"I"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
@@ -940,6 +975,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_progress_first_residual"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
@@ -965,6 +1001,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_progress_first_return"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4_return","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
@@ -990,6 +1027,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_progress_ending_one"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending1","phaseFloorCandidate":"C1-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
@@ -1015,6 +1053,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_progress_second_forest"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C2-P04_entry","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
@@ -1040,6 +1079,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_progress_lastline"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
@@ -1065,6 +1105,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_progress_chief"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"chief56","phaseFloorCandidate":"C2-P06","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
@@ -1090,6 +1131,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_progress_ending_two"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending2","phaseFloorCandidate":"C2-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
@@ -1115,6 +1157,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_progress_patrol"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"patrol_after_ending2","phaseFloorCandidate":"POST","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음"
@@ -1140,6 +1183,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_battle_call"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "MATE_LINES.sprite.call 기존 호출 조건"
@@ -1166,6 +1210,7 @@ originalLine: "불렀어? 밧줄 챙겼어."
 
 ```yaml
 sceneID: "br_sprite_battle_star5"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing star5 line separate from candidate optional star reserve; do not double-notify."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "MATE_LINES.sprite.star5 기존 최초 5성"
@@ -1192,6 +1237,7 @@ originalLine: "이제 네 손 굳은살 다 외웠어. 안 놔."
 
 ```yaml
 sceneID: "br_sprite_battle_sortie"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 출격 전 대장/참여 가드 후보"
@@ -1217,6 +1263,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_battle_skill"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 기존 kitCast 성공 컷인 후보"
@@ -1242,6 +1289,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_battle_danger"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 실제 위험 예고/참여 컷인 후보"
@@ -1267,6 +1315,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_battle_win"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "WIN_LINES.sprite 기존 s>=4 승리"
@@ -1293,6 +1342,7 @@ originalLine: "하나도 안 놓쳤어. 다 잡았어."
 
 ```yaml
 sceneID: "br_sprite_battle_shout"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "SHOUT_LINES.sprite 기존 s>=5"
@@ -1319,6 +1369,7 @@ originalLine: "버텨. 네 손은 내가 잡았어."
 
 ```yaml
 sceneID: "br_sprite_battle_return"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "신규 실제 귀환 결과 후보"
@@ -1344,6 +1395,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_battle_future_lure"
+placement: {"state":"draft","kind":"other","role":"HOLD_UNAPPROVED","review":"hook_semantic_review_pending"}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "미구현 능력 전용 HOLD; 현행 사용 금지"
@@ -1369,6 +1421,7 @@ canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","ass
 
 ```yaml
 sceneID: "br_sprite_fire"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing ending selection preserved."]}
 owner: "sprite"
 status: "proposed"
 runtimeMapping: "FIRE_LINES.sprite 기존 선정 및 ending2 후일담 보존; 메인 ending2 수정 금지"

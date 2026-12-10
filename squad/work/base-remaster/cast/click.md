@@ -54,6 +54,7 @@
 
 ```yaml
 sceneID: "br_click_discover"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C2-P03","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "SCENES.deulkkak 기존 앞부분 보강 후보; tape1~3와 후속 기존 원문은 반드시 같은 메인 큐에 유지"
@@ -81,6 +82,7 @@ compactFallback: "…사람이다. 딸깍이라고 해요. …그 방송, 제 �
 
 ```yaml
 sceneID: "br_click_settle"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C2-P03","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 NPC 정착 큐; 전투 보상 아님"
@@ -108,6 +110,7 @@ compactFallback: "여기 완전 살기 좋다! 밥은 어디서 먹어? 가자, 
 
 ```yaml
 sceneID: "br_click_join"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C2-END/all-stars","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 히든 획득 카드/합류 표시; 지급과 분리"
@@ -135,6 +138,8 @@ compactFallback: "맨날 나 빼고 다니는 거 너무한 거 아냐? 나도 �
 
 ```yaml
 sceneID: "br_click_bond_01"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "D AND S AND O; 기존 인연 1단계 실제 개방(후보)"
 owner: "click"
 status: "proposed"
 runtimeMapping: "BOND_LINES.click[0] 신규 매핑; NPC 자격 HOLD"
@@ -162,6 +167,8 @@ compactFallback: "지휘관 씨, 갸루피스 알아? 아니아니, 손등이 �
 
 ```yaml
 sceneID: "br_click_bond_02"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "D AND S AND O; 기존 인연 2단계 실제 개방(후보)"
 owner: "click"
 status: "proposed"
 runtimeMapping: "BOND_LINES.click[1] 신규 매핑; NPC 자격 HOLD"
@@ -189,6 +196,8 @@ compactFallback: "에~ 나 추구미가 너무 많아. 어? 이거 같이 하면
 
 ```yaml
 sceneID: "br_click_bond_03"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "D AND S AND O; 기존 인연 3단계 실제 개방(후보)"
 owner: "click"
 status: "proposed"
 runtimeMapping: "BOND_LINES.click[2] 신규 매핑; NPC 자격 HOLD"
@@ -216,6 +225,8 @@ compactFallback: "여기 시원하고, 비 오는 것도 예쁘고, 빵도 안 �
 
 ```yaml
 sceneID: "br_click_bond_04"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "D AND S AND O; 기존 인연 4단계 실제 개방(후보)"
 owner: "click"
 status: "proposed"
 runtimeMapping: "BOND_LINES.click[3] 신규 매핑; NPC 자격 HOLD"
@@ -243,6 +254,8 @@ compactFallback: "나 오늘 눈썹도 안 그렸어! 아~ 보지 마아…. …
 
 ```yaml
 sceneID: "br_click_bond_05"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
+effectiveCondition: "D AND S AND O; 기존 인연 5단계 실제 개방(후보)"
 owner: "click"
 status: "proposed"
 runtimeMapping: "BOND_LINES.click[4] 신규 매핑; NPC 자격 HOLD"
@@ -272,6 +285,8 @@ compactFallback: "오늘 우리 데이트하는 날이잖아! …좀 더 가까�
 
 ```yaml
 sceneID: "br_click_camp_01"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+effectiveCondition: "D AND S AND O; 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=0"
 owner: "click"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.click[0] 신규 q 후보"
@@ -301,6 +316,8 @@ big: 0
 
 ```yaml
 sceneID: "br_click_camp_02"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+effectiveCondition: "D AND S AND O; 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=1"
 owner: "click"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.click[1] 신규 q 후보"
@@ -330,6 +347,8 @@ big: 0
 
 ```yaml
 sceneID: "br_click_camp_03"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
+effectiveCondition: "D AND S AND O; 기존 모닥불 자격/순번 AND campInfo.due AND 대상 click AND q=2"
 owner: "click"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.click[2] 신규 q 후보"
@@ -359,6 +378,7 @@ big: 0
 
 ```yaml
 sceneID: "br_click_daily_morning"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P03"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -386,6 +406,7 @@ compactFallback: "숫자마을 야호~! 오늘 날씨 좋으면 빨래도 널어
 
 ```yaml
 sceneID: "br_click_daily_food"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P03"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -413,6 +434,7 @@ compactFallback: "이거 진짜 맛있어! 지휘관 씨, 먹어 봐. 아, 나 �
 
 ```yaml
 sceneID: "br_click_daily_fashion"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P03"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -440,6 +462,7 @@ compactFallback: "어머, 오늘 나 좀 예쁘지 않아? 아, 어제도 예뻤
 
 ```yaml
 sceneID: "br_click_daily_shop"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -467,6 +490,7 @@ compactFallback: "에? 이거 색깔별로 있어? 하나만 사면 다른 색 �
 
 ```yaml
 sceneID: "br_click_daily_money"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P03"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -494,6 +518,7 @@ compactFallback: "에? 나 돈 없어? 아까까진 있었는데?"
 
 ```yaml
 sceneID: "br_click_daily_town"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -521,6 +546,7 @@ compactFallback: "여기 벤치까지 생겼어? 어머, 우리 동네 갈수록
 
 ```yaml
 sceneID: "br_click_daily_plaza"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P03"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -548,6 +574,7 @@ compactFallback: "여기 자리 있어요! 아, 처음 뵙죠? 그럼 지금부�
 
 ```yaml
 sceneID: "br_click_daily_radio"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -575,6 +602,7 @@ compactFallback: "어~ 이 곡 아는데! 저녁에 틀어 드릴게요. 놀러 
 
 ```yaml
 sceneID: "br_click_daily_record"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C2-P03"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -602,6 +630,7 @@ compactFallback: "잠깐만. 여기 소리 겹쳤어. 다시 들어 볼게."
 
 ```yaml
 sceneID: "br_click_daily_notice"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -629,6 +658,7 @@ compactFallback: "주민 여러분~ 오늘 공지 있어요! 아, 이건 꼭 끝
 
 ```yaml
 sceneID: "br_click_daily_party"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -656,6 +686,7 @@ compactFallback: "오늘 저녁 뭐 해? 나 아무 계획 없는데 같이 놀�
 
 ```yaml
 sceneID: "br_click_daily_rest"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -683,6 +714,7 @@ compactFallback: "힘들어? 그럼 여기 앉자. 아무것도 안 해도 돼."
 
 ```yaml
 sceneID: "br_click_daily_return"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Candidate relation gating only after combat ownership; NPC basic pool independent.","Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -710,6 +742,7 @@ compactFallback: "왔다~! 나 진짜 심심했잖아. 일단 밥 먹었어?"
 
 ```yaml
 sceneID: "br_click_daily_night"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -737,6 +770,7 @@ compactFallback: "아~ 집에 가기 싫다. 조금만 더 놀자. 졸리면 먼
 
 ```yaml
 sceneID: "br_click_daily_rain"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -764,6 +798,7 @@ compactFallback: "아~ 아까 날씨 좋았는데! 이따 또 널면 되지 뭐.
 
 ```yaml
 sceneID: "br_click_daily_memo"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Candidate relation gating only after combat ownership; NPC basic pool independent.","Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활/직업 행동 및 선택 광장 대사 후보"
@@ -791,6 +826,7 @@ compactFallback: "아, 오늘 이 조합 너무 좋다! 다음에도 이렇게 �
 
 ```yaml
 sceneID: "br_click_pair_mungchi_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
@@ -818,6 +854,7 @@ compactFallback: "좋아! 난 끝나면 뒤풀이 공지할게."
 
 ```yaml
 sceneID: "br_click_pair_fox_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"B","anchor":"both_eligible_present","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
@@ -830,7 +867,7 @@ location: "식당"
 cast: ["click","fox"]
 purpose: "브런치 국밥"
 conflictActionDecision: ["상대의 생활 행동","동네 식사의 생활 개그","함께할 방법을 찾거나 요청 수용"]
-lines: [{"who":"click","text":"모루 언니, 오늘은 브런치 먹으러 왔어!"},{"who":"fox","text":"국밥은 있는데."},{"who":"click","text":"그럼 국밥 브런치네! 언니, 예쁘게 좀 담아 줘."},{"who":"fox","text":"그릇은 늘 그 그릇이야."},{"who":"click","text":"아~ 맞네. 이런 게 또 감성이잖아."}]
+lines: [{"who":"click","text":"모루 언니, 오늘은 브런치 먹으러 왔어!"},{"who":"fox","text":"국밥은 있는데요."},{"who":"click","text":"그럼 국밥 브런치네! 언니, 예쁘게 좀 담아 줘."},{"who":"fox","text":"그릇은 늘 그 그릇이에요."},{"who":"click","text":"아~ 맞네. 이런 게 또 감성이잖아."}]
 cue: "초상/지문 우선, 소품/동작은 구현 후보"
 estimatedReadingSeconds: 11
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
@@ -845,6 +882,7 @@ compactFallback: "모루 언니, 오늘은 브런치 먹으러 왔어!"
 
 ```yaml
 sceneID: "br_click_pair_bori_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
@@ -872,6 +910,7 @@ compactFallback: "보리, 나 이거 바르면 더 예뻐질까?"
 
 ```yaml
 sceneID: "br_click_pair_penguin_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"L","anchor":"later_context","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After deulkkak, real external communication and actual tower."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
@@ -899,6 +938,7 @@ compactFallback: "아, 그럼 내 쪽은 잠깐 끌게."
 
 ```yaml
 sceneID: "br_click_pair_nabi_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
@@ -926,6 +966,7 @@ compactFallback: "나비~ 오늘 저녁에 같이 춤출래?"
 
 ```yaml
 sceneID: "br_click_pair_cat_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
@@ -953,6 +994,7 @@ compactFallback: "에? 그럼 쪽지도 같이 놀면 되잖아."
 
 ```yaml
 sceneID: "br_click_pair_sprite_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"L","anchor":"later_context","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
@@ -980,6 +1022,7 @@ compactFallback: "어머, 이거 색 너무 예쁜데? 우리 머리에 해 볼�
 
 ```yaml
 sceneID: "br_click_pair_newt_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"L","anchor":"later_context","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
@@ -1007,6 +1050,7 @@ compactFallback: "언니 전용 음악 틀어 줄게!"
 
 ```yaml
 sceneID: "br_click_pair_puppy_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"puppy","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Quality pass: independent multi-line optional scene reserved for growth. Only puppy must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
@@ -1034,6 +1078,7 @@ compactFallback: "에~? 그럼 두 개 다 살래!"
 
 ```yaml
 sceneID: "br_click_pair_eutteum_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"B","anchor":"both_eligible_present","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
@@ -1061,6 +1106,7 @@ compactFallback: "처음에 자기소개한 데까지!"
 
 ```yaml
 sceneID: "br_click_pair_chief_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"L","anchor":"later_context","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
@@ -1088,6 +1134,7 @@ compactFallback: "할머니, 무슨 노래 좋아하세요?"
 
 ```yaml
 sceneID: "br_click_daily_brunch"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["A2 art candidate, not committed; optional long scene; avoid same-visit stacking."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활 선택 확장 에피소드 후보; 기존 인연에서 이관, 점수/보상 없음"
@@ -1115,6 +1162,7 @@ compactFallback: "나 오늘 빵 한 입도 못 먹었어. …아~ 뭐야, 감�
 
 ```yaml
 sceneID: "br_click_daily_requests"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context","notes":["A2 art candidate, not committed; optional long scene; avoid same-visit stacking."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "NPC 생활 선택 확장 에피소드 후보; 기존 인연에서 이관, 점수/보상 없음"
@@ -1144,6 +1192,7 @@ compactFallback: "아, 잠깐만. 나 오늘 화장 진짜 잘됐는데… 지�
 
 ```yaml
 sceneID: "br_click_progress_tapes"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"selected_body_or_excerpt_review","anchor":"tape1_2_3_actual_decoded","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "deulkkak/tape1~3 이후 선택 반응; 메인 핵심 정보 반복 없음"
@@ -1171,6 +1220,7 @@ compactFallback: "이건 한 번만 더 듣고 정리해 둘게요."
 
 ```yaml
 sceneID: "br_click_progress_memorial"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"selected_body_or_excerpt_review","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "lastline 후 선택 생활 반응; 숫자/정체 언급 없음"
@@ -1198,6 +1248,7 @@ compactFallback: "…다들, 오늘은 꽃 가져왔어요."
 
 ```yaml
 sceneID: "br_click_progress_tape5"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"selected_body_or_excerpt_review","anchor":"tape5","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "tape5 이후 선택 반응; 사고 원인 새 설명 없음"
@@ -1225,6 +1276,7 @@ compactFallback: "잠깐 쉬었다 들을래요? 나 물 가져올게요."
 
 ```yaml
 sceneID: "br_click_progress_chief56"
+placement: {"state":"draft","kind":"progress","role":"EXISTING_MAIN_DEDUP","review":"selected_body_or_excerpt_review","anchor":"chief56","phaseFloorCandidate":"C2-P06","notes":["Reuse existing story scene, not a second playback."],"flowCandidate":"M"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "SCENES.chief56 해당 원문 보존 참조, 신규 독립 재생 금지"
@@ -1252,6 +1304,7 @@ compactFallback: "읽은 건 저예요."
 
 ```yaml
 sceneID: "br_click_progress_ending"
+placement: {"state":"draft","kind":"progress","role":"EXISTING_MAIN_DEDUP","review":"selected_body_or_excerpt_review","anchor":"ending2","phaseFloorCandidate":"C2-END","notes":["Reuse existing story scene, not a second playback."],"flowCandidate":"M"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "SCENES.ending2 해당 원문 보존 참조; 하루/41명/지휘관 및 나머지 엔딩 그대로"
@@ -1279,6 +1332,7 @@ compactFallback: "안전 요원이 도착했습니다. 출구가 열렸습니다
 
 ```yaml
 sceneID: "br_click_progress_after"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"selected_body_or_excerpt_review","anchor":"ending2","phaseFloorCandidate":"C2-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "엔딩 후 NPC 생활 반응; 전투 보유 불필요"
@@ -1306,6 +1360,7 @@ compactFallback: "오늘 저녁 뭐 할까?"
 
 ```yaml
 sceneID: "br_click_combat_lead"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1333,6 +1388,7 @@ compactFallback: "좋아! 오늘은 몇 명이나 모일까?"
 
 ```yaml
 sceneID: "br_click_combat_support"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1360,6 +1416,7 @@ compactFallback: "나도 같이 가는 거지? 자리 하나 남겨 줘!"
 
 ```yaml
 sceneID: "br_click_combat_sortie"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1387,6 +1444,7 @@ compactFallback: "다들 챙겼지? 그럼 출발~!"
 
 ```yaml
 sceneID: "br_click_combat_endless"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1414,6 +1472,7 @@ compactFallback: "우리 오늘 몇 명까지 모일까? 완전 기대돼!"
 
 ```yaml
 sceneID: "br_click_combat_guard"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1441,6 +1500,7 @@ compactFallback: "여기야, 여기! 다 같이 모여 봐!"
 
 ```yaml
 sceneID: "br_click_combat_skill"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1468,6 +1528,7 @@ compactFallback: "여기 여기 붙어라~!"
 
 ```yaml
 sceneID: "br_click_combat_large"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1495,6 +1556,7 @@ compactFallback: "어머, 이 정도면 축제 아니야?"
 
 ```yaml
 sceneID: "br_click_combat_trim"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1522,6 +1584,7 @@ compactFallback: "에~ 벌써 가게? 다음 마을까지만 같이 가면 안 �
 
 ```yaml
 sceneID: "br_click_combat_win"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "WIN_LINES.click(기존 s>=4 가드)"
@@ -1549,6 +1612,7 @@ compactFallback: "아~ 기분 좋아! 이따 다 같이 뭐 먹자!"
 
 ```yaml
 sceneID: "br_click_combat_loss"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1576,6 +1640,7 @@ compactFallback: "아… 속상해. 일단 다친 데부터 보자. 돌아가자
 
 ```yaml
 sceneID: "br_click_combat_upgrade"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1603,6 +1668,7 @@ compactFallback: "아~ 나 점점 완벽해지는데 어떡해?"
 
 ```yaml
 sceneID: "br_click_combat_call"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "MATE_LINES.call.click 후보"
@@ -1630,6 +1696,7 @@ compactFallback: "어? 내 이름 불렀어? 나 여기 있는데~!"
 
 ```yaml
 sceneID: "br_click_combat_star"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing star5 line separate from candidate optional star reserve; do not double-notify."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1657,6 +1724,7 @@ compactFallback: "이거 자랑해도 돼? 나 광장에 가야겠다!"
 
 ```yaml
 sceneID: "br_click_combat_return"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1684,6 +1752,7 @@ compactFallback: "다음에 또 같이 가자. 근데 지금은 밥!"
 
 ```yaml
 sceneID: "br_click_combat_send"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1711,6 +1780,7 @@ compactFallback: "다녀올게~! 돌아오면 얘기해 줄 게 많겠다."
 
 ```yaml
 sceneID: "br_click_combat_send_return"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "실제 전투/성장 트리거 후보"
@@ -1738,6 +1808,7 @@ compactFallback: "왔다~! 나 없는 동안 뭐 재밌는 일 없었어?"
 
 ```yaml
 sceneID: "br_click_combat_shout"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "click"
 status: "proposed"
 runtimeMapping: "SHOUT_LINES.click(기존 s>=5 가드)"
@@ -1765,6 +1836,7 @@ compactFallback: "여기 있어~! 같이 가!"
 
 ```yaml
 sceneID: "br_click_fire"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing ending selection preserved."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "FIRE_LINES.click 후보; 기존 엔딩/선정 로직 보존"
