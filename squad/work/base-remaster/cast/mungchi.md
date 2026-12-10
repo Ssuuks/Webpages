@@ -80,9 +80,9 @@ location: "고갯길 집결지, 실제 결과 뒤"
 cast: ["mungchi","cmd","folk"]
 purpose: "구조된 사람을 함께 맞이하며 사람을 부르는 뭉치와 세는 지휘관의 호흡을 확인하고 합류"
 conflictActionDecision: ["귀환한 사람이 줄 끝에서 머뭇거림","뭉치가 먼저 사람을 부르고 지휘관이 그 사람까지 셈","각자 잘하는 일을 함께하고 뭉치가 앞장서기로 선택"]
-lines: [{"who":"narr","text":"돌아온 사람 하나가 줄 끝에서 머뭇거린다."},{"who":"mungchi","text":"거기! 이리 와! 여기 자리 있어!"},{"who":"narr","text":"지휘관이 그 사람까지 포함해 숫자를 센다."},{"who":"mungchi","text":"오, 너 이런 거 잘한다?"},{"who":"mungchi","text":"좋아! 앞으로 너는 숫자를 세고, 내가 사람들을 부를게."},{"who":"mungchi","text":"봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!"}]
+lines: [{"who":"narr","text":"전투가 끝나고 사람들이 모인다. 뭉치가 출발하려는데 지휘관이 손을 들어 멈춰 세운다."},{"who":"narr","text":"조금 떨어진 곳에서 뒤늦게 돌아오는 사람이 보인다."},{"who":"mungchi","text":"어? 한 명 더 있었어?"},{"who":"mungchi","text":"거기! 이리 와! 여기 자리 있어!"},{"who":"narr","text":"마지막 사람이 부대에 합류한다. 지휘관이 그 사람까지 포함해 숫자를 센다."},{"who":"mungchi","text":"오, 너 이런 거 잘한다?"},{"who":"mungchi","text":"좋아! 앞으로 너는 숫자를 세고, 내가 사람들을 부를게."},{"who":"mungchi","text":"아무도 빠뜨리지 말고 가자!"},{"who":"mungchi","text":"봤지? 숫자는 거짓말 안 해. 이제 내가 앞장선다!"}]
 cue: "먼저 다가가는 뭉치와 숫자를 세는 지휘관의 자연스러운 협업; 확성기를 들어 앞장섬"
-estimatedReadingSeconds: 17
+estimatedReadingSeconds: 25
 skipReplay: "기존 scene seen은 시작/스킵 포함; 지급과 별도. 지난 이야기 읽기 전용; 카드 확인은 별도 큐 요청"
 variants: "발견 미시청에도 독립 성립. 늦은 재생은 회상. 실제 병력 증감/추가 구조/지원 개방 의미 없음. 기존 보유자 강제 신규 카드 금지"
 crossReview: ["총괄 (요청)"]
