@@ -1,5 +1,7 @@
 # 인물 — 성격 · 말투 · 대사 견본
 
+**BR4 최신 정본 안내 (2026-12-10):** [서사 원본 색인](../work/base-remaster/BR4-NARRATIVE-INDEX.md) 및 [결정 원장](../work/base-remaster/BR4-NARRATIVE-DECISIONS.md) 우선. 아래 구 스피커 독립 인격, 전역 시간 정지, 인간 보스의 미니 NPC 귀환, 1회차 후 재침식, 구 경위서 및 7년 수치(이행 전)는 역사적 표현이며 신규 집필 채택 금지. P01~03 승인 원고·606 ID/55 인연 및 두 엔딩은 보존.
+
 **최신 BR4 사용자 결정:** [리워크 통합 검수](../work/base-remaster/BR4-REWORK-INTEGRATION.md) 및 [CANON](../work/base-remaster/CANON.md)이 기존 원형/제품 계약보다 서사 정본으로 우선한다. 보리 25세(사고 당시 18세, 3년 전 22세 실습생), 딸깍 28세 확정. 구 설정·제품 데이터는 구현 변경 전 이력으로 구분한다.
 
 대사를 쓰는 사람을 위한 문서다. 세계 규칙은 [`WORLD.md`](WORLD.md), 장면이 나오는 때는 [`SCENARIO.md`](SCENARIO.md), 이름은 [`GLOSSARY.md`](GLOSSARY.md).
