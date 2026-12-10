@@ -1,12 +1,12 @@
 # BR4 쪽지(cat) — 독립 시나리오 원고 (사용자 승인 리워크)
 
-**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 32/당시 29세. 당시 기획팀 대리, 상부 지시에 허위 경위서 타이핑, 실종 정황은 알았으나 사고 전체·결재권 없음. 이후 2년 반 본사 근무, 폐쇄 행정 업무 후보. 대침식 뒤 본사 피난민 배급·명부·대피. 업무/회의를 좋아하는 성격 및 공동 기획자 인연 유지; 죄책감 과잉 금지. [공통 연표](../TIMELINE.md) / [행적 매트릭스](../BR4-THREE-YEAR-MATRIX.md) 우선. 아래 상충하는 구 연령·연표는 이력. 인연 구조/ID/보상 불변.
+**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 32/당시 29세. 당시 기획팀 대리, 상부 지시에 허위 경위서 타이핑, 실종 정황은 알았으나 사고 전체·결재권 없음. 이후 2년 반 본사 근무, 폐쇄 행정 업무 후보. 대침식 뒤 본사 피난민 배급·명부·대피. 업무/회의를 좋아하는 성격 및 공동 기획자 인연 유지; 죄책감 과잉 금지. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
-**P03 승인 생애주기:** 반년 전 대확산 이후 본사 피난민들과 공동생활하며 배급/명부/대피 계획 관리(7년 고립·몽유 반복 아님). L5 구조·NPC 정착, L6~9 수송 계획, L10 전투 소유, L15 행정부 결성. 기존 인연·캠프 전투 소유 유지. 전역 L23은 레거시. 실제 조건 구현 HOLD.
+**P03 승인 생애주기:** 반년 전 대확산 이후 본사 피난민들과 공동생활하며 배급/명부/대피 계획 관리. L5 구조·NPC 정착, L6~9 수송 계획, L10 전투 소유, L15 행정부 결성. 기존 인연·캠프 전투 소유 유지. 전역 L23은 레거시. 실제 조건 구현 HOLD.
 
 기준 main `16c2888f3e127d54855474d12fb6a5109745b715` (#163 출시 종결 포함, #161·#162 머지 확인). 서사 조사 기준 `fcd80044`. 사용자 2026-12-09 승인: 완벽주의 전술 참모, 놀이도 일처럼 열심히 하는 진지한 코미디, 회의체 자체를 기획하는 부조리, 살짝 허당, 인연4 배경 자체 설명. 함정 해체 및 시설 강화는 별도 엔진 변경 요청으로 분리. BR3 당시 한 파일 원고; 구현 HOLD.
 
-- 2026-12-10 사용자 승인 리워크: 인연1 유지, 2 업무·칭찬 수첩, 3 과거와 회의의 즐거움, 4 소풍·종이비행기 병합, 5 공동 기획자·축제·수첩 회수 및 개인적 친밀감. 55개 기존 ID와 점수·단계 유지. 미채택 속성은 별도 `context/cat-development-notes.md` 참조. 현행 제품/공통 정본/전투·저장·경제·버전 불변.
+- 2026-12-10 사용자 승인 리워크: 인연1 유지, 2 업무·칭찬 수첩, 3 과거와 회의의 즐거움, 4 소풍·종이비행기 병합, 5 공동 기획자·축제·수첩 회수 및 개인적 친밀감. 55개 기존 ID와 점수·단계 유지. 미채택 속성은 별도 [미래 캐릭터 연구](../BR-FUTURE-CHARACTER-NOTES.md) 참조. 현행 제품/공통 정본/전투·저장·경제·버전 불변.
 - 공개 안전: 허위 경위서 고백이 인연3으로 이동하므로 dawn1_3 가드를 문서 후보에 명시 추가. 기존 인연4/5 및 camp3 가드는 유지. 실제 syncBond/기존 저장에서 3단계 보류·4/5 순서·이미 열람한 슬롯의 회수는 총괄/엔진 통합 검토 HOLD(강제 재열람/점수 재지급 금지).
 
 ## A. 캐릭터·연기
@@ -61,7 +61,7 @@ estimatedReadingSeconds: 55
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "발견 전/승리 후 두 구간 연출 가능. 스킵해도 구조·NPC 정착. 기존 소유 유지; 강제 재열람 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### join_cat — 합류 — 제가 하고 싶은 일
@@ -87,7 +87,7 @@ estimatedReadingSeconds: 42
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "전투 전 안내/승리 후 합류 분리 후보. 기존 소유 유지. L5 대표 대사 중복 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "안녕하세요. 오늘이 며칠인지… 마감이… 아, 회사가 없구나. 와."
 compactFallback: "제가 직접 가서 길을 안내하겠습니다! 순서를 바꿔 물자 회수를 마쳤어요. 앞으로도 같이 가겠습니다!"
 ```
@@ -115,7 +115,7 @@ estimatedReadingSeconds: 22
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설·동료·현장 조건 불충족 시 생략 또는 기존 중립 원문. 늦은 해금 시 현재형 또는 명시적 회상. 신규 저장/점수 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_bond_01 — 완벽한 배식
@@ -141,7 +141,7 @@ estimatedReadingSeconds: 17
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "이전 인연 사건 열람 불필요. 늦은 해금·폐장 뒤에도 회상 또는 현재형 광장 장면. 보상/일정/행사 시스템/서명 UI 신규 없음. 소품 미구현이면 지문과 compact 사용."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "안녕하십니까. 오늘부터 지휘관님 일정 관리를 맡겠습니다. …제가 하고 싶어서요."
 compactFallback: "계획대로 됐어요! …제 몫을 빼먹었군요. 같이 먹어도 될까요?"
 ```
@@ -169,7 +169,7 @@ estimatedReadingSeconds: 31
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "업무/칭찬은 해당 장면의 지문 및 몸짓으로 표현하며 지휘관의 새 대사·고정된 판단 성향·새 기록 시스템을 만들지 않는다. 이전 인연 열람 불필요. 늦은 해금/폐장 뒤에는 현재형 또는 명시적 회상. 확장/compact 중 하나만 표시."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "본부 서류함 정리, 같이 하시겠습니까? 「버릴 것」 칸이 비어 있어서 좋네요."
 compactFallback: "지휘관님의 판단을 기록하고 있습니다. 아, 뒤쪽은 칭찬 기록이에요. 이건 크게 써야죠!"
 ```
@@ -197,7 +197,7 @@ estimatedReadingSeconds: 43
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "허위 경위서 고백은 dawn1_3 열람 후만 허용. 기존 사고 사실 외 추가 인과·사상자 수·상부 인물 특정 금지. 실제 사본 획득 전제 없음. 이전 인연 열람 불필요. 기존 p=30의 공개 가드 추가는 BR4 통합 승인 후보이며 기존 점수/단계/저장 변경 없음. 늦은 해금/폐장 뒤에는 현재형 또는 명시적 회상. 확장/compact 중 하나만 표시."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "트럭 위에서는 메모를 못 합니다. 흔들려서요. 그래서 그냥 지휘관님 옆에서 쉽니다."
 compactFallback: "사고 때 ‘사상자 없음’을 제가 쳤습니다. 여기선 서로 틀렸다고 말할 수 있어서 좋아요. 우리 매일 회의합시다!"
 ```
@@ -225,7 +225,7 @@ estimatedReadingSeconds: 40
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "인연3의 감정적 후속이나 실제 열람 강제하지 않음. 기존 bond4 dawn1_3 가드 유지. 실제 신규 지형·소풍 시스템·재화·아이템 없음. 사용한 종이는 회수하는 생활 연출. 늦은 해금/폐장 뒤에는 현재형 또는 명시적 회상. 확장/compact 중 하나만 표시."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "경위서의 「사상자 없음」, 제가 쳤습니다. 지금은 그 칸을 고쳐 쓰고 싶습니다."
 compactFallback: "오후 일정은 변경입니다! 이 계획서로 종이비행기 접어요. 누가 더 멀리 날리나 해 봅시다!"
 ```
@@ -253,7 +253,7 @@ estimatedReadingSeconds: 51
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "인연2 미열람/기존 저장에서도 수첩의 용도와 변화가 대사만으로 이해됨. 이전 인연 열람 강제 없음. 행사 성공은 본 개인 장면 내부의 소규모 서사 결과, 제품 진행/보상/축제 기능이 아님. 지휘관은 작은 표시·몸짓만. 기존 dawn1_3 가드 유지; 관계는 우정·신뢰, 연애 확정 금지. 늦은 해금/폐장 뒤에는 현재형 또는 명시적 회상. 확장/compact 중 하나만 표시."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "약속드리겠습니다. 다음 보고서는 사실대로 쓰겠습니다. 서명은 같이 해 주십시오."
 compactFallback: "칭찬 기록이 더 두꺼워졌어요. …지휘관님, 내일은 회의가 없어도 만나러 가도 됩니까?"
 ```
@@ -281,7 +281,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 질문·선택지·q·big·보상/주기 고정. 응답 교정만 후보. 회상 조건은 기존 need 유지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "맨 위요? …알겠습니다. 손이 떨리지만 적겠습니다. / 역시 그렇죠. …아니, 오늘은 제가 먼저 적어 보겠습니다."
 choices: [["맨 위에 적어","맨 위요? …좋습니다. 첫 번째로 쉬겠습니다."],["다 끝내고 적어","그러면 또 못 쉴 것 같네요. 오늘은 먼저 적겠습니다."]]
 big: 0
@@ -310,7 +310,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 질문·선택지·q·big·보상/주기 고정. 응답 교정만 후보. 회상 조건은 기존 need 유지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "…오늘이요? 메모해 두겠습니다. 「회의 없음 — 첫날」. / 그렇죠. 그럼 오늘 회의 안건은 「간식」으로 하겠습니다."
 choices: [["오늘이 그날이야","…그럼 오늘은 회의 대신 같이 산책해요."],["회의도 필요해","그렇죠. 그럼 오늘 회의 안건은 「간식」으로 하겠습니다."]]
 big: 0
@@ -339,7 +339,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 질문·선택지·q·big·보상/주기 고정. 응답 교정만 후보. 회상 조건은 기존 need 유지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "…네. 이번엔 제 손으로 고칠게요. / 그 말, 메모해 둘게요. 자주 꺼내 보게."
 choices: [["같이 고쳐 쓰자","놀이공원 사고 경위서의 ‘사상자 없음’은 제가 쳤어요. 이번엔 제 손으로 사실대로 쓸게요."],["네 탓 아냐","위에서 시켰지만 경위서는 제가 썼습니다. 그건 잊지 않을게요. 말씀은 고맙습니다."]]
 big: 0
@@ -368,7 +368,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "광장 게시판 글씨가 삐뚤어서 다시 붙였습니다. …예, 원래대로가 아니라 더 낫게요."
 ```
 
@@ -395,7 +395,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "오늘 할 일: 없음. 처음 써 봅니다. 손이 떨리네요."
 ```
 
@@ -422,7 +422,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "모루 님이 점심을 세 번 주셨습니다. 거절하는 법을 메모해야겠습니다."
 ```
 
@@ -449,7 +449,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "온천에서 30분이나 아무것도 안 했어요. 기록입니다. 메모해 둘게요."
 ```
 
@@ -476,7 +476,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "이름이 빠졌으면 꼭 말해 줘요."
 ```
 
@@ -503,7 +503,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "구조 기록을 정리하고 있어요."
 ```
 
@@ -530,7 +530,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_08 — 연필
@@ -556,7 +556,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_09 — 간식
@@ -582,7 +582,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_10 — 소풍
@@ -608,7 +608,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_11 — 종이비행기
@@ -634,7 +634,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_12 — 햇볕
@@ -660,7 +660,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_13 — 박수
@@ -686,7 +686,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_14 — 일정표
@@ -712,7 +712,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_15 — 정리
@@ -738,7 +738,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_16 — 칭찬
@@ -764,7 +764,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_17 — 회의체
@@ -790,7 +790,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_18 — 장식
@@ -816,7 +816,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "온천 등 실제 조건을 확정할 수 없으면 중립 일상으로 교체. 동일 세션에서 같은 주제 연속 노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_daily_19 — 회의를 만드는 회의
@@ -842,7 +842,7 @@ estimatedReadingSeconds: 13
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설·동료·현장 조건 불충족 시 생략 또는 기존 중립 원문. 늦은 해금 시 현재형 또는 명시적 회상. 신규 저장/점수 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_pair_newt_01 — 시간표와 공구
@@ -868,7 +868,7 @@ estimatedReadingSeconds: 14
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설·동료·현장 조건 불충족 시 생략 또는 기존 중립 원문. 늦은 해금 시 현재형 또는 명시적 회상. 신규 저장/점수 없음."
 crossReview: ["총괄","newt 작가","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_pair_newt_02 — 14시 영차
@@ -894,7 +894,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "원문 보존 후보. 실제 강제 참석 없음. 영차 작가 후속 검수 필요."
 crossReview: ["newt 작가","총괄"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "쪽지 양반, 오늘 일정표에 노래 한 소절 넣어 두게! / …「14시 영차」로 적어 두겠습니다. 참석 필수입니다."
 ```
 
@@ -921,7 +921,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_progress_02 — 이름이 남은 숲
@@ -947,7 +947,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_progress_03 — 멈춘 발전소
@@ -973,7 +973,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_progress_04 — 빈 탈 이후
@@ -999,10 +999,10 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
-### br_cat_progress_05 — 불꽃 녹음
+### br_cat_progress_05 — 사고 단서
 
 ```yaml
 sceneID: "br_cat_progress_05"
@@ -1017,15 +1017,15 @@ requiredSeen: ["tape1"]
 cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
 location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]
-purpose: "불꽃 녹음"
-conflictActionDecision: ["장면의 실제 조건 확인","불꽃 녹음에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
-lines: [{"who":"cat","text":"녹음에 잡음이 많네요. 지금은 들리는 것만 적어 두겠습니다."}]
+purpose: "사고 단서"
+conflictActionDecision: ["장면의 실제 조건 확인","사고 단서에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"아직 모르는 게 많네요. 확인된 것만 적어 두겠습니다."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_progress_06 — 송신탑의 딸깍
@@ -1051,7 +1051,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_progress_07 — 마지막 줄
@@ -1077,10 +1077,10 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
-### br_cat_progress_08 — 발전소 녹음
+### br_cat_progress_08 — 발전소 기록
 
 ```yaml
 sceneID: "br_cat_progress_08"
@@ -1095,15 +1095,15 @@ requiredSeen: ["tape5"]
 cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
 location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]
-purpose: "발전소 녹음"
-conflictActionDecision: ["장면의 실제 조건 확인","발전소 녹음에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+purpose: "발전소 기록"
+conflictActionDecision: ["장면의 실제 조건 확인","발전소 기록에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
 lines: [{"who":"cat","text":"발전소 점검이 축제 뒤로 미뤄졌다는 기록이 나왔습니다. 이제 확인된 사실부터 남기죠."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_progress_09 — 촌장의 이야기
@@ -1129,7 +1129,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_progress_10 — 폐장 이후
@@ -1155,7 +1155,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_combat_call — 호출 확인
@@ -1181,7 +1181,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "호출 확인했습니다. 일정 비워 두겠습니다. …제 일정 원래 비었죠."
 ```
 
@@ -1208,7 +1208,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "손발이 맞는다는 게 이런 거군요. 메모해 두겠습니다. 굵게."
 ```
 
@@ -1235,7 +1235,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_combat_paper — 손실 감소
@@ -1261,7 +1261,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_combat_skill — 일정 당기기
@@ -1287,7 +1287,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "결재 났습니다. 바로 진행하겠습니다."
 ```
 
@@ -1314,7 +1314,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "양옆 커버, 들어갑니다."
 ```
 
@@ -1341,7 +1341,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "보고서: 사상자 없음. …이번엔 사실입니다."
 ```
 
@@ -1368,7 +1368,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_combat_level — 대장 성장
@@ -1394,7 +1394,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_combat_shout — 인연5 외침
@@ -1420,7 +1420,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "결재 났습니다. 서명은 같이 하셨습니다!"
 ```
 
@@ -1447,7 +1447,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_combat_return — 귀환
@@ -1473,7 +1473,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 출력 경로만 사용하거나 구현 HOLD. 효과 미확인·대상 부재 시 생략. 고정 방어전에서 게이트/지원 효과를 주장하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_cat_fire — 불꽃
@@ -1499,7 +1499,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "두 엔딩·선출 조건 보존. 인연5 열람 필수로 만들지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "밤. 진짜 불꽃놀이. 쪽지가 메모장을 덮는다. 「오늘 할 일: 불꽃 보기.」 지휘관 옆에서 끝까지 본다."
 ```
 

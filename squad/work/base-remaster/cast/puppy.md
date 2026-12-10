@@ -1,11 +1,11 @@
 # BR3 짤랑(puppy) — 새로운 취미
 
-**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 30/당시 27세. 축제 마지막 날 표를 팔고 이후 공원 매표·기념품 업무 지속. 폐쇄 뒤 생계 HOLD, 대침식 뒤 물자 확보/거래. 뭉치 옛 동료 기억 일부 유지; 마지막 표·반전 가드. [공통 연표](../TIMELINE.md) / [행적 매트릭스](../BR4-THREE-YEAR-MATRIX.md) 우선. 아래 상충하는 구 연령·연표는 이력. 인연 구조/ID/보상 불변.
+**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 30/당시 27세. 축제 마지막 날 표를 팔고 이후 공원 매표·기념품 업무 지속. 폐쇄 뒤 생계 HOLD, 대침식 뒤 물자 확보/거래. 뭉치 옛 동료 기억 일부 유지; 마지막 표·반전 가드. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
-기준 main e15d562863dd4e82280dbd0e5a358a3961c009fa. #169·#170 머지 및 기존 8인 429블록 확인. #165 별도 열린 능력 백로그의 짤랑 보급 후보 유지(5bf7c65a). 사용자 승인 수전노·얀데레형으로 집필; CANON/context의 이전 성숙형 방향은 BR4 정합 대상. 이 파일은 문서 후보이며 제품 변경/구현 승인 아님.
+기준 main e15d562863dd4e82280dbd0e5a358a3961c009fa. #169·#170 머지 및 기존 8인 429블록 확인. #165 별도 열린 능력 백로그의 짤랑 보급 후보 유지(5bf7c65a). 사용자 승인 수전노·얀데레형으로 집필; 밝은 표정과 수집·집착의 반전 코미디를 살린다. 이 파일은 문서 후보이며 제품 변경/구현 승인 아님.
 
 ## A. 인물·연기·관계
-- 30세 여성(사고 당시 27세), 운영형, 매표소·기념품 가게 직원, 뭉치 옛 동료, L53 클리어 합류. 갈색 웨이브 양갈래·분홍 리본·버건디 모자/유니폼·크림 재킷, 동전 지갑과 입장권, 밝은 SD 실루엣. 사용자가 지정한 현 그림을 유지. 가족/배우자 신설 없음.
+- 30세 여성(사고 당시 27세), 운영형, 매표소·기념품 가게 직원, 뭉치 옛 동료, C1-P06 NPC 발견·정착, C2 전투 지급(정확한 앵커 미정). 갈색 웨이브 양갈래·분홍 리본·버건디 모자/유니폼·크림 재킷, 동전 지갑과 입장권, 밝은 SD 실루엣. 사용자가 지정한 현 그림을 유지. 가족/배우자 신설 없음.
 - 해요체, 단골님(뭉치에게는 옛 동료 반말 허용). 동전 세기의 순수한 즐거움, 무엇이든 가격을 매기는 버릇, 능숙한 흥정·물자 분류·고객 기억, 자신의 보물을 끔찍하게 아낀다. 영리하고 실무에 유능하다. 웃음의 종류는 기본 환한 웃음/돈 앞의 반짝임/의미심장한 웃음/드문 무표정. 무조건 웃거나 질투만 하지 않는다.
 - 초반 돈 60/집착 40, 후반 반대의 연기 가이드(실제 수치 아님). 인연1 청구서→2 동전 이름→3 매출 대신 방문 횟수→4 돈보다 사람의 귀환이 중요하다는 진심 어린 성장→5 일기·사진·기념품 수집의 반전. 돈을 좋아하는 성격과 보급 실무는 유지하되 개인적인 셈의 대상만 바뀐다. 직접적인 독점/소유권 선언보다 정상적인 말과 과도한 수집의 불일치로 광기를 암시한다. 인연4는 감동, 인연5는 평소의 환한 미소와 밝은 분위기 유지. 실제 감시·촬영·기록 기능·폭력·자유 박탈·거래 강요 없음. 지휘관의 나이·성별·연애 확정 금지. 기존 우정/신뢰 계약 유지.
 - 편집자용 사실: 3년 전 축제 마지막 날의 표를 팔았고 손님 얼굴을 기억한다. 판매가 사고 원인이라는 죄책감/고의 은폐/신규 희생자/부채/가족 없음. 3년 전 씨앗→사고 이후 초기 증상→1년 전 폐쇄→반년 전 대확산→현재; 개인이 모든 인과를 안다고 가정하지 않는다. confession 이전 하루 이름/약속/얼굴 금지. ending1 뒤 마지막 표 고백, prologue2 방송 인지, lastline/tape5/chief56 및 두 엔딩 보존. 기억을 배웅하는 메인은 총괄 소유.
@@ -61,7 +61,7 @@ estimatedReadingSeconds: 14
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "선행 컷 미지원 시 생략, 합류에 회상 지문 한 줄만."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### join_puppy — 손님이 왔다
@@ -87,7 +87,7 @@ estimatedReadingSeconds: 29
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "뭉치 실제 소유 불충족 복구 경로는 compact에서 이름 생략; 기존 지급/큐 유지. '마지막 표예요'는 영업 농담도 고백으로 오인될 수 있어 교정 후보."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "공원 매표소. 불 꺼진 창구 안에서 누가 손을 흔든다. / 마지막 표예요~ …어머, 뭉치? / 퍼레이드 뭉치가 대장이 됐어? …표 있으세요? 농담이에요. 들어와요."
 compactFallback: "어머, 뭉치? 마을에 손님이 있다고요? 물건 챙겨 갈게요! …표 있으세요? 농담이에요."
 ```
@@ -115,7 +115,7 @@ estimatedReadingSeconds: 19
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "현장/소품 미지원 시 초상·지문 또는 미채택. 늦은 해금에도 독립 성립; 다시보기는 당시 맥락 읽기 전용."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_bond_01 — 구조비 청구서
@@ -141,7 +141,7 @@ estimatedReadingSeconds: 19
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "구조받은 첫 만남의 회상; 신규 실제 청구/빚 없음. 늦은 해금에도 독립 성립; 다시보기는 당시 맥락 읽기 전용."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "단골님~ 첫 방문 기념 할인권이에요. 유효기간은… 평생?"
 compactFallback: "구조비, 안내비, 미소 서비스 비용… 어머, 제가 구조받은 쪽이었죠? 방금 건 못 본 걸로 해요!"
 ```
@@ -169,7 +169,7 @@ estimatedReadingSeconds: 21
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "상자·이름표는 소품; 실제 코인 분리/수집 없음. 늦은 해금에도 독립 성립; 다시보기는 당시 맥락 읽기 전용."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "기념품 가게 진열 같이 해요. 단골님이 고른 건 무조건 잘 팔려요."
 compactFallback: "얘는 반짝이, 얘는 금동이, 얘는 왕짤랑이! 만져 보실래요? …아, 손부터 씻고 오세요."
 ```
@@ -197,7 +197,7 @@ estimatedReadingSeconds: 27
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "횟수는 장면 내 연출 소품일 뿐 실제 플레이 방문 추적이 아님. 복구/늦은 해금 시 '오늘도 한 칸 채웠네요. 내일도 와 주세요.'로 숫자 단정 제거. 늦은 해금에도 독립 성립; 다시보기는 당시 맥락 읽기 전용."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "트럭 위에서 셈해 보니까요, 오늘도 남는 장사예요. 사람이요."
 compactFallback: "어제는 세 번, 오늘은 두 번… 단골님 기록인데요? 내일은 네 번 와 주세요. 목표 매출이에요!"
 ```
@@ -225,7 +225,7 @@ estimatedReadingSeconds: 30
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "ending2 후 늦은 해금: 마지막 표 회상은 유지, '그 손님들을 함께 배웅할 수 있어서 정말 다행이었어요.'로 교체. 과거 배웅 다시 발생 금지. 늦은 해금에도 독립 성립; 다시보기는 당시 맥락 읽기 전용."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "그날 밤 마지막 표 판 거 저예요. 표 산 손님 얼굴 다 기억해요. …다 세어 봤어요."
 compactFallback: "그날 밤 마지막 표를 제가 팔았어요. 지금은 한 장도 못 팔아도 괜찮으니까 다들 무사히 집에 돌아갔으면 좋겠어요."
 ```
@@ -253,7 +253,7 @@ estimatedReadingSeconds: 36
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "개인적인 매출 셈 습관의 변화이며 실제 상점 운영/경제/업무 장부 폐지 아님. 사진·일기·물건은 기존 세계관 내 연출 소품이며 실제 플레이 로그나 촬영/추적 기능 없음. 인연2 미열람 및 엔딩 이후에도 독립 성립. 다시보기는 당시 맥락 읽기 전용. 초상/지문만으로 반전 전달."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "약속해요. 그 손님들 배웅할 때 단골님 옆에 있을게요. 이건 공짜예요."
 compactFallback: "저 이제 매출 장부 안 써요! 돈보다 추억이 소중하니까요. 이 벽에 있는 사진이랑 일기장은 전부 단골님 이야기예요. 아, 오늘 사진도 찍어야죠!"
 ```
@@ -283,7 +283,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 q 및 3/5점 보존; 실제 가게 이름/가격/시간 예약 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "단골님, 세상에서 제일 비싼 게 뭔지 알아요? / 오, 장사 좀 아시네! 그래서 지금 이건 공짜예요. 같이 있는 거. / 땡~ 코인은 다시 벌면 돼요. 정답은 오늘 같은 밤이에요."
 answers: [["시간","오, 장사 좀 아시네요! 오늘 제 시간은 단골님한테 예약됐어요~"],["코인?","땡~ 코인은 다시 벌면 돼요. 오늘 밤은 다시 못 사잖아요."]]
 big: 0
@@ -312,7 +312,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 q 및 3/5점 보존; 실제 가게 이름/가격/시간 예약 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "가게 이름 새로 지을 건데요, 뭐가 좋을까요? / …좋다. 그 이름, 외상 없이 바로 살게요. / 너무 정직한데요? …그래도 단골님이 지어 줬으니 할인!"
 answers: [["「다시 여는 가게」","좋아요! 그 이름은 제가 사겠어요. 어머, 지금 가격부터 정해야겠네요."],["「짤랑상회」","너무 정직한데요? …단골님 작품이면 간판에 이름값 붙여야겠어요!"]]
 big: 0
@@ -341,7 +341,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "ending2 뒤 늦은 q=2는 동일 선택 텍스트 유지 후보, 대꾸 '…그때 같이 배웅해 줘서 고마워요.' / '못 잊어요. 근데 고마워요.'; 질문은 회상형. BR4 검토."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "단골님, 저 그날 밤 표 판 거 알아요? 장사꾼은 손님 얼굴 안 잊어요. / …그럼 이번 건 공짜예요. / 못 잊어요. 근데 고마워요."
 answers: [["그 얼굴들, 같이 배웅하자","…그럼 이번 건 공짜예요."],["잊어도 돼","못 잊어요. 근데 고마워요."]]
 big: 0
@@ -372,7 +372,7 @@ estimatedReadingSeconds: 5
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 tapPlaza 하루 1회/점수 보존."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_02 — 손님 많은 날
@@ -398,7 +398,7 @@ estimatedReadingSeconds: 5
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 tapPlaza 하루 1회/점수 보존."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_03 — 한정 사진
@@ -424,7 +424,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 tapPlaza 하루 1회/점수 보존. 사진에 하루 얼굴/이름/약속 금지, 사진 자체 표시는 별도 아트 검수."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "뭉치 퍼레이드 시절 사진 있는데, 얼마에 살래요? 단골님한텐 반값."
 ```
 
@@ -451,7 +451,7 @@ estimatedReadingSeconds: 5
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 tapPlaza 하루 1회/점수 보존."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "뭉치가 사진 사 갔어요. 정가로요. 귀엽죠?"
 ```
 
@@ -478,7 +478,7 @@ estimatedReadingSeconds: 5
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_06 — 공짜 충격
@@ -504,7 +504,7 @@ estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_07 — 동전 낙하
@@ -530,7 +530,7 @@ estimatedReadingSeconds: 5
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_08 — 먼지 제거
@@ -556,7 +556,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_09 — 진열 전문가
@@ -582,7 +582,7 @@ estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_10 — 무거운 짐
@@ -608,7 +608,7 @@ estimatedReadingSeconds: 8
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_11 — 흥정의 시작
@@ -634,7 +634,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_12 — 가격표 검사
@@ -660,7 +660,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_13 — 가짜 금화
@@ -686,7 +686,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_14 — 분실물
@@ -712,7 +712,7 @@ estimatedReadingSeconds: 5
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_15 — 장부 칸
@@ -738,7 +738,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_16 — 특가 함정
@@ -764,7 +764,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_17 — 단골 확인
@@ -790,7 +790,7 @@ estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 방문 시간 계측 없음. 현재 장면의 가벼운 농담; 복구/늦은 해금 시 '오늘도 오셨네요! 기다리고 있었어요~'. 신규 idle 풀은 승인 전 HOLD. 고인연 guard 미지원 시 미채택."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_18 — 새로운 기록
@@ -816,7 +816,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD. 고인연 guard 미지원 시 미채택."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_19 — 단골 몫
@@ -842,7 +842,7 @@ estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD. 고인연 guard 미지원 시 미채택."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_20 — 돈보다 소중한 것
@@ -868,7 +868,7 @@ estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 거래/장부/예약/방문추적 없음. 신규 idle 풀은 승인 전 HOLD. 고인연 guard 미지원 시 미채택."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_21 — 하루의 일기
@@ -894,7 +894,7 @@ estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "인연5 반전 공개 후에만 표시. 실제 거래/장부/예약/방문추적/구매이력 기능 없음. 장면 속 기억/소품이며 실제 이용 여부와 무관. 신규 idle 풀은 승인 전 HOLD. 공개 guard 미지원 시 미채택."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_daily_22 — 첫 영수증
@@ -920,7 +920,7 @@ estimatedReadingSeconds: 8
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "인연5 반전 공개 후에만 표시. 실제 거래/장부/예약/방문추적/구매이력 기능 없음. 장면 속 기억/소품이며 실제 이용 여부와 무관. 신규 idle 풀은 승인 전 HOLD. 공개 guard 미지원 시 미채택."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ## F. 공동 장면
@@ -948,7 +948,7 @@ estimatedReadingSeconds: 19
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 구매 없음. 하루 얼굴/이름/약속 노출 금지; 뭉치 daily_04와 연속 출력 방지."
 crossReview: ["뭉치 작가 (요청)","총괄"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js","RELATIONSHIPS.md"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js","RELATIONSHIPS.md"]
 ```
 
 ### br_puppy_pair_mungchi_02 — 표 검사 놀이
@@ -974,7 +974,7 @@ estimatedReadingSeconds: 18
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "실제 통행 제한/표 소모 없음. 기존 PAIR 사진 장난과 동시 선택 지양."
 crossReview: ["뭉치 작가 (요청)","총괄"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js","RELATIONSHIPS.md"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js","RELATIONSHIPS.md"]
 ```
 
 ### br_puppy_pair_mungchi_03 — 사진값
@@ -1000,7 +1000,7 @@ estimatedReadingSeconds: 8
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 결과 위치/덱/점수만 사용, 신규 생활 장면으로 중복 출력 금지."
 crossReview: ["뭉치 작가 (요청)","총괄"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js","RELATIONSHIPS.md"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js","RELATIONSHIPS.md"]
 ```
 
 ## G. 진행 반응
@@ -1028,7 +1028,7 @@ estimatedReadingSeconds: 5
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "총괄 소유; 원문 보존. 자동/완전 위임 실제 해금과 별개, 새 연락처 효과 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_progress_02 — 방송 인지
@@ -1054,7 +1054,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "총괄 소유; 방송 인지만, 딸깍 이름·정체 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_progress_03 — 경비 소개
@@ -1080,7 +1080,7 @@ estimatedReadingSeconds: 8
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "총괄 소유; 실제 hire 상태/비용 계약, 경비 자동 구조 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_progress_04 — 경비 귀환
@@ -1106,7 +1106,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "총괄 소유; 실제 hired 발생 시에만."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_progress_05 — 사진 정리
@@ -1132,7 +1132,7 @@ estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "하루 얼굴/약속/이름을 신규 공개하지 않음; 사진 소품만."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_progress_06 — 창구의 손님
@@ -1158,7 +1158,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "ending2 후 '이제 그날 장사는 끝났어요. 오늘 장사 시작해 볼까요?' 대체."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_progress_07 — 손님 이름
@@ -1184,7 +1184,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "정체·실명 신규 발화 금지, 기존 장면 선취 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_progress_08 — 영업 재개 준비
@@ -1210,7 +1210,7 @@ estimatedReadingSeconds: 5
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "사고 인과/촌장 책임 추가 발화 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_progress_09 — 새 손님
@@ -1236,7 +1236,7 @@ estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "폐장 이후만; 옛 희생자 부활 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_progress_10 — 단골 영업
@@ -1262,7 +1262,7 @@ estimatedReadingSeconds: 6
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "3회차 이상 순찰 선택 후보. 보상 보장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ## H. 호출·육성·전투·귀환
@@ -1290,7 +1290,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 실제 발동/결과만; 보상/성장/수치 약속 없음. 신규 컷/실패 표시 API는 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_combat_02 — 평생 단골
@@ -1316,7 +1316,7 @@ estimatedReadingSeconds: 5
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 실제 발동/결과만; 보상/성장/수치 약속 없음. 신규 컷/실패 표시 API는 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_combat_03 — 흥정
@@ -1342,7 +1342,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 실제 발동/결과만; 보상/성장/수치 약속 없음. 신규 컷/실패 표시 API는 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_combat_04 — 짭짤한 장사
@@ -1368,7 +1368,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 실제 발동/결과만; 보상/성장/수치 약속 없음. 신규 컷/실패 표시 API는 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_combat_05 — 장사 마감
@@ -1394,7 +1394,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "won은 전원 생존을 뜻하지 않으므로 교정. 구조 수치/지급 단정 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "오늘 장사 끝~ 손님 전원 무사 귀가예요."
 ```
 
@@ -1421,7 +1421,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "공짜는 농담, 실제 코인/상자 비용 변경 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_combat_07 — 빈손 귀환
@@ -1447,7 +1447,7 @@ estimatedReadingSeconds: 5
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 실제 발동/결과만; 보상/성장/수치 약속 없음. 신규 컷/실패 표시 API는 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_combat_08 — 보급 상자
@@ -1473,7 +1473,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "기존 실제 발동/결과만; 보상/성장/수치 약속 없음. 신규 컷/실패 표시 API는 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_puppy_combat_09 — 대박
@@ -1499,7 +1499,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "공명으로 2배 초과도 가능해 숫자 미표시. 정산 receipt/중복 지급 시 미표시."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ## I. 엔딩
@@ -1527,7 +1527,7 @@ estimatedReadingSeconds: 7
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
 variants: "chronicle.js fireLine 87~98: 실제 소유 동료 중 공개 s>=3 및 FIRE_LINES 보유, p 최대(동률 기존 순서). 기존 선정 규칙 그대로; 인연5 열람/추가 조건 신설 금지. 기존 엔딩 진행 도중 seen 시점과 충돌하지 않게 BR4 대조."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ## J. 교차 검수·아트·BR4 인계
@@ -1536,7 +1536,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 - 뭉치 daily_04 실제 원문은 사진 판매 농담이며 사진 쌍과 일치(PASS 짤랑 관점). 뭉치 작가의 신규 사진/표 장면 상대 검수는 요청 상태, 독립 승인으로 위장하지 않는다. PAIR[0] 기존 보존. 사진·표·daily_03/04의 반복은 BR4 선별, 사진 실제 판매/차감 없음. 하루의 얼굴/이름/약속 금기와 L56 confession 유지.
 - 8인 원고 파일 실제 조회로 54+52+56+56+50+55+53+53=429 sceneID 확인. 기존 원고의 모든 장면을 문장 단위로 재심사한 것은 아님; 차별성 및 소유 공동 장면 우선 검토. 본 파일 56 sceneID(총괄 소유 보존 참조 4개 포함; 독립 신규/교정/보존 후보 52개). 누계 문서 블록 485, 9인 완료는 사용자 머지 후 확정. 4개 총괄 참조는 신규 runtime ID가 아니다.
 - 아트: BR01-EXECUTION §2 인벤토리 및 §5 HERO_ROLES, settlementart.js PORTRAIT_SLOTS[8] / assets/town/portraits.webp, render.js 683~685 9인 576×576 전투 초상 atlas 확인. townworld shop1/read·marketYard/carry·loading/carry 실제 연결. settlementart.js TOWN_CAST=assets/town/town-cast.webp, 전투 render.js 699도 PORTRAITS_SRC=assets/town/portraits.webp를 사용. #147 B02 manifest 경로 art-concepts/remaster/batches/B02/manifest.json 조회. 최신 원본 픽셀 시각 대조는 아트 담당 HOLD(이번에 직접 이미지 열람 못 함). 현재 사용자 제공 외형 유지. 기본 얼굴 재사용 우선. 우선 후보 ① 동전 반짝 눈/세기 ② 공짜 충격 ③ 인연5도 기본 환한 미소 유지(어두운 눈/공포 효과 금지) ④ 무표정→따뜻한 미소(인연4만 우선) ⑤ 빈 금고/커튼/사진 벽/일기/유리 상자/카메라/입장권. 지휘관 사진은 확정 외형·성별 없이 뒷모습/실루엣 또는 지문으로 표현. 소품 텍스트는 UI/지문, 픽셀 글자 굽기 금지. 동전 가방/리본/모자 식별성 유지, 195×422 전투 및 390×844 마을 가독성/앵커/기존 팔레트·실루엣 검수 후 제작. 에셋 생성·제품 그래픽 수정 없음.
-- 이전 성숙 누님계 concepts/puppy-legacy.md(9cc81e03), 과학계 concepts/physical-scientist.md(a9e20703), branch chat/engine-br3-puppy-concepts head a9e20703 확인. 별도 비정본 후보, 현재 9인 혼합 금지. 이슬 이전 백업 유지.
+- 이전 성숙 누님계 [미래 캐릭터 연구](../BR-FUTURE-CHARACTER-NOTES.md)의 성숙 누님형·과학계 후보 원본에 보존. 별도 비정본 후보, 현재 9인 혼합 금지. 이슬 이전 백업 유지.
 - 보존: 합류 trigger, FIRE_LINES, MATE_LINES, HEROES/PETS 줄, PAIR[0], 모닥불 3번 원문·답/need, 메인 연락처/방송/경비. 교정 후보: join 농담에서 마지막 표 표현 삭제(고백과 분리), BOND 1~5, CAMP1/2 대꾸, PLAZA 사진 조건/구매 표현, WIN 전원 귀가 삭제. 신규: 선택 생활/진행/실패/발동 결과 후보. 폐기: 기존 성숙 누님 연기/할인으로 착해지는 교훈, 실제 청구/감시/소유권·전원 생존 보장 및 근거 없는 새 능력. 원문은 각 블록/실제 소스에서 확인 가능.
 - BR4: 공개 조건(특히 ending2 후 늦은 인연4/캠프3, 기존 1~5 점수/순서), 고인연 일상 신규 guard, 사진 mate 가드, 공동 station·실제 참여 가능, 대사 짧은 fallback/확장 하나만 표시, 기존 replay/seen/receipt/큐를 manifest에 정합. 사용자 제공 숫자 횟수는 이야기 연출이지 방문 추적/기록 기능 아님. 인연5의 사진·일기 반전은 정상적인 성장 대사와 과잉 수집의 대비로 전달하며 직접 독점 선언/공포 효과 금지. daily_21/22는 인연5 실제 열람 뒤만 선택(guard 미지원 시 HOLD). 지휘관 외형 확정 금지, 신규 실내/촬영/로그/거래 기능 금지. 마지막 FIRE 원문 우선 보존.
 - BR4 총괄: CANON/TIMELINE/RELATIONSHIPS/context/roster look의 이전 성숙형·분홍 머리 설명과 현재 사용자 외형 및 성격 정합, 이슬/영차 기존 승인 반영, 9인 관계·공개 시점·그래픽 통합 및 #165 누적 능력 후보 별도 검토. 능력 후보 수치 채택은 별도 승인/Test B. 제품 구현 HOLD, 제품 테스트/CI 독립 판정은 이 문서 검수와 분리. 기존 제품 코드, 경제, 저장, 결정론, 점수·보상, 두 엔딩 변경 없음.

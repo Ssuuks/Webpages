@@ -18,16 +18,16 @@
 | 분류 | 소재 / 활용 방향 | 원문 위치와 출처 | 상태 |
 |---|---|---|---|
 | 신규 캐릭터 | 군인 과몰입, 메가데레, 화력 덕후 — 결합 가능. 방울에는 미적용 | 본 문서 상단, [방울 리워크 #197](https://github.com/Ssuuks/Webpages/pull/197), [cast/penguin.md](cast/penguin.md) | HOLD |
-| 신규 캐릭터 | 성숙하고 색기 있는 누님형/능글맞은 리더형, 생활력·흥정·관계 주도권. 실제 유부녀 설정 아님 | [concepts/puppy-legacy.md (백업 브랜치)](https://github.com/Ssuuks/Webpages/blob/chat/engine-br3-puppy-concepts/squad/work/base-remaster/concepts/puppy-legacy.md), 짤랑 연구 #172 | HOLD |
-| 신규 캐릭터 | 경험 많은 삼림감시원/야영·야생요리 전문가, 여유·능청·구조 특화. 기존 이슬과 친구/취미 시너지 | [concepts/sprite-legacy.md (고정 커밋 8e0698b1)](https://github.com/Ssuuks/Webpages/blob/8e0698b19089d7fbf21d1e674b8e342055df38b0/squad/work/base-remaster/concepts/sprite-legacy.md), [DLC #183](https://github.com/Ssuuks/Webpages/issues/183) | HOLD |
-| 신규 캐릭터 | 물리·화학·전자기학·광학·재료 과학자, 실험으로 자연현상을 밝힘. 으뜸이 공학 계열을 이미 차지하므로 별도 신규 인물은 차별화 필수 | [concepts/physical-scientist.md (백업 브랜치)](https://github.com/Ssuuks/Webpages/blob/chat/engine-br3-puppy-concepts/squad/work/base-remaster/concepts/physical-scientist.md), #171, #187 | 부분 활용/잔여 후보 HOLD |
-| 신규 캐릭터/마을 이벤트 | 승진 욕구·의전·공식 인정·인사평가와 사적 인정·사모님을 노리는 관계 지향적 야망·기획자와 첫 손님·축제 마지막 춤 | [context/cat-development-notes.md](context/cat-development-notes.md), [쪽지 리워크 #203](https://github.com/Ssuuks/Webpages/pull/203) | HOLD; 승인된 쪽지 수첩/칭찬·소풍·공동 기획자는 정본 유지 |
+| 신규 캐릭터 | 성숙하고 색기 있는 누님형/능글맞은 리더형, 생활력·흥정·관계 주도권. 실제 유부녀 설정 아님 | [성숙한 누님형 원본](archive/retired/concepts/puppy-legacy.md), 짤랑 연구 #172 | HOLD |
+| 신규 캐릭터 | 경험 많은 삼림감시원/야영·야생요리 전문가, 여유·능청·구조 특화. 기존 이슬과 친구/취미 시너지 | [야생 생활 달인 원본](archive/retired/concepts/sprite-legacy.md), [DLC #183](https://github.com/Ssuuks/Webpages/issues/183) | HOLD |
+| 신규 캐릭터 | 물리·화학·전자기학·광학·재료 과학자, 실험으로 자연현상을 밝힘. 으뜸이 공학 계열을 이미 차지하므로 별도 신규 인물은 차별화 필수 | [물리 과학자 원본](archive/retired/concepts/physical-scientist.md), #171, #187 | 부분 활용/잔여 후보 HOLD |
+| 신규 캐릭터/마을 이벤트 | 승진 욕구·의전·공식 인정·인사평가와 사적 인정·사모님을 노리는 관계 지향적 야망·기획자와 첫 손님·축제 마지막 춤 | [쪽지 개발 후보 원본](archive/retired/context/cat-development-notes.md), [쪽지 리워크 #203](https://github.com/Ssuuks/Webpages/pull/203) | HOLD; 승인된 쪽지 수첩/칭찬·소풍·공동 기획자는 정본 유지 |
 | 신규 캐릭터/전투 | 음악·리듬 중심 전투 스타일, 기존 딸깍에 강제 결합하지 않음 | [cast/click.md](cast/click.md) I절 음악형 전투 백업, [#190](https://github.com/Ssuuks/Webpages/pull/190) | HOLD |
 | 후속 서사 | 으뜸의 연구 경쟁자/친구, PROJECT SALUS 및 재회 가능성 | [cast/eutteum.md](cast/eutteum.md) A절 및 인연 원고, [#187](https://github.com/Ssuuks/Webpages/pull/187) | DLC HOLD; 생사·정체 미정 |
 | 마을 이벤트 | 방울 이전 인연 1~3 장면 재사용, 뭉치·모루 등 공동 장면 후보는 각 원고/PR 인계 참고 | [#197](https://github.com/Ssuuks/Webpages/pull/197), [#201](https://github.com/Ssuuks/Webpages/pull/201), [#202](https://github.com/Ssuuks/Webpages/pull/202) | 마을 배치 단계에서 선별, 현재 재집필 아님 |
 | 능력 확장 | 기존 캐릭터 키트 개선/대안은 별도 작업판을 참조: 쪽지, 이슬, 영차, 짤랑 등과 으뜸 B/C | [PLAN.md](../../PLAN.md) X-E7/X-E8, #165, [cast/eutteum.md](cast/eutteum.md) B절 | 기존 승인/보류 구분 유지; 이중 관리 금지 |
 
-백업 브랜치의 두 문서는 본 색인 작성 시 실제 파일 내용 조회 확인. 장기 보존 시 브랜치 삭제에 대비해 원문을 정본과 분리된 concepts/ 영역으로 복사하는 것을 후속 후보로 둔다. 원문 대화 출처: 2026-12-09 BR3 짤랑/이슬 연구, 12-10 '방울 캐릭터 방향 연구', '쪽지 인연 리워크 연구', '딸깍 캐릭터 설계'. 위 색인은 명시적으로 보관한 주요 소재 중심이며 전체 대화의 모든 미채택 문장 전수 목록은 아니다.
+후속 후보의 원문은 archive/retired/concepts 및 context에 보존한다. 미래 연구에서만 해당 원문을 참고하며 현재 캐릭터 정본에는 반영하지 않는다. 원문 대화 출처: 2026-12-09 BR3 짤랑/이슬 연구, 12-10 '방울 캐릭터 방향 연구', '쪽지 인연 리워크 연구', '딸깍 캐릭터 설계'. 위 색인은 명시적으로 보관한 주요 소재 중심이며 전체 대화의 모든 미채택 문장 전수 목록은 아니다.
 
 ## DLC 공통 확장 — 과거의 나
 

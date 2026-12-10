@@ -1,6 +1,6 @@
 # BR3 나비 — 숫자부대 돌격
 
-**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 27/당시 24세. 사고 당시 구조 무전/대기 명령, 이후 정상 부대 근무. 대침식 때 책임자가 잘못 판단해 떠난 뒤 외곽 초소에서 자발적 대기. 정확한 고립 기간 HOLD. tape2/deulkkak 가드 유지. [공통 연표](../TIMELINE.md) / [행적 매트릭스](../BR4-THREE-YEAR-MATRIX.md) 우선. 아래 상충하는 구 연령·연표는 이력. 인연 구조/ID/보상 불변.
+**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 27/당시 24세. 사고 당시 군 복무 중이며 놀이공원 사고의 직접 구조·무전·명령과 무관하다. 이후 정상 부대 근무. 대침식 때 책임자가 잘못 판단해 떠난 뒤 외곽 초소에서 자발적 대기. 정확한 고립 기간 HOLD. 기존 실행 가드 ID는 이행 검증용으로 보존하되 군 사고 정보 및 녹음 공개는 폐기. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 기준 main: b8f2979415d55275c5857a63a3349da54b413f6b (#159 머지). #149·150·152·153·154·155·156·157·158 승인본 포함. 사용자 방향 승인 2026-12-09: 합류는 과거 설명보다 능청스러운 첫인상, 인연은 침묵→지정석→먼저 찾아옴→고립 경험→그냥 옆에 있고 싶음. 제품 v2.100.1 및 기존 정본/타 원고 불변. 이 문서는 BR4 채택 후보, 구현 완료가 아님.
 
 **P02 최신 사용자 승인:** 나비는 떠날 수 있었으나 외곽 초소에서 스스로 교대와 돌아올 대원들을 기다렸다. 방울은 같은 부대의 별도 통신 시설 근무. 부대 책임자는 둘을 근무지에 남겨 두고 떠났고 이후 빙수로 침식(작가 지식, C2 공개). 떠난 이유·구체 편제·기간 HOLD. L10 저격 실력→사람을 기다리기보다 찾아 나서기로 결정. 문 파괴/감금 설정 금지. 인연·캠프 공개 가드 보존.
@@ -15,7 +15,7 @@
 | 명일방주 텍사스 | [공식 애니 인물](https://www.arknights-anime.jp/character/Texas), [게임 파일 전사 팬 위키](https://arknights.wiki.gg/wiki/Texas/File), [팬 위키 trivia](https://arknights.wiki.gg/wiki/Texas/Trivia): 과묵한 운송원, 전투 대비; 팬 위키의 1주년 승급 통계는 간접 자료이고 성능/보유 영향 포함 | 말보다 행동, 능력 대비. 마피아 과거/무기/외형/식품 모방 제외 |
 | 장송의 프리렌 | [공식 인물](https://frieren-anime.jp/character/chara_group1/1-1/), [오리콘 인물 소개](https://www.oricon-group.com/news/7310/), [공개 캐릭터 아트 보도](https://www.crunchyroll.com/ko/news/latest/2025/10/29/frieren-beyond-journeys-end-season-2-anime-character-art): 늦잠·일상 허점과 전문성의 대비, 수면 포즈 공식 홍보 사례 | 평범한 휴식/짧은 무표정 개그와 중요한 순간의 집중. 장수/마법/원작 사건 제외 |
 
-인기 원인의 인과를 입증할 자료는 아님. 팬 위키/공식 홍보와 실제 캐릭터 특징을 구분하고, 독자적 대사를 통해 실험한다. 최종 방향은 탈력계 쿠데레: 할 말만 하고 자기 마음대로 행동하며, 귀찮아도 자기가 원하면 직접 움직인다. 자랑은 무표정하고 태연하게. 실력 칭찬에는 모자를 눌러 쓰되 더 보여 주고 싶어 하는 갭. 특별한 사람에게는 먼저 자리를 만들고 찾아간다. 우정/신뢰, 연애 연출 아님. 평상시 졸린 반달눈, 집중할 때 눈을 크게 뜨는 희귀한 변화(신규 표정 후보). 나비의 과거는 기존 눈보라 기지 경계 저격수, 대기 명령, 먼 공원의 불, 침식 후 혼자 점호만. 새 과거 없음. 기지는 지역 재난 통신 중계 기지로 방울도 출신. 합류에서 명칭을 설명하지 않고 2회차 기존 공개를 존중한다. R2는 혼자부터 침식되지만 영입 대사는 교훈 대신 선택으로 보여 준다.
+인기 원인의 인과를 입증할 자료는 아님. 팬 위키/공식 홍보와 실제 캐릭터 특징을 구분하고, 독자적 대사를 통해 실험한다. 최종 방향은 탈력계 쿠데레: 할 말만 하고 자기 마음대로 행동하며, 귀찮아도 자기가 원하면 직접 움직인다. 자랑은 무표정하고 태연하게. 실력 칭찬에는 모자를 눌러 쓰되 더 보여 주고 싶어 하는 갭. 특별한 사람에게는 먼저 자리를 만들고 찾아간다. 우정/신뢰, 연애 연출 아님. 평상시 졸린 반달눈, 집중할 때 눈을 크게 뜨는 희귀한 변화(신규 표정 후보). 나비의 과거는 눈보라 기지 경계 저격수, 반년 전 대침식 후 책임자가 떠났음에도 외곽 초소에 남아 자발적으로 교대를 기다린 일이다. 방울은 같은 부대의 별도 통신시설에서 방송을 계속했다. 놀이공원 사고와 직접 연결하지 않는다. 영입은 교훈 대신 선택으로 보여 준다.
 
 | 인물 | 구분 |
 |---|---|
@@ -37,12 +37,12 @@
 | main.js heroForRun/petsForRun, raidview.js, core RAID.heroLv | 1회차 L<3 대장 제한, 캠페인 실제 덱/레벨/성. 직접 방어는 별도 고정 Lv3 대장 계약, 일반 출격 덱/지원/성/공명 그대로라고 단정 금지. 자동/위임 결과에서 나비가 직접 싸웠다고 주장 금지. | 기존 결과/카드만, 방어 스킬·경제 변경 없음. |
 | townworld.js stationsFor/pick/syncAgents | lodgeBench, sit1/sit2/aim 실제 조건; aim/sit1/sit2 목재 tier부터, lodgeBench 별도. 선호 lodgeBench2/sit1 4/aim3/sit2 2. free 선호가 절대 독점은 아님. 앉기 z는 나비의 연출; 매 행동 수면 아님. 방문/파견/경보 조건 확인 필요. 지붕 이동 station 없음. | 열린 광장 대체; 따라가기/지정석/두 사람 함께 앉기/표정/차/간식 등 BR5/8 후보. 실제 이동과 물리/시설·재화 생성 없음. |
 | roster.js MATES/matesEarned, store.totalStars, mates.joinByProgress | 전체 누적 별30, 정상 3별씩 L10~1별씩 L30, 재도전/동시 합류/기존 저장 가능. 지급 Lv1/1성 한 번, 거부/지연 없음. | 기지/지역/특정 동료 고정 금지. 합류 자체로 발견 겸용. |
-| chronicle.js dueScenes/recallDue/tapeNoisy, storyview.startScene | seen 시작 시 기록, 완독 아님. tape2는 2회차 L20 잡음, deulkkak L30 해독. | bond4/5 및 camp3 기존 tape2 need→deulkkak 제안. 공개 큐 뒤 표시; 해독 장면 시작 seen만으로 동시 선출력 방지. 기존 s/q/seen 유지, 이미 공개된 저장 강제 재생 없음. |
+| chronicle.js dueScenes/recallDue/tapeNoisy, storyview.startScene | seen 시작 시 기록, 완독 아님. tape2/deulkkak은 기존 제품 ID이며 녹음 수집·해독 서사는 폐기. | bond4/5 및 camp3 기존 공개 권리와 순서를 보존; 대체 공개 앵커는 BR-C에서 검증. 기존 s/q/seen 유지, 이미 공개된 저장 강제 재생 없음. |
 | bond.js lineOpen/syncBond/plazaInfo/campWho/answerCamp/pairLine | p 0/10/30/60/100, s 공개, q 질문, t 탭. 3/5점 기존 답 big. plaza 하루 한 번, 캠프 기존 5회 주기. PAIR 양쪽 덱 및 s>=3 첫 매치; WIN s>=4, SHOUT s>=5. | 침묵은 추가 점수 메커니즘 아님. 기존 단계 해금 연출의 만족감. 확장/compact 중 하나, 읽기 선택, 재생 무보상. |
  
 ## C. 공개 시점 및 공동 장면 교차 검수
 
-1회차: 지켜보는 실력자, 잔재/사람 구별은 기존 정보 공개 뒤. 2/20 dawn2_2 단서 '나도 거기 있었어'만. 2/30 deulkkak 해독 이후 자신의 음성·대기 명령과 기지 점호 회상. 2/40 lastline 이후 지휘관 정체만(실명 금지). 2/50 dawn2_5 및 이후 촌장 공개로 전체 인과. 2회차 결말은 총괄 소유, 출구의 마지막 한 사람까지 스스로 경계한다는 기존 lore 보존. FIRE_LINES 기존 그대로, 별도 선택 인연 열람 전제 없음. 3회차 순찰. 지휘관의 말풍선 '……'은 침묵이지 새 발화가 아니다.
+1회차: 지켜보는 실력자, 잔재/사람 구별은 기존 정보 공개 뒤. C2-P02 dawn2_2의 '나도 거기 있었어'는 기지의 마지막 교대와 관련된 반응으로만 사용한다. 놀이공원 사고에 있었다는 의미로 연출하지 않는다. C2-P02 기지의 마지막 교대 이후 과거 대기·기지 점호를 회상하며 기존 deulkkak 이후 개인 가드는 유지. 2/40 lastline 이후 지휘관 정체만(실명 금지). 2/50 dawn2_5 및 이후 촌장 공개로 전체 인과. 2회차 결말은 총괄 소유, 출구의 마지막 한 사람까지 스스로 경계한다는 기존 lore 보존. FIRE_LINES 기존 그대로, 별도 선택 인연 열람 전제 없음. 3회차 순찰. 지휘관의 말풍선 '……'은 침묵이지 새 발화가 아니다.
 
 | 기존 owner ID | 검수 및 BR4 선별 |
 |---|---|
@@ -81,7 +81,7 @@ estimatedReadingSeconds: 40
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "P02 L10 고정 진행 지급, 기존 보유자 중복 지급 금지; 스킵/회상은 소유 변경 없음. 방울 소유/편성/읽기 비필수."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 originalLine: "…너희가 그 시끄러운 부대? 기지가 너무 조용해서. 대답하는 사람이 있는 데로 왔어. / 혼자면 먹혀."
 ```
 
@@ -108,7 +108,7 @@ estimatedReadingSeconds: 10
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "벤치/숙소 잠금이면 열린 광장 중립 컷. 안전하게 총을 내려놓는 별도 소품 연출이 없으면 생략; 기존 소유 그대로."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_bond_01
@@ -134,7 +134,7 @@ estimatedReadingSeconds: 9
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "엔딩 후에도 현재형 가능. cmd의 말풍선은 발화가 아닌 침묵 표시; 신규 인연점수 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 originalLine: "…너 조용하네. 좋아. 옆에 누워도 돼?"
 compactFallback: "너랑은 말이 잘 통하네. …옆에 좀 더 있어."
 ```
@@ -162,7 +162,7 @@ estimatedReadingSeconds: 10
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "벤치 하나만 있으면 열린 광장 다른 위치를 가리키는 컷; 이전 장면 열람 불필요."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 originalLine: "사격장 같이 가. …아니, 나 자는 동안 표적만 봐 줘."
 compactFallback: "거기 아니야. 네 자리 저기."
 ```
@@ -190,7 +190,7 @@ estimatedReadingSeconds: 10
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "특정 활동/이전 에피소드 미열람 무관. 지휘관 실제 출격 중인 상태에서는 큐 보류."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 originalLine: "트럭 지붕이 제일 높아. …네가 밑에 있으니까 잘 잤어."
 compactFallback: "오늘은 왜 안 와? 기다렸잖아."
 ```
@@ -207,20 +207,20 @@ event: "bond_stage_4"
 condition: "joined(nabi) AND 기존 단계 p>=60 및 syncBond 순서 AND seen(deulkkak)"
 requiredJoins: ["nabi"]
 requiredSeen: ["deulkkak"]
-cycleLStars: "2회차 L30 해독 이후/순찰; 기존 s 유지"
+cycleLStars: "C2-P03 공개 이후/순찰; 기존 s 유지"
 location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
 purpose: "대답 없는 점호"
-conflictActionDecision: ["자기 목소리 인정","혼자였던 구체 경험을 말함","지휘관이 반응"]
-lines: [{"who":"narr","text":"해독된 녹음 이야기를 꺼낸 나비가 손가락을 하나씩 접는다."},{"who":"nabi","text":"그날 대기하라고 했어. 내 목소리 맞아."},{"who":"nabi","text":"기지에 혼자 남았을 땐 매일 점호했어."},{"who":"nabi","text":"아무도 대답 안 하는데."},{"who":"narr","text":"나비가 손가락을 펴고 지휘관을 본다."},{"who":"nabi","text":"지휘관."},{"who":"narr","text":"지휘관이 나비를 바라본다."},{"who":"nabi","text":"응. 됐어."}]
+conflictActionDecision: ["과거 대기 회상","혼자였던 구체 경험을 말함","지휘관이 반응"]
+lines: [{"who":"narr","text":"기지 이야기를 꺼낸 나비가 손가락을 하나씩 접는다."},{"who":"nabi","text":"다들 돌아올 줄 알았어."},{"who":"nabi","text":"기지에 혼자 남았을 땐 매일 점호했어."},{"who":"nabi","text":"아무도 대답 안 하는데."},{"who":"narr","text":"나비가 손가락을 펴고 지휘관을 본다."},{"who":"nabi","text":"지휘관."},{"who":"narr","text":"지휘관이 나비를 바라본다."},{"who":"nabi","text":"응. 됐어."}]
 cue: "손가락 점호; 호출에 시선으로 응답"
 estimatedReadingSeconds: 14
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
-variants: "deulkkak 해독 이후만. 2회차 엔딩 후에는 '그때 기지에서 매일 점호했어. 지금은 부르면 돌아봐 주네.' 회상 대체; 정체/사고 전모 언급 없음."
+variants: "deulkkak 공개 완료 이후만. 2회차 엔딩 후에는 '그때 기지에서 매일 점호했어. 지금은 부르면 돌아봐 주네.' 회상 대체; 정체/사고 전모 언급 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 originalLine: "…그 녹음, 내 목소리 맞아. 대기한다고 했어. 이번엔 안 해."
-compactFallback: "그 녹음, 내 목소리 맞아. 기지에 혼자 남아서 매일 점호했어. 아무도 대답 안 했어."
+compactFallback: "다들 돌아올 줄 알았어. 기지에 혼자 남아서 매일 점호했어. 아무도 대답 안 했어."
 ```
 
 ### br_nabi_bond_05
@@ -235,7 +235,7 @@ event: "bond_stage_5"
 condition: "joined(nabi) AND 기존 단계 p>=100 및 syncBond 순서 AND seen(deulkkak)"
 requiredJoins: ["nabi"]
 requiredSeen: ["deulkkak"]
-cycleLStars: "2회차 L30 해독 이후/순찰; 기존 s 유지"
+cycleLStars: "C2-P03 공개 이후/순찰; 기존 s 유지"
 location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
 purpose: "아무 일도 없어"
@@ -246,7 +246,7 @@ estimatedReadingSeconds: 15
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "이동 애니메이션/침묵 UI 미지원 시 한 컷+compact. 엔딩2 이후도 현재 우정으로 성립. 지휘관의 새 발화 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 originalLine: "약속. 다음엔 명령 말고 너를 따를게. …틀리면 말해 줘."
 compactFallback: "아무 일도 없어. 그냥 네 옆에 있고 싶어서."
 ```
@@ -274,7 +274,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "선택지/3·5점/주기 그대로. 엔딩 후 q3은 과거 회상으로 성립; 새 질문 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 choices: [{"answer":"십 분","response":"…짧아. 근데 너랑이면 그 정도도 좋아."},{"answer":"한 시간","response":"…알아주네. 너 좀 괜찮다."}]
 big: 1
 ```
@@ -302,7 +302,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "선택지/3·5점/주기 그대로. 엔딩 후 q3은 과거 회상으로 성립; 새 질문 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 choices: [{"answer":"다 무사한지","response":"…나도. 돌아오는 발소리 들으면 좀 안심돼."},{"answer":"아무 생각 안 해","response":"…그게 제일 어려운 건데. 부럽다."}]
 big: 0
 ```
@@ -330,7 +330,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "선택지/3·5점/주기 그대로. 엔딩 후 q3은 과거 회상으로 성립; 새 질문 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 choices: [{"answer":"있어. 다음엔 안 따라","response":"…그래. 다음엔 내 생각도 말할게."},{"answer":"없어","response":"부럽네. 나도 그때 말할 걸 그랬어."}]
 big: 0
 ```
@@ -358,7 +358,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_02
@@ -384,7 +384,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_03
@@ -410,7 +410,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_04
@@ -436,7 +436,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_05
@@ -462,7 +462,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_06
@@ -488,7 +488,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_07
@@ -514,7 +514,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_08
@@ -540,7 +540,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_09
@@ -566,7 +566,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_10
@@ -592,7 +592,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_11
@@ -618,7 +618,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_12
@@ -644,7 +644,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_13
@@ -670,7 +670,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_14
@@ -696,7 +696,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_15
@@ -722,7 +722,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄","penguin"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_16
@@ -748,7 +748,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄","fox"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_17
@@ -774,7 +774,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_18
@@ -800,7 +800,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_19
@@ -826,7 +826,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_daily_20
@@ -852,7 +852,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현장·시설 조건 평가 기능 미지원 시 중립 줄만 선별; 소품 및 실제 상대 미확인 문장은 HOLD. 하루 중복 보상 없음."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_pair_sprite_01
@@ -878,7 +878,7 @@ estimatedReadingSeconds: 12
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "나무 시야/공동 현장 미확인 시 HOLD. 새로운 기지 경험·이슬 과거 없음. 이슬 작가 검수 전 채택 금지."
 crossReview: ["총괄","sprite"]
-canonRefs: ["RELATIONSHIPS.md nabi–sprite","CHARACTERS.md §3.3/§5.2","townworld.js"]
+canonRefs: ["RELATIONSHIPS.md nabi–sprite","CANON.md","townworld.js"]
 ```
 
 ### br_nabi_progress_first_residual
@@ -888,7 +888,7 @@ sceneID: "br_nabi_progress_first_residual"
 placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"first_residual_actual","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "nabi"
 status: "proposed"
-runtimeMapping: "1회차 잔재/몽유병자 구분 공개 뒤; 선택 반응 후보, 메인 원문 보존"
+runtimeMapping: "기억이 남은 존재임을 실제 확인한 승인 장면 뒤; 선택 반응 후보, 메인 원문 보존"
 event: "progress_reaction"
 condition: "joined(nabi) AND 잔재를 실제 확인한 장면"
 requiredJoins: ["nabi"]
@@ -902,9 +902,9 @@ lines: [{"who":"nabi","text":"저건 사람이 아니야. 기억이야."}]
 cue: "기본 표정; 중요한 때 눈 뜨기 후보"
 estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
-variants: "잔재로 확인된 대상에만; 변이체 전반을 단정하지 않음; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
+variants: "기억의 흔적으로 확인된 대상에만; 다른 존재의 생사·정체를 단정하지 않음; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_progress_c1_snow
@@ -930,7 +930,7 @@ estimatedReadingSeconds: 13
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "이미 지역이 소개된 뒤; 기지 이름 설명은 메인에 맡김; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_progress_c1_end
@@ -956,7 +956,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 엔딩 의미 보존; 기존 메인 대사 중복 출력 금지; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_progress_c2_20
@@ -980,9 +980,9 @@ lines: [{"who":"nabi","text":"…알아. 나도 거기 있었어."}]
 cue: "기본 표정; 중요한 때 눈 뜨기 후보"
 estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
-variants: "이 문장만; 녹음 내용/대기 명령 추가 금지; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
+variants: "이 문장만; 미공개 기지 과거 추가 금지; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_progress_c2_30
@@ -992,7 +992,7 @@ sceneID: "br_nabi_progress_c2_30"
 placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "nabi"
 status: "proposed"
-runtimeMapping: "deulkkak 해독 이후; 선택 반응 후보, 메인 원문 보존"
+runtimeMapping: "deulkkak 공개 이후; 선택 반응 후보, 메인 원문 보존"
 event: "progress_reaction"
 condition: "joined(nabi) AND seen(deulkkak) AND reveal 완료 후 큐"
 requiredJoins: ["nabi"]
@@ -1002,13 +1002,13 @@ location: "기존 장면/귀환/광장"
 cast: ["nabi"]
 purpose: "진행 상태에 맞는 나비의 선택"
 conflictActionDecision: ["실제 사건 확인","짧은 반응","다음 행동"]
-lines: [{"who":"nabi","text":"대기하라고 했어. 내가 알았다고 답했고."}]
+lines: [{"who":"nabi","text":"그때는 기다리는 게 맞다고 생각했어."}]
 cue: "기본 표정; 중요한 때 눈 뜨기 후보"
 estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
-variants: "자기 음성까지만; 누가 왜 막았는지 추정 금지; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
+variants: "자신의 기다림까지만; 미확정 지시·원인 추정 금지; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_progress_c2_30_choice
@@ -1018,7 +1018,7 @@ sceneID: "br_nabi_progress_c2_30_choice"
 placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","flowCandidate":"I"}
 owner: "nabi"
 status: "proposed"
-runtimeMapping: "deulkkak 해독 이후 별도 반응; 선택 반응 후보, 메인 원문 보존"
+runtimeMapping: "deulkkak 공개 이후 별도 반응; 선택 반응 후보, 메인 원문 보존"
 event: "progress_reaction"
 condition: "joined(nabi) AND seen(deulkkak) AND reveal 완료 후 큐"
 requiredJoins: ["nabi"]
@@ -1028,13 +1028,13 @@ location: "기존 장면/귀환/광장"
 cast: ["nabi"]
 purpose: "진행 상태에 맞는 나비의 선택"
 conflictActionDecision: ["실제 사건 확인","짧은 반응","다음 행동"]
-lines: [{"who":"nabi","text":"가야 한다고 생각했어. 그때 말할 걸 그랬어."}]
+lines: [{"who":"nabi","text":"다시 기다리기만 하지는 않을 거야."}]
 cue: "기본 표정; 중요한 때 눈 뜨기 후보"
 estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "인연4/캠프3과 같은 큐에 중복 배치 금지; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_progress_c2_40
@@ -1060,7 +1060,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "정체는 총괄 공개 뒤; 실명/새 기억 금지; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_progress_c2_50
@@ -1086,7 +1086,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "원인/책임을 앞서 단정하지 않음; 현재 출격 강제 없음; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_progress_c2_end
@@ -1112,7 +1112,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "총괄 소유 엔딩: 별도 guard 컷/대사 후보만; 새 엔딩 없음; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_progress_patrol
@@ -1138,7 +1138,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "평상시 경계; 엔딩을 되돌리지 않음; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_combat_call
@@ -1164,7 +1164,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 보존; 자동·위임 방어에 실제 참여 단정 금지. 현행 표시 경로 없는 것은 BR4 요청."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_combat_star5
@@ -1190,7 +1190,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 보존; 스포일러 없음; 자동·위임 방어에 실제 참여 단정 금지. 현행 표시 경로 없는 것은 BR4 요청."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_combat_sortie_lead
@@ -1216,7 +1216,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 lore 보존; 높이 요구는 말투이지 새 전투 위치; 자동·위임 방어에 실제 참여 단정 금지. 현행 표시 경로 없는 것은 BR4 요청."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_combat_sortie_support
@@ -1242,7 +1242,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 lore 보존; 대상 확정 전 공격 결과 단정 금지; 자동·위임 방어에 실제 참여 단정 금지. 현행 표시 경로 없는 것은 BR4 요청."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_combat_sniper
@@ -1268,7 +1268,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 lore 보존; 실제 짝 조건; 자동·위임 방어에 실제 참여 단정 금지. 현행 표시 경로 없는 것은 BR4 요청."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_combat_skill
@@ -1294,7 +1294,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 보존; 사격 성공/명중 횟수 보장 금지; 자동·위임 방어에 실제 참여 단정 금지. 현행 표시 경로 없는 것은 BR4 요청."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_combat_win
@@ -1320,7 +1320,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 '다 맞혔어' 삭제; 무손실/명중 보장 없음; 자동·위임 방어에 실제 참여 단정 금지. 현행 표시 경로 없는 것은 BR4 요청."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_combat_shout
@@ -1346,7 +1346,7 @@ estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 보존; 신호 협력이지 명령 무조건 복종 아님; 자동·위임 방어에 실제 참여 단정 금지. 현행 표시 경로 없는 것은 BR4 요청."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_nabi_fire
@@ -1372,7 +1372,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "선정 로직/엔딩/인연 열람 전제 변경 금지; 지붕 컷 미지원 시 기존 원문. 인연5를 안 봐도 성립."
 crossReview: ["총괄"]
-canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 ```
 
 
@@ -1382,6 +1382,6 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 - **원문 보존:** join ID, BOND 배열/점수/q/답/big, MATE call/star5, skill, 짝, SHOUT, FIRE_LINES, dawn2_2 핵심 대사. 기존 PLAZA 지붕에서 '다 있어'는 실제 부재/파견 상태 단정 및 미구현 지붕 station 때문에 폐기 후보. WIN '다 맞혔어'는 실제 명중 검증 없으므로 교정. CAMP2 '다 있어' 교정, CAMP3 답 인덱스 유지. BOND5 '명령 말고 너를 따를게'는 무조건적 복종을 연상시키고 인연 결말과 어긋나 교체. 인연4/5/camp3 need 보강은 별도 승인 및 엔진 검토 필요.
 - **공개/선행:** br_nabi_bond_04/05, camp_03은 deulkkak 이후; 05 자체는 과거 스포일러 없으나 기존 단계 계약을 유지. progress_c2_20/30/40/50는 각 메인 사실을 앞서지 않음. seen 시작과 완독 차이, 공개 큐 및 late unlock 회상 처리 BR4 HOLD. 기존 s 유지하고 p 누적, 기존 답 보상/다음 단계 소비 변화 없음. ending2 대사는 총괄 검토 후보만, 기존 엔딩 수정 없음.
 - **구현 HOLD:** 인연1의 침묵 말풍선·기존 단계 알림 1회 대체, 인연2 공동 벤치, 3·5 방문/따라가기, 나비 표정, 소품, 실제 현장/파견/경보 guard. 구현이 없으면 compact만 선택. 실제 사용자가 여러 번 침묵하거나 따라다니면 추가 인연점을 얻는 새 시스템은 만들지 않는다. 고정 장소/나비 동시 출격/전투 캔버스 신규 글/재화·스킬 변경 없음.
-- **선별:** daily_02/03은 같은 날 연속 표시 금지; daily_05/17 소품 컷 미지원 시 HOLD; daily_19는 방울 pair02와 의미 중복 가능하므로 우선순위 낮음. progress_c2_30/choice와 bond4/camp3는 같은 해독 직후 중복 표시 금지. 메인 scene 중 대사가 이미 있으면 별도 후보 표시 생략. 모루/방울 조용한 자리 교류 선별은 총괄에게 요청. 이슬 교차 승인 미확보.
-- **테스트 요청:** 누적 별30 다양한 레벨/동시 합류/늦은 복구, 390×844 확장/compact/스킵/리플레이, 복수 단계 같은 정산, 경보·모달·리로드·오프라인, p/s/q/t/저장/보상 불변, 2/20 잡음 대 2/30 해독, 2/40 정체, 2/50 인과, 엔딩 이후 첫 열람과 순찰. 명중/보스/지원/방어는 기존 제품 계약 검증만. 이번 PR은 문서 검수로 제품 실행 테스트 하지 않음.
+- **선별:** daily_02/03은 같은 날 연속 표시 금지; daily_05/17 소품 컷 미지원 시 HOLD; daily_19는 방울 pair02와 의미 중복 가능하므로 우선순위 낮음. progress_c2_30/choice와 bond4/camp3는 같은 공개 직후 중복 표시 금지. 메인 scene 중 대사가 이미 있으면 별도 후보 표시 생략. 모루/방울 조용한 자리 교류 선별은 총괄에게 요청. 이슬 교차 승인 미확보.
+- **테스트 요청:** 누적 별30 다양한 레벨/동시 합류/늦은 복구, 390×844 확장/compact/스킵/리플레이, 복수 단계 같은 정산, 경보·모달·리로드·오프라인, p/s/q/t/저장/보상 불변, 기존 공개 ID의 대체 앵커 이행, 2/40 정체, 2/50 인과, 엔딩 이후 첫 열람과 순찰. 명중/보스/지원/방어는 기존 제품 계약 검증만. 이번 PR은 문서 검수로 제품 실행 테스트 하지 않음.
 - **납품:** 50개 신규/매핑 YAML 블록, 공동 5개 교차 검수 표. 수량 때문에 추가 사건을 만들지 않음. 기존 문서와 코드/버전 미수정. 외부 인기 순위는 최신 재확인 근거 부족으로 정량 단정 제외. 사용자가 승인한 대표 인연/합류의 구현 여부는 BR4/5/8/10에서 별도 승인.

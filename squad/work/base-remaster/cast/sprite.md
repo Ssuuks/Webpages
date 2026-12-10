@@ -1,15 +1,14 @@
 # BR3 이슬(sprite) — 숲에서 만난 가족
 
-**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 16/당시 13세 미성년자(#225). 사고 이전부터 산에서 가족과 생활. #222 젊은 이웃 삼림감시원 뽀글이와 친자매처럼 지내고 가족 상실 뒤 41명 추모비 함께 기록·건립·관리. 뽀글이 실종 뒤 외로움/혼자 관리, 정확한 시점 HOLD. 모루의 딸 같은 돌봄, 영차의 P05 이후 이모 같은 교류 후보, 밝음·독립성·선택한 가족·가드 유지. 연애/성적 표현 없음. [공통 연표](../TIMELINE.md) / [행적 매트릭스](../BR4-THREE-YEAR-MATRIX.md) 우선. 아래 상충하는 구 연령·연표는 이력. 인연 구조/ID/보상 불변.
+**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 16/당시 13세 미성년자(#225). 사고 이전부터 산에서 가족과 생활. #222 젊은 이웃 삼림감시원 뽀글이와 친자매처럼 지내고 가족 상실 뒤 41명 추모비 함께 기록·건립·관리. 뽀글이 실종 뒤 외로움/혼자 관리, 정확한 시점 HOLD. 모루의 딸 같은 돌봄, 영차의 P05 이후 이모 같은 교류 후보, 밝음·독립성·선택한 가족·가드 유지. 연애/성적 표현 없음. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
-기준 main `2e43c0b448e515d6beb56191d3e037267bd340a0`, #164 머지, #165·#167 미머지 확인. 사용자 2026-12-09 방향: 기존 34세 생활형 기인보다 어린 야생아, 버섯·독 유지, 7년 전 가족을 잃고 숲에서 살며 추모비를 아낌, 지휘관을 새 가족으로 받아들이는 서사로 집필. 작가 선정 19세(당시 12세), 채집꾼·사냥꾼. 이름/ID/L33/방어/두 엔딩 불변. 공통 정본은 아직 38세·산림 감시원·신규 가족사 금지이므로 **BR4에서 사용자 변경 사항에 대한 명시적 정본 승인·정합 필요**. 본 원고는 사용자 방향에 따른 문서 후보이며 제품 적용 HOLD.
 
-**BR4 P04 최신 사용자 방향 (2026-12-10):** 16세 미성년자, 사고 당시 13세(3년 방향). 기존 19세·성인·7년 수치는 역사적이며 기존 인연/조건의 문구 이행은 전역 타임라인 정합 작업에서 최소 변경한다. 사고 전부터 산에서 가족과 생활, 젊은 삼림감시원 뽀글이와 친자매 같은 이웃. 둘 다 기존 손님41명 범위 가족 상실, 공동 추모비 건립·관리. 뽀글이 실종 뒤 외로움. 모루는 딸처럼 아끼되 능력과 의지를 존중, 영차와 이모-조카 같은 교류는 P05 이후 후보. 지휘관과 선택 가족, 연애/성적 표현 없음. 기존 인연5·조건·보상 유지. 16세의 시각·전투 적합성 후속 검수. 아래 BR3 숫자/기존 글로벌 L은 이력.
+**BR4 P04 최신 사용자 방향 (2026-12-10):** 16세 미성년자, 사고 당시 13세(3년 방향). 사고 전부터 산에서 가족과 생활, 젊은 삼림감시원 뽀글이와 친자매 같은 이웃. 둘 다 기존 손님41명 범위 가족 상실, 공동 추모비 건립·관리. 뽀글이 실종 뒤 외로움. 모루는 딸처럼 아끼되 능력과 의지를 존중, 영차와 이모-조카 같은 교류는 P05 이후 후보. 지휘관과 선택 가족, 연애/성적 표현 없음. 기존 인연5·조건·보상 유지. 16세의 시각·전투 적합성 후속 검수. 
 
 ## A. 캐릭터와 연기
 16세 미성년자 소녀(BR4 최신 방향). 짙은 붉은 땋은 머리, 밧줄, 주전자를 매단 기존 조끼는 유지 우선(사냥/채집 용도); 직업은 숲의 채집꾼·사냥꾼 겸 추모비 관리. 외형 연령 변화는 별도 아트 검토. 숲에서는 능숙하고 마을의 관습에는 익숙하지 않다. 호기심이 생기면 먼저 달려가고 발견한 것을 자랑하며, 좋아하는 것에는 솔직하다. 짧고 경쾌한 반말, 주민에게 자연스러운 해요체. 무조건 소리 지르거나 유아처럼 말하지 않는다. 신기한 생물, 비, 나무, 탐험, 야생 요리, 이름 붙이기를 좋아한다. 버섯·독은 가상의 게임 소재이며 현실 채집/식독 판별법·제조법 없음. 위험에는 판단이 빠르고, 소중한 것을 건드리면 단호해진다. 타인을 모르는 게 아니라 생활 경험이 다르다. 모르는 것은 질문하고 마을 생활도 즐긴다.
 - 사고 이전부터 산에서 가족과 생활했다. 3년 전 사고로 가족을 잃고 뽀글이와 추모비를 관리했다. 가족은 기존 41명 희생자 범위 안에서만 설정(구성·이름·사망 장면 미정, 총괄 대조); 새로운 사망자나 사고 인과 없음. 3년 내내 전면 침식된 숲에서 버텼다는 설정은 아니다. 사고 뒤 비교적 정상적인 생활이 가능한 숲에서 성장했고, 반년 전부터 길 전체로 침식과 좀비 위협이 확대되며 기존 생활권이 위태로워졌다. 추모비와 가족의 기억을 붙드는 습관은 기존 고립 생존 사례와 일관되는 해석으로, 면역이나 독립적인 방어 능력을 확정하지 않는다. 구체적 거처·고립 기간·마지막 반년의 이동 경로는 미정. 가족 과거 공개는 dawn1_4 이후 인연4/캠프3에만; lastline/tape5 이전 금기 보존. 주된 성격은 밝고 독립적, 비극은 한 장면의 그늘. 지휘관이 과거 가족을 대체하거나 법적 입양/연애/양육자가 된다는 뜻이 아님. 이슬이 자발적으로 선택한 가족 관계, 함께 먹고 돌아올 곳을 나누는 행동이 종착점.
-- 이전 34세 센시·호로형 전문가/밧줄 구조형은 [별도 콘셉트 백업](https://github.com/Ssuuks/Webpages/blob/8e0698b19089d7fbf21d1e674b8e342055df38b0/squad/work/base-remaster/concepts/sprite-legacy.md)에 보존(별도 브랜치, 미머지). 신규 인물 채택·로스터/키트 이관 없음. 이슬과 취미가 맞지만 서로 다른 방식으로 자연을 즐기는 친구 관계 후보.
+- 이전 34세 센시·호로형 전문가/밧줄 구조형은 [별도 콘셉트 백업](../archive/retired/concepts/sprite-legacy.md)에 역사 후보로 보존. 신규 인물 채택·로스터/키트 이관 없음. 이슬과 취미가 맞지만 서로 다른 방식으로 자연을 즐기는 친구 관계 후보.
 - 차별: 뭉치는 부대를 지키는 책임, 모루는 힘과 승부, 보리는 관찰의 원리·의료 윤리, 방울은 사람/소식, 나비는 조용한 동행, 쪽지는 계획/회의. 이슬은 숲·탐험의 즐거움, 자신의 생활 영역을 내주며 가족을 선택하는 관계. 영차의 호탕함·술, 짤랑의 성숙한 상인 매력과 구별. 보리에게는 관찰 사실을 제공하되 연구자처럼 분석하지 않는다.
 
 ### 공통 세계관 해석 — 3년의 전조와 최근 대확산 (사용자 후속 방향, BR4 인계)
@@ -65,7 +64,7 @@ estimatedReadingSeconds: 15
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "발견 컷 미지원/이미 합류 저장은 생략하고 join_sprite만. 새 전투·출격 지연 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### join_sprite — 나도 구경 갈래
@@ -91,7 +90,7 @@ estimatedReadingSeconds: 20
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설·현장 미충족 시 안전한 지상/compact 또는 생략; 늦은 해금은 명시적 회상·현재형 중립 대체. 신규 저장/재화 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "숲 속 추모비. 균사에 덮인 비석을 누군가 천으로 닦고 있다. / 신호탄 보고 왔구나. 줄 하나 던져 줄래? …아니, 내가 당길게. 버티기만 해."
 compactFallback: "신호탄 보고 왔구나! 요즘 숲길에 좀비가 부쩍 많아졌어. 너희 마을도 구경할래!"
 ```
@@ -119,7 +118,7 @@ estimatedReadingSeconds: 17
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "숙소/침구 소품 없으면 지상 담요 지문 또는 compact. 실제 시설/숙박 기능 추가 없음. 엔딩 후 회상."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 compactFallback: "마을 침대는 너무 푹신해! 오늘은 담요로 잘래. 내일 다시 누워 봐야지."
 ```
 
@@ -146,7 +145,7 @@ estimatedReadingSeconds: 17
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설·현장 미충족 시 안전한 지상/compact 또는 생략; 늦은 해금은 명시적 회상·현재형 중립 대체. 신규 저장/재화 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "왔구나. 차 한 잔 해. 손 줘 봐… 굳은살이 꽤 있네."
 compactFallback: "지휘관! 엄청 큰 개구리 찾았어! 다음에 또 보이면 너부터 부를게."
 bondStage: 1
@@ -175,7 +174,7 @@ estimatedReadingSeconds: 22
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "실제 날씨/비가림 없으면 비가 왔던 날의 명시적 회상; 비 상태 API 가정 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "숲길 같이 걸을래? 버섯 따는 거 말고, 그냥 걷는 거."
 compactFallback: "비 올 때만 나오는 녀석이 있어! 다음에 비 오면 또 같이 구경하자."
 bondStage: 2
@@ -204,7 +203,7 @@ estimatedReadingSeconds: 23
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "손수건은 장면용 일반 소품, 지휘관의 과거/이름/실제 분실 인벤토리 없음. 소품 불가 시 지문."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "트럭에서 밧줄 정리할 때 네가 끝을 잡아 주면 금방이야."
 compactFallback: "찾던 거 이거 맞지? 아끼는 거면 찾아야지! 이제 내 보물도 보여 줄게."
 bondStage: 3
@@ -233,7 +232,7 @@ estimatedReadingSeconds: 26
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "dawn1_4 전 확장/compact 모두 금지. 구체 이름·마지막 줄·사고 상세 없음. ending2 이후에는 예전 비석을 함께 닦던 기억을 회상하거나 이름을 돌보는 현재의 중립 문장. 가족 구성/첫 방문의 사실은 총괄 검수."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "추모비, 7년을 혼자 닦았어. 이제 같이 닦을 사람이 생겨서… 좀 쑥스럽네."
 compactFallback: "우리 가족 이름이 여기 있어. 3년 전 사고 때 잃었어. 다음에 올 땐 천 두 장 가져오자."
 bondStage: 4
@@ -262,7 +261,7 @@ estimatedReadingSeconds: 28
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "거처/이동/빵은 장면 소품. 기존 점수·재화·동행 없음. 이전 인연 미열람이어도 집 초대 자체 완결. 종료 후 신규 해금은 마을에서 빵 두 몫을 나누며 현재의 가족 선언(추모비·과거 재고백 없음). 지휘관의 동의 발화/법적 입양/연애 단정 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "약속. 네가 놓치는 손은 내가 잡을게. 한번 잡은 건 안 놔."
 compactFallback: "요즘은 네 몫까지 두 개씩 챙겨. 지휘관, 나한테 넌 가족이야. 우리 다음에도 같이 밥 먹자!"
 bondStage: 5
@@ -291,7 +290,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "선택은 기존 두 답만; 3/5점·q 소비·주기 유지. 둘 중 선택한 대꾸만 표시. 종료 후 회상/중립 대체, 가족 공개 게이트 불변."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 camp: {"q":"차 마실래? 쓴 거, 단 거.","a":[["쓴 거","진짜? 나도 쓴 거 좋아해! 다음엔 두 잔 우려야겠다."],["단 거","그럼 달게 해 줄게! 나도 한 모금만."]],"big":1}
 ```
 
@@ -318,7 +317,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "선택은 기존 두 답만; 3/5점·q 소비·주기 유지. 둘 중 선택한 대꾸만 표시. 종료 후 회상/중립 대체, 가족 공개 게이트 불변."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 camp: {"q":"손 줘 봐. …이 굳은살, 뭘 오래 잡았던 거야?","a":[["사람들 손","그랬구나. 너한테 손 내밀면 잘 잡아 주겠네!"],["몰라, 그냥 생겼어","그럴 수도 있지! 내 손도 봐. 밧줄 많이 잡아서 이렇게 됐어."]],"big":0}
 ```
 
@@ -345,7 +344,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "선택은 기존 두 답만; 3/5점·q 소비·주기 유지. 둘 중 선택한 대꾸만 표시. 종료 후 회상/중립 대체, 가족 공개 게이트 불변."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 camp: {"q":"지휘관은 잊는 게 편해, 기억하는 게 편해?","a":[["기억할래","나도. 우리 가족 이름, 가끔 같이 봐 줘."],["잊고 싶어","그래도 괜찮아. 오늘은 그냥 같이 불 보자."]],"big":0,"need":"dawn1_4"}
 ```
 
@@ -372,7 +371,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_02 — 연못
@@ -398,7 +397,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_03 — 모닥불
@@ -424,7 +423,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_04 — 벤치
@@ -450,7 +449,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_05 — 독특한 음식
@@ -476,7 +475,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_06 — 광장 약초
@@ -502,7 +501,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_07 — 차 한 잔
@@ -528,7 +527,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_08 — 줄넘기
@@ -554,7 +553,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_09 — 온천
@@ -580,7 +579,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. dawn1_5 및 cat mate와 실제 온천 개방 모두 필요; 원문 자동 사용 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_10 — 빵
@@ -606,7 +605,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_11 — 돌
@@ -632,7 +631,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_12 — 비
@@ -658,7 +657,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_13 — 이름 붙이기
@@ -684,7 +683,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_14 — 인사
@@ -710,7 +709,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_15 — 장난
@@ -736,7 +735,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_16 — 질문
@@ -762,7 +761,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_17 — 잠자리
@@ -788,7 +787,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_18 — 나뭇잎
@@ -814,7 +813,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_19 — 찾아온 손님
@@ -840,7 +839,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_daily_20 — 두 몫
@@ -866,7 +865,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설/상대/날씨 불충족 시 생략 또는 독립 중립 문장. 실제 행동/물자/보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_pair_bori_01 — 숲의 관찰 기록
@@ -892,7 +891,7 @@ estimatedReadingSeconds: 19
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "양쪽 소유/현장 불가 시 생략. 실제 독 효과·의료 효능·연구/재화 지급 없음."
 crossReview: ["총괄","bori","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_pair_bori_02 — 이름표가 있는 바구니
@@ -918,7 +917,7 @@ estimatedReadingSeconds: 22
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "실제 명부 UI/약초 효능 변경 없음. 두 사람 이름 관리의 생활 축소판; 사고 명단/이름 공개 없음. 부재 시 생략."
 crossReview: ["총괄","bori","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_pair_cat_01 — 차 마시는 회의
@@ -944,7 +943,7 @@ estimatedReadingSeconds: 11
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "현행 결과 UI 두 줄 한정 시 compact. 생활 컷으로 채택한다면 별도 현장 가드 필요; 결과와 생활 중복 노출 금지."
 crossReview: ["총괄","cat","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "쪽지, 메모 그만하고 차 한 잔. 손 떨려. / …메모 하나만요. 「이슬 님 차 — 맛있음」. 끝났습니다."
 compactFallback: "이슬: 쪽지! 차를 얼마나 더 마실지 회의하자! / 쪽지: 좋습니다. 우선 회의 시간을 정하겠습니다."
 ```
@@ -972,7 +971,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_progress_first_residual — 이름을 남기자
@@ -998,7 +997,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_progress_first_return — 마을의 아침
@@ -1024,7 +1023,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_progress_ending_one — 다음 소풍
@@ -1050,7 +1049,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_progress_second_forest — 달라진 숲
@@ -1076,7 +1075,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_progress_lastline — 지휘관의 자리
@@ -1102,7 +1101,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_progress_chief — 출구
@@ -1128,7 +1127,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_progress_ending_two — 돌아갈 집
@@ -1154,7 +1153,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_progress_patrol — 다시 숲으로
@@ -1180,7 +1179,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "해당 시점이 지난 저장은 강제 재생 금지; 선택 회상 또는 현재형 중립 문장. 진행 반응이 메인 진실 공개를 앞서지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_battle_call — 호출
@@ -1206,7 +1205,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "불렀어? 밧줄 챙겼어."
 ```
 
@@ -1233,7 +1232,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "이제 네 손 굳은살 다 외웠어. 안 놔."
 ```
 
@@ -1260,7 +1259,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_battle_skill — 현행 끌어올려
@@ -1286,7 +1285,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_battle_danger — 위험
@@ -1312,7 +1311,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_battle_win — 승리
@@ -1338,7 +1337,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "하나도 안 놓쳤어. 다 잡았어."
 ```
 
@@ -1365,7 +1364,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "버텨. 네 손은 내가 잡았어."
 ```
 
@@ -1392,7 +1391,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "효과 발생/무손실/전원 생존을 보장하지 않음; 실제 참여 또는 기존 표시 조건 엄수."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_battle_future_lure — 유인 스킬 후속
@@ -1418,7 +1417,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "미승인 제품 효과, 현행 출력 금지. 후속 실제 시전/효과 발생 계약에 맞춰 재검수."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_sprite_fire — 진짜 불꽃놀이
@@ -1444,7 +1443,7 @@ estimatedReadingSeconds: 12
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "기존 인연 열람을 엔딩 선행으로 강제 금지. bond5 미열람에도 함께 돌아갈 집이라는 생활 대사로 완결. 법적 가족/입양/연애 확정 없음; 기존 엔딩 사건/실명 불변."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/sprite.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "밤. 진짜 불꽃놀이. 이슬이 차 두 잔을 우려 와 지휘관 옆에 앉는다. 잡은 손은 놓지 않는다."
 compactFallback: "밤. 이슬이 차 두 잔을 들고 지휘관 옆에 앉아 손을 잡는다. 「우리 집에 가자. 내일도 같이 밥 먹자!」"
 ```

@@ -1,6 +1,6 @@
 # BR4 뭉치(mungchi) 독립 집필 원고 — 사용자 승인 리워크
 
-**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 29/당시 26세. 사고 뒤 공원 퍼레이드 진행 업무를 계속하며 하루·실종자 수색, 폐쇄 뒤 반년 수색, 대침식 이후 생존자 구조. 확성기 계속 사용. 공연과 구조 경험으로 리더십 형성. 하루 생사 확신 없음. 진명 상실로 지휘관 즉시 인식 못함. confession 및 인연4/5 가드 유지. 폐쇄 후 생계·거처 HOLD. [공통 연표](../TIMELINE.md) / [행적 매트릭스](../BR4-THREE-YEAR-MATRIX.md) 우선. 아래 상충하는 구 연령·연표는 이력. 인연 구조/ID/보상 불변.
+**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 29/당시 26세. 사고 뒤 공원 퍼레이드 진행 업무를 계속하며 하루·실종자 수색, 폐쇄 뒤 반년 수색, 대침식 이후 생존자 구조. 확성기 계속 사용. 공연과 구조 경험으로 리더십 형성. 하루 생사 확신 없음. 진명 상실로 지휘관 즉시 인식 못함. confession 및 인연4/5 가드 유지. 폐쇄 후 생계·거처 HOLD. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
 - 2026-12-10 C1-P01 사용자 승인: 15레벨(5×3), 프롤로그 L1 전, 뭉치 L1/모루 L5/보리 L10 발견, L15 우락이 격파 뒤 마을·영구 성장·정착. 첫 방어 P02 이후. 기존 레벨 표기는 제품/이력이며 이 배치가 우선. 모든 마을 기반 장면은 공통 town_open(P01 정착 완료) 이후; 인연 5개 원문/조건/순번/보상 불변. 신규 플레이 기준, 기존 권리 회수 금지.
 
@@ -8,14 +8,14 @@
 - 2026-12-10 사용자 승인: 인연1~5 재집필, 야간 순찰은 수상한 소리에 먼저 접근한 뒤 놀람, 인연4는 지휘관을 기다리는 힘겨움으로 정돈. 기존 54개 ID·점수·공개·메인·제품 계약 유지.
 - 기존 BR3 승인 기준: #149 머지 main 5a096769dca822b13d028a0299d726b119eb6a3c (2026-12-09 KST). 작업 시작 시 main HEAD와 동일.
 - 문서 후보 / BR4 통합 편집 및 교차 검수 전. 제품 코드, 정본, 저장, 성·별·인연·보상, 버전 불변.
-- 출처: 승인본 AGENTS.md, BASE-REMASTER.md §§2~3, CANON/TIMELINE/RELATIONSHIPS/WRITING-GUIDE, context/mungchi.md; CHARACTERS §3.1, SCENARIO §§0~3 및 두 엔딩, WORLD R7/R9/R10, STORY §§3~4/6/10. 실제 story.js, roster.js MATES/matesEarned, mates.js joinByProgress, bond.js, chronicle.js를 대조.
+- 출처: 승인본 AGENTS.md, BASE-REMASTER.md §§2~3, CANON/TIMELINE/RELATIONSHIPS/WRITING-GUIDE, 현재 cast/mungchi.md; CHARACTERS §3.1, SCENARIO §§0~3 및 두 엔딩, WORLD R7/R9/R10, STORY §§3~4/6/10. 실제 story.js, roster.js MATES/matesEarned, mates.js joinByProgress, bond.js, chronicle.js를 대조.
 - 모든 신규 대사·지문·소품은 현재 생활 연출 제안이며 새 과거/인물/사고 사실이 아니다. 아래 조건식과 ID는 문서 manifest 후보이지 현재 실행되는 코드가 아니다.
 
 ## A. 인물의 목소리 및 공개 잠금
 
 29세 성인 여성, 운영, 퍼레이드 진행 요원→경비대 대장. 귤빛 단발·장교 모자·노랑 스카프·확성기. 목소리는 부대 최강, 용기는 연습 중. 겁날수록 목소리가 커지지만 도망가지는 않는다. 문장을 짧게 끊고 안내 방송처럼 앞말을 던진 뒤 작은 실수를 인정한다. 모든 줄에 느낌표나 '지휘관!'을 붙이지 않는다. 대사는 상황과 행동의 인과가 성립하고 실제 사람이 말할 법한 문장이어야 한다. 감정을 설명하기 위해 뜻 모호한 비유나 억지 말장난을 사용하지 않는다. 첫 독해로 행동의 이유와 상대에게 원하는 바가 전달되는지 확인한다. 농담은 자신에게 향하고 구조 대상/상실을 희화화하지 않는다. 평상시에는 쇼맨십·자기애·장난기·귀여운 허세·식탐·털털함을 드러내며 부대원에게 사랑받는다. 퍼레이드는 즐겁고 행복했던 직업이다. 평상시 행동은 줄 정리, 소품 확인, 작은 음량 시험, 사람을 기다리는 일; 보리의 치료·방울의 통신·짤랑의 거래를 대신하지 않는다.
 
-편집자 전용 사실(플레이어 표시 금지): 하루의 부탁으로 사람들을 이끌어 살렸지만 하루를 두고 왔다. 구한 인원수는 모른다. confession 이전에는 평범한 옛 직업만, 하루 이름·약속·탈출/구체 사고·생사 언급 금지. confession 이후에도 사고 인과는 tape5, 지휘관 정체는 lastline, 촌장 공개 자인은 chief56, 마지막 배웅/아침은 ending2까지 잠근다. 41명과 하루를 합산하지 않고 지휘관 실명/새 대사/하루의 새 얼굴과 대사를 만들지 않는다. 친밀도는 우정·신뢰. 인연4/5와 캠프3은 기존 need:confession 유지; 선행 점수만으로 열지 않는다.
+편집자 전용 사실(플레이어 표시 금지): 가족처럼 서로 가장 믿었던 하루의 부탁으로 사람들을 이끌어 살렸지만 하루를 두고 왔다. 구한 인원수는 모른다. confession 이전에는 평범한 옛 직업만, 하루 이름·약속·탈출/구체 사고·생사 언급 금지. confession 이후에도 사고 인과는 tape5, 지휘관 정체는 lastline, 촌장 공개 자인은 chief56, 마지막 배웅/아침은 ending2까지 잠근다. 41명과 하루를 합산하지 않고 지휘관 실명/새 대사/하루의 새 얼굴과 대사를 만들지 않는다. 친밀도는 우정·신뢰. 인연4/5와 캠프3은 기존 need:confession 유지; 선행 점수만으로 열지 않는다.
 
 감정 곡선: L1 출격 전 지휘관을 깨운 사람 → L1 승리 뒤 구조받은 사람 곁에 스스로 선다 → 밝은 일상과 과도한 책임감의 대비 → 먼저 지치면 안 된다는 강박과 마지막까지 남겠다는 각오 → L56 죄책감의 이유 공개 → 자신도 동료라는 사실을 받아들임 → 빈 탈과 마지막 퍼레이드, 배웅 → 확성기를 내려놓고 일상을 이어 감.
 
@@ -31,7 +31,7 @@
 | confession | 1회차 L56 결과 뒤 기존 6줄 전체, 모닥불/무릎 확성기, 약속과 두고 온 일을 처음 공개 |
 | ending1 | 빈 탈, 기존 뭉치 대사 및 원정대 결성; 원정/호출/지원 해금은 실제 계약 |
 | prologue2 / lastline / chief56 / parade | 기존 축제/정체 공개/책임 자인/최종 차, 뭉치 기존 발화 보존 |
-| tape6 / ending2 | 기존 하루 세 줄만 허용(녹음 포함), 41명 배웅 후 둘만의 퍼레이드·출구·폐장·불꽃 순서 유지 |
+| tape6 / ending2 | 기존 하루 세 줄만 허용, 41명 배웅 후 둘만의 퍼레이드·출구·폐장·불꽃 순서 유지 |
 
 ## C. 장면 원고 (YAML 집필 스키마)
 
@@ -62,7 +62,7 @@ estimatedReadingSeconds: 13
 skipReplay: "독립 신규 재생 없음; 구 저장의 기존 읽기 기록 보존"
 variants: "프롤로그와 join_mungchi로 첫 만남 및 합류 완결; 원문은 참고용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js SCENES.prologue 127~137","chronicle.js firstSortie/recallDue","context/mungchi.md","BASE-REMASTER.md §2"]
+canonRefs: ["story.js SCENES.prologue 127~137","chronicle.js firstSortie/recallDue","BASE-REMASTER.md §2"]
 ```
 
 ### join_mungchi
@@ -88,7 +88,7 @@ estimatedReadingSeconds: 25
 skipReplay: "기존 scene seen은 시작/스킵 포함; 지급과 별도. 지난 이야기 읽기 전용; 카드 확인은 별도 큐 요청"
 variants: "발견 미시청에도 독립 성립. 늦은 재생은 회상. 실제 병력 증감/추가 구조/지원 개방 의미 없음. 기존 보유자 강제 신규 카드 금지"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js 139~141","roster.js MATES/matesEarned","mates.js joinByProgress","CHARACTERS.md §3.1","SCENARIO.md §2~3"]
+canonRefs: ["story.js 139~141","roster.js MATES/matesEarned","mates.js joinByProgress","CANON.md","SCENARIO.md (현재 사건 앵커)"]
 ```
 
 ### br_mungchi_settle
@@ -114,7 +114,7 @@ estimatedReadingSeconds: 13
 skipReplay: "선택 컷; 획득 카드 확인/닫기와 분리, 지급 없음; 읽기 전용 회상만"
 variants: "숙소 잠김/동선 차단이면 광장 안전 지점. 같은 정산 여러 합류는 기존 SCENES 순서 및 큐 우선순위; 과거 보유자는 신규 획득으로 취급하지 않음. 경보/부재 시 보류 또는 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["BASE-REMASTER.md §2","STORY.md §6 건물표","context/mungchi.md"]
+canonRefs: ["BASE-REMASTER.md §2","STORY.md §6 건물표"]
 ```
 
 ### br_mungchi_bond_01
@@ -140,7 +140,7 @@ estimatedReadingSeconds: 25
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
 variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. 전 단계 실제 열람 불필요. 방울 인연5와 동일한 생활 일화로 정합; 방울 실제 열람·합류를 이 장면의 조건으로 추가하지 않음."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
+canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond"]
 originalLine: "지휘관! 인원 점검 같이 하자! …아, 둘이면 금방 끝나네. 하하."
 compactFallback: [{"who":"narr","text":"뭉치가 빵을 반으로 나누고 큰 쪽에서 조금씩 떼어 먹자 둘 다 작아졌다."},{"who":"mungchi","text":"……아하하! 미안, 미안! 자, 얼른 골라! 더 먹기 전에!"}]
 title: "공평하게 반씩!"
@@ -169,7 +169,7 @@ estimatedReadingSeconds: 42
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
 variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. 전 단계 실제 열람 불필요. 짤랑 거래·판매·실제 아이템 지급 없음. 사진 속 하루 및 사고 단서 금지. 엔딩 전후 모두 성립."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
+canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond"]
 originalLine: "광장에서 확성기 연습 할 건데 같이 할래? 너는 숫자만 세. 내가 크게 외칠게!"
 compactFallback: [{"who":"narr","text":"부대원들의 요청에 옛 퍼레이드 포즈를 재현하고 신이 난 뭉치가 지휘관의 사진에만 사인한다."},{"who":"mungchi","text":"네 건 특별히 사인도 해 줄게. 잘 간직해! 나중에 내가 더 유명해지면 귀해지는 거야!"}]
 title: "대장님의 친필 사인"
@@ -198,7 +198,7 @@ estimatedReadingSeconds: 46
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
 variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. 전 단계 실제 열람 불필요. 안전 구역 내 생활 연출. 실제 위험/전투 트리거 아님; ending2 이후도 가벼운 순찰 코미디로 성립."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
+canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond"]
 originalLine: "트럭 위에서 보니까 길이 짧아 보여. 지휘관이 세어 주면 더 짧아."
 compactFallback: [{"who":"narr","text":"수상한 소리를 듣고 먼저 확인하러 간 뭉치가 굴러온 양동이에 놀라 지휘관에게 매달린다."},{"who":"mungchi","text":"……뭐야. 양동이였어? 아으…… 진짜 무서웠다. 아, 웃지 마! 자, 좀 가까이 붙어서 와."}]
 title: "대장님의 야간 순찰"
@@ -227,7 +227,7 @@ estimatedReadingSeconds: 57
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
 variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. 전 단계 실제 열람 불필요. confession 이후. 실제 전투 결과나 병력 전원 무손실을 주장하지 않는 선택 생활 장면; 특정 정산에 강제 연결하지 않음. tape5/lastline/chief56/ending2 선공개 금지. ending2 이후 최초 공개는 과거 회상형 compact만: '그때는 하루를 두고 온 뒤로 쉬는 것도 힘들었어. 네가 늦게 돌아오면 더 힘들었고. 서로 무사히 돌아오자고 약속했지.' 새 과로/트라우마 재발 없음."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
+canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond"]
 originalLine: "하루 얘기, 처음 한 게 너라서 다행이야. 이제 그 이름 부르는 거 조금 덜 무서워."
 compactFallback: [{"who":"narr","text":"귀환이 늦은 지휘관에게 화를 내던 뭉치는 자신도 늘 마지막에 돌아온다는 사실을 깨닫는다."},{"who":"mungchi","text":"하루를 두고 온 뒤로 차라리 내가 나가 있는 게 마음은 편했어. 나…… 너까지 기다리는 건 너무 힘들어. 그러니까 꼭 돌아와. 나도 꼭 돌아올게."}]
 title: "너도 돌아와야지"
@@ -256,7 +256,7 @@ estimatedReadingSeconds: 59
 skipReplay: "기존 인연 알림 소비만; p/s 재설정·재지급 없음; 재생은 읽기 전용"
 variants: "앞 단계 잠기면 s 보류, p 계속 쌓임. 이미 공개된 저장에 강제 재알림 없음. 확장형은 기존 인연 알림을 대체하는 선택 열람 후보; compactFallback과 중복 노출 금지. 소품/자리가 없으면 compact만, 보상·실제 행동·이동 변경 없음. 전 단계 실제 열람 불필요. confession 이후. ending1/2 완료 가정 금지. 실제 비번/위임/시설 업그레이드/시간 소비 시스템 없음; 부대원이 알아서 한다는 대사는 생활 연출이며 자동 방어 계약과 무관. 숙소 미개방 시 안전 휴식 자리 compact. 영차 인연5의 꾸밈·홍조·포옹과 구별. 인연4의 트라우마 재설명 없음."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond","context/mungchi.md"]
+canonRefs: ["story.js 445~452","bond.js BOND/lineOpen/syncBond"]
 originalLine: "약속할게. 이번엔 안 도망가. 끝까지 같이 세. 마지막 한 명까지!"
 compactFallback: [{"who":"narr","text":"휴일, 사복 차림의 뭉치가 성장한 부대원들을 믿고 편하게 쉬다가 지휘관을 반긴다."},{"who":"mungchi","text":"그땐 사람들 데려와도 어디서 재워야 하나부터 걱정했잖아. 하하! 우리 꽤 잘해 냈지? 너랑 같이하길 잘했다. 자, 오늘은 둘 다 비번! ……뭐 먹을 거 안 가져왔어?"}]
 title: "오늘은 둘 다 비번"
@@ -369,7 +369,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_02
@@ -395,7 +395,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_03
@@ -421,7 +421,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_04
@@ -447,7 +447,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "짤랑 미보유면 풀에서 제외. 타인의 실제 거래를 새로 실행하지 않음"
 crossReview: ["총괄 (요청)","짤랑 (기존 상대 언급 검수 요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_05
@@ -473,7 +473,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_06
@@ -499,7 +499,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_07
@@ -525,7 +525,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_08
@@ -551,7 +551,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_09
@@ -577,7 +577,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_10
@@ -603,7 +603,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_11
@@ -629,7 +629,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_12
@@ -655,7 +655,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_13
@@ -681,7 +681,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_14
@@ -707,7 +707,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_15
@@ -733,7 +733,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_16
@@ -759,7 +759,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_17
@@ -785,7 +785,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_18
@@ -811,7 +811,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_19
@@ -837,7 +837,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_daily_20
@@ -863,7 +863,7 @@ estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
 variants: "소품/위치는 연출 후보; 해당 소품 미배치 시 중립 손짓 또는 해당 후보 제외. 현행 spot 무관 텍스트는 총괄이 선택. 경보/부재로 실제 행동 불가 시 생략"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context/mungchi.md"]
+canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza"]
 ```
 
 ### br_mungchi_pair_penguin_01
@@ -889,7 +889,7 @@ estimatedReadingSeconds: 22
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
 variants: "방울 미보유/파견/경보/미도착 시 생략; 혼자서는 중립 독백 '오늘은 듣는 연습부터!'만 후보. 무전탑 없어도 휴대 무전기로 성립. 신규 pair와 독백은 보상 없음"
 crossReview: ["방울 (상대 대사·행동 검수 요청)","총괄 (요청)"]
-canonRefs: ["RELATIONSHIPS.md 뭉치–방울","CHARACTERS.md §3.1/방울","WRITING-GUIDE.md"]
+canonRefs: ["RELATIONSHIPS.md 뭉치–방울","CANON.md","WRITING-GUIDE.md"]
 ```
 
 ### br_mungchi_pair_penguin_02
@@ -1201,7 +1201,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "조건 불충족 시 생략. 다른 대장/미참여/지원 잠금에 대사 강제 없음"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
+canonRefs: ["CANON.md","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
 ```
 
 ### br_mungchi_star5
@@ -1227,7 +1227,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "조건 불충족 시 생략. 다른 대장/미참여/지원 잠금에 대사 강제 없음"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
+canonRefs: ["CANON.md","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
 ```
 
 ### br_mungchi_sortie
@@ -1253,7 +1253,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "조건 불충족 시 생략. 다른 대장/미참여/지원 잠금에 대사 강제 없음"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
+canonRefs: ["CANON.md","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
 ```
 
 ### br_mungchi_skill
@@ -1279,7 +1279,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "기존 기술 외침 표시 방식 유지, 신규 전투 글/인터럽트 금지"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
+canonRefs: ["CANON.md","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
 ```
 
 ### br_mungchi_win
@@ -1305,7 +1305,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "현행 winLine은 승리만, 무손실 아님. 기존 문구 '다 셌어! 한 명도 안 빠졌어. …이번엔 진짜로.'는 일반 승리에 폐기 후보. 별3 후보도 무손실 주장 금지. 동시 결과 후보는 1개만 선택"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
+canonRefs: ["CANON.md","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
 ```
 
 ### br_mungchi_loss
@@ -1331,7 +1331,7 @@ estimatedReadingSeconds: 5
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "조건 불충족 시 생략. 다른 대장/미참여/지원 잠금에 대사 강제 없음"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
+canonRefs: ["CANON.md","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
 ```
 
 ### br_mungchi_return
@@ -1357,7 +1357,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "조건 불충족 시 생략. 다른 대장/미참여/지원 잠금에 대사 강제 없음"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
+canonRefs: ["CANON.md","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
 ```
 
 ### br_mungchi_three_stars
@@ -1383,7 +1383,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "조건 불충족 시 생략. 다른 대장/미참여/지원 잠금에 대사 강제 없음"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
+canonRefs: ["CANON.md","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
 ```
 
 ### br_mungchi_shout
@@ -1409,7 +1409,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "기존 기술 외침 표시 방식 유지, 신규 전투 글/인터럽트 금지"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
+canonRefs: ["CANON.md","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
 ```
 
 ### br_mungchi_raid
@@ -1435,7 +1435,7 @@ estimatedReadingSeconds: 4
 skipReplay: "기존 이벤트 소비/닫기; 신규 재생 지급 없음"
 variants: "조건 불충족 시 생략. 다른 대장/미참여/지원 잠금에 대사 강제 없음"
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
+canonRefs: ["CANON.md","story.js MATE_LINES/RAID_LINES/WIN_LINES/SHOUT_LINES","bond.js winLine/shoutOf","STORY.md §4"]
 ```
 
 ### br_mungchi_fire
