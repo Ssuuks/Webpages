@@ -21,7 +21,7 @@
       "id": "br_mungchi_discover",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 40,
       "sourceEnd": 65,
       "currentMetadataLines": [
@@ -56,7 +56,7 @@
       "id": "join_mungchi",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 66,
       "sourceEnd": 91,
       "currentMetadataLines": [
@@ -91,7 +91,7 @@
       "id": "br_mungchi_settle",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 92,
       "sourceEnd": 117,
       "currentMetadataLines": [
@@ -116,7 +116,10 @@
           "Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.",
           "C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."
         ],
-        "flowCandidate": "T"
+        "flowCandidate": "T",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -126,7 +129,7 @@
       "id": "br_mungchi_bond_01",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 118,
       "sourceEnd": 146,
       "currentMetadataLines": [
@@ -155,7 +158,7 @@
       "id": "br_mungchi_bond_02",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 147,
       "sourceEnd": 175,
       "currentMetadataLines": [
@@ -184,7 +187,7 @@
       "id": "br_mungchi_bond_03",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 176,
       "sourceEnd": 204,
       "currentMetadataLines": [
@@ -213,7 +216,7 @@
       "id": "br_mungchi_bond_04",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 205,
       "sourceEnd": 233,
       "currentMetadataLines": [
@@ -242,7 +245,7 @@
       "id": "br_mungchi_bond_05",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 234,
       "sourceEnd": 262,
       "currentMetadataLines": [
@@ -271,7 +274,7 @@
       "id": "br_mungchi_camp_01",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 263,
       "sourceEnd": 290,
       "currentMetadataLines": [
@@ -303,7 +306,7 @@
       "id": "br_mungchi_camp_02",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 291,
       "sourceEnd": 318,
       "currentMetadataLines": [
@@ -335,7 +338,7 @@
       "id": "br_mungchi_camp_03",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 319,
       "sourceEnd": 346,
       "currentMetadataLines": [
@@ -367,7 +370,7 @@
       "id": "br_mungchi_daily_01",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 347,
       "sourceEnd": 372,
       "currentMetadataLines": [
@@ -388,7 +391,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -398,7 +404,7 @@
       "id": "br_mungchi_daily_02",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 373,
       "sourceEnd": 398,
       "currentMetadataLines": [
@@ -419,7 +425,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -429,7 +438,7 @@
       "id": "br_mungchi_daily_03",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 399,
       "sourceEnd": 424,
       "currentMetadataLines": [
@@ -465,7 +474,7 @@
       "id": "br_mungchi_daily_04",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 425,
       "sourceEnd": 450,
       "currentMetadataLines": [
@@ -496,7 +505,7 @@
       "id": "br_mungchi_daily_05",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 451,
       "sourceEnd": 476,
       "currentMetadataLines": [
@@ -517,7 +526,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P02 L1~4",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -527,7 +539,7 @@
       "id": "br_mungchi_daily_06",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 477,
       "sourceEnd": 502,
       "currentMetadataLines": [
@@ -558,7 +570,7 @@
       "id": "br_mungchi_daily_07",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 503,
       "sourceEnd": 528,
       "currentMetadataLines": [
@@ -579,7 +591,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P02 L1~4",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -589,7 +604,7 @@
       "id": "br_mungchi_daily_08",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 529,
       "sourceEnd": 554,
       "currentMetadataLines": [
@@ -610,7 +625,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L6~9",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -620,7 +638,7 @@
       "id": "br_mungchi_daily_09",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 555,
       "sourceEnd": 580,
       "currentMetadataLines": [
@@ -641,7 +659,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P02 L1~4",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -651,7 +672,7 @@
       "id": "br_mungchi_daily_10",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 581,
       "sourceEnd": 606,
       "currentMetadataLines": [
@@ -682,7 +703,7 @@
       "id": "br_mungchi_daily_11",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 607,
       "sourceEnd": 632,
       "currentMetadataLines": [
@@ -718,7 +739,7 @@
       "id": "br_mungchi_daily_12",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 633,
       "sourceEnd": 658,
       "currentMetadataLines": [
@@ -749,7 +770,7 @@
       "id": "br_mungchi_daily_13",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 659,
       "sourceEnd": 684,
       "currentMetadataLines": [
@@ -786,7 +807,7 @@
       "id": "br_mungchi_daily_14",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 685,
       "sourceEnd": 710,
       "currentMetadataLines": [
@@ -817,7 +838,7 @@
       "id": "br_mungchi_daily_15",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 711,
       "sourceEnd": 736,
       "currentMetadataLines": [
@@ -854,7 +875,7 @@
       "id": "br_mungchi_daily_16",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 737,
       "sourceEnd": 762,
       "currentMetadataLines": [
@@ -890,7 +911,7 @@
       "id": "br_mungchi_daily_17",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 763,
       "sourceEnd": 788,
       "currentMetadataLines": [
@@ -911,7 +932,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L6~9",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -921,7 +945,7 @@
       "id": "br_mungchi_daily_18",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 789,
       "sourceEnd": 814,
       "currentMetadataLines": [
@@ -958,7 +982,7 @@
       "id": "br_mungchi_daily_19",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 815,
       "sourceEnd": 840,
       "currentMetadataLines": [
@@ -979,7 +1003,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L11~14",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -989,7 +1016,7 @@
       "id": "br_mungchi_daily_20",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 841,
       "sourceEnd": 866,
       "currentMetadataLines": [
@@ -1025,7 +1052,7 @@
       "id": "br_mungchi_pair_penguin_01",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 867,
       "sourceEnd": 892,
       "currentMetadataLines": [
@@ -1050,7 +1077,10 @@
         "notes": [
           "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.",
           "After initial introductions; not a new forced prerequisite unless actual dependency verified."
-        ]
+        ],
+        "firstOfferCandidate": "P02 L16~19",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -1060,7 +1090,7 @@
       "id": "br_mungchi_pair_penguin_02",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 893,
       "sourceEnd": 918,
       "currentMetadataLines": [
@@ -1094,7 +1124,7 @@
       "id": "br_mungchi_progress_01",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 919,
       "sourceEnd": 944,
       "currentMetadataLines": [
@@ -1121,7 +1151,10 @@
           "C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속.",
           "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."
         ],
-        "flowCandidate": "R"
+        "flowCandidate": "R",
+        "firstOfferCandidate": "P02 L6~9",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -1131,7 +1164,7 @@
       "id": "br_mungchi_progress_02",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 945,
       "sourceEnd": 970,
       "currentMetadataLines": [
@@ -1157,7 +1190,10 @@
           "Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.",
           "C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."
         ],
-        "flowCandidate": "R"
+        "flowCandidate": "R",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -1167,7 +1203,7 @@
       "id": "br_mungchi_progress_03",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 971,
       "sourceEnd": 996,
       "currentMetadataLines": [
@@ -1193,7 +1229,10 @@
           "Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.",
           "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."
         ],
-        "flowCandidate": "R"
+        "flowCandidate": "R",
+        "firstOfferCandidate": "P02 L20 이후",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "140bc36c7be566e2e6e28e6b62df34c578914f7b",
       "changedSource": true,
@@ -1203,7 +1242,7 @@
       "id": "br_mungchi_progress_04",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 997,
       "sourceEnd": 1022,
       "currentMetadataLines": [
@@ -1238,7 +1277,7 @@
       "id": "br_mungchi_progress_05",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1023,
       "sourceEnd": 1048,
       "currentMetadataLines": [
@@ -1273,7 +1312,7 @@
       "id": "br_mungchi_progress_06",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1049,
       "sourceEnd": 1074,
       "currentMetadataLines": [
@@ -1308,7 +1347,7 @@
       "id": "br_mungchi_progress_07",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1075,
       "sourceEnd": 1100,
       "currentMetadataLines": [
@@ -1340,7 +1379,7 @@
       "id": "br_mungchi_progress_08",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1101,
       "sourceEnd": 1126,
       "currentMetadataLines": [
@@ -1375,7 +1414,7 @@
       "id": "br_mungchi_progress_09",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1127,
       "sourceEnd": 1152,
       "currentMetadataLines": [
@@ -1410,7 +1449,7 @@
       "id": "br_mungchi_progress_10",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1153,
       "sourceEnd": 1178,
       "currentMetadataLines": [
@@ -1445,7 +1484,7 @@
       "id": "br_mungchi_call",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1179,
       "sourceEnd": 1204,
       "currentMetadataLines": [
@@ -1474,7 +1513,7 @@
       "id": "br_mungchi_star5",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1205,
       "sourceEnd": 1230,
       "currentMetadataLines": [
@@ -1506,7 +1545,7 @@
       "id": "br_mungchi_sortie",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1231,
       "sourceEnd": 1256,
       "currentMetadataLines": [
@@ -1535,7 +1574,7 @@
       "id": "br_mungchi_skill",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1257,
       "sourceEnd": 1282,
       "currentMetadataLines": [
@@ -1564,7 +1603,7 @@
       "id": "br_mungchi_win",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1283,
       "sourceEnd": 1308,
       "currentMetadataLines": [
@@ -1593,7 +1632,7 @@
       "id": "br_mungchi_loss",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1309,
       "sourceEnd": 1334,
       "currentMetadataLines": [
@@ -1622,7 +1661,7 @@
       "id": "br_mungchi_return",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1335,
       "sourceEnd": 1360,
       "currentMetadataLines": [
@@ -1651,7 +1690,7 @@
       "id": "br_mungchi_three_stars",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1361,
       "sourceEnd": 1386,
       "currentMetadataLines": [
@@ -1680,7 +1719,7 @@
       "id": "br_mungchi_shout",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1387,
       "sourceEnd": 1412,
       "currentMetadataLines": [
@@ -1709,7 +1748,7 @@
       "id": "br_mungchi_raid",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1413,
       "sourceEnd": 1438,
       "currentMetadataLines": [
@@ -1738,7 +1777,7 @@
       "id": "br_mungchi_fire",
       "owner": "mungchi",
       "source": "cast/mungchi.md",
-      "sourceBlob": "d90ab7028e83e9f1826a5cb0f2189bb6bf2fc625",
+      "sourceBlob": "41eb792d59c14c2a7a1c3171f000dfe54491fa52",
       "sourceLine": 1439,
       "sourceEnd": 1464,
       "currentMetadataLines": [
@@ -1770,7 +1809,7 @@
       "id": "br_fox_discover",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 40,
       "sourceEnd": 65,
       "currentMetadataLines": [
@@ -1805,7 +1844,7 @@
       "id": "join_fox",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 66,
       "sourceEnd": 92,
       "currentMetadataLines": [
@@ -1840,7 +1879,7 @@
       "id": "br_fox_settle",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 93,
       "sourceEnd": 118,
       "currentMetadataLines": [
@@ -1865,7 +1904,10 @@
           "Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.",
           "C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."
         ],
-        "flowCandidate": "T"
+        "flowCandidate": "T",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -1875,7 +1917,7 @@
       "id": "br_fox_bond_01",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 119,
       "sourceEnd": 147,
       "currentMetadataLines": [
@@ -1904,7 +1946,7 @@
       "id": "br_fox_bond_02",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 148,
       "sourceEnd": 176,
       "currentMetadataLines": [
@@ -1933,7 +1975,7 @@
       "id": "br_fox_bond_03",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 177,
       "sourceEnd": 205,
       "currentMetadataLines": [
@@ -1962,7 +2004,7 @@
       "id": "br_fox_bond_04",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 206,
       "sourceEnd": 234,
       "currentMetadataLines": [
@@ -1991,7 +2033,7 @@
       "id": "br_fox_bond_05",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 235,
       "sourceEnd": 263,
       "currentMetadataLines": [
@@ -2020,7 +2062,7 @@
       "id": "br_fox_camp_01",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 264,
       "sourceEnd": 291,
       "currentMetadataLines": [
@@ -2052,7 +2094,7 @@
       "id": "br_fox_camp_02",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 292,
       "sourceEnd": 319,
       "currentMetadataLines": [
@@ -2084,7 +2126,7 @@
       "id": "br_fox_camp_03",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 320,
       "sourceEnd": 347,
       "currentMetadataLines": [
@@ -2116,7 +2158,7 @@
       "id": "br_fox_daily_01",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 348,
       "sourceEnd": 374,
       "currentMetadataLines": [
@@ -2137,7 +2179,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2147,7 +2192,7 @@
       "id": "br_fox_daily_02",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 375,
       "sourceEnd": 401,
       "currentMetadataLines": [
@@ -2168,7 +2213,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L6~9",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2178,7 +2226,7 @@
       "id": "br_fox_daily_03",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 402,
       "sourceEnd": 428,
       "currentMetadataLines": [
@@ -2199,7 +2247,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L11~14",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2209,7 +2260,7 @@
       "id": "br_fox_daily_04",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 429,
       "sourceEnd": 455,
       "currentMetadataLines": [
@@ -2240,7 +2291,7 @@
       "id": "br_fox_daily_05",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 456,
       "sourceEnd": 482,
       "currentMetadataLines": [
@@ -2261,7 +2312,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2271,7 +2325,7 @@
       "id": "br_fox_daily_06",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 483,
       "sourceEnd": 509,
       "currentMetadataLines": [
@@ -2292,7 +2346,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P02 L1~4",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2302,7 +2359,7 @@
       "id": "br_fox_daily_07",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 510,
       "sourceEnd": 535,
       "currentMetadataLines": [
@@ -2323,7 +2380,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P02 L1~4",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2333,7 +2393,7 @@
       "id": "br_fox_daily_08",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 536,
       "sourceEnd": 561,
       "currentMetadataLines": [
@@ -2369,7 +2429,7 @@
       "id": "br_fox_daily_09",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 562,
       "sourceEnd": 587,
       "currentMetadataLines": [
@@ -2405,7 +2465,7 @@
       "id": "br_fox_daily_10",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 588,
       "sourceEnd": 613,
       "currentMetadataLines": [
@@ -2426,7 +2486,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P02 L1~4",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2436,7 +2499,7 @@
       "id": "br_fox_daily_11",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 614,
       "sourceEnd": 639,
       "currentMetadataLines": [
@@ -2467,7 +2530,7 @@
       "id": "br_fox_daily_12",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 640,
       "sourceEnd": 665,
       "currentMetadataLines": [
@@ -2503,7 +2566,7 @@
       "id": "br_fox_daily_13",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 666,
       "sourceEnd": 691,
       "currentMetadataLines": [
@@ -2539,7 +2602,7 @@
       "id": "br_fox_daily_14",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 692,
       "sourceEnd": 717,
       "currentMetadataLines": [
@@ -2570,7 +2633,7 @@
       "id": "br_fox_daily_15",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 718,
       "sourceEnd": 743,
       "currentMetadataLines": [
@@ -2607,7 +2670,7 @@
       "id": "br_fox_daily_16",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 744,
       "sourceEnd": 769,
       "currentMetadataLines": [
@@ -2643,7 +2706,7 @@
       "id": "br_fox_daily_17",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 770,
       "sourceEnd": 795,
       "currentMetadataLines": [
@@ -2680,7 +2743,7 @@
       "id": "br_fox_daily_18",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 796,
       "sourceEnd": 821,
       "currentMetadataLines": [
@@ -2716,7 +2779,7 @@
       "id": "br_fox_pair_bori_01",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 822,
       "sourceEnd": 849,
       "currentMetadataLines": [
@@ -2741,7 +2804,10 @@
         "notes": [
           "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.",
           "One form only: compact result OR optional expanded life scene."
-        ]
+        ],
+        "firstOfferCandidate": "P02 L6~9",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2751,7 +2817,7 @@
       "id": "br_fox_pair_bori_02",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 850,
       "sourceEnd": 875,
       "currentMetadataLines": [
@@ -2789,7 +2855,7 @@
       "id": "br_fox_pair_nabi_01",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 876,
       "sourceEnd": 901,
       "currentMetadataLines": [
@@ -2814,7 +2880,10 @@
         "notes": [
           "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.",
           "After initial introductions; not a new forced prerequisite unless actual dependency verified."
-        ]
+        ],
+        "firstOfferCandidate": "P02 L11~14",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2824,7 +2893,7 @@
       "id": "br_fox_pair_nabi_02",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 902,
       "sourceEnd": 927,
       "currentMetadataLines": [
@@ -2862,7 +2931,7 @@
       "id": "br_fox_progress_01",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 928,
       "sourceEnd": 953,
       "currentMetadataLines": [
@@ -2889,7 +2958,10 @@
           "C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속.",
           "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."
         ],
-        "flowCandidate": "T"
+        "flowCandidate": "T",
+        "firstOfferCandidate": "P02 L6~9",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2899,7 +2971,7 @@
       "id": "br_fox_progress_02",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 954,
       "sourceEnd": 979,
       "currentMetadataLines": [
@@ -2925,7 +2997,10 @@
           "Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.",
           "C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."
         ],
-        "flowCandidate": "R"
+        "flowCandidate": "R",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2935,7 +3010,7 @@
       "id": "br_fox_progress_03",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 980,
       "sourceEnd": 1005,
       "currentMetadataLines": [
@@ -2961,7 +3036,10 @@
           "Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.",
           "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."
         ],
-        "flowCandidate": "H"
+        "flowCandidate": "H",
+        "firstOfferCandidate": "P02 L20 이후",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "aacb523d2670cb2e168b9acea0b6ec93fb0f8398",
       "changedSource": true,
@@ -2971,7 +3049,7 @@
       "id": "br_fox_progress_04",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1006,
       "sourceEnd": 1031,
       "currentMetadataLines": [
@@ -3006,7 +3084,7 @@
       "id": "br_fox_progress_05",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1032,
       "sourceEnd": 1057,
       "currentMetadataLines": [
@@ -3041,7 +3119,7 @@
       "id": "br_fox_progress_06",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1058,
       "sourceEnd": 1083,
       "currentMetadataLines": [
@@ -3076,7 +3154,7 @@
       "id": "br_fox_progress_07",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1084,
       "sourceEnd": 1109,
       "currentMetadataLines": [
@@ -3108,7 +3186,7 @@
       "id": "br_fox_progress_08",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1110,
       "sourceEnd": 1135,
       "currentMetadataLines": [
@@ -3143,7 +3221,7 @@
       "id": "br_fox_call",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1136,
       "sourceEnd": 1162,
       "currentMetadataLines": [
@@ -3172,7 +3250,7 @@
       "id": "br_fox_star5",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1163,
       "sourceEnd": 1189,
       "currentMetadataLines": [
@@ -3204,7 +3282,7 @@
       "id": "br_fox_sortie",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1190,
       "sourceEnd": 1215,
       "currentMetadataLines": [
@@ -3233,7 +3311,7 @@
       "id": "br_fox_hero_base",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1216,
       "sourceEnd": 1242,
       "currentMetadataLines": [
@@ -3262,7 +3340,7 @@
       "id": "br_fox_shout",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1243,
       "sourceEnd": 1269,
       "currentMetadataLines": [
@@ -3291,7 +3369,7 @@
       "id": "br_fox_support",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1270,
       "sourceEnd": 1296,
       "currentMetadataLines": [
@@ -3320,7 +3398,7 @@
       "id": "br_fox_win",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1297,
       "sourceEnd": 1323,
       "currentMetadataLines": [
@@ -3349,7 +3427,7 @@
       "id": "br_fox_lose",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1324,
       "sourceEnd": 1349,
       "currentMetadataLines": [
@@ -3378,7 +3456,7 @@
       "id": "br_fox_return",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1350,
       "sourceEnd": 1375,
       "currentMetadataLines": [
@@ -3407,7 +3485,7 @@
       "id": "br_fox_boss",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1376,
       "sourceEnd": 1401,
       "currentMetadataLines": [
@@ -3436,7 +3514,7 @@
       "id": "br_fox_fire",
       "owner": "fox",
       "source": "cast/fox.md",
-      "sourceBlob": "6d3af153746df55f5111b9ed9ab5924c4b949703",
+      "sourceBlob": "dbe4817f18b3ac8e6a485a90b4bd8d241b5e73d7",
       "sourceLine": 1402,
       "sourceEnd": 1428,
       "currentMetadataLines": [
@@ -3468,7 +3546,7 @@
       "id": "br_bori_discover",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 47,
       "sourceEnd": 72,
       "currentMetadataLines": [
@@ -3503,7 +3581,7 @@
       "id": "join_bori",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 73,
       "sourceEnd": 99,
       "currentMetadataLines": [
@@ -3539,7 +3617,7 @@
       "id": "br_bori_settle",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 100,
       "sourceEnd": 125,
       "currentMetadataLines": [
@@ -3564,7 +3642,10 @@
           "Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.",
           "C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."
         ],
-        "flowCandidate": "I"
+        "flowCandidate": "I",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199",
       "changedSource": true,
@@ -3574,7 +3655,7 @@
       "id": "br_bori_bond_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 126,
       "sourceEnd": 154,
       "currentMetadataLines": [
@@ -3603,7 +3684,7 @@
       "id": "br_bori_bond_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 155,
       "sourceEnd": 184,
       "currentMetadataLines": [
@@ -3632,7 +3713,7 @@
       "id": "br_bori_bond_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 185,
       "sourceEnd": 214,
       "currentMetadataLines": [
@@ -3661,7 +3742,7 @@
       "id": "br_bori_bond_04",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 215,
       "sourceEnd": 244,
       "currentMetadataLines": [
@@ -3690,7 +3771,7 @@
       "id": "br_bori_bond_05",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 245,
       "sourceEnd": 274,
       "currentMetadataLines": [
@@ -3719,7 +3800,7 @@
       "id": "br_bori_camp_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 275,
       "sourceEnd": 303,
       "currentMetadataLines": [
@@ -3751,7 +3832,7 @@
       "id": "br_bori_camp_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 304,
       "sourceEnd": 332,
       "currentMetadataLines": [
@@ -3783,7 +3864,7 @@
       "id": "br_bori_camp_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 333,
       "sourceEnd": 362,
       "currentMetadataLines": [
@@ -3815,7 +3896,7 @@
       "id": "br_bori_daily_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 363,
       "sourceEnd": 389,
       "currentMetadataLines": [
@@ -3836,7 +3917,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P02 L1~4",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199",
       "changedSource": true,
@@ -3846,7 +3930,7 @@
       "id": "br_bori_daily_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 390,
       "sourceEnd": 416,
       "currentMetadataLines": [
@@ -3867,7 +3951,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199",
       "changedSource": true,
@@ -3877,7 +3964,7 @@
       "id": "br_bori_daily_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 417,
       "sourceEnd": 443,
       "currentMetadataLines": [
@@ -3908,7 +3995,7 @@
       "id": "br_bori_daily_04",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 444,
       "sourceEnd": 471,
       "currentMetadataLines": [
@@ -3929,7 +4016,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L6~9",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199",
       "changedSource": true,
@@ -3939,7 +4029,7 @@
       "id": "br_bori_daily_05",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 472,
       "sourceEnd": 498,
       "currentMetadataLines": [
@@ -3960,7 +4050,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199",
       "changedSource": true,
@@ -3970,7 +4063,7 @@
       "id": "br_bori_daily_06",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 499,
       "sourceEnd": 525,
       "currentMetadataLines": [
@@ -3991,7 +4084,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P02 L1~4",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199",
       "changedSource": true,
@@ -4001,7 +4097,7 @@
       "id": "br_bori_daily_07",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 526,
       "sourceEnd": 552,
       "currentMetadataLines": [
@@ -4022,7 +4118,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L6~9",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199",
       "changedSource": true,
@@ -4032,7 +4131,7 @@
       "id": "br_bori_daily_08",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 553,
       "sourceEnd": 578,
       "currentMetadataLines": [
@@ -4053,7 +4152,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L11~14",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199",
       "changedSource": true,
@@ -4063,7 +4165,7 @@
       "id": "br_bori_daily_09",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 579,
       "sourceEnd": 604,
       "currentMetadataLines": [
@@ -4100,7 +4202,7 @@
       "id": "br_bori_daily_10",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 605,
       "sourceEnd": 630,
       "currentMetadataLines": [
@@ -4131,7 +4233,7 @@
       "id": "br_bori_daily_11",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 631,
       "sourceEnd": 656,
       "currentMetadataLines": [
@@ -4162,7 +4264,7 @@
       "id": "br_bori_daily_12",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 657,
       "sourceEnd": 682,
       "currentMetadataLines": [
@@ -4183,7 +4285,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P01"
+        "anchor": "C1-P01",
+        "firstOfferCandidate": "P02 L1~4",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199",
       "changedSource": true,
@@ -4193,7 +4298,7 @@
       "id": "br_bori_daily_13",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 683,
       "sourceEnd": 708,
       "currentMetadataLines": [
@@ -4230,7 +4335,7 @@
       "id": "br_bori_daily_14",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 709,
       "sourceEnd": 734,
       "currentMetadataLines": [
@@ -4266,7 +4371,7 @@
       "id": "br_bori_daily_15",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 735,
       "sourceEnd": 760,
       "currentMetadataLines": [
@@ -4302,7 +4407,7 @@
       "id": "br_bori_daily_16",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 761,
       "sourceEnd": 786,
       "currentMetadataLines": [
@@ -4339,7 +4444,7 @@
       "id": "br_bori_daily_17",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 787,
       "sourceEnd": 812,
       "currentMetadataLines": [
@@ -4375,7 +4480,7 @@
       "id": "br_bori_pair_puppy_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 813,
       "sourceEnd": 838,
       "currentMetadataLines": [
@@ -4412,7 +4517,7 @@
       "id": "br_bori_progress_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 839,
       "sourceEnd": 864,
       "currentMetadataLines": [
@@ -4438,7 +4543,10 @@
           "Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.",
           "C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."
         ],
-        "flowCandidate": "I"
+        "flowCandidate": "I",
+        "firstOfferCandidate": "P01 town_open / P02 진입",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199",
       "changedSource": true,
@@ -4448,7 +4556,7 @@
       "id": "br_bori_progress_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 865,
       "sourceEnd": 890,
       "currentMetadataLines": [
@@ -4474,7 +4582,10 @@
           "Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.",
           "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."
         ],
-        "flowCandidate": "R"
+        "flowCandidate": "R",
+        "firstOfferCandidate": "P02 L20 이후",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e920a89a9b3195b3b7b92d945bd70ebad3f4c199",
       "changedSource": true,
@@ -4484,7 +4595,7 @@
       "id": "br_bori_progress_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 891,
       "sourceEnd": 916,
       "currentMetadataLines": [
@@ -4519,7 +4630,7 @@
       "id": "br_bori_progress_04",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 917,
       "sourceEnd": 942,
       "currentMetadataLines": [
@@ -4554,7 +4665,7 @@
       "id": "br_bori_progress_05",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 943,
       "sourceEnd": 968,
       "currentMetadataLines": [
@@ -4589,7 +4700,7 @@
       "id": "br_bori_progress_06",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 969,
       "sourceEnd": 994,
       "currentMetadataLines": [
@@ -4624,7 +4735,7 @@
       "id": "br_bori_progress_07",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 995,
       "sourceEnd": 1020,
       "currentMetadataLines": [
@@ -4659,7 +4770,7 @@
       "id": "br_bori_progress_08",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1021,
       "sourceEnd": 1046,
       "currentMetadataLines": [
@@ -4694,7 +4805,7 @@
       "id": "br_bori_progress_09",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1047,
       "sourceEnd": 1072,
       "currentMetadataLines": [
@@ -4729,7 +4840,7 @@
       "id": "br_bori_progress_10",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1073,
       "sourceEnd": 1098,
       "currentMetadataLines": [
@@ -4764,7 +4875,7 @@
       "id": "br_bori_progress_11",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1099,
       "sourceEnd": 1124,
       "currentMetadataLines": [
@@ -4799,7 +4910,7 @@
       "id": "br_bori_progress_12",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1125,
       "sourceEnd": 1150,
       "currentMetadataLines": [
@@ -4834,7 +4945,7 @@
       "id": "br_bori_call",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1151,
       "sourceEnd": 1177,
       "currentMetadataLines": [
@@ -4863,7 +4974,7 @@
       "id": "br_bori_star5",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1178,
       "sourceEnd": 1204,
       "currentMetadataLines": [
@@ -4895,7 +5006,7 @@
       "id": "br_bori_lead",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1205,
       "sourceEnd": 1230,
       "currentMetadataLines": [
@@ -4924,7 +5035,7 @@
       "id": "br_bori_medic",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1231,
       "sourceEnd": 1256,
       "currentMetadataLines": [
@@ -4953,7 +5064,7 @@
       "id": "br_bori_sup",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1257,
       "sourceEnd": 1283,
       "currentMetadataLines": [
@@ -4982,7 +5093,7 @@
       "id": "br_bori_cast",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1284,
       "sourceEnd": 1310,
       "currentMetadataLines": [
@@ -5011,7 +5122,7 @@
       "id": "br_bori_shout",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1311,
       "sourceEnd": 1337,
       "currentMetadataLines": [
@@ -5040,7 +5151,7 @@
       "id": "br_bori_heal",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1338,
       "sourceEnd": 1363,
       "currentMetadataLines": [
@@ -5069,7 +5180,7 @@
       "id": "br_bori_win",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1364,
       "sourceEnd": 1390,
       "currentMetadataLines": [
@@ -5098,7 +5209,7 @@
       "id": "br_bori_three",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1391,
       "sourceEnd": 1417,
       "currentMetadataLines": [
@@ -5127,7 +5238,7 @@
       "id": "br_bori_lose",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1418,
       "sourceEnd": 1444,
       "currentMetadataLines": [
@@ -5156,7 +5267,7 @@
       "id": "br_bori_return",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1445,
       "sourceEnd": 1470,
       "currentMetadataLines": [
@@ -5185,7 +5296,7 @@
       "id": "br_bori_level",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1471,
       "sourceEnd": 1496,
       "currentMetadataLines": [
@@ -5214,7 +5325,7 @@
       "id": "br_bori_raid_lost",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1497,
       "sourceEnd": 1523,
       "currentMetadataLines": [
@@ -5243,7 +5354,7 @@
       "id": "br_bori_fire",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "fa52912a19acd2070dde4d9fddbde8d5939e6ef0",
+      "sourceBlob": "5cfdda0d0ffe9d69be1c35a8546101dd0a35d6c5",
       "sourceLine": 1524,
       "sourceEnd": 1550,
       "currentMetadataLines": [
@@ -5275,7 +5386,7 @@
       "id": "br_penguin_discover",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 52,
       "sourceEnd": 77,
       "currentMetadataLines": [
@@ -5310,7 +5421,7 @@
       "id": "br_penguin_join",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 78,
       "sourceEnd": 104,
       "currentMetadataLines": [
@@ -5345,7 +5456,7 @@
       "id": "br_penguin_settle",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 105,
       "sourceEnd": 130,
       "currentMetadataLines": [
@@ -5370,7 +5481,10 @@
           "Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.",
           "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."
         ],
-        "flowCandidate": "T"
+        "flowCandidate": "T",
+        "firstOfferCandidate": "P02 L15 안전 귀환",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e824ae0898bdfb2208c14e86087e056c635a55be",
       "changedSource": true,
@@ -5380,7 +5494,7 @@
       "id": "br_penguin_bond_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 131,
       "sourceEnd": 158,
       "currentMetadataLines": [
@@ -5409,7 +5523,7 @@
       "id": "br_penguin_bond_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 159,
       "sourceEnd": 186,
       "currentMetadataLines": [
@@ -5438,7 +5552,7 @@
       "id": "br_penguin_bond_03",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 187,
       "sourceEnd": 214,
       "currentMetadataLines": [
@@ -5467,7 +5581,7 @@
       "id": "br_penguin_bond_04",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 215,
       "sourceEnd": 242,
       "currentMetadataLines": [
@@ -5496,7 +5610,7 @@
       "id": "br_penguin_bond_05",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 243,
       "sourceEnd": 270,
       "currentMetadataLines": [
@@ -5525,7 +5639,7 @@
       "id": "br_penguin_camp_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 271,
       "sourceEnd": 297,
       "currentMetadataLines": [
@@ -5557,7 +5671,7 @@
       "id": "br_penguin_camp_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 298,
       "sourceEnd": 324,
       "currentMetadataLines": [
@@ -5589,7 +5703,7 @@
       "id": "br_penguin_camp_03",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 325,
       "sourceEnd": 351,
       "currentMetadataLines": [
@@ -5621,7 +5735,7 @@
       "id": "br_penguin_daily_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 352,
       "sourceEnd": 377,
       "currentMetadataLines": [
@@ -5642,7 +5756,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P02"
+        "anchor": "C1-P02",
+        "firstOfferCandidate": "P02 L16~19",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e824ae0898bdfb2208c14e86087e056c635a55be",
       "changedSource": true,
@@ -5652,7 +5769,7 @@
       "id": "br_penguin_daily_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 378,
       "sourceEnd": 403,
       "currentMetadataLines": [
@@ -5673,7 +5790,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P02"
+        "anchor": "C1-P02",
+        "firstOfferCandidate": "P02 L16~19",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e824ae0898bdfb2208c14e86087e056c635a55be",
       "changedSource": true,
@@ -5683,7 +5803,7 @@
       "id": "br_penguin_daily_03",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 404,
       "sourceEnd": 429,
       "currentMetadataLines": [
@@ -5704,7 +5824,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P02"
+        "anchor": "C1-P02",
+        "firstOfferCandidate": "P02 L16~19",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e824ae0898bdfb2208c14e86087e056c635a55be",
       "changedSource": true,
@@ -5714,7 +5837,7 @@
       "id": "br_penguin_daily_04",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 430,
       "sourceEnd": 455,
       "currentMetadataLines": [
@@ -5735,7 +5858,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P02"
+        "anchor": "C1-P02",
+        "firstOfferCandidate": "P02 L16~19",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e824ae0898bdfb2208c14e86087e056c635a55be",
       "changedSource": true,
@@ -5745,7 +5871,7 @@
       "id": "br_penguin_daily_05",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 456,
       "sourceEnd": 481,
       "currentMetadataLines": [
@@ -5781,7 +5907,7 @@
       "id": "br_penguin_daily_06",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 482,
       "sourceEnd": 507,
       "currentMetadataLines": [
@@ -5812,7 +5938,7 @@
       "id": "br_penguin_daily_07",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 508,
       "sourceEnd": 533,
       "currentMetadataLines": [
@@ -5843,7 +5969,7 @@
       "id": "br_penguin_daily_08",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 534,
       "sourceEnd": 559,
       "currentMetadataLines": [
@@ -5874,7 +6000,7 @@
       "id": "br_penguin_daily_09",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 560,
       "sourceEnd": 585,
       "currentMetadataLines": [
@@ -5905,7 +6031,7 @@
       "id": "br_penguin_daily_10",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 586,
       "sourceEnd": 611,
       "currentMetadataLines": [
@@ -5926,7 +6052,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P02"
+        "anchor": "C1-P02",
+        "firstOfferCandidate": "P02 L16~19",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e824ae0898bdfb2208c14e86087e056c635a55be",
       "changedSource": true,
@@ -5936,7 +6065,7 @@
       "id": "br_penguin_daily_11",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 612,
       "sourceEnd": 637,
       "currentMetadataLines": [
@@ -5967,7 +6096,7 @@
       "id": "br_penguin_daily_12",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 638,
       "sourceEnd": 663,
       "currentMetadataLines": [
@@ -5998,7 +6127,7 @@
       "id": "br_penguin_daily_13",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 664,
       "sourceEnd": 689,
       "currentMetadataLines": [
@@ -6034,7 +6163,7 @@
       "id": "br_penguin_daily_14",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 690,
       "sourceEnd": 715,
       "currentMetadataLines": [
@@ -6065,7 +6194,7 @@
       "id": "br_penguin_daily_15",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 716,
       "sourceEnd": 741,
       "currentMetadataLines": [
@@ -6096,7 +6225,7 @@
       "id": "br_penguin_daily_16",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 742,
       "sourceEnd": 767,
       "currentMetadataLines": [
@@ -6127,7 +6256,7 @@
       "id": "br_penguin_daily_17",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 768,
       "sourceEnd": 793,
       "currentMetadataLines": [
@@ -6158,7 +6287,7 @@
       "id": "br_penguin_daily_18",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 794,
       "sourceEnd": 819,
       "currentMetadataLines": [
@@ -6179,7 +6308,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L16~19",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e824ae0898bdfb2208c14e86087e056c635a55be",
       "changedSource": true,
@@ -6189,7 +6321,7 @@
       "id": "br_penguin_daily_19",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 820,
       "sourceEnd": 845,
       "currentMetadataLines": [
@@ -6220,7 +6352,7 @@
       "id": "br_penguin_daily_20",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 846,
       "sourceEnd": 871,
       "currentMetadataLines": [
@@ -6257,7 +6389,7 @@
       "id": "br_penguin_pair_nabi_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 872,
       "sourceEnd": 897,
       "currentMetadataLines": [
@@ -6282,7 +6414,10 @@
         "notes": [
           "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.",
           "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."
-        ]
+        ],
+        "firstOfferCandidate": "P02 L16~19",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e824ae0898bdfb2208c14e86087e056c635a55be",
       "changedSource": true,
@@ -6292,7 +6427,7 @@
       "id": "br_penguin_pair_nabi_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 898,
       "sourceEnd": 923,
       "currentMetadataLines": [
@@ -6318,8 +6453,12 @@
           "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.",
           "After initial introductions; not a new forced prerequisite unless actual dependency verified.",
           "After first quiet encounter or equivalent established context; no forced actual-read if self-contained.",
-          "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."
-        ]
+          "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존.",
+          "P02 이후 충분한 교류가 선행되어야 함. 추천 첫 노출은 P03 이후; 기존 자격과 원문 불변."
+        ],
+        "firstOfferCandidate": "P03 이후 관계 진척 후보",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e824ae0898bdfb2208c14e86087e056c635a55be",
       "changedSource": true,
@@ -6329,7 +6468,7 @@
       "id": "br_penguin_pair_nabi_03",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 924,
       "sourceEnd": 950,
       "currentMetadataLines": [
@@ -6363,7 +6502,7 @@
       "id": "br_penguin_pair_cat_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 951,
       "sourceEnd": 977,
       "currentMetadataLines": [
@@ -6398,7 +6537,7 @@
       "id": "br_penguin_pair_cat_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 978,
       "sourceEnd": 1003,
       "currentMetadataLines": [
@@ -6436,7 +6575,7 @@
       "id": "br_penguin_progress_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1004,
       "sourceEnd": 1029,
       "currentMetadataLines": [
@@ -6462,7 +6601,10 @@
           "Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.",
           "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."
         ],
-        "flowCandidate": "H"
+        "flowCandidate": "H",
+        "firstOfferCandidate": "P02 L20 이후",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "e824ae0898bdfb2208c14e86087e056c635a55be",
       "changedSource": true,
@@ -6472,7 +6614,7 @@
       "id": "br_penguin_progress_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1030,
       "sourceEnd": 1055,
       "currentMetadataLines": [
@@ -6507,7 +6649,7 @@
       "id": "br_penguin_progress_03",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1056,
       "sourceEnd": 1081,
       "currentMetadataLines": [
@@ -6542,7 +6684,7 @@
       "id": "br_penguin_progress_04",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1082,
       "sourceEnd": 1107,
       "currentMetadataLines": [
@@ -6577,7 +6719,7 @@
       "id": "br_penguin_progress_05",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1108,
       "sourceEnd": 1133,
       "currentMetadataLines": [
@@ -6613,7 +6755,7 @@
       "id": "br_penguin_progress_06",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1134,
       "sourceEnd": 1159,
       "currentMetadataLines": [
@@ -6648,7 +6790,7 @@
       "id": "br_penguin_progress_07",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1160,
       "sourceEnd": 1185,
       "currentMetadataLines": [
@@ -6683,7 +6825,7 @@
       "id": "br_penguin_progress_08",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1186,
       "sourceEnd": 1211,
       "currentMetadataLines": [
@@ -6718,7 +6860,7 @@
       "id": "br_penguin_progress_09",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1212,
       "sourceEnd": 1237,
       "currentMetadataLines": [
@@ -6753,7 +6895,7 @@
       "id": "br_penguin_progress_10",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1238,
       "sourceEnd": 1263,
       "currentMetadataLines": [
@@ -6788,7 +6930,7 @@
       "id": "br_penguin_call",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1264,
       "sourceEnd": 1290,
       "currentMetadataLines": [
@@ -6817,7 +6959,7 @@
       "id": "br_penguin_star5",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1291,
       "sourceEnd": 1317,
       "currentMetadataLines": [
@@ -6849,7 +6991,7 @@
       "id": "br_penguin_depart",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1318,
       "sourceEnd": 1343,
       "currentMetadataLines": [
@@ -6878,7 +7020,7 @@
       "id": "br_penguin_shell",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1344,
       "sourceEnd": 1370,
       "currentMetadataLines": [
@@ -6907,7 +7049,7 @@
       "id": "br_penguin_lead_up",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1371,
       "sourceEnd": 1396,
       "currentMetadataLines": [
@@ -6936,7 +7078,7 @@
       "id": "br_penguin_sup_up",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1397,
       "sourceEnd": 1422,
       "currentMetadataLines": [
@@ -6965,7 +7107,7 @@
       "id": "br_penguin_sup_proc",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1423,
       "sourceEnd": 1449,
       "currentMetadataLines": [
@@ -6994,7 +7136,7 @@
       "id": "br_penguin_win",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1450,
       "sourceEnd": 1476,
       "currentMetadataLines": [
@@ -7023,7 +7165,7 @@
       "id": "br_penguin_return",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1477,
       "sourceEnd": 1502,
       "currentMetadataLines": [
@@ -7052,7 +7194,7 @@
       "id": "br_penguin_fire",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "f3c7344469c0982cd6f0b3498a72acc7ada0b891",
+      "sourceBlob": "a8e245dcd427e4a58a90f98f5715146c9e9b0bf3",
       "sourceLine": 1503,
       "sourceEnd": 1529,
       "currentMetadataLines": [
@@ -7084,7 +7226,7 @@
       "id": "join_nabi",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 57,
       "sourceEnd": 83,
       "currentMetadataLines": [
@@ -7119,7 +7261,7 @@
       "id": "br_nabi_settle",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 84,
       "sourceEnd": 109,
       "currentMetadataLines": [
@@ -7144,7 +7286,10 @@
           "Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.",
           "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."
         ],
-        "flowCandidate": "T"
+        "flowCandidate": "T",
+        "firstOfferCandidate": "P02 L10 안전 귀환",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "806118ebd1b93953c871825f0381185e95fd3f26",
       "changedSource": true,
@@ -7154,7 +7299,7 @@
       "id": "br_nabi_bond_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 110,
       "sourceEnd": 137,
       "currentMetadataLines": [
@@ -7183,7 +7328,7 @@
       "id": "br_nabi_bond_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 138,
       "sourceEnd": 165,
       "currentMetadataLines": [
@@ -7212,7 +7357,7 @@
       "id": "br_nabi_bond_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 166,
       "sourceEnd": 193,
       "currentMetadataLines": [
@@ -7241,7 +7386,7 @@
       "id": "br_nabi_bond_04",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 194,
       "sourceEnd": 221,
       "currentMetadataLines": [
@@ -7270,7 +7415,7 @@
       "id": "br_nabi_bond_05",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 222,
       "sourceEnd": 249,
       "currentMetadataLines": [
@@ -7299,7 +7444,7 @@
       "id": "br_nabi_camp_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 250,
       "sourceEnd": 277,
       "currentMetadataLines": [
@@ -7331,7 +7476,7 @@
       "id": "br_nabi_camp_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 278,
       "sourceEnd": 305,
       "currentMetadataLines": [
@@ -7363,7 +7508,7 @@
       "id": "br_nabi_camp_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 306,
       "sourceEnd": 333,
       "currentMetadataLines": [
@@ -7395,7 +7540,7 @@
       "id": "br_nabi_daily_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 334,
       "sourceEnd": 359,
       "currentMetadataLines": [
@@ -7416,7 +7561,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P02"
+        "anchor": "C1-P02",
+        "firstOfferCandidate": "P02 L11~14",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "806118ebd1b93953c871825f0381185e95fd3f26",
       "changedSource": true,
@@ -7426,7 +7574,7 @@
       "id": "br_nabi_daily_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 360,
       "sourceEnd": 385,
       "currentMetadataLines": [
@@ -7447,7 +7595,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P02"
+        "anchor": "C1-P02",
+        "firstOfferCandidate": "P02 L11~14",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "806118ebd1b93953c871825f0381185e95fd3f26",
       "changedSource": true,
@@ -7457,7 +7608,7 @@
       "id": "br_nabi_daily_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 386,
       "sourceEnd": 411,
       "currentMetadataLines": [
@@ -7488,7 +7639,7 @@
       "id": "br_nabi_daily_04",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 412,
       "sourceEnd": 437,
       "currentMetadataLines": [
@@ -7509,7 +7660,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P02"
+        "anchor": "C1-P02",
+        "firstOfferCandidate": "P02 L11~14",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "806118ebd1b93953c871825f0381185e95fd3f26",
       "changedSource": true,
@@ -7519,7 +7673,7 @@
       "id": "br_nabi_daily_05",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 438,
       "sourceEnd": 463,
       "currentMetadataLines": [
@@ -7550,7 +7704,7 @@
       "id": "br_nabi_daily_06",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 464,
       "sourceEnd": 489,
       "currentMetadataLines": [
@@ -7587,7 +7741,7 @@
       "id": "br_nabi_daily_07",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 490,
       "sourceEnd": 515,
       "currentMetadataLines": [
@@ -7608,7 +7762,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P02"
+        "anchor": "C1-P02",
+        "firstOfferCandidate": "P02 L11~14",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "806118ebd1b93953c871825f0381185e95fd3f26",
       "changedSource": true,
@@ -7618,7 +7775,7 @@
       "id": "br_nabi_daily_08",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 516,
       "sourceEnd": 541,
       "currentMetadataLines": [
@@ -7639,7 +7796,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L11~14",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "806118ebd1b93953c871825f0381185e95fd3f26",
       "changedSource": true,
@@ -7649,7 +7809,7 @@
       "id": "br_nabi_daily_09",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 542,
       "sourceEnd": 567,
       "currentMetadataLines": [
@@ -7670,7 +7830,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "B",
-        "anchor": "C1-P02"
+        "anchor": "C1-P02",
+        "firstOfferCandidate": "P02 L11~14",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "806118ebd1b93953c871825f0381185e95fd3f26",
       "changedSource": true,
@@ -7680,7 +7843,7 @@
       "id": "br_nabi_daily_10",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 568,
       "sourceEnd": 593,
       "currentMetadataLines": [
@@ -7717,7 +7880,7 @@
       "id": "br_nabi_daily_11",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 594,
       "sourceEnd": 619,
       "currentMetadataLines": [
@@ -7753,7 +7916,7 @@
       "id": "br_nabi_daily_12",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 620,
       "sourceEnd": 645,
       "currentMetadataLines": [
@@ -7784,7 +7947,7 @@
       "id": "br_nabi_daily_13",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 646,
       "sourceEnd": 671,
       "currentMetadataLines": [
@@ -7815,7 +7978,7 @@
       "id": "br_nabi_daily_14",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 672,
       "sourceEnd": 697,
       "currentMetadataLines": [
@@ -7846,7 +8009,7 @@
       "id": "br_nabi_daily_15",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 698,
       "sourceEnd": 723,
       "currentMetadataLines": [
@@ -7867,7 +8030,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L16~19",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "806118ebd1b93953c871825f0381185e95fd3f26",
       "changedSource": true,
@@ -7877,7 +8043,7 @@
       "id": "br_nabi_daily_16",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 724,
       "sourceEnd": 749,
       "currentMetadataLines": [
@@ -7898,7 +8064,10 @@
         "role": "TOWN_OPTIONAL",
         "review": "body_first_pass",
         "band": "W",
-        "anchor": "after_settle_next_phase"
+        "anchor": "after_settle_next_phase",
+        "firstOfferCandidate": "P02 L16~19",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "806118ebd1b93953c871825f0381185e95fd3f26",
       "changedSource": true,
@@ -7908,7 +8077,7 @@
       "id": "br_nabi_daily_17",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 750,
       "sourceEnd": 775,
       "currentMetadataLines": [
@@ -7945,7 +8114,7 @@
       "id": "br_nabi_daily_18",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 776,
       "sourceEnd": 801,
       "currentMetadataLines": [
@@ -7976,7 +8145,7 @@
       "id": "br_nabi_daily_19",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 802,
       "sourceEnd": 827,
       "currentMetadataLines": [
@@ -8012,7 +8181,7 @@
       "id": "br_nabi_daily_20",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 828,
       "sourceEnd": 853,
       "currentMetadataLines": [
@@ -8049,7 +8218,7 @@
       "id": "br_nabi_pair_sprite_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 854,
       "sourceEnd": 879,
       "currentMetadataLines": [
@@ -8087,7 +8256,7 @@
       "id": "br_nabi_progress_first_residual",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 880,
       "sourceEnd": 905,
       "currentMetadataLines": [
@@ -8121,7 +8290,7 @@
       "id": "br_nabi_progress_c1_snow",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 906,
       "sourceEnd": 931,
       "currentMetadataLines": [
@@ -8147,7 +8316,10 @@
           "Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.",
           "C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."
         ],
-        "flowCandidate": "R"
+        "flowCandidate": "R",
+        "firstOfferCandidate": "P02 L20 이후",
+        "offerPolicy": "Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.",
+        "offerReview": "C1-P02_rebalance_candidate"
       },
       "previousBlob": "806118ebd1b93953c871825f0381185e95fd3f26",
       "changedSource": true,
@@ -8157,7 +8329,7 @@
       "id": "br_nabi_progress_c1_end",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 932,
       "sourceEnd": 957,
       "currentMetadataLines": [
@@ -8192,7 +8364,7 @@
       "id": "br_nabi_progress_c2_20",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 958,
       "sourceEnd": 983,
       "currentMetadataLines": [
@@ -8224,7 +8396,7 @@
       "id": "br_nabi_progress_c2_30",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 984,
       "sourceEnd": 1009,
       "currentMetadataLines": [
@@ -8259,7 +8431,7 @@
       "id": "br_nabi_progress_c2_30_choice",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1010,
       "sourceEnd": 1035,
       "currentMetadataLines": [
@@ -8291,7 +8463,7 @@
       "id": "br_nabi_progress_c2_40",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1036,
       "sourceEnd": 1061,
       "currentMetadataLines": [
@@ -8326,7 +8498,7 @@
       "id": "br_nabi_progress_c2_50",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1062,
       "sourceEnd": 1087,
       "currentMetadataLines": [
@@ -8361,7 +8533,7 @@
       "id": "br_nabi_progress_c2_end",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1088,
       "sourceEnd": 1113,
       "currentMetadataLines": [
@@ -8396,7 +8568,7 @@
       "id": "br_nabi_progress_patrol",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1114,
       "sourceEnd": 1139,
       "currentMetadataLines": [
@@ -8431,7 +8603,7 @@
       "id": "br_nabi_combat_call",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1140,
       "sourceEnd": 1165,
       "currentMetadataLines": [
@@ -8460,7 +8632,7 @@
       "id": "br_nabi_combat_star5",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1166,
       "sourceEnd": 1191,
       "currentMetadataLines": [
@@ -8492,7 +8664,7 @@
       "id": "br_nabi_combat_sortie_lead",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1192,
       "sourceEnd": 1217,
       "currentMetadataLines": [
@@ -8521,7 +8693,7 @@
       "id": "br_nabi_combat_sortie_support",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1218,
       "sourceEnd": 1243,
       "currentMetadataLines": [
@@ -8550,7 +8722,7 @@
       "id": "br_nabi_combat_sniper",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1244,
       "sourceEnd": 1269,
       "currentMetadataLines": [
@@ -8579,7 +8751,7 @@
       "id": "br_nabi_combat_skill",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1270,
       "sourceEnd": 1295,
       "currentMetadataLines": [
@@ -8608,7 +8780,7 @@
       "id": "br_nabi_combat_win",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1296,
       "sourceEnd": 1321,
       "currentMetadataLines": [
@@ -8637,7 +8809,7 @@
       "id": "br_nabi_combat_shout",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1322,
       "sourceEnd": 1347,
       "currentMetadataLines": [
@@ -8666,7 +8838,7 @@
       "id": "br_nabi_fire",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "29c6a6cdc2142a5498437d14cab531f43bdfc4fa",
+      "sourceBlob": "1f56dcefd25973f85093520f8eb2c0af8aae2ca0",
       "sourceLine": 1348,
       "sourceEnd": 1374,
       "currentMetadataLines": [
