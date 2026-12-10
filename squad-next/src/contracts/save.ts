@@ -23,6 +23,7 @@ export type GameState = Readonly<{
   history: Readonly<Record<string, SceneHistory>>;
   acknowledgedGrants: readonly string[];
   runReceipts: Readonly<Record<string, RunReceipt>>;
+  commandReceipts: Readonly<Record<string, CommandReceipt>>;
   grantKeys: readonly string[];
 }>;
 export type Continuation = Readonly<{ kind: "start-stage"; stageId: string }> |
@@ -55,6 +56,8 @@ export type SaveWrite<S extends JsonValue> =
  * initialize must not overwrite; takeover CAS increments revision AND epoch.
  * commit must match revision, epoch and active guard; next.revision = expected+1.
  * commit never changes writerEpoch. A failed write must leave the previous envelope intact.
+ * Writer binds its epoch at initialize/takeOver; a read never grants writer authority.
+ * Explicit takeover is a user/application ownership decision, never an automatic retry.
  * Adapter validates persisted schema and state; no old squad storage access.
  */
 export interface SaveRepository<S extends JsonValue> {
@@ -73,10 +76,19 @@ export type Command = CommandMeta & (
   | Readonly<{ kind: "choose"; occurrenceId: string; cursor: number; optionId: string }>
   | Readonly<{ kind: "ack-grant"; grantKey: string }>
 );
+export type CommandReceipt = Readonly<{ commandId: string; kind: Command["kind"]; revision: number }>;
+/** Retry of the same command returns its original durable receipt; no new mutation. */
 export type CommandResult =
-  | Readonly<{ ok: true; revision: number }>
+  | Readonly<{ ok: true; receipt: CommandReceipt }>
   | Readonly<{ ok: false; reason: "locked" | "stale" | "invalid" | "storage-error" }>;
+/** Only currently public stage/actor/scene information; no pending scene facts or hidden IDs. */
+export type GameQuery = Readonly<{
+  revision: number; active: ActiveGuard;
+  availableStageIds: readonly string[]; ownedActorIds: readonly string[];
+  bestStars: GameState["campaign"]["bestStars"]; loadout: Loadout;
+  balances: GameState["balances"];
+}>;
 export interface GameApplication {
   execute(command: Command): Promise<CommandResult>;
-  query(): Readonly<{ revision: number; game: GameState; active: ActiveGuard }>;
+  query(): GameQuery;
 }

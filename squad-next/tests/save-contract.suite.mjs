@@ -24,6 +24,8 @@ export function registerSaveContract(openFresh, initial) {
       assert.deepEqual(await repo.commit(stale,next), {ok:false,reason:"stale"});
       assert.deepEqual((await repo.read()).value,takeover.value);
       const good = {revision:takeover.value.revision,writerEpoch:takeover.value.writerEpoch,active:{kind:"none"}};
+      assert.deepEqual(await repo.commit({...good,active:{kind:"settlement",runId:"not-active"}},next), {ok:false,reason:"stale"});
+      assert.deepEqual((await repo.read()).value,takeover.value);
       assert.equal((await repo.commit(good,next)).ok,true);
       assert.deepEqual(await repo.commit(good,next), {ok:false,reason:"stale"});
       assert.deepEqual((await repo.read()).value,next);

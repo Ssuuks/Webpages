@@ -20,11 +20,16 @@ export type RunnerResult = Readonly<{
   | Readonly<{ outcome: "win"; stars: 1 | 2 | 3 }>
   | Readonly<{ outcome: "loss" | "aborted"; stars: 0 }>
 );
+type Positioned = Readonly<{ id: string; x: number; z: number }>;
+export type RunnerEntityProjection = Positioned & (
+  | Readonly<{ kind: "enemy" | "boss"; hp: number; maxHp: number; radius: number }>
+  | Readonly<{ kind: "gate"; operation: "add" | "mul" | "div"; value: number; width: number }>
+  | Readonly<{ kind: "projectile" }>
+);
 export type RunnerProjection = Readonly<{
   tick: number; troops: number; skillReady: boolean;
-  squad: Readonly<{ x: number; z: number }>;
-  entities: readonly Readonly<{ id: string; kind: "enemy" | "boss" | "gate" | "projectile";
-    x: number; z: number; hp?: number }>[];
+  squad: Readonly<{ x: number; z: number; radius: number }>;
+  entities: readonly RunnerEntityProjection[];
 }>;
 export type RunnerCheckpoint<S extends JsonValue> = Readonly<{
   config: RunnerConfig; tick: number; rngState: number; state: S;

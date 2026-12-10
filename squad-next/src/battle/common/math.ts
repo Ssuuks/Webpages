@@ -30,7 +30,6 @@ export type Gate = Readonly<{ kind: "add" | "mul" | "div"; value: number }>;
 export function applyGate(n: number, gate: Gate, cap: number): number {
   count(n); count(cap);
   if (!Number.isSafeInteger(gate.value)) throw new RangeError("integer gate");
-  if (n === 0) return 0; // terminal squad, no resurrection by a later gate
   let result: number;
   switch (gate.kind) {
     case "add": result = n + gate.value; break;
@@ -42,7 +41,7 @@ export function applyGate(n: number, gate: Gate, cap: number): number {
       result = Math.ceil(n / gate.value); break;
     default: throw new TypeError("unknown gate");
   }
-  return Math.max(0, Math.min(cap, result));
+  return n === 0 ? 0 : Math.max(0, Math.min(cap, result)); // terminal squad
 }
 export function contactCost(hp: number, soldierHp: number): number {
   if (!Number.isFinite(hp) || hp < 0 || !Number.isFinite(soldierHp) || soldierHp <= 0) {
