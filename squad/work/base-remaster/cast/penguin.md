@@ -129,7 +129,7 @@ estimatedReadingSeconds: 18
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "주민·소품 실제 표현 불가면 지문 없이 '여기 사람들하고 인사하는 중이에요!' 한 줄. 이름 신규 부여 금지. 엔딩 뒤 늦은 열람은 첫날 회상. 나비·무전탑 불필요."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_bond_01 — 지휘관님 전용 주파수
@@ -376,7 +376,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_02 — 생활 — talk2
@@ -402,7 +402,7 @@ estimatedReadingSeconds: 4
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_03 — 생활 — board
@@ -428,7 +428,7 @@ estimatedReadingSeconds: 4
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_04 — 생활 — talk2
@@ -454,7 +454,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_05 — 생활 — talk2
@@ -480,7 +480,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_06 — 생활 — board
@@ -506,7 +506,7 @@ estimatedReadingSeconds: 4
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_07 — 생활 — talk2
@@ -532,7 +532,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_08 — 생활 — talk2
@@ -558,7 +558,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_09 — 생활 — talk2
@@ -584,7 +584,7 @@ estimatedReadingSeconds: 4
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_10 — 생활 — board
@@ -610,7 +610,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_11 — 생활 — talk2
@@ -636,7 +636,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_12 — 생활 — board
@@ -662,7 +662,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_13 — 생활 — talk2
@@ -688,7 +688,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_14 — 생활 — radio
@@ -714,7 +714,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_15 — 생활 — radio
@@ -740,7 +740,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_16 — 생활 — radio
@@ -766,7 +766,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_17 — 생활 — board
@@ -792,7 +792,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["cat 작가 (요청)","총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_18 — 생활 — talk2
@@ -818,7 +818,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["nabi 작가 (요청)","총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_19 — 생활 — board
@@ -844,7 +844,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["nabi 작가 (요청)","총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_daily_20 — 생활 — board
@@ -870,7 +870,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "직접 발생한 가상 생활 연출 후보. 주민의 실제 행동이나 상대/소품 미확인 시 생략; 기본 station 한 줄로 대체. 신규 인연/보상 없음. 무전탑 잠금 시 radio 문구 미표시. 폐장 이후에도 일상으로 사용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_pair_nabi_01 — 언니가 좋아하는 자리
@@ -896,7 +896,7 @@ estimatedReadingSeconds: 15
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "양쪽 소유·현장·안전 자리 확인. 좌석/공동 station 미지원 시 지문 또는 생략. 나비가 먼저/늦게 합류 모두 가능. 과거 공개 없음."
 crossReview: ["나비 작가 (요청)","총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_pair_nabi_02 — 언니가 먼저 물어본 날
@@ -922,7 +922,7 @@ estimatedReadingSeconds: 13
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "담요 없는 경우 게시판을 보고 돌아서는 방울로 시작. 전 장면 완독 필요 없음. 나비 과거·명령 금지."
 crossReview: ["나비 작가 (요청)","총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_pair_nabi_03 — 좌표 확인
@@ -948,7 +948,7 @@ estimatedReadingSeconds: 6
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "기존 PAIR_LINES 순서/첫 매치/실제 덱 조건 유지. 단지 역할 대사이며 실제 특정 위치/표적 존재 검증 없으면 앞 두 줄만. 신규 저격 명중/포격 시너지 없음. 직접 방어 지원 미적용."
 crossReview: ["나비 작가 (요청)","총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 originalLine: "나비 언니, 표적 좌표 불러 드릴까요? 오버! / …불러. 대신 작게. 자다 깨면 못 맞혀."
 ```
 
@@ -975,7 +975,7 @@ estimatedReadingSeconds: 15
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "쪽지 L23 소유·현장 필요. 게시물/공동 자리 불가 시 생략. dawn1_3 이전 책임/경위서 이야기 금지. 배식 정보는 연출 소품, 실제 경제와 무관."
 crossReview: ["쪽지 작가 (요청)","총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 originalLine: "쪽지 씨 메모 몰래 봤는데요, 「점심」이 세 번 적혀 있어요. 오늘 세 번 먹은 거죠?"
 ```
 
@@ -1002,7 +1002,7 @@ estimatedReadingSeconds: 22
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "쪽지 L23 이후; 실제 공개 공지 소품 연출만. 실시간 공지 기능/새 일정/보상 없음. 이전 장면 미열람 가능."
 crossReview: ["쪽지 작가 (요청)","총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 ```
 
 ### br_penguin_progress_01 — 기지장의 마지막 교대
@@ -1527,7 +1527,7 @@ estimatedReadingSeconds: 7
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
 variants: "기존 선정 로직과 문장 그대로. 새로운 엔딩/분기/보상/무전기 잠금 없음. 엔딩 재생은 읽기 전용."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
+canonRefs: ["CHARACTERS.md 방울","WRITING-GUIDE.md","townworld.js STATIONS/MATES"]
 originalLine: "밤. 진짜 불꽃놀이. 방울이 무전기를 끄고 지휘관 옆에 앉는다. 「오늘은 대답 안 해도 돼요. 다 여기 있으니까.」"
 ```
 

@@ -5,7 +5,7 @@
 - 2026-12-10 C1-P01 사용자 승인: 15레벨(5×3), 프롤로그 L1 전, 뭉치 L1/모루 L5/보리 L10 발견, L15 우락이 격파 뒤 마을·영구 성장·정착. 첫 방어 P02 이후. 기존 레벨 표기는 제품/이력이며 이 배치가 우선. 모든 마을 기반 장면은 공통 town_open(P01 정착 완료) 이후; 인연 5개 원문/조건/순번/보상 불변. 신규 플레이 기준, 기존 권리 회수 금지.
 
 - 2026-12-10 사용자 결정: 25세, 사고 당시 22세 간호대학생/보건소 실습, 현재 간호사. 손 그림자·손 근육 관찰 소재 폐기. 인연 1~5 재집필. 기존 BR3 #155 56개 ID와 제품 키트 보존.
-- 최신 BR4-WORLD-PLAN / BR4-CONTENT-PROGRESSION 우선. 1회차 인간 정체·미러월드 확증 금지. C2-P01 최초 인간 회복. 신규 세계관·엔진·전투·수치 변경 없음.
+- 최신 CANON / BR4-CONTENT-PROGRESSION 및 SCENARIO 우선. 1회차 인간 정체·미러월드 확증 금지. C2-P01 최초 인간 회복. 신규 세계관·엔진·전투·수치 변경 없음.
 - 원본 외형 직접 확인: assets/town/portraits.webp, art-src/town/cast.webp 및 roster.js. 실제 제품 코드는 현행 계약으로만 기록. 공통 정본/manifest/타 캐릭터 파일은 총괄 소유.
 
 ## A. 인물과 연기
@@ -122,7 +122,7 @@ estimatedReadingSeconds: 20
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "정착 자체를 선택 컷인 열람이나 전투 보유로 잠그지 않는다. 신규 시설/진료 시스템 없음."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["BASE-REMASTER §2","townworld.js MATES.bori","context/bori.md"]
+canonRefs: ["BASE-REMASTER §2","townworld.js MATES.bori"]
 ```
 
 ### br_bori_bond_01 — 귀여움 순위
@@ -835,7 +835,7 @@ estimatedReadingSeconds: 18
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "인연3 미열람/부재/경보 시 생략. 실제 판매·소유권 변경·신규 아이템 없음. 기존 PAIR_LINES 별도 보존."
 crossReview: ["짤랑 작가 (요청)","총괄 (요청)"]
-canonRefs: ["RELATIONSHIPS.md 짤랑–보리","CHARACTERS.md §5.2 짤랑","townworld station"]
+canonRefs: ["RELATIONSHIPS.md 짤랑–보리","CANON.md","townworld station"]
 ```
 
 ### br_bori_progress_01 — 우락이 이후
@@ -1173,7 +1173,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 originalLine: "부르면 가요. 구급 가방은 늘 싸 뒀어요."
 ```
 
@@ -1200,7 +1200,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 originalLine: "이제 말 안 해도 알아요. 다치기 전에 부를게요."
 ```
 
@@ -1227,7 +1227,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 ```
 
 ### br_bori_medic — 의무병 연계
@@ -1253,7 +1253,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 ```
 
 ### br_bori_sup — 지원 출격
@@ -1279,7 +1279,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 originalLine: "움직이지 마요, 붙여 줄게요."
 ```
 
@@ -1306,7 +1306,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 originalLine: "괜찮아요, 따끔해요!"
 ```
 
@@ -1333,7 +1333,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 originalLine: "아무도 혼자 안 보내요! 따끔해요!"
 ```
 
@@ -1360,7 +1360,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 ```
 
 ### br_bori_win — 일반 승리
@@ -1386,7 +1386,7 @@ estimatedReadingSeconds: 4
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 originalLine: "다친 사람 없어요. 명부에 적을 이름은 다 구한 쪽이에요."
 ```
 
@@ -1413,7 +1413,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 originalLine: "빠진 이름이 없어요. …이런 날도 있네요."
 ```
 
@@ -1440,7 +1440,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 originalLine: "트럭에 다 있어요. 물 마시고 다시 가요. 지휘관님도요."
 ```
 
@@ -1467,7 +1467,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 ```
 
 ### br_bori_level — 육성
@@ -1493,7 +1493,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "조건 검증 불가 시 생략. 5성/호출은 기존 보상과 독립; 엔딩 전후 모두 가능한 중립 대사. 신규 텍스트 trigger는 BR4/5 검토 대상. 직접 방어는 실제 bori 대장일 때만; 자동/위임 발화 금지."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
+canonRefs: ["CANON.md","story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS","core.js lose/castHero/specialsUpdate","main.js"]
 ```
 
 ### br_bori_raid_lost — 방어전 패배 화자 가드

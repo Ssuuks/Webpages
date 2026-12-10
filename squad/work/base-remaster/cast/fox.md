@@ -115,7 +115,7 @@ estimatedReadingSeconds: 13
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
 variants: "숙소 잠김이면 캠프 안전 지점; 의자 연출 불가 시 생략. 기존 보유/늦은 해금은 강제 정착 재생 금지. 인연1이 먼저 표시되어도 각각 독립."
 crossReview: ["총괄 (요청)"]
-canonRefs: ["context/fox.md","WRITING-GUIDE.md"]
+canonRefs: ["WRITING-GUIDE.md"]
 ```
 
 ### br_fox_bond_01 — 두 손 써도 돼요
@@ -872,7 +872,7 @@ estimatedReadingSeconds: 12
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
 variants: "신규 생활 후보; 실제 부상·진료·피로 수치 없음. 보리의 전문적 권고만. 보리 부재 시 생략."
 crossReview: ["보리 작가 (요청)","총괄 (요청)"]
-canonRefs: ["RELATIONSHIPS.md fox/bori","context/fox.md"]
+canonRefs: ["RELATIONSHIPS.md fox/bori"]
 ```
 
 ### br_fox_pair_nabi_01
