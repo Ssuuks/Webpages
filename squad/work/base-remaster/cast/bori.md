@@ -74,15 +74,15 @@ canonRefs: ["story.js SCENES.join_bori","WORLD R7/R8","BASE-REMASTER §2"]
 
 ```yaml
 sceneID: "join_bori"
-placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / accumulated stars","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","정착 후 전투 소유 분리 승인; 실제 별 수 HOLD."],"flowCandidate":"T"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_user_direction_approved","anchor":"P01 정착 완료 AND 누적 별50","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","정착 후 전투 소유 분리 승인; 실제 별 수 HOLD.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "SCENES.join_bori ID 보존; BR4 실제 소유 후 after 큐 후보"
 event: "after_existing_join"
-condition: "discovered(bori) AND settled(bori) AND town_open AND joined(bori) AND NOT seen(join_bori); 지급은 누적 별 조건 확정 후"
+condition: "discovered(bori) AND settled(bori) AND town_open AND 누적 실제 별50 이상 AND joined(bori) AND NOT seen(join_bori); 지급과 표시 독립"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "P01 정착 이후 누적 별 조건; 기존 35 후보 재산정 HOLD; 의료 서비스 독립"
+cycleLStars: "P01 정착 이후 누적 별50 이상; 재도전 최고별만, 기존 권리 보존"
 location: "마을 보건소"
 cast: ["bori","cmd"]
 purpose: "자발적 전투 합류"
@@ -91,7 +91,7 @@ lines: [{"who":"bori","text":"지휘관님, 다음 출격에는 저도 데려가
 cue: "기존 획득 카드/편성 명시 선택; 새 보상 없음"
 estimatedReadingSeconds: 20
 skipReplay: "기존 seen 시작 시 기록, skip/지난 이야기 유지; 지급은 joinByProgress; 카드 ack 별도"
-variants: "기존 L8 지급은 현행 제품 이력. 발견/정착/소유/ack/seen 독립; 구 저장 재지급 금지. 기존 잘못된 첫 대사 재사용 금지."
+variants: "기존 L8 지급은 제품 이력. 발견/정착/실제 누적 별50/소유/ack/seen 독립; 구 저장 권리 보존 및 재지급 금지. 기존 잘못된 첫 대사 재사용 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 156~159","roster.js MATES","mates.js joinByProgress","chronicle.js dueScenes"]
 originalLine: "고개 보건소. 잠든 사람들 사이에서 누군가 고개를 든다. / 쏘지 마요! …아니, 쏴요. 외피만 깨요. 이 사람들 아직 자는 거예요."
@@ -866,7 +866,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_1"]
 
 ```yaml
 sceneID: "br_bori_progress_02"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_2","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"R"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
