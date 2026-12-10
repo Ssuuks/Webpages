@@ -53,15 +53,15 @@
 
 ```yaml
 sceneID: "br_penguin_discover"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P02","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_user_direction_approved","anchor":"C1-P02 L15 pre","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"M"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "L14 기존 카드 앞 선택 발견 후보; 현행 별도 scene 없음"
-event: "discover"
-condition: "1회차 L14 카드 AND NOT joined(penguin); 선택 컷; 전투 및 정산 방해 금지"
+event: "before_C1_P02_L15_sortie"
+condition: "P02 L15 최초 출격 AND NOT discovered(penguin); 선택/스킵, 전투 및 지급 독립"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "1회차 L14; 합류/보상은 클리어 때만"
+cycleLStars: "C1-P02 L15 전; 별 무관"
 location: "눈보라 기지 통신실 안, 짧은 회상형 컷"
 cast: ["penguin"]
 purpose: "통신실 밖의 발소리"
@@ -79,15 +79,15 @@ canonRefs: ["SCENARIO.md 1회차 2장","story.js join_penguin","chronicle.js due
 
 ```yaml
 sceneID: "br_penguin_join"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P02","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_user_direction_approved","anchor":"C1-P02 L15 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"I"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "SCENES.join_penguin (ID/배열/when.join 유지)"
-event: "join"
-condition: "joined(penguin) AND 기존 join_penguin due"
+event: "after_C1_P02_L15_victory"
+condition: "P02 L15 승리 AND joined(penguin); 기존 runtime join_penguin와 한 번만 표시"
 requiredJoins: ["penguin"]
 requiredSeen: []
-cycleLStars: "L14 클리어 또는 기존 소유 복구; 소유 판정과 표시 분리"
+cycleLStars: "C1-P02 L15 승리; 별 무관, 기존 보유 권리 보존"
 location: "기지 통신실, 기존 합류 회상"
 cast: ["penguin"]
 purpose: "진짜 사람이 왔어요"
@@ -96,7 +96,7 @@ lines: [{"who":"narr","text":"기지 통신실. 꺼진 줄 알았던 무전기�
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 19
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"
-variants: "나비 선합류/동시/후합류 모두 동일. 기존 Lv1·1성 지급, 편성은 사용자 선택. 스킵/재생 시 소유 변경 없음. 발견 미열람도 성립."
+variants: "runtime join_penguin와 동일 합류 사건의 단일 확장 원본. 나비는 L10 선합류; 실제 재회 시 SCENARIO의 짧은 연결만 사용. 구 저장/미보유 대체 가능. Lv1·1성 지급 및 편성 선택, 스킵/회상 시 소유 변경 없음."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.join_penguin","mates.js joinByProgress","roster.js MATES","TIMELINE.md"]
 originalLine: "기지 통신실. 꺼진 줄 알았던 무전기에 불이 들어온다. / 수신, 수신! 진짜 사람 목소리다… 아, 울면 안 되는데. 오버!"
@@ -106,7 +106,7 @@ originalLine: "기지 통신실. 꺼진 줄 알았던 무전기에 불이 들어
 
 ```yaml
 sceneID: "br_penguin_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P02","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L15 이후 안전 귀환","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 정착 큐 후보; 현행 없음"
@@ -114,7 +114,7 @@ event: "settle"
 condition: "joined(penguin) AND 현장 가능 AND NOT alarm AND seen(join_penguin) AND 실제 마을 귀환"
 requiredJoins: ["penguin"]
 requiredSeen: ["join_penguin"]
-cycleLStars: "기존 L14 클리어(maxL>14) 소유 기준; 현재 L 강제 없음"
+cycleLStars: "P02 L15 지급 이후 안전 귀환; 기존 소유/현장 가드 유지"
 location: "광장 board 또는 talk2; 실제 도착 가능한 안전한 지상 자리"
 cast: ["penguin"]
 purpose: "벌써 아는 사람이 많아요"
@@ -873,7 +873,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_pair_nabi_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"B","anchor":"both_eligible_present","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"C1-P02_2026-12-10_detail_review","band":"B","anchor":"C1-P02 L15 이후 두 인물 정착","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 생활 공동 장면; PLAZA_LINES.penguin[2] 연계 후보"
@@ -881,7 +881,7 @@ event: "pair_nabi_01"
 condition: "joined(penguin) AND 현장 가능 AND NOT alarm AND joined(nabi) AND 둘 다 현장 가능 AND 안전 공동 station 예약·도착 가능"
 requiredJoins: ["penguin","nabi"]
 requiredSeen: []
-cycleLStars: "기존 L14 클리어(maxL>14) 소유 기준; 현재 L 강제 없음"
+cycleLStars: "P02 L15 이후 두 인물 실제 정착·소유·공동 현장; 기존 가드 유지"
 location: "광장 talk2 또는 안전한 지상 좌석 후보"
 cast: ["penguin","nabi"]
 purpose: "사람들과 가까워지는 방법을 나비의 성격에 맞게 선택"
@@ -899,7 +899,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_pair_nabi_02"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","After first quiet encounter or equivalent established context; no forced actual-read if self-contained."]}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"C1-P02_2026-12-10_detail_review","band":"W","anchor":"C1-P02 L15 이후 충분한 생활 진척; EP 세부 HOLD","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","After first quiet encounter or equivalent established context; no forced actual-read if self-contained.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 생활 공동 장면; 담요/광장 소재, 현행 PAIR_LINES 추가 아님"
@@ -907,7 +907,7 @@ event: "pair_nabi_02"
 condition: "joined(penguin) AND 현장 가능 AND NOT alarm AND joined(nabi) AND 둘 다 현장 가능 AND 안전 공동 station 예약·도착 가능"
 requiredJoins: ["penguin","nabi"]
 requiredSeen: []
-cycleLStars: "기존 L14 클리어(maxL>14) 소유 기준; 현재 L 강제 없음"
+cycleLStars: "01 이후 충분한 생활 진척 후보; 실제 공동 현장/기존 조건 유지, 정확한 빈도 EP HOLD"
 location: "광장 board 또는 talk2; 실제 도착 가능한 안전한 지상 자리"
 cast: ["nabi","penguin"]
 purpose: "나비의 자발적 관심을 희귀한 관계 보상으로 표현; 귀찮음/잠 개그 반복 금지"
@@ -1005,7 +1005,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_progress_01"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_2","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"H"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1109,7 +1109,7 @@ canonRefs: ["story.js SCENES.dawn1_5","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_05"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending1","phaseFloorCandidate":"C1-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-END ending1 / 실제 호출 radio 개방","phaseFloorCandidate":"C1-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P02 L20 무전탑 외형 설치만으로 이 대사 개방 금지. C1 엔딩 호출/지원1 유지."],"flowCandidate":"H"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "SCENES.ending1 방울 기존 원문 유지"
