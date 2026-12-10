@@ -6,14 +6,14 @@
 
 핵심은 ‘뭉치면 강해진다’. 인간의 부정적 감정과 기억이 물리적 현실을 뒤틀고, 사람들은 과거의 이름을 잃어 자신을 나타내는 캐릭터로 살아간다. 서로를 부르고 함께 생활하는 것이 관계와 현실의 회복이다. 침식의 해방은 사망의 취소가 아니며 본편 이후에도 세계 곳곳에 침식이 남는다. [침식](world-rules/erosion.md)·[언명과 진명](world-rules/reality-anchor.md)·[미러월드](world-rules/mirror-world.md).
 
-초기 AI 생성 설정은 자동 승계하지 않는다. 최근 사용자 직접 결정 → 승인된 캐릭터 리워크와 상세 장면 → 후기 세계관 연구 및 구조 승인 → 실제 제품·아트의 보존 계약 순으로 판단한다. 초기 법칙은 후기 설정에서 실제 역할이 확인되는 경우만 채택한다. 설정의 의미·선택 이유·캐릭터 연결을 요약 과정에서 삭제하지 않는다. 기존 그래픽, 적 이름, 실행 ID는 독립적인 제품 계약이며 세계 법칙을 확정하는 증거가 아니다.
+초기 AI 생성 설정은 자동 승계하지 않는다. 동일한 설정 항목에 관한 최근 사용자 직접 결정이 이전 결정을 대체한다. 승인된 캐릭터 리워크·상세 장면과 후기 세계관 연구는 각각 해당 소유 범위에서 유지하며, 날짜만으로 다른 영역의 승인 내용을 덮어쓰지 않는다. 기존 제품·아트의 보존 계약은 별도의 이행 제약이지 서사 사실의 승인 근거가 아니다. 초기 법칙은 후기 설정에서 실제 역할이 확인되는 경우만 채택한다. 설정의 의미·선택 이유·캐릭터 연결을 요약 과정에서 삭제하지 않는다. 기존 그래픽, 적 이름, 실행 ID는 독립적인 제품 계약이며 세계 법칙을 확정하는 증거가 아니다.
 
 ## 소유권
 - 사고와 회사 책임: [accident](world-rules/accident.md)
 - 침식: [erosion](world-rules/erosion.md), 미러·경계: [mirror-world](world-rules/mirror-world.md), 퍼레이드의 목소리: [last-parade](world-rules/last-parade.md), 현실의 닻: [reality-anchor](world-rules/reality-anchor.md), 추모비와 기록: [records](world-rules/records.md)
 - 실제 시간: [TIMELINE](TIMELINE.md)
 - 개별 인물: [cast](cast/), [key-characters](key-characters/), [bosses](bosses/)
-- 인물 관계는 당사자 원본의 확정 관계만 사용한다. 사건과 공개 순서는 [SCENARIO](../../lore/SCENARIO.md) 소유다.
+- 인물 관계는 해당 사건·관계의 소유 원본에 근거한다. 사건과 공개 순서는 [SCENARIO](../../lore/SCENARIO.md) 소유다. 각 영역의 편집 권한과 충돌 처리 방식은 [콘텐츠 SSOT](BR4-CONTENT-SOURCE-OF-TRUTH.md)에 둔다.
 
 ## 공통 제약
 - 주제는 인간찬가: 두려움과 절망 속에서도 관계와 행동으로 서로를 지키고 삶을 회복한다. 피해자에게 책임을 전가하지 않는다.

@@ -2,7 +2,7 @@
 
 **현재 실행 계약:** [콘텐츠 총괄 운영](base-remaster/BR4-CONTENT-DIRECTORS.md). 서사와 아트의 필수 콘텐츠 완결 및 사용자 BR-C 승인 뒤 제품 구현. 기존 BR5/6/7 및 기술 기준은 이행 참고 자료다.
 
-**서사·해금 정본:** [서사 진입점](base-remaster/BR4-NARRATIVE-INDEX.md), [총괄 운영·해금](base-remaster/BR4-SCENARIO-PLAN.md). 11인 원고와 P01~04 승인 완료, 다음 P05. 기술 계약의 기존 레벨/소유/씬 ID는 실제 제품 비교 자료이지 신규 세계관·캠페인 배치가 아니다.
+**서사·해금 정본:** [서사 진입점](base-remaster/BR4-NARRATIVE-INDEX.md), [총괄 집필·납품 운영](base-remaster/BR4-SCENARIO-PLAN.md), [성장·해금 정책](base-remaster/BR4-CONTENT-PROGRESSION.md). 11인 원고와 P01~04 상세 원고를 인수했으며 월드별 승인 수준과 다음 집필은 서사 진입점과 SCENARIO를 따른다. 기술 계약의 기존 레벨/소유/씬 ID는 실제 제품 비교 자료이지 신규 세계관·캠페인 배치가 아니다.
 
 
 
