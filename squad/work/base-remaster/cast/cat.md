@@ -1,5 +1,7 @@
 # BR4 쪽지(cat) — 독립 시나리오 원고 (사용자 승인 리워크)
 
+**P03 승인 생애주기:** 반년 전 대확산 이후 본사 피난민들과 공동생활하며 배급/명부/대피 계획 관리(7년 고립·몽유 반복 아님). L5 구조·NPC 정착, L6~9 수송 계획, L10 전투 소유, L15 행정부 결성. 기존 인연·캠프 전투 소유 유지. 전역 L23은 레거시. 실제 조건 구현 HOLD.
+
 기준 main `16c2888f3e127d54855474d12fb6a5109745b715` (#163 출시 종결 포함, #161·#162 머지 확인). 서사 조사 기준 `fcd80044`. 사용자 2026-12-09 승인: 완벽주의 전술 참모, 놀이도 일처럼 열심히 하는 진지한 코미디, 회의체 자체를 기획하는 부조리, 살짝 허당, 인연4 배경 자체 설명. 함정 해체 및 시설 강화는 별도 엔진 변경 요청으로 분리. BR3 당시 한 파일 원고; 구현 HOLD.
 
 - 2026-12-10 사용자 승인 리워크: 인연1 유지, 2 업무·칭찬 수첩, 3 과거와 회의의 즐거움, 4 소풍·종이비행기 병합, 5 공동 기획자·축제·수첩 회수 및 개인적 친밀감. 55개 기존 ID와 점수·단계 유지. 미채택 속성은 별도 `context/cat-development-notes.md` 참조. 현행 제품/공통 정본/전투·저장·경제·버전 불변.
@@ -34,28 +36,28 @@
 ## C. 장면 원고
 기존 표시 계약 유지. 모든 신규 컷/소품/장면별 조건은 구현 후보; 미지원 시 기존 원문 또는 compactFallback. 지휘관은 새 대사 없음. 인연은 우정·신뢰. sceneID는 제안 ID이며 기존 저장 ID를 새로 매핑하지 않음.
 
-### br_cat_discover — 발견 — 아직 마감 전입니다
+### br_cat_discover — 발견 — 방문 목적이 어떻게 되십니까?
 
 ```yaml
 sceneID: "br_cat_discover"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03 L5 발견·승리 뒤 NPC 이주","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "cat"
 status: "proposed"
-runtimeMapping: "신규 L23 card 전 후보; 미노출 시 join_cat에 발견 지문 통합"
+runtimeMapping: "L5 출격 전 발견 및 승리 후 이주; 구현 HOLD, 지급 읽기 독립"
 event: "discover"
-condition: "cycle=1 AND L=23 AND NOT joined(cat) AND 실제 출격 전"
+condition: "cycle=1 AND P03 L5 발견/승리 앵커 AND 미정착(cat); 기존 보유 유지"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "1회차 L23 출격 전; 발견 컷 미구현"
-location: "무너진 도시 본사 사무실"
-cast: ["narr","cat"]
-purpose: "발견 — 아직 마감 전입니다"
-conflictActionDecision: ["반복 업무","폐허 확인","현실을 인식하고 자리에서 일어남"]
-lines: [{"who":"narr","text":"무너진 본사 사무실. 책상 위에 날짜가 지난 서류가 쌓여 있다."},{"who":"cat","text":"안녕하십니까. 방문 목적이 어떻게 되십니까?"},{"who":"narr","text":"지휘관이 밖의 무너진 건물을 가리킨다. 쪽지가 서류와 창밖을 번갈아 본다."},{"who":"cat","text":"……잠시만요. 제가 여기서 뭘 하고 있었죠?"},{"who":"narr","text":"쪽지가 책상에서 일어나 문 쪽으로 향한다."}]
+cycleLStars: "C1-P03 L5; NPC 정착은 전투 소유와 독립"
+location: "본사 피난처와 대피 통로"
+cast: ["narr","cat","mungchi"]
+purpose: "발견 — 방문 목적이 어떻게 되십니까?"
+conflictActionDecision: ["피난민 공동생활·대피 계획","원복으로 막힌 통로","화력으로 길 확보, 사람 먼저 이주"]
+lines: [{"who":"narr","text":"본사 건물. 당직표와 식량 배급표 아래 피난민들이 모여 있다."},{"who":"cat","text":"안녕하십니까! 방문 목적이 어떻게 되십니까?"},{"who":"mungchi","text":"사람도 구하고, 집 지을 물건도 찾으러 왔어!"},{"who":"cat","text":"잘됐습니다! 현재 상황을 설명드리겠습니다."},{"who":"narr","text":"쪽지가 두꺼운 서류철을 꺼낸다."},{"who":"mungchi","text":"……그거 다 읽어야 돼?"},{"who":"cat","text":"몇 번이나 통로를 만들었는데 밤이 지나면 벽이 다시 생깁니다. 이쪽이 가장 짧은 경로인데…."},{"who":"mungchi","text":"그럼 부수고 가면 되잖아!"},{"who":"cat","text":"그게 그렇게 간단한 문제가…."},{"who":"narr","text":"전투 승리 뒤, 집중 사격으로 무너진 벽 너머 길이 열린다."},{"who":"cat","text":"……되네요? 여러분! 대피 계획대로 움직여 주세요! 짐은 꼭 필요한 것만 챙기시고요!"},{"who":"narr","text":"쪽지와 지휘관이 트럭에 오르는 주민 수를 확인한다."},{"who":"cat","text":"아직 창고에 남은 물자가 많습니다. 전부 가져가려면 몇 번은 더 와야겠어요."},{"who":"mungchi","text":"그럼 또 오면 되지! 일단 사람부터 태우자!"},{"who":"narr","text":"쪽지가 본사 건물을 마지막으로 바라본다."},{"who":"cat","text":"아, 회사가 없구나. 와."},{"who":"narr","text":"쪽지가 지도와 물자 목록을 챙겨 트럭에 오른다."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
-estimatedReadingSeconds: 17
+estimatedReadingSeconds: 45
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
-variants: "발견 전 컷이 불가능하거나 이미 소유한 저장은 join_cat 지문으로만 회상; 출격 지연/별도 전투 없음."
+variants: "발견 전/승리 후 두 구간 연출 가능. 스킵해도 구조·NPC 정착. 기존 소유 유지; 강제 재열람 없음."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
@@ -64,50 +66,50 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "join_cat"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03 L10 출격 준비·승리 뒤 전투 지급","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
 owner: "cat"
 status: "proposed"
-runtimeMapping: "SCENES.join_cat 기존 when.join 유지"
+runtimeMapping: "SCENES.join_cat ID 유지; L10 승리 뒤 지급/큐. 전투 전 지문 분리 후보"
 event: "join_cat"
-condition: "기존 joinByProgress로 소유; 결과 뒤 dueScenes; maxL>23"
+condition: "C1-P03 L10 승리 정산으로 전투 소유; 기존 보유 유지; 읽기 독립"
 requiredJoins: ["cat"]
 requiredSeen: []
-cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
-location: "본사 사무실"
-cast: ["narr","cat"]
+cycleLStars: "C1-P03 L10; 별 조건 없음"
+location: "마을 트럭 앞 및 도시 수송 완료"
+cast: ["narr","cat","mungchi"]
 purpose: "합류 — 제가 하고 싶은 일"
-conflictActionDecision: ["업무 반복에서 현실로","부대의 행동을 확인","자발적으로 합류"]
-lines: [{"who":"narr","text":"본사 사무실. 먼지 쌓인 책상 사이에서 누가 서류를 정리하고 있다."},{"who":"cat","text":"안녕하세요. 오늘이 며칠인지… 마감이… 아, 회사가 없구나. 와."},{"who":"narr","text":"쪽지가 서류철을 닫고 돌아가는 숫자부대를 바라본다."},{"who":"cat","text":"저도 같이 가겠습니다. 사람들이 힘을 합쳐서 일을 해내는 건 제가 잘해요."},{"who":"cat","text":"이번에는 제가 하고 싶은 일을 찾아보고 싶습니다."}]
+conflictActionDecision: ["원복으로 지도 수정","현장 동행 결심","물자 회수 완료·자발적 전투 합류"]
+lines: [{"who":"narr","text":"출격 준비 중인 부대 앞에 쪽지가 두꺼운 서류철을 들고 나타난다."},{"who":"cat","text":"오늘은 저도 함께 가겠습니다!"},{"who":"mungchi","text":"어? 오늘은 마을에 안 있어도 돼?"},{"who":"cat","text":"어제도 지도를 세 번이나 수정했거든요. 제가 직접 가서 길을 안내하는 게 빠르겠습니다."},{"who":"cat","text":"오늘 가져올 물자와 이동 경로도 정리해 뒀습니다. 가면서 설명드릴게요."},{"who":"mungchi","text":"몇 장인데?"},{"who":"cat","text":"열두 장밖에 안 됩니다!"},{"who":"mungchi","text":"……출발할 때까지 다 읽을 수 있을까?"},{"who":"narr","text":"승리 후, 자재를 트럭에 싣고 쪽지가 목록 마지막 칸을 체크한다."},{"who":"cat","text":"완료입니다! 사람들이 힘을 합쳐 일을 해내는 건 정말 즐겁네요."},{"who":"mungchi","text":"앞으로도 같이 출격하자! 너 있으면 편하잖아!"},{"who":"cat","text":"좋습니다! 저도 이제 제가 하고 싶은 일을 찾은 것 같아요."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
-estimatedReadingSeconds: 19
+estimatedReadingSeconds: 35
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
-variants: "시설·동료·현장 조건 불충족 시 생략 또는 기존 중립 원문. 늦은 해금 시 현재형 또는 명시적 회상. 신규 저장/점수 없음."
+variants: "전투 전 안내/승리 후 합류 분리 후보. 기존 소유 유지. L5 대표 대사 중복 금지."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "안녕하세요. 오늘이 며칠인지… 마감이… 아, 회사가 없구나. 와."
-compactFallback: "아, 회사가 없구나. 와. 저도 같이 가겠습니다. 제가 잘하는 일이 있어요."
+compactFallback: "제가 직접 가서 길을 안내하겠습니다! …완료입니다! 저도 이제 제가 하고 싶은 일을 찾은 것 같아요."
 ```
 
 ### br_cat_settle — 정착 — 회의는 짧게
 
 ```yaml
 sceneID: "br_cat_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03 L5 귀환 뒤","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T","firstOfferCandidate":"P03 L5~9"}
 owner: "cat"
 status: "proposed"
-runtimeMapping: "신규 획득 후 정착 큐 후보"
+runtimeMapping: "NPC 정착 뒤 생활 큐 후보, 전투 소유 독립"
 event: "settle"
-condition: "joined(cat) AND 현장 가능 AND NOT alarm AND join_cat seen"
-requiredJoins: ["cat"]
-requiredSeen: ["join_cat"]
-cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
+condition: "settled(cat) AND 현장 가능 AND NOT alarm"
+requiredJoins: []
+requiredSeen: []
+cycleLStars: "P03 L5 귀환 이후; 전투 소유 불필요"
 location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["narr","cat"]
 purpose: "정착 — 회의는 짧게"
 conflictActionDecision: ["생활 불편 관찰","즉시 개선","회의를 할 기회가 사라져 아쉬움"]
-lines: [{"who":"narr","text":"쪽지가 마을 게시판 앞에서 주민들이 서로 다른 시간에 식사를 찾는 모습을 본다."},{"who":"cat","text":"식사 시간을 한눈에 볼 수 있게 해 둘게요."},{"who":"narr","text":"종이 한 장을 붙인다. 보기 쉽게 시간과 장소를 나눈다."},{"who":"cat","text":"자, 이제 마을 운영을 같이 맡을 분들을 모아 봐야겠어요."},{"who":"narr","text":"지휘관이 이미 완성된 게시물을 가리킨다."},{"who":"cat","text":"…아, 게시물은 이미 완성이군요. 첫 회의 안건 하나가 줄었습니다."}]
+lines: [{"who":"narr","text":"쪽지가 마을 게시판 앞에서 주민들이 서로 다른 시간에 식사를 찾는 모습을 본다."},{"who":"cat","text":"식사 시간을 한눈에 볼 수 있게 해 둘게요."},{"who":"narr","text":"시간과 장소를 나누어 적은 종이를 붙인다."},{"who":"cat","text":"자, 이제 식사 시간 때문에 불편했던 분들을 모아 의견을…."},{"who":"narr","text":"지휘관이 게시물을 가리킨다. 주민들이 그것을 보고 식당으로 향한다."},{"who":"cat","text":"…아, 해결됐군요."},{"who":"narr","text":"쪽지가 아쉬운 표정으로 종이를 접는다."},{"who":"cat","text":"첫 회의 안건 하나가 줄었습니다."}]
 cue: "일 잘하는 모습 먼저; 마지막 작은 아쉬움. 게시물은 지문용."
-estimatedReadingSeconds: 18
+estimatedReadingSeconds: 22
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
 variants: "시설·동료·현장 조건 불충족 시 생략 또는 기존 중립 원문. 늦은 해금 시 현재형 또는 명시적 회상. 신규 저장/점수 없음."
 crossReview: ["총괄","엔진","UX"]
@@ -345,7 +347,7 @@ big: 0
 
 ```yaml
 sceneID: "br_cat_daily_01"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03","firstOfferCandidate":"P03 L10~14"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "광장 기존 PLAZA_LINES.cat[0] 교정"
@@ -372,7 +374,7 @@ originalLine: "광장 게시판 글씨가 삐뚤어서 다시 붙였습니다. �
 
 ```yaml
 sceneID: "br_cat_daily_02"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03","firstOfferCandidate":"P03 L15~19"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.cat[1] 교정"
@@ -453,7 +455,7 @@ originalLine: "온천에서 30분이나 아무것도 안 했어요. 기록입니
 
 ```yaml
 sceneID: "br_cat_daily_05"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03","firstOfferCandidate":"P03 L10~14"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "townworld.MATES.cat.lines 교정"
@@ -480,7 +482,7 @@ originalLine: "이름이 빠졌으면 꼭 말해 줘요."
 
 ```yaml
 sceneID: "br_cat_daily_06"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03","firstOfferCandidate":"P03 L10~14"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "townworld.MATES.cat.lines 보존"
@@ -507,7 +509,7 @@ originalLine: "구조 기록을 정리하고 있어요."
 
 ```yaml
 sceneID: "br_cat_daily_07"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03","firstOfferCandidate":"P03 L10~14"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -767,7 +769,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_17"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"C1-P03 L15 행정부 결성 이후","firstOfferCandidate":"P03 L15 이후"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -898,7 +900,7 @@ originalLine: "쪽지 양반, 오늘 일정표에 노래 한 소절 넣어 두�
 
 ```yaml
 sceneID: "br_cat_progress_01"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_3","phaseFloorCandidate":"C1-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C1-P03 L20 dawn1_3 이후","phaseFloorCandidate":"C1-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R","firstOfferCandidate":"P03 L20 이후"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -911,7 +913,7 @@ location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]
 purpose: "와장창의 새벽"
 conflictActionDecision: ["장면의 실제 조건 확인","와장창의 새벽에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
-lines: [{"who":"cat","text":"무너진 도시에서 원래대로 돌아갈 수 없다는 걸 봤습니다. 여기서는 더 나은 방법을 찾을게요."}]
+lines: [{"who":"narr","text":"쪽지가 마을 배치도를 펼친다. 주민들의 의견으로 수정 표시가 가득하다."},{"who":"cat","text":"처음 계획했던 것과 많이 달라졌네요."},{"who":"narr","text":"쪽지가 광장의 집들과 주민들을 바라본다."},{"who":"cat","text":"그래도 지금 모습이 훨씬 좋습니다."},{"who":"narr","text":"쪽지가 배치도의 날짜를 고쳐 적는다."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
