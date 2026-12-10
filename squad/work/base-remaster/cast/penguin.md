@@ -1061,7 +1061,7 @@ canonRefs: ["story.js SCENES.dawn1_3","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_03"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1074,7 +1074,7 @@ location: "광장 board 또는 talk2; 실제 도착 가능한 안전한 지상 �
 cast: ["penguin"]
 purpose: "실제 메인 사건의 구체적 반응; 필수 진실은 메인 소유"
 conflictActionDecision: ["해당 실제 조건 또는 생활 상황 확인","방울이 반응","다음 행동 또는 관계의 의미 표현"]
-lines: [{"who":"penguin","text":"이름을 불러 드리는 게 이렇게 중요한 줄 몰랐어요. 마을에 가면 인사부터 해야겠어요."}]
+lines: [{"who":"penguin","text":"오늘은 주민들 이름을 하나씩 불러 봤어요. 전부 대답해 주시더라고요! 헤헤."}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 6
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"

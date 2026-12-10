@@ -662,7 +662,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_13"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"mungchi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"p04_scene_craft_user_direction","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"mungchi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated.","P04 story anchor/craft; original runtime guard retained until migration."]}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -675,7 +675,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "식사"
 conflictActionDecision: ["일상의 작은 상황","자연스러운 반응","가벼운 대화 또는 배려"]
-lines: [{"who":"mungchi","text":"아, 배부르다. 이제 아무것도 하기 싫어. …대장이 이러면 안 되는데!"}]
+lines: [{"who":"mungchi","text":"아, 배부르다. 잠깐만 누워야지. …대장 휴식 훈련이라고 해 둘까?"}]
 cue: "식사 권하는 손짓"
 estimatedReadingSeconds: 4
 skipReplay: "현행 tapPlaza 하루 1회; 대사 확장으로 점수·방문자 수 변경 금지"
@@ -1026,7 +1026,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_3","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_05"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -1039,7 +1039,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "추모비 이후 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"추모비에 이름이 적혀 있더라. 가족들은 얼마나 오래 기다렸을까."}]
+lines: [{"who":"mungchi","text":"경위서에는 아무도 없었다는데, 비석에는 그렇게 많은 이름이 있더라. …이상하잖아."}]
 cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"

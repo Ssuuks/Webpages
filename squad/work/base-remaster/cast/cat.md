@@ -928,7 +928,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_02"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"I"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -941,7 +941,7 @@ location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]
 purpose: "이름이 남은 숲"
 conflictActionDecision: ["장면의 실제 조건 확인","이름이 남은 숲에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
-lines: [{"who":"cat","text":"이름을 잊어버리지 않도록 서로 확인해요. 빈칸은 함부로 채우지 않겠습니다."}]
+lines: [{"who":"cat","text":"명부에 빈칸이 생겼습니다. …빈칸이라고 해서 아무도 없는 건 아니니까요. 발견 장소부터 남기겠습니다."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"

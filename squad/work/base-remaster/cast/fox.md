@@ -721,7 +721,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_15"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"fox","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"p04_scene_craft_user_direction","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"fox","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated.","P04 story anchor/craft; original runtime guard retained until migration."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -734,7 +734,7 @@ location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "짧은 생활 반응 — 성격·일상/친근함"
 conflictActionDecision: ["해당 일상 상황","모루의 한 줄 반응","추가 시스템 없음"]
-lines: [{"who":"fox","text":"아, 이 의자 좋네. 딱 내 크기예요."}]
+lines: [{"who":"fox","text":"아, 이 의자 좋네. 팔걸이까지 딱 내 어깨에 맞아요. 뭉치 씨, 이건 제가 찜했어요!"}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
 estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
@@ -1035,7 +1035,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_3","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_05"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -1048,7 +1048,7 @@ location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "이름과 추모비의 구체 결과에 반응"
 conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
-lines: [{"who":"fox","text":"이름이 적혀 있으면 누가 기다리는지도 알 수 있겠죠. 지워지지 않게 해요."}]
+lines: [{"who":"fox","text":"비석 닦을 천이요? 가게에 깨끗한 거 많아요. 다음에 갈 때 챙겨 줄게요."}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
 estimatedReadingSeconds: 5
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"

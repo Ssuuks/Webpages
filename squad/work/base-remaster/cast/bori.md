@@ -582,7 +582,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_09"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"p04_scene_craft_user_direction","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated.","P04 story anchor/craft; original runtime guard retained until migration."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -595,7 +595,7 @@ location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "그림"
 conflictActionDecision: ["해당 일상 상황","보리의 한 줄 반응","생활/연구 개성 표현"]
-lines: [{"who":"bori","text":"좀비 그림 잘 그리게 됐어요. 그려 달라는 분은 아무도 없지만요."}]
+lines: [{"who":"bori","text":"좀비 그림은 정말 잘 그리게 됐어요. 왜 아무도 초상화를 부탁하지 않으실까요?"}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
@@ -920,7 +920,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_3"]
 
 ```yaml
 sceneID: "br_bori_progress_04"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p04_scene_craft_user_direction","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","P04 story anchor/craft; original runtime guard retained until migration."],"flowCandidate":"R"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -933,7 +933,7 @@ location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "뽀글이 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"저런 버섯도 있었네요. 신기하긴 한데, 아무거나 드시면 안 돼요!"}]
+lines: [{"who":"bori","text":"집은 그대로인데 기억이…… 이상하죠. 기록은 남겨 둘게요. 다시 찾을 수 있게요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 5
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
