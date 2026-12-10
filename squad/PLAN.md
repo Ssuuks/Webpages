@@ -2,6 +2,8 @@
 
 **BR4 현재 상태:** 11인 캐릭터 연구·상세 원고 완료(606 ID/55 인연). C1-P01~04 상세 원고 인수. 월드별 분량·승인 수준 및 다음 집필은 [정본 진입점](work/base-remaster/BR4-NARRATIVE-INDEX.md)과 [SCENARIO](lore/SCENARIO.md)를 따른다. C1/C2 전체 분량 미정. 실제 해금은 승인 월드 원고, 세계관·캐릭터·공개는 [서사 정본 진입점](work/base-remaster/BR4-NARRATIVE-INDEX.md), 성장 계약은 [성장·해금 정책](work/base-remaster/BR4-CONTENT-PROGRESSION.md). 아래 과거 제품·작업 이력은 현행 구현 검증용이며 신규 집필 기준이 아니다.
 
+**BR-C 개발 인계 설계:** [개발 인계 및 실행 계획](work/base-remaster/BR-C-DELIVERY-PLAN.md)에서 목표 요구사항·현행 GAP·구현방안으로 진입한다. 문서 전용 선행 설계이며 S-DONE/A-DONE 및 사용자 구현 승인 게이트는 유지한다.
+
 **콘텐츠 우선 운영:** [콘텐츠 총괄 운영](work/base-remaster/BR4-CONTENT-DIRECTORS.md), [아트 운영](work/base-remaster/ART-PIPELINE.md). 사용자 방향 승인→상세 원고→독립 PR→사용자 머지→총괄 인수. 캐릭터 원문과 메인 원고는 단일 소유자, 색인은 자동 생성. 콘텐츠 S-DONE/A-DONE과 BR-C 승인 전 신규 제품 구현 금지. 기존 제품 권리/보상/저장·결정론 유지.
 
 기존 `STORY.md`(시스템 · 수치 · 저장)는 제품 이행 참고이며, 새로운 BR4 콘텐츠는 위 서사 정본 진입점의 소유 원본과 승인 성장 계약을 기준으로 제품화한다. 이 문서는 **남은 일을 누가, 어떤 차례로, 어느 파일에서 하고, 어떻게 시험하며, 언제 끝났다고 보는지**를 정한다.
