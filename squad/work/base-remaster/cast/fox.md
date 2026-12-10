@@ -1,5 +1,7 @@
 # BR3 모루(fox) 독립 시나리오 원고
 
+- 2026-12-10 C1-P01 사용자 승인: 15레벨(5×3), 프롤로그 L1 전, 뭉치 L1/모루 L5/보리 L10 발견, L15 우락이 격파 뒤 마을·영구 성장·정착. 첫 방어 P02 이후. 기존 레벨 표기는 제품/이력이며 이 배치가 우선. 모든 마을 기반 장면은 공통 town_open(P01 정착 완료) 이후; 인연 5개 원문/조건/순번/보상 불변. 신규 플레이 기준, 기존 권리 회수 금지.
+
 - 기준 main: 36f1856256ac870f1f2333cd7e195fbd8edd12ca (#149·#150·#152 머지 확인, 제품 v2.100.1).
 - 사용자 2026-12-09 방향 승인(#153) 및 2026-12-10 리워크 승인 반영. 기존 52개 ID 유지; 인연3~5 및 관련 문장만 개정. 제품 코드, 정본, 저장, 보상·성·별·인연·경제·전투·버전 변경 없음.
 - 출처: AGENTS, BASE-REMASTER, CANON/TIMELINE/RELATIONSHIPS/WRITING-GUIDE, context/fox, 승인 cast/mungchi; CHARACTERS §5.2/§8, SCENARIO §3, WORLD R2/R10, STORY; story.js, roster.js, core.js, mates.js, store.js, bond.js, chronicle.js, storyview.js, main.js, townworld.js.
@@ -26,9 +28,9 @@
 
 ## B. 계약 및 편집 기준
 
-- L3 클리어(maxL>3) → joinByProgress Lv1/1성 지급, join_fox when.join 기존 결과 뒤 큐. 발견/정착/획득 확인은 연출 후보, 소유를 지연하거나 보상을 다시 지급하지 않는다. 첫 L1 즉시 출격 및 다른 SCENES 순서 불변.
+- BR4 L5 휴게소 발견→같은 전투 승리 뒤 join_fox/Lv1·1성 지급→L15 정착. 기존 L3 지급은 제품 이력. 획득 확인·정착 열람은 소유와 독립. 첫 L1 전 프롤로그.
 - 인연 [0,10,30,60,100], BOND_LINES.fox 기존 5개에는 need/mate 없음; 마지막 경기 공개는 캠프3만 유지. 인연3 소원 내기는 인연5에서 회수하되 별도 소원 상태·보상·열람 조건 추가 없음. join seen을 새 단계 게이트로 추가하지 않는다(기존 알림이 먼저 나오는 상황은 compact로 안전 처리). 1~2 확장/compact/원문 중 단일 표시, 개정 3~5는 확장/compact 중 단일 표시(구 originalLine은 이력 전용); s는 공개 단계, p 점수, q 모닥불 인덱스, t 광장 날짜. 새 보상·스킵/읽기 의무 없음.
-- 모닥불 기존 q 순서/질문/답 선택 텍스트/ big=0 및 점수 5/3 유지. maxL>10 또는 1회차 완료, 5회 출격 주기. 광장 maxL>2 또는 1회차 완료, 기존 방문·탭 1일 1회 보상. 기존 PAIR_LINES 첫 매치·양쪽 덱 및 s>=3; 신규 생활 교류는 별도 후보.
+- 모닥불 기존 q 순서/질문/답 선택 텍스트/ big=0 및 점수 5/3 유지. maxL>10 또는 1회차 완료, 5회 출격 주기. 광장은 P01 정착 완료 이후, 기존 방문·탭 1일 1회 보상. 기존 PAIR_LINES 첫 매치·양쪽 덱 및 s>=3; 신규 생활 교류는 별도 후보.
 - 모든 신규 다인 생활 장면은 상대 소유 및 실제 현장 가능(파견 등 부재 시 생략), 안전 station, 비경보. 기존 결과 대사는 기존 실제 참여 조건. 보리/나비 교차 검수는 아직 미승인. 영차 owner에 교차 요청만.
 - ending2 이후 신규 공개 시 회상형 또는 현재 상태 대체 사용; 과거 재생은 당시 장면으로 읽기 전용. 두 엔딩/41명 배웅/불꽃 선택 로직 보존. 실명·하루·사고 진실 선공개 없음.
 - 지문은 신규 소품 존재를 확정하는 런타임 사실이 아니라 연출 후보. 아래 YAML 각 블록은 집필 manifest용, 제품 JSON 아님. estimatedReadingSeconds는 예상치이며 자동 진행 시간 아님.
@@ -39,21 +41,21 @@
 
 ```yaml
 sceneID: "br_fox_discover"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 L5 pre","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"M"}
 owner: "fox"
 status: "proposed"
-runtimeMapping: "신규 L3 카드 전 컷인 요청"
-event: "before_existing_L3_sortie"
-condition: "1회차 L3 최초 카드 진입 AND maxL=3 AND NOT joined(fox); 기존 전투 즉시 진행 가능"
+runtimeMapping: "L5 최초 카드 전 발견 컷; 구현 후속"
+event: "before_C1_P01_L5_sortie"
+condition: "C1-P01 L5 최초 카드 진입; 아직 미발견; 기존 전투 즉시 진행 가능"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "1회차 L3 클리어 전"
+cycleLStars: "C1-P01 L5 클리어 전"
 location: "모래 고개 무너진 휴게소 문 밖"
 cast: ["fox","cmd"]
 purpose: "닫힌 문 너머에서도 침착하게 상황을 살피는 모루 발견"
 conflictActionDecision: ["문이 막힘","밖의 위험을 먼저 확인하도록 요청","안에서 기다림"]
 lines: [{"who":"narr","text":"무너진 휴게소의 닫힌 문 안쪽에서 두드리는 소리가 들린다."},{"who":"fox","text":"거기 사람 있어요? 여기 문이 안 열려요."},{"who":"fox","text":"안에서 밀어 봤는데 꼼짝도 안 하네요."},{"who":"narr","text":"모루가 문에서 한 걸음 물러난다."},{"who":"fox","text":"밖에 위험한 게 있으면 먼저 처리해요. 나는 여기서 기다릴게요."}]
-cue: "닫힌 문·목소리; 기존 L3 전투로 바로 전환"
+cue: "닫힌 문·목소리; L5 전투로 바로 전환"
 estimatedReadingSeconds: 13
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
 variants: "발견 누락/복구/이미 보유 시 생략; join_fox 자체 완결. 별도 전투·구조 목표·시간 제한·보상 없음. 카드 전 컷인 미구현이면 합류 장면만."
@@ -65,15 +67,15 @@ canonRefs: ["story.js SCENES.join_fox 152~155","BASE-REMASTER.md §2","chronicle
 
 ```yaml
 sceneID: "join_fox"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 L5 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"I"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "기존 SCENES.join_fox when.join fox 유지; 기존 결과 뒤 큐"
-event: "after_existing_join"
-condition: "joined(fox) AND NOT seen(join_fox) AND 기존 after 큐"
+event: "after_C1_P01_L5_victory"
+condition: "P01 L5 승리 AND joined(fox) AND NOT seen(join_fox); 발견 열람 비필수"
 requiredJoins: ["fox"]
 requiredSeen: []
-cycleLStars: "기존 maxL>3; 별·회차 무관"
+cycleLStars: "C1-P01 L5 승리 뒤; 별 무관"
 location: "무너진 휴게소"
 cast: ["fox","cmd"]
 purpose: "구조 뒤 환대와 자발적 동행"
@@ -82,7 +84,7 @@ lines: [{"who":"narr","text":"무너진 휴게소의 문이 열린다. 솥에서
 cue: "기존 정산 뒤 문 열림 지문; 획득 카드는 별도 실제 소유 Lv1/1성·공격/원투/카운터/크리티컬"
 estimatedReadingSeconds: 22
 skipReplay: "기존 scene seen 시작 시 기록/스킵/지난 이야기 유지; 지급은 joinByProgress, 카드 확인 별도; 대장 교체 명시 선택만"
-variants: "발견을 건너뛰어도 첫 두 줄로 상황 완결. 늦은 재생은 당시 회상. 구형 보유자는 신규 지급/강제 카드 없음. 후속 경보 동시 발생 시 기존 SCENES 큐 순서 유지."
+variants: "발견을 건너뛰어도 첫 두 줄로 상황 완결. 늦은 재생은 당시 회상. 구형 보유자는 신규 지급/강제 카드 없음. 모루 및 주민 동행, 마을 정착은 L15 이후."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 152~155","roster.js MATES/matesEarned","mates.js joinByProgress","chronicle.js dueScenes","main.js 3603"]
 originalLine: "무너진 휴게소. 솥에서 국밥 냄새가 난다. / …문 열어 줘서 고마워요. 배고프죠? 일단 먹고 얘기해요."
@@ -92,16 +94,16 @@ originalLine: "무너진 휴게소. 솥에서 국밥 냄새가 난다. / …문 
 
 ```yaml
 sceneID: "br_fox_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"T"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 정착 큐 요청; 현재 없음"
-event: "first_town_return_after_join"
-condition: "joined(fox) AND seen(join_fox) AND town_open AND 신규 정착 큐 eligible AND 현장 가능·비경보"
+event: "first_safe_town_after_P01_completion"
+condition: "joined(fox) AND town_open AND P01 정착 완료 AND 실제 현장 가능·비경보; 선택 표시"
 requiredJoins: ["fox"]
 requiredSeen: ["join_fox"]
-cycleLStars: "기존 maxL>3; 별·회차 무관"
-location: "광장 또는 열린 숙소 벤치 곁"
+cycleLStars: "C1-P01 L15 승리 및 마을 개방 이후; 별 무관"
+location: "국밥집 또는 열린 숙소 벤치 곁"
 cast: ["fox","cmd"]
 purpose: "의자 하나 더 — 자신의 생활 자리도 갖는 사람"
 conflictActionDecision: ["흔들리는 의자","고쳐서 지휘관에게 앉아 보게 함","자신의 자리도 마련하기로 함"]
@@ -927,15 +929,15 @@ canonRefs: ["RELATIONSHIPS.md fox/nabi","roster.js HEROES.fox/nabi","townworld.j
 
 ```yaml
 sceneID: "br_fox_progress_01"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"raid_form","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
+placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"raid_form","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"T"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
 event: "progress_reaction"
-condition: "joined(fox) AND seen(raid_form) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
+condition: "town_open AND joined(fox) AND seen(raid_form) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
 requiredJoins: ["fox"]
 requiredSeen: ["raid_form"]
-cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
+cycleLStars: "C1-P02 이후 첫 방어 실제 결성 뒤; 정확한 앵커 HOLD"
 location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "첫 수비대의 구체 결과에 반응"
@@ -953,15 +955,15 @@ canonRefs: ["TIMELINE.md","story.js SCENES.raid_form","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_02"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"R"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
 event: "progress_reaction"
-condition: "joined(fox) AND seen(dawn1_1) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
+condition: "town_open AND joined(fox) AND seen(dawn1_1) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
 requiredJoins: ["fox"]
 requiredSeen: ["dawn1_1"]
-cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
+cycleLStars: "C1-P01 L15 정착 뒤; 실제 사건 공개 기준"
 location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "우락이 무너짐의 구체 결과에 반응"
