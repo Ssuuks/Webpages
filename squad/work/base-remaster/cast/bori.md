@@ -1,5 +1,7 @@
 # BR4 보리(bori) 독립 시나리오 원고 — 사용자 승인 리디자인
 
+- 2026-12-10 C1-P01 사용자 승인: 15레벨(5×3), 프롤로그 L1 전, 뭉치 L1/모루 L5/보리 L10 발견, L15 우락이 격파 뒤 마을·영구 성장·정착. 첫 방어 P02 이후. 기존 레벨 표기는 제품/이력이며 이 배치가 우선. 모든 마을 기반 장면은 공통 town_open(P01 정착 완료) 이후; 인연 5개 원문/조건/순번/보상 불변. 신규 플레이 기준, 기존 권리 회수 금지.
+
 - 2026-12-10 사용자 결정: 25세, 7년 전 18세 학생, 3년 전 22세 간호대학생/보건소 실습, 현재 간호사. 손 그림자·손 근육 관찰 소재 폐기. 인연 1~5 재집필. 기존 BR3 #155 56개 ID와 제품 키트 보존.
 - 최신 BR4-WORLD-PLAN / BR4-CONTENT-PROGRESSION 우선. 1회차 인간 정체·미러월드 확증 금지. C2-P01 최초 인간 회복. 신규 세계관·엔진·전투·수치 변경 없음.
 - 원본 외형 직접 확인: assets/town/portraits.webp, art-src/town/cast.webp 및 roster.js. 실제 제품 코드는 현행 계약으로만 기록. 공통 정본/manifest/타 캐릭터 파일은 총괄 소유.
@@ -34,7 +36,7 @@
 
 ### 공통 표시 및 공개 계약
 
-현행 제품 L8 클리어 소유는 이력이다. BR4 발견(C1-P01 L8 전후 후보)→NPC 정착/의료 서비스→누적 별 전투 소유(35 후보, 미확정)→편성 분리. 필수 메인·서비스 및 일반 생활은 전투 소유·별·인연과 독립; 실제 현장·정착 가드. 개인 인연·모닥불은 실제 전투 소유 이후 유지(보리의 잠정 편집 결정, 총괄 확인). 신규 조건명 discovered/settled/actuallyRead는 기획 의사 표기, 실제 API 아님.
+현행 제품 L8 클리어 소유는 이력이다. BR4 L10 발견/NPC 동행 및 의무병→L15 이후 정착/의료 서비스→누적 별 전투 소유(35 기존 후보 재산정 HOLD)→편성 분리. 필수 메인·서비스 및 일반 생활은 전투 소유·별·인연과 독립; 실제 현장·정착 가드. 개인 인연·모닥불은 실제 전투 소유 이후 유지(보리의 잠정 편집 결정, 총괄 확인). 신규 조건명 discovered/settled/actuallyRead는 기획 의사 표기, 실제 API 아님.
 
 인연 p=[0,10,30,60,100], s/q/t, 보상/저장 유지. 첫 환자 내용은 인연2로 이동; C1-P01 완료(dawn1_1) 공개 가드를 2부터 적용하는 편집 제안. 기존 4/5 가드 유지, 3은 순서 일관성을 위해 같은 가드 후보. 이미 s가 높은 구 저장에서도 민감한 인연2 노출은 실제 공개 전 차단, s/p 회수 금지. 점수 축적과 선택적 실제 열람은 별도. 모닥불 질문/선택지/5·3점/big 그대로. 일반 광장 대사는 현행 인연별 변화 없음; 향후 공통 시스템으로만 연동. 짝 s≥3, WIN s≥4, SHOUT s≥5 및 실제 참여 유지. 원문/확장/compact 중 활성화된 한 형태만 표시. 기존 원문은 비교 이력이며 폐기된 내용 재노출 금지. 회상·다시보기 읽기 전용; 메인 진행에 개인 이벤트 열람·편성 강제 금지.
 
@@ -46,15 +48,15 @@ C1-P06 승리 파티로 완전히 종료. 구조 무전/재방문/통로/미러�
 
 ```yaml
 sceneID: "br_bori_discover"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 L10 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"M"}
 owner: "bori"
 status: "proposed"
-runtimeMapping: "신규 L8 전후 발견 컷인 후보; 전투 소유와 독립"
-event: "c1_p01_discovery"
-condition: "C1-P01 보건소 발견 앵커 AND NOT discovered(bori); 정확한 레벨 후보 L8"
+runtimeMapping: "L10 결과 뒤 발견 컷; 전투 소유 독립"
+event: "after_C1_P01_L10_victory"
+condition: "C1-P01 L10 승리 AND NOT discovered(bori); NPC 동행/의무병 진행은 장면 읽기와 독립"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "C1-P01 L8 전후 후보; 별 불필요"
+cycleLStars: "C1-P01 L10 승리 뒤; 별 불필요"
 location: "고개 보건소 앞"
 cast: ["bori","cmd"]
 purpose: "의료인과 엉뚱한 취향의 첫인상"
@@ -63,7 +65,7 @@ lines: [{"who":"narr","text":"고개 보건소 앞. 보리가 보건소 앞에 �
 cue: "구급 가방과 전문적 표정에서 반색으로; 실제 전투에 없는 구조 인원 추가 금지"
 estimatedReadingSeconds: 25
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "기존 전투 흐름을 가로막지 않음. 발견 누락 시 중립 지문으로 보완. 몬스터의 인간 정체나 회복 가능성 확증 금지."
+variants: "스킵/구형 저장에서 발견 상태와 장면 열람 독립. 의료 인력 동행과 의무병 획득/판 내 성장; 마을 의료 서비스는 L15 정착 후. 인간 정체나 회복 가능성 확증 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.join_bori","WORLD R7/R8","BASE-REMASTER §2"]
 ```
@@ -72,15 +74,15 @@ canonRefs: ["story.js SCENES.join_bori","WORLD R7/R8","BASE-REMASTER §2"]
 
 ```yaml
 sceneID: "join_bori"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / accumulated stars","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","정착 후 전투 소유 분리 승인; 실제 별 수 HOLD."],"flowCandidate":"T"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "SCENES.join_bori ID 보존; BR4 실제 소유 후 after 큐 후보"
 event: "after_existing_join"
-condition: "discovered(bori) AND settled(bori) AND joined(bori) AND NOT seen(join_bori); 지급은 별 조건 확정 후 별도"
+condition: "discovered(bori) AND settled(bori) AND town_open AND joined(bori) AND NOT seen(join_bori); 지급은 누적 별 조건 확정 후"
 requiredJoins: ["bori"]
 requiredSeen: []
-cycleLStars: "누적 별 35 후보, 확정 아님; 의료 서비스는 독립"
+cycleLStars: "P01 정착 이후 누적 별 조건; 기존 35 후보 재산정 HOLD; 의료 서비스 독립"
 location: "마을 보건소"
 cast: ["bori","cmd"]
 purpose: "자발적 전투 합류"
@@ -99,15 +101,15 @@ originalLine: "고개 보건소. 잠든 사람들 사이에서 누군가 고개�
 
 ```yaml
 sceneID: "br_bori_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"I"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "정착 큐 후보; 의료 서비스와 전투 소유 분리"
-event: "first_town_return_after_discovery"
-condition: "discovered(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND town_open AND 정착 큐 eligible"
+event: "first_safe_town_after_P01_completion"
+condition: "discovered(bori) AND settled(bori) AND town_open AND P01 정착 완료 AND 실제 현장 가능·비경보; 선택 표시"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "C1-P01 발견 후 정착; 별 불필요"
+cycleLStars: "C1-P01 L15 승리 및 마을 개방 이후; 별 불필요"
 location: "임시 보건소 또는 광장"
 cast: ["bori","cmd"]
 purpose: "생활 역할과 취향"
@@ -838,15 +840,15 @@ canonRefs: ["RELATIONSHIPS.md 짤랑–보리","CHARACTERS.md §5.2 짤랑","tow
 
 ```yaml
 sceneID: "br_bori_progress_01"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
+placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"I"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
 event: "town_progress_line"
-condition: "settled(bori) AND 실제 현장 가능·비경보 AND seen(dawn1_1) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
+condition: "town_open AND settled(bori) AND 실제 현장 가능·비경보 AND seen(dawn1_1) AND 최신 공개 사건 우선 AND NOT seen(ending2)"
 requiredJoins: []
 requiredSeen: ["dawn1_1"]
-cycleLStars: "최신 BR4 해당 사건 실제 공개 이후; 레벨만으로 우회 금지"
+cycleLStars: "C1-P01 L15 정착 후 실제 공개 기준"
 location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "우락이 이후"
@@ -855,7 +857,7 @@ lines: [{"who":"bori","text":"금관이 깨지자 그렇게 사라지다니…�
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
 estimatedReadingSeconds: 7
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
-variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
+variants: "최신 반응 우선. 사건 전·경보·현장 불가 시 생략. 직접 미목격 시 보고를 듣고 기록한다는 지문으로 처리. C1 인간 정체/미러 확증 금지. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_1"]
 ```
