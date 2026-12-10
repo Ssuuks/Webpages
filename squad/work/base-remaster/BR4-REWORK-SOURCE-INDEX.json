@@ -7263,7 +7263,7 @@
       "id": "join_nabi",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 61,
       "sourceEnd": 87,
       "currentMetadataLines": [
@@ -7299,7 +7299,7 @@
       "id": "br_nabi_settle",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 88,
       "sourceEnd": 113,
       "currentMetadataLines": [
@@ -7337,7 +7337,7 @@
       "id": "br_nabi_bond_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 114,
       "sourceEnd": 141,
       "currentMetadataLines": [
@@ -7366,7 +7366,7 @@
       "id": "br_nabi_bond_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 142,
       "sourceEnd": 169,
       "currentMetadataLines": [
@@ -7395,7 +7395,7 @@
       "id": "br_nabi_bond_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 170,
       "sourceEnd": 197,
       "currentMetadataLines": [
@@ -7424,7 +7424,7 @@
       "id": "br_nabi_bond_04",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 198,
       "sourceEnd": 225,
       "currentMetadataLines": [
@@ -7453,7 +7453,7 @@
       "id": "br_nabi_bond_05",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 226,
       "sourceEnd": 253,
       "currentMetadataLines": [
@@ -7482,7 +7482,7 @@
       "id": "br_nabi_camp_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 254,
       "sourceEnd": 281,
       "currentMetadataLines": [
@@ -7514,7 +7514,7 @@
       "id": "br_nabi_camp_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 282,
       "sourceEnd": 309,
       "currentMetadataLines": [
@@ -7546,7 +7546,7 @@
       "id": "br_nabi_camp_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 310,
       "sourceEnd": 337,
       "currentMetadataLines": [
@@ -7578,7 +7578,7 @@
       "id": "br_nabi_daily_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 338,
       "sourceEnd": 363,
       "currentMetadataLines": [
@@ -7612,7 +7612,7 @@
       "id": "br_nabi_daily_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 364,
       "sourceEnd": 389,
       "currentMetadataLines": [
@@ -7646,7 +7646,7 @@
       "id": "br_nabi_daily_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 390,
       "sourceEnd": 415,
       "currentMetadataLines": [
@@ -7677,7 +7677,7 @@
       "id": "br_nabi_daily_04",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 416,
       "sourceEnd": 441,
       "currentMetadataLines": [
@@ -7711,7 +7711,7 @@
       "id": "br_nabi_daily_05",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 442,
       "sourceEnd": 467,
       "currentMetadataLines": [
@@ -7742,7 +7742,7 @@
       "id": "br_nabi_daily_06",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 468,
       "sourceEnd": 493,
       "currentMetadataLines": [
@@ -7779,7 +7779,7 @@
       "id": "br_nabi_daily_07",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 494,
       "sourceEnd": 519,
       "currentMetadataLines": [
@@ -7813,7 +7813,7 @@
       "id": "br_nabi_daily_08",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 520,
       "sourceEnd": 545,
       "currentMetadataLines": [
@@ -7847,7 +7847,7 @@
       "id": "br_nabi_daily_09",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 546,
       "sourceEnd": 571,
       "currentMetadataLines": [
@@ -7881,7 +7881,7 @@
       "id": "br_nabi_daily_10",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 572,
       "sourceEnd": 597,
       "currentMetadataLines": [
@@ -7918,7 +7918,7 @@
       "id": "br_nabi_daily_11",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 598,
       "sourceEnd": 623,
       "currentMetadataLines": [
@@ -7954,7 +7954,7 @@
       "id": "br_nabi_daily_12",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 624,
       "sourceEnd": 649,
       "currentMetadataLines": [
@@ -7985,7 +7985,7 @@
       "id": "br_nabi_daily_13",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 650,
       "sourceEnd": 675,
       "currentMetadataLines": [
@@ -8016,7 +8016,7 @@
       "id": "br_nabi_daily_14",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 676,
       "sourceEnd": 701,
       "currentMetadataLines": [
@@ -8048,7 +8048,7 @@
       "id": "br_nabi_daily_15",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 702,
       "sourceEnd": 727,
       "currentMetadataLines": [
@@ -8082,7 +8082,7 @@
       "id": "br_nabi_daily_16",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 728,
       "sourceEnd": 753,
       "currentMetadataLines": [
@@ -8116,7 +8116,7 @@
       "id": "br_nabi_daily_17",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 754,
       "sourceEnd": 779,
       "currentMetadataLines": [
@@ -8153,7 +8153,7 @@
       "id": "br_nabi_daily_18",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 780,
       "sourceEnd": 805,
       "currentMetadataLines": [
@@ -8184,7 +8184,7 @@
       "id": "br_nabi_daily_19",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 806,
       "sourceEnd": 831,
       "currentMetadataLines": [
@@ -8220,7 +8220,7 @@
       "id": "br_nabi_daily_20",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 832,
       "sourceEnd": 857,
       "currentMetadataLines": [
@@ -8257,7 +8257,7 @@
       "id": "br_nabi_pair_sprite_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 858,
       "sourceEnd": 883,
       "currentMetadataLines": [
@@ -8295,12 +8295,12 @@
       "id": "br_nabi_progress_first_residual",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 884,
       "sourceEnd": 909,
       "currentMetadataLines": [
         "status: \"proposed\"",
-        "runtimeMapping: \"1회차 잔재/몽유병자 구분 공개 뒤; 선택 반응 후보, 메인 원문 보존\"",
+        "runtimeMapping: \"기억이 남은 존재임을 실제 확인한 승인 장면 뒤; 선택 반응 후보, 메인 원문 보존\"",
         "event: \"progress_reaction\"",
         "condition: \"joined(nabi) AND 잔재를 실제 확인한 장면\"",
         "requiredJoins: [\"nabi\"]",
@@ -8308,7 +8308,7 @@
         "purpose: \"진행 상태에 맞는 나비의 선택\"",
         "cue: \"기본 표정; 중요한 때 눈 뜨기 후보\"",
         "skipReplay: \"스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음\"",
-        "variants: \"잔재로 확인된 대상에만; 변이체 전반을 단정하지 않음; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략.\""
+        "variants: \"기억의 흔적으로 확인된 대상에만; 다른 존재의 생사·정체를 단정하지 않음; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략.\""
       ],
       "placement": {
         "state": "draft",
@@ -8329,7 +8329,7 @@
       "id": "br_nabi_progress_c1_snow",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 910,
       "sourceEnd": 935,
       "currentMetadataLines": [
@@ -8369,7 +8369,7 @@
       "id": "br_nabi_progress_c1_end",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 936,
       "sourceEnd": 961,
       "currentMetadataLines": [
@@ -8404,7 +8404,7 @@
       "id": "br_nabi_progress_c2_20",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 962,
       "sourceEnd": 987,
       "currentMetadataLines": [
@@ -8436,7 +8436,7 @@
       "id": "br_nabi_progress_c2_30",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 988,
       "sourceEnd": 1013,
       "currentMetadataLines": [
@@ -8471,7 +8471,7 @@
       "id": "br_nabi_progress_c2_30_choice",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1014,
       "sourceEnd": 1039,
       "currentMetadataLines": [
@@ -8503,7 +8503,7 @@
       "id": "br_nabi_progress_c2_40",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1040,
       "sourceEnd": 1065,
       "currentMetadataLines": [
@@ -8538,7 +8538,7 @@
       "id": "br_nabi_progress_c2_50",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1066,
       "sourceEnd": 1091,
       "currentMetadataLines": [
@@ -8573,7 +8573,7 @@
       "id": "br_nabi_progress_c2_end",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1092,
       "sourceEnd": 1117,
       "currentMetadataLines": [
@@ -8608,7 +8608,7 @@
       "id": "br_nabi_progress_patrol",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1118,
       "sourceEnd": 1143,
       "currentMetadataLines": [
@@ -8643,7 +8643,7 @@
       "id": "br_nabi_combat_call",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1144,
       "sourceEnd": 1169,
       "currentMetadataLines": [
@@ -8672,7 +8672,7 @@
       "id": "br_nabi_combat_star5",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1170,
       "sourceEnd": 1195,
       "currentMetadataLines": [
@@ -8704,7 +8704,7 @@
       "id": "br_nabi_combat_sortie_lead",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1196,
       "sourceEnd": 1221,
       "currentMetadataLines": [
@@ -8733,7 +8733,7 @@
       "id": "br_nabi_combat_sortie_support",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1222,
       "sourceEnd": 1247,
       "currentMetadataLines": [
@@ -8762,7 +8762,7 @@
       "id": "br_nabi_combat_sniper",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1248,
       "sourceEnd": 1273,
       "currentMetadataLines": [
@@ -8791,7 +8791,7 @@
       "id": "br_nabi_combat_skill",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1274,
       "sourceEnd": 1299,
       "currentMetadataLines": [
@@ -8820,7 +8820,7 @@
       "id": "br_nabi_combat_win",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1300,
       "sourceEnd": 1325,
       "currentMetadataLines": [
@@ -8849,7 +8849,7 @@
       "id": "br_nabi_combat_shout",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1326,
       "sourceEnd": 1351,
       "currentMetadataLines": [
@@ -8878,7 +8878,7 @@
       "id": "br_nabi_fire",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
+      "sourceBlob": "2f1cdf5e5b731f5e7a7aa0fba89aa41d07fd9712",
       "sourceLine": 1352,
       "sourceEnd": 1378,
       "currentMetadataLines": [

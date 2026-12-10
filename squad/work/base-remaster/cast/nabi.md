@@ -888,7 +888,7 @@ sceneID: "br_nabi_progress_first_residual"
 placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"first_residual_actual","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "nabi"
 status: "proposed"
-runtimeMapping: "1회차 잔재/몽유병자 구분 공개 뒤; 선택 반응 후보, 메인 원문 보존"
+runtimeMapping: "기억이 남은 존재임을 실제 확인한 승인 장면 뒤; 선택 반응 후보, 메인 원문 보존"
 event: "progress_reaction"
 condition: "joined(nabi) AND 잔재를 실제 확인한 장면"
 requiredJoins: ["nabi"]
@@ -902,7 +902,7 @@ lines: [{"who":"nabi","text":"저건 사람이 아니야. 기억이야."}]
 cue: "기본 표정; 중요한 때 눈 뜨기 후보"
 estimatedReadingSeconds: 3
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
-variants: "잔재로 확인된 대상에만; 변이체 전반을 단정하지 않음; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
+variants: "기억의 흔적으로 확인된 대상에만; 다른 존재의 생사·정체를 단정하지 않음; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략."
 crossReview: ["총괄","엔진"]
 canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 ```
@@ -1383,5 +1383,5 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 - **공개/선행:** br_nabi_bond_04/05, camp_03은 deulkkak 이후; 05 자체는 과거 스포일러 없으나 기존 단계 계약을 유지. progress_c2_20/30/40/50는 각 메인 사실을 앞서지 않음. seen 시작과 완독 차이, 공개 큐 및 late unlock 회상 처리 BR4 HOLD. 기존 s 유지하고 p 누적, 기존 답 보상/다음 단계 소비 변화 없음. ending2 대사는 총괄 검토 후보만, 기존 엔딩 수정 없음.
 - **구현 HOLD:** 인연1의 침묵 말풍선·기존 단계 알림 1회 대체, 인연2 공동 벤치, 3·5 방문/따라가기, 나비 표정, 소품, 실제 현장/파견/경보 guard. 구현이 없으면 compact만 선택. 실제 사용자가 여러 번 침묵하거나 따라다니면 추가 인연점을 얻는 새 시스템은 만들지 않는다. 고정 장소/나비 동시 출격/전투 캔버스 신규 글/재화·스킬 변경 없음.
 - **선별:** daily_02/03은 같은 날 연속 표시 금지; daily_05/17 소품 컷 미지원 시 HOLD; daily_19는 방울 pair02와 의미 중복 가능하므로 우선순위 낮음. progress_c2_30/choice와 bond4/camp3는 같은 공개 직후 중복 표시 금지. 메인 scene 중 대사가 이미 있으면 별도 후보 표시 생략. 모루/방울 조용한 자리 교류 선별은 총괄에게 요청. 이슬 교차 승인 미확보.
-- **테스트 요청:** 누적 별30 다양한 레벨/동시 합류/늦은 복구, 390×844 확장/compact/스킵/리플레이, 복수 단계 같은 정산, 경보·모달·리로드·오프라인, p/s/q/t/저장/보상 불변, 2/20 잡음 대 2/30 해독, 2/40 정체, 2/50 인과, 엔딩 이후 첫 열람과 순찰. 명중/보스/지원/방어는 기존 제품 계약 검증만. 이번 PR은 문서 검수로 제품 실행 테스트 하지 않음.
+- **테스트 요청:** 누적 별30 다양한 레벨/동시 합류/늦은 복구, 390×844 확장/compact/스킵/리플레이, 복수 단계 같은 정산, 경보·모달·리로드·오프라인, p/s/q/t/저장/보상 불변, 기존 공개 ID의 대체 앵커 이행, 2/40 정체, 2/50 인과, 엔딩 이후 첫 열람과 순찰. 명중/보스/지원/방어는 기존 제품 계약 검증만. 이번 PR은 문서 검수로 제품 실행 테스트 하지 않음.
 - **납품:** 50개 신규/매핑 YAML 블록, 공동 5개 교차 검수 표. 수량 때문에 추가 사건을 만들지 않음. 기존 문서와 코드/버전 미수정. 외부 인기 순위는 최신 재확인 근거 부족으로 정량 단정 제외. 사용자가 승인한 대표 인연/합류의 구현 여부는 BR4/5/8/10에서 별도 승인.

@@ -382,3 +382,9 @@
 | `squad/work/base-remaster/world-rules/mirror-world.md` | modified |
 | `squad/work/base-remaster/world-rules/reality-anchor.md` | modified |
 | `squad/work/base-remaster/world-rules/records.md` | modified |
+
+
+## 후기 세계관 재구축 후속 (사용자 재지시 2026-12-10)
+- 기존 압축본은 설정의 발전 의미를 충분히 보존하지 못했음. 후기 사용자 결정 및 승인 원문을 재인수하여 13개 핵심 정본과 9개 참고/시나리오 문서를 수정. 별도 의사결정 복원 근거 [BR4-LATE-DECISION-RECOVERY](BR4-LATE-DECISION-RECOVERY.md).
+- 나비의 과거 군 사고 직접 연계 및 초기 단계 분류를 제거; 기존 가드·원고·인연 및 실제 저장은 보존. 11 cast 전체의 606 unique ID 및 가드 필드가 직전 index와 동일함을 실제 소스 스캔으로 확인. 자동 색인 생성 알고리즘을 동일하게 적용했으나 Node CLI/CI는 미실행.
+- #227은 여전히 draft/HOLD. 남은 전수 참조·앵커·아트 및 실제 실행 검증, #226 인계 이관, 기존 저장/구 가드 이행은 완료 선언 금지. 기존 시스템 사양과 원문은 보존하고 후기 서사와 구분. 촌장 정확한 나이·후반 대사, 우락이 인형의 상세 장면, 지휘관 3년 경험은 미확정.
