@@ -2,7 +2,7 @@
 
 **#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 32/당시 29세. 당시 기획팀 대리, 상부 지시에 허위 경위서 타이핑, 실종 정황은 알았으나 사고 전체·결재권 없음. 이후 2년 반 본사 근무, 폐쇄 행정 업무 후보. 대침식 뒤 본사 피난민 배급·명부·대피. 업무/회의를 좋아하는 성격 및 공동 기획자 인연 유지; 죄책감 과잉 금지. [공통 연표](../TIMELINE.md) / [행적 매트릭스](../BR4-THREE-YEAR-MATRIX.md) 우선. 아래 상충하는 구 연령·연표는 이력. 인연 구조/ID/보상 불변.
 
-**P03 승인 생애주기:** 반년 전 대확산 이후 본사 피난민들과 공동생활하며 배급/명부/대피 계획 관리(7년 고립·몽유 반복 아님). L5 구조·NPC 정착, L6~9 수송 계획, L10 전투 소유, L15 행정부 결성. 기존 인연·캠프 전투 소유 유지. 전역 L23은 레거시. 실제 조건 구현 HOLD.
+**P03 승인 생애주기:** 반년 전 대확산 이후 본사 피난민들과 공동생활하며 배급/명부/대피 계획 관리. L5 구조·NPC 정착, L6~9 수송 계획, L10 전투 소유, L15 행정부 결성. 기존 인연·캠프 전투 소유 유지. 전역 L23은 레거시. 실제 조건 구현 HOLD.
 
 기준 main `16c2888f3e127d54855474d12fb6a5109745b715` (#163 출시 종결 포함, #161·#162 머지 확인). 서사 조사 기준 `fcd80044`. 사용자 2026-12-09 승인: 완벽주의 전술 참모, 놀이도 일처럼 열심히 하는 진지한 코미디, 회의체 자체를 기획하는 부조리, 살짝 허당, 인연4 배경 자체 설명. 함정 해체 및 시설 강화는 별도 엔진 변경 요청으로 분리. BR3 당시 한 파일 원고; 구현 HOLD.
 
@@ -1002,7 +1002,7 @@ crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
-### br_cat_progress_05 — 불꽃 녹음
+### br_cat_progress_05 — 사고 단서
 
 ```yaml
 sceneID: "br_cat_progress_05"
@@ -1017,9 +1017,9 @@ requiredSeen: ["tape1"]
 cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
 location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]
-purpose: "불꽃 녹음"
-conflictActionDecision: ["장면의 실제 조건 확인","불꽃 녹음에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
-lines: [{"who":"cat","text":"녹음에 잡음이 많네요. 지금은 들리는 것만 적어 두겠습니다."}]
+purpose: "사고 단서"
+conflictActionDecision: ["장면의 실제 조건 확인","사고 단서에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"아직 모르는 게 많네요. 확인된 것만 적어 두겠습니다."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -1080,7 +1080,7 @@ crossReview: ["총괄","엔진","UX"]
 canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
-### br_cat_progress_08 — 발전소 녹음
+### br_cat_progress_08 — 발전소 기록
 
 ```yaml
 sceneID: "br_cat_progress_08"
@@ -1095,8 +1095,8 @@ requiredSeen: ["tape5"]
 cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
 location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]
-purpose: "발전소 녹음"
-conflictActionDecision: ["장면의 실제 조건 확인","발전소 녹음에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
+purpose: "발전소 기록"
+conflictActionDecision: ["장면의 실제 조건 확인","발전소 기록에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
 lines: [{"who":"cat","text":"발전소 점검이 축제 뒤로 미뤄졌다는 기록이 나왔습니다. 이제 확인된 사실부터 남기죠."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 6

@@ -7263,7 +7263,7 @@
       "id": "join_nabi",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 61,
       "sourceEnd": 87,
       "currentMetadataLines": [
@@ -7299,7 +7299,7 @@
       "id": "br_nabi_settle",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 88,
       "sourceEnd": 113,
       "currentMetadataLines": [
@@ -7337,7 +7337,7 @@
       "id": "br_nabi_bond_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 114,
       "sourceEnd": 141,
       "currentMetadataLines": [
@@ -7366,7 +7366,7 @@
       "id": "br_nabi_bond_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 142,
       "sourceEnd": 169,
       "currentMetadataLines": [
@@ -7395,7 +7395,7 @@
       "id": "br_nabi_bond_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 170,
       "sourceEnd": 197,
       "currentMetadataLines": [
@@ -7424,7 +7424,7 @@
       "id": "br_nabi_bond_04",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 198,
       "sourceEnd": 225,
       "currentMetadataLines": [
@@ -7437,7 +7437,7 @@
         "purpose: \"대답 없는 점호\"",
         "cue: \"손가락 점호; 호출에 시선으로 응답\"",
         "skipReplay: \"스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음\"",
-        "variants: \"deulkkak 해독 이후만. 2회차 엔딩 후에는 '그때 기지에서 매일 점호했어. 지금은 부르면 돌아봐 주네.' 회상 대체; 정체/사고 전모 언급 없음.\""
+        "variants: \"deulkkak 공개 완료 이후만. 2회차 엔딩 후에는 '그때 기지에서 매일 점호했어. 지금은 부르면 돌아봐 주네.' 회상 대체; 정체/사고 전모 언급 없음.\""
       ],
       "placement": {
         "state": "reference_only",
@@ -7453,7 +7453,7 @@
       "id": "br_nabi_bond_05",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 226,
       "sourceEnd": 253,
       "currentMetadataLines": [
@@ -7482,7 +7482,7 @@
       "id": "br_nabi_camp_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 254,
       "sourceEnd": 281,
       "currentMetadataLines": [
@@ -7514,7 +7514,7 @@
       "id": "br_nabi_camp_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 282,
       "sourceEnd": 309,
       "currentMetadataLines": [
@@ -7546,7 +7546,7 @@
       "id": "br_nabi_camp_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 310,
       "sourceEnd": 337,
       "currentMetadataLines": [
@@ -7578,7 +7578,7 @@
       "id": "br_nabi_daily_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 338,
       "sourceEnd": 363,
       "currentMetadataLines": [
@@ -7612,7 +7612,7 @@
       "id": "br_nabi_daily_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 364,
       "sourceEnd": 389,
       "currentMetadataLines": [
@@ -7646,7 +7646,7 @@
       "id": "br_nabi_daily_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 390,
       "sourceEnd": 415,
       "currentMetadataLines": [
@@ -7677,7 +7677,7 @@
       "id": "br_nabi_daily_04",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 416,
       "sourceEnd": 441,
       "currentMetadataLines": [
@@ -7711,7 +7711,7 @@
       "id": "br_nabi_daily_05",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 442,
       "sourceEnd": 467,
       "currentMetadataLines": [
@@ -7742,7 +7742,7 @@
       "id": "br_nabi_daily_06",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 468,
       "sourceEnd": 493,
       "currentMetadataLines": [
@@ -7779,7 +7779,7 @@
       "id": "br_nabi_daily_07",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 494,
       "sourceEnd": 519,
       "currentMetadataLines": [
@@ -7813,7 +7813,7 @@
       "id": "br_nabi_daily_08",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 520,
       "sourceEnd": 545,
       "currentMetadataLines": [
@@ -7847,7 +7847,7 @@
       "id": "br_nabi_daily_09",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 546,
       "sourceEnd": 571,
       "currentMetadataLines": [
@@ -7881,7 +7881,7 @@
       "id": "br_nabi_daily_10",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 572,
       "sourceEnd": 597,
       "currentMetadataLines": [
@@ -7918,7 +7918,7 @@
       "id": "br_nabi_daily_11",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 598,
       "sourceEnd": 623,
       "currentMetadataLines": [
@@ -7954,7 +7954,7 @@
       "id": "br_nabi_daily_12",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 624,
       "sourceEnd": 649,
       "currentMetadataLines": [
@@ -7985,7 +7985,7 @@
       "id": "br_nabi_daily_13",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 650,
       "sourceEnd": 675,
       "currentMetadataLines": [
@@ -8016,7 +8016,7 @@
       "id": "br_nabi_daily_14",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 676,
       "sourceEnd": 701,
       "currentMetadataLines": [
@@ -8048,7 +8048,7 @@
       "id": "br_nabi_daily_15",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 702,
       "sourceEnd": 727,
       "currentMetadataLines": [
@@ -8082,7 +8082,7 @@
       "id": "br_nabi_daily_16",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 728,
       "sourceEnd": 753,
       "currentMetadataLines": [
@@ -8116,7 +8116,7 @@
       "id": "br_nabi_daily_17",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 754,
       "sourceEnd": 779,
       "currentMetadataLines": [
@@ -8153,7 +8153,7 @@
       "id": "br_nabi_daily_18",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 780,
       "sourceEnd": 805,
       "currentMetadataLines": [
@@ -8184,7 +8184,7 @@
       "id": "br_nabi_daily_19",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 806,
       "sourceEnd": 831,
       "currentMetadataLines": [
@@ -8220,7 +8220,7 @@
       "id": "br_nabi_daily_20",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 832,
       "sourceEnd": 857,
       "currentMetadataLines": [
@@ -8257,7 +8257,7 @@
       "id": "br_nabi_pair_sprite_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 858,
       "sourceEnd": 883,
       "currentMetadataLines": [
@@ -8295,7 +8295,7 @@
       "id": "br_nabi_progress_first_residual",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 884,
       "sourceEnd": 909,
       "currentMetadataLines": [
@@ -8329,7 +8329,7 @@
       "id": "br_nabi_progress_c1_snow",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 910,
       "sourceEnd": 935,
       "currentMetadataLines": [
@@ -8369,7 +8369,7 @@
       "id": "br_nabi_progress_c1_end",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 936,
       "sourceEnd": 961,
       "currentMetadataLines": [
@@ -8404,7 +8404,7 @@
       "id": "br_nabi_progress_c2_20",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 962,
       "sourceEnd": 987,
       "currentMetadataLines": [
@@ -8417,7 +8417,7 @@
         "purpose: \"진행 상태에 맞는 나비의 선택\"",
         "cue: \"기본 표정; 중요한 때 눈 뜨기 후보\"",
         "skipReplay: \"스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음\"",
-        "variants: \"이 문장만; 녹음 내용/대기 명령 추가 금지; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략.\""
+        "variants: \"이 문장만; 미공개 기지 과거 추가 금지; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략.\""
       ],
       "placement": {
         "state": "draft",
@@ -8436,12 +8436,12 @@
       "id": "br_nabi_progress_c2_30",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 988,
       "sourceEnd": 1013,
       "currentMetadataLines": [
         "status: \"proposed\"",
-        "runtimeMapping: \"deulkkak 해독 이후; 선택 반응 후보, 메인 원문 보존\"",
+        "runtimeMapping: \"deulkkak 공개 이후; 선택 반응 후보, 메인 원문 보존\"",
         "event: \"progress_reaction\"",
         "condition: \"joined(nabi) AND seen(deulkkak) AND reveal 완료 후 큐\"",
         "requiredJoins: [\"nabi\"]",
@@ -8449,7 +8449,7 @@
         "purpose: \"진행 상태에 맞는 나비의 선택\"",
         "cue: \"기본 표정; 중요한 때 눈 뜨기 후보\"",
         "skipReplay: \"스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음\"",
-        "variants: \"자기 음성까지만; 누가 왜 막았는지 추정 금지; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략.\""
+        "variants: \"자신의 기다림까지만; 미확정 지시·원인 추정 금지; 기존 이벤트에 포함되면 별도 팝업 금지. 늦은 해금 시 회상 또는 생략.\""
       ],
       "placement": {
         "state": "draft",
@@ -8471,12 +8471,12 @@
       "id": "br_nabi_progress_c2_30_choice",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1014,
       "sourceEnd": 1039,
       "currentMetadataLines": [
         "status: \"proposed\"",
-        "runtimeMapping: \"deulkkak 해독 이후 별도 반응; 선택 반응 후보, 메인 원문 보존\"",
+        "runtimeMapping: \"deulkkak 공개 이후 별도 반응; 선택 반응 후보, 메인 원문 보존\"",
         "event: \"progress_reaction\"",
         "condition: \"joined(nabi) AND seen(deulkkak) AND reveal 완료 후 큐\"",
         "requiredJoins: [\"nabi\"]",
@@ -8503,7 +8503,7 @@
       "id": "br_nabi_progress_c2_40",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1040,
       "sourceEnd": 1065,
       "currentMetadataLines": [
@@ -8538,7 +8538,7 @@
       "id": "br_nabi_progress_c2_50",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1066,
       "sourceEnd": 1091,
       "currentMetadataLines": [
@@ -8573,7 +8573,7 @@
       "id": "br_nabi_progress_c2_end",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1092,
       "sourceEnd": 1117,
       "currentMetadataLines": [
@@ -8608,7 +8608,7 @@
       "id": "br_nabi_progress_patrol",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1118,
       "sourceEnd": 1143,
       "currentMetadataLines": [
@@ -8643,7 +8643,7 @@
       "id": "br_nabi_combat_call",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1144,
       "sourceEnd": 1169,
       "currentMetadataLines": [
@@ -8672,7 +8672,7 @@
       "id": "br_nabi_combat_star5",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1170,
       "sourceEnd": 1195,
       "currentMetadataLines": [
@@ -8704,7 +8704,7 @@
       "id": "br_nabi_combat_sortie_lead",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1196,
       "sourceEnd": 1221,
       "currentMetadataLines": [
@@ -8733,7 +8733,7 @@
       "id": "br_nabi_combat_sortie_support",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1222,
       "sourceEnd": 1247,
       "currentMetadataLines": [
@@ -8762,7 +8762,7 @@
       "id": "br_nabi_combat_sniper",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1248,
       "sourceEnd": 1273,
       "currentMetadataLines": [
@@ -8791,7 +8791,7 @@
       "id": "br_nabi_combat_skill",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1274,
       "sourceEnd": 1299,
       "currentMetadataLines": [
@@ -8820,7 +8820,7 @@
       "id": "br_nabi_combat_win",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1300,
       "sourceEnd": 1325,
       "currentMetadataLines": [
@@ -8849,7 +8849,7 @@
       "id": "br_nabi_combat_shout",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1326,
       "sourceEnd": 1351,
       "currentMetadataLines": [
@@ -8878,7 +8878,7 @@
       "id": "br_nabi_fire",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "3c3a3e5b745f03b9d1a70708b33d7e656d22820e",
+      "sourceBlob": "4c12a178594993c19880190734f2305781e91270",
       "sourceLine": 1352,
       "sourceEnd": 1378,
       "currentMetadataLines": [
@@ -8910,7 +8910,7 @@
       "id": "br_cat_discover",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 41,
       "sourceEnd": 66,
       "currentMetadataLines": [
@@ -8944,7 +8944,7 @@
       "id": "join_cat",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 67,
       "sourceEnd": 94,
       "currentMetadataLines": [
@@ -8978,7 +8978,7 @@
       "id": "br_cat_settle",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 95,
       "sourceEnd": 120,
       "currentMetadataLines": [
@@ -9013,7 +9013,7 @@
       "id": "br_cat_bond_01",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 121,
       "sourceEnd": 148,
       "currentMetadataLines": [
@@ -9042,7 +9042,7 @@
       "id": "br_cat_bond_02",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 149,
       "sourceEnd": 176,
       "currentMetadataLines": [
@@ -9071,7 +9071,7 @@
       "id": "br_cat_bond_03",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 177,
       "sourceEnd": 204,
       "currentMetadataLines": [
@@ -9100,7 +9100,7 @@
       "id": "br_cat_bond_04",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 205,
       "sourceEnd": 232,
       "currentMetadataLines": [
@@ -9129,7 +9129,7 @@
       "id": "br_cat_bond_05",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 233,
       "sourceEnd": 260,
       "currentMetadataLines": [
@@ -9158,7 +9158,7 @@
       "id": "br_cat_camp_01",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 261,
       "sourceEnd": 289,
       "currentMetadataLines": [
@@ -9190,7 +9190,7 @@
       "id": "br_cat_camp_02",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 290,
       "sourceEnd": 318,
       "currentMetadataLines": [
@@ -9222,7 +9222,7 @@
       "id": "br_cat_camp_03",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 319,
       "sourceEnd": 347,
       "currentMetadataLines": [
@@ -9254,7 +9254,7 @@
       "id": "br_cat_daily_01",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 348,
       "sourceEnd": 374,
       "currentMetadataLines": [
@@ -9286,7 +9286,7 @@
       "id": "br_cat_daily_02",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 375,
       "sourceEnd": 401,
       "currentMetadataLines": [
@@ -9318,7 +9318,7 @@
       "id": "br_cat_daily_03",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 402,
       "sourceEnd": 428,
       "currentMetadataLines": [
@@ -9349,7 +9349,7 @@
       "id": "br_cat_daily_04",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 429,
       "sourceEnd": 455,
       "currentMetadataLines": [
@@ -9380,7 +9380,7 @@
       "id": "br_cat_daily_05",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 456,
       "sourceEnd": 482,
       "currentMetadataLines": [
@@ -9412,7 +9412,7 @@
       "id": "br_cat_daily_06",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 483,
       "sourceEnd": 509,
       "currentMetadataLines": [
@@ -9444,7 +9444,7 @@
       "id": "br_cat_daily_07",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 510,
       "sourceEnd": 535,
       "currentMetadataLines": [
@@ -9476,7 +9476,7 @@
       "id": "br_cat_daily_08",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 536,
       "sourceEnd": 561,
       "currentMetadataLines": [
@@ -9507,7 +9507,7 @@
       "id": "br_cat_daily_09",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 562,
       "sourceEnd": 587,
       "currentMetadataLines": [
@@ -9538,7 +9538,7 @@
       "id": "br_cat_daily_10",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 588,
       "sourceEnd": 613,
       "currentMetadataLines": [
@@ -9575,7 +9575,7 @@
       "id": "br_cat_daily_11",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 614,
       "sourceEnd": 639,
       "currentMetadataLines": [
@@ -9612,7 +9612,7 @@
       "id": "br_cat_daily_12",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 640,
       "sourceEnd": 665,
       "currentMetadataLines": [
@@ -9643,7 +9643,7 @@
       "id": "br_cat_daily_13",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 666,
       "sourceEnd": 691,
       "currentMetadataLines": [
@@ -9680,7 +9680,7 @@
       "id": "br_cat_daily_14",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 692,
       "sourceEnd": 717,
       "currentMetadataLines": [
@@ -9717,7 +9717,7 @@
       "id": "br_cat_daily_15",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 718,
       "sourceEnd": 743,
       "currentMetadataLines": [
@@ -9748,7 +9748,7 @@
       "id": "br_cat_daily_16",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 744,
       "sourceEnd": 769,
       "currentMetadataLines": [
@@ -9784,7 +9784,7 @@
       "id": "br_cat_daily_17",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 770,
       "sourceEnd": 795,
       "currentMetadataLines": [
@@ -9816,7 +9816,7 @@
       "id": "br_cat_daily_18",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 796,
       "sourceEnd": 821,
       "currentMetadataLines": [
@@ -9853,7 +9853,7 @@
       "id": "br_cat_daily_19",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 822,
       "sourceEnd": 847,
       "currentMetadataLines": [
@@ -9890,7 +9890,7 @@
       "id": "br_cat_pair_newt_01",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 848,
       "sourceEnd": 873,
       "currentMetadataLines": [
@@ -9928,7 +9928,7 @@
       "id": "br_cat_pair_newt_02",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 874,
       "sourceEnd": 900,
       "currentMetadataLines": [
@@ -9962,7 +9962,7 @@
       "id": "br_cat_progress_01",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 901,
       "sourceEnd": 926,
       "currentMetadataLines": [
@@ -9998,7 +9998,7 @@
       "id": "br_cat_progress_02",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 927,
       "sourceEnd": 952,
       "currentMetadataLines": [
@@ -10034,7 +10034,7 @@
       "id": "br_cat_progress_03",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 953,
       "sourceEnd": 978,
       "currentMetadataLines": [
@@ -10069,7 +10069,7 @@
       "id": "br_cat_progress_04",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 979,
       "sourceEnd": 1004,
       "currentMetadataLines": [
@@ -10104,7 +10104,7 @@
       "id": "br_cat_progress_05",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1005,
       "sourceEnd": 1030,
       "currentMetadataLines": [
@@ -10114,7 +10114,7 @@
         "condition: \"joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(tape1)\"",
         "requiredJoins: [\"cat\"]",
         "requiredSeen: [\"tape1\"]",
-        "purpose: \"불꽃 녹음\"",
+        "purpose: \"사고 단서\"",
         "cue: \"기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD\"",
         "skipReplay: \"스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음\"",
         "variants: \"해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음.\""
@@ -10139,7 +10139,7 @@
       "id": "br_cat_progress_06",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1031,
       "sourceEnd": 1056,
       "currentMetadataLines": [
@@ -10171,7 +10171,7 @@
       "id": "br_cat_progress_07",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1057,
       "sourceEnd": 1082,
       "currentMetadataLines": [
@@ -10206,7 +10206,7 @@
       "id": "br_cat_progress_08",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1083,
       "sourceEnd": 1108,
       "currentMetadataLines": [
@@ -10216,7 +10216,7 @@
         "condition: \"joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(tape5)\"",
         "requiredJoins: [\"cat\"]",
         "requiredSeen: [\"tape5\"]",
-        "purpose: \"발전소 녹음\"",
+        "purpose: \"발전소 기록\"",
         "cue: \"기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD\"",
         "skipReplay: \"스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음\"",
         "variants: \"해당 메인 장면을 실제 본 경우만. 늦은 해금은 회상형 또는 최신 진행 반응만 선별; 개인 인연 고백을 선행 전제하지 않음.\""
@@ -10241,7 +10241,7 @@
       "id": "br_cat_progress_09",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1109,
       "sourceEnd": 1134,
       "currentMetadataLines": [
@@ -10276,7 +10276,7 @@
       "id": "br_cat_progress_10",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1135,
       "sourceEnd": 1160,
       "currentMetadataLines": [
@@ -10311,7 +10311,7 @@
       "id": "br_cat_combat_call",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1161,
       "sourceEnd": 1187,
       "currentMetadataLines": [
@@ -10340,7 +10340,7 @@
       "id": "br_cat_combat_star5",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1188,
       "sourceEnd": 1214,
       "currentMetadataLines": [
@@ -10372,7 +10372,7 @@
       "id": "br_cat_combat_lead",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1215,
       "sourceEnd": 1240,
       "currentMetadataLines": [
@@ -10401,7 +10401,7 @@
       "id": "br_cat_combat_paper",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1241,
       "sourceEnd": 1266,
       "currentMetadataLines": [
@@ -10430,7 +10430,7 @@
       "id": "br_cat_combat_skill",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1267,
       "sourceEnd": 1293,
       "currentMetadataLines": [
@@ -10459,7 +10459,7 @@
       "id": "br_cat_combat_sup",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1294,
       "sourceEnd": 1320,
       "currentMetadataLines": [
@@ -10488,7 +10488,7 @@
       "id": "br_cat_combat_win",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1321,
       "sourceEnd": 1347,
       "currentMetadataLines": [
@@ -10517,7 +10517,7 @@
       "id": "br_cat_combat_lose",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1348,
       "sourceEnd": 1373,
       "currentMetadataLines": [
@@ -10546,7 +10546,7 @@
       "id": "br_cat_combat_level",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1374,
       "sourceEnd": 1399,
       "currentMetadataLines": [
@@ -10575,7 +10575,7 @@
       "id": "br_cat_combat_shout",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1400,
       "sourceEnd": 1426,
       "currentMetadataLines": [
@@ -10604,7 +10604,7 @@
       "id": "br_cat_combat_raid",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1427,
       "sourceEnd": 1452,
       "currentMetadataLines": [
@@ -10633,7 +10633,7 @@
       "id": "br_cat_combat_return",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1453,
       "sourceEnd": 1478,
       "currentMetadataLines": [
@@ -10662,7 +10662,7 @@
       "id": "br_cat_fire",
       "owner": "cat",
       "source": "cast/cat.md",
-      "sourceBlob": "cc7acd4faa749df870df5481ba4fe5ceb7a7c947",
+      "sourceBlob": "25baaeb74075b4cb8ff54e33b0c4c355c59b926c",
       "sourceLine": 1479,
       "sourceEnd": 1505,
       "currentMetadataLines": [
@@ -10694,9 +10694,9 @@
       "id": "br_sprite_discover",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 45,
-      "sourceEnd": 70,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 44,
+      "sourceEnd": 69,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 1회차 L33 카드 전 후보; 놓치면 join_sprite에서 발견 회상\"",
@@ -10729,9 +10729,9 @@
       "id": "join_sprite",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 71,
-      "sourceEnd": 98,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 70,
+      "sourceEnd": 97,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"SCENES.join_sprite 기존 when.join 보존\"",
@@ -10764,9 +10764,9 @@
       "id": "br_sprite_settle",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 99,
-      "sourceEnd": 125,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 98,
+      "sourceEnd": 124,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 정착 큐 후보\"",
@@ -10799,9 +10799,9 @@
       "id": "br_sprite_bond_01",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 126,
-      "sourceEnd": 154,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 125,
+      "sourceEnd": 153,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"BOND_LINES.sprite[0] 기존 위치; 확장 또는 compact 중 하나\"",
@@ -10828,9 +10828,9 @@
       "id": "br_sprite_bond_02",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 155,
-      "sourceEnd": 183,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 154,
+      "sourceEnd": 182,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"BOND_LINES.sprite[1] 기존 위치; 확장 또는 compact 중 하나\"",
@@ -10857,9 +10857,9 @@
       "id": "br_sprite_bond_03",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 184,
-      "sourceEnd": 212,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 183,
+      "sourceEnd": 211,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"BOND_LINES.sprite[2] 기존 위치; 확장 또는 compact 중 하나\"",
@@ -10886,9 +10886,9 @@
       "id": "br_sprite_bond_04",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 213,
-      "sourceEnd": 241,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 212,
+      "sourceEnd": 240,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"BOND_LINES.sprite[3] 기존 위치; 확장 또는 compact 중 하나\"",
@@ -10915,9 +10915,9 @@
       "id": "br_sprite_bond_05",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 242,
-      "sourceEnd": 270,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 241,
+      "sourceEnd": 269,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"BOND_LINES.sprite[4] 기존 위치; 확장 또는 compact 중 하나\"",
@@ -10944,9 +10944,9 @@
       "id": "br_sprite_camp_01",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 271,
-      "sourceEnd": 297,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 270,
+      "sourceEnd": 296,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"CAMP_LINES.sprite[0] 기존 q 순서/답 둘/big 유지\"",
@@ -10976,9 +10976,9 @@
       "id": "br_sprite_camp_02",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 298,
-      "sourceEnd": 324,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 297,
+      "sourceEnd": 323,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"CAMP_LINES.sprite[1] 기존 q 순서/답 둘/big 유지\"",
@@ -11008,9 +11008,9 @@
       "id": "br_sprite_camp_03",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 325,
-      "sourceEnd": 351,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 324,
+      "sourceEnd": 350,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"CAMP_LINES.sprite[2] 기존 q 순서/답 둘/big 유지\"",
@@ -11040,9 +11040,9 @@
       "id": "br_sprite_daily_01",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 352,
-      "sourceEnd": 377,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 351,
+      "sourceEnd": 376,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11074,9 +11074,9 @@
       "id": "br_sprite_daily_02",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 378,
-      "sourceEnd": 403,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 377,
+      "sourceEnd": 402,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11108,9 +11108,9 @@
       "id": "br_sprite_daily_03",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 404,
-      "sourceEnd": 429,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 403,
+      "sourceEnd": 428,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11139,9 +11139,9 @@
       "id": "br_sprite_daily_04",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 430,
-      "sourceEnd": 455,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 429,
+      "sourceEnd": 454,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11170,9 +11170,9 @@
       "id": "br_sprite_daily_05",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 456,
-      "sourceEnd": 481,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 455,
+      "sourceEnd": 480,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11201,9 +11201,9 @@
       "id": "br_sprite_daily_06",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 482,
-      "sourceEnd": 507,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 481,
+      "sourceEnd": 506,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"PLAZA_LINES.sprite[0] 교정/보존; 원래 가드 유지\"",
@@ -11235,9 +11235,9 @@
       "id": "br_sprite_daily_07",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 508,
-      "sourceEnd": 533,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 507,
+      "sourceEnd": 532,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"PLAZA_LINES.sprite[1] 교정/보존; 원래 가드 유지\"",
@@ -11271,9 +11271,9 @@
       "id": "br_sprite_daily_08",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 534,
-      "sourceEnd": 559,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 533,
+      "sourceEnd": 558,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"PLAZA_LINES.sprite[2] 교정/보존; 원래 가드 유지\"",
@@ -11302,9 +11302,9 @@
       "id": "br_sprite_daily_09",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 560,
-      "sourceEnd": 585,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 559,
+      "sourceEnd": 584,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"PLAZA_LINES.sprite[3] 교정/보존; 원래 가드 유지\"",
@@ -11333,9 +11333,9 @@
       "id": "br_sprite_daily_10",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 586,
-      "sourceEnd": 611,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 585,
+      "sourceEnd": 610,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11364,9 +11364,9 @@
       "id": "br_sprite_daily_11",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 612,
-      "sourceEnd": 637,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 611,
+      "sourceEnd": 636,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11401,9 +11401,9 @@
       "id": "br_sprite_daily_12",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 638,
-      "sourceEnd": 663,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 637,
+      "sourceEnd": 662,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11438,9 +11438,9 @@
       "id": "br_sprite_daily_13",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 664,
-      "sourceEnd": 689,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 663,
+      "sourceEnd": 688,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11469,9 +11469,9 @@
       "id": "br_sprite_daily_14",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 690,
-      "sourceEnd": 715,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 689,
+      "sourceEnd": 714,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11500,9 +11500,9 @@
       "id": "br_sprite_daily_15",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 716,
-      "sourceEnd": 741,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 715,
+      "sourceEnd": 740,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11537,9 +11537,9 @@
       "id": "br_sprite_daily_16",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 742,
-      "sourceEnd": 767,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 741,
+      "sourceEnd": 766,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11568,9 +11568,9 @@
       "id": "br_sprite_daily_17",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 768,
-      "sourceEnd": 793,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 767,
+      "sourceEnd": 792,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11599,9 +11599,9 @@
       "id": "br_sprite_daily_18",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 794,
-      "sourceEnd": 819,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 793,
+      "sourceEnd": 818,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11636,9 +11636,9 @@
       "id": "br_sprite_daily_19",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 820,
-      "sourceEnd": 845,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 819,
+      "sourceEnd": 844,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11672,9 +11672,9 @@
       "id": "br_sprite_daily_20",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 846,
-      "sourceEnd": 871,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 845,
+      "sourceEnd": 870,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 PLAZA/town 생활 후보; 별도 채택\"",
@@ -11708,9 +11708,9 @@
       "id": "br_sprite_pair_bori_01",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 872,
-      "sourceEnd": 897,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 871,
+      "sourceEnd": 896,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 생활 교류 후보; 기존 덱 PAIR_LINES와 별개\"",
@@ -11744,9 +11744,9 @@
       "id": "br_sprite_pair_bori_02",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 898,
-      "sourceEnd": 923,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 897,
+      "sourceEnd": 922,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 생활 교류 후보; 이름 관리 역할 공유\"",
@@ -11782,9 +11782,9 @@
       "id": "br_sprite_pair_cat_01",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 924,
-      "sourceEnd": 951,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 923,
+      "sourceEnd": 950,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"PAIR_LINES[기존 ids sprite,cat] 전투 덱 쌍 교정 후보: 실제 첫 매치·양쪽 덱 s>=3\"",
@@ -11817,9 +11817,9 @@
       "id": "br_sprite_progress_first_forest",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 952,
-      "sourceEnd": 977,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 951,
+      "sourceEnd": 976,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음\"",
@@ -11851,9 +11851,9 @@
       "id": "br_sprite_progress_first_residual",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 978,
-      "sourceEnd": 1003,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 977,
+      "sourceEnd": 1002,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음\"",
@@ -11887,9 +11887,9 @@
       "id": "br_sprite_progress_first_return",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1004,
-      "sourceEnd": 1029,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1003,
+      "sourceEnd": 1028,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음\"",
@@ -11922,9 +11922,9 @@
       "id": "br_sprite_progress_ending_one",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1030,
-      "sourceEnd": 1055,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1029,
+      "sourceEnd": 1054,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음\"",
@@ -11957,9 +11957,9 @@
       "id": "br_sprite_progress_second_forest",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1056,
-      "sourceEnd": 1081,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1055,
+      "sourceEnd": 1080,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음\"",
@@ -11991,9 +11991,9 @@
       "id": "br_sprite_progress_lastline",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1082,
-      "sourceEnd": 1107,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1081,
+      "sourceEnd": 1106,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음\"",
@@ -12026,9 +12026,9 @@
       "id": "br_sprite_progress_chief",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1108,
-      "sourceEnd": 1133,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1107,
+      "sourceEnd": 1132,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음\"",
@@ -12061,9 +12061,9 @@
       "id": "br_sprite_progress_ending_two",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1134,
-      "sourceEnd": 1159,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1133,
+      "sourceEnd": 1158,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음\"",
@@ -12096,9 +12096,9 @@
       "id": "br_sprite_progress_patrol",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1160,
-      "sourceEnd": 1185,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1159,
+      "sourceEnd": 1184,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 진행 반응 후보; 메인 SCENES/ARENA_LINES/QUEST_WHO 직접 변경 없음\"",
@@ -12131,9 +12131,9 @@
       "id": "br_sprite_battle_call",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1186,
-      "sourceEnd": 1212,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1185,
+      "sourceEnd": 1211,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"MATE_LINES.sprite.call 기존 호출 조건\"",
@@ -12160,9 +12160,9 @@
       "id": "br_sprite_battle_star5",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1213,
-      "sourceEnd": 1239,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1212,
+      "sourceEnd": 1238,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"MATE_LINES.sprite.star5 기존 최초 5성\"",
@@ -12192,9 +12192,9 @@
       "id": "br_sprite_battle_sortie",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1240,
-      "sourceEnd": 1265,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1239,
+      "sourceEnd": 1264,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 출격 전 대장/참여 가드 후보\"",
@@ -12221,9 +12221,9 @@
       "id": "br_sprite_battle_skill",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1266,
-      "sourceEnd": 1291,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1265,
+      "sourceEnd": 1290,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 기존 kitCast 성공 컷인 후보\"",
@@ -12250,9 +12250,9 @@
       "id": "br_sprite_battle_danger",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1292,
-      "sourceEnd": 1317,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1291,
+      "sourceEnd": 1316,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 실제 위험 예고/참여 컷인 후보\"",
@@ -12279,9 +12279,9 @@
       "id": "br_sprite_battle_win",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1318,
-      "sourceEnd": 1344,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1317,
+      "sourceEnd": 1343,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"WIN_LINES.sprite 기존 s>=4 승리\"",
@@ -12308,9 +12308,9 @@
       "id": "br_sprite_battle_shout",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1345,
-      "sourceEnd": 1371,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1344,
+      "sourceEnd": 1370,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"SHOUT_LINES.sprite 기존 s>=5\"",
@@ -12337,9 +12337,9 @@
       "id": "br_sprite_battle_return",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1372,
-      "sourceEnd": 1397,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1371,
+      "sourceEnd": 1396,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"신규 실제 귀환 결과 후보\"",
@@ -12366,9 +12366,9 @@
       "id": "br_sprite_battle_future_lure",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1398,
-      "sourceEnd": 1423,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1397,
+      "sourceEnd": 1422,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"미구현 능력 전용 HOLD; 현행 사용 금지\"",
@@ -12395,9 +12395,9 @@
       "id": "br_sprite_fire",
       "owner": "sprite",
       "source": "cast/sprite.md",
-      "sourceBlob": "d822c3f3b79654659c26ab4eccd89f48b5b7e514",
-      "sourceLine": 1424,
-      "sourceEnd": 1451,
+      "sourceBlob": "e45010a5b2ece2a9d491c78e988662c11c4e7c8b",
+      "sourceLine": 1423,
+      "sourceEnd": 1450,
       "currentMetadataLines": [
         "status: \"proposed\"",
         "runtimeMapping: \"FIRE_LINES.sprite 기존 선정 및 ending2 후일담 보존; 메인 ending2 수정 금지\"",
@@ -12427,7 +12427,7 @@
       "id": "br_newt_discover",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 43,
       "sourceEnd": 68,
       "currentMetadataLines": [
@@ -12461,7 +12461,7 @@
       "id": "join_newt",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 69,
       "sourceEnd": 96,
       "currentMetadataLines": [
@@ -12495,7 +12495,7 @@
       "id": "br_newt_settle",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 97,
       "sourceEnd": 122,
       "currentMetadataLines": [
@@ -12529,7 +12529,7 @@
       "id": "br_newt_bond_01",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 123,
       "sourceEnd": 151,
       "currentMetadataLines": [
@@ -12558,7 +12558,7 @@
       "id": "br_newt_bond_02",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 152,
       "sourceEnd": 180,
       "currentMetadataLines": [
@@ -12587,7 +12587,7 @@
       "id": "br_newt_bond_03",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 181,
       "sourceEnd": 209,
       "currentMetadataLines": [
@@ -12616,7 +12616,7 @@
       "id": "br_newt_bond_04",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 210,
       "sourceEnd": 238,
       "currentMetadataLines": [
@@ -12645,7 +12645,7 @@
       "id": "br_newt_bond_05",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 239,
       "sourceEnd": 267,
       "currentMetadataLines": [
@@ -12674,7 +12674,7 @@
       "id": "br_newt_camp_01",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 270,
       "sourceEnd": 299,
       "currentMetadataLines": [
@@ -12706,7 +12706,7 @@
       "id": "br_newt_camp_02",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 300,
       "sourceEnd": 329,
       "currentMetadataLines": [
@@ -12738,7 +12738,7 @@
       "id": "br_newt_camp_03",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 330,
       "sourceEnd": 359,
       "currentMetadataLines": [
@@ -12770,7 +12770,7 @@
       "id": "br_newt_daily_01",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 362,
       "sourceEnd": 387,
       "currentMetadataLines": [
@@ -12801,7 +12801,7 @@
       "id": "br_newt_daily_02",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 388,
       "sourceEnd": 414,
       "currentMetadataLines": [
@@ -12832,7 +12832,7 @@
       "id": "br_newt_daily_03",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 415,
       "sourceEnd": 440,
       "currentMetadataLines": [
@@ -12863,7 +12863,7 @@
       "id": "br_newt_daily_04",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 441,
       "sourceEnd": 466,
       "currentMetadataLines": [
@@ -12894,7 +12894,7 @@
       "id": "br_newt_daily_05",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 467,
       "sourceEnd": 492,
       "currentMetadataLines": [
@@ -12925,7 +12925,7 @@
       "id": "br_newt_daily_06",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 493,
       "sourceEnd": 519,
       "currentMetadataLines": [
@@ -12956,7 +12956,7 @@
       "id": "br_newt_daily_07",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 520,
       "sourceEnd": 545,
       "currentMetadataLines": [
@@ -12987,7 +12987,7 @@
       "id": "br_newt_daily_08",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 546,
       "sourceEnd": 571,
       "currentMetadataLines": [
@@ -13018,7 +13018,7 @@
       "id": "br_newt_daily_09",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 572,
       "sourceEnd": 597,
       "currentMetadataLines": [
@@ -13049,7 +13049,7 @@
       "id": "br_newt_daily_10",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 598,
       "sourceEnd": 623,
       "currentMetadataLines": [
@@ -13080,7 +13080,7 @@
       "id": "br_newt_daily_11",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 624,
       "sourceEnd": 649,
       "currentMetadataLines": [
@@ -13117,7 +13117,7 @@
       "id": "br_newt_daily_12",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 650,
       "sourceEnd": 675,
       "currentMetadataLines": [
@@ -13148,7 +13148,7 @@
       "id": "br_newt_daily_13",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 676,
       "sourceEnd": 701,
       "currentMetadataLines": [
@@ -13179,7 +13179,7 @@
       "id": "br_newt_daily_14",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 702,
       "sourceEnd": 727,
       "currentMetadataLines": [
@@ -13210,7 +13210,7 @@
       "id": "br_newt_daily_15",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 728,
       "sourceEnd": 753,
       "currentMetadataLines": [
@@ -13241,7 +13241,7 @@
       "id": "br_newt_daily_16",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 754,
       "sourceEnd": 779,
       "currentMetadataLines": [
@@ -13277,7 +13277,7 @@
       "id": "br_newt_daily_17",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 780,
       "sourceEnd": 805,
       "currentMetadataLines": [
@@ -13313,7 +13313,7 @@
       "id": "br_newt_daily_18",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 806,
       "sourceEnd": 831,
       "currentMetadataLines": [
@@ -13349,7 +13349,7 @@
       "id": "br_newt_daily_19",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 832,
       "sourceEnd": 857,
       "currentMetadataLines": [
@@ -13385,7 +13385,7 @@
       "id": "br_newt_daily_20",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 858,
       "sourceEnd": 883,
       "currentMetadataLines": [
@@ -13421,7 +13421,7 @@
       "id": "br_newt_pair_fox_01",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 886,
       "sourceEnd": 911,
       "currentMetadataLines": [
@@ -13456,7 +13456,7 @@
       "id": "br_newt_pair_fox_02",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 912,
       "sourceEnd": 937,
       "currentMetadataLines": [
@@ -13494,7 +13494,7 @@
       "id": "br_newt_progress_first_raid",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 940,
       "sourceEnd": 965,
       "currentMetadataLines": [
@@ -13528,7 +13528,7 @@
       "id": "br_newt_progress_lava_43",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 966,
       "sourceEnd": 991,
       "currentMetadataLines": [
@@ -13562,7 +13562,7 @@
       "id": "br_newt_progress_lava_50",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 992,
       "sourceEnd": 1017,
       "currentMetadataLines": [
@@ -13597,7 +13597,7 @@
       "id": "br_newt_progress_forge",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1018,
       "sourceEnd": 1043,
       "currentMetadataLines": [
@@ -13631,7 +13631,7 @@
       "id": "br_newt_progress_park",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1044,
       "sourceEnd": 1069,
       "currentMetadataLines": [
@@ -13665,7 +13665,7 @@
       "id": "br_newt_progress_ending1",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1070,
       "sourceEnd": 1095,
       "currentMetadataLines": [
@@ -13700,7 +13700,7 @@
       "id": "br_newt_progress_cycle2",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1096,
       "sourceEnd": 1121,
       "currentMetadataLines": [
@@ -13734,7 +13734,7 @@
       "id": "br_newt_progress_tape5",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1122,
       "sourceEnd": 1147,
       "currentMetadataLines": [
@@ -13744,7 +13744,7 @@
         "condition: \"joined(newt) AND seen(tape5) AND tape5 해독/공개 및 dawn2_5 이후 총괄 검수; 책임 선언 원문 별도 AND seen(dawn2_5)\"",
         "requiredJoins: [\"newt\"]",
         "requiredSeen: [\"tape5\",\"dawn2_5\"]",
-        "purpose: \"발전소 녹음\"",
+        "purpose: \"발전소 기록\"",
         "cue: \"기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD\"",
         "skipReplay: \"스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음\"",
         "variants: \"해당 조건 이후만; 진행 이미 끝났으면 당시 상황 회상 또는 생략. 기존 메인 대사·엔딩·정산 변경 없음.\""
@@ -13765,7 +13765,7 @@
       "id": "br_newt_progress_ending2",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1148,
       "sourceEnd": 1173,
       "currentMetadataLines": [
@@ -13800,7 +13800,7 @@
       "id": "br_newt_progress_patrol",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1174,
       "sourceEnd": 1199,
       "currentMetadataLines": [
@@ -13835,7 +13835,7 @@
       "id": "br_newt_combat_call",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1202,
       "sourceEnd": 1227,
       "currentMetadataLines": [
@@ -13864,7 +13864,7 @@
       "id": "br_newt_combat_star5",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1228,
       "sourceEnd": 1253,
       "currentMetadataLines": [
@@ -13896,7 +13896,7 @@
       "id": "br_newt_combat_sortie",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1254,
       "sourceEnd": 1279,
       "currentMetadataLines": [
@@ -13925,7 +13925,7 @@
       "id": "br_newt_combat_skill",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1280,
       "sourceEnd": 1305,
       "currentMetadataLines": [
@@ -13954,7 +13954,7 @@
       "id": "br_newt_combat_skill_no_special",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1306,
       "sourceEnd": 1331,
       "currentMetadataLines": [
@@ -13983,7 +13983,7 @@
       "id": "br_newt_combat_song",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1332,
       "sourceEnd": 1357,
       "currentMetadataLines": [
@@ -14012,7 +14012,7 @@
       "id": "br_newt_combat_win",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1358,
       "sourceEnd": 1383,
       "currentMetadataLines": [
@@ -14041,7 +14041,7 @@
       "id": "br_newt_combat_loss",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1384,
       "sourceEnd": 1409,
       "currentMetadataLines": [
@@ -14070,7 +14070,7 @@
       "id": "br_newt_combat_shout",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1410,
       "sourceEnd": 1435,
       "currentMetadataLines": [
@@ -14099,7 +14099,7 @@
       "id": "br_newt_fire",
       "owner": "newt",
       "source": "cast/newt.md",
-      "sourceBlob": "cab5afb70ffea197ad34d012b7bf5c33db85c036",
+      "sourceBlob": "02803c535d0fe8e4b19810d3d764b459cc170fe2",
       "sourceLine": 1438,
       "sourceEnd": 1464,
       "currentMetadataLines": [
@@ -17779,12 +17779,12 @@
       "id": "br_click_discover",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 55,
       "sourceEnd": 82,
       "currentMetadataLines": [
         "status: \"proposed\"",
-        "runtimeMapping: \"SCENES.deulkkak 기존 앞부분 보강 후보; tape1~3와 후속 기존 원문은 반드시 같은 메인 큐에 유지\"",
+        "runtimeMapping: \"SCENES.deulkkak 기존 앞부분 보강 후보; 필수 공개 정보와 후속 장면은 같은 메인 큐 유지\"",
         "event: \"discover\"",
         "condition: \"C2-P03 실제 클리어; 기존 deulkkak due\"",
         "requiredJoins: []",
@@ -17792,7 +17792,7 @@
         "purpose: \"사람이다\"",
         "cue: \"A2 메인 송신탑, 얼굴의 당황과 반가움; 첫 발견 초상은 A1 공급\"",
         "skipReplay: \"선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.\"",
-        "variants: \"기존 tape1~3 재생 → 촌장 등불 → '이번엔 끝까지 읽을게요. 끝까지 읽을 수 있게 해 주세요.' → 합류 sys를 원문대로 연결. 별 조건 없음. C1에서 이 장면/초상/음성 정체 금지.\""
+        "variants: \"확인된 사실과 딸깍의 증언 → 촌장 등불 → '이번엔 끝까지 읽을게요. 끝까지 읽을 수 있게 해 주세요.' → 합류 sys를 원문대로 연결. 별 조건 없음. C1에서 이 장면/초상/음성 정체 금지.\""
       ],
       "placement": {
         "state": "draft",
@@ -17813,7 +17813,7 @@
       "id": "br_click_settle",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 83,
       "sourceEnd": 110,
       "currentMetadataLines": [
@@ -17847,7 +17847,7 @@
       "id": "br_click_join",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 111,
       "sourceEnd": 138,
       "currentMetadataLines": [
@@ -17881,7 +17881,7 @@
       "id": "br_click_bond_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 139,
       "sourceEnd": 167,
       "currentMetadataLines": [
@@ -17911,7 +17911,7 @@
       "id": "br_click_bond_02",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 168,
       "sourceEnd": 196,
       "currentMetadataLines": [
@@ -17941,7 +17941,7 @@
       "id": "br_click_bond_03",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 197,
       "sourceEnd": 225,
       "currentMetadataLines": [
@@ -17971,7 +17971,7 @@
       "id": "br_click_bond_04",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 226,
       "sourceEnd": 254,
       "currentMetadataLines": [
@@ -18001,7 +18001,7 @@
       "id": "br_click_bond_05",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 255,
       "sourceEnd": 283,
       "currentMetadataLines": [
@@ -18031,7 +18031,7 @@
       "id": "br_click_camp_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 286,
       "sourceEnd": 316,
       "currentMetadataLines": [
@@ -18064,7 +18064,7 @@
       "id": "br_click_camp_02",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 317,
       "sourceEnd": 347,
       "currentMetadataLines": [
@@ -18097,7 +18097,7 @@
       "id": "br_click_camp_03",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 348,
       "sourceEnd": 378,
       "currentMetadataLines": [
@@ -18130,7 +18130,7 @@
       "id": "br_click_daily_morning",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 379,
       "sourceEnd": 406,
       "currentMetadataLines": [
@@ -18161,7 +18161,7 @@
       "id": "br_click_daily_food",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 407,
       "sourceEnd": 434,
       "currentMetadataLines": [
@@ -18192,7 +18192,7 @@
       "id": "br_click_daily_fashion",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 435,
       "sourceEnd": 462,
       "currentMetadataLines": [
@@ -18223,7 +18223,7 @@
       "id": "br_click_daily_shop",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 463,
       "sourceEnd": 490,
       "currentMetadataLines": [
@@ -18254,7 +18254,7 @@
       "id": "br_click_daily_money",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 491,
       "sourceEnd": 518,
       "currentMetadataLines": [
@@ -18285,7 +18285,7 @@
       "id": "br_click_daily_town",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 519,
       "sourceEnd": 546,
       "currentMetadataLines": [
@@ -18316,7 +18316,7 @@
       "id": "br_click_daily_plaza",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 547,
       "sourceEnd": 574,
       "currentMetadataLines": [
@@ -18347,7 +18347,7 @@
       "id": "br_click_daily_radio",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 575,
       "sourceEnd": 602,
       "currentMetadataLines": [
@@ -18378,7 +18378,7 @@
       "id": "br_click_daily_record",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 603,
       "sourceEnd": 630,
       "currentMetadataLines": [
@@ -18409,7 +18409,7 @@
       "id": "br_click_daily_notice",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 631,
       "sourceEnd": 658,
       "currentMetadataLines": [
@@ -18440,7 +18440,7 @@
       "id": "br_click_daily_party",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 659,
       "sourceEnd": 686,
       "currentMetadataLines": [
@@ -18471,7 +18471,7 @@
       "id": "br_click_daily_rest",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 687,
       "sourceEnd": 714,
       "currentMetadataLines": [
@@ -18502,7 +18502,7 @@
       "id": "br_click_daily_return",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 715,
       "sourceEnd": 742,
       "currentMetadataLines": [
@@ -18539,7 +18539,7 @@
       "id": "br_click_daily_night",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 743,
       "sourceEnd": 770,
       "currentMetadataLines": [
@@ -18570,7 +18570,7 @@
       "id": "br_click_daily_rain",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 771,
       "sourceEnd": 798,
       "currentMetadataLines": [
@@ -18601,7 +18601,7 @@
       "id": "br_click_daily_memo",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 799,
       "sourceEnd": 826,
       "currentMetadataLines": [
@@ -18638,7 +18638,7 @@
       "id": "br_click_pair_mungchi_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 827,
       "sourceEnd": 854,
       "currentMetadataLines": [
@@ -18673,7 +18673,7 @@
       "id": "br_click_pair_fox_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 855,
       "sourceEnd": 882,
       "currentMetadataLines": [
@@ -18707,7 +18707,7 @@
       "id": "br_click_pair_bori_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 883,
       "sourceEnd": 910,
       "currentMetadataLines": [
@@ -18742,7 +18742,7 @@
       "id": "br_click_pair_penguin_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 911,
       "sourceEnd": 938,
       "currentMetadataLines": [
@@ -18777,7 +18777,7 @@
       "id": "br_click_pair_nabi_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 939,
       "sourceEnd": 966,
       "currentMetadataLines": [
@@ -18812,7 +18812,7 @@
       "id": "br_click_pair_cat_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 967,
       "sourceEnd": 994,
       "currentMetadataLines": [
@@ -18847,7 +18847,7 @@
       "id": "br_click_pair_sprite_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 995,
       "sourceEnd": 1022,
       "currentMetadataLines": [
@@ -18881,7 +18881,7 @@
       "id": "br_click_pair_newt_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1023,
       "sourceEnd": 1050,
       "currentMetadataLines": [
@@ -18915,7 +18915,7 @@
       "id": "br_click_pair_puppy_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1051,
       "sourceEnd": 1078,
       "currentMetadataLines": [
@@ -18953,7 +18953,7 @@
       "id": "br_click_pair_eutteum_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1079,
       "sourceEnd": 1106,
       "currentMetadataLines": [
@@ -18987,7 +18987,7 @@
       "id": "br_click_pair_chief_01",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1107,
       "sourceEnd": 1134,
       "currentMetadataLines": [
@@ -19021,7 +19021,7 @@
       "id": "br_click_daily_brunch",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1135,
       "sourceEnd": 1162,
       "currentMetadataLines": [
@@ -19055,7 +19055,7 @@
       "id": "br_click_daily_requests",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1163,
       "sourceEnd": 1190,
       "currentMetadataLines": [
@@ -19089,7 +19089,7 @@
       "id": "br_click_progress_tapes",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1193,
       "sourceEnd": 1220,
       "currentMetadataLines": [
@@ -19099,7 +19099,7 @@
         "condition: \"D AND tape1~3 기존 해독/실제 공개 완료\"",
         "requiredJoins: []",
         "requiredSeen: [\"deulkkak\"]",
-        "purpose: \"녹음 조각\"",
+        "purpose: \"확인된 사실\"",
         "cue: \"초상/지문 우선\"",
         "skipReplay: \"선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리.\"",
         "variants: \"실제 해당 장면 정보 공개 후에만 선택 표시. 늦은 해금은 현재 상태에 맞춰 중립 대체; 신규 사실/보상 없음.\""
@@ -19123,7 +19123,7 @@
       "id": "br_click_progress_memorial",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1221,
       "sourceEnd": 1248,
       "currentMetadataLines": [
@@ -19158,7 +19158,7 @@
       "id": "br_click_progress_tape5",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1249,
       "sourceEnd": 1276,
       "currentMetadataLines": [
@@ -19193,7 +19193,7 @@
       "id": "br_click_progress_chief56",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1277,
       "sourceEnd": 1304,
       "currentMetadataLines": [
@@ -19228,7 +19228,7 @@
       "id": "br_click_progress_ending",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1305,
       "sourceEnd": 1332,
       "currentMetadataLines": [
@@ -19263,7 +19263,7 @@
       "id": "br_click_progress_after",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1333,
       "sourceEnd": 1360,
       "currentMetadataLines": [
@@ -19298,7 +19298,7 @@
       "id": "br_click_combat_lead",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1361,
       "sourceEnd": 1388,
       "currentMetadataLines": [
@@ -19327,7 +19327,7 @@
       "id": "br_click_combat_support",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1389,
       "sourceEnd": 1416,
       "currentMetadataLines": [
@@ -19356,7 +19356,7 @@
       "id": "br_click_combat_sortie",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1417,
       "sourceEnd": 1444,
       "currentMetadataLines": [
@@ -19385,7 +19385,7 @@
       "id": "br_click_combat_endless",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1445,
       "sourceEnd": 1472,
       "currentMetadataLines": [
@@ -19414,7 +19414,7 @@
       "id": "br_click_combat_guard",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1473,
       "sourceEnd": 1500,
       "currentMetadataLines": [
@@ -19443,7 +19443,7 @@
       "id": "br_click_combat_skill",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1501,
       "sourceEnd": 1528,
       "currentMetadataLines": [
@@ -19472,7 +19472,7 @@
       "id": "br_click_combat_large",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1529,
       "sourceEnd": 1556,
       "currentMetadataLines": [
@@ -19501,7 +19501,7 @@
       "id": "br_click_combat_trim",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1557,
       "sourceEnd": 1584,
       "currentMetadataLines": [
@@ -19530,7 +19530,7 @@
       "id": "br_click_combat_win",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1585,
       "sourceEnd": 1612,
       "currentMetadataLines": [
@@ -19559,7 +19559,7 @@
       "id": "br_click_combat_loss",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1613,
       "sourceEnd": 1640,
       "currentMetadataLines": [
@@ -19588,7 +19588,7 @@
       "id": "br_click_combat_upgrade",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1641,
       "sourceEnd": 1668,
       "currentMetadataLines": [
@@ -19617,7 +19617,7 @@
       "id": "br_click_combat_call",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1669,
       "sourceEnd": 1696,
       "currentMetadataLines": [
@@ -19646,7 +19646,7 @@
       "id": "br_click_combat_star",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1697,
       "sourceEnd": 1724,
       "currentMetadataLines": [
@@ -19678,7 +19678,7 @@
       "id": "br_click_combat_return",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1725,
       "sourceEnd": 1752,
       "currentMetadataLines": [
@@ -19707,7 +19707,7 @@
       "id": "br_click_combat_send",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1753,
       "sourceEnd": 1780,
       "currentMetadataLines": [
@@ -19736,7 +19736,7 @@
       "id": "br_click_combat_send_return",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1781,
       "sourceEnd": 1808,
       "currentMetadataLines": [
@@ -19765,7 +19765,7 @@
       "id": "br_click_combat_shout",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1809,
       "sourceEnd": 1836,
       "currentMetadataLines": [
@@ -19794,7 +19794,7 @@
       "id": "br_click_fire",
       "owner": "click",
       "source": "cast/click.md",
-      "sourceBlob": "cd1461617f2649b120dc6860bc4d5cb0230e5aee",
+      "sourceBlob": "b2e8a04fc12500ed18033e556890b07a77f3b8df",
       "sourceLine": 1837,
       "sourceEnd": 1864,
       "currentMetadataLines": [
