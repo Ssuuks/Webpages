@@ -96,7 +96,7 @@
 | BR-N1 | 으뜸 독립 설계·집필 | 전담 작가 | #184 | 완료 | #187 머지, 57블록, PROJECT SALUS; 정본 통합 N3, 수치/제품 HOLD |
 | BR-N2 | 딸깍 독립 설계·집필 | 전담 작가 | #184 | 완료 | #190 머지, 64블록, C1+C2 전체 올3성 히든; 정본 통합 N3, 수치/제품 HOLD |
 | BR-N3 | 신규 2인 정본·해금·공개·아트 요구 정합 | 서사 총괄 | #187/#190 머지 완료 | 대기 | 신규 서사 총괄의 첫 작업; 606블록 인벤토리, 사용자 정본 승인 후 12월드 |
-| BR4 | 메인 시나리오 12페이즈 심화·승인 원고/장면·아트 요구 | 서사 총괄 | BR-N3 승인 | 진행 | 상세 원고 4/12 인수(P04 방향 승인·세부 검수 잔여); P05 다음. [최신 작업 순서](work/base-remaster/BR4-ROADMAP.md) |
+| BR4 | 메인 시나리오 12페이즈 심화·승인 원고/장면·아트 요구 | 서사 총괄 | BR-N3 승인 | 진행 | 상세 원고 4/12 인수(P04 방향 승인·세부 검수 잔여); BR-N4 비동료 연구 선행, 이후 P05. [최신 작업 순서](work/base-remaster/BR4-ROADMAP.md) |
 | BR5 | 획득·정착 공통 엔진 및 UX | 엔진/UX/Test A | 두 콘텐츠 트랙 종료 + BR-C | 보류 | #166 완료 보존, #173 Draft 동결; 이후 최신 콘텐츠 기반 재평가 |
 | BR6 | 행동형 알림 공통 엔진 및 UX | 엔진/UX/Test A | 두 콘텐츠 트랙 종료 + BR-C | 보류 | #166 완료 보존, #173 신규 구현/정례 종결 중지 |
 | BR7 | 대표 생활 행동·교류·동선 | UX/Test A | 두 콘텐츠 트랙 종료 + BR-C, #173 의존 검토 | 보류 | #174 Draft 동결·브랜치 보존 |
@@ -129,7 +129,7 @@
 
 - **X-E8 현재 상태:** 으뜸·딸깍 캐릭터 연구 완료. [으뜸](work/base-remaster/cast/eutteum.md), [딸깍](work/base-remaster/cast/click.md), [성장·해금 계약](work/base-remaster/BR4-CONTENT-PROGRESSION.md)이 정본. 키트 수치·제품 이행만 BR-C 이후 검토. 미채택 캐릭터 후보는 [미래 연구](work/base-remaster/BR-FUTURE-CHARACTER-NOTES.md).
 
-**BR4 다음 착수:** [서사 정본 진입점](work/base-remaster/BR4-NARRATIVE-INDEX.md)의 C1-P05. 완료된 캐릭터 연구·원고 재착수 금지. DLC는 별도 ROADMAP.
+**BR4 다음 착수:** [서사 정본 진입점](work/base-remaster/BR4-NARRATIVE-INDEX.md)의 BR-N4 비동료 주요 인물 연구(A/B 병렬), 승인 인수 후 C1-P05; C는 P06 방향 검토와 연계. 완료된 11인·뽀글이 연구 및 승인 원고 재착수 금지. 작업 범위는 [ROADMAP](work/base-remaster/BR4-ROADMAP.md), DLC는 별도 로드맵.
 
 ### 완료 이력 (재실행 금지)
 | ID | 할 일 | 역할 | 선행 | 상태 | PR |
