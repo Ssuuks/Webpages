@@ -42,7 +42,7 @@ function load(d,batch){
     const header=new RegExp("^\\s*/\\*[\\s\\S]*?\\*/\\s*export const "+d.symbol+"\\s*=\\s*");
     if(!header.test(raw))throw Error("Unexpected generated table header "+path);
     const body=raw.replace(header,"").trim().replace(/;$/,"");
-    const normalized=body.replace(/("(?:[^"\\\\]|\\\\.)*")|([{,]\\s*)([A-Za-z_$][\\w$]*|[0-9]+)(\\s*:)/g,(_all,q,p,k,c)=>q??p+JSON.stringify(k)+c).replace(/("(?:[^"\\\\]|\\\\.)*")|,\\s*([}\\]])/g,(_all,q,c)=>q??c);
+    const normalized=body.replace(/("(?:[^"\\]|\\.)*")|([{,]\s*)([A-Za-z_$][\w$]*|[0-9]+)(\s*:)/g,(_all,q,p,k,c)=>q??p+JSON.stringify(k)+c).replace(/("(?:[^"\\]|\\.)*")|,\s*([}\]])/g,(_all,q,c)=>q??c);
     value=JSON.parse(normalized);
   }else throw Error("Unknown dataset type");
   return {path,raw,value};
