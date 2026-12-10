@@ -46,6 +46,7 @@ C1-P06 승리 파티로 완전히 종료. 구조 무전/재방문/통로/미러�
 
 ```yaml
 sceneID: "br_bori_discover"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 L8 전후 발견 컷인 후보; 전투 소유와 독립"
@@ -71,6 +72,7 @@ canonRefs: ["story.js SCENES.join_bori","WORLD R7/R8","BASE-REMASTER §2"]
 
 ```yaml
 sceneID: "join_bori"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "SCENES.join_bori ID 보존; BR4 실제 소유 후 after 큐 후보"
@@ -97,6 +99,7 @@ originalLine: "고개 보건소. 잠든 사람들 사이에서 누군가 고개�
 
 ```yaml
 sceneID: "br_bori_settle"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "정착 큐 후보; 의료 서비스와 전투 소유 분리"
@@ -122,6 +125,7 @@ canonRefs: ["BASE-REMASTER §2","townworld.js MATES.bori","context/bori.md"]
 
 ```yaml
 sceneID: "br_bori_bond_01"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "BOND_LINES.bori[0]; 기존 s=1 및 p≥0; 확장 표시 BR4/5 후보"
@@ -150,6 +154,7 @@ lateUnlock: "폐장 후 옛 출격 그림을 보는 일상으로 동일 대사."
 
 ```yaml
 sceneID: "br_bori_bond_02"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "BOND_LINES.bori[1]; 기존 s=2 및 p≥10; 확장 표시 BR4/5 후보"
@@ -179,6 +184,7 @@ need: "dawn1_1"
 
 ```yaml
 sceneID: "br_bori_bond_03"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "BOND_LINES.bori[2]; 기존 s=3 및 p≥30; 확장 표시 BR4/5 후보"
@@ -208,6 +214,7 @@ need: "dawn1_1"
 
 ```yaml
 sceneID: "br_bori_bond_04"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "BOND_LINES.bori[3]; 기존 s=4 및 p≥60; 확장 표시 BR4/5 후보"
@@ -237,6 +244,7 @@ need: "dawn1_1"
 
 ```yaml
 sceneID: "br_bori_bond_05"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "BOND_LINES.bori[4]; 기존 s=5 및 p≥100; 확장 표시 BR4/5 후보"
@@ -266,6 +274,7 @@ need: "dawn1_1"
 
 ```yaml
 sceneID: "br_bori_camp_01"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.bori[0]; q 순서·답 둘·big=0 보존"
@@ -294,6 +303,7 @@ originalLine: {"q":"지휘관님, 잠은 몇 시간 자요? 솔직하게요.","a
 
 ```yaml
 sceneID: "br_bori_camp_02"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.bori[1]; q 순서·답 둘·big=0 보존"
@@ -322,6 +332,7 @@ originalLine: {"q":"아프면 아프다고 말할 거죠?","a":[["응, 너한테
 
 ```yaml
 sceneID: "br_bori_camp_03"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.bori[2]; q 순서·답 둘·big=0 보존"
@@ -351,6 +362,7 @@ need: "dawn1_1"
 
 ```yaml
 sceneID: "br_bori_daily_01"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.bori[0]"
@@ -377,6 +389,7 @@ originalLine: "명부에 오늘 이름 셋 더 적었어요. 다 깨어 있는 �
 
 ```yaml
 sceneID: "br_bori_daily_02"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.bori[1]"
@@ -403,6 +416,7 @@ originalLine: "커피 끊었어요. 이건 보리차예요. …색이 진하다�
 
 ```yaml
 sceneID: "br_bori_daily_03"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.bori[2]"
@@ -429,6 +443,7 @@ originalLine: "지휘관님, 물 마셨어요? 안 마셨죠. 여기요."
 
 ```yaml
 sceneID: "br_bori_daily_04"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.bori[3]"
@@ -456,6 +471,7 @@ mate: "fox"
 
 ```yaml
 sceneID: "br_bori_daily_05"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "townworld.MATES.bori.lines[0]"
@@ -482,6 +498,7 @@ originalLine: "다친 사람 없죠? 있으면 바로 와요"
 
 ```yaml
 sceneID: "br_bori_daily_06"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "townworld.MATES.bori.lines[1]"
@@ -508,6 +525,7 @@ originalLine: "물은 끓여 마셔요!"
 
 ```yaml
 sceneID: "br_bori_daily_07"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "townworld.MATES.bori.lines[2]"
@@ -534,6 +552,7 @@ originalLine: "오늘은 반창고가 남았어요"
 
 ```yaml
 sceneID: "br_bori_daily_08"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -559,6 +578,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_09"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -584,6 +604,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_10"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -609,6 +630,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_11"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -634,6 +656,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_12"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -659,6 +682,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_13"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -684,6 +708,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_14"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -709,6 +734,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_15"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -734,6 +760,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_16"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"bori","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -759,6 +786,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_daily_17"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 ambient 후보"
@@ -784,6 +812,7 @@ canonRefs: ["story.js PLAZA_LINES.bori 518~523","townworld.js MATES.bori 296","b
 
 ```yaml
 sceneID: "br_bori_pair_puppy_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"AR","anchor":"after_both_eligible_and_existing_guard","actualReadRequired":["br_bori_bond_03"],"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 생활형 교류 후보; 기존 PAIR_LINES 배열 변경 없음"
@@ -809,6 +838,7 @@ canonRefs: ["RELATIONSHIPS.md 짤랑–보리","CHARACTERS.md §5.2 짤랑","tow
 
 ```yaml
 sceneID: "br_bori_progress_01"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -834,6 +864,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_1"]
 
 ```yaml
 sceneID: "br_bori_progress_02"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_2","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -859,6 +890,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_2"]
 
 ```yaml
 sceneID: "br_bori_progress_03"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_3","phaseFloorCandidate":"C1-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -884,6 +916,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_3"]
 
 ```yaml
 sceneID: "br_bori_progress_04"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -909,6 +942,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_4"]
 
 ```yaml
 sceneID: "br_bori_progress_05"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending1","phaseFloorCandidate":"C1-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -934,6 +968,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.ending1"]
 
 ```yaml
 sceneID: "br_bori_progress_06"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"prologue2","phaseFloorCandidate":"C2-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -959,6 +994,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.prologue2"]
 
 ```yaml
 sceneID: "br_bori_progress_07"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn2_1","phaseFloorCandidate":"C2-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -984,6 +1020,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn2_1"]
 
 ```yaml
 sceneID: "br_bori_progress_08"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -1009,6 +1046,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.deulkkak"]
 
 ```yaml
 sceneID: "br_bori_progress_09"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -1034,6 +1072,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.lastline"]
 
 ```yaml
 sceneID: "br_bori_progress_10"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn2_5","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -1059,6 +1098,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn2_5"]
 
 ```yaml
 sceneID: "br_bori_progress_11"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"chief56","phaseFloorCandidate":"C2-P06","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -1084,6 +1124,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.chief56"]
 
 ```yaml
 sceneID: "br_bori_progress_12"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending2","phaseFloorCandidate":"C2-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -1109,6 +1150,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.ending2"]
 
 ```yaml
 sceneID: "br_bori_call"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "MATE_LINES.bori.call"
@@ -1135,6 +1177,7 @@ originalLine: "부르면 가요. 구급 가방은 늘 싸 뒀어요."
 
 ```yaml
 sceneID: "br_bori_star5"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing star5 line separate from candidate optional star reserve; do not double-notify."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "MATE_LINES.bori.star5"
@@ -1161,6 +1204,7 @@ originalLine: "이제 말 안 해도 알아요. 다치기 전에 부를게요."
 
 ```yaml
 sceneID: "br_bori_lead"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 출격 카드 후보"
@@ -1186,6 +1230,7 @@ canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LIN
 
 ```yaml
 sceneID: "br_bori_medic"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 조건부 카드/결과 후보"
@@ -1211,6 +1256,7 @@ canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LIN
 
 ```yaml
 sceneID: "br_bori_sup"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "PETS.bori.line / 지원 카드 후보"
@@ -1237,6 +1283,7 @@ originalLine: "움직이지 마요, 붙여 줄게요."
 
 ```yaml
 sceneID: "br_bori_cast"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "HEROES.bori skill 컷인 후보 / lore"
@@ -1263,6 +1310,7 @@ originalLine: "괜찮아요, 따끔해요!"
 
 ```yaml
 sceneID: "br_bori_shout"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "SHOUT_LINES.bori"
@@ -1289,6 +1337,7 @@ originalLine: "아무도 혼자 안 보내요! 따끔해요!"
 
 ```yaml
 sceneID: "br_bori_heal"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 실제 효과 연동 후보; 현재 별도 문구 없음"
@@ -1314,6 +1363,7 @@ canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LIN
 
 ```yaml
 sceneID: "br_bori_win"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "WIN_LINES.bori"
@@ -1340,6 +1390,7 @@ originalLine: "다친 사람 없어요. 명부에 적을 이름은 다 구한 �
 
 ```yaml
 sceneID: "br_bori_three"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "CHARACTERS.md 별3 / 결과 후보"
@@ -1366,6 +1417,7 @@ originalLine: "빠진 이름이 없어요. …이런 날도 있네요."
 
 ```yaml
 sceneID: "br_bori_lose"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "CHARACTERS.md 패배 / 결과 후보"
@@ -1392,6 +1444,7 @@ originalLine: "트럭에 다 있어요. 물 마시고 다시 가요. 지휘관�
 
 ```yaml
 sceneID: "br_bori_return"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 결과 후/마을 후보"
@@ -1417,6 +1470,7 @@ canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LIN
 
 ```yaml
 sceneID: "br_bori_level"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 레벨업 UI 후보"
@@ -1442,6 +1496,7 @@ canonRefs: ["CHARACTERS.md §3.2/§5.3","story.js MATE_LINES/WIN_LINES/SHOUT_LIN
 
 ```yaml
 sceneID: "br_bori_raid_lost"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "RAID_LINES.lost; 기존 패배 결과의 보리 화자 가드 BR4 요청"
@@ -1468,6 +1523,7 @@ originalLine: "잠든 사람 이름 불러 줘요. 크게."
 
 ```yaml
 sceneID: "br_bori_fire"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing ending selection preserved."]}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "FIRE_LINES.bori 그대로 보존; ending2 기존 선택 로직"

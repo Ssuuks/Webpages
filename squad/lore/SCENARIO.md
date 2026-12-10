@@ -2,6 +2,74 @@
 
 줄거리와 장면이 나오는 때를 정한다. 세계 규칙은 [`WORLD.md`](WORLD.md), 말투는 [`CHARACTERS.md`](CHARACTERS.md), 판 안의 것은 [`FIELD.md`](FIELD.md). 장의 뼈대와 보여 주는 법은 `../STORY.md` 3절.
 
+## BR4 — 월드별 시나리오·이벤트 통합 관리 (2026-12-10)
+
+**BR4 집필 정본의 관리 위치는 이 문서다.** 아래 기존 0~9절은 제품 v2.x의 레거시 참고 원고이며, BR4 승인 내용과 충돌할 경우 최신 WORLD-PLAN/CONTENT-PROGRESSION 및 이 절의 승인된 월드 원고가 우선한다. 레거시 대사·수치·해금을 자동 채택하지 않는다. 상세 집필은 C1-P01부터 순차 진행한다.
+
+### 관리 계약
+
+- 월드별로 메인 사건과 연결된 이벤트의 **실제 ID, 유형, 등장 시점, 선행 사건/조건, 본문 출처, 채택 상태**를 같은 월드 원고에 누적한다. 이벤트를 새로 집필하거나 이동할 때 해당 월드 매핑과 관련 복선/회수, 다음 월드 연결도 같은 PR에서 갱신한다.
+- 유형: MAIN 필수 메인 / DISC 발견 / JOIN 전투 합류 / SET 정착 / REACT 선택 진행 반응 / LIFE 생활·공동 / SERVICE 기능 제공 / CLUE 단서·녹음 / HOLD 보류. 인연은 기존 55개 원고·조건 그대로 유지하고 필요할 때 참조만 한다.
+- 등장 시점은 회차·월드·사건 기준으로 기록한다(예: C1-P01 첫 L1 승리 뒤, 보스 전/후, 귀환 뒤). 수치 미정은 TBD. 필수/선택 및 실제 소유·성급·선행 열람 조건을 구분한다.
+- 상태: 후보 → 집필 → 사용자 승인 → 구현 확인. 아래 표는 **후보 색인**이며 상세 채택·해금 승인 아님. 실제 원고는 해당 월드 절에 ID별로 배치하고, 기존 cast 원문은 참조한다. 원문 수정이 필요하면 출처 문서와 함께 정합 검토한다.
+- [콘텐츠 단일 원본 관리 계약](../work/base-remaster/BR4-CONTENT-SOURCE-OF-TRUTH.md): 캐릭터 이벤트의 원문/가드/배치는 owner별 cast YAML이 유일 원본. 이 문서는 메인 사건 자체 및 실제 순서/공개 앵커를 관리하며 캐릭터 장면은 ID로 참조. 변경은 관련 cast placement와 SCENARIO 참조를 같은 PR에서 정합한다. JSON/검수 문서는 자동 파생 색인 또는 검수 당시 이력으로, 수동 이중 수정 금지. 기존 해금 계약은 승인 없이 변경하지 않는다.
+
+### 월드별 누적 색인 (초안)
+
+| 월드 | 유형 | 등장 시점 후보 | 사건/이벤트 ID | 상태 |
+|---|---|---|---|---|
+| C1-P01 | MAIN | 첫 L1 승리 뒤 | prologue | 후보 |
+| C1-P01 | JOIN/DISC | L2~L8 지역 진행 | join_mungchi, br_fox_discover, join_fox, br_bori_discover | 후보; 발견/전투 합류 분리 |
+| C1-P01 | MAIN | L4 첫 방어 | raid_form | 후보 |
+| C1-P01 | SET/REACT/MAIN | 의료 정착 및 보스 뒤 | br_bori_settle, br_bori_progress_01, dawn1_1 | 후보 |
+| C1-P02 | DISC/JOIN | 통신실·경계탑 진행 | br_penguin_discover, br_penguin_join, join_nabi | 후보 |
+| C1-P02 | LIFE/MAIN | 합류 이후/보스 뒤 | br_penguin_pair_nabi_01, br_penguin_pair_nabi_02, dawn1_2 | 후보 |
+| C1-P03 | DISC/JOIN/SET | 도시 탐색·귀환 | br_cat_discover, join_cat, br_cat_settle | 후보 |
+| C1-P03 | LIFE/MAIN/CLUE | 조직화/보스 뒤 | br_penguin_pair_cat_02, dawn1_3 | 후보 |
+| C1-P04 | DISC/JOIN | 숲 진입·탐험 | br_sprite_discover, join_sprite, br_sprite_progress_first_forest | 후보 |
+| C1-P04 | LIFE/MAIN/CLUE | 탐험 및 보스 뒤 | br_sprite_pair_bori_02, dawn1_4 | 후보 |
+| C1-P05 | DISC/JOIN | 협곡 진입·구조 | br_newt_discover, join_newt | 후보 |
+| C1-P05 | REACT/MAIN | 안전 경로 확보·보스 뒤 | br_newt_progress_lava_43, dawn1_5, br_newt_progress_lava_50 | 후보 |
+| C1-P06 | DISC | 공원 탐색 | br_puppy_discover | 후보; NPC |
+| C1-P06 | HOLD | 재회/정착 소재 | join_puppy, br_puppy_settle | 소유 조건 충돌; 원본 이동 금지 |
+| C1-P06 | MAIN | L56 및 최종전 전 | confession, br_mungchi_progress_07 | 후보 |
+| C1-P06 | MAIN/DISC | 격파·귀환·승리 파티 이후 | ending1, br_eutteum_discover | 후보; 신규 무전 금지 |
+| C2-P01 | MAIN/REACT | 독립 구조 무전·미러 진입 전 | prologue2, br_bori_progress_06 | 후보 |
+| C2-P01 | SERVICE | 관통 선행/회복 뒤 작렬 | br_eutteum_progress_c2_01 | 후보; 서비스와 선택 연출 분리 |
+| C2-P01 | MAIN/CLUE/REACT | 우락이 회복 뒤 | dawn2_1, tape1, br_bori_progress_07, br_fox_progress_07 | 후보 |
+| C2-P02 | SERVICE | 해당 월드 연구 시점 | br_eutteum_progress_c2_02 | 후보 |
+| C2-P02 | MAIN/CLUE/REACT | 구조·교대·보스 뒤 | dawn2_2, tape2, br_nabi_progress_c2_20, br_penguin_progress_07 | 후보; 나비 중복 재생 금지 |
+| C2-P03 | SERVICE | 해당 월드 연구 시점 | br_eutteum_progress_c2_03 | 후보 |
+| C2-P03 | DISC/MAIN/CLUE | 송신탑 발견·해독 | br_click_discover, deulkkak | 후보; 녹음1~3 |
+| C2-P03 | REACT | 해독 뒤 | br_cat_progress_06, br_nabi_progress_c2_30, br_nabi_progress_c2_30_choice, br_click_progress_tapes | 후보 |
+| C2-P04 | SERVICE | 해당 월드 연구 시점 | br_eutteum_progress_c2_04 | 후보 |
+| C2-P04 | MAIN/REACT | 숲 재진입·잔재 확인 | br_sprite_progress_second_forest | 후보 |
+| C2-P04 | CLUE/MAIN/REACT | 추모비·정체 확인 뒤 | tape4, lastline, br_sprite_progress_lastline, br_mungchi_progress_09, br_click_progress_memorial | 후보 |
+| C2-P05 | SERVICE | 해당 월드 연구 시점 | br_eutteum_progress_c2_05 | 후보 |
+| C2-P05 | MAIN/CLUE/REACT | 대피·안전 정지·기록 확인 | br_newt_progress_cycle2, dawn2_5, tape5, br_newt_progress_tape5, br_cat_progress_08 | 후보 |
+| C2-P06 | SERVICE | 최종전 전 | br_eutteum_progress_c2_06 | 후보; 치료탄 선행 |
+| C2-P06 | MAIN | 촌장 자인·최종 작전 | chief56, br_click_progress_chief56, br_nabi_progress_c2_end, parade | 후보; 중복 참조 및 배웅 전 배치 |
+| C2-P06 | MAIN/CLUE | 최종전·배웅·귀환 | tape6, ending2, br_click_progress_ending | 후보; 중복 재생 금지 |
+| C2-P06 | LIFE | 엔딩 이후 | br_puppy_progress_09, br_newt_progress_ending2 | 후보 |
+
+본문 출처: 기존 MAIN/CLUE ID는 squad/assets/story.js 및 아래 레거시 원고(실제 최신 채택은 월드 집필 시 확인), br_ 및 join_ ID는 해당 cast MD와 #208 출처 색인. 이 표는 주요 후보만 포함한다. 나머지 진행/생활/공동 이벤트의 실제 매핑은 606 ID 색인과 흐름 검수 §5를 참조하여 월드별로 누적한다.
+
+### 월드별 상세 원고 작성 양식
+
+각 월드의 상세 절은 다음 구조로 이 문서에 추가한다. 분량이 커져 월드별 MD로 분리할 경우 이 문서의 월드 색인과 핵심 사건/타이밍은 유지하고 상대 링크로 연결한다.
+
+1. 목표·이전 월드 연결·공개 제한
+2. 순서별 사건/실제 대사 및 연출
+3. 이벤트 매핑: ID | 유형 | 등장 시점 | 필수/선택 및 조건 | 원고 출처 | 채택 상태
+4. 복선/회수·다음 월드 연결
+5. 변경 이력 및 관련 이벤트 배치/캐릭터 원고 동기화 여부
+
+현재 12개 월드 모두 상세 원고 미승인. 첫 상세 집필은 C1-P01. 기존 인연·제품 코드·수치 변경 없음.
+
+---
+
+# 레거시 시나리오 참고 원고
+
 ## 0. 원칙
 
 - 해금되는 때와 수치는 그대로다. 이야기는 까닭을 붙인다.

@@ -42,6 +42,7 @@
 
 ```yaml
 sceneID: "br_newt_discover"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P05","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "SCENES 기존 card 앞 후보; 신규 ID/표시 큐 HOLD"
@@ -67,6 +68,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "join_newt"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P05","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "SCENES.join_newt 기존 ID/when 유지; 기존 획득과 분리"
@@ -94,6 +96,7 @@ compactFallback: "허허, 어깨 좀 빌려 주게. 영차! …허리야. 자네
 
 ```yaml
 sceneID: "br_newt_settle"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P05","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "첫 실제 마을 귀환 정착 후보; 신규 표시 큐 HOLD"
@@ -119,6 +122,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_bond_01"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "BOND_LINES.newt[0] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
@@ -147,6 +151,7 @@ bondStage: 1
 
 ```yaml
 sceneID: "br_newt_bond_02"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "BOND_LINES.newt[1] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
@@ -175,6 +180,7 @@ bondStage: 2
 
 ```yaml
 sceneID: "br_newt_bond_03"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "BOND_LINES.newt[2] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
@@ -203,6 +209,7 @@ bondStage: 3
 
 ```yaml
 sceneID: "br_newt_bond_04"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "BOND_LINES.newt[3] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
@@ -231,6 +238,7 @@ bondStage: 4
 
 ```yaml
 sceneID: "br_newt_bond_05"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "BOND_LINES.newt[4] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
@@ -261,6 +269,7 @@ bondStage: 5
 
 ```yaml
 sceneID: "br_newt_camp_01"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "CAMP_LINES.newt[0] 기존 q/답/인덱스/3·5점 유지"
@@ -290,6 +299,7 @@ campIndex: 0
 
 ```yaml
 sceneID: "br_newt_camp_02"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "CAMP_LINES.newt[1] 기존 q/답/인덱스/3·5점 유지"
@@ -319,6 +329,7 @@ campIndex: 1
 
 ```yaml
 sceneID: "br_newt_camp_03"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "CAMP_LINES.newt[2] 기존 q/답/인덱스/3·5점 유지"
@@ -350,6 +361,7 @@ campIndex: 2
 
 ```yaml
 sceneID: "br_newt_daily_01"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P05"}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "PLAZA_LINES.newt[0] 원문"
@@ -375,6 +387,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_02"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P05"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.newt[1] 교정 후보; 기존 배열 위치"
@@ -401,6 +414,7 @@ originalLine: "허허, 오늘의 아재 개그: 발전소가 왜 쉬냐고? 전�
 
 ```yaml
 sceneID: "br_newt_daily_03"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "PLAZA_LINES.newt[2] 원문"
@@ -426,6 +440,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_04"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "PLAZA_LINES.newt[3] 기존 need 보존"
@@ -451,6 +466,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_05"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P05"}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "townworld HERO_ROLES.newt 기존 lines[0]"
@@ -476,6 +492,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_06"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P05"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "townworld HERO_ROLES.newt 기존 lines[1] 교정 후보"
@@ -502,6 +519,7 @@ originalLine: "오늘은 이쪽부터 손볼게요."
 
 ```yaml
 sceneID: "br_newt_daily_07"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -527,6 +545,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_08"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -552,6 +571,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_09"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P05"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -577,6 +597,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_10"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -602,6 +623,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_11"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"newt","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -627,6 +649,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_12"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -652,6 +675,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_13"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -677,6 +701,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_14"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P05"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -702,6 +727,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_15"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -727,6 +753,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_16"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -752,6 +779,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_17"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -777,6 +805,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_18"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R4","anchor":"after_settle_and_existing_guard","publicBondCandidate":4,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -802,6 +831,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_19"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -827,6 +857,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_daily_20"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 후보; BR4/5/7 구현 HOLD"
@@ -854,6 +885,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_pair_fox_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 교류; newt owner, fox 교차 검수"
@@ -879,6 +911,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_pair_fox_02"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"newt","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 생활 교류; newt owner"
@@ -906,6 +939,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_progress_first_raid"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"raid_form_after_ownership","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
@@ -931,6 +965,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_progress_lava_43"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C1-P05_after_join","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
@@ -956,6 +991,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_progress_lava_50"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_5","phaseFloorCandidate":"C1-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
@@ -981,6 +1017,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_progress_forge"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_5_forge_open","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
@@ -1006,6 +1043,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_progress_park"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"join_puppy_market_open","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
@@ -1031,6 +1069,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_progress_ending1"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending1","phaseFloorCandidate":"C1-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
@@ -1056,6 +1095,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_progress_cycle2"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C2-P05_entry","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
@@ -1081,6 +1121,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_progress_tape5"
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"tape5_AND_dawn2_5","flowCandidate":"R"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
@@ -1106,6 +1147,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_progress_ending2"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending2","phaseFloorCandidate":"C2-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
@@ -1131,6 +1173,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_progress_patrol"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"patrol_after_ending2","phaseFloorCandidate":"POST","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
@@ -1158,6 +1201,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_combat_call"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "MATE_LINES.newt.call"
@@ -1183,6 +1227,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_combat_star5"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing star5 line separate from candidate optional star reserve; do not double-notify."]}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "MATE_LINES.newt.star5"
@@ -1208,6 +1253,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_combat_sortie"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 출격 전 카드/컷인 후보"
@@ -1233,6 +1279,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_combat_skill"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "heroCast id=newt 후보"
@@ -1258,6 +1305,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_combat_skill_no_special"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "heroCast id=newt 대체 후보"
@@ -1283,6 +1331,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_combat_song"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "song 이벤트 후보"
@@ -1308,6 +1357,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_combat_win"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "WIN_LINES.newt"
@@ -1333,6 +1383,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_combat_loss"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 패배 귀환 후보"
@@ -1358,6 +1409,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_combat_shout"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "SHOUT_LINES.newt"
@@ -1385,6 +1437,7 @@ canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asset
 
 ```yaml
 sceneID: "br_newt_fire"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing ending selection preserved."]}
 owner: "newt"
 status: "preserve"
 runtimeMapping: "FIRE_LINES.newt 기존 원문/선정 로직 보존"

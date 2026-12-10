@@ -53,6 +53,7 @@
 
 ```yaml
 sceneID: "br_penguin_discover"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P02","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "L14 기존 카드 앞 선택 발견 후보; 현행 별도 scene 없음"
@@ -78,6 +79,7 @@ canonRefs: ["SCENARIO.md 1회차 2장","story.js join_penguin","chronicle.js due
 
 ```yaml
 sceneID: "br_penguin_join"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P02","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "SCENES.join_penguin (ID/배열/when.join 유지)"
@@ -104,6 +106,7 @@ originalLine: "기지 통신실. 꺼진 줄 알았던 무전기에 불이 들어
 
 ```yaml
 sceneID: "br_penguin_settle"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P02","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 정착 큐 후보; 현행 없음"
@@ -129,6 +132,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_bond_01"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "BOND_LINES.penguin[0]"
@@ -156,6 +160,7 @@ compactFallback: [{"who":"penguin","text":"지휘관님 목소리 주파수 저�
 
 ```yaml
 sceneID: "br_penguin_bond_02"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "BOND_LINES.penguin[1]"
@@ -183,6 +188,7 @@ compactFallback: [{"who":"penguin","text":"저도 모자 벗으면 꽤 괜찮거
 
 ```yaml
 sceneID: "br_penguin_bond_03"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "BOND_LINES.penguin[2]"
@@ -210,6 +216,7 @@ compactFallback: [{"who":"penguin","text":"우리 둘만의 암호는 펭귄! �
 
 ```yaml
 sceneID: "br_penguin_bond_04"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "BOND_LINES.penguin[3]"
@@ -237,6 +244,7 @@ compactFallback: [{"who":"penguin","text":"사흘 동안 대답 없는 무전을
 
 ```yaml
 sceneID: "br_penguin_bond_05"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "BOND_LINES.penguin[4]"
@@ -264,6 +272,7 @@ compactFallback: [{"who":"penguin","text":"아! 제일 좋은 소식을 빼먹�
 
 ```yaml
 sceneID: "br_penguin_camp_01"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.penguin[0]"
@@ -290,6 +299,7 @@ originalLine: {"q":"지휘관님, 제일 좋아하는 소리 뭐예요? 저는 �
 
 ```yaml
 sceneID: "br_penguin_camp_02"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.penguin[1]"
@@ -316,6 +326,7 @@ originalLine: {"q":"무전 암호 하나 정해요! 우리 둘만 아는 거요.
 
 ```yaml
 sceneID: "br_penguin_camp_03"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.penguin[2]"
@@ -342,6 +353,7 @@ originalLine: {"q":"지휘관님, 대답 없는 무전 기다려 본 적 있어�
 
 ```yaml
 sceneID: "br_penguin_daily_01"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -367,6 +379,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_02"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -392,6 +405,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_03"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -417,6 +431,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_04"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -442,6 +457,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_05"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -467,6 +483,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_06"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -492,6 +509,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_07"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -517,6 +535,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_08"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -542,6 +561,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_09"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -567,6 +587,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_10"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.penguin[1] 원문 보존"
@@ -592,6 +613,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_11"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -617,6 +639,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_12"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -642,6 +665,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_13"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -667,6 +691,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_14"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.penguin[0] 조건 보강"
@@ -692,6 +717,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_15"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -717,6 +743,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_16"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -742,6 +769,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_17"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -767,6 +795,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_18"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -792,6 +821,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_19"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.penguin[2] 대체 후보"
@@ -817,6 +847,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_20"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"penguin","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -842,6 +873,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_pair_nabi_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"B","anchor":"both_eligible_present","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 생활 공동 장면; PLAZA_LINES.penguin[2] 연계 후보"
@@ -867,6 +899,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_pair_nabi_02"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","After first quiet encounter or equivalent established context; no forced actual-read if self-contained."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 생활 공동 장면; 담요/광장 소재, 현행 PAIR_LINES 추가 아님"
@@ -892,6 +925,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_pair_nabi_03"
+placement: {"state":"draft","kind":"pair","role":"EXISTING_RESULT_HOOK","review":"cross_review_inherited_placement_first_pass","band":"RESULT","anchor":"after_both_eligible_and_existing_guard","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "PAIR_LINES[2] 기존 나비/방울 교류 대체 후보"
@@ -918,6 +952,7 @@ originalLine: "나비 언니, 표적 좌표 불러 드릴까요? 오버! / …�
 
 ```yaml
 sceneID: "br_penguin_pair_cat_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.penguin[3] 소재 확장; 신규 공동 장면 후보"
@@ -944,6 +979,7 @@ originalLine: "쪽지 씨 메모 몰래 봤는데요, 「점심」이 세 번 �
 
 ```yaml
 sceneID: "br_penguin_pair_cat_02"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"penguin","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 공동 장면 후보"
@@ -969,6 +1005,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_progress_01"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_2","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -994,6 +1031,7 @@ canonRefs: ["story.js SCENES.dawn1_2","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_02"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_3","phaseFloorCandidate":"C1-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1019,6 +1057,7 @@ canonRefs: ["story.js SCENES.dawn1_3","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_03"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1044,6 +1083,7 @@ canonRefs: ["story.js SCENES.dawn1_4","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_04"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_5","phaseFloorCandidate":"C1-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1069,6 +1109,7 @@ canonRefs: ["story.js SCENES.dawn1_5","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_05"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending1","phaseFloorCandidate":"C1-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "SCENES.ending1 방울 기존 원문 유지"
@@ -1094,6 +1135,7 @@ canonRefs: ["story.js SCENES.ending1","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_06"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"prologue2","phaseFloorCandidate":"C2-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1119,6 +1161,7 @@ canonRefs: ["story.js SCENES.prologue2","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_07"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn2_2","phaseFloorCandidate":"C2-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1144,6 +1187,7 @@ canonRefs: ["story.js SCENES.dawn2_2","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_08"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1169,6 +1213,7 @@ canonRefs: ["story.js SCENES.deulkkak","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_09"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"band2_2","phaseFloorCandidate":"C2-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1194,6 +1239,7 @@ canonRefs: ["story.js SCENES.band2_2","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_progress_10"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending2","phaseFloorCandidate":"C2-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
@@ -1219,6 +1265,7 @@ canonRefs: ["story.js SCENES.ending2","TIMELINE.md","SCENARIO.md"]
 
 ```yaml
 sceneID: "br_penguin_call"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "MATE_LINES.penguin.call"
@@ -1245,6 +1292,7 @@ originalLine: "호출 수신! 방울, 출격합니다! 오버!"
 
 ```yaml
 sceneID: "br_penguin_star5"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing star5 line separate from candidate optional star reserve; do not double-notify."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "MATE_LINES.penguin.star5"
@@ -1271,6 +1319,7 @@ originalLine: "주파수 완전 일치! 지휘관님 숨소리까지 들려요, 
 
 ```yaml
 sceneID: "br_penguin_depart"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 출격 카드 후보"
@@ -1296,6 +1345,7 @@ canonRefs: ["roster.js HEROES/PETS/STAR_TRAIT","core.js heroUpdate/castHero/shel
 
 ```yaml
 sceneID: "br_penguin_shell"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "SHOUT_LINES.penguin / 실제 heroCast"
@@ -1322,6 +1372,7 @@ originalLine: "지휘관님 좌표 수신! 제일 먼저, 오버!"
 
 ```yaml
 sceneID: "br_penguin_lead_up"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 대장 성장 결과 후보"
@@ -1347,6 +1398,7 @@ canonRefs: ["roster.js HEROES/PETS/STAR_TRAIT","core.js heroUpdate/castHero/shel
 
 ```yaml
 sceneID: "br_penguin_sup_up"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 지원 성 상승 결과 후보"
@@ -1372,6 +1424,7 @@ canonRefs: ["roster.js HEROES/PETS/STAR_TRAIT","core.js heroUpdate/castHero/shel
 
 ```yaml
 sceneID: "br_penguin_sup_proc"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "PETS.penguin.line"
@@ -1398,6 +1451,7 @@ originalLine: "좌표 불러요, 더 멀리!"
 
 ```yaml
 sceneID: "br_penguin_win"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "WIN_LINES.penguin"
@@ -1424,6 +1478,7 @@ originalLine: "전원 수신 확인! 대답 없는 무전 하나도 없어요, �
 
 ```yaml
 sceneID: "br_penguin_return"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 귀환 반응 후보"
@@ -1449,6 +1504,7 @@ canonRefs: ["roster.js HEROES/PETS/STAR_TRAIT","core.js heroUpdate/castHero/shel
 
 ```yaml
 sceneID: "br_penguin_fire"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing ending selection preserved."]}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "FIRE_LINES.penguin 원문 보존"

@@ -39,6 +39,7 @@
 
 ```yaml
 sceneID: "br_mungchi_discover"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "BR4 검토 후 매핑; 현재 미구현"
@@ -64,6 +65,7 @@ canonRefs: ["story.js SCENES.prologue 127~137","chronicle.js firstSortie/recallD
 
 ```yaml
 sceneID: "join_mungchi"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "기존 SCENES join_mungchi when.join; ID 및 기존 핵심 대사 보존, 결과 뒤 확장 후보"
@@ -89,6 +91,7 @@ canonRefs: ["story.js 139~141","roster.js MATES/matesEarned","mates.js joinByPro
 
 ```yaml
 sceneID: "br_mungchi_settle"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "신규 첫 정착 큐; 기존 town return/획득 확인을 분리하여 연결 요청"
@@ -114,6 +117,7 @@ canonRefs: ["BASE-REMASTER.md §2","STORY.md §6 건물표","context/mungchi.md"
 
 ```yaml
 sceneID: "br_mungchi_bond_01"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.mungchi[0] 기존 단계/need 유지; compact 대체 후보, 확장 장면은 BR4 승인 및 새 표시 계약 필요"
@@ -142,6 +146,7 @@ title: "공평하게 반씩!"
 
 ```yaml
 sceneID: "br_mungchi_bond_02"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.mungchi[1] 기존 단계/need 유지; compact 대체 후보, 확장 장면은 BR4 승인 및 새 표시 계약 필요"
@@ -170,6 +175,7 @@ title: "대장님의 친필 사인"
 
 ```yaml
 sceneID: "br_mungchi_bond_03"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.mungchi[2] 기존 단계/need 유지; compact 대체 후보, 확장 장면은 BR4 승인 및 새 표시 계약 필요"
@@ -198,6 +204,7 @@ title: "대장님의 야간 순찰"
 
 ```yaml
 sceneID: "br_mungchi_bond_04"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.mungchi[3] 기존 단계/need 유지; compact 대체 후보, 확장 장면은 BR4 승인 및 새 표시 계약 필요"
@@ -226,6 +233,7 @@ title: "너도 돌아와야지"
 
 ```yaml
 sceneID: "br_mungchi_bond_05"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.mungchi[4] 기존 단계/need 유지; compact 대체 후보, 확장 장면은 BR4 승인 및 새 표시 계약 필요"
@@ -254,6 +262,7 @@ title: "오늘은 둘 다 비번"
 
 ```yaml
 sceneID: "br_mungchi_camp_01"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "mungchi"
 status: "preserve"
 runtimeMapping: "CAMP_LINES.mungchi[0] q/a/big=0 그대로; 문서 매핑 ID"
@@ -281,6 +290,7 @@ big: 0
 
 ```yaml
 sceneID: "br_mungchi_camp_02"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "mungchi"
 status: "preserve"
 runtimeMapping: "CAMP_LINES.mungchi[1] q/a/big=0 그대로; 문서 매핑 ID"
@@ -308,6 +318,7 @@ big: 0
 
 ```yaml
 sceneID: "br_mungchi_camp_03"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "mungchi"
 status: "preserve"
 runtimeMapping: "CAMP_LINES.mungchi[2] q/a/big=0 그대로; 문서 매핑 ID"
@@ -335,6 +346,7 @@ big: 0
 
 ```yaml
 sceneID: "br_mungchi_daily_01"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "mungchi"
 status: "correction"
 runtimeMapping: "PLAZA_LINES.mungchi[0] 문구 교정; 광장 한 줄 0"
@@ -360,6 +372,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_02"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "mungchi"
 status: "preserve"
 runtimeMapping: "PLAZA_LINES.mungchi[1] 보존; 광장 한 줄 1"
@@ -385,6 +398,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_03"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "mungchi"
 status: "correction"
 runtimeMapping: "PLAZA_LINES.mungchi[2] 문구 교정; 광장 한 줄 2"
@@ -410,6 +424,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_04"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "mungchi"
 status: "correction"
 runtimeMapping: "PLAZA_LINES.mungchi[3] 문구 교정; 광장 한 줄 3"
@@ -435,6 +450,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_05"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -460,6 +476,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_06"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -485,6 +502,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_07"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -510,6 +528,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_08"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -535,6 +554,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_09"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -560,6 +580,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_10"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -585,6 +606,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_11"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -610,6 +632,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_12"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -635,6 +658,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_13"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"mungchi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -660,6 +684,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_14"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -685,6 +710,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_15"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"mungchi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -710,6 +736,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_16"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -735,6 +762,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_17"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -760,6 +788,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_18"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Check prior wake-up context; no invented actual-read link.","Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -785,6 +814,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_19"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -810,6 +840,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_daily_20"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 확장 후보; station 조건형 연출은 BR5/UX 별도 요청"
@@ -835,6 +866,7 @@ canonRefs: ["story.js PLAZA_LINES 511~517","bond.js plazaInfo/tapPlaza","context
 
 ```yaml
 sceneID: "br_mungchi_pair_penguin_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "신규 생활 pair station 후보; PAIR_LINES 기존 5쌍에 자동 삽입하지 않음"
@@ -860,6 +892,7 @@ canonRefs: ["RELATIONSHIPS.md 뭉치–방울","CHARACTERS.md §3.1/방울","WRI
 
 ```yaml
 sceneID: "br_mungchi_pair_penguin_02"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"L","anchor":"later_context","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "신규 생활 pair station 후보, 후반 변형; 기존 PAIR_LINES 순서 불변"
@@ -885,6 +918,7 @@ canonRefs: ["RELATIONSHIPS.md 뭉치–방울","STORY.md §6 건물표","story.j
 
 ```yaml
 sceneID: "br_mungchi_progress_01"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"raid_form","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -910,6 +944,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.raid_form","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_02"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -935,6 +970,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_1","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_03"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_2","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -960,6 +996,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_2","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_04"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_3","phaseFloorCandidate":"C1-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -985,6 +1022,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_3","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_05"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -1010,6 +1048,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_4","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_06"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_5","phaseFloorCandidate":"C1-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -1035,6 +1074,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_5","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_07"
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"confession","phaseFloorCandidate":"C1-P06","flowCandidate":"I"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -1060,6 +1100,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.confession","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_08"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending1","phaseFloorCandidate":"C1-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -1085,6 +1126,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.ending1","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_09"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -1110,6 +1152,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.lastline","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_10"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending2","phaseFloorCandidate":"C2-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -1135,6 +1178,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.ending2","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_call"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "mungchi"
 status: "preserve"
 runtimeMapping: "기존 MATE_LINES.mungchi.call"
@@ -1160,6 +1204,7 @@ canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/
 
 ```yaml
 sceneID: "br_mungchi_star5"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing star5 line separate from candidate optional star reserve; do not double-notify."]}
 owner: "mungchi"
 status: "preserve"
 runtimeMapping: "기존 MATE_LINES.mungchi.star5"
@@ -1185,6 +1230,7 @@ canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/
 
 ```yaml
 sceneID: "br_mungchi_sortie"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "CHARACTERS.md §3.1 편성 견본; 출격 직전 카드 후보"
@@ -1210,6 +1256,7 @@ canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/
 
 ```yaml
 sceneID: "br_mungchi_skill"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "CHARACTERS.md §3.1 돌격 나팔 견본; 기존 아이콘 연출 밖에서만 후보"
@@ -1235,6 +1282,7 @@ canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/
 
 ```yaml
 sceneID: "br_mungchi_win"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "mungchi"
 status: "correction"
 runtimeMapping: "WIN_LINES.mungchi 교정; 기존 s>=4 및 대장 승리"
@@ -1260,6 +1308,7 @@ canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/
 
 ```yaml
 sceneID: "br_mungchi_loss"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "CHARACTERS.md §3.1 패배 견본; 캠페인/원정 결과 후보"
@@ -1285,6 +1334,7 @@ canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/
 
 ```yaml
 sceneID: "br_mungchi_return"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "신규 마을 귀환 한 줄; 결과/마을 우선순위 요청"
@@ -1310,6 +1360,7 @@ canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/
 
 ```yaml
 sceneID: "br_mungchi_three_stars"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "mungchi"
 status: "correction"
 runtimeMapping: "CHARACTERS.md 별 셋 견본 교정 후보; 결과 조건 신규 확인"
@@ -1335,6 +1386,7 @@ canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/
 
 ```yaml
 sceneID: "br_mungchi_shout"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "mungchi"
 status: "preserve"
 runtimeMapping: "SHOUT_LINES.mungchi 기존 외침, 글은 판 밖/기존 표시 계약"
@@ -1360,6 +1412,7 @@ canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/
 
 ```yaml
 sceneID: "br_mungchi_raid"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "mungchi"
 status: "preserve"
 runtimeMapping: "RAID_LINES.sheet 보존; 총괄 소유 첫 행렬 별개"
@@ -1385,6 +1438,7 @@ canonRefs: ["CHARACTERS.md §3.1/§5","story.js MATE_LINES/RAID_LINES/WIN_LINES/
 
 ```yaml
 sceneID: "br_mungchi_fire"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing ending selection preserved."]}
 owner: "mungchi"
 status: "preserve"
 runtimeMapping: "FIRE_LINES.mungchi 기존 문장 그대로; ending2 fire 대체 지문"

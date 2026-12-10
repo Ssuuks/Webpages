@@ -39,6 +39,7 @@
 
 ```yaml
 sceneID: "br_fox_discover"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 L3 카드 전 컷인 요청"
@@ -64,6 +65,7 @@ canonRefs: ["story.js SCENES.join_fox 152~155","BASE-REMASTER.md §2","chronicle
 
 ```yaml
 sceneID: "join_fox"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "기존 SCENES.join_fox when.join fox 유지; 기존 결과 뒤 큐"
@@ -90,6 +92,7 @@ originalLine: "무너진 휴게소. 솥에서 국밥 냄새가 난다. / …문 
 
 ```yaml
 sceneID: "br_fox_settle"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 정착 큐 요청; 현재 없음"
@@ -115,6 +118,7 @@ canonRefs: ["context/fox.md","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_fox_bond_01"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "BOND_LINES.fox[0]; 기존 단계·need/mate 없음 유지; 확장 선택 열람은 BR4/5 요청"
@@ -143,6 +147,7 @@ originalLine: "지휘관, 밥은 먹었어요? …안 먹은 얼굴이네. 앉�
 
 ```yaml
 sceneID: "br_fox_bond_02"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "BOND_LINES.fox[1]; 기존 단계·need/mate 없음 유지; 확장 선택 열람은 BR4/5 요청"
@@ -171,6 +176,7 @@ originalLine: "휴게소 솥 다시 걸었어요. 같이 국 끓여요. 간은 �
 
 ```yaml
 sceneID: "br_fox_bond_03"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "BOND_LINES.fox[2]; 기존 단계·need/mate 없음 유지; 확장 선택 열람은 BR4/5 요청"
@@ -199,6 +205,7 @@ originalLine: "트럭에서 보니까 지휘관 어깨가 굳었어요. 주먹 �
 
 ```yaml
 sceneID: "br_fox_bond_04"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "BOND_LINES.fox[3]; 기존 단계·need/mate 없음 유지; 확장 선택 열람은 BR4/5 요청"
@@ -227,6 +234,7 @@ originalLine: "마지막 경기, 수건은 내가 던졌어요. 질 것 같아�
 
 ```yaml
 sceneID: "br_fox_bond_05"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "BOND_LINES.fox[4]; 기존 단계·need/mate 없음 유지; 확장 선택 열람은 BR4/5 요청"
@@ -255,6 +263,7 @@ originalLine: "끝까지 코너에 서 줄게요. 지휘관이 수건 찾으면 
 
 ```yaml
 sceneID: "br_fox_camp_01"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "CAMP_LINES.fox[0], q=0, big=0; 기존 답 두 개/순서/점수 유지"
@@ -282,6 +291,7 @@ originalLine: ["…알았어요. 다음부터 지휘관 그릇엔 미리 넣어 
 
 ```yaml
 sceneID: "br_fox_camp_02"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "fox"
 status: "correction"
 runtimeMapping: "CAMP_LINES.fox[1], q=1, big=0; 기존 답 두 개/순서/점수 유지"
@@ -309,6 +319,7 @@ originalLine: ["좋아요. 세게 쥐는 게 아니라 단단하게. …그렇�
 
 ```yaml
 sceneID: "br_fox_camp_03"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "fox"
 status: "correction"
 runtimeMapping: "CAMP_LINES.fox[2], q=2, big=0; 기존 답 두 개/순서/점수 유지"
@@ -336,6 +347,7 @@ originalLine: ["…나도 이번엔 안 던질게.","부럽네. 그럼 옆에서
 
 ```yaml
 sceneID: "br_fox_daily_01"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "PLAZA_LINES.fox[0]"
@@ -362,6 +374,7 @@ originalLine: "고개 너머에서 온 사람들, 다 배고픈 얼굴이었어�
 
 ```yaml
 sceneID: "br_fox_daily_02"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "PLAZA_LINES.fox[1]"
@@ -388,6 +401,7 @@ originalLine: "광장 벤치 고쳤어요. 앉아 봐요. …안 부서지죠?"
 
 ```yaml
 sceneID: "br_fox_daily_03"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "fox"
 status: "correction"
 runtimeMapping: "PLAZA_LINES.fox[2]"
@@ -414,6 +428,7 @@ originalLine: "나비 씨가 또 밥 먹다 잠들었어요. 깨우지 마요, �
 
 ```yaml
 sceneID: "br_fox_daily_04"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "fox"
 status: "correction"
 runtimeMapping: "PLAZA_LINES.fox[3]"
@@ -440,6 +455,7 @@ originalLine: "보리 선생님이 살찐대요. 그래서 반찬을 늘렸어�
 
 ```yaml
 sceneID: "br_fox_daily_05"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "townworld.js fox.lines[0]"
@@ -466,6 +482,7 @@ originalLine: "준비운동부터 해요."
 
 ```yaml
 sceneID: "br_fox_daily_06"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "townworld.js fox.lines[1]"
@@ -492,6 +509,7 @@ originalLine: "끝나면 따뜻한 거 먹고 가요."
 
 ```yaml
 sceneID: "br_fox_daily_07"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -517,6 +535,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_08"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -542,6 +561,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_09"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -567,6 +587,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_10"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P01"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -592,6 +613,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_11"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -617,6 +639,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_12"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -642,6 +665,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_13"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -667,6 +691,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_14"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -692,6 +717,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_15"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"fox","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -717,6 +743,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_16"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -742,6 +769,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_17"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"fox","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -767,6 +795,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_daily_18"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 광장/생활 pool 후보; 자동 추가 미승인"
@@ -792,6 +821,7 @@ canonRefs: ["story.js PLAZA_LINES.fox 530~535","townworld.js fox 298","bond.js p
 
 ```yaml
 sceneID: "br_fox_pair_bori_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"B","anchor":"both_eligible_present","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","One form only: compact result OR optional expanded life scene."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "기존 PAIR_LINES[1] 교정 후보; compactFallback 두 줄만 기존 결과 UI, 확장 마을 큐는 별도 요청"
@@ -819,6 +849,7 @@ originalLine: ["보리 선생님, 오늘은 밥 두 공기예요. 의사 말 안
 
 ```yaml
 sceneID: "br_fox_pair_bori_02"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"fox","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Quality pass: independent multi-line optional scene reserved for growth. Only fox must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 문서 후보; 현행 자동 표시 없음"
@@ -844,6 +875,7 @@ canonRefs: ["RELATIONSHIPS.md fox/bori","context/fox.md"]
 
 ```yaml
 sceneID: "br_fox_pair_nabi_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 문서 후보; 현행 자동 표시 없음"
@@ -869,6 +901,7 @@ canonRefs: ["RELATIONSHIPS.md fox/nabi","story.js PLAZA_LINES.nabi/fox","TIMELIN
 
 ```yaml
 sceneID: "br_fox_pair_nabi_02"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"fox","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 문서 후보; 현행 자동 표시 없음"
@@ -894,6 +927,7 @@ canonRefs: ["RELATIONSHIPS.md fox/nabi","roster.js HEROES.fox/nabi","townworld.j
 
 ```yaml
 sceneID: "br_fox_progress_01"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"raid_form","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -919,6 +953,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.raid_form","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_02"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -944,6 +979,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_1","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_03"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_2","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -969,6 +1005,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_2","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_04"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_3","phaseFloorCandidate":"C1-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -994,6 +1031,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_3","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_05"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -1019,6 +1057,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_4","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_06"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending1","phaseFloorCandidate":"C1-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -1044,6 +1083,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.ending1","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_07"
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"dawn2_1","phaseFloorCandidate":"C2-P01","flowCandidate":"R"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -1069,6 +1109,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn2_1","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_08"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending2","phaseFloorCandidate":"C2-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -1094,6 +1135,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.ending2","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_call"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "MATE_LINES.fox.call"
@@ -1120,6 +1162,7 @@ originalLine: "불렀어요? 도시락 싸 갈게."
 
 ```yaml
 sceneID: "br_fox_star5"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing star5 line separate from candidate optional star reserve; do not double-notify."]}
 owner: "fox"
 status: "correction"
 runtimeMapping: "MATE_LINES.fox.star5"
@@ -1146,6 +1189,7 @@ originalLine: "손발 다 맞았네. 수건은 안 던져요. 같이 끝까지."
 
 ```yaml
 sceneID: "br_fox_sortie"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 출격 카드/컷인 후보"
@@ -1171,6 +1215,7 @@ canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.f
 
 ```yaml
 sceneID: "br_fox_hero_base"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "HEROES.fox.line"
@@ -1197,6 +1242,7 @@ originalLine: "맞는 건 자신 있어요. 빈틈은 더 잘 보고."
 
 ```yaml
 sceneID: "br_fox_shout"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "fox"
 status: "correction"
 runtimeMapping: "SHOUT_LINES.fox"
@@ -1223,6 +1269,7 @@ originalLine: "들어와 봐. 코너엔 내가 있어."
 
 ```yaml
 sceneID: "br_fox_support"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "fox"
 status: "preserve"
 runtimeMapping: "PETS.fox.line"
@@ -1249,6 +1296,7 @@ originalLine: "빈틈 보인다. 거기!"
 
 ```yaml
 sceneID: "br_fox_win"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "fox"
 status: "correction"
 runtimeMapping: "WIN_LINES.fox"
@@ -1275,6 +1323,7 @@ originalLine: "끝까지 섰어요. 수건은 오늘도 내 주머니에."
 
 ```yaml
 sceneID: "br_fox_lose"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 패배 결과 후보"
@@ -1300,6 +1349,7 @@ canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.f
 
 ```yaml
 sceneID: "br_fox_return"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 귀환/휴식 반응"
@@ -1325,6 +1375,7 @@ canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.f
 
 ```yaml
 sceneID: "br_fox_boss"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 보스 카드/결과 컷인 후보"
@@ -1350,6 +1401,7 @@ canonRefs: ["story.js MATE_LINES/WIN_LINES/SHOUT_LINES","roster.js HEROES/PETS.f
 
 ```yaml
 sceneID: "br_fox_fire"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing ending selection preserved."]}
 owner: "fox"
 status: "correction"
 runtimeMapping: "FIRE_LINES.fox 한 줄 교정 후보; chronicle.fireLine 선택 로직 및 ending2 원문 구조 유지"

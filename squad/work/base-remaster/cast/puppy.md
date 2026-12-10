@@ -40,6 +40,7 @@
 
 ```yaml
 sceneID: "br_puppy_discover"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P06","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 L53 카드 전 후보; 표시 큐 HOLD"
@@ -65,6 +66,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "join_puppy"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C2-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"H"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "SCENES.join_puppy 기존 when.join"
@@ -92,6 +94,7 @@ compactFallback: "어머, 뭉치? 마을에 손님이 있다고요? 물건 챙�
 
 ```yaml
 sceneID: "br_puppy_settle"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P06","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"H"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 정착 큐 HOLD"
@@ -117,6 +120,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_bond_01"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "BOND_LINES.puppy[0] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
@@ -144,6 +148,7 @@ compactFallback: "구조비, 안내비, 미소 서비스 비용… 어머, 제�
 
 ```yaml
 sceneID: "br_puppy_bond_02"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "BOND_LINES.puppy[1] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
@@ -171,6 +176,7 @@ compactFallback: "얘는 반짝이, 얘는 금동이, 얘는 왕짤랑이! 만�
 
 ```yaml
 sceneID: "br_puppy_bond_03"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "BOND_LINES.puppy[2] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
@@ -198,6 +204,7 @@ compactFallback: "어제는 세 번, 오늘은 두 번… 단골님 기록인데
 
 ```yaml
 sceneID: "br_puppy_bond_04"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "BOND_LINES.puppy[3] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
@@ -225,6 +232,7 @@ compactFallback: "그날 밤 마지막 표를 제가 팔았어요. 지금은 한
 
 ```yaml
 sceneID: "br_puppy_bond_05"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "BOND_LINES.puppy[4] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
@@ -254,6 +262,7 @@ compactFallback: "저 이제 매출 장부 안 써요! 돈보다 추억이 소�
 
 ```yaml
 sceneID: "br_puppy_camp_01"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.puppy[0] q 순서/답 둘/big=0/need 유지"
@@ -282,6 +291,7 @@ big: 0
 
 ```yaml
 sceneID: "br_puppy_camp_02"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.puppy[1] q 순서/답 둘/big=0/need 유지"
@@ -310,6 +320,7 @@ big: 0
 
 ```yaml
 sceneID: "br_puppy_camp_03"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.puppy[2] q 순서/답 둘/big=0/need 유지"
@@ -340,6 +351,7 @@ big: 0
 
 ```yaml
 sceneID: "br_puppy_daily_01"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P06"}
 owner: "puppy"
 status: "preserve"
 runtimeMapping: "PLAZA_LINES.puppy[0] 기존 광장 배열"
@@ -365,6 +377,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_02"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P06"}
 owner: "puppy"
 status: "preserve"
 runtimeMapping: "PLAZA_LINES.puppy[1] 기존 광장 배열"
@@ -390,6 +403,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_03"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "puppy"
 status: "revise"
 runtimeMapping: "PLAZA_LINES.puppy[2] 기존 광장 배열"
@@ -416,6 +430,7 @@ originalLine: "뭉치 퍼레이드 시절 사진 있는데, 얼마에 살래요?
 
 ```yaml
 sceneID: "br_puppy_daily_04"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "puppy"
 status: "revise"
 runtimeMapping: "PLAZA_LINES.puppy[3] 기존 광장 배열"
@@ -442,6 +457,7 @@ originalLine: "뭉치가 사진 사 갔어요. 정가로요. 귀엽죠?"
 
 ```yaml
 sceneID: "br_puppy_daily_05"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P06"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -467,6 +483,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_06"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P06"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -492,6 +509,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_07"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P06"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -517,6 +535,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_08"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -542,6 +561,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_09"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P06"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -567,6 +587,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_10"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -592,6 +613,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_11"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -617,6 +639,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_12"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -642,6 +665,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_13"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"puppy","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -667,6 +691,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_14"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -692,6 +717,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_15"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -717,6 +743,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_16"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"puppy","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 idle 후보; 표시/조건 HOLD"
@@ -742,6 +769,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_17"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 고인연 후보; 표시/조건 HOLD"
@@ -767,6 +795,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_18"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 고인연 후보; 표시/조건 HOLD"
@@ -792,6 +821,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_19"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 고인연 후보; 표시/조건 HOLD"
@@ -817,6 +847,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_20"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R4","anchor":"after_settle_and_existing_guard","publicBondCandidate":4,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 고인연 후보; 표시/조건 HOLD"
@@ -842,6 +873,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_21"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R5","anchor":"after_settle_and_existing_guard","publicBondCandidate":5,"requiresActualCombatOwnership":true,"actualReadRequired":["br_puppy_bond_05"],"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 고인연 후보; 표시/조건 HOLD"
@@ -867,6 +899,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_daily_22"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R5","anchor":"after_settle_and_existing_guard","publicBondCandidate":5,"requiresActualCombatOwnership":true,"actualReadRequired":["br_puppy_bond_05"],"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 고인연 후보; 표시/조건 HOLD"
@@ -894,6 +927,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_pair_mungchi_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"B","anchor":"both_eligible_present","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 생활형 공동 장면 HOLD"
@@ -919,6 +953,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_pair_mungchi_02"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified."]}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 생활형 공동 장면 HOLD"
@@ -944,6 +979,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_pair_mungchi_03"
+placement: {"state":"draft","kind":"pair","role":"EXISTING_RESULT_HOOK","review":"cross_review_inherited_placement_first_pass","band":"RESULT","anchor":"after_both_eligible_and_existing_guard","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "puppy"
 status: "preserve"
 runtimeMapping: "PAIR_LINES[0] 기존 배열/첫 매치"
@@ -971,6 +1007,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_progress_01"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"legacy_guard_contact","notes":["Legacy trigger/owner=총괄; source guard unchanged; verify exact hook, not town rewrite.","Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "총괄"
 status: "preserve"
 runtimeMapping: "SCENES.ending1 내 기존 짤랑 줄"
@@ -996,6 +1033,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_progress_02"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending1","phaseFloorCandidate":"C1-END","notes":["Legacy trigger/owner=총괄; source guard unchanged; verify exact hook, not town rewrite.","Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "총괄"
 status: "preserve"
 runtimeMapping: "SCENES.prologue2 내 기존 줄"
@@ -1021,6 +1059,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_progress_03"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"legacy_guard_call_after_ending1","notes":["Legacy trigger/owner=총괄; source guard unchanged; verify exact hook, not town rewrite.","Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "총괄"
 status: "preserve"
 runtimeMapping: "기존 hire 마을 진행 줄"
@@ -1046,6 +1085,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_progress_04"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"legacy_guard_result_after_ending1","notes":["Legacy trigger/owner=총괄; source guard unchanged; verify exact hook, not town rewrite.","Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "총괄"
 status: "preserve"
 runtimeMapping: "기존 hired 마을 진행 줄"
@@ -1071,6 +1111,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_progress_05"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"confession","phaseFloorCandidate":"C1-P06","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 선택 반응 HOLD"
@@ -1096,6 +1137,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_progress_06"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending1","phaseFloorCandidate":"C1-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 선택 반응 HOLD"
@@ -1121,6 +1163,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_progress_07"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 선택 반응 HOLD"
@@ -1146,6 +1189,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_progress_08"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"tape5","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 선택 반응 HOLD"
@@ -1171,6 +1215,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_progress_09"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending2","phaseFloorCandidate":"C2-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 선택 반응 HOLD"
@@ -1196,6 +1241,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_progress_10"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"patrol_after_ending2","phaseFloorCandidate":"POST","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 순찰 반응 HOLD"
@@ -1223,6 +1269,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_combat_01"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "puppy"
 status: "preserve"
 runtimeMapping: "MATE_LINES.puppy.call"
@@ -1248,6 +1295,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_combat_02"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "puppy"
 status: "preserve"
 runtimeMapping: "MATE_LINES.puppy.star5"
@@ -1273,6 +1321,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_combat_03"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "puppy"
 status: "preserve"
 runtimeMapping: "HEROES.puppy.line"
@@ -1298,6 +1347,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_combat_04"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "puppy"
 status: "preserve"
 runtimeMapping: "PETS.puppy.line"
@@ -1323,6 +1373,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_combat_05"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "puppy"
 status: "revise"
 runtimeMapping: "WIN_LINES.puppy"
@@ -1349,6 +1400,7 @@ originalLine: "오늘 장사 끝~ 손님 전원 무사 귀가예요."
 
 ```yaml
 sceneID: "br_puppy_combat_06"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "puppy"
 status: "preserve"
 runtimeMapping: "SHOUT_LINES.puppy"
@@ -1374,6 +1426,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_combat_07"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 패배 결과 후보 HOLD"
@@ -1399,6 +1452,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_combat_08"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 스킬 컷인 후보 HOLD"
@@ -1424,6 +1478,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_combat_09"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 줍줍 결과 후보 HOLD"
@@ -1451,6 +1506,7 @@ canonRefs: ["context/puppy.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","asse
 
 ```yaml
 sceneID: "br_puppy_fire"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing ending selection preserved."]}
 owner: "puppy"
 status: "preserve"
 runtimeMapping: "FIRE_LINES.puppy 기존 선정/출력 유지"

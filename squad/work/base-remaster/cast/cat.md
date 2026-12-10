@@ -38,6 +38,7 @@
 
 ```yaml
 sceneID: "br_cat_discover"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 L23 card 전 후보; 미노출 시 join_cat에 발견 지문 통합"
@@ -63,6 +64,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "join_cat"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "SCENES.join_cat 기존 when.join 유지"
@@ -90,6 +92,7 @@ compactFallback: "아, 회사가 없구나. 와. 저도 같이 가겠습니다. 
 
 ```yaml
 sceneID: "br_cat_settle"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P03","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 획득 후 정착 큐 후보"
@@ -115,6 +118,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_bond_01"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "BOND_LINES.cat[0] 기존 위치; p=0/s=1; 확장 또는 compact 하나만"
@@ -142,6 +146,7 @@ compactFallback: "계획대로 됐어요! …제 몫을 빼먹었군요. 같이 
 
 ```yaml
 sceneID: "br_cat_bond_02"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "BOND_LINES.cat[1] 기존 위치; p=10/s=2; 확장 또는 compact 하나만"
@@ -169,6 +174,7 @@ compactFallback: "지휘관님의 판단을 기록하고 있습니다. 아, 뒤�
 
 ```yaml
 sceneID: "br_cat_bond_03"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "BOND_LINES.cat[2] 기존 위치; p=30/s=3; 확장 또는 compact 하나만"
@@ -196,6 +202,7 @@ compactFallback: "사고 때 ‘사상자 없음’을 제가 쳤습니다. 여�
 
 ```yaml
 sceneID: "br_cat_bond_04"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "BOND_LINES.cat[3] 기존 위치; p=60/s=4; 확장 또는 compact 하나만"
@@ -223,6 +230,7 @@ compactFallback: "오후 일정은 변경입니다! 이 계획서로 종이비�
 
 ```yaml
 sceneID: "br_cat_bond_05"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "BOND_LINES.cat[4] 기존 위치; p=100/s=5; 확장 또는 compact 하나만"
@@ -250,6 +258,7 @@ compactFallback: "칭찬 기록이 더 두꺼워졌어요. …지휘관님, 내�
 
 ```yaml
 sceneID: "br_cat_camp_01"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.cat[0] q=0; 기존 두 답과 big=0, campWho/answerCamp 유지"
@@ -278,6 +287,7 @@ big: 0
 
 ```yaml
 sceneID: "br_cat_camp_02"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.cat[1] q=1; 기존 두 답과 big=0, campWho/answerCamp 유지"
@@ -306,6 +316,7 @@ big: 0
 
 ```yaml
 sceneID: "br_cat_camp_03"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.cat[2] q=2; 기존 두 답과 big=0, campWho/answerCamp 유지"
@@ -334,6 +345,7 @@ big: 0
 
 ```yaml
 sceneID: "br_cat_daily_01"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "광장 기존 PLAZA_LINES.cat[0] 교정"
@@ -360,6 +372,7 @@ originalLine: "광장 게시판 글씨가 삐뚤어서 다시 붙였습니다. �
 
 ```yaml
 sceneID: "br_cat_daily_02"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.cat[1] 교정"
@@ -386,6 +399,7 @@ originalLine: "오늘 할 일: 없음. 처음 써 봅니다. 손이 떨리네요
 
 ```yaml
 sceneID: "br_cat_daily_03"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.cat[2] 교정"
@@ -412,6 +426,7 @@ originalLine: "모루 님이 점심을 세 번 주셨습니다. 거절하는 법
 
 ```yaml
 sceneID: "br_cat_daily_04"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"L","anchor":"later_context"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.cat[3] 원문 보존"
@@ -438,6 +453,7 @@ originalLine: "온천에서 30분이나 아무것도 안 했어요. 기록입니
 
 ```yaml
 sceneID: "br_cat_daily_05"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "townworld.MATES.cat.lines 교정"
@@ -464,6 +480,7 @@ originalLine: "이름이 빠졌으면 꼭 말해 줘요."
 
 ```yaml
 sceneID: "br_cat_daily_06"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "townworld.MATES.cat.lines 보존"
@@ -490,6 +507,7 @@ originalLine: "구조 기록을 정리하고 있어요."
 
 ```yaml
 sceneID: "br_cat_daily_07"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P03"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -515,6 +533,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_08"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -540,6 +559,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_09"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -565,6 +585,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_10"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -590,6 +611,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_11"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -615,6 +637,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_12"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -640,6 +663,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_13"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -665,6 +689,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_14"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -690,6 +715,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_15"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -715,6 +741,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_16"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -740,6 +767,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_17"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -765,6 +793,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_18"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 생활 후보"
@@ -790,6 +819,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_daily_19"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 짧은 생활 컷; 방울 기존 두 소유 장면과 별개"
@@ -815,6 +845,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_pair_newt_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Quality pass: independent multi-line optional scene reserved for growth. Only cat must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 교류; cat owner"
@@ -840,6 +871,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_pair_newt_02"
+placement: {"state":"draft","kind":"pair","role":"EXISTING_RESULT_HOOK","review":"cross_review_inherited_placement_first_pass","band":"RESULT","anchor":"after_both_eligible_and_existing_guard","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "PAIR_LINES 기존 cat/newt 쌍 배열 위치 보존"
@@ -866,6 +898,7 @@ originalLine: "쪽지 양반, 오늘 일정표에 노래 한 소절 넣어 두�
 
 ```yaml
 sceneID: "br_cat_progress_01"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_3","phaseFloorCandidate":"C1-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -891,6 +924,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_02"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_4","phaseFloorCandidate":"C1-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -916,6 +950,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_03"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_5","phaseFloorCandidate":"C1-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -941,6 +976,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_04"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending1","phaseFloorCandidate":"C1-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -966,6 +1002,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_05"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"tape1","phaseFloorCandidate":"C2-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -991,6 +1028,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_06"
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","flowCandidate":"I"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -1016,6 +1054,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_07"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -1041,6 +1080,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_08"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"tape5","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -1066,6 +1106,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_09"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"chief56","phaseFloorCandidate":"C2-P06","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -1091,6 +1132,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_10"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending2","phaseFloorCandidate":"C2-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
@@ -1116,6 +1158,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_combat_call"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "MATE_LINES.cat.call"
@@ -1142,6 +1185,7 @@ originalLine: "호출 확인했습니다. 일정 비워 두겠습니다. …제 
 
 ```yaml
 sceneID: "br_cat_combat_star5"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing star5 line separate from candidate optional star reserve; do not double-notify."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "MATE_LINES.cat.star5"
@@ -1168,6 +1212,7 @@ originalLine: "손발이 맞는다는 게 이런 거군요. 메모해 두겠습�
 
 ```yaml
 sceneID: "br_cat_combat_lead"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 대장 출격 후보"
@@ -1193,6 +1238,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_combat_paper"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 결과형 후보; kitLoss cause gate"
@@ -1218,6 +1264,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_combat_skill"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "HEROES.cat.line / skill; 기존 컷인·아이콘 유지"
@@ -1244,6 +1291,7 @@ originalLine: "결재 났습니다. 바로 진행하겠습니다."
 
 ```yaml
 sceneID: "br_cat_combat_sup"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "PETS.cat.line"
@@ -1270,6 +1318,7 @@ originalLine: "양옆 커버, 들어갑니다."
 
 ```yaml
 sceneID: "br_cat_combat_win"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "WIN_LINES.cat"
@@ -1296,6 +1345,7 @@ originalLine: "보고서: 사상자 없음. …이번엔 사실입니다."
 
 ```yaml
 sceneID: "br_cat_combat_lose"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 결과 후보"
@@ -1321,6 +1371,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_combat_level"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 육성 후보"
@@ -1346,6 +1397,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_combat_shout"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "SHOUT_LINES.cat"
@@ -1372,6 +1424,7 @@ originalLine: "결재 났습니다. 서명은 같이 하셨습니다!"
 
 ```yaml
 sceneID: "br_cat_combat_raid"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 일반 방어전 대사 후보"
@@ -1397,6 +1450,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_combat_return"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 귀환 후보"
@@ -1422,6 +1476,7 @@ canonRefs: ["context/cat.md","CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_fire"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing ending selection preserved."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "FIRE_LINES.cat 원문 보존"

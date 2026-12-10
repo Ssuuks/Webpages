@@ -58,6 +58,7 @@
 
 ```yaml
 sceneID: "join_nabi"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P02","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "SCENES.join_nabi 기존 ID 교정"
@@ -84,6 +85,7 @@ originalLine: "…너희가 그 시끄러운 부대? 기지가 너무 조용해�
 
 ```yaml
 sceneID: "br_nabi_settle"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P02","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "신규 정착 큐 후보; 현재 없음"
@@ -109,6 +111,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_bond_01"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.nabi[0] 기존 위치; p=0 / s=1; 확장 또는 compact 한 종류만"
@@ -136,6 +139,7 @@ compactFallback: "너랑은 말이 잘 통하네. …옆에 좀 더 있어."
 
 ```yaml
 sceneID: "br_nabi_bond_02"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.nabi[1] 기존 위치; p=10 / s=2; 확장 또는 compact 한 종류만"
@@ -163,6 +167,7 @@ compactFallback: "거기 아니야. 네 자리 저기."
 
 ```yaml
 sceneID: "br_nabi_bond_03"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.nabi[2] 기존 위치; p=30 / s=3; 확장 또는 compact 한 종류만"
@@ -190,6 +195,7 @@ compactFallback: "오늘은 왜 안 와? 기다렸잖아."
 
 ```yaml
 sceneID: "br_nabi_bond_04"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.nabi[3] 기존 위치; p=60 / s=4; 확장 또는 compact 한 종류만"
@@ -217,6 +223,7 @@ compactFallback: "그 녹음, 내 목소리 맞아. 기지에 혼자 남아서 �
 
 ```yaml
 sceneID: "br_nabi_bond_05"
+placement: {"state":"reference_only","kind":"bond","role":"PRESERVE_UNCHANGED","review":"excluded"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.nabi[4] 기존 위치; p=100 / s=5; 확장 또는 compact 한 종류만"
@@ -244,6 +251,7 @@ compactFallback: "아무 일도 없어. 그냥 네 옆에 있고 싶어서."
 
 ```yaml
 sceneID: "br_nabi_camp_01"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.nabi[0] 기존 q/답/big 유지"
@@ -271,6 +279,7 @@ big: 1
 
 ```yaml
 sceneID: "br_nabi_camp_02"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.nabi[1] 기존 q/답/big 유지"
@@ -298,6 +307,7 @@ big: 0
 
 ```yaml
 sceneID: "br_nabi_camp_03"
+placement: {"state":"draft","kind":"camp","role":"PRESERVE_CAMP_CONTRACT","review":"branch_review_pending","notes":["Existing cadence, q, reward, choice and guard unchanged; optional discovery surface only, not a new unlock."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.nabi[2] 기존 q/답/big 유지"
@@ -325,6 +335,7 @@ big: 0
 
 ```yaml
 sceneID: "br_nabi_daily_01"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.nabi[0] 보존"
@@ -350,6 +361,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_02"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -375,6 +387,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_03"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -400,6 +413,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_04"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -425,6 +439,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_05"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -450,6 +465,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_06"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -475,6 +491,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_07"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -500,6 +517,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_08"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -525,6 +543,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_09"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -550,6 +569,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_10"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -575,6 +595,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_11"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R2","anchor":"after_settle_and_existing_guard","publicBondCandidate":2,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -600,6 +621,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_12"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -625,6 +647,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_13"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -650,6 +673,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_14"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -675,6 +699,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_15"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.nabi[2] 보존"
@@ -700,6 +725,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_16"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.nabi[3] 보존"
@@ -725,6 +751,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_17"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -750,6 +777,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_18"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -775,6 +803,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_19"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"R3","anchor":"after_settle_and_existing_guard","publicBondCandidate":3,"requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; public bond s, not raw points; no modification of bond itself."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -800,6 +829,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_20"
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"S5","anchor":"C2-P04","starCandidate":5,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -825,6 +855,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_pair_sprite_01"
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S4","anchor":"C2-P01","starCandidate":4,"starOwner":"nabi","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Quality pass: independent multi-line optional scene reserved for growth. Only nabi must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "신규 생활 교류 후보; PAIR_LINES 전투 덱과 별개"
@@ -850,6 +881,7 @@ canonRefs: ["RELATIONSHIPS.md nabi–sprite","CHARACTERS.md §3.3/§5.2","townwo
 
 ```yaml
 sceneID: "br_nabi_progress_first_residual"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"first_residual_actual","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "1회차 잔재/몽유병자 구분 공개 뒤; 선택 반응 후보, 메인 원문 보존"
@@ -875,6 +907,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c1_snow"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_2","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "1회차 2장 종료 뒤; 선택 반응 후보, 메인 원문 보존"
@@ -900,6 +933,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c1_end"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending1","phaseFloorCandidate":"C1-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "1회차 엔딩 뒤; 선택 반응 후보, 메인 원문 보존"
@@ -925,6 +959,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_20"
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"dawn2_2","phaseFloorCandidate":"C2-P02","flowCandidate":"M"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "dawn2_2 기존 장면; 선택 반응 후보, 메인 원문 보존"
@@ -950,6 +985,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_30"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "deulkkak 해독 이후; 선택 반응 후보, 메인 원문 보존"
@@ -975,6 +1011,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_30_choice"
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"deulkkak","phaseFloorCandidate":"C2-P03","flowCandidate":"I"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "deulkkak 해독 이후 별도 반응; 선택 반응 후보, 메인 원문 보존"
@@ -1000,6 +1037,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_40"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "lastline 이후; 선택 반응 후보, 메인 원문 보존"
@@ -1025,6 +1063,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_50"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn2_5","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "dawn2_5 이후; 선택 반응 후보, 메인 원문 보존"
@@ -1050,6 +1089,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c2_end"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"ending2","phaseFloorCandidate":"C2-END","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "2회차 엔딩 기존 경계 의미; 선택 반응 후보, 메인 원문 보존"
@@ -1075,6 +1115,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_patrol"
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"patrol_after_ending2","phaseFloorCandidate":"POST","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "순찰 진입 뒤; 선택 반응 후보, 메인 원문 보존"
@@ -1100,6 +1141,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_combat_call"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "MATE_LINES.nabi.call"
@@ -1125,6 +1167,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_combat_star5"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing star5 line separate from candidate optional star reserve; do not double-notify."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "MATE_LINES.nabi.star5"
@@ -1150,6 +1193,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_combat_sortie_lead"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "편성/출격 카드 후보"
@@ -1175,6 +1219,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_combat_sortie_support"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "지원 카드 후보"
@@ -1200,6 +1245,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_combat_sniper"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "짝 특수병 카드 후보"
@@ -1225,6 +1271,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_combat_skill"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "스킬 컷인/카드 기존 후보"
@@ -1250,6 +1297,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_combat_win"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "WIN_LINES.nabi 교정"
@@ -1275,6 +1323,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_combat_shout"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "SHOUT_LINES.nabi 후보"
@@ -1300,6 +1349,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_fire"
+placement: {"state":"draft","kind":"other","role":"PRESERVE_EXISTING_TRIGGER","review":"hook_semantic_review_pending","notes":["Existing ending selection preserved."]}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "FIRE_LINES.nabi 기존 그대로"
