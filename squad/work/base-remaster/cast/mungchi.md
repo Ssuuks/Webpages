@@ -920,7 +920,7 @@ canonRefs: ["RELATIONSHIPS.md 뭉치–방울","STORY.md §6 건물표","story.j
 
 ```yaml
 sceneID: "br_mungchi_progress_01"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L5 첫 결성 이후 안전 귀환","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"R","firstOfferCandidate":"P02 L6~9","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L5 첫 결성 이후 안전 귀환","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"R","firstOfferCandidate":"P02 L6~9","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
@@ -933,11 +933,11 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "수비대 결성 직접 반응"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"수비대가 생겼으니 출격해도 마을에 남아서 지켜 줄 사람이 있겠네. 조금 마음이 놓여!"}]
+lines: [{"who":"narr","text":"뭉치가 출격하는 부대 옆에서 수비대원들에게 손을 흔든다."},{"who":"mungchi","text":"마을 부탁한다! 우리 금방 올게!"},{"who":"narr","text":"뭉치가 지휘관 쪽으로 돌아선다."},{"who":"mungchi","text":"출격해도 여기에 남아 지켜 줄 사람이 있네. 조금 마음이 놓여!"}]
 cue: "장면 내용을 생각하며 지휘관에게 말함"
-estimatedReadingSeconds: 5
+estimatedReadingSeconds: 10
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
-variants: "경보 중 강제 발화 금지; 기존 RAID_LINES 우선; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
+variants: "경보 중 강제 발화 금지; 실제 수비대·출격 준비 현장 필요, 미표현 시 기존 마지막 반응만. 기존 RAID_LINES 우선; 최신 공개 게이트 우선으로 과거 감정 반복 방지."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","story.js SCENES.raid_form","CANON.md"]
 ```
