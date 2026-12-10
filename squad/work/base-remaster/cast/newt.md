@@ -1,6 +1,6 @@
 # BR3 영차(newt) — 일할 땐 반장, 쉴 땐 영차
 
-**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 39/당시 36세. 점검 연기 도장·비번 뒤 발전소 정상 근무 및 안전 점검. 대침식 뒤 설비·인원 보호. 사고 전체 tape5, 쉬지 못한 과거 기존 가드. [공통 연표](../TIMELINE.md) / [행적 매트릭스](../BR4-THREE-YEAR-MATRIX.md) 우선. 아래 상충하는 구 연령·연표는 이력. 인연 구조/ID/보상 불변.
+**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 39/당시 36세. 점검 연기 도장·비번 뒤 발전소 정상 근무 및 안전 점검. 대침식 뒤 설비·인원 보호. 사고 전체 C2-P05 공개(기존 tape5 ID 이행 검증), 쉬지 못한 과거 기존 가드. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
 기준 main `0e733c352508e9095ddf5c0ef994d5dfedf21c34`. #164·167·168 머지 확인, #165 영차 후속 연구 `5f7502e56fd18530eabfb6ca3907bf1713df6865` 별도 열린 백로그. 사용자 39세 변경 및 털털한 아줌마→현장 장인/포용력→인연 후반의 드문 쑥스러움, 직접 밈을 인연3·5에 집중, 망치 개그와 사건 중심 코미디, 인연4의 눈물과 인연5의 포옹을 반영한 사용자 승인 방향으로 재설계. 문서 한 파일만; 제품 구현 승인 아님.
 
@@ -63,7 +63,7 @@ estimatedReadingSeconds: 15
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "카드 선행 미지원 또는 놓친 경우 join_newt 첫 지문으로 회상; 영입·전투 지연 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### join_newt — 새 반장 양반
@@ -89,7 +89,7 @@ estimatedReadingSeconds: 26
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "기존 소유·정산·획득 카드 그대로. 늦은 합류 표시 시 그날 갱도에서 만난 회상. 새 구조 성공·추가 전투 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "협곡 갱도 입구. 어디선가 노랫소리가 들린다. / 허허, 종소리 듣고 왔나! 어깨 좀 빌려 주게. 영차! …허리야."
 compactFallback: "허허, 어깨 좀 빌려 주게. 영차! …허리야. 자네 마을에도 손볼 데가 많겠지? 공구 챙겨 가겠네!"
 ```
@@ -117,7 +117,7 @@ estimatedReadingSeconds: 20
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_bond_01 — 드디어 알아주는 사람이!
@@ -143,7 +143,7 @@ estimatedReadingSeconds: 32
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "성인 영차의 퇴근 후 식사. 지휘관 음주·새 발화 없음. 수첩은 지문 소품, 아이템/수집/신규 시스템 없음. 늦은 해금도 독립 성립. 망치 개그는 일상 대사와 반복 가능한 대표 농담."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "허허, 새 반장님인가! 인사 노래 한 소절 받게나. 영차~"
 compactFallback: "망치가 화나면 어떻게 되는지 아나? 망치겠지! 허허허! 거 봐, 웃기잖아! 자네 잘 만났네. 수첩에 아직 쉰 개쯤 남았거든!"
 bondStage: 1
@@ -172,7 +172,7 @@ estimatedReadingSeconds: 37
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "빈 잔으로 확인하고 술을 마시기 전에 안전하게 수리를 끝낸다. 술상은 장면 소품, 신규 가구 설치·제작 기능·경제·재화 없음. 지휘관 음주/신규 발화 없음. 선행 인연 열람 없이도 성립; 늦은 해금 현재형."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "대장간 화덕 불 지피는 거 같이 하세! 장작은 내가, 박수는 자네가!"
 compactFallback: "술 한 방울 안 마셨는데 벌써 세상이 기우는구먼! 허허허! 어딜 가져가나, 이미 내 건데! 다리 길이 맞추는 법은 내가 가르쳐 주겠네."
 bondStage: 2
@@ -201,7 +201,7 @@ estimatedReadingSeconds: 24
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "사용자 승인 직접 밈 첫 장면(인연5는 별도 최대 인연 보상). 확장과 compact는 택일, 둘 다 출력 금지. 지휘관 연령/성별/연애 확정 없음. 잔치·꽃·꽃병은 연출 소품, 보상/장식 설치 아님. 늦은 해금 시 오늘의 작은 모임을 마친 장면; 전 단계 미열람도 완결. 얼굴이 붉어지는 희귀 표정 후보."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "트럭 위에선 노래가 잘 퍼지지. 자네가 박자를 맞추니 다들 잠이 잘 오더구먼."
 compactFallback: "허허, 이런 건 예쁜 처자들한테나 주는 걸세. ……정말 나 주는 건가? 아줌마를 놀리면 안 돼."
 bondStage: 3
@@ -230,7 +230,7 @@ estimatedReadingSeconds: 49
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "need:dawn1_5 보존. tape5 이전 전체 인과/본사·쪽지·촌장 책임 연결 금지. 사고 직접 목격 없음. 점검은 실제 작업 완료 후 서사적 확인이며 신규 안전·근무 시스템이나 책임 면제 없음. dawn2_5/ending2 뒤 늦게 해금되면 처음 지휘관에게 현장을 맡겼던 때의 회상으로 동일 대사(현재 재발 아님); 이전 인연 미열람도 완결. 눈물·손잡기는 지문 우선. 실제 사후 점검/시설 상태 변경 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "점검 연기 서류에 도장 찍은 게 날세. 그날 비번이었고. …그 뒤로 쉬는 날을 못 쓰겠더군."
 compactFallback: "점검 연기 서류에 도장 찍은 게 날세. 그날은 비번이었고. 그 뒤로 쉬는 게 무서웠어. ……오늘은 자네가 확인해 줬지. (수건으로 눈가를 닦는다.) 고맙네. 오늘은 마음 놓고 쉬어도 되겠군."
 bondStage: 4
@@ -259,7 +259,7 @@ estimatedReadingSeconds: 43
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "사용자 승인 직접 밈 집중 장면. 인연3과 5에만 직접 밈을 쓰고 일상/전투에서는 반복하지 않는다. 확장/compact/원문 택일. 지휘관의 나이·성별·연애 확정이나 별도 선택/보상/방문 기능 없음. 가까이 앉는 행동과 포옹은 비성적 친밀감의 연출 후보; 지문 우선, 신규 동작 구현 HOLD. 전 단계 미열람·엔딩 이후 해금도 독립 성립."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "약속하지. 다음 점검은 안 미뤄. 자네 쉬는 날도 내가 챙겨 줌세!"
 compactFallback: "허허! 사람 보는 눈이 아주 좋구먼! 이런 아줌마가 뭐가 좋다고. ……나라도 괜찮겠어? 아유, 내가 미쳤지, 진짜. 나중에 후회한다고 딴소리하기 없기다?"
 bondStage: 5
@@ -290,7 +290,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "질문/답/순서/big 원문 유지. 반복 소비 없음. 기존 q가 지나갔으면 강제 재생 없음. 모닥불3은 dawn1_5 이전 잠금."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "자네, 노동요 한 소절 아나? 모르면 내가 메기지!"
 answers: [["같이 부르자","그렇지! 영차~ 하면 영차! …허허, 목청 좋구먼!"],["듣기만 할게","허허, 듣는 사람도 있어야 노래가 살지. 크게 박수나 쳐 주게!"]]
 big: 0
@@ -320,7 +320,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "질문/답/순서/big 원문 유지. 반복 소비 없음. 기존 q가 지나갔으면 강제 재생 없음. 모닥불3은 dawn1_5 이전 잠금."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "허허, 퀴즈일세. 발전소에서 제일 힘센 사람은?"
 answers: [["영차 반장님","허허허! 정답일세! 상으로 아재 개그 하나 더 해 주지."],["전기?","…자네, 나보다 개그가 세구먼. 허허, 졌네!"]]
 big: 1
@@ -350,7 +350,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "질문/답/순서/big 원문 유지. 반복 소비 없음. 기존 q가 지나갔으면 강제 재생 없음. 모닥불3은 dawn1_5 이전 잠금."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "지휘관, 혼자 짊어진 거 있지?"
 answers: [["있어. 같이 들어 줘","그렇지! 그 말 기다렸다. 영차!"],["없어","허허, 거짓말은 발전소 앞에서 안 통해."]]
 big: 0
@@ -382,7 +382,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_02 — 망치 개그
@@ -408,7 +408,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "허허, 오늘의 아재 개그: 발전소가 왜 쉬냐고? 전기가 나가서! …웃어 주게."
 ```
 
@@ -435,7 +435,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_04 — 불씨의 낮잠
@@ -461,7 +461,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "기존 화덕/불씨 조건이 실제 충족될 때만 확장 표시; 기존 원문 대조. 불씨 행동은 총괄 검수. 미개방 시 생략."
 crossReview: ["총괄(불씨)","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_05 — 제자리
@@ -487,7 +487,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_06 — 손볼 곳
@@ -513,7 +513,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "오늘은 이쪽부터 손볼게요."
 ```
 
@@ -540,7 +540,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_08 — 긴 자랑
@@ -566,7 +566,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_09 — 안전핀
@@ -592,7 +592,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "안전핀 확인 대상이 있는 가상 소품 작업 직전만. 실제 장비·고장·피해 단정 없음; 맥락 없으면 미표시."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_10 — 손을 씻고
@@ -618,7 +618,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_11 — 술보다 안주
@@ -644,7 +644,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "음주는 영차 개인 선택. 지휘관과 동료에게 강요 없음; 재료/보상/실제 식사 수치 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_12 — 반장과 반찬
@@ -670,7 +670,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_13 — 노래가 길다
@@ -696,7 +696,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_14 — 밥부터
@@ -722,7 +722,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_15 — 반장도 실수
@@ -748,7 +748,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_16 — 좋은 손
@@ -774,7 +774,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "실제 수리 도움 장면 없으면 사용 금지. 제품 성장 수치나 실제 작업 능력 확정 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_17 — 못 이기는 척
@@ -800,7 +800,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "긴급/위험 작업/이미 음주한 상태 제외. 업무 지연/경제 보상 없음. 고인연 별도 가드 미지원이면 보류."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_18 — 기다렸네
@@ -826,7 +826,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "특정 선물 열람 전제 없음. 지휘관 발화 추가 없음. 고인연 가드 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_19 — 한 잔의 여유
@@ -852,7 +852,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "소품·동작 미지원 시 기존 초상+지문. 현장 부재/경보/조건 불충족 시 생략; 엔딩 이후에도 성립하는 현재형. 신규 수치·재화·저장 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_daily_20 — 그냥 자네
@@ -878,7 +878,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "의무·작전 회피 권유 아님. 비경보 휴식 한정; 고인연 가드 미지원 시 보류."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ## F. 영차 소유 공동 장면
@@ -906,7 +906,7 @@ estimatedReadingSeconds: 25
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "새 작업 기능·재료 없음. 무리한 힘겨루기/부상 없음. 한쪽 부재·경보·장소 미지원 시 생략."
 crossReview: ["fox 작가","총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_pair_fox_02 — 반장의 심판
@@ -932,7 +932,7 @@ estimatedReadingSeconds: 27
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "안전한 가벼운 놀이 연출; 실제 힘 능력치·부상·대련 시스템/보상 없음. 공동 배치 미지원 시 보류."
 crossReview: ["fox 작가","총괄","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ## G. 진행 반응
@@ -960,7 +960,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "해당 조건 이후만; 진행 이미 끝났으면 당시 상황 회상 또는 생략. 기존 메인 대사·엔딩·정산 변경 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_progress_lava_43 — 협곡 길
@@ -986,7 +986,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "해당 조건 이후만; 진행 이미 끝났으면 당시 상황 회상 또는 생략. 기존 메인 대사·엔딩·정산 변경 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_progress_lava_50 — 발전소 정지
@@ -1012,7 +1012,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "해당 조건 이후만; 진행 이미 끝났으면 당시 상황 회상 또는 생략. 기존 메인 대사·엔딩·정산 변경 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_progress_forge — 화덕 앞
@@ -1038,7 +1038,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "해당 조건 이후만; 진행 이미 끝났으면 당시 상황 회상 또는 생략. 기존 메인 대사·엔딩·정산 변경 없음."
 crossReview: ["총괄(메인/불씨)","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_progress_park — 공원 길
@@ -1064,7 +1064,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "해당 조건 이후만; 진행 이미 끝났으면 당시 상황 회상 또는 생략. 기존 메인 대사·엔딩·정산 변경 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_progress_ending1 — 첫 귀환
@@ -1090,7 +1090,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "해당 조건 이후만; 진행 이미 끝났으면 당시 상황 회상 또는 생략. 기존 메인 대사·엔딩·정산 변경 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_progress_cycle2 — 다시 가는 협곡
@@ -1116,7 +1116,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "해당 조건 이후만; 진행 이미 끝났으면 당시 상황 회상 또는 생략. 기존 메인 대사·엔딩·정산 변경 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_progress_tape5 — 발전소 기록
@@ -1128,10 +1128,10 @@ owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
 event: "progress_tape5"
-condition: "joined(newt) AND seen(tape5) AND tape5 해독/공개 및 dawn2_5 이후 총괄 검수; 책임 선언 원문 별도 AND seen(dawn2_5)"
+condition: "joined(newt) AND seen(tape5) AND C2-P05 발전소 기록과 사고 인과 실제 공개 및 dawn2_5 이후 총괄 검수; 책임 선언 원문 별도 AND seen(dawn2_5)"
 requiredJoins: ["newt"]
 requiredSeen: ["tape5","dawn2_5"]
-cycleLStars: "tape5 해독/공개 및 dawn2_5 이후 총괄 검수; 책임 선언 원문 별도"
+cycleLStars: "C2-P05 발전소 기록과 사고 인과 실제 공개 및 dawn2_5 이후 총괄 검수; 책임 선언 원문 별도"
 location: "광장 안전 지상 또는 기존 초상·지문"
 cast: ["newt"]
 purpose: "발전소 기록"
@@ -1142,7 +1142,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "해당 조건 이후만; 진행 이미 끝났으면 당시 상황 회상 또는 생략. 기존 메인 대사·엔딩·정산 변경 없음."
 crossReview: ["총괄(메인/불씨)","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_progress_ending2 — 폐장 뒤
@@ -1168,7 +1168,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "해당 조건 이후만; 진행 이미 끝났으면 당시 상황 회상 또는 생략. 기존 메인 대사·엔딩·정산 변경 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_progress_patrol — 순찰 전
@@ -1194,7 +1194,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "해당 조건 이후만; 진행 이미 끝났으면 당시 상황 회상 또는 생략. 기존 메인 대사·엔딩·정산 변경 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ## H. 실제 참여·결과 대사
@@ -1222,7 +1222,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "실제 발동/참여/결과 조건 준수. 캔버스 신규 글 없음. 신규 이벤트는 기존 표시 계약 협의 전 HOLD. 무손실/특수병 생성/시설 수리·피해 복구를 단정하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_combat_star5 — 첫 5성
@@ -1248,7 +1248,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "실제 발동/참여/결과 조건 준수. 캔버스 신규 글 없음. 신규 이벤트는 기존 표시 계약 협의 전 HOLD. 무손실/특수병 생성/시설 수리·피해 복구를 단정하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_combat_sortie — 출격
@@ -1274,7 +1274,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "실제 발동/참여/결과 조건 준수. 캔버스 신규 글 없음. 신규 이벤트는 기존 표시 계약 협의 전 HOLD. 무손실/특수병 생성/시설 수리·피해 복구를 단정하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_combat_skill — 영차!
@@ -1300,7 +1300,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "실제 발동/참여/결과 조건 준수. 캔버스 신규 글 없음. 신규 이벤트는 기존 표시 계약 협의 전 HOLD. 무손실/특수병 생성/시설 수리·피해 복구를 단정하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_combat_skill_no_special — 빈 편성
@@ -1326,7 +1326,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "실제 발동/참여/결과 조건 준수. 캔버스 신규 글 없음. 신규 이벤트는 기존 표시 계약 협의 전 HOLD. 무손실/특수병 생성/시설 수리·피해 복구를 단정하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_combat_song — 노동요
@@ -1352,7 +1352,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "실제 발동/참여/결과 조건 준수. 캔버스 신규 글 없음. 신규 이벤트는 기존 표시 계약 협의 전 HOLD. 무손실/특수병 생성/시설 수리·피해 복구를 단정하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_combat_win — 승리
@@ -1378,7 +1378,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "실제 발동/참여/결과 조건 준수. 캔버스 신규 글 없음. 신규 이벤트는 기존 표시 계약 협의 전 HOLD. 무손실/특수병 생성/시설 수리·피해 복구를 단정하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_combat_loss — 패배
@@ -1404,7 +1404,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "실제 발동/참여/결과 조건 준수. 캔버스 신규 글 없음. 신규 이벤트는 기존 표시 계약 협의 전 HOLD. 무손실/특수병 생성/시설 수리·피해 복구를 단정하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ### br_newt_combat_shout — 인연5 외침
@@ -1430,7 +1430,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "실제 발동/참여/결과 조건 준수. 캔버스 신규 글 없음. 신규 이벤트는 기존 표시 계약 협의 전 HOLD. 무손실/특수병 생성/시설 수리·피해 복구를 단정하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
 
 ## I. 엔딩 불꽃
@@ -1458,7 +1458,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
 variants: "기존 FIRE_LINES 한 줄 그대로. 개인 인연 열람/신규 소품을 엔딩 전제 조건으로 추가하지 않는다. 메인 두 엔딩 불변."
 crossReview: ["총괄"]
-canonRefs: ["context/newt.md","CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
+canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "밤. 진짜 불꽃놀이. 영차가 노래를 멈추고 지휘관 옆에 앉는다. 「허허, 오늘은 쉬는 날일세.」"
 ```
 

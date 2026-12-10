@@ -1,6 +1,6 @@
 # BR-N2 딸깍(click) — 여기 여기 붙어라!
 
-**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 28/당시 25세. 사고 방송 및 공원 영업 기간 음향 기사 정상 업무. 폐쇄 뒤 방송 경로 HOLD. 대침식 뒤 도시 송신탑에서 밤 방송 중계 차단 시도, C1 불빛만, C2-P03 발견과 과거 방송의 책임 확인. [공통 연표](../TIMELINE.md) / [행적 매트릭스](../BR4-THREE-YEAR-MATRIX.md) 우선. 아래 상충하는 구 연령·연표는 이력. 인연 구조/ID/보상 불변.
+**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 28/당시 25세. 사고 방송 및 공원 영업 기간 음향 기사 정상 업무. 폐쇄 뒤 방송 경로 HOLD. 대침식 뒤 도시 송신탑에서 밤 방송 중계 차단 시도, C1 불빛만, C2-P03 발견과 과거 방송의 책임 확인. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
 2026-12-10 KST 사용자 방향 승인 인수. 기준 main `21add531adfb7befc899b4e22e2e0976b672c04b`, #184 머지 확인(140ba449). 독립 검토 원고. **2026-12-10 사용자 캐릭터·능력 구조 및 최종 인연 방향 승인, 대사 최종 정돈 완료. 세부 수치/공통 정본 구현은 별도 승인.** 제품 코드·공통 정본·기존 cast·PLAN·공용 manifest 불변. 인연1~5의 갸루피스·추구미·원영적 긍정·생얼·데이트와 설렘은 최종 채택 방향. 세부 복장/나이/표시 구현은 후보이다.
 
@@ -75,7 +75,7 @@ estimatedReadingSeconds: 27
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "확인된 사실과 딸깍의 증언 → 촌장 등불 → '이번엔 끝까지 읽을게요. 끝까지 읽을 수 있게 해 주세요.' → 합류 sys를 원문대로 연결. 별 조건 없음. C1에서 이 장면/초상/음성 정체 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md","story.js deulkkak"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md","story.js deulkkak"]
 originalLine: "…그 방송, 제 목소리예요. 기다리라고 한 거. / …얘기할게요. 들을 준비 됐어요? 저는 안 됐어요."
 compactFallback: "…사람이다. 딸깍이라고 해요. …그 방송, 제 목소리예요. 기다리라고 한 거. (이후 기존 메인 전부 보존)"
 ```
@@ -103,7 +103,7 @@ estimatedReadingSeconds: 25
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건 미충족 시 미표시; 소품 미지원 시 초상/지문 대체."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "여기 완전 살기 좋다! 밥은 어디서 먹어? 가자, 나 아는 사람부터 만들어야겠어."
 ```
@@ -131,7 +131,7 @@ estimatedReadingSeconds: 24
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "엔딩 및 마지막 별 정산 동시 발생 시 메인 큐 후 표시; 소급 저장도 1회 지급. 미소유·미발견 카드·실루엣·키트 미노출."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "맨날 나 빼고 다니는 거 너무한 거 아냐? 나도 갈래! 이거 챙겼어!"
 ```
@@ -160,7 +160,7 @@ estimatedReadingSeconds: 29
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 카메라는 폐허에서 회수·수리한 기념 촬영 소품 후보. 촬영/저장/사진 보상 기능 요구 없음. 실제 사진·거울에 지휘관 외형/얼굴/실명 노출 금지; 플레이어 POV, 딸깍 단독 컷·사진 뒷면/프레임/셔터 지문 대체. 카메라 설정 미승인 시 사진 대신 같은 포즈를 잡는 지문·CG로 완결."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "지휘관 씨, 갸루피스 알아? 아니아니, 손등이 앞으로 오게! 아~ 뭐야, 우리 좀 귀엽지 않아?"
 ```
@@ -189,7 +189,7 @@ estimatedReadingSeconds: 33
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 실제 의상 변경/수집/보상 없음. 잡지는 가상 삽화 또는 천 조각으로 대체. 지휘관의 고정 외형/성별/취향 설정 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "에~ 나 추구미가 너무 많아. 어? 이거 같이 하면 시밀러룩 되겠다! 다음에 또 골라 줘!"
 ```
@@ -218,7 +218,7 @@ estimatedReadingSeconds: 36
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 카메라는 폐허에서 회수·수리한 기념 촬영 소품 후보. 촬영/저장/사진 보상 기능 요구 없음. 실제 사진·거울에 지휘관 외형/얼굴/실명 노출 금지; 플레이어 POV, 딸깍 단독 컷·사진 뒷면/프레임/셔터 지문 대체. 카메라 설정 미승인 시 사진 대신 같은 포즈를 잡는 지문·CG로 완결. 날씨는 선택 장면 지문/CG 내부의 사건일 뿐 실제 판 날씨·마을 시간 상태를 변경하지 않음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "여기 시원하고, 비 오는 것도 예쁘고, 빵도 안 젖었어. 우리 완전 럭키잖아~! …아, 머리는 망했다."
 ```
@@ -247,7 +247,7 @@ estimatedReadingSeconds: 32
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 생활복 딸깍의 선택 노출은 인연4 실제 열람 확인 및 총괄/UX 가드 승인 후에만. 소품/시설 불가 시 광장 가장자리로 대체. 생얼은 웃음거리/외모 평가가 아니라 신뢰의 표현."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "나 오늘 눈썹도 안 그렸어! 아~ 보지 마아…. …뭐 어때. 너잖아. 이리 와, 과자 먹자."
 ```
@@ -276,7 +276,7 @@ estimatedReadingSeconds: 52
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "앞 인연 미열람/스킵/엔딩 후 늦은 해금도 독립 성립. NPC 단계에서 전투 소유/키트 언급 없음. 지휘관 비식별. 카메라는 폐허에서 회수·수리한 기념 촬영 소품 후보. 촬영/저장/사진 보상 기능 요구 없음. 실제 사진·거울에 지휘관 외형/얼굴/실명 노출 금지; 플레이어 POV, 딸깍 단독 컷·사진 뒷면/프레임/셔터 지문 대체. 카메라 설정 미승인 시 사진 대신 같은 포즈를 잡는 지문·CG로 완결. 앞 인연1 열람 여부와 무관하게 독립적으로 성립. 딸깍의 설렘만 표현, 지휘관의 연애 감정/고백/연인 관계 단정 없음. 2026-12-10 사용자 승인한 가벼운 연애적 분위기 예외; 공통 정본 정합 총괄."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "오늘 우리 데이트하는 날이잖아! …좀 더 가까이 와 봐. 더더~! …아, 뭐야. 나 왜 떨리지?"
 ```
@@ -307,7 +307,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "기존 모닥불의 두 선택/3·5점 규칙 재사용 후보. 지휘관 선택은 UI 선택지이며 실제 발화 추가 아님. 순번 q 보존."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "혼자 맛있는 거 먹을 때 누구 생각나?"
 answers: [["친구들","그치? 다음에 다 같이 먹자. 이번엔 나도 꼭 한 입 먹어야지!"],["아무도","에~ 그래? 그럼 다음엔 나 생각해 줘. 같이 먹게!"]]
@@ -338,7 +338,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "기존 모닥불의 두 선택/3·5점 규칙 재사용 후보. 지휘관 선택은 UI 선택지이며 실제 발화 추가 아님. 순번 q 보존."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "이 동네에서 제일 좋은 게 뭐 같아?"
 answers: [["사람들","그치~! 여기선 나가면 꼭 아는 얼굴이 있잖아."],["조용한 밤","아~ 그건 좀 인정. 오늘은 음악 작게 틀까?"]]
@@ -369,7 +369,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "기존 모닥불의 두 선택/3·5점 규칙 재사용 후보. 지휘관 선택은 UI 선택지이며 실제 발화 추가 아님. 순번 q 보존."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "우리 오늘 무슨 분위기로 놀까?"
 answers: [["신나게","좋아! 의자부터 치우자. 다칠라."],["조용하게","그럼 여기서 간식 먹자. 나 오늘은 그냥 옆에 있을래."]]
@@ -399,7 +399,7 @@ estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 날씨 언급 실제 조건 또는 삭제"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "숫자마을 야호~! 오늘 날씨 좋으면 빨래도 널어요. 이따 광장에서 봐요!"
 ```
@@ -427,7 +427,7 @@ estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 소품·식당 미지원 시 광장 간식"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "이거 진짜 맛있어! 지휘관 씨, 먹어 봐. 아, 나 먹던 건 말고 이쪽!"
 ```
@@ -455,7 +455,7 @@ estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 평상시 비경보"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "어머, 오늘 나 좀 예쁘지 않아? 아, 어제도 예뻤구나."
 ```
@@ -483,7 +483,7 @@ estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 상점 실제 개방"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "에? 이거 색깔별로 있어? 하나만 사면 다른 색 계속 생각나는데."
 ```
@@ -511,7 +511,7 @@ estimatedReadingSeconds: 4
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 개인 생활 농담; 플레이어 재화 실제 차감 없음"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "에? 나 돈 없어? 아까까진 있었는데?"
 ```
@@ -539,7 +539,7 @@ estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 해당 시설 실제 존재 때만; 대체 '이 동네 좋다~'"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "여기 벤치까지 생겼어? 어머, 우리 동네 갈수록 예뻐지는데?"
 ```
@@ -567,7 +567,7 @@ estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 군중 없으면 의자만 가리킴"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "여기 자리 있어요! 아, 처음 뵙죠? 그럼 지금부터 친구 해요!"
 ```
@@ -595,7 +595,7 @@ estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 가상 음반/곡 제목 없음, 실제 방송 서비스 조건"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "어~ 이 곡 아는데! 저녁에 틀어 드릴게요. 놀러 오세요!"
 ```
@@ -623,7 +623,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. D 이후 실제 허용 녹음만; 새 단서/공개 없음"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "잠깐만. 여기 소리 겹쳤어. 다시 들어 볼게."
 ```
@@ -651,7 +651,7 @@ estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 쪽지 실제 현장 불필요; 공지 내용은 기존 실제 상태"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "주민 여러분~ 오늘 공지 있어요! 아, 이건 꼭 끝까지 들어 주세요."
 ```
@@ -679,7 +679,7 @@ estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 실제 축제 기능/시간 약속 없음"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "오늘 저녁 뭐 해? 나 아무 계획 없는데 같이 놀자!"
 ```
@@ -707,7 +707,7 @@ estimatedReadingSeconds: 6
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 전투 결과 미단정"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "힘들어? 그럼 여기 앉자. 아무것도 안 해도 돼."
 ```
@@ -735,7 +735,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 실제 귀환, 승리 단정 금지"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "왔다~! 나 진짜 심심했잖아. 일단 밥 먹었어?"
 ```
@@ -763,7 +763,7 @@ estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 비경보/모닥불 가능"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "아~ 집에 가기 싫다. 조금만 더 놀자. 졸리면 먼저 가도 돼!"
 ```
@@ -791,7 +791,7 @@ estimatedReadingSeconds: 5
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 날씨 시스템 요구 없음; 상황 표현 지원될 때만"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "아~ 아까 날씨 좋았는데! 이따 또 널면 되지 뭐."
 ```
@@ -819,7 +819,7 @@ estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 조건·소품 미지원 시 독립 대사 또는 미표시. 사진 시스템 없음"
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "아, 오늘 이 조합 너무 좋다! 다음에도 이렇게 놀자."
 ```
@@ -847,7 +847,7 @@ estimatedReadingSeconds: 10
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/기존 승인 장면 변경 없음. 으뜸은 NPC 정착 이후만, 전투 소유 불필요."
 crossReview: ["총괄","엔진","UX","mungchi 원고 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "좋아! 난 끝나면 뒤풀이 공지할게."
 ```
@@ -875,7 +875,7 @@ estimatedReadingSeconds: 11
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/기존 승인 장면 변경 없음. 으뜸은 NPC 정착 이후만, 전투 소유 불필요."
 crossReview: ["총괄","엔진","UX","fox 원고 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "모루 언니, 오늘은 브런치 먹으러 왔어!"
 ```
@@ -903,7 +903,7 @@ estimatedReadingSeconds: 13
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/기존 승인 장면 변경 없음. 으뜸은 NPC 정착 이후만, 전투 소유 불필요."
 crossReview: ["총괄","엔진","UX","bori 원고 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "보리, 나 이거 바르면 더 예뻐질까?"
 ```
@@ -931,7 +931,7 @@ estimatedReadingSeconds: 15
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/기존 승인 장면 변경 없음. 으뜸은 NPC 정착 이후만, 전투 소유 불필요."
 crossReview: ["총괄","엔진","UX","penguin 원고 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "아, 그럼 내 쪽은 잠깐 끌게."
 ```
@@ -959,7 +959,7 @@ estimatedReadingSeconds: 10
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/기존 승인 장면 변경 없음. 으뜸은 NPC 정착 이후만, 전투 소유 불필요."
 crossReview: ["총괄","엔진","UX","nabi 원고 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "나비~ 오늘 저녁에 같이 춤출래?"
 ```
@@ -987,7 +987,7 @@ estimatedReadingSeconds: 14
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/기존 승인 장면 변경 없음. 으뜸은 NPC 정착 이후만, 전투 소유 불필요."
 crossReview: ["총괄","엔진","UX","cat 원고 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "에? 그럼 쪽지도 같이 놀면 되잖아."
 ```
@@ -1015,7 +1015,7 @@ estimatedReadingSeconds: 15
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/기존 승인 장면 변경 없음. 으뜸은 NPC 정착 이후만, 전투 소유 불필요."
 crossReview: ["총괄","엔진","UX","sprite 원고 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "어머, 이거 색 너무 예쁜데? 우리 머리에 해 볼까?"
 ```
@@ -1043,7 +1043,7 @@ estimatedReadingSeconds: 10
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/기존 승인 장면 변경 없음. 으뜸은 NPC 정착 이후만, 전투 소유 불필요."
 crossReview: ["총괄","엔진","UX","newt 원고 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "언니 전용 음악 틀어 줄게!"
 ```
@@ -1071,7 +1071,7 @@ estimatedReadingSeconds: 10
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/기존 승인 장면 변경 없음. 으뜸은 NPC 정착 이후만, 전투 소유 불필요."
 crossReview: ["총괄","엔진","UX","puppy 원고 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "에~? 그럼 두 개 다 살래!"
 ```
@@ -1099,7 +1099,7 @@ estimatedReadingSeconds: 15
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/기존 승인 장면 변경 없음. 으뜸은 NPC 정착 이후만, 전투 소유 불필요."
 crossReview: ["총괄","엔진","UX","eutteum 원고 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "처음에 자기소개한 데까지!"
 ```
@@ -1127,7 +1127,7 @@ estimatedReadingSeconds: 11
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "상대 부재/시설 잠금 시 미표시. 상대의 과거/내면/기존 승인 장면 변경 없음. 으뜸은 NPC 정착 이후만, 전투 소유 불필요."
 crossReview: ["총괄","엔진","UX","chief 원고 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "할머니, 무슨 노래 좋아하세요?"
 ```
@@ -1155,7 +1155,7 @@ estimatedReadingSeconds: 33
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "인연 단계와 무관한 선택 생활 사건; 실제 소품/방송 조건 미지원 시 초상/지문 대체. 신규 보상 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "나 오늘 빵 한 입도 못 먹었어. …아~ 뭐야, 감동했잖아. 다음엔 큰 탁자 쓰자!"
 ```
@@ -1183,7 +1183,7 @@ estimatedReadingSeconds: 37
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "인연 단계와 무관한 선택 생활 사건; 실제 소품/방송 조건 미지원 시 초상/지문 대체. 신규 보상 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "아, 잠깐만. 나 오늘 화장 진짜 잘됐는데… 지휘관 씨, 휴지 좀. 두 분, 같이 밥 한번 드세요!"
 ```
@@ -1197,9 +1197,9 @@ sceneID: "br_click_progress_tapes"
 placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"selected_body_or_excerpt_review","anchor":"tape1_2_3_actual_decoded","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "click"
 status: "proposed"
-runtimeMapping: "deulkkak/tape1~3 이후 선택 반응; 메인 핵심 정보 반복 없음"
+runtimeMapping: "C2-P03 운영 책임 단서 공개 뒤 선택 반응; 기존 deulkkak/tape1~3 ID 이행 검증; 메인 핵심 정보 반복 없음"
 event: "progress"
-condition: "D AND tape1~3 기존 해독/실제 공개 완료"
+condition: "D AND C2-P03 운영 책임 단서의 실제 공개 완료 (기존 tape1~3 ID와 deulkkak 공개권리 이행 검증)"
 requiredJoins: []
 requiredSeen: ["deulkkak"]
 cycleLStars: "C2-P03 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
@@ -1213,7 +1213,7 @@ estimatedReadingSeconds: 8
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 해당 장면 정보 공개 후에만 선택 표시. 늦은 해금은 현재 상태에 맞춰 중립 대체; 신규 사실/보상 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "이건 한 번만 더 확인하고 정리해 둘게요."
 ```
@@ -1241,7 +1241,7 @@ estimatedReadingSeconds: 7
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 해당 장면 정보 공개 후에만 선택 표시. 늦은 해금은 현재 상태에 맞춰 중립 대체; 신규 사실/보상 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "…다들, 오늘은 꽃 가져왔어요."
 ```
@@ -1269,7 +1269,7 @@ estimatedReadingSeconds: 8
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 해당 장면 정보 공개 후에만 선택 표시. 늦은 해금은 현재 상태에 맞춰 중립 대체; 신규 사실/보상 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "잠깐 쉬었다 들을래요? 나 물 가져올게요."
 ```
@@ -1297,7 +1297,7 @@ estimatedReadingSeconds: 9
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "기존 메인 큐 일부 인용 참조일 뿐 전체 원문을 대체하거나 독립 출력하지 않는다. 선택 인연/전투 소유 불필요."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "읽은 건 저예요."
 ```
@@ -1325,7 +1325,7 @@ estimatedReadingSeconds: 18
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "기존 메인 큐 일부 인용 참조일 뿐 전체 원문을 대체하거나 독립 출력하지 않는다. 선택 인연/전투 소유 불필요."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "안전 요원이 도착했습니다. 출구가 열렸습니다. 손님 여러분, 이제 집으로 돌아가십시오."
 ```
@@ -1353,7 +1353,7 @@ estimatedReadingSeconds: 11
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "실제 해당 장면 정보 공개 후에만 선택 표시. 늦은 해금은 현재 상태에 맞춰 중립 대체; 신규 사실/보상 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "오늘 저녁 뭐 할까?"
 ```
@@ -1381,7 +1381,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "좋아! 오늘은 몇 명이나 모일까?"
 ```
@@ -1409,7 +1409,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "나도 같이 가는 거지? 자리 하나 남겨 줘!"
 ```
@@ -1437,7 +1437,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "다들 챙겼지? 그럼 출발~!"
 ```
@@ -1465,7 +1465,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "우리 오늘 몇 명까지 모일까? 완전 기대돼!"
 ```
@@ -1493,7 +1493,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "여기야, 여기! 다 같이 모여 봐!"
 ```
@@ -1521,7 +1521,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "여기 여기 붙어라~!"
 ```
@@ -1549,7 +1549,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "어머, 이 정도면 축제 아니야?"
 ```
@@ -1577,7 +1577,7 @@ estimatedReadingSeconds: 4
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "에~ 벌써 가게? 다음 마을까지만 같이 가면 안 돼?"
 ```
@@ -1605,7 +1605,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "아~ 기분 좋아! 이따 다 같이 뭐 먹자!"
 ```
@@ -1633,7 +1633,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "아… 속상해. 일단 다친 데부터 보자. 돌아가자."
 ```
@@ -1661,7 +1661,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "아~ 나 점점 완벽해지는데 어떡해?"
 ```
@@ -1689,7 +1689,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "어? 내 이름 불렀어? 나 여기 있는데~!"
 ```
@@ -1717,7 +1717,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "이거 자랑해도 돼? 나 광장에 가야겠다!"
 ```
@@ -1745,7 +1745,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "다음에 또 같이 가자. 근데 지금은 밥!"
 ```
@@ -1773,7 +1773,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "다녀올게~! 돌아오면 얘기해 줄 게 많겠다."
 ```
@@ -1801,7 +1801,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "왔다~! 나 없는 동안 뭐 재밌는 일 없었어?"
 ```
@@ -1829,7 +1829,7 @@ estimatedReadingSeconds: 3
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "미소유/미참여/효과 미발동/자동 위임에서 개인 전투 발화 금지 또는 중립 시스템 문구. 패배 후 전원 귀환/회복 단정 없음. 실제 보상 추가 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "여기 있어~! 같이 가!"
 ```
@@ -1857,7 +1857,7 @@ estimatedReadingSeconds: 12
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
 variants: "올3성 지급이 엔딩 표시 뒤라 최초 엔딩에서 선택 불가능하면 미출력. NPC 미소유 일반 후일담은 progress_after. 엔딩 재생으로 획득/점수/선정 변경 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N2-CLICK.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 후보; 기존 메인 참조 시 해당 원문 보존"
 compactFallback: "아~ 오늘은 집에 가기 아깝다. 내일 또 놀자. 사람 많이 불러서."
 ```
@@ -1901,5 +1901,5 @@ A2 총괄: 송신탑 발견/운영 책임의 단서, 촌장·뭉치 책임 인�
 - N3 정합 필요: CANON/CHARACTERS 기존 36세·내향적 기계 연구자 → 갸루, 정확 연령 28세 후보 검토; 연구소 담당 으뜸·무전탑 공동, 외부 통신 방울/주민 방송 딸깍, 광장 공지 쪽지, 기존 시설/해금/재화 보존. C2-P03 NPC/전투 권리 분리 및 C1+C2 올3성 조건, 기존 allStars/강화 상한과 신규 판정 분리. 2회차 레벨 수 확정 후 데이터 매핑. 기존 eutteum.md 및 다른 cast의 딸깍 역할 교차 정합은 총괄 소유, 본 PR은 손대지 않음.
 - NPC 인연 자격은 미승인 세부 구현 후보. 숨은 전투 보상 미노출과 미소유 인연 접근 둘 다 만족하도록 기존 관계 저장/보상/UI를 검토. 지원의 일반/방어전 효과는 미정(기본 없음), 엔진 제안 전 별도 보너스 추가 금지. 3~5%/10→15%는 예시이며 사용자가 최종 배율 승인한 바 없음. 소집량 UI +N은 실제 계산과 일치해야 한다.
 - 메인 deulkkak/tape2~6/lastline/chief56/ending2 원문·41명+하루/지휘관/두 엔딩 보존. '다들, 잘 가요'는 총괄 검토 후보이며 기존 엔딩을 대체하지 않음. C1 딸깍 신원·음성·전투/미러 확증 금지. 지휘관 새 발화/외형, 하루 새 대사·얼굴 없음. 사용자 승인 범위의 인연5 데이트·설렘은 허용, 직접 고백·공식 연인 관계·노골적인 성적 표현/실존 가사·밈 복제 없음. CANON/WRITING-GUIDE의 우정·신뢰 제한과 해당 국소 예외를 N3 총괄이 정합하고 다른 캐릭터의 기존 승인 관계는 변경하지 않음.
-- 실제 정적 근거: AGENTS.md, PLAN.md, BR-N2-CLICK, WRITING-GUIDE, CANON, BR4-MASTER-PLAN, BR4-WORLD-PLAN, BR4-CONTENT-PROGRESSION, ART-PIPELINE, STORY, CHARACTERS, SCENARIO, cast 9인 및 eutteum; story.js/roster.js/mates.js/lab.js/town.js/store.js/core.js/bond.js/ENDGAME.md와 위 이미지 조회. 승인 cast 10인 관계·역할 중심 확인이지 전체 485+ 블록 문장 재감사 아님. 새 원고의 상대 대사는 교차 검수 요청.
+- 실제 정적 근거: AGENTS.md, PLAN.md, WRITING-GUIDE, CANON, BR4-CONTENT-DIRECTORS, BR4-SCENARIO-PLAN, BR4-CONTENT-PROGRESSION (당시 작업 지시·계획은 archive 이력), ART-PIPELINE, STORY, CHARACTERS, SCENARIO, cast 9인 및 eutteum; story.js/roster.js/mates.js/lab.js/town.js/store.js/core.js/bond.js/ENDGAME.md와 위 이미지 조회. 승인 cast 10인 관계·역할 중심 확인이지 전체 485+ 블록 문장 재감사 아님. 새 원고의 상대 대사는 교차 검수 요청.
 - 문서 스키마/ID/발화/공개·조건 검토만. 실제 전투/모바일/CI 실행 미수행; 제품 PASS 아님. 사용자 최종 인연 방향 및 집필 종결 승인(2026-12-10)에 따라 N3 총괄 정합으로 인계. 이후 아트/BR4 및 엔진 구현. 공통 정본 예외·NPC 인연 자격·카메라/생얼 공개 조건·세부 수치와 모드별 지원은 총괄 검토 대상이며 이 PR 범위에서 확정하지 않음. 직접 머지 금지.

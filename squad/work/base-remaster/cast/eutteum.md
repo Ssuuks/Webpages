@@ -2,7 +2,7 @@
 
 **#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 22/당시 19세. 사고 무렵 공학 연구, 초기 침식 시기 친구 실종(정확한 시점/연관 HOLD). 대침식 이후 침식 대응·PROJECT SALUS 연구 방향. 영재학교/조기졸업·학위/기관 후보, 현행 나이 유지. C1-P06 NPC 이전 미공개. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
-2026-12-09 사용자 승인 방향에 따른 독립 검토 원고. #184 머지 확인(head 065e2aab), 최신 main의 AGENTS/PLAN/BR-N1-ENGINEER/WRITING-GUIDE/CANON/BR4-MASTER-PLAN/BR4-WORLD-PLAN/BR4-CONTENT-PROGRESSION/ART-PIPELINE 및 승인 cast 9인(485블록) 조회. **방향 승인 ≠ 본 원고 최종 승인 ≠ 구현 승인.** 공용 정본과 기존 원고를 수정하지 않는다. eutteum은 이 원고의 네임스페이스 제안이며 제품 ID 등록은 N3 승인까지 HOLD.
+2026-12-09 사용자 승인 방향에 따른 독립 검토 원고. #184 머지 확인(head 065e2aab), 최신 main의 AGENTS/PLAN/WRITING-GUIDE/CANON/BR4-CONTENT-DIRECTORS/BR4-SCENARIO-PLAN/BR4-CONTENT-PROGRESSION/ART-PIPELINE (당시 작업 지시·계획은 archive 이력) 및 승인 cast 9인(485블록) 조회. **방향 승인 ≠ 본 원고 최종 승인 ≠ 구현 승인.** 공용 정본과 기존 원고를 수정하지 않는다. eutteum은 이 원고의 네임스페이스 제안이며 제품 ID 등록은 N3 승인까지 HOLD.
 
 ## A. 인물과 연기
 
@@ -76,7 +76,7 @@ estimatedReadingSeconds: 37
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "현장·표정 미지원 시 초상/지문. 실제 조건 불충족 시 미표시."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 인물: 기존 원문 없음"
 compactFallback: "으뜸. 명실상부한 당대 최고의 지성이자 발명가. 영광인 줄 알아. 네 마을에서 연구를 계속하겠어."
 ```
@@ -104,7 +104,7 @@ estimatedReadingSeconds: 25
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "현장·표정 미지원 시 초상/지문. 실제 조건 불충족 시 미표시."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 인물: 기존 원문 없음"
 compactFallback: "좌측은 미검증, 우측은 검증 완료. 가운데는 내 사유재산이야. 건드리지 마."
 ```
@@ -132,7 +132,7 @@ estimatedReadingSeconds: 31
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "현장·표정 미지원 시 초상/지문. 실제 조건 불충족 시 미표시."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 인물: 기존 원문 없음"
 compactFallback: "내 기술의 운용을 남에게 일임할 수는 없지. 앞으로 나도 출격한다."
 ```
@@ -161,7 +161,7 @@ estimatedReadingSeconds: 36
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 인물: 기존 원문 없음"
 compactFallback: "기술적 정체의 전형이지. …너 같은 사람들이 과학의 발전을 막는 거야."
 ```
@@ -190,7 +190,7 @@ estimatedReadingSeconds: 49
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 인물: 기존 원문 없음"
 compactFallback: "……귀무가설 기각. 내일 다시 하자."
 ```
@@ -219,7 +219,7 @@ estimatedReadingSeconds: 33
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 인물: 기존 원문 없음"
 compactFallback: "오만하고 독선적이었어. 사소한 논리적 비약도 용납하지 않았지. …왜?"
 ```
@@ -248,7 +248,7 @@ estimatedReadingSeconds: 46
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 인물: 기존 원문 없음"
 compactFallback: "내가 몇 년 동안 해결하지 못한 문제를, 그 애라면 하루 만에 풀었을지도 몰라. 그게 분해."
 ```
@@ -277,7 +277,7 @@ estimatedReadingSeconds: 54
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "순차 공개, 늦은 해금에도 독립 성립. 선행 장면 실제 열람 요구는 신규 가드 후보이며 스킵으로 후속 진행을 막지 않도록 총괄 정합. 기존 p/s/receipt 유지. 인연5 미열람 시 계획서 고유 문구 재노출 금지."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 인물: 기존 원문 없음"
 compactFallback: "그 비합리적인 신뢰를 내 계획의 공리로 채택하기로 했어. 영광인 줄 알아. 인류 역사상 최초로 나와 동등한 책임을 지게 된 인간이니까."
 ```
@@ -309,7 +309,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "기존 q/3·5점/출격 주기, 답변 텍스트 후보. 실제 새 선택 기능 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 answers: [["문자","지식의 외재화라. 세대마다 동일한 오류를 처음부터 재발견하지 않아도 되지. 꽤 괜찮은 답이야."],["베개","인지 기능 회복을 위한 지지 구조물이라… 예상보다 방어 가능한 명제군."]]
 big: 0
 ```
@@ -338,7 +338,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "기존 q/3·5점/출격 주기, 답변 텍스트 후보. 실제 새 선택 기능 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 answers: [["바로 알린다","물론이지. 오류의 은폐는 협력자에 대한 모욕이야. 반례를 가져와."],["먼저 확인한다","재현 검증부터 하겠다는 건가? 그 정도 방법론적 신중함이라면 용인할 만해."]]
 big: 0
 ```
@@ -367,7 +367,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "기존 q/3·5점/출격 주기, 답변 텍스트 후보. 실제 새 선택 기능 없음."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 answers: [["새 퍼즐","좋아. 네 추론 능력에 맞춰 난도를 상향하겠어. 이번엔 시간 제한도 없애지."],["그냥 쉰다","목적함수가 없다고? …그럼 아무것도 결정하지 않는 시간을 일정에 넣어 두겠어."]]
 big: 0
 ```
@@ -398,7 +398,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_02 — 서랍의 철학
@@ -424,7 +424,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_03 — 날씨 예보
@@ -450,7 +450,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_04 — 산책
@@ -476,7 +476,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_05 — 간식 분배
@@ -502,7 +502,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_06 — 빈 종이
@@ -528,7 +528,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_07 — 좋은 질문
@@ -554,7 +554,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_08 — 정정
@@ -580,7 +580,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_09 — 재현성
@@ -606,7 +606,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_10 — 귀류
@@ -632,7 +632,7 @@ estimatedReadingSeconds: 9
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_11 — 음악
@@ -658,7 +658,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_12 — 독서
@@ -684,7 +684,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_13 — 책갈피
@@ -710,7 +710,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_14 — 손님
@@ -737,7 +737,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_15 — 점심 휴전
@@ -763,7 +763,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_16 — 비밀번호
@@ -789,7 +789,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_17 — 대조군
@@ -815,7 +815,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_18 — 작은 발견
@@ -841,7 +841,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_daily_19 — 공동 서명
@@ -868,7 +868,7 @@ estimatedReadingSeconds: 8
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "시간·날씨·소품/행동이 맞지 않으면 미표시. 실제 효과/거래/비밀번호/수집 없음. 선행 열람 가드 미지원 시 해당 줄 HOLD."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ## F. 공동 생활 사건
@@ -897,7 +897,7 @@ estimatedReadingSeconds: 20
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "상대 미등장/미정착/부재 시 생략. 상대의 실제 전투 소유가 필수인 시스템 매핑이면 해당 가드 추가; 서비스/메인 진행과 무관. 신규 상대 대사 최종 교차 승인 HOLD."
 crossReview: ["mungchi 담당/총괄(검수 요청)","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_pair_fox_01 — 한계효용
@@ -923,7 +923,7 @@ estimatedReadingSeconds: 25
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "상대 미등장/미정착/부재 시 생략. 상대의 실제 전투 소유가 필수인 시스템 매핑이면 해당 가드 추가; 서비스/메인 진행과 무관. 신규 상대 대사 최종 교차 승인 HOLD."
 crossReview: ["fox 담당/총괄(검수 요청)","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_pair_bori_01 — 개체 간 편차
@@ -949,7 +949,7 @@ estimatedReadingSeconds: 24
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "상대 미등장/미정착/부재 시 생략. 상대의 실제 전투 소유가 필수인 시스템 매핑이면 해당 가드 추가; 서비스/메인 진행과 무관. 신규 상대 대사 최종 교차 승인 HOLD."
 crossReview: ["bori 담당/총괄(검수 요청)","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_pair_newt_01 — 경계조건
@@ -975,7 +975,7 @@ estimatedReadingSeconds: 29
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "상대 미등장/미정착/부재 시 생략. 상대의 실제 전투 소유가 필수인 시스템 매핑이면 해당 가드 추가; 서비스/메인 진행과 무관. 신규 상대 대사 최종 교차 승인 HOLD."
 crossReview: ["newt 담당/총괄(검수 요청)","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_pair_cat_01 — 의사결정의 비용
@@ -1001,7 +1001,7 @@ estimatedReadingSeconds: 29
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "상대 미등장/미정착/부재 시 생략. 상대의 실제 전투 소유가 필수인 시스템 매핑이면 해당 가드 추가; 서비스/메인 진행과 무관. 신규 상대 대사 최종 교차 승인 HOLD."
 crossReview: ["cat 담당/총괄(검수 요청)","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_pair_nabi_01 — 무손실 압축
@@ -1027,7 +1027,7 @@ estimatedReadingSeconds: 22
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "상대 미등장/미정착/부재 시 생략. 상대의 실제 전투 소유가 필수인 시스템 매핑이면 해당 가드 추가; 서비스/메인 진행과 무관. 신규 상대 대사 최종 교차 승인 HOLD."
 crossReview: ["nabi 담당/총괄(검수 요청)","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_pair_penguin_01 — 전달의 대상
@@ -1053,7 +1053,7 @@ estimatedReadingSeconds: 22
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "상대 미등장/미정착/부재 시 생략. 상대의 실제 전투 소유가 필수인 시스템 매핑이면 해당 가드 추가; 서비스/메인 진행과 무관. 신규 상대 대사 최종 교차 승인 HOLD."
 crossReview: ["penguin 담당/총괄(검수 요청)","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_pair_sprite_01 — 표본의 편향
@@ -1079,7 +1079,7 @@ estimatedReadingSeconds: 25
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "상대 미등장/미정착/부재 시 생략. 상대의 실제 전투 소유가 필수인 시스템 매핑이면 해당 가드 추가; 서비스/메인 진행과 무관. 신규 상대 대사 최종 교차 승인 HOLD."
 crossReview: ["sprite 담당/총괄(검수 요청)","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_pair_puppy_01 — 기회비용
@@ -1105,7 +1105,7 @@ estimatedReadingSeconds: 24
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "상대 미등장/미정착/부재 시 생략. 상대의 실제 전투 소유가 필수인 시스템 매핑이면 해당 가드 추가; 서비스/메인 진행과 무관. 신규 상대 대사 최종 교차 승인 HOLD."
 crossReview: ["puppy 담당/총괄(검수 요청)","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_pair_click_01 — 관측과 해석
@@ -1131,7 +1131,7 @@ estimatedReadingSeconds: 23
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "상대 미등장/미정착/부재 시 생략. 상대의 실제 전투 소유가 필수인 시스템 매핑이면 해당 가드 추가; 서비스/메인 진행과 무관. 신규 상대 대사 최종 교차 승인 HOLD."
 crossReview: ["click 담당/총괄(검수 요청)","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ## G. 메인 12페이즈 참여표 / C2 탄종 연구 원고
@@ -1176,7 +1176,7 @@ estimatedReadingSeconds: 34
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "전투 소유/실제 시험 출격을 가정하지 않음. 필수 해금은 스킵/재생/부재에 영향 없음. 지역 완료/기술 해금 선후는 총괄 정합."
 crossReview: ["메인 총괄(요청)","엔진","관련 캐릭터 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_progress_c2_02 — 정지와 지연
@@ -1202,7 +1202,7 @@ estimatedReadingSeconds: 28
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "전투 소유/실제 시험 출격을 가정하지 않음. 필수 해금은 스킵/재생/부재에 영향 없음. 지역 완료/기술 해금 선후는 총괄 정합."
 crossReview: ["메인 총괄(요청)","엔진","관련 캐릭터 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_progress_c2_03 — 관측의 경계
@@ -1228,7 +1228,7 @@ estimatedReadingSeconds: 26
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "전투 소유/실제 시험 출격을 가정하지 않음. 필수 해금은 스킵/재생/부재에 영향 없음. 지역 완료/기술 해금 선후는 총괄 정합."
 crossReview: ["메인 총괄(요청)","엔진","관련 캐릭터 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_progress_c2_04 — 반례가 남긴 것
@@ -1254,7 +1254,7 @@ estimatedReadingSeconds: 30
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "전투 소유/실제 시험 출격을 가정하지 않음. 필수 해금은 스킵/재생/부재에 영향 없음. 지역 완료/기술 해금 선후는 총괄 정합."
 crossReview: ["메인 총괄(요청)","엔진","관련 캐릭터 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_progress_c2_05 — 안전은 목적의 일부
@@ -1280,7 +1280,7 @@ estimatedReadingSeconds: 31
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "전투 소유/실제 시험 출격을 가정하지 않음. 필수 해금은 스킵/재생/부재에 영향 없음. 지역 완료/기술 해금 선후는 총괄 정합."
 crossReview: ["메인 총괄(요청)","엔진","관련 캐릭터 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_progress_c2_06 — SALUS: 회복
@@ -1306,7 +1306,7 @@ estimatedReadingSeconds: 33
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "전투 소유/실제 시험 출격을 가정하지 않음. 필수 해금은 스킵/재생/부재에 영향 없음. 지역 완료/기술 해금 선후는 총괄 정합."
 crossReview: ["메인 총괄(요청)","엔진","관련 캐릭터 담당(요청)"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ## H. 전투·성장·편성·후일담
@@ -1335,7 +1335,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "실제 효과·참여·결과 가드 미지원 시 미표시. 신규 수치/보상/성장 보장 없음. QED는 캐릭터의 비유적 발동 선언이지 수학적 성능 증명 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_combat_02 — 오성
@@ -1361,7 +1361,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "실제 효과·참여·결과 가드 미지원 시 미표시. 신규 수치/보상/성장 보장 없음. QED는 캐릭터의 비유적 발동 선언이지 수학적 성능 증명 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_combat_03 — 대장 편성
@@ -1387,7 +1387,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "실제 효과·참여·결과 가드 미지원 시 미표시. 신규 수치/보상/성장 보장 없음. QED는 캐릭터의 비유적 발동 선언이지 수학적 성능 증명 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_combat_04 — 지원 편성
@@ -1413,7 +1413,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "실제 효과·참여·결과 가드 미지원 시 미표시. 신규 수치/보상/성장 보장 없음. QED는 캐릭터의 비유적 발동 선언이지 수학적 성능 증명 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_combat_05 — 출격
@@ -1439,7 +1439,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "실제 효과·참여·결과 가드 미지원 시 미표시. 신규 수치/보상/성장 보장 없음. QED는 캐릭터의 비유적 발동 선언이지 수학적 성능 증명 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_combat_06 — 발동
@@ -1465,7 +1465,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "실제 효과·참여·결과 가드 미지원 시 미표시. 신규 수치/보상/성장 보장 없음. QED는 캐릭터의 비유적 발동 선언이지 수학적 성능 증명 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_combat_07 — 지원 효과
@@ -1491,7 +1491,7 @@ estimatedReadingSeconds: 4
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "실제 효과·참여·결과 가드 미지원 시 미표시. 신규 수치/보상/성장 보장 없음. QED는 캐릭터의 비유적 발동 선언이지 수학적 성능 증명 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_combat_08 — 승리
@@ -1517,7 +1517,7 @@ estimatedReadingSeconds: 5
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "실제 효과·참여·결과 가드 미지원 시 미표시. 신규 수치/보상/성장 보장 없음. QED는 캐릭터의 비유적 발동 선언이지 수학적 성능 증명 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_combat_09 — 패배
@@ -1543,7 +1543,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "실제 효과·참여·결과 가드 미지원 시 미표시. 신규 수치/보상/성장 보장 없음. QED는 캐릭터의 비유적 발동 선언이지 수학적 성능 증명 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_combat_10 — 강화
@@ -1569,7 +1569,7 @@ estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "실제 효과·참여·결과 가드 미지원 시 미표시. 신규 수치/보상/성장 보장 없음. QED는 캐릭터의 비유적 발동 선언이지 수학적 성능 증명 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ### br_eutteum_combat_11 — 후일담
@@ -1595,7 +1595,7 @@ estimatedReadingSeconds: 6
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "실제 효과·참여·결과 가드 미지원 시 미표시. 신규 수치/보상/성장 보장 없음. QED는 캐릭터의 비유적 발동 선언이지 수학적 성능 증명 아님."
 crossReview: ["총괄","엔진","UX"]
-canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-WORLD-PLAN.md","BR4-CONTENT-PROGRESSION.md","BR-N1-ENGINEER.md"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 ```
 
 ## I. 아트 전담 인계 (실제 생성은 별도)
