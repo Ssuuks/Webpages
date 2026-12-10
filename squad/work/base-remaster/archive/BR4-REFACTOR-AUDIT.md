@@ -396,3 +396,10 @@
 - 11 cast의 현재 대사, compactFallback, originalLine, ID, requiredSeen/requiredJoins/effectiveCondition은 직전 검수 head 495f3071과 동일. canonRefs의 구 context/작업판 의존 제거. 짤랑 수전노·얀데레형 승인 표현 복원.
 - condition 설명 2건(br_newt_progress_tape5, br_click_progress_tapes)만 최신 공개 내용으로 변경. 실제 기존 tape ID/requiredSeen 유지, 구 조건 원문은 pre-refactor cast 및 495f3071에서 복원 가능. 제품 이행 BR-C.
 - 606 고유 ID/55 인연 보존. 동일 생성 알고리즘으로 색인 재생성. Node CLI/CI 및 제품 실제 이행은 미실행. 아트 원본/manifest 이력 SHA 그대로.
+
+
+## 2026-12-11 정본 일관성 후속 검수
+- 기준 69999e0 및 cb09eff: 활성 서사/상위/개별 원본 Markdown 55개에서 상대 Markdown 링크 대상 경로 존재 확인. 앵커·외부 링크·아트 manifest는 별도 검수 대상. 과거 자료의 원문 및 제품 코드/아트는 변경하지 않음.
+- 용어집의 고정 10판·현실 유지 공식·딸깍 비전투 전용·스피커 동일시 및 사라진 절 번호를 현재 소유 원본에 맞춰 정리. 보스 소형 NPC 생환 금지와 DLC 사망 원칙 일원화. 관계의 녹음 ID는 제품 가드로 명시. SSOT 원문 비교 필드 보존 명문화.
+- 딸깍 28세/실제 전투 소유 후 인연·모닥불은 BR-N3 확정 근거로 통일. 기존 originalLine 1건 main 원문 복원, 현재 lines 및 compactFallback 불변. 방울 공개 메타데이터에서 폐기된 군 사고 연결 제거, 나비 기지 반응 맥락 명료화. 실제 가드·placement·대사·인연 변경 없음.
+- build-content-index.mjs의 scan/rebuild 알고리즘을 동일하게 적용해 기존 606행을 재현한 후 변경된 cast의 실제 Git blob SHA로 생성 색인 재생성. 606 고유 ID/55 인연, condition/effectiveCondition/requiredJoins/requiredSeen 및 placement 전수 변경 0. Node CLI 직접 실행은 미수행. 실제 제품 이행, 앵커·아트 검수 및 모든 과거 의사결정 전수 대조는 HOLD. main 머지하지 않음.
