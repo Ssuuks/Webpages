@@ -16,14 +16,14 @@
   "bands": {
     "B": 65,
     "R2": 21,
-    "L": 21,
-    "W": 98,
+    "L": 20,
+    "W": 94,
     "S3": 12,
-    "S4": 14,
+    "S4": 17,
     "R3": 10,
-    "S5": 6,
+    "S5": 7,
     "AR": 1,
-    "RESULT": 3,
+    "RESULT": 4,
     "R5": 4,
     "R4": 2
   },
@@ -45,12 +45,12 @@
     "W": "following phase after settlement/eligible pair; late join spillover allowed",
     "L": "later context; existing facts first, exact phase HOLD",
     "R": "public bond s candidate; not a change to bond",
-    "S": "star candidate, also ownership and minimum phase; actual growth pace HOLD",
+    "S": "Candidate star and minimum phase, only designated starOwner must actually own and reach stars; existing other character guards remain; actual growth pace HOLD.",
     "AR": "actual read required, never skipped/seen only",
     "RESULT": "existing real result hook; not new town event"
   },
   "precedence": "User approved progression + N3 effectiveCondition + #204 overlays override conflicting original metadata. Original guard shown only for audit, not executable. All extra gates are candidates; preserve current p/s/q/rights/legacy saves. No runtime changes.",
-  "scope": "606 unique source IDs; 55 bond reference-only; 551 nonbond inventory routed. All 213 daily texts reviewed in first pass, 44 pair inherited cross-review plus initial placement; progress anchors and selected bodies reviewed; camp branches and other hooks still pending; no final 12-world density validation.",
+  "scope": "606 unique source IDs; 55 bond reference-only; 551 nonbond inventory routed. All 213 daily texts reviewed in first pass, 44 pair inherited cross-review plus initial placement; progress anchors and selected bodies reviewed; camp branches and other hooks still pending; no final 12-world density validation. Pair result correction and quality pass: five optional multi-line pair scenes added to star reserve; source pairLine preserved.",
   "rows": [
     {
       "id": "br_mungchi_discover",
@@ -1949,12 +1949,15 @@
       "cast": "[\"fox\",\"bori\"]",
       "lineEntries": 6,
       "sourceEstimatedReadingSeconds": "12",
-      "band": "W",
-      "anchor": "after_settle_next_phase",
+      "band": "S4",
+      "anchor": "C2-P01",
       "notes": [
         "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.",
-        "After initial introductions; not a new forced prerequisite unless actual dependency verified."
-      ]
+        "Quality pass: independent multi-line optional scene reserved for growth. Only fox must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."
+      ],
+      "starCandidate": 4,
+      "starOwner": "fox",
+      "requiresActualCombatOwnership": true
     },
     {
       "id": "br_fox_pair_nabi_01",
@@ -5606,12 +5609,15 @@
       "cast": "[\"nabi\",\"sprite\",\"narr\"]",
       "lineEntries": 8,
       "sourceEstimatedReadingSeconds": "12",
-      "band": "W",
-      "anchor": "after_settle_next_phase",
+      "band": "S4",
+      "anchor": "C2-P01",
       "notes": [
         "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.",
-        "After initial introductions; not a new forced prerequisite unless actual dependency verified."
-      ]
+        "Quality pass: independent multi-line optional scene reserved for growth. Only nabi must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."
+      ],
+      "starCandidate": 4,
+      "starOwner": "nabi",
+      "requiresActualCombatOwnership": true
     },
     {
       "id": "br_nabi_progress_first_residual",
@@ -6726,12 +6732,15 @@
       "cast": "[\"cat\",\"newt\",\"narr\"]",
       "lineEntries": 6,
       "sourceEstimatedReadingSeconds": "14",
-      "band": "W",
-      "anchor": "after_settle_next_phase",
+      "band": "S3",
+      "anchor": "C1-P04",
       "notes": [
         "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.",
-        "After initial introductions; not a new forced prerequisite unless actual dependency verified."
-      ]
+        "Quality pass: independent multi-line optional scene reserved for growth. Only cat must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."
+      ],
+      "starCandidate": 3,
+      "starOwner": "cat",
+      "requiresActualCombatOwnership": true
     },
     {
       "id": "br_cat_pair_newt_02",
@@ -8021,7 +8030,7 @@
         "end": 913
       },
       "kind": "pair",
-      "role": "TOWN_OPTIONAL",
+      "role": "EXISTING_RESULT_HOOK",
       "review": "cross_review_inherited_placement_first_pass",
       "existingGuardRef": "current source + BR4-REWORK-CROSS-REVIEW + BR-N3 effectiveCondition (if applicable)",
       "originalCondition": "\"실제 pairLine 첫 매칭 AND 양쪽 실제 덱 AND s>=3\"",
@@ -8030,14 +8039,11 @@
       "cast": "[\"sprite\",\"cat\"]",
       "lineEntries": 4,
       "sourceEstimatedReadingSeconds": "11",
-      "band": "S3",
-      "anchor": "C1-P04",
-      "starCandidate": 3,
-      "starOwner": "sprite",
-      "requiresActualCombatOwnership": true,
+      "band": "RESULT",
+      "anchor": "actual_pairLine_first_match_both_public_s3",
       "notes": [
         "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.",
-        "Additional candidate gate only; never replaces source guard; star availability/cadence not calibrated."
+        "Corrected against current source: actual deck pairLine result, not new town event or star lock."
       ]
     },
     {
@@ -11710,11 +11716,15 @@
       "cast": "[\"narr\",\"eutteum\",\"nabi\"]",
       "lineEntries": 8,
       "sourceEstimatedReadingSeconds": "22",
-      "band": "L",
-      "anchor": "later_context",
+      "band": "S4",
+      "anchor": "C2-P01",
       "notes": [
-        "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay."
-      ]
+        "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.",
+        "Quality pass: independent multi-line optional scene reserved for growth. Only nabi must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."
+      ],
+      "starCandidate": 4,
+      "starOwner": "nabi",
+      "requiresActualCombatOwnership": true
     },
     {
       "id": "br_eutteum_pair_penguin_01",
@@ -12971,12 +12981,15 @@
       "cast": "[\"puppy\",\"click\"]",
       "lineEntries": 6,
       "sourceEstimatedReadingSeconds": "10",
-      "band": "W",
-      "anchor": "after_settle_next_phase",
+      "band": "S5",
+      "anchor": "C2-P04",
       "notes": [
         "Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.",
-        "After initial introductions; not a new forced prerequisite unless actual dependency verified."
-      ]
+        "Quality pass: independent multi-line optional scene reserved for growth. Only puppy must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."
+      ],
+      "starCandidate": 5,
+      "starOwner": "puppy",
+      "requiresActualCombatOwnership": true
     },
     {
       "id": "br_click_pair_eutteum_01",
