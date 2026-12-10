@@ -106,7 +106,7 @@ originalLine: "기지 통신실. 꺼진 줄 알았던 무전기에 불이 들어
 
 ```yaml
 sceneID: "br_penguin_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L15 이후 안전 귀환","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L15 이후 안전 귀환","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T","firstOfferCandidate":"P02 L15 안전 귀환","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 정착 큐 후보; 현행 없음"
@@ -353,7 +353,7 @@ originalLine: {"q":"지휘관님, 대답 없는 무전 기다려 본 적 있어�
 
 ```yaml
 sceneID: "br_penguin_daily_01"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -379,7 +379,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_02"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -405,7 +405,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_03"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -431,7 +431,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_04"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -587,7 +587,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_10"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.penguin[1] 원문 보존"
@@ -795,7 +795,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_daily_18"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "townworld.MATES.penguin.lines / 신규 station 문구 후보"
@@ -873,7 +873,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_pair_nabi_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"C1-P02_2026-12-10_detail_review","band":"B","anchor":"C1-P02 L15 이후 두 인물 정착","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."]}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"C1-P02_2026-12-10_detail_review","band":"B","anchor":"C1-P02 L15 이후 두 인물 정착","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 생활 공동 장면; PLAZA_LINES.penguin[2] 연계 후보"
@@ -899,7 +899,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_pair_nabi_02"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"C1-P02_2026-12-10_detail_review","band":"W","anchor":"C1-P02 L15 이후 충분한 생활 진척; EP 세부 HOLD","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","After first quiet encounter or equivalent established context; no forced actual-read if self-contained.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."]}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"C1-P02_2026-12-10_detail_review","band":"W","anchor":"C1-P02 L15 이후 충분한 생활 진척; EP 세부 HOLD","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After initial introductions; not a new forced prerequisite unless actual dependency verified.","After first quiet encounter or equivalent established context; no forced actual-read if self-contained.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존.","P02 이후 충분한 교류가 선행되어야 함. 추천 첫 노출은 P03 이후; 기존 자격과 원문 불변."],"firstOfferCandidate":"P03 이후 관계 진척 후보","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "신규 생활 공동 장면; 담요/광장 소재, 현행 PAIR_LINES 추가 아님"
@@ -1005,7 +1005,7 @@ canonRefs: ["CHARACTERS.md 방울","context/penguin.md","WRITING-GUIDE.md","town
 
 ```yaml
 sceneID: "br_penguin_progress_01"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"H","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "penguin"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 반응 후보; 현행 SCENES 수정 없음"
