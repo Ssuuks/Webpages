@@ -929,7 +929,7 @@ canonRefs: ["RELATIONSHIPS.md fox/nabi","roster.js HEROES.fox/nabi","townworld.j
 
 ```yaml
 sceneID: "br_fox_progress_01"
-placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"raid_form","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"T"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L5 첫 결성 이후 안전 귀환","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -937,7 +937,7 @@ event: "progress_reaction"
 condition: "town_open AND joined(fox) AND seen(raid_form) AND 실제 현장 가능·비경보; 최신 사건 반응으로만"
 requiredJoins: ["fox"]
 requiredSeen: ["raid_form"]
-cycleLStars: "C1-P02 이후 첫 방어 실제 결성 뒤; 정확한 앵커 HOLD"
+cycleLStars: "C1-P02 L5 이후 실제 수비대 결성 및 안전 복귀"
 location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "첫 수비대의 구체 결과에 반응"
@@ -981,7 +981,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_1","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_03"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_2","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"H"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
