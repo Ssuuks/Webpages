@@ -48,7 +48,7 @@ C1-P06 승리 파티로 완전히 종료. 구조 무전/재방문/통로/미러�
 
 ```yaml
 sceneID: "br_bori_discover"
-placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 L10 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"M"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 L10 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"M","sceneCraftReview":"C1-P01_context_action_memory_user_approved"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "L10 결과 뒤 발견 컷; 전투 소유 독립"
@@ -60,10 +60,10 @@ cycleLStars: "C1-P01 L10 승리 뒤; 별 불필요"
 location: "고개 보건소 앞"
 cast: ["bori","cmd"]
 purpose: "의료인과 엉뚱한 취향의 첫인상"
-conflictActionDecision: ["부대 상태 확인","몬스터에 대한 엉뚱한 관심"]
-lines: [{"who":"narr","text":"고개 보건소 앞. 보리가 보건소 앞에 도착한 부대를 향해 구급 가방을 들고 나온다."},{"who":"bori","text":"어머, 다치신 분 계세요? 움직이실 수 있는 분은 이쪽으로 오세요."},{"who":"narr","text":"보리가 부대의 상태를 살피고, 멀어지는 몬스터 쪽으로 시선을 돌린다."},{"who":"bori","text":"그런데 방금 그 아이, 정말 신기하게 생겼네요."},{"who":"bori","text":"다리가 저렇게 짧은데 어떻게 그렇게 빨리 뛰는 걸까요?"}]
-cue: "구급 가방과 전문적 표정에서 반색으로; 실제 전투에 없는 구조 인원 추가 금지"
-estimatedReadingSeconds: 25
+conflictActionDecision: ["부대 상태 확인","몬스터에 대한 엉뚱한 관심","환자를 책임지고 함께 떠날 선택"]
+lines: [{"who":"narr","text":"고개 보건소 앞. 보리가 부대를 향해 구급 가방을 들고 나온다."},{"who":"bori","text":"어머, 다치신 분 계세요? 움직이실 수 있는 분은 이쪽으로 오세요."},{"who":"narr","text":"보리가 부대의 상태를 살피고, 멀어지는 몬스터 쪽으로 시선을 돌린다."},{"who":"bori","text":"그런데 방금 그 아이, 정말 신기하게 생겼네요."},{"who":"bori","text":"다리가 저렇게 짧은데 어떻게 그렇게 빨리 뛰는 걸까요?"},{"who":"narr","text":"보리가 몬스터가 사라진 방향을 잠시 바라보다가 보건소 쪽을 돌아본다. 구급 가방을 챙긴다."},{"who":"bori","text":"지휘관님, 여기 계신 환자분들도 같이 데려가 주실 수 있어요?"},{"who":"narr","text":"지휘관이 고개를 끄덕인다."},{"who":"bori","text":"감사해요! 가는 동안은 제가 돌볼게요."}]
+cue: "구급 가방, 전문적 표정에서 반색, 다시 환자를 먼저 챙기는 행동. 실제 전투에 없는 구조 인원 추가 금지; NPC 동행과 전투 영웅 지급 분리"
+estimatedReadingSeconds: 35
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "스킵/구형 저장에서 발견 상태와 장면 열람 독립. 의료 인력 동행과 의무병 획득/판 내 성장; 마을 의료 서비스는 L15 정착 후. 인간 정체나 회복 가능성 확증 금지."
 crossReview: ["총괄 (요청)"]
