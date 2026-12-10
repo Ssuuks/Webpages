@@ -4,9 +4,9 @@
 
 **사람(Ssuuks)은 전달 · 머지 · 결정만 한다.** 할 일은 `squad/PLAN.md` 0절 작업판을 보고 스스로 고르고, 일하는 동안은 묻지 않는다. 사람에게는 결정만 묻고, 일을 끝내면 끝 보고에 결과와 다음 세션에 넣을 프롬프트(다른 역할 몫까지)를 적는다. 세션의 흐름 · 묻는 것 · 끝 보고 꼴 · 시작 프롬프트는 `squad/PLAN.md` 6절이 정본이다.
 
-이 문서는 `squad/` 기준이다. `travel/`은 사람이 따로 맡길 때만 손댄다. 무엇을 만드는지는 `squad/PLAN.md` · `squad/STORY.md` · `squad/lore/`가 정본이고, `squad/PLAN.md` 1절 '지키는 것'은 셋 모두 지킨다.
+이 문서는 `squad/` 기준이다. `travel/`은 사람이 따로 맡길 때만 손댄다. 제품 작업은 `squad/PLAN.md` · `squad/STORY.md`, BR4 서사 작업은 [정본 진입점](squad/work/base-remaster/BR4-NARRATIVE-INDEX.md)이 기준이고, `squad/PLAN.md` 1절 '지키는 것'은 셋 모두 지킨다.
 
-**캐릭터 설계/집필/아트 관련 작업의 필수 공통 문서:** [캐릭터 설계 기본 원칙 (WRITING-GUIDE.md 최상단)](squad/work/base-remaster/WRITING-GUIDE.md). 신규 캐릭터·NPC 및 실질적 개편은 이 원칙의 연구→차별화→대표 사건/대사→사용자 승인→집필/아트 인계를 적용한다. 과거 채팅이나 BR3 개별 PR을 별도로 찾아야 하는 절차로 두지 않는다. 최신 사용자 승인 정본·CONTENT-FIRST·총괄 계획 및 파일 소유권은 유지한다.
+**캐릭터 설계/집필/아트 관련 작업의 필수 공통 문서:** [캐릭터 설계 기본 원칙 (WRITING-GUIDE.md)](squad/work/base-remaster/WRITING-GUIDE.md). 신규 캐릭터·NPC 및 실질적 개편은 이 원칙의 연구→차별화→대표 사건/대사→사용자 승인→집필/아트 인계를 적용한다. 과거 채팅이나 BR3 개별 PR을 별도로 찾아야 하는 절차로 두지 않는다. 최신 사용자 승인 정본·CONTENT-FIRST·총괄 계획 및 파일 소유권은 유지한다.
 
 ## 1. 역할
 
