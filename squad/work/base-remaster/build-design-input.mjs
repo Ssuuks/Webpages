@@ -80,7 +80,9 @@ function render(p,budget,include) {
     "## Asset rows (current inventory; candidate not approval)",...p.assets.map(id=>assetRows.get(id)),
     "## Current contracts (not copied)");
   for(const path of p.contracts) {safePath(path);out.push("- "+path+(existsSync(resolve(root,path))?" [present; read exact file]":" [missing/pending #"+manifest.contractPR.number+"; do not assume merged]"));}
-  out.push("## Targeted data sources (metadata/records only; no image or pixel payload)",...p.dataSources.map(id=>{
+  out.push("## Targeted static code probes (run only those needed; no legacy execution)",...p.codeProbes.map(x=>"- node squad/work/base-remaster/inspect-legacy-code.mjs "+x.argv.map(v=>JSON.stringify(v)).join(" ")+" — "+x.why),
+    "Install existing pinned TypeScript dev dependency only if needed. Static references/literal fields/test locators are not product PASS.",
+    "## Targeted data sources (metadata/records only; no image or pixel payload)",...p.dataSources.map(id=>{
     const d=manifest.dataSources.find(x=>x.id===id);
     if(!d)throw Error("Unknown dataset "+id);
     return "- "+id+" ["+d.mode+"] "+d.path+" — "+d.note+"; inspect-design-data.mjs "+id+" --keys";

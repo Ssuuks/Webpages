@@ -55,6 +55,24 @@ node squad/work/base-remaster/inspect-design-data.mjs remaster-batch --batch B02
 - 통합 BR-A1 manifest 우선. 하위 후보/제작 기록, remaster 원본 인벤토리 및 배치 manifest는 필요할 때만 조회한다. RECOMMENDED/REUSE/DONE/파일 존재/머지와 사용자 채택·실제 제품 적용은 별개. 현재 채택 미결 또는 metadata 결손은 아트 총괄에게 요청하고 HOLD/승인 대체로 처리한다. 새 runtime asset registry는 채택된 행만 compiler가 생성하며 이 도구가 채택을 판정하지 않는다.
 - 아트 제작 전담의 직접 시각 작업, 지정된 독립 화면/구체 결함 검증의 제한된 캡처는 예외. 기존 필수 실물 검수 게이트는 낮추지 않는다. 전체 이미지 열람은 하지 않는다. 추가 필드가 필요하면 해당 manifest의 정확한 key만 조회하며 후보 이미지에서 의미를 추측하지 않는다.
 
+## 2.2 추가 탐색 없이 재사용 검토
+
+기존 위치 안내에 더해 TypeScript 5.8.3 개발 의존성으로 AST/lexical symbol 분석. 구 JS 실행/import 없이 참조 위치·선별 literal·테스트 이름만 출력한다.
+
+```sh
+npm --prefix squad-next install --ignore-scripts --no-package-lock
+node squad/work/base-remaster/inspect-legacy-code.mjs deps squad/assets/core.js step
+node squad/work/base-remaster/inspect-legacy-code.mjs deps squad/assets/core.js castHero
+node squad/work/base-remaster/inspect-legacy-code.mjs data squad/assets/roster.js HEROES /mungchi/num
+node squad/work/base-remaster/inspect-legacy-code.mjs tests squad/tests/drfacilities.mjs "loss ledger"
+node squad/work/base-remaster/audit-art-metadata.mjs --character penguin
+```
+
+- DIP별 probe 명령을 제공. direct-static-references는 정의 위치/참조 횟수, let/var, 직접 parameter access를 표시한다. 간접 상태 변경·실행 순서·전이적 의존성은 미증명.
+- literal-source-only는 정적 필드만 출력; 계산/함수/getter/spread는 미확정 또는 오류. 구 수치이며 신규 승인 아님. 픽셀 모듈 직접 조회 금지.
+- test locator의 argv는 구 테스트 실행 예시, PASS 아님. 실제 구현은 새 계약 검증. 기존 장시간 endgame/브라우저 테스트는 필수 범위와 실제 위험에 맞춰 선택.
+- 아트 감사는 committed HEAD tree의 blob SHA·바이트 수·경로와 manifest 기록 및 cast blob을 비교한다. 원본 이미지 파일을 읽지 않는다. 불일치/원고 변경은 owner 검토 사유이며 자체 채택·시각 오류 판정 아님.
+
 ## 3. 최고 모델 설계 계약
 
 1. 해당 DIP만 읽고 최신 owner/승인 및 불확실한 소스 범위를 확인한다. 기존 전체 repo 스캔은 근거 누락·충돌이 있을 때만.
@@ -75,6 +93,8 @@ node squad/work/base-remaster/inspect-design-data.mjs remaster-batch --batch B02
 - 사전 준비 및 설계 검토만. 별도 구현 착수 승인 및 개별 콘텐츠 승인, S-DONE/A-DONE 전체 통합/출시 게이트 유지.
 
 ## 6. 우선 실행 추천
+
+[V0 재사용 핵심 수식·수치 및 검증 Quickstart](BR-C-REUSE-QUICKSTART.md)는 첫 설계 모델의 시작 자료다. 구 수치와 신규 승인 정책을 분리한 표.
 
 V0 핵심은 DIP-01/02/04, 이어서 DIP-03/09, DIP-10으로 검증. DIP-07/08의 V1 확장과 DIP-06 V2, DIP-05 V3를 승인 슬라이스에 맞춰 실행한다. 모든 10개를 동시에 상세 설계하거나 무조건 최고 모델에 전달할 필요 없음.
 
