@@ -33,7 +33,7 @@ placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","band":"S3","a
 
 월드 작가는 SCENARIO에서 사건·순서를 구체화하고 채택·변경된 캐릭터 이벤트의 placement/대사/공개 가드를 같은 PR에서 해당 cast에 수정한다. 다른 owner 원고는 총괄과 정합 검토. EP 담당은 cast 원본에서 생활/공동/진행/성급 등 배치를 확정하며 메인 연계만 SCENARIO 참조를 갱신한다. 공동 이벤트 원문은 하나. 아트 영향은 sceneID/변경 이유/기존 CG 재검토로 인계한다. 향후 DLC 및 신규 인물도 같은 계약.
 
-원본 수정→색인 재생성→ID·참조·공개·중복 검토→사용자 승인 및 머지.
+원본 수정→색인 재생성→ID·참조·공개·중복 검토→사용자 승인 및 머지. `originalLine`은 변경 전 비교용 원문이므로 설정 폐기 시에도 역사 비교용으로 보존한다. 현재 표시 후보는 `lines`/`compactFallback`이며 원문 비교용 필드를 신규 표시 원고로 자동 승격하지 않는다. 폐기된 설정과 충돌하는 원문은 BR-C에서 표시 경로 제외를 확인한다.
 ```sh
 node squad/work/base-remaster/build-content-index.mjs
 node squad/work/base-remaster/build-content-index.mjs --check
