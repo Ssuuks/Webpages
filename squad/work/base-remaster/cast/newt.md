@@ -6,7 +6,8 @@
 
 ## A. 인물·연기·관계
 
-- 현재 39세 성인 여성(기존 lore 52세, BR2 후속 43세를 최신 사용자 결정으로 대체; 사고 당시 36세). 협곡 발전소 작업반장, 방어형, L43 클리어 합류. 주황색 곱슬머리, 비스듬한 안전모, 팔 수건, 커다란 스패너와 구수한 반말(허허, ~일세, ~하게, 영차), 노동요, 아재 개그, 촌장에게만 존댓말 유지.
+- 현재 39세 성인 여성(기존 lore 52세, BR2 후속 43세를 최신 사용자 결정으로 대체; 사고 당시 36세). 협곡 발전소 작업반장, 방어형. BR4 C1-P05 내부 L5 발견·승리 지급(레거시 L43은 제품 이행 비교용). 주황색 곱슬머리, 비스듬한 안전모, 팔 수건, 커다란 스패너와 구수한 반말(허허, ~일세, ~하게, 영차), 노동요, 아재 개그, 촌장에게만 존댓말 유지.
+- **C1-P05 사용자 승인 (2026-12-11):** 대침식 이후 발전소 외곽의 안전한 설비와 남은 공급 경로를 지켜 주변 거주지에 조금이나마 전력을 보내 왔다. 혼자 힘으로는 침식된 내부 설비에 접근하기 어려워 정상 공급을 회복하지 못했다. 구조를 기다리는 사람이 아니라 이미 일하고 있는 반장. 부대와 L5에 협력·전투 합류하여 내부의 가동 악몽을 해결하고 마을에도 기술을 보탠다. 정확한 공급량·지역 수·배전 기술·3년 내 상세 동선은 미확정. 사고 당시 개인 책임의 공개 가드와 기존 인연은 불변.
 - 처음에는 정말 털털하고 유쾌한 동네 아줌마 같다. 밥은 먹었는지 묻고, 제 농담에 제일 크게 웃으며, 일을 마친 동료에게 잔을 건넨다. 안전에는 단호하되 사소한 실패는 너그럽게 받아 준다. 누구든 잘하던 것을 보여 주면 칭찬한다. 기술을 가르치고, 남의 힘을 어떻게 아낄지 안다. 공구 자랑이 길고 아재 개그를 수첩에 모아 다니는 인간적 허점. 흔들리는 술상을 웃으며 함께 고치고 아낀다. 수첩·술상·꽃은 장면 소품, 신규 제작/수집/재화 없음. 주점 운영 설정 없음.
 - 애주가의 즐거움은 퇴근, 성취, 동료와의 대화. 음주 강요/취중 작업/취중 전투/위험 미화 금지. 지휘관의 성별·나이 미확정, 음주 잔은 차 또는 중립 음료. 평소에도 술 없는 상황에서 독립적으로 매력적이어야 한다.
 - 관계의 핵심은 포용력과 상호적인 친밀감. 초반에 나이·외모 자조나 수줍음을 암시하지 않는다. 인연3에서 자신에게 온 꽃에 당황해 농담으로 물러서다가 마음을 열고, 사용자가 승인한 직접 밈 “아줌마를 놀리면 안 돼.”를 사용한다. 평소 말투가 그 순간만 사라진다. 인연4는 점검을 마친 지휘관에게 현장을 맡기고 처음 눈물을 보이는 장면이며 사고 책임을 가볍게 만들지 않는다. 인연5는 휴일의 영차를 찾아온 지휘관에게 능청스럽게 농담하다가 마음을 확인하고 포옹하는 최대 인연 보상; 직접 밈 표현을 이 장면에 집중한다. 인연3·5 이외 밈 호칭 반복 금지. 그 외 고인연 대사는 드문 편애·여유·쑥스러움 후보. 밈을 모르는 플레이어도 사건 자체를 이해하게 쓴다. 원본 밈의 포용과 자제/호감의 충돌은 사용자가 제공한 해석을 채택하되 실제 커뮤니티 유행의 원인이나 인구통계로 입증되었다고 주장하지 않음. 직접 연애 확정·성적 농담·비밀 관계·상대 나이 단정 금지; 기존 CANON의 우정/신뢰 범위 안에서 여운을 남긴다.
@@ -44,15 +45,15 @@
 
 ```yaml
 sceneID: "br_newt_discover"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P05","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
+placement: {"state":"reference_only","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P05_2026-12-11_user_direction","anchor":"C1-P05 L5 join_newt reference","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","독립 발견 컷 생략; 첫 만남/공급 동기는 join_newt 한 장면. 기존 ID·기열람 권리 보존."],"flowCandidate":"I"}
 owner: "newt"
 status: "proposed"
-runtimeMapping: "SCENES 기존 card 앞 후보; 신규 ID/표시 큐 HOLD"
+runtimeMapping: "독립 발견 표시 비활성 후보; 기존 ID의 열람·다시보기 권리 보존, BR-C 이행"
 event: "discover"
-condition: "1회차 L43 기존 카드 진입 후보 AND NOT joined(newt); 실제 출격은 기존대로"
+condition: "별도 자동/선택 재생 없음; C1-P05 L5 join_newt로 첫 만남 통합; 기존 ID·원문 및 저장권리 보존"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "1회차 L43 전; 재도전/복구 저장 중복 없음"
+cycleLStars: "C1-P05 내부 L5 참조; 기존 L43은 제품 이행 비교용"
 location: "협곡 갱도 입구(서사 컷)"
 cast: ["narr","newt"]
 purpose: "갱도에서 들리는 노동요"
@@ -61,7 +62,7 @@ lines: [{"who":"narr","text":"협곡 갱도 입구에서 금속 긁는 소리와
 cue: "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD"
 estimatedReadingSeconds: 15
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
-variants: "카드 선행 미지원 또는 놓친 경우 join_newt 첫 지문으로 회상; 영입·전투 지연 없음."
+variants: "원문은 보존 참고용. 신규 독립 재생 없이 join_newt의 첫 만남으로 통합; 지급·열람 지연 없음."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
@@ -70,7 +71,7 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "join_newt"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P05","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P05_2026-12-11_user_direction","anchor":"C1-P05 L5 victory","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","L5 발견 및 실제 전투 지급 방향 승인. 상세 검수 대상. 신규 독립 discover 재생 없음. 필수 정보는 기존 소유에도 중립 메인으로 전달."],"flowCandidate":"M"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "SCENES.join_newt 기존 ID/when 유지; 기존 획득과 분리"
@@ -78,30 +79,30 @@ event: "join_newt"
 condition: "joined(newt) AND 기존 dueScenes after when.join(newt) AND NOT seen(join_newt)"
 requiredJoins: ["newt"]
 requiredSeen: []
-cycleLStars: "L43 클리어(maxL>43), 기존 소유/복구 포함"
-location: "협곡 갱도 입구 또는 늦은 획득 회상"
-cast: ["narr","newt"]
-purpose: "새 반장 양반"
-conflictActionDecision: ["갱도에서 만남","영차의 지시에 따라 함께 짐을 옮김","영차가 자신의 기술을 보태기로 결정"]
-lines: [{"who":"narr","text":"협곡 갱도 입구. 어디선가 노랫소리가 들린다."},{"who":"newt","text":"허허, 종소리 듣고 왔나! 어깨 좀 빌려 주게."},{"who":"narr","text":"영차가 무거운 공구 상자 양쪽의 손잡이를 가리킨다. 지휘관과 함께 안전한 쪽으로 옮긴다."},{"who":"newt","text":"하나, 둘, 영차! …허리야. 허허!"},{"who":"newt","text":"자네 마을에도 손볼 데가 많겠지? 공구 챙겨 가겠네."},{"who":"newt","text":"그런데 밥은 먹었나? 일도 다 먹고살자고 하는 짓인데!"}]
+cycleLStars: "C1-P05 내부 L5 승리(기존 소유/복구 보존, 레거시 maxL>43 이행 검증)"
+location: "발전소 외곽 안전 작업장 또는 늦은 표시 회상"
+cast: ["narr","newt","mungchi","penguin"]
+purpose: "남아 있던 전력의 주인과 공동 작업 시작"
+conflictActionDecision: ["영차가 외곽 전력을 유지 중","주민에게 불이 들어온 것을 확인","부대와 내부 설비 복구 협력"]
+lines: [{"who":"narr","text":"낡은 작업장 창에 작은 전등이 켜졌다. 공구를 내려놓은 주황 곱슬머리의 작업반장이 벽 너머의 불빛을 살핀다."},{"who":"newt","text":"하나, 둘…… 됐군! 저쪽 집도 불이 들어왔네."},{"who":"mungchi","text":"어? 여기서 전기를 보내고 있었어요?"},{"who":"newt","text":"허허! 누군가는 해야지 않겠나. 멀쩡한 데만 골라 살려 놓았네."},{"who":"penguin","text":"그럼 우리 마을 무전탑도 살릴 수 있어요?"},{"who":"newt","text":"마을까지 제대로 보내려면 안쪽 설비를 되찾아야 하네. 저 안은 혼자 들어갔다간 공구 상자만 남겠어."},{"who":"mungchi","text":"그럼 같이 갑시다! 저희가 길을 열게요."},{"who":"newt","text":"오호! 그럼 일손이 왔구먼. 어깨 좀 빌려 주게."},{"who":"narr","text":"영차가 공구 상자 양쪽의 손잡이를 가리킨다. 지휘관과 함께 옮긴다."},{"who":"newt","text":"하나, 둘, 영차! …허리야. 허허!"},{"who":"newt","text":"자네들, 밥은 먹었나? 일도 다 먹고살자고 하는 짓인데!"}]
 cue: "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD"
-estimatedReadingSeconds: 26
+estimatedReadingSeconds: 45
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급·인연·정산 중복 없음"
-variants: "기존 소유·정산·획득 카드 그대로. 늦은 합류 표시 시 그날 갱도에서 만난 회상. 새 구조 성공·추가 전투 없음."
+variants: "L5 승리 실제 전투 지급과 화면 표시 분리; 이미 소유/미열람/스킵이면 SCENARIO의 중립 필수 정보로 협력 동기 전달, 별도 발견 재생·보상 중복 없음. 늦은 표시 회상. 필수 대화의 방울/뭉치 현장 부재는 서사 동행 또는 지문 대체."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "협곡 갱도 입구. 어디선가 노랫소리가 들린다. / 허허, 종소리 듣고 왔나! 어깨 좀 빌려 주게. 영차! …허리야."
-compactFallback: "허허, 어깨 좀 빌려 주게. 영차! …허리야. 자네 마을에도 손볼 데가 많겠지? 공구 챙겨 가겠네!"
+compactFallback: "허허! 누군가는 전기를 보내야지 않겠나. 안쪽 설비를 되찾아야 자네 마을까지 제대로 보낼 수 있네. 어깨 좀 빌려 주게. 하나, 둘, 영차! …허리야."
 ```
 
 ### br_newt_settle — 일하는 자리, 노는 자리
 
 ```yaml
 sceneID: "br_newt_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P05","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P05_2026-12-11_user_direction","anchor":"C1-P05 after L5 safe return","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
 owner: "newt"
 status: "proposed"
-runtimeMapping: "첫 실제 마을 귀환 정착 후보; 신규 표시 큐 HOLD"
+runtimeMapping: "L5 지급 이후 첫 안전 귀환 선택 정착 컷; 신규 표시 큐 HOLD"
 event: "settle"
 condition: "joined(newt) AND 현장 가능 AND NOT alarm AND 안전 장소 AND seen(join_newt)"
 requiredJoins: ["newt"]
@@ -967,15 +968,15 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_newt_progress_lava_43"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C1-P05_after_join","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C1-P05 L6~19 after join","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"I"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
 event: "progress_lava_43"
-condition: "joined(newt) AND seen(join_newt) AND 영차 합류 후 협곡 출격 준비; 1회차 L44~50"
+condition: "joined(newt) AND seen(join_newt) AND 영차 합류 후 협곡 출격 준비; C1-P05 내부 L6~19(레거시 ID 유지)"
 requiredJoins: ["newt"]
 requiredSeen: ["join_newt"]
-cycleLStars: "영차 합류 후 협곡 출격 준비; 1회차 L44~50"
+cycleLStars: "영차 합류 후 협곡 출격 준비; C1-P05 내부 L6~19(레거시 ID 유지)"
 location: "광장 안전 지상 또는 기존 초상·지문"
 cast: ["newt"]
 purpose: "협곡 길"
@@ -998,10 +999,10 @@ owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
 event: "progress_lava_50"
-condition: "joined(newt) AND seen(dawn1_5) AND 1회차 L50 뒤; 엔딩 이후 신규 열람은 회상"
+condition: "joined(newt) AND seen(dawn1_5) AND C1-P05 내부 L20 뒤(레거시 ID 유지); 엔딩 이후 신규 열람은 회상"
 requiredJoins: ["newt"]
 requiredSeen: ["dawn1_5"]
-cycleLStars: "1회차 L50 뒤; 엔딩 이후 신규 열람은 회상"
+cycleLStars: "C1-P05 내부 L20 뒤(레거시 ID 유지); 엔딩 이후 신규 열람은 회상"
 location: "광장 안전 지상 또는 기존 초상·지문"
 cast: ["newt"]
 purpose: "발전소 정지"
@@ -1019,7 +1020,7 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_newt_progress_forge"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_5_forge_open","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
+placement: {"state":"hold","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_5_forge_open","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","불씨는 화르륵의 생환이 아님. 실제 화덕 개방 및 상대 설정 총괄 검수 전 표시 HOLD."],"flowCandidate":"T"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
