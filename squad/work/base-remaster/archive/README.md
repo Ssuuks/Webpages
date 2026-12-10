@@ -42,3 +42,8 @@ pre-refactor/는 리팩토링 시작 기준 fc4f372의 원문 스냅샷이다. �
 - [BR4-WORLD-PLAN.md](pre-refactor/BR4-WORLD-PLAN.md)
 
 이전 활성 위치의 포인터 파일은 삭제한다. 역사 증거를 찾을 때만 여기서 접근한다. 기존 제품 문서, 기존 실행 ID, 아트 manifest의 원본 SHA는 이행·제작 이력이다.
+
+### 상위 문서 스냅샷
+- [PLAN 이전 원본](retired/root/squad/PLAN.md)
+- [BASE-REMASTER 이전 원본](retired/root/squad/work/BASE-REMASTER.md)
+- 상위 계획에서 과거 착수 지시를 제거하고 현행 정본·운영 링크로 통일했다.
