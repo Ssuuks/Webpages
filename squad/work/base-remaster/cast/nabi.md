@@ -673,7 +673,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_14"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P03 L11~19"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
