@@ -21,6 +21,48 @@
 
 공개 매체는 해당 월드 상세 집필에서 결정한다. 사고의 완전한 인과와 촌장 책임·지휘관 정체를 앞당기지 않는다. 필수 서사는 선택 이벤트·캐릭터 소유·인연·성급에 의존하지 않는다. 기존 실행 ID/가드의 이행은 별도 구현 검토 대상이다. 판 수는 전역 고정하지 않는다. C1-P01~04 합계 75판 방향이며 C1-P05 이후 및 C2 분량은 미정.
 
+## 메인 사건 및 캐릭터 이벤트 연결
+
+MAIN 필수 메인 / DISC 발견 / JOIN 전투 합류 / SET 정착 / REACT 선택 진행 반응 / LIFE 생활·공동 / SERVICE 기능 제공 / CLUE 단서 / HOLD 보류. 상세 월드의 승인 행과 아래 후보를 구분한다. 캐릭터 원문과 실제 자격은 cast 소유; 아래 참조는 메인 스케줄과 공개 순서만 정한다.
+
+| 월드 | 유형 | 등장 시점 후보 | 사건/이벤트 ID | 상태 |
+|---|---|---|---|---|
+| C1-P01 | MAIN | L1 출격 전 | prologue | 사용자 승인 |
+| C1-P01 | JOIN/DISC | L1 승리 / L5 전후 / L10 승리 | join_mungchi, br_fox_discover, join_fox, br_bori_discover | 사용자 승인 |
+| C1-P01 | MAIN/SET/REACT | L15 승리 후 정착 | dawn1_1, br_mungchi_settle, br_fox_settle, br_bori_settle, br_bori_progress_01 | 사용자 승인; 별 조건 HOLD |
+| C1-P02 | MAIN/REACT | 내부 L5 승리 뒤 첫 경보·촌장 | raid_form, br_mungchi_progress_01, br_fox_progress_01 | 사용자 앵커 승인 |
+| C1-P02 | DISC/JOIN/SET | L10 나비, L15 방울, 보리 별50 | join_nabi, br_nabi_settle, br_penguin_discover, br_penguin_join, br_penguin_settle, join_bori | 사용자 앵커 승인; 세부 연출 검수 |
+| C1-P02 | LIFE/MAIN | 합류 뒤 선택 / L20 대왕 | br_penguin_pair_nabi_01, br_penguin_pair_nabi_02, dawn1_2 | 상세 집필안 |
+| C1-P03 | DISC/JOIN/SET | L5 발견·정착, L10 전투 | br_cat_discover, br_cat_settle, join_cat | 사용자 승인 |
+| C1-P03 | LIFE/MAIN/CLUE | L11~14 공동, L15 행정부, L20 보스 | br_penguin_pair_cat_01, dawn1_3 | 사용자 승인; pair_cat_02 P04 |
+| C1-P04 | DISC/JOIN/SET | L5 발견·L10 합류·귀환 | br_sprite_discover, join_sprite, br_sprite_settle, br_sprite_progress_first_forest | 사용자 방향 승인; 상세 후보 |
+| C1-P04 | LIFE/MAIN/CLUE | 탐험·마을·L20 보스 뒤 | br_sprite_pair_bori_01, dawn1_4, br_sprite_progress_first_residual, br_sprite_progress_first_return | 사용자 방향 승인; 상세 후보, pair_bori_02 C2-P01 유지 |
+| C1-P05 | DISC/JOIN | 협곡 진입·구조 | br_newt_discover, join_newt | 후보 |
+| C1-P05 | REACT/MAIN | 안전 경로 확보·보스 뒤 | br_newt_progress_lava_43, dawn1_5, br_newt_progress_lava_50 | 후보 |
+| C1-P06 | DISC | 공원 탐색 | br_puppy_discover | 후보; NPC |
+| C1-P06 | HOLD | 재회/정착 소재 | join_puppy, br_puppy_settle | 소유 조건 충돌; 원본 이동 금지 |
+| C1-P06 | MAIN | 공원 내부 고백 앵커(TBD) 및 최종전 전 | confession, br_mungchi_progress_07 | 후보 |
+| C1-P06 | MAIN/DISC | 격파·귀환·승리 파티 이후 | ending1, br_eutteum_discover | 후보; 신규 무전 금지 |
+| C2-P01 | MAIN/REACT | 독립 구조 무전·미러 진입 전 | prologue2, br_bori_progress_06 | 후보 |
+| C2-P01 | SERVICE | 관통 선행/회복 뒤 작렬 | br_eutteum_progress_c2_01 | 후보; 서비스와 선택 연출 분리 |
+| C2-P01 | MAIN/CLUE/REACT | 우락이 회복 뒤 | dawn2_1, br_bori_progress_07, br_fox_progress_07 | 후보 |
+| C2-P02 | SERVICE | 해당 월드 연구 시점 | br_eutteum_progress_c2_02 | 후보 |
+| C2-P02 | MAIN/CLUE/REACT | 구조·교대·보스 뒤 | dawn2_2, br_nabi_progress_c2_20, br_penguin_progress_07 | 후보; 나비 중복 재생 금지 |
+| C2-P03 | SERVICE | 해당 월드 연구 시점 | br_eutteum_progress_c2_03 | 후보 |
+| C2-P03 | DISC/MAIN/CLUE | 송신탑 발견·운영 책임의 단서 | br_click_discover, deulkkak | 후보; 공개 매체 상세 미정 |
+| C2-P03 | REACT | C2-P03 공개 뒤 | br_cat_progress_06, br_nabi_progress_c2_30, br_nabi_progress_c2_30_choice, br_click_progress_tapes | 후보 |
+| C2-P04 | SERVICE | 해당 월드 연구 시점 | br_eutteum_progress_c2_04 | 후보 |
+| C2-P04 | MAIN/REACT | 숲 재진입·잔재 확인 | br_sprite_progress_second_forest | 후보 |
+| C2-P04 | CLUE/MAIN/REACT | 추모비·정체 확인 뒤 | lastline, br_sprite_progress_lastline, br_mungchi_progress_09, br_click_progress_memorial | 후보 |
+| C2-P05 | SERVICE | 해당 월드 연구 시점 | br_eutteum_progress_c2_05 | 후보 |
+| C2-P05 | MAIN/CLUE/REACT | 대피·안전 정지·기록 확인 | br_newt_progress_cycle2, dawn2_5, br_newt_progress_tape5, br_cat_progress_08 | 후보 |
+| C2-P06 | SERVICE | 최종전 전 | br_eutteum_progress_c2_06 | 후보; 치료탄 선행 |
+| C2-P06 | MAIN | 촌장 자인·최종 작전 | chief56, br_click_progress_chief56, br_nabi_progress_c2_end, parade | 후보; 중복 참조 및 배웅 전 배치 |
+| C2-P06 | MAIN/CLUE | 최종전·배웅·귀환 | ending2, br_click_progress_ending | 후보; 중복 재생 금지 |
+| C2-P06 | LIFE | 엔딩 이후 | br_puppy_progress_09, br_newt_progress_ending2 | 후보 |
+
+미집필 월드의 정확한 시점·채택은 상세 승인에서 확정한다. 이전 제품의 sceneID와 저장은 BR-C에서 별도 이행하며 기존 tape 계열 ID를 수집 장치로 재도입하지 않는다.
+
 ## 승인 월드 상세 원고
 
 ### C1-P01 모래 고개 — 기다리는 사람들 (2026-12-10 사용자 승인)
