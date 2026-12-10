@@ -388,3 +388,11 @@
 - 기존 압축본은 설정의 발전 의미를 충분히 보존하지 못했음. 후기 사용자 결정 및 승인 원문을 재인수하여 13개 핵심 정본과 9개 참고/시나리오 문서를 수정. 별도 의사결정 복원 근거 [BR4-LATE-DECISION-RECOVERY](BR4-LATE-DECISION-RECOVERY.md).
 - 나비의 과거 군 사고 직접 연계 및 초기 단계 분류를 제거; 기존 가드·원고·인연 및 실제 저장은 보존. 11 cast 전체의 606 unique ID 및 가드 필드가 직전 index와 동일함을 실제 소스 스캔으로 확인. 자동 색인 생성 알고리즘을 동일하게 적용했으나 Node CLI/CI는 미실행.
 - #227은 여전히 draft/HOLD. 남은 전수 참조·앵커·아트 및 실제 실행 검증, #226 인계 이관, 기존 저장/구 가드 이행은 완료 선언 금지. 기존 시스템 사양과 원문은 보존하고 후기 서사와 구분. 촌장 정확한 나이·후반 대사, 우락이 인형의 상세 장면, 지휘관 3년 경험은 미확정.
+
+
+## 활성 문서 일원화 — 2026-12-10 사용자 후속 지시
+- 기존 완료/폐기 작업 문서 22개 원문 blob 그대로 archive/retired/로 이동, 기존 archive/pre-refactor/에 원본이 있는 중복 포인터 9개 삭제. 31개 활성 Markdown 경로 감소. 후보 원문/미채택 매력 연구 보존. #226 인계 원본 이관.
+- 콘텐츠 총괄·아트 운영·마을 배치 계약을 현재 소유 문서로 합침. 상위 PLAN 및 BASE-REMASTER 최신 상태 P01~04 승인/P05 다음으로 정비. BR01/BR56은 기술 계약으로 보존.
+- 11 cast의 현재 대사, compactFallback, originalLine, ID, requiredSeen/requiredJoins/effectiveCondition은 직전 검수 head 495f3071과 동일. canonRefs의 구 context/작업판 의존 제거. 짤랑 수전노·얀데레형 승인 표현 복원.
+- condition 설명 2건(br_newt_progress_tape5, br_click_progress_tapes)만 최신 공개 내용으로 변경. 실제 기존 tape ID/requiredSeen 유지, 구 조건 원문은 pre-refactor cast 및 495f3071에서 복원 가능. 제품 이행 BR-C.
+- 606 고유 ID/55 인연 보존. 동일 생성 알고리즘으로 색인 재생성. Node CLI/CI 및 제품 실제 이행은 미실행. 아트 원본/manifest 이력 SHA 그대로.
