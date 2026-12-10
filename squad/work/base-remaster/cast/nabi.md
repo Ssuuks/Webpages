@@ -85,7 +85,7 @@ originalLine: "…너희가 그 시끄러운 부대? 기지가 너무 조용해�
 
 ```yaml
 sceneID: "br_nabi_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L10 이후 안전 귀환","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L10 이후 안전 귀환","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T","firstOfferCandidate":"P02 L10 안전 귀환","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "신규 정착 큐 후보; 현재 없음"
@@ -335,7 +335,7 @@ big: 0
 
 ```yaml
 sceneID: "br_nabi_daily_01"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.nabi[0] 보존"
@@ -361,7 +361,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_02"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -413,7 +413,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_04"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -491,7 +491,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_07"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -517,7 +517,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_08"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -543,7 +543,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_09"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"B","anchor":"C1-P02","firstOfferCandidate":"P02 L11~14","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES 추가 후보 (기존 탭/선택/보상 유지)"
@@ -699,7 +699,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_15"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.nabi[2] 보존"
@@ -725,7 +725,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_daily_16"
-placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase"}
+placement: {"state":"draft","kind":"daily","role":"TOWN_OPTIONAL","review":"body_first_pass","band":"W","anchor":"after_settle_next_phase","firstOfferCandidate":"P02 L16~19","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "PLAZA_LINES.nabi[3] 보존"
@@ -907,7 +907,7 @@ canonRefs: ["context/nabi.md","CHARACTERS.md §3.3","WRITING-GUIDE.md"]
 
 ```yaml
 sceneID: "br_nabi_progress_c1_snow"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"R","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
 owner: "nabi"
 status: "proposed"
 runtimeMapping: "1회차 2장 종료 뒤; 선택 반응 후보, 메인 원문 보존"
