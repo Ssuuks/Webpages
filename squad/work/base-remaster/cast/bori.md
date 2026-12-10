@@ -840,7 +840,7 @@ canonRefs: ["RELATIONSHIPS.md 짤랑–보리","CHARACTERS.md §5.2 짤랑","tow
 
 ```yaml
 sceneID: "br_bori_progress_01"
-placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"I","firstOfferCandidate":"P01 town_open / P02 진입","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
+placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"I","firstOfferCandidate":"P01 town_open / P02 진입","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -853,9 +853,9 @@ location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "우락이 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"금관이 깨지자 그렇게 사라지다니…… 처음 보는 일이에요. 그림으로라도 남겨 둘게요."}]
+lines: [{"who":"narr","text":"보리가 보건소에서 우락이의 그림 옆에 금관 그림을 그려 넣는다."},{"who":"bori","text":"금관이 깨지자 그렇게 사라지다니…… 처음 보는 일이에요."},{"who":"narr","text":"보리가 그림 아래에 작은 물음표를 적는다."},{"who":"bori","text":"그림으로라도 남겨 둘게요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 7
+estimatedReadingSeconds: 10
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "최신 반응 우선. 사건 전·경보·현장 불가 시 생략. 직접 미목격 시 보고를 듣고 기록한다는 지문으로 처리. C1 인간 정체/미러 확증 금지. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
@@ -866,7 +866,7 @@ canonRefs: ["TIMELINE.md","SCENARIO.md","story.js SCENES.dawn1_1"]
 
 ```yaml
 sceneID: "br_bori_progress_02"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"R","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"R","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "bori"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 해당 기존 메인 ID 유지, 내용은 BR4 월드 작가 정합"
@@ -879,9 +879,9 @@ location: "안전한 마을 광장 또는 열린 기존 station"
 cast: ["bori"]
 purpose: "빙수 이후"
 conflictActionDecision: ["해당 기존 사건의 결과","보리의 판단과 감정","다음 행동/태도"]
-lines: [{"who":"bori","text":"추운 데 다녀오신 분들, 따뜻한 데서 좀 쉬세요. 어디 불편하시면 바로 오시고요."}]
+lines: [{"who":"narr","text":"보리가 보건소에 따뜻한 물을 준비한다."},{"who":"bori","text":"추운 데 다녀오신 분들, 따뜻한 데서 좀 쉬세요."},{"who":"bori","text":"어디 불편하시면 바로 오시고요."}]
 cue: "기존 초상/지문 우선; 새 동작·소품은 UX 후보"
-estimatedReadingSeconds: 6
+estimatedReadingSeconds: 8
 skipReplay: "선택 표시/스킵; 재생 읽기 전용, 보상·소유·인연·저장 변경 없음"
 variants: "최신 반응 우선. 해당 사건 전·경보·현장 불가 시 생략. C1 인간 정체/미러 확증 금지; C2-P01 우락이 회복 및 C2-P04 지휘관 정체 실제 공개 후에만 해당 반응. 엔딩 후 이전 반응 재발생 금지."
 crossReview: ["총괄 (요청)"]
