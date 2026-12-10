@@ -1,5 +1,7 @@
 # BR4 콘텐츠 단일 원본 관리 계약 (SSOT)
 
+**#223 D02 최신 승인:** 3년 전 축제 마지막 공연의 현실 사고(공원 폐장일 아님)→영업 재개·본사 존속→1년 전 괴현상으로 공원 폐쇄→반년 전 대침식/사회 붕괴→현재 지휘관 물리적 귀환. 진명 상실은 불완전한 과거 기억 상실(감정·습관·기술과 일부 관계 유지). 사고는 시스템과 도덕적 해이, 무능력·보신주의가 작은 사고를 참사로 키우고 최고의 행복이 절망으로 뒤집히며 최초 침식이 발생한 것. [공통 연표](TIMELINE.md) / [행적 매트릭스](BR4-THREE-YEAR-MATRIX.md) / [사고 원본](world-rules/accident.md) 우선. #222 추모비 41명·하루 별도·지휘관 별도 실종 기록. 아래 상충하는 과거 기록은 이력이며 신규 집필에 사용하지 않는다.
+
 **서사 독립 정본 전환:** [BR4-NARRATIVE-INDEX](BR4-NARRATIVE-INDEX.md)와 [결정 원장](BR4-NARRATIVE-DECISIONS.md). bosses/ 7종, key-characters/ 3종, world-rules/ 6개가 상세 사실 소유자. 기존 WORLD/CHARACTERS 등은 조망·표현/역사 참조; SCENARIO 실제 장면, TIMELINE 시간, RELATIONSHIPS 교차 관계, CANON 공통 제약. 신규 원본과 구 문장 충돌 시 최신 사용자 결정·독립 원본 우선. 606 자동 색인 및 cast/인연은 변경하지 않는다.
 
 **2026-12-10 P02 보스 원본 시작:** [bosses/README.md](bosses/README.md) 및 [빙수](bosses/bingsu.md). 승인된 보스 정체·동기·행동·관계·공개 가드는 보스 원본, 메인 사건/앵커·대사는 SCENARIO, 동료 이벤트는 cast, 공통 법칙은 WORLD/CANON 소유. 기존 606 이벤트 색인과 혼합하지 않는다. 보스 전원/주요 NPC/밤 방송 등 핵심 개념의 전체 SSOT 설계는 총괄 후속; 임의 정본 확장·미확정 사항 확정 금지.
