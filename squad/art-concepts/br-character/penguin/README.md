@@ -1,56 +1,41 @@
-# 방울 아트 채택 갤러리
+# 방울 — BR-A1 아트 후보 검토
 
-[선정 PNG 원본 7장](https://drive.google.com/drive/folders/1_HA_5gbZOx8oh0ZK_WoJThvEN6xhyLh_) · [파일과 공개 조건](manifest.json) · [제작 입력](PROMPTS.md) · [360px 가림 검수](mobile-review.webp)
+원고 정본: [penguin.md](../../../work/base-remaster/cast/penguin.md) · 통합 색인: [manifest.json](../manifest.json) · 아트 총괄 작업판: [ART-DIRECTOR-BOARD.md](../ART-DIRECTOR-BOARD.md)
 
-## 인연 추천본
+상태: 후보를 자체 추천한 것이며 **사용자 채택 전**입니다. 제품 적용은 없습니다. 장면 기준은 최신 cast 원고와 sceneID입니다.
 
-### 1. 지휘관님 전용 주파수
+## 대표 원화
 
-눈앞의 지휘관에게 손짓하며 무전 마이크로 수신을 확인한다. 열린 손과 시선으로 장난스럽게 말을 거는 순간.
+![방울 대표 원화](penguin-fullbody-v01.webp)
 
-![인연1 추천본](penguin-bond-01-v01.webp)
+**추천 후보:** [penguin-fullbody-v01.webp](penguin-fullbody-v01.webp)
 
-### 2. 모자는 벗지 마세요!
+## 대화용 초상
 
-실내에서 털모자를 살짝 들어 올렸다가 단발 위로 삐져나온 한 가닥을 들킨 순간. 다음 날 단정한 모습은 원고의 지문과 초상으로 이어 간다.
+![방울 초상](penguin-portrait-v01.webp)
 
-![인연2 추천본](penguin-bond-02-v01.webp)
+분류: **RECOMMENDED** · [penguin-portrait-v01.webp](penguin-portrait-v01.webp)
 
-### 3. 우리 둘만의 암호
+## 인연1~5 — 최신 sceneID 기준
 
-‘펭귄’ 암호가 적힌 메모의 시각적 대용으로 작은 펭귄 낙서를 사용했다. 무전기에 대고 진지한 척하다 웃음이 새기 직전의 표정을 잡았다.
+| 단계 | 장면 | 상태 | 후보 / 판정 |
+|---|---|---|---|
+| 01 | 지휘관님 전용 주파수 | **RECOMMENDED** | ![방울 지휘관님 전용 주파수](penguin-bond-01-v01.webp)<br>[penguin-bond-01-v01.webp](penguin-bond-01-v01.webp) · RECOMMENDED |
+| 02 | 모자는 벗지 마세요! | **RECOMMENDED** | ![방울 모자는 벗지 마세요!](penguin-bond-02-v01.webp)<br>[penguin-bond-02-v01.webp](penguin-bond-02-v01.webp) · RECOMMENDED |
+| 03 | 우리 둘만의 암호 | **RECOMMENDED** | ![방울 우리 둘만의 암호](penguin-bond-03-v01.webp)<br>[penguin-bond-03-v01.webp](penguin-bond-03-v01.webp) · RECOMMENDED |
+| 04 | 수신 양호 | **RECOMMENDED** | ![방울 수신 양호](penguin-bond-04-v02.webp)<br>[penguin-bond-04-v02.webp](penguin-bond-04-v02.webp) · RECOMMENDED |
+| 05 | 오늘 제일 좋은 소식 | **RECOMMENDED** | ![방울 오늘 제일 좋은 소식](penguin-bond-05-v01.webp)<br>[penguin-bond-05-v01.webp](penguin-bond-05-v01.webp) · RECOMMENDED |
 
-![인연3 추천본](penguin-bond-03-v01.webp)
+독립 CG 추천 5/5, 대안 0, 초상·지문 재사용 0, 미제작 0. 초상·전신 확보를 인연 CG 완료로 계산하지 않습니다.
 
-### 4. 수신 양호
+## 기타 행동·대안·백업
 
-현재 마을의 조용한 처마 아래에서 무전기를 가슴 가까이 들어 익숙한 목소리를 떠올린다. 손과 무전기를 위로 옮긴 v02를 추천한다.
+- **REFERENCE** · [penguin-base-v02.webp](../penguin-base-v02.webp) — #177 얼굴·색 참고; #212 털모자 포함 초상으로 대체.
+- **REFERENCE** · [penguin-radio-v01.webp](../penguin-radio-v01.webp) — 후보 보존; 장면 직접 매핑 없음.
+- **REFERENCE** · [mobile-review.webp](mobile-review.webp) — 360px / 하단 대화 오버레이 정적 검토 자료; 실제 런타임 테스트 아님.
 
-![인연4 추천본](penguin-bond-04-v02.webp)
+## 검수 상태
 
-### 5. 오늘 제일 좋은 소식
-
-이야기를 마친 방울이 노을이 비치는 벤치에서 옆자리 지휘관에게 몸을 돌린다. 시선과 미소로 함께 보낸 시간이 얼마나 즐거웠는지 전한다.
-
-![인연5 추천본](penguin-bond-05-v01.webp)
-
-## 대표 전신과 대화 초상
-
-![방울 대표 전신](penguin-fullbody-v01.webp) ![방울 대화용 초상](penguin-portrait-v01.webp)
-
-제품 초상과 SD의 남색 턱선 단발, 파란색 헤드셋, 털깃 파카를 유지하고 최신 원고와 전투 얼굴의 하늘색 털모자를 반영했다. 전신과 대화 초상 모두 투명 배경 WebP다. 전신·초상은 합류 기준으로 연결한 공용 외형 후보다.
-
-## 기존 후보와 백업
-
-| 이미지 | 분류 | 판단 |
-|---|---|---|
-| [기본 초상 v02](https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/penguin-base-v02.webp) | REFERENCE | 얼굴·남색 단발·파란 헤드셋 대조에 사용. 털모자는 생략된 크롭 초상. |
-| [직업 전신 radio-v01](https://github.com/Ssuuks/Webpages/blob/cc6a0ab573f48650dfb175f73df530257c87f90f/squad/art-concepts/br-character/penguin-radio-v01.webp) | BACKUP | 고개를 숙이고 헤드셋을 짚는 집중 표정은 출격·통신 장면에 검토 가능. 두 후보 모두 인연 1~5의 핵심 행동과 구도를 충족하지 않아 배치에서 제외. |
-
-인연4 v01은 얼굴과 무전기가 가까운 구도에서 하단 대사창이 손을 가려 납품 후보에서 제외했다. 모자 꼭대기는 인연2에서 프레임에 닿고 인연5에서 일부 잘리지만 얼굴과 각 장면의 핵심 행동은 읽힌다.
-
-## 모바일과 적용 인계
-
-360×203px로 축소하고 하단 30% 대사창을 합성한 정적 비교에서 인연 5장 모두 얼굴과 핵심 행동을 식별했다. 인연1·3의 무전기를 쥔 손 일부가 가려지며, 인연4 v02에서는 양손 그립과 무전기가 보인다. 현재 제품 CSS의 세로 전체 높이 중앙 채우기 방식을 360×800px에 그대로 적용하면 16:9 원본 가로폭의 약 25%만 남으므로 인연1의 손짓, 인연3의 메모, 인연4의 얼굴과 양손 동시 표시가 어려워진다. 적용 단계에서는 가로 그림 전체를 보여 주는 16:9 프레임을 우선 검토하고, 실제 대사 길이에 따른 가림을 확인한다.
-
-인연 1~5의 공개 조건과 `requiredSeen`은 최신 cast 원고에서 옮겼다. 다섯 장 모두 사용자 검토용이며 제품 적용은 false다. 실제 제품 CG 표시와 독립 채택 검수는 후속 단계다.
+- 실제 파일: 통합 PR 상위 색인에 원본 PR/head/blob SHA, Drive 원본 여부, 크기·차원·SHA-256을 기록했습니다.
+- 외형·장면 정합: 이미지 자체와 최신 원고를 대조했습니다. **사용자 채택 대기**.
+- 실제 제품 노출·모바일 UI 적용: 미검증 / 미적용.
