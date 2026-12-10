@@ -1,5 +1,7 @@
 # BR4 뭉치(mungchi) 독립 집필 원고 — 사용자 승인 리워크
 
+- 2026-12-10 C1-P01 사용자 승인: 15레벨(5×3), 프롤로그 L1 전, 뭉치 L1/모루 L5/보리 L10 발견, L15 우락이 격파 뒤 마을·영구 성장·정착. 첫 방어 P02 이후. 기존 레벨 표기는 제품/이력이며 이 배치가 우선. 모든 마을 기반 장면은 공통 town_open(P01 정착 완료) 이후; 인연 5개 원문/조건/순번/보상 불변. 신규 플레이 기준, 기존 권리 회수 금지.
+
 - 2026-12-10 최종 편집 승인: #201 방향 유지, 인연1~5 대사/흐름 정돈. 확성기 관련 기존 대사 및 '진짜 하네?' 유지. 방울 공동 이벤트2·합류·일상 일부·패배·보리 진행 반응·분류 메타데이터 정합 보완. 
 - 2026-12-10 사용자 승인: 인연1~5 재집필, 야간 순찰은 수상한 소리에 먼저 접근한 뒤 놀람, 인연4는 지휘관을 기다리는 힘겨움으로 정돈. 기존 54개 ID·점수·공개·메인·제품 계약 유지.
 - 기존 BR3 승인 기준: #149 머지 main 5a096769dca822b13d028a0299d726b119eb6a3c (2026-12-09 KST). 작업 시작 시 main HEAD와 동일.
@@ -13,7 +15,7 @@
 
 편집자 전용 사실(플레이어 표시 금지): 하루의 부탁으로 사람들을 이끌어 살렸지만 하루를 두고 왔다. 구한 인원수는 모른다. confession 이전에는 평범한 옛 직업만, 하루 이름·약속·탈출/구체 사고·생사 언급 금지. confession 이후에도 사고 인과는 tape5, 지휘관 정체는 lastline, 촌장 공개 자인은 chief56, 마지막 배웅/아침은 ending2까지 잠근다. 41명과 하루를 합산하지 않고 지휘관 실명/새 대사/하루의 새 얼굴과 대사를 만들지 않는다. 친밀도는 우정·신뢰. 인연4/5와 캠프3은 기존 need:confession 유지; 선행 점수만으로 열지 않는다.
 
-감정 곡선: L1 이미 지휘관을 깨운 사람 → L2 구조받은 사람 곁에 스스로 선다 → 밝은 일상과 과도한 책임감의 대비 → 먼저 지치면 안 된다는 강박과 마지막까지 남겠다는 각오 → L56 죄책감의 이유 공개 → 자신도 동료라는 사실을 받아들임 → 빈 탈과 마지막 퍼레이드, 배웅 → 확성기를 내려놓고 일상을 이어 감.
+감정 곡선: L1 출격 전 지휘관을 깨운 사람 → L1 승리 뒤 구조받은 사람 곁에 스스로 선다 → 밝은 일상과 과도한 책임감의 대비 → 먼저 지치면 안 된다는 강박과 마지막까지 남겠다는 각오 → L56 죄책감의 이유 공개 → 자신도 동료라는 사실을 받아들임 → 빈 탈과 마지막 퍼레이드, 배웅 → 확성기를 내려놓고 일상을 이어 감.
 
 사용자 추가 연기 방향: 평소에는 겁이 많고 장난스러우나 위험 앞에서는 웃음기가 사라지고 짧고 단호한 지시로 전환한다. 자신이 앞장서고 마지막까지 남겠다는 책임감이 강박으로 변해, 피로와 휴식을 무시하려는 모습을 보인다. 이는 영웅적 능력이나 트라우마 치료법이 아니라 죄책감이 남긴 결함이다. 상처나 자해를 직접 연출하지 않고 숨 가쁨·떨리는 손·표정 변화·쉬지 못하는 행동으로 표현한다. 인연1~3은 밝은 매력과 겁쟁이 대장의 행동, 인연4는 하루를 두고 온 죄책감과 자신도 무사히 돌아와야 하는 동료라는 깨달음 및 서로의 약속, 인연5는 함께 이룬 마을과 동료에 대한 신뢰로 둘 다 역할을 내려놓고 쉬는 보상이다. 둘 다 원래 군인이 아니며 놀이공원에서 사람을 안내하고 보호했던 공통점은 편집자 전용 관계 축이다. 지휘관 정체는 lastline 전 직접 노출하지 않는다. 지휘관은 일방적 구원자나 대리 책임자가 아니다. 이 인연은 선택 서사이며 메인 고백과 엔딩에 새 필수 사건을 추가하지 않는다. ending2 뒤 늦은 인연 개방은 회상형 대안으로 완결 감정을 되돌리지 않는다.  발견은 프롤로그 재연 금지; 선택으로 소유 취소 없음. 전투 중 새로운 대화 없음.
 
@@ -21,7 +23,7 @@
 
 | 실제 ID | 보존 범위 |
 |---|---|
-| prologue | L1 승리 뒤 회상; 기존 첫 출격 즉시 시작과 '일어나!' 및 숫자부대 명명 유지 |
+| prologue | L1 첫 출격 전; '일어나!' 및 숫자부대 명명 유지, 촌장 미등장 |
 | raid_form | 실제 첫 수비대 생성, 기존 순서와 대사 유지 |
 | join_puppy | 옛 동료 재회; 짤랑 담당, confession 전 하루 언급 금지 |
 | confession | 1회차 L56 결과 뒤 기존 6줄 전체, 모닥불/무릎 확성기, 약속과 두고 온 일을 처음 공개 |
@@ -39,24 +41,24 @@
 
 ```yaml
 sceneID: "br_mungchi_discover"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
+placement: {"state":"reference_only","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 EP1 reference","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","L1 이후 독립 발견 컷을 제거하되 ID·원문 보존."],"flowCandidate":"I"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "BR4 검토 후 매핑; 현재 미구현"
-event: "first_town_return_after_prologue_before_join"
-condition: "seen(prologue) AND maxL=2 AND NOT joined(mungchi) AND 실제 첫 마을 복귀; 다음 출격 지연 금지"
+event: "reference_only_no_separate_replay"
+condition: "별도 자동/선택 표시 없음; 기존 ID 및 원문 보존"
 requiredJoins: []
 requiredSeen: ["prologue"]
-cycleLStars: "1회차 L1 승리 뒤, L2 클리어 전; 별 무관"
-location: "피난 캠프 입구"
+cycleLStars: "P01 EP1 참고 원고"
+location: "고갯길 집결지(참고)"
 cast: ["mungchi","cmd"]
 purpose: "이미 만난 진행 요원을 동료 후보로 발견; 구조의 이유를 짧게 체험"
 conflictActionDecision: ["돌아오는 사람을 맞이할 준비가 서툴다","확성기 줄을 펴고 대기선을 만든다","혼자 돌아온 사람을 곁에 두고 일행을 찾아 준다"]
 lines: [{"who":"narr","text":"뭉치가 모래 위에 짧은 줄을 긋는다. 확성기 줄이 발에 엉킨다."},{"who":"mungchi","text":"자, 돌아오면 이쪽으로! 줄 맞춰서 천천히!"},{"who":"mungchi","text":"혼자 돌아온 사람은 내 옆에 서. 일행이 오면 같이 찾아보자."},{"who":"mungchi","text":"지휘관! 다음에도 네가 세고 내가 부를까?"},{"who":"narr","text":"뭉치가 확성기를 고쳐 멘다."}]
 cue: "줄을 풀고 입구 쪽을 가리킨다; 과장된 미소 뒤 잠깐 주춤"
 estimatedReadingSeconds: 13
-skipReplay: "선택 컷, L2 카드 진입 즉시 허용; 읽기 전용 재생"
-variants: "L1 결과 후 prologue가 먼저; 최초 실행/전투 중 금지. L2 이미 클리어/구형 저장/발견 누락이면 생략하고 join_mungchi 자체 완결. 미보유 뭉치의 서사 NPC만, 편성 UI나 획득 표시 아님"
+skipReplay: "독립 신규 재생 없음; 구 저장의 기존 읽기 기록 보존"
+variants: "프롤로그와 join_mungchi로 첫 만남 및 합류 완결; 원문은 참고용."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js SCENES.prologue 127~137","chronicle.js firstSortie/recallDue","context/mungchi.md","BASE-REMASTER.md §2"]
 ```
@@ -65,16 +67,16 @@ canonRefs: ["story.js SCENES.prologue 127~137","chronicle.js firstSortie/recallD
 
 ```yaml
 sceneID: "join_mungchi"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 L1 post","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"M"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "기존 SCENES join_mungchi when.join; ID 및 기존 핵심 대사 보존, 결과 뒤 확장 후보"
-event: "after_progress_join"
-condition: "기존 when.join='mungchi' (sceneReached), 실제 소유; 신규 합류 결과 뒤; prologue 기존 순서 유지"
+event: "after_C1_P01_L1_victory"
+condition: "P01 L1 승리 AND 실제 소유; 프로그레스 지급과 표시 분리"
 requiredJoins: ["mungchi"]
 requiredSeen: []
-cycleLStars: "실제 maxL>2, 정상 최초 1회차 L2 클리어; 복구/지연도 현재 소유 기준"
-location: "피난 캠프, 실제 결과 뒤"
+cycleLStars: "C1-P01 L1 승리 뒤; 별 무관, 기존 소유 복구 유지"
+location: "고갯길 집결지, 실제 결과 뒤"
 cast: ["mungchi","cmd","folk"]
 purpose: "구조된 사람을 함께 맞이하며 사람을 부르는 뭉치와 세는 지휘관의 호흡을 확인하고 합류"
 conflictActionDecision: ["귀환한 사람이 줄 끝에서 머뭇거림","뭉치가 먼저 사람을 부르고 지휘관이 그 사람까지 셈","각자 잘하는 일을 함께하고 뭉치가 앞장서기로 선택"]
@@ -82,7 +84,7 @@ lines: [{"who":"narr","text":"돌아온 사람 하나가 줄 끝에서 머뭇거
 cue: "먼저 다가가는 뭉치와 숫자를 세는 지휘관의 자연스러운 협업; 확성기를 들어 앞장섬"
 estimatedReadingSeconds: 17
 skipReplay: "기존 scene seen은 시작/스킵 포함; 지급과 별도. 지난 이야기 읽기 전용; 카드 확인은 별도 큐 요청"
-variants: "발견 미시청에도 독립 성립. 장면 지연/복구로 특정 L2 구조 인원 단정 불가하면 첫 지문을 '캠프에 모인 사람 가운데 하나가 줄 끝에 선다.'로. 실제 병력 증감/추가 구조/지원 개방 의미 없음. 기존 보유자 강제 신규 카드 금지"
+variants: "발견 미시청에도 독립 성립. 늦은 재생은 회상. 실제 병력 증감/추가 구조/지원 개방 의미 없음. 기존 보유자 강제 신규 카드 금지"
 crossReview: ["총괄 (요청)"]
 canonRefs: ["story.js 139~141","roster.js MATES/matesEarned","mates.js joinByProgress","CHARACTERS.md §3.1","SCENARIO.md §2~3"]
 ```
@@ -91,15 +93,15 @@ canonRefs: ["story.js 139~141","roster.js MATES/matesEarned","mates.js joinByPro
 
 ```yaml
 sceneID: "br_mungchi_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"T"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"T"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "신규 첫 정착 큐; 기존 town return/획득 확인을 분리하여 연결 요청"
-event: "first_town_return_after_join"
-condition: "joined(mungchi) AND seen(join_mungchi) AND town_open AND 신규 정착 큐 eligible AND 뭉치 현장 가능"
+event: "first_safe_town_after_P01_completion"
+condition: "joined(mungchi) AND town_open AND P01 정착 완료 AND 실제 현장 가능·비경보; 선택 표시"
 requiredJoins: ["mungchi"]
 requiredSeen: ["join_mungchi"]
-cycleLStars: "maxL>2; 이후 회차 제한 없음; 별 무관"
+cycleLStars: "C1-P01 L15 승리 및 마을 개방 이후; 별 무관"
 location: "열린 동료 숙소 앞 또는 캠프 광장"
 cast: ["mungchi","cmd"]
 purpose: "마을의 역할 확보와 과도한 책임감의 가벼운 전조"
@@ -918,15 +920,15 @@ canonRefs: ["RELATIONSHIPS.md 뭉치–방울","STORY.md §6 건물표","story.j
 
 ```yaml
 sceneID: "br_mungchi_progress_01"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"raid_form","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"raid_form","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
 event: "town_progress_line"
-condition: "joined(mungchi) AND seen(raid_form) AND 마을에서 뭉치 현장 가능"
+condition: "town_open AND joined(mungchi) AND seen(raid_form) AND 실제 현장 가능·비경보"
 requiredJoins: ["mungchi"]
 requiredSeen: ["raid_form"]
-cycleLStars: "첫 결성 이후 경보 해제된 안전한 마을; 실제 seen 기준, 레벨만으로 대체 금지"
+cycleLStars: "C1-P02 이후 첫 수비대 결성 및 경보 해제 후; 정확한 앵커 HOLD"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "수비대 결성 직접 반응"
@@ -944,15 +946,15 @@ canonRefs: ["TIMELINE.md","story.js SCENES.raid_form","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_02"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"approved","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P01_2026-12-10_user_approved","anchor":"C1-P01 town_open / dawn1_1","phaseFloorCandidate":"C1-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속."],"flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
 event: "town_progress_line"
-condition: "joined(mungchi) AND seen(dawn1_1) AND 마을에서 뭉치 현장 가능 AND joined(bori)"
-requiredJoins: ["mungchi","bori"]
+condition: "town_open AND joined(mungchi) AND seen(dawn1_1) AND settled(bori) AND 마을에서 뭉치 현장 가능"
+requiredJoins: ["mungchi"]
 requiredSeen: ["dawn1_1"]
-cycleLStars: "1회차 1장 새벽 이후; 실제 seen 기준, 레벨만으로 대체 금지"
+cycleLStars: "P01 L15 정착 후; 보리 전투 소유 불필요"
 location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "보건소의 환자와 구조 이후 필요한 돌봄에 대한 관심"
