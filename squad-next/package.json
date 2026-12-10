@@ -1,0 +1,17 @@
+{
+  "name": "squad-next",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/*.test.mjs",
+    "verify": "npm run check && npm test"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}
