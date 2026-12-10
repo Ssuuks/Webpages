@@ -1,0 +1,4594 @@
+{
+  "schemaVersion": 2,
+  "track": "BR-A1 character art integration",
+  "sourceMain": {
+    "ref": "main",
+    "commit": "5863c69bee109f147261fc1569feb1c60d18b84f"
+  },
+  "authority": {
+    "sceneAndAppearance": "latest 11 cast files listed in characters",
+    "catalog": "this manifest is the cross-character source of truth",
+    "adoption": "all visual recommendations pending user selection unless stated"
+  },
+  "classification": [
+    "RECOMMENDED",
+    "ALTERNATIVE",
+    "REUSE",
+    "BACKUP",
+    "REFERENCE",
+    "SUPERSEDED",
+    "MISSING"
+  ],
+  "sourcePRs": [
+    {
+      "number": 177,
+      "title": "[UX] BR-A1 9인 기본 초상 및 5인 전신·행동 후보",
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+      "files": 24
+    },
+    {
+      "number": 185,
+      "title": "[UX] BR-A1 뭉치 — 대표 전신 후보 및 개별 CG 결손 인계",
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "headSha": "8b9c373687af7534d8c89f6c27406629a0ed4305",
+      "files": 9
+    },
+    {
+      "number": 188,
+      "title": "[UX] BR-A1 모루 독립 일러스트 후보",
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+      "files": 20
+    },
+    {
+      "number": 189,
+      "title": "[UX] BR-A1 모루 독립 원화 및 인연 CG",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-09T15:56:19Z",
+      "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+      "files": 52
+    },
+    {
+      "number": 193,
+      "title": "[UX] BR4 아트 진척관리 — 11인 후보 인수 및 Work 전담 배분",
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "headSha": "2674aa75b5a7ee65008a8d4d75a13a72d4813632",
+      "files": 1
+    },
+    {
+      "number": 194,
+      "title": "[UX] BR-A1 보리 대표 원화·인연 CG",
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "headSha": "35f48197c66ad08a2f9156f5da69319cbfe8beac",
+      "files": 7
+    },
+    {
+      "number": 198,
+      "title": "[UX] BR-A1 보리 리워크 원화 및 핵심 인연 CG",
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "headSha": "e3668c927c2e273d5347830b8ec56a4aab2c837e",
+      "files": 7
+    },
+    {
+      "number": 212,
+      "title": "[UX] BR-A1 방울 — 대표 원화·대화 초상·인연 CG 5장",
+      "state": "closed",
+      "draft": false,
+      "mergedAt": "2026-12-10T07:55:57Z",
+      "headSha": "146ad66d7fdece708663b7e5ab71ef338ecf8261",
+      "files": 11
+    },
+    {
+      "number": 160,
+      "title": "[UX] BR8 대표 마을 에셋 비제품 원형 — BA/BP/BC 및 실제 원화 합성",
+      "state": "open",
+      "draft": true,
+      "mergedAt": null,
+      "headSha": "aaca457b44bff6e7a4162b119ad708e49c1f2fe1",
+      "files": 21
+    }
+  ],
+  "excludedTracks": [
+    {
+      "pr": 160,
+      "scope": "A3 village environment art; independent work",
+      "status": "separate",
+      "dependencyCheck": "manifest references existing product art sheets only; no dependency on these A1 candidate images."
+    }
+  ],
+  "counts": {
+    "assetFiles": 93,
+    "importedCandidateImages": 53,
+    "alreadyOnMainImages": 40,
+    "filesWithPixelMetadata": 93,
+    "filesWithDriveOriginal": 91,
+    "bondScenes": 55,
+    "bondSceneCoverage": {
+      "ALTERNATIVE": 5,
+      "MISSING": 27,
+      "RECOMMENDED": 9,
+      "REUSE": 14
+    },
+    "userAdoptedScenes": 0,
+    "productAppliedScenes": 0,
+    "locallyDecodedImageFiles": 70
+  },
+  "characters": [
+    {
+      "id": "mungchi",
+      "name": "뭉치",
+      "castPath": "squad/work/base-remaster/cast/mungchi.md",
+      "castBlobSha": "c185b1cc88652c9f6dbf76bd41361e5e665d1e0e",
+      "galleryPath": "squad/art-concepts/br-character/mungchi/README.md"
+    },
+    {
+      "id": "moru",
+      "name": "모루",
+      "castPath": "squad/work/base-remaster/cast/fox.md",
+      "castBlobSha": "c5220fc3fc537fa33eeb1459f76df28b6cd7372f",
+      "galleryPath": "squad/art-concepts/br-character/moru/README.md"
+    },
+    {
+      "id": "bori",
+      "name": "보리",
+      "castPath": "squad/work/base-remaster/cast/bori.md",
+      "castBlobSha": "e360d885355887cdb2a1e459606cd5ffd635329c",
+      "galleryPath": "squad/art-concepts/br-character/bori/README.md"
+    },
+    {
+      "id": "penguin",
+      "name": "방울",
+      "castPath": "squad/work/base-remaster/cast/penguin.md",
+      "castBlobSha": "078e8ebd8d791fd14337f7ede17c0695c8bcc995",
+      "galleryPath": "squad/art-concepts/br-character/penguin/README.md"
+    },
+    {
+      "id": "nabi",
+      "name": "나비",
+      "castPath": "squad/work/base-remaster/cast/nabi.md",
+      "castBlobSha": "6e0a9e1efd87e4d885fc0877ee6d5fc63ed41ba8",
+      "galleryPath": "squad/art-concepts/br-character/nabi/README.md"
+    },
+    {
+      "id": "cat",
+      "name": "쪽지",
+      "castPath": "squad/work/base-remaster/cast/cat.md",
+      "castBlobSha": "eeafd29922254fb4e744db204f38e7796ac28d1c",
+      "galleryPath": "squad/art-concepts/br-character/cat/README.md"
+    },
+    {
+      "id": "sprite",
+      "name": "이슬",
+      "castPath": "squad/work/base-remaster/cast/sprite.md",
+      "castBlobSha": "d6ee29e5f1d8cc9507f222725874a9887911f433",
+      "galleryPath": "squad/art-concepts/br-character/sprite/README.md"
+    },
+    {
+      "id": "newt",
+      "name": "영차",
+      "castPath": "squad/work/base-remaster/cast/newt.md",
+      "castBlobSha": "0e3287bb1cc1b063a92003126c297dd59dacf679",
+      "galleryPath": "squad/art-concepts/br-character/newt/README.md"
+    },
+    {
+      "id": "puppy",
+      "name": "짤랑",
+      "castPath": "squad/work/base-remaster/cast/puppy.md",
+      "castBlobSha": "4b94a3ea6e3e182c6afe544c47fd7b250e6cb620",
+      "galleryPath": "squad/art-concepts/br-character/puppy/README.md"
+    },
+    {
+      "id": "eutteum",
+      "name": "으뜸",
+      "castPath": "squad/work/base-remaster/cast/eutteum.md",
+      "castBlobSha": "276e42319f1f9147156503d1c28d3f8548b627e3",
+      "galleryPath": "squad/art-concepts/br-character/eutteum/README.md"
+    },
+    {
+      "id": "click",
+      "name": "딸깍",
+      "castPath": "squad/work/base-remaster/cast/click.md",
+      "castBlobSha": "11aaffef0bf5abff27d8ebba400c346ee275a9b4",
+      "galleryPath": "squad/art-concepts/br-character/click/README.md"
+    }
+  ],
+  "assets": [
+    {
+      "path": "squad/art-concepts/br-character/bori-base-v02.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "portrait",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "b10174b5db19e2a7c54035448bbd662156dcd6b4",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori-base-v02.webp"
+      },
+      "byteSize": 56514,
+      "dimensions": [
+        336,
+        505
+      ],
+      "sha256": "661d3f5f4927e4a01dea2a3abaff69a33a43b8270675bad810b66fcd1f4c882c",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1hc8fTojUO82bRY75kOm4kb225zbRS_6s",
+        "title": "bori-base-v02.webp",
+        "verified": true,
+        "sha256": "661d3f5f4927e4a01dea2a3abaff69a33a43b8270675bad810b66fcd1f4c882c",
+        "bytes": 56514,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "리워크 전 연령 설정 후보. 현행 25세 외형으로 대체.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori-medic-v01.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "6dfa69968a48219c2f02d62b4e62931ab9d429f9",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori-medic-v01.webp"
+      },
+      "byteSize": 59948,
+      "dimensions": [
+        391,
+        639
+      ],
+      "sha256": "6178ddd42abd72eef9a73a484f340a517d2265a1b0f28d58886b26a8dca4b9a9",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1oKz2948msMwnI7_9Fz74GbkTgPY9Zs7o",
+        "title": "bori-medic-v01.webp",
+        "verified": true,
+        "sha256": "6178ddd42abd72eef9a73a484f340a517d2265a1b0f28d58886b26a8dca4b9a9",
+        "bytes": 59948,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori-research-v01.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "8a7564be4384711e240ea9f0cf62bee0938b3747",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori-research-v01.webp"
+      },
+      "byteSize": 66872,
+      "dimensions": [
+        391,
+        661
+      ],
+      "sha256": "88b45de94a4115175b559c9d15955208d71d7501569c3d60ae59667afd8810e2",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1ghYB4EGUZIKmZkIJq_u3oF3AbYWHVaO8",
+        "title": "bori-research-v01.webp",
+        "verified": true,
+        "sha256": "88b45de94a4115175b559c9d15955208d71d7501569c3d60ae59667afd8810e2",
+        "bytes": 66872,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/cast-reference-v01.webp",
+      "character": "shared",
+      "mediaType": "webp",
+      "role": "reference",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "0b6cc06045543e98a7c4057a34ca9ba99a50f83b",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/cast-reference-v01.webp"
+      },
+      "byteSize": 338546,
+      "dimensions": [
+        1214,
+        1295
+      ],
+      "sha256": "02e4c604d5b3193eb20a3d4169cf8bcaff3c57fed388007625d90f0b7583de49",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1yIrSZWGKsYTMLPG6pZxmT_fAEcDZwIwA",
+        "title": "cast-reference-v01.webp",
+        "verified": true,
+        "sha256": "02e4c604d5b3193eb20a3d4169cf8bcaff3c57fed388007625d90f0b7583de49",
+        "bytes": 338546,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/cast-reference-v02.webp",
+      "character": "shared",
+      "mediaType": "webp",
+      "role": "reference",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "e2a064d0a73c56fce4363b0f7b39df9bd49307b9",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/cast-reference-v02.webp"
+      },
+      "byteSize": 419342,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "34a61fb3a1fddc12f2247a68407ddfbdf64662f51bcc054744bcf2ed65820f1a",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1A8pkk3uo0l0J7fdIgRrS2pvSu9fzdJcs",
+        "title": "cast-reference-v02.webp",
+        "verified": true,
+        "sha256": "34a61fb3a1fddc12f2247a68407ddfbdf64662f51bcc054744bcf2ed65820f1a",
+        "bytes": 419342,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/cat-base-v02.webp",
+      "character": "cat",
+      "mediaType": "webp",
+      "role": "portrait",
+      "status": "ALTERNATIVE",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "19e891645968e3b4f2cb14d0a16809aaf17eaa9a",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/cat-base-v02.webp"
+      },
+      "byteSize": 38040,
+      "dimensions": [
+        336,
+        508
+      ],
+      "sha256": "59237614d7a782254c96c81d59686a6825739b5cca61fbc5eac2ed6572b8f1cc",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1jV0xl7m6zas9jzs1ka_yDMuu6t6xpWOK",
+        "title": "cat-base-v02.webp",
+        "verified": true,
+        "sha256": "59237614d7a782254c96c81d59686a6825739b5cca61fbc5eac2ed6572b8f1cc",
+        "bytes": 38040,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "노트 쓰는 초상. 새 인연2의 큰 별표와 상황은 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/core-trio-poses-v01.webp",
+      "character": "shared",
+      "mediaType": "webp",
+      "role": "reference",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "aa6a26404ff49d8481b31a6fe37af93787993a61",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/core-trio-poses-v01.webp"
+      },
+      "byteSize": 340760,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "sha256": "7a15969e2deb602e0d5886726983b34951606fb49f2eee3dafa20bd90f1bb145",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1QxHAxWlKJzaJHb6wVUA9y-CMMCi_zfzg",
+        "title": "core-trio-poses-v01.webp",
+        "verified": true,
+        "sha256": "7a15969e2deb602e0d5886726983b34951606fb49f2eee3dafa20bd90f1bb145",
+        "bytes": 340760,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/fox-base-v02.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "portrait",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "6bee89f063f26bedd243f3817789c86d8a933f3b",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/fox-base-v02.webp"
+      },
+      "byteSize": 47788,
+      "dimensions": [
+        336,
+        508
+      ],
+      "sha256": "9aac36e178b8b9fee3a558a274733c4c928205bad03c96fd910c8630a140c678",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1g0TjpUHm_5hjViCRn-lrhEK-qUYBXaup",
+        "title": "fox-base-v02.webp",
+        "verified": true,
+        "sha256": "9aac36e178b8b9fee3a558a274733c4c928205bad03c96fd910c8630a140c678",
+        "bytes": 47788,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "#177 기본 후보; #189 최신 외형과 혼용하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/fox-bear-v01.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "reference",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "065b6249d6699a341eabceddbbd9e7e571f14cc7",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/fox-bear-v01.webp"
+      },
+      "byteSize": 114132,
+      "dimensions": [
+        768,
+        1024
+      ],
+      "sha256": "de807b10d969b81c74e02adff55d3b2d30d403f2a92646657c6c0eae47df73d5",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1ikfJAV4InwZMzu5wf5uscr7wMF3CDHfP",
+        "title": "fox-bear-v01.webp",
+        "verified": true,
+        "sha256": "de807b10d969b81c74e02adff55d3b2d30d403f2a92646657c6c0eae47df73d5",
+        "bytes": 114132,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/fox-guard-v01.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "reference",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "736ed9f0ec1b5bd53c89e3a934c1cbfe82d64d04",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/fox-guard-v01.webp"
+      },
+      "byteSize": 85544,
+      "dimensions": [
+        768,
+        1024
+      ],
+      "sha256": "24d3947054525d4d7d0e77ccfd407da09591269fbbea149bffb8093f91c6c9b6",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1wmZhc2_upxuS6GOoNqx_3Ue7MgAI5gve",
+        "title": "fox-guard-v01.webp",
+        "verified": true,
+        "sha256": "24d3947054525d4d7d0e77ccfd407da09591269fbbea149bffb8093f91c6c9b6",
+        "bytes": 85544,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/fox-poses-v01.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "reference",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "113785741466e52c50c876087ed1858676be3922",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/fox-poses-v01.webp"
+      },
+      "byteSize": 197026,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "37b8e50929f987124a3006916527664236314aab0ff1ac4547b3d67bc79b6ae4",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "12E0CM9CX20ebaqa6QEDqTMIjI3uTecTK",
+        "title": "fox-poses-v01.png",
+        "verified": true,
+        "sha256": "5cb4decea77dd60decac460f4fad1df0f111e3b1990c0465ed71914fb4bdb987",
+        "bytes": 1930097,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi-base-v02.webp",
+      "character": "mungchi",
+      "mediaType": "webp",
+      "role": "portrait",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "488074aa78f9d0763268b4c4e8bb577608c0725c",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/mungchi-base-v02.webp"
+      },
+      "byteSize": 50060,
+      "dimensions": [
+        336,
+        505
+      ],
+      "sha256": "d7bdf76adca950f42cfc4487809b54afe1fd00b7bcf0fae8ecc76ebf8a6cdbf6",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "18tChOR6bdwUL1BKo09I-ZQkn60ix-0i6",
+        "title": "mungchi-base-v02.webp",
+        "verified": true,
+        "sha256": "d7bdf76adca950f42cfc4487809b54afe1fd00b7bcf0fae8ecc76ebf8a6cdbf6",
+        "bytes": 50060,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "얼굴 후보. 제품 SD 복장과 차이가 있어 정본 채택 전 추가 대조.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi-command-v01.webp",
+      "character": "mungchi",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "87792c010f22a9fc86eb88e0b259bda7cf51b303",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/mungchi-command-v01.webp"
+      },
+      "byteSize": 48062,
+      "dimensions": [
+        394,
+        639
+      ],
+      "sha256": "f26821b1da4245e1589715414d049e694e365c5fdd75a47c4c3e3faaf521e43e",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1dkwI4JGUHO7qc4uykav5ctuIM_pBLtOd",
+        "title": "mungchi-command-v01.webp",
+        "verified": true,
+        "sha256": "f26821b1da4245e1589715414d049e694e365c5fdd75a47c4c3e3faaf521e43e",
+        "bytes": 48062,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi-rest-v01.webp",
+      "character": "mungchi",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "08fe7d751f80a9fde9eb8c33166d342e1a924a29",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/mungchi-rest-v01.webp"
+      },
+      "byteSize": 54770,
+      "dimensions": [
+        394,
+        661
+      ],
+      "sha256": "92c64207cd63efd2763b4f493b178dafec8d12689183cb3fb20234e099aea7dc",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "10grW78H9KaeHxNzPJ4V8Gbj7dOzVwkjP",
+        "title": "mungchi-rest-v01.webp",
+        "verified": true,
+        "sha256": "92c64207cd63efd2763b4f493b178dafec8d12689183cb3fb20234e099aea7dc",
+        "bytes": 54770,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/nabi-base-v02.webp",
+      "character": "nabi",
+      "mediaType": "webp",
+      "role": "portrait",
+      "status": "RECOMMENDED",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "4cdcd2d83d56996358fbc70b3de9d91a977d0b7a",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/nabi-base-v02.webp"
+      },
+      "byteSize": 51308,
+      "dimensions": [
+        336,
+        505
+      ],
+      "sha256": "df029099535bfa1f74b8f39a4720e1105d94fa8bdfb1db2bada8ec7aed0417cb",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1cOPXfbep1DK42eU7FvqTVEF8quJJj4U_",
+        "title": "nabi-base-v02.webp",
+        "verified": true,
+        "sha256": "df029099535bfa1f74b8f39a4720e1105d94fa8bdfb1db2bada8ec7aed0417cb",
+        "bytes": 51308,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#177 기본 초상 후보. 최신 원고 정합 및 사용자 채택 대기.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/nabi-bench-v01.webp",
+      "character": "nabi",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "ALTERNATIVE",
+      "sceneIds": [
+        "br_nabi_bond_02"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "dff8d85e1122d6064ead30f15b7011ca8b44e2f0",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/nabi-bench-v01.webp"
+      },
+      "byteSize": 57114,
+      "dimensions": [
+        395,
+        661
+      ],
+      "sha256": "255ccc19e5e08006b463738e798862e6ba4b308f08b5cc80ec94edb9d19d78c8",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1Wpj0Z6JiV9bxXokF353vUvXbV2gqHiaG",
+        "title": "nabi-bench-v01.webp",
+        "verified": true,
+        "sha256": "255ccc19e5e08006b463738e798862e6ba4b308f08b5cc80ec94edb9d19d78c8",
+        "bytes": 57114,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "벤치 행동 후보. 옆자리 두드리는 최신 연출은 불명확.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/nabi-watch-v01.webp",
+      "character": "nabi",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "b6f998b121f338e188d84d238b0fa181cb8d94c8",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/nabi-watch-v01.webp"
+      },
+      "byteSize": 53736,
+      "dimensions": [
+        395,
+        639
+      ],
+      "sha256": "ab7017276b4e85936350ee805ce87b02adc1b80d88e013ae516f1080dd945899",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1E7cZLewPndw1o-6WGqqMVjI1BjsLbD2F",
+        "title": "nabi-watch-v01.webp",
+        "verified": true,
+        "sha256": "ab7017276b4e85936350ee805ce87b02adc1b80d88e013ae516f1080dd945899",
+        "bytes": 53736,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "직업 행동 후보.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/newt-base-v02.webp",
+      "character": "newt",
+      "mediaType": "webp",
+      "role": "portrait",
+      "status": "RECOMMENDED",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "384a2e011edcb9b5503df6161e4cfc1bbad38407",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/newt-base-v02.webp"
+      },
+      "byteSize": 54366,
+      "dimensions": [
+        336,
+        511
+      ],
+      "sha256": "99047d4899428d7e06647ccbfeb0c7ba45bb0f09d0f158dbb9177c273f17ada5",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1sjHvSLuKgd7of4blwNIaU0oAtGkPjssI",
+        "title": "newt-base-v02.webp",
+        "verified": true,
+        "sha256": "99047d4899428d7e06647ccbfeb0c7ba45bb0f09d0f158dbb9177c273f17ada5",
+        "bytes": 54366,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#177 기본 초상 후보. 최신 원고 정합 및 사용자 채택 대기.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/penguin-base-v02.webp",
+      "character": "penguin",
+      "mediaType": "webp",
+      "role": "portrait",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "74e16af1d1af20f7885e493815fb636b5236afbe",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/penguin-base-v02.webp"
+      },
+      "byteSize": 49742,
+      "dimensions": [
+        336,
+        508
+      ],
+      "sha256": "8cb9acd7f8907d4b51e70c3e6113b09f423be04f38afeea98ed7bec9cc59b567",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1DtqwjOuEqmkTo6bS-viy6JLFp7GdV-D3",
+        "title": "penguin-base-v02.webp",
+        "verified": true,
+        "sha256": "8cb9acd7f8907d4b51e70c3e6113b09f423be04f38afeea98ed7bec9cc59b567",
+        "bytes": 49742,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "#177 얼굴·색 참고; #212 털모자 포함 초상으로 대체.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/penguin-radio-v01.webp",
+      "character": "penguin",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "c0cc8ef5785b43fbe2d95016e2b6c71ddc5a4fa1",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/penguin-radio-v01.webp"
+      },
+      "byteSize": 129866,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "51968610959431be491e6f94527dfc4db1090b8bb1bf30ca4e03fa7face41305",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1qzMOiTQVK6hgDDb1nUoa3d26ah9_tTiT",
+        "title": "penguin-radio-v01.webp",
+        "verified": true,
+        "sha256": "51968610959431be491e6f94527dfc4db1090b8bb1bf30ca4e03fa7face41305",
+        "bytes": 129866,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/puppy-base-v02.webp",
+      "character": "puppy",
+      "mediaType": "webp",
+      "role": "portrait",
+      "status": "ALTERNATIVE",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "99e0da8127b62096bee244fac32728a4d910c572",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/puppy-base-v02.webp"
+      },
+      "byteSize": 48928,
+      "dimensions": [
+        336,
+        511
+      ],
+      "sha256": "ceaf4dfe4f8196fbd6e0bfe5a5491e2fd9991cd9b1c2eaf98b615ae67eb869c1",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "195xxQ_TW-1Isw0yGveZfmL1Li7AlJwu4",
+        "title": "puppy-base-v02.webp",
+        "verified": true,
+        "sha256": "ceaf4dfe4f8196fbd6e0bfe5a5491e2fd9991cd9b1c2eaf98b615ae67eb869c1",
+        "bytes": 48928,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "표·동전 든 초상. 인연4의 표정 변화와 핵심 장면은 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/representative-fox-bori-nabi-v01.png",
+      "character": "shared",
+      "mediaType": "png",
+      "role": "reference",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "4f8378131fb33bf6f457b53c279870f85020866c",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/representative-fox-bori-nabi-v01.png"
+      },
+      "byteSize": 2921645,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "f2f69d0dd3381c733245315853859d2907144483ac14cc20055751e5b0b84e19",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": null,
+        "title": null,
+        "verified": false,
+        "sha256": null,
+        "bytes": null,
+        "verification": "Drive original not found in the inspected manifests"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "공유 시트/외형·구도 참고. 독립 CG로 계산하지 않음.",
+      "driveRequirement": "HOLD_original_drive_unconfirmed"
+    },
+    {
+      "path": "squad/art-concepts/br-character/sprite-base-v02.webp",
+      "character": "sprite",
+      "mediaType": "webp",
+      "role": "portrait",
+      "status": "RECOMMENDED",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 177,
+        "gitBlobSha": "1da76da57446222caf12ae74ea83a8702e83362b",
+        "onMain": false,
+        "headSha": "cc6a0ab573f48650dfb175f73df530257c87f90f",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/sprite-base-v02.webp"
+      },
+      "byteSize": 53026,
+      "dimensions": [
+        336,
+        511
+      ],
+      "sha256": "605a9cccd60fc47d776496075bb1d64a5c11a556e5a5cfdec37f9879f8766c98",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1ULUsf84BYVUy24mjm0Tu1kblU5q0z5ba",
+        "title": "sprite-base-v02.webp",
+        "verified": true,
+        "sha256": "605a9cccd60fc47d776496075bb1d64a5c11a556e5a5cfdec37f9879f8766c98",
+        "bytes": 53026,
+        "verification": "Drive conversion metadata checked"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#177 기본 초상 후보. 최신 원고 정합 및 사용자 채택 대기.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-01-v01.webp",
+      "character": "mungchi",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "ALTERNATIVE",
+      "sceneIds": [
+        "br_mungchi_bond_01"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 185,
+        "gitBlobSha": "4881e227d0690f3a9e00668e4a13bfebdb4f5566",
+        "onMain": false,
+        "headSha": "8b9c373687af7534d8c89f6c27406629a0ed4305",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/mungchi/mungchi-bond-01-v01.webp"
+      },
+      "byteSize": 264592,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "d35146bf8bddd0dd60618460ece14d3b02915761683ad417b945d1069818d695",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1Hc_PQSHsKIRRtJ2hhmgoK9ipc_Ow-E2s",
+        "title": "mungchi-bond-01-v01.png",
+        "verified": true,
+        "sha256": "a391c13198e9a2f8e7375990ae41be905e28a8d0ee7b86b645761065d038b659",
+        "bytes": 2453944,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "빵 나눔은 맞지만 양쪽 빵을 먹어 둘 다 작아지는 핵심 비트가 보이지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-02-v01.webp",
+      "character": "mungchi",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 185,
+        "gitBlobSha": "2106b4ac88c0571da301901dd1d739186813676d",
+        "onMain": false,
+        "headSha": "8b9c373687af7534d8c89f6c27406629a0ed4305",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/mungchi/mungchi-bond-02-v01.webp"
+      },
+      "byteSize": 230616,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "3f382ed560669d4ea7c996cf99962425f193d71a4f67d5d868162444d080c428",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1JfnkHBbVYz9uCv7uf1jFc9ZESWU6-4BX",
+        "title": "mungchi-bond-02-v01.png",
+        "verified": true,
+        "sha256": "2f1d09e152332f887f60a3c56e5add4ac3881045955788129e6475d98a207f39",
+        "bytes": 2381762,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "기존 CG가 최신 장면의 핵심 행동을 담지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-03-v01.webp",
+      "character": "mungchi",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 185,
+        "gitBlobSha": "3d01ed978b6a5d4366222c7e3e862fbf0ffcc8b9",
+        "onMain": false,
+        "headSha": "8b9c373687af7534d8c89f6c27406629a0ed4305",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/mungchi/mungchi-bond-03-v01.webp"
+      },
+      "byteSize": 170866,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "5d642d1751dafffd69adb04b50eec2ab93020930e935e479b58afa5416c798ab",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1jywLvhlZVrul4oKsRCXLczPB_TAvN1VE",
+        "title": "mungchi-bond-03-v01.png",
+        "verified": true,
+        "sha256": "e3252bf8814d95f3c708e0484ffcdaaa6239573e57ee60d4e25ae7b36646a4a9",
+        "bytes": 2071226,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "기존 CG가 최신 장면의 핵심 행동을 담지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-04-v01.webp",
+      "character": "mungchi",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 185,
+        "gitBlobSha": "fa7e4394095678e8dcc3b62698adcf4c675486b6",
+        "onMain": false,
+        "headSha": "8b9c373687af7534d8c89f6c27406629a0ed4305",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/mungchi/mungchi-bond-04-v01.webp"
+      },
+      "byteSize": 202796,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "aaaa8444733c09e66e4ef44f8b3f937c1afc1f9177cea3713bca898c1eef1b3e",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1KbOB101n5cW8R5SssuJwTlJaxelIdxRY",
+        "title": "mungchi-bond-04-v01.png",
+        "verified": true,
+        "sha256": "545f47baf7ce700ec2b193a76a61ea894d7b105a9a86ec15dad50d9a08456dbf",
+        "bytes": 2175093,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "기존 CG가 최신 장면의 핵심 행동을 담지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-bond-05-v01.webp",
+      "character": "mungchi",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 185,
+        "gitBlobSha": "07770ff5883a74c806b853f20e93fc2017f66e30",
+        "onMain": false,
+        "headSha": "8b9c373687af7534d8c89f6c27406629a0ed4305",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/mungchi/mungchi-bond-05-v01.webp"
+      },
+      "byteSize": 253802,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "a8aa6739293cc27b7077c51aa9d59ebe312ebc4adec6b56485dcf3c7bf8a1525",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1hidme-cs4V3zVsFV5iOIsExyA_-YcelS",
+        "title": "mungchi-bond-05-v01.png",
+        "verified": true,
+        "sha256": "67dcd5953095180100824c6318dd89137117baef6af7eab50b728d175b154b7c",
+        "bytes": 2393879,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "기존 CG가 최신 장면의 핵심 행동을 담지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-breakfast-v01.webp",
+      "character": "mungchi",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 185,
+        "gitBlobSha": "a3c3d396dc01ae391c6fc09439a5392c5b711674",
+        "onMain": false,
+        "headSha": "8b9c373687af7534d8c89f6c27406629a0ed4305",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/mungchi/mungchi-breakfast-v01.webp"
+      },
+      "byteSize": 278642,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "19a558d67ca7c01df34c4f406647ef925bd2fb28bfe18158acc29ad9450297c3",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1kw7GR-6wlowGGuoU-cHhdtbANkWjprKx",
+        "title": "mungchi-breakfast-v01.png",
+        "verified": true,
+        "sha256": "6c9acb61ba2408944d9a1bbe92fd1edde8ef6dad263896d5aa4615114ecd06a8",
+        "bytes": 2495407,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "향후 장면/멀티 컷 백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-command-cg-v01.webp",
+      "character": "mungchi",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 185,
+        "gitBlobSha": "593c86922704400da52da6dad42b1e41f6fec165",
+        "onMain": false,
+        "headSha": "8b9c373687af7534d8c89f6c27406629a0ed4305",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/mungchi/mungchi-command-cg-v01.webp"
+      },
+      "byteSize": 213534,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "f56e39abc13994bc9cf66b0b0e4dc624f3b394371b1ea91a104f33f7b7516c92",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1UeQNTadUM-TP-UOjuWbXmbPEnHpA9X1G",
+        "title": "mungchi-command-cg-v01.png",
+        "verified": true,
+        "sha256": "4cab1a13bda73b2ff44d7053e6ffb8bd9efba9838f97ce4aeb3af567ee8e278f",
+        "bytes": 2244898,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "향후 장면/멀티 컷 백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp",
+      "character": "mungchi",
+      "mediaType": "webp",
+      "role": "representative",
+      "status": "ALTERNATIVE",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 185,
+        "gitBlobSha": "731a56f9c0f88caa6821c784be601e30a1075929",
+        "onMain": false,
+        "headSha": "8b9c373687af7534d8c89f6c27406629a0ed4305",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp"
+      },
+      "byteSize": 168412,
+      "dimensions": [
+        768,
+        1152
+      ],
+      "sha256": "87a47278e3eb44d01dd2499808b53e9e0acaa5d6d2b8deb62d0397afb91723e8",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1WldJfJm3903bhVmSOEs4TIjDe6vnxGA9",
+        "title": "mungchi-hero-v01.png",
+        "verified": true,
+        "sha256": "3ec2a0622d90853aca7f728846cdfe078e6b10238afb83a4c514318d383d29ce",
+        "bytes": 2205810,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "전신 후보이나 #177 제품 원화와 복장 차이가 있어 사용자 대안 필요.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/br-fox-bond-01.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "ALTERNATIVE",
+      "sceneIds": [
+        "br_fox_bond_01"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "f49857d1dc9005bb93ba7570c2bdd4d679406aba",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/br-fox-bond-01.webp"
+      },
+      "byteSize": 341232,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "9a21153d8e20042e6f427572e8f2c960d0f8f58f9ab63c74ead6974a4a88f6d6",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1kD8a8PcUtRxtoxwavkdrxCbBYz_jHB8p",
+        "title": "br-fox-bond-01.png",
+        "verified": true,
+        "sha256": "86706abf6a220242ba1762fbf9d16a3337211f35c47cb95c64cc217819229d94",
+        "bytes": 2741987,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#188 팔씨름 행동은 맞지만 외형 차이가 있음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/br-fox-bond-02.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "9247a921ec2f43399ae762798d695010edeb6afc",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/br-fox-bond-02.webp"
+      },
+      "byteSize": 264766,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "a385251a2459105a425e1f15b8657961fe19a92989c481742e0f52d9068ba1d1",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1obxA70q9uURJYCAfO-cYKAzi494eXSqb",
+        "title": "br-fox-bond-02.png",
+        "verified": true,
+        "sha256": "e1b2db75fa6284ed1b08d059f3fdf687ee4e13b2dc615ea83e389bbde9de60a0",
+        "bytes": 2492803,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고 기반 인연 그림; 최신 장면과 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/br-fox-bond-03.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "d4f3ea4fd83f359b89eec1355f3d0841617efd61",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/br-fox-bond-03.webp"
+      },
+      "byteSize": 277324,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "db1ed49784305b9a60f7c241b511042b8e9dee69282ab1f346c590b9d2da30ee",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1R6bC5lNht-bKebOjkcrrVY8lPXzuY9DD",
+        "title": "br-fox-bond-03.png",
+        "verified": true,
+        "sha256": "88da73d71e8efc643c4d00ad2539d389cb22a45ea2d031158ebf556d7296580d",
+        "bytes": 2530497,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고 기반 인연 그림; 최신 장면과 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/br-fox-bond-04.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "e454a722174b5916d3f3a6bc874d95a43125da09",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/br-fox-bond-04.webp"
+      },
+      "byteSize": 213664,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "f4f0ebfe2dc6ed43596cfd112f91a2380228607252c5c9994cfae40e82c3c8af",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1YzyZTJkaaDZF8iAykLpEWxsFQ1DwQOjj",
+        "title": "br-fox-bond-04.png",
+        "verified": true,
+        "sha256": "5081f04618934baf77fdae3ab888932cee638cc6196a14952cf4c4d6c46b3251",
+        "bytes": 2272082,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고 기반 인연 그림; 최신 장면과 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/br-fox-bond-05.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "43ea56a7a3770aa7acea909f8c39f03c957fd2d7",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/br-fox-bond-05.webp"
+      },
+      "byteSize": 289988,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "9b89fffc6536d5a96345f046be524428e3542dfffd97214581975069a936b13d",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1AbgEkVB-5KWBlNJsuPY13oUgcErZQmI1",
+        "title": "br-fox-bond-05.png",
+        "verified": true,
+        "sha256": "77d86b3861fa366e2d8970c6295ab411e6a1ce330963a074cf07038c1f581a85",
+        "bytes": 2560858,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고 기반 인연 그림; 최신 장면과 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/moru-keyart-v01.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "representative",
+      "status": "ALTERNATIVE",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "bdc40dadd9c399c7ff16d0f85f70022cfc70babf",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/moru-keyart-v01.webp"
+      },
+      "byteSize": 309348,
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "sha256": "3074e63d7ea161f01c069bae745b98cb424d35890c2b937b2f807f859b1b7fe8",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1CCpG7hcCm_j0Np3UAlVULP0-RPjGdYLD",
+        "title": "moru-keyart-v01.png",
+        "verified": true,
+        "sha256": "002cceb6c9d3ae5ad33967a005e68d3aaa9b8425a6d981421dc8c2346a0f735d",
+        "bytes": 2667848,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#188 대표 원화 대안. #189 v04와 외형을 혼용하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-01.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "24dba7dd1750cc280153f608f1ed820af4c9f8d7",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/originals/br-fox-bond-01.png"
+      },
+      "byteSize": 2741987,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "86706abf6a220242ba1762fbf9d16a3337211f35c47cb95c64cc217819229d94",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "Drive original metadata + source manifest; image bytes not independently decoded in this integration.",
+      "driveOriginal": {
+        "id": "1kD8a8PcUtRxtoxwavkdrxCbBYz_jHB8p",
+        "title": "br-fox-bond-01.png",
+        "verified": true,
+        "sha256": "86706abf6a220242ba1762fbf9d16a3337211f35c47cb95c64cc217819229d94",
+        "bytes": 2741987,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-02.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "19814867379efd483a699b37a5d34666978a5645",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/originals/br-fox-bond-02.png"
+      },
+      "byteSize": 2492803,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "e1b2db75fa6284ed1b08d059f3fdf687ee4e13b2dc615ea83e389bbde9de60a0",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "Drive original metadata + source manifest; image bytes not independently decoded in this integration.",
+      "driveOriginal": {
+        "id": "1obxA70q9uURJYCAfO-cYKAzi494eXSqb",
+        "title": "br-fox-bond-02.png",
+        "verified": true,
+        "sha256": "e1b2db75fa6284ed1b08d059f3fdf687ee4e13b2dc615ea83e389bbde9de60a0",
+        "bytes": 2492803,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고 기반 인연 그림; 최신 장면과 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-03.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "8a218116ae069cf948394eb55fcff898424f509d",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/originals/br-fox-bond-03.png"
+      },
+      "byteSize": 2530497,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "88da73d71e8efc643c4d00ad2539d389cb22a45ea2d031158ebf556d7296580d",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "Drive original metadata + source manifest; image bytes not independently decoded in this integration.",
+      "driveOriginal": {
+        "id": "1R6bC5lNht-bKebOjkcrrVY8lPXzuY9DD",
+        "title": "br-fox-bond-03.png",
+        "verified": true,
+        "sha256": "88da73d71e8efc643c4d00ad2539d389cb22a45ea2d031158ebf556d7296580d",
+        "bytes": 2530497,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고 기반 인연 그림; 최신 장면과 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-04.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "d873af713eecaf4d31c903aba51f4a2c6a276e4b",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/originals/br-fox-bond-04.png"
+      },
+      "byteSize": 2272082,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "5081f04618934baf77fdae3ab888932cee638cc6196a14952cf4c4d6c46b3251",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "Drive original metadata + source manifest; image bytes not independently decoded in this integration.",
+      "driveOriginal": {
+        "id": "1YzyZTJkaaDZF8iAykLpEWxsFQ1DwQOjj",
+        "title": "br-fox-bond-04.png",
+        "verified": true,
+        "sha256": "5081f04618934baf77fdae3ab888932cee638cc6196a14952cf4c4d6c46b3251",
+        "bytes": 2272082,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고 기반 인연 그림; 최신 장면과 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/originals/br-fox-bond-05.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "4490d7275fc1a2ae1c4289975bf034d7a30f59aa",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/originals/br-fox-bond-05.png"
+      },
+      "byteSize": 2560858,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "77d86b3861fa366e2d8970c6295ab411e6a1ce330963a074cf07038c1f581a85",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "Drive original metadata + source manifest; image bytes not independently decoded in this integration.",
+      "driveOriginal": {
+        "id": "1AbgEkVB-5KWBlNJsuPY13oUgcErZQmI1",
+        "title": "br-fox-bond-05.png",
+        "verified": true,
+        "sha256": "77d86b3861fa366e2d8970c6295ab411e6a1ce330963a074cf07038c1f581a85",
+        "bytes": 2560858,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고 기반 인연 그림; 최신 장면과 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru/originals/moru-keyart-v01.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 188,
+        "gitBlobSha": "627bdfa29b953c3c68660253963ab43e9e01cb53",
+        "onMain": false,
+        "headSha": "0e9ccb6644f77dcbfed6bc98fd0398c6183f14b4",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/moru/originals/moru-keyart-v01.png"
+      },
+      "byteSize": 2667848,
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "sha256": "002cceb6c9d3ae5ad33967a005e68d3aaa9b8425a6d981421dc8c2346a0f735d",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "Drive original metadata + source manifest; image bytes not independently decoded in this integration.",
+      "driveOriginal": {
+        "id": "1CCpG7hcCm_j0Np3UAlVULP0-RPjGdYLD",
+        "title": "moru-keyart-v01.png",
+        "verified": true,
+        "sha256": "002cceb6c9d3ae5ad33967a005e68d3aaa9b8425a6d981421dc8c2346a0f735d",
+        "bytes": 2667848,
+        "verification": "Drive file exists; see source manifest for checksum"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori/bori-bond-01-v01.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 194,
+        "gitBlobSha": "b7a9f9d1918e9a7da1c78349cee1d6bbf6f21d11",
+        "onMain": false,
+        "headSha": "35f48197c66ad08a2f9156f5da69319cbfe8beac",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori/bori-bond-01-v01.webp"
+      },
+      "byteSize": 481762,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "1486eff627d7011ebce3c7b9e6183a519883b949c725e9a6ee689ce862c7baa3",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1KsTAUWhAWYMUwCWYYgnPeUaqkM_ToXOV",
+        "title": "bori-bond-01-v01.png",
+        "verified": true,
+        "sha256": "9b50644493ae8cb8ef34050e42ad02ebef4c47908127097f3dadca78e1919279",
+        "bytes": 3277799,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "리워크 이전 연령·장면 설정.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori/bori-bond-02-v01.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 194,
+        "gitBlobSha": "814aa471decc3c1cbe976ee3e6ba7bca9e41f55b",
+        "onMain": false,
+        "headSha": "35f48197c66ad08a2f9156f5da69319cbfe8beac",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori/bori-bond-02-v01.webp"
+      },
+      "byteSize": 356906,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "2f991ed0c51c834b5edf5d24687ec58d5f53486550885a69a4494caf00f3e7f2",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1eW2k0uHtBGhfBhFtOIOnndV3lk_HMVjK",
+        "title": "bori-bond-02-v01.png",
+        "verified": true,
+        "sha256": "d7ff3330ee06b0015aecd936359adf49251da566949c492944096ddd3d42f1e0",
+        "bytes": 2974749,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "리워크 이전 연령·장면 설정.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori/bori-bond-05-v02.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 194,
+        "gitBlobSha": "1313c5c475f8ac4105a76964ee736a38db970a39",
+        "onMain": false,
+        "headSha": "35f48197c66ad08a2f9156f5da69319cbfe8beac",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori/bori-bond-05-v02.webp"
+      },
+      "byteSize": 418782,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "681af8e02a91b99b9a464a1b2838644892fa3c4a5bf54f7ab6a69245f38176ef",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1Le4hT1Eo2_1jIlm9FvC7IxqCImaloQxd",
+        "title": "bori-bond-05-v02.png",
+        "verified": true,
+        "sha256": "f402ad0904e141572678e40ba34cca3dbfed4fbb70556ab620b79f483a4b61dd",
+        "bytes": 2996852,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "리워크 이전 연령·장면 설정.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori/bori-focus-v01.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 194,
+        "gitBlobSha": "9f65d52b11d42b86f65c18d51aa3bc36687d2074",
+        "onMain": false,
+        "headSha": "35f48197c66ad08a2f9156f5da69319cbfe8beac",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori/bori-focus-v01.webp"
+      },
+      "byteSize": 542158,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "sha256": "7e997b53701df9c1d58577b8b8feab10cc12a92259b849e3c2b29c07f9315b9e",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1P9bsghS085GXyRnT4j1hltNG445oehl8",
+        "title": "bori-focus-v01.png",
+        "verified": true,
+        "sha256": "3dd3340203746346b4d1e54345de02909178bc983988de055b3bf86827ef859f",
+        "bytes": 2902742,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "리워크 이전 제작물. 외형/구도 참고로만 보존.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori/bori-keyart-v01.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "representative",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 194,
+        "gitBlobSha": "782391903aa4e6492573ae7d03a2433e5689f325",
+        "onMain": false,
+        "headSha": "35f48197c66ad08a2f9156f5da69319cbfe8beac",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori/bori-keyart-v01.webp"
+      },
+      "byteSize": 277930,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "d95d1ac983c8edcddbc8abccbe71ecded6fb179e36cbd3ea5dc82c56fceeaef3",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "15PkTq1bIf8THUd3WRLeEKT5FtdULRQJM",
+        "title": "bori-keyart-v01.png",
+        "verified": true,
+        "sha256": "ac3775ee6635e919c1d9fb6a8e1760805bb87889d36c21d4dd72219e2c1e8134",
+        "bytes": 2182890,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "리워크 전 외형; #198 대표 후보로 대체.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori/bori-rework-bond-01-v01.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "RECOMMENDED",
+      "sceneIds": [
+        "br_bori_bond_01"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 198,
+        "gitBlobSha": "8dd29d7a3051c9b3b585618e43068fd75a2dd79d",
+        "onMain": false,
+        "headSha": "e3668c927c2e273d5347830b8ec56a4aab2c837e",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori/bori-rework-bond-01-v01.webp"
+      },
+      "byteSize": 487520,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "ae1fd3c9307f6c84e07071c601cb4a36985369e59a17e165bd7473efa2d06d1c",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1h9CCGSeb0S3cRFtllqeHtkxdimPXoNrp",
+        "title": "bori-rework-bond-01-v01.png",
+        "verified": true,
+        "sha256": "f126f21741fd82969df37969adbe2646a79acab579324c9c96f1501be12fe2d4",
+        "bytes": 3420005,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#198 리워크 원고의 핵심 행동과 일치; 사용자 채택은 미정.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori/bori-rework-bond-03-v01.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "RECOMMENDED",
+      "sceneIds": [
+        "br_bori_bond_01"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 198,
+        "gitBlobSha": "ef4505fcc73d70b6bc1f01411d90f93702a7cde2",
+        "onMain": false,
+        "headSha": "e3668c927c2e273d5347830b8ec56a4aab2c837e",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori/bori-rework-bond-03-v01.webp"
+      },
+      "byteSize": 293362,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "3c6c6a17843d53235b28197bca115b53e74f3a38d7d4da0e1a067cb176059b03",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1F2aXTIT3CqbVQQFawIYSuMSN-Gy9Gv_5",
+        "title": "bori-rework-bond-03-v01.png",
+        "verified": true,
+        "sha256": "334b5f70626c2210bec2ddb76eca14bea3c46f64c498cbf28c11241593a63dd1",
+        "bytes": 2794746,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#198 리워크 원고의 핵심 행동과 일치; 사용자 채택은 미정.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori/bori-rework-bond-04-v01.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "RECOMMENDED",
+      "sceneIds": [
+        "br_bori_bond_01"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 198,
+        "gitBlobSha": "3ce494a40ddda1355fcea734aa6e9c9e26447368",
+        "onMain": false,
+        "headSha": "e3668c927c2e273d5347830b8ec56a4aab2c837e",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori/bori-rework-bond-04-v01.webp"
+      },
+      "byteSize": 325512,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "5d8484764f6ad157c62122f10375330e5bfe6bb17477e735f325aecf97466f8d",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1VdqOH-E-TnnbM7hPqR9Mn01yXFoCNQQd",
+        "title": "bori-rework-bond-04-v01.png",
+        "verified": true,
+        "sha256": "75025953dd10643aa399963e342b64a631ac1aaf81b4f4ec904a823f724dd304",
+        "bytes": 2927250,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#198 리워크 원고의 핵심 행동과 일치; 사용자 채택은 미정.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "representative",
+      "status": "RECOMMENDED",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 198,
+        "gitBlobSha": "06690858aa639f4eab690ae491f60243eec6ec0e",
+        "onMain": false,
+        "headSha": "e3668c927c2e273d5347830b8ec56a4aab2c837e",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp"
+      },
+      "byteSize": 209560,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "8d8e5ff5ffee359f7e029106253deb80f8a55aa4ed14c1fae791ff173f051f6e",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1iCXET329rCMGwEvv39hwYHlKc010i5Fg",
+        "title": "bori-rework-fullbody-v01.png",
+        "verified": true,
+        "sha256": "5c3798928340f3d2ca5c48bdb9a40aff88553ed3a28ae11ffac574096065e610",
+        "bytes": 2041464,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "25세 리워크 정본 외형 후보.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/bori/bori-rework-listen-v01.webp",
+      "character": "bori",
+      "mediaType": "webp",
+      "role": "portrait",
+      "status": "RECOMMENDED",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 198,
+        "gitBlobSha": "27b3c46150cc1c8bd2de0377f244444bccb5fffd",
+        "onMain": false,
+        "headSha": "e3668c927c2e273d5347830b8ec56a4aab2c837e",
+        "importedToCanonicalPath": "squad/art-concepts/br-character/bori/bori-rework-listen-v01.webp"
+      },
+      "byteSize": 376586,
+      "dimensions": [
+        1197,
+        1315
+      ],
+      "sha256": "0a084a6ca65919ba1d71b72af0ea73a95fb717e281a388223ca62645c29b0f82",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1YRnyzSUVun2VB0Qv_1AoL86fmE2eQqO_",
+        "title": "bori-rework-listen-v01.png",
+        "verified": true,
+        "sha256": "b2ddd8d5c43e571c76d24b26946081fc8bb8560f8758ac7a718256e0bce35c0a",
+        "bytes": 2413847,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "리워크 외형의 대화 초상 후보.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-bond-02-sol-v01.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "f525adb10c359aafc9e6ac88cf52caccb3ad3010",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 329452,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "9dc562286a281fe17e269f78145960dbeb1aba1a2dbfea589385ae6130dc1d3a",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1U9NN5Tg8NU_V-jlqw0c_vVSZBczYl1gt",
+        "title": "moru-bond-02-sol-v01.png",
+        "verified": true,
+        "sha256": "83c881f9f1587f2c8ab20b9810f17eb6441ed98a7d70cfc3a3a7fa5b22faf4f8",
+        "bytes": 2596988,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-bond-02-sol-v05.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "d1593f11d5fde072a26dc38f30fc86f54dce215d",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 302384,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "59d327de990124e79349f0d3658bf0058da292b2df77839c9a1add47ffc47376",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1cUeBRIIsA4rA9IjizXGn8ShrRqJ-zC7y",
+        "title": "moru-bond-02-sol-v05.png",
+        "verified": true,
+        "sha256": "ea5767f2848b8f3f4b2fd067fca389994470186224b68de5246561045bac6f94",
+        "bytes": 2452941,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-bond-02-sol-v06.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "RECOMMENDED",
+      "sceneIds": [
+        "br_fox_bond_02"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "523731ac0495b7f8c1f7a124e221170987489cf0",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 378588,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "e8f6d167c398696baa3476dc32c099a42a1bd4b1cdd254bc1d327b3ed7494ead",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1q-lFl8BGADoI15V0Goz-OUUraZSVepaa",
+        "title": "moru-bond-02-sol-v06.png",
+        "verified": true,
+        "sha256": "feffd233a8542163b2e5d504d3df25025dc18c1d818f037773bcc67cd412b38c",
+        "bytes": 2589729,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "현재 인연2 곰 인형 수선 장면에 맞음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v01.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "5b93341c094c57d1304857cd62a4fd8fb4f11652",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 281846,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "d03339d9cd1be2fe493deb97a2a271e3107ef6e318c933113442d5f810824600",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1jYcYWdNxQKzDOd3Ow8J95GbBbF7Lrjte",
+        "title": "moru-bond-03-sol-v01.png",
+        "verified": true,
+        "sha256": "a3857996fec2ed6922f9c4875c7a805a01d754579dbf89e9b39a3d568fe69ceb",
+        "bytes": 2483479,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "복싱 훈련 원고와 장면 구성이 다름. 참고/백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v02.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "d25763aec28708bfb6b76fd3474ff64db04b9034",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 444702,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "1565abecfbea10cf645c3ed944a7545cd545662b22e4292ed2fa3d0ed2798b09",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1_kBQApevJSGhFdk_saBLDxJX_xRK4jfU",
+        "title": "moru-bond-03-sol-v02.png",
+        "verified": true,
+        "sha256": "1ed2a609913eb1342744499037694bf77250b16cb6ea613b702a93ada9a83587",
+        "bytes": 2865223,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "복싱 훈련 원고와 장면 구성이 다름. 참고/백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v03.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "0c697dd32dfed91a1811f17a60ad0fe4f43741d4",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 396692,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "27aa83feb9a7a3f7f82a12047f0486dac8e5ad194d58f2d4ac090f8dc493df79",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1-_YLVX68SjAA2DGyPrulAFfJOB82bBLr",
+        "title": "moru-bond-03-sol-v03.png",
+        "verified": true,
+        "sha256": "43afbcfa4b3ccac46cb8139d3c0ebddcf4bc5d1dfcccf86a44b5b99e665df8bc",
+        "bytes": 2674053,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "복싱 훈련 원고와 장면 구성이 다름. 참고/백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v04.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "2dd17a7b13b62b4e2e94e21926c297142a462890",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 518618,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "7d93ec3d6e6bf471898bca4fae288cb2bc56a9e6855ba2fb2730bca9ca0b60eb",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1FCVER_GPDJuqSBfW7VFY68EpcKm1YORJ",
+        "title": "moru-bond-03-sol-v04.png",
+        "verified": true,
+        "sha256": "32f0ea90b7de2c6d6b746a39b46f8ebd07dec5f7550ddadec288b92507ac73aa",
+        "bytes": 3079985,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "복싱 훈련 원고와 장면 구성이 다름. 참고/백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-bond-03-sol-v05.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "7b09733a7017a0703c14d5dbb0bc8ba952727d22",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 555482,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "4e288760f37a6f3722ed275fda0ea45ba8f0c4b9b483c582cc460c1914b90b30",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1zJKD_TE2I7A7f8vdM2679hrlbCYtRbWA",
+        "title": "moru-bond-03-sol-v05.png",
+        "verified": true,
+        "sha256": "e8fc0b5997862b735ab35003fde896d2fa3b04a9a402fda3490c9fa945e19107",
+        "bytes": 3122729,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "복싱 훈련 원고와 장면 구성이 다름. 참고/백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-bond-04-sol-v01.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "370a63ea938fbe2c5af99b7d701a7fca3eb76e68",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 199290,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "2fc45f02e81388a2982da0b987ef8a4369a9ee320c78c8d425d66d3b727747d4",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1U7zaoK4IiOER4lSjPj_ep31KJP9ZOjyO",
+        "title": "moru-bond-04-sol-v01.png",
+        "verified": true,
+        "sha256": "9e055eabf038f979e983377b20a90a51dba410c05dba1938cf8c40a49a52cb79",
+        "bytes": 2145704,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고의 마지막 경기·놀이 초대 장면. 최신 인연4·5와 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-bond-05-sol-v01.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "b1e30d9f041382c2b878f252cd76cceca77d354a",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 413814,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "ebea7a9a2011e380099a331ae97dd6730d65993b1ac14c87629a2154902d8912",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1zf4iai7rhbxlkFe0LOUDbnu2Yh4ZtnHx",
+        "title": "moru-bond-05-sol-v01.png",
+        "verified": true,
+        "sha256": "a80149f07db2d0ceba1495dc77a1697d224b3aa88873dc23c8227da0cc3bd5a6",
+        "bytes": 2816474,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고의 마지막 경기·놀이 초대 장면. 최신 인연4·5와 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v01.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "representative",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "e340fbab0eff98a75b0877ce7c54d8d9327ae8d7",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 410896,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "d5be773f566f90c70d30625aad71cffdb0ee6612b2c4944a3b93a3d91f5d771e",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1UtIvI4sXlV87klPmvbvFF7Sm2rgPDhYM",
+        "title": "moru-fullbody-sol-v01.png",
+        "verified": true,
+        "sha256": "a1fd7e7af5d5699a335c5688ce49fd0000433a5d5f64c5312a155a9f5ca91374",
+        "bytes": 2854601,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "전신 버전 대안. v04와 중복 집계하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v02.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "representative",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "104bbd0e558973bee98da45368ebb274260ea842",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 373746,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "0f8f7500e279b1d7782332d641766434f7dfe10d78d652b5b29f86800ee51c56",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "12aRz4t8aLmJjWmycytWLMSGViX9tVlyi",
+        "title": "moru-fullbody-sol-v02.png",
+        "verified": true,
+        "sha256": "cfe19f528ce71476ba6bdb15a72952e69239227c14c1dae678cccc8072003fc4",
+        "bytes": 2632489,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "전신 버전 대안. v04와 중복 집계하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v04.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "representative",
+      "status": "RECOMMENDED",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "beecf11f864e55b6f39223590f26a81f4bdfd0f3",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 425746,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "a719efc9222efe09d593102bc3ad32d346d4eaa5bb59c93562fd1f7f4cfda207",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1iuZ4o1TkdHcPE_2YQmPySvtWMrYkHGjh",
+        "title": "moru-fullbody-sol-v04.png",
+        "verified": true,
+        "sha256": "d1f3c3254052c8975608d24885d838e856360f6f97cd52de4331b7b7863ce5f7",
+        "bytes": 2740767,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "최신 제품 체형에 가장 가까운 #189 전신 v04.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-serving-sol-v01.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "6e5d0f42a4e7060a5399ac4b0c269223a3d9a25c",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 353630,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "b73632c769a6b162791649211e00ca1f856a21cf9200d5d4355d6167bf1334d0",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "11CLMJZzcsEu9I2L2moAaN6ylqayE3EPZ",
+        "title": "moru-serving-sol-v01.png",
+        "verified": true,
+        "sha256": "6c515794ceab534bb6527b91ad41765c9a1bd1bb26b4c5dbc2a785f49b69119c",
+        "bytes": 2683759,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "배식 행동 후보.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-serving-sol-v02.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "30959c97ab55fffd799170ff61e89968d66f6967",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 350626,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "dc33f7801e5334655f45ce66657054b1143ac2c10cd11aaba528bde3f86c2586",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1EW5Vd84FemiHqyRVUn5z9lf-lF2n7wwr",
+        "title": "moru-serving-sol-v02.png",
+        "verified": true,
+        "sha256": "0e673e5001456ff00ec4428072fc685a3f782535d926869f38089f7cedf1b008",
+        "bytes": 2527974,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "배식 행동 후보.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/moru-serving-sol-v03.webp",
+      "character": "moru",
+      "mediaType": "webp",
+      "role": "action",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "85163f898c07f3252cce8d06ba25bef2fc0c0f4f",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 316616,
+      "dimensions": [
+        1664,
+        936
+      ],
+      "sha256": "36a0e250dcd946e7becb2b6f89e186124e7264f507c60e036862a9e348d73e49",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1Q_bn5YSjnBbFFWFUUJiBGjPEiu5M5Qhq",
+        "title": "moru-serving-sol-v03.png",
+        "verified": true,
+        "sha256": "3e43938f884e95b61556ffdfbe1f1c03b7fd62bf2dc39fde41a6ea670615999f",
+        "bytes": 2353208,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "배식 행동 후보.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v01.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "d137c2b85517266f33dd3e4845bf835033d57f9c",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2596988,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "83c881f9f1587f2c8ab20b9810f17eb6441ed98a7d70cfc3a3a7fa5b22faf4f8",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1U9NN5Tg8NU_V-jlqw0c_vVSZBczYl1gt",
+        "title": "moru-bond-02-sol-v01.png",
+        "verified": true,
+        "sha256": "83c881f9f1587f2c8ab20b9810f17eb6441ed98a7d70cfc3a3a7fa5b22faf4f8",
+        "bytes": 2596988,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v05.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "8cb378277ebccf0409c31b0f946607c12afcc884",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2452941,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "ea5767f2848b8f3f4b2fd067fca389994470186224b68de5246561045bac6f94",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1cUeBRIIsA4rA9IjizXGn8ShrRqJ-zC7y",
+        "title": "moru-bond-02-sol-v05.png",
+        "verified": true,
+        "sha256": "ea5767f2848b8f3f4b2fd067fca389994470186224b68de5246561045bac6f94",
+        "bytes": 2452941,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-02-sol-v06.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "action",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "165100af1d0f4c3a9968f8d0b247cc8a279e2b32",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2589729,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "feffd233a8542163b2e5d504d3df25025dc18c1d818f037773bcc67cd412b38c",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1q-lFl8BGADoI15V0Goz-OUUraZSVepaa",
+        "title": "moru-bond-02-sol-v06.png",
+        "verified": true,
+        "sha256": "feffd233a8542163b2e5d504d3df25025dc18c1d818f037773bcc67cd412b38c",
+        "bytes": 2589729,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "후보 보존; 장면 직접 매핑 없음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v01.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "bond_cg",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "6547b274f4bf6bb25a8c717d8b4452ab5fb682f7",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2483479,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "a3857996fec2ed6922f9c4875c7a805a01d754579dbf89e9b39a3d568fe69ceb",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1jYcYWdNxQKzDOd3Ow8J95GbBbF7Lrjte",
+        "title": "moru-bond-03-sol-v01.png",
+        "verified": true,
+        "sha256": "a3857996fec2ed6922f9c4875c7a805a01d754579dbf89e9b39a3d568fe69ceb",
+        "bytes": 2483479,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "복싱 훈련 원고와 장면 구성이 다름. 참고/백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v02.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "bond_cg",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "5790a1af57e260d1814880246e30265eaeeebaae",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2865223,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "1ed2a609913eb1342744499037694bf77250b16cb6ea613b702a93ada9a83587",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1_kBQApevJSGhFdk_saBLDxJX_xRK4jfU",
+        "title": "moru-bond-03-sol-v02.png",
+        "verified": true,
+        "sha256": "1ed2a609913eb1342744499037694bf77250b16cb6ea613b702a93ada9a83587",
+        "bytes": 2865223,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "복싱 훈련 원고와 장면 구성이 다름. 참고/백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v03.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "bond_cg",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "f4f4f1759ccf7a519b6a880a4f3299a585140434",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2674053,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "43afbcfa4b3ccac46cb8139d3c0ebddcf4bc5d1dfcccf86a44b5b99e665df8bc",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1-_YLVX68SjAA2DGyPrulAFfJOB82bBLr",
+        "title": "moru-bond-03-sol-v03.png",
+        "verified": true,
+        "sha256": "43afbcfa4b3ccac46cb8139d3c0ebddcf4bc5d1dfcccf86a44b5b99e665df8bc",
+        "bytes": 2674053,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "복싱 훈련 원고와 장면 구성이 다름. 참고/백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v04.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "bond_cg",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "0654effc53907fc9f51b0efefc38c61e14769398",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 3079985,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "32f0ea90b7de2c6d6b746a39b46f8ebd07dec5f7550ddadec288b92507ac73aa",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1FCVER_GPDJuqSBfW7VFY68EpcKm1YORJ",
+        "title": "moru-bond-03-sol-v04.png",
+        "verified": true,
+        "sha256": "32f0ea90b7de2c6d6b746a39b46f8ebd07dec5f7550ddadec288b92507ac73aa",
+        "bytes": 3079985,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "복싱 훈련 원고와 장면 구성이 다름. 참고/백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-03-sol-v05.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "bond_cg",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "9e75600a6c16ca3dc6eb1bbb08d428c3236535f5",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 3122729,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "e8fc0b5997862b735ab35003fde896d2fa3b04a9a402fda3490c9fa945e19107",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1zJKD_TE2I7A7f8vdM2679hrlbCYtRbWA",
+        "title": "moru-bond-03-sol-v05.png",
+        "verified": true,
+        "sha256": "e8fc0b5997862b735ab35003fde896d2fa3b04a9a402fda3490c9fa945e19107",
+        "bytes": 3122729,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "복싱 훈련 원고와 장면 구성이 다름. 참고/백업.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-04-sol-v01.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "22ec0dcdd3b44299ceecf63c70b0fa9f700c9f38",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2145704,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "9e055eabf038f979e983377b20a90a51dba410c05dba1938cf8c40a49a52cb79",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1U7zaoK4IiOER4lSjPj_ep31KJP9ZOjyO",
+        "title": "moru-bond-04-sol-v01.png",
+        "verified": true,
+        "sha256": "9e055eabf038f979e983377b20a90a51dba410c05dba1938cf8c40a49a52cb79",
+        "bytes": 2145704,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고의 마지막 경기·놀이 초대 장면. 최신 인연4·5와 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-bond-05-sol-v01.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "bond_cg",
+      "status": "SUPERSEDED",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "f122a06e07f8e46e956e721cdb62dcf35ad264dd",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2816474,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "a80149f07db2d0ceba1495dc77a1697d224b3aa88873dc23c8227da0cc3bd5a6",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1zf4iai7rhbxlkFe0LOUDbnu2Yh4ZtnHx",
+        "title": "moru-bond-05-sol-v01.png",
+        "verified": true,
+        "sha256": "a80149f07db2d0ceba1495dc77a1697d224b3aa88873dc23c8227da0cc3bd5a6",
+        "bytes": 2816474,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "구 원고의 마지막 경기·놀이 초대 장면. 최신 인연4·5와 불일치.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v01.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "representative",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "cb77450231f54f2e7a75fa67ca353650d54f5ddf",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2854601,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "a1fd7e7af5d5699a335c5688ce49fd0000433a5d5f64c5312a155a9f5ca91374",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1UtIvI4sXlV87klPmvbvFF7Sm2rgPDhYM",
+        "title": "moru-fullbody-sol-v01.png",
+        "verified": true,
+        "sha256": "a1fd7e7af5d5699a335c5688ce49fd0000433a5d5f64c5312a155a9f5ca91374",
+        "bytes": 2854601,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "전신 버전 대안. v04와 중복 집계하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v02.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "representative",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "ee46df6d7cc56d16147a9bb3aef8e5057211055e",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2632489,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "cfe19f528ce71476ba6bdb15a72952e69239227c14c1dae678cccc8072003fc4",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "12aRz4t8aLmJjWmycytWLMSGViX9tVlyi",
+        "title": "moru-fullbody-sol-v02.png",
+        "verified": true,
+        "sha256": "cfe19f528ce71476ba6bdb15a72952e69239227c14c1dae678cccc8072003fc4",
+        "bytes": 2632489,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "전신 버전 대안. v04와 중복 집계하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-fullbody-sol-v04.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "representative",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "9ddee2ecf465ab3e1db6e40986b43940f0059720",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2740767,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "d1f3c3254052c8975608d24885d838e856360f6f97cd52de4331b7b7863ce5f7",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1iuZ4o1TkdHcPE_2YQmPySvtWMrYkHGjh",
+        "title": "moru-fullbody-sol-v04.png",
+        "verified": true,
+        "sha256": "d1f3c3254052c8975608d24885d838e856360f6f97cd52de4331b7b7863ce5f7",
+        "bytes": 2740767,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "전신 버전 대안. v04와 중복 집계하지 않음.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v01.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "action",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "a8b1b017bb050cd3c5f7f26a7f0065087d5f0133",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2683759,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "6c515794ceab534bb6527b91ad41765c9a1bd1bb26b4c5dbc2a785f49b69119c",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "11CLMJZzcsEu9I2L2moAaN6ylqayE3EPZ",
+        "title": "moru-serving-sol-v01.png",
+        "verified": true,
+        "sha256": "6c515794ceab534bb6527b91ad41765c9a1bd1bb26b4c5dbc2a785f49b69119c",
+        "bytes": 2683759,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "배식 행동 후보.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v02.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "action",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "0540b75103269bef5b570c19f7371aff3ac85f48",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2527974,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "0e673e5001456ff00ec4428072fc685a3f782535d926869f38089f7cedf1b008",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1EW5Vd84FemiHqyRVUn5z9lf-lF2n7wwr",
+        "title": "moru-serving-sol-v02.png",
+        "verified": true,
+        "sha256": "0e673e5001456ff00ec4428072fc685a3f782535d926869f38089f7cedf1b008",
+        "bytes": 2527974,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "배식 행동 후보.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/originals/moru-serving-sol-v03.png",
+      "character": "moru",
+      "mediaType": "png",
+      "role": "action",
+      "status": "BACKUP",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 189,
+        "gitBlobSha": "855c61af6457a55e3ee2ea4cd8c10179818ace5f",
+        "onMain": true,
+        "headSha": "c95923e01af799a8cf4662623fee574986baa7d4",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 2353208,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "3e43938f884e95b61556ffdfbe1f1c03b7fd62bf2dc39fde41a6ea670615999f",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": "1Q_bn5YSjnBbFFWFUUJiBGjPEiu5M5Qhq",
+        "title": "moru-serving-sol-v03.png",
+        "verified": true,
+        "sha256": "3e43938f884e95b61556ffdfbe1f1c03b7fd62bf2dc39fde41a6ea670615999f",
+        "bytes": 2353208,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "배식 행동 후보.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/penguin/mobile-review.webp",
+      "character": "penguin",
+      "mediaType": "webp",
+      "role": "layout_proof",
+      "status": "REFERENCE",
+      "sceneIds": [],
+      "recommendation": false,
+      "source": {
+        "pr": 212,
+        "gitBlobSha": "5978c506269fd63e0938a6878d0e5fa29af00d5a",
+        "onMain": true,
+        "headSha": "146ad66d7fdece708663b7e5ab71ef338ecf8261",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 217802,
+      "dimensions": [
+        750,
+        1320
+      ],
+      "sha256": "42ab73b3e1619a1fb305b81a77ba1837d566839fead61a3faf6a9d697d323f99",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "source manifest / Drive metadata",
+      "driveOriginal": {
+        "id": null,
+        "title": null,
+        "verified": false,
+        "sha256": null,
+        "bytes": null,
+        "verification": "not_applicable: static GitHub review composite, not standalone artwork"
+      },
+      "userAdoption": "not_a_current_selection",
+      "productApplied": false,
+      "review": "360px / 하단 대화 오버레이 정적 검토 자료; 실제 런타임 테스트 아님.",
+      "driveRequirement": "not_applicable"
+    },
+    {
+      "path": "squad/art-concepts/br-character/penguin/penguin-bond-01-v01.webp",
+      "character": "penguin",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "RECOMMENDED",
+      "sceneIds": [
+        "br_penguin_bond_01"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 212,
+        "gitBlobSha": "98fdd31b8d491a775a96ccf1f44697bd4124e06b",
+        "onMain": true,
+        "headSha": "146ad66d7fdece708663b7e5ab71ef338ecf8261",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 256868,
+      "dimensions": [
+        1536,
+        864
+      ],
+      "sha256": "224bd2b3a6cbfbe9db437c88b47a7efe8c8b54291d2403a6cc452fcad3e6e00b",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "13K4ZDz4xTw8WVM_awvk8cs2VC48z2s3p",
+        "title": "penguin-bond-01-v01.png",
+        "verified": true,
+        "sha256": "6dd8a8752850f1248de9202f172050a78f142574f8fd6e55e600f022a28051b2",
+        "bytes": 2441146,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#212 장면별 CG 후보. 모바일 정적 크롭 참고 확인.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/penguin/penguin-bond-02-v01.webp",
+      "character": "penguin",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "RECOMMENDED",
+      "sceneIds": [
+        "br_penguin_bond_02"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 212,
+        "gitBlobSha": "bf8dfafb311d783bf874fa6637b58a9c5df76932",
+        "onMain": true,
+        "headSha": "146ad66d7fdece708663b7e5ab71ef338ecf8261",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 223064,
+      "dimensions": [
+        1536,
+        864
+      ],
+      "sha256": "77fb4f6767f0aa81e4a7e9c8c72004d98c444a17dffc2b07629c276461216e68",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1A47QPBO5b7OWaW65SKDMjH5k60HGNJoo",
+        "title": "penguin-bond-02-v01.png",
+        "verified": true,
+        "sha256": "763b44eacffc9fb378ef44105fe1075850e15154fd86fd0a6650a1abfdfa6385",
+        "bytes": 2308032,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#212 장면별 CG 후보. 모바일 정적 크롭 참고 확인.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/penguin/penguin-bond-03-v01.webp",
+      "character": "penguin",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "RECOMMENDED",
+      "sceneIds": [
+        "br_penguin_bond_03"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 212,
+        "gitBlobSha": "a2b07c7938216be89ea32372d68bdf7120128935",
+        "onMain": true,
+        "headSha": "146ad66d7fdece708663b7e5ab71ef338ecf8261",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 331060,
+      "dimensions": [
+        1536,
+        864
+      ],
+      "sha256": "855d688e3e2d80957b40a6e7f678a447d9b48fc69bbcbed21e551f742fae186a",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1S1dXFAerE_hi5Cz2jrk8D2jYWklh1cG6",
+        "title": "penguin-bond-03-v01.png",
+        "verified": true,
+        "sha256": "09e1e65d6f241e61ea2c612fc517c3fe482737c916a696c8503971fed46216c5",
+        "bytes": 2818674,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#212 장면별 CG 후보. 모바일 정적 크롭 참고 확인.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/penguin/penguin-bond-04-v02.webp",
+      "character": "penguin",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "RECOMMENDED",
+      "sceneIds": [
+        "br_penguin_bond_04"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 212,
+        "gitBlobSha": "ff4dff11060f67f72324ec202fc6ee76ddd09d8e",
+        "onMain": true,
+        "headSha": "146ad66d7fdece708663b7e5ab71ef338ecf8261",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 319792,
+      "dimensions": [
+        1536,
+        864
+      ],
+      "sha256": "ef46fc76cfadaab8235eaaa92563879cf35f1ebc7054db2257b72fe28234bf62",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1Qa7MlnvwxOsgso_kscO2iKQnYnHVp3P4",
+        "title": "penguin-bond-04-v02.png",
+        "verified": true,
+        "sha256": "4af659dbd48a0e7de16a4cf6963d380c3c18870b8be51f9e6baa722eac4a4786",
+        "bytes": 2748419,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#212 장면별 CG 후보. 모바일 정적 크롭 참고 확인.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/penguin/penguin-bond-05-v01.webp",
+      "character": "penguin",
+      "mediaType": "webp",
+      "role": "bond_cg",
+      "status": "RECOMMENDED",
+      "sceneIds": [
+        "br_penguin_bond_05"
+      ],
+      "recommendation": true,
+      "source": {
+        "pr": 212,
+        "gitBlobSha": "161a81e3fa407eeb0aa3e29e5816762841a99187",
+        "onMain": true,
+        "headSha": "146ad66d7fdece708663b7e5ab71ef338ecf8261",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 250656,
+      "dimensions": [
+        1536,
+        864
+      ],
+      "sha256": "4fb97cbb21cfee0807d9030ec31d32056417e38d18f7d96465a8d180fa8df350",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1-bgr7uVtk0fY9x1A8rKDO7ULDJzSATD2",
+        "title": "penguin-bond-05-v01.png",
+        "verified": true,
+        "sha256": "7ef39d51883b0f7aa5b993e62f8630834034bb7c1069a692840f206cdd29b245",
+        "bytes": 2441473,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#212 장면별 CG 후보. 모바일 정적 크롭 참고 확인.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v01.webp",
+      "character": "penguin",
+      "mediaType": "webp",
+      "role": "representative",
+      "status": "RECOMMENDED",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 212,
+        "gitBlobSha": "43c99208ea7e790a2f612902f06677ecc6076939",
+        "onMain": true,
+        "headSha": "146ad66d7fdece708663b7e5ab71ef338ecf8261",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 170276,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "b512a0091502fe2a90174e47622bc114bd946f4e731db2de6b4ba8907e5d0c43",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1MzxeY7qQ7Pulr8DSS1BgjzMFI-wsV45L",
+        "title": "penguin-fullbody-v01.png",
+        "verified": true,
+        "sha256": "4f24a830421064b63ae137047bf6c169fdab242083449d2297d1d42e51b76b2d",
+        "bytes": 1728039,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#212 대표 전신.",
+      "driveRequirement": "verified_source_record"
+    },
+    {
+      "path": "squad/art-concepts/br-character/penguin/penguin-portrait-v01.webp",
+      "character": "penguin",
+      "mediaType": "webp",
+      "role": "portrait",
+      "status": "RECOMMENDED",
+      "sceneIds": [],
+      "recommendation": true,
+      "source": {
+        "pr": 212,
+        "gitBlobSha": "6f9dd6273a3e874a996c4ca82d5f59c64db2c25b",
+        "onMain": true,
+        "headSha": "146ad66d7fdece708663b7e5ab71ef338ecf8261",
+        "importedToCanonicalPath": null
+      },
+      "byteSize": 158658,
+      "dimensions": [
+        740,
+        768
+      ],
+      "sha256": "91eafa948020ec9fa2a786aa6517cc3fee6d2ab07ecfc68bd6d0f881648e7402",
+      "pixelMetadataVerified": true,
+      "pixelMetadataMethod": "locally decoded; SHA-256 and Git blob SHA checked",
+      "driveOriginal": {
+        "id": "1ZP5w4CpqKNpn_npBlPVtxGzFHC4kOqmD",
+        "title": "penguin-portrait-v01.png",
+        "verified": true,
+        "sha256": "38e6719c3b5e03dab13420f1ec145a9011b3be8cb98fc7d6094593bae24d3a6b",
+        "bytes": 2310516,
+        "verification": "Drive metadata SHA-256 and size matched"
+      },
+      "userAdoption": "pending",
+      "productApplied": false,
+      "review": "#212 대화 초상.",
+      "driveRequirement": "verified_source_record"
+    }
+  ],
+  "bondScenes": [
+    {
+      "sceneID": "br_mungchi_bond_01",
+      "character": "mungchi",
+      "title": "공평하게 반씩!",
+      "sourceCastPath": "squad/work/base-remaster/cast/mungchi.md",
+      "sourceCastBlobSha": "c185b1cc88652c9f6dbf76bd41361e5e665d1e0e",
+      "status": "ALTERNATIVE",
+      "assetPaths": [
+        "squad/art-concepts/br-character/mungchi/mungchi-bond-01-v01.webp"
+      ],
+      "requiredSeen": [],
+      "approvedCue": "단일 CG: 양손에 작아진 빵 조각을 들고 웃으며 지휘관에게 내미는 뭉치. 입가 빵 부스러기, 기존 제복/모자. 방울 인연5 빵 일화와 일치.",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_mungchi_bond_02",
+      "character": "mungchi",
+      "title": "대장님의 친필 사인",
+      "sourceCastPath": "squad/work/base-remaster/cast/mungchi.md",
+      "sourceCastBlobSha": "c185b1cc88652c9f6dbf76bd41361e5e665d1e0e",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "단일 CG: 사인한 사진을 내밀며 자신만만하게 웃는 뭉치, 뒤편 박수 치는 부대원들. 사진 앞면은 퍼레이드 당시 뭉치 단독, 사인은 지문으로 전달해도 됨. 하루/사고/새 과거 인물 없음. 현재 제품 외형 유지, 옛 복장은 연출 후보.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_mungchi_bond_03",
+      "character": "mungchi",
+      "title": "대장님의 야간 순찰",
+      "sourceCastPath": "squad/work/base-remaster/cast/mungchi.md",
+      "sourceCastBlobSha": "c185b1cc88652c9f6dbf76bd41361e5e665d1e0e",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "단일 CG: 지휘관 팔에 매달린 채 양동이임을 알아차리고 안도하는 뭉치. 놀람·안도·머쓱함, 비뚤어진 모자, 굴러간 양동이와 손전등. 지휘관 얼굴/정체 미노출. 실제 경보·적·전투 없음.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_mungchi_bond_04",
+      "character": "mungchi",
+      "title": "너도 돌아와야지",
+      "sourceCastPath": "squad/work/base-remaster/cast/mungchi.md",
+      "sourceCastBlobSha": "c185b1cc88652c9f6dbf76bd41361e5e665d1e0e",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "confession"
+      ],
+      "approvedCue": "단일 CG: 밤 입구 벤치, 모자를 무릎에 둔 뭉치가 먼저 지휘관 손을 잡고 바라보는 모습. 평소와 달리 여리고 진지한 표정, 눈가 약간의 물기, 따뜻한 마을 조명. 지휘관 얼굴/하루 회상 금지.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_mungchi_bond_05",
+      "character": "mungchi",
+      "title": "오늘은 둘 다 비번",
+      "sourceCastPath": "squad/work/base-remaster/cast/mungchi.md",
+      "sourceCastBlobSha": "c185b1cc88652c9f6dbf76bd41361e5e665d1e0e",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "confession"
+      ],
+      "approvedCue": "단일 CG: 헐렁한 티셔츠와 돌핀팬츠, 모자 벗은 귤빛 단발, 침대에 편하게 기대어 한쪽 무릎을 세우고 옆자리를 두드리며 웃는 뭉치. 제복/장교 모자/확성기는 배경, 햇살. 꾸민 외출복·홍조·포옹 중심 금지.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_fox_bond_01",
+      "character": "moru",
+      "title": "두 손 써도 돼요",
+      "sourceCastPath": "squad/work/base-remaster/cast/fox.md",
+      "sourceCastBlobSha": "c5220fc3fc537fa33eeb1459f76df28b6cd7372f",
+      "status": "ALTERNATIVE",
+      "assetPaths": [
+        "squad/art-concepts/br-character/moru/br-fox-bond-01.webp"
+      ],
+      "requiredSeen": [],
+      "approvedCue": "평소 무표정에서 크게 웃음; 팔씨름 결과는 서사 지문뿐",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_fox_bond_02",
+      "character": "moru",
+      "title": "내 거예요",
+      "sourceCastPath": "squad/work/base-remaster/cast/fox.md",
+      "sourceCastBlobSha": "c5220fc3fc537fa33eeb1459f76df28b6cd7372f",
+      "status": "RECOMMENDED",
+      "assetPaths": [
+        "squad/art-concepts/br-character/moru-sol/moru-bond-02-sol-v06.webp"
+      ],
+      "requiredSeen": [],
+      "approvedCue": "인형 소품; 당당한 표정에서 작게 웃음",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_fox_bond_03",
+      "character": "moru",
+      "title": "한 대라도 맞히면",
+      "sourceCastPath": "squad/work/base-remaster/cast/fox.md",
+      "sourceCastBlobSha": "c5220fc3fc537fa33eeb1459f76df28b6cd7372f",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 제품 얼굴·체형 유지. 복싱용 스포츠 브라와 트렁크, 자연스럽게 드러난 복부·어깨, 자신 있게 웃으며 가드를 올린 모루 중심의 독립 CG. 가벼운 안전 대련, 실제 피해·전투 결과 없음.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_fox_bond_04",
+      "character": "moru",
+      "title": "새로운 유니폼",
+      "sourceCastPath": "squad/work/base-remaster/cast/fox.md",
+      "sourceCastBlobSha": "c5220fc3fc537fa33eeb1459f76df28b6cd7372f",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "제품 체형 그대로, 클래식 흑백 메이드복과 프릴·리본, 건강한 팔과 어깨; 국밥집에서 장난스럽게 웃으며 치맛자락을 펼치는 한 장 CG",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_fox_bond_05",
+      "character": "moru",
+      "title": "소원 하나",
+      "sourceCastPath": "squad/work/base-remaster/cast/fox.md",
+      "sourceCastBlobSha": "c5220fc3fc537fa33eeb1459f76df28b6cd7372f",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "공주님 안기로 지휘관을 안정적으로 받친 모루의 미소와 놀랐다 편안해지는 지휘관. 단일 CG에서 안기 동작과 모루 얼굴 우선. 타격은 앞선 지문, 실제 피해·강제 이동 없음.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_bori_bond_01",
+      "character": "bori",
+      "title": "귀여움 순위",
+      "sourceCastPath": "squad/work/base-remaster/cast/bori.md",
+      "sourceCastBlobSha": "e360d885355887cdb2a1e459606cd5ffd635329c",
+      "status": "RECOMMENDED",
+      "assetPaths": [
+        "squad/art-concepts/br-character/bori/bori-rework-bond-01-v01.webp"
+      ],
+      "requiredSeen": [],
+      "approvedCue": "탁자에 펼친 그림과 눈을 반짝이는 보리. 중거리, 그림은 탁자에 두고 손가락 클로즈업 없이 표정과 선택 행동 중심.",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_bori_bond_02",
+      "character": "bori",
+      "title": "이름이 있었어요",
+      "sourceCastPath": "squad/work/base-remaster/cast/bori.md",
+      "sourceCastBlobSha": "e360d885355887cdb2a1e459606cd5ffd635329c",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "dawn1_1"
+      ],
+      "approvedCue": "오래된 환자 기록을 무릎이나 탁자에 둔 보리. 따뜻한 오후 햇살, 아련한 표정. 이름·환자 외형 비식별.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_bori_bond_03",
+      "character": "bori",
+      "title": "생일선물",
+      "sourceCastPath": "squad/work/base-remaster/cast/bori.md",
+      "sourceCastBlobSha": "e360d885355887cdb2a1e459606cd5ffd635329c",
+      "status": "RECOMMENDED",
+      "assetPaths": [
+        "squad/art-concepts/br-character/bori/bori-rework-bond-03-v01.webp"
+      ],
+      "requiredSeen": [
+        "dawn1_1"
+      ],
+      "approvedCue": "상반신 중심, 특이한 관절과 여러 마디가 남은 반투명한 허물을 품에 안고 행복해하는 보리. 보석·사체·결정체 아님. 손 클로즈업 금지.",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_bori_bond_04",
+      "character": "bori",
+      "title": "정기 건강검진",
+      "sourceCastPath": "squad/work/base-remaster/cast/bori.md",
+      "sourceCastBlobSha": "e360d885355887cdb2a1e459606cd5ffd635329c",
+      "status": "RECOMMENDED",
+      "assetPaths": [
+        "squad/art-concepts/br-character/bori/bori-rework-bond-04-v01.webp"
+      ],
+      "requiredSeen": [
+        "dawn1_1"
+      ],
+      "approvedCue": "최우선 독립 CG. 청진기를 건넨 뒤 가까이 다가오는 근거리 POV, 기존 간호복, 옅은 홍조와 자연스러운 미소. 노출·성적 행위·손 접점 클로즈업 없음.",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_bori_bond_05",
+      "character": "bori",
+      "title": "오히려 좋아요",
+      "sourceCastPath": "squad/work/base-remaster/cast/bori.md",
+      "sourceCastBlobSha": "e360d885355887cdb2a1e459606cd5ffd635329c",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "dawn1_1"
+      ],
+      "approvedCue": "노을 속 벤치에서 지휘관을 바라보며 웃는 보리. 그림은 무릎에. 지휘관 외형·변이·그림자·정체 암시 연출 금지.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_penguin_bond_01",
+      "character": "penguin",
+      "title": "지휘관님 전용 주파수",
+      "sourceCastPath": "squad/work/base-remaster/cast/penguin.md",
+      "sourceCastBlobSha": "078e8ebd8d791fd14337f7ede17c0695c8bcc995",
+      "status": "RECOMMENDED",
+      "assetPaths": [
+        "squad/art-concepts/br-character/penguin/penguin-bond-01-v01.webp"
+      ],
+      "requiredSeen": [],
+      "approvedCue": "CG 후보 1장: 휴대 무전기를 든 방울이 눈앞의 지휘관에게 활짝 웃으며 수신을 확인. 기존 하늘색 모자·헤드셋·파카, 지휘관 외형 미노출. 신규 채널 기능 구현 아님.",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_penguin_bond_02",
+      "character": "penguin",
+      "title": "모자는 벗지 마세요!",
+      "sourceCastPath": "squad/work/base-remaster/cast/penguin.md",
+      "sourceCastBlobSha": "078e8ebd8d791fd14337f7ede17c0695c8bcc995",
+      "status": "RECOMMENDED",
+      "assetPaths": [
+        "squad/art-concepts/br-character/penguin/penguin-bond-02-v01.webp"
+      ],
+      "requiredSeen": [],
+      "approvedCue": "CG 후보 1장: 실내에서 모자를 살짝 들어 눌린 머리 한 가닥을 들킨 방울, 민망한 웃음. 후반 단정한 머리 모습은 기존 초상·표정 또는 선택 보조 컷; 기본 헤어 디자인은 제품 원화와 아트 승인 우선.",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_penguin_bond_03",
+      "character": "penguin",
+      "title": "우리 둘만의 암호",
+      "sourceCastPath": "squad/work/base-remaster/cast/penguin.md",
+      "sourceCastBlobSha": "078e8ebd8d791fd14337f7ede17c0695c8bcc995",
+      "status": "RECOMMENDED",
+      "assetPaths": [
+        "squad/art-concepts/br-character/penguin/penguin-bond-03-v01.webp"
+      ],
+      "requiredSeen": [],
+      "approvedCue": "CG 후보 1장: 작은 암호 메모와 휴대 무전기를 든 방울이 진지한 시늉을 하다 웃음을 터뜨리는 순간. 업무용 암호·보안 기능 아님.",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_penguin_bond_04",
+      "character": "penguin",
+      "title": "수신 양호",
+      "sourceCastPath": "squad/work/base-remaster/cast/penguin.md",
+      "sourceCastBlobSha": "078e8ebd8d791fd14337f7ede17c0695c8bcc995",
+      "status": "RECOMMENDED",
+      "assetPaths": [
+        "squad/art-concepts/br-character/penguin/penguin-bond-04-v02.webp"
+      ],
+      "requiredSeen": [],
+      "approvedCue": "CG 후보 1장: 휴대 무전기를 가슴 가까이 들고 평소보다 차분하게 미소 짓는 방울. 현재 마을의 평온한 배경, 새 사고 회상·희생자·눈물 강요 없음.",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_penguin_bond_05",
+      "character": "penguin",
+      "title": "오늘 제일 좋은 소식",
+      "sourceCastPath": "squad/work/base-remaster/cast/penguin.md",
+      "sourceCastBlobSha": "078e8ebd8d791fd14337f7ede17c0695c8bcc995",
+      "status": "RECOMMENDED",
+      "assetPaths": [
+        "squad/art-concepts/br-character/penguin/penguin-bond-05-v01.webp"
+      ],
+      "requiredSeen": [],
+      "approvedCue": "CG 후보 1장: 해 질 무렵 마을 벤치에서 몸을 살짝 돌려 지휘관을 바라보며 행복하게 웃는 방울. 이야기하던 생동감과 마지막의 친밀한 미소, 기존 외형 유지. 지휘관 외형·얼굴 노출 금지. 모루·뭉치의 별도 CG는 필수 아님.",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_nabi_bond_01",
+      "character": "nabi",
+      "title": "말이 잘 통하는 사이",
+      "sourceCastPath": "squad/work/base-remaster/cast/nabi.md",
+      "sourceCastBlobSha": "6e0a9e1efd87e4d885fc0877ee6d5fc63ed41ba8",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "침묵 네 번의 짧은 템포; 마지막 작은 미소; 효과는 기존 단계 알림 대체 연출만",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_nabi_bond_02",
+      "character": "nabi",
+      "title": "지정석",
+      "sourceCastPath": "squad/work/base-remaster/cast/nabi.md",
+      "sourceCastBlobSha": "6e0a9e1efd87e4d885fc0877ee6d5fc63ed41ba8",
+      "status": "ALTERNATIVE",
+      "assetPaths": [
+        "squad/art-concepts/br-character/nabi-bench-v01.webp"
+      ],
+      "requiredSeen": [],
+      "approvedCue": "손으로 옆자리 톡톡; 만족",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_nabi_bond_03",
+      "character": "nabi",
+      "title": "오늘은 왜 안 와",
+      "sourceCastPath": "squad/work/base-remaster/cast/nabi.md",
+      "sourceCastBlobSha": "6e0a9e1efd87e4d885fc0877ee6d5fc63ed41ba8",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "먼저 찾아오기; 대기 자세",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_nabi_bond_04",
+      "character": "nabi",
+      "title": "대답 없는 점호",
+      "sourceCastPath": "squad/work/base-remaster/cast/nabi.md",
+      "sourceCastBlobSha": "6e0a9e1efd87e4d885fc0877ee6d5fc63ed41ba8",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "deulkkak"
+      ],
+      "approvedCue": "손가락 점호; 호출에 시선으로 응답",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_nabi_bond_05",
+      "character": "nabi",
+      "title": "아무 일도 없어",
+      "sourceCastPath": "squad/work/base-remaster/cast/nabi.md",
+      "sourceCastBlobSha": "6e0a9e1efd87e4d885fc0877ee6d5fc63ed41ba8",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "deulkkak"
+      ],
+      "approvedCue": "두 번 따라가기; 평소보다 조금 웃는 표정",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_cat_bond_01",
+      "character": "cat",
+      "title": "완벽한 배식",
+      "sourceCastPath": "squad/work/base-remaster/cast/cat.md",
+      "sourceCastBlobSha": "eeafd29922254fb4e744db204f38e7796ac28d1c",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_cat_bond_02",
+      "character": "cat",
+      "title": "업무 참고 자료",
+      "sourceCastPath": "squad/work/base-remaster/cast/cat.md",
+      "sourceCastBlobSha": "eeafd29922254fb4e744db204f38e7796ac28d1c",
+      "status": "ALTERNATIVE",
+      "assetPaths": [
+        "squad/art-concepts/br-character/cat-base-v02.webp"
+      ],
+      "requiredSeen": [],
+      "approvedCue": "CG 후보: 지휘관 시점, 작은 업무 글씨와 큼직한 별 표시가 있는 수첩을 펼친 쪽지의 자랑스러운 미소. 글씨 자체를 읽어야만 이해하는 CG는 피함; 지문으로 보완. 제품 원화 기준 안경·단발·체형 유지.",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_cat_bond_03",
+      "character": "cat",
+      "title": "회의가 즐거운 이유",
+      "sourceCastPath": "squad/work/base-remaster/cast/cat.md",
+      "sourceCastBlobSha": "eeafd29922254fb4e744db204f38e7796ac28d1c",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "dawn1_3"
+      ],
+      "approvedCue": "CG 후보: 회의 후 수정 흔적이 가득한 종이를 내려다보며 감정을 누르는 쪽지, 혹은 마지막에 밝게 웃는 표정. 한 장의 주된 감정은 현재의 행복; 고백은 지문·표정으로 보완.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_cat_bond_04",
+      "character": "cat",
+      "title": "계획에 없던 소풍",
+      "sourceCastPath": "squad/work/base-remaster/cast/cat.md",
+      "sourceCastBlobSha": "eeafd29922254fb4e744db204f38e7796ac28d1c",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "dawn1_3"
+      ],
+      "approvedCue": "CG 후보: 꽃밭의 안전한 공터, 보라색 포인트의 사복, 안경·제품 체형 유지. 계획서로 접은 종이비행기를 날리며 환하게 웃는 쪽지 한 장. 정식 사복 디자인 및 새 공간 구현은 아트/UX 승인 후보.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_cat_bond_05",
+      "character": "cat",
+      "title": "공동 기획자",
+      "sourceCastPath": "squad/work/base-remaster/cast/cat.md",
+      "sourceCastBlobSha": "eeafd29922254fb4e744db204f38e7796ac28d1c",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "dawn1_3"
+      ],
+      "approvedCue": "CG 1장 우선: 축제 조명 아래 두꺼워진 수첩을 품에 안고 지휘관을 향해 환하게 웃는 쪽지. 공동 인사·박수·손잡기는 지문으로 보완하거나 후보 구도로 검토. 지휘관 외형 확정·실명·새 발화 금지.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_sprite_bond_01",
+      "character": "sprite",
+      "title": "세상에서 제일 큰 개구리",
+      "sourceCastPath": "squad/work/base-remaster/cast/sprite.md",
+      "sourceCastBlobSha": "d6ee29e5f1d8cc9507f222725874a9887911f433",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_sprite_bond_02",
+      "character": "sprite",
+      "title": "비 오는 날의 탐험",
+      "sourceCastPath": "squad/work/base-remaster/cast/sprite.md",
+      "sourceCastBlobSha": "d6ee29e5f1d8cc9507f222725874a9887911f433",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_sprite_bond_03",
+      "character": "sprite",
+      "title": "주인 있는 보물",
+      "sourceCastPath": "squad/work/base-remaster/cast/sprite.md",
+      "sourceCastBlobSha": "d6ee29e5f1d8cc9507f222725874a9887911f433",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_sprite_bond_04",
+      "character": "sprite",
+      "title": "가족의 이름",
+      "sourceCastPath": "squad/work/base-remaster/cast/sprite.md",
+      "sourceCastBlobSha": "d6ee29e5f1d8cc9507f222725874a9887911f433",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [
+        "dawn1_4"
+      ],
+      "approvedCue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_sprite_bond_05",
+      "character": "sprite",
+      "title": "우리 집에 가자",
+      "sourceCastPath": "squad/work/base-remaster/cast/sprite.md",
+      "sourceCastBlobSha": "d6ee29e5f1d8cc9507f222725874a9887911f433",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_newt_bond_01",
+      "character": "newt",
+      "title": "드디어 알아주는 사람이!",
+      "sourceCastPath": "squad/work/base-remaster/cast/newt.md",
+      "sourceCastBlobSha": "0e3287bb1cc1b063a92003126c297dd59dacf679",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_newt_bond_02",
+      "character": "newt",
+      "title": "반장 전용 술상",
+      "sourceCastPath": "squad/work/base-remaster/cast/newt.md",
+      "sourceCastBlobSha": "0e3287bb1cc1b063a92003126c297dd59dacf679",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_newt_bond_03",
+      "character": "newt",
+      "title": "아줌마를 놀리면 안 돼",
+      "sourceCastPath": "squad/work/base-remaster/cast/newt.md",
+      "sourceCastBlobSha": "0e3287bb1cc1b063a92003126c297dd59dacf679",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_newt_bond_04",
+      "character": "newt",
+      "title": "오늘은 쉬어도 되겠군",
+      "sourceCastPath": "squad/work/base-remaster/cast/newt.md",
+      "sourceCastBlobSha": "0e3287bb1cc1b063a92003126c297dd59dacf679",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [
+        "dawn1_5"
+      ],
+      "approvedCue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_newt_bond_05",
+      "character": "newt",
+      "title": "이런 아줌마가 뭐가 좋다고",
+      "sourceCastPath": "squad/work/base-remaster/cast/newt.md",
+      "sourceCastBlobSha": "0e3287bb1cc1b063a92003126c297dd59dacf679",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_puppy_bond_01",
+      "character": "puppy",
+      "title": "구조비 청구서",
+      "sourceCastPath": "squad/work/base-remaster/cast/puppy.md",
+      "sourceCastBlobSha": "4b94a3ea6e3e182c6afe544c47fd7b250e6cb620",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_puppy_bond_02",
+      "character": "puppy",
+      "title": "짤랑의 보물 상자",
+      "sourceCastPath": "squad/work/base-remaster/cast/puppy.md",
+      "sourceCastBlobSha": "4b94a3ea6e3e182c6afe544c47fd7b250e6cb620",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_puppy_bond_03",
+      "character": "puppy",
+      "title": "단골 관리",
+      "sourceCastPath": "squad/work/base-remaster/cast/puppy.md",
+      "sourceCastBlobSha": "4b94a3ea6e3e182c6afe544c47fd7b250e6cb620",
+      "status": "REUSE",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD",
+      "reusePlan": {
+        "type": "existing_product_portrait_plus_narration",
+        "portraitSheet": "squad/assets/town/portraits.webp",
+        "implemented": false
+      },
+      "userAdoption": "manuscript cue approved; product use pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_puppy_bond_04",
+      "character": "puppy",
+      "title": "환불할 수 없는 표",
+      "sourceCastPath": "squad/work/base-remaster/cast/puppy.md",
+      "sourceCastBlobSha": "4b94a3ea6e3e182c6afe544c47fd7b250e6cb620",
+      "status": "ALTERNATIVE",
+      "assetPaths": [
+        "squad/art-concepts/br-character/puppy-base-v02.webp"
+      ],
+      "requiredSeen": [
+        "ending1"
+      ],
+      "approvedCue": "입장권·드문 무표정에서 따뜻한 미소로; 불길한 예고 금지. 초상/지문 우선",
+      "reusePlan": null,
+      "userAdoption": "pending",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_puppy_bond_05",
+      "character": "puppy",
+      "title": "새로운 취미",
+      "sourceCastPath": "squad/work/base-remaster/cast/puppy.md",
+      "sourceCastBlobSha": "4b94a3ea6e3e182c6afe544c47fd7b250e6cb620",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "ending1"
+      ],
+      "approvedCue": "빈 금고→커튼→사진 벽·일기·유리 상자→카메라; 처음부터 끝까지 밝은 표정/평소 음악. 지문에 반전 필수, 신규 아트 HOLD",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_eutteum_bond_01",
+      "character": "eutteum",
+      "title": "과학의 적",
+      "sourceCastPath": "squad/work/base-remaster/cast/eutteum.md",
+      "sourceCastBlobSha": "276e42319f1f9147156503d1c28d3f8548b627e3",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [],
+      "approvedCue": "CG 후보 P1: 거대 기계/으깬 계란/온전한 계란. 표정은 진지한 불만, 안전한 생활 발명",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_eutteum_bond_02",
+      "character": "eutteum",
+      "title": "귀무가설",
+      "sourceCastPath": "squad/work/base-remaster/cast/eutteum.md",
+      "sourceCastBlobSha": "276e42319f1f9147156503d1c28d3f8548b627e3",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "br_eutteum_bond_01"
+      ],
+      "approvedCue": "CG 후보 P1: 해 질 녘 퍼즐이 쌓인 탁자, 입가에 즐거운 미소. 실제 퍼즐 기능 불필요",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_eutteum_bond_03",
+      "character": "eutteum",
+      "title": "유일한 예외",
+      "sourceCastPath": "squad/work/base-remaster/cast/eutteum.md",
+      "sourceCastBlobSha": "276e42319f1f9147156503d1c28d3f8548b627e3",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "br_eutteum_bond_02"
+      ],
+      "approvedCue": "CG 후보 P1: 서로 다른 두 필체의 연구 수첩. 이름/사진/친구 외형 금지",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_eutteum_bond_04",
+      "character": "eutteum",
+      "title": "인류 최대의 손실",
+      "sourceCastPath": "squad/work/base-remaster/cast/eutteum.md",
+      "sourceCastBlobSha": "276e42319f1f9147156503d1c28d3f8548b627e3",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "br_eutteum_bond_03"
+      ],
+      "approvedCue": "CG P1: 연구 수첩과 미완 계획서. 무표정·굳은 손, 눈물/위로 강요 없음",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_eutteum_bond_05",
+      "character": "eutteum",
+      "title": "PROJECT SALUS",
+      "sourceCastPath": "squad/work/base-remaster/cast/eutteum.md",
+      "sourceCastBlobSha": "276e42319f1f9147156503d1c28d3f8548b627e3",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "br_eutteum_bond_04"
+      ],
+      "approvedCue": "A1 핵심 CG P0: 계획서가 중심, 으뜸의 손과 오만한 미소, 지휘관 비식별 POV. 글자는 UI 별도. REVISION I의 내용/책임자 추정 금지",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_click_bond_01",
+      "character": "click",
+      "title": "우리 좀 귀엽지 않아?",
+      "sourceCastPath": "squad/work/base-remaster/cast/click.md",
+      "sourceCastBlobSha": "11aaffef0bf5abff27d8ebba400c346ee275a9b4",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "deulkkak"
+      ],
+      "approvedCue": "A1 인연01 핵심 CG: 밝은 표정과 손등 갸루피스, 머리핀, 어깨 가까이의 1인칭 구도. 카메라 손/프레임 선택. 지휘관 외형 없음.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_click_bond_02",
+      "character": "click",
+      "title": "추구미가 너무 많아",
+      "sourceCastPath": "squad/work/base-remaster/cast/click.md",
+      "sourceCastBlobSha": "11aaffef0bf5abff27d8ebba400c346ee275a9b4",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "deulkkak"
+      ],
+      "approvedCue": "A1 인연02: 무릎 또는 탁자 위 낡은 패션 잡지, 여러 색 천/장신구, 가까이 몸을 기울인 웃음. 실존 브랜드·글자 불필요.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_click_bond_03",
+      "character": "click",
+      "title": "오히려 좋아",
+      "sourceCastPath": "squad/work/base-remaster/cast/click.md",
+      "sourceCastBlobSha": "11aaffef0bf5abff27d8ebba400c346ee275a9b4",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "deulkkak"
+      ],
+      "approvedCue": "A1 인연03: 처마 바깥 빗줄기, 젖은 앞머리/물기, 빵과 예쁜 천, 솔직하게 웃는 딸깍. 실제 비 렌더러 불필요.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_click_bond_04",
+      "character": "click",
+      "title": "너니까 괜찮아",
+      "sourceCastPath": "squad/work/base-remaster/cast/click.md",
+      "sourceCastBlobSha": "11aaffef0bf5abff27d8ebba400c346ee275a9b4",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "deulkkak"
+      ],
+      "approvedCue": "A1 인연04 P0: 실제 같은 얼굴/은회색 짧은 머리, 진한 아이라인·립·인조 속눈썹 없는 생얼, 조금 흐트러진 헤어, 넉넉한 생활복, 얼굴을 가렸다가 부끄럽게 웃음. 연령/외형을 어린 인물처럼 변경 금지. 개인 감상용 CG, 지휘관 POV.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    },
+    {
+      "sceneID": "br_click_bond_05",
+      "character": "click",
+      "title": "오늘은 데이트",
+      "sourceCastPath": "squad/work/base-remaster/cast/click.md",
+      "sourceCastBlobSha": "11aaffef0bf5abff27d8ebba400c346ee275a9b4",
+      "status": "MISSING",
+      "assetPaths": [],
+      "requiredSeen": [
+        "deulkkak"
+      ],
+      "approvedCue": "A1 인연05 최우선 핵심 CG: 해 질 녘의 따뜻한 역광, 성인 딸깍이 단정히 꾸민 데이트복(기존 단발/색/헤드폰은 소지 또는 목에 걸침), 뺨에 옅은 홍조, 가볍게 풀린 입꼬리와 직접 시선. 1인칭 근접 구도; 지휘관 얼굴/신체 식별 금지. 과장된 윙크·갸루피스보다 손을 내린 순간, 눈빛·거리·미소가 핵심. 셔터 전/후 2표정 파생 우선 후보. 키스·노골적 성적 묘사·고백·연인 확정 없음.",
+      "reusePlan": null,
+      "userAdoption": "not_applicable",
+      "productApplied": false
+    }
+  ],
+  "verification": {
+    "imageRecordCount": 93,
+    "note": "70 image files were locally decoded: 69 WebP and one PNG. Their dimensions, SHA-256 and Git blob SHA were compared. The remaining records retain source-manifest/Drive metadata; per-file verification method distinguishes inherited metadata from locally decoded bytes. No runtime product UI was changed or tested.",
+    "mobile": "Penguin #212 mobile-review.webp is a static 360px mockup with bottom 30% dialogue overlay; faces/actions remain visible in the reviewed arrangement. Avoid vertical center-cover cropping of the landscape CGs. Actual runtime layout is HOLD.",
+    "duplicatePolicy": "Each image path occurs once in assets. Shared reference sheets are cataloged once and are not counted as character CGs.",
+    "collisionResolution": "Bori #194/#198 share README.md and manifest.json paths. Their source docs are not both imported; one new canonical character page is generated and image binaries are retained once.",
+    "fileMovement": "Existing #189/#212 assets stay at their merged paths; the manifest connects them to canonical scene decisions instead of moving binaries.",
+    "latestBaseline": "main advanced through narrative PRs #215 and #216 while this integration was being prepared. Current Bori/Fox cast sources, source index and content directors were refreshed from main; no additional art PR appeared in the latest PR list.",
+    "locallyDecodedWebpFiles": 69,
+    "locallyDecodedPngFiles": 1,
+    "driveHolds": [
+      "squad/art-concepts/br-character/representative-fox-bori-nabi-v01.png"
+    ],
+    "driveNotApplicable": [
+      "squad/art-concepts/br-character/penguin/mobile-review.webp"
+    ]
+  },
+  "sourceDocuments": [
+    {
+      "path": "AGENTS.md",
+      "blobSha": "b2fa8a1cc680d149cc541ab196042b9dc7d0fbab"
+    },
+    {
+      "path": "squad/PLAN.md",
+      "blobSha": "8e5e40e8a84bdf8ebf881eee5b5bafa1a4010d05"
+    },
+    {
+      "path": "squad/work/base-remaster/BR4-REWORK-INTEGRATION.md",
+      "blobSha": "d5cef0afa4a024738977be140cc4c80e70ab29b4"
+    },
+    {
+      "path": "squad/work/base-remaster/BR4-CONTENT-SOURCE-OF-TRUTH.md",
+      "blobSha": "e2ae3df4f854cf98c352eb3d7ee9b43c693498a2"
+    },
+    {
+      "path": "squad/work/base-remaster/BR4-CONTENT-DIRECTORS.md",
+      "blobSha": "4ecdf7a4f622e3b7950ffa3f4e7fd3e2cd830595"
+    },
+    {
+      "path": "squad/work/base-remaster/BR4-ART-DIRECTOR-HANDOFF.md",
+      "blobSha": "5791c73e2ae708f1e85f572edd91c84eaf479993"
+    },
+    {
+      "path": "squad/work/base-remaster/ART-PIPELINE.md",
+      "blobSha": "88a7cc84dbe36731b475d41fab2d281e28757fc8"
+    },
+    {
+      "path": "squad/work/base-remaster/CANON.md",
+      "blobSha": "36810895c92179b3eb0e0e806a811761a2ce81be"
+    },
+    {
+      "path": "squad/work/base-remaster/BR4-REWORK-SOURCE-INDEX.json",
+      "blobSha": "edc44d8563c5097d9dd2e471d9b53ef2ceb26717"
+    },
+    {
+      "path": "squad/art-concepts/br-character/ART-DIRECTOR-BOARD.md",
+      "blobSha": "2e073e7eebe104576a5841238ff2ce558d6530d9"
+    },
+    {
+      "path": "squad/art-concepts/br-character/moru-sol/ART-PRODUCTION-NOTES.md",
+      "blobSha": "bb3c51eb80e56dbd460f55ac3686244d1bec1463"
+    },
+    {
+      "path": "squad/work/base-remaster/cast/mungchi.md",
+      "blobSha": "c185b1cc88652c9f6dbf76bd41361e5e665d1e0e"
+    },
+    {
+      "path": "squad/work/base-remaster/cast/fox.md",
+      "blobSha": "c5220fc3fc537fa33eeb1459f76df28b6cd7372f"
+    },
+    {
+      "path": "squad/work/base-remaster/cast/bori.md",
+      "blobSha": "e360d885355887cdb2a1e459606cd5ffd635329c"
+    },
+    {
+      "path": "squad/work/base-remaster/cast/penguin.md",
+      "blobSha": "078e8ebd8d791fd14337f7ede17c0695c8bcc995"
+    },
+    {
+      "path": "squad/work/base-remaster/cast/nabi.md",
+      "blobSha": "6e0a9e1efd87e4d885fc0877ee6d5fc63ed41ba8"
+    },
+    {
+      "path": "squad/work/base-remaster/cast/cat.md",
+      "blobSha": "eeafd29922254fb4e744db204f38e7796ac28d1c"
+    },
+    {
+      "path": "squad/work/base-remaster/cast/sprite.md",
+      "blobSha": "d6ee29e5f1d8cc9507f222725874a9887911f433"
+    },
+    {
+      "path": "squad/work/base-remaster/cast/newt.md",
+      "blobSha": "0e3287bb1cc1b063a92003126c297dd59dacf679"
+    },
+    {
+      "path": "squad/work/base-remaster/cast/puppy.md",
+      "blobSha": "4b94a3ea6e3e182c6afe544c47fd7b250e6cb620"
+    },
+    {
+      "path": "squad/work/base-remaster/cast/eutteum.md",
+      "blobSha": "276e42319f1f9147156503d1c28d3f8548b627e3"
+    },
+    {
+      "path": "squad/work/base-remaster/cast/click.md",
+      "blobSha": "11aaffef0bf5abff27d8ebba400c346ee275a9b4"
+    }
+  ]
+}
