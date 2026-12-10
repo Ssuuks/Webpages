@@ -32,6 +32,29 @@ node squad/work/base-remaster/build-design-input.mjs DIP-04 --source --max-sourc
 
 기본 출력은 최신 요구사항/자산 행·현재 계약 경로·관찰 사실·후보/금지·대안/추천·미결·인수 테스트·정확한 소스 locator. --source는 실제 해당 소스 구간만 붙이며 24,000자 기본 상한(최대 80,000자, 토큰 수 아님). 생략 구간은 경로와 anchor를 남긴다. 고정된 기존 코드 SHA를 Git에서 읽으므로 잘못된 과거/현재 섞임을 피한다. 현재 원고는 checkout에서 anchor/해시를 확인하며 이동 시 오류로 명시한다. 계약 #235 미머지라면 missing 표시; 사용자 승인 또는 정확한 선행 head 없이 사용 금지. Git shallow clone은 pin을 가져온 뒤 실행(자동 network 사용 없음).
 
+## 2.1 기존 코드/데이터·아트 접근 제한
+
+기존 안내는 함수 위치/설계 근거를 제공하는 탐색 지도이지 전수 의존 그래프나 런타임 데이터 덤프가 아니다. 필요한 추가 심볼 및 표의 행만 다음 도구로 조회한다. 현행 SSOT는 current checkout, 구 코드/보정표/실측은 legacyPin 고정. 표에서 발견한 수치를 신규 승인으로 승격하지 않는다.
+
+```sh
+node squad/work/base-remaster/inspect-design-data.mjs --list
+node squad/work/base-remaster/inspect-design-data.mjs symbol squad/assets/core.js bossUpdate
+node squad/work/base-remaster/inspect-design-data.mjs campaign-cal --at /levels/1
+node squad/work/base-remaster/inspect-design-data.mjs cycle-cal --at /cycles/2/levels/1
+node squad/work/base-remaster/inspect-design-data.mjs raid-d8 --at /1:1
+node squad/work/base-remaster/inspect-design-data.mjs dr3-config --at /price --keys
+node squad/work/base-remaster/inspect-design-data.mjs scene-index --match id=join_mungchi
+node squad/work/base-remaster/inspect-design-data.mjs character-art --match character=penguin --limit 5
+node squad/work/base-remaster/inspect-design-data.mjs art-scenes --match sceneID=br_mungchi_bond_01
+node squad/work/base-remaster/inspect-design-data.mjs remaster-batch --batch B02 --keys
+```
+
+- 데이터셋 ID별 owner/구 데이터/경로/주의를 출력. --keys는 객체 key/배열 크기와 대표 record key만, --at은 JSON pointer(/ 시작, / 단독은 root), --match는 직접 필드의 정확한 문자열/배열 원소 일치. 기본 5행, 최대 20행; 긴 문자열/배열·깊이·전체 출력은 제한, 잘린 결과를 전수 확인으로 간주하지 않는다. 코드 symbol은 고정 SHA의 선언 위치만 반환한다(완전한 AST/의존성 그래프 아님).
+- 기존 cal/cyc/raid 생성표는 숫자와 JSON 객체만 들어있는 생성 산출물로 파싱하며 legacy JS를 실행/import하지 않는다. 형식이 달라지면 fail closed. 거대한 bench JSON도 필요한 key만 조회한다.
+- **개발/설계 모델의 이미지 직접 열람 금지:** manifest에서 assetID/sceneID, 경로, 크기, frame/grid/pose/anchor, 검수·채택·공개·대체를 필요한 행만 읽는다. PNG/WebP/JPEG/ZIP/Drive 원본 및 갤러리, JS에 내장된 RLE/픽셀/팔레트 대량 배열을 컨텍스트에 첨부하지 않는다. 필요한 파일은 도구로 복사·해시·존재/차원 검사하고 요약 결과만 읽는다.
+- 통합 BR-A1 manifest 우선. 하위 후보/제작 기록, remaster 원본 인벤토리 및 배치 manifest는 필요할 때만 조회한다. RECOMMENDED/REUSE/DONE/파일 존재/머지와 사용자 채택·실제 제품 적용은 별개. 현재 채택 미결 또는 metadata 결손은 아트 총괄에게 요청하고 HOLD/승인 대체로 처리한다. 새 runtime asset registry는 채택된 행만 compiler가 생성하며 이 도구가 채택을 판정하지 않는다.
+- 아트 제작 전담의 직접 시각 작업, 지정된 독립 화면/구체 결함 검증의 제한된 캡처는 예외. 기존 필수 실물 검수 게이트는 낮추지 않는다. 전체 이미지 열람은 하지 않는다. 추가 필드가 필요하면 해당 manifest의 정확한 key만 조회하며 후보 이미지에서 의미를 추측하지 않는다.
+
 ## 3. 최고 모델 설계 계약
 
 1. 해당 DIP만 읽고 최신 owner/승인 및 불확실한 소스 범위를 확인한다. 기존 전체 repo 스캔은 근거 누락·충돌이 있을 때만.

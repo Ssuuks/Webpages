@@ -130,6 +130,11 @@
           "path": "squad/work/base-remaster/BR4-REWORK-SOURCE-INDEX.json",
           "why": "생성 인덱스. 전체 덤프 금지; 해당 ID만 읽기."
         }
+      ],
+      "dataSources": [
+        "scene-index",
+        "character-art",
+        "art-scenes"
       ]
     },
     {
@@ -279,6 +284,11 @@
           "anchor": "k.startsWith('squad-')",
           "why": "신규 DB와 별개로 CacheStorage prefix 격리."
         }
+      ],
+      "dataSources": [
+        "campaign-cal",
+        "raid-d8",
+        "dr3-config"
       ]
     },
     {
@@ -423,6 +433,10 @@
           "length": 5,
           "why": "현재 선택/공동/인연 배치 계약."
         }
+      ],
+      "dataSources": [
+        "scene-index",
+        "art-scenes"
       ]
     },
     {
@@ -622,6 +636,12 @@
           "path": "squad/assets/core.js",
           "why": "full file을 읽지 말고 필요 함수의 추가 의존만 조사. 3161 newGame, 4201 enterArena, 5468 slamHits, 6645 steer, 6883 botInput, 7200 humanBot."
         }
+      ],
+      "dataSources": [
+        "campaign-cal",
+        "cycle-cal",
+        "bench-sim11",
+        "curve-sim11"
       ]
     },
     {
@@ -764,6 +784,10 @@
           "path": "squad/work/base-remaster/DLC-ROADMAP.md",
           "why": "DLC 제외 경계 확인."
         }
+      ],
+      "dataSources": [
+        "cycle-cal",
+        "curve-sim11"
       ]
     },
     {
@@ -944,6 +968,12 @@
           "path": "squad/tests/dr-mobile.mjs",
           "why": "시설8×3 실제 화면/자연 파손/복구/정산 경쟁."
         }
+      ],
+      "dataSources": [
+        "raid-cal",
+        "raid-d8",
+        "dr3-config",
+        "raid-report"
       ]
     },
     {
@@ -1079,6 +1109,10 @@
           "path": "squad/work/base-remaster/ART-PIPELINE.md",
           "why": "채택·누락 대체·장면 매핑 승인 원본."
         }
+      ],
+      "dataSources": [
+        "art-characters",
+        "character-art"
       ]
     },
     {
@@ -1269,6 +1303,11 @@
           "path": "squad/assets/deco.js",
           "why": "상점/장식 거래와 배치 정책 확인."
         }
+      ],
+      "dataSources": [
+        "campaign-cal",
+        "dr3-config",
+        "bench-sim11"
       ]
     },
     {
@@ -1313,7 +1352,8 @@
         "render.js의 createRenderer/formationPlan/slotPos는 시각 자산과 old sim/roster에 결합. 새 immutable projection을 사용하고 렌더는 게임 RNG/상태를 변경하지 않는다.",
         "기존 195×422 논리 화면/픽셀 에셋·LOD·아틀라스는 성능 비교 시작점. 390×844/실기기 화면에서 터치·resize·배경전환·실제 프레임 검증.",
         "audio.js unlock/sfx, music.js SONGS/createMusic은 독립 가치 높음. 사용자 제스처 unlock/무음, 배경 suspend, cue dedupe. 새 게임 tick에 오디오 시간이 개입하면 안 된다.",
-        "manifest에는 RECOMMENDED/REFERENCE/ALTERNATIVE/BACKUP/SUPERSEDED 등 상태가 혼재. 실물 파일·채택·공개 검수 없이 candidate를 런타임에 넣지 않는다. V0 SW 등록 없음; old SW가 squad- 접두사를 삭제한다."
+        "manifest에는 RECOMMENDED/REFERENCE/ALTERNATIVE/BACKUP/SUPERSEDED 등 상태가 혼재. 실물 파일·채택·공개 검수 없이 candidate를 런타임에 넣지 않는다. V0 SW 등록 없음; old SW가 squad- 접두사를 삭제한다.",
+        "개발·설계 모델은 이미지 원본/갤러리/inline raster·base64를 직접 읽지 않고 통합 manifest의 관련 행만 사용. 메타데이터 부족·사용자 채택 미확정이면 아트 총괄에 요청하여 HOLD 또는 승인 대체. 직접 시각 검증은 아트 전담 및 지정된 실제 화면 검증만."
       ],
       "reuse": [
         "투영/formation/LOD 및 atlas/raster sprites",
@@ -1324,7 +1364,9 @@
         "old render 전체를 new engine에 import",
         "렌더 frame이 sim tick·RNG를 소비",
         "후보 아트 무단 채택",
-        "기존 SW/cache 이름 공유"
+        "기존 SW/cache 이름 공유",
+        "원본 PNG/WebP/Drive·갤러리·RLE 픽셀 데이터의 모델 컨텍스트 직접 첨부",
+        "manifest 후보/제작 완료를 사용자 채택으로 간주"
       ],
       "decisions": [
         {
@@ -1358,7 +1400,8 @@
       "handoff": [
         "V0 canvas/HUD/scene DOM의 projection contract·input mapping",
         "manifest 채택 체크와 asset cache/LOD/오디오 cue",
-        "실제 화면 캡처/성능 증거; UI가 결과/권리 생성하지 않음"
+        "실제 화면 캡처/성능 증거; UI가 결과/권리 생성하지 않음",
+        "아트 manifest의 ID/경로·크기·프레임/앵커·공개·채택·대체 metadata 공급; 기계적 파일 존재/해시 검사와 실물 검수는 구분"
       ],
       "checks": [
         "V03/V09/V10/V18~22",
@@ -1441,13 +1484,23 @@
         {
           "kind": "navigation",
           "path": "squad/assets/pix/atlas.js",
-          "why": "atlas directBossRaster/sourceRaster/combatIconRaster/createAtlas/createBiomeCache 선택 이식."
+          "why": "atlas symbol/메타데이터만. 전체 픽셀/RLE 배열 덤프 금지."
         },
         {
           "kind": "navigation",
           "path": "squad/art-concepts/br-character/manifest.json",
-          "why": "채택 상태 및 실제 파일은 아트 총괄 검수. full JSON 덤프 금지."
+          "why": "통합 manifest의 관련 행만 조회 도구로 읽기. 원본 이미지/갤러리 직접 열람 금지."
         }
+      ],
+      "dataSources": [
+        "character-art",
+        "art-scenes",
+        "art-characters",
+        "penguin-art",
+        "moru-art",
+        "remaster-files",
+        "remaster-v13",
+        "remaster-batch"
       ]
     },
     {
@@ -1592,7 +1645,263 @@
           "length": 30,
           "why": "현재 착수 범위와 V0 13작업/22검수. 실제 승인 확인."
         }
+      ],
+      "dataSources": [
+        "bench-sim11",
+        "curve-sim11",
+        "raid-d8",
+        "dr3-config",
+        "raid-report"
       ]
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "scene-index",
+      "path": "squad/work/base-remaster/BR4-REWORK-SOURCE-INDEX.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/rows",
+      "fields": [
+        "id",
+        "owner",
+        "source",
+        "sourceBlob",
+        "sourceLine",
+        "sourceEnd",
+        "placement"
+      ],
+      "note": "현재 원고 탐색용 생성 색인. placement와 owner 원본 승인 재확인; 실행 데이터 아님."
+    },
+    {
+      "id": "character-art",
+      "path": "squad/art-concepts/br-character/manifest.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/assets",
+      "fields": [
+        "path",
+        "character",
+        "mediaType",
+        "role",
+        "status",
+        "sceneIds",
+        "recommendation",
+        "byteSize",
+        "dimensions",
+        "sha256",
+        "pixelMetadataVerified",
+        "userAdoption",
+        "productApplied",
+        "review"
+      ],
+      "note": "통합 아트 카탈로그. RECOMMENDED/REUSE/REFERENCE≠채택. userAdoption 및 실제 검수 확인. 모루 art ID moru / cast fox 별칭 주의."
+    },
+    {
+      "id": "art-scenes",
+      "path": "squad/art-concepts/br-character/manifest.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/bondScenes",
+      "fields": [
+        "sceneID",
+        "character",
+        "sourceCastPath",
+        "sourceCastBlobSha",
+        "status",
+        "assetPaths",
+        "requiredSeen",
+        "approvedCue",
+        "reusePlan",
+        "userAdoption",
+        "productApplied"
+      ],
+      "note": "장면별 커버리지/대체 후보, 실제 제품 적용 아님."
+    },
+    {
+      "id": "art-characters",
+      "path": "squad/art-concepts/br-character/manifest.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/characters",
+      "fields": [
+        "id",
+        "name",
+        "castPath",
+        "castBlobSha"
+      ],
+      "note": "cast ID와 art ID 대응. 경로 기준으로 확인."
+    },
+    {
+      "id": "penguin-art",
+      "path": "squad/art-concepts/br-character/penguin/manifest.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/assets",
+      "fields": [
+        "assetID",
+        "sceneID",
+        "title",
+        "action",
+        "assetRole",
+        "visibility",
+        "requiredSeen",
+        "placement",
+        "status",
+        "productApplied",
+        "github",
+        "converted",
+        "delivery",
+        "review"
+      ],
+      "note": "상위 통합 manifest 우선. 하위 후보/제작 증거의 긴 원고 문자열·Drive 정보는 제외. 파일 위치 필드가 더 필요하면 해당 key만 조회."
+    },
+    {
+      "id": "moru-art",
+      "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/assets",
+      "fields": [
+        "asset_id",
+        "title",
+        "description",
+        "scene",
+        "source",
+        "status",
+        "product_applied",
+        "converted",
+        "github",
+        "review"
+      ],
+      "note": "하위 제작 증거, DONE은 사용자 채택과 별개."
+    },
+    {
+      "id": "remaster-files",
+      "path": "squad/art-concepts/remaster/MANIFEST.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/files",
+      "fields": [
+        "path",
+        "size_bytes",
+        "sha256",
+        "source_archive",
+        "source_member"
+      ],
+      "note": "원본 아카이브 파일 인벤토리. 제품 적용·채택 아님."
+    },
+    {
+      "id": "remaster-v13",
+      "path": "squad/art-concepts/remaster/v13/manifest.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "",
+      "fields": [
+        "id",
+        "source",
+        "source_size",
+        "grid",
+        "target_test_size",
+        "frames",
+        "expected_order",
+        "bounds",
+        "status",
+        "note"
+      ],
+      "note": "시트/프레임 메타데이터. 후보이며 game-ready 여부 별도."
+    },
+    {
+      "id": "remaster-batch",
+      "path": "squad/art-concepts/remaster/batches/{batch}/manifest.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/files",
+      "fields": [
+        "id",
+        "name",
+        "path",
+        "sha",
+        "sha256",
+        "bytes",
+        "dimensions",
+        "cell",
+        "grid",
+        "mapping",
+        "frames",
+        "boss",
+        "variant",
+        "status",
+        "runtimeAdoption"
+      ],
+      "note": "--batch A55 또는 B02 등. 상위 status/runtimeAdoption 및 실제 적용 검증 필요. 파일 스키마가 다르면 --at / --keys 또는 특정 key 사용."
+    },
+    {
+      "id": "campaign-cal",
+      "path": "squad/assets/caltable.js",
+      "mode": "legacy",
+      "kind": "table",
+      "symbol": "CAL",
+      "defaultAt": "/levels",
+      "note": "구 SIM11 레벨 보정(1회차), expect/levels. 신규 판 수·기믹은 재보정."
+    },
+    {
+      "id": "cycle-cal",
+      "path": "squad/assets/cyctable.js",
+      "mode": "legacy",
+      "kind": "table",
+      "symbol": "CYC",
+      "defaultAt": "/cycles",
+      "note": "구 회차별 보정. 신규 회차 정책 아님."
+    },
+    {
+      "id": "raid-cal",
+      "path": "squad/assets/raidtable.js",
+      "mode": "legacy",
+      "kind": "table",
+      "symbol": "RAID_TABLE",
+      "defaultAt": "/rows",
+      "note": "구 이동형 방어전 보정. D8 고정 방어와 혼동 금지."
+    },
+    {
+      "id": "raid-d8",
+      "path": "squad/tools/raidfront-verified-36.json",
+      "mode": "legacy",
+      "kind": "json",
+      "defaultAt": "",
+      "note": "D8 36셀 고정 방어 검증 배수. 키 c:k; 신규 표본 재검증 필요."
+    },
+    {
+      "id": "dr3-config",
+      "path": "squad/tools/dr3-config.json",
+      "mode": "legacy",
+      "kind": "json",
+      "defaultAt": "",
+      "note": "DR 가격/효과/실측 설정. 구 L30/45와 후보 상태를 신규 승인으로 간주 금지."
+    },
+    {
+      "id": "raid-report",
+      "path": "squad/tools/raidtable-report.json",
+      "mode": "legacy",
+      "kind": "json",
+      "defaultAt": "",
+      "note": "구 방어전 보정 실측 보고, c/k 단위. D8 결과로 간주 금지."
+    },
+    {
+      "id": "bench-sim11",
+      "path": "squad/tools/bench-sim11.json",
+      "mode": "legacy",
+      "kind": "json",
+      "defaultAt": "",
+      "note": "구 benchmark meta/expect/정책별 데이터. 실제 새 게임 PASS 아님."
+    },
+    {
+      "id": "curve-sim11",
+      "path": "squad/tools/curve-sim11.json",
+      "mode": "legacy",
+      "kind": "json",
+      "defaultAt": "",
+      "note": "구 커브 기준선, 신규 stage 길이/성장 재보정."
     }
   ]
 }

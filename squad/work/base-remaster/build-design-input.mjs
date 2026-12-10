@@ -52,6 +52,8 @@ const reqRows=new Map(rows(manifest.requirementsPath,/^\| (EV|VN|BT|DF|TW|GR|ST|
 const assetRows=new Map(rows(manifest.assetsPath,/^\| A\d\d \|/));
 function checkCoverage() {
   const ids=manifest.packs.map(p=>p.id);
+  const dataIds=new Set(manifest.dataSources.map(x=>x.id));
+  if(dataIds.size!==manifest.dataSources.length||manifest.packs.some(p=>p.dataSources.some(id=>!dataIds.has(id))))throw Error("Dataset mapping mismatch");
   if(ids.length!==10||new Set(ids).size!==ids.length)throw Error("DIP ID mismatch");
   for(const [key,source,count] of [["req",reqRows,42],["assets",assetRows,21]]) {
     const set=new Set(manifest.packs.flatMap(p=>p[key]));
@@ -78,7 +80,11 @@ function render(p,budget,include) {
     "## Asset rows (current inventory; candidate not approval)",...p.assets.map(id=>assetRows.get(id)),
     "## Current contracts (not copied)");
   for(const path of p.contracts) {safePath(path);out.push("- "+path+(existsSync(resolve(root,path))?" [present; read exact file]":" [missing/pending #"+manifest.contractPR.number+"; do not assume merged]"));}
-  out.push("## Observations at evidence pin",...p.facts.map(x=>"- "+x),
+  out.push("## Targeted data sources (metadata/records only; no image or pixel payload)",...p.dataSources.map(id=>{
+    const d=manifest.dataSources.find(x=>x.id===id);
+    if(!d)throw Error("Unknown dataset "+id);
+    return "- "+id+" ["+d.mode+"] "+d.path+" — "+d.note+"; inspect-design-data.mjs "+id+" --keys";
+  }),"## Observations at evidence pin",...p.facts.map(x=>"- "+x),
     "## Reuse candidates",...p.reuse.map(x=>"- "+x),"## Exclude",...p.reject.map(x=>"- "+x),
     "## Design decisions to evaluate (recommendations, not new approvals)");
   for(const d of p.decisions) out.push("- "+d.q,"  Options: "+d.options.join(" / "),"  Recommendation: "+d.recommendation,"  Evidence needed: "+d.needs);

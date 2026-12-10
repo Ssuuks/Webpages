@@ -24,3 +24,19 @@ jobs:
             node squad/work/base-remaster/build-design-input.mjs DIP-$i --source --max-source-chars 6000 > /tmp/DIP-$i.md
             test -s /tmp/DIP-$i.md
           done
+      - name: Targeted metadata and code locators
+        run: |
+          tool=squad/work/base-remaster/inspect-design-data.mjs
+          node "$tool" --list
+          node "$tool" symbol squad/assets/core.js bossUpdate
+          node "$tool" campaign-cal --at /levels/1
+          node "$tool" cycle-cal --at /cycles/2/levels/1
+          node "$tool" raid-cal --at /rows/1/1
+          node "$tool" raid-d8 --at /1:1
+          node "$tool" dr3-config --at /price --keys
+          node "$tool" scene-index --match id=join_mungchi
+          node "$tool" character-art --match character=penguin --limit 5
+          node "$tool" art-scenes --match sceneID=br_mungchi_bond_01
+          node "$tool" remaster-batch --batch B02 --keys
+          node "$tool" remaster-v13 --match id=soldier
+          node "$tool" bench-sim11 --at /meta --keys
