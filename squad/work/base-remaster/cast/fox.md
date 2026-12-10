@@ -929,7 +929,7 @@ canonRefs: ["RELATIONSHIPS.md fox/nabi","roster.js HEROES.fox/nabi","townworld.j
 
 ```yaml
 sceneID: "br_fox_progress_01"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L5 첫 결성 이후 안전 귀환","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T","firstOfferCandidate":"P02 L6~9","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L5 첫 결성 이후 안전 귀환","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P01 승인 배치; 제품 구현 및 정확한 런타임 조건은 후속.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"T","firstOfferCandidate":"P02 L6~9","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -942,11 +942,11 @@ location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
 purpose: "첫 수비대의 구체 결과에 반응"
 conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
-lines: [{"who":"fox","text":"북소리 나면 혼자 밖으로 나가지 마요. 필요한 거 있으면 같이 챙겨요."}]
+lines: [{"who":"narr","text":"모루가 국밥집 입구에 놓인 빈 의자를 안쪽으로 옮긴다."},{"who":"fox","text":"다음에 북소리 나면 여기로 와요. 혼자 밖에 나가지 말고."},{"who":"fox","text":"필요한 거 있으면 같이 챙겨요."}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
-estimatedReadingSeconds: 5
+estimatedReadingSeconds: 9
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
-variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
+variants: "실제 안전한 국밥집/현장 가능 시. 시설/소품 불가 시 기존 한 줄 반응으로 대체. 실제 방어 승리·목격/생존 수 단정 금지; 다음 큰 사건 이후 회상/생략."
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","story.js SCENES.raid_form","CANON.md"]
 ```
@@ -981,7 +981,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_1","CANON.md"]
 
 ```yaml
 sceneID: "br_fox_progress_03"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"H","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"C1-P02_2026-12-10_detail_review","anchor":"C1-P02 L20 dawn1_2 이후","phaseFloorCandidate":"C1-P02","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions.","C1-P02 20판 사용자 방향 인수; 실제 UI/빈도/구현 별도. 기존 대사/인연/소유 권리 보존."],"flowCandidate":"H","firstOfferCandidate":"P02 L20 이후","offerPolicy":"Optional first-offer priority only; preserve original eligibility, actual ownership, context and safety. Unread durable scenes carry forward; stale reactions use recap or omit. No forced playback or new rewards.","offerReview":"C1-P02_rebalance_candidate","sceneCraftReview":"C1-P02_context_action_consequence_user_direction"}
 owner: "fox"
 status: "proposed"
 runtimeMapping: "신규 진행별 광장/생활 반응; need 기존 seen ID 제안, 메인 SCENES 수정 없음"
@@ -992,11 +992,11 @@ requiredSeen: ["dawn1_2"]
 cycleLStars: "실제 기존 SCENES seen; 레벨 숫자만으로 우회 금지"
 location: "안전한 캠프 광장 또는 열린 기존 station"
 cast: ["fox","cmd"]
-purpose: "레이더와 기지장의 구체 결과에 반응"
+purpose: "기지 귀환자를 돌보는 현재 행동; 빙수의 생사·정체 확증 없음"
 conflictActionDecision: ["기존 사건 발생","모루의 경험에 비춰 반응","현재의 생활/동행 선택"]
-lines: [{"who":"fox","text":"기계는 멈췄는데 자리는 못 떠났네요. 오늘은 돌아온 사람들부터 챙겨요."}]
+lines: [{"who":"narr","text":"모루가 국밥을 그릇에 담아 돌아온 사람들에게 내놓는다."},{"who":"fox","text":"오늘은 돌아온 사람들부터 챙겨요."},{"who":"fox","text":"추운 데서 고생했잖아요. 식기 전에 먹어요."}]
 cue: "표정 및 지문; 실제 자원/능력치 변경 없음"
-estimatedReadingSeconds: 5
+estimatedReadingSeconds: 9
 skipReplay: "선택 열람·스킵 허용; 재생 읽기 전용, 인연·보상·저장 변경 없음"
 variants: "해당 사건 직후 후보; 다음 큰 사건/ending2 이후에는 현재형 반복 금지, 생략 또는 과거 재생. 인물의 현장 목격·정확한 생존 수·추가 진실 단정 금지. BR4 최신 사건 선택 계약 필요."
 crossReview: ["총괄 (요청)"]
