@@ -7,7 +7,7 @@
   "contractPR": {
     "number": 235,
     "head": "bab5e05048d6e43ba37f7487f61e0804531d4f27",
-    "note": "작성 시 OPEN. current checkout에 병합/승인된 파일이 있을 때만 읽는다. 미머지 계약은 확정 코드로 취급 금지."
+    "note": "PR #235 merged at preparation baseline c928b3b8; current checkout still verifies file existence. Contract PASS is not V0 PASS."
   },
   "scope": "설계 입력 준비; 기술 확정/기능 구현/출시 승인 아님. legacyPin은 비교 자료, 최신 owner 원본이 승인 사실 소유. 관찰·추천·미결 분리.",
   "packs": [
@@ -135,6 +135,24 @@
         "scene-index",
         "character-art",
         "art-scenes"
+      ],
+      "codeProbes": [
+        {
+          "argv": [
+            "deps",
+            "squad/assets/storyview.js",
+            "createStoryView"
+          ],
+          "why": "구 장면 UI와 storage/chronicle 결합"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/story.mjs",
+            "데이터: 장면 id"
+          ],
+          "why": "ID/화자 검증"
+        }
       ]
     },
     {
@@ -289,6 +307,48 @@
         "campaign-cal",
         "raid-d8",
         "dr3-config"
+      ],
+      "codeProbes": [
+        {
+          "argv": [
+            "deps",
+            "squad/assets/core.js",
+            "coinsFor"
+          ],
+          "why": "승패 보상 상수"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/core.js",
+            "starsFor"
+          ],
+          "why": "별 계산 의존성"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/main.js",
+            "saveRunNow"
+          ],
+          "why": "run 저장 경계"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/economy.mjs",
+            "stale tabs"
+          ],
+          "why": "경합 검증"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/recovery.mjs",
+            "cashless"
+          ],
+          "why": "실패 무변경"
+        }
       ]
     },
     {
@@ -437,6 +497,32 @@
       "dataSources": [
         "scene-index",
         "art-scenes"
+      ],
+      "codeProbes": [
+        {
+          "argv": [
+            "deps",
+            "squad/assets/bond.js",
+            "answerCamp"
+          ],
+          "why": "모닥불 응답"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/br.js",
+            "storyGuard"
+          ],
+          "why": "공개/현장 조건"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/bond.mjs",
+            "모닥불 점수"
+          ],
+          "why": "응답 순서"
+        }
       ]
     },
     {
@@ -642,6 +728,91 @@
         "cycle-cal",
         "bench-sim11",
         "curve-sim11"
+      ],
+      "codeProbes": [
+        {
+          "argv": [
+            "deps",
+            "squad/assets/core.js",
+            "step"
+          ],
+          "why": "틱 순서·공유 참조"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/core.js",
+            "fire"
+          ],
+          "why": "발사·화력"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/core.js",
+            "rowsUpdate"
+          ],
+          "why": "게이트"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/core.js",
+            "bossUpdate"
+          ],
+          "why": "보스 상태"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/core.js",
+            "castHero"
+          ],
+          "why": "뭉치 스킬"
+        },
+        {
+          "argv": [
+            "data",
+            "squad/assets/roster.js",
+            "HEROES",
+            "/mungchi/num"
+          ],
+          "why": "구 뭉치 수치"
+        },
+        {
+          "argv": [
+            "data",
+            "squad/assets/roster.js",
+            "HEROES",
+            "/mungchi/skill/cd"
+          ],
+          "why": "구 쿨다운"
+        },
+        {
+          "argv": [
+            "data",
+            "squad/assets/roster.js",
+            "GUNS",
+            "/rifle"
+          ],
+          "why": "소총 후보"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/run.mjs",
+            "게이트 계산"
+          ],
+          "why": "산식"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/run.mjs",
+            "결정성: 같은 입력"
+          ],
+          "why": "결정론"
+        }
       ]
     },
     {
@@ -788,6 +959,40 @@
       "dataSources": [
         "cycle-cal",
         "curve-sim11"
+      ],
+      "codeProbes": [
+        {
+          "argv": [
+            "deps",
+            "squad/assets/core.js",
+            "buildSegment"
+          ],
+          "why": "구간 생성"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/core.js",
+            "pickCardB"
+          ],
+          "why": "카드"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/core.js",
+            "nextSegment"
+          ],
+          "why": "구간 전이"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/endgame.mjs",
+            "무한모드 이어하기"
+          ],
+          "why": "복구/메모리"
+        }
       ]
     },
     {
@@ -974,6 +1179,73 @@
         "raid-d8",
         "dr3-config",
         "raid-report"
+      ],
+      "codeProbes": [
+        {
+          "argv": [
+            "deps",
+            "squad/assets/facilities.js",
+            "stepRaidFacilities"
+          ],
+          "why": "시설 효과/콜백"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/facilities.js",
+            "recordFacilityLoss"
+          ],
+          "why": "손실 ledger"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/defense.js",
+            "autoCalc"
+          ],
+          "why": "전력·확률"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/defense.js",
+            "autoDefend"
+          ],
+          "why": "자동 정산"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/guard.js",
+            "claimDirectRaidSettlement"
+          ],
+          "why": "경보/시도 경합"
+        },
+        {
+          "argv": [
+            "data",
+            "squad/assets/facilities.js",
+            "FACILITY_IDS",
+            ""
+          ],
+          "why": "시설 ID"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/raidfront.mjs",
+            "stationary squad"
+          ],
+          "why": "방어선"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/drfacilities.mjs",
+            "loss ledger"
+          ],
+          "why": "분배/중복"
+        }
       ]
     },
     {
@@ -1113,6 +1385,32 @@
       "dataSources": [
         "art-characters",
         "character-art"
+      ],
+      "codeProbes": [
+        {
+          "argv": [
+            "deps",
+            "squad/assets/townworld.js",
+            "route"
+          ],
+          "why": "경로"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/town.js",
+            "townPopInfo"
+          ],
+          "why": "주민"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/town-flow.mjs",
+            "390×844"
+          ],
+          "why": "실제 브라우저"
+        }
       ]
     },
     {
@@ -1308,6 +1606,76 @@
         "campaign-cal",
         "dr3-config",
         "bench-sim11"
+      ],
+      "codeProbes": [
+        {
+          "argv": [
+            "data",
+            "squad/assets/roster.js",
+            "UNITS",
+            "/medic/lv"
+          ],
+          "why": "의무병 수치"
+        },
+        {
+          "argv": [
+            "data",
+            "squad/assets/roster.js",
+            "AMMO",
+            "/pierce"
+          ],
+          "why": "기존 탄종 후보"
+        },
+        {
+          "argv": [
+            "data",
+            "squad/assets/roster.js",
+            "CALL",
+            ""
+          ],
+          "why": "호출 경제"
+        },
+        {
+          "argv": [
+            "data",
+            "squad/assets/roster.js",
+            "STAR_SIG",
+            ""
+          ],
+          "why": "성급 비용"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/mates.js",
+            "callOnce"
+          ],
+          "why": "확률/경제"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/lab.js",
+            "choose"
+          ],
+          "why": "연구"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/send.js",
+            "dispatch"
+          ],
+          "why": "파견"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/mates.mjs",
+            "한 덱에 같은 동료"
+          ],
+          "why": "편성"
+        }
       ]
     },
     {
@@ -1501,6 +1869,55 @@
         "remaster-files",
         "remaster-v13",
         "remaster-batch"
+      ],
+      "codeProbes": [
+        {
+          "argv": [
+            "deps",
+            "squad/assets/render.js",
+            "formationPlan"
+          ],
+          "why": "배치 수식"
+        },
+        {
+          "argv": [
+            "modules",
+            "squad/assets/render.js"
+          ],
+          "why": "렌더 import 경계만"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/audio.js",
+            "unlock"
+          ],
+          "why": "음향 unlock"
+        },
+        {
+          "argv": [
+            "deps",
+            "squad/assets/music.js",
+            "createMusic"
+          ],
+          "why": "음악 실행"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/sound.mjs",
+            "가락 읽기"
+          ],
+          "why": "파서"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/bosses.mjs",
+            "보스 몸통"
+          ],
+          "why": "충돌 앵커"
+        }
       ]
     },
     {
@@ -1652,6 +2069,32 @@
         "raid-d8",
         "dr3-config",
         "raid-report"
+      ],
+      "codeProbes": [
+        {
+          "argv": [
+            "tests",
+            "squad/tests/town-flow.mjs",
+            "BR5/6 real L2 same saved run"
+          ],
+          "why": "실제 복구/receipt"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/raidfront.mjs",
+            "400 independent seeds"
+          ],
+          "why": "실측 분할"
+        },
+        {
+          "argv": [
+            "tests",
+            "squad/tests/recovery.mjs",
+            "same-save auto win/loss"
+          ],
+          "why": "회복·경제"
+        }
       ]
     }
   ],
