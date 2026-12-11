@@ -78,6 +78,7 @@ SceneView.frame(PresentationFrame) 표시 규칙:
 
 | 계약 종류 | 슬롯(assetKey) | 비고 |
 |---|---|---|
+| empty | 슬롯 없음(그리지 않음) | 표의 명시 행 |
 | gate add (value ≥ 0 / < 0) | `battle.gate.add.positive` / `battle.gate.add.negative` | V0 |
 | gate mul | `battle.gate.mul` | V0 |
 | gate div | demand 없음 | V2 요청 |
