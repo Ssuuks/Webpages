@@ -1,6 +1,6 @@
 // V0-06 (C05) Runner session — DIP-04 §4 tick order, §5 boss, §8 result/projection, BT02-a/b, BT03-a,
 // BT04-a, BT06-a, V06 (skill has a real effect). Synthetic encounter fixtures only (tests/fixtures/runner-fixture.mjs);
-// real V0 stage data and the legacy evidence table are HOLD (PR #261).
+// real V0 stage data is HOLD (PR #261); legacy evidence cases are in battle-legacy.test.mjs.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { runnerFactory, UnsupportedBattleError } from "../src/battle/runner/session.ts";
@@ -37,6 +37,30 @@ test("V0-06 PR #261 P1-4 (사용자 확인 2026-12-11): a boss that stands still
   assert.throws(() => runnerFactory.restore({ ...cp, config: { ...cp.config, loadout: gun(18) } }, still), /config/);
   // the walking boss (legacy bossUpdate L5766~5797) comes into range by itself: a short gun is accepted
   assert.doesNotThrow(() => runnerFactory.create(F.config({ loadout: gun(5) }), F.runnerCatalog()));
+});
+
+test("V0-06 PR #261/#268 ⑦ P1-5 (DIP-04 §5 회피 가능성): a course whose boss attack leaves no exit at the troopCap squad is refused", () => {
+  // edge 4.4 → road 8.8 m. troopCap 999 → R = RADIUS_CAP 2.4, hitHalf 2.28. The ⑦ example: barrage radius 3 → 2·(3 + 2.28) = 10.56 m.
+  const withPat = (p) => F.runnerCatalog({ bossDef: F.boss({ phases: [{ belowHpFrac: 1, patterns: [p] }] }) });
+  const barrage = (radius) => ({ kind: "barrage", shots: 3, gapSec: 0.7, radius, cost: 2, warnSec: 1.2, everySec: 4 });
+  const noExit = (e) => e instanceof RangeError && /no exit/.test(e.message);
+  assert.throws(() => make(withPat(barrage(3))), noExit);
+  // a small troopCap keeps the squad small (R 0.919, hitHalf 0.799 at 10): 2·3.799 + 0.02 ≤ 8.8 → accepted
+  assert.doesNotThrow(() => make(withPat(barrage(3)), { troopCap: 10 }));
+  assert.doesNotThrow(() => make(withPat(barrage(1.2))));                  // legacy SPIT_R 1.2: 6.96 m
+  // slam: width + 2·SLAM_EDGE·R = 7 + 1.92 > 8.78; 6.8 + 1.92 = 8.72 fits
+  assert.throws(() => make(withPat(F.slam({ width: 7 }))), noExit);
+  assert.doesNotThrow(() => make(withPat(F.slam({ width: 6.8 }))));
+  // charge: 2·hitHalfWidth + 2·SLAM_EDGE·R
+  const charge = { kind: "charge", warnSec: 0.7, speed: 20, cost: 4, everySec: 3 };
+  assert.throws(() => make(F.runnerCatalog({ bossDef: F.boss({ hitHalfWidth: 3.5, phases: [{ belowHpFrac: 1, patterns: [charge] }] }) })), noExit);
+  assert.doesNotThrow(() => make(F.runnerCatalog({ bossDef: F.boss({ hitHalfWidth: 3.4, phases: [{ belowHpFrac: 1, patterns: [charge] }] }) })));
+  // a later phase counts too; hitHalfWidth without a charge pattern does not
+  assert.throws(() => make(F.runnerCatalog({ bossDef: F.boss({ phases: [{ belowHpFrac: 1, patterns: [] }, { belowHpFrac: 0.5, patterns: [barrage(3)] }] }) })), noExit);
+  assert.doesNotThrow(() => make(F.runnerCatalog({ bossDef: F.boss({ hitHalfWidth: 9 }) })));
+  // restore runs the same check against the catalog it is given
+  const cp = make(withPat(barrage(1.2))).snapshot();
+  assert.throws(() => runnerFactory.restore(cp, F.deepFreeze(withPat(barrage(3)))), noExit);
 });
 
 test("V0-06 PR #261 (사용자 확인 2026-12-11): the walking boss reaches the squad and stomps [boss]; a squad that cannot hurt it still loses before maxTicks", () => {

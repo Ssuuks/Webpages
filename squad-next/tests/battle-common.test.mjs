@@ -10,7 +10,7 @@ import * as K from "../src/battle/common/constants.ts";
 import { hitHalf, touches, moveTime, moveTimeFrom, fairWarn, slamFairWarn, stepMove, squadBody, pickCell, cellSpan, slamZone } from "../src/battle/common/move.ts";
 import { squadDps, stepFire, volleyLayout, pickBulletTarget } from "../src/battle/common/fire.ts";
 import { SUPPORTED_BEHAVIORS, stepEnemy, createFoe, foeTouches, contactLoss, damageFoe } from "../src/battle/common/enemy.ts";
-import { SUPPORTED_BOSS_PATTERNS, unsupportedBossPatterns, initBoss, stepBoss, damageBoss, bossPhaseIndex, bossView, bossReach, spitRange } from "../src/battle/common/boss.ts";
+import { SUPPORTED_BOSS_PATTERNS, unsupportedBossPatterns, initBoss, stepBoss, damageBoss, bossPhaseIndex, bossView, bossReach, spitRange, bossNoExit } from "../src/battle/common/boss.ts";
 import { SUPPORTED_KIT_KINDS, unsupportedKitKinds, activeEffects, damageMul, gateAddMul, applyGateKit, composeMul, composeFrac, stepSkill } from "../src/battle/common/kit.ts";
 import { starThresholds, starsFor } from "../src/battle/common/stars.ts";
 import { makeCatalog, src } from "./fixtures/catalog-fixture.mjs";
@@ -435,6 +435,46 @@ test("U05-boss PR #261 (사용자 확인 2026-12-11): charge dashes at speed aft
   const w = run(initBoss(walker, 0, 110), walker, ctx, 900, i => (i < 102 ? 0 : 3.5));
   const ws = ev(w, "strike")[0], wc = ev(w, "clash")[0];
   assert.equal(ws.hit, false); assert.ok(wc.tick > ws.tick + 24);
+});
+
+test("U05-boss PR #261 ⑦ P1-3 (DIP-04 §5·§8): the charge warning zone counts down to the judging tick through warning and dash, with no jump", () => {
+  const def = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "charge", warnSec: 0.7, speed: 20, cost: 4, everySec: 1 }] }], { walkSpeed: 0 });
+  const ctx = { squadX: 0, vx: 0, squadZ: 100, R: 1, count: 10, edge: 4.4, random: () => 0 };
+  let b = initBoss(def, 0, 110);
+  const left = [];                                   // [tick, leftSec] after each tick while the charge is shown
+  let strike = -1;
+  for (let t = 1; t <= 200 && strike < 0; t++) {
+    const r = stepBoss(b, def, ctx); b = r.boss;
+    if (r.events.some(e => e.kind === "strike")) strike = t;
+    else if (b.attack?.kind === "charge") left.push([t, bossView(b, def, 100, 1, 4.4).warnZones[0].leftSec]);
+  }
+  assert.equal(left[0][0], 60); assert.ok(strike > 102);                  // warning from 60, warning ends 102, dash after
+  const stage = (t) => (t < 102 ? "warn" : "dash");
+  for (const [t, sec] of left) {
+    // seconds to the judging tick, within the one-tick rounding of the last dash step
+    assert.ok(sec <= (strike - t) * DT + 1e-9 && sec > (strike - t - 1) * DT - 1e-9, `${stage(t)} tick ${t}: ${sec} vs ${(strike - t) * DT}`);
+  }
+  for (let i = 1; i < left.length; i++) close(left[i - 1][1] - left[i][1], DT);   // steady 1/60 s per tick across warn → dash
+});
+
+test("U05-boss PR #268 ⑦ P1-5 (DIP-04 §5 회피 가능성): bossNoExit lists slam/charge/barrage whose hit width leaves no exit inside ±edge", () => {
+  const def = bossDef([
+    { belowHpFrac: 1, patterns: [{ kind: "slam", warnSec: 0.8, width: 7, cost: 5, everySec: 2 }, { kind: "shield", absorbFrac: 0.5, durationSec: 2, everySec: 4 }] },
+    { belowHpFrac: 0.5, patterns: [{ kind: "barrage", shots: 3, gapSec: 0.7, radius: 3, cost: 2, warnSec: 1.2, everySec: 4 },
+      { kind: "charge", warnSec: 0.7, speed: 20, cost: 4, everySec: 3 }] }], { hitHalfWidth: 1.5 });
+  const R = K.RADIUS_CAP, H = hitHalf(R);
+  assert.deepEqual(bossNoExit(def, 4.4, R).map(p => [p.phase, p.index, p.kind]), [[0, 0, "slam"], [1, 0, "barrage"]]);
+  const w = Object.fromEntries(bossNoExit(def, 4.4, R).map(p => [p.kind, p.width]));
+  close(w.slam, 7 + 2 * K.SLAM_EDGE * R); close(w.barrage, 2 * (3 + H));
+  // boundary: W + 2·0.01 ≤ 2·edge passes (slam W = 8.78 at edge 4.4)
+  const edgeW = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "slam", warnSec: 0.8, width: 8.78 - 2 * K.SLAM_EDGE * R, cost: 5, everySec: 2 }] }]);
+  assert.deepEqual(bossNoExit(edgeW, 4.4, R), []);
+  assert.equal(bossNoExit(edgeW, 4.39, R).length, 1);
+  // every width that passes keeps one exit for any target x on the road: rangeFairWarn never returns the closed-exits fallback
+  for (let ax = -4.4; ax <= 4.4 + 1e-9; ax += 0.1) {
+    const half = (8.78 - 2 * K.SLAM_EDGE * R) / 2, [a, bb] = slamZone(ax - half, ax + half, R);
+    assert.ok((a - 0.01 >= -4.4 - 1e-9) || (bb + 0.01 <= 4.4 + 1e-9), `x ${ax}`);
+  }
 });
 
 test("U05-boss PR #261 (사용자 확인 2026-12-11): barrage throws shots at the squad x every gapSec, each lands warnSec later (legacy L5560~5572, L4581)", () => {
