@@ -13,13 +13,11 @@
 
 필요한 인물·세계 법칙만 CANON의 링크에서 추가로 읽는다. 용어집과 WORLD/CHARACTERS는 탐색·화면 용어 지도이며 소유 원본을 대체하지 않는다. 기존 제품의 ID와 서사 의미, 현재 확정 사항과 상세 연출 후보를 혼동하지 않는다. 실제 대사는 SCENARIO 또는 해당 cast 한 곳에서만 관리. [ROADMAP](BR4-ROADMAP.md)과 [DLC](DLC-ROADMAP.md), [미래 캐릭터 연구](BR-FUTURE-CHARACTER-NOTES.md)는 해당 미결·확장 작업 전용이다. 개발 운영은 [콘텐츠 총괄](BR4-CONTENT-DIRECTORS.md), 아트 운영은 [ART-PIPELINE](ART-PIPELINE.md), 실제 재고·채택·결손은 [아트 작업판](../../art-concepts/br-character/ART-DIRECTOR-BOARD.md)과 해당 manifest를 따른다. 기술 명세 BR01/BR56, 제품 코드·STORY, FIELD/SYSTEMS의 옛 수치·역할 표는 실제 구현 검증용이지 세계관 입력이 아니다.
 
-## 다음 착수: BR-N4I 정합 및 선별 재작업
+## 현재 인수 및 다음 착수: C2 상세 설계
 
-BR-N4A/B 인간 인물 8종 방향 연구는 #237/#239 머지로 완료. [ROADMAP §2·4](BR4-ROADMAP.md#4-br-n4i-정합-및-선별-재작업--납품-계약)에서 현재 작업 순서와 검수 범위를 확인한다. [SCENARIO](../../lore/SCENARIO.md) 상단의 최신 공개 검토 계약, CANON의 개별 원본, [WRITING-GUIDE](WRITING-GUIDE.md), 해당 cast의 실제 원고/가드를 대조한다. R04 기억·정보 공개와 딸깍 방향을 먼저 결정하고, P01~04 및 전체 캐릭터 원고의 실제 충돌·필요 장면을 승인 후 수정한다. 기존 인연 구조와 승인 해금·좋은 장면을 유지하고 완료 연구를 반복하지 않는다.
+BR-N4A/B(#237/#239), BR-N4I(#241), C1-P05(#232), C1-P01~04 해금 대사(#246)는 머지 완료. P06·BR-N4C는 [#249](https://github.com/Ssuuks/Webpages/pull/249) 사용자 방향 및 상세 원고 승인(동행·점진 기억·짤랑 기묘함 보강 반영), 독립 검수·머지 대상. 해당 PR 머지 뒤 C1 전체 115판과 비인간 보스 방향을 인수한다. 승인 원고·기억/공개 조건·55 인연은 유지하고 완료 연구나 P01~05를 반복하지 않는다.
 
-## 병렬 착수: C1-P05 #232 재정합
-
-#232는 P05 상세 원고의 후행 PR이다. 최신 main의 #237/#239 승인 원본을 보존하고, [화르륵](bosses/hareuruk.md)의 과잉 가동/오버플로우를 기존 EP2/4/5에 반영한다. 20판/L5 영차·전력/야간 외형·20:41 및 공개 경계 유지. #232 전담 브랜치에서 최신 원고·cast·생성 색인 정합 및 검증 후 사용자만 머지. R00I와 파일 충돌이 없도록 통합 순서 조정. 다음 P06은 BR-N4C 비인간 보스와 연계하고 R04 공개 방향을 인수한다.
+다음 R05는 C2 전체 분량/성장/공개 앵커 방향을 먼저 승인받고 C2-P01부터 순차 집필한다. [SCENARIO](../../lore/SCENARIO.md)의 C2 독립 출발과 공개 순서, [성장 정책](BR4-CONTENT-PROGRESSION.md), [ROADMAP](BR4-ROADMAP.md)을 따른다. P06 머지 전에는 선행 의존이 없는 준비만 진행하며 공유 원본 중복 수정 금지. #250 [어셋 연결 감사](BR4-ASSET-LINK-AUDIT.md)의 누락 요구는 아트 계약에 맞게 인수한다.
 
 작업 순서 및 완료 조건은 [ROADMAP](BR4-ROADMAP.md), 제품 착수/통합은 [BR-C 병렬 게이트](BR-C-DELIVERY-PLAN.md#01-병렬-개발-및-승인-게이트)를 따른다. 별도 사용자 착수 승인 이후 확정 기능의 구현은 병렬 가능하며 S-DONE/A-DONE은 전체 통합·출시 선행 조건이다.
 

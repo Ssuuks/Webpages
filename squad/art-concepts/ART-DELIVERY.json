@@ -268,7 +268,10 @@
       "subjectId": "puppy",
       "refs": [
         "actor:puppy",
-        "source:squad/work/base-remaster/cast/puppy.md"
+        "source:squad/work/base-remaster/cast/puppy.md",
+        "world:C1-P06",
+        "source:squad/lore/SCENARIO.md#C1-P06",
+        "scene:br_puppy_discover"
       ],
       "owner": "A1",
       "status": "REQUESTED",
@@ -284,7 +287,10 @@
       "subjectId": "eutteum",
       "refs": [
         "actor:eutteum",
-        "source:squad/work/base-remaster/cast/eutteum.md"
+        "source:squad/work/base-remaster/cast/eutteum.md",
+        "world:C1-P06",
+        "source:squad/lore/SCENARIO.md#C1-P06",
+        "scene:br_eutteum_discover"
       ],
       "owner": "A1",
       "status": "REQUESTED",
@@ -1255,17 +1261,17 @@
       "demandId": "demand.scene.c1-p06.empty-suit.cg.main",
       "assetKey": "scene.c1-p06.empty-suit.cg.main",
       "scope": "V3",
-      "priority": "P2",
-      "required": false,
+      "priority": "P1",
+      "required": true,
       "kind": "cg",
       "subjectId": "C1-P06",
       "refs": [
-        "subject:C1-P06",
-        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+        "world:C1-P06",
+        "source:squad/lore/SCENARIO.md#C1-P06"
       ],
       "owner": "A2",
-      "status": "HOLD",
-      "notes": "곰곰이 빈 탈과 뭉치 반응; 상세 미승인; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+      "status": "REQUESTED",
+      "notes": "L20 금관 파괴 뒤 뭉치가 빈 탈 머리를 안고 어색하게 웃으며 동료들이 기다리는 장면. 탈 내부는 완전히 비어 있음. 하루 얼굴·지휘관 식별 외형·틈/미러/퍼레이드 차 금지. 기존 자산 또는 승인 대체 가능, 신규 독립 CG 의무 아님."
     },
     {
       "demandId": "demand.background.c2-p01.mirror-entry",
@@ -2014,7 +2020,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "곰곰이 인형탈 보스. B02 boss_park normal 및 rage 후보, A46 역사 비교. 하루 본인 아님; 인간형/미러 정보 선공개 금지. P06 상세 및 BR-N4C 검수 뒤 채택."
+      "notes": "곰곰이 인형탈 보스. B02 boss_park normal 및 rage 후보, A46 역사 비교. 하루 본인 아님; 인간형/미러 정보 선공개 금지. P06 상세 및 BR-N4C 검수 뒤 채택. BR-N4C: 관객 찾는 인사/손 내밀기. 기존 idle/등장과 지문 우선; 신규 전투 패턴·별도 필수 프레임 없음."
     },
     {
       "demandId": "demand.battle.obstacle.wall",
@@ -2258,6 +2264,39 @@
       "owner": "A1",
       "status": "HOLD",
       "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님."
+    },
+    {
+      "demandId": "demand.scene.c1-p06.celebration.cg.main",
+      "assetKey": "scene.c1-p06.celebration.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "cg",
+      "subjectId": "C1-P06",
+      "refs": [
+        "world:C1-P06",
+        "source:squad/lore/SCENARIO.md#C1-P06",
+        "scene:ending1"
+      ],
+      "owner": "A2",
+      "status": "REQUESTED",
+      "notes": "P05 전력으로 밝아진 광장, 함께 먹는 주민과 동료, 뭉치의 웃음, 지휘관 식별 불가. C2 진짜 불꽃놀이 금지. 기존/승인 대체 가능."
+    },
+    {
+      "demandId": "demand.background.c1-p06.park",
+      "assetKey": "background.c1-p06.park",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "park",
+      "refs": [
+        "world:C1-P06",
+        "source:squad/lore/SCENARIO.md#C1-P06"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "입구/매표소·빈 놀이시설·객석·공연장/광장. 기존 지역 배경 우선, 신규 미러/위협 금지."
     }
   ],
   "assets": [

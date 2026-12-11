@@ -209,3 +209,21 @@ test("BT02/BT03: later-world mechanics (cart, burner, shutter, lucky) are closed
     assert.equal(parseCatalog(c).enemies[0].behavior, b);
   }
 });
+
+test("BT04 (사용자 확인 2026-12-11, PR #261): boss walkSpeed, charge.speed and barrage shape (DIP-04 §5)", () => {
+  const withBoss = (over, patterns = []) => c => { c.bosses[0] = { ...c.bosses[0], ...over, phases: [{ belowHpFrac: 1, patterns }] }; };
+  const ok = makeCatalog(); withBoss({}, [
+    { kind: "charge", warnSec: 1, speed: 20, cost: 2, everySec: 5 },
+    { kind: "barrage", shots: 3, gapSec: 0.7, radius: 1.2, cost: 1, warnSec: 1.2, everySec: 6 }])(ok);
+  const boss = parseCatalog(ok).bosses[0];
+  assert.equal(boss.walkSpeed, 1.3);
+  assert.deepEqual(boss.phases[0].patterns.map(p => p.kind), ["charge", "barrage"]);
+  const still = makeCatalog(); withBoss({ walkSpeed: 0 })(still);
+  assert.equal(parseCatalog(still).bosses[0].walkSpeed, 0);          // a boss that stands still is allowed
+  rejects(c => { delete c.bosses[0].walkSpeed; });                    // required: no hidden default
+  rejects(withBoss({ walkSpeed: -1 }));
+  rejects(withBoss({}, [{ kind: "charge", warnSec: 1, speed: 0, cost: 2, everySec: 5 }]));
+  rejects(withBoss({}, [{ kind: "barrage", shots: 3, cost: 1, warnSec: 1, everySec: 3 }]));          // old shape without gapSec/radius
+  rejects(withBoss({}, [{ kind: "barrage", shots: 3, gapSec: 0, radius: 1.2, cost: 1, warnSec: 1, everySec: 3 }]));
+  rejects(withBoss({}, [{ kind: "barrage", shots: 3, gapSec: 0.7, radius: 0, cost: 1, warnSec: 1, everySec: 3 }]));
+});
