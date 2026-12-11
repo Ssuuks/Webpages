@@ -30,3 +30,13 @@ test('Synchronous mutable guards do not leak across sessions/checkpoints', () =>
  assert.equal(turnContext(two).noFx,0);
  assert.equal(turnContext(structuredClone(one)).noFx,0);
 });
+
+test('B03: signed addition, unit gain, caps, ceil and left-owned boundary', () => {
+ for(const [op,v,maximum,result] of [['add',-13,100,-1],['unit',5,100,17],['mul',3,32,32],['div',5,100,3]]) {
+  assert.equal(core.applyOp(12,op,v,maximum),result);
+ }
+ assert.equal(core.applyOp(1,'div',5,100),1);
+ const row={cells:[{x0:-5},{x0:0}]};
+ assert.equal(core.pickCell(row,0),0);
+ assert.equal(core.pickCell(row,Number.EPSILON),1);
+});

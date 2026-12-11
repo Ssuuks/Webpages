@@ -9,6 +9,7 @@ const SHELL = [
   './assets/persistence/envelope.js', './assets/persistence/repository.js', './assets/persistence/idb.js',
   './assets/kernel/hash.js', './assets/kernel/rng.js', './assets/kernel/math.js', './assets/kernel/contracts.js',
   './assets/battle/geometry.js', './assets/battle/terrain.js', './assets/battle/motion.js', './assets/battle/state.js', './assets/battle/slots.js', './assets/battle/step.js', './assets/battle/turn-context.js',
+  './assets/battle/hazards.js', './assets/battle/gate.js',
   './assets/battle/projectiles.js', './assets/catalog/combat-data.js',
   './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/font.js', './assets/pix/ground.js',
   './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/boss-direct.js', './assets/pix/pets.js', './assets/pix/obstacles.js', './assets/pix/town.js',
