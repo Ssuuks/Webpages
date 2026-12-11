@@ -127,7 +127,8 @@ if (process.env.GITHUB_ACTIONS==='true' && process.env.GITHUB_EVENT_NAME==='pull
     try {
       git('worktree','add','--detach',work,'c8e037a9b3da520f09ee154a573154ffab7cd5df');added=true;
       console.log(execFileSync(process.execPath,['--experimental-default-type=module','squad/tests/ar-m04/parity.mjs',work],{cwd:root,encoding:'utf8'}).trim());
-      const out=execFileSync(process.execPath,['--experimental-default-type=module','--test','--test-name-pattern=저장: 저장소가 없어도|강화 값','squad/tests/run.mjs','squad/tests/endgame.mjs'],{cwd:root,encoding:'utf8'});
+      const env={...process.env};delete env.NODE_TEST_CONTEXT;
+      const out=execFileSync(process.execPath,['--experimental-default-type=module','--test','--test-reporter=tap','--test-name-pattern=저장: 저장소가 없어도|강화 값','squad/tests/run.mjs','squad/tests/endgame.mjs'],{cwd:root,encoding:'utf8',env});
       const passed=out.split('\n').filter(x=>/^ok \d+ - /.test(x)&&!/SKIP/.test(x));
       assert.ok(passed.some(x=>x.includes('저장: 저장소가 없어도')),out);
       assert.ok(passed.some(x=>x.includes('강화 값')),out);
