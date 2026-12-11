@@ -5387,12 +5387,19 @@
         "path": "squad/art-concepts/remaster/batches/A11/hero-cat-13f-v01.png",
         "mime": "image/png",
         "bytes": 380517,
-        "gitBlobSha": "916df587cfdde612b704fe6c55ce8b0fcb5304e8"
+        "gitBlobSha": "916df587cfdde612b704fe6c55ce8b0fcb5304e8",
+        "width": 360,
+        "height": 264
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A11/hero-cat-13f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A11/manifest-v02.json",
+          "recordId": "hero-cat-13f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5413,12 +5420,19 @@
         "path": "squad/art-concepts/remaster/batches/A11/hero-cat-15f-v02.png",
         "mime": "image/png",
         "bytes": 380517,
-        "gitBlobSha": "3f034fb63e36ce6156094ba57251fae4645c30f5"
+        "gitBlobSha": "3f034fb63e36ce6156094ba57251fae4645c30f5",
+        "width": 360,
+        "height": 264
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A11/hero-cat-15f-v02.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A11/manifest-v03.json",
+          "recordId": "hero-cat-15f-v02.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5439,12 +5453,19 @@
         "path": "squad/art-concepts/remaster/batches/A12/hero-sprite-13f-v01.png",
         "mime": "image/png",
         "bytes": 380517,
-        "gitBlobSha": "c18c6b205021260ea4fbdf9d8ac258c9cc516ce5"
+        "gitBlobSha": "c18c6b205021260ea4fbdf9d8ac258c9cc516ce5",
+        "width": 360,
+        "height": 264
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A12/hero-sprite-13f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A12/manifest-v02.json",
+          "recordId": "hero-sprite-13f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5491,12 +5512,19 @@
         "path": "squad/art-concepts/remaster/batches/A12/hero-sprite-15f-v03.png",
         "mime": "image/png",
         "bytes": 380517,
-        "gitBlobSha": "bc754b6abe4a9fabd55f4f7e0152d738e85d167e"
+        "gitBlobSha": "bc754b6abe4a9fabd55f4f7e0152d738e85d167e",
+        "width": 360,
+        "height": 264
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A12/hero-sprite-15f-v03.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A12/manifest-v03.json",
+          "recordId": "hero-sprite-15f-v03.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5517,12 +5545,19 @@
         "path": "squad/art-concepts/remaster/batches/A13/hero-newt-13f-v01.png",
         "mime": "image/png",
         "bytes": 380517,
-        "gitBlobSha": "4a147dc15e5fec1a8d18ace44cd5648baab68a03"
+        "gitBlobSha": "4a147dc15e5fec1a8d18ace44cd5648baab68a03",
+        "width": 360,
+        "height": 264
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A13/hero-newt-13f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A13/manifest-v02.json",
+          "recordId": "hero-newt-13f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5543,12 +5578,19 @@
         "path": "squad/art-concepts/remaster/batches/A13/hero-newt-15f-v02.png",
         "mime": "image/png",
         "bytes": 380517,
-        "gitBlobSha": "9b5da7632c72388f74e77c141f8818546bd288f8"
+        "gitBlobSha": "9b5da7632c72388f74e77c141f8818546bd288f8",
+        "width": 360,
+        "height": 264
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A13/hero-newt-15f-v02.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A13/manifest-v03.json",
+          "recordId": "hero-newt-15f-v02.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5569,12 +5611,19 @@
         "path": "squad/art-concepts/remaster/batches/A14/hero-puppy-13f-v01.png",
         "mime": "image/png",
         "bytes": 380517,
-        "gitBlobSha": "8026d2aa5119e04b3601c63651b80d2632f0f139"
+        "gitBlobSha": "8026d2aa5119e04b3601c63651b80d2632f0f139",
+        "width": 360,
+        "height": 264
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A14/hero-puppy-13f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A14/manifest-v02.json",
+          "recordId": "hero-puppy-13f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5621,12 +5670,19 @@
         "path": "squad/art-concepts/remaster/batches/A14/hero-puppy-15f-v03.png",
         "mime": "image/png",
         "bytes": 380517,
-        "gitBlobSha": "b9b020b84c14df0e54d24afbfa511305fbf32106"
+        "gitBlobSha": "b9b020b84c14df0e54d24afbfa511305fbf32106",
+        "width": 360,
+        "height": 264
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A14/hero-puppy-15f-v03.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A14/manifest-v03.json",
+          "recordId": "hero-puppy-15f-v03.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5647,12 +5703,19 @@
         "path": "squad/art-concepts/remaster/batches/A15/sand-pass-far-ridge-v01.png",
         "mime": "image/png",
         "bytes": 196819,
-        "gitBlobSha": "7ec28f8c3a0d53e9856315d0d2fbfe2e5e5c07b9"
+        "gitBlobSha": "7ec28f8c3a0d53e9856315d0d2fbfe2e5e5c07b9",
+        "width": 384,
+        "height": 128
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A15/sand-pass-far-ridge-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A15/manifest.json",
+          "recordId": "sand-pass-far-ridge-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5673,12 +5736,19 @@
         "path": "squad/art-concepts/remaster/batches/A16/sand-pass-mid-ridge-v01.png",
         "mime": "image/png",
         "bytes": 196819,
-        "gitBlobSha": "e7a6de69b66615ed7716a4abfbe08e5ba5a57e7d"
+        "gitBlobSha": "e7a6de69b66615ed7716a4abfbe08e5ba5a57e7d",
+        "width": 384,
+        "height": 128
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A16/sand-pass-mid-ridge-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A16/manifest.json",
+          "recordId": "sand-pass-mid-ridge-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5699,12 +5769,19 @@
         "path": "squad/art-concepts/remaster/batches/A17/sand-pass-road-repeat-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "f61a5f79fcc60c587f8027e6fc0273c7cd1e4537"
+        "gitBlobSha": "f61a5f79fcc60c587f8027e6fc0273c7cd1e4537",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A17/sand-pass-road-repeat-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A17/manifest.json",
+          "recordId": "sand-pass-road-repeat-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5725,12 +5802,19 @@
         "path": "squad/art-concepts/remaster/batches/A17/sand-pass-road-tile-v01.png",
         "mime": "image/png",
         "bytes": 1108,
-        "gitBlobSha": "166713f7c9fe585e320df86b477e450a540c63fa"
+        "gitBlobSha": "166713f7c9fe585e320df86b477e450a540c63fa",
+        "width": 16,
+        "height": 16
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A17/sand-pass-road-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A17/manifest.json",
+          "recordId": "sand-pass-road-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5751,12 +5835,19 @@
         "path": "squad/art-concepts/remaster/batches/A18/sand-pass-sand-repeat-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "7fc258012b6d58cd3de4a424e6a8397c6245d6c6"
+        "gitBlobSha": "7fc258012b6d58cd3de4a424e6a8397c6245d6c6",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A18/sand-pass-sand-repeat-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A18/manifest.json",
+          "recordId": "sand-pass-sand-repeat-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5777,12 +5868,19 @@
         "path": "squad/art-concepts/remaster/batches/A18/sand-pass-sand-tile-v01.png",
         "mime": "image/png",
         "bytes": 1108,
-        "gitBlobSha": "05a06e65c84c35235c1f54e2a043a7abd17e0577"
+        "gitBlobSha": "05a06e65c84c35235c1f54e2a043a7abd17e0577",
+        "width": 16,
+        "height": 16
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A18/sand-pass-sand-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A18/manifest.json",
+          "recordId": "sand-pass-sand-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5810,6 +5908,11 @@
           "path": "squad/art-concepts/remaster/batches/A19/barrel-64-v01.png",
           "recordId": "git-tree",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A19/manifest.json",
+          "recordId": "barrel-64-v01.png",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
       "legacyMetadata": {
@@ -5835,6 +5938,11 @@
         {
           "path": "squad/art-concepts/remaster/batches/A19/bush-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A19/manifest.json",
+          "recordId": "bush-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -5862,6 +5970,11 @@
           "path": "squad/art-concepts/remaster/batches/A19/cactus-64-v01.png",
           "recordId": "git-tree",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A19/manifest.json",
+          "recordId": "cactus-64-v01.png",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
       "legacyMetadata": {
@@ -5888,6 +6001,11 @@
           "path": "squad/art-concepts/remaster/batches/A19/rock-64-v01.png",
           "recordId": "git-tree",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A19/manifest.json",
+          "recordId": "rock-64-v01.png",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
       "legacyMetadata": {
@@ -5913,6 +6031,11 @@
         {
           "path": "squad/art-concepts/remaster/batches/A19/sign-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A19/manifest.json",
+          "recordId": "sign-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -23304,6 +23427,1618 @@
           "assetId": "legacy.art.concepts.remaster.batches.A10.hero.penguin.15f.v02.png.0faa3d7b28c5"
         }
       ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A11/manifest-v02.json",
+      "gitBlobSha": "6ccdb20de0dc32271f96b9dba9970014fb1c3e0d",
+      "metadata": {
+        "id": "A11",
+        "status": "PARTIAL",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/heroines/hero_cat/hero_cat-rear-master-crop-v01.png",
+          "sha": "a741c501239cb14e9ab4087b32abd924a786d674",
+          "usage": "Actual decoded source pixels, source identity reviewed visually; not image generation"
+        },
+        "references": [
+          "squad/assets/pix/heroines.js",
+          "squad/lore/CHARACTERS.md",
+          "squad/assets/town/town-cast.webp",
+          "squad/assets/town/portraits.webp"
+        ],
+        "grid": [
+          5,
+          3
+        ],
+        "cell": [
+          72,
+          88
+        ],
+        "logical": [
+          16,
+          20
+        ],
+        "outlined": [
+          18,
+          22
+        ],
+        "mapping": [
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "flap0",
+          "flap1",
+          "flap2",
+          "flap3",
+          "idle0",
+          "idle1",
+          "KO",
+          "skill0",
+          "skill1",
+          null,
+          null
+        ],
+        "checks": {
+          "actualRasterViewed": true,
+          "alpha": "binary transparent",
+          "allCandidateFeetBottom": 83,
+          "walkDiffPixels": [
+            1753,
+            1759,
+            1768,
+            1762
+          ],
+          "emptyCells": [
+            13,
+            14
+          ],
+          "gif": {
+            "frames": 4,
+            "delaysMs": [
+              130,
+              130,
+              130,
+              130
+            ],
+            "changedPixelsToNext": [
+              1678,
+              1686,
+              1696,
+              1688
+            ],
+            "decoded": true,
+            "existingPreviewReused": false
+          },
+          "raster1xViewed": true,
+          "gitSheetReadback": true,
+          "opaquePixelCounts": [
+            1958,
+            1988,
+            1935,
+            1963,
+            1960,
+            1989,
+            1947,
+            1973,
+            1991,
+            2021,
+            691,
+            2324,
+            2452,
+            0,
+            0
+          ]
+        },
+        "method": "Normalize actual rear master; derive alternate gait, flap, idle, prone and character-specific equipment overlay for skills."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A11/hero-cat-13f-v01.png",
+          "metadata": {
+            "name": "hero-cat-13f-v01.png",
+            "sha": "916df587cfdde612b704fe6c55ce8b0fcb5304e8",
+            "dimensions": [
+              360,
+              264
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A11.hero.cat.13f.v01.png.916df587cfdd"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A11/hero-cat-walk-preview-v02.gif",
+          "metadata": {
+            "name": "hero-cat-walk-preview-v02.gif",
+            "sha": "87c9ca9447058980fafd2cbdfdc417fe53d4586d",
+            "dimensions": [
+              72,
+              88
+            ]
+          },
+          "assetId": null
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A11/manifest-v03.json",
+      "gitBlobSha": "d2f51ffe7e6c13c4d464cec30536feb5734801e0",
+      "metadata": {
+        "id": "A11",
+        "status": "CANDIDATE-DONE",
+        "runtimeAdoption": false,
+        "source": {
+          "name": "hero-cat-13f-v01.png",
+          "sha": "916df587cfdde612b704fe6c55ce8b0fcb5304e8"
+        },
+        "references": [
+          "manifest-v02.json (original source and validated four-frame walk GIF)",
+          "squad/assets/pix/heroines.js"
+        ],
+        "grid": [
+          5,
+          3
+        ],
+        "cell": [
+          72,
+          88
+        ],
+        "logical": [
+          16,
+          20
+        ],
+        "outlined": [
+          18,
+          22
+        ],
+        "mapping": [
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "flap0",
+          "flap1",
+          "flap2",
+          "flap3",
+          "idle0",
+          "idle1",
+          "KO",
+          "skill0",
+          "skill1",
+          "look",
+          "blink"
+        ],
+        "checks": {
+          "frames": 15,
+          "alpha": [
+            0,
+            255
+          ],
+          "v02Raster1x2xViewed": true,
+          "all15NonemptyAtV02": true,
+          "footBottomV02": 83,
+          "lookBlinkDiff1x2x": [
+            1,
+            6
+          ],
+          "walkGif": "Reuse verified v02 manifest GIF; walking pixels unchanged.",
+          "remainingUX": "Actual mobile/browser and skill pose readability/occlusion, anchor/LOD"
+        },
+        "method": "Reuse existing candidate; rotate/resize idle pixels for improved KO; paint limited side profile and closed eye while retaining original body/hair/gear silhouette. "
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A11/hero-cat-15f-v02.png",
+          "metadata": {
+            "name": "hero-cat-15f-v02.png",
+            "sha": "3f034fb63e36ce6156094ba57251fae4645c30f5",
+            "dimensions": [
+              360,
+              264
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A11.hero.cat.15f.v02.png.3f034fb63e36"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A12/manifest-v02.json",
+      "gitBlobSha": "28c5eae31b692900ca0d93122a635ec571b3623c",
+      "metadata": {
+        "id": "A12",
+        "status": "PARTIAL",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/heroines/hero_sprite/hero_sprite-rear-clean-test-v11.png",
+          "sha": "3dbf9d443007dde84e0dc41d3236dfaa4d5fca6d",
+          "usage": "Actual decoded source pixels, source identity reviewed visually; not image generation"
+        },
+        "references": [
+          "squad/assets/pix/heroines.js",
+          "squad/lore/CHARACTERS.md",
+          "squad/assets/town/town-cast.webp",
+          "squad/assets/town/portraits.webp"
+        ],
+        "grid": [
+          5,
+          3
+        ],
+        "cell": [
+          72,
+          88
+        ],
+        "logical": [
+          16,
+          20
+        ],
+        "outlined": [
+          18,
+          22
+        ],
+        "mapping": [
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "flap0",
+          "flap1",
+          "flap2",
+          "flap3",
+          "idle0",
+          "idle1",
+          "KO",
+          "skill0",
+          "skill1",
+          null,
+          null
+        ],
+        "checks": {
+          "actualRasterViewed": true,
+          "alpha": "binary transparent",
+          "allCandidateFeetBottom": 83,
+          "walkDiffPixels": [
+            1710,
+            1719,
+            1734,
+            1725
+          ],
+          "emptyCells": [
+            13,
+            14
+          ],
+          "gif": {
+            "frames": 4,
+            "delaysMs": [
+              130,
+              130,
+              130,
+              130
+            ],
+            "changedPixelsToNext": [
+              1624,
+              1637,
+              1654,
+              1641
+            ],
+            "decoded": true,
+            "existingPreviewReused": false
+          },
+          "raster1xViewed": true,
+          "gitSheetReadback": true,
+          "opaquePixelCounts": [
+            1906,
+            1937,
+            1885,
+            1919,
+            1915,
+            1945,
+            1889,
+            1925,
+            1950,
+            1983,
+            677,
+            2568,
+            2491,
+            0,
+            0
+          ]
+        },
+        "method": "Normalize actual rear master; derive alternate gait, flap, idle, prone and character-specific equipment overlay for skills."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A12/hero-sprite-13f-v01.png",
+          "metadata": {
+            "name": "hero-sprite-13f-v01.png",
+            "sha": "c18c6b205021260ea4fbdf9d8ac258c9cc516ce5",
+            "dimensions": [
+              360,
+              264
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A12.hero.sprite.13f.v01.png.c18c6b205021"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A12/hero-sprite-walk-preview-v02.gif",
+          "metadata": {
+            "name": "hero-sprite-walk-preview-v02.gif",
+            "sha": "70f03ff985f39821d036100566a50da4785e577b",
+            "dimensions": [
+              72,
+              88
+            ]
+          },
+          "assetId": null
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A12/manifest-v03.json",
+      "gitBlobSha": "308a937b1b73e45c245c8e0c6d4d396424836d38",
+      "metadata": {
+        "id": "A12",
+        "status": "CANDIDATE-DONE",
+        "runtimeAdoption": false,
+        "source": {
+          "name": "hero-sprite-13f-v01.png",
+          "sha": "c18c6b205021260ea4fbdf9d8ac258c9cc516ce5"
+        },
+        "references": [
+          "manifest-v02.json (original source and validated four-frame walk GIF)",
+          "squad/assets/pix/heroines.js"
+        ],
+        "grid": [
+          5,
+          3
+        ],
+        "cell": [
+          72,
+          88
+        ],
+        "logical": [
+          16,
+          20
+        ],
+        "outlined": [
+          18,
+          22
+        ],
+        "mapping": [
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "flap0",
+          "flap1",
+          "flap2",
+          "flap3",
+          "idle0",
+          "idle1",
+          "KO",
+          "skill0",
+          "skill1",
+          "look",
+          "blink"
+        ],
+        "checks": {
+          "frames": 15,
+          "alpha": [
+            0,
+            255
+          ],
+          "v02Raster1x2xViewed": true,
+          "all15NonemptyAtV02": true,
+          "footBottomV02": 83,
+          "lookBlinkDiff1x2x": [
+            1,
+            4
+          ],
+          "walkGif": "Reuse verified v02 manifest GIF; walking pixels unchanged.",
+          "remainingUX": "Actual mobile/browser and skill pose readability/occlusion, anchor/LOD"
+        },
+        "method": "Reuse existing candidate; rotate/resize idle pixels for improved KO; paint limited side profile and closed eye while retaining original body/hair/gear silhouette. Align eye pixel to logical raster sampling."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A12/hero-sprite-15f-v03.png",
+          "metadata": {
+            "name": "hero-sprite-15f-v03.png",
+            "sha": "bc754b6abe4a9fabd55f4f7e0152d738e85d167e",
+            "dimensions": [
+              360,
+              264
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A12.hero.sprite.15f.v03.png.bc754b6abe4a"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A13/manifest-v02.json",
+      "gitBlobSha": "2f710ce3f1a6e005832918d4b31d224a55d50ff2",
+      "metadata": {
+        "id": "A13",
+        "status": "PARTIAL",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/heroines/hero_newt/hero_newt-rear-master-crop-v12.png",
+          "sha": "e16a020380aa5c814c850fb75abc13aff078aae2",
+          "usage": "Actual decoded source pixels, source identity reviewed visually; not image generation"
+        },
+        "references": [
+          "squad/assets/pix/heroines.js",
+          "squad/lore/CHARACTERS.md",
+          "squad/assets/town/town-cast.webp",
+          "squad/assets/town/portraits.webp"
+        ],
+        "grid": [
+          5,
+          3
+        ],
+        "cell": [
+          72,
+          88
+        ],
+        "logical": [
+          16,
+          20
+        ],
+        "outlined": [
+          18,
+          22
+        ],
+        "mapping": [
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "flap0",
+          "flap1",
+          "flap2",
+          "flap3",
+          "idle0",
+          "idle1",
+          "KO",
+          "skill0",
+          "skill1",
+          null,
+          null
+        ],
+        "checks": {
+          "actualRasterViewed": true,
+          "alpha": "binary transparent",
+          "allCandidateFeetBottom": 83,
+          "walkDiffPixels": [
+            1670,
+            1676,
+            1680,
+            1674
+          ],
+          "emptyCells": [
+            13,
+            14
+          ],
+          "gif": {
+            "frames": 4,
+            "delaysMs": [
+              130,
+              130,
+              130,
+              130
+            ],
+            "changedPixelsToNext": [
+              1480,
+              1485,
+              1490,
+              1485
+            ],
+            "decoded": true,
+            "existingPreviewReused": false
+          },
+          "raster1xViewed": true,
+          "gitSheetReadback": true,
+          "opaquePixelCounts": [
+            1842,
+            1870,
+            1818,
+            1844,
+            1845,
+            1876,
+            1826,
+            1851,
+            1868,
+            1898,
+            652,
+            2627,
+            2259,
+            0,
+            0
+          ]
+        },
+        "method": "Normalize actual rear master; derive alternate gait, flap, idle, prone and character-specific equipment overlay for skills."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A13/hero-newt-13f-v01.png",
+          "metadata": {
+            "name": "hero-newt-13f-v01.png",
+            "sha": "4a147dc15e5fec1a8d18ace44cd5648baab68a03",
+            "dimensions": [
+              360,
+              264
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A13.hero.newt.13f.v01.png.4a147dc15e5f"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A13/hero-newt-walk-preview-v02.gif",
+          "metadata": {
+            "name": "hero-newt-walk-preview-v02.gif",
+            "sha": "132f8d24232d5f082510777c594a4f6d60dd4f56",
+            "dimensions": [
+              72,
+              88
+            ]
+          },
+          "assetId": null
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A13/manifest-v03.json",
+      "gitBlobSha": "e035299024b4486b55cade1c7f784dbdf5e5dcf3",
+      "metadata": {
+        "id": "A13",
+        "status": "CANDIDATE-DONE",
+        "runtimeAdoption": false,
+        "source": {
+          "name": "hero-newt-13f-v01.png",
+          "sha": "4a147dc15e5fec1a8d18ace44cd5648baab68a03"
+        },
+        "references": [
+          "manifest-v02.json (original source and validated four-frame walk GIF)",
+          "squad/assets/pix/heroines.js"
+        ],
+        "grid": [
+          5,
+          3
+        ],
+        "cell": [
+          72,
+          88
+        ],
+        "logical": [
+          16,
+          20
+        ],
+        "outlined": [
+          18,
+          22
+        ],
+        "mapping": [
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "flap0",
+          "flap1",
+          "flap2",
+          "flap3",
+          "idle0",
+          "idle1",
+          "KO",
+          "skill0",
+          "skill1",
+          "look",
+          "blink"
+        ],
+        "checks": {
+          "frames": 15,
+          "alpha": [
+            0,
+            255
+          ],
+          "v02Raster1x2xViewed": true,
+          "all15NonemptyAtV02": true,
+          "footBottomV02": 83,
+          "lookBlinkDiff1x2x": [
+            2,
+            4
+          ],
+          "walkGif": "Reuse verified v02 manifest GIF; walking pixels unchanged.",
+          "remainingUX": "Actual mobile/browser and skill pose readability/occlusion, anchor/LOD"
+        },
+        "method": "Reuse existing candidate; rotate/resize idle pixels for improved KO; paint limited side profile and closed eye while retaining original body/hair/gear silhouette. "
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A13/hero-newt-15f-v02.png",
+          "metadata": {
+            "name": "hero-newt-15f-v02.png",
+            "sha": "9b5da7632c72388f74e77c141f8818546bd288f8",
+            "dimensions": [
+              360,
+              264
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A13.hero.newt.15f.v02.png.9b5da7632c72"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A14/manifest-v02.json",
+      "gitBlobSha": "6dc2231bbb4ac79ff334bf4a2098781b993ee6f1",
+      "metadata": {
+        "id": "A14",
+        "status": "PARTIAL",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/heroines/hero_puppy/hero_puppy-rear-master-crop-v13.png",
+          "sha": "5a33f5b8ceb711b955c2a1a97fa474c972b7b722",
+          "usage": "Actual decoded source pixels, source identity reviewed visually; not image generation"
+        },
+        "references": [
+          "squad/assets/pix/heroines.js",
+          "squad/lore/CHARACTERS.md",
+          "squad/assets/town/town-cast.webp",
+          "squad/assets/town/portraits.webp"
+        ],
+        "grid": [
+          5,
+          3
+        ],
+        "cell": [
+          72,
+          88
+        ],
+        "logical": [
+          16,
+          20
+        ],
+        "outlined": [
+          18,
+          22
+        ],
+        "mapping": [
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "flap0",
+          "flap1",
+          "flap2",
+          "flap3",
+          "idle0",
+          "idle1",
+          "KO",
+          "skill0",
+          "skill1",
+          null,
+          null
+        ],
+        "checks": {
+          "actualRasterViewed": true,
+          "alpha": "binary transparent",
+          "allCandidateFeetBottom": 83,
+          "walkDiffPixels": [
+            1923,
+            1934,
+            1945,
+            1934
+          ],
+          "emptyCells": [
+            13,
+            14
+          ],
+          "gif": {
+            "frames": 4,
+            "delaysMs": [
+              130,
+              130,
+              130,
+              130
+            ],
+            "changedPixelsToNext": [
+              1790,
+              1799,
+              1804,
+              1795
+            ],
+            "decoded": true,
+            "existingPreviewReused": false
+          },
+          "raster1xViewed": true,
+          "gitSheetReadback": true
+        },
+        "method": "Normalize actual rear master; derive alternate gait, flap, idle, prone and character-specific equipment overlay for skills."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A14/hero-puppy-13f-v01.png",
+          "metadata": {
+            "name": "hero-puppy-13f-v01.png",
+            "sha": "8026d2aa5119e04b3601c63651b80d2632f0f139",
+            "dimensions": [
+              360,
+              264
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A14.hero.puppy.13f.v01.png.8026d2aa5119"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A14/hero-puppy-walk-preview-v02.gif",
+          "metadata": {
+            "name": "hero-puppy-walk-preview-v02.gif",
+            "sha": "17a8137096e32df803bb84478b3a09248b7dc0af",
+            "dimensions": [
+              72,
+              88
+            ]
+          },
+          "assetId": null
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A14/manifest-v03.json",
+      "gitBlobSha": "bfde9d7ba806af54a6d212e1976b45b7b4f6d142",
+      "metadata": {
+        "id": "A14",
+        "status": "CANDIDATE-DONE",
+        "runtimeAdoption": false,
+        "source": {
+          "name": "hero-puppy-13f-v01.png",
+          "sha": "8026d2aa5119e04b3601c63651b80d2632f0f139"
+        },
+        "references": [
+          "manifest-v02.json (original source and validated four-frame walk GIF)",
+          "squad/assets/pix/heroines.js"
+        ],
+        "grid": [
+          5,
+          3
+        ],
+        "cell": [
+          72,
+          88
+        ],
+        "logical": [
+          16,
+          20
+        ],
+        "outlined": [
+          18,
+          22
+        ],
+        "mapping": [
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "flap0",
+          "flap1",
+          "flap2",
+          "flap3",
+          "idle0",
+          "idle1",
+          "KO",
+          "skill0",
+          "skill1",
+          "look",
+          "blink"
+        ],
+        "checks": {
+          "frames": 15,
+          "alpha": [
+            0,
+            255
+          ],
+          "v02Raster1x2xViewed": true,
+          "all15NonemptyAtV02": true,
+          "footBottomV02": 83,
+          "lookBlinkDiff1x2x": [
+            1,
+            4
+          ],
+          "walkGif": "Reuse verified v02 manifest GIF; walking pixels unchanged.",
+          "remainingUX": "Actual mobile/browser and skill pose readability/occlusion, anchor/LOD"
+        },
+        "method": "Reuse existing candidate; rotate/resize idle pixels for improved KO; paint limited side profile and closed eye while retaining original body/hair/gear silhouette. Align eye pixel to logical raster sampling."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A14/hero-puppy-15f-v03.png",
+          "metadata": {
+            "name": "hero-puppy-15f-v03.png",
+            "sha": "b9b020b84c14df0e54d24afbfa511305fbf32106",
+            "dimensions": [
+              360,
+              264
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A14.hero.puppy.15f.v03.png.b9b020b84c14"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A15/manifest.json",
+      "gitBlobSha": "c379171d75b83cc6f8fa021dc1bef8a75ce3c9c4",
+      "metadata": {
+        "id": "A15",
+        "status": "CANDIDATE-DONE",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/far-ridge-strip-crop-v04.png",
+          "sha": "20efc52f73e230a6c5d34f018842fb0eca37be62"
+        },
+        "checks": {
+          "alpha": [
+            0,
+            255
+          ],
+          "leftRightEdgesEqual": true,
+          "visual": "Low-contrast distant mountains, transparent sky. No independent ruin detail."
+        },
+        "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged.",
+        "method": "Existing crop pixels; sky masked by color boundary, resampled to 384×128, low contrast adjustment, horizontal edge harmonization."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A15/sand-pass-far-ridge-v01.png",
+          "metadata": {
+            "name": "sand-pass-far-ridge-v01.png",
+            "sha": "7ec28f8c3a0d53e9856315d0d2fbfe2e5e5c07b9",
+            "dimensions": [
+              384,
+              128
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A15.sand.pass.far.ridge.v01.png.7ec28f8c3a0d"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A16/manifest.json",
+      "gitBlobSha": "77899156f5e3ff3878ea8da61a21a0a79a720eff",
+      "metadata": {
+        "id": "A16",
+        "status": "CANDIDATE-DONE",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/mid-ridge-strip-left-crop-v04.png",
+          "sha": "4e7b534e51b15d59f9751c6526764cb81758083d"
+        },
+        "checks": {
+          "alpha": [
+            0,
+            255
+          ],
+          "leftRightEdgesEqual": true,
+          "visual": "Warm, clearer middle distance ridges. Some extracted peak edge shapes simplified."
+        },
+        "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged.",
+        "method": "Existing crop pixels; sky masked, resized, horizontal edge harmonization."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A16/sand-pass-mid-ridge-v01.png",
+          "metadata": {
+            "name": "sand-pass-mid-ridge-v01.png",
+            "sha": "e7a6de69b66615ed7716a4abfbe08e5ba5a57e7d",
+            "dimensions": [
+              384,
+              128
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A16.sand.pass.mid.ridge.v01.png.e7a6de69b666"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A17/manifest.json",
+      "gitBlobSha": "1b4223e9980cba6b6ef5c9905860af8826c13e1c",
+      "metadata": {
+        "id": "A17",
+        "status": "CANDIDATE-DONE",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-road-repeat-test-v03.png",
+          "sha": "44e383603bdd75696887c0be5f6ed8336f4a2bb7"
+        },
+        "checks": {
+          "oppositeEdgesEqual": true,
+          "meanLstar": 35.82126020541295,
+          "originalPixelLstarRange": [
+            29.344700903218303,
+            38.70848210215562
+          ],
+          "curbDeltaE76": [
+            65.32748990014152,
+            64.16665676084382
+          ],
+          "visual": "Gray-brown road texture; no markings or props.",
+          "limits": "Mean L* within range; original minimum 29.34, post-edit individual pixel extrema not measured."
+        },
+        "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged.",
+        "method": "Reuse existing 16×16 tile; opposite edge pixel averaging, repeat 4×4."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A17/sand-pass-road-tile-v01.png",
+          "metadata": {
+            "name": "sand-pass-road-tile-v01.png",
+            "sha": "166713f7c9fe585e320df86b477e450a540c63fa",
+            "dimensions": [
+              16,
+              16
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A17.sand.pass.road.tile.v01.png.166713f7c9fe"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A17/sand-pass-road-repeat-v01.png",
+          "metadata": {
+            "name": "sand-pass-road-repeat-v01.png",
+            "sha": "f61a5f79fcc60c587f8027e6fc0273c7cd1e4537",
+            "dimensions": [
+              64,
+              64
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A17.sand.pass.road.repeat.v01.png.f61a5f79fcc6"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A18/manifest.json",
+      "gitBlobSha": "d8ecad343f79276f73769c1349b852a3348ca5ec",
+      "metadata": {
+        "id": "A18",
+        "status": "CANDIDATE-DONE",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-sand-repeat-test-v03.png",
+          "sha": "960bea0e97a73f1d03564d2017fa5dac67e12ef1"
+        },
+        "checks": {
+          "oppositeEdgesEqual": true,
+          "meanLstar": 73.59356076850759,
+          "visual": "Dry sand texture, no road or decoration; repeat preview visually inspected."
+        },
+        "limits": "Actual engine repetition/perspective remains X-U5 validation. Runtime assets unchanged.",
+        "method": "Reuse existing 16×16 sand texture; opposite edge pixel averaging and 4×4 repeat preview."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A18/sand-pass-sand-tile-v01.png",
+          "metadata": {
+            "name": "sand-pass-sand-tile-v01.png",
+            "sha": "05a06e65c84c35235c1f54e2a043a7abd17e0577",
+            "dimensions": [
+              16,
+              16
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A18.sand.pass.sand.tile.v01.png.05a06e65c84c"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A18/sand-pass-sand-repeat-v01.png",
+          "metadata": {
+            "name": "sand-pass-sand-repeat-v01.png",
+            "sha": "7fc258012b6d58cd3de4a424e6a8397c6245d6c6",
+            "dimensions": [
+              64,
+              64
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A18.sand.pass.sand.repeat.v01.png.7fc258012b6d"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A19/manifest.json",
+      "gitBlobSha": "3991dc79a0962e15b7bfc45d1cc4f5fb0a9a328f",
+      "metadata": {
+        "id": "A19",
+        "status": "CANDIDATE-DONE",
+        "runtimeAdoption": false,
+        "checks": "All five actual PNGs viewed, fixed footline, nearest-neighbor resize, alpha threshold. Decoration barrel slightly muted (not explosive drum); sign remains decorative; no added nine unapproved props.",
+        "limits": "Actual renderer world-size and gameplay/obstacle differentiation remain separate UX gate."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A19/cactus-64-v01.png",
+          "metadata": {
+            "kind": "cactus",
+            "source": "squad/art-concepts/remaster/v13/regions/sand-pass/v04/cactus-crop-v04.png",
+            "sourceSha": "1836f64a6df059bf5ad70f9436d72e40af0aa20a",
+            "name": "cactus-64-v01.png",
+            "sha": "37b11d67aee8adca5d17c083166d30f6710300ef",
+            "bounds": [
+              8,
+              4,
+              55,
+              59
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "cell": [
+              64,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A19.cactus.64.v01.png.37b11d67aee8"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A19/rock-64-v01.png",
+          "metadata": {
+            "kind": "rock",
+            "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/rock-pile-crop-alpha-candidate-v03.png",
+            "sourceSha": "d815dda81175bfaac36ebe81f9e06e174254f048",
+            "name": "rock-64-v01.png",
+            "sha": "891e8dc5c5a03296d7b7781ea9a365b58bb1e24c",
+            "bounds": [
+              4,
+              37,
+              59,
+              59
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "cell": [
+              64,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A19.rock.64.v01.png.891e8dc5c5a0"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A19/barrel-64-v01.png",
+          "metadata": {
+            "kind": "barrel",
+            "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/barrel-crop-alpha-candidate-v03.png",
+            "sourceSha": "a6aeb0cdeafb282374f78c1bb3b53912b37c058c",
+            "name": "barrel-64-v01.png",
+            "sha": "71be96ed3e8361578f9152e9d6e89e0a6c49f755",
+            "bounds": [
+              9,
+              4,
+              54,
+              59
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "cell": [
+              64,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A19.barrel.64.v01.png.71be96ed3e83"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A19/sign-64-v01.png",
+          "metadata": {
+            "kind": "sign",
+            "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/sign-crop-alpha-candidate-v03.png",
+            "sourceSha": "dd5613e25dfdba3d1d24a2f43578ae42bcbbd448",
+            "name": "sign-64-v01.png",
+            "sha": "a49552cd45279be288135b4e21566b411b2ed21f",
+            "bounds": [
+              15,
+              4,
+              48,
+              59
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "cell": [
+              64,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A19.sign.64.v01.png.a49552cd4527"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A19/bush-64-v01.png",
+          "metadata": {
+            "kind": "bush",
+            "source": "squad/art-concepts/remaster/v13/regions/sand-pass/props/dry-grass-crop-alpha-candidate-v03.png",
+            "sourceSha": "3577f5d81f39b3d1f894afac6c7c25858f0e1f7e",
+            "name": "bush-64-v01.png",
+            "sha": "90690bea2c86756db825ccce7b7020c4c8d72f84",
+            "bounds": [
+              4,
+              30,
+              58,
+              59
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "cell": [
+              64,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A19.bush.64.v01.png.90690bea2c86"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A20/manifest.json",
+      "gitBlobSha": "69be23b0bd87be68c729485b175d8c8e0c96ed8c",
+      "metadata": {
+        "id": "A20",
+        "status": "NO-NEW-ART",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-source-v01.png",
+          "sha": "66c813dc1e0e4cc7aaee39e4a0935e9d9cd88767",
+          "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+        },
+        "selected": [
+          {
+            "scale": 1,
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-size-test-14x14-v01.png",
+            "sha": "d607cbbda7cbe0bfd2e5cd73c701bf886bf88691"
+          },
+          {
+            "scale": 2,
+            "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-density2x-test-v01.png",
+            "sha": "c6392d786418b6429561356775da8c98b3881074"
+          }
+        ],
+        "newArtCount": 0,
+        "grid": [
+          3,
+          2
+        ],
+        "cell": [
+          14,
+          14
+        ],
+        "frames": 6,
+        "checks": {
+          "oneXAndTwoXVisual": true,
+          "twoXAlpha": [
+            0,
+            255
+          ],
+          "twoXBounds": [
+            [
+              4,
+              0,
+              22,
+              27
+            ],
+            [
+              4,
+              0,
+              22,
+              27
+            ],
+            [
+              4,
+              0,
+              22,
+              27
+            ],
+            [
+              4,
+              0,
+              22,
+              27
+            ],
+            [
+              4,
+              1,
+              22,
+              27
+            ],
+            [
+              4,
+              0,
+              23,
+              27
+            ]
+          ],
+          "footline": 27,
+          "allFramesNonempty": true
+        },
+        "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+        "decision": "Blue uniform, rear view, small rifle visible; 4 walk+2 idle. Runtime muzzle metadata must be calibrated when adopting."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A21/manifest.json",
+      "gitBlobSha": "f06c12babeb74a2e31afe9400bba3e1e2bac5ce2",
+      "metadata": {
+        "id": "A21",
+        "status": "NO-NEW-ART",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-source-v01.png",
+          "sha": "8a4510c50e5ce82143e285f78dd0ab63e563d5dd",
+          "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+        },
+        "selected": [
+          {
+            "scale": 1,
+            "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-size-test-18x18-v01.png",
+            "sha": "b470040cf4e803b12511d61746ddbb6040c7780e"
+          },
+          {
+            "scale": 2,
+            "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-density2x-test-v01.png",
+            "sha": "bfd476e3f12131a030ee8e75973d464531223bc4"
+          }
+        ],
+        "newArtCount": 0,
+        "grid": [
+          3,
+          2
+        ],
+        "cell": [
+          18,
+          18
+        ],
+        "frames": 6,
+        "checks": {
+          "oneXAndTwoXVisual": true,
+          "twoXAlpha": [
+            0,
+            255
+          ],
+          "twoXBounds": [
+            [
+              5,
+              1,
+              29,
+              35
+            ],
+            [
+              5,
+              1,
+              30,
+              35
+            ],
+            [
+              5,
+              1,
+              30,
+              35
+            ],
+            [
+              5,
+              0,
+              30,
+              35
+            ],
+            [
+              5,
+              1,
+              29,
+              35
+            ],
+            [
+              5,
+              1,
+              29,
+              35
+            ]
+          ],
+          "footline": 35,
+          "allFramesNonempty": true
+        },
+        "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+        "decision": "Both v01/v02 1x/2x viewed; select v01 for larger readable silhouette and gold insignia. v02 retained as alternate. Runtime muzzle alignment separate."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A22/manifest.json",
+      "gitBlobSha": "7faf82eaa668ea410d039ae5ac10619555b5c941",
+      "metadata": {
+        "id": "A22",
+        "status": "NO-NEW-ART",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-source-v01.png",
+          "sha": "eccd003dfd53a59258b51acf3d36d6c832d9ed81",
+          "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+        },
+        "selected": [
+          {
+            "scale": 1,
+            "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-size-test-v01.png",
+            "sha": "59f952047d2f0d684b15d521d212080e5380cfa1"
+          },
+          {
+            "scale": 2,
+            "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-density2x-test-v01.png",
+            "sha": "075b944dca7d66f5728d366b61f645b882383e8b"
+          }
+        ],
+        "newArtCount": 0,
+        "grid": [
+          3,
+          2
+        ],
+        "cell": [
+          22,
+          22
+        ],
+        "frames": 6,
+        "checks": {
+          "oneXAndTwoXVisual": true,
+          "twoXAlpha": [
+            0,
+            255
+          ],
+          "twoXBounds": [
+            [
+              3,
+              1,
+              39,
+              43
+            ],
+            [
+              4,
+              0,
+              39,
+              43
+            ],
+            [
+              4,
+              1,
+              39,
+              43
+            ],
+            [
+              3,
+              0,
+              39,
+              43
+            ],
+            [
+              3,
+              1,
+              39,
+              43
+            ],
+            [
+              3,
+              1,
+              39,
+              43
+            ]
+          ],
+          "footline": 43,
+          "allFramesNonempty": true
+        },
+        "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+        "decision": "Heavier armor and shoulder plates distinguish tier. Exact shield/muzzle occlusion and anchor remain runtime adoption checks."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A23/manifest.json",
+      "gitBlobSha": "39dae6e380225c54e0a57fb89b432f261fb1ec10",
+      "metadata": {
+        "id": "A23",
+        "status": "NO-NEW-ART",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-source-v01.png",
+          "sha": "d3bd7bc930b5eedfef4363a750e1014ab5cdc09d",
+          "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+        },
+        "selected": [
+          {
+            "scale": 1,
+            "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-size-test-v01.png",
+            "sha": "9076bf921ea4921d31349bc9896151e61fde8bbc"
+          },
+          {
+            "scale": 2,
+            "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-density2x-test-v01.png",
+            "sha": "3cf065617fe91a679dfd76c99025629a53ce4f13"
+          }
+        ],
+        "newArtCount": 0,
+        "grid": [
+          3,
+          2
+        ],
+        "cell": [
+          30,
+          22
+        ],
+        "frames": 6,
+        "checks": {
+          "oneXAndTwoXVisual": true,
+          "twoXAlpha": [
+            0,
+            255
+          ],
+          "twoXBounds": [
+            [
+              11,
+              0,
+              47,
+              43
+            ],
+            [
+              11,
+              1,
+              47,
+              43
+            ],
+            [
+              11,
+              1,
+              47,
+              43
+            ],
+            [
+              11,
+              1,
+              47,
+              43
+            ],
+            [
+              11,
+              1,
+              47,
+              43
+            ],
+            [
+              11,
+              1,
+              47,
+              43
+            ]
+          ],
+          "footline": 43,
+          "allFramesNonempty": true
+        },
+        "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+        "decision": "Tank tracks, gold markings, blue body and vertical barrel legible; physical muzzle/vehicle footprint separate runtime check."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A24/manifest.json",
+      "gitBlobSha": "2405a5c1ce3ffed8ca87e4db87df833610e241fa",
+      "metadata": {
+        "id": "A24",
+        "status": "NO-NEW-ART",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/allies/medic/medic-source-v01.png",
+          "sha": "5f9ecb129092ad6e768176de64a32556cdeaa7e5",
+          "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+        },
+        "selected": [
+          {
+            "scale": 1,
+            "path": "squad/art-concepts/remaster/v13/allies/medic/medic-size-test-v01.png",
+            "sha": "ba65724ac8ebeffa748e9ab07c5061d4a2a8d6cb"
+          },
+          {
+            "scale": 2,
+            "path": "squad/art-concepts/remaster/v13/allies/medic/medic-density2x-test-v01.png",
+            "sha": "2a6de9f7c42844e3c542095680747306532ad5be"
+          }
+        ],
+        "newArtCount": 0,
+        "grid": [
+          3,
+          2
+        ],
+        "cell": [
+          14,
+          14
+        ],
+        "frames": 6,
+        "checks": {
+          "oneXAndTwoXVisual": true,
+          "twoXAlpha": [
+            0,
+            255
+          ],
+          "twoXBounds": [
+            [
+              5,
+              0,
+              22,
+              27
+            ],
+            [
+              5,
+              0,
+              22,
+              27
+            ],
+            [
+              5,
+              0,
+              22,
+              27
+            ],
+            [
+              5,
+              0,
+              22,
+              27
+            ],
+            [
+              5,
+              0,
+              22,
+              27
+            ],
+            [
+              5,
+              0,
+              22,
+              27
+            ]
+          ],
+          "footline": 27,
+          "allFramesNonempty": true
+        },
+        "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+        "decision": "White/pink role recognizable. Existing glow/hurt runtime variants retained; derive/verify applied bitmap tint during UX adoption."
+      },
+      "records": [],
       "status": "HOLD"
     }
   ]
