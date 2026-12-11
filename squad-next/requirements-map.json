@@ -1,133 +1,1006 @@
 {
   "source": "../squad/work/base-remaster/BR-C-REQUIREMENTS.md",
-  "note": "Navigational map only. partial-contract does not mean implementation or acceptance PASS. Delivery plan owns milestones.",
-  "groups": [
+  "design": "../squad/work/base-remaster/br-c-design/README.md",
+  "note": "Navigational map only. status: contract-ready = types/schema/validators fixed and tested in src/contracts (not implementation); design-complete = algorithm/state transitions fixed in the DIP, implementation not started; data-pending = engine design complete, owner-approved data still to be supplied; hold = requirement itself is HOLD. No requirement is implemented or accepted yet: V01-V22, I01-I12, Q01-Q07, A101-A312 are registered todos (HOLD), never PASS. Task IDs: br-c-design/work-packages.md. Delivery plan owns milestones and approval gates.",
+  "implementation": "not-started (except partial A01 port in src/battle/common/math.ts)",
+  "requirements": [
     {
-      "ids": [
-        "EV01",
-        "EV02",
-        "DT01"
+      "id": "EV01",
+      "summary": "안정 scene ID·단일 실행·4종",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-01-content-compiler.md",
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md"
       ],
-      "files": [
+      "stage": "V0→V1",
+      "tasks": [
+        "V0-03",
+        "V0-08",
+        "V1-03",
+        "V1-08"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
         "src/contracts/condition.ts",
+        "src/contracts/schema.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts"
+      ],
+      "tests": "catalog.test(duplicate, policy, feature-unlocked 트리거) / EV01-a/f, DT01-c",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "EV02",
+      "summary": "시점·사건·복합·부정 조건",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-01-content-compiler.md",
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md",
+        "../squad/work/base-remaster/br-c-design/DIP-02-state-save-settlement.md"
+      ],
+      "stage": "V0",
+      "tasks": [
+        "V0-02",
+        "V0-09"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/condition.ts",
+        "src/contracts/schema.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/save.ts",
+        "src/contracts/determinism.ts"
+      ],
+      "tests": "condition.test(삼값, schema), catalog.test(context, feature-unlocked 참조·once) / EV02-a, Q05",
+      "status": [
+        "contract-ready"
+      ]
+    },
+    {
+      "id": "EV03",
+      "summary": "필수 순서·전투 전후",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md",
+        "../squad/work/base-remaster/br-c-design/DIP-04-runner-boss-kits.md"
+      ],
+      "stage": "V0",
+      "tasks": [
+        "V0-08",
+        "V0-10"
+      ],
+      "contracts": [
+        "src/contracts/condition.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/battle.ts",
+        "src/contracts/determinism.ts"
+      ],
+      "tests": "— / EV03-a, I01, V01/V02",
+      "status": [
+        "design-complete"
+      ]
+    },
+    {
+      "id": "EV04",
+      "summary": "선택 장면 노출·경합·이월",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md"
+      ],
+      "stage": "V1",
+      "tasks": [
+        "V1-08"
+      ],
+      "contracts": [
+        "src/contracts/condition.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts"
+      ],
+      "tests": "— / EV04-a/b, I06",
+      "status": [
+        "design-complete"
+      ]
+    },
+    {
+      "id": "EV05",
+      "summary": "최초/반복/늦은 회상·생략",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md"
+      ],
+      "stage": "V1",
+      "tasks": [
+        "V1-08"
+      ],
+      "contracts": [
+        "src/contracts/condition.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts"
+      ],
+      "tests": "catalog.test(recall/repeat 규칙) / EV05-a",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "EV06",
+      "summary": "모닥불·인연1~5",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md"
+      ],
+      "stage": "V1",
+      "tasks": [
+        "V1-09"
+      ],
+      "contracts": [
+        "src/contracts/condition.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts"
+      ],
+      "tests": "— / EV06-a/b, I07",
+      "status": [
+        "design-complete",
+        "data-pending"
+      ]
+    },
+    {
+      "id": "EV07",
+      "summary": "읽기 전용 다시보기·스킵/열람",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md",
+        "../squad/work/base-remaster/br-c-design/DIP-09-ui-render-art-audio-input.md"
+      ],
+      "stage": "V0(스킵)→V1(재열람·다시보기)",
+      "tasks": [
+        "V0-08",
+        "V1-10"
+      ],
+      "contracts": [
+        "src/contracts/condition.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/ports.ts",
+        "src/contracts/query.ts",
+        "src/contracts/battle.ts"
+      ],
+      "tests": "scene.test(frameAt 순수) / EV07-a",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "EV08",
+      "summary": "전투 전후·스킬·성장 반응",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md",
+        "../squad/work/base-remaster/br-c-design/DIP-09-ui-render-art-audio-input.md"
+      ],
+      "stage": "V1",
+      "tasks": [
+        "V1-08"
+      ],
+      "contracts": [
+        "src/contracts/condition.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/ports.ts",
+        "src/contracts/query.ts",
+        "src/contracts/battle.ts"
+      ],
+      "tests": "— / EV08 반응 1회",
+      "status": [
+        "design-complete",
+        "data-pending"
+      ]
+    },
+    {
+      "id": "VN01",
+      "summary": "화자·초상·표정·복수 화자",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-09-ui-render-art-audio-input.md",
+        "../squad/work/base-remaster/br-c-design/DIP-01-content-compiler.md"
+      ],
+      "stage": "V0",
+      "tasks": [
+        "V0-08"
+      ],
+      "contracts": [
+        "src/contracts/ports.ts",
+        "src/contracts/query.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/battle.ts",
+        "src/contracts/catalog.ts",
+        "src/contracts/condition.ts",
+        "src/contracts/schema.ts"
+      ],
+      "tests": "catalog.test(speaker/portrait 참조) / VN01-a",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "VN02",
+      "summary": "대사·터치·스킵·제한 선택지",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md",
+        "../squad/work/base-remaster/br-c-design/DIP-09-ui-render-art-audio-input.md"
+      ],
+      "stage": "V0→V1",
+      "tasks": [
+        "V0-08",
+        "V1-10"
+      ],
+      "contracts": [
+        "src/contracts/condition.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/ports.ts",
+        "src/contracts/query.ts",
+        "src/contracts/battle.ts"
+      ],
+      "tests": "catalog.test(choice 2~4, 중복) / VN02-a",
+      "status": [
+        "contract-ready"
+      ]
+    },
+    {
+      "id": "VN03",
+      "summary": "배경·CG·대체",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-09-ui-render-art-audio-input.md"
+      ],
+      "stage": "V0",
+      "tasks": [
+        "V0-08"
+      ],
+      "contracts": [
+        "src/contracts/ports.ts",
+        "src/contracts/query.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/battle.ts"
+      ],
+      "tests": "scene.test(cg fold) / VN03-a, V19",
+      "status": [
+        "contract-ready",
+        "data-pending"
+      ]
+    },
+    {
+      "id": "VN04",
+      "summary": "연출 명령·음향",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-09-ui-render-art-audio-input.md"
+      ],
+      "stage": "V0→V1",
+      "tasks": [
+        "V0-08"
+      ],
+      "contracts": [
+        "src/contracts/ports.ts",
+        "src/contracts/query.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/battle.ts"
+      ],
+      "tests": "scene.test(cue 분리) / VN04",
+      "status": [
+        "contract-ready"
+      ]
+    },
+    {
+      "id": "VN05",
+      "summary": "재생 기록·CG 접근 제어",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-08-growth-economy.md",
+        "../squad/work/base-remaster/br-c-design/DIP-09-ui-render-art-audio-input.md"
+      ],
+      "stage": "V1→V3",
+      "tasks": [
+        "V1-10",
+        "V3-04"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/ports.ts",
+        "src/contracts/query.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/battle.ts"
+      ],
+      "tests": "— / GR05-a, 누출 검사",
+      "status": [
+        "design-complete"
+      ]
+    },
+    {
+      "id": "BT01",
+      "summary": "캠페인·순찰·무한 공통 전투",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-04-runner-boss-kits.md",
+        "../squad/work/base-remaster/br-c-design/DIP-05-endless.md"
+      ],
+      "stage": "V0→V3",
+      "tasks": [
+        "V0-05",
+        "V0-06",
+        "V3-01"
+      ],
+      "contracts": [
+        "src/contracts/battle.ts",
+        "src/contracts/determinism.ts",
+        "src/contracts/catalog.ts",
+        "src/battle/common/math.ts"
+      ],
+      "tests": "determinism.test(RNG), boundaries.test / V07, BT05-a",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "BT02",
+      "summary": "이동·사격·병력·게이트·장애물",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-04-runner-boss-kits.md"
+      ],
+      "stage": "V0→V3",
+      "tasks": [
+        "V0-05",
+        "V0-06",
+        "V1-02",
+        "V2-08",
+        "V3-10",
+        "V3-11"
+      ],
+      "contracts": [
+        "src/contracts/battle.ts",
+        "src/contracts/determinism.ts",
+        "src/battle/common/math.ts"
+      ],
+      "tests": "math.test(게이트·반경), catalog.test(후반 메커닉 shape·params 키 집합) / BT02-a~d, V03",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "BT03",
+      "summary": "총기3·탄종8·특수병4·대장/지원·스킬",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-04-runner-boss-kits.md",
+        "../squad/work/base-remaster/br-c-design/DIP-08-growth-economy.md"
+      ],
+      "stage": "V0(스킬)→V3",
+      "tasks": [
+        "V0-11",
+        "V1-02",
+        "V1-06",
+        "V3-03"
+      ],
+      "contracts": [
+        "src/contracts/battle.ts",
+        "src/contracts/determinism.ts",
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts"
+      ],
+      "tests": "catalog.test(scalar) / BT03-a",
+      "status": [
+        "design-complete",
+        "data-pending"
+      ]
+    },
+    {
+      "id": "BT04",
+      "summary": "적·보스·컷인/VFX",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-04-runner-boss-kits.md",
+        "../squad/work/base-remaster/br-c-design/DIP-09-ui-render-art-audio-input.md"
+      ],
+      "stage": "V0→V3",
+      "tasks": [
+        "V0-06",
+        "V1-02",
+        "V2-08",
+        "V3-10",
+        "V3-11"
+      ],
+      "contracts": [
+        "src/contracts/battle.ts",
+        "src/contracts/determinism.ts",
+        "src/contracts/ports.ts",
+        "src/contracts/query.ts",
+        "src/contracts/scene.ts"
+      ],
+      "tests": "catalog.test(behavior 16종 params) / BT04-a, BT02-c, V04",
+      "status": [
+        "design-complete",
+        "data-pending"
+      ]
+    },
+    {
+      "id": "BT05",
+      "summary": "판 내 성장·카드/유물/시너지",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-05-endless.md"
+      ],
+      "stage": "V3",
+      "tasks": [
+        "V3-01",
+        "V3-02"
+      ],
+      "contracts": [
+        "src/contracts/battle.ts",
         "src/contracts/catalog.ts"
       ],
-      "tests": [
-        "tests/catalog.test.mjs"
-      ],
-      "stage": "V0",
-      "status": "partial-contract"
+      "tests": "— / BT05-a~e",
+      "status": [
+        "design-complete"
+      ]
     },
     {
-      "ids": [
-        "EV03",
-        "EV07",
-        "VN01",
-        "VN02",
-        "VN03",
-        "VN04",
-        "VN05",
-        "ST03",
-        "AS01"
-      ],
-      "files": [
-        "src/contracts/catalog.ts",
-        "src/contracts/save.ts"
-      ],
-      "tests": [
-        "tests/catalog.test.mjs",
-        "tests/v0-acceptance.test.mjs"
+      "id": "BT06",
+      "summary": "실제 승패·별·정산",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-02-state-save-settlement.md",
+        "../squad/work/base-remaster/br-c-design/DIP-04-runner-boss-kits.md"
       ],
       "stage": "V0",
-      "status": "partial-contract"
-    },
-    {
-      "ids": [
-        "BT01",
-        "BT02",
-        "BT04",
-        "BT06",
-        "GR02",
-        "ST02"
+      "tasks": [
+        "V0-09"
       ],
-      "files": [
-        "src/contracts/battle.ts",
-        "src/battle/common/math.ts",
-        "src/contracts/save.ts"
-      ],
-      "tests": [
-        "tests/math.test.mjs",
-        "tests/save-contract.suite.mjs",
-        "tests/v0-acceptance.test.mjs"
-      ],
-      "stage": "V0",
-      "status": "partial-contract"
-    },
-    {
-      "ids": [
-        "SV01",
-        "SV02",
-        "SV03",
-        "ST01",
-        "ST04",
-        "GR01"
-      ],
-      "files": [
+      "contracts": [
+        "src/contracts/state.ts",
         "src/contracts/save.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/determinism.ts",
         "src/contracts/battle.ts"
       ],
-      "tests": [
-        "tests/save-contract.suite.mjs",
-        "tests/v0-acceptance.test.mjs"
+      "tests": "commands.test(결과 위조 불가), save-contract.suite(오라클) / BT06-a, V05/V06",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "DF01",
+      "summary": "첫 경보·결성·직접 방어",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-06-defense.md"
+      ],
+      "stage": "V2",
+      "tasks": [
+        "V2-01",
+        "V2-02"
+      ],
+      "contracts": [
+        "src/contracts/battle.ts",
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts"
+      ],
+      "tests": "catalog.test(mandatory 경보 불변식, UD-02) / DF01-a/b/c, I04",
+      "status": [
+        "contract-ready",
+        "design-complete",
+        "data-pending"
+      ]
+    },
+    {
+      "id": "DF02",
+      "summary": "병과5·장비·시설8·슬롯",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-06-defense.md"
+      ],
+      "stage": "V2",
+      "tasks": [
+        "V2-01"
+      ],
+      "contracts": [
+        "src/contracts/battle.ts",
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts"
+      ],
+      "tests": "— / DF02-a",
+      "status": [
+        "design-complete",
+        "data-pending"
+      ]
+    },
+    {
+      "id": "DF03",
+      "summary": "웨이브·파손·복구",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-06-defense.md"
+      ],
+      "stage": "V2",
+      "tasks": [
+        "V2-02"
+      ],
+      "contracts": [
+        "src/contracts/battle.ts",
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts"
+      ],
+      "tests": "— / DF03-a/b",
+      "status": [
+        "design-complete"
+      ]
+    },
+    {
+      "id": "DF04",
+      "summary": "직접/자동/위임·실패·주민·부상",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-06-defense.md"
+      ],
+      "stage": "V2",
+      "tasks": [
+        "V2-01"
+      ],
+      "contracts": [
+        "src/contracts/battle.ts",
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts"
+      ],
+      "tests": "catalog.test(oddsAt) / DF04-a~e(day 불변 UD-06), Q03",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "TW01",
+      "summary": "최초 개방·외형·안전",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-07-village-npc-services.md"
+      ],
+      "stage": "V1",
+      "tasks": [
+        "V1-04",
+        "V1-05"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/query.ts"
+      ],
+      "tests": "— / TW01-a, V20",
+      "status": [
+        "design-complete"
+      ]
+    },
+    {
+      "id": "TW02",
+      "summary": "NPC 생애주기·서비스",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-07-village-npc-services.md"
+      ],
+      "stage": "V1→V3",
+      "tasks": [
+        "V1-03",
+        "V1-04"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/query.ts"
+      ],
+      "tests": "catalog.test(npc 지급 검증) / ST01-a, TW02-a/b",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "TW03",
+      "summary": "일상/공동/인연 진입",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md",
+        "../squad/work/base-remaster/br-c-design/DIP-07-village-npc-services.md"
+      ],
+      "stage": "V1",
+      "tasks": [
+        "V1-08",
+        "V1-09"
+      ],
+      "contracts": [
+        "src/contracts/condition.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/catalog.ts",
+        "src/contracts/query.ts"
+      ],
+      "tests": "— / TW03-a",
+      "status": [
+        "design-complete"
+      ]
+    },
+    {
+      "id": "GR01",
+      "summary": "레벨/성급/인연 점수/모닥불",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-08-growth-economy.md",
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md"
+      ],
+      "stage": "V1",
+      "tasks": [
+        "V1-06",
+        "V1-09"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/condition.ts",
+        "src/contracts/scene.ts"
+      ],
+      "tests": "state.test(roster 범위) / GR01 소유 전 인연 0",
+      "status": [
+        "design-complete"
+      ]
+    },
+    {
+      "id": "GR02",
+      "summary": "영구 강화·편성",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-08-growth-economy.md"
+      ],
+      "stage": "V1",
+      "tasks": [
+        "V1-06"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts"
+      ],
+      "tests": "— / GR02-a/b",
+      "status": [
+        "design-complete",
+        "data-pending"
+      ]
+    },
+    {
+      "id": "GR03",
+      "summary": "연구·보장 개발 분리",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-08-growth-economy.md",
+        "../squad/work/base-remaster/br-c-design/DIP-07-village-npc-services.md"
+      ],
+      "stage": "V3",
+      "tasks": [
+        "V3-03"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/query.ts"
+      ],
+      "tests": "catalog.test(note 비용·소유 게이트 거부) / GR03-a, I08",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "GR04",
+      "summary": "재화·상점·호출·파견",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-08-growth-economy.md"
+      ],
+      "stage": "V2",
+      "tasks": [
+        "V2-05"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts"
+      ],
+      "tests": "catalog.test(상점 소유 지급 거부), determinism.test(키드 롤) / GR04-a~c",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "GR05",
+      "summary": "유물/캐릭터/CG/이야기 도감",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-08-growth-economy.md",
+        "../squad/work/base-remaster/br-c-design/DIP-05-endless.md"
+      ],
+      "stage": "V3",
+      "tasks": [
+        "V3-04"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/battle.ts"
+      ],
+      "tests": "— / GR05-a",
+      "status": [
+        "design-complete"
+      ]
+    },
+    {
+      "id": "ST01",
+      "summary": "발견/동행/정착/소유/편성/현장 독립",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-07-village-npc-services.md",
+        "../squad/work/base-remaster/br-c-design/DIP-02-state-save-settlement.md"
+      ],
+      "stage": "V0→V1",
+      "tasks": [
+        "V0-09",
+        "V1-03"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/state.ts",
+        "src/contracts/query.ts",
+        "src/contracts/save.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/determinism.ts"
+      ],
+      "tests": "state.test(npc≠roster) / ST01-a/b, I05",
+      "status": [
+        "contract-ready",
+        "design-complete",
+        "hold"
+      ]
+    },
+    {
+      "id": "ST02",
+      "summary": "회차/월드/판·앵커",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-01-content-compiler.md",
+        "../squad/work/base-remaster/br-c-design/DIP-04-runner-boss-kits.md"
       ],
       "stage": "V0",
-      "status": "partial-contract"
+      "tasks": [
+        "V0-03"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/condition.ts",
+        "src/contracts/schema.ts",
+        "src/contracts/battle.ts",
+        "src/contracts/determinism.ts"
+      ],
+      "tests": "catalog.test(위치 유일·cycle) / A101",
+      "status": [
+        "contract-ready"
+      ]
     },
     {
-      "ids": [
-        "BT03"
+      "id": "ST03",
+      "summary": "완료/자격/표시/스킵/열람/ack/보상 분리",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-02-state-save-settlement.md",
+        "../squad/work/base-remaster/br-c-design/DIP-03-events-scenes-bond.md"
       ],
-      "files": [
+      "stage": "V0→V1",
+      "tasks": [
+        "V0-08",
+        "V0-09"
+      ],
+      "contracts": [
+        "src/contracts/state.ts",
+        "src/contracts/save.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/determinism.ts",
+        "src/contracts/condition.ts",
+        "src/contracts/scene.ts"
+      ],
+      "tests": "state.test(notice), commands.test / ST03-a, EV07-a",
+      "status": [
+        "contract-ready"
+      ]
+    },
+    {
+      "id": "ST04",
+      "summary": "해금·상한·별·성급·올3성 분리",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-02-state-save-settlement.md",
+        "../squad/work/base-remaster/br-c-design/DIP-08-growth-economy.md"
+      ],
+      "stage": "V1→V3",
+      "tasks": [
+        "V1-03",
+        "V3-05"
+      ],
+      "contracts": [
+        "src/contracts/state.ts",
+        "src/contracts/save.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/determinism.ts",
+        "src/contracts/catalog.ts"
+      ],
+      "tests": "condition.test(metric), catalog.test / ST04-a/b, I09",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "SV01",
+      "summary": "신규 저장·정산 트랜잭션",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-02-state-save-settlement.md"
+      ],
+      "stage": "V0",
+      "tasks": [
+        "V0-04",
+        "V0-09"
+      ],
+      "contracts": [
+        "src/contracts/state.ts",
+        "src/contracts/save.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/determinism.ts"
+      ],
+      "tests": "state.test, save-contract.suite / SV01-a~d, Q07-a",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "SV02",
+      "summary": "복구·결정론",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-02-state-save-settlement.md",
+        "../squad/work/base-remaster/br-c-design/DIP-04-runner-boss-kits.md",
+        "../squad/work/base-remaster/br-c-design/DIP-10-integration-verification-release.md"
+      ],
+      "stage": "V0",
+      "tasks": [
+        "V0-06",
+        "V0-12"
+      ],
+      "contracts": [
+        "src/contracts/state.ts",
+        "src/contracts/save.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/determinism.ts",
         "src/contracts/battle.ts"
       ],
-      "tests": [
-        "tests/v0-acceptance.test.mjs"
-      ],
-      "stage": "V0 L2 skill only",
-      "status": "partial-contract"
+      "tests": "determinism.test(골든), scene.test / V07~V13, SV02-a/b",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
     },
     {
-      "ids": [
-        "EV04",
-        "EV05",
-        "EV06",
-        "EV08",
-        "BT05",
-        "DF01",
-        "DF02",
-        "DF03",
-        "DF04",
-        "TW01",
-        "TW02",
-        "TW03",
-        "GR03",
-        "GR04",
-        "GR05"
+      "id": "SV03",
+      "summary": "폐기 설정 제거·신규 분리",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-01-content-compiler.md",
+        "../squad/work/base-remaster/br-c-design/DIP-02-state-save-settlement.md"
       ],
-      "files": [],
-      "tests": [],
-      "stage": "V1–V3 per delivery plan",
-      "status": "not-started"
+      "stage": "V0",
+      "tasks": [
+        "V0-03",
+        "V0-04"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/condition.ts",
+        "src/contracts/schema.ts",
+        "src/contracts/state.ts",
+        "src/contracts/save.ts",
+        "src/contracts/commands.ts",
+        "src/contracts/determinism.ts"
+      ],
+      "tests": "state.test(legacy·rulesId 필드 거부), boundaries.test(squad/ import 금지), catalog.test(draft 거부) / V16, Q06, Q07-a",
+      "status": [
+        "contract-ready"
+      ]
     },
     {
-      "ids": [
-        "HL01",
-        "HL02"
+      "id": "DT01",
+      "summary": "MD SSOT→승인 실행 데이터",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-01-content-compiler.md"
       ],
-      "files": [],
-      "tests": [],
-      "stage": "HOLD per requirements",
-      "status": "hold"
+      "stage": "V0→V3",
+      "tasks": [
+        "V0-03",
+        "V1-01",
+        "V2-04",
+        "V3-09",
+        "V3-05"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/condition.ts",
+        "src/contracts/schema.ts"
+      ],
+      "tests": "catalog.test 전체 / DT01-a~e, Q07",
+      "status": [
+        "contract-ready",
+        "design-complete"
+      ]
+    },
+    {
+      "id": "AS01",
+      "summary": "에셋 ID·승인·대체",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-01-content-compiler.md",
+        "../squad/work/base-remaster/br-c-design/DIP-09-ui-render-art-audio-input.md"
+      ],
+      "stage": "V0→V3",
+      "tasks": [
+        "V0-03",
+        "V0-07",
+        "V0-08",
+        "V3-06"
+      ],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/condition.ts",
+        "src/contracts/schema.ts",
+        "src/contracts/ports.ts",
+        "src/contracts/query.ts",
+        "src/contracts/scene.ts",
+        "src/contracts/battle.ts"
+      ],
+      "tests": "catalog.test(슬롯 registry·alias·rect/clip) / AS01-a/b/c, V18/V19",
+      "status": [
+        "contract-ready",
+        "data-pending",
+        "hold"
+      ]
+    },
+    {
+      "id": "HL01",
+      "summary": "미확정 수치",
+      "dips": [
+        "../squad/work/base-remaster/br-c-design/DIP-01-content-compiler.md"
+      ],
+      "stage": "전 단계",
+      "tasks": [],
+      "contracts": [
+        "src/contracts/catalog.ts",
+        "src/contracts/condition.ts",
+        "src/contracts/schema.ts"
+      ],
+      "tests": "catalog.test(release provisional 거부)",
+      "status": [
+        "hold"
+      ]
+    },
+    {
+      "id": "HL02",
+      "summary": "DLC",
+      "dips": [],
+      "stage": "—",
+      "tasks": [],
+      "contracts": [],
+      "tests": "범위 밖 확인",
+      "status": [
+        "hold"
+      ]
     }
   ]
 }

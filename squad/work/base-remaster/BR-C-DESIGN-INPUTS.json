@@ -134,7 +134,10 @@
       "dataSources": [
         "scene-index",
         "character-art",
-        "art-scenes"
+        "art-scenes",
+        "delivery-demands",
+        "delivery-assets",
+        "delivery-bindings"
       ],
       "codeProbes": [
         {

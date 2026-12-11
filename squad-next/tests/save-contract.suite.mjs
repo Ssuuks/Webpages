@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-/** Register against a real adapter once V0-04 exists. No fake repository or PASS yet.
+/** Register against the real IndexedDB adapter once V0-04 exists. No fake repository or PASS yet.
  * openFresh returns a new, isolated storage namespace; close deletes only that namespace.
- * initial is a valid V0 fixture supplied by the adapter owner, not product save data.
+ * initial is a valid envelope fixture (SaveEnvelopeSchema) supplied by the adapter owner.
  */
 export function registerSaveContract(openFresh, initial) {
   test("SV01/Q02: initialize once, stale revision and stale writer rejected", async () => {
@@ -26,6 +26,9 @@ export function registerSaveContract(openFresh, initial) {
       const good = {revision:takeover.value.revision,writerEpoch:takeover.value.writerEpoch,active:{kind:"none"}};
       assert.deepEqual(await repo.commit({...good,active:{kind:"settlement",runId:"not-active"}},next), {ok:false,reason:"stale"});
       assert.deepEqual((await repo.read()).value,takeover.value);
+      assert.deepEqual(await repo.commit(good,{...next,revision:next.revision+1}), {ok:false,reason:"stale"}); // must be +1
+      assert.deepEqual(await repo.commit(good,{...next,writerEpoch:next.writerEpoch+1}), {ok:false,reason:"stale"}); // epoch fixed
+      assert.deepEqual(await repo.commit(good,{...next,game:{...next.game,wallet:{coin:-1}}}), {ok:false,reason:"invalid"});
       assert.equal((await repo.commit(good,next)).ok,true);
       assert.deepEqual(await repo.commit(good,next), {ok:false,reason:"stale"});
       assert.deepEqual((await repo.read()).value,next);
@@ -33,21 +36,37 @@ export function registerSaveContract(openFresh, initial) {
   });
 }
 
-/** Settlement oracle: call on real snapshots before/after settlement and retry.
- * Rewards come from the independently calculated expected policy, including possible loss coins.
+/** Settlement oracle (DIP-02 §settleRun): call on real envelopes before/after op:settle and after a
+ * retried op:settle of the same runId. `expected` is computed independently from the catalog
+ * reward table (not by calling the implementation), including loss coins.
  */
 export function assertSettlement(before, after, retry, result, expected) {
-  const {runId,stageId,outcome,stars} = result;
-  const prior = before.game.campaign.bestStars[stageId] ?? 0;
-  assert.equal(after.game.campaign.bestStars[stageId] ?? 0, outcome === "win" ? Math.max(prior,stars) : prior);
-  assert.deepEqual(after.game.runReceipts[runId].result,result);
-  assert.deepEqual(after.game.runReceipts[runId].rewards,expected.rewards);
-  assert.deepEqual(after.game.runReceipts[runId].grants,expected.grants);
-  for (const [currency,delta] of Object.entries(expected.rewards)) {
-    assert.equal(after.game.balances[currency],(before.game.balances[currency] ?? 0)+delta);
+  const {runId, outcome} = result;
+  const g0 = before.game, g1 = after.game;
+  if (result.mode === "campaign" || result.mode === "patrol") {
+    const prior = g0.campaign.stages[result.stageId]?.bestStars ?? 0;
+    const now = g1.campaign.stages[result.stageId]?.bestStars ?? 0;
+    assert.equal(now, outcome === "win" ? Math.max(prior, result.stars) : prior);
   }
-  for (const actor of expected.grants) assert.ok(Object.hasOwn(after.game.roster,actor));
-  if (outcome !== "win") assert.deepEqual(after.game.roster,before.game.roster);
-  assert.deepEqual(retry.game,after.game);
-  assert.deepEqual(retry.active,after.active);
+  const receipt = g1.receipts.runs[runId];
+  assert.ok(receipt, "run receipt written in the same commit");
+  assert.equal(receipt.outcome, outcome);
+  assert.deepEqual(receipt.rewards, expected.rewards);
+  assert.deepEqual([...receipt.grantKeys].sort(), [...expected.grantKeys].sort());
+  // wallet: the FULL expected delta. Defaults to the reward table amounts; callers add first-win currency
+  // grants, dispatch returns and expiry penalties they computed independently (expected.walletDelta).
+  const walletDelta = expected.walletDelta ?? expected.rewards;
+  for (const c of new Set([...Object.keys(walletDelta), ...Object.keys(g0.wallet), ...Object.keys(g1.wallet)]))
+    assert.equal(g1.wallet[c] ?? 0, (g0.wallet[c] ?? 0) + (walletDelta[c] ?? 0), "wallet " + c);
+  for (const key of expected.grantKeys) { assert.ok(g1.receipts.grants[key]); assert.ok(!g0.receipts.grants[key]); }
+  // ownership: exactly the expected new roster keys (shards/levels may change via dispatch returns)
+  const joined = Object.keys(g1.roster).filter(k => !Object.hasOwn(g0.roster, k)).sort();
+  assert.deepEqual(joined, [...(expected.actorsJoined ?? [])].sort());
+  // logical day advances once per settled sortie (campaign/patrol/endless); not on abort or defense
+  const advances = outcome !== "aborted" && result.mode !== "defense";
+  assert.equal(g1.counters.day, g0.counters.day + (advances ? 1 : 0));
+  assert.equal(after.active?.kind === "settlement", false);
+  assert.equal(retry.revision, after.revision);          // retried settle is a no-op (receipt replay)
+  assert.deepEqual(retry.game, after.game);
+  assert.deepEqual(retry.active, after.active);
 }
