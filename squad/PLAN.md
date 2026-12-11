@@ -12,22 +12,70 @@
 
 | ID | 할 일 / 종료 산출물 | 역할 | 선행 | 상태 | PR·정본 |
 |---|---|---|---|---|---|
-| AR-01~04 | 전체 기존 기능 수용형 상세 아키텍처·규칙·계약·247 배정·구현/검증 계획 | 설계 총괄 | #275/#277/#278 머지 | 완료 (#279 머지) | [AR 상세](work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md), [247 배정](work/base-remaster/br-c-functional-analysis/AR-FEATURE-OWNERSHIP.md) |
-| AR-I-T01 | 동등성 기준선·oracle·247 ID 증거판·slot/가변 상태/난수 인벤토리·경계 replay 및 shell proof (제품 변경 없음) | 테스트/엔진 | AR 설계 인수·사용자 착수 승인; 설계 수정과 병행 | 진행 (#280, Node 검증 대기) | [#280](https://github.com/Ssuuks/Webpages/pull/280), AR 상세 §AR-04 |
-| AR-I-K01 | Kernel 공통 실행 기반 추출·고정 oracle 차등 검증 | 엔진 | T01 #280 머지, 경로 #281 확정 | 완료 (#282 머지, 요구사항 역추적 확인; B01/A01 등 이관 유지) | [K01 인수·검증](work/base-remaster/br-c-functional-analysis/AR-K01-HANDOFF.md) |
-| AR-I-C01 | Catalog 공통 등록·조회·스키마·조건·참조 검증 및 대표 데이터 표본 | 엔진 | K01 #282 머지 | 기반 머지 (#284), 요구사항 역추적 P1 조건 비교 타입 보완 PR 검증·머지 대기 | [C01 인수](work/base-remaster/br-c-functional-analysis/AR-C01-HANDOFF.md) · [K01/C01 요구 추적](work/base-remaster/br-c-functional-analysis/AR-FOUNDATION-REQUIREMENTS.md) |
-| AR-I-P01 | 저장 envelope·IndexedDB CAS·원자적 정산·세션/백업 복구 | 엔진 | K01 #282·C01 #284/#285 머지, 저장 계약 사용자 승인 | 독립 재검증 PASS (#288, P0/P1 0); 머지 승인·버전 동기화 대기, 구버전 탭 쓰기 차단 A01 통합 전 필수 | [P01 인수·검증](work/base-remaster/br-c-functional-analysis/AR-P01-HANDOFF.md) |
-| AR-I-B01 | 전투 기반 추출·BattleStep·modifier slot·legacy shell | 엔진 | K01/C01 머지 | 독립 리뷰 조건부 PASS (#287, P0/P1 0, Node 811,482틱 동등); 머지 승인·버전 동기화 대기, 후속 통합 게이트 별도 | [B01 인수·검증](work/base-remaster/br-c-functional-analysis/AR-B01-HANDOFF.md) |
-| AR-I | 모듈별 기능 보존 리팩토링·B01 slot 계약 및 순차 shell 검증 | 엔진/UX | #279 머지, T01 기준선 승인, 사용자 구현 착수 승인 | 보류 | AR 상세 작업 분할 |
-| AR-I-M04 | Wallet 독립 구현·거래/설계도·정산 계약 | 엔진 | K01/C01 | #286 독립 검증 P0/P1 0 / P2 보완, 최신 CI 및 머지 대기 | [M04 인계](work/base-remaster/br-c-functional-analysis/AR-M04-HANDOFF.md) |
-| AR-I-M02 | 동료 합류·성장·호출·편성 및 전투 투입 snapshot | 엔진 | K01/C01, M04 #286 머지 | 구현·동등성 검증, 독립 검토 대기 | [M02 인수](work/base-remaster/br-c-functional-analysis/AR-M02-HANDOFF.md) |
+| AR-I | 기존 기능 보존 리팩토링 및 순차 통합 | 엔진/UX | #279/#280/#281 머지, 승인된 개별 작업 | 진행 (25 패키지 중 7 머지, B02~05 검토 중; 제품 연결/AR-EQ 별도) | [AR 상세](work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md), [247 배정](work/base-remaster/br-c-functional-analysis/AR-FEATURE-OWNERSHIP.md) |
+| AR-I-B02~05 | 사격·탄환 / 게이트·장애물 / 적·보스 / 스킬·특수병 | 엔진/독립 테스트 | B01/C01/M02 머지 | 진행 (#290 Draft, 독립 검증 HOLD; 최신 main 재정합·필수 검증·버전 동기화·사용자 머지 필요) | [#290](https://github.com/Ssuuks/Webpages/pull/290), PR 내 AR-B02-B05-WORKBOARD/REQUIREMENTS |
+| AR-I-G01 | 캠페인·학습·순찰·스테이지 생성 | 엔진 | B01~05 머지 | 제안 (#290 이후 착수 승인) | AR 상세 G01 |
+| AR-I-G02 | 무한모드·카드·유물·변이·보스 보상 ledger | 엔진 | B01~05 머지 | 제안 (#290 이후 착수 승인) | AR 상세 G02 |
+| AR-I-G03 | 방어전·전선·시설 효과/파손 ledger | 엔진 | B01~05 머지 | 제안 (#290 이후 착수 승인) | AR 상세 G03 |
+| AR-I-M01 | 진행·별·기록·정산 | 엔진 | M04/M02, G01~03 결과 계약 | 제안 | AR 상세 M01 |
+| AR-I-M03 | 방어 관리·경보·자동/위임·시설/수비대 | 엔진 | M04/C01, G03 결과 계약 | 제안 | AR 상세 M03 |
+| AR-I-M05 | 마을·시간·파견·의뢰·연구·꾸미기 | 엔진 | M04/M02/M03 query 계약 | 제안 | AR 상세 M05 |
+| AR-I-N01 | 장면·occurrence·선택·재열람 | 엔진 | C01/M01 query 계약 | 제안 | AR 상세 N01 |
+| AR-I-N02 | 인연·모닥불·관계 트리거 | 엔진 | M02/M05 query 계약 | 제안 | AR 상세 N02 |
+| AR-I-N03 | 알림·읽음·정산 receipt projection | 엔진 | M01/M02/N01 event 계약 | 제안 | AR 상세 N03 |
+| AR-I-P02 | 플레이로그·분석/조언 | 엔진 | B/G 결과, M04 event 계약 | 제안 | AR 상세 P02 |
+| AR-I-A01 | 단일 writer·command/query·세션/저장/정산 통합 | 엔진 | G/M/N/P01 계약 | 제안 | AR 상세 A01, P01/M02 인수 및 아래 필수 게이트 |
+| AR-I-U01 | 화면 흐름·입력·튜토리얼 | UX | A01 projection/command 계약 | 제안 | AR 상세 U01 |
+| AR-I-U02 | 전투/마을/장면 표현·에셋 | UX | A01/C01 계약 | 제안 | AR 상세 U02 |
+| AR-I-U03 | 설정·음향·진동·저사양 | UX | A01 설정 계약 | 제안 | AR 상세 U03 |
 | AR-EQ | 247 기능 동등성·독립 검증 및 통합 | 테스트/총괄 | AR-I | 보류 | AR 상세 검증 게이트 |
 | ST-03R | 동등성 검증 후 TO-BE 80개 재매핑 및 잉여 기능 활용 검토 | 설계 총괄 | AR-EQ | 보류 | #278 예비 매핑 보존 |
 | ST-04/06 | 잉여/부족 기능·신규 구현/콘텐츠 통합 범위 확정 | 총괄/사용자 | ST-03R | 보류 | 승인/미결 및 작업 분할 |
 | BR10 | 승인 범위의 엔진·UX 구현 및 실제 통합. 최초 플레이부터 수직 슬라이스 검증 | 엔진/UX | ST-04/06 및 사용자 착수 승인 | 보류 | 제품 경로 확정, 신규 범위는 ST-04/06에서 정합 |
 | BR11 | 최종 기술·플레이·출시 검증 | 테스트/총괄 | BR10, S-DONE/A-DONE, G1/G2 | 보류 | P0/P1 해결, 사용자 출시 승인 |
 | BR4 | C2 상세 분량·공개/해금 앵커 및 승인 원고, 필수 정합만 보완 | 서사 총괄 | 정본의 승인 게이트 | 진행 | [서사 진입점](work/base-remaster/BR4-NARRATIVE-INDEX.md), [ROADMAP](work/base-remaster/BR4-ROADMAP.md) |
-| BR-A1/A2/A3 · BR8/9 | 재사용 우선 에셋 확보·채택·납품, 필수 결손 및 표시 규격 대응. 실제 제품 적용은 별도 | 아트 총괄/전담 | 승인 원고 및 AP 게이트 | 진행 | [ART-PIPELINE](work/base-remaster/ART-PIPELINE.md), [#254](https://github.com/Ssuuks/Webpages/pull/254), [#258](https://github.com/Ssuuks/Webpages/pull/258) |
+| BR-A1/A2/A3 · BR8/9 | 재사용 우선 에셋 확보·채택·납품, 필수 결손 및 표시 규격 대응. 실제 제품 적용은 별도 | 아트 총괄/전담 | 승인 원고 및 AP 게이트 | 진행 | [ART-PIPELINE](work/base-remaster/ART-PIPELINE.md), [#254](https://github.com/Ssuuks/Webpages/pull/254), [#258](https://github.com/Ssuuks/Webpages/pull/258); 신규 보스 리마스터와 정합 |
+
+### 0.1 완료 작업 기록 (재착수 금지)
+
+2026-12-12 07:42 KST, main `e97079e218c084ee07195b85ce4e7acb4add13d5` 기준 GitHub 머지 확인. 완료는 해당 모듈/검증 산출물의 인수이며 실제 제품 연결·247 ID 동등성·출시 완료가 아니다.
+
+| ID | 완료 PR·인수 정본 |
+|---|---|
+| AR-01~04 | #279; AR-ARCHITECTURE/AR-FEATURE-OWNERSHIP |
+| 제품 경로·CI | #281 단일 squad/ ESM, #283 경량 CI |
+| AR-I-T01 | #280 Node 기준선·고정 oracle·247 증거판 |
+| AR-I-K01 | #282, #285 요구사항 보완; [K01 인수](work/base-remaster/br-c-functional-analysis/AR-K01-HANDOFF.md) |
+| AR-I-C01 | #284, #285 조건 타입 보완; [C01 인수](work/base-remaster/br-c-functional-analysis/AR-C01-HANDOFF.md), [기반 요구 추적](work/base-remaster/br-c-functional-analysis/AR-FOUNDATION-REQUIREMENTS.md) |
+| AR-I-M04 | #286; [M04 인수](work/base-remaster/br-c-functional-analysis/AR-M04-HANDOFF.md) |
+| AR-I-B01 | #287; [B01 인수](work/base-remaster/br-c-functional-analysis/AR-B01-HANDOFF.md), 후속 slot/port·직렬 차등 게이트 유지 |
+| AR-I-P01 | #288; [P01 인수](work/base-remaster/br-c-functional-analysis/AR-P01-HANDOFF.md), A01 구버전 탭 쓰기 차단 필수 |
+| AR-I-M02 | #289, 머지 head `730ed885dc72755287b4af851e87dfb3c33385f0`; [M02 인수](work/base-remaster/br-c-functional-analysis/AR-M02-HANDOFF.md), 제품 연결·실제 소비·정산 별도 |
+
+### 0.2 후속 패키지별 인수 메모 및 프롬프트 전달 계약
+
+#290은 조회 시점 head `b8fea23e5b0e67b607a61c19418c09fae41e3973`에서 Draft이며 현재 main과 충돌 없음. 등록 head는 참고용이며 독립 검토/머지 준비 시 최신 SHA와 main을 다시 고정한다. 개발자 보고의 부분 검증 51/70 ID, 잔여 가변 상태 접근/ID 분기, 엔진 CPU 16~20% 증가, 브라우저 성능 미실행은 독립 검토에서 필수 계약/정상 이관/P2/HOLD로 분류한다. #289 최종 머지 head와 결합한 실제 B05 loadout 소비 및 G03 이후 시설/특수 효과 경계를 확인한다. 기존 수치/기대값을 바꾸어 통과시키지 않는다.
+
+**착수 게이트:** G01~03은 #290 독립 검토·필수 P0/P1 해결·머지 후 각자 별도 착수 승인으로 병렬 진행하는 것을 기본 순서로 한다. 승인된 선행 계약만으로 영향 없는 준비/병렬 작업은 기존 AGENTS §5 규칙대로 가능하되, 미검증 head에 종속된 구현/통합을 완료로 간주하지 않는다. 서사·아트 공급 및 필요한 후속 요구사항/인수 목록 정리는 별도 병행 가능. M/N/P/A/U는 아래 메모와 AR 상세의 실제 선행 계약에 따라 착수한다(불필요한 전역 순차 게이트 추가 금지).
+
+| 인수 담당 | 기존 PR/자료 및 확인할 범위 |
+|---|---|
+| B02~05 / #290 검토 | [#261](https://github.com/Ssuuks/Webpages/pull/261) 공통 전투·Runner 및 수정된 돌진 경고/회피 가능성 시험, [#268](https://github.com/Ssuuks/Webpages/pull/268) 보스 계약, #272 설계 해석, [#271](https://github.com/Ssuuks/Webpages/pull/271) 스킬 효과 테스트; 현행 AR 계약과 oracle에 부합하는 증거만 참고. 이미 진행 중인 #290과 중복 구현 금지 |
+| G01 | #261의 Runner 구성/시험 중 관련 부분, #280 기준선, B01~05와 #289 출격 입력 인수 |
+| G02 | #262 무한모드 loss/aborted 사용자 결정 및 기존 보상 증거, 실제 판내 ledger는 G02, 영구 정산은 M01/A01 |
+| G03 | [#130](https://github.com/Ssuuks/Webpages/pull/130), [#145](https://github.com/Ssuuks/Webpages/pull/145), [#146](https://github.com/Ssuuks/Webpages/pull/146) D8/시설/파손/복구 검증; #289 loadout 실제 소비. 구 테스트 증거와 고정 oracle 비교 |
+| M01/M03 | [#262](https://github.com/Ssuuks/Webpages/pull/262) 정산·종료 시점 사용자 결정/시험, #255 grants 및 #286 Wallet; M03은 G03 ledger·#145/#146의 영구 수리/방어 관련 증거 |
+| N01 | [#265](https://github.com/Ssuuks/Webpages/pull/265) 장면 세션: 거절 시 입력 상태 불변, stale omit/큐 진행, choice/continuation·재열람 계약 관련 리뷰. #263 reconcile과 역할 분리 |
+| N02/N03 | #173/#174 관련 UX 증거 및 기존 서사/인연 정본만 참고; M02 획득/정산 이벤트 인수, 신규 콘텐츠 확장 금지 |
+| A01 | [#263](https://github.com/Ssuuks/Webpages/pull/263) reconcile 순서·멱등·active 보호·오류 구분, #262 정산 시험. #288 P2 구버전 탭의 신버전 정상 저장 초기화 방지(rulesVersion/catalog 변경 포함), 오래된 앱 쓰기 차단/새로고침 유도는 통합 전 필수. #289 stale 계획·cmdId 결과 재전달/저장 CAS·정산 조립, 물리 기기 저장 공간 고갈/OS 종료는 해당 검증 게이트 유지 |
+| U01/U02 | [#173](https://github.com/Ssuuks/Webpages/pull/173) 획득/정착 카드, [#174](https://github.com/Ssuuks/Webpages/pull/174) 생활 행동/동선, #160 마을 에셋, #129/#139/#146 모바일 UX 증거; 제품 command/query·projection 우선 |
+| 아트 총괄 | #254/#258 제작 계획·기존 에셋 인수 및 신규 보스 리마스터 정합, #160 비제품 원형의 유효 파일·manifest만 선별 인수. 후보/채택/납품/적용 구분 |
+| AR-EQ/BR11 | #128/#129/#130/#139/#145/#146의 정확한 SHA·검증 증거 보존 및 현행 영향 범위 선별 재사용. 이전 합격을 신규 통합 PASS로 대체 금지 |
+| ST-03R/ST-04/06 | #274 참고용 계획, #275/#276/#278 분석·예비 매핑, #165/#171 비활성 백로그. 사용자 승인 전 활성화 금지 |
+
+위 표의 구 PR은 **선택적 재사용 자료**이며 이전 브랜치 전체를 머지하거나 충돌 해결·잔여 P1 수정에 별도 착수하지 않는다. 필요한 코드/계약/시험을 현행 `squad/` 작업에 맞춰 인수하고, 불일치는 현행 AR 정본과 고정 oracle로 판단한다. #276은 동결, #274는 참고 유지, 테스트 전용 PR은 머지 금지; PR 종료/폐기는 별도 사용자 결정. 과거 지적을 현재 결함으로 자동 승격하지 않는다.
+
+총괄이 후속 프롬프트를 작성할 때에는 해당 행의 **참고 PR 및 정확한 인수 범위, 미결/정상 이관, 선행 계약, 고정 oracle, 필수 검증**을 반드시 포함한다. 담당자는 실제 인수/미인수 및 이유·남은 owner/게이트를 PR 또는 소유 인수 문서에 기록한다. 관련 없는 과거 PR 전문·서사 원고·전체 CI 반복은 금지한다.
 
 #275 기능맵 247개 및 #278 예비 매핑을 인수하고 AR 상세 설계 → 기존 기능 보존 리팩토링 → 동등성 → TO-BE 재매핑 → 잉여 활용 → 부족 기능 → 서사·아트 통합 순서로 진행한다. 기존 저장 마이그레이션/하위호환 불필요. #276 머지 금지. 제품 경로·언어·빌드 확정, 실제 구현 착수 별도 승인. C2 상세·아트 공급은 독립 병행한다.
 
@@ -94,11 +142,12 @@
 저장소 루트 AGENTS.md와 squad/PLAN.md를 읽고 최신 main·열린 PR을 확인한다.
 이번 일: {작업판 ID | PR #n 검토 | 승인된 작업판에서 선택}
 해당 작업 정본 및 승인 범위만 인수하고 중복 착수하지 않는다.
+PLAN §0.2의 담당별 참고 PR·인수 범위·이관 게이트를 프롬프트와 PR에 명기한다. 구 PR은 선택적으로 인수하고 전체 머지하지 않는다.
 ```
 
 ### 6.5 엔진 지침
 
-AGENTS 파일 소유권·검증 규칙, 승인된 작업 계약을 따른다. 현재 구조 설계 단계는 제품 코드 변경 승인 아님. 기존 제품 유지보수는 §1의 SIM/해시/저장/버전 계약을 지키며 코드와 관련 시험/측정·최소 연결을 담당한다. UX에 command/query/표현 요청을 인계한다. [CHAT-FIRST](work/CHAT-FIRST.md). 과거 작업은 [이전 §6.5](PLAN-ARCHIVE-20261211.md#65-엔진-지침chatgpt-우선) 참고.
+AGENTS 파일 소유권·검증 규칙, 승인된 작업 계약을 따른다. 구조 설계 승인 자체는 제품 코드 변경 승인 아님. 승인된 AR-I 개별 작업만 착수한다. 기존 제품 유지보수는 §1의 SIM/해시/저장/버전 계약을 지키며 코드와 관련 시험/측정·최소 연결을 담당한다. UX에 command/query/표현 요청을 인계한다. [CHAT-FIRST](work/CHAT-FIRST.md). 과거 작업은 [이전 §6.5](PLAN-ARCHIVE-20261211.md#65-엔진-지침chatgpt-우선) 참고.
 
 ### 6.6 UX 지침
 
