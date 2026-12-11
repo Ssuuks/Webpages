@@ -172,8 +172,10 @@ export const EnemyDefSchema = z.object({
 }).strict();
 /* Boss patterns — meaning in DIP-04 §5. 2026-12-11 사용자 확인 (PR #261, legacy core.js @ 750602fb):
  *  charge.speed = dash m/s from the boss toward the squad front after the warning, judged on arrival (legacy dash L5593~5611);
- *  barrage = `shots` spits thrown at the squad x every gapSec, each landing warnSec later with half-width
- *  `radius` (legacy volley L5560~5572, spitsUpdate L4581). */
+ *  barrage = `shots` spits thrown at the squad x every gapSec, each landing max(warnSec, fair warning) later with
+ *  half-width `radius` (legacy volley L5560~5572, spitsUpdate L4581).
+ * Widths are not bounded here: the runner refuses a course whose slam/charge/barrage hit width at the troopCap
+ * squad leaves no exit inside ±edge (DIP-04 §5 회피 가능성, PR #268 ⑦ P1-5). */
 const BossPos = Real.refine(v => v > 0, "positive");
 export const BossPatternSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("slam"), warnSec: Real, width: Real, cost: Pos, everySec: Real }).strict(),
