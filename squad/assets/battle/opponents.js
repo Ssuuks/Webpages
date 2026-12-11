@@ -770,11 +770,20 @@ export function createOpponents(rules, ports) {
     boss.hitT=time;
   }
 
+  function consumePush(foe) { foe.pushT=0; }
+
+  function facilityBossDamage(s,boss,damage,id) {
+    // Facility shots intentionally bypass the per-frame boss bonus budget.
+    dmgLog(s,id,Math.min(damage,boss.hp));
+    boss.hp-=damage;
+    boss.hitT=s.t;
+  }
+
   function bossAcidDamage(s,boss,damage) {
     dmgLog(s,'acid',Math.min(damage,boss.hp));
     boss.hp-=damage;
     boss.hitT=s.t;
   }
 
-  return Object.freeze({bossAcidDamage,pushFoeByWind,clearForSegmentTransition,disruptByHorn,stunBoss,markSawContact,pushTarget,blastPushTarget,frostTarget,acidTarget,acidPoolCooldown,bossProjectileBase,bossProjectileFlash, legacyBossBonus, enterArena, foesUpdate, leapStep, thiefDrain, bombBlast, spitEscape, spitsUpdate, eliteDeath, cartBlast, hitFoe, hitBossBonus, kingPats, patCd, patSay, kingPhase, bossPatUpdate, bossLoss, fxBossK, bossUpdate, elites81});
+  return Object.freeze({bossAcidDamage,facilityBossDamage,consumePush,pushFoeByWind,clearForSegmentTransition,disruptByHorn,stunBoss,markSawContact,pushTarget,blastPushTarget,frostTarget,acidTarget,acidPoolCooldown,bossProjectileBase,bossProjectileFlash, legacyBossBonus, enterArena, foesUpdate, leapStep, thiefDrain, bombBlast, spitEscape, spitsUpdate, eliteDeath, cartBlast, hitFoe, hitBossBonus, kingPats, patCd, patSay, kingPhase, bossPatUpdate, bossLoss, fxBossK, bossUpdate, elites81});
 }

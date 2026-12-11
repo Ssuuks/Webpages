@@ -8,7 +8,7 @@ import {clamp, overlap} from '../kernel/math.js';
 // B05 rule execution. Bound once at the composition root; no reverse import into core.
 export function createKits(rules, ports) {
   const {BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehaviorOf, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}=rules;
-  const {countBattleStat, disruptByHorn,stunBoss,pullGate,spawnProp,acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate}=ports;
+  const {countBattleStat, disruptByHorn,stunBoss,pullGate,spawnProp,acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, rollingDrums, radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate}=ports;
 
   function petBy(s, fx) {
     const p = s.pet;
@@ -678,7 +678,7 @@ export function createKits(rules, ports) {
     if (s.mines) minesUpdate(s);   // 81절 지뢰
     if (s.winds) windsUpdate(s);   // 81절 옆바람
     if (physOf(s)) elites81(s);   // 81절 치유 · 불 · 얼음 좀비(72절: 2회차부터도)
-    if (physOf(s)) for (const p of s.props) if (p.roll && p.alive && !p.passed && p.z - s.squad.z < TRAP3.roll.near && p.z > s.squad.z - 4) p.z -= p.roll * DT;   // 78절 굴러오는 드럼통
+    rollingDrums(s);   // 78절 굴러오는 드럼통
     void R;
   }
 

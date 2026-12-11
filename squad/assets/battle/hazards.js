@@ -7,7 +7,7 @@ import {DT} from '../kernel/contracts.js';
 // B03 rule execution. Bound once at the composition root; no reverse import into core.
 export function createHazards(rules, ports) {
   const {FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}=rules;
-  const {countBattleStat, markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock}=ports;
+  const {countBattleStat, consumePush, markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock}=ports;
 
   function zonesUpdate(s) {
     const q = s.squad;
@@ -383,11 +383,17 @@ export function createHazards(rules, ports) {
     if (!s.mines.length) delete s.mines;
   }
 
+  function rollingDrums(s) {
+    if (!physOf(s)) return;
+    const z=s.squad.z;
+    for (const p of s.props) if (p.roll && p.alive && !p.passed && p.z-z<TRAP3.roll.near && p.z>z-4) p.z-=p.roll*DT;
+  }
+
   function pushedDrums(s) {
     if (!physOf(s) || !PHYS.blast) return;
     for (const f of s.foes) {
       if (!f.alive || !(f.pushT > s.t)) continue;
-      for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed && Math.abs(p.z - f.z) < 0.6 + f.r && f.x + f.r > p.x0 && f.x - f.r < p.x1) { f.pushT = 0; meshAdd(s, 'push', f.x, f.z); hitProp(s, p, p.hp + 1); break; }
+      for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed && Math.abs(p.z - f.z) < 0.6 + f.r && f.x + f.r > p.x0 && f.x - f.r < p.x1) { consumePush(f); meshAdd(s, 'push', f.x, f.z); hitProp(s, p, p.hp + 1); break; }
     }
   }
 
@@ -425,5 +431,5 @@ export function createHazards(rules, ports) {
     (s.pools||(s.pools=[])).push(pool);
   }
 
-  return Object.freeze({spawnPool,fogTick,acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums});
+  return Object.freeze({spawnPool,fogTick,acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums, rollingDrums});
 }
