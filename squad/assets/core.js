@@ -2021,7 +2021,7 @@ function buildSegment0(seed, k, n, tier, attempt, opt) {
 /* 55절(개편 판 지형): 뒤 구간일수록 구간 안의 거리를 줄인다 — 달리는 속도는 11구간에서 멈추지만(segSpeed) 오브젝트 사이 간격이 계속 좁아져
    다음 것을 쳐다볼 시간이 준다. from구간까지 1, 그 뒤 구간마다 −step, min에서 멈춘다. 다 만든 배치의 z(구간 시작 0 기준)를 그 비율로 곱한다 —
    무엇이 어디에 몇 개인지 · 숫자 · 체력은 그대로, 줄 · 좀비 · 상자 · 톱날 · 칸막이 · 발판 · 특별 구간 · 보스 자리까지 같은 비율 */
-export const DENSE = { from: 7, step: 0.02, min: 0.85 };   // 14구간에서 밀도 보정이 멈춘다. 이후 속도는 bldSpeed.
+export const DENSE = { from: 7, step: 0.02, min: 0.85 };   // 15구간부터 min에 고정. 속도는 bldSpeed에서 별도로 계산.
 export const segDense = (k) => clamp(1 - DENSE.step * (Math.max(1, k) - DENSE.from), DENSE.min, 1);
 function denseZ(lv, c) {
   if (!(c < 1)) return;
@@ -2235,7 +2235,7 @@ export function newEndless(opt = {}) {
     if (opt.build === 2) {
       s.endless.bld = newBld();
       if (learn) s.learn = learn;   // 72절: 아는 것(다 알면 필드가 없다 — 지문 그대로)
-      const g = GUNS[opt.gun] ? opt.gun : 'rifle';   // 총 종류(21절): 출격 때 고른 총, Lv1 — 판 끝까지 그 총(48절: 총 바꾸기 없앰). gl = 총의 Lv, gp는 옛 필드(늘 '')
+      const g = GUNS[opt.gun] ? opt.gun : 'rifle';   // 출격 때 고른 총, Lv1부터 판 끝까지 유지. gl=총 Lv, gp는 호환 필드(빈 문자열).
       Object.assign(s.endless.bld, { gt: g, gl: { [g]: 1 }, gp: '' });
       // 8-E3 연구소(STORY.md 10.1): 고른 갈래(판 안의 것만 — 넘긴 판에만 필드). 출발 상태를 여기서 바꾸고, 판 안의 셋(card4 · crate · trap · sp2)은 labOn으로 읽는다
       const lab = (Array.isArray(opt.lab) ? opt.lab : []).filter((id, i, l) => LAB_RUN.includes(id) && l.indexOf(id) === i);
@@ -3060,7 +3060,7 @@ function trimB(s) {
 const trimThreat = (s) => {
   const e = s.endless, q = s.squad;
   if (!e || !e.bld) return q.n;
-  const tr = e.trim, n = tr && tr.add != null && e.trimAt === e.bosses ? Math.max(1, q.n - tr.keep + tr.n0) : q.n;   // 93절: 정비 전(의용군 합류 전) 병력 + 카드로 바뀐 몫 — 보급은 예전처럼 위협 밖의 덤
+  const tr = e.trim, n = tr && tr.add != null && e.trimAt === e.bosses ? Math.max(1, q.n - tr.keep + tr.n0) : q.n;   // 정비 전 병력에 카드로 바뀐 몫을 합산하여 다음 위협을 정한다; 보급은 위협 계산 밖.
   return Math.min(n, trimT(e.seg));
 };
 /* 개편 판의 다음 구간: 계약의 위협 배수로 만들고, 게이트 방패를 채운다(자동 보급은 보스를 잡은 정비에서 — trimB) */
@@ -3920,7 +3920,7 @@ function lose(s, k, cause, x, z, sub) {
     // 개편 판(55절): 되살림은 좀비 · 보스 피해만(MED_CAUSE), Lv5 진화는 '방역'(독안개 한 단계 낮게 · 오염 웅덩이 절반 — mutWard, 58절)
     const mLeg = 0;   // 34절: 의무병 전설은 '응급 수혈'(아래)   // 전설 강화 '기적의 손': 더 돌아온다
     if (!B || MED_CAUSE.has(cause)) q.pool += real * Math.min(1, share + mLeg);
-    else if (bori && sub !== 'stomp') q.pool += real * Math.min(1, bori);   // 56절: 의무병이 못 살리는 손실(톱날 · 벽 · 상자 · 독안개 · 웅덩이)도 보리는 되살린다   // 55절: 개편 판은 좀비 · 보스에게 잃은 병사만 되살린다(Lv5 '소생' +30%p는 '방역'으로 바뀌었다)
+    else if (bori && sub !== 'stomp') q.pool += real * Math.min(1, bori);   // 보리는 의무병이 못 살리는 손실(톱날·벽·상자·독안개·웅덩이)도 되살린다. stomp 제외.
     const pk = petBy(s, 'kit');   // 단계 4 지원 보리 '응급 키트': 게이트 밖에서 잃은 병사가 확률로 회복 풀로(천천히 돌아온다)
     if (pk) {
       const p = petPr(s, pk);
@@ -5806,7 +5806,7 @@ function bossUpdate(s, R) {
       const wide1 = b.slam.wide && !b.slam.w2 ? b.slam.safe : -1;
       b.slam = null;
       b.slamCd = p.slamEvery * (b.enraged ? 0.8 : 1) * rageCd(s) * (specialsOn(b) >= 2 ? BUILD.bossPat.slam2 : 1);   // 대왕: 특수 패턴이 둘 켜진 동안 바탕 내려찍기는 느리게
-      if (one && (patOn(b, 'double') || (patOn(b, 'slam') && upOf(b, 'slam') & 1))) { b.slamCd = BOSS_PAT.slam.then; b.dblNext = 1; }   // 내려찍기 간격 강화(예전 연속 내려찍기): 곧바로 지금 선 칸을 한 번 더
+      if (one && (patOn(b, 'double') || (patOn(b, 'slam') && upOf(b, 'slam') & 1))) { b.slamCd = BOSS_PAT.slam.then; b.dblNext = 1; }   // 내려찍기 간격 강화: 곧바로 현재 칸을 한 번 더 겨눈다.
       else if (wide1 >= 0 && patOn(b, 'wide') && upOf(b, 'wide') & 2) { b.slamCd = BOSS_PAT.wide.then2; b.wide2 = 2 - wide1; }   // 넓은 내려찍기 범위 강화: 안전 칸이 반대쪽으로 옮겨 한 번 더
     }
   } else {
