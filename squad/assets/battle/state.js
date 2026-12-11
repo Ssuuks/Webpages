@@ -78,3 +78,16 @@ function freezeTree(value) {
 export function readBattleFacts(state) {
   return freezeTree(structuredClone({tick:state.tick,t:state.t,phase:state.phase,squad:{x:state.squad.x,z:state.squad.z,n:state.squad.n,vx:state.squad.vx,vz:state.squad.vz,tier:state.squad.tier},L:state.L,cyc:state.cyc,params:state.params}));
 }
+
+// Composition-root adapter for newly extracted owners. Only this adapter sees the root.
+// Each named command is trusted owner code; caller receives neither root nor other slices.
+// Commands/foreign readers must be enumerated by the caller's boundary manifest.
+export function createOwnerPort(owner,handler,{catalog,commands={},readers={}}={}){
+ if(!Object.hasOwn(ownership,owner)||typeof handler!=='function')throw new TypeError('invalid owner port');
+ const bind=(entries,s)=>Object.freeze(Object.fromEntries(Object.entries(entries).map(([name,fn])=>[name,(...args)=>fn(s,...args)])));
+ const commandTable=Object.freeze({...commands}),readerTable=Object.freeze({...readers});
+ return (state,...args)=>{
+  const read=Object.freeze(Object.fromEntries(Object.entries(readerTable).map(([name,fn])=>[name,(...a)=>freezeTree(structuredClone(fn(state,...a)))])));
+  return handler(Object.freeze({own:ownerSlice(state,owner),facts:readBattleFacts(state),catalog,commands:bind(commandTable,state),read}),...args);
+ };
+}
