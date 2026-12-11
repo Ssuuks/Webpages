@@ -1829,6 +1829,443 @@
       "notes": "출격/재시도/다음/닫기/탭/스킵 등 최소 허브·장면·결과의 공용 버튼 표현. 텍스트 DOM은 가능하나 버튼 조작은 UX 책임; 신규 독립 이미지 묶음 의무 아님. 구 코드 추출/표현 비교 후보: squad/assets/view.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 기존 코드 기반 DOM 텍스트/도형 버튼; 기능 및 접근성 실제 검수 별도."
     },
     {
+      "demandId": "demand.battle.foe.runner.default",
+      "assetKey": "battle.foe.runner.default",
+      "scope": "V1",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "runner",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L5 질주 적 시각 요구. A28 runner 2x 6 pose; 지역 후보 A36~40. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.foe.brute.default",
+      "assetKey": "battle.foe.brute.default",
+      "scope": "V1",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "brute",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L10 거구 시각 요구. A30 brute 2x 4 pose; 지역 후보 A36~40. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.foe.shield.default",
+      "assetKey": "battle.foe.shield.default",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "shield",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L6 방패 정예 시각 요구. A47 riotShield는 장비 부분 후보, 몸/방패 상태 합성 검토. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.foe.ice.default",
+      "assetKey": "battle.foe.ice.default",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "ice",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L11 얼음 적 시각 요구. A36 snow 변주 자체를 별도 얼음 기믹으로 동일시 금지. 구 foes.js 표현 metadata/export 조사. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.foe.suicide.default",
+      "assetKey": "battle.foe.suicide.default",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "suicide",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L5 자폭 적 시각 요구. A48 boomfx는 효과 부분 후보. 달려드는 외형/경고/폭발 분리. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.foe.cart.default",
+      "assetKey": "battle.foe.cart.default",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "cart",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L6~9 수레 적 시각 요구. A47 drum/drumRoll은 소품 부분 후보. 수레 적 자체와 굴림 통은 구분. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.foe.spit.default",
+      "assetKey": "battle.foe.spit.default",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "spit",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L1~5 독침 적 시각 요구. A29 spit 5 pose, A38 forest 변주; 별도 독침/예고 표현. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.foe.contaminated.default",
+      "assetKey": "battle.foe.contaminated.default",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "contaminated",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L11~15 오염 적 시각 요구. A38 기본 몸 후보 + 오염 표식/웅덩이 분리 검토. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.foe.split.default",
+      "assetKey": "battle.foe.split.default",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "split",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L16~19 분열 적 시각 요구. A38 기본 몸 후보 + 분열 전후 읽히는 형태; 단순 색상만으로 구분 금지. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.foe.fire.default",
+      "assetKey": "battle.foe.fire.default",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "fire",
+      "refs": [
+        "world:C1-P05",
+        "source:squad/lore/SCENARIO.md#C1-P05"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "L1~5 불 좀비 후보 시각 요구. A39 lava 변주 자체를 별도 불 기믹으로 동일시 금지; 구 표현 조사. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.boss.hareuruk.normal",
+      "assetKey": "battle.boss.hareuruk.normal",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "hareuruk",
+      "refs": [
+        "world:C1-P05",
+        "source:squad/lore/SCENARIO.md#C1-P05",
+        "source:squad/work/base-remaster/bosses/hareuruk.md"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "화르륵의 괴물 전투 외형. B02 boss_lava normal 및 rage 후보, A45 역사 비교. 인간 정체 비공개; 기존 패턴·후퇴 유지. 과잉 가동 연출은 기존 VFX/지문 우선. rage 별도 요구는 실제 encounter 결정 뒤."
+    },
+    {
+      "demandId": "demand.battle.boss.gomgom.normal",
+      "assetKey": "battle.boss.gomgom.normal",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "gomgom",
+      "refs": [
+        "world:C1-P06",
+        "source:squad/lore/SCENARIO.md#C1-P06",
+        "source:squad/work/base-remaster/bosses/gomgom.md"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "곰곰이 인형탈 보스. B02 boss_park normal 및 rage 후보, A46 역사 비교. 하루 본인 아님; 인간형/미러 정보 선공개 금지. P06 상세 및 BR-N4C 검수 뒤 채택. BR-N4C: 관객 찾는 인사/손 내밀기. 기존 idle/등장과 지문 우선; 신규 전투 패턴·별도 필수 프레임 없음."
+    },
+    {
+      "demandId": "demand.battle.obstacle.wall",
+      "assetKey": "battle.obstacle.wall",
+      "scope": "V1",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "wall",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L5 벽; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.obstacle.shot-gate",
+      "assetKey": "battle.obstacle.shot-gate",
+      "scope": "V1",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "shot-gate",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L5 사격 게이트; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.obstacle.crate",
+      "assetKey": "battle.obstacle.crate",
+      "scope": "V1",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "crate",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L10 상자; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.obstacle.cage",
+      "assetKey": "battle.obstacle.cage",
+      "scope": "V1",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "cage",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L10 철창; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.obstacle.armored-door",
+      "assetKey": "battle.obstacle.armored-door",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "armored-door",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L15 장갑문; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.obstacle.drum",
+      "assetKey": "battle.obstacle.drum",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "drum",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L10 폭발 드럼통; A47 drum; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.obstacle.drum-roll",
+      "assetKey": "battle.obstacle.drum-roll",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "drum-roll",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L11~14 굴림 드럼통; A47 drumRoll; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.obstacle.saw",
+      "assetKey": "battle.obstacle.saw",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "saw",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L16~19 톱날; A47 saw; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.hazard.poison-pool",
+      "assetKey": "battle.hazard.poison-pool",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "vfx",
+      "subjectId": "poison-pool",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L6~10 독 웅덩이; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.obstacle.boulder",
+      "assetKey": "battle.obstacle.boulder",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "sprite",
+      "subjectId": "boulder",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "L16~19 낙석; A47 boulder; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.hazard.fire",
+      "assetKey": "battle.hazard.fire",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "vfx",
+      "subjectId": "fire",
+      "refs": [
+        "world:C1-P05",
+        "source:squad/lore/SCENARIO.md#C1-P05"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "L6~10 길의 불 후보; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.battle.obstacle.shutter",
+      "assetKey": "battle.obstacle.shutter",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "shutter",
+      "refs": [
+        "world:C1-P05",
+        "source:squad/lore/SCENARIO.md#C1-P05"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "L11~15 셔터 후보; 기존 표시와 코드 기반 대체 우선. 논리 아트 슬롯이며 전투 규칙/정확한 판 배치/신규 파일 제작 확정 아님. 후보 metadata 및 실제 표시 규격 검토."
+    },
+    {
+      "demandId": "demand.scene.br_fox_bond_01.cg.main",
+      "assetKey": "scene.br_fox_bond_01.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "scene:br_fox_bond_01",
+        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_01"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님."
+    },
+    {
+      "demandId": "demand.scene.br_nabi_bond_02.cg.main",
+      "assetKey": "scene.br_nabi_bond_02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "scene:br_nabi_bond_02",
+        "source:squad/work/base-remaster/cast/nabi.md#br_nabi_bond_02"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님."
+    },
+    {
+      "demandId": "demand.scene.br_puppy_bond_04.cg.main",
+      "assetKey": "scene.br_puppy_bond_04.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "scene:br_puppy_bond_04",
+        "source:squad/work/base-remaster/cast/puppy.md#br_puppy_bond_04"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님."
+    },
+    {
       "demandId": "demand.scene.c1-p06.celebration.cg.main",
       "assetKey": "scene.c1-p06.celebration.cg.main",
       "scope": "V3",
@@ -1860,22 +2297,6 @@
       "owner": "A3",
       "status": "REQUESTED",
       "notes": "입구/매표소·빈 놀이시설·객석·공연장/광장. 기존 지역 배경 우선, 신규 미러/위협 금지."
-    },
-    {
-      "demandId": "demand.battle.boss.gomgom.normal",
-      "assetKey": "battle.boss.gomgom.normal",
-      "scope": "V3",
-      "priority": "P1",
-      "required": false,
-      "kind": "sprite",
-      "subjectId": "gomgom",
-      "refs": [
-        "world:C1-P06",
-        "source:squad/lore/SCENARIO.md#C1-P06"
-      ],
-      "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "기존 park 보스의 사랑스러운 빈 인형탈, 관객 찾는 인사/손 내밀기. 기존 idle/등장과 지문 우선, 신규 전투 패턴/필수 프레임 없음. 하루 얼굴 금지."
     }
   ],
   "assets": [
