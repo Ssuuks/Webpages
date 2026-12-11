@@ -2,7 +2,7 @@
 
 원본 `119467e74e241a9af175cdd9c31f68a92defe037` / 분석용 `852774c98665797137cc8087a9433403dfa4b3c1`. 소스 위치 지도: [#276 ASIS-CODE-MAP](https://github.com/Ssuuks/Webpages/blob/c92da9b2d6199f512e8ccbb0d46a8d9de646f3bc/squad/work/base-remaster/br-c-functional-analysis/ASIS-CODE-MAP.md). #274 LEGACY-FEATURE-CATALOG는 보조 대조 자료. TO-BE 판단 없음.
 
-**상태:** 아래는 L1/L2 색인이며 §1 이후 L3가 작업 정본이다. 대표 구현 앵커는 확인했으나 각 기능의 세부 조건·도달성·수치·독립 실행 확인은 하지 않았다. 전투 tick 및 세 모드 정산 경로는 본문 확인. 기능군 ID는 분석용 임시 ID이며 최종 L3 기능 목록은 후속 구체화한다. 경로는 squad/assets/ 기준.
+**상태:** 아래는 L1/L2 색인이며 L3 표가 기능맵 정본이다. 대표 선언 위치를 확인하고 #274의 선행 조사와 #276 탐색 지도에 대조했다. 핵심 동작 일부는 본문 직접 확인; 모든 기능의 도달성·정량값·개별 실행을 검증한 것은 아니다. 기능 ID는 후속 TO-BE 매핑 시 유지한다. 경로는 squad/assets/ 기준(sw.js는 squad/).
 
 | ID | L1 영역 | L2 기능군 | 대표 기능 / 하는 일 | 대표 코드 앵커 |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F03-01 | 덧셈 게이트 | 병력을 정해진 양만큼 증가 | 캠페인·무한 | `core.applyOp`:293, `core.rowsUpdate`:4247 |
 | F03-02 | 뺄셈 게이트 | 병력을 정해진 양만큼 감소 | 캠페인·무한 | `core.applyOp`:293, `core.rowsUpdate`:4247 |
 | F03-03 | 곱셈 게이트 | 병력을 배수로 증가 | 해금/배치 조건 | `core.applyOp`:293, `core.UNLOCK`:183 |
-| F03-04 | 나눗셈 게이트 | 병력을 나누고 정수 처리 | 해금/배치 조건 | `core.applyOp`:293, `core.UNLOCK`:183 |
+| F03-04 | 나눗셈 게이트 | 병력 나눗셈 결과 올림(Math.ceil) | 해금/배치 조건 | `core.applyOp`:293, `core.UNLOCK`:183 |
 | F03-05 | 게이트 사격·역전 | 탄으로 게이트 수치를 바꾸거나 불리한 칸을 유리하게 전환 | 사격 가능한 칸 | `core.cellShot`:4875, `core.raiseCell`:5138 |
 | F03-06 | 선택 칸·세 칸 게이트 | 분대 위치에 따라 통과 칸 선택; 세 칸 구성도 지원 | 배치 조건 | `core.pickCell`:4241, `core.makeRow`:832 |
 | F03-07 | 게이트 패턴 | 보통·판돈·잭팟·생각 줄·보스 직전 줄 | 레벨/구간 배치 | `core.ROW_MIX`:845, `core.CHUNK`:1124 |
@@ -84,7 +84,7 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F04-12 | 칸막이 미로 | 세 칸의 열림 구간을 이용해 이동 및 게이트 선택 | 학습/무한 개방 | `core.LANES`:1040, `core.laneBounds`:1082, `core.CHUNK`:1124 |
 | F04-13 | 행운 길·상자 | 미확인 보상 상자 중 선택, 병력 손익/강화 | 학습/무한 개방 | `core.LANES`:1040, `core.CHUNK`:1124 |
 | F04-14 | 늦게 보이는 길 | 일부 게이트 수치를 가까이서 공개 | 학습/무한 개방 | `core.TERRAIN`:1031, `core.CHUNK`:1124 |
-| F04-15 | 특수 배치 변형 | 촘촘한 함정·연쇄 갈림·늘어선 적 배치 | 일부 레벨/구간 | `core.TERRAIN`:1031, `core.CHUNK`:1124 |
+| F04-15 | 늦게 보이는 길 | 가까워질 때 수치 공개; 속도에 따라 공개 거리 조정 | 학습/무한 개방 | `core.TERRAIN`:1031, `core.hideDistOf`:1033, `core.CHUNK`:1124 |
 | F04-16 | 굴러오는 드럼통 | 이동하는 폭발 장애물 | 학습/무한 개방 | `core.TRAP3`:25, `core.propsUpdate`:4296 |
 | F04-17 | 셔터 | 주기적으로 열리고 닫히는 통과 장애물 | 학습/무한 개방 | `core.TRAP3`:25, `core.propsUpdate`:4296 |
 | F04-18 | 불 구역 | 진입·체류에 따른 병력 손실 | 학습/무한 개방 | `core.TRAP3`:25, `core.roadFire`:6332, `core.flamesUpdate`:6421 |
@@ -93,7 +93,9 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F04-21 | 옆바람 | 분대에 횡방향 이동 영향 | 학습/무한 개방 | `core.TRAP3`:25, `core.windsUpdate`:6385 |
 | F04-22 | 복합 함정 | 불·드럼·지뢰·무리·톱날 등 조합 | 후반 학습/무한 | `core.TRAP3`:25, `core.CHUNK`:1124 |
 | F04-23 | 물리 상호작용 | 폭발·밀침·불·톱날·빙결 관련 상호작용 | 개편 물리 | `core.PHYS`:44, `core.physOf`:64, `core.blastWorld`:5219 |
-| F05-01 | 일반 적 | 졸개·질주·거구의 체력/이동 차이 | 레벨별 해금 | `core.FOE_BASE`:704, `core.BRUTE_X`:346, `core.foesUpdate`:4366 |
+| F04-24 | 독안개 | 변이에 따른 가장자리 위험 영역 피해 | 변이 활성 | `core.fogUpdate`:2734, `roster.MUTATIONS`:510 |
+| F04-25 | 무리 앞 톱날 | 적 무리 앞에 배치되는 반쪽 톱날 | 개편 무한 | `core.PHYS`:44, `core.sawsUpdate`:4333 |
+| F05-01 | 기본 적(졸개) | 일반 이동·체력·접촉 피해 | 기본 | `core.FOE_BASE`:704, `core.foesUpdate`:4366 |
 | F05-02 | 독침 적 | 투사체 예고 후 낙하 공격 | 해금 후 | `core.spitsUpdate`:4581, `core.foesUpdate`:4366 |
 | F05-03 | 오염 정예 | 사망 시 오염 웅덩이 | 레벨/구간 | `core.ELITE`:1102, `core.eliteDeath`:4624, `core.poolsUpdate`:4605 |
 | F05-04 | 분열 정예 | 죽으면 적을 나누어 생성 | 레벨/구간 | `core.ELITE`:1102, `core.eliteDeath`:4624 |
@@ -119,6 +121,8 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F05-24 | 드럼통·불 패턴 | 보스의 드럼통 굴림 및 불 공격 | 패턴 해금 | `core.TRAP3`:25, `core.bossPatUpdate`:5555 |
 | F05-25 | 대왕 페이즈·패턴 배정 | 체력 문턱 및 회차/구간에 따른 패턴 변화 | 개편/대왕 | `core.kingPhase`:5536, `core.bossPatsAt`:5494 |
 | F05-26 | 공정 예고·피해 제한 | 회피 시간과 피해 하한/보너스 한도 | 보스·위협 | `core.fairWarn`:146, `core.slamFairWarn`:166, `roster.BOSS_FLOOR`:615 |
+| F05-27 | 질주 적 | 빠른 이동을 하는 적 | 해금 조건 | `core.UNLOCK`:183, `core.foesUpdate`:4366 |
+| F05-28 | 거구 적 | 높은 체력의 적 | 해금 조건 | `core.BRUTE_X`:346, `core.foesUpdate`:4366 |
 | F06-01 | 대장 스킬 | 대장별 충전·발동·효과 및 자동 사용 | 편성한 대장 | `core.heroUpdate`:5886, `core.castHero`:5898, `core.heroWantsAuto`:6142 |
 | F06-02 | 대장별 키트 | 9인 대장의 고유 스킬·보조 효과 | 합류·편성, 일부 모드 | `roster.HEROES`:82, `core.kitCast`:5987 |
 | F06-03 | 지원 솜씨 | 지원 동료별 전투 보정/효과 | 지원 편성 | `roster.PETS`:251, `core.petSnipe`:6097, `core.rallyMore`:6085 |
@@ -127,12 +131,18 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F06-06 | 저격수 | 정밀 사격·관통 및 보스 효과 | 획득 | `core.snipe`:6213, `core.snipeTarget`:6193 |
 | F06-07 | 로켓병 | 표적 로켓·범위 피해 | 획득 | `core.rocketTarget`:6293, `core.specialsUpdate`:6499 |
 | F06-08 | 화염병 | 범위 화염 공격 | 무한 해금 후 | `core.flameTarget`:6321, `core.specialsUpdate`:6499 |
-| F07-01 | 총기 선택·성장 | 소총·산탄총·저격총 및 무기 성장/진화 | 해금/판 내 선택 | `roster.GUNS`:785, `core.gunOf`:206, `core.fire`:3512 |
-| F07-02 | 기본 탄 효과 | 관통·작렬·속사·빙결 | 별/장/판 내 성장 | `roster.AMMO`:355, `core.fxHit`:5048, `core.ammoHit`:5022 |
+| F07-01 | 소총 | 균일 사격, 진화 시 점사·관통 점사 | 기본/판 내 성장 | `roster.GUNS`:785, `roster.GUN_EVO`:791, `core.fire`:4687 |
+| F07-02 | 관통탄 | 탄이 적을 관통하는 효과 | 별/장/판 내 성장 | `roster.AMMO`:355, `core.fxHit`:5048 |
 | F07-03 | 전격 | 연쇄 전격 효과 | 무한 개방 | `core.shockChain`:4903, `roster.AMMO`:355 |
 | F07-04 | 부식 | 중첩 부식·웅덩이 | 무한 개방 | `core.acidAdd`:4932, `core.acidPool`:4943 |
 | F07-05 | 치료탄 | 적 처치 등에 따른 회복 효과 | 무한 개방 | `core.cureKill`:4953, `roster.AMMO`:355 |
 | F07-06 | 탄종 슬롯·교체 | 보유 탄 효과 수 제한 및 교체 판단 | 무한 빌드 | `core.fxFull`:2408, `core.swapCombos`:2427, `core.fxCan`:2438 |
+| F07-07 | 산탄총 | 근거리 확산 사격, 거리 감쇠·벽 특화, 진화 밀침/파편 | 별/판 내 해금 | `roster.GUNS`:785, `roster.GUNK`:797, `core.fire`:4687 |
+| F07-08 | 저격총 | 강한 표적 우선 조준·장거리 사격, 진화 관통/폭사 | 별/판 내 해금 | `roster.GUNS`:785, `roster.GUNK`:797, `core.gunAims`:4674 |
+| F07-09 | 작렬탄 | 적중 시 주변 폭발 피해 | 별/장/판 내 성장 | `roster.AMMO`:355, `core.fxHit`:5048 |
+| F07-10 | 속사탄 | 화력/사거리 특성 변경 | 별/장/판 내 성장 | `roster.AMMO`:355, `core.fxHit`:5048 |
+| F07-11 | 빙결탄 | 피격 적 이동 둔화 등 | 별/장/판 내 성장 | `roster.AMMO`:355, `core.fxHit`:5048 |
+| F07-12 | 출격 총기·탄종 해금 | 별/장 조건에 따른 출격 선택, 무한 전용 탄 구분 | 진행/모드 조건 | `store.ammoOpenOf`:548, `roster.AMMO`:355, `roster.GUNS`:785 |
 | F08-01 | 캠페인 레벨·지역 | 회차당 60레벨, 지역 6종의 판 구성 | 캠페인 | `store.CYCLE_LEVELS`:65, `core.buildLevel`:1737, `roster.BIOMES`:994 |
 | F08-02 | 난도·레벨 태그 | 레벨별 쉼/정예/대왕·위협 조정 | 캠페인 | `core.levelTag`:324, `core.levelParams`:391 |
 | F08-03 | 재도전·연패 지원 | 재출격과 지원 병력 적용; 지원 판 별 제한 | 연패 조건 | `core.supportFor`:7464, `main.tryStart`:1302, `main.finishNow`:3626 |
@@ -170,9 +180,10 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F14-03 | 공용 장비 강화 | 총기·방탄 장비 성장 | 수비대 | `guard.buyGear`:195, `guard.gearCost`:163 |
 | F14-04 | 병과 해금·편성 | 저격·중화기·공병·의무·정찰조와 편성 제한 | 습격 진행 | `guard.CLASSES`:31, `guard.classOpen`:121, `guard.unitSlots`:111, `guard.formGuard`:317 |
 | F14-05 | 병과 모집·승급 | 병과를 고용하고 등급을 올림 | 해금/재화/설계도 조건 | `guard.hireUnit`:204, `guard.promoteUnit`:216, `guard.promoteCost`:172 |
-| F14-06 | 전술 장비 | 모래주머니·망원경·조명탄·예비 탄통·구급 상자·확성기 | 설계도/비용/병과 조건 | `defense.KITS`:56 |
-| F14-07 | 수비대 부상·회복 | 패배에 따른 병력/병과 손실과 출격 기반 회복 | 방어 패배/후속 출격 | `guard.loseRaid`:288, `guard.healSortie`:303 |
+| F14-06 | 전술 장비 | 모래주머니·망원경·조명탄·예비 탄통·구급 상자·확성기 구매/장착 | 설계도/비용/병과 조건 | `defense.KITS`:56, `defense.kitCost`:420, `defense.equipKit`:432 |
+| F14-07 | 수비대 부상·회복 | 패배로 일부 병력 및 병과가 일시 부상; 수비대 영구 감소와 구분, 후속 출격으로 회복 | 방어 패배/후속 출격 | `guard.loseRaid`:288, `guard.healSortie`:303 |
 | F14-08 | 정찰 보고 | 습격 및 우두머리 정보 사전 제공 | 정찰조 보유 | `guard.hasScout`:122, `guard.raidScout`:125 |
+| F14-09 | 수비대 훈련 | 비용을 내고 병과 훈련, 날짜별 이용 제한 | 수비대/날짜 조건 | `defense.trainUnit`:405, `defense.trainedToday`:400 |
 | F15-01 | 시설 구매·강화 | 시설 1~3단계 구입 및 설계도 기반 강화 | 시설별 해금/비용 | `defense.buildFac`:330, `defense.facCost`:322, `defense.facUnlocked`:329 |
 | F15-02 | 시설 배치·전용 슬롯 | 공용 칸 제한 및 기관총탑·박격포 전용 칸 | 마을 단계·시설 개방 | `defense.facSlots`:86, `facilities.getDefenseLayout`:9 |
 | F15-03 | 바리케이드 | 접촉 피해 흡수 | 배치/시설 상태 | `facilities.absorbFacilityContact`:26 |
@@ -196,7 +207,7 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F17-04 | 동료 성·공명 | 신호 소모로 성급과 공명 성장 | 동료 보유/신호 | `mates.stepUp`:36, `mates.nextStep`:29 |
 | F17-05 | 부품 꾸러미 | 코인을 부품으로 교환, 이용 횟수 제한 | 상점 조건 | `mates.buyPack`:92, `mates.packLeft`:91 |
 | F17-06 | 대장·지원 편성 | 대장 및 지원 동료 선택, 파견 상태 제한 | 합류/덱 조건 | `mates.setLead`:107, `mates.toggleSup`:115, `mates.isAway`:105 |
-| F17-07 | 지원 슬롯 해금 | 진행/구매에 따라 지원 편성 칸 증가 | 별도 해금/구매 | `store.slotFloor`:546, `main.renderAmmo`:896 |
+| F17-07 | 지원 슬롯 해금 | 진행/구매에 따라 지원 편성 칸 증가 | 별도 해금/구매 | `store.slotFloor`:546, `main.finishNow`:3626, `mates.toggleSup`:115 |
 | F17-08 | 편성·공명 전투 반영 | 편성/공명 값을 출격 전투 보정으로 변환 | 출격 시 | `mates.resForRun`:132, `mates.resPct`:138 |
 | F18-01 | 별 평가 | 승패 및 생존 병력 기준 1~3별 계산 | 캠페인 결과 | `core.starsFor`:7443, `core.STARS`:7430 |
 | F18-02 | 캠페인 코인 정산 | 승패·별·레벨 등 코인 산정 및 영구 재화 반영 | 정산 시 | `core.coinsFor`:7452, `main.finishNow`:3626 |
@@ -207,7 +218,7 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F19-01 | 무한 코인 정산 | 보스 및 보급/유물 등 보상 정산 | 무한 종료 | `core.endlessCoins`:3152, `main.settleEndless`:2042 |
 | F19-02 | 무한 이정표 | 판 시간 기준 보상 배수 및 최초 달성 부품/유물 티켓 | 개편 무한 | `core.MILESTONE`:3142, `main.settleEndless`:2042 |
 | F19-03 | 무한 최고 기록·해금 | 처치 보스·최고 병력·판 시간·누적 대왕 기록 | 무한 정산 | `main.settleEndless`:2042, `store.endlessUnlocks`:91 |
-| F19-04 | 완벽·아슬아슬 보상/평가 | 전투 결과 특수 평가 및 관련 보상 | 해당 모드/조건 | `roster.BUILD`:533, `guard.raidRecord`:243 |
+| F19-04 | 완벽·아슬아슬 평가 | 무한과 직접 방어의 특수 결과 평가; 방어에는 빠른 보스 처치 기록도 포함 | 해당 모드/조건 | `roster.BUILD`:533, `guard.raidRecord`:243 |
 | F19-05 | 직접 방어 보상 | 코인·부품·설계도·주민 등 보상 및 상태 정산 | 직접 방어 승리 | `guard.raidReward`:232, `guard.winRaid`:253 |
 | F19-06 | 설계도 획득·소비 기반 | 방어 보상 설계도와 시설/병과/전술 성장에 사용 | 직접 방어/성장 | `guard.BLUEPRINTS`:55, `guard.bpCount`:131, `defense.buildFac`:330 |
 | F19-07 | 정산 기반 방어 비용 | 최근 정산 기록을 활용한 방어 기준 비용 계산 | 방어 경제 | `guard.recordSettle`:148, `guard.baseB`:141 |
@@ -261,7 +272,7 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F29-08 | 내비게이션·뒤로가기 | 화면 전환 및 브라우저 뒤로가기 처리 | 앱 사용 | `main.show`:323, `main.armHistory`:270 |
 | F30-01 | 터치·키보드 입력 | 누르기/끌기 및 키보드 조작 입력 처리 | 전투/조작 모드 | `main.currentInput`:180 |
 | F30-02 | 스킬 버튼·자동 발동 | 게이지·사용 가능 상태와 자동 발동 연계 | 전투/설정 | `main.updateHeroUi`:3853, `core.heroWantsAuto`:6142 |
-| F30-03 | 일시정지·재시작 | 전투 중단 및 재시작 관련 화면 | 전투 중 | `main.frame`:4042, `main.renderPauseRestart`:2735, `main.renderPausePanes`:2797 |
+| F30-03 | 일시정지·재시작 | 전투 중단 및 재시작 관련 화면 | 전투 중 | `main.pause`:2714, `main.renderPauseRestart`:2735, `main.renderPausePanes`:2797 |
 | F30-04 | 이어하기·포기 UX | 저장된 판의 재개 또는 포기 | 저장 판 존재 | `main.resumeRun`:3048, `main.abandonRun`:1331 |
 | F31-01 | 게이트 시각화 | 수치·연산·선택/역전 및 미리보기 표현 | 전투 | `render.drawRow`:2025, `render.setPreview`:892 |
 | F31-02 | 적·장애물·보스 표현 | 스프라이트·피해/위협 표현 | 전투 | `render.drawFoe`:2884, `render.drawBoss`:3101, `render.drawWall`:2443 |
@@ -276,7 +287,7 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F32-01 | 마을 탐색 | 건물 탭·마을 장면·동료 방문과 시설 표시 | 마을 | `townview.createTownView`:107, `main.openBuilding`:551 |
 | F32-02 | 대화 재생 화면 | 화자·대사·타이핑·진행/건너뛰기·초상/CG 대체 | 장면 재생 | `storyview.startScene`:113, `storyview.setText`:47, `storyview.nextScene`:139 |
 | F32-03 | 장 보상 띠·회상 표시 | 서사 장면에 보상 및 다시보기 표현 | 서사 진행 | `storyview.createStoryView`:13, `chronicle.linesOf`:59 |
-| F33-01 | 효과음·진동 | 전투/메뉴 이벤트에 대응하는 소리·진동 | 설정 허용 | `audio.sfx`:123, `main.handleEvents`:3192 |
+| F33-01 | 효과음·진동 | 전투/메뉴 이벤트에 대응하는 소리·진동 | 설정 허용 | `audio.sfx`:123, `main.handleEvents`:3192, `main.vibe`:297 |
 | F33-02 | 배경 음악 | 지역/보스/상황에 맞춘 곡 및 음악 변화 | 설정 허용 | `music.createMusic`:225, `music.tuneOf`:214, `main.updateMusic`:4000 |
 | F33-03 | 설정 | 효과음·음악·진동·자동 스킬·미리보기 등 설정 반영 | 앱 설정 | `main.applySettings`:1154, `main.renderSet`:1164 |
 | F33-04 | 자동 저사양·화면 유지 | 프레임 저하 시 품질 전환, Wake Lock | 환경/지원 조건 | `main.frame`:4042, `main.requestWake`:4171, `main.releaseWake`:4179 |
@@ -292,11 +303,20 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F36-02 | 직접 방어 중복 정산 방지 | 고정 전선 정산 전 별도 claim 확인 | 고정 전선 정산 | `main.finishNow`:3626 |
 | F36-03 | 동일 출처 정산 락 | 여러 탭의 정산 충돌을 줄이는 직렬화 경로 | 브라우저 지원 시 | `main.finish`:3599, `main.settleSideRaid`:635 |
 | F37-01 | 전투 기록 | 판 단위 결과/피해/손실 기록과 요약 | 전투 결과 | `main.logRun`:3591, `main.renderLog`:1645 |
-| F37-02 | 부품 경제 기록 | 획득·사용 이벤트 및 요약 | 재화 변동 | `playlog.partsEvent` (위치 미확인), `playlog.summarizeParts` (위치 미확인) |
-| F37-03 | 출격 도움 정보 | 상한·보스 도달·실패 원인/근접 성공 안내 | 출격/결과 | `insight.upgLimit` (위치 미확인), `insight.bossEtaOf` (위치 미확인), `insight.nearMiss` (위치 미확인) |
+| F37-02 | 부품 경제 기록 | 획득·사용 이벤트 및 요약 | 재화 변동 | `playlog.partsEvent`:131, `playlog.summarizeParts`:164 |
+| F37-03 | 출격 도움 정보 | 상한·보스 도달·실패 원인/근접 성공 안내 | 출격/결과 | `insight.upgLimit`:34, `insight.bossEtaOf`:61, `insight.nearMiss`:136 |
 | F38-01 | 결정론 난수 | 시드 기반 배치·난수 및 상태 해시 | 시뮬레이션 | `core.hash`:246, `core.rand`:255, `core.stateHash`:7527 |
 | F38-02 | 자동 플레이 봇 | 게임 상태에 따른 자동 이동/스킬 판단 | 시연/검증 | `core.botTarget`:6664, `core.botInput`:6883 |
 | F38-03 | 난도 보정 | 기대 강화/봇 성능에 따른 레벨·회차·보스 보정 | 생성/측정 | `core.expectAt`:450, `core.calibrateLevel`:7010, `core.calibrate`:7324, `core.prepareCycle`:6981 |
 | F38-04 | 생성 보정 표 소비 | 레벨·회차·방어 보정 표 사용 | 해당 생성 모드 | `core.useCal`:434, `core.useCyc`:438, `core.useRaid`:3282 |
-| F38-05 | PWA·오프라인 기반 | 서비스워커 캐시 및 버전 관리 | 지원 브라우저 | `sw.VERSION` (위치 미확인) |
-| F38-06 | 패치 정보 | 버전 및 변경사항 표시 | 앱 | `patch.PATCH` (위치 미확인) |
+| F38-05 | PWA·오프라인 기반 | 서비스워커 캐시 및 버전 관리 | 지원 브라우저 | `sw.VERSION`:2 |
+| F38-06 | 패치 정보 | 버전 및 변경사항 표시 | 앱 | `patch.PATCH`:2 |
+
+## 4. 범위·검수·남은 확인
+
+- L1 8개 영역(전투, 게임 모드, 방어, 성장·경제, 마을, 서사, UX, 시스템)과 검증 기반 1개 분류를 포함한 총 9개 분류, L2 38개 기능군, L3 **247개**. ID 중복 0, 모든 기능군 L3 존재, 표의 대표 앵커 위치 미확인 표기 0. 이는 기능 커버리지 100%라는 뜻은 아니다.
+- 기능 구체화는 독립적으로 유지/변경 판단할 수 있는 동작을 기준으로 했다. 캐릭터별 대사/스킨, 유물·강화·변이·시너지의 개별 데이터 조합은 원본 테이블에 두었다. 단, 총기·탄종·시설처럼 효과가 다른 핵심 항목은 개별 분리했다. 새 TO-BE 설계에서 중요해지는 데이터별 효과는 해당 코드/카탈로그에서 추가 추출한다.
+- 표본 본문 확인: applyOp의 나눗셈은 올림, cellShot/raiseCell의 게이트 상승·역전, GUNS/AMMO의 총/탄종 구분, facilities의 고정 배치·HP·파손·자동 공격 및 지원, guard.winRaid와 raidRecord, defense.syncDefense의 미해결 습격 정리, village.onBegin/onFinish/onEndless/onRaid 연계, main의 모드별 정산 및 고정 틱 실행(이전 #276 확인). 모드/수치/예외 전수 검토는 하지 않았다.
+- #274 §9의 불일치/미확인: 시설 수치의 trial 주석은 코드에 남음(시설의 존재와 수치 승인 상태 별개), scarMore의 실효성·황금 꾸미기 전환·잔존 판매 상수 등은 구현 확정 기능으로 추가하지 않았다. 신규 제품 설계 문서/미머지 PR/현재 서사와 기존 코드 사실을 혼합하지 않았다.
+- #276의 실제 AST/토큰 및 표준 회귀 CI PASS는 소스 동일성 근거다. 이 기능맵 자체에 대한 기능별 브라우저/런타임 테스트, 독립 검토, 전수 도달성 확인은 수행하지 않았다. 본 변경은 문서 전용이므로 추가 제품 회귀시험은 실행하지 않는다. 중요한 불일치가 발견되는 경우 해당 기능만 재확인한다.
+- 현재 결과는 실용 기능맵 1차 작성 완료(TO-BE 비교 입력 가능). 채택/폐기/변경 결정은 하지 않았다.
