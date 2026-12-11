@@ -20,6 +20,13 @@ export function axisFrom(held: ReadonlySet<string>): -1 | 0 | 1 {
   for (const k of held) { if (LEFT.has(k)) l = true; if (RIGHT.has(k)) r = true; }
   return l === r ? 0 : l ? -1 : 1;
 }
+/** Controls that own their own press (HUD buttons, the pause sheet, anything marked
+ *  data-no-drag) never start a drag: capturing their pointer would steal the click. */
+const NO_DRAG = "button, a, input, select, textarea, [role=button], [data-no-drag]";
+export function startsDrag(target: EventTarget | null): boolean {
+  const t = target as { closest?: (sel: string) => unknown } | null;
+  return !(t !== null && typeof t.closest === "function" && t.closest(NO_DRAG) !== null);
+}
 /** Relative drag: the squad follows the finger's movement, not its absolute place. */
 export function dragTarget(startSquadX: number, startWorldX: number, nowWorldX: number): number {
   return startSquadX + (nowWorldX - startWorldX);
@@ -40,6 +47,7 @@ export function createInput(surface: HTMLElement, mapping: InputMapping): Browse
 
   const onDown = (e: PointerEvent) => {
     if (hidden || drag !== null) return;                    // second pointer: ignored (no skill, no move)
+    if (!startsDrag(e.target)) return;                      // HUD control: let its click through
     const w = mapping.toWorldX(e.clientX);
     if (w === null) return;
     drag = { pointerId: e.pointerId, startSquadX: mapping.squadX(), startWorldX: w, target: mapping.squadX() };

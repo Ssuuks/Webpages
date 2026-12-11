@@ -74,7 +74,7 @@ export function mountHud(parent: HTMLElement, h: HudHandlers): BattleHudView {
   const banner = el("div", "bhud-banner");
   banner.dataset.testid = "hud-banner";
   // pause sheet: step 1 resume/abort, step 2 abort confirmation
-  const sheet = el("div", "bhud-sheet"); sheet.dataset.testid = "hud-sheet";
+  const sheet = el("div", "bhud-sheet"); sheet.dataset.testid = "hud-sheet"; sheet.dataset.noDrag = "";
   const box = el("div", "box");
   sheet.append(box);
   root.append(top, boss, skill, banner, sheet);

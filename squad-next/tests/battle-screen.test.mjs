@@ -12,7 +12,7 @@ import { CELL_SLOTS, HAZARD_SLOTS, COMMON_SLOTS, slotFor, spriteIndex, tableKeys
 import { formation, gateLabel, interpolate, makeCamera, toScreen, toWorldX, movedIds } from "../src/render/battle/view-math.ts";
 import { cueEffects, liveEffects, FX_CAP } from "../src/render/battle/fx.ts";
 import { hudModel } from "../src/ui/battle-hud/model.ts";
-import { axisFrom, dragTarget } from "../src/platform/input.ts";
+import { axisFrom, dragTarget, startsDrag } from "../src/platform/input.ts";
 import { SYNTH, cueSound, unknownSynth } from "../src/platform/audio.ts";
 import { createAssetPort } from "../src/platform/assets.ts";
 import { makeCatalog, asset } from "./fixtures/catalog-fixture.mjs";
@@ -212,6 +212,15 @@ test("input: keyboard axis and relative drag target", () => {
   assert.equal(axisFrom(new Set(["d"])), 1);
   assert.equal(axisFrom(new Set(["a", "ArrowRight"])), 0, "both held = 0");
   assert.equal(dragTarget(1, 0.5, 1.5), 2, "follows finger movement, not absolute place");
+});
+
+test("input: a press that starts on a HUD control or the pause sheet never starts a drag (its click must land)", () => {
+  const at = (hit) => ({ closest: (sel) => (sel.split(", ").includes(hit) ? {} : null) });
+  assert.equal(startsDrag(at("button")), false, "pause / skill / sheet buttons");
+  assert.equal(startsDrag(at("[data-no-drag]")), false, "pause sheet backdrop");
+  assert.equal(startsDrag(at("none")), true, "battle field");
+  assert.equal(startsDrag(null), true);
+  assert.equal(startsDrag({}), true, "non-element target");
 });
 
 test("audio: every cue kind maps to a known synth symbol or nothing; unknown catalog symbols are reported", () => {

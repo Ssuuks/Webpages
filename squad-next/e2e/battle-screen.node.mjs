@@ -113,21 +113,23 @@ test("V0-07: skill button and Space each cast once (latched, no key repeat); a s
   } finally { await ctx.close(); }
 });
 
-test("V0-07: pause stops ticks; abort needs a second confirmation and ends the run as aborted", async () => {
-  const { page, ctx, errors } = await open("/e2e/harness/battle.html");
+for (const touch of [false, true]) test(`V0-07 (${touch ? "touch tap" : "mouse click"}): pause stops ticks; abort needs a second confirmation and ends the run as aborted`, async () => {
+  const { page, ctx, errors } = await open("/e2e/harness/battle.html", { touch });
+  const press = (id) => touch ? page.getByTestId(id).tap() : page.getByTestId(id).click();
   try {
     await waitTicks(page, 10);
-    await page.getByTestId("hud-pause").click();
+    await press("hud-pause");
     const t0 = await read(page, "ticks"); await page.waitForTimeout(300);
     assert.equal(await read(page, "ticks"), t0, "no ticks while paused");
-    await page.getByTestId("hud-abort").click();
+    await press("hud-abort");
     assert.equal(await read(page, "terminal"), null, "first press only asks");
-    await page.getByTestId("hud-abort-cancel").click();
-    await page.getByTestId("hud-resume").click();
+    await press("hud-abort-cancel");
+    await press("hud-resume");
     await waitTicks(page, t0 + 5);
-    await page.getByTestId("hud-pause").click();
-    await page.getByTestId("hud-abort").click();
-    await page.getByTestId("hud-abort-confirm").click();
+    assert.equal(await read(page, "terminal"), null, "resume continues the same run");
+    await press("hud-pause");
+    await press("hud-abort");
+    await press("hud-abort-confirm");
     await page.waitForFunction(() => window.__battle.terminal !== null);
     assert.equal((await read(page, "terminal")).outcome, "aborted");
     assert.deepEqual(errors, []);
