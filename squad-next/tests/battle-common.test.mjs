@@ -33,6 +33,9 @@ test("U05-constants: DIP-04 §2 table values and ENGINE_RULES golden for version
     LUCKY_BIG_FRAC_GROUP: 0.6, LUCKY_BIG_FRAC_SOLO: 0.4, SPIT_WARN: 1.0,
     // legacy geometry used by the ported units, not yet in the DIP-04 §2 table (returned to the design lead)
     FOE_HX: 0.8, BULLET_SPEED: 48, BULLET_HALF: 0.12, MUZZLE_FRAC: 0.4, RADIUS_CAP: 2.4, RECENT_SEC: 5,
+    // boss walk / clash / charge (2026-12-11 사용자 확인, PR #261; core.js @ 750602fb L100, L5765~5794, roster.js L602)
+    BOSS_TRACK: 0.6, BOSS_X_MAX: 2.5, BOSS_REACH_FRAC: 0.6, CLASH_FIRST: 0.3, CLASH_EVERY: 0.5, CLASH_FRAC: 0.12, CLASH_ADD: 1,
+    CHARGE_MIN_DIST: 4, CHARGE_NEAR: 0.8, CHARGE_MISS_STUN: 0.4,
   });
   assert.ok(Object.isFrozen(K.ENGINE_RULES));
   assert.equal(K.TURN, K.ACCEL + 60);
@@ -241,13 +244,13 @@ test("U05-enemy: contact uses the FOE_HX ellipse vs squad body; cost = contactCo
 /* ---------------- U05-boss ---------------- */
 const bossDef = (phases, extra = {}) => {
   const c = makeCatalog();
-  c.bosses = [{ id: "b_one", name: "Synthetic boss", hp: 100, radius: 1.5, hitHalfWidth: 1.2, phases, crownBreak: false, spriteId: null, source: src, ...extra }];
+  c.bosses = [{ id: "b_one", name: "Synthetic boss", hp: 100, radius: 1.5, hitHalfWidth: 1.2, walkSpeed: 1.3, phases, crownBreak: false, spriteId: null, source: src, ...extra }];
   return parseCatalog(c).bosses[0];
 };
 const seq = (...vals) => { let i = 0; const calls = { n: 0 }; return { calls, random: () => { calls.n++; return vals[i++ % vals.length]; } }; };
 const run = (b, def, ctx, ticks, squadXAt = () => ctx.squadX) => {
   const events = [];
-  for (let i = 0; i < ticks; i++) { const r = stepBoss(b, def, { vx: 0, ...ctx, squadX: squadXAt(i) }); b = r.boss; events.push(...r.events.map(e => ({ ...e, tick: i + 1 }))); }
+  for (let i = 0; i < ticks; i++) { const r = stepBoss(b, def, { vx: 0, squadZ: 0, count: 10, ...ctx, squadX: squadXAt(i) }); b = r.boss; events.push(...r.events.map(e => ({ ...e, tick: i + 1 }))); }
   return { boss: b, events };
 };
 
@@ -255,16 +258,16 @@ test("U05-boss: init, phase selection by belowHpFrac and supported pattern set",
   const def = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "slam", warnSec: 0.8, width: 2, cost: 5, everySec: 2 }] },
     { belowHpFrac: 0.5, patterns: [{ kind: "summon", enemyId: "e_walk", count: 2, everySec: 3 }] }]);
   const b = initBoss(def, 0, 120);
-  assert.deepEqual(b, { bossId: "b_one", x: 0, z: 120, hp: 100, maxHp: 100, phase: 0, timers: [2], warn: null, shieldLeft: 0, shieldFrac: 0, crownBroken: false });
+  assert.deepEqual(b, { bossId: "b_one", x: 0, z: 120, hp: 100, maxHp: 100, phase: 0, timers: [2], attack: null, spits: [], clash: false, clashCd: 0, stunLeft: 0, shieldLeft: 0, shieldFrac: 0, crownBroken: false });
   assert.equal(bossPhaseIndex(def, 100, 100), 0);
   assert.equal(bossPhaseIndex(def, 51, 100), 0);
   assert.equal(bossPhaseIndex(def, 50, 100), 1);
   assert.equal(bossPhaseIndex(def, 1, 100), 1);
   const { boss, events } = run({ ...b, hp: 50 }, def, { squadX: 0, R: 1, edge: 4.4, random: () => 0.5 }, 1);
-  assert.equal(boss.phase, 1); assert.deepEqual(boss.timers, [3 - DT]); assert.equal(boss.warn, null);
+  assert.equal(boss.phase, 1); assert.deepEqual(boss.timers, [3 - DT]); assert.equal(boss.attack, null);
   assert.deepEqual(events.map(e => e.kind), ["phase"]);
-  assert.deepEqual([...SUPPORTED_BOSS_PATTERNS].sort(), ["charge", "shield", "slam", "summon"]);
-  assert.deepEqual(unsupportedBossPatterns(bossDef([{ belowHpFrac: 1, patterns: [{ kind: "barrage", shots: 3, cost: 2, warnSec: 1, everySec: 3 }] }])), ["barrage"]);
+  assert.deepEqual([...SUPPORTED_BOSS_PATTERNS].sort(), ["barrage", "charge", "shield", "slam", "summon"]);
+  assert.deepEqual(unsupportedBossPatterns(bossDef([{ belowHpFrac: 1, patterns: [{ kind: "barrage", shots: 3, gapSec: 0.5, radius: 1.2, cost: 2, warnSec: 1, everySec: 3 }] }])), []);
 });
 
 test("U05-boss/BT04-a: slam warns after everySec, judges after warnSec; dodging the zone → no loss", () => {
@@ -294,7 +297,7 @@ test("U05-boss: SLAM_OTHER roll aims away from the squad; charge uses hitHalfWid
   close(w.x, 1 - (2 + K.SLAM_EDGE * 1));            // offset width + SLAM_EDGE·R toward the centre side
   assert.equal(s.hit, false);
   const charge = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "charge", warnSec: 0.7, speed: 20, cost: 4, everySec: 1 }] }]);
-  const c = run(initBoss(charge, 0, 100), charge, { squadX: -2, R: 1, edge: 4.4, random: () => 0 }, 120);
+  const c = run(initBoss(charge, 0, 100), charge, { squadX: -2, squadZ: 90, R: 1, edge: 4.4, random: () => 0 }, 140);
   const cs = c.events.find(e => e.kind === "strike");
   close(cs.x0, -2 - 1.2); close(cs.x1, -2 + 1.2); assert.equal(cs.hit, true); assert.equal(cs.loss, 4);
   const shield = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "shield", absorbFrac: 0.75, durationSec: 1, everySec: 2 }] }]);
@@ -306,7 +309,7 @@ test("U05-boss: SLAM_OTHER roll aims away from the squad; charge uses hitHalfWid
   const after = run(mid, shield, { squadX: 0, R: 1, edge: 4.4, random: () => 0 }, 1).boss;   // 60 ticks = durationSec
   assert.equal(after.shieldLeft, 0);
   close(damageBoss(after, 40).dealt, 40);
-  const summon = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "summon", enemyId: "e_walk", count: 3, everySec: 0.5 }] }]);
+  const summon = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "summon", enemyId: "e_walk", count: 3, everySec: 0.5 }] }], { walkSpeed: 0 });
   const r = seq(0, 0.5, 0.999);
   const sm = run(initBoss(summon, 0, 100), summon, { squadX: 0, R: 1, edge: 4.4, random: r.random }, 30);
   const ev = sm.events.filter(e => e.kind === "summon");
@@ -316,23 +319,18 @@ test("U05-boss: SLAM_OTHER roll aims away from the squad; charge uses hitHalfWid
 });
 
 // PR #261 (user direction 2026-12-11: keep the legacy feel, fair hit judgment)
-test("U05-boss PR #261: one attack warning at a time (legacy busy, core.js @ 750602fb L5820); summon/shield are not held", () => {
+test("U05-boss PR #261: one attack at a time (legacy busy, core.js @ 750602fb L5815); summon/shield are not held", () => {
   const def = bossDef([{ belowHpFrac: 1, patterns: [
     { kind: "slam", warnSec: 0.7, width: 2, cost: 5, everySec: 1 },
     { kind: "charge", warnSec: 0.7, speed: 20, cost: 4, everySec: 1 },
-    { kind: "summon", enemyId: "e_walk", count: 1, everySec: 1.2 }] }]);
-  let b = initBoss(def, 0, 100), most = 0;
-  const events = [];
-  for (let i = 1; i <= 150; i++) {
-    const r = stepBoss(b, def, { squadX: 0, vx: 0, R: 1, edge: 4.4, random: () => 0.5 });
-    b = r.boss; events.push(...r.events.map(e => ({ ...e, tick: i })));
-    most = Math.max(most, b.warn ? 1 : 0);
-  }
+    { kind: "summon", enemyId: "e_walk", count: 1, everySec: 1.2 }] }], { walkSpeed: 0 });
+  const { events } = run(initBoss(def, 0, 120), def, { squadX: 0, squadZ: 100, R: 1, edge: 4.4, random: () => 0.5 }, 210);
   const at = (k) => events.filter(e => e.kind === k).map(e => [e.tick, e.pattern ?? e.enemyId]);
   assert.deepEqual(at("warn"), [[60, "slam"], [103, "charge"]]);     // charge waits while the slam is shown, starts the tick after
-  assert.deepEqual(at("strike"), [[102, "slam"], [145, "charge"]]);
-  assert.deepEqual(at("summon"), [[72, "e_walk"], [144, "e_walk"]]);   // not held by a warning (legacy summonCd runs on its own)
-  assert.equal(most, 1);
+  // charge: warning ends at 145, the dash runs 18.55 m at 20 m/s from the next tick and is judged on arrival
+  assert.deepEqual(at("strike"), [[102, "slam"], [201, "charge"]]);
+  assert.deepEqual(at("summon"), [[72, "e_walk"], [144, "e_walk"]]);   // not held by an attack (legacy summonCd runs on its own)
+  assert.deepEqual(at("clash").map(e => e[0]), [202]);                // the hit charge leaves the boss at the squad
 });
 
 test("U05-boss PR #261: warning time is at least slamFairWarn (legacy L166, L5842~5844); a squad that reacts at once escapes", () => {
@@ -346,11 +344,11 @@ test("U05-boss PR #261: warning time is at least slamFairWarn (legacy L166, L584
     }
     throw new Error("no strike");
   };
-  const still = first({ squadX: -3.5, vx: 0, R: 1, edge: 4.4, random: () => 0.5 });
+  const still = first({ squadX: -3.5, vx: 0, squadZ: 0, count: 10, R: 1, edge: 4.4, random: () => 0.5 });
   const wantStill = Math.max(0.1, slamFairWarn(-3.5, 0, 1, -4.5, -2.5, 2, 4.4));
   close(wantStill, K.WARN_MIN);                     // neighbour dodge: WARN_MIN, not the data's 0.1 s
   assert.equal(still.strikeTick - still.warnTick, Math.ceil(wantStill / DT - 1e-9));
-  const away = first({ squadX: -3.5, vx: -K.VMAX, R: 1, edge: 4.4, random: () => 0.5 });
+  const away = first({ squadX: -3.5, vx: -K.VMAX, squadZ: 0, count: 10, R: 1, edge: 4.4, random: () => 0.5 });
   const wantAway = slamFairWarn(-3.5, -K.VMAX, 1, -4.5, -2.5, 2, 4.4);
   close(wantAway, K.WARN_MIN + K.VMAX / K.TURN);    // moving the wrong way adds the turn-around time
   assert.equal(away.strikeTick - away.warnTick, Math.ceil(wantAway / DT - 1e-9));
@@ -359,7 +357,7 @@ test("U05-boss PR #261: warning time is at least slamFairWarn (legacy L166, L584
   let b = initBoss(def, 0, 100), m = { x: -3.5, vx: -K.VMAX }, hit = null, warned = false;
   for (let i = 1; i <= 200 && hit === null; i++) {
     if (warned) m = stepMove(m, { kind: "axis", value: 1 }, 4.4);
-    const r = stepBoss(b, def, { squadX: m.x, vx: m.vx, R: 1, edge: 4.4, random: () => 0.5 }); b = r.boss;
+    const r = stepBoss(b, def, { squadX: m.x, vx: m.vx, squadZ: 0, count: 10, R: 1, edge: 4.4, random: () => 0.5 }); b = r.boss;
     for (const e of r.events) { if (e.kind === "warn") warned = true; if (e.kind === "strike") hit = e.hit; }
   }
   assert.equal(hit, false);
@@ -372,13 +370,94 @@ test("U05-boss PR #261: a warning already shown survives a phase change and is j
     { belowHpFrac: 0.5, patterns: [{ kind: "summon", enemyId: "e_walk", count: 1, everySec: 3 }] }]);
   const ctx = { squadX: 0.3, vx: 0, R: 1, edge: 4.4, random: () => 0.5 };
   let b = run(initBoss(def, 0, 100), def, ctx, 60).boss;
-  assert.equal(b.warn?.kind, "slam");
+  assert.equal(b.attack?.kind, "slam");
   const after = run({ ...b, hp: 50 }, def, ctx, 60);
   assert.equal(after.events[0].kind, "phase");
   const s = after.events.find(e => e.kind === "strike");
   assert.ok(s); assert.equal(s.tick, 48); assert.equal(s.pattern, "slam");
   assert.equal(s.hit, true); assert.equal(s.loss, 5); close(s.x0, 0.3 - 1); close(s.x1, 0.3 + 1);
   assert.deepEqual(after.boss.timers.length, 1);   // the new phase's own timers
+});
+
+test("U05-boss PR #261 (사용자 확인 2026-12-11): the boss walks to the squad, tracks its x, then clashes (legacy L5763~5794)", () => {
+  const def = bossDef([{ belowHpFrac: 1, patterns: [] }]);           // walkSpeed 1.3, radius 1.5
+  const ctx = { squadX: 2, squadZ: 100, R: 1, count: 10, edge: 4.4, random: () => 0 };
+  const reach = 100 + K.SQUAD_DEPTH * 1 + K.BOSS_REACH_FRAC * 1.5;   // 101.45
+  const a = run(initBoss(def, 0, 120), def, ctx, 60).boss;
+  close(a.z, 120 - 1.3); close(a.x, K.BOSS_TRACK);                    // 1 s: walked 1.3 m, moved 0.6 m toward the squad x
+  const far = run(initBoss(def, 0, 120), def, { ...ctx, squadX: 4 }, 900);
+  assert.equal(far.boss.x, K.BOSS_X_MAX);                             // tracking stops at ±2.5
+  const clash = far.events.filter(e => e.kind === "clash");
+  // walks onto reach, clashes the next tick (legacy: the walk branch and the clash branch are exclusive)
+  assert.equal(clash.length, 1); assert.equal(clash[0].tick, Math.ceil((120 - reach) / (1.3 * DT)) + 1);
+  close(far.boss.z, reach); assert.equal(far.boss.clash, true);
+  const stomps = far.events.filter(e => e.kind === "stomp");
+  assert.deepEqual(stomps.map(e => e.tick), [clash[0].tick + 17]);   // first stomp CLASH_FIRST 0.3 s after the clash starts
+  assert.equal(stomps[0].loss, Math.ceil(K.CLASH_FRAC * 10) + K.CLASH_ADD);
+  const more = run(far.boss, def, ctx, 60).events.filter(e => e.kind === "stomp").map(e => e.tick);
+  const next = stomps[0].tick + 30 - 900;
+  assert.deepEqual(more, [next, next + 30]);                          // then every CLASH_EVERY 0.5 s
+  // clashed: patterns are frozen
+  const sm = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "summon", enemyId: "e_walk", count: 1, everySec: 1 }] }]);
+  const near = run(initBoss(sm, 0, 102), sm, ctx, 200);
+  assert.equal(near.events.find(e => e.kind === "clash").tick, 27);
+  assert.equal(near.events.filter(e => e.kind === "summon").length, 0);
+  // walkSpeed 0: stays where it is
+  const still = bossDef([{ belowHpFrac: 1, patterns: [] }], { walkSpeed: 0 });
+  const st = run(initBoss(still, 0, 120), still, ctx, 1000);
+  assert.equal(st.boss.z, 120); assert.equal(st.events.filter(e => e.kind === "clash").length, 0);
+});
+
+test("U05-boss PR #261 (사용자 확인 2026-12-11): charge dashes at speed after the warning and is judged on arrival (legacy L5593~5611)", () => {
+  const def = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "charge", warnSec: 0.7, speed: 20, cost: 4, everySec: 1 }] }], { walkSpeed: 0 });
+  const ctx = { squadX: 0, squadZ: 100, R: 1, count: 10, edge: 4.4, random: () => 0 };
+  const reach = 100 + K.SQUAD_DEPTH + K.BOSS_REACH_FRAC * 1.5;
+  const hit = run(initBoss(def, 0, 110), def, ctx, 140);
+  const ev = (r, k) => r.events.filter(e => e.kind === k);
+  assert.deepEqual(ev(hit, "warn").map(e => e.tick), [60]);
+  const s1 = ev(hit, "strike");
+  assert.equal(s1.length, 1); assert.equal(s1[0].tick, 102 + Math.ceil((110 - reach) / (20 * DT)));
+  assert.equal(s1[0].hit, true); assert.equal(s1[0].loss, 4);
+  assert.equal(ev(hit, "clash")[0].tick, s1[0].tick + 1);             // hit: the boss stays at the squad and clashes
+  // dodged after the warning: miss → the boss stops CHARGE_NEAR in front and is stunned CHARGE_MISS_STUN
+  const miss = run(initBoss(def, 0, 110), def, ctx, 200, i => (i < 102 ? 0 : 3.5));
+  const s2 = ev(miss, "strike")[0];
+  assert.equal(s2.hit, false); assert.equal(s2.loss, 0);
+  let b = run(initBoss(def, 0, 110), def, ctx, s2.tick, i => (i < 102 ? 0 : 3.5)).boss;
+  close(b.z, reach + K.CHARGE_NEAR); close(b.stunLeft, K.CHARGE_MISS_STUN);
+  const during = run(b, def, { ...ctx, squadX: 3.5 }, 23);
+  assert.equal(during.events.length, 0); close(during.boss.z, reach + K.CHARGE_NEAR);
+  // too close to charge (≤ CHARGE_MIN_DIST): never starts
+  const close4 = run(initBoss(def, 0, reach + 4), def, ctx, 200);
+  assert.equal(ev(close4, "warn").length, 0);
+  // walking boss after a miss: walks again once the stun ends and clashes
+  const walker = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "charge", warnSec: 0.7, speed: 20, cost: 4, everySec: 1 }] }]);
+  const w = run(initBoss(walker, 0, 110), walker, ctx, 900, i => (i < 102 ? 0 : 3.5));
+  const ws = ev(w, "strike")[0], wc = ev(w, "clash")[0];
+  assert.equal(ws.hit, false); assert.ok(wc.tick > ws.tick + 24);
+});
+
+test("U05-boss PR #261 (사용자 확인 2026-12-11): barrage throws shots at the squad x every gapSec, each lands warnSec later (legacy L5560~5572, L4581)", () => {
+  const def = bossDef([{ belowHpFrac: 1, patterns: [
+    { kind: "barrage", shots: 3, gapSec: 0.5, radius: 1.2, cost: 2, warnSec: 1.2, everySec: 1 },
+    { kind: "slam", warnSec: 0.7, width: 2, cost: 5, everySec: 1.5 }] }], { walkSpeed: 0 });
+  const ctx = { squadX: 0, squadZ: 100, R: 1, count: 10, edge: 4.4, random: () => 0.5 };
+  const stay = run(initBoss({ ...def }, 0, 120), def, ctx, 200);
+  const ev = (r, k) => r.events.filter(e => e.kind === k);
+  assert.deepEqual(ev(stay, "warn").filter(e => e.pattern === "barrage").map(e => e.tick), [61, 91, 121]);
+  const st = ev(stay, "strike").filter(e => e.pattern === "barrage");
+  assert.deepEqual(st.map(e => [e.tick, e.hit, e.loss]), [[133, true, 2], [163, true, 2], [193, true, 2]]);
+  // the slam (due at 90) waits until the volley is done and every shot has landed (193), then starts the tick after
+  assert.deepEqual(ev(stay, "warn").filter(e => e.pattern === "slam").map(e => e.tick), [194]);
+  // each shot aims where the squad is when thrown: leaving after the first throw dodges only the first
+  const moved = run(initBoss(def, 0, 120), def, ctx, 200, i => (i < 61 ? 0 : 4));
+  assert.deepEqual(ev(moved, "strike").filter(e => e.pattern === "barrage").map(e => e.hit), [false, true, true]);
+  // hit range: squad body (±hitHalf) overlaps the shot (±radius)
+  const H = hitHalf(1);
+  const edgeIn = run(initBoss(def, 0, 120), def, ctx, 134, i => (i < 61 ? 0 : 1.2 + H - 0.01));
+  assert.equal(ev(edgeIn, "strike")[0].hit, true);
+  const edgeOut = run(initBoss(def, 0, 120), def, ctx, 134, i => (i < 61 ? 0 : 1.2 + H + 0.01));
+  assert.equal(ev(edgeOut, "strike")[0].hit, false);
 });
 
 test("U05-boss: damage never goes below 0; crown break fires once at ≤ 50 %; stepBoss is pure", () => {

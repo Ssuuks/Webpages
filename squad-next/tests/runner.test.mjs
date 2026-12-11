@@ -24,17 +24,38 @@ test("V0-06: the fixture catalog is a valid contract catalog (parseCatalog)", as
   assert.doesNotThrow(() => parseCatalog(F.runnerCatalog()));
 });
 
-test("V0-06 PR #261 P1-4: factory refuses a loadout whose bullets can never reach the boss", () => {
-  // the squad stops at arenaZ and the boss stands at lengthM (DIP-04 §5 has no boss walk), so a bullet
-  // fired at arenaZ (muzzle offset ≥ 0) travelling rangeM must get to the boss front lengthM − radius.
-  const cat = F.runnerCatalog();                               // arenaZ 100, lengthM 120, boss radius 1.5 → 18.5
+test("V0-06 PR #261 P1-4 (사용자 확인 2026-12-11): a boss that stands still (walkSpeed 0) must be in gun range; a walking boss need not", () => {
+  // walkSpeed 0: the squad stops at arenaZ and the boss stands at lengthM, so a bullet fired at arenaZ
+  // (muzzle offset ≥ 0) travelling rangeM must get to the boss front lengthM − radius.
+  const still = F.runnerCatalog({ bossDef: F.boss({ walkSpeed: 0 }) });   // arenaZ 100, lengthM 120, boss radius 1.5 → 18.5
   const gun = (rangeM) => F.loadout({ gun: { ...F.loadout().gun, rangeM } });
-  assert.throws(() => runnerFactory.create(F.config({ loadout: gun(18) }), cat), (e) => e instanceof RangeError && /reach the boss/.test(e.message));
-  assert.doesNotThrow(() => runnerFactory.create(F.config({ loadout: gun(18.5) }), cat));
-  const ok = runnerFactory.create(F.config({ loadout: gun(18.5) }), cat);
+  assert.throws(() => runnerFactory.create(F.config({ loadout: gun(18) }), still), (e) => e instanceof RangeError && /reach the boss/.test(e.message));
+  assert.doesNotThrow(() => runnerFactory.create(F.config({ loadout: gun(18.5) }), still));
+  const ok = runnerFactory.create(F.config({ loadout: gun(18.5) }), still);
   const cp = ok.snapshot();
   // a checkpoint whose config was swapped for a range-18 one is refused (the state carries its config hash)
-  assert.throws(() => runnerFactory.restore({ ...cp, config: { ...cp.config, loadout: gun(18) } }, cat), /config/);
+  assert.throws(() => runnerFactory.restore({ ...cp, config: { ...cp.config, loadout: gun(18) } }, still), /config/);
+  // the walking boss (legacy bossUpdate L5766~5797) comes into range by itself: a short gun is accepted
+  assert.doesNotThrow(() => runnerFactory.create(F.config({ loadout: gun(5) }), F.runnerCatalog()));
+});
+
+test("V0-06 PR #261 (사용자 확인 2026-12-11): the walking boss reaches the squad and stomps [boss]; a squad that cannot hurt it still loses before maxTicks", () => {
+  const s = make(F.runnerCatalog({ bossDef: F.boss({ hp: 1e9 }) }), { loadout: noFire, maxTicks: 100000 });
+  stepN(s, 100000);
+  const r = s.result();
+  assert.equal(r.outcome, "loss"); assert.equal(r.remainingTroops, 0);
+  assert.ok(r.ticks < 3000, `ended at ${r.ticks}`);
+  assert.deepEqual(Object.keys(r.lossByCause), ["boss"]);
+  // stomp sizes: ceil(0.12·n) + 1 every 0.5 s → 10 → 7 → 5 → 3 → 1 → 0
+  const t = make(F.runnerCatalog({ bossDef: F.boss({ hp: 1e9 }) }), { loadout: noFire, maxTicks: 100000 });
+  const seen = [];
+  for (let i = 0; i < 3000 && t.result() === null; i++) {
+    const before = t.project().squad.count;
+    t.step({ tick: t.project().tick + 1, move: null, skill: false });
+    const after = t.result() ? t.result().remainingTroops : t.project().squad.count;
+    if (after !== before) seen.push(before - after);
+  }
+  assert.deepEqual(seen, [3, 2, 2, 2, 1]);
 });
 
 test("V0-06 PR #261 P1-1: a fire period shorter than a tick fires once per tick and the run still ends (no endless loop)", () => {
@@ -83,10 +104,9 @@ test("V0-06: factory refuses features this version does not implement (no silent
     rows: [{ z: 5, cells: [{ kind: "lucky", hp: 1, size: 1, group: null }, { kind: "cage", hp: 1, specialId: "sp" }] }],
     spawns: [{ z: 9, enemyId: "e_spit", count: 1, x: 0 }] }),
     enemies: [F.walker({ id: "e_spit", behavior: "spitter", params: { rangeM: 32, everySec: 2.4, flightSec: 1 } })],
-    bossDef: F.boss({ phases: [{ belowHpFrac: 1, patterns: [{ kind: "barrage", shots: 3, cost: 1, warnSec: 1, everySec: 3 }] }] }),
     ammo: [{ ...F.ammoNone, effect: { kind: "pierce", count: 1 } }] }),
     { loadout: F.loadout({ leader: F.leader({ passive: [{ kind: "loss-reduction", causes: ["foe"], frac: 0.1 }] }) }) },
-    ["ammo-effect:pierce", "boss-pattern:barrage", "cell:cage", "cell:lucky", "enemy-behavior:spitter", "hazard:fog", "kit:loss-reduction"]);
+    ["ammo-effect:pierce", "cell:cage", "cell:lucky", "enemy-behavior:spitter", "hazard:fog", "kit:loss-reduction"]);
   assert.throws(() => runnerFactory.create(F.config({ catalogId: "other" }), F.runnerCatalog()), TypeError);
   assert.throws(() => runnerFactory.create(F.config({ encounterId: "nope" }), F.runnerCatalog()), TypeError);
   assert.throws(() => runnerFactory.create(F.config({ loadout: F.loadout({ ammo: { ammoId: "nope", effectMul: 1 } }) }), F.runnerCatalog()), TypeError);
@@ -200,11 +220,16 @@ test("BT04-a: reaching arenaZ spawns the boss at lengthM; slam: standing in the 
   let p = stay.project();
   assert.equal(p.phase, "arena"); assert.equal(p.squad.z, 100);
   const b = p.entities.find(e => e.kind === "boss");
-  assert.deepEqual({ x: b.x, z: b.z, hp: b.hp }, { x: 0, z: 120, hp: 1e9 });
+  assert.deepEqual({ x: b.x, hp: b.hp }, { x: 0, hp: 1e9 });
+  assert.ok(Math.abs(b.z - (120 - 1.3 / 60)) < 1e-9);    // the boss walks from the arena tick (walkSpeed 1.3, 사용자 확인 2026-12-11)
+  assert.deepEqual(b.warnZones, []); assert.equal(b.shield, null); assert.equal(b.action, "walk");
   stay.drainCues();
   stepN(stay, 59);                                        // boss steps from the arena tick: everySec 1 → warn on the 60th
   const warn = stay.drainCues().find(c => c.kind === "boss-warn");
   assert.ok(warn); assert.equal(stay.project().entities.find(e => e.kind === "boss").warn, "slam");
+  const zones = stay.project().entities.find(e => e.kind === "boss").warnZones;   // squad-centre hit range, for the screen
+  assert.equal(zones.length, 1); assert.ok(Math.abs(zones[0].leftSec - 0.8) < 1e-9);
+  assert.ok(zones[0].x0 < warn.x - 1 && zones[0].x1 > warn.x + 1);
   assert.equal(warn.x, 0);                                // this seed's roll aims at the squad (x 0)
   stepN(stay, 47);
   assert.equal(stay.project().squad.count, 10);           // still warning

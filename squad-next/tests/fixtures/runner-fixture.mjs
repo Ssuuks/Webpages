@@ -12,7 +12,7 @@ export const encounter = (over = {}) => ({ kind: "authored", id: "enc_one", leng
   rows: [], hazards: [], spawns: [], arenaZ: 100, bossId: "b_one", backgroundId: null, source: src, ...over });
 
 export const slam = (over = {}) => ({ kind: "slam", warnSec: 0.8, width: 2, cost: 3, everySec: 3, ...over });
-export const boss = (over = {}) => ({ id: "b_one", name: "Synthetic boss", hp: 200, radius: 1.5, hitHalfWidth: 1.5,
+export const boss = (over = {}) => ({ id: "b_one", name: "Synthetic boss", hp: 200, radius: 1.5, hitHalfWidth: 1.5, walkSpeed: 1.3,
   phases: [{ belowHpFrac: 1, patterns: [] }], crownBreak: false, spriteId: null, source: src, ...over });
 
 export const ammoNone = { id: "a_none", name: "Plain", effect: { kind: "none" }, acquire: { kind: "default" }, reveal: T, iconId: null, source: src };
