@@ -15,12 +15,34 @@ const stepN = (s, n, input = () => ({ move: null, skill: false })) => {
 };
 /** Ticks until the squad centre reaches z (speed m/s), rounded up. */
 const ticksTo = (z, speed = 8) => Math.ceil((z / speed) * 60);
-const noFire = F.loadout({ gun: { gunId: "g", level: 1, damage: 0, intervalSec: 10, rangeM: 1, pierce: 0 } });
+// zero-damage gun: still has to reach the boss (factory check below), so its range covers lengthM − arenaZ.
+const noFire = F.loadout({ gun: { gunId: "g", level: 1, damage: 0, intervalSec: 10, rangeM: 30, pierce: 0 } });
 
 test("V0-06: the fixture catalog is a valid contract catalog (parseCatalog)", async () => {
   const { parseCatalog } = await import("../src/contracts/catalog.ts");
   assert.doesNotThrow(() => parseCatalog(F.fullCatalog()));
   assert.doesNotThrow(() => parseCatalog(F.runnerCatalog()));
+});
+
+test("V0-06 PR #261 P1-4: factory refuses a loadout whose bullets can never reach the boss", () => {
+  // the squad stops at arenaZ and the boss stands at lengthM (DIP-04 §5 has no boss walk), so a bullet
+  // fired at arenaZ (muzzle offset ≥ 0) travelling rangeM must get to the boss front lengthM − radius.
+  const cat = F.runnerCatalog();                               // arenaZ 100, lengthM 120, boss radius 1.5 → 18.5
+  const gun = (rangeM) => F.loadout({ gun: { ...F.loadout().gun, rangeM } });
+  assert.throws(() => runnerFactory.create(F.config({ loadout: gun(18) }), cat), (e) => e instanceof RangeError && /reach the boss/.test(e.message));
+  assert.doesNotThrow(() => runnerFactory.create(F.config({ loadout: gun(18.5) }), cat));
+  const ok = runnerFactory.create(F.config({ loadout: gun(18.5) }), cat);
+  const cp = ok.snapshot();
+  assert.throws(() => runnerFactory.restore({ ...cp, config: { ...cp.config, loadout: gun(18) } }, cat), /reach the boss/);
+});
+
+test("V0-06 PR #261 P1-1: factory refuses a fire period too small to ever advance the cooldown (no endless loop)", () => {
+  const cat = F.runnerCatalog();
+  const gun = (intervalSec) => F.loadout({ gun: { ...F.loadout().gun, intervalSec } });
+  const t0 = Date.now();
+  assert.throws(() => runnerFactory.create(F.config({ loadout: gun(1e-20) }), cat), (e) => e instanceof RangeError && /fire period/.test(e.message));
+  assert.ok(Date.now() - t0 < 1000);                           // refused up front, not after spinning
+  assert.doesNotThrow(() => runnerFactory.create(F.config({ loadout: gun(0.01) }), cat));   // short but advancing: allowed
 });
 
 test("V0-06: factory refuses features this version does not implement (no silent no-op) and broken refs", () => {

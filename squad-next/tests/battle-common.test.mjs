@@ -8,7 +8,7 @@ import { DT } from "../src/contracts/battle.ts";
 import { radius } from "../src/battle/common/math.ts";
 import * as K from "../src/battle/common/constants.ts";
 import { hitHalf, touches, moveTime, moveTimeFrom, fairWarn, stepMove, squadBody, pickCell, cellSpan, slamZone } from "../src/battle/common/move.ts";
-import { squadDps, stepFire, volleyLayout, pickBulletTarget } from "../src/battle/common/fire.ts";
+import { squadDps, stepFire, fireCanAdvance, volleyLayout, pickBulletTarget } from "../src/battle/common/fire.ts";
 import { SUPPORTED_BEHAVIORS, stepEnemy, createFoe, foeTouches, contactLoss, damageFoe } from "../src/battle/common/enemy.ts";
 import { SUPPORTED_BOSS_PATTERNS, unsupportedBossPatterns, initBoss, stepBoss, damageBoss, bossPhaseIndex } from "../src/battle/common/boss.ts";
 import { SUPPORTED_KIT_KINDS, unsupportedKitKinds, activeEffects, damageMul, gateAddMul, applyGateKit, composeMul, composeFrac, stepSkill } from "../src/battle/common/kit.ts";
@@ -163,6 +163,10 @@ test("U05-fire: cooldown volleys; fireRateMul divides the interval; one second o
   assert.deepEqual(stepFire(0.05, 0, 0.1, 1), { cooldown: 0.05, volleys: 0 });   // no squad, no fire, no drift
   assert.throws(() => stepFire(0, 10, 0, 1));
   assert.throws(() => stepFire(0, 10, 0.1, 0));
+  // PR #261 P1-1: a period too small to change the cooldown in floating point ends with an error, not a hang
+  assert.throws(() => stepFire(0, 10, 1e-20, 1), /fire period/);
+  assert.equal(fireCanAdvance(1e-20), false);
+  assert.equal(fireCanAdvance(0.01), true);
   const v = volleyLayout(9, 0.5, 20, 1.2, 96, 0.1);
   assert.equal(v.xs.length, 5);                     // volleySize(9) = 2 + 3
   close(v.xs.reduce((a, b) => a + b, 0) / v.xs.length, 0.5);
