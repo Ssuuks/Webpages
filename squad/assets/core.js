@@ -4119,10 +4119,11 @@ export function bossPatsAt(s, k) {
   return [{ k: k0, up: uk(k0, up) }];
 }
 const upOf = (b, k) => (b.up ? b.up[k] | 0 : 0);
-const patOn = (b, k) => !!(b.pat && b.pat.includes(k)) || (k === 'slam' && !!b.king);
+// Boss pattern IDs are content; the engine asks for the Catalog behavior kind (R05).
+const patOn = (b, kind) => !!(b.pat && b.pat.some((k) => bossPatternBehavior(k) === kind)) || (kind === 'slam' && !!b.king);
 /* 대왕의 문턱 ph(0~3)에서 켜진 특수 패턴(내려찍기 말고): 그 바퀴의 순서에서 [ph−1, ph] — 0은 첫째 하나, 그 뒤 둘씩 밀려 간다 */
 /* 다시 쓰기(초): 기본 cd, 간격 단축이면 cd2, 분노한 보스(변이)를 곱해도 원래 cd × cdFloor 아래로는 안 내려간다 */
-const specialsOn = (b) => (b.pat ? b.pat.filter((k) => k !== 'slam' && k !== 'double').length : 0);
+const specialsOn = (b) => (b.pat ? b.pat.filter((k) => { const kind = bossPatternBehavior(k); return kind !== 'slam' && kind !== 'double-slam'; }).length : 0);
 /* 특수 패턴을 새로 시작해도 되나: 숨 고르기 중이 아니고, 다른 특수 패턴을 stagger초 안에 시작하지 않았다 */
 const patFree = (b) => !(b.calm > 0) && b.t - (b.ps ?? -9) >= BUILD.bossPat.stagger;
 /* 대왕의 체력 문턱: 넘으면 숨 고르기(calm초 — 새 공격을 시작하지 않는다), 새 패턴은 그 뒤 first초 안에 처음 쓴다('bossPhase' 이벤트) */
@@ -5233,9 +5234,12 @@ function recordArenaEntry(s){
 const combatCatalog = compileCombatCatalog();
 const kitBehavior = battleBehaviors(combatCatalog,'kit');
 const opponentBehavior = battleBehaviors(combatCatalog,'opponent');
+const eliteBehavior = battleBehaviors(combatCatalog,'elite');
+const bossPatternBehavior = battleBehaviors(combatCatalog,'bossPattern');
+const basePattern = kind => combatCatalog.list('bossPattern').find(({data}) => data.behavior === kind)?.id.slice('bossPattern:'.length);
 const kitBehaviorOf = h=>kitBehavior(h?.projected?.kitKey??h?.id);
 const legacyKit = h => { const kind=kitBehaviorOf(h);return kind!==undefined && !['charge-horn','triage','support-marksman'].includes(kind); };
-const projectiles = createProjectiles({catalog:combatCatalog, BOSS_HIT, BUILD, BULLET_RANGE, BULLET_SPEED, COMBOS, ENH, FX_CHAIN, FX_CHAIN_MAX, FX_HEAT, FX_NEW, GUNS, OBSTACLES, PET_CRIT, PET_FAR, PET_FAR_AVG, PET_WIDE, PET_WIDE_AVG, PHYS, PIERCE_MAX, RELICS, VOLLEY_HZ, WEAPON, comboV, enhStr, facilitySupplyRate, fx2Val, fxVal, gunVal:gunCurve, legK}, { stunFoe:(...a)=>opponents.stunFoe(...a),
+const projectiles = createProjectiles({catalog:combatCatalog, eliteBehavior, BOSS_HIT, BUILD, BULLET_RANGE, BULLET_SPEED, COMBOS, ENH, FX_CHAIN, FX_CHAIN_MAX, FX_HEAT, FX_NEW, GUNS, OBSTACLES, PET_CRIT, PET_FAR, PET_FAR_AVG, PET_WIDE, PET_WIDE_AVG, PHYS, PIERCE_MAX, RELICS, VOLLEY_HZ, WEAPON, comboV, enhStr, facilitySupplyRate, fx2Val, fxVal, gunVal:gunCurve, legK}, { stunFoe:(...a)=>opponents.stunFoe(...a),
  bossAcidDamage:(...a)=>opponents.bossAcidDamage(...a), incrementProc:(...a)=>kits.incrementProc(...a),
  pushTarget:(...a)=>opponents.pushTarget(...a), blastPushTarget:(...a)=>opponents.blastPushTarget(...a),
  frostTarget:(...a)=>opponents.frostTarget(...a), acidTarget:(...a)=>opponents.acidTarget(...a),
@@ -5263,7 +5267,7 @@ function upgradeBuildGun(s) {
 }
 
 // B03 composition: legacy mode facts/commands are bridged here until their owners are extracted.
-const hazards = createHazards({FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}, { accrueLoss, raiseWeaponTier:(...a)=>projectiles.raiseWeaponTier(...a),upgradeBuildGun,countBattleStat, consumePush:f=>opponents.consumePush(f), markSawContact:(...a)=>opponents.markSawContact(...a), acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock });
+const hazards = createHazards({eliteBehavior, FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}, { accrueLoss, raiseWeaponTier:(...a)=>projectiles.raiseWeaponTier(...a),upgradeBuildGun,countBattleStat, consumePush:f=>opponents.consumePush(f), markSawContact:(...a)=>opponents.markSawContact(...a), acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock });
 
 // Temporary G02 transition bridge: ledger and build changes stay outside B04.
 function finishEndlessBoss(s,b,first) {
@@ -5312,10 +5316,10 @@ function finishEndlessBoss(s,b,first) {
 }
 
 // B04 composition: legacy mode facts/commands are bridged here until their owners are extracted.
-const opponents = createOpponents({AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR, BOSS_GAP, BOSS_KNOCK, BOSS_PAT, BOSS_PAT_UPTEXT, BOSS_TRACK, BUILD, ELITE, ENH, FOE2, FOE_BASE, FOE_HX, FX_BOSS, FX_FREEZE, FX_NEW, HEROES, kitBehaviorOf, opponentBehavior, MUTATIONS, NABI_CAP, OBSTACLES, PET_CHEER, PET_CHEER_CD, PET_CHEER_E, POOL_LIFE, POOL_R, POOL_T, RELICS, SLAM_HIT, SLAM_OTHER, SPIT_LANE_Z, SPIT_OVER, SPIT_R, SPIT_T, SPIT_WAIT, SP_EVO, SP_LV_CAP, SUMMON_FIRST, SUMMON_FLANK_HP, SUMMON_FLANK_Z, SUMMON_HP, TRAP3, UNLOCK, WAKE, awk, facilityMoveRate, fx2Val}, { finishBattle, recordBossTime, drainCell:(...a)=>hazards.drainCell(...a), beginArena,countBattleStat,recordArenaEntry,recordArenaHealing,recordKill,
+const opponents = createOpponents({eliteBehavior, bossPatternBehavior, basePattern, AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR, BOSS_GAP, BOSS_KNOCK, BOSS_PAT, BOSS_PAT_UPTEXT, BOSS_TRACK, BUILD, ELITE, ENH, FOE2, FOE_BASE, FOE_HX, FX_BOSS, FX_FREEZE, FX_NEW, HEROES, kitBehaviorOf, opponentBehavior, MUTATIONS, NABI_CAP, OBSTACLES, PET_CHEER, PET_CHEER_CD, PET_CHEER_E, POOL_LIFE, POOL_R, POOL_T, RELICS, SLAM_HIT, SLAM_OTHER, SPIT_LANE_Z, SPIT_OVER, SPIT_R, SPIT_T, SPIT_WAIT, SP_EVO, SP_LV_CAP, SUMMON_FIRST, SUMMON_FLANK_HP, SUMMON_FLANK_Z, SUMMON_HP, TRAP3, UNLOCK, WAKE, awk, facilityMoveRate, fx2Val}, { finishBattle, recordBossTime, drainCell:(...a)=>hazards.drainCell(...a), beginArena,countBattleStat,recordArenaEntry,recordArenaHealing,recordKill,
  rushShots:(...a)=>projectiles.rushShots(...a), rescheduleVolley:(...a)=>projectiles.rescheduleVolley(...a),
  spawnProp:(...a)=>hazards.spawnProp(...a), spawnFlame:(...a)=>kits.spawnFlame(...a), spawnPool:(...a)=>hazards.spawnPool(...a), finishEndlessBoss, acidPool, blastFoe, blastWorld, bldBossHp, bldOf, bldSpeed, bossChill, bossPats, chargeHero, crateHitOf, cureKill, cycBoss, dmgLog, dps, drumBlast, emit, enhN, foeLeftover, fxBoom, fxDeath, fxV, gain, heroDmg, heroV, inFireAt, knS, lanes, legK2, legOn, lose, lxAt, meshAdd, mutLv, patFree, patOn, petBy, petEnd, petOver, petPr, physOf, radiusFor, rageCd, relicOn, sawAt, segAcc, segInfo, shieldMul, slamHits, spLv, specialsOn, upOf, wardBlock });
 
 // B05 composition: legacy mode facts/commands are bridged here until their owners are extracted.
-const kits = createKits({BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehaviorOf, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}, { counterPush:(...a)=>opponents.counterPush(...a), markTarget:(...a)=>opponents.markTarget(...a), clearAcid:(...a)=>opponents.clearAcid(...a), clearDownedSpecial, takeRecentLoss, takeWholeLoss, countBattleStat, disruptByHorn:(...a)=>opponents.disruptByHorn(...a), stunBoss:(...a)=>opponents.stunBoss(...a),
+const kits = createKits({eliteBehavior, BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehaviorOf, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}, { counterPush:(...a)=>opponents.counterPush(...a), markTarget:(...a)=>opponents.markTarget(...a), clearAcid:(...a)=>opponents.clearAcid(...a), clearDownedSpecial, takeRecentLoss, takeWholeLoss, countBattleStat, disruptByHorn:(...a)=>opponents.disruptByHorn(...a), stunBoss:(...a)=>opponents.stunBoss(...a),
  pullGate:s=>hazards.pullGate(s), spawnProp:(s,p)=>hazards.spawnProp(s,p),igniteDrum:(...a)=>hazards.igniteDrum(...a),thawTarget:(...a)=>opponents.thawTarget(...a), acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, rollingDrums:s=>hazards.rollingDrums(s), radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate });

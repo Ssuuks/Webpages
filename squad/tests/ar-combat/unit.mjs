@@ -257,3 +257,54 @@ test('B05/P01: projected support metadata is validated on admission and restore 
  assert.equal(core.newGame(core.prepareLevel(1),{pets:[{id:'mungchi',lv:10,chance:.5,support:{effect:'rally',params:{}}}]}).pet,undefined);
  assert.equal(core.newGame(core.prepareLevel(1),{pets:[{id:'mungchi',lv:10}]}).pet.id,'mungchi');
 });
+
+// Engine modules wired with only the named rules/ports a case needs; any other port is an inert stub.
+async function bareOpponents(rules,ports){
+ const {createOpponents}=await import('../../assets/battle/opponents.js');
+ const stub=(known)=>new Proxy(known,{get:(o,k)=>k in o?o[k]:(()=>undefined)});
+ return createOpponents(new Proxy(rules,{get:(o,k)=>o[k]}),stub(ports));
+}
+
+test('B04/R04: a new elite ID runs the Catalog behavior it names, not a legacy ID branch',async()=>{
+ const {battleBehaviors}=await import('../../assets/catalog/combat-data.js');
+ const {TRAP3}=await import('../../assets/catalog/combat-tuning.js');
+ const catalog=compileCombatCatalog([{namespace:'elite',id:'elite:glacier',source:'fixture',data:{behavior:'freeze'}},
+  {namespace:'elite',id:'elite:digger',source:'fixture',data:{behavior:'burrow'}}],'fixture');
+ const eliteBehavior=battleBehaviors(catalog,'elite');
+ const opponents=await bareOpponents({eliteBehavior,TRAP3},{runBattleSlot:(s,slot,v)=>v});
+ const s={t:1,foes:[],squad:{z:0}};
+ const glacier={id:1,kind:'grunt',elite:'glacier',hp:100,max:100,alive:true,x:0,z:10};
+ opponents.hitFoe(s,glacier,10,'gun');
+ assert.equal(glacier.hp,100-10*TRAP3.ice.gun);
+ const plain={id:2,kind:'grunt',elite:'ice',hp:100,max:100,alive:true,x:0,z:10};
+ opponents.hitFoe(s,plain,10,'gun');
+ assert.equal(plain.hp,90,'a legacy ID absent from the Catalog has no behavior');
+ const digger={id:3,kind:'grunt',elite:'digger',hp:100,max:100,alive:true,x:0,z:10};
+ assert.equal(opponents.hitFoe(s,digger,10,'gun'),false);
+ assert.equal(digger.hp,100,'a buried burrow elite ignores non-blast hits');
+});
+
+test('B04/R05: a new boss pattern ID runs its Catalog behavior and keeps its own cooldown/cue key',async()=>{
+ const {battleBehaviors}=await import('../../assets/catalog/combat-data.js');
+ const {BOSS_PAT,BUILD}=await import('../../assets/roster.js');
+ const catalog=compileCombatCatalog([{namespace:'bossPattern',id:'bossPattern:storm',source:'fixture',data:{behavior:'barrage'}}],'fixture');
+ const bossPatternBehavior=battleBehaviors(catalog,'bossPattern');
+ const events=[];
+ const opponents=await bareOpponents({bossPatternBehavior,basePattern:()=>undefined,BOSS_PAT:{...BOSS_PAT,storm:{...BOSS_PAT.volley,n:2,name:'storm',text:()=>'storm'}},BUILD,BOSS_PAT_UPTEXT:{}},
+  {emit:(s,e)=>events.push(e),bossChill:()=>1,rageCd:()=>1,patFree:()=>true,upOf:(b,k)=>b.up[k]|0,
+   patOn:(b,kind)=>b.pat.some(k=>bossPatternBehavior(k)===kind)});
+ const b={pat:['storm'],all:['storm'],up:{storm:0},pcd:{storm:0},seen:[],slamCd:5,t:3,x:0,z:40,hp:100,max:100};
+ opponents.bossPatUpdate({t:3,squad:{x:0,z:0,vx:0,vz:0,n:10},spits:[],foes:[]},1,b);
+ assert.deepEqual(b.vol,{n:2,t:0});
+ assert.equal(b.pcd.storm,Math.max(BOSS_PAT.volley.cd*BUILD.bossPat.cdFloor,BOSS_PAT.volley.cd));
+ assert.deepEqual(events.map(e=>[e.t,e.k]),[['bossPat','storm']]);
+});
+
+test('B02–B05: battle engine modules carry no elite or boss-pattern content-ID branch',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ for(const file of ['projectiles','hazards','opponents','kits']){
+  const text=await readFile(new URL(`../../assets/battle/${file}.js`,import.meta.url),'utf8');
+  assert.doesNotMatch(text,/\.elite\s*[!=]==?\s*'/,file+': elite ID comparison');
+  assert.doesNotMatch(text,/patOn\([^)]*'(volley|charge|line|wide|double|drumroll|firespray)'|BOSS_PAT\.\w|pcd\.\w|upOf\(b, '/,file+': boss pattern ID branch');
+ }
+});

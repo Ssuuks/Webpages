@@ -6,7 +6,7 @@ import {DT} from '../kernel/contracts.js';
 
 // B03 rule execution. Bound once at the composition root; no reverse import into core.
 export function createHazards(rules, ports) {
-  const {FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}=rules;
+  const {eliteBehavior, FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}=rules;
   const {accrueLoss, countBattleStat, consumePush, markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock,raiseWeaponTier,upgradeBuildGun}=ports;
 
   function zonesUpdate(s) {
@@ -331,7 +331,7 @@ export function createHazards(rules, ports) {
     const q = s.squad, F = TRAP3.fire, R = radiusFor(s);
     if (zn.z + zn.len / 2 < q.z - 12) { zn.t = 0; return; }
     if (zn.arm > s.t) return;   // 83절 보스 불 뿌리기: 예고(warn초) 동안은 안 탄다
-    for (const f of s.foes) if (f.alive && f.elite !== 'firez' && inFire(zn, f.x, f.z)) hitFoe(s, f, f.max * F.foe * DT, 'fire');   // 81절: 불 좀비는 불에 안 탄다
+    for (const f of s.foes) if (f.alive && eliteBehavior(f.elite) !== 'fire' && inFire(zn, f.x, f.z)) hitFoe(s, f, f.max * F.foe * DT, 'fire');   // 81절: 불 좀비는 불에 안 탄다
     const on = Math.abs(q.x - zn.x) < zn.w / 2 + hitHalf(R) * 0.6 && Math.abs(q.z - zn.z) < zn.len / 2 + SQUAD_DEPTH * R * 0.5 && (s.phase === 'run' || s.phase === 'arena');
     if (!on || q.n <= 0) return;
     if (wardBlock(s, 'road', zn.id ?? 0, q.x, q.z)) return;   // 84절 방패막: 구간마다 처음 닿은 길의 불 한 곳(닿아 있는 동안 통째로)

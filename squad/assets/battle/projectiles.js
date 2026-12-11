@@ -6,7 +6,7 @@ import {runBattleSlot,turnContext} from './turn-context.js';
 
 // B02 rule execution. Bound once at the composition root; no reverse import into core.
 export function createProjectiles(rules, ports) {
-  const {catalog, BOSS_HIT, BUILD, BULLET_RANGE, BULLET_SPEED, COMBOS, ENH, FX_CHAIN, FX_CHAIN_MAX, FX_HEAT, FX_NEW, OBSTACLES, PET_CRIT, PET_FAR, PET_FAR_AVG, PET_WIDE, PET_WIDE_AVG, PHYS, PIERCE_MAX, RELICS, VOLLEY_HZ, WEAPON, comboV, enhStr, facilitySupplyRate, fx2Val, fxVal, gunVal, legK}=rules;
+  const {catalog, eliteBehavior, BOSS_HIT, BUILD, BULLET_RANGE, BULLET_SPEED, COMBOS, ENH, FX_CHAIN, FX_CHAIN_MAX, FX_HEAT, FX_NEW, OBSTACLES, PET_CRIT, PET_FAR, PET_FAR_AVG, PET_WIDE, PET_WIDE_AVG, PHYS, PIERCE_MAX, RELICS, VOLLEY_HZ, WEAPON, comboV, enhStr, facilitySupplyRate, fx2Val, fxVal, gunVal, legK}=rules;
   const {stunFoe, bossAcidDamage, incrementProc, pushTarget,blastPushTarget,frostTarget,acidTarget,acidProp,acidPoolCooldown,bossProjectileBase,bossProjectileFlash,blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, openCureWindow, creditCure, tickBolt, spawnFlame, dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen}=ports;
   const ammo = new Map(catalog.list('ammo').map(({id,data})=>[id.slice('ammo:'.length),data]));
   const weapons = new Map(catalog.list('weapon').map(({id,data})=>[id.slice('weapon:'.length),data]));
@@ -218,7 +218,7 @@ export function createProjectiles(rules, ports) {
       for (const f of near) {
         if (!f.alive || f.z < z0 - f.r || f.z > z1 + f.r) continue;
         if (Math.abs(f.x - b.x) > f.r + 0.12) continue;
-        if (f.elite === 'mole' && !f.up) continue;   // 83절: 땅속 땅굴 좀비는 총알이 지나간다
+        if (f.elite && !f.up && eliteBehavior(f.elite) === 'burrow') continue;   // 83절: 땅속 땅굴 좀비는 총알이 지나간다
         if (b.ph && b.ph.includes(f.id)) continue;   // 58절: 관통 탄 몫을 받은 좀비는 넘침이 건너뛴다(한 총알이 한 좀비를 두 번 치지 않는다)
         if (f.z < bestZ) { bestZ = f.z; hitKind = 3; hitObj = f; }
       }
@@ -238,7 +238,7 @@ export function createProjectiles(rules, ports) {
         continue;
       }
       if (gw && hitKind === 3) {   // 개편 판(총 종류): 저격·관통 점사는 남는 피해가 같은 줄 뒤로 이어 간다(관통 예산), 저격 헤드샷·터지는 한 발, 산탄 슬러그
-        const f = hitObj, hp0 = f.hp, mul = (f.elite === 'shield' && !acidArm ? shieldMul(s) : 1) * (f.arm && !((fxOf(s) && fxOf(s).pierce) || acidArm) ? f.arm : 1);
+        const f = hitObj, hp0 = f.hp, mul = (eliteBehavior(f.elite) === 'shield' && !acidArm ? shieldMul(s) : 1) * (f.arm && !((fxOf(s) && fxOf(s).pierce) || acidArm) ? f.arm : 1);
         if (b.th) turnContext(s).noFx = 1;   // 39.1: 넘침 관통으로 이어 간 총알(둘째 좀비부터)은 피해만 — 맞을 때·쓰러질 때 탄 효과는 처음 맞힌 좀비에게만
         let kill = hitFoe(s, f, b.dmg * mul, 'gun');
         turnContext(s).noFx = 0;
@@ -252,9 +252,9 @@ export function createProjectiles(rules, ports) {
         continue;
       }
       if (B2 && hitKind === 2) { const wd = hitObj.kind === 'wall' || hitObj.kind === 'door'; if (wd && B2.acid) acidAdd(s, hitObj, B2, acidProp); hitProp(s, hitObj, (hitObj.kind === 'door' ? b.dmg * doorMul(s) : b.dmg) * (wd ? wallK : 1)); projectileImpact(s,b,'prop',hitObj,d=>hpDrop(hitObj,()=>hitProp(s,hitObj,d))); if (wd && B2.pierce && B2.pierce >= 10) wallThru(s, b, hitObj, near, B2.pierce); if (wd && legOn(s, 'pierce')) ricochet(s, b, hitObj); continue; }   // 관통 Lv10 · 전설 강화 '벽 뚫기'
-      if (B2 && hitKind === 3) { hitFoe(s, hitObj, (hitObj.elite === 'shield' && !acidArm ? b.dmg * shieldMul(s) : b.dmg) * (hitObj.arm && !((fxOf(s) && fxOf(s).pierce) || acidArm) ? hitObj.arm : 1), 'gun'); projectileImpact(s,b,'foe',hitObj,d=>hpDrop(hitObj,()=>hitFoe(s,hitObj,d,'gun'))); fxHit2(s, b, hitObj, near, FX); continue; }
+      if (B2 && hitKind === 3) { hitFoe(s, hitObj, (eliteBehavior(hitObj.elite) === 'shield' && !acidArm ? b.dmg * shieldMul(s) : b.dmg) * (hitObj.arm && !((fxOf(s) && fxOf(s).pierce) || acidArm) ? hitObj.arm : 1), 'gun'); projectileImpact(s,b,'foe',hitObj,d=>hpDrop(hitObj,()=>hitFoe(s,hitObj,d,'gun'))); fxHit2(s, b, hitObj, near, FX); continue; }
       if (hitKind === 2) { hitProp(s, hitObj, hitObj.kind === 'door' ? b.dmg * doorMul(s) : b.dmg); projectileImpact(s,b,'prop',hitObj,d=>hpDrop(hitObj,()=>hitProp(s,hitObj,d))); continue; }
-      if (hitKind === 3) { hitFoe(s, hitObj, hitObj.elite === 'shield' ? b.dmg * shieldMul(s) : b.dmg, 'gun'); projectileImpact(s,b,'foe',hitObj,d=>hpDrop(hitObj,()=>hitFoe(s,hitObj,d,'gun'))); if (FX) fxHit(s, b, hitObj, near, FX); else if (s.ammo) ammoHit(s, b, hitObj, near); continue; }
+      if (hitKind === 3) { hitFoe(s, hitObj, eliteBehavior(hitObj.elite) === 'shield' ? b.dmg * shieldMul(s) : b.dmg, 'gun'); projectileImpact(s,b,'foe',hitObj,d=>hpDrop(hitObj,()=>hitFoe(s,hitObj,d,'gun'))); if (FX) fxHit(s, b, hitObj, near, FX); else if (s.ammo) ammoHit(s, b, hitObj, near); continue; }
       if (hitKind === 4) {
         // 뭉치 스킬로 늘어난 몫은 특수병·영웅 보너스 예산에서만 들어간다(보스가 너무 빨리 녹지 않게)
         const ak = (acidBoss ? 1 + FX_NEW.acid.boss * Math.min(15, bo.acid | 0) : 1) * fxBossK(s, bo, B2);   // 91절 관통 · 빙결 Lv3+ 보스 피해(fxBossK) · 부식 Lv5 녹아내림: 보스는 겹마다 +1%(15겹까지)
@@ -511,7 +511,7 @@ export function createProjectiles(rules, ports) {
 
   function blastFoe(s, o, x, z, r, d, by, tag) {
     const B = physOf(s) && PHYS.blast;
-    if (B && PHYS.shatter > 1 && o.elite === 'ice') { d *= PHYS.shatter; meshAdd(s, 'shatter', o.x, o.z); }   // 81절 얼음 좀비: 늘 얼어붙은 몸
+    if (B && PHYS.shatter > 1 && eliteBehavior(o.elite) === 'freeze') { d *= PHYS.shatter; meshAdd(s, 'shatter', o.x, o.z); }   // 81절 얼음 좀비: 늘 얼어붙은 몸
     if (B && PHYS.shatter > 1 && o.freezeT > s.t) { d *= PHYS.shatter; emit(s, { t: 'shatter', x: o.x, z: o.z, r: 0.8, k: 1 }); meshAdd(s, 'shatter', o.x, o.z); }
     s.blastNow = true;
     const kill = hitFoe(s, o, B && relicOn(s, 'resonator') ? d * RELICS.resonator.v : d, by, tag);   // 77절 공명기: 맞물림 ×1.3

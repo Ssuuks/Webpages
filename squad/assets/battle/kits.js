@@ -7,7 +7,7 @@ import {clamp, overlap} from '../kernel/math.js';
 
 // B05 rule execution. Bound once at the composition root; no reverse import into core.
 export function createKits(rules, ports) {
-  const {BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehaviorOf, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}=rules;
+  const {eliteBehavior, BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehaviorOf, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}=rules;
   const {counterPush, markTarget, clearAcid, clearDownedSpecial, takeRecentLoss, takeWholeLoss, countBattleStat, disruptByHorn,stunBoss,pullGate,spawnProp,igniteDrum,thawTarget,acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, rollingDrums, radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate}=ports;
 
   const supportEffect=p=>p.projectedSupport?.effect ?? PETS[p.id]?.fx;
@@ -142,7 +142,7 @@ export function createKits(rules, ports) {
       if (dz < -0.5 || dz > reach || Math.abs(f.x - q.x) > R + HORN.side || f.kind === 'spit') continue;
       n++;
       disruptByHorn(f,HORN.push,s.t,HORN.stun);
-      if (f.elite === 'bomb') bombs.push(f);
+      if (eliteBehavior(f.elite) === 'explode') bombs.push(f);
     }
     turnContext(s).hornSafe = true;
     for (const f of bombs) if (f.alive) hitFoe(s, f, f.hp + 1, 'hero');
@@ -174,7 +174,7 @@ export function createKits(rules, ports) {
 
   function counterHit(s, f, R) {
     const q = s.squad, K = HEROES.fox.num;
-    if (f.elite === 'bomb') { turnContext(s).hornSafe = true; hitFoe(s, f, f.hp + 1, 'hero'); turnContext(s).hornSafe = false; return; }
+    if (eliteBehavior(f.elite) === 'explode') { turnContext(s).hornSafe = true; hitFoe(s, f, f.hp + 1, 'hero'); turnContext(s).hornSafe = false; return; }
     counterPush(f, q.z + SQUAD_DEPTH * R + f.r + K.push, s.t + K.stun);
     emit(s, { t: 'counter', x: f.x, z: f.z });
   }
