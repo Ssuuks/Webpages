@@ -41,9 +41,11 @@ export function createWallet(catalog) {
   return freezeState(Object.fromEntries([...definitions(catalog)].map(([id,d])=>[id,d.initial])));
 }
 function checkedBalances(defs,state) {
-  if (!record(state) || Reflect.ownKeys(state).length!==1 || !own(state,'balances') || !record(state.balances))
+  if (!record(state) || Reflect.ownKeys(state).length!==1 || !own(state,'balances'))
     fail('INVALID_STATE',null,'expected {balances}');
-  const balances=state.balances;
+  const desc=Object.getOwnPropertyDescriptor(state,'balances');
+  if (!desc.enumerable || !own(desc,'value') || !record(desc.value)) fail('INVALID_STATE',null,'balances must be plain data');
+  const balances=desc.value;
   for (const id of Reflect.ownKeys(balances)) {
     const d=definition(defs,id), desc=Object.getOwnPropertyDescriptor(balances,id);
     if (!desc.enumerable || !own(desc,'value')) fail('INVALID_STATE',id,'balance must be plain data');
@@ -114,7 +116,8 @@ export function canPay(catalog,state,costs) {
 }
 /** Reducer result is provisional until A01/P01 commit. Never persist or track receipts here. */
 export function reduceWallet(catalog,state,command) {
-  if (!record(command) || command.type!=='wallet.change')
+  if (!record(command) || Reflect.ownKeys(command).length!==2 || !own(command,'type') || !own(command,'changes') ||
+      !own(Object.getOwnPropertyDescriptor(command,'type'),'value') || !own(Object.getOwnPropertyDescriptor(command,'changes'),'value') || command.type!=='wallet.change')
     return failure(new WalletError('INVALID_COMMAND',null,'wallet.change required'));
   return planWalletChange(catalog,state,command.changes);
 }
