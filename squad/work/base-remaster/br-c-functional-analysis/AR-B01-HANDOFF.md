@@ -1,8 +1,8 @@
-# AR-I-B01 — battle execution extraction / handoff (HOLD)
-Base main 0d2b1a136f823cd34d0abd27f4ac7c6398ef9927; fixed oracle c8e037a9b3da520f09ee154a573154ffab7cd5df; analysis-only #276 852774c98665797137cc8087a9433403dfa4b3c1. #279/#280/#281/#282/#284/#285 inherited. JS ESM, no build, SIM 11 unchanged. This is a partial implementation PR, not an approved B01 acceptance.
+# AR-I-B01 — battle execution extraction / handoff (conditional PASS)
+Base main 0d2b1a136f823cd34d0abd27f4ac7c6398ef9927; fixed oracle c8e037a9b3da520f09ee154a573154ffab7cd5df; analysis-only #276 852774c98665797137cc8087a9433403dfa4b3c1. #279/#280/#281/#282/#284/#285 inherited. JS ESM, no build, SIM 11 unchanged. Independent review of runtime HEAD b4a35a403b210fd7d1925000ea9a464d11999ea8: conditional PASS, P0=0/P1=0/P2=6. B01 implementation acceptance is supported; user merge approval and merge-prep version synchronization remain required. Successor integration gates remain separate.
 
 ## Implementation and exact boundary
-- assets/battle/geometry.js: ROAD, EDGE, hitHalf, touches, movement/warning calculations and radiusWithCap(n,cap). K01 DT/clamp reused in motion/terrain/coordinator. core.radius(n)/radiusCap() ambient API retained for unextracted generation/display callers; tick and explicit-state radius reads use session cap. NCAP and other generation globals are not solved here.
+- assets/battle/geometry.js: ROAD, EDGE, hitHalf, touches, movement/warning calculations and radiusWithCap(n,cap). K01 DT/clamp reused in motion/terrain/coordinator. core.radius(n)/radiusCap() ambient API retained for unextracted generation/display callers; tick and explicit-state radius reads use session cap. NCAP and other generation globals are not solved here. Non-step explicit-state queries (bossEta, hitShapes, heroWants, botTarget) now use radiusFor(s) rather than ambient RCAP: single-session behavior is unchanged, multi-session ambient leakage is deliberately reduced (review P2-6).
 - terrain.js: laneBounds/laneAt/laneCell/divAt/divPad, runV/padsUpdate, applyWinds, terrain constants; procedural selection/CHUNK layout remains G01/G02 legacy. motion.js: moveLateral(q,input,R,boss,scale), constrainTerrain(view,xPrev,R,{forkPeek,crossing,emit}), advanceMotion(view,{front,enterArena,emit}). R is captured before movement and gains. Input dir/tx coercion and acceleration/clamp/reversal formulas preserved.
 - state.js: createBattleState(lv,opt,start,createHero), snapshot(s), addMen/removeMen and markWiped. Mode/hero initialization, restore normalization, gain/lose effects/events, stateHash remain legacy in core. No persistence schema or migration changes. Sessions maintain separate mutable battle arrays. lv.params is legacy shared configuration, not a new writable owner field.
 - step.js: createBattleStep(ports,slots) -> (state,input,observe?) -> same state. STEP_STAGES 00–07 follow AR-P1-01 exactly. Terminal tick increments and offer freeze return before motion. Mid-tick wipe exits before facility/hero/attack. Legacy ports preserve synchronous reentry, RNG and event order. createLegacyBattleShell(overrides) replaces named ports only; default core.step uses this actual candidate. observe(name,tick,detail) traces executed stages/calls and slot scalar intermediate values; no observer stored in state.
@@ -34,43 +34,61 @@ New owner entrypoints use createOwnerPort(owner,handler,{catalog,commands,reader
 | damage.hit / projectile.impact / hazard.hit | B02/B03/B04 + G02/B05 | damage/effect inputs, ordered damage/event commands | owner extraction; HOLD |
 | skill.cast / special.update | B05/G02 | skill/kit/target state + commands | 06/07 owner extraction; HOLD |
 | boss.bonusCap / boss.pattern / boss.entryCharge | B04/G02/B05 | cap/pattern/charge facts and commands | 03/07 existing legacy port; HOLD |
-Named-but-unwired slots are reservations, not completed semantics. Registration types/defaults/call-site IDs for all 43 T01 inventory locations require collaborator review; no claim of closure. Legacy adapter currently uses internal raw context for existing predicates. New provider adapters must supply owner/fact/command views, not copy ID branches.
+Named-but-unwired slots are reservations, not completed semantics. The independent review accepts the wired 11 slots/14 providers. The remaining 43 T01 call-site contracts are normal successor manifest work, not B01-wide merge blockers; no claim of full closure. Legacy adapter currently uses internal raw context for existing predicates. New provider adapters must supply owner/fact/command views, not copy ID branches.
 
-## ID evidence (primary owner; no changes to T01 literal baseline)
-V8 connector isolate executed original source via import/export adapter and plain-object structuredClone shim, not Node ESM/TAP. Source core oracle blob and all five unchanged dependency blobs checked against T01. On runtime commit afa2772ccec645bd2cbba09ca95ebb7bfcf62ba0, campaign L1, endless seed21, fixed raid, legacy raid, repair raid each 361 initial/tick states (1805 total), state JSON including events and rs plus stateHash identical, first divergent tick none. This is sampled execution evidence, not all feature-ID closure. Later commits add owner adapter, tests, SW and docs; exact-head native tests still needed.
-| ID | mapping | evidence / remaining |
+## Independent review and native verification (P2-5)
+Source: [independent Claude Code review](https://github.com/Ssuuks/Webpages/pull/287#issuecomment-7627079132), exact runtime HEAD b4a35a403b210fd7d1925000ea9a464d11999ea8, base 0d2b1a1, Node 22.23.5, separate clean oracle worktree c8e037a9… with five shared dependency blobs verified. Results below are reviewer-executed, not a fresh execution by the implementation author. Earlier V8 supplemental evidence is retained in [PR comment](https://github.com/Ssuuks/Webpages/pull/287#issuecomment-7626327878).
+
+| verification | actual independent evidence |
+|---|---|
+| node --test squad/tests/ar-b01/unit.mjs | 5/5 pass |
+| node squad/tests/ar-b01/parity.mjs <oracle> | five modes 361 states each; tick180 restore, same-mode cap interleave, mutation tick1 detected; PASS |
+| node squad/tests/ar-k01/parity.mjs <oracle> | campaign 40/40, aggregate 4115398684 (SIM11), four modes and interleave PASS |
+| squad-ar-light run 48818832051 / job 150101792016 | exact HEAD 27/27 pass |
+| reviewer harness/diff.mjs | 79 runs, 612,368 ticks / 612,644 comparisons, no divergence; campaign L1/5/12/20/33/47/60 × cyc1/2/3, reference/human bots; endless heroes/ammo/seeds, raid variants |
+| reviewer harness/targeted.mjs | 24 runs, 199,114 ticks identical; boots/compass/ladder, frost/flame/medic, facility combinations; lateralScale 189,673, forkPeek 22, crossing 11, counter 58, cost #0/#1/#2 92/53/67, preLoss medic 45/facility 11, shatter 154, heal 1,614 changed values |
+| existing regression | all 30 files fail 0; existing TODOs retained; Chromium dr-mobile 17 pass |
+| performance | main 49.0–52.0 vs candidate 48.7–49.7 µs/tick (20,121 ticks), no degradation |
+
+The review also compared execution order, rounding, event/RNG sequence, owner boundary, imports, actual substitution, oracle independence and shell removal path. Native full-step, restore/interleave, mutant, relevant regression and wired-slot evidence HOLDs are resolved. Reviewer supplemental harness results are reported in the linked comment; those harness files are not part of this PR. No oracle/expected-value changes.
+
+## ID evidence (15 primary IDs; T01 literal baseline unchanged)
+| ID | mapping | evidence / disposition |
 |---|---|---|
-| F01-01 | moveLateral / step 02 | sample parity; direct boundary fixture pending native |
-| F01-02 | advanceMotion / step 03 | sample parity; fixed front branch sampled |
-| F01-03 | geometry/motion constraints | sample parity; edge/slam targeted fixtures pending |
-| F02-01 | createBattleState / snapshot | initial/sample parity; restore/interleave native pending |
-| F02-02 | addMen/removeMen + legacy gain/lose | sampled; caps/loss fixture and remaining effects pending |
-| F02-03 | radiusWithCap/touches | sample parity; boundary fixture pending native |
-| F04-09 | padsUpdate | native fixture pending; no coverage claim from tape |
-| F04-10 | RUSH/layout + motion | constants extracted; procedural selection legacy, targeted parity HOLD |
-| F04-11 | divAt/divPad/constrainTerrain | targeted fork/lane fixture and parity HOLD |
-| F04-12 | laneBounds/constrainTerrain | native fixture pending; crossing scenarios HOLD |
-| F04-13 | LANES layout | constants extracted; generation remains legacy, HOLD |
-| F04-14 | TERRAIN/layout | legacy generation, HOLD |
-| F04-15 | TERRAIN/layout | separate ID retained; legacy generation, HOLD |
-| F04-21 | applyWinds | extracted; targeted foe/wind fixture HOLD |
-| F04-23 | physics/collision and blastWorld | shared primitives extracted; B02–04 effects remain legacy, HOLD |
-No ID marked VERIFIED in this PR merely because of sampled parity.
+| F01-01 | moveLateral / step 02 | fulfilled: unit boundary, A+B boots scale |
+| F01-02 | advanceMotion / step 03 | fulfilled: raid front 16,943 ticks, arena 119k, enterArena |
+| F01-03 | geometry/motion constraints | fulfilled: EDGE/slam 25.6k, dividers 25.8k, lanes 1.8k |
+| F02-01 | createBattleState / snapshot | fulfilled: initial snapshots, per-tick restore hashes |
+| F02-02 | addMen/removeMen + legacy gain/lose | fulfilled: cap unit, wipe runs identical |
+| F02-03 | radiusWithCap/touches | fulfilled: cyc1/2/3 cap and interleave |
+| F04-09 | padsUpdate/runV | fulfilled: 135k pad ticks, boost/boostEnd |
+| F04-10 | RUSH/layout + motion | runtime/constants fulfilled; generation normally transferred G01/G02, campaign goldens/endgame fingerprints |
+| F04-11 | divAt/divPad/constrainTerrain | fulfilled: fork, compass 22, ladder; generation G01/G02 |
+| F04-12 | laneBounds/constrainTerrain | fulfilled: lane 1.8k ticks, crossing; generation G01/G02 |
+| F04-13 | LANES layout | runtime/constants fulfilled; generation G01/G02, goldens/fingerprints |
+| F04-14 | TERRAIN/layout | runtime/constants fulfilled; generation G01/G02, goldens/fingerprints |
+| F04-15 | TERRAIN/layout | runtime/constants fulfilled; generation G01/G02, goldens/fingerprints |
+| F04-21 | applyWinds | fulfilled: 8,020 wind ticks |
+| F04-23 | collision primitives / PHYS/blastWorld | partial, primitive evidence accepted; effects normally transferred B02–B04 |
 
-## Native verification commands / gates
-From candidate repo (Node ESM), create separate clean detached worktree at oracle SHA.
-- node --test squad/tests/ar-b01/unit.mjs
-- node squad/tests/ar-b01/parity.mjs /path/to/detached-oracle
-- node squad/tests/ar-k01/parity.mjs /path/to/detached-oracle (campaign 40 fixed hashes + 4 mode scenarios, restore/interleave)
-- Relevant existing tests/run, endgame, raidfront, bots and seed/hash suites; consult T01 protocol and preserve expected values.
-New parity script checks oracle worktree SHA, clean tracked tree, source blobs, candidate actual step and mutation reachability, 5x361 states/events/cursor, restore, same-mode cap interleave. First divergent tick prints ordered candidate trace. Current environment: GitHub connector source reads/writes work, local git DNS blocked; regular Node checkout/ESM tests unavailable. Native CI status must be checked independently at exact final HEAD. V8 sample not a substitute. P0/P1 unresolved validation and owner contract gaps are HOLD; no independent review yet.
+Full 247-ID AR-EQ remains unchanged. B01 conditional PASS is not a claim that all successor functionality is extracted.
+
+## Deferred P2 gates (B01 contract owner)
+| finding | required at | action |
+|---|---|---|
+| P2-1 raw root provider context | before G02/G03 provider extraction | replace lateral/fork/crossing/front and contact context with readonly facts + named commands/readers; no raw foreign root |
+| P2-2 side effects in scalar providers | B05/G02/G03 extraction | split frost legend emit and facility breach damage into ordered scalar/action pairs at original call locations; preserve rounding and pre/post-loss timing |
+| P2-3 contact slots not injectable | before B04 integration | threat port receives slots or bound resolveContact; demonstrate override with legacy G02/B05/G03 providers and cumulative parity |
+| P2-4 provisional owner field gaps | B02/B04/G02 manifests | assign fireLv, params, bossHp, bossRef, refFire, refMul, blastNow, mode; check writer ownership, use commands for cross-owner writes |
+| P2-5 stale evidence | before B01 merge | updated by this handoff, PLAN row and PR body |
+| P2-6 non-step explicit radius | before B01 merge | documented in implementation boundary above |
 
 ## B02–B05 parallel preparation / serialized acceptance
 Each owner creates its own branch/files/tests; no parallel edits to core.js, battle/step.js, battle/state.js, battle/slots.js. Handoff artifacts: owner-specific manifest (legacy SHA/symbol, inputs/outputs, state fields, events, RNG draws, rounding, ownership and cross-calls), independent module + oracle fixture + substitution adapter. B01 integrates one adapter at a time and reruns cumulative full-step suite.
 | package | step ports | contracts / readiness |
 |---|---|---|
-| B02 | fire(s,R), bullets(s) | own projectiles/tier, typed damage/ammo effects and foe/boss hit commands; preparation possible; acceptance HOLD |
-| B03 | rows(s),zones(s),marks(s),props(s,R),saws(s,R),fog(s),spits/pools as ownership clarified | gate order, obstacle commands gain/lose/damage; confirm B04 projectile/pool boundary; preparation possible; acceptance HOLD |
-| B04 | foes(s,R,trace),boss(s,R),bonus(s),enterArena(s) | foes/boss, contact resolver, warning and phase, projectile hit/breach; preparation possible; acceptance HOLD |
-| B05 | hero(s,input),specials(s,R),fx(s) by ownership review | kit/skill/specials, effects and pre/post contact/facility contracts; preparation possible; acceptance HOLD |
-Integration order B02→B03→B04→B05; if a dependency is missing, keep exact legacy port or explicitly defer acceptance (no cycle). G01/G02/G03 follow accepted B contracts. Final G/B replacement deletes legacy shell from product, leaves frozen oracle under verification only. A01 owns production composition/admission. B01 not complete until required parity and collaborator slot review are proven.
+| B02 | fire(s,R), bullets(s) | own projectiles/tier, typed damage/ammo effects and foe/boss hit commands; preparation possible; integration requires damage.hit/projectile.impact contracts, hit/bossHit/dmgLog/emit/rand commands and P2-4 fireLv/refFire/blastNow |
+| B03 | rows(s),zones(s),marks(s),props(s,R),saws(s,R),fog(s),spits/pools as ownership clarified | gate order, obstacle commands gain/lose/damage; confirm B04 projectile/pool boundary; preparation possible; integration requires gate.gainBonus (with B05), gain/lose/damage commands |
+| B04 | foes(s,R,trace),boss(s,R),bonus(s),enterArena(s) | foes/boss, contact resolver, warning and phase, projectile hit/breach; preparation possible; integration requires P2-3, arena.entry/boss.* slots, applyWinds foe command and P2-4 bossHp/bossRef |
+| B05 | hero(s,input),specials(s,R),fx(s) by ownership review | kit/skill/specials, effects and pre/post contact/facility contracts; preparation possible; integration requires skill.cast/special.update, hero/pet ports and P2-2 ordered scalar/action pairs |
+Integration order B02→B03→B04→B05; if a dependency is missing, keep exact legacy port or explicitly defer acceptance (no cycle). G01/G02/G03 follow accepted B contracts. Final G/B replacement deletes legacy shell from product, leaves frozen oracle under verification only. A01 owns production composition/admission. B01 independent review conditional PASS; successor gates above must be satisfied at the named integration points. Re-run cumulative full-step oracle difference tests at each integration. Merge-prep against latest main and user approval still required.
