@@ -227,3 +227,13 @@ test("BT04 (사용자 확인 2026-12-11, PR #261): boss walkSpeed, charge.speed 
   rejects(withBoss({}, [{ kind: "barrage", shots: 3, gapSec: 0, radius: 1.2, cost: 1, warnSec: 1, everySec: 3 }]));
   rejects(withBoss({}, [{ kind: "barrage", shots: 3, gapSec: 0.7, radius: 0, cost: 1, warnSec: 1, everySec: 3 }]));
 });
+
+
+test("BT02: authored Runner rows end at arenaZ (inclusive)", () => {
+  const ok = makeCatalog();
+  ok.encounters[0].rows[0].z = ok.encounters[0].arenaZ;
+  assert.equal(parseCatalog(ok).encounters[0].rows[0].z, 90);
+  rejects(c => { c.encounters[0].rows[0].z = 90.01; }, /row beyond arenaZ/);
+  rejects(c => { c.encounters[0].arenaZ = c.encounters[0].lengthM; }, /0 < arenaZ < lengthM/);
+  rejects(c => { c.encounters[0].arenaZ = 0; }, /0 < arenaZ < lengthM/);
+});
