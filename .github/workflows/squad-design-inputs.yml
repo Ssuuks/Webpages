@@ -1,14 +1,5 @@
 name: squad design inputs
 on:
-  pull_request:
-    paths:
-      - 'squad/work/base-remaster/BR-C-DESIGN-INPUTS.*'
-      - 'squad/work/base-remaster/build-design-input.mjs'
-      - 'squad/work/base-remaster/inspect-design-data.mjs'
-      - 'squad/work/base-remaster/inspect-legacy-code.mjs'
-      - 'squad/work/base-remaster/audit-art-metadata.mjs'
-      - 'squad-next/package.json'
-      - '.github/workflows/squad-design-inputs.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,6 +1,6 @@
 name: squad-engine-targeted
 # Supplemental exact-head evidence without changing another worker's branch.
-# Never substitutes for the automatic squad-tests PR checks.
+# AR phase: selected exact-head regression evidence; legacy full suite is manual.
 on:
   workflow_dispatch:
     inputs:

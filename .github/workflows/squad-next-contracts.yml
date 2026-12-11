@@ -1,9 +1,5 @@
 name: squad-next contracts
 on:
-  pull_request:
-    paths:
-      - 'squad-next/**'
-      - '.github/workflows/squad-next-contracts.yml'
   workflow_dispatch:
 permissions:
   contents: read

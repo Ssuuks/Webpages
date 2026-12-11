@@ -5,6 +5,7 @@ import { rand, randomBetween, chance, createRng, keyedRng, snapshotRng, restoreR
 import { clamp, overlap } from '../../assets/kernel/math.js';
 import { DT, ValidationError, requireFinite, requireCount, requireUint32, stableId, readClockMs, readEntropy } from '../../assets/kernel/contracts.js';
 import { readFileSync, readdirSync } from 'node:fs';
+import { PATCH } from '../../assets/patch.js';
 const baseline = JSON.parse(readFileSync(new URL('../ar-t01/baseline.json', import.meta.url)));
 test('literal SIM11 hash vectors, including UTF-16 and separators', () => {
   assert.equal(hash(),2166136261); assert.equal(hash(''),2601236033);
@@ -56,6 +57,16 @@ test('new caller validation, ID, injected clock and entropy', () => {
   assert.throws(()=>readEntropy(()=>1),ValidationError); assert.throws(()=>readEntropy(()=>-1),ValidationError);
   assert.throws(()=>readEntropy(),ValidationError);
 });
+test('uint32 seed and snapshot reject negative zero', () => {
+  for (const call of [() => requireUint32(-0), () => createRng(-0),
+    () => snapshotRng({rs:-0}), () => restoreRng({rs:-0})]) {
+    assert.throws(call, err => err instanceof ValidationError && err.code === 'INVALID_VALUE');
+  }
+  const zero=createRng(0);
+  assert.deepEqual(snapshotRng(zero),{rs:0});
+  assert.deepEqual(restoreRng(snapshotRng(zero)),zero);
+  assert.equal(Object.is(zero.rs,0),true);
+});
 test('Kernel dependency boundary and service-worker shell registration', () => {
   const root=new URL('../../assets/kernel/',import.meta.url);
   const files=readdirSync(root).filter(n=>n.endsWith('.js')).sort();
@@ -68,4 +79,11 @@ test('Kernel dependency boundary and service-worker shell registration', () => {
     for(const imp of imports)assert.ok(files.includes(imp.slice(2))&&imp.startsWith('./'),imp);
     assert.ok(sw.includes("'./assets/kernel/"+file+"'"),file);
   }
+});
+
+test('product version agrees across patch, service worker and rules', () => {
+  const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
+  const rules=readFileSync(new URL('../../RULES.md',import.meta.url),'utf8');
+  assert.equal(sw.match(/const VERSION = 'squad-v([^']+)'/)[1],PATCH.ver);
+  assert.ok(rules.split('\n')[0].includes('v'+PATCH.ver+')'));
 });

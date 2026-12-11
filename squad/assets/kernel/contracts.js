@@ -18,7 +18,7 @@ export function requireCount(value, field = 'count') {
   return value;
 }
 export function requireUint32(value, field = 'seed') {
-  if (!Number.isInteger(value) || value < 0 || value > 0xffffffff) throw new ValidationError(field, 'uint32 required');
+  if (!Number.isInteger(value) || Object.is(value, -0) || value < 0 || value > 0xffffffff) throw new ValidationError(field, 'uint32 required');
   return value;
 }
 // Explicit namespace, opaque key; never normalize or hash identity.
