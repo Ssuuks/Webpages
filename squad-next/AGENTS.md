@@ -1,4 +1,7 @@
-# squad-next — BR-C 신규 제품
+# squad-next — BR-C 신규 제품 (중단·동결)
+
+**2026-12-11 사용자 결정으로 이 앱의 개발은 중단되었다.** 기존 `squad/` 게임이 본 제품이며 서사 보강은 그 위에서 한다([BR-C-DELIVERY-PLAN §0.0](../squad/work/base-remaster/BR-C-DELIVERY-PLAN.md)). 이 폴더는 참고 자료로만 남는다. 새 기능을 여기에 구현하지 않는다.
+
 
 Read root AGENTS.md, then this file, then ../squad/work/base-remaster/br-c-design/README.md (design index) and the task card in br-c-design/work-packages.md. Use ../squad/work/base-remaster/BR-C-DELIVERY-PLAN.md §0.1/§1.2 for approval/scope. Narrative work enters BR4-NARRATIVE-INDEX.md; do not copy prose into this app. Read only the DIP sections, contract files and tests the task card names rather than the entire legacy tree; legacy evidence comes as line ranges at pin 750602fb. No raw image/gallery/inline pixel data in model context: use manifest records and metadata audit; designated visual verification remains separate.
 
