@@ -1876,7 +1876,10 @@
         "moru-art",
         "remaster-files",
         "remaster-v13",
-        "remaster-batch"
+        "remaster-batch",
+        "legacy-art-bond-review",
+        "legacy-art-selected-v13",
+        "legacy-art-town-slots"
       ],
       "codeProbes": [
         {
@@ -2424,6 +2427,7 @@
         "category",
         "semantic",
         "legacyMetadata",
+        "visualEvidence",
         "sourceRefs",
         "missing",
         "status"
@@ -2440,7 +2444,12 @@
         "demandId",
         "assetKey",
         "candidateAssetIds",
+        "componentCandidateAssetIds",
+        "conflictingCandidateAssetIds",
+        "coverage",
         "legacySlotRefs",
+        "reviewNotes",
+        "candidateReview",
         "status",
         "reason"
       ],
@@ -2475,6 +2484,56 @@
         "status"
       ],
       "note": "B02 frame rectangles; anchor/timing/approval unresolved."
+    },
+    {
+      "id": "legacy-art-bond-review",
+      "path": "squad/art-concepts/ART-LEGACY-MIGRATION.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/bondScenes",
+      "fields": [
+        "sceneId",
+        "actorId",
+        "legacyStatus",
+        "assetIds",
+        "legacyRequiredSeen",
+        "latestSource",
+        "cueTextMatches",
+        "requiredSeenMatches",
+        "reviewDisposition"
+      ],
+      "note": "55 scene metadata checks; no image approval."
+    },
+    {
+      "id": "legacy-art-selected-v13",
+      "path": "squad/art-concepts/ART-LEGACY-MIGRATION.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/selectedV13",
+      "fields": [
+        "assetId",
+        "sourceRef",
+        "scale",
+        "legacyCell",
+        "legacyGrid",
+        "frameRects",
+        "status"
+      ],
+      "note": "20 previously selected test renditions; not approved delivery."
+    },
+    {
+      "id": "legacy-art-town-slots",
+      "path": "squad/art-concepts/ART-LEGACY-MIGRATION.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/townAtlas/slots",
+      "fields": [
+        "legacySlot",
+        "cropRect",
+        "legacyDisplaySize",
+        "unit"
+      ],
+      "note": "Old town atlas crop and legacy scale; new worldSize not inferred."
     }
   ]
 }

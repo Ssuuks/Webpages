@@ -26302,7 +26302,7 @@
       "assetKey": "scene.c1-p01.start.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.assets.town.story.camp.webp.0dc8eeba165f",
         "legacy.assets.town.portraits.webp.ec88e32e2344"
@@ -26318,7 +26318,7 @@
       "assetKey": "scene.c1-p01.end.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.assets.town.scene.tent.webp.f64e234816ec",
         "legacy.assets.town.portraits.webp.ec88e32e2344"
@@ -26334,7 +26334,7 @@
       "assetKey": "scene.c1-p02.start.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.art.concepts.remaster.batches.A31.snow.road.tile.v01.png.7900e0382680",
         "legacy.art.concepts.remaster.batches.A31.snow.ground.tile.v01.png.05979b257009",
@@ -26352,7 +26352,7 @@
       "assetKey": "scene.c1-p02.end.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -26361,7 +26361,7 @@
       "assetKey": "scene.c1-p03.start.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.art.concepts.remaster.batches.A32.city.far.layer.v01.png.4e2b7a02fdeb",
         "legacy.art.concepts.remaster.batches.A32.city.mid.layer.v01.png.225e86309629"
@@ -26377,7 +26377,7 @@
       "assetKey": "scene.c1-p03.end.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.art.concepts.remaster.batches.A32.city.far.layer.v01.png.4e2b7a02fdeb",
         "legacy.art.concepts.remaster.batches.A32.city.mid.layer.v01.png.225e86309629",
@@ -26394,7 +26394,7 @@
       "assetKey": "scene.c1-p04.start.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.art.concepts.remaster.batches.A33.forest.far.layer.v01.png.83c10cdc77b4",
         "legacy.art.concepts.remaster.batches.A33.forest.mid.layer.v01.png.76e48abf8d1e",
@@ -26411,7 +26411,7 @@
       "assetKey": "scene.c1-p04.end.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.art.concepts.remaster.batches.A33.forest.far.layer.v01.png.83c10cdc77b4",
         "legacy.art.concepts.remaster.batches.A33.forest.mid.layer.v01.png.76e48abf8d1e"
@@ -26430,7 +26430,7 @@
         "legacy.assets.town.portraits.webp.ec88e32e2344"
       ],
       "status": "HOLD",
-      "reason": "A1 portrait candidates and legacy 3x3 sheet; metadata association only, latest review and approval pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "legacySlotRefs": [
         {
           "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -26485,7 +26485,7 @@
         "legacy.assets.town.portraits.webp.ec88e32e2344"
       ],
       "status": "HOLD",
-      "reason": "A1 portrait candidates and legacy 3x3 sheet; metadata association only, latest review and approval pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "legacySlotRefs": [
         {
           "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -26541,7 +26541,7 @@
         "legacy.assets.town.portraits.webp.ec88e32e2344"
       ],
       "status": "HOLD",
-      "reason": "A1 portrait candidates and legacy 3x3 sheet; metadata association only, latest review and approval pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "legacySlotRefs": [
         {
           "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -26611,7 +26611,7 @@
         "legacy.assets.town.portraits.webp.ec88e32e2344"
       ],
       "status": "HOLD",
-      "reason": "A1 portrait candidates and legacy 3x3 sheet; metadata association only, latest review and approval pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "legacySlotRefs": [
         {
           "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -26667,7 +26667,7 @@
         "legacy.assets.town.portraits.webp.ec88e32e2344"
       ],
       "status": "HOLD",
-      "reason": "A1 portrait candidates and legacy 3x3 sheet; metadata association only, latest review and approval pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "legacySlotRefs": [
         {
           "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -26737,7 +26737,7 @@
         "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968"
       ],
       "status": "HOLD",
-      "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "legacySlotRefs": [
         {
           "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -26793,7 +26793,7 @@
         "legacy.assets.town.portraits.webp.ec88e32e2344"
       ],
       "status": "HOLD",
-      "reason": "A1 portrait candidates and legacy 3x3 sheet; metadata association only, latest review and approval pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "legacySlotRefs": [
         {
           "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -26848,7 +26848,7 @@
         "legacy.assets.town.portraits.webp.ec88e32e2344"
       ],
       "status": "HOLD",
-      "reason": "A1 portrait candidates and legacy 3x3 sheet; metadata association only, latest review and approval pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "legacySlotRefs": [
         {
           "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -26903,7 +26903,7 @@
         "legacy.art.concepts.br.character.puppy.base.v02.webp.99e0da8127b6"
       ],
       "status": "HOLD",
-      "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "legacySlotRefs": [
         {
           "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -26956,7 +26956,7 @@
       "assetKey": "portrait.eutteum.default.neutral",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -26965,7 +26965,7 @@
       "assetKey": "portrait.click.default.neutral",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -26976,7 +26976,7 @@
         "legacy.art.concepts.remaster.batches.A19.sign.64.v01.png.a49552cd4527"
       ],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "reviewNotes": [
         "A19 production explicitly identifies sign prop; exact repeated appearance and text gate still review."
       ],
@@ -27002,7 +27002,7 @@
       "assetKey": "background.c1-p01.camp",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.assets.town.scene.tent.webp.f64e234816ec",
         "legacy.assets.town.story.camp.webp.0dc8eeba165f"
@@ -27020,7 +27020,7 @@
         "legacy.art.concepts.remaster.batches.B02.boss.normal.11f.v02.png.2d8b6b3677e3"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.remaster.batches.B02.boss.normal.11f.v02.png.2d8b6b3677e3",
@@ -27045,7 +27045,7 @@
       "assetKey": "vfx.crown.break",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27054,7 +27054,7 @@
       "assetKey": "background.c1-p02.outpost",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.art.concepts.remaster.batches.A31.snow.road.tile.v01.png.7900e0382680",
         "legacy.art.concepts.remaster.batches.A31.snow.ground.tile.v01.png.05979b257009",
@@ -27072,7 +27072,7 @@
       "assetKey": "prop.c1-p02.beacon.running",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27081,7 +27081,7 @@
       "assetKey": "prop.c1-p02.beacon.stopped",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27090,7 +27090,7 @@
       "assetKey": "prop.c1-p02.radar.running",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27099,7 +27099,7 @@
       "assetKey": "prop.c1-p02.radar.stopped",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27108,7 +27108,7 @@
       "assetKey": "prop.c1-p02.duty-roster",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27117,7 +27117,7 @@
       "assetKey": "prop.c1-p02.frozen-guard",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27128,7 +27128,7 @@
         "legacy.art.concepts.remaster.batches.B02.boss.snow.normal.11f.v02.png.fd9f5320e52a"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.remaster.batches.B02.boss.snow.normal.11f.v02.png.fd9f5320e52a",
@@ -27153,7 +27153,7 @@
       "assetKey": "background.c1-p03.city.blocked",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.art.concepts.remaster.batches.A32.city.road.tile.v01.png.9d2e06e83a7b",
         "legacy.art.concepts.remaster.batches.A32.city.ground.tile.v01.png.5d648bd1213c",
@@ -27172,7 +27172,7 @@
       "assetKey": "background.c1-p03.city.open",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.art.concepts.remaster.batches.A32.city.road.tile.v01.png.9d2e06e83a7b",
         "legacy.art.concepts.remaster.batches.A32.city.ground.tile.v01.png.5d648bd1213c",
@@ -27191,7 +27191,7 @@
       "assetKey": "prop.c1-p03.marked-map",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27200,7 +27200,7 @@
       "assetKey": "prop.c1-p03.report",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27209,7 +27209,7 @@
       "assetKey": "town.facility.watchtower",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.assets.town.atlas.webp.6a77b58e2294"
       ],
@@ -27301,7 +27301,7 @@
       "assetKey": "town.building.wood-house",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.assets.town.atlas.webp.6a77b58e2294",
         "legacy.assets.town.scene.wood.webp.740e39bb8fb0"
@@ -27336,7 +27336,7 @@
         "legacy.art.concepts.remaster.batches.B02.boss.city.normal.11f.v02.png.0f7769ced409"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.remaster.batches.B02.boss.city.normal.11f.v02.png.0f7769ced409",
@@ -27361,7 +27361,7 @@
       "assetKey": "background.c1-p04.forest",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.art.concepts.remaster.batches.A33.forest.road.tile.v01.png.5c224d92ecbc",
         "legacy.art.concepts.remaster.batches.A33.forest.ground.tile.v01.png.cf577e12874e",
@@ -27384,7 +27384,7 @@
       "assetKey": "prop.c1-p04.trail-marker",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27393,7 +27393,7 @@
       "assetKey": "prop.c1-p04.memorial.covered",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27402,7 +27402,7 @@
       "assetKey": "prop.c1-p04.memorial.clean",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27413,7 +27413,7 @@
         "legacy.art.concepts.remaster.batches.B02.boss.forest.normal.11f.v02.png.42188dc0982e"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.remaster.batches.B02.boss.forest.normal.11f.v02.png.42188dc0982e",
@@ -27440,7 +27440,7 @@
         "legacy.art.concepts.br.character.mungchi.mungchi.bond.01.v01.webp.4881e227d069"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.br.character.mungchi.mungchi.bond.01.v01.webp.4881e227d069",
@@ -27465,7 +27465,7 @@
       "assetKey": "scene.br_mungchi_bond_02.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27474,7 +27474,7 @@
       "assetKey": "scene.br_mungchi_bond_03.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27483,7 +27483,7 @@
       "assetKey": "scene.br_mungchi_bond_04.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27492,7 +27492,7 @@
       "assetKey": "scene.br_mungchi_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27503,7 +27503,7 @@
         "legacy.art.concepts.br.character.moru.sol.moru.bond.02.sol.v06.webp.523731ac0495"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.br.character.moru.sol.moru.bond.02.sol.v06.webp.523731ac0495",
@@ -27528,7 +27528,7 @@
       "assetKey": "scene.br_fox_bond_03.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27537,7 +27537,7 @@
       "assetKey": "scene.br_fox_bond_04.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27546,7 +27546,7 @@
       "assetKey": "scene.br_fox_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27557,7 +27557,7 @@
         "legacy.art.concepts.br.character.bori.bori.rework.bond.01.v01.webp.8dd29d7a3051"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.br.character.bori.bori.rework.bond.01.v01.webp.8dd29d7a3051",
@@ -27582,7 +27582,7 @@
       "assetKey": "scene.br_bori_bond_02.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27591,7 +27591,7 @@
       "assetKey": "scene.br_bori_bond_03.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
+      "reason": "Conflicting scene mapping; owner review required.",
       "conflictingCandidateAssetIds": [
         "legacy.art.concepts.br.character.bori.bori.rework.bond.03.v01.webp.ef4505fcc73d"
       ],
@@ -27603,7 +27603,7 @@
       "assetKey": "scene.br_bori_bond_04.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
+      "reason": "Conflicting scene mapping; owner review required.",
       "conflictingCandidateAssetIds": [
         "legacy.art.concepts.br.character.bori.bori.rework.bond.04.v01.webp.3ce494a40ddd"
       ],
@@ -27615,7 +27615,7 @@
       "assetKey": "scene.br_bori_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27626,7 +27626,7 @@
         "legacy.art.concepts.br.character.penguin.penguin.bond.01.v01.webp.98fdd31b8d49"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.br.character.penguin.penguin.bond.01.v01.webp.98fdd31b8d49",
@@ -27653,7 +27653,7 @@
         "legacy.art.concepts.br.character.penguin.penguin.bond.02.v01.webp.bf8dfafb311d"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.br.character.penguin.penguin.bond.02.v01.webp.bf8dfafb311d",
@@ -27680,7 +27680,7 @@
         "legacy.art.concepts.br.character.penguin.penguin.bond.03.v01.webp.a2b07c793821"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.br.character.penguin.penguin.bond.03.v01.webp.a2b07c793821",
@@ -27707,7 +27707,7 @@
         "legacy.art.concepts.br.character.penguin.penguin.bond.04.v02.webp.ff4dff11060f"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.br.character.penguin.penguin.bond.04.v02.webp.ff4dff11060f",
@@ -27734,7 +27734,7 @@
         "legacy.art.concepts.br.character.penguin.penguin.bond.05.v01.webp.161a81e3fa40"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "reason": "Legacy association only; latest source, visual, technical and adoption review required.",
       "candidateReview": [
         {
           "assetId": "legacy.art.concepts.br.character.penguin.penguin.bond.05.v01.webp.161a81e3fa40",
@@ -27759,7 +27759,7 @@
       "assetKey": "scene.br_cat_bond_02.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968"
       ],
@@ -27771,7 +27771,7 @@
       "assetKey": "scene.br_cat_bond_03.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27780,7 +27780,7 @@
       "assetKey": "scene.br_cat_bond_04.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27789,7 +27789,7 @@
       "assetKey": "scene.br_cat_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27798,7 +27798,7 @@
       "assetKey": "scene.br_eutteum_bond_01.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27807,7 +27807,7 @@
       "assetKey": "scene.br_eutteum_bond_02.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27816,7 +27816,7 @@
       "assetKey": "scene.br_eutteum_bond_03.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27825,7 +27825,7 @@
       "assetKey": "scene.br_eutteum_bond_04.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27834,7 +27834,7 @@
       "assetKey": "scene.br_eutteum_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27843,7 +27843,7 @@
       "assetKey": "scene.br_click_bond_01.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27852,7 +27852,7 @@
       "assetKey": "scene.br_click_bond_02.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27861,7 +27861,7 @@
       "assetKey": "scene.br_click_bond_03.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27870,7 +27870,7 @@
       "assetKey": "scene.br_click_bond_04.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27879,7 +27879,7 @@
       "assetKey": "scene.br_click_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27888,7 +27888,7 @@
       "assetKey": "scene.c1-p06.empty-suit.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.assets.town.story.mask.webp.b784c5a41644"
       ],
@@ -27903,7 +27903,7 @@
       "assetKey": "background.c2-p01.mirror-entry",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27912,7 +27912,7 @@
       "assetKey": "scene.c2-p01.click-discovery.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27921,7 +27921,7 @@
       "assetKey": "scene.c2-p02.bingsu-recovery.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27930,7 +27930,7 @@
       "assetKey": "portrait.bingsu.recovery.neutral",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27939,7 +27939,7 @@
       "assetKey": "scene.c2-p03.operations-clue.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27948,7 +27948,7 @@
       "assetKey": "scene.c2-p04.memory-recall.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27957,7 +27957,7 @@
       "assetKey": "scene.c2-p06.chief-confession.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27966,7 +27966,7 @@
       "assetKey": "battle.boss.last-parade.normal",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27975,7 +27975,7 @@
       "assetKey": "scene.c2-p06.farewell.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "Partial component or fallback candidate, not an exact independent image.",
       "componentCandidateAssetIds": [
         "legacy.assets.town.story.dawn.webp.ab471ad2131f"
       ],
@@ -27990,7 +27990,7 @@
       "assetKey": "prop.c2-p06.memorial",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     },
@@ -27999,7 +27999,7 @@
       "assetKey": "scene.c2-p06.fireworks.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reason": "No confirmed candidate; manual selection or production review required.",
       "candidateReview": [],
       "coverage": "no_candidate_confirmed"
     }
@@ -45577,5 +45577,20 @@
       "HUD/result/buttons"
     ],
     "note": "Function/engine owner must manually select exact required logical slots; this list is not a generated demand or unlock decision."
+  },
+  "validation": {
+    "status": "PASS_METADATA_ONLY",
+    "sourceCommit": "bf6066eb336309d48741e37386410db613526a69",
+    "uniqueAssetIds": 446,
+    "checkedRectReferences": 994,
+    "uniqueDemandIds": 88,
+    "allRecordedSha256": 446,
+    "nonArchiveDimensionsComplete": true,
+    "selectedV13Complete": true,
+    "missingArchiveDimensions": 127,
+    "actualByteChecks": 205,
+    "visualApproval": false,
+    "deliveryApproval": false,
+    "note": "GitHub connector JS consistency checks. Whole-repository Node audit/CI and pixel/visual approval not executed."
   }
 }

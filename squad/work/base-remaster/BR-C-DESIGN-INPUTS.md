@@ -104,3 +104,5 @@ V0 핵심은 DIP-01/02/04, 이어서 DIP-03/09, DIP-10으로 검증. DIP-07/08�
 
 ## 기존 아트 이관 조회
 [기존 아트 이관 계약](ART-LEGACY-MIGRATION.md). DIP-09는 `delivery-demands`, `delivery-assets`, `delivery-bindings`의 해당 승인 행을 먼저 확인한다. `legacy-art-files`, `legacy-art-links`, `legacy-art-batches`, `legacy-art-bosses`는 일회성 재사용 후보/결손 증거만 조회하며 runtime 입력 금지. 원본 이미지·대량 픽셀 직접 열람 금지.
+
+추가 조회: `legacy-art-bond-review --match sceneId=br_nabi_bond_04`, `legacy-art-selected-v13 --match assetId=<assetId>`, `legacy-art-town-slots --match legacySlot=watch`. 후보 연결의 `coverage`를 구분하며 partial component를 완성 CG로 취급하지 않는다. `legacy-art-files`의 `visualEvidence`는 기존 제작 설명/검수 근거이지 신규 실물 승인 아님.
