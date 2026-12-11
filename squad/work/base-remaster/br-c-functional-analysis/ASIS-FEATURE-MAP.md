@@ -229,8 +229,74 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 | F24-01 | 현장 의뢰 | 레벨별 목표 판정 및 보상 지급 | 2회차/의뢰 개방 | `quest.QUESTS`:12, `quest.judgeQuest`:106 |
 | F24-02 | 현장 노트 | 완료 의뢰/노트 집계 및 연구 진척 자원 | 의뢰 완료 | `quest.notes`:90, `quest.notesInfo`:103 |
 | F25-01 | 연구 해금·선택 | 노트 및 장 진척에 따른 연구 선택 | 연구 개방 | `lab.labOpen`:19, `lab.labPicks`:20, `lab.choose`:29 |
-| F25-02 | 연구 효과 적용 | 선택 연구를 무한 출격 옵션에 반영 | 무한 | `lab.labOpt`:39, `village.labOpt` (위치 미확인) |
+| F25-02 | 연구 효과 적용 | 선택 연구를 무한 출격 옵션에 반영 | 무한 | `lab.labOpt`:39, `village.js`의 labOpt 재내보내기 |
 
 ### 3. 서사·UX·시스템 (F26~F38)
 
-미작성.
+| ID | 기능 | 동작 | 적용 조건 | 코드 앵커 |
+|---|---|---|---|---|
+| F26-01 | 장면 발생 조건 | 진행·출격 카드·결과·엔딩 조건에 따른 장면 큐 | 서사 진행 | `chronicle.dueScenes`:24, `story.SCENES`:126 |
+| F26-02 | 첫 출격·회상 | 초기 출격 장면과 승리 후 회상 장면 | 첫 출격/진행 | `chronicle.firstSortie`:42, `chronicle.beginFirstSortie`:48, `chronicle.recallDue`:53 |
+| F26-03 | 열람 기록·재생 | 장면 열람 기록 및 지난 이야기 다시보기 | 장면 진행/열람 후 | `chronicle.isSeen`:15, `chronicle.markSeen`:16, `storyview.createStoryView`:13 |
+| F26-04 | 녹음·잡음 | 회차별 녹음 조각 및 일부 잡음 표현 | 진행 조건 | `story.TAPES`:56, `chronicle.tapeNoisy`:74 |
+| F26-05 | 엔딩 장면 | 회차 완료 후 엔딩 표시 및 다음 진행 | 회차 완료 | `story.SCENES`:126, `main.openEnding`:964 |
+| F26-06 | 주민 명부·기억할 이름 | 첫 승리 대장 기록 및 명부/이름 조회 | 장/레벨 진행 | `chronicle.recordRoll`:159, `chronicle.rollList`:222, `chronicle.gravesOf`:121 |
+| F27-01 | 인연 포인트·단계 | 출격·대화 등으로 인연 증가 및 단계 보상 | 동료 보유 | `bond.addBond`:47, `bond.bondLv`:42, `bond.syncBond`:62 |
+| F27-02 | 동반 출격 인연 | 대장/지원 동료에게 출격 인연 반영 | 출격 후 | `bond.sortieBond`:78, `bond.raidBond`:168 |
+| F27-03 | 광장 방문 대화 | 방문 동료 선택 및 대화 보상 | 광장 개방 | `bond.plazaInfo`:98, `bond.tapPlaza`:169 |
+| F27-04 | 모닥불 질문·답변 | 동료 질문과 선택 답변, 인연 증가 | 개방/일수 조건 | `bond.campInfo`:138, `bond.answerCamp`:148 |
+| F27-05 | 동료 쌍대사 | 편성/인연 조건에 따른 동료 쌍 대사 | 인연 조건 | `bond.pairLine`:161, `story.PAIR_LINES`:682 |
+| F27-06 | 승리 대사·외침 | 인연 단계에 따른 전투 대사 개방 | 인연 단계 | `bond.winLine`:166, `bond.shoutOf`:167 |
+| F28-01 | 합류 영수증 | 동료 획득 순간과 출처를 기록하고 확인 대기 | 동료 획득 | `brstate.recordAcquisition`:31, `br.acquisitionCards`:27 |
+| F28-02 | 획득 확인·정산 확인 | 획득 및 정산 상태를 분리해 확인 처리 | 대기 영수증 | `brstate.acknowledgeAcquisition`:47, `br.confirmSettlement`:34 |
+| F28-03 | 소식 큐 | 마을 소식 추가·조회·확인 처리 | 생활/성장 결과 | `brstate.appendNews`:86, `brstate.newsHead`:99, `br.acknowledgeNews`:120 |
+| F28-04 | 해금 안내·행동 연결 | 소식에서 해당 시설/동료 등의 행동 안내 | 알림 조건 | `br.newsAction`:81, `br.alarmAction`:114 |
+| F29-01 | 타이틀·마을 허브 | 마을에서 주요 기능과 진행 정보에 접근 | 앱 시작/귀환 | `main.renderTitle`:448, `main.openCamp`:511 |
+| F29-02 | 레벨 목록·카드 | 회차/레벨 선택 및 출격 정보 표시 | 캠페인 | `main.openLevels`:547, `main.renderLevels`:1024, `main.fillCard`:1355 |
+| F29-03 | 출격 준비 화면 | 대장·지원·탄종/보급 등의 선택 표시 | 출격 전 | `main.openLoad`:1693, `main.renderLoad`:1711 |
+| F29-04 | 성장·편성 화면 | 강화 및 영웅/지원 선택 화면 | 마을/출격 전 | `main.openHero`:548, `main.openUpg`:549, `main.renderUpg`:1061 |
+| F29-05 | 무한 카드·정비 화면 | 선택 카드 및 정비 보고를 표시하고 선택 | 무한 보스 후 | `main.renderPick`:2366, `main.renderRest`:2472 |
+| F29-06 | 전투 결과·진척 정보 | 별·결과·피해/손실 통계 및 아쉬운 패배 정보 | 전투 종료 | `main.renderResultStats`:1627, `main.renderNear`:3797 |
+| F29-07 | 마을 시설 화면 연결 | 시설별 화면 및 메뉴 연결 | 마을 | `main.openBuilding`:551, `townview.createTownView`:107 |
+| F29-08 | 내비게이션·뒤로가기 | 화면 전환 및 브라우저 뒤로가기 처리 | 앱 사용 | `main.show`:323, `main.armHistory`:270 |
+| F30-01 | 터치·키보드 입력 | 누르기/끌기 및 키보드 조작 입력 처리 | 전투/조작 모드 | `main.currentInput`:180 |
+| F30-02 | 스킬 버튼·자동 발동 | 게이지·사용 가능 상태와 자동 발동 연계 | 전투/설정 | `main.updateHeroUi`:3853, `core.heroWantsAuto`:6142 |
+| F30-03 | 일시정지·재시작 | 전투 중단 및 재시작 관련 화면 | 전투 중 | `main.frame`:4042, `main.renderPauseRestart`:2735, `main.renderPausePanes`:2797 |
+| F30-04 | 이어하기·포기 UX | 저장된 판의 재개 또는 포기 | 저장 판 존재 | `main.resumeRun`:3048, `main.abandonRun`:1331 |
+| F31-01 | 게이트 시각화 | 수치·연산·선택/역전 및 미리보기 표현 | 전투 | `render.drawRow`:2025, `render.setPreview`:892 |
+| F31-02 | 적·장애물·보스 표현 | 스프라이트·피해/위협 표현 | 전투 | `render.drawFoe`:2884, `render.drawBoss`:3101, `render.drawWall`:2443 |
+| F31-03 | 분대·병과 표현 | 병력 수에 따른 대형·특수병·대장/지원 표현 | 전투 | `render.formationPlan`:615, `render.drawMember`:3405, `render.drawSpecial`:3468, `render.drawHero`:3533 |
+| F31-04 | 병력·코인·진행 HUD | 병력 수·코인·레벨/진행 표시 | 전투 | `render.drawCount`:3576, `main.updateHud`:4104, `main.showHudCoins`:4100 |
+| F31-05 | 보스·특수병 HUD | 보스 예고/패턴 및 병과 칩 | 전투 | `main.setBossPats`:1518, `main.updateEta`:4118, `main.updateSpChips`:3867 |
+| F31-06 | 공격·경고 연출 | 탄·독침·로켓·바닥 위험 범위·폭발/파편 | 전투 | `render.drawBullets`:3647, `render.drawSpits`:3799, `render.drawDecals`:4011, `render.drawFx`:4325 |
+| F31-07 | 컷인·보스 등장 표현 | 대장 스킬/보스 등장 타이틀 및 컷인 | 해당 이벤트 | `render.renderBossTitle`:4579, `render.drawBossCut`:4643 |
+| F31-08 | 초기 안내·팁 | 초기 조작 안내 및 상황별 팁 | 안내 조건 | `main.showGuide`:3125, `main.watchTips`:3165, `main.gateTip`:3162 |
+| F31-09 | 자동 시연 | 타이틀 배경의 자동 플레이 | 타이틀/시연 조건 | `main.startAttract`:494, `main.frame`:4042 |
+| F31-10 | 픽셀 렌더링·성능 | 해상도 버퍼·분대 묶음·원근 및 품질 설정 | 전투 화면 | `render.pickBuffer`:128, `render.lensOpt`:150, `render.createRenderer`:638, `render.setQuality`:890 |
+| F32-01 | 마을 탐색 | 건물 탭·마을 장면·동료 방문과 시설 표시 | 마을 | `townview.createTownView`:107, `main.openBuilding`:551 |
+| F32-02 | 대화 재생 화면 | 화자·대사·타이핑·진행/건너뛰기·초상/CG 대체 | 장면 재생 | `storyview.startScene`:113, `storyview.setText`:47, `storyview.nextScene`:139 |
+| F32-03 | 장 보상 띠·회상 표시 | 서사 장면에 보상 및 다시보기 표현 | 서사 진행 | `storyview.createStoryView`:13, `chronicle.linesOf`:59 |
+| F33-01 | 효과음·진동 | 전투/메뉴 이벤트에 대응하는 소리·진동 | 설정 허용 | `audio.sfx`:123, `main.handleEvents`:3192 |
+| F33-02 | 배경 음악 | 지역/보스/상황에 맞춘 곡 및 음악 변화 | 설정 허용 | `music.createMusic`:225, `music.tuneOf`:214, `main.updateMusic`:4000 |
+| F33-03 | 설정 | 효과음·음악·진동·자동 스킬·미리보기 등 설정 반영 | 앱 설정 | `main.applySettings`:1154, `main.renderSet`:1164 |
+| F33-04 | 자동 저사양·화면 유지 | 프레임 저하 시 품질 전환, Wake Lock | 환경/지원 조건 | `main.frame`:4042, `main.requestWake`:4171, `main.releaseWake`:4179 |
+| F34-01 | 저장 기본값·정규화 | 기본 저장 스키마 및 과거/손상 필드 보정 | 로딩 | `store.defaults`:12, `store.normalize`:167 |
+| F34-02 | 영구 저장 읽기·쓰기 | 진행 및 설정 저장/복구 | 앱 사용 | `store.load`:423, `store.save`:438 |
+| F34-03 | 저장 오류 처리 | 손상/저장 실패 및 메모리 모드 | 저장 장애 | `store.storageMode`:139, `store.probe`:142, `store.load`:423, `store.save`:438 |
+| F34-04 | 진행 초기화 | 기존 진행 데이터 삭제/초기 상태 진입 | 사용자 요청 | `store.wipe`:454 |
+| F35-01 | 판 스냅숏·복원 | 전투 중 상태 직렬화와 복구 | 저장/재개 | `core.snapshot`:3628, `core.restore`:3633 |
+| F35-02 | 전투 저장·삭제 | 판 진행을 저장하고 완료/포기 시 정리 | 전투 | `save.saveRun`:11, `save.loadRun`:17, `save.clearRun`:29 |
+| F35-03 | 백업 코드 내보내기·가져오기 | 저장 데이터의 코드 인코딩/디코딩 및 가져오기 | 사용자 요청 | `save.encodeBackup`:59, `save.decodeBackup`:72, `main.applyImport`:1240 |
+| F35-04 | 백업 되돌리기 | 가져오기 전 저장 백업 보존 및 복원 지원 | 백업 존재 | `store.keepBackup`:463, `store.readBackup`:468, `store.dropBackup`:477 |
+| F36-01 | 일반·무한 중복 정산 방지 | 판 ID 비교로 재지급 방지 및 정산 후 이어하기 정리 | 정산 시 | `main.finishNow`:3626, `main.settleEndless`:2042, `main.clearSettledRun`:3622 |
+| F36-02 | 직접 방어 중복 정산 방지 | 고정 전선 정산 전 별도 claim 확인 | 고정 전선 정산 | `main.finishNow`:3626 |
+| F36-03 | 동일 출처 정산 락 | 여러 탭의 정산 충돌을 줄이는 직렬화 경로 | 브라우저 지원 시 | `main.finish`:3599, `main.settleSideRaid`:635 |
+| F37-01 | 전투 기록 | 판 단위 결과/피해/손실 기록과 요약 | 전투 결과 | `main.logRun`:3591, `main.renderLog`:1645 |
+| F37-02 | 부품 경제 기록 | 획득·사용 이벤트 및 요약 | 재화 변동 | `playlog.partsEvent` (위치 미확인), `playlog.summarizeParts` (위치 미확인) |
+| F37-03 | 출격 도움 정보 | 상한·보스 도달·실패 원인/근접 성공 안내 | 출격/결과 | `insight.upgLimit` (위치 미확인), `insight.bossEtaOf` (위치 미확인), `insight.nearMiss` (위치 미확인) |
+| F38-01 | 결정론 난수 | 시드 기반 배치·난수 및 상태 해시 | 시뮬레이션 | `core.hash`:246, `core.rand`:255, `core.stateHash`:7527 |
+| F38-02 | 자동 플레이 봇 | 게임 상태에 따른 자동 이동/스킬 판단 | 시연/검증 | `core.botTarget`:6664, `core.botInput`:6883 |
+| F38-03 | 난도 보정 | 기대 강화/봇 성능에 따른 레벨·회차·보스 보정 | 생성/측정 | `core.expectAt`:450, `core.calibrateLevel`:7010, `core.calibrate`:7324, `core.prepareCycle`:6981 |
+| F38-04 | 생성 보정 표 소비 | 레벨·회차·방어 보정 표 사용 | 해당 생성 모드 | `core.useCal`:434, `core.useCyc`:438, `core.useRaid`:3282 |
+| F38-05 | PWA·오프라인 기반 | 서비스워커 캐시 및 버전 관리 | 지원 브라우저 | `sw.VERSION` (위치 미확인) |
+| F38-06 | 패치 정보 | 버전 및 변경사항 표시 | 앱 | `patch.PATCH` (위치 미확인) |
