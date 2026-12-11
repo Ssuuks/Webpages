@@ -411,10 +411,15 @@ export function createHazards(rules, ports) {
     s.props.push(prop);
   }
 
+  function fogTick(q, rate, lose) {
+    q.fogAcc=(q.fogAcc||0)+rate*q.n*DT;
+    if(q.fogAcc>=1){const n=Math.floor(q.fogAcc);q.fogAcc-=n;lose(n);}
+  }
+
   function acidProp(prop, stacks, until) {
     prop.acid=stacks;
     prop.acT=until;
   }
 
-  return Object.freeze({acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums});
+  return Object.freeze({fogTick,acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums});
 }

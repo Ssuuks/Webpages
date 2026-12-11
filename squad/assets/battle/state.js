@@ -55,7 +55,7 @@ export function markWiped(s, ports) {
 const ownership = Object.freeze({
   B01: {root:['tick','t','phase','endT','cause','speed','arenaZ','stopZ','divs','lanes','pads','winds','rs','nextId','ev'], squad:['x','vx','z','vz','n','peak','boost','lossAcc','hurtT','lastGain','recent','lossFrac']},
   B02: {root:['bullets','ammo'], squad:['tier','fireAcc','volley','heat','rushT']},
-  B03: {root:['rows','props','saws','marks','zones','pools','rocks','mines'], squad:[]},
+  B03: {root:['rows','props','saws','marks','zones','pools','rocks','mines'], squad:['fogAcc']},
   B04: {root:['foes','boss','spits'], squad:[]},
   B05: {root:['hero','pet','pets','rockets','flames'], squad:['sp','pool','healAcc']},
   G01: {root:['L','cyc','learn'], squad:[]},

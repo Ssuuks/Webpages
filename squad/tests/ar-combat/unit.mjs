@@ -113,3 +113,16 @@ test('B04: hit modifier is active in parent projectile step but no registry leak
  assert.equal(one.foes[0].hp,80);
  assert.equal(two.foes[0].hp,90);
 });
+
+test('B03: poison fog carries fractions and reports loss without owning troop count',async()=>{
+ const {createHazards}=await import('../../assets/battle/hazards.js');
+ const owner=createHazards({},{});
+ const q={n:60,fogAcc:0.75}, losses=[];
+ owner.fogTick(q,0.125,n=>losses.push(n));
+ assert.deepEqual(losses,[]);
+ assert.equal(q.fogAcc,0.875);
+ owner.fogTick(q,0.125,n=>losses.push(n));
+ assert.equal(q.n,60);
+ assert.deepEqual(losses,[1]);
+ assert.equal(q.fogAcc,0);
+});

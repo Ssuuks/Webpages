@@ -4022,7 +4022,7 @@ test('특수병 Lv1~5·짝 넷(개편 판, 18.3): 전문화 카드는 없고 Lv5
   const shots = (lv) => { const u = C.newEndless({ seed: 31, ...BLD }); u.endless.fx = {}; u.squad.n = 600; u.props = []; u.rows = []; u.saws = []; u.bullets = []; delete u.divs; u.squad.fireAcc = -99; u.squad.sp = [{ id: 7, k: 'rocket', cd: 0, lv }]; u.foes = [{ id: 99100, kind: 'grunt', x: 0, z: u.squad.z + 25, hp: 1e9, max: 1e9, spd: 0, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9 }]; C.step(u, { dir: 0 }); return u.rockets.length; };
   assert.deepEqual([shots(4), shots(5)], [1, 2]);
   // 저격수 Lv5: 보스·거구에게 ×3 — snipe 배수(big)
-  const src = (await import('node:fs')).readFileSync(new URL('../assets/core.js', import.meta.url), 'utf8');
+  const src = (await import('node:fs')).readFileSync(new URL('../assets/battle/kits.js', import.meta.url), 'utf8');
   assert.match(src, /const big = evo \? SP_EVO\.sniper\.v : 1;/);
   assert.equal(R.SP_EVO.sniper.v, 3);
   // 화염병 Lv5: 불 지대 길이 ×2
@@ -5967,8 +5967,9 @@ test('58절 — 저격수는 상자·철창에 spCrate(작게), 로켓병은 상
   };
   assert.ok(run('rocket') > 0 && run('sniper') > 0, '로켓 · 저격이 길의 상자를 친다');
   const core = fs.readFileSync(new URL('../assets/core.js', import.meta.url), 'utf8');
-  assert.ok(/rk\.ck = BUILD\.rocket\.crate/.test(core) && /p\.kind === 'drum' \? 1 : rk\.ck \|\| 1/.test(core), '로켓 상자 ×crate(드럼통은 그대로)');
-  assert.ok(/hitProp\(s, t\.o, t\.o\.kind === 'crate' \|\| t\.o\.kind === 'cage' \? dmg \* BUILD\.spCrate : dmg\)/.test(core), '저격수 상자 ×spCrate');
+  const kits = fs.readFileSync(new URL('../assets/battle/kits.js', import.meta.url), 'utf8');
+  assert.ok(/rk\.ck = BUILD\.rocket\.crate/.test(core) && /p\.kind === 'drum' \? 1 : rk\.ck \|\| 1/.test(kits), '로켓 상자 ×crate(드럼통은 그대로)');
+  assert.ok(/hitProp\(s, t\.o, t\.o\.kind === 'crate' \|\| t\.o\.kind === 'cage' \? dmg \* BUILD\.spCrate : dmg\)/.test(kits), '저격수 상자 ×spCrate');
   assert.ok(/G && dv\.kind !== 'horde' \? G\.v\.dmg \* G\.v\.wall : 1/.test(core), '봇의 갈림길 판단도 총의 벽 몫을 본다(저격총으로 못 뚫는 벽에 들이받지 않게)');
 });
 test('58절 — 관통 탄 + 넘침 관통: 한 총알이 한 좀비를 두 번 치지 않는다 — 관통 탄 몫을 받은 좀비는 넘침이 건너뛰고 그 뒤로', () => {
@@ -6759,7 +6760,7 @@ test('91절 — 개편 판: 빙결탄에 맞은 보스는 걸음 · 공격 간�
 /* ---------- 90절: 플레이 기록 이름 — 새 함정 · 적 ---------- */
 test('90절 — 플레이 기록: core.js가 쓰는 잃은 까닭(lose)과 피해 출처(hitFoe · blastFoe · blastWorld)에 모두 이름이 있다', async () => {
   const fs = await import('node:fs');
-  const src = fs.readFileSync(new URL('../assets/core.js', import.meta.url), 'utf8').replace(/bossLoss\(s, [^;]*?'[a-z]+'\)/g, 'K');   // 보스 손실 몫(bossLoss)의 이름은 까닭이 아니다
+  const src = ['core.js','battle/opponents.js','battle/hazards.js','battle/projectiles.js','battle/kits.js'].map(name=>fs.readFileSync(new URL('../assets/'+name, import.meta.url), 'utf8')).join('\n').replace(/bossLoss\(s, [^;]*?'[a-z]+'\)/g, 'K');   // 보스 손실 몫(bossLoss)의 이름은 까닭이 아니다
   const causes = new Set(), srcs = new Set();
   for (const m of src.matchAll(/lose\(s, [^;]*?, '([a-z]+)'(?:, [^,;]*, [^,;]*, '([a-z]+)')?/g)) causes.add(m[2] ? `${m[1]}:${m[2]}` : m[1]);
   for (const m of src.matchAll(/(?:hitFoe|blastFoe)\(s, [^;]*?'([a-zA-Z]+)'(?:, '([a-zA-Z]+)')?\)/g)) srcs.add(m[2] || m[1]);

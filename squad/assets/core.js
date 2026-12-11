@@ -2556,11 +2556,11 @@ function mutSeg(s) {
 }
 /* 독안개: 길 가장자리에 서 있으면 병력이 초당 v씩 준다(1명이 안 되는 몫은 모아 둔다 — q.fogAcc) */
 function fogUpdate(s) {
-  const lv = mutLv(s, 'fog');
-  if (!lv || Math.abs(s.squad.x) <= FOG_X || laneAt(s, s.squad.z)) return;   // 39.4: 칸막이 구간 안에서는 독안개가 없다(옆 칸이 독안개 안이라 갇힌다)
-  const q = s.squad;
-  q.fogAcc = (q.fogAcc || 0) + MUTATIONS.fog.v[lv - 1] * q.n * DT;
-  if (q.fogAcc >= 1) { const k = Math.floor(q.fogAcc); q.fogAcc -= k; lose(s, k, 'fog', q.x, q.z); }
+  const lv=mutLv(s,'fog');
+  if(!lv)return;
+  const q=s.squad;
+  if(Math.abs(q.x)<=FOG_X || laneAt(s,q.z))return; // G02 mutation and B01 lane facts
+  hazards.fogTick(q,MUTATIONS.fog.v[lv-1],(n)=>lose(s,n,'fog',q.x,q.z));
 }
 /* 무기 단계 상한(과부하 코일이면 RELICS.coil.tier — WEAPON의 끝 값) */
 export function tierMax(s) {
