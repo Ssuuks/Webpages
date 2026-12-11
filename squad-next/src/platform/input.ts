@@ -9,6 +9,8 @@ export type InputMapping = Readonly<{
   toWorldX(clientX: number): number | null;
   /** current squad x (last projection) for relative drags */
   squadX(): number;
+  /** A paused battle must not accumulate input for its next running tick. */
+  isPaused?(): boolean;
 }>;
 
 const LEFT = new Set(["ArrowLeft", "a", "A"]);
@@ -46,7 +48,7 @@ export function createInput(surface: HTMLElement, mapping: InputMapping): Browse
   let drag: { pointerId: number; startSquadX: number; startWorldX: number; target: number } | null = null;
 
   const onDown = (e: PointerEvent) => {
-    if (hidden || drag !== null) return;                    // second pointer: ignored (no skill, no move)
+    if (hidden || mapping.isPaused?.() || drag !== null) return;                    // second pointer: ignored (no skill, no move)
     if (!startsDrag(e.target)) return;                      // HUD control: let its click through
     const w = mapping.toWorldX(e.clientX);
     if (w === null) return;
@@ -62,7 +64,7 @@ export function createInput(surface: HTMLElement, mapping: InputMapping): Browse
   };
   const onUp = (e: PointerEvent) => { if (drag !== null && e.pointerId === drag.pointerId) drag = null; };
   const onKeyDown = (e: KeyboardEvent) => {
-    if (hidden) return;
+    if (hidden || mapping.isPaused?.() || e.defaultPrevented || !startsDrag(e.target)) return;
     if (e.key === " " || e.code === "Space") { if (!e.repeat) skill = true; e.preventDefault(); return; }
     if (LEFT.has(e.key) || RIGHT.has(e.key)) { held.add(e.key); e.preventDefault(); }
   };
@@ -79,13 +81,13 @@ export function createInput(surface: HTMLElement, mapping: InputMapping): Browse
 
   return {
     sample(): InputSample {
-      if (hidden) return { move: null, skill: false };
+      if (hidden || mapping.isPaused?.()) return { move: null, skill: false };
       if (drag !== null) return { move: { kind: "target", x: drag.target }, skill };
       const a = axisFrom(held);
       return { move: a === 0 ? null : { kind: "axis", value: a }, skill };
     },
     consumeSkill() { skill = false; },
-    pressSkill() { if (!hidden) skill = true; },
+    pressSkill() { if (!hidden && !mapping.isPaused?.()) skill = true; },
     setHidden(h) { hidden = h; if (h) { held.clear(); drag = null; skill = false; } },
     dispose() {
       surface.removeEventListener("pointerdown", onDown);
