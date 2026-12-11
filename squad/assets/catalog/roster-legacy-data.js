@@ -38,7 +38,15 @@ export const COMBO_DATA = [
   {"key":"acidSniper","order":10,"campaignRules":false,"endlessRules":true,"need":["ammo:acid","special:sniper"]},
   {"key":"cureMedic","order":11,"campaignRules":false,"endlessRules":true,"need":["ammo:cure","special:medic"]}
 ];
+// store.upgCost is still a live legacy caller. Share this plain data with C01
+// without compiling a catalog from the legacy pricing query.
+export const BASIC_UPGRADE_PRICE = Object.freeze({base:40,grow:1.5,levelsPerBand:10,bandGain:0.7});
 export const ROSTER_RULES = {
+  basicUpgradePrice: BASIC_UPGRADE_PRICE,
+  leaderAfterTable: {base:200,perLevel:200},
+  resonancePrice: {base:10,perStep:2},
+  radioPity: {decorRequired:2,discount:1},
+  sortie: {startPerLevel:2,coinPctPerLevel:10},
   "slotCost": [
     0,
     3000,

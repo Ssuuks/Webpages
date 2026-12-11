@@ -30,6 +30,11 @@ export const rosterSchemas={
         fail('need','REF_MISSING','unknown combo part: '+id);
     }},
   'roster-rules':{fields:{
+    basicUpgradePrice:obj({base:positive,grow:num,levelsPerBand:positive,bandGain:num}),
+    leaderAfterTable:obj({base:positive,perLevel:positive}),
+    resonancePrice:obj({base:positive,perStep:positive}),
+    radioPity:obj({decorRequired:positive,discount:positive}),
+    sortie:obj({startPerLevel:count,coinPctPerLevel:count}),
     slotCost:list(count,3),chapters:list(count,5),starCost:list(positive,4),heroCost:list(count,5),
     stageUpg:list(positive,4),stageHero:list(positive,4),upgCapByLevel:list(positive,61),
     start:positive,heroFrom:positive,starFirst:positive,starQuick:positive,charge:p,cd:p,parts:positive,

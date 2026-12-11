@@ -22,7 +22,7 @@ export function projectLoadout(c,s,f,{mode,level=1,cycle=1}) {
     return {id:lead,level:h.level,kitId:d.leadKit,stat:baseStats(d,h.level),skillRef:{kitId:d.leadKit,slot:'active'},
       passiveRef:{kitId:d.leadKit,slot:'passive'},cooldownBase:d.skillCd,
       durationBase:d.skillDuration??null,match:d.match??null,variantPassive:d.variantPassive,variantSkill:d.variantSkill,
-      star:h.star>=r.starFirst?h.star:0,startingCharge:h.star>=r.starFirst?r.charge:0,
+      star:h.star>=r.starFirst?h.star:0,startingChargeFloor:h.star>=r.starFirst?r.charge:0,
       cooldownMultiplier:h.star>=r.starQuick?r.cd:1};
   })():null;
   const supports=f.endedCycles>=1?s.deck.support.slice(0,supportSlotCount(c,s,f)).map(id=>{
@@ -35,7 +35,7 @@ export function projectLoadout(c,s,f,{mode,level=1,cycle=1}) {
   const gun=endless?(gunUnlocked(c,s.gear.gun,f)?s.gear.gun:ordered(c,'roster-gun').find(x=>x.data.default)?.id??null):null;
   const deck=[...(hero?[hero.id]:[]),...supports.map(x=>x.id)];
   const resonance=endless?Object.fromEntries(deck.filter(id=>s.members[id].resonance>0).map(id=>[id,s.members[id].resonance])):{};
-  return deepFreeze({mode,start:r.start+2*s.upgrades.start,fire:s.upgrades.fire,coinPct:10*s.upgrades.coin+(endless?r.fin.coin*s.finals.coin:0),
+  return deepFreeze({mode,start:r.start+r.sortie.startPerLevel*s.upgrades.start,fire:s.upgrades.fire,coinPct:r.sortie.coinPctPerLevel*s.upgrades.coin+(endless?r.fin.coin*s.finals.coin:0),
     final:endless?{fire:s.finals.fire,def:s.finals.start,startDefenseLevel:s.upgrades.start}:null,
     hero,supports,deck,resonance,ammo,ammoAvailable,gun});
 }

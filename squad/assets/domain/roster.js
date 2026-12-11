@@ -1,5 +1,7 @@
-import { requireCount, requireUint32 } from '../kernel/contracts.js';
+import { ValidationError, requireCount, requireUint32 } from '../kernel/contracts.js';
 import { createRng, rand, snapshotRng, restoreRng } from '../kernel/rng.js';
+
+import { BASIC_UPGRADE_PRICE } from '../catalog/roster-legacy-data.js';
 
 const coin='currency:coins', parts='currency:parts', pick='currency:pick-signal';
 const owns=(o,k)=>Object.hasOwn(o,k);
@@ -9,7 +11,8 @@ export function deepFreeze(value) {
   return value;
 }
 function freeze(x) { return deepFreeze(x); }
-const u=x=>{if(Object.is(x,-0))throw new RangeError('signed zero');return requireCount(x);};
+const isCount=x=>Number.isSafeInteger(x)&&x>=0&&!Object.is(x,-0);
+const u=x=>{if(Object.is(x,-0))throw new ValidationError('count','signed zero');return requireCount(x);};
 const shape=(o,keys)=>plain(o)&&Reflect.ownKeys(o).length===keys.length&&keys.every(k=>{
   const d=Object.getOwnPropertyDescriptor(o,k);return d?.enumerable&&owns(d,'value');
 });
@@ -37,9 +40,13 @@ const supportsOpen=f=>f.endedCycles>=1;
 const stage=f=>f.endedCycles<1?1:f.endedCycles>=2?4:f.perfectCycle?3:2;
 const heroCap=l=>Math.min(5,2+Math.floor((Math.max(1,l)-1)/10));
 const score=(r,l)=>r.upgCapByLevel[Math.min(r.upgCapByLevel.length,Math.max(1,l))-1];
-export const UPG_CYCLE_K=0.7;
-export const upgradePrice=l=>Math.round(40*Math.pow(1.5,l%10)*(1+UPG_CYCLE_K*Math.floor(l/10)));
-export const leaderPrice=(c,l)=>l>=5?200*l+200:rulesOf(c).heroCost[l];
+export const UPG_CYCLE_K=BASIC_UPGRADE_PRICE.bandGain;
+export const upgradePrice=(l,{base,grow,levelsPerBand,bandGain}=BASIC_UPGRADE_PRICE)=>
+  Math.round(base*Math.pow(grow,l%levelsPerBand)*(1+bandGain*Math.floor(l/levelsPerBand)));
+export const leaderPrice=(c,l)=>{
+  const {heroCost,leaderAfterTable:r}=rulesOf(c);
+  return l>=heroCost.length?r.perLevel*l+r.base:heroCost[l];
+};
 export const finalPrice=(c,l)=>{const x=rulesOf(c).fin;return Math.round(x.base*Math.pow(x.grow,l));};
 export function growthLimit(c,f,kind) {
   const r=rulesOf(c), n=stage(f), isHero=kind==='lead';
@@ -49,16 +56,19 @@ export function growthLimit(c,f,kind) {
 export function growthQuery(c,s,f,id) {
   if(upgradeIds.includes(id)) {
     const level=s.upgrades[id], cap=growthLimit(c,f,'upgrade'), final=level>=rulesOf(c).stageUpg.at(-1);
-    return freeze({level,cap,final,finalLevel:s.finals[id],price:final?finalPrice(c,s.finals[id]):upgradePrice(level)});
+    return freeze({level,cap,final,finalLevel:s.finals[id],price:final?finalPrice(c,s.finals[id]):upgradePrice(level,rulesOf(c).basicUpgradePrice)});
   }
   const m=member(c,id);
   if(!m||!s.members[id])return null;
   const x=s.members[id],r=rulesOf(c), cap=growthLimit(c,f,'lead');
   const advancement=x.star<5?{kind:'star',to:x.star+1,price:r.starCost[x.star-1]}
-    :{kind:'resonance',to:x.resonance+1,price:10+2*x.resonance};
+    :{kind:'resonance',to:x.resonance+1,price:r.resonancePrice.base+r.resonancePrice.perStep*x.resonance};
   return freeze({level:x.level,star:x.star,resonance:x.resonance,cap,leaderPrice:leaderPrice(c,x.level),advancement});
 }
-export const pityLimit=(c,f)=>rulesOf(c).pity-(f.endedCycles>=1&&f.radioDecor>=2?1:0);
+export const pityLimit=(c,f)=>{
+  const {pity,radioPity:r}=rulesOf(c);
+  return pity-(supportsOpen(f)&&f.radioDecor>=r.decorRequired?r.discount:0);
+};
 export const packLeft=(c,s,f)=>rulesOf(c).packLimit-(s.call.packDay===f.day?s.call.packCount:0);
 export function summonOdds(c) {
   const defs=ordered(c),total=defs.reduce((n,d)=>n+d.data.weight,0);
@@ -77,7 +87,7 @@ function walletRead(wallet,id) { return u(wallet.balance(id)); }
 function factCheck(f) {
   if (!plain(f)||typeof f.perfectCycle!=='boolean'|| !Array.isArray(f.away)||
     f.away.some(x=>!stable(x,'mate'))) return false;
-  for(const k of ['maxLevel','cycle2MaxLevel','endedCycles','stars','day','radioDecor']) u(f[k]);
+  if(!['maxLevel','cycle2MaxLevel','endedCycles','stars','day','radioDecor'].every(k=>isCount(f[k])))return false;
   return f.maxLevel>=1;
 }
 export function rosterFacts(c,s) {
@@ -86,7 +96,7 @@ export function rosterFacts(c,s) {
 }
 export function validateRoster(c,s) {
   try { return validRoster(c,s); }
-  catch(e) { if(e instanceof RangeError||e.name==='ValidationError')return false; throw e; }
+  catch(e) { if(e instanceof ValidationError)return false; throw e; }
 }
 function validRoster(c,s) {
   if (!shape(s,['members','upgrades','finals','deck','ownedSlots','gear','call','firstSignal'])||
@@ -120,159 +130,192 @@ function draw(defs, v) {
   for(const d of defs){ if(cursor<d.data.weight)return d.id; cursor-=d.data.weight; }
   return defs.at(-1).id;
 }
-function admittedCalls(c,n,wallet) {
-  return Math.min(u(n),Math.floor(walletRead(wallet,parts)/rulesOf(c).parts));
+function admittedCalls(c,n,available) {
+  return Math.min(u(n),Math.floor(available/rulesOf(c).parts));
 }
-/** Freeze command ID and captured K01 seed/draw tape before attempting persistence.
- * A01 reuses this command on retry; no default entropy or battle cursor. */
-export function prepareSummon(c,wallet,{cmdId,count,seed}) {
+const snapshotOf=(c,state,f,wallet,revision)=>({revision,parts:walletRead(wallet,parts),
+  pity:state.call.pity,pityLimit:pityLimit(c,f)});
+/** A01 captures the current P01 revision and persistent K01 seed at admission.
+ * A failed commit retries the same frozen plan against the same save revision.
+ * A01/P01 checks the full token (including epoch/lineage) and cmdId on commit. */
+export function prepareSummon(c,state,f,wallet,{cmdId,count,seed,revision}) {
   if(typeof cmdId!=='string'||!cmdId.trim())throw new TypeError('cmdId required');
-  const max=admittedCalls(c,count,wallet), cursor=createRng(requireUint32(seed));
-  return freeze({type:'summon',cmdId,count,draws:Array.from({length:max},()=>rand(cursor)),
+  if(!validateRoster(c,state)||!factCheck(f)||!supportsOpen(f))throw new ValidationError('summon','unavailable');
+  u(revision);
+  const expected=snapshotOf(c,state,f,wallet,revision), max=admittedCalls(c,count,expected.parts);
+  const cursor=createRng(requireUint32(seed));
+  return freeze({type:'summon',cmdId,count,expected,draws:Array.from({length:max},()=>rand(cursor)),
     before:{rs:seed},after:snapshotRng(cursor)});
 }
 function validTape(command) {
-  if(typeof command.cmdId!=='string'||!command.cmdId.trim()||!sequence(command.draws))return false;
-  const cursor=restoreRng(command.before);
+  if(typeof command.cmdId!=='string'||!command.cmdId.trim()||!sequence(command.draws)||
+    !isCount(command.count)||!shape(command.before,['rs'])||!shape(command.after,['rs'])||
+    !shape(command.expected,['revision','parts','pity','pityLimit'])||!Object.values(command.expected).every(isCount))return false;
+  let cursor;
+  try { cursor=restoreRng(command.before); }
+  catch(e) { if(e instanceof ValidationError)return false;throw e; }
   for(const x of command.draws) if(rand(cursor)!==x)return false;
-  return snapshotRng(cursor).rs===command.after?.rs;
+  return snapshotRng(cursor).rs===command.after.rs;
+}
+
+const grantSources=Object.freeze({'battle-settlement':'boss',dispatch:'signal','other-approved':'signal'});
+function progressOrigin(origin) {
+  if(!mapData(origin))return {};
+  return {
+    ...(typeof origin.runId==='string'&&origin.runId.length>0&&origin.runId.length<=160?{runId:origin.runId}:{}),
+    ...(isCount(origin.cycle)&&origin.cycle>0?{cycle:origin.cycle}:{}),
+    ...(isCount(origin.L)&&origin.L>0?{L:origin.L}:{}),
+  };
 }
 
 /** wallet port: {balance(id), plan(changes)} over one immutable M04 snapshot.
  * Both returned states/events are provisional; A01 commits them together via P01.
  */
-export function reduceRoster(c,state,f,command,wallet) {
-  try {
-    if(!validateRoster(c,state)||!factCheck(f)||!mapData(command))return err('INVALID_INPUT');
-    const next=structuredClone(state), r=rulesOf(c), changes=[], events=[];
-    const add=(id,delta)=>{ if(delta!==0) changes.push({id,delta}); };
-    const id=command.id, m=member(c,id), own=next.members[id];
-    let outcome=null;
-    function join(id,source) {
-      if(!next.members[id]) {
-        next.members[id]=defaultMember();
-        events.push({type:'MemberAcquired',id,source});
-        return true;
+export function reduceRoster(c,state,f,command,wallet,{revision}={}) {
+  if(!validateRoster(c,state)||!factCheck(f)||!mapData(command))return err('INVALID_INPUT');
+  const next=structuredClone(state), r=rulesOf(c), changes=[], events=[];
+  const add=(id,delta)=>{ if(delta!==0) changes.push({id,delta}); };
+  const id=command.id, m=member(c,id), own=next.members[id];
+  let outcome=null;
+  function join(id,source,origin={}) {
+    if(!next.members[id]) {
+      next.members[id]=defaultMember();
+      events.push({type:'MemberAcquired',id,source,...origin});
+      return true;
+    }
+    return false;
+  }
+  function credit(id,n,source) {
+    // Caller validates each input before reaching the credit path.
+    join(id,source);
+    add(member(c,id).signal,n);
+    const first=!owns(next.firstSignal,id);
+    if(first){next.firstSignal[id]=true;events.push({type:'FirstSignal',id,source});}
+    return first;
+  }
+  switch(command.type) {
+  case 'join-progress': {
+    outcome=[];
+    next.ownedSlots=supportSlotCount(c,state,f);
+    const origin=progressOrigin(command.origin);
+    for(const x of ordered(c)) {
+      const a=x.data, open=a.joinKind==='stars'?f.stars>=a.joinAt:f.maxLevel>a.joinAt;
+      if(open&&join(x.id,'progress',origin))outcome.push(x.id);
+    }
+    // Legacy paid campaign settlement auto-fills an empty leader choice.
+    if(command.autoLead&&!next.deck.lead) {
+      // Legacy finish chooses the first owned candidate once; a failed setLead
+      // must not try another candidate (e.g. the first one is away).
+      const first=ordered(c).find(x=>x.data.lead&&next.members[x.id])?.id;
+      if(first&&!f.away.includes(first)) {
+        next.deck.lead=first;
+        next.deck.support=next.deck.support.filter(x=>x!==first);
       }
-      return false;
     }
-    function credit(id,n,source) {
-      if(!member(c,id)||u(n)<1)throw new RangeError('invalid signal');
-      join(id,source);
-      add(member(c,id).signal,n);
-      const first=!owns(next.firstSignal,id);
-      if(first){next.firstSignal[id]=true;events.push({type:'FirstSignal',id,source});}
-      return first;
+    break;
+  }
+  case 'raise-upgrade': {
+    if(!upgradeIds.includes(id))return err('UNKNOWN_UPGRADE');
+    const l=next.upgrades[id];
+    if(l>=growthLimit(c,f,'upgrade'))return err('AT_CAP');
+    add(coin,-upgradePrice(l,r.basicUpgradePrice)); outcome=++next.upgrades[id]; break;
+  }
+  case 'raise-final': {
+    if(!upgradeIds.includes(id))return err('UNKNOWN_UPGRADE');
+    if(next.upgrades[id]<r.stageUpg.at(-1))return err('LOCKED');
+    const price=finalPrice(c,next.finals[id]);
+    if(!Number.isSafeInteger(price))return err('UNPAYABLE');
+    add(coin,-price); outcome=++next.finals[id]; break;
+  }
+  case 'raise-lead': {
+    if(!own||!m?.lead)return err('UNOWNED');
+    if(own.level>=growthLimit(c,f,'lead'))return err('AT_CAP');
+    add(coin,-leaderPrice(c,own.level)); outcome=++own.level; break;
+  }
+  case 'raise-star': {
+    if(!supportsOpen(f))return err('LOCKED');
+    if(!own)return err('UNOWNED');
+    const a=growthQuery(c,state,f,id).advancement;
+    if(!Number.isSafeInteger(a.price))return err('UNPAYABLE');
+    add(m.signal,-a.price);
+    if(a.kind==='star')own.star=a.to;else own.resonance=a.to;
+    outcome={...a,star5:a.kind==='star'&&a.to===5}; break;
+  }
+  case 'buy-pack': {
+    if(!supportsOpen(f))return err('LOCKED');
+    if(packLeft(c,state,f)<=0)return err('DAILY_LIMIT');
+    add(coin,-r.packCoins);add(parts,r.packParts);
+    if(next.call.packDay!==f.day){next.call.packDay=f.day;next.call.packCount=0;}
+    outcome=++next.call.packCount; break;
+  }
+  case 'summon': {
+    if(!supportsOpen(f))return err('LOCKED');
+    if(!validTape(command))return err('INVALID_DRAW_TAPE');
+    const current=snapshotOf(c,state,f,wallet,revision);
+    if(Object.keys(current).some(k=>current[k]!==command.expected[k]))return err('STALE_DRAW_PLAN');
+    const n=admittedCalls(c,command.count,current.parts);
+    if(n===0)return err('INSUFFICIENT');
+    if(n!==command.draws.length)return err('STALE_DRAW_PLAN');
+    const defs=ordered(c), sig={},first=[],drawn=[];
+    let picks=0;
+    for(const v of command.draws) {
+      const hit=draw(defs,v); add(parts,-r.parts);
+      if(credit(hit,r.signal,'call'))first.push(hit);
+      sig[hit]=(sig[hit]??0)+r.signal; drawn.push(hit);
+      if(++next.call.pity>=pityLimit(c,f)){next.call.pity=0;picks+=r.pick;add(pick,r.pick);}
     }
-    switch(command.type) {
-    case 'join-progress': {
-      outcome=[];
-      next.ownedSlots=supportSlotCount(c,state,f);
-      for(const x of ordered(c)) {
-        const a=x.data, open=a.joinKind==='stars'?f.stars>=a.joinAt:f.maxLevel>a.joinAt;
-        if(open&&join(x.id,'progress'))outcome.push(x.id);
-      }
-      // Legacy paid campaign settlement auto-fills an empty leader choice.
-      if(command.autoLead&&!next.deck.lead)
-        next.deck.lead=ordered(c).find(x=>x.data.lead&&next.members[x.id]&&!f.away.includes(x.id))?.id??null;
-      break;
-    }
-    case 'raise-upgrade': {
-      if(!upgradeIds.includes(id))return err('UNKNOWN_UPGRADE');
-      const l=next.upgrades[id];
-      if(l>=growthLimit(c,f,'upgrade'))return err('AT_CAP');
-      add(coin,-upgradePrice(l)); outcome=++next.upgrades[id]; break;
-    }
-    case 'raise-final': {
-      if(!upgradeIds.includes(id))return err('UNKNOWN_UPGRADE');
-      if(next.upgrades[id]<r.stageUpg.at(-1))return err('LOCKED');
-      const price=finalPrice(c,next.finals[id]);
-      if(!Number.isSafeInteger(price))return err('UNPAYABLE');
-      add(coin,-price); outcome=++next.finals[id]; break;
-    }
-    case 'raise-lead': {
-      if(!own||!m?.lead)return err('UNOWNED');
-      if(own.level>=growthLimit(c,f,'lead'))return err('AT_CAP');
-      add(coin,-leaderPrice(c,own.level)); outcome=++own.level; break;
-    }
-    case 'raise-star': {
-      if(!own)return err('UNOWNED');
-      const a=growthQuery(c,state,f,id).advancement;
-      if(!Number.isSafeInteger(a.price))return err('UNPAYABLE');
-      add(m.signal,-a.price);
-      if(a.kind==='star')own.star=a.to;else own.resonance=a.to;
-      outcome={...a,star5:a.kind==='star'&&a.to===5}; break;
-    }
-    case 'buy-pack': {
-      if(!supportsOpen(f))return err('LOCKED');
-      if(packLeft(c,state,f)<=0)return err('DAILY_LIMIT');
-      add(coin,-r.packCoins);add(parts,r.packParts);
-      if(next.call.packDay!==f.day){next.call.packDay=f.day;next.call.packCount=0;}
-      outcome=++next.call.packCount; break;
-    }
-    case 'summon': {
-      if(!supportsOpen(f))return err('LOCKED');
-      if(!validTape(command))return err('INVALID_DRAW_TAPE');
-      const n=admittedCalls(c,command.count,wallet);
-      if(n===0)return err('INSUFFICIENT');
-      if(n!==command.draws.length)return err('STALE_DRAW_PLAN');
-      const defs=ordered(c), sig={},first=[],drawn=[];
-      let picks=0;
-      for(const v of command.draws) {
-        const hit=draw(defs,v); add(parts,-r.parts);
-        if(credit(hit,r.signal,'call'))first.push(hit);
-        sig[hit]=(sig[hit]??0)+r.signal; drawn.push(hit);
-        if(++next.call.pity>=pityLimit(c,f)){next.call.pity=0;picks+=r.pick;add(pick,r.pick);}
-      }
-      outcome={n,sig,pick:picks,first,drawn,cmdId:command.cmdId,after:command.after}; break;
-    }
-    case 'give-pick': {
-      if(!m)return err('UNKNOWN_MEMBER');
-      const have=walletRead(wallet,pick), n=Math.min(have,command.count===undefined?have:u(command.count));
-      if(!n)return err('INSUFFICIENT');
-      add(pick,-n);outcome={n,first:credit(id,n,'pick')}; break;
-    }
-    case 'grant-resolved': {
-      if(!['battle-settlement','dispatch','other-approved'].includes(command.source)||!Array.isArray(command.signals))
-        return err('INVALID_GRANT');
-      outcome={first:[]};
-      for(const x of command.signals) if(credit(x.id,x.count,command.source))outcome.first.push(x.id);
-      add(pick,u(command.pick??0));break;
-    }
-    case 'set-lead':
-      if(!m?.lead||!own)return err('UNOWNED');
-      if(f.away.includes(id))return err('AWAY');
-      next.deck.lead=id;next.deck.support=next.deck.support.filter(x=>x!==id);break;
-    case 'toggle-support': {
-      if(!m?.support||!own)return err('UNOWNED');
-      if(next.deck.lead===id)return err('ALREADY_LEADING');
-      const pos=next.deck.support.indexOf(id);
-      if(pos>=0){next.deck.support.splice(pos,1);break;}
-      if(!supportsOpen(f))return err('LOCKED');
-      if(f.away.includes(id))return err('AWAY');
-      if(next.deck.support.length>=supportSlotCount(c,state,f))return err('FULL');
-      next.deck.support.push(id);break;
-    }
-    case 'buy-slot': {
-      if(!supportsOpen(f))return err('LOCKED');
-      const slots=supportSlotCount(c,state,f);
-      if(slots>=r.slotCost.length)return err('FULL');
-      add(coin,-r.slotCost[slots]);outcome=next.ownedSlots=slots+1;break;
-    }
-    case 'set-ammo': {
-      if(!['campaign','endless'].includes(command.mode))return err('INVALID_MODE');
-      if(id!==null&&!ammoUnlocked(c,id,f,command.mode==='endless'))return err('LOCKED');
-      if(command.mode==='endless'&&!supportsOpen(f))return err('LOCKED');
-      next.gear[command.mode]=id;break;
-    }
-    case 'set-gun':
-      if(!supportsOpen(f)||!gunUnlocked(c,id,f))return err('LOCKED');
-      next.gear.gun=id;break;
-    default:return err('UNKNOWN_COMMAND');
-    }
-    if(!validateRoster(c,next))return err('INVALID_RESULT');
-    const money=wallet.plan(changes);
-    if(!money.ok)return err(money.error.code);
-    return freeze({ok:true,roster:next,wallet:money.state,changes,events:[...events,...money.events],outcome:structuredClone(outcome)});
-  } catch(e) {if(e instanceof TypeError||e instanceof RangeError||e.name==='ValidationError'||e.name==='WalletError')return err(e.code??'INVALID_INPUT');throw e;}
+    outcome={n,sig,pick:picks,first,drawn,cmdId:command.cmdId,after:command.after}; break;
+  }
+  case 'give-pick': {
+    if(!supportsOpen(f))return err('LOCKED');
+    if(!m)return err('UNKNOWN_MEMBER');
+    if(!own)return err('UNOWNED');
+    if(command.count!==undefined&&!isCount(command.count))return err('INVALID_INPUT');
+    const have=walletRead(wallet,pick), n=Math.min(have,command.count===undefined?have:u(command.count));
+    if(!n)return err('INSUFFICIENT');
+    add(pick,-n);outcome={n,first:credit(id,n,'pick')}; break;
+  }
+  case 'grant-resolved': {
+    if(!owns(grantSources,command.source)||!sequence(command.signals)||
+      command.signals.some(x=>!mapData(x)||!member(c,x.id)||!isCount(x.count)||x.count===0)||
+      !isCount(command.pick??0))return err('INVALID_GRANT');
+    outcome={first:[]};
+    for(const x of command.signals) if(credit(x.id,x.count,grantSources[command.source]))outcome.first.push(x.id);
+    add(pick,command.pick??0);break;
+  }
+  case 'set-lead':
+    if(!m?.lead||!own)return err('UNOWNED');
+    if(f.away.includes(id))return err('AWAY');
+    next.deck.lead=id;next.deck.support=next.deck.support.filter(x=>x!==id);break;
+  case 'toggle-support': {
+    if(!m?.support||!own)return err('UNOWNED');
+    if(next.deck.lead===id)return err('ALREADY_LEADING');
+    const pos=next.deck.support.indexOf(id);
+    if(pos>=0){next.deck.support.splice(pos,1);break;}
+    if(!supportsOpen(f))return err('LOCKED');
+    if(f.away.includes(id))return err('AWAY');
+    if(next.deck.support.length>=supportSlotCount(c,state,f))return err('FULL');
+    next.deck.support.push(id);break;
+  }
+  case 'buy-slot': {
+    if(!supportsOpen(f))return err('LOCKED');
+    const slots=supportSlotCount(c,state,f);
+    if(slots>=r.slotCost.length)return err('FULL');
+    add(coin,-r.slotCost[slots]);outcome=next.ownedSlots=slots+1;break;
+  }
+  case 'set-ammo': {
+    if(!['campaign','endless'].includes(command.mode))return err('INVALID_MODE');
+    if(id!==null&&!ammoUnlocked(c,id,f,command.mode==='endless'))return err('LOCKED');
+    if(command.mode==='endless'&&!supportsOpen(f))return err('LOCKED');
+    next.gear[command.mode]=id;break;
+  }
+  case 'set-gun':
+    if(!supportsOpen(f)||!gunUnlocked(c,id,f))return err('LOCKED');
+    next.gear.gun=id;break;
+  default:return err('UNKNOWN_COMMAND');
+  }
+  if(!validateRoster(c,next))return err('INVALID_RESULT');
+  const money=wallet.plan(changes);
+  if(!money.ok)return err(money.error.code);
+  return freeze({ok:true,roster:next,wallet:money.state,changes,events:[...events,...money.events],outcome:structuredClone(outcome)});
 }

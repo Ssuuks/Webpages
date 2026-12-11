@@ -17,7 +17,7 @@ const [R,M,S,T,C]=await Promise.all(['roster','mates','store','town','core'].map
 const mat=k=>'mate:'+k, sig=k=>'currency:signal:'+k, am=k=>'roster-ammo:'+k, gun=k=>'roster-gun:'+k;
 const raw=id=>id?.slice(id.indexOf(':')+1), coin='currency:coins',parts='currency:parts',pick='currency:pick-signal';
 const good=r=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
-const doIt=(roster,f,command,w=wallet())=>reduceRoster(catalog,roster,f,command,port(w));
+const doIt=(roster,f,command,w=wallet())=>reduceRoster(catalog,roster,f,command,port(w),{revision:0});
 const oldFacts=d=>facts({maxLevel:d.maxL,endedCycles:S.endedCycles(d),perfectCycle:S.allStars(d),
   cycle2MaxLevel:d.cyc[2]?.maxL??0,stars:S.totalStars(d),day:d.town.day,radioDecor:S.placedN(d,'radio')});
 const owned=f=>good(doIt(createRoster(),f,{type:'join-progress'})).roster;
@@ -62,7 +62,7 @@ let callCases=0;
 for(const seed of [0,1,7,42,999,0x12345678,0xffffffff])for(const radio of [0,2])for(const pity of [0,8,9]) {
   const d=S.defaults();d.maxL=61;d.town.place={radio:Array(radio).fill({})};d.parts=29;d.call.pity=pity;
   const f=oldFacts(d),s=createRoster(),state=structuredClone(s);state.call.pity=pity;
-  const w=wallet({[parts]:29}),p=prepareSummon(catalog,port(w),{cmdId:'parity',count:10,seed});
+  const w=wallet({[parts]:29}),p=prepareSummon(catalog,state,f,port(w),{cmdId:'parity',count:10,seed,revision:0});
   let at=0;
   const old=M.callMany(d,10,()=>p.draws[at++]), a=good(doIt(state,f,p,w));
   assert.equal(at,p.draws.length);assert.equal(pityLimit(catalog,f),M.pityOf(d));
@@ -115,7 +115,7 @@ for(const k of R.MATE_IDS) {
   }
 }
 
-let projectionCases=0;
+let endlessInputs=0,campaignInputs=0;
 for(const leader of R.MATE_IDS)for(const level of [1,5,6,9])for(const star of [1,3,5]) {
   const d=S.defaults();d.maxL=61;d.cyc[2]={maxL:21,stars:{}};
   d.upg={start:3,fire:4,coin:5};d.fin={start:2,fire:3,coin:4};
@@ -142,11 +142,25 @@ for(const leader of R.MATE_IDS)for(const level of [1,5,6,9])for(const star of [1
     sdef:p.final.startDefenseLevel,fin:{def:p.final.def,fire:p.final.fire},
     res:Object.keys(p.resonance).length?Object.fromEntries(Object.entries(p.resonance).map(([k,v])=>[raw(k),v])):null};
   assert.deepEqual(neo,old);
-  const a=C.newEndless({...old,seed:101,unl:3,build:2}), b=C.newEndless({...neo,seed:101,unl:3,build:2});
-  assert.equal(C.stateHash(a),C.stateHash(b));
-  for(let i=0;i<60;i++){const x=C.botInput(a);C.step(a,x);C.step(b,x);}
-  assert.equal(C.stateHash(a),C.stateHash(b));
-  projectionCases++;
+  // This compares projection inputs against legacy inputs, not runtime B05
+  // consumption. The same-engine hash added no evidence beyond equality above.
+  endlessInputs++;
+  d.ammo.sel='rapid';s.gear.campaign=am('rapid');
+  for(const [L,cycle] of [[1,1],[C.UNLOCK.hero,1],[1,2]]){
+    const q=projectLoadout(catalog,s,f,{mode:'campaign',level:L,cycle});
+    const lv=S.heroLvOf(d,leader), stars=M.leadStar(d,leader);
+    const h=(cycle>1||L>=C.UNLOCK.hero)&&lv?{id:leader,lv,...(stars?{star:stars}:{})}:null;
+    const projected=q.hero?{id:raw(q.hero.id),lv:q.hero.level,...(q.hero.star?{star:q.hero.star}:{})}:null;
+    assert.deepEqual(projected,h);
+    assert.deepEqual(q.supports.map(x=>({id:raw(x.id),lv:x.level})),S.endedCycles(d)>=1?
+      d.deck.sup.filter(k=>M.canSup(d,k)).slice(0,Math.min(C.PET_TEAM_MAX,d.pets.slots)).map(id=>({id,lv:M.supLv(d,id)})):[]);
+    assert.equal(raw(q.ammo)??'',S.ammoOpenOf(d,'rapid')&&!R.AMMO.rapid.b2?'rapid':'');
+    assert.equal(q.coinPct,10*S.upgLv(d,'coin'));
+    assert.equal(q.start,C.START_N+2*S.upgLv(d,'start'));
+    assert.equal(q.fire,S.upgLv(d,'fire'));
+    assert.equal(q.final,null);assert.deepEqual(q.resonance,{});
+    campaignInputs++;
+  }
 }
 let slots=0;
 for(const advanced of [false,true])for(const segment of [6,7])for(const pouch of [false,true]){
@@ -163,4 +177,4 @@ for(const advanced of [false,true])for(const segment of [6,7])for(const pouch of
   const v=previewAmmoSwap(catalog,{...f,lead:null,special:[]},am('rapid'),am('shock'));
   assert.deepEqual({off:v.off.map(raw),on:v.on.map(raw)},o);assert.equal(C.stateHash(s),before);
 }
-console.log(JSON.stringify({oracle:ORACLE,capAndUnlock:capFixtures.length,summon:callCases,star:awakeCases,projectionWithBattleHash:projectionCases,ammoSlot:slots}));
+console.log(JSON.stringify({oracle:ORACLE,capAndUnlock:capFixtures.length,summon:callCases,star:awakeCases,endlessProjectionInputs:endlessInputs,campaignProjectionInputs:campaignInputs,ammoSlot:slots}));

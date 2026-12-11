@@ -5,13 +5,15 @@ import { upgCost } from '../../assets/store.js';
 import { createRoster, validateRoster, reduceRoster, prepareSummon, rosterFacts, summonTarget, summonOdds,
   pityLimit, packLeft, growthQuery, growthLimit, supportSlotCount, upgradePrice } from '../../assets/domain/roster.js';
 import { projectLoadout, ammoSlotDecision, previewAmmoSwap } from '../../assets/domain/loadout.js';
+import { createRepository } from '../../assets/persistence/repository.js';
+import { identity } from '../ar-p01/fixtures.mjs';
 import { rosterDefinitions } from '../../assets/catalog/roster-data.js';
 import { catalog,catalogWith,facts,late,wallet,port } from './fixtures.mjs';
 
 const coin='currency:coins', parts='currency:parts', pick='currency:pick-signal';
 const fox='mate:fox', m='mate:mungchi', b='mate:bori';
 const mk=(type,id,extra={})=>({type,id,...extra});
-const doIt=(s,f,c,w=wallet())=>reduceRoster(catalog,s,f,c,port(w));
+const doIt=(s,f,c,w=wallet(),revision=0)=>reduceRoster(catalog,s,f,c,port(w),{revision});
 const owned=(f=late)=>doIt(createRoster(),f,{type:'join-progress'}).roster;
 const value=(w,id)=>w.balances[id];
 const must=(r)=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
@@ -62,7 +64,7 @@ test('summon buckets, batch truncation, radio threshold, no reroll on failed-com
   const s=structuredClone(owned());s.call.pity=8;
   const f={...late,radioDecor:2},w=wallet({[parts]:25});
   assert.equal(pityLimit(catalog,f),9);
-  const p=prepareSummon(catalog,port(w),{cmdId:'call-1',count:10,seed:42});
+  const p=prepareSummon(catalog,s,f,port(w),{cmdId:'call-1',count:10,seed:42,revision:0});
   assert.equal(p.draws.length,2);
   const a=must(doIt(s,f,p,w)), retry=must(doIt(s,f,JSON.parse(JSON.stringify(p)),w));
   assert.deepEqual(retry,a);
@@ -74,10 +76,10 @@ test('summon buckets, batch truncation, radio threshold, no reroll on failed-com
 });
 test('pity near boundary without radio, duplicate signals, pick clamp and resolved rewards',()=>{
   const s=structuredClone(owned());s.call.pity=8;let w=wallet({[parts]:20});
-  let p=prepareSummon(catalog,port(w),{cmdId:'call-a',count:1,seed:7});
+  let p=prepareSummon(catalog,s,late,port(w),{cmdId:'call-a',count:1,seed:7,revision:0});
   const a=must(doIt(s,late,p,w));assert.equal(a.roster.call.pity,9);assert.equal(a.outcome.pick,0);
-  p=prepareSummon(catalog,port(a.wallet),{cmdId:'call-b',count:1,seed:7});
-  const z=must(doIt(a.roster,late,p,a.wallet));assert.equal(z.roster.call.pity,0);assert.equal(z.outcome.pick,5);
+  p=prepareSummon(catalog,a.roster,late,port(a.wallet),{cmdId:'call-b',count:1,seed:7,revision:1});
+  const z=must(doIt(a.roster,late,p,a.wallet,1));assert.equal(z.roster.call.pity,0);assert.equal(z.outcome.pick,5);
   assert.deepEqual(z.outcome.first,[]);
   assert.equal(value(z.wallet,catalog.require('mate',a.outcome.drawn[0]).data.signal),6);
   const x=must(doIt(z.roster,late,mk('give-pick',fox,{count:99}),z.wallet));
@@ -122,7 +124,7 @@ test('loadout projection with level stats, thresholds, arsenal, and endless-only
   assert.equal(doIt(s,f,mk('set-ammo','roster-ammo:shock',{mode:'campaign'})).code,'LOCKED');
   const e=projectLoadout(catalog,a.roster,f,{mode:'endless'});
   assert.deepEqual(e.deck,[m,fox]);assert.equal(e.hero.kitId,'lead-kit:mungchi');
-  assert.equal(e.hero.startingCharge,0.5);assert.equal(e.hero.cooldownMultiplier,0.85);
+  assert.equal(e.hero.startingChargeFloor,0.5);assert.equal(e.hero.cooldownMultiplier,0.85);
   assert.equal(e.supports[0].level,6);assert.equal(e.start,16);assert.equal(e.fire,5);
   assert.equal(e.ammo,'roster-ammo:shock');assert.equal(e.gun,'roster-gun:rifle');
   assert.deepEqual(e.resonance,{[m]:2});assert.equal(e.coinPct,20);assert.ok(Object.isFrozen(e.hero.stat));
@@ -175,4 +177,62 @@ test('M02 product modules have no Wallet/Battle/legacy/persistence imports and a
   const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
   for(const name of ['domain/roster','domain/loadout','catalog/roster-data','catalog/roster-legacy-data'])
     assert.ok(sw.includes('./assets/'+name+'.js'));
+});
+
+
+test('review: auto-lead does not bypass an away first choice; new acquisition retains exact legacy origin',()=>{
+  const f=facts({maxLevel:4,stars:30,away:[m]});
+  const origin={runId:'run-1',cycle:1,L:3};
+  const a=must(doIt(createRoster(),f,{type:'join-progress',autoLead:true,origin}));
+  assert.equal(a.roster.deck.lead,null);
+  assert.equal(a.roster.members[fox].level,1);
+  assert.deepEqual(a.events.find(e=>e.type==='MemberAcquired'&&e.id===m),{type:'MemberAcquired',id:m,source:'progress',...origin});
+  const captainInSupport=structuredClone(owned());
+  captainInSupport.deck.support=[m];
+  const l=must(doIt(captainInSupport,late,{type:'join-progress',autoLead:true}));
+  assert.deepEqual(l.roster.deck,{lead:m,support:[]});
+  for(const [source,legacy] of [['battle-settlement','boss'],['dispatch','signal']]){
+    const z=must(doIt(createRoster(),late,{type:'grant-resolved',source,signals:[{id:m,count:1}]}));
+    assert.equal(z.events.find(e=>e.type==='MemberAcquired').source,legacy);
+  }
+});
+
+test('review: radio-only commands use the shipped unlock; malformed input is rejected without masking port defects',()=>{
+  const f=facts({maxLevel:4}),s=owned(f),w=wallet({[pick]:5,'currency:signal:mungchi':9});
+  assert.equal(doIt(s,f,mk('raise-star',m),w).code,'LOCKED');
+  assert.equal(doIt(s,f,mk('give-pick',m),w).code,'LOCKED');
+  assert.equal(doIt(s,late,mk('give-pick',b),w).code,'UNOWNED');
+  assert.equal(doIt(s,late,mk('give-pick',m,{count:-1}),w).code,'INVALID_INPUT');
+  assert.equal(doIt(s,late,{type:'grant-resolved',source:'dispatch',signals:[{}]},w).code,'INVALID_GRANT');
+  assert.throws(()=>reduceRoster(catalog,s,late,mk('raise-star',m),{plan(){throw new TypeError('bug in adapter');}}),/bug in adapter/);
+});
+
+test('review: P01 CAS retry reuses draws; committed summon rejected after replenishment even when pity matches',async()=>{
+  let raw, fail=false;
+  const repo=createRepository({identity,writerId:'test-writer',newLineage:()=> 'm02-fixture',
+    adapter:{
+      read:async()=>structuredClone(raw),
+      compareAndSwap:async(old,next)=>{
+        if(fail){fail=false;throw new DOMException('failed','AbortError');}
+        if(old?.integrity!==raw?.integrity)return {applied:false,current:structuredClone(raw)};
+        raw=structuredClone(next);return {applied:true};
+      },
+    }});
+  const before=must(await repo.create({roster:owned(),wallet:wallet({[parts]:100})}));
+  const apply=(snap,cmd)=>doIt(snap.envelope.game.roster,late,cmd,snap.envelope.game.wallet,snap.token.revision);
+  const command=prepareSummon(catalog,before.envelope.game.roster,late,port(before.envelope.game.wallet),
+    {cmdId:'p01-checked',count:10,seed:42,revision:before.token.revision});
+  const quote=must(apply(before,command));
+  fail=true;
+  assert.equal((await repo.update(before.token,{roster:quote.roster,wallet:quote.wallet})).code,'aborted');
+  const again=must(await repo.read());
+  const retry=must(apply(again,JSON.parse(JSON.stringify(command))));
+  assert.deepEqual(retry,quote);
+  const spent=must(await repo.update(again.token,{roster:retry.roster,wallet:retry.wallet}));
+  assert.equal(spent.envelope.game.roster.call.pity,before.envelope.game.roster.call.pity);
+  assert.equal((await repo.update(again.token,{roster:retry.roster,wallet:retry.wallet})).code,'stale-writer');
+  const replenished=must(await repo.update(spent.token,{roster:retry.roster,wallet:before.envelope.game.wallet}));
+  assert.equal(apply(replenished,command).code,'STALE_DRAW_PLAN');
+  assert.equal(doIt(again.envelope.game.roster,{...late,radioDecor:2},command,again.envelope.game.wallet,again.token.revision).code,'STALE_DRAW_PLAN');
+  assert.equal((await repo.read()).envelope.game.wallet.balances[parts],100);
 });
