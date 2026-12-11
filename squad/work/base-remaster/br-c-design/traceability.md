@@ -17,7 +17,7 @@
 | EV08 | 전투 전후·스킬·성장 반응 | 03, 09 | ambient, HUD toast | V1 | V1-08 | — / EV08 반응 1회 | 설계완료·데이터대기 |
 | VN01 | 화자·초상·표정·복수 화자 | 09, 01 | scene player | V0 | V0-08 | catalog.test(speaker/portrait 참조) / VN01-a | 계약완료·설계완료 |
 | VN02 | 대사·터치·스킵·제한 선택지 | 03, 09 | scene session/player | V0→V1 | V0-08, V1-10 | catalog.test(choice 2~4, 중복) / VN02-a | 계약완료 |
-| VN03 | 배경·CG·대체 | 09 | scene player, assets | V0 | V0-08 | scene.test(cg fold) / VN03-a, V19 | 계약완료·데이터대기(납품 binding 0) |
+| VN03 | 배경·CG·대체 | 09 | scene player, assets | V0 | V0-08 | scene.test(cg fold) / VN03-a, V19 | 계약완료·데이터대기(프롤로그 CG는 승인 대체 portrait_text, #248) |
 | VN04 | 연출 명령·음향 | 09 | scene player, audio | V0→V1 | V0-08 | scene.test(cue 분리) / VN04 | 계약완료 |
 | VN05 | 재생 기록·CG 접근 제어 | 08, 09 | collection, codex | V1→V3 | V1-10, V3-04 | — / GR05-a, 누출 검사 | 설계완료 |
 | BT01 | 캠페인·순찰·무한 공통 전투 | 04, 05 | battle/* | V0→V3 | V0-05/06, V3-01 | determinism.test(RNG), boundaries.test / V07, BT05-a | 계약완료·설계완료 |
@@ -46,7 +46,7 @@
 | SV02 | 복구·결정론 | 02, 04, 10 | app loop, sessions | V0 | V0-06, V0-12 | determinism.test(골든), scene.test / V07~V13, SV02-a/b | 계약완료·설계완료 |
 | SV03 | 폐기 설정 제거·신규 분리 | 01, 02 | compiler, idb | V0 | V0-03, V0-04 | state.test(legacy·rulesId 필드 거부), boundaries.test(squad/ import 금지), catalog.test(draft 거부) / V16, Q06, Q07-a | 계약완료(버전 간 변환 없음 — UD-03·DD31) |
 | DT01 | MD SSOT→승인 실행 데이터 | 01 | compiler, catalog | V0→V3 | V0-03, V1-01, V2-04, V3-09, V3-05 | catalog.test 전체 / DT01-a~e, Q07 | 계약완료·설계완료 |
-| AS01 | 에셋 ID·승인·대체 | 01, 09 | assets registry, release check | V0→V3 | V0-03, V0-08, V3-06 | catalog.test(슬롯 registry·alias·rect/clip) / AS01-a/b, V18/V19 | 계약완료(납품 계약 v1 승인 UD-05)·데이터대기(demand 108 — V0 23, binding 0) |
+| AS01 | 에셋 ID·승인·대체 | 01, 09 | assets registry, release check | V0→V3 | V0-03, V0-08, V3-06 | catalog.test(슬롯 registry·alias·rect/clip) / AS01-a/b, V18/V19 | 계약완료(납품 계약 v1 승인 UD-05)·데이터대기(demand 108 — V0 23: binding 승인 17·HOLD 6) |
 | HL01 | 미확정 수치 | 01 | profile dev/release | 전 단계 | — | catalog.test(release provisional 거부) | HOLD(데이터 승인 경계만 구현) |
 | HL02 | DLC | — | — | — | — | 범위 밖 확인 | HOLD(확장 경계: §2) |
 

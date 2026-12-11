@@ -53,7 +53,7 @@ V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;
 | 카드 | 구현 선행 | 인수 선행 |
 |---|---|---|
 | V0-01 | — | — |
-| V0-03 | V0-01(빌드 스크립트) | 프롤로그·join_mungchi runtime 블록(서사), V0 demand 23의 납품 binding(아트), V0 수치(provisional 허용 — UD-01) |
+| V0-03 | V0-01(빌드 스크립트) | 프롤로그·join_mungchi runtime 블록(서사), V0 필수 HOLD 슬롯 5의 binding(아트 — 나머지 18은 #248로 승인), V0 수치(provisional 허용 — UD-01) |
 | V0-04 | V0-01 | 실제 IDB 브라우저 실행(Playwright) |
 | V0-05 | — | 레거시 증거 표(준비) — 없으면 DIP-04 상수표·합성 사례 |
 | V0-06 | V0-05 | — |
@@ -170,7 +170,7 @@ V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;
 - 목적: Canvas 렌더러(투영 보간), HUD, 입력 어댑터, 일시정지/포기, 전투 cue → 사운드.
 - 읽기: DIP-09 §1~2, §5~6, `battle.ts`(Projection/Cue), `ports.ts`(InputPort/AudioPort/FrameClockPort); 레거시 render.js/atlas.js/audio.js는 준비 모델이 지정한 줄만.
 - 생성: `render/battle/*`, `render/atlas/*`(V0에 필요한 것만), `ui/battle-hud/*`, `platform/input.ts`, `platform/audio.ts`, `app/loop.ts`(00 §5.4 — 엔진과 공동, 루프 규칙 변경 금지).
-- 에셋: V0 전투/HUD 슬롯은 demand 등록(#247, 21행)·binding 0 → 렌더는 `AssetPort.resolve`(`platform/assets.ts`, DIP-09 §4 표)의 builtin `neutral`(벡터 도형·숫자 라벨)로 완결하고, 슬롯이 공급되면 코드 변경 없이 image로 바뀐다. 크기·충돌은 투영 값만.
+- 에셋: V0 전투/HUD 슬롯은 #248 기준 게이트·탄·vfx·HUD가 승인 대체 neutral, 분대·졸개·뭉치·보스 스프라이트는 HOLD → 렌더는 `AssetPort.resolve`(`platform/assets.ts`, DIP-09 §4 표)의 builtin `neutral`(벡터 도형·숫자 라벨)로 완결하고, 슬롯이 공급되면 코드 변경 없이 image로 바뀐다. 크기·충돌은 투영 값만.
 - 합격: 390×844 Playwright에서 이동/사격/게이트 표시, V09/V10 Node 검사, 렌더가 snapshot hash 불변.
 - 재량: 시각 표현 전부. 반환: 투영에 없는 정보가 필요할 때(계약 변경 요청).
 
@@ -373,7 +373,7 @@ PR: 제목 `[엔진] BR-C <ID>`, 본문 4절(변경 사항/검증(head SHA·명�
 | 일 | 담당 | 산출 | 풀리는 것 |
 |---|---|---|---|
 | ~~설계 승인·UD-01~08 결정~~ ✔ 2026-12-11(decisions §2) → **구현 착수 승인 범위 지정**(BR-C-DELIVERY-PLAN §0.1) | 사용자 | 착수 승인 기록 | §7.2(b) 전부 |
-| V0 납품 binding: V0 demand 23(프롤로그 CG·뭉치 초상·전투/HUD 21 — #247로 등록 완료)의 binding(채택 또는 APPROVED_FALLBACK), 해석 3건(DIP-09 §4, UD-05로 승인)을 납품 데이터에 반영 | 아트 총괄 | `ART-DELIVERY.json` PR | V0 release, V18/V19 |
+| V0 납품 binding: #248로 23 중 승인 17(asset 5·fallback 12). 남은 HOLD 6(표지판·분대·졸개·뭉치 전투체·보스 normal 필수 5, 보스 rage 선택)의 채택 또는 APPROVED_FALLBACK, 해석 3건(DIP-09 §4, UD-05로 승인) 반영 | 아트 총괄 | `ART-DELIVERY.json` PR | V0 release, V18/V19 |
 | 프롤로그·join_mungchi runtime 블록과 승인 기록(DIP-01 §2 꼴) | 서사 총괄(단일 진입점 경유) | 소유 원본 PR | V01/V18, V0-08 실데이터 |
 | 해금 설명 장면(`feature-unlocked` 트리거) runtime 블록 — #246 P01~04 해금 대사가 첫 입력 | 서사 총괄 | 소유 원본 PR | V1-03·V2-04·V3-09 실데이터 |
 | 레거시 증거 표(L1/L2 stage·encounter·enemy·boss, mungchi 키트, starsFor/coinsFor/dps 줄) | 준비 세션(읽기 전용) | 텍스트 표(이슈 또는 PR 댓글) | V0-03 데이터, V0-05 테스트 |
@@ -464,7 +464,7 @@ V1~V3도 같은 규칙: `domain/*`·`battle/common/*`·`battle/<mode>/segment|of
 - **검토 세션**: “§6.4 프롬프트로 PR #<n>(카드 <ID>)의 exact head를 검토하라. 계약 위반·결정론·정산 순서·변환 코드 유입(UD-03 위반)을 우선하고 결과는 PR 댓글로만 남겨라.”
 - **테스트 세션**: “§6.5 프롬프트로 열린 BR-C 구현 PR들의 head를 판정하라. 실행 못 한 필수 항목은 HOLD로 적는다.”
 - **준비 세션(읽기 전용)**: “§6.3 프롬프트로 V0-03·V0-05에 필요한 레거시 증거 표(DIP-04 §2·§4.1의 상수와 사례)를 만들어 이슈 `[엔진 요청] BR-C V0 레거시 증거`에 올려라. 코드·문서는 바꾸지 않는다.”
-- **아트 총괄**: “최신 main의 ART-PIPELINE·ART-HANDOFF-CONTRACT와 br-c-design work-packages §8.2를 읽고, 그 표의 V0 행(등록된 demand 23의 binding)부터 ART-DELIVERY.json PR로 공급하라. 해석 3건과 선택 필드 `render.hitArea`는 UD-05로 승인된 설계대로 반영한다. 개발 모델에는 manifest 행과 도구 검증 결과만 넘긴다.”
+- **아트 총괄**: “최신 main의 ART-PIPELINE·ART-HANDOFF-CONTRACT와 br-c-design work-packages §8.2를 읽고, 그 표의 V0 행(남은 HOLD 6의 binding)부터 ART-DELIVERY.json PR로 공급하라. 해석 3건과 선택 필드 `render.hitArea`는 UD-05로 승인된 설계대로 반영한다. 개발 모델에는 manifest 행과 도구 검증 결과만 넘긴다.”
 - **서사 총괄**: “AGENTS.md 0절대로 BR4-NARRATIVE-INDEX에서 시작해 br-c-design work-packages §8.1의 V0 행(프롤로그·join_mungchi runtime 블록)부터, 이어서 `feature-unlocked` 해금 장면 블록(#246 대사 기반)을 소유 원본 PR로 공급하라. 대사·설정은 바꾸지 않고 신규 사실을 확정하지 않는다.”
 
 ### 7.7 기록 규칙
@@ -490,7 +490,7 @@ V1~V3도 같은 규칙: `domain/*`·`battle/common/*`·`battle/<mode>/segment|of
 
 | 단계 | 공급 | 형식 | 풀리는 인수 |
 |---|---|---|---|
-| V0 | V0 demand 23의 binding(채택 또는 APPROVED_FALLBACK): `scene.c1-p01.start.cg.main`·`portrait.mungchi.default.neutral` + 전투/HUD 21(분대·졸개·보스 normal/rage·뭉치·게이트 3종·탄·vfx·배경·지형·HUD·결과·조작 — #247 등록 완료), 선택 `render.hitArea`(충돌 정렬 확인용) | ART-DELIVERY.json | V18, V19, V0 release |
+| V0 | #248로 V0 23 중 17 승인(뭉치 초상·배경 4 asset, 프롤로그 CG portrait_text·게이트·탄·vfx·HUD neutral). 남은 HOLD 6의 binding: `prop.c1-p01.sign`·`battle.ally.soldier.default`·`battle.foe.grunt.default`·`battle.hero.mungchi.default`·`battle.boss.basic.normal`(필수), `battle.boss.basic.rage`(선택). 선택 `render.hitArea`(충돌 정렬 확인용) | ART-DELIVERY.json | V18, V19, V0 release |
 | V1 | P01 배경·초상(모루·보리)·마을 건물/NPC·서비스 아이콘·fire-gate/crate/cage/medic 스프라이트 | 〃 | A101~A112, V1 release |
 | V2 | P02·P03 배경, shield·ice·bomber·cart·door·fork·drum·saw·방어 시설8·병과5 스프라이트, 경보·방어 HUD | 〃 | A201~A212 |
 | V3 | C1-P04~P06·C2 월드 배경, spitter·poison·splitter·burner·leaper·cannon·thief·healer·digger, pool·rock·fire·shutter·lucky·pad·mine·wind·lanes·fog, CG·도감 공개분(visibilityRef), 무한 카드·유물 아이콘 | 〃 | A301~A310 |
