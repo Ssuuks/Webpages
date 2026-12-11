@@ -16,7 +16,7 @@
 | AR-I-T01 | 동등성 기준선·oracle·247 ID 증거판·slot/가변 상태/난수 인벤토리·경계 replay 및 shell proof (제품 변경 없음) | 테스트/엔진 | AR 설계 인수·사용자 착수 승인; 설계 수정과 병행 | 진행 (#280, Node 검증 대기) | [#280](https://github.com/Ssuuks/Webpages/pull/280), AR 상세 §AR-04 |
 | AR-I-K01 | Kernel 공통 실행 기반 추출·고정 oracle 차등 검증 | 엔진 | T01 #280 머지, 경로 #281 확정 | 완료 (#282 머지, 요구사항 역추적 확인; B01/A01 등 이관 유지) | [K01 인수·검증](work/base-remaster/br-c-functional-analysis/AR-K01-HANDOFF.md) |
 | AR-I-C01 | Catalog 공통 등록·조회·스키마·조건·참조 검증 및 대표 데이터 표본 | 엔진 | K01 #282 머지 | 기반 머지 (#284), 요구사항 역추적 P1 조건 비교 타입 보완 PR 검증·머지 대기 | [C01 인수](work/base-remaster/br-c-functional-analysis/AR-C01-HANDOFF.md) · [K01/C01 요구 추적](work/base-remaster/br-c-functional-analysis/AR-FOUNDATION-REQUIREMENTS.md) |
-| AR-I-B01 | 전투 기반 추출·BattleStep·modifier slot·legacy shell | 엔진 | K01/C01 머지 | 구현 일부 반영, V8 표본 동등; Node 및 15 ID/후속 slot 계약 HOLD | [B01 인수·검증](work/base-remaster/br-c-functional-analysis/AR-B01-HANDOFF.md) |
+| AR-I-B01 | 전투 기반 추출·BattleStep·modifier slot·legacy shell | 엔진 | K01/C01 머지 | 독립 리뷰 조건부 PASS (#287, P0/P1 0, Node 811,482틱 동등); 머지 승인·버전 동기화 대기, 후속 통합 게이트 별도 | [B01 인수·검증](work/base-remaster/br-c-functional-analysis/AR-B01-HANDOFF.md) |
 | AR-I | 모듈별 기능 보존 리팩토링·B01 slot 계약 및 순차 shell 검증 | 엔진/UX | #279 머지, T01 기준선 승인, 사용자 구현 착수 승인 | 보류 | AR 상세 작업 분할 |
 | AR-EQ | 247 기능 동등성·독립 검증 및 통합 | 테스트/총괄 | AR-I | 보류 | AR 상세 검증 게이트 |
 | ST-03R | 동등성 검증 후 TO-BE 80개 재매핑 및 잉여 기능 활용 검토 | 설계 총괄 | AR-EQ | 보류 | #278 예비 매핑 보존 |
