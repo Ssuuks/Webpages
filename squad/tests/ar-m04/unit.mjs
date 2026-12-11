@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { compileCatalog } from '../../assets/catalog/compile.js';
 import { walletSchemas, walletDefinitions, WALLET_IDS as I, signalId, blueprintId, kitId, shopItemId } from '../../assets/catalog/wallet-data.js';
 import { createWallet, validateWallet, walletBalance, blueprintCount, planWalletChange, reduceWallet, canPay } from '../../assets/domain/wallet.js';
@@ -66,6 +70,10 @@ test('invalid amounts, missing IDs, invalid state and overflow do not coerce',()
   assert.equal(run({balances:{...z.balances,[I.coins]:-1}},delta(I.coins,1)).error.code,'INVALID_AMOUNT');
   assert.equal(reduceWallet(c,z,{type:'unknown'}).error.code,'INVALID_COMMAND');
   assert.equal(run(z,delta(I.coins,0)).changes.length,0);
+  const trap=()=>{throw Error('accessor must not execute');};
+  assert.equal(run({get balances(){return trap();}},delta(I.coins,1)).error.code,'INVALID_STATE');
+  assert.equal(reduceWallet(c,z,{get type(){return trap();},changes:[]}).error.code,'INVALID_COMMAND');
+  assert.equal(reduceWallet(c,z,{type:'wallet.change',get changes(){return trap();}}).error.code,'INVALID_COMMAND');
 });
 test('blueprints are unique knowledge not consumables; stock and signals remain separate',()=>{
   const bp=blueprintId('sandbag'), kit=kitId('sandbag'), sig=signalId('fox');
@@ -106,3 +114,26 @@ test('dependency direction and SW registration',()=>{
     assert.ok(sw.includes('./assets/'+name));
   }
 });
+
+// Package-required native parity and narrowly selected existing regressions.
+// No extra workflow; avoid rerunning the detached checkout on unrelated PRs.
+if (process.env.GITHUB_ACTIONS==='true' && process.env.GITHUB_EVENT_NAME==='pull_request' && process.env.GITHUB_BASE_REF) {
+  const root=fileURLToPath(new URL('../../../',import.meta.url));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
+  const changed=git('diff','--name-only','origin/'+process.env.GITHUB_BASE_REF+'...HEAD','--','squad/assets/domain/wallet.js','squad/assets/catalog/wallet-data.js','squad/tests/ar-m04');
+  if(changed) test('M04 fixed oracle and affected legacy regressions',()=>{
+    const temp=mkdtempSync(join(tmpdir(),'ar-m04-')), work=join(temp,'oracle');
+    let added=false;
+    try {
+      git('worktree','add','--detach',work,'c8e037a9b3da520f09ee154a573154ffab7cd5df');added=true;
+      console.log(execFileSync(process.execPath,['--experimental-default-type=module','squad/tests/ar-m04/parity.mjs',work],{cwd:root,encoding:'utf8'}).trim());
+      const out=execFileSync(process.execPath,['--experimental-default-type=module','--test','--test-name-pattern=저장: 저장소가 없어도|강화 값','squad/tests/run.mjs','squad/tests/endgame.mjs'],{cwd:root,encoding:'utf8'});
+      const passed=out.split('\n').filter(x=>/^ok \d+ - /.test(x)&&!/SKIP/.test(x));
+      assert.ok(passed.some(x=>x.includes('저장: 저장소가 없어도')),out);
+      assert.ok(passed.some(x=>x.includes('강화 값')),out);
+      console.log('M04 existing regression:',passed.join('; '));
+    } finally {
+      try {if(added) git('worktree','remove','--force',work);} finally {rmSync(temp,{recursive:true,force:true});}
+    }
+  });
+}
