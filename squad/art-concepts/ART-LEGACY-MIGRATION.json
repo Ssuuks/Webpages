@@ -9272,7 +9272,8 @@
         "bytes": 135391,
         "gitBlobSha": "c5bf71ca5f5b69fe68dcf88ce8c6ffc2b18ece22",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "f10b86e98ff8164f18369ff25a2aaafe6f9da7bd60d0e2d1e51650602eb200cc"
       },
       "sourceRefs": [
         {
@@ -9301,9 +9302,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A43.boss.city.normal.11f.v01.png.a8b53a816f9c",
@@ -9313,7 +9314,8 @@
         "bytes": 135499,
         "gitBlobSha": "a8b53a816f9ce58b740e438ef25339f0c53b4306",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "0ac26ba10649abbb9d844eb8ef09bc66af75c1c465f5367946e9aea730333650"
       },
       "sourceRefs": [
         {
@@ -9342,9 +9344,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A43.boss.city.rage.11f.v01.png.39e45d30083e",
@@ -9354,7 +9356,8 @@
         "bytes": 135499,
         "gitBlobSha": "39e45d30083e7bd342bc874dd0d0385a7d77475e",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "f1e798c82bfa9fc2513ae3ebf91da8b349e2210485aef433c64474f9c9549f5f"
       },
       "sourceRefs": [
         {
@@ -9383,9 +9386,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A44.boss.forest.normal.11f.v01.png.71ec9fbfd4a1",
@@ -9395,7 +9398,8 @@
         "bytes": 135463,
         "gitBlobSha": "71ec9fbfd4a153ca52b53d63f035ef04e45fe636",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "4aeb0442f2ad7de80f98a8890bc320fb6edf96c23de231a21722237f66a1428d"
       },
       "sourceRefs": [
         {
@@ -9424,9 +9428,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A44.boss.forest.rage.11f.v01.png.527cfa73f001",
@@ -9436,7 +9440,8 @@
         "bytes": 135463,
         "gitBlobSha": "527cfa73f001e1b8483151d242a69f218b6a746c",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "6f030ecca6c55e60866922c9ecd04246c321075fb00c8208d276c0b8798e37fd"
       },
       "sourceRefs": [
         {
@@ -9465,9 +9470,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A45.boss.lava.normal.11f.v01.png.850e958c9ce3",
@@ -9477,7 +9482,8 @@
         "bytes": 135364,
         "gitBlobSha": "850e958c9ce3a7c2b2f6c73a2ebda474c2a7b6df",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "29b2c77413adc5980ef9bbe22310a22d8d6bb02b169179cdb151fa45ca44bb73"
       },
       "sourceRefs": [
         {
@@ -9506,9 +9512,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A45.boss.lava.rage.11f.v01.png.fb72ca09d949",
@@ -9518,7 +9524,8 @@
         "bytes": 135364,
         "gitBlobSha": "fb72ca09d9498c5f1cda7d0daa6ea3f16c13fae6",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "00760504b73e22e90a5f7fd99f0f347c9b9be29c8fd6f88e030b85f1d714af80"
       },
       "sourceRefs": [
         {
@@ -9547,9 +9554,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A46.boss.park.normal.11f.v01.png.200b62d4e22d",
@@ -9559,7 +9566,8 @@
         "bytes": 135436,
         "gitBlobSha": "200b62d4e22d48ec4ba73578baa1f87349d7fb28",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "17eba23cee35036b70a089589aeb20a1f79e03c15065557947fc88e1bcfb3596"
       },
       "sourceRefs": [
         {
@@ -9588,9 +9596,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A46.boss.park.rage.11f.v01.png.32201d43b962",
@@ -9600,7 +9608,8 @@
         "bytes": 135436,
         "gitBlobSha": "32201d43b9622025a38c6e3d91e5c98647e7f765",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "182cc7258ce71e403f8461f34b37aa383c772cf0c45408f07c4bea8fa6151783"
       },
       "sourceRefs": [
         {
@@ -9629,9 +9638,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A47.boulder.2x.v01.png.9d27b3e47bce",
@@ -9641,7 +9650,8 @@
         "bytes": 5378,
         "gitBlobSha": "9d27b3e47bcee021b0a04214476a9dd75ef08217",
         "width": 44,
-        "height": 30
+        "height": 30,
+        "sha256": "f1a361237f11a54479a93272788df0b73561c850f26cc75722cb34d5c981eb5c"
       },
       "sourceRefs": [
         {
@@ -9670,9 +9680,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A47.drum.2x.v01.png.96e165834531",
@@ -9682,7 +9692,8 @@
         "bytes": 6338,
         "gitBlobSha": "96e1658345310fe2c1e76927d4487bf9846aacd0",
         "width": 52,
-        "height": 30
+        "height": 30,
+        "sha256": "778988f268f4fbd4c623d399385ffcdb85cb8c78e23fb7043eba18640649b099"
       },
       "sourceRefs": [
         {
@@ -9711,9 +9722,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A47.drumRoll.2x.v01.png.ecb61d843017",
@@ -9723,7 +9734,8 @@
         "bytes": 7574,
         "gitBlobSha": "ecb61d8430176759de8071c012583fd11e23a3e8",
         "width": 104,
-        "height": 18
+        "height": 18,
+        "sha256": "94caf0adbe2c40f2834c5fe7581f55dbaef88c7bd04b84fd58425b82b2c96353"
       },
       "sourceRefs": [
         {
@@ -9752,9 +9764,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A47.landmine.2x.v01.png.225b6824b2f4",
@@ -9764,7 +9776,8 @@
         "bytes": 1838,
         "gitBlobSha": "225b6824b2f45e78c9d0f5d0d132bb03d21a635c",
         "width": 44,
-        "height": 10
+        "height": 10,
+        "sha256": "2eb62087faec984d0c1a261d80bd9d685bb28b90239804b525e7d98f542ba0bb"
       },
       "sourceRefs": [
         {
@@ -9793,9 +9806,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A47.riotShield.2x.v01.png.165ec89a4190",
@@ -9805,7 +9818,8 @@
         "bytes": 752,
         "gitBlobSha": "165ec89a4190694ce5cc22b95356f77e0ee01415",
         "width": 14,
-        "height": 12
+        "height": 12,
+        "sha256": "7e3cb8a363dceecf222fb1a3e4b1a60afb32c358c07b4ca53061805d0ab49e00"
       },
       "sourceRefs": [
         {
@@ -9834,9 +9848,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A47.saw.2x.v01.png.bc2f3f2003cc",
@@ -9846,7 +9860,8 @@
         "bytes": 18598,
         "gitBlobSha": "bc2f3f2003cc74f9afb4bb02f69befecc5a9cd0e",
         "width": 136,
-        "height": 34
+        "height": 34,
+        "sha256": "26b80761f57d06ffc33a41cbb2a9384ab35795caf3afeb151958d275c5bcef4c"
       },
       "sourceRefs": [
         {
@@ -9875,9 +9890,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A48.boomfx.2x.v01.png.3c2eb677b364",
@@ -9887,7 +9902,8 @@
         "bytes": 12908,
         "gitBlobSha": "3c2eb677b3646e43bb58f80d648858f15af4bf5a",
         "width": 80,
-        "height": 40
+        "height": 40,
+        "sha256": "fa19acf4c2317d46bec86d443a5a2ad209eba48dc078bc5721d33f7905746f0d"
       },
       "sourceRefs": [
         {
@@ -9916,9 +9932,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A48.bottle.2x.v01.png.1b9720b01a73",
@@ -9928,7 +9944,8 @@
         "bytes": 1232,
         "gitBlobSha": "1b9720b01a73fd8cafbec118b792d3d547fdc1d8",
         "width": 24,
-        "height": 12
+        "height": 12,
+        "sha256": "44c2324e1dbe1c1b84fbb18666d09a583897f1c2ab164a73a72d5dfa2c27545c"
       },
       "sourceRefs": [
         {
@@ -9957,9 +9974,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A48.puff.2x.v01.png.cb8f72dcedf9",
@@ -9969,7 +9986,8 @@
         "bytes": 25708,
         "gitBlobSha": "cb8f72dcedf9455c3f9d39015731af358d1d3d9f",
         "width": 160,
-        "height": 40
+        "height": 40,
+        "sha256": "d414f149a317939beee3a2cec0cc8b938bd6b40acaa9979f75981137eff5abdf"
       },
       "sourceRefs": [
         {
@@ -9998,9 +10016,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A48.rocketShot.2x.v01.png.292b388c1b4c",
@@ -41138,7 +41156,7 @@
   ],
   "summary": {
     "files": 446,
-    "recordedSha256": 413,
+    "recordedSha256": 431,
     "recordedDimensions": 274,
     "characterImages": 93,
     "sourceChangedBondScenes": 55,
@@ -41156,7 +41174,7 @@
     "metadataMismatches": 0,
     "approvedAssets": 0,
     "approvedBindings": 0,
-    "byteVerified": 136,
+    "byteVerified": 154,
     "bondCueTextMatches": 55,
     "bondGuardMatches": 48,
     "sceneMappingConflicts": 4
@@ -41841,6 +41859,96 @@
       "path": "squad/art-concepts/remaster/batches/A42/boss_snow-normal-11f-v01.png",
       "w": 432,
       "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A42/boss_snow-rage-11f-v01.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A43/boss_city-normal-11f-v01.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A43/boss_city-rage-11f-v01.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A44/boss_forest-normal-11f-v01.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A44/boss_forest-rage-11f-v01.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A45/boss_lava-normal-11f-v01.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A45/boss_lava-rage-11f-v01.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A46/boss_park-normal-11f-v01.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A46/boss_park-rage-11f-v01.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A47/boulder-2x-v01.png",
+      "w": 44,
+      "h": 30
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A47/drum-2x-v01.png",
+      "w": 52,
+      "h": 30
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A47/drumRoll-2x-v01.png",
+      "w": 104,
+      "h": 18
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A47/landmine-2x-v01.png",
+      "w": 44,
+      "h": 10
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A47/riotShield-2x-v01.png",
+      "w": 14,
+      "h": 12
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A47/saw-2x-v01.png",
+      "w": 136,
+      "h": 34
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A48/boomfx-2x-v01.png",
+      "w": 80,
+      "h": 40
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A48/bottle-2x-v01.png",
+      "w": 24,
+      "h": 12
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A48/puff-2x-v01.png",
+      "w": 160,
+      "h": 40
     }
   ],
   "sceneMappingConflicts": [
