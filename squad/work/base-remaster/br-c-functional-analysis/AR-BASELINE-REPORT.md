@@ -126,7 +126,7 @@ core 5696–5745 banks coins and emits segClear once per b.dead state; main 3430
 우선 영역 대응: SIM11 캠페인·결정론(endgame 1번, run 결정성, ar-t01), 전투·게이트·공격·충돌(run, learn, endgame), 영웅·특수병·보스(heroines, kits, bosses, run 특수병), 무한 생성·시드·복구(endgame 무한, lab, run 이어하기), D8 방어전 36셀·기존 방어전(raidfront, guard, guard2, defense, town-flow 10-U6), 시설·성장·경제(drfacilities, drgrowth, economy, deco, mates), 저장·정산·중복 보상(recovery, drfacilities claim, dr-mobile race, town-flow BR5/6).
 
 ### 기존 제품의 알려진 실패(신규 도구 결함 아님)
-기존 시험 FAIL 0. 신규 경계 시험이 찾은 제품 위험 1건: 무한 보스 즉시 보상(부품·신호)은 영구 저장 후 run checkpoint 전에 하드 중단되면 재접속 시 다시 지급된다(reward.mjs crash 사례). 정상 종료(pagehide)는 방지된다. T01에서 수정하지 않음 → G02/M04/P01/A01; #279 9157596("settle endless boss rewards at run end per user decision")의 결정과 연결해 처리. 기존 `# TODO`(README 알려진 차이) 25건은 실패로 집계하지 않으며 수정하지 않았다: run 23(난이도 구간 승률·오판·내려찍기 적중·겉보기 최선·L1~4 서서 쏘기 exploit), endgame 2(3회차 sloppy0.1 super 29% vs 46%, think +2.3구간 < 목표). G01/B03/B04 담당이 리팩토링 후 동일 TODO 값 재현을 차등 기준으로 쓴다.
+기존 시험 FAIL 0. 신규 경계 시험(reward.mjs)이 기록한 legacy 동작: 무한 보스 즉시 보상(부품·신호)은 영구 저장 후 run checkpoint 전에 하드 중단되면 재접속 시 다시 지급된다(정상 종료는 pagehide가 방지). 사용자 승인 예외(2026-12-11, #279 AR-03, 프로토콜 a9b628f): 신규 목표는 판 종료 시 1회 정산이며 이 중복은 drift로 계산하지 않고 재현 금지. T01에서 제품 수정 없음 → G02/M04/P01/A01. 기존 `# TODO`(README 알려진 차이) 25건은 실패로 집계하지 않으며 수정하지 않았다: run 23(난이도 구간 승률·오판·내려찍기 적중·겉보기 최선·L1~4 서서 쏘기 exploit), endgame 2(3회차 sloppy0.1 super 29% vs 46%, think +2.3구간 < 목표). G01/B03/B04 담당이 리팩토링 후 동일 TODO 값 재현을 차등 기준으로 쓴다.
 
 ### 장시간·통계 시험
 endgame 전체 891s, run 427s, dr-mobile/town-flow 각 약 277s — 모두 실행. **D8 36셀은 `raidfront` #11이 런타임 36행 = `tools/raidfront-verified-36.json` 및 legacy/repair 분리를 assert**하며 400 seed 통계 재탐색(tools 러너)은 재실행하지 않았다 → G03 이관(DEFERRED, 기존 보정값 불변). 60레벨 전수 SIM 표본은 endgame/run의 기존 표본(L1~306 기준 봇 등)으로 PASS.
@@ -138,7 +138,7 @@ endgame 전체 891s, run 427s, dr-mobile/town-flow 각 약 277s — 모두 실�
 ### D. 검증 도구 검토
 - capture.mjs: 기준 SHA/clean/source blob 검증, baseline(JSON)과 실행 인터페이스 분리, actual 선출력 후 strict 비교·자동 갱신 없음, 결정론 해시·입력 테이프 재현, 불일치 검출 모두 정상 → 수정 없음. baseline.json `provenance`(V8) 문자열은 이력 메타데이터로 유지(기대값 불변).
 - seam.mjs(v1.1): 로컬 Node 실행 PASS(tick 452, 실제 rowsUpdate→applyOp 경계, +1 변이 발산, 테이프·checkpoint 재현) → 수정 없음.
-- **reward.mjs(v1.1) 결함 수정**: CI run 48801407238 job `reward-boundary`와 로컬 모두 `existing torn-checkpoint duplicate behavior 0 !== 10`으로 결정적 실패. 원인: `page.reload()`는 정상 종료라 제품 `pagehide` 핸들러(main.js:256 `saveRunNow`)가 복원된 `setItem`으로 checkpoint를 다시 저장 → 재접속 상태가 이미 보스 처치 후(bosses 1, dead) → 재지급 0. 즉 시험이 하드 중단을 모사하지 못했다(제품 결함 아님, 제품 무중복 증명도 아님). 수정: (1) 정상 재접속 사례는 재지급 0·resumed bosses 1을 기대값으로 기록, (2) checkpoint 쓰기 실패를 페이지 종료까지 유지하는 하드 중단 사례를 추가해 재지급(+부품 10, 신호 +1) 재현을 assert. 제품/기대 기준선 불변, 로컬 2회 PASS.
+- **reward.mjs(v1.1) 결함 → 4ad5d44에서 수정됨(독립 확인)**: 7c5883b/6ba05c0 버전은 CI run 48801407238 job `reward-boundary`와 로컬 모두 `existing torn-checkpoint duplicate behavior 0 !== 10`으로 결정적 실패. 독립 원인 분석: `page.reload()`는 정상 종료라 제품 `pagehide` 핸들러(main.js:256 `saveRunNow`)가 복원된 `setItem`으로 checkpoint를 다시 저장 → 재접속 상태가 이미 보스 처치 후(bosses 1, dead) → 재지급 0. 즉 시험이 하드 중단을 모사하지 못한 도구 결함(제품 결함 아님). 동시 작업 커밋 4ad5d44가 같은 원인으로 주입 실패를 pagehide까지 유지하도록 수정했고 CI `reward-boundary` success; 이 브랜치는 그 버전을 채택(별도 수정 중복 없음). 로컬 관찰: 정상 재접속은 재지급 0, 하드 중단은 부품 +10·신호 +1 재지급.
 - CI: oracle workflow는 `squad/tests/ar-t01/**` 변경 PR에서만 실행(legacy 고정, 의도대로).
 
 ### 후속 패키지 이관

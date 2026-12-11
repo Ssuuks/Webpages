@@ -74,7 +74,7 @@ try{
    const before=A.live(),orig=Storage.prototype.setItem,rand=Math.random;
    Storage.prototype.setItem=function(k,v){if(k==='squad.run.v1')throw Error('test checkpoint failure');return orig.call(this,k,v);};
    Math.random=()=>0;
-   try{C.step(st,C.botInput(st));A.receive(st.ev.filter(e=>e.t==='segClear'));}finally{Storage.prototype.setItem=orig;Math.random=rand;}
+   try{C.step(st,C.botInput(st));A.receive(st.ev.filter(e=>e.t==='segClear'));}finally{Math.random=rand;} // keep checkpoint writes blocked until navigation; pagehide otherwise repairs stale checkpoint
    return {before,after:A.live(),checkpoint:JSON.parse(localStorage.getItem('squad.run.v1')).state.endless.bosses};
  },first);
  assert.equal(gap.after.parts-gap.before.parts,first.egg);assert.equal(gap.checkpoint,0);
@@ -82,39 +82,14 @@ try{
  const duplicate=await page.evaluate(async()=>{
    const C=await import('/squad/assets/core.js'),S=await import('/squad/assets/store.js');
    const A=window.__arReward,r=A.pending(),st=C.restore(r.state);A.setup(st,S.load(),r.id);
-   const resumedBosses=st.endless.bosses,before=A.live(),rand=Math.random;Math.random=()=>0;try{C.step(st,C.botInput(st));A.receive(st.ev.filter(e=>e.t==='segClear'));}finally{Math.random=rand;}
-   return {resumedBosses,before,after:A.live()};
+   const restoredBosses=st.endless.bosses,before=A.live(),rand=Math.random;Math.random=()=>0;try{C.step(st,C.botInput(st));A.receive(st.ev.filter(e=>e.t==='segClear'));}finally{Math.random=rand;}
+   return {restoredBosses,before,after:A.live()};
  });
+ console.log(JSON.stringify({first:{...first,pre:undefined},second,gap,duplicate},null,2));
+ assert.equal(duplicate.restoredBosses,0,'stale checkpoint must survive pagehide');
  assert.equal(duplicate.before.parts,gap.after.parts);
- // Graceful reload: the product pagehide handler (main.js:256) re-saves the checkpoint after the
- // failed write, so the resumed state is already past the boss and nothing is paid twice.
- assert.equal(duplicate.resumedBosses,1,'pagehide re-saved checkpoint');
- assert.equal(duplicate.after.parts-duplicate.before.parts,0,'graceful reload: no duplicate');
- assert.equal(duplicate.after.sig-duplicate.before.sig,0);
- // Hard interruption: checkpoint writes keep failing until the page is gone (pagehide save fails too),
- // modelling a crash between permanent save and run checkpoint.
- const crash=await page.evaluate(async({pre})=>{
-   const C=await import('/squad/assets/core.js'),S=await import('/squad/assets/store.js');
-   const A=window.__arReward,st=C.restore(structuredClone(pre));A.setup(st,S.load(),'ar-crash');A.checkpoint();
-   const before=A.live(),orig=Storage.prototype.setItem,rand=Math.random;
-   Storage.prototype.setItem=function(k,v){if(k==='squad.run.v1')throw Error('test checkpoint failure (persists until unload)');return orig.call(this,k,v);};
-   Math.random=()=>0;
-   try{C.step(st,C.botInput(st));A.receive(st.ev.filter(e=>e.t==='segClear'));}finally{Math.random=rand;}
-   return {before,after:A.live()};
- },first);
- assert.equal(crash.after.parts-crash.before.parts,first.egg);
- await page.reload();await page.waitForFunction(()=>!!window.__arReward);
- const replay=await page.evaluate(async()=>{
-   const C=await import('/squad/assets/core.js'),S=await import('/squad/assets/store.js');
-   const A=window.__arReward,r=A.pending(),st=C.restore(r.state);A.setup(st,S.load(),r.id);
-   const resumedBosses=st.endless.bosses,before=A.live(),rand=Math.random;Math.random=()=>0;try{C.step(st,C.botInput(st));A.receive(st.ev.filter(e=>e.t==='segClear'));}finally{Math.random=rand;}
-   return {id:r.id,resumedBosses,before,after:A.live()};
- });
- assert.equal(replay.id,'ar-crash');assert.equal(replay.resumedBosses,0);
- assert.equal(replay.before.parts,crash.after.parts);
- // Existing defect is recorded, not fixed here: hard interruption pays the boss reward twice.
- assert.equal(replay.after.parts-replay.before.parts,first.egg,'existing hard-interruption duplicate behavior');
- assert.equal(replay.after.sig-replay.before.sig,1);
- console.log(JSON.stringify({first:{...first,pre:undefined},second,gap,duplicate,crash,replay},null,2));
- console.error('AR-T01 reward normal reload/abandon/repeat PASS; graceful-reload no duplicate PASS; hard-interruption duplicate REPRODUCED');
+ // Existing defect is recorded, not treated as proof of no double-pay.
+ assert.equal(duplicate.after.parts-duplicate.before.parts,first.egg,'existing torn-checkpoint duplicate behavior');
+ assert.equal(duplicate.after.sig-duplicate.before.sig,1);
+ console.error('AR-T01 reward normal reload/abandon/repeat PASS; torn-checkpoint duplicate REPRODUCED');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
