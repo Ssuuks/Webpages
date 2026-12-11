@@ -2,6 +2,8 @@
 
 요구: BT01, BT02, BT03, BT04, BT06, GR02(편성 snapshot), ST02, SV02(결정론) · 단계: V0(L1 +/− 게이트·자동사격·일반 적·실제 보스, L2 뭉치 스킬) → V1(P01 전 구간, 특수병·보리/모루 키트) → V2/V3(전 적/보스/탄종/총기) · 코드 계약: `battle.ts`, `catalog.ts`(Encounter/Enemy/Boss/Gun/Ammo/Special/Kit), `battle/common/math.ts`
 
+> **2026-12-11 사용자 결정 우선:** [엔진 보존 원칙](../BR-C-ENGINE-PRESERVATION.md). 이 문서의 "레거시에서 옮기지 않는 것"(§5), 칸(lanes) V3 연기, 누락된 템플릿(함정 길·미로·행운 길·늦게 보이는 길·가속 몰이·게이트 패턴·변이·첫 등장 안내)은 인벤토리 EP01~22에 따라 보강 대상이다(BR-C-P1).
+
 ## 1. 모듈
 
 | 파일 | 책임 |
