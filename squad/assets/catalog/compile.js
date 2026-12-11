@@ -161,7 +161,7 @@ function rejectCycles(edges) {
   }
 }
 /** Definitions are {namespace,id,source,data}; schemas/rules/variables are trusted owner code.
- * profile is explicit. No fixture input can compile as a release unless its owner supplies product data.
+ * profile is explicit. Caller selects product or fixture explicitly; the product composition root must reject fixture catalogs.
  * contentHash identifies canonical data + versions/profile (not a security checksum).
  */
 export function compileCatalog({schemaVersion,rulesVersion,profile,definitions}, {schemas,rules={},variables={}}) {
@@ -172,7 +172,8 @@ export function compileCatalog({schemaVersion,rulesVersion,profile,definitions},
   if(!Array.isArray(definitions)) fail(root('definitions'),'TYPE','array required');
   const index=new Map(),edges=new Map();
   for(const raw of definitions) {
-    const ctx={source:typeof raw?.source==='string'?raw.source:'catalog',namespace:raw?.namespace??null,id:raw?.id??null,field:''};
+    const meta=k=>raw && typeof raw==='object' ? Object.getOwnPropertyDescriptor(raw,k)?.value : undefined;
+    const ctx={source:typeof meta('source')==='string'?meta('source'):'catalog',namespace:meta('namespace')??null,id:meta('id')??null,field:''};
     const d=snapshot(raw,ctx);
     exact(d,{namespace:{type:'string'},id:{type:'string'},source:{type:'string'},data:{type:'object'}},ctx,(v,s,c)=>{
       if(c.field==='data'){if(!record(v)) fail(c,'TYPE','object required');}
@@ -190,6 +191,9 @@ export function compileCatalog({schemaVersion,rulesVersion,profile,definitions},
     const ctx={source:d.source,namespace:d.namespace,id:d.id,field:'data'};
     const schema=schemas[d.namespace];
     validate(d.data,{type:'object',fields:schema.fields},ctx,env);
+  }
+  for(const d of ordered) {
+    const schema=schemas[d.namespace],ctx={source:d.source,namespace:d.namespace,id:d.id,field:'data'};
     // Trusted schema owners may check cross-field semantics, never execute content-provided code.
     if(schema.semantic) schema.semantic(d.data,{get:id=>index.get(id)?.data,fail:(field,code,msg)=>fail(at(ctx,field),code,msg)});
   }
