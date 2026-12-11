@@ -209,6 +209,8 @@ export function compileCatalog({schemaVersion,rulesVersion,profile,definitions},
   const empty=Object.freeze([]);
   const contentHash=hash(canonical({schemaVersion,rulesVersion,profile,definitions:ordered})).toString(16).padStart(8,'0');
   return Object.freeze({schemaVersion,rulesVersion,profile,contentHash,
+    // Exact immutable canonical definitions used by the legacy fingerprint.
+    definitions:Object.freeze(ordered),
     get:(namespace,id)=>idNamespace(id,root('lookup'))===namespace?index.get(id):undefined,
     require:(namespace,id)=>{
       const ctx={source:'lookup',namespace,id,field:'id'};

@@ -1,25 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canonical, productIdentity } from '../../assets/persistence/envelope.js';
+import { canonical, productIdentity, sameRaw } from '../../assets/persistence/envelope.js';
 import { createRepository } from '../../assets/persistence/repository.js';
+import { compileCatalog } from '../../assets/catalog/compile.js';
 import { restoreRng, rand } from '../../assets/kernel/rng.js';
 import { catalog, identity, battle, pending, settlement } from './fixtures.mjs';
 
 function fixture() {
-  let data, previous, failure;
+  let data, previous, quarantine, failure, lineage=0;
   const adapter = {
     read: async () => structuredClone(data),
     readPrevious: async () => structuredClone(previous),
-    compareAndSwap: async (old, next, {signal,preservePrevious}={}) => {
+    readQuarantine: async () => structuredClone(quarantine),
+    compareAndSwap: async (old, next, {signal,preservePrevious,preserveQuarantine,rawMatch}={}) => {
       if (failure) { const f=failure; failure=null; throw new DOMException(f,f); }
       if (signal?.aborted) throw new DOMException('aborted','AbortError');
-      if (old?.integrity !== data?.integrity) return { applied:false, current:structuredClone(data) };
+      if (rawMatch ? !sameRaw(old,data) : old?.integrity !== data?.integrity) return { applied:false, current:structuredClone(data) };
       if (preservePrevious) previous=structuredClone(data);
+      if (preserveQuarantine) quarantine=structuredClone(data);
       data=structuredClone(next);
       return { applied:true };
     },
   };
-  const repo = (writerId='one', i=identity) => createRepository({adapter, identity:i, writerId, newLineage:()=> 'lineage-1'});
+  const repo = (writerId='one', i=identity) => createRepository({adapter, identity:i, writerId, newLineage:()=> 'lineage-'+(++lineage)});
   return { repo, raw: f=>f(data), fault:f=>{failure=f;} };
 }
 const code = (v,c) => assert.deepEqual([v.ok,v.code],[false,c]);
@@ -121,4 +124,77 @@ test('damage is never auto-wiped; explicit repair uses independently checked rec
   f.raw(x=>{x.receipts=[];});
   code(await a.reset(restored.token,{coins:0}),'unverified-receipts');
   code(await a.restoreBackup(backup,done.token),'unverified-receipts');
+});
+
+const confirm = {confirm:'discard-unverified-history'};
+test('actual C01 32-bit collision cannot resume; canonical content identity is deterministic', async () => {
+  const build=scale=>compileCatalog({schemaVersion:1,rulesVersion:7,profile:'product',
+    definitions:[{namespace:'effect',id:'effect:x',source:'collision',data:{scale}}]},
+    {schemas:{effect:{fields:{scale:{type:'number'}}}}});
+  const a=build(549599), b=build(712382);
+  assert.equal(a.contentHash,b.contentHash);
+  assert.notDeepEqual(a.definitions,b.definitions);
+  const desc={registryRevision:1,contentRevision:'r1'};
+  const ai=await productIdentity(a,desc), bi=await productIdentity(b,desc);
+  assert.notEqual(ai.catalogDigest,bi.catalogDigest);
+  assert.deepEqual(await productIdentity(build(549599),{contentRevision:'r1',registryRevision:1}),ai);
+  const f=fixture(); await begin(f.repo('one',ai));
+  code(await f.repo('one',bi).recovery(),'incompatible-catalog');
+});
+test('incompatible rules/catalog: raw export, explicit CAS reset, no stale token or old backup replay', async () => {
+  for(const incompatible of [{...identity,rulesVersion:8},{...identity,catalogDigest:'f'.repeat(64)}]) {
+    const f=fixture(), a=f.repo(), p=await stage(a), {backup}=await a.exportBackup();
+    const b=f.repo('two',incompatible);
+    code(await b.read(),incompatible.rulesVersion===8?'incompatible-rules':'incompatible-catalog');
+    assert.deepEqual((await b.exportRaw()).raw,p.envelope);
+    const t=await b.damagedToken(); assert.equal(t.ok,true);
+    code(await b.resetDamaged(t.token,{coins:0}),'confirmation-required');
+    assert.deepEqual((await b.exportRaw()).raw,p.envelope);
+    const next=await b.resetDamaged(t.token,{coins:0},confirm);
+    assert.equal(next.ok,true); assert.notEqual(next.envelope.lineage,p.envelope.lineage);
+    assert.deepEqual((await b.exportQuarantine()).raw,p.envelope);
+    assert.equal(next.envelope.active,null); assert.deepEqual(next.envelope.receipts,[]);
+    code(await b.resetDamaged(t.token,{coins:0},confirm),'recovery-conflict');
+    code(await b.update(p.token,{coins:999}),'stale-writer');
+    assert.equal((await b.restoreBackup(backup,next.token)).ok,false);
+  }
+});
+test('receipt corruption: confirmed compatible backup restores only known progress, atomically quarantines; races and faults fail closed', async () => {
+  const f=fixture(), a=f.repo(), p=await stage(a), old=await a.exportBackup();
+  const done=await a.settle(p.token,settlement), valid=await a.exportBackup();
+  f.raw(x=>{x.receipts[0].cmdId='damaged';});
+  code(await a.read(),'corrupt');
+  const t=await a.damagedToken(); assert.equal(t.reason,'unverified-receipts');
+  f.raw(x=>{x.game.coins=99;}); // same untrusted integrity, different raw snapshot
+  code(await a.resetDamaged(t.token,{coins:0},confirm),'recovery-conflict');
+  const fresh=await a.damagedToken(), raw=(await a.exportRaw()).raw;
+  f.fault('QuotaExceededError');
+  code(await a.restoreDamaged(fresh.token,valid.backup,confirm),'quota');
+  assert.deepEqual((await a.exportRaw()).raw,raw);
+  code(await a.restoreDamaged(fresh.token,'{}',confirm),'corrupt-backup');
+  const results=await Promise.all([a.restoreDamaged(fresh.token,valid.backup,confirm),
+    f.repo('two').restoreDamaged(fresh.token,valid.backup,confirm)]);
+  assert.equal(results.filter(x=>x.ok).length,1);
+  code(results.find(x=>!x.ok),'recovery-conflict');
+  const result=results.find(x=>x.ok);
+  assert.notEqual(result.envelope.lineage,done.envelope.lineage);
+  assert.deepEqual(result.envelope.game,done.envelope.game);
+  assert.deepEqual(result.envelope.receipts,done.envelope.receipts);
+  assert.equal(result.envelope.active,null);
+  assert.deepEqual((await a.exportQuarantine()).raw,raw);
+  const owner=f.repo(result.envelope.writerId);
+  code(await owner.restoreBackup(old.backup,result.token),'lineage-mismatch');
+  code(await owner.settle(result.token,settlement),'duplicate-settlement');
+  code(await owner.damagedToken(),'verified-history');
+});
+test('unverified floor backup with pending never reactivates the old run; healthy normal repair remains receipt-preserving', async () => {
+  const f=fixture(), a=f.repo(), p=await stage(a), {backup}=await a.exportBackup();
+  await a.settle(p.token,settlement);
+  f.raw(x=>{x.receipts[0].cmdId='damage';});
+  const t=await a.damagedToken();
+  const restored=await a.restoreDamaged(t.token,backup,confirm);
+  assert.equal(restored.ok,true);
+  assert.equal(restored.envelope.active,null);
+  code(await a.settle(restored.token,settlement),'pending-mismatch');
+  code(await a.restoreBackup(backup,restored.token),'lineage-mismatch');
 });

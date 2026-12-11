@@ -1,4 +1,4 @@
-import { SAVE_NAMESPACE, SaveError } from './envelope.js';
+import { SAVE_NAMESPACE, SaveError, sameRaw } from './envelope.js';
 
 // One slot, one IDB readwrite transaction. Resolve only on transaction completion.
 export function createIndexedDbAdapter({ indexedDB = globalThis.indexedDB, name = SAVE_NAMESPACE } = {}) {
@@ -24,7 +24,7 @@ export function createIndexedDbAdapter({ indexedDB = globalThis.indexedDB, name 
     return connection;
   }
 
-  async function transact(mode, expected, replacement, { signal, preservePrevious, slot = 'current' } = {}) {
+  async function transact(mode, expected, replacement, { signal, preservePrevious, preserveQuarantine, rawMatch, slot = 'current' } = {}) {
     if (signal?.aborted) throw new SaveError('aborted');
     const db = await open();
     if (signal?.aborted) throw new SaveError('aborted');
@@ -45,14 +45,18 @@ export function createIndexedDbAdapter({ indexedDB = globalThis.indexedDB, name 
       req.onsuccess = () => {
         const current = req.result;
         if (mode === 'readonly') { result = current; return; }
-        const match = expected === undefined ? current === undefined
+        const match = rawMatch ? sameRaw(current, expected) : expected === undefined ? current === undefined
           : current?.revision === expected.revision && current?.writerEpoch === expected.writerEpoch &&
-            current?.writerId === expected.writerId && current?.integrity === expected.integrity;
+            current?.writerId === expected.writerId && current?.lineage === expected.lineage && current?.integrity === expected.integrity;
         result = { applied: match, current };
         if (match) {
           try {
             store.put(replacement, 'current');
             if (preservePrevious && current) store.put(current, 'before-restore');
+            if (preserveQuarantine && current !== undefined) {
+              store.put(current, 'quarantine');
+              store.put(current, 'quarantine:' + replacement.lineage + ':' + replacement.revision);
+            }
           }
           catch (err) { error = err; tx.abort(); }
         }
@@ -63,6 +67,7 @@ export function createIndexedDbAdapter({ indexedDB = globalThis.indexedDB, name 
   return {
     read: () => transact('readonly'),
     readPrevious: () => transact('readonly', undefined, undefined, { slot: 'before-restore' }),
+    readQuarantine: () => transact('readonly', undefined, undefined, { slot: 'quarantine' }),
     compareAndSwap: (expected, replacement, options) => transact('readwrite', expected, replacement, options),
     async close() { const pending = connection; connection = undefined; if (pending) (await pending).close(); },
   };

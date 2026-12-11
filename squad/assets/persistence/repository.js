@@ -1,12 +1,12 @@
 import { SAVE_SCHEMA_VERSION, SaveError, check, canonical, copy, id, record, receiptKey,
-  validActive, seal, verify, verifyRecoveryFloor, backupChecksum } from './envelope.js';
+  validActive, seal, verify, verifyRecoveryFloor, backupChecksum, sameRaw } from './envelope.js';
 
 const keyOf = x => receiptKey(x.runId, x.source);
 export const saveToken = save => Object.freeze({
-  revision: save.revision, writerEpoch: save.writerEpoch, writerId: save.writerId,
+  revision: save.revision, writerEpoch: save.writerEpoch, writerId: save.writerId, lineage: save.lineage,
 });
 const same = (a, b) => a && b && a.revision === b.revision && a.writerEpoch === b.writerEpoch &&
-  a.writerId === b.writerId;
+  a.writerId === b.writerId && a.lineage === b.lineage;
 const fail = (code, extra) => ({ ok: false, code, ...extra });
 const nextCounter = v => { check(Number.isSafeInteger(v + 1), 'counter-exhausted'); return v + 1; };
 
@@ -32,15 +32,11 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
   async function getForRepair() {
     const v = await adapter.read();
     if (v === undefined) return v;
-    try { return await verify(v, identity); }
-    catch (e) {
-      if (e.code !== 'corrupt') throw e;
-      return verifyRecoveryFloor(v, identity);
-    }
+    return getVerifiedRepair(v);
   }
   const expose = v => ({ ok: true, envelope: v, token: saveToken(v), readOnly: v.writerId !== writerId });
   const stale = v => fail('stale-writer', { readOnly: true, ...(v?.writerId ? { token: saveToken(v) } : {}) });
-  async function write(current, fields, signal, preservePrevious = false) {
+  async function write(current, fields, signal, preservePrevious = false, preserveQuarantine = false) {
     const body = copy({
       schemaVersion: SAVE_SCHEMA_VERSION, ...identity,
       revision: current ? nextCounter(current.revision) : 0,
@@ -50,7 +46,7 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     });
     const next = await seal(body);
     await verify(next, identity);
-    const result = await adapter.compareAndSwap(current, next, { signal, preservePrevious });
+    const result = await adapter.compareAndSwap(current, next, { signal, preservePrevious, preserveQuarantine, rawMatch: preserveQuarantine });
     if (!result.applied) {
       if (result.current !== undefined) await verify(result.current, identity);
       return stale(result.current);
@@ -63,6 +59,53 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     if (!current) return fail('missing');
     if (!same(token, current) || current.writerId !== writerId) return stale(current);
     return write(current, build(current), signal);
+  }
+
+  async function parseBackup(backup) {
+    let parsed;
+    try { parsed = JSON.parse(backup); } catch { throw new SaveError('corrupt-backup'); }
+    check(record(parsed) && typeof parsed.checksum === 'string' && record(parsed.envelope), 'corrupt-backup');
+    check(parsed.checksum === await backupChecksum(parsed.envelope), 'corrupt-backup');
+    return verify(parsed.envelope, identity);
+  }
+  async function damaged(raw) {
+    check(raw !== undefined, 'missing');
+    try { await getVerifiedRepair(raw); }
+    catch (e) {
+      if (e instanceof SaveError && ['incompatible-schema','incompatible-rules','incompatible-catalog',
+        'unverified-receipts','invalid-input'].includes(e.code)) return e.code;
+      throw e;
+    }
+    throw new SaveError('verified-history'); // use normal receipt-preserving repair
+  }
+  async function getVerifiedRepair(raw) {
+    try { return await verify(raw, identity); }
+    catch (e) {
+      if (e.code !== 'corrupt') throw e;
+      return verifyRecoveryFloor(raw, identity);
+    }
+  }
+  async function replaceDamaged(token, game, source, {signal, confirm} = {}) {
+    check(confirm === 'discard-unverified-history', 'confirmation-required');
+    check(record(token) && Object.hasOwn(token, 'raw'), 'invalid-input');
+    const expected = structuredClone(token.raw);
+    const raw = await adapter.read();
+    if (!sameRaw(expected, raw)) return fail('recovery-conflict');
+    await damaged(raw);
+    const lineage = newLineage();
+    check(id(lineage) && lineage !== raw?.lineage && lineage !== source?.lineage, 'invalid-lineage');
+    // Never reactivate old pending work when the receipt floor cannot be trusted.
+    // A verified backup can seed progress and its known receipts, not its active run.
+    const next = await seal(copy({
+      schemaVersion: SAVE_SCHEMA_VERSION, ...identity, revision: nextCounter(source?.revision ?? 0),
+      writerEpoch: nextCounter(source?.writerEpoch ?? 0), writerId, lineage,
+      game, active: null, receipts: source?.receipts ?? [],
+    }));
+    await verify(next, identity);
+    const result = await adapter.compareAndSwap(raw, next, {
+      signal, rawMatch: true, preserveQuarantine: true,
+    });
+    return result.applied ? expose(next) : fail('recovery-conflict');
   }
 
   return Object.freeze({
@@ -153,18 +196,14 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     }),
     restoreBackup: safely(async (backup, token = null, { signal } = {}) => {
       token = copy(token);
-      let parsed;
-      try { parsed = JSON.parse(backup); } catch { return fail('corrupt-backup'); }
-      check(record(parsed) && typeof parsed.checksum === 'string' && record(parsed.envelope), 'corrupt-backup');
-      check(parsed.checksum === await backupChecksum(parsed.envelope), 'corrupt-backup');
-      const source = await verify(parsed.envelope, identity);
+      const source = await parseBackup(backup);
       const current = await getForRepair();
       if (current && (!same(token, current) || current.writerId !== writerId)) return stale(current);
       if (!current && token !== null) return stale(undefined);
-      let preservePrevious = false;
+      let preservePrevious = false, preserveQuarantine = false;
       if (current) {
         try { await verify(current, identity); preservePrevious = true; }
-        catch (e) { if (e.code !== 'corrupt') throw e; }
+        catch (e) { if (e.code !== 'corrupt') throw e; preserveQuarantine = true; }
         check(current.lineage === source.lineage, 'lineage-mismatch');
         const present = new Map(source.receipts.map(x => [keyOf(x), canonical(x)]));
         check(current.receipts.every(x => present.get(keyOf(x)) === canonical(x)), 'receipt-regression');
@@ -174,7 +213,30 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
         revision: nextCounter(Math.max(current?.revision ?? 0, source.revision)),
         writerEpoch: nextCounter(Math.max(current?.writerEpoch ?? 0, source.writerEpoch)),
         lineage: source.lineage, game: source.game, active: source.active, receipts: source.receipts,
-      }, signal, preservePrevious);
+      }, signal, preservePrevious, preserveQuarantine);
+    }),
+    // Raw exports are diagnostic data, never trusted backups. UI can serialize
+    // JSON-compatible records or retain the structured clone for diagnostics.
+    exportRaw: safely(async () => {
+      const raw = await adapter.read();
+      return raw === undefined ? fail('missing') : { ok: true, raw };
+    }),
+    exportQuarantine: safely(async () => {
+      const raw = await adapter.readQuarantine();
+      return raw === undefined ? fail('missing') : { ok: true, raw };
+    }),
+    damagedToken: safely(async () => {
+      const raw = await adapter.read();
+      const reason = await damaged(raw);
+      return { ok: true, reason, token: { raw } };
+    }),
+    resetDamaged: safely(async (token, game, options) => {
+      game = copy(game); check(record(game));
+      return replaceDamaged(token, game, null, options);
+    }),
+    restoreDamaged: safely(async (token, backup, options) => {
+      const source = await parseBackup(backup);
+      return replaceDamaged(token, source.game, source, options);
     }),
     repairToken: safely(async () => {
       const current = await getForRepair();

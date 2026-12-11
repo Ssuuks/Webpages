@@ -1,4 +1,5 @@
 import { snapshotRng } from '../kernel/rng.js';
+import { hash } from '../kernel/hash.js';
 
 export const SAVE_SCHEMA_VERSION = 1;
 export const SAVE_NAMESPACE = 'numbers-squad.ar.save.v1';
@@ -38,6 +39,22 @@ export function canonical(value, seen = new Set()) {
   return out;
 }
 export const copy = value => JSON.parse(canonical(value));
+
+// A damaged record can contain noncanonical JSON (undefined, holes, NaN, cycles).
+// Compare the full structured-clone snapshot, not its untrusted integrity field.
+// Unsupported non-record objects fail closed; valid saves contain only JSON data.
+export function sameRaw(a, b, left = new Map(), right = new Map()) {
+  if (Object.is(a, b)) return true;
+  if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  if (Array.isArray(a)) { if (a.length !== b.length) return false; }
+  else if (!record(a) || !record(b)) return false;
+  if (left.has(a) || right.has(b)) return left.get(a) === b && right.get(b) === a;
+  left.set(a, b); right.set(b, a);
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length &&
+    keys.every(k => own(b, k) && sameRaw(a[k], b[k], left, right));
+}
 async function digest(domain, value) {
   check(globalThis.crypto?.subtle, 'unavailable', 'Web Crypto requires a secure context');
   const input = new TextEncoder().encode(domain + '\n' + canonical(value));
@@ -51,9 +68,13 @@ async function digest(domain, value) {
 export async function productIdentity(catalog, descriptor) {
   check(catalog?.profile === 'product' && int(catalog.schemaVersion) &&
     int(catalog.rulesVersion) && /^[0-9a-f]{8}$/.test(catalog.contentHash) && record(descriptor));
+  check(Array.isArray(catalog.definitions));
+  const content = copy({ schemaVersion: catalog.schemaVersion, rulesVersion: catalog.rulesVersion,
+    profile: catalog.profile, definitions: catalog.definitions });
+  check(hash(canonical(content)).toString(16).padStart(8, '0') === catalog.contentHash);
   const identity = { rulesVersion: catalog.rulesVersion, catalogHash: catalog.contentHash };
-  return Object.freeze({ ...identity, catalogDigest: await digest('squad-ar:catalog:1',
-    { ...identity, catalogSchemaVersion: catalog.schemaVersion, descriptor }) });
+  return Object.freeze({ ...identity, catalogDigest: await digest('squad-ar:catalog:2',
+    { content, descriptor }) });
 }
 
 export const envelopeChecksum = body => digest('squad-ar:save:1', body);

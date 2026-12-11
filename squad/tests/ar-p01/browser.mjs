@@ -95,5 +95,31 @@ try {
   assert.ok(restored.token.writerEpoch > done.token.writerEpoch);
   assert.equal((await call(other,'exportPreviousBackup')).backup,valid.backup);
   assert.equal((await call(owner,'settle',restored.token,f.settlement)).code,'duplicate-settlement');
+  // Damage the real slot while retaining its original integrity fields.
+  await owner.evaluate(async ()=>{
+    const req=indexedDB.open('numbers-squad.ar.save.v1',1);
+    const db=await new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction('saves','readwrite'), store=tx.objectStore('saves'), get=store.get('current');
+      get.onsuccess=()=>{const x=get.result;x.receipts[0].cmdId='damaged';store.put(x,'current');};
+      tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+    }); db.close();
+  });
+  const raw=await call(owner,'exportRaw'), damaged=await call(owner,'damagedToken');
+  assert.equal(damaged.reason,'unverified-receipts');
+  assert.equal((await call(owner,'resetDamaged',damaged.token,{coins:0})).code,'confirmation-required');
+  const opts={confirm:'discard-unverified-history'};
+  const repaired=await Promise.all([call(owner,'restoreDamaged',damaged.token,valid.backup,opts),
+    call(other,'restoreDamaged',damaged.token,valid.backup,opts)]);
+  assert.equal(repaired.filter(x=>x.ok).length,1);
+  assert.equal(repaired.find(x=>!x.ok).code,'recovery-conflict');
+  const repairedOwner=repaired[0].ok?owner:other, result=repaired.find(x=>x.ok);
+  assert.notEqual(result.envelope.lineage,restored.envelope.lineage);
+  assert.equal(result.envelope.active,null);
+  assert.equal(result.envelope.game.coins,10);
+  assert.equal((await call(repairedOwner,'restoreBackup',old.backup,result.token)).code,'lineage-mismatch');
+  assert.deepEqual((await call(other,'exportQuarantine')).raw,raw.raw);
+  assert.equal((await call(repairedOwner,'settle',result.token,f.settlement)).code,'duplicate-settlement');
+  console.log('PASS damaged slot quarantine/explicit confirmation/concurrent repair/old lineage rejection');
   console.log('PASS Chromium '+browser.version()+': two tabs; CAS and takeover; RNG+reload pending; real post-put abort/rollback; atomic retry and receipt visibility; duplicate rejection; injected quota/permission rollback; backup receipt regression, restore and durable prior snapshot.');
 } finally { await browser?.close(); server.close(); }
