@@ -4,8 +4,9 @@ import * as C from '../../assets/core.js';
 import {moveLateral} from '../../assets/battle/motion.js';
 import {radiusWithCap, touches, EDGE} from '../../assets/battle/geometry.js';
 import {laneBounds,divPad,padsUpdate} from '../../assets/battle/terrain.js';
-import {ownerSlice,readBattleFacts,addMen,removeMen} from '../../assets/battle/state.js';
+import {ownerSlice,readBattleFacts,addMen,removeMen,createOwnerPort} from '../../assets/battle/state.js';
 import {createModifierSlots,resolveContact} from '../../assets/battle/slots.js';
+import {compileCatalog} from '../../assets/catalog/compile.js';
 import {STEP_STAGES} from '../../assets/battle/step.js';
 const make=()=>C.newGame(C.prepareLevel(1),C.expectLoadout(1));
 test('movement, collision and cap boundaries',()=>{
@@ -54,4 +55,21 @@ test('owner access, separate sessions and snapshots',()=>{
  const a=make(),b=make(),view=ownerSlice(a,'B02');view.squad.fireAcc=3;assert.equal(a.squad.fireAcc,3);assert.notEqual(b.squad.fireAcc,3);
  assert.throws(()=>{view.squad.n=42;},TypeError);assert.throws(()=>{readBattleFacts(a).squad.n=42;},TypeError);
  const r=C.restore(C.snapshot(b));assert.ok(r);for(let i=0;i<30;i++){C.step(b,{tx:1});C.step(r,{tx:1});assert.deepEqual(C.snapshot(r),C.snapshot(b));assert.deepEqual(r.ev,b.ev);}
+});
+
+test('C01 data-backed slot and owner-restricted port',()=>{
+ const id='effect:ar-b01-arbitrary-id';
+ const catalog=compileCatalog({schemaVersion:1,rulesVersion:1,profile:'fixture',definitions:[{namespace:'effect',id,source:'ar-b01 fixture',data:{scale:1.3}}]},{schemas:{effect:{fields:{scale:{type:'number',min:0}}}}});
+ const s=make();
+ const port=createOwnerPort('B02',({own,facts,catalog,commands})=>{
+  assert.equal(facts.squad.n,s.squad.n);
+  assert.equal(own.squad.n,undefined);assert.throws(()=>{own.squad.n=42;},TypeError);
+  own.squad.fireAcc=2;commands.gain(1);
+  return catalog.require('effect',id).data.scale;
+ },{catalog,commands:{gain:(state,n)=>addMen(state.squad,n,9999)}});
+ const n=s.squad.n,scale=port(s);
+ assert.equal(s.squad.n,n+1);assert.equal(s.squad.fireAcc,2);
+ const slots=createModifierSlots([{slot:'move.lateralScale',ordinal:0,owner:'G02',apply:()=>scale}]);
+ const q={x:0,vx:0};moveLateral(q,{tx:3},1,null,()=>slots.run('move.lateralScale',1,{}));
+ assert.equal(q.x,16*C.DT*1.3);
 });
