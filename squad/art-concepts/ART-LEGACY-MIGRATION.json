@@ -10960,7 +10960,9 @@
         "mime": "image/png",
         "bytes": 1390,
         "gitBlobSha": "bee1ff5f06f172505f6c63447ab5ea813046f4a3",
-        "sha256": "5638c3d874e1bc7538f0168de89862917503b0ea07039496d02bd25476b52c93"
+        "sha256": "5638c3d874e1bc7538f0168de89862917503b0ea07039496d02bd25476b52c93",
+        "width": 42,
+        "height": 15
       },
       "sourceRefs": [
         {
@@ -10985,9 +10987,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.captive.medic.captive.medic.2x.test.v01.png.e49c4aa27268",
@@ -10996,7 +10998,9 @@
         "mime": "image/png",
         "bytes": 4648,
         "gitBlobSha": "e49c4aa272681e6506669b675b2d7ab761e79d17",
-        "sha256": "f32f85c6354375a6e793669fdd224e1158d6896c1ba74dcbfe54b0f8da5aa561"
+        "sha256": "f32f85c6354375a6e793669fdd224e1158d6896c1ba74dcbfe54b0f8da5aa561",
+        "width": 84,
+        "height": 30
       },
       "sourceRefs": [
         {
@@ -11021,9 +11025,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.captive.medic.captive.medic.clean.grid.v01.png.f4a2d4d80132",
@@ -11336,7 +11340,9 @@
         "mime": "image/png",
         "bytes": 7388,
         "gitBlobSha": "2a6de9f7c42844e3c542095680747306532ad5be",
-        "sha256": "fc1f75ef52561b3ded56c7eb1419b7e0bb90feb98f28a146cfeea2857f9e4d8f"
+        "sha256": "fc1f75ef52561b3ded56c7eb1419b7e0bb90feb98f28a146cfeea2857f9e4d8f",
+        "width": 84,
+        "height": 56
       },
       "sourceRefs": [
         {
@@ -11361,9 +11367,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.medic.medic.size.test.v01.png.ba65724ac8eb",
@@ -11372,7 +11378,9 @@
         "mime": "image/png",
         "bytes": 2194,
         "gitBlobSha": "ba65724ac8ebeffa748e9ab07c5061d4a2a8d6cb",
-        "sha256": "9257e11497c1329ece7abc1ab3d126adbd160279ea2b39ce0eecacaecdb8e472"
+        "sha256": "9257e11497c1329ece7abc1ab3d126adbd160279ea2b39ce0eecacaecdb8e472",
+        "width": 42,
+        "height": 28
       },
       "sourceRefs": [
         {
@@ -11397,9 +11405,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.medic.medic.source.v01.png.5f9ecb129092",
@@ -11827,7 +11835,9 @@
         "mime": "image/png",
         "bytes": 6792,
         "gitBlobSha": "cbaf32d76da0d374fbae54fa28ad901ff6180680",
-        "sha256": "343e7d693b2ae0375720fba73031f0152a5a7104435aca11985045c8cdeaafab"
+        "sha256": "343e7d693b2ae0375720fba73031f0152a5a7104435aca11985045c8cdeaafab",
+        "width": 84,
+        "height": 56
       },
       "sourceRefs": [
         {
@@ -11852,9 +11862,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.sniper.sniper.size.test.v01.png.81393625ccc3",
@@ -11863,7 +11873,9 @@
         "mime": "image/png",
         "bytes": 1969,
         "gitBlobSha": "81393625ccc3589c3c36241cf260e700f83178fb",
-        "sha256": "1e4b1f528d89e0f761540273836038edd91ef4f584c0a9fe003fe85692ec277c"
+        "sha256": "1e4b1f528d89e0f761540273836038edd91ef4f584c0a9fe003fe85692ec277c",
+        "width": 42,
+        "height": 28
       },
       "sourceRefs": [
         {
@@ -11888,9 +11900,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.sniper.sniper.source.v01.png.33b1b25a6c9f",
@@ -11979,7 +11991,9 @@
         "mime": "image/png",
         "bytes": 6857,
         "gitBlobSha": "c6392d786418b6429561356775da8c98b3881074",
-        "sha256": "f8a127ce3f7999b93bbae7da9480e0130d6aaa0bd56fb8b62cd5af49fd29624a"
+        "sha256": "f8a127ce3f7999b93bbae7da9480e0130d6aaa0bd56fb8b62cd5af49fd29624a",
+        "width": 84,
+        "height": 56
       },
       "sourceRefs": [
         {
@@ -12004,9 +12018,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.soldier.soldier.size.test.14x14.v01.png.d607cbbda7cb",
@@ -12015,7 +12029,9 @@
         "mime": "image/png",
         "bytes": 1994,
         "gitBlobSha": "d607cbbda7cbe0bfd2e5cd73c701bf886bf88691",
-        "sha256": "f0f8b2887f3bfcdd1808a6482b6314d9424c922a1934dca6d7272b04fe92e279"
+        "sha256": "f0f8b2887f3bfcdd1808a6482b6314d9424c922a1934dca6d7272b04fe92e279",
+        "width": 42,
+        "height": 28
       },
       "sourceRefs": [
         {
@@ -12040,9 +12056,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.soldier.soldier.size.test.indexed.v01.png.803cd5bac410",
@@ -12203,7 +12219,9 @@
         "mime": "image/png",
         "bytes": 13158,
         "gitBlobSha": "bfd476e3f12131a030ee8e75973d464531223bc4",
-        "sha256": "de13c0eb274f86b797e116b1641ea57832dea81a9ed53a7839c4a974a915a610"
+        "sha256": "de13c0eb274f86b797e116b1641ea57832dea81a9ed53a7839c4a974a915a610",
+        "width": 108,
+        "height": 72
       },
       "sourceRefs": [
         {
@@ -12228,9 +12246,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.sq10.sq10.density2x.test.v02.png.2396f2332968",
@@ -12275,7 +12293,9 @@
         "mime": "image/png",
         "bytes": 3911,
         "gitBlobSha": "b470040cf4e803b12511d61746ddbb6040c7780e",
-        "sha256": "36c0e8acfbc328c326ce9ff95d76791b2d74e648d0bba71336c67511b443175c"
+        "sha256": "36c0e8acfbc328c326ce9ff95d76791b2d74e648d0bba71336c67511b443175c",
+        "width": 54,
+        "height": 36
       },
       "sourceRefs": [
         {
@@ -12300,9 +12320,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.sq10.sq10.size.test.v02.png.acd985f67c60",
@@ -12471,7 +12491,9 @@
         "mime": "image/png",
         "bytes": 21428,
         "gitBlobSha": "075b944dca7d66f5728d366b61f645b882383e8b",
-        "sha256": "86273adfadd69bbbd093cae0bc254f27536122b6df9a2d61518a4754f8ea5072"
+        "sha256": "86273adfadd69bbbd093cae0bc254f27536122b6df9a2d61518a4754f8ea5072",
+        "width": 132,
+        "height": 88
       },
       "sourceRefs": [
         {
@@ -12496,9 +12518,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.sq100.sq100.size.test.v01.png.59f952047d2f",
@@ -12507,7 +12529,9 @@
         "mime": "image/png",
         "bytes": 6138,
         "gitBlobSha": "59f952047d2f0d684b15d521d212080e5380cfa1",
-        "sha256": "6185b7bc226b3604d1a01e5184b14d17c227ee1ea4c4961a735e5b47418b3338"
+        "sha256": "6185b7bc226b3604d1a01e5184b14d17c227ee1ea4c4961a735e5b47418b3338",
+        "width": 66,
+        "height": 44
       },
       "sourceRefs": [
         {
@@ -12532,9 +12556,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.sq100.sq100.source.v01.png.eccd003dfd53",
@@ -12623,7 +12647,9 @@
         "mime": "image/png",
         "bytes": 18573,
         "gitBlobSha": "3cf065617fe91a679dfd76c99025629a53ce4f13",
-        "sha256": "8f5392b7e9e3da1dfb848ce951162a00bd7a6c8382e2a8cde2c8cfd9ee8465a6"
+        "sha256": "8f5392b7e9e3da1dfb848ce951162a00bd7a6c8382e2a8cde2c8cfd9ee8465a6",
+        "width": 180,
+        "height": 88
       },
       "sourceRefs": [
         {
@@ -12648,9 +12674,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.sq1000.sq1000.size.test.v01.png.9076bf921ea4",
@@ -12659,7 +12685,9 @@
         "mime": "image/png",
         "bytes": 5602,
         "gitBlobSha": "9076bf921ea4921d31349bc9896151e61fde8bbc",
-        "sha256": "986711afb6cbb818389cf267a12a1a9c9f60fe20dd0c4ade876c38f53a1bc277"
+        "sha256": "986711afb6cbb818389cf267a12a1a9c9f60fe20dd0c4ade876c38f53a1bc277",
+        "width": 90,
+        "height": 44
       },
       "sourceRefs": [
         {
@@ -12684,9 +12712,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.sq1000.sq1000.source.v01.png.d3bd7bc930b5",
@@ -12847,7 +12875,9 @@
         "mime": "image/png",
         "bytes": 29243,
         "gitBlobSha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141",
-        "sha256": "926cf655675e6e7d9fd0a5bc45548c08866aabbddcddd3e1c6c2f8a1f0c158d9"
+        "sha256": "926cf655675e6e7d9fd0a5bc45548c08866aabbddcddd3e1c6c2f8a1f0c158d9",
+        "width": 120,
+        "height": 132
       },
       "sourceRefs": [
         {
@@ -12872,9 +12902,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.enemies.brute.brute.size.test.v01.png.7de76fd24bdc",
@@ -12883,7 +12913,9 @@
         "mime": "image/png",
         "bytes": 8462,
         "gitBlobSha": "7de76fd24bdc779b14bfdaaa1e7443584bc3b04b",
-        "sha256": "0232c648905500ddc0ba083afed341878de3ff171241fe25765f3f7fbd6506c2"
+        "sha256": "0232c648905500ddc0ba083afed341878de3ff171241fe25765f3f7fbd6506c2",
+        "width": 60,
+        "height": 66
       },
       "sourceRefs": [
         {
@@ -12908,9 +12940,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.enemies.brute.brute.source.v01.png.e844feba2caf",
@@ -12999,7 +13031,9 @@
         "mime": "image/png",
         "bytes": 7426,
         "gitBlobSha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05",
-        "sha256": "0d2a9b57edcc0ed3e05c4cdfaaad92c6750b73a23b2099a8f37889354aaeb532"
+        "sha256": "0d2a9b57edcc0ed3e05c4cdfaaad92c6750b73a23b2099a8f37889354aaeb532",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
@@ -13024,9 +13058,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.enemies.grunt.grunt.size.test.14x15.v01.png.4454deffcee3",
@@ -13035,7 +13069,9 @@
         "mime": "image/png",
         "bytes": 2133,
         "gitBlobSha": "4454deffcee3ea2a2bbf7c8475c70db46df4879c",
-        "sha256": "f343b716634fc468cb12750d0fea25022b3e53d57ed5b782c5c4775523cdfb05"
+        "sha256": "f343b716634fc468cb12750d0fea25022b3e53d57ed5b782c5c4775523cdfb05",
+        "width": 42,
+        "height": 30
       },
       "sourceRefs": [
         {
@@ -13060,9 +13096,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.enemies.grunt.grunt.source.v01.png.1b975b532b2c",
@@ -41181,7 +41217,7 @@
   "summary": {
     "files": 446,
     "recordedSha256": 446,
-    "recordedDimensions": 283,
+    "recordedDimensions": 301,
     "characterImages": 93,
     "sourceChangedBondScenes": 55,
     "batchManifests": 71,
@@ -41198,7 +41234,7 @@
     "metadataMismatches": 0,
     "approvedAssets": 0,
     "approvedBindings": 0,
-    "byteVerified": 169,
+    "byteVerified": 187,
     "bondCueTextMatches": 55,
     "bondGuardMatches": 48,
     "sceneMappingConflicts": 4
@@ -42048,6 +42084,96 @@
       "path": "squad/art-src/town/sheet.webp",
       "w": 1376,
       "h": 768
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-1x-test-v01.png",
+      "w": 42,
+      "h": 15
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-2x-test-v01.png",
+      "w": 84,
+      "h": 30
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/medic/medic-density2x-test-v01.png",
+      "w": 84,
+      "h": 56
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/medic/medic-size-test-v01.png",
+      "w": 42,
+      "h": 28
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-density2x-test-v01.png",
+      "w": 84,
+      "h": 56
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-size-test-v01.png",
+      "w": 42,
+      "h": 28
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-density2x-test-v01.png",
+      "w": 84,
+      "h": 56
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-size-test-14x14-v01.png",
+      "w": 42,
+      "h": 28
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-density2x-test-v01.png",
+      "w": 108,
+      "h": 72
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-size-test-18x18-v01.png",
+      "w": 54,
+      "h": 36
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-density2x-test-v01.png",
+      "w": 132,
+      "h": 88
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/sq100/sq100-size-test-v01.png",
+      "w": 66,
+      "h": 44
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-density2x-test-v01.png",
+      "w": 180,
+      "h": 88
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-size-test-v01.png",
+      "w": 90,
+      "h": 44
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+      "w": 120,
+      "h": 132
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-size-test-v01.png",
+      "w": 60,
+      "h": 66
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+      "w": 84,
+      "h": 60
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-size-test-14x15-v01.png",
+      "w": 42,
+      "h": 30
     }
   ],
   "sceneMappingConflicts": [
