@@ -2108,7 +2108,7 @@ export function createRenderer(cvs) {
       trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, sel ? 2 : 1);
       const mx = (face.ax + face.bx) / 2, my = (face.ay + face.dy) / 2 - bump;
       cellLabel(c, st, mx, my, pw, ph, sel);   // 74절: 게이트 숫자는 늘 보인다(밤길도 — 71절 v2.69.0의 '?'를 되돌림)
-      // 파고들기(SIM 9)의 'MAX+끝' 표는 그리지 않는다(사용자 판단: 너무 노골적 — 어느 빨간 칸이 빨리 오르는지는 쏴 보고 알아낸다). 규칙은 그대로
+      // MAX+끝 표는 그리지 않는다. 빨간 칸의 상승 속도는 사격하며 알아내도록 한다(전투 규칙은 유지).
       void maxTag; void beamY;
       if (preview && c.op && dz < 40 && dz > 0 && ph > 16) {
         const r = Math.max(0, applyOp(q.n, c.op, c.v, nMax(s)));
