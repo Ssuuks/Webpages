@@ -66,3 +66,18 @@ B01 review dispositions: P2-3 injectable contact resolved/coordinator-tested; P2
 
 - Verified code tree (before this documentation-only update): 28 frozen-oracle cases / 82,361 ticks / 28 restorations; 29 boundary cases / 8,779 ticks; 18 real M02 cases / 7,560 ticks; 58 local light units; 26 legacy kit/defense regressions; T01 SIM11 campaign aggregate 4115398684 (40/40); B01 same-mode interleave and no-op mutation detection. No GitHub PR CI on this unsubmitted branch.
 - Isolated performance comparison: Node v24.24.0, one CPU, 9 interleaved baseline/candidate trials, 43,200 active ticks/side each for campaign and endless and 33,768 for defense; setup and post-result no-ops excluded. Median CPU cost in microseconds per tick (main → candidate): campaign 6.09→7.14, endless 6.73→7.81, defense 3.57→4.27. The absolute differences are under 1.1 microseconds here, but the measured increases are about 16–20%, with wide trial variation. This is not browser FPS evidence or a no-regression claim.
+
+
+### Independent review remediation (2026-12-12; HOLD)
+
+Source review: [#290 independent partial review](https://github.com/Ssuuks/Webpages/pull/290#issuecomment-7637496241), runtime base `b8fea23`. User authorized direct correction on this PR, not merge.
+
+| Finding | Implemented change | Remaining acceptance gate |
+|---|---|---|
+| P1-1 | `0b8c32e`: M02 support effect/params validated and preserved through battle admission, use and restore. Runtime lookup uses projected behavior, with legacy fallback for existing non-projected input. Rally/sniper parameters and campaign cheer duration consume projection. New-ID crit live-step unit and checkpoint continuation. | Elite and boss behavior/parameter Catalog migration, full M02 support variants, real projection.mjs using latest main/M02 and new-ID live cases. Existing legacy-only UI/auto-bot admissions and full hash/checkpoint semantics are not claimed migrated. |
+| P1-2 | `0b8c32e`: B03 weapon tier via B02 command; build gun level through named G02 temporary command; B05 drum fuse via B03, thaw via B04. Read-only foreign-state crate fixture. | Audit remaining direct mutable state/handles and actual B-owner boundary isolation, mode compatibility writes must have explicit named ownership. |
+| P1-3 | `f2fe8a5`: primary projectile impact dispatch after base hit on gate/prop/foe/boss routes. Frozen facts + bounded synchronous damage command; boss uses existing bonus budget. Expired command rejected; normal foe live mutation verified by CI unit. | Confirm semantic contract (first/overflow, lethal effect, boss budget, gate/prop timing), nested secondary hit effects and hazard/skill/special/boss provider commands. New command semantics are proposed for independent review; no new default provider or balance change. |
+
+Exact runtime `f2fe8a555e80b4539b762e0a6ac6945b70bf65cd`: [light CI 48892947400](https://github.com/Ssuuks/Webpages/actions/runs/48892947400), job 150363974145, syntax/import success, TAP 61 pass / 0 fail / 0 skipped, including three new unit cases. Supplemental V8 pre-commit syntax and focused support/crate checks passed. Prior 82,361/8,779/7,560 ticks, SIM11 and Node performance figures are historical b8fea23 evidence, not re-executed on this runtime. Local GitHub clone DNS failed; regular Node full differential, actual M02 projection, combined latest main, Chromium frame measurement remain HOLD. No oracle or golden values changed; projection comparison strips only representation metadata and explicitly asserts the metadata before comparison.
+
+Do not promote G01–G03 from this checkpoint. Close remaining B-side contracts and independent Node/Chromium checks, reconcile latest main/SW and synchronize product version at merge-prep. No merge without user approval.
