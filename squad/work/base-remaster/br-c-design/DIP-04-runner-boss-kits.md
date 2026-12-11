@@ -24,17 +24,22 @@
 | 상수 | 값 | 출처 |
 |---|---|---|
 | TICK_HZ / DT | 60 / 1/60 | step |
-| ACCEL / VMAX / DECEL / TURN | 80 / 11 / 100 / ACCEL+60 | L129~140, step |
+| ACCEL / VMAX / DECEL / TURN | 80 / 11 / 100 / ACCEL+60 | L125~135; DECEL은 step L4065의 `100 * DT` 리터럴 |
 | CONTACT_GRACE / SQUAD_DEPTH / SOLO_HALF | 0.12 / 0.55 / 0.34 | L105~108 |
+| HIT_HALF_SCALE / HIT_HALF_BASE_R | 1.5 / 0.53 — `hitHalf(R) = min(R − CONTACT_GRACE, SOLO_HALF + HIT_HALF_SCALE × (R − HIT_HALF_BASE_R))` | L109 |
+| FOE_HX | 0.8 (적 접촉 타원 x 반폭 = radius × FOE_HX) | L698 |
+| BULLET_SPEED / BULLET_HALF / MUZZLE_FRAC | 48 m/s / 0.12 m (적 탄 피격 반폭 radius에 더함) / 0.4 (총구 z = 분대 z + 0.4R) | L84, L4815, L4673 |
+| RADIUS_CAP | 2.4 m (일반 Runner 반경 상한; 좁은 차선·무한모드는 별도 승인 규칙) | L274~277 R_MAX/RCAP |
+| RECENT_SEC / RECENT_TICKS | 5 s / RECENT_SEC × TICK_HZ = 300 (최근 손실 창) | §4 상태 계약 |
 | TROOP_EXPONENT | 0.8 (`dps ∝ n^0.8`) | L267 dps |
 | SLAM_EDGE / SLAM_HIT 기본 | 0.4 / (데이터 cost로 대체) | L118~124 |
 | WARN_MIN / REACT_FAR | 0.7 / 0.45 (공정 예고 하한) | L127~128, L139~150 fairWarn |
 | SPAWN_AHEAD | 45 m (분대 앞 이 거리 안의 spawn을 생성 — 레거시 WAKE) | L91 |
-| SLAM_OTHER | 0.1 (slam이 분대가 없는 칸을 노리는 확률) | L119 |
-| FRAC_CAP | 0.95 (frac 합산 효과 상한: loss-reduction·heal-recent 등) | L5914 |
+| SLAM_OTHER | 0.1 (slam의 대체 조준 확률; 반드시 무피해라는 뜻은 아님) | L119; 신규 연속 좌표 해석 §5 |
+| FRAC_CAP | 0.95 (frac 합산 효과 상한: loss-reduction·heal-recent 등) | 신규 엔진 안전 상한으로 명시 채택; L5914는 보리 heal에만 적용된 리터럴로 범용 레거시 근거가 아님 |
 | DRUM_R / DRUM_DMG_SEC / DRUM_NEAR_FRAC | 2.5 m / 1.5 (현재 화력 × 초) / 0.03 (분대가 반경 안이면 병력 몫) | roster.js L436 OBSTACLES.drum, L5182 drumBlast |
 | DOOR_GUN_MUL / DOOR_PIERCE_MUL / DOOR_BLAST_MUL | 0.5 / 1 / 1.5 (door·shutter가 받는 탄 피해 배수: 일반·관통·폭발/로켓) | roster.js L435 OBSTACLES.door |
-| LUCKY_TRAP_FRAC / LUCKY_SMALL_COINS / LUCKY_SMALL_FRAC / LUCKY_MID_FRAC / LUCKY_BIG_FRAC_GROUP / LUCKY_BIG_FRAC_SOLO | 0.3 / 10 / 0.1 / 0.3 / 0.6 / 0.4 | L1040 LANES.trap·big, L5392~5408 |
+| LUCKY_TRAP_FRAC / LUCKY_SMALL_COINS / LUCKY_SMALL_FRAC / LUCKY_MID_FRAC / LUCKY_BIG_FRAC_GROUP / LUCKY_BIG_FRAC_SOLO | 0.3 / 13 / 0.1 / 0.3 / 0.6 / 0.4 | L1040 LANES.trap·big, L5392~5408, L5444 (campaign에서도 `10 + 3 × (seg 또는 1)` = 13); 무한 seg 증가 보상은 V3 별도 계약 없이는 이식하지 않음 |
 | SPIT_WARN | 1.0 s (적 투사체 착지 예고 하한 — spitter/cannon 공통) | L4508 SPIT_T |
 | BOSS_TRACK / BOSS_X_MAX | 0.6 m/s (보스 x가 분대 x를 따라가는 속도) / 2.5 m (보스 x 한계, ±edge와 작은 쪽) | L100, L5763~5765 |
 | BOSS_REACH_FRAC | 0.6 (충돌 거리 reach = 분대 z + SQUAD_DEPTH·R + 0.6·보스 radius) | L5766 |
@@ -43,7 +48,7 @@
 
 보스 걷기·충돌·돌진 상수 5행(BOSS_TRACK~CHARGE_MISS_STUN)은 **2026-12-11 사용자 확인**(PR #261, 레거시 전투 감각 보존 방향)으로 추가했다. V0 규칙 판(`ENGINE_RULES_VERSION` 1)은 아직 출시·저장된 catalog가 없어 같은 판에 추가하며, 이후 값 변경은 아래 규칙대로 +1 한다.
 
-`ENGINE_RULES_VERSION`(정수)은 위 값 중 하나라도 바뀌면 +1(catalogId에 포함, DIP-01 §4).
+**설계 총괄 결정(2026-12-11, #261 요청 1, #267 §6-2):** 표 밖 8개 값 채택, hitHalf 두 리터럴은 이름을 부여하고 ENGINE_RULES 골든 표에 추가한다. DECEL은 출처만 정정, FRAC_CAP은 신규 설계 의도로 유지, LUCKY_SMALL_COINS는 13으로 정정(V0 미사용). 출시·저장된 V0 catalog가 없다는 #268 전제에서 이번 정정까지 version 1을 유지한다. 엔진 PR에서 상수·골든 테스트를 함께 맞춘다. 이후 `ENGINE_RULES_VERSION`(정수)은 위 값 중 하나라도 바뀌면 +1(catalogId에 포함, DIP-01 §4).
 
 스테이지별 값(길이·속도·edge·soldierHp·rows·spawns·보스)은 `EncounterDef` 데이터.
 
@@ -74,36 +79,44 @@ start-stage(stageId):
 ```
 step(input):                                   // 정확히 1 tick
   if phase ∈ {won, lost}: return
+  input.tick != tick + 1 → reject (상태 무변경)
   tick += 1
   1 이동: target = input.move
         axis a(-1..1): 목표 속도 a*VMAX, 가속 ACCEL(반대 방향이면 TURN), 입력 0이면 DECEL로 정지
         target x: 남은 거리 기준 동일 가속 규칙으로 접근(오버슈트 없음)
         x = clamp(x + vx*DT, -edge, +edge)
-  2 전진: phase run이면 z += speed*DT; z ≥ arenaZ → phase arena, 보스 생성(boss.ts init), 남은 코스 적 제거
+  2 전진: phase run이면 z += speed*DT; z ≥ arenaZ → z = arenaZ, phase arena, 보스 (x=0,z=lengthM) 생성, 남은 코스 적 제거
+        arena 동안 분대 z는 arenaZ에 고정; x 이동은 계속
   3 행 통과: done 아닌 row 중 row.z ≤ z → done, idx = pickCell(row, x)(경계는 왼쪽 칸 — 레거시 L4241)
         gate: before=count; value' = kit 수정(gate-add-mul, gate-boost); count = applyGate(count, op, value', troopCap)
               count < before → lossByCause.gate += before-count; recent에 기록
-        fire-gate: count = applyGate(count, add, 현재값, cap)
+        fire-gate: count = applyGate(count, add, floor(현재값), cap)
         wall(hp>0): 손실 contactCost(hp, soldierHp) [cause wall], kit loss-reduction 적용
         crate/cage(hp>0): 효과 없음(쏴서 열어야 보상)
         count == 0 → lost
   4 위험물 update(hazards 각 kind의 순수 step; 피해는 cause별 손실)
-  5 등장: spawns 중 spawn.z ≤ z + SPAWN_AHEAD → foes 생성(x="spread"면 rng로 균등 분산, 생성 순서 = spawns 순서)
+  5 등장(run만): spawns 중 spawn.z ≤ z + SPAWN_AHEAD → foes 생성(x="spread"면 적마다 rng 1회로 균등 분산, 숫자 x이면 count마리 모두 같은 x, 생성 순서 = spawns 순서)
   6 적 update: foes 순서대로 stepEnemy[def.behavior](foe, def, ctx) → {foe', squadLoss, spawned[], projectiles[]}
         분대 접촉(touches) → 손실 contactCost(foe.hp, soldierHp) [cause foe], foe 제거
+        미접촉 적이 foe.z + foe.radius < squad.z − squadHalfDepth이면 제거(처치·보상 없음)
   7 적 투사체/장판 update
   8 count == 0 → lost
   9 스킬: activeLeft > 0 → activeLeft -= DT(0 되면 skill-end cue)
         activeLeft == 0 ∧ charge < 1 → charge = min(1, charge + DT/cooldownSec)   (cooldownSec는 snapshot에 레벨 반영됨)
         input.skill ∧ charge ≥ 1 ∧ activeLeft == 0 → cast: charge=0, activeLeft=durationSec, uses+1, 즉발 효과 실행(§6)
  10 사격: cooldown -= DT; cooldown ≤ 0 → volley = volleySize(count); 탄 volley개를 분대 폭에 균등 배치
-        탄 피해 = squadDps(count) * interval / volley; cooldown += interval / fireRateMul
- 11 탄 update: 전진, 첫 충돌 대상(앞쪽 z 순: foe/boss/fire-gate/wall/crate/cage) 처리, 탄종 효과, pierce 소모
-        foe hp ≤ 0 → kills+1, 처치 cue; crate 파괴 → count += troops; cage 파괴 → special 합류
+        탄 피해 = squadDps(count) * interval / volley; cooldown = max(0, cooldown + interval / fireRateMul)
+        tick당 최대 1회 일제사격(초과분 누적 금지, 종료 보장)
+ 11 탄 update: 전진, 첫 충돌 대상(앞쪽 z 순, 동률은 고정 배열 순) 처리, 탄종 효과
+        행 칸은 zNear=zFar=row.z인 얇은 선; V0 fire-gate/wall/crate 및 boss는 탄을 흡수(파괴/상한 여부 무관)
+        V0 pierce는 일반 적(foe)에만 적용: 최초 명중 + 최대 pierce회 추가 명중, 같은 id 재명중 없음
+        foe hp ≤ 0 → kills+1, 처치 cue; crate 파괴 → count = min(troopCap, count + floor(troops × supplyMul)); cage 파괴 → special 합류
  12 특수병 update(medic/sniper/rocket/flame — §7)
  13 보스 update(arena): §5
  14 종료: boss.hp ≤ 0 → won(stars = starsFor(count, par, rule)); count == 0 → lost; tick ≥ maxTicks → lost(시간 초과)
 ```
+
+**설계 총괄 결정(#261 요청 3):** 초기 tick=0, skill.charge=0, fire.cooldown=0(첫 tick 즉시 발사 가능: 레거시 누산기 시작 시점과는 의도적 차이). authored는 `0 < arenaZ < lengthM`, 모든 row.z ≤ arenaZ; 같은 z 행은 데이터 순서로 처리, arenaZ의 행도 진입 tick에 처리한다. 숫자 spawn x 겹침은 의도적; 배치 다양화가 필요하면 데이터에 별도 spawn을 쓰거나 spread 사용. row의 얇은 선은 V0 단순화(레거시 gate는 선, prop은 ±0.4). 관통을 모든 대상에 적용하는 현재 구현은 불채택: 레거시 L4808~4867에서 게이트/구조물/보스는 탄을 소비하므로 V0도 흡수한다. 특수 관통/넘침 피해는 V3-03에서 별도 설계한다. `floor`에 부동소수 정수 경계 오차 보정(기존 EPS)은 허용한다.
 
 `squadDps(n) = loadout.gun.damage * n^TROOP_EXPONENT * loadout.fireMul * kitDamageMul(active/passive)`
 - `loadout.gun.damage`는 snapshot이 이미 레벨 반영(`gun.damage × (1 + damagePerLevel × (level−1))`, DIP-08 §3). 세션은 레벨을 다시 곱하지 않는다. `loadout.fireMul`은 영구 강화/연구 곱.
@@ -137,8 +150,8 @@ boss summon(§5)은 같은 behavior 표를 쓴다. 웨이브 방어전(DIP-06 §
 | kind | 의미 | 레거시 |
 |---|---|---|
 | gate add/mul/div | 3단계 applyGate(div는 올림(ceil) — 설계 총괄 승인 2026-12-11, PR #261 B안; 0 나눗셈 금지 — value ≥ 1 데이터) | L293~299 applyOp |
-| fire-gate | 탄 명중마다 value += perHit(≤ max), 통과 시 add | L4247 rowsUpdate |
-| wall / crate / cage | wall: 접촉 손실 contactCost(hp); crate: 파괴 시 troops; cage: 파괴 시 special 합류 | L4318, L5418 openCrate |
+| fire-gate | 탄 명중마다 value += perHit(≤ max), 상한에서도 탄 흡수, 통과 시 floor(value)를 add | L4247 rowsUpdate |
+| wall / crate / cage | wall: 접촉 손실 contactCost(hp); crate: 파괴 시 floor(troops × supplyMul), troopCap 적용; cage: 파괴 시 special 합류 | L4318, L5418 openCrate |
 | lucky | 파괴 시 size별: 0 → 손실 `round(count × LUCKY_TRAP_FRAC)`; 1 → collectedCoins += LUCKY_SMALL_COINS, 병력 +round(count × LUCKY_SMALL_FRAC); 2 → +round(count × LUCKY_MID_FRAC); 3 → +round(count × (group ? LUCKY_BIG_FRAC_GROUP : LUCKY_BIG_FRAC_SOLO)). 모두 max(1, ·). group이 같은 나머지 lucky는 즉시 봉인(파괴 불가·보상 없음, cue). 레거시의 총기 단계 상승은 없음(무기는 loadout 고정) | L5392~5408 |
 | saw | z0~z1, x±width/2 구역: 처음 닿을 때 cost, 이후 닿아 있는 동안 손실(데이터 cost 기준) | L4333 sawsUpdate, SAW2 L703 |
 | drum | speed로 분대 쪽 굴러옴(0 = 정지). 탄으로 hp 0 또는 explode=true이고 분대 접촉 → DRUM_* 폭발(적·벽·상자 피격, 분대 반경 안 DRUM_NEAR_FRAC) | L5182 drumBlast, TRAP3.roll |
@@ -184,7 +197,7 @@ update (tick 13, 보스 생존 시):
   for p in phase.patterns (데이터 순서; 진행 중이거나 이번 tick에 끝난 패턴은 건너뜀):
     timers[p] -= DT; ≤ 0이면
       slam/charge/barrage: tick 시작에 attack이 있거나 탄이 날아가면 대기(레거시 busy L5815) — 공격은 한 번에 하나
-        slam: 대상 x = 분대 x, 또는 rng < SLAM_OTHER이면 분대에서 width + SLAM_EDGE·R 떨어진 길 안쪽(slam 1회당 rng 1번)
+        slam: 대상 x = 분대 x; rng < SLAM_OTHER이면 clamp(분대 x + (분대 x > 0 ? −1 : 1) × (width + SLAM_EDGE·R), −edge, edge) (slam 1회당 rng 1번)
               구역 = 대상 x ± width/2, 예고 = max(warnSec, slamFairWarn(분대 x, vx, R, 구역, 구역 폭, edge))
         charge: z − reach > CHARGE_MIN_DIST일 때만; 구역 = 분대 x ± hitHalfWidth, 예고는 slam과 같은 공정 규칙
         barrage: attack 시작
@@ -193,6 +206,8 @@ update (tick 13, 보스 생존 시):
   crownBreak = true: hp가 50% 이하가 되는 첫 tick에 crown-break cue(표현 전용)
 처치: hp ≤ 0 → boss-defeat cue, phase won
 ```
+**설계 총괄 결정(#261 요청 2):** 위 연속 좌표 조준 및 charge 기본 반폭 = `BossDef.hitHalfWidth` 채택(레거시 칸 맞춤을 단순화한 의도적 차이). slam/charge 판정은 고정된 원구역 [x0,x1]을 판정 시점 분대 R로 `SLAM_EDGE × R`만큼 좌우 확장한 구간에 분대 중심 x가 포함되면 명중(양끝 포함). 화면 warnZones도 동일 구간을 길 끝으로 자른 값이며 현재 R과 동기화한다. 공격 구역·비용은 예고 시점에 고정, phase 변경으로 취소/재조준하지 않는다(기존 근접 전환 등 §5의 명시적 취소는 유지). 다른 공격 진행/판정 tick에 새 공격을 시작하지 않고 summon/shield는 독립. 예고는 max(warnSec, 공정 회피 시간). 양쪽 출구가 없는 폭은 예고 연장으로 해결할 수 없으므로 실제 encounter/병력 범위로 회피 가능성을 데이터 인수 시 검증한다(HL01/V04 HOLD); 현재 합성 테스트 통과만으로 실제 폭의 공정성을 승인하지 않는다.
+
 - 레거시에서 옮기지 않는 것: 분노 ×1.25 걷기·×0.8 내려찍기(카탈로그 필드 없음), 개편 판 넉백(BOSS_KNOCK)·돌진 막기(CH.block/push), 칸(lane) 맞춤 구역(구역 폭은 데이터), 질주 중 칸 중앙으로의 x 이동.
 - 종료 보장: walkSpeed > 0이면 보스가 반드시 분대에 붙어 밟기로 병력이 줄고, maxTicks도 있다. walkSpeed = 0인 보스는 분대 총의 사거리가 `lengthM − arenaZ − radius` 이상이어야 시작한다(runner factory 거절).
 - 투영(§8): 보스 엔티티에 `warn`(예고 중인 공격 종류), `warnZones`(분대 중심 기준 맞는 범위 [x0, x1]를 ±edge로 자른 것과 판정까지 남은 초 — slam/charge 1개, barrage 날아가는 탄마다 1개; 레거시 slamZone L150 "화면도 이 범위를 그린다"), `shield`(남은 초, absorbFrac) 또는 null, `action`(walk/hold/dash/stun/clash).
@@ -251,12 +266,12 @@ V0 L2 뭉치(데이터 예): active = [damage-mul {lerp:[1.12,1.25]}, gate-add-m
 
 | ID | 검증 |
 |---|---|
-| BT02-a | 합성 encounter: add +5 행 통과 → count+5; add −(count) → 0 → lost |
+| BT02-a | 합성 encounter: add +5 행 통과 → count+5; add −(count) → 0 → lost; arenaZ 행 포함/초과 거절; fire-gate floor(음수 포함), crate 공급 floor, 상한 적용, pierce 일반 적만·행/보스 흡수 |
 | BT02-b | 이동: axis 1 유지 시 x는 edge에서 멈춤; 가속 곡선 = moveTime 표와 ±1 tick |
-| BT04-a | 보스 hp 0 → won, stars 계산; 예고 중 구역 밖 이동 → 손실 0 |
+| BT04-a | 보스 hp 0 → won, stars 계산; 예고 중 구역 밖 이동 → 손실 0; 대체 조준 RNG 1회, slam/charge 경계 포함·투영 동일, phase 전환 유지, 공격 중복 금지; 실제 데이터 회피 가능성은 V04 |
 | BT06-a | loss → stars 0; aborted → aborted 결과 |
 | BT03-a | 스킬: 충전 전 입력 무시, cast 후 duration 동안 피해 ×value, uses 집계 |
-| V07/Q01 | 같은 config+입력열 → 같은 result·finalHash; A/B 세션 tick 교차 진행 = 각각 단독 결과 |
+| V07/Q01 | 같은 config+입력열 → 같은 result·finalHash; A/B 세션 tick 교차 진행 = 각각 단독 결과; 중복/건너뛴 live tick 거절 및 상태 무변경, 초기 cooldown/charge 0 |
 | V09 | 같은 tick 입력열을 프레임 묶음 1/2/5로 공급해도 동일 결과 |
 | V10 | project()/drainCues() 100회 호출 전후 snapshot().hash 동일 |
 | SV02-b | snapshot→restore→계속 = 중단 없는 실행과 동일 결과 |
