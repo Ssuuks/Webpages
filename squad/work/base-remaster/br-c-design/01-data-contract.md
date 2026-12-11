@@ -197,7 +197,7 @@ direct 패배 → penalty(1회) → retryAfterFailure ? open : failed(direct);  
 - **충돌 판정은 아트 데이터가 아니다.** 충돌 크기는 전투 규칙(적/보스/키트 수치, 투영 radius)이 소유한다. registry의 `render.hitArea`(정규화 rect, 선택)는 그림의 몸통을 그 충돌 크기에 **맞춰 그리기 위한 정렬 영역**일 뿐 시뮬레이션은 읽지 않는다(납품 계약 §3 “anchor·시각 범위는 hitbox를 자동 결정하지 않는다”와 정합). 현재 납품 스키마에는 이 필드가 없어 null — [아트 총괄]에 선택 필드 추가 요청. 프레임 duration도 표시용이며 발사/피격 타이밍은 전투 규칙이다.
 - **공개.** `reveal`은 binding `visibilityRef`를 조건으로 컴파일한 값(DIP-01 §4 문법). 도감/갤러리는 reveal 참일 때만, 장면 재생 중 표시는 장면 자체가 근거.
 - **음향.** 장면 `sound`/`music` step은 `audioCues`의 cue id를 참조한다. cue는 합성음 기호(`synth`, A16 이식 표) 또는 승인 오디오 슬롯(`assetKey`, kind audio) 중 하나. 합성음은 납품 manifest 대상이 아니다(납품 계약 §4).
-- **현황(납품 v1, sourceCommit b25896f).** demand 88(V0 2: 프롤로그 CG·뭉치 neutral 초상, V1 7, V2 12, V3 67), asset 0, binding 0. 따라서 V0 실행 registry는 비어 있고, 장면·전투는 renderer 기본 표현으로 끝까지 진행해야 한다(VN03). V0 전투/HUD 슬롯(병력·총알·게이트·적/보스·도로/배경·결과/HUD, 납품 계약 §5)은 demand 미등록 → [아트 총괄] 등록 요청. 모델은 manifest 행만 조회한다(이미지 열람 금지).
+- **현황(납품 v1, main #247 이후).** demand 108(V0 23 — 프롤로그 CG·뭉치 초상 + 전투/HUD 21: 분대·졸개·보스 normal/rage·뭉치 전투체·스킬 vfx·게이트 3종·탄·피격/보스 경고 vfx·원경/중경 배경·도로/모래 지형·HUD·스킬 아이콘·결과·조작 UI; V1 6, V2 12, V3 67), asset 0, binding 0. 종류는 모두 `ASSET_KINDS` 안(cg·portrait·sprite·background·vfx·ui·icon). 따라서 V0 실행 registry는 비어 있고, 장면·전투는 renderer 기본 표현으로 끝까지 진행해야 한다(VN03). 모델은 manifest 행만 조회한다(이미지 열람 금지, `inspect-design-data.mjs delivery-demands|delivery-assets|delivery-bindings`).
 
 ## 8. 수치·콘텐츠 중 “데이터 공급” 항목 (코드 변경 없이 들어오는 것)
 

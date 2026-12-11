@@ -46,7 +46,7 @@
 | SV02 | 복구·결정론 | 02, 04, 10 | app loop, sessions | V0 | V0-06, V0-12 | determinism.test(골든), scene.test / V07~V13, SV02-a/b | 계약완료·설계완료 |
 | SV03 | 폐기 설정 제거·신규 분리 | 01, 02 | compiler, idb | V0 | V0-03, V0-04 | state.test(legacy·rulesId 필드 거부), boundaries.test(squad/ import 금지), catalog.test(draft 거부) / V16, Q06, Q07-a | 계약완료(버전 간 변환 없음 — UD-03·DD31) |
 | DT01 | MD SSOT→승인 실행 데이터 | 01 | compiler, catalog | V0→V3 | V0-03, V1-01, V2-04, V3-09, V3-05 | catalog.test 전체 / DT01-a~e, Q07 | 계약완료·설계완료 |
-| AS01 | 에셋 ID·승인·대체 | 01, 09 | assets registry, release check | V0→V3 | V0-03, V0-08, V3-06 | catalog.test(슬롯 registry·alias·rect/clip) / AS01-a/b, V18/V19 | 계약완료(납품 계약 v1 승인 UD-05)·데이터대기(demand 88, binding 0, V0 전투/HUD demand 미등록) |
+| AS01 | 에셋 ID·승인·대체 | 01, 09 | assets registry, release check | V0→V3 | V0-03, V0-08, V3-06 | catalog.test(슬롯 registry·alias·rect/clip) / AS01-a/b, V18/V19 | 계약완료(납품 계약 v1 승인 UD-05)·데이터대기(demand 108 — V0 23, binding 0) |
 | HL01 | 미확정 수치 | 01 | profile dev/release | 전 단계 | — | catalog.test(release provisional 거부) | HOLD(데이터 승인 경계만 구현) |
 | HL02 | DLC | — | — | — | — | 범위 밖 확인 | HOLD(확장 경계: §2) |
 

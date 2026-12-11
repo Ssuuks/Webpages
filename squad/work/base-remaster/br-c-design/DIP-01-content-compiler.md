@@ -152,4 +152,4 @@ content/assets.ts (순수)
 
 ## 9. 데이터 공급 대기(HOLD 아님, 공급되면 코드 변경 없이 반영)
 
-P01 프롤로그/join_mungchi 및 이후 장면의 runtime 블록과 승인 기록, 스테이지/전투 수치 파일, 납품 manifest의 V0 binding(현재 demand 2·binding 0, V0 전투/HUD demand 미등록). V0 착수 시점에 공급이 없으면 V0-03 산출물은 합성 fixture 검증까지만 PASS이고 V01/V18은 HOLD로 남는다.
+P01 프롤로그/join_mungchi 및 이후 장면의 runtime 블록과 승인 기록, 스테이지/전투 수치 파일, 납품 manifest의 V0 binding(현재 V0 demand 23 — 전투/HUD 포함, #247 — binding 0). V0 착수 시점에 공급이 없으면 V0-03 산출물은 합성 fixture 검증까지만 PASS이고 V01/V18은 HOLD로 남는다.

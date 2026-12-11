@@ -66,7 +66,7 @@
 | P1 | 정산 통지 소실, runSeq 소유, 정산/reconcile 순서·종료 판정, 만료 auto 실패, 방어 보상 표, 데이터 출처 없는 값, 스냅숏 의미, 주석 불일치, starRules 위치, 오라클 과엄격, Date 검사 누락, V1~V3 read model 부재, cancel-start/abort-battle/ack-grants 알고리즘, 인연 단계 식 | 전부 반영(DD26~DD29, query.ts 화면별 view, DIP-02/04/05/06/08 갱신, 테스트 추가) |
 | P2 | 작업 ID 표기, 필드명 오타, 버전 해시 식, 주석, notice 발생 지점, 이름 충돌, 단계 순서 | 반영(01 §3.1 notice 표 등) |
 
-**후속 정렬(같은 날, main #242):** 아트 납품 manifest 계약과 에셋 계약을 맞췄다 — 슬롯(assetKey) registry, binding 기반 대체, hitbox 제거, 음향 cue 분리(DD30), 컴파일 규칙(DIP-01 §4-4), 표현 표(DIP-09 §4), UD-05 재정의. 설계 입력 도구에 `art-demands`·`art-assets`·`art-bindings` 조회를 등록했다(DIP-01·DIP-09 패킷).
+**후속 정렬(같은 날, main #242):** 아트 납품 manifest 계약과 에셋 계약을 맞췄다 — 슬롯(assetKey) registry, binding 기반 대체, hitbox 제거, 음향 cue 분리(DD30), 컴파일 규칙(DIP-01 §4-4), 표현 표(DIP-09 §4), UD-05 재정의. 설계 입력 도구에 `delivery-demands`·`delivery-assets`·`delivery-bindings` 조회를 쓴다(아트 측 #247 명칭으로 통일)(DIP-01·DIP-09 패킷).
 
 **설계 확정(같은 날, 사용자 승인):** UD-01~08 결정 반영 — 첫 방어 필수(`mandatory`), 버전 간 호환·마이그레이션 제거(rulesId·abandon 경로 삭제, `op:discard-active`, DD31), 해금 설명 장면 트리거 `feature-unlocked`(DD32), 후반 월드 메커닉 계약(cart·burner·shutter·lucky, behavior별 params 키 집합 DD33)과 DIP-04 §4.1~4.2 의미표, V2-08·V3-09~11 카드, 의존 3종 표·콘텐츠 범위 표·공급 요구(work-packages §1.1·§1.2·§8). 설계 작업은 여기서 종료한다.
 

@@ -74,7 +74,7 @@ SceneView.frame(PresentationFrame) 표시 규칙:
 | absent(dev만) | neutral과 같고 모서리에 “ASSET MISSING <slotId>” | neutral과 같음 + 같은 표시 | neutral |
 
 - 필수/선택: demand.required ∧ scope ≤ 빌드 scope인 슬롯이 registry에 없으면 release 컴파일이 실패한다(DIP-01 §4f, DIP-10 §4). 화면 코드는 required를 판단하지 않는다.
-- 납품 현황(v1): V0 demand 2(프롤로그 CG·뭉치 초상), binding 0, V0 전투/HUD demand 미등록. V0 개발은 위 builtin/absent 표현으로 끝까지 진행하고(VN03), V0 release는 아트 binding 공급까지 HOLD.
+- 납품 현황(v1, #247 이후): V0 demand 23(프롤로그 CG·뭉치 초상 + 전투/HUD 21), binding 0. V0 개발은 위 builtin/absent 표현으로 끝까지 진행하고(VN03), V0 release는 아트 binding 공급까지 HOLD.
 - 개발 측 해석 3건(아트 총괄 확인 요청, 확인 전에는 이 해석으로 구현): (1) `visibilityRef` 문법 = `public` | `scene:` | `actor:` | `stage:` | `feature:` + id(DIP-01 §4c) (2) `portrait_text`/`silhouette`/`neutral` = 이미지 없는 renderer 기본 표현(위 표) (3) `world-m` = 전투/마을 투영의 월드 단위. 추가 요청 1건: 납품 스키마 `render`에 선택 필드 `hitArea`(정규화 rect, 충돌 정렬용) — 없으면 null로 처리.
 - 공개 가드(VN05): 도감/썸네일은 asset.reveal 참 ∧ 해당 장면 read일 때만. 장면 재생 중 표시는 장면 자체가 공개 근거.
 - 로드 예산(목표, 구현 시 실측 확정): 첫 화면 ≤ 1.5MB 전송, 장면 진입 전 해당 장면 에셋 preload, 디코드 실패는 fallback으로 진행(흐름을 막지 않는다).

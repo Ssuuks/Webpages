@@ -135,9 +135,9 @@
         "scene-index",
         "character-art",
         "art-scenes",
-        "art-demands",
-        "art-assets",
-        "art-bindings"
+        "delivery-demands",
+        "delivery-assets",
+        "delivery-bindings"
       ],
       "codeProbes": [
         {
@@ -1724,7 +1724,8 @@
         "기존 195×422 논리 화면/픽셀 에셋·LOD·아틀라스는 성능 비교 시작점. 390×844/실기기 화면에서 터치·resize·배경전환·실제 프레임 검증.",
         "audio.js unlock/sfx, music.js SONGS/createMusic은 독립 가치 높음. 사용자 제스처 unlock/무음, 배경 suspend, cue dedupe. 새 게임 tick에 오디오 시간이 개입하면 안 된다.",
         "manifest에는 RECOMMENDED/REFERENCE/ALTERNATIVE/BACKUP/SUPERSEDED 등 상태가 혼재. 실물 파일·채택·공개 검수 없이 candidate를 런타임에 넣지 않는다. V0 SW 등록 없음; old SW가 squad- 접두사를 삭제한다.",
-        "개발·설계 모델은 이미지 원본/갤러리/inline raster·base64를 직접 읽지 않고 통합 manifest의 관련 행만 사용. 메타데이터 부족·사용자 채택 미확정이면 아트 총괄에 요청하여 HOLD 또는 승인 대체. 직접 시각 검증은 아트 전담 및 지정된 실제 화면 검증만."
+        "개발·설계 모델은 이미지 원본/갤러리/inline raster·base64를 직접 읽지 않고 통합 manifest의 관련 행만 사용. 메타데이터 부족·사용자 채택 미확정이면 아트 총괄에 요청하여 HOLD 또는 승인 대체. 직접 시각 검증은 아트 전담 및 지정된 실제 화면 검증만.",
+        "ART-DELIVERY.json의 승인 binding을 우선. ART-LEGACY-MIGRATION.json은 기존 그래픽 이관용 일회성 HOLD 대기열로, 기존 제작물 대조/결손만 확인하고 runtime 입력으로 사용하지 않는다."
       ],
       "reuse": [
         "투영/formation/LOD 및 atlas/raster sprites",
@@ -1864,6 +1865,13 @@
         }
       ],
       "dataSources": [
+        "delivery-demands",
+        "delivery-assets",
+        "delivery-bindings",
+        "legacy-art-files",
+        "legacy-art-links",
+        "legacy-art-batches",
+        "legacy-art-bosses",
         "character-art",
         "art-scenes",
         "art-characters",
@@ -1872,9 +1880,9 @@
         "remaster-files",
         "remaster-v13",
         "remaster-batch",
-        "art-demands",
-        "art-assets",
-        "art-bindings"
+        "legacy-art-bond-review",
+        "legacy-art-selected-v13",
+        "legacy-art-town-slots"
       ],
       "codeProbes": [
         {
@@ -2353,7 +2361,7 @@
       "note": "구 커브 기준선, 신규 stage 길이/성장 재보정."
     },
     {
-      "id": "art-demands",
+      "id": "delivery-demands",
       "path": "squad/art-concepts/ART-DELIVERY.json",
       "mode": "current",
       "kind": "json",
@@ -2371,10 +2379,10 @@
         "status",
         "notes"
       ],
-      "note": "아트 총괄 단일 소유 납품 manifest(ART-HANDOFF-CONTRACT). metadata only. 슬롯 요구 행. status REQUESTED/HOLD는 실행 registry 아님. --match scope=V0 / assetKey=..."
+      "note": "Current manual demand. Not adoption."
     },
     {
-      "id": "art-assets",
+      "id": "delivery-assets",
       "path": "squad/art-concepts/ART-DELIVERY.json",
       "mode": "current",
       "kind": "json",
@@ -2390,10 +2398,10 @@
         "animation",
         "review"
       ],
-      "note": "아트 총괄 단일 소유 납품 manifest(ART-HANDOFF-CONTRACT). metadata only. rendition 행(파일 경로·bytes·sha256·치수는 도구 검증 값). review.adoption=APPROVED ∧ artReview=PASS만 실행 대상."
+      "note": "Actual delivery; use only approved binding and verified metadata."
     },
     {
-      "id": "art-bindings",
+      "id": "delivery-bindings",
       "path": "squad/art-concepts/ART-DELIVERY.json",
       "mode": "current",
       "kind": "json",
@@ -2402,12 +2410,133 @@
         "demandId",
         "assetKey",
         "status",
-        "visibilityRef",
         "assetId",
+        "visibilityRef",
         "fallback",
         "approvalRef"
       ],
-      "note": "아트 총괄 단일 소유 납품 manifest(ART-HANDOFF-CONTRACT). metadata only. 슬롯→rendition/승인 대체. HOLD 제외, APPROVED_ASSET/APPROVED_FALLBACK/OMIT_APPROVED만 compiler 입력."
+      "note": "Current approved slot binding or HOLD."
+    },
+    {
+      "id": "legacy-art-files",
+      "path": "squad/art-concepts/ART-LEGACY-MIGRATION.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/files",
+      "fields": [
+        "assetId",
+        "file",
+        "owner",
+        "category",
+        "semantic",
+        "legacyMetadata",
+        "visualEvidence",
+        "sourceRefs",
+        "missing",
+        "status"
+      ],
+      "note": "One-time migration evidence, HOLD only; not production or runtime approval."
+    },
+    {
+      "id": "legacy-art-links",
+      "path": "squad/art-concepts/ART-LEGACY-MIGRATION.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/candidateLinks",
+      "fields": [
+        "demandId",
+        "assetKey",
+        "candidateAssetIds",
+        "componentCandidateAssetIds",
+        "conflictingCandidateAssetIds",
+        "coverage",
+        "legacySlotRefs",
+        "reviewNotes",
+        "candidateReview",
+        "status",
+        "reason"
+      ],
+      "note": "Candidate associations, not bindings."
+    },
+    {
+      "id": "legacy-art-batches",
+      "path": "squad/art-concepts/ART-LEGACY-MIGRATION.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/batchDetails",
+      "fields": [
+        "path",
+        "gitBlobSha",
+        "metadata",
+        "records",
+        "status"
+      ],
+      "note": "Legacy grid/frame and file metadata; narrow to specific batch."
+    },
+    {
+      "id": "legacy-art-bosses",
+      "path": "squad/art-concepts/ART-LEGACY-MIGRATION.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/bossSheets",
+      "fields": [
+        "assetId",
+        "subjectId",
+        "variant",
+        "frames",
+        "status"
+      ],
+      "note": "B02 frame rectangles; anchor/timing/approval unresolved."
+    },
+    {
+      "id": "legacy-art-bond-review",
+      "path": "squad/art-concepts/ART-LEGACY-MIGRATION.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/bondScenes",
+      "fields": [
+        "sceneId",
+        "actorId",
+        "legacyStatus",
+        "assetIds",
+        "legacyRequiredSeen",
+        "latestSource",
+        "cueTextMatches",
+        "requiredSeenMatches",
+        "reviewDisposition"
+      ],
+      "note": "55 scene metadata checks; no image approval."
+    },
+    {
+      "id": "legacy-art-selected-v13",
+      "path": "squad/art-concepts/ART-LEGACY-MIGRATION.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/selectedV13",
+      "fields": [
+        "assetId",
+        "sourceRef",
+        "scale",
+        "legacyCell",
+        "legacyGrid",
+        "frameRects",
+        "status"
+      ],
+      "note": "20 previously selected test renditions; not approved delivery."
+    },
+    {
+      "id": "legacy-art-town-slots",
+      "path": "squad/art-concepts/ART-LEGACY-MIGRATION.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/townAtlas/slots",
+      "fields": [
+        "legacySlot",
+        "cropRect",
+        "legacyDisplaySize",
+        "unit"
+      ],
+      "note": "Old town atlas crop and legacy scale; new worldSize not inferred."
     }
   ]
 }
