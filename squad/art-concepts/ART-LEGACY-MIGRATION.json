@@ -12067,7 +12067,9 @@
         "mime": "image/png",
         "bytes": 518,
         "gitBlobSha": "803cd5bac41014fb4fa974a6a10668f84b57dbb3",
-        "sha256": "5ac0ebe96f0decb597d5b22132453c37d823b984920f54e1f149e902277d0741"
+        "sha256": "5ac0ebe96f0decb597d5b22132453c37d823b984920f54e1f149e902277d0741",
+        "width": 42,
+        "height": 28
       },
       "sourceRefs": [
         {
@@ -12092,9 +12094,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.soldier.soldier.source.v01.png.66c813dc1e0e",
@@ -13187,7 +13189,9 @@
         "mime": "image/png",
         "bytes": 8038,
         "gitBlobSha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218",
-        "sha256": "2ab74a84839077c1674b0e2f20e3010d087c5d0529908a296be78d7ed38bb079"
+        "sha256": "2ab74a84839077c1674b0e2f20e3010d087c5d0529908a296be78d7ed38bb079",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
@@ -13212,9 +13216,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.enemies.runner.runner.size.test.v01.png.2e8b957e5615",
@@ -13223,7 +13227,9 @@
         "mime": "image/png",
         "bytes": 2417,
         "gitBlobSha": "2e8b957e56151741c678206af93c7b47dbae5b19",
-        "sha256": "28a14b112275b03e076fab0624b0262759526a5def58245374b51b4bc80d85a6"
+        "sha256": "28a14b112275b03e076fab0624b0262759526a5def58245374b51b4bc80d85a6",
+        "width": 42,
+        "height": 30
       },
       "sourceRefs": [
         {
@@ -13248,9 +13254,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.enemies.runner.runner.source.v01.png.5a346c6261e5",
@@ -13643,7 +13649,9 @@
         "mime": "image/png",
         "bytes": 730,
         "gitBlobSha": "25ce5f2418359e428fd17693ef7f563c76a989fd",
-        "sha256": "6d930c43d653aa389c2b30e586bbbb9fa90d17758b0b9ff38dbf184c9fef14bc"
+        "sha256": "6d930c43d653aa389c2b30e586bbbb9fa90d17758b0b9ff38dbf184c9fef14bc",
+        "width": 18,
+        "height": 22
       },
       "sourceRefs": [
         {
@@ -13668,9 +13676,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.heroines.hero.cat.hero.cat.rear.master.36x44.test.v01.png.9ce2021508e0",
@@ -13795,7 +13803,9 @@
         "mime": "image/png",
         "bytes": 833,
         "gitBlobSha": "f501b337c921e05c4c2da8797ea8588663c3630d",
-        "sha256": "3f2b65bd557bd182c9beb18066ca0cc181df854625ebafbb79676e560127e7e1"
+        "sha256": "3f2b65bd557bd182c9beb18066ca0cc181df854625ebafbb79676e560127e7e1",
+        "width": 18,
+        "height": 22
       },
       "sourceRefs": [
         {
@@ -13820,9 +13830,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.heroines.hero.fox.hero.fox.rear.master.36x44.test.v01.png.11f29c9ce029",
@@ -14055,7 +14065,9 @@
         "mime": "image/png",
         "bytes": 920,
         "gitBlobSha": "ca48ddec34fa997e9f8c80970ae7fd4217f5de08",
-        "sha256": "5323eb67e847b0c516818f92f0ab6f20dd7bca3bd98bc9b33c6b9203161b3492"
+        "sha256": "5323eb67e847b0c516818f92f0ab6f20dd7bca3bd98bc9b33c6b9203161b3492",
+        "width": 18,
+        "height": 22
       },
       "sourceRefs": [
         {
@@ -14080,9 +14092,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.heroines.hero.nabi.hero.nabi.rear.master.36x44.test.v01.png.59866227839f",
@@ -14163,7 +14175,9 @@
         "mime": "image/png",
         "bytes": 827,
         "gitBlobSha": "6fa5f09c155d48f9770098a1581496d5aa7d21f0",
-        "sha256": "aff0b1b20390b8abb98a932675bbffcdc8527fa4daf727499d34a81f0654bba6"
+        "sha256": "aff0b1b20390b8abb98a932675bbffcdc8527fa4daf727499d34a81f0654bba6",
+        "width": 18,
+        "height": 22
       },
       "sourceRefs": [
         {
@@ -14188,9 +14202,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.heroines.hero.newt.hero.newt.rear.18x22.test.v12.png.a16e7c58e7b0",
@@ -14199,7 +14213,9 @@
         "mime": "image/png",
         "bytes": 716,
         "gitBlobSha": "a16e7c58e7b0a98ae4e0a39a81b911442ea49dfd",
-        "sha256": "29d2782c142df36a4569ddfe44cc10f89f637f4896cfb3fcbe78af711815c17f"
+        "sha256": "29d2782c142df36a4569ddfe44cc10f89f637f4896cfb3fcbe78af711815c17f",
+        "width": 18,
+        "height": 22
       },
       "sourceRefs": [
         {
@@ -14224,9 +14240,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.heroines.hero.newt.hero.newt.rear.36x44.test.v11.png.170c81398084",
@@ -14466,7 +14482,9 @@
         "mime": "image/png",
         "bytes": 901,
         "gitBlobSha": "1bc3344ab10d226eebf73d3474e154b1689b47df",
-        "sha256": "6250807c81c832c7dfedf716b46c3a29c859deefcd2d2529e3a5958868955eca"
+        "sha256": "6250807c81c832c7dfedf716b46c3a29c859deefcd2d2529e3a5958868955eca",
+        "width": 18,
+        "height": 22
       },
       "sourceRefs": [
         {
@@ -14491,9 +14509,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.heroines.hero.penguin.hero.penguin.rear.master.36x44.test.v01.png.b3339a999bf0",
@@ -14574,7 +14592,9 @@
         "mime": "image/png",
         "bytes": 904,
         "gitBlobSha": "67728b143102cd2177c34253e215f92f7388fed2",
-        "sha256": "664484f0a0803cd025055c294bae44d439dcec75440f22b46c1735a932c15f6a"
+        "sha256": "664484f0a0803cd025055c294bae44d439dcec75440f22b46c1735a932c15f6a",
+        "width": 18,
+        "height": 22
       },
       "sourceRefs": [
         {
@@ -14599,9 +14619,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.heroines.hero.puppy.hero.puppy.rear.18x22.test.v13.png.6753bfd1cabd",
@@ -14610,7 +14630,9 @@
         "mime": "image/png",
         "bytes": 813,
         "gitBlobSha": "6753bfd1cabdb58bac42f6f146411fa3b18ee9de",
-        "sha256": "1d462396fccdcd3fd2e942db8099d975ebccf53e32393d2b08464461ee026e2b"
+        "sha256": "1d462396fccdcd3fd2e942db8099d975ebccf53e32393d2b08464461ee026e2b",
+        "width": 18,
+        "height": 22
       },
       "sourceRefs": [
         {
@@ -14635,9 +14657,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.heroines.hero.puppy.hero.puppy.rear.36x44.test.v11.png.97777608e51d",
@@ -14877,7 +14899,9 @@
         "mime": "image/png",
         "bytes": 718,
         "gitBlobSha": "b74a386bba225cfc8b7bac5084e5e8ed52e9575f",
-        "sha256": "ddad8f34e2e1e4b8e076704ff2c21ba82fe14287dca0cedd30742b79215c48f7"
+        "sha256": "ddad8f34e2e1e4b8e076704ff2c21ba82fe14287dca0cedd30742b79215c48f7",
+        "width": 18,
+        "height": 22
       },
       "sourceRefs": [
         {
@@ -14902,9 +14926,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.heroines.hero.sprite.hero.sprite.rear.36x44.test.v11.png.1e0aa8f4c098",
@@ -15982,7 +16006,9 @@
         "mime": "image/png",
         "bytes": 640,
         "gitBlobSha": "a92ae45364b8c092b8f1a8114d07c374bf4ca34b",
-        "sha256": "9ce9755ac2157a2d3c5fbacaa64d105bfb72cc0ddb262fd0a5cc0bab5588fbd7"
+        "sha256": "9ce9755ac2157a2d3c5fbacaa64d105bfb72cc0ddb262fd0a5cc0bab5588fbd7",
+        "width": 16,
+        "height": 16
       },
       "sourceRefs": [
         {
@@ -16007,9 +16033,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.regions.sand.pass.sand.pass.cracked.road.swatch.v01.png.5e3d5c663559",
@@ -16378,7 +16404,9 @@
         "mime": "image/png",
         "bytes": 249,
         "gitBlobSha": "9e5167cb2ba9fe3cfea6a45b4cf6c6db1df8be72",
-        "sha256": "e75fb5b1dc6897739b1c8426bb0fc590ce164e7fe7b10007387b0986979a6e42"
+        "sha256": "e75fb5b1dc6897739b1c8426bb0fc590ce164e7fe7b10007387b0986979a6e42",
+        "width": 16,
+        "height": 16
       },
       "sourceRefs": [
         {
@@ -16403,9 +16431,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.regions.sand.pass.sand.pass.road.repeat.test.v03.png.44e383603bdd",
@@ -16414,7 +16442,9 @@
         "mime": "image/png",
         "bytes": 447,
         "gitBlobSha": "44e383603bdd75696887c0be5f6ed8336f4a2bb7",
-        "sha256": "97dd7c59164893c254f9909fc62eb00e84f7c2d96d1b5e9646bd2662a04642de"
+        "sha256": "97dd7c59164893c254f9909fc62eb00e84f7c2d96d1b5e9646bd2662a04642de",
+        "width": 16,
+        "height": 16
       },
       "sourceRefs": [
         {
@@ -16439,9 +16469,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.regions.sand.pass.sand.pass.road.swatch.v01.png.800eeb772c2e",
@@ -16522,7 +16552,9 @@
         "mime": "image/png",
         "bytes": 585,
         "gitBlobSha": "0a69dbdce14ba97cbd4983c548890423ff7ae639",
-        "sha256": "888ab9ec28f1b026d83ed46e66cbf42bb7c48650e30c087196d02453f00c4706"
+        "sha256": "888ab9ec28f1b026d83ed46e66cbf42bb7c48650e30c087196d02453f00c4706",
+        "width": 16,
+        "height": 16
       },
       "sourceRefs": [
         {
@@ -16547,9 +16579,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.regions.sand.pass.sand.pass.rock.swatch.v01.png.249a7ef943ef",
@@ -16630,7 +16662,9 @@
         "mime": "image/png",
         "bytes": 646,
         "gitBlobSha": "59f6fd5e10acc7c70e95847fea6a5e60cf3d655a",
-        "sha256": "78b930db58464c2901a99b55fcc163f7619cfa025656ab353814e01683db6017"
+        "sha256": "78b930db58464c2901a99b55fcc163f7619cfa025656ab353814e01683db6017",
+        "width": 16,
+        "height": 16
       },
       "sourceRefs": [
         {
@@ -16655,9 +16689,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.regions.sand.pass.sand.pass.sand.crop.v03.png.bb26ab8a4928",
@@ -16702,7 +16736,9 @@
         "mime": "image/png",
         "bytes": 626,
         "gitBlobSha": "960bea0e97a73f1d03564d2017fa5dac67e12ef1",
-        "sha256": "c5ed7201e97588ccff7a1d6adda9c489268d776916df3b936ca002aea71914de"
+        "sha256": "c5ed7201e97588ccff7a1d6adda9c489268d776916df3b936ca002aea71914de",
+        "width": 16,
+        "height": 16
       },
       "sourceRefs": [
         {
@@ -16727,9 +16763,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.regions.sand.pass.sand.pass.sand.swatch.v01.png.d1f5af59b7a9",
@@ -41217,7 +41253,7 @@
   "summary": {
     "files": 446,
     "recordedSha256": 446,
-    "recordedDimensions": 301,
+    "recordedDimensions": 319,
     "characterImages": 93,
     "sourceChangedBondScenes": 55,
     "batchManifests": 71,
@@ -41234,7 +41270,7 @@
     "metadataMismatches": 0,
     "approvedAssets": 0,
     "approvedBindings": 0,
-    "byteVerified": 187,
+    "byteVerified": 205,
     "bondCueTextMatches": 55,
     "bondGuardMatches": 48,
     "sceneMappingConflicts": 4
@@ -42174,6 +42210,96 @@
       "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-size-test-14x15-v01.png",
       "w": 42,
       "h": 30
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-size-test-v01.png",
+      "w": 42,
+      "h": 30
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+      "w": 84,
+      "h": 60
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-road-repeat-test-indexed-v03.png",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-road-repeat-test-v03.png",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/allies/soldier/soldier-size-test-indexed-v01.png",
+      "w": 42,
+      "h": 28
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-rock-repeat-test-v03.png",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-sand-repeat-test-v03.png",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-cracked-road-repeat-test-v03.png",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/regions/sand-pass/sand-pass-sand-alt-repeat-test-v03.png",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/heroines/hero_newt/hero_newt-rear-18x22-test-v12.png",
+      "w": 18,
+      "h": 22
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/heroines/hero_sprite/hero_sprite-rear-18x22-test-v11.png",
+      "w": 18,
+      "h": 22
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/heroines/hero_cat/hero_cat-rear-master-18x22-test-v01.png",
+      "w": 18,
+      "h": 22
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/heroines/hero_puppy/hero_puppy-rear-18x22-test-v13.png",
+      "w": 18,
+      "h": 22
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/heroines/hero_newt/hero_newt-rear-18x22-test-v11.png",
+      "w": 18,
+      "h": 22
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/heroines/hero_fox/hero_fox-rear-master-18x22-test-v01.png",
+      "w": 18,
+      "h": 22
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/heroines/hero_penguin/hero_penguin-rear-master-18x22-test-v01.png",
+      "w": 18,
+      "h": 22
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/heroines/hero_puppy/hero_puppy-rear-18x22-test-v11.png",
+      "w": 18,
+      "h": 22
+    },
+    {
+      "path": "squad/art-concepts/remaster/v13/heroines/hero_nabi/hero_nabi-rear-master-18x22-test-v01.png",
+      "w": 18,
+      "h": 22
     }
   ],
   "sceneMappingConflicts": [
