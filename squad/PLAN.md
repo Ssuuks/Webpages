@@ -49,7 +49,7 @@ ST-01과 ST-02는 독립적으로 진행할 수 있다. ST-02는 AS-IS를 구현
 
 ## 2. 지금 코드 지도
 
-현재 코드 사실은 고정 기준 AS-IS 분석에서 관리한다. [#276 분석용 코드 지도](https://github.com/Ssuuks/Webpages/blob/852774c98665797137cc8087a9433403dfa4b3c1/squad/work/base-remaster/br-c-functional-analysis/ASIS-CODE-MAP.md) 및 [#275 기능맵](https://github.com/Ssuuks/Webpages/pull/275) 참조. [ENGINE.md](ENGINE.md)와 [이전 코드 지도](PLAN-ARCHIVE-20261211.md#2-지금-코드-지도)는 비교 참고이며 현재 코드와 충돌 시 고정 SHA의 코드 근거 우선. 분석용 #276 SHA를 제품 소스 또는 출시 근거로 사용하지 않는다. 구조 확정 후 모듈 지도는 승인된 상세 설계/실제 코드로 갱신한다.
+현재 코드 사실은 고정 기준 AS-IS 분석에서 관리한다. [#276 분석용 코드 지도](https://github.com/Ssuuks/Webpages/blob/28f242b5306650b6f7ebbf2010989cf5365165b8/squad/work/base-remaster/br-c-functional-analysis/ASIS-CODE-MAP.md) 및 [#275 기능맵](https://github.com/Ssuuks/Webpages/pull/275) 참조. [ENGINE.md](ENGINE.md)와 [이전 코드 지도](PLAN-ARCHIVE-20261211.md#2-지금-코드-지도)는 비교 참고이며 현재 코드와 충돌 시 고정 SHA의 코드 근거 우선. 분석용 #276 SHA를 제품 소스 또는 출시 근거로 사용하지 않는다. 구조 확정 후 모듈 지도는 승인된 상세 설계/실제 코드로 갱신한다.
 
 ## 3. 진척과 남은 일
 
