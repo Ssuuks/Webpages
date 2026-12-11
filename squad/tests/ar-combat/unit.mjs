@@ -55,3 +55,61 @@ test('B04: BattleStep threats use the composed contact resolver and existing bit
  assert.equal(b.foes[0].alive,false);
  assert.ok(b.ev.find(e=>e.t==='bite'));
 });
+
+test('B05: live BattleStep consumes projected kit stat, duration, charge and restores them', () => {
+ const hero = {id:'mate:mungchi',level:5,kitId:'lead-kit:mungchi',stat:{pump:1.4,dmg:2.2,guard:0.1},star:3,
+   startingChargeFloor:1,cooldownBase:20,cooldownMultiplier:0.8,durationBase:7,skillRef:{kitId:'lead-kit:mungchi',slot:'active'}};
+ const loadout={mode:'campaign',hero,supports:[{id:'mate:nabi',level:4,chance:0.42}],resonance:{},start:48,fire:2,ammo:null,gun:null};
+ const state=core.newGame(core.prepareLevel(8),{projectedLoadout:loadout});
+ assert.equal(state.hero.charge,1);
+ assert.equal(state.pet.projectedChance,0.42);
+ core.step(state,{skill:true,dir:0});
+ assert.equal(state.hero.act,7);
+ assert.equal(core.heroDmg(state),2.2);
+ const restored=core.restore(core.snapshot(state));
+ assert.equal(core.heroDmg(restored),2.2);
+ assert.equal(restored.pet.projectedChance,0.42);
+ assert.equal(restored.hero.projected.cd,20);
+ assert.throws(()=>core.newGame(core.prepareLevel(8),{projectedLoadout:{...loadout,hero:{...hero,kitId:'lead-kit:wrong'}}}),/kit reference/);
+});
+
+test('B04: nonlegacy opponent ID executes compiled ranged behavior in the wind command',async()=>{
+ const {createOpponents}=await import('../../assets/battle/opponents.js');
+ const {battleBehaviors}=await import('../../assets/catalog/combat-data.js');
+ const alias={namespace:'opponent',id:'opponent:test-ranged',source:'fixture',data:{behavior:'ranged'}};
+ const catalog=compileCombatCatalog([alias],'fixture');
+ const opponents=createOpponents({opponentBehavior:battleBehaviors(catalog,'opponent')},{});
+ const f={kind:'test-ranged',x:0};
+ opponents.pushFoeByWind(f,1);
+ assert.equal(f.x,0);
+ opponents.pushFoeByWind({kind:'test-heavy',x:0},1);
+});
+
+test('B05: phase 06 invokes skill.cast once only when readiness admits the cast',async()=>{
+ const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const casts=[];
+ const slots=createModifierSlots([{slot:'skill.cast',ordinal:0,owner:'test',apply:(_,facts)=>casts.push(facts)}]);
+ const s=core.newGame(core.prepareLevel(8),{start:48,hero:{id:'mungchi',lv:5}});
+ const step=core.createLegacyBattleShell({}, {slots});
+ step(s,{skill:true,dir:0});
+ assert.deepEqual(casts,[]);
+ s.hero.charge=1;
+ step(s,{skill:true,dir:0});step(s,{skill:true,dir:0});
+ assert.deepEqual(casts,[{heroId:'mungchi',behavior:'charge-horn',duration:5}]);
+});
+
+test('B04: hit modifier is active in parent projectile step but no registry leaks after return',async()=>{
+ const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const hits=[];
+ const slots=createModifierSlots([{slot:'damage.hit',ordinal:0,owner:'test',apply:(n,facts)=>{hits.push([n,facts]);return n*2;}}]);
+ const one=core.newGame(core.prepareLevel(1),{start:48});
+ one.foes=[{id:987,kind:'grunt',x:0,z:4,hp:100,max:100,r:.8,spd:0,awake:true,alive:true}];
+ one.bullets=[{x:0,z:3.3,d:0,dmg:10,hm:1}];
+ const two=core.restore(core.snapshot(one));
+ core.createLegacyBattleShell({}, {slots})(one,{dir:0});
+ core.step(two,{dir:0});
+ assert.equal(hits.length,1);
+ assert.equal(hits[0][1].targetId,987);
+ assert.equal(one.foes[0].hp,80);
+ assert.equal(two.foes[0].hp,90);
+});

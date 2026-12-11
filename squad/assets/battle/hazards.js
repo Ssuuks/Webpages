@@ -1,3 +1,4 @@
+import {runBattleSlot} from './turn-context.js';
 import {MARK_AHEAD, LANES} from './terrain.js';
 import {SQUAD_DEPTH, hitHalf, SOLDIER_HP, touches} from './geometry.js';
 import {overlap, clamp} from '../kernel/math.js';
@@ -6,7 +7,7 @@ import {DT} from '../kernel/contracts.js';
 // B03 rule execution. Bound once at the composition root; no reverse import into core.
 export function createHazards(rules, ports) {
   const {FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}=rules;
-  const {acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock}=ports;
+  const {markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock}=ports;
 
   function zonesUpdate(s) {
     const q = s.squad;
@@ -23,26 +24,25 @@ export function createHazards(rules, ports) {
     return idx;
   }
 
-  function rowsUpdate(s, gainBonus) {
-    const q = s.squad;
-    for (const row of s.rows) {
-      if (row.done || q.z < row.z) continue;
+  function rowsUpdate(rows, gate) {
+    for (const row of rows) {
+      if (row.done || gate.z() < row.z) continue;
       row.done = true;
-      const idx = pickCell(row, q.x);
+      const x = gate.x(), idx = pickCell(row, x);
       row.chosen = idx;
-      const c = row.cells[idx];
-      const before = q.n;
-      const after = applyOp(before, c.op, c.v, nMax(s));
-      s.stats.gates++;
-      // alt: 이 순간 줄의 칸마다 결과(쏴서 올린 값 그대로) — 근소한 패배 화면의 '다른 칸이었다면'
-      emit(s, { t: 'gate', op: c.op, v: c.v, k: c.k, before, after, good: after >= before, x: (c.x0 + c.x1) / 2, z: row.z, row: row.id, alt: row.cells.map((d) => applyOp(before, d.op, d.v, nMax(s))) });
-      if (s.endless) segAcc(s).gate += after - before;
-      if (after > before) gain(s, after - before + gainBonus(c.op, after - before), q.x, row.z, 'gate');   // 단계 4 지원 뭉치 '응원 나팔'(그 지원이 있을 때만)
-      else if (after < before) {
-        if (after <= 0) { lose(s, before, 'gate'); }
-        else lose(s, before - after, 'gate');
+      const cell = row.cells[idx], before = gate.count(), maximum = gate.maximum();
+      const after = applyOp(before, cell.op, cell.v, maximum);
+      gate.countGate();
+      gate.emit({t:'gate',op:cell.op,v:cell.v,k:cell.k,before,after,good:after>=before,
+        x:(cell.x0+cell.x1)/2,z:row.z,row:row.id,alt:row.cells.map(c=>applyOp(before,c.op,c.v,maximum))});
+      gate.recordDelta(after-before);
+      if (after > before) {
+        const increase = after-before;
+        gate.gain(increase + gate.bonus(cell.op,increase),x,row.z);
+      } else if (after < before) {
+        gate.lose(after<=0 ? before : before-after);
       }
-      if (c.op === 'unit' && q.n > 0) addSpecial(s, c.k, 'gate', q.x, row.z);
+      if (cell.op==='unit' && gate.count()>0) gate.addSpecial(cell.k,x,row.z);
     }
   }
 
@@ -111,9 +111,8 @@ export function createHazards(rules, ports) {
       if (B && PHYS.saw) for (const f of s.foes) {   // 톱날은 좀비도 벤다
         if (!f.alive || f.kind === 'spit' || Math.abs(f.z - w.z) > 2) continue;
         if (!touches(w.x - f.x, w.z - f.z, f.r * FOE_HX, f.r, w.w / 2, SAW_HD)) continue;
-        const bit = f.sawB || (f.sawB = []);
         let d = f.max * PHYS.sawRate * DT;
-        if (!bit.includes(w.id)) { bit.push(w.id); d += f.max * PHYS.sawBite; emit(s, { t: 'sawFoe', x: f.x, z: f.z }); meshAdd(s, 'saw', f.x, f.z); }
+        if (markSawContact(f,w.id)) { d += f.max * PHYS.sawBite; emit(s, { t: 'sawFoe', x: f.x, z: f.z }); meshAdd(s, 'saw', f.x, f.z); }
         hitFoe(s, f, relicOn(s, 'resonator') ? d * RELICS.resonator.v : d, 'saw');
       }
       if (touches(w.x - q.x, w.z - q.z, hitHalf(R), SQUAD_DEPTH * R, w.w / 2, SAW_HD)) {
@@ -121,6 +120,7 @@ export function createHazards(rules, ports) {
         if (B && !w.bit && q.n > 0) {   // 49절: 처음 닿는 순간 한 입 — 스치기만 해도, 가속돼 빨리 지나가도 이만큼은 잃는다
           w.bit = 1;
           const k = Math.max(1, Math.round(q.n * SAW2.bite));
+          runBattleSlot(s,'hazard.hit',undefined,{kind:'saw',id:w.id,count:k});
           emit(s, { t: 'sawBite', n: k, x: w.x, z: w.z });
           lose(s, k, 'saw', w.x, w.z);
         }
@@ -391,5 +391,30 @@ export function createHazards(rules, ports) {
     }
   }
 
-  return Object.freeze({zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums});
+  function pullGate(s) {
+    const q = s.squad;
+    let row = null;
+    for (const r of s.rows) if (!r.done && r.z > q.z + 1 && (!row || r.z < row.z)) row = r;
+    if (!row) return;
+    for (const c of row.cells) {
+      if (c.op !== 'add' || c.v >= c.cap) continue;
+      const was = c.v, x = (c.x0 + c.x1) / 2;
+      c.v = c.cap; c.acc = 0; c.hitT = s.t;
+      emit(s, { t: 'tick', row: row.id, v: c.v, x, z: row.z });
+      if (was <= 0 && c.v > 0 && c.v0 < 0) { s.stats.flips++; emit(s, { t: 'flip', row: row.id, v: c.v, cap: c.cap, x, x0: c.x0, x1: c.x1, z: row.z }); }
+      if (c.v0 < 0 && c.cap > 0) emit(s, { t: 'capped', row: row.id, v: c.v, x, z: row.z });
+    }
+    emit(s, { t: 'paper', row: row.id, x: q.x, z: row.z });
+  }
+
+  function spawnProp(s,prop) {
+    s.props.push(prop);
+  }
+
+  function acidProp(prop, stacks, until) {
+    prop.acid=stacks;
+    prop.acT=until;
+  }
+
+  return Object.freeze({acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums});
 }

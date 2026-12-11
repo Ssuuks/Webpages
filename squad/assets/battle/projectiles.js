@@ -1,12 +1,14 @@
+import {allocateBattleId} from './state.js';
 import {clamp, overlap} from '../kernel/math.js';
 import {DT} from '../kernel/contracts.js';
 import {rand} from '../kernel/rng.js';
-import {turnContext} from './turn-context.js';
+import {runBattleSlot,turnContext} from './turn-context.js';
 
 // B02 rule execution. Bound once at the composition root; no reverse import into core.
 export function createProjectiles(rules, ports) {
-  const {catalog, AMMO, BOSS_HIT, BUILD, BULLET_RANGE, BULLET_SPEED, COMBOS, ENH, FX_CHAIN, FX_CHAIN_MAX, FX_HEAT, FX_NEW, OBSTACLES, PET_CRIT, PET_FAR, PET_FAR_AVG, PET_WIDE, PET_WIDE_AVG, PHYS, PIERCE_MAX, RELICS, VOLLEY_HZ, WEAPON, comboV, enhStr, facilitySupplyRate, fx2Val, fxVal, gunVal, legK}=rules;
-  const {blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, cureBk, dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen}=ports;
+  const {catalog, BOSS_HIT, BUILD, BULLET_RANGE, BULLET_SPEED, COMBOS, ENH, FX_CHAIN, FX_CHAIN_MAX, FX_HEAT, FX_NEW, OBSTACLES, PET_CRIT, PET_FAR, PET_FAR_AVG, PET_WIDE, PET_WIDE_AVG, PHYS, PIERCE_MAX, RELICS, VOLLEY_HZ, WEAPON, comboV, enhStr, facilitySupplyRate, fx2Val, fxVal, gunVal, legK}=rules;
+  const {pushTarget,blastPushTarget,frostTarget,acidTarget,acidProp,acidPoolCooldown,bossProjectileBase,bossProjectileFlash,blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, cureBk, dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen}=ports;
+  const ammo = new Map(catalog.list('ammo').map(({id,data})=>[id.slice('ammo:'.length),data]));
   const weapons = new Map(catalog.list('weapon').map(({id,data})=>[id.slice('weapon:'.length),data]));
 
   function gunOf(s) {
@@ -77,7 +79,7 @@ export function createProjectiles(rules, ports) {
       let dmg = (dps(q.n, q.tier, s.fireLv) * hm) / (HZ * b) * (gv ? gv.dmg : 1);
       const bst = gv && gv.burst && q.volley % gv.burst.every === 0 ? gv.burst : null;   // 소총 Lv5 점사: every번째 일제 사격마다 ×k
       if (bst) dmg *= bst.k;
-      const A = s.ammo ? AMMO[s.ammo] : null;
+      const A = s.ammo ? ammo.get(s.ammo) : null;
       const FX = s.endless && s.endless.fx;
       if (FX) {
         // 2단계: 출격 탄종의 약점(한 발 피해 −)은 그대로, 속사 효과의 좋은 점(화력 +)은 그 레벨만큼. 개편 판은 약점이 없다(ENDGAME.md 18.2)
@@ -205,15 +207,16 @@ export function createProjectiles(rules, ports) {
         if (b.th) turnContext(s).noFx = 1;   // 39.1: 넘침 관통으로 이어 간 총알(둘째 좀비부터)은 피해만 — 맞을 때·쓰러질 때 탄 효과는 처음 맞힌 좀비에게만
         let kill = hitFoe(s, f, b.dmg * mul, 'gun');
         turnContext(s).noFx = 0;
+        runBattleSlot(s,'projectile.impact',undefined,{foeId:f.id,damage:b.dmg,x:b.x,z:b.z,first:!b.th});
         if (!b.th) { if (FX) fxHit2(s, b, f, near, FX); else if (s.ammo) ammoHit(s, b, f, near); }   // 탄 효과가 없는 개편 판(1단계)은 출격 탄종 그대로
         if (!kill && b.g === 'm' && gw.head && f.alive && f.kind !== 'brute' && !f.elite && f.hp <= gw.head * f.max) { if (b.th) turnContext(s).noFx = 1; kill = hitFoe(s, f, f.hp, 'gun'); turnContext(s).noFx = 0; }   // 헤드샷(둘째부터는 쓰러질 때 탄 효과 없이)
         if (kill && b.g === 'm' && gw.pop) fxBoom(s, f.x, f.z, 1.6, f.max * gw.pop, f);   // 터지는 한 발(41절: 저격총 자체의 능력이라 넘침으로 쓰러뜨린 적도 터진다 — 탄 효과만 첫 상대에게)
-        if (b.slug && f.alive) f.z += b.slug;   // 슬러그: 맨 앞(맞은) 적을 밀어낸다
+        if (b.slug && f.alive) pushTarget(f,0,b.slug);   // 슬러그: 맨 앞(맞은) 적을 밀어낸다
         const left = kill && b.thru ? b.dmg - hp0 / mul : 0;
         if (left > b.dmg * 0.02) { b.th = 1; b.dmg = left; if (b.g === 's') b.base = left; b.z = f.z + 0.01; list[w++] = b; }   // 남은 피해로 계속 날아간다(저격은 같은 기울기로 — 63절)
         continue;
       }
-      if (B2 && hitKind === 2) { const wd = hitObj.kind === 'wall' || hitObj.kind === 'door'; if (wd && B2.acid) acidAdd(s, hitObj, B2); hitProp(s, hitObj, (hitObj.kind === 'door' ? b.dmg * doorMul(s) : b.dmg) * (wd ? wallK : 1)); if (wd && B2.pierce && B2.pierce >= 10) wallThru(s, b, hitObj, near, B2.pierce); if (wd && legOn(s, 'pierce')) ricochet(s, b, hitObj); continue; }   // 관통 Lv10 · 전설 강화 '벽 뚫기'
+      if (B2 && hitKind === 2) { const wd = hitObj.kind === 'wall' || hitObj.kind === 'door'; if (wd && B2.acid) acidAdd(s, hitObj, B2, acidProp); hitProp(s, hitObj, (hitObj.kind === 'door' ? b.dmg * doorMul(s) : b.dmg) * (wd ? wallK : 1)); if (wd && B2.pierce && B2.pierce >= 10) wallThru(s, b, hitObj, near, B2.pierce); if (wd && legOn(s, 'pierce')) ricochet(s, b, hitObj); continue; }   // 관통 Lv10 · 전설 강화 '벽 뚫기'
       if (B2 && hitKind === 3) { hitFoe(s, hitObj, (hitObj.elite === 'shield' && !acidArm ? b.dmg * shieldMul(s) : b.dmg) * (hitObj.arm && !((fxOf(s) && fxOf(s).pierce) || acidArm) ? hitObj.arm : 1), 'gun'); fxHit2(s, b, hitObj, near, FX); continue; }
       if (hitKind === 2) { hitProp(s, hitObj, hitObj.kind === 'door' ? b.dmg * doorMul(s) : b.dmg); continue; }
       if (hitKind === 3) { hitFoe(s, hitObj, hitObj.elite === 'shield' ? b.dmg * shieldMul(s) : b.dmg, 'gun'); if (FX) fxHit(s, b, hitObj, near, FX); else if (s.ammo) ammoHit(s, b, hitObj, near); continue; }
@@ -221,12 +224,11 @@ export function createProjectiles(rules, ports) {
         // 뭉치 스킬로 늘어난 몫은 특수병·영웅 보너스 예산에서만 들어간다(보스가 너무 빨리 녹지 않게)
         const ak = (acidBoss ? 1 + FX_NEW.acid.boss * Math.min(15, bo.acid | 0) : 1) * fxBossK(s, bo, B2);   // 91절 관통 · 빙결 Lv3+ 보스 피해(fxBossK) · 부식 Lv5 녹아내림: 보스는 겹마다 +1%(15겹까지)
         if (B2 && B2.acid) acidAdd(s, bo, B2);
-        if (B2 && B2.frost) bo.slowT = s.t + fx2Val('frost', B2.frost).T;   // 91절: 빙결탄은 보스도 느리게(bossChill)
+        if (B2 && B2.frost) frostTarget(bo,s.t+fx2Val('frost',B2.frost).T);   // 91절: 빙결탄은 보스도 느리게(bossChill)
         const base = (b.hm > 1 ? b.dmg / b.hm : b.dmg) * bossK * ak * (bo.markT > s.t ? 1 + ENH.sniper.legend.v * legK2(s, 'sniper') : 1);   // 34절 저격수 전설 '약점 표시'
-        dmgLog(s, 'gun', Math.min(base, Math.max(0, bo.hp)));
-        bo.hp -= base;
+        bossProjectileBase(s,bo,base);
         if (base < b.dmg * bossK * ak) hitBossBonus(s, b.dmg * bossK * ak - base, 'hero');
-        bo.hitT = s.t;
+        bossProjectileFlash(bo,s.t);
         continue;
       }
       b.z = z1;
@@ -274,10 +276,9 @@ export function createProjectiles(rules, ports) {
     if (pts.length > 2) emit(s, { t: 'zap', pts });
   }
 
-  function acidAdd(s, o, fx) {
+  function acidAdd(s, o, fx, apply=acidTarget) {
     const v = fx2Val('acid', fx.acid);
-    o.acid = Math.min(v.max, (o.acid | 0) + 1);
-    o.acT = s.t + Math.max(v.T, enhN(s, 'acid', 'r') ? ENH.acid.rare.T * enhStr(enhN(s, 'acid', 'r')) : 0);
+    apply(o,Math.min(v.max,(o.acid|0)+1),s.t+Math.max(v.T,enhN(s,'acid','r')?ENH.acid.rare.T*enhStr(enhN(s,'acid','r')):0));
   }
 
   function acidPer(s) {
@@ -322,7 +323,7 @@ export function createProjectiles(rules, ports) {
       if (per > 0) {
         for (const f of s.foes) {
           if (!f.acid) continue;
-          if (!f.alive || f.acT <= s.t) { f.acid = 0; continue; }
+          if (!f.alive || f.acT <= s.t) { acidTarget(f,0); continue; }
           hitFoe(s, f, f.acid * per * DT, 'acid');
         }
         for (const p of s.props) {
@@ -338,7 +339,7 @@ export function createProjectiles(rules, ports) {
         for (const pl of s.acids) {
           pl.t -= DT;
           if (!fx.acid) continue;
-          for (const f of s.foes) if (f.alive && (f.acP || 0) <= s.t && (f.x - pl.x) ** 2 + (f.z - pl.z) ** 2 <= pl.r * pl.r) { acidAdd(s, f, fx); f.acP = s.t + 0.5; }
+          for (const f of s.foes) if (f.alive && (f.acP || 0) <= s.t && (f.x - pl.x) ** 2 + (f.z - pl.z) ** 2 <= pl.r * pl.r) { acidAdd(s, f, fx); acidPoolCooldown(f,s.t+0.5); }
         }
         s.acids = s.acids.filter((pl) => pl.t > 0);
         if (!s.acids.length) delete s.acids;
@@ -363,7 +364,7 @@ export function createProjectiles(rules, ports) {
   }
 
   function ammoHit(s, b, f, near) {
-    const A = AMMO[s.ammo];
+    const A = ammo.get(s.ammo);
     if (A.pierce) {
       const left = (b.r || BULLET_RANGE) - b.d;
       let g = null;
@@ -384,7 +385,7 @@ export function createProjectiles(rules, ports) {
         n++;
       }
       if (n) emit(s, { t: 'splash', x: f.x, z: f.z, r: A.r, n });
-    } else if (A.slow && f.alive) f.slowT = s.t + A.T;
+    } else if (A.slow && f.alive) frostTarget(f,s.t+A.T);
   }
 
   function fxHit(s, b, f, near, fx) {
@@ -403,7 +404,7 @@ export function createProjectiles(rules, ports) {
       fxSplash(s, b, f, near, v);
       if (g) fxSplash(s, b, g, near, v);
     }
-    if (fx.frost && f.alive) f.slowT = s.t + fxVal('frost', fx.frost).T;
+    if (fx.frost && f.alive) frostTarget(f,s.t+fxVal('frost',fx.frost).T);
   }
 
   function wallThru(s, b, w, near, lv) {
@@ -440,8 +441,7 @@ export function createProjectiles(rules, ports) {
     if (fx.shock) shockChain(s, b, f, near, fx);   // 전격(24절)
     if (fx.acid && f.alive) acidAdd(s, f, fx);   // 부식(24절)
     if (fx.frost && f.alive) {
-      if (!(f.slowT > s.t)) f.slowFrom = s.t;   // 느려지기 시작한 때(빙결 Lv10 — 3초 지나면 얼어붙는다)
-      f.slowT = s.t + fx2Val('frost', fx.frost).T * legKs(s, 'frost');   // 전설 강화 '절대 영도': 느려지는 시간 ×legK
+      frostTarget(f,s.t+fx2Val('frost',fx.frost).T*legKs(s,'frost'),s.t);   // 전설 강화 '절대 영도': 느려지는 시간 ×legK
     }
   }
 
@@ -456,7 +456,7 @@ export function createProjectiles(rules, ports) {
         const dx = o.x - f.x, dz = o.z - f.z, dd = dx * dx + dz * dz;
         if (dd > R2 || dd < 0.01) continue;
         const d = Math.sqrt(dd), m = Math.min(d * 0.8, BL.pull * (o.kind === 'brute' ? 0.5 : 1));
-        o.x -= (dx / d) * m; o.z -= (dz / d) * m;
+        pushTarget(o,-(dx/d)*m,-(dz/d)*m);
       }
     }
     let n = 0;
@@ -471,7 +471,7 @@ export function createProjectiles(rules, ports) {
     if (n || leg) emit(s, { t: 'splash', x: f.x, z: f.z, r: v.r, n, pull: leg ? v.r * 2 : 0 });
     const rb = enhV(s, 'burst', 'r');
     if (rb && (!s.flames || s.flames.length < 12)) {   // 희귀 강화 '불씨 폭발': 폭발한 자리에 잠깐 불
-      const zn = { id: s.nextId++, x: f.x, z: f.z, w: v.r * 1.4, len: v.r * 1.4, t: ENH.burst.rare.t, T: ENH.burst.rare.t, d: b.dmg * v.splash * 2 * rb, lv: 1, src: 'ember' };
+      const zn = { id: allocateBattleId(s), x: f.x, z: f.z, w: v.r * 1.4, len: v.r * 1.4, t: ENH.burst.rare.t, T: ENH.burst.rare.t, d: b.dmg * v.splash * 2 * rb, lv: 1, src: 'ember' };
       (s.flames || (s.flames = [])).push(zn);
       emit(s, { t: 'flame', id: zn.id, x0: f.x, z0: f.z, x: zn.x, z: zn.z, w: zn.w, len: zn.len, T: zn.T, lv: 1, boss: false });
     }
@@ -486,7 +486,7 @@ export function createProjectiles(rules, ports) {
     s.blastNow = false;
     if (B && !kill && o.alive && PHYS.push > 0 && o.kind !== 'brute') {
       const dx = o.x - x, dz = o.z - z, dd = Math.hypot(dx, dz);
-      if (dd > 0.05) { const m = PHYS.push * Math.max(0, 1 - dd / r); o.x = clamp(o.x + (dx / dd) * m, -4.6, 4.6); o.z += (dz / dd) * m; o.pushT = s.t + 0.6; }
+      if (dd > 0.05) { const m = PHYS.push * Math.max(0, 1 - dd / r); blastPushTarget(o,(dx/dd)*m,(dz/dd)*m,s.t+0.6); }
     }
     return kill;
   }

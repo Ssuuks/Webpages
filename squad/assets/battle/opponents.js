@@ -1,23 +1,24 @@
+import {allocateBattleId} from './state.js';
 import {DT} from '../kernel/contracts.js';
 import {divAt, laneAt, laneBounds, laneCell, LANE_X} from './terrain.js';
 import {clamp, overlap} from '../kernel/math.js';
 import {touches, hitHalf, SQUAD_DEPTH, SOLDIER_HP, REACT_FAR, VMAX, ACCEL, EDGE, moveTimeFrom, ROAD, slamFairWarn} from './geometry.js';
-import {turnContext} from './turn-context.js';
+import {runBattleSlot,turnContext} from './turn-context.js';
 import {rand} from '../kernel/rng.js';
 
 // B04 rule execution. Bound once at the composition root; no reverse import into core.
 export function createOpponents(rules, ports) {
-  const {AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR, BOSS_GAP, BOSS_KNOCK, BOSS_PAT, BOSS_PAT_UPTEXT, BOSS_TRACK, BUILD, ELITE, ENDLESS, ENH, FOE2, FOE_BASE, FOE_HX, FX_BOSS, FX_FREEZE, FX_NEW, HEROES, MUTATIONS, NABI_CAP, OBSTACLES, PET_CHEER, PET_CHEER_CD, PET_CHEER_E, POOL_LIFE, POOL_R, POOL_T, RELICS, SLAM_HIT, SLAM_OTHER, SPIT_LANE_Z, SPIT_OVER, SPIT_R, SPIT_T, SPIT_WAIT, SP_EVO, SP_LV_CAP, SUMMON_FIRST, SUMMON_FLANK_HP, SUMMON_FLANK_Z, SUMMON_HP, TRAP3, UNLOCK, WAKE, awk, facilityMoveRate, fx2Val}=rules;
-  const {acidPool, blastFoe, blastWorld, bldBossHp, bldOf, bldSpeed, bossChill, bossPats, chargeHero, crateHitOf, cureKill, cycBoss, dmgLog, dps, drumBlast, emit, enhN, foeLeftover, fxBoom, fxCrates, fxDeath, fxV, gain, heroDmg, heroV, inFireAt, knS, lanes, legK2, legOn, lose, lxAt, makeOffer, meshAdd, mutLv, mutRoll, nextSegment, patFree, patOn, petBy, petEnd, petOver, petPr, physOf, radiusFor, rageCd, relicOn, relicSeg, rerollBase, sawAt, segAcc, segCoins, segInfo, shieldMul, slamHits, spBack, spLv, specialsOn, startSegmentB, trimB, upOf, wardBlock}=ports;
+  const {AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR, BOSS_GAP, BOSS_KNOCK, BOSS_PAT, BOSS_PAT_UPTEXT, BOSS_TRACK, BUILD, ELITE, ENH, FOE2, FOE_BASE, FOE_HX, FX_BOSS, FX_FREEZE, FX_NEW, HEROES, kitBehavior, opponentBehavior, MUTATIONS, NABI_CAP, OBSTACLES, PET_CHEER, PET_CHEER_CD, PET_CHEER_E, POOL_LIFE, POOL_R, POOL_T, RELICS, SLAM_HIT, SLAM_OTHER, SPIT_LANE_Z, SPIT_OVER, SPIT_R, SPIT_T, SPIT_WAIT, SP_EVO, SP_LV_CAP, SUMMON_FIRST, SUMMON_FLANK_HP, SUMMON_FLANK_Z, SUMMON_HP, TRAP3, UNLOCK, WAKE, awk, facilityMoveRate, fx2Val}=rules;
+  const {finishEndlessBoss,acidPool, blastFoe, blastWorld, bldBossHp, bldOf, bldSpeed, bossChill, bossPats, chargeHero, crateHitOf, cureKill, cycBoss, dmgLog, dps, drumBlast, emit, enhN, foeLeftover, fxBoom, fxDeath, fxV, gain, heroDmg, heroV, inFireAt, knS, lanes, legK2, legOn, lose, lxAt, meshAdd, mutLv, patFree, patOn, petBy, petEnd, petOver, petPr, physOf, radiusFor, rageCd, relicOn, sawAt, segAcc, segInfo, shieldMul, slamHits, spLv, specialsOn, upOf, wardBlock}=ports;
 
   function legacyBossBonus(s) { const q=s.squad;
       // 특수병·영웅이 보스에게 더 줄 수 있는 몫: 병사 화력의 +BONUS_CAP까지(나비는 레벨마다 +NABI_CAP, 저격수·로켓병·화염병은 Lv1 위 레벨마다 +SP_LV_CAP)
       let up = 0;
       for (const m of q.sp) if (m.k !== 'medic') up += (m.lv || 1) - 1;
       const Bb = s.endless && s.endless.bld;
-      const cap = BONUS_CAP + (s.hero && s.hero.id === 'nabi' ? NABI_CAP * (Math.min(5, s.hero.lv) - 1) : 0) + (Bb ? BUILD.spBoss : SP_LV_CAP) * up
+      const cap = BONUS_CAP + (s.hero && kitBehavior(s.hero.id) === 'support-marksman' ? NABI_CAP * (Math.min(5, s.hero.lv) - 1) : 0) + (Bb ? BUILD.spBoss : SP_LV_CAP) * up
         + (Bb && spLv(q, 'sniper') >= BUILD.evo ? SP_EVO.sniper.cap : 0);   // 저격수 Lv5 거물 사냥: 보스전 추가 피해 한도
-      const base = cap * dps(q.n, q.tier, s.fireLv);
+      const base = runBattleSlot(s,'boss.bonusCap',cap,{units:q.n,tier:q.tier}) * dps(q.n, q.tier, s.fireLv);
       s.boss.bonus = Math.min(s.boss.bonus + base * DT, base * 1.5);
   }
 
@@ -52,11 +53,12 @@ export function createOpponents(rules, ports) {
     // 경기장 입장 +0.5 — 스킬이 켜져 있어도 쌓아 두고, 끝나면 이어서 찬다
     const h = s.hero;
     if (h && h.charge < 1) {
-      h.charge = Math.min(1, h.charge + (relicOn(s, 'drum') && bldOf(s) ? 1 : 0.5));   // 진격 북(24절): 보스전에 들어가면 가득
+      h.charge = Math.min(1,h.charge+runBattleSlot(s,'boss.entryCharge',relicOn(s,'drum')&&bldOf(s)?1:0.5,{heroId:h.id,charge:h.charge}));   // 진격 북(24절): 보스전에 들어가면 가득
       if (h.charge >= 1 && h.act <= 0) emit(s, { t: 'heroReady', id: h.id });
     }
     // 남은 잡몹은 정리한다(경기장에서는 보스에게 집중)
     if (!s.raid?.front) for (const f of s.foes) if (f.alive && f.z > s.stopZ + 4) f.alive = false;
+    runBattleSlot(s,'arena.entry',undefined,{bossHp:s.boss.hp,unitCount:s.squad.n});
     emit(s, { t: 'boss' });
   }
 
@@ -75,7 +77,7 @@ export function createOpponents(rules, ports) {
         if (dz < WAKE) f.awake = true;
         else continue;
       }
-      if (f.kind === 'spit') {
+      if (opponentBehavior(f.kind) === 'ranged') {
         if (s.phase === 'run' && dz < (f.elite === 'cannon' ? TRAP3.cannon.ahead + 5 : 32) && dz > 6 && !(s.divs && divAt(s, s.speed * (SPIT_T + 0.3)))) {   // 갈림길 안(과 떨어질 때 안에 있을 거리)에서는 쏘지 않는다 — 옆으로 못 피한다
           f.cd -= DT;
           // 공정성(P14, 3단계): 피할 쪽(가장자리·반대로 가던 속도·그 길을 막은 적·벽·톱날)이 없으면 쏘지 않고 잠깐 기다린다
@@ -83,13 +85,13 @@ export function createOpponents(rules, ports) {
           else if (f.cd <= 0 && f.elite === 'cannon') {   // 81절 대포 좀비: 포탄(빨간 고리 T초 — 독침 공정성 그대로), 터지면 반경 r
             const K = TRAP3.cannon;
             f.cd = K.cd;
-            s.spits.push({ id: s.nextId++, x: q.x, z: q.z + q.vz * K.T, sx: f.x, sz: f.z, t: K.T, T: K.T, r: K.r, shell: 1 });
+            s.spits.push({ id: allocateBattleId(s), x: q.x, z: q.z + q.vz * K.T, sx: f.x, sz: f.z, t: K.T, T: K.T, r: K.r, shell: 1 });
             emit(s, { t: 'spitFire', x: f.x, z: f.z, shell: 1 });
           }
           else if (f.cd <= 0) {
             f.cd = 2.4;
             const T = SPIT_T;
-            s.spits.push({ id: s.nextId++, x: q.x, z: q.z + q.vz * T, sx: f.x, sz: f.z, t: T, T });
+            s.spits.push({ id: allocateBattleId(s), x: q.x, z: q.z + q.vz * T, sx: f.x, sz: f.z, t: T, T });
             emit(s, { t: 'spitFire', x: f.x, z: f.z });
           }
         }
@@ -285,7 +287,7 @@ export function createOpponents(rules, ports) {
       };
       const tl = go(-1), tr = go(1);
       const T = Math.max(POOL_T, Math.min(tl, tr, 3));
-      (s.pools || (s.pools = [])).push({ id: s.nextId++, x: f.x, z: f.z, t: T, T, life: POOL_LIFE, hit: 0 });
+      (s.pools || (s.pools = [])).push({ id: allocateBattleId(s), x: f.x, z: f.z, t: T, T, life: POOL_LIFE, hit: 0 });
       emit(s, { t: 'pool', x: f.x, z: f.z });
     } else if (f.elite === 'bomb') {
       bombBlast(s, f, false);   // 46.6 자폭 좀비: 쓰러지면 둘레 좀비를 날린다
@@ -298,7 +300,7 @@ export function createOpponents(rules, ports) {
       for (let i = 0; i < K.kids; i++) {
         let x = clamp(f.x + (i - (K.kids - 1) / 2) * 1.6, -4.6, 4.6);
         if (side) x = side * clamp(side * x, 0.5, 4.6);
-        s.foes.push({ id: s.nextId++, kind: 'runner', x, z: f.z + 0.4 * i, hp, max: hp, alive: true, awake: true, hitT: -9, cd: 0, seed: (f.seed + 7 * (i + 1)) % 1000, ...FOE_BASE.runner, kid: 1 });
+        s.foes.push({ id: allocateBattleId(s), kind: 'runner', x, z: f.z + 0.4 * i, hp, max: hp, alive: true, awake: true, hitT: -9, cd: 0, seed: (f.seed + 7 * (i + 1)) % 1000, ...FOE_BASE.runner, kid: 1 });
       }
       emit(s, { t: 'split', x: f.x, z: f.z, n: K.kids });
     }
@@ -316,9 +318,10 @@ export function createOpponents(rules, ports) {
     if (f.elite === 'ice') { if (by === 'gun') dmg *= TRAP3.ice.gun; }   // 81절 얼음 좀비: 총알 ×0.7(폭발 ×2는 blastFoe)
     if (by === 'gun') {
       const B = bldOf(s);
-      if (s.hero && s.hero.id === 'fox' && f.z - s.squad.z <= HEROES.fox.num.reach) dmg *= heroV(s, 'fox', 'near', s.hero.lv);   // 단계 4 모루 '원투'
+      if (s.hero && kitBehavior(s.hero.id) === 'contact-counter' && f.z - s.squad.z <= HEROES.fox.num.reach) dmg *= heroV(s, 'fox', 'near', s.hero.lv);   // 단계 4 모루 '원투'
       if (B && B.gt === 'rifle' && legOn(s, 'rifle')) { const L = ENH.rifle.legend; f.stk = Math.min(L.max * legK2(s, 'rifle'), (f.stk || 0) + L.step); dmg *= 1 + f.stk; }   // 34절 소총 전설 '집중 사격'
     }
+    dmg=runBattleSlot(s,'damage.hit',dmg,{targetId:f.id,targetKind:f.kind,hp:f.hp,source:by,tag});
     dmgLog(s, tag || by, Math.min(dmg, Math.max(0, f.hp)), f);
     f.hp -= dmg;
     f.hitT = s.t;
@@ -326,7 +329,7 @@ export function createOpponents(rules, ports) {
     f.alive = false;
     if (f.elite === 'cart' && physOf(s)) cartBlast(s, f);   // 78절 수레 좀비: 등의 드럼통이 터진다
     if (f.elite === 'ice' && physOf(s)) for (const o of s.foes) if (o.alive && Math.hypot(o.x - f.x, o.z - f.z) < TRAP3.ice.r) o.slowT = Math.max(o.slowT || 0, s.t + TRAP3.ice.slow);   // 81절: 얼음 조각이 둘레를 느리게
-    if (f.elite === 'firez' && physOf(s) && (!s.flames || s.flames.length < 40)) (s.flames || (s.flames = [])).push({ id: s.nextId++, x: f.x, z: f.z, w: 3, len: 3, d: 0, t: 2, T: 2, lv: 0, src: 'road', road: 1 });   // 81절: 불 좀비가 죽으면 둘레 불
+    if (f.elite === 'firez' && physOf(s) && (!s.flames || s.flames.length < 40)) (s.flames || (s.flames = [])).push({ id: allocateBattleId(s), x: f.x, z: f.z, w: 3, len: 3, d: 0, t: 2, T: 2, lv: 0, src: 'road', road: 1 });   // 81절: 불 좀비가 죽으면 둘레 불
     if (s.stats.kb) { const k = tag || by || '?'; s.stats.kb[k] = (s.stats.kb[k] | 0) + 1; }
     s.stats.kills++;
     lxAt(s).kill++;
@@ -347,7 +350,7 @@ export function createOpponents(rules, ports) {
     if (s.endless && s.endless.bld && s.endless.fx && !turnContext(s).noFx) {
       fxDeath(s, f, by);   // 작렬 Lv5 유폭 · 빙결 Lv5 번지는 얼음 · 기름불(작렬 + 화염병)
       if (s.endless.fx.cure) cureKill(s, f);   // 치료(24절)
-      if (f.kind === 'brute' && s.endless.fx.acid) acidPool(s, f.x, f.z);   // 산성 웅덩이(부식 Lv10)
+      if (opponentBehavior(f.kind) === 'heavy' && s.endless.fx.acid) acidPool(s, f.x, f.z);   // 산성 웅덩이(부식 Lv10)
     }
     chargeHero(s, 0.01);
     // 펫 '기운 내': 처치마다 확률로 영웅 게이지 +PET_CHEER
@@ -412,6 +415,7 @@ export function createOpponents(rules, ports) {
   }
 
   function bossPatUpdate(s, R, b) {
+    runBattleSlot(s,'boss.pattern',undefined,{time:s.t,phase:b.ph??0,hp:b.hp});
     const q = s.squad;
     if (b.calm > 0) b.calm -= DT;
     const chill = bossChill(s, b);
@@ -421,7 +425,7 @@ export function createOpponents(rules, ports) {
       b.vol.t -= DT;
       if (b.vol.t <= 0 && !b.slam) {
         const V = BOSS_PAT.volley, T = SPIT_T + 0.2, u = upOf(b, 'volley');
-        const sp = { id: s.nextId++, x: q.x, z: q.z, sx: b.x, sz: b.z - 1, t: T, T, boss: 1 };
+        const sp = { id: allocateBattleId(s), x: q.x, z: q.z, sx: b.x, sz: b.z - 1, t: T, T, boss: 1 };
         if (u & 2) sp.r = SPIT_R * V.r2;   // 범위 확대: 떨어지는 폭이 넓다
         s.spits.push(sp);
         emit(s, { t: 'spitFire', x: b.x, z: b.z, boss: true });
@@ -482,7 +486,7 @@ export function createOpponents(rules, ports) {
         const hp = Math.max(1, Math.round(CH.hp * SUMMON_HP * dps(s.bossRef, 0, s.refFire || 0) * (s.refMul || 1)));
         for (let i = 0; i < n; i++) {
           const x = clamp(b.x - 3 + (6 * (i + 0.5)) / n + (rand(s) - 0.5) * 0.6, -EDGE, EDGE);
-          s.foes.push({ id: s.nextId++, kind: 'runner', x, z: b.z - 1.5 - rand(s) * 1.5, hp, max: hp, alive: true, awake: true, hitT: -9, cd: 0, seed: (rand(s) * 1000) | 0, ...FOE_BASE.runner, home: 0, homeDist: 0, charge: 1 });
+          s.foes.push({ id: allocateBattleId(s), kind: 'runner', x, z: b.z - 1.5 - rand(s) * 1.5, hp, max: hp, alive: true, awake: true, hitT: -9, cd: 0, seed: (rand(s) * 1000) | 0, ...FOE_BASE.runner, home: 0, homeDist: 0, charge: 1 });
         }
         emit(s, { t: 'summon', n, charge: true });
       }
@@ -498,7 +502,7 @@ export function createOpponents(rules, ports) {
       b.pcd.drumroll -= DT;
       if (b.pcd.drumroll <= 0 && b.z - q.z > 12) {
         b.pcd.drumroll = TR.bossRoll.cd * rageCd(s); b.ps = b.t;
-        for (let i = 0; i < TR.bossRoll.n; i++) { const x = ((i % 3) - 1) * (2 * ROAD) / 3; s.props.push({ id: s.nextId++, kind: 'drum', x0: x - 0.45, x1: x + 0.45, z: b.z - 2 - i * 1.5, hp: 5, max: 5, alive: true, hitT: -9, roll: TR.roll.v }); }
+        for (let i = 0; i < TR.bossRoll.n; i++) { const x = ((i % 3) - 1) * (2 * ROAD) / 3; s.props.push({ id: allocateBattleId(s), kind: 'drum', x0: x - 0.45, x1: x + 0.45, z: b.z - 2 - i * 1.5, hp: 5, max: 5, alive: true, hitT: -9, roll: TR.roll.v }); }
         emit(s, { t: 'bossRoll', x: b.x, z: b.z, n: TR.bossRoll.n });
         patSay(s, b, 'drumroll');
       }
@@ -510,7 +514,7 @@ export function createOpponents(rules, ports) {
         const F = TR.bossFire;
         b.pcd.firespray = F.cd * rageCd(s); b.ps = b.t;
         const x = (q.x < LANE_X[0] ? -1 : q.x < LANE_X[1] ? 0 : 1) * (2 * ROAD) / 3;   // 분대가 선 칸의 가운데
-        (s.flames || (s.flames = [])).push({ id: s.nextId++, x, z: q.z + 1, w: F.w, len: F.len, d: 0, t: F.T + F.warn, T: F.T + F.warn, lv: 0, src: 'road', road: 1, arm: s.t + F.warn });
+        (s.flames || (s.flames = [])).push({ id: allocateBattleId(s), x, z: q.z + 1, w: F.w, len: F.len, d: 0, t: F.T + F.warn, T: F.T + F.warn, lv: 0, src: 'road', road: 1, arm: s.t + F.warn });
         emit(s, { t: 'bossFire', x, z: q.z, warn: F.warn });
         patSay(s, b, 'firespray');
       }
@@ -529,7 +533,7 @@ export function createOpponents(rules, ports) {
       for (const [rz, rx] of rows) for (let i = 0; i < L.n; i++) {
         const x = -ROAD + 0.6 + (i * (2 * ROAD - 1.2)) / (L.n - 1);
         if (Math.abs(x - rx) < L.gap / 2) continue;
-        const f = { id: s.nextId++, kind: 'grunt', x, z: rz + rand(s) * 0.6, hp, max: hp, alive: true, awake: true, hitT: -9, cd: 0, seed: (rand(s) * 1000) | 0, ...FOE_BASE.grunt, home: 0, homeDist: 0, line: 1 };
+        const f = { id: allocateBattleId(s), kind: 'grunt', x, z: rz + rand(s) * 0.6, hp, max: hp, alive: true, awake: true, hitT: -9, cd: 0, seed: (rand(s) * 1000) | 0, ...FOE_BASE.grunt, home: 0, homeDist: 0, line: 1 };
         s.foes.push(f);
         n++;
       }
@@ -556,51 +560,9 @@ export function createOpponents(rules, ports) {
     const b = s.boss;
     const p = s.params;
     if (b.hp <= 0 && s.endless) {
-      // 무한모드: 끝나지 않는다 — 코인을 적립하고, 쓰러지는 연출(ENDLESS.wait) 뒤 다음 구간이 이어진다
-      const e = s.endless;
-      if (!b.dead) {
-        b.dead = true;
-        b.slam = null;
-        e.wait = ENDLESS.wait;
-        e.bosses++;
-        { const c = segAcc(s); (s.stats.segs || (s.stats.segs = [])).push([e.seg, c.nb, Math.round(b.t * 10) / 10, Math.round(c.lost), Math.round(c.gate)]); s.stats.cur = null; }   // 플레이 기록 v2: 구간마다 [구간, 보스 앞 병력, 보스전 초, 잃은 병력, 게이트 득실]
-        if (e.bld && e.fx && e.fx.cure && fx2Val('cure', e.fx.cure).mass && e.cureSeg === e.seg && e.cureN > 0) { const n = Math.round(e.cureN * FX_NEW.cure.boss); if (n > 0) { gain(s, n, b.x, b.z, 'cure'); emit(s, { t: 'cure', n, x: b.x, z: b.z, boss: true }); } }   // 집단 치료(치료 Lv5): 보스를 잡으면 그 구간 치료의 50% 더
-        if (e.bld) { const B = e.bld; B.pi = 0; B.rrn = 0; B.more = 0; B.rel = 1; B.pre = 0; if (p.tag === 'super') { B.rr += 1 + (relicOn(s, 'dice') ? RELICS.dice.king : 0); mutRoll(s); } if (e.bosses % BUILD.rerollReset === 0) B.rr = rerollBase(s); }   // 56절: 다시 뽑기는 rerollReset구간마다 새로 채운다(남은 것은 사라진다)
-        const coins = segCoins(e.seg);
-        e.bank += coins;
-        s.stats.bossT += b.t;
-        for (const f of s.foes) f.alive = false;
-        s.spits = [];
-        emit(s, { t: 'bossDead', x: b.x, z: b.z });
-        // 74절: 보스전 결과 — 완벽(보스전 동안 한 명도 안 잃음: 그 보스 코인 × BUILD.perfect 더) · 아슬아슬(들어선 병력의 BUILD.close 아래로 줄고도 잡았다 — 붙음 touch는 기록에만)
-        let clear = null;
-        if (e.bld && e.al0 != null) {
-          const lost = Math.max(0, Math.round(s.stats.lost - e.al0)), perfect = lost === 0;
-          const close = !perfect && q.n < BUILD.close * (e.an0 || 1);
-          const bonus = perfect ? Math.round(coins * BUILD.perfect) : 0;
-          e.bank += bonus;
-          if (perfect) e.perfect = (e.perfect | 0) + 1;
-          if (close) e.close = (e.close | 0) + 1;
-          clear = { t: 'bossClear', seg: e.seg, tag: p.tag, secs: Math.round(b.t * 10) / 10, lost, n0: e.an0 | 0, n1: Math.round(q.n), touch: !!b.touch, perfect, close, bonus };
-          delete e.al0; delete e.an0;
-        }
-        emit(s, { t: 'segClear', seg: e.seg, coins, tag: p.tag, ...(clear ? { bonus: clear.bonus } : {}) });
-        if (clear) emit(s, clear);
-      } else {
-        e.wait -= DT;
-        if (e.wait <= 0) {
-          // 3택 1을 연 판: 카드를 띄우고 고를 때까지 멈춘다(다음 구간은 pickCard가 잇는다)
-          if (e.bld) { trimB(s); spBack(s); }   // 93절 정비: 보급 + 정리(카드보다 먼저 — 카드 화면이 정비 결과를 보여 준다)
-          if (e.unl >= 1) {
-            const offer = makeOffer(s);
-            if (offer.length) { e.offer = offer; emit(s, offer[0].k === 'relic' ? { t: 'offer', n: offer.length, seg: e.seg, relic: true } : { t: 'offer', n: offer.length, seg: e.seg }); return; }   // relic: 유물 카드(대왕 보스 뒤)
-          }
-          if (e.bld) { startSegmentB(s); return; }
-          nextSegment(s);
-          if (e.fx) fxCrates(s);
-          if (e.relics) relicSeg(s);
-        }
-      }
+      const first=!b.dead;
+      if (first) { b.dead=true; b.slam=null; }
+      finishEndlessBoss(s,b,first);
       return;
     }
     if (b.hp <= 0) {
@@ -717,8 +679,8 @@ export function createOpponents(rules, ports) {
         for (let i = 0; i < m; i++) {
           const side = i < flank;
           const f = side
-            ? { id: s.nextId++, kind: 'runner', x: (i % 2 ? -1 : 1) * (4.4 + rand(s) * 0.2), z: q.z + 0.55 * R + SUMMON_FLANK_Z + rand(s) * 3, hp: Math.max(1, Math.round(hp * SUMMON_FLANK_HP)), max: 0, alive: true, awake: true, hitT: -9, cd: 0, seed: (rand(s) * 1000) | 0, ...FOE_BASE.runner, home: 4.5, homeDist: 4, flank: true }
-            : { id: s.nextId++, kind: 'grunt', x: clamp(b.x + (rand(s) - 0.5) * 7, -4.4, 4.4), z: Math.max(q.z + 0.55 * R + 5, b.z - 2 - rand(s) * 3), hp: Math.max(1, Math.round(hp)), max: 0, alive: true, awake: true, hitT: -9, cd: 0, seed: (rand(s) * 1000) | 0, ...FOE_BASE.grunt };
+            ? { id: allocateBattleId(s), kind: 'runner', x: (i % 2 ? -1 : 1) * (4.4 + rand(s) * 0.2), z: q.z + 0.55 * R + SUMMON_FLANK_Z + rand(s) * 3, hp: Math.max(1, Math.round(hp * SUMMON_FLANK_HP)), max: 0, alive: true, awake: true, hitT: -9, cd: 0, seed: (rand(s) * 1000) | 0, ...FOE_BASE.runner, home: 4.5, homeDist: 4, flank: true }
+            : { id: allocateBattleId(s), kind: 'grunt', x: clamp(b.x + (rand(s) - 0.5) * 7, -4.4, 4.4), z: Math.max(q.z + 0.55 * R + 5, b.z - 2 - rand(s) * 3), hp: Math.max(1, Math.round(hp)), max: 0, alive: true, awake: true, hitT: -9, cd: 0, seed: (rand(s) * 1000) | 0, ...FOE_BASE.grunt };
           f.max = f.hp;
           s.foes.push(f);
         }
@@ -748,14 +710,71 @@ export function createOpponents(rules, ports) {
       if (f.elite === 'healer') { for (const o of s.foes) if (o !== f && o.alive && o.hp < o.max && Math.abs(o.x - f.x) < K.heal.r && Math.abs(o.z - f.z) < K.heal.r) o.hp = Math.min(o.max, o.hp + o.max * K.heal.v * DT); }
       else if (f.elite === 'firez') {
         f.slowT = 0; f.freezeT = 0;
-        if (!(f.fzT > s.t) && f.z - q.z < 40 && (!s.flames || s.flames.length < 40)) { f.fzT = s.t + K.firez.every; (s.flames || (s.flames = [])).push({ id: s.nextId++, x: f.x, z: f.z, w: K.firez.w, len: K.firez.len, d: 0, t: K.firez.T, T: K.firez.T, lv: 0, src: 'road', road: 1, bit: 1 }); }   // 자취는 첫 hit 없이 초당만
+        if (!(f.fzT > s.t) && f.z - q.z < 40 && (!s.flames || s.flames.length < 40)) { f.fzT = s.t + K.firez.every; (s.flames || (s.flames = [])).push({ id: allocateBattleId(s), x: f.x, z: f.z, w: K.firez.w, len: K.firez.len, d: 0, t: K.firez.T, T: K.firez.T, lv: 0, src: 'road', road: 1, bit: 1 }); }   // 자취는 첫 hit 없이 초당만
       } else if (f.elite === 'ice' && s.flames && inFireAt(s, f.x, f.z)) { f.elite = undefined; meshAdd(s, 'thaw', f.x, f.z); emit(s, { t: 'shatter', x: f.x, z: f.z, r: 1.2, k: 1 }); }
     }
   }
 
   function pushFoeByWind(foe, delta) {
-    if (foe.kind !== 'spit') foe.x = clamp(foe.x + delta, -4.6, 4.6);
+    if (opponentBehavior(foe.kind) !== 'ranged') foe.x = clamp(foe.x + delta, -4.6, 4.6);
   }
 
-  return Object.freeze({pushFoeByWind, legacyBossBonus, enterArena, foesUpdate, leapStep, thiefDrain, bombBlast, spitEscape, spitsUpdate, eliteDeath, cartBlast, hitFoe, hitBossBonus, kingPats, patCd, patSay, kingPhase, bossPatUpdate, bossLoss, fxBossK, bossUpdate, elites81});
+  function clearForSegmentTransition(s) {
+    for(const f of s.foes)f.alive=false;
+    s.spits=[];
+  }
+
+  function disruptByHorn(foe, displacement, now, stun) {
+    if(foe.elite!=='thief'){foe.z+=displacement;foe.pushT=now+0.6;}
+    foe.holdT=now+stun;
+    if(foe.lp===1||foe.lp===2)foe.lp=3;
+  }
+
+  function stunBoss(boss, seconds) {
+    boss.stun=Math.max(boss.stun||0,seconds);
+  }
+
+  function markSawContact(foe, id) {
+    const saws=foe.sawB||(foe.sawB=[]);
+    if(saws.includes(id))return false;
+    saws.push(id);
+    return true;
+  }
+
+  function pushTarget(target, dx, dz, pushUntil) {
+    if (dx) target.x += dx;
+    target.z += dz;
+    if (pushUntil !== undefined) target.pushT=pushUntil;
+  }
+
+  function blastPushTarget(target, dx, dz, pushUntil) {
+    target.x=clamp(target.x+dx,-4.6,4.6);
+    target.z+=dz;
+    target.pushT=pushUntil;
+  }
+
+  function frostTarget(target, until, now) {
+    if (now !== undefined && !(target.slowT>now)) target.slowFrom=now;
+    target.slowT=until;
+  }
+
+  function acidTarget(target, stacks, until) {
+    target.acid=stacks;
+    if(until!==undefined)target.acT=until;
+  }
+
+  function acidPoolCooldown(target, until) {
+    target.acP=until;
+  }
+
+  function bossProjectileBase(state, boss, damage) {
+    dmgLog(state,'gun',Math.min(damage,Math.max(0,boss.hp)));
+    boss.hp-=damage;
+  }
+
+  function bossProjectileFlash(boss, time) {
+    boss.hitT=time;
+  }
+
+  return Object.freeze({pushFoeByWind,clearForSegmentTransition,disruptByHorn,stunBoss,markSawContact,pushTarget,blastPushTarget,frostTarget,acidTarget,acidPoolCooldown,bossProjectileBase,bossProjectileFlash, legacyBossBonus, enterArena, foesUpdate, leapStep, thiefDrain, bombBlast, spitEscape, spitsUpdate, eliteDeath, cartBlast, hitFoe, hitBossBonus, kingPats, patCd, patSay, kingPhase, bossPatUpdate, bossLoss, fxBossK, bossUpdate, elites81});
 }

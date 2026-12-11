@@ -29,6 +29,8 @@ export function createBattleState(lv, opt, start, createHero) {
   };
   return s;
 }
+export function allocateBattleId(s) { return s.nextId++; }
+
 export function snapshot(s) {
   const o = JSON.parse(JSON.stringify(s));
   o.ev = [];
@@ -52,7 +54,7 @@ export function markWiped(s, ports) {
 // Shared squad writes/events/IDs and cross-owner writes go through explicit commands.
 const ownership = Object.freeze({
   B01: {root:['tick','t','phase','endT','cause','speed','arenaZ','stopZ','divs','lanes','pads','winds','rs','nextId','ev'], squad:['x','vx','z','vz','n','peak','boost','lossAcc','hurtT','lastGain','recent','lossFrac']},
-  B02: {root:['bullets','ammo'], squad:['tier','fireAcc','volley']},
+  B02: {root:['bullets','ammo'], squad:['tier','fireAcc','volley','heat','rushT']},
   B03: {root:['rows','props','saws','marks','zones','pools','rocks','mines'], squad:[]},
   B04: {root:['foes','boss','spits'], squad:[]},
   B05: {root:['hero','pet','pets','rockets','flames'], squad:['sp','pool','healAcc']},

@@ -1,7 +1,11 @@
+import {PHYS,TRAP3,FOE_BASE,FOE2,WEAPON} from './catalog/combat-tuning.js';
+export {PHYS,TRAP3,FOE_BASE,FOE2,WEAPON};
+import {battleLoadout} from './battle/kit-loadout.js';
+import {createKits} from './battle/kits.js';
 import {createOpponents} from './battle/opponents.js';
 import {applyGateOperation} from './battle/gate.js';
 import {createHazards} from './battle/hazards.js';
-import {compileCombatCatalog} from './catalog/combat-data.js';
+import {compileCombatCatalog, battleBehaviors} from './catalog/combat-data.js';
 import {createProjectiles} from './battle/projectiles.js';
 import {turnContext} from './battle/turn-context.js';
 import {ROAD, EDGE, SOLDIER_HP, MAX_N, CONTACT_GRACE, SQUAD_DEPTH, SOLO_HALF, hitHalf, touches, SLAM_EDGE, ACCEL, VMAX, REACT_FAR, WARN_MIN, moveTime, TURN, moveTimeFrom, fairWarn, slamZone, SLAM_STOP, slamDodgeDist, slamFairWarn, R_MAX, radiusWithCap} from './battle/geometry.js';
@@ -40,26 +44,8 @@ import { RAID_TABLE } from './raidtable.js';
    cart 수레 좀비(from구간부터 무리마다 p — 등의 드럼통: 쓰러지거나 닿으면 드럼통 폭발)
    fire 길의 불(from구간부터 구간마다 n개 · 폭 w · 길이 len — 분대 처음 hit + 닿아 있는 동안 rate/초, 좀비 초당 최대 체력의 foe)
    rock 낙석(from구간부터 구간마다 p · 한 줄에 n개 엇갈려 — 분대가 warn초 앞에 오면 그림자, warn초 뒤 떨어진다: 분대 hit · 좀비 깔림(거구 brute) · 드럼통 터짐) */
-export const TRAP3 = {
-  roll: { from: 5, p: 0.3, two: 13, v: 5, near: 46 },
-  cart: { from: 7, p: 0.25 },
-  fire: { from: 8, n: 2, w: 2.4, len: 5, hit: 0.05, rate: 0.2, foe: 1 },
-  rock: { from: 13, p: 0.5, n: 3, r: 1.2, warn: 1, hit: 0.1, brute: 0.5 },
-  // 81절(67.2 둘째 · 셋째 묶음): 치유 좀비 · 불 좀비 · 지뢰 줄 · 옆바람 판 · 대포 좀비 · 얼음 좀비 · 겹침
-  heal: { from: 11, r: 3, v: 0.15 },
-  firez: { from: 14, p: 0.25, every: 0.6, w: 1.4, len: 1.6, T: 2 },
-  mine: { from: 17, p: 0.5, gap: 2.8, step: 1.1, r: 2, hit: 0.08 },
-  wind: { from: 19, p: 0.4, v: 4, len: 18 },
-  cannon: { from: 20, n: 1, ahead: 35, cd: 2.5, T: 1.2, r: 2, hit: 0.1 },
-  ice: { from: 23, gun: 0.7, slow: 1.5, r: 1.5 },
-  overlap: { from: 22, kinds: ['fireDrum', 'mineHorde', 'windSaw', 'shutterCart', 'rockThief'], horde: 6 },   // 84절 · 86절: 낙석 + 도둑(도둑은 서 있다 — 가장 좋은 칸 앞 자리에 돌이 떨어진다)
-  // 83절(67.2 남은 것): 셔터 · 땅굴 좀비 · 보스 드럼통 굴리기 · 불 뿌리기
-  shutter: { from: 15, p: 0.5, per: 3, open: 1.2, hp: 1 },
-  mole: { from: 16, p: 0.4, rise: 6, warn: 0.9, r: 1.2, hit: 0.05 },   // 85절(warnprobe): 들썩임 0.6 → 0.9초 — 들썩임만 보고도 P14(옆으로 3.5m · 0.84초)
-  bossRoll: { from: 13, n: 3, cd: 7, first: 3 },
-  bossFire: { from: 18, cd: 8, first: 5, warn: 0.9, T: 4, w: 2.4, len: 6 },   // 85절(warnprobe): 예고 0.8 → 0.9초(남는 몫 +0.05초뿐이었다)
-};
-export const PHYS = { blast: 1, wall: 1.5, push: 0.8, near: 0.03, fire: 1, fuse: 1, melt: 1, saw: 1, sawBite: 0.5, sawRate: 1.5, sawHorde: { from: 7, p: 0.25, ahead: 6 }, snipe: 1, shatter: 2 };
+
+
 /* 72절(B1): 아는 길의 것(roster.LEARN — 2회차에서 깬 레벨이 가르친 것). 구간 · 레벨을 만드는 동안만 걸린다(buildSegment가 걸었다 푼다).
    null = 다 안다(예전 그대로 — 개편 판 지문 · 시험 주소 · 2회차를 다 깬 저장). 안 배운 것은 굴림은 그대로 하고 놓지만 않는다(같은 난수 줄에서 나머지가 같게) —
    다만 청크 하나가 통째로 빠지는 것(갈림길 · 함정 길 · 칸막이 · 행운 길 · 몰이)은 그 뒤 배치가 달라진다 */
@@ -98,7 +84,7 @@ export const START_N = 12;
 export const VOLLEY_HZ = 10;
 export const BULLET_SPEED = 48;
 export const BULLET_RANGE = 30;
-export const WEAPON = [1, 1.35, 1.7, 2.1, 2.5, 2.8, 3.1, 3.4, 3.7, 4];   // 무기 단계 0~3(캠페인·보통 판), 넷째 값은 과부하 코일(무한모드 유물). 개편 판은 이것이 총 ★1~10(ENDGAME.md 18.3 — ★마다 약 +30%: 다섯째 값 뒤는 +0.3씩) [초안]
+   // 무기 단계 0~3(캠페인·보통 판), 넷째 값은 과부하 코일(무한모드 유물). 개편 판은 이것이 총 ★1~10(ENDGAME.md 18.3 — ★마다 약 +30%: 다섯째 값 뒤는 +0.3씩) [초안]
 export const TIER_MAX = 3;        // 보통 판의 무기 단계 상한(유물이 올리면 tierMax(s))
 /* 총 ★(개편 판 — 무기 단계 tier = ★ − 1): 상자와 카드가 모두 ★를 올린다. 상한은 ★5(바퀴 1~3), 19구간(바퀴 4)부터 ★10. 과부하 코일이면 +1 */
 export const STAR = { cap: 5, capLate: 10, lateFrom: 13 };   // 총 ★ 상한: ★5 → lateFrom구간부터 ★10(예전 19 — ENDGAME.md 20절)
@@ -602,12 +588,7 @@ export const SAW_HD = 0.35;
 /* 톱날 피해(49절 — 개편 판만): 톱날마다 처음 닿는 순간 병력의 bite 몫을 한 번에 잃고, 닿아 있는 동안 초당 flat + rate × 병력.
    캠페인·앞 단계 판은 예전 그대로 초당 4 + 0.35 × 병력(보정표·지문이 그 규칙으로 잰 값) */
 export const SAW2 = { bite: 0.08, flat: 6, rate: 0.55 };
-export const FOE_BASE = {
-  grunt: { r: 0.42, spd: 3.2, home: 0.9, homeDist: 24 },
-  runner: { r: 0.36, spd: 6.2, home: 2.8, homeDist: 26 },
-  brute: { r: 0.95, spd: 1.6, home: 0.5, homeDist: 20 },
-  spit: { r: 0.5, spd: 0, home: 0, homeDist: 0 },
-};
+
 function addFoe(lv, g, kind, x, z, hp, extra) {
   const f = { id: lv.nextId++, kind, x: clamp(x, -4.6, 4.6), z, hp: Math.max(1, Math.round(hp)), max: 0, alive: true, awake: false, hitT: -9, cd: 0, seed: (rand(g) * 1000) | 0, ...FOE_BASE[kind], ...extra };
   f.max = f.hp;
@@ -934,11 +915,7 @@ export const GAUNT = { from: 2, two: 16, pats: [['pair', 2], ['fence', 4], ['zig
    bomb 자폭 좀비(질주 몸): 닿으면 병력 hit + 제 체력 몫, 총에 쓰러지면 둘레 r m 좀비에게 지금 화력 × dmg초 몫, 분대가 그 안이면 병력 near
    leap 도약 좀비: at m 안에 오면 crouch초 웅크렸다가 dist m 앞으로(분대 x 쪽으로) T초에 뛴다
    thief 게이트 도둑: 가장 좋은 덧셈 칸 ahead m 앞에 서서, 분대가 near m 안이면 그 칸을 초당 원래 값의 drain씩 빨아 먹는다(0 아래로) */
-export const FOE2 = {
-  bomb: { from: 3, two: 14, hp: 1.2, spd: 4.4, home: 1.8, hit: 0.08, near: 0.03, r: 2.2, dmg: 1.5 },
-  leap: { from: 10, n: 2, three: 20, hp: 1.5, at: 11, crouch: 0.45, dist: 6, T: 0.35 },
-  thief: { from: 14, two: 24, hp: 1.2, ahead: 4, near: 40, drain: 0.35 },
-};
+
 /* 구간 성격(39.6 — 개편 판만, 2구간부터): 풍요(rich — 좋은 칸 ×good·나쁜 칸 ×bad) · 보통 · 기근(lean). 시드·구간으로 정해 카드 화면에서 다음 구간 것을 미리 보인다 */
 export const MOOD = { from: 2, rich: { p: 0.2, good: 1.6, bad: 0.7, rare: true }, lean: { p: 0.25, good: 0.4, bad: 2 } };   // 64절: 기근 좋은 칸 ×0.5 → 0.4 · 나쁜 칸 ×1.6 → 2(보스는 기근 전 골든 패스로 만들어 — 기근 구간은 보스 앞 병력이 모자란다)
 export function segMood(seed, k) {
@@ -2051,6 +2028,7 @@ export const bldThreat = (k, fire) => bldRamp(k, fire) * Math.pow(BUILD.thr.step
 export const bldFe = (k, fire) => BUILD.fireRef + Math.max(0, (fire | 0) - BUILD.fireRef) * BUILD.earlyK * clamp(1 - (Math.max(1, k) - 1) / BUILD.early, 0, 1);   // 71절: 기준 BUILD.fireRef(20)
 const newBld = () => ({ sets: {}, crit: 0, gun: 0, chg: 0, dur: 0, shield: 0, armor: 0, shieldLeft: 0, spec: {}, down: [], rr: BUILD.reroll, rrn: 0, pi: 0, more: 0, curse: 0, rel: 0, pre: 0 });   // pre: 이 보스 뒤 카드 앞에 고른 장 수(유물·총 바꾸기)
 export function newEndless(opt = {}) {
+  if (opt.projectedLoadout) opt = battleLoadout(opt.projectedLoadout,'endless',{...opt,projectedLoadout:undefined});
   const seed = (opt.seed >>> 0) || 1;
   const unl = Math.max(0, Math.min(CARD.stageMax, Math.floor(Number(opt.unl) || 0)));
   const flame = unl >= 1 && opt.flame === true;   // 화염병 줄(4단계): 첫 구간의 철창·금색 칸부터 화염병이 나온다
@@ -2107,7 +2085,7 @@ export function newEndless(opt = {}) {
       if (opt.dawn && s.endless.relics) s.endless.dawn = 1;   // 8-E2(STORY.md 8.1): 원정 유물 풀 — 새벽이 온 지역의 유물 먼저(넘긴 판 · 유물 3단계에만 필드)
     }
     if (s.endless.bld && s.hero && s.hero.id === 'mungchi') {   // 46.7: 개편 판은 집합 나팔(newGame이 첫 구간 칸에 건 빠르기)을 되돌린다
-      const mul = heroVal('mungchi', 'pump', s.hero.lv);
+      const mul = s.hero.projected?.stat.pump ?? heroVal('mungchi', 'pump', s.hero.lv);
       for (const row of s.rows) for (const c of row.cells) if (c.op === 'add') c.step *= mul;
     }
     if (s.endless.relics && s.endless.relics.length) relicSeg(s);   // 처음부터 가진 유물(시험·측정): 첫 구간에도 구간 규칙(확성기·코일·나침반·조준경)을 건다 — 개편 판인지 안 뒤에(24절: 개편 판은 대신이 없다)
@@ -2978,7 +2956,7 @@ function nextSegment(s) {
   e.wait = 0;
   const h = s.hero;
   if (h && h.id === 'mungchi' && !e.bld) {   // 46.7: 개편 판은 '집합 나팔'(덧셈 칸 빠르기) 대신 '돌격 대형'
-    const mul = heroVal('mungchi', 'pump', h.lv);
+    const mul = h.projected?.stat.pump ?? heroVal('mungchi', 'pump', h.lv);
     for (const row of s.rows) for (const c of row.cells) if (c.op === 'add') c.step /= mul;
   }
   emit(s, { t: 'segStart', seg: e.seg, L: s.L });
@@ -3005,6 +2983,7 @@ export function endlessCoins(s, bonusPct = 0) {
 export const heroStar = (h) => { const n = h ? Math.floor(Number(h.star) || 0) : 0; return n >= STAR_TRAIT.first.star ? Math.min(STAR_TRAIT.quick.star, n) : 0; };
 /* ---------- 게임 상태 ---------- */
 export function newGame(lv, opt = {}) {
+  if (opt.projectedLoadout) opt = battleLoadout(opt.projectedLoadout,'campaign',opt);
   const start = opt.start ?? START_N;
   const s = createBattleState(lv, opt, start, () => opt.hero && HEROES[opt.hero.id] ? { id: opt.hero.id, lv: Math.max(1, Math.min(HERO_LV_HARD, opt.hero.lv | 0 || 1)), charge: 0.35, act: 0, T: 0, cd: 0, shot: 0 } : null);
   // 펫(ENDGAME.md 6절): 데려간 판에만 s.pet이 있다 — 펫 전용 난수 흐름(rs)을 따로 써서 판의 난수(s.rs)를 건드리지 않는다.
@@ -3027,6 +3006,7 @@ export function newGame(lv, opt = {}) {
   const mkPet = (p) => {
     const o = { id: p.id, lv: Math.max(1, Math.min(PET_MAX_LV, p.lv | 0 || 1)), rs: hash(lv.seed, 'pet', p.id) >>> 0, procs: 0, acc: 0 };
     if (opt.petAvg) o.avg = true;
+    if (p.chance !== undefined) o.projectedChance=p.chance;
     return o;
   };
   if (team.length) { s.pet = mkPet(team[0]); if (team.length > 1) s.pets = team.slice(1).map(mkPet); }
@@ -3035,9 +3015,10 @@ export function newGame(lv, opt = {}) {
     // 성 특성(단계 4): 3성 이상인 대장만 필드가 생긴다(없으면 해시 그대로). 3성 '첫 나팔' — 판 시작 게이지
     const st = heroStar(opt.hero);
     if (st) { h.star = st; h.charge = Math.max(h.charge, STAR_TRAIT.first.charge); }
+    if (opt.hero.kit) { h.projected = structuredClone(opt.hero.kit); h.charge = Math.max(0.35,h.projected.charge); }
     if (h.id === 'mungchi') {
       // 패시브 '집합 나팔': 덧셈 게이트가 빨리 오른다 — 칸마다 한 번에 반영
-      const mul = heroVal('mungchi', 'pump', h.lv);
+      const mul = h.projected?.stat.pump ?? heroVal('mungchi', 'pump', h.lv);
       for (const row of s.rows) for (const c of row.cells) if (c.op === 'add') c.step /= mul;
     }
   }
@@ -3621,8 +3602,8 @@ function lose(s, k, cause, x, z, sub) {
   if (labOn(s, 'trap') && LAB.trapBy.includes(cause)) { const a = k * LAB.trap + q.lossFrac; k = Math.floor(a); q.lossFrac = a - k; if (k <= 0) return; }   // 8-E3 연구소 '함정 지도'
   const soft = cause !== 'gate' && cause !== 'saw';
   const h = s.hero;
-  if (h && KIT_IDS.has(h.id)) { k = kitLoss(s, h, k, cause); if (k <= 0) return; }   // 단계 4: 고개 길 여섯의 대장 키트(그 id일 때만)
-  if (soft && h && h.id === 'bori' && h.act > 0) {
+  if (h && legacyKit(h.id)) { k = kitLoss(s, h, k, cause); if (k <= 0) return; }   // 단계 4: 고개 길 여섯의 대장 키트(그 id일 때만)
+  if (soft && h && kitBehavior(h.id) === 'triage' && h.act > 0) {
     const a = k * heroV(s, 'bori', 'guard', h.lv) + q.lossFrac;
     k = Math.floor(a);
     q.lossFrac = a - k;
@@ -3730,7 +3711,7 @@ function lose(s, k, cause, x, z, sub) {
     // 짓밟기(보스가 닿은 뒤)로 잃은 병사는 회복 풀로 가지 않는다 — 닿기 전에 잡는 것이 보스전의 목표
     // 의무병은 레벨만큼(Lv1 60%·Lv2 70%·Lv3 80%), 보리의 응급처치는 의무병 레벨만큼 더(짝 효과 — 의무병이 없거나 Lv1이면 그대로)
     const med = spLv(q, 'medic');
-    const bori = h && h.id === 'bori' ? heroV(s, 'bori', B ? 'shareB' : 'share', h.lv) : 0;   // 56절: 개편 판 보리는 응급 간호(shareB — 게이트 밖 모든 손실)
+    const bori = h && kitBehavior(h.id) === 'triage' ? heroV(s, 'bori', B ? 'shareB' : 'share', h.lv) : 0;   // 56절: 개편 판 보리는 응급 간호(shareB — 게이트 밖 모든 손실)
     const share = sub === 'stomp' ? 0 : Math.min(Math.max(SHARE_MAX, med ? unitVal('medic', 'share', med) : 0), (med ? unitVal('medic', 'share', med) : 0) + bori * (med ? synergyOf(med) : 1));
     // 개편 판(55절): 되살림은 좀비 · 보스 피해만(MED_CAUSE), Lv5 진화는 '방역'(독안개 한 단계 낮게 · 오염 웅덩이 절반 — mutWard, 58절)
     const mLeg = 0;   // 34절: 의무병 전설은 '응급 수혈'(아래)   // 전설 강화 '기적의 손': 더 돌아온다
@@ -3753,100 +3734,50 @@ function lose(s, k, cause, x, z, sub) {
       const k2 = Math.min(q.n - 1, RELICS.guard.men);
       if (k2 > 0) q.n -= k2;
       emit(s, { t: 'relicUse', id: 'guard', n: k2, x: q.x, z: q.z });
-    } else if (!(h && h.id === 'newt' && songKeep(s, h))) spDrop(s, 'hit');   // 단계 4 영차 '노동요': 쓰러질 특수병을 몫만큼 붙잡는다
+    } else if (!(h && kitBehavior(h.id) === 'unit-chorus' && songKeep(s, h))) spDrop(s, 'hit');   // 단계 4 영차 '노동요': 쓰러질 특수병을 몫만큼 붙잡는다
   }
   escort(s);
 }
 
 /* 이 판에서 그 효과(fx)를 가진 펫(없으면 null). 여러 마리면 첫 마리 s.pet, 그다음 s.pets — 펫마다 제 난수 흐름 */
 export const PET_TEAM_MAX = 3;
-function petBy(s, fx) {
-  const p = s.pet;
-  if (!p) return null;
-  if (PETS[p.id].fx === fx) return p;
-  if (s.pets) for (const o of s.pets) if (PETS[o.id].fx === fx) return o;
-  return null;
-}
+function petBy(...args) { return kits.petBy(...args); }
 /* 이 판의 펫 모두(첫 마리부터) */
 export const petsOf = (s) => (s && s.pet ? (s.pets ? [s.pet, ...s.pets] : [s.pet]) : []);
 /* 공명(STORY.md 4.5 — 원정 판에만): s.res = { 동료id: 공명 n }(공명 1 이상인 덱 동료가 있을 때만 필드가 생긴다).
    지원일 때 솜씨 확률 ×(1 + RES.sup·n) — 1에서 자르고 넘는 몫(petOver ≥ 1)은 효과 크기로 돌린다(크리티컬 · 기운 내 · 줍줍 — 막아 주기 · 넓게 · 멀리 쏘기는 확률 1에서 멈춘다).
    대장일 때 패시브 · 스킬 수치 ×(1 + RES.lead·n)(heroV — 수치의 뜻에 따라 덤 몫에 곱한다). 공명이 없는 판은 petP · heroVal 그대로 */
 const resN = (s, id) => (s.res && s.endless ? s.res[id] | 0 : 0);
-function petPr(s, p) { const v = petP(p.id, p.lv), n = resN(s, p.id); return n ? Math.min(1, v * (1 + RES.sup * n)) : v; }
-function petOver(s, p) { const n = p ? resN(s, p.id) : 0; return n ? Math.max(1, petP(p.id, p.lv) * (1 + RES.sup * n)) : 1; }
+function petPr(...args) { return kits.petPr(...args); }
+function petOver(...args) { return kits.petOver(...args); }
 /* 대장 수치의 뜻: mul = 배수(덤 몫 v−1에 곱한다) · cut = 줄이는 몫(곱하고 RES.cut에서 자른다) · keep = 남는 몫(줄이는 몫 1−v에 곱한다) · 나머지는 그대로 곱한다 */
 const RES_HV = { mungchi: { pump: 'mul', dmg: 'mul', guard: 'cut' }, bori: { share: 'cut', shareB: 'cut', heal: 'cut', guard: 'keep' }, nabi: {},
   fox: { near: 'mul' }, penguin: { range: 'mul' }, cat: { paper: 'cut' }, sprite: { rope: 'cut', pull: 'cut' }, newt: { song: 'cut', fire: 'mul' }, puppy: {} };   // 단계 4: 고개 길 여섯
 export function heroV(s, id, k, lv) {
-  const v = heroVal(id, k, lv), n = s && s.hero && s.hero.id === id ? resN(s, id) : 0;
+  const v = (s?.hero?.id===id?s.hero.projected?.stat[k]:undefined) ?? heroVal(id, k, lv), n = s && s.hero && s.hero.id === id ? resN(s, id) : 0;
   if (!n) return v;
   const m = 1 + RES.lead * n, w = RES_HV[id] && RES_HV[id][k];
   return w === 'mul' ? 1 + (v - 1) * m : w === 'cut' ? Math.min(RES.cut, v * m) : w === 'keep' ? Math.max(1 - RES.cut, 1 - (1 - v) * m) : v * m;
 }
 /* 판이 끝나는 순간(승리·전멸): '줍줍'이 터졌는지 한 번 굴려 둔다(화면이 받는 코인을 두 배로 — petCoinMul) */
-function petEnd(s) {
-  const p = petBy(s, 'coin');
-  if (!p || p.avg || p.done) return;
-  p.done = 1;
-  if (rand(p) < petPr(s, p)) { p.double = 1; p.procs++; emit(s, { t: 'pet', fx: 'coin', x: s.squad.x, z: s.squad.z }); }
-}
+function petEnd(...args) { return kits.petEnd(...args); }
 export const petCoinMul = (s) => { const p = s && petBy(s, 'coin'); return p && p.double ? 1 + petOver(s, p) : 1; };   // 공명이 확률 1을 넘긴 몫은 두 배 위로(petOver — 공명 없는 판은 2)
 const hasSp = (q, k) => q.sp.some((m) => m.k === k);
 /* 그 병과 특수병의 레벨(없으면 0) */
-function spLv(q, k) { for (const m of q.sp) if (m.k === k) return m.lv || 1; return 0; }
+function spLv(...args) { return kits.spLv(...args); }
 
-function spDrop(s, cause) {
-  const q = s.squad;
-  const m = q.sp.pop();
-  if (!m) return;
-  // 개편 판: 쓰러진 특수병은 보스를 잡으면 레벨의 일부로 돌아온다(spBack)
-  const B = s.endless && s.endless.bld;
-  if (B && !B.down.some((d) => d.k === m.k)) B.down.push({ k: m.k, lv: m.lv || 1 });
-  s.stats.spLost++;
-  emit(s, { t: 'spLose', k: m.k, cause, x: q.x, z: q.z });
-}
+function spDrop(...args) { return kits.spDrop(...args); }
 
 /* 병사가 너무 적으면 특수병이 떠난다 */
-function escort(s) {
-  const q = s.squad;
-  const need = spEscort(s) * (s.hero && s.hero.id === 'newt' ? 1 - heroV(s, 'newt', 'song', s.hero.lv) / 2 : 1);   // 단계 4 영차 '노동요': 호위 병사가 덜 든다
-  while (q.sp.length && q.n < need * q.sp.length) spDrop(s, 'escort');
-}
+function escort(...args) { return kits.escort(...args); }
 
 /* 특수병 합류. 같은 병과가 이미 있으면 그 특수병의 레벨이 오른다(SIM 9, Lv3까지 — 새 자리·호위 병사는 필요 없다).
    Lv3인 같은 병과·자리 초과·호위 병사 부족이면 병사로 바꿔 준다(spFull.why: 'max' | 'full' | 'escort') */
-function addSpecial(s, k, via, x, z, mul = 0) {
-  const q = s.squad;
-  const h = s.hero;
-  const m = q.sp.find((o) => o.k === k);
-  if (m && (m.lv || 1) < spLvMax(s)) {
-    m.lv = bldOf(s) ? Math.min(spLvMax(s), lvNext(m.lv || 1)) : (m.lv || 1) + 1;   // 75절
-    s.stats.spUp++;
-    emit(s, { t: 'spUp', k, lv: m.lv, id: m.id, via, x: x ?? q.x, z: z ?? q.z });
-    if (h && HEROES[h.id].match === k) chargeHero(s, 0.25);
-    return;
-  }
-  const cap = spMax(s);   // 넷째 자리(유물)면 4자리·호위 병사 6명
-  if (m || q.sp.length >= cap || q.n < spEscort(s) * (q.sp.length + 1)) {
-    const n0 = Math.max(5, nice(0.12 * q.n));
-    const n = mul ? Math.max(1, Math.round(n0 * mul)) : n0;   // mul: 나침반(유물)이 실은 갈림길 위험한 쪽 철창의 병사 배수
-    gain(s, n, x, z, 'spFull');
-    emit(s, { t: 'spFull', k, n, why: m ? 'max' : q.sp.length >= cap ? 'full' : 'escort', x: x ?? q.x, z: z ?? q.z });
-    return;
-  }
-  const on = combosBy(s, k);   // 2단계 판: 이 특수병으로 켜지는 시너지(1단계·캠페인 판은 늘 빈 목록)
-  q.sp.push({ id: s.nextId++, k, cd: 0.6, lv: bldOf(s) && relicOn(s, 'fourth') && q.sp.length === SP_MAX ? RELICS.fourth.lv : labOn(s, 'sp2') && (s.stats.spGot | 0) < LAB.spN ? LAB.sp : 1 });   // 77절: 넷째는 Lv2(표 3)로 · 8-E3: 처음 얻는 특수병 LAB.spN명
-  s.stats.spGot++;
-  emit(s, { t: 'spGet', k, via, x: x ?? q.x, z: z ?? q.z });
-  if (h && HEROES[h.id].match === k) chargeHero(s, 0.25);
-  if (on.length) comboEmit(s, on, x, z);
-  if (s.endless && s.endless.bld) { const B = s.endless.bld; B.down = B.down.filter((d) => d.k !== k); }
-}
+function addSpecial(...args) { return kits.addSpecial(...args); }
 
 function gain(s, k, x, z, why) {
   const q = s.squad;
-  if (why === 'crate' && s.hero && s.hero.id === 'puppy') k = Math.round(k * (1 + heroV(s, 'puppy', 'deal', s.hero.lv)));   // 단계 4 짤랑 '흥정'
+  if (why === 'crate' && s.hero && kitBehavior(s.hero.id) === 'crate-deal') k = Math.round(k * (1 + heroV(s, 'puppy', 'deal', s.hero.lv)));   // 단계 4 짤랑 '흥정'
   if (why === 'crate' && labOn(s, 'crate')) k = Math.round(k * LAB.crate);   // 8-E3 연구소 '튼튼한 상자'
   const before = q.n;
   addMen(q, k, nMax(s));
@@ -3865,14 +3796,16 @@ const legacySlots = createModifierSlots([
  {slot:'terrain.crossing',ordinal:0,owner:'G02',apply:(_,{state:s,push})=>ladderUse(s,push)},
  {slot:'advance.front',ordinal:0,owner:'G03',apply:(_,{state:s})=>{if(!s.raid?.front)return false;advanceRaidFront(s);return true;}},
  {slot:'facility.step',ordinal:0,owner:'G03',apply:(_,{state:s,squad:q})=>{if(s.raid?.facilityState)stepRaidFacilities(s,{hit:(f,d,id)=>hitFoe(s,f,d,'facility',id),bossHit:(b,d,id)=>{dmgLog(s,id,Math.min(d,b.hp));b.hp-=d;b.hitT=s.t;},gain:(n,id)=>gain(s,n,q.x,q.z,id)});}},
- {slot:'gate.gainBonus',ordinal:0,owner:'B05',apply:(bonus,{state:s,operation,increase})=>s.pet && (operation==='add'||operation==='mul') ? bonus+rallyMore(s,increase) : bonus},
- {slot:'enemy.contactCounter',ordinal:0,owner:'B05',apply:(_,{s,f,R,breach})=>{if(!breach && s.hero && s.hero.id==='fox' && s.hero.act>0 && f.kind!=='spit'){counterHit(s,f,R);return true;}return false;}},
- {slot:'enemy.contactCost',ordinal:0,owner:'B05',apply:(cost,{s})=>s.hero && s.hero.id==='mungchi' && s.endless && s.endless.bld ? Math.max(1,Math.round(cost*(1-heroV(s,'mungchi','guard',s.hero.lv)))) : cost},
+ {slot:'gate.gainBonus',ordinal:0,owner:'B05',apply:(bonus,{hasPet,operation,rally})=>hasPet && (operation==='add'||operation==='mul') ? bonus+rally() : bonus},
+ {slot:'enemy.contactCounter',ordinal:0,owner:'B05',apply:(_,{s,f,R,breach})=>{if(!breach && s.hero && kitBehavior(s.hero.id) === 'contact-counter' && s.hero.act>0 && f.kind!=='spit'){counterHit(s,f,R);return true;}return false;}},
+ {slot:'enemy.contactCost',ordinal:0,owner:'B05',apply:(cost,{s})=>s.hero && kitBehavior(s.hero.id) === 'charge-horn' && s.endless && s.endless.bld ? Math.max(1,Math.round(cost*(1-heroV(s,'mungchi','guard',s.hero.lv)))) : cost},
  {slot:'enemy.contactCost',ordinal:1,owner:'G02',apply:(cost,{s,f,fx})=>f.slowT>s.t && fx && s.endless.bld && fx.frost ? Math.max(1,Math.round(cost*fx2Val('frost',fx.frost).loss)) : cost},
- {slot:'enemy.contactCost',ordinal:2,owner:'G02',apply:(cost,{s,f})=>{if(f.slowT>s.t && legOn(s,'frost')){cost=Math.max(1,Math.round(cost*(1-frostArmor(s))));emit(s,{t:'shatter',x:f.x,z:f.z,r:1.2,k:2});}return cost;}},
- {slot:'enemy.contactCost',ordinal:3,owner:'G02',apply:(cost,{s,q})=>legOn(s,'flame') && s.flames && s.flames.some(zn=>inFire(zn,q.x,q.z)) ? Math.max(1,Math.round(cost*(1-ENH.flame.legend.v))) : cost},
+ {slot:'enemy.contactCost',ordinal:2,owner:'G02',apply:(cost,{s,f})=>f.slowT>s.t && legOn(s,'frost') ? Math.max(1,Math.round(cost*(1-frostArmor(s)))) : cost},
+ {slot:'enemy.contactCost.earlyAction',ordinal:0,owner:'G02',apply:(_,{s,f})=>{if(f.slowT>s.t && legOn(s,'frost'))emit(s,{t:'shatter',x:f.x,z:f.z,r:1.2,k:2});}},
+ {slot:'enemy.contactCost.final',ordinal:0,owner:'G02',apply:(cost,{s,q})=>legOn(s,'flame') && s.flames && s.flames.some(zn=>inFire(zn,q.x,q.z)) ? Math.max(1,Math.round(cost*(1-ENH.flame.legend.v))) : cost},
  {slot:'enemy.contactPreLoss.medic',ordinal:0,owner:'G02',apply:(_,{s,f})=>f.slowT>s.t && s.endless && s.endless.bld && comboOn(s,'frostMedic')},
- {slot:'enemy.contactPreLoss.facility',ordinal:0,owner:'G03',apply:(cost,{s,f,breach})=>{if(s.raid?.facilityState){cost=absorbFacilityContact(s,cost,f.x,f.z);if(breach)damageFacilityOnBreach(s,cost,f.x,f.z);}return cost;}},
+ {slot:'enemy.contactPreLoss.facility',ordinal:0,owner:'G03',apply:(cost,{s,f})=>s.raid?.facilityState?absorbFacilityContact(s,cost,f.x,f.z):cost},
+ {slot:'enemy.contactPreLoss.facilityAction',ordinal:0,owner:'G03',apply:(_,{s,f,breach,cost})=>{if(s.raid?.facilityState&&breach)damageFacilityOnBreach(s,cost,f.x,f.z);}},
  {slot:'enemy.contactPostLoss.shatter',ordinal:0,owner:'G02',apply:(_,{s,f,fx})=>{if(f.slowT>s.t && s.endless && s.endless.bld && fx.frost){const sh=(enhN(s,'frost','r')?ENH.frost.rare.v*enhV(s,'frost','r'):0)+fx2Val('frost',fx.frost).shatter;if(sh>0){fxBoom(s,f.x,f.z,1.6,f.max*sh,f);emit(s,{t:'shatter',x:f.x,z:f.z,r:1.6,k:enhN(s,'frost','r')});}}}},
  {slot:'enemy.contactPostLoss.medic',ordinal:0,owner:'G02',apply:(_,{s,q,cost,medic})=>{if(medic && s.squad.n>0){const hc=Math.max(1,Math.round(cost*comboV('frostMedic',true)));s.stats.healed+=hc;gain(s,hc,q.x,q.z,'heal');emit(s,{t:'heal',n:hc,x:q.x,z:q.z});}}}
 ]);
@@ -3889,7 +3822,7 @@ const legacyStepPorts=Object.freeze({
  recordSpecialPeak:s=>{const q=s.squad;if (s.endless && q.sp.length) { const pk = s.stats.spPk || (s.stats.spPk = {}); for (const m of q.sp) if ((m.lv || 1) > (pk[m.k] | 0)) pk[m.k] = m.lv || 1; }   // 플레이 기록 v2: 판 동안 가장 높았던 특수병 레벨(떠나도 남는다)
  },
  emit:(s,e)=>emit(s,e),enterArena:s=>enterArena(s),
- rows:(s,bonus)=>rowsUpdate(s,bonus),zones:s=>zonesUpdate(s),marks:s=>marksUpdate(s),props:(s,R)=>propsUpdate(s,R),
+ rows:(s,bonus)=>rowsUpdate(s,(operation,increase)=>bonus(operation,increase,()=>rallyMore(s,increase))),zones:s=>zonesUpdate(s),marks:s=>marksUpdate(s),props:(s,R)=>propsUpdate(s,R),
  saws:(s,R)=>sawsUpdate(s,R),fog:s=>fogUpdate(s),foes:(s,R,trace,slots)=>foesUpdate(s,R,context=>resolveContact(context,legacyContactPorts,slots,trace)),
  fxEnabled:s=>!!(s.endless&&s.endless.bld&&s.endless.fx),fx:s=>fxNewUpdate(s),
  spits:(s,R)=>spitsUpdate(s,R),pools:(s,R)=>poolsUpdate(s,R),wiped:s=>wiped(s),
@@ -3922,14 +3855,23 @@ function enterArena(...args) { return opponents.enterArena(...args); }
 /* 분대 중심이 지나는 칸. 경계 위(출발 자리 x=0 포함)는 왼쪽 칸 — 화면의 칸 강조도 같은 규칙을 쓴다 */
 export function pickCell(...args) { return hazards.pickCell(...args); }
 
-function rowsUpdate(...args) { return hazards.rowsUpdate(...args); }
+function rowsUpdate(s, bonus) {
+  const q=s.squad;
+  return hazards.rowsUpdate(s.rows,{
+    x:()=>q.x, z:()=>q.z, count:()=>q.n, maximum:()=>nMax(s),
+    countGate:()=>{s.stats.gates++;},
+    recordDelta:delta=>{if(s.endless)segAcc(s).gate+=delta;},
+    emit:event=>emit(s,event), bonus,
+    gain:(count,x,z)=>gain(s,count,x,z,'gate'), lose:count=>lose(s,count,'gate'),
+    addSpecial:(kind,x,z)=>addSpecial(s,kind,'gate',x,z),
+  });
+}
 
 
 /* 미리 알림(판 중 표시): 몰이 청크 45m 앞에서 'surge' 이벤트 한 번 — 화면이 '몰려와요!'를 띄울 수 있게 */
 
 function marksUpdate(...args) { return hazards.marksUpdate(...args); }
 /* 장애물을 45m 앞에서 처음 볼 때(2단계 판 — 그 판에서 종류마다 한 번): 'obstacle' { kind, z } — 화면이 처음 한 번만 안내한다 */
-function obstacleSeen(...args) { return hazards.obstacleSeen(...args); }
 
 /* 못 부순 상자·철창에 부딪히면 남은 체력 × crateHit(일반 25%, 어려움 50%)만큼 10마다 1명을 잃는다(P10).
    벽·상자·철창 모두: 걸친 폭이 분대 몸의 반(ov 0.5) 아래면 그 몫만큼만, 그리고 걸친 폭의 병사 수(n × ov)보다 많이는 잃지 않는다(SIM 8 —
@@ -3944,9 +3886,7 @@ function foesUpdate(...args) { return opponents.foesUpdate(...args); }
 /* 46.6 새 적 ---------- */
 /* 도약 좀비: at m 안에 오면 crouch초 웅크렸다가(lp 1 — 멈춤, 예고) T초 동안 dist m 앞으로·분대 x 쪽으로 뛴다(lp 2), 다 뛰면 lp 3(그 뒤로는 졸개처럼 걷는다).
    웅크리거나 뛰는 틱이면 true(걷지 않는다) */
-function leapStep(...args) { return opponents.leapStep(...args); }
 /* 게이트 도둑: 분대가 near m 안이면 노리는 칸(f.row · f.ci)의 숫자를 초당 원래 값의 drain씩 깎는다(0 아래로 — 빨강이 된다). 줄을 지났으면 그만 */
-function thiefDrain(...args) { return opponents.thiefDrain(...args); }
 /* 자폭 좀비가 터진다(touch — 분대에 닿아서 / 아니면 총에 쓰러져서): 둘레 r m 좀비에게 지금 화력 × dmg초 몫(드럼통처럼).
    쓰러져 터질 때 분대 몸이 그 안이면 병력 near(닿아서 터질 때의 손실은 foesUpdate가 센다) */
 function bombBlast(...args) { return opponents.bombBlast(...args); }
@@ -3961,13 +3901,11 @@ export const SPIT_OVER = 0.3;    // 피하는 사람은 조금 넘쳐 간다 —
    SPIT_T 안에 닿고(반대로 가던 속도는 멈추고 돌아선다), 이미 날아가는 다른 독침이 떨어질 자리가 아니고,
    비켜선 자리(SPIT_OVER m 넘쳐 가도)에 SPIT_LANE_Z m 앞까지 부딪힐 벽·상자·톱날이 없고, 곧 닿는 적(독침 좀비 포함)의 못 잡는 몫의 합이
    max(2명, 병력 5%)의 60% 아래, 무리 전체로도 그 자리에서 쏴서 못 잡는 몫이 지금 자리보다 max(2명, 병력 5%) 넘게 크지 않아야 한다 */
-function spitEscape(...args) { return opponents.spitEscape(...args); }
 function spitsUpdate(...args) { return opponents.spitsUpdate(...args); }
 
 /* 오염 웅덩이(오염 좀비가 잡힌 자리): t초 뒤부터 해롭고(그 전은 예고), life초 뒤 사라진다. 밟으면 웅덩이마다 한 번만 잃는다 */
 function poolsUpdate(...args) { return hazards.poolsUpdate(...args); }
 /* 정예 좀비가 잡혔을 때 */
-function eliteDeath(...args) { return opponents.eliteDeath(...args); }
 
 /* 펫 효과의 크기(고정 — 레벨은 확률만 올린다). *_AVG: 기대값 모드(별 기준)에서 확률 1당 피해로 치는 몫(ENDGAME.md 6절의 어림) */
 export const PET_CRIT = 2;
@@ -3983,7 +3921,6 @@ export const PET_WIDE_AVG = 0.2;
    63절: 총알은 분대 몸 폭 안(q.x ± R)에서 나가 표적이 **그 순간 있던 자리**로 곧게 난다 — 기울기 gv.slope(앞으로 1m에 옆 m)로 닿는 적만 노린다(몸 밖 2.5m 옆 적은 17m 앞부터).
    돌려주는 것: { x: 노린 x, z: 노린 z(정면이면 null), id: 노린 적(시험이 본다 — 총알은 따라가지 않는다) } */
 const mkMuzzleZ = (q, R) => q.z + 0.4 * R;   // 저격 총알이 생기는 z(fire와 같게)
-function gunAims(...args) { return projectiles.gunAims(...args); }
 function fire(...args) { return projectiles.fire(...args); }
 
 /* 39.1: 넘침 관통으로 쓰러뜨리는 동안 1 — 쓰러질 때 탄 효과(유폭·얼음 번짐·전염·치료·산성 웅덩이)를 안 낸다 */
@@ -3992,12 +3929,9 @@ function bulletsUpdate(...args) { return projectiles.bulletsUpdate(...args); }
 /* 덧셈 칸 c(줄 row)에 피해 dmg만큼 쏘아 올린다(총알 · 전격 Lv5 전도) */
 function cellShot(...args) { return hazards.cellShot(...args); }
 /* 34절 관통 전설 '도탄': 벽·장갑문에 맞은 총알이 튕겨 나와, 그 벽 앞 12m 안 좀비 n마리(가까운 차례)에게 총알 피해 그대로 */
-function ricochet(...args) { return projectiles.ricochet(...args); }
 /* ---------- 24절 새 탄: 전격 · 부식 · 치료(개편 판만) ---------- */
 /* 전격: 맞은 좀비 f에서 v.r m 안 가장 가까운 좀비로 n번 튄다(맞은 적은 다시 안 맞는다). Lv5 전도 — 마지막 자리에서 v.r m 안 덧셈 칸도 올린다 */
-function shockChain(...args) { return projectiles.shockChain(...args); }
 /* 부식: 대상 o(좀비·벽·장갑문·보스)에 1겹. 겹은 v.max까지, v.T초(희귀 강화 '진한 산'이면 더 길게) — 겹마다 초당 총알 피해의 v.dot */
-function acidAdd(...args) { return projectiles.acidAdd(...args); }
 /* 부식 겹 하나의 초당 피해(지금 분대의 초당 총알 피해 × v.dot × 전설 '용해') */
 function acidPer(...args) { return projectiles.acidPer(...args); }
 /* 산성 웅덩이(부식 Lv10 · 전설 '용해'): 무너진 벽·죽은 거구 자리에 poolT초 — 안의 좀비에게 0.5초마다 1겹 */
@@ -4009,18 +3943,13 @@ function cureKill(...args) { return projectiles.cureKill(...args); }
 function fxNewUpdate(...args) { return projectiles.fxNewUpdate(...args); }
 /* 탄종의 덧효과(총알이 좀비 f에 맞은 뒤): 관통 — 같은 줄 바로 뒤(남은 사거리 안) 좀비 하나에 몫, 작렬 — 둘레 r 안 다른 좀비에 몫,
    빙결 — 맞은 좀비가 T초 느려진다. 게이트·벽·상자·보스에는 덧효과가 없다 */
-function ammoHit(...args) { return projectiles.ammoHit(...args); }
 /* 탄 효과의 덧효과(2단계 — 가진 효과가 모두 든다): 관통(바로 뒤 좀비 하나) → 작렬(둘레 — 관통 + 작렬 '연쇄 폭발'이면 뚫고 지난 좀비 둘레에서도) → 빙결.
    1단계의 ammoHit과 같은 판정(뒤의 좀비 고르기·둘레·느려짐)을 레벨 수치로 */
-function fxHit(...args) { return projectiles.fxHit(...args); }
 /* 개편 판의 덧효과: 관통은 일직선 뒤 n마리(진화하면 모두 — 한 발에 PIERCE_MAX까지), 작렬은 맞은 좀비와 뚫고 지난 좀비(둘까지) 둘레, 빙결 */
 const PIERCE_MAX = 8;
 /* 관통 Lv10 벽 너머 관통: 벽·문에 맞은 총알이 벽 뒤(12m 안) 일직선의 좀비 셋까지 뚫는다 */
-function wallThru(...args) { return projectiles.wallThru(...args); }
 function fxHit2(...args) { return projectiles.fxHit2(...args); }
-function fxSplash(...args) { return projectiles.fxSplash(...args); }
 /* 덧셈 칸을 dmg만큼 쏜 것으로 올린다(총알이 칸을 맞힐 때와 같은 식 — 폭발·강화가 쓴다) */
-function raiseCell(...args) { return hazards.raiseCell(...args); }
 
 /* 피해 공용 처리(총알·저격·로켓·영웅) */
 function hitProp(...args) { return hazards.hitProp(...args); }
@@ -4050,9 +3979,7 @@ function hitBossBonus(...args) { return opponents.hitBossBonus(...args); }
 /* 무기·탄종 상자를 얻을 수 없을 때 대신 주는 병사(나침반 유물이 실은 r.mul이면 그만큼 — 갈림길 위험한 쪽. 없는 판은 예전 식 그대로) */
 /* 개편 판의 상자 열기(69.2): 무기 · 탄 효과 · 총 Lv · 코인은 crateNow가 정한 그대로, 나머지(철창 · 지원병 · 행운)는 예전 규칙 —
    행운 상자 '대'의 ★도 상한이면 crateNow 차례로(병력 30% 대신) */
-function crateGive(...args) { return hazards.crateGive(...args); }
 const crateMen = (n, r) => { const v = Math.max(5, nice(n * 0.2)); return r.mul ? Math.max(1, Math.round(v * r.mul)) : v; };
-function openCrate(...args) { return hazards.openCrate(...args); }
 
 /* 보스가 부르는 졸개 한 마리 체력 = 기준 병력 화력 × SUMMON_HP(2단계: 0.08 → 0.1, 걸음·따라붙기는 판 중 졸개와 같다) */
 export const SUMMON_HP = 0.1;
@@ -4108,19 +4035,13 @@ export function bossPatsAt(s, k) {
 const upOf = (b, k) => (b.up ? b.up[k] | 0 : 0);
 const patOn = (b, k) => !!(b.pat && b.pat.includes(k)) || (k === 'slam' && !!b.king);
 /* 대왕의 문턱 ph(0~3)에서 켜진 특수 패턴(내려찍기 말고): 그 바퀴의 순서에서 [ph−1, ph] — 0은 첫째 하나, 그 뒤 둘씩 밀려 간다 */
-function kingPats(...args) { return opponents.kingPats(...args); }
 /* 다시 쓰기(초): 기본 cd, 간격 단축이면 cd2, 분노한 보스(변이)를 곱해도 원래 cd × cdFloor 아래로는 안 내려간다 */
-function patCd(...args) { return opponents.patCd(...args); }
 const specialsOn = (b) => (b.pat ? b.pat.filter((k) => k !== 'slam' && k !== 'double').length : 0);
 /* 특수 패턴을 새로 시작해도 되나: 숨 고르기 중이 아니고, 다른 특수 패턴을 stagger초 안에 시작하지 않았다 */
 const patFree = (b) => !(b.calm > 0) && b.t - (b.ps ?? -9) >= BUILD.bossPat.stagger;
-function patSay(...args) { return opponents.patSay(...args); }
 /* 대왕의 체력 문턱: 넘으면 숨 고르기(calm초 — 새 공격을 시작하지 않는다), 새 패턴은 그 뒤 first초 안에 처음 쓴다('bossPhase' 이벤트) */
-function kingPhase(...args) { return opponents.kingPhase(...args); }
 /* 패턴(내려찍기 말고): 독침 세례 · 돌진 · 좀비 장벽. 내려찍기 예고 중이면 독침·장벽을 미룬다(피할 곳이 남게) */
-function bossPatUpdate(...args) { return opponents.bossPatUpdate(...args); }
 /* 보스 공격으로 잃는 병사: 지금 병력의 몫 a, 무한모드 개편 판은 그 구간 기준 병력의 BOSS_FLOOR[k]보다 적지 않게(30절 — 밀린 판이 끌리지 않게) */
-function bossLoss(...args) { return opponents.bossLoss(...args); }
 /* 91절: 관통 · 빙결의 보스 몫(개편 판 Lv3+ — 속사의 보스 ×(1 + 0.3a)처럼): 관통탄은 보스 갑옷 틈을 뚫어 ×(1 + pierce × a), 빙결탄은 느려진 보스가 ×(1 + frost × a) 더 받는다 */
 export function fxBossK(...args) { return opponents.fxBossK(...args); }
 /* 91절: 빙결탄에 맞은 보스(개편 판)는 걸음 · 공격 간격이 ×(1 − FROST_BOSS × 느려지는 몫) */
@@ -4128,458 +4049,59 @@ export const bossChill = (s, b) => (b.slowT > s.t && s.endless && s.endless.bld 
 function bossUpdate(...args) { return opponents.bossUpdate(...args); }
 
 /* ---------- 영웅 ---------- */
-function chargeHero(s, a) {
-  const h = s.hero;
-  if (!h || h.act > 0 || h.charge >= 1) return;
-  const B = s.endless && s.endless.bld;
-  h.charge = Math.min(1, h.charge + a);
-  if (h.charge >= 1) emit(s, { t: 'heroReady', id: h.id });
-}
+function chargeHero(...args) { return kits.chargeHero(...args); }
 
-export function heroDmg(s) {
-  const h = s.hero;
-  return h && h.id === 'mungchi' && h.act > 0 ? heroV(s, 'mungchi', 'dmg', h.lv) : 1;
-}
+export function heroDmg(...args) { return kits.heroDmg(...args); }
 
-function heroUpdate(s, input) {
-  const h = s.hero;
-  const H = HEROES[h.id];
-  if (h.act > 0) {
-    h.act -= DT;
-    if (h.act <= 0) { h.act = 0; emit(s, { t: 'heroEnd', id: h.id }); }
-  }
-  // 쿨다운은 유효 레벨로(Lv5 너머는 줄어드는 폭 — 가장 짧아도 기본의 52%)
-  if (h.act <= 0 && h.charge < 1) chargeHero(s, DT / (H.skill.cd * (1 - 0.06 * (heroEff(h.lv) - 1)) * (h.star >= STAR_TRAIT.quick.star ? STAR_TRAIT.quick.cd : 1)));   // 5성 '손발'(단계 4): 스킬 대기 ×cd
-  if (input && input.skill && h.charge >= 1 && h.act <= 0) castHero(s);
-}
+function heroUpdate(...args) { return kits.heroUpdate(...args); }
 
-function castHero(s) {
-  const h = s.hero;
-  const q = s.squad;
-  const H = HEROES[h.id];
-  h.charge = 0;
-  h.T = h.id === 'mungchi' && fxOf(s) && comboOn(s, 'rapidMungchi') ? H.skill.dur + (comboV('rapidMungchi', !!bldOf(s)) - H.skill.dur) * comboK(s, 'rapidMungchi') : H.skill.dur;   // 긴 나팔(속사 + 뭉치)
-  const B = s.endless && s.endless.bld;
-  { const pc = !s.endless && petBy(s, 'cheer'); if (pc) h.T *= 1 + PET_CHEER_DUR * petP(pc.id, pc.lv); }   // 92절(캠페인): 불도롱뇽 '기운 내' — 스킬이 발동 확률의 DUR배만큼 오래(처치가 드물어 게이지 몫만으로는 약했다)
-  h.act = h.T;
-  h.shot = 0;
-  s.stats.heroUses++;
-  emit(s, { t: 'heroCast', id: h.id, x: q.x, z: q.z });
-  if (h.id === 'mungchi' && B) hornWave(s);   // 46.7 개편 판: 나팔 충격파
-  if (KIT_IDS.has(h.id)) kitCast(s, h);   // 단계 4: 고개 길 여섯
-  if (h.id === 'bori') {
-    const med = spLv(q, 'medic');
-    const k = Math.round(Math.min(0.95, heroV(s, 'bori', 'heal', h.lv) * (med ? synergyOf(med) : 1)) * q.recent);
-    q.recent = 0;
-    if (k > 0) {
-      q.pool = Math.max(0, q.pool - k);
-      s.stats.healed += k;
-      gain(s, k, q.x, q.z, 'hero');
-      emit(s, { t: 'heal', n: k, x: q.x, z: q.z });
-    }
-  }
-}
 
 /* 뭉치 돌격 나팔 충격파(개편 판 — 46.7): 앞 HORN.reach m · 분대 몸 옆 HORN.side m 안 좀비를 push m 밀어내고 stun초 멈춘다(독침 좀비는 멈추기만).
    자폭 좀비는 밀린 자리에서 터진다(분대는 안 다친다). 앞 reach m 안의 보스는 boss초 비틀 */
-function hornWave(s) {
-  const q = s.squad, R = radiusFor(s);
-  const reach = HORN.reach + (s.hero ? heroUpOf(BUILD.hornLv, s.hero.lv) : 0);   // 71절: Lv6~9 +2m씩
-  let n = 0;
-  const bombs = [];
-  for (const f of s.foes) {
-    if (!f.alive) continue;
-    const dz = f.z - q.z;
-    if (dz < -0.5 || dz > reach || Math.abs(f.x - q.x) > R + HORN.side || f.kind === 'spit') continue;
-    n++;
-    if (f.elite !== 'thief') { f.z += HORN.push; f.pushT = s.t + 0.6; }   // 73절 규칙 4: 밀린 좀비는 드럼통에 부딪힌다
-    f.holdT = s.t + HORN.stun;
-    if (f.lp === 1 || f.lp === 2) f.lp = 3;   // 도약 좀비: 웅크리기·뛰기가 끊긴다
-    if (f.elite === 'bomb') bombs.push(f);
-  }
-  turnContext(s).hornSafe = true;
-  for (const f of bombs) if (f.alive) hitFoe(s, f, f.hp + 1, 'hero');
-  turnContext(s).hornSafe = false;
-  const b = s.boss;
-  if (b && b.hp > 0 && b.z - q.z < reach + b.r) b.stun = Math.max(b.stun || 0, HORN.boss);
-  emit(s, { t: 'horn', x: q.x, z: q.z, reach, w: R + HORN.side, n });
-}
 
 /* ---------- 고개 길 여섯의 대장 키트(STORY.md 4.2 · PLAN.md 단계 4) ----------
    모든 길은 s.hero.id가 그 동료일 때만 돈다 — 옛 영웅 셋 · 대장 없는 판의 상태 · 해시는 그대로. 수치는 roster.HEROES[id].num(tools/herobench.mjs로 맞춘다) */
 export const KIT_IDS = new Set(['fox', 'penguin', 'cat', 'sprite', 'newt', 'puppy']);
 /* 길의 것(이슬 '밧줄'): 좀비 · 보스 · 게이트가 아닌 손실 */
 export const ROAD_CAUSE = new Set(['saw', 'wall', 'crate', 'drum', 'spit', 'pool', 'fog', 'fire', 'rock', 'mine', 'mole']);
-function cutK(s, k, f) { const q = s.squad; const a = k * f + q.lossFrac; const n = Math.floor(a); q.lossFrac = a - n; return n; }
 /* 잃는 병사를 키트가 줄인다(쪽지 결재 서류 · 이슬 밧줄 · 끌어올려 · 영차!) */
-function kitLoss(s, h, k, cause) {
-  if (h.id === 'cat' && cause === 'gate') return cutK(s, k, 1 - heroV(s, 'cat', 'paper', h.lv));
-  if (h.id === 'sprite' && ROAD_CAUSE.has(cause)) {
-    if (h.act > 0) { emit(s, { t: 'rope', n: k, x: s.squad.x, z: s.squad.z }); return 0; }   // 끌어올려: 2초 동안 길의 것 손실 0
-    return cutK(s, k, 1 - heroV(s, 'sprite', 'rope', h.lv));
-  }
-  if (h.id === 'newt' && h.act > 0 && (cause === 'wall' || cause === 'boss')) return cutK(s, k, HEROES.newt.num.cut);
-  return k;
-}
+function kitLoss(...args) { return kits.kitLoss(...args); }
 /* 영차 '노동요': 쓰러질 특수병의 몫(song)만큼 붙잡는다 — 난수 없이 몫을 쌓아(처음 0.5에서) 1이 되면 한 번 */
-function songKeep(s, h) {
-  h.keep = (h.keep ?? 0.5) + heroV(s, 'newt', 'song', h.lv);
-  if (h.keep < 1) return false;
-  h.keep -= 1;
-  emit(s, { t: 'song', x: s.squad.x, z: s.squad.z });
-  return true;
-}
+function songKeep(...args) { return kits.songKeep(...args); }
 /* 방울 '좌표 수신': 총알 사거리 배수(다른 대장은 1) */
 const heroRange = (s) => (s.hero && s.hero.id === 'penguin' ? heroV(s, 'penguin', 'range', s.hero.lv) : 1);
 /* 모루 '카운터' 동안 닿은 좀비: 튕겨 내 멈춘다(병사를 안 잃는다). 자폭 좀비는 그 자리에서 터진다(분대는 안 다친다) */
-function counterHit(s, f, R) {
-  const q = s.squad, K = HEROES.fox.num;
-  if (f.elite === 'bomb') { turnContext(s).hornSafe = true; hitFoe(s, f, f.hp + 1, 'hero'); turnContext(s).hornSafe = false; return; }
-  f.z = q.z + SQUAD_DEPTH * R + f.r + K.push;
-  f.holdT = s.t + K.stun;
-  if (f.lp === 1 || f.lp === 2) f.lp = 3;
-  emit(s, { t: 'counter', x: f.x, z: f.z });
-}
+function counterHit(...args) { return kits.counterHit(...args); }
 /* 스킬을 쓴 순간 */
-function kitCast(s, h) {
-  const q = s.squad, D = dps(q.n, q.tier, s.fireLv) * heroDmg(s);
-  if (h.id === 'fox') {
-    const b = s.boss;
-    if (b && b.hp > 0 && b.z - q.z < HORN.reach + b.r) b.stun = Math.max(b.stun || 0, HEROES.fox.num.boss);
-  } else if (h.id === 'penguin') shellsCall(s, h, D);
-  else if (h.id === 'cat') pullGate(s);
-  else if (h.id === 'sprite') {
-    const k = Math.round(Math.min(0.95, heroV(s, 'sprite', 'pull', h.lv)) * q.recent);
-    q.recent = 0;
-    if (k > 0) { q.pool = Math.max(0, q.pool - k); s.stats.healed += k; gain(s, k, q.x, q.z, 'hero'); emit(s, { t: 'heal', n: k, x: q.x, z: q.z }); }
-  } else if (h.id === 'puppy') saleCrate(s, h, D);
-}
 /* 방울 '포격 요청': delay초 뒤 앞의 넓은 칸(보스전이면 보스 자리, 아니면 앞 10~34m에서 좀비 체력이 가장 몰린 6m 띠)에 포격 shells발 — 로켓과 같은 폭발 */
-function shellsCall(s, h, D) {
-  const q = s.squad, K = HEROES.penguin.num, b = s.boss && s.boss.hp > 0 ? s.boss : null;
-  let cz = q.z + 13, cx = q.x;
-  if (b) { cz = b.z - 1; cx = b.x; }
-  else {
-    let best = 0;
-    for (let z0 = q.z + 10; z0 <= q.z + 28; z0 += 2) {
-      let hp = 0, sx = 0;
-      for (const f of s.foes) if (f.alive && f.z >= z0 && f.z < z0 + 6) { hp += f.hp; sx += f.x * f.hp; }
-      if (hp > best) { best = hp; cz = z0 + 3; cx = sx / hp; }
-    }
-  }
-  const dmg = heroV(s, 'penguin', 'shell', h.lv) * D;
-  for (let i = 0; i < K.shells; i++) {
-    const x = clamp(cx + ((i % 3) - 1) * 2.6, -ROAD + 0.5, ROAD - 0.5), z = cz + (i < 3 ? -1.6 : 1.6), T = K.delay + 0.07 * i;
-    const rk = { id: s.nextId++, x0: q.x, z0: q.z + 0.5, x, z, t: T, T, r: K.r, dmg, fid: -1, shell: 1 };
-    s.rockets.push(rk);
-    emit(s, { t: 'rocket', id: rk.id, x0: rk.x0, z0: rk.z0, x, z, shell: 1 });
-  }
-  emit(s, { t: 'shells', x: cx, z: cz, T: K.delay });
-}
 /* 쪽지 '일정 당기기': 앞의 게이트 줄 하나(분대 앞 1m 넘어 가장 가까운 줄)의 덧셈 칸을 끝까지 */
-function pullGate(s) {
-  const q = s.squad;
-  let row = null;
-  for (const r of s.rows) if (!r.done && r.z > q.z + 1 && (!row || r.z < row.z)) row = r;
-  if (!row) return;
-  for (const c of row.cells) {
-    if (c.op !== 'add' || c.v >= c.cap) continue;
-    const was = c.v, x = (c.x0 + c.x1) / 2;
-    c.v = c.cap; c.acc = 0; c.hitT = s.t;
-    emit(s, { t: 'tick', row: row.id, v: c.v, x, z: row.z });
-    if (was <= 0 && c.v > 0 && c.v0 < 0) { s.stats.flips++; emit(s, { t: 'flip', row: row.id, v: c.v, cap: c.cap, x, x0: c.x0, x1: c.x1, z: row.z }); }
-    if (c.v0 < 0 && c.cap > 0) emit(s, { t: 'capped', row: row.id, v: c.v, x, z: row.z });
-  }
-  emit(s, { t: 'paper', row: row.id, x: q.x, z: row.z });
-}
 /* 짤랑 '떨이 세일': 앞 ahead m 분대 자리에 보급 상자 하나(병력 × sale — 쏘면 열린다, 흥정이 든다) */
-function saleCrate(s, h, D) {
-  const q = s.squad, K = HEROES.puppy.num;
-  const cx = clamp(q.x, -EDGE + 0.6, EDGE - 0.6), hp = Math.max(1, Math.round(D * 0.5));
-  const v = Math.max(5, nice(q.n * heroV(s, 'puppy', 'sale', h.lv)));
-  const p = { id: s.nextId++, kind: 'crate', x0: cx - 1.1, x1: cx + 1.1, z: q.z + K.ahead, hp, max: hp, alive: true, hitT: -9, reward: { type: 'men', v }, sale: true };
-  s.props.push(p);
-  emit(s, { t: 'sale', x: cx, z: p.z, v });
-}
 /* 봇 · 자동 발동의 규칙(heroWants — 고개 길 여섯) */
-function kitWants(s, h, q, boss) {
-  const R = radiusFor(s), D = dps(q.n, q.tier, s.fireLv);
-  if (h.id === 'sprite') {
-    if (q.recent >= Math.max(4, 0.12 * q.n) || (s.boss && s.boss.clash)) return true;
-    for (const p of s.props) if (p.alive && !p.passed && ROAD_CAUSE.has(p.kind) && p.z > q.z && p.z - q.z < 7 && p.x1 > q.x - R && p.x0 < q.x + R) return true;   // 끌어올려 2초로 길의 것을 넘는다
-    return false;
-  }
-  if (h.id === 'cat') {
-    if (boss) return false;
-    let row = null;
-    for (const r of s.rows) if (!r.done && r.z > q.z + 1 && (!row || r.z < row.z)) row = r;
-    return !!row && row.z - q.z >= 6 && row.z - q.z <= 32 && row.cells.some((c) => c.op === 'add' && c.cap - c.v >= 3);
-  }
-  if (h.id === 'puppy') return !boss && s.phase === 'run' && s.arenaZ - q.z > HEROES.puppy.num.ahead + 10;
-  if (h.id === 'newt' && boss) return !!(s.boss.clash || (s.boss.slam && s.boss.slam.t < 1.5) || q.sp.length >= 2);   // 영차!: 보스가 붙거나 내려찍을 때
-  if (boss) return true;
-  if (h.id === 'fox') {
-    let t = 0;
-    for (const f of s.foes) if (f.alive && f.kind !== 'spit' && f.z > q.z && f.z - q.z < 10 && Math.abs(f.x - q.x) < R + 1.5) t += f.hp;
-    return t >= 0.5 * D;
-  }
-  if (h.id === 'penguin') {
-    let t = 0;
-    for (const f of s.foes) if (f.alive && f.z - q.z > 10 && f.z - q.z < 32) t += f.hp;
-    return t >= 1.5 * D;
-  }
-  if (h.id === 'newt') {
-    for (const p of s.props) if (p.alive && !p.passed && p.kind === 'wall' && p.z > q.z && p.z - q.z < 14 && p.x1 > q.x - R && p.x0 < q.x + R) return true;
-    if (q.sp.length >= 2) return true;
-    let t = 0;   // 영차! 화력 배수는 싸움에도 — 앞 20m 좀비 체력이 분대 화력을 넘으면
-    for (const f of s.foes) if (f.alive && f.z > q.z && f.z - q.z < 20 && Math.abs(f.x - q.x) < R + 1.5) t += f.hp;
-    return t >= D;
-  }
-  return false;
-}
 /* ---------- 핵심 셋의 지원 솜씨(단계 4 — 새 fx, 그 지원이 있을 때만) ---------- */
 /* 뭉치 '응원 나팔': + · × 게이트로 얻는 병사 g에 확률로 (mul − 1)배를 더(공명이 1을 넘긴 몫은 크기로) */
-function rallyMore(s, g) {
-  const p = petBy(s, 'rally');
-  if (!p || g <= 0) return 0;
-  const P = PETS[p.id], pr = petPr(s, p);
-  if (p.avg) return Math.round(g * (P.mul - 1) * pr);
-  if (rand(p) >= pr) return 0;
-  p.procs++;
-  const more = Math.max(1, Math.round(g * (P.mul - 1) * (s.res ? petOver(s, p) : 1)));
-  emit(s, { t: 'pet', fx: 'rally', n: more, x: s.squad.x, z: s.squad.z });
-  return more;
-}
+function rallyMore(...args) { return kits.rallyMore(...args); }
 /* 나비 '먼 저격': every초마다 확률로 가장 강한 적에게 한 발(분대 화력 D × dmg) — 쏠 것이 없으면 그 차례는 넘어간다 */
-function petSnipe(s, D) {
-  const p = petBy(s, 'snipe');
-  if (!p) return;
-  const P = PETS[p.id];
-  p.acc += DT;
-  if (p.acc < P.every) return;
-  p.acc -= P.every;
-  const pr = petPr(s, p);
-  if (p.avg) { snipe(s, P.dmg * D * pr, 'pet'); return; }
-  if (rand(p) >= pr) return;
-  if (snipe(s, P.dmg * D * (s.res ? petOver(s, p) : 1), 'pet')) { p.procs++; emit(s, { t: 'pet', fx: 'snipe', x: s.squad.x, z: s.squad.z }); }
-}
 
 /* 스킬을 지금 쓰면 좋은가 — 봇·보정표(caltable·cyctable·지문)가 쓰는 규칙(바꾸면 SIM을 올리고 표를 다시 만든다).
    사람의 '스킬 자동 발동' 설정은 heroWantsAuto(뭉치만 다르다 — ENDGAME.md 26.1) */
-export function heroWants(s) {
-  const h = s.hero;
-  if (!h || h.charge < 1 || h.act > 0 || (s.phase !== 'run' && s.phase !== 'arena')) return false;
-  const q = s.squad;
-  const boss = s.boss && s.boss.hp > 0;
-  if (h.id === 'bori') return q.recent >= Math.max(4, 0.12 * q.n) || !!(s.boss && s.boss.clash);
-  if (KIT_IDS.has(h.id)) return kitWants(s, h, q, boss);   // 단계 4: 고개 길 여섯(옛 셋의 규칙은 그대로)
-  if (boss) return true;
-  if (h.id === 'mungchi') {
-    const D = dps(q.n, q.tier, s.fireLv);
-    const R = radiusFor(s);
-    let threat = 0;
-    for (const f of s.foes) if (f.alive && f.z > q.z && f.z - q.z < 25 && Math.abs(f.x - q.x) < R + 1.5) threat += f.hp;
-    if (threat >= 1.2 * D) return true;
-    if (s.endless && s.endless.bld) return false;   // 46.7: 개편 판 돌격 나팔은 게이트에 안 든다 — 싸움에만
-    for (const row of s.rows) {
-      const dz = row.z - q.z;
-      if (row.done || dz < 10 || dz > 30) continue;
-      const c = row.cells[pickCell(row, q.x)];
-      if (c.op === 'add' && c.v < c.cap) return true;
-    }
-    return false;
-  }
-  if (h.id === 'nabi') {
-    for (const f of s.foes) if (f.alive && (f.kind === 'spit' || f.kind === 'brute') && f.z - q.z > 2 && f.z - q.z < 36) return true;
-  }
-  return false;
-}
+export function heroWants(...args) { return kits.heroWants(...args); }
 /* 사람의 '스킬 자동 발동': 뭉치는 싸움 먼저, 게이트는 앞이 비었을 때만(ENDGAME.md 26.1 — 예전 규칙은 '앞에 덜 찬 덧셈 칸'만 있어도 써서
    거의 늘 게이트에 써 버렸다). 다른 영웅은 heroWants 그대로 */
-export function heroWantsAuto(s) {
-  const h = s.hero;
-  if (!h || h.id !== 'mungchi') return heroWants(s);
-  if (h.charge < 1 || h.act > 0 || (s.phase !== 'run' && s.phase !== 'arena')) return false;
-  if (s.boss && s.boss.hp > 0) return true;
-  const q = s.squad;
-  const D = dps(q.n, q.tier, s.fireLv);
-  const R = radiusFor(s);
-  let threat = 0, near = 0, big = false;
-  for (const f of s.foes) {
-    if (!f.alive) continue;
-    const dz = f.z - q.z;
-    if (dz <= 0 || dz > 40 || Math.abs(f.x - q.x) > R + 2.5) continue;
-    if (dz < 25) { threat += f.hp; if (f.kind === 'brute' || f.elite) big = true; }
-    else if (f.kind === 'brute' || f.elite || f.hp >= 2 * D) return false;   // 센 적이 곧 온다 — 아껴 둔다
-    near += f.hp;
-  }
-  if (threat >= 1.2 * D || (big && threat >= 0.6 * D)) return true;
-  // 앞을 막은 벽·장갑문(무한모드)도 몰아 쏠 거리
-  for (const p of s.props || []) {
-    if (!p.alive || (p.kind !== 'wall' && p.kind !== 'door')) continue;
-    const dz = p.z - q.z;
-    if (dz > 0 && dz < 22 && q.x + R > p.x0 && q.x - R < p.x1 && p.hp >= 1.5 * D) return true;
-  }
-  if (near >= 0.3 * D || (s.endless && s.endless.bld)) return false;   // 좀비가 오고 있으면 게이트에 쓰지 않는다 · 개편 판은 게이트에 안 든다(46.7)
-  for (const row of s.rows) {
-    const dz = row.z - q.z;
-    if (row.done || dz < 12 || dz > 25) continue;
-    const c = row.cells[pickCell(row, q.x)];
-    if (c.op === 'add' && c.v > 0 && c.cap - c.v >= 0.3 * Math.abs(c.cap)) return true;   // 꽤 덜 찬 덧셈 칸만
-  }
-  return false;
-}
+export function heroWantsAuto(...args) { return kits.heroWantsAuto(...args); }
 
 /* ---------- 특수병 ---------- */
 const SNIPE_W = { spit: 4, brute: 2, runner: 1.5, grunt: 1 };
 
 /* 저격 표적: 독침 > 거구 > 질주 > 졸개(남은 체력 × 가중치), 없으면 보스 */
 /* 개편 판: 분대가 지나갈 길(분대 폭과 겹치는) near~far m 안의 가장 가까운 상자·철창(37절) */
-function bldProp(s, near, far) {
-  if (!bldOf(s)) return null;
-  const q = s.squad, R = radiusFor(s);
-  let best = null;
-  for (const p of s.props) {
-    if (!p.alive || p.passed || (p.kind !== 'crate' && p.kind !== 'cage')) continue;
-    const dz = p.z - q.z;
-    if (dz < near || dz > far || overlap(q.x - R, q.x + R, p.x0, p.x1) <= 0) continue;
-    if (!best || p.z < best.z) best = p;
-  }
-  return best;
-}
-function snipeTarget(s, near, far) {
-  const q = s.squad;
-  let best = null;
-  let bestScore = -1;
-  for (const f of s.foes) {
-    if (!f.alive) continue;
-    const dz = f.z - q.z;
-    if (dz < near || dz > far) continue;
-    const sc = f.hp * (SNIPE_W[f.kind] || 1) * (s.raid?.facilityState&&f.facMarkUntil>s.tick?2:1);
-    if (sc > bestScore || (sc === bestScore && f.id < best.o.id)) { bestScore = sc; best = { kind: 'foe', o: f }; }
-  }
-  if (best) return best;
-  // 상자·철창: 앞 단계 판은 쏘지 않는다(보상은 분대가 직접 쏴서 얻는 것). 개편 판(37절)은 쏠 좀비가 없을 때 분대가 지나갈 길의 상자·철창을 거든다 —
-  // 특수병 위주 빌드에서 상자·철창이 안 깎이던 것(총이 피해의 1할 남짓). 드럼통·옆 칸 상자는 안 쏜다(고르는 것은 분대)
-  const bp = bldProp(s, near, far);
-  if (bp) return { kind: 'prop', o: bp };
-  if (s.boss && s.boss.hp > 0 && s.boss.z - q.z < far) return { kind: 'boss', o: s.boss };
-  return null;
-}
 
-function snipe(s, dmg, src, big = 1, boom = false) {
-  const q = s.squad;
-  const t = snipeTarget(s, SP.sniper.near, SP.sniper.far);
-  if (!t) return false;
-  let kill = false;
-  let x1;
-  let z1;
-  // 2단계 시너지(저격수의 저격만): 얼음 조준 — 느려진 적에게 위력 +, 꿰뚫는 저격 — 일직선 뒤 표적 하나를 더
-  const fx = src === 'sniper' && fxOf(s);
-  const ice = fx && comboOn(s, 'frostSniper') ? 1 + comboV('frostSniper', !!bldOf(s)) : 1;
-  // big(개편 판 '거물 사냥'): 보스·정예·거구에게 위력 ×big
-  if (big > 1 && (t.kind === 'boss' || (t.kind === 'foe' && (t.o.elite || t.o.kind === 'brute' || t.o.kind === 'spit')))) dmg *= big;
-  const dmgAt = (o) => (ice > 1 && o.slowT > s.t ? dmg * ice : dmg);
-  if (t.kind === 'foe') {
-    x1 = t.o.x; z1 = t.o.z;
-    const hp0 = t.o.hp, dUse = fx ? dmgAt(t.o) : dmg;
-    kill = hitFoe(s, t.o, dUse, src === 'hero' ? 'hero' : src === 'pet' ? 'pet' : 'sniper');
-    const fxs = s.endless && s.endless.bld && PHYS.snipe && fxOf(s);
-    if (fxs && Object.keys(fxs).length) { fxHit2(s, { dmg: Math.min(dUse, Math.max(0, hp0)), x: x1, z: z1, d: 0, r: 20 }, t.o, s.foes, fxs); }
-    if (!kill && src === 'sniper' && legOn(s, 'sniper')) { t.o.markT = s.t + ENH.sniper.legend.T; emit(s, { t: 'mark', id: t.o.id }); }   // 34절 전설 '약점 표시'
-    if (!kill && fx && t.o.acid > 0 && bldOf(s) && fx.acid && comboOn(s, 'acidSniper')) {   // 녹이는 저격(부식 + 저격수): 쌓인 부식을 한 번에
-      const left = t.o.acid * acidPer(s) * Math.max(0, t.o.acT - s.t) * comboV('acidSniper', true);
-      t.o.acid = 0;
-      kill = hitFoe(s, t.o, left, 'sniper');
-      emit(s, { t: 'melt', x: x1, z: z1 });
-    }
-  }
-  else if (t.kind === 'prop') { x1 = (t.o.x0 + t.o.x1) / 2; z1 = t.o.z; hitProp(s, t.o, t.o.kind === 'crate' || t.o.kind === 'cage' ? dmg * BUILD.spCrate : dmg); kill = !t.o.alive; }   // 37절: 상자·철창에는 저격 몫만
-  else { x1 = t.o.x; z1 = t.o.z - 1; hitBossBonus(s, dmg, src); if (src === 'sniper' && legOn(s, 'sniper')) t.o.markT = s.t + ENH.sniper.legend.T; }
-  emit(s, { t: 'snipe', x0: q.x, z0: q.z, x1, z1, src, kill });
-  if (boom && kill && t.kind === 'foe') fxBoom(s, x1, z1, 1.6, t.o.max * SP_EVO2.sniper.v, t.o);   // 저격수 Lv10 터지는 저격
-  if (kill && src === 'sniper' && s.hero && enhN(s, 'sniper', 'r')) { chargeHero(s, ENH.sniper.rare.v * enhV(s, 'sniper', 'r')); emit(s, { t: 'morale', x: x1, z: z1, k: enhN(s, 'sniper', 'r') }); }   // 희귀 강화 '사기 충전'(그림: 빛 알갱이가 영웅에게)
-  if (t.kind === 'foe' && ((fx && comboOn(s, 'pierceSniper')) || false)) {   // 관통 + 저격수 짝(하나), 전설 강화 '꿰뚫는 저격'(n마리)
-    const nThru = 1;
-    let from = t.o, fx1 = x1, fz1 = z1;
-    for (let k = 0; k < nThru; k++) {
-      const g = snipeThru(s, from, fx1, fz1);
-      if (!g) break;
-      const gk = hitFoe(s, g, dmgAt(g) * (bldOf(s) ? comboV('pierceSniper', true) : 1), 'sniper');   // 74절: 개편 판은 뚫린 표적에 50%
-      emit(s, { t: 'snipe', x0: fx1, z0: fz1, x1: g.x, z1: g.z, src, kill: gk, thru: true });
-      if (boom && gk && nThru > 1) fxBoom(s, g.x, g.z, 1.6, g.max * SP_EVO2.sniper.v, g);   // 전설: 뚫린 표적도 터진다
-      from = g; fx1 = g.x; fz1 = g.z;
-    }
-  }
-  return true;
-}
 /* 꿰뚫는 저격(관통 + 저격수): 분대 → 첫 표적의 일직선 뒤(사거리 SP.sniper.far 안)에서 선에 걸친(좀비 반지름 + 0.12m — 총알과 같은 너그러움) 가장 가까운 좀비 */
-function snipeThru(s, f, x1, z1) {
-  const q = s.squad;
-  const dx = x1 - q.x, dz = z1 - q.z;
-  const L = Math.hypot(dx, dz);
-  if (!(L > 0)) return null;
-  let g = null, best = Infinity;
-  for (const o of s.foes) {
-    if (!o.alive || o === f) continue;
-    const ox = o.x - q.x, oz = o.z - q.z;
-    const u = (ox * dx + oz * dz) / L;
-    if (u <= L || u > SP.sniper.far || Math.abs(ox * dz - oz * dx) / L > o.r + 0.12) continue;
-    if (u < best || (u === best && o.id < g.id)) { best = u; g = o; }
-  }
-  return g;
-}
 
 /* 가장 큰 무리(로켓병·화염병이 함께 쓰는 고르기): 분대 앞 near~far m의 좀비마다 그 둘레 네모(옆 ±rx, 앞뒤 ±rz) 안 체력 합을 보고
    min·D를 넘는 것 중 가장 큰 자리(그 좀비 위치) — 없으면 null */
-function crowdAt(s, D, rx, rz, near, far, min = 0.3) {
-  const q = s.squad;
-  let best = null;
-  let bestHp = min * D;
-  for (const f of s.foes) {
-    if (!f.alive) continue;
-    const dz = f.z - q.z;
-    if (dz < near || dz > far) continue;
-    let sum = 0;
-    for (const g of s.foes) if (g.alive && Math.abs(g.x - f.x) < rx && Math.abs(g.z - f.z) < rz) sum += g.hp;
-    if (sum > bestHp) { bestHp = sum; best = { x: f.x, z: f.z, fid: f.id }; }
-  }
-  return best;
-}
 /* 로켓 표적: 8–30m 안 반경 r(로켓병 레벨) 안의 체력 합이 가장 큰 무리(0.3D 이상) → 분대 통로의 벽·장갑문 → 보스 */
-function rocketTarget(s, D, r = SP.rocket.r, wallFirst = 0) {
-  const q = s.squad;
-  const R = radiusFor(s);
-  let best = null;
-  if (wallFirst > 0) {   // 개편 판: 분대 통로를 막은 벽·장갑문이 wallFirst m 안이면 무리보다 먼저(로켓병이 길을 뚫는다 — ENDGAME.md 20절)
-    for (const p of s.props) {
-      if (!p.alive || p.passed || (p.kind !== 'wall' && p.kind !== 'door')) continue;
-      const dz = p.z - q.z;
-      if (dz < 3 || dz > wallFirst || overlap(q.x - R, q.x + R, p.x0, p.x1) <= 0) continue;
-      if (!best || p.z < best.z || (p.z === best.z && p.hp > best.hp)) best = { x: clamp(q.x, p.x0, p.x1), z: p.z, fid: -1, hp: p.hp };
-    }
-    if (best) return best;
-  }
-  best = crowdAt(s, D, r, r, SP.rocket.near, SP.rocket.far);
-  if (best) return best;
-  { const bp = bldProp(s, 4, SP.rocket.far); if (bp) return { x: clamp(q.x, bp.x0, bp.x1), z: bp.z, fid: -1 }; }   // 37절: 개편 판은 무리가 없으면 길의 상자·철창
-  for (const p of s.props) {
-    if (!p.alive || p.passed || (p.kind !== 'wall' && p.kind !== 'door')) continue;
-    const dz = p.z - q.z;
-    if (dz < 4 || dz > SP.rocket.far || overlap(q.x - R, q.x + R, p.x0, p.x1) <= 0) continue;
-    if (!best || p.z < best.z) best = { x: clamp(q.x, p.x0, p.x1), z: p.z, fid: -1 };
-  }
-  if (best) return best;
-  if (s.boss && s.boss.hp > 0) return { x: s.boss.x, z: s.boss.z - 1, fid: -1 };
-  return null;
-}
 /* 화염병이 불 지대를 놓을 자리(지대 가운데): 보스전(경기장 — 보스가 있으면)에는 보스 발밑(쓰러졌으면 없음), 달리는 동안은 SP.flame.near~far m 앞에서
    지대(폭 w × 길이 len) 안에 들 체력 합이 가장 큰 무리(로켓병의 고르기 crowdAt — min·D 넘게). 좀비가 지대를 지나 분대 쪽으로 걸어온다(구현 판단: 앞당겨 놓지 않는다 — 고른 무리가 곧 지대 안) */
-function flameTarget(s, D, w, len) {
-  const b = s.boss;
-  if (b) return b.hp > 0 ? { x: b.x, z: b.z, boss: true } : null;
-  return crowdAt(s, D, w / 2, len / 2, SP.flame.near, SP.flame.far, SP.flame.min);
-}
 /* 불 지대가 이 좀비·보스를 태우나(그린 것이 맞는 것 — hitShapes 'fire'와 같은 네모): 좀비는 가운데가 지대 안, 보스는 몸통 폭(±BOSS_HIT)이 지대에 걸치고 발(b.z)이 지대 길이 안 */
 const inFire = (zn, x, z) => Math.abs(x - zn.x) < zn.w / 2 && Math.abs(z - zn.z) < zn.len / 2;
 const bossInFire = (zn, b) => Math.abs(b.x - zn.x) < zn.w / 2 + BOSS_HIT && Math.abs(b.z - zn.z) < zn.len / 2;
@@ -4590,7 +4112,6 @@ function roadFire(...args) { return hazards.roadFire(...args); }
 /* 78절 낙석: 분대가 warn초 앞에 오면 그림자(st 1), warn초 뒤 떨어진다(st 2) — 둘레 r의 분대 hit · 좀비 깔림 · 드럼통 터짐 */
 function rocksUpdate(...args) { return hazards.rocksUpdate(...args); }
 /* 81절 지뢰 줄: 밟으면 터진다 — 분대는 줄마다 한 번 hit + 둘레 폭발(규칙 1), 좀비도 밟으면 터지고, 폭발이 닿으면 터진다(blastWorld). 총알은 못 맞힌다 */
-function mineBoom(...args) { return hazards.mineBoom(...args); }
 /* 83절 셔터: 열린 동안(per초마다 open초 — 위상 p.shut × per) 지나가고 총알도 지나간다 */
 export const shutOpen = (s, p) => !!p.shut && ((s.t / TRAP3.shutter.per + p.shut) % 1) < TRAP3.shutter.open / TRAP3.shutter.per;
 function minesUpdate(...args) { return hazards.minesUpdate(...args); }
@@ -4599,195 +4120,11 @@ function windsUpdate(s) { applyWinds(s, (f, delta) => opponents.pushFoeByWind(f,
 /* 81절 치유 좀비(둘레 r m 좀비를 초당 최대 체력의 v 고친다 — 자기는 안) · 불 좀비(지나간 자리에 길의 불 T초, 빙결에 안 느려진다) · 얼음 좀비(불에 닿으면 녹아 보통 거구) */
 const inFireAt = (s, x, z) => s.flames.some((zn) => zn.t > 0 && Math.abs(zn.x - x) < zn.w / 2 && Math.abs(zn.z - z) < zn.len / 2);
 function elites81(...args) { return opponents.elites81(...args); }
-function flamesUpdate(s) {
-  const ice = fxOf(s) && comboOn(s, 'frostFlame') ? 1 + comboV('frostFlame', !!bldOf(s)) : 1;
-  const b = s.boss;
-  for (const zn of s.flames) {
-    if (zn.follow !== undefined) { zn.x = s.squad.x; zn.z = s.squad.z + zn.follow; }   // 화염병 Lv10 따라오는 불: 지대가 분대를 따라온다
-    const d = zn.d * DT;
-    if (zn.road) roadFire(s, zn);   // 78절 길의 불: 누구든 탄다
-    for (const f of s.foes) if (f.alive && inFire(zn, f.x, f.z)) {
-      const cryo = s.endless && s.endless.bld && relicOn(s, 'cryo');   // 77절 냉각 코일: 반대 규칙 A를 끄고, 느려진 좀비는 불에서 ×v
-      if (!cryo && physOf(s) && PHYS.melt && (f.slowT > s.t || f.freezeT > s.t)) { f.slowT = 0; f.freezeT = 0; meshAdd(s, 'thaw', f.x, f.z); }
-      hitFoe(s, f, (ice > 1 && f.slowT > s.t ? d * ice : d) * (cryo && f.slowT > s.t ? RELICS.cryo.v : 1), 'flame', zn.src);
-    }
-    if (physOf(s) && PHYS.fire) for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed && p.fuse == null && Math.abs((p.x0 + p.x1) / 2 - zn.x) < zn.w / 2 + (p.x1 - p.x0) / 2 && Math.abs(p.z - zn.z) < zn.len / 2) { p.fuse = s.t + PHYS.fuse; meshAdd(s, 'fuse', (p.x0 + p.x1) / 2, p.z); }
-    if (b && b.hp > 0 && bossInFire(zn, b)) hitBossBonus(s, d, 'flame', zn.src);
-    zn.t -= DT;
-  }
-  s.flames = s.flames.filter((zn) => zn.t > 1e-9);
-  if (!s.flames.length) delete s.flames;
-  if (physOf(s) && PHYS.fire) for (const p of s.props) if (p.kind === 'drum' && p.alive && p.fuse != null && p.fuse <= s.t) hitProp(s, p, p.hp + 1);
-}
 
 /* 73절 규칙 4(개편 판): 밀린 좀비 · 뛰어내린 도약 좀비(pushT 안)가 드럼통에 닿으면 터진다 */
 function pushedDrums(...args) { return hazards.pushedDrums(...args); }
 /* 개편 판의 특수병 한 번(쿨다운이 찼을 때): 위력 ×BUILD.spDmg × spLv^(Lv−1), Lv5 고유 능력(SP_EVO), 시너지(속사 포격) */
-function specialActB(s, m, lv, D, B) {
-  const q = s.squad, h = s.hero;
-  const P = BUILD.sp[m.k];
-  const L5 = Math.min(lv, BUILD.evo);   // 정해진 값(간격·범위·위력 식)은 Lv5까지, 그 위는 각성·숙련 배수(a)로 — 18.4
-  const a = awk(lv);
-  const pow = P ? P.dmg * (1 + P.lv * (L5 - 1)) * a : 1;
-  const evo = lv >= BUILD.evo;   // Lv5 고유 능력(roster.SP_EVO)
-  const evo2 = lv >= 10;   // Lv10 2차 진화(roster.SP_EVO2)
-  const fx = !!fxOf(s);
-  if (m.k === 'sniper') {
-    const nabiBoost = h && h.id === 'nabi' ? 1 + heroV(s, 'nabi', 'boost', h.lv) * synergyOf(lv) : 1;
-    const sLeg = 0;   // 34절: 저격수 전설은 '약점 표시'(snipe)
-    const dmg = unitVal('sniper', 'dmg', L5) * D * nabiBoost * pow * legK(sLeg);
-    const big = evo ? SP_EVO.sniper.v : 1;
-    const ok = snipe(s, dmg, 'sniper', big, evo2 || sLeg > 0);
-    m.cd = ok ? unitVal('sniper', 'every', L5) : 0.25;
-  } else if (m.k === 'rocket') {
-    const k = 1;
-    const r = unitVal('rocket', 'r', L5) * k;
-    const t = rocketTarget(s, D, r, BUILD.rocket.wallZ);
-    if (!t) { m.cd = 0.25; return; }
-    const T = Math.max(0.15, (t.z - q.z) / BUILD.rocket.speed);   // 개편 판: 빨리 날아간다
-    const rk = { id: s.nextId++, x0: q.x, z0: q.z + 0.5, x: t.x, z: t.z, t: T, T, r, dmg: SP.rocket.dmg * D * pow * k * legKs(s, 'rocket'), fid: t.fid };   // 전설 강화 '융단 폭격': 피해 ×legK
-    rk.wk = BUILD.rocket.wall; rk.ck = BUILD.rocket.crate;   // 개편 판: 벽·장갑문에 로켓 피해 ×wall, 상자·철창 ×crate(58절 — 산탄/로켓류)
-    if (evo2) rk.fire = true;
-    if (legOn(s, 'rocket')) rk.cluster = 1;   // 34절 전설 '집속탄': 터질 때 작은 폭탄이 흩어진다   // 로켓병 Lv10 불씨 로켓(전설 강화면 바로): 떨어진 자리에 불 지대
-    if (enhN(s, 'rocket', 'r')) rk.again = ENH.rocket.rare.v * enhV(s, 'rocket', 'r');   // 희귀 강화 '이어 터짐': 한 번 더 터진다
-    s.rockets.push(rk);
-    emit(s, { t: 'rocket', id: rk.id, x0: rk.x0, z0: rk.z0, x: rk.x, z: rk.z });
-    if (evo) {   // 로켓병 Lv5 쌍발: 한 발 더(조금 늦게 같은 자리에)
-      const r2 = { ...rk, id: s.nextId++, t: T + 0.15, T: T + 0.15, dmg: rk.dmg * BUILD.rocket.twin, small: 1, fire: false };   // 둘째 로켓은 twin 몫, 불은 첫 발만(33·34절)   // 둘째 로켓은 twin 몫(33절)
-      s.rockets.push(r2);
-      emit(s, { t: 'rocket', id: r2.id, x0: r2.x0, z0: r2.z0, x: r2.x, z: r2.z });
-    }
-    m.cd = unitVal('rocket', 'every', L5) * BUILD.rocket.cd * (fx && comboOn(s, 'rapidRocket') ? Math.max(0.3, 1 - (1 - comboV('rapidRocket', true)) * comboK(s, 'rapidRocket')) : 1);   // 개편 판: 간격 ×cd(발동이 너무 느렸다)
-  } else if (m.k === 'flame') {
-    const w = unitVal('flame', 'w', L5) * (h && h.id === 'mungchi' && h.act > 0 ? 1 + UNITS.flame.horn * synergyOf(lv) : 1);
-    const len = unitVal('flame', 'len', L5) * (evo ? SP_EVO.flame.v : 1);   // 화염병 Lv5 불바다: 불 지대 길이 ×2
-    const t = flameTarget(s, D, w, len);
-    if (!t) { m.cd = 0.25; return; }
-    const T = unitVal('flame', 'T', L5);
-    const zn = { id: s.nextId++, x: t.x, z: t.z, w, len, t: T, T, follow: evo2 ? t.z - q.z : undefined,   // 화염병 Lv10 · 전설 강화 '따라오는 불'
-    d: unitVal('flame', 'dmg', L5) * D * pow * legKs(s, 'flame'), lv };   // 전설 강화 '불의 행진': 불 피해 ×legK
-    (s.flames || (s.flames = [])).push(zn);
-    emit(s, { t: 'flame', id: zn.id, x0: q.x, z0: q.z, x: zn.x, z: zn.z, w, len, T, lv, boss: !!t.boss });
-    m.cd = unitVal('flame', 'every', L5);
-  } else m.cd = 1;
-}
-function specialsUpdate(s, R) {
-  const q = s.squad;
-  if (q.n <= 0) return;
-  const D0 = dps(q.n, q.tier, s.fireLv) * heroDmg(s);
-  const D = s.hero && s.hero.id === 'newt' && s.hero.act > 0 ? D0 * heroV(s, 'newt', 'fire', s.hero.lv) : D0;   // 단계 4 영차 '영차!': 특수병 화력 ×
-  // 회복 풀(의무병·보리)
-  q.recent *= 1 - DT / 4;
-  if (q.pool > 0) {
-    const medLv = s.endless && s.endless.bld ? spLv(q, 'medic') : 0;   // 개편 판: 의무병 레벨마다 회복이 50% 빨라진다
-    q.healAcc += Math.max(1.5, 0.35 * q.pool) * DT * (medLv ? (1 + 0.5 * medLv) * legKs(s, 'medic') : 1);   // 전설 강화 '기적의 손': 회복 ×legK
-    const k = Math.floor(Math.min(q.healAcc, q.pool));
-    if (k >= 1) {
-      q.pool -= k;
-      q.healAcc -= k;
-      s.stats.healed += k;
-      gain(s, k, q.x, q.z, 'heal');
-      emit(s, { t: 'heal', n: k, x: q.x, z: q.z });
-      const mr = enhV(s, 'medic', 'r');
-      if (mr) { for (const m of q.sp) m.cd = Math.max(0, m.cd - ENH.medic.rare.v * mr); emit(s, { t: 'breath', k: enhN(s, 'medic', 'r') }); }   // 희귀 강화 '숨 돌리기': 회복할 때마다 특수병이 숨을 돌린다(그림: 특수병이 반짝)
-    } else if (q.pool < 1) q.healAcc = 0;   // 1명이 안 되는 몫은 남겨 두고 다음 손실과 합친다
-  }
-  const h = s.hero;
-  const B = s.endless && s.endless.bld;
-  const drum = B && s.phase === 'arena' && relicOn(s, 'drum') ? 1 / RELICS.drum.cd : 1;   // 진격 북: 보스전 동안 쿨다운 ×cd
-  for (const m of q.sp) {
-    m.cd -= DT * drum;
-    if (m.cd > 0) continue;
-    const lv = m.lv || 1;
-    if (B) { specialActB(s, m, lv, D, B); continue; }
-    if (m.k === 'sniper') {
-      // 저격수: 레벨마다 더 자주·더 세게. 나비가 있으면 위력 +boost — 저격수 레벨만큼 더(짝 효과)
-      const nabiBoost = h && h.id === 'nabi' ? 1 + heroV(s, 'nabi', 'boost', h.lv) * synergyOf(lv) : 1;
-      m.cd = snipe(s, unitVal('sniper', 'dmg', lv) * D * nabiBoost, 'sniper') ? unitVal('sniper', 'every', lv) : 0.25;
-    } else if (m.k === 'rocket') {
-      // 로켓병: 레벨마다 더 자주·더 넓게
-      let r = unitVal('rocket', 'r', lv);
-      if (fxOf(s) && comboOn(s, 'burstRocket')) r += COMBOS.burstRocket.v;   // 대폭발(작렬 + 로켓병): 폭발 반경 +
-      const t = rocketTarget(s, D, r);
-      if (!t) { m.cd = 0.25; continue; }
-      const T = Math.max(0.25, (t.z - q.z) / SP.rocket.speed);
-      const rk = { id: s.nextId++, x0: q.x, z0: q.z + 0.5, x: t.x, z: t.z, t: T, T, r, dmg: SP.rocket.dmg * D, fid: t.fid };
-      s.rockets.push(rk);
-      emit(s, { t: 'rocket', id: rk.id, x0: rk.x0, z0: rk.z0, x: rk.x, z: rk.z });
-      m.cd = unitVal('rocket', 'every', lv);
-    } else if (m.k === 'flame') {
-      // 화염병(4단계): 레벨마다 더 자주·더 오래·더 세게(Lv3은 더 넓게). 짝 영웅 뭉치의 돌격 나팔 동안 폭 +horn(화염병 레벨만큼 ×1·×1.25·×1.5).
-      // 피해는 놓는 순간의 D(로켓처럼 — 뭉치 스킬 배수 포함)로 정해 지대에 싣는다. 그 틱부터 태운다(flamesUpdate)
-      const w = unitVal('flame', 'w', lv) * (h && h.id === 'mungchi' && h.act > 0 ? 1 + UNITS.flame.horn * synergyOf(lv) : 1);
-      const len = unitVal('flame', 'len', lv);
-      const t = flameTarget(s, D, w, len);
-      if (!t) { m.cd = 0.25; continue; }
-      const T = unitVal('flame', 'T', lv);
-      const zn = { id: s.nextId++, x: t.x, z: t.z, w, len, t: T, T, d: unitVal('flame', 'dmg', lv) * D, lv };
-      (s.flames || (s.flames = [])).push(zn);
-      emit(s, { t: 'flame', id: zn.id, x0: q.x, z0: q.z, x: zn.x, z: zn.z, w, len, T, lv, boss: !!t.boss });
-      m.cd = unitVal('flame', 'every', lv);
-    } else m.cd = 1;
-  }
-  // 영웅 나비: 패시브 직접 저격(저격수가 없을 때), 스킬 중에는 연속 저격
-  if (h && h.id === 'nabi') {
-    if (h.act > 0) {
-      h.shot -= DT;
-      if (h.shot <= 0) { h.shot = HEROES.nabi.skill.dur / (bldOf(s) ? heroUpOf(BUILD.nabiShots, h.lv) : HEROES.nabi.num.shots); snipe(s, heroV(s, 'nabi', 'shot', h.lv) * D, 'hero'); }
-    } else if (!hasSp(q, 'sniper')) {
-      h.cd -= DT;
-      if (h.cd <= 0) h.cd = snipe(s, heroV(s, 'nabi', 'snipe', h.lv) * D, 'hero') ? HEROES.nabi.num.every : 0.25;
-    }
-  }
-  if (s.pet) petSnipe(s, D0);   // 단계 4 지원 나비 '먼 저격'(그 지원이 있을 때만)
-  // 날아가는 로켓
-  if (s.rockets.length) {
-    for (const rk of s.rockets) {
-      if (rk.fid >= 0) {
-        const f = s.foes.find((g) => g.id === rk.fid);
-        if (f && f.alive) { rk.x = f.x; rk.z = f.z; }
-      }
-      rk.t -= DT;
-      if (rk.t > 0) continue;
-      const zapFrom = [];
-      for (const f of s.foes) if (f.alive && Math.abs(f.x - rk.x) < rk.r + f.r && Math.abs(f.z - rk.z) < rk.r + f.r) { blastFoe(s, f, rk.x, rk.z, rk.r + f.r, rk.ice && f.slowT > s.t ? rk.dmg * rk.ice : rk.dmg, 'rocket'); if (zapFrom.length < comboV('shockRocket', true)) zapFrom.push(f); }
-      if (zapFrom.length && s.endless && s.endless.bld && s.endless.fx && s.endless.fx.shock && comboOn(s, 'shockRocket')) {   // 폭풍 포격(전격 + 로켓병): 폭발 안 좀비마다 사슬 한 번
-        const v = fx2Val('shock', s.endless.fx.shock), r2 = v.r * v.r, d = rk.dmg * v.chain * comboK(s, 'shockRocket');
-        for (const f of zapFrom) {
-          let best = null, bd = r2;
-          for (const o of s.foes) { if (!o.alive || o === f) continue; const dd = (o.x - f.x) ** 2 + (o.z - f.z) ** 2; if (dd <= bd) { bd = dd; best = o; } }
-          if (best) { hitFoe(s, best, d, 'chain', 'shock'); emit(s, { t: 'zap', pts: [f.x, f.z, best.x, best.z] }); }
-        }
-      }
-      for (const p of s.props) {
-        if (!p.alive || p.passed || Math.abs(p.z - rk.z) > rk.r || overlap(rk.x - rk.r, rk.x + rk.r, p.x0, p.x1) <= 0) continue;
-        hitProp(s, p, (p.kind === 'door' ? rk.dmg * OBSTACLES.door.rocket : rk.dmg) * (p.kind === 'wall' || p.kind === 'door' ? rk.wk || 1 : p.kind === 'drum' ? 1 : rk.ck || 1));   // 장갑문에는 로켓이 잘 든다(개편 판은 벽·문 모두 ×wk — 37절: 상자·철창은 ×wk 없이, 58절: 대신 ×ck)
-      }
-      const b = s.boss;
-      if (b && b.hp > 0 && Math.abs(b.z - 1 - rk.z) < rk.r + 1 && Math.abs(b.x - rk.x) < rk.r + b.r) hitBossBonus(s, rk.dmg, 'rocket');
-      emit(s, { t: 'boom', x: rk.x, z: rk.z, r: rk.r, small: rk.small });
-      if (rk.again) s.rockets.push({ ...rk, id: s.nextId++, t: 0.4, T: 0.4, dmg: rk.dmg * rk.again, again: 0, fire: false, fid: -1 });
-      if (rk.cluster) {   // 34절 전설 '집속탄': 둘레에 작은 폭탄 n개(반경 ×0.45, 피해 ×v) — 굴림은 판 난수
-        const CL = ENH.rocket.legend, n = Math.round(CL.n * legK2(s, 'rocket'));
-        for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + rand(s) * 0.8, d = rk.r * (0.7 + 0.5 * rand(s)); s.rockets.push({ ...rk, id: s.nextId++, x: rk.x + Math.cos(a) * d, z: rk.z + Math.sin(a) * d, t: 0.18 + 0.06 * i, T: 0.18 + 0.06 * i, r: rk.r * 0.45, dmg: rk.dmg * CL.v, again: 0, fire: false, cluster: 0, small: 1, fid: -1 }); }
-      }
-      if (rk.fire) {   // 불씨 로켓(Lv10): 떨어진 자리에 불 지대(2초)
-        const F = BUILD.rocket.fire, zn = { id: s.nextId++, x: rk.x, z: rk.z, w: rk.r * F.w, len: rk.r * F.w, t: F.T, T: F.T, d: rk.dmg * F.d, lv: 1, src: 'rocket' };   // 34절: 예전 폭 ×1.6 · 2초 · ×0.4 — 쌍발·잦은 로켓에 겹쳐 길을 덮었다
-        (s.flames || (s.flames = [])).push(zn);
-        emit(s, { t: 'flame', id: zn.id, x0: rk.x, z0: rk.z, x: zn.x, z: zn.z, w: zn.w, len: zn.len, T: zn.T, lv: 1, boss: false });
-      }
-    }
-    s.rockets = s.rockets.filter((rk) => rk.t > 0);
-  }
-  if (s.flames) flamesUpdate(s);   // 불 지대(화염병 줄을 연 판에만 생긴다)
-  pushedDrums(s);   // 73절 규칙 4
-  if (s.rocks) rocksUpdate(s);   // 78절 낙석
-  if (s.mines) minesUpdate(s);   // 81절 지뢰
-  if (s.winds) windsUpdate(s);   // 81절 옆바람
-  if (physOf(s)) elites81(s);   // 81절 치유 · 불 · 얼음 좀비(72절: 2회차부터도)
-  if (physOf(s)) for (const p of s.props) if (p.roll && p.alive && !p.passed && p.z - s.squad.z < TRAP3.roll.near && p.z > s.squad.z - 4) p.z -= p.roll * DT;   // 78절 굴러오는 드럼통
-  void R;
-}
+function specialsUpdate(...args) { return kits.specialsUpdate(...args); }
 
 /* ---------- 봇 ---------- */
 /* 목표 x → 좌우 누르기 입력. 봇도 좌우 누르기만으로 깰 수 있어야 한다. */
@@ -5789,10 +5126,69 @@ export function stateHash(s) {
 }
 
 // B02 composition: legacy mode facts/commands are bridged here until their owners are extracted.
-const projectiles = createProjectiles({catalog:compileCombatCatalog(), AMMO, BOSS_HIT, BUILD, BULLET_RANGE, BULLET_SPEED, COMBOS, ENH, FX_CHAIN, FX_CHAIN_MAX, FX_HEAT, FX_NEW, GUNS, OBSTACLES, PET_CRIT, PET_FAR, PET_FAR_AVG, PET_WIDE, PET_WIDE_AVG, PHYS, PIERCE_MAX, RELICS, VOLLEY_HZ, WEAPON, comboV, enhStr, facilitySupplyRate, fx2Val, fxVal, gunVal:gunCurve, legK}, { blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, cureBk, dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen });
+const combatCatalog = compileCombatCatalog();
+const kitBehavior = battleBehaviors(combatCatalog,'kit');
+const opponentBehavior = battleBehaviors(combatCatalog,'opponent');
+const legacyKit = id => { const kind=kitBehavior(id);return kind!==undefined && !['charge-horn','triage','support-marksman'].includes(kind); };
+const projectiles = createProjectiles({catalog:combatCatalog, BOSS_HIT, BUILD, BULLET_RANGE, BULLET_SPEED, COMBOS, ENH, FX_CHAIN, FX_CHAIN_MAX, FX_HEAT, FX_NEW, GUNS, OBSTACLES, PET_CRIT, PET_FAR, PET_FAR_AVG, PET_WIDE, PET_WIDE_AVG, PHYS, PIERCE_MAX, RELICS, VOLLEY_HZ, WEAPON, comboV, enhStr, facilitySupplyRate, fx2Val, fxVal, gunVal:gunCurve, legK}, {
+ pushTarget:(...a)=>opponents.pushTarget(...a), blastPushTarget:(...a)=>opponents.blastPushTarget(...a),
+ frostTarget:(...a)=>opponents.frostTarget(...a), acidTarget:(...a)=>opponents.acidTarget(...a),
+ acidProp:(...a)=>hazards.acidProp(...a), acidPoolCooldown:(...a)=>opponents.acidPoolCooldown(...a),
+ bossProjectileBase:(...a)=>opponents.bossProjectileBase(...a), bossProjectileFlash:(...a)=>opponents.bossProjectileFlash(...a),
+ blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, cureBk, dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen });
 
 // B03 composition: legacy mode facts/commands are bridged here until their owners are extracted.
-const hazards = createHazards({FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}, { acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock });
+const hazards = createHazards({FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}, { markSawContact:(...a)=>opponents.markSawContact(...a), acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock });
+
+// Temporary G02 transition bridge: ledger and build changes stay outside B04.
+function finishEndlessBoss(s,b,first) {
+  const q=s.squad, p=s.params;
+      const e = s.endless;
+      if (first) {
+        e.wait = ENDLESS.wait;
+        e.bosses++;
+        { const c = segAcc(s); (s.stats.segs || (s.stats.segs = [])).push([e.seg, c.nb, Math.round(b.t * 10) / 10, Math.round(c.lost), Math.round(c.gate)]); s.stats.cur = null; }   // 플레이 기록 v2: 구간마다 [구간, 보스 앞 병력, 보스전 초, 잃은 병력, 게이트 득실]
+        if (e.bld && e.fx && e.fx.cure && fx2Val('cure', e.fx.cure).mass && e.cureSeg === e.seg && e.cureN > 0) { const n = Math.round(e.cureN * FX_NEW.cure.boss); if (n > 0) { gain(s, n, b.x, b.z, 'cure'); emit(s, { t: 'cure', n, x: b.x, z: b.z, boss: true }); } }   // 집단 치료(치료 Lv5): 보스를 잡으면 그 구간 치료의 50% 더
+        if (e.bld) { const B = e.bld; B.pi = 0; B.rrn = 0; B.more = 0; B.rel = 1; B.pre = 0; if (p.tag === 'super') { B.rr += 1 + (relicOn(s, 'dice') ? RELICS.dice.king : 0); mutRoll(s); } if (e.bosses % BUILD.rerollReset === 0) B.rr = rerollBase(s); }   // 56절: 다시 뽑기는 rerollReset구간마다 새로 채운다(남은 것은 사라진다)
+        const coins = segCoins(e.seg);
+        e.bank += coins;
+        s.stats.bossT += b.t;
+        opponents.clearForSegmentTransition(s);
+        emit(s, { t: 'bossDead', x: b.x, z: b.z });
+        // 74절: 보스전 결과 — 완벽(보스전 동안 한 명도 안 잃음: 그 보스 코인 × BUILD.perfect 더) · 아슬아슬(들어선 병력의 BUILD.close 아래로 줄고도 잡았다 — 붙음 touch는 기록에만)
+        let clear = null;
+        if (e.bld && e.al0 != null) {
+          const lost = Math.max(0, Math.round(s.stats.lost - e.al0)), perfect = lost === 0;
+          const close = !perfect && q.n < BUILD.close * (e.an0 || 1);
+          const bonus = perfect ? Math.round(coins * BUILD.perfect) : 0;
+          e.bank += bonus;
+          if (perfect) e.perfect = (e.perfect | 0) + 1;
+          if (close) e.close = (e.close | 0) + 1;
+          clear = { t: 'bossClear', seg: e.seg, tag: p.tag, secs: Math.round(b.t * 10) / 10, lost, n0: e.an0 | 0, n1: Math.round(q.n), touch: !!b.touch, perfect, close, bonus };
+          delete e.al0; delete e.an0;
+        }
+        emit(s, { t: 'segClear', seg: e.seg, coins, tag: p.tag, ...(clear ? { bonus: clear.bonus } : {}) });
+        if (clear) emit(s, clear);
+      } else {
+        e.wait -= DT;
+        if (e.wait <= 0) {
+          // 3택 1을 연 판: 카드를 띄우고 고를 때까지 멈춘다(다음 구간은 pickCard가 잇는다)
+          if (e.bld) { trimB(s); spBack(s); }   // 93절 정비: 보급 + 정리(카드보다 먼저 — 카드 화면이 정비 결과를 보여 준다)
+          if (e.unl >= 1) {
+            const offer = makeOffer(s);
+            if (offer.length) { e.offer = offer; emit(s, offer[0].k === 'relic' ? { t: 'offer', n: offer.length, seg: e.seg, relic: true } : { t: 'offer', n: offer.length, seg: e.seg }); return; }   // relic: 유물 카드(대왕 보스 뒤)
+          }
+          if (e.bld) { startSegmentB(s); return; }
+          nextSegment(s);
+          if (e.fx) fxCrates(s);
+          if (e.relics) relicSeg(s);
+        }
+      }
+}
 
 // B04 composition: legacy mode facts/commands are bridged here until their owners are extracted.
-const opponents = createOpponents({AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR, BOSS_GAP, BOSS_KNOCK, BOSS_PAT, BOSS_PAT_UPTEXT, BOSS_TRACK, BUILD, ELITE, ENDLESS, ENH, FOE2, FOE_BASE, FOE_HX, FX_BOSS, FX_FREEZE, FX_NEW, HEROES, MUTATIONS, NABI_CAP, OBSTACLES, PET_CHEER, PET_CHEER_CD, PET_CHEER_E, POOL_LIFE, POOL_R, POOL_T, RELICS, SLAM_HIT, SLAM_OTHER, SPIT_LANE_Z, SPIT_OVER, SPIT_R, SPIT_T, SPIT_WAIT, SP_EVO, SP_LV_CAP, SUMMON_FIRST, SUMMON_FLANK_HP, SUMMON_FLANK_Z, SUMMON_HP, TRAP3, UNLOCK, WAKE, awk, facilityMoveRate, fx2Val}, { acidPool, blastFoe, blastWorld, bldBossHp, bldOf, bldSpeed, bossChill, bossPats, chargeHero, crateHitOf, cureKill, cycBoss, dmgLog, dps, drumBlast, emit, enhN, foeLeftover, fxBoom, fxCrates, fxDeath, fxV, gain, heroDmg, heroV, inFireAt, knS, lanes, legK2, legOn, lose, lxAt, makeOffer, meshAdd, mutLv, mutRoll, nextSegment, patFree, patOn, petBy, petEnd, petOver, petPr, physOf, radiusFor, rageCd, relicOn, relicSeg, rerollBase, sawAt, segAcc, segCoins, segInfo, shieldMul, slamHits, spBack, spLv, specialsOn, startSegmentB, trimB, upOf, wardBlock });
+const opponents = createOpponents({AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR, BOSS_GAP, BOSS_KNOCK, BOSS_PAT, BOSS_PAT_UPTEXT, BOSS_TRACK, BUILD, ELITE, ENH, FOE2, FOE_BASE, FOE_HX, FX_BOSS, FX_FREEZE, FX_NEW, HEROES, kitBehavior, opponentBehavior, MUTATIONS, NABI_CAP, OBSTACLES, PET_CHEER, PET_CHEER_CD, PET_CHEER_E, POOL_LIFE, POOL_R, POOL_T, RELICS, SLAM_HIT, SLAM_OTHER, SPIT_LANE_Z, SPIT_OVER, SPIT_R, SPIT_T, SPIT_WAIT, SP_EVO, SP_LV_CAP, SUMMON_FIRST, SUMMON_FLANK_HP, SUMMON_FLANK_Z, SUMMON_HP, TRAP3, UNLOCK, WAKE, awk, facilityMoveRate, fx2Val}, { finishEndlessBoss, acidPool, blastFoe, blastWorld, bldBossHp, bldOf, bldSpeed, bossChill, bossPats, chargeHero, crateHitOf, cureKill, cycBoss, dmgLog, dps, drumBlast, emit, enhN, foeLeftover, fxBoom, fxDeath, fxV, gain, heroDmg, heroV, inFireAt, knS, lanes, legK2, legOn, lose, lxAt, meshAdd, mutLv, patFree, patOn, petBy, petEnd, petOver, petPr, physOf, radiusFor, rageCd, relicOn, sawAt, segAcc, segInfo, shieldMul, slamHits, spLv, specialsOn, upOf, wardBlock });
+
+// B05 composition: legacy mode facts/commands are bridged here until their owners are extracted.
+const kits = createKits({BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehavior, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}, { disruptByHorn:(...a)=>opponents.disruptByHorn(...a), stunBoss:(...a)=>opponents.stunBoss(...a),
+ pullGate:s=>hazards.pullGate(s), spawnProp:(s,p)=>hazards.spawnProp(s,p), acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate });

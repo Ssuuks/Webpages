@@ -1,3 +1,4 @@
+import {AMMO_NUM} from './catalog/combat-tuning.js';
 /* 영웅·특수병과 명단 — 이름·소개·수치를 한곳에 둔다(시뮬레이션·화면·테스트가 함께 읽는다). DOM 없음. */
 
 /* 특수병과: 판 안에서만 얻는다(철창 구출, 금색 게이트). 분대에 최대 3명, 병과마다 1명.
@@ -353,14 +354,14 @@ export function openEggs(pets, n, rnd = Math.random) {
    splash·r: 좀비에 맞으면 둘레 r(m)의 다른 좀비에 주는 몫, slow·T: 맞은 좀비가 T초 동안 느려지는 몫(보스는 안 느려진다) */
 /* 42절: 별 문턱을 당겼다 — 캠페인 탄 20·40·70·100, 무한모드 탄 130·160·190, 총 50·90(한 회차 별 180개 — 2회차 중반이면 다 열린다) */
 export const AMMO = {
-  pierce: { name: '관통탄', stars: 20, dmg: 0.96, pierce: 0.6, color: '#F4F7FF' },
-  burst: { name: '작렬탄', stars: 40, range: 27, splash: 0.35, r: 1, color: '#FFB347' },
-  rapid: { name: '속사탄', stars: 70, dmg: 1.15, range: 24, color: '#FFE38A' },
-  frost: { name: '빙결탄', stars: 100, dmg: 0.97, slow: 0.25, T: 0.8, color: '#8FD3FF' },
+  pierce: { name: '관통탄', stars: 20, ...AMMO_NUM.pierce, color: '#F4F7FF' },
+  burst: { name: '작렬탄', stars: 40, ...AMMO_NUM.burst, color: '#FFB347' },
+  rapid: { name: '속사탄', stars: 70, ...AMMO_NUM.rapid, color: '#FFE38A' },
+  frost: { name: '빙결탄', stars: 100, ...AMMO_NUM.frost, color: '#8FD3FF' },
   // 24절 새 탄(개편 판 무한모드만 — b2): 출격 탄종 화면에는 '무한모드 전용'으로, 캠페인 출격에는 안 든다(보통탄으로). 효과는 fx2Val
-  shock: { name: '전격탄', stars: 130, chain: 0.4, color: '#D6CCFF', b2: true },
-  acid: { name: '부식탄', stars: 160, acid: 0.03, color: '#9BE36B', b2: true },
-  cure: { name: '치료탄', stars: 190, cure: 0.1, color: '#FF8FB8', b2: true },   // 58절: Lv1 확률 4 → 10%
+  shock: { name: '전격탄', stars: 130, ...AMMO_NUM.shock, color: '#D6CCFF', b2: true },
+  acid: { name: '부식탄', stars: 160, ...AMMO_NUM.acid, color: '#9BE36B', b2: true },
+  cure: { name: '치료탄', stars: 190, ...AMMO_NUM.cure, color: '#FF8FB8', b2: true },   // 58절: Lv1 확률 4 → 10%
 };
 /* 소개 글(좋은 점 · 대신 잃는 점)은 수치에서 만든다 — 수치를 고치면 글도 따라간다 */
 const apc = (x) => Math.round(x * 100);

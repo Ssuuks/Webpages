@@ -9,3 +9,9 @@ export function turnContext(state) {
   }
   return context;
 }
+
+// Pass only declared facts at each call site. The registry stays out of saves.
+export function runBattleSlot(state, name, value, facts) {
+  const runner=contexts.get(state)?.slotRunner;
+  return runner ? runner(name,value,facts) : value;
+}
