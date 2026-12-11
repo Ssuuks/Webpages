@@ -22,7 +22,7 @@ import { stateHash } from "../../contracts/determinism.ts";
 import { applyGate, contactCost, createRng, nextRandom } from "../common/math.ts";
 import { BULLET_HALF, BULLET_SPEED, DT, EPS, RECENT_TICKS, SPAWN_AHEAD } from "../common/constants.ts";
 import { cellSpan, pickCell, squadBody, stepMove } from "../common/move.ts";
-import { pickBulletTarget, squadDps, stepFire, volleyLayout, type BulletTarget } from "../common/fire.ts";
+import { fireCanAdvance, pickBulletTarget, squadDps, stepFire, volleyLayout, type BulletTarget } from "../common/fire.ts";
 import { contactLoss, createFoe, damageFoe, foeTouches, stepEnemy, type EnemyDef } from "../common/enemy.ts";
 import { bossWarning, damageBoss, initBoss, stepBoss, type BossState } from "../common/boss.ts";
 import { activeEffects, applyGateKit, damageMul, stepSkill } from "../common/kit.ts";
@@ -380,14 +380,26 @@ class Runner implements RunnerSession<RunnerState> {
   }
 }
 
-function initialState(config: RunnerConfig, course: Course): RunnerState {
-  const L = config.loadout;
+/** Config × course checks shared by create and restore. */
+function validate(config: RunnerConfig, course: Course): void {
+  const L = config.loadout, enc = course.encounter;
   if (!Number.isSafeInteger(config.troopCap) || config.troopCap < 1) throw new RangeError("runner: troopCap");
   if (!Number.isSafeInteger(config.maxTicks) || config.maxTicks < 1) throw new RangeError("runner: maxTicks");
   if (!Number.isSafeInteger(L.startTroops) || L.startTroops < 0) throw new RangeError("runner: startTroops");
   if (!(L.gun.intervalSec > 0) || !(L.gun.rangeM > 0) || !(L.gun.damage >= 0) || !Number.isSafeInteger(L.gun.pierce) || L.gun.pierce < 0)
     throw new RangeError("runner: gun");
-  for (const r of course.encounter.rows) if (r.z > course.encounter.arenaZ) throw new TypeError("runner: row beyond arenaZ");
+  // PR #261 P1-1: a period that cannot move the cooldown would never end a tick (V0 fire-rate multiplier is 1)
+  if (!fireCanAdvance(L.gun.intervalSec)) throw new RangeError("runner: fire period too small to advance the cooldown");
+  // PR #261 P1-4: the squad stops at arenaZ and the boss stands at lengthM (DIP-04 §5 has no boss walk).
+  // A bullet leaves at arenaZ + muzzle offset (≥ 0) and flies rangeM; it must get to the boss front.
+  if (enc.arenaZ + L.gun.rangeM < enc.lengthM - course.boss.radius - EPS)
+    throw new RangeError(`runner: gun range ${L.gun.rangeM} cannot reach the boss (needs ≥ lengthM − arenaZ − boss radius)`);
+  for (const r of enc.rows) if (r.z > enc.arenaZ) throw new TypeError("runner: row beyond arenaZ");
+}
+
+function initialState(config: RunnerConfig, course: Course): RunnerState {
+  const L = config.loadout;
+  validate(config, course);
   const rng = createRng(config.seed);
   const { rows, nextId } = buildRows(course.encounter, 1);
   return {
@@ -410,6 +422,7 @@ export const runnerFactory: BattleFactory<RunnerConfig, RunnerInput, RunnerResul
     if (stateHash(cp.state) !== cp.hash) throw new TypeError("runner restore: checkpoint hash mismatch (corrupted)");
     if (cp.rngState !== cp.state.rs || cp.tick !== cp.state.tick) throw new TypeError("runner restore: checkpoint header ≠ state");
     const course = resolveCourse(cp.config, catalog);
+    validate(cp.config, course);
     return new Runner(cp.config, course, clone(cp.state));
   },
 };

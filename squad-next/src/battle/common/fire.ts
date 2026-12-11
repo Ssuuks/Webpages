@@ -28,8 +28,20 @@ export function stepFire(cooldown: number, count: number, intervalSec: number, f
   if (count === 0) return { cooldown, volleys: 0 };
   const period = intervalSec / fireRateMul;
   let cd = cooldown - DT, volleys = 0;
-  while (cd <= EPS) { volleys++; cd += period; }
+  while (cd <= EPS) {
+    const next = cd + period;
+    if (!(next > cd)) throw new RangeError("fire period too small to advance the cooldown");   // PR #261 P1-1
+    volleys++; cd = next;
+  }
   return { cooldown: cd, volleys };
+}
+
+/** Whether `period` (s) changes a cooldown in floating point. After `cooldown −= DT` the value is at least
+ * about −DT, the largest magnitude the step loop adds to, so a period that moves −DT moves every value it
+ * meets. The factory refuses a loadout that fails this (PR #261 P1-1); how many volleys one tick may fire
+ * is a design decision still open, so a short period that does advance is allowed. */
+export function fireCanAdvance(period: number): boolean {
+  return period > 0 && -DT + period > -DT;
 }
 
 /** One volley: volleySize(count) bullets evenly across the squad width (centre ± R), from the muzzle
