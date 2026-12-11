@@ -1,0 +1,36 @@
+# AR-VERIFICATION-PROTOCOL — T01 handoff
+
+1. 각 AR-I owner는 #275 기능 ID와 #279 소유권, AR-FEATURE-EVIDENCE를 인수하고 main 고정 SHA의 실제 심벌/호출/상수/조건을 확인. 테스트 후보를 assertion 단위로 좁혀 실행, 기존 기대값과 신규 기대값 분리. STATIC/BLOCKED/PARTIAL은 PASS 아님.
+2. 먼저 legacy expected를 고정한다. 동일 입력/시드/난수 cursor/옵션/실행 순서, 타입 및 rounding, state projection, event order 및 terminal/reward deltas; literal 기대값을 구현과 동시에 생성 금지. 새 엔진 adapter와 legacy capture를 분리. 틱 divergence 최초 발생과 필요한 상태/순서만 기록; 전체 프레임 덤프 금지. 승인 없는 차이는 결함. Legacy migration-only 제외, 저장/복구 계약은 유지.
+3. 각 패키지 PR에 ID→fixture→legacy source/expected→actual→status→head→차이/승인 필요를 작성. 해당 패키지의 모든 ID를 확인하고 예외 승인 없이는 미검증을 완료로 간주하지 않는다. 독립 exact-head review, P0/P1 0; P2 이연. 기존 실패는 별도 ID/재현/환경으로 분리.
+
+| 패키지 | ID 수 | 추가 검증 책임 |
+|---|---:|---|
+| AR-I-A01 | 3 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-B01 | 15 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-B02 | 11 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-B03 | 23 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-B04 | 28 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-B05 | 8 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-G01 | 8 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-G02 | 10 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-G03 | 12 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-K01 | 1 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-M01 | 14 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-M02 | 14 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-M03 | 21 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-M04 | 1 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-M05 | 18 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-N01 | 6 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-N02 | 6 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-N03 | 4 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-P01 | 10 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-P02 | 3 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-P03 | 2 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-T01 | 1 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-U01 | 12 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-U02 | 12 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-U03 | 4 | 해당 ledger ID의 assertion/legacy expected/신규 비교 및 경계 케이스 |
+| AR-I-C01 | 0 | 정의/ID/참조/조건/compiler 오류 및 신규 ID 데이터 실행 |
+
+K01: hash/rand/DT/caps/rounding 및 두 session interleave; C01: registry reference integrity. B01~05: tick order, 동시 collision, 게이트/피해/스킬별 fixture. G01: campaign 60 stage + bots; G02: seeds/card/offer/restore; G03: D8 36-cell verified statistical config + legacy/repair + 시설 ledger. M04/M02/M01/M03/M05: 비용·보상·성장/마을/방어 및 실제 정산 순서, duplicate/invalid no mutation. N01~03: runtime condition/occurrence/read/ack; 콘텐츠 재분석 금지. P01: 저장/복원, quota/corrupt/retry/CAS; P02: log & advice no RNG side effects; A01: lifecycle/receipt/atomic orchestration. U01~03: 실제 터치/키보드/일시정지/오디오 및 390x844. P03: cache/offline/patch/deployment. AR-EQ cross-module: 캠페인 승/패/포기→정산→마을→재출격; endless card→pause→restore→terminal→reward; fixed/legacy/repair raid with facilities/guard/settlement; duplicate settlement & crash recovery; independent sessions interleave; mobile input/projection/offline. 기존 legacy hash/threshold 수정 금지. Node oracle 미확인 및 #279 target 미확정은 착수 게이트.

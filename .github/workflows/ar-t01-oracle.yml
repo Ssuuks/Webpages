@@ -1,0 +1,34 @@
+name: AR-T01 pinned legacy oracle
+on:
+  pull_request:
+    paths:
+      - 'squad/tests/ar-t01/**'
+      - '.github/workflows/ar-t01-oracle.yml'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exact legacy checkout
+        run: git worktree add --detach "$RUNNER_TEMP/ar-legacy" c8e037a9b3da520f09ee154a573154ffab7cd5df
+      - name: Replay and compare oracle
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node squad/tests/ar-t01/capture.mjs "$RUNNER_TEMP/ar-legacy" | tee artifacts/ar-t01-actual.json
+      - name: Preserve actual
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ar-t01-actual
+          path: artifacts/
+          if-no-files-found: warn
