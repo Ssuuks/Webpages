@@ -151,3 +151,41 @@ test("DIP-09 §3: skip asks first; cancel keeps watching; confirm sends scene-sk
     assert.deepEqual(errors, []);
   } finally { await ctx.close(); }
 });
+
+for (const key of ["Enter", "Space"]) test(`scene keyboard: ${key} activates the focused choice exactly once`, async () => {
+  const { page, ctx, errors } = await open("?start=7");
+  try {
+    await page.locator('[data-option="opt_b"]').focus();
+    await page.keyboard.press(key);
+    await page.waitForFunction(() => window.__scene.beat === 8);
+    const recorded = await log(page);
+    assert.equal(recorded.commands.length, 1);
+    assert.equal(recorded.commands[0].kind, "scene-choose");
+    assert.equal(recorded.commands[0].optionId, "opt_b");
+    assert.deepEqual(recorded.advances, []);
+    assert.deepEqual(errors, []);
+  } finally { await ctx.close(); }
+});
+
+test("scene keyboard: skip and confirmation buttons receive native keys, not advance", async () => {
+  const { page, ctx, errors } = await open("?start=1");
+  try {
+    await page.getByTestId("scene-skip").focus();
+    await page.keyboard.press("Enter");
+    await page.getByTestId("skip-confirm").waitFor();
+    await page.getByTestId("skip-no").focus();
+    await page.keyboard.press("Space");
+    await page.getByTestId("skip-confirm").waitFor({ state: "hidden" });
+    assert.equal(await beat(page), 1);
+    assert.deepEqual((await log(page)).commands, []);
+    await page.getByTestId("scene-skip").focus();
+    await page.keyboard.press("Space");
+    await page.getByTestId("skip-yes").focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => window.__scene.log.commands.length === 1);
+    const recorded = await log(page);
+    assert.equal(recorded.commands[0].kind, "scene-skip");
+    assert.deepEqual(recorded.advances, []);
+    assert.deepEqual(errors, []);
+  } finally { await ctx.close(); }
+});
