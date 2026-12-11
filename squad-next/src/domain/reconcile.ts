@@ -28,8 +28,13 @@ export type ReconcileOwners = Readonly<{
   scheduleCamp: ReconcileStep;
 }>;
 
-class ContractError extends Error {
-  constructor(message: string) { super(message); this.name = "ContractError"; }
+/** Invalid state/transition: app handlers map this to invalid. */
+export class ReconcileInvalidError extends Error {
+  constructor(message: string) { super(message); this.name = "ReconcileInvalidError"; }
+}
+/** Missing implementation owner: app handlers map this to unsupported. */
+export class ReconcileUnsupportedError extends Error {
+  constructor(message: string) { super(message); this.name = "ReconcileUnsupportedError"; }
 }
 const MAX_RECONCILE_ITERATIONS = 16; // DIP-02 §5 convergence bound, not a balance value.
 const own = <T>(record: Readonly<Record<string, T>>, id: string): T | undefined =>
@@ -58,18 +63,18 @@ function matches(scene: SceneDef, event: ReconcileEvent): boolean {
  * variant, not the occurrence identity or its original context; omit records history. */
 function applyLatePolicies(game: GameState, catalog: Catalog, active: Active | null): GameState {
   let next = game;
-  for (const id of Object.keys(game.content.occurrences)) {
+  for (const id of Object.keys(game.content.occurrences).sort()) {
     if (active?.kind === "scene" && active.occurrenceId === id) continue;
     const o = own(next.content.occurrences,id);
     if (!o) continue;
     const scene = catalog.scenes.find(s => s.id === o.sceneId);
-    if (!scene) throw new ContractError("unknown occurrence scene: " + o.sceneId);
+    if (!scene) throw new ReconcileInvalidError("unknown occurrence scene: " + o.sceneId);
     if (scene.stale === null || !qualifies(next,catalog,scene.stale)) continue;
     switch (scene.latePolicy) {
       case "defer": break;
       case "recall": {
         if (scene.recallVariantId === null || !scene.variants.some(v=>v.id===scene.recallVariantId))
-          throw new ContractError("invalid recall variant: " + scene.id);
+          throw new ReconcileInvalidError("invalid recall variant: " + scene.id);
         if (o.variantId !== scene.recallVariantId)
           next = {...next,content:{...next.content,occurrences:{
             ...next.content.occurrences,[id]:{...o,variantId:scene.recallVariantId}}}};
@@ -92,14 +97,16 @@ function applyLatePolicies(game: GameState, catalog: Catalog, active: Active | n
 }
 
 export function reconcile(game: GameState, catalog: Catalog, owners: ReconcileOwners,
-  active: Active | null = null): ReconcileOutcome {
-  const steps = [owners?.createAlarmsAndUnlocks,owners?.revealBonds,owners?.scheduleCamp];
+  active: Active | null): ReconcileOutcome {
+  if (active === undefined) throw new ReconcileInvalidError("missing explicit active argument");
+  if (!owners) throw new ReconcileUnsupportedError("missing reconcile owners");
+  const steps = [owners.createAlarmsAndUnlocks,owners.revealBonds,owners.scheduleCamp];
   if (steps.some(step=>typeof step!=="function"))
-    throw new ContractError("missing reconcile owner for stage 3, 4 or 5");
+    throw new ReconcileUnsupportedError("missing reconcile owner for stage 3, 4 or 5");
   let next = game;
   const notices: Notice[] = [];
   const checkDay = (state: GameState): void => {
-    if (state.counters.day !== game.counters.day) throw new ContractError("reconcile changed day");
+    if (state.counters.day !== game.counters.day) throw new ReconcileInvalidError("reconcile changed day");
   };
   const emit = (events: readonly ReconcileEvent[]): void => {
     if (events.length === 0) return;
@@ -108,7 +115,7 @@ export function reconcile(game: GameState, catalog: Catalog, owners: ReconcileOw
       checkDay(next);
     } else if (events.some(e=>catalog.scenes.some(s=>matches(s,e)))) {
       // A missing owner must not silently discard a supplied story trigger.
-      throw new ContractError("unsupported reconcile owner: createOccurrences");
+      throw new ReconcileUnsupportedError("unsupported reconcile owner: createOccurrences");
     }
   };
   for (let iter=0;iter<MAX_RECONCILE_ITERATIONS;iter++) {
@@ -154,5 +161,5 @@ export function reconcile(game: GameState, catalog: Catalog, owners: ReconcileOw
     }
     if (canonicalJson(next) === before) return {game:next,notices};
   }
-  throw new ContractError("reconcile did not converge");
+  throw new ReconcileInvalidError("reconcile did not converge");
 }
