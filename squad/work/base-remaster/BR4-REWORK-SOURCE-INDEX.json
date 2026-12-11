@@ -14135,20 +14135,20 @@
       "id": "br_puppy_discover",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 41,
       "sourceEnd": 66,
       "currentMetadataLines": [
         "status: \"proposed\"",
-        "runtimeMapping: \"L5 승리 뒤 필수 발견, 안전 귀환 NPC 정착; BR-C 표시/사실 이행 HOLD\"",
+        "runtimeMapping: \"L5 승리 뒤 필수 발견만; 마을 정착은 C1 종료 이후 별도, BR-C 표시/사실 이행 HOLD\"",
         "event: \"discover\"",
         "condition: \"C1-P06 L5 victory AND NPC discovery not yet recorded\"",
         "requiredJoins: []",
         "requiredSeen: []",
         "purpose: \"영업 중\"",
         "cue: \"기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD\"",
-        "skipReplay: \"스킵 허용. NPC 발견·안전 귀환 정착은 열람 비의존; 다시보기 무보상.\"",
-        "variants: \"배경/소품 없으면 초상+지문으로 조명 돌아온 매표소·끝나지 않은 영업·재회·자발적 이동을 전달. 하루 이름/약속 금지. 전투 지급 없음.\""
+        "skipReplay: \"스킵 허용. NPC 발견 사실은 열람 비의존; 정착/상점/전투 지급 없음. 다시보기 무보상.\"",
+        "variants: \"배경/소품 없으면 초상+지문으로 조명 돌아온 매표소·끝나지 않은 영업·재회·공원 잔류를 전달. 하루 이름/약속 금지. 전투 지급 없음.\""
       ],
       "placement": {
         "state": "draft",
@@ -14169,7 +14169,7 @@
       "id": "join_puppy",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 67,
       "sourceEnd": 94,
       "currentMetadataLines": [
@@ -14203,31 +14203,31 @@
       "id": "br_puppy_settle",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 101,
       "sourceEnd": 126,
       "currentMetadataLines": [
         "status: \"proposed\"",
-        "runtimeMapping: \"L10 이후 안전 마을 선택 정착 반응; 상점 안내/해금 없음\"",
+        "runtimeMapping: \"C1 종료 이후 마을 정착 후보; 정확 앵커 C2 상세 승인 HOLD\"",
         "event: \"settle\"",
-        "condition: \"C1-P06 L10 victory AND NPC settled(puppy) AND NOT seen(ending1) AND safe village\"",
+        "condition: \"C1 ending1 completed AND NPC discovered(puppy) AND approved settlement milestone AND NOT NPC settled(puppy)\"",
         "requiredJoins: []",
         "requiredSeen: []",
-        "purpose: \"오늘은 자유 관람\"",
+        "purpose: \"공원 밖의 새로운 일상\"",
         "cue: \"기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD\"",
-        "skipReplay: \"선택 열람/스킵/다시보기 무보상. L5 NPC 정착 및 이후 상점/전투 획득과 독립.\"",
-        "variants: \"현장/소품 미지원 시 초상+지문. 실제 상품/표 지급·거래/재고 효과 없음. 종료 뒤 새로 열람하지 않으며 회복/상점 개방의 선행 조건 아님.\""
+        "skipReplay: \"승인 정착 사실은 열람/스킵과 독립, 다시보기 무보상. 상점/전투 지급은 별도.\"",
+        "variants: \"C2 상세에서 실제 동선/정착 시점과 다른 동료 수준의 회복 표현 결정. 완전한 기억 회복이나 고유 성격 소멸 없음. 기존 꾸미기 상점 접근 안내는 승인된 서비스 milestone에서 별도 표시.\""
       ],
       "placement": {
         "state": "draft",
         "kind": "lifecycle",
-        "role": "OPTIONAL_LIFECYCLE_REACTION",
-        "review": "p06_direction_approved",
-        "anchor": "C1-P06 L10 이후 ending1 전",
+        "role": "MAIN_LIFECYCLE_CANDIDATE",
+        "review": "plan_anchor_review",
+        "anchor": "C1 종료 이후 C2 초반 후보",
         "notes": [
-          "NPC settlement independent of combat ownership and shop service; optional village encounter."
+          "Discovery, settlement, shop service and combat grant independent; exact settlement and service anchors HOLD."
         ],
-        "flowCandidate": "R"
+        "flowCandidate": "H"
       },
       "previousBlob": "ecdb2ab7e392a2f282ad91274c408399a793f001",
       "changedSource": true,
@@ -14237,7 +14237,7 @@
       "id": "br_puppy_bond_01",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 127,
       "sourceEnd": 154,
       "currentMetadataLines": [
@@ -14266,7 +14266,7 @@
       "id": "br_puppy_bond_02",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 155,
       "sourceEnd": 182,
       "currentMetadataLines": [
@@ -14295,7 +14295,7 @@
       "id": "br_puppy_bond_03",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 183,
       "sourceEnd": 210,
       "currentMetadataLines": [
@@ -14324,7 +14324,7 @@
       "id": "br_puppy_bond_04",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 211,
       "sourceEnd": 238,
       "currentMetadataLines": [
@@ -14353,7 +14353,7 @@
       "id": "br_puppy_bond_05",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 239,
       "sourceEnd": 266,
       "currentMetadataLines": [
@@ -14382,7 +14382,7 @@
       "id": "br_puppy_camp_01",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 269,
       "sourceEnd": 297,
       "currentMetadataLines": [
@@ -14414,7 +14414,7 @@
       "id": "br_puppy_camp_02",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 298,
       "sourceEnd": 326,
       "currentMetadataLines": [
@@ -14446,7 +14446,7 @@
       "id": "br_puppy_camp_03",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 327,
       "sourceEnd": 355,
       "currentMetadataLines": [
@@ -14478,7 +14478,7 @@
       "id": "br_puppy_daily_01",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 358,
       "sourceEnd": 383,
       "currentMetadataLines": [
@@ -14509,7 +14509,7 @@
       "id": "br_puppy_daily_02",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 384,
       "sourceEnd": 409,
       "currentMetadataLines": [
@@ -14540,7 +14540,7 @@
       "id": "br_puppy_daily_03",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 410,
       "sourceEnd": 436,
       "currentMetadataLines": [
@@ -14571,7 +14571,7 @@
       "id": "br_puppy_daily_04",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 437,
       "sourceEnd": 463,
       "currentMetadataLines": [
@@ -14602,7 +14602,7 @@
       "id": "br_puppy_daily_05",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 464,
       "sourceEnd": 489,
       "currentMetadataLines": [
@@ -14633,7 +14633,7 @@
       "id": "br_puppy_daily_06",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 490,
       "sourceEnd": 515,
       "currentMetadataLines": [
@@ -14664,7 +14664,7 @@
       "id": "br_puppy_daily_07",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 516,
       "sourceEnd": 541,
       "currentMetadataLines": [
@@ -14695,7 +14695,7 @@
       "id": "br_puppy_daily_08",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 542,
       "sourceEnd": 567,
       "currentMetadataLines": [
@@ -14726,7 +14726,7 @@
       "id": "br_puppy_daily_09",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 568,
       "sourceEnd": 593,
       "currentMetadataLines": [
@@ -14757,7 +14757,7 @@
       "id": "br_puppy_daily_10",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 594,
       "sourceEnd": 619,
       "currentMetadataLines": [
@@ -14788,7 +14788,7 @@
       "id": "br_puppy_daily_11",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 620,
       "sourceEnd": 645,
       "currentMetadataLines": [
@@ -14819,7 +14819,7 @@
       "id": "br_puppy_daily_12",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 646,
       "sourceEnd": 671,
       "currentMetadataLines": [
@@ -14850,7 +14850,7 @@
       "id": "br_puppy_daily_13",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 672,
       "sourceEnd": 697,
       "currentMetadataLines": [
@@ -14887,7 +14887,7 @@
       "id": "br_puppy_daily_14",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 698,
       "sourceEnd": 723,
       "currentMetadataLines": [
@@ -14918,7 +14918,7 @@
       "id": "br_puppy_daily_15",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 724,
       "sourceEnd": 749,
       "currentMetadataLines": [
@@ -14949,7 +14949,7 @@
       "id": "br_puppy_daily_16",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 750,
       "sourceEnd": 775,
       "currentMetadataLines": [
@@ -14986,7 +14986,7 @@
       "id": "br_puppy_daily_17",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 776,
       "sourceEnd": 801,
       "currentMetadataLines": [
@@ -15022,7 +15022,7 @@
       "id": "br_puppy_daily_18",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 802,
       "sourceEnd": 827,
       "currentMetadataLines": [
@@ -15058,7 +15058,7 @@
       "id": "br_puppy_daily_19",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 828,
       "sourceEnd": 853,
       "currentMetadataLines": [
@@ -15094,7 +15094,7 @@
       "id": "br_puppy_daily_20",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 854,
       "sourceEnd": 879,
       "currentMetadataLines": [
@@ -15130,7 +15130,7 @@
       "id": "br_puppy_daily_21",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 880,
       "sourceEnd": 905,
       "currentMetadataLines": [
@@ -15169,7 +15169,7 @@
       "id": "br_puppy_daily_22",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 906,
       "sourceEnd": 931,
       "currentMetadataLines": [
@@ -15208,7 +15208,7 @@
       "id": "br_puppy_pair_mungchi_01",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 934,
       "sourceEnd": 959,
       "currentMetadataLines": [
@@ -15242,7 +15242,7 @@
       "id": "br_puppy_pair_mungchi_02",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 960,
       "sourceEnd": 985,
       "currentMetadataLines": [
@@ -15277,7 +15277,7 @@
       "id": "br_puppy_pair_mungchi_03",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 986,
       "sourceEnd": 1011,
       "currentMetadataLines": [
@@ -15311,7 +15311,7 @@
       "id": "br_puppy_progress_01",
       "owner": "총괄",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1014,
       "sourceEnd": 1039,
       "currentMetadataLines": [
@@ -15346,7 +15346,7 @@
       "id": "br_puppy_progress_02",
       "owner": "총괄",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1040,
       "sourceEnd": 1065,
       "currentMetadataLines": [
@@ -15382,7 +15382,7 @@
       "id": "br_puppy_progress_03",
       "owner": "총괄",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1066,
       "sourceEnd": 1091,
       "currentMetadataLines": [
@@ -15417,7 +15417,7 @@
       "id": "br_puppy_progress_04",
       "owner": "총괄",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1092,
       "sourceEnd": 1117,
       "currentMetadataLines": [
@@ -15452,7 +15452,7 @@
       "id": "br_puppy_progress_05",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1118,
       "sourceEnd": 1143,
       "currentMetadataLines": [
@@ -15487,7 +15487,7 @@
       "id": "br_puppy_progress_06",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1144,
       "sourceEnd": 1169,
       "currentMetadataLines": [
@@ -15522,7 +15522,7 @@
       "id": "br_puppy_progress_07",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1170,
       "sourceEnd": 1195,
       "currentMetadataLines": [
@@ -15557,7 +15557,7 @@
       "id": "br_puppy_progress_08",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1196,
       "sourceEnd": 1221,
       "currentMetadataLines": [
@@ -15592,7 +15592,7 @@
       "id": "br_puppy_progress_09",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1222,
       "sourceEnd": 1247,
       "currentMetadataLines": [
@@ -15627,7 +15627,7 @@
       "id": "br_puppy_progress_10",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1248,
       "sourceEnd": 1273,
       "currentMetadataLines": [
@@ -15662,7 +15662,7 @@
       "id": "br_puppy_combat_01",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1276,
       "sourceEnd": 1301,
       "currentMetadataLines": [
@@ -15691,7 +15691,7 @@
       "id": "br_puppy_combat_02",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1302,
       "sourceEnd": 1327,
       "currentMetadataLines": [
@@ -15720,7 +15720,7 @@
       "id": "br_puppy_combat_03",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1328,
       "sourceEnd": 1353,
       "currentMetadataLines": [
@@ -15749,7 +15749,7 @@
       "id": "br_puppy_combat_04",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1354,
       "sourceEnd": 1379,
       "currentMetadataLines": [
@@ -15778,7 +15778,7 @@
       "id": "br_puppy_combat_05",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1380,
       "sourceEnd": 1406,
       "currentMetadataLines": [
@@ -15807,7 +15807,7 @@
       "id": "br_puppy_combat_06",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1407,
       "sourceEnd": 1432,
       "currentMetadataLines": [
@@ -15836,7 +15836,7 @@
       "id": "br_puppy_combat_07",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1433,
       "sourceEnd": 1458,
       "currentMetadataLines": [
@@ -15865,7 +15865,7 @@
       "id": "br_puppy_combat_08",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1459,
       "sourceEnd": 1484,
       "currentMetadataLines": [
@@ -15894,7 +15894,7 @@
       "id": "br_puppy_combat_09",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1485,
       "sourceEnd": 1510,
       "currentMetadataLines": [
@@ -15923,7 +15923,7 @@
       "id": "br_puppy_fire",
       "owner": "puppy",
       "source": "cast/puppy.md",
-      "sourceBlob": "8a6910cbbcb2d29e6a93a0b692900f1c457253ee",
+      "sourceBlob": "16a62e279b901e67a201641839515feab4733049",
       "sourceLine": 1513,
       "sourceEnd": 1538,
       "currentMetadataLines": [
