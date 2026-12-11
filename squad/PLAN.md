@@ -12,9 +12,9 @@
 
 | ID | 할 일 / 종료 산출물 | 역할 | 선행 | 상태 | PR·정본 |
 |---|---|---|---|---|---|
-| AR-01~04 | 전체 기존 기능 수용형 상세 아키텍처·규칙·계약·247 배정·구현/검증 계획 | 설계 총괄 | #275/#277/#278 머지 | 검토 | [AR 상세](work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md), [247 배정](work/base-remaster/br-c-functional-analysis/AR-FEATURE-OWNERSHIP.md) |
-| AR-I-T01 | 동등성 기준선·oracle·247 ID 증거판 (제품 변경 없음) | 테스트/엔진 | AR 설계 인수·사용자 착수 승인 | 제안 | AR 상세 §AR-04 |
-| AR-I | 모듈별 기능 보존 리팩토링 | 엔진/UX | T01 기준선, 사용자 대상 경로/언어/구현 승인 | 보류 | AR 상세 작업 분할 |
+| AR-01~04 | 전체 기존 기능 수용형 상세 아키텍처·규칙·계약·247 배정·구현/검증 계획 | 설계 총괄 | #275/#277/#278 머지 | P1 2건 설계 반영·수정분 확인 대기 | [AR 상세](work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md), [247 배정](work/base-remaster/br-c-functional-analysis/AR-FEATURE-OWNERSHIP.md) |
+| AR-I-T01 | 동등성 기준선·oracle·247 ID 증거판·slot/가변 상태/난수 인벤토리·경계 replay 및 shell proof (제품 변경 없음) | 테스트/엔진 | AR 설계 인수·사용자 착수 승인; 설계 수정과 병행 | 진행 (#280, Node 검증 대기) | [#280](https://github.com/Ssuuks/Webpages/pull/280), AR 상세 §AR-04 |
+| AR-I | 모듈별 기능 보존 리팩토링·B01 slot 계약 및 순차 shell 검증 | 엔진/UX | #279 수정분 인수, T01 기준선, 사용자 대상 경로/언어/구현 승인 | 보류 | AR 상세 작업 분할 |
 | AR-EQ | 247 기능 동등성·독립 검증 및 통합 | 테스트/총괄 | AR-I | 보류 | AR 상세 검증 게이트 |
 | ST-03R | 동등성 검증 후 TO-BE 80개 재매핑 및 잉여 기능 활용 검토 | 설계 총괄 | AR-EQ | 보류 | #278 예비 매핑 보존 |
 | ST-04/06 | 잉여/부족 기능·신규 구현/콘텐츠 통합 범위 확정 | 총괄/사용자 | ST-03R | 보류 | 승인/미결 및 작업 분할 |
