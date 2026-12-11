@@ -1,9 +1,10 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.101.1';
+const VERSION = 'squad-v2.101.2';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/main.js', './assets/core.js', './assets/render.js', './assets/view.js',
+  './assets/catalog/compile.js', './assets/catalog/sample-schema.js', './assets/catalog/sample-data.js',
   './assets/kernel/hash.js', './assets/kernel/rng.js', './assets/kernel/math.js', './assets/kernel/contracts.js',
   './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/font.js', './assets/pix/ground.js',
   './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/boss-direct.js', './assets/pix/pets.js', './assets/pix/obstacles.js', './assets/pix/town.js',
