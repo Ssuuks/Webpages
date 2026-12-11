@@ -5,6 +5,7 @@ const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/main.js', './assets/core.js', './assets/render.js', './assets/view.js',
   './assets/catalog/compile.js', './assets/catalog/sample-schema.js', './assets/catalog/sample-data.js',
+  './assets/persistence/envelope.js', './assets/persistence/repository.js', './assets/persistence/idb.js',
   './assets/kernel/hash.js', './assets/kernel/rng.js', './assets/kernel/math.js', './assets/kernel/contracts.js',
   './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/font.js', './assets/pix/ground.js',
   './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/boss-direct.js', './assets/pix/pets.js', './assets/pix/obstacles.js', './assets/pix/town.js',
