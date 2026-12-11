@@ -2,6 +2,8 @@
 
 기준 main `119467e`, 2026-12-11. [AGENTS §0](../../../AGENTS.md) → [서사 정본 진입점](BR4-NARRATIVE-INDEX.md). 문서 전용, 구현 착수 범위를 바꾸지 않는다.
 
+기존 게임 구현 기능 전체 목록: [LEGACY-FEATURE-CATALOG](LEGACY-FEATURE-CATALOG.md).
+
 ## 0. 사용자 결정 (2026-12-11)
 
 #273의 "신규 제품 분기 중단"을 **철회**한다. 신규 제품(`squad-next/`) 재개발이 맞다. 목표는 **서사 드리븐**이다.
