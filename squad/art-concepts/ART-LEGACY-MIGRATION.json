@@ -6242,7 +6242,10 @@
         "path": "squad/art-concepts/remaster/batches/A19/barrel-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "71be96ed3e8361578f9152e9d6e89e0a6c49f755"
+        "gitBlobSha": "71be96ed3e8361578f9152e9d6e89e0a6c49f755",
+        "sha256": "ca051535bead9660d8d5d0fd176517230a50001ca4a87c0ef622ae95e3ae777a",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
@@ -6271,10 +6274,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A19.bush.64.v01.png.90690bea2c86",
@@ -6282,7 +6284,10 @@
         "path": "squad/art-concepts/remaster/batches/A19/bush-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "90690bea2c86756db825ccce7b7020c4c8d72f84"
+        "gitBlobSha": "90690bea2c86756db825ccce7b7020c4c8d72f84",
+        "sha256": "f827df4c847cb6a7c0e9497582c04c08a3ef1e5ae9003bfe319addaee897bf67",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
@@ -6311,10 +6316,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A19.cactus.64.v01.png.37b11d67aee8",
@@ -6322,7 +6326,10 @@
         "path": "squad/art-concepts/remaster/batches/A19/cactus-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "37b11d67aee8adca5d17c083166d30f6710300ef"
+        "gitBlobSha": "37b11d67aee8adca5d17c083166d30f6710300ef",
+        "sha256": "b722ca9ad523dc84b0a5bb35ca9601be021d947bd841981430cc6b5cc877991a",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
@@ -6351,10 +6358,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A19.rock.64.v01.png.891e8dc5c5a0",
@@ -6362,7 +6368,10 @@
         "path": "squad/art-concepts/remaster/batches/A19/rock-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "891e8dc5c5a03296d7b7781ea9a365b58bb1e24c"
+        "gitBlobSha": "891e8dc5c5a03296d7b7781ea9a365b58bb1e24c",
+        "sha256": "66ed04ef585e92e1d567d18f4aa12801c18eade982d4eb265792f423c320c15d",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
@@ -6391,10 +6400,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A19.sign.64.v01.png.a49552cd4527",
@@ -6402,7 +6410,10 @@
         "path": "squad/art-concepts/remaster/batches/A19/sign-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "a49552cd45279be288135b4e21566b411b2ed21f"
+        "gitBlobSha": "a49552cd45279be288135b4e21566b411b2ed21f",
+        "sha256": "9118f34d6c60988a6069e60b2353f9fdb591b1b402db2efa61a55760a81a5cd2",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
@@ -6431,10 +6442,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A29.spit.5f.projectile.separated.v01.png.999f80798794",
@@ -6444,7 +6454,8 @@
         "bytes": 20288,
         "gitBlobSha": "999f80798794e3838202aed0be8ab29f82bb5569",
         "width": 84,
-        "height": 60
+        "height": 60,
+        "sha256": "5ca5d4e6de90ca7f80cb8d5048a0bf6fb22197fb06ea16b625e9c05cfc716393"
       },
       "sourceRefs": [
         {
@@ -6473,9 +6484,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A31.drift.64.v01.png.59c4a6a9f4d7",
@@ -6485,7 +6496,8 @@
         "bytes": 16516,
         "gitBlobSha": "59c4a6a9f4d737ad70e72b5c971229ddf0663d45",
         "width": 64,
-        "height": 64
+        "height": 64,
+        "sha256": "9175f3b92f40b41746dbe6b8108b9ad32af907d099756540ee65ef15db8f0673"
       },
       "sourceRefs": [
         {
@@ -6514,9 +6526,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A31.ice.64.v01.png.f8930b97d1a1",
@@ -6526,7 +6538,8 @@
         "bytes": 16516,
         "gitBlobSha": "f8930b97d1a1909b0b9e0dd08e0a184837a1be31",
         "width": 64,
-        "height": 64
+        "height": 64,
+        "sha256": "6f06df46c39caadbecb1a1b53f0fc16b4280b83a2c1252dc12e7485136dde412"
       },
       "sourceRefs": [
         {
@@ -6555,9 +6568,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A31.pine.64.v01.png.83dfd6442891",
@@ -6567,7 +6580,8 @@
         "bytes": 16516,
         "gitBlobSha": "83dfd64428912f58be8fb5395001c59260725ac4",
         "width": 64,
-        "height": 64
+        "height": 64,
+        "sha256": "a76975fbb6702744ab06622eef7778208c933253ca554a82032c5a2d2af8b78f"
       },
       "sourceRefs": [
         {
@@ -6596,9 +6610,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A31.pine2.64.v01.png.b79cf0a33743",
@@ -6608,7 +6622,8 @@
         "bytes": 16516,
         "gitBlobSha": "b79cf0a33743ff2843129ade52b4bff14dd54057",
         "width": 64,
-        "height": 64
+        "height": 64,
+        "sha256": "4d23cc2406a8ce779125333000f31c36591846c750b31b37c75bad0844165c57"
       },
       "sourceRefs": [
         {
@@ -6637,9 +6652,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A31.snow.ground.tile.v01.png.05979b257009",
@@ -6649,7 +6664,8 @@
         "bytes": 4196,
         "gitBlobSha": "05979b2570099be38cdf7d68f6540122adc0c95d",
         "width": 32,
-        "height": 32
+        "height": 32,
+        "sha256": "9803e1a5d4f0883fffba536c193144b591285a2ef48617cae5da1d93029289ab"
       },
       "sourceRefs": [
         {
@@ -6678,9 +6694,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A31.snow.road.tile.v01.png.7900e0382680",
@@ -6690,7 +6706,8 @@
         "bytes": 4196,
         "gitBlobSha": "7900e0382680786711a6058e253ee91a0d86ce52",
         "width": 32,
-        "height": 32
+        "height": 32,
+        "sha256": "6356a53a363538c457c3d6da22c284b39d1be92a35833e8dc9eee793b4137911"
       },
       "sourceRefs": [
         {
@@ -6719,9 +6736,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A31.snowman.64.v01.png.63ce8300c446",
@@ -6731,7 +6748,8 @@
         "bytes": 16516,
         "gitBlobSha": "63ce8300c446ecbe7357bc1ae5b62e2dbbf63f86",
         "width": 64,
-        "height": 64
+        "height": 64,
+        "sha256": "69fb2e59b269a01f226a3255f4e51fe080c622d590a71c3c06a4f32838051f87"
       },
       "sourceRefs": [
         {
@@ -6760,9 +6778,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A32.bin.64.v01.png.f3651586efcb",
@@ -6772,7 +6790,8 @@
         "bytes": 16516,
         "gitBlobSha": "f3651586efcb2ad3cc6af87e13311376378e729c",
         "width": 64,
-        "height": 64
+        "height": 64,
+        "sha256": "bfd402dd070001763d6dbdbb4ebf7ef5b656c69aa4f26f24fd52856bcda80793"
       },
       "sourceRefs": [
         {
@@ -6801,9 +6820,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A32.car.64.v01.png.01afc62e1258",
@@ -6813,7 +6832,8 @@
         "bytes": 16516,
         "gitBlobSha": "01afc62e12580d795de956112c23c504ebd824ce",
         "width": 64,
-        "height": 64
+        "height": 64,
+        "sha256": "e99a7a2a466e00a293e839755295036e2741dbe1bbb9b4b87017b2798af4fb2c"
       },
       "sourceRefs": [
         {
@@ -6842,9 +6862,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A32.city.far.layer.v01.png.4e2b7a02fdeb",
@@ -6854,7 +6874,8 @@
         "bytes": 49284,
         "gitBlobSha": "4e2b7a02fdeba474db7bbb9f68f70ebc4a79e4d0",
         "width": 192,
-        "height": 64
+        "height": 64,
+        "sha256": "83a2d76cfb58792c9060f3bb17a515e04e1eb6692664ccdf7a82a5415f026055"
       },
       "sourceRefs": [
         {
@@ -6883,9 +6904,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A32.city.ground.tile.v01.png.5d648bd1213c",
@@ -6895,7 +6916,8 @@
         "bytes": 4196,
         "gitBlobSha": "5d648bd1213cf8834b7804b5ad9bb3aa1d7a9298",
         "width": 32,
-        "height": 32
+        "height": 32,
+        "sha256": "d36ef7235cfe56e0f8564881822211b5d5854153e8baaa751f503c259b00a526"
       },
       "sourceRefs": [
         {
@@ -6924,9 +6946,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A32.city.mid.layer.v01.png.225e86309629",
@@ -6936,7 +6958,8 @@
         "bytes": 49284,
         "gitBlobSha": "225e8630962907dcdb2f46a3cba3d6f883b890f4",
         "width": 192,
-        "height": 64
+        "height": 64,
+        "sha256": "19684272fb9d2b1e54b1796b45d69018baf687225d79b1765ce35c9ecff917f2"
       },
       "sourceRefs": [
         {
@@ -6965,9 +6988,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A32.city.road.tile.v01.png.9d2e06e83a7b",
@@ -40287,8 +40310,8 @@
   ],
   "summary": {
     "files": 446,
-    "recordedSha256": 341,
-    "recordedDimensions": 269,
+    "recordedSha256": 359,
+    "recordedDimensions": 274,
     "characterImages": 93,
     "sourceChangedBondScenes": 55,
     "batchManifests": 71,
@@ -40305,7 +40328,7 @@
     "metadataMismatches": 0,
     "approvedAssets": 0,
     "approvedBindings": 0,
-    "byteVerified": 64
+    "byteVerified": 82
   },
   "byteVerification": [
     {
@@ -40627,6 +40650,96 @@
       "path": "squad/art-concepts/remaster/batches/A18/sand-pass-sand-tile-v01.png",
       "w": 16,
       "h": 16
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A19/barrel-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A19/bush-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A19/cactus-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A19/rock-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A19/sign-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+      "w": 84,
+      "h": 60
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A31/drift-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A31/ice-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A31/pine-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A31/pine2-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A31/snow-ground-tile-v01.png",
+      "w": 32,
+      "h": 32
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A31/snow-road-tile-v01.png",
+      "w": 32,
+      "h": 32
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A31/snowman-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A32/bin-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A32/car-64-v01.png",
+      "w": 64,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A32/city-far-layer-v01.png",
+      "w": 192,
+      "h": 64
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A32/city-ground-tile-v01.png",
+      "w": 32,
+      "h": 32
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A32/city-mid-layer-v01.png",
+      "w": 192,
+      "h": 64
     }
   ]
 }
