@@ -322,7 +322,15 @@ export function mountScenePlayer(parent: HTMLElement, deps: ScenePlayerDeps): Sc
     if (!typingDone) { finishTyping(); return; }                // first tap completes the line
     if (m.tapAdvances) deps.driver.sceneAdvance(m.occurrenceId, m.beat);
   };
-  const onKey = (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(e); } };
+  const onKey = (e: KeyboardEvent) => {
+    if (model === null || e.defaultPrevented || (e.key !== "Enter" && e.key !== " ")) return;
+    // Native controls own their keyboard activation (choice, skip, confirm, retry).
+    // Do not cancel their default click or treat it as a dialogue advance.
+    const target = e.target as Element | null;
+    if (target?.closest?.("button, a, input, select, textarea, [role=button], [contenteditable=true]")) return;
+    e.preventDefault();
+    onTap(e);
+  };
   root.addEventListener("click", onTap);
   doc.addEventListener("keydown", onKey);
   const measure = (): boolean => {
