@@ -4,9 +4,11 @@ const VERSION = 'squad-v2.101.3';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/main.js', './assets/core.js', './assets/render.js', './assets/view.js',
+  './assets/domain/wallet.js', './assets/catalog/wallet-data.js',
   './assets/catalog/compile.js', './assets/catalog/sample-schema.js', './assets/catalog/sample-data.js',
   './assets/persistence/envelope.js', './assets/persistence/repository.js', './assets/persistence/idb.js',
   './assets/kernel/hash.js', './assets/kernel/rng.js', './assets/kernel/math.js', './assets/kernel/contracts.js',
+  './assets/battle/geometry.js', './assets/battle/terrain.js', './assets/battle/motion.js', './assets/battle/state.js', './assets/battle/slots.js', './assets/battle/step.js',
   './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/font.js', './assets/pix/ground.js',
   './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/boss-direct.js', './assets/pix/pets.js', './assets/pix/obstacles.js', './assets/pix/town.js',
   './assets/audio.js', './assets/music.js', './assets/store.js', './assets/brstate.js', './assets/br.js', './assets/save.js', './assets/roster.js', './assets/caltable.js', './assets/cyctable.js', './assets/insight.js', './assets/patch.js', './assets/playlog.js', './assets/town.js', './assets/townview.js', './assets/decoview.js', './assets/townworld.js', './assets/townart.js', './assets/pix/townprops.js', './assets/mates.js', './assets/matesview.js', './assets/story.js', './assets/chronicle.js', './assets/storyview.js', './assets/guard.js', './assets/raidview.js', './assets/raidtable.js', './assets/defense.js', './assets/facilities.js', './assets/fortview.js', './assets/village.js', './assets/bond.js', './assets/deco.js', './assets/send.js', './assets/town/atlas.webp',
