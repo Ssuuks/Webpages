@@ -101,3 +101,8 @@ node squad/work/base-remaster/audit-art-metadata.mjs --character penguin
 V0 핵심은 DIP-01/02/04, 이어서 DIP-03/09, DIP-10으로 검증. DIP-07/08의 V1 확장과 DIP-06 V2, DIP-05 V3를 승인 슬라이스에 맞춰 실행한다. 모든 10개를 동시에 상세 설계하거나 무조건 최고 모델에 전달할 필요 없음.
 
 측정: 실제 세션에서 (a) 원본 탐색 tool calls/읽은 파일, (b) 입력/출력 토큰(환경이 제공할 때), (c) 구현 재작업/실패, (d) 독립 검증 결과를 기록. 값이 없으면 미측정으로 남긴다.
+
+## 기존 아트 이관 조회
+[기존 아트 이관 계약](ART-LEGACY-MIGRATION.md). DIP-09는 `delivery-demands`, `delivery-assets`, `delivery-bindings`의 해당 승인 행을 먼저 확인한다. `legacy-art-files`, `legacy-art-links`, `legacy-art-batches`, `legacy-art-bosses`는 일회성 재사용 후보/결손 증거만 조회하며 runtime 입력 금지. 원본 이미지·대량 픽셀 직접 열람 금지.
+
+추가 조회: `legacy-art-bond-review --match sceneId=br_nabi_bond_04`, `legacy-art-selected-v13 --match assetId=<assetId>`, `legacy-art-town-slots --match legacySlot=watch`. 후보 연결의 `coverage`를 구분하며 partial component를 완성 CG로 취급하지 않는다. `legacy-art-files`의 `visualEvidence`는 기존 제작 설명/검수 근거이지 신규 실물 승인 아님.
