@@ -3476,7 +3476,7 @@ function handleEvents(ev) {
         break;
       }
       case 'offer': openPick(); break;
-      // 적 변이(대왕 뒤 — 판 끝까지 쌓인다): 다음 구간이 시작될 때 안내창으로(35절 — 예전엔 이 줄이 없어 안내가 한 번도 안 떴다)
+      // 적 변이(대왕 뒤 — 판 끝까지 누적): 다음 구간이 시작될 때 안내창으로 표시한다.
       case 'mutation': if (MUTATIONS[e.id]) {   // 55절: 의무병 '방역'이면 한 단계 낮게(eff — 0이면 안 받는다)
         const ef = e.eff ?? e.lv, nm = `적 변이 ‘${MUTATIONS[e.id].name}${e.lv > 1 ? ' Ⅱ' : ''}’`;
         const line = ef <= 0 ? `${nm} — ${wardText(e.id)}` : `${nm}: ${MUTATIONS[e.id].text(ef)}${ef < e.lv ? ' (방역으로 한 단계 낮게)' : ''}`;
