@@ -1,6 +1,7 @@
 import {PHYS,TRAP3,FOE_BASE,FOE2,WEAPON} from './catalog/combat-tuning.js';
 export {PHYS,TRAP3,FOE_BASE,FOE2,WEAPON};
-import {battleLoadout,isProjectedSupport} from './battle/kit-loadout.js';
+import {battleLoadout,admittedSupport} from './battle/kit-loadout.js';
+const legacySupportId=id=>Object.hasOwn(PETS,id);
 import {createKits} from './battle/kits.js';
 import {createOpponents} from './battle/opponents.js';
 import {applyGateOperation} from './battle/gate.js';
@@ -3003,7 +3004,7 @@ export function newGame(lv, opt = {}) {
   // 탄종(ARSENAL.md 3절): 고른 판에만 s.ammo가 있다(보통탄이면 없다 — 해시 그대로)
   if (opt.ammo && AMMO[opt.ammo]) s.ammo = opt.ammo;
   // 여러 마리(opt.pets — 서로 다른 펫, PET_TEAM_MAX까지): 첫 마리는 s.pet(예전 그대로), 나머지는 s.pets — 한 마리 판에는 s.pets 필드가 없다(해시 그대로)
-  const team = (Array.isArray(opt.pets) ? opt.pets : opt.pet ? [opt.pet] : []).filter((p, i, l) => p && (Object.hasOwn(PETS,p.id)||isProjectedSupport({id:p.id,projectedChance:p.chance,projectedSupport:p.support})) && l.findIndex((o) => o && o.id === p.id) === i).slice(0, PET_TEAM_MAX);
+  const team = (Array.isArray(opt.pets) ? opt.pets : opt.pet ? [opt.pet] : []).filter((p, i, l) => p && admittedSupport({id:p.id,projectedChance:p.chance,projectedSupport:p.support},legacySupportId) && l.findIndex((o) => o && o.id === p.id) === i).slice(0, PET_TEAM_MAX);
   const mkPet = (p) => {
     const o = { id: p.id, lv: Math.max(1, Math.min(PET_MAX_LV, p.lv | 0 || 1)), rs: hash(lv.seed, 'pet', p.id) >>> 0, procs: 0, acc: 0 };
     if (opt.petAvg) o.avg = true;
@@ -3448,12 +3449,12 @@ export function restore(o) {
   if (o.boss) { num0(o.boss, ['bonus', 'stun']); if (o.boss.clash && !(o.boss.clashHp > 0)) o.boss.clashHp = o.boss.hp; }   // 넉백 셈(옛 스냅숏엔 없다)
   if (typeof o.refFire !== 'number') o.refFire = 0;
   if (o.pet) {
-    if (typeof o.pet !== 'object' || !(Object.hasOwn(PETS,o.pet.id)||isProjectedSupport(o.pet))) o.pet = undefined;
+    if (!admittedSupport(o.pet,legacySupportId)) o.pet = undefined;
     else { num0(o.pet, ['rs', 'procs', 'acc']); if (!(o.pet.cdT > 0)) delete o.pet.cdT; o.pet.lv = Math.max(1, Math.min(PET_MAX_LV, o.pet.lv | 0 || 1)); }
   }
   if (o.pet == null) delete o.pet;
   if (o.pets !== undefined) {
-    const more = o.pet && Array.isArray(o.pets) ? o.pets.filter((p, i, l) => p && typeof p === 'object' && (Object.hasOwn(PETS,p.id)||isProjectedSupport(p)) && p.id !== o.pet.id && l.findIndex((x) => x && x.id === p.id) === i).slice(0, PET_TEAM_MAX - 1) : [];
+    const more = o.pet && Array.isArray(o.pets) ? o.pets.filter((p, i, l) => admittedSupport(p,legacySupportId) && p.id !== o.pet.id && l.findIndex((x) => x && x.id === p.id) === i).slice(0, PET_TEAM_MAX - 1) : [];
     for (const p of more) { num0(p, ['rs', 'procs', 'acc']); if (!(p.cdT > 0)) delete p.cdT; p.lv = Math.max(1, Math.min(PET_MAX_LV, p.lv | 0 || 1)); }
     if (more.length) o.pets = more; else delete o.pets;
   }

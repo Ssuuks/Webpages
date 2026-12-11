@@ -203,3 +203,57 @@ test('B02: normal bullet impact provider changes actual foe HP using a bounded c
  assert.equal(called,1);assert.equal(a.foes[0].hp,85);assert.equal(b.foes[0].hp,90);
  assert.throws(()=>retained(5),/expired projectile impact command/);
 });
+
+test('B02: projectile.impact damage is a no-op after the base hit destroyed its target',async()=>{
+ const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const facts=[],applied=[];
+ const shell=core.createLegacyBattleShell({}, {slots:createModifierSlots([{slot:'projectile.impact',ordinal:0,owner:'test',apply:(_,f)=>{facts.push({kind:f.targetKind,alive:f.alive,hp:f.hp});applied.push(f.commands.damage(1));}}])});
+ const lethal=core.newGame(core.prepareLevel(1),{start:48});
+ lethal.foes=[{id:987,kind:'grunt',x:0,z:4,hp:5,max:5,r:.8,spd:0,awake:true,alive:true}];
+ lethal.bullets=[{x:0,z:3.3,d:0,dmg:10,hm:1}];
+ shell(lethal,{dir:0});
+ assert.equal(lethal.ev.filter(e=>e.t==='kill').length,1);assert.equal(lethal.stats.kills,1);
+ for(const [kind,prop] of [['crate',{kind:'crate',hp:1e-9,max:1,reward:{type:'men',v:50}}],['drum',{kind:'drum',hp:1e-9,max:5}]]){
+  const s=core.newGame(core.prepareLevel(20),{start:120}),q=s.squad;
+  s.props=[{id:99001,x0:q.x-1,x1:q.x+1,z:q.z+6,alive:true,hitT:-9,...prop}];s.bullets=[{x:q.x,z:q.z+5.7,d:0,dmg:10,hm:1}];s.foes=[];
+  const control=core.restore(core.snapshot(s));
+  shell(s,{dir:0});core.step(control,{dir:0});
+  assert.deepEqual(s.ev,control.ev,kind);assert.equal(s.squad.n,control.squad.n,kind);
+ }
+ assert.deepEqual(facts,[{kind:'foe',alive:false,hp:0},{kind:'prop',alive:false,hp:0},{kind:'prop',alive:false,hp:0}]);
+ assert.deepEqual(applied,[0,0,0]);
+});
+test('B02: provider damage on an overflow bullet keeps the 39.1 no-ammo-effect rule',async()=>{
+ const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const make=hp=>{const s=core.newEndless({seed:781,start:300,build:2,unl:4,flame:true});Object.assign(s.endless.bld,{gt:'marksman',gl:{marksman:10}});s.endless.fx={acid:10,cure:5};
+  s.foes=[{id:501,kind:'brute',x:s.squad.x,z:s.squad.z+4,hp,max:30,r:.8,spd:0,awake:true,alive:true}];
+  s.bullets=[{x:s.squad.x,z:s.squad.z+3.3,d:0,dmg:10,base:10,hm:1,g:'m',thru:1,th:1}];return s;};
+ let returned;
+ const a=make(30);core.createLegacyBattleShell({}, {slots:createModifierSlots([{slot:'projectile.impact',ordinal:0,owner:'test',apply:(_,f)=>{assert.equal(f.first,false);returned=f.commands.damage(100);}}])})(a,{dir:0});
+ const b=make(5);core.step(b,{dir:0});
+ assert.equal(a.foes[0].alive,false);assert.equal(returned,20);
+ assert.deepEqual(a.ev.map(e=>e.t),b.ev.map(e=>e.t));assert.equal(a.endless.cureN,b.endless.cureN);
+});
+test('B02: boss impact damage reports the bonus budget and the amount actually applied',async()=>{
+ const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const s=core.newGame(core.prepareLevel(10),{start:300});
+ for(let i=0;i<6000&&!(s.boss&&s.boss.hp>0&&s.bullets.length);i++)core.step(s,core.botInput(s));
+ assert.ok(s.boss);
+ const seen=[];
+ const shell=core.createLegacyBattleShell({}, {slots:createModifierSlots([{slot:'projectile.impact',ordinal:0,owner:'test',apply:(_,f)=>{if(f.targetKind!=='boss')return;const hp=s.boss.hp;seen.push([f.budget,f.commands.damage(1000),hp-s.boss.hp,f.commands.damage(5)]);}}])});
+ for(let i=0;i<60&&seen.length<3;i++)shell(s,{dir:0});
+ assert.ok(seen.length>=3);
+ for(const [budget,applied,drop,again] of seen){assert.equal(applied,Math.min(1000,budget));assert.ok(Math.abs(drop-applied)<1e-9);assert.equal(again,budget>1000?Math.min(5,budget-1000):0);}
+});
+test('B05/P01: projected support metadata is validated on admission and restore for every actor ID',()=>{
+ const base=core.newGame(core.prepareLevel(1),{start:60,pets:[{id:'mungchi',lv:10}]});
+ for(const forged of [{projectedSupport:{effect:'rally',params:{}},projectedChance:1},{projectedSupport:{effect:'bogus',params:{}},projectedChance:.5},{projectedChance:7}]){
+  const snap=core.snapshot(base);Object.assign(snap.pet,forged);
+  const restored=core.restore(snap);
+  assert.equal(restored.pet,undefined,JSON.stringify(forged));
+ }
+ const ok=core.snapshot(base);Object.assign(ok.pet,{projectedSupport:{effect:'rally',params:{mul:1.3}},projectedChance:.6});
+ assert.equal(core.restore(ok).pet.id,'mungchi');
+ assert.equal(core.newGame(core.prepareLevel(1),{pets:[{id:'mungchi',lv:10,chance:.5,support:{effect:'rally',params:{}}}]}).pet,undefined);
+ assert.equal(core.newGame(core.prepareLevel(1),{pets:[{id:'mungchi',lv:10}]}).pet.id,'mungchi');
+});
