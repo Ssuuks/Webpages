@@ -1,10 +1,19 @@
 name: squad-tests
+# Legacy product suite. Runs only when files the tests can read change.
+# Narrative/art/design docs (lore/, art-concepts/, work/, *.md except RULES.md)
+# are never read by squad/tests, so doc-only PRs skip this workflow.
+# No push-to-main rerun: the PR head already ran the same suite; X-T4 full
+# evidence uses workflow_dispatch (full=true) on the exact ref.
 on:
-  push:
-    branches: [main]
-    paths: ['squad/**', '.github/workflows/squad-tests.yml']
   pull_request:
-    paths: ['squad/**', '.github/workflows/squad-tests.yml']
+    paths:
+      - 'squad/**'
+      - '!squad/lore/**'
+      - '!squad/art-concepts/**'
+      - '!squad/work/**'
+      - '!squad/**/*.md'
+      - 'squad/RULES.md'
+      - '.github/workflows/squad-tests.yml'
   workflow_dispatch:
     inputs:
       full:
@@ -16,8 +25,8 @@ on:
         type: choice
         options: [standard, unit, engine-matrix, browser]
         default: standard
-# Cancel only superseded automatic runs of the same PR. Keep main and manual
-# runs isolated (including full X-T4 evidence).
+# Cancel only superseded automatic runs of the same PR. Keep manual runs
+# isolated (including full X-T4 evidence).
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
