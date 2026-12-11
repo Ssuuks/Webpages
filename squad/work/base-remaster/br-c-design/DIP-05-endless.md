@@ -73,7 +73,7 @@ synergy: 모든 requires 카드 stacks ≥1 이 되는 순간 effects 1회 적�
 
 ## 6. 정산 (DIP-02 §4.1 확장)
 
-outcome loss/aborted. loss: wallet += Σ rewardPerSegment.amount × segmentsCleared; collection.endlessRuns+1, endlessBest=max; 유물: `collection.relics[id] = {firstDay ?? newDay, count+1}`(aborted도 실제 수집은 기록 — 판정: 수집은 플레이 결과이므로 aborted 포함. 보상 재화는 loss만). day +1(loss만).
+outcome loss/aborted 모두 종료 시점에 정산한다(2026-12-11 사용자 결정). 두 outcome 모두 `collection.endlessRuns+1`, `endlessBest=max(기존 기록, segmentsCleared)`, 실제 수집 유물 `collection.relics[id] = {firstDay ?? newDay, count+1}`을 기록한다. 동일 runId 재정산 시 무변경(DIP-02 §4.1). 보상 재화 `wallet += Σ rewardPerSegment.amount × segmentsCleared` 및 day +1은 loss만; aborted는 보상·day 증가 없음. 일반 출격 및 방어전의 포기 정책은 변경하지 않는다.
 “엔딩 전 후보와 실제 수집 구별”: 도감은 `relic-collected` 또는 relic.reveal로만 표시. 후보 목록 미노출.
 
 ## 7. 레거시 이식
