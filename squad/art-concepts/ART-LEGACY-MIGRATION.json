@@ -10127,7 +10127,8 @@
         "bytes": 135352,
         "gitBlobSha": "0f7769ced409067e68e571a991d1a47dc888bc6a",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "45b8025aeea3a2eb8e0dfb072af79149d06c4935457b99926b22420cd17a4954"
       },
       "sourceRefs": [
         {
@@ -10161,7 +10162,6 @@
         "variant": "normal"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10169,7 +10169,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.city.rage.11f.v02.png.15cf4c83d2fb",
@@ -10179,7 +10180,8 @@
         "bytes": 135346,
         "gitBlobSha": "15cf4c83d2fbeb32f7db7e2fae2565ab4f576b87",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "103464a845632e0b4d5e5695f343c01d37690d67b5169cb00ceae2156c56e368"
       },
       "sourceRefs": [
         {
@@ -10213,7 +10215,6 @@
         "variant": "rage"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10221,7 +10222,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.forest.normal.11f.v02.png.42188dc0982e",
@@ -10231,7 +10233,8 @@
         "bytes": 135340,
         "gitBlobSha": "42188dc0982e39d9ca00929851f8113e114de37f",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "b4b41e095bf723b7ad4d567bffa279cbf77e37a31af9bbb4446ccb7602807778"
       },
       "sourceRefs": [
         {
@@ -10265,7 +10268,6 @@
         "variant": "normal"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10273,7 +10275,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.forest.rage.11f.v02.png.70e00fe9810c",
@@ -10283,7 +10286,8 @@
         "bytes": 135337,
         "gitBlobSha": "70e00fe9810ca9ab5c61665d6293297f15ca4ad8",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "e196e47d8eb12e5fa0215a598348aa066934e08f2d8fa8339b28a1f5b0e42038"
       },
       "sourceRefs": [
         {
@@ -10317,7 +10321,6 @@
         "variant": "rage"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10325,7 +10328,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.lava.normal.11f.v02.png.75f9e7f462ad",
@@ -10335,7 +10339,8 @@
         "bytes": 135295,
         "gitBlobSha": "75f9e7f462adca0063db64d3b48dfaa3b9da6ed0",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "c6499322cf3efe8b3b51fecf03d928f694e60046351e3f248f3b990f3a112682"
       },
       "sourceRefs": [
         {
@@ -10369,7 +10374,6 @@
         "variant": "normal"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10377,7 +10381,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.lava.rage.11f.v02.png.a51a33970af6",
@@ -10387,7 +10392,8 @@
         "bytes": 135298,
         "gitBlobSha": "a51a33970af695331e4db62f0fca8049e3c9cf15",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "92a1f568b838fb2b3f27431d31234263c3aae62a991f8b6261e8d2db420e896e"
       },
       "sourceRefs": [
         {
@@ -10421,7 +10427,6 @@
         "variant": "rage"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10429,7 +10434,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.park.normal.11f.v02.png.9c1ec80a8ac1",
@@ -10439,7 +10445,8 @@
         "bytes": 135331,
         "gitBlobSha": "9c1ec80a8ac13122a43565636ce78e6a0b685f31",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "11d6ca8a30a061b2d03e565b645aaa941f36eeb8d76840f3c45a8efc32a23050"
       },
       "sourceRefs": [
         {
@@ -10473,7 +10480,6 @@
         "variant": "normal"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10481,7 +10487,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.park.rage.11f.v02.png.5abb170c0629",
@@ -10491,7 +10498,8 @@
         "bytes": 135331,
         "gitBlobSha": "5abb170c0629eee2b6932315ffd9c04ffae77285",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "a055eb5c23f65ee70ed755c9ea99f2d9b00b7d3c04e764287f2d4c8e04e66373"
       },
       "sourceRefs": [
         {
@@ -10525,7 +10533,6 @@
         "variant": "rage"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10533,7 +10540,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.snow.normal.11f.v02.png.fd9f5320e52a",
@@ -10543,7 +10551,8 @@
         "bytes": 135319,
         "gitBlobSha": "fd9f5320e52a19a2068921365c174f53f4c18499",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "943dd19bcd7a91da8ab3503e52b530c87acce2b6c992216ac057986f3d3a46ce"
       },
       "sourceRefs": [
         {
@@ -10577,7 +10586,6 @@
         "variant": "normal"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10585,7 +10593,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.snow.rage.11f.v02.png.2989bcd83ab5",
@@ -10595,7 +10604,8 @@
         "bytes": 135316,
         "gitBlobSha": "2989bcd83ab5a733bf9b4c9f94f549feb2becb5c",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "b0fd3b5c8b450c5e9d246c4d59bc9f49df663f3fa20266dc27ae73ee5f6ca0c2"
       },
       "sourceRefs": [
         {
@@ -10629,7 +10639,6 @@
         "variant": "rage"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10637,7 +10646,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.comparison.v02.png.8c75df5dbf4e",
@@ -10645,7 +10655,10 @@
         "path": "squad/art-concepts/remaster/batches/B02/boss-comparison-v02.png",
         "mime": "image/png",
         "bytes": 606953,
-        "gitBlobSha": "8c75df5dbf4ebd6f087b7f30b508f1fa213f7ef9"
+        "gitBlobSha": "8c75df5dbf4ebd6f087b7f30b508f1fa213f7ef9",
+        "sha256": "f2fe87049b7350c832dfa36c489479da5d2b2c183240da64a685fbf20df74b81",
+        "width": 648,
+        "height": 312
       },
       "sourceRefs": [
         {
@@ -10677,10 +10690,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.normal.11f.v02.png.2d8b6b3677e3",
@@ -10690,7 +10702,8 @@
         "bytes": 135379,
         "gitBlobSha": "2d8b6b3677e35b0099d2b2504f380cffa36b8142",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "79e35338d818c8b3e8af5769bd392f5d65a7c9530e5de9d0e3462ebb454b6bbe"
       },
       "sourceRefs": [
         {
@@ -10724,7 +10737,6 @@
         "variant": "normal"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10732,7 +10744,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.rage.11f.v02.png.f341517c1b78",
@@ -10742,7 +10755,8 @@
         "bytes": 135373,
         "gitBlobSha": "f341517c1b7888fc51fd7a36fca118b89d2e6915",
         "width": 432,
-        "height": 312
+        "height": 312,
+        "sha256": "c89faf3b98b1929bd857143ffbebaaf969961210d33b172ec9ab24aaa33ffbd1"
       },
       "sourceRefs": [
         {
@@ -10776,7 +10790,6 @@
         "variant": "rage"
       },
       "missing": [
-        "sha256",
         "anchor",
         "worldSize",
         "durationMs",
@@ -10784,7 +10797,8 @@
         "adoption",
         "visibility",
         "binding"
-      ]
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.v13.allies.captive.medic.captive.medic.1x.test.v01.png.bee1ff5f06f1",
@@ -40225,8 +40239,8 @@
   ],
   "summary": {
     "files": 446,
-    "recordedSha256": 293,
-    "recordedDimensions": 255,
+    "recordedSha256": 306,
+    "recordedDimensions": 256,
     "characterImages": 93,
     "sourceChangedBondScenes": 55,
     "batchManifests": 71,
@@ -40243,7 +40257,7 @@
     "metadataMismatches": 0,
     "approvedAssets": 0,
     "approvedBindings": 0,
-    "byteVerified": 16
+    "byteVerified": 29
   },
   "byteVerification": [
     {
@@ -40325,6 +40339,71 @@
       "path": "squad/assets/town/town-cast.webp",
       "w": 216,
       "h": 288
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_city-normal-11f-v02.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_city-rage-11f-v02.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_forest-normal-11f-v02.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_forest-rage-11f-v02.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_lava-normal-11f-v02.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_lava-rage-11f-v02.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_park-normal-11f-v02.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_park-rage-11f-v02.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_snow-normal-11f-v02.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss_snow-rage-11f-v02.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss-comparison-v02.png",
+      "w": 648,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss-normal-11f-v02.png",
+      "w": 432,
+      "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/boss-rage-11f-v02.png",
+      "w": 432,
+      "h": 312
     }
   ]
 }
