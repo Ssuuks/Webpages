@@ -19,6 +19,8 @@
 | DIP-09 | Canvas/DOM·아트·음향·입력 | V0~V3 |
 | DIP-10 | 수직 통합·독립 테스트·출시 인수 | V0~V3 |
 
+2026-12-11 DIP-01~10 상세설계 결과: [br-c-design](br-c-design/README.md). 이후 코드 모델은 이 입력 패키지 대신 [작업 카드](br-c-design/work-packages.md)와 해당 DIP 절을 먼저 읽고, 레거시 근거가 더 필요할 때만 이 패키지의 locator를 쓴다.
+
 ## 2. 모델 호출 전 입력 생성
 
 Repo 루트에서 Node 22+ (외부 dependency 없음), git의 pinned commit이 있는 checkout:

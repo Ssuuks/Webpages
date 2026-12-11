@@ -1,50 +1,122 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseCondition, eligible } from "../src/contracts/condition.ts";
-import { parseCatalog } from "../src/contracts/catalog.ts";
+import { parseCatalog, scalarAt } from "../src/contracts/catalog.ts";
+import { makeCatalog, src, T, fact, say } from "./fixtures/catalog-fixture.mjs";
 
-// Synthetic only. Never generated into a release bundle.
-const src = {path:"fixtures/example.md", anchor:"fixture", approvalRef:"fixture-only", status:"approved"};
-const fact = id => ({kind:"fact", fact:{kind:"stage-cleared", id}});
-const makeCatalog = () => ({
-  catalogId:"fixture-catalog", rulesId:"fixture-rules", sourceDigest:"fixture-digest",
-  milestoneIds:["won"],
-  actors:[{id:"hero", name:"Synthetic hero", portraitId:"portrait", kitId:"kit", source:src}],
-  assets:[{id:"portrait", kind:"portrait", path:"images/face.webp", source:src}],
-  stages:[{id:"stage", cycle:1, world:"fixture", localIndex:1, encounterId:"encounter",
-    unlock:{kind:"always"}, allowedGates:["add"], winMilestones:["won"], winActorGrants:["hero"], source:src}],
-  scenes:[{id:"scene", source:src, system:"scenario", trigger:{kind:"after-win",stageId:"stage"},
-    condition:fact("stage"), required:true, repeat:"once", latePolicy:"defer", priority:0,
-    steps:[{kind:"say",actorId:"hero",text:"Synthetic line"}]}]
-});
-test("EV02/Q05: unknown cannot be inverted by NOT or hidden by OR", () => {
-  const not = parseCondition({kind:"not",child:fact("stage")});
-  assert.equal(eligible(not, () => undefined), false);
-  assert.equal(eligible(not, () => false), true);
-  const any = parseCondition({kind:"any",children:[{kind:"always"}, fact("stage")]});
-  assert.equal(eligible(any, () => undefined), false);
-  assert.equal(eligible(any, () => false), true);
-  assert.throws(() => parseCondition({kind:"all",children:[]}));
-  assert.throws(() => parseCondition({kind:"fact",fact:{kind:"typo",id:"a"}}));
-});
-test("DT01: catalog is parsed and deeply immutable", () => {
+const rejects = (mutate, pattern) => {
+  const c = makeCatalog(); mutate(c);
+  assert.throws(() => parseCatalog(c), pattern);
+};
+
+test("DT01: catalog is parsed, defaulted and deeply immutable", () => {
   const input = makeCatalog(), c = parseCatalog(input);
-  assert.equal(c.stages[0].winActorGrants[0], "hero");
-  assert.ok(Object.isFrozen(c.stages[0].winActorGrants));
-  assert.throws(() => { c.scenes[0].steps[0].text = "changed"; });
-  input.scenes[0].steps[0].text = "other";
-  assert.equal(c.scenes[0].steps[0].text, "Synthetic line");
+  assert.equal(c.stages[0].firstWinGrants[0].actorId, "hero");
+  assert.deepEqual(c.alarms, []);           // unused sections default to empty, not undefined
+  assert.equal(c.endless, null);
+  assert.ok(Object.isFrozen(c.stages[0].firstWinGrants));
+  assert.throws(() => { c.scenes[0].variants[0].steps[1].text = "changed"; });
+  input.scenes[0].variants[0].steps[1].text = "other";
+  assert.equal(c.scenes[0].variants[0].steps[1].text, "Synthetic line");
 });
-test("EV01/DT01: duplicates, unapproved source and unknown fields rejected", () => {
-  let c = makeCatalog(); c.scenes.push(c.scenes[0]); assert.throws(() => parseCatalog(c), /duplicate/);
-  c = makeCatalog(); c.scenes[0].source = {...src,status:"draft"}; assert.throws(() => parseCatalog(c));
-  c = makeCatalog(); c.scenes[0].source = {...src,status:"reference_only"}; assert.throws(() => parseCatalog(c));
-  c = makeCatalog(); c.scenes[0].steps[0].reward = 100; assert.throws(() => parseCatalog(c));
+
+test("EV01/DT01/SV03: duplicates, unapproved sources and unknown fields rejected", () => {
+  rejects(c => c.scenes.push(structuredClone(c.scenes[0])), /duplicate scene: sc_join/);
+  rejects(c => c.speakers.push({...c.speakers[0], id:"hero"}), /duplicate speaker: hero/); // actor & speaker share a namespace
+  for (const status of ["draft", "reference_only", "hold", "retired"])
+    rejects(c => { c.scenes[0].source = {...src, status}; });
+  rejects(c => { c.scenes[0].source = {...src, status:"provisional"}; }, /provisional source in release catalog/);
+  const dev = makeCatalog(); dev.profile = "dev"; dev.stages[0].source = {...src, status:"provisional"};
+  assert.equal(parseCatalog(dev).profile, "dev");
+  rejects(c => { c.scenes[0].variants[0].steps[1].reward = 100; });
+  rejects(c => { c.stages[0].stars = 3; });
+  rejects(c => { c.schemaVersion = 2; });
 });
-test("VN01/AS01/DT01: references and traversal rejected", () => {
-  let c = makeCatalog(); c.actors[0].portraitId = "missing"; assert.throws(() => parseCatalog(c));
-  c = makeCatalog(); c.scenes[0].condition = fact("missing"); assert.throws(() => parseCatalog(c));
-  c = makeCatalog(); c.stages[0].winActorGrants = ["missing"]; assert.throws(() => parseCatalog(c));
-  c = makeCatalog(); c.assets[0].path = "../other.webp"; assert.throws(() => parseCatalog(c));
-  c = makeCatalog(); c.scenes[0].steps = [{kind:"cg",assetId:"portrait"}]; assert.throws(() => parseCatalog(c));
+
+test("VN01/AS01/DT01: dangling or wrong-kind references and path traversal rejected", () => {
+  rejects(c => { c.actors[0].portraitId = "missing"; }, /asset:portrait reference: missing/);
+  rejects(c => { c.scenes[0].startGuard = fact("stage-cleared", "missing"); }, /stage reference: missing/);
+  rejects(c => { c.stages[0].firstWinGrants = [{kind:"actor", actorId:"missing"}]; }, /actor reference: missing/);
+  rejects(c => { c.assets[0].path = "../other.webp"; });
+  rejects(c => { c.assets[0].path = "/abs.webp"; });
+  rejects(c => { c.scenes[0].variants[0].steps = [{kind:"cg", assetId:"p_hero", fallbackId:null}]; }, /asset:cg reference: p_hero/);
+  rejects(c => { c.scenes[0].variants[0].steps = [say("nobody", "x")]; }, /speaker reference: nobody/);
+});
+
+test("EV02: trigger-context facts only inside scene trigger conditions", () => {
+  rejects(c => { c.stages[1].unlock = {kind:"fact", fact:{kind:"context-outcome", value:"win"}}; }, /context fact/);
+  rejects(c => { c.scenes[0].startGuard = {kind:"fact", fact:{kind:"context-stage", id:"s_one"}}; }, /context fact/);
+  const ok = makeCatalog();
+  ok.scenes[0].variants.unshift({id:"alt", when:{kind:"fact", fact:{kind:"context-participant", id:"hero"}}, steps:[say("hero","alt")]});
+  assert.equal(parseCatalog(ok).scenes[0].variants.length, 2);
+});
+
+test("ST01/GR04: actor grants need a kit, NPC grants need an NPC definition", () => {
+  rejects(c => { c.actors[0].kitId = null; }, /grant reference: hero/);
+  rejects(c => { c.stages[0].firstWinGrants = [{kind:"npc-stage", actorId:"hero", stage:"settled"}]; }, /npc grant without npc def/);
+});
+
+test("EV01/EV05/ST03: scene policy invariants", () => {
+  rejects(c => { c.scenes[0].variants[0].when = fact("stage-cleared","s_one"); }, /default variant must be last/);
+  rejects(c => { c.scenes[0].repeat = "repeat"; }, /required scene must be once/);
+  rejects(c => { c.scenes[0].skipPolicy = "dismiss"; }, /required scene must be once/);
+  rejects(c => { c.scenes[0].latePolicy = "recall"; }, /recall policy without recall variant/);
+  rejects(c => { c.scenes[0].recallVariantId = "missing"; }, /recall variant reference/);
+  rejects(c => { c.scenes[0].trigger = {kind:"camp", actorId:"hero", index:0}; }, /camp trigger outside camp system/);
+  rejects(c => { c.scenes[0].trigger = {kind:"town-pool"}; }, /town-pool scene cannot be required/);
+  rejects(c => { c.scenes[0].required = false; c.scenes[0].repeat = "repeat"; c.scenes[0].trigger = {kind:"milestone", milestoneId:"m_one"}; }, /repeat scene needs a per-event trigger/);
+  rejects(c => { c.scenes[0].variants[0].steps.push({kind:"choice", options:[
+    {id:"a", text:"A", big:false, effects:[]}, {id:"a", text:"B", big:true, effects:[]}]}); }, /duplicate choice option/);
+  rejects(c => { c.scenes[0].variants[0].steps.push({kind:"choice", options:[{id:"a", text:"A", big:false, effects:[]}]}); });
+});
+
+test("AS01: asset fallback chains stay within kind and are acyclic; frame grid bounded", () => {
+  rejects(c => { c.assets[1].fallbackId = "p_hero"; }, /asset fallback reference: bg_one/);
+  rejects(c => { c.assets.push({...c.assets[2], id:"cg_two", fallbackId:"cg_one"}); c.assets[2].fallbackId = "cg_two"; }, /asset fallback cycle/);
+  rejects(c => { c.assets[0].frames = {cols:2, rows:1, count:3, fps:null, animations:[]}; }, /frame count exceeds grid/);
+  rejects(c => { c.assets[0].adoption = {status:"pending", ref:"x"}; });
+});
+
+test("GR03/GR04: shops cannot grant ownership; shards only in rank costs; development never costs notes", () => {
+  rejects(c => { c.services = [{id:"svc", kind:"shop", providerActorId:null, buildingId:null, available:T, requiresPresence:false, actions:[], source:src}];
+    c.shops = [{id:"sh", serviceId:"svc", source:src, offers:[{id:"o", grant:{kind:"actor", actorId:"hero"}, price:[], unlock:T, limit:{kind:"none"}}]}]; }, /shop grants ownership/);
+  rejects(c => { c.growth.heroLevel.cost.steps = [[{kind:"shards", amount:5}]]; }, /shards price outside hero rank cost/);
+  const ok = makeCatalog(); ok.growth.heroRank.cost.steps = [[{kind:"shards", amount:5}]];
+  assert.equal(parseCatalog(ok).growth.heroRank.cost.steps[0][0].kind, "shards");
+  rejects(c => { c.items = [{id:"note_a", name:"Note", kind:"note", reveal:T, iconId:null, source:src}];
+    c.ammo = [{id:"am", name:"Ammo", effect:{kind:"none"}, acquire:{kind:"development", developmentId:"dv"}, reveal:T, iconId:null, source:src}];
+    c.developments = [{id:"dv", ammoId:"am", providerActorId:"hero", unlock:T, reveal:T, cost:[{kind:"item", id:"note_a", amount:1}], source:src}]; }, /development costs a note/);
+  rejects(c => { c.ammo = [{id:"am", name:"Ammo", effect:{kind:"none"}, acquire:{kind:"development", developmentId:"dv"}, reveal:T, iconId:null, source:src}];
+    c.developments = [{id:"dv", ammoId:"am", providerActorId:"hero", unlock:fact("actor-owned","hero"), reveal:T, cost:[], source:src}]; }, /development gated by ownership or bond/);
+});
+
+test("ST02/BT01: stage positions unique, world cycle consistent, features acyclic", () => {
+  rejects(c => { c.stages[1].localIndex = 1; }, /duplicate stage position/);
+  rejects(c => { c.stages[1].cycle = 2; }, /stage cycle\/world mismatch/);
+  rejects(c => { c.features.push({id:"guard", unlock:fact("feature","town"), source:src});
+    c.features[0].unlock = fact("feature","guard"); }, /feature cycle/);
+  rejects(c => { c.features.push({id:"not-a-feature", unlock:T, source:src}); });
+  rejects(c => { c.stageSets[0].stageIds = ["s_one","s_one"]; }, /duplicate stage in set/);
+});
+
+test("HL01: level scalars resolve deterministically and clamp", () => {
+  assert.equal(scalarAt(2, 3, 5), 2);
+  assert.equal(scalarAt({lerp:[1, 2]}, 1, 5), 1);
+  assert.equal(scalarAt({lerp:[1, 2]}, 5, 5), 2);
+  assert.equal(scalarAt({lerp:[1, 2]}, 99, 5), 2);
+  assert.equal(scalarAt({lerp:[1, 2]}, 3, 5), 1.5);
+  assert.equal(scalarAt({lerp:[1, 2]}, 1, 1), 1);
+  assert.equal(scalarAt({table:[1, 4, 9]}, 2, 9), 4);
+  assert.equal(scalarAt({table:[1, 4, 9]}, 7, 9), 9);
+});
+
+test("DF04: auto-defense odds curve (legacy defense.js raidOdds shape)", async () => {
+  const { oddsAt } = await import("../src/contracts/catalog.ts");
+  const curve = [{r:0.6, p:0.2}, {r:0.8, p:0.45}, {r:1.0, p:0.7}, {r:1.2, p:0.9}, {r:1.3, p:0.98}];
+  assert.equal(oddsAt(curve, 0), 0);
+  assert.equal(oddsAt(curve, -1), 0);
+  assert.ok(Math.abs(oddsAt(curve, 0.3) - 0.1) < 1e-12);
+  assert.equal(oddsAt(curve, 0.6), 0.2);
+  assert.ok(Math.abs(oddsAt(curve, 0.9) - 0.575) < 1e-12);
+  assert.equal(oddsAt(curve, 5), 0.98);
+  assert.equal(oddsAt([], 1), 0);
 });

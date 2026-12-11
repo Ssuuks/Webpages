@@ -1,0 +1,54 @@
+# BR-C 전체 제품 상세설계 (V0~V3) — 색인
+
+상태(2026-12-11): **기술 상세설계 완료 — 구현 착수 승인 대기.** 42개 요구사항 전부를 DIP-01~10에 배정했고, 공통 계약(타입·schema·검증·순수 함수)을 `squad-next/src/contracts/`에 실행 가능한 형태로 고정했다. 실제 제품 기능은 구현하지 않았다(설계 완료 ≠ 구현 완료). 서사·아트 미완료 항목은 catalog 데이터 공급으로 들어오며 엔진 구조 변경을 요구하지 않는다.
+
+기준: main `5600186`(PR #227/#231/#233/#234/#235/#236/#238 머지 포함), 레거시 pin `750602fb`. D01~D08 재논의 없음.
+
+## 읽는 순서
+
+| 순서 | 문서 | 언제 |
+|---|---|---|
+| 1 | [00-architecture](00-architecture.md) | 모든 작업 — 디렉터리, 상태 소유, 의존 방향, 생명주기, 흐름, 오류 |
+| 2 | [01-data-contract](01-data-contract.md) | 상태/데이터를 읽거나 바꾸는 모든 작업 |
+| 3 | 해당 DIP | 작업 카드가 지정한 절만 |
+| 4 | [work-packages](work-packages.md) | 작업 카드·의존 그래프·프롬프트 |
+| 5 | [traceability](traceability.md) | 요구 ID → 작업 → 테스트, 레거시 A01~A21 처리 |
+| 6 | [decisions](decisions.md) | 설계 결정(DD), 사용자 결정(UD), 계약 변경 절차 |
+
+## DIP
+
+| DIP | 문서 | 단계 |
+|---|---|---|
+| DIP-01 | [콘텐츠 컴파일러·런타임 데이터](DIP-01-content-compiler.md) | V0 |
+| DIP-02 | [상태·저장·원자적 정산·reconcile](DIP-02-state-save-settlement.md) | V0 |
+| DIP-03 | [사건·장면·인연·모닥불](DIP-03-events-scenes-bond.md) | V0 최소 → V1 |
+| DIP-04 | [일반 전투·보스·키트](DIP-04-runner-boss-kits.md) | V0 → V3 |
+| DIP-05 | [무한모드](DIP-05-endless.md) | V3 |
+| DIP-06 | [방어전·수비대·시설·자동/위임](DIP-06-defense.md) | V2 |
+| DIP-07 | [마을·NPC·서비스](DIP-07-village-npc-services.md) | V1 → V3 |
+| DIP-08 | [성장·경제·연구/개발·호출/파견·도감](DIP-08-growth-economy.md) | V0 → V3 |
+| DIP-09 | [UI·렌더·아트·음향·입력](DIP-09-ui-render-art-audio-input.md) | V0 → V3 |
+| DIP-10 | [통합·검증·출시](DIP-10-integration-verification-release.md) | V0 → V3 |
+
+## 코드 계약 (`squad-next/src/contracts/`)
+
+| 파일 | 내용 | 테스트 |
+|---|---|---|
+| schema.ts | Id/숫자/경로 schema, 참조 수집, deepFreeze | catalog.test |
+| determinism.ts | hash32, deriveSeed, unitRoll, pickWeighted, canonicalJson, stateHash | determinism.test(골든 값) |
+| condition.ts | 조건 AST(삼값), Fact/Metric 어휘 | condition.test |
+| catalog.ts | 전체 제품 catalog schema + `parseCatalog` 의미 검증 + `scalarAt`/`oddsAt` | catalog.test |
+| state.ts | GameState/SaveEnvelope/Active/Notice/receipt, `emptyGameState`, `guardOf` | state.test |
+| commands.ts | UiCommand schema, InternalOp, 거절 사유, handler 계약, ADMISSION | commands.test |
+| battle.ts | 모드별 Config/Input/Result/Projection/Cue/Checkpoint/Session | (구현 시 결정론 하네스) |
+| scene.ts | beatsOf/frameAt | scene.test |
+| query.ts | HubView 등 read model, GameApplication, BootState | (구현 시) |
+| save.ts / ports.ts | 저장소 의미 계약 / 플랫폼 포트 | save-contract.suite |
+| (아키텍처) | 층 방향·순수 층 금지 API | boundaries.test |
+
+`cd squad-next && npm run verify` — 현재 33 pass, 0 fail, 78 todo(todo = 인수 HOLD 목록, PASS 아님).
+
+## 기술 확정 vs 데이터 공급
+
+- **기술 확정(이 설계)**: 모듈·데이터 소유, 상태 구조·전이, schema, 인터페이스, 전투·사건 알고리즘, 조건/트리거 표현, 저장·정산, 에셋 연결·대체, 해금·성장·보상 구조, 오류·복구, 테스트.
+- **데이터 공급(소유 원본 승인 후, 코드 변경 없음)**: 시나리오 문장·대사, 트리거 값, 스테이지 구성, 보스 패턴 값, 스킬 수치, 가격·보상, 채택 이미지/음향 — [01 §8](01-data-contract.md).

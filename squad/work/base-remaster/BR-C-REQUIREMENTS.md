@@ -84,7 +84,7 @@ Dependencies는 요구사항 간 관계로서 작업 선행 DAG가 아니다. �
 
 ## 독립 기술검토 인수
 
-D01~D08은 [엔진 계약](BR-C-ENGINE-CONTRACT.md) §1, 최초 개발 순서·검증은 [실행 계획](BR-C-DELIVERY-PLAN.md) §1.2가 소유한다. 출시 P0/P1 우선순위는 모든 기능의 V0 선행을 의미하지 않는다. 42개 ID 및 승인 범위 유지. 실제 기술 검증은 구현 후 수행한다.
+D01~D08은 [엔진 계약](BR-C-ENGINE-CONTRACT.md) §1, 최초 개발 순서·검증은 [실행 계획](BR-C-DELIVERY-PLAN.md) §1.2가 소유한다. 출시 P0/P1 우선순위는 모든 기능의 V0 선행을 의미하지 않는다. 42개 ID 및 승인 범위 유지. 실제 기술 검증은 구현 후 수행한다. 42개 ID별 DIP·작업·검증·상태 추적은 [상세설계 traceability](br-c-design/traceability.md)와 `squad-next/requirements-map.json`이 담는다(요구 정의는 이 문서가 계속 소유).
 
 ## Phase 1 종료 및 한계
 
