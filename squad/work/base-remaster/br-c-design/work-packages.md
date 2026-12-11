@@ -169,9 +169,9 @@ V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;
 ### V0-07 전투 화면 (C04 · UX · 코드)
 - 목적: Canvas 렌더러(투영 보간), HUD, 입력 어댑터, 일시정지/포기, 전투 cue → 사운드.
 - 읽기: DIP-09 §1~2, §5~6, `battle.ts`(Projection/Cue), `ports.ts`(InputPort/AudioPort/FrameClockPort); 레거시 render.js/atlas.js/audio.js는 준비 모델이 지정한 줄만.
-- 생성: `render/battle/*`, `render/atlas/*`(V0에 필요한 것만), `ui/battle-hud/*`, `platform/input.ts`, `platform/audio.ts`, `app/loop.ts`(00 §5.4 — 엔진과 공동, 루프 규칙 변경 금지).
+- 생성: `render/battle/*`(고정 슬롯 표 `render/battle/slots.ts` 포함 — DIP-09 §4, DD34), `render/atlas/*`(V0에 필요한 것만), `ui/battle-hud/*`, `platform/input.ts`, `platform/audio.ts`, `app/loop.ts`(00 §5.4 — 엔진과 공동, 루프 규칙 변경 금지).
 - 에셋: V0 전투/HUD 슬롯은 #248 기준 게이트·탄·vfx·HUD가 승인 대체 neutral, 분대·졸개·뭉치·보스 스프라이트는 HOLD → 렌더는 `AssetPort.resolve`(`platform/assets.ts`, DIP-09 §4 표)의 builtin `neutral`(벡터 도형·숫자 라벨)로 완결하고, 슬롯이 공급되면 코드 변경 없이 image로 바뀐다. 크기·충돌은 투영 값만.
-- 합격: 390×844 Playwright에서 이동/사격/게이트 표시, V09/V10 Node 검사, 렌더가 snapshot hash 불변.
+- 합격: 390×844 Playwright에서 이동/사격/게이트 표시, V09/V10 Node 검사, 렌더가 snapshot hash 불변, AS01-c(고정 슬롯 표가 모든 칸·위험물 kind를 덮음).
 - 재량: 시각 표현 전부. 반환: 투영에 없는 정보가 필요할 때(계약 변경 요청).
 
 ### V0-08 장면 실행 최소 + 장면 플레이어 (C03 · 엔진(콘텐츠) + C04 · UX · 코드)
@@ -494,6 +494,9 @@ V1~V3도 같은 규칙: `domain/*`·`battle/common/*`·`battle/<mode>/segment|of
 | V1 | P01 배경·초상(모루·보리)·마을 건물/NPC·서비스 아이콘·fire-gate/crate/cage/medic 스프라이트 | 〃 | A101~A112, V1 release |
 | V2 | P02·P03 배경, shield·ice·bomber·cart·door·fork·drum·saw·방어 시설8·병과5 스프라이트, 경보·방어 HUD | 〃 | A201~A212 |
 | V3 | C1-P04~P06·C2 월드 배경, spitter·poison·splitter·burner·leaper·cannon·thief·healer·digger, pool·rock·fire·shutter·lucky·pad·mine·wind·lanes·fog, CG·도감 공개분(visibilityRef), 무한 카드·유물 아이콘 | 〃 | A301~A310 |
+
+- **#250 이후 확인(main ea19e31).** 후반 적·장애물·위험물 demand가 등록됐다: V1 runner·brute·wall·shot-gate·crate·cage, V2 shield·ice·armored-door, V3 suicide(bomber)·cart·spit·contaminated(poison)·split·fire(burner)·drum·drum-roll·saw·boulder·poison-pool·fire·shutter. 전부 계약 종류에 대응한다(DIP-09 §4 고정 슬롯 표, 계약 변경 없음).
+- **[아트 총괄] 요청 2건.** (1) 단계 정합: 제품 V2는 P02 첫 방어와 **P03 자동 연계**까지다(BR-C-DELIVERY-PLAN §1.1 마일스톤 표, 위 V2-04·V2-08). manifest는 P03 전투 슬롯(suicide·cart·drum·drum-roll·saw)과 P03 CG를 V3로 두었다. V2 release에서 P03을 그림으로 보이려면 이 슬롯들의 scope를 V2로 옮겨야 한다. 옮기지 않으면 V2는 neutral 도형으로 출시 가능하다(필수 판정 대상 아님). (2) demand 미등록 종류: gate div(V2), fork(V2), lucky·lanes·pad·mine·wind·fog(V3) — 등록 전에는 neutral.
 
 수치(밸런스)는 서사·아트 공급이 아니다: provisional 값은 개발 빌드에서 쓰고(UD-01), 승인은 사용자·밸런스 검토(HL01)가 단계별 release 전에 한다.
 

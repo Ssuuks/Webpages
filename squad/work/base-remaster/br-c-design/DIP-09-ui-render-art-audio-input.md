@@ -74,7 +74,23 @@ SceneView.frame(PresentationFrame) 표시 규칙:
 | absent(dev만) | neutral과 같고 모서리에 “ASSET MISSING <slotId>” | neutral과 같음 + 같은 표시 | neutral |
 
 - 필수/선택: demand.required ∧ scope ≤ 빌드 scope인 슬롯이 registry에 없으면 release 컴파일이 실패한다(DIP-01 §4f, DIP-10 §4). 화면 코드는 required를 판단하지 않는다.
-- 납품 현황(v1, #248 이후): V0 demand 23, V0 binding 23(#248): APPROVED_ASSET 5(뭉치 초상·배경 4), APPROVED_FALLBACK 12(프롤로그 CG → portrait_text, 게이트·탄·vfx·HUD·결과·조작 → neutral), HOLD 6(표지판·분대·졸개·뭉치 전투체·보스 normal = 필수 5, 보스 rage = 선택). V0 개발은 위 builtin/absent 표현으로 끝까지 진행하고(VN03), V0 release는 아트 binding 공급까지 HOLD.
+- **전투 고정 슬롯 표(DD34, UX 소유 상수 `render/battle/slots.ts`).** catalog가 `spriteId`로 참조하지 않는 전투 요소(칸·위험물·탄·공용 vfx·HUD)는 renderer가 아래 표로 슬롯을 고른다. 키는 계약 종류(catalog.ts `CellSchema`·`HazardSchema`)이고 값은 납품 `assetKey`다. 표에 없는 슬롯 이름을 새로 만들지 않는다. “demand 없음”은 [아트 총괄] demand 등록 전까지 resolve가 absent(dev) → neutral 도형으로 그린다.
+
+| 계약 종류 | 슬롯(assetKey) | 비고 |
+|---|---|---|
+| gate add (value ≥ 0 / < 0) | `battle.gate.add.positive` / `battle.gate.add.negative` | V0 |
+| gate mul | `battle.gate.mul` | V0 |
+| gate div | demand 없음 | V2 요청 |
+| fire-gate / wall / crate / cage | `battle.obstacle.shot-gate` / `battle.obstacle.wall` / `battle.obstacle.crate` / `battle.obstacle.cage` | V1 |
+| door | `battle.obstacle.armored-door` | V2 |
+| drum (speed = 0 / > 0) | `battle.obstacle.drum` / `battle.obstacle.drum-roll` | 같은 계약 종류, 그림만 둘 |
+| saw / rock / pool / fire / shutter | `battle.obstacle.saw` / `battle.obstacle.boulder` / `battle.hazard.poison-pool` / `battle.hazard.fire` / `battle.obstacle.shutter` | V3(manifest scope) |
+| lucky, fork, lanes, pad, mine, wind, fog | demand 없음 | V2(fork)·V3 요청 |
+| 탄 / 피격 / 보스 경고 / 왕관 파괴 | `battle.projectile.normal` / `vfx.battle.hit` / `vfx.boss.warning` / `vfx.crown.break` | |
+| HUD / 결과 / 조작 | `ui.battle.hud` / `ui.battle.result` / `ui.common.controls` | |
+
+  적·보스·키트는 데이터의 `spriteId`가 슬롯을 고른다(`battle.foe.<subject>.default`, `battle.boss.<subject>.normal|rage`). 납품 subject와 계약 behavior 대응: suicide → bomber, contaminated → poison, spit → spitter, split → splitter, fire → burner(나머지는 같은 이름). 이 대응은 데이터 파일(V1-01·V2-04·V3-09)이 `spriteId`로 적는다.
+- 납품 현황(v1, #248·#250 이후): 전체 demand 135(V0 23·V1 12·V2 15·V3 85), V0 demand 23, V0 binding 23(#248): APPROVED_ASSET 5(뭉치 초상·배경 4), APPROVED_FALLBACK 12(프롤로그 CG → portrait_text, 게이트·탄·vfx·HUD·결과·조작 → neutral), HOLD 6(표지판·분대·졸개·뭉치 전투체·보스 normal = 필수 5, 보스 rage = 선택). V0 개발은 위 builtin/absent 표현으로 끝까지 진행하고(VN03), V0 release는 아트 binding 공급까지 HOLD.
 - 개발 측 해석 3건(아트 총괄 확인 요청, 확인 전에는 이 해석으로 구현): (1) `visibilityRef` 문법 = `public` | `scene:` | `actor:` | `stage:` | `feature:` + id(DIP-01 §4c) (2) `portrait_text`/`silhouette`/`neutral` = 이미지 없는 renderer 기본 표현(위 표) (3) `world-m` = 전투/마을 투영의 월드 단위. 추가 요청 1건: 납품 스키마 `render`에 선택 필드 `hitArea`(정규화 rect, 충돌 정렬용) — 없으면 null로 처리.
 - 공개 가드(VN05): 도감/썸네일은 asset.reveal 참 ∧ 해당 장면 read일 때만. 장면 재생 중 표시는 장면 자체가 공개 근거.
 - 로드 예산(목표, 구현 시 실측 확정): 첫 화면 ≤ 1.5MB 전송, 장면 진입 전 해당 장면 에셋 preload, 디코드 실패는 fallback으로 진행(흐름을 막지 않는다).
@@ -119,4 +135,5 @@ SceneView.frame(PresentationFrame) 표시 규칙:
 | V10 | 렌더/오디오 호출 횟수 변화가 snapshot hash 불변 | Node |
 | V18/V19 | 승인 대사·초상·CG 표시, 승인 대체 표시 | Playwright + 스크린샷(지정 실제 화면 검증 담당만 시각 확인) |
 | V21 | 390×844 터치 이동·스킬, 실제 대상 기기 1대 이상 | 수동 + Playwright 모바일 에뮬레이션 |
+| AS01-c | 고정 슬롯 표가 `CellSchema`·`HazardSchema`의 모든 kind를 덮고(누락 0), 표의 assetKey는 모두 납품 demand에 있음(“demand 없음” 행 제외) | Node(manifest 메타데이터만) |
 | AS01-b | resolve: alias 사슬·builtin·omit·absent 결과가 위 표대로 그려짐(합성 registry); scope 내 required demand 미해소 → release 실패, 선택 슬롯 누락은 정상 진행 | Node + Playwright 합성 페이지 |

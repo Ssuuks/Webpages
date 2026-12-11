@@ -952,6 +952,7 @@
       "stage": "V0→V3",
       "tasks": [
         "V0-03",
+        "V0-07",
         "V0-08",
         "V3-06"
       ],
@@ -964,10 +965,11 @@
         "src/contracts/scene.ts",
         "src/contracts/battle.ts"
       ],
-      "tests": "catalog.test(슬롯 registry·alias·rect/clip) / AS01-a/b, V18/V19",
+      "tests": "catalog.test(슬롯 registry·alias·rect/clip) / AS01-a/b/c, V18/V19",
       "status": [
         "contract-ready",
-        "data-pending"
+        "data-pending",
+        "hold"
       ]
     },
     {

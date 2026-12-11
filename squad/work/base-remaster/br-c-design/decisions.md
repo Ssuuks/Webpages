@@ -39,6 +39,7 @@ D01~D08(사용자 승인)은 다시 열지 않는다. 아래 DD는 설계 총괄
 | DD31 | 버전 = `catalogId`(catalog 전체 + `ENGINE_RULES_VERSION` 해시) 하나. 같은 버전 → 전투·정산·장면 그대로 재개. 다른 버전 → 부팅 시 `op:discard-active`(active 버림, 정산·보상 없음, 선택 효과가 적용된 장면은 skipped 종결) 후 새 catalogId 기록. 다른 schemaVersion → 읽지 않고 새 게임 확인. 변환·이관·호환 판정 코드 없음. 같은 op가 같은 버전의 checkpoint 복원 실패(hash 불일치)도 처리 | UD-03, 저장 무결성 단일 경로, Q07 |
 | DD32 | `feature-unlocked` 장면 트리거: reconcile 1단계 feature latch가 이벤트를 내고 같은 반복에서 occurrence 생성(once, 키 `feature:<id>`). 해금 설명은 기존 장면 시스템으로만 | 주요 해금의 서사 설명(최종 보완 1), 새 시스템 0 |
 | DD33 | `EnemyDef.params`는 behavior별 정확한 키 집합(`ENEMY_PARAM_KEYS`, parseCatalog 강제). 후속 월드 메커닉 cart·burner(적)·shutter(위험물)·lucky(칸) 추가, 의미·상수는 DIP-04 §4.1~4.2 | 하위 모델이 기본값을 추측하지 않음, C1-P04~P06·C2 범위 누락 해소(최종 보완 4) |
+| DD34 | 칸·위험물·탄·공용 vfx·HUD의 슬롯은 렌더 고정 슬롯 표(`render/battle/slots.ts`, DIP-09 §4)가 계약 kind → 납품 assetKey로 고른다. catalog 칸/위험물에는 `spriteId`를 두지 않는다. 적·보스·키트는 데이터 `spriteId` | 하위 모델이 슬롯 이름을 지어내지 않음, 같은 kind의 변형(drum 정지/굴림)은 그림만 둘, 표 누락은 AS01-c가 잡음(#250 확인) |
 
 ## 2. 사용자 결정 (UD) — 2026-12-11 전부 결정
 

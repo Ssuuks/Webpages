@@ -46,7 +46,7 @@
 | SV02 | 복구·결정론 | 02, 04, 10 | app loop, sessions | V0 | V0-06, V0-12 | determinism.test(골든), scene.test / V07~V13, SV02-a/b | 계약완료·설계완료 |
 | SV03 | 폐기 설정 제거·신규 분리 | 01, 02 | compiler, idb | V0 | V0-03, V0-04 | state.test(legacy·rulesId 필드 거부), boundaries.test(squad/ import 금지), catalog.test(draft 거부) / V16, Q06, Q07-a | 계약완료(버전 간 변환 없음 — UD-03·DD31) |
 | DT01 | MD SSOT→승인 실행 데이터 | 01 | compiler, catalog | V0→V3 | V0-03, V1-01, V2-04, V3-09, V3-05 | catalog.test 전체 / DT01-a~e, Q07 | 계약완료·설계완료 |
-| AS01 | 에셋 ID·승인·대체 | 01, 09 | assets registry, release check | V0→V3 | V0-03, V0-08, V3-06 | catalog.test(슬롯 registry·alias·rect/clip) / AS01-a/b, V18/V19 | 계약완료(납품 계약 v1 승인 UD-05)·데이터대기(demand 108 — V0 23: binding 승인 17·HOLD 6) |
+| AS01 | 에셋 ID·승인·대체 | 01, 09 | assets registry, release check, render 고정 슬롯 표 | V0→V3 | V0-03, V0-07, V0-08, V3-06 | catalog.test(슬롯 registry·alias·rect/clip) / AS01-a/b/c, V18/V19 | 계약완료(납품 계약 v1 승인 UD-05)·데이터대기(demand 135 — V0 23: binding 승인 17·HOLD 6) |
 | HL01 | 미확정 수치 | 01 | profile dev/release | 전 단계 | — | catalog.test(release provisional 거부) | HOLD(데이터 승인 경계만 구현) |
 | HL02 | DLC | — | — | — | — | 범위 밖 확인 | HOLD(확장 경계: §2) |
 
@@ -109,5 +109,6 @@
 | 보완 2 마이그레이션 구조 없음 | 위 UD-03 | decisions §3-4 | — | 검토 지점(V0-04) |
 | 보완 3 의존 3종 구분 | — | work-packages §1.1 | — | 전 카드 |
 | 보완 4 콘텐츠 범위 | EnemyBehavior cart·burner, Hazard shutter, Cell lucky, `ENEMY_PARAM_KEYS`(DD33) | DIP-04 §2/§4.1/§4.2, work-packages §1.2 | catalog.test(후반 메커닉·params) / BT02-c/d | V2-08, V3-09, V3-10, V3-11 |
+| #250 통합(에셋 슬롯) | 렌더 고정 슬롯 표(DD34) — 칸·위험물 kind → 납품 assetKey, 적 subject ↔ behavior 대응 | DIP-09 §4, work-packages §8.2 | AS01-c | V0-07, V2-04, V3-06, V3-09 |
 | 보완 5 일관 반영 | 이 표 | README, requirements-map | `npm run verify`, `build-design-input --check` | — |
 

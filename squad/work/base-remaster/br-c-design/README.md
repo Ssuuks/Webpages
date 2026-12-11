@@ -70,3 +70,5 @@
 
 **설계 확정(같은 날, 사용자 승인):** UD-01~08 결정 반영 — 첫 방어 필수(`mandatory`), 버전 간 호환·마이그레이션 제거(rulesId·abandon 경로 삭제, `op:discard-active`, DD31), 해금 설명 장면 트리거 `feature-unlocked`(DD32), 후반 월드 메커닉 계약(cart·burner·shutter·lucky, behavior별 params 키 집합 DD33)과 DIP-04 §4.1~4.2 의미표, V2-08·V3-09~11 카드, 의존 3종 표·콘텐츠 범위 표·공급 요구(work-packages §1.1·§1.2·§8). 설계 작업은 여기서 종료한다.
 
+
+**main #250 통합(같은 날):** 아트 demand 135(후반 적·장애물·위험물 추가)를 확인했다. 전부 기존 계약 종류에 대응해 계약 변경은 없다. 칸·위험물 슬롯 선택 규칙을 렌더 고정 슬롯 표로 못박았다(DD34, DIP-09 §4, 시험 AS01-c). P03 슬롯 scope(V3)와 제품 V2(P03 자동 연계)의 단계 차이, demand 미등록 종류는 [아트 총괄] 요청으로 남긴다(work-packages §8.2).
