@@ -120,3 +120,18 @@ test("DF04: auto-defense odds curve (legacy defense.js raidOdds shape)", async (
   assert.equal(oddsAt(curve, 5), 0.98);
   assert.equal(oddsAt([], 1), 0);
 });
+
+test("GR01/GR02/BT06: growth is required with stages, star rules are top-level, bond thresholds start at 0", () => {
+  rejects(c => { c.growth = null; }, /stages require growth rules/);
+  const v0 = makeCatalog(); v0.growth.heroLevel = null; v0.growth.heroRank = null; v0.growth.supportSlots = [];
+  const parsed = parseCatalog(v0);                 // a V0 catalog needs no hero growth costs or caps
+  assert.equal(parsed.growth.heroLevel, null);
+  assert.equal(parsed.starRules[0].id, "sr");
+  rejects(c => { c.starRules = []; }, /star-rule reference: sr/);
+  const rel = (thresholds) => ({ thresholds, sortieLead:2, sortieSupport:1, plazaTap:1, defenseLead:2, campSmall:3,
+    campBig:5, campEveryDays:5, plazaPerDay:[{when:T, value:1}], source:src });
+  const ok = makeCatalog(); ok.relationship = rel([0, 10, 30, 60, 100]);
+  assert.equal(parseCatalog(ok).relationship.thresholds.length, 5);
+  rejects(c => { c.relationship = rel([10, 30]); }, /thresholds start at 0/);
+  rejects(c => { c.relationship = rel([0, 30, 30]); }, /thresholds start at 0/);
+});

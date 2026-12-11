@@ -26,7 +26,8 @@ const ALLOW = {
   main: ["*"],
 };
 const PURE = new Set(["contracts", "content", "domain", "battle/common", "battle/runner", "battle/endless", "battle/defense"]);
-const FORBIDDEN_GLOBALS = /\b(Math\.random|Date\.now|new Date\(|performance\.now|document\.|window\.|localStorage|sessionStorage|indexedDB|crypto\.|setTimeout|setInterval|requestAnimationFrame)\b/;
+// `Date` in any form (Date.now(), new Date(), Date()) is forbidden; identifiers merely containing "Date" are not.
+const FORBIDDEN_GLOBALS = /(?<![\w$.])(?:(?:Math\.random|Date|performance\.now|localStorage|sessionStorage|indexedDB|setTimeout|setInterval|requestAnimationFrame)(?![\w$])|(?:document|window|crypto)\.)/;
 const PACKAGES = new Set(["zod"]);
 
 test("C00: import direction and runtime isolation from legacy squad/", () => {
@@ -53,4 +54,10 @@ test("C00: import direction and runtime isolation from legacy squad/", () => {
     }
   }
   assert.deepEqual(problems, []);
+});
+
+test("C00: purity pattern catches every Date/clock/DOM form and nothing that merely contains the word", () => {
+  for (const s of ["new Date()", "Date.now()", "Date()", "Math.random()", "document.body", "window.x", "crypto.randomUUID()", "performance.now()"])
+    assert.ok(FORBIDDEN_GLOBALS.test(s), s);
+  for (const s of ["x.closedDate", "finishedDay", "isDate(x)", "foo.document.x"]) assert.ok(!FORBIDDEN_GLOBALS.test(s), s);
 });

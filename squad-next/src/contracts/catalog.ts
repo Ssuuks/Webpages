@@ -226,13 +226,17 @@ export const UpgradeTrackSchema = z.object({
   id: defId("upgrade-track"), stat: z.enum(["start-troops", "fire", "supply"]), perLevel: Real,
   cost: CostTableSchema, caps: z.array(CapRuleSchema).min(1), source: SourceRefSchema,
 }).strict();
+/** Required whenever stages exist (baseTroops). heroLevel/heroRank null => those commands are locked;
+ * supportSlots [] => 0 support slots. Hero rank has no direct battle effect: it raises the hero level
+ * cap through heroLevel.rankCap (rank thresholds are HL01 data). */
 export const GrowthRulesSchema = z.object({
   baseTroops: Pos,
-  heroLevel: z.object({ cost: CostTableSchema, caps: z.array(CapRuleSchema).min(1) }).strict(),
-  heroRank: z.object({ cost: CostTableSchema, caps: z.array(CapRuleSchema).min(1) }).strict(),
-  supportSlots: z.array(CapRuleSchema).min(1),
+  heroLevel: z.object({ cost: CostTableSchema, caps: z.array(CapRuleSchema).min(1),
+    /** max hero level at rank r = rankCap[min(r, length) - 1] */
+    rankCap: z.array(Pos).min(1) }).strict().nullable(),
+  heroRank: z.object({ cost: CostTableSchema, caps: z.array(CapRuleSchema).min(1) }).strict().nullable(),
+  supportSlots: z.array(CapRuleSchema),
   upgradeTracks: z.array(UpgradeTrackSchema),
-  starRules: z.array(StarRuleSchema).min(1),
   source: SourceRefSchema,
 }).strict();
 export const CurrencyDefSchema = z.object({ id: defId("currency"), name: Text, iconId: ref("asset:ui").nullable(), source: SourceRefSchema }).strict();
@@ -369,8 +373,11 @@ export const AlarmDefSchema = z.object({
   successGrants: z.array(GrantSchema), successMilestones: z.array(ref("milestone")),
   failureEffects: z.array(FailureEffectSchema), source: SourceRefSchema,
 }).strict();
+/** edge: squad lateral clamp; spawnZ: wave spawn distance; soldierHp: breach/contact loss divisor
+ * (common contactCost); maxTicks: hard stop (loss). */
 export const DefenseEncounterSchema = z.object({
-  id: defId("defense-encounter"), lineZ: Real, timeLimitSec: Real, breachLimit: Pos, startTroops: Pos,
+  id: defId("defense-encounter"), lineZ: Real, spawnZ: Real, edge: Real, soldierHp: Real,
+  timeLimitSec: Real, maxTicks: Pos, breachLimit: Pos, startTroops: Pos,
   waves: z.array(z.object({ atSec: Real, spawns: z.array(z.object({
     enemyId: ref("enemy"), count: Pos, x: z.union([Real, z.literal("spread")]) }).strict()).min(1) }).strict()).min(1),
   bossId: ref("boss").nullable(), bossAtSec: Real.nullable(),
@@ -412,8 +419,11 @@ export const MutatorSchema = z.object({
   id: defId("mutator"), fromSegment: Pos, enemyHpMul: Real, enemySpeedMul: Real, extraBehavior: EnemyBehavior.nullable(),
   source: SourceRefSchema,
 }).strict();
+/** troopCap/maxTicks: run limits (maxTicks counts run ticks only, not offer pauses).
+ * bossSupplyFrac: troops added after a segment boss = floor(count * bossSupplyFrac), capped. */
 export const EndlessRulesSchema = z.object({
   encounterId: ref("encounter"), segmentLengthM: Real, bossEvery: Pos, offerSize: Int.refine(v => v >= 2 && v <= 4),
+  troopCap: Pos, maxTicks: Pos, bossSupplyFrac: Frac,
   rerollsPerOffer: Nat, budgetBase: Real, budgetPerSegment: Real, maxEntities: Pos,
   rewardPerSegment: z.array(z.object({ currencyId: ref("currency"), amount: Nat }).strict()),
   source: SourceRefSchema,
@@ -421,7 +431,10 @@ export const EndlessRulesSchema = z.object({
 
 /* ---------------- relationship / ambient ---------------- */
 export const RelationshipRulesSchema = z.object({
-  thresholds: z.array(Nat).min(1).max(7), // cumulative points for stage 1..n (n=5 in base game)
+  /** cumulative points for bond level 1..n (n=5 in base game; HL02 allows up to 7). thresholds[0] = 0, strictly
+   * ascending: bond-level = count of thresholds t with t <= points, so an owned actor is at least level 1. */
+  thresholds: z.array(Nat).min(1).max(7)
+    .refine(a => a[0] === 0 && a.every((x, i) => i === 0 || x > (a[i - 1] as number)), "thresholds start at 0 and ascend"),
   sortieLead: Nat, sortieSupport: Nat, plazaTap: Nat, defenseLead: Nat, campSmall: Nat, campBig: Nat,
   campEveryDays: Pos, plazaPerDay: z.array(CapRuleSchema).min(1),
   source: SourceRefSchema,
@@ -514,6 +527,7 @@ export const CatalogSchema = z.object({
   actors: z.array(ActorDefSchema).default([]),
   speakers: z.array(SpeakerDefSchema).default([]),
   growth: GrowthRulesSchema.nullable().default(null),
+  starRules: z.array(StarRuleSchema).default([]),
   currencies: z.array(CurrencyDefSchema).default([]),
   items: z.array(ItemDefSchema).default([]),
   rewardTables: z.array(RewardTableSchema).default([]),
@@ -618,10 +632,11 @@ export function parseCatalog(input: unknown): Catalog {
     if (worlds.get(s.worldId)?.cycle !== s.cycle) fail("stage cycle/world mismatch: " + s.id);
     s.firstWinGrants.forEach(grantOk);
   }
+  if (c.stages.length > 0 && c.growth === null) fail("stages require growth rules (baseTroops)");
   c.grantRules.forEach(r => r.grants.forEach(grantOk));
 
   // scenes: variant ids unique per scene, last variant must be unconditional, recall variant exists,
-  // bond/camp triggers belong to their system, required scenes are scenario system
+  // bond/camp triggers belong to their system, required scenes are once and finishable
   for (const s of c.scenes) {
     const ids = new Set<string>();
     for (const v of s.variants) { if (ids.has(v.id)) fail(`duplicate variant ${s.id}/${v.id}`); ids.add(v.id); }
@@ -675,7 +690,7 @@ export function parseCatalog(input: unknown): Catalog {
     for (const o of sh.offers) if (o.grant.kind === "actor" || o.grant.kind === "npc-stage") fail("shop grants ownership: " + sh.id + "/" + o.id);
   }
   // shard prices only in hero rank costs
-  const rankCosts = new Set<unknown>(c.growth ? c.growth.heroRank.cost.steps : []);
+  const rankCosts = new Set<unknown>(c.growth?.heroRank ? c.growth.heroRank.cost.steps : []);
   const scanCosts = (v: unknown): void => {
     if (!v || typeof v !== "object") return;
     if (Array.isArray(v)) {

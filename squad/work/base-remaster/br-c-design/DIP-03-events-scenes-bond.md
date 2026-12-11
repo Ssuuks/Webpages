@@ -68,15 +68,22 @@ start-scene(occId)                                  [ADMISSION free]
 before-stage (start-stage handler 내부, DIP-04 §3): before-stage 이벤트로 createOccurrences →
   queue 앞이 이 stage의 before-stage occurrence이고 시작 가능하면 active = scene(continuation start-stage)
 
-sceneAdvance(occId, beat)  (UI 탭, 메모리)          beat == cur ∧ wait ≠ choice → cur+1
+sceneAdvance(occId, beat)  (UI 탭, 메모리)
+  beat == cur ∧ (wait ≠ choice ∨ choices[cur] 있음) → cur+1      // 기록된 답(재열람·복구)은 탭처럼 지나간다(UI는 기록된 선택지를 표시)
   cur == beats.length → op:scene-complete
   cur % PERSIST_EVERY == 0 ∨ hidden → op:scene-progress(beat=cur)
+  scene 명령(choose/skip) 직전: cur ≠ active.beat → op:scene-progress(cur) 먼저 commit(신선도 비교값 일치, 00 §5.3)
 
 scene-choose(occId, beat, optionId)                  [ADMISSION scene]
-  beat == cur, frame.wait.kind == choice, choices[beat] 없음, optionId ∈ options
-  formal == "reread" → 기록된 선택과 같아야 하고 효과 없음
-  first → choices[beat] = optionId; option.effects(bond-points) 즉시 적용(relationship.addPoints)
-  cur+1, commit(같은 commit에 효과+cursor)
+  beat == cur, frame.wait.kind == choice, choices[beat] 없음, optionId ∈ options (아니면 invalid)
+  choices[beat] = optionId
+  formal == "first" → option.effects(bond-points) 즉시 적용(relationship.addPoints)
+  formal == "reread" → 효과 없음(재열람 전에 없던 choice beat — catalog 개정으로 생긴 경우 — 만 여기 온다)
+  cur+1, commit(같은 commit에 효과+choices+cursor)
+
+cancel-start()                                       [ADMISSION scene]
+  active.continuation.kind == start-stage → continuation = hub(장면은 계속, 끝나면 허브로 — 출격만 취소)
+  그 외 → invalid.  history·큐·효과는 바꾸지 않는다
 
 scene-skip(occId, beat)                              [ADMISSION scene]
   skipPolicy forbid → locked
@@ -89,7 +96,7 @@ scene-dismiss(occId)                                 [ADMISSION free]
 
 op:scene-complete(occId) / skip 완료:
   formal first: history[occId] = {sceneId, variantId, finishedDay: day, read: !skipped, skipped, omitted:false, choices}
-  formal reread: history.read = true(스킵으로 끝나면 변화 없음)
+  formal reread: history.read = true, history.choices = active.choices(새로 생긴 beat만 추가됨). 스킵으로 끝나면 변화 없음
   occurrences/queue에서 제거; system별 후처리(§6.3 모닥불)
   unlocksCgIds는 read=true일 때만 도감 공개 근거(fact scene-read)
   active = null; continuation이 start-stage면 같은 commit 안에서 start-stage 규칙 재평가(다른 필수 장면이 앞이면 그 장면, 아니면 launch)
@@ -102,7 +109,7 @@ op:scene-complete(occId) / skip 완료:
 ## 6. system별 생성 규칙
 
 ### 6.1 일상(town-pool) — `domain/story/townpool.ts`
-settlement의 하루 경과(DIP-02 §4.1 5) 뒤, reconcile 전에 실행:
+settlement의 하루 경과 마지막 단계(DIP-02 §4.1 5e), reconcile 전에 실행:
 ```
 이전 날의 미시작 town-pool 발생 건 → latePolicy(기본 omit) 적용
 pool = town-pool scenes, eligible(condition, F), once는 history 없음, repeat는 sceneId@d<newDay> 없음
@@ -143,7 +150,7 @@ visitors(day) = feature plaza latch ∧ 후보 = roster ∩ (actor-present ∨ n
   count = min(len, maxCap(plazaPerDay))
   i=0..count-1: idx = floor(unitRoll(saveSeed,"plaza",day,i) * remaining.length) → 꺼냄
 plaza-tap(actorId): actorId ∈ visitors(day) ∧ relationship.plazaDay ≠ day → points += plazaTap, plazaDay = day
-대사: ambient(kind plaza, actorId, when eligible) 중 unitRoll(saveSeed,"pline",day,actorId)로 1개(표시 전용)
+대사: ambient(kind plaza, actorId, when eligible) 중 unitRoll(saveSeed,"pline",day,actorId)로 1개(표시 전용 — 재렌더에도 같은 줄이 나와야 하므로 키드 롤 사용; 커서가 없어 게임 롤에 영향 없음, determinism.ts 참고)
 ```
 
 ## 7. 전투 전후·스킬·성장 반응 (EV08)

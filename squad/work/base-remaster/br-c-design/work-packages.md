@@ -40,7 +40,7 @@ V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;
 ```
 같은 열의 `∥`는 병렬 가능(파일이 겹치지 않음). 화살표는 인터페이스가 아니라 **실행 코드**가 필요할 때만 걸었다 — 인터페이스는 계약으로 이미 고정되어, 선행이 머지되기 전에도 합성 fixture로 개발·테스트할 수 있다(이어 쌓기).
 
-모델 배정: **코드** = 코드 모델 단독, **코드+검토** = 코드 모델 구현 후 최고 모델 리뷰(판단 개입 지점 명시), **준비** = 준비 모델이 레거시 증거(줄 범위·입출력 사례)를 텍스트로 추출해 코드 모델에 전달.
+모델 배정: **코드** = 코드 모델 단독, **코드+검토** = 코드 모델 구현 후 최고 모델 리뷰(판단 개입 지점 명시), **준비** = 준비 모델이 레거시 증거(줄 범위·입출력 사례)를 텍스트로 추출해 코드 모델에 전달. 실행 도구(Claude Code · Codex · ChatGPT 채팅 — 무료 고추론 설정 포함) 배정과 채팅 단위 분할은 [§7](#7-실행-도구-배정--claude-code--codex--chatgpt-채팅).
 
 ## 2. V0 작업 카드
 
@@ -59,7 +59,7 @@ V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;
 - 목적: DIP-01 §4 컴파일러(write/check), `content/sources.json`, V0 데이터 파일(L1/L2 stage·encounter·enemy·boss·gun·ammo·kit mungchi·growth 최소·reward table).
 - 읽기: DIP-01 전부, 01 §5, `catalog.ts`, `tests/fixtures/catalog-fixture.mjs`; 레거시 수치는 준비 모델이 추출한 표(roster.js HEROES.mungchi, core.js starsFor/coinsFor/dps 줄)만.
 - 생성: `tools/content/compile.mjs`, `tools/content/lib/*.mjs`, `tools/content/asset-audit.mjs`, `content/data/*.json`, `content/sources.json`, `tests/content-compiler.test.mjs`(합성 MD fixture: DT01-a~e, AS01-a, Q07).
-- 고정 인터페이스: 출력은 `parseCatalog`를 통과하는 JSON, `catalog.lock.json` 형식(DIP-01 §4.9).
+- 고정 인터페이스: 출력은 `parseCatalog`를 통과하는 JSON, `catalog.lock.json` 형식(DIP-01 §4 9단계).
 - 데이터 규칙: 레거시 유래 값은 `status:"provisional"` + dev profile(UD-01 승인 전에는 fixture로만 검증하고 실제 데이터 파일은 HOLD 표기).
 - 합격: 컴파일러 테스트 전부, `compile --check` 재현성, release profile에서 provisional 거부. 프롤로그/join_mungchi runtime 블록 미공급 시 “approved-without-runtime” 보고가 나오고 V01/V18 HOLD 기록.
 - 재량: MD 파싱 구현(YAML 파서 라이브러리 추가는 devDependency만, 정확 버전 고정).
@@ -133,7 +133,7 @@ V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;
 | V1-01 | C01 | 엔진 데이터·준비+검토 | P01 L1~L15 stage/encounter/enemy/boss(우락이)/키트(뭉치·모루·보리)/특수병(medic) 데이터, 장면 runtime 블록 반영(공급분) | 01 §5·§8, DIP-01 | `content/data/*`, sources | compile check, release는 HOLD 표기 |
 | V1-02 | C05 | 엔진 전투·코드+검토 | P01 위험물·적 행동·knockback/heal-recent/share-heal 키트·medic | DIP-04 §4~7 | `battle/common/*`, runner | BT02/BT03/BT04 확장 테스트, 봇 종료 |
 | V1-03 | C02/C08 | 엔진 상태·코드 | npc grants, grant rules(별50), feature latch 알림, 마일스톤 트리거 장면 | DIP-02 §5, DIP-07 §2, DIP-08 §7 | domain/grants·reconcile·roster | ST01-a/b, ST04-a, I05(합성) |
-| V1-04 | C07 | 엔진 마을·코드 | 서비스 자격·게이트표, 외형 단계, HubView 마을 데이터·공개 규칙 | DIP-07 §3~5 | domain/village, app/query | TW01-a, TW02-a, V20 |
+| V1-04 | C07 | 엔진 마을·코드 | 서비스 자격·게이트표, 외형 단계, `town()` TownView·공개 규칙 | DIP-07 §3~5 | domain/village, app/query | TW01-a, TW02-a, V20 |
 | V1-05 | C07 | UX·코드 | 마을 지도·동선·NPC·서비스 패널(레거시 townworld 이식) | DIP-07 §6, DIP-09 | render/town, ui/town | Playwright 마을 진입·의료 서비스 |
 | V1-06 | C08 | 엔진 성장·코드 | upgrade-track, hero-level/rank, gun-level, set-loadout, snapshot 전체(fireMul/supplyMul/coinGainPct) | DIP-08 §2~4 | domain/growth·roster·economy(pay) | GR02-a/b, GR04-a |
 | V1-07 | C08 | UX·코드 | 강화·영웅·편성 패널 | DIP-09 | ui/panels | 패널 명령 e2e |
@@ -216,3 +216,69 @@ PR <번호>(카드 <ID>)의 exact head를 검토한다. 기준: br-c-design의 �
 PR <번호> exact head에서 DIP-10 §1의 해당 층을 실행하고(명령·SHA·개수·실패 원문), 카드 합격 기준별 PASS/FAIL/HOLD 표를
 PR 댓글로 남긴다. todo/skip은 PASS로 세지 않는다. 남의 브랜치에 커밋하지 않는다.
 ```
+
+### 6.6 ChatGPT 채팅 단위 패킷 프롬프트 (저장소·셸 없이 구현, §7.3)
+```
+너는 BR-C 신규 제품(squad-next)의 단위 구현자다. 저장소와 셸은 없다고 가정한다. 아래 붙인 자료만 근거로 쓴다.
+[붙인 자료] 1) 단위 ID와 출력 파일 경로 2) 고정 계약 발췌(타입·함수 시그니처) 3) DIP 해당 절 원문 4) (있으면) 레거시 증거 표
+5) 이 단위의 테스트 파일 전문(또는 테스트 사례 표) 6) 이미 있는 보조 함수 시그니처.
+규칙: 출력 파일 경로 밖의 파일을 만들거나 바꾸지 않는다. 새 패키지를 쓰지 않는다. 순수 층이면 Math.random/Date/DOM/storage/타이머 금지.
+계약 타입을 바꾸지 않는다(부족하면 구현을 멈추지 말고 끝에 "[설계 총괄] 계약 변경 요청"으로 적는다). 수치·장면·캐릭터 id를 하드코딩하지 않는다.
+테스트를 통과하도록 작성하고, 각 테스트 사례를 손으로 추적한 결과를 표로 붙인다(실행했다고 쓰지 않는다 — 실행은 적용 담당이 한다).
+출력 형식: 파일마다 "=== <경로> ===" 다음에 파일 전문. 마지막에 가정·미결·계약 변경 요청 목록.
+```
+적용 담당(저장소 실행 가능한 도구 또는 사람)의 후속 프롬프트: “아래 실행 결과(명령·head SHA·실패 원문)를 보고 같은 출력 형식으로 해당 파일 전문만 다시 내라.” 두 번 고쳐도 실패하면 그 단위는 저장소 실행 도구로 넘긴다.
+
+## 7. 실행 도구 배정 — Claude Code · Codex · ChatGPT 채팅
+
+사용자 방향(2026-12-11): 구현은 Claude Code, Codex, ChatGPT 채팅(무료 플랜의 고추론 설정 포함)을 함께 쓸 수 있어야 한다. 원칙: **어느 카드도 특정 도구를 선행 조건으로 삼지 않는다**(AGENTS.md: X-T4 전 Codex/Claude Code를 필수 절차로 두지 않음). 도구는 아래 능력 구분에 따라 고르고, 같은 카드의 구현과 검토는 서로 다른 세션이 맡는다. 무료 플랜의 사용량·문맥 한도는 이 설계가 보장하지 않는다 — 단위를 작게 나눠 중간에 끊겨도 같은 패킷으로 다시 시작할 수 있게 했다.
+
+### 7.1 능력 구분과 맡길 일
+
+| 실행 도구 | 가정하는 능력 | 맡길 일 | 맡기지 않을 일 |
+|---|---|---|---|
+| 저장소 실행형(Claude Code, Codex, 또는 저장소·실행 도구가 연결된 ChatGPT) | checkout, 파일 편집, `npm run verify`·Playwright 실행, 브랜치·PR | 골격·빌드·CI, IDB·브라우저, 앱 파이프라인·루프, 통합·e2e, 채팅 산출물 적용·검증, 성능 측정 | — |
+| ChatGPT 채팅(무료 고추론 포함, 저장소·셸 없음) | 붙인 자료만 읽고 파일 전문 출력 | **순수 함수 단위**(domain·battle/common·content lib·query 조립): 입력·출력이 계약 타입으로 닫히고 테스트가 먼저 있는 1~2개 파일 | 여러 층에 걸친 연결, 실행해야만 맞는지 아는 일(IDB·브라우저·성능), 계약 변경 |
+| 최고 모델 검토 세션(도구 무관) | diff·계약·DIP 대조 | 코드+검토 카드의 검토(§6.4) | 같은 카드의 구현 |
+| 테스트 세션 / CI | exact head 실행 | DIP-10 층 실행·판정(§6.5) | 남의 브랜치 커밋 |
+
+### 7.2 V0 병렬 레인 (권장안)
+
+| 레인 | 도구 | 순서 |
+|---|---|---|
+| A 통합 | 저장소 실행형 1 | V0-01 → V0-04 → (B·C 산출물 적용·검증) → V0-10 → V0-11 → V0-12 |
+| B 순수 단위 | ChatGPT 채팅(무료 고추론 가능) | 아래 7.3 단위들 — V0-01 머지 전에도 패킷만으로 진행 |
+| C 전투·화면 | 저장소 실행형 2(다른 도구 또는 다른 세션) | V0-06(세션 조립·결정론 하네스) → V0-07 |
+| 검토 | 구현과 다른 세션 | V0-06, V0-09 검토(§6.4), V0-13 독립 검수 |
+
+### 7.3 채팅 단위(unit) 목록 — 테스트 먼저
+
+각 단위 = 출력 파일 1~2개 + 그 단위 테스트 1개. 테스트는 (a) 레인 A가 먼저 커밋하거나 (b) 단위 패킷에 사례 표로 넣어 채팅이 테스트 파일까지 쓴다. 적용 후 `npm run verify` 결과로만 완료를 판정한다(채팅의 손 추적은 보조 근거, PASS 아님).
+
+| 단위 | 카드 | 출력 | 붙일 자료 |
+|---|---|---|---|
+| U05-move | V0-05 | battle/common/move.ts (+ tests/move.test.mjs) | DIP-04 §2·§4-1, 레거시 증거(core.js L105~150) |
+| U05-fire | V0-05 | battle/common/fire.ts(squadDps·volley 분배·탄 이동/명중, 탄종 none) | DIP-04 §4-10~11·§7, battle.ts LoadoutSnapshot, math.ts 시그니처 |
+| U05-enemy | V0-05 | battle/common/enemy.ts(walker 등 V0 행동) | DIP-04 §4-6, catalog EnemyDef, 레거시 증거 |
+| U05-boss | V0-05 | battle/common/boss.ts | DIP-04 §5, catalog BossDef, 상수 표 |
+| U05-kit | V0-05 | battle/common/kit.ts(damage-mul, gate-add-mul + 합성 규칙) | DIP-04 §6, ResolvedKitEffect |
+| U05-stars | V0-05 | battle/common/stars.ts | DIP-02 §4.3 |
+| U03-block | V0-03 | tools/content/lib/runtime-block.mjs(MD runtime 블록 추출·검증) | DIP-01 §2~4, 합성 MD 사례 |
+| U03-ids | V0-03 | tools/content/lib/ids.mjs(rulesId/catalogId/sourceDigest) | DIP-01 §4-8, determinism.ts 시그니처 |
+| U09-grants | V0-09 | domain/grants.ts | 01 §3, DIP-02 §1, state.ts |
+| U09-reward | V0-09 | domain/settlement.ts 중 보상·별 기록 함수 | DIP-02 §4.1~4.2, RewardTable |
+| U09-settle | V0-09 | domain/settlement.ts `settleRun` | DIP-02 §4.1 전체(단계 번호 주석), U09-grants·U09-reward 시그니처 |
+| U09-reconcile | V0-09 | domain/reconcile.ts(1~2단계 + 3~5는 주입 함수) | DIP-02 §5 |
+| U09-facts | V0-09 | domain/facts.ts `buildFactReader`(이름 충돌 방지: condition.factsOf와 다름) | 01 §4, condition.ts |
+| U09-loadout | V0-09 | domain/roster.ts `buildLoadoutSnapshot` | DIP-08 §3, battle.ts |
+| U08-occ | V0-08 | domain/story/triggers.ts `createOccurrences` | DIP-03 §3~4, 01 §1.1 |
+| U08-session | V0-08 | domain/story/session.ts(start/advance/choose/skip/complete/cancel-start) | DIP-03 §5 |
+| U04-handlers | V0-04 | app/handlers.ts 등록표(미구현 kind → unsupported) | commands.ts, 00 §5.3 |
+
+V1~V3 카드도 같은 규칙으로 나눈다: `domain/*`·`battle/common/*`·`battle/<mode>/segment|offer|facility` 같은 순수 파일은 채팅 단위, `app/*`·`platform/*`·`render/*`·`ui/*`의 연결·브라우저 확인·성능은 저장소 실행형. 단위 ID는 `U<카드 번호>-<이름>`으로 PR 본문 `## 변경 사항`에 적는다.
+
+### 7.4 기록 규칙
+
+- PR 본문 `## 검증`에 단위별로 “구현 도구 / 적용·실행 도구 / head SHA / 명령 / 결과 수”를 적는다. 채팅 산출물은 적용한 브랜치의 실행 결과가 있어야 완료다.
+- 채팅 산출물이 계약 타입 밖의 필드·새 의존·하드코딩 수치를 넣었으면 적용 담당이 거절하고 패킷을 다시 보낸다(직접 고쳐 넣지 않는다 — 단위 경계 유지).
+- 같은 단위를 두 도구에 동시에 맡기지 않는다(중복 구현 금지). 끊긴 단위는 같은 패킷으로 다시 시작한다.

@@ -8,6 +8,9 @@
  * Freshness: admission "free"/"any" commands require expectedRevision === envelope.revision.
  * "scene"/"battle" commands are checked by identity instead (occurrenceId+beat / runId), because
  * scene progress and battle checkpoints advance the revision while the same screen stays open.
+ * Scene cursor flush: the scene controller advances `beat` in memory (sceneAdvance). Before it
+ * executes ANY scene-admission command it first commits `op:scene-progress(cursor)` in the same
+ * serial queue when cursor !== active.beat, so the identity check compares equal values.
  */
 import { z } from "zod";
 import { Id, Nat, Pos } from "./schema.ts";
@@ -26,7 +29,7 @@ export const UiCommandSchema = z.discriminatedUnion("kind", [
   C("start-scene", { occurrenceId: Id }),           // optional pending scene or formal reread
   C("scene-skip", { occurrenceId: Id, beat: Nat }),
   C("scene-choose", { occurrenceId: Id, beat: Nat, optionId: Id }),
-  C("scene-dismiss", { occurrenceId: Id }),         // optional occurrence (camp) dismissed without reading
+  C("scene-dismiss", { occurrenceId: Id }),         // optional occurrence whose scene has skipPolicy "dismiss" (camp scenes use "finish": not dismissable)
   C("ack-grants", { grantKeys: z.array(z.string().min(1)).min(1).max(64) }),
   // battle (DIP-04/05/06)
   C("abort-battle", { runId: Id }),
@@ -65,6 +68,9 @@ export type InternalOp<S extends JsonValue = JsonValue> =
   | Readonly<{ kind: "op:checkpoint"; runId: string; checkpoint: BattleCheckpoint<BattleConfig, S> }>
   | Readonly<{ kind: "op:terminal"; runId: string; result: BattleResult }>
   | Readonly<{ kind: "op:settle"; runId: string }>
+  /** catalog-mismatch recovery (00 §5.5): active battle -> settlement with battle.abandonedResult(checkpoint);
+   * no session restore. Then op:settle as usual (aborted: no rewards, stars, day or stats). */
+  | Readonly<{ kind: "op:abandon-run"; runId: string }>
   | Readonly<{ kind: "op:scene-progress"; occurrenceId: string; beat: number }>
   | Readonly<{ kind: "op:scene-complete"; occurrenceId: string }>
   | Readonly<{ kind: "op:reconcile" }>;
@@ -105,7 +111,9 @@ export const ADMISSION: Readonly<Record<UiCommandKind, "free" | "scene" | "battl
   "decor-place": "free", "guard-class-up": "free", "facility-buy": "free", "facility-upgrade": "free",
   "facility-place": "free", "equipment-up": "free", "service-action": "free", "plaza-tap": "free",
 });
-/** Commands that also require an empty mandatory queue and no blocking open alarm (else `blocked`). */
+/** Commands rejected with `blocked` while (a) the FRONT mandatory occurrence is startable — it survives
+ * stale/latePolicy processing and its startGuard is true — or (b) a blocking alarm is open.
+ * A non-startable front (e.g. its actor is away) waits in the queue and does NOT block (no deadlock). */
 export const NEEDS_CLEAR_FLOW: ReadonlySet<UiCommandKind> = new Set<UiCommandKind>([
   "start-stage", "start-endless",
 ]);

@@ -34,16 +34,6 @@ export const AlarmRecordSchema = z.object({
   attempts: Nat, activeRunId: Id.nullable(), penalized: z.boolean(),
   closedBy: z.enum(["direct", "auto", "delegate", "expire"]).nullable(), closedDay: Nat.nullable(),
 }).strict();
-export const RunReceiptSchema = z.object({
-  runId: Id, mode: z.enum(["campaign", "patrol", "endless", "defense"]), stageId: Id.nullable(), alarmId: Id.nullable(),
-  outcome: z.enum(["win", "loss", "aborted"]), stars: Int.refine(v => v >= 0 && v <= 3),
-  rewards: z.record(Id, Int), grantKeys: z.array(z.string()), day: Nat, resultHash: z.string(),
-}).strict();
-/** Grant keys: "actor:<id>" | "npc:<id>:<stage>" | "first-win:<stageId>" | "rule:<grantRuleId>" |
- * "alarm:<alarmId>:success" | "dev:<developmentId>" | "offer:<shopId>:<offerId>:<n>" ... (see data contract §6). */
-export const GrantReceiptSchema = z.object({
-  day: Nat, source: z.enum(["run", "rule", "alarm", "command", "scene"]), ref: z.string(),
-}).strict();
 export const NoticeSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("actor-joined"), actorId: Id, grantKey: z.string() }).strict(),
   z.object({ kind: z.literal("npc-stage"), actorId: Id, stage: NpcStageSchema }).strict(),
@@ -58,6 +48,20 @@ export const NoticeSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("camp-due"), actorId: Id }).strict(),
 ]);
 export type Notice = z.infer<typeof NoticeSchema>;
+/** Settlement record. `notices` = everything settleRun + the following reconcile emitted for this run:
+ * the settlement screen (query.settlement(runId)) is rendered from this receipt alone after active=null. */
+export const RunReceiptSchema = z.object({
+  runId: Id, mode: z.enum(["campaign", "patrol", "endless", "defense"]), stageId: Id.nullable(), alarmId: Id.nullable(),
+  outcome: z.enum(["win", "loss", "aborted"]), stars: Int.refine(v => v >= 0 && v <= 3),
+  rewards: z.record(Id, Int), grantKeys: z.array(z.string()), day: Nat, resultHash: z.string(),
+  notices: z.array(NoticeSchema),
+}).strict();
+/** Grant keys (closed set, br-c-design/01-data-contract.md §3): "actor:<id>" | "npc:<id>:<stage>" |
+ * "first-win:<stageId>" | "rule:<grantRuleId>" | "alarm:<alarmId>:success" | "dev:<developmentId>" |
+ * "feature:<featureId>". Quantity grants (rewards, purchases, dispatch, call shards) have no key. */
+export const GrantReceiptSchema = z.object({
+  day: Nat, source: z.enum(["run", "rule", "alarm", "command", "scene"]), ref: z.string(),
+}).strict();
 export const COMMAND_KINDS = [
   "start-stage", "cancel-start", "start-scene", "scene-skip", "scene-choose", "scene-dismiss", "ack-grants",
   "abort-battle", "set-loadout", "upgrade-track", "gun-level", "hero-level", "hero-rank", "buy", "call",
@@ -65,7 +69,7 @@ export const COMMAND_KINDS = [
   "facility-upgrade", "facility-place", "equipment-up", "service-action", "start-defense", "auto-defend",
   "delegate-defense", "plaza-tap", "start-endless",
   // application-internal operations (never issued by UI):
-  "op:new-game", "op:checkpoint", "op:terminal", "op:settle", "op:scene-progress", "op:scene-complete", "op:reconcile",
+  "op:new-game", "op:checkpoint", "op:terminal", "op:settle", "op:abandon-run", "op:scene-progress", "op:scene-complete", "op:reconcile",
 ] as const;
 export const CommandReceiptSchema = z.object({
   commandId: z.string().min(1).max(64), kind: z.enum(COMMAND_KINDS), revision: Pos, notices: z.array(NoticeSchema),

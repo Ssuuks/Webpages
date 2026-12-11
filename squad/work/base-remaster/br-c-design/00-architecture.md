@@ -67,7 +67,8 @@ squad-next/
 
 | GameState 섹션 | 쓰기 소유 | 읽기 |
 |---|---|---|
-| `saveSeed`, `counters.runSeq` | app(new-game, launch) | 전 domain |
+| `saveSeed` | app(new-game) | 전 domain |
+| `counters.runSeq` | 출격 handler(start-stage/start-endless/start-defense, domain) — launch를 만드는 같은 outcome에서 +1 | 전 domain |
 | `counters.day` | domain/settlement | 전 domain |
 | `counters.callSeq/dispatchSeq/alarmSeq` | economy / economy / defense | — |
 | `campaign.*` | progress(settlement 경유) | facts, query |
@@ -115,7 +116,7 @@ main.ts
             → incompatible   → corrupt와 동일 처리(새 제품 1.x 동안 schemaVersion=1 고정)
             → storage-error  → storage-error(재시도)
             → found: takeOver(revision, epoch)로 이 탭의 쓰기권 획득(실패=stale → 재시도 1회 후 taken-over)
-               catalogId 불일치 && active 있음 → catalog-mismatch(아래 5.5)
+               active가 battle/settlement이고 저장 rulesId ≠ catalog.rulesId → catalog-mismatch(아래 5.5)
                active 복구: battle → factory.restore(checkpoint) 후 일시정지 상태로 전투 화면
                             settlement → 즉시 op:settle 재실행
                             scene → 해당 beat에서 장면 재개(cue 재생 없음)
@@ -142,7 +143,7 @@ main.ts
 ```
 
 - `Active`는 최대 1개(battle | settlement | scene). 큐(`content.queue`)는 다음 필수 장면 occurrence id 목록.
-- 필수 큐가 비어 있지 않으면 `start-stage`/`start-endless`는 `blocked`. 허브는 큐 앞 장면 시작만 제시.
+- 필수 큐의 **앞 발생 건이 시작 가능**(stale/latePolicy 처리 후 남아 있고 startGuard 참)하면 `start-stage`/`start-endless`는 `blocked`이고 허브는 그 장면 시작만 제시한다. 앞 발생 건이 시작 불가(예: 해당 캐릭터 파견 중)하면 출격을 막지 않는다 — 출격 정산이 파견 귀환을 만들므로 교착이 생기지 않는다(DD05, `commands.ts` NEEDS_CLEAR_FLOW).
 - 차단형(blocking) 미해결 경보도 같은 방식으로 출격을 막는다(데이터 `AlarmDef.blocking`).
 
 ### 5.3 명령 파이프라인 (DD04, `commands.ts`)
@@ -154,6 +155,7 @@ execute(cmd):                         // 탭 안에서 직렬 큐(Promise chain)
  3 receipts.commands[cmd.commandId] 존재 → {ok, receipt, replayed:true} (쓰기 없음)
  4 신선도: ADMISSION free/any → cmd.expectedRevision === env.revision, 아니면 stale
            scene/battle → occurrenceId+beat / runId 동일성
+           (scene 명령 직전: 장면 컨트롤러의 메모리 커서 ≠ active.beat이면 같은 직렬 큐에서 op:scene-progress(커서)를 먼저 commit)
  5 ADMISSION 위반 → busy;  NEEDS_CLEAR_FLOW 위반 → blocked
  6 out = handler(game, active, cmd, {catalog});  !ok → 거절 그대로 반환(쓰기 없음)
  7 launch ≠ null → session = factory.create(launch); active = battle{checkpoint: session.snapshot()}
@@ -165,7 +167,11 @@ execute(cmd):                         // 탭 안에서 직렬 큐(Promise chain)
    storage-error → 캐시·세션 그대로(실행 전 상태), storage-error 반환. UI는 성공 연출 금지
 ```
 
-내부 op(`op:*`)는 같은 파이프라인을 쓰되 3·4·9단계 대신 active 동일성 guard를 쓰고 command receipt를 남기지 않는다(`op:settle`은 run receipt로 멱등).
+내부 op(`op:*`)는 같은 파이프라인을 쓰되 3·4·9단계 대신 active 동일성 guard를 쓰고 command receipt를 남기지 않는다(`op:settle`은 run receipt로 멱등). 정산 결과 통지는 run receipt의 `notices`에 담겨 `settlement(runId)`로 조회된다.
+
+app이 직접 처리하는 명령(도메인 handler가 세션에 접근할 수 없으므로):
+- `abort-battle(runId)` [battle]: active.runId ≠ runId → stale. `r = session.abort()` → 이 명령의 commit에서 active = settlement{runId, r}(op:terminal과 같은 전이, command receipt 기록) → 이어서 op:settle.
+- `op:abandon-run(runId)`(catalog-mismatch 화면의 `abandonRun()`): active가 battle이면 세션 복원 없이 `abandonedResult(checkpoint)`(battle.ts)로 active = settlement, settlement이면 그 결과의 outcome을 `aborted`로(runner는 stars 0) 바꾼 결과로 교체 → op:settle.
 
 ### 5.4 전투 실행 루프 (DD09/DD10, app/loop.ts)
 
@@ -189,8 +195,9 @@ onFrame(nowMs):                               // FrameClockPort, hidden이면 �
 
 ### 5.5 catalog 교체와 진행 중 활동 (Q07)
 
-- 저장은 `catalogId`/`rulesId`를 기록한다. 부팅 시 catalogId가 달라도 **active가 없으면** 그대로 진행(상태는 id 참조만 가진다; 사라진 id는 facts가 unknown 처리 + query에서 숨김).
-- active battle/settlement가 **다른 rulesId**로 만들어졌으면 `catalog-mismatch`: 사용자는 “이 판 포기”(aborted 정산, 보상 없음, day 증가 없음)만 할 수 있다. 다른 규칙으로 임의 재개 금지. scene active는 catalog의 해당 scene variant가 그대로 있으면 재개, 없으면 occurrence를 `omitted`로 종결.
+- 저장은 `catalogId`/`rulesId`를 기록한다(부팅 commit 때 현재 값으로 갱신). 판정 키는 **rulesId 하나**다. catalogId만 다르면(대사·에셋·힌트 변경) active 전투도 그대로 복원한다(`restore`도 rulesId만 검사). 사라진 id는 facts가 unknown 처리 + query에서 숨김.
+- active battle/settlement의 rulesId가 현재와 다르면 `catalog-mismatch`: 사용자는 “이 판 포기”(`abandonRun()` → `op:abandon-run` → aborted 정산: 보상·별·day·통계 없음)만 할 수 있다. 다른 규칙으로 임의 재개 금지. active settlement도 보상 표가 바뀌었을 수 있으므로 같은 규칙을 적용한다(포기 = outcome을 aborted로 바꾼 결과로 정산).
+- scene active는 catalog의 해당 scene variant가 그대로 있으면 재개(beat가 범위 밖이면 마지막 beat), 없으면 occurrence를 `omitted`로 종결.
 - 출시 후 catalog 개정 정책(구 저장의 삭제된 id 정리 범위)은 사용자 결정 UD-03.
 
 ## 6. 공통 vs 모드 전용 경계

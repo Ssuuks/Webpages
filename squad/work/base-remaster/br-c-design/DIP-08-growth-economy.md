@@ -31,9 +31,11 @@ set-loadout(leader, supports, gunId, ammoId):
   gunId: gunLevels에 존재(보유); 기본 외 변경은 feature loadout-gun
   ammoId: fact ammo-unlocked ∧ eligible(ammo.reveal); 기본 외 변경은 feature loadout-ammo
 buildLoadoutSnapshot(game, catalog):          // 출격 시점 고정(DIP-04 §3)
-  leader/supports: 현재 소유 아닌 항목 제거(상태 불일치 방어), kit 효과 scalar를 level·kit.maxLevel로 해석
-     cooldownSec/durationSec = scalarAt(...)
-  gun: catalog gun + level(gunLevels) → damage, intervalSec, rangeM, pierce
+  leader/supports: 현재 소유·미파견 아닌 항목 제거(상태 불일치 방어), kit 효과 scalar를 scalarAt(s, level, kit.maxLevel)로 해석
+     leader: passive = kit.passive, active = kit.active(cooldownSec/durationSec 포함)
+     support: passive = kit.supportPassive (support는 kit.passive/active를 쓰지 않는다)
+  gun: catalog gun + level(gunLevels) → damage = gun.damage × (1 + gun.damagePerLevel × (level−1)) (레벨 반영 완료값),
+       intervalSec, rangeM, pierce 그대로
   ammo: effectMul = 1 × Π(ammo-effect-mul kit passive)
   startTroops = growth.baseTroops + Σ track(stat start-troops).perLevel × level + Σ research(start-troops).perLevel × level
   fireMul = (1 + Σ track(fire).perLevel × level) × (1 + Σ research(fire).perLevel × level)
@@ -48,12 +50,13 @@ buildLoadoutSnapshot(game, catalog):          // 출격 시점 고정(DIP-04 §3
 | 명령 | 조건 | 효과 |
 |---|---|---|
 | upgrade-track(trackId) | feature upgrades, service upgrade, level < capOf(track.caps), cost 존재 | upgrades[id]+1 |
-| hero-level(actorId) | 소유, feature hero-growth, service hero, level < min(capOf(heroLevel.caps), kit.maxLevel) | level+1 |
-| hero-rank(actorId) | 소유, level·rank cap, pay(cost incl. shards of actorId) | rank+1 |
+| hero-level(actorId) | growth.heroLevel ≠ null(아니면 locked), 소유, feature hero-growth, service hero, level < min(capOf(heroLevel.caps), rankCap[min(rank, len)−1], kit.maxLevel), pay(cost.steps[level−1]) | level+1 |
+| hero-rank(actorId) | growth.heroRank ≠ null(아니면 locked), 소유, rank < capOf(heroRank.caps), pay(cost.steps[rank−1], shards는 actorId의 조각) | rank+1 |
 | gun-level(gunId) | 보유, feature loadout-gun, service upgrade, level < gun.maxLevel, pay(levelCost.steps[level-1]) | gunLevels[id]+1 |
 | research(nodeId) | feature research, service research, eligible(unlock ∧ reveal), level < maxLevel, pay | research[id]+1 |
 | develop(devId) | service development(제공자=dev.providerActorId), eligible(unlock ∧ reveal), 미완료, pay(cost: 쪽지 금지) | developments[id] = {day}; grant key `dev:<id>`; 탄종 해금(fact ammo-unlocked) |
 - 영웅 성급과 스테이지 별은 독립(GR01/ST04): 성급 비용은 조각/재화, 별은 결과만.
+- 성급의 효과는 **레벨 상한 상승만**(`heroLevel.rankCap`). 전투 수치는 레벨 scalar로만 바뀐다. 성급 문턱 값은 HL01 데이터이며, 성급 자체의 전투 효과가 승인되면 KitEffect 해석에 rank 축을 더하는 계약 변경으로 처리한다.
 - 연구(반복)와 보장 개발 분리(GR03): research는 feature/서비스/비용 경제, develop은 진행 보장 — 개발 비용 표·조건은 데이터, 노트·인연·소유 조건 사용 금지(`parseCatalog`: note 아이템 비용, unlock/reveal의 actor-owned·bond-level 거부).
 
 ## 5. 상점·호출 (GR04)

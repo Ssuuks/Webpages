@@ -53,11 +53,15 @@ export function assertSettlement(before, after, retry, result, expected) {
   assert.equal(receipt.outcome, outcome);
   assert.deepEqual(receipt.rewards, expected.rewards);
   assert.deepEqual([...receipt.grantKeys].sort(), [...expected.grantKeys].sort());
-  for (const [currency, delta] of Object.entries(expected.rewards))
-    assert.equal(g1.wallet[currency] ?? 0, (g0.wallet[currency] ?? 0) + delta);
+  // wallet: the FULL expected delta. Defaults to the reward table amounts; callers add first-win currency
+  // grants, dispatch returns and expiry penalties they computed independently (expected.walletDelta).
+  const walletDelta = expected.walletDelta ?? expected.rewards;
+  for (const c of new Set([...Object.keys(walletDelta), ...Object.keys(g0.wallet), ...Object.keys(g1.wallet)]))
+    assert.equal(g1.wallet[c] ?? 0, (g0.wallet[c] ?? 0) + (walletDelta[c] ?? 0), "wallet " + c);
   for (const key of expected.grantKeys) { assert.ok(g1.receipts.grants[key]); assert.ok(!g0.receipts.grants[key]); }
-  for (const actor of expected.actorsJoined ?? []) assert.ok(Object.hasOwn(g1.roster, actor));
-  if (outcome !== "win") assert.deepEqual(g1.roster, g0.roster);
+  // ownership: exactly the expected new roster keys (shards/levels may change via dispatch returns)
+  const joined = Object.keys(g1.roster).filter(k => !Object.hasOwn(g0.roster, k)).sort();
+  assert.deepEqual(joined, [...(expected.actorsJoined ?? [])].sort());
   // logical day advances once per settled sortie (campaign/patrol/endless); not on abort or defense
   const advances = outcome !== "aborted" && result.mode !== "defense";
   assert.equal(g1.counters.day, g0.counters.day + (advances ? 1 : 0));

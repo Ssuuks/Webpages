@@ -19,6 +19,21 @@
 
 UI는 `GameApplication`만 호출한다(`boundaries.test.mjs`: ui → contracts/render만 import). 문구·배치·색·애니메이션은 UX 재량, 상태 의미는 query가 정한다.
 
+| 화면 | read model(`query.ts`) | 명령 |
+|---|---|---|
+| 허브·출격 목록·알림 | `hub()` HubView(stages[].start, mandatory/blocked, pending, alarms, endless, notices) | start-stage, start-scene, scene-dismiss, ack-grants, start-endless, plaza-tap |
+| 마을 | `town()` TownView(locations/buildings/services/residents/decor) | service-action, decor-buy/place |
+| 강화·영웅·편성·연구·개발 | `growth()` GrowthView | upgrade-track, hero-level/rank, gun-level, set-loadout, research, develop |
+| 상점·호출·파견 | `economy()` EconomyView | buy, call, dispatch |
+| 방어 준비·경보 | `defensePrep()` + HubView.alarms | guard-class-up, facility-*, equipment-up, start-defense, auto-defend, delegate-defense |
+| 도감·지난 이야기 | `codex()` CodexView + `replayFrame()` | start-scene(형식 재열람) |
+| 장면 | `scene()` SceneView + `sceneAdvance()` | scene-choose, scene-skip, cancel-start |
+| 전투 | `battle()`/`drainCues()` | abort-battle |
+| 정산 | `settlement(runId)`(run receipt 기반 — active=null 이후에도 표시) | — |
+| 부팅 | `boot()` BootState | takeOver(), newGame(), abandonRun() |
+
+버튼 활성/비활성과 사유 문구는 ActionView(`enabled`, `reason`, `cost`)만으로 결정한다(UI에서 규칙 재계산 금지).
+
 ## 2. 렌더 루프와 격리 (V09/V10/Q01)
 
 - 렌더는 `app`이 tick 후 넘겨주는 `BattleProjection`(이전/현재)과 alpha로 보간 그리기만 한다. 시뮬 상태·RNG 접근 없음. 효과 난수는 `Math.random`(렌더 전용) 또는 렌더 자체 시드.

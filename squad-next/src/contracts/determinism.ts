@@ -3,7 +3,9 @@
  * - Economy/content decisions: keyed hash rolls (unitRoll). No stored RNG cursor, so a retried
  *   command recomputes the same value and a UI retry can never re-roll a committed outcome.
  * - saveSeed: the only entropy, drawn once at new game (platform Entropy port).
- * - Visual/audio randomness must NOT use these functions with game keys (render owns Math.random).
+ * - Visual/audio noise (particles, shake, pitch) never uses these functions: render owns Math.random.
+ *   Display-only choices that must stay stable across re-renders (plaza line, reaction toast) may use
+ *   unitRoll with their own purpose key ("pline", "react"): it has no cursor, so it cannot perturb game rolls.
  */
 export type HashPart = string | number;
 

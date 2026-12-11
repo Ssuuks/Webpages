@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | `saveSeed` | uint32 | 유일한 엔트로피. 새 게임에서 1회 | 불변(app new-game) | — |
 | `counters.day` | Nat | 논리 날짜 = 정산된 출격 수(campaign/patrol/endless의 win/loss) | settlement만 +1. aborted·defense는 증가 없음 | 단조 증가 |
-| `counters.runSeq` | Nat | 전투 시작 일련번호. `runId = "run-" + runSeq`(모든 모드 공통) | launch 시 +1(app) | 단조 |
+| `counters.runSeq` | Nat | 전투 시작 일련번호. `runId = "run-" + runSeq`(모든 모드 공통) | 출격 handler(start-stage/endless/defense)가 launch를 만드는 같은 outcome에서 +1 | 단조 |
 | `counters.callSeq/dispatchSeq/alarmSeq` | Nat | 호출·파견·경보 인스턴스 일련번호(키드 롤과 id에 사용) | 해당 domain | 단조 |
 | `campaign.stages[stageId]` | `{bestStars 0..3, wins, losses}` | 실제 결과만. 없음 = 미도전 | settlement(win: wins+1, bestStars=max; loss: losses+1; aborted: 무변경) | bestStars>0 ⇒ wins>0 |
 | `campaign.milestones[id]` | `{day}` | 사건 앵커(예: P01 엔딩, 촌장 취임) | settlement(stage.winMilestones), 경보 성공(successMilestones) | 한 번 기록되면 불변 |
@@ -41,7 +41,7 @@
 | `collection.endlessBest/endlessRuns` | Nat | 무한 최고 구간·횟수 | collection | 단조(best) |
 | `purchases[key]` | Nat | 상점 구매 횟수 `shop:offer`(total), `shop:offer@day`(per-day) | economy | per-day 키는 day가 지나면 다음 정산에서 삭제 |
 | `receipts.grants[grantKey]` | `{day, source, ref}` | 1회성 지급/latch 원장(가지치기 없음) | grants만 | §3 |
-| `receipts.runs[runId]` | RunReceipt | 정산 결과(멱등 근거) | settlement | 최근 64개 유지, 이전은 `runFloor`로 요약 |
+| `receipts.runs[runId]` | RunReceipt | 정산 결과(멱등 근거) + `notices`(settleRun과 뒤이은 reconcile이 낸 통지 전부 — 정산 화면 `settlement(runId)`의 유일한 출처) | settlement | 최근 64개 유지, 이전은 `runFloor`로 요약 |
 | `receipts.commands[commandId]` | CommandReceipt | UI 명령 멱등 | app | 최근 256개(revision 오름차순 가지치기) |
 | `receipts.runFloor` | Nat | 가지친 run 중 최대 runSeq. `runSeq ≤ runFloor`인 runId는 이미 정산된 것으로 간주 | settlement | — |
 
@@ -56,13 +56,14 @@
 ```
             start-defense ─► open(activeRunId=runId, attempts+1) ─ settle win ─► resolved(direct)
 open ──────┼ auto-defend(roll) ── success ─► resolved(auto)
-            │                     └ failure ─► penalty(1회) → retryAfterFailure ? open : failed
+            │                     └ failure ─► penalty(1회) → retryAfterFailure ? open : failed(auto)
             ├ delegate-defense ─► resolved(delegate)  (비용 지불, 항상 성공)
             └ settlement에서 day ≥ createdDay+expireAfterDays and activeRunId=null
                   onExpire pass ─► resolved(expire) (보상 없음)
                   onExpire fail ─► penalty(1회) → expired
-                  onExpire auto ─► auto 판정(비용 없음) → resolved(auto)/penalty→expired
-direct 패배 → penalty(1회) → retryAfterFailure ? open : failed;  aborted → activeRunId=null만
+                  onExpire auto ─► auto 판정(비용 없음): 성공 → resolved(closedBy auto, rewardMul.auto)
+                                                     실패 → penalty(1회) → expired(closedBy expire) — 기한이 지났으므로 retryAfterFailure 무시
+direct 패배 → penalty(1회) → retryAfterFailure ? open : failed(direct);  aborted → activeRunId=null만
 ```
 - `alarmId = <alarmDefId>@<alarmSeq>`. 같은 def의 open 인스턴스는 최대 1개.
 - `activeRunId ≠ null`인 동안 auto/delegate/만료 처리는 거절(busy) 또는 보류.
@@ -77,9 +78,9 @@ direct 패배 → penalty(1회) → retryAfterFailure ? open : failed;  aborted 
 |---|---|---|---|---|
 | battle | mode, runId, checkpoint(config, tick, rngState, state, hash) | launch(start-stage/defense/endless) | op:terminal → settlement | `factory.restore` 후 일시정지 |
 | settlement | runId, result | op:terminal | op:settle(같은 commit에서 active=null) | 부팅 즉시 op:settle |
-| scene | occurrenceId, beat, continuation(start-stage|hub) | start-scene 또는 before-stage | op:scene-complete / scene-skip 끝 | beat에서 재개(cue 없음) |
+| scene | occurrenceId, beat, choices(beat→optionId: 첫 열람은 응답 시 기록, 재열람은 history.choices로 시작), formal(first|reread), continuation(start-stage|hub) | start-scene 또는 before-stage | op:scene-complete / scene-skip 끝 | beat에서 재개(cue 없음) |
 
-- `checkpoint.hash = stateHash(state)`. restore는 catalogId/rulesId 일치와 hash를 검증하고 실패 시 `catalog-mismatch`/손상 처리(§00 5.5).
+- `checkpoint.hash = stateHash(state)`. restore는 **rulesId** 일치와 hash를 검증한다(catalogId만 다른 것은 허용 — 대사/에셋 변경). rulesId 불일치 = `catalog-mismatch`, hash 불일치 = 손상(00 §5.5).
 - `continuation.start-stage`: 장면 종료 후 그 stage를 다시 `start-stage` 규칙으로 평가(잠금/큐/경보 재확인).
 
 ## 3. 지급(Grant)과 grantKey 원장 (ST03/GR04, Q02)
@@ -98,6 +99,22 @@ direct 패배 → penalty(1회) → retryAfterFailure ? open : failed;  aborted 
 | (키 없음) | 정산 보상·구매·파견 보상·호출 조각 등 수량 지급 | run receipt/command receipt로 멱등 |
 
 규칙: key가 이미 있으면 **아무것도 바꾸지 않는다**(지급·통지 모두). actor 지급은 roster 생성(level 1, rank 1) + relationship 생성(points 0) + leader가 비어 있으면 leader 지정. ack 대상 키 접두사: `actor:`, `npc:`, `rule:`, `dev:`, `feature:`.
+
+`HubView.notices` = `receipts.grants` 중 ack 대상 접두사이고 `content.acks`에 없는 키(day 오름차순, 같은 day는 키 사전순). 각 키의 Notice는 키에서 재구성한다: `actor:<id>`→actor-joined, `npc:<id>:<stage>`→npc-stage, `rule:<id>`→그 규칙의 첫 actor/npc grant의 Notice(없으면 currency/item 첫 항목), `dev:<id>`→development-done, `feature:<id>`→feature-unlocked. `ack-grants`(DIP-02 §6)가 acks를 기록한다.
+
+### 3.1 Notice 발생 지점(닫힌 목록)
+
+| kind | 발생 | 영구 기록 |
+|---|---|---|
+| actor-joined / npc-stage | grants.apply(새 key) | grant key(ack 대상) |
+| currency / item | settleRun 보상, 수량 grant, 실패 효과(lose-currency는 음수 delta) | run/command receipt의 notices |
+| feature-unlocked | reconcile 1단계 latch | `feature:` key |
+| bond-stage | reconcile 4단계 revealed 증가 | receipt notices |
+| dispatch-return | settlement 5a | run receipt notices |
+| alarm | createAlarms(created), success/failure/expire(resolved/failed/expired) | receipt notices |
+| development-done | develop 명령 | `dev:` key |
+| research-level | research 명령 | command receipt notices |
+| camp-due | reconcile 5단계가 camp occurrence를 만들 때 | receipt notices |
 
 ## 4. 조건 어휘 (EV02, `condition.ts`)
 
@@ -122,7 +139,7 @@ direct 패배 → penalty(1회) → retryAfterFailure ? open : failed;  aborted 
 |---|---|
 | total-stars(setId) | set 멤버(또는 setId=null이면 mode=campaign 전체) bestStars 합. set.complete=false면 unknown |
 | stage-stars / actor-level / actor-rank / upgrade-level / research-level / guard-class-level / facility-level | 해당 값, 미보유=0 |
-| bond-level | `thresholds` 중 points 이상인 개수(소유 시 ≥1), 미소유=0 |
+| bond-level | `count(t ∈ thresholds : t ≤ points)` — thresholds[0]=0(schema 검사)이므로 소유 즉시 1, 미소유=0 |
 | day / alarms-resolved / owned-actors / endless-best-segment | 카운터 |
 
 ## 5. Catalog (DT01/AS01) — 섹션별 의미와 공급자
@@ -133,7 +150,7 @@ direct 패배 → penalty(1회) → retryAfterFailure ? open : failed;  aborted 
 | milestones, worlds, stages, stageSets, hints | 시나리오 runtime 블록 / 스테이지 설계 | progress, runner | 출격 불가 |
 | encounters, enemies, bosses | 전투 데이터(밸런스) | battle | 해당 stage 컴파일 실패 |
 | guns, ammo, specials, kits, actors, speakers | 캐스트·키트 정책 | roster/battle | 미보유/미해금 |
-| growth, upgradeTracks, starRules | 성장 정책(HL01 수치) | growth/runner | growth=null이면 V0 외 성장 기능 locked |
+| growth(baseTroops, heroLevel{rankCap}, heroRank, supportSlots, upgradeTracks), starRules(최상위) | 성장 정책(HL01 수치) | growth/runner | stages가 있으면 growth 필수(baseTroops). heroLevel/heroRank=null → 해당 명령 locked, supportSlots=[] → 지원 0칸. starRules는 stage가 참조(V0도 공급) |
 | currencies, items, rewardTables, grantRules, shops, callPools, research, developments, dispatch, destinations | 경제 정책 | economy/growth | 해당 기능 locked |
 | locations, visualTiers, buildings, services, decor, townRules | 마을 정책·아트 | village/query | 마을 locked |
 | guardClasses, facilities, slots, equipment, alarms, defenseEncounters, defenseRules | 방어 정책 | defense | 방어 locked |

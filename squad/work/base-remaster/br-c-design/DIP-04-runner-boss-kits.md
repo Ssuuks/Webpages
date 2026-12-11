@@ -28,7 +28,12 @@
 | CONTACT_GRACE / SQUAD_DEPTH / SOLO_HALF | 0.12 / 0.55 / 0.34 | L105~108 |
 | TROOP_EXPONENT | 0.8 (`dps ∝ n^0.8`) | L267 dps |
 | SLAM_EDGE / SLAM_HIT 기본 | 0.4 / (데이터 cost로 대체) | L118~124 |
-| WARN_MIN / REACT_FAR | 0.7 / 0.45 (공정 예고 하한) | L139~150 fairWarn |
+| WARN_MIN / REACT_FAR | 0.7 / 0.45 (공정 예고 하한) | L127~128, L139~150 fairWarn |
+| SPAWN_AHEAD | 45 m (분대 앞 이 거리 안의 spawn을 생성 — 레거시 WAKE) | L91 |
+| SLAM_OTHER | 0.1 (slam이 분대가 없는 칸을 노리는 확률) | L119 |
+| FRAC_CAP | 0.95 (frac 합산 효과 상한: loss-reduction·heal-recent 등) | L5914 |
+
+`ENGINE_RULES_VERSION`(정수)은 위 값 중 하나라도 바뀌면 +1(rulesId에 포함, DIP-01 §4).
 
 스테이지별 값(길이·속도·edge·soldierHp·rows·spawns·보스)은 `EncounterDef` 데이터.
 
@@ -90,8 +95,8 @@ step(input):                                   // 정확히 1 tick
  14 종료: boss.hp ≤ 0 → won(stars = starsFor(count, par, rule)); count == 0 → lost; tick ≥ maxTicks → lost(시간 초과)
 ```
 
-`squadDps(n) = gun.damage * gunLevelMul * n^TROOP_EXPONENT * loadout.fireMul * kitDamageMul(active/passive)`
-- `gunLevelMul = 1 + gun.damagePerLevel * (gunLevel-1)`; `loadout.fireMul`은 영구 강화/연구 곱(DIP-08에서 snapshot으로 고정).
+`squadDps(n) = loadout.gun.damage * n^TROOP_EXPONENT * loadout.fireMul * kitDamageMul(active/passive)`
+- `loadout.gun.damage`는 snapshot이 이미 레벨 반영(`gun.damage × (1 + damagePerLevel × (level−1))`, DIP-08 §3). 세션은 레벨을 다시 곱하지 않는다. `loadout.fireMul`은 영구 강화/연구 곱.
 - 레거시 `dps = 6*n^0.8*WEAPON[tier]*(1+0.05*fireLv)`와 같은 형태(6*WEAPON[tier]는 gun.damage, 0.05*fireLv는 fire 트랙 perLevel 데이터).
 
 결정론 규칙: RNG 호출은 위 순서의 고정 위치에서만(5 등장 분산, 6 행동 분산, 13 보스 대상 선택, 탄종 확률). `project()`·`drainCues()`는 RNG를 쓰지 않는다. 엔티티 처리 순서 = 배열 순서(생성 순).
@@ -106,7 +111,7 @@ update:
   for p in phase.patterns (순서):
     timers[p] -= DT
     if timers[p] ≤ 0 ∧ !warning[p]: 예고 시작 warn = p.warnSec (≥ fairWarn 하한 검증: compiler가 warnSec ≥ WARN_MIN 검사)
-          대상 x: 분대 위치 또는 rng로 다른 칸(slam: SLAM_OTHER 확률은 데이터 params가 아닌 엔진 상수 0.1)
+          대상 x: 분대 위치 또는 rng로 다른 칸(slam: 확률 SLAM_OTHER — §2 엔진 상수)
     warning 종료 → 판정(slam: 구역 안이면 손실 cost [cause boss]; charge/barrage 동일; summon: 적 생성; shield: absorbFrac 지속)
           timers[p] = p.everySec
   crownBreak = true: hp가 50% 이하가 되는 첫 tick에 crown-break cue(표현 전용)
@@ -116,7 +121,7 @@ update:
 
 ## 6. 키트 효과 의미 (BT03/GR01) — 수치는 데이터, 의미는 여기서 고정
 
-패시브는 전투 시작부터, 액티브는 `activeLeft > 0` 동안(즉발형은 cast 시 1회) 적용. 같은 kind가 여러 출처면 곱(mul류) 또는 합(frac류, 상한 0.95).
+패시브는 전투 시작부터, 액티브는 `activeLeft > 0` 동안(즉발형은 cast 시 1회) 적용. 출처: leader의 kit.passive·kit.active, 각 support의 kit.supportPassive(snapshot에서 해석됨). 같은 kind가 여러 출처면 곱(mul류) 또는 합(frac류, 상한 FRAC_CAP).
 
 | kind | 의미 |
 |---|---|
@@ -147,7 +152,7 @@ V0 L2 뭉치(데이터 예): active = [damage-mul {lerp:[1.12,1.25]}, gate-add-m
 
 - 결과: `RunnerResult`(battle.ts). stars는 세션이 계산(DIP-02 §4.3). `finalHash = stateHash(state)`.
 - 투영: 분대(x,z,radius,count,specials), 엔티티 목록(적·보스·게이트·구조물·위험물·탄), HUD(troops/cap/progress/skill/boss). 렌더는 이 값만 사용(그림-충돌 일치: 반경/폭은 투영 값 그대로).
-- abort: phase lost가 아닌 `aborted` 결과(stars 0, 보상 없음, day 증가 없음).
+- abort: phase lost가 아닌 `aborted` 결과(stars 0, 보상 없음, day 증가 없음). `abort-battle(runId)`은 app이 처리한다(00 §5.3): runId 일치 확인 → `session.abort()` → 같은 명령 commit에서 active = settlement → op:settle. 세션이 없으면(복원 실패) catalog-mismatch 경로의 `abandonedResult`를 쓴다.
 
 ## 9. 생성형 encounter (campaign-v1) — HOLD 경계
 

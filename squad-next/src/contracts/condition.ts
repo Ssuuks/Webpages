@@ -22,7 +22,7 @@ export const FactSchema = z.discriminatedUnion("kind", [
   idFact("actor-present", "actor"),          // settled and not away (dispatch)
   idFact("scene-read", "scene"),             // completed to the end in a formal session
   idFact("scene-finished", "scene"),         // read OR skipped (formal)
-  idFact("feature", "feature"),              // feature unlock condition currently true
+  idFact("feature", "feature"),              // permanent latch: grant key feature:<id> exists (set by reconcile the first time unlock is true)
   idFact("ammo-unlocked", "ammo"),
   idFact("development-done", "development"),
   idFact("facility-owned", "facility"),

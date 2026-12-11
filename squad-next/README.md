@@ -13,9 +13,9 @@ AGENTS.md → [br-c-design/README](../squad/work/base-remaster/br-c-design/READM
 | src/contracts/catalog.ts | 전체 제품 catalog schema + parseCatalog 의미 검증 + scalarAt/oddsAt |
 | src/contracts/state.ts | GameState·SaveEnvelope·Active·Notice·receipt, emptyGameState, guardOf |
 | src/contracts/commands.ts | UiCommand schema, 내부 op, 거절 사유, handler 계약, 진입 표 |
-| src/contracts/battle.ts | 모드별 전투 Config/Input/Result/Projection/Cue/Checkpoint/Session |
+| src/contracts/battle.ts | 모드별 전투 Config/Input/Result/Projection/Cue/Checkpoint/Session, abandonedResult |
 | src/contracts/scene.ts | 장면 beat 전개·frameAt(순수 fold) |
-| src/contracts/query.ts | 화면 read model, GameApplication, BootState |
+| src/contracts/query.ts | 화면별 read model(Hub/Town/Growth/Economy/DefensePrep/Codex/Scene/Settlement), ActionView, GameApplication, BootState |
 | src/contracts/save.ts / ports.ts | 저장소 의미 계약 / 플랫폼 포트(entropy·clock·lifecycle·asset·audio·input) |
 | src/battle/common/math.ts | A01 RNG/게이트/반지름/volley/contact 추출(일부 이식) |
 | tests/*.test.mjs | 계약 테스트(실행 assertion) + 층 경계 검사(boundaries) |
@@ -24,7 +24,7 @@ AGENTS.md → [br-c-design/README](../squad/work/base-remaster/br-c-design/READM
 | tests/fixtures/ | 합성 catalog fixture (런타임 포함 금지) |
 
 ## 실행
-Node 22.16 이상, `npm install --ignore-scripts` 후 `npm run verify`(tsc --noEmit + node:test). TypeScript 5.8.3, zod 3.25.76 정확 고정(유일한 런타임 의존). 현재 33 pass / 0 fail / 78 todo. Vite 앱 입구·빌드·패키지 lock은 V0-01 구현 승인 후 추가한다.
+Node 22.16 이상, `npm install --ignore-scripts` 후 `npm run verify`(tsc --noEmit + node:test). TypeScript 5.8.3, zod 3.25.76 정확 고정(유일한 런타임 의존). 현재 36 pass / 0 fail / 78 todo. Vite 앱 입구·빌드·패키지 lock은 V0-01 구현 승인 후 추가한다.
 
 ## 경계 및 미결
 - 승인 데이터 컴파일러(DIP-01), IndexedDB adapter·application·정산(DIP-02), 전투·장면 런타임, 렌더러, 실제 모바일 검증은 **미구현**. 각 작업 카드의 합격 테스트로 TODO를 실제 실행으로 대체한다.

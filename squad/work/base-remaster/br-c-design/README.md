@@ -11,7 +11,7 @@
 | 1 | [00-architecture](00-architecture.md) | 모든 작업 — 디렉터리, 상태 소유, 의존 방향, 생명주기, 흐름, 오류 |
 | 2 | [01-data-contract](01-data-contract.md) | 상태/데이터를 읽거나 바꾸는 모든 작업 |
 | 3 | 해당 DIP | 작업 카드가 지정한 절만 |
-| 4 | [work-packages](work-packages.md) | 작업 카드·의존 그래프·프롬프트 |
+| 4 | [work-packages](work-packages.md) | 작업 카드·의존 그래프·프롬프트·실행 도구 배정(Claude Code·Codex·ChatGPT 채팅 단위, §7) |
 | 5 | [traceability](traceability.md) | 요구 ID → 작업 → 테스트, 레거시 A01~A21 처리 |
 | 6 | [decisions](decisions.md) | 설계 결정(DD), 사용자 결정(UD), 계약 변경 절차 |
 
@@ -40,15 +40,28 @@
 | catalog.ts | 전체 제품 catalog schema + `parseCatalog` 의미 검증 + `scalarAt`/`oddsAt` | catalog.test |
 | state.ts | GameState/SaveEnvelope/Active/Notice/receipt, `emptyGameState`, `guardOf` | state.test |
 | commands.ts | UiCommand schema, InternalOp, 거절 사유, handler 계약, ADMISSION | commands.test |
-| battle.ts | 모드별 Config/Input/Result/Projection/Cue/Checkpoint/Session | (구현 시 결정론 하네스) |
+| battle.ts | 모드별 Config/Input/Result/Projection/Cue/Checkpoint/Session, `abandonedResult` | battle.test(+구현 시 결정론 하네스) |
 | scene.ts | beatsOf/frameAt | scene.test |
-| query.ts | HubView 등 read model, GameApplication, BootState | (구현 시) |
+| query.ts | 화면별 read model(Hub/Town/Growth/Economy/DefensePrep/Codex/Scene/Settlement), ActionView, GameApplication, BootState | (구현 시) |
 | save.ts / ports.ts | 저장소 의미 계약 / 플랫폼 포트 | save-contract.suite |
 | (아키텍처) | 층 방향·순수 층 금지 API | boundaries.test |
 
-`cd squad-next && npm run verify` — 현재 33 pass, 0 fail, 78 todo(todo = 인수 HOLD 목록, PASS 아님).
+`cd squad-next && npm run verify` — 현재 36 pass, 0 fail, 78 todo(todo = 인수 HOLD 목록, PASS 아님).
 
 ## 기술 확정 vs 데이터 공급
 
 - **기술 확정(이 설계)**: 모듈·데이터 소유, 상태 구조·전이, schema, 인터페이스, 전투·사건 알고리즘, 조건/트리거 표현, 저장·정산, 에셋 연결·대체, 해금·성장·보상 구조, 오류·복구, 테스트.
 - **데이터 공급(소유 원본 승인 후, 코드 변경 없음)**: 시나리오 문장·대사, 트리거 값, 스테이지 구성, 보스 패턴 값, 스킬 수치, 가격·보상, 채택 이미지/음향 — [01 §8](01-data-contract.md).
+
+## 독립 정합성 점검 (2026-12-11)
+
+별도 검토 세션이 계약 ↔ 문서, 추적표, 알고리즘 빈칸, 결정론·정책을 대조했다(파일 수정 없이 지적만). 반영 결과:
+
+| 등급 | 지적 | 반영 |
+|---|---|---|
+| P0 | 필수 큐 차단 규칙이 문서마다 달라 교착 가능 | 앞 발생 건이 *시작 가능*할 때만 차단(commands.ts, 00 §5.2, DD05) |
+| P0 | 선택지가 있는 형식 재열람이 끝나지 않음 | 기록된 답은 탭으로 통과(DIP-03 §5, query.sceneAdvance, DD25) |
+| P0 | 메모리 커서 때문에 scene 명령이 stale | scene 명령 전 `op:scene-progress` 선저장(DD24) |
+| P0 | catalog 불일치 복구 연산 없음·판정 키 불일치 | `op:abandon-run` + `abandonedResult`, 판정 키 rulesId 하나(DD23) |
+| P1 | 정산 통지 소실, runSeq 소유, 정산/reconcile 순서·종료 판정, 만료 auto 실패, 방어 보상 표, 데이터 출처 없는 값, 스냅숏 의미, 주석 불일치, starRules 위치, 오라클 과엄격, Date 검사 누락, V1~V3 read model 부재, cancel-start/abort-battle/ack-grants 알고리즘, 인연 단계 식 | 전부 반영(DD26~DD29, query.ts 화면별 view, DIP-02/04/05/06/08 갱신, 테스트 추가) |
+| P2 | 작업 ID 표기, 필드명 오타, rulesId 식, 주석, notice 발생 지점, 이름 충돌, 단계 순서 | 반영(01 §3.1 notice 표 등) |

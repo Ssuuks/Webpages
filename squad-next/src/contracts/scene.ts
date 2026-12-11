@@ -66,5 +66,7 @@ export function frameAt(steps: readonly Step[], beat: number): PresentationFrame
 export function waitNeedsChoice(frame: PresentationFrame): boolean {
   return frame.wait !== null && frame.wait.kind === "choice";
 }
-/** Persist cadence: on choice, every PERSIST_EVERY beats, on visibility hidden, and at end. */
+/** Persist cadence of the in-memory cursor (op:scene-progress): every PERSIST_EVERY beats, on visibility
+ * hidden, and before ANY scene command (scene-choose/scene-skip commit the cursor themselves); the end
+ * commits op:scene-complete. */
 export const PERSIST_EVERY = 8;

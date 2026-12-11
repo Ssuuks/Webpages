@@ -1,11 +1,12 @@
 /** SV01/SV02 persistence port. Implemented once by platform/idb-repository.ts (V0-04).
  * State shapes live in state.ts; this file fixes the repository semantics only.
  *
- * One IDB database `squad-next`, object store `save`, single key per slot ("main").
+ * One IDB database `squad-next-save` (version 1), object store `slots`, single key per slot ("main").
  * One readwrite transaction per write; a write resolves only after `oncomplete`.
  * - initialize: never overwrites (exists -> `exists`).
- * - takeOver: CAS on revision+epoch; increments BOTH revision and writerEpoch. Explicit user/app
- *   decision (e.g. "continue here" after another tab), never an automatic retry.
+ * - takeOver: CAS on revision+epoch; increments BOTH revision and writerEpoch. The repository never
+ *   retries. The app calls it at boot (one re-read + retry if the first attempt is stale, 00 §5.1) and
+ *   on the explicit "continue here" action; it never re-takes a tab automatically after `taken-over`.
  * - commit: inside the transaction compare revision, writerEpoch and guardOf(stored) === expected
  *   (deep equal); require next.revision === expected.revision + 1 and next.writerEpoch unchanged;
  *   validate next with SaveEnvelopeSchema before put. Any mismatch -> `stale`, nothing written.

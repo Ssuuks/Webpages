@@ -29,7 +29,8 @@ expireAlarms(game, newDay):                                // settlement 하루 
   for open a (id 순), def.expireAfterDays ≠ null ∧ a.activeRunId == null ∧ newDay ≥ a.createdDay + expireAfterDays:
      pass → close(resolved, "expire") (보상 없음, alarmsResolved 증가 없음)
      fail → penalty(a); close(expired, "expire")
-     auto → resolveAuto(a, cost=무료)
+     auto → 비용 없이 판정(resolveAuto와 같은 R·odds·unitRoll 키): 성공 → success(a, "auto")
+             실패 → penalty(a); close(expired, "expire")   // 기한이 지났으므로 retryAfterFailure와 무관하게 닫는다
 ```
 - 같은 def의 open 인스턴스는 1개. blocking def의 open 인스턴스가 있으면 출격 `blocked`(fact alarm-blocking). 첫 경보의 차단 여부는 데이터(UD-02).
 
@@ -38,7 +39,9 @@ expireAlarms(game, newDay):                                // settlement 하루 
 ```
 start-defense(alarmId):            feature defense-direct, a.state open, a.activeRunId null
   runSeq += 1; runId; a.attempts += 1; a.activeRunId = runId
-  launch DefenseConfig{alarmId, encounterId: def.encounterId, guard: buildGuardSnapshot(game), loadout, maxTicks}
+  launch DefenseConfig{mode:"defense", runId, rulesId, catalogId, seed: deriveSeed(saveSeed, "run", runSeq),
+         alarmId, encounterId: def.encounterId, guard: buildGuardSnapshot(game), loadout: buildLoadoutSnapshot(game),
+         maxTicks: encounter.maxTicks}
 
 auto-defend(alarmId):              feature defense-auto, open, activeRunId null, pay(defenseRules.autoCost)
   resolveAuto(a, paid=true)
@@ -91,15 +94,15 @@ close: state, closedBy, closedDay = day; 닫힌 기록 32개 초과 시 closedDa
 init: count = encounter.startTroops (직접 방어의 병력은 encounter 데이터. 수비대 병과 power는 자동 판정용이며 직접 방어에는 guard snapshot의 classes가 특수 효과 없이 표시만 된다 — 병과별 직접 방어 효과가 승인되면 KitEffect처럼 계약 확장)
       facilities = guard.facilities 중 encounter.slotIds에 배치된 것, hp = scalarAt(facility.hp, level)
 step(input):
-  1 이동(가로, DIP-04 move), 전진 없음(방어선 z = lineZ 고정)
-  2 웨이브: elapsed ≥ waves[waveIndex].atSec → spawns 생성(먼 z에서), waveIndex+1; bossAtSec 도달 → 보스
+  1 이동(가로, DIP-04 move, clamp ±encounter.edge), 전진 없음(방어선 z = lineZ 고정)
+  2 웨이브: elapsed ≥ waves[waveIndex].atSec → spawns 생성(z = encounter.spawnZ, x="spread"면 rng 균등), waveIndex+1; bossAtSec 도달 → 보스(z = spawnZ)
   3 적 update: lineZ 방향으로 이동. 앞 슬롯(front) 시설과 같은 칸이면 시설 공격(taken += , hp ≤ 0 → broken)
-     barrier 시설이 칸을 막으면 적 정지·공격. 방어선 도달 → breaches += 1, 손실 contactCost [cause breach], 적 제거
+     barrier 시설이 칸을 막으면 적 정지·공격. 방어선 도달 → breaches += 1, 손실 contactCost(foe.hp, encounter.soldierHp) [cause breach](DIP-04 공통), 적 제거
   4 시설 update(broken 제외): turret(사격), light(사거리 내 적 표시·명중 보정), alarm-bell(첫 돌파 시 slow), supply(분대 fireMul), heal(perSec 회복)
   5 스킬·분대 사격·탄·특수병(DIP-04 9~12)
   6 보스 update(DIP-04 §5)
   7 종료: breaches ≥ breachLimit ∨ count == 0 → loss; elapsed ≥ timeLimitSec ∧ 모든 웨이브 등장 ∧ (보스 없음 ∨ 보스 처치) ∧ 화면 적 0 → win
-          tick ≥ maxTicks → loss
+          tick ≥ config.maxTicks(= encounter.maxTicks) → loss
 결과: DefenseResult{breaches, remainingTroops, facilities ledger(dealt/taken/broken)}
 ```
 - 시설 파손은 **판 안에서만**(DF03). 영구 level은 정산에서 바뀌지 않는다. 방어 실패의 영구 피해는 `failureEffects`(부상/재화)뿐이며 데이터로만 정의된다.

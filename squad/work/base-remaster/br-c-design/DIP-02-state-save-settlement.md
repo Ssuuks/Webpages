@@ -13,7 +13,7 @@
 | `domain/settlement.ts` | `settleRun(game, result, catalog): {game, notices, receipt}` 순수 |
 | `domain/reconcile.ts` | `reconcile(game, catalog): {game, notices}` 순수 고정점 |
 | `domain/grants.ts` | `applyGrant(game, grant, key, source, catalog)` 순수 |
-| `domain/facts.ts` | `factsOf(game, catalog, context?) → {readFact, readMetric}` |
+| `domain/facts.ts` | `buildFactReader(game, catalog, context?) → {readFact, readMetric}` (이름은 `condition.factsOf`와 구별) |
 
 ## 2. IndexedDB 어댑터
 
@@ -61,7 +61,8 @@ op:settle(runId):                       // guard: active = settlement{runId}
   if receipts.runs[runId] ∨ runSeqOf(runId) ≤ runFloor:  next.active = null (이미 정산) → commit
   {game, notices} = settleRun(game, active.result, catalog)
   {game, notices+} = reconcile(game, catalog)
-  next.active = null → commit           // 정산 화면은 receipts.runs[runId] + notices로 표시
+  receipts.runs[runId].notices = notices 전부(settleRun + reconcile)
+  next.active = null → commit           // 정산 화면 = settlement(runId) = receipts.runs[runId](notices 포함)
 ```
 부팅 시 active=settlement이면 즉시 `op:settle` 재실행(같은 결과, 1회만 적용 — run receipt 존재 검사).
 
@@ -69,28 +70,34 @@ op:settle(runId):                       // guard: active = settlement{runId}
 
 ```
  0 key = result.runId; receipts.runs[key] 있으면 그대로 반환(무변경)
+   newDay = day + (outcome≠aborted ∧ mode≠defense ? 1 : 0)      // 이후 단계가 쓰는 값(DD21)
  1 mode 분기 기록
     campaign/patrol: rec = stages[stageId] ?? {0,0,0}
         win  → wins+1, bestStars = max(bestStars, stars)
         loss → losses+1;  aborted → 무변경
     endless: collection.endlessRuns+1, endlessBest = max(·, segmentsCleared); relics 기록(collection)
-    defense: alarm 처리(DIP-06 §4.3)
- 2 보상(outcome ≠ aborted): rewardTable 행별 금액(§4.2) → wallet +=  (endless: rewardPerSegment × segmentsCleared)
+    defense: 경보 처리(DIP-06 §3 settlement: win → success(direct), loss → failure(direct), aborted → activeRunId만 해제)
+ 2 보상(outcome ≠ aborted):
+      campaign/patrol: stage.rewardTableId의 행별 금액(§4.2) → wallet +=
+      endless(loss만): rewardPerSegment.amount × segmentsCleared (DIP-05 §6)
+      defense: 보상 표 없음 — 보상은 경보 successGrants × rewardMul.direct(1단계에서 지급)
  3 win 후속(campaign/patrol):
       stage.winMilestones 중 없는 것 → milestones[id] = {day: newDay}
       rec.wins가 이번에 0→1 이고 grants[first-win:stageId] 없음:
          grants[first-win:stageId] 기록; stage.firstWinGrants 각각 applyGrant(key: grant 고유 키)
- 4 day: newDay = day + (outcome≠aborted ∧ mode≠defense ? 1 : 0)
- 5 newDay > day 이면 하루 경과 처리(순서 고정):
+ 4 day: counters.day = newDay
+ 5 newDay > day(이전 값) 이면 하루 경과 처리(순서 고정):
       a 파견 귀환: returnDay ≤ newDay 인 항목을 id 순으로 처리(DIP-08 §6)
       b 부상 회복: injuredUntilDay ≤ newDay → null
       c 상점 per-day 구매 키 중 day < newDay 인 것 삭제
       d 경보: expireAlarms(DIP-06 §2) — 새 경보 생성은 이어지는 reconcile에서
- 6 인연 점수(outcome≠aborted, feature bond latch 있음): result.leaderId +sortieLead, result.supportIds(중복·leader 제외) +sortieSupport
-      defense 직접 승리: leader +defenseLead
+      e 일상: town-pool 발생 건 생성(DIP-03 §6.1)
+ 6 인연 점수(outcome≠aborted, feature bond latch 있음; addPoints는 소유 캐릭터만):
+      campaign/patrol/endless: result.leaderId +sortieLead, result.supportIds(중복·leader 제외) +sortieSupport
+      defense: win일 때만 result.leaderId +defenseLead(지원 점수 없음)
  7 트리거 이벤트 수집(순서대로): after-win(win, context=결과), milestone(3에서 새로 생긴 것), grant(3에서 새 actor),
       npc-stage(새 단계), alarm(created/resolved/failed) → story.createOccurrences(events)   (DIP-03 §3)
- 8 receipt = {runId, mode, stageId, alarmId, outcome, stars, rewards, grantKeys(이번에 새로 생긴 키), day:newDay, resultHash: result.finalHash}
+ 8 receipt = {runId, mode, stageId, alarmId, outcome, stars, rewards, grantKeys(이번에 새로 생긴 키), day:newDay, resultHash: result.finalHash, notices(op:settle이 reconcile 후 채움)}
     receipts.runs[runId] = receipt; 64개 초과 시 runSeq 오름차순으로 가장 오래된 것 삭제, runFloor = max(삭제된 runSeq)
 ```
 
@@ -113,17 +120,20 @@ row ∈ table.win (win) 또는 table.loss (loss):
 
 ```
 for iter in 1..16:
-  changed = false; events = []
-  1 feature latch: catalog.features 순서대로 grants[feature:id] 없고 eligible(unlock) → 기록, notice, changed
-  2 grant rules: catalog.grantRules 순서대로 grants[rule:id] 없고 eligible(when) → grants 적용(각 grant 고유 키도 검사),
-       새 actor/npc 단계는 events에 추가, changed
-  3 경보 생성: DIP-06 §2 createAlarms(milestone/rhythm, alarmClock 기반); 해금된 수비대 병과·장비·총기 level 1 생성(DIP-06 §4, DIP-08 §3)
-  4 인연 공개: DIP-03 §6.2 (revealed 증가 + bond 장면 occurrence)
-  5 모닥불: DIP-03 §6.3 (nextDay 초기화 / due 시 occurrence)
-  6 events → story.createOccurrences(events)
+  before = game
+  0 stale/latePolicy: 미시작 occurrence 중 scene.stale ≠ null ∧ eligible(stale) → defer/recall/omit(DIP-03 §4)
+  1 feature latch: catalog.features 순서대로 grants[feature:id] 없고 eligible(unlock) → 기록, notice
+  2 grant rules: catalog.grantRules 순서대로 grants[rule:id] 없고 eligible(when) → grants 적용(각 grant 고유 키도 검사);
+       새 actor/npc 단계 이벤트 → 즉시 story.createOccurrences(events)
+  3 경보 생성: DIP-06 §2 createAlarms(milestone/rhythm, alarmClock 기반; alarm(created) occurrence 즉시 생성);
+       해금된 수비대 병과·장비·총기 level 1 생성(DIP-06 §4, DIP-08 §3)
+  4 인연 공개: DIP-03 §6.2 (revealed 증가 + bond 장면 occurrence 즉시 생성)
+  5 모닥불: DIP-03 §6.3 (nextDay 초기화 / due 시 occurrence 즉시 생성)
+  changed = canonicalJson(game) ≠ canonicalJson(before)      // 어느 단계든 바뀌면 다시 반복(구현은 dirty flag로 대체 가능, 결과 동일)
   if !changed: return
 throw ContractError("reconcile did not converge")   // 데이터 순환. 명령은 invalid로 실패, 저장 무변경
 ```
+- 같은 반복 안에서 occurrence 생성 순서(=필수 큐 순서) = 단계 순서 2 → 3 → 4 → 5. settleRun 7단계의 이벤트는 reconcile 전에 이미 생성되어 큐 앞쪽에 있다.
 - 조건 평가는 매 단계 최신 game으로 한다(같은 반복 안에서 앞 단계 결과가 보인다).
 - reconcile은 day를 바꾸지 않는다(하루 경과는 settlement만).
 
@@ -132,6 +142,14 @@ throw ContractError("reconcile did not converge")   // 데이터 순환. 명령�
 - `receipts.commands[commandId] = {commandId, kind, revision, notices}`. 같은 commandId 재전송 → 쓰기 없이 원래 receipt(`replayed:true`).
 - commandId는 UI가 생성(`crypto.randomUUID()` 앞 32자 또는 카운터+탭 id). 같은 버튼 연타는 같은 commandId를 재사용하지 않으므로 두 번째는 `expectedRevision` 불일치로 `stale`(이중 구매 방지).
 - 가지치기: 256 초과 시 revision 오름차순 삭제. 256개 이전 명령의 재전송은 revision 검사에서 stale로 거절된다(안전).
+
+`ack-grants(grantKeys)` [ADMISSION any]:
+```
+각 key: receipts.grants[key] 없음 ∨ 접두사가 ack 대상(actor: npc: rule: dev: feature:) 아님 → 명령 전체 invalid(무변경)
+        content.acks[key] 있음 → 건너뜀(멱등)
+        그 외 → content.acks[key] = true
+지급·해금·장면 상태는 바꾸지 않는다(ST03: ack는 표시 확인일 뿐).
+```
 
 ## 7. 실패 주입 시나리오와 기대 (V11~V15, Q02, Q06)
 

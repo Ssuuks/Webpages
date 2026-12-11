@@ -28,6 +28,13 @@ D01~D08(사용자 승인)은 다시 열지 않는다. 아래 DD는 설계 총괄
 | DD20 | 승인 전에는 authored encounter만 사용(생성기 campaign-v1은 계약 확장 후) | A03 H |
 | DD21 | 포기(aborted)·방어전·자동/위임은 day를 올리지 않는다 | 파견/모닥불/경보 시간 착취 방지(UD-04/06 기본안) |
 | DD22 | 상점은 소유/NPC 지급 불가, 호출은 소유 캐릭터 조각만, 보장 개발은 쪽지·소유·인연 조건 불가(parseCatalog) | GR03/GR04 히든 우회 0 |
+| DD23 | 진행 중 활동의 catalog 호환 판정 키는 `rulesId` 하나. 불일치 시 유일한 복구 = `op:abandon-run`(`abandonedResult`로 aborted 정산) | 대사 수정으로 전투가 끊기지 않음, 다른 규칙 재개 0(Q07) |
+| DD24 | 장면 커서는 메모리에서 진행하고, scene 명령 전·8 beat마다·hidden 때 `op:scene-progress`로 먼저 저장 | scene 명령 신선도 비교가 항상 같은 값 |
+| DD25 | 기록된 선택이 있는 choice beat(재열람·복구)는 탭으로 지나간다. 효과는 첫 열람 응답 때만 | 재열람 완료 가능(EV07-a), 보상 1회 |
+| DD26 | reconcile은 단계 안에서 즉시 occurrence를 만들고(순서 2→3→4→5), 반복 종료 판정은 상태 전체 비교 | 큐 순서 결정론, 멱등 |
+| DD27 | 정산 통지는 run receipt의 `notices`에 저장해 `settlement(runId)`가 active=null 뒤에도 같은 화면을 만든다 | 재부팅 후에도 정산 화면 재현 |
+| DD28 | `starRules`는 catalog 최상위, `growth.heroLevel/heroRank`는 null 허용(명령 locked). 성급 효과 = 레벨 상한(`rankCap`)뿐 | V0 catalog가 미승인 성장 수치를 요구하지 않음(HL01) |
+| DD29 | 스냅숏의 `gun.damage`는 레벨 반영 완료값, support는 `kit.supportPassive`만 적용 | 이중 적용·해석 차이 제거 |
 
 ## 2. 사용자 결정 목록 (UD)
 

@@ -18,7 +18,8 @@
 !feature(endless) → locked; NEEDS_CLEAR_FLOW 검사(app)
 runSeq += 1; seed = deriveSeed(saveSeed, "run", runSeq)
 cardIds = cards.filter(eligible(unlock)) ; relicIds = relics.filter(eligible(unlock))   // 시작 시점 고정
-launch EndlessConfig{mode:"endless", encounterId: rules.encounterId, troopCap, maxTicks, cardIds, relicIds, loadout}
+launch EndlessConfig{mode:"endless", runId, rulesId, catalogId, seed, encounterId: rules.encounterId,
+       troopCap: rules.troopCap, maxTicks: rules.maxTicks, cardIds, relicIds, loadout: buildLoadoutSnapshot(game)}
 ```
 
 ## 3. 상태와 tick
@@ -35,7 +36,7 @@ step(input):
   phase run: DIP-04 §4의 1~13 순서 그대로(코스 = 현재 plan)
   runTicks += 1
   구간 끝(segZ ≥ plan.length): segmentsCleared += 1
-     plan.boss ∧ 보스 처치 → bossesDefeated += 1, 보급(segSupply) → phase offer(options = draw)
+     plan.boss ∧ 보스 처치 → bossesDefeated += 1, 보급 count = min(troopCap, count + floor(count × rules.bossSupplyFrac)) → phase offer(options = draw, rerollsLeft = rules.rerollsPerOffer)
      보스 구간 아님 → 다음 구간 생성(제시 없음) — 제시 주기는 보스 처치 후(레거시 BUILD 동작)
   count == 0 ∨ runTicks ≥ maxTicks → lost(무한모드는 항상 loss 또는 aborted로 끝난다)
 ```
@@ -68,7 +69,7 @@ apply(card): stacks+1, effect 적용(mods):
 apply(relic): relics.push, effects 적용
 synergy: 모든 requires 카드 stacks ≥1 이 되는 순간 effects 1회 적용(시너지별 1회)
 ```
-리롤은 제시당 `rulesPerOffer` 회. 선택 대기 중 시뮬 정지(V22: maxTicks는 runTicks만 계산).
+리롤은 제시당 `rules.rerollsPerOffer` 회. 선택 대기 중 시뮬 정지(V22: maxTicks는 runTicks만 계산).
 
 ## 6. 정산 (DIP-02 §4.1 확장)
 

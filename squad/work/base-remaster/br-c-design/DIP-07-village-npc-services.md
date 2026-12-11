@@ -1,6 +1,6 @@
 # DIP-07 — 마을·NPC·서비스·외형
 
-요구: TW01, TW02, TW03, ST01, GR03(서비스 접근), GR04(서비스 경유 거래) · 단계: V1(P01 L15 최초 개방, 보리 정착/의료) → V2(촌장·경보 표시·수비대 서비스) → V3(쪽지·짤랑·으뜸·딸깍 서비스, 장식) · 코드 계약: `catalog.ts`(Location/VisualTier/Building/Service/Decor/TownRules, ActorDef.npc), `state.ts`(npc, village, dispatch), `query.ts`(HubView)
+요구: TW01, TW02, TW03, ST01, GR03(서비스 접근), GR04(서비스 경유 거래) · 단계: V1(P01 L15 최초 개방, 보리 정착/의료) → V2(촌장·경보 표시·수비대 서비스) → V3(쪽지·짤랑·으뜸·딸깍 서비스, 장식) · 코드 계약: `catalog.ts`(Location/VisualTier/Building/Service/Decor/TownRules, ActorDef.npc), `state.ts`(npc, village, dispatch), `query.ts`(HubView, TownView, ServiceView)
 
 ## 1. 모듈
 
@@ -8,7 +8,7 @@
 |---|---|
 | `domain/roster.ts` | npc 생애주기 전이(grants 경유), `isPresent` |
 | `domain/village.ts` | 서비스 자격, 명령-서비스 게이트, 장식 명령, 외형 단계 계산, 마을 view 데이터 |
-| `app/query.ts` | `HubView`/마을 view 조립(공개 규칙 적용) |
+| `app/query.ts` | `HubView`·`TownView` 조립(공개 규칙 적용, ServiceView.state open/locked/absent) |
 | `ui/town/*`, `render/town/*` | 지도·동선·NPC 배치 표시(DIP-09) |
 
 ## 2. NPC 생애주기와 전투 소유의 분리 (ST01)
@@ -63,7 +63,7 @@ kindAvailable(kind) = ∃ svc of kind: serviceAvailable(svc)
 
 | 대상 | 판정 |
 |---|---|
-| town.js, townworld.js L360 graphOf/L370 route/L443 bakeGround/L616 layoutTownDecor/L662 createTownWorld | P/R → render/town(그래프·동선·지형·캐시), 잠금/등장 판단은 제거하고 HubView 사용 |
+| town.js, townworld.js L360 graphOf/L370 route/L443 bakeGround/L616 layoutTownDecor/L662 createTownWorld | P/R → render/town(그래프·동선·지형·캐시), 잠금/등장 판단은 제거하고 TownView 사용 |
 | townscene.js, townart.js, settlementart.js | P(표시 자산) |
 | village.js, brstate.js | X/R(사례만) |
 
@@ -77,4 +77,4 @@ kindAvailable(kind) = ∃ svc of kind: serviceAvailable(svc)
 | TW02-b | develop: 제공자 NPC 정착만으로 가능(소유·쪽지·인연 0) — I08 |
 | TW01-a | 외형 단계 변화가 cap/가격에 영향 없음(같은 상태에서 cap 동일) |
 | TW03-a | 필수 서비스 available 조건에 선택 장면 read 사용 시 release compile 실패 |
-| V20 | town latch 전 HubView에 마을/서비스/미공개 actor 없음 |
+| V20 | town latch 전 `town()` = null, HubView에 서비스/미공개 actor 없음 |

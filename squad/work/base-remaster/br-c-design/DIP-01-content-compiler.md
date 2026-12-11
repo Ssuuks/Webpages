@@ -78,14 +78,14 @@ compile(profile: "dev"|"release", mode: "write"|"check"):
       b. 모든 stage에 대해 before-stage/after-win 트리거 장면의 stage 참조가 같은 world 진행 순서와 모순되지 않음(정보성 경고)
       c. release: provisional 0건, approved-without-runtime 중 required 진행 장면 0건, 필수 에셋 사용처 미해결 0건
       d. 조건이 참조하는 stage-set이 complete=false면 그 조건을 쓰는 grant rule 목록 경고(I09: 미완료 집합 지급 불가 확인)
- 8 rulesId = "r-" + stateHash(canonicalJson(RULE_SECTIONS))     // 전투·경제 규칙 섹션만
+ 8 rulesId = "r-" + stateHash(canonicalJson({engine: ENGINE_RULES_VERSION, rules: RULE_SECTIONS}))   // 엔진 물리 상수 버전 + 전투·경제 규칙 섹션(DD14)
    catalogId = "c-" + stateHash(canonicalJson(catalog with ids blanked))
    sourceDigest = stateHash(canonicalJson(sources의 각 파일 sha256 목록))
  9 mode write: public/catalog.json, content/catalog.lock.json(catalogId, rulesId, sourceDigest, 파일별 sha256, 보고서 요약)
    mode check: 재계산 결과와 lock/catalog.json 비교, 다르면 exit 1 + 차이 요약(Q07 stale build)
 ```
 
-`RULE_SECTIONS` = stages(트리거 무관 필드), encounters, enemies, bosses, guns, ammo, specials, kits, growth, rewardTables, endless, cards, relics, synergies, mutators, defenseEncounters, defenseRules, guardClasses, facilities, slots, equipment. 대사/장면/에셋/힌트만 바뀌면 rulesId는 그대로(진행 중 전투 유지 가능).
+`RULE_SECTIONS` = stages(트리거 무관 필드), encounters, enemies, bosses, guns, ammo, specials, kits, growth, starRules, rewardTables, endless, cards, relics, synergies, mutators, defenseEncounters, defenseRules, guardClasses, facilities, slots, equipment. `ENGINE_RULES_VERSION`은 `battle/common/constants.ts`의 정수(컴파일러가 import 없이 읽도록 `content/engine-rules-version.json`에도 같은 값을 두고 `--check`가 둘의 일치를 검사). 대사/장면/에셋/힌트만 바뀌면 rulesId는 그대로(진행 중 전투 유지 가능).
 
 ## 5. 런타임 적재
 
