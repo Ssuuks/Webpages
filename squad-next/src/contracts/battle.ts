@@ -114,7 +114,12 @@ export type BattleResult = RunnerResult | EndlessResult | DefenseResult;
 type Pos2 = Readonly<{ id: number; x: number; z: number }>;
 export type EntityProjection = Pos2 & (
   | Readonly<{ kind: "enemy"; enemyId: string; hp: number; maxHp: number; radius: number; state: "move" | "attack" | "stun" | "dying" }>
-  | Readonly<{ kind: "boss"; bossId: string; hp: number; maxHp: number; radius: number; phase: number; warn: string | null }>
+  | Readonly<{ kind: "boss"; bossId: string; hp: number; maxHp: number; radius: number; phase: number; warn: string | null;
+      /** 2026-12-11 사용자 확인 (PR #261): squad-centre hit ranges being warned, clipped to the road (legacy
+       * slamZone L150 "화면도 이 범위를 빨갛게 그린다"); slam/charge one zone, barrage one per spit in flight. */
+      warnZones: readonly Readonly<{ x0: number; x1: number; leftSec: number }>[];
+      shield: Readonly<{ leftSec: number; absorbFrac: number }> | null;
+      action: "walk" | "hold" | "dash" | "stun" | "clash" }>
   | Readonly<{ kind: "gate"; op: "add" | "mul" | "div"; value: number; width: number }>
   | Readonly<{ kind: "fire-gate"; value: number; max: number; width: number }>
   | Readonly<{ kind: "wall" | "crate" | "cage" | "door"; hp: number; maxHp: number; width: number; specialId: string | null }>
