@@ -8300,12 +8300,19 @@
         "path": "squad/art-concepts/remaster/batches/A43/boss_city-normal-11f-v01.png",
         "mime": "image/png",
         "bytes": 135499,
-        "gitBlobSha": "a8b53a816f9ce58b740e438ef25339f0c53b4306"
+        "gitBlobSha": "a8b53a816f9ce58b740e438ef25339f0c53b4306",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A43/boss_city-normal-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A43/manifest.json",
+          "recordId": "boss_city-normal-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8326,12 +8333,19 @@
         "path": "squad/art-concepts/remaster/batches/A43/boss_city-rage-11f-v01.png",
         "mime": "image/png",
         "bytes": 135499,
-        "gitBlobSha": "39e45d30083e7bd342bc874dd0d0385a7d77475e"
+        "gitBlobSha": "39e45d30083e7bd342bc874dd0d0385a7d77475e",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A43/boss_city-rage-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A43/manifest.json",
+          "recordId": "boss_city-rage-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8352,12 +8366,19 @@
         "path": "squad/art-concepts/remaster/batches/A44/boss_forest-normal-11f-v01.png",
         "mime": "image/png",
         "bytes": 135463,
-        "gitBlobSha": "71ec9fbfd4a153ca52b53d63f035ef04e45fe636"
+        "gitBlobSha": "71ec9fbfd4a153ca52b53d63f035ef04e45fe636",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A44/boss_forest-normal-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A44/manifest.json",
+          "recordId": "boss_forest-normal-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8378,12 +8399,19 @@
         "path": "squad/art-concepts/remaster/batches/A44/boss_forest-rage-11f-v01.png",
         "mime": "image/png",
         "bytes": 135463,
-        "gitBlobSha": "527cfa73f001e1b8483151d242a69f218b6a746c"
+        "gitBlobSha": "527cfa73f001e1b8483151d242a69f218b6a746c",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A44/boss_forest-rage-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A44/manifest.json",
+          "recordId": "boss_forest-rage-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8404,12 +8432,19 @@
         "path": "squad/art-concepts/remaster/batches/A45/boss_lava-normal-11f-v01.png",
         "mime": "image/png",
         "bytes": 135364,
-        "gitBlobSha": "850e958c9ce3a7c2b2f6c73a2ebda474c2a7b6df"
+        "gitBlobSha": "850e958c9ce3a7c2b2f6c73a2ebda474c2a7b6df",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A45/boss_lava-normal-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A45/manifest.json",
+          "recordId": "boss_lava-normal-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8430,12 +8465,19 @@
         "path": "squad/art-concepts/remaster/batches/A45/boss_lava-rage-11f-v01.png",
         "mime": "image/png",
         "bytes": 135364,
-        "gitBlobSha": "fb72ca09d9498c5f1cda7d0daa6ea3f16c13fae6"
+        "gitBlobSha": "fb72ca09d9498c5f1cda7d0daa6ea3f16c13fae6",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A45/boss_lava-rage-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A45/manifest.json",
+          "recordId": "boss_lava-rage-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8456,12 +8498,19 @@
         "path": "squad/art-concepts/remaster/batches/A46/boss_park-normal-11f-v01.png",
         "mime": "image/png",
         "bytes": 135436,
-        "gitBlobSha": "200b62d4e22d48ec4ba73578baa1f87349d7fb28"
+        "gitBlobSha": "200b62d4e22d48ec4ba73578baa1f87349d7fb28",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A46/boss_park-normal-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A46/manifest.json",
+          "recordId": "boss_park-normal-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8482,12 +8531,19 @@
         "path": "squad/art-concepts/remaster/batches/A46/boss_park-rage-11f-v01.png",
         "mime": "image/png",
         "bytes": 135436,
-        "gitBlobSha": "32201d43b9622025a38c6e3d91e5c98647e7f765"
+        "gitBlobSha": "32201d43b9622025a38c6e3d91e5c98647e7f765",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A46/boss_park-rage-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A46/manifest.json",
+          "recordId": "boss_park-rage-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8508,12 +8564,19 @@
         "path": "squad/art-concepts/remaster/batches/A47/boulder-2x-v01.png",
         "mime": "image/png",
         "bytes": 5378,
-        "gitBlobSha": "9d27b3e47bcee021b0a04214476a9dd75ef08217"
+        "gitBlobSha": "9d27b3e47bcee021b0a04214476a9dd75ef08217",
+        "width": 44,
+        "height": 30
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A47/boulder-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/manifest.json",
+          "recordId": "boulder-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8534,12 +8597,19 @@
         "path": "squad/art-concepts/remaster/batches/A47/drum-2x-v01.png",
         "mime": "image/png",
         "bytes": 6338,
-        "gitBlobSha": "96e1658345310fe2c1e76927d4487bf9846aacd0"
+        "gitBlobSha": "96e1658345310fe2c1e76927d4487bf9846aacd0",
+        "width": 52,
+        "height": 30
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A47/drum-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/manifest.json",
+          "recordId": "drum-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8560,12 +8630,19 @@
         "path": "squad/art-concepts/remaster/batches/A47/drumRoll-2x-v01.png",
         "mime": "image/png",
         "bytes": 7574,
-        "gitBlobSha": "ecb61d8430176759de8071c012583fd11e23a3e8"
+        "gitBlobSha": "ecb61d8430176759de8071c012583fd11e23a3e8",
+        "width": 104,
+        "height": 18
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A47/drumRoll-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/manifest.json",
+          "recordId": "drumRoll-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8586,12 +8663,19 @@
         "path": "squad/art-concepts/remaster/batches/A47/landmine-2x-v01.png",
         "mime": "image/png",
         "bytes": 1838,
-        "gitBlobSha": "225b6824b2f45e78c9d0f5d0d132bb03d21a635c"
+        "gitBlobSha": "225b6824b2f45e78c9d0f5d0d132bb03d21a635c",
+        "width": 44,
+        "height": 10
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A47/landmine-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/manifest.json",
+          "recordId": "landmine-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8612,12 +8696,19 @@
         "path": "squad/art-concepts/remaster/batches/A47/riotShield-2x-v01.png",
         "mime": "image/png",
         "bytes": 752,
-        "gitBlobSha": "165ec89a4190694ce5cc22b95356f77e0ee01415"
+        "gitBlobSha": "165ec89a4190694ce5cc22b95356f77e0ee01415",
+        "width": 14,
+        "height": 12
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A47/riotShield-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/manifest.json",
+          "recordId": "riotShield-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8638,12 +8729,19 @@
         "path": "squad/art-concepts/remaster/batches/A47/saw-2x-v01.png",
         "mime": "image/png",
         "bytes": 18598,
-        "gitBlobSha": "bc2f3f2003cc74f9afb4bb02f69befecc5a9cd0e"
+        "gitBlobSha": "bc2f3f2003cc74f9afb4bb02f69befecc5a9cd0e",
+        "width": 136,
+        "height": 34
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A47/saw-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/manifest.json",
+          "recordId": "saw-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8664,12 +8762,19 @@
         "path": "squad/art-concepts/remaster/batches/A48/boomfx-2x-v01.png",
         "mime": "image/png",
         "bytes": 12908,
-        "gitBlobSha": "3c2eb677b3646e43bb58f80d648858f15af4bf5a"
+        "gitBlobSha": "3c2eb677b3646e43bb58f80d648858f15af4bf5a",
+        "width": 80,
+        "height": 40
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A48/boomfx-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A48/manifest.json",
+          "recordId": "boomfx-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8690,12 +8795,19 @@
         "path": "squad/art-concepts/remaster/batches/A48/bottle-2x-v01.png",
         "mime": "image/png",
         "bytes": 1232,
-        "gitBlobSha": "1b9720b01a73fd8cafbec118b792d3d547fdc1d8"
+        "gitBlobSha": "1b9720b01a73fd8cafbec118b792d3d547fdc1d8",
+        "width": 24,
+        "height": 12
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A48/bottle-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A48/manifest.json",
+          "recordId": "bottle-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8716,12 +8828,19 @@
         "path": "squad/art-concepts/remaster/batches/A48/puff-2x-v01.png",
         "mime": "image/png",
         "bytes": 25708,
-        "gitBlobSha": "cb8f72dcedf9455c3f9d39015731af358d1d3d9f"
+        "gitBlobSha": "cb8f72dcedf9455c3f9d39015731af358d1d3d9f",
+        "width": 160,
+        "height": 40
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A48/puff-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A48/manifest.json",
+          "recordId": "puff-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8742,12 +8861,19 @@
         "path": "squad/art-concepts/remaster/batches/A48/rocketShot-2x-v01.png",
         "mime": "image/png",
         "bytes": 656,
-        "gitBlobSha": "292b388c1b4c85c2b6e39cc5eb35442454e4e4da"
+        "gitBlobSha": "292b388c1b4c85c2b6e39cc5eb35442454e4e4da",
+        "width": 12,
+        "height": 12
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A48/rocketShot-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A48/manifest.json",
+          "recordId": "rocketShot-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8768,12 +8894,19 @@
         "path": "squad/art-concepts/remaster/batches/A55/face-cat-portrait-palette-v01.png",
         "mime": "image/png",
         "bytes": 7298,
-        "gitBlobSha": "81fb0c9a7ce249822010f63d6671adcea2eff27e"
+        "gitBlobSha": "81fb0c9a7ce249822010f63d6671adcea2eff27e",
+        "width": 60,
+        "height": 30
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A55/face-cat-portrait-palette-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A55/manifest.json",
+          "recordId": "face-cat-portrait-palette-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8794,12 +8927,19 @@
         "path": "squad/art-concepts/remaster/batches/A55/face-fox-portrait-palette-v01.png",
         "mime": "image/png",
         "bytes": 7298,
-        "gitBlobSha": "095585982815d01091e12edc5bbbda7a98877ff9"
+        "gitBlobSha": "095585982815d01091e12edc5bbbda7a98877ff9",
+        "width": 60,
+        "height": 30
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A55/face-fox-portrait-palette-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A55/manifest.json",
+          "recordId": "face-fox-portrait-palette-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8820,12 +8960,19 @@
         "path": "squad/art-concepts/remaster/batches/A55/face-newt-portrait-palette-v01.png",
         "mime": "image/png",
         "bytes": 7298,
-        "gitBlobSha": "1301728bae3ddb8333be66cbba1ed2f1298fd448"
+        "gitBlobSha": "1301728bae3ddb8333be66cbba1ed2f1298fd448",
+        "width": 60,
+        "height": 30
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A55/face-newt-portrait-palette-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A55/manifest.json",
+          "recordId": "face-newt-portrait-palette-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8846,12 +8993,19 @@
         "path": "squad/art-concepts/remaster/batches/A55/face-penguin-portrait-palette-v01.png",
         "mime": "image/png",
         "bytes": 7298,
-        "gitBlobSha": "3b612428aead38a6ac5fac58bcfe3261d64be8db"
+        "gitBlobSha": "3b612428aead38a6ac5fac58bcfe3261d64be8db",
+        "width": 60,
+        "height": 30
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A55/face-penguin-portrait-palette-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A55/manifest.json",
+          "recordId": "face-penguin-portrait-palette-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -8872,12 +9026,19 @@
         "path": "squad/art-concepts/remaster/batches/A55/face-puppy-portrait-palette-v01.png",
         "mime": "image/png",
         "bytes": 7298,
-        "gitBlobSha": "6cd26dd748a6d0126e7b10ce38d275a9d085ad47"
+        "gitBlobSha": "6cd26dd748a6d0126e7b10ce38d275a9d085ad47",
+        "width": 60,
+        "height": 30
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A55/face-puppy-portrait-palette-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A55/manifest.json",
+          "recordId": "face-puppy-portrait-palette-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -15228,6 +15389,16 @@
           "path": "squad/assets/town/hud-icons.webp",
           "recordId": "git-tree",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A56/manifest.json",
+          "recordId": "squad/assets/town/hud-icons.webp",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A57/manifest.json",
+          "recordId": "squad/assets/town/hud-icons.webp",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
       "legacyMetadata": {
@@ -15253,6 +15424,11 @@
         {
           "path": "squad/assets/town/portraits.webp",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A57/manifest.json",
+          "recordId": "squad/assets/town/portraits.webp",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -15595,6 +15771,11 @@
         },
         {
           "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+          "recordId": "squad/assets/town/town-cast.webp",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A57/manifest.json",
           "recordId": "squad/assets/town/town-cast.webp",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
@@ -29271,6 +29452,1921 @@
             ]
           },
           "assetId": "legacy.art.concepts.remaster.batches.A42.boss.snow.rage.11f.v01.png.c5bf71ca5f5b"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A43/manifest.json",
+      "gitBlobSha": "6fea606a228262bc575ade1897ee3a9892bd17a0",
+      "metadata": {
+        "id": "A43",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/bosses.js",
+          "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+          "sheet": "boss_city"
+        },
+        "checks": {
+          "alpha": "exact source mask verified by re-fetching both committed PNG files and decoding indexed pixels; blank cell transparent",
+          "footline": 101,
+          "anchorRaw": [
+            54,
+            103
+          ],
+          "runtimeOutlinedAnchor": [
+            55,
+            105
+          ],
+          "crownAnchors": [
+            [
+              0,
+              -81,
+              0
+            ],
+            [
+              0,
+              -80,
+              0
+            ],
+            [
+              0,
+              -81,
+              0
+            ],
+            [
+              0,
+              -80,
+              0
+            ],
+            [
+              0,
+              -82,
+              0
+            ],
+            [
+              0,
+              -78,
+              0
+            ],
+            [
+              0,
+              -85,
+              0
+            ],
+            [
+              0,
+              -86,
+              0
+            ],
+            [
+              0,
+              -82,
+              0
+            ],
+            [
+              0,
+              -83,
+              0
+            ],
+            [
+              -12,
+              -70,
+              1
+            ]
+          ],
+          "lod": [
+            1,
+            0.75,
+            0.5,
+            0.33
+          ],
+          "lodNonemptyAllPosesBothVariants": true,
+          "normalRageWalk0MeanDeltaE76": 22.58,
+          "normalPaletteMinSemanticDeltaE76": 22.15,
+          "ragePaletteMinSemanticDeltaE76": 22.15,
+          "committedPNGRecheck": {
+            "ref": "ea12181400ecd32b701776aabfd96132f279cca2",
+            "normalAndRage": true,
+            "opaquePixelsPerSheet": 69830,
+            "changedRGBPixelsPerSheet": 8974
+          }
+        },
+        "limits": [
+          "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+          "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+          "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+        ],
+        "method": "Code-rendered frames with directional internal material highlight/shadow and restrained texture; same source alpha and pose geometry. Existing detail palette and outer contour retained. Normal and rage variants use corresponding code palettes with semantic distance guard; no generative image or external reference used."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A43/boss_city-normal-11f-v01.png",
+          "metadata": {
+            "name": "boss_city-normal-11f-v01.png",
+            "sha": "a8b53a816f9ce58b740e438ef25339f0c53b4306",
+            "variant": "normal",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A43.boss.city.normal.11f.v01.png.a8b53a816f9c"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A43/boss_city-rage-11f-v01.png",
+          "metadata": {
+            "name": "boss_city-rage-11f-v01.png",
+            "sha": "39e45d30083e7bd342bc874dd0d0385a7d77475e",
+            "variant": "rage",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A43.boss.city.rage.11f.v01.png.39e45d30083e"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A44/manifest.json",
+      "gitBlobSha": "e526b2d70d8e609054d88ee04d88fcf4d6fad554",
+      "metadata": {
+        "id": "A44",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/bosses.js",
+          "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+          "sheet": "boss_forest"
+        },
+        "checks": {
+          "alpha": "exact source mask verified by re-fetching both committed PNG files and decoding indexed pixels; blank cell transparent",
+          "footline": 101,
+          "anchorRaw": [
+            54,
+            103
+          ],
+          "runtimeOutlinedAnchor": [
+            55,
+            105
+          ],
+          "crownAnchors": [
+            [
+              0,
+              -87,
+              0
+            ],
+            [
+              0,
+              -85,
+              0
+            ],
+            [
+              0,
+              -87,
+              0
+            ],
+            [
+              0,
+              -85,
+              0
+            ],
+            [
+              0,
+              -88,
+              0
+            ],
+            [
+              0,
+              -84,
+              0
+            ],
+            [
+              0,
+              -87,
+              0
+            ],
+            [
+              0,
+              -88,
+              0
+            ],
+            [
+              0,
+              -88,
+              0
+            ],
+            [
+              0,
+              -85,
+              0
+            ],
+            [
+              -4,
+              -71,
+              1
+            ]
+          ],
+          "lod": [
+            1,
+            0.75,
+            0.5,
+            0.33
+          ],
+          "lodNonemptyAllPosesBothVariants": true,
+          "normalRageWalk0MeanDeltaE76": 21.93,
+          "normalPaletteMinSemanticDeltaE76": 24.42,
+          "ragePaletteMinSemanticDeltaE76": 22.96,
+          "committedPNGRecheck": {
+            "ref": "ea12181400ecd32b701776aabfd96132f279cca2",
+            "normalAndRage": true,
+            "opaquePixelsPerSheet": 81796,
+            "changedRGBPixelsPerSheet": 17152
+          }
+        },
+        "limits": [
+          "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+          "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+          "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+        ],
+        "method": "Code-rendered frames with directional internal material highlight/shadow and restrained texture; same source alpha and pose geometry. Existing detail palette and outer contour retained. Normal and rage variants use corresponding code palettes with semantic distance guard; no generative image or external reference used."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A44/boss_forest-normal-11f-v01.png",
+          "metadata": {
+            "name": "boss_forest-normal-11f-v01.png",
+            "sha": "71ec9fbfd4a153ca52b53d63f035ef04e45fe636",
+            "variant": "normal",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A44.boss.forest.normal.11f.v01.png.71ec9fbfd4a1"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A44/boss_forest-rage-11f-v01.png",
+          "metadata": {
+            "name": "boss_forest-rage-11f-v01.png",
+            "sha": "527cfa73f001e1b8483151d242a69f218b6a746c",
+            "variant": "rage",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A44.boss.forest.rage.11f.v01.png.527cfa73f001"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A45/manifest.json",
+      "gitBlobSha": "615e01b68fb577e6075d33653cd03cfce91c48ef",
+      "metadata": {
+        "id": "A45",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/bosses.js",
+          "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+          "sheet": "boss_lava"
+        },
+        "checks": {
+          "alpha": "exact source mask verified by re-fetching both committed PNG files and decoding indexed pixels; blank cell transparent",
+          "footline": 101,
+          "anchorRaw": [
+            54,
+            103
+          ],
+          "runtimeOutlinedAnchor": [
+            55,
+            105
+          ],
+          "crownAnchors": [
+            [
+              0,
+              -77,
+              0
+            ],
+            [
+              0,
+              -76,
+              0
+            ],
+            [
+              0,
+              -77,
+              0
+            ],
+            [
+              0,
+              -76,
+              0
+            ],
+            [
+              0,
+              -78,
+              0
+            ],
+            [
+              0,
+              -74,
+              0
+            ],
+            [
+              0,
+              -77,
+              0
+            ],
+            [
+              0,
+              -78,
+              0
+            ],
+            [
+              0,
+              -78,
+              0
+            ],
+            [
+              0,
+              -75,
+              0
+            ],
+            [
+              -3,
+              -73,
+              1
+            ]
+          ],
+          "lod": [
+            1,
+            0.75,
+            0.5,
+            0.33
+          ],
+          "lodNonemptyAllPosesBothVariants": true,
+          "normalRageWalk0MeanDeltaE76": 21.44,
+          "normalPaletteMinSemanticDeltaE76": 25.47,
+          "ragePaletteMinSemanticDeltaE76": 26.84,
+          "committedPNGRecheck": {
+            "ref": "ea12181400ecd32b701776aabfd96132f279cca2",
+            "normalAndRage": true,
+            "opaquePixelsPerSheet": 71970,
+            "changedRGBPixelsPerSheet": 10802
+          }
+        },
+        "limits": [
+          "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+          "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+          "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+        ],
+        "method": "Code-rendered frames with directional internal material highlight/shadow and restrained texture; same source alpha and pose geometry. Existing detail palette and outer contour retained. Normal and rage variants use corresponding code palettes with semantic distance guard; no generative image or external reference used."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A45/boss_lava-normal-11f-v01.png",
+          "metadata": {
+            "name": "boss_lava-normal-11f-v01.png",
+            "sha": "850e958c9ce3a7c2b2f6c73a2ebda474c2a7b6df",
+            "variant": "normal",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A45.boss.lava.normal.11f.v01.png.850e958c9ce3"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A45/boss_lava-rage-11f-v01.png",
+          "metadata": {
+            "name": "boss_lava-rage-11f-v01.png",
+            "sha": "fb72ca09d9498c5f1cda7d0daa6ea3f16c13fae6",
+            "variant": "rage",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A45.boss.lava.rage.11f.v01.png.fb72ca09d949"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A46/manifest.json",
+      "gitBlobSha": "c9df73b8f798a1e0646a89e11ade1c1652fed2e0",
+      "metadata": {
+        "id": "A46",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/bosses.js",
+          "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+          "sheet": "boss_park"
+        },
+        "checks": {
+          "alpha": "exact source mask verified by re-fetching both committed PNG files and decoding indexed pixels; blank cell transparent",
+          "footline": 101,
+          "anchorRaw": [
+            54,
+            103
+          ],
+          "runtimeOutlinedAnchor": [
+            55,
+            105
+          ],
+          "crownAnchors": [
+            [
+              0,
+              -87,
+              0
+            ],
+            [
+              0,
+              -86,
+              0
+            ],
+            [
+              0,
+              -87,
+              0
+            ],
+            [
+              0,
+              -86,
+              0
+            ],
+            [
+              0,
+              -88,
+              0
+            ],
+            [
+              0,
+              -84,
+              0
+            ],
+            [
+              0,
+              -87,
+              0
+            ],
+            [
+              0,
+              -88,
+              0
+            ],
+            [
+              0,
+              -88,
+              0
+            ],
+            [
+              0,
+              -85,
+              0
+            ],
+            [
+              -4,
+              -80,
+              1
+            ]
+          ],
+          "lod": [
+            1,
+            0.75,
+            0.5,
+            0.33
+          ],
+          "lodNonemptyAllPosesBothVariants": true,
+          "normalRageWalk0MeanDeltaE76": 38.69,
+          "normalPaletteMinSemanticDeltaE76": 29.54,
+          "ragePaletteMinSemanticDeltaE76": 24.01,
+          "committedPNGRecheck": {
+            "ref": "ea12181400ecd32b701776aabfd96132f279cca2",
+            "normalAndRage": true,
+            "opaquePixelsPerSheet": 72861,
+            "changedRGBPixelsPerSheet": 14142
+          }
+        },
+        "limits": [
+          "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+          "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+          "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+        ],
+        "method": "Code-rendered frames with directional internal material highlight/shadow and restrained texture; same source alpha and pose geometry. Existing detail palette and outer contour retained. Normal and rage variants use corresponding code palettes with semantic distance guard; no generative image or external reference used."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A46/boss_park-normal-11f-v01.png",
+          "metadata": {
+            "name": "boss_park-normal-11f-v01.png",
+            "sha": "200b62d4e22d48ec4ba73578baa1f87349d7fb28",
+            "variant": "normal",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A46.boss.park.normal.11f.v01.png.200b62d4e22d"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A46/boss_park-rage-11f-v01.png",
+          "metadata": {
+            "name": "boss_park-rage-11f-v01.png",
+            "sha": "32201d43b9622025a38c6e3d91e5c98647e7f765",
+            "variant": "rage",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A46.boss.park.rage.11f.v01.png.32201d43b962"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A47/manifest.json",
+      "gitBlobSha": "7a53c92a10a07d7ab570562c41f2b4df0bcf7f51",
+      "metadata": {
+        "id": "A47",
+        "status": "HOLD-PARTIAL-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "retained": [
+          {
+            "kinds": [
+              "wall",
+              "door",
+              "crate",
+              "cage",
+              "wreck"
+            ],
+            "reason": "render.js uses actual projected world width and semantic icons/numbers; static bitmap replacement would risk collision mismatch. Preserve dynamic renderer; actual screen inspection still required."
+          }
+        ],
+        "checks": {
+          "candidateImagesViewed": true,
+          "alphaExact2x": true,
+          "nonMaterialPalettePreserved": true
+        },
+        "limits": [
+          "No 390×844 gameplay, collision or lowFx performance validation. Code-based conservative refinement, not full replacement artwork.",
+          "X-U5 and 10-U4 approval required before runtime adoption. Remaining dynamic items are not marked complete."
+        ],
+        "method": "Render code source raster, preserve every source opaque 2×2 block and non-material color. Subpixel contour shading of selected material colors. Raw cells only, existing outline, timing and world scale remain runtime responsibilities."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/saw-2x-v01.png",
+          "metadata": {
+            "kind": "saw",
+            "name": "saw-2x-v01.png",
+            "sha": "bc2f3f2003cc74f9afb4bb02f69befecc5a9cd0e",
+            "dimensions": [
+              136,
+              34
+            ],
+            "cell": [
+              34,
+              34
+            ],
+            "frames": 4,
+            "mapping": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "sourceCells": [
+              [
+                17,
+                17
+              ],
+              [
+                17,
+                17
+              ],
+              [
+                17,
+                17
+              ],
+              [
+                17,
+                17
+              ]
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "sourceOpaque": [
+              157,
+              157,
+              157,
+              157
+            ],
+            "changedRGBPixels": 912,
+            "alphaExact2x": true,
+            "source": {
+              "path": "squad/assets/pix/art.js",
+              "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A47.saw.2x.v01.png.bc2f3f2003cc"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/drum-2x-v01.png",
+          "metadata": {
+            "kind": "drum",
+            "name": "drum-2x-v01.png",
+            "sha": "96e1658345310fe2c1e76927d4487bf9846aacd0",
+            "dimensions": [
+              52,
+              30
+            ],
+            "cell": [
+              26,
+              30
+            ],
+            "frames": 2,
+            "mapping": [
+              0,
+              1
+            ],
+            "sourceCells": [
+              [
+                13,
+                15
+              ],
+              [
+                13,
+                15
+              ]
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "sourceOpaque": [
+              185,
+              185
+            ],
+            "changedRGBPixels": 16,
+            "alphaExact2x": true,
+            "source": {
+              "path": "squad/assets/pix/obstacles.js",
+              "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A47.drum.2x.v01.png.96e165834531"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/drumRoll-2x-v01.png",
+          "metadata": {
+            "kind": "drumRoll",
+            "name": "drumRoll-2x-v01.png",
+            "sha": "ecb61d8430176759de8071c012583fd11e23a3e8",
+            "dimensions": [
+              104,
+              18
+            ],
+            "cell": [
+              26,
+              18
+            ],
+            "frames": 4,
+            "mapping": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "sourceCells": [
+              [
+                13,
+                9
+              ],
+              [
+                13,
+                9
+              ],
+              [
+                13,
+                9
+              ],
+              [
+                13,
+                9
+              ]
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "sourceOpaque": [
+              113,
+              113,
+              113,
+              113
+            ],
+            "changedRGBPixels": 120,
+            "alphaExact2x": true,
+            "source": {
+              "path": "squad/assets/pix/obstacles.js",
+              "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A47.drumRoll.2x.v01.png.ecb61d843017"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/boulder-2x-v01.png",
+          "metadata": {
+            "kind": "boulder",
+            "name": "boulder-2x-v01.png",
+            "sha": "9d27b3e47bcee021b0a04214476a9dd75ef08217",
+            "dimensions": [
+              44,
+              30
+            ],
+            "cell": [
+              44,
+              30
+            ],
+            "frames": 1,
+            "mapping": [
+              0
+            ],
+            "sourceCells": [
+              [
+                22,
+                15
+              ]
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ]
+            ],
+            "sourceOpaque": [
+              235
+            ],
+            "changedRGBPixels": 199,
+            "alphaExact2x": true,
+            "source": {
+              "path": "squad/assets/pix/obstacles.js",
+              "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A47.boulder.2x.v01.png.9d27b3e47bce"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/landmine-2x-v01.png",
+          "metadata": {
+            "kind": "landmine",
+            "name": "landmine-2x-v01.png",
+            "sha": "225b6824b2f45e78c9d0f5d0d132bb03d21a635c",
+            "dimensions": [
+              44,
+              10
+            ],
+            "cell": [
+              22,
+              10
+            ],
+            "frames": 2,
+            "mapping": [
+              0,
+              1
+            ],
+            "sourceCells": [
+              [
+                11,
+                5
+              ],
+              [
+                11,
+                5
+              ]
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "sourceOpaque": [
+              42,
+              42
+            ],
+            "changedRGBPixels": 110,
+            "alphaExact2x": true,
+            "source": {
+              "path": "squad/assets/pix/obstacles.js",
+              "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A47.landmine.2x.v01.png.225b6824b2f4"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A47/riotShield-2x-v01.png",
+          "metadata": {
+            "kind": "riotShield",
+            "name": "riotShield-2x-v01.png",
+            "sha": "165ec89a4190694ce5cc22b95356f77e0ee01415",
+            "dimensions": [
+              14,
+              12
+            ],
+            "cell": [
+              14,
+              12
+            ],
+            "frames": 1,
+            "mapping": [
+              0
+            ],
+            "sourceCells": [
+              [
+                7,
+                6
+              ]
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ]
+            ],
+            "sourceOpaque": [
+              36
+            ],
+            "changedRGBPixels": 22,
+            "alphaExact2x": true,
+            "source": {
+              "path": "squad/assets/pix/obstacles.js",
+              "sha": "df4fb58e8f49919d3ab9cb226a03e0a2332e45f3"
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A47.riotShield.2x.v01.png.165ec89a4190"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A48/manifest.json",
+      "gitBlobSha": "71f7f59c53e3706c6d73f3fcdcafb8fb3c3621c2",
+      "metadata": {
+        "id": "A48",
+        "status": "HOLD-PARTIAL-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "retained": [
+          {
+            "kinds": [
+              "flash",
+              "spark",
+              "smoke",
+              "flick",
+              "glint",
+              "dust"
+            ],
+            "reason": "Source rasters inspected structurally: small short-lived shapes; retain code to preserve clarity and performance. No proof of actual-screen adequacy."
+          },
+          {
+            "kinds": [
+              "tracer",
+              "ring",
+              "burst",
+              "merge",
+              "split",
+              "death",
+              "skill",
+              "numbers"
+            ],
+            "reason": "Dynamic renderer effects/semantic digits; keep runtime geometry/timing and numerical content, actual screen validation pending."
+          }
+        ],
+        "checks": {
+          "candidateImagesViewed": true,
+          "alphaExact2x": true,
+          "nonMaterialPalettePreserved": true
+        },
+        "limits": [
+          "No 390×844 gameplay, collision or lowFx performance validation. Code-based conservative refinement, not full replacement artwork.",
+          "X-U5 and 10-U4 approval required before runtime adoption. Remaining dynamic items are not marked complete."
+        ],
+        "method": "Render code source raster, preserve every source opaque 2×2 block and non-material color. Subpixel contour shading of selected material colors. Raw cells only, existing outline, timing and world scale remain runtime responsibilities."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A48/puff-2x-v01.png",
+          "metadata": {
+            "kind": "puff",
+            "name": "puff-2x-v01.png",
+            "sha": "cb8f72dcedf9455c3f9d39015731af358d1d3d9f",
+            "dimensions": [
+              160,
+              40
+            ],
+            "cell": [
+              40,
+              40
+            ],
+            "frames": 4,
+            "mapping": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "sourceCells": [
+              [
+                20,
+                20
+              ],
+              [
+                20,
+                20
+              ],
+              [
+                20,
+                20
+              ],
+              [
+                20,
+                20
+              ]
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "sourceOpaque": [
+              54,
+              142,
+              75,
+              29
+            ],
+            "changedRGBPixels": 275,
+            "alphaExact2x": true,
+            "source": {
+              "path": "squad/assets/pix/art.js",
+              "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A48.puff.2x.v01.png.cb8f72dcedf9"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A48/boomfx-2x-v01.png",
+          "metadata": {
+            "kind": "boomfx",
+            "name": "boomfx-2x-v01.png",
+            "sha": "3c2eb677b3646e43bb58f80d648858f15af4bf5a",
+            "dimensions": [
+              80,
+              40
+            ],
+            "cell": [
+              40,
+              40
+            ],
+            "frames": 2,
+            "mapping": [
+              0,
+              1
+            ],
+            "sourceCells": [
+              [
+                16,
+                16
+              ],
+              [
+                20,
+                20
+              ]
+            ],
+            "offsets": [
+              [
+                4,
+                4
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "sourceOpaque": [
+              136,
+              208
+            ],
+            "changedRGBPixels": 246,
+            "alphaExact2x": true,
+            "source": {
+              "path": "squad/assets/pix/art.js",
+              "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A48.boomfx.2x.v01.png.3c2eb677b364"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A48/rocketShot-2x-v01.png",
+          "metadata": {
+            "kind": "rocketShot",
+            "name": "rocketShot-2x-v01.png",
+            "sha": "292b388c1b4c85c2b6e39cc5eb35442454e4e4da",
+            "dimensions": [
+              12,
+              12
+            ],
+            "cell": [
+              6,
+              12
+            ],
+            "frames": 2,
+            "mapping": [
+              0,
+              1
+            ],
+            "sourceCells": [
+              [
+                3,
+                6
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "offsets": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "sourceOpaque": [
+              10,
+              12
+            ],
+            "changedRGBPixels": 28,
+            "alphaExact2x": true,
+            "source": {
+              "path": "squad/assets/pix/art.js",
+              "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A48.rocketShot.2x.v01.png.292b388c1b4c"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A48/bottle-2x-v01.png",
+          "metadata": {
+            "kind": "bottle",
+            "name": "bottle-2x-v01.png",
+            "sha": "1b9720b01a73fd8cafbec118b792d3d547fdc1d8",
+            "dimensions": [
+              24,
+              12
+            ],
+            "cell": [
+              12,
+              12
+            ],
+            "frames": 2,
+            "mapping": [
+              0,
+              1
+            ],
+            "sourceCells": [
+              [
+                3,
+                6
+              ],
+              [
+                6,
+                4
+              ]
+            ],
+            "offsets": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "sourceOpaque": [
+              12,
+              14
+            ],
+            "changedRGBPixels": 30,
+            "alphaExact2x": true,
+            "source": {
+              "path": "squad/assets/pix/art.js",
+              "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A48.bottle.2x.v01.png.1b9720b01a73"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A49/manifest.json",
+      "gitBlobSha": "98e22ee982d459a84e15db2782ad1e245a1410d4",
+      "metadata": {
+        "id": "A49",
+        "status": "SCOPE-EXCLUDED-PENDING-UX-CONFIRMATION",
+        "runtimeAdoption": false,
+        "newArtCount": 0,
+        "remaining": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A50/manifest.json",
+      "gitBlobSha": "97d423d582f6e12d447b7a086a54e6452055556f",
+      "metadata": {
+        "id": "A50",
+        "status": "SCOPE-EXCLUDED-PENDING-UX-CONFIRMATION",
+        "runtimeAdoption": false,
+        "newArtCount": 0,
+        "remaining": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A51/manifest.json",
+      "gitBlobSha": "3d65beaae89cf3d5a8d479ee008ae1bdb6845edc",
+      "metadata": {
+        "id": "A51",
+        "status": "SCOPE-EXCLUDED-PENDING-UX-CONFIRMATION",
+        "runtimeAdoption": false,
+        "newArtCount": 0,
+        "remaining": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A52/manifest.json",
+      "gitBlobSha": "a93530aaa4f6de8afe95edf6517b88c67e1ac939",
+      "metadata": {
+        "id": "A52",
+        "status": "SCOPE-EXCLUDED-PENDING-UX-CONFIRMATION",
+        "runtimeAdoption": false,
+        "newArtCount": 0,
+        "remaining": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A53/manifest.json",
+      "gitBlobSha": "ef82e1f4eac387e9421154a2b148641a935537b0",
+      "metadata": {
+        "id": "A53",
+        "status": "SCOPE-EXCLUDED-PENDING-UX-CONFIRMATION",
+        "runtimeAdoption": false,
+        "newArtCount": 0,
+        "remaining": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A54/manifest.json",
+      "gitBlobSha": "1b52662ab511e6e8ab400f1f14041276262a8ccd",
+      "metadata": {
+        "id": "A54",
+        "status": "SCOPE-EXCLUDED-PENDING-UX-CONFIRMATION",
+        "runtimeAdoption": false,
+        "newArtCount": 0,
+        "remaining": "UX confirm canonical no-animal support visualization; remove or gate legacy pet draw path separately; keep human portrait support feedback. Existing animal PNG/code not deleted."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A55/manifest.json",
+      "gitBlobSha": "ad2034b456d51e4217473579cc63a8d5f57ff3ca",
+      "metadata": {
+        "id": "A55",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/heroines.js",
+          "sha": "1190c56dfc54bf9055d15b860d104d5bd558f581"
+        },
+        "retained": [
+          "mungchi",
+          "bori",
+          "nabi",
+          "sprite"
+        ],
+        "limits": [
+          "Face equipment geometry still differs in some cases (helmet/headset/goggles/ribbons), and full-body sprite matching not verified. Human mate identity retained.",
+          "Actual HUD/cutin readability and matching to A06–A14 rear candidates need UX review. No runtime adoption."
+        ],
+        "method": "Visually compare all nine original 30×30 two-frame faces with existing portraits. Five selected palette-only corrections toward approved portraits. Preserve source shapes, eyes/expressions (fox iris palette adjusted) and logical cell. No generation input atlas."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A55/face-fox-portrait-palette-v01.png",
+          "metadata": {
+            "id": "fox",
+            "name": "face-fox-portrait-palette-v01.png",
+            "sha": "095585982815d01091e12edc5bbbda7a98877ff9",
+            "dimensions": [
+              60,
+              30
+            ],
+            "cell": [
+              30,
+              30
+            ],
+            "mapping": [
+              "smile",
+              "shout"
+            ],
+            "changedRGBPixels": 446,
+            "opaquePixels": 1058,
+            "alpha": "unchanged source glyph mask"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A55.face.fox.portrait.palette.v01.png.095585982815"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A55/face-penguin-portrait-palette-v01.png",
+          "metadata": {
+            "id": "penguin",
+            "name": "face-penguin-portrait-palette-v01.png",
+            "sha": "3b612428aead38a6ac5fac58bcfe3261d64be8db",
+            "dimensions": [
+              60,
+              30
+            ],
+            "cell": [
+              30,
+              30
+            ],
+            "mapping": [
+              "smile",
+              "shout"
+            ],
+            "changedRGBPixels": 496,
+            "opaquePixels": 1202,
+            "alpha": "unchanged source glyph mask"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A55.face.penguin.portrait.palette.v01.png.3b612428aead"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A55/face-cat-portrait-palette-v01.png",
+          "metadata": {
+            "id": "cat",
+            "name": "face-cat-portrait-palette-v01.png",
+            "sha": "81fb0c9a7ce249822010f63d6671adcea2eff27e",
+            "dimensions": [
+              60,
+              30
+            ],
+            "cell": [
+              30,
+              30
+            ],
+            "mapping": [
+              "smile",
+              "shout"
+            ],
+            "changedRGBPixels": 470,
+            "opaquePixels": 1068,
+            "alpha": "unchanged source glyph mask"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A55.face.cat.portrait.palette.v01.png.81fb0c9a7ce2"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A55/face-newt-portrait-palette-v01.png",
+          "metadata": {
+            "id": "newt",
+            "name": "face-newt-portrait-palette-v01.png",
+            "sha": "1301728bae3ddb8333be66cbba1ed2f1298fd448",
+            "dimensions": [
+              60,
+              30
+            ],
+            "cell": [
+              30,
+              30
+            ],
+            "mapping": [
+              "smile",
+              "shout"
+            ],
+            "changedRGBPixels": 632,
+            "opaquePixels": 1194,
+            "alpha": "unchanged source glyph mask"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A55.face.newt.portrait.palette.v01.png.1301728bae3d"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A55/face-puppy-portrait-palette-v01.png",
+          "metadata": {
+            "id": "puppy",
+            "name": "face-puppy-portrait-palette-v01.png",
+            "sha": "6cd26dd748a6d0126e7b10ce38d275a9d085ad47",
+            "dimensions": [
+              60,
+              30
+            ],
+            "cell": [
+              30,
+              30
+            ],
+            "mapping": [
+              "smile",
+              "shout"
+            ],
+            "changedRGBPixels": 572,
+            "opaquePixels": 1200,
+            "alpha": "unchanged source glyph mask"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A55.face.puppy.portrait.palette.v01.png.6cd26dd748a6"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A56/manifest.json",
+      "gitBlobSha": "2a29c35b3a2cc7257312b86733d627ba31ef4b55",
+      "metadata": {
+        "id": "A56",
+        "status": "HOLD-EXISTING-ART-REVIEWED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/art.js",
+          "sha": "5bbba2131fc91b017c8b3b228910b0c87c40bbe5"
+        },
+        "newArtCount": 0,
+        "checks": "Code icon definitions contain 4 special units, ammo icons, relics, boss pattern warning icons, general reward icons. Existing painted HUD atlas has 8 cells, visually inspected. No identified static-art absence requiring speculative new images.",
+        "limits": "Actual battle HUD layout, contrast, semantic color, click targets and gate digits not verified. Legacy pet egg no longer new-art target after mate/call migration. Preserve icons and numeric fonts; 10-U5 screen-based selection pending."
+      },
+      "records": [
+        {
+          "path": "squad/assets/town/hud-icons.webp",
+          "metadata": {
+            "path": "squad/assets/town/hud-icons.webp",
+            "sha": "432bbc49f35a79b2f0a9846796386968d1cc493e",
+            "visualReviewed": true
+          },
+          "assetId": "legacy.assets.town.hud.icons.webp.432bbc49f35a"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A57/manifest.json",
+      "gitBlobSha": "3d5a7bed337fe75891e1c080075ec68b36a80cc2",
+      "metadata": {
+        "id": "A57",
+        "status": "HOLD-SCREEN-REVIEW-REQUIRED",
+        "runtimeAdoption": false,
+        "source": [
+          {
+            "path": "squad/assets/view.js",
+            "sha": "324161ade099363336f4c8764f2e626e3f9befcf"
+          },
+          {
+            "path": "squad/assets/settlement.css",
+            "sha": "695baaf4d5c0869b152b2e9eef521dd615c0fdc4"
+          }
+        ],
+        "newArtCount": 0,
+        "remaining": "10-U5 real result/growth/acquisition/next-sortie mobile screen inspection and targeted visual gaps. Not complete."
+      },
+      "records": [
+        {
+          "path": "squad/assets/town/hud-icons.webp",
+          "metadata": {
+            "name": "squad/assets/town/hud-icons.webp"
+          },
+          "assetId": "legacy.assets.town.hud.icons.webp.432bbc49f35a"
+        },
+        {
+          "path": "squad/assets/town/portraits.webp",
+          "metadata": {
+            "name": "squad/assets/town/portraits.webp"
+          },
+          "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344"
+        },
+        {
+          "path": "squad/assets/town/town-cast.webp",
+          "metadata": {
+            "name": "squad/assets/town/town-cast.webp"
+          },
+          "assetId": "legacy.assets.town.town.cast.webp.480ed85cb17f"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A58/manifest.json",
+      "gitBlobSha": "81fd0b7d14539f0a56adaecd8a50d9d69d3b97f5",
+      "metadata": {
+        "id": "A58",
+        "status": "HOLD-EXISTING-ART-REVIEWED",
+        "runtimeAdoption": false,
+        "newArtCount": 0,
+        "limits": "Atlas size and source mapping verified, raw visual review only. Some red/gray edge fringes visible in atlas (especially trees/stalls); whether visible in gameplay unknown. Active scene-by-scene coverage, 51 logical IDs, fallback composition and performance not fully verified. Do not declare no defect or rebuild all. 7-U3 real-screen selection pending."
+      },
+      "records": [
+        {
+          "path": "squad/assets/town/atlas.webp",
+          "metadata": {
+            "path": "squad/assets/town/atlas.webp",
+            "sha": "6a77b58e229483c5eaa987e750d5013f504537da",
+            "dimensions": [
+              2048,
+              1215
+            ],
+            "bytes": 691230,
+            "limitBytes": 716800,
+            "visualReviewed": true
+          },
+          "assetId": "legacy.assets.town.atlas.webp.6a77b58e2294"
+        },
+        {
+          "path": "squad/assets/town/town-cast.webp",
+          "metadata": {
+            "path": "squad/assets/town/town-cast.webp",
+            "sha": "480ed85cb17f8922c1c955bb826b2dc2c7e4353a",
+            "visualReviewed": true
+          },
+          "assetId": "legacy.assets.town.town.cast.webp.480ed85cb17f"
+        },
+        {
+          "path": "squad/art-src/town/facilities.webp",
+          "metadata": {
+            "path": "squad/art-src/town/facilities.webp",
+            "sha": "4d9ce426621b8b9f424803ae117eb2de9d488a92",
+            "visualReviewed": true
+          },
+          "assetId": "legacy.art.src.town.facilities.webp.4d9ce426621b"
+        },
+        {
+          "path": "squad/art-src/town/decor.webp",
+          "metadata": {
+            "path": "squad/art-src/town/decor.webp",
+            "sha": "534829f0f229622976ac8db6fdbb625cd7f410bb",
+            "visualReviewed": true
+          },
+          "assetId": "legacy.art.src.town.decor.webp.534829f0f229"
+        },
+        {
+          "path": "squad/art-src/town/defenses.webp",
+          "metadata": {
+            "path": "squad/art-src/town/defenses.webp",
+            "sha": "9659b76e0c45aa15a0c064c80cdbbd7dd2b29cc2",
+            "visualReviewed": true
+          },
+          "assetId": "legacy.art.src.town.defenses.webp.9659b76e0c45"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A59/manifest.json",
+      "gitBlobSha": "1b214f5db653072bbec94036a945223ac840a188",
+      "metadata": {
+        "id": "A59",
+        "status": "NO-NEW-ART",
+        "runtimeAdoption": false,
+        "newArtCount": 0,
+        "checks": {
+          "parade": "boss_parade identifier in bosses.js; unchanged",
+          "crowns": "BOSS_CROWN metadata and render usage unchanged",
+          "petEgg": "PET_SHEETS.pet_egg and renderer usage unchanged",
+          "gateNumbers": "art/raster/render code blobs unchanged; direct visual check not performed",
+          "townAndStory": "All listed scene/story/portrait/SD image hashes unchanged"
+        },
+        "limits": "Hash preservation and code-symbol review only. No direct in-game screen verification of parade, crowns, gate digits, existing town/story assets. No new artwork requested. Any actual screen defect should become separate proposed task."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/B02/manifest.json",
+      "gitBlobSha": "783bd69dcaead28e6f09db6e53578192a5318bac",
+      "metadata": {
+        "id": "B02",
+        "status": "implemented-awaiting-independent-verification",
+        "grid": [
+          4,
+          3
+        ],
+        "cell": [
+          108,
+          104
+        ],
+        "poseOrder": [
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "windup",
+          "slam",
+          "roar0",
+          "roar1",
+          "stomp0",
+          "stomp1",
+          "dead",
+          null
+        ],
+        "dimensions": [
+          432,
+          312
+        ]
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_city-normal-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss_city-normal-11f-v02.png",
+            "sha": "0f7769ced409067e68e571a991d1a47dc888bc6a",
+            "bytes": 135352,
+            "boss": "boss_city",
+            "variant": "normal"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.city.normal.11f.v02.png.0f7769ced409"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_city-rage-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss_city-rage-11f-v02.png",
+            "sha": "15cf4c83d2fbeb32f7db7e2fae2565ab4f576b87",
+            "bytes": 135346,
+            "boss": "boss_city",
+            "variant": "rage"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.city.rage.11f.v02.png.15cf4c83d2fb"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_forest-normal-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss_forest-normal-11f-v02.png",
+            "sha": "42188dc0982e39d9ca00929851f8113e114de37f",
+            "bytes": 135340,
+            "boss": "boss_forest",
+            "variant": "normal"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.forest.normal.11f.v02.png.42188dc0982e"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_forest-rage-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss_forest-rage-11f-v02.png",
+            "sha": "70e00fe9810ca9ab5c61665d6293297f15ca4ad8",
+            "bytes": 135337,
+            "boss": "boss_forest",
+            "variant": "rage"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.forest.rage.11f.v02.png.70e00fe9810c"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_lava-normal-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss_lava-normal-11f-v02.png",
+            "sha": "75f9e7f462adca0063db64d3b48dfaa3b9da6ed0",
+            "bytes": 135295,
+            "boss": "boss_lava",
+            "variant": "normal"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.lava.normal.11f.v02.png.75f9e7f462ad"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_lava-rage-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss_lava-rage-11f-v02.png",
+            "sha": "a51a33970af695331e4db62f0fca8049e3c9cf15",
+            "bytes": 135298,
+            "boss": "boss_lava",
+            "variant": "rage"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.lava.rage.11f.v02.png.a51a33970af6"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_park-normal-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss_park-normal-11f-v02.png",
+            "sha": "9c1ec80a8ac13122a43565636ce78e6a0b685f31",
+            "bytes": 135331,
+            "boss": "boss_park",
+            "variant": "normal"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.park.normal.11f.v02.png.9c1ec80a8ac1"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_park-rage-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss_park-rage-11f-v02.png",
+            "sha": "5abb170c0629eee2b6932315ffd9c04ffae77285",
+            "bytes": 135331,
+            "boss": "boss_park",
+            "variant": "rage"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.park.rage.11f.v02.png.5abb170c0629"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_snow-normal-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss_snow-normal-11f-v02.png",
+            "sha": "fd9f5320e52a19a2068921365c174f53f4c18499",
+            "bytes": 135319,
+            "boss": "boss_snow",
+            "variant": "normal"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.snow.normal.11f.v02.png.fd9f5320e52a"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_snow-rage-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss_snow-rage-11f-v02.png",
+            "sha": "2989bcd83ab5a733bf9b4c9f94f549feb2becb5c",
+            "bytes": 135316,
+            "boss": "boss_snow",
+            "variant": "rage"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.snow.rage.11f.v02.png.2989bcd83ab5"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss-comparison-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss-comparison-v02.png",
+            "sha": "8c75df5dbf4ebd6f087b7f30b508f1fa213f7ef9",
+            "bytes": 606953
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.comparison.v02.png.8c75df5dbf4e"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss-normal-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss-normal-11f-v02.png",
+            "sha": "2d8b6b3677e35b0099d2b2504f380cffa36b8142",
+            "bytes": 135379,
+            "boss": "boss",
+            "variant": "normal"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.normal.11f.v02.png.2d8b6b3677e3"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss-rage-11f-v02.png",
+          "metadata": {
+            "path": "squad/art-concepts/remaster/batches/B02/boss-rage-11f-v02.png",
+            "sha": "f341517c1b7888fc51fd7a36fca118b89d2e6915",
+            "bytes": 135373,
+            "boss": "boss",
+            "variant": "rage"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.rage.11f.v02.png.f341517c1b78"
         }
       ],
       "status": "HOLD"
