@@ -2032,7 +2032,7 @@ export function createRenderer(cvs) {
     if (!vface(c0.x0 - 0.17, cN.x1 + 0.17, H, H + 0.4, row.z)) return;
     const a = fadeIn(face.d);
     if (!a) return;
-    const beamY = face.dy;   // 윗 띠의 위 끝(빨간 칸의 MAX 표가 그 위에 붙는다)
+    const beamY = face.dy;   // 현재 MAX 표는 미표시; 위치 계산은 보존.
     ctx.globalAlpha = a;
     // 윗 띠 + 깜빡이는 전구(쫓아가는 무늬, 번쩍임 아님)
     ctx.fillStyle = '#3A3550';
