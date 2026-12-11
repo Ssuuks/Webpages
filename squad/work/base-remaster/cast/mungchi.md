@@ -27,9 +27,9 @@
 |---|---|
 | prologue | L1 첫 출격 전; '일어나!' 및 숫자부대 명명 유지, 촌장 미등장 |
 | raid_form | 실제 첫 수비대 생성, 기존 순서와 대사 유지 |
-| join_puppy | 옛 동료 재회; 짤랑 담당, confession 전 하루 언급 금지 |
-| confession | 1회차 L56 결과 뒤 기존 6줄 전체, 모닥불/무릎 확성기, 약속과 두고 온 일을 처음 공개 |
-| ending1 | 빈 탈, 기존 뭉치 대사 및 원정대 결성; 원정/호출/지원 해금은 실제 계약 |
+| br_puppy_discover / join_puppy | C1-P06 L5 NPC 재회는 발견 원본, C2 전투 합류는 join 원본; 짤랑 담당, confession 전 하루 언급 금지 |
+| confession | C1-P06 L15 승리 뒤 기존 6행 및 어린 시절 관계 한 줄, 모닥불/무릎 확성기; 약속과 두고 온 일을 처음 공개 |
+| ending1 | L20 빈 탈·귀환·광장 축하; 호출·지원1·완전 위임, 원정/무한모드 및 C2 기능 선개방 없음 |
 | prologue2 / lastline / chief56 / parade | 기존 축제/정체 공개/책임 자인/최종 차, 뭉치 기존 발화 보존 |
 | tape6 / ending2 | 기존 하루 세 줄만 허용, 41명 배웅 후 둘만의 퍼레이드·출구·폐장·불꽃 순서 유지 |
 
@@ -1078,7 +1078,7 @@ canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_5","CANON.md"]
 
 ```yaml
 sceneID: "br_mungchi_progress_07"
-placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"confession","phaseFloorCandidate":"C1-P06","flowCandidate":"I"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"p06_direction_approved","anchor":"confession","phaseFloorCandidate":"C1-P06","flowCandidate":"R"}
 owner: "mungchi"
 status: "proposed"
 runtimeMapping: "진행별 선택 마을 한 줄 후보; 기존 main SCENES 수정 없음. seen/상호 배제 우선순위 BR4 요청"
