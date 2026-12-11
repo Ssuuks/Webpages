@@ -24,7 +24,7 @@ import { BULLET_HALF, BULLET_SPEED, DT, EPS, RECENT_TICKS, SPAWN_AHEAD } from ".
 import { cellSpan, pickCell, squadBody, stepMove } from "../common/move.ts";
 import { pickBulletTarget, squadDps, stepFire, volleyLayout, type BulletTarget } from "../common/fire.ts";
 import { contactLoss, createFoe, damageFoe, foeTouches, stepEnemy, type EnemyDef } from "../common/enemy.ts";
-import { bossView, bossWarning, damageBoss, initBoss, stepBoss, type BossState } from "../common/boss.ts";
+import { bossNoExit, bossView, bossWarning, damageBoss, initBoss, stepBoss, type BossState } from "../common/boss.ts";
 import { activeEffects, applyGateKit, damageMul, stepSkill } from "../common/kit.ts";
 import { starsFor } from "../common/stars.ts";
 import { buildRows, resolveCourse, type Course } from "./course.ts";
@@ -392,6 +392,13 @@ function validate(config: RunnerConfig, course: Course): void {
   // offset (≥ 0) and flying rangeM must get to its front, or the run could never be won.
   if (course.boss.walkSpeed === 0 && enc.arenaZ + L.gun.rangeM < enc.lengthM - course.boss.radius - EPS)
     throw new RangeError(`runner: gun range ${L.gun.rangeM} cannot reach the boss (needs ≥ lengthM − arenaZ − boss radius)`);
+  // DIP-04 §5 회피 가능성 (PR #268 ⑦ P1-5): every boss attack must leave an exit on the road for the biggest
+  // squad this run can field (count ≤ troopCap, R grows with count).
+  const blocked = bossNoExit(course.boss, enc.edge, squadBody(config.troopCap).R);
+  if (blocked.length > 0) {
+    const p = blocked[0]!;
+    throw new RangeError(`runner: boss ${course.boss.id} phase ${p.phase} ${p.kind} hit width ${p.width.toFixed(2)} m leaves no exit on a ${2 * enc.edge} m road`);
+  }
   for (const r of enc.rows) if (r.z > enc.arenaZ) throw new TypeError("runner: row beyond arenaZ");
 }
 

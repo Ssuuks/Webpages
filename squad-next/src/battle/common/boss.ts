@@ -32,7 +32,7 @@ import {
   BOSS_REACH_FRAC, BOSS_TRACK, BOSS_X_MAX, CHARGE_MIN_DIST, CHARGE_MISS_STUN, CHARGE_NEAR,
   CLASH_ADD, CLASH_EVERY, CLASH_FIRST, CLASH_FRAC, DT, EPS, SLAM_EDGE, SLAM_OTHER, SQUAD_DEPTH,
 } from "./constants.ts";
-import { hitHalf, rangeFairWarn, slamFairWarn, slamZone } from "./move.ts";
+import { EXIT_MARGIN, hitHalf, rangeFairWarn, slamFairWarn, slamZone } from "./move.ts";
 
 export type BossDef = Catalog["bosses"][number];
 type Pattern = BossDef["phases"][number]["patterns"][number];
@@ -97,6 +97,21 @@ export function bossReach(def: BossDef, squadZ: number, R: number): number {
 export function spitRange(x: number, r: number, R: number): [number, number] {
   const H = hitHalf(R);
   return [x - r - H, x + r + H];
+}
+
+export type NoExitPattern = Readonly<{ phase: number; index: number; kind: "slam" | "charge" | "barrage"; width: number }>;
+/** DIP-04 §5 회피 가능성 (PR #268 ⑦ P1-5): the slam/charge/barrage patterns whose squad-centre hit width W at
+ * squad radius R leaves no exit inside ±edge (needs W + 2·EXIT_MARGIN ≤ 2·edge). With that width one exit stays on
+ * the road wherever the zone is placed. W grows with R, so callers pass the largest R the squad can reach. */
+export function bossNoExit(def: BossDef, edge: number, R: number): NoExitPattern[] {
+  const out: NoExitPattern[] = [];
+  def.phases.forEach((ph, phase) => ph.patterns.forEach((p, index) => {
+    const width = p.kind === "slam" ? p.width + 2 * SLAM_EDGE * R
+      : p.kind === "charge" ? 2 * def.hitHalfWidth + 2 * SLAM_EDGE * R
+      : p.kind === "barrage" ? 2 * (p.radius + hitHalf(R)) : null;
+    if (width !== null && width + 2 * EXIT_MARGIN > 2 * edge + EPS) out.push({ phase, index, kind: p.kind as NoExitPattern["kind"], width });
+  }));
+  return out;
 }
 
 /** One boss tick (DIP-04 §5 update). Call only while the boss is alive (hp > 0). */
@@ -265,7 +280,8 @@ export function bossView(b: BossState, def: BossDef, squadZ: number, R: number, 
   const a = b.attack;
   if (a && a.kind !== "barrage") {
     const [lo, hi] = slamZone(a.x0, a.x1, R);
-    const left = a.kind === "charge" && a.stage === "dash" ? Math.max(0, b.z - bossReach(def, squadZ, R)) / a.speed : a.left;
+    // seconds to the judging tick: a charge adds its dash at the current squad to the warning left (⑦ P1-3)
+    const left = a.kind === "charge" ? (a.stage === "warn" ? a.left : 0) + Math.max(0, b.z - bossReach(def, squadZ, R)) / a.speed : a.left;
     zones.push(clip(lo, hi, left));
   }
   for (const sp of b.spits) { const [lo, hi] = spitRange(sp.x, sp.r, R); zones.push(clip(lo, hi, sp.left)); }
