@@ -24,7 +24,18 @@ AGENTS.md → [br-c-design/README](../squad/work/base-remaster/br-c-design/READM
 | tests/fixtures/ | 합성 catalog fixture (런타임 포함 금지) |
 
 ## 실행
-Node 22.16 이상, `npm install --ignore-scripts` 후 `npm run verify`(tsc --noEmit + node:test). TypeScript 5.8.3, zod 3.25.76 정확 고정(유일한 런타임 의존). 현재 36 pass / 0 fail / 78 todo. Vite 앱 입구·빌드·패키지 lock은 V0-01 구현 승인 후 추가한다.
+Node 22.16 이상, `npm ci --ignore-scripts` 후 아래 스크립트. TypeScript 5.8.3, zod 3.25.76(유일한 런타임 의존), vite 8.4.2, @playwright/test 1.63.0 정확 고정, `package-lock.json` 커밋(V0-01).
+
+| 스크립트 | 층(DIP-10 §1) | 내용 |
+|---|---|---|
+| `npm run verify` | L0+L1 | tsc --noEmit + node:test `tests/*.test.mjs` (CI 필수) |
+| `npm run build` | — | `vite build`(base `./`, `dist/`) + `tools/check-dist.mjs`(fixture·테스트 문자열·SW 등록 0건). CI 필수 |
+| `npm run dev` / `preview` | — | 개발 서버 / 빌드 미리보기(4173) |
+| `npm run verify:battle` | L2 | `tests/determinism-*.test.mjs`(V0-06부터). 없으면 exit 1(HOLD) — 빈 PASS 없음 |
+| `npm run verify:content` | L3 | `tools/content/compile.mjs --profile dev --scope V0 --check`(V0-03부터). 없으면 실패 |
+| `npm run e2e` | L4 | Playwright(`e2e/*.spec.mjs`, 390×844, 빌드+preview 서버). 세션에 설치된 Chromium 사용(`playwright install` 금지), `--grep` 전달 가능 |
+
+`index.html` → `src/main.ts`(composition root): 현재는 `catalog.json` 적재 → `data-error` 또는 `ready`(“준비 중”) 화면뿐이다. `public/catalog.json`은 V0-03 컴파일러 생성물.
 
 ## 경계 및 미결
 - 승인 데이터 컴파일러(DIP-01), IndexedDB adapter·application·정산(DIP-02), 전투·장면 런타임, 렌더러, 실제 모바일 검증은 **미구현**. 각 작업 카드의 합격 테스트로 TODO를 실제 실행으로 대체한다.
