@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "b25896f0d316d5d6124b6dedb7988c81e626f4d9",
+  "sourceCommit": "b77f0d7cfa30488ad97c295986528059497d0368",
   "demands": [
     {
       "demandId": "demand.scene.c1-p01.start.cg.main",
@@ -15,8 +15,8 @@
         "source:squad/lore/SCENARIO.md#C1-P01"
       ],
       "owner": "A2",
-      "status": "REQUESTED",
-      "notes": "뭉치가 확성기를 들고 몸을 숙여 지휘관을 반갑게 바라봄. 지휘관 1인칭; 얼굴·실명·성별 금지. 기존 자산 우선. 메인 시각 슬롯 필수 후보이나 신규 독립 CG 의무 아님; 승인된 기존 이미지/배경+지문 대체 가능. 표시 비율 및 크롭은 UX·아트 합의 후 실제 납품에 기록."
+      "status": "READY",
+      "notes": "뭉치가 확성기를 들고 몸을 숙여 지휘관을 반갑게 바라봄. 지휘관 1인칭; 얼굴·실명·성별 금지. 기존 자산 우선. 메인 시각 슬롯 필수 후보이나 신규 독립 CG 의무 아님; 승인된 기존 이미지/배경+지문 대체 가능. 표시 비율 및 크롭은 UX·아트 합의 후 실제 납품에 기록.\n2026-12-11 승인 후 인수: 구 CG 미채택. 프롤로그 암전·카운트/지문 및 별도 승인 portrait.mungchi.default.neutral 초상 step을 사용한다. portrait_text builtin 자체는 이름/대사만 표시하므로 compiler/scene 담당은 독립 초상 step을 반드시 공급; 새 CG 강제 없음."
     },
     {
       "demandId": "demand.scene.c1-p01.end.cg.main",
@@ -143,8 +143,8 @@
         "source:squad/work/base-remaster/cast/mungchi.md"
       ],
       "owner": "A1",
-      "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+      "status": "READY",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-11 승인 후 인수: D02 신규 A1 기본 대화 초상 채택. neutral은 기존 논리 슬롯 이름이며 실제 표정은 smile-speaking. 전투 SD 제복의 세부 차이 허용; 중립 표정 재제작 요구 없음. public은 첫 만남에서 사용 가능하다는 의미이며 장면 실행/도감 접근은 각 기능 가드 유지."
     },
     {
       "demandId": "demand.portrait.fox.default.neutral",
@@ -325,8 +325,8 @@
         "source:squad/lore/SCENARIO.md#C1-P01"
       ],
       "owner": "A3",
-      "status": "REQUESTED",
-      "notes": "반복 표지판의 동일한 형태·기울기와 글자 강조 제한; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토. L1~4 동일 표지판 반복이 승인된 시각 복선이므로 V0부터 표현 필요. 독립 파일 강제 아님; 같은 승인 asset/대체를 재사용. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A19.sign.64.v01.png.a49552cd4527. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "HOLD",
+      "notes": "반복 표지판의 동일한 형태·기울기와 글자 강조 제한; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토. L1~4 동일 표지판 반복이 승인된 시각 복선이므로 V0부터 표현 필요. 독립 파일 강제 아님; 같은 승인 asset/대체를 재사용. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A19.sign.64.v01.png.a49552cd4527. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A19 sign 외형 채택 확정. 기존 anchor [32/64,59/64]. 신규 renderer worldSize 미확정으로 schema asset row 보류; 같은 표지판 반복 유지."
     },
     {
       "demandId": "demand.background.c1-p01.camp",
@@ -1465,8 +1465,8 @@
         "feature:BT02"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "기본 소총 병력의 이동/대기 및 사격 식별, 밀집 표현은 UX 책임. A20의 4 walk+2 idle; 사격/muzzle는 별도 검토. #245 HOLD 후보: legacy.art.concepts.remaster.v13.allies.soldier.soldier.size.test.14x14.v01.png.d607cbbda7cb, legacy.art.concepts.remaster.v13.allies.soldier.soldier.density2x.test.v01.png.c6392d786418. 구 코드 추출/표현 비교 후보: squad/assets/pix/art.js, squad/assets/pix/atlas.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "HOLD",
+      "notes": "기본 소총 병력의 이동/대기 및 사격 식별, 밀집 표현은 UX 책임. A20의 4 walk+2 idle; 사격/muzzle는 별도 검토. #245 HOLD 후보: legacy.art.concepts.remaster.v13.allies.soldier.soldier.size.test.14x14.v01.png.d607cbbda7cb, legacy.art.concepts.remaster.v13.allies.soldier.soldier.density2x.test.v01.png.c6392d786418. 구 코드 추출/표현 비교 후보: squad/assets/pix/art.js, squad/assets/pix/atlas.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A20 2x 외형 채택 확정. 프레임/anchor 후보는 검수표; 신규 worldSize 및 duration/clip 계약 미확정, asset row 보류."
     },
     {
       "demandId": "demand.battle.foe.grunt.default",
@@ -1484,8 +1484,8 @@
         "feature:BT04"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "L1/L2 기본 적 접근/피격 식별; A27 6 pose 후보. 질주/거구 등 후속 적 포함 금지. #245 HOLD 후보: legacy.art.concepts.remaster.v13.enemies.grunt.grunt.size.test.14x15.v01.png.4454deffcee3, legacy.art.concepts.remaster.v13.enemies.grunt.grunt.density2x.test.v01.png.bdc5bbb1c4aa. 구 코드 추출/표현 비교 후보: squad/assets/pix/foes.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "HOLD",
+      "notes": "L1/L2 기본 적 접근/피격 식별; A27 6 pose 후보. 질주/거구 등 후속 적 포함 금지. #245 HOLD 후보: legacy.art.concepts.remaster.v13.enemies.grunt.grunt.size.test.14x15.v01.png.4454deffcee3, legacy.art.concepts.remaster.v13.enemies.grunt.grunt.density2x.test.v01.png.bdc5bbb1c4aa. 구 코드 추출/표현 비교 후보: squad/assets/pix/foes.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A27 2x 외형 채택 확정. 프레임/anchor 후보는 검수표; 신규 worldSize 및 duration/clip 계약 미확정, asset row 보류."
     },
     {
       "demandId": "demand.battle.boss.basic.normal",
@@ -1502,8 +1502,8 @@
         "feature:BT04"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "L1/L2 매 출격 종료 일반 보스의 기본 표현. 이 key는 art 슬롯이며 catalog bossId 확정 아님. L15 우락이/금관/인간 정체를 선공개하지 않는다. B02 generic boss 재사용 검토; pose/clip/anchor/timing은 납품. #245 HOLD 후보: legacy.art.concepts.remaster.batches.B02.boss.normal.11f.v02.png.2d8b6b3677e3. 구 코드 추출/표현 비교 후보: squad/assets/pix/boss-direct.js, squad/assets/pix/bosses.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "HOLD",
+      "notes": "L1/L2 매 출격 종료 일반 보스의 기본 표현. 이 key는 art 슬롯이며 catalog bossId 확정 아님. L15 우락이/금관/인간 정체를 선공개하지 않는다. B02 generic boss 재사용 검토; pose/clip/anchor/timing은 납품. #245 HOLD 후보: legacy.art.concepts.remaster.batches.B02.boss.normal.11f.v02.png.2d8b6b3677e3. 구 코드 추출/표현 비교 후보: squad/assets/pix/boss-direct.js, squad/assets/pix/bosses.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D04 별도 일반 보스 그래픽 확보 결정. B02/A41 우락이 유사 도상 재사용하지 않음; 기존 후보는 역사 자료. L1/L2에 적합한 별도 보스 외형·시트 제작/재사용 선별 및 승인 후 납품. 새 bossId/전투 기믹·공격 패턴을 추가하지 않는다."
     },
     {
       "demandId": "demand.battle.boss.basic.rage",
@@ -1520,8 +1520,8 @@
         "feature:BT04"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "B02 일반 보스 rage 시트 후보. V0 승인 encounter에 phase 차별화가 실제 필요할 때 필수성 재검토; 단계 자체를 추가하지 않는다. 기본 시트와 경고 표현의 승인 재사용 가능. #245 HOLD 후보: legacy.art.concepts.remaster.batches.B02.boss.rage.11f.v02.png.f341517c1b78. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "HOLD",
+      "notes": "B02 일반 보스 rage 시트 후보. V0 승인 encounter에 phase 차별화가 실제 필요할 때 필수성 재검토; 단계 자체를 추가하지 않는다. 기본 시트와 경고 표현의 승인 재사용 가능. #245 HOLD 후보: legacy.art.concepts.remaster.batches.B02.boss.rage.11f.v02.png.f341517c1b78. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D04 별도 일반 보스 그래픽 방향. 기존 B02/A41 rage 재사용하지 않음; 선택 슬롯으로 실제 encounter가 필요로 할 때 동일 신규 기본 보스의 변주 검토. 신규 제작 의무 확정 없음."
     },
     {
       "demandId": "demand.battle.hero.mungchi.default",
@@ -1541,8 +1541,8 @@
         "feature:BT03"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "L1에는 미소유 영웅 전투 표시 금지; L1 승리 실제 지급 후 L2 전투. A06 15프레임 walk/idle/skill 등 후보; 명시 clip과 anchor 검수. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A06.hero.mungchi.15f.v01.png.8d430ab67109. 구 코드 추출/표현 비교 후보: squad/assets/pix/heroines.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "HOLD",
+      "notes": "L1에는 미소유 영웅 전투 표시 금지; L1 승리 실제 지급 후 L2 전투. A06 15프레임 walk/idle/skill 등 후보; 명시 clip과 anchor 검수. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A06.hero.mungchi.15f.v01.png.8d430ab67109. 구 코드 추출/표현 비교 후보: squad/assets/pix/heroines.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A06 전투 외형 채택 확정. 15프레임/anchor 후보는 검수표; 신규 worldSize·duration/clip 미확정, asset row 보류. L1 승리 지급 후에만 전투 표시."
     },
     {
       "demandId": "demand.vfx.skill.mungchi.activate",
@@ -1561,8 +1561,8 @@
         "feature:BT03"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "L2 실제 스킬 발동/지속 상태를 시각적으로 식별. A06 skill0/skill1 프레임은 부분 재사용, 독립 VFX/컷인 필수 아님; UI/neutral 승인 대체 검토. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A06.hero.mungchi.15f.v01.png.8d430ab67109. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "L2 실제 스킬 발동/지속 상태를 시각적으로 식별. A06 skill0/skill1 프레임은 부분 재사용, 독립 VFX/컷인 필수 아님; UI/neutral 승인 대체 검토. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A06.hero.mungchi.15f.v01.png.8d430ab67109. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 기존 A06 cast clip과 스킬 상태 UI의 조합; neutral은 별도 raster 없는 코드 cue. A06 sprite 자체 HOLD 해소 및 실제 clip/cue 연결 검수 필요."
     },
     {
       "demandId": "demand.battle.gate.add.positive",
@@ -1579,8 +1579,8 @@
         "feature:BT02"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "양수 + 게이트 판/숫자. 값은 projection에서 전달; 색만으로 구분 금지. 기존 Canvas 표현 또는 승인 neutral 도형+라벨. 구 코드 추출/표현 비교 후보: squad/assets/render.js, squad/assets/pix/art.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "양수 + 게이트 판/숫자. 값은 projection에서 전달; 색만으로 구분 금지. 기존 Canvas 표현 또는 승인 neutral 도형+라벨. 구 코드 추출/표현 비교 후보: squad/assets/render.js, squad/assets/pix/art.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: neutral 벡터 판 + 명시적 +숫자; projection에서 수치/폭."
     },
     {
       "demandId": "demand.battle.gate.add.negative",
@@ -1597,8 +1597,8 @@
         "feature:BT02"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "음수 − 게이트 판/숫자. 위험과 기회 구별; 실제 폭/값은 projection. 양수판과 파일 공유 가능하나 별도 논리 슬롯. 구 코드 추출/표현 비교 후보: squad/assets/render.js, squad/assets/pix/art.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "음수 − 게이트 판/숫자. 위험과 기회 구별; 실제 폭/값은 projection. 양수판과 파일 공유 가능하나 별도 논리 슬롯. 구 코드 추출/표현 비교 후보: squad/assets/render.js, squad/assets/pix/art.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: neutral 벡터 판 + 명시적 −숫자; 색 단독 의존 금지."
     },
     {
       "demandId": "demand.battle.gate.mul",
@@ -1615,8 +1615,8 @@
         "feature:BT02"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "L2 × 최초 체험부터 표시. 연산자/값을 명확히 표기; L1 및 ÷ 선행 금지. 승인 neutral 도형+라벨 가능. 구 코드 추출/표현 비교 후보: squad/assets/render.js, squad/assets/pix/art.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "L2 × 최초 체험부터 표시. 연산자/값을 명확히 표기; L1 및 ÷ 선행 금지. 승인 neutral 도형+라벨 가능. 구 코드 추출/표현 비교 후보: squad/assets/render.js, squad/assets/pix/art.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: neutral 벡터 판 + 명시적 ×숫자; L2 첫 encounter 이전 출현 금지."
     },
     {
       "demandId": "demand.battle.projectile.normal",
@@ -1634,8 +1634,8 @@
         "feature:BT03"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "소총 보통탄 투사체 식별, 이동/충돌은 전투 엔진. 승인 neutral 탄 선 가능; 고급 탄종 표현 제외. 구 코드 추출/표현 비교 후보: squad/assets/render.js, squad/assets/pix/art.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "소총 보통탄 투사체 식별, 이동/충돌은 전투 엔진. 승인 neutral 탄 선 가능; 고급 탄종 표현 제외. 구 코드 추출/표현 비교 후보: squad/assets/render.js, squad/assets/pix/art.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: neutral 탄 선; 판정/이동은 엔진. 고급 탄종 선행 금지."
     },
     {
       "demandId": "demand.vfx.battle.hit",
@@ -1653,8 +1653,8 @@
         "feature:BT04"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "일반 적/보스 피격 시각 피드백. 기존 flash/이펙트 또는 승인 생략/단순 강조. 엔진 피해 타이밍과 분리. 구 코드 추출/표현 비교 후보: squad/assets/render.js, squad/assets/pix/art.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "일반 적/보스 피격 시각 피드백. 기존 flash/이펙트 또는 승인 생략/단순 강조. 엔진 피해 타이밍과 분리. 구 코드 추출/표현 비교 후보: squad/assets/render.js, squad/assets/pix/art.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 기존 피격 flash/코드 강조. 선택 슬롯이지만 생략 승인으로 간주하지 않음."
     },
     {
       "demandId": "demand.vfx.boss.warning",
@@ -1671,8 +1671,8 @@
         "feature:BT04"
       ],
       "owner": "combat",
-      "status": "REQUESTED",
-      "notes": "실제 보스 예고 범위와 남은 시간을 읽을 수 있어야 함; projection 범위 그대로. 특정 패턴/수치 추가 금지. 승인 벡터/neutral 표현 가능. 구 코드 추출/표현 비교 후보: squad/assets/render.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "실제 보스 예고 범위와 남은 시간을 읽을 수 있어야 함; projection 범위 그대로. 특정 패턴/수치 추가 금지. 승인 벡터/neutral 표현 가능. 구 코드 추출/표현 비교 후보: squad/assets/render.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 코드 기반 예고 범위/남은 시간; 실제 projection 일치."
     },
     {
       "demandId": "demand.background.c1-p01.battle.far",
@@ -1689,8 +1689,8 @@
         "feature:AS01"
       ],
       "owner": "A3",
-      "status": "REQUESTED",
-      "notes": "먼 산/하늘 배경 레이어. A15 반복 가장자리 근거, 실제 화면 parallax/alpha 검수. 단색/다른 승인 레이어 대체 가능. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A15.sand.pass.far.ridge.v01.png.7ec28f8c3a0d. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "먼 산/하늘 배경 레이어. A15 반복 가장자리 근거, 실제 화면 parallax/alpha 검수. 단색/다른 승인 레이어 대체 가능. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A15.sand.pass.far.ridge.v01.png.7ec28f8c3a0d. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 원본 외형 채택, native/nearest와 중앙 focalPoint는 아트 표시 기본값으로 지정. repeat/parallax·원근·실제 viewport 스케일은 renderer의 projection 및 실제 화면 검수에서 확정; 원본 이미지를 늘려 한 장 배경으로 대체하지 않는다."
     },
     {
       "demandId": "demand.background.c1-p01.battle.mid",
@@ -1707,8 +1707,8 @@
         "feature:AS01"
       ],
       "owner": "A3",
-      "status": "REQUESTED",
-      "notes": "중경 능선 레이어. A16 후보; far와 분리하되 필수 독립 파일 아님. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A16.sand.pass.mid.ridge.v01.png.e7a6de69b666. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "중경 능선 레이어. A16 후보; far와 분리하되 필수 독립 파일 아님. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A16.sand.pass.mid.ridge.v01.png.e7a6de69b666. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 원본 외형 채택, native/nearest와 중앙 focalPoint는 아트 표시 기본값으로 지정. repeat/parallax·원근·실제 viewport 스케일은 renderer의 projection 및 실제 화면 검수에서 확정; 원본 이미지를 늘려 한 장 배경으로 대체하지 않는다."
     },
     {
       "demandId": "demand.battle.terrain.sand-pass.road",
@@ -1726,8 +1726,8 @@
         "feature:BT02"
       ],
       "owner": "A3",
-      "status": "REQUESTED",
-      "notes": "이동 가능 도로/차선 구분; A17 road tile 후보. 반복 preview는 비교용. 원근 및 이동 가능 영역은 projection. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A17.sand.pass.road.tile.v01.png.166713f7c9fe. 구 코드 추출/표현 비교 후보: squad/assets/pix/ground.js, squad/assets/pix/biomes.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "이동 가능 도로/차선 구분; A17 road tile 후보. 반복 preview는 비교용. 원근 및 이동 가능 영역은 projection. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A17.sand.pass.road.tile.v01.png.166713f7c9fe. 구 코드 추출/표현 비교 후보: squad/assets/pix/ground.js, squad/assets/pix/biomes.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 원본 외형 채택, native/nearest와 중앙 focalPoint는 아트 표시 기본값으로 지정. repeat/parallax·원근·실제 viewport 스케일은 renderer의 projection 및 실제 화면 검수에서 확정; 원본 이미지를 늘려 한 장 배경으로 대체하지 않는다."
     },
     {
       "demandId": "demand.battle.terrain.sand-pass.sand",
@@ -1744,8 +1744,8 @@
         "feature:AS01"
       ],
       "owner": "A3",
-      "status": "REQUESTED",
-      "notes": "도로 바깥 모래 바닥의 반복 표현. A18 tile 후보; 승인 단색 대체 가능. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A18.sand.pass.sand.tile.v01.png.05a06e65c84c. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "도로 바깥 모래 바닥의 반복 표현. A18 tile 후보; 승인 단색 대체 가능. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A18.sand.pass.sand.tile.v01.png.05a06e65c84c. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 원본 외형 채택, native/nearest와 중앙 focalPoint는 아트 표시 기본값으로 지정. repeat/parallax·원근·실제 viewport 스케일은 renderer의 projection 및 실제 화면 검수에서 확정; 원본 이미지를 늘려 한 장 배경으로 대체하지 않는다."
     },
     {
       "demandId": "demand.ui.battle.hud",
@@ -1765,8 +1765,8 @@
         "feature:AS01"
       ],
       "owner": "UX",
-      "status": "REQUESTED",
-      "notes": "병력/진행/보스 HP/스킬 상태·일시정지/포기 표현. DOM text/shape 사용 가능하며 이미지 한 장 제작 요구 아님. 스킬은 소유/가드 후 표시. 기존 hud-icons는 부분 후보; 필요한 crop과 의미 재검수. #245 HOLD 후보: legacy.assets.town.hud.icons.webp.432bbc49f35a. 구 코드 추출/표현 비교 후보: squad/assets/view.js, squad/assets/render.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "병력/진행/보스 HP/스킬 상태·일시정지/포기 표현. DOM text/shape 사용 가능하며 이미지 한 장 제작 요구 아님. 스킬은 소유/가드 후 표시. 기존 hud-icons는 부분 후보; 필요한 crop과 의미 재검수. #245 HOLD 후보: legacy.assets.town.hud.icons.webp.432bbc49f35a. 구 코드 추출/표현 비교 후보: squad/assets/view.js, squad/assets/render.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 병력·진행·보스 HP·스킬·포기/일시정지 UI는 DOM/벡터 및 query/command. neutral registry가 HUD 자체 구현을 대신하지 않음."
     },
     {
       "demandId": "demand.ui.battle.skill.mungchi",
@@ -1785,8 +1785,8 @@
         "feature:BT03"
       ],
       "owner": "UX",
-      "status": "REQUESTED",
-      "notes": "스킬 버튼의 뭉치 식별 및 ready/cooldown/active 표현. L2 이후; 승인 text/neutral icon 가능. 기존 HUD atlas 및 뭉치 초상은 부분 후보. #245 HOLD 후보: legacy.assets.town.hud.icons.webp.432bbc49f35a, legacy.assets.town.portraits.webp.ec88e32e2344. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "스킬 버튼의 뭉치 식별 및 ready/cooldown/active 표현. L2 이후; 승인 text/neutral icon 가능. 기존 HUD atlas 및 뭉치 초상은 부분 후보. #245 HOLD 후보: legacy.assets.town.hud.icons.webp.432bbc49f35a, legacy.assets.town.portraits.webp.ec88e32e2344. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 텍스트/중립 아이콘, ready/cooldown/active 상태 UI. 기존 HUD atlas crop을 무조건 채택하지 않음."
     },
     {
       "demandId": "demand.ui.battle.result",
@@ -1806,8 +1806,8 @@
         "feature:AS01"
       ],
       "owner": "UX",
-      "status": "REQUESTED",
-      "notes": "승리/패배·별·정산 결과·다음 진행을 읽을 수 있는 UI. 실제 저장/정산 결과에서 값 공급, 포기 시 보상/별 표시 금지. 기존 DOM 표현/neutral 승인 대체 가능. 구 코드 추출/표현 비교 후보: squad/assets/view.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "승리/패배·별·정산 결과·다음 진행을 읽을 수 있는 UI. 실제 저장/정산 결과에서 값 공급, 포기 시 보상/별 표시 금지. 기존 DOM 표현/neutral 승인 대체 가능. 구 코드 추출/표현 비교 후보: squad/assets/view.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 승패/별/저장 완료 결과/다음 진행 UI. 포기 보상·별 없음. UI 구현 및 인수 별도."
     },
     {
       "demandId": "demand.ui.common.controls",
@@ -1825,8 +1825,8 @@
         "feature:AS01"
       ],
       "owner": "UX",
-      "status": "REQUESTED",
-      "notes": "출격/재시도/다음/닫기/탭/스킵 등 최소 허브·장면·결과의 공용 버튼 표현. 텍스트 DOM은 가능하나 버튼 조작은 UX 책임; 신규 독립 이미지 묶음 의무 아님. 구 코드 추출/표현 비교 후보: squad/assets/view.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지."
+      "status": "READY",
+      "notes": "출격/재시도/다음/닫기/탭/스킵 등 최소 허브·장면·결과의 공용 버튼 표현. 텍스트 DOM은 가능하나 버튼 조작은 UX 책임; 신규 독립 이미지 묶음 의무 아님. 구 코드 추출/표현 비교 후보: squad/assets/view.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 기존 코드 기반 DOM 텍스트/도형 버튼; 기능 및 접근성 실제 검수 별도."
     },
     {
       "demandId": "demand.scene.c1-p06.celebration.cg.main",
@@ -1878,6 +1878,525 @@
       "notes": "기존 park 보스의 사랑스러운 빈 인형탈, 관객 찾는 인사/손 내밀기. 기존 idle/등장과 지문 우선, 신규 전투 패턴/필수 프레임 없음. 하루 얼굴 금지."
     }
   ],
-  "assets": [],
-  "bindings": []
+  "assets": [
+    {
+      "assetId": "legacy.art.concepts.br.character.mungchi.base.v02.webp.488074aa78f9",
+      "category": "portrait",
+      "owner": "A1",
+      "sourceRef": {
+        "path": "squad/art-concepts/br-character/manifest.json",
+        "recordId": "squad/art-concepts/br-character/mungchi-base-v02.webp",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "file": {
+        "path": "squad/art-concepts/br-character/mungchi-base-v02.webp",
+        "mime": "image/webp",
+        "bytes": 50060,
+        "gitBlobSha": "488074aa78f9d0763268b4c4e8bb577608c0725c",
+        "sha256": "d7bdf76adca950f42cfc4487809b54afe1fd00b7bcf0fae8ecc76ebf8a6cdbf6",
+        "width": 336,
+        "height": 505
+      },
+      "semantic": {
+        "subjectId": "mungchi",
+        "actorId": "mungchi",
+        "expression": "smile-speaking",
+        "outfit": "a1-default-uniform",
+        "pose": "holding-megaphone"
+      },
+      "render": {
+        "fit": "contain",
+        "cropRect": [
+          0,
+          0,
+          336,
+          505
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "filter": "linear"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/c3f802d30bcfc5a0ec389c02ca9f17c32a37aa16/squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#1-실제-실물-및-기술-검증"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/cast/mungchi.md",
+            "recordId": "A. 인물의 목소리 및 공개 잠금",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          },
+          {
+            "path": "squad/lore/SCENARIO.md",
+            "recordId": "C1-P01",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          },
+          {
+            "path": "squad/art-concepts/br-character/mungchi-base-v02.webp",
+            "recordId": "exact file; visual and bytes review",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D02)"
+      }
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.batches.A15.sand.pass.far.ridge.v01.png.7ec28f8c3a0d",
+      "category": "background",
+      "owner": "A3",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A15/manifest.json",
+        "recordId": "sand-pass-far-ridge-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/A15/sand-pass-far-ridge-v01.png",
+        "mime": "image/png",
+        "bytes": 196819,
+        "gitBlobSha": "7ec28f8c3a0d53e9856315d0d2fbfe2e5e5c07b9",
+        "width": 384,
+        "height": 128,
+        "sha256": "e2ea606993f01ba53527a5fd8a372a817877ec3718b49d263913f988a486014e"
+      },
+      "semantic": {
+        "subjectId": "sand-pass-far",
+        "regionId": "C1-P01",
+        "variant": "far"
+      },
+      "render": {
+        "fit": "native",
+        "cropRect": [
+          0,
+          0,
+          384,
+          128
+        ],
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "layer": "far",
+        "filter": "nearest"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/c3f802d30bcfc5a0ec389c02ca9f17c32a37aa16/squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#1-실제-실물-및-기술-검증"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/lore/SCENARIO.md",
+            "recordId": "C1-P01",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A15/manifest.json",
+            "recordId": "sand-pass-far-ridge-v01.png",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A15/sand-pass-far-ridge-v01.png",
+            "recordId": "exact file; visual and bytes review",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D01)"
+      }
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.batches.A16.sand.pass.mid.ridge.v01.png.e7a6de69b666",
+      "category": "background",
+      "owner": "A3",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A16/manifest.json",
+        "recordId": "sand-pass-mid-ridge-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/A16/sand-pass-mid-ridge-v01.png",
+        "mime": "image/png",
+        "bytes": 196819,
+        "gitBlobSha": "e7a6de69b66615ed7716a4abfbe08e5ba5a57e7d",
+        "width": 384,
+        "height": 128,
+        "sha256": "39a5eb6672d61adb410e4569d06729906cf94d113b4619fbd1f5e6d4b8bc02e9"
+      },
+      "semantic": {
+        "subjectId": "sand-pass-mid",
+        "regionId": "C1-P01",
+        "variant": "mid"
+      },
+      "render": {
+        "fit": "native",
+        "cropRect": [
+          0,
+          0,
+          384,
+          128
+        ],
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "layer": "mid",
+        "filter": "nearest"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/c3f802d30bcfc5a0ec389c02ca9f17c32a37aa16/squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#1-실제-실물-및-기술-검증"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/lore/SCENARIO.md",
+            "recordId": "C1-P01",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A16/manifest.json",
+            "recordId": "sand-pass-mid-ridge-v01.png",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A16/sand-pass-mid-ridge-v01.png",
+            "recordId": "exact file; visual and bytes review",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D01)"
+      }
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.batches.A17.sand.pass.road.tile.v01.png.166713f7c9fe",
+      "category": "background",
+      "owner": "A3",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A17/manifest.json",
+        "recordId": "sand-pass-road-tile-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/A17/sand-pass-road-tile-v01.png",
+        "mime": "image/png",
+        "bytes": 1108,
+        "gitBlobSha": "166713f7c9fe585e320df86b477e450a540c63fa",
+        "width": 16,
+        "height": 16,
+        "sha256": "049a2bca9fa60f194aa5ffbe2794429293dbbaec8518aac708f3b23e92564d4f"
+      },
+      "semantic": {
+        "subjectId": "sand-pass-road",
+        "regionId": "C1-P01",
+        "variant": "road"
+      },
+      "render": {
+        "fit": "native",
+        "cropRect": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "layer": "road",
+        "filter": "nearest"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/c3f802d30bcfc5a0ec389c02ca9f17c32a37aa16/squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#1-실제-실물-및-기술-검증"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/lore/SCENARIO.md",
+            "recordId": "C1-P01",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A17/manifest.json",
+            "recordId": "sand-pass-road-tile-v01.png",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A17/sand-pass-road-tile-v01.png",
+            "recordId": "exact file; visual and bytes review",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D01)"
+      }
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.batches.A18.sand.pass.sand.tile.v01.png.05a06e65c84c",
+      "category": "background",
+      "owner": "A3",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A18/manifest.json",
+        "recordId": "sand-pass-sand-tile-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "file": {
+        "path": "squad/art-concepts/remaster/batches/A18/sand-pass-sand-tile-v01.png",
+        "mime": "image/png",
+        "bytes": 1108,
+        "gitBlobSha": "05a06e65c84c35235c1f54e2a043a7abd17e0577",
+        "width": 16,
+        "height": 16,
+        "sha256": "3ad47e49500dc9e7223548d67086fa79aace0beff6673d1a4796160be744cf35"
+      },
+      "semantic": {
+        "subjectId": "sand-pass-sand",
+        "regionId": "C1-P01",
+        "variant": "sand"
+      },
+      "render": {
+        "fit": "native",
+        "cropRect": [
+          0,
+          0,
+          16,
+          16
+        ],
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "layer": "sand",
+        "filter": "nearest"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/c3f802d30bcfc5a0ec389c02ca9f17c32a37aa16/squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#1-실제-실물-및-기술-검증"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/lore/SCENARIO.md",
+            "recordId": "C1-P01",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A18/manifest.json",
+            "recordId": "sand-pass-sand-tile-v01.png",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          },
+          {
+            "path": "squad/art-concepts/remaster/batches/A18/sand-pass-sand-tile-v01.png",
+            "recordId": "exact file; visual and bytes review",
+            "commit": "b77f0d7cfa30488ad97c295986528059497d0368"
+          }
+        ],
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D01)"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "demandId": "demand.portrait.mungchi.default.neutral",
+      "assetKey": "portrait.mungchi.default.neutral",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "legacy.art.concepts.br.character.mungchi.base.v02.webp.488074aa78f9",
+      "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D02)"
+    },
+    {
+      "demandId": "demand.background.c1-p01.battle.far",
+      "assetKey": "background.c1-p01.battle.far",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "legacy.art.concepts.remaster.batches.A15.sand.pass.far.ridge.v01.png.7ec28f8c3a0d",
+      "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D01)"
+    },
+    {
+      "demandId": "demand.background.c1-p01.battle.mid",
+      "assetKey": "background.c1-p01.battle.mid",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "legacy.art.concepts.remaster.batches.A16.sand.pass.mid.ridge.v01.png.e7a6de69b666",
+      "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D01)"
+    },
+    {
+      "demandId": "demand.battle.terrain.sand-pass.road",
+      "assetKey": "battle.terrain.sand-pass.road",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "legacy.art.concepts.remaster.batches.A17.sand.pass.road.tile.v01.png.166713f7c9fe",
+      "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D01)"
+    },
+    {
+      "demandId": "demand.battle.terrain.sand-pass.sand",
+      "assetKey": "battle.terrain.sand-pass.sand",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "public",
+      "assetId": "legacy.art.concepts.remaster.batches.A18.sand.pass.sand.tile.v01.png.05a06e65c84c",
+      "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D01)"
+    },
+    {
+      "demandId": "demand.scene.c1-p01.start.cg.main",
+      "assetKey": "scene.c1-p01.start.cg.main",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "public",
+      "fallback": {
+        "kind": "portrait_text",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D03)"
+      }
+    },
+    {
+      "demandId": "demand.vfx.skill.mungchi.activate",
+      "assetKey": "vfx.skill.mungchi.activate",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "actor:mungchi",
+      "fallback": {
+        "kind": "neutral",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D05)"
+      }
+    },
+    {
+      "demandId": "demand.battle.gate.add.positive",
+      "assetKey": "battle.gate.add.positive",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "public",
+      "fallback": {
+        "kind": "neutral",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D05)"
+      }
+    },
+    {
+      "demandId": "demand.battle.gate.add.negative",
+      "assetKey": "battle.gate.add.negative",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "public",
+      "fallback": {
+        "kind": "neutral",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D05)"
+      }
+    },
+    {
+      "demandId": "demand.battle.gate.mul",
+      "assetKey": "battle.gate.mul",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "public",
+      "fallback": {
+        "kind": "neutral",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D05)"
+      }
+    },
+    {
+      "demandId": "demand.battle.projectile.normal",
+      "assetKey": "battle.projectile.normal",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "public",
+      "fallback": {
+        "kind": "neutral",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D05)"
+      }
+    },
+    {
+      "demandId": "demand.vfx.battle.hit",
+      "assetKey": "vfx.battle.hit",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "public",
+      "fallback": {
+        "kind": "neutral",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D05)"
+      }
+    },
+    {
+      "demandId": "demand.vfx.boss.warning",
+      "assetKey": "vfx.boss.warning",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "public",
+      "fallback": {
+        "kind": "neutral",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D05)"
+      }
+    },
+    {
+      "demandId": "demand.ui.battle.hud",
+      "assetKey": "ui.battle.hud",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "public",
+      "fallback": {
+        "kind": "neutral",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D05)"
+      }
+    },
+    {
+      "demandId": "demand.ui.battle.skill.mungchi",
+      "assetKey": "ui.battle.skill.mungchi",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "actor:mungchi",
+      "fallback": {
+        "kind": "neutral",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D05)"
+      }
+    },
+    {
+      "demandId": "demand.ui.battle.result",
+      "assetKey": "ui.battle.result",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "public",
+      "fallback": {
+        "kind": "neutral",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D05)"
+      }
+    },
+    {
+      "demandId": "demand.ui.common.controls",
+      "assetKey": "ui.common.controls",
+      "status": "APPROVED_FALLBACK",
+      "visibilityRef": "public",
+      "fallback": {
+        "kind": "neutral",
+        "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D05)"
+      }
+    },
+    {
+      "demandId": "demand.prop.c1-p01.sign",
+      "assetKey": "prop.c1-p01.sign",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.ally.soldier.default",
+      "assetKey": "battle.ally.soldier.default",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.foe.grunt.default",
+      "assetKey": "battle.foe.grunt.default",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.hero.mungchi.default",
+      "assetKey": "battle.hero.mungchi.default",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.boss.basic.normal",
+      "assetKey": "battle.boss.basic.normal",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.boss.basic.rage",
+      "assetKey": "battle.boss.basic.rage",
+      "status": "HOLD",
+      "visibilityRef": null
+    }
+  ]
 }
