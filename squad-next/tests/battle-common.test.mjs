@@ -7,8 +7,8 @@ import { parseCatalog } from "../src/contracts/catalog.ts";
 import { DT } from "../src/contracts/battle.ts";
 import { radius } from "../src/battle/common/math.ts";
 import * as K from "../src/battle/common/constants.ts";
-import { hitHalf, touches, moveTime, moveTimeFrom, fairWarn, stepMove, squadBody, pickCell, cellSpan, slamZone } from "../src/battle/common/move.ts";
-import { squadDps, stepFire, fireCanAdvance, volleyLayout, pickBulletTarget } from "../src/battle/common/fire.ts";
+import { hitHalf, touches, moveTime, moveTimeFrom, fairWarn, slamFairWarn, stepMove, squadBody, pickCell, cellSpan, slamZone } from "../src/battle/common/move.ts";
+import { squadDps, stepFire, volleyLayout, pickBulletTarget } from "../src/battle/common/fire.ts";
 import { SUPPORTED_BEHAVIORS, stepEnemy, createFoe, foeTouches, contactLoss, damageFoe } from "../src/battle/common/enemy.ts";
 import { SUPPORTED_BOSS_PATTERNS, unsupportedBossPatterns, initBoss, stepBoss, damageBoss, bossPhaseIndex } from "../src/battle/common/boss.ts";
 import { SUPPORTED_KIT_KINDS, unsupportedKitKinds, activeEffects, damageMul, gateAddMul, applyGateKit, composeMul, composeFrac, stepSkill } from "../src/battle/common/kit.ts";
@@ -159,14 +159,17 @@ test("U05-fire: cooldown volleys; fireRateMul divides the interval; one second o
   assert.equal(count(0.1, 1, 60), 10);
   assert.equal(count(0.1, 2, 60), 20);
   assert.equal(count(0.25, 1, 60), 4);
-  assert.equal(count(0.01, 1, 60), 100);            // interval shorter than a tick → several volleys in one tick
+  // PR #261 P1-1 (user direction 2026-12-11: keep the legacy feel, guarantee termination): at most one volley
+  // per tick. Legacy guns never fire faster than a tick (rifle ≤ 18 Hz, core.js @ 750602fb L817), so a
+  // period shorter than a tick fires every tick and the leftover is dropped, not carried.
+  assert.equal(count(0.01, 1, 60), 60);
+  assert.equal(count(1 / 60, 1, 600), 600);
+  const tiny = stepFire(0, 10, 1e-20, 1);           // no loop to spin: one volley, no debt
+  assert.equal(tiny.volleys, 1); assert.ok(tiny.cooldown >= 0);
+  assert.deepEqual(stepFire(tiny.cooldown, 10, 1e-20, 1).volleys, 1);
   assert.deepEqual(stepFire(0.05, 0, 0.1, 1), { cooldown: 0.05, volleys: 0 });   // no squad, no fire, no drift
   assert.throws(() => stepFire(0, 10, 0, 1));
   assert.throws(() => stepFire(0, 10, 0.1, 0));
-  // PR #261 P1-1: a period too small to change the cooldown in floating point ends with an error, not a hang
-  assert.throws(() => stepFire(0, 10, 1e-20, 1), /fire period/);
-  assert.equal(fireCanAdvance(1e-20), false);
-  assert.equal(fireCanAdvance(0.01), true);
   const v = volleyLayout(9, 0.5, 20, 1.2, 96, 0.1);
   assert.equal(v.xs.length, 5);                     // volleySize(9) = 2 + 3
   close(v.xs.reduce((a, b) => a + b, 0) / v.xs.length, 0.5);
@@ -244,7 +247,7 @@ const bossDef = (phases, extra = {}) => {
 const seq = (...vals) => { let i = 0; const calls = { n: 0 }; return { calls, random: () => { calls.n++; return vals[i++ % vals.length]; } }; };
 const run = (b, def, ctx, ticks, squadXAt = () => ctx.squadX) => {
   const events = [];
-  for (let i = 0; i < ticks; i++) { const r = stepBoss(b, def, { ...ctx, squadX: squadXAt(i) }); b = r.boss; events.push(...r.events.map(e => ({ ...e, tick: i + 1 }))); }
+  for (let i = 0; i < ticks; i++) { const r = stepBoss(b, def, { vx: 0, ...ctx, squadX: squadXAt(i) }); b = r.boss; events.push(...r.events.map(e => ({ ...e, tick: i + 1 }))); }
   return { boss: b, events };
 };
 
@@ -252,13 +255,13 @@ test("U05-boss: init, phase selection by belowHpFrac and supported pattern set",
   const def = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "slam", warnSec: 0.8, width: 2, cost: 5, everySec: 2 }] },
     { belowHpFrac: 0.5, patterns: [{ kind: "summon", enemyId: "e_walk", count: 2, everySec: 3 }] }]);
   const b = initBoss(def, 0, 120);
-  assert.deepEqual(b, { bossId: "b_one", x: 0, z: 120, hp: 100, maxHp: 100, phase: 0, timers: [2], warns: [null], shieldLeft: 0, shieldFrac: 0, crownBroken: false });
+  assert.deepEqual(b, { bossId: "b_one", x: 0, z: 120, hp: 100, maxHp: 100, phase: 0, timers: [2], warn: null, shieldLeft: 0, shieldFrac: 0, crownBroken: false });
   assert.equal(bossPhaseIndex(def, 100, 100), 0);
   assert.equal(bossPhaseIndex(def, 51, 100), 0);
   assert.equal(bossPhaseIndex(def, 50, 100), 1);
   assert.equal(bossPhaseIndex(def, 1, 100), 1);
   const { boss, events } = run({ ...b, hp: 50 }, def, { squadX: 0, R: 1, edge: 4.4, random: () => 0.5 }, 1);
-  assert.equal(boss.phase, 1); assert.deepEqual(boss.timers, [3 - DT]); assert.deepEqual(boss.warns, [null]);
+  assert.equal(boss.phase, 1); assert.deepEqual(boss.timers, [3 - DT]); assert.equal(boss.warn, null);
   assert.deepEqual(events.map(e => e.kind), ["phase"]);
   assert.deepEqual([...SUPPORTED_BOSS_PATTERNS].sort(), ["charge", "shield", "slam", "summon"]);
   assert.deepEqual(unsupportedBossPatterns(bossDef([{ belowHpFrac: 1, patterns: [{ kind: "barrage", shots: 3, cost: 2, warnSec: 1, everySec: 3 }] }])), ["barrage"]);
@@ -310,6 +313,72 @@ test("U05-boss: SLAM_OTHER roll aims away from the squad; charge uses hitHalfWid
   assert.equal(ev.length, 1); assert.equal(ev[0].enemyId, "e_walk"); close(ev[0].z, 100 - 1.5);
   close(ev[0].xs[0], -4.4); close(ev[0].xs[1], 0); close(ev[0].xs[2], -4.4 + 8.8 * 0.999);
   assert.equal(r.calls.n, 3);
+});
+
+// PR #261 (user direction 2026-12-11: keep the legacy feel, fair hit judgment)
+test("U05-boss PR #261: one attack warning at a time (legacy busy, core.js @ 750602fb L5820); summon/shield are not held", () => {
+  const def = bossDef([{ belowHpFrac: 1, patterns: [
+    { kind: "slam", warnSec: 0.7, width: 2, cost: 5, everySec: 1 },
+    { kind: "charge", warnSec: 0.7, speed: 20, cost: 4, everySec: 1 },
+    { kind: "summon", enemyId: "e_walk", count: 1, everySec: 1.2 }] }]);
+  let b = initBoss(def, 0, 100), most = 0;
+  const events = [];
+  for (let i = 1; i <= 150; i++) {
+    const r = stepBoss(b, def, { squadX: 0, vx: 0, R: 1, edge: 4.4, random: () => 0.5 });
+    b = r.boss; events.push(...r.events.map(e => ({ ...e, tick: i })));
+    most = Math.max(most, b.warn ? 1 : 0);
+  }
+  const at = (k) => events.filter(e => e.kind === k).map(e => [e.tick, e.pattern ?? e.enemyId]);
+  assert.deepEqual(at("warn"), [[60, "slam"], [103, "charge"]]);     // charge waits while the slam is shown, starts the tick after
+  assert.deepEqual(at("strike"), [[102, "slam"], [145, "charge"]]);
+  assert.deepEqual(at("summon"), [[72, "e_walk"], [144, "e_walk"]]);   // not held by a warning (legacy summonCd runs on its own)
+  assert.equal(most, 1);
+});
+
+test("U05-boss PR #261: warning time is at least slamFairWarn (legacy L166, L5842~5844); a squad that reacts at once escapes", () => {
+  const def = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "slam", warnSec: 0.1, width: 2, cost: 5, everySec: 1 }] }]);
+  // standing at x −3.5 next to the left edge (−4.4): the left exit is closed, the right exit is 1.41 m away
+  const first = (ctx) => {
+    let b = initBoss(def, 0, 100), warnTick = 0;
+    for (let i = 1; i <= 200; i++) {
+      const r = stepBoss(b, def, ctx); b = r.boss;
+      for (const e of r.events) { if (e.kind === "warn") warnTick = i; if (e.kind === "strike") return { warnTick, strikeTick: i, e }; }
+    }
+    throw new Error("no strike");
+  };
+  const still = first({ squadX: -3.5, vx: 0, R: 1, edge: 4.4, random: () => 0.5 });
+  const wantStill = Math.max(0.1, slamFairWarn(-3.5, 0, 1, -4.5, -2.5, 2, 4.4));
+  close(wantStill, K.WARN_MIN);                     // neighbour dodge: WARN_MIN, not the data's 0.1 s
+  assert.equal(still.strikeTick - still.warnTick, Math.ceil(wantStill / DT - 1e-9));
+  const away = first({ squadX: -3.5, vx: -K.VMAX, R: 1, edge: 4.4, random: () => 0.5 });
+  const wantAway = slamFairWarn(-3.5, -K.VMAX, 1, -4.5, -2.5, 2, 4.4);
+  close(wantAway, K.WARN_MIN + K.VMAX / K.TURN);    // moving the wrong way adds the turn-around time
+  assert.equal(away.strikeTick - away.warnTick, Math.ceil(wantAway / DT - 1e-9));
+  assert.ok(wantAway > wantStill);
+  // end to end: start dodging right on the warn tick from full speed the wrong way → not hit
+  let b = initBoss(def, 0, 100), m = { x: -3.5, vx: -K.VMAX }, hit = null, warned = false;
+  for (let i = 1; i <= 200 && hit === null; i++) {
+    if (warned) m = stepMove(m, { kind: "axis", value: 1 }, 4.4);
+    const r = stepBoss(b, def, { squadX: m.x, vx: m.vx, R: 1, edge: 4.4, random: () => 0.5 }); b = r.boss;
+    for (const e of r.events) { if (e.kind === "warn") warned = true; if (e.kind === "strike") hit = e.hit; }
+  }
+  assert.equal(hit, false);
+  // both exits closed (zone covers the road): WARN_MIN, the hit stands
+  close(slamFairWarn(0, 0, 1, -5, 5, 10, 4.4), K.WARN_MIN);
+});
+
+test("U05-boss PR #261: a warning already shown survives a phase change and is judged as shown (legacy enrage keeps b.slam)", () => {
+  const def = bossDef([{ belowHpFrac: 1, patterns: [{ kind: "slam", warnSec: 0.8, width: 2, cost: 5, everySec: 1 }] },
+    { belowHpFrac: 0.5, patterns: [{ kind: "summon", enemyId: "e_walk", count: 1, everySec: 3 }] }]);
+  const ctx = { squadX: 0.3, vx: 0, R: 1, edge: 4.4, random: () => 0.5 };
+  let b = run(initBoss(def, 0, 100), def, ctx, 60).boss;
+  assert.equal(b.warn?.kind, "slam");
+  const after = run({ ...b, hp: 50 }, def, ctx, 60);
+  assert.equal(after.events[0].kind, "phase");
+  const s = after.events.find(e => e.kind === "strike");
+  assert.ok(s); assert.equal(s.tick, 48); assert.equal(s.pattern, "slam");
+  assert.equal(s.hit, true); assert.equal(s.loss, 5); close(s.x0, 0.3 - 1); close(s.x1, 0.3 + 1);
+  assert.deepEqual(after.boss.timers.length, 1);   // the new phase's own timers
 });
 
 test("U05-boss: damage never goes below 0; crown break fires once at ≤ 50 %; stepBoss is pure", () => {

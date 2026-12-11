@@ -33,16 +33,45 @@ test("V0-06 PR #261 P1-4: factory refuses a loadout whose bullets can never reac
   assert.doesNotThrow(() => runnerFactory.create(F.config({ loadout: gun(18.5) }), cat));
   const ok = runnerFactory.create(F.config({ loadout: gun(18.5) }), cat);
   const cp = ok.snapshot();
-  assert.throws(() => runnerFactory.restore({ ...cp, config: { ...cp.config, loadout: gun(18) } }, cat), /reach the boss/);
+  // a checkpoint whose config was swapped for a range-18 one is refused (the state carries its config hash)
+  assert.throws(() => runnerFactory.restore({ ...cp, config: { ...cp.config, loadout: gun(18) } }, cat), /config/);
 });
 
-test("V0-06 PR #261 P1-1: factory refuses a fire period too small to ever advance the cooldown (no endless loop)", () => {
+test("V0-06 PR #261 P1-1: a fire period shorter than a tick fires once per tick and the run still ends (no endless loop)", () => {
+  // user direction 2026-12-11: keep the legacy feel (guns ≤ 18 Hz, core.js @ 750602fb L817) and guarantee termination
   const cat = F.runnerCatalog();
-  const gun = (intervalSec) => F.loadout({ gun: { ...F.loadout().gun, intervalSec } });
+  const gun = (intervalSec) => F.loadout({ gun: { ...F.loadout().gun, damage: 0, intervalSec, rangeM: 30 } });
   const t0 = Date.now();
-  assert.throws(() => runnerFactory.create(F.config({ loadout: gun(1e-20) }), cat), (e) => e instanceof RangeError && /fire period/.test(e.message));
-  assert.ok(Date.now() - t0 < 1000);                           // refused up front, not after spinning
-  assert.doesNotThrow(() => runnerFactory.create(F.config({ loadout: gun(0.01) }), cat));   // short but advancing: allowed
+  const s = runnerFactory.create(F.config({ loadout: gun(1e-20), maxTicks: 120 }), cat);
+  let shots = 0;
+  for (let i = 0; i < 120 && s.result() === null; i++) {
+    s.step({ tick: s.project().tick + 1, move: null, skill: false });
+    shots += s.drainCues().filter(c => c.kind === "shot").length;
+  }
+  assert.ok(s.result() !== null);
+  assert.equal(shots, 120);                                    // one volley per tick
+  assert.ok(Date.now() - t0 < 2000);
+});
+
+test("V0-06 PR #261 N1/N2: restore refuses a config that is not the one the state was made with; config is not shared", () => {
+  const cat = F.runnerCatalog();
+  const cfg = F.config();
+  const s = runnerFactory.create(cfg, cat);
+  stepN(s, 30);
+  const cp = s.snapshot();
+  assert.doesNotThrow(() => runnerFactory.restore(cp, cat));
+  for (const over of [{ seed: cfg.seed + 1 }, { maxTicks: cfg.maxTicks + 1 }, { troopCap: 5 }, { par: 1 }])
+    assert.throws(() => runnerFactory.restore({ ...cp, config: { ...cp.config, ...over } }, cat), /config/);
+  // the caller's object and the checkpoint's copy are not the session's own config
+  cfg.maxTicks = 1;
+  assert.equal(s.config.maxTicks, 7200);
+  cp.config.maxTicks = 2;
+  assert.equal(s.config.maxTicks, 7200);
+  assert.notEqual(s.snapshot().config, s.config);
+  const r = runnerFactory.restore(s.snapshot(), cat);
+  const before = r.config.maxTicks;
+  const cp2 = r.snapshot(); cp2.config.maxTicks = 3;
+  assert.equal(r.config.maxTicks, before);
 });
 
 test("V0-06: factory refuses features this version does not implement (no silent no-op) and broken refs", () => {
