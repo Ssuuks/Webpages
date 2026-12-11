@@ -66,3 +66,6 @@ A1 ID: mungchi(뭉치), fox(모루), bori(보리), penguin(방울), nabi(나비)
 
 ## 아트 총괄의 현재 인수
 최신 main과 AGENTS, [콘텐츠 총괄](BR4-CONTENT-DIRECTORS.md), [서사 정본 색인](BR4-NARRATIVE-INDEX.md), 실제 11인 cast 및 [아트 작업판](../../art-concepts/br-character/ART-DIRECTOR-BOARD.md), 실제 manifest를 읽는다. 이전 시작 프롬프트의 재고/PR 수치가 최신 기준이 아니다. 대표 외형·실제 파일·장면별 채택·검수·결손·제품 적용을 구분한다. 메인 CG는 인물의 매력·개성·표정·행동·교류·감정과 성취 우선, 사건·배경 전달은 그 다음이다. 기존 승인 인연 및 소품, 외형, 공개 가드 보존. 인물 원화는 각 전담이 실제 비교 검수; 총괄은 증거와 의사결정 담당. 현재 캐릭터 manifest의 원본 SHA는 제작 당시 이력으로 보존하고 최신 원고의 sceneID·의미 정합을 별도 확인한다. 신규 메인 CG 제작은 전체 시나리오 승인 뒤.
+
+## 기존 아트 데이터 이관
+[이관 계약 및 대기열](ART-LEGACY-MIGRATION.md)을 기준으로 V0부터 후보의 실제 metadata를 확인하여 #242 delivery로 승격한다. 기존 원본 및 제작 manifest 유지, HOLD/과거 제품 적용을 신규 승인으로 자동 승격 금지. 이관 큐는 일회성 증거이며 신규 demand는 #243 수동 관리.
