@@ -153,7 +153,83 @@ ID는 Fxx-yy. 대표 앵커의 행은 분석용 고정 SHA에서 선언 위치�
 
 ### 2. 방어·성장·마을 (F12~F25)
 
-미작성.
+| ID | 기능 | 동작 | 적용 조건 | 코드 앵커 |
+|---|---|---|---|---|
+| F12-01 | 습격 경보 발생 | 캠페인 진행에 맞춰 습격 경보 및 회차별 대상 결정 | 진행 조건 | `guard.raidDue`:86, `guard.raidReached`:65, `guard.raidInfo`:69 |
+| F12-02 | 습격 종류·꾀 | 보통·정예·대왕 등 적 조합 및 후속 회차 변형 | 습격 종류/회차 | `guard.RAID_KINDS`:40, `core.raidPlan`:3301, `core.raidTwist`:3371 |
+| F12-03 | 직접 방어 전투 | 수비대 기반의 직접 전투 시작 | 경보 시 | `core.newRaid`:3504, `main.startRaid`:1461 |
+| F12-04 | 고정 전선 | 분대 전진 대신 적 웨이브 접근 및 고정 전선 처리 | 직접 방어의 고정 전선 | `core.initRaidFront`:3589, `core.advanceRaidFront`:3617, `core.step`:4045 |
+| F12-05 | 복구 의뢰 전투 | 복구용 별도 전투와 승리 시 복구 처리 | 복구 필요 시 | `core.buildRaid`:3430, `defense.repairRun`:362 |
+| F12-06 | 경보 지나감 | 다음 경보 진행 시 미해결 습격을 처리 | 미해결 경보 | `defense.syncDefense`:291 |
+| F13-01 | 전력·위협 계산 | 수비대·시설 등 전력과 위협의 비교 | 방어 준비 | `defense.powerOf`:113, `defense.threatOf`:119, `defense.guardPower`:126 |
+| F13-02 | 자동 방어 | 조건 충족 시 비용과 확률에 따라 방어 및 정산 | 감시탑 등 해금 | `defense.autoOpen`:190, `defense.autoCalc`:168, `defense.autoDefend`:243 |
+| F13-03 | 완전 위임 | 비용을 지불하여 자동 승리 및 낮은 보상 | 엔딩 이후 해금 | `defense.hireOpen`:192, `defense.hireCost`:194, `defense.hireDefend`:272 |
+| F13-04 | 임시 방어 소모품 | 임시 경비·탄약·조명탄을 선택하고 비용 지급 | 방어 준비 | `defense.consCost`:155, `defense.payCons`:390, `defense.raidOpts`:368 |
+| F14-01 | 수비대 결성·수용량 | 습격 개방 후 수비대 상태 생성 및 주민 기반 상한 | 수비대 개방 | `guard.guardOn`:108, `guard.guardCap`:110, `guard.syncRaid`:326 |
+| F14-02 | 수비대 병력 모집 | 비용을 내고 수비대 인원 증가 | 모집 가능 | `guard.buyRecruit`:187, `guard.recruitCost`:156 |
+| F14-03 | 공용 장비 강화 | 총기·방탄 장비 성장 | 수비대 | `guard.buyGear`:195, `guard.gearCost`:163 |
+| F14-04 | 병과 해금·편성 | 저격·중화기·공병·의무·정찰조와 편성 제한 | 습격 진행 | `guard.CLASSES`:31, `guard.classOpen`:121, `guard.unitSlots`:111, `guard.formGuard`:317 |
+| F14-05 | 병과 모집·승급 | 병과를 고용하고 등급을 올림 | 해금/재화/설계도 조건 | `guard.hireUnit`:204, `guard.promoteUnit`:216, `guard.promoteCost`:172 |
+| F14-06 | 전술 장비 | 모래주머니·망원경·조명탄·예비 탄통·구급 상자·확성기 | 설계도/비용/병과 조건 | `defense.KITS`:56 |
+| F14-07 | 수비대 부상·회복 | 패배에 따른 병력/병과 손실과 출격 기반 회복 | 방어 패배/후속 출격 | `guard.loseRaid`:288, `guard.healSortie`:303 |
+| F14-08 | 정찰 보고 | 습격 및 우두머리 정보 사전 제공 | 정찰조 보유 | `guard.hasScout`:122, `guard.raidScout`:125 |
+| F15-01 | 시설 구매·강화 | 시설 1~3단계 구입 및 설계도 기반 강화 | 시설별 해금/비용 | `defense.buildFac`:330, `defense.facCost`:322, `defense.facUnlocked`:329 |
+| F15-02 | 시설 배치·전용 슬롯 | 공용 칸 제한 및 기관총탑·박격포 전용 칸 | 마을 단계·시설 개방 | `defense.facSlots`:86, `facilities.getDefenseLayout`:9 |
+| F15-03 | 바리케이드 | 접촉 피해 흡수 | 배치/시설 상태 | `facilities.absorbFacilityContact`:26 |
+| F15-04 | 감시탑 | 표식·사격 및 자동 방어 개방 | 시설 보유 | `facilities.stepRaidFacilities`:37, `defense.autoOpen`:190 |
+| F15-05 | 조명등 | 적 이동 감속 | 시설 보유 | `facilities.facilityMoveRate`:32, `facilities.stepRaidFacilities`:37 |
+| F15-06 | 종탑 | 예비 병력·주민 깨움 관련 효과 | 시설 보유 | `facilities.stepRaidFacilities`:37, `defense.applyLoss`:210 |
+| F15-07 | 탄약고 | 판 내 보급 및 소모품 비용 보정 | 시설 보유 | `facilities.facilitySupplyRate`:31, `defense.consCost`:155 |
+| F15-08 | 의무실 | 회복 및 부상 완화 | 시설 보유 | `facilities.stepRaidFacilities`:37, `defense.hurtLess`:206 |
+| F15-09 | 기관총탑 | 시설 자동 사격 | L30 등 시설 해금 | `facilities.FACILITY_UNLOCK`:4, `facilities.stepRaidFacilities`:37 |
+| F15-10 | 박격포 | 시설 범위 공격 | L45 등 시설 해금 | `facilities.FACILITY_UNLOCK`:4, `facilities.stepRaidFacilities`:37 |
+| F15-11 | 판 내 시설 파손·초기화 | 전투 중 시설 피해 및 손실 기록, 다음 판 상태 초기화 | 직접 방어 | `facilities.initRaidFacilities`:14, `facilities.damageFacilityOnBreach`:28, `facilities.recordFacilityLoss`:30 |
+| F15-12 | 침식 흔적·잠든 주민·복구 | 패배 시 마을 상태 변화 및 비용/복구 전투로 회복 | 패배 후 | `defense.applyLoss`:210, `defense.needRepair`:348, `defense.repair`:351, `defense.repairRun`:362 |
+| F15-13 | 시설 무료 지급 | 진행에 따라 감시탑 등 시설 지급 경로 | 진행 조건 | `defense.syncDefense`:291 |
+| F16-01 | 기본 강화 3종 | 시작 병력·화력·보급 영구 성장 | 재화/상한 | `store.UPGRADES`:480, `store.addUpg`:120, `store.upgCost`:490 |
+| F16-02 | 진행 기반 성장 상한 | 회차·별·엔딩에 따라 강화/대장 성장 한도 변화 | 진행 조건 | `store.capStage`:519, `store.upgMaxAt`:524, `store.heroMaxAt`:525 |
+| F16-03 | 최종 강화 | 기본 상한 이후 최종 강화; 무한 전용 효과 포함 | 엔딩 이후 | `store.finOpenFor`:123, `store.addFin`:124, `roster.FIN`:193 |
+| F16-04 | 대장 레벨 성장 | 코인 비용과 진행 한도에 따른 대장 강화 | 합류 후 | `store.addHeroLv`:129, `roster.heroCost`:222, `roster.heroCapC`:228 |
+| F17-01 | 동료 진행 합류 | 레벨/별 조건으로 동료 해금 및 소급 합류 | 진행 조건 | `mates.joinByProgress`:176, `roster.HEROES`:82 |
+| F17-02 | 동료 호출 | 부품으로 무작위 동료 신호를 획득 | 호출 해금 | `mates.callOnce`:56, `mates.callMany`:68 |
+| F17-03 | 천장·선택 신호 | 누적 호출 및 선택 보상 경로 | 호출/진행 조건 | `mates.pityOf`:26, `mates.givePick`:81 |
+| F17-04 | 동료 성·공명 | 신호 소모로 성급과 공명 성장 | 동료 보유/신호 | `mates.stepUp`:36, `mates.nextStep`:29 |
+| F17-05 | 부품 꾸러미 | 코인을 부품으로 교환, 이용 횟수 제한 | 상점 조건 | `mates.buyPack`:92, `mates.packLeft`:91 |
+| F17-06 | 대장·지원 편성 | 대장 및 지원 동료 선택, 파견 상태 제한 | 합류/덱 조건 | `mates.setLead`:107, `mates.toggleSup`:115, `mates.isAway`:105 |
+| F17-07 | 지원 슬롯 해금 | 진행/구매에 따라 지원 편성 칸 증가 | 별도 해금/구매 | `store.slotFloor`:546, `main.renderAmmo`:896 |
+| F17-08 | 편성·공명 전투 반영 | 편성/공명 값을 출격 전투 보정으로 변환 | 출격 시 | `mates.resForRun`:132, `mates.resPct`:138 |
+| F18-01 | 별 평가 | 승패 및 생존 병력 기준 1~3별 계산 | 캠페인 결과 | `core.starsFor`:7443, `core.STARS`:7430 |
+| F18-02 | 캠페인 코인 정산 | 승패·별·레벨 등 코인 산정 및 영구 재화 반영 | 정산 시 | `core.coinsFor`:7452, `main.finishNow`:3626 |
+| F18-03 | 새 별 보상 | 최고 별 기록 증가분 보상 및 중복 정산 제외 | 최고 기록 갱신 | `main.finishNow`:3626 |
+| F18-04 | 캠페인 부품 보상 | 회차별 대왕 최초 승리 등 부품 지급 | 해당 진행 조건 | `mates.campaignParts`:11, `main.finishNow`:3626 |
+| F18-05 | 레벨 진행·최고 기록 | 다음 레벨, 별/생존 최고 기록, 실패 횟수 갱신 | 캠페인 정산 | `main.finishNow`:3626, `store.prog`:68 |
+| F18-06 | 장·엔딩 해금 | 장 완료/엔딩 결과에 따른 기능·탄종 개방 | 캠페인 진행 | `store.chapterUnlocks`:535, `store.endedCycles`:75 |
+| F19-01 | 무한 코인 정산 | 보스 및 보급/유물 등 보상 정산 | 무한 종료 | `core.endlessCoins`:3152, `main.settleEndless`:2042 |
+| F19-02 | 무한 이정표 | 판 시간 기준 보상 배수 및 최초 달성 부품/유물 티켓 | 개편 무한 | `core.MILESTONE`:3142, `main.settleEndless`:2042 |
+| F19-03 | 무한 최고 기록·해금 | 처치 보스·최고 병력·판 시간·누적 대왕 기록 | 무한 정산 | `main.settleEndless`:2042, `store.endlessUnlocks`:91 |
+| F19-04 | 완벽·아슬아슬 보상/평가 | 전투 결과 특수 평가 및 관련 보상 | 해당 모드/조건 | `roster.BUILD`:533, `guard.raidRecord`:243 |
+| F19-05 | 직접 방어 보상 | 코인·부품·설계도·주민 등 보상 및 상태 정산 | 직접 방어 승리 | `guard.raidReward`:232, `guard.winRaid`:253 |
+| F19-06 | 설계도 획득·소비 기반 | 방어 보상 설계도와 시설/병과/전술 성장에 사용 | 직접 방어/성장 | `guard.BLUEPRINTS`:55, `guard.bpCount`:131, `defense.buildFac`:330 |
+| F19-07 | 정산 기반 방어 비용 | 최근 정산 기록을 활용한 방어 기준 비용 계산 | 방어 경제 | `guard.recordSettle`:148, `guard.baseB`:141 |
+| F20-01 | 마을 발전 단계 | 진행에 따른 천막·나무·돌·강철 단계 및 조건 | 캠페인 진행 | `town.TOWN_STAGES`:66, `town.townStageInfo`:74 |
+| F20-02 | 구조 주민 | 캠페인 진척에 따른 주민 구조 집계 | 진행 | `town.rescueOf`:24, `town.rescueTarget`:18 |
+| F20-03 | 이주민·인구 집계 | 구조·이주 등 주민 수 계산 | 마을 | `town.migrantsOf`:26, `town.townPop`:62 |
+| F20-04 | 하루 진행·시간대 | 출격 기반 날짜 및 낮/노을/밤/새벽 표시 | 일반 출격 등 | `town.townDay`:77, `town.bumpDay`:78, `town.dayPhase`:90 |
+| F20-05 | 여명의 지도 | 무한 지역 기록 기반 바퀴/이주민/보상 | 무한 진행 | `town.dawnLoops`:11, `town.dawnPop`:12, `deco.dawnMap`:185 |
+| F21-01 | 마을 건물 진입 | 건물별 성장·출격·지원·방어 기능 접근 | 건물/해금 조건 | `town.BUILDINGS`:153, `main.openBuilding`:551 |
+| F21-02 | 출격·귀환 생활 갱신 | 출격 결과를 의뢰·인연·파견·마을 상태에 연결 | 출격 시작/종료 | `village.onBegin`:24, `village.onFinish`:26, `village.onEndless`:37 |
+| F21-03 | 비상 중 기능 제한 | 경보 시 일부 건설·생활 기능 이용 제한 | 미해결 경보 | `defense.facUnlocked`:329, `deco.shopOpen`:145, `quest.boardShut`:91 |
+| F22-01 | 장식 획득 | 지역·동료·기록·상점 등의 장식 지급 | 진행/보상 | `deco.decoOwned`:98, `deco.syncDeco`:218 |
+| F22-02 | 장식 배치·해제 | 장식 슬롯에 배치하거나 해제 | 마을 단계/보유 | `deco.place`:127, `deco.unplace`:139, `deco.slotsOf`:113 |
+| F22-03 | 장식 상점 | 코인으로 장식 구매 | 상점 해금 | `deco.buy`:146, `deco.shopOpen`:145 |
+| F22-04 | 생활 시설 변화 | 지역 장식 진척에 따른 생활 시설 변화 | 마을 진행 | `deco.LIFE`:66, `deco.lifeInfo`:164 |
+| F22-05 | 만족도·보너스 | 장식에 따른 만족도 단계 및 코인/주민 등 효과 | 마을/정산 | `deco.joyScore`:167, `deco.coinPct`:177, `village.bonusCoins`:47 |
+| F23-01 | 동료 파견 | 덱 밖 동료를 일정 출격 기간 파견 | 파견 해금/슬롯 | `send.dispatch`:54, `send.slotsOf`:22, `mates.isAway`:105 |
+| F23-02 | 파견 보상·복귀 | 일수 진행으로 파견 완료 및 자원/장식 보상 | 파견 기간 완료 | `send.roll`:68, `send.daySend`:70 |
+| F24-01 | 현장 의뢰 | 레벨별 목표 판정 및 보상 지급 | 2회차/의뢰 개방 | `quest.QUESTS`:12, `quest.judgeQuest`:106 |
+| F24-02 | 현장 노트 | 완료 의뢰/노트 집계 및 연구 진척 자원 | 의뢰 완료 | `quest.notes`:90, `quest.notesInfo`:103 |
+| F25-01 | 연구 해금·선택 | 노트 및 장 진척에 따른 연구 선택 | 연구 개방 | `lab.labOpen`:19, `lab.labPicks`:20, `lab.choose`:29 |
+| F25-02 | 연구 효과 적용 | 선택 연구를 무한 출격 옵션에 반영 | 무한 | `lab.labOpt`:39, `village.labOpt` (위치 미확인) |
 
 ### 3. 서사·UX·시스템 (F26~F38)
 
