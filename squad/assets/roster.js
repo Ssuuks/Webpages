@@ -360,7 +360,7 @@ export const AMMO = {
   // 24절 새 탄(개편 판 무한모드만 — b2): 출격 탄종 화면에는 '무한모드 전용'으로, 캠페인 출격에는 안 든다(보통탄으로). 효과는 fx2Val
   shock: { name: '전격탄', stars: 130, chain: 0.4, color: '#D6CCFF', b2: true },
   acid: { name: '부식탄', stars: 160, acid: 0.03, color: '#9BE36B', b2: true },
-  cure: { name: '치료탄', stars: 190, cure: 0.1, color: '#FF8FB8', b2: true },   // 58절: Lv1 확률 4 → 10%
+  cure: { name: '치료탄', stars: 190, cure: 0.1, color: '#FF8FB8', b2: true },   // 치료탄 Lv1 확률 10%.
 };
 /* 소개 글(좋은 점 · 대신 잃는 점)은 수치에서 만든다 — 수치를 고치면 글도 따라간다 */
 const apc = (x) => Math.round(x * 100);
@@ -460,7 +460,7 @@ export const OBSTACLE_IDS = Object.keys(OBSTACLES);
    - drum 진격 북: 보스전에 들어가면 영웅 게이지 가득, 보스전 동안 특수병 쿨다운 ×cd · charge 폭약 배낭: 벽·장갑문이 무너지면 둘레 r m 좀비에게 그 벽 최대 체력 × v
    - ladder 사다리: 구간마다 한 번 칸막이·갈림길 분리대를 넘는다 · lucky 행운의 동전: 행운 길 p로 잦아지고 상자가 한 단계 위로(대는 병력 +big 더)
    - manual 훈련 교본: 같은 대상(탄·특수병·총 Lv)을 every번 고를 때마다 한 레벨 더 */
-const LANES_LUCK_P = 0.2;   // 74절: 0.35 → 0.2   // core LANES.luckP(행운 길 기본 확률 — 행운의 동전 글에만, tests/endgame.mjs가 같은지 본다)
+const LANES_LUCK_P = 0.2;   // core.LANES.luckP와 동일해야 하는 행운 길 기본 확률(행운의 동전 설명용; tests/endgame.mjs에서 확인).
 export const RELICS = {
   compass: { name: '나침반', kings: 0, tribe: 'luck', ahead: 45, v: 1.5, v2: 2.5, text: () => `갈림길 상자 속이 ${RELICS.compass.ahead}m 앞에서 보이고, 위험한 쪽 상자 병사 ×${RELICS.compass.v2}`, cost: () => '' },
   dice: { name: '재굴림 주사위', kings: 0, tribe: 'build', n: 3, king: 1, text: () => `다시 뽑기를 지금 ${RELICS.dice.n}번, 대왕마다 ${1 + RELICS.dice.king}번 더(10구간마다 채울 때도 ${RELICS.dice.n}번 더)`, cost: () => '' },
@@ -573,7 +573,7 @@ export const BUILD = {
   spBoss: 0.06,         // 특수병 레벨 1당 보스전 추가 피해 한도.
   spCrate: 0.1,   // 저격수가 상자·철창을 칠 때 피해 몫; 큰 단발 피해로 즉시 파괴되는 것을 제한한다.
   rocket: { cd: 0.6, speed: 55, wallZ: 26, wall: 1.5, crate: 1.5, twin: 0.6, fire: { w: 1, T: 1.2, d: 0.25 } },   // fire: 불씨 로켓의 지대 폭=반경×w, T초, 초당 피해=로켓 피해×d. twin: 쌍발 둘째 로켓 피해 몫. wall/crate: 벽·상자 피해 배수.
-  wall: { from: 6, cut: 0.6, lo: 0.05 },   // cut 0.5 → 0.6(20.1 뒤 — 25구간~ 벽 파괴율이 40%로 내려갔다)
+  wall: { from: 6, cut: 0.6, lo: 0.05 },   // 벽 보정의 시작 구간·감소 계수·하한.
   perfect: 0.5, close: 1 / 3,   // 74절: 완벽한 보스전(한 명도 안 잃음)이면 그 보스 코인 × perfect 더 · 아슬아슬 = 병력이 들어선 때의 close 아래로 줄고도 잡았다(붙기만 한 것은 처음 판의 2/3가 그래서 안 센다)
   bossHp: { from: 7, base: 1.8, k: 0.25, max: 5, king: 1.5, hard: 1.15 },   // 74절: 7구간부터 ×1.8 + 구간마다 0.25(20구간부터 ×5) · 정예 ×1.15 · 대왕 ×1.5 — 보스 체력 = 골든 패스 화력 × 12~14초 × 이 배수(빌드가 골든 패스의 3~4배라 7~23구간 보스전이 3초였다)   // king: 대왕 체력 ×(23.4 — 문턱 셋을 지나며 특수 패턴 넷을 다 보여 주려면 대왕전 12~18초가 필요하다)   // 개편 판 보스 체력 덧배수 = min(max, 1 + k × (구간 − from + 1)). 보스전이 3초 안팎(후반 0.5초)으로 끝났던 진짜 까닭은 18구간쯤부터 골든 패스가 무너진 것(20.1) — 고친 뒤 보스전이 6~12초라 k = 0(손잡이만 남김)
   narrow: 1.4,          // 개편 판 분대 몸 반지름 상한(보통 2.4 — 몸 폭 4.8m가 세 칸 길(3.3m)에 안 들어갔다. 1.4면 맞는 폭 ±1.28m — ENDGAME.md 20.2)
@@ -600,7 +600,7 @@ export const BOSS_PAT = {
   volley: { name: '독침 세례', n: 3, gap: 0.7, cd: 6, first: 2.5, hit: 0.12, gap2: 0.5, cd2: 4.5, n2: 5, r2: 1.3, text: () => '독침을 잇달아 던져요 — 계속 움직이세요' },
   line: { name: '좀비 장벽', n: 7, hp: 1.2, gap: 2.8, cd: 7, first: 4, cd2: 5, row2: 4, text: () => '길을 가로지르는 졸개 줄 — 빈틈으로 빠지거나 쏴서 뚫으세요' },
   charge: { name: '돌진', warn: 1.0, dash: 0.35, minD: 4, cd: 6.5, first: 3.5, cd2: 4.5, ext2: 0.6, block: 0.08, blockStun: 0.6, push: 3, n: 6, n2: 9, hp: 0.8, hit: 0.2, miss: 0.4, near: 0.8,
-    text: () => `한 칸을 겨누고(주황 띠) 분대 앞까지 들이받아요 — 겨누는 동안 보스 체력 ${Math.round(BOSS_PAT.charge.block * 100)}%를 깎으면 막아서 뒤로 밀어내요. 못 막으면 보스가 코앞에 남고, 띠 안에 있으면 병력 ${Math.round(BOSS_PAT.charge.hit * 100)}%를 잃어요` },   // 93절: 예전엔 1.5초 서 있다 2m만 뛰어 '공짜로 쏘는 때'였다. warn: 겨누기(분대가 선 칸 — 비키는 데 드는 시간이 길면 공정성 규칙만큼 늘린다) · dash: 들이받는 초(분대 앞까지 다) · minD: 이만큼 떨어져 있어야 시작 · ext2: 범위 확대면 띠가 칸 밖으로 · blockStun: 막으면 비틀(예전 1초) · push: 막으면 뒤로 밀려나는 m · hit: 받히면 병력 몫(바닥 BOSS_FLOOR.charge) · miss: 빗나가면 비틀 · near: 빗나간 뒤 분대 앞 이만큼에 남는다(붙으러 온다)   // stop: 돌진이 분대 앞 이만큼(m)에서 멈춘다(바로 붙지 않게) · 42절: 숨 고르기(warn) 동안 질주 좀비 n마리(범위 확대 n2)가 함께 나오고, 그동안 보스 최대 체력의 block을 깎으면 돌진을 막는다(비틀거림)
+    text: () => `한 칸을 겨누고(주황 띠) 분대 앞까지 들이받아요 — 겨누는 동안 보스 체력 ${Math.round(BOSS_PAT.charge.block * 100)}%를 깎으면 막아서 뒤로 밀어내요. 못 막으면 보스가 코앞에 남고, 띠 안에 있으면 병력 ${Math.round(BOSS_PAT.charge.hit * 100)}%를 잃어요` },   // warn: 분대 칸 조준(회피 시간에 따라 연장), dash: 돌진 시간, minD: 시작 거리, ext2: 강화 띠 확장, block: 저지에 필요한 최대 체력 피해 몫, blockStun/push: 저지 후 경직/밀림, hit: 충돌 병력 손실 몫(BOSS_FLOOR.charge 하한), miss/near: 회피 시 경직/분대 앞 거리.
   wide: { name: '넓은 내려찍기', pad: 0.25, then2: 0.6, text: () => '세 칸 중 두 칸을 한꺼번에 내려찍어요 — 남은 가장자리 칸으로' },
   double: { name: '연속 내려찍기', then: 0.3, text: () => '내려찍은 뒤 지금 선 칸을 곧바로 한 번 더' },
   // 83절: 길의 것을 쓰는 보스(개편 판 13 · 18구간부터 — 배정표와 따로 얹는다, core TRAP3.bossRoll · bossFire)
@@ -690,7 +690,7 @@ export const awk = (l) => 1 + BUILD.awk * (Math.min(Math.max(l, 5), 10) - 5) + B
    속사 — Lv1 총알 피해 +10% · Lv2 쏘는 속도 +10% · Lv3 보스에게 +30% · Lv4 쏘는 속도 +10% 더 · Lv5 3초 계속 쏘면 과열(피해 ×1.5) · Lv10 과열 중 총알이 둘로 갈라진다
    빙결 — Lv1 0.8초 동안 25% 느리게 · Lv2 35% · Lv3 느려진 좀비에게 잃는 병사 −20% · Lv4 1.5초 · Lv5 느려진 좀비가 죽으면 둘레도 느려진다 · Lv10 느려진 채 3초가 지나면 1초 얼어붙는다(보스 제외)
    (빙결의 '언 적이 받는 총알 피해 증폭'은 없앴다 — 한 방의 주범). pow: 화력으로 어림한 값(think 점수용 — 위협 식에는 안 든다) */
-export const FX_CHAIN = 0.5;      // 작렬 Lv5: 터지는 좀비가 둘레에 주는 몫(그 좀비 체력의 이만큼) — 측정으로 0.3 → 0.5
+export const FX_CHAIN = 0.5;      // 작렬 Lv5: 폭발하는 좀비 체력에 비례하는 주변 피해 몫.
 export const FX_HEAT = 3;         // 속사 Lv5: 이 초 동안 계속 쏘면 과열
 export const FX_FREEZE = { after: 3, T: 1 };   // 빙결 Lv10: 느려진 채 after초가 지나면 T초 얼어붙는다
 /* 91절: 빙결탄에 맞은 보스(개편 판) — 걸음과 공격 간격(내려찍기 · 특수 패턴 다시 쓰기)이 느려지는 몫의 k배만큼 느려진다(예고 길이는 그대로) */
@@ -707,12 +707,12 @@ export const OVER = {
   frost: { T: 2, tMax: 4, shatter: 0.25 },
   shock: { nMax: 6, per: 0.3 },        // 전격: 튀는 몫 100% 상한 → 넘친 per당 튀는 수 +1(nMax까지)
   acid: { stackMax: 30, T: 2 },        // 부식: 겹 상한(Lv2 15 · 각성으로 늘다 stackMax에서 멈춤) → 넘친 1당 지속 +T/10초
-  cure: { pMax: 0.4, cap: 0.3 },       // 치료: 확률 40% 상한 → 넘친 몫 1당 구간 상한 +cap(B(k) 배수) — 58절: 20% · +1 → 40% · +0.3
+  cure: { pMax: 0.4, cap: 0.3 },       // 치료 확률 상한 pMax; 초과 몫은 구간 상한에 cap×B(k) 단위로 반영.
 };
 /* 24절 새 탄의 상수 [초안]: 전격 — 튀는 거리 r(Lv3 r3) · 뇌운 간격 boltCd초·반경 boltR m(총알 1초 피해만큼) /
    부식 — 지속 T초 · 보스 겹당 받는 총알 피해 +boss(겹 15까지) · 녹아내림 문턱 melt(체력 몫) · 산성 웅덩이 poolT초·반경 poolR m /
    치료 — 구간 상한 = B(k) × cap · 보스 뒤 몫 boss · 거구 brute배 */
-export const FX_NEW = { shock: { r: 3, r3: 4.5, boltCd: 2, boltR: 2 }, acid: { T: 4, boss: 0.01, melt: 0.2, poolT: 2, poolR: 1.6 }, cure: { cap: 0.75, boss: 0.5, brute: 3, unit: 0.025 } };   // unit: 치료 한 번에 합류하는 병력 = B(k) × unit(최소 1). 58절: unit 0.005 → 0.025 · cap 0.25 → 0.75(봇 판 구간마다 병력의 0.5% 안팎 — 의미가 없었다)
+export const FX_NEW = { shock: { r: 3, r3: 4.5, boltCd: 2, boltR: 2 }, acid: { T: 4, boss: 0.01, melt: 0.2, poolT: 2, poolR: 1.6 }, cure: { cap: 0.75, boss: 0.5, brute: 3, unit: 0.025 } };   // 치료 한 번에 합류하는 병력은 B(k)×unit(최소 1).
 export function fx2Val(id, lv) {
   const A = AMMO[id];
   const L = Math.max(1, Math.floor(lv) || 1);
@@ -795,8 +795,8 @@ export const GUN_EVO2 = { rifle: '관통 점사', shotgun: '파편', marksman: '
 const GUN_EVO2_TEXT = { rifle: '점사가 남는 피해를 뒤로 이어 간다(관통 — 탄 효과는 처음 맞힌 적에게만)', shotgun: '부순 벽의 파편이 벽 뒤 좀비에게', marksman: '쓰러뜨린 적이 터진다(뚫고 간 적도)' };
 /* 총의 바탕 수치(Lv1) — 봇으로 맞춘다(21.12). 산탄: 피해·퍼짐·사거리·감쇠(near m부터 range에서 fall까지)·벽 / 저격: 초당 발·조준 폭·피해·보스 */
 export const GUNK = {
-  shotgun: { dmg: 2, grow: 0.08, spread: 1.4, range: 24, near: 8, fall: 0.6, wall: 2.5, crate: 1.5 },   // 58절: 산탄/로켓류 — 벽·장갑문 ×2 → 2.5(Lv3 ×1.25), 상자·철창 ×1 → crate   // 48절 초반형: 바탕 1.5 → 2, 각성 몫 0.2 → grow(0.08)·(a−1) — 봇 16판 1~6구간 보스전 7.6 → 6.4초(소총 6.5), 31구간~ 11.4초(소총 9.9)   // 21.12: 1.4·22m·40%·×1.6이면 20.9구간(소총 29.4) — 1.6·24m·60%·×2로 28.4, 총 Lv 카드가 들어간 뒤 32.3(소총 27.5)이라 1.5·Lv4 감쇠 +2m로 28.3
-  marksman: { hz: 3, range: 40, aim: 1.5, dmg: 0.5, lv: 0.08, awk: 0.6, head: 3, thru: 5, boss: 1.6, obst: 0.4, slope: 0.15 },   // 63절: slope — 총알은 쏠 때 표적이 있던 자리로 곧게(앞으로 1m에 옆 slope m까지, 따라가지 않는다 — 예전 43절 0.6으로 휘며 따라감), 그 기울기로 닿는 적만 노린다   // 58절: 저격류 — 장애물(벽·장갑문·상자·철창)에는 같은 화력의 소총 총알 × obst(총 Lv로 오른 피해 배수는 안 든다 — 좀비·보스 피해는 그대로)   // 48절 후반형: 피해 0.6 → 0.5 × (1 + lv·(Lv−1), Lv5까지) × (1 + awk·(각성 − 1)), 헤드샷 Lv head(3), 넘침 관통 Lv thru(5 — 진화)   // 21.12: 조준 ±2.5m·피해 ×1이면 37.5구간(너무 셌다) — ±1.5m·×0.6·보스 ×1.6으로 29.6
+  shotgun: { dmg: 2, grow: 0.08, spread: 1.4, range: 24, near: 8, fall: 0.6, wall: 2.5, crate: 1.5 },   // 산탄총: 근거리 피해 및 감쇠, 각성 grow, 벽·장갑문 wall(강화 별도), 상자·철창 crate 배수.
+  marksman: { hz: 3, range: 40, aim: 1.5, dmg: 0.5, lv: 0.08, awk: 0.6, head: 3, thru: 5, boss: 1.6, obst: 0.4, slope: 0.15 },   // 저격류: 발사 시 표적 방향으로 직진(slope 한도); 장애물에는 같은 화력 소총 피해×obst(총 Lv 피해 증가 제외). Lv5까지 lv, 각성 awk; head·thru에서 헤드샷·넘침 관통.
 };
 export function gunVal(id, lv) {
   const L = Math.max(1, Math.floor(lv) || 1), l = Math.min(BUILD.evo, L), a = awk(L);
@@ -851,7 +851,7 @@ export const ENH = {
   },
   frost: {
     rare: { name: '얼음 폭탄', v: 0.5, text: (k, k0) => `느려진 좀비가 닿으면 터져 둘레에 제 체력의 ${ka((x) => `${apc(ENH.frost.rare.v * x)}%`, k, k0)}` },
-    legend: { name: '얼음 갑옷', v: 0.5, max: 0.75, text: () => `느려진 좀비는 닿으면 얼어 부서져요 — 잃는 병사 −${apc(ENH.frost.legend.v)}%` },   // 61절: 예전엔 0명(좀비 피해가 거의 안 들어왔다) → −v, 또 뽑으면 ×legK2(두 장 −75% — max에서 멈춘다)
+    legend: { name: '얼음 갑옷', v: 0.5, max: 0.75, text: () => `느려진 좀비는 닿으면 얼어 부서져요 — 잃는 병사 −${apc(ENH.frost.legend.v)}%` },   // 얼음 갑옷: 느려진 적의 접촉 손실 감소; 중복은 legK2, max에서 제한.
   },
   sniper: {
     rare: { name: '사기 충전', v: 0.05, text: (k, k0) => `저격으로 잡으면 영웅 게이지 ${ka((x) => `+${apc(ENH.sniper.rare.v * x)}%`, k, k0)}` },
@@ -912,7 +912,7 @@ export const SP_EVO = {
   sniper: { name: '거물 사냥', v: 3, cap: 1, text: () => `Lv3: 보스·정예·거구·독침 좀비에게 저격 위력 ×${SP_EVO.sniper.v}, 보스전 추가 피해 한도 +${apc(SP_EVO.sniper.cap)}%` },
   rocket: { name: '쌍발', text: () => 'Lv3: 한 번에 로켓 2발을 쏴요' },
   flame: { name: '불바다', v: 2, text: () => `Lv3: 불 지대 길이 ×${SP_EVO.flame.v}` },
-  medic: { name: '방역', pool: 0.5, text: () => `Lv3: 독을 막아요 — 독안개를 한 단계 낮게(1단계는 안 받아요), 오염 웅덩이에 잃는 병사 −${apc(1 - SP_EVO.medic.pool)}%` },   // 58절: 독(독안개 · 오염 웅덩이)에만 — 55절에는 변이 여섯 모두 한 단계 낮게   // 55절: 예전 '소생'(되살림 +30%p)
+  medic: { name: '방역', pool: 0.5, text: () => `Lv3: 독을 막아요 — 독안개를 한 단계 낮게(1단계는 안 받아요), 오염 웅덩이에 잃는 병사 −${apc(1 - SP_EVO.medic.pool)}%` },   // 의무병 Lv3 방역: 독안개와 오염 웅덩이에 적용.
 };
 /* 개편 판에 더해지는 시너지(COMBOS와 같은 모양 — 앞 단계 판은 COMBO_IDS 여섯만 본다) */
 Object.assign(COMBOS, {
