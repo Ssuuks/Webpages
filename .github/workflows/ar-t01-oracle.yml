@@ -25,6 +25,10 @@ jobs:
           mkdir -p artifacts
           set -o pipefail
           node squad/tests/ar-t01/capture.mjs "$RUNNER_TEMP/ar-legacy" | tee artifacts/ar-t01-actual.json
+      - name: Shell substitution and divergence replay
+        run: |
+          set -o pipefail
+          node squad/tests/ar-t01/seam.mjs "$RUNNER_TEMP/ar-legacy" | tee artifacts/ar-t01-seam.json
       - name: Preserve actual
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
