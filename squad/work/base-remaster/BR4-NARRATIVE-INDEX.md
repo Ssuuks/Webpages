@@ -19,7 +19,7 @@ BR-N4A/B(#237/#239), BR-N4I(#241), C1-P05(#232), C1-P01~04 해금 대사(#246)�
 
 다음 R05는 C2 전체 분량/성장/공개 앵커 방향을 먼저 승인받고 C2-P01부터 순차 집필한다. [SCENARIO](../../lore/SCENARIO.md)의 C2 독립 출발과 공개 순서, [성장 정책](BR4-CONTENT-PROGRESSION.md), [ROADMAP](BR4-ROADMAP.md)을 따른다. P06 머지 전에는 선행 의존이 없는 준비만 진행하며 공유 원본 중복 수정 금지. #250 [어셋 연결 감사](BR4-ASSET-LINK-AUDIT.md)의 누락 요구는 아트 계약에 맞게 인수한다.
 
-작업 순서 및 완료 조건은 [ROADMAP](BR4-ROADMAP.md), 제품 착수/통합은 [BR-C 병렬 게이트](BR-C-DELIVERY-PLAN.md#01-병렬-개발-및-승인-게이트)를 따른다. 별도 사용자 착수 승인 이후 확정 기능의 구현은 병렬 가능하며 S-DONE/A-DONE은 전체 통합·출시 선행 조건이다.
+작업 순서 및 완료 조건은 [ROADMAP](BR4-ROADMAP.md), 제품 통합은 [BR-C 방향 전환 §0.0](BR-C-DELIVERY-PLAN.md#00-방향-전환--신규-제품-분기-중단-2026-12-11-사용자-결정-이-문서의-이하-전부보다-우선)에 따라 기존 `squad/` 게임에 서사를 연결한다(신규 제품 분기 중단). 별도 사용자 착수 승인 이후 확정 기능의 구현은 병렬 가능하며 S-DONE/A-DONE은 전체 통합·출시 선행 조건이다.
 
 ## 아트 요구사항 수동 인계
 시각 자산 요구 등록은 [수동 인계 계약](BR4-ART-REQUIREMENTS.md)을 따른다. [공용 authoring manifest](../../art-concepts/ART-DELIVERY.json)의 demands를 담당자가 직접 갱신한다. #242 납품 규격 및 실제 assets/bindings는 아트 총괄 소유.
