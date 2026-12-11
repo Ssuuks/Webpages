@@ -87,3 +87,15 @@ test("connection: a blocked open fails this call; the late connection is closed,
   assert.equal(f.state.opens, 2);
   assert.equal(f.state.connections[1].closed, false);
 });
+
+test("connection: close() while an open is pending settles the waiting call (storage-error) and closes the late connection", async () => {
+  const f = fakeIdbFactory();
+  const repo = createIdbRepository({ factory: f.factory });
+  f.seed(SAVE_DB_NAME, SAVE_KEY, env());
+  const pending = repo.read();                     // open requested, not yet successful
+  repo.close();
+  const r = await Promise.race([pending, new Promise(res => setTimeout(() => res("hung"), 50))]);
+  assert.equal(r.kind, "storage-error");
+  assert.equal(f.state.connections[0].closed, true);
+  assert.equal((await repo.read()).kind, "found");
+});

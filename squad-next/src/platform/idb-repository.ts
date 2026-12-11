@@ -96,7 +96,11 @@ export function createIdbRepository(options: IdbRepositoryOptions = {}): IdbSave
       };
       req.onsuccess = () => {
         const db = req.result;
-        if (failed || dbPromise !== p) { db.close(); return; } // late success after blocked, or close() meanwhile
+        if (failed || dbPromise !== p) {                        // late success after blocked, or close() meanwhile
+          db.close();
+          fail(new Error("indexedDB connection closed while opening")); // settles waiting calls (no-op if already failed)
+          return;
+        }
         dbOpen = db;
         db.onversionchange = () => forget(db);
         db.onclose = () => forget(db);                         // closed abnormally by the browser
