@@ -40,7 +40,7 @@ test("DIP-09 §7: corrupt offers the original export and a two-step confirmed ne
 });
 
 test("DIP-09 §7: ready with a discarded activity shows the version notice once; plain ready shows nothing", () => {
-  for (const [what, word] of [["battle", "전투"], ["settlement", "정산"], ["scene", "장면"]]) {
+  for (const [what, word] of [["battle", "전투를"], ["settlement", "정산을"], ["scene", "장면을"]]) {
     const v = bootView({ kind: "ready", revision: 3, discarded: what }, "idle", false);
     assert.equal(v.overlay, true);
     assert.ok(v.body.includes(`진행 중이던 ${word}`));

@@ -26,7 +26,7 @@ export type BootView = Readonly<{
 }>;
 
 const ACTIVITY: Readonly<Record<"battle" | "settlement" | "scene", string>> = {
-  battle: "전투", settlement: "정산", scene: "장면",
+  battle: "전투를", settlement: "정산을", scene: "장면을",
 };
 
 /** null: nothing to show (ready with no notice, or the notice was already dismissed). */
@@ -39,7 +39,7 @@ export function bootView(state: BootState, step: BootStep, noticeSeen: boolean):
       const what = ACTIVITY[state.discarded];
       return {
         id: `discarded-${state.discarded}`, overlay: true, title: "알림",
-        body: `버전이 바뀌어 진행 중이던 ${what}을(를) 종료했습니다(보상 없음).`,
+        body: `버전이 바뀌어 진행 중이던 ${what} 종료했습니다(보상 없음).`,
         buttons: [{ action: "dismiss", label: "확인", tone: "primary" }],
       };
     }
