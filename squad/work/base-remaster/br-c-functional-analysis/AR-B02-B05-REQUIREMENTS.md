@@ -66,9 +66,9 @@ Sources: AS-IS L3, AR-ARCHITECTURE AR-P1-01/03 and R02–R07, 247-ID ownership/e
 | F06-08 / B05.special | 화염병 · `core.flameTarget`:6321, `core.specialsUpdate`:6499 | kits.js: specialsUpdate/flameTarget/flamesUpdate | partial: source/implementation mapped; per-branch runtime evidence outstanding |
 | F07-01 / B02.weapon | 소총 · `roster.GUNS`:785, `roster.GUN_EVO`:791, `core.fire`:4687 | projectiles.js: gunOf/fire/bulletsUpdate | targeted: live unit, boundaries or selected weapon replay |
 | F07-02 / B02.ammo | 관통탄 · `roster.AMMO`:355, `core.fxHit`:5048 | projectiles.js: fxHit2/wallThru | partial: source/implementation mapped; per-branch runtime evidence outstanding |
-| F07-03 / B02.ammo | 전격 · `core.shockChain`:4903, `roster.AMMO`:355 | projectiles.js: shockChain | partial: source/implementation mapped; per-branch runtime evidence outstanding |
+| F07-03 / B02.ammo | 전격 · `core.shockChain`:4903, `roster.AMMO`:355 | projectiles.js: shockChain / fxNewUpdate | partial: level-10 bolt reach and cooldown executed; direct chain and conduction branches not fully verified |
 | F07-04 / B02.ammo | 부식 · `core.acidAdd`:4932, `core.acidPool`:4943 | projectiles.js: acidAdd/acidPool/fxNewUpdate | partial: source/implementation mapped; per-branch runtime evidence outstanding |
-| F07-05 / B02.ammo | 치료탄 · `core.cureKill`:4953, `roster.AMMO`:355 | projectiles.js: cureKill | partial: source/implementation mapped; per-branch runtime evidence outstanding |
+| F07-05 / B02.ammo | 치료탄 · `core.cureKill`:4953, `roster.AMMO`:355 | projectiles.js: cureKill → G02 window and credit ports | partial: fractional carry, cap, segment reset and resume executed; arena/legend variants not separately asserted |
 | F07-07 / B02.weapon | 산탄총 · `roster.GUNS`:785, `roster.GUNK`:797, `core.fire`:4687 | projectiles.js: gunOf/fire/bulletsUpdate | targeted: live unit, boundaries or selected weapon replay |
 | F07-08 / B02.weapon | 저격총 · `roster.GUNS`:785, `roster.GUNK`:797, `core.gunAims`:4674 | projectiles.js: gunOf/gunAims/fire/bulletsUpdate | targeted: live unit, boundaries or selected weapon replay |
 | F07-09 / B02.ammo | 작렬탄 · `roster.AMMO`:355, `core.fxHit`:5048 | projectiles.js: fxHit2/fxSplash/fxDeath | partial: source/implementation mapped; per-branch runtime evidence outstanding |
@@ -76,3 +76,20 @@ Sources: AS-IS L3, AR-ARCHITECTURE AR-P1-01/03 and R02–R07, 247-ID ownership/e
 | F07-11 / B02.ammo | 빙결탄 · `roster.AMMO`:355, `core.fxHit`:5048 | projectiles.js: fire/fxNewUpdate + legacy combo providers | partial: source/implementation mapped; per-branch runtime evidence outstanding |
 
 Counts: targeted=18, partial=51, transferred=1. No aggregate PASS.
+
+
+## T01 call-site review for the self-review checkpoint
+
+T01 anchors refer to [the frozen inventory](AR-T01-INVENTORY.md); mapping a generic slot does not establish branch equivalence.
+
+| T01 anchor | Active route | Next proof |
+|---|---|---|
+| Step phases 1–3, boots/compass/ladder and fixed raid front | B01 motion slots receive scalar boot fact or bound reward/cross/front commands | No provider root. Prove compass reward and ladder at their gate conditions; moving mode rules out of the composition root belongs to G02/G03. |
+| Legacy core 4420–4445: counter → bite → rounding → loss → shatter/heal | B04 contact resolver takes frozen per-slot facts/actions | Injection and narrow fact shapes executed; combined facility/frost/medic case still requires a focused assertion. |
+| Core 4687–4874: volley/hit/penetration/boss budget | B02 projectile stages and B04 damage commands | Cumulative parity and no-op shot mutation executed; individual pet/legend and first-impact restrictions are still partial. |
+| Core 5316–5366: kill cascade | B04 hit → B02 bolt/cure → G02 timer/ledger | Forced bolt and kill cases verify carry, cap, segment reset and restore. Direct shock chain and full acid/elite cascade are not proved by those cases. |
+| Step phase 7: facility damage and gain | B01 facility slot → G03 compatibility command → B04 raw-damage command | Facility boss hit intentionally bypasses bonus budget. Later G03 takes facility-specific targeting/timing evidence. |
+| Core 6499–6602: late specials and hazards | B05 specials invoke B03 rolling hazards and B04 push reset | Order maintained; still need clustered-rocket RNG and cross-effect coverage. |
+| Core 5696–5745: boss death/offer/advance | B04 result → G02 compatibility | Mode transition/ledger belongs to G02 and durable settlement to A01/P01. |
+
+This is a targeted review, not a 43/43 validation count. The broad compatibility adapters and remaining Catalog branches are not counted as accepted.
