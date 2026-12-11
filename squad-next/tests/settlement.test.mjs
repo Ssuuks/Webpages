@@ -151,3 +151,59 @@ test("U09-settle missing occurrence owner fails closed instead of dropping appro
   assert.throws(()=>settleRun(g,result({catalogId:"other"}),fixture()),/catalog/);
   assert.deepEqual(g,emptyGameState(6));
 });
+
+test("U09-settle endless loss and abort both record completed segments and collected relics; only loss pays and advances day", () => {
+  const raw=makeCatalog(); raw.scenes=[];
+  raw.encounters.push({kind:"generated",id:"enc_endless",generator:"segment-v1",params:{},bossId:"b_one",enemyPool:["e_walk"],backgroundId:null,source:src});
+  raw.endless={encounterId:"enc_endless",segmentLengthM:100,bossEvery:2,offerSize:3,troopCap:999,maxTicks:7200,bossSupplyFrac:0.25,rerollsPerOffer:1,budgetBase:10,budgetPerSegment:2,maxEntities:20,rewardPerSegment:[{currencyId:"coin",amount:7}],source:src};
+  raw.relics=["relic_a","relic_b"].map(id=>({id,name:id,effects:[{kind:"troops",add:2}],weight:1,unlock:{kind:"always"},reveal:{kind:"always"},iconId:null,source:src}));
+  const c=parseCatalog(raw), g=emptyGameState(7);
+  const endless=(overrides={})=>({runId:"run-1",catalogId:"fx_catalog",mode:"endless",leaderId:null,supportIds:[],coinGainPct:0,ticks:100,kills:5,collectedCoins:0,skillUses:0,lossByCause:{},finalHash:"fixture",outcome:"aborted",segmentsCleared:4,bossesDefeated:2,cardsTaken:[],relicsCollected:["relic_a"],...overrides});
+  const abort=settleRun(deepFreeze(g),endless(),c);
+  assert.equal(abort.game.collection.endlessRuns,1);
+  assert.equal(abort.game.collection.endlessBest,4);
+  assert.deepEqual(abort.game.collection.relics,{relic_a:{firstDay:0,count:1}});
+  assert.equal(abort.game.counters.day,0);
+  assert.deepEqual(abort.receipt.rewards,{});
+  assert.equal(abort.receipt.outcome,"aborted");
+  assert.equal(settleRun(deepFreeze(abort.game),endless(),c).game,abort.game);
+  valid(abort);
+  const loss=settleRun(deepFreeze(abort.game),endless({runId:"run-2",outcome:"loss",segmentsCleared:3}),c);
+  assert.equal(loss.game.collection.endlessRuns,2);
+  assert.equal(loss.game.collection.endlessBest,4);
+  assert.deepEqual(loss.game.collection.relics,{relic_a:{firstDay:0,count:2}});
+  assert.equal(loss.game.counters.day,1);
+  assert.deepEqual(loss.receipt.rewards,{coin:21});
+  assert.equal(loss.game.wallet.coin,21);
+  assert.equal(settleRun(deepFreeze(loss.game),endless({runId:"run-2",outcome:"loss",segmentsCleared:3}),c).game,loss.game);
+  valid(loss);
+});
+
+test("U09-settle defense abort releases only active run lock and is idempotent", () => {
+  const g=emptyGameState(8), c=fixture();
+  const alarm={defId:"alarm",createdDay:0,state:"open",attempts:1,activeRunId:"run-1",penalized:false,closedBy:null,closedDay:null};
+  g.alarms={"alarm@1":alarm};
+  const r={runId:"run-1",catalogId:"fx_catalog",mode:"defense",alarmId:"alarm@1",leaderId:null,supportIds:[],coinGainPct:0,ticks:100,kills:0,collectedCoins:0,skillUses:0,lossByCause:{},finalHash:"fixture",outcome:"aborted",breaches:0,remainingTroops:3,facilities:[]};
+  const out=settleRun(deepFreeze(g),r,c);
+  assert.deepEqual(out.game.alarms["alarm@1"],{...alarm,activeRunId:null});
+  assert.deepEqual({...out.game,alarms:g.alarms,receipts:g.receipts},g);
+  assert.deepEqual(out.receipt.rewards,{});
+  assert.deepEqual(out.notices,[]);
+  assert.equal(settleRun(deepFreeze(out.game),r,c).game,out.game);
+  valid(out);
+});
+
+test("U09-settle first win with owned actor preserves ownership and bond, grants bundle only once", () => {
+  const g=emptyGameState(9), c=fixture();
+  g.roster.hero={level:2,rank:1,shards:3};
+  g.relationship.hero={points:12,revealed:1,campIndex:1,plazaDay:null};
+  g.loadout.leader="hero";
+  const out=settleRun(deepFreeze(g),result(),c);
+  assert.deepEqual(out.game.roster,g.roster);
+  assert.deepEqual(out.game.relationship,g.relationship);
+  assert.deepEqual(out.receipt.grantKeys,["first-win:s_one"]);
+  assert.equal(out.notices.some(n=>n.kind==="actor-joined"),false);
+  assert.equal(out.game.wallet.coin,65);
+  assert.equal(settleRun(deepFreeze(out.game),result(),c).game,out.game);
+  valid(out);
+});
