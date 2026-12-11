@@ -10,7 +10,7 @@ import { HUD_CSS, mountHud, type HudHandlers } from "../battle-hud/hud.ts";
 
 export type InputFactory = (
   surface: HTMLElement,
-  mapping: Readonly<{ toWorldX(clientX: number): number | null; squadX(): number }>,
+  mapping: Readonly<{ toWorldX(clientX: number): number | null; squadX(): number; isPaused?(): boolean }>,
 ) => InputPort & Readonly<{ pressSkill(): void; dispose(): void }>;
 
 export type BattleScreenDeps = Readonly<{
@@ -50,6 +50,7 @@ export function mountBattleScreen(parent: HTMLElement, deps: BattleScreenDeps): 
   const renderer = createBattleRenderer(view.ctx, deps.renderer);
   view.attach(renderer);
   let squadX = 0;
+  let paused = false;
   const input = deps.makeInput(surface, {
     toWorldX(clientX) {
       const cam = renderer.camera();
@@ -58,8 +59,15 @@ export function mountBattleScreen(parent: HTMLElement, deps: BattleScreenDeps): 
       return toWorldX(cam, clientX - rect.left);
     },
     squadX: () => squadX,
+    isPaused: () => paused,
   });
-  const hud = mountHud(surface, { ...deps.hud, onSkill: () => input.pressSkill() });
+  const changePaused = (value: boolean) => { paused = value; input.consumeSkill(); };
+  const hud = mountHud(surface, {
+    onPause: () => { changePaused(true); deps.hud.onPause(); },
+    onResume: () => { changePaused(false); deps.hud.onResume(); },
+    onAbort: () => { changePaused(true); deps.hud.onAbort(); },
+    onSkill: () => input.pressSkill(),
+  });
   return {
     input,
     draw(cur, prev, alpha, nowMs) {
@@ -70,7 +78,7 @@ export function mountBattleScreen(parent: HTMLElement, deps: BattleScreenDeps): 
       surface.dataset.squadX = cur.squad.x.toFixed(3);
     },
     cues: (c, now) => renderer.cues(c, now),
-    setPaused: (p) => hud.setPaused(p),
+    setPaused: (p) => { if (p !== paused) changePaused(p); hud.setPaused(p); },
     missing: () => renderer.missing(),
     dispose() { input.dispose(); hud.dispose(); view.dispose(); surface.remove(); },
   };
