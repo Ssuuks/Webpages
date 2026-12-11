@@ -128,3 +128,9 @@ R06: Git tree 인벤토리 분류·생성 테이블 헤더 확인 완료. pix �
 R07: 위 후보만 기록; 전수 도달성/동적 참조/중복 검증 미완료.  
 R08: 실제 파서 검증 스크립트 및 CI 단계 연결 완료, 실행 결과 미확인. 후보 SHA를 최종 Freeze로 사용하지 말 것.  
 #275의 S3 기능 분석은 Freeze 승인 후 착수. 이번 작업에서 TO-BE 및 main 변경 없음.
+
+## 7. 2차 검증 실적 및 기능 탐색 지도
+- 검증 head `852774c98665797137cc8087a9433403dfa4b3c1`, [squad-tests run 48785884833](https://github.com/Ssuuks/Webpages/actions/runs/48785884833): 15 jobs success, full-integration skipped. unit step 4 실제 Acorn 8.16.0 PASS; 161 파일 중 5 변경/156 동일; 294591 실행 토큰 및 토큰 행·AST 동일. 주석 2674→2653개, 주석 bytes 372065→361394. 소스 bytes 차이는 공백 포함 10692. 기존 문서 §5/6의 미확인 CI 상태는 이 증거로 대체한다.
+- 규칙·레벨·봇, 캠페인 고정 해시, 그림·음향·마을, guard/defense 및 추가 economy/recovery/raidfront/drfacilities/drgrowth, story/mates/kits/learn/bond/deco/quest/lab/finale/scar/guard2, 브라우저 town-flow/field-flow/dr-mobile 해당 CI 단계 통과. 전체 장시간 endgame 및 full-integration은 미실행; 독립 리뷰 미실행.
+- [ASIS-CODE-MAP.md](ASIS-CODE-MAP.md): 기능 영역 13개, 핵심 파일 4개의 행 구획/앵커, 34개 기타 모듈 및 3개 생성 표의 진입점, 본문 확인 대표 경로를 기록. 파일 전체 심벌/참조의 완전 추출이 아님. 이번 문서 커밋은 제품 blob 및 검증 워크플로를 변경하지 않는다.
+- 남은 작업: 추가로 모든 주석을 짧게 만드는 것보다 실제 기능 경로의 사각지대 및 심벌/참조 전수 추출을 우선. 픽셀 혼합 코드, 테스트/측정 도구 참조 추출, 동적 도달성, 독립 검토, 장시간 회귀는 미결. Freeze HOLD 유지.
