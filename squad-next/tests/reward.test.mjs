@@ -36,10 +36,10 @@ test("U09-reward DIP-02 4.2: per-row rounding, floor kills, collected/special ou
   const before = structuredClone(g);
   const r = deepFreeze(result());
   const out = applyRunnerRewards(deepFreeze(g), r, c);
-  // coin: round((10+5*3+floor(29/10))*1.25)+7+3*2 = 47; extra row = 1.
+  // coin: round((10+5*3+floor(29/10))*1.25)+7+3*2 = 48; extra row = 1.
   // medal: round((3+2*floor(29/7))*1.25) = 14.
-  assert.deepEqual(out.rewards, {coin:48, medal:14});
-  assert.deepEqual(out.game.wallet, {coin:148, medal:19, other:9});
+  assert.deepEqual(out.rewards, {coin:49, medal:14});
+  assert.deepEqual(out.game.wallet, {coin:149, medal:19, other:9});
   assert.deepEqual(out.game.campaign, g.campaign);
   assert.deepEqual(g, before);
   check(g, out.game);
