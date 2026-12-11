@@ -4787,7 +4787,10 @@
         "path": "squad/art-concepts/remaster/batches/A01/flame-master-v03.png",
         "mime": "image/png",
         "bytes": 12668,
-        "gitBlobSha": "aa4643f654271bc6fc678e6789fb7a73e8f5764c"
+        "gitBlobSha": "aa4643f654271bc6fc678e6789fb7a73e8f5764c",
+        "sha256": "a0b8e982ea98f001e354c05ed512151ab6a1ff27ee14e4225e074240cac8c5ad",
+        "width": 56,
+        "height": 56
       },
       "sourceRefs": [
         {
@@ -4816,10 +4819,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A01.flame.master.v04.png.c20bacab97e2",
@@ -4827,7 +4829,10 @@
         "path": "squad/art-concepts/remaster/batches/A01/flame-master-v04.png",
         "mime": "image/png",
         "bytes": 12668,
-        "gitBlobSha": "c20bacab97e252812d47c5b6a32228d0a36e5805"
+        "gitBlobSha": "c20bacab97e252812d47c5b6a32228d0a36e5805",
+        "sha256": "41b5b6ffa759556d25e65517b1ab9d647b125692a45bc4b647652374bb1c44f0",
+        "width": 56,
+        "height": 56
       },
       "sourceRefs": [
         {
@@ -4856,10 +4861,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A01.flame.remaster.8f.v03.png.1f974df1be81",
@@ -4867,7 +4871,10 @@
         "path": "squad/art-concepts/remaster/batches/A01/flame-remaster-8f-v03.png",
         "mime": "image/png",
         "bytes": 100481,
-        "gitBlobSha": "1f974df1be813ae95fd9b156859667e0e828d791"
+        "gitBlobSha": "1f974df1be813ae95fd9b156859667e0e828d791",
+        "sha256": "0c33e3505af31a597f35f88c5e20eb8db290b0ed30bd376414cbed351ca201d6",
+        "width": 448,
+        "height": 56
       },
       "sourceRefs": [
         {
@@ -4896,10 +4903,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A01.flame.remaster.8f.v04.png.079f7a7db4a7",
@@ -4907,7 +4913,10 @@
         "path": "squad/art-concepts/remaster/batches/A01/flame-remaster-8f-v04.png",
         "mime": "image/png",
         "bytes": 100481,
-        "gitBlobSha": "079f7a7db4a70ff9bab3691560a3f2bba5f7fe2a"
+        "gitBlobSha": "079f7a7db4a70ff9bab3691560a3f2bba5f7fe2a",
+        "sha256": "8fbd510d1e607fc21adf19f9beb1ac91a3fdd02533c42c7f6106e3af5ee62a81",
+        "width": 448,
+        "height": 56
       },
       "sourceRefs": [
         {
@@ -4936,10 +4945,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A02.captive.sniper.3f.v01.png.9249426e7dc8",
@@ -4947,7 +4955,10 @@
         "path": "squad/art-concepts/remaster/batches/A02/captive-sniper-3f-v01.png",
         "mime": "image/png",
         "bytes": 40448,
-        "gitBlobSha": "9249426e7dc8829f3f0e247d64ae89bf734d2c2f"
+        "gitBlobSha": "9249426e7dc8829f3f0e247d64ae89bf734d2c2f",
+        "sha256": "95d84c6fc76b3a8728625b6c1ccd0687908bb79a08d6d4cd3202bb57b23a3d02",
+        "width": 168,
+        "height": 60
       },
       "sourceRefs": [
         {
@@ -4976,10 +4987,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A03.captive.rocket.3f.v01.png.854797473e0d",
@@ -4987,7 +4997,10 @@
         "path": "squad/art-concepts/remaster/batches/A03/captive-rocket-3f-v01.png",
         "mime": "image/png",
         "bytes": 40448,
-        "gitBlobSha": "854797473e0dea4a102f29d72bccacea8d1fed73"
+        "gitBlobSha": "854797473e0dea4a102f29d72bccacea8d1fed73",
+        "sha256": "de8da1c375756d8a6de32a0b8870659825d02f36ec64eb2e9530eb121d8818d0",
+        "width": 168,
+        "height": 60
       },
       "sourceRefs": [
         {
@@ -5016,10 +5029,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A04.captive.flame.3f.v01.png.7d58cddc9bfa",
@@ -5027,7 +5039,10 @@
         "path": "squad/art-concepts/remaster/batches/A04/captive-flame-3f-v01.png",
         "mime": "image/png",
         "bytes": 40448,
-        "gitBlobSha": "7d58cddc9bfac058761ea3bcb6cf8577ab01de4c"
+        "gitBlobSha": "7d58cddc9bfac058761ea3bcb6cf8577ab01de4c",
+        "sha256": "d4b631bd207dc274402f1f1810969bda50e946bc37ea02bebcae9d02aada2d0a",
+        "width": 168,
+        "height": 60
       },
       "sourceRefs": [
         {
@@ -5056,10 +5071,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A05.rocket.remaster.8f.v01.png.f7daa0aa9645",
@@ -5067,7 +5081,10 @@
         "path": "squad/art-concepts/remaster/batches/A05/rocket-remaster-8f-v01.png",
         "mime": "image/png",
         "bytes": 100481,
-        "gitBlobSha": "f7daa0aa9645c22b3ea25610e5673a1f31eaa1ae"
+        "gitBlobSha": "f7daa0aa9645c22b3ea25610e5673a1f31eaa1ae",
+        "sha256": "e110a5710a3845cf8fad23336dd0182ced5010e275085f702b7fa64c899c71e2",
+        "width": 448,
+        "height": 56
       },
       "sourceRefs": [
         {
@@ -5096,10 +5113,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A06.hero.mungchi.15f.v01.png.8d430ab67109",
@@ -5107,7 +5123,10 @@
         "path": "squad/art-concepts/remaster/batches/A06/hero-mungchi-15f-v01.png",
         "mime": "image/png",
         "bytes": 380517,
-        "gitBlobSha": "8d430ab6710937ff09df92d39630b5b77898ed91"
+        "gitBlobSha": "8d430ab6710937ff09df92d39630b5b77898ed91",
+        "sha256": "4fdf0422c6fa2da4d0933b458d8f79dbc41fb3b4b516635214d0ab27cf5c346a",
+        "width": 360,
+        "height": 264
       },
       "sourceRefs": [
         {
@@ -5136,10 +5155,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A07.hero.bori.13f.v01.png.2594e103d671",
@@ -5149,7 +5167,8 @@
         "bytes": 380517,
         "gitBlobSha": "2594e103d6713a216c64ebcacdd8531f7841107a",
         "width": 360,
-        "height": 264
+        "height": 264,
+        "sha256": "c33cd6ecee060aad609a22206cbc757c2ec87cabba342e2d52ef7c6ef0ef6763"
       },
       "sourceRefs": [
         {
@@ -5178,9 +5197,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A07.hero.bori.15f.v02.png.a2c7267a01c2",
@@ -5190,7 +5209,8 @@
         "bytes": 380517,
         "gitBlobSha": "a2c7267a01c2c815d98b77eb3605b7e053b7e521",
         "width": 360,
-        "height": 264
+        "height": 264,
+        "sha256": "dd55dc7f9e73ea53ff92f05f6c70398d3cb3a32ad05cbc804a9dbb4dbd932c03"
       },
       "sourceRefs": [
         {
@@ -5219,9 +5239,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A08.hero.nabi.13f.v01.png.54fdf80243a4",
@@ -5231,7 +5251,8 @@
         "bytes": 380517,
         "gitBlobSha": "54fdf80243a4b9fed6f28590b21b6d4f06bd6a7c",
         "width": 360,
-        "height": 264
+        "height": 264,
+        "sha256": "2e8305c401aee5856f499b5990641b465094d3cb646529f8a0bbc02f9bb4c881"
       },
       "sourceRefs": [
         {
@@ -5260,9 +5281,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A08.hero.nabi.15f.v02.png.952359c0fd35",
@@ -5272,7 +5293,8 @@
         "bytes": 380517,
         "gitBlobSha": "952359c0fd35bcc4acd32ee4679fb6758eb70ee0",
         "width": 360,
-        "height": 264
+        "height": 264,
+        "sha256": "d97dbefd390b996aa14aaaf41532ea58286ee278e99d64808c576a224dc63c79"
       },
       "sourceRefs": [
         {
@@ -5301,9 +5323,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A08.hero.nabi.walk.4f.v01.png.8b2c33c9bca6",
@@ -5311,7 +5333,10 @@
         "path": "squad/art-concepts/remaster/batches/A08/hero-nabi-walk-4f-v01.png",
         "mime": "image/png",
         "bytes": 101537,
-        "gitBlobSha": "8b2c33c9bca617d6786e0b5f1329265180cff801"
+        "gitBlobSha": "8b2c33c9bca617d6786e0b5f1329265180cff801",
+        "sha256": "d8f12b7da266a9ef73e21b3c945700ddd940887187934692798214e8ac70e886",
+        "width": 288,
+        "height": 88
       },
       "sourceRefs": [
         {
@@ -5340,10 +5365,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A09.hero.fox.13f.v01.png.bf4f70fbfae8",
@@ -5353,7 +5377,8 @@
         "bytes": 380517,
         "gitBlobSha": "bf4f70fbfae8ae2941a206d1b369981f3f39b921",
         "width": 360,
-        "height": 264
+        "height": 264,
+        "sha256": "f09368cbf1f54013676c5c2fe6df77163497bf636d67ee0ac06d75b0de270d2c"
       },
       "sourceRefs": [
         {
@@ -5382,9 +5407,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A09.hero.fox.15f.v02.png.e6c002236e33",
@@ -5392,7 +5417,10 @@
         "path": "squad/art-concepts/remaster/batches/A09/hero-fox-15f-v02.png",
         "mime": "image/png",
         "bytes": 380517,
-        "gitBlobSha": "e6c002236e33d3ba1c6d22fa402fa7916aba4ae9"
+        "gitBlobSha": "e6c002236e33d3ba1c6d22fa402fa7916aba4ae9",
+        "sha256": "6d08ddba94fd705de65d94537dc4327d78e4905fb9f057999468e6ac54a0e83c",
+        "width": 360,
+        "height": 264
       },
       "sourceRefs": [
         {
@@ -5416,10 +5444,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A09.hero.fox.15f.v03.png.45f0fd1985d2",
@@ -5429,7 +5456,8 @@
         "bytes": 380517,
         "gitBlobSha": "45f0fd1985d20b7339b049b059d5947161f7eb6c",
         "width": 360,
-        "height": 264
+        "height": 264,
+        "sha256": "af664450bd49d9006262f67e1e8650838962602853a39cd36cd0611ace298f49"
       },
       "sourceRefs": [
         {
@@ -5458,9 +5486,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A10.hero.penguin.13f.v01.png.8d51dc0f957a",
@@ -40239,8 +40267,8 @@
   ],
   "summary": {
     "files": 446,
-    "recordedSha256": 306,
-    "recordedDimensions": 256,
+    "recordedSha256": 323,
+    "recordedDimensions": 267,
     "characterImages": 93,
     "sourceChangedBondScenes": 55,
     "batchManifests": 71,
@@ -40257,7 +40285,7 @@
     "metadataMismatches": 0,
     "approvedAssets": 0,
     "approvedBindings": 0,
-    "byteVerified": 29
+    "byteVerified": 46
   },
   "byteVerification": [
     {
@@ -40404,6 +40432,91 @@
       "path": "squad/art-concepts/remaster/batches/B02/boss-rage-11f-v02.png",
       "w": 432,
       "h": 312
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A01/flame-master-v03.png",
+      "w": 56,
+      "h": 56
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A01/flame-master-v04.png",
+      "w": 56,
+      "h": 56
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A01/flame-remaster-8f-v03.png",
+      "w": 448,
+      "h": 56
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A01/flame-remaster-8f-v04.png",
+      "w": 448,
+      "h": 56
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A02/captive-sniper-3f-v01.png",
+      "w": 168,
+      "h": 60
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A03/captive-rocket-3f-v01.png",
+      "w": 168,
+      "h": 60
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A04/captive-flame-3f-v01.png",
+      "w": 168,
+      "h": 60
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A05/rocket-remaster-8f-v01.png",
+      "w": 448,
+      "h": 56
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A06/hero-mungchi-15f-v01.png",
+      "w": 360,
+      "h": 264
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A07/hero-bori-13f-v01.png",
+      "w": 360,
+      "h": 264
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A07/hero-bori-15f-v02.png",
+      "w": 360,
+      "h": 264
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A08/hero-nabi-13f-v01.png",
+      "w": 360,
+      "h": 264
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A08/hero-nabi-15f-v02.png",
+      "w": 360,
+      "h": 264
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A08/hero-nabi-walk-4f-v01.png",
+      "w": 288,
+      "h": 88
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A09/hero-fox-13f-v01.png",
+      "w": 360,
+      "h": 264
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A09/hero-fox-15f-v02.png",
+      "w": 360,
+      "h": 264
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A09/hero-fox-15f-v03.png",
+      "w": 360,
+      "h": 264
     }
   ]
 }
