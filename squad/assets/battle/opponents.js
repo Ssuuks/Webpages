@@ -9,7 +9,7 @@ import {rand} from '../kernel/rng.js';
 // B04 rule execution. Bound once at the composition root; no reverse import into core.
 export function createOpponents(rules, ports) {
   const {AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR, BOSS_GAP, BOSS_KNOCK, BOSS_PAT, BOSS_PAT_UPTEXT, BOSS_TRACK, BUILD, ELITE, ENH, FOE2, FOE_BASE, FOE_HX, FX_BOSS, FX_FREEZE, FX_NEW, HEROES, kitBehaviorOf, opponentBehavior, MUTATIONS, NABI_CAP, OBSTACLES, PET_CHEER, PET_CHEER_CD, PET_CHEER_E, POOL_LIFE, POOL_R, POOL_T, RELICS, SLAM_HIT, SLAM_OTHER, SPIT_LANE_Z, SPIT_OVER, SPIT_R, SPIT_T, SPIT_WAIT, SP_EVO, SP_LV_CAP, SUMMON_FIRST, SUMMON_FLANK_HP, SUMMON_FLANK_Z, SUMMON_HP, TRAP3, UNLOCK, WAKE, awk, facilityMoveRate, fx2Val}=rules;
-  const {beginArena, countBattleStat, recordArenaEntry, recordArenaHealing, recordKill, rushShots, rescheduleVolley, spawnProp, spawnFlame, spawnPool, finishEndlessBoss,acidPool, blastFoe, blastWorld, bldBossHp, bldOf, bldSpeed, bossChill, bossPats, chargeHero, crateHitOf, cureKill, cycBoss, dmgLog, dps, drumBlast, emit, enhN, foeLeftover, fxBoom, fxDeath, fxV, gain, heroDmg, heroV, inFireAt, knS, lanes, legK2, legOn, lose, lxAt, meshAdd, mutLv, patFree, patOn, petBy, petEnd, petOver, petPr, physOf, radiusFor, rageCd, relicOn, sawAt, segAcc, segInfo, shieldMul, slamHits, spLv, specialsOn, upOf, wardBlock}=ports;
+  const {finishBattle, recordBossTime, drainCell, beginArena, countBattleStat, recordArenaEntry, recordArenaHealing, recordKill, rushShots, rescheduleVolley, spawnProp, spawnFlame, spawnPool, finishEndlessBoss,acidPool, blastFoe, blastWorld, bldBossHp, bldOf, bldSpeed, bossChill, bossPats, chargeHero, crateHitOf, cureKill, cycBoss, dmgLog, dps, drumBlast, emit, enhN, foeLeftover, fxBoom, fxDeath, fxV, gain, heroDmg, heroV, inFireAt, knS, lanes, legK2, legOn, lose, lxAt, meshAdd, mutLv, patFree, patOn, petBy, petEnd, petOver, petPr, physOf, radiusFor, rageCd, relicOn, sawAt, segAcc, segInfo, shieldMul, slamHits, spLv, specialsOn, upOf, wardBlock}=ports;
 
   function legacyBossBonus(s) { const q=s.squad;
       // 특수병·영웅이 보스에게 더 줄 수 있는 몫: 병사 화력의 +BONUS_CAP까지(나비는 레벨마다 +NABI_CAP, 저격수·로켓병·화염병은 Lv1 위 레벨마다 +SP_LV_CAP)
@@ -154,9 +154,9 @@ export function createOpponents(rules, ports) {
     if (f.acc < 1) return;
     const k = Math.floor(f.acc);
     f.acc -= k;
-    c.v -= k;
+    const v = drainCell(c, k);
     f.drainT = s.t;
-    emit(s, { t: 'drain', row: row.id, ci: f.ci, v: c.v, x: f.x, z: f.z });
+    emit(s, { t: 'drain', row: row.id, ci: f.ci, v, x: f.x, z: f.z });
   }
 
   function bombBlast(s, f, touch) {
@@ -561,9 +561,8 @@ export function createOpponents(rules, ports) {
     }
     if (b.hp <= 0) {
       if (s.phase !== 'won') {
-        s.phase = 'won';
-        s.endT = 0;
-        s.stats.bossT = b.t;
+        finishBattle(s, 'won');
+        recordBossTime(s, b.t);
         petEnd(s);
         emit(s, { t: 'bossDead', x: b.x, z: b.z });
         emit(s, { t: 'win' });
@@ -771,6 +770,11 @@ export function createOpponents(rules, ports) {
   }
 
   function thawTarget(foe) { foe.slowT=0;foe.freezeT=0; }
+  // B04-owned target status commands requested by B02/B05 (same values, same call positions).
+  function stunFoe(foe,until) { foe.stunT=until; }
+  function counterPush(foe,z,until) { foe.z=z; foe.holdT=until; if (foe.lp === 1 || foe.lp === 2) foe.lp = 3; }
+  function markTarget(target,until) { target.markT=until; }
+  function clearAcid(foe) { foe.acid=0; }
 
   function consumePush(foe) { foe.pushT=0; }
 
@@ -787,5 +791,5 @@ export function createOpponents(rules, ports) {
     boss.hitT=s.t;
   }
 
-  return Object.freeze({thawTarget,bossAcidDamage,facilityBossDamage,consumePush,pushFoeByWind,clearForSegmentTransition,disruptByHorn,stunBoss,markSawContact,pushTarget,blastPushTarget,frostTarget,acidTarget,acidPoolCooldown,bossProjectileBase,bossProjectileFlash, legacyBossBonus, enterArena, foesUpdate, leapStep, thiefDrain, bombBlast, spitEscape, spitsUpdate, eliteDeath, cartBlast, hitFoe, hitBossBonus, kingPats, patCd, patSay, kingPhase, bossPatUpdate, bossLoss, fxBossK, bossUpdate, elites81});
+  return Object.freeze({stunFoe,counterPush,markTarget,clearAcid,thawTarget,bossAcidDamage,facilityBossDamage,consumePush,pushFoeByWind,clearForSegmentTransition,disruptByHorn,stunBoss,markSawContact,pushTarget,blastPushTarget,frostTarget,acidTarget,acidPoolCooldown,bossProjectileBase,bossProjectileFlash, legacyBossBonus, enterArena, foesUpdate, leapStep, thiefDrain, bombBlast, spitEscape, spitsUpdate, eliteDeath, cartBlast, hitFoe, hitBossBonus, kingPats, patCd, patSay, kingPhase, bossPatUpdate, bossLoss, fxBossK, bossUpdate, elites81});
 }

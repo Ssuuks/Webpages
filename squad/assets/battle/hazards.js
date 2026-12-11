@@ -7,7 +7,7 @@ import {DT} from '../kernel/contracts.js';
 // B03 rule execution. Bound once at the composition root; no reverse import into core.
 export function createHazards(rules, ports) {
   const {FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}=rules;
-  const {countBattleStat, consumePush, markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock,raiseWeaponTier,upgradeBuildGun}=ports;
+  const {accrueLoss, countBattleStat, consumePush, markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock,raiseWeaponTier,upgradeBuildGun}=ports;
 
   function zonesUpdate(s) {
     const q = s.squad;
@@ -124,12 +124,8 @@ export function createHazards(rules, ports) {
           emit(s, { t: 'sawBite', n: k, x: w.x, z: w.z });
           lose(s, k, 'saw', w.x, w.z);
         }
-        q.lossAcc += (B ? SAW2.flat + SAW2.rate * q.n : 4 + 0.35 * q.n) * DT;
-        if (q.lossAcc >= 1) {
-          const k = Math.floor(q.lossAcc);
-          q.lossAcc -= k;
-          lose(s, k, 'saw', w.x, w.z);
-        }
+        const k = accrueLoss(s, (B ? SAW2.flat + SAW2.rate * q.n : 4 + 0.35 * q.n) * DT);
+        if (k) lose(s, k, 'saw', w.x, w.z);
       }
     }
   }
@@ -264,7 +260,7 @@ export function createHazards(rules, ports) {
     if (r.type === 'lucky') {
       const coin = relicOn(s, 'lucky');
       if (s.stats.luck) s.stats.luck[clamp(r.size | 0, 0, 3)]++;
-      if (p.treasure) s.stats.treasure = (s.stats.treasure | 0) + 1;
+      if (p.treasure) countBattleStat(s,'treasure');
       if (p.lg) for (const o of s.props) if (o !== p && o.lg === p.lg && o.alive) { o.alive = false; emit(s, { t: 'luckSeal', x: (o.x0 + o.x1) / 2, z: o.z }); }
       if (coin && (r.size | 0) >= 3) gain(s, Math.max(1, Math.round(q.n * RELICS.lucky.big)), x, p.z, 'crate');
       const sz = clamp((r.size | 0) + (coin ? 1 : 0), 0, 3);
@@ -308,7 +304,7 @@ export function createHazards(rules, ports) {
     if (r.type === 'lucky') {   // 행운 길(22절): 꽝 — 독가스 병력 −LUCK.trap(39.6), 소 — 코인 + 병력 10%, 중 — 병력 30%, 대 — ★ +1(상한이면 병력 30%) + 병력 LUCK.big
       const coin = relicOn(s, 'lucky') && bldOf(s);   // 행운의 동전(24절): 한 단계 위로, 대는 병력 +big 더
       if (s.stats.luck) s.stats.luck[clamp(r.size | 0, 0, 3)]++;
-      if (p.treasure) s.stats.treasure = (s.stats.treasure | 0) + 1;
+      if (p.treasure) countBattleStat(s,'treasure');
       if (p.lg) for (const o of s.props) if (o !== p && o.lg === p.lg && o.alive) { o.alive = false; emit(s, { t: 'luckSeal', x: (o.x0 + o.x1) / 2, z: o.z }); }   // 39.4: 행운 길은 셋 중 하나 — 하나가 열리면 나머지는 잠긴다
       if (coin && (r.size | 0) >= 3) gain(s, Math.max(1, Math.round(q.n * RELICS.lucky.big)), x, p.z, 'crate');
       const sz = clamp((r.size | 0) + (coin ? 1 : 0), 0, 3);
@@ -433,5 +429,7 @@ export function createHazards(rules, ports) {
 
   // B03 owns fuse timing; the caller chooses the original collision position.
   function igniteDrum(prop,until) { prop.fuse=until; }
-  return Object.freeze({igniteDrum,spawnPool,fogTick,acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums, rollingDrums});
+  // B03 owns gate cells; B04 thieves request the drain and read back the value.
+  function drainCell(cell,k) { cell.v-=k; return cell.v; }
+  return Object.freeze({drainCell,igniteDrum,spawnPool,fogTick,acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums, rollingDrums});
 }

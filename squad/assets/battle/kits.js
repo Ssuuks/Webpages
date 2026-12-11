@@ -8,7 +8,7 @@ import {clamp, overlap} from '../kernel/math.js';
 // B05 rule execution. Bound once at the composition root; no reverse import into core.
 export function createKits(rules, ports) {
   const {BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehaviorOf, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}=rules;
-  const {countBattleStat, disruptByHorn,stunBoss,pullGate,spawnProp,igniteDrum,thawTarget,acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, rollingDrums, radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate}=ports;
+  const {counterPush, markTarget, clearAcid, clearDownedSpecial, takeRecentLoss, takeWholeLoss, countBattleStat, disruptByHorn,stunBoss,pullGate,spawnProp,igniteDrum,thawTarget,acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, rollingDrums, radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate}=ports;
 
   const supportEffect=p=>p.projectedSupport?.effect ?? PETS[p.id]?.fx;
   const supportParams=p=>p.projectedSupport?.params ?? PETS[p.id];
@@ -75,7 +75,7 @@ export function createKits(rules, ports) {
     emit(s, { t: 'spGet', k, via, x: x ?? q.x, z: z ?? q.z });
     if (h && HEROES[h.projected?.kitKey??h.id].match === k) chargeHero(s, 0.25);
     if (on.length) comboEmit(s, on, x, z);
-    if (s.endless && s.endless.bld) { const B = s.endless.bld; B.down = B.down.filter((d) => d.k !== k); }
+    if (s.endless && s.endless.bld) clearDownedSpecial(s, k);
   }
 
   function chargeHero(s, a) {
@@ -121,8 +121,7 @@ export function createKits(rules, ports) {
     if (legacyKit(h)) kitCast(s, h);   // 단계 4: 고개 길 여섯
     if (kitBehaviorOf(h) === 'triage') {
       const med = spLv(q, 'medic');
-      const k = Math.round(Math.min(0.95, heroV(s, 'bori', 'heal', h.lv) * (med ? synergyOf(med) : 1)) * q.recent);
-      q.recent = 0;
+      const k = Math.round(Math.min(0.95, heroV(s, 'bori', 'heal', h.lv) * (med ? synergyOf(med) : 1)) * takeRecentLoss(s));
       if (k > 0) {
         q.pool = Math.max(0, q.pool - k);
         countBattleStat(s,'healed',k);
@@ -153,7 +152,7 @@ export function createKits(rules, ports) {
     emit(s, { t: 'horn', x: q.x, z: q.z, reach, w: R + HORN.side, n });
   }
 
-  function cutK(s, k, f) { const q = s.squad; const a = k * f + q.lossFrac; const n = Math.floor(a); q.lossFrac = a - n; return n; }
+  function cutK(s, k, f) { return takeWholeLoss(s, k * f); }
 
   function kitLoss(s, h, k, cause) {
     if (kitBehaviorOf(h) === 'gate-pull' && cause === 'gate') return cutK(s, k, 1 - heroV(s, 'cat', 'paper', h.lv));
@@ -176,9 +175,7 @@ export function createKits(rules, ports) {
   function counterHit(s, f, R) {
     const q = s.squad, K = HEROES.fox.num;
     if (f.elite === 'bomb') { turnContext(s).hornSafe = true; hitFoe(s, f, f.hp + 1, 'hero'); turnContext(s).hornSafe = false; return; }
-    f.z = q.z + SQUAD_DEPTH * R + f.r + K.push;
-    f.holdT = s.t + K.stun;
-    if (f.lp === 1 || f.lp === 2) f.lp = 3;
+    counterPush(f, q.z + SQUAD_DEPTH * R + f.r + K.push, s.t + K.stun);
     emit(s, { t: 'counter', x: f.x, z: f.z });
   }
 
@@ -186,12 +183,11 @@ export function createKits(rules, ports) {
     const q = s.squad, D = dps(q.n, q.tier, s.fireLv) * heroDmg(s);
     if (kitBehaviorOf(h) === 'contact-counter') {
       const b = s.boss;
-      if (b && b.hp > 0 && b.z - q.z < HORN.reach + b.r) b.stun = Math.max(b.stun || 0, HEROES.fox.num.boss);
+      if (b && b.hp > 0 && b.z - q.z < HORN.reach + b.r) stunBoss(b, HEROES.fox.num.boss);
     } else if (kitBehaviorOf(h) === 'targeted-shells') shellsCall(s, h, D);
     else if (kitBehaviorOf(h) === 'gate-pull') pullGate(s);
     else if (kitBehaviorOf(h) === 'road-aegis') {
-      const k = Math.round(Math.min(0.95, heroV(s, 'sprite', 'pull', h.lv)) * q.recent);
-      q.recent = 0;
+      const k = Math.round(Math.min(0.95, heroV(s, 'sprite', 'pull', h.lv)) * takeRecentLoss(s));
       if (k > 0) { q.pool = Math.max(0, q.pool - k); countBattleStat(s,'healed',k); gain(s, k, q.x, q.z, 'hero'); emit(s, { t: 'heal', n: k, x: q.x, z: q.z }); }
     } else if (kitBehaviorOf(h) === 'crate-deal') saleCrate(s, h, D);
   }
@@ -403,16 +399,16 @@ export function createKits(rules, ports) {
       kill = hitFoe(s, t.o, dUse, src === 'hero' ? 'hero' : src === 'pet' ? 'pet' : 'sniper');
       const fxs = s.endless && s.endless.bld && PHYS.snipe && fxOf(s);
       if (fxs && Object.keys(fxs).length) { fxHit2(s, { dmg: Math.min(dUse, Math.max(0, hp0)), x: x1, z: z1, d: 0, r: 20 }, t.o, s.foes, fxs); }
-      if (!kill && src === 'sniper' && legOn(s, 'sniper')) { t.o.markT = s.t + ENH.sniper.legend.T; emit(s, { t: 'mark', id: t.o.id }); }   // 34절 전설 '약점 표시'
+      if (!kill && src === 'sniper' && legOn(s, 'sniper')) { markTarget(t.o, s.t + ENH.sniper.legend.T); emit(s, { t: 'mark', id: t.o.id }); }   // 34절 전설 '약점 표시'
       if (!kill && fx && t.o.acid > 0 && bldOf(s) && fx.acid && comboOn(s, 'acidSniper')) {   // 녹이는 저격(부식 + 저격수): 쌓인 부식을 한 번에
         const left = t.o.acid * acidPer(s) * Math.max(0, t.o.acT - s.t) * comboV('acidSniper', true);
-        t.o.acid = 0;
+        clearAcid(t.o);
         kill = hitFoe(s, t.o, left, 'sniper');
         emit(s, { t: 'melt', x: x1, z: z1 });
       }
     }
     else if (t.kind === 'prop') { x1 = (t.o.x0 + t.o.x1) / 2; z1 = t.o.z; hitProp(s, t.o, t.o.kind === 'crate' || t.o.kind === 'cage' ? dmg * BUILD.spCrate : dmg); kill = !t.o.alive; }   // 37절: 상자·철창에는 저격 몫만
-    else { x1 = t.o.x; z1 = t.o.z - 1; hitBossBonus(s, dmg, src); if (src === 'sniper' && legOn(s, 'sniper')) t.o.markT = s.t + ENH.sniper.legend.T; }
+    else { x1 = t.o.x; z1 = t.o.z - 1; hitBossBonus(s, dmg, src); if (src === 'sniper' && legOn(s, 'sniper')) markTarget(t.o, s.t + ENH.sniper.legend.T); }
     emit(s, { t: 'snipe', x0: q.x, z0: q.z, x1, z1, src, kill });
     if (boom && kill && t.kind === 'foe') fxBoom(s, x1, z1, 1.6, t.o.max * SP_EVO2.sniper.v, t.o);   // 저격수 Lv10 터지는 저격
     if (kill && src === 'sniper' && s.hero && enhN(s, 'sniper', 'r')) { chargeHero(s, ENH.sniper.rare.v * enhV(s, 'sniper', 'r')); emit(s, { t: 'morale', x: x1, z: z1, k: enhN(s, 'sniper', 'r') }); }   // 희귀 강화 '사기 충전'(그림: 빛 알갱이가 영웅에게)
