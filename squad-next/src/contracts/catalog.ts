@@ -170,15 +170,24 @@ export const EnemyDefSchema = z.object({
   hp: Real, speed: Real, radius: Real, armor: Frac, params: z.record(z.string().regex(/^[a-z][a-zA-Z0-9]*$/), Real),
   spriteId: ref("asset:sprite").nullable(), source: SourceRefSchema,
 }).strict();
+/* Boss patterns — meaning in DIP-04 §5. 2026-12-11 사용자 확인 (PR #261, legacy core.js @ 750602fb):
+ *  charge.speed = dash m/s from the boss toward the squad front after the warning, judged on arrival (legacy dash L5593~5611);
+ *  barrage = `shots` spits thrown at the squad x every gapSec, each landing max(warnSec, fair warning) later with
+ *  half-width `radius` (legacy volley L5560~5572, spitsUpdate L4581).
+ * Widths are not bounded here: the runner refuses a course whose slam/charge/barrage hit width at the troopCap
+ * squad leaves no exit inside ±edge (DIP-04 §5 회피 가능성, PR #268 ⑦ P1-5). */
+const BossPos = Real.refine(v => v > 0, "positive");
 export const BossPatternSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("slam"), warnSec: Real, width: Real, cost: Pos, everySec: Real }).strict(),
-  z.object({ kind: z.literal("charge"), warnSec: Real, speed: Real, cost: Pos, everySec: Real }).strict(),
+  z.object({ kind: z.literal("charge"), warnSec: Real, speed: BossPos, cost: Pos, everySec: Real }).strict(),
   z.object({ kind: z.literal("summon"), enemyId: ref("enemy"), count: Pos, everySec: Real }).strict(),
-  z.object({ kind: z.literal("barrage"), shots: Pos, cost: Pos, warnSec: Real, everySec: Real }).strict(),
+  z.object({ kind: z.literal("barrage"), shots: Pos, gapSec: BossPos, radius: BossPos, cost: Pos, warnSec: Real, everySec: Real }).strict(),
   z.object({ kind: z.literal("shield"), absorbFrac: Frac, durationSec: Real, everySec: Real }).strict(),
 ]);
+/** walkSpeed (m/s, ≥ 0): the boss walks toward the squad until it reaches it, then clashes (DIP-04 §5;
+ * legacy bossUpdate L5766~5797, default walk 1.3 L4211). 2026-12-11 사용자 확인 (PR #261). */
 export const BossDefSchema = z.object({
-  id: defId("boss"), name: Text, hp: Real, radius: Real, hitHalfWidth: Real,
+  id: defId("boss"), name: Text, hp: Real, radius: Real, hitHalfWidth: Real, walkSpeed: Real.refine(v => v >= 0, "≥ 0"),
   phases: z.array(z.object({ belowHpFrac: Frac, patterns: z.array(BossPatternSchema) }).strict()).min(1),
   crownBreak: z.boolean(), spriteId: ref("asset:sprite").nullable(), source: SourceRefSchema,
 }).strict();

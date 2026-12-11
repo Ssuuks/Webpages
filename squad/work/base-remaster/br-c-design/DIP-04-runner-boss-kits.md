@@ -36,6 +36,12 @@
 | DOOR_GUN_MUL / DOOR_PIERCE_MUL / DOOR_BLAST_MUL | 0.5 / 1 / 1.5 (door·shutter가 받는 탄 피해 배수: 일반·관통·폭발/로켓) | roster.js L435 OBSTACLES.door |
 | LUCKY_TRAP_FRAC / LUCKY_SMALL_COINS / LUCKY_SMALL_FRAC / LUCKY_MID_FRAC / LUCKY_BIG_FRAC_GROUP / LUCKY_BIG_FRAC_SOLO | 0.3 / 10 / 0.1 / 0.3 / 0.6 / 0.4 | L1040 LANES.trap·big, L5392~5408 |
 | SPIT_WARN | 1.0 s (적 투사체 착지 예고 하한 — spitter/cannon 공통) | L4508 SPIT_T |
+| BOSS_TRACK / BOSS_X_MAX | 0.6 m/s (보스 x가 분대 x를 따라가는 속도) / 2.5 m (보스 x 한계, ±edge와 작은 쪽) | L100, L5763~5765 |
+| BOSS_REACH_FRAC | 0.6 (충돌 거리 reach = 분대 z + SQUAD_DEPTH·R + 0.6·보스 radius) | L5766 |
+| CLASH_FIRST / CLASH_EVERY / CLASH_FRAC / CLASH_ADD | 0.3 s / 0.5 s / 0.12 / 1 (붙은 뒤 첫 밟기, 이후 간격, 손실 `ceil(0.12·n)+1`) | L5776, L5792~5794 |
+| CHARGE_MIN_DIST / CHARGE_NEAR / CHARGE_MISS_STUN | 4 m / 0.8 m / 0.4 s (돌진 시작 최소 거리, 빗나감 정지 거리, 빗나감 비틀 시간) | roster.js L602 BOSS_PAT.charge, core.js L5593~5611 |
+
+보스 걷기·충돌·돌진 상수 5행(BOSS_TRACK~CHARGE_MISS_STUN)은 **2026-12-11 사용자 확인**(PR #261, 레거시 전투 감각 보존 방향)으로 추가했다. V0 규칙 판(`ENGINE_RULES_VERSION` 1)은 아직 출시·저장된 catalog가 없어 같은 판에 추가하며, 이후 값 변경은 아래 규칙대로 +1 한다.
 
 `ENGINE_RULES_VERSION`(정수)은 위 값 중 하나라도 바뀌면 +1(catalogId에 포함, DIP-01 §4).
 
@@ -130,7 +136,7 @@ boss summon(§5)은 같은 behavior 표를 쓴다. 웨이브 방어전(DIP-06 §
 
 | kind | 의미 | 레거시 |
 |---|---|---|
-| gate add/mul/div | 3단계 applyGate(div는 floor, 0 나눗셈 금지 — value ≥ 1 데이터) | L293 applyOp |
+| gate add/mul/div | 3단계 applyGate(div는 올림(ceil) — 설계 총괄 승인 2026-12-11, PR #261 B안; 0 나눗셈 금지 — value ≥ 1 데이터) | L293~299 applyOp |
 | fire-gate | 탄 명중마다 value += perHit(≤ max), 통과 시 add | L4247 rowsUpdate |
 | wall / crate / cage | wall: 접촉 손실 contactCost(hp); crate: 파괴 시 troops; cage: 파괴 시 special 합류 | L4318, L5418 openCrate |
 | lucky | 파괴 시 size별: 0 → 손실 `round(count × LUCKY_TRAP_FRAC)`; 1 → collectedCoins += LUCKY_SMALL_COINS, 병력 +round(count × LUCKY_SMALL_FRAC); 2 → +round(count × LUCKY_MID_FRAC); 3 → +round(count × (group ? LUCKY_BIG_FRAC_GROUP : LUCKY_BIG_FRAC_SOLO)). 모두 max(1, ·). group이 같은 나머지 lucky는 즉시 봉인(파괴 불가·보상 없음, cue). 레거시의 총기 단계 상승은 없음(무기는 loadout 고정) | L5392~5408 |
@@ -151,20 +157,46 @@ boss summon(§5)은 같은 behavior 표를 쓴다. 웨이브 방어전(DIP-06 §
 
 ## 5. 보스 (BT04)
 
+**2026-12-11 사용자 확인**(PR #261: "지나친 정교화보다 기존 게임에서 검증된 전투 감각을 보존하고, 종료 보장과 공격 판정의 공정성을 확보"): 보스는 레거시처럼 분대 쪽으로 걸어와 붙고, 공격은 한 번에 하나, 예고 시간은 공정성 규칙 이상, 판정은 보여 준 대로 한다. 출처: 레거시 `bossUpdate`(core.js @750602fb L5755~5860), `bossPatUpdate`(L5555~5625), `spitsUpdate`(L4581), roster.js L600~602 `BOSS_PAT`.
+
+데이터: `BossDef.walkSpeed`(m/s, ≥ 0; 레거시 기본 1.3 — L4211), `hitHalfWidth`, 패턴 `slam{width}`, `charge{speed}`(돌진 m/s, > 0), `barrage{shots, gapSec, radius}`(발 수, 간격 s, 착탄 반폭 m — 레거시 volley n 3 / gap 0.7 / SPIT_R 1.2), `summon`, `shield`. 모든 공격의 `warnSec`·`cost`·`everySec`.
+
 ```
-init: hp = boss.hp, phaseIndex = 0, timers[pattern] = pattern.everySec (첫 발동은 BOSS_FIRST 지연 = phase 첫 패턴 everySec)
-update:
-  phaseIndex = 마지막 phase 중 hp/maxHp ≤ belowHpFrac (phases는 belowHpFrac 내림차순 정렬 검증 — compiler)
-  phase 변경 → boss-phase cue
-  for p in phase.patterns (순서):
-    timers[p] -= DT
-    if timers[p] ≤ 0 ∧ !warning[p]: 예고 시작 warn = p.warnSec (≥ fairWarn 하한 검증: compiler가 warnSec ≥ WARN_MIN 검사)
-          대상 x: 분대 위치 또는 rng로 다른 칸(slam: 확률 SLAM_OTHER — §2 엔진 상수)
-    warning 종료 → 판정(slam: 구역 안이면 손실 cost [cause boss]; charge/barrage 동일; summon: 적 생성; shield: absorbFrac 지속)
-          timers[p] = p.everySec
+init: hp = boss.hp, phase 0, timers[p] = p.everySec, attack = null, spits = [], clash = false, stun = 0
+update (tick 13, 보스 생존 시):
+  phase = 마지막 phase 중 hp/maxHp ≤ belowHpFrac (phases는 belowHpFrac 내림차순 정렬 검증 — compiler)
+  phase 변경 → boss-phase cue, 새 phase의 timers = everySec (진행 중인 attack은 유지 — 보여 준 대로 판정)
+  shield 남은 시간 -= DT
+  x += clamp(분대 x − x, ±BOSS_TRACK·DT), |x| ≤ min(BOSS_X_MAX, edge)
+  날아가는 탄(spits): left -= DT, 0 → 분대 몸(±hitHalf(R))이 x ± r과 겹치면 손실 cost [cause boss] (기절·충돌 중에도)
+  reach = 분대 z + SQUAD_DEPTH·R + BOSS_REACH_FRAC·radius
+  stun > 0 → stun -= DT, 남았으면 끝(걷기·패턴 없음)
+  z > reach: 돌진(예고·질주) 중이 아니면 z = max(reach, z − walkSpeed·DT)
+  아니고 충돌 전이며 질주 중이 아님 → clash 시작: 진행 중 attack 취소, clashCd = CLASH_FIRST
+  clash: clashCd -= DT, 0 → stomp 손실 ceil(CLASH_FRAC·count) + CLASH_ADD [cause boss], clashCd = CLASH_EVERY; 끝(패턴 정지)
+  진행 중 attack:
+    slam: left -= DT, 0 → 분대 중심이 slamZone(x0, x1, R) 안이면 손실 cost
+    charge 예고: left -= DT, 0 → 질주 시작(보스는 예고 동안 멈춰 선다)
+    charge 질주: z = max(reach, z − speed·DT); 도착 → slamZone 안이면 손실 cost, z = reach(다음 tick clash)
+                 아니면 빗나감: z = reach + CHARGE_NEAR, stun = CHARGE_MISS_STUN
+    barrage: 시작 다음 tick부터 gapSec마다 분대 현재 x에 한 발(예고 = max(warnSec, 공정 예고)), 다 쏘고 모두 떨어지면 끝
+    attack 끝 → 그 패턴 timers = everySec (같은 phase일 때)
+  for p in phase.patterns (데이터 순서; 진행 중이거나 이번 tick에 끝난 패턴은 건너뜀):
+    timers[p] -= DT; ≤ 0이면
+      slam/charge/barrage: tick 시작에 attack이 있거나 탄이 날아가면 대기(레거시 busy L5815) — 공격은 한 번에 하나
+        slam: 대상 x = 분대 x, 또는 rng < SLAM_OTHER이면 분대에서 width + SLAM_EDGE·R 떨어진 길 안쪽(slam 1회당 rng 1번)
+              구역 = 대상 x ± width/2, 예고 = max(warnSec, slamFairWarn(분대 x, vx, R, 구역, 구역 폭, edge))
+        charge: z − reach > CHARGE_MIN_DIST일 때만; 구역 = 분대 x ± hitHalfWidth, 예고는 slam과 같은 공정 규칙
+        barrage: attack 시작
+      summon: 보스 앞(z − radius)에 count마리, x = rng 균등(±edge); shield: durationSec 동안 피해 × (1 − absorbFrac)
+      (summon·shield는 attack과 무관하게 자기 타이머로)
   crownBreak = true: hp가 50% 이하가 되는 첫 tick에 crown-break cue(표현 전용)
 처치: hp ≤ 0 → boss-defeat cue, phase won
 ```
+- 레거시에서 옮기지 않는 것: 분노 ×1.25 걷기·×0.8 내려찍기(카탈로그 필드 없음), 개편 판 넉백(BOSS_KNOCK)·돌진 막기(CH.block/push), 칸(lane) 맞춤 구역(구역 폭은 데이터), 질주 중 칸 중앙으로의 x 이동.
+- 회피 가능성(2026-12-11, PR #261·#268 ⑦ 검토 P1-5; 사용자 방향 "공격 판정의 공정성"): 예고 시간이 길어도 출구가 없으면 피할 수 없다. 레거시는 칸 구조로 늘 한 칸을 남겼다(넓은 내려찍기도 가장자리 한 칸, L5826~5841). 새 제품은 폭이 데이터이므로 runner factory(create·restore 공통)가 시작 전에 검사한다. troopCap 병력의 R(최대 몸 크기)에서 각 공격의 분대 중심 피격 폭 W가 `W + 2·0.01 ≤ 2·edge`(fairWarn 출구 여유 0.01 m, L166~180)가 아니면 그 코스를 거절한다. W = slam `width + 2·SLAM_EDGE·R`, charge `2·hitHalfWidth + 2·SLAM_EDGE·R`, barrage `2·(radius + hitHalf(R))`. 이 폭이면 구역이 길 어디에 놓여도 한쪽 출구가 길 안에 남는다(대상 x가 길 끝으로 잘려도 성립). R은 병력에 따라 커지기만 하므로 최댓값 하나로 충분하다. 콘텐츠 검사는 같은 판정을 R = RADIUS_CAP으로 쓸 수 있다.
+- 종료 보장: walkSpeed > 0이면 보스가 반드시 분대에 붙어 밟기로 병력이 줄고, maxTicks도 있다. walkSpeed = 0인 보스는 분대 총의 사거리가 `lengthM − arenaZ − radius` 이상이어야 시작한다(runner factory 거절).
+- 투영(§8): 보스 엔티티에 `warn`(예고 중인 공격 종류), `warnZones`(분대 중심 기준 맞는 범위 [x0, x1]를 ±edge로 자른 것과 판정까지 남은 초 — charge 예고 중에는 남은 예고 + 지금 분대 기준 질주 거리 / speed, 질주 중에는 남은 거리 / speed로 끊김 없이 줄어든다; slam/charge 1개, barrage 날아가는 탄마다 1개; 레거시 slamZone L150 "화면도 이 범위를 그린다"), `shield`(남은 초, absorbFrac) 또는 null, `action`(walk/hold/dash/stun/clash).
 - 보스 이름/외형/컷인은 표현(DIP-09). 처치 후 연출 장면은 after-win scene(데이터)이며 전투는 결과만 만든다(BT04: “실제 보스 상태/격파 결과와 후속 컷 일치”).
 
 ## 6. 키트 효과 의미 (BT03/GR01) — 수치는 데이터, 의미는 여기서 고정
@@ -199,7 +231,7 @@ V0 L2 뭉치(데이터 예): active = [damage-mul {lerp:[1.12,1.25]}, gate-add-m
 ## 8. 결과·투영
 
 - 결과: `RunnerResult`(battle.ts). stars는 세션이 계산(DIP-02 §4.3). `finalHash = stateHash(state)`.
-- 투영: 분대(x,z,radius,count,specials), 엔티티 목록(적·보스·게이트·구조물·위험물·탄), HUD(troops/cap/progress/skill/boss). 렌더는 이 값만 사용(그림-충돌 일치: 반경/폭은 투영 값 그대로).
+- 투영: 분대(x,z,radius,count,specials), 엔티티 목록(적·보스(§5 warnZones·shield·action 포함)·게이트·구조물·위험물·탄), HUD(troops/cap/progress/skill/boss). 렌더는 이 값만 사용(그림-충돌 일치: 반경/폭은 투영 값 그대로).
 - abort: phase lost가 아닌 `aborted` 결과(stars 0, 보상 없음, day 증가 없음). `abort-battle(runId)`은 app이 처리한다(00 §5.3): runId 일치 확인 → `session.abort()` → 같은 명령 commit에서 active = settlement → op:settle. 복원 실패(손상 checkpoint)는 부팅 때 `op:discard-active(restore-failed)`가 판을 버린다(정산 없음, 00 §5.1).
 
 ## 9. 생성형 encounter (campaign-v1) — HOLD 경계
