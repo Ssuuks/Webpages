@@ -21,9 +21,9 @@
 | VN04 | 연출 명령·음향 | 09 | scene player, audio | V0→V1 | V0-08 | scene.test(cue 분리) / VN04 | 계약완료 |
 | VN05 | 재생 기록·CG 접근 제어 | 08, 09 | collection, codex | V1→V3 | V1-10, V3-04 | — / GR05-a, 누출 검사 | 설계완료 |
 | BT01 | 캠페인·순찰·무한 공통 전투 | 04, 05 | battle/* | V0→V3 | V0-05/06, V3-01 | determinism.test(RNG), boundaries.test / V07, BT05-a | 계약완료·설계완료 |
-| BT02 | 이동·사격·병력·게이트·장애물 | 04 | battle/common, runner | V0→V3 | V0-05/06, V1-02, V2-08, V3-10, V3-11 | math.test(게이트·반경), catalog.test(후반 메커닉 shape·params 키 집합) / BT02-a~d, V03 | 계약완료(일부 구현 이식)·설계완료(DIP-04 §4.1~4.2) |
+| BT02 | 이동·사격·병력·게이트·장애물 | 04 | battle/common, runner | V0→V3 | V0-05/06, V1-02, V2-08, V3-10, V3-11 | math.test(게이트·반경), catalog.test(후반 메커닉 shape·params 키 집합) / BT02-a~d, V03 | 계약완료·설계완료(DIP-04 §2/§4, #261 요청 1·3; 관통 적용 범위·상수 골든 정합은 구현 PR에서 검증) |
 | BT03 | 총기3·탄종8·특수병4·대장/지원·스킬 | 04, 08 | kit, fire, special, roster | V0(스킬)→V3 | V0-11, V1-02, V1-06, V3-03 | catalog.test(scalar) / BT03-a | 설계완료·데이터대기(HL01 키트) |
-| BT04 | 적·보스·컷인/VFX | 04, 09 | enemy, boss, render | V0→V3 | V0-06, V1-02, V2-08, V3-10, V3-11 | catalog.test(behavior 16종 params) / BT04-a, BT02-c, V04 | 설계완료·데이터대기 |
+| BT04 | 적·보스·컷인/VFX | 04, 09 | enemy, boss, render | V0→V3 | V0-06, V1-02, V2-08, V3-10, V3-11 | catalog.test(behavior 16종 params, 보스 walkSpeed·charge.speed·barrage 모양) / BT04-a, BT02-c, V04 | 설계완료·데이터대기 (보스 걷기·충돌·barrage·warnZones: #268; 조준/포함 경계·charge 범위: #261 요청 2, DIP-04 §5; 실제 폭 회피 가능성 V04 HOLD) |
 | BT05 | 판 내 성장·카드/유물/시너지 | 05 | endless | V3 | V3-01/02 | — / BT05-a~e | 설계완료 |
 | BT06 | 실제 승패·별·정산 | 02, 04 | settlement, stars | V0 | V0-09 | commands.test(결과 위조 불가), save-contract.suite(오라클) / BT06-a, V05/V06 | 계약완료·설계완료 |
 | DF01 | 첫 경보·결성·직접 방어 | 06 | domain/defense | V2 | V2-01/02 | catalog.test(mandatory 경보 불변식, UD-02) / DF01-a/b/c, I04 | 계약완료·설계완료·데이터대기 |

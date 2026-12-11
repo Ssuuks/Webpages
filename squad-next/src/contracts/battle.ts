@@ -41,7 +41,7 @@ export type LoadoutSnapshot = Readonly<{
   startTroops: number;
   /** product of upgrade/research multipliers; 1 = none */
   fireMul: number;
-  /** crate/supply troop multiplier from the supply upgrade track; 1 = none */
+  /** crate/supply troop multiplier from the supply upgrade track; 1 = none. Runner floors the resulting troop gain. */
   supplyMul: number;
   coinGainPct: number;
   /** special unit types that may appear in cages this run, with their resolved max level */
@@ -53,6 +53,8 @@ export type MoveInput =
   | Readonly<{ kind: "axis"; value: number }>   // -1..1, clamped by sim
   | Readonly<{ kind: "target"; x: number }>     // absolute lateral target (drag), clamped by sim
   | null;                                       // no movement input this tick
+/** Runner starts at tick 0; the next live step requires tick = previous tick + 1.
+ * Terminal sessions ignore later inputs; restore continues at checkpoint.tick + 1. */
 export type RunnerInput = Readonly<{ tick: number; move: MoveInput; skill: boolean }>;
 export type EndlessInput = RunnerInput & Readonly<{
   offer: Readonly<{ kind: "pick"; index: number }> | Readonly<{ kind: "reroll" }> | null;
@@ -114,7 +116,13 @@ export type BattleResult = RunnerResult | EndlessResult | DefenseResult;
 type Pos2 = Readonly<{ id: number; x: number; z: number }>;
 export type EntityProjection = Pos2 & (
   | Readonly<{ kind: "enemy"; enemyId: string; hp: number; maxHp: number; radius: number; state: "move" | "attack" | "stun" | "dying" }>
-  | Readonly<{ kind: "boss"; bossId: string; hp: number; maxHp: number; radius: number; phase: number; warn: string | null }>
+  | Readonly<{ kind: "boss"; bossId: string; hp: number; maxHp: number; radius: number; phase: number; warn: string | null;
+      /** 2026-12-11 사용자 확인 (PR #261): squad-centre hit ranges being warned, clipped to the road (legacy
+       * slamZone L150 "화면도 이 범위를 빨갛게 그린다"); slam/charge one zone, barrage one per spit in flight.
+       * Slam/charge use inclusive squad-centre range expanded by SLAM_EDGE × current R, clipped for projection. */
+      warnZones: readonly Readonly<{ x0: number; x1: number; leftSec: number }>[];
+      shield: Readonly<{ leftSec: number; absorbFrac: number }> | null;
+      action: "walk" | "hold" | "dash" | "stun" | "clash" }>
   | Readonly<{ kind: "gate"; op: "add" | "mul" | "div"; value: number; width: number }>
   | Readonly<{ kind: "fire-gate"; value: number; max: number; width: number }>
   | Readonly<{ kind: "wall" | "crate" | "cage" | "door"; hp: number; maxHp: number; width: number; specialId: string | null }>
