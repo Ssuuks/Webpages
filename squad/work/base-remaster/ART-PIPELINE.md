@@ -69,3 +69,6 @@ A1 ID: mungchi(뭉치), fox(모루), bori(보리), penguin(방울), nabi(나비)
 
 ## 기존 아트 데이터 이관
 [이관 계약 및 대기열](ART-LEGACY-MIGRATION.md)을 기준으로 V0부터 후보의 실제 metadata를 확인하여 #242 delivery로 승격한다. 기존 원본 및 제작 manifest 유지, HOLD/과거 제품 적용을 신규 승인으로 자동 승격 금지. 이관 큐는 일회성 증거이며 신규 demand는 #243 수동 관리.
+
+## V0 실제 아트 검수 인수
+[ART-V0-INTAKE-REVIEW.md](ART-V0-INTAKE-REVIEW.md)는 #245/#247 이후 V0 23개 요구와 기존 실물 14개를 대조한 한시적 검수 증거 및 사용자 결정안이다. 승인된 납품은 여전히 ART-DELIVERY.json만 소유하며 검수 권고를 runtime 승인으로 해석하지 않는다.
