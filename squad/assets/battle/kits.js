@@ -150,7 +150,7 @@ export function createKits(rules, ports) {
       if (dz < -0.5 || dz > reach || Math.abs(f.x - q.x) > R + HORN.side || f.kind === 'spit') continue;
       n++;
       disruptByHorn(f,HORN.push,s.t,HORN.stun);
-      if (eliteBehavior(f.elite) === 'explode') bombs.push(f);
+      if ((f.elite && eliteBehavior(f.elite) === 'explode')) bombs.push(f);
     }
     turnContext(s).hornSafe = true;
     for (const f of bombs) if (f.alive) hitFoe(s, f, f.hp + 1, 'hero');
@@ -182,7 +182,7 @@ export function createKits(rules, ports) {
 
   function counterHit(s, f, R) {
     const q = s.squad, K = HEROES[kitKeyOf(s.hero)].num;
-    if (eliteBehavior(f.elite) === 'explode') { turnContext(s).hornSafe = true; hitFoe(s, f, f.hp + 1, 'hero'); turnContext(s).hornSafe = false; return; }
+    if ((f.elite && eliteBehavior(f.elite) === 'explode')) { turnContext(s).hornSafe = true; hitFoe(s, f, f.hp + 1, 'hero'); turnContext(s).hornSafe = false; return; }
     counterPush(f, q.z + SQUAD_DEPTH * R + f.r + K.push, s.t + K.stun);
     emit(s, { t: 'counter', x: f.x, z: f.z });
   }

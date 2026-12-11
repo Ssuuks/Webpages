@@ -75,7 +75,7 @@ export function createOpponents(rules, ports) {
         else continue;
       }
       if (opponentBehavior(f.kind) === 'ranged') {
-        if (s.phase === 'run' && dz < (eliteBehavior(f.elite) === 'cannon' ? TRAP3.cannon.ahead + 5 : 32) && dz > 6 && !(s.divs && divAt(s, s.speed * (SPIT_T + 0.3)))) {   // 갈림길 안(과 떨어질 때 안에 있을 거리)에서는 쏘지 않는다 — 옆으로 못 피한다
+        if (s.phase === 'run' && dz < ((f.elite && eliteBehavior(f.elite) === 'cannon') ? TRAP3.cannon.ahead + 5 : 32) && dz > 6 && !(s.divs && divAt(s, s.speed * (SPIT_T + 0.3)))) {   // 갈림길 안(과 떨어질 때 안에 있을 거리)에서는 쏘지 않는다 — 옆으로 못 피한다
           f.cd -= DT;
           // 공정성(P14, 3단계): 피할 쪽(가장자리·반대로 가던 속도·그 길을 막은 적·벽·톱날)이 없으면 쏘지 않고 잠깐 기다린다
           if (f.cd <= 0 && !spitEscape(s, R)) f.cd = SPIT_WAIT;
@@ -99,9 +99,9 @@ export function createOpponents(rules, ports) {
         if (frostLeg && f.slowT > s.t && s.foes.some((o) => o !== f && o.alive && o.slowT > s.t && o.z < f.z && f.z - o.z < 0.9 && Math.abs(o.x - f.x) < 0.9)) continue;   // 전설 강화 '얼음 정체': 앞의 느려진 좀비에 막혀 멈춘다
         const fx0 = f.x;
         if (f.stunT > s.t) continue;   // 34절 전격 전설 '감전': 멈춰 있다(닿기 판정은 안 한다 — 멈춘 자리에서 그대로)
-        if (eliteBehavior(f.elite) === 'steal') thiefDrain(s, f, dz);   // 게이트 도둑(46.6): 서서 칸을 빨아 먹는다
+        if ((f.elite && eliteBehavior(f.elite) === 'steal')) thiefDrain(s, f, dz);   // 게이트 도둑(46.6): 서서 칸을 빨아 먹는다
         if (f.holdT > s.t) { /* 46.7 돌격 나팔에 밀려 멈춘 동안: 걷지 않는다(닿으면 그대로 문다) */ }
-        else if (eliteBehavior(f.elite) === 'leap' && f.lp !== 3 && leapStep(s, f, dz)) { /* 도약 좀비(46.6): 웅크리기·뛰기 동안은 걷지 않는다 */ }
+        else if ((f.elite && eliteBehavior(f.elite) === 'leap') && f.lp !== 3 && leapStep(s, f, dz)) { /* 도약 좀비(46.6): 웅크리기·뛰기 동안은 걷지 않는다 */ }
         else {
           f.z -= (f.slowT > s.t ? f.spd * (1 - slowK) : f.spd) * rushK * DT * (s.raid?.facilityState?facilityMoveRate(s,f):1);   // 빙결탄에 맞은 동안 느리다(slowT가 없으면 그대로), 질주(변이)면 더 빠르다
           if (dz < f.homeDist) {
@@ -112,7 +112,7 @@ export function createOpponents(rules, ports) {
         }
         if (s.lanes) { const l = laneAt(s, f.z); if (l) { const [lo, hi] = laneBounds(l, laneCell(fx0), f.z, f.r); f.x = clamp(f.x, lo, hi); } }   // 칸막이(22절): 좀비도 칸을 못 넘는다
       }
-      if (!f.up && eliteBehavior(f.elite) === 'burrow') { if (f.z < q.z - 6) f.alive = false; continue; }   // 83절: 땅속 땅굴 좀비는 물지 않는다(지나가면 사라진다)
+      if (f.elite && !f.up && eliteBehavior(f.elite) === 'burrow') { if (f.z < q.z - 6) f.alive = false; continue; }   // 83절: 땅속 땅굴 좀비는 물지 않는다(지나가면 사라진다)
       const breach = !!s.raid?.front && f.z <= s.raid.front.lineZ;
       if (breach || touches(f.x - q.x, f.z - q.z, hitHalf(R), SQUAD_DEPTH * R, f.r * FOE_HX, f.r)) {
         contact({s,f,q,fx,breach,R});
@@ -234,7 +234,7 @@ export function createOpponents(rules, ports) {
         const tc = Math.max(0, dz) / (vz + f.spd);
         const reach = f.home * Math.max(0, tc - Math.max(0, (dz - f.homeDist) / (vz + f.spd)));
         if (Math.abs(xt - f.x) - reach >= R + f.r * 0.8 + SPIT_OVER) continue;
-        leftSum += Math.max(0, eliteBehavior(f.elite) === 'shield' ? f.hp - D * sk * 0.85 * Math.max(0, tc - tGo) : f.hp - D * 0.85 * Math.max(0, tc - tGo));
+        leftSum += Math.max(0, (f.elite && eliteBehavior(f.elite) === 'shield') ? f.hp - D * sk * 0.85 * Math.max(0, tc - tGo) : f.hp - D * 0.85 * Math.max(0, tc - tGo));
         if (leftSum > 0.6 * slack) { blocked = true; break; }
       }
       if (blocked) continue;
@@ -732,7 +732,7 @@ export function createOpponents(rules, ports) {
   }
 
   function disruptByHorn(foe, displacement, now, stun) {
-    if(eliteBehavior(foe.elite)!=='steal'){foe.z+=displacement;foe.pushT=now+0.6;}
+    if(!(foe.elite && eliteBehavior(foe.elite) === 'steal')){foe.z+=displacement;foe.pushT=now+0.6;}
     foe.holdT=now+stun;
     if(foe.lp===1||foe.lp===2)foe.lp=3;
   }
