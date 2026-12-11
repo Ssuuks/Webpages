@@ -1,0 +1,1449 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b25896f0d316d5d6124b6dedb7988c81e626f4d9",
+  "demands": [
+    {
+      "demandId": "demand.scene.c1-p01.start.cg.main",
+      "assetKey": "scene.c1-p01.start.cg.main",
+      "scope": "V0",
+      "priority": "P0",
+      "required": true,
+      "kind": "cg",
+      "subjectId": "C1-P01",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "A2",
+      "status": "REQUESTED",
+      "notes": "뭉치가 확성기를 들고 몸을 숙여 지휘관을 반갑게 바라봄. 지휘관 1인칭; 얼굴·실명·성별 금지. 기존 자산 우선. 메인 시각 슬롯 필수 후보이나 신규 독립 CG 의무 아님; 승인된 기존 이미지/배경+지문 대체 가능. 표시 비율 및 크롭은 UX·아트 합의 후 실제 납품에 기록."
+    },
+    {
+      "demandId": "demand.scene.c1-p01.end.cg.main",
+      "assetKey": "scene.c1-p01.end.cg.main",
+      "scope": "V1",
+      "priority": "P1",
+      "required": true,
+      "kind": "cg",
+      "subjectId": "C1-P01",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "A2",
+      "status": "REQUESTED",
+      "notes": "새벽 임시 야영지. 양팔을 들어 기뻐하는 뭉치, 국밥을 준비하는 모루, 기쁜 보리. 목조 주택 선행 금지. 메인 시각 슬롯 필수 후보이나 신규 독립 CG 의무 아님; 승인된 기존 이미지/배경+지문 대체 가능. 표시 비율 및 크롭은 UX·아트 합의 후 실제 납품에 기록."
+    },
+    {
+      "demandId": "demand.scene.c1-p02.start.cg.main",
+      "assetKey": "scene.c1-p02.start.cg.main",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "cg",
+      "subjectId": "C1-P02",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "A2",
+      "status": "REQUESTED",
+      "notes": "눈보라 속 앞장서는 뭉치, 모루와 보리의 반응. 발견 전 나비·방울 외형 금지. 메인 시각 슬롯 필수 후보이나 신규 독립 CG 의무 아님; 승인된 기존 이미지/배경+지문 대체 가능. 표시 비율 및 크롭은 UX·아트 합의 후 실제 납품에 기록."
+    },
+    {
+      "demandId": "demand.scene.c1-p02.end.cg.main",
+      "assetKey": "scene.c1-p02.end.cg.main",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "cg",
+      "subjectId": "C1-P02",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "A2",
+      "status": "REQUESTED",
+      "notes": "따뜻한 식당, 국밥을 먹는 방울·나비와 흐뭇한 모루. 메인 시각 슬롯 필수 후보이나 신규 독립 CG 의무 아님; 승인된 기존 이미지/배경+지문 대체 가능. 표시 비율 및 크롭은 UX·아트 합의 후 실제 납품에 기록."
+    },
+    {
+      "demandId": "demand.scene.c1-p03.start.cg.main",
+      "assetKey": "scene.c1-p03.start.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "cg",
+      "subjectId": "C1-P03",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "A2",
+      "status": "REQUESTED",
+      "notes": "트럭에서 내린 뭉치, 팔을 걷는 모루, 지도를 펼치는 방울. 도시·크레인은 배경. 메인 시각 슬롯 필수 후보이나 신규 독립 CG 의무 아님; 승인된 기존 이미지/배경+지문 대체 가능. 표시 비율 및 크롭은 UX·아트 합의 후 실제 납품에 기록."
+    },
+    {
+      "demandId": "demand.scene.c1-p03.end.cg.main",
+      "assetKey": "scene.c1-p03.end.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "cg",
+      "subjectId": "C1-P03",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "A2",
+      "status": "REQUESTED",
+      "notes": "열린 길 앞 쪽지의 환한 웃음과 수정 지도, 기뻐하는 뭉치·방울. 메인 시각 슬롯 필수 후보이나 신규 독립 CG 의무 아님; 승인된 기존 이미지/배경+지문 대체 가능. 표시 비율 및 크롭은 UX·아트 합의 후 실제 납품에 기록."
+    },
+    {
+      "demandId": "demand.scene.c1-p04.start.cg.main",
+      "assetKey": "scene.c1-p04.start.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "cg",
+      "subjectId": "C1-P04",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "A2",
+      "status": "HOLD",
+      "notes": "숲과 이슬의 생동감, 부대 반응. 이슬 발견 전 공개/정확한 표시 앵커는 검토 대기. 메인 시각 슬롯 필수 후보이나 신규 독립 CG 의무 아님; 승인된 기존 이미지/배경+지문 대체 가능. 표시 비율 및 크롭은 UX·아트 합의 후 실제 납품에 기록."
+    },
+    {
+      "demandId": "demand.scene.c1-p04.end.cg.main",
+      "assetKey": "scene.c1-p04.end.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "cg",
+      "subjectId": "C1-P04",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "A2",
+      "status": "REQUESTED",
+      "notes": "이슬과 모루가 함께 돌아가며 부대원의 표정과 행동이 중심. 깨끗한 추모비는 배경. 메인 시각 슬롯 필수 후보이나 신규 독립 CG 의무 아님; 승인된 기존 이미지/배경+지문 대체 가능. 표시 비율 및 크롭은 UX·아트 합의 후 실제 납품에 기록."
+    },
+    {
+      "demandId": "demand.portrait.mungchi.default.neutral",
+      "assetKey": "portrait.mungchi.default.neutral",
+      "scope": "V0",
+      "priority": "P0",
+      "required": true,
+      "kind": "portrait",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "source:squad/work/base-remaster/cast/mungchi.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+    },
+    {
+      "demandId": "demand.portrait.fox.default.neutral",
+      "assetKey": "portrait.fox.default.neutral",
+      "scope": "V1",
+      "priority": "P1",
+      "required": true,
+      "kind": "portrait",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "source:squad/work/base-remaster/cast/fox.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+    },
+    {
+      "demandId": "demand.portrait.bori.default.neutral",
+      "assetKey": "portrait.bori.default.neutral",
+      "scope": "V1",
+      "priority": "P1",
+      "required": true,
+      "kind": "portrait",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "source:squad/work/base-remaster/cast/bori.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+    },
+    {
+      "demandId": "demand.portrait.nabi.default.neutral",
+      "assetKey": "portrait.nabi.default.neutral",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "portrait",
+      "subjectId": "nabi",
+      "refs": [
+        "actor:nabi",
+        "source:squad/work/base-remaster/cast/nabi.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+    },
+    {
+      "demandId": "demand.portrait.penguin.default.neutral",
+      "assetKey": "portrait.penguin.default.neutral",
+      "scope": "V2",
+      "priority": "P1",
+      "required": true,
+      "kind": "portrait",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "source:squad/work/base-remaster/cast/penguin.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+    },
+    {
+      "demandId": "demand.portrait.cat.default.neutral",
+      "assetKey": "portrait.cat.default.neutral",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "portrait",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "source:squad/work/base-remaster/cast/cat.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+    },
+    {
+      "demandId": "demand.portrait.sprite.default.neutral",
+      "assetKey": "portrait.sprite.default.neutral",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "portrait",
+      "subjectId": "sprite",
+      "refs": [
+        "actor:sprite",
+        "source:squad/work/base-remaster/cast/sprite.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+    },
+    {
+      "demandId": "demand.portrait.newt.default.neutral",
+      "assetKey": "portrait.newt.default.neutral",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "portrait",
+      "subjectId": "newt",
+      "refs": [
+        "actor:newt",
+        "source:squad/work/base-remaster/cast/newt.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+    },
+    {
+      "demandId": "demand.portrait.puppy.default.neutral",
+      "assetKey": "portrait.puppy.default.neutral",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "portrait",
+      "subjectId": "puppy",
+      "refs": [
+        "actor:puppy",
+        "source:squad/work/base-remaster/cast/puppy.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+    },
+    {
+      "demandId": "demand.portrait.eutteum.default.neutral",
+      "assetKey": "portrait.eutteum.default.neutral",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "portrait",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "source:squad/work/base-remaster/cast/eutteum.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+    },
+    {
+      "demandId": "demand.portrait.click.default.neutral",
+      "assetKey": "portrait.click.default.neutral",
+      "scope": "V3",
+      "priority": "P1",
+      "required": true,
+      "kind": "portrait",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "source:squad/work/base-remaster/cast/click.md"
+      ],
+      "owner": "A1",
+      "status": "REQUESTED",
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+    },
+    {
+      "demandId": "demand.prop.c1-p01.sign",
+      "assetKey": "prop.c1-p01.sign",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "sign",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "반복 표지판의 동일한 형태·기울기와 글자 강조 제한; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.background.c1-p01.camp",
+      "assetKey": "background.c1-p01.camp",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "camp",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "새벽 임시 야영지, 천막·모닥불; 목조 주택 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.battle.boss.uragi.normal",
+      "assetKey": "battle.boss.uragi.normal",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "uragi",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "우락이의 C1 괴물 전투 표현; 인간 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.vfx.crown.break",
+      "assetKey": "vfx.crown.break",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "vfx",
+      "subjectId": "crown",
+      "refs": [
+        "world:C1-P01",
+        "source:squad/lore/SCENARIO.md#C1-P01"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "금관 파괴 효과, 다른 월드 재사용 검토; 실제 피해 타이밍 엔진 소유; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.background.c1-p02.outpost",
+      "assetKey": "background.c1-p02.outpost",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "outpost",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "빈 초소·눈보라·경계등, 해방 전후 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.prop.c1-p02.beacon.running",
+      "assetKey": "prop.c1-p02.beacon.running",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "beacon",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "반복해서 회전하는 경계등; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.prop.c1-p02.beacon.stopped",
+      "assetKey": "prop.c1-p02.beacon.stopped",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "beacon",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "정지한 경계등, 새벽 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.prop.c1-p02.radar.running",
+      "assetKey": "prop.c1-p02.radar.running",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "radar",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "반복해서 도는 레이더; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.prop.c1-p02.radar.stopped",
+      "assetKey": "prop.c1-p02.radar.stopped",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "radar",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "멈춘 레이더; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.prop.c1-p02.duty-roster",
+      "assetKey": "prop.c1-p02.duty-roster",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "duty-roster",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "교대 근무표; 인간 정체·정확한 과거 경위 확증 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.prop.c1-p02.frozen-guard",
+      "assetKey": "prop.c1-p02.frozen-guard",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "frozen-guard",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "얼어붙은 보초, 생사·생환 수 확증 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.battle.boss.bingsu.normal",
+      "assetKey": "battle.boss.bingsu.normal",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "bingsu",
+      "refs": [
+        "world:C1-P02",
+        "source:squad/lore/SCENARIO.md#C1-P02"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "대왕 빙수의 C1 설인 표현, 인간 정체 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.background.c1-p03.city.blocked",
+      "assetKey": "background.c1-p03.city.blocked",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "city",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "막힌 도시·벽과 원복되는 풍경; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.background.c1-p03.city.open",
+      "assetKey": "background.c1-p03.city.open",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "city",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "열린 길과 무너진 벽, 해방 전후 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.prop.c1-p03.marked-map",
+      "assetKey": "prop.c1-p03.marked-map",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "marked-map",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "쪽지의 수정 표시 지도; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.prop.c1-p03.report",
+      "assetKey": "prop.c1-p03.report",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "report",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "경위서 및 사상자 없음의 기록, 사고 인과 선공개 금지; 실제 글자 UI 별도 가능; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.town.facility.watchtower",
+      "assetKey": "town.facility.watchtower",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "watchtower",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "감시탑, 실제 승인 발전 단계 및 배치 적용; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.town.building.wood-house",
+      "assetKey": "town.building.wood-house",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "wood-house",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "목조 주택, P03 이전 선행 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.battle.boss.wajangchang.normal",
+      "assetKey": "battle.boss.wajangchang.normal",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "wajangchang",
+      "refs": [
+        "world:C1-P03",
+        "source:squad/lore/SCENARIO.md#C1-P03"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "와장창 괴물/벽 파괴 표현, C2 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.background.c1-p04.forest",
+      "assetKey": "background.c1-p04.forest",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "background",
+      "subjectId": "forest",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "푸른 숲, 버섯, 나무와 숲길; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.prop.c1-p04.trail-marker",
+      "assetKey": "prop.c1-p04.trail-marker",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "trail-marker",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "숲길 표식, 후속 회수 전 정체 단서 제한; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.prop.c1-p04.memorial.covered",
+      "assetKey": "prop.c1-p04.memorial.covered",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "memorial",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "균사에 덮인 추모비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.prop.c1-p04.memorial.clean",
+      "assetKey": "prop.c1-p04.memorial.clean",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "memorial",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "A3",
+      "status": "REQUESTED",
+      "notes": "깨끗해진 추모비; 이름/정확 수 및 하루·지휘관 공개 경계 원고 준수; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.battle.boss.ppogeuli.normal",
+      "assetKey": "battle.boss.ppogeuli.normal",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "ppogeuli",
+      "refs": [
+        "world:C1-P04",
+        "source:squad/lore/SCENARIO.md#C1-P04"
+      ],
+      "owner": "combat",
+      "status": "REQUESTED",
+      "notes": "뽀글이 괴물, 포자·균사; 인간 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+    },
+    {
+      "demandId": "demand.scene.br_mungchi_bond_01.cg.main",
+      "assetKey": "scene.br_mungchi_bond_01.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "scene:br_mungchi_bond_01",
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_01"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "작아진 빵 두 조각을 내밀며 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_mungchi_bond_02.cg.main",
+      "assetKey": "scene.br_mungchi_bond_02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "scene:br_mungchi_bond_02",
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_02"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "사인한 사진을 내밀며 자신만만하게 웃음; 하루·사고 미공개; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_mungchi_bond_03.cg.main",
+      "assetKey": "scene.br_mungchi_bond_03.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "scene:br_mungchi_bond_03",
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_03"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "양동이를 알아차려 안도·머쓱함; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_mungchi_bond_04.cg.main",
+      "assetKey": "scene.br_mungchi_bond_04.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "scene:br_mungchi_bond_04",
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_04"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "밤 벤치, 모자를 무릎에 두고 먼저 손을 잡음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_mungchi_bond_05.cg.main",
+      "assetKey": "scene.br_mungchi_bond_05.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "mungchi",
+      "refs": [
+        "actor:mungchi",
+        "scene:br_mungchi_bond_05",
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_05"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "생활복, 편하게 기대어 옆자리를 두드림; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_fox_bond_02.cg.main",
+      "assetKey": "scene.br_fox_bond_02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "scene:br_fox_bond_02",
+        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_02"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "인형 소품과 당당한 표정에서 작은 미소; 기존 추천 후보 재검수; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_fox_bond_03.cg.main",
+      "assetKey": "scene.br_fox_bond_03.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "scene:br_fox_bond_03",
+        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_03"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "복싱복과 가드를 올린 자신감 있는 모루; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_fox_bond_04.cg.main",
+      "assetKey": "scene.br_fox_bond_04.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "scene:br_fox_bond_04",
+        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_04"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "클래식 흑백 메이드복, 국밥집에서 장난스러운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_fox_bond_05.cg.main",
+      "assetKey": "scene.br_fox_bond_05.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "fox",
+      "refs": [
+        "actor:fox",
+        "scene:br_fox_bond_05",
+        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_05"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "공주님 안기 동작과 모루의 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_bori_bond_01.cg.main",
+      "assetKey": "scene.br_bori_bond_01.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "scene:br_bori_bond_01",
+        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_01"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "탁자의 그림을 보며 눈을 반짝임; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_bori_bond_02.cg.main",
+      "assetKey": "scene.br_bori_bond_02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "scene:br_bori_bond_02",
+        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_02"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "오래된 환자 기록과 아련한 표정, 이름/환자 비식별; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_bori_bond_03.cg.main",
+      "assetKey": "scene.br_bori_bond_03.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "scene:br_bori_bond_03",
+        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_03"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "특이한 반투명 허물을 품에 안고 행복해함; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_bori_bond_04.cg.main",
+      "assetKey": "scene.br_bori_bond_04.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "scene:br_bori_bond_04",
+        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_04"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "청진기를 건넨 뒤 가까이 다가오는 근거리 POV; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_bori_bond_05.cg.main",
+      "assetKey": "scene.br_bori_bond_05.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "bori",
+      "refs": [
+        "actor:bori",
+        "scene:br_bori_bond_05",
+        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_05"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "노을 벤치와 무릎 위 그림; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_penguin_bond_01.cg.main",
+      "assetKey": "scene.br_penguin_bond_01.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "scene:br_penguin_bond_01",
+        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_01"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "휴대 무전기 수신을 확인하며 활짝 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_penguin_bond_02.cg.main",
+      "assetKey": "scene.br_penguin_bond_02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "scene:br_penguin_bond_02",
+        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_02"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "모자를 들어 눌린 머리를 들킨 민망한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_penguin_bond_03.cg.main",
+      "assetKey": "scene.br_penguin_bond_03.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "scene:br_penguin_bond_03",
+        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_03"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "암호 메모·무전기, 진지한 척하다 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_penguin_bond_04.cg.main",
+      "assetKey": "scene.br_penguin_bond_04.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "scene:br_penguin_bond_04",
+        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_04"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "무전기를 가슴 가까이 들고 차분히 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_penguin_bond_05.cg.main",
+      "assetKey": "scene.br_penguin_bond_05.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "penguin",
+      "refs": [
+        "actor:penguin",
+        "scene:br_penguin_bond_05",
+        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_05"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "노을 벤치에서 지휘관을 바라보며 행복하게 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_cat_bond_02.cg.main",
+      "assetKey": "scene.br_cat_bond_02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "scene:br_cat_bond_02",
+        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_02"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "별 표시가 있는 수첩과 자랑스러운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_cat_bond_03.cg.main",
+      "assetKey": "scene.br_cat_bond_03.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "scene:br_cat_bond_03",
+        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_03"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "수정 흔적 종이 또는 밝은 미소; 감정 중심; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_cat_bond_04.cg.main",
+      "assetKey": "scene.br_cat_bond_04.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "scene:br_cat_bond_04",
+        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_04"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "꽃밭에서 종이비행기를 날리며 환하게 웃음; 사복 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_cat_bond_05.cg.main",
+      "assetKey": "scene.br_cat_bond_05.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "cat",
+      "refs": [
+        "actor:cat",
+        "scene:br_cat_bond_05",
+        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_05"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "축제 조명 아래 수첩과 환한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_eutteum_bond_01.cg.main",
+      "assetKey": "scene.br_eutteum_bond_01.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "scene:br_eutteum_bond_01",
+        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_01"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "거대 기계·계란과 진지한 불만; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_eutteum_bond_02.cg.main",
+      "assetKey": "scene.br_eutteum_bond_02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "scene:br_eutteum_bond_02",
+        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_02"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "해 질 녘 퍼즐 탁자와 즐거운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_eutteum_bond_03.cg.main",
+      "assetKey": "scene.br_eutteum_bond_03.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "scene:br_eutteum_bond_03",
+        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_03"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "두 필체의 연구 수첩, 이름·사진 금지; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_eutteum_bond_04.cg.main",
+      "assetKey": "scene.br_eutteum_bond_04.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "scene:br_eutteum_bond_04",
+        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_04"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "연구 수첩과 미완 계획서, 굳은 손; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_eutteum_bond_05.cg.main",
+      "assetKey": "scene.br_eutteum_bond_05.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "eutteum",
+      "refs": [
+        "actor:eutteum",
+        "scene:br_eutteum_bond_05",
+        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_05"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "계획서, 오만한 미소, 글자 UI 별도; 핵심 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_click_bond_01.cg.main",
+      "assetKey": "scene.br_click_bond_01.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "scene:br_click_bond_01",
+        "source:squad/work/base-remaster/cast/click.md#br_click_bond_01"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "갸루피스와 밝은 표정, 근접 POV; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_click_bond_02.cg.main",
+      "assetKey": "scene.br_click_bond_02.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "scene:br_click_bond_02",
+        "source:squad/work/base-remaster/cast/click.md#br_click_bond_02"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "낡은 패션 잡지와 천·장신구, 가까이 기울인 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_click_bond_03.cg.main",
+      "assetKey": "scene.br_click_bond_03.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "scene:br_click_bond_03",
+        "source:squad/work/base-remaster/cast/click.md#br_click_bond_03"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "처마 빗줄기, 젖은 앞머리와 솔직한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_click_bond_04.cg.main",
+      "assetKey": "scene.br_click_bond_04.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "scene:br_click_bond_04",
+        "source:squad/work/base-remaster/cast/click.md#br_click_bond_04"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "생얼과 흐트러진 헤어, 생활복, 부끄러운 미소; 성인 외형 유지; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.br_click_bond_05.cg.main",
+      "assetKey": "scene.br_click_bond_05.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "click",
+      "refs": [
+        "actor:click",
+        "scene:br_click_bond_05",
+        "source:squad/work/base-remaster/cast/click.md#br_click_bond_05"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "노을 역광, 데이트복, 직접 시선과 자연스러운 미소; 핵심 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+    },
+    {
+      "demandId": "demand.scene.c1-p06.empty-suit.cg.main",
+      "assetKey": "scene.c1-p06.empty-suit.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C1-P06",
+      "refs": [
+        "subject:C1-P06",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "A2",
+      "status": "HOLD",
+      "notes": "곰곰이 빈 탈과 뭉치 반응; 상세 미승인; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    },
+    {
+      "demandId": "demand.background.c2-p01.mirror-entry",
+      "assetKey": "background.c2-p01.mirror-entry",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "background",
+      "subjectId": "C2-P01",
+      "refs": [
+        "subject:C2-P01",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "A3",
+      "status": "HOLD",
+      "notes": "미러 진입 공간, 형상·정확한 동선 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    },
+    {
+      "demandId": "demand.scene.c2-p01.click-discovery.cg.main",
+      "assetKey": "scene.c2-p01.click-discovery.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C2-P01",
+      "refs": [
+        "subject:C2-P01",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "A2",
+      "status": "HOLD",
+      "notes": "현실 놀이공원에서 딸깍 발견; 독립 CG 여부 및 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    },
+    {
+      "demandId": "demand.scene.c2-p02.bingsu-recovery.cg.main",
+      "assetKey": "scene.c2-p02.bingsu-recovery.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C2-P02",
+      "refs": [
+        "subject:C2-P02",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "A2",
+      "status": "HOLD",
+      "notes": "빙수 정체 확인·생환·교대; 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    },
+    {
+      "demandId": "demand.portrait.bingsu.recovery.neutral",
+      "assetKey": "portrait.bingsu.recovery.neutral",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "portrait",
+      "subjectId": "bingsu",
+      "refs": [
+        "subject:bingsu",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "A1",
+      "status": "HOLD",
+      "notes": "장기 요양 NPC 외형; 영웅 합류 아님, 공개 시점 검토; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    },
+    {
+      "demandId": "demand.scene.c2-p03.operations-clue.cg.main",
+      "assetKey": "scene.c2-p03.operations-clue.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C2-P03",
+      "refs": [
+        "subject:C2-P03",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "A2",
+      "status": "HOLD",
+      "notes": "딸깍과 운영 책임 단서; 매체 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    },
+    {
+      "demandId": "demand.scene.c2-p04.memory-recall.cg.main",
+      "assetKey": "scene.c2-p04.memory-recall.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C2-P04",
+      "refs": [
+        "subject:C2-P04",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "A2",
+      "status": "HOLD",
+      "notes": "숲길 표식과 기억 재현, 뽀글이 잔재; 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    },
+    {
+      "demandId": "demand.scene.c2-p06.chief-confession.cg.main",
+      "assetKey": "scene.c2-p06.chief-confession.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C2-P06",
+      "refs": [
+        "subject:C2-P06",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "A2",
+      "status": "HOLD",
+      "notes": "촌장 책임 인정; 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    },
+    {
+      "demandId": "demand.battle.boss.last-parade.normal",
+      "assetKey": "battle.boss.last-parade.normal",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "last-parade",
+      "refs": [
+        "subject:last-parade",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "꽃수레·스피커·곰곰이 탈; 단계별 외피 표현, 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    },
+    {
+      "demandId": "demand.scene.c2-p06.farewell.cg.main",
+      "assetKey": "scene.c2-p06.farewell.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C2-P06",
+      "refs": [
+        "subject:C2-P06",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "A2",
+      "status": "HOLD",
+      "notes": "둘만의 마지막 퍼레이드; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    },
+    {
+      "demandId": "demand.prop.c2-p06.memorial",
+      "assetKey": "prop.c2-p06.memorial",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "sprite",
+      "subjectId": "memorial",
+      "refs": [
+        "subject:memorial",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "A3",
+      "status": "HOLD",
+      "notes": "광장 추모비와 별도 실종 기록, 공개 범위; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    },
+    {
+      "demandId": "demand.scene.c2-p06.fireworks.cg.main",
+      "assetKey": "scene.c2-p06.fireworks.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "C2-P06",
+      "refs": [
+        "subject:C2-P06",
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+      ],
+      "owner": "A2",
+      "status": "HOLD",
+      "notes": "불꽃놀이, 인연별 대체 표현; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+    }
+  ],
+  "assets": [],
+  "bindings": []
+}

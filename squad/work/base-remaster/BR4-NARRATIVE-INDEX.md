@@ -23,5 +23,5 @@ BR-N4A/B 인간 인물 8종 방향 연구는 #237/#239 머지로 완료. [ROADMA
 
 작업 순서 및 완료 조건은 [ROADMAP](BR4-ROADMAP.md), 제품 착수/통합은 [BR-C 병렬 게이트](BR-C-DELIVERY-PLAN.md#01-병렬-개발-및-승인-게이트)를 따른다. 별도 사용자 착수 승인 이후 확정 기능의 구현은 병렬 가능하며 S-DONE/A-DONE은 전체 통합·출시 선행 조건이다.
 
-## 아트 요구사항 인계
-서사 단일 진입점에서 [아트 요구사항 인계 계약](BR4-ART-REQUIREMENTS.md) 및 [생성 색인](BR4-ART-REQUIREMENTS.json)를 조회한다. 집필 PR에서 원본과 함께 갱신; 실제 재고/채택은 기존 작업판/manifest.
+## 아트 요구사항 수동 인계
+시각 자산 요구 등록은 [수동 인계 계약](BR4-ART-REQUIREMENTS.md)을 따른다. [공용 authoring manifest](../../art-concepts/ART-DELIVERY.json)의 demands를 담당자가 직접 갱신한다. #242 납품 규격 및 실제 assets/bindings는 아트 총괄 소유.

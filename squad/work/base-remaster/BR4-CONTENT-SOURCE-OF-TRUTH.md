@@ -61,5 +61,5 @@ node squad/work/base-remaster/build-content-index.mjs --check
 
 마을 배치의 개별 sceneID와 내용은 cast placement/condition, 메인 연결은 SCENARIO만 소유한다. 한 귀환 여러 선택 장면 강제 표시 금지; 기존 인연 순서·점수·보상·실제 소유·저장·정산·스킵·다시보기·파견·경보·현장·공개 가드를 보존한다. 과거 녹음 관련 condition/effectiveCondition/requiredSeen 등의 저장·실행 계약은 이전 제품의 참고 자료다. 해당 장면에 현재 승인 서사 공개 앵커를 명시하고 BR-C에서 신규 조건으로 검증한다. 구 데이터/가드 마이그레이션은 없다. 폐기된 녹음 수집/해독은 신규 서사 또는 필수 시스템이 아니다.
 
-## 아트 요구사항 인계
-[아트 요구사항 인계 계약](BR4-ART-REQUIREMENTS.md) 및 [생성 색인](BR4-ART-REQUIREMENTS.json)는 SCENARIO ART_REQ 및 cast cue에서 생성; 직접 편집 금지. 원고 변경 PR에서 build-art-requirements.mjs 및 --check 실행. 아트 제작 상태/채택은 실제 manifest 소유.
+## 아트 요구사항 수동 인계
+[수동 아트 요구 계약](BR4-ART-REQUIREMENTS.md): 서사 원본의 cue에서 자동 생성하지 않는다. 공용 ART-DELIVERY.json demands에 필요한 슬롯만 직접 등록하고 원고 refs를 연결한다. 기존 콘텐츠 색인 자동 생성은 별개로 유지. 실제 assets/bindings는 아트 총괄 소유.

@@ -34,5 +34,5 @@ NF 133(생애주기32+진행101) M/I/R/T/H 후보는 cast placement.flowCandidat
 ## 종료 검수
 12월드 사용자 승인, 606 ID/55 인연 보존, 공개/실제 해금/원본 및 아트 연결 검수. 제품 적용은 BR-C 별도 승인. P0/P1 해결, P2 이연. 사용자만 머지한다.
 
-## 아트 요구사항 인계
-월드 납품은 [아트 요구사항 인계 계약](BR4-ART-REQUIREMENTS.md) 및 [생성 색인](BR4-ART-REQUIREMENTS.json)에 따라 ART_REQ 추가/수정, cast cue 영향 검토, 색인 재생성 및 --check, PR에 요구 ID/결손/공개/퇴역·변경 기록. S-DONE 전 12월드 누락 검수.
+## 아트 요구사항 수동 인계
+월드 납품 PR에서 [수동 아트 요구 계약](BR4-ART-REQUIREMENTS.md)에 따라 필요한 시각 슬롯을 선별해 공용 ART-DELIVERY.json demands 직접 추가/수정. 변경·퇴역 ID, 공개 및 기존 채택 영향 기록. S-DONE에서 12월드 누락과 미결 확인. 자동 추출 또는 장면마다 신규 CG 강제 금지.
