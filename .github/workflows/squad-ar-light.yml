@@ -6,6 +6,8 @@ on:
       - 'squad/assets/**/*.mjs'
       - 'squad/tests/**/*.js'
       - 'squad/tests/**/*.mjs'
+      - 'squad/tests/ar-t01/baseline.json'
+      - 'squad/RULES.md'
       - 'squad/sw.js'
       - 'squad/index.html'
       - '.github/workflows/squad-ar-light.yml'

@@ -127,6 +127,9 @@ jobs:
       SQUAD_BROWSER_ARTIFACTS: artifacts/browser
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -138,7 +141,20 @@ jobs:
         run: |
           mkdir -p artifacts
           set -o pipefail
-          node --test --test-concurrency=2 squad/tests/*.mjs 2>&1 | tee artifacts/full.tap
+          shopt -s nullglob
+          ar_units=(squad/tests/ar-*/unit.mjs)
+          node --test --test-concurrency=2 squad/tests/*.mjs "${ar_units[@]}" 2>&1 | tee artifacts/full.tap
+      - name: K01 pinned oracle parity (when present)
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          if [[ -f squad/tests/ar-k01/parity.mjs ]]; then
+            git worktree add --detach "$RUNNER_TEMP/ar-k01-legacy" c8e037a9b3da520f09ee154a573154ffab7cd5df
+            node squad/tests/ar-k01/parity.mjs "$RUNNER_TEMP/ar-k01-legacy" | tee artifacts/ar-k01-parity.txt
+          else
+            echo 'K01 not present on this ref (not applicable, not PASS)' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: 전체 시험 결과 보존
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
