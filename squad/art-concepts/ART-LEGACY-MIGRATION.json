@@ -17957,7 +17957,8 @@
         "bytes": 691230,
         "gitBlobSha": "6a77b58e229483c5eaa987e750d5013f504537da",
         "width": 2048,
-        "height": 1215
+        "height": 1215,
+        "sha256": "aa6c74ccfbf936bec6a7c63516114a708e0994b6663509d490db84621c94572b"
       },
       "sourceRefs": [
         {
@@ -17987,9 +17988,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.hud.icons.webp.432bbc49f35a",
@@ -17997,7 +17998,10 @@
         "path": "squad/assets/town/hud-icons.webp",
         "mime": "image/webp",
         "bytes": 29576,
-        "gitBlobSha": "432bbc49f35a79b2f0a9846796386968d1cc493e"
+        "gitBlobSha": "432bbc49f35a79b2f0a9846796386968d1cc493e",
+        "sha256": "0c54638aa2b91db571a3ce4492f0a2fcdc3e0b3ea37adf694228bb6043256d1c",
+        "width": 320,
+        "height": 160
       },
       "sourceRefs": [
         {
@@ -18031,10 +18035,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -18042,7 +18045,10 @@
         "path": "squad/assets/town/portraits.webp",
         "mime": "image/webp",
         "bytes": 110018,
-        "gitBlobSha": "ec88e32e23442c1736ae89070edb719b980de1a9"
+        "gitBlobSha": "ec88e32e23442c1736ae89070edb719b980de1a9",
+        "sha256": "0539a9f0395f52ee22773df3c670e77ed95b88228063969caa74eac86c67b3ec",
+        "width": 576,
+        "height": 576
       },
       "sourceRefs": [
         {
@@ -18071,10 +18077,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.ridge.webp.5b6e0ea4a548",
@@ -18082,7 +18087,10 @@
         "path": "squad/assets/town/ridge.webp",
         "mime": "image/webp",
         "bytes": 221766,
-        "gitBlobSha": "5b6e0ea4a548f2f22bea836f6bbcda694b71e2b1"
+        "gitBlobSha": "5b6e0ea4a548f2f22bea836f6bbcda694b71e2b1",
+        "sha256": "2b04a55221b87c630f029e6fbeac7f87e39426ddbeaa01481908e671b6b5c9e7",
+        "width": 1536,
+        "height": 1024
       },
       "sourceRefs": [
         {
@@ -18106,10 +18114,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.scene.gates.webp.86d0dec6cc6b",
@@ -18117,7 +18124,10 @@
         "path": "squad/assets/town/scene-gates.webp",
         "mime": "image/webp",
         "bytes": 52614,
-        "gitBlobSha": "86d0dec6cc6bed4c982370d9459ff3c00ac74287"
+        "gitBlobSha": "86d0dec6cc6bed4c982370d9459ff3c00ac74287",
+        "sha256": "b0270ed452f927e880cc335be82aa34f1ee43d1caa6165cceb696f5f132bdfdb",
+        "width": 896,
+        "height": 174
       },
       "sourceRefs": [
         {
@@ -18141,10 +18151,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.scene.steel.webp.dd871926d469",
@@ -18152,7 +18161,10 @@
         "path": "squad/assets/town/scene-steel.webp",
         "mime": "image/webp",
         "bytes": 706296,
-        "gitBlobSha": "dd871926d469610f1647a20cb3cf41d607669f79"
+        "gitBlobSha": "dd871926d469610f1647a20cb3cf41d607669f79",
+        "sha256": "285cf7ff88e9eb09956919f4321ba20c3e4e552d5bf0823b447a82f2e0610a11",
+        "width": 1672,
+        "height": 941
       },
       "sourceRefs": [
         {
@@ -18176,10 +18188,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.scene.stone.webp.ebabacef2226",
@@ -18187,7 +18198,10 @@
         "path": "squad/assets/town/scene-stone.webp",
         "mime": "image/webp",
         "bytes": 716830,
-        "gitBlobSha": "ebabacef22263b6e8abc471e9939522e44f5d65c"
+        "gitBlobSha": "ebabacef22263b6e8abc471e9939522e44f5d65c",
+        "sha256": "7f42aa8f17fb01feb6655b22711f7d2716293080f8f0e4c55e354dc2892e6ac7",
+        "width": 1672,
+        "height": 941
       },
       "sourceRefs": [
         {
@@ -18211,10 +18225,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.scene.tent.webp.f64e234816ec",
@@ -18222,7 +18235,10 @@
         "path": "squad/assets/town/scene-tent.webp",
         "mime": "image/webp",
         "bytes": 708224,
-        "gitBlobSha": "f64e234816ec702ed49028ab43985808885a9300"
+        "gitBlobSha": "f64e234816ec702ed49028ab43985808885a9300",
+        "sha256": "e166d1e9709f45dbb6d51125fe3dd8b6cd0a550d0985c4afd8e1fae266a19301",
+        "width": 1672,
+        "height": 941
       },
       "sourceRefs": [
         {
@@ -18246,10 +18262,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.scene.wood.webp.740e39bb8fb0",
@@ -18257,7 +18272,10 @@
         "path": "squad/assets/town/scene-wood.webp",
         "mime": "image/webp",
         "bytes": 690796,
-        "gitBlobSha": "740e39bb8fb0a0f3d1ff6bf7e0500bee97a689b0"
+        "gitBlobSha": "740e39bb8fb0a0f3d1ff6bf7e0500bee97a689b0",
+        "sha256": "141df732c7b4786012b60f554d4a15b699ef9ef6f5a75f0085817890d70c8faa",
+        "width": 1672,
+        "height": 941
       },
       "sourceRefs": [
         {
@@ -18281,10 +18299,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.story.camp.webp.0dc8eeba165f",
@@ -18292,7 +18309,10 @@
         "path": "squad/assets/town/story-camp.webp",
         "mime": "image/webp",
         "bytes": 72776,
-        "gitBlobSha": "0dc8eeba165f50d92f9de81d0da304f0071fbc8e"
+        "gitBlobSha": "0dc8eeba165f50d92f9de81d0da304f0071fbc8e",
+        "sha256": "23a0fe799cea356520d636bcab6c955544d0ddbff01dccecc9ee8db114a010be",
+        "width": 512,
+        "height": 512
       },
       "sourceRefs": [
         {
@@ -18316,10 +18336,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.story.campfire.webp.2ef98893bed2",
@@ -18327,7 +18346,10 @@
         "path": "squad/assets/town/story-campfire.webp",
         "mime": "image/webp",
         "bytes": 59120,
-        "gitBlobSha": "2ef98893bed2e04329b1f7aa4a555a5e23acbcaa"
+        "gitBlobSha": "2ef98893bed2e04329b1f7aa4a555a5e23acbcaa",
+        "sha256": "e00413aabac8ac8f1e1ec04665a3eed71172b0a14273389d8e406935296cad98",
+        "width": 512,
+        "height": 512
       },
       "sourceRefs": [
         {
@@ -18351,10 +18373,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.story.dawn.webp.ab471ad2131f",
@@ -18362,7 +18383,10 @@
         "path": "squad/assets/town/story-dawn.webp",
         "mime": "image/webp",
         "bytes": 90812,
-        "gitBlobSha": "ab471ad2131fb4485b88765ca909c343779a316c"
+        "gitBlobSha": "ab471ad2131fb4485b88765ca909c343779a316c",
+        "sha256": "3c82d4e8e3951c3f8e7a7f32daf42ce39498b954cc8146acae35070b30fc9c1b",
+        "width": 512,
+        "height": 512
       },
       "sourceRefs": [
         {
@@ -18386,10 +18410,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.story.festival.webp.4381d6581dc4",
@@ -18397,7 +18420,10 @@
         "path": "squad/assets/town/story-festival.webp",
         "mime": "image/webp",
         "bytes": 78440,
-        "gitBlobSha": "4381d6581dc4791c789ba8f37c095c067cc236c2"
+        "gitBlobSha": "4381d6581dc4791c789ba8f37c095c067cc236c2",
+        "sha256": "b9ca74fa6737a11a5ca538682d29cf555f6edaf7bdf2bd21bf89bcd262a63e90",
+        "width": 512,
+        "height": 512
       },
       "sourceRefs": [
         {
@@ -18421,10 +18447,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.story.mask.webp.b784c5a41644",
@@ -18432,7 +18457,10 @@
         "path": "squad/assets/town/story-mask.webp",
         "mime": "image/webp",
         "bytes": 56742,
-        "gitBlobSha": "b784c5a416444f48387ba7633e441f343f9e8d52"
+        "gitBlobSha": "b784c5a416444f48387ba7633e441f343f9e8d52",
+        "sha256": "2062450177463d8bdd9c32a577eebaedd244ae8370a8f6c3e289e6d5a8aa5961",
+        "width": 512,
+        "height": 512
       },
       "sourceRefs": [
         {
@@ -18456,10 +18484,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.story.procession.webp.2610bdffd896",
@@ -18467,7 +18494,10 @@
         "path": "squad/assets/town/story-procession.webp",
         "mime": "image/webp",
         "bytes": 48218,
-        "gitBlobSha": "2610bdffd8969b2c639d519a898979eabcb8fd18"
+        "gitBlobSha": "2610bdffd8969b2c639d519a898979eabcb8fd18",
+        "sha256": "ae8e2b9b900013f7927c6ce62746e2c1ec8b2c30257e444d03986ab510a03e28",
+        "width": 512,
+        "height": 512
       },
       "sourceRefs": [
         {
@@ -18491,10 +18521,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.town.cast.webp.480ed85cb17f",
@@ -18502,7 +18531,10 @@
         "path": "squad/assets/town/town-cast.webp",
         "mime": "image/webp",
         "bytes": 40402,
-        "gitBlobSha": "480ed85cb17f8922c1c955bb826b2dc2c7e4353a"
+        "gitBlobSha": "480ed85cb17f8922c1c955bb826b2dc2c7e4353a",
+        "sha256": "ded637e194fce6044fdc1cf135d7f8236ed9be4ce76d7badc5f23e6b6c8527f2",
+        "width": 216,
+        "height": 288
       },
       "sourceRefs": [
         {
@@ -18537,10 +18569,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     }
   ],
   "bondScenes": [
@@ -39858,7 +39889,13 @@
           72,
           96
         ],
-        "status": "HOLD"
+        "status": "HOLD",
+        "cropRect": [
+          0,
+          0,
+          192,
+          192
+        ]
       },
       {
         "actorId": "bori",
@@ -39879,7 +39916,13 @@
           72,
           96
         ],
-        "status": "HOLD"
+        "status": "HOLD",
+        "cropRect": [
+          192,
+          0,
+          192,
+          192
+        ]
       },
       {
         "actorId": "nabi",
@@ -39900,7 +39943,13 @@
           72,
           96
         ],
-        "status": "HOLD"
+        "status": "HOLD",
+        "cropRect": [
+          384,
+          0,
+          192,
+          192
+        ]
       },
       {
         "actorId": "fox",
@@ -39921,7 +39970,13 @@
           72,
           96
         ],
-        "status": "HOLD"
+        "status": "HOLD",
+        "cropRect": [
+          0,
+          192,
+          192,
+          192
+        ]
       },
       {
         "actorId": "penguin",
@@ -39942,7 +39997,13 @@
           72,
           96
         ],
-        "status": "HOLD"
+        "status": "HOLD",
+        "cropRect": [
+          192,
+          192,
+          192,
+          192
+        ]
       },
       {
         "actorId": "cat",
@@ -39963,7 +40024,13 @@
           72,
           96
         ],
-        "status": "HOLD"
+        "status": "HOLD",
+        "cropRect": [
+          384,
+          192,
+          192,
+          192
+        ]
       },
       {
         "actorId": "sprite",
@@ -39984,7 +40051,13 @@
           72,
           96
         ],
-        "status": "HOLD"
+        "status": "HOLD",
+        "cropRect": [
+          0,
+          384,
+          192,
+          192
+        ]
       },
       {
         "actorId": "newt",
@@ -40005,7 +40078,13 @@
           72,
           96
         ],
-        "status": "HOLD"
+        "status": "HOLD",
+        "cropRect": [
+          192,
+          384,
+          192,
+          192
+        ]
       },
       {
         "actorId": "puppy",
@@ -40026,7 +40105,13 @@
           72,
           96
         ],
-        "status": "HOLD"
+        "status": "HOLD",
+        "cropRect": [
+          384,
+          384,
+          192,
+          192
+        ]
       }
     ],
     "sceneArt": [
@@ -40140,8 +40225,8 @@
   ],
   "summary": {
     "files": 446,
-    "recordedSha256": 277,
-    "recordedDimensions": 240,
+    "recordedSha256": 293,
+    "recordedDimensions": 255,
     "characterImages": 93,
     "sourceChangedBondScenes": 55,
     "batchManifests": 71,
@@ -40157,6 +40242,89 @@
     "additionalBatchRectRecords": 61,
     "metadataMismatches": 0,
     "approvedAssets": 0,
-    "approvedBindings": 0
-  }
+    "approvedBindings": 0,
+    "byteVerified": 16
+  },
+  "byteVerification": [
+    {
+      "path": "squad/assets/town/atlas.webp",
+      "w": 2048,
+      "h": 1215
+    },
+    {
+      "path": "squad/assets/town/hud-icons.webp",
+      "w": 320,
+      "h": 160
+    },
+    {
+      "path": "squad/assets/town/portraits.webp",
+      "w": 576,
+      "h": 576
+    },
+    {
+      "path": "squad/assets/town/ridge.webp",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "path": "squad/assets/town/scene-gates.webp",
+      "w": 896,
+      "h": 174
+    },
+    {
+      "path": "squad/assets/town/scene-steel.webp",
+      "w": 1672,
+      "h": 941
+    },
+    {
+      "path": "squad/assets/town/scene-stone.webp",
+      "w": 1672,
+      "h": 941
+    },
+    {
+      "path": "squad/assets/town/scene-tent.webp",
+      "w": 1672,
+      "h": 941
+    },
+    {
+      "path": "squad/assets/town/scene-wood.webp",
+      "w": 1672,
+      "h": 941
+    },
+    {
+      "path": "squad/assets/town/story-camp.webp",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "squad/assets/town/story-campfire.webp",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "squad/assets/town/story-dawn.webp",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "squad/assets/town/story-festival.webp",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "squad/assets/town/story-mask.webp",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "squad/assets/town/story-procession.webp",
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "squad/assets/town/town-cast.webp",
+      "w": 216,
+      "h": 288
+    }
+  ]
 }
