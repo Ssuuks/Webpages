@@ -129,13 +129,15 @@ function condition(v,ctx,env,depth) {
     case 'fact':
     case 'compare': {
       const isFact=v.kind==='fact', name=isFact?'fact':'metric';
-      exact(v,{...fields,[name]:{type:'object',fields:{kind:str,...(env.variables?.[name]?.[v[name]?.kind]?.fields??{})}},...(isFact?{}:{op:str,value:{type:'number'}})},ctx,walk);
-      const registry=env.variables?.[name];
-      const kind=v[name].kind;
-      if(!registry||!own(registry,kind)) fail(at(at(ctx,name),'kind'),'CONDITION_KIND','unregistered variable');
+      const registry=env.variables?.[name],kind=v[name]?.kind;
+      if(typeof kind==='string'&&(!registry||!own(registry,kind))) fail(at(at(ctx,name),'kind'),'CONDITION_KIND','unregistered variable');
+      const spec=registry&&typeof kind==='string'&&own(registry,kind)?registry[kind]:undefined;
+      const valueSchema=spec?.value??{type:'number'};
+      if(!isFact&&!['number','string','boolean','enum'].includes(valueSchema.type)) fail(at(ctx,'value'),'SCHEMA','scalar comparison descriptor required');
+      exact(v,{...fields,[name]:{type:'object',fields:{...spec?.fields,kind:str}},...(isFact?{}:{op:str,value:{...valueSchema,optional:false}})},ctx,walk);
       if(!isFact) {
-        if(!comparisons.has(v.op)) fail(at(ctx,'op'),'CONDITION_OP','invalid comparison');
-        walk(v.value,registry[kind].value??{type:'number'},at(ctx,'value'));
+        if(!['number','string','boolean'].includes(typeof v.value)) fail(at(ctx,'value'),'TYPE','scalar comparison value required');
+        if(!comparisons.has(v.op)||(typeof v.value!=='number'&&v.op!=='eq'&&v.op!=='ne')) fail(at(ctx,'op'),'CONDITION_OP','invalid comparison for value type');
       }
       return;
     }
