@@ -113,7 +113,7 @@ requiredSeen: []
 cycleLStars: "C1-P06 L10 이후 ending1 전, 별·전투 소유·발견 실제 열람 무관"
 location: "안전한 마을 광장/열린 생활 공간; 상점 배치 금지"
 cast: ["narr","puppy","cat"]
-purpose: "첫 진열"
+purpose: "오늘은 자유 관람"
 conflictActionDecision: ["마을을 돌아다니는 짤랑","입장권을 내미는 어긋난 영업 감각","쪽지의 당황과 짤랑의 농담 같은 응대"]
 lines: [{"who":"narr","text":"짤랑이 광장을 돌아다니다 쪽지 앞에서 멈춘다."},{"who":"puppy","text":"어머, 단체 손님이시네요! 표는 몇 장 드릴까요?"},{"who":"cat","text":"...여기는 마을입니다. 입장권은 필요하지 않습니다."},{"who":"puppy","text":"아, 자유 관람이군요! 매출에는 안 좋겠는데."},{"who":"narr","text":"짤랑이 날짜 지난 표를 한 장 꺼내 쪽지에게 내민다."},{"who":"puppy","text":"그래도 한 장 가져가세요. 기념품이에요~"},{"who":"cat","text":"...감사합니다?"},{"who":"puppy","text":"다음에도 꼭 놀러 오세요!"}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
