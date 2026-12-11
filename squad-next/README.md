@@ -36,16 +36,17 @@ Node 22.16 이상, `npm ci --ignore-scripts` 후 아래 스크립트. TypeScript
 | 스크립트 | 층(DIP-10 §1) | 내용 |
 |---|---|---|
 | `npm run verify` | L0+L1 | tsc --noEmit + node:test `tests/*.test.mjs` (CI 필수) |
-| `npm run build` | — | `vite build`(base `./`, `dist/`) + `tools/check-dist.mjs`(fixture·테스트 문자열·SW 등록 0건). CI 필수 |
+| `npm run build` | — | `asset-audit --sync`(lock의 채택 파일을 sha 재확인 후 `public/assets/`로 복사, gitignore) + `vite build`(base `./`, `dist/`) + `tools/check-dist.mjs`(fixture·테스트 문자열·SW 등록 0건, catalog가 가리키는 파일 sha 일치, `SQUAD_NEXT_RELEASE=1`이면 release profile catalog 필수). CI 필수 |
 | `npm run dev` / `preview` | — | 개발 서버 / 빌드 미리보기(4173) |
 | `npm run verify:battle` | L2 | `tests/determinism-*.test.mjs`(V0-06부터). 없으면 exit 1(HOLD) — 빈 PASS 없음 |
-| `npm run verify:content` | L3 | `tools/content/compile.mjs --profile dev --scope V0 --check`(V0-03부터). 없으면 실패 |
+| `npm run content` | — | `tools/content/compile.mjs --profile dev --scope V0`: `content/sources.json`의 원본(서사 MD의 승인 runtime 블록, `content/data/*.json`, 아트 `ART-DELIVERY.json`) → `public/catalog.json` + `content/catalog.lock.json` + `content/build/asset-report.json`(gitignore). 실패 시 아무것도 쓰지 않음 |
+| `npm run verify:content` | L3 | 위 컴파일을 `--check`로 재계산해 커밋된 catalog.json·lock과 비교(Q07 stale). `--profile release --scope Vn`은 provisional·runtime 없는 승인 장면·HOLD/미등록 슬롯 참조·미해소 required demand 0건 요구 |
 | `npm run e2e` | L4 | Playwright(`e2e/*.spec.mjs`, 390×844, 빌드+preview 서버). 세션에 설치된 Chromium 사용(`playwright install` 금지), `--grep` 전달 가능 |
 
-`index.html` → `src/main.ts`(composition root): 현재는 `catalog.json` 적재 → `data-error` 또는 `ready`(“준비 중”) 화면뿐이다. `public/catalog.json`은 V0-03 컴파일러 생성물.
+`index.html` → `src/main.ts`(composition root): 현재는 `catalog.json` 적재(`src/content/load.ts`, release 빌드는 dev catalog 거부) → `data-error` 또는 `ready`(“준비 중”) 화면뿐이다. `public/catalog.json`은 컴파일러 생성물이며 V0 데이터·장면 runtime 블록이 공급되기 전까지 없다(HOLD). 슬롯 해석은 `src/content/assets.ts`.
 
 ## 경계 및 미결
-- 승인 데이터 컴파일러(DIP-01), IndexedDB adapter·application·정산(DIP-02), 전투·장면 런타임, 렌더러, 실제 모바일 검증은 **미구현**. 각 작업 카드의 합격 테스트로 TODO를 실제 실행으로 대체한다.
+- IndexedDB adapter·application·정산(DIP-02), 전투·장면 런타임, 렌더러, 실제 모바일 검증은 **미구현**. 각 작업 카드의 합격 테스트로 TODO를 실제 실행으로 대체한다.
 - parseCatalog는 구조·참조·정책을 검사하며 status 문자열만으로 원본 승인 증거를 보장하지 않는다 — sourceDigest 대조는 컴파일러 몫.
 - A01 산식 출처: squad/assets/core.js L255–315 at 750602fb. legacy hash 호환 의무 없음.
 - 사용자 결정 대기 UD-01~UD-08: [decisions](../squad/work/base-remaster/br-c-design/decisions.md) §2. 원고·수치·아트·기존 제품 수정 없음.
