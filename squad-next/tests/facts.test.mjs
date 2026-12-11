@@ -1,0 +1,156 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildFactReader } from "../src/domain/facts.ts";
+import { emptyGameState, GameStateSchema } from "../src/contracts/state.ts";
+import { parseCatalog } from "../src/contracts/catalog.ts";
+import { evaluate, eligible } from "../src/contracts/condition.ts";
+import { deepFreeze } from "../src/contracts/schema.ts";
+import { makeCatalog, src, T, fact } from "./fixtures/catalog-fixture.mjs";
+
+function fixture() {
+  const c = makeCatalog();
+  c.stages.push({...c.stages[1], id:"s_patrol", mode:"patrol", localIndex:3});
+  c.stageSets.push({id:"set_partial",stageIds:["s_one"],complete:false,source:src});
+  c.locations = [{id:"home",name:"Home",kind:"home",x:0,y:0,source:src}];
+  c.actors.push({id:"npc",name:"NPC",kitId:null,npc:{homeLocationId:"home",serviceIds:[]},portraitId:null,artAlias:null,castPath:"fixtures/npc.md",source:src});
+  c.relationship = {thresholds:[0,5,15],sortieLead:1,sortieSupport:1,plazaTap:1,defenseLead:1,campSmall:1,campBig:2,campEveryDays:3,plazaPerDay:[{when:T,value:1}],source:src};
+  c.growth.upgradeTracks.push({id:"up",stat:"fire",perLevel:1,cost:{steps:[]},caps:[{when:T,value:3}],source:src});
+  c.research = [{id:"rs",name:"Research",maxLevel:3,cost:{steps:[]},effects:[{stat:"fire",perLevel:1}],unlock:T,reveal:T,source:src}];
+  c.guardClasses = [{id:"gc",name:"Guard",unlock:T,maxLevel:2,levelCost:{steps:[]},power:[1,2],injuryDays:1,spriteId:null,source:src}];
+  c.facilities = [{id:"fac",name:"Facility",unlock:T,maxLevel:2,buyCost:[],upgradeCost:{steps:[]},slotKind:"front",hp:1,effects:[{kind:"barrier",hp:1}],spriteId:null,source:src}];
+  c.relics = [{id:"rel",name:"Relic",effects:[{kind:"gun-level",levels:1}],weight:1,unlock:T,reveal:T,iconId:null,source:src}];
+  const ammo = (id,acquire) => ({id,name:id,effect:{kind:"none"},acquire,reveal:T,iconId:null,source:src});
+  c.ammo = [ammo("a_default",{kind:"default"}),ammo("a_cond",{kind:"condition",unlock:fact("milestone","m_one")}),ammo("a_unknown",{kind:"condition",unlock:{kind:"fact",fact:{kind:"stage-set-complete",id:"set_partial",minStars:1}}}),ammo("a_dev",{kind:"development",developmentId:"dev"}),ammo("a_cycle",{kind:"condition",unlock:fact("ammo-unlocked","a_cycle")})];
+  c.developments = [{id:"dev",ammoId:"a_dev",providerActorId:"npc",unlock:T,reveal:T,cost:[],source:src}];
+  c.defenseEncounters = [{id:"de",lineZ:0,spawnZ:20,edge:4,soldierHp:1,timeLimitSec:30,maxTicks:1800,breachLimit:10,startTroops:10,waves:[{atSec:1,spawns:[{enemyId:"e_walk",count:1,x:0}]}],bossId:null,bossAtSec:null,slotIds:[],backgroundId:null,source:src}];
+  const alarm = (id,blocking) => ({id,trigger:{kind:"milestone",milestoneId:"m_one"},encounterId:"de",blocking,expireAfterDays:null,mandatory:false,onExpire:"pass",retryAfterFailure:false,threat:1,successGrants:[],successMilestones:[],failureEffects:[],source:src});
+  c.alarms = [alarm("block",true),alarm("optional",false)];
+  return parseCatalog(c);
+}
+const F = (r,kind,id) => r.readFact({kind,id});
+const M = (r,kind,id) => r.readMetric({kind,id});
+const stage = (bestStars,wins=1) => ({bestStars,wins,losses:0});
+const history = (sceneId, flags) => ({occurrenceId:"occ",sceneId,variantId:"main",finishedDay:1,read:false,skipped:false,omitted:false,choices:{},...flags});
+const alarmRecord = (defId,state) => ({defId,state,createdDay:0,attempts:0,activeRunId:null,penalized:false,closedBy:null,closedDay:null});
+
+test("U09-facts: stage facts, set completeness, campaign-only total and unknown propagation", () => {
+  const c=fixture(), g=emptyGameState(1);
+  g.campaign.stages={s_one:stage(3),s_two:stage(2),s_patrol:stage(3),stale:stage(3)};
+  const r=buildFactReader(deepFreeze(g),c);
+  assert.equal(F(r,"stage-cleared","s_one"),true);
+  assert.equal(F(r,"stage-cleared","stale"),undefined);
+  assert.equal(M(r,"stage-stars","s_two"),2);
+  assert.equal(M(r,"stage-stars","stale"),undefined);
+  assert.equal(r.readMetric({kind:"total-stars",setId:null}),5);
+  assert.equal(r.readMetric({kind:"total-stars",setId:"set_all"}),5);
+  assert.equal(r.readMetric({kind:"total-stars",setId:"set_partial"}),undefined);
+  assert.equal(r.readMetric({kind:"total-stars",setId:"missing"}),undefined);
+  const set=(id,minStars)=>({kind:"fact",fact:{kind:"stage-set-complete",id,minStars}});
+  assert.equal(evaluate(set("set_all",2),r.readFact,r.readMetric),true);
+  assert.equal(evaluate(set("set_all",3),r.readFact,r.readMetric),false);
+  assert.equal(eligible({kind:"not",child:set("set_partial",1)},r.readFact,r.readMetric),false);
+  assert.equal(evaluate({kind:"any",children:[T,set("missing",1)]},r.readFact,r.readMetric),undefined);
+  const empty=buildFactReader(emptyGameState(1),c);
+  assert.equal(F(empty,"stage-cleared","s_one"),false);
+  assert.equal(M(empty,"stage-stars","s_one"),0);
+});
+test("U09-facts: ownership and NPC lifecycle are independent; dispatch prevents presence", () => {
+  const c=fixture(),g=emptyGameState(1);
+  g.roster.hero={level:3,rank:2,shards:0};
+  g.npc.npc={stage:"accompanying"};
+  let r=buildFactReader(g,c);
+  assert.equal(F(r,"actor-owned","hero"),true);
+  assert.equal(F(r,"actor-owned","npc"),false);
+  assert.equal(F(r,"actor-discovered","npc"),true);
+  assert.equal(F(r,"actor-accompanying","npc"),true);
+  assert.equal(F(r,"actor-settled","npc"),false);
+  assert.equal(F(r,"actor-present","npc"),false);
+  assert.equal(F(r,"actor-discovered","hero"),false);
+  g.npc.npc.stage="settled"; r=buildFactReader(g,c);
+  assert.equal(F(r,"actor-accompanying","npc"),false);
+  assert.equal(F(r,"actor-settled","npc"),true);
+  assert.equal(F(r,"actor-present","npc"),true);
+  g.dispatch.push({id:"d",actorId:"npc",destinationId:"dest",startDay:0,returnDay:1});
+  g.counters.day=2;
+  r=buildFactReader(deepFreeze(g),c);
+  assert.equal(F(r,"actor-present","npc"),false);
+  assert.equal(F(r,"actor-present","missing"),undefined);
+  assert.equal(M(r,"actor-level","hero"),3);
+  assert.equal(M(r,"actor-rank","hero"),2);
+  assert.equal(M(r,"actor-level","npc"),0);
+});
+test("U09-facts: milestones, formal scene history and permanent feature latch", () => {
+  const c=fixture(),g=emptyGameState(1);
+  g.campaign.milestones.m_two={day:1};
+  g.content.history.occ=history("sc_join",{omitted:true});
+  let r=buildFactReader(g,c);
+  assert.equal(F(r,"milestone","m_two"),true);
+  assert.equal(F(r,"milestone","m_one"),false);
+  assert.equal(F(r,"scene-read","sc_join"),false);
+  assert.equal(F(r,"scene-finished","sc_join"),false);
+  assert.equal(F(r,"feature","town"),false);
+  g.content.history.occ=history("sc_join",{skipped:true});
+  g.receipts.grants["feature:town"]={day:1,source:"rule",ref:"town"};
+  r=buildFactReader(g,c);
+  assert.equal(F(r,"scene-read","sc_join"),false);
+  assert.equal(F(r,"scene-finished","sc_join"),true);
+  assert.equal(F(r,"feature","town"),true);
+  assert.equal(F(r,"feature","shop"),false);
+  g.content.history.occ=history("sc_join",{read:true});
+  delete g.campaign.milestones.m_two;
+  r=buildFactReader(deepFreeze(g),c);
+  assert.equal(F(r,"scene-read","sc_join"),true);
+  assert.equal(F(r,"feature","town"),true);
+  assert.equal(F(r,"scene-finished","missing"),undefined);
+});
+test("U09-facts: ammo acquisition defaults, live conditions, development, unknown and cycles", () => {
+  const c=fixture(),g=emptyGameState(1);
+  let r=buildFactReader(g,c);
+  for(const [id,want] of [["a_default",true],["a_cond",false],["a_dev",false],["a_unknown",undefined],["a_cycle",undefined],["missing",undefined]])
+    assert.equal(F(r,"ammo-unlocked",id),want,id);
+  g.campaign.milestones.m_one={day:0}; g.developments.dev={day:0};
+  r=buildFactReader(deepFreeze(g),c);
+  assert.equal(F(r,"ammo-unlocked","a_cond"),true);
+  assert.equal(F(r,"ammo-unlocked","a_dev"),true);
+  assert.equal(F(r,"development-done","dev"),true);
+  assert.equal(F(r,"development-done","missing"),undefined);
+});
+test("U09-facts: all level metrics, bond thresholds, collection and counters", () => {
+  const c=fixture(),g=emptyGameState(1);
+  let r=buildFactReader(g,c);
+  for(const [kind,id] of [["bond-level","hero"],["upgrade-level","up"],["research-level","rs"],["guard-class-level","gc"],["facility-level","fac"]]){
+    assert.equal(M(r,kind,id),0); assert.equal(M(r,kind,"missing"),undefined);
+  }
+  g.roster.hero={level:1,rank:1,shards:0};
+  assert.equal(M(buildFactReader(g,c),"bond-level","hero"),1);
+  g.relationship.hero={points:15,revealed:0,campIndex:0,plazaDay:null};
+  g.upgrades.up=3;g.research.rs=2;g.guard.classes.gc={level:2,injuredUntilDay:9};
+  g.guard.facilities.fac={level:1,slotId:null};g.collection.relics.rel={firstDay:1,count:2};
+  g.counters.day=7;g.counters.alarmsResolved=4;g.collection.endlessBest=8;
+  const before=structuredClone(g); r=buildFactReader(deepFreeze(g),c);
+  for(const [kind,id,want] of [["bond-level","hero",3],["upgrade-level","up",3],["research-level","rs",2],["guard-class-level","gc",2],["facility-level","fac",1],["day",undefined,7],["alarms-resolved",undefined,4],["owned-actors",undefined,1],["endless-best-segment",undefined,8]])
+    assert.equal(M(r,kind,id),want,kind);
+  assert.equal(F(r,"facility-owned","fac"),true);
+  assert.equal(F(r,"relic-collected","rel"),true);
+  assert.deepEqual(g,before);assert.deepEqual(GameStateSchema.parse(g),g);
+});
+test("U09-facts: open vs blocking alarm instances, context only during trigger", () => {
+  const c=fixture(),g=emptyGameState(1);
+  g.alarms.a=alarmRecord("optional","open");g.alarms.b=alarmRecord("block","resolved");
+  let r=buildFactReader(g,c);
+  assert.equal(F(r,"alarm-open"),true);
+  assert.equal(F(r,"alarm-blocking"),false);
+  assert.equal(F(r,"context-participant","hero"),undefined);
+  assert.equal(F(r,"context-stage","s_one"),undefined);
+  assert.equal(r.readFact({kind:"context-outcome",value:"win"}),undefined);
+  g.alarms.b=alarmRecord("block","open");
+  const ctx=deepFreeze({runId:"run",stageId:"s_one",alarmId:null,outcome:"win",participants:["hero"]});
+  r=buildFactReader(deepFreeze(g),c,ctx);
+  assert.equal(F(r,"alarm-blocking"),true);
+  assert.equal(F(r,"context-participant","hero"),true);
+  assert.equal(F(r,"context-participant","npc"),false);
+  assert.equal(F(r,"context-stage","s_two"),false);
+  assert.equal(F(r,"context-stage","s_one"),true);
+  assert.equal(r.readFact({kind:"context-outcome",value:"win"}),true);
+  assert.equal(r.readFact({kind:"context-outcome",value:"loss"}),false);
+});
