@@ -770,6 +770,8 @@ export function createOpponents(rules, ports) {
     boss.hitT=time;
   }
 
+  function thawTarget(foe) { foe.slowT=0;foe.freezeT=0; }
+
   function consumePush(foe) { foe.pushT=0; }
 
   function facilityBossDamage(s,boss,damage,id) {
@@ -785,5 +787,5 @@ export function createOpponents(rules, ports) {
     boss.hitT=s.t;
   }
 
-  return Object.freeze({bossAcidDamage,facilityBossDamage,consumePush,pushFoeByWind,clearForSegmentTransition,disruptByHorn,stunBoss,markSawContact,pushTarget,blastPushTarget,frostTarget,acidTarget,acidPoolCooldown,bossProjectileBase,bossProjectileFlash, legacyBossBonus, enterArena, foesUpdate, leapStep, thiefDrain, bombBlast, spitEscape, spitsUpdate, eliteDeath, cartBlast, hitFoe, hitBossBonus, kingPats, patCd, patSay, kingPhase, bossPatUpdate, bossLoss, fxBossK, bossUpdate, elites81});
+  return Object.freeze({thawTarget,bossAcidDamage,facilityBossDamage,consumePush,pushFoeByWind,clearForSegmentTransition,disruptByHorn,stunBoss,markSawContact,pushTarget,blastPushTarget,frostTarget,acidTarget,acidPoolCooldown,bossProjectileBase,bossProjectileFlash, legacyBossBonus, enterArena, foesUpdate, leapStep, thiefDrain, bombBlast, spitEscape, spitsUpdate, eliteDeath, cartBlast, hitFoe, hitBossBonus, kingPats, patCd, patSay, kingPhase, bossPatUpdate, bossLoss, fxBossK, bossUpdate, elites81});
 }

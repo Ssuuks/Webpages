@@ -1,6 +1,6 @@
 import {PHYS,TRAP3,FOE_BASE,FOE2,WEAPON} from './catalog/combat-tuning.js';
 export {PHYS,TRAP3,FOE_BASE,FOE2,WEAPON};
-import {battleLoadout} from './battle/kit-loadout.js';
+import {battleLoadout,isProjectedSupport} from './battle/kit-loadout.js';
 import {createKits} from './battle/kits.js';
 import {createOpponents} from './battle/opponents.js';
 import {applyGateOperation} from './battle/gate.js';
@@ -3003,11 +3003,12 @@ export function newGame(lv, opt = {}) {
   // 탄종(ARSENAL.md 3절): 고른 판에만 s.ammo가 있다(보통탄이면 없다 — 해시 그대로)
   if (opt.ammo && AMMO[opt.ammo]) s.ammo = opt.ammo;
   // 여러 마리(opt.pets — 서로 다른 펫, PET_TEAM_MAX까지): 첫 마리는 s.pet(예전 그대로), 나머지는 s.pets — 한 마리 판에는 s.pets 필드가 없다(해시 그대로)
-  const team = (Array.isArray(opt.pets) ? opt.pets : opt.pet ? [opt.pet] : []).filter((p, i, l) => p && PETS[p.id] && l.findIndex((o) => o && o.id === p.id) === i).slice(0, PET_TEAM_MAX);
+  const team = (Array.isArray(opt.pets) ? opt.pets : opt.pet ? [opt.pet] : []).filter((p, i, l) => p && (Object.hasOwn(PETS,p.id)||isProjectedSupport({id:p.id,projectedChance:p.chance,projectedSupport:p.support})) && l.findIndex((o) => o && o.id === p.id) === i).slice(0, PET_TEAM_MAX);
   const mkPet = (p) => {
     const o = { id: p.id, lv: Math.max(1, Math.min(PET_MAX_LV, p.lv | 0 || 1)), rs: hash(lv.seed, 'pet', p.id) >>> 0, procs: 0, acc: 0 };
     if (opt.petAvg) o.avg = true;
     if (p.chance !== undefined) o.projectedChance=p.chance;
+    if (p.support) o.projectedSupport=structuredClone(p.support);
     return o;
   };
   if (team.length) { s.pet = mkPet(team[0]); if (team.length > 1) s.pets = team.slice(1).map(mkPet); }
@@ -3447,12 +3448,12 @@ export function restore(o) {
   if (o.boss) { num0(o.boss, ['bonus', 'stun']); if (o.boss.clash && !(o.boss.clashHp > 0)) o.boss.clashHp = o.boss.hp; }   // 넉백 셈(옛 스냅숏엔 없다)
   if (typeof o.refFire !== 'number') o.refFire = 0;
   if (o.pet) {
-    if (typeof o.pet !== 'object' || !PETS[o.pet.id]) o.pet = undefined;
+    if (typeof o.pet !== 'object' || !(Object.hasOwn(PETS,o.pet.id)||isProjectedSupport(o.pet))) o.pet = undefined;
     else { num0(o.pet, ['rs', 'procs', 'acc']); if (!(o.pet.cdT > 0)) delete o.pet.cdT; o.pet.lv = Math.max(1, Math.min(PET_MAX_LV, o.pet.lv | 0 || 1)); }
   }
   if (o.pet == null) delete o.pet;
   if (o.pets !== undefined) {
-    const more = o.pet && Array.isArray(o.pets) ? o.pets.filter((p, i, l) => p && typeof p === 'object' && PETS[p.id] && p.id !== o.pet.id && l.findIndex((x) => x && x.id === p.id) === i).slice(0, PET_TEAM_MAX - 1) : [];
+    const more = o.pet && Array.isArray(o.pets) ? o.pets.filter((p, i, l) => p && typeof p === 'object' && (Object.hasOwn(PETS,p.id)||isProjectedSupport(p)) && p.id !== o.pet.id && l.findIndex((x) => x && x.id === p.id) === i).slice(0, PET_TEAM_MAX - 1) : [];
     for (const p of more) { num0(p, ['rs', 'procs', 'acc']); if (!(p.cdT > 0)) delete p.cdT; p.lv = Math.max(1, Math.min(PET_MAX_LV, p.lv | 0 || 1)); }
     if (more.length) o.pets = more; else delete o.pets;
   }
@@ -5241,8 +5242,17 @@ const projectiles = createProjectiles({catalog:combatCatalog, BOSS_HIT, BUILD, B
  bossProjectileBase:(...a)=>opponents.bossProjectileBase(...a), bossProjectileFlash:(...a)=>opponents.bossProjectileFlash(...a),
  blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, openCureWindow, creditCure, tickBolt, spawnFlame:(...a)=>kits.spawnFlame(...a), dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen });
 
+// G02 temporary owner command; B03 only requests the same synchronous upgrade.
+function upgradeBuildGun(s) {
+  const B=s.endless.bld;
+  if(!B.gl)B.gl={};
+  const g=B.gt,lv=lvNext(B.gl[g]||1);
+  B.gl[g]=lv;
+  return {g,lv};
+}
+
 // B03 composition: legacy mode facts/commands are bridged here until their owners are extracted.
-const hazards = createHazards({FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}, { countBattleStat, consumePush:f=>opponents.consumePush(f), markSawContact:(...a)=>opponents.markSawContact(...a), acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock });
+const hazards = createHazards({FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}, { raiseWeaponTier:(...a)=>projectiles.raiseWeaponTier(...a),upgradeBuildGun,countBattleStat, consumePush:f=>opponents.consumePush(f), markSawContact:(...a)=>opponents.markSawContact(...a), acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock });
 
 // Temporary G02 transition bridge: ledger and build changes stay outside B04.
 function finishEndlessBoss(s,b,first) {
@@ -5297,4 +5307,4 @@ const opponents = createOpponents({AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR,
 
 // B05 composition: legacy mode facts/commands are bridged here until their owners are extracted.
 const kits = createKits({BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehaviorOf, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}, { countBattleStat, disruptByHorn:(...a)=>opponents.disruptByHorn(...a), stunBoss:(...a)=>opponents.stunBoss(...a),
- pullGate:s=>hazards.pullGate(s), spawnProp:(s,p)=>hazards.spawnProp(s,p), acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, rollingDrums:s=>hazards.rollingDrums(s), radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate });
+ pullGate:s=>hazards.pullGate(s), spawnProp:(s,p)=>hazards.spawnProp(s,p),igniteDrum:(...a)=>hazards.igniteDrum(...a),thawTarget:(...a)=>opponents.thawTarget(...a), acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, rollingDrums:s=>hazards.rollingDrums(s), radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate });

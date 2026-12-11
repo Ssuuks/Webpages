@@ -556,6 +556,11 @@ export function createProjectiles(rules, ports) {
     }
   }
 
+  // B02 owns weapon tier, including upgrades requested by gates/crates.
+  function raiseWeaponTier(s, maximum) {
+    return s.squad.tier=Math.min(maximum,s.squad.tier+1);
+  }
+
   function rushShots(s, until) {
     s.squad.rushT=until;
   }
@@ -565,5 +570,5 @@ export function createProjectiles(rules, ports) {
     q.fireAcc=Math.min(q.fireAcc+amount,2*amount);
   }
 
-  return Object.freeze({rushShots,rescheduleVolley,gunOf, dps, volleySize, gunAims, fire, bulletsUpdate, ricochet, shockChain, acidAdd, acidPer, acidPool, cureKill, fxNewUpdate, ammoHit, fxHit, wallThru, fxHit2, fxSplash, blastFoe, fxBoom, fxDeath});
+  return Object.freeze({raiseWeaponTier,rushShots,rescheduleVolley,gunOf, dps, volleySize, gunAims, fire, bulletsUpdate, ricochet, shockChain, acidAdd, acidPer, acidPool, cureKill, fxNewUpdate, ammoHit, fxHit, wallThru, fxHit2, fxSplash, blastFoe, fxBoom, fxDeath});
 }

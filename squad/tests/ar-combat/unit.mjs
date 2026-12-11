@@ -155,3 +155,34 @@ test('BattleStep mode slot registrations receive narrow facts, never a battle ob
  step(core.newGame(core.prepareLevel(1),{start:50}),{dir:1});
  assert.deepEqual(seen,['move.lateralScale','advance.front','facility.step']);
 });
+
+test('B05: an admitted new support ID executes its projected behavior in BattleStep and survives restore', () => {
+ const projection={mode:'campaign',hero:null,supports:[{id:'mate:fixture-crit-support',level:1,chance:1,effect:'crit',effectParams:{}}],resonance:{},start:48,fire:2,ammo:null,gun:null};
+ const state=core.newGame(core.prepareLevel(1),{projectedLoadout:projection});
+ assert.equal(state.pet.id,'fixture-crit-support');
+ assert.deepEqual(state.pet.projectedSupport,{effect:'crit',params:{}});
+ state.squad.fireAcc=.1;
+ core.step(state,{dir:0});
+ assert.ok(state.bullets.some(b=>b.c===1));
+ assert.ok(state.ev.some(e=>e.t==='pet'&&e.fx==='crit'));
+ const resumed=core.restore(core.snapshot(state));
+ assert.deepEqual(resumed.pet,state.pet);
+ core.step(state,{dir:0});core.step(resumed,{dir:0});
+ assert.deepEqual(core.snapshot(resumed),core.snapshot(state));
+ assert.throws(()=>core.newGame(core.prepareLevel(1),{projectedLoadout:{...projection,supports:[{...projection.supports[0],effect:'unknown'}]}}),/support behavior/);
+});
+test('B03 crate rewards request B02/G02 owner commands, without writing foreign state',async()=>{
+ const {createHazards}=await import('../../assets/battle/hazards.js');
+ const commands=[],events=[];
+ const state={squad:Object.freeze({tier:0}),endless:Object.freeze({bld:Object.freeze({gt:'shotgun',gl:Object.freeze({shotgun:1})})})};
+ const h=createHazards({},{
+   tierMax:()=>3,
+   raiseWeaponTier:(s,max)=>{commands.push(['tier',max]);return 1;},
+   upgradeBuildGun:()=>{commands.push(['gunlv']);return {g:'shotgun',lv:2};},
+   emit:(s,e)=>events.push(e)
+ });
+ h.crateGive(state,{z:2},{type:'gun'},0);h.crateGive(state,{z:2},{type:'gunlv'},0);
+ assert.deepEqual(commands,[['tier',3],['gunlv']]);
+ assert.equal(events[1].lv,2);
+ assert.equal(state.squad.tier,0);assert.equal(state.endless.bld.gl.shotgun,1);
+});

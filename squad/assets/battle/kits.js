@@ -8,13 +8,15 @@ import {clamp, overlap} from '../kernel/math.js';
 // B05 rule execution. Bound once at the composition root; no reverse import into core.
 export function createKits(rules, ports) {
   const {BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehaviorOf, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}=rules;
-  const {countBattleStat, disruptByHorn,stunBoss,pullGate,spawnProp,acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, rollingDrums, radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate}=ports;
+  const {countBattleStat, disruptByHorn,stunBoss,pullGate,spawnProp,igniteDrum,thawTarget,acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, rollingDrums, radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate}=ports;
 
+  const supportEffect=p=>p.projectedSupport?.effect ?? PETS[p.id]?.fx;
+  const supportParams=p=>p.projectedSupport?.params ?? PETS[p.id];
   function petBy(s, fx) {
     const p = s.pet;
     if (!p) return null;
-    if (PETS[p.id].fx === fx) return p;
-    if (s.pets) for (const o of s.pets) if (PETS[o.id].fx === fx) return o;
+    if (supportEffect(p) === fx) return p;
+    if (s.pets) for (const o of s.pets) if (supportEffect(o) === fx) return o;
     return null;
   }
 
@@ -109,7 +111,7 @@ export function createKits(rules, ports) {
     const duration=h.projected?.duration ?? H.skill.dur;
     h.T = kitBehaviorOf(h) === 'charge-horn' && fxOf(s) && comboOn(s, 'rapidMungchi') ? duration + (comboV('rapidMungchi', !!bldOf(s)) - duration) * comboK(s, 'rapidMungchi') : duration;   // 긴 나팔(속사 + 뭉치)
     const B = s.endless && s.endless.bld;
-    { const pc = !s.endless && petBy(s, 'cheer'); if (pc) h.T *= 1 + PET_CHEER_DUR * petP(pc.id, pc.lv); }   // 92절(캠페인): 불도롱뇽 '기운 내' — 스킬이 발동 확률의 DUR배만큼 오래(처치가 드물어 게이지 몫만으로는 약했다)
+    { const pc = !s.endless && petBy(s, 'cheer'); if (pc) h.T *= 1 + PET_CHEER_DUR * (pc.projectedChance ?? petP(pc.id, pc.lv)); }   // 92절(캠페인): 불도롱뇽 '기운 내' — 스킬이 발동 확률의 DUR배만큼 오래(처치가 드물어 게이지 몫만으로는 약했다)
     h.act = h.T;
     h.shot = 0;
     countBattleStat(s,'heroUses');
@@ -264,7 +266,7 @@ export function createKits(rules, ports) {
   function rallyMore(s, g) {
     const p = petBy(s, 'rally');
     if (!p || g <= 0) return 0;
-    const P = PETS[p.id], pr = petPr(s, p);
+    const P = supportParams(p), pr = petPr(s, p);
     if (p.avg) return Math.round(g * (P.mul - 1) * pr);
     if (rand(p) >= pr) return 0;
     p.procs++;
@@ -276,7 +278,7 @@ export function createKits(rules, ports) {
   function petSnipe(s, D) {
     const p = petBy(s, 'snipe');
     if (!p) return;
-    const P = PETS[p.id];
+    const P = supportParams(p);
     p.acc += DT;
     if (p.acc < P.every) return;
     p.acc -= P.every;
@@ -502,10 +504,10 @@ export function createKits(rules, ports) {
       if (zn.road) roadFire(s, zn);   // 78절 길의 불: 누구든 탄다
       for (const f of s.foes) if (f.alive && inFire(zn, f.x, f.z)) {
         const cryo = s.endless && s.endless.bld && relicOn(s, 'cryo');   // 77절 냉각 코일: 반대 규칙 A를 끄고, 느려진 좀비는 불에서 ×v
-        if (!cryo && physOf(s) && PHYS.melt && (f.slowT > s.t || f.freezeT > s.t)) { f.slowT = 0; f.freezeT = 0; meshAdd(s, 'thaw', f.x, f.z); }
+        if (!cryo && physOf(s) && PHYS.melt && (f.slowT > s.t || f.freezeT > s.t)) { thawTarget(f); meshAdd(s, 'thaw', f.x, f.z); }
         hitFoe(s, f, (ice > 1 && f.slowT > s.t ? d * ice : d) * (cryo && f.slowT > s.t ? RELICS.cryo.v : 1), 'flame', zn.src);
       }
-      if (physOf(s) && PHYS.fire) for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed && p.fuse == null && Math.abs((p.x0 + p.x1) / 2 - zn.x) < zn.w / 2 + (p.x1 - p.x0) / 2 && Math.abs(p.z - zn.z) < zn.len / 2) { p.fuse = s.t + PHYS.fuse; meshAdd(s, 'fuse', (p.x0 + p.x1) / 2, p.z); }
+      if (physOf(s) && PHYS.fire) for (const p of s.props) if (p.kind === 'drum' && p.alive && !p.passed && p.fuse == null && Math.abs((p.x0 + p.x1) / 2 - zn.x) < zn.w / 2 + (p.x1 - p.x0) / 2 && Math.abs(p.z - zn.z) < zn.len / 2) { igniteDrum(p,s.t+PHYS.fuse); meshAdd(s, 'fuse', (p.x0 + p.x1) / 2, p.z); }
       if (b && b.hp > 0 && bossInFire(zn, b)) hitBossBonus(s, d, 'flame', zn.src);
       zn.t -= DT;
     }

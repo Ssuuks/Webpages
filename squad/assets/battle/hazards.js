@@ -7,7 +7,7 @@ import {DT} from '../kernel/contracts.js';
 // B03 rule execution. Bound once at the composition root; no reverse import into core.
 export function createHazards(rules, ports) {
   const {FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}=rules;
-  const {countBattleStat, consumePush, markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock}=ports;
+  const {countBattleStat, consumePush, markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock,raiseWeaponTier,upgradeBuildGun}=ports;
 
   function zonesUpdate(s) {
     const q = s.squad;
@@ -253,14 +253,14 @@ export function createHazards(rules, ports) {
   }
 
   function crateGive(s, p, r, x) {
-    const q = s.squad, B = s.endless.bld;
+    const q = s.squad;
     if (r.type === 'unit') { emit(s, { t: 'cageOpen', k: r.k, x, z: p.z }); addSpecial(s, r.k, 'cage', x, p.z, r.mul); return; }
-    if (r.type === 'gun') { q.tier = Math.min(tierMax(s), q.tier + 1); emit(s, { t: 'crate', type: 'gun', tier: q.tier, x, z: p.z }); return; }
+    if (r.type === 'gun') { const tier=raiseWeaponTier(s,tierMax(s)); emit(s, { t: 'crate', type: 'gun', tier, x, z: p.z }); return; }
     if (r.type === 'fx') {
       if (fxCan(s, r.a)) { fxAdd(s, r.a, 'crate', x, p.z); emit(s, { t: 'crate', type: 'fx', a: r.a, lv: fxLv(s, r.a), x, z: p.z }); return; }
       return crateGive(s, p, crateNow(s, { ...p, reward: { type: 'gun' } }), x);
     }
-    if (r.type === 'gunlv') { if (!B.gl) B.gl = {}; const lv = lvNext(B.gl[B.gt] || 1); B.gl[B.gt] = lv; emit(s, { t: 'crate', type: 'gunlv', g: B.gt, lv, x, z: p.z }); return; }
+    if (r.type === 'gunlv') { const {g,lv}=upgradeBuildGun(s); emit(s, { t: 'crate', type: 'gunlv', g, lv, x, z: p.z }); return; }
     if (r.type === 'lucky') {
       const coin = relicOn(s, 'lucky');
       if (s.stats.luck) s.stats.luck[clamp(r.size | 0, 0, 3)]++;
@@ -273,9 +273,9 @@ export function createHazards(rules, ports) {
       else if (sz === 2) gain(s, Math.max(1, Math.round(q.n * 0.3)), x, p.z, 'crate');
       else {
         const up = crateNow(s, { ...p, reward: { type: 'gun' } });   // ★(상한이면 탄 효과 → 총 Lv → 코인) — 알림은 아래 행운 한 줄로
-        if (up.type === 'gun') q.tier = Math.min(tierMax(s), q.tier + 1);
+        if (up.type === 'gun') raiseWeaponTier(s,tierMax(s));
         else if (up.type === 'fx') fxAdd(s, up.a, 'crate', x, p.z);
-        else if (up.type === 'gunlv') { if (!B.gl) B.gl = {}; B.gl[B.gt] = lvNext(B.gl[B.gt] || 1); }
+        else if (up.type === 'gunlv') { upgradeBuildGun(s); }
         else countBattleStat(s,'coins',up.v);
         gain(s, Math.max(1, Math.round(q.n * (p.lg ? LANES.big : 0.4))), x, p.z, 'crate');
       }
@@ -315,12 +315,12 @@ export function createHazards(rules, ports) {
       if (sz === 0) { lose(s, Math.max(1, Math.round(q.n * LANES.trap)), 'crate', x, p.z, 'trap'); emit(s, { t: 'crate', type: 'lucky', size: 0, tier: q.tier, x, z: p.z }); return; }
       if (sz === 1) { countBattleStat(s,'coins',10+3*((s.endless&&s.endless.seg)||1)); gain(s, Math.max(1, Math.round(q.n * 0.1)), x, p.z, 'crate'); }
       else if (sz === 2) gain(s, Math.max(1, Math.round(q.n * 0.3)), x, p.z, 'crate');
-      else { if (q.tier < tierMax(s)) q.tier++; else gain(s, Math.max(1, Math.round(q.n * 0.3)), x, p.z, 'crate'); gain(s, Math.max(1, Math.round(q.n * (p.lg ? LANES.big : 0.4))), x, p.z, 'crate'); }
+      else { if (q.tier < tierMax(s)) raiseWeaponTier(s,Infinity); else gain(s, Math.max(1, Math.round(q.n * 0.3)), x, p.z, 'crate'); gain(s, Math.max(1, Math.round(q.n * (p.lg ? LANES.big : 0.4))), x, p.z, 'crate'); }
       emit(s, { t: 'crate', type: 'lucky', size: sz, tier: q.tier, big: p.lg ? LANES.big : 0.4, x, z: p.z });
       return;
     }
     if (r.type === 'gun' || r.type === 'gunx') {   // 48절: 다른 총 상자(gunx)는 없앴다 — 남은 것은 보통 무기 상자
-      if (q.tier < tierMax(s)) { q.tier++; emit(s, { t: 'crate', type: 'gun', tier: q.tier, x, z: p.z }); }
+      if (q.tier < tierMax(s)) { raiseWeaponTier(s,Infinity); emit(s, { t: 'crate', type: 'gun', tier: q.tier, x, z: p.z }); }
       else { gain(s, crateMen(q.n, r), x, p.z, 'crate'); emit(s, { t: 'crate', type: 'men', x, z: p.z }); }
     } else if (r.type === 'men') {
       gain(s, r.v, x, p.z, 'crate');
@@ -431,5 +431,7 @@ export function createHazards(rules, ports) {
     (s.pools||(s.pools=[])).push(pool);
   }
 
-  return Object.freeze({spawnPool,fogTick,acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums, rollingDrums});
+  // B03 owns fuse timing; the caller chooses the original collision position.
+  function igniteDrum(prop,until) { prop.fuse=until; }
+  return Object.freeze({igniteDrum,spawnPool,fogTick,acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums, rollingDrums});
 }

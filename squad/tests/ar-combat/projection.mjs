@@ -15,8 +15,8 @@ const {projectLoadout}=await load('assets/domain/loadout.js');
 const legacyComparable=state=>{
  const clean=C.snapshot(state);
  if(clean.hero)delete clean.hero.projected;
- if(clean.pet)delete clean.pet.projectedChance;
- for(const pet of clean.pets||[])delete pet.projectedChance;
+ if(clean.pet){delete clean.pet.projectedChance;delete clean.pet.projectedSupport;}
+ for(const pet of clean.pets||[]){delete pet.projectedChance;delete pet.projectedSupport;}
  return clean;
 };
 let cases=0,ticks=0;
@@ -35,6 +35,13 @@ for(const mode of ['campaign','endless'])for(const def of catalog.list('mate')){
  const candidate=make({projectedLoadout});
  const control=make({start:36,fire:5,hero:{id,lv:5,star:5},pets:[{id:support,lv:10}],...(mode==='endless'?{sdef:12,res:{[id]:2,[support]:1}}:{})});
  candidate.hero.charge=control.hero.charge=1;
+ const liveSupports=candidate.pet?[candidate.pet,...(candidate.pets||[])]:[];
+ assert.equal(liveSupports.length,projectedLoadout.supports.length);
+ for(const [i,p] of liveSupports.entries()){
+  const d=projectedLoadout.supports[i];
+  assert.deepEqual(p.projectedSupport,{effect:d.effect,params:d.effectParams});
+  assert.equal(p.projectedChance,d.chance);
+ }
  assert.deepEqual(legacyComparable(candidate),legacyComparable(control),mode+' '+id+' initial');
  for(let i=0;i<420;i++){
   const input={skill:i===0,tx:i%100>30?2:-2};

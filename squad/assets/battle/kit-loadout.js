@@ -9,6 +9,20 @@ const number=(value,label,min=0)=>{
   return value;
 };
 
+// Closed behavior families; IDs identify actors, not their support behavior.
+const SUPPORT_EFFECTS=Object.freeze(['crit','far','wide','block','cheer','coin','rally','kit','snipe']);
+export function supportProfile(effect,params={}) {
+  if(!SUPPORT_EFFECTS.includes(effect)||!params||typeof params!=='object'||Array.isArray(params)) throw new TypeError('invalid support behavior');
+  const keys=effect==='rally'?['mul']:effect==='snipe'?['every','dmg']:[];
+  if(Object.keys(params).length!==keys.length||keys.some(k=>!Object.hasOwn(params,k)||!Number.isFinite(params[k])||params[k]<=0)) throw new TypeError('invalid support parameters');
+  if(effect==='rally'&&params.mul<1)throw new TypeError('invalid rally multiplier');
+  return {effect,params:{...params}};
+}
+export function isProjectedSupport(p) {
+  if(!p||typeof p.id!=='string'||!p.id||!p.projectedSupport||!Number.isFinite(p.projectedChance)||p.projectedChance<0||p.projectedChance>1)return false;
+  try {supportProfile(p.projectedSupport.effect,p.projectedSupport.params);return true;} catch {return false;}
+}
+
 export function battleLoadout(projection,mode,options={}){
   if(projection?.mode!==mode||!['campaign','endless'].includes(mode))throw new TypeError('unsupported battle loadout mode');
   const h=projection.hero;
@@ -26,7 +40,7 @@ export function battleLoadout(projection,mode,options={}){
   const pets=projection.supports.map(p=>{
     const chance=number(p.chance,'support chance');
     if(chance>1)throw new TypeError('invalid support chance');
-    return {id:id(p.id,'mate'),lv:number(p.level,'support level',1),chance};
+    return {id:id(p.id,'mate'),lv:number(p.level,'support level',1),chance,...(p.effect===undefined?{}:{support:supportProfile(p.effect,p.effectParams)})};
   });
   return {...options,hero,pets,start:number(projection.start,'start',1),fire:number(projection.fire,'fire'),
     ammo:projection.ammo?id(projection.ammo,'roster-ammo'):'',gun:projection.gun?id(projection.gun,'roster-gun'):undefined,
