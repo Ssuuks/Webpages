@@ -26,7 +26,7 @@ export function createBattleStep(ports,slots=createModifierSlots()){
   trace('03.advance');p.advance(motionView(s),{front:()=>slots.run('advance.front',false,{state:s},slotTrace),enterArena:()=>p.enterArena(s),emit:e=>p.emit(s,e)});
   trace('04.terrain');
   trace('04.rows');p.rows(s,(operation,increase)=>slots.run('gate.gainBonus',0,{state:s,operation,increase},slotTrace));if(s.zones){trace('04.zones');p.zones(s);}trace('04.marks');p.marks(s);trace('04.props');p.props(s,R);trace('04.saws');p.saws(s,R);trace('04.fog');p.fog(s);
-  trace('05.threats');trace('05.foes');p.foes(s,R,slotTrace);if(p.fxEnabled(s)){trace('05.fx');p.fx(s);}trace('05.spits');p.spits(s,R);if(s.pools){trace('05.pools');p.pools(s,R);}if(p.wiped(s))return s;
+  trace('05.threats');trace('05.foes');p.foes(s,R,slotTrace,slots);if(p.fxEnabled(s)){trace('05.fx');p.fx(s);}trace('05.spits');p.spits(s,R);if(s.pools){trace('05.pools');p.pools(s,R);}if(p.wiped(s))return s;
   trace('06.facilityHero');slots.run('facility.step',undefined,{state:s,squad:q},slotTrace);if(s.hero){trace('06.hero');p.hero(s,input);}
   trace('07.attack');if(s.boss){trace('07.bonus');p.bonus(s);}trace('07.fire');p.fire(s,R);trace('07.bullets');p.bullets(s);trace('07.specials');p.specials(s,R);if(s.boss){trace('07.boss');p.boss(s,R);}p.wiped(s);
   return s;

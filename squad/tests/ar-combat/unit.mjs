@@ -40,3 +40,18 @@ test('B03: signed addition, unit gain, caps, ceil and left-owned boundary', () =
  assert.equal(core.pickCell(row,0),0);
  assert.equal(core.pickCell(row,Number.EPSILON),1);
 });
+
+test('B04: BattleStep threats use the composed contact resolver and existing bite path',async()=>{
+ const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ let contacts=0;
+ const slots=createModifierSlots([{slot:'enemy.contactCounter',ordinal:0,owner:'test',apply:()=>{contacts++;return true;}}]);
+ const a=core.newGame(core.prepareLevel(1),{start:50});
+ a.foes=[{id:999,kind:'grunt',x:0,z:a.squad.z+0.01,hp:20,max:20,r:0.6,spd:0,awake:true,alive:true}];
+ const b=core.restore(core.snapshot(a));
+ core.createLegacyBattleShell({}, {slots})(a,{dir:0});
+ core.step(b,{dir:0});
+ assert.equal(contacts,1);
+ assert.equal(a.foes[0].alive,true);
+ assert.equal(b.foes[0].alive,false);
+ assert.ok(b.ev.find(e=>e.t==='bite'));
+});
