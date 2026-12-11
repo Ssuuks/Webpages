@@ -798,15 +798,18 @@ export const GUNK = {
   shotgun: { dmg: 2, grow: 0.08, spread: 1.4, range: 24, near: 8, fall: 0.6, wall: 2.5, crate: 1.5 },   // 58절: 산탄/로켓류 — 벽·장갑문 ×2 → 2.5(Lv3 ×1.25), 상자·철창 ×1 → crate   // 48절 초반형: 바탕 1.5 → 2, 각성 몫 0.2 → grow(0.08)·(a−1) — 봇 16판 1~6구간 보스전 7.6 → 6.4초(소총 6.5), 31구간~ 11.4초(소총 9.9)   // 21.12: 1.4·22m·40%·×1.6이면 20.9구간(소총 29.4) — 1.6·24m·60%·×2로 28.4, 총 Lv 카드가 들어간 뒤 32.3(소총 27.5)이라 1.5·Lv4 감쇠 +2m로 28.3
   marksman: { hz: 3, range: 40, aim: 1.5, dmg: 0.5, lv: 0.08, awk: 0.6, head: 3, thru: 5, boss: 1.6, obst: 0.4, slope: 0.15 },   // 63절: slope — 총알은 쏠 때 표적이 있던 자리로 곧게(앞으로 1m에 옆 slope m까지, 따라가지 않는다 — 예전 43절 0.6으로 휘며 따라감), 그 기울기로 닿는 적만 노린다   // 58절: 저격류 — 장애물(벽·장갑문·상자·철창)에는 같은 화력의 소총 총알 × obst(총 Lv로 오른 피해 배수는 안 든다 — 좀비·보스 피해는 그대로)   // 48절 후반형: 피해 0.6 → 0.5 × (1 + lv·(Lv−1), Lv5까지) × (1 + awk·(각성 − 1)), 헤드샷 Lv head(3), 넘침 관통 Lv thru(5 — 진화)   // 21.12: 조준 ±2.5m·피해 ×1이면 37.5구간(너무 셌다) — ±1.5m·×0.6·보스 ×1.6으로 29.6
 };
-export function gunVal(id, lv) {
+const gunCurves = Object.freeze({rifle:'uniform',shotgun:'pellets',marksman:'aimed'});
+export function gunVal(id, lv) { return gunCurve(gunCurves[id] || 'uniform', lv); }
+
+export function gunCurve(curve, lv) {
   const L = Math.max(1, Math.floor(lv) || 1), l = Math.min(BUILD.evo, L), a = awk(L);
   const evo = l >= BUILD.evo, evo2 = L >= 10;
   const r3 = (x) => Math.round(x * 1000) / 1000;
-  if (id === 'shotgun') {
+  if (curve === 'pellets') {
     const K = GUNK.shotgun, wRaw = (l >= 3 ? K.wall * 1.25 : K.wall) * (1 + 0.5 * (a - 1));
     return { hz: 4, pel: l >= 2 ? 3.75 : 3, pelMax: 36, spread: K.spread, range: K.range, near: l >= 4 ? K.near + 2 : K.near, fall: K.fall, dmg: r3(K.dmg + K.grow * (a - 1)), wall: r3(wRaw), crate: K.crate, boss: 1, slug: evo ? 0.6 : 0, shard: evo2 ? r3(0.3 * a) : 0, evo, evo2, a };
   }
-  if (id === 'marksman') {
+  if (curve === 'aimed') {
     const K = GUNK.marksman;
     const hRaw = l >= K.head ? 0.2 + 0.1 * (a - 1) : 0, over = Math.max(0, hRaw - 0.5);   // 헤드샷(Lv3 — 48절) 문턱 50% 상한 → 넘친 몫은 피해로(21.10)
     const dmg = K.dmg * (1 + K.lv * (l - 1)) * (1 + K.awk * (a - 1)) * (1 + 0.5 * over);   // 48절 후반형: 처음엔 약하고 Lv마다 크게

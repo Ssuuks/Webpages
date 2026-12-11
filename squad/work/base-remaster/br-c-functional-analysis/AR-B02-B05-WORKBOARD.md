@@ -5,8 +5,8 @@ Base `34b9e06e357cff1d7ac72ed2686a03e3307a0848` (contains B01 #287 and P01 #288)
 | Phase | Acceptance condition | State |
 |---|---|---|
 | 0 | Pin base/oracle; inventory owner fields, call-sites, order, and B01 review gates | baseline inputs pinned; manifests below |
-| 1 B02 | Live weapon/projectile replacement, damage command boundary, ordered parity | in progress |
-| 2 B03 | Gate/hazard replacement, boundary cases and accumulated parity | pending |
+| 1 B02 | Live weapon/projectile replacement, damage command boundary, ordered parity | live extracted; fast parity PASS; boundary closure open |
+| 2 B03 | Gate/hazard replacement, boundary cases and accumulated parity | in progress |
 | 3 B04 | Enemy/boss replacement, bound contact resolver, behavior and accumulated parity | pending |
 | 4 B05 | Kit/special replacement, ordered effects, projection fixture and accumulated parity | pending |
 | 5 | Actual call/mutation evidence, independent-oracle replays, requirements trace and performance | pending |
