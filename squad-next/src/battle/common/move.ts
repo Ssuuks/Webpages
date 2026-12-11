@@ -1,6 +1,6 @@
 /** U05-move — lateral movement, squad body and contact geometry (DIP-04 §4-1, §2).
  * Ported from squad/assets/core.js @ 750602fb: hitHalf L108, touches L112, moveTime L129, moveTimeFrom L139,
- * fairWarn L146, slamZone L150, pickCell L4241. Movement follows the DIP-04 §4-1 rule (the canonical
+ * fairWarn L146, slamZone L150, slamFairWarn L166, pickCell L4241. Movement follows the DIP-04 §4-1 rule (the canonical
  * meaning); the legacy drag controller (`vx = clamp((tx − x)·12, ±16)`, step L4058) is replaced by the
  * same accelerate/turn/decelerate rule without overshoot.
  * Pure: inputs are never mutated; no RNG, clock or globals (legacy mutable RCAP → explicit cap).
@@ -49,6 +49,27 @@ export function fairWarn(d: number, laneW: number): number {
 /** Squad-centre hit range of a strike covering [x0, x1] for a squad of radius R (L150, without the road clip). */
 export function slamZone(x0: number, x1: number, R: number): [number, number] {
   return [x0 - SLAM_EDGE * R, x1 + SLAM_EDGE * R];
+}
+
+/** Fair warning seconds for a strike covering [x0, x1] against a squad at x moving at vx (L166~180, P14
+ * step 3): for each exit not past ±edge, the dodge distance to just outside slamZone (0.01 m margin), plus
+ * the stop-and-turn time and drift when vx points the other way; the shortest exit wins. 0 when the squad
+ * is not in the zone; WARN_MIN when both exits are closed. The legacy road-wide EDGE is the parameter
+ * `edge`; laneW is the strike's own width (legacy lanes are the strike width: slam L5826~5841, charge L5617). */
+export function slamFairWarn(x: number, vx: number, R: number, x0: number, x1: number, laneW: number, edge: number): number {
+  const [a, b] = slamZone(x0, x1, R);
+  if (x < a || x > b) return 0;
+  let best = Infinity;
+  const exits: ReadonlyArray<readonly [boolean, number]> = [[a - 0.01 >= -edge, -(x - (a - 0.01))], [b + 0.01 <= edge, b + 0.01 - x]];
+  for (const [ok, d] of exits) {
+    if (!ok) continue;
+    const away = vx !== 0 && Math.sign(vx) !== Math.sign(d);
+    const v = Math.abs(vx);
+    const turn = away ? v / TURN : 0;
+    const extra = away ? (v * v) / (2 * TURN) : 0;
+    best = Math.min(best, fairWarn(Math.abs(d) + extra, laneW) + turn);
+  }
+  return best === Infinity ? WARN_MIN : best;
 }
 
 function approach(v: number, target: number, rate: number): number {

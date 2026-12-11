@@ -22,7 +22,7 @@ import { stateHash } from "../../contracts/determinism.ts";
 import { applyGate, contactCost, createRng, nextRandom } from "../common/math.ts";
 import { BULLET_HALF, BULLET_SPEED, DT, EPS, RECENT_TICKS, SPAWN_AHEAD } from "../common/constants.ts";
 import { cellSpan, pickCell, squadBody, stepMove } from "../common/move.ts";
-import { fireCanAdvance, pickBulletTarget, squadDps, stepFire, volleyLayout, type BulletTarget } from "../common/fire.ts";
+import { pickBulletTarget, squadDps, stepFire, volleyLayout, type BulletTarget } from "../common/fire.ts";
 import { contactLoss, createFoe, damageFoe, foeTouches, stepEnemy, type EnemyDef } from "../common/enemy.ts";
 import { bossWarning, damageBoss, initBoss, stepBoss, type BossState } from "../common/boss.ts";
 import { activeEffects, applyGateKit, damageMul, stepSkill } from "../common/kit.ts";
@@ -38,7 +38,7 @@ const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 function bossRec(id: number, b: BossState): BossRec {
   return {
     id, bossId: b.bossId, x: b.x, z: b.z, hp: b.hp, maxHp: b.maxHp, phase: b.phase,
-    timers: [...b.timers], warns: b.warns.map(w => (w ? { left: w.left, x: w.x } : null)),
+    timers: [...b.timers], warn: b.warn ? { ...b.warn } : null,
     shieldLeft: b.shieldLeft, shieldFrac: b.shieldFrac, crownBroken: b.crownBroken,
   };
 }
@@ -206,7 +206,7 @@ class Runner implements RunnerSession<RunnerState> {
     // 13 보스 (RNG #2: inside stepBoss — slam SLAM_OTHER roll, summon x)
     if (s.phase === "arena" && s.boss && s.boss.hp > 0) {
       const def = this.course.boss, R = squadBody(s.count).R;
-      const { boss, events } = stepBoss(s.boss, def, { squadX: s.x, R, edge: enc.edge, random: () => this.rand() });
+      const { boss, events } = stepBoss(s.boss, def, { squadX: s.x, vx: s.vx, R, edge: enc.edge, random: () => this.rand() });
       s.boss = bossRec(s.boss.id, boss);
       for (const ev of events) {
         switch (ev.kind) {
@@ -332,7 +332,7 @@ class Runner implements RunnerSession<RunnerState> {
     if (s.boss) {
       const b = s.boss;
       entities.push({ id: b.id, x: b.x, z: b.z, kind: "boss", bossId: b.bossId, hp: b.hp, maxHp: b.maxHp, radius: this.course.boss.radius,
-        phase: b.phase, warn: b.hp > 0 ? bossWarning(b, this.course.boss) : null });
+        phase: b.phase, warn: b.hp > 0 ? bossWarning(b) : null });
     }
     for (const b of s.bullets) entities.push({ id: b.id, x: b.x, z: b.z, kind: "projectile", owner: "squad" });
     const act = L.leader?.active ?? null;
@@ -355,7 +355,7 @@ class Runner implements RunnerSession<RunnerState> {
   }
   snapshot(): RunnerCheckpoint<RunnerState> {
     const state = clone(this.s);
-    return { config: this.config, tick: state.tick, rngState: state.rs, state, hash: stateHash(state) };
+    return { config: clone(this.config), tick: state.tick, rngState: state.rs, state, hash: stateHash(state) };   // PR #261 N2: no shared config
   }
   result(): RunnerResult | null {
     const s = this.s, cfg = this.config, L = cfg.loadout;
@@ -388,8 +388,6 @@ function validate(config: RunnerConfig, course: Course): void {
   if (!Number.isSafeInteger(L.startTroops) || L.startTroops < 0) throw new RangeError("runner: startTroops");
   if (!(L.gun.intervalSec > 0) || !(L.gun.rangeM > 0) || !(L.gun.damage >= 0) || !Number.isSafeInteger(L.gun.pierce) || L.gun.pierce < 0)
     throw new RangeError("runner: gun");
-  // PR #261 P1-1: a period that cannot move the cooldown would never end a tick (V0 fire-rate multiplier is 1)
-  if (!fireCanAdvance(L.gun.intervalSec)) throw new RangeError("runner: fire period too small to advance the cooldown");
   // PR #261 P1-4: the squad stops at arenaZ and the boss stands at lengthM (DIP-04 §5 has no boss walk).
   // A bullet leaves at arenaZ + muzzle offset (≥ 0) and flies rangeM; it must get to the boss front.
   if (enc.arenaZ + L.gun.rangeM < enc.lengthM - course.boss.radius - EPS)
@@ -408,21 +406,26 @@ function initialState(config: RunnerConfig, course: Course): RunnerState {
     recent: [], skill: { charge: 0, activeLeft: 0, uses: 0 }, fire: { cooldown: 0 },
     bullets: [], rows, spawned: course.encounter.spawns.map(() => false), foes: [], boss: null,
     stats: { kills: 0, collectedCoins: 0, lossByCause: {} }, nextId,
+    configHash: stateHash(config),
   };
 }
 
 /** RunnerFactory (D05): the only way to obtain a campaign/patrol session. */
 export const runnerFactory: BattleFactory<RunnerConfig, RunnerInput, RunnerResult, RunnerState> = {
   create(config: RunnerConfig, catalog: Catalog): RunnerSession<RunnerState> {
-    const course = resolveCourse(config, catalog);
-    return new Runner(config, course, initialState(config, course));
+    const own = clone(config);                                  // PR #261 N2: the session keeps its own copy
+    const course = resolveCourse(own, catalog);
+    return new Runner(own, course, initialState(own, course));
   },
   restore(cp: RunnerCheckpoint<RunnerState>, catalog: Catalog): RunnerSession<RunnerState> {
     if (cp.config.catalogId !== catalog.catalogId) throw new TypeError("runner restore: catalogId differs (cross-version → op:discard-active)");
     if (stateHash(cp.state) !== cp.hash) throw new TypeError("runner restore: checkpoint hash mismatch (corrupted)");
     if (cp.rngState !== cp.state.rs || cp.tick !== cp.state.tick) throw new TypeError("runner restore: checkpoint header ≠ state");
-    const course = resolveCourse(cp.config, catalog);
-    validate(cp.config, course);
-    return new Runner(cp.config, course, clone(cp.state));
+    // PR #261 N1: the checkpoint hash covers the state only (contract), so the state carries its config's hash
+    if (stateHash(cp.config) !== cp.state.configHash) throw new TypeError("runner restore: config differs from the one this state was made with");
+    const own = clone(cp.config);
+    const course = resolveCourse(own, catalog);
+    validate(own, course);
+    return new Runner(own, course, clone(cp.state));
   },
 };

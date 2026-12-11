@@ -22,12 +22,13 @@ export type CellState = {
 export type RowState = { z: number; done: boolean; cells: CellState[] };
 export type FoeRec = { id: number; enemyId: string; x: number; z: number; hp: number; maxHp: number };
 export type BulletRec = { id: number; x: number; z: number; dmg: number; left: number; hits: number[] };
-export type BossWarnRec = { left: number; x: number };
+/** The attack warning being shown, fixed when it started (PR #261: judged as shown, one at a time). */
+export type BossWarnRec = { phase: number; index: number; kind: "slam" | "charge"; left: number; x: number; x0: number; x1: number; cost: number };
 export type BossRec = {
   /** entity id (projection, bullet target) */
   id: number;
   bossId: string; x: number; z: number; hp: number; maxHp: number;
-  phase: number; timers: number[]; warns: (BossWarnRec | null)[];
+  phase: number; timers: number[]; warn: BossWarnRec | null;
   shieldLeft: number; shieldFrac: number; crownBroken: boolean;
 };
 export type SkillRec = { charge: number; activeLeft: number; uses: number };
@@ -55,4 +56,6 @@ export type RunnerState = {
   boss: BossRec | null;
   stats: { kills: number; collectedCoins: number; lossByCause: LossRec };
   nextId: number;
+  /** stateHash of the RunnerConfig this state was made with (PR #261 N1: restore refuses another config) */
+  configHash: string;
 };

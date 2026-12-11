@@ -19,29 +19,20 @@ export function squadDps(count: number, gunDamage: number, fireMul: number, dama
   return gunDamage * Math.pow(count, TROOP_EXPONENT) * fireMul * damageMul;
 }
 
-/** Cooldown step (DIP-04 §4-10): cooldown −= DT; each time it is ≤ 0 one volley fires and the period
- * intervalSec / fireRateMul is added back. Several volleys per tick are possible for short periods.
+/** Cooldown step (DIP-04 §4-10): cooldown −= DT; when it is ≤ 0 one volley fires and the period
+ * intervalSec / fireRateMul is added back. At most ONE volley per tick (PR #261 P1-1, user direction
+ * 2026-12-11: keep the legacy feel and guarantee termination): legacy guns never fire faster than a tick
+ * (rifle ≤ 18 Hz, core.js @ 750602fb L817; shotgun 4 Hz, marksman 3 Hz), so for them this is the legacy
+ * accumulator (L4700~4706) exactly. A period shorter than a tick fires every tick and drops the leftover
+ * (the cooldown never goes below 0 after a volley), so no loop runs and nothing piles up.
  * No squad (count 0) → no fire and the cooldown does not move. */
 export function stepFire(cooldown: number, count: number, intervalSec: number, fireRateMul: number): { cooldown: number; volleys: number } {
   troops(count);
   if (!(intervalSec > 0) || !(fireRateMul > 0)) throw new RangeError("fire period");
   if (count === 0) return { cooldown, volleys: 0 };
-  const period = intervalSec / fireRateMul;
-  let cd = cooldown - DT, volleys = 0;
-  while (cd <= EPS) {
-    const next = cd + period;
-    if (!(next > cd)) throw new RangeError("fire period too small to advance the cooldown");   // PR #261 P1-1
-    volleys++; cd = next;
-  }
-  return { cooldown: cd, volleys };
-}
-
-/** Whether `period` (s) changes a cooldown in floating point. After `cooldown −= DT` the value is at least
- * about −DT, the largest magnitude the step loop adds to, so a period that moves −DT moves every value it
- * meets. The factory refuses a loadout that fails this (PR #261 P1-1); how many volleys one tick may fire
- * is a design decision still open, so a short period that does advance is allowed. */
-export function fireCanAdvance(period: number): boolean {
-  return period > 0 && -DT + period > -DT;
+  const cd = cooldown - DT;
+  if (cd > EPS) return { cooldown: cd, volleys: 0 };
+  return { cooldown: Math.max(0, cd + intervalSec / fireRateMul), volleys: 1 };
 }
 
 /** One volley: volleySize(count) bullets evenly across the squad width (centre ± R), from the muzzle
