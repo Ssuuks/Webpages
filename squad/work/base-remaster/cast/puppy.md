@@ -8,7 +8,7 @@
 - 30세 여성(사고 당시 27세), 운영형, 매표소·기념품 가게 직원, 뭉치 옛 동료, C1-P06 NPC 발견·정착, C2 전투 지급(정확한 앵커 미정). 갈색 웨이브 양갈래·분홍 리본·버건디 모자/유니폼·크림 재킷, 동전 지갑과 입장권, 밝은 SD 실루엣. 사용자가 지정한 현 그림을 유지. 가족/배우자 신설 없음.
 - 해요체, 단골님(뭉치에게는 옛 동료 반말 허용). 동전 세기의 순수한 즐거움, 무엇이든 가격을 매기는 버릇, 능숙한 흥정·물자 분류·고객 기억, 자신의 보물을 끔찍하게 아낀다. 영리하고 실무에 유능하다. 웃음의 종류는 기본 환한 웃음/돈 앞의 반짝임/의미심장한 웃음/드문 무표정. 무조건 웃거나 질투만 하지 않는다.
 - 초반 돈 60/집착 40, 후반 반대의 연기 가이드(실제 수치 아님). 인연1 청구서→2 동전 이름→3 매출 대신 방문 횟수→4 돈보다 사람의 귀환이 중요하다는 진심 어린 성장→5 일기·사진·기념품 수집의 반전. 돈을 좋아하는 성격과 보급 실무는 유지하되 개인적인 셈의 대상만 바뀐다. 직접적인 독점/소유권 선언보다 정상적인 말과 과도한 수집의 불일치로 광기를 암시한다. 인연4는 감동, 인연5는 평소의 환한 미소와 밝은 분위기 유지. 실제 감시·촬영·기록 기능·폭력·자유 박탈·거래 강요 없음. 지휘관의 나이·성별·연애 확정 금지. 기존 우정/신뢰 계약 유지.
-- 편집자용 사실: 3년 전 축제 마지막 날의 표를 팔았고 손님 얼굴을 기억한다. 판매가 사고 원인이라는 죄책감/고의 은폐/신규 희생자/부채/가족 없음. 3년 전 씨앗→사고 이후 초기 증상→1년 전 폐쇄→반년 전 대확산→현재; 개인이 모든 인과를 안다고 가정하지 않는다. confession 이전 하루 이름/약속/얼굴 금지. ending1 뒤 마지막 표 고백, prologue2 방송 인지, lastline/tape5/chief56 및 두 엔딩 보존. 기억을 배웅하는 메인은 총괄 소유.
+- 편집자용 사실: 3년 전 축제 마지막 날의 표를 팔았고 손님 얼굴을 기억한다. 판매가 사고 원인이라는 죄책감/고의 은폐/신규 희생자/부채/가족 없음. 3년 전 사고 및 최초 침식→사고 이후 초기 증상→1년 전 폐쇄→반년 전 대침식→현재; 개인이 모든 인과를 안다고 가정하지 않는다. confession 이전 하루 이름/약속/얼굴 금지. ending1 뒤 마지막 표 고백, prologue2 방송 인지, lastline/tape5/chief56 및 두 엔딩 보존. 기억을 배웅하는 메인은 총괄 소유.
 - 차별성: 방울은 사람/소식 자체가 즐거우나 짤랑은 거래와 자신이 아끼는 대상에 선택적으로 열중. 보리는 지식/생물에, 짤랑은 소유물에 광적. 쪽지의 기록은 공적인 절차/회의, 짤랑은 개인 취향과 장사. 뭉치는 책임/용기, 모루는 승부/힘, 나비는 고요한 동행, 이슬은 자연/가족, 영차는 현장/털털함. 이들의 포옹·가족·지정석/따라가기·과도한 회의·자기희생을 그대로 반복하지 않는다. 승인 원고 8개 직접 수정 금지.
 
 ### 레퍼런스 연구 (2026-12-09, 공식/설문/팬 반응/창작 해석 구분)
@@ -1191,14 +1191,14 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_puppy_progress_08"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"tape5","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C2-P05 사고 인과 공개","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"T"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 선택 반응 HOLD"
 event: "progress"
-condition: "joined(puppy) AND seen(tape5) AND 선택 반응/실제 현장 가능·비경보"
+condition: "joined(puppy) AND C2-P05 사고 인과 실제 공개 완료 AND 선택 반응/실제 현장 가능·비경보"
 requiredJoins: ["puppy"]
-requiredSeen: ["tape5"]
+requiredSeen: []
 cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장/초상"
 cast: ["puppy"]
