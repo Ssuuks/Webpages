@@ -1,0 +1,34 @@
+import {DT} from '../kernel/contracts.js';
+import {radiusWithCap} from './geometry.js';
+import {moveLateral,constrainTerrain,advanceMotion} from './motion.js';
+import {createModifierSlots} from './slots.js';
+export const STEP_STAGES=Object.freeze(['00.begin','01.clock','02.motion','03.advance','04.terrain','05.threats','06.facilityHero','07.attack']);
+const required=['capFor','prepareLegacyCap','offerFrozen','logTick','recordSpecialPeak','emit','enterArena','rows','zones','marks','props','saws','fog','foes','fxEnabled','fx','spits','pools','wiped','hero','bonus','fire','bullets','specials','boss'];
+const motionView=s=>({squad:s.squad,phase:s.phase,divs:s.divs,lanes:s.lanes,pads:s.pads,speed:s.speed,arenaZ:s.arenaZ,stopZ:s.stopZ});
+/** Synchronous composition. Full-state ports are temporary legacy adapters, not a new owner API.
+ * observe(name,tick,detail) is optional diagnostic instrumentation, never game state.
+ */
+export function createBattleStep(ports,slots=createModifierSlots()){
+ for(const key of required)if(typeof ports[key]!=='function')throw new TypeError('missing battle port: '+key);
+ const p=Object.freeze({lateral:moveLateral,terrain:constrainTerrain,advance:advanceMotion,...ports});
+ return function battleStep(s,input,observe){
+  const trace=name=>{if(observe)observe(name,s.tick);};
+  const slotTrace=observe?e=>observe('slot',s.tick,e):undefined;
+  trace('00.begin');
+  const cap=p.capFor(s);p.prepareLegacyCap(cap);s.ev.length=0;
+  if(s.phase==='won'||s.phase==='lost'){s.endT+=DT;s.tick++;s.t+=DT;return s;}
+  if(p.offerFrozen(s))return s;
+  trace('01.clock');s.tick++;s.t+=DT;p.logTick(s);
+  const q=s.squad,R=radiusWithCap(q.n,cap);p.recordSpecialPeak(s);
+  trace('02.motion');
+  const xPrev=p.lateral(q,input,R,s.boss,()=>slots.run('move.lateralScale',1,{state:s},slotTrace));
+  p.terrain(motionView(s),xPrev,R,{forkPeek:d=>slots.run('terrain.forkPeek',null,{state:s,divider:d},slotTrace),crossing:push=>slots.run('terrain.crossing',false,{state:s,push},slotTrace),emit:e=>p.emit(s,e)});
+  trace('03.advance');p.advance(motionView(s),{front:()=>slots.run('advance.front',false,{state:s},slotTrace),enterArena:()=>p.enterArena(s),emit:e=>p.emit(s,e)});
+  trace('04.terrain');
+  trace('04.rows');p.rows(s);if(s.zones){trace('04.zones');p.zones(s);}trace('04.marks');p.marks(s);trace('04.props');p.props(s,R);trace('04.saws');p.saws(s,R);trace('04.fog');p.fog(s);
+  trace('05.threats');trace('05.foes');p.foes(s,R,slotTrace);if(p.fxEnabled(s)){trace('05.fx');p.fx(s);}trace('05.spits');p.spits(s,R);if(s.pools){trace('05.pools');p.pools(s,R);}if(p.wiped(s))return s;
+  trace('06.facilityHero');slots.run('facility.step',undefined,{state:s,squad:q},slotTrace);if(s.hero){trace('06.hero');p.hero(s,input);}
+  trace('07.attack');if(s.boss){trace('07.bonus');p.bonus(s);}trace('07.fire');p.fire(s,R);trace('07.bullets');p.bullets(s);trace('07.specials');p.specials(s,R);if(s.boss){trace('07.boss');p.boss(s,R);}p.wiped(s);
+  return s;
+ };
+}
