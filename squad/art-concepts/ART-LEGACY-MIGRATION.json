@@ -6056,12 +6056,19 @@
         "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "999f80798794e3838202aed0be8ab29f82bb5569"
+        "gitBlobSha": "999f80798794e3838202aed0be8ab29f82bb5569",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A29/manifest.json",
+          "recordId": "spit-5f-projectile-separated-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6082,12 +6089,19 @@
         "path": "squad/art-concepts/remaster/batches/A31/drift-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "59c4a6a9f4d737ad70e72b5c971229ddf0663d45"
+        "gitBlobSha": "59c4a6a9f4d737ad70e72b5c971229ddf0663d45",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A31/drift-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/manifest.json",
+          "recordId": "drift-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6108,12 +6122,19 @@
         "path": "squad/art-concepts/remaster/batches/A31/ice-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "f8930b97d1a1909b0b9e0dd08e0a184837a1be31"
+        "gitBlobSha": "f8930b97d1a1909b0b9e0dd08e0a184837a1be31",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A31/ice-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/manifest.json",
+          "recordId": "ice-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6134,12 +6155,19 @@
         "path": "squad/art-concepts/remaster/batches/A31/pine-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "83dfd64428912f58be8fb5395001c59260725ac4"
+        "gitBlobSha": "83dfd64428912f58be8fb5395001c59260725ac4",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A31/pine-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/manifest.json",
+          "recordId": "pine-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6160,12 +6188,19 @@
         "path": "squad/art-concepts/remaster/batches/A31/pine2-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "b79cf0a33743ff2843129ade52b4bff14dd54057"
+        "gitBlobSha": "b79cf0a33743ff2843129ade52b4bff14dd54057",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A31/pine2-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/manifest.json",
+          "recordId": "pine2-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6186,12 +6221,19 @@
         "path": "squad/art-concepts/remaster/batches/A31/snow-ground-tile-v01.png",
         "mime": "image/png",
         "bytes": 4196,
-        "gitBlobSha": "05979b2570099be38cdf7d68f6540122adc0c95d"
+        "gitBlobSha": "05979b2570099be38cdf7d68f6540122adc0c95d",
+        "width": 32,
+        "height": 32
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A31/snow-ground-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/manifest.json",
+          "recordId": "snow-ground-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6212,12 +6254,19 @@
         "path": "squad/art-concepts/remaster/batches/A31/snow-road-tile-v01.png",
         "mime": "image/png",
         "bytes": 4196,
-        "gitBlobSha": "7900e0382680786711a6058e253ee91a0d86ce52"
+        "gitBlobSha": "7900e0382680786711a6058e253ee91a0d86ce52",
+        "width": 32,
+        "height": 32
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A31/snow-road-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/manifest.json",
+          "recordId": "snow-road-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6238,12 +6287,19 @@
         "path": "squad/art-concepts/remaster/batches/A31/snowman-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "63ce8300c446ecbe7357bc1ae5b62e2dbbf63f86"
+        "gitBlobSha": "63ce8300c446ecbe7357bc1ae5b62e2dbbf63f86",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A31/snowman-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/manifest.json",
+          "recordId": "snowman-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6264,12 +6320,19 @@
         "path": "squad/art-concepts/remaster/batches/A32/bin-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "f3651586efcb2ad3cc6af87e13311376378e729c"
+        "gitBlobSha": "f3651586efcb2ad3cc6af87e13311376378e729c",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A32/bin-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/manifest.json",
+          "recordId": "bin-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6290,12 +6353,19 @@
         "path": "squad/art-concepts/remaster/batches/A32/car-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "01afc62e12580d795de956112c23c504ebd824ce"
+        "gitBlobSha": "01afc62e12580d795de956112c23c504ebd824ce",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A32/car-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/manifest.json",
+          "recordId": "car-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6316,12 +6386,19 @@
         "path": "squad/art-concepts/remaster/batches/A32/city-far-layer-v01.png",
         "mime": "image/png",
         "bytes": 49284,
-        "gitBlobSha": "4e2b7a02fdeba474db7bbb9f68f70ebc4a79e4d0"
+        "gitBlobSha": "4e2b7a02fdeba474db7bbb9f68f70ebc4a79e4d0",
+        "width": 192,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A32/city-far-layer-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/manifest.json",
+          "recordId": "city-far-layer-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6342,12 +6419,19 @@
         "path": "squad/art-concepts/remaster/batches/A32/city-ground-tile-v01.png",
         "mime": "image/png",
         "bytes": 4196,
-        "gitBlobSha": "5d648bd1213cf8834b7804b5ad9bb3aa1d7a9298"
+        "gitBlobSha": "5d648bd1213cf8834b7804b5ad9bb3aa1d7a9298",
+        "width": 32,
+        "height": 32
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A32/city-ground-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/manifest.json",
+          "recordId": "city-ground-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6368,12 +6452,19 @@
         "path": "squad/art-concepts/remaster/batches/A32/city-mid-layer-v01.png",
         "mime": "image/png",
         "bytes": 49284,
-        "gitBlobSha": "225e8630962907dcdb2f46a3cba3d6f883b890f4"
+        "gitBlobSha": "225e8630962907dcdb2f46a3cba3d6f883b890f4",
+        "width": 192,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A32/city-mid-layer-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/manifest.json",
+          "recordId": "city-mid-layer-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6394,12 +6485,19 @@
         "path": "squad/art-concepts/remaster/batches/A32/city-road-tile-v01.png",
         "mime": "image/png",
         "bytes": 4196,
-        "gitBlobSha": "9d2e06e83a7b2b8c7fea8943d3bf83aeae8d6bec"
+        "gitBlobSha": "9d2e06e83a7b2b8c7fea8943d3bf83aeae8d6bec",
+        "width": 32,
+        "height": 32
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A32/city-road-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/manifest.json",
+          "recordId": "city-road-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6420,12 +6518,19 @@
         "path": "squad/art-concepts/remaster/batches/A32/cone-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "15d3f8863a09dd15b83aaf93998244d7d440ee8c"
+        "gitBlobSha": "15d3f8863a09dd15b83aaf93998244d7d440ee8c",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A32/cone-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/manifest.json",
+          "recordId": "cone-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6446,12 +6551,19 @@
         "path": "squad/art-concepts/remaster/batches/A32/lamp-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "d2fbe4b267283735398929aeb74ca06d2931a133"
+        "gitBlobSha": "d2fbe4b267283735398929aeb74ca06d2931a133",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A32/lamp-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/manifest.json",
+          "recordId": "lamp-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6472,12 +6584,19 @@
         "path": "squad/art-concepts/remaster/batches/A32/rubble-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "6b9691eed635451f0820a6d951551859ade1b0c0"
+        "gitBlobSha": "6b9691eed635451f0820a6d951551859ade1b0c0",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A32/rubble-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/manifest.json",
+          "recordId": "rubble-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6498,12 +6617,19 @@
         "path": "squad/art-concepts/remaster/batches/A33/fern-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "dea7dabe21f7484ee3d17b12c1e7e43eedaa3092"
+        "gitBlobSha": "dea7dabe21f7484ee3d17b12c1e7e43eedaa3092",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A33/fern-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/manifest.json",
+          "recordId": "fern-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6524,12 +6650,19 @@
         "path": "squad/art-concepts/remaster/batches/A33/forest-far-layer-v01.png",
         "mime": "image/png",
         "bytes": 49284,
-        "gitBlobSha": "83c10cdc77b444de8a4e8ac0c6e27874354fcf58"
+        "gitBlobSha": "83c10cdc77b444de8a4e8ac0c6e27874354fcf58",
+        "width": 192,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A33/forest-far-layer-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/manifest.json",
+          "recordId": "forest-far-layer-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6550,12 +6683,19 @@
         "path": "squad/art-concepts/remaster/batches/A33/forest-ground-tile-v01.png",
         "mime": "image/png",
         "bytes": 4196,
-        "gitBlobSha": "cf577e12874eaa72c77b89e648cfcdc4e4d30848"
+        "gitBlobSha": "cf577e12874eaa72c77b89e648cfcdc4e4d30848",
+        "width": 32,
+        "height": 32
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A33/forest-ground-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/manifest.json",
+          "recordId": "forest-ground-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6576,12 +6716,19 @@
         "path": "squad/art-concepts/remaster/batches/A33/forest-mid-layer-v01.png",
         "mime": "image/png",
         "bytes": 49284,
-        "gitBlobSha": "76e48abf8d1ea3a46e480062252285e42c0d8395"
+        "gitBlobSha": "76e48abf8d1ea3a46e480062252285e42c0d8395",
+        "width": 192,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A33/forest-mid-layer-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/manifest.json",
+          "recordId": "forest-mid-layer-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6602,12 +6749,19 @@
         "path": "squad/art-concepts/remaster/batches/A33/forest-road-tile-v01.png",
         "mime": "image/png",
         "bytes": 4196,
-        "gitBlobSha": "5c224d92ecbc59a5bccbb9c375cad863d286fb54"
+        "gitBlobSha": "5c224d92ecbc59a5bccbb9c375cad863d286fb54",
+        "width": 32,
+        "height": 32
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A33/forest-road-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/manifest.json",
+          "recordId": "forest-road-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6628,12 +6782,19 @@
         "path": "squad/art-concepts/remaster/batches/A33/log-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "18c5649b36e2d682fed890c219a799daaecb9787"
+        "gitBlobSha": "18c5649b36e2d682fed890c219a799daaecb9787",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A33/log-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/manifest.json",
+          "recordId": "log-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6654,12 +6815,19 @@
         "path": "squad/art-concepts/remaster/batches/A33/shroom-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "7e60168e1a5ebe72f3b6e7a9991a5a6445726e89"
+        "gitBlobSha": "7e60168e1a5ebe72f3b6e7a9991a5a6445726e89",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A33/shroom-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/manifest.json",
+          "recordId": "shroom-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6680,12 +6848,19 @@
         "path": "squad/art-concepts/remaster/batches/A33/shroom2-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "0e0f0f7c7cf54f2ac7b9ff5b0e15da035ac3f6ba"
+        "gitBlobSha": "0e0f0f7c7cf54f2ac7b9ff5b0e15da035ac3f6ba",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A33/shroom2-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/manifest.json",
+          "recordId": "shroom2-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6706,12 +6881,19 @@
         "path": "squad/art-concepts/remaster/batches/A33/stump-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "aea94f12d968cdff8654494487b8961d4129d588"
+        "gitBlobSha": "aea94f12d968cdff8654494487b8961d4129d588",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A33/stump-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/manifest.json",
+          "recordId": "stump-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6732,12 +6914,19 @@
         "path": "squad/art-concepts/remaster/batches/A34/deadtree-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "1b975504ee8a802033f5d191ef1d5fe8ef47cd3f"
+        "gitBlobSha": "1b975504ee8a802033f5d191ef1d5fe8ef47cd3f",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A34/deadtree-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/manifest.json",
+          "recordId": "deadtree-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6758,12 +6947,19 @@
         "path": "squad/art-concepts/remaster/batches/A34/lava-far-layer-v01.png",
         "mime": "image/png",
         "bytes": 49284,
-        "gitBlobSha": "612fcf420562470ce0d4c6bbd42008bcf19b8de9"
+        "gitBlobSha": "612fcf420562470ce0d4c6bbd42008bcf19b8de9",
+        "width": 192,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A34/lava-far-layer-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/manifest.json",
+          "recordId": "lava-far-layer-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6784,12 +6980,19 @@
         "path": "squad/art-concepts/remaster/batches/A34/lava-ground-tile-v01.png",
         "mime": "image/png",
         "bytes": 4196,
-        "gitBlobSha": "140e2e8670a04eed3b8142b375d2046da9d96d66"
+        "gitBlobSha": "140e2e8670a04eed3b8142b375d2046da9d96d66",
+        "width": 32,
+        "height": 32
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A34/lava-ground-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/manifest.json",
+          "recordId": "lava-ground-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6810,12 +7013,19 @@
         "path": "squad/art-concepts/remaster/batches/A34/lava-mid-layer-v01.png",
         "mime": "image/png",
         "bytes": 49284,
-        "gitBlobSha": "1beebf58a0682ceace3b7a283cfed729ae0c7da8"
+        "gitBlobSha": "1beebf58a0682ceace3b7a283cfed729ae0c7da8",
+        "width": 192,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A34/lava-mid-layer-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/manifest.json",
+          "recordId": "lava-mid-layer-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6836,12 +7046,19 @@
         "path": "squad/art-concepts/remaster/batches/A34/lava-road-tile-v01.png",
         "mime": "image/png",
         "bytes": 4196,
-        "gitBlobSha": "a79823ef1d0adac928b6916094ca10996be94b24"
+        "gitBlobSha": "a79823ef1d0adac928b6916094ca10996be94b24",
+        "width": 32,
+        "height": 32
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A34/lava-road-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/manifest.json",
+          "recordId": "lava-road-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6862,12 +7079,19 @@
         "path": "squad/art-concepts/remaster/batches/A34/lavarock-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "b43efe460110d4a48c4c3f2a984c346d3bff3324"
+        "gitBlobSha": "b43efe460110d4a48c4c3f2a984c346d3bff3324",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A34/lavarock-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/manifest.json",
+          "recordId": "lavarock-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6888,12 +7112,19 @@
         "path": "squad/art-concepts/remaster/batches/A34/pool-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "a7cddf1c622f973022a721a0d3daae20943c3be5"
+        "gitBlobSha": "a7cddf1c622f973022a721a0d3daae20943c3be5",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A34/pool-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/manifest.json",
+          "recordId": "pool-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6914,12 +7145,19 @@
         "path": "squad/art-concepts/remaster/batches/A34/spike-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "2568dbf387b96da773fc3bd0662a761597f0f7ca"
+        "gitBlobSha": "2568dbf387b96da773fc3bd0662a761597f0f7ca",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A34/spike-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/manifest.json",
+          "recordId": "spike-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6940,12 +7178,19 @@
         "path": "squad/art-concepts/remaster/batches/A34/vent-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "ab8a1dea96590f8760da358d82f9a4724bd7dc14"
+        "gitBlobSha": "ab8a1dea96590f8760da358d82f9a4724bd7dc14",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A34/vent-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/manifest.json",
+          "recordId": "vent-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6966,12 +7211,19 @@
         "path": "squad/art-concepts/remaster/batches/A35/balloon-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "7589394bea4bce5d34828245ddc609f372668e6f"
+        "gitBlobSha": "7589394bea4bce5d34828245ddc609f372668e6f",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A35/balloon-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/manifest.json",
+          "recordId": "balloon-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -6992,12 +7244,19 @@
         "path": "squad/art-concepts/remaster/batches/A35/booth-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "585d21df4bd572063ff5faa3d68dc1da84e56723"
+        "gitBlobSha": "585d21df4bd572063ff5faa3d68dc1da84e56723",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A35/booth-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/manifest.json",
+          "recordId": "booth-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7018,12 +7277,19 @@
         "path": "squad/art-concepts/remaster/batches/A35/lamp2-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "cd77cb480f7787040e1077cc7bb5446175f4aabc"
+        "gitBlobSha": "cd77cb480f7787040e1077cc7bb5446175f4aabc",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A35/lamp2-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/manifest.json",
+          "recordId": "lamp2-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7044,12 +7310,19 @@
         "path": "squad/art-concepts/remaster/batches/A35/park-far-layer-v01.png",
         "mime": "image/png",
         "bytes": 49284,
-        "gitBlobSha": "9e638298363c060bbef528ccc992afa611e48783"
+        "gitBlobSha": "9e638298363c060bbef528ccc992afa611e48783",
+        "width": 192,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A35/park-far-layer-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/manifest.json",
+          "recordId": "park-far-layer-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7070,12 +7343,19 @@
         "path": "squad/art-concepts/remaster/batches/A35/park-ground-tile-v01.png",
         "mime": "image/png",
         "bytes": 4196,
-        "gitBlobSha": "0b7827c0790f8c7bcf82c42a50034d31ce7ec92e"
+        "gitBlobSha": "0b7827c0790f8c7bcf82c42a50034d31ce7ec92e",
+        "width": 32,
+        "height": 32
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A35/park-ground-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/manifest.json",
+          "recordId": "park-ground-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7096,12 +7376,19 @@
         "path": "squad/art-concepts/remaster/batches/A35/park-mid-layer-v01.png",
         "mime": "image/png",
         "bytes": 49284,
-        "gitBlobSha": "cbd1c9899dfc834e1c75608d2cbc05611a76fee1"
+        "gitBlobSha": "cbd1c9899dfc834e1c75608d2cbc05611a76fee1",
+        "width": 192,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A35/park-mid-layer-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/manifest.json",
+          "recordId": "park-mid-layer-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7122,12 +7409,19 @@
         "path": "squad/art-concepts/remaster/batches/A35/park-road-tile-v01.png",
         "mime": "image/png",
         "bytes": 4196,
-        "gitBlobSha": "442389888f253458d5fb3f9a50e7ce696fd55400"
+        "gitBlobSha": "442389888f253458d5fb3f9a50e7ce696fd55400",
+        "width": 32,
+        "height": 32
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A35/park-road-tile-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/manifest.json",
+          "recordId": "park-road-tile-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7148,12 +7442,19 @@
         "path": "squad/art-concepts/remaster/batches/A35/popcorn-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "4b8fd660df47a077a2bd4bef0554b337d73fb58e"
+        "gitBlobSha": "4b8fd660df47a077a2bd4bef0554b337d73fb58e",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A35/popcorn-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/manifest.json",
+          "recordId": "popcorn-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7174,12 +7475,19 @@
         "path": "squad/art-concepts/remaster/batches/A35/teddy-64-v01.png",
         "mime": "image/png",
         "bytes": 16516,
-        "gitBlobSha": "767e1c630393abb1ab9573c30f7b36b597a29ab6"
+        "gitBlobSha": "767e1c630393abb1ab9573c30f7b36b597a29ab6",
+        "width": 64,
+        "height": 64
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A35/teddy-64-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/manifest.json",
+          "recordId": "teddy-64-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7200,12 +7508,19 @@
         "path": "squad/art-concepts/remaster/batches/A36/brute-snow-2x-v01.png",
         "mime": "image/png",
         "bytes": 63560,
-        "gitBlobSha": "912fd0000a16a34c1ff8ce089842e308ef209c2e"
+        "gitBlobSha": "912fd0000a16a34c1ff8ce089842e308ef209c2e",
+        "width": 120,
+        "height": 132
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A36/brute-snow-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A36/manifest.json",
+          "recordId": "brute-snow-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7226,12 +7541,19 @@
         "path": "squad/art-concepts/remaster/batches/A36/grunt-snow-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "dd8dd4d297a1f6b54bfa9d4cc83fdfd69c232c10"
+        "gitBlobSha": "dd8dd4d297a1f6b54bfa9d4cc83fdfd69c232c10",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A36/grunt-snow-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A36/manifest.json",
+          "recordId": "grunt-snow-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7252,12 +7574,19 @@
         "path": "squad/art-concepts/remaster/batches/A36/runner-snow-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "81e0d67fc379aa146c9b1ed9e5fffb53114bd3c4"
+        "gitBlobSha": "81e0d67fc379aa146c9b1ed9e5fffb53114bd3c4",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A36/runner-snow-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A36/manifest.json",
+          "recordId": "runner-snow-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7278,12 +7607,19 @@
         "path": "squad/art-concepts/remaster/batches/A36/spit-snow-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "a2a15a1ec0fb9f84beadf3c7947ef9ad64435038"
+        "gitBlobSha": "a2a15a1ec0fb9f84beadf3c7947ef9ad64435038",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A36/spit-snow-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A36/manifest.json",
+          "recordId": "spit-snow-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7304,12 +7640,19 @@
         "path": "squad/art-concepts/remaster/batches/A37/brute-city-2x-v01.png",
         "mime": "image/png",
         "bytes": 63560,
-        "gitBlobSha": "e25bda5f2bc33eef8026201c781c247ae281739f"
+        "gitBlobSha": "e25bda5f2bc33eef8026201c781c247ae281739f",
+        "width": 120,
+        "height": 132
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A37/brute-city-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A37/manifest.json",
+          "recordId": "brute-city-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7330,12 +7673,19 @@
         "path": "squad/art-concepts/remaster/batches/A37/grunt-city-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "55fc1a7ba6b545dc0da50750c968266e879827bf"
+        "gitBlobSha": "55fc1a7ba6b545dc0da50750c968266e879827bf",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A37/grunt-city-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A37/manifest.json",
+          "recordId": "grunt-city-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7356,12 +7706,19 @@
         "path": "squad/art-concepts/remaster/batches/A37/runner-city-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "8dfc0cdacb7c1a9e8153790ce16042a8ac877c38"
+        "gitBlobSha": "8dfc0cdacb7c1a9e8153790ce16042a8ac877c38",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A37/runner-city-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A37/manifest.json",
+          "recordId": "runner-city-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7382,12 +7739,19 @@
         "path": "squad/art-concepts/remaster/batches/A37/spit-city-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "add2611ee6884f9c3af69a382dc6dfc4363e4486"
+        "gitBlobSha": "add2611ee6884f9c3af69a382dc6dfc4363e4486",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A37/spit-city-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A37/manifest.json",
+          "recordId": "spit-city-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7408,12 +7772,19 @@
         "path": "squad/art-concepts/remaster/batches/A38/brute-forest-2x-v01.png",
         "mime": "image/png",
         "bytes": 63560,
-        "gitBlobSha": "147db875fa0b6f226276aca3b2124e11384df227"
+        "gitBlobSha": "147db875fa0b6f226276aca3b2124e11384df227",
+        "width": 120,
+        "height": 132
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A38/brute-forest-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A38/manifest.json",
+          "recordId": "brute-forest-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7434,12 +7805,19 @@
         "path": "squad/art-concepts/remaster/batches/A38/grunt-forest-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "12962fc79c1dc7c5d6d4bc150c3752b6331f1b58"
+        "gitBlobSha": "12962fc79c1dc7c5d6d4bc150c3752b6331f1b58",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A38/grunt-forest-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A38/manifest.json",
+          "recordId": "grunt-forest-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7460,12 +7838,19 @@
         "path": "squad/art-concepts/remaster/batches/A38/runner-forest-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "cf4d359987715ffaa908f1088f67878dec6a3ea8"
+        "gitBlobSha": "cf4d359987715ffaa908f1088f67878dec6a3ea8",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A38/runner-forest-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A38/manifest.json",
+          "recordId": "runner-forest-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7486,12 +7871,19 @@
         "path": "squad/art-concepts/remaster/batches/A38/spit-forest-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "6f2a7b9ce1f43bf681e132ef610edb9de22e2dfd"
+        "gitBlobSha": "6f2a7b9ce1f43bf681e132ef610edb9de22e2dfd",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A38/spit-forest-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A38/manifest.json",
+          "recordId": "spit-forest-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7512,12 +7904,19 @@
         "path": "squad/art-concepts/remaster/batches/A39/brute-lava-2x-v01.png",
         "mime": "image/png",
         "bytes": 63560,
-        "gitBlobSha": "cc918e114ca76e81d79aa073f46c78f68e2e4297"
+        "gitBlobSha": "cc918e114ca76e81d79aa073f46c78f68e2e4297",
+        "width": 120,
+        "height": 132
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A39/brute-lava-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A39/manifest.json",
+          "recordId": "brute-lava-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7538,12 +7937,19 @@
         "path": "squad/art-concepts/remaster/batches/A39/grunt-lava-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "1a72a1eb54efad75458a8b3a88e5e8fee3dfc574"
+        "gitBlobSha": "1a72a1eb54efad75458a8b3a88e5e8fee3dfc574",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A39/grunt-lava-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A39/manifest.json",
+          "recordId": "grunt-lava-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7564,12 +7970,19 @@
         "path": "squad/art-concepts/remaster/batches/A39/runner-lava-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "8b760779a08cec9c8af9fee678b7b15149b5fd45"
+        "gitBlobSha": "8b760779a08cec9c8af9fee678b7b15149b5fd45",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A39/runner-lava-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A39/manifest.json",
+          "recordId": "runner-lava-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7590,12 +8003,19 @@
         "path": "squad/art-concepts/remaster/batches/A39/spit-lava-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "e02f2f30e659adb385fedeecf470db1d68bf53b2"
+        "gitBlobSha": "e02f2f30e659adb385fedeecf470db1d68bf53b2",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A39/spit-lava-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A39/manifest.json",
+          "recordId": "spit-lava-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7616,12 +8036,19 @@
         "path": "squad/art-concepts/remaster/batches/A40/brute-park-2x-v01.png",
         "mime": "image/png",
         "bytes": 63560,
-        "gitBlobSha": "10e326cf4c367761e5d05eb467a10e2e1f816e0e"
+        "gitBlobSha": "10e326cf4c367761e5d05eb467a10e2e1f816e0e",
+        "width": 120,
+        "height": 132
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A40/brute-park-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A40/manifest.json",
+          "recordId": "brute-park-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7642,12 +8069,19 @@
         "path": "squad/art-concepts/remaster/batches/A40/grunt-park-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "a247bce6ebe4d52b72ba14bc8400543b4083619d"
+        "gitBlobSha": "a247bce6ebe4d52b72ba14bc8400543b4083619d",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A40/grunt-park-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A40/manifest.json",
+          "recordId": "grunt-park-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7668,12 +8102,19 @@
         "path": "squad/art-concepts/remaster/batches/A40/runner-park-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "0de7ac627d9c34d4671a266c72dab18fed6665ea"
+        "gitBlobSha": "0de7ac627d9c34d4671a266c72dab18fed6665ea",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A40/runner-park-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A40/manifest.json",
+          "recordId": "runner-park-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7694,12 +8135,19 @@
         "path": "squad/art-concepts/remaster/batches/A40/spit-park-2x-v01.png",
         "mime": "image/png",
         "bytes": 20288,
-        "gitBlobSha": "4c26d22cfa31af3337d17cf99cb4231787e06e54"
+        "gitBlobSha": "4c26d22cfa31af3337d17cf99cb4231787e06e54",
+        "width": 84,
+        "height": 60
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A40/spit-park-2x-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A40/manifest.json",
+          "recordId": "spit-park-2x-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7720,12 +8168,19 @@
         "path": "squad/art-concepts/remaster/batches/A41/boss-normal-11f-v01.png",
         "mime": "image/png",
         "bytes": 135436,
-        "gitBlobSha": "6aa6fc5eef5e5de44199f1b784d6c5fd982ceea0"
+        "gitBlobSha": "6aa6fc5eef5e5de44199f1b784d6c5fd982ceea0",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A41/boss-normal-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A41/manifest.json",
+          "recordId": "boss-normal-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7746,12 +8201,19 @@
         "path": "squad/art-concepts/remaster/batches/A41/boss-rage-11f-v01.png",
         "mime": "image/png",
         "bytes": 135436,
-        "gitBlobSha": "66bba4af0aa45d9f1b90a8f4c6ba8c3b6d3c03d0"
+        "gitBlobSha": "66bba4af0aa45d9f1b90a8f4c6ba8c3b6d3c03d0",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A41/boss-rage-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A41/manifest.json",
+          "recordId": "boss-rage-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7772,12 +8234,19 @@
         "path": "squad/art-concepts/remaster/batches/A42/boss_snow-normal-11f-v01.png",
         "mime": "image/png",
         "bytes": 135391,
-        "gitBlobSha": "64d66a772b10b989534cc3b3748eee25a2a1b2fc"
+        "gitBlobSha": "64d66a772b10b989534cc3b3748eee25a2a1b2fc",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A42/boss_snow-normal-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A42/manifest.json",
+          "recordId": "boss_snow-normal-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -7798,12 +8267,19 @@
         "path": "squad/art-concepts/remaster/batches/A42/boss_snow-rage-11f-v01.png",
         "mime": "image/png",
         "bytes": 135391,
-        "gitBlobSha": "c5bf71ca5f5b69fe68dcf88ce8c6ffc2b18ece22"
+        "gitBlobSha": "c5bf71ca5f5b69fe68dcf88ce8c6ffc2b18ece22",
+        "width": 432,
+        "height": 312
       },
       "sourceRefs": [
         {
           "path": "squad/art-concepts/remaster/batches/A42/boss_snow-rage-11f-v01.png",
           "recordId": "git-tree",
+          "commit": "bf6066eb336309d48741e37386410db613526a69"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A42/manifest.json",
+          "recordId": "boss_snow-rage-11f-v01.png",
           "commit": "bf6066eb336309d48741e37386410db613526a69"
         }
       ],
@@ -25039,6 +25515,3764 @@
         "decision": "White/pink role recognizable. Existing glow/hurt runtime variants retained; derive/verify applied bitmap tint during UX adoption."
       },
       "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A25/manifest.json",
+      "gitBlobSha": "da8d29f82c5e7a3e50872f0e18cb9a8ab1e15578",
+      "metadata": {
+        "id": "A25",
+        "status": "NO-NEW-ART",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-source-v01.png",
+          "sha": "33b1b25a6c9fbd3f2ba4b6ab2a5a77e64090ae0d",
+          "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+        },
+        "selected": [
+          {
+            "scale": 1,
+            "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-size-test-v01.png",
+            "sha": "81393625ccc3589c3c36241cf260e700f83178fb"
+          },
+          {
+            "scale": 2,
+            "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-density2x-test-v01.png",
+            "sha": "cbaf32d76da0d374fbae54fa28ad901ff6180680"
+          }
+        ],
+        "newArtCount": 0,
+        "grid": [
+          3,
+          2
+        ],
+        "cell": [
+          14,
+          14
+        ],
+        "frames": 6,
+        "checks": {
+          "oneXAndTwoXVisual": true,
+          "twoXAlpha": [
+            0,
+            255
+          ],
+          "twoXBounds": [
+            [
+              5,
+              0,
+              22,
+              27
+            ],
+            [
+              5,
+              0,
+              22,
+              27
+            ],
+            [
+              5,
+              0,
+              22,
+              27
+            ],
+            [
+              5,
+              0,
+              22,
+              27
+            ],
+            [
+              5,
+              0,
+              22,
+              27
+            ],
+            [
+              5,
+              0,
+              22,
+              27
+            ]
+          ],
+          "footline": 27,
+          "allFramesNonempty": true
+        },
+        "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+        "decision": "Olive cap and long rifle from source; slender barrel subtle at 1x, acceptable first pass; muzzle anchor remains runtime check."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A26/manifest.json",
+      "gitBlobSha": "5d68fe07c5e1eb984b86e7ec722381777e0d9118",
+      "metadata": {
+        "id": "A26",
+        "status": "NO-NEW-ART",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-source-v01.png",
+          "sha": "1da20434fc7cdaa6c0d1a58cf5df13d1f00b3ba2",
+          "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+        },
+        "selected": [
+          {
+            "scale": 1,
+            "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-1x-test-v01.png",
+            "sha": "bee1ff5f06f172505f6c63447ab5ea813046f4a3"
+          },
+          {
+            "scale": 2,
+            "path": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-2x-test-v01.png",
+            "sha": "e49c4aa272681e6506669b675b2d7ab761e79d17"
+          }
+        ],
+        "newArtCount": 0,
+        "grid": [
+          3,
+          1
+        ],
+        "cell": [
+          14,
+          15
+        ],
+        "frames": 3,
+        "checks": {
+          "oneXAndTwoXVisual": true,
+          "twoXAlpha": [
+            0,
+            255
+          ],
+          "twoXBounds": [
+            [
+              4,
+              0,
+              23,
+              29
+            ],
+            [
+              4,
+              0,
+              22,
+              29
+            ],
+            [
+              5,
+              0,
+              22,
+              29
+            ]
+          ],
+          "footline": 29,
+          "allFramesNonempty": true
+        },
+        "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+        "decision": "Three front-facing poses, white/pink medic, no cage or attack; hand gesture and sad frame visible."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A27/manifest.json",
+      "gitBlobSha": "65e84c903b9056c352714803ed7fb24518403266",
+      "metadata": {
+        "id": "A27",
+        "status": "NO-NEW-ART",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-source-v01.png",
+          "sha": "1b975b532b2ca823070963b4be2ebb06edaf29df",
+          "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+        },
+        "selected": [
+          {
+            "scale": 1,
+            "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-size-test-14x15-v01.png",
+            "sha": "4454deffcee3ea2a2bbf7c8475c70db46df4879c"
+          },
+          {
+            "scale": 2,
+            "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+            "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+          }
+        ],
+        "newArtCount": 0,
+        "grid": [
+          3,
+          2
+        ],
+        "cell": [
+          14,
+          15
+        ],
+        "frames": 6,
+        "checks": {
+          "oneXAndTwoXVisual": true,
+          "twoXAlpha": [
+            0,
+            255
+          ],
+          "twoXBounds": [
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              2,
+              21,
+              29
+            ],
+            [
+              6,
+              3,
+              21,
+              29
+            ],
+            [
+              5,
+              1,
+              21,
+              29
+            ],
+            [
+              3,
+              2,
+              23,
+              29
+            ],
+            [
+              2,
+              0,
+              24,
+              29
+            ]
+          ],
+          "footline": 29,
+          "allFramesNonempty": true
+        },
+        "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+        "decision": "Green skin/purple clothes, front-facing, 6 poses; retain engine hit/flash/LOD."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A28/manifest.json",
+      "gitBlobSha": "7793b3f15a1ec900c98ce98d910af3157ae5d14a",
+      "metadata": {
+        "id": "A28",
+        "status": "NO-NEW-ART",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-source-v01.png",
+          "sha": "5a346c6261e5b8d955ff95c10a6b2c0cc939371f",
+          "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+        },
+        "selected": [
+          {
+            "scale": 1,
+            "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-size-test-v01.png",
+            "sha": "2e8b957e56151741c678206af93c7b47dbae5b19"
+          },
+          {
+            "scale": 2,
+            "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+            "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+          }
+        ],
+        "newArtCount": 0,
+        "grid": [
+          3,
+          2
+        ],
+        "cell": [
+          14,
+          15
+        ],
+        "frames": 6,
+        "checks": {
+          "oneXAndTwoXVisual": true,
+          "twoXAlpha": [
+            0,
+            255
+          ],
+          "twoXBounds": [
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              23,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              3,
+              0,
+              24,
+              29
+            ],
+            [
+              1,
+              3,
+              25,
+              29
+            ],
+            [
+              0,
+              3,
+              26,
+              29
+            ]
+          ],
+          "footline": 29,
+          "allFramesNonempty": true
+        },
+        "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+        "decision": "Actual clean-grid inspected (505baa30656f2ec2d3ccb3ebceac5be4b496067c); orange-red hat/scarf, running and lunging, no baked dust. Keep engine dust separate."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A29/manifest.json",
+      "gitBlobSha": "1704573e0f3b4bf8c6036dc2ee67a11f6d0afc82",
+      "metadata": {
+        "id": "A29",
+        "status": "CANDIDATE-DONE",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/enemies/spit/spit-density2x-test-v01.png",
+          "sha": "17314b56eeae2695835c6172922fda1a1b1ddb81"
+        },
+        "grid": [
+          3,
+          2
+        ],
+        "cell": [
+          28,
+          30
+        ],
+        "logical": [
+          12,
+          13
+        ],
+        "mapping": [
+          "0",
+          "1",
+          "2",
+          "3 prefire",
+          "4 fire (projectile removed)",
+          null
+        ],
+        "checks": "Actual edited 2x raster and 1x reduction viewed; source binary alpha maintained. Fifth pose restored from previous pose, sixth unused cell transparent.",
+        "limits": "Actual runtime projectile/telegraph timing and LOD not tested.",
+        "method": "Reuse first four poses; restore occluded body region of frame 4 from prior prefire pose, retain closed-eye attack expression and arms. Keep separate runtime projectile."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+          "metadata": {
+            "name": "spit-5f-projectile-separated-v01.png",
+            "sha": "999f80798794e3838202aed0be8ab29f82bb5569",
+            "dimensions": [
+              84,
+              60
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A29.spit.5f.projectile.separated.v01.png.999f80798794"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A30/manifest.json",
+      "gitBlobSha": "8e465e6ae3c9624c830fc119309e9791c0bed53b",
+      "metadata": {
+        "id": "A30",
+        "status": "NO-NEW-ART",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-source-v01.png",
+          "sha": "e844feba2caf32aa029a9f147c8365b28efb81e3",
+          "verification": "Repository tree metadata; actual candidate derivatives below decoded and viewed."
+        },
+        "selected": [
+          {
+            "scale": 1,
+            "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-size-test-v01.png",
+            "sha": "7de76fd24bdc779b14bfdaaa1e7443584bc3b04b"
+          },
+          {
+            "scale": 2,
+            "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+            "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+          }
+        ],
+        "newArtCount": 0,
+        "grid": [
+          2,
+          2
+        ],
+        "cell": [
+          30,
+          33
+        ],
+        "frames": 4,
+        "checks": {
+          "oneXAndTwoXVisual": true,
+          "twoXAlpha": [
+            0,
+            255
+          ],
+          "twoXBounds": [
+            [
+              1,
+              4,
+              58,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ],
+            [
+              0,
+              6,
+              59,
+              65
+            ],
+            [
+              0,
+              5,
+              59,
+              65
+            ]
+          ],
+          "footline": 65,
+          "allFramesNonempty": true
+        },
+        "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+        "decision": "Broad silhouette and front-facing aggressive poses; 4 frames, no new art needed. Runtime collision box and LOD remain unchanged."
+      },
+      "records": [],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A31/manifest.json",
+      "gitBlobSha": "904adb4f28f6574b517508809e71b81ffa6d34e4",
+      "metadata": {
+        "id": "A31",
+        "region": "snow",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/art.js",
+          "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+        },
+        "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval.",
+        "remaining": [
+          "far/mid existing candidates: seam and live-view checks; props world-scale and 390×844 validation"
+        ],
+        "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/snow-road-tile-v01.png",
+          "metadata": {
+            "name": "snow-road-tile-v01.png",
+            "sha": "7900e0382680786711a6058e253ee91a0d86ce52",
+            "dimensions": [
+              32,
+              32
+            ],
+            "kind": "road",
+            "checks": {
+              "alpha": [
+                255,
+                255
+              ],
+              "oppositeEdgesEqual": true,
+              "Lstar": [
+                35.44,
+                38.69,
+                41.26
+              ],
+              "minSemanticDeltaE76": 41.89
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A31.snow.road.tile.v01.png.7900e0382680"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/snow-ground-tile-v01.png",
+          "metadata": {
+            "name": "snow-ground-tile-v01.png",
+            "sha": "05979b2570099be38cdf7d68f6540122adc0c95d",
+            "dimensions": [
+              32,
+              32
+            ],
+            "kind": "ground",
+            "checks": {
+              "alpha": [
+                255,
+                255
+              ],
+              "oppositeEdgesEqual": true,
+              "Lstar": [
+                91.95,
+                94.74,
+                97.21
+              ],
+              "minSemanticDeltaE76": 39.74
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A31.snow.ground.tile.v01.png.05979b257009"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/pine-64-v01.png",
+          "metadata": {
+            "name": "pine-64-v01.png",
+            "sha": "83dfd64428912f58be8fb5395001c59260725ac4",
+            "dimensions": [
+              64,
+              64
+            ],
+            "kind": "pine",
+            "anchor": [
+              32,
+              59
+            ],
+            "bounds": [
+              12,
+              6,
+              47,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A31.pine.64.v01.png.83dfd6442891"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/pine2-64-v01.png",
+          "metadata": {
+            "name": "pine2-64-v01.png",
+            "sha": "b79cf0a33743ff2843129ade52b4bff14dd54057",
+            "dimensions": [
+              64,
+              64
+            ],
+            "kind": "pine2",
+            "anchor": [
+              32,
+              59
+            ],
+            "bounds": [
+              15,
+              21,
+              44,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A31.pine2.64.v01.png.b79cf0a33743"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/snowman-64-v01.png",
+          "metadata": {
+            "name": "snowman-64-v01.png",
+            "sha": "63ce8300c446ecbe7357bc1ae5b62e2dbbf63f86",
+            "dimensions": [
+              64,
+              64
+            ],
+            "kind": "snowman",
+            "anchor": [
+              32,
+              59
+            ],
+            "bounds": [
+              17,
+              9,
+              46,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A31.snowman.64.v01.png.63ce8300c446"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/ice-64-v01.png",
+          "metadata": {
+            "name": "ice-64-v01.png",
+            "sha": "f8930b97d1a1909b0b9e0dd08e0a184837a1be31",
+            "dimensions": [
+              64,
+              64
+            ],
+            "kind": "ice",
+            "anchor": [
+              32,
+              59
+            ],
+            "bounds": [
+              11,
+              36,
+              52,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A31.ice.64.v01.png.f8930b97d1a1"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A31/drift-64-v01.png",
+          "metadata": {
+            "name": "drift-64-v01.png",
+            "sha": "59c4a6a9f4d737ad70e72b5c971229ddf0663d45",
+            "dimensions": [
+              64,
+              64
+            ],
+            "kind": "drift",
+            "anchor": [
+              32,
+              59
+            ],
+            "bounds": [
+              14,
+              46,
+              47,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "source": "art.js PROP_PAL and matching original logical sprite, hand-drawn expanded pixel-grid reinterpretation; world scale remains UX"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A31.drift.64.v01.png.59c4a6a9f4d7"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A32/manifest.json",
+      "gitBlobSha": "2e6dafbe4150e669c45c96a23999713940bbcc82",
+      "metadata": {
+        "id": "A32",
+        "region": "city",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/biomes.js",
+          "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+        },
+        "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval.",
+        "remaining": [
+          "Visual quality at 390×844, actual world height, parallax seams and adoption checks; X-U5/X-U7 approval pending. Original code sprite fallback remains."
+        ],
+        "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/city-road-tile-v01.png",
+          "metadata": {
+            "name": "city-road-tile-v01.png",
+            "sha": "9d2e06e83a7b2b8c7fea8943d3bf83aeae8d6bec",
+            "dimensions": [
+              32,
+              32
+            ],
+            "kind": "road",
+            "checks": {
+              "alpha": [
+                255,
+                255
+              ],
+              "oppositeEdgesEqual": true,
+              "Lstar": [
+                30.32,
+                33.36,
+                35.88
+              ],
+              "minSemanticDeltaE76": 47.63
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A32.city.road.tile.v01.png.9d2e06e83a7b"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/city-ground-tile-v01.png",
+          "metadata": {
+            "name": "city-ground-tile-v01.png",
+            "sha": "5d648bd1213cf8834b7804b5ad9bb3aa1d7a9298",
+            "dimensions": [
+              32,
+              32
+            ],
+            "kind": "ground",
+            "checks": {
+              "alpha": [
+                255,
+                255
+              ],
+              "oppositeEdgesEqual": true,
+              "Lstar": [
+                61.12,
+                64.57,
+                67.17
+              ],
+              "minSemanticDeltaE76": 47.02
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A32.city.ground.tile.v01.png.5d648bd1213c"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/city-far-layer-v01.png",
+          "metadata": {
+            "name": "city-far-layer-v01.png",
+            "sha": "4e2b7a02fdeba474db7bbb9f68f70ebc4a79e4d0",
+            "kind": "far",
+            "dimensions": [
+              192,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "horizontalEdgeEqual": true,
+            "anchor": "bottom row (y=63), x periodic",
+            "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A32.city.far.layer.v01.png.4e2b7a02fdeb"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/city-mid-layer-v01.png",
+          "metadata": {
+            "name": "city-mid-layer-v01.png",
+            "sha": "225e8630962907dcdb2f46a3cba3d6f883b890f4",
+            "kind": "mid",
+            "dimensions": [
+              192,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "horizontalEdgeEqual": true,
+            "anchor": "bottom row (y=63), x periodic",
+            "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A32.city.mid.layer.v01.png.225e86309629"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/car-64-v01.png",
+          "metadata": {
+            "name": "car-64-v01.png",
+            "sha": "01afc62e12580d795de956112c23c504ebd824ce",
+            "kind": "car",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              8,
+              33,
+              55,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              16,
+              9
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A32.car.64.v01.png.01afc62e1258"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/cone-64-v01.png",
+          "metadata": {
+            "name": "cone-64-v01.png",
+            "sha": "15d3f8863a09dd15b83aaf93998244d7d440ee8c",
+            "kind": "cone",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              22,
+              32,
+              41,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              5,
+              7
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A32.cone.64.v01.png.15d3f8863a09"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/lamp-64-v01.png",
+          "metadata": {
+            "name": "lamp-64-v01.png",
+            "sha": "d2fbe4b267283735398929aeb74ca06d2931a133",
+            "kind": "lamp",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              24,
+              22,
+              39,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              8,
+              19
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A32.lamp.64.v01.png.d2fbe4b26728"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/rubble-64-v01.png",
+          "metadata": {
+            "name": "rubble-64-v01.png",
+            "sha": "6b9691eed635451f0820a6d951551859ade1b0c0",
+            "kind": "rubble",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              8,
+              36,
+              55,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              12,
+              6
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A32.rubble.64.v01.png.6b9691eed635"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A32/bin-64-v01.png",
+          "metadata": {
+            "name": "bin-64-v01.png",
+            "sha": "f3651586efcb2ad3cc6af87e13311376378e729c",
+            "kind": "bin",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              18,
+              24,
+              45,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              7,
+              9
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A32.bin.64.v01.png.f3651586efcb"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A33/manifest.json",
+      "gitBlobSha": "a6bdd7676e9283551f3c22c7700c237b7f801103",
+      "metadata": {
+        "id": "A33",
+        "region": "forest",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/biomes.js",
+          "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+        },
+        "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval.",
+        "remaining": [
+          "Visual quality at 390×844, actual world height, parallax seams and adoption checks; X-U5/X-U7 approval pending. Original code sprite fallback remains."
+        ],
+        "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/forest-road-tile-v01.png",
+          "metadata": {
+            "name": "forest-road-tile-v01.png",
+            "sha": "5c224d92ecbc59a5bccbb9c375cad863d286fb54",
+            "dimensions": [
+              32,
+              32
+            ],
+            "kind": "road",
+            "checks": {
+              "alpha": [
+                255,
+                255
+              ],
+              "oppositeEdgesEqual": true,
+              "Lstar": [
+                30.32,
+                33.2,
+                35.86
+              ],
+              "minSemanticDeltaE76": 49.15
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A33.forest.road.tile.v01.png.5c224d92ecbc"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/forest-ground-tile-v01.png",
+          "metadata": {
+            "name": "forest-ground-tile-v01.png",
+            "sha": "cf577e12874eaa72c77b89e648cfcdc4e4d30848",
+            "dimensions": [
+              32,
+              32
+            ],
+            "kind": "ground",
+            "checks": {
+              "alpha": [
+                255,
+                255
+              ],
+              "oppositeEdgesEqual": true,
+              "Lstar": [
+                48.67,
+                51.75,
+                54.48
+              ],
+              "minSemanticDeltaE76": 75.45
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A33.forest.ground.tile.v01.png.cf577e12874e"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/forest-far-layer-v01.png",
+          "metadata": {
+            "name": "forest-far-layer-v01.png",
+            "sha": "83c10cdc77b444de8a4e8ac0c6e27874354fcf58",
+            "kind": "far",
+            "dimensions": [
+              192,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "horizontalEdgeEqual": true,
+            "anchor": "bottom row (y=63), x periodic",
+            "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A33.forest.far.layer.v01.png.83c10cdc77b4"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/forest-mid-layer-v01.png",
+          "metadata": {
+            "name": "forest-mid-layer-v01.png",
+            "sha": "76e48abf8d1ea3a46e480062252285e42c0d8395",
+            "kind": "mid",
+            "dimensions": [
+              192,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "horizontalEdgeEqual": true,
+            "anchor": "bottom row (y=63), x periodic",
+            "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A33.forest.mid.layer.v01.png.76e48abf8d1e"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/shroom-64-v01.png",
+          "metadata": {
+            "name": "shroom-64-v01.png",
+            "sha": "7e60168e1a5ebe72f3b6e7a9991a5a6445726e89",
+            "kind": "shroom",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              8,
+              12,
+              55,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              12,
+              12
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A33.shroom.64.v01.png.7e60168e1a5e"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/shroom2-64-v01.png",
+          "metadata": {
+            "name": "shroom2-64-v01.png",
+            "sha": "0e0f0f7c7cf54f2ac7b9ff5b0e15da035ac3f6ba",
+            "kind": "shroom2",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              10,
+              28,
+              53,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              11,
+              8
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A33.shroom2.64.v01.png.0e0f0f7c7cf5"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/fern-64-v01.png",
+          "metadata": {
+            "name": "fern-64-v01.png",
+            "sha": "dea7dabe21f7484ee3d17b12c1e7e43eedaa3092",
+            "kind": "fern",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              10,
+              28,
+              53,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              11,
+              8
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A33.fern.64.v01.png.dea7dabe21f7"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/log-64-v01.png",
+          "metadata": {
+            "name": "log-64-v01.png",
+            "sha": "18c5649b36e2d682fed890c219a799daaecb9787",
+            "kind": "log",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              11,
+              42,
+              52,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              14,
+              6
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A33.log.64.v01.png.18c5649b36e2"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A33/stump-64-v01.png",
+          "metadata": {
+            "name": "stump-64-v01.png",
+            "sha": "aea94f12d968cdff8654494487b8961d4129d588",
+            "kind": "stump",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              14,
+              32,
+              49,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              9,
+              7
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A33.stump.64.v01.png.aea94f12d968"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A34/manifest.json",
+      "gitBlobSha": "44c701b2b70f5d37c6db8ddbcad1918b3ab4927e",
+      "metadata": {
+        "id": "A34",
+        "region": "lava",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/biomes.js",
+          "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+        },
+        "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval.",
+        "remaining": [
+          "Visual quality at 390×844, actual world height, parallax seams and adoption checks; X-U5/X-U7 approval pending. Original code sprite fallback remains."
+        ],
+        "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/lava-road-tile-v01.png",
+          "metadata": {
+            "name": "lava-road-tile-v01.png",
+            "sha": "a79823ef1d0adac928b6916094ca10996be94b24",
+            "dimensions": [
+              32,
+              32
+            ],
+            "kind": "road",
+            "checks": {
+              "alpha": [
+                255,
+                255
+              ],
+              "oppositeEdgesEqual": true,
+              "Lstar": [
+                35.34,
+                38.6,
+                41.18
+              ],
+              "minSemanticDeltaE76": 47.02
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A34.lava.road.tile.v01.png.a79823ef1d0a"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/lava-ground-tile-v01.png",
+          "metadata": {
+            "name": "lava-ground-tile-v01.png",
+            "sha": "140e2e8670a04eed3b8142b375d2046da9d96d66",
+            "dimensions": [
+              32,
+              32
+            ],
+            "kind": "ground",
+            "checks": {
+              "alpha": [
+                255,
+                255
+              ],
+              "oppositeEdgesEqual": true,
+              "Lstar": [
+                17.61,
+                21.11,
+                24.92
+              ],
+              "minSemanticDeltaE76": 48.25
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A34.lava.ground.tile.v01.png.140e2e8670a0"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/lava-far-layer-v01.png",
+          "metadata": {
+            "name": "lava-far-layer-v01.png",
+            "sha": "612fcf420562470ce0d4c6bbd42008bcf19b8de9",
+            "kind": "far",
+            "dimensions": [
+              192,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "horizontalEdgeEqual": true,
+            "anchor": "bottom row (y=63), x periodic",
+            "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A34.lava.far.layer.v01.png.612fcf420562"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/lava-mid-layer-v01.png",
+          "metadata": {
+            "name": "lava-mid-layer-v01.png",
+            "sha": "1beebf58a0682ceace3b7a283cfed729ae0c7da8",
+            "kind": "mid",
+            "dimensions": [
+              192,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "horizontalEdgeEqual": true,
+            "anchor": "bottom row (y=63), x periodic",
+            "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A34.lava.mid.layer.v01.png.1beebf58a068"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/lavarock-64-v01.png",
+          "metadata": {
+            "name": "lavarock-64-v01.png",
+            "sha": "b43efe460110d4a48c4c3f2a984c346d3bff3324",
+            "kind": "lavarock",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              12,
+              32,
+              51,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              10,
+              7
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A34.lavarock.64.v01.png.b43efe460110"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/vent-64-v01.png",
+          "metadata": {
+            "name": "vent-64-v01.png",
+            "sha": "ab8a1dea96590f8760da358d82f9a4724bd7dc14",
+            "kind": "vent",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              14,
+              24,
+              49,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              9,
+              9
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A34.vent.64.v01.png.ab8a1dea9659"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/spike-64-v01.png",
+          "metadata": {
+            "name": "spike-64-v01.png",
+            "sha": "2568dbf387b96da773fc3bd0662a761597f0f7ca",
+            "kind": "spike",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              18,
+              12,
+              45,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              7,
+              12
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A34.spike.64.v01.png.2568dbf387b9"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/pool-64-v01.png",
+          "metadata": {
+            "name": "pool-64-v01.png",
+            "sha": "a7cddf1c622f973022a721a0d3daae20943c3be5",
+            "kind": "pool",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              8,
+              48,
+              55,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              16,
+              4
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A34.pool.64.v01.png.a7cddf1c622f"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A34/deadtree-64-v01.png",
+          "metadata": {
+            "name": "deadtree-64-v01.png",
+            "sha": "1b975504ee8a802033f5d191ef1d5fe8ef47cd3f",
+            "kind": "deadtree",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              18,
+              18,
+              44,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              11,
+              14
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A34.deadtree.64.v01.png.1b975504ee8a"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A35/manifest.json",
+      "gitBlobSha": "0e085da1dba55a8a1bbdc95c49c0f54450106eb0",
+      "metadata": {
+        "id": "A35",
+        "region": "park",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/biomes.js",
+          "ref": "7cbae21131c466473f2164fd30b568ce169e35b4"
+        },
+        "limits": "No live 390×844 comparison or runtime integration. L* and CIE76 are candidate measurements, not renderer acceptance. Existing code retained. HOLD until X-U5/X-U7 approval.",
+        "remaining": [
+          "Visual quality at 390×844, actual world height, parallax seams and adoption checks; X-U5/X-U7 approval pending. Original code sprite fallback remains."
+        ],
+        "method": "Code-derived independent texture candidate; deterministic clustered pixel grain, original biome hue family, opaque seamless opposite edges. Code color reference only; not a screenshot-derived asset."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/park-road-tile-v01.png",
+          "metadata": {
+            "name": "park-road-tile-v01.png",
+            "sha": "442389888f253458d5fb3f9a50e7ce696fd55400",
+            "dimensions": [
+              32,
+              32
+            ],
+            "kind": "road",
+            "checks": {
+              "alpha": [
+                255,
+                255
+              ],
+              "oppositeEdgesEqual": true,
+              "Lstar": [
+                30.05,
+                32.98,
+                35.59
+              ],
+              "minSemanticDeltaE76": 38.23
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A35.park.road.tile.v01.png.442389888f25"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/park-ground-tile-v01.png",
+          "metadata": {
+            "name": "park-ground-tile-v01.png",
+            "sha": "0b7827c0790f8c7bcf82c42a50034d31ce7ec92e",
+            "dimensions": [
+              32,
+              32
+            ],
+            "kind": "ground",
+            "checks": {
+              "alpha": [
+                255,
+                255
+              ],
+              "oppositeEdgesEqual": true,
+              "Lstar": [
+                33.68,
+                36.54,
+                39.1
+              ],
+              "minSemanticDeltaE76": 29.98
+            }
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A35.park.ground.tile.v01.png.0b7827c0790f"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/park-far-layer-v01.png",
+          "metadata": {
+            "name": "park-far-layer-v01.png",
+            "sha": "9e638298363c060bbef528ccc992afa611e48783",
+            "kind": "far",
+            "dimensions": [
+              192,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "horizontalEdgeEqual": true,
+            "anchor": "bottom row (y=63), x periodic",
+            "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A35.park.far.layer.v01.png.9e638298363c"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/park-mid-layer-v01.png",
+          "metadata": {
+            "name": "park-mid-layer-v01.png",
+            "sha": "cbd1c9899dfc834e1c75608d2cbc05611a76fee1",
+            "kind": "mid",
+            "dimensions": [
+              192,
+              64
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "horizontalEdgeEqual": true,
+            "anchor": "bottom row (y=63), x periodic",
+            "method": "Hand-composed independent pixel layer following region's ground.js silhouette grammar and biomes.js palette; no full-scene or other region reference. Code-derived candidate, not a captured reference."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A35.park.mid.layer.v01.png.cbd1c9899dfc"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/balloon-64-v01.png",
+          "metadata": {
+            "name": "balloon-64-v01.png",
+            "sha": "7589394bea4bce5d34828245ddc609f372668e6f",
+            "kind": "balloon",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              18,
+              9,
+              44,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              9,
+              17
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A35.balloon.64.v01.png.7589394bea4b"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/booth-64-v01.png",
+          "metadata": {
+            "name": "booth-64-v01.png",
+            "sha": "585d21df4bd572063ff5faa3d68dc1da84e56723",
+            "kind": "booth",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              11,
+              21,
+              49,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              14,
+              13
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A35.booth.64.v01.png.585d21df4bd5"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/lamp2-64-v01.png",
+          "metadata": {
+            "name": "lamp2-64-v01.png",
+            "sha": "cd77cb480f7787040e1077cc7bb5446175f4aabc",
+            "kind": "lamp2",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              15,
+              12,
+              47,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              11,
+              16
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A35.lamp2.64.v01.png.cd77cb480f77"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/popcorn-64-v01.png",
+          "metadata": {
+            "name": "popcorn-64-v01.png",
+            "sha": "4b8fd660df47a077a2bd4bef0554b337d73fb58e",
+            "kind": "popcorn",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              16,
+              12,
+              51,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              10,
+              12
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A35.popcorn.64.v01.png.4b8fd660df47"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A35/teddy-64-v01.png",
+          "metadata": {
+            "name": "teddy-64-v01.png",
+            "sha": "767e1c630393abb1ab9573c30f7b36b597a29ab6",
+            "kind": "teddy",
+            "dimensions": [
+              64,
+              64
+            ],
+            "bounds": [
+              16,
+              20,
+              47,
+              59
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "anchor": [
+              32,
+              59
+            ],
+            "sourceLogicalCell": [
+              8,
+              10
+            ],
+            "source": "squad/assets/pix/biomes.js PROP_SHEETS",
+            "method": "Original silhouette and meaningful colors preserved; enlarged pixel-grid with directional contour highlight/shadow. Code-derived conservative fallback, not a new painted master."
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A35.teddy.64.v01.png.767e1c630393"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A36/manifest.json",
+      "gitBlobSha": "e80083d5f7dc1e8177adb87d1132547433258e50",
+      "metadata": {
+        "id": "A36",
+        "region": "snow",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "checks": {
+          "all20PNGsViewed": true,
+          "perFileEncodeDecodeExact": true,
+          "alphaMaskExactSource": true,
+          "boundsAndFootlineUnchangedFromSource": true,
+          "spitGreenSourcePixelsPreserved": 298
+        },
+        "limits": [
+          "Source candidate cell is padded relative to runtime logical frame; mapping/anchors are candidate only and not proven collision-equivalent to code sprite.",
+          "Regional accessory silhouettes (hats, mushrooms, goggles etc.) remain approximate because original alpha is preserved; original code skin remains fallback.",
+          "Exact runtime SPIT_TELL palette, variant a/b, hit flash, semantic color contrast, LOD, animation timing, 390×844 mobile gameplay and performance remain untested.",
+          "X-U5 and 10-U3 approval required before runtime adoption."
+        ],
+        "method": "Decode existing inspected 2x candidate PNGs. Region palette remapping with spatially masked garment/head accent treatment preserving original shading, alpha and animation. Not a new painted master or exact recreation of every code accessory. No projectile baked into spit. No generator reference transfer."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A36/grunt-snow-2x-v01.png",
+          "metadata": {
+            "name": "grunt-snow-2x-v01.png",
+            "sha": "dd8dd4d297a1f6b54bfa9d4cc83fdfd69c232c10",
+            "kind": "grunt",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+              "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 walk contact",
+              "1 walk passing",
+              "2 walk contact",
+              "3 walk passing",
+              "4 lunge windup",
+              "5 lunge"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                6,
+                2,
+                21,
+                29
+              ],
+              [
+                6,
+                2,
+                21,
+                29
+              ],
+              [
+                6,
+                3,
+                21,
+                29
+              ],
+              [
+                5,
+                1,
+                21,
+                29
+              ],
+              [
+                3,
+                2,
+                23,
+                29
+              ],
+              [
+                2,
+                0,
+                24,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 1318,
+            "direction": "서리 피부·보라/청록"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A36.grunt.snow.2x.v01.png.dd8dd4d297a1"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A36/runner-snow-2x-v01.png",
+          "metadata": {
+            "name": "runner-snow-2x-v01.png",
+            "sha": "81e0d67fc379aa146c9b1ed9e5fffb53114bd3c4",
+            "kind": "runner",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+              "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 walk contact",
+              "1 walk passing",
+              "2 walk contact",
+              "3 walk passing",
+              "4 lunge windup",
+              "5 lunge"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                3,
+                0,
+                23,
+                29
+              ],
+              [
+                3,
+                0,
+                23,
+                29
+              ],
+              [
+                3,
+                0,
+                24,
+                29
+              ],
+              [
+                3,
+                0,
+                24,
+                29
+              ],
+              [
+                1,
+                3,
+                25,
+                29
+              ],
+              [
+                0,
+                3,
+                26,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 1369,
+            "direction": "연두 피부·주황·고글색 포인트"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A36.runner.snow.2x.v01.png.81e0d67fc379"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A36/spit-snow-2x-v01.png",
+          "metadata": {
+            "name": "spit-snow-2x-v01.png",
+            "sha": "a2a15a1ec0fb9f84beadf3c7947ef9ad64435038",
+            "kind": "spit",
+            "source": {
+              "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+              "sha": "999f80798794e3838202aed0be8ab29f82bb5569"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 idle",
+              "1 inflate",
+              "2 cheeks",
+              "3 prefire",
+              "4 fire projectile separated",
+              null
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                5,
+                1,
+                21,
+                29
+              ],
+              [
+                5,
+                0,
+                21,
+                29
+              ],
+              [
+                5,
+                0,
+                21,
+                29
+              ],
+              [
+                2,
+                2,
+                24,
+                29
+              ],
+              [
+                2,
+                2,
+                25,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 935,
+            "protectedGreenSourcePixels": 298,
+            "direction": "보라 피부·분홍 귀마개색 포인트"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A36.spit.snow.2x.v01.png.a2a15a1ec0fb"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A36/brute-snow-2x-v01.png",
+          "metadata": {
+            "name": "brute-snow-2x-v01.png",
+            "sha": "912fd0000a16a34c1ff8ce089842e308ef209c2e",
+            "kind": "brute",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+              "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+            },
+            "dimensions": [
+              120,
+              132
+            ],
+            "cell": [
+              60,
+              66
+            ],
+            "grid": [
+              2,
+              2
+            ],
+            "mapping": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                1,
+                4,
+                58,
+                65
+              ],
+              [
+                0,
+                5,
+                59,
+                65
+              ],
+              [
+                0,
+                6,
+                59,
+                65
+              ],
+              [
+                0,
+                5,
+                59,
+                65
+              ]
+            ],
+            "footline": 65,
+            "anchorCandidate": [
+              30,
+              65
+            ],
+            "changedOpaquePixels": 6074,
+            "direction": "서리 피부·흰 털옷·갈색 머리"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A36.brute.snow.2x.v01.png.912fd0000a16"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A37/manifest.json",
+      "gitBlobSha": "76fb92cfe40c0dadecabe05c87efd8e5e561d6d1",
+      "metadata": {
+        "id": "A37",
+        "region": "city",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "checks": {
+          "all20PNGsViewed": true,
+          "perFileEncodeDecodeExact": true,
+          "alphaMaskExactSource": true,
+          "boundsAndFootlineUnchangedFromSource": true,
+          "spitGreenSourcePixelsPreserved": 298
+        },
+        "limits": [
+          "Source candidate cell is padded relative to runtime logical frame; mapping/anchors are candidate only and not proven collision-equivalent to code sprite.",
+          "Regional accessory silhouettes (hats, mushrooms, goggles etc.) remain approximate because original alpha is preserved; original code skin remains fallback.",
+          "Exact runtime SPIT_TELL palette, variant a/b, hit flash, semantic color contrast, LOD, animation timing, 390×844 mobile gameplay and performance remain untested.",
+          "X-U5 and 10-U3 approval required before runtime adoption."
+        ],
+        "method": "Decode existing inspected 2x candidate PNGs. Region palette remapping with spatially masked garment/head accent treatment preserving original shading, alpha and animation. Not a new painted master or exact recreation of every code accessory. No projectile baked into spit. No generator reference transfer."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A37/grunt-city-2x-v01.png",
+          "metadata": {
+            "name": "grunt-city-2x-v01.png",
+            "sha": "55fc1a7ba6b545dc0da50750c968266e879827bf",
+            "kind": "grunt",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+              "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 walk contact",
+              "1 walk passing",
+              "2 walk contact",
+              "3 walk passing",
+              "4 lunge windup",
+              "5 lunge"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                6,
+                2,
+                21,
+                29
+              ],
+              [
+                6,
+                2,
+                21,
+                29
+              ],
+              [
+                6,
+                3,
+                21,
+                29
+              ],
+              [
+                5,
+                1,
+                21,
+                29
+              ],
+              [
+                3,
+                2,
+                23,
+                29
+              ],
+              [
+                2,
+                0,
+                24,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 1318,
+            "direction": "흰 셔츠·보라 넥타이색"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A37.grunt.city.2x.v01.png.55fc1a7ba6b5"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A37/runner-city-2x-v01.png",
+          "metadata": {
+            "name": "runner-city-2x-v01.png",
+            "sha": "8dfc0cdacb7c1a9e8153790ce16042a8ac877c38",
+            "kind": "runner",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+              "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 walk contact",
+              "1 walk passing",
+              "2 walk contact",
+              "3 walk passing",
+              "4 lunge windup",
+              "5 lunge"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                3,
+                0,
+                23,
+                29
+              ],
+              [
+                3,
+                0,
+                23,
+                29
+              ],
+              [
+                3,
+                0,
+                24,
+                29
+              ],
+              [
+                3,
+                0,
+                24,
+                29
+              ],
+              [
+                1,
+                3,
+                25,
+                29
+              ],
+              [
+                0,
+                3,
+                26,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 1369,
+            "direction": "주황 후드·청록 포인트"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A37.runner.city.2x.v01.png.8dfc0cdacb7c"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A37/spit-city-2x-v01.png",
+          "metadata": {
+            "name": "spit-city-2x-v01.png",
+            "sha": "add2611ee6884f9c3af69a382dc6dfc4363e4486",
+            "kind": "spit",
+            "source": {
+              "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+              "sha": "999f80798794e3838202aed0be8ab29f82bb5569"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 idle",
+              "1 inflate",
+              "2 cheeks",
+              "3 prefire",
+              "4 fire projectile separated",
+              null
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                5,
+                1,
+                21,
+                29
+              ],
+              [
+                5,
+                0,
+                21,
+                29
+              ],
+              [
+                5,
+                0,
+                21,
+                29
+              ],
+              [
+                2,
+                2,
+                24,
+                29
+              ],
+              [
+                2,
+                2,
+                25,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 935,
+            "protectedGreenSourcePixels": 298,
+            "direction": "노란 모자색·회색 옷"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A37.spit.city.2x.v01.png.add2611ee688"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A37/brute-city-2x-v01.png",
+          "metadata": {
+            "name": "brute-city-2x-v01.png",
+            "sha": "e25bda5f2bc33eef8026201c781c247ae281739f",
+            "kind": "brute",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+              "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+            },
+            "dimensions": [
+              120,
+              132
+            ],
+            "cell": [
+              60,
+              66
+            ],
+            "grid": [
+              2,
+              2
+            ],
+            "mapping": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                1,
+                4,
+                58,
+                65
+              ],
+              [
+                0,
+                5,
+                59,
+                65
+              ],
+              [
+                0,
+                6,
+                59,
+                65
+              ],
+              [
+                0,
+                5,
+                59,
+                65
+              ]
+            ],
+            "footline": 65,
+            "anchorCandidate": [
+              30,
+              65
+            ],
+            "changedOpaquePixels": 6074,
+            "direction": "노란 안전모색·무채색 작업복"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A37.brute.city.2x.v01.png.e25bda5f2bc3"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A38/manifest.json",
+      "gitBlobSha": "ef3130efd4891ab79db97c964bbe9b699d6ef024",
+      "metadata": {
+        "id": "A38",
+        "region": "forest",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "checks": {
+          "all20PNGsViewed": true,
+          "perFileEncodeDecodeExact": true,
+          "alphaMaskExactSource": true,
+          "boundsAndFootlineUnchangedFromSource": true,
+          "spitGreenSourcePixelsPreserved": 298
+        },
+        "limits": [
+          "Source candidate cell is padded relative to runtime logical frame; mapping/anchors are candidate only and not proven collision-equivalent to code sprite.",
+          "Regional accessory silhouettes (hats, mushrooms, goggles etc.) remain approximate because original alpha is preserved; original code skin remains fallback.",
+          "Exact runtime SPIT_TELL palette, variant a/b, hit flash, semantic color contrast, LOD, animation timing, 390×844 mobile gameplay and performance remain untested.",
+          "X-U5 and 10-U3 approval required before runtime adoption."
+        ],
+        "method": "Decode existing inspected 2x candidate PNGs. Region palette remapping with spatially masked garment/head accent treatment preserving original shading, alpha and animation. Not a new painted master or exact recreation of every code accessory. No projectile baked into spit. No generator reference transfer."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A38/grunt-forest-2x-v01.png",
+          "metadata": {
+            "name": "grunt-forest-2x-v01.png",
+            "sha": "12962fc79c1dc7c5d6d4bc150c3752b6331f1b58",
+            "kind": "grunt",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+              "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 walk contact",
+              "1 walk passing",
+              "2 walk contact",
+              "3 walk passing",
+              "4 lunge windup",
+              "5 lunge"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                6,
+                2,
+                21,
+                29
+              ],
+              [
+                6,
+                2,
+                21,
+                29
+              ],
+              [
+                6,
+                3,
+                21,
+                29
+              ],
+              [
+                5,
+                1,
+                21,
+                29
+              ],
+              [
+                3,
+                2,
+                23,
+                29
+              ],
+              [
+                2,
+                0,
+                24,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 1318,
+            "direction": "녹색 잎옷·보라 머리 포인트"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A38.grunt.forest.2x.v01.png.12962fc79c1d"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A38/runner-forest-2x-v01.png",
+          "metadata": {
+            "name": "runner-forest-2x-v01.png",
+            "sha": "cf4d359987715ffaa908f1088f67878dec6a3ea8",
+            "kind": "runner",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+              "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 walk contact",
+              "1 walk passing",
+              "2 walk contact",
+              "3 walk passing",
+              "4 lunge windup",
+              "5 lunge"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                3,
+                0,
+                23,
+                29
+              ],
+              [
+                3,
+                0,
+                23,
+                29
+              ],
+              [
+                3,
+                0,
+                24,
+                29
+              ],
+              [
+                3,
+                0,
+                24,
+                29
+              ],
+              [
+                1,
+                3,
+                25,
+                29
+              ],
+              [
+                0,
+                3,
+                26,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 1369,
+            "direction": "연두 피부·주황·덩굴색"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A38.runner.forest.2x.v01.png.cf4d35998771"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A38/spit-forest-2x-v01.png",
+          "metadata": {
+            "name": "spit-forest-2x-v01.png",
+            "sha": "6f2a7b9ce1f43bf681e132ef610edb9de22e2dfd",
+            "kind": "spit",
+            "source": {
+              "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+              "sha": "999f80798794e3838202aed0be8ab29f82bb5569"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 idle",
+              "1 inflate",
+              "2 cheeks",
+              "3 prefire",
+              "4 fire projectile separated",
+              null
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                5,
+                1,
+                21,
+                29
+              ],
+              [
+                5,
+                0,
+                21,
+                29
+              ],
+              [
+                5,
+                0,
+                21,
+                29
+              ],
+              [
+                2,
+                2,
+                24,
+                29
+              ],
+              [
+                2,
+                2,
+                25,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 935,
+            "protectedGreenSourcePixels": 298,
+            "direction": "크림 몸·갈색 머리"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A38.spit.forest.2x.v01.png.6f2a7b9ce1f4"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A38/brute-forest-2x-v01.png",
+          "metadata": {
+            "name": "brute-forest-2x-v01.png",
+            "sha": "147db875fa0b6f226276aca3b2124e11384df227",
+            "kind": "brute",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+              "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+            },
+            "dimensions": [
+              120,
+              132
+            ],
+            "cell": [
+              60,
+              66
+            ],
+            "grid": [
+              2,
+              2
+            ],
+            "mapping": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                1,
+                4,
+                58,
+                65
+              ],
+              [
+                0,
+                5,
+                59,
+                65
+              ],
+              [
+                0,
+                6,
+                59,
+                65
+              ],
+              [
+                0,
+                5,
+                59,
+                65
+              ]
+            ],
+            "footline": 65,
+            "anchorCandidate": [
+              30,
+              65
+            ],
+            "changedOpaquePixels": 6124,
+            "direction": "이끼색 머리와 갈색 껍질옷"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A38.brute.forest.2x.v01.png.147db875fa0b"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A39/manifest.json",
+      "gitBlobSha": "f275a873b98af5f02a45c4869b308294eb7fc63a",
+      "metadata": {
+        "id": "A39",
+        "region": "lava",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "checks": {
+          "all20PNGsViewed": true,
+          "perFileEncodeDecodeExact": true,
+          "alphaMaskExactSource": true,
+          "boundsAndFootlineUnchangedFromSource": true,
+          "spitGreenSourcePixelsPreserved": 298
+        },
+        "limits": [
+          "Source candidate cell is padded relative to runtime logical frame; mapping/anchors are candidate only and not proven collision-equivalent to code sprite.",
+          "Regional accessory silhouettes (hats, mushrooms, goggles etc.) remain approximate because original alpha is preserved; original code skin remains fallback.",
+          "Exact runtime SPIT_TELL palette, variant a/b, hit flash, semantic color contrast, LOD, animation timing, 390×844 mobile gameplay and performance remain untested.",
+          "X-U5 and 10-U3 approval required before runtime adoption."
+        ],
+        "method": "Decode existing inspected 2x candidate PNGs. Region palette remapping with spatially masked garment/head accent treatment preserving original shading, alpha and animation. Not a new painted master or exact recreation of every code accessory. No projectile baked into spit. No generator reference transfer."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A39/grunt-lava-2x-v01.png",
+          "metadata": {
+            "name": "grunt-lava-2x-v01.png",
+            "sha": "1a72a1eb54efad75458a8b3a88e5e8fee3dfc574",
+            "kind": "grunt",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+              "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 walk contact",
+              "1 walk passing",
+              "2 walk contact",
+              "3 walk passing",
+              "4 lunge windup",
+              "5 lunge"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                6,
+                2,
+                21,
+                29
+              ],
+              [
+                6,
+                2,
+                21,
+                29
+              ],
+              [
+                6,
+                3,
+                21,
+                29
+              ],
+              [
+                5,
+                1,
+                21,
+                29
+              ],
+              [
+                3,
+                2,
+                23,
+                29
+              ],
+              [
+                2,
+                0,
+                24,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 1318,
+            "direction": "잿빛 피부·불씨색·보라 옷"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A39.grunt.lava.2x.v01.png.1a72a1eb54ef"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A39/runner-lava-2x-v01.png",
+          "metadata": {
+            "name": "runner-lava-2x-v01.png",
+            "sha": "8b760779a08cec9c8af9fee678b7b15149b5fd45",
+            "kind": "runner",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+              "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 walk contact",
+              "1 walk passing",
+              "2 walk contact",
+              "3 walk passing",
+              "4 lunge windup",
+              "5 lunge"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                3,
+                0,
+                23,
+                29
+              ],
+              [
+                3,
+                0,
+                23,
+                29
+              ],
+              [
+                3,
+                0,
+                24,
+                29
+              ],
+              [
+                3,
+                0,
+                24,
+                29
+              ],
+              [
+                1,
+                3,
+                25,
+                29
+              ],
+              [
+                0,
+                3,
+                26,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 1369,
+            "direction": "재색 피부·주황·노란 불씨색"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A39.runner.lava.2x.v01.png.8b760779a08c"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A39/spit-lava-2x-v01.png",
+          "metadata": {
+            "name": "spit-lava-2x-v01.png",
+            "sha": "e02f2f30e659adb385fedeecf470db1d68bf53b2",
+            "kind": "spit",
+            "source": {
+              "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+              "sha": "999f80798794e3838202aed0be8ab29f82bb5569"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 idle",
+              "1 inflate",
+              "2 cheeks",
+              "3 prefire",
+              "4 fire projectile separated",
+              null
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                5,
+                1,
+                21,
+                29
+              ],
+              [
+                5,
+                0,
+                21,
+                29
+              ],
+              [
+                5,
+                0,
+                21,
+                29
+              ],
+              [
+                2,
+                2,
+                24,
+                29
+              ],
+              [
+                2,
+                2,
+                25,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 935,
+            "protectedGreenSourcePixels": 298,
+            "direction": "보라 피부·흑요석색 옷"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A39.spit.lava.2x.v01.png.e02f2f30e659"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A39/brute-lava-2x-v01.png",
+          "metadata": {
+            "name": "brute-lava-2x-v01.png",
+            "sha": "cc918e114ca76e81d79aa073f46c78f68e2e4297",
+            "kind": "brute",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+              "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+            },
+            "dimensions": [
+              120,
+              132
+            ],
+            "cell": [
+              60,
+              66
+            ],
+            "grid": [
+              2,
+              2
+            ],
+            "mapping": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                1,
+                4,
+                58,
+                65
+              ],
+              [
+                0,
+                5,
+                59,
+                65
+              ],
+              [
+                0,
+                6,
+                59,
+                65
+              ],
+              [
+                0,
+                5,
+                59,
+                65
+              ]
+            ],
+            "footline": 65,
+            "anchorCandidate": [
+              30,
+              65
+            ],
+            "changedOpaquePixels": 6074,
+            "direction": "재색 피부·현무암 조끼색·불씨색"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A39.brute.lava.2x.v01.png.cc918e114ca7"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A40/manifest.json",
+      "gitBlobSha": "1ad32fdf1877c6d52c9d72c8ee2a82a27f351063",
+      "metadata": {
+        "id": "A40",
+        "region": "park",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "checks": {
+          "all20PNGsViewed": true,
+          "perFileEncodeDecodeExact": true,
+          "alphaMaskExactSource": true,
+          "boundsAndFootlineUnchangedFromSource": true,
+          "spitGreenSourcePixelsPreserved": 298
+        },
+        "limits": [
+          "Source candidate cell is padded relative to runtime logical frame; mapping/anchors are candidate only and not proven collision-equivalent to code sprite.",
+          "Regional accessory silhouettes (hats, mushrooms, goggles etc.) remain approximate because original alpha is preserved; original code skin remains fallback.",
+          "Exact runtime SPIT_TELL palette, variant a/b, hit flash, semantic color contrast, LOD, animation timing, 390×844 mobile gameplay and performance remain untested.",
+          "X-U5 and 10-U3 approval required before runtime adoption."
+        ],
+        "method": "Decode existing inspected 2x candidate PNGs. Region palette remapping with spatially masked garment/head accent treatment preserving original shading, alpha and animation. Not a new painted master or exact recreation of every code accessory. No projectile baked into spit. No generator reference transfer."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A40/grunt-park-2x-v01.png",
+          "metadata": {
+            "name": "grunt-park-2x-v01.png",
+            "sha": "a247bce6ebe4d52b72ba14bc8400543b4083619d",
+            "kind": "grunt",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+              "sha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 walk contact",
+              "1 walk passing",
+              "2 walk contact",
+              "3 walk passing",
+              "4 lunge windup",
+              "5 lunge"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                6,
+                2,
+                21,
+                29
+              ],
+              [
+                6,
+                2,
+                21,
+                29
+              ],
+              [
+                6,
+                3,
+                21,
+                29
+              ],
+              [
+                5,
+                1,
+                21,
+                29
+              ],
+              [
+                3,
+                2,
+                23,
+                29
+              ],
+              [
+                2,
+                0,
+                24,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 1318,
+            "direction": "분홍/노랑 머리·보라 옷"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A40.grunt.park.2x.v01.png.a247bce6ebe4"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A40/runner-park-2x-v01.png",
+          "metadata": {
+            "name": "runner-park-2x-v01.png",
+            "sha": "0de7ac627d9c34d4671a266c72dab18fed6665ea",
+            "kind": "runner",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+              "sha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 walk contact",
+              "1 walk passing",
+              "2 walk contact",
+              "3 walk passing",
+              "4 lunge windup",
+              "5 lunge"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                3,
+                0,
+                23,
+                29
+              ],
+              [
+                3,
+                0,
+                23,
+                29
+              ],
+              [
+                3,
+                0,
+                24,
+                29
+              ],
+              [
+                3,
+                0,
+                24,
+                29
+              ],
+              [
+                1,
+                3,
+                25,
+                29
+              ],
+              [
+                0,
+                3,
+                26,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 1369,
+            "direction": "주황/크림 줄무늬"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A40.runner.park.2x.v01.png.0de7ac627d9c"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A40/spit-park-2x-v01.png",
+          "metadata": {
+            "name": "spit-park-2x-v01.png",
+            "sha": "4c26d22cfa31af3337d17cf99cb4231787e06e54",
+            "kind": "spit",
+            "source": {
+              "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+              "sha": "999f80798794e3838202aed0be8ab29f82bb5569"
+            },
+            "dimensions": [
+              84,
+              60
+            ],
+            "cell": [
+              28,
+              30
+            ],
+            "grid": [
+              3,
+              2
+            ],
+            "mapping": [
+              "0 idle",
+              "1 inflate",
+              "2 cheeks",
+              "3 prefire",
+              "4 fire projectile separated",
+              null
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                5,
+                1,
+                21,
+                29
+              ],
+              [
+                5,
+                0,
+                21,
+                29
+              ],
+              [
+                5,
+                0,
+                21,
+                29
+              ],
+              [
+                2,
+                2,
+                24,
+                29
+              ],
+              [
+                2,
+                2,
+                25,
+                29
+              ]
+            ],
+            "footline": 29,
+            "anchorCandidate": [
+              14,
+              29
+            ],
+            "changedOpaquePixels": 935,
+            "protectedGreenSourcePixels": 298,
+            "direction": "분홍 솜사탕색 머리"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A40.spit.park.2x.v01.png.4c26d22cfa31"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A40/brute-park-2x-v01.png",
+          "metadata": {
+            "name": "brute-park-2x-v01.png",
+            "sha": "10e326cf4c367761e5d05eb467a10e2e1f816e0e",
+            "kind": "brute",
+            "source": {
+              "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+              "sha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+            },
+            "dimensions": [
+              120,
+              132
+            ],
+            "cell": [
+              60,
+              66
+            ],
+            "grid": [
+              2,
+              2
+            ],
+            "mapping": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "alpha": "exact source alpha preserved, including transparent unused spit cell",
+            "bounds": [
+              [
+                1,
+                4,
+                58,
+                65
+              ],
+              [
+                0,
+                5,
+                59,
+                65
+              ],
+              [
+                0,
+                6,
+                59,
+                65
+              ],
+              [
+                0,
+                5,
+                59,
+                65
+              ]
+            ],
+            "footline": 65,
+            "anchorCandidate": [
+              30,
+              65
+            ],
+            "changedOpaquePixels": 6074,
+            "direction": "분홍/크림 차력사색 옷"
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A40.brute.park.2x.v01.png.10e326cf4c36"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A41/manifest.json",
+      "gitBlobSha": "ce36983fb4826a36a336e3f188e78a5a4956f88c",
+      "metadata": {
+        "id": "A41",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/bosses.js",
+          "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+          "sheet": "boss"
+        },
+        "checks": {
+          "alpha": "exact source mask verified by re-fetching both committed PNG files and decoding indexed pixels; blank cell transparent",
+          "footline": 101,
+          "anchorRaw": [
+            54,
+            103
+          ],
+          "runtimeOutlinedAnchor": [
+            55,
+            105
+          ],
+          "crownAnchors": [
+            [
+              0,
+              -87,
+              0
+            ],
+            [
+              0,
+              -86,
+              0
+            ],
+            [
+              0,
+              -87,
+              0
+            ],
+            [
+              0,
+              -86,
+              0
+            ],
+            [
+              0,
+              -88,
+              0
+            ],
+            [
+              0,
+              -84,
+              0
+            ],
+            [
+              0,
+              -87,
+              0
+            ],
+            [
+              0,
+              -88,
+              0
+            ],
+            [
+              0,
+              -88,
+              0
+            ],
+            [
+              0,
+              -85,
+              0
+            ],
+            [
+              0,
+              -82,
+              1
+            ]
+          ],
+          "lod": [
+            1,
+            0.75,
+            0.5,
+            0.33
+          ],
+          "lodNonemptyAllPosesBothVariants": true,
+          "normalRageWalk0MeanDeltaE76": 32.59,
+          "normalPaletteMinSemanticDeltaE76": 23.19,
+          "ragePaletteMinSemanticDeltaE76": 16.14,
+          "committedPNGRecheck": {
+            "ref": "ea12181400ecd32b701776aabfd96132f279cca2",
+            "normalAndRage": true,
+            "opaquePixelsPerSheet": 71574,
+            "changedRGBPixelsPerSheet": 17330
+          }
+        },
+        "limits": [
+          "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+          "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+          "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+        ],
+        "method": "Code-rendered frames with directional internal material highlight/shadow and restrained texture; same source alpha and pose geometry. Existing detail palette and outer contour retained. Normal and rage variants use corresponding code palettes with semantic distance guard; no generative image or external reference used."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A41/boss-normal-11f-v01.png",
+          "metadata": {
+            "name": "boss-normal-11f-v01.png",
+            "sha": "6aa6fc5eef5e5de44199f1b784d6c5fd982ceea0",
+            "variant": "normal",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A41.boss.normal.11f.v01.png.6aa6fc5eef5e"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A41/boss-rage-11f-v01.png",
+          "metadata": {
+            "name": "boss-rage-11f-v01.png",
+            "sha": "66bba4af0aa45d9f1b90a8f4c6ba8c3b6d3c03d0",
+            "variant": "rage",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A41.boss.rage.11f.v01.png.66bba4af0aa4"
+        }
+      ],
+      "status": "HOLD"
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A42/manifest.json",
+      "gitBlobSha": "3323a3001c7e84cfc825a89f2eee7f8055d099d9",
+      "metadata": {
+        "id": "A42",
+        "status": "HOLD-CANDIDATE-PREPARED",
+        "runtimeAdoption": false,
+        "source": {
+          "path": "squad/assets/pix/bosses.js",
+          "sha": "314cdd2b0a12fae471614152e95cfe48d897c4d6",
+          "sheet": "boss_snow"
+        },
+        "checks": {
+          "alpha": "exact source mask verified by re-fetching both committed PNG files and decoding indexed pixels; blank cell transparent",
+          "footline": 101,
+          "anchorRaw": [
+            54,
+            103
+          ],
+          "runtimeOutlinedAnchor": [
+            55,
+            105
+          ],
+          "crownAnchors": [
+            [
+              0,
+              -83,
+              0
+            ],
+            [
+              0,
+              -82,
+              0
+            ],
+            [
+              0,
+              -83,
+              0
+            ],
+            [
+              0,
+              -82,
+              0
+            ],
+            null,
+            [
+              0,
+              -80,
+              0
+            ],
+            [
+              0,
+              -83,
+              0
+            ],
+            [
+              0,
+              -84,
+              0
+            ],
+            [
+              0,
+              -84,
+              0
+            ],
+            [
+              0,
+              -81,
+              0
+            ],
+            [
+              0,
+              -78,
+              1
+            ]
+          ],
+          "lod": [
+            1,
+            0.75,
+            0.5,
+            0.33
+          ],
+          "lodNonemptyAllPosesBothVariants": true,
+          "normalRageWalk0MeanDeltaE76": 21.37,
+          "normalPaletteMinSemanticDeltaE76": 17.58,
+          "ragePaletteMinSemanticDeltaE76": 17.58,
+          "committedPNGRecheck": {
+            "ref": "ea12181400ecd32b701776aabfd96132f279cca2",
+            "normalAndRage": true,
+            "opaquePixelsPerSheet": 68906,
+            "changedRGBPixelsPerSheet": 13526
+          }
+        },
+        "limits": [
+          "All normal poses and representative rage poses visually reviewed; both complete sheets decoded and mask-checked; not a full in-engine test.",
+          "No new attack timing, geometry or night/parade/crown/flash raster. Original runtime generation, crown metadata and hit flash remain unchanged.",
+          "Candidate material pass is conservative, not a wholesale redraw. X-U5 and 10-U4 approval and 390×844 visual/performance validation required before adoption."
+        ],
+        "method": "Code-rendered frames with directional internal material highlight/shadow and restrained texture; same source alpha and pose geometry. Existing detail palette and outer contour retained. Normal and rage variants use corresponding code palettes with semantic distance guard; no generative image or external reference used."
+      },
+      "records": [
+        {
+          "path": "squad/art-concepts/remaster/batches/A42/boss_snow-normal-11f-v01.png",
+          "metadata": {
+            "name": "boss_snow-normal-11f-v01.png",
+            "sha": "64d66a772b10b989534cc3b3748eee25a2a1b2fc",
+            "variant": "normal",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A42.boss.snow.normal.11f.v01.png.64d66a772b10"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/A42/boss_snow-rage-11f-v01.png",
+          "metadata": {
+            "name": "boss_snow-rage-11f-v01.png",
+            "sha": "c5bf71ca5f5b69fe68dcf88ce8c6ffc2b18ece22",
+            "variant": "rage",
+            "dimensions": [
+              432,
+              312
+            ],
+            "grid": [
+              4,
+              3
+            ],
+            "cell": [
+              108,
+              104
+            ],
+            "mapping": [
+              "walk0",
+              "walk1",
+              "walk2",
+              "walk3",
+              "windup",
+              "slam",
+              "roar0",
+              "roar1",
+              "stomp0",
+              "stomp1",
+              "dead",
+              null
+            ]
+          },
+          "assetId": "legacy.art.concepts.remaster.batches.A42.boss.snow.rage.11f.v01.png.c5bf71ca5f5b"
+        }
+      ],
       "status": "HOLD"
     }
   ]
