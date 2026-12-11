@@ -32,18 +32,19 @@ expireAlarms(game, newDay):                                // settlement 하루 
      auto → 비용 없이 판정(resolveAuto와 같은 R·odds·unitRoll 키): 성공 → success(a, "auto")
              실패 → penalty(a); close(expired, "expire")   // 기한이 지났으므로 retryAfterFailure와 무관하게 닫는다
 ```
-- 같은 def의 open 인스턴스는 1개. blocking def의 open 인스턴스가 있으면 출격 `blocked`(fact alarm-blocking). 첫 경보의 차단 여부는 데이터(UD-02).
+- 같은 def의 open 인스턴스는 1개. blocking def의 open 인스턴스가 있으면 출격 `blocked`(fact alarm-blocking).
+- **필수 경보(UD-02, 2026-12-11 결정)**: P02 L5 첫 경보는 `mandatory:true`. parseCatalog가 mandatory ⇒ blocking ∧ expireAfterDays=null ∧ retryAfterFailure를 강제한다 → 해결 전 출격 차단, 만료 없음, 패배해도 다시 열림. 이후 주기 경보는 데이터(대개 비차단·비필수).
 
 ## 3. 대응 3경로 (DF04, Q03)
 
 ```
 start-defense(alarmId):            feature defense-direct, a.state open, a.activeRunId null
   runSeq += 1; runId; a.attempts += 1; a.activeRunId = runId
-  launch DefenseConfig{mode:"defense", runId, rulesId, catalogId, seed: deriveSeed(saveSeed, "run", runSeq),
+  launch DefenseConfig{mode:"defense", runId, catalogId, seed: deriveSeed(saveSeed, "run", runSeq),
          alarmId, encounterId: def.encounterId, guard: buildGuardSnapshot(game), loadout: buildLoadoutSnapshot(game),
          maxTicks: encounter.maxTicks}
 
-auto-defend(alarmId):              feature defense-auto, open, activeRunId null, pay(defenseRules.autoCost)
+auto-defend(alarmId):              def.mandatory → locked(UD-02: 직접 방어만); feature defense-auto, open, activeRunId null, pay(defenseRules.autoCost)
   resolveAuto(a, paid=true)
 resolveAuto(a):
   R = (guardPower(game) + facilityPower(game)) / def.threat
@@ -51,7 +52,8 @@ resolveAuto(a):
   u = unitRoll(saveSeed, "auto-defense", alarmId, a.attempts); a.attempts += 1
   u < p → success(a, "auto")   else failure(a, "auto")
 
-delegate-defense(alarmId):         feature defense-delegate, open, activeRunId null, pay(defenseRules.delegateCost)
+delegate-defense(alarmId):         def.mandatory → locked; feature defense-delegate, open, activeRunId null, pay(defenseRules.delegateCost)
+                                   // 위임은 경보별 수동 명령만(UD-07). 상시 자동 위임 설정 없음
   success(a, "delegate")
 
 settlement(defense result):        a.activeRunId = null
@@ -67,6 +69,7 @@ penalty(a): a.penalized ? 무시 : 효과 적용, penalized=true
    lose-currency{currencyId, frac, max}: wallet -= min(max, floor(wallet × frac))
 close: state, closedBy, closedDay = day; 닫힌 기록 32개 초과 시 closedDay asc 삭제
 ```
+시간(UD-06): 방어전·자동 방어·위임은 day를 소비하지 않는다(DD21) — 방어 결과 정산은 day를 올리지 않고, auto/delegate는 명령이라 settlement를 거치지 않는다.
 경합(Q03): `activeRunId ≠ null`이면 auto/delegate는 busy, 만료는 보류. 같은 경보 해결은 1회(open 상태에서만 전이). 비용 지불은 성공/실패와 무관하게 1회(명령 receipt로 멱등). 재화 부족 = insufficient(상태 무변경).
 
 `guardPower = Σ_{classes, injuredUntilDay==null} class.power[level-1] × (1 + Σ equipment(defense-power).perLevel × level)`
@@ -125,6 +128,8 @@ step(input):
 |---|---|
 | DF01-a | milestone 경보: 마일스톤 직후 1개 생성, 재정산/재부팅에도 1개; 장면 트리거 alarm created |
 | DF01-b | blocking 경보 open 동안 start-stage blocked, 해결 후 허용 |
+| DF01-c | mandatory 경보(UD-02): auto-defend·delegate-defense → locked(상태·재화 무변경), AlarmView.auto/delegate = null, 직접 패배 → open 유지·재도전, 만료 없음; parseCatalog가 mandatory ∧ (비차단 ∨ 만료 ∨ 재도전 불가) 거절(계약 테스트 존재) |
+| DF04-e | 방어 정산·auto·delegate 전후 counters.day 불변(UD-06) |
 | DF02-a | 시설 슬롯 종류 불일치 거절, 슬롯 1개 1시설, 비용 1회 차감 |
 | DF03-a | 판 내 시설 hp 0 → broken·효과 정지, 다음 방어전 시작 시 hp 최대(영구 level 불변) |
 | DF04-a | auto: 같은 alarmId·attempts → 같은 결과(키드 롤), R과 곡선 경계값 |

@@ -13,7 +13,7 @@ AGENTS.md → [br-c-design/README](../squad/work/base-remaster/br-c-design/READM
 | src/contracts/catalog.ts | 전체 제품 catalog schema + parseCatalog 의미 검증 + scalarAt/oddsAt (에셋 = 아트 납품 슬롯 registry, 음향 cue) |
 | src/contracts/state.ts | GameState·SaveEnvelope·Active·Notice·receipt, emptyGameState, guardOf |
 | src/contracts/commands.ts | UiCommand schema, 내부 op, 거절 사유, handler 계약, 진입 표 |
-| src/contracts/battle.ts | 모드별 전투 Config/Input/Result/Projection/Cue/Checkpoint/Session, abandonedResult |
+| src/contracts/battle.ts | 모드별 전투 Config/Input/Result/Projection/Cue/Checkpoint/Session(같은 버전 restore만 — 버전 간 호환 없음) |
 | src/contracts/scene.ts | 장면 beat 전개·frameAt(순수 fold) |
 | src/contracts/query.ts | 화면별 read model(Hub/Town/Growth/Economy/DefensePrep/Codex/Scene/Settlement), ActionView, GameApplication, BootState |
 | src/contracts/save.ts / ports.ts | 저장소 의미 계약 / 플랫폼 포트(entropy·clock·lifecycle·asset·audio·input) |

@@ -44,17 +44,38 @@ op:new-game(saveSeed):
   game = emptyGameState(saveSeed)
   기본 지급: reconcile이 unlock 참인 총기를 gunLevels[id]=1로 생성; loadout.gunId = catalog 순서상 첫 보유 총기
              catalog.ammo 중 acquire=default → loadout.ammoId = 첫 번째
-  game = reconcile(game)            // feature latch(always), 초기 장면 트리거 없음
+  game = reconcile(game)            // feature latch(always) — 그 latch에 연결된 feature-unlocked 장면이 있으면 여기서 생성
   초기 장면: before-stage 트리거는 start-stage에서 처리(프롤로그 = 첫 stage의 before-stage 장면)
-  envelope = {schemaVersion:1, catalogId, rulesId, revision:1, writerEpoch:1, game, active:null}
+  envelope = {schemaVersion:1, catalogId, revision:1, writerEpoch:1, game, active:null}
   repo.initialize(envelope) → exists면 부팅 흐름으로 복귀(다른 탭이 먼저 만듦)
 ```
+
+### 3.1 버전 경계와 복원 실패 `op:discard-active` (UD-03, DD31, 00 §5.5)
+
+```
+부팅: takeOver 후 1회
+  envelope.catalogId ≠ catalog.catalogId                       → op:discard-active(reason "version")
+  같은 버전, active = battle이고 factory.restore가 throw(hash 불일치) → op:discard-active(reason "restore-failed")
+op:discard-active:                      // guard: 부팅 직후 envelope 그대로(active 동일성)
+  discarded = active?.kind ?? null
+  active = battle | settlement → 버림(세션 생성·settleRun·run receipt 없음 → 보상·별·day·통계 0)
+  active = scene:
+     formal reread                         → 버림(history 불변)
+     formal first ∧ choices = {}           → 버림(occurrence·큐 위치 그대로 → 다음 시작은 beat 0)
+     formal first ∧ choices ≠ {}           → op:scene-complete의 skip 완료와 같은 전이:
+                                              history{read:false, skipped:true, omitted:false, choices}, occurrence 제거
+  next = {...envelope, catalogId: catalog.catalogId, active: null, game: reconcile(game')}
+  commit → ready{discarded}
+```
+- 변환·정리·이관 코드는 없다. 새 catalog에 없는 id가 남아 있으면 facts unknown·query 숨김(DIP-02 §5, 01 §4)이 막는다.
+- 같은 catalogId면 이 op는 실행하지 않는다(정상 재개 경로).
+- 다른 schemaVersion: `read()`가 `incompatible` → `new-game-required(other-version)`; 저장을 읽거나 바꾸지 않는다. 사용자가 확인하면 `reset()` → `initialize()`.
 
 ## 4. 정산 2단계 (BT06/SV01/Q02)
 
 ```
 op:terminal(runId, result):            // guard: active = battle{runId}
-  assert result.runId == runId, result.rulesId == catalog.rulesId
+  assert result.runId == runId, result.catalogId == catalog.catalogId
   next.active = {kind:"settlement", runId, result}; game 무변경 → commit
 
 op:settle(runId):                       // guard: active = settlement{runId}
@@ -122,7 +143,8 @@ row ∈ table.win (win) 또는 table.loss (loss):
 for iter in 1..16:
   before = game
   0 stale/latePolicy: 미시작 occurrence 중 scene.stale ≠ null ∧ eligible(stale) → defer/recall/omit(DIP-03 §4)
-  1 feature latch: catalog.features 순서대로 grants[feature:id] 없고 eligible(unlock) → 기록, notice
+  1 feature latch: catalog.features 순서대로 grants[feature:id] 없고 eligible(unlock) → 기록, notice,
+       즉시 story.createOccurrences([{kind:"feature-unlocked", featureId:id}])   // 해금 설명 장면(DIP-03 §3), once
   2 grant rules: catalog.grantRules 순서대로 grants[rule:id] 없고 eligible(when) → grants 적용(각 grant 고유 키도 검사);
        새 actor/npc 단계 이벤트 → 즉시 story.createOccurrences(events)
   3 경보 생성: DIP-06 §2 createAlarms(milestone/rhythm, alarmClock 기반; alarm(created) occurrence 즉시 생성);
@@ -133,7 +155,7 @@ for iter in 1..16:
   if !changed: return
 throw ContractError("reconcile did not converge")   // 데이터 순환. 명령은 invalid로 실패, 저장 무변경
 ```
-- 같은 반복 안에서 occurrence 생성 순서(=필수 큐 순서) = 단계 순서 2 → 3 → 4 → 5. settleRun 7단계의 이벤트는 reconcile 전에 이미 생성되어 큐 앞쪽에 있다.
+- 같은 반복 안에서 occurrence 생성 순서(=필수 큐 순서) = 단계 순서 1 → 2 → 3 → 4 → 5. settleRun 7단계의 이벤트는 reconcile 전에 이미 생성되어 큐 앞쪽에 있다.
 - 조건 평가는 매 단계 최신 game으로 한다(같은 반복 안에서 앞 단계 결과가 보인다).
 - reconcile은 day를 바꾸지 않는다(하루 경과는 settlement만).
 
@@ -174,8 +196,10 @@ throw ContractError("reconcile did not converge")   // 데이터 순환. 명령�
 | ST04-a | 별50 규칙: 49 미지급, 50 정확히 1회(같은 정산에서 넘는 경우 포함) | 〃 |
 | ST04-b | 딸깍 규칙: stage-set complete=false → 전원 3★여도 미지급 | 〃 |
 | Q02 | op:terminal/settle 사이 중단·재시도·stale snapshot | 통합(V0-12) |
+| Q07-a | op:discard-active(version / restore-failed): active battle/settlement → 지급·별·day·통계·run receipt 0, catalogId 갱신; scene 선택 전 → beat 0 재시작, 선택 후 → skipped 종결(점수 중복 0); 같은 catalogId → 미실행; schemaVersion 다름 → 저장 무변경 + other-version | `tests/version-boundary.test.mjs`(신규) |
+| EV01-f | feature latch 1회 → feature-unlocked 장면 occurrence 1개, 재실행·재부팅 0개 추가, 큐 순서 1→2→…→5 | `tests/reconcile.test.mjs` |
 
 ## 9. 경계
 
-- 저장 형식 변경은 `schemaVersion` 증가 + 신규 제품 내 순방향 변환만(출시 후). 출시 전에는 개발 저장 초기화로 대체(UD-03).
+- 버전 간 하위호환·변환·마이그레이션 없음(UD-03): 저장 형식이 바뀌면 `SCHEMA_VERSION`을 올리고 이전 저장은 `other-version`(새 게임 확인)으로 처리한다. catalog 변경은 §3.1. 같은 버전 안의 무결성(원자 commit·CAS·receipt·grantKey)과 완료 시점 저장(settle·scene-complete가 같은 commit)이 보장 대상이다.
 - 클라우드 동기화·백업 내보내기(정상 저장)는 범위 밖(HL02급 확장, 미정).

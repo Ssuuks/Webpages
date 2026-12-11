@@ -68,16 +68,19 @@ export type InternalOp<S extends JsonValue = JsonValue> =
   | Readonly<{ kind: "op:checkpoint"; runId: string; checkpoint: BattleCheckpoint<BattleConfig, S> }>
   | Readonly<{ kind: "op:terminal"; runId: string; result: BattleResult }>
   | Readonly<{ kind: "op:settle"; runId: string }>
-  /** catalog-mismatch recovery (00 §5.5): active battle -> settlement with battle.abandonedResult(checkpoint);
-   * no session restore. Then op:settle as usual (aborted: no rewards, stars, day or stats). */
-  | Readonly<{ kind: "op:abandon-run"; runId: string }>
+  /** boot only (00 §5.5, DIP-02 §3.1). version: the saved catalogId differs from the running one (UD-03).
+   * restore-failed: same version but the battle checkpoint fails restore (hash mismatch).
+   * active := null (battle or unsettled result discarded — no settlement, rewards, stars, day or stats; a
+   * first-read scene restarts from beat 0, or closes as skipped if a choice effect was already applied),
+   * catalogId := current, then reconcile. No conversion of any kind. */
+  | Readonly<{ kind: "op:discard-active"; reason: "version" | "restore-failed" }>
   | Readonly<{ kind: "op:scene-progress"; occurrenceId: string; beat: number }>
   | Readonly<{ kind: "op:scene-complete"; occurrenceId: string }>
   | Readonly<{ kind: "op:reconcile" }>;
 
 export type RejectReason =
   | "stale"        // revision/epoch/active guard mismatch (another tab or newer state)
-  | "locked"       // feature/stage/content not unlocked or not revealed
+  | "locked"       // feature/stage/content not unlocked or not revealed; auto/delegate on a mandatory alarm
   | "busy"         // incompatible active slot (battle/scene/settlement in progress)
   | "blocked"      // blocking alarm or mandatory scene queue must be handled first
   | "insufficient" // cost not payable

@@ -17,7 +17,7 @@ export const asset = (id, kind, use = {}) => ({
 export const say = (speakerId, text, portraitId = null) => ({kind:"say", speakerId, portraitId, expression:null, text});
 export function makeCatalog() {
   return {
-    schemaVersion:1, catalogId:"fx_catalog", rulesId:"fx_rules", sourceDigest:"fixture", profile:"release",
+    schemaVersion:1, catalogId:"fx_catalog", sourceDigest:"fixture", profile:"release",
     features:[{id:"town", unlock:fact("milestone","m_two"), source:src}],
     milestones:[{id:"m_one", source:src}, {id:"m_two", source:src}],
     worlds:[{id:"w_one", cycle:1, order:0, name:"Synthetic world", source:src}],
@@ -34,7 +34,7 @@ export function makeCatalog() {
       rows:[{z:20, cells:[{kind:"gate", op:"add", value:5}, {kind:"gate", op:"div", value:2}]}],
       hazards:[], spawns:[{z:40, enemyId:"e_walk", count:3, x:"spread"}], arenaZ:90, bossId:"b_one",
       backgroundId:null, source:src}],
-    enemies:[{id:"e_walk", tier:"basic", behavior:"walker", hp:10, speed:1, radius:0.5, armor:0, params:{}, spriteId:null, source:src}],
+    enemies:[{id:"e_walk", tier:"basic", behavior:"walker", hp:10, speed:1, radius:0.5, armor:0, params:{home:0.9, homeDist:24}, spriteId:null, source:src}],
     bosses:[{id:"b_one", name:"Synthetic boss", hp:100, radius:1, hitHalfWidth:1,
       phases:[{belowHpFrac:1, patterns:[]}], crownBreak:false, spriteId:null, source:src}],
     kits:[{id:"k_hero", maxLevel:5, passive:[], supportPassive:[], source:src,

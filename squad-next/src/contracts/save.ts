@@ -24,6 +24,7 @@ export type SaveRead<S extends JsonValue = JsonValue> =
   | Readonly<{ kind: "found"; value: SaveEnvelope<S> }>
   | Readonly<{ kind: "missing" }>
   | Readonly<{ kind: "corrupt"; detail: string }>
+  /** another schemaVersion: not parsed or converted (UD-03) → BootState new-game-required(other-version) */
   | Readonly<{ kind: "incompatible"; schemaVersion: number }>
   | Readonly<{ kind: "storage-error"; detail: string }>;
 export type SaveWrite<S extends JsonValue = JsonValue> =

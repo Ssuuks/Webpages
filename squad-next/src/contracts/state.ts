@@ -69,7 +69,7 @@ export const COMMAND_KINDS = [
   "facility-upgrade", "facility-place", "equipment-up", "service-action", "start-defense", "auto-defend",
   "delegate-defense", "plaza-tap", "start-endless",
   // application-internal operations (never issued by UI):
-  "op:new-game", "op:checkpoint", "op:terminal", "op:settle", "op:abandon-run", "op:scene-progress", "op:scene-complete", "op:reconcile",
+  "op:new-game", "op:checkpoint", "op:terminal", "op:settle", "op:discard-active", "op:scene-progress", "op:scene-complete", "op:reconcile",
 ] as const;
 export const CommandReceiptSchema = z.object({
   commandId: z.string().min(1).max(64), kind: z.enum(COMMAND_KINDS), revision: Pos, notices: z.array(NoticeSchema),
@@ -145,11 +145,11 @@ export const ActiveSchema = z.discriminatedUnion("kind", [
 
 export const SCHEMA_VERSION = 1;
 export const SaveEnvelopeSchema = z.object({
-  schemaVersion: z.literal(SCHEMA_VERSION), catalogId: Id, rulesId: Id, revision: Pos, writerEpoch: Pos,
+  schemaVersion: z.literal(SCHEMA_VERSION), catalogId: Id, revision: Pos, writerEpoch: Pos,
   game: GameStateSchema, active: ActiveSchema.nullable(),
 }).strict();
 export type SaveEnvelope<S extends JsonValue = JsonValue> = Readonly<{
-  schemaVersion: typeof SCHEMA_VERSION; catalogId: string; rulesId: string; revision: number; writerEpoch: number;
+  schemaVersion: typeof SCHEMA_VERSION; catalogId: string; revision: number; writerEpoch: number;
   game: GameState; active: Active<S> | null;
 }>;
 /** Guard compared inside the IDB transaction (revision CAS + writer epoch + active identity). */

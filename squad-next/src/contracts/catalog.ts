@@ -98,6 +98,10 @@ export const CellSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("wall"), hp: Pos }).strict(),
   z.object({ kind: z.literal("crate"), hp: Pos, troops: Nat }).strict(),
   z.object({ kind: z.literal("cage"), hp: Pos, specialId: ref("special") }).strict(),
+  /** lucky box (legacy crate reward 'lucky', core.js L5392~5408): size fixed by data/generator, never
+   * rolled on break. 0 = trap (troop loss), 1 = small (+coins, troops), 2 = medium, 3 = big (DIP-04 §4.2).
+   * Boxes sharing `group` are a pick-one set: breaking one seals the others in that group. */
+  z.object({ kind: z.literal("lucky"), hp: Pos, size: Int.refine(v => v >= 0 && v <= 3, "size 0..3"), group: Id.nullable() }).strict(),
 ]);
 export const RowSchema = z.object({ z: Real.refine(v => v >= 0), cells: z.array(CellSchema).min(1).max(3) }).strict();
 export const HazardSchema = z.discriminatedUnion("kind", [
@@ -113,6 +117,11 @@ export const HazardSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("fork"), z0: Real, z1: Real, riskySide: z.enum(["left", "right"]) }).strict(),
   z.object({ kind: z.literal("lanes"), z0: Real, z1: Real, openings: z.array(Real) }).strict(),
   z.object({ kind: z.literal("door"), z: Real, hp: Pos }).strict(),
+  /** shutter (legacy TRAP3.shutter, shutOpen L6370): an armored door over one lane that is open for
+   * openSec in every periodSec (phase 0..1 offsets the cycle). Open: squad and bullets pass. Closed:
+   * blocks like a door and can be shot down (hp). */
+  z.object({ kind: z.literal("shutter"), z: Real, x: Real, width: Real, hp: Pos, periodSec: Real.refine(v => v > 0, "positive"),
+    openSec: Real.refine(v => v > 0, "positive"), phase: Frac }).strict(),
 ]);
 export const SpawnSchema = z.object({
   z: Real, enemyId: ref("enemy"), count: Pos, x: z.union([Real, z.literal("spread")]),
@@ -132,7 +141,30 @@ export const EncounterDefSchema = z.discriminatedUnion("kind", [
 export const EnemyBehavior = z.enum([
   "walker", "runner", "brute", "shield", "ice", "bomber", "leaper", "spitter",
   "thief", "healer", "digger", "cannon", "poison", "splitter",
+  /** cart: carries a drum; on death or squad contact the drum explodes (legacy elite 'cart', cartBlast L5177).
+   * burner: fire zombie, immune to fire and slow/freeze, drops a fire patch periodically near the squad
+   * (legacy elite 'firez', L6415). Semantics and constants: DIP-04 §4.1, §2. */
+  "cart", "burner",
 ]);
+/** Exact `params` key set per behavior (DIP-04 §4.1 gives meaning, units and legacy source of each key).
+ * parseCatalog rejects missing or extra keys so behavior code never guesses a default. */
+const HOMING = ["home", "homeDist"] as const;
+export const ENEMY_PARAM_KEYS: Readonly<Record<z.infer<typeof EnemyBehavior>, readonly string[]>> = {
+  walker: [...HOMING], runner: [...HOMING], brute: [...HOMING],
+  shield: [...HOMING, "frontGunMul"],
+  ice: [...HOMING, "gunMul", "blastMul", "slowRadius", "slowSec"],
+  bomber: [...HOMING, "touchLossFrac", "blastRadius", "blastDmgSec", "nearLossFrac"],
+  leaper: [...HOMING, "triggerM", "crouchSec", "leapM", "leapSec"],
+  spitter: ["rangeM", "everySec", "flightSec"],
+  thief: ["nearM", "drainPerSec"],
+  healer: [...HOMING, "healRadius", "healFracPerSec"],
+  digger: [...HOMING, "riseM", "warnSec", "riseRadius", "lossFrac"],
+  cannon: ["aheadM", "everySec", "flightSec", "blastRadius", "lossFrac"],
+  poison: [...HOMING, "warnSec", "poolRadius", "lifeSec", "lossFrac"],
+  splitter: [...HOMING, "kids", "kidHpFrac"],
+  cart: [...HOMING],
+  burner: [...HOMING, "nearM", "everySec", "patchWidth", "patchLength", "patchSec", "patchLossPerSec"],
+};
 export const EnemyDefSchema = z.object({
   id: defId("enemy"), tier: z.enum(["basic", "advanced", "elite", "king"]), behavior: EnemyBehavior,
   hp: Real, speed: Real, radius: Real, armor: Frac, params: z.record(z.string().regex(/^[a-z][a-zA-Z0-9]*$/), Real),
@@ -367,6 +399,9 @@ export const AlarmDefSchema = z.object({
     z.object({ kind: z.literal("rhythm"), everyDays: Pos, after: cond, until: cond.nullable() }).strict(),
   ]),
   encounterId: ref("defense-encounter"), blocking: z.boolean(), expireAfterDays: Pos.nullable(),
+  /** mandatory (UD-02, e.g. the first defense): must be played directly. Requires blocking, no expiry and
+   * retryAfterFailure; auto-defend / delegate-defense are rejected for it (DIP-06 §3). */
+  mandatory: z.boolean(),
   /** pass: closes as resolved without grants; fail: failure effects; auto: resolve like auto defense at no cost */
   onExpire: z.enum(["pass", "fail", "auto"]),
   /** true: a failed direct/auto attempt keeps the alarm open (penalty applied once); false: failure closes it */
@@ -486,6 +521,9 @@ export const SceneTriggerSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("bond-stage"), actorId: ref("actor"), stage: Pos }).strict(),
   z.object({ kind: z.literal("camp"), actorId: ref("actor"), index: Nat }).strict(),
   z.object({ kind: z.literal("town-pool") }).strict(),
+  /** fires once when reconcile latches the feature (grant key feature:<id>), so a major unlock can be
+   * explained by an ordinary scene (DIP-03 §3). Trigger key = "feature:<id>". */
+  z.object({ kind: z.literal("feature-unlocked"), featureId: ref("feature") }).strict(),
 ]);
 export const SceneDefSchema = z.object({
   id: defId("scene"), source: SourceRefSchema,
@@ -582,7 +620,9 @@ export type AssetDef = z.infer<typeof AssetDefSchema>;
 /* ---------------- catalog ---------------- */
 export const CatalogSchema = z.object({
   schemaVersion: z.literal(1),
-  catalogId: Id, rulesId: Id, sourceDigest: z.string().min(1), profile: z.enum(["release", "dev"]),
+  /** content+engine version: hash of the catalog and ENGINE_RULES_VERSION (DIP-01 §4). A save written
+   * under another catalogId never resumes its active battle/scene (00 §5.5, UD-03). */
+  catalogId: Id, sourceDigest: z.string().min(1), profile: z.enum(["release", "dev"]),
   features: z.array(FeatureDefSchema).default([]),
   milestones: z.array(MilestoneDefSchema).default([]),
   worlds: z.array(WorldDefSchema).default([]),
@@ -706,6 +746,12 @@ export function parseCatalog(input: unknown): Catalog {
     s.firstWinGrants.forEach(grantOk);
   }
   if (c.stages.length > 0 && c.growth === null) fail("stages require growth rules (baseTroops)");
+  for (const e of c.enemies) {
+    const want = [...ENEMY_PARAM_KEYS[e.behavior]].sort(), got = Object.keys(e.params).sort();
+    if (want.join() !== got.join()) fail(`enemy params for ${e.behavior} must be exactly [${want.join(",")}]: ${e.id}`);
+  }
+  for (const a of c.alarms) if (a.mandatory && (!a.blocking || a.expireAfterDays !== null || !a.retryAfterFailure))
+    fail("mandatory alarm must be blocking, never expire and allow retry: " + a.id);
   c.grantRules.forEach(r => r.grants.forEach(grantOk));
 
   // scenes: variant ids unique per scene, last variant must be unconditional, recall variant exists,

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseCatalog, scalarAt } from "../src/contracts/catalog.ts";
+import { parseCatalog, scalarAt, ENEMY_PARAM_KEYS } from "../src/contracts/catalog.ts";
 import { makeCatalog, src, T, fact, say } from "./fixtures/catalog-fixture.mjs";
 
 const rejects = (mutate, pattern) => {
@@ -156,4 +156,56 @@ test("GR01/GR02/BT06: growth is required with stages, star rules are top-level, 
   assert.equal(parseCatalog(ok).relationship.thresholds.length, 5);
   rejects(c => { c.relationship = rel([10, 30]); }, /thresholds start at 0/);
   rejects(c => { c.relationship = rel([0, 30, 30]); }, /thresholds start at 0/);
+});
+
+test("DF01/UD-02: a mandatory alarm is blocking, never expires and allows retry", () => {
+  const withAlarm = (patch = {}) => c => {
+    c.defenseEncounters = [{id:"de_one", lineZ:0, spawnZ:40, edge:4.4, soldierHp:1, timeLimitSec:60, maxTicks:3600,
+      breachLimit:5, startTroops:10, waves:[{atSec:0, spawns:[{enemyId:"e_walk", count:3, x:"spread"}]}],
+      bossId:null, bossAtSec:null, slotIds:[], backgroundId:null, source:src}];
+    c.alarms = [{id:"al_first", trigger:{kind:"milestone", milestoneId:"m_one"}, encounterId:"de_one", blocking:true,
+      expireAfterDays:null, mandatory:true, onExpire:"pass", retryAfterFailure:true, threat:10,
+      successGrants:[], successMilestones:[], failureEffects:[], source:src, ...patch}];
+  };
+  const ok = makeCatalog(); withAlarm()(ok);
+  assert.equal(parseCatalog(ok).alarms[0].mandatory, true);
+  rejects(withAlarm({blocking:false}), /mandatory alarm must be blocking/);
+  rejects(withAlarm({expireAfterDays:3}), /mandatory alarm must be blocking/);
+  rejects(withAlarm({retryAfterFailure:false}), /mandatory alarm must be blocking/);
+  rejects(c => { withAlarm()(c); delete c.alarms[0].mandatory; });   // explicit in data, never defaulted
+});
+
+test("EV01/EV02: feature-unlocked trigger references a feature and is once-only", () => {
+  const ok = makeCatalog();
+  Object.assign(ok.scenes[0], {required:false, trigger:{kind:"feature-unlocked", featureId:"town"}, condition:T});
+  assert.deepEqual(parseCatalog(ok).scenes[0].trigger, {kind:"feature-unlocked", featureId:"town"});
+  rejects(c => { c.scenes[0].trigger = {kind:"feature-unlocked", featureId:"missing"}; }, /feature reference: missing/);
+  rejects(c => { Object.assign(c.scenes[0], {required:false, repeat:"repeat", trigger:{kind:"feature-unlocked", featureId:"town"}}); },
+    /repeat scene needs a per-event trigger/);
+});
+
+test("BT02/BT03: later-world mechanics (cart, burner, shutter, lucky) are closed shapes", () => {
+  const ok = makeCatalog(); const enc = ok.encounters[0];
+  ok.enemies.push({id:"e_cart", tier:"elite", behavior:"cart", hp:30, speed:1, radius:0.6, armor:0, params:{home:0.9, homeDist:24}, spriteId:null, source:src},
+    {id:"e_burn", tier:"elite", behavior:"burner", hp:30, speed:1, radius:0.6, armor:0, spriteId:null, source:src,
+      params:{home:0.9, homeDist:24, nearM:40, everySec:0.6, patchWidth:1.4, patchLength:1.6, patchSec:2, patchLossPerSec:0.2}});
+  enc.hazards.push({kind:"shutter", z:50, x:0, width:3, hp:40, periodSec:3, openSec:1.2, phase:0.5});
+  enc.rows.push({z:60, cells:[{kind:"lucky", hp:8, size:3, group:"lg_a"}, {kind:"lucky", hp:8, size:0, group:"lg_a"}]});
+  const c = parseCatalog(ok);
+  assert.deepEqual(c.enemies.map(e => e.behavior), ["walker", "cart", "burner"]);
+  assert.equal(c.encounters[0].hazards[0].kind, "shutter");
+  const bad = [
+    c => { c.encounters[0].rows[0].cells[0] = {kind:"lucky", hp:8, size:4, group:null}; },
+    c => { c.encounters[0].rows[0].cells[0] = {kind:"lucky", hp:8, size:1, group:null, coins:10}; },  // payout is rules, not cell data
+    c => { c.encounters[0].hazards = [{kind:"shutter", z:50, x:0, width:3, hp:40, periodSec:0, openSec:1, phase:0}]; },
+    c => { c.encounters[0].hazards = [{kind:"shutter", z:50, x:0, width:3, hp:40, periodSec:3, openSec:1, phase:1.5}]; },
+  ];
+  for (const m of bad) rejects(m);
+  // behavior params are an exact key set (DIP-04 §4.1): no guessed defaults, no stray keys
+  rejects(c => { c.enemies[0].params = {home:0.9}; }, /enemy params for walker must be exactly \[home,homeDist\]/);
+  rejects(c => { c.enemies[0].params.speedMul = 2; }, /enemy params for walker/);
+  for (const [b, keys] of Object.entries(ENEMY_PARAM_KEYS)) {
+    const c = makeCatalog(); c.enemies[0].behavior = b; c.enemies[0].params = Object.fromEntries(keys.map(k => [k, 1]));
+    assert.equal(parseCatalog(c).enemies[0].behavior, b);
+  }
 });

@@ -18,7 +18,7 @@
 !feature(endless) → locked; NEEDS_CLEAR_FLOW 검사(app)
 runSeq += 1; seed = deriveSeed(saveSeed, "run", runSeq)
 cardIds = cards.filter(eligible(unlock)) ; relicIds = relics.filter(eligible(unlock))   // 시작 시점 고정
-launch EndlessConfig{mode:"endless", runId, rulesId, catalogId, seed, encounterId: rules.encounterId,
+launch EndlessConfig{mode:"endless", runId, catalogId, seed, encounterId: rules.encounterId,
        troopCap: rules.troopCap, maxTicks: rules.maxTicks, cardIds, relicIds, loadout: buildLoadoutSnapshot(game)}
 ```
 

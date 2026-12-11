@@ -118,7 +118,7 @@ commit(expectedRevision:number, next:SaveEnvelope): Promise<boolean>
 - checkpoint는 active runId와 진행 순번/tick이 일치할 때만 기록한다. 이전 탭/이전 run의 checkpoint가 새 activity나 정산을 덮어쓰지 못한다. active 전투는 한 탭만 작성하며 다른 탭은 읽기 전용 또는 명시적 이어받기만 가능하다. revision CAS와 작성권 epoch/token을 함께 검사하고 이어받기 시 epoch를 갱신해 이전 탭의 최신 revision 재조회 후 쓰기까지 차단한다. 구체 lease 만료/인계 정책은 구현 시 검증한다. 매 tick 영구 저장 금지; 주기/visibility change/terminal 등의 checkpoint와 허용 rollback 범위는 구현 실측 후 정의한다.
 - 방어 alarmId는 발생 건, attempt runId는 직접/자동/위임 시도, commandId는 명령 재전송 식별자다. 방어 실패 뒤 허용된 새 시도는 가능하나 성공 처리된 경보의 이중 보상/부상/손실 반영은 불가. 동일 경보에 오래된 자동/위임/직접 결과가 경합해도 승인 정책에 따른 한 결과만 유효.
 - receipt는 일회성 지급/정산/거래의 중복 방지를 위한 내구성 있는 키와 결과 요약으로 최소화한다. 단기 command 재전송 로그를 제한할 수는 있으나 삭제로 이미 완료된 run/일회 지급이 재실행될 수 없어야 한다. 조회 가능한 오래된 거래 이력 전체를 영구 저장하도록 강제하지 않는다.
-- 신규 앱 버전과 content catalog/rules identity를 기록한다. 원고/밸런스 수정이 진행 중 장면의 cursor나 판을 바꾸지 않게 동일 실행 데이터로 재개하거나 승인된 안전 종료/롤백 정책을 사용한다. 기존 출시 제품으로부터의 migration은 없음. 신규 개발 중 schema 변경 처리 및 출시 후 버전 정책은 별도 결정(자동 삭제 금지).
+- 신규 앱 버전과 content catalog/rules identity를 기록한다. 원고/밸런스 수정이 진행 중 장면의 cursor나 판을 바꾸지 않게 동일 실행 데이터로 재개하거나 승인된 안전 종료/롤백 정책을 사용한다. 기존 출시 제품으로부터의 migration은 없음. 신규 개발 중 schema 변경 처리 및 출시 후 버전 정책은 별도 결정(자동 삭제 금지). → 2026-12-11 결정(UD-03): 버전 간 호환·변환 없음, 같은 버전만 재개, 다른 버전의 진행 중 활동은 정산 없이 종료([상세설계 00 §5.5](br-c-design/00-architecture.md), DD31).
 
 ## 5. 일반/방어 전투 공유 계약
 

@@ -17,7 +17,7 @@
 
 | system | 트리거 | 기본 정책(데이터로 지정) |
 |---|---|---|
-| scenario | before-stage, after-win, milestone, grant, npc-stage, alarm | 대부분 required=true, once, skip finish |
+| scenario | before-stage, after-win, milestone, grant, npc-stage, alarm, feature-unlocked | 대부분 required=true, once, skip finish |
 | daily | town-pool, after-win(반응), alarm | optional, repeat 가능, latePolicy omit |
 | camp | camp | optional, once(인덱스별 장면), 선택지 필수 |
 | bond | bond-stage | optional, once, 실제 열람(read) 기록이 후속 조건 |
@@ -39,9 +39,10 @@ for ev in events (입력 순서 유지):
     occurrences[occId] = {id, sceneId, triggerKey, createdDay: day, variantId: variant.id, required: s.required, context}
     if s.required: queue.push(occId)
 ```
-- 트리거 매칭: `before-stage`/`after-win`→stageId, `milestone`→milestoneId, `grant`→actorId, `npc-stage`→actorId+stage, `alarm`→alarmDefId(=`alarmId`의 `@` 앞)+on, `bond-stage`→actorId+stage, `camp`→actorId+index, `town-pool`→항상.
+- 트리거 매칭: `before-stage`/`after-win`→stageId, `milestone`→milestoneId, `grant`→actorId, `npc-stage`→actorId+stage, `alarm`→alarmDefId(=`alarmId`의 `@` 앞)+on, `bond-stage`→actorId+stage, `camp`→actorId+index, `town-pool`→항상, `feature-unlocked`→featureId.
 - `after-win`은 outcome=win일 때만 이벤트가 생긴다(패배/재시도에서 승리 후 사건 미발생 — EV03). 패배 반응은 daily 장면의 `context-outcome` 조건으로 표현.
 - variant와 context는 생성 시 고정(당시 결과가 없으면 단정 발화 없음 — EV05는 데이터가 variant `when`으로 표현).
+- **기능 해금 설명(`feature-unlocked`)**: reconcile 1단계가 `feature:<id>`를 처음 기록하는 순간 이벤트 `{kind:"feature-unlocked", featureId, context: 비어 있음(participants [])}`를 낸다(DIP-02 §5). 트리거 키 `feature:<id>`, once 전용(repeat 금지 — parseCatalog). 해금을 서사로 설명할 장면은 이 트리거의 일반 장면으로 작성한다: 필수(required)면 큐에 들어가 다음 출격 전에 보이고, 선택이면 허브 목록·강조에 올라간다. 새 시스템·새 화면 없음 — 기존 장면 플레이어와 `feature-unlocked` notice(01 §3.1)를 그대로 쓴다. 같은 기능에 notice와 장면이 함께 있으면 UI는 장면이 끝난 뒤 notice를 ack 대상으로 남긴다(중복 강조 금지, DIP-09 §3). 장면 원고는 서사 총괄 공급(#246 P01~04 해금 대사가 첫 입력).
 
 ## 4. 큐·선택 목록·차단 (EV03/EV04/TW03)
 

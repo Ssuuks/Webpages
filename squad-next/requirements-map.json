@@ -15,6 +15,7 @@
       "tasks": [
         "V0-03",
         "V0-08",
+        "V1-03",
         "V1-08"
       ],
       "contracts": [
@@ -25,7 +26,7 @@
         "src/contracts/state.ts",
         "src/contracts/commands.ts"
       ],
-      "tests": "catalog.test(duplicate, policy) / EV01-a, DT01-c",
+      "tests": "catalog.test(duplicate, policy, feature-unlocked 트리거) / EV01-a/f, DT01-c",
       "status": [
         "contract-ready",
         "design-complete"
@@ -54,7 +55,7 @@
         "src/contracts/save.ts",
         "src/contracts/determinism.ts"
       ],
-      "tests": "condition.test(삼값, schema), catalog.test(context) / EV02-a, Q05",
+      "tests": "condition.test(삼값, schema), catalog.test(context, feature-unlocked 참조·once) / EV02-a, Q05",
       "status": [
         "contract-ready"
       ]
@@ -354,18 +355,21 @@
       "dips": [
         "../squad/work/base-remaster/br-c-design/DIP-04-runner-boss-kits.md"
       ],
-      "stage": "V0→V2",
+      "stage": "V0→V3",
       "tasks": [
         "V0-05",
         "V0-06",
-        "V1-02"
+        "V1-02",
+        "V2-08",
+        "V3-10",
+        "V3-11"
       ],
       "contracts": [
         "src/contracts/battle.ts",
         "src/contracts/determinism.ts",
         "src/battle/common/math.ts"
       ],
-      "tests": "math.test(게이트·반경) / BT02-a/b, V03",
+      "tests": "math.test(게이트·반경), catalog.test(후반 메커닉 shape·params 키 집합) / BT02-a~d, V03",
       "status": [
         "contract-ready",
         "design-complete"
@@ -405,10 +409,13 @@
         "../squad/work/base-remaster/br-c-design/DIP-04-runner-boss-kits.md",
         "../squad/work/base-remaster/br-c-design/DIP-09-ui-render-art-audio-input.md"
       ],
-      "stage": "V0→V2",
+      "stage": "V0→V3",
       "tasks": [
         "V0-06",
-        "V1-02"
+        "V1-02",
+        "V2-08",
+        "V3-10",
+        "V3-11"
       ],
       "contracts": [
         "src/contracts/battle.ts",
@@ -417,7 +424,7 @@
         "src/contracts/query.ts",
         "src/contracts/scene.ts"
       ],
-      "tests": "— / BT04-a, V04",
+      "tests": "catalog.test(behavior 16종 params) / BT04-a, BT02-c, V04",
       "status": [
         "design-complete",
         "data-pending"
@@ -484,8 +491,9 @@
         "src/contracts/state.ts",
         "src/contracts/commands.ts"
       ],
-      "tests": "— / DF01-a/b, I04",
+      "tests": "catalog.test(mandatory 경보 불변식, UD-02) / DF01-a/b/c, I04",
       "status": [
+        "contract-ready",
         "design-complete",
         "data-pending"
       ]
@@ -549,7 +557,7 @@
         "src/contracts/state.ts",
         "src/contracts/commands.ts"
       ],
-      "tests": "catalog.test(oddsAt) / DF04-a~d, Q03",
+      "tests": "catalog.test(oddsAt) / DF04-a~e(day 불변 UD-06), Q03",
       "status": [
         "contract-ready",
         "design-complete"
@@ -851,7 +859,7 @@
         "src/contracts/commands.ts",
         "src/contracts/determinism.ts"
       ],
-      "tests": "state.test, save-contract.suite / SV01-a~d",
+      "tests": "state.test, save-contract.suite / SV01-a~d, Q07-a",
       "status": [
         "contract-ready",
         "design-complete"
@@ -904,7 +912,7 @@
         "src/contracts/commands.ts",
         "src/contracts/determinism.ts"
       ],
-      "tests": "state.test(legacy 필드 거부), boundaries.test(squad/ import 금지), catalog.test(draft 거부) / V16, Q06",
+      "tests": "state.test(legacy·rulesId 필드 거부), boundaries.test(squad/ import 금지), catalog.test(draft 거부) / V16, Q06, Q07-a",
       "status": [
         "contract-ready"
       ]
@@ -915,9 +923,13 @@
       "dips": [
         "../squad/work/base-remaster/br-c-design/DIP-01-content-compiler.md"
       ],
-      "stage": "V0",
+      "stage": "V0→V3",
       "tasks": [
-        "V0-03"
+        "V0-03",
+        "V1-01",
+        "V2-04",
+        "V3-09",
+        "V3-05"
       ],
       "contracts": [
         "src/contracts/catalog.ts",

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { GameStateSchema, SaveEnvelopeSchema, emptyGameState, guardOf, NoticeSchema, SCHEMA_VERSION } from "../src/contracts/state.ts";
 
-const envelope = (active = null) => ({schemaVersion:SCHEMA_VERSION, catalogId:"fx_catalog", rulesId:"fx_rules",
+const envelope = (active = null) => ({schemaVersion:SCHEMA_VERSION, catalogId:"fx_catalog",
   revision:1, writerEpoch:1, game:emptyGameState(123), active});
 
 test("SV01/ST01: empty state is schema-valid and has every section from V0", () => {
@@ -29,6 +29,8 @@ test("SV01/SV03: strict state rejects unknown/legacy fields, negative balances a
   for (const mutate of bad) { const g = emptyGameState(1); mutate(g); assert.equal(GameStateSchema.safeParse(g).success, false, mutate.toString()); }
   const e = envelope(); e.schemaVersion = 0;
   assert.equal(SaveEnvelopeSchema.safeParse(e).success, false);
+  // UD-03: no version-compat fields; another schemaVersion is never parsed or converted
+  assert.equal(SaveEnvelopeSchema.safeParse({...envelope(), rulesId:"r1"}).success, false);
 });
 
 test("SV01/ST03: active slot union and write guard derivation", () => {

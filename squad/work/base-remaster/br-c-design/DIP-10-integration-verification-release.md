@@ -81,8 +81,8 @@ runBot(factory, config, catalog, bot): tick마다 input = bot(projection, tick) 
 | A110 | relationship 규칙·choice 효과 | 선택지 응답·장면 다시보기 | 점수 가산은 발생 건당 1회, bond-level = count(t ≤ points), 임계 통과 시 bond-stage 발생 1회, 모닥불 index 순, 다시보기 가산 0 | Node | 55장면 데이터 |
 | A111 | 열람 기록 | `replayFrame`·도감 조회 | 다시보기 전후 revision·stateHash 동일, reveal=false 항목은 직렬화된 view에 id·이름 0(누출 검사) | Node | — |
 | A112 | V1 명령 전체 | L5 실패 주입(commit 직전/직후 중단) | 각 명령에서 지급·차감 중복 0, 복구 후 receipt 동일, 미커밋 변경 0 | Playwright L5 | — |
-| A201 | P02 stage(÷ 게이트·신규 위험물) | A101과 같음 | applyGate 나눗셈 반올림 규칙 테스트, 봇 완주, 결정론 V07 동형 | Node 봇 | V2-04 |
-| A202 | 첫 경보(UD-02) | 트리거 stage 승리 → reconcile | AlarmRecord 생성 1회, blocking이면 NEEDS_CLEAR_FLOW 규칙으로 출격 차단, raid_form 장면 필수 큐, guard feature latch | Node + Playwright | 서사·V2-04 |
+| A201 | P02·P03 stage(÷ 게이트·3칸·door·fork·drum·saw, 적 shield·ice·bomber·cart) | A101과 같음 | applyGate 나눗셈 반올림 규칙 테스트, BT02-c/d(해당 kind), 봇 완주, 결정론 V07 동형 | Node 봇 | V2-04·V2-08 |
+| A202 | 첫 경보(UD-02 필수) | 트리거 stage 승리 → reconcile | AlarmRecord 생성 1회, mandatory → 출격 차단·auto/delegate `locked`·AlarmView.auto/delegate null·만료 없음·패배 후 재도전(DF01-c), raid_form 장면 필수 큐, guard feature latch + 해금 장면(feature-unlocked, 공급 시) | Node + Playwright | 서사·V2-04 |
 | A203 | 방어 encounter | `start-defense` → 봇 승리 → 정산 | DefenseConfig = guard snapshot + 시설 배치, 결과 승리 → resolved(direct) 1회, 방어 보상 표 적용, receipt 1개 | Node + Playwright | V2-04 |
 | A204 | 같은 경보 패배 | 정산 | penalty 1회(penalized), retryAfterFailure면 open 유지·아니면 failed, 부상 대상 = level desc·id asc, 재전송 추가 효과 0 | Node | — |
 | A205 | 시설 8 | `facility-buy/upgrade/place` | 비용·한도, 슬롯 1칸 1시설, 판 내 hp·파손 ledger는 정산 후 저장에 남지 않음 | Node | 수치 |
@@ -93,7 +93,7 @@ runBot(factory, config, catalog, bot): tick마다 input = bot(projection, tick) 
 | A210 | 나비·펭귄·냥 | npc 단계 지급·서비스 | npc 생애주기 전이가 전투 소유와 독립(ST01), 서비스 가용성은 present 기준 | Node | 서사 |
 | A211 | 파견 | `dispatch` → day 경과 | 슬롯 상한, 파견 중 snapshot 제외·present=false, returnDay ≤ newDay 정산에서 보상 1회(unitRoll "dispatch"), notice 1회 | Node | 수치 |
 | A212 | 호출 | `call` 반복 | 후보는 소유 캐릭터만(미소유 0), 후보 없으면 invalid·차감 0, callSeq % pityEvery = 0에서 pity 조각, 소유권 지급 0 | Node | 수치 |
-| A301 | 승인 전 stage | release 컴파일 → 각 stage 봇 | provisional 0, approved-without-runtime(required) 0, 모든 stage maxTicks 안 종료, 별 분포 기록(기준 HL01) | Node 봇 | 전 데이터 |
+| A301 | 승인 전 stage(C1-P01~P06·C2 전 월드) | release 컴파일 → 각 stage 봇 | provisional 0, approved-without-runtime(required) 0, 모든 stage maxTicks 안 종료, 별 분포 기록(기준 HL01), 데이터가 쓰는 모든 behavior/hazard/cell kind에 BT02-c/d 테스트 존재(work-packages §1.2 대조) | Node 봇 | 전 데이터·V3-09·V3-10·V3-11 |
 | A302 | 탄종 보장 개발 | `develop` | 쪽지·소유·인연 조건 없이 가능(GR03, parseCatalog + 런타임), 1회성, ammo-unlocked fact, 치료탄 reveal 가드 | Node | 데이터 |
 | A303 | 딸깍 | C1+C2 집합 3성 | set complete=true일 때만 판정, 전 stage 3성 → 지급 1회, 미완료 집합은 unknown → 지급 0(I09) | Node | 집합 확정 |
 | A304 | C2 엔딩 | 엔딩 stage 승리 | 조건 variant 선택, 으뜸 지급 1회, endless feature latch, 선택 열람과 무관(I10) | Node + Playwright | 서사 |

@@ -30,7 +30,7 @@ UI는 `GameApplication`만 호출한다(`boundaries.test.mjs`: ui → contracts/
 | 장면 | `scene()` SceneView + `sceneAdvance()` | scene-choose, scene-skip, cancel-start |
 | 전투 | `battle()`/`drainCues()` | abort-battle |
 | 정산 | `settlement(runId)`(run receipt 기반 — active=null 이후에도 표시) | — |
-| 부팅 | `boot()` BootState | takeOver(), newGame(), abandonRun() |
+| 부팅 | `boot()` BootState | takeOver(), newGame() |
 
 버튼 활성/비활성과 사유 문구는 ActionView(`enabled`, `reason`, `cost`)만으로 결정한다(UI에서 규칙 재계산 금지).
 
@@ -45,8 +45,8 @@ UI는 `GameApplication`만 호출한다(`boundaries.test.mjs`: ui → contracts/
 
 ```
 SceneView.frame(PresentationFrame) 표시 규칙:
-  배경: background → resolve(asset, fallback, required=false) → ready/fallback 이미지 | absent: 단색 배경
-  CG:   cg → ready/fallback 전체 화면, 대사창은 CG 위 | absent: CG 없이 진행(지문/초상 유지 — VN03 정상 완료)
+  배경: background → assets.resolve(assetId) → image(alias 경유 포함) | builtin | omit·absent: 단색 배경(§4)
+  CG:   cg → image 전체 화면, 대사창은 CG 위 | builtin·omit·absent: CG 없이 진행(지문/초상 유지 — VN03 정상 완료)
   대사: wait.kind say → 이름판(speaker.name), 초상(step.portraitId ?? speaker/actor portraitId) | faceless → 초상 없음(지휘관 비식별)
         현재 화자 강조, 직전 화자 초상은 흐리게(복수 화자 전환 — VN01)
   narrate/center/emphasis/countdown → 지문/중앙 문구/강조/카운트(VN04)
@@ -57,6 +57,7 @@ SceneView.frame(PresentationFrame) 표시 규칙:
 긴 원고: 줄 단위 자동 줄바꿈, 잘림 금지(스크롤 가능한 대사창, 390×844에서 최대 6줄 후 스크롤).
 다시보기(도감): history의 sceneId/variantId로 frameAt를 로컬 cursor로 진행. 명령 호출 없음.
 ```
+- 기능 해금 장면(`feature-unlocked` 트리거, DIP-03 §3)은 일반 장면과 같은 플레이어로 재생한다. 같은 `feature:<id>`의 notice는 장면이 끝난 뒤에만 허브에 강조한다(장면이 큐/목록에 남아 있는 동안 notice 강조 보류 — 같은 해금을 두 번 알리지 않음). 장면이 없는 해금은 notice만.
 
 ## 4. 에셋 연결과 대체 (AS01/V18/V19)
 
@@ -100,9 +101,10 @@ SceneView.frame(PresentationFrame) 표시 규칙:
 | BootState / 상황 | 화면 |
 |---|---|
 | loading | 로딩 |
-| new-game-required | 새 게임 시작(1버튼) |
+| new-game-required(no-save) | 새 게임 시작(1버튼) |
+| new-game-required(other-version) | “이전 버전 저장은 이어갈 수 없음” + 새 게임(확인 1단계, 기존 저장은 확인 후에만 삭제) |
+| ready(discarded ≠ null) | 1회 안내: “버전이 바뀌어 진행 중이던 전투/정산/장면을 종료했습니다(보상 없음)” |
 | taken-over | “다른 탭에서 진행 중” + 이 탭에서 계속(takeOver) |
-| catalog-mismatch | 진행 중인 판 포기 안내(1버튼) |
 | corrupt | 원본 내보내기 + 새 게임(2단계 확인) |
 | storage-error | 재시도 |
 | 명령 storage-error | 토스트 + 상태 유지(성공 연출 금지 V15) |

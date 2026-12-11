@@ -47,7 +47,7 @@
 
 ### 1.1 Occurrence / SceneHistory (EV01/EV05/ST03)
 
-- `Occurrence.id`: `once` 장면은 `sceneId`, `repeat` 장면은 `sceneId@triggerKey`. triggerKey는 트리거 종류별 결정적 문자열: `after-win`→runId, `alarm`→alarmId, `camp`→`<actorId>.<index>`, `town-pool`→`d<day>`, `milestone/grant/npc-stage/bond-stage/before-stage`→`once`(이 트리거들은 once 장면만 허용 — compiler 검증).
+- `Occurrence.id`: `once` 장면은 `sceneId`, `repeat` 장면은 `sceneId@triggerKey`. triggerKey는 트리거 종류별 결정적 문자열: `after-win`→runId, `alarm`→alarmId, `camp`→`<actorId>.<index>`, `town-pool`→`d<day>`, `milestone/grant/npc-stage/bond-stage/before-stage/feature-unlocked`→`once`(이 트리거들은 once 장면만 허용 — compiler 검증).
 - 생성 시 고정: `variantId`(variants를 순서대로 평가해 첫 true; 기본 variant는 마지막 `always`), `context`(runId/stageId/alarmId/outcome/participants), `required`, `createdDay`. 이후 재평가하지 않는다(당시 결과 보존 EV05).
 - `SceneHistory`: `read`(형식 세션에서 마지막 beat까지 진행), `skipped`(스킵으로 종료), `omitted`(latePolicy omit 또는 stale), `choices[beat]=optionId`. read와 skipped는 동시에 true가 될 수 없다.
 
@@ -67,12 +67,13 @@ direct 패배 → penalty(1회) → retryAfterFailure ? open : failed(direct);  
 ```
 - `alarmId = <alarmDefId>@<alarmSeq>`. 같은 def의 open 인스턴스는 최대 1개.
 - `activeRunId ≠ null`인 동안 auto/delegate/만료 처리는 거절(busy) 또는 보류.
+- `def.mandatory`(UD-02, 첫 방어전): direct만 가능 — auto-defend/delegate-defense는 `locked`. parseCatalog가 mandatory ⇒ blocking ∧ 만료 없음 ∧ retryAfterFailure를 강제하므로 해결 전까지 출격이 막히고 패배해도 다시 열린다.
 - penalty(`failureEffects`)는 인스턴스당 최대 1회(`penalized`).
 - 성공 지급 키: `alarm:<alarmId>:success`(1회).
 
 ## 2. 활동 슬롯 `Active`와 저장 봉투 (SV01/SV02)
 
-`SaveEnvelope = {schemaVersion:1, catalogId, rulesId, revision≥1, writerEpoch≥1, game, active}`.
+`SaveEnvelope = {schemaVersion:1, catalogId, revision≥1, writerEpoch≥1, game, active}`. catalogId = 버전(00 §5.5). 버전 간 변환 필드·이관 이력 없음(UD-03).
 
 | Active | 필드 | 생성 | 종료 | 복구 |
 |---|---|---|---|---|
@@ -80,7 +81,7 @@ direct 패배 → penalty(1회) → retryAfterFailure ? open : failed(direct);  
 | settlement | runId, result | op:terminal | op:settle(같은 commit에서 active=null) | 부팅 즉시 op:settle |
 | scene | occurrenceId, beat, choices(beat→optionId: 첫 열람은 응답 시 기록, 재열람은 history.choices로 시작), formal(first|reread), continuation(start-stage|hub) | start-scene 또는 before-stage | op:scene-complete / scene-skip 끝 | beat에서 재개(cue 없음) |
 
-- `checkpoint.hash = stateHash(state)`. restore는 **rulesId** 일치와 hash를 검증한다(catalogId만 다른 것은 허용 — 대사/에셋 변경). rulesId 불일치 = `catalog-mismatch`, hash 불일치 = 손상(00 §5.5).
+- `checkpoint.hash = stateHash(state)`. restore는 **catalogId** 일치와 hash를 검증한다(같은 버전 재개 전용). 다른 버전의 active는 부팅 때 `op:discard-active`가 버리므로 restore에 오지 않는다. hash 불일치 = 손상(00 §5.5).
 - `continuation.start-stage`: 장면 종료 후 그 stage를 다시 `start-stage` 규칙으로 평가(잠금/큐/경보 재확인).
 
 ## 3. 지급(Grant)과 grantKey 원장 (ST03/GR04, Q02)
@@ -108,7 +109,7 @@ direct 패배 → penalty(1회) → retryAfterFailure ? open : failed(direct);  
 |---|---|---|
 | actor-joined / npc-stage | grants.apply(새 key) | grant key(ack 대상) |
 | currency / item | settleRun 보상, 수량 grant, 실패 효과(lose-currency는 음수 delta) | run/command receipt의 notices |
-| feature-unlocked | reconcile 1단계 latch | `feature:` key |
+| feature-unlocked | reconcile 1단계 latch(같은 latch가 `feature-unlocked` 장면 트리거 이벤트도 낸다 — 해금 설명은 그 장면이 맡는다, DIP-02 §5·DIP-03 §3) | `feature:` key |
 | bond-stage | reconcile 4단계 revealed 증가 | receipt notices |
 | dispatch-return | settlement 5a | run receipt notices |
 | alarm | createAlarms(created), success/failure/expire(resolved/failed/expired) | receipt notices |
@@ -173,7 +174,7 @@ direct 패배 → penalty(1회) → retryAfterFailure ? open : failed(direct);  
 | 분대 | x, vx, count, cap, specials[{id, level, hp}], recentLoss(링버퍼) | 동일 + 카드 스택 | 방어선 병력, 병과별 수 |
 | 스킬 | charge 0..1, activeLeft, uses | 동일 | 동일 |
 | 사격 | cooldown, bullets[] (id, x, z, vz, dmg, pierceLeft, effect) | 동일 | 동일 + 시설 투사체 |
-| 코스 | rows[](소비 여부), hazards[] 상태, cages/crates hp | 생성 구간 큐(예산 기반) | — |
+| 코스 | rows[](소비 여부), hazards[] 상태(shutter hp·파괴), cages/crates/lucky hp, lucky 봉인 group | 생성 구간 큐(예산 기반) | — |
 | 적 | foes[](id, enemyId, x, z, hp, state, statusTimers) | 동일 | 동일 |
 | 보스 | hp, phase, patternTimers, warn | 구간 보스 | 웨이브 보스 |
 | 시설 | — | — | facilities[](id, slot, hp, cooldown, broken) + ledger |

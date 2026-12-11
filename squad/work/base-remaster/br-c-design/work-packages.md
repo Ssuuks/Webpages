@@ -34,13 +34,90 @@ V0:  V0-01 ─┬─ V0-03 (C01) ─────────────┐
 V1:  V1-01(데이터) ∥ V1-02(전투 확장) ∥ V1-03(NPC·규칙 지급) → V1-04(마을 도메인) → V1-05(마을 UI)
      V1-06(성장) → V1-07(성장 UI);  V1-08(사건 전체) → V1-09(인연·모닥불·광장), V1-10(장면 확장)
      전부 → V1-11(통합·인수)
-V2:  V2-01(방어 도메인) ∥ V2-02(방어 세션) ∥ V2-04(데이터) ∥ V2-05(경제) → V2-03(방어 UI), V2-06(경제 UI) → V2-07
-V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;  V3-04(도감·다시보기) ;  V3-05(C2/C3 데이터·엔딩)
+V2:  V2-01(방어 도메인) ∥ V2-02(방어 세션) ∥ V2-04(데이터) ∥ V2-05(경제) ∥ V2-08(P02·P03 전투 메커닉)
+     → V2-03(방어 UI), V2-06(경제 UI) → V2-07
+V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;  V3-04(도감·다시보기)
+     V3-10(C1-P04~P06 메커닉) ∥ V3-11(C2 메커닉) ∥ V3-09(C1-P04~P06·C1 엔딩 데이터) → V3-05(C2/C3 데이터·엔딩)
      V3-06(에셋 채택·release check) ; V3-07(성능·장시간) → V3-08(최종 인수)
 ```
 같은 열의 `∥`는 병렬 가능(파일이 겹치지 않음). 화살표는 인터페이스가 아니라 **실행 코드**가 필요할 때만 걸었다 — 인터페이스는 계약으로 이미 고정되어, 선행이 머지되기 전에도 합성 fixture로 개발·테스트할 수 있다(이어 쌓기).
 
 모델 배정: **코드** = 코드 모델 단독, **코드+검토** = 코드 모델 구현 후 최고 모델 리뷰(판단 개입 지점 명시), **준비** = 준비 모델이 레거시 증거(줄 범위·입출력 사례)를 텍스트로 추출해 코드 모델에 전달. 실행 도구(Claude Code · Codex · ChatGPT 채팅 — 무료 플랜 고추론 설정 포함, 셋 다 저장소·커밋·PR 가능) 배정, 병행 가능한 일, 권장 환경·모델 등급·추론 강도, 다음 세션 시작 프롬프트는 [§7](#7-실행-도구-배정과-병행-운영).
+
+### 1.1 의존 세 종류 (병렬 판단표)
+
+- **계약 의존**: 카드가 쓰는 타입·명령·쿼리·데이터 종류. **모든 카드가 이 설계 PR로 충족**(`src/contracts/*`). 계약 의존 때문에 기다리는 카드는 없다.
+- **구현 선행**: 카드가 *실행*해야 하는 다른 카드의 코드. 머지 전에는 선행 PR 브랜치 위에서 이어 쌓기(AGENTS §5) 또는 합성 fixture로 개발한다. “—”는 즉시 착수 가능.
+- **인수 선행**: 카드의 합격(PASS)을 판정하는 데 필요한 것 — 승인 데이터·원고·납품 binding·다른 카드. 없으면 엔진은 합성 fixture로 PASS, 실데이터 인수 항목은 HOLD로 기록하고 다음 카드로 넘어간다.
+
+| 카드 | 구현 선행 | 인수 선행 |
+|---|---|---|
+| V0-01 | — | — |
+| V0-03 | V0-01(빌드 스크립트) | 프롤로그·join_mungchi runtime 블록(서사), V0 납품 binding·V0 전투/HUD demand(아트), V0 수치(provisional 허용 — UD-01) |
+| V0-04 | V0-01 | 실제 IDB 브라우저 실행(Playwright) |
+| V0-05 | — | 레거시 증거 표(준비) — 없으면 DIP-04 상수표·합성 사례 |
+| V0-06 | V0-05 | — |
+| V0-07 | V0-01, V0-06(투영) | 390×844 화면 확인 |
+| V0-08 | V0-04 | V0-03 실데이터(장면 실재생) |
+| V0-09 | V0-04 | — |
+| V0-10 | V0-03·04·06·07·08·09 | V0-03 인수 선행 전부 |
+| V0-11 | V0-10 | 뭉치 키트 수치(provisional 허용) |
+| V0-12 | V0-10 | — |
+| V0-13 | V0-12 | 실기기 1대(사람) |
+| V1-01 | V0-03 | P01 L1~15 승인 데이터·runtime 블록 |
+| V1-02 | V0-05, V0-06 | — |
+| V1-03 | V0-09 | 해금 장면 runtime 블록(feature-unlocked, 서사 — 없으면 notice만) |
+| V1-04 | V1-03 | 마을 서비스·건물 승인 데이터 |
+| V1-05 | V1-04, V0-07 | 마을 아트 binding(없으면 builtin) |
+| V1-06 | V0-09 | 성장 수치(provisional 허용) |
+| V1-07 | V1-06, V0-10 | — |
+| V1-08 | V0-08 | 일상 장면 runtime 블록 |
+| V1-09 | V1-08 | 인연·모닥불 승격 원고 |
+| V1-10 | V1-08, V0-08 | — |
+| V1-11 | V1-01~10 | V1 인수 선행 전부 |
+| V2-01 | V1-03 | — |
+| V2-02 | V0-06, V2-01 | — |
+| V2-03 | V2-01, V2-02, V0-07 | — |
+| V2-04 | V1-01 | P02·P03 승인 데이터, 첫 경보(mandatory) 원고 |
+| V2-05 | V1-06 | 상점·호출·파견 수치 |
+| V2-06 | V2-05 | — |
+| V2-07 | V2-01~06, V2-08 | V2 인수 선행 전부 |
+| V2-08 | V1-02 | — (P02·P03 실데이터 인수는 V2-04) |
+| V3-01 | V0-06 | 무한 카드·유물·시너지 데이터 |
+| V3-02 | V3-01, V0-07 | — |
+| V3-03 | V1-02, V1-06 | 탄종·연구 데이터 |
+| V3-04 | V1-10 | CG·도감 binding(공개 규칙) |
+| V3-05 | V2-04, V3-09 | C2·C3 원고·엔딩 변형·딸깍 규칙 승인, C2 분량 |
+| V3-06 | V0-03 | 아트 binding 전 범위(release scope) |
+| V3-07 | V3-01~05 | 실기기 측정 |
+| V3-08 | 전부 | 전부 |
+| V3-09 | V2-04 | C1-P04~P06·C1 엔딩 승인 데이터·원고(P06 길이 HOLD) |
+| V3-10 | V2-08 | — (실데이터 인수는 V3-09) |
+| V3-11 | V3-10 | — (실데이터 인수는 V3-05) |
+
+### 1.2 콘텐츠 범위 대조 (V0~V3 × 월드)
+
+기준: [BR4-CONTENT-PROGRESSION](../BR4-CONTENT-PROGRESSION.md) 월드 표(2026-12-11, #232·#246 반영). 엔진 요소는 계약 종류 이름(catalog.ts). 데이터 상태는 이 PR 시점 — “승인”은 소유 원본 승인, “HOLD”는 미승인·분량 미정.
+
+| 월드 | 콘텐츠 | 엔진 요소(적 / 칸·위험물 / 기타) | 계약 | 엔진 카드 | 데이터 카드 · 상태 |
+|---|---|---|---|---|---|
+| C1-P01 모래 고개 L1~15 | 뭉치·모루·보리, 첫 마을 | walker·runner·brute / gate add·mul, wall, fire-gate, crate, cage / medic | ✔ | V0-05·V0-06·V1-02 | V0-03(L1·L2), V1-01 · 승인(수치 provisional) |
+| C1-P02 눈보라 기지 L1~20 | 첫 방어(mandatory)·촌장, 나비·방울 | shield·ice / gate div, 3칸 행, door, fork / 방어전·sniper | ✔ | V2-01·V2-02·V2-08 | V2-04 · 승인(상세 후보 일부 HOLD) |
+| C1-P03 무너진 도시 L1~20 | 쪽지, 행정부·종탑·중화기조 | bomber·cart / drum, saw / rocket, 산탄총 | ✔ | V2-08 | V2-04 · 승인 |
+| C1-P04 버섯 숲 (20판 설계) | 이슬, 채집·추모비·의무실·정찰조 | spitter·poison·splitter / pool, rock | ✔ | V3-10 | V3-09 · 설계(승인 대기) |
+| C1-P05 용암 협곡 L1~20 | 영차, 작업장·공병조·발전소·탄약고 | burner / fire, shutter | ✔ | V3-10 | V3-09 · 승인(#232) |
+| C1-P06 놀이공원 (길이 TBD) | 짤랑, 상점·파티 | 기존 조합 / lucky | ✔ | V3-10 | V3-09 · HOLD(분량) |
+| C1 엔딩 | 공학자 NPC 정착 | 장면·NPC grant만 | ✔ | V1-03·V3-04 | V3-09 · HOLD(제품 ID) |
+| C2-P01 미러 모래 고개 | 우락이 회복, 딸깍 발견, 관통·작렬탄 | leaper / pad | ✔ | V3-11·V3-03 | V3-05 · 방향 승인, 분량 HOLD |
+| C2-P02 미러 눈보라 | 파견, 빙결탄 | cannon / mine, wind | ✔ | V3-11 | V3-05 · 〃 |
+| C2-P03 미러 도시 | 연구소, 전격탄 | thief / lanes | ✔ | V3-11 | V3-05 · 〃 |
+| C2-P04 미러 버섯 숲 | 유물 소개, 부식탄 | healer·digger / fog | ✔ | V3-11 | V3-05 · 〃 |
+| C2-P05 미러 용암 | 지원3칸, 속사탄·화염병 | 복합 정예(tier elite 조합) / 겹침(행·위험물 데이터 중첩 — 새 종류 없음) | ✔ | V3-11 | V3-05 · 〃 |
+| C2-P06 미러 놀이공원 | 최종 보스, 치료탄 | 보스 패턴·복합 편성 / 종합전 | ✔ | V0-05 boss·V3-03 | V3-05 · 〃 |
+| C2 엔딩 | 으뜸 합류, 딸깍 히든, 무한 개방 | stage-set complete, grant rule, feature endless | ✔ | V1-03·V3-01 | V3-05 · 방향 승인 |
+| C3 | 순찰(무한·반복) | endless segment | ✔ | V3-01 | V3-05 · HOLD |
+
+마을 후반 요소는 새 서비스 종류 없이 기존 `SERVICE_KINDS`·데이터로 매핑한다(V1-04 게이트표 사용): 행정부 → notice, 종탑 → broadcast(경보 표시), 채집 → dispatch 목적지, 추모비 → decor·건물 외형, 의무실 → medical, 작업장 → facility·development, 탄약고 → loadout 공급 건물 외형, 발전소 → visualTier(야간 외형). 수비대 병과(중화기조·정찰조·공병조)는 `GuardClass` 데이터. 이 매핑으로 표현 못 하는 요구가 나오면 V3-09가 반환한다.
 
 ## 2. V0 작업 카드
 
@@ -60,17 +137,17 @@ V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;
 - 읽기: DIP-01 전부, 01 §5·§7, `catalog.ts`, `tests/fixtures/catalog-fixture.mjs`, [납품 계약](../ART-HANDOFF-CONTRACT.md) §3·§7과 [스키마](../ART-HANDOFF-SCHEMA.json); 납품 행은 `node squad/work/base-remaster/inspect-design-data.mjs art-demands|art-assets|art-bindings --match …`로만 조회(이미지 열람 금지); 레거시 수치는 준비 모델이 추출한 표(roster.js HEROES.mungchi, core.js starsFor/coinsFor/dps 줄)만.
 - 생성: `tools/content/compile.mjs`, `tools/content/lib/*.mjs`(납품 → registry는 `lib/assets.mjs` `compileAssets`, DIP-01 §4-4), `tools/content/asset-audit.mjs`, `content/data/*.json`(+ `audio-cues.json`), `content/sources.json`, 생성물 `content/build/asset-report.json`, `tests/content-compiler.test.mjs`(합성 MD·합성 delivery fixture: DT01-a~e, AS01-a, Q07).
 - 고정 인터페이스: 출력은 `parseCatalog`를 통과하는 JSON, `catalog.lock.json` 형식(DIP-01 §4 9단계).
-- 데이터 규칙: 레거시 유래 값은 `status:"provisional"` + dev profile(UD-01 승인 전에는 fixture로만 검증하고 실제 데이터 파일은 HOLD 표기).
+- 데이터 규칙: 레거시 유래 값은 `status:"provisional"` + dev profile에서 사용(UD-01 결정: 개발 빌드 허용). release profile은 provisional 0건(컴파일러 7c)이 합격 조건. `catalogId`는 ENGINE_RULES_VERSION 포함 전체 해시(DIP-01 §4-8, rulesId 없음).
 - 합격: 컴파일러 테스트 전부, `compile --check` 재현성, release profile에서 provisional 거부. 프롤로그/join_mungchi runtime 블록 미공급 시 “approved-without-runtime” 보고가 나오고 V01/V18 HOLD 기록.
 - 재량: MD 파싱 구현(YAML 파서 라이브러리 추가는 devDependency만, 정확 버전 고정).
 - 반환: 서사 원본 블록 구조가 DIP-01 §2와 달라 매핑 불가할 때.
 
 ### V0-04 IDB 저장소·새 게임·명령 파이프라인 골격 (C02 · 엔진(상태) · 코드)
-- 목적: DIP-02 §2 어댑터, §3 새 게임, 00 §5.3 파이프라인(handler 등록표, 직렬 큐, 캐시, subscribe), 부팅 상태(00 §5.1).
+- 목적: DIP-02 §2 어댑터, §3 새 게임, §3.1 버전 경계(`op:discard-active`), 00 §5.3 파이프라인(handler 등록표, 직렬 큐, 캐시, subscribe), 부팅 상태(00 §5.1: `new-game-required` reason no-save/other-version, `ready.discarded`).
 - 읽기: DIP-02 §1~3, §6, 00 §5.1/5.3, `state.ts`, `save.ts`, `commands.ts`, `query.ts`(BootState/GameApplication), `tests/save-contract.suite.mjs`.
 - 생성: `platform/idb-repository.ts`, `platform/entropy.ts`, `app/application.ts`, `app/ops.ts`(new-game만), `app/handlers.ts`(등록표: 미구현 kind → `unsupported`), `tests/app-pipeline.test.mjs`(가짜 repository는 tests/ 안에만), e2e `save-contract` 브라우저 실행.
 - 상태 전이: revision+1/epoch 고정, takeOver, stale/storage-error 처리(00 §5.3 11).
-- 합격: `registerSaveContract` 브라우저 PASS, 파이프라인 단위(재전송 replay, stale, busy, storage-error 무변경), 구 키 무접근.
+- 합격: `registerSaveContract` 브라우저 PASS, 파이프라인 단위(재전송 replay, stale, busy, storage-error 무변경), 구 키 무접근, Q07-a(`tests/version-boundary.test.mjs`: 다른 catalogId → active 버림·지급 0·catalogId 갱신, 선택 적용 장면 skipped 종결, 같은 catalogId 미실행, 다른 schemaVersion 저장 무변경). 변환·마이그레이션 코드 0(검토 지점).
 - 재량: IDB 래퍼 구조. 반환: IDB 동작이 계약(commit 의미)과 다르게 관찰될 때.
 
 ### V0-05 전투 공통 계산 이식 (C05 · 엔진(전투) · 준비+코드)
@@ -133,7 +210,7 @@ V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;
 |---|---|---|---|---|---|---|
 | V1-01 | C01 | 엔진 데이터·준비+검토 | P01 L1~L15 stage/encounter/enemy/boss(우락이)/키트(뭉치·모루·보리)/특수병(medic) 데이터, 장면 runtime 블록 반영(공급분) | 01 §5·§8, DIP-01 | `content/data/*`, sources | compile check, release는 HOLD 표기 |
 | V1-02 | C05 | 엔진 전투·코드+검토 | P01 위험물·적 행동·knockback/heal-recent/share-heal 키트·medic | DIP-04 §4~7 | `battle/common/*`, runner | BT02/BT03/BT04 확장 테스트, 봇 종료 |
-| V1-03 | C02/C08 | 엔진 상태·코드 | npc grants, grant rules(별50), feature latch 알림, 마일스톤 트리거 장면 | DIP-02 §5, DIP-07 §2, DIP-08 §7 | domain/grants·reconcile·roster | ST01-a/b, ST04-a, I05(합성) |
+| V1-03 | C02/C08 | 엔진 상태·코드 | npc grants, grant rules(별50), feature latch 알림 + `feature-unlocked` 장면 occurrence(reconcile 1단계), 마일스톤 트리거 장면 | DIP-02 §5, DIP-03 §3, DIP-07 §2, DIP-08 §7 | domain/grants·reconcile·roster, domain/story/triggers(매칭 1줄) | ST01-a/b, ST04-a, EV01-f, I05(합성) |
 | V1-04 | C07 | 엔진 마을·코드 | 서비스 자격·게이트표, 외형 단계, `town()` TownView·공개 규칙 | DIP-07 §3~5 | domain/village, app/query | TW01-a, TW02-a, V20 |
 | V1-05 | C07 | UX·코드 | 마을 지도·동선·NPC·서비스 패널(레거시 townworld 이식) | DIP-07 §6, DIP-09 | render/town, ui/town | Playwright 마을 진입·의료 서비스 |
 | V1-06 | C08 | 엔진 성장·코드 | upgrade-track, hero-level/rank, gun-level, set-loadout, snapshot 전체(fireMul/supplyMul/coinGainPct) | DIP-08 §2~4 | domain/growth·roster·economy(pay) | GR02-a/b, GR04-a |
@@ -147,13 +224,14 @@ V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;
 
 | ID | C | 역할·모델 | 목적/범위 | 읽기 | 생성/수정 | 합격 |
 |---|---|---|---|---|---|---|
-| V2-01 | C06 | 엔진 방어·코드+검토 | 경보 생성/만료/3경로/실패 효과, 수비대·시설·장비 명령, guard snapshot | DIP-06 §2~4 | domain/defense | DF01-a/b, DF02-a, DF04-a~d, Q03 |
+| V2-01 | C06 | 엔진 방어·코드+검토 | 경보 생성/만료/3경로/실패 효과, 필수 경보(mandatory → auto/delegate locked, UD-02), 경보별 수동 위임(UD-07), day 불변(UD-06), 수비대·시설·장비 명령, guard snapshot | DIP-06 §2~4 | domain/defense | DF01-a/b/c, DF02-a, DF04-a~e, Q03 |
 | V2-02 | C06 | 엔진 방어·코드+검토 | 방어 세션(웨이브·시설·돌파), 결과 ledger | DIP-06 §5, DIP-04 공통 | battle/defense/* | DF03-a/b, 결정론(V07 동형) |
 | V2-03 | C06 | UX·코드 | 경보 표시·방어 준비(슬롯 배치)·방어 HUD | DIP-09 | ui/defense, render/defense | e2e 첫 방어 |
-| V2-04 | C01 | 엔진 데이터·준비+검토 | P02/P03 stage(÷ 게이트), 경보 정의(UD-02), 방어 encounter, 시설8·병과5 수치, 나비·펭귄·냥 키트 | DIP-01, DIP-06 §6 | content/data | compile check |
+| V2-04 | C01 | 엔진 데이터·준비+검토 | P02/P03 stage(÷ 게이트·3칸·장갑문·갈림길·드럼통·톱날), 경보 정의(P02 L5 첫 경보 `mandatory:true`, UD-02), 방어 encounter, 시설8·병과5 수치, 나비·펭귄·냥 키트, P02/P03 해금 장면 연결(`feature-unlocked`) | DIP-01, DIP-06 §6, DIP-04 §4.1~4.2 | content/data | compile check |
 | V2-05 | C08 | 엔진 경제·코드 | 상점·호출·파견(귀환은 settlement) | DIP-08 §5~6 | domain/economy | GR04-a~c |
 | V2-06 | C08 | UX·코드 | 상점·호출·파견 화면 | DIP-09 | ui/panels | e2e |
 | V2-07 | C09 | 통합 | V2 통합·회귀 | DIP-10 §6 | e2e | I04, Q03, A201~A212 |
+| V2-08 | C05 | 엔진 전투·코드+검토 | P02·P03 전투 메커닉: 적 shield·ice·bomber·cart, 칸 div·3칸 행, 위험물 door·fork·drum·saw | DIP-04 §2(DRUM_*·DOOR_*), §4.1~4.2 | battle/common/enemy·hazard, battle/runner/course | BT02-c/d(해당 kind), V07·V22 회귀 |
 
 ## 5. V3 작업 카드 (본편 기능 완성)
 
@@ -167,6 +245,9 @@ V3:  V3-01(무한) → V3-02(무한 UI);  V3-03(연구·개발·무기 전체) ;
 | V3-06 | C10 | 엔진+아트 공급 | 납품 binding 전 범위 연결, asset-report(scope별 required 미해소 0)·release-check | DIP-01 §4-4, DIP-09 §4, DIP-10 §4·§7 | tools/content, release-check | AS01-a/b, A310 |
 | V3-07 | C10 | 엔진+UX·코드+검토 | 성능·메모리·장시간 측정과 최적화 | DIP-10 §5 | 측정 스크립트 | A311 |
 | V3-08 | C09/C10 | 테스트 | 최종 통합 회귀·출시 후보 | DIP-10 §6~7 | — | A312, 42개 추적 PASS/HOLD 판정 |
+| V3-09 | C01/C07 | 엔진 데이터·준비+검토 | C1-P04~P06·C1 엔딩 데이터: stage·encounter·적, 이슬(sprite)·영차(newt)·짤랑(puppy) actor/npc·grant 시점, 공학자 NPC 정착, 후반 마을 서비스 매핑(§1.2 끝), 병과 중화기조·정찰조·공병조, 해금 장면(`feature-unlocked`) | DIP-01, DIP-07 §2~5, §1.2 | content/data | compile check, ST01(합성) |
+| V3-10 | C05 | 엔진 전투·코드+검토 | C1-P04~P06 메커닉: 적 spitter·poison·splitter·burner, 위험물 pool·rock·fire·shutter, 칸 lucky | DIP-04 §2(LUCKY_*·SPIT_WARN), §4.1~4.2 | battle/common/enemy·hazard, battle/runner/course | BT02-c/d(해당 kind), V07·V22 회귀 |
+| V3-11 | C05 | 엔진 전투·코드+검토 | C2 메커닉: 적 leaper·cannon·thief·healer·digger, 위험물 pad·mine·wind·lanes·fog, 복합 정예·겹침은 데이터 조합 회귀 | DIP-04 §4.1~4.2 | battle/common/enemy·hazard, battle/runner/course | BT02-c/d(해당 kind), 겹침 합성 encounter 결정론, V22 |
 
 V1~V3 카드의 공통 필드(금지·반환·재량·검증)는 §0을 따른다. 각 카드의 “상태 전이·알고리즘”은 표의 DIP 절이 정본이다. 카드별 선행·확정 인터페이스·참조·테스트 명령·카드 고유 재량/반환은 아래 §5.1.
 
@@ -193,7 +274,8 @@ V1~V3 카드의 공통 필드(금지·반환·재량·검증)는 §0을 따른�
 | V2-04 | V1-01 | catalog alarms·defenseEncounters·facilities·guardClasses·equipment·kits | `inspect-design-data.mjs raid-d8`·`dr3-config`(레거시 = provisional) | `npm run verify:content` | — / 승인 값 없음 → HOLD |
 | V2-05 | V1-06 | catalog Shop·CallPool·DispatchRules·Destination, commands `buy`·`call`·`dispatch`, EconomyView | `pay`·`credit`, `unitRoll` 용도 키 "call"·"dispatch" | `node --test tests/economy.test.mjs` | — / 호출이 소유권을 줘야 하는 요구 → 반환(GR04 위반) |
 | V2-06 | V2-05 | EconomyView·ActionView | — | `npm run e2e -- --grep "V2-06"` | 시각 / — |
-| V2-07 | V2-01~06 | 전 계약 | DIP-10 §6.1 A201~A212 | `npm run verify && npm run build && npm run e2e` | — / 흐름 불일치 → 반환 |
+| V2-07 | V2-01~06, V2-08 | 전 계약 | DIP-10 §6.1 A201~A212 | `npm run verify && npm run build && npm run e2e` | — / 흐름 불일치 → 반환 |
+| V2-08 | V1-02 | catalog EnemyBehavior·`ENEMY_PARAM_KEYS`·Cell(div)·Hazard(door·fork·drum·saw), battle.ts Projection·VisualCue | `stepEnemy`, DIP-04 §4 tick 3·4·6·11, 레거시 줄(DIP-04 §4.1~4.2 표의 L 번호만) | `npm run verify:battle && node --test tests/runner.test.mjs tests/enemies.test.mjs tests/hazards.test.mjs` | 내부 자료구조·cue 이름 / 표의 의미와 레거시 사례가 다르면 반환(표가 정본) |
 | V3-01 | V0-06 | battle.ts EndlessConfig·EndlessResult, catalog EndlessRules·Card·Relic·Synergy·Mutator, command `start-endless` | `generateSegment`, `offer.ts`, `domain/collection.ts` | `npm run verify:battle && node --test tests/endless.test.mjs` | 내부 / 카드 효과 kind 밖 → 반환 |
 | V3-02 | V3-01, V0-07 | BattleProjection(endless), drainCues | — | `npm run e2e -- --grep "V3-02"` | 시각 / 투영 부족 → 반환 |
 | V3-03 | V1-02, V1-06 | catalog ResearchNode·Development·Ammo·Gun·Special, commands `research`·`develop` | `growth.ts`, `fire.ts` 탄종 | `node --test tests/growth.test.mjs tests/runner.test.mjs` | — / 개발이 쪽지·소유·인연에 막히는 데이터 → 반환(GR03) |
@@ -202,6 +284,9 @@ V1~V3 카드의 공통 필드(금지·반환·재량·검증)는 §0을 따른�
 | V3-06 | V0-03 | AssetDef(슬롯 registry), `content/build/asset-report.json` | `compileAssets`, asset-audit | `npm run verify:content -- --profile release --scope V3 && npm run release-check` | — / 납품 스키마 밖 필드 필요 → [아트 총괄] 요청 |
 | V3-07 | V3-01~05 | — | DIP-10 §5 절차 | DIP-10 §5 측정 + 실기기 | 최적화 방법(결과 동일 유지) / 구조 변경 필요 → 반환 |
 | V3-08 | 전부 | 전 계약 | DIP-10 §6~7 | `npm run verify && npm run build && npm run e2e && npm run release-check` | — / — |
+| V3-09 | V2-04 | catalog Stage·Encounter·EnemyDef(params 키 집합)·Actor·NpcDef·GrantRule·GuardClass·Service·Building·VisualTier, SceneTrigger `feature-unlocked` | 승인 runtime 블록, `inspect-design-data.mjs`(공급 행만), §1.2 매핑 | `npm run verify:content` | 데이터 분할 / 승인 없는 분량(P06 길이)·제품 ID(공학자)는 HOLD, 매핑 밖 서비스 → 반환 |
+| V3-10 | V2-08 | catalog EnemyBehavior(spitter·poison·splitter·burner)·Hazard(pool·rock·fire·shutter)·Cell(lucky) | V2-08 산출, DIP-04 §2 LUCKY_*·SPIT_WARN | `npm run verify:battle && node --test tests/enemies.test.mjs tests/hazards.test.mjs` | 내부 / 공정 예고 불가 배치(피할 공간 없음)는 발사 보류 규칙으로 처리, 그래도 불가하면 반환 |
+| V3-11 | V3-10 | catalog EnemyBehavior(leaper·cannon·thief·healer·digger)·Hazard(pad·mine·wind·lanes·fog) | V2-08·V3-10 산출 | `npm run verify:battle && node --test tests/enemies.test.mjs tests/hazards.test.mjs tests/determinism-runner.test.mjs` | 내부 / 겹침 조합이 tick 순서상 비결정이면 반환 |
 
 ## 6. 모델별 프롬프트
 
@@ -287,9 +372,10 @@ PR: 제목 `[엔진] BR-C <ID>`, 본문 4절(변경 사항/검증(head SHA·명�
 
 | 일 | 담당 | 산출 | 풀리는 것 |
 |---|---|---|---|
-| 설계 PR 검토·머지, UD-01~08 결정(decisions §2) | 사용자 | 결정 기록 | 구현 착수 범위 |
-| V0 납품 binding: 프롤로그 CG·뭉치 초상(채택 또는 APPROVED_FALLBACK), **V0 전투/HUD demand 등록**(납품 계약 §5), 개발 측 해석 3건 확인(DIP-09 §4) | 아트 총괄 | `ART-DELIVERY.json` PR | V0 release, V18/V19 |
+| ~~설계 승인·UD-01~08 결정~~ ✔ 2026-12-11(decisions §2) → **구현 착수 승인 범위 지정**(BR-C-DELIVERY-PLAN §0.1) | 사용자 | 착수 승인 기록 | §7.2(b) 전부 |
+| V0 납품 binding: 프롤로그 CG·뭉치 초상(채택 또는 APPROVED_FALLBACK), **V0 전투/HUD demand 등록**(납품 계약 §5), 해석 3건(DIP-09 §4, UD-05로 승인)을 납품 데이터에 반영 | 아트 총괄 | `ART-DELIVERY.json` PR | V0 release, V18/V19 |
 | 프롤로그·join_mungchi runtime 블록과 승인 기록(DIP-01 §2 꼴) | 서사 총괄(단일 진입점 경유) | 소유 원본 PR | V01/V18, V0-08 실데이터 |
+| 해금 설명 장면(`feature-unlocked` 트리거) runtime 블록 — #246 P01~04 해금 대사가 첫 입력 | 서사 총괄 | 소유 원본 PR | V1-03·V2-04·V3-09 실데이터 |
 | 레거시 증거 표(L1/L2 stage·encounter·enemy·boss, mungchi 키트, starsFor/coinsFor/dps 줄) | 준비 세션(읽기 전용) | 텍스트 표(이슈 또는 PR 댓글) | V0-03 데이터, V0-05 테스트 |
 | V0 수치 승인(HL01) | 사용자·밸런스 | provisional → approved | V0 release |
 
@@ -310,7 +396,7 @@ PR: 제목 `[엔진] BR-C <ID>`, 본문 4절(변경 사항/검증(head SHA·명�
 | 레인 | 역할 | 권장 도구 | 순서 |
 |---|---|---|---|
 | A 골격·상태·통합 | 엔진 | Claude Code | V0-01 → V0-04 → V0-03 연결 → V0-10 → V0-11 |
-| B 순수 단위 | 엔진 | ChatGPT 채팅(무료 고추론) | U09-grants → U09-reward → U09-facts → U09-loadout → U09-settle → U09-reconcile → U08-occ → U08-session → U08-assets → U03-ids → U03-block → U03-assets → U04-handlers |
+| B 순수 단위 | 엔진 | ChatGPT 채팅(무료 고추론) | U09-grants → U09-reward → U09-facts → U09-loadout → U09-settle → U09-reconcile → U08-occ → U08-session → U08-assets → U03-ids → U03-block → U03-assets → U04-handlers → U04-discard |
 | C 전투 | 엔진(전투) | Codex | V0-05(U05-* 포함) → V0-06 → 결정론 하네스 |
 | D 화면 | UX | Claude Code(다른 세션) 또는 Codex | V0-07 → V0-08 장면 플레이어 UI → V0-10 화면 |
 | 검토 | 설계 총괄 대리 | A~D와 다른 도구·세션 | V0-06·V0-09 검토(§6.4), 계약 변경 요청 처리 |
@@ -326,12 +412,12 @@ C 레인이 밀리면 U05-* 단위를 B 레인으로 넘길 수 있다(같은 �
 |---|---|---|---|
 | U05-move | V0-05 | battle/common/move.ts (+ tests/move.test.mjs) | DIP-04 §2·§4-1, 레거시 증거(core.js L105~150) |
 | U05-fire | V0-05 | battle/common/fire.ts(squadDps·volley 분배·탄 이동/명중, 탄종 none) | DIP-04 §4-10~11·§7, battle.ts LoadoutSnapshot, math.ts 시그니처 |
-| U05-enemy | V0-05 | battle/common/enemy.ts(walker 등 V0 행동) | DIP-04 §4-6, catalog EnemyDef, 레거시 증거 |
+| U05-enemy | V0-05 | battle/common/enemy.ts(V0 데이터가 쓰는 행동만 — 나머지 behavior는 `unsupported` 거절이 아니라 카드 V1-02/V2-08/V3-10/V3-11에서 추가) | DIP-04 §4-6·§4.1, catalog EnemyDef·`ENEMY_PARAM_KEYS`, 레거시 증거 |
 | U05-boss | V0-05 | battle/common/boss.ts | DIP-04 §5, catalog BossDef, 상수 표 |
 | U05-kit | V0-05 | battle/common/kit.ts(damage-mul, gate-add-mul + 합성 규칙) | DIP-04 §6, ResolvedKitEffect |
 | U05-stars | V0-05 | battle/common/stars.ts | DIP-02 §4.3 |
 | U03-block | V0-03 | tools/content/lib/runtime-block.mjs(MD runtime 블록 추출·검증) | DIP-01 §2~4, 합성 MD 사례 |
-| U03-ids | V0-03 | tools/content/lib/ids.mjs(rulesId/catalogId/sourceDigest) | DIP-01 §4-8, determinism.ts 시그니처 |
+| U03-ids | V0-03 | tools/content/lib/ids.mjs(catalogId = ENGINE_RULES_VERSION + catalog 해시, sourceDigest) | DIP-01 §4-8, determinism.ts 시그니처 |
 | U03-assets | V0-03 | tools/content/lib/assets.mjs `compileAssets`(합성 delivery fixture) | DIP-01 §4-4, 01 §7, catalog.ts AssetDef, 납품 스키마 |
 | U09-grants | V0-09 | domain/grants.ts | 01 §3, DIP-02 §1, state.ts |
 | U09-reward | V0-09 | domain/settlement.ts 중 보상·별 기록 함수 | DIP-02 §4.1~4.2, RewardTable |
@@ -343,6 +429,7 @@ C 레인이 밀리면 U05-* 단위를 B 레인으로 넘길 수 있다(같은 �
 | U08-session | V0-08 | domain/story/session.ts(start/advance/choose/skip/complete/cancel-start) | DIP-03 §5 |
 | U08-assets | V0-08 | content/assets.ts `resolveAsset`(합성 registry) | DIP-01 §5, ports.ts ResolvedAsset, DIP-09 §4 |
 | U04-handlers | V0-04 | app/handlers.ts 등록표(미구현 kind → unsupported) | commands.ts, 00 §5.3 |
+| U04-discard | V0-04 | domain/discard.ts `discardActive(game, active, catalog): {game, discarded}` 순수 함수(+ tests/version-boundary.test.mjs; app/ops.ts는 이 함수를 부르는 한 줄) | DIP-02 §3.1, state.ts Active, DIP-03 §5 op:scene-complete |
 
 V1~V3도 같은 규칙: `domain/*`·`battle/common/*`·`battle/<mode>/segment|offer|facility`·`content/*` 순수 파일은 단위로, `app/*`·`platform/*`·`render/*`·`ui/*` 연결·브라우저 확인·성능은 셸 실행 가능한 세션으로. 단위 ID `U<카드 번호>-<이름>`을 PR 제목·`## 변경 사항`에 적는다.
 
@@ -366,22 +453,56 @@ V1~V3도 같은 규칙: `domain/*`·`battle/common/*`·`battle/<mode>/segment|of
 
 환경 공통: Node 22.16 이상, `cd squad-next && npm ci`(의존: zod·typescript, V0-01 뒤 vite·@playwright/test 정확 버전). 클라우드 세션은 기본 패키지 레지스트리 접근이면 충분하고 외부 호스트를 더 열 필요가 없다. Playwright는 세션에 설치된 Chromium을 쓴다(재설치 금지).
 
-### 7.6 다음 세션 시작 프롬프트
+### 7.6 다음 세션 시작 프롬프트 (설계 확정 후, 2026-12-11)
 
-이 설계 PR 다음에 각 세션에 그대로 넣는다. `<범위>`에는 사용자가 승인한 구현 범위를 그대로 적는다. 구현 세션은 착수 승인 전에는 시작하지 않는다.
+상세설계는 사용자 승인으로 확정·종료되었다. 아래 프롬프트는 **사용자가 구현 착수를 승인한 뒤** 각 세션에 그대로 넣는다. `<범위>`에는 승인된 카드·단위를 그대로 적는다(예: “V0 전체”). 착수 승인 전에는 (a) 표의 비코드 일만 한다.
 
-- **레인 A(엔진, Claude Code)**: “§6.1 머리말 + 카드 V0-01을 수행하라. 머지되면 같은 세션 또는 새 세션에서 V0-04를 이어 하라(이어 쌓기 허용, 본문 첫 줄에 선행 PR). 끝 보고에 레인 B·C·D가 쓸 수 있게 된 것(빌드·Playwright·handlers 등록표)을 적어라.”
-- **레인 B(엔진, ChatGPT 채팅)**: “§6.6 프롬프트 + §7.3 레인 B 순서의 첫 미착수 단위를 하나 수행하라. 단위마다 PR 하나. 끝나면 다음 단위 ID와 남은 단위 목록을 끝 보고에 적어라.”
-- **레인 C(엔진 전투, Codex)**: “§6.1 머리말 + 카드 V0-05를 수행하라. 준비 세션의 레거시 증거 표가 있으면 테스트로 먼저 옮기고, 없으면 DIP-04 상수 표와 합성 fixture로 진행하며 증거 대기를 PR에 HOLD로 적어라. 이어서 V0-06.”
-- **레인 D(UX)**: “§6.1 머리말 + 카드 V0-07을 수행하라(V0-01 머지 후). 투영과 cue만 소비하고, 에셋은 AssetPort builtin 표현(DIP-09 §4)으로 완결하라. 이미지 원본은 열지 않는다.”
-- **검토 세션**: “§6.4 프롬프트로 PR #<n>(카드 <ID>)의 exact head를 검토하라. 계약 위반·결정론·정산 순서를 우선하고 결과는 PR 댓글로만 남겨라.”
+- **레인 A(엔진, 셸 실행 세션)**: “AGENTS.md와 br-c-design work-packages §0·§1.1·§6.1을 읽고 승인 범위 `<범위>` 안에서 카드 V0-01을 수행하라. 머지되면 V0-04(U04-handlers·U04-discard 포함)를 이어 하라(이어 쌓기 허용, 본문 첫 줄에 선행 PR). 버전 간 변환·마이그레이션 코드는 만들지 않는다(UD-03). 끝 보고에 레인 B·C·D가 쓸 수 있게 된 것(빌드·Playwright·handlers 등록표)과 다음 카드를 적어라.”
+- **레인 B(엔진 순수 단위, 저장소 연결 채팅 세션)**: “work-packages §6.6 프롬프트 + §7.3 레인 B 순서의 첫 미착수 단위 하나를 수행하라(승인 범위 `<범위>`). 단위마다 PR 하나, 테스트 먼저. 검증은 그 head의 CI(`squad-next-contracts`) 결과로 적는다. 끝 보고에 다음 단위 ID와 남은 목록.”
+- **레인 C(엔진 전투, 셸 실행 세션)**: “§6.1 머리말 + 카드 V0-05 → V0-06을 수행하라. 적·위험물 의미는 DIP-04 §4.1~4.2 표가 정본이고 params 키는 계약 `ENEMY_PARAM_KEYS`가 강제한다. 레거시 증거 표가 없으면 DIP-04 상수표·합성 fixture로 진행하고 증거 대기를 HOLD로 적어라. V0 뒤 순서: V1-02 → V2-08 → V3-10 → V3-11.”
+- **레인 D(UX)**: “§6.1 머리말 + 카드 V0-07을 수행하라(V0-01 머지 후). 투영과 cue만 소비하고, 에셋은 AssetPort builtin 표현(DIP-09 §4)으로 완결하라. 이미지 원본은 열지 않는다. 부팅 화면은 DIP-09 §7 표(other-version·discarded 안내 포함).”
+- **검토 세션**: “§6.4 프롬프트로 PR #<n>(카드 <ID>)의 exact head를 검토하라. 계약 위반·결정론·정산 순서·변환 코드 유입(UD-03 위반)을 우선하고 결과는 PR 댓글로만 남겨라.”
 - **테스트 세션**: “§6.5 프롬프트로 열린 BR-C 구현 PR들의 head를 판정하라. 실행 못 한 필수 항목은 HOLD로 적는다.”
-- **준비 세션(읽기 전용)**: “§6.3 프롬프트로 V0-03·V0-05에 필요한 레거시 증거 표를 만들어 이슈 `[엔진 요청] BR-C V0 레거시 증거`에 올려라. 코드·문서는 바꾸지 않는다.”
-- **아트 총괄**: “최신 main의 ART-PIPELINE·ART-HANDOFF-CONTRACT·br-c-design DIP-09 §4를 읽고, ART-DELIVERY.json에 (1) V0 두 demand의 binding(채택 rendition 또는 APPROVED_FALLBACK) (2) 납품 계약 §5의 V0 전투/HUD demand 행 등록 (3) 개발 측 해석 3건(visibilityRef 문법, builtin 표현 의미, world-m 단위)에 대한 확인 또는 수정안, 선택 필드 `render.hitArea`(충돌 정렬용) 추가 검토를 독립 PR로 제출하라. 개발 모델에는 manifest 행과 도구 검증 결과만 넘긴다.”
-- **서사 총괄**: “AGENTS.md 0절대로 BR4-NARRATIVE-INDEX에서 시작해, 프롤로그·join_mungchi 승인 원고에 br-c-design DIP-01 §2 꼴의 runtime 블록과 승인 기록을 붙이는 소유 원본 PR을 준비하라. 대사·설정은 바꾸지 않고 신규 사실을 확정하지 않는다.”
+- **준비 세션(읽기 전용)**: “§6.3 프롬프트로 V0-03·V0-05에 필요한 레거시 증거 표(DIP-04 §2·§4.1의 상수와 사례)를 만들어 이슈 `[엔진 요청] BR-C V0 레거시 증거`에 올려라. 코드·문서는 바꾸지 않는다.”
+- **아트 총괄**: “최신 main의 ART-PIPELINE·ART-HANDOFF-CONTRACT와 br-c-design work-packages §8.2를 읽고, 그 표의 V0 행부터 ART-DELIVERY.json PR로 공급하라. 해석 3건과 선택 필드 `render.hitArea`는 UD-05로 승인된 설계대로 반영한다. 개발 모델에는 manifest 행과 도구 검증 결과만 넘긴다.”
+- **서사 총괄**: “AGENTS.md 0절대로 BR4-NARRATIVE-INDEX에서 시작해 br-c-design work-packages §8.1의 V0 행(프롤로그·join_mungchi runtime 블록)부터, 이어서 `feature-unlocked` 해금 장면 블록(#246 대사 기반)을 소유 원본 PR로 공급하라. 대사·설정은 바꾸지 않고 신규 사실을 확정하지 않는다.”
 
 ### 7.7 기록 규칙
 
 - PR 본문 `## 검증`에 “구현 도구 / 실행 근거(직접 실행 또는 CI run) / head SHA / 명령 / 결과 수”를 적는다. 실행 근거 없는 항목은 HOLD.
 - 단위 산출물이 계약 타입 밖의 필드·새 의존·하드코딩 수치를 넣었으면 검토 세션이 거절하고 같은 단위를 다시 맡긴다(다른 단위 경계를 넘어 고쳐 넣지 않는다).
 - 같은 단위를 두 세션에 동시에 맡기지 않는다(초안 PR로 선점). 끊긴 단위는 같은 브랜치에서 이어 간다.
+
+## 8. 서사·아트 총괄 공급 요구 (구현과 병행, 소유 원본의 승인 게이트를 따른다)
+
+엔진은 아래가 없어도 합성 fixture로 카드를 진행한다. 공급이 오면 코드 변경 없이 데이터로 반영된다(DIP-01 §9). 형식: 서사 = DIP-01 §2 runtime 블록 + 승인 기록, 아트 = 납품 계약 v1(#242, UD-05)의 demand/asset/binding 행.
+
+### 8.1 서사 총괄
+
+| 단계 | 공급 | 형식·위치 | 풀리는 인수 |
+|---|---|---|---|
+| V0 | 프롤로그(P01 L1 before-stage), join_mungchi(after-win) runtime 블록 | 소유 원본 MD의 `runtime` 블록 | V01, V18, I01 |
+| V1 | P01 L5 모루·L10 보리·L15 마을 장면, 일상(town-pool)·반응(ambient), 인연·모닥불 승격분, **해금 설명 장면**(`feature-unlocked`: 마을·성장·편성 등 P01 해금 — #246 대사가 첫 입력) | 〃 | I02, I03, I05, A101~A112 |
+| V2 | P02 L5 첫 경보 장면(alarm created/resolved, raid_form)·촌장, P02·P03 사건, 방어·상점·호출·파견 해금 설명 장면 | 〃 | I04, A201~A212 |
+| V3 | C1-P04~P06·C1 엔딩(공학자 정착), C2 전 월드·엔딩 변형(으뜸·딸깍), 무한·연구·개발 해금 설명 장면, 55 인연 장면 매핑 | 〃(P06 분량·C2 분량은 HOLD 해제 후) | I06~I10, A301~A307 |
+
+### 8.2 아트 총괄
+
+| 단계 | 공급 | 형식 | 풀리는 인수 |
+|---|---|---|---|
+| V0 | `scene.c1-p01.start.cg.main`·`portrait.mungchi.default.neutral` binding(채택 또는 APPROVED_FALLBACK), **V0 전투/HUD demand 등록**(분대·walker·runner·brute·보스 우락이·게이트·벽·탄·HUD 아이콘), 선택 `render.hitArea`(충돌 정렬 확인용) | ART-DELIVERY.json | V18, V19, V0 release |
+| V1 | P01 배경·초상(모루·보리)·마을 건물/NPC·서비스 아이콘·fire-gate/crate/cage/medic 스프라이트 | 〃 | A101~A112, V1 release |
+| V2 | P02·P03 배경, shield·ice·bomber·cart·door·fork·drum·saw·방어 시설8·병과5 스프라이트, 경보·방어 HUD | 〃 | A201~A212 |
+| V3 | C1-P04~P06·C2 월드 배경, spitter·poison·splitter·burner·leaper·cannon·thief·healer·digger, pool·rock·fire·shutter·lucky·pad·mine·wind·lanes·fog, CG·도감 공개분(visibilityRef), 무한 카드·유물 아이콘 | 〃 | A301~A310 |
+
+수치(밸런스)는 서사·아트 공급이 아니다: provisional 값은 개발 빌드에서 쓰고(UD-01), 승인은 사용자·밸런스 검토(HL01)가 단계별 release 전에 한다.
+
+## 9. 백로그 (P2 — 설계 확정 범위 밖, 필요 시 decisions §3 절차로)
+
+- 레거시 보조 기능(UD-08 제외): 3패 지원 병력, 방어 소모품·침식 흔적·잠든 주민, 숙소 꾸미기 인연 보너스, 무한 각성/숙련.
+- 상시 자동 위임 설정(UD-07은 경보별 수동만).
+- 클라우드 동기화·정상 저장 내보내기(DIP-02 §9), PWA/SW 등록(00 §8).
+- 생성형 campaign encounter(`campaign-v1`, DIP-04 §9) — 승인 스테이지가 authored로 충분하면 불필요.
+- lucky·드럼·문 상수의 데이터화(현재 DIP-04 §2 엔진 상수 — 밸런스 승인 시 계약 변경).
+- 해금 장면과 notice의 표시 세부(UX 재량 범위 안에서 개선).
+

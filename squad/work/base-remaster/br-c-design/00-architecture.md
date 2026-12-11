@@ -111,13 +111,15 @@ main.ts
  2 catalog = parseCatalog(await fetch(catalog.json))  // 실패 → 치명 오류 화면(데이터 손상), 저장 접근 안 함
  3 app = createApplication(ports, catalog)
  4 boot = await app.start():
-     read() → missing        → new-game-required
+     read() → missing        → new-game-required(no-save)
             → corrupt        → corrupt(내보내기/새 게임 선택; 자동 초기화 금지)
-            → incompatible   → corrupt와 동일 처리(새 제품 1.x 동안 schemaVersion=1 고정)
+            → incompatible   → new-game-required(other-version): 다른 schemaVersion은 읽거나 변환하지 않는다.
+                               새 게임은 명시 확인 후 reset() → initialize()(자동 삭제 금지, UD-03)
             → storage-error  → storage-error(재시도)
             → found: takeOver(revision, epoch)로 이 탭의 쓰기권 획득(실패=stale → 재시도 1회 후 taken-over)
-               active가 battle/settlement이고 저장 rulesId ≠ catalog.rulesId → catalog-mismatch(아래 5.5)
+               저장 catalogId ≠ catalog.catalogId → op:discard-active(version, 아래 5.5) → ready(discarded=버린 활동)
                active 복구: battle → factory.restore(checkpoint) 후 일시정지 상태로 전투 화면
+                                     (restore throw = checkpoint 손상 → op:discard-active(restore-failed))
                             settlement → 즉시 op:settle 재실행
                             scene → 해당 beat에서 장면 재개(cue 재생 없음)
  5 ui.mount(app); lifecycle.onVisibility(hidden → 전투 일시정지 + checkpoint + 장면 cursor 저장)
@@ -171,7 +173,7 @@ execute(cmd):                         // 탭 안에서 직렬 큐(Promise chain)
 
 app이 직접 처리하는 명령(도메인 handler가 세션에 접근할 수 없으므로):
 - `abort-battle(runId)` [battle]: active.runId ≠ runId → stale. `r = session.abort()` → 이 명령의 commit에서 active = settlement{runId, r}(op:terminal과 같은 전이, command receipt 기록) → 이어서 op:settle.
-- `op:abandon-run(runId)`(catalog-mismatch 화면의 `abandonRun()`): active가 battle이면 세션 복원 없이 `abandonedResult(checkpoint)`(battle.ts)로 active = settlement, settlement이면 그 결과의 outcome을 `aborted`로(runner는 stars 0) 바꾼 결과로 교체 → op:settle.
+- `op:discard-active`(부팅 전용, 5.5): 다른 버전 저장이거나 같은 버전의 checkpoint 복원이 실패하면 세션을 만들지 않고 active를 버린 뒤 catalogId를 현재 값으로 기록 → reconcile. 정산·보상 경로를 타지 않는다.
 
 ### 5.4 전투 실행 루프 (DD09/DD10, app/loop.ts)
 
@@ -193,12 +195,14 @@ onFrame(nowMs):                               // FrameClockPort, hidden이면 �
 - checkpoint 실패(storage-error)는 전투를 멈추지 않는다. 다음 주기 재시도. terminal commit 실패는 결과를 메모리에 유지하고 “저장 재시도” UI만 제시(성공 연출 금지).
 - 복구 손실 상한: 마지막 checkpoint 이후 ≤ 5초(300 tick) + hidden 시점 저장으로 실제 손실은 대개 0.
 
-### 5.5 catalog 교체와 진행 중 활동 (Q07)
+### 5.5 버전 경계 (Q07, UD-03·DD31)
 
-- 저장은 `catalogId`/`rulesId`를 기록한다(부팅 commit 때 현재 값으로 갱신). 판정 키는 **rulesId 하나**다. catalogId만 다르면(대사·에셋·힌트 변경) active 전투도 그대로 복원한다(`restore`도 rulesId만 검사). 사라진 id는 facts가 unknown 처리 + query에서 숨김.
-- active battle/settlement의 rulesId가 현재와 다르면 `catalog-mismatch`: 사용자는 “이 판 포기”(`abandonRun()` → `op:abandon-run` → aborted 정산: 보상·별·day·통계 없음)만 할 수 있다. 다른 규칙으로 임의 재개 금지. active settlement도 보상 표가 바뀌었을 수 있으므로 같은 규칙을 적용한다(포기 = outcome을 aborted로 바꾼 결과로 정산).
-- scene active는 catalog의 해당 scene variant가 그대로 있으면 재개(beat가 범위 밖이면 마지막 beat), 없으면 occurrence를 `omitted`로 종결.
-- 출시 후 catalog 개정 정책(구 저장의 삭제된 id 정리 범위)은 사용자 결정 UD-03.
+버전 간 하위호환·데이터 변환·마이그레이션 구조는 만들지 않는다(기존 제품·신규 제품 모두). 보장하는 것은 **같은 버전 안의 저장 무결성**과 **완료 시점의 확실한 저장**(settle/scene-complete 같은 commit)이다.
+
+- 버전 = `catalogId`(catalog 전체 + `ENGINE_RULES_VERSION`의 해시, DIP-01 §4). 저장 envelope는 이 값 하나를 기록한다. 같은 catalogId면 진행 중 전투·정산·장면을 그대로 재개한다(`restore`는 catalogId 일치 + hash 검사).
+- 저장 catalogId ≠ 현재 catalogId(부팅 시 1회): `op:discard-active(version)` — active battle/settlement는 **버린다**(세션 복원·정산 없음 → 보상·별·day·통계·run receipt 없음). active scene은 formal first이고 아직 응답한 선택이 없으면 occurrence를 그대로 두어 beat 0부터 다시, 선택 효과가 이미 적용됐으면 skip 완료와 같이 history{read:false, skipped:true, choices}로 닫는다(효과 중복 0). reread는 그냥 버린다. 이어서 catalogId를 기록하고 reconcile. UI는 `ready.discarded`로 1회 안내.
+- 정산이 끝난 결과(지급·grantKey·history·통계)는 버전과 무관하게 그대로다. 새 catalog에 없는 id는 facts가 unknown, query가 숨김(무결성 방어이지 변환이 아니다 — 정리·이관 코드 없음).
+- 다른 `schemaVersion` 저장은 읽지 않는다: `new-game-required(other-version)` → 명시 확인 후 새 게임(5.1). 변환 경로 없음.
 
 ## 6. 공통 vs 모드 전용 경계
 
@@ -221,4 +225,4 @@ onFrame(nowMs):                               // FrameClockPort, hidden이면 �
 
 ## 8. 하지 않는 것
 
-서버/계정/클라우드 저장, 범용 플러그인·이벤트 버스·DI 컨테이너, ECS, 레거시 저장/ID/해시 호환, 브라우저 MD 파싱, 실행 중 자연어 조건 해석, PWA(SW)는 V3 이전 미등록(Q06 격리 검증 후 별도 결정).
+서버/계정/클라우드 저장, 범용 플러그인·이벤트 버스·DI 컨테이너, ECS, 레거시 저장/ID/해시 호환, 버전 간 저장 변환·마이그레이션(UD-03), 브라우저 MD 파싱, 실행 중 자연어 조건 해석, PWA(SW)는 V3 이전 미등록(Q06 격리 검증 후 별도 결정).

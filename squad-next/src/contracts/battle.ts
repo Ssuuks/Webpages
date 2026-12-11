@@ -61,7 +61,7 @@ export type DefenseInput = RunnerInput;
 
 /* ---------- configs ---------- */
 type ConfigBase = Readonly<{
-  runId: string; rulesId: string; catalogId: string; seed: number; loadout: LoadoutSnapshot;
+  runId: string; catalogId: string; seed: number; loadout: LoadoutSnapshot;
 }>;
 export type RunnerConfig = ConfigBase & Readonly<{
   mode: "campaign" | "patrol"; stageId: string; encounterId: string;
@@ -83,7 +83,7 @@ export type BattleConfig = RunnerConfig | EndlessConfig | DefenseConfig;
 
 /* ---------- results (produced only by the session; UI never constructs one) ---------- */
 type ResultBase = Readonly<{
-  runId: string; rulesId: string; catalogId: string;
+  runId: string; catalogId: string;
   /** copied from config.loadout by the session so settlement needs only the result */
   leaderId: string | null; supportIds: readonly string[]; coinGainPct: number;
   ticks: number; kills: number; collectedCoins: number; skillUses: number;
@@ -163,32 +163,11 @@ export interface BattleSession<C extends BattleConfig, I extends RunnerInput, R 
 }
 export interface BattleFactory<C extends BattleConfig, I extends RunnerInput, R extends BattleResult, S extends JsonValue> {
   create(config: C, catalog: Catalog): BattleSession<C, I, R, S>;
-  /** Throws if checkpoint.config.rulesId !== catalog.rulesId or the hash does not match. A different
-   * catalogId alone (dialogue/asset-only change) is fine: battle data are covered by rulesId. */
+  /** Same-version restore only: throws if checkpoint.config.catalogId !== catalog.catalogId or the hash
+   * does not match (corruption). Cross-version activities are discarded at boot instead (op:discard-active). */
   restore(checkpoint: BattleCheckpoint<C, S>, catalog: Catalog): BattleSession<C, I, R, S>;
 }
 export type RunnerSession<S extends JsonValue> = BattleSession<RunnerConfig, RunnerInput, RunnerResult, S>;
 export type EndlessSession<S extends JsonValue> = BattleSession<EndlessConfig, EndlessInput, EndlessResult, S>;
 export type DefenseSession<S extends JsonValue> = BattleSession<DefenseConfig, DefenseInput, DefenseResult, S>;
 export type RunnerCheckpoint<S extends JsonValue> = BattleCheckpoint<RunnerConfig, S>;
-
-/** Aborted result synthesised from a checkpoint WITHOUT restoring the session (catalog-mismatch
- * recovery, op:abandon-run). Stats are zero: an aborted run grants nothing (UD-04), and an abandoned
- * endless run records no relics. finalHash = the checkpoint hash. */
-export function abandonedResult(cp: BattleCheckpoint<BattleConfig, JsonValue>): BattleResult {
-  const c = cp.config;
-  const base = {
-    runId: c.runId, rulesId: c.rulesId, catalogId: c.catalogId,
-    leaderId: c.loadout.leader === null ? null : c.loadout.leader.actorId,
-    supportIds: c.loadout.supports.map(s => s.actorId), coinGainPct: c.loadout.coinGainPct,
-    ticks: cp.tick, kills: 0, collectedCoins: 0, skillUses: 0, lossByCause: {}, finalHash: cp.hash,
-  };
-  switch (c.mode) {
-    case "campaign": case "patrol":
-      return { ...base, mode: c.mode, stageId: c.stageId, remainingTroops: 0, specialsAlive: 0, bossDefeated: false, outcome: "aborted", stars: 0 };
-    case "endless":
-      return { ...base, mode: "endless", outcome: "aborted", segmentsCleared: 0, bossesDefeated: 0, cardsTaken: [], relicsCollected: [] };
-    case "defense":
-      return { ...base, mode: "defense", alarmId: c.alarmId, outcome: "aborted", breaches: 0, remainingTroops: 0, facilities: [] };
-  }
-}

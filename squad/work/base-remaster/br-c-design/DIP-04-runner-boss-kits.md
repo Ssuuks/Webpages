@@ -6,7 +6,7 @@
 
 | 파일 | 책임 |
 |---|---|
-| `battle/common/constants.ts` | 엔진 물리 상수(ENGINE_RULES). 값 변경 = `ENGINE_RULES_VERSION` 증가(rulesId에 포함) |
+| `battle/common/constants.ts` | 엔진 물리 상수(ENGINE_RULES). 값 변경 = `ENGINE_RULES_VERSION` 증가(catalogId에 포함 = 새 버전) |
 | `battle/common/math.ts` | (기존) RNG, radius, volleySize, applyGate, contactCost |
 | `battle/common/move.ts` | 좌우 이동(가속/감속/선회), 가장자리 clamp, `touches` 타원-사각 충돌 |
 | `battle/common/fire.ts` | squadDps, 발사 간격, 일제사격 분배, 탄 이동/명중, 탄종 효과 |
@@ -32,8 +32,12 @@
 | SPAWN_AHEAD | 45 m (분대 앞 이 거리 안의 spawn을 생성 — 레거시 WAKE) | L91 |
 | SLAM_OTHER | 0.1 (slam이 분대가 없는 칸을 노리는 확률) | L119 |
 | FRAC_CAP | 0.95 (frac 합산 효과 상한: loss-reduction·heal-recent 등) | L5914 |
+| DRUM_R / DRUM_DMG_SEC / DRUM_NEAR_FRAC | 2.5 m / 1.5 (현재 화력 × 초) / 0.03 (분대가 반경 안이면 병력 몫) | roster.js L436 OBSTACLES.drum, L5182 drumBlast |
+| DOOR_GUN_MUL / DOOR_PIERCE_MUL / DOOR_BLAST_MUL | 0.5 / 1 / 1.5 (door·shutter가 받는 탄 피해 배수: 일반·관통·폭발/로켓) | roster.js L435 OBSTACLES.door |
+| LUCKY_TRAP_FRAC / LUCKY_SMALL_COINS / LUCKY_SMALL_FRAC / LUCKY_MID_FRAC / LUCKY_BIG_FRAC_GROUP / LUCKY_BIG_FRAC_SOLO | 0.3 / 10 / 0.1 / 0.3 / 0.6 / 0.4 | L1040 LANES.trap·big, L5392~5408 |
+| SPIT_WARN | 1.0 s (적 투사체 착지 예고 하한 — spitter/cannon 공통) | L4508 SPIT_T |
 
-`ENGINE_RULES_VERSION`(정수)은 위 값 중 하나라도 바뀌면 +1(rulesId에 포함, DIP-01 §4).
+`ENGINE_RULES_VERSION`(정수)은 위 값 중 하나라도 바뀌면 +1(catalogId에 포함, DIP-01 §4).
 
 스테이지별 값(길이·속도·edge·soldierHp·rows·spawns·보스)은 `EncounterDef` 데이터.
 
@@ -51,7 +55,7 @@ start-stage(stageId):
     seed = deriveSeed(saveSeed, "run", runSeq)
     loadout = buildLoadoutSnapshot(game, catalog)       // 미소유·미해금 편성 항목은 제외(GR02)
     star = starRule(stage.starRuleId)
-    config = {mode: stage.mode, runId, rulesId, catalogId, seed, loadout, stageId, encounterId: stage.encounterId,
+    config = {mode: stage.mode, runId, catalogId, seed, loadout, stageId, encounterId: stage.encounterId,
               par: stage.par, starTwoFrac: star.twoFrac, starThreeFrac: star.threeFrac,
               maxTicks: stage.maxTicks, troopCap: stage.troopCap}
     return {launch: config}
@@ -98,6 +102,50 @@ step(input):                                   // 정확히 1 tick
 `squadDps(n) = loadout.gun.damage * n^TROOP_EXPONENT * loadout.fireMul * kitDamageMul(active/passive)`
 - `loadout.gun.damage`는 snapshot이 이미 레벨 반영(`gun.damage × (1 + damagePerLevel × (level−1))`, DIP-08 §3). 세션은 레벨을 다시 곱하지 않는다. `loadout.fireMul`은 영구 강화/연구 곱.
 - 레거시 `dps = 6*n^0.8*WEAPON[tier]*(1+0.05*fireLv)`와 같은 형태(6*WEAPON[tier]는 gun.damage, 0.05*fireLv는 fire 트랙 perLevel 데이터).
+
+### 4.1 적 행동 의미 (`EnemyDef.behavior`, params 키는 계약 `ENEMY_PARAM_KEYS`가 정확히 강제)
+
+공통: `speed`/`radius`/`hp`/`armor`는 EnemyDef 필드. homing = `dz < homeDist`일 때 x를 분대 쪽으로 초당 `home` m 접근(레거시 foesUpdate L4404~4409). 접촉 = `touches`(L112) → 손실 `contactCost(foe.hp)` 후 제거(6단계). 상태이상(slow/freeze)은 탄종 효과(§7). 값 출처는 레거시 표(`FOE_BASE` L704, `FOE2` L1066, `TRAP3` L25, `ELITE` L1102, roster.js `OBSTACLES` L434) — 개발 빌드에서는 provisional 데이터로 사용(UD-01).
+
+| behavior | 의미(이 순서대로 구현) | params | 레거시 |
+|---|---|---|---|
+| walker / runner / brute | 전진 + homing. 차이는 데이터(speed·radius·hp) | home, homeDist | FOE_BASE grunt/runner/brute |
+| shield | walker + 정면 탄(관통·폭발·저격·로켓 아닌 일반 탄) 피해 × frontGunMul | +frontGunMul(0.3) | L4839, roster OBSTACLES.shield |
+| ice | walker. 총탄 피해 × gunMul, 폭발 피해 × blastMul. 처치 시 slowRadius 안 적에 slowSec 둔화(같은 편 지원). fire 장판/hazard 위에 서면 ice 특성 해제(일반 walker) | +gunMul(0.7), blastMul(2), slowRadius(1.5), slowSec(1.5) | TRAP3.ice, L5236, L5319, L5331, elites81 L6418 |
+| bomber | walker(runner 속도). 접촉 시 추가 손실 `max(1, round(count × touchLossFrac))` + 폭발. 처치 시 폭발(반경 blastRadius 적에 화력 × blastDmgSec, 분대가 반경 안이면 nearLossFrac) | +touchLossFrac(0.08), blastRadius(2.2), blastDmgSec(1.5), nearLossFrac(0.03) | FOE2.bomb, L4487 bombBlast |
+| leaper | walker. `dz < triggerM` 첫 진입 시 crouchSec 정지(예고 cue) → leapSec 동안 leapM 앞으로, x는 분대 x±0.6로 보간 → 이후 walker | +triggerM(11), crouchSec(0.45), leapM(6), leapSec(0.35) | FOE2.leap, L4451 leapStep |
+| spitter | 정지. `6 < dz < rangeM`이면 everySec마다 분대 예상 위치(z + vz·flightSec)에 착탄 표식 → flightSec 후 반경 내 손실. 피할 공간이 없으면 발사 보류(공정성: L4517 spitEscape, 호출 L4385) | rangeM(32), everySec(2.4), flightSec(≥SPIT_WARN) | L4381~4398, L4581 spitsUpdate |
+| thief | 정지. 분대가 nearM 안이고 지정 행이 아직이면, 같은 열의 add 게이트 값을 초당 `drainPerSec × max(2, abs(초기값))`씩 깎는다(음수 가능). 행 통과 후 정지. 대상 행·열 = 생성 시 자기 z 바로 뒤의 첫 add 게이트 행, 자기 x의 열 | nearM(40), drainPerSec(0.35) | FOE2.thief, L4471 thiefDrain |
+| healer | walker. 매 tick healRadius 안 다른 적 hp += max·healFracPerSec·DT(최대 max) | +healRadius(3), healFracPerSec(0.15) | TRAP3.heal, elites81 L6414 |
+| digger | 땅속(x 고정 직진, 탄·접촉 무시, 폭발만 피격). 분대 앞 riseM(또는 이동 거리 기준) 안이면 warnSec 예고 → 분대 바로 앞에 솟으며 분대가 x 범위 안이면 `round(count × lossFrac)` 손실 → 이후 walker. 땅속으로 분대를 지나치면 소멸 | +riseM(6), warnSec(0.9), riseRadius(1.2), lossFrac(0.05) | TRAP3.mole, elites81 L6400~6413, L4419, L4820, L5317 |
+| cannon | spitter의 변형: `dz < aheadM+5`, everySec마다 포탄(예고 flightSec), 착탄 반경 blastRadius 안 분대 `count × lossFrac` | aheadM(35), everySec(2.5), flightSec(1.2), blastRadius(2), lossFrac(0.1) | TRAP3.cannon, L4385~4390 |
+| poison | walker. 처치 위치에 웅덩이: warnSec 예고(무해) → lifeSec 동안 처음 밟을 때 1회 `ceil(lossFrac × 겹친 폭 비율 × count)`. 갈림길 안에서는 생성하지 않음 | +warnSec(1.0), poolRadius(1.2), lifeSec(4), lossFrac(0.2) | ELITE.toxic, L4626 eliteDeath, L4605 poolsUpdate |
+| splitter | walker. 처치 시 kids마리 runner 생성(hp = max × kidHpFrac, x 간격 1.6 m, 갈림길 안이면 같은 차선) | +kids(2), kidHpFrac(0.3) | ELITE.split, L4645 |
+| cart | walker. 처치 또는 접촉 시 그 자리에서 drum 폭발 1회(DRUM_* 상수) | home, homeDist | TRAP3.cart, L4427(접촉)·L5330(처치), L5177 cartBlast |
+| burner | walker. fire 면역(fire 장판/hazard 피해 0), slow/freeze 즉시 해제. 분대와 `dz < nearM`이면 everySec마다 자기 자리에 불 장판(patchWidth × patchLength, patchSec, 분대 손실 patchLossPerSec × DT × count — fire hazard와 같은 판정) | +nearM(40), everySec(0.6), patchWidth(1.4), patchLength(1.6), patchSec(2), patchLossPerSec | TRAP3.firez, elites81 L6415~6417, L6421 flamesUpdate |
+
+boss summon(§5)은 같은 behavior 표를 쓴다. 웨이브 방어전(DIP-06 §5)도 같은 stepEnemy를 쓰되 homing 목표는 방어선.
+
+### 4.2 행 칸·위험물 의미 (`Cell`, `Hazard`)
+
+| kind | 의미 | 레거시 |
+|---|---|---|
+| gate add/mul/div | 3단계 applyGate(div는 floor, 0 나눗셈 금지 — value ≥ 1 데이터) | L293 applyOp |
+| fire-gate | 탄 명중마다 value += perHit(≤ max), 통과 시 add | L4247 rowsUpdate |
+| wall / crate / cage | wall: 접촉 손실 contactCost(hp); crate: 파괴 시 troops; cage: 파괴 시 special 합류 | L4318, L5418 openCrate |
+| lucky | 파괴 시 size별: 0 → 손실 `round(count × LUCKY_TRAP_FRAC)`; 1 → collectedCoins += LUCKY_SMALL_COINS, 병력 +round(count × LUCKY_SMALL_FRAC); 2 → +round(count × LUCKY_MID_FRAC); 3 → +round(count × (group ? LUCKY_BIG_FRAC_GROUP : LUCKY_BIG_FRAC_SOLO)). 모두 max(1, ·). group이 같은 나머지 lucky는 즉시 봉인(파괴 불가·보상 없음, cue). 레거시의 총기 단계 상승은 없음(무기는 loadout 고정) | L5392~5408 |
+| saw | z0~z1, x±width/2 구역: 처음 닿을 때 cost, 이후 닿아 있는 동안 손실(데이터 cost 기준) | L4333 sawsUpdate, SAW2 L703 |
+| drum | speed로 분대 쪽 굴러옴(0 = 정지). 탄으로 hp 0 또는 explode=true이고 분대 접촉 → DRUM_* 폭발(적·벽·상자 피격, 분대 반경 안 DRUM_NEAR_FRAC) | L5182 drumBlast, TRAP3.roll |
+| pool / fire | 구역 안에 있는 동안 lossPerSec × DT × count(fire는 적에게도 피해, burner 면역, ice 해제) | L4605, L6421 |
+| fog | z0~z1 동안 시야 제한(투영에 fog 플래그, 판정 무관) | L2734 fogUpdate |
+| mine | 분대 접촉 → 손실 cost, 적 접촉 → 폭발(적 피해). 1초 내 중복 손실 없음 | L6371 minesUpdate |
+| rock | 분대가 warnSec 앞 거리에 오면 그림자 예고 → 낙하: 분대 x 범위면 cost, 적 깔림(brute는 hp 절반), 드럼 폭발 | L6347 rocksUpdate, TRAP3.rock |
+| pad | 분대 중심이 x 범위 안에서 지나가면 전진 속도 × mul(구역 끝까지) | L4162 padsUpdate |
+| wind | z0~z1 동안 분대·적 x += push·DT(edge clamp) | L6385 windsUpdate |
+| fork | z0~z1 갈림길: 분대는 한쪽 차선(x 부호)으로만, riskySide는 데이터 의미(보상·위험 배치는 rows/spawns가 표현). 안에서는 spitter/poison 생성 보류 | L1115 divAt |
+| lanes | z0~z1 칸막이: openings의 x 사이만 통과, 분대·적 모두 칸 넘기 불가 | L1080 laneAt |
+| door | 탄 피해 × DOOR_*_MUL, hp 0 전 접촉 시 wall과 같은 손실 | L1403, L4832 |
+| shutter | 열림 = `((t/periodSec + phase) mod 1) < openSec/periodSec`. 열림: 분대·탄 통과. 닫힘: door와 같음(hp, DOOR_*_MUL). hp 0 → 영구 개방 | L6370 shutOpen, TRAP3.shutter |
 
 결정론 규칙: RNG 호출은 위 순서의 고정 위치에서만(5 등장 분산, 6 행동 분산, 13 보스 대상 선택, 탄종 확률). `project()`·`drainCues()`는 RNG를 쓰지 않는다. 엔티티 처리 순서 = 배열 순서(생성 순).
 
@@ -152,7 +200,7 @@ V0 L2 뭉치(데이터 예): active = [damage-mul {lerp:[1.12,1.25]}, gate-add-m
 
 - 결과: `RunnerResult`(battle.ts). stars는 세션이 계산(DIP-02 §4.3). `finalHash = stateHash(state)`.
 - 투영: 분대(x,z,radius,count,specials), 엔티티 목록(적·보스·게이트·구조물·위험물·탄), HUD(troops/cap/progress/skill/boss). 렌더는 이 값만 사용(그림-충돌 일치: 반경/폭은 투영 값 그대로).
-- abort: phase lost가 아닌 `aborted` 결과(stars 0, 보상 없음, day 증가 없음). `abort-battle(runId)`은 app이 처리한다(00 §5.3): runId 일치 확인 → `session.abort()` → 같은 명령 commit에서 active = settlement → op:settle. 세션이 없으면(복원 실패) catalog-mismatch 경로의 `abandonedResult`를 쓴다.
+- abort: phase lost가 아닌 `aborted` 결과(stars 0, 보상 없음, day 증가 없음). `abort-battle(runId)`은 app이 처리한다(00 §5.3): runId 일치 확인 → `session.abort()` → 같은 명령 commit에서 active = settlement → op:settle. 복원 실패(손상 checkpoint)는 부팅 때 `op:discard-active(restore-failed)`가 판을 버린다(정산 없음, 00 §5.1).
 
 ## 9. 생성형 encounter (campaign-v1) — HOLD 경계
 
@@ -182,3 +230,5 @@ V0 L2 뭉치(데이터 예): active = [damage-mul {lerp:[1.12,1.25]}, gate-add-m
 | V10 | project()/drainCues() 100회 호출 전후 snapshot().hash 동일 |
 | SV02-b | snapshot→restore→계속 = 중단 없는 실행과 동일 결과 |
 | V22 | 모든 encounter는 maxTicks 안에 종료(무입력 봇·오른쪽 고정 봇) |
+| BT02-c | §4.1 behavior별 합성 encounter 1개씩: 예고(leaper crouch·digger warn·spitter/cannon 착탄 표식) 동안 회피 이동 → 손실 0, 무회피 → 표의 손실식과 일치; splitter kids·cart 폭발·poison 웅덩이 1회 판정 |
+| BT02-d | §4.2 kind별 합성 encounter: lucky size 0~3 결과식·group 봉인, shutter 열림/닫힘 경계 tick(phase 포함)에서 탄·분대 통과 여부, door 배수, fork/lanes 칸 넘기 불가, wind clamp, pad 배수 |

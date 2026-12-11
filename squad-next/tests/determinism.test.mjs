@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { hash32, deriveSeed, unitRoll, pickWeighted, canonicalJson, stateHash, utf8Bytes } from "../src/contracts/determinism.ts";
 import { createRng, nextRandom } from "../src/battle/common/math.ts";
 
-// Golden values: changing any of these is a rules change (new rulesId), never a silent refactor.
+// Golden values: changing any of these is a rules change (new ENGINE_RULES_VERSION, hence a new catalogId), never a silent refactor.
 test("SV02/Q01: keyed hash golden values are stable", () => {
   assert.equal(hash32([]), 2872998923);
   assert.equal(hash32(["a"]), 1653849569);

@@ -1,8 +1,8 @@
 # BR-C 전체 제품 상세설계 (V0~V3) — 색인
 
-상태(2026-12-11): **기술 상세설계 완료 — 구현 착수 승인 대기.** 42개 요구사항 전부를 DIP-01~10에 배정했고, 공통 계약(타입·schema·검증·순수 함수)을 `squad-next/src/contracts/`에 실행 가능한 형태로 고정했다. 실제 제품 기능은 구현하지 않았다(설계 완료 ≠ 구현 완료). 서사·아트 미완료 항목은 catalog 데이터 공급으로 들어오며 엔진 구조 변경을 요구하지 않는다.
+상태(2026-12-11): **상세설계 사용자 승인·확정, 설계 작업 종료 — 구현 착수 승인 대기.** UD-01~08 결정과 최종 보완 5건을 반영했다([decisions](decisions.md) §2, [traceability](traceability.md) §5). 이후 변경은 decisions §3 계약 변경 절차로만 한다. 42개 요구사항 전부를 DIP-01~10에 배정했고, 공통 계약(타입·schema·검증·순수 함수)을 `squad-next/src/contracts/`에 실행 가능한 형태로 고정했다. 실제 제품 기능은 구현하지 않았다(설계 완료 ≠ 구현 완료). 서사·아트 미완료 항목은 catalog 데이터 공급으로 들어오며 엔진 구조 변경을 요구하지 않는다.
 
-기준: main `5600186`(PR #227/#231/#233/#234/#235/#236/#238 머지 포함) 이후 main `bf6066e`까지 합침(#239~#243 — 서사 정비, 아트 납품 manifest 계약 #242·요구 색인 #243 반영), 레거시 pin `750602fb`. D01~D08 재논의 없음.
+기준: main `5600186`(PR #227/#231/#233/#234/#235/#236/#238 머지 포함) 이후 main `eb63768`까지 합침(#239~#243 서사 정비·아트 납품 manifest 계약 #242·요구 색인 #243, #232 C1-P05 용암 협곡, #246 P01~04 해금 대사), 레거시 pin `750602fb`. D01~D08 재논의 없음.
 
 ## 읽는 순서
 
@@ -11,7 +11,7 @@
 | 1 | [00-architecture](00-architecture.md) | 모든 작업 — 디렉터리, 상태 소유, 의존 방향, 생명주기, 흐름, 오류 |
 | 2 | [01-data-contract](01-data-contract.md) | 상태/데이터를 읽거나 바꾸는 모든 작업 |
 | 3 | 해당 DIP | 작업 카드가 지정한 절만 |
-| 4 | [work-packages](work-packages.md) | 작업 카드·의존 그래프·프롬프트. §7: 실행 도구 배정(Claude Code·Codex·ChatGPT 채팅 — 셋 다 저장소·PR), 병행 가능한 일, 권장 환경·모델 등급·추론 강도, 다음 세션 시작 프롬프트 |
+| 4 | [work-packages](work-packages.md) | 작업 카드·의존 그래프·프롬프트. §1.1 계약/구현/인수 의존 구분, §1.2 월드별 콘텐츠 범위 대조, §7 실행 도구 배정·병행·권장 환경·시작 프롬프트, §8 서사·아트 공급 요구, §9 P2 백로그 |
 | 5 | [traceability](traceability.md) | 요구 ID → 작업 → 테스트, 레거시 A01~A21 처리 |
 | 6 | [decisions](decisions.md) | 설계 결정(DD), 사용자 결정(UD), 계약 변경 절차 |
 
@@ -40,13 +40,13 @@
 | catalog.ts | 전체 제품 catalog schema + `parseCatalog` 의미 검증 + `scalarAt`/`oddsAt`. 에셋 = 아트 납품 슬롯 registry(DD30), 음향 cue | catalog.test |
 | state.ts | GameState/SaveEnvelope/Active/Notice/receipt, `emptyGameState`, `guardOf` | state.test |
 | commands.ts | UiCommand schema, InternalOp, 거절 사유, handler 계약, ADMISSION | commands.test |
-| battle.ts | 모드별 Config/Input/Result/Projection/Cue/Checkpoint/Session, `abandonedResult` | battle.test(+구현 시 결정론 하네스) |
+| battle.ts | 모드별 Config/Input/Result/Projection/Cue/Checkpoint/Session(같은 버전 restore만) | (구현 시 결정론 하네스) |
 | scene.ts | beatsOf/frameAt | scene.test |
 | query.ts | 화면별 read model(Hub/Town/Growth/Economy/DefensePrep/Codex/Scene/Settlement), ActionView, GameApplication, BootState | (구현 시) |
 | save.ts / ports.ts | 저장소 의미 계약 / 플랫폼 포트 | save-contract.suite |
 | (아키텍처) | 층 방향·순수 층 금지 API | boundaries.test |
 
-`cd squad-next && npm run verify` — 현재 36 pass, 0 fail, 78 todo(todo = 인수 HOLD 목록, PASS 아님).
+`cd squad-next && npm run verify` — 현재 38 pass, 0 fail, 78 todo(todo = 인수 HOLD 목록, PASS 아님).
 
 ## 기술 확정 vs 데이터 공급
 
@@ -62,8 +62,11 @@
 | P0 | 필수 큐 차단 규칙이 문서마다 달라 교착 가능 | 앞 발생 건이 *시작 가능*할 때만 차단(commands.ts, 00 §5.2, DD05) |
 | P0 | 선택지가 있는 형식 재열람이 끝나지 않음 | 기록된 답은 탭으로 통과(DIP-03 §5, query.sceneAdvance, DD25) |
 | P0 | 메모리 커서 때문에 scene 명령이 stale | scene 명령 전 `op:scene-progress` 선저장(DD24) |
-| P0 | catalog 불일치 복구 연산 없음·판정 키 불일치 | `op:abandon-run` + `abandonedResult`, 판정 키 rulesId 하나(DD23) |
+| P0 | catalog 불일치 복구 연산 없음·판정 키 불일치 | 당시 `op:abandon-run`(DD23)로 반영 → 설계 확정 때 UD-03에 따라 `op:discard-active` + catalogId 단일 버전 키로 대체(DD31) |
 | P1 | 정산 통지 소실, runSeq 소유, 정산/reconcile 순서·종료 판정, 만료 auto 실패, 방어 보상 표, 데이터 출처 없는 값, 스냅숏 의미, 주석 불일치, starRules 위치, 오라클 과엄격, Date 검사 누락, V1~V3 read model 부재, cancel-start/abort-battle/ack-grants 알고리즘, 인연 단계 식 | 전부 반영(DD26~DD29, query.ts 화면별 view, DIP-02/04/05/06/08 갱신, 테스트 추가) |
-| P2 | 작업 ID 표기, 필드명 오타, rulesId 식, 주석, notice 발생 지점, 이름 충돌, 단계 순서 | 반영(01 §3.1 notice 표 등) |
+| P2 | 작업 ID 표기, 필드명 오타, 버전 해시 식, 주석, notice 발생 지점, 이름 충돌, 단계 순서 | 반영(01 §3.1 notice 표 등) |
 
 **후속 정렬(같은 날, main #242):** 아트 납품 manifest 계약과 에셋 계약을 맞췄다 — 슬롯(assetKey) registry, binding 기반 대체, hitbox 제거, 음향 cue 분리(DD30), 컴파일 규칙(DIP-01 §4-4), 표현 표(DIP-09 §4), UD-05 재정의. 설계 입력 도구에 `art-demands`·`art-assets`·`art-bindings` 조회를 등록했다(DIP-01·DIP-09 패킷).
+
+**설계 확정(같은 날, 사용자 승인):** UD-01~08 결정 반영 — 첫 방어 필수(`mandatory`), 버전 간 호환·마이그레이션 제거(rulesId·abandon 경로 삭제, `op:discard-active`, DD31), 해금 설명 장면 트리거 `feature-unlocked`(DD32), 후반 월드 메커닉 계약(cart·burner·shutter·lucky, behavior별 params 키 집합 DD33)과 DIP-04 §4.1~4.2 의미표, V2-08·V3-09~11 카드, 의존 3종 표·콘텐츠 범위 표·공급 요구(work-packages §1.1·§1.2·§8). 설계 작업은 여기서 종료한다.
+

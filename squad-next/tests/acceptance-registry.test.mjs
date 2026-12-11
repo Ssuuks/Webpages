@@ -3,7 +3,7 @@ import test from "node:test";
 // br-c-design/traceability.md §3). All HOLD until the real application exists. A todo is never PASS.
 const HOLD = {
   I01:"P01 prologue -> L1 (skip, CG fallback, resume)", I02:"P01 L5 fox discover -> win -> join once",
-  I03:"P01 L15 boss -> CG -> settle -> town/growth open", I04:"P02 L5 first alarm -> guard -> direct defense -> chief",
+  I03:"P01 L15 boss -> CG -> settle -> town/growth open", I04:"P02 L5 first alarm (mandatory, direct only) -> guard -> direct defense -> chief",
   I05:"bori stars 49 medical / 50 grant once", I06:"joint events: guards, carry-over, no duplicates",
   I07:"bond/camp order, points, two answers, replay", I08:"C2 ammo development without barriers; heal ammo reveal",
   I09:"click: complete C1+C2 set all 3 stars", I10:"C2 ending -> eutteum grant -> endless open",
@@ -11,7 +11,7 @@ const HOLD = {
   Q01:"interleaved battles, frame rate, render isolation", Q02:"settlement crash before/after commit, retries",
   Q03:"alarm direct/auto/delegate contention", Q04:"repeat triggers, absence, skip during choice, replay",
   Q05:"unknown NOT, draft/hold, duplicates, incomplete set", Q06:"old/new app same origin, two tabs, offline",
-  Q07:"stale generated data, catalog mismatch with active run",
+  Q07:"stale generated data; other-version save drops active battle/scene without settlement",
   A101:"P01 stages from catalog", A102:"fox join", A103:"bori accompany + medic", A104:"L15 town open",
   A105:"town hub & medical service before ownership", A106:"permanent upgrades", A107:"hero growth/leader/supports",
   A108:"bori star grant rule", A109:"town-pool daily scenes/highlights", A110:"bond points/stages/camp",

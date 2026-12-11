@@ -34,6 +34,8 @@ export type ActorView = Readonly<{
 export type AlarmView = Readonly<{
   alarmId: string; defId: string; blocking: boolean; createdDay: number; expiresDay: number | null;
   onExpire: "pass" | "fail" | "auto"; attempts: number;
+  /** mandatory (UD-02): only `direct` is offered; auto and delegate are null */
+  mandatory: boolean;
   direct: ActionView | null; auto: (ActionView & Readonly<{ odds: number }>) | null; delegate: ActionView | null;
 }>;
 export type PendingSceneView = Readonly<{
@@ -158,13 +160,14 @@ export interface GameApplication {
   /** explicit user actions from boot states; never automatic */
   takeOver(): Promise<BootState>;     // "continue on this device/tab" (writer epoch +1)
   newGame(): Promise<BootState>;      // only from new-game-required, or after an explicit reset confirmation
-  abandonRun(): Promise<BootState>;   // only from catalog-mismatch: op:abandon-run then op:settle
 }
 export type BootState =
   | Readonly<{ kind: "loading" }>
-  | Readonly<{ kind: "ready"; revision: number }>
-  | Readonly<{ kind: "new-game-required" }>
+  /** discarded: the activity dropped by op:discard-active at this boot (shown once; not persisted) */
+  | Readonly<{ kind: "ready"; revision: number; discarded: "battle" | "settlement" | "scene" | null }>
+  /** no-save: first run. other-version: save of another schemaVersion — never read or converted; a new
+   * game needs explicit confirmation (reset() then initialize()). */
+  | Readonly<{ kind: "new-game-required"; reason: "no-save" | "other-version" }>
   | Readonly<{ kind: "taken-over" }>                       // another tab owns the writer epoch
-  | Readonly<{ kind: "catalog-mismatch"; saved: string; current: string }> // active battle/settlement from another rulesId
   | Readonly<{ kind: "corrupt"; detail: string }>
   | Readonly<{ kind: "storage-error"; detail: string }>;
