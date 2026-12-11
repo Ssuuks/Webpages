@@ -13,6 +13,7 @@ BR4 D06: [뽀글이 독립 원본](bosses/bogeul.md)에서 #183 및 삼림감시
 | DLC 공통 성장 | 언명·진명, 인연6/7, 전용 장비, 과거의 나(스킨·리워크 버전) | 사용자 방향, 상세 HOLD [#205](https://github.com/Ssuuks/Webpages/issues/205) |
 | 독립 캠페인 후보 A | 버섯 숲의 잔향 / 뽀글이의 잔재 / 삼림감시원 | [#183](https://github.com/Ssuuks/Webpages/issues/183), 뽀글이 사망 확정, 잔재 표현·신규 인물 정체 미정 |
 | 독립 캠페인 후보 B | 으뜸의 연구 경쟁자/친구 및 PROJECT SALUS 후속 | [cast/eutteum.md](cast/eutteum.md), [#187](https://github.com/Ssuuks/Webpages/pull/187), 친구의 이름·생사·재회 미정 |
+| 독립 후일담/동료 복귀 후보 C | 빙수의 장기 요양 이후 회복과 지휘관 복귀 | [빙수 원본](bosses/bingsu.md), 본편 생환 확정·복귀 상세 HOLD; 본편 로스터·요양 기간·스킬 미변경 |
 | 장기 콘텐츠 풀 | 신규 인물·적·지역·유물·장비, 기존 캐릭터 후일담·추가 이벤트 | [캐릭터 콘셉트 색인](BR-FUTURE-CHARACTER-NOTES.md), [#206](https://github.com/Ssuuks/Webpages/pull/206) |
 
 공통 성장과 개별 캠페인은 설계상 분리하여 기존 무한모드와 연계 가능하게 한다. 하나의 DLC로 묶을지 독립 확장으로 나눌지, 출시 순서·분량·가격은 미정. 기존 1·2회차 엔딩, 순찰, 사망/기억 잔재 규칙을 변경하거나 제3회차를 필수화하지 않는다.
