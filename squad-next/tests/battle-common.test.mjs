@@ -1,6 +1,6 @@
 // V0-05 (C05) battle/common — DIP-04 §2 constants, §4 tick-step units, §5 boss, §6 kit, DIP-02 §4.3 stars.
-// Legacy evidence table (준비 모델, issue "[엔진 요청] BR-C V0 레거시 증거") is not available yet: cases below are
-// DIP-04 constant-table values and synthetic fixtures only. Legacy case reproduction stays HOLD in the PR.
+// Cases below are DIP-04 constant-table values and synthetic fixtures. The legacy input/output cases of issue #267
+// ("BR-C V0 레거시 증거") are reproduced separately in tests/battle-legacy.test.mjs.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseCatalog } from "../src/contracts/catalog.ts";
