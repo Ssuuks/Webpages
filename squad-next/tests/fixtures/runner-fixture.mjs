@@ -45,7 +45,7 @@ export function fullCatalog({ bossHp = 200 } = {}) {
     enc: encounter({
       rows: [
         { z: 15, cells: [{ kind: "gate", op: "add", value: 8 }, { kind: "gate", op: "div", value: 2 }] },
-        { z: 35, cells: [{ kind: "fire-gate", value: 1, perHit: 0.5, max: 10 }, { kind: "wall", hp: 4 }, { kind: "empty" }] },
+        { z: 35, cells: [{ kind: "fire-gate", value: 1, perHit: 1, max: 10 }, { kind: "wall", hp: 4 }, { kind: "empty" }] },
         { z: 55, cells: [{ kind: "crate", hp: 12, troops: 5 }, { kind: "gate", op: "mul", value: 2 }] },
       ],
       spawns: [

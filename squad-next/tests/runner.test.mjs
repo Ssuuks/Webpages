@@ -110,7 +110,7 @@ test("V0-06 rows: wall costs contactCost(hp, soldierHp) [wall] unless shot down;
   stepN(crateNoFire, ticksTo(25));
   assert.equal(crateNoFire.project().squad.count, 10);    // passing a closed crate does nothing
 
-  const fg = make(F.runnerCatalog({ enc: F.encounter({ rows: [{ z: 30, cells: [{ kind: "fire-gate", value: 1, perHit: 0.5, max: 6 }] }] }) }));
+  const fg = make(F.runnerCatalog({ enc: F.encounter({ rows: [{ z: 30, cells: [{ kind: "fire-gate", value: 1, perHit: 1, max: 6 }] }] }) }));
   stepN(fg, ticksTo(25));
   const v = fg.project().entities.find(e => e.kind === "fire-gate");
   assert.equal(v.value, 6); assert.equal(v.max, 6);       // capped at max
