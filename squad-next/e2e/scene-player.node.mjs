@@ -103,6 +103,20 @@ test("VN03-a 390×844: CG absent → the scene still plays to the end (dev label
 });
 const page_wait = (page) => page.getByTestId("line").waitFor();
 
+test("scene choices with different reward flags have the same visual treatment", async () => {
+  const { page, ctx } = await open("?start=7");
+  try {
+    const buttons = page.getByTestId("choices").getByRole("button");
+    await buttons.first().waitFor();
+    assert.equal(await buttons.count(), 2);
+    const appearance = await buttons.evaluateAll(items => items.map(button => {
+      const s = getComputedStyle(button);
+      return [s.backgroundColor, s.color, s.border, s.boxShadow, s.fontWeight];
+    }));
+    assert.deepEqual(appearance[0], appearance[1]);
+  } finally { await ctx.close(); }
+});
+
 test("DIP-09 §3: choice ignores taps; a rejected command keeps the frame and retries with the same command id", async () => {
   const { page, ctx, errors } = await open("?start=7&reject=storage-error");
   try {

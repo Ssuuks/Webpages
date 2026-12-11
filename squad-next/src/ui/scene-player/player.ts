@@ -72,7 +72,6 @@ export const SCENE_CSS = `
 .scn .center[data-kind="countdown"]{font-size:88px;font-weight:900}
 .scn .choices{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);display:grid;gap:10px}
 .scn .choices button{min-height:52px;border:0;border-radius:12px;font:inherit;font-size:16px;background:#2b3040;color:#fff;padding:10px 14px;text-align:left}
-.scn .choices button[data-big="true"]{box-shadow:inset 0 0 0 2px #ffcf5a}
 .scn .choices button:disabled{opacity:.5}
 .scn .skip{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);min-width:72px;min-height:44px;border:0;border-radius:10px;background:#ffffff26;color:#fff;font:inherit;font-size:14px}
 .scn .next{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);font-size:13px;opacity:.7;pointer-events:none}
@@ -242,7 +241,7 @@ export function mountScenePlayer(parent: HTMLElement, deps: ScenePlayerDeps): Sc
     if (t.kind === "choice") {
       const list = mk("div", "choices"); list.dataset.testid = "choices";
       for (const o of t.options) {
-        const b = mk("button", "", o.text); b.dataset.option = o.id; b.dataset.big = String(o.big); b.disabled = busy || m.replay;
+        const b = mk("button", "", o.text); b.dataset.option = o.id; b.disabled = busy || m.replay;
         b.onclick = (e) => { e.stopPropagation(); void run({ kind: "scene-choose", occurrenceId: m.occurrenceId, beat: m.beat, optionId: o.id, ...meta() }); };
         list.append(b);
       }
