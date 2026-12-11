@@ -117,3 +117,42 @@ D01~D05 번호는 이 검수의 결정 번호이며 BR-C 기존 D01~D08 기술 �
 - D05 neutral은 사용자 승인된 시각 대체이며 UI/스킬/보스 예고 구현의 PASS가 아니다. #244 DIP-09 renderer builtin 규칙은 설계 참고, 실제 코드/컴파일/모바일 테스트 필요. D03에서 portrait_text 자체는 이름/대사뿐이므로 별도 승인 초상 step을 반드시 공급한다. 뭉치의 초기 공개는 public, 전투 스킬/버튼은 actor:mungchi. 실제 전투 등장은 데이터/소유로 제어. 다른 공개 조건 미변경.
 - 이번 작성자가 확정한 아트 기본 metadata: portrait 전체 crop/contain/중앙 anchor/linear; 환경 원본 crop/native/중앙 focalPoint/nearest/레이어. 이 값은 아트 표시 기본값이지 실제 viewport 스케일/원근/반복 속도나 충돌 판정이 아니다. alpha는 픽셀 단위 재측정하지 않아 새 필드 주장 없음. 이미지 원본 변경 없음.
 - ART-DELIVERY.json의 sourceCommit을 이번 승인 대상 검수 기준 main으로 갱신했다. 해당 assets의 sourceRef는 제작 당시 pin 보존, reviewedSourceRefs는 이번 검수 기준. 승인 근거는 본 절. 실제 새 registry/CI/모바일 미실행, release HOLD(필수 미해소 5). 스키마 구조/조건 및 cross-reference는 연결 도구의 검증 코드로 확인, 별도 표준 validator/CI 실행은 아직 없음.
+
+
+## AP0 관리 인수 — 2026-12-11
+
+기준 main `c42e0ddc301d456faf6c078d6047a7fec95a9e5e`; #254는 열린 상태의 실행계획이며, 사용자 AP0 착수 및 이미지 생성 Work 분리 지시를 직접 근거로 삼는다. #254의 ART-PIPELINE 수정과 충돌하지 않는 본 검수 기록만 갱신한다. 이 절은 검수·인계 기록이며 새로운 제작/납품 manifest가 아니다. ART-DELIVERY의 135 demand/5 assets/23 bindings, V0 17 READY/6 HOLD(필수 5·선택 1)는 그대로다. 기존 17 READY 재작업 없음.
+
+### AP0-01~04: 외형 승인 재사용, 기술 계약만 인수
+
+아래 파일은 현재 기준 SHA에서 다시 fetch하여 Git blob SHA·base64 디코딩 바이트 길이·PNG IHDR 치수(헤더)를 선행 §1 및 ART-LEGACY-MIGRATION 기록과 대조했다. 기존 SHA-256은 동일 blob의 선행 재계산 기록을 사용한다. 이번 작업에서는 새 픽셀 검수/전체 SHA-256 재계산/실기기 검수를 하지 않았다. sourceRef는 기존 이관의 pinned record를 유지한다.
+
+| AP0 | 실제 파일 (squad/art-concepts/remaster/ 기준) | blob / bytes / 치수 | 제작 근거 및 anchor 후보 |
+|---|---|---|---|
+| 01 | batches/A19/sign-64-v01.png | a49552cd4527 / 16516 / 64×64 | A19 sign, [32/64,59/64], 장식 전용, L1~4 동일 |
+| 02 | v13/allies/soldier/soldier-density2x-test-v01.png | c6392d786418 / 6857 / 84×56 | A20 selected scale 2; 3×2, 28×28, [0.5,27/28], walk0–3 idle0–1 |
+| 03 | v13/enemies/grunt/grunt-density2x-test-v01.png | bdc5bbb1c4aa / 7426 / 84×60 | A27 selected scale 2; 3×2, 28×30, [0.5,29/30], walk0–3 lunge0–1 |
+| 04 | batches/A06/hero-mungchi-15f-v01.png | 8d430ab67109 / 380517 / 360×264 | A06 5×3, 72×88, [0.5,83/88], 15 pose (§3). L1 승리 실제 지급 뒤 전투 노출 |
+
+네 파일의 외형 채택은 D01로 완료되어 재승인/재생성 불필요. DIP-09 §4의 world-m 의미는 확정되었으나 각 asset별 실제 worldSize 수치, static/clip sequence·duration·loop, cue/state→clip 선택 및 발/총구 정렬의 합의는 별개다. 개발/UX 담당이 아래 응답을 공급하면 아트 총괄이 실제 metadata 및 모바일 검수 증거를 대조하여 네 개 demand/binding만 승격한다. 정적 표지판에 가짜 animation을 만들지 않는다. hitArea는 현재 schema에서 허용 여부 및 계약 확인 없이 추가하지 않는다. 충돌·발사·공격 타이밍은 projection/전투 엔진 소유.
+
+### AP0-05~06: Work 제작 인계
+
+이관 파일 목록에서 boss 명칭의 후보는 A41~46/B02 지역 대왕 계열(및 비교판)뿐으로 별도 일반 보스 후보는 확인되지 않았다. 이름이 다른 모든 재고/구 코드 내장 후보의 실물 조사를 마쳤다는 의미는 아니다. Work에서 대상 원형만 마지막 확인 후 적합한 독립 후보가 없으면 1종 제작. B02/A41 우락이 계열 재사용 금지. B02 normal 파일(432×312, blob 2d8b6b3677e3)과 A27 grunt는 스타일/위계 비교용 레퍼런스이며 새 보스 외형 복제 금지.
+
+**Work AP0-05 제작 프롬프트(대표 외형):** A27 기본 적 정면 1프레임, B02 우락이 계열 정면 1프레임을 개별 crop하여 직접 비교하되 생성 입력에는 필요한 시각 참조만 넣는다. 모래 고개에서 무리를 통솔하는 침식된 인간형 선봉대장. 기본 적보다 체격이 크고 어깨가 넓되 우락이처럼 거대한 괴물은 아님. 황갈색·갈색의 낡은 야외 활동복, 가죽 어깨 장비와 짧은 목수건/벨트 등 간결한 통솔자 느낌의 소품(실제 직책이나 과거 설정 확정 아님), 일부 피부에 침식 색 포인트. 인간형 얼굴·두 팔·두 다리, 정면 중심 전신, 작은 모바일 전투에서 판독 가능한 굵은 형태와 기존 도트 그래픽 명암/윤곽/카메라. 투명 배경, 발까지 완전 노출, 새 공격 장치 없음. 금관·뿔 달린 거대 우락이 실루엣·고유 방망이·고어·글자·홍보판 금지. 다른 월드/인물 제작 금지. 대표 외형 후보 1개부터 제출. 명백한 결함이 아니면 80점에서 멈추고 사용자 채택을 받는다.
+
+**대표 외형 채택 후 시트:** 동일 외형을 참조하여 공통 포즈만 제작. B02의 4×3, 108×104 cell, 11 valid + 마지막 transparent empty는 기존 제작 참고 규격이고 신규 renderer 실제 계약을 우선한다. row-major walk0~3, windup, slam, roar0~1, stomp0~1, dead. pose별 정체성/발 anchor/크기 유지, dead의 의도된 자세 변화만 허용. 공격 범위·광원·피격/경고 VFX는 시트에 굽지 않는다. 실제 clip이 덜 필요하면 필수 동작만 제작하며 설계에 없는 새로운 동작/시스템 추가 금지. 후보 원본, 정규화 시트, 실제 frame/alpha/anchor 검사, 1x 및 실제 모바일 표시 스케일의 grunt/basic boss/우락이 비교 증거, 실제 파일 path/blob/sha256/bytes/dimensions와 기존 제작 manifest 방식의 sourceRef를 제출. 새 delivery registry 금지. 사용자 최종 채택 및 개발 표시 검수 전 READY 금지.
+
+**Rage:** DIP-04 §5는 공통 phaseIndex 및 boss-phase cue를 정의한다. DIP-09 §4는 normal|rage 슬롯 선택을 지원한다. V0 실제 encounter가 아직 확정/공급되지 않아 rage 필요성은 미확정. 제안은 동일 normal 시트+기존 renderer 발광/경고 또는 승인 alias; 색상 변주 별도 파일은 필요한 경우에만. 실제 선택 슬롯 미사용을 확인해도 사용자 승인 없이 OMIT_APPROVED 하지 않는다. 신규 독립 rage 제작은 보류.
+
+### 개발/UX 담당 요청 — AP0 기술 회신
+
+DIP-09 §4, DIP-04 §5, ART-HANDOFF-SCHEMA, V0-07/08 계약을 기준으로 다음을 한 번에 회신한다. 개발 모델은 이미지 원본을 열지 않고 본 metadata와 대상 demand 행만 조회한다.
+
+1. sign/soldier/grunt/mungchi/basic boss 각각 render.worldSize의 실제 합의값(단위 world-m) 또는 스키마가 허용하는 명시적 대안 및 projection과의 관계. 구 logical px를 m로 임의 변환 금지.
+2. 위 frame order의 clip ID, sequence, frame durationMs, loop, cue/state→clip 및 정적 sign 정책. 새로운 공격 동작을 요구하지 않는다. 기본 보스 11 pose 중 실제 필요 pose 및 공통 규격 확정.
+3. anchor 후보 및 표시 fit/filter 확인, soldier muzzle 정렬 및 표지판 비충돌, 뭉치 전투 actor:mungchi 공개 가드(L1 승리 실지급 뒤), 초기 초상 public 분리. 실제 encounter의 rage slot 사용 여부와 normal 재사용/선택 생략의 안전한 방식.
+4. 기존 V0 개발 builtin은 계속 사용 가능하나 release 승인으로 간주 금지. 실제 renderer 공급 후 모바일 표시 및 cue 테스트(해당 build/commit) 증거. 변경이 필요한 계약은 owner 결정 경로로 요청.
+
+종료 기준: 필수 18/18 READY, 선택 rage는 실제 사용에 따른 승인 처리, 현재 17 READY 보존, 파일/metadata/schema 및 참조 검증과 실제 renderer 증거. 이번 관리 PR은 이미지/manifest/엔진/서사 변경 없음; 신규 보스 제작, 사용자 채택, 4종 기술 승격, release 검증은 모두 미완료.
