@@ -2084,7 +2084,7 @@ export function newEndless(opt = {}) {
       if (sd) s.endless.sdef = sd;
       if (opt.dawn && s.endless.relics) s.endless.dawn = 1;   // 8-E2(STORY.md 8.1): 원정 유물 풀 — 새벽이 온 지역의 유물 먼저(넘긴 판 · 유물 3단계에만 필드)
     }
-    if (s.endless.bld && s.hero && s.hero.id === 'mungchi') {   // 46.7: 개편 판은 집합 나팔(newGame이 첫 구간 칸에 건 빠르기)을 되돌린다
+    if (s.endless.bld && s.hero && kitBehaviorOf(s.hero) === 'charge-horn') {   // 46.7: 개편 판은 집합 나팔(newGame이 첫 구간 칸에 건 빠르기)을 되돌린다
       const mul = s.hero.projected?.stat.pump ?? heroVal('mungchi', 'pump', s.hero.lv);
       for (const row of s.rows) for (const c of row.cells) if (c.op === 'add') c.step *= mul;
     }
@@ -2985,7 +2985,8 @@ export const heroStar = (h) => { const n = h ? Math.floor(Number(h.star) || 0) :
 export function newGame(lv, opt = {}) {
   if (opt.projectedLoadout) opt = battleLoadout(opt.projectedLoadout,'campaign',opt);
   const start = opt.start ?? START_N;
-  const s = createBattleState(lv, opt, start, () => opt.hero && HEROES[opt.hero.id] ? { id: opt.hero.id, lv: Math.max(1, Math.min(HERO_LV_HARD, opt.hero.lv | 0 || 1)), charge: 0.35, act: 0, T: 0, cd: 0, shot: 0 } : null);
+  const s = createBattleState(lv, opt, start, () => opt.hero && Object.hasOwn(HEROES,opt.hero.kit?.kitKey??opt.hero.id) ? { id: opt.hero.id, lv: Math.max(1, Math.min(HERO_LV_HARD, opt.hero.lv | 0 || 1)), charge: 0.35, act: 0, T: 0, cd: 0, shot: 0 } : null);
+  if(opt.hero?.kit&&!s.hero)throw new TypeError('unknown projected kit');
   // 펫(ENDGAME.md 6절): 데려간 판에만 s.pet이 있다 — 펫 전용 난수 흐름(rs)을 따로 써서 판의 난수(s.rs)를 건드리지 않는다.
   // avg(별 기준을 재는 기준 봇용): 확률 대신 기대값으로 고르게 — par가 한 판의 운에 흔들리지 않게
   if (lv.divs && lv.divs.length) s.divs = structuredClone(lv.divs);   // 분리대(무한모드 갈림길 — 없는 판에는 필드도 없다)
@@ -3016,7 +3017,7 @@ export function newGame(lv, opt = {}) {
     const st = heroStar(opt.hero);
     if (st) { h.star = st; h.charge = Math.max(h.charge, STAR_TRAIT.first.charge); }
     if (opt.hero.kit) { h.projected = structuredClone(opt.hero.kit); h.charge = Math.max(0.35,h.projected.charge); }
-    if (h.id === 'mungchi') {
+    if (kitBehaviorOf(h) === 'charge-horn') {
       // 패시브 '집합 나팔': 덧셈 게이트가 빨리 오른다 — 칸마다 한 번에 반영
       const mul = h.projected?.stat.pump ?? heroVal('mungchi', 'pump', h.lv);
       for (const row of s.rows) for (const c of row.cells) if (c.op === 'add') c.step /= mul;
@@ -3602,8 +3603,8 @@ function lose(s, k, cause, x, z, sub) {
   if (labOn(s, 'trap') && LAB.trapBy.includes(cause)) { const a = k * LAB.trap + q.lossFrac; k = Math.floor(a); q.lossFrac = a - k; if (k <= 0) return; }   // 8-E3 연구소 '함정 지도'
   const soft = cause !== 'gate' && cause !== 'saw';
   const h = s.hero;
-  if (h && legacyKit(h.id)) { k = kitLoss(s, h, k, cause); if (k <= 0) return; }   // 단계 4: 고개 길 여섯의 대장 키트(그 id일 때만)
-  if (soft && h && kitBehavior(h.id) === 'triage' && h.act > 0) {
+  if (h && legacyKit(h)) { k = kitLoss(s, h, k, cause); if (k <= 0) return; }   // 단계 4: 고개 길 여섯의 대장 키트(그 id일 때만)
+  if (soft && h && kitBehaviorOf(h) === 'triage' && h.act > 0) {
     const a = k * heroV(s, 'bori', 'guard', h.lv) + q.lossFrac;
     k = Math.floor(a);
     q.lossFrac = a - k;
@@ -3711,7 +3712,7 @@ function lose(s, k, cause, x, z, sub) {
     // 짓밟기(보스가 닿은 뒤)로 잃은 병사는 회복 풀로 가지 않는다 — 닿기 전에 잡는 것이 보스전의 목표
     // 의무병은 레벨만큼(Lv1 60%·Lv2 70%·Lv3 80%), 보리의 응급처치는 의무병 레벨만큼 더(짝 효과 — 의무병이 없거나 Lv1이면 그대로)
     const med = spLv(q, 'medic');
-    const bori = h && kitBehavior(h.id) === 'triage' ? heroV(s, 'bori', B ? 'shareB' : 'share', h.lv) : 0;   // 56절: 개편 판 보리는 응급 간호(shareB — 게이트 밖 모든 손실)
+    const bori = h && kitBehaviorOf(h) === 'triage' ? heroV(s, 'bori', B ? 'shareB' : 'share', h.lv) : 0;   // 56절: 개편 판 보리는 응급 간호(shareB — 게이트 밖 모든 손실)
     const share = sub === 'stomp' ? 0 : Math.min(Math.max(SHARE_MAX, med ? unitVal('medic', 'share', med) : 0), (med ? unitVal('medic', 'share', med) : 0) + bori * (med ? synergyOf(med) : 1));
     // 개편 판(55절): 되살림은 좀비 · 보스 피해만(MED_CAUSE), Lv5 진화는 '방역'(독안개 한 단계 낮게 · 오염 웅덩이 절반 — mutWard, 58절)
     const mLeg = 0;   // 34절: 의무병 전설은 '응급 수혈'(아래)   // 전설 강화 '기적의 손': 더 돌아온다
@@ -3734,7 +3735,7 @@ function lose(s, k, cause, x, z, sub) {
       const k2 = Math.min(q.n - 1, RELICS.guard.men);
       if (k2 > 0) q.n -= k2;
       emit(s, { t: 'relicUse', id: 'guard', n: k2, x: q.x, z: q.z });
-    } else if (!(h && kitBehavior(h.id) === 'unit-chorus' && songKeep(s, h))) spDrop(s, 'hit');   // 단계 4 영차 '노동요': 쓰러질 특수병을 몫만큼 붙잡는다
+    } else if (!(h && kitBehaviorOf(h) === 'unit-chorus' && songKeep(s, h))) spDrop(s, 'hit');   // 단계 4 영차 '노동요': 쓰러질 특수병을 몫만큼 붙잡는다
   }
   escort(s);
 }
@@ -3754,9 +3755,11 @@ function petOver(...args) { return kits.petOver(...args); }
 const RES_HV = { mungchi: { pump: 'mul', dmg: 'mul', guard: 'cut' }, bori: { share: 'cut', shareB: 'cut', heal: 'cut', guard: 'keep' }, nabi: {},
   fox: { near: 'mul' }, penguin: { range: 'mul' }, cat: { paper: 'cut' }, sprite: { rope: 'cut', pull: 'cut' }, newt: { song: 'cut', fire: 'mul' }, puppy: {} };   // 단계 4: 고개 길 여섯
 export function heroV(s, id, k, lv) {
-  const v = (s?.hero?.id===id?s.hero.projected?.stat[k]:undefined) ?? heroVal(id, k, lv), n = s && s.hero && s.hero.id === id ? resN(s, id) : 0;
+  const hero=s?.hero, relevant=hero&&(hero.id===id||hero.projected?.kitKey===id);
+  const v=(relevant?hero.projected?.stat[k]:undefined)??heroVal(relevant?(hero.projected?.kitKey??id):id,k,lv);
+  const n=relevant?resN(s,hero.id):0;
   if (!n) return v;
-  const m = 1 + RES.lead * n, w = RES_HV[id] && RES_HV[id][k];
+  const m=1+RES.lead*n,w=RES_HV[hero.projected?.kitKey??id]?.[k];
   return w === 'mul' ? 1 + (v - 1) * m : w === 'cut' ? Math.min(RES.cut, v * m) : w === 'keep' ? Math.max(1 - RES.cut, 1 - (1 - v) * m) : v * m;
 }
 /* 판이 끝나는 순간(승리·전멸): '줍줍'이 터졌는지 한 번 굴려 둔다(화면이 받는 코인을 두 배로 — petCoinMul) */
@@ -3777,7 +3780,7 @@ function addSpecial(...args) { return kits.addSpecial(...args); }
 
 function gain(s, k, x, z, why) {
   const q = s.squad;
-  if (why === 'crate' && s.hero && kitBehavior(s.hero.id) === 'crate-deal') k = Math.round(k * (1 + heroV(s, 'puppy', 'deal', s.hero.lv)));   // 단계 4 짤랑 '흥정'
+  if (why === 'crate' && s.hero && kitBehaviorOf(s.hero) === 'crate-deal') k = Math.round(k * (1 + heroV(s, 'puppy', 'deal', s.hero.lv)));   // 단계 4 짤랑 '흥정'
   if (why === 'crate' && labOn(s, 'crate')) k = Math.round(k * LAB.crate);   // 8-E3 연구소 '튼튼한 상자'
   const before = q.n;
   addMen(q, k, nMax(s));
@@ -3797,8 +3800,8 @@ const legacySlots = createModifierSlots([
  {slot:'advance.front',ordinal:0,owner:'G03',apply:(_,{state:s})=>{if(!s.raid?.front)return false;advanceRaidFront(s);return true;}},
  {slot:'facility.step',ordinal:0,owner:'G03',apply:(_,{state:s,squad:q})=>{if(s.raid?.facilityState)stepRaidFacilities(s,{hit:(f,d,id)=>hitFoe(s,f,d,'facility',id),bossHit:(b,d,id)=>{dmgLog(s,id,Math.min(d,b.hp));b.hp-=d;b.hitT=s.t;},gain:(n,id)=>gain(s,n,q.x,q.z,id)});}},
  {slot:'gate.gainBonus',ordinal:0,owner:'B05',apply:(bonus,{hasPet,operation,rally})=>hasPet && (operation==='add'||operation==='mul') ? bonus+rally() : bonus},
- {slot:'enemy.contactCounter',ordinal:0,owner:'B05',apply:(_,{s,f,R,breach})=>{if(!breach && s.hero && kitBehavior(s.hero.id) === 'contact-counter' && s.hero.act>0 && f.kind!=='spit'){counterHit(s,f,R);return true;}return false;}},
- {slot:'enemy.contactCost',ordinal:0,owner:'B05',apply:(cost,{s})=>s.hero && kitBehavior(s.hero.id) === 'charge-horn' && s.endless && s.endless.bld ? Math.max(1,Math.round(cost*(1-heroV(s,'mungchi','guard',s.hero.lv)))) : cost},
+ {slot:'enemy.contactCounter',ordinal:0,owner:'B05',apply:(_,{s,f,R,breach})=>{if(!breach && s.hero && kitBehaviorOf(s.hero) === 'contact-counter' && s.hero.act>0 && f.kind!=='spit'){counterHit(s,f,R);return true;}return false;}},
+ {slot:'enemy.contactCost',ordinal:0,owner:'B05',apply:(cost,{s})=>s.hero && kitBehaviorOf(s.hero) === 'charge-horn' && s.endless && s.endless.bld ? Math.max(1,Math.round(cost*(1-heroV(s,'mungchi','guard',s.hero.lv)))) : cost},
  {slot:'enemy.contactCost',ordinal:1,owner:'G02',apply:(cost,{s,f,fx})=>f.slowT>s.t && fx && s.endless.bld && fx.frost ? Math.max(1,Math.round(cost*fx2Val('frost',fx.frost).loss)) : cost},
  {slot:'enemy.contactCost',ordinal:2,owner:'G02',apply:(cost,{s,f})=>f.slowT>s.t && legOn(s,'frost') ? Math.max(1,Math.round(cost*(1-frostArmor(s)))) : cost},
  {slot:'enemy.contactCost.earlyAction',ordinal:0,owner:'G02',apply:(_,{s,f})=>{if(f.slowT>s.t && legOn(s,'frost'))emit(s,{t:'shatter',x:f.x,z:f.z,r:1.2,k:2});}},
@@ -5125,12 +5128,32 @@ export function stateHash(s) {
   return h;
 }
 
+// P02 compatibility commands: telemetry writes stay out of combat owners.
+const countBattleStat=(s,key,by=1)=>{s.stats[key]+=by;};
+const recordKill=(s,key,hp)=>{
+  if(s.stats.kb)s.stats.kb[key]=(s.stats.kb[key]|0)+1;
+  countBattleStat(s,'kills');
+  lxAt(s).kill++;
+  countBattleStat(s,'killHp',hp);
+};
+const recordArenaHealing=s=>{s.stats.healedAtArena=s.stats.healed;};
+const beginArena=s=>{s.phase='arena';if(s.squad.boost)s.squad.boost=null;};
+function recordArenaEntry(s){
+  if(!s.endless)return;
+  segAcc(s).nb=Math.round(s.squad.n);
+  if(!s.endless.bld)return;
+  s.endless.al0=s.stats.lost;s.endless.an0=Math.round(s.squad.n);
+  if(s.endless.n0!=null)emit(s,{t:'zone',k:'run',n0:Math.round(s.endless.n0),n1:Math.round(s.squad.n),z:s.squad.z});
+}
+
 // B02 composition: legacy mode facts/commands are bridged here until their owners are extracted.
 const combatCatalog = compileCombatCatalog();
 const kitBehavior = battleBehaviors(combatCatalog,'kit');
 const opponentBehavior = battleBehaviors(combatCatalog,'opponent');
-const legacyKit = id => { const kind=kitBehavior(id);return kind!==undefined && !['charge-horn','triage','support-marksman'].includes(kind); };
+const kitBehaviorOf = h=>kitBehavior(h?.projected?.kitKey??h?.id);
+const legacyKit = h => { const kind=kitBehaviorOf(h);return kind!==undefined && !['charge-horn','triage','support-marksman'].includes(kind); };
 const projectiles = createProjectiles({catalog:combatCatalog, BOSS_HIT, BUILD, BULLET_RANGE, BULLET_SPEED, COMBOS, ENH, FX_CHAIN, FX_CHAIN_MAX, FX_HEAT, FX_NEW, GUNS, OBSTACLES, PET_CRIT, PET_FAR, PET_FAR_AVG, PET_WIDE, PET_WIDE_AVG, PHYS, PIERCE_MAX, RELICS, VOLLEY_HZ, WEAPON, comboV, enhStr, facilitySupplyRate, fx2Val, fxVal, gunVal:gunCurve, legK}, {
+ bossAcidDamage:(...a)=>opponents.bossAcidDamage(...a), incrementProc:(...a)=>kits.incrementProc(...a),
  pushTarget:(...a)=>opponents.pushTarget(...a), blastPushTarget:(...a)=>opponents.blastPushTarget(...a),
  frostTarget:(...a)=>opponents.frostTarget(...a), acidTarget:(...a)=>opponents.acidTarget(...a),
  acidProp:(...a)=>hazards.acidProp(...a), acidPoolCooldown:(...a)=>opponents.acidPoolCooldown(...a),
@@ -5138,7 +5161,7 @@ const projectiles = createProjectiles({catalog:combatCatalog, BOSS_HIT, BUILD, B
  blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, cureBk, dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen });
 
 // B03 composition: legacy mode facts/commands are bridged here until their owners are extracted.
-const hazards = createHazards({FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}, { markSawContact:(...a)=>opponents.markSawContact(...a), acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock });
+const hazards = createHazards({FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}, { countBattleStat, markSawContact:(...a)=>opponents.markSawContact(...a), acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock });
 
 // Temporary G02 transition bridge: ledger and build changes stay outside B04.
 function finishEndlessBoss(s,b,first) {
@@ -5187,8 +5210,10 @@ function finishEndlessBoss(s,b,first) {
 }
 
 // B04 composition: legacy mode facts/commands are bridged here until their owners are extracted.
-const opponents = createOpponents({AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR, BOSS_GAP, BOSS_KNOCK, BOSS_PAT, BOSS_PAT_UPTEXT, BOSS_TRACK, BUILD, ELITE, ENH, FOE2, FOE_BASE, FOE_HX, FX_BOSS, FX_FREEZE, FX_NEW, HEROES, kitBehavior, opponentBehavior, MUTATIONS, NABI_CAP, OBSTACLES, PET_CHEER, PET_CHEER_CD, PET_CHEER_E, POOL_LIFE, POOL_R, POOL_T, RELICS, SLAM_HIT, SLAM_OTHER, SPIT_LANE_Z, SPIT_OVER, SPIT_R, SPIT_T, SPIT_WAIT, SP_EVO, SP_LV_CAP, SUMMON_FIRST, SUMMON_FLANK_HP, SUMMON_FLANK_Z, SUMMON_HP, TRAP3, UNLOCK, WAKE, awk, facilityMoveRate, fx2Val}, { finishEndlessBoss, acidPool, blastFoe, blastWorld, bldBossHp, bldOf, bldSpeed, bossChill, bossPats, chargeHero, crateHitOf, cureKill, cycBoss, dmgLog, dps, drumBlast, emit, enhN, foeLeftover, fxBoom, fxDeath, fxV, gain, heroDmg, heroV, inFireAt, knS, lanes, legK2, legOn, lose, lxAt, meshAdd, mutLv, patFree, patOn, petBy, petEnd, petOver, petPr, physOf, radiusFor, rageCd, relicOn, sawAt, segAcc, segInfo, shieldMul, slamHits, spLv, specialsOn, upOf, wardBlock });
+const opponents = createOpponents({AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR, BOSS_GAP, BOSS_KNOCK, BOSS_PAT, BOSS_PAT_UPTEXT, BOSS_TRACK, BUILD, ELITE, ENH, FOE2, FOE_BASE, FOE_HX, FX_BOSS, FX_FREEZE, FX_NEW, HEROES, kitBehaviorOf, opponentBehavior, MUTATIONS, NABI_CAP, OBSTACLES, PET_CHEER, PET_CHEER_CD, PET_CHEER_E, POOL_LIFE, POOL_R, POOL_T, RELICS, SLAM_HIT, SLAM_OTHER, SPIT_LANE_Z, SPIT_OVER, SPIT_R, SPIT_T, SPIT_WAIT, SP_EVO, SP_LV_CAP, SUMMON_FIRST, SUMMON_FLANK_HP, SUMMON_FLANK_Z, SUMMON_HP, TRAP3, UNLOCK, WAKE, awk, facilityMoveRate, fx2Val}, { beginArena,countBattleStat,recordArenaEntry,recordArenaHealing,recordKill,
+ rushShots:(...a)=>projectiles.rushShots(...a), rescheduleVolley:(...a)=>projectiles.rescheduleVolley(...a),
+ spawnProp:(...a)=>hazards.spawnProp(...a), spawnFlame:(...a)=>kits.spawnFlame(...a), spawnPool:(...a)=>hazards.spawnPool(...a), finishEndlessBoss, acidPool, blastFoe, blastWorld, bldBossHp, bldOf, bldSpeed, bossChill, bossPats, chargeHero, crateHitOf, cureKill, cycBoss, dmgLog, dps, drumBlast, emit, enhN, foeLeftover, fxBoom, fxDeath, fxV, gain, heroDmg, heroV, inFireAt, knS, lanes, legK2, legOn, lose, lxAt, meshAdd, mutLv, patFree, patOn, petBy, petEnd, petOver, petPr, physOf, radiusFor, rageCd, relicOn, sawAt, segAcc, segInfo, shieldMul, slamHits, spLv, specialsOn, upOf, wardBlock });
 
 // B05 composition: legacy mode facts/commands are bridged here until their owners are extracted.
-const kits = createKits({BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehavior, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}, { disruptByHorn:(...a)=>opponents.disruptByHorn(...a), stunBoss:(...a)=>opponents.stunBoss(...a),
+const kits = createKits({BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehaviorOf, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}, { countBattleStat, disruptByHorn:(...a)=>opponents.disruptByHorn(...a), stunBoss:(...a)=>opponents.stunBoss(...a),
  pullGate:s=>hazards.pullGate(s), spawnProp:(s,p)=>hazards.spawnProp(s,p), acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate });

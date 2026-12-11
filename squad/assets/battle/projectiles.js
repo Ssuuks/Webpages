@@ -7,7 +7,7 @@ import {runBattleSlot,turnContext} from './turn-context.js';
 // B02 rule execution. Bound once at the composition root; no reverse import into core.
 export function createProjectiles(rules, ports) {
   const {catalog, BOSS_HIT, BUILD, BULLET_RANGE, BULLET_SPEED, COMBOS, ENH, FX_CHAIN, FX_CHAIN_MAX, FX_HEAT, FX_NEW, OBSTACLES, PET_CRIT, PET_FAR, PET_FAR_AVG, PET_WIDE, PET_WIDE_AVG, PHYS, PIERCE_MAX, RELICS, VOLLEY_HZ, WEAPON, comboV, enhStr, facilitySupplyRate, fx2Val, fxVal, gunVal, legK}=rules;
-  const {pushTarget,blastPushTarget,frostTarget,acidTarget,acidProp,acidPoolCooldown,bossProjectileBase,bossProjectileFlash,blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, cureBk, dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen}=ports;
+  const {bossAcidDamage, incrementProc, pushTarget,blastPushTarget,frostTarget,acidTarget,acidProp,acidPoolCooldown,bossProjectileBase,bossProjectileFlash,blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, cureBk, dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen}=ports;
   const ammo = new Map(catalog.list('ammo').map(({id,data})=>[id.slice('ammo:'.length),data]));
   const weapons = new Map(catalog.list('weapon').map(({id,data})=>[id.slice('weapon:'.length),data]));
 
@@ -131,9 +131,9 @@ export function createProjectiles(rules, ports) {
           s.bullets.push(wb);
         }
       }
-      if (far) { pFar.procs++; emit(s, { t: 'pet', fx: 'far', n: 0, x: q.x, z: q.z }); }
-      if (wide) { pWide.procs++; emit(s, { t: 'pet', fx: 'wide', n: 0, x: q.x, z: q.z }); }
-      if (crits) { pCrit.procs += crits; emit(s, { t: 'pet', fx: 'crit', n: crits, x: q.x, z: q.z }); }
+      if (far) { incrementProc(pFar,1); emit(s, { t: 'pet', fx: 'far', n: 0, x: q.x, z: q.z }); }
+      if (wide) { incrementProc(pWide,1); emit(s, { t: 'pet', fx: 'wide', n: 0, x: q.x, z: q.z }); }
+      if (crits) { incrementProc(pCrit,crits); emit(s, { t: 'pet', fx: 'crit', n: crits, x: q.x, z: q.z }); }
       emit(s, { t: 'shot', b });
     }
   }
@@ -328,12 +328,12 @@ export function createProjectiles(rules, ports) {
         }
         for (const p of s.props) {
           if (!p.acid) continue;
-          if (!p.alive || p.acT <= s.t) { p.acid = 0; continue; }
+          if (!p.alive || p.acT <= s.t) { acidProp(p,0); continue; }
           hitProp(s, p, p.acid * per * v.wall * DT);
           if (p.alive && v.melt && p.acid >= 15 && p.hp < p.max * FX_NEW.acid.melt) { emit(s, { t: 'melt', x: (p.x0 + p.x1) / 2, z: p.z }); hitProp(s, p, p.hp + 1); }   // 녹아내림
         }
         const b = s.boss;
-        if (b && b.acid && b.hp > 0) { if (b.acT <= s.t) b.acid = 0; else { dmgLog(s, 'acid', Math.min(b.acid * per * DT, b.hp)); b.hp -= b.acid * per * DT; b.hitT = s.t; } }
+        if (b && b.acid && b.hp > 0) { if (b.acT <= s.t) acidTarget(b,0); else bossAcidDamage(s,b,b.acid*per*DT); }
       }
       if (s.acids) {
         for (const pl of s.acids) {
@@ -556,9 +556,18 @@ export function createProjectiles(rules, ports) {
     }
     if (fx.frost >= BUILD.evo && f.slowT > s.t) {
       const v = fx2Val('frost', fx.frost);
-      for (const o of s.foes) if (o.alive && o !== f && (o.x - f.x) ** 2 + (o.z - f.z) ** 2 <= 2.25) o.slowT = s.t + v.T;
+      for (const o of s.foes) if (o.alive && o !== f && (o.x - f.x) ** 2 + (o.z - f.z) ** 2 <= 2.25) frostTarget(o,s.t+v.T);
     }
   }
 
-  return Object.freeze({gunOf, dps, volleySize, gunAims, fire, bulletsUpdate, ricochet, shockChain, acidAdd, acidPer, acidPool, cureKill, fxNewUpdate, ammoHit, fxHit, wallThru, fxHit2, fxSplash, blastFoe, fxBoom, fxDeath});
+  function rushShots(s, until) {
+    s.squad.rushT=until;
+  }
+
+  function rescheduleVolley(s, amount) {
+    const q=s.squad;
+    q.fireAcc=Math.min(q.fireAcc+amount,2*amount);
+  }
+
+  return Object.freeze({rushShots,rescheduleVolley,gunOf, dps, volleySize, gunAims, fire, bulletsUpdate, ricochet, shockChain, acidAdd, acidPer, acidPool, cureKill, fxNewUpdate, ammoHit, fxHit, wallThru, fxHit2, fxSplash, blastFoe, fxBoom, fxDeath});
 }

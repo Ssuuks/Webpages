@@ -7,7 +7,7 @@ import {DT} from '../kernel/contracts.js';
 // B03 rule execution. Bound once at the composition root; no reverse import into core.
 export function createHazards(rules, ports) {
   const {FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}=rules;
-  const {markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock}=ports;
+  const {countBattleStat, markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock}=ports;
 
   function zonesUpdate(s) {
     const q = s.squad;
@@ -166,7 +166,7 @@ export function createHazards(rules, ports) {
     if (ticks) {
       emit(s, { t: 'tick', row: row.id, v: c.v, x, z: row.z });
       // 역전(SIM 9): 빨간 칸이 0을 넘어 파랑이 됐다(화면 '역전!' — 상태는 바꾸지 않는다)
-      if (was <= 0 && c.v > 0 && c.v0 < 0) { s.stats.flips++; emit(s, { t: 'flip', row: row.id, v: c.v, cap: c.cap, x: (c.x0 + c.x1) / 2, x0: c.x0, x1: c.x1, z: row.z }); }
+      if (was <= 0 && c.v > 0 && c.v0 < 0) { countBattleStat(s,'flips'); emit(s, { t: 'flip', row: row.id, v: c.v, cap: c.cap, x: (c.x0 + c.x1) / 2, x0: c.x0, x1: c.x1, z: row.z }); }
       if (c.v >= c.cap && c.v0 < 0 && c.cap > 0) emit(s, { t: 'capped', row: row.id, v: c.v, x: (c.x0 + c.x1) / 2, z: row.z });
     }
   }
@@ -181,7 +181,7 @@ export function createHazards(rules, ports) {
     if (c.v >= c.cap) c.acc = 0;
     if (ticks) {
       emit(s, { t: 'tick', row: row.id, v: c.v, x, z: row.z });
-      if (was <= 0 && c.v > 0 && c.v0 < 0) { s.stats.flips++; emit(s, { t: 'flip', row: row.id, v: c.v, cap: c.cap, x: (c.x0 + c.x1) / 2, x0: c.x0, x1: c.x1, z: row.z }); }
+      if (was <= 0 && c.v > 0 && c.v0 < 0) { countBattleStat(s,'flips'); emit(s, { t: 'flip', row: row.id, v: c.v, cap: c.cap, x: (c.x0 + c.x1) / 2, x0: c.x0, x1: c.x1, z: row.z }); }
     }
   }
 
@@ -269,21 +269,21 @@ export function createHazards(rules, ports) {
       if (coin && (r.size | 0) >= 3) gain(s, Math.max(1, Math.round(q.n * RELICS.lucky.big)), x, p.z, 'crate');
       const sz = clamp((r.size | 0) + (coin ? 1 : 0), 0, 3);
       if (sz === 0) { lose(s, Math.max(1, Math.round(q.n * LANES.trap)), 'crate', x, p.z, 'trap'); emit(s, { t: 'crate', type: 'lucky', size: 0, tier: q.tier, x, z: p.z }); return; }
-      if (sz === 1) { s.stats.coins += 10 + 3 * ((s.endless && s.endless.seg) || 1); gain(s, Math.max(1, Math.round(q.n * 0.1)), x, p.z, 'crate'); }
+      if (sz === 1) { countBattleStat(s,'coins',10+3*((s.endless&&s.endless.seg)||1)); gain(s, Math.max(1, Math.round(q.n * 0.1)), x, p.z, 'crate'); }
       else if (sz === 2) gain(s, Math.max(1, Math.round(q.n * 0.3)), x, p.z, 'crate');
       else {
         const up = crateNow(s, { ...p, reward: { type: 'gun' } });   // ★(상한이면 탄 효과 → 총 Lv → 코인) — 알림은 아래 행운 한 줄로
         if (up.type === 'gun') q.tier = Math.min(tierMax(s), q.tier + 1);
         else if (up.type === 'fx') fxAdd(s, up.a, 'crate', x, p.z);
         else if (up.type === 'gunlv') { if (!B.gl) B.gl = {}; B.gl[B.gt] = lvNext(B.gl[B.gt] || 1); }
-        else s.stats.coins += up.v;
+        else countBattleStat(s,'coins',up.v);
         gain(s, Math.max(1, Math.round(q.n * (p.lg ? LANES.big : 0.4))), x, p.z, 'crate');
       }
       emit(s, { t: 'crate', type: 'lucky', size: sz, tier: q.tier, big: p.lg ? LANES.big : 0.4, x, z: p.z });
       return;
     }
     if (r.type === 'men') { gain(s, r.v, x, p.z, 'crate'); emit(s, { t: 'crate', type: 'men', v: r.v, x, z: p.z }); return; }
-    s.stats.coins += r.v | 0;
+    countBattleStat(s,'coins',r.v|0);
     emit(s, { t: 'crate', type: 'coin', v: r.v | 0, x, z: p.z });
   }
 
@@ -291,7 +291,7 @@ export function createHazards(rules, ports) {
     const q = s.squad;
     if (bldOf(s) && p.reward && (p.reward.type === 'gun' || p.reward.type === 'fx' || p.reward.type === 'gunlv' || p.reward.cr)) p.reward = crateNow(s, p);   // 69.2: 여는 순간의 상태로
     const r = p.reward;
-    s.stats.crates++;
+    countBattleStat(s,'crates');
     const x = (p.x0 + p.x1) / 2;
     if (bldOf(s)) { crateGive(s, p, r, x); crateSync(s); return; }
     if (r.type === 'unit') {
@@ -313,7 +313,7 @@ export function createHazards(rules, ports) {
       if (coin && (r.size | 0) >= 3) gain(s, Math.max(1, Math.round(q.n * RELICS.lucky.big)), x, p.z, 'crate');
       const sz = clamp((r.size | 0) + (coin ? 1 : 0), 0, 3);
       if (sz === 0) { lose(s, Math.max(1, Math.round(q.n * LANES.trap)), 'crate', x, p.z, 'trap'); emit(s, { t: 'crate', type: 'lucky', size: 0, tier: q.tier, x, z: p.z }); return; }
-      if (sz === 1) { s.stats.coins += 10 + 3 * ((s.endless && s.endless.seg) || 1); gain(s, Math.max(1, Math.round(q.n * 0.1)), x, p.z, 'crate'); }
+      if (sz === 1) { countBattleStat(s,'coins',10+3*((s.endless&&s.endless.seg)||1)); gain(s, Math.max(1, Math.round(q.n * 0.1)), x, p.z, 'crate'); }
       else if (sz === 2) gain(s, Math.max(1, Math.round(q.n * 0.3)), x, p.z, 'crate');
       else { if (q.tier < tierMax(s)) q.tier++; else gain(s, Math.max(1, Math.round(q.n * 0.3)), x, p.z, 'crate'); gain(s, Math.max(1, Math.round(q.n * (p.lg ? LANES.big : 0.4))), x, p.z, 'crate'); }
       emit(s, { t: 'crate', type: 'lucky', size: sz, tier: q.tier, big: p.lg ? LANES.big : 0.4, x, z: p.z });
@@ -326,7 +326,7 @@ export function createHazards(rules, ports) {
       gain(s, r.v, x, p.z, 'crate');
       emit(s, { t: 'crate', type: 'men', v: r.v, x, z: p.z });
     } else {
-      s.stats.coins += r.v;
+      countBattleStat(s,'coins',r.v);
       emit(s, { t: 'crate', type: 'coin', v: r.v, x, z: p.z });
     }
   }
@@ -401,7 +401,7 @@ export function createHazards(rules, ports) {
       const was = c.v, x = (c.x0 + c.x1) / 2;
       c.v = c.cap; c.acc = 0; c.hitT = s.t;
       emit(s, { t: 'tick', row: row.id, v: c.v, x, z: row.z });
-      if (was <= 0 && c.v > 0 && c.v0 < 0) { s.stats.flips++; emit(s, { t: 'flip', row: row.id, v: c.v, cap: c.cap, x, x0: c.x0, x1: c.x1, z: row.z }); }
+      if (was <= 0 && c.v > 0 && c.v0 < 0) { countBattleStat(s,'flips'); emit(s, { t: 'flip', row: row.id, v: c.v, cap: c.cap, x, x0: c.x0, x1: c.x1, z: row.z }); }
       if (c.v0 < 0 && c.cap > 0) emit(s, { t: 'capped', row: row.id, v: c.v, x, z: row.z });
     }
     emit(s, { t: 'paper', row: row.id, x: q.x, z: row.z });
@@ -418,8 +418,12 @@ export function createHazards(rules, ports) {
 
   function acidProp(prop, stacks, until) {
     prop.acid=stacks;
-    prop.acT=until;
+    if(until!==undefined)prop.acT=until;
   }
 
-  return Object.freeze({fogTick,acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums});
+  function spawnPool(s,pool) {
+    (s.pools||(s.pools=[])).push(pool);
+  }
+
+  return Object.freeze({spawnPool,fogTick,acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums});
 }

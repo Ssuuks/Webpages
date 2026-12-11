@@ -66,6 +66,11 @@ test('B05: live BattleStep consumes projected kit stat, duration, charge and res
  core.step(state,{skill:true,dir:0});
  assert.equal(state.hero.act,7);
  assert.equal(core.heroDmg(state),2.2);
+ const alias=core.newGame(core.prepareLevel(8),{projectedLoadout:{...loadout,hero:{...hero,id:'mate:fixture-horn-captain'}}});
+ core.step(alias,{skill:true,dir:0});
+ assert.equal(alias.ev.find(event=>event.t==='heroCast')?.id,'fixture-horn-captain');
+ assert.equal(alias.hero.act,7);
+ assert.equal(core.heroDmg(alias),2.2);
  const restored=core.restore(core.snapshot(state));
  assert.equal(core.heroDmg(restored),2.2);
  assert.equal(restored.pet.projectedChance,0.42);

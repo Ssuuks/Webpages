@@ -15,10 +15,10 @@ export function battleLoadout(projection,mode,options={}){
   let hero=null;
   if(h){
     const key=id(h.id,'mate'), kit=id(h.kitId,'lead-kit');
-    if(key!==kit||h.skillRef?.kitId!==h.kitId||h.skillRef.slot!=='active')throw new TypeError('kit reference not admitted by legacy composition');
+    if(h.skillRef?.kitId!==h.kitId||h.skillRef.slot!=='active')throw new TypeError('kit reference not admitted by legacy composition');
     const stat=Object.fromEntries(Object.entries(h.stat).map(([name,value])=>[name,number(value,'stat '+name)]));
     hero={id:key,lv:number(h.level,'leader level',1),star:number(h.star,'leader star'),kit:{
-      stat,charge:number(h.startingChargeFloor ?? h.startingCharge,'starting charge floor'),cd:number(h.cooldownBase,'cooldown',Number.MIN_VALUE),
+      kitKey:kit,stat,charge:number(h.startingChargeFloor ?? h.startingCharge,'starting charge floor'),cd:number(h.cooldownBase,'cooldown',Number.MIN_VALUE),
       cdMultiplier:number(h.cooldownMultiplier,'cooldown multiplier',Number.MIN_VALUE),
       duration:number(h.durationBase,'duration'),
     }};
