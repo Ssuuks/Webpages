@@ -18,6 +18,10 @@ export function applyGrant(
   // The ledger is checked before any effect, including notice emission.
   if (key !== null && Object.hasOwn(game.receipts.grants, key)) return unchanged(game);
   const g = GrantSchema.parse(grant);
+  // Quantity grants may use a documented bundle marker, never an identity key.
+  if ((g.kind === "currency" || g.kind === "item") && key !== null &&
+      !/^(?:(?:first-win|rule|dev|feature):[^:]+|alarm:[^:]+:success)$/.test(key))
+    throw new TypeError("quantity grant key mismatch");
   let next: GameState;
   let notice: Notice;
   switch (g.kind) {
