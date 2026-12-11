@@ -74,7 +74,7 @@ try{
    const before=A.live(),orig=Storage.prototype.setItem,rand=Math.random;
    Storage.prototype.setItem=function(k,v){if(k==='squad.run.v1')throw Error('test checkpoint failure');return orig.call(this,k,v);};
    Math.random=()=>0;
-   try{C.step(st,C.botInput(st));A.receive(st.ev.filter(e=>e.t==='segClear'));}finally{Storage.prototype.setItem=orig;Math.random=rand;}
+   try{C.step(st,C.botInput(st));A.receive(st.ev.filter(e=>e.t==='segClear'));}finally{Math.random=rand;} // keep checkpoint writes blocked until navigation; pagehide otherwise repairs stale checkpoint
    return {before,after:A.live(),checkpoint:JSON.parse(localStorage.getItem('squad.run.v1')).state.endless.bosses};
  },first);
  assert.equal(gap.after.parts-gap.before.parts,first.egg);assert.equal(gap.checkpoint,0);
@@ -82,13 +82,14 @@ try{
  const duplicate=await page.evaluate(async()=>{
    const C=await import('/squad/assets/core.js'),S=await import('/squad/assets/store.js');
    const A=window.__arReward,r=A.pending(),st=C.restore(r.state);A.setup(st,S.load(),r.id);
-   const before=A.live(),rand=Math.random;Math.random=()=>0;try{C.step(st,C.botInput(st));A.receive(st.ev.filter(e=>e.t==='segClear'));}finally{Math.random=rand;}
-   return {before,after:A.live()};
+   const restoredBosses=st.endless.bosses,before=A.live(),rand=Math.random;Math.random=()=>0;try{C.step(st,C.botInput(st));A.receive(st.ev.filter(e=>e.t==='segClear'));}finally{Math.random=rand;}
+   return {restoredBosses,before,after:A.live()};
  });
+ console.log(JSON.stringify({first:{...first,pre:undefined},second,gap,duplicate},null,2));
+ assert.equal(duplicate.restoredBosses,0,'stale checkpoint must survive pagehide');
  assert.equal(duplicate.before.parts,gap.after.parts);
  // Existing defect is recorded, not treated as proof of no double-pay.
  assert.equal(duplicate.after.parts-duplicate.before.parts,first.egg,'existing torn-checkpoint duplicate behavior');
  assert.equal(duplicate.after.sig-duplicate.before.sig,1);
- console.log(JSON.stringify({first:{...first,pre:undefined},second,gap,duplicate},null,2));
  console.error('AR-T01 reward normal reload/abandon/repeat PASS; torn-checkpoint duplicate REPRODUCED');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
