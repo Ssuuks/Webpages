@@ -1531,7 +1531,8 @@
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "actor:mungchi",
         "scene:join_mungchi",
-        "feature:BT06"
+        "feature:BT02",
+        "feature:BT03"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -1550,7 +1551,8 @@
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "actor:mungchi",
-        "feature:BT06"
+        "feature:BT02",
+        "feature:BT03"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -1568,7 +1570,7 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:BT01"
+        "feature:BT02"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -1586,7 +1588,7 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:BT01"
+        "feature:BT02"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -1604,7 +1606,7 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:BT01"
+        "feature:BT02"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -1622,7 +1624,8 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:BT02"
+        "feature:BT02",
+        "feature:BT03"
       ],
       "owner": "combat",
       "status": "REQUESTED",
@@ -1714,7 +1717,7 @@
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "feature:AS01",
-        "feature:BT01"
+        "feature:BT02"
       ],
       "owner": "A3",
       "status": "REQUESTED",
@@ -1750,9 +1753,9 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:BT01",
+        "feature:BT02",
         "feature:BT04",
-        "feature:BT06",
+        "feature:BT03",
         "feature:AS01"
       ],
       "owner": "UX",
@@ -1772,7 +1775,8 @@
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "actor:mungchi",
-        "feature:BT06"
+        "feature:BT02",
+        "feature:BT03"
       ],
       "owner": "UX",
       "status": "REQUESTED",
@@ -1790,7 +1794,9 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:ST04",
+        "feature:BT06",
+        "feature:SV01",
+        "feature:ST02",
         "feature:AS01"
       ],
       "owner": "UX",
@@ -1809,7 +1815,7 @@
         "world:C1-P01",
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
-        "feature:VN01",
+        "feature:VN02",
         "feature:AS01"
       ],
       "owner": "UX",
