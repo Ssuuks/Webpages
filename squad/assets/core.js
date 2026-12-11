@@ -2200,8 +2200,8 @@ export const bldRamp = (k, fire) => {
   return 1 + (v - 1) * w;
 };
 export const bldThreat = (k, fire) => bldRamp(k, fire) * Math.pow(BUILD.thr.step, Math.max(0, k - BUILD.thr.from)) * Math.pow(BUILD.thr.late || 1, Math.max(0, k - (BUILD.thr.lateFrom || 1e9)));   // 82절: lateFrom구간 뒤로 구간마다 ×late 더(25분쯤엔 누구든 끝난다 — 70.6)
-/* 개편 판의 앞 구간은 위협을 '실제 강화(fire)'의 화력으로 만든다(기준은 ENDLESS.fire) — 강화가 높아도 처음 보스·좀비가 같은 시간을 버틴다(가만히 서 있는 분대가 첫 보스를 넘지 못한다).
-   BUILD.early구간에 걸쳐 기준으로 돌아간다(1구간 전부 → early구간에 0) — 그 뒤로는 강화가 높은 만큼 더 멀리 간다 */
+/* 개편 판의 위협 기준 화력: BUILD.fireRef에 실제 강화 초과분을 earlyK와 구간 감쇠로 더할 수 있다.
+   현재 earlyK=0이므로 실제 강화와 구간에 관계없이 fireRef(20)만 적용된다. */
 export const bldFe = (k, fire) => BUILD.fireRef + Math.max(0, (fire | 0) - BUILD.fireRef) * BUILD.earlyK * clamp(1 - (Math.max(1, k) - 1) / BUILD.early, 0, 1);   // 71절: 기준 BUILD.fireRef(20)
 const newBld = () => ({ sets: {}, crit: 0, gun: 0, chg: 0, dur: 0, shield: 0, armor: 0, shieldLeft: 0, spec: {}, down: [], rr: BUILD.reroll, rrn: 0, pi: 0, more: 0, curse: 0, rel: 0, pre: 0 });   // pre: 이 보스 뒤 카드 앞에 고른 장 수(유물·총 바꾸기)
 export function newEndless(opt = {}) {
@@ -3918,7 +3918,7 @@ function lose(s, k, cause, x, z, sub) {
     const bori = h && h.id === 'bori' ? heroV(s, 'bori', B ? 'shareB' : 'share', h.lv) : 0;   // 56절: 개편 판 보리는 응급 간호(shareB — 게이트 밖 모든 손실)
     const share = sub === 'stomp' ? 0 : Math.min(Math.max(SHARE_MAX, med ? unitVal('medic', 'share', med) : 0), (med ? unitVal('medic', 'share', med) : 0) + bori * (med ? synergyOf(med) : 1));
     // 개편 판(55절): 되살림은 좀비 · 보스 피해만(MED_CAUSE), Lv5 진화는 '방역'(독안개 한 단계 낮게 · 오염 웅덩이 절반 — mutWard, 58절)
-    const mLeg = 0;   // 34절: 의무병 전설은 '응급 수혈'(아래)   // 전설 강화 '기적의 손': 더 돌아온다
+    const mLeg = 0;   // 현재 회복 몫에 더해지는 값은 0이다(전설 수혈은 아래 별도 경로).
     if (!B || MED_CAUSE.has(cause)) q.pool += real * Math.min(1, share + mLeg);
     else if (bori && sub !== 'stomp') q.pool += real * Math.min(1, bori);   // 보리는 의무병이 못 살리는 손실(톱날·벽·상자·독안개·웅덩이)도 되살린다. stomp 제외.
     const pk = petBy(s, 'kit');   // 단계 4 지원 보리 '응급 키트': 게이트 밖에서 잃은 병사가 확률로 회복 풀로(천천히 돌아온다)
