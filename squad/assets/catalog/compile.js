@@ -43,7 +43,7 @@ function snapshot(v,ctx,stack=new Set(),depth=0) {
   for (const k of keys) {
     if (array && k==='length') continue;
     const d=Object.getOwnPropertyDescriptor(v,k);
-    if (typeof k!=='string'||!d.enumerable||!own(d,'value')) fail(ctx,'TYPE','only enumerable data properties allowed');
+    if (typeof k!=='string'||!d.enumerable||!own(d,'value')) fail(typeof k==='string'?at(ctx,k):ctx,'TYPE','only enumerable data properties allowed');
     out[k]=snapshot(d.value,at(ctx,k),stack,depth+1);
   }
   stack.delete(v);
