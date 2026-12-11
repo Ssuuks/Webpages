@@ -1,3 +1,8 @@
+import { hash } from './kernel/hash.js';
+import { rand, randomBetween as U, chance } from './kernel/rng.js';
+import { clamp, overlap } from './kernel/math.js';
+import { DT } from './kernel/contracts.js';
+export { hash, rand, DT };
 import { initRaidFacilities, absorbFacilityContact, recordFacilityLoss, facilitySupplyRate, facilityMoveRate, stepRaidFacilities, damageFacilityOnBreach } from './facilities.js';
 import { HEROES, UNITS, heroVal, unitVal, synergyOf, SP_LV_MAX, heroEff, heroCapC, HERO_LV_HARD, CAPS, FIN, finFireLv, PETS, petP, PET_MAX_LV , AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, fxVal, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, FOG_X, FX_HEAT, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, SP_EVO, SP_EVO2, awk, FX_FREEZE, ENH, enhStr, legK, FX_CHAIN, COMBO_IDS2, comboV, BOSS_PAT, BOSS_PAT_IDS, BOSS_PAT_UPTEXT, BOSS_KNOCK, FROST_BOSS, FX_BOSS, SUPPLY, BOSS_FLOOR, GUNS, GUN_IDS, gunVal, HORN, lvNext, RELIC_CUT, RELIC_REGION, LAB, LAB_RUN, LEARN, LEARN_IDS, MUT_NEED, learnAtLevel, RES, STAR_TRAIT } from './roster.js';
 import { CAL } from './caltable.js';
@@ -12,7 +17,7 @@ import { RAID_TABLE } from './raidtable.js';
    - 레벨 태그(levelTag): 5레벨마다 어려움, 10레벨마다 매우 어려움, 그 다음 레벨은 쉼.
      일반·쉼 레벨의 보스는 기준 병력 × m, 어려움·매우 어려움은 기준 봇(스킬·상자·특수병을 다 쓰는)이 겨우 이기는 체력 H*에서 여유를 뺀다. */
 
-export const DT = 1 / 60;
+
 /* 물리 규칙(개편 판만 — ENDGAME.md 66.3 · 66.4 · 72절): 1 blast 폭발은 둘레 모든 것(벽 ×wall · 장갑문 · 드럼통 연쇄 · 상자 · 철창(연다) · 보스 — 추가 피해 예산), push 살아남은 좀비를 밀기(m),
    near 드럼통 폭발이 반경 안 분대에(병력 몫 — 자폭 좀비와 같이), 2 fire 불 → 드럼통(fuse초 심지), A melt 불이 느려짐 · 얼어붙음을 지운다, B shatter 얼어붙은 좀비는 폭발 ×.
    3 saw 톱날이 좀비도 벤다(sawBite 처음 · sawRate 초당 — 그 좀비 최대 체력의 몫, 73절) — 배치: 함정 길 '톱날 울타리'(GAUNT 'fence') · sawHorde 무리 앞 반쪽 톱날,
@@ -243,25 +248,6 @@ export const SP_LV_CAP = 0.02;  // 저격수·로켓병·화염병의 레벨 1�
 const has = (L, m) => L >= UNLOCK[m];
 
 /* ---------- 난수 ---------- */
-export function hash(...xs) {
-  let h = 2166136261 >>> 0;
-  for (const x of xs) {
-    const s = String(x);
-    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-    h ^= 0x9e; h = Math.imul(h, 16777619) >>> 0;
-  }
-  return h >>> 0;
-}
-export function rand(o) {
-  o.rs = (o.rs + 0x6D2B79F5) >>> 0;
-  let t = o.rs;
-  t = Math.imul(t ^ (t >>> 15), t | 1);
-  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-}
-const U = (o, a, b) => a + (b - a) * rand(o);
-const chance = (o, p) => rand(o) < p;
-const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
 /* ---------- 공통 수식 ---------- */
 export function dps(n, tier = 0, fireLv = 0) {
@@ -4267,7 +4253,7 @@ function rowsUpdate(s) {
   }
 }
 
-function overlap(a0, a1, b0, b1) { return Math.max(0, Math.min(a1, b1) - Math.max(a0, b0)); }
+
 
 /* 미리 알림(판 중 표시): 몰이 청크 45m 앞에서 'surge' 이벤트 한 번 — 화면이 '몰려와요!'를 띄울 수 있게 */
 export const MARK_AHEAD = 45;

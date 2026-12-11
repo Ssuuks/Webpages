@@ -1,0 +1,37 @@
+name: AR-K01 kernel parity
+on:
+  pull_request:
+    paths:
+      - 'squad/assets/kernel/**'
+      - 'squad/assets/core.js'
+      - 'squad/tests/ar-k01/**'
+      - '.github/workflows/ar-k01-kernel.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kernel literal and boundary tests
+        run: node --test squad/tests/ar-k01/unit.mjs
+      - name: Exact clean legacy oracle checkout
+        run: git worktree add --detach "$RUNNER_TEMP/ar-legacy" c8e037a9b3da520f09ee154a573154ffab7cd5df
+      - name: Candidate vs pinned legacy and T01 vectors
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node squad/tests/ar-k01/parity.mjs "$RUNNER_TEMP/ar-legacy" | tee artifacts/ar-k01-parity.txt
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: ar-k01-evidence
+          path: artifacts/
+          if-no-files-found: warn
