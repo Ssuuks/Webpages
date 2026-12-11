@@ -3565,7 +3565,7 @@
       "id": "br_bori_discover",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 49,
       "sourceEnd": 74,
       "currentMetadataLines": [
@@ -3601,7 +3601,7 @@
       "id": "join_bori",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 75,
       "sourceEnd": 101,
       "currentMetadataLines": [
@@ -3637,7 +3637,7 @@
       "id": "br_bori_settle",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 102,
       "sourceEnd": 127,
       "currentMetadataLines": [
@@ -3675,7 +3675,7 @@
       "id": "br_bori_bond_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 128,
       "sourceEnd": 156,
       "currentMetadataLines": [
@@ -3704,7 +3704,7 @@
       "id": "br_bori_bond_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 157,
       "sourceEnd": 186,
       "currentMetadataLines": [
@@ -3733,7 +3733,7 @@
       "id": "br_bori_bond_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 187,
       "sourceEnd": 216,
       "currentMetadataLines": [
@@ -3762,7 +3762,7 @@
       "id": "br_bori_bond_04",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 217,
       "sourceEnd": 246,
       "currentMetadataLines": [
@@ -3791,7 +3791,7 @@
       "id": "br_bori_bond_05",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 247,
       "sourceEnd": 276,
       "currentMetadataLines": [
@@ -3820,7 +3820,7 @@
       "id": "br_bori_camp_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 277,
       "sourceEnd": 305,
       "currentMetadataLines": [
@@ -3852,7 +3852,7 @@
       "id": "br_bori_camp_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 306,
       "sourceEnd": 334,
       "currentMetadataLines": [
@@ -3884,7 +3884,7 @@
       "id": "br_bori_camp_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 335,
       "sourceEnd": 364,
       "currentMetadataLines": [
@@ -3916,7 +3916,7 @@
       "id": "br_bori_daily_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 365,
       "sourceEnd": 391,
       "currentMetadataLines": [
@@ -3950,7 +3950,7 @@
       "id": "br_bori_daily_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 392,
       "sourceEnd": 418,
       "currentMetadataLines": [
@@ -3984,7 +3984,7 @@
       "id": "br_bori_daily_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 419,
       "sourceEnd": 445,
       "currentMetadataLines": [
@@ -4015,7 +4015,7 @@
       "id": "br_bori_daily_04",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 446,
       "sourceEnd": 473,
       "currentMetadataLines": [
@@ -4052,7 +4052,7 @@
       "id": "br_bori_daily_05",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 474,
       "sourceEnd": 500,
       "currentMetadataLines": [
@@ -4086,7 +4086,7 @@
       "id": "br_bori_daily_06",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 501,
       "sourceEnd": 527,
       "currentMetadataLines": [
@@ -4120,7 +4120,7 @@
       "id": "br_bori_daily_07",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 528,
       "sourceEnd": 554,
       "currentMetadataLines": [
@@ -4154,7 +4154,7 @@
       "id": "br_bori_daily_08",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 555,
       "sourceEnd": 580,
       "currentMetadataLines": [
@@ -4188,7 +4188,7 @@
       "id": "br_bori_daily_09",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 581,
       "sourceEnd": 606,
       "currentMetadataLines": [
@@ -4226,7 +4226,7 @@
       "id": "br_bori_daily_10",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 607,
       "sourceEnd": 632,
       "currentMetadataLines": [
@@ -4258,7 +4258,7 @@
       "id": "br_bori_daily_11",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 633,
       "sourceEnd": 658,
       "currentMetadataLines": [
@@ -4289,7 +4289,7 @@
       "id": "br_bori_daily_12",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 659,
       "sourceEnd": 684,
       "currentMetadataLines": [
@@ -4323,7 +4323,7 @@
       "id": "br_bori_daily_13",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 685,
       "sourceEnd": 710,
       "currentMetadataLines": [
@@ -4360,7 +4360,7 @@
       "id": "br_bori_daily_14",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 711,
       "sourceEnd": 736,
       "currentMetadataLines": [
@@ -4396,7 +4396,7 @@
       "id": "br_bori_daily_15",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 737,
       "sourceEnd": 762,
       "currentMetadataLines": [
@@ -4432,7 +4432,7 @@
       "id": "br_bori_daily_16",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 763,
       "sourceEnd": 788,
       "currentMetadataLines": [
@@ -4469,7 +4469,7 @@
       "id": "br_bori_daily_17",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 789,
       "sourceEnd": 814,
       "currentMetadataLines": [
@@ -4505,7 +4505,7 @@
       "id": "br_bori_pair_puppy_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 815,
       "sourceEnd": 840,
       "currentMetadataLines": [
@@ -4542,7 +4542,7 @@
       "id": "br_bori_progress_01",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 841,
       "sourceEnd": 866,
       "currentMetadataLines": [
@@ -4582,7 +4582,7 @@
       "id": "br_bori_progress_02",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 867,
       "sourceEnd": 892,
       "currentMetadataLines": [
@@ -4622,7 +4622,7 @@
       "id": "br_bori_progress_03",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 893,
       "sourceEnd": 918,
       "currentMetadataLines": [
@@ -4658,7 +4658,7 @@
       "id": "br_bori_progress_04",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 919,
       "sourceEnd": 944,
       "currentMetadataLines": [
@@ -4694,7 +4694,7 @@
       "id": "br_bori_progress_05",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 945,
       "sourceEnd": 970,
       "currentMetadataLines": [
@@ -4729,7 +4729,7 @@
       "id": "br_bori_progress_06",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 971,
       "sourceEnd": 996,
       "currentMetadataLines": [
@@ -4764,7 +4764,7 @@
       "id": "br_bori_progress_07",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 997,
       "sourceEnd": 1022,
       "currentMetadataLines": [
@@ -4799,7 +4799,7 @@
       "id": "br_bori_progress_08",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1023,
       "sourceEnd": 1048,
       "currentMetadataLines": [
@@ -4834,7 +4834,7 @@
       "id": "br_bori_progress_09",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1049,
       "sourceEnd": 1074,
       "currentMetadataLines": [
@@ -4869,7 +4869,7 @@
       "id": "br_bori_progress_10",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1075,
       "sourceEnd": 1100,
       "currentMetadataLines": [
@@ -4904,7 +4904,7 @@
       "id": "br_bori_progress_11",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1101,
       "sourceEnd": 1126,
       "currentMetadataLines": [
@@ -4939,7 +4939,7 @@
       "id": "br_bori_progress_12",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1127,
       "sourceEnd": 1152,
       "currentMetadataLines": [
@@ -4974,7 +4974,7 @@
       "id": "br_bori_call",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1153,
       "sourceEnd": 1179,
       "currentMetadataLines": [
@@ -5003,7 +5003,7 @@
       "id": "br_bori_star5",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1180,
       "sourceEnd": 1206,
       "currentMetadataLines": [
@@ -5035,7 +5035,7 @@
       "id": "br_bori_lead",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1207,
       "sourceEnd": 1232,
       "currentMetadataLines": [
@@ -5064,7 +5064,7 @@
       "id": "br_bori_medic",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1233,
       "sourceEnd": 1258,
       "currentMetadataLines": [
@@ -5093,7 +5093,7 @@
       "id": "br_bori_sup",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1259,
       "sourceEnd": 1285,
       "currentMetadataLines": [
@@ -5122,7 +5122,7 @@
       "id": "br_bori_cast",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1286,
       "sourceEnd": 1312,
       "currentMetadataLines": [
@@ -5151,7 +5151,7 @@
       "id": "br_bori_shout",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1313,
       "sourceEnd": 1339,
       "currentMetadataLines": [
@@ -5180,7 +5180,7 @@
       "id": "br_bori_heal",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1340,
       "sourceEnd": 1365,
       "currentMetadataLines": [
@@ -5209,7 +5209,7 @@
       "id": "br_bori_win",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1366,
       "sourceEnd": 1392,
       "currentMetadataLines": [
@@ -5238,7 +5238,7 @@
       "id": "br_bori_three",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1393,
       "sourceEnd": 1419,
       "currentMetadataLines": [
@@ -5267,7 +5267,7 @@
       "id": "br_bori_lose",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1420,
       "sourceEnd": 1446,
       "currentMetadataLines": [
@@ -5296,7 +5296,7 @@
       "id": "br_bori_return",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1447,
       "sourceEnd": 1472,
       "currentMetadataLines": [
@@ -5325,7 +5325,7 @@
       "id": "br_bori_level",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1473,
       "sourceEnd": 1498,
       "currentMetadataLines": [
@@ -5354,7 +5354,7 @@
       "id": "br_bori_raid_lost",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1499,
       "sourceEnd": 1525,
       "currentMetadataLines": [
@@ -5383,7 +5383,7 @@
       "id": "br_bori_fire",
       "owner": "bori",
       "source": "cast/bori.md",
-      "sourceBlob": "4d3a38d930af31a4b8ac1631906279accf37e54a",
+      "sourceBlob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
       "sourceLine": 1526,
       "sourceEnd": 1552,
       "currentMetadataLines": [
@@ -5415,7 +5415,7 @@
       "id": "br_penguin_discover",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 56,
       "sourceEnd": 81,
       "currentMetadataLines": [
@@ -5451,7 +5451,7 @@
       "id": "br_penguin_join",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 82,
       "sourceEnd": 108,
       "currentMetadataLines": [
@@ -5487,7 +5487,7 @@
       "id": "br_penguin_settle",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 109,
       "sourceEnd": 134,
       "currentMetadataLines": [
@@ -5525,7 +5525,7 @@
       "id": "br_penguin_bond_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 135,
       "sourceEnd": 162,
       "currentMetadataLines": [
@@ -5554,7 +5554,7 @@
       "id": "br_penguin_bond_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 163,
       "sourceEnd": 190,
       "currentMetadataLines": [
@@ -5583,7 +5583,7 @@
       "id": "br_penguin_bond_03",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 191,
       "sourceEnd": 218,
       "currentMetadataLines": [
@@ -5612,7 +5612,7 @@
       "id": "br_penguin_bond_04",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 219,
       "sourceEnd": 246,
       "currentMetadataLines": [
@@ -5641,7 +5641,7 @@
       "id": "br_penguin_bond_05",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 247,
       "sourceEnd": 274,
       "currentMetadataLines": [
@@ -5670,7 +5670,7 @@
       "id": "br_penguin_camp_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 275,
       "sourceEnd": 301,
       "currentMetadataLines": [
@@ -5702,7 +5702,7 @@
       "id": "br_penguin_camp_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 302,
       "sourceEnd": 328,
       "currentMetadataLines": [
@@ -5734,7 +5734,7 @@
       "id": "br_penguin_camp_03",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 329,
       "sourceEnd": 355,
       "currentMetadataLines": [
@@ -5766,7 +5766,7 @@
       "id": "br_penguin_daily_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 356,
       "sourceEnd": 381,
       "currentMetadataLines": [
@@ -5800,7 +5800,7 @@
       "id": "br_penguin_daily_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 382,
       "sourceEnd": 407,
       "currentMetadataLines": [
@@ -5834,7 +5834,7 @@
       "id": "br_penguin_daily_03",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 408,
       "sourceEnd": 433,
       "currentMetadataLines": [
@@ -5868,7 +5868,7 @@
       "id": "br_penguin_daily_04",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 434,
       "sourceEnd": 459,
       "currentMetadataLines": [
@@ -5902,7 +5902,7 @@
       "id": "br_penguin_daily_05",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 460,
       "sourceEnd": 485,
       "currentMetadataLines": [
@@ -5938,7 +5938,7 @@
       "id": "br_penguin_daily_06",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 486,
       "sourceEnd": 511,
       "currentMetadataLines": [
@@ -5969,7 +5969,7 @@
       "id": "br_penguin_daily_07",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 512,
       "sourceEnd": 537,
       "currentMetadataLines": [
@@ -6000,7 +6000,7 @@
       "id": "br_penguin_daily_08",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 538,
       "sourceEnd": 563,
       "currentMetadataLines": [
@@ -6031,7 +6031,7 @@
       "id": "br_penguin_daily_09",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 564,
       "sourceEnd": 589,
       "currentMetadataLines": [
@@ -6062,7 +6062,7 @@
       "id": "br_penguin_daily_10",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 590,
       "sourceEnd": 615,
       "currentMetadataLines": [
@@ -6096,7 +6096,7 @@
       "id": "br_penguin_daily_11",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 616,
       "sourceEnd": 641,
       "currentMetadataLines": [
@@ -6127,7 +6127,7 @@
       "id": "br_penguin_daily_12",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 642,
       "sourceEnd": 667,
       "currentMetadataLines": [
@@ -6158,7 +6158,7 @@
       "id": "br_penguin_daily_13",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 668,
       "sourceEnd": 693,
       "currentMetadataLines": [
@@ -6194,7 +6194,7 @@
       "id": "br_penguin_daily_14",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 694,
       "sourceEnd": 719,
       "currentMetadataLines": [
@@ -6225,7 +6225,7 @@
       "id": "br_penguin_daily_15",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 720,
       "sourceEnd": 745,
       "currentMetadataLines": [
@@ -6256,7 +6256,7 @@
       "id": "br_penguin_daily_16",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 746,
       "sourceEnd": 771,
       "currentMetadataLines": [
@@ -6287,7 +6287,7 @@
       "id": "br_penguin_daily_17",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 772,
       "sourceEnd": 797,
       "currentMetadataLines": [
@@ -6319,7 +6319,7 @@
       "id": "br_penguin_daily_18",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 798,
       "sourceEnd": 823,
       "currentMetadataLines": [
@@ -6353,7 +6353,7 @@
       "id": "br_penguin_daily_19",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 824,
       "sourceEnd": 849,
       "currentMetadataLines": [
@@ -6384,7 +6384,7 @@
       "id": "br_penguin_daily_20",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 850,
       "sourceEnd": 875,
       "currentMetadataLines": [
@@ -6421,7 +6421,7 @@
       "id": "br_penguin_pair_nabi_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 876,
       "sourceEnd": 901,
       "currentMetadataLines": [
@@ -6459,7 +6459,7 @@
       "id": "br_penguin_pair_nabi_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 902,
       "sourceEnd": 927,
       "currentMetadataLines": [
@@ -6501,7 +6501,7 @@
       "id": "br_penguin_pair_nabi_03",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 928,
       "sourceEnd": 954,
       "currentMetadataLines": [
@@ -6535,7 +6535,7 @@
       "id": "br_penguin_pair_cat_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 955,
       "sourceEnd": 981,
       "currentMetadataLines": [
@@ -6571,7 +6571,7 @@
       "id": "br_penguin_pair_cat_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 982,
       "sourceEnd": 1007,
       "currentMetadataLines": [
@@ -6609,7 +6609,7 @@
       "id": "br_penguin_progress_01",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1008,
       "sourceEnd": 1033,
       "currentMetadataLines": [
@@ -6619,7 +6619,7 @@
         "condition: \"joined(penguin) AND seen(dawn1_2) AND 해당 진행 맥락; 이후에는 회상/생략\"",
         "requiredJoins: [\"penguin\"]",
         "requiredSeen: [\"dawn1_2\"]",
-        "purpose: \"빙수의 교대 발화 여운; 다른 음성 식별/새 진실 없음\"",
+        "purpose: \"정체를 모르는 괴물의 교대 발화에 대한 의문; 상관 인식/교대 인계 없음\"",
         "cue: \"기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보\"",
         "skipReplay: \"선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음\"",
         "variants: \"기존 메인 장면에 덧붙이지 않고 선택 반응으로만 표시. 이후 사건이 이미 끝났으면 당시 이야기로 회상하거나 생략. C2-P02 이전 나비의 기지 과거 및 C2-P03 이전 딸깍의 사고 방송 책임 공개 금지. 나비의 공원 사고 무전 연계 없음. 기존 사건 미열람 시 생략.\""
@@ -6649,7 +6649,7 @@
       "id": "br_penguin_progress_02",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1034,
       "sourceEnd": 1059,
       "currentMetadataLines": [
@@ -6685,7 +6685,7 @@
       "id": "br_penguin_progress_03",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1060,
       "sourceEnd": 1085,
       "currentMetadataLines": [
@@ -6721,7 +6721,7 @@
       "id": "br_penguin_progress_04",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1086,
       "sourceEnd": 1111,
       "currentMetadataLines": [
@@ -6756,7 +6756,7 @@
       "id": "br_penguin_progress_05",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1112,
       "sourceEnd": 1137,
       "currentMetadataLines": [
@@ -6792,7 +6792,7 @@
       "id": "br_penguin_progress_06",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1138,
       "sourceEnd": 1163,
       "currentMetadataLines": [
@@ -6827,7 +6827,7 @@
       "id": "br_penguin_progress_07",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1164,
       "sourceEnd": 1189,
       "currentMetadataLines": [
@@ -6862,7 +6862,7 @@
       "id": "br_penguin_progress_08",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1190,
       "sourceEnd": 1215,
       "currentMetadataLines": [
@@ -6897,7 +6897,7 @@
       "id": "br_penguin_progress_09",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1216,
       "sourceEnd": 1241,
       "currentMetadataLines": [
@@ -6932,7 +6932,7 @@
       "id": "br_penguin_progress_10",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1242,
       "sourceEnd": 1267,
       "currentMetadataLines": [
@@ -6967,7 +6967,7 @@
       "id": "br_penguin_call",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1268,
       "sourceEnd": 1294,
       "currentMetadataLines": [
@@ -6996,7 +6996,7 @@
       "id": "br_penguin_star5",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1295,
       "sourceEnd": 1321,
       "currentMetadataLines": [
@@ -7028,7 +7028,7 @@
       "id": "br_penguin_depart",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1322,
       "sourceEnd": 1347,
       "currentMetadataLines": [
@@ -7057,7 +7057,7 @@
       "id": "br_penguin_shell",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1348,
       "sourceEnd": 1374,
       "currentMetadataLines": [
@@ -7086,7 +7086,7 @@
       "id": "br_penguin_lead_up",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1375,
       "sourceEnd": 1400,
       "currentMetadataLines": [
@@ -7115,7 +7115,7 @@
       "id": "br_penguin_sup_up",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1401,
       "sourceEnd": 1426,
       "currentMetadataLines": [
@@ -7144,7 +7144,7 @@
       "id": "br_penguin_sup_proc",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1427,
       "sourceEnd": 1453,
       "currentMetadataLines": [
@@ -7173,7 +7173,7 @@
       "id": "br_penguin_win",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1454,
       "sourceEnd": 1480,
       "currentMetadataLines": [
@@ -7202,7 +7202,7 @@
       "id": "br_penguin_return",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1481,
       "sourceEnd": 1506,
       "currentMetadataLines": [
@@ -7231,7 +7231,7 @@
       "id": "br_penguin_fire",
       "owner": "penguin",
       "source": "cast/penguin.md",
-      "sourceBlob": "c66b093d17389f8c3edc566b065d545f506fbdb0",
+      "sourceBlob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
       "sourceLine": 1507,
       "sourceEnd": 1533,
       "currentMetadataLines": [
@@ -7263,7 +7263,7 @@
       "id": "join_nabi",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 61,
       "sourceEnd": 87,
       "currentMetadataLines": [
@@ -7299,7 +7299,7 @@
       "id": "br_nabi_settle",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 88,
       "sourceEnd": 113,
       "currentMetadataLines": [
@@ -7337,7 +7337,7 @@
       "id": "br_nabi_bond_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 114,
       "sourceEnd": 141,
       "currentMetadataLines": [
@@ -7366,7 +7366,7 @@
       "id": "br_nabi_bond_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 142,
       "sourceEnd": 169,
       "currentMetadataLines": [
@@ -7395,7 +7395,7 @@
       "id": "br_nabi_bond_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 170,
       "sourceEnd": 197,
       "currentMetadataLines": [
@@ -7424,7 +7424,7 @@
       "id": "br_nabi_bond_04",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 198,
       "sourceEnd": 225,
       "currentMetadataLines": [
@@ -7453,7 +7453,7 @@
       "id": "br_nabi_bond_05",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 226,
       "sourceEnd": 253,
       "currentMetadataLines": [
@@ -7482,7 +7482,7 @@
       "id": "br_nabi_camp_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 254,
       "sourceEnd": 281,
       "currentMetadataLines": [
@@ -7514,7 +7514,7 @@
       "id": "br_nabi_camp_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 282,
       "sourceEnd": 309,
       "currentMetadataLines": [
@@ -7546,7 +7546,7 @@
       "id": "br_nabi_camp_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 310,
       "sourceEnd": 337,
       "currentMetadataLines": [
@@ -7578,7 +7578,7 @@
       "id": "br_nabi_daily_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 338,
       "sourceEnd": 363,
       "currentMetadataLines": [
@@ -7612,7 +7612,7 @@
       "id": "br_nabi_daily_02",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 364,
       "sourceEnd": 389,
       "currentMetadataLines": [
@@ -7646,7 +7646,7 @@
       "id": "br_nabi_daily_03",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 390,
       "sourceEnd": 415,
       "currentMetadataLines": [
@@ -7677,7 +7677,7 @@
       "id": "br_nabi_daily_04",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 416,
       "sourceEnd": 441,
       "currentMetadataLines": [
@@ -7711,7 +7711,7 @@
       "id": "br_nabi_daily_05",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 442,
       "sourceEnd": 467,
       "currentMetadataLines": [
@@ -7742,7 +7742,7 @@
       "id": "br_nabi_daily_06",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 468,
       "sourceEnd": 493,
       "currentMetadataLines": [
@@ -7779,7 +7779,7 @@
       "id": "br_nabi_daily_07",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 494,
       "sourceEnd": 519,
       "currentMetadataLines": [
@@ -7813,7 +7813,7 @@
       "id": "br_nabi_daily_08",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 520,
       "sourceEnd": 545,
       "currentMetadataLines": [
@@ -7847,7 +7847,7 @@
       "id": "br_nabi_daily_09",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 546,
       "sourceEnd": 571,
       "currentMetadataLines": [
@@ -7881,7 +7881,7 @@
       "id": "br_nabi_daily_10",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 572,
       "sourceEnd": 597,
       "currentMetadataLines": [
@@ -7918,7 +7918,7 @@
       "id": "br_nabi_daily_11",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 598,
       "sourceEnd": 623,
       "currentMetadataLines": [
@@ -7954,7 +7954,7 @@
       "id": "br_nabi_daily_12",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 624,
       "sourceEnd": 649,
       "currentMetadataLines": [
@@ -7985,7 +7985,7 @@
       "id": "br_nabi_daily_13",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 650,
       "sourceEnd": 675,
       "currentMetadataLines": [
@@ -8016,7 +8016,7 @@
       "id": "br_nabi_daily_14",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 676,
       "sourceEnd": 701,
       "currentMetadataLines": [
@@ -8048,7 +8048,7 @@
       "id": "br_nabi_daily_15",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 702,
       "sourceEnd": 727,
       "currentMetadataLines": [
@@ -8082,7 +8082,7 @@
       "id": "br_nabi_daily_16",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 728,
       "sourceEnd": 753,
       "currentMetadataLines": [
@@ -8116,7 +8116,7 @@
       "id": "br_nabi_daily_17",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 754,
       "sourceEnd": 779,
       "currentMetadataLines": [
@@ -8153,7 +8153,7 @@
       "id": "br_nabi_daily_18",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 780,
       "sourceEnd": 805,
       "currentMetadataLines": [
@@ -8184,7 +8184,7 @@
       "id": "br_nabi_daily_19",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 806,
       "sourceEnd": 831,
       "currentMetadataLines": [
@@ -8220,7 +8220,7 @@
       "id": "br_nabi_daily_20",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 832,
       "sourceEnd": 857,
       "currentMetadataLines": [
@@ -8257,7 +8257,7 @@
       "id": "br_nabi_pair_sprite_01",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 858,
       "sourceEnd": 883,
       "currentMetadataLines": [
@@ -8295,7 +8295,7 @@
       "id": "br_nabi_progress_first_residual",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 884,
       "sourceEnd": 909,
       "currentMetadataLines": [
@@ -8329,7 +8329,7 @@
       "id": "br_nabi_progress_c1_snow",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 910,
       "sourceEnd": 935,
       "currentMetadataLines": [
@@ -8369,7 +8369,7 @@
       "id": "br_nabi_progress_c1_end",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 936,
       "sourceEnd": 961,
       "currentMetadataLines": [
@@ -8404,7 +8404,7 @@
       "id": "br_nabi_progress_c2_20",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 962,
       "sourceEnd": 987,
       "currentMetadataLines": [
@@ -8436,7 +8436,7 @@
       "id": "br_nabi_progress_c2_30",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 988,
       "sourceEnd": 1013,
       "currentMetadataLines": [
@@ -8471,7 +8471,7 @@
       "id": "br_nabi_progress_c2_30_choice",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1014,
       "sourceEnd": 1039,
       "currentMetadataLines": [
@@ -8503,7 +8503,7 @@
       "id": "br_nabi_progress_c2_40",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1040,
       "sourceEnd": 1065,
       "currentMetadataLines": [
@@ -8538,7 +8538,7 @@
       "id": "br_nabi_progress_c2_50",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1066,
       "sourceEnd": 1091,
       "currentMetadataLines": [
@@ -8573,7 +8573,7 @@
       "id": "br_nabi_progress_c2_end",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1092,
       "sourceEnd": 1117,
       "currentMetadataLines": [
@@ -8608,7 +8608,7 @@
       "id": "br_nabi_progress_patrol",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1118,
       "sourceEnd": 1143,
       "currentMetadataLines": [
@@ -8643,7 +8643,7 @@
       "id": "br_nabi_combat_call",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1144,
       "sourceEnd": 1169,
       "currentMetadataLines": [
@@ -8672,7 +8672,7 @@
       "id": "br_nabi_combat_star5",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1170,
       "sourceEnd": 1195,
       "currentMetadataLines": [
@@ -8704,7 +8704,7 @@
       "id": "br_nabi_combat_sortie_lead",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1196,
       "sourceEnd": 1221,
       "currentMetadataLines": [
@@ -8733,7 +8733,7 @@
       "id": "br_nabi_combat_sortie_support",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1222,
       "sourceEnd": 1247,
       "currentMetadataLines": [
@@ -8762,7 +8762,7 @@
       "id": "br_nabi_combat_sniper",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1248,
       "sourceEnd": 1273,
       "currentMetadataLines": [
@@ -8791,7 +8791,7 @@
       "id": "br_nabi_combat_skill",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1274,
       "sourceEnd": 1299,
       "currentMetadataLines": [
@@ -8820,7 +8820,7 @@
       "id": "br_nabi_combat_win",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1300,
       "sourceEnd": 1325,
       "currentMetadataLines": [
@@ -8849,7 +8849,7 @@
       "id": "br_nabi_combat_shout",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1326,
       "sourceEnd": 1351,
       "currentMetadataLines": [
@@ -8878,7 +8878,7 @@
       "id": "br_nabi_fire",
       "owner": "nabi",
       "source": "cast/nabi.md",
-      "sourceBlob": "4643034164f1e6c8e6aa4d10150f318a070b9492",
+      "sourceBlob": "a0f64437a2e548def98aa234a60a8988d1d7cf3f",
       "sourceLine": 1352,
       "sourceEnd": 1378,
       "currentMetadataLines": [
