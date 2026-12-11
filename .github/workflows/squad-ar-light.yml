@@ -1,0 +1,66 @@
+name: squad-ar-light
+on:
+  pull_request:
+    paths:
+      - 'squad/assets/**/*.js'
+      - 'squad/assets/**/*.mjs'
+      - 'squad/tests/**/*.js'
+      - 'squad/tests/**/*.mjs'
+      - 'squad/sw.js'
+      - 'squad/index.html'
+      - '.github/workflows/squad-ar-light.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  light:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Changed JavaScript syntax
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          printf 'Exact head: %s\n' "$(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          changed=$(mktemp)
+          trap 'rm -f "$changed"' EXIT
+          if [[ -n "$BASE_SHA" ]]; then
+            git diff --name-only --diff-filter=ACMR -z "$BASE_SHA...HEAD" -- squad/ > "$changed"
+          else
+            git ls-files -z -- squad/assets squad/tests squad/sw.js > "$changed"
+          fi
+          count=0
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              *.js|*.mjs) node --input-type=module --check < "$file"; count=$((count+1)) ;;
+            esac
+          done < "$changed"
+          printf 'Syntax checked: %s file(s)\n' "$count" >> "$GITHUB_STEP_SUMMARY"
+      - name: Core import smoke
+        run: node --experimental-default-type=module --input-type=module -e 'await import("./squad/assets/core.js")'
+      - name: Fast AR package unit and import contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          tests=(squad/tests/ar-*/unit.mjs)
+          if ((${#tests[@]} == 0)); then
+            echo 'No AR package unit entry points on this ref; package verification not run.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf 'Unit entry points: %s\n' "${tests[*]}" >> "$GITHUB_STEP_SUMMARY"
+            node --experimental-default-type=module --test "${tests[@]}"
+          fi
+          echo 'Legacy full, browser and oracle parity suites are manual/DEFERRED unless required by the package.' >> "$GITHUB_STEP_SUMMARY"
