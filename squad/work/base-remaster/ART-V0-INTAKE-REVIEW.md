@@ -95,3 +95,25 @@ D01~D05 번호는 이 검수의 결정 번호이며 BR-C 기존 D01~D08 기술 �
 - #244의 builtin neutral은 개별 슬롯마다 어떤 도형/텍스트를 렌더하는지 UX에서 확정해야 한다. neutral binding이 있다는 사실만으로 HUD의 정상 동작/스킬 cue를 PASS 처리하지 않는다. UI의 수치/라벨/조작은 별도 query/command 구현. V0 dev fallback과 release approved fallback 분리.
 - 아트 총괄: 승인 받은 슬롯만 기존 #242 delivery schema로 승격; 실제 채택 근거와 art review evidence, 정확한 sourceRef/파일·crop·animation·공개 조건 기록. 미확정 항목은 HOLD. 서사/기능 owner: D04, 공개 조건, pose/timing/worldSize와 #244 slot/cue 의미 확인. 기존 그림 및 서사 원문 변경 금지.
 - V0 전체 23 demand 검토 완료(18 필수/5 선택), 14개 실물·byte 검증 완료, 신규 승인 assets/bindings는 여전히 0. 실제 모바일·CI·alpha 검사/renderer 테스트 미수행. 이 단계에서 제품 release PASS 아님. 나머지 127 보관용 원본 보완 이연.
+
+
+## Approval D01-D05
+
+2026-12-11 사용자 채팅 결정(원문, #248 검수 후):
+> D01 기존 전투·환경 그래픽: 기존 외형 그대로 재사용 (추천)
+> D02 뭉치 기본 초상: 신규 A1 원화 채택 (추천)
+> D03 프롤로그 CG: 초상+지문으로 우선 대체 (추천)
+> D04 일반 보스: 별도 일반 보스 그래픽 확보
+> D05 게이트·HUD·전투 효과: 기존 코드 기반 표현 재사용 및 재구성 (추천)
+> 추가 의견: 뭉치 뭐가 문제지
+
+위 이전 절의 승인 대기/권고 상태는 당시 검수 결과이며, 본 절의 사용자 결정이 우선한다. 외형의 문제는 없음. 신규 A1의 미소/발화 표정과 제복 장식 차이는 사실대로 metadata에 기록하고 SD는 그대로 유지한다. 기존 neutral 논리 슬롯을 유지하며 추가 중립 초상 제작 요구 없음. D04는 이전 D04 권고를 변경: 기존 B02/A41 보스 사용 제외, 별도 일반 보스 그래픽 확보. 전투 로직/보스 ID/능력/패턴 새로 정의하지 않음. 아트/기능 전담은 승인된 일반 적의 화풍을 유지하되 우락이의 고유 도상과 구별되는 일반 보스를 별도 후보로 제공하고 실제 표시 검수 및 채택을 받은 뒤 연결한다. rage는 선택.
+
+### 실제 납품 승격 결과
+
+- V0 23개 중 **17 READY / 6 HOLD**: 실제 파일 5종(뭉치 기본 대화 초상, 원경·중경·도로·모래), 승인 대체 12슬롯(프롤로그 portrait_text + 별도 초상 step, D05 neutral 11슬롯). 전체 108 demand 및 비V0 85행 불변. 필수 18개 중 13개 READY, 선택 5개 중 4개 READY.
+- D01의 나머지 4개(표지판/병력/일반 적/뭉치 전투)는 **외형 채택 완료, 기술 납품 HOLD**. #242 schema의 worldSize와 sprite animation의 duration/clip을 임의로 채우지 않는다. 기존 시트/footline/pose는 §3. 개발 owner의 world-m/표시 단위·clip 합의 이후 실제 assets/bindings 추가. 별도 재제작 승인 요구 없음.
+- 일반 보스 normal/rage 2개는 그래픽 확보 HOLD(필수 normal 1, 선택 rage 1). 기존 B02 승인 없음. D01 외형 재사용과 별개.
+- D05 neutral은 사용자 승인된 시각 대체이며 UI/스킬/보스 예고 구현의 PASS가 아니다. #244 DIP-09 renderer builtin 규칙은 설계 참고, 실제 코드/컴파일/모바일 테스트 필요. D03에서 portrait_text 자체는 이름/대사뿐이므로 별도 승인 초상 step을 반드시 공급한다. 뭉치의 초기 공개는 public, 전투 스킬/버튼은 actor:mungchi. 실제 전투 등장은 데이터/소유로 제어. 다른 공개 조건 미변경.
+- 이번 작성자가 확정한 아트 기본 metadata: portrait 전체 crop/contain/중앙 anchor/linear; 환경 원본 crop/native/중앙 focalPoint/nearest/레이어. 이 값은 아트 표시 기본값이지 실제 viewport 스케일/원근/반복 속도나 충돌 판정이 아니다. alpha는 픽셀 단위 재측정하지 않아 새 필드 주장 없음. 이미지 원본 변경 없음.
+- ART-DELIVERY.json의 sourceCommit을 이번 승인 대상 검수 기준 main으로 갱신했다. 해당 assets의 sourceRef는 제작 당시 pin 보존, reviewedSourceRefs는 이번 검수 기준. 승인 근거는 본 절. 실제 새 registry/CI/모바일 미실행, release HOLD(필수 미해소 5). 스키마 구조/조건 및 cross-reference는 연결 도구의 검증 코드로 확인, 별도 표준 validator/CI 실행은 아직 없음.
