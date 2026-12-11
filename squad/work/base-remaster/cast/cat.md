@@ -849,7 +849,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_pair_newt_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S3","anchor":"C1-P04","starCandidate":3,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Quality pass: independent multi-line optional scene reserved for growth. Only cat must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story."]}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"S3","anchor":"C1-P05 after newt join and existing guard","starCandidate":3,"starOwner":"cat","requiresActualCombatOwnership":true,"notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","Quality pass: independent multi-line optional scene reserved for growth. Only cat must meet proposed star/ownership; other resident keeps original NPC/ownership/presence guard; not mandatory story.","P04 최초 후보는 실제 영차 합류 전이므로 P05로 정합; 성급/현장/원문 가드 그대로. 총괄 교차 검수."]}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 교류; cat owner"
