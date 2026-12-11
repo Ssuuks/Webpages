@@ -21,10 +21,11 @@ export const sampleContracts = {
     growth:{fields:{maxLevel:count,perLevelMultiplier:ratio}},
   },
   rules:{
-    effect:{'bullet-damage-multiplier':{levelEndpoints:pair},'approach-slow':{range:q('M'),fraction:frac,max:frac}},
+    effect:{'bullet-damage-multiplier':{levelEndpoints:pair,endpointLevels:{type:'array',min:2,max:2,items:num({count:true,min:1})}},'approach-slow':{range:q('M'),maxAbsX:q('M'),fraction:frac,max:frac}},
     behavior:{'walk-home':{}},
     gate:{multiply:{}},
     obstacle:{wall:{}}
   },
+  // max-cleared-level is the legacy highest unlocked level (maxL) minus one.
   variables:{fact:{},metric:{'max-cleared-level':{fields:{},value:count}}}
 };

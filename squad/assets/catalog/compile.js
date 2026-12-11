@@ -161,7 +161,7 @@ function rejectCycles(edges) {
   }
 }
 /** Definitions are {namespace,id,source,data}; schemas/rules/variables are trusted owner code.
- * profile is explicit. Caller selects product or fixture explicitly; the product composition root must reject fixture catalogs.
+ * profile is explicit. Caller selects product or fixture explicitly; the product composition root must reject fixture catalogs and admit only its approved assembly source.
  * contentHash identifies canonical data + versions/profile (not a security checksum).
  */
 export function compileCatalog({schemaVersion,rulesVersion,profile,definitions}, {schemas,rules={},variables={}}) {
@@ -192,12 +192,12 @@ export function compileCatalog({schemaVersion,rulesVersion,profile,definitions},
     const schema=schemas[d.namespace];
     validate(d.data,{type:'object',fields:schema.fields},ctx,env);
   }
+  rejectCycles(edges);
   for(const d of ordered) {
     const schema=schemas[d.namespace],ctx={source:d.source,namespace:d.namespace,id:d.id,field:'data'};
     // Trusted schema owners may check cross-field semantics, never execute content-provided code.
     if(schema.semantic) schema.semantic(d.data,{get:id=>index.get(id)?.data,fail:(field,code,msg)=>fail(at(ctx,field),code,msg)});
   }
-  rejectCycles(edges);
   const byNamespace=new Map();
   for(const d of ordered) {
     if(!byNamespace.has(d.namespace)) byNamespace.set(d.namespace,[]);

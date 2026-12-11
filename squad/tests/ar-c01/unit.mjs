@@ -5,7 +5,7 @@ import { compileCatalog, CatalogError } from '../../assets/catalog/compile.js';
 import { representativeDefinitions, createRepresentativeCatalog } from '../../assets/catalog/sample-data.js';
 import { sampleContracts } from '../../assets/catalog/sample-schema.js';
 import { stableId, ValidationError } from '../../assets/kernel/contracts.js';
-import { HEROES } from '../../assets/roster.js';
+import { HEROES, HERO_MAX_LV, heroesEarned, heroVal } from '../../assets/roster.js';
 import { FOE_BASE, UNLOCK, levelParams, applyOp } from '../../assets/core.js';
 import { FACILITY_TRIAL, facilityMoveRate, getDefenseLayout } from '../../assets/facilities.js';
 
@@ -66,6 +66,15 @@ test('reference cycle and raw object cycle',()=>{
   rejects((ds,x)=>{const b=thing('b'); x.next=b.id;b.data.next=ds[1].id;ds.push(b);},'REF_CYCLE');
   rejects((ds,x)=>x.self=x,'CYCLE','data.self');
 });
+test('structural reference cycles reject before owner semantic callbacks',()=>{
+  const a=thing('a'),b=thing('b'),asset=fixture()[0];
+  a.data.next=b.id;b.data.next=a.id;
+  let calls=0;
+  const owned={...contracts,schemas:{...schemas,thing:{...schemas.thing,semantic(){calls++;}}}};
+  const run=()=>compileCatalog({schemaVersion:1,rulesVersion:1,profile:'fixture',definitions:[asset,a,b]},owned);
+  assert.throws(run,{code:'REF_CYCLE'});assert.equal(calls,0);
+  delete b.data.next;assert.doesNotThrow(run);assert.equal(calls,2);
+});
 test('deep freeze, clone isolation, reject code/getters',()=>{
   const defs=fixture(),c=compile(defs),v=c.require('thing','thing:new-id').data;
   defs[1].data.count=10;assert.equal(v.count,1);
@@ -96,9 +105,14 @@ test('declarative variable registry, logic, typed refs and depth',()=>{
 test('legacy source-backed actor, skill, effects and enemy behavior parameters',()=>{
   const c=createRepresentativeCatalog(),a=c.require('actor','actor:mungchi').data;
   const s=c.require('skill',a.kitIds[0]).data,e=c.require('effect',s.effects[0]).data;
+  assert.equal(c.profile,'fixture');
   assert.equal(a.unlock.value,HEROES.mungchi.unlock.L);
+  for(const maxL of [1,2,3,4]) assert.equal(maxL-1>=a.unlock.value,heroesEarned(maxL,0).includes('mungchi'));
+  assert.equal(a.unlock.metric.kind,'max-cleared-level');assert.equal(a.unlock.op,'gte');
   assert.equal(s.cooldown.value,HEROES.mungchi.skill.cd);assert.equal(s.duration.value,HEROES.mungchi.skill.dur);
   assert.deepEqual(e.rule.levelEndpoints,HEROES.mungchi.num.dmg);
+  assert.deepEqual(e.rule.endpointLevels,[1,HERO_MAX_LV]);
+  e.rule.endpointLevels.forEach((lv,i)=>assert.equal(e.rule.levelEndpoints[i],heroVal('mungchi','dmg',lv)));
   const f=c.require('enemy','enemy:grunt').data;
   assert.equal(f.radius.value,FOE_BASE.grunt.r);assert.equal(f.speed.value,FOE_BASE.grunt.spd);
   assert.equal(f.home.value,FOE_BASE.grunt.home);assert.equal(f.homeDist.value,FOE_BASE.grunt.homeDist);
@@ -117,7 +131,10 @@ test('legacy stage availability and facility growth/effect equivalence',()=>{
   assert.equal(getDefenseLayout({fort:{fac:{lamp:99}}})[0].level,b.maxLevel);
   for(let level=1;level<=b.maxLevel;level++){
     const state={raid:{facilities:[{id:'lamp',state:'READY',z:8,level,spec:legacy}]}};
-    assert.equal(facilityMoveRate(state,{x:0,z:8}),1-Math.min(e.max,e.fraction*(1+b.perLevelMultiplier*(level-1))));
+    for(const x of [0,-5,5,-5.01,5.01]) for(const dz of [0,-12,12,-12.01,12.01]){
+      const expected=Math.abs(x)>e.maxAbsX.value||Math.abs(dz)>e.range.value?1:1-Math.min(e.max,e.fraction*(1+b.perLevelMultiplier*(level-1)));
+      assert.equal(facilityMoveRate(state,{x,z:8+dz}),expected);
+    }
   }
 });
 test('new content ID reuses existing definition and rule; no content ID dispatch',()=>{
