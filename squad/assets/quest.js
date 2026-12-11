@@ -12,30 +12,30 @@ export const QUEST = { cycle: 2, bond: 2 };   // [초안]
 export const QUESTS = {
   1: { t: 'keep', pct: 0.5 },
   2: { t: 'flip', n: 2 }, // 8-E5: independent 64-pair confirmation
-  3: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
+  3: { t: 'keep', pct: 0.5 },
   4: { t: 'safe', causes: ['wall'] },
   5: { t: 'flip', n: 2 }, // 8-E5: independent 64-pair confirmation
   6: { t: 'flip', n: 1 },
-  7: { t: 'keep', pct: 0.5 }, // 측정으로 n 5 → 3, n 3 → 2, n 2 → 1, → keep 50%
-  8: { t: 'crate', n: 2 }, // 측정으로 n 3 → 2
+  7: { t: 'keep', pct: 0.5 },
+  8: { t: 'crate', n: 2 },
   9: { t: 'safe', causes: ['bomb'] },
-  10: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
-  11: { t: 'sp', n: 1 }, // 측정으로 n 3 → 2, n 2 → 1
+  10: { t: 'keep', pct: 0.5 },
+  11: { t: 'sp', n: 1 },
   12: { t: 'flip', n: 2 }, // 8-E5: independent 64-pair confirmation
   13: { t: 'safe', causes: ['drum'] }, // 8-E5: independent 64-pair confirmation
   14: { t: 'flip', n: 2 },
-  15: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
-  16: { t: 'sp', n: 1 }, // 측정으로 n 3 → 2, n 2 → 1
+  15: { t: 'keep', pct: 0.5 },
+  16: { t: 'sp', n: 1 },
   17: { t: 'safe', causes: ['drum'] },
-  18: { t: 'keep', pct: 0.5 }, // 측정으로 n 5 → 3, n 3 → 2, n 2 → 1, → keep 50%
+  18: { t: 'keep', pct: 0.5 },
   19: { t: 'crate', n: 2 },
   20: { t: 'safe', causes: ['slam'] },
   21: { t: 'keep', pct: 0.6 },
   22: { t: 'flip', n: 1 },
-  23: { t: 'crate', n: 2 }, // 측정으로 n 3 → 2
-  24: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
+  23: { t: 'crate', n: 2 },
+  24: { t: 'keep', pct: 0.5 },
   25: { t: 'safe', causes: ['slam'] }, // 8-E5: independent 64-pair confirmation
-  26: { t: 'sp', n: 2 }, // 측정으로 n 3 → 2
+  26: { t: 'sp', n: 2 },
   27: { t: 'kill', key: 'drum', n: 2 }, // 8-E5: independent 64-pair confirmation
   28: { t: 'luck', size: 2 },
   29: { t: 'safe', causes: ['fire'] },
@@ -46,26 +46,26 @@ export const QUESTS = {
   34: { t: 'safe', causes: ['mole'] },
   35: { t: 'safe', causes: ['drum'] },
   36: { t: 'sp', n: 3 },
-  37: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
+  37: { t: 'keep', pct: 0.5 },
   38: { t: 'treasure', n: 1 }, // 8-E5: independent 64-pair confirmation
   39: { t: 'safe', causes: ['shell'] },
-  40: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
+  40: { t: 'keep', pct: 0.5 },
   41: { t: 'flip', n: 2 },
   42: { t: 'crate', n: 3 },
-  43: { t: 'keep', pct: 0.5 }, // 측정으로 n 4 → 2, n 2 → 1, → keep 50%
-  44: { t: 'keep', pct: 0.5 }, // 측정으로 n 8 → 4, n 4 → 2, n 2 → 1, → keep 50%
+  43: { t: 'keep', pct: 0.5 },
+  44: { t: 'keep', pct: 0.5 },
   45: { t: 'treasure', n: 1 }, // 8-E5: independent 64-pair confirmation
   46: { t: 'flip', n: 2 },
-  47: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
-  48: { t: 'crate', n: 2 }, // 측정으로 n 3 → 2
-  49: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
+  47: { t: 'keep', pct: 0.5 },
+  48: { t: 'crate', n: 2 },
+  49: { t: 'keep', pct: 0.5 },
   50: { t: 'safe', causes: ['charge'] },
-  51: { t: 'keep', pct: 0.5 }, // 측정으로 n 5 → 3, n 3 → 2, n 2 → 1, → keep 50%
+  51: { t: 'keep', pct: 0.5 },
   52: { t: 'safe', causes: ['fire'] },
   53: { t: 'luck', size: 2 },
-  54: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
+  54: { t: 'keep', pct: 0.5 },
   55: { t: 'safe', causes: ['slam'] }, // 8-E5: independent 64-pair confirmation
-  56: { t: 'sp', n: 1 }, // 측정으로 n 4 → 2, n 2 → 1
+  56: { t: 'sp', n: 1 },
   57: { t: 'safe', causes: ['mine'] },
   58: { t: 'flip', n: 3 },
   59: { t: 'keep', pct: 0.7 },
