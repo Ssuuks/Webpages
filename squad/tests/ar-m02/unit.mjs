@@ -1,0 +1,178 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { upgCost } from '../../assets/store.js';
+import { createRoster, validateRoster, reduceRoster, prepareSummon, rosterFacts, summonTarget, summonOdds,
+  pityLimit, packLeft, growthQuery, growthLimit, supportSlotCount, upgradePrice } from '../../assets/domain/roster.js';
+import { projectLoadout, ammoSlotDecision, previewAmmoSwap } from '../../assets/domain/loadout.js';
+import { rosterDefinitions } from '../../assets/catalog/roster-data.js';
+import { catalog,catalogWith,facts,late,wallet,port } from './fixtures.mjs';
+
+const coin='currency:coins', parts='currency:parts', pick='currency:pick-signal';
+const fox='mate:fox', m='mate:mungchi', b='mate:bori';
+const mk=(type,id,extra={})=>({type,id,...extra});
+const doIt=(s,f,c,w=wallet())=>reduceRoster(catalog,s,f,c,port(w));
+const owned=(f=late)=>doIt(createRoster(),f,{type:'join-progress'}).roster;
+const value=(w,id)=>w.balances[id];
+const must=(r)=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
+
+test('C01 schemas cover legacy definitions; source mutation cannot leak; progression joins in source order exactly once',()=>{
+  assert.equal(catalog.list('mate').length,9);
+  assert.equal(catalog.list('roster-combo').length,12);
+  const defs=rosterDefinitions(),d=defs.find(x=>x.id===m);d.data.stats[0].atOne=999;
+  assert.equal(catalog.require('mate',m).data.stats[0].atOne,1.2);
+  assert.equal(rosterDefinitions().find(x=>x.id===m).data.stats[0].atOne,1.2);
+  const a=must(doIt(createRoster(),facts({maxLevel:4,stars:30}),{type:'join-progress',autoLead:true}));
+  assert.deepEqual(a.outcome,[m,fox,'mate:nabi']);
+  assert.equal(a.roster.deck.lead,m);
+  assert.deepEqual(must(doIt(a.roster,facts({maxLevel:4,stars:30}),{type:'join-progress'})).outcome,[]);
+  assert.deepEqual(rosterFacts(catalog,a.roster)[m],{owned:true,level:1,star:1,resonance:0});
+  assert.equal(rosterFacts(catalog,a.roster)[b].owned,false);
+});
+test('base upgrades, hero costs and caps; Wallet rejection cannot give a candidate',()=>{
+  const s=owned(), w=wallet({[coin]:189}), before=structuredClone(s);
+  const first=must(doIt(s,late,mk('raise-upgrade','fire'),w));
+  assert.equal(value(first.wallet,coin),149);
+  assert.equal(first.roster.upgrades.fire,1);
+  assert.deepEqual(doIt(first.roster,late,mk('raise-lead',m),first.wallet),{ok:false,code:'INSUFFICIENT'});
+  assert.deepEqual(s,before);assert.equal(value(w,coin),189);
+  assert.equal(growthLimit(catalog,late,'lead'),7);
+  assert.equal(growthLimit(catalog,{...late,perfectCycle:true},'upgrade'),25);
+  assert.equal(growthLimit(catalog,{...late,endedCycles:2},'upgrade'),30);
+  assert.equal(doIt(s,late,mk('raise-final','fire'),w).code,'LOCKED');
+  const maxed=structuredClone(s);maxed.upgrades.fire=30;
+  const p=must(doIt(maxed,{...late,endedCycles:2},mk('raise-final','fire'),wallet({[coin]:5000})));
+  assert.equal(p.roster.finals.fire,1);assert.equal(value(p.wallet,coin),0);
+});
+test('five-star boundary opens resonance, exact signal costs stay in Wallet',()=>{
+  let s=owned(), w=wallet({'currency:signal:mungchi':56});
+  const costs=[];
+  for(let i=0;i<5;i++){
+    const p=must(doIt(s,late,mk('raise-star',m),w));
+    costs.push(p.outcome.price);s=p.roster;w=p.wallet;
+  }
+  assert.deepEqual(costs,[5,9,13,17,10]);
+  assert.deepEqual(s.members[m],{level:1,star:5,resonance:1});
+  assert.equal(value(w,'currency:signal:mungchi'),2);
+  assert.equal(growthQuery(catalog,s,late,m).advancement.price,12);
+});
+test('summon buckets, batch truncation, radio threshold, no reroll on failed-commit replay',()=>{
+  const defs=['mungchi','fox','bori','penguin','nabi','cat','sprite','newt','puppy'].map(k=>'mate:'+k);
+  defs.forEach((x,i)=>{assert.equal(summonTarget(catalog,i/9),x);assert.equal(summonOdds(catalog)[x],1/9);});
+  const s=structuredClone(owned());s.call.pity=8;
+  const f={...late,radioDecor:2},w=wallet({[parts]:25});
+  assert.equal(pityLimit(catalog,f),9);
+  const p=prepareSummon(catalog,port(w),{cmdId:'call-1',count:10,seed:42});
+  assert.equal(p.draws.length,2);
+  const a=must(doIt(s,f,p,w)), retry=must(doIt(s,f,JSON.parse(JSON.stringify(p)),w));
+  assert.deepEqual(retry,a);
+  assert.equal(s.call.pity,8);assert.equal(value(w,parts),25);
+  assert.equal(a.outcome.n,2);assert.equal(a.outcome.pick,5);
+  assert.equal(a.roster.call.pity,1);assert.equal(value(a.wallet,parts),5);
+  assert.equal(doIt(s,f,{...p,draws:[0,0]},w).code,'INVALID_DRAW_TAPE');
+  assert.equal(doIt(s,f,p,wallet({[parts]:10})).code,'STALE_DRAW_PLAN');
+});
+test('pity near boundary without radio, duplicate signals, pick clamp and resolved rewards',()=>{
+  const s=structuredClone(owned());s.call.pity=8;let w=wallet({[parts]:20});
+  let p=prepareSummon(catalog,port(w),{cmdId:'call-a',count:1,seed:7});
+  const a=must(doIt(s,late,p,w));assert.equal(a.roster.call.pity,9);assert.equal(a.outcome.pick,0);
+  p=prepareSummon(catalog,port(a.wallet),{cmdId:'call-b',count:1,seed:7});
+  const z=must(doIt(a.roster,late,p,a.wallet));assert.equal(z.roster.call.pity,0);assert.equal(z.outcome.pick,5);
+  assert.deepEqual(z.outcome.first,[]);
+  assert.equal(value(z.wallet,catalog.require('mate',a.outcome.drawn[0]).data.signal),6);
+  const x=must(doIt(z.roster,late,mk('give-pick',fox,{count:99}),z.wallet));
+  assert.equal(x.outcome.n,5);assert.equal(value(x.wallet,pick),0);
+  const h=must(doIt(createRoster(),late,{type:'grant-resolved',source:'battle-settlement',
+    signals:[{id:m,count:7},{id:m,count:2}],pick:5},wallet()));
+  assert.deepEqual(h.outcome.first,[m]);assert.equal(value(h.wallet,'currency:signal:mungchi'),9);
+  assert.equal(value(h.wallet,pick),5);
+});
+test('pack day limit resets and Wallet overflow rolls back both owner slices',()=>{
+  const s=owned(),w=wallet({[coin]:1800});
+  const a=must(doIt(s,late,{type:'buy-pack'},w));
+  const b=must(doIt(a.roster,late,{type:'buy-pack'},a.wallet));
+  assert.equal(packLeft(catalog,b.roster,late),0);
+  assert.equal(doIt(b.roster,late,{type:'buy-pack'},b.wallet).code,'DAILY_LIMIT');
+  const c=must(doIt(b.roster,{...late,day:1},{type:'buy-pack'},b.wallet));
+  assert.equal(c.roster.call.packCount,1);assert.equal(value(c.wallet,parts),30);
+  const full=wallet({[coin]:600,[parts]:Number.MAX_SAFE_INTEGER});
+  assert.deepEqual(doIt(s,late,{type:'buy-pack'},full),{ok:false,code:'OVERFLOW'});
+  assert.equal(value(full,coin),600);
+});
+test('deck ownership, dispatch, capacity, removal, switching leader, free unlock and purchase',()=>{
+  let s=owned();s=must(doIt(s,late,mk('set-lead',m))).roster;
+  assert.equal(doIt(s,late,mk('toggle-support',m)).code,'ALREADY_LEADING');
+  assert.equal(doIt(s,{...late,away:[fox]},mk('toggle-support',fox)).code,'AWAY');
+  s=must(doIt(s,late,mk('toggle-support',fox))).roster;
+  assert.equal(doIt(s,late,mk('toggle-support',b)).code,'FULL');
+  const f={...late,cycle2MaxLevel:11};
+  assert.equal(supportSlotCount(catalog,s,f),2);
+  const a=must(doIt(s,f,{type:'buy-slot'},wallet({[coin]:8000})));
+  assert.equal(a.roster.ownedSlots,3);assert.equal(value(a.wallet,coin),0);
+  s=must(doIt(a.roster,f,mk('set-lead',fox))).roster;
+  assert.deepEqual(s.deck.support,[]);
+  assert.equal(doIt(s,f,mk('set-lead','mate:missing')).code,'UNOWNED');
+});
+test('loadout projection with level stats, thresholds, arsenal, and endless-only modifiers',()=>{
+  const s=structuredClone(owned());s.deck={lead:m,support:[fox]};s.members[m]={level:7,star:5,resonance:2};s.members[fox].star=3;
+  s.upgrades.start=2;s.upgrades.fire=5;s.upgrades.coin=1;s.finals.coin=2;
+  const f={...late,stars:0,cycle2MaxLevel:21};
+  assert.equal(projectLoadout(catalog,s,f,{mode:'campaign',level:2}).hero,null);
+  const a=must(doIt(s,f,mk('set-ammo','roster-ammo:shock',{mode:'endless'})));
+  assert.equal(doIt(s,f,mk('set-ammo','roster-ammo:shock',{mode:'campaign'})).code,'LOCKED');
+  const e=projectLoadout(catalog,a.roster,f,{mode:'endless'});
+  assert.deepEqual(e.deck,[m,fox]);assert.equal(e.hero.kitId,'lead-kit:mungchi');
+  assert.equal(e.hero.startingCharge,0.5);assert.equal(e.hero.cooldownMultiplier,0.85);
+  assert.equal(e.supports[0].level,6);assert.equal(e.start,16);assert.equal(e.fire,5);
+  assert.equal(e.ammo,'roster-ammo:shock');assert.equal(e.gun,'roster-gun:rifle');
+  assert.deepEqual(e.resonance,{[m]:2});assert.equal(e.coinPct,20);assert.ok(Object.isFrozen(e.hero.stat));
+  const camp=projectLoadout(catalog,a.roster,f,{mode:'campaign',level:3});
+  assert.equal(camp.coinPct,10);assert.equal(camp.final,null);assert.deepEqual(camp.resonance,{});
+});
+test('ammo slots/existing cap and immutable synergy preview; no battle mutation',()=>{
+  const p='roster-ammo:pierce', r='roster-ammo:rapid', q='roster-ammo:shock',effects={[p]:5,[r]:2};
+  assert.equal(ammoSlotDecision(catalog,{effects,advanced:true,segment:6},p).canAdd,false);
+  assert.equal(ammoSlotDecision(catalog,{effects,advanced:true,segment:7},p).canAdd,true);
+  assert.deepEqual(ammoSlotDecision(catalog,{effects,advanced:true,segment:6},q),
+    {slots:2,canAdd:false,canSwap:true,drop:r,baseLevel:0});
+  assert.equal(ammoSlotDecision(catalog,{effects,advanced:false,segment:6},q).canSwap,false);
+  assert.equal(ammoSlotDecision(catalog,{effects,advanced:true,segment:6,pouch:true},q).canAdd,true);
+  const result=previewAmmoSwap(catalog,{effects,advanced:true,lead:m,special:['special:rocket']},r,q);
+  assert.deepEqual(result,{off:['roster-combo:rapidRocket','roster-combo:rapidMungchi'],on:['roster-combo:shockRocket']});
+  assert.deepEqual(effects,{[p]:5,[r]:2});
+});
+test('new Catalog member uses same growth, draw and projection paths; no ID dispatch',()=>{
+  const id='mate:example', balance='currency:signal:example';
+  const original=rosterDefinitions().find(d=>d.id===m);
+  const c=catalogWith([{namespace:'mate',id,source:'test',data:{...original.data,leadKit:'lead-kit:example',signal:balance,order:9}},
+    {namespace:'currency',id:balance,source:'test',data:{walletKind:'currency',initial:0,max:100,unit:'Count'}}]);
+  const w=wallet({},c);
+  const {roster}=must(reduceRoster(c,createRoster(),late,{type:'join-progress'},port(w,c)));
+  assert.equal(summonTarget(c,0.999),id);
+  const p=must(reduceRoster(c,roster,late,mk('set-lead',id),port(w,c)));
+  assert.equal(projectLoadout(c,p.roster,late,{mode:'endless'}).hero.id,id);
+  assert.equal(validateRoster(c,p.roster),true);
+});
+test('A01/P01 fixture commits both candidates or neither; no writes by domain',()=>{
+  let root={roster:owned(),wallet:wallet({[coin]:150}),revision:0};
+  const cmd=mk('raise-lead',m);
+  const payload=must(reduceRoster(catalog,root.roster,late,cmd,port(root.wallet)));
+  const before=structuredClone(root);
+  function commit(expected,p) {
+    if(expected!==root.revision)return false;
+    root={roster:p.roster,wallet:p.wallet,revision:expected+1};return true;
+  }
+  assert.equal(commit(1,payload),false);assert.deepEqual(root,before);
+  assert.equal(commit(0,payload),true);assert.equal(value(root.wallet,coin),0);
+  assert.equal(root.roster.members[m].level,2);assert.equal(commit(0,payload),false);
+});
+test('M02 product modules have no Wallet/Battle/legacy/persistence imports and are registered',()=>{
+  assert.equal(upgCost,upgradePrice,'live store pricing routes through M02');
+  for(const name of ['roster','loadout']) {
+    const s=readFileSync(new URL('../../assets/domain/'+name+'.js',import.meta.url),'utf8');
+    assert.doesNotMatch(s,/from\s+['"][^'"]*(?:wallet|core|\/battle|\/persistence|\.\.\/roster|\.\.\/store|\.\.\/mates)\.js/);
+  }
+  const sw=readFileSync(new URL('../../sw.js',import.meta.url),'utf8');
+  for(const name of ['domain/roster','domain/loadout','catalog/roster-data','catalog/roster-legacy-data'])
+    assert.ok(sw.includes('./assets/'+name+'.js'));
+});

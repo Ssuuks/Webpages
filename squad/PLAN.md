@@ -18,6 +18,7 @@
 | AR-I-C01 | Catalog 공통 등록·조회·스키마·조건·참조 검증 및 대표 데이터 표본 | 엔진 | K01 #282 머지 | 기반 머지 (#284), 요구사항 역추적 P1 조건 비교 타입 보완 PR 검증·머지 대기 | [C01 인수](work/base-remaster/br-c-functional-analysis/AR-C01-HANDOFF.md) · [K01/C01 요구 추적](work/base-remaster/br-c-functional-analysis/AR-FOUNDATION-REQUIREMENTS.md) |
 | AR-I | 모듈별 기능 보존 리팩토링·B01 slot 계약 및 순차 shell 검증 | 엔진/UX | #279 머지, T01 기준선 승인, 사용자 구현 착수 승인 | 보류 | AR 상세 작업 분할 |
 | AR-I-M04 | Wallet 독립 구현·거래/설계도·정산 계약 | 엔진 | K01/C01 | #286 독립 검증 P0/P1 0 / P2 보완, 최신 CI 및 머지 대기 | [M04 인계](work/base-remaster/br-c-functional-analysis/AR-M04-HANDOFF.md) |
+| AR-I-M02 | 동료 합류·성장·호출·편성 및 전투 투입 snapshot | 엔진 | K01/C01, M04 #286 머지 | 구현·동등성 검증, 독립 검토 대기 | [M02 인수](work/base-remaster/br-c-functional-analysis/AR-M02-HANDOFF.md) |
 | AR-EQ | 247 기능 동등성·독립 검증 및 통합 | 테스트/총괄 | AR-I | 보류 | AR 상세 검증 게이트 |
 | ST-03R | 동등성 검증 후 TO-BE 80개 재매핑 및 잉여 기능 활용 검토 | 설계 총괄 | AR-EQ | 보류 | #278 예비 매핑 보존 |
 | ST-04/06 | 잉여/부족 기능·신규 구현/콘텐츠 통합 범위 확정 | 총괄/사용자 | ST-03R | 보류 | 승인/미결 및 작업 분할 |
