@@ -90,3 +90,28 @@ test("U09-grants: invalid references, identity keys and unsafe amounts fail with
   assert.throws(() => applyGrant(full, {kind:"currency", id:"coin", amount:1}, null, source, c));
   assert.deepEqual(g, emptyGameState(23));
 });
+
+test("U09-grants: quantity receipts cannot occupy identity or unknown keys", () => {
+  const c = fixture(), g = deepFreeze(emptyGameState(23));
+  for (const grant of [{kind:"currency", id:"coin", amount:1}, {kind:"item", id:"note", amount:1}]) {
+    for (const key of ["actor:hero", "npc:hero:settled", "unregistered:x", "rule:"]) {
+      assert.throws(() => applyGrant(g, grant, key, source, c), /quantity grant key/);
+    }
+  }
+  const actor = apply(g, {kind:"actor", actorId:"hero"}, "actor:hero", c);
+  const npc = apply(actor.game, {kind:"npc-stage", actorId:"hero", stage:"settled"}, "npc:hero:settled", c);
+  assert.equal(npc.game.npc.hero.stage, "settled");
+  assert.ok(npc.game.roster.hero);
+  assert.deepEqual(g, emptyGameState(23));
+});
+
+test("U09-grants: regranting an owned actor without a receipt preserves relationship", () => {
+  const c = fixture(), g = emptyGameState(23);
+  g.roster.hero = {level:2, rank:1, shards:3};
+  g.relationship.hero = {points:12, revealed:1, campIndex:1, plazaDay:null};
+  g.loadout.leader = "hero";
+  const out = apply(g, {kind:"actor", actorId:"hero"}, "actor:hero", c);
+  assert.equal(out.game, g);
+  assert.deepEqual(out.notices, []);
+  assert.deepEqual(out.game.relationship.hero, {points:12, revealed:1, campIndex:1, plazaDay:null});
+});
