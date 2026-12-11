@@ -34,6 +34,8 @@ node squad/work/base-remaster/build-design-input.mjs DIP-04 --source --max-sourc
 
 ## 2.1 기존 코드/데이터·아트 접근 제한
 
+DIP-09 신규 제품 납품 입력: [아트 납품 Manifest 계약](ART-HANDOFF-CONTRACT.md) 및 [스키마 제안](ART-HANDOFF-SCHEMA.json). 기존 제작 manifest는 후보 재고, 실제 delivery는 채택 파일/슬롯·표시 규격이며 compiler가 승인 행만 runtime registry로 생성한다. 아트 총괄 승인 전 HOLD.
+
 기존 안내는 함수 위치/설계 근거를 제공하는 탐색 지도이지 전수 의존 그래프나 런타임 데이터 덤프가 아니다. 필요한 추가 심볼 및 표의 행만 다음 도구로 조회한다. 현행 SSOT는 current checkout, 구 코드/보정표/실측은 legacyPin 고정. 표에서 발견한 수치를 신규 승인으로 승격하지 않는다.
 
 ```sh

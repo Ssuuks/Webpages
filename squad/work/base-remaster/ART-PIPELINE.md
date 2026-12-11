@@ -50,6 +50,8 @@ A1 ID: mungchi(뭉치), fox(모루), bori(보리), penguin(방울), nabi(나비)
 
 ## 5. 납품 및 병렬 작업
 
+신규 제품 개발 공급용 [아트 납품 Manifest 계약](ART-HANDOFF-CONTRACT.md) 및 [스키마 제안](ART-HANDOFF-SCHEMA.json)을 참조한다. 기존 제작 manifest는 유지하고 채택된 파일/논리 슬롯/표시 metadata를 아트 총괄이 인수한다. 최신 BR-C의 슬라이스별 승인 게이트를 따른다. 이 연결은 실제 에셋 채택 또는 구현 승인 아님.
+
 - 한 전담당 독립 브랜치 chat/ux-br-a1-<id> 및 PR([UX] BR-A1 <인물>); A2/A3도 서로 겹치지 않는 경로·브랜치. 최신 main 기준, 미머지 선행 파일이 필요하면 exact ref/의존 PR 명시. 외부 계정 멘션·직접 머지·타 세션 브랜치 강제 변경 금지. 공통 PLAN/기존 flat manifest는 총괄 전용.
 - 원본 PNG/가능한 최대 해상도는 Drive의 BR-A1/<id>/ 등 하위 폴더에 보존; 실제 독립 변환 WebP/PNG는 GitHub 하위 경로에 등록한다. Drive 원본이 존재한다고 GitHub 등록으로 계산하지 않는다. 파일 SHA, 원본→변환 관계, Git blob readback/로컬 일치 검증. 원본 GitHub 미등록은 명시, 원본·후보·검수·제품 적용 분리. Drive 공유 상태 변경 금지.
 - 하위 manifest.json: assetId 고유 namespace(예 br_a1_<id>_<purpose>_vNN), 실제 경로, character/region, purpose, sceneIDs/조건/visibility·spoiler, expression/pose/props/outfit, appearance/source reference 및 exact commit, originalPath/sourceStatus, convertedPath/status, dimensions/hash/blob, reviewStatus, appliedStatus(false/none 기본), reuse/new, 중복 여부, 결손/실패. 미승인 장면은 HOLD. 기존 #177 snake_case 필드는 호환해 읽으며 새 하위 manifest 형식은 일관 유지. 파일 없는 항목을 완료로 계산 금지.

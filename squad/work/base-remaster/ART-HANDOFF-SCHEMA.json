@@ -1,0 +1,869 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BR-C Art Delivery authoring contract (proposal)",
+  "description": "Cross-record validation, source evidence, actual dimensions/sha, coverage and visibility require owner approval and compiler checks. No real selection implied.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "sourceCommit",
+    "demands",
+    "assets",
+    "bindings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceCommit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "demands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/demand"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/binding"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "demand": {
+      "type": "object",
+      "required": [
+        "demandId",
+        "assetKey",
+        "scope",
+        "priority",
+        "required",
+        "kind",
+        "subjectId",
+        "refs",
+        "owner",
+        "status"
+      ],
+      "properties": {
+        "demandId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assetKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "V0",
+            "V1",
+            "V2",
+            "V3"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "portrait",
+            "fullbody",
+            "cutin",
+            "cg",
+            "background",
+            "sprite",
+            "atlas",
+            "icon",
+            "vfx",
+            "ui",
+            "font",
+            "audio"
+          ]
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "HOLD",
+            "REQUESTED",
+            "READY",
+            "OMIT_APPROVED"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "assetId",
+        "category",
+        "owner",
+        "sourceRef",
+        "file",
+        "semantic",
+        "review"
+      ],
+      "properties": {
+        "assetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "portrait",
+            "fullbody",
+            "cutin",
+            "cg",
+            "background",
+            "sprite",
+            "atlas",
+            "icon",
+            "vfx",
+            "ui",
+            "font",
+            "audio"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRef": {
+          "type": "object",
+          "required": [
+            "path",
+            "recordId",
+            "commit"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "recordId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "file": {
+          "type": "object",
+          "required": [
+            "path",
+            "mime",
+            "bytes",
+            "sha256",
+            "gitBlobSha"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mime": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "gitBlobSha": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "dependentRequired": {
+            "width": [
+              "height"
+            ],
+            "height": [
+              "width"
+            ]
+          },
+          "additionalProperties": false
+        },
+        "semantic": {
+          "type": "object",
+          "required": [
+            "subjectId"
+          ],
+          "properties": {
+            "subjectId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "actorId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "regionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sceneId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "variant": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expression": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outfit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pose": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facing": {
+              "type": "string",
+              "minLength": 1
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "tier": {
+              "type": "string",
+              "minLength": 1
+            },
+            "state": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "render": {
+          "type": "object",
+          "properties": {
+            "fit": {
+              "enum": [
+                "contain",
+                "cover",
+                "stretch",
+                "native"
+              ]
+            },
+            "cropRect": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "anchor": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "focalPoint": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "textSafeArea": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "worldSize": {
+              "type": "object",
+              "required": [
+                "width",
+                "height",
+                "unit"
+              ],
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "enum": [
+                    "world-m",
+                    "css-px"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "layer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alpha": {
+              "enum": [
+                "opaque",
+                "transparent"
+              ]
+            },
+            "filter": {
+              "enum": [
+                "nearest",
+                "linear"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "animation": {
+          "type": "object",
+          "required": [
+            "frames",
+            "clips"
+          ],
+          "properties": {
+            "frames": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "rect",
+                  "anchor",
+                  "durationMs"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rect": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  "anchor": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "durationMs": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "clips": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "sequence",
+                  "loop"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sequence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  },
+                  "loop": {
+                    "type": "boolean"
+                  },
+                  "facing": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "pose": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "artReview",
+            "adoption",
+            "evidenceRefs",
+            "reviewedSourceRefs"
+          ],
+          "properties": {
+            "artReview": {
+              "enum": [
+                "PENDING",
+                "PASS",
+                "FAIL",
+                "HOLD"
+              ]
+            },
+            "adoption": {
+              "enum": [
+                "PENDING",
+                "APPROVED",
+                "REJECTED",
+                "HOLD"
+              ]
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "reviewedSourceRefs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "recordId",
+                  "commit"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "recordId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "commit": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{40}$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "approvalRef": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "adoption": {
+                    "const": "APPROVED"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "approvalRef"
+                ],
+                "properties": {
+                  "artReview": {
+                    "const": "PASS"
+                  },
+                  "evidenceRefs": {
+                    "minItems": 1
+                  },
+                  "reviewedSourceRefs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "additionalProperties": false
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "enum": [
+                  "portrait",
+                  "fullbody",
+                  "cutin",
+                  "cg",
+                  "background",
+                  "sprite",
+                  "atlas",
+                  "icon",
+                  "vfx",
+                  "ui"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "render"
+            ],
+            "properties": {
+              "file": {
+                "required": [
+                  "width",
+                  "height"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "portrait"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "semantic": {
+                "required": [
+                  "actorId",
+                  "expression",
+                  "outfit"
+                ]
+              },
+              "render": {
+                "required": [
+                  "fit",
+                  "cropRect",
+                  "anchor"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "enum": [
+                  "sprite",
+                  "atlas"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "render": {
+                "required": [
+                  "anchor",
+                  "worldSize",
+                  "filter"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "enum": [
+                  "cg",
+                  "background"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "render": {
+                "required": [
+                  "fit",
+                  "focalPoint"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "demandId",
+        "assetKey",
+        "status",
+        "visibilityRef"
+      ],
+      "properties": {
+        "demandId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assetKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "HOLD",
+            "APPROVED_ASSET",
+            "APPROVED_FALLBACK",
+            "OMIT_APPROVED"
+          ]
+        },
+        "visibilityRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fallback": {
+          "type": "object",
+          "required": [
+            "kind",
+            "approvalRef"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "asset",
+                "portrait_text",
+                "silhouette",
+                "neutral",
+                "omit"
+              ]
+            },
+            "assetKey": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approvalRef": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "approvalRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "APPROVED_ASSET"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "assetId",
+              "approvalRef"
+            ],
+            "properties": {
+              "visibilityRef": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "not": {
+              "required": [
+                "fallback"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "APPROVED_FALLBACK"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fallback"
+            ],
+            "properties": {
+              "visibilityRef": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "not": {
+              "required": [
+                "assetId"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "OMIT_APPROVED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "approvalRef"
+            ],
+            "properties": {
+              "visibilityRef": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "assetId"
+                  ]
+                },
+                {
+                  "required": [
+                    "fallback"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}
