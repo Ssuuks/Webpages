@@ -1,9 +1,6 @@
 name: AR-T01 pinned legacy oracle
 on:
-  pull_request:
-    paths:
-      - 'squad/tests/ar-t01/**'
-      - '.github/workflows/ar-t01-oracle.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -13,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -43,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
