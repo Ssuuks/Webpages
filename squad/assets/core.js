@@ -1,3 +1,11 @@
+import {ROAD, EDGE, SOLDIER_HP, MAX_N, CONTACT_GRACE, SQUAD_DEPTH, SOLO_HALF, hitHalf, touches, SLAM_EDGE, ACCEL, VMAX, REACT_FAR, WARN_MIN, moveTime, TURN, moveTimeFrom, fairWarn, slamZone, SLAM_STOP, slamDodgeDist, slamFairWarn, R_MAX, radiusWithCap} from './battle/geometry.js';
+export {ROAD, EDGE, SOLDIER_HP, MAX_N, CONTACT_GRACE, SQUAD_DEPTH, SOLO_HALF, hitHalf, touches, SLAM_EDGE, ACCEL, VMAX, REACT_FAR, WARN_MIN, moveTime, TURN, moveTimeFrom, fairWarn, slamZone, SLAM_STOP, slamDodgeDist, slamFairWarn, R_MAX, radiusWithCap};
+import {FORK_FROM,TERRAIN,hideDistOf,LANE_X,laneC,LANES,RUSH,PAD,laneCell,laneAt,laneBounds,FORK_TAPER,FORK,FORK_WALL,FORK_HORDE_FROM,FORK_HORDE_P,FORK_HORDE,divAt,divPad,runV,MARK_AHEAD,padsUpdate,applyWinds} from './battle/terrain.js';
+export {FORK_FROM,TERRAIN,hideDistOf,LANE_X,laneC,LANES,RUSH,PAD,laneCell,laneAt,laneBounds,FORK_TAPER,FORK,FORK_WALL,FORK_HORDE_FROM,FORK_HORDE_P,FORK_HORDE,divAt,divPad,runV,MARK_AHEAD,padsUpdate,applyWinds};
+import {createBattleState,snapshot,addMen,removeMen,markWiped} from './battle/state.js';
+export {snapshot};
+import {createModifierSlots,resolveContact} from './battle/slots.js';
+import {createBattleStep} from './battle/step.js';
 import { hash } from './kernel/hash.js';
 import { rand, randomBetween as U, chance } from './kernel/rng.js';
 import { clamp, overlap } from './kernel/math.js';
@@ -66,10 +74,7 @@ const knS = (s, id) => !(s && s.learn) || s.learn.includes(id);
 /* 72절: 개편 판의 세계 규칙(물리 규칙 1~4 · 반대 규칙 A · B · 길의 것의 동작 · 좁은 몸 · 톱날의 한 입)을 켜는 판 — 무한모드 개편 판과 캠페인 2회차부터(s.cyc).
    빌드의 것(카드 · 탄 효과 · 유물 · 상자 · 영웅 · 보스 체력 · 빠르기 곡선)은 그대로 bldOf가 맡는다. 1회차는 예전 규칙 그대로(지문) */
 export const physOf = (s) => !!(s && ((s.endless && s.endless.bld) || s.cyc >= 2));
-export const ROAD = 5;            // 도로 반폭
-export const EDGE = 4.4;          // 분대 중심이 갈 수 있는 끝
-export const SOLDIER_HP = 10;     // 부딪히면 남은 체력 10마다 병사 1명을 잃는다
-export const MAX_N = 9999;
+
 /* 병력 상한: 캠페인은 MAX_N, 무한모드는 ENDLESS.maxN(사실상 없음 — 9999에서 멈추면 게이트·증원 카드가 헛돌아 위협만 커진다).
    NCAP: 레벨·구간을 만드는 동안의 상한(applyOp의 기본값 — buildSegment가 잠깐 올린다). 판 안에서는 nMax(s)를 넘긴다 */
 let NCAP = MAX_N;
@@ -103,85 +108,13 @@ export const SIM = 11;               // 규칙이 바뀌면 올린다(이어하�
 /* 보스: 피하기에 대가가 있게 — 좌우로 천천히 따라오고(초당 m), 총알은 가운데 ±BOSS_HIT m 안만 맞고, 첫 내려찍기는 빨리 온다 */
 export const BOSS_TRACK = 0.6;
 export const BOSS_HIT = 1.8;      // 몸통(팔 안쪽 — 보라 옷·허리띠·다리 폭). 그 밖의 총알은 보스 옆(팔 아래)으로 지나간다 — 화면은 보스 뒤로 그린다
-/* 충돌 크기(SIM 8): 분대가 실제로 맞는 몸은 그린 무리(가장자리 병사 그림 끝 = 반지름 R, 앞뒤 ±SQUAD_DEPTH·R)보다
-   옆으로 CONTACT_GRACE m 안쪽(hitHalf) — 화면에서 스치기만 한 것(2px 안팎)은 안 맞는다. 적·톱날·독침·벽·상자·철창이 모두 이 몸으로 잰다.
-   봇·레벨 생성·독침 공정성(spitEscape)은 그린 크기(R)로 판단한다(사람이 보고 피하는 크기 — 은혜는 덤) */
-export const CONTACT_GRACE = 0.12;
-export const SQUAD_DEPTH = 0.55;
-/* 병사 한 명(R = radius(1) = 0.53)은 그림 한 장이 전부라 그 그림의 반폭(가장 작게 그리는 화면에서 0.35m)까지만 — 셋 이하일 때만 걸린다 */
-export const SOLO_HALF = 0.34;
-export const hitHalf = (R) => Math.min(R - CONTACT_GRACE, SOLO_HALF + 1.5 * (R - 0.53));
-/* 분대 몸(옆 ±hx, 앞뒤 ±hz 네모)과 땅 위 타원(가운데에서 dx·dz 떨어진, 반지름 a·b — 좀비·톱날의 발밑, 그림자 크기)이 겹치나.
-   네모와 타원이 겹치는 것과 똑같다(모서리는 둥글다 — 좀비가 분대 모서리를 비스듬히 지나갈 때 그림이 닿아야 문다) */
-export function touches(dx, dz, hx, hz, a, b) {
-  const ex = Math.max(0, Math.abs(dx) - hx) / a;
-  const ez = Math.max(0, Math.abs(dz) - hz) / b;
-  return ex * ex + ez * ez < 1;
-}
+
 export const BOSS_FIRST_SLAM = 1.2;
 export const SLAM_HIT = 0.25;   // 내려찍기에 맞으면 병력의 이만큼(예고를 보고 피하면 0)
 export const SLAM_OTHER = 0.1;  // 내려찍기가 분대가 없는 칸을 노리는 확률(나머지는 분대가 선 칸 — 가만히 서 있으면 맞는다)
-/* 내려찍기는 분대의 몸(반지름 R) 기준: 중심이 빨간 구역에서 SLAM_EDGE·R 안쪽이면 맞는다(큰 분대는 더 멀리 비켜야 한다) */
-export const SLAM_EDGE = 0.4;
+
 export const BOSS_WALK_DIST = BOSS_GAP - 2.5;   // 나타나는 거리 − 닿는 거리(대략). 걷는 속도 = 이 거리 / (c × bossKill)
-/* 한 손 조작(좌우 누르기)으로 x를 d m 옮기는 데 걸리는 초 — 서 있다가 가속 80m/s², 최고 11m/s(step의 이동 상수와 같다).
-   공정성 규칙(P14): 한 칸 넘게 움직여야 피하는 예고는 moveTime + REACT_FAR 이상, 옆 칸 회피 예고도 WARN_MIN 이상 */
-export const ACCEL = 80;
-export const VMAX = 11;
-export const REACT_FAR = 0.45;
-export const WARN_MIN = 0.7;
-export function moveTime(d) {
-  const a = Math.abs(d);
-  const d1 = (VMAX * VMAX) / (2 * ACCEL);
-  return a <= d1 ? Math.sqrt((2 * a) / ACCEL) : VMAX / ACCEL + (a - d1) / VMAX;
-}
-/* 지금 vx m/s로 움직이는 분대가 x를 d m(부호 있음) 옮기는 데 걸리는 초 — 반대로 가고 있으면 먼저 멈춘다(방향 전환 가속 ACCEL+60) */
-export const TURN = ACCEL + 60;
-export function moveTimeFrom(d, vx = 0) {
-  if (!vx || Math.sign(vx) === Math.sign(d) || d === 0) {
-    // 같은 쪽으로 이미 움직이는 중: 서 있을 때보다 빠르거나 같다(보수적으로 서 있을 때 값)
-    return moveTime(d);
-  }
-  const v = Math.abs(vx);
-  return v / TURN + moveTime(Math.abs(d) + (v * v) / (2 * TURN));
-}
-/* 공정한 예고 시간: 안전한 곳까지 d m를 움직여야 하고 칸 너비가 laneW m일 때 — 옆 칸이면 WARN_MIN, 한 칸 넘게면 moveTime(d) + REACT_FAR.
-   turn = 반대쪽으로 움직이던 분대가 멈추고 돌아서는 데 더 드는 초(fairWarnFrom이 더한다) */
-export function fairWarn(d, laneW) {
-  if (d <= 0) return 0;
-  return d > laneW ? Math.max(WARN_MIN, moveTime(d) + REACT_FAR) : WARN_MIN;
-}
-/* 내려찍기 구역이 맞히는 범위: 분대 중심이 [x0 − SLAM_EDGE·R, x1 + SLAM_EDGE·R] 안이면 맞는다. 화면도 이 범위를 빨갛게 그린다(길 밖은 자른다) */
-export function slamZone(slam, R) {
-  return { x0: Math.max(-ROAD, slam.x0 - SLAM_EDGE * R), x1: Math.min(ROAD, slam.x1 + SLAM_EDGE * R) };
-}
-/* 예고 중인 내려찍기의 맞는 범위 밖에 있던 분대가 멈추는 자리(가장자리에서 이만큼 밖) */
-export const SLAM_STOP = 0.02;
-/* 내려찍기 구역 [x0, x1]을 피하려면 분대 중심이 움직여야 하는 거리(맞는 자리가 아니면 0). 길 끝을 넘는 쪽으로는 못 간다 */
-export function slamDodgeDist(x, R, x0, x1) {
-  const a = x0 - SLAM_EDGE * R;
-  const b = x1 + SLAM_EDGE * R;
-  if (x < a || x > b) return 0;
-  const left = a - 0.01 >= -EDGE ? x - (a - 0.01) : Infinity;
-  const right = b + 0.01 <= EDGE ? b + 0.01 - x : Infinity;
-  return Math.min(left, right);
-}
-/* 움직이는 분대의 공정한 내려찍기 예고(P14, 3단계): 양쪽 출구마다 '반대로 가던 속도를 멈추는 시간 + 그 사이 밀린 거리'를 더해 가장 짧은 쪽 */
-export function slamFairWarn(x, vx, R, x0, x1, laneW) {
-  const a = x0 - SLAM_EDGE * R;
-  const b = x1 + SLAM_EDGE * R;
-  if (x < a || x > b) return 0;
-  let best = Infinity;
-  for (const [ok, d] of [[a - 0.01 >= -EDGE, -(x - (a - 0.01))], [b + 0.01 <= EDGE, b + 0.01 - x]]) {
-    if (!ok) continue;
-    const away = vx && Math.sign(vx) !== Math.sign(d);
-    const v = Math.abs(vx);
-    const turn = away ? v / TURN : 0;
-    const extra = away ? (v * v) / (2 * TURN) : 0;
-    best = Math.min(best, fairWarn(Math.abs(d) + extra, laneW) + turn);
-  }
-  return best === Infinity ? WARN_MIN : best;
-}
+
 
 /* 메커닉이 처음 나오는 레벨 */
 export const UNLOCK = {
@@ -255,11 +188,12 @@ export function dps(n, tier = 0, fireLv = 0) {
 }
 /* 몸 반지름 상한: 보통 2.4m, 개편 판은 BUILD.narrow(세 칸 길 — 갈림 벽·세 칸 게이트·세 칸 내려찍기 — 한 칸(3.3m)에 몸이 들어가게, ENDGAME.md 20.2).
    step·buildSegment·botTarget이 그 판에 맞춰 정한다(화면은 마지막 step의 값을 쓴다) */
-const R_MAX = 2.4;
+
 let RCAP = R_MAX;
 export const radiusCap = () => RCAP;
 const capFor = (s) => (physOf(s) ? BUILD.narrow : R_MAX);   // 72절: 2회차부터도(칸막이 · 세 칸 길)
-export function radius(n) { return Math.min(RCAP, 0.35 + 0.18 * Math.sqrt(Math.max(1, n))); }
+export function radius(n) { return radiusWithCap(n, RCAP); }
+export const radiusFor = s => radiusWithCap(s.squad.n, capFor(s));
 export function volleySize(n) { return Math.min(12, 2 + Math.floor(Math.sqrt(Math.max(1, n)))); }
 
 /* 보기 좋은 숫자로 반올림 */
@@ -1008,37 +942,7 @@ export const KEY_WIN = [0.45, 0.6];   // 3단계: 0.72~0.85 → 0.45~0.6(산만�
 export const GUARD_PUMP = [0.8, 1.0];
 export const RIVAL_WIN = [0.6, 0.75];
 
-/* 갈림길(분리대) 상수. nose: 청크 시작부터 코까지, FORK_TAPER: 코에서 완전히 갈릴 때까지(이 사이에 분대 몸이 가운데에서 밀려난다),
-   wall: 완전히 갈린 뒤 벽까지, after: 벽 뒤 분리대 끝까지(보상 상자는 벽 7m 뒤), men: 지원병 상자 크기(병력 몫) */
-export const FORK_FROM = 2;
-/* 지형(ENDGAME.md 18.7 — 빌드 개편 판만, 바퀴 3·4·5부터): 늦게 보이는 길(갈림길 위험한 쪽의 벽·문 숫자가 HIDE_DIST m 안에서야 보인다, 대신 병사 보상 ×HIDE_BONUS),
-   촘촘한 함정(쉼 줄이 30 → TIGHT_REST m, 톱날 하나 더), 연속 갈림길(갈림길 바로 뒤에 또 하나). 세 갈래는 분대 몸(반지름 2.4m)이 칸(3.3m)에 안 들어가 넣지 않는다 [수치는 초안] */
-export const TERRAIN = { hideFrom: 13, hideP: 0.25, hideDist: 16, hideRef: 14, hideBonus: 1.3, tightFrom: 19, tightRest: 16, chainFrom: 25 };   // 74절: 늦게 보이는 갈림길 hideP 0.5 → 0.25('?'가 너무 잦다)
-/* 늦게 보이는 길의 숫자가 보이는 거리(64절): hideDist m는 hideRef m/s에서의 거리 — 더 빠르면 그만큼 멀리(보이는 시간 1.14초 그대로) */
-export const hideDistOf = (v) => TERRAIN.hideDist * Math.max(1, (v || 0) / TERRAIN.hideRef);
-/* 칸막이 구간(ENDGAME.md 22절 — 개편 판만, 몸이 좁아(BUILD.narrow) 세 칸에 들어간다): 길을 칸막이 둘(LANE_X)로 세 칸으로 나눈다.
-   s.lanes = [{ id, k: 'luck'|'maze', z0, z1, open: [[칸막이 번호, za, zb], …] }] — 열린 곳(open)에서만 옆 칸으로 한 칸씩 건넌다. 분대·좀비 모두 칸을 못 넘는다.
-   - luck 행운 길(luckFrom구간부터 luckP): 세 칸 모두 가려진 상자(소·중·대가 무작위) — 손해는 없고 무엇이 나올지가 운(18.8)
-   - maze 칸막이 미로(mazeFrom구간부터 mazeP): stretch토막, 토막이 바뀌는 곳마다 칸막이 하나에 열린 곳(앞 pre m + open m) — 막힌 칸(벽)·좀비 칸, 늘 이어지는 빈 칸이 있다 */
-export const LANE_X = [-ROAD / 3, ROAD / 3];
-export const laneC = (i) => ((i | 0) - 1) * (2 * ROAD) / 3;   // 84절: 칸 i(0 · 1 · 2)의 가운데(LANE_X는 칸 경계)
-export const LANES = { vRef: 14, luckFrom: 13, luckP: 0.2, mazeFrom: 9, mazeP: 0.4, luckLen: 48, mazeLen: 84, stretch: 4, pre: 1, open: 3, both: false, wallP: 0.75, trap: 0.3, big: 0.6, foeN: [4, 7] };   // 59절: 열린 곳(초록)을 거의 없게 — 토막이 바뀌는 곳마다 빈 칸 쪽 칸막이 하나만(both false), 앞 1m + 3m = 4m(칸막이 길이의 43 → 7%, 초당 14m로 0.29초 — 미리 칸막이에 붙어 있어야 건넌다) · 51절: 토막이 바뀌는 곳마다 칸막이 둘 다(both) 열리고 열린 곳이 7 → 10m(앞 2m부터 12m) — 좌우로 막힌 칸막이를 줄였다(열린 몫 16 → 43%)   // 39.4: 행운 길 34 → 48m(들어가며 고르고 오래 간다) · 39.6: 꽝(trap — 병력 −15%) · 대는 병력 +60% · 49절: 꽝 −15 → −30%, 미로 좀비 칸 foeN마리(3~5 → 4~6)
-/* 게이트 몰이(39.5 — 개편 판만): rushFrom구간부터 rushP로 보스 앞 몰이 전에 한 번. 게이트 n줄이 gap m 간격으로(45절: 11 → 7 → 3.5m, 줄은 모두 세 칸 — 끝 칸에서 반대쪽 끝 칸까지(5m)는 손가락 끌기(초당 16m)로도 0.31초라 달리는 동안(6구간 초당 12m) 3.75m — 한 줄 사이에 끝에서 끝으로는 못 간다, 옆 칸까지만) — 쏴서 올리는 덧셈 칸이 많고, 큰 + 줄 하나(51절 전 ×2)·÷2 줄 하나.
-   숫자는 그 구간 기준 병력(bkScale)으로, 굴림은 따로(hash — 다른 청크의 배치가 밀리지 않게). 골든 값은 늘리지 않는다(잘 고르면 앞서 나가고, 못 고르면 뒤처진다)
-   51절: 몰이의 ×2 줄은 큰 + 줄(jack — 기준 병력의 몫)로 — ×는 앞선 병력일수록 크게 불어나(덧셈 칸은 기준 병력이라 그대로) 한 번만 지나도 판이 뻥튀기됐다
-   미로 게이트(39.5): 미로 토막 끝마다 칸마다 게이트 — 빈 칸 = 작은 +, 좀비 칸 뒤·벽 뒤 = 큰 +(마지막 토막은 더 큰 + — 51절 전 ×2), 벽 칸 몇은 벽 대신 ÷2 */
-export const RUSH = { from: 6, p: 0.3, n: [10, 14], gap: 7, boost: 2.5, blue3: 0.2, red3: 0.2, add: [0.2, 0.45], sub: [0.2, 0.4], jack: [0.8, 1.1], mazeAdd: 0.15, mazeBig: 0.4, mazeEnd: 0.8, mazeDiv: 0.6 };   // 49절: 미로 벽 자리의 ÷2 몫 0.4 → 0.6(빌드와 상관없는 페널티 — 벽·좀비 체력을 올리면 총을 덜 키운 빌드만 크게 졌다) · 46.2: 간격 3.5 → 7m + 들머리 길 전체 가속 발판 ×boost — 줄 사이 시간(0.29초)은 같고, 앞 줄 판이 뒷줄 숫자를 안 가린다
-/* 가속 발판(46.1 — 개편 판만): 분대 몸 가운데가 판의 x 범위 안에서 판 줄을 지나면 앞으로 달리는 속도 ×mul, len m 동안. 옆 빠르기는 그대로.
-   gaunt·fork·spit·wave: 함정 길(가속 톱날)·갈림길 위험한 쪽·독침 앞·무리 앞에 놓는 판의 배수 · 열리는 구간 · 몫 · 길이 */
-export const PAD = {
-  gaunt: 1.7, gauntLen: 32,
-  fork: { mul: 1.6, from: 4, p: 0.35, len: 16 },   // 64절: 갈림길 10 → 4 · 독침 8 → 3 · 무리 12 → 5구간(2·3구간에도 피할 것)
-  spit: { mul: 1.5, from: 3, p: 0.4, len: 30 },
-  wave: { mul: 1.5, from: 5, p: 0.25, len: 22 },
-  gate: { mul: 1.4, from: 3, p: 0.3, before: 20, len: 22 },   // 64절 게이트 앞 가속: 구간마다 p로 세 칸 게이트 줄 하나 — before m 앞부터 길 전체 발판(len m — 줄을 지나도록). 숫자는 발판 전에 보이니 미리 자리를 잡는다
-  vMax: 35,   // 64절: 발판 위 달리는 속도의 끝(m/s — 뒤 구간 속도가 1.4배를 넘어도 몰이 줄 사이 0.2초)
-  early: { to: 6, mul: 1.3 },   // 64절: to구간까지는 독침 · 갈림길 · 무리 · 게이트 앞 발판의 배수를 mul까지(손이 익기 전)
-};
+
 const padMul = (k, m) => (k <= PAD.early.to ? Math.min(PAD.early.mul, m) : m);
 /* 함정 길(46.4 — 개편 판만): from구간부터 구간마다 하나(two구간부터 둘). pats = [패턴, 열리는 구간] — 열린 것 중 무작위.
    pair 쌍 톱날(반쪽 둘이 거울처럼) · zig 엇갈린 톱날(반쪽 셋 지그재그) · boost 가속 톱날 · guard 톱날 문지기(좋은 칸 앞 톱날 + 반쪽 가속) · double 겹 쌍 톱날.
@@ -1060,24 +964,7 @@ export function segMood(seed, k) {
   const r = rand({ rs: hash(VERSION, 'mood', seed >>> 0, k) });
   return r < MOOD.rich.p ? 'rich' : r < MOOD.rich.p + MOOD.lean.p ? 'lean' : '';
 }
-export const laneCell = (x) => (x < LANE_X[0] ? 0 : x < LANE_X[1] ? 1 : 2);
-const laneOpen = (l, di, z) => l.open.some((o) => o[0] === di && z >= o[1] && z <= o[2]);
-export function laneAt(s, z) { if (!s.lanes) return null; for (const l of s.lanes) if (z >= l.z0 && z <= l.z1) return l; return null; }
-/* 칸 c에서 몸(반폭 pad)이 갈 수 있는 x 범위: 닫힌 칸막이 쪽은 칸막이 − pad(입구·열린 곳이 끝난 뒤 FORK_TAPER m에 걸쳐 0 → pad), 열린 쪽은 길 끝까지 */
-export function laneBounds(l, c, z, pad) {
-  const tp = (di) => { let from = l.z0; for (const o of l.open) if (o[0] === di && o[2] <= z && o[2] > from) from = o[2]; return pad * clamp((z - from) / FORK_TAPER, 0, 1); };
-  const lo = c === 0 || laneOpen(l, c - 1, z) ? -EDGE : LANE_X[c - 1] + tp(c - 1);
-  const hi = c === 2 || laneOpen(l, c, z) ? EDGE : LANE_X[c] - tp(c);
-  return [lo, Math.max(lo, hi)];
-}
-export const FORK_TAPER = 8;
-export const FORK = { nose: 22, wall: 26, after: 14, men: 0.15, safe: 0.3, tail: 16 };
-export const FORK_WALL = [0.85, 1.0];
-/* 갈림길의 위험한 쪽 패턴: 'wall'(벽) · 'horde'(차선을 메운 좀비 떼 — 거구 하나 + 분열 좀비 + 졸개). FORK_HORDE_P: 떼가 나올 몫(3구간부터 — 첫 갈림길은 벽),
-   FORK_HORDE: 떼의 체력 합 = 벽 체력 식 × 이 범위(다가오는 적은 벽보다 쏠 시간이 짧다) */
-export const FORK_HORDE_FROM = 3;
-export const FORK_HORDE_P = 0.5;
-export const FORK_HORDE = [0.6, 0.75];
+
 
 /* 정예 좀비(무한모드 — 캠페인 레벨에는 없다: 배치·난수·해시 그대로). 졸개 몸에 f.elite가 붙는다. 총·저격·로켓·스킬로 '잡았을 때'만 일이 난다(물려서 사라지면 아무 일 없다)
    - toxic(오염 좀비): 잡힌 자리에 오염 웅덩이. POOL_T초 동안은 예고(해 없음 — 바로 앞에서 잡았으면 그대로 지나간다), 그 뒤 POOL_LIFE초 동안 밟으면 한 번
@@ -1096,15 +983,7 @@ export const POOL_T = 1.0;
 export const POOL_R = 1.2;
 export const POOL_LIFE = 4;
 export const POOL_HIT = 0.2;
-/* 분대가 지금 갇힌(또는 lead m 안에 들어설) 분리대 */
-export function divAt(s, lead = 0) {
-  if (!s.divs) return null;
-  const z = s.squad.z;
-  for (const d of s.divs) if (z + lead >= d.z0 && z <= d.z1) return d;
-  return null;
-}
-/* 분리대 안에서 분대 중심이 가운데에서 떨어져 있어야 하는 거리: 코에서 0, FORK_TAPER m 뒤부터 분대 반지름 R(몸이 통째로 제 쪽에) */
-export const divPad = (d, z, R) => R * clamp((z - d.z0) / FORK_TAPER, 0, 1);
+
 
 const CHUNK = {
   rest(lv, g, p, z, ng) {
@@ -3145,33 +3024,7 @@ export const heroStar = (h) => { const n = h ? Math.floor(Number(h.star) || 0) :
 /* ---------- 게임 상태 ---------- */
 export function newGame(lv, opt = {}) {
   const start = opt.start ?? START_N;
-  const s = {
-    L: lv.L, rs: lv.seed >>> 0, tick: 0, t: 0,
-    phase: 'run', endT: 0, cause: '',
-    speed: lv.speed, arenaZ: lv.arenaZ, stopZ: lv.arenaZ + 6,
-    fireLv: opt.fire ?? 0,
-    params: lv.params,
-    squad: {
-      x: 0, vx: 0, z: 0, vz: lv.speed, n: start, peak: start, tier: 0, fireAcc: 0, volley: 0, lossAcc: 0, hurtT: -9, lastGain: 0,
-      sp: [], pool: 0, healAcc: 0, recent: 0, lossFrac: 0,
-    },
-    rockets: [],
-    hero: opt.hero && HEROES[opt.hero.id] ? { id: opt.hero.id, lv: Math.max(1, Math.min(HERO_LV_HARD, opt.hero.lv | 0 || 1)), charge: 0.35, act: 0, T: 0, cd: 0, shot: 0 } : null,
-    rows: structuredClone(lv.rows),
-    foes: structuredClone(lv.foes),
-    props: structuredClone(lv.props),
-    saws: structuredClone(lv.saws),
-    marks: structuredClone(lv.marks || []),
-    spits: [],
-    bullets: [],
-    boss: null,
-    bossHp: lv.bossHp,
-    bossRef: lv.arrive || lv.params.P,
-    refFire: lv.fireE || 0,
-    nextId: lv.nextId + 1,
-    ev: [],
-    stats: { kills: 0, killHp: 0, lost: 0, gained: 0, coins: 0, crates: 0, gates: 0, bossT: 0, spawned: start, healed: 0, spGot: 0, spLost: 0, heroUses: 0, healedAtArena: 0, spUp: 0, flips: 0, dmg: {}, kb: {}, lostBy: {}, death: null, spPk: {}, segs: [], cur: null, mutAt: [], luck: [0, 0, 0, 0], treasure: 0 },   // spPk·segs·cur·mutAt·luck·treasure: 플레이 기록 v2(39.10)   // dmg·kb·lostBy·death: 플레이 기록(32절 — 출처별 피해·처치, 무엇에 잃었나, 전멸한 곳). 해시에 안 든다
-  };
+  const s = createBattleState(lv, opt, start, () => opt.hero && HEROES[opt.hero.id] ? { id: opt.hero.id, lv: Math.max(1, Math.min(HERO_LV_HARD, opt.hero.lv | 0 || 1)), charge: 0.35, act: 0, T: 0, cd: 0, shot: 0 } : null);
   // 펫(ENDGAME.md 6절): 데려간 판에만 s.pet이 있다 — 펫 전용 난수 흐름(rs)을 따로 써서 판의 난수(s.rs)를 건드리지 않는다.
   // avg(별 기준을 재는 기준 봇용): 확률 대신 기대값으로 고르게 — par가 한 판의 운에 흔들리지 않게
   if (lv.divs && lv.divs.length) s.divs = structuredClone(lv.divs);   // 분리대(무한모드 갈림길 — 없는 판에는 필드도 없다)
@@ -3610,11 +3463,7 @@ function advanceRaidFront(s) {
 }
 
 /* 판 중간 저장: 상태는 평범한 JSON이라 그대로 복제한다(이번 틱 이벤트만 비운다) */
-export function snapshot(s) {
-  const o = JSON.parse(JSON.stringify(s));
-  o.ev = [];
-  return o;
-}
+
 export function restore(o) {
   const ok = o && typeof o === 'object' && o.squad && Array.isArray(o.rows) && Array.isArray(o.foes) && Array.isArray(o.props)
     && Array.isArray(o.saws) && Array.isArray(o.bullets) && Array.isArray(o.spits) && typeof o.squad.n === 'number' && o.params;
@@ -3854,8 +3703,7 @@ function lose(s, k, cause, x, z, sub) {
   }
   const poolBefore=q.pool;
   const before = q.n;
-  const real = Math.min(q.n, k);
-  q.n -= real;
+  const real = removeMen(q, k);
   q.hurtT = s.t;
   s.stats.lost += real;
   if (s.stats.lostBy) { const lk = sub ? cause + ':' + sub : cause; s.stats.lostBy[lk] = (s.stats.lostBy[lk] || 0) + real; lxAdd(lxAt(s).lost, lk, real); }   // 플레이 기록(32절) · v3 자리별
@@ -4019,7 +3867,7 @@ function gain(s, k, x, z, why) {
   if (why === 'crate' && s.hero && s.hero.id === 'puppy') k = Math.round(k * (1 + heroV(s, 'puppy', 'deal', s.hero.lv)));   // 단계 4 짤랑 '흥정'
   if (why === 'crate' && labOn(s, 'crate')) k = Math.round(k * LAB.crate);   // 8-E3 연구소 '튼튼한 상자'
   const before = q.n;
-  q.n = Math.min(nMax(s), q.n + k);
+  addMen(q, k, nMax(s));
   s.stats.gained += q.n - before;
   if (q.n > before) lxAdd(lxAt(s).gain, why || '?', q.n - before);   // 플레이 기록 v3
   q.peak = Math.max(q.peak, q.n);
@@ -4027,103 +3875,32 @@ function gain(s, k, x, z, why) {
 }
 
 /* 입력: { dir: -1|0|1, tx: 목표 x 또는 null, skill: 영웅 스킬 버튼(이번 틱에 눌림) } */
-export function step(s, input) {
-  RCAP = capFor(s);
-  s.ev.length = 0;
-  if (s.phase === 'won' || s.phase === 'lost') { s.endT += DT; s.tick++; s.t += DT; return s; }
-  if (s.endless && s.endless.offer) return s;   // 보스 뒤 3택 1: 고를 때까지(pickCard) 판이 멈춘다 — 틱도 세지 않는다
-  s.tick++;
-  s.t += DT;
-  lxTick(s);   // 플레이 기록 v3: 흐름(2초마다)
-  const q = s.squad;
-  const R = radius(q.n);
-  if (s.endless && q.sp.length) { const pk = s.stats.spPk || (s.stats.spPk = {}); for (const m of q.sp) if ((m.lv || 1) > (pk[m.k] | 0)) pk[m.k] = m.lv || 1; }   // 플레이 기록 v2: 판 동안 가장 높았던 특수병 레벨(떠나도 남는다)
-
-  /* 좌우 이동 */
-  const tx = input && input.tx != null ? clamp(input.tx, -EDGE, EDGE) : null;
-  if (tx != null) {
-    const want = clamp((tx - q.x) * 12, -16, 16);
-    q.vx = want;
-  } else {
-    const dir = input ? input.dir | 0 : 0;
-    if (dir) q.vx = clamp(q.vx + dir * ACCEL * DT, -VMAX, VMAX);
-    else q.vx = Math.abs(q.vx) <= 100 * DT ? 0 : q.vx - Math.sign(q.vx) * 100 * DT;
-    if (dir && Math.sign(q.vx) !== dir && q.vx !== 0) q.vx += dir * 60 * DT;   // 방향 전환은 더 빠르게
-  }
-  const xPrev = q.x;
-  q.x += q.vx * DT * (s.endless && s.endless.bld && relicOn(s, 'boots') ? (q.boost ? RELICS.boots.pad : RELICS.boots.v) : 1);   // 77절 강행군 장화
-  // 보스전 내려찍기 예고 중(3단계, F2): 맞는 범위(빨간 띠) 밖에 있던 분대는 그 가장자리에서 멈춘다 — 밖에서 안으로 걸어 들어가지 않는다.
-  // 꾹 누르기로 피한 뒤 보스 쪽으로 되돌아오다 넘쳐 다시 맞는 일을 막는다. 안에 있던 분대가 빠져나가는 것은 막지 않는다
-  if (s.boss && s.boss.slam && s.boss.hp > 0) {
-    const zn = slamZone(s.boss.slam, R);
-    if (xPrev < zn.x0 && q.x >= zn.x0) { q.x = zn.x0 - SLAM_STOP; q.vx = Math.min(0, q.vx); }
-    else if (xPrev > zn.x1 && q.x <= zn.x1) { q.x = zn.x1 + SLAM_STOP; q.vx = Math.max(0, q.vx); }
-  }
-  if (q.x < -EDGE) { q.x = -EDGE; if (q.vx < 0) q.vx = 0; }
-  if (q.x > EDGE) { q.x = EDGE; if (q.vx > 0) q.vx = 0; }
-  // 분리대(갈림길): 코를 지나면 제 쪽에 갇힌다 — 몸이 가운데에서 차츰 밀려나 FORK_TAPER m 뒤에는 통째로 제 쪽에 있다
-  if (s.divs && s.phase === 'run') {
-    for (const d of s.divs) {
-      if (d.seen || q.z + MARK_AHEAD < d.z0) continue;
-      d.seen = 1;   // 갈림길 45m 앞 알림(한 번). 나침반(유물)이 있으면 위험한 쪽 보상 상자의 속(reward)도 — 화면은 forkPeek로 벽 위에 띄운다
-      const ev = { t: 'fork', z: d.z0, risk: d.risk, kind: d.kind || 'wall' };
-      if (d.hidden) ev.hidden = true;
-      if (d.pad) ev.pad = true;   // 46.5: 위험한 쪽에 가속 발판
-      const pk = forkPeek(s, d);
-      if (pk) ev.reward = { ...pk.reward };
-      emit(s, ev);
-    }
-    const dv = divAt(s);
-    if (dv) {
-      const side = xPrev > 0 || (xPrev === 0 && q.vx > 0) ? 1 : -1;
-      const pad = Math.min(EDGE, divPad(dv, q.z + runV(s) * DT, R));   // 이 틱에 나아간 자리 기준(전진은 바로 아래)
-      if (side * q.x < pad) {
-        if (ladderUse(s, side * q.vx < -0.5)) q.x = -side * pad;   // 사다리(24절): 밀고 있으면 구간마다 한 번 반대쪽으로 넘어간다
-        else { q.x = side * pad; if (side * q.vx < 0) q.vx = 0; }
-      }
-    }
-  }
-
-  // 칸막이 구간(22절): 45m 앞 알림, 안에서는 제 칸에 갇힌다(열린 곳에서만 옆 칸으로)
-  if (s.lanes && s.phase === 'run') {
-    for (const l of s.lanes) if (!l.seen && q.z + MARK_AHEAD >= l.z0) { l.seen = 1; emit(s, { t: 'lanes', k: l.k, z: l.z0 }); }
-    const zn = q.z + runV(s) * DT, l = laneAt(s, zn);
-    if (l) {
-      const c = laneCell(xPrev);
-      const [lo, hi] = laneBounds(l, c, zn, hitHalf(R) + 0.05);
-      if (q.x < lo) { if (c > 0 && ladderUse(s, q.vx < -0.5)) q.x = LANE_X[c - 1] - hitHalf(R) - 0.15; else { q.x = lo; if (q.vx < 0) q.vx = 0; } }   // 사다리: 옆 칸으로 넘어간다
-      if (q.x > hi) { if (c < 2 && ladderUse(s, q.vx > 0.5)) q.x = LANE_X[c] + hitHalf(R) + 0.15; else { q.x = hi; if (q.vx > 0) q.vx = 0; } }
-    }
-  }
-  /* 전진 — D8 직접 방어전은 시간에 따라 적만 전진한다. */
-  if (s.raid?.front) advanceRaidFront(s);
-  else if (s.phase === 'run') {
-    const zPrev = q.z;
-    q.vz = runV(s);
-    q.z += q.vz * DT;
-    if (s.pads) padsUpdate(s, zPrev);   // 가속 발판(46.1 — 개편 판만)
-    if (q.boost && q.z >= q.boost.z1) { q.boost = null; emit(s, { t: 'boostEnd', x: q.x, z: q.z }); }
-    if (q.z >= s.arenaZ) enterArena(s);
-  } else if (s.phase === 'arena') {
-    const left = s.stopZ - q.z;
-    q.vz = left > 0 ? Math.min(s.speed, Math.max(1.5, left * 2.2)) : 0;
-    q.z = Math.min(s.stopZ, q.z + q.vz * DT);
-  }
-
-  rowsUpdate(s);
-  if (s.zones) zonesUpdate(s);   // 특별 구간 끝 병력 증감(46.3)
-  marksUpdate(s);
-  propsUpdate(s, R);
-  sawsUpdate(s, R);
-  fogUpdate(s);
-  foesUpdate(s, R);
-  if (s.endless && s.endless.bld && s.endless.fx) fxNewUpdate(s);   // 24절 새 탄(부식 겹·웅덩이·뇌운)
-  spitsUpdate(s, R);
-  if (s.pools) poolsUpdate(s, R);
-  if (wiped(s)) return s;
-  if(s.raid?.facilityState)stepRaidFacilities(s,{hit:(f,d,id)=>hitFoe(s,f,d,'facility',id),bossHit:(b,d,id)=>{dmgLog(s,id,Math.min(d,b.hp));b.hp-=d;b.hitT=s.t;},gain:(n,id)=>gain(s,n,q.x,q.z,id)});
-  if (s.hero) heroUpdate(s, input);
-  if (s.boss) {
+// Temporary B01 substitution shell. Legacy IDs and mode rules below belong to
+// their original owners until B02–B05/G01–G03 extraction. Never import core from battle/*.
+const legacySlots = createModifierSlots([
+ {slot:'move.lateralScale',ordinal:0,owner:'G02',apply:(_,{state:s})=>s.endless && s.endless.bld && relicOn(s,'boots') ? (s.squad.boost ? RELICS.boots.pad : RELICS.boots.v) : 1},
+ {slot:'terrain.forkPeek',ordinal:0,owner:'G02',apply:(_,{state:s,divider:d})=>forkPeek(s,d)},
+ {slot:'terrain.crossing',ordinal:0,owner:'G02',apply:(_,{state:s,push})=>ladderUse(s,push)},
+ {slot:'advance.front',ordinal:0,owner:'G03',apply:(_,{state:s})=>{if(!s.raid?.front)return false;advanceRaidFront(s);return true;}},
+ {slot:'facility.step',ordinal:0,owner:'G03',apply:(_,{state:s,squad:q})=>{if(s.raid?.facilityState)stepRaidFacilities(s,{hit:(f,d,id)=>hitFoe(s,f,d,'facility',id),bossHit:(b,d,id)=>{dmgLog(s,id,Math.min(d,b.hp));b.hp-=d;b.hitT=s.t;},gain:(n,id)=>gain(s,n,q.x,q.z,id)});}},
+ {slot:'enemy.contactCounter',ordinal:0,owner:'B05',apply:(_,{s,f,R,breach})=>{if(!breach && s.hero && s.hero.id==='fox' && s.hero.act>0 && f.kind!=='spit'){counterHit(s,f,R);return true;}return false;}},
+ {slot:'enemy.contactCost',ordinal:0,owner:'B05',apply:(cost,{s})=>s.hero && s.hero.id==='mungchi' && s.endless && s.endless.bld ? Math.max(1,Math.round(cost*(1-heroV(s,'mungchi','guard',s.hero.lv)))) : cost},
+ {slot:'enemy.contactCost',ordinal:1,owner:'G02',apply:(cost,{s,f,fx})=>f.slowT>s.t && fx && s.endless.bld && fx.frost ? Math.max(1,Math.round(cost*fx2Val('frost',fx.frost).loss)) : cost},
+ {slot:'enemy.contactCost',ordinal:2,owner:'G02',apply:(cost,{s,f})=>{if(f.slowT>s.t && legOn(s,'frost')){cost=Math.max(1,Math.round(cost*(1-frostArmor(s))));emit(s,{t:'shatter',x:f.x,z:f.z,r:1.2,k:2});}return cost;}},
+ {slot:'enemy.contactCost',ordinal:3,owner:'G02',apply:(cost,{s,q})=>legOn(s,'flame') && s.flames && s.flames.some(zn=>inFire(zn,q.x,q.z)) ? Math.max(1,Math.round(cost*(1-ENH.flame.legend.v))) : cost},
+ {slot:'enemy.contactPreLoss.medic',ordinal:0,owner:'G02',apply:(_,{s,f})=>f.slowT>s.t && s.endless && s.endless.bld && comboOn(s,'frostMedic')},
+ {slot:'enemy.contactPreLoss.facility',ordinal:0,owner:'G03',apply:(cost,{s,f,breach})=>{if(s.raid?.facilityState){cost=absorbFacilityContact(s,cost,f.x,f.z);if(breach)damageFacilityOnBreach(s,cost,f.x,f.z);}return cost;}},
+ {slot:'enemy.contactPostLoss.shatter',ordinal:0,owner:'G02',apply:(_,{s,f,fx})=>{if(f.slowT>s.t && s.endless && s.endless.bld && fx.frost){const sh=(enhN(s,'frost','r')?ENH.frost.rare.v*enhV(s,'frost','r'):0)+fx2Val('frost',fx.frost).shatter;if(sh>0){fxBoom(s,f.x,f.z,1.6,f.max*sh,f);emit(s,{t:'shatter',x:f.x,z:f.z,r:1.6,k:enhN(s,'frost','r')});}}}},
+ {slot:'enemy.contactPostLoss.medic',ordinal:0,owner:'G02',apply:(_,{s,q,cost,medic})=>{if(medic && s.squad.n>0){const hc=Math.max(1,Math.round(cost*comboV('frostMedic',true)));s.stats.healed+=hc;gain(s,hc,q.x,q.z,'heal');emit(s,{t:'heal',n:hc,x:q.x,z:q.z});}}}
+]);
+const legacyContactPorts=Object.freeze({
+ bite:({s,f})=>{f.alive=false;emit(s,{t:'bite',kind:f.kind,x:f.x,z:f.z});},
+ baseCost:({f})=>contactCost(f.hp),
+ bomb:({s,f,q},cost)=>{if(f.elite==='bomb'){cost+=Math.max(1,Math.round(q.n*FOE2.bomb.hit));bombBlast(s,f,true);}return cost;},
+ cart:({s,f})=>{if(f.elite==='cart'&&physOf(s))cartBlast(s,f);},
+ lose:({s,f},cost)=>lose(s,cost,s.phase==='arena'?'summon':f.elite==='bomb'?'bomb':f.kind==='brute'?'brute':'foe',f.x,f.z)
+});
+function legacyBossBonus(s) { const q=s.squad;
     // 특수병·영웅이 보스에게 더 줄 수 있는 몫: 병사 화력의 +BONUS_CAP까지(나비는 레벨마다 +NABI_CAP, 저격수·로켓병·화염병은 Lv1 위 레벨마다 +SP_LV_CAP)
     let up = 0;
     for (const m of q.sp) if (m.k !== 'medic') up += (m.lv || 1) - 1;
@@ -4132,29 +3909,30 @@ export function step(s, input) {
       + (Bb && spLv(q, 'sniper') >= BUILD.evo ? SP_EVO.sniper.cap : 0);   // 저격수 Lv5 거물 사냥: 보스전 추가 피해 한도
     const base = cap * dps(q.n, q.tier, s.fireLv);
     s.boss.bonus = Math.min(s.boss.bonus + base * DT, base * 1.5);
-  }
-  fire(s, R);
-  bulletsUpdate(s);
-  specialsUpdate(s, R);
-  if (s.boss) bossUpdate(s, R);
-  wiped(s);
-  return s;
 }
+const legacyStepPorts=Object.freeze({
+ capFor:s=>capFor(s),prepareLegacyCap:cap=>{RCAP=cap;},offerFrozen:s=>!!(s.endless&&s.endless.offer),logTick:s=>lxTick(s),
+ recordSpecialPeak:s=>{const q=s.squad;if (s.endless && q.sp.length) { const pk = s.stats.spPk || (s.stats.spPk = {}); for (const m of q.sp) if ((m.lv || 1) > (pk[m.k] | 0)) pk[m.k] = m.lv || 1; }   // 플레이 기록 v2: 판 동안 가장 높았던 특수병 레벨(떠나도 남는다)
+ },
+ emit:(s,e)=>emit(s,e),enterArena:s=>enterArena(s),
+ rows:s=>rowsUpdate(s),zones:s=>zonesUpdate(s),marks:s=>marksUpdate(s),props:(s,R)=>propsUpdate(s,R),
+ saws:(s,R)=>sawsUpdate(s,R),fog:s=>fogUpdate(s),foes:(s,R,trace)=>foesUpdate(s,R,trace),
+ fxEnabled:s=>!!(s.endless&&s.endless.bld&&s.endless.fx),fx:s=>fxNewUpdate(s),
+ spits:(s,R)=>spitsUpdate(s,R),pools:(s,R)=>poolsUpdate(s,R),wiped:s=>wiped(s),
+ hero:(s,input)=>heroUpdate(s,input),bonus:s=>legacyBossBonus(s),fire:(s,R)=>fire(s,R),bullets:s=>bulletsUpdate(s),specials:(s,R)=>specialsUpdate(s,R),boss:(s,R)=>bossUpdate(s,R)
+});
+export function createLegacyBattleShell(overrides={}) {
+ for(const [key,fn] of Object.entries(overrides)){
+  if(!Object.hasOwn(legacyStepPorts,key)&&!['lateral','terrain','advance'].includes(key))throw new RangeError('unknown battle port '+key);
+  if(typeof fn!=='function')throw new TypeError('invalid port '+key);
+ }
+ return createBattleStep({...legacyStepPorts,...overrides},legacySlots);
+}
+const defaultBattleStep=createLegacyBattleShell();
+export function step(s,input,observe){return defaultBattleStep(s,input,observe);}
 
-/* 앞으로 달리는 속도: 가속 발판(46.1)을 밟았으면 ×mul(옆 빠르기는 그대로) */
-export const runV = (s) => s.speed * (s.squad.boost ? s.squad.boost.mul : 1);
-/* 가속 발판: 이 틱에 판 줄(z)을 지났고 분대 몸 가운데가 판의 x 범위 안이면 len m 동안 ×mul(겹치면 큰 배수, 같으면 더 긴 쪽) */
-function padsUpdate(s, z0) {
-  const q = s.squad;
-  for (const o of s.pads) {
-    if (o.z <= z0 || o.z > q.z || q.x < o.x0 || q.x > o.x1) continue;
-    const z1 = o.z + o.len, b = q.boost;
-    const mul = Math.max(1, Math.min(o.mul, PAD.vMax / s.speed));   // 64절: 발판으로 빨라져도 PAD.vMax m/s까지(몰이 ×2.5는 14m/s 기준 35m/s — 줄 사이 0.2초)
-    if (b && (mul < b.mul || (mul === b.mul && z1 <= b.z1))) continue;
-    q.boost = { z1, mul };
-    emit(s, { t: 'boost', mul, len: o.len, x: q.x, z: o.z, full: o.x1 - o.x0 > 2 * ROAD });
-  }
-}
+
+
 /* 특별 구간(46.3 — 가속 몰이·함정 길·미로·행운 길): 들어설 때 병력을 적고, 끝을 지나면 'zone' { k, n0, n1 } */
 function zonesUpdate(s) {
   const q = s.squad;
@@ -4166,18 +3944,7 @@ function zonesUpdate(s) {
 }
 
 /* 병사가 모두 쓰러졌으면 그 틱에서 바로 끝낸다(날아가던 총알이 보스를 잡거나 상자로 되살아나지 않게) */
-function wiped(s) {
-  const q = s.squad;
-  if (q.n > 0 || s.phase === 'lost') return false;
-  q.n = 0;
-  s.phase = 'lost';
-  s.endT = 0;
-  s.bullets.length = 0;
-  if (!s.cause) s.cause = 'foe';
-  petEnd(s);
-  emit(s, { t: 'lose', cause: s.cause });
-  return true;
-}
+function wiped(s) { return markWiped(s, {clearBullets: () => { s.bullets.length = 0; }, petEnd: () => petEnd(s), emit: e => emit(s,e)}); }
 
 /* 개편 판 보스 체력 배수(구간이 갈수록 — BUILD.bossHp) */
 export const bldBossHp = (k) => { const H = BUILD.bossHp, x = k - H.from; const tag = segInfo(k).tag; return (x < 0 ? 1 : Math.min(H.max, (H.base || 1) + H.k * x)) * (tag === 'super' ? H.king || 1 : tag === 'hard' ? H.hard || 1 : 1); };
@@ -4254,7 +4021,7 @@ function rowsUpdate(s) {
 
 
 /* 미리 알림(판 중 표시): 몰이 청크 45m 앞에서 'surge' 이벤트 한 번 — 화면이 '몰려와요!'를 띄울 수 있게 */
-export const MARK_AHEAD = 45;
+
 function marksUpdate(s) {
   const q = s.squad;
   for (const m of s.marks) {
@@ -4347,7 +4114,7 @@ function sawsUpdate(s, R) {
   }
 }
 
-function foesUpdate(s, R) {
+function foesUpdate(s, R, trace) {
   const q = s.squad;
   const fx = s.endless && s.endless.fx;
   const slowK = fx ? (fx.frost ? fxV(s, 'frost', fx.frost).slow : 0) : AMMO.frost.slow;
@@ -4403,24 +4170,7 @@ function foesUpdate(s, R) {
     if (f.elite === 'mole' && !f.up) { if (f.z < q.z - 6) f.alive = false; continue; }   // 83절: 땅속 땅굴 좀비는 물지 않는다(지나가면 사라진다)
     const breach = !!s.raid?.front && f.z <= s.raid.front.lineZ;
     if (breach || touches(f.x - q.x, f.z - q.z, hitHalf(R), SQUAD_DEPTH * R, f.r * FOE_HX, f.r)) {
-      if (!breach && s.hero && s.hero.id === 'fox' && s.hero.act > 0 && f.kind !== 'spit') { counterHit(s, f, R); continue; }   // 단계 4 모루 '카운터': 닿는 좀비를 튕겨 낸다
-      f.alive = false;
-      emit(s, { t: 'bite', kind: f.kind, x: f.x, z: f.z });
-      let cost = contactCost(f.hp);
-      if (f.elite === 'bomb') { cost += Math.max(1, Math.round(q.n * FOE2.bomb.hit)); bombBlast(s, f, true); }   // 자폭 좀비(46.6): 닿으면 터진다
-      if (f.elite === 'cart' && physOf(s)) cartBlast(s, f);   // 78절: 수레 좀비가 닿으면 등 드럼통이 터진다(드럼통 규칙 — 반경 안 분대 3%)
-      if (s.hero && s.hero.id === 'mungchi' && s.endless && s.endless.bld) cost = Math.max(1, Math.round(cost * (1 - heroV(s, 'mungchi', 'guard', s.hero.lv))));   // 46.7 뭉치 '돌격 대형'
-      if (f.slowT > s.t && fx && s.endless.bld && fx.frost) cost = Math.max(1, Math.round(cost * fx2Val('frost', fx.frost).loss));   // 빙결 Lv3+: 느려진 좀비에게 잃는 병사 −30%
-      if (f.slowT > s.t && legOn(s, 'frost')) { cost = Math.max(1, Math.round(cost * (1 - frostArmor(s)))); emit(s, { t: 'shatter', x: f.x, z: f.z, r: 1.2, k: 2 }); }   // 34절 전설 '얼음 갑옷': 느려진 좀비는 닿으면 얼어 부서진다 — 61절: 안 잃던 것을 −50%(두 장 −75%)로
-      if (legOn(s, 'flame') && s.flames && s.flames.some((zn) => inFire(zn, q.x, q.z))) cost = Math.max(1, Math.round(cost * (1 - ENH.flame.legend.v)));   // 34절 전설 '불꽃 방패'
-      const medic = f.slowT > s.t && s.endless && s.endless.bld && comboOn(s, 'frostMedic');   // (큰 피해는 특수병을 쓰러뜨리므로 맞기 전에 본다)
-      if(s.raid?.facilityState){cost=absorbFacilityContact(s,cost,f.x,f.z);if(breach)damageFacilityOnBreach(s,cost,f.x,f.z);}
-      if (cost > 0) lose(s, cost, s.phase === 'arena' ? 'summon' : f.elite === 'bomb' ? 'bomb' : f.kind === 'brute' ? 'brute' : 'foe', f.x, f.z);
-      if (f.slowT > s.t && s.endless && s.endless.bld && fx.frost) {   // 느려진 좀비가 닿으면 터진다: 희귀 강화 '얼음 폭탄' + 빙결 넘침(21.10 — 느려지는 시간이 4초를 넘친 몫)
-        const sh = (enhN(s, 'frost', 'r') ? ENH.frost.rare.v * enhV(s, 'frost', 'r') : 0) + fx2Val('frost', fx.frost).shatter;
-        if (sh > 0) { fxBoom(s, f.x, f.z, 1.6, f.max * sh, f); emit(s, { t: 'shatter', x: f.x, z: f.z, r: 1.6, k: enhN(s, 'frost', 'r') }); }   // 그림: 얼음 조각
-      }
-      if (medic && s.squad.n > 0) { const hc = Math.max(1, Math.round(cost * comboV('frostMedic', true))); s.stats.healed += hc; gain(s, hc, q.x, q.z, 'heal'); emit(s, { t: 'heal', n: hc, x: q.x, z: q.z }); }   // 응급 얼음(빙결 + 의무병): 느려진 좀비에게 잃은 병사는 바로 돌아온다
+      resolveContact({s,f,q,fx,breach,R},legacyContactPorts,legacySlots,trace);
       continue;
     }
     if (f.z < q.z - 4) f.alive = false;   // 지나쳐 갔다
@@ -4469,7 +4219,7 @@ function thiefDrain(s, f, dz) {
 /* 자폭 좀비가 터진다(touch — 분대에 닿아서 / 아니면 총에 쓰러져서): 둘레 r m 좀비에게 지금 화력 × dmg초 몫(드럼통처럼).
    쓰러져 터질 때 분대 몸이 그 안이면 병력 near(닿아서 터질 때의 손실은 foesUpdate가 센다) */
 function bombBlast(s, f, touch) {
-  const q = s.squad, B = FOE2.bomb, R = radius(q.n), r2 = B.r * B.r;
+  const q = s.squad, B = FOE2.bomb, R = radiusFor(s), r2 = B.r * B.r;
   const dmg = B.dmg * dps(q.n, q.tier, s.fireLv) * heroDmg(s);
   const e = { t: 'bomb', x: f.x, z: f.z, r: B.r, n: 0, touch: !!touch };
   emit(s, e);
@@ -4612,7 +4362,7 @@ function eliteDeath(s, f) {
     // 갈림길 안(과 해로워질 때 분대가 안에 있을 거리)에는 남기지 않는다 — 옆으로 못 피한다
     if (s.divs) for (const d of s.divs) if (f.z >= d.z0 - s.speed * (POOL_T + 0.3) && f.z <= d.z1 + 2) return;
     // 예고 = POOL_T초, 큰 분대가 멀리 비켜서야 하면 그만큼 더(공정성 P14: 이동 시간 + 반응 0.45초 — 반대로 가던 중이면 돌아서는 시간까지)
-    const need = hitHalf(radius(q.n)) + POOL_R;
+    const need = hitHalf(radiusFor(s)) + POOL_R;
     const dx = f.x - q.x;
     // side 쪽으로 비켜서는 데 드는 초(웅덩이 옆 f.x ± need까지 — 길 밖이면 못 간다, 이미 비켜서 있으면 0)
     const go = (side) => {
@@ -5181,7 +4931,7 @@ function drumBlast(s, p, by) {
   }
   if (physOf(s) && PHYS.blast) {
     blastWorld(s, x, p.z, Or, dmg, 'drum', p);
-    const R = radius(q.n);
+    const R = radiusFor(s);
     if (by !== 'touch' && PHYS.near > 0 && (s.phase === 'run' || s.phase === 'arena') && Math.abs(x - q.x) < O.r + hitHalf(R) && Math.abs(p.z - q.z) < O.r + SQUAD_DEPTH * R) { const k = Math.max(1, Math.round(q.n * PHYS.near)); e.near = k; lose(s, k, 'drum', x, p.z); }
     return;
   }
@@ -5910,7 +5660,7 @@ function castHero(s) {
    자폭 좀비는 밀린 자리에서 터진다(분대는 안 다친다). 앞 reach m 안의 보스는 boss초 비틀 */
 let hornSafe = false;
 function hornWave(s) {
-  const q = s.squad, R = radius(q.n);
+  const q = s.squad, R = radiusFor(s);
   const reach = HORN.reach + (s.hero ? heroUpOf(BUILD.hornLv, s.hero.lv) : 0);   // 71절: Lv6~9 +2m씩
   let n = 0;
   const bombs = [];
@@ -6030,7 +5780,7 @@ function saleCrate(s, h, D) {
 }
 /* 봇 · 자동 발동의 규칙(heroWants — 고개 길 여섯) */
 function kitWants(s, h, q, boss) {
-  const R = radius(q.n), D = dps(q.n, q.tier, s.fireLv);
+  const R = radiusFor(s), D = dps(q.n, q.tier, s.fireLv);
   if (h.id === 'sprite') {
     if (q.recent >= Math.max(4, 0.12 * q.n) || (s.boss && s.boss.clash)) return true;
     for (const p of s.props) if (p.alive && !p.passed && ROAD_CAUSE.has(p.kind) && p.z > q.z && p.z - q.z < 7 && p.x1 > q.x - R && p.x0 < q.x + R) return true;   // 끌어올려 2초로 길의 것을 넘는다
@@ -6103,7 +5853,7 @@ export function heroWants(s) {
   if (boss) return true;
   if (h.id === 'mungchi') {
     const D = dps(q.n, q.tier, s.fireLv);
-    const R = radius(q.n);
+    const R = radiusFor(s);
     let threat = 0;
     for (const f of s.foes) if (f.alive && f.z > q.z && f.z - q.z < 25 && Math.abs(f.x - q.x) < R + 1.5) threat += f.hp;
     if (threat >= 1.2 * D) return true;
@@ -6130,7 +5880,7 @@ export function heroWantsAuto(s) {
   if (s.boss && s.boss.hp > 0) return true;
   const q = s.squad;
   const D = dps(q.n, q.tier, s.fireLv);
-  const R = radius(q.n);
+  const R = radiusFor(s);
   let threat = 0, near = 0, big = false;
   for (const f of s.foes) {
     if (!f.alive) continue;
@@ -6164,7 +5914,7 @@ const SNIPE_W = { spit: 4, brute: 2, runner: 1.5, grunt: 1 };
 /* 개편 판: 분대가 지나갈 길(분대 폭과 겹치는) near~far m 안의 가장 가까운 상자·철창(37절) */
 function bldProp(s, near, far) {
   if (!bldOf(s)) return null;
-  const q = s.squad, R = radius(q.n);
+  const q = s.squad, R = radiusFor(s);
   let best = null;
   for (const p of s.props) {
     if (!p.alive || p.passed || (p.kind !== 'crate' && p.kind !== 'cage')) continue;
@@ -6276,7 +6026,7 @@ function crowdAt(s, D, rx, rz, near, far, min = 0.3) {
 /* 로켓 표적: 8–30m 안 반경 r(로켓병 레벨) 안의 체력 합이 가장 큰 무리(0.3D 이상) → 분대 통로의 벽·장갑문 → 보스 */
 function rocketTarget(s, D, r = SP.rocket.r, wallFirst = 0) {
   const q = s.squad;
-  const R = radius(q.n);
+  const R = radiusFor(s);
   let best = null;
   if (wallFirst > 0) {   // 개편 판: 분대 통로를 막은 벽·장갑문이 wallFirst m 안이면 무리보다 먼저(로켓병이 길을 뚫는다 — ENDGAME.md 20절)
     for (const p of s.props) {
@@ -6314,7 +6064,7 @@ const bossInFire = (zn, b) => Math.abs(b.x - zn.x) < zn.w / 2 + BOSS_HIT && Math
    게이트·벽·장갑문·상자·드럼통은 태우지 않는다(좀비·보스만). 유지 시간이 다하면 사라지고, 다 사라지면 s.flames 필드도 없다 */
 /* 78절 길의 불(누구든 탄다): 분대가 처음 닿으면 hit, 닿아 있는 동안 rate/초 · 좀비 초당 최대 체력의 foe. 지나간 불은 지운다 */
 function roadFire(s, zn) {
-  const q = s.squad, F = TRAP3.fire, R = radius(q.n);
+  const q = s.squad, F = TRAP3.fire, R = radiusFor(s);
   if (zn.z + zn.len / 2 < q.z - 12) { zn.t = 0; return; }
   if (zn.arm > s.t) return;   // 83절 보스 불 뿌리기: 예고(warn초) 동안은 안 탄다
   for (const f of s.foes) if (f.alive && f.elite !== 'firez' && inFire(zn, f.x, f.z)) hitFoe(s, f, f.max * F.foe * DT, 'fire');   // 81절: 불 좀비는 불에 안 탄다
@@ -6329,7 +6079,7 @@ function roadFire(s, zn) {
 }
 /* 78절 낙석: 분대가 warn초 앞에 오면 그림자(st 1), warn초 뒤 떨어진다(st 2) — 둘레 r의 분대 hit · 좀비 깔림 · 드럼통 터짐 */
 function rocksUpdate(s) {
-  const q = s.squad, K = TRAP3.rock, R = radius(q.n), v = Math.max(1, q.vz || s.speed || 10);
+  const q = s.squad, K = TRAP3.rock, R = radiusFor(s), v = Math.max(1, q.vz || s.speed || 10);
   for (const o of s.rocks) {
     if (o.st === 0 && o.z - q.z <= v * K.warn + 0.5 && o.z > q.z - 2) { o.st = 1; o.t = s.t + K.warn; emit(s, { t: 'rockWarn', x: o.x, z: o.z, T: K.warn }); }
     else if (o.st === 1 && s.t >= o.t) {
@@ -6353,7 +6103,7 @@ function mineBoom(s, m) {
 /* 83절 셔터: 열린 동안(per초마다 open초 — 위상 p.shut × per) 지나가고 총알도 지나간다 */
 export const shutOpen = (s, p) => !!p.shut && ((s.t / TRAP3.shutter.per + p.shut) % 1) < TRAP3.shutter.open / TRAP3.shutter.per;
 function minesUpdate(s) {
-  const q = s.squad, K = TRAP3.mine, R = radius(q.n), H = hitHalf(R);
+  const q = s.squad, K = TRAP3.mine, R = radiusFor(s), H = hitHalf(R);
   let hit = false;
   for (const m of s.mines) {
     if (!m.alive) continue;
@@ -6366,15 +6116,7 @@ function minesUpdate(s) {
   if (!s.mines.length) delete s.mines;
 }
 /* 81절 옆바람 판: 위의 분대 · 좀비를 옆으로 민다(규칙 4 — 미는 쪽 끝의 톱날 · 불에 들면 그것이 든다) */
-function windsUpdate(s) {
-  const q = s.squad;
-  for (const w of s.winds) {
-    if (q.z >= w.z && q.z <= w.z + w.len) q.x = clamp(q.x + w.v * DT, -EDGE, EDGE);
-    for (const f of s.foes) if (f.alive && f.z >= w.z && f.z <= w.z + w.len && f.kind !== 'spit') f.x = clamp(f.x + w.v * DT, -4.6, 4.6);
-  }
-  s.winds = s.winds.filter((w) => w.z + w.len > q.z - 10);
-  if (!s.winds.length) delete s.winds;
-}
+function windsUpdate(s) { applyWinds(s, f => f.kind !== 'spit'); }
 /* 81절 치유 좀비(둘레 r m 좀비를 초당 최대 체력의 v 고친다 — 자기는 안) · 불 좀비(지나간 자리에 길의 불 T초, 빙결에 안 느려진다) · 얼음 좀비(불에 닿으면 녹아 보통 거구) */
 const inFireAt = (s, x, z) => s.flames.some((zn) => zn.t > 0 && Math.abs(zn.x - x) < zn.w / 2 && Math.abs(zn.z - z) < zn.len / 2);
 function elites81(s) {
@@ -6389,7 +6131,7 @@ function elites81(s) {
       else if (f.riseT != null && s.t >= f.riseT) {
         f.up = 1;
         emit(s, { t: 'moleUp', x: f.x, z: f.z, r: M.r });
-        const R = radius(q.n);
+        const R = radiusFor(s);
         f.z = Math.max(f.z, q.z + SQUAD_DEPTH * R * 0.5 + 0.5);   // 분대 바로 앞에서 튀어나온다
         if (q.n > 0 && Math.abs(f.x - q.x) < hitHalf(R) + M.r) lose(s, Math.max(1, Math.round(q.n * M.hit)), 'mole', f.x, f.z);
       }
@@ -6606,7 +6348,7 @@ function divSteer(s, tx) {
   const q = s.squad;
   const dv = divAt(s, 20);
   if (!dv) return tx;
-  const R = radius(q.n);
+  const R = radiusFor(s);
   let side;
   if (q.z >= dv.z0) side = q.x >= 0 ? 1 : -1;
   else {
@@ -6648,7 +6390,7 @@ const CANDS = [-4.2, -3.6, -2.5, -1.25, -0.45, 0.45, 1.25, 2.5, 3.6, 4.2];
 export function botTarget(s, opt = {}) {
   RCAP = capFor(s);
   const q = s.squad;
-  const R = radius(q.n);
+  const R = radiusFor(s);
   const sight = opt.sight ?? 40;
   if (s.phase === 'arena' && s.boss) return bossDodge(s, R);
   if (s.raid?.front) return raidFrontTarget(s, R);
@@ -7461,7 +7203,7 @@ export function bossEta(s) {
   const b = s && s.boss;
   if (!b || b.hp <= 0 || b.clash || s.phase !== 'arena') return null;
   const q = s.squad;
-  const reach = q.z + 0.55 * radius(q.n) + b.r * 0.6;
+  const reach = q.z + 0.55 * radiusFor(s) + b.r * 0.6;
   const v = b.walk * (b.enraged ? 1.25 : 1);
   if (!(v > 0)) return null;
   return Math.max(0, (b.z - reach) / v);
@@ -7483,7 +7225,7 @@ export function progress(s) {
    불 지대(fire — 네모, 화염병): 가운데가 이 안인 좀비가 타고, 보스는 몸통 폭(±BOSS_HIT)이 걸치고 발이 이 길이 안이면 탄다(분대·게이트·소품은 안 탄다) */
 export function hitShapes(s) {
   const q = s.squad;
-  const R = radius(q.n);
+  const R = radiusFor(s);
   const H = hitHalf(R);
   const out = [];
   if (q.n > 0) out.push({ k: 'squad', x0: q.x - H, x1: q.x + H, z0: q.z - SQUAD_DEPTH * R, z1: q.z + SQUAD_DEPTH * R });

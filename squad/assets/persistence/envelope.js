@@ -1,0 +1,144 @@
+import { snapshotRng } from '../kernel/rng.js';
+import { hash } from '../kernel/hash.js';
+
+export const SAVE_SCHEMA_VERSION = 1;
+export const SAVE_NAMESPACE = 'numbers-squad.ar.save.v1';
+const hex = /^[0-9a-f]{64}$/;
+const int = x => Number.isSafeInteger(x) && x >= 0;
+export const record = x => x !== null && typeof x === 'object' &&
+  [Object.prototype, null].includes(Object.getPrototypeOf(x));
+export const id = x => typeof x === 'string' && x.trim() === x && x.length > 0 && x.length <= 256;
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+export const receiptKey = (runId, source) => JSON.stringify([runId, source]);
+export class SaveError extends Error {
+  constructor(code, message = code) { super(message); this.name = 'SaveError'; this.code = code; }
+}
+export function check(ok, code = 'invalid-input', message) {
+  if (!ok) throw new SaveError(code, message);
+}
+
+// Canonical JSON; reject values that would silently change on export or restore.
+export function canonical(value, seen = new Set()) {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return JSON.stringify(value);
+  if (typeof value === 'number') {
+    check(Number.isFinite(value) && !Object.is(value, -0));
+    return JSON.stringify(value);
+  }
+  check((Array.isArray(value) || record(value)) && !seen.has(value));
+  seen.add(value);
+  check(Reflect.ownKeys(value).length === Object.keys(value).length + (Array.isArray(value) ? 1 : 0));
+  for (const key of Object.keys(value)) check(own(Object.getOwnPropertyDescriptor(value, key), 'value'));
+  let out;
+  if (Array.isArray(value)) {
+    check(Object.keys(value).length === value.length);
+    out = '[' + Array.from(value, (v, i) => { check(own(value, i)); return canonical(v, seen); }).join(',') + ']';
+  } else {
+    out = '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + canonical(value[k], seen)).join(',') + '}';
+  }
+  seen.delete(value);
+  return out;
+}
+export const copy = value => JSON.parse(canonical(value));
+
+// A damaged record can contain noncanonical JSON (undefined, holes, NaN, cycles).
+// Compare the full structured-clone snapshot, not its untrusted integrity field.
+// Unsupported non-record objects fail closed; valid saves contain only JSON data.
+export function sameRaw(a, b, left = new Map(), right = new Map()) {
+  if (Object.is(a, b)) return true;
+  if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  if (Array.isArray(a)) { if (a.length !== b.length) return false; }
+  else if (!record(a) || !record(b)) return false;
+  if (left.has(a) || right.has(b)) return left.get(a) === b && right.get(b) === a;
+  left.set(a, b); right.set(b, a);
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length &&
+    keys.every(k => own(b, k) && sameRaw(a[k], b[k], left, right));
+}
+async function digest(domain, value) {
+  check(globalThis.crypto?.subtle, 'unavailable', 'Web Crypto requires a secure context');
+  const input = new TextEncoder().encode(domain + '\n' + canonical(value));
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', input)),
+    v => v.toString(16).padStart(2, '0')).join('');
+}
+
+/** A01 supplies the complete approved canonical product descriptor (content and registry revisions).
+ * C01's 32-bit fingerprint is supplementary, not proof of checkpoint compatibility.
+ */
+export async function productIdentity(catalog, descriptor) {
+  check(catalog?.profile === 'product' && int(catalog.schemaVersion) &&
+    int(catalog.rulesVersion) && /^[0-9a-f]{8}$/.test(catalog.contentHash) && record(descriptor));
+  check(Array.isArray(catalog.definitions));
+  const content = copy({ schemaVersion: catalog.schemaVersion, rulesVersion: catalog.rulesVersion,
+    profile: catalog.profile, definitions: catalog.definitions });
+  check(hash(canonical(content)).toString(16).padStart(8, '0') === catalog.contentHash);
+  const identity = { rulesVersion: catalog.rulesVersion, catalogHash: catalog.contentHash };
+  return Object.freeze({ ...identity, catalogDigest: await digest('squad-ar:catalog:2',
+    { content, descriptor }) });
+}
+
+export const envelopeChecksum = body => digest('squad-ar:save:1', body);
+export const backupChecksum = envelope => digest('squad-ar:backup:1', envelope);
+const guardOf = ({ revision, writerEpoch, writerId, lineage, receipts }) =>
+  ({ revision, writerEpoch, writerId, lineage, receipts });
+const guardDigest = guard => digest('squad-ar:receipt-floor:1', guard);
+export async function seal(body) {
+  const recoveryIntegrity = await guardDigest(guardOf(body));
+  const guarded = { ...body, recoveryIntegrity };
+  return { ...guarded, integrity: await envelopeChecksum(guarded) };
+}
+
+export async function verifyRecoveryFloor(raw, identity) {
+  check(record(raw) && raw.schemaVersion === SAVE_SCHEMA_VERSION &&
+    raw.rulesVersion === identity.rulesVersion && raw.catalogHash === identity.catalogHash &&
+    raw.catalogDigest === identity.catalogDigest, 'unverified-receipts');
+  const floor = guardOf(raw);
+  check(int(floor.revision) && int(floor.writerEpoch) && id(floor.writerId) &&
+    id(floor.lineage) && Array.isArray(floor.receipts) &&
+    floor.receipts.every(x => record(x) && id(x.runId) && id(x.source) && id(x.cmdId) &&
+      int(x.revision) && x.revision <= floor.revision) &&
+    new Set(floor.receipts.map(keyOf)).size === floor.receipts.length, 'unverified-receipts');
+  check(raw.recoveryIntegrity === await guardDigest(floor), 'unverified-receipts');
+  return raw;
+}
+const keyOf = o => receiptKey(o.runId, o.source);
+
+export function validActive(active) {
+  if (active === null) return;
+  check(record(active) && ['battle', 'scene', 'pending-settlement'].includes(active.kind) &&
+    id(active.runId) && id(active.source) && record(active.payload));
+  if (active.kind === 'pending-settlement') check(id(active.cmdId));
+  if (active.kind === 'battle' || own(active, 'rng')) {
+    check(record(active.rng) && Object.keys(active.rng).length > 0 &&
+      Object.values(active.rng).every(x => record(x) && Object.keys(x).length === 1 &&
+        own(x, 'rs') && Number.isInteger(x.rs) && x.rs >= 0 && x.rs <= 0xffffffff));
+    for (const cursor of Object.values(active.rng)) snapshotRng(cursor);
+  }
+}
+
+export async function verify(envelope, identity) {
+  check(record(envelope), 'corrupt');
+  const { integrity, ...body } = envelope;
+  check(body.schemaVersion === SAVE_SCHEMA_VERSION, 'incompatible-schema');
+  check(body.rulesVersion === identity.rulesVersion, 'incompatible-rules');
+  check(body.catalogHash === identity.catalogHash && body.catalogDigest === identity.catalogDigest,
+    'incompatible-catalog');
+  try {
+    check(int(body.revision) && int(body.writerEpoch) && id(body.writerId) && id(body.lineage) &&
+      record(body.game) && Array.isArray(body.receipts) && hex.test(integrity), 'corrupt');
+    validActive(body.active);
+    const keys = new Set();
+    for (const r of body.receipts) {
+      check(record(r) && id(r.runId) && id(r.source) && id(r.cmdId) &&
+        int(r.revision) && r.revision <= body.revision && !keys.has(keyOf(r)), 'corrupt');
+      keys.add(keyOf(r));
+    }
+    check(!body.active || !keys.has(keyOf(body.active)), 'corrupt');
+    await verifyRecoveryFloor(envelope, identity);
+    check(integrity === await envelopeChecksum(body), 'corrupt');
+  } catch (err) {
+    if (err instanceof SaveError && err.code === 'unavailable') throw err;
+    throw new SaveError('corrupt');
+  }
+  return envelope;
+}
