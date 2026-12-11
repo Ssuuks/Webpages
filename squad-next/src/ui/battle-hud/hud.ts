@@ -106,6 +106,9 @@ export function mountHud(parent: HTMLElement, h: HudHandlers): BattleHudView {
   // pointerdown (not click) so a thumb press reaches the next tick without the click delay
   skill.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); if (!paused && model?.skill.kind === "ready") h.onSkill(); });
 
+  // Keyboard/assistive activation produces a click with detail 0; pointer presses already cast above.
+  skill.addEventListener("click", (e) => { if (e.detail === 0 && !paused && model?.skill.kind === "ready") h.onSkill(); });
+
   return {
     update(p) {
       const m = hudModel(p);
