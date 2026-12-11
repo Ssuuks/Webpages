@@ -22,6 +22,13 @@ AGENTS.md → [br-c-design/README](../squad/work/base-remaster/br-c-design/READM
 | tests/save-contract.suite.mjs | 실제 adapter에 연결할 저장 계약·정산 오라클 |
 | tests/v0-acceptance.test.mjs, acceptance-registry.test.mjs | V01~22, I/Q/A1xx~3xx 인수 HOLD 등록 (todo — PASS 아님) |
 | tests/fixtures/ | 합성 catalog fixture (런타임 포함 금지) |
+| src/platform/idb-repository.ts | SaveRepository 유일 구현(IDB `squad-next-save`/`slots`/`main`), CAS 판정 순수 함수 export (V0-04) |
+| src/platform/entropy.ts | 새 게임 saveSeed 1회 추출 (V0-04) |
+| src/app/application.ts | 명령 파이프라인(00 §5.3)·직렬 큐·캐시·subscribe·부팅(00 §5.1)·버전 경계(00 §5.5) (V0-04) |
+| src/app/handlers.ts | UiCommand kind별 handler 등록표 — null = `unsupported` (카드가 자기 줄만 교체) |
+| src/app/ops.ts / src/domain/discard.ts | op:new-game, op:discard-active(`discardActive` 순수) — 변환·마이그레이션 없음(UD-03) |
+| tests/support/ | 테스트 전용 메모리 repository·합성 catalog 변형 |
+| e2e/*.spec.mjs, e2e/*.node.mjs, e2e/harness/ | L4 브라우저: 부팅 smoke, 실제 IndexedDB `registerSaveContract`(node:test + Playwright + Vite dev) |
 
 ## 실행
 Node 22.16 이상, `npm ci --ignore-scripts` 후 아래 스크립트. TypeScript 5.8.3, zod 3.25.76(유일한 런타임 의존), vite 8.4.2, @playwright/test 1.63.0 정확 고정, `package-lock.json` 커밋(V0-01).
