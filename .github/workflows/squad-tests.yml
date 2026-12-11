@@ -41,6 +41,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: AS-IS exact-source token and AST equivalence (analysis PR only)
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 276 }}
+        env:
+          ASIS_BASE: 119467e74e241a9af175cdd9c31f68a92defe037
+          ASIS_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          [[ "$ASIS_HEAD" =~ ^[a-f0-9]{40}$ ]] || exit 1
+          git fetch --no-tags origin "$ASIS_BASE" "$ASIS_HEAD"
+          node squad/work/base-remaster/br-c-functional-analysis/verify-asis-equivalence.mjs "$ASIS_BASE" "$ASIS_HEAD"
       - name: 문법 검사
         run: for f in squad/assets/*.js squad/assets/pix/*.js; do node --input-type=module --check < "$f"; done
       - name: 규칙·레벨·봇 밸런스 테스트
