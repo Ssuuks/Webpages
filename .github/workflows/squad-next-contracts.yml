@@ -1,0 +1,22 @@
+name: squad-next contracts
+on:
+  pull_request:
+    paths:
+      - 'squad-next/**'
+      - '.github/workflows/squad-next-contracts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: squad-next
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+      - run: npm run verify

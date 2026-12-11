@@ -1,0 +1,133 @@
+{
+  "source": "../squad/work/base-remaster/BR-C-REQUIREMENTS.md",
+  "note": "Navigational map only. partial-contract does not mean implementation or acceptance PASS. Delivery plan owns milestones.",
+  "groups": [
+    {
+      "ids": [
+        "EV01",
+        "EV02",
+        "DT01"
+      ],
+      "files": [
+        "src/contracts/condition.ts",
+        "src/contracts/catalog.ts"
+      ],
+      "tests": [
+        "tests/catalog.test.mjs"
+      ],
+      "stage": "V0",
+      "status": "partial-contract"
+    },
+    {
+      "ids": [
+        "EV03",
+        "EV07",
+        "VN01",
+        "VN02",
+        "VN03",
+        "VN04",
+        "VN05",
+        "ST03",
+        "AS01"
+      ],
+      "files": [
+        "src/contracts/catalog.ts",
+        "src/contracts/save.ts"
+      ],
+      "tests": [
+        "tests/catalog.test.mjs",
+        "tests/v0-acceptance.test.mjs"
+      ],
+      "stage": "V0",
+      "status": "partial-contract"
+    },
+    {
+      "ids": [
+        "BT01",
+        "BT02",
+        "BT04",
+        "BT06",
+        "GR02",
+        "ST02"
+      ],
+      "files": [
+        "src/contracts/battle.ts",
+        "src/battle/common/math.ts",
+        "src/contracts/save.ts"
+      ],
+      "tests": [
+        "tests/math.test.mjs",
+        "tests/save-contract.suite.mjs",
+        "tests/v0-acceptance.test.mjs"
+      ],
+      "stage": "V0",
+      "status": "partial-contract"
+    },
+    {
+      "ids": [
+        "SV01",
+        "SV02",
+        "SV03",
+        "ST01",
+        "ST04",
+        "GR01"
+      ],
+      "files": [
+        "src/contracts/save.ts",
+        "src/contracts/battle.ts"
+      ],
+      "tests": [
+        "tests/save-contract.suite.mjs",
+        "tests/v0-acceptance.test.mjs"
+      ],
+      "stage": "V0",
+      "status": "partial-contract"
+    },
+    {
+      "ids": [
+        "BT03"
+      ],
+      "files": [
+        "src/contracts/battle.ts"
+      ],
+      "tests": [
+        "tests/v0-acceptance.test.mjs"
+      ],
+      "stage": "V0 L2 skill only",
+      "status": "partial-contract"
+    },
+    {
+      "ids": [
+        "EV04",
+        "EV05",
+        "EV06",
+        "EV08",
+        "BT05",
+        "DF01",
+        "DF02",
+        "DF03",
+        "DF04",
+        "TW01",
+        "TW02",
+        "TW03",
+        "GR03",
+        "GR04",
+        "GR05"
+      ],
+      "files": [],
+      "tests": [],
+      "stage": "V1–V3 per delivery plan",
+      "status": "not-started"
+    },
+    {
+      "ids": [
+        "HL01",
+        "HL02"
+      ],
+      "files": [],
+      "tests": [],
+      "stage": "HOLD per requirements",
+      "status": "hold"
+    }
+  ]
+}

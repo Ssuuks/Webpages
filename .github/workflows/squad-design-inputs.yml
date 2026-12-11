@@ -1,0 +1,57 @@
+name: squad design inputs
+on:
+  pull_request:
+    paths:
+      - 'squad/work/base-remaster/BR-C-DESIGN-INPUTS.*'
+      - 'squad/work/base-remaster/build-design-input.mjs'
+      - 'squad/work/base-remaster/inspect-design-data.mjs'
+      - 'squad/work/base-remaster/inspect-legacy-code.mjs'
+      - 'squad/work/base-remaster/audit-art-metadata.mjs'
+      - 'squad-next/package.json'
+      - '.github/workflows/squad-design-inputs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: node squad/work/base-remaster/build-design-input.mjs --check
+      - name: Render all design packs under bounded source budget
+        run: |
+          for i in 01 02 03 04 05 06 07 08 09 10; do
+            node squad/work/base-remaster/build-design-input.mjs DIP-$i --source --max-source-chars 6000 > /tmp/DIP-$i.md
+            test -s /tmp/DIP-$i.md
+          done
+      - name: Targeted metadata and code locators
+        run: |
+          tool=squad/work/base-remaster/inspect-design-data.mjs
+          node "$tool" --list
+          node "$tool" symbol squad/assets/core.js bossUpdate
+          node "$tool" campaign-cal --at /levels/1
+          node "$tool" cycle-cal --at /cycles/2/levels/1
+          node "$tool" raid-cal --at /rows/1/1
+          node "$tool" raid-d8 --at /1:1
+          node "$tool" dr3-config --at /price --keys
+          node "$tool" scene-index --match id=join_mungchi
+          node "$tool" character-art --match character=penguin --limit 5
+          node "$tool" art-scenes --match sceneID=br_mungchi_bond_01
+          node "$tool" remaster-batch --batch B02 --keys
+          node "$tool" remaster-v13 --match id=soldier
+          node "$tool" bench-sim11 --at /meta --keys
+      - name: Static legacy probes (no legacy execution)
+        run: |
+          npm --prefix squad-next install --ignore-scripts --no-package-lock --no-audit --no-fund
+          node squad/work/base-remaster/inspect-legacy-code.mjs --check
+          node squad/work/base-remaster/inspect-legacy-code.mjs deps squad/assets/core.js castHero
+          node squad/work/base-remaster/inspect-legacy-code.mjs data squad/assets/roster.js HEROES /mungchi/num
+      - name: Art manifest metadata audit (report only)
+        run: |
+          node squad/work/base-remaster/audit-art-metadata.mjs
+          node squad/work/base-remaster/audit-art-metadata.mjs --character penguin

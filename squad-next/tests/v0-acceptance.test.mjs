@@ -1,0 +1,25 @@
+import test from "node:test";
+// Acceptance IDs are all HOLD until real application/adapter/compiler/renderer exists.
+test.todo("V01 HOLD: new game displays approved prologue");
+test.todo("V02 HOLD: skip continues to L1");
+test.todo("V03 HOLD: real move/shoot/gate");
+test.todo("V04 HOLD: real enemy and boss defeat");
+test.todo("V05 HOLD: loss has no stars or Mungchi grant");
+test.todo("V06 HOLD: win grants once and L2 skill has real effect");
+test.todo("V07 HOLD: same seed/input full runner result");
+test.todo("V08 HOLD: interleaved runner instances");
+test.todo("V09 HOLD: render FPS invariance");
+test.todo("V10 HOLD: render/audio RNG isolation");
+test.todo("V11 HOLD: refresh during battle");
+test.todo("V12 HOLD: exit before settlement commit");
+test.todo("V13 HOLD: exit after settlement commit");
+test.todo("V14 HOLD: stale tab and writer epoch");
+test.todo("V15 HOLD: storage error no success UI");
+test.todo("V16 HOLD: legacy storage isolation");
+test.todo("V17 HOLD: draft/reference_only excluded from actual compiled content");
+test.todo("V18 HOLD: approved dialogue/portraits/CG actually displayed");
+test.todo("V19 HOLD: approved fallback actually displayed");
+test.todo("V20 HOLD: town and unrevealed content locked");
+test.todo("V21 HOLD: 390x844 and target mobile input");
+test.todo("V22 HOLD: no fatal error or unbounded run");
+test.todo("SV01 adapter: registerSaveContract against actual IndexedDB; see save-contract.suite.mjs");
