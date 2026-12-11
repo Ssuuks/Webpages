@@ -105,7 +105,10 @@ test('B05: phase 06 invokes skill.cast once only when readiness admits the cast'
  assert.deepEqual(casts,[]);
  s.hero.charge=1;
  step(s,{skill:true,dir:0});step(s,{skill:true,dir:0});
- assert.deepEqual(casts,[{heroId:'mungchi',behavior:'charge-horn',duration:5}]);
+ assert.equal(casts.length,1);
+ const {commands,...facts}=casts[0];
+ assert.deepEqual(facts,{heroId:'mungchi',behavior:'charge-horn',duration:5,level:5});
+ assert.deepEqual(Object.keys(commands),['extend']);
 });
 
 test('B04: hit modifier is active in parent projectile step but no registry leaks after return',async()=>{
@@ -306,5 +309,85 @@ test('B02–B05: battle engine modules carry no elite or boss-pattern content-ID
   const text=await readFile(new URL(`../../assets/battle/${file}.js`,import.meta.url),'utf8');
   assert.doesNotMatch(text,/\.elite\s*[!=]==?\s*'/,file+': elite ID comparison');
   assert.doesNotMatch(text,/patOn\([^)]*'(volley|charge|line|wide|double|drumroll|firespray)'|BOSS_PAT\.\w|pcd\.\w|upOf\(b, '/,file+': boss pattern ID branch');
+  assert.doesNotMatch(text,/\.k\s*[!=]==?\s*'|spLv\([^)]*'|hasSp\(/,file+': special-unit ID branch');
+  assert.doesNotMatch(text,/\.id\s*[!=]==?\s*'|heroV\(s, '|HEROES\.(mungchi|bori|nabi|fox|penguin|cat|sprite|newt|puppy)\b/,file+': hero ID branch or kit-key literal');
  }
+});
+
+test('B05/R07: special-unit level queries resolve Catalog behaviors, so a new special ID counts',async()=>{
+ const {createKits}=await import('../../assets/battle/kits.js');
+ const {battleBehaviors}=await import('../../assets/catalog/combat-data.js');
+ const catalog=compileCombatCatalog([{namespace:'special',id:'special:hawk',source:'fixture',data:{behavior:'marksman'}}],'fixture');
+ const stub=(known)=>new Proxy(known,{get:(o,k)=>k in o?o[k]:(()=>undefined)});
+ const kits=createKits(new Proxy({specialBehavior:battleBehaviors(catalog,'special')},{get:(o,k)=>o[k]}),stub({}));
+ assert.equal(kits.spLvBy({sp:[{k:'medic',lv:3},{k:'hawk',lv:4}]},'marksman'),4);
+ assert.equal(kits.spLvBy({sp:[{k:'sniper',lv:4}]},'marksman'),0,'a legacy ID absent from the Catalog is not a marksman');
+});
+
+test('B05/R07: a new actor ID on a Catalog kit gets that kit\'s passives (penguin range, horn pump)',()=>{
+ const reach=(id,kit,stat)=>{
+  const hero={id,level:5,kitId:'lead-kit:'+kit,stat,star:1,startingChargeFloor:0,cooldownBase:20,cooldownMultiplier:1,durationBase:7,skillRef:{kitId:'lead-kit:'+kit,slot:'active'}};
+  const s=core.newGame(core.prepareLevel(8),{projectedLoadout:{mode:'campaign',hero,supports:[],resonance:{},start:48,fire:2,ammo:null,gun:null}});
+  let far=0;
+  for(let i=0;i<120;i++){core.step(s,{dir:0});for(const b of s.bullets)far=Math.max(far,b.z-s.squad.z);}
+  return far;
+ };
+ const penguin={range:1.3,shell:2};
+ assert.ok(reach('mate:aurora','penguin',penguin)>reach('mate:aurora','cat',{paper:0.5})*1.2);
+ assert.equal(reach('mate:aurora','penguin',penguin),reach('mate:penguin','penguin',penguin));
+});
+
+test('B03–B05 action slots: bounded owner commands only, expiring when the slot returns',async()=>{
+ const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const kept={};
+ const reg=(slot,apply)=>({slot,ordinal:0,owner:'test',apply:(_,facts)=>{assert.ok(Object.isFrozen(facts)&&Object.isFrozen(facts.commands));kept[slot]=facts.commands;return apply(facts);}});
+ // skill.cast: extend lengthens only this cast and is capped at the starting duration
+ const s=core.newGame(core.prepareLevel(8),{start:48,hero:{id:'mungchi',lv:5}});
+ s.hero.charge=1;
+ core.createLegacyBattleShell({},{slots:createModifierSlots([reg('skill.cast',f=>{assert.equal(f.commands.extend(2),2);assert.equal(f.commands.extend(9),3);assert.throws(()=>f.commands.extend(-1),/invalid skill extension/);})])})(s,{skill:true,dir:0});
+ assert.equal(s.hero.T,10);
+ assert.ok(s.hero.act>9.9);
+ assert.throws(()=>kept['skill.cast'].extend(1),/expired skill cast command/);
+ // special.update: haste never drives a cooldown below zero
+ const sp=core.newGame(core.prepareLevel(8),{start:48});
+ sp.squad.sp=[{k:'sniper',lv:1,cd:5},{k:'medic',lv:1,cd:0.2}];
+ core.createLegacyBattleShell({},{slots:createModifierSlots([reg('special.update',f=>{assert.equal(f.count,2);f.commands.haste(1);})])})(sp,{dir:0});
+ assert.ok(Math.abs(sp.squad.sp[0].cd-(4-1/60))<1e-12,'5 s cooldown: haste 1 s, then one tick');
+ assert.equal(sp.squad.sp[1].cd,1,'0.2 s cooldown floors at 0, so the special acts this tick');
+ assert.throws(()=>kept['special.update'].haste(1),/expired special update command/);
+});
+
+test('B03: hazard.hit spare withholds part of a saw loss, never more than the pending loss',async()=>{
+ const {createHazards}=await import('../../assets/battle/hazards.js');
+ const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const {turnContext}=await import('../../assets/battle/turn-context.js');
+ const losses=[];
+ const stub=(known)=>new Proxy(known,{get:(o,k)=>k in o?o[k]:(()=>undefined)});
+ const hz=createHazards(new Proxy({PHYS:{saw:0},SAW2:{bite:0.1,flat:0,rate:0},SAW_HD:1,RELICS:{}},{get:(o,k)=>o[k]}),
+  stub({physOf:()=>({}),lose:(s,k)=>losses.push(k),accrueLoss:()=>0,wardBlock:()=>false,bldOf:()=>({}),hitHalf:()=>1,touches:()=>true,emit:()=>{}}));
+ const s={t:0,squad:{x:0,z:0,n:50},saws:[{id:7,x:0,z:0,xa:-1,xb:1,dir:1,spd:0,w:1}],endless:{bld:{}}};
+ turnContext(s).slots=createModifierSlots([{slot:'hazard.hit',ordinal:0,owner:'test',apply:(_,f)=>{
+  assert.deepEqual([f.kind,f.phase,f.id,f.count],['saw','bite',7,5]);
+  assert.equal(f.commands.spare(2),2);assert.equal(f.commands.spare(9),3);assert.throws(()=>f.commands.spare(0.5),/invalid hazard spare/);
+ }}]);
+ hz.sawsUpdate(s,1);
+ assert.deepEqual(losses,[0]);
+});
+
+test('B04: boss.pattern delay only pushes back active pattern cooldowns',async()=>{
+ const {battleBehaviors,compileCombatCatalog:compile}=await import('../../assets/catalog/combat-data.js');
+ const {BOSS_PAT,BUILD}=await import('../../assets/roster.js');
+ const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const {turnContext}=await import('../../assets/battle/turn-context.js');
+ const bossPatternBehavior=battleBehaviors(compile(),'bossPattern');
+ const opponents=await bareOpponents({bossPatternBehavior,basePattern:()=>undefined,BOSS_PAT,BUILD,BOSS_PAT_UPTEXT:{}},
+  {bossChill:()=>1,rageCd:()=>1,patFree:()=>false,upOf:()=>0,patOn:()=>false});
+ const s={t:3,squad:{x:0,z:0,vx:0,vz:0,n:10},spits:[],foes:[]};
+ turnContext(s).slots=createModifierSlots([{slot:'boss.pattern',ordinal:0,owner:'test',apply:(_,f)=>{
+  assert.deepEqual(f.patterns,['volley']);assert.throws(()=>f.commands.delay(Infinity),/invalid boss pattern delay/);f.commands.delay(2);
+ }}]);
+ const b={pat:['volley'],all:['volley','line'],up:{},pcd:{volley:1,line:4},seen:[],slamCd:5,t:3,x:0,z:40,hp:100,max:100};
+ opponents.bossPatUpdate(s,1,b);
+ assert.ok(Math.abs(b.pcd.volley-(3-1/60))<1e-9);
+ assert.equal(b.pcd.line,4);
 });

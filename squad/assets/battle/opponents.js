@@ -3,21 +3,21 @@ import {DT} from '../kernel/contracts.js';
 import {divAt, laneAt, laneBounds, laneCell, LANE_X} from './terrain.js';
 import {clamp, overlap} from '../kernel/math.js';
 import {touches, hitHalf, SQUAD_DEPTH, SOLDIER_HP, REACT_FAR, VMAX, ACCEL, EDGE, moveTimeFrom, ROAD, slamFairWarn} from './geometry.js';
-import {runBattleSlot,turnContext} from './turn-context.js';
+import {runBattleSlot,runActionSlot,commandAmount,turnContext} from './turn-context.js';
 import {rand} from '../kernel/rng.js';
 
 // B04 rule execution. Bound once at the composition root; no reverse import into core.
 export function createOpponents(rules, ports) {
-  const {eliteBehavior, bossPatternBehavior, basePattern, AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR, BOSS_GAP, BOSS_KNOCK, BOSS_PAT, BOSS_PAT_UPTEXT, BOSS_TRACK, BUILD, ELITE, ENH, FOE2, FOE_BASE, FOE_HX, FX_BOSS, FX_FREEZE, FX_NEW, HEROES, kitBehaviorOf, opponentBehavior, MUTATIONS, NABI_CAP, OBSTACLES, PET_CHEER, PET_CHEER_CD, PET_CHEER_E, POOL_LIFE, POOL_R, POOL_T, RELICS, SLAM_HIT, SLAM_OTHER, SPIT_LANE_Z, SPIT_OVER, SPIT_R, SPIT_T, SPIT_WAIT, SP_EVO, SP_LV_CAP, SUMMON_FIRST, SUMMON_FLANK_HP, SUMMON_FLANK_Z, SUMMON_HP, TRAP3, UNLOCK, WAKE, awk, facilityMoveRate, fx2Val}=rules;
-  const {finishBattle, recordBossTime, drainCell, beginArena, countBattleStat, recordArenaEntry, recordArenaHealing, recordKill, rushShots, rescheduleVolley, spawnProp, spawnFlame, spawnPool, finishEndlessBoss,acidPool, blastFoe, blastWorld, bldBossHp, bldOf, bldSpeed, bossChill, bossPats, chargeHero, crateHitOf, cureKill, cycBoss, dmgLog, dps, drumBlast, emit, enhN, foeLeftover, fxBoom, fxDeath, fxV, gain, heroDmg, heroV, inFireAt, knS, lanes, legK2, legOn, lose, lxAt, meshAdd, mutLv, patFree, patOn, petBy, petEnd, petOver, petPr, physOf, radiusFor, rageCd, relicOn, sawAt, segAcc, segInfo, shieldMul, slamHits, spLv, specialsOn, upOf, wardBlock}=ports;
+  const {eliteBehavior, specialBehavior, kitKeyOf, bossPatternBehavior, basePattern, AMMO, BONUS_CAP, BOSS_FIRST_SLAM, BOSS_FLOOR, BOSS_GAP, BOSS_KNOCK, BOSS_PAT, BOSS_PAT_UPTEXT, BOSS_TRACK, BUILD, ELITE, ENH, FOE2, FOE_BASE, FOE_HX, FX_BOSS, FX_FREEZE, FX_NEW, HEROES, kitBehaviorOf, opponentBehavior, MUTATIONS, NABI_CAP, OBSTACLES, PET_CHEER, PET_CHEER_CD, PET_CHEER_E, POOL_LIFE, POOL_R, POOL_T, RELICS, SLAM_HIT, SLAM_OTHER, SPIT_LANE_Z, SPIT_OVER, SPIT_R, SPIT_T, SPIT_WAIT, SP_EVO, SP_LV_CAP, SUMMON_FIRST, SUMMON_FLANK_HP, SUMMON_FLANK_Z, SUMMON_HP, TRAP3, UNLOCK, WAKE, awk, facilityMoveRate, fx2Val}=rules;
+  const {finishBattle, recordBossTime, drainCell, beginArena, countBattleStat, recordArenaEntry, recordArenaHealing, recordKill, rushShots, rescheduleVolley, spawnProp, spawnFlame, spawnPool, finishEndlessBoss,acidPool, blastFoe, blastWorld, bldBossHp, bldOf, bldSpeed, bossChill, bossPats, chargeHero, crateHitOf, cureKill, cycBoss, dmgLog, dps, drumBlast, emit, enhN, foeLeftover, fxBoom, fxDeath, fxV, gain, heroDmg, heroV, inFireAt, knS, lanes, legK2, legOn, lose, lxAt, meshAdd, mutLv, patFree, patOn, petBy, petEnd, petOver, petPr, physOf, radiusFor, rageCd, relicOn, sawAt, segAcc, segInfo, shieldMul, slamHits, spLv, spLvBy, specialsOn, upOf, wardBlock}=ports;
 
   function legacyBossBonus(s) { const q=s.squad;
       // 특수병·영웅이 보스에게 더 줄 수 있는 몫: 병사 화력의 +BONUS_CAP까지(나비는 레벨마다 +NABI_CAP, 저격수·로켓병·화염병은 Lv1 위 레벨마다 +SP_LV_CAP)
       let up = 0;
-      for (const m of q.sp) if (m.k !== 'medic') up += (m.lv || 1) - 1;
+      for (const m of q.sp) if (specialBehavior(m.k) !== 'medic') up += (m.lv || 1) - 1;
       const Bb = s.endless && s.endless.bld;
       const cap = BONUS_CAP + (s.hero && kitBehaviorOf(s.hero) === 'support-marksman' ? NABI_CAP * (Math.min(5, s.hero.lv) - 1) : 0) + (Bb ? BUILD.spBoss : SP_LV_CAP) * up
-        + (Bb && spLv(q, 'sniper') >= BUILD.evo ? SP_EVO.sniper.cap : 0);   // 저격수 Lv5 거물 사냥: 보스전 추가 피해 한도
+        + (Bb && spLvBy(q, 'marksman') >= BUILD.evo ? SP_EVO.sniper.cap : 0);   // 저격수 Lv5 거물 사냥: 보스전 추가 피해 한도
       const base = runBattleSlot(s,'boss.bonusCap',cap,{units:q.n,tier:q.tier}) * dps(q.n, q.tier, s.fireLv);
       s.boss.bonus = Math.min(s.boss.bonus + base * DT, base * 1.5);
   }
@@ -316,7 +316,7 @@ export function createOpponents(rules, ports) {
     if (eliteKind === 'freeze') { if (by === 'gun') dmg *= TRAP3.ice.gun; }   // 81절 얼음 좀비: 총알 ×0.7(폭발 ×2는 blastFoe)
     if (by === 'gun') {
       const B = bldOf(s);
-      if (s.hero && kitBehaviorOf(s.hero) === 'contact-counter' && f.z - s.squad.z <= HEROES.fox.num.reach) dmg *= heroV(s, 'fox', 'near', s.hero.lv);   // 단계 4 모루 '원투'
+      if (s.hero && kitBehaviorOf(s.hero) === 'contact-counter' && f.z - s.squad.z <= HEROES[kitKeyOf(s.hero)].num.reach) dmg *= heroV(s, kitKeyOf(s.hero), 'near', s.hero.lv);   // 단계 4 모루 '원투'
       if (B && B.gt === 'rifle' && legOn(s, 'rifle')) { const L = ENH.rifle.legend; f.stk = Math.min(L.max * legK2(s, 'rifle'), (f.stk || 0) + L.step); dmg *= 1 + f.stk; }   // 34절 소총 전설 '집중 사격'
     }
     dmg=runBattleSlot(s,'damage.hit',dmg,{targetId:f.id,targetKind:f.kind,hp:f.hp,source:by,tag});
@@ -414,7 +414,10 @@ export function createOpponents(rules, ports) {
   }
 
   function bossPatUpdate(s, R, b) {
-    runBattleSlot(s,'boss.pattern',undefined,{time:s.t,phase:b.ph??0,hp:b.hp});
+    // boss.pattern: delay(sec) pushes back every active pattern cooldown; it cannot fire a pattern.
+    runActionSlot(s,'boss.pattern',{time:s.t,phase:b.ph??0,hp:b.hp,patterns:Object.freeze(b.pat.slice())},{
+      delay:sec=>{ commandAmount(sec,'boss pattern delay'); for (const k of b.pat) if (b.pcd[k] != null) b.pcd[k] += sec; },
+    });
     const q = s.squad;
     if (b.calm > 0) b.calm -= DT;
     const chill = bossChill(s, b);

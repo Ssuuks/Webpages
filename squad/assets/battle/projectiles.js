@@ -2,7 +2,7 @@ import {allocateBattleId} from './state.js';
 import {clamp, overlap} from '../kernel/math.js';
 import {DT} from '../kernel/contracts.js';
 import {rand} from '../kernel/rng.js';
-import {runBattleSlot,turnContext} from './turn-context.js';
+import {runBattleSlot,runActionSlot,hasBattleSlot,commandAmount,turnContext} from './turn-context.js';
 
 // B02 rule execution. Bound once at the composition root; no reverse import into core.
 export function createProjectiles(rules, ports) {
@@ -151,25 +151,22 @@ export function createProjectiles(rules, ports) {
   // The target-specific command cannot expose a writable target or BattleState.
   const hpDrop=(o,apply)=>{const before=Math.max(0,o.hp);apply();return before-Math.max(0,o.hp);};
   function projectileImpact(s,b,kind,target,applyDamage) {
-    if(!turnContext(s).slots?.has('projectile.impact'))return;
+    if(!hasBattleSlot(s,'projectile.impact'))return;
     const alive=()=>kind==='boss'?target.hp>0:kind==='gate'?!target.done:!!target.alive;
-    let active=true;
     const damage=amount=>{
-      if(!active)throw new Error('expired projectile impact command');
-      if(!Number.isFinite(amount)||amount<0)throw new TypeError('invalid projectile impact damage');
+      commandAmount(amount,'projectile impact damage');
       if(amount===0||!alive())return 0;
       const context=turnContext(s), previous=context.noFx;
       if(kind==='foe'&&b.th)context.noFx=1;
       try {return applyDamage(amount);} finally {context.noFx=previous;}
     };
-    try {runBattleSlot(s,'projectile.impact',undefined,Object.freeze({
+    runActionSlot(s,'projectile.impact',{
       targetKind:kind,targetId:target.id??null,
       ...(kind==='foe'?{foeId:target.id}:{}),
       alive:alive(),hp:kind==='gate'?null:Math.max(0,target.hp),
       ...(kind==='boss'?{budget:Math.max(0,target.bonus||0)}:{}),
       damage:b.dmg,x:b.x,z:b.z,first:!b.th,
-      commands:Object.freeze({damage})
-    }));} finally {active=false;}
+    },{damage});
   }
 
   function bulletsUpdate(s) {

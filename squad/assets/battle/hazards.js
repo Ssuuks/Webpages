@@ -1,4 +1,4 @@
-import {runBattleSlot} from './turn-context.js';
+import {runActionSlot,commandAmount} from './turn-context.js';
 import {MARK_AHEAD, LANES} from './terrain.js';
 import {SQUAD_DEPTH, hitHalf, SOLDIER_HP, touches} from './geometry.js';
 import {overlap, clamp} from '../kernel/math.js';
@@ -101,6 +101,16 @@ export function createHazards(rules, ports) {
     }
   }
 
+  // hazard.hit: squad loss from a hazard before it is applied. spare(n) withholds up to the
+  // pending integer loss; it cannot add loss or touch other state. Returns the loss to apply.
+  function hazardHit(s, kind, phase, h, count) {
+    let spared = 0;
+    runActionSlot(s,'hazard.hit',{kind,phase,id:h.id,count,x:h.x,z:h.z,units:s.squad.n},{
+      spare:n=>{ const take=Math.min(commandAmount(n,'hazard spare',true),count-spared); spared+=take; return take; },
+    });
+    return count - spared;
+  }
+
   function sawsUpdate(s, R) {
     const q = s.squad;
     const B = physOf(s);
@@ -119,13 +129,12 @@ export function createHazards(rules, ports) {
         if (wardBlock(s, 'saw', w.id, w.x, w.z)) continue;   // 방패막(유물): 구간마다 처음 닿은 톱날 하나
         if (B && !w.bit && q.n > 0) {   // 49절: 처음 닿는 순간 한 입 — 스치기만 해도, 가속돼 빨리 지나가도 이만큼은 잃는다
           w.bit = 1;
-          const k = Math.max(1, Math.round(q.n * SAW2.bite));
-          runBattleSlot(s,'hazard.hit',undefined,{kind:'saw',id:w.id,count:k});
+          const k = hazardHit(s, 'saw', 'bite', w, Math.max(1, Math.round(q.n * SAW2.bite)));
           emit(s, { t: 'sawBite', n: k, x: w.x, z: w.z });
           lose(s, k, 'saw', w.x, w.z);
         }
         const k = accrueLoss(s, (B ? SAW2.flat + SAW2.rate * q.n : 4 + 0.35 * q.n) * DT);
-        if (k) lose(s, k, 'saw', w.x, w.z);
+        if (k) lose(s, hazardHit(s, 'saw', 'contact', w, k), 'saw', w.x, w.z);
       }
     }
   }

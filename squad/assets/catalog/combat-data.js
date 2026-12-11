@@ -15,6 +15,8 @@ const eliteProfiles = {
   toxic:'toxic', split:'split', shield:'shield', bomb:'explode', cart:'cart', leap:'leap',
   healer:'heal', thief:'steal', firez:'fire', mole:'burrow', cannon:'cannon', ice:'freeze',
 };
+// Special-unit IDs are roster.UNITS keys (squad.sp[].k); behaviors name the R07 special rule.
+const specialProfiles = {medic:'medic', sniper:'marksman', rocket:'rocket', flame:'flamer'};
 // Boss pattern IDs are roster.BOSS_PAT keys (cooldown/state/cue keys stay those IDs);
 // behaviors name the R05 pattern rule. Each product behavior has one pattern; basePattern
 // resolves it where the boss list does not carry it (base slam, endless road patterns).
@@ -30,6 +32,7 @@ export const combatSchemas = {
   kit: {fields:{behavior:{type:'enum',values:Object.values(profiles)}}},
   opponent: {fields:{behavior:{type:'enum',values:['walk','heavy','ranged']}}},
   elite: {fields:{behavior:{type:'enum',values:Object.values(eliteProfiles)}}},
+  special: {fields:{behavior:{type:'enum',values:Object.values(specialProfiles)}}},
   bossPattern: {fields:{behavior:{type:'enum',values:Object.values(bossPatternProfiles)}}},
   weapon: {fields:{pattern:{type:'enum',values:weaponKinds}, upgradeCurve:{type:'enum',values:weaponKinds}}},
 };
@@ -43,12 +46,13 @@ const entries = (namespace, source, table) => Object.entries(table).map(([id,beh
 export const kitDefinitions = entries('kit','roster.js#HEROES',profiles);
 export const opponentDefinitions = entries('opponent','core.js#FOE_BASE',foeProfiles);
 export const eliteDefinitions = entries('elite','roster.js#ELITE+combat-tuning.js#TRAP3/FOE2',eliteProfiles);
+export const specialDefinitions = entries('special','roster.js#UNITS',specialProfiles);
 export const bossPatternDefinitions = entries('bossPattern','roster.js#BOSS_PAT',bossPatternProfiles);
 export const ammoDefinitions = Object.entries(AMMO_NUM).map(([id,definition])=>({
   namespace:'ammo',id:'ammo:'+id,source:'roster.js#AMMO',
   data:Object.fromEntries(ammoNumbers.filter(key=>Object.hasOwn(definition,key)).map(key=>[key,definition[key]])),
 }));
-export const combatDefinitions = [...weaponDefinitions,...kitDefinitions,...opponentDefinitions,...eliteDefinitions,...bossPatternDefinitions,...ammoDefinitions];
+export const combatDefinitions = [...weaponDefinitions,...kitDefinitions,...opponentDefinitions,...eliteDefinitions,...specialDefinitions,...bossPatternDefinitions,...ammoDefinitions];
 
 export function compileCombatCatalog(definitions=combatDefinitions, profile='product') {
   return compileCatalog({schemaVersion:1,rulesVersion:1,profile,definitions},{schemas:combatSchemas});
