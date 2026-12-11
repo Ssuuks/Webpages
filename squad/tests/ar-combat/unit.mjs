@@ -44,7 +44,12 @@ test('B03: signed addition, unit gain, caps, ceil and left-owned boundary', () =
 test('B04: BattleStep threats use the composed contact resolver and existing bite path',async()=>{
  const {createModifierSlots}=await import('../../assets/battle/slots.js');
  let contacts=0;
- const slots=createModifierSlots([{slot:'enemy.contactCounter',ordinal:0,owner:'test',apply:()=>{contacts++;return true;}}]);
+ const slots=createModifierSlots([{slot:'enemy.contactCounter',ordinal:0,owner:'test',apply:(_,facts)=>{
+   assert.deepEqual(Object.keys(facts).sort(),['counter','eligible']);
+   assert.ok(Object.isFrozen(facts));
+   assert.equal(facts.eligible,false);
+   contacts++;return true;
+ }}]);
  const a=core.newGame(core.prepareLevel(1),{start:50});
  a.foes=[{id:999,kind:'grunt',x:0,z:a.squad.z+0.01,hp:20,max:20,r:0.6,spd:0,awake:true,alive:true}];
  const b=core.restore(core.snapshot(a));
@@ -130,4 +135,23 @@ test('B03: poison fog carries fractions and reports loss without owning troop co
  assert.equal(q.n,60);
  assert.deepEqual(losses,[1]);
  assert.equal(q.fogAcc,0);
+});
+
+
+test('BattleStep mode slot registrations receive narrow facts, never a battle object',async()=>{
+ const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const seen=[];
+ const check=(name,keys,result)=>({slot:name,ordinal:0,owner:'test',apply:(_,facts)=>{
+   assert.deepEqual(Object.keys(facts),keys);
+   assert.ok(Object.isFrozen(facts));
+   seen.push(name);
+   return result;
+ }});
+ const step=core.createLegacyBattleShell({}, {slots:createModifierSlots([
+   check('move.lateralScale',['bootScale'],1),
+   check('advance.front',['advanceFront'],false),
+   check('facility.step',['stepFacilities'],undefined),
+ ])});
+ step(core.newGame(core.prepareLevel(1),{start:50}),{dir:1});
+ assert.deepEqual(seen,['move.lateralScale','advance.front','facility.step']);
 });

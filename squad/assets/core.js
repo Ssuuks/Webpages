@@ -3794,25 +3794,60 @@ function gain(s, k, x, z, why) {
 // Temporary B01 substitution shell. Legacy IDs and mode rules below belong to
 // their original owners until B02–B05/G01–G03 extraction. Never import core from battle/*.
 const legacySlots = createModifierSlots([
- {slot:'move.lateralScale',ordinal:0,owner:'G02',apply:(_,{state:s})=>s.endless && s.endless.bld && relicOn(s,'boots') ? (s.squad.boost ? RELICS.boots.pad : RELICS.boots.v) : 1},
- {slot:'terrain.forkPeek',ordinal:0,owner:'G02',apply:(_,{state:s,divider:d})=>forkPeek(s,d)},
- {slot:'terrain.crossing',ordinal:0,owner:'G02',apply:(_,{state:s,push})=>ladderUse(s,push)},
- {slot:'advance.front',ordinal:0,owner:'G03',apply:(_,{state:s})=>{if(!s.raid?.front)return false;advanceRaidFront(s);return true;}},
- {slot:'facility.step',ordinal:0,owner:'G03',apply:(_,{state:s,squad:q})=>{if(s.raid?.facilityState)stepRaidFacilities(s,{hit:(f,d,id)=>hitFoe(s,f,d,'facility',id),bossHit:(b,d,id)=>{dmgLog(s,id,Math.min(d,b.hp));b.hp-=d;b.hitT=s.t;},gain:(n,id)=>gain(s,n,q.x,q.z,id)});}},
+ {slot:'move.lateralScale',ordinal:0,owner:'G02',apply:(_,{bootScale})=>bootScale},
+ {slot:'terrain.forkPeek',ordinal:0,owner:'G02',apply:(_,{readReward})=>readReward()},
+ {slot:'terrain.crossing',ordinal:0,owner:'G02',apply:(_,{tryCross})=>tryCross()},
+ {slot:'advance.front',ordinal:0,owner:'G03',apply:(_,{advanceFront})=>advanceFront()},
+ {slot:'facility.step',ordinal:0,owner:'G03',apply:(_,{stepFacilities})=>stepFacilities()},
  {slot:'gate.gainBonus',ordinal:0,owner:'B05',apply:(bonus,{hasPet,operation,rally})=>hasPet && (operation==='add'||operation==='mul') ? bonus+rally() : bonus},
- {slot:'enemy.contactCounter',ordinal:0,owner:'B05',apply:(_,{s,f,R,breach})=>{if(!breach && s.hero && kitBehaviorOf(s.hero) === 'contact-counter' && s.hero.act>0 && f.kind!=='spit'){counterHit(s,f,R);return true;}return false;}},
- {slot:'enemy.contactCost',ordinal:0,owner:'B05',apply:(cost,{s})=>s.hero && kitBehaviorOf(s.hero) === 'charge-horn' && s.endless && s.endless.bld ? Math.max(1,Math.round(cost*(1-heroV(s,'mungchi','guard',s.hero.lv)))) : cost},
- {slot:'enemy.contactCost',ordinal:1,owner:'G02',apply:(cost,{s,f,fx})=>f.slowT>s.t && fx && s.endless.bld && fx.frost ? Math.max(1,Math.round(cost*fx2Val('frost',fx.frost).loss)) : cost},
- {slot:'enemy.contactCost',ordinal:2,owner:'G02',apply:(cost,{s,f})=>f.slowT>s.t && legOn(s,'frost') ? Math.max(1,Math.round(cost*(1-frostArmor(s)))) : cost},
- {slot:'enemy.contactCost.earlyAction',ordinal:0,owner:'G02',apply:(_,{s,f})=>{if(f.slowT>s.t && legOn(s,'frost'))emit(s,{t:'shatter',x:f.x,z:f.z,r:1.2,k:2});}},
- {slot:'enemy.contactCost.final',ordinal:0,owner:'G02',apply:(cost,{s,q})=>legOn(s,'flame') && s.flames && s.flames.some(zn=>inFire(zn,q.x,q.z)) ? Math.max(1,Math.round(cost*(1-ENH.flame.legend.v))) : cost},
- {slot:'enemy.contactPreLoss.medic',ordinal:0,owner:'G02',apply:(_,{s,f})=>f.slowT>s.t && s.endless && s.endless.bld && comboOn(s,'frostMedic')},
- {slot:'enemy.contactPreLoss.facility',ordinal:0,owner:'G03',apply:(cost,{s,f})=>s.raid?.facilityState?absorbFacilityContact(s,cost,f.x,f.z):cost},
- {slot:'enemy.contactPreLoss.facilityAction',ordinal:0,owner:'G03',apply:(_,{s,f,breach,cost})=>{if(s.raid?.facilityState&&breach)damageFacilityOnBreach(s,cost,f.x,f.z);}},
- {slot:'enemy.contactPostLoss.shatter',ordinal:0,owner:'G02',apply:(_,{s,f,fx})=>{if(f.slowT>s.t && s.endless && s.endless.bld && fx.frost){const sh=(enhN(s,'frost','r')?ENH.frost.rare.v*enhV(s,'frost','r'):0)+fx2Val('frost',fx.frost).shatter;if(sh>0){fxBoom(s,f.x,f.z,1.6,f.max*sh,f);emit(s,{t:'shatter',x:f.x,z:f.z,r:1.6,k:enhN(s,'frost','r')});}}}},
- {slot:'enemy.contactPostLoss.medic',ordinal:0,owner:'G02',apply:(_,{s,q,cost,medic})=>{if(medic && s.squad.n>0){const hc=Math.max(1,Math.round(cost*comboV('frostMedic',true)));s.stats.healed+=hc;gain(s,hc,q.x,q.z,'heal');emit(s,{t:'heal',n:hc,x:q.x,z:q.z});}}}
+ {slot:'enemy.contactCounter',ordinal:0,owner:'B05',apply:(_,{eligible,counter})=>{if(!eligible)return false;counter();return true;}},
+ {slot:'enemy.contactCost',ordinal:0,owner:'B05',apply:(cost,{guard})=>guard===null?cost:Math.max(1,Math.round(cost*(1-guard)))},
+ {slot:'enemy.contactCost',ordinal:1,owner:'G02',apply:(cost,{frostLoss})=>frostLoss===null?cost:Math.max(1,Math.round(cost*frostLoss))},
+ {slot:'enemy.contactCost',ordinal:2,owner:'G02',apply:(cost,{frostArmorBonus})=>frostArmorBonus===null?cost:Math.max(1,Math.round(cost*(1-frostArmorBonus)))},
+ {slot:'enemy.contactCost.earlyAction',ordinal:0,owner:'G02',apply:(_,{shatter})=>shatter()},
+ {slot:'enemy.contactCost.final',ordinal:0,owner:'G02',apply:(cost,{flameCover})=>flameCover?Math.max(1,Math.round(cost*(1-ENH.flame.legend.v))):cost},
+ {slot:'enemy.contactPreLoss.medic',ordinal:0,owner:'G02',apply:(_,{medic})=>medic},
+ {slot:'enemy.contactPreLoss.facility',ordinal:0,owner:'G03',apply:(cost,{absorb})=>absorb(cost)},
+ {slot:'enemy.contactPreLoss.facilityAction',ordinal:0,owner:'G03',apply:(_,{recordBreach})=>recordBreach()},
+ {slot:'enemy.contactPostLoss.shatter',ordinal:0,owner:'G02',apply:(_,{shatter})=>shatter()},
+ {slot:'enemy.contactPostLoss.medic',ordinal:0,owner:'G02',apply:(_,{heal})=>heal()}
 ]);
+// Bind legacy contact reads and actions in the composition root. Slot providers
+// receive no mutable battle, opponent, squad or mode object.
+function contactSlotFacts(name,{s,f,q,fx,breach,R},{cost,medic}) {
+  const slowed=()=>f.slowT>s.t;
+  switch(name) {
+    case 'enemy.contactCounter':
+      return Object.freeze({eligible:!breach&&!!s.hero&&kitBehaviorOf(s.hero)==='contact-counter'&&s.hero.act>0&&f.kind!=='spit',
+        counter:()=>counterHit(s,f,R)});
+    case 'enemy.contactCost':
+      return Object.freeze({
+        guard:s.hero&&kitBehaviorOf(s.hero)==='charge-horn'&&s.endless&&s.endless.bld?heroV(s,'mungchi','guard',s.hero.lv):null,
+        frostLoss:slowed()&&fx&&s.endless.bld&&fx.frost?fx2Val('frost',fx.frost).loss:null,
+        frostArmorBonus:slowed()&&legOn(s,'frost')?frostArmor(s):null});
+    case 'enemy.contactCost.earlyAction':
+      return Object.freeze({shatter:()=>{if(slowed()&&legOn(s,'frost'))emit(s,{t:'shatter',x:f.x,z:f.z,r:1.2,k:2});}});
+    case 'enemy.contactCost.final':
+      return Object.freeze({flameCover:!!(legOn(s,'flame')&&s.flames&&s.flames.some(zn=>inFire(zn,q.x,q.z)))});
+    case 'enemy.contactPreLoss.medic':
+      return Object.freeze({medic:!!(slowed()&&s.endless&&s.endless.bld&&comboOn(s,'frostMedic'))});
+    case 'enemy.contactPreLoss.facility':
+      return Object.freeze({absorb:cost=>s.raid?.facilityState?absorbFacilityContact(s,cost,f.x,f.z):cost});
+    case 'enemy.contactPreLoss.facilityAction':
+      return Object.freeze({recordBreach:()=>{if(s.raid?.facilityState&&breach)damageFacilityOnBreach(s,cost,f.x,f.z);}});
+    case 'enemy.contactPostLoss.shatter':
+      return Object.freeze({shatter:()=>{
+        if(!slowed()||!s.endless?.bld||!fx.frost)return;
+        const sh=(enhN(s,'frost','r')?ENH.frost.rare.v*enhV(s,'frost','r'):0)+fx2Val('frost',fx.frost).shatter;
+        if(sh>0){fxBoom(s,f.x,f.z,1.6,f.max*sh,f);emit(s,{t:'shatter',x:f.x,z:f.z,r:1.6,k:enhN(s,'frost','r')});}
+      }});
+    case 'enemy.contactPostLoss.medic':
+      return Object.freeze({heal:()=>{if(medic&&s.squad.n>0){const hc=Math.max(1,Math.round(cost*comboV('frostMedic',true)));s.stats.healed+=hc;gain(s,hc,q.x,q.z,'heal');emit(s,{t:'heal',n:hc,x:q.x,z:q.z});}}});
+    default:throw new RangeError('unexpected contact slot '+name);
+  }
+}
 const legacyContactPorts=Object.freeze({
+ slotFacts:contactSlotFacts,
  bite:({s,f})=>{f.alive=false;emit(s,{t:'bite',kind:f.kind,x:f.x,z:f.z});},
  baseCost:({f})=>contactCost(f.hp),
  bomb:({s,f,q},cost)=>{if(f.elite==='bomb'){cost+=Math.max(1,Math.round(q.n*FOE2.bomb.hit));bombBlast(s,f,true);}return cost;},
@@ -3820,7 +3855,36 @@ const legacyContactPorts=Object.freeze({
  lose:({s,f},cost)=>lose(s,cost,s.phase==='arena'?'summon':f.elite==='bomb'?'bomb':f.kind==='brute'?'brute':'foe',f.x,f.z)
 });
 function legacyBossBonus(...args) { return opponents.legacyBossBonus(...args); }
+const noBoots=Object.freeze({bootScale:1});
+const withBoots=Object.freeze({bootScale:RELICS.boots.v});
+const withBoostedBoots=Object.freeze({bootScale:RELICS.boots.pad});
+const noFront=Object.freeze({advanceFront:()=>false});
+const noFacilities=Object.freeze({stepFacilities:()=>{}});
+function modeSlotFacts(name,s,arg) {
+  switch(name) {
+    case 'move.lateralScale':
+      return s.endless?.bld&&relicOn(s,'boots')?(s.squad.boost?withBoostedBoots:withBoots):noBoots;
+    case 'terrain.forkPeek':
+      return Object.freeze({readReward:()=>{
+        const p=forkPeek(s,arg);
+        return p?Object.freeze({reward:Object.freeze({...p.reward})}):null;
+      }});
+    case 'terrain.crossing':
+      return Object.freeze({tryCross:()=>ladderUse(s,arg)});
+    case 'advance.front':
+      return !s.raid?.front?noFront:Object.freeze({advanceFront:()=>{advanceRaidFront(s);return true;}});
+    case 'facility.step':
+      return !s.raid?.facilityState?noFacilities:Object.freeze({stepFacilities:()=>{
+        const q=s.squad;
+        stepRaidFacilities(s,{hit:(f,d,id)=>hitFoe(s,f,d,'facility',id),
+          bossHit:(b,d,id)=>{dmgLog(s,id,Math.min(d,b.hp));b.hp-=d;b.hitT=s.t;},
+          gain:(n,id)=>gain(s,n,q.x,q.z,id)});
+      }});
+    default:throw new RangeError('unexpected mode slot '+name);
+  }
+}
 const legacyStepPorts=Object.freeze({
+ modeFacts:modeSlotFacts,
  capFor:s=>capFor(s),prepareLegacyCap:cap=>{RCAP=cap;},offerFrozen:s=>!!(s.endless&&s.endless.offer),logTick:s=>lxTick(s),
  recordSpecialPeak:s=>{const q=s.squad;if (s.endless && q.sp.length) { const pk = s.stats.spPk || (s.stats.spPk = {}); for (const m of q.sp) if ((m.lv || 1) > (pk[m.k] | 0)) pk[m.k] = m.lv || 1; }   // 플레이 기록 v2: 판 동안 가장 높았던 특수병 레벨(떠나도 남는다)
  },
@@ -3940,7 +4004,24 @@ function acidPer(...args) { return projectiles.acidPer(...args); }
 /* 산성 웅덩이(부식 Lv10 · 전설 '용해'): 무너진 벽·죽은 거구 자리에 poolT초 — 안의 좀비에게 0.5초마다 1겹 */
 function acidPool(...args) { return projectiles.acidPool(...args); }
 /* 치료: 잡은 좀비(보스 졸개는 Lv5 집단 치료부터)가 확률로 사람으로 — 구간 기준 병력 B(k)의 unit씩, 구간마다 cap까지 */
-const cureBk = (e) => Math.max(60, segBk(e.seg));
+// G02 compatibility ports: same persisted fields, no mutable ledger returned to B02.
+function openCureWindow(s) {
+  const e = s.endless;
+  if (e.cureSeg !== e.seg) { e.cureSeg = e.seg; e.cureN = 0; e.cureAcc = 0; }
+  return {basis:Math.max(60, segBk(e.seg)), credited:e.cureN, carry:e.cureAcc || 0};
+}
+function creditCure(s, carry, credited) {
+  const e = s.endless;
+  e.cureAcc = carry;
+  if (credited !== null) e.cureN = credited;
+}
+function tickBolt(s, period, dt) {
+  const e = s.endless;
+  const next = (e.boltT ?? period) - dt;
+  const due = next <= 0;
+  e.boltT = due ? period : next;
+  return due;
+}
 function cureKill(...args) { return projectiles.cureKill(...args); }
 /* 매 틱(개편 판 · 새 탄을 가진 판): 부식 겹의 피해·녹아내림·산성 웅덩이, 전격 Lv10 뇌운 */
 function fxNewUpdate(...args) { return projectiles.fxNewUpdate(...args); }
@@ -5158,7 +5239,7 @@ const projectiles = createProjectiles({catalog:combatCatalog, BOSS_HIT, BUILD, B
  frostTarget:(...a)=>opponents.frostTarget(...a), acidTarget:(...a)=>opponents.acidTarget(...a),
  acidProp:(...a)=>hazards.acidProp(...a), acidPoolCooldown:(...a)=>opponents.acidPoolCooldown(...a),
  bossProjectileBase:(...a)=>opponents.bossProjectileBase(...a), bossProjectileFlash:(...a)=>opponents.bossProjectileFlash(...a),
- blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, cureBk, dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen });
+ blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, openCureWindow, creditCure, tickBolt, spawnFlame:(...a)=>kits.spawnFlame(...a), dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen });
 
 // B03 composition: legacy mode facts/commands are bridged here until their owners are extracted.
 const hazards = createHazards({FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}, { countBattleStat, markSawContact:(...a)=>opponents.markSawContact(...a), acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock });

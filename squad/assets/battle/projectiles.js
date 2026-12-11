@@ -7,7 +7,7 @@ import {runBattleSlot,turnContext} from './turn-context.js';
 // B02 rule execution. Bound once at the composition root; no reverse import into core.
 export function createProjectiles(rules, ports) {
   const {catalog, BOSS_HIT, BUILD, BULLET_RANGE, BULLET_SPEED, COMBOS, ENH, FX_CHAIN, FX_CHAIN_MAX, FX_HEAT, FX_NEW, OBSTACLES, PET_CRIT, PET_FAR, PET_FAR_AVG, PET_WIDE, PET_WIDE_AVG, PHYS, PIERCE_MAX, RELICS, VOLLEY_HZ, WEAPON, comboV, enhStr, facilitySupplyRate, fx2Val, fxVal, gunVal, legK}=rules;
-  const {bossAcidDamage, incrementProc, pushTarget,blastPushTarget,frostTarget,acidTarget,acidProp,acidPoolCooldown,bossProjectileBase,bossProjectileFlash,blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, cureBk, dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen}=ports;
+  const {bossAcidDamage, incrementProc, pushTarget,blastPushTarget,frostTarget,acidTarget,acidProp,acidPoolCooldown,bossProjectileBase,bossProjectileFlash,blastWorld, bldOf, cellShot, chargeHero, comboK, comboOn, openCureWindow, creditCure, tickBolt, spawnFlame, dmgLog, doorMul, emit, enhN, enhV, fxBossK, fxOf, fxV, gain, heroDmg, heroRange, hitBossBonus, hitFoe, hitProp, inFire, legK2, legKs, legOn, meshAdd, mkMuzzleZ, petBy, petOver, petPr, physOf, relicOn, shieldMul, shutOpen}=ports;
   const ammo = new Map(catalog.list('ammo').map(({id,data})=>[id.slice('ammo:'.length),data]));
   const weapons = new Map(catalog.list('weapon').map(({id,data})=>[id.slice('weapon:'.length),data]));
 
@@ -299,18 +299,17 @@ export function createProjectiles(rules, ports) {
     const e = s.endless, fx = e.fx;
     const v = fx2Val('cure', fx.cure);
     if (s.phase === 'arena' && !v.mass) return;
-    if (e.cureSeg !== e.seg) { e.cureSeg = e.seg; e.cureN = 0; e.cureAcc = 0; }
-    const Bk = cureBk(e), cap = Bk * v.cap;
-    if (e.cureN >= cap) return;
+    const {basis, credited, carry} = openCureWindow(s);
+    const cap = basis * v.cap;
+    if (credited >= cap) return;
     const big = f.kind === 'brute' || !!f.elite;
     const w = (f.kind === 'brute' ? v.brute : 1) * (big && enhN(s, 'cure', 'r') ? ENH.cure.rare.n * enhStr(enhN(s, 'cure', 'r')) : 1);
     const p = v.p * legKs(s, 'cure') * (comboOn(s, 'cureMedic') ? 1 + comboV('cureMedic', !!bldOf(s)) * comboK(s, 'cureMedic') : 1);
-    e.cureAcc = (e.cureAcc || 0) + p * w;
-    if (e.cureAcc < 1) return;
-    const k = Math.floor(e.cureAcc);
-    e.cureAcc -= k;
-    const n = Math.max(1, Math.min(k * Math.max(1, Math.round(Bk * FX_NEW.cure.unit)), Math.ceil(cap - e.cureN)));
-    e.cureN += n;
+    const next = carry + p * w;
+    if (next < 1) { creditCure(s, next, null); return; }
+    const k = Math.floor(next);
+    const n = Math.max(1, Math.min(k * Math.max(1, Math.round(basis * FX_NEW.cure.unit)), Math.ceil(cap - credited)));
+    creditCure(s, next - k, credited + n);
     gain(s, n, f.x, f.z, 'cure');
     if (s.hero && legOn(s, 'cure')) chargeHero(s, ENH.cure.legend.v * legK2(s, 'cure'));   // 34절 전설 '영웅의 귀환'
     emit(s, { t: 'cure', n, x: f.x, z: f.z });
@@ -345,20 +344,17 @@ export function createProjectiles(rules, ports) {
         if (!s.acids.length) delete s.acids;
       }
     }
-    if (fx.shock && fx2Val('shock', fx.shock).bolt) {   // 뇌운(Lv10 · 전설 '천둥 신'): boltCd초마다 가장 촘촘한 무리에 벼락
-      e.boltT = (e.boltT ?? FX_NEW.shock.boltCd) - DT;
-      if (e.boltT <= 0) {
-        e.boltT = FX_NEW.shock.boltCd;
-        const q = s.squad, R2 = FX_NEW.shock.boltR ** 2;
-        const live = s.foes.filter((f) => f.alive && f.z > q.z && f.z - q.z < 30);
-        let best = null, bn = 0;
-        for (const f of live) { let n = 0; for (const o of live) if ((o.x - f.x) ** 2 + (o.z - f.z) ** 2 <= R2) n++; if (n > bn) { bn = n; best = f; } }
-        if (best) {
-          const G = gunOf(s), d = dps(q.n, q.tier, s.fireLv) * (G ? G.v.dmg : 1) * legKs(s, 'shock');
-          const x = best.x, z = best.z;
-          for (const o of live) if (o.alive && (o.x - x) ** 2 + (o.z - z) ** 2 <= R2) hitFoe(s, o, d, 'chain', 'shock');
-          emit(s, { t: 'bolt', x, z, r: FX_NEW.shock.boltR });
-        }
+    // 뇌운(Lv10 · 전설 '천둥 신'): boltCd초마다 가장 촘촘한 무리에 벼락.
+    if (fx.shock && fx2Val('shock', fx.shock).bolt && tickBolt(s, FX_NEW.shock.boltCd, DT)) {
+      const q = s.squad, R2 = FX_NEW.shock.boltR ** 2;
+      const live = s.foes.filter((f) => f.alive && f.z > q.z && f.z - q.z < 30);
+      let best = null, bn = 0;
+      for (const f of live) { let n = 0; for (const o of live) if ((o.x - f.x) ** 2 + (o.z - f.z) ** 2 <= R2) n++; if (n > bn) { bn = n; best = f; } }
+      if (best) {
+        const G = gunOf(s), d = dps(q.n, q.tier, s.fireLv) * (G ? G.v.dmg : 1) * legKs(s, 'shock');
+        const x = best.x, z = best.z;
+        for (const o of live) if (o.alive && (o.x - x) ** 2 + (o.z - z) ** 2 <= R2) hitFoe(s, o, d, 'chain', 'shock');
+        emit(s, { t: 'bolt', x, z, r: FX_NEW.shock.boltR });
       }
     }
   }
@@ -472,7 +468,7 @@ export function createProjectiles(rules, ports) {
     const rb = enhV(s, 'burst', 'r');
     if (rb && (!s.flames || s.flames.length < 12)) {   // 희귀 강화 '불씨 폭발': 폭발한 자리에 잠깐 불
       const zn = { id: allocateBattleId(s), x: f.x, z: f.z, w: v.r * 1.4, len: v.r * 1.4, t: ENH.burst.rare.t, T: ENH.burst.rare.t, d: b.dmg * v.splash * 2 * rb, lv: 1, src: 'ember' };
-      (s.flames || (s.flames = [])).push(zn);
+      spawnFlame(s, zn);
       emit(s, { t: 'flame', id: zn.id, x0: f.x, z0: f.z, x: zn.x, z: zn.z, w: zn.w, len: zn.len, T: zn.T, lv: 1, boss: false });
     }
   }
