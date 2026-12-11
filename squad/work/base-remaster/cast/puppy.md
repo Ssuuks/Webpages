@@ -1,6 +1,6 @@
 # BR3 짤랑(puppy) — 새로운 취미
 
-**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 30/당시 27세. 축제 마지막 날 표를 팔고 이후 공원 매표·기념품 업무 지속. 폐쇄 뒤 생계 HOLD, 대침식 뒤 물자 확보/거래. 뭉치 옛 동료 기억 일부 유지; 마지막 표·반전 가드. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
+**#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 30/당시 27세. 축제 마지막 날 표를 팔고 이후 공원 매표·기념품 업무 지속. 폐쇄 뒤 생계 HOLD, 대침식 뒤 물자 확보/거래. P06 현재 익숙한 매표소를 물자 보관·거래 거점으로 활용; 폐쇄 기간 내내 거기서 표를 팔거나 혼자 고립된 것은 아님. 정확한 이동·생계 경로 HOLD. 뭉치 옛 동료 기억 일부 유지; 마지막 표·반전 가드. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 
 기준 main e15d562863dd4e82280dbd0e5a358a3961c009fa. #169·#170 머지 및 기존 8인 429블록 확인. #165 별도 열린 능력 백로그의 짤랑 보급 후보 유지(5bf7c65a). 사용자 승인 수전노·얀데레형으로 집필; 밝은 표정과 수집·집착의 반전 코미디를 살린다. 이 파일은 문서 후보이며 제품 변경/구현 승인 아님.
 
@@ -42,24 +42,24 @@
 
 ```yaml
 sceneID: "br_puppy_discover"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P06","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"p06_direction_approved","anchor":"C1-P06 L5","notes":["NPC discovery/settlement and combat grant independent; skip does not block facts."],"flowCandidate":"M"}
 owner: "puppy"
 status: "proposed"
-runtimeMapping: "신규 L53 카드 전 후보; 표시 큐 HOLD"
+runtimeMapping: "L5 승리 뒤 필수 발견, 안전 귀환 NPC 정착; BR-C 표시/사실 이행 HOLD"
 event: "discover"
-condition: "1회차 L53 카드 후보 AND NOT joined(puppy)"
+condition: "C1-P06 L5 victory AND NPC discovery not yet recorded"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "1회차 L53 진입; 기존 출격/재도전 불변"
+cycleLStars: "C1-P06 L5 승리, 별·전투 소유 무관"
 location: "공원 매표소"
-cast: ["narr","puppy"]
+cast: ["narr","puppy","mungchi"]
 purpose: "영업 중"
-conflictActionDecision: ["기존 또는 제안 상황","영업 중","대사/행동으로 캐릭터 표현"]
-lines: [{"who":"narr","text":"불 꺼진 매표소 창구에 손으로 쓴 영업 중 팻말이 걸려 있다."},{"who":"puppy","text":"어서 오세요! 오늘은 줄이 없어서 바로 입장하실 수 있어요~"},{"who":"puppy","text":"표는 안 잃어버리셨죠? 잃어버리셨으면 두 장째예요!"}]
+conflictActionDecision: ["익숙한 매표소에서 물자 거래","옛 동료와 재회","마을로 자발적으로 이동"]
+lines: [{"who":"narr","text":"불 꺼진 매표소 창구에 손으로 쓴 영업 중 팻말이 걸려 있다. 안쪽에는 보급품 상자가 쌓여 있다."},{"who":"puppy","text":"어서 오세요! 오늘은 줄이 없어서 바로 입장하실 수 있어요~"},{"who":"puppy","text":"어머, 뭉치? 퍼레이드 뭉치가 대장이 됐어?"},{"who":"mungchi","text":"짤랑! …맞다, 너 여기서 표 팔았었지. 아직도 팔고 있었냐!"},{"who":"puppy","text":"표는 이제 안 팔아. 요즘은 물건 갖다 놓고 필요한 사람한테 팔지. 창구야 익숙하니까 쓰는 거고."},{"who":"mungchi","text":"야, 우리 마을에 가자! 거긴 손님 많아."},{"who":"puppy","text":"…몇 명인데?"},{"who":"narr","text":"뭉치가 웃으며 마을 이야기를 들려준다. 짤랑이 보급품 상자와 동전 지갑을 챙긴다."},{"who":"puppy","text":"좋아요! 물건 필요한 분들한테 갖다 드리고 제 가게도 다시 열래요."},{"who":"puppy","text":"아, 표 있으세요? 농담이에요. 들어와요!"}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
-estimatedReadingSeconds: 14
-skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
-variants: "선행 컷 미지원 시 생략, 합류에 회상 지문 한 줄만."
+estimatedReadingSeconds: 39
+skipReplay: "스킵 허용. NPC 발견·안전 귀환 정착은 열람 비의존; 다시보기 무보상."
+variants: "배경/소품 없으면 초상+지문으로 매표소·재회·자발적 이동을 전달. 하루 이름/약속 금지. 전투 지급 없음."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
@@ -71,49 +71,49 @@ sceneID: "join_puppy"
 placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C2-P01","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"H"}
 owner: "puppy"
 status: "proposed"
-runtimeMapping: "SCENES.join_puppy 기존 when.join"
-event: "optional_town_pair"
-condition: "joined(puppy) AND dueScenes(after join) AND NOT seen(join_puppy)"
-requiredJoins: ["puppy","mungchi"]
+runtimeMapping: "C2 전투 지급 장면; 정확 앵커 HOLD"
+event: "join"
+condition: "C2 approved combat grant(puppy) AND NOT seen(join_puppy)"
+requiredJoins: ["puppy"]
 requiredSeen: []
-cycleLStars: "maxL>53, 기존 소급 포함"
-location: "공원 매표소"
+cycleLStars: "C2 전투 지급의 승인된 진행 조건; 정확 앵커 HOLD"
+location: "마을 상점 또는 안전한 광장"
 cast: ["narr","puppy","mungchi"]
-purpose: "손님이 왔다"
-conflictActionDecision: ["기존 또는 제안 상황","손님이 왔다","대사/행동으로 캐릭터 표현"]
-lines: [{"who":"narr","text":"공원 매표소. 불 꺼진 창구 안에서 누가 손을 흔든다."},{"who":"puppy","text":"어서 오세요~ 어머, 뭉치? 퍼레이드 뭉치가 대장이 됐어?"},{"who":"mungchi","text":"너 아직도 표 팔고 있었냐! 마을로 가자!"},{"who":"puppy","text":"마을이요? 손님은 있어요? 물건 둘 자리도요?"},{"who":"narr","text":"짤랑이 창구 안의 보급품 상자와 동전 지갑을 챙긴다."},{"who":"puppy","text":"좋아요! 물건 필요한 분들한테 갖다 드리고 제 가게도 다시 열래요."},{"who":"puppy","text":"아, 표 있으세요? 농담이에요. 들어와요!"}]
+purpose: "보급 담당에서 출격 동료로"
+conflictActionDecision: ["이미 마을에서 보급을 담당","출격 부대의 보급 필요","자발적 전투 합류"]
+lines: [{"who":"narr","text":"짤랑이 출격 준비를 하는 부대원들에게 보급품을 건네고 동전 지갑을 챙긴다."},{"who":"puppy","text":"단골님, 이번엔 저도 같이 갈게요."},{"who":"mungchi","text":"가게는 어쩌고?"},{"who":"puppy","text":"현장에 가 봐야 손님들이 뭘 필요로 하는지 알죠! 가게는 걱정 마."},{"who":"puppy","text":"자, 오늘부터는 출격 서비스도 합니다~"}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
-estimatedReadingSeconds: 29
+estimatedReadingSeconds: 18
 skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
-variants: "뭉치 실제 소유 불충족 복구 경로는 compact에서 이름 생략; 기존 지급/큐 유지. '마지막 표예요'는 영업 농담도 고백으로 오인될 수 있어 교정 후보."
+variants: "C1 매표소 재회·정착 재생 없음. 전투 지급은 C2 milestone, 읽기와 독립; 가게 서비스 중단·신규 출장 비용 없음."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 originalLine: "공원 매표소. 불 꺼진 창구 안에서 누가 손을 흔든다. / 마지막 표예요~ …어머, 뭉치? / 퍼레이드 뭉치가 대장이 됐어? …표 있으세요? 농담이에요. 들어와요."
-compactFallback: "어머, 뭉치? 마을에 손님이 있다고요? 물건 챙겨 갈게요! …표 있으세요? 농담이에요."
+compactFallback: "단골님, 이번엔 저도 같이 갈게요. 오늘부터는 출격 서비스도 합니다~"
 ```
 
 ### br_puppy_settle — 첫 진열
 
 ```yaml
 sceneID: "br_puppy_settle"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-P06","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"H"}
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"p06_direction_approved","anchor":"C1-P06 L10","notes":["NPC discovery/settlement and combat grant independent; skip does not block facts."],"flowCandidate":"M"}
 owner: "puppy"
 status: "proposed"
-runtimeMapping: "신규 정착 큐 HOLD"
+runtimeMapping: "L10 승리 뒤 상점·보급 안내; NPC 정착 L5와 독립"
 event: "settle"
-condition: "joined(puppy) AND seen(join_puppy) AND 현장 가능·비경보"
-requiredJoins: ["puppy"]
-requiredSeen: ["join_puppy"]
-cycleLStars: "기존 maxL>53·실제 소유, 명시된 공개/회차 조건 유지"
+condition: "C1-P06 L10 victory AND NPC settled(puppy)"
+requiredJoins: []
+requiredSeen: []
+cycleLStars: "C1-P06 L10, 별·전투 소유·발견 실제 열람 무관"
 location: "shop1 가능 시; loading 또는 광장 대체"
-cast: ["narr","puppy"]
+cast: ["narr","puppy","cat"]
 purpose: "첫 진열"
 conflictActionDecision: ["기존 또는 제안 상황","첫 진열","대사/행동으로 캐릭터 표현"]
-lines: [{"who":"narr","text":"짤랑이 보급품을 종류별로 쌓고 잘 보이는 쪽에 이름표를 붙인다."},{"who":"puppy","text":"이쪽은 지금 필요한 것, 저쪽은 여분이에요. 섞어 두면 장사 망해요!"},{"who":"narr","text":"주민에게 물건을 건네고 짤랑이 가게 팻말을 반듯하게 세운다."},{"who":"puppy","text":"자, 단골님 한 분 확보! 이제부터 시작이에요~"}]
+lines: [{"who":"narr","text":"짤랑이 보급품을 종류별로 쌓고 잘 보이는 쪽에 이름표를 붙인다."},{"who":"puppy","text":"이쪽은 지금 필요한 것, 저쪽은 여분이에요. 섞어 두면 장사 망해요!"},{"who":"cat","text":"필요한 보급품 목록은 제가 정리해 드리겠습니다."},{"who":"puppy","text":"어머, 이렇게 좋은 고객님이!"},{"who":"cat","text":"마을 공동 보급품입니다. 고객이 아니라…."},{"who":"puppy","text":"그럼 장부부터 같이 볼까요?"},{"who":"narr","text":"주민에게 물건을 건네고 짤랑이 가게 팻말을 반듯하게 세운다."},{"who":"puppy","text":"자, 단골님 한 분 확보! 이제부터 시작이에요~"}]
 cue: "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
-estimatedReadingSeconds: 19
-skipReplay: "기존 표시/스킵 계약 유지; 신규 선택 장면 읽기 전용. 지급·인연·정산 중복 없음."
-variants: "현장/소품 미지원 시 초상·지문 또는 미채택. 늦은 해금에도 독립 성립; 다시보기는 당시 맥락 읽기 전용."
+estimatedReadingSeconds: 30
+skipReplay: "스킵/다시보기 무보상. 상점 접근은 L10 milestone, 장면 열람과 독립."
+variants: "현장/소품 미지원 시 초상+지문, 상점 안내는 생략하지 않음. 신규 거래/재고 효과 없음."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 ```
