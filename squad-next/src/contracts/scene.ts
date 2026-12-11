@@ -24,7 +24,8 @@ export function beatsOf(steps: readonly Step[]): readonly Beat[] {
   return out;
 }
 
-export type VisualRef = Readonly<{ assetId: string | null; fallbackId: string | null }>;
+/** slot id (registry entry); fallbacks are resolved by AssetPort from the registry entry */
+export type VisualRef = Readonly<{ assetId: string }>;
 export type PresentationFrame = Readonly<{
   beat: number; total: number; finished: boolean;
   background: VisualRef | null; cg: VisualRef | null; music: string | null;
@@ -46,9 +47,9 @@ export function frameAt(steps: readonly Step[], beat: number): PresentationFrame
   for (let i = 0; i < end; i++) {
     const s = steps[i]!;
     switch (s.kind) {
-      case "background": background = { assetId: s.assetId, fallbackId: s.fallbackId }; break;
-      case "cg": cg = s.assetId === null && s.fallbackId === null ? null : { assetId: s.assetId, fallbackId: s.fallbackId }; break;
-      case "music": music = s.assetId; break;
+      case "background": background = s.assetId === null ? null : { assetId: s.assetId }; break;
+      case "cg": cg = s.assetId === null ? null : { assetId: s.assetId }; break;
+      case "music": music = s.cueId; break;
       case "fade": fade = s.to; break;
       default: break;
     }

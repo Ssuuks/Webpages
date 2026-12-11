@@ -5,7 +5,8 @@
  *
  * Ownership of values: narrative/cast owners → scenes/speakers/ambient/hints; growth policy owner →
  * conditions/grants/caps; balance owner → numeric tables (status "provisional" only in dev profile);
- * art director → asset rows (adopted only). Engine code never hardcodes any of these values.
+ * art director → asset registry (compiled from the art delivery manifest: approved bindings only).
+ * Engine code never hardcodes any of these values.
  * See squad/work/base-remaster/br-c-design/01-data-contract.md for field semantics and ranges.
  */
 import { z } from "zod";
@@ -171,7 +172,7 @@ export const AmmoDefSchema = z.object({
     z.object({ kind: z.literal("condition"), unlock: cond }).strict(),
     z.object({ kind: z.literal("development"), developmentId: ref("development") }).strict(),
   ]),
-  reveal: cond, iconId: ref("asset:ui").nullable(), source: SourceRefSchema,
+  reveal: cond, iconId: ref("asset:icon").nullable(), source: SourceRefSchema,
 }).strict();
 export const SpecialDefSchema = z.object({
   id: defId("special"), name: Text, role: z.enum(["medic", "sniper", "rocket", "flame"]),
@@ -239,10 +240,10 @@ export const GrowthRulesSchema = z.object({
   upgradeTracks: z.array(UpgradeTrackSchema),
   source: SourceRefSchema,
 }).strict();
-export const CurrencyDefSchema = z.object({ id: defId("currency"), name: Text, iconId: ref("asset:ui").nullable(), source: SourceRefSchema }).strict();
+export const CurrencyDefSchema = z.object({ id: defId("currency"), name: Text, iconId: ref("asset:icon").nullable(), source: SourceRefSchema }).strict();
 export const ItemDefSchema = z.object({
   id: defId("item"), name: Text, kind: z.enum(["blueprint", "note", "material", "consumable"]),
-  reveal: cond, iconId: ref("asset:ui").nullable(), source: SourceRefSchema,
+  reveal: cond, iconId: ref("asset:icon").nullable(), source: SourceRefSchema,
 }).strict();
 /** Per row (legacy core.js coinsFor L7452 shape): amount = Math.round((base + perStar*stars
  * + perKills*floor(kills/killDiv)) * (100+coinGainPct)/100) + (addCollected ? collectedCoins : 0)
@@ -406,11 +407,11 @@ export const CardEffectSchema = z.discriminatedUnion("kind", [
 ]);
 export const CardSchema = z.object({
   id: defId("card"), rarity: z.enum(["common", "rare", "epic", "legend"]), effect: CardEffectSchema,
-  maxStacks: Pos, weight: Pos, unlock: cond, iconId: ref("asset:ui").nullable(), source: SourceRefSchema,
+  maxStacks: Pos, weight: Pos, unlock: cond, iconId: ref("asset:icon").nullable(), source: SourceRefSchema,
 }).strict();
 export const RelicSchema = z.object({
   id: defId("relic"), name: Text, effects: z.array(CardEffectSchema).min(1), weight: Pos, unlock: cond, reveal: cond,
-  iconId: ref("asset:ui").nullable(), source: SourceRefSchema,
+  iconId: ref("asset:icon").nullable(), source: SourceRefSchema,
 }).strict();
 export const SynergySchema = z.object({
   id: defId("synergy"), requires: z.array(ref("card")).min(2), effects: z.array(CardEffectSchema).min(1), source: SourceRefSchema,
@@ -445,7 +446,14 @@ export const AmbientLineSchema = z.object({
 }).strict();
 
 /* ---------------- scenes ---------------- */
-const assetRef = (k: "cg" | "background" | "portrait" | "sound" | "music") => ref(`asset:${k}` as RefKind);
+const assetRef = (k: "cg" | "background" | "portrait") => ref(`asset:${k}` as RefKind);
+/** Audio cue: the platform synth plays code-generated sound (`synth`: symbol in the AudioPort cue
+ * table, ported from the legacy audio/music modules) or an approved audio slot (`assetKey`). Exactly
+ * one is set. The art delivery manifest does not own synth cues (ART-HANDOFF-CONTRACT §4). */
+export const AudioCueSchema = z.object({
+  id: defId("audio-cue"), kind: z.enum(["sound", "music"]),
+  synth: Id.nullable(), assetKey: ref("asset:audio").nullable(), source: SourceRefSchema,
+}).strict().refine(c => (c.synth === null) !== (c.assetKey === null), "audio cue needs exactly one of synth/assetKey");
 export const SceneStepSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("say"), speakerId: ref("speaker"), portraitId: assetRef("portrait").nullable(),
     expression: Id.nullable(), text: Text }).strict(),
@@ -453,10 +461,13 @@ export const SceneStepSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("center"), text: Text }).strict(),
   z.object({ kind: z.literal("emphasis"), text: Text }).strict(),
   z.object({ kind: z.literal("countdown"), from: Nat, to: Nat }).strict(),
-  z.object({ kind: z.literal("background"), assetId: assetRef("background").nullable(), fallbackId: assetRef("background").nullable() }).strict(),
-  z.object({ kind: z.literal("cg"), assetId: assetRef("cg").nullable(), fallbackId: assetRef("cg").nullable() }).strict(),
-  z.object({ kind: z.literal("sound"), assetId: assetRef("sound") }).strict(),
-  z.object({ kind: z.literal("music"), assetId: assetRef("music").nullable() }).strict(),
+  /** assetId = registry entry id = art delivery assetKey (logical slot). null = no image. Fallbacks
+   * live in the registry entry (art binding), not in the step. A slot whose binding is HOLD compiles
+   * to null in dev and fails the release check (DIP-01 §4). */
+  z.object({ kind: z.literal("background"), assetId: assetRef("background").nullable() }).strict(),
+  z.object({ kind: z.literal("cg"), assetId: assetRef("cg").nullable() }).strict(),
+  z.object({ kind: z.literal("sound"), cueId: ref("audio-cue") }).strict(),
+  z.object({ kind: z.literal("music"), cueId: ref("audio-cue").nullable() }).strict(),
   z.object({ kind: z.literal("fade"), to: z.enum(["black", "white", "clear"]), ms: Nat }).strict(),
   z.object({ kind: z.literal("fx"), effect: z.enum(["shake", "flash"]), ms: Nat }).strict(),
   z.object({ kind: z.literal("choice"), options: z.array(z.object({
@@ -490,19 +501,80 @@ export const SceneDefSchema = z.object({
 }).strict();
 export type SceneDef = DeepReadonly<z.infer<typeof SceneDefSchema>>;
 
-/* ---------------- assets (runtime registry: ADOPTED rows only) ---------------- */
-export const ASSET_KINDS = ["portrait", "cg", "background", "sprite", "ui", "sound", "music", "atlas"] as const;
-export const NormRect = z.object({ x: Frac, y: Frac, w: Frac, h: Frac }).strict();
+/* ---------------- assets (runtime registry compiled from the art delivery manifest) ----------------
+ * Source: squad/art-concepts/ART-DELIVERY.json (art director owns it; ART-HANDOFF-CONTRACT/SCHEMA).
+ * One entry per logical slot (`assetKey`) whose binding is APPROVED_ASSET / APPROVED_FALLBACK /
+ * OMIT_APPROVED. HOLD slots and unapproved renditions never enter the registry. File facts come from
+ * the asset audit tool (bytes/sha256/dimensions); no model reads image content.
+ * Collision is decided by battle rules (enemy/boss/kit radius in the projection), never by art. Art may
+ * supply `render.hitArea` only to ALIGN the drawn body with that collision size. */
+export const ASSET_KINDS = ["portrait", "fullbody", "cutin", "cg", "background", "sprite", "atlas",
+  "icon", "vfx", "ui", "font", "audio"] as const;
+export type AssetKind = (typeof ASSET_KINDS)[number];
+const PosReal = Real.refine(v => v > 0, "positive");
+/** art-side label (not a catalog reference): delivery values are copied verbatim, e.g. "C1-P01" */
+const Tag = z.string().min(1).max(96).refine(v => v.trim() === v, "untrimmed label");
+/** integer px rect [x, y, w, h] in the source image, origin top-left */
+export const PxRect = z.tuple([Nat, Nat, Pos, Pos]);
+/** normalized point [x, y] in 0..1 (anchor: 0,0 top-left; 0.5,1 = feet) */
+export const NormPoint = z.tuple([Frac, Frac]);
+/** normalized rect [x, y, w, h] in 0..1 of the displayed image */
+export const NormRect = z.tuple([Frac, Frac, Frac, Frac]);
+export const AssetFileSchema = z.object({
+  /** deployed relative URI under public/ (copied + hashed by the asset tool) */
+  uri: RelPath,
+  mime: z.enum(["image/webp", "image/png", "image/jpeg", "audio/ogg", "audio/mpeg", "audio/wav", "font/woff2", "application/json"]),
+  bytes: Pos, sha256: Sha256Hex, width: Pos.nullable(), height: Pos.nullable(),
+}).strict();
+export const AssetRenderSchema = z.object({
+  fit: z.enum(["contain", "cover", "stretch", "native"]).nullable(),
+  cropRect: PxRect.nullable(), anchor: NormPoint.nullable(), focalPoint: NormPoint.nullable(),
+  textSafeArea: NormRect.nullable(),
+  /** display size only. world-m = battle/town world units (same as projection x/z); css-px = UI */
+  worldSize: z.object({ width: PosReal, height: PosReal, unit: z.enum(["world-m", "css-px"]) }).strict().nullable(),
+  /** collision-alignment area inside the displayed image/frame (normalized). The renderer scales the
+   * sprite so this area matches the projection radius/width; null → anchor + worldSize. Not used by sims. */
+  hitArea: NormRect.nullable(),
+  layer: Tag.nullable(), alpha: z.enum(["opaque", "transparent"]).nullable(), filter: z.enum(["nearest", "linear"]).nullable(),
+}).strict();
+/** Frame rects + named clips. Clip timing is display only; fire/hit/attack timing is battle rules. */
+export const AssetAnimationSchema = z.object({
+  frames: z.array(z.object({ id: Tag, rect: PxRect, anchor: NormPoint, durationMs: PosReal }).strict()).min(1),
+  clips: z.array(z.object({ id: Tag, sequence: z.array(Tag).min(1), loop: z.boolean(),
+    facing: Tag.nullable(), pose: Tag.nullable() }).strict()).min(1),
+}).strict();
+export const AssetSemanticSchema = z.object({
+  /** actorId must be the catalog (cast) actor id; art aliases (e.g. moru) are mapped in the delivery */
+  subjectId: Tag, actorId: ref("actor").nullable(), sceneId: Tag.nullable(), regionId: Tag.nullable(),
+  variant: Tag.nullable(), expression: Tag.nullable(), outfit: Tag.nullable(), pose: Tag.nullable(),
+  facing: Tag.nullable(), tier: Tag.nullable(), state: Tag.nullable(), level: Nat.nullable(),
+}).strict();
+/** How a slot is presented. asset = approved rendition; alias = approved fallback to another slot;
+ * portrait_text / silhouette / neutral = renderer built-in presentations (no image); omit = approved
+ * absence. Meaning of the three built-ins is confirmed with the art director (DIP-09 §4). */
+export const AssetUseSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("asset"), /** = delivery assetId (rendition; new file → new id) */ renditionId: Text, file: AssetFileSchema, render: AssetRenderSchema,
+    animation: AssetAnimationSchema.nullable(), semantic: AssetSemanticSchema }).strict(),
+  z.object({ kind: z.literal("alias"), key: Id }).strict(),
+  z.object({ kind: z.enum(["portrait_text", "silhouette", "neutral", "omit"]) }).strict(),
+]);
+export type AssetUse = z.infer<typeof AssetUseSchema>;
+/** alias targets: same kind, or these display-compatible kinds */
+export const ASSET_ALIAS_COMPAT: Readonly<Record<AssetKind, readonly AssetKind[]>> = {
+  portrait: [], fullbody: ["portrait"], cutin: ["fullbody", "portrait"], cg: ["background"], background: [],
+  sprite: ["atlas"], atlas: ["sprite"], icon: ["ui"], vfx: [], ui: ["icon"], font: [], audio: [],
+};
 export const AssetDefSchema = z.object({
-  id: Id, kind: z.enum(ASSET_KINDS), path: RelPath, mediaType: z.enum(["webp", "png", "jpeg", "ogg", "mp3", "wav", "json"]),
-  sha256: Sha256Hex, bytes: Pos, width: Pos.nullable(), height: Pos.nullable(),
-  frames: z.object({ cols: Pos, rows: Pos, count: Pos, fps: Real.nullable(),
-    animations: z.array(z.object({ id: Id, from: Nat, to: Nat, loop: z.boolean() }).strict()) }).strict().nullable(),
-  anchor: z.object({ x: Frac, y: Frac }).strict().nullable(), crop: NormRect.nullable(), hitbox: NormRect.nullable(),
-  actorId: ref("actor").nullable(), expression: Id.nullable(), outfit: Id.nullable(),
-  /** codex/thumbnail visibility. Scenes may show it when played; galleries require reveal true. */
-  reveal: cond, fallbackId: Id.nullable(),
-  adoption: z.object({ status: z.literal("adopted"), ref: Text }).strict(),
+  /** = delivery assetKey (logical slot, e.g. portrait.mungchi.default.neutral). Every *Id / assetId
+   * asset reference in the catalog names this slot id, never a file name or a rendition id. */
+  id: Id, kind: z.enum(ASSET_KINDS),
+  demand: z.object({ demandId: Text, scope: z.enum(["V0", "V1", "V2", "V3"]), priority: z.enum(["P0", "P1", "P2"]),
+    required: z.boolean() }).strict(),
+  use: AssetUseSchema,
+  /** codex/gallery visibility compiled from binding.visibilityRef ("public" → always). Scenes may
+   * show the slot while played; galleries require reveal true (VN05). */
+  reveal: cond,
+  /** path = delivery manifest, anchor = demandId, approvalRef = binding approval, status approved */
   source: SourceRefSchema,
 }).strict();
 export type AssetDef = z.infer<typeof AssetDefSchema>;
@@ -559,6 +631,7 @@ export const CatalogSchema = z.object({
   relationship: RelationshipRulesSchema.nullable().default(null),
   ambient: z.array(AmbientLineSchema).default([]),
   scenes: z.array(SceneDefSchema).default([]),
+  audioCues: z.array(AudioCueSchema).default([]),
   assets: z.array(AssetDefSchema).default([]),
 }).strict();
 export type Catalog = DeepReadonly<z.infer<typeof CatalogSchema>>;
@@ -652,25 +725,43 @@ export function parseCatalog(input: unknown): Catalog {
     if (s.repeat === "repeat" && !["after-win", "alarm", "camp", "town-pool"].includes(s.trigger.kind))
       fail("repeat scene needs a per-event trigger: " + s.id);
     for (const v of s.variants) for (const st of v.steps) {
-      if ((st.kind === "cg" || st.kind === "background") && st.assetId !== null && st.assetId === st.fallbackId) fail("self fallback: " + s.id);
       if (st.kind === "choice") {
         const o = new Set(st.options.map(x => x.id));
         if (o.size !== st.options.length) fail("duplicate choice option: " + s.id);
       }
     }
   }
-  // assets: fallback kind matches and no cycles
+  // assets: alias targets exist with a compatible kind and never cycle; renditions are self-consistent
   const assets = new Map(c.assets.map(a => [a.id, a]));
   for (const a of c.assets) {
     const seen = new Set<string>([a.id]);
-    let cur = a.fallbackId;
-    while (cur !== null) {
-      const f = assets.get(cur);
-      if (!f || f.kind !== a.kind) fail("asset fallback reference: " + a.id);
-      if (seen.has(cur)) fail("asset fallback cycle: " + a.id);
-      seen.add(cur); cur = f.fallbackId;
+    let cur: AssetDef = a;
+    while (cur.use.kind === "alias") {
+      const f = assets.get(cur.use.key);
+      if (!f || (f.kind !== a.kind && !ASSET_ALIAS_COMPAT[a.kind].includes(f.kind))) fail("asset alias reference: " + a.id);
+      if (seen.has(f.id)) fail("asset alias cycle: " + a.id);
+      seen.add(f.id); cur = f;
     }
-    if (a.frames && a.frames.count > a.frames.cols * a.frames.rows) fail("frame count exceeds grid: " + a.id);
+    const u = a.use;
+    if (u.kind !== "asset") continue;
+    const isImage = u.file.mime.startsWith("image/");
+    if (isImage !== (u.file.width !== null && u.file.height !== null)) fail("image dimensions: " + a.id);
+    const inside = (r: readonly number[]) => !isImage || (r[0]! + r[2]! <= u.file.width! && r[1]! + r[3]! <= u.file.height!);
+    if (u.render.cropRect && !inside(u.render.cropRect)) fail("crop outside image: " + a.id);
+    if (u.animation) {
+      const frames = new Set<string>();
+      for (const f of u.animation.frames) {
+        if (frames.has(f.id)) fail("duplicate frame: " + a.id + "/" + f.id);
+        frames.add(f.id);
+        if (!inside(f.rect)) fail("frame outside image: " + a.id + "/" + f.id);
+      }
+      const clips = new Set<string>();
+      for (const cl of u.animation.clips) {
+        if (clips.has(cl.id)) fail("duplicate clip: " + a.id + "/" + cl.id);
+        clips.add(cl.id);
+        for (const fid of cl.sequence) if (!frames.has(fid)) fail("clip frame reference: " + a.id + "/" + cl.id);
+      }
+    }
   }
   // feature conditions may not reference features cyclically
   const featureCond = new Map(c.features.map(f => [f.id, f.unlock]));

@@ -10,7 +10,8 @@
 | 게임플레이 데이터 원본 | `squad-next/content/data/*.json`(stages/encounters/enemies/bosses/kits/economy/defense/endless/village) | 엔진 데이터 담당. 수치는 HL01: provisional(dev) → 사용자 승인 후 approved |
 | 원본 목록·고정 해시 | `squad-next/content/sources.json`, `content/catalog.lock.json` | 엔진(자동 생성 lock) |
 | 장면 runtime 블록 | 서사 소유 원본(`squad/lore/cast/*.md`, `SCENARIO.md` 등) 안의 `runtime:` | **서사 총괄/전담**(엔진은 읽기만) |
-| 채택 에셋 행 | 아트 총괄 runtime adoption manifest(경로는 아트 총괄 지정) | **아트 총괄** |
+| 납품 에셋(demand·asset·binding) | `squad/art-concepts/ART-DELIVERY.json`([납품 계약](../ART-HANDOFF-CONTRACT.md)·[스키마](../ART-HANDOFF-SCHEMA.json)) | **아트 총괄**(엔진은 읽기만) |
+| 합성음 cue 표 | `squad-next/content/data/audio-cues.json`(synth 기호 = platform/audio 이식 표) | 엔진(표 기호), UX(소리 매핑) |
 | 결과 | `squad-next/public/catalog.json`(canonical JSON) | 생성물(직접 편집 금지) |
 | 런타임 적재 | `squad-next/src/content/load.ts`, `src/content/assets.ts` | 엔진 |
 
@@ -38,7 +39,7 @@ runtime:
   variants:                   # 생략 시 [{id: main, when: always, body: lines}]
     - {id: main, when: {kind: always}, body: lines}
   steps:                      # 선택: lines 앞뒤/사이 연출 명령. at = lines 인덱스(0=첫 줄 앞, -1=끝)
-    - {at: 0, step: {kind: background, assetId: null, fallbackId: null}}
+    - {at: 0, step: {kind: background, assetId: null}}   # assetId = 납품 assetKey(슬롯). 대체는 binding이 소유
   recallVariantId: null
   unlocksCgIds: []
   approvalRef: "<승인 기록: PR 번호·날짜>"
@@ -59,8 +60,10 @@ runtime:
 ## 4. 컴파일 알고리즘
 
 ```
-compile(profile: "dev"|"release", mode: "write"|"check"):
- 1 sources = read content/sources.json         // {narrative:[{path}], data:[{path}], art:{manifest}}
+compile(profile: "dev"|"release", mode: "write"|"check", scope: "V0"|"V1"|"V2"|"V3"):
+  // CLI: node tools/content/compile.mjs --profile dev|release --scope V0..V3 [--check]
+  // npm run verify:content = --profile dev --scope <현재 단계> --check (추가 인자는 그대로 전달)
+ 1 sources = read content/sources.json         // {narrative:[{path}], data:[{path}], art:{delivery:"squad/art-concepts/ART-DELIVERY.json"}}
     - 목록에 없는 파일은 읽지 않는다(디렉터리 순회 금지). 경로는 repo 상대, '..' 금지
  2 for each narrative file (읽기 순서 = 목록 순서):
       blocks = 펜스된 ```yaml 블록 중 sceneID 키가 있는 것
@@ -68,15 +71,32 @@ compile(profile: "dev"|"release", mode: "write"|"check"):
                        if !b.runtime: report approved-without-runtime; continue
                        scene = toSceneDef(b, file)                  // §2 규칙
  3 data records = 각 data 파일 records 연결(파일 순서 유지)
- 4 assets = artManifest.rows.filter(r => r.adoption.status == "adopted").map(toAssetDef)
-      - 파일 존재·바이트·sha256·디코딩은 tools/content/asset-audit.mjs가 검사(결과 텍스트만)
-      - 이미지 내용 열람 금지. 크기/프레임/앵커는 manifest 값 사용
+ 4 assets = compileAssets(delivery, scope)       // 납품 계약 §3·§7. 이미지 내용 열람 금지(metadata·도구 결과만)
+      a. delivery를 ART-HANDOFF-SCHEMA(JSON schema)로 검증, schemaVersion=1, sourceCommit을 report에 기록
+         demandId·assetId 유일, binding.demandId는 demand에 있고 binding.assetKey = demand.assetKey, 슬롯당 binding ≤ 1
+      b. binding별 use:
+         APPROVED_ASSET   → asset = assets[assetId]; review.adoption=APPROVED ∧ artReview=PASS 아니면 실패
+                            use = {kind:"asset", renditionId: assetId, file:{uri, mime, bytes, sha256, width, height},
+                                   render(없는 필드 null), animation|null, semantic(없는 필드 null)}
+         APPROVED_FALLBACK → fallback.kind=asset ? {kind:"alias", key: fallback.assetKey} : {kind: fallback.kind}
+         OMIT_APPROVED     → {kind:"omit"};   HOLD → registry 제외
+      c. AssetDef = {id: assetKey, kind: demand.kind, demand:{demandId, scope, priority, required}, use,
+                     reveal: visibility(binding.visibilityRef),
+                     source:{path: delivery 경로, anchor: demandId, approvalRef: binding.approvalRef ?? fallback.approvalRef, status:"approved"}}
+         visibility 문법: "public" → always · "scene:<id>" → fact scene-read · "actor:<id>" → actor-owned ·
+                         "stage:<id>" → stage-cleared · "feature:<id>" → feature. 그 외 → 실패([아트 총괄]·[서사 총괄] 확인 요청)
+      d. tools/content/asset-audit.mjs(Node): file.path 존재·bytes·sha256·gitBlobSha, 이미지 헤더의 실제 width/height,
+         cropRect/frame rect 범위를 검사하고 public/assets/<assetKey>.<ext>로 복사 → uri. 결과는 JSON 텍스트만 읽는다
+      e. catalog 참조 해석(…Id/assetId/unlocksCgIds/audioCue.assetKey): registry에 있음 → 유지
+         demand는 있으나 HOLD / demand 자체가 없음(미등록 슬롯) → dev: null로 바꾸고 report / release: 실패
+      f. content/build/asset-report.json: 참조 슬롯 상태, 미등록 슬롯 목록(아트 demand 요청용),
+         scope ≤ --scope인 required demand 중 미해소 목록(release는 0)
  5 draft = {schemaVersion:1, profile, catalogId:"pending", rulesId:"pending", sourceDigest, ...sections}
  6 catalog = parseCatalog(draft)                 // 실패 = 컴파일 실패(첫 문제 + 원본 path/anchor)
  7 추가 검증(컴파일러 전용, 런타임 parse에 없는 것):
       a. sceneID 전역 유일(원본 경로 간), 각 scene.source.anchor = sceneID
       b. 모든 stage에 대해 before-stage/after-win 트리거 장면의 stage 참조가 같은 world 진행 순서와 모순되지 않음(정보성 경고)
-      c. release: provisional 0건, approved-without-runtime 중 required 진행 장면 0건, 필수 에셋 사용처 미해결 0건
+      c. release(--scope Vn): provisional 0건, approved-without-runtime 중 required 진행 장면 0건, 4f 미해소 required demand 0건, HOLD/미등록 슬롯 참조 0건
       d. 조건이 참조하는 stage-set이 complete=false면 그 조건을 쓰는 grant rule 목록 경고(I09: 미완료 집합 지급 불가 확인)
  8 rulesId = "r-" + stateHash(canonicalJson({engine: ENGINE_RULES_VERSION, rules: RULE_SECTIONS}))   // 엔진 물리 상수 버전 + 전투·경제 규칙 섹션(DD14)
    catalogId = "c-" + stateHash(canonicalJson(catalog with ids blanked))
@@ -96,8 +116,10 @@ content/load.ts
     if c.profile == "dev" and build is release → throw    // 빌드 플래그는 main이 주입
     return c
 content/assets.ts (순수)
-  resolveAsset(catalog, id|null, fallbackId|null, required): ResolvedAsset 결정
-    순서: id가 catalog에 있으면 ready → 없으면 fallbackId → 그 fallbackId 사슬 → 없으면 absent{required}
+  resolveAsset(catalog, slotId|null): ResolvedAsset (ports.ts)
+    null 또는 registry에 없음 → absent{slotId}(dev에서만 발생; release는 컴파일 단계에서 차단)
+    use.alias → key를 따라감(via에 기록, parseCatalog가 비순환·호환 종류 보장)
+    use.asset → image{def, url: "/" + file.uri}; portrait_text|silhouette|neutral → builtin; omit → omit
     reveal 조건은 갤러리/도감 표시에만 적용(장면 재생 중에는 미적용)
 ```
 
@@ -124,9 +146,9 @@ content/assets.ts (순수)
 | DT01-d | `--check`: 원본 1바이트 변경 → exit 1 | 〃 |
 | DT01-e | 대사 텍스트 원문 동일(공백 외) | 〃 |
 | EV02-a | runtime 조건 파싱 실패/unknown fact kind → 실패 | `condition.test.mjs` 기존 + 컴파일러 |
-| AS01-a | 채택되지 않은 manifest 행은 assets에 없음; 필수 사용처 미해결 → release 실패 | 컴파일러 fixture |
+| AS01-a | 합성 delivery fixture: HOLD binding·미승인 rendition(adoption≠APPROVED 또는 artReview≠PASS)은 registry에 없음; APPROVED_FALLBACK→alias/builtin; HOLD/미등록 슬롯 참조는 dev=null+report, release=실패; scope 내 required demand 미해소 → release 실패; visibilityRef 문법 외 값 → 실패 | 컴파일러 fixture |
 | Q07 | lock 불일치 감지, rulesId는 대사 변경에 불변 | 컴파일러 fixture |
 
 ## 9. 데이터 공급 대기(HOLD 아님, 공급되면 코드 변경 없이 반영)
 
-P01 프롤로그/join_mungchi 및 이후 장면의 runtime 블록과 승인 기록, 스테이지/전투 수치 파일, 채택 에셋 manifest. V0 착수 시점에 공급이 없으면 V0-03 산출물은 합성 fixture 검증까지만 PASS이고 V01/V18은 HOLD로 남는다.
+P01 프롤로그/join_mungchi 및 이후 장면의 runtime 블록과 승인 기록, 스테이지/전투 수치 파일, 납품 manifest의 V0 binding(현재 demand 2·binding 0, V0 전투/HUD demand 미등록). V0 착수 시점에 공급이 없으면 V0-03 산출물은 합성 fixture 검증까지만 PASS이고 V01/V18은 HOLD로 남는다.

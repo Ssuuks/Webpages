@@ -134,7 +134,10 @@
       "dataSources": [
         "scene-index",
         "character-art",
-        "art-scenes"
+        "art-scenes",
+        "art-demands",
+        "art-assets",
+        "art-bindings"
       ],
       "codeProbes": [
         {
@@ -1868,7 +1871,10 @@
         "moru-art",
         "remaster-files",
         "remaster-v13",
-        "remaster-batch"
+        "remaster-batch",
+        "art-demands",
+        "art-assets",
+        "art-bindings"
       ],
       "codeProbes": [
         {
@@ -2345,6 +2351,63 @@
       "kind": "json",
       "defaultAt": "",
       "note": "구 커브 기준선, 신규 stage 길이/성장 재보정."
+    },
+    {
+      "id": "art-demands",
+      "path": "squad/art-concepts/ART-DELIVERY.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/demands",
+      "fields": [
+        "demandId",
+        "assetKey",
+        "scope",
+        "priority",
+        "required",
+        "kind",
+        "subjectId",
+        "refs",
+        "owner",
+        "status",
+        "notes"
+      ],
+      "note": "아트 총괄 단일 소유 납품 manifest(ART-HANDOFF-CONTRACT). metadata only. 슬롯 요구 행. status REQUESTED/HOLD는 실행 registry 아님. --match scope=V0 / assetKey=..."
+    },
+    {
+      "id": "art-assets",
+      "path": "squad/art-concepts/ART-DELIVERY.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/assets",
+      "fields": [
+        "assetId",
+        "category",
+        "owner",
+        "sourceRef",
+        "file",
+        "semantic",
+        "render",
+        "animation",
+        "review"
+      ],
+      "note": "아트 총괄 단일 소유 납품 manifest(ART-HANDOFF-CONTRACT). metadata only. rendition 행(파일 경로·bytes·sha256·치수는 도구 검증 값). review.adoption=APPROVED ∧ artReview=PASS만 실행 대상."
+    },
+    {
+      "id": "art-bindings",
+      "path": "squad/art-concepts/ART-DELIVERY.json",
+      "mode": "current",
+      "kind": "json",
+      "defaultAt": "/bindings",
+      "fields": [
+        "demandId",
+        "assetKey",
+        "status",
+        "visibilityRef",
+        "assetId",
+        "fallback",
+        "approvalRef"
+      ],
+      "note": "아트 총괄 단일 소유 납품 manifest(ART-HANDOFF-CONTRACT). metadata only. 슬롯→rendition/승인 대체. HOLD 제외, APPROVED_ASSET/APPROVED_FALLBACK/OMIT_APPROVED만 compiler 입력."
     }
   ]
 }

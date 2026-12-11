@@ -19,14 +19,16 @@ export interface LifecyclePort {
   onVisibility(cb: (s: VisibilityState) => void): () => void;
 }
 
+/** Resolution of a registry slot (DIP-01 §5 resolveAsset). `alias` chains are followed; `via` lists the
+ * slots passed. builtin = renderer-drawn presentation without an image. absent = slot id null or not in
+ * the registry (dev only: the release check rejects referenced HOLD slots, DD07). */
 export type ResolvedAsset =
-  | Readonly<{ kind: "ready"; def: AssetDef; url: string }>
-  | Readonly<{ kind: "fallback"; requestedId: string; def: AssetDef; url: string }>
-  /** required usage with no adopted asset or fallback: UI shows the neutral placeholder and the
-   * release check fails (DD07). Optional usage resolves to `absent` silently. */
-  | Readonly<{ kind: "absent"; requestedId: string | null; required: boolean }>;
+  | Readonly<{ kind: "image"; slotId: string; def: AssetDef; url: string; via: readonly string[] }>
+  | Readonly<{ kind: "builtin"; slotId: string; present: "portrait_text" | "silhouette" | "neutral"; via: readonly string[] }>
+  | Readonly<{ kind: "omit"; slotId: string; via: readonly string[] }>
+  | Readonly<{ kind: "absent"; slotId: string | null }>;
 export interface AssetPort {
-  resolve(id: string | null, fallbackId: string | null, required: boolean): ResolvedAsset;
+  resolve(slotId: string | null): ResolvedAsset;
   /** decode/preload for a scene or stage; failures resolve to fallbacks, never reject the flow */
   preload(ids: readonly string[]): Promise<readonly Readonly<{ id: string; ok: boolean }>[]>;
 }
@@ -34,8 +36,9 @@ export interface AssetPort {
 export interface AudioPort {
   unlock(): Promise<void>; // first user gesture
   playCue(cue: VisualCue): void;
-  playSound(assetId: string): void;
-  setMusic(assetId: string | null): void;
+  /** audio cue ids (catalog.audioCues): synth symbol or approved audio slot */
+  playSound(cueId: string): void;
+  setMusic(cueId: string | null): void;
   setMuted(muted: boolean): void;
 }
 

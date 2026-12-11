@@ -157,9 +157,9 @@ direct 패배 → penalty(1회) → retryAfterFailure ? open : failed(direct);  
 | endless, cards, relics, synergies, mutators | 무한 정책 | endless | 무한 locked |
 | relationship, ambient | 인연 정책·캐스트 원고 | relationship | 인연/광장 locked |
 | scenes | 서사 소유 원본(runtime 블록) | story | 장면 없음 |
-| assets | 아트 총괄 채택 manifest | content registry | 필수 사용처는 대체 또는 release HOLD |
+| assets, audioCues | 아트 총괄 납품 manifest(`squad/art-concepts/ART-DELIVERY.json`, 승인 binding만) / 합성음 cue 표 | content registry(슬롯 = assetKey) | HOLD 슬롯은 registry에 없음: dev는 참조를 null로, release는 실패(필수 demand 미해소 포함) |
 
-검증(`parseCatalog` + compiler): 유일 id(actor·speaker 공유 namespace), 모든 참조 해소·종류 일치, release profile은 `source.status=approved`만, context fact는 장면 트리거 조건/variant에만, stage 위치 유일·world cycle 일치, actor 지급은 kit 필수·npc 지급은 npc 정의 필수, 장면 정책 불변식(마지막 variant always, required ⇒ once∧finishable, recall ⇒ recallVariantId, camp/bond 트리거 ↔ system), 에셋 대체 사슬 같은 종류·비순환, 프레임 수 ≤ 격자, 기능 조건 비순환, 상점 offer/세트 멤버 중복 금지, 상점은 actor/npc 지급 불가(GR04), shards 가격은 성급 비용에서만, 보장 개발 비용에 쪽지(note) 아이템 금지(GR03), repeat 장면은 이벤트별 트리거만. compiler 추가 검증은 DIP-01.
+검증(`parseCatalog` + compiler): 유일 id(actor·speaker 공유 namespace), 모든 참조 해소·종류 일치, release profile은 `source.status=approved`만, context fact는 장면 트리거 조건/variant에만, stage 위치 유일·world cycle 일치, actor 지급은 kit 필수·npc 지급은 npc 정의 필수, 장면 정책 불변식(마지막 variant always, required ⇒ once∧finishable, recall ⇒ recallVariantId, camp/bond 트리거 ↔ system), 에셋 alias 대상 존재·호환 종류(`ASSET_ALIAS_COMPAT`)·비순환, crop/frame rect가 이미지 안, clip은 등록 frame만, 오디오 cue는 synth/assetKey 중 하나, 기능 조건 비순환, 상점 offer/세트 멤버 중복 금지, 상점은 actor/npc 지급 불가(GR04), shards 가격은 성급 비용에서만, 보장 개발 비용에 쪽지(note) 아이템 금지(GR03), repeat 장면은 이벤트별 트리거만. compiler 추가 검증은 DIP-01.
 
 수치 표현: `Scalar = number | {lerp:[a,b]} | {table:[...]}`(레벨 1..maxLevel). `Cost = Price[]`(전부 지불; Price = currency | item | shards — shards는 해당 캐릭터 조각이며 영웅 성급 비용에서만 허용). `CostTable.steps[k]` = 레벨 k+1→k+2 비용. `CapRule[]` = 참인 규칙 중 최대값(없으면 0).
 
@@ -187,9 +187,16 @@ direct 패배 → penalty(1회) → retryAfterFailure ? open : failed(direct);  
 
 ## 7. 에셋·렌더 데이터 (AS01/VN01/VN03)
 
-- 런타임 `AssetDef`는 **채택(adoption.status=adopted)된 행만**. 현재 manifest의 userAdopted=0이므로 V0 시점 실행 catalog의 이미지 에셋은 0개이고, 모든 장면은 승인된 대체(초상 없음 표시/지문/배경 단색) 경로로 완료돼야 한다(VN03).
-- 필수/선택 사용처: 장면 step의 `assetId`가 null이면 “에셋 미지정” = 선택, `fallbackId`가 있으면 대체 우선. 필수 사용처 목록(예: 프롤로그 CG가 필수인지)은 아트 총괄 manifest의 사용처 행에서 공급 → release check가 미해결 필수 사용처를 HOLD로 보고(DIP-09/10).
-- 아트 총괄에게 요청할 manifest 확장 필드(UD-05 참조): 안정 asset id, 용도(kind), 프레임 격자/애니메이션, anchor/crop/hitbox, 표정/복장 키, 공개 조건 참조, 대체 id, 채택 근거. 모델은 manifest 행만 조회(이미지 열람 금지).
+입력은 아트 총괄 단일 소유의 납품 manifest(`squad/art-concepts/ART-DELIVERY.json`, 계약 [ART-HANDOFF-CONTRACT](../ART-HANDOFF-CONTRACT.md)·[SCHEMA](../ART-HANDOFF-SCHEMA.json))다. 기존 제작 manifest(br-character·remaster·B02 등)는 후보 재고이고 compiler 입력이 아니다.
+
+- **슬롯 = 실행 id.** 런타임 `AssetDef.id` = delivery `assetKey`(예 `portrait.mungchi.default.neutral`, `scene.c1-p01.start.cg.main`). catalog의 모든 에셋 참조(`portraitId`·`spriteId`·`backgroundId`·`iconId`·장면 step `assetId`·`unlocksCgIds`)는 이 슬롯 id다. 파일명·delivery `assetId`(rendition)를 코드/데이터에서 참조하지 않는다. rendition id는 `use.renditionId`에 추적용으로만 남는다.
+- **registry에 들어가는 것.** binding `APPROVED_ASSET`(rendition의 review.adoption=APPROVED ∧ artReview=PASS) → `use.kind=asset`(file·render·animation·semantic). `APPROVED_FALLBACK` → `alias`(다른 슬롯) 또는 renderer 기본 표현 `portrait_text`/`silhouette`/`neutral`, `omit`. `OMIT_APPROVED` → `omit`. `HOLD`·후보·미승인 rendition은 제외.
+- **HOLD/미등록 참조.** catalog 데이터가 registry에 없는 슬롯을 참조하면 dev profile은 참조를 null로 바꾸고 `asset-report.json`에 기록(미등록 슬롯은 [아트 총괄] demand 등록 요청 목록), release profile은 실패. release는 추가로 `scope ≤ --scope`인 `required` demand가 전부 해소(registry에 있음)여야 한다(DIP-01 §4, DIP-10 §4).
+- **좌표·단위(납품 계약 §3).** rect는 원본 좌상단 기준 정수 px `[x,y,w,h]`, anchor/focalPoint는 rect 내 정규화 `[x,y]`, textSafeArea는 표시 이미지 정규화 rect, `worldSize.unit`: `world-m` = 전투/마을 투영의 월드 단위(DIP-04 x·z와 같음), `css-px` = UI.
+- **충돌 판정은 아트 데이터가 아니다.** 충돌 크기는 전투 규칙(적/보스/키트 수치, 투영 radius)이 소유한다. registry의 `render.hitArea`(정규화 rect, 선택)는 그림의 몸통을 그 충돌 크기에 **맞춰 그리기 위한 정렬 영역**일 뿐 시뮬레이션은 읽지 않는다(납품 계약 §3 “anchor·시각 범위는 hitbox를 자동 결정하지 않는다”와 정합). 현재 납품 스키마에는 이 필드가 없어 null — [아트 총괄]에 선택 필드 추가 요청. 프레임 duration도 표시용이며 발사/피격 타이밍은 전투 규칙이다.
+- **공개.** `reveal`은 binding `visibilityRef`를 조건으로 컴파일한 값(DIP-01 §4 문법). 도감/갤러리는 reveal 참일 때만, 장면 재생 중 표시는 장면 자체가 근거.
+- **음향.** 장면 `sound`/`music` step은 `audioCues`의 cue id를 참조한다. cue는 합성음 기호(`synth`, A16 이식 표) 또는 승인 오디오 슬롯(`assetKey`, kind audio) 중 하나. 합성음은 납품 manifest 대상이 아니다(납품 계약 §4).
+- **현황(납품 v1, sourceCommit b25896f).** demand 88(V0 2: 프롤로그 CG·뭉치 neutral 초상, V1 7, V2 12, V3 67), asset 0, binding 0. 따라서 V0 실행 registry는 비어 있고, 장면·전투는 renderer 기본 표현으로 끝까지 진행해야 한다(VN03). V0 전투/HUD 슬롯(병력·총알·게이트·적/보스·도로/배경·결과/HUD, 납품 계약 §5)은 demand 미등록 → [아트 총괄] 등록 요청. 모델은 manifest 행만 조회한다(이미지 열람 금지).
 
 ## 8. 수치·콘텐츠 중 “데이터 공급” 항목 (코드 변경 없이 들어오는 것)
 

@@ -17,7 +17,7 @@
 | EV08 | 전투 전후·스킬·성장 반응 | 03, 09 | ambient, HUD toast | V1 | V1-08 | — / EV08 반응 1회 | 설계완료·데이터대기 |
 | VN01 | 화자·초상·표정·복수 화자 | 09, 01 | scene player | V0 | V0-08 | catalog.test(speaker/portrait 참조) / VN01-a | 계약완료·설계완료 |
 | VN02 | 대사·터치·스킵·제한 선택지 | 03, 09 | scene session/player | V0→V1 | V0-08, V1-10 | catalog.test(choice 2~4, 중복) / VN02-a | 계약완료 |
-| VN03 | 배경·CG·대체 | 09 | scene player, assets | V0 | V0-08 | scene.test(cg fold) / VN03-a, V19 | 계약완료·데이터대기(채택 에셋 0) |
+| VN03 | 배경·CG·대체 | 09 | scene player, assets | V0 | V0-08 | scene.test(cg fold) / VN03-a, V19 | 계약완료·데이터대기(납품 binding 0) |
 | VN04 | 연출 명령·음향 | 09 | scene player, audio | V0→V1 | V0-08 | scene.test(cue 분리) / VN04 | 계약완료 |
 | VN05 | 재생 기록·CG 접근 제어 | 08, 09 | collection, codex | V1→V3 | V1-10, V3-04 | — / GR05-a, 누출 검사 | 설계완료 |
 | BT01 | 캠페인·순찰·무한 공통 전투 | 04, 05 | battle/* | V0→V3 | V0-05/06, V3-01 | determinism.test(RNG), boundaries.test / V07, BT05-a | 계약완료·설계완료 |
@@ -46,7 +46,7 @@
 | SV02 | 복구·결정론 | 02, 04, 10 | app loop, sessions | V0 | V0-06, V0-12 | determinism.test(골든), scene.test / V07~V13, SV02-a/b | 계약완료·설계완료 |
 | SV03 | 폐기 설정 제거·신규 분리 | 01, 02 | compiler, idb | V0 | V0-03, V0-04 | state.test(legacy 필드 거부), boundaries.test(squad/ import 금지), catalog.test(draft 거부) / V16, Q06 | 계약완료 |
 | DT01 | MD SSOT→승인 실행 데이터 | 01 | compiler, catalog | V0 | V0-03 | catalog.test 전체 / DT01-a~e, Q07 | 계약완료·설계완료 |
-| AS01 | 에셋 ID·승인·대체 | 01, 09 | assets registry, release check | V0→V3 | V0-03, V0-08, V3-06 | catalog.test(채택만·대체 사슬) / AS01-a/b, V18/V19 | 계약완료·데이터대기(채택 0, manifest 확장 UD-05) |
+| AS01 | 에셋 ID·승인·대체 | 01, 09 | assets registry, release check | V0→V3 | V0-03, V0-08, V3-06 | catalog.test(슬롯 registry·alias·rect/clip) / AS01-a/b, V18/V19 | 계약완료(납품 계약 #242 정렬)·데이터대기(demand 88, binding 0, V0 전투/HUD demand 미등록) |
 | HL01 | 미확정 수치 | 01 | profile dev/release | 전 단계 | — | catalog.test(release provisional 거부) | HOLD(데이터 승인 경계만 구현) |
 | HL02 | DLC | — | — | — | — | 범위 밖 확인 | HOLD(확장 경계: §2) |
 
@@ -92,6 +92,6 @@
 | A12 | R/X | 대사 출처 아님(DIP-01 §7) |
 | A13 | P/R | 마을 렌더(DIP-07 §6) |
 | A14/A15/A16/A17 | P(/R) | 렌더·아틀라스·음향·UI(DIP-09) |
-| A18 | H/P | 채택 manifest 대기(UD-05) |
+| A18 | H/P | 납품 manifest 계약 수립(#242), binding 대기(UD-05 확정 대상) |
 | A19/A20 | X/R | 신규 저장·앱 흐름(DIP-02) |
 | A21 | P/R | 봇·측정 이식(DIP-10 §2, §5) |

@@ -2,7 +2,7 @@
 
 상태(2026-12-11): **기술 상세설계 완료 — 구현 착수 승인 대기.** 42개 요구사항 전부를 DIP-01~10에 배정했고, 공통 계약(타입·schema·검증·순수 함수)을 `squad-next/src/contracts/`에 실행 가능한 형태로 고정했다. 실제 제품 기능은 구현하지 않았다(설계 완료 ≠ 구현 완료). 서사·아트 미완료 항목은 catalog 데이터 공급으로 들어오며 엔진 구조 변경을 요구하지 않는다.
 
-기준: main `5600186`(PR #227/#231/#233/#234/#235/#236/#238 머지 포함), 레거시 pin `750602fb`. D01~D08 재논의 없음.
+기준: main `5600186`(PR #227/#231/#233/#234/#235/#236/#238 머지 포함) 이후 main `bf6066e`까지 합침(#239~#243 — 서사 정비, 아트 납품 manifest 계약 #242·요구 색인 #243 반영), 레거시 pin `750602fb`. D01~D08 재논의 없음.
 
 ## 읽는 순서
 
@@ -11,7 +11,7 @@
 | 1 | [00-architecture](00-architecture.md) | 모든 작업 — 디렉터리, 상태 소유, 의존 방향, 생명주기, 흐름, 오류 |
 | 2 | [01-data-contract](01-data-contract.md) | 상태/데이터를 읽거나 바꾸는 모든 작업 |
 | 3 | 해당 DIP | 작업 카드가 지정한 절만 |
-| 4 | [work-packages](work-packages.md) | 작업 카드·의존 그래프·프롬프트·실행 도구 배정(Claude Code·Codex·ChatGPT 채팅 단위, §7) |
+| 4 | [work-packages](work-packages.md) | 작업 카드·의존 그래프·프롬프트. §7: 실행 도구 배정(Claude Code·Codex·ChatGPT 채팅 — 셋 다 저장소·PR), 병행 가능한 일, 권장 환경·모델 등급·추론 강도, 다음 세션 시작 프롬프트 |
 | 5 | [traceability](traceability.md) | 요구 ID → 작업 → 테스트, 레거시 A01~A21 처리 |
 | 6 | [decisions](decisions.md) | 설계 결정(DD), 사용자 결정(UD), 계약 변경 절차 |
 
@@ -37,7 +37,7 @@
 | schema.ts | Id/숫자/경로 schema, 참조 수집, deepFreeze | catalog.test |
 | determinism.ts | hash32, deriveSeed, unitRoll, pickWeighted, canonicalJson, stateHash | determinism.test(골든 값) |
 | condition.ts | 조건 AST(삼값), Fact/Metric 어휘 | condition.test |
-| catalog.ts | 전체 제품 catalog schema + `parseCatalog` 의미 검증 + `scalarAt`/`oddsAt` | catalog.test |
+| catalog.ts | 전체 제품 catalog schema + `parseCatalog` 의미 검증 + `scalarAt`/`oddsAt`. 에셋 = 아트 납품 슬롯 registry(DD30), 음향 cue | catalog.test |
 | state.ts | GameState/SaveEnvelope/Active/Notice/receipt, `emptyGameState`, `guardOf` | state.test |
 | commands.ts | UiCommand schema, InternalOp, 거절 사유, handler 계약, ADMISSION | commands.test |
 | battle.ts | 모드별 Config/Input/Result/Projection/Cue/Checkpoint/Session, `abandonedResult` | battle.test(+구현 시 결정론 하네스) |
@@ -51,7 +51,7 @@
 ## 기술 확정 vs 데이터 공급
 
 - **기술 확정(이 설계)**: 모듈·데이터 소유, 상태 구조·전이, schema, 인터페이스, 전투·사건 알고리즘, 조건/트리거 표현, 저장·정산, 에셋 연결·대체, 해금·성장·보상 구조, 오류·복구, 테스트.
-- **데이터 공급(소유 원본 승인 후, 코드 변경 없음)**: 시나리오 문장·대사, 트리거 값, 스테이지 구성, 보스 패턴 값, 스킬 수치, 가격·보상, 채택 이미지/음향 — [01 §8](01-data-contract.md).
+- **데이터 공급(소유 원본 승인 후, 코드 변경 없음)**: 시나리오 문장·대사, 트리거 값, 스테이지 구성, 보스 패턴 값, 스킬 수치, 가격·보상, 아트 납품 binding(이미지/음향) — [01 §7·§8](01-data-contract.md).
 
 ## 독립 정합성 점검 (2026-12-11)
 
@@ -65,3 +65,5 @@
 | P0 | catalog 불일치 복구 연산 없음·판정 키 불일치 | `op:abandon-run` + `abandonedResult`, 판정 키 rulesId 하나(DD23) |
 | P1 | 정산 통지 소실, runSeq 소유, 정산/reconcile 순서·종료 판정, 만료 auto 실패, 방어 보상 표, 데이터 출처 없는 값, 스냅숏 의미, 주석 불일치, starRules 위치, 오라클 과엄격, Date 검사 누락, V1~V3 read model 부재, cancel-start/abort-battle/ack-grants 알고리즘, 인연 단계 식 | 전부 반영(DD26~DD29, query.ts 화면별 view, DIP-02/04/05/06/08 갱신, 테스트 추가) |
 | P2 | 작업 ID 표기, 필드명 오타, rulesId 식, 주석, notice 발생 지점, 이름 충돌, 단계 순서 | 반영(01 §3.1 notice 표 등) |
+
+**후속 정렬(같은 날, main #242):** 아트 납품 manifest 계약과 에셋 계약을 맞췄다 — 슬롯(assetKey) registry, binding 기반 대체, hitbox 제거, 음향 cue 분리(DD30), 컴파일 규칙(DIP-01 §4-4), 표현 표(DIP-09 §4), UD-05 재정의. 설계 입력 도구에 `art-demands`·`art-assets`·`art-bindings` 조회를 등록했다(DIP-01·DIP-09 패킷).

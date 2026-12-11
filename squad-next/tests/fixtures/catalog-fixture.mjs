@@ -2,10 +2,17 @@
 export const src = {path:"fixtures/synthetic.md", anchor:"fixture", approvalRef:"fixture-only", status:"approved"};
 export const T = {kind:"always"};
 export const fact = (kind, id) => ({kind:"fact", fact: id === undefined ? {kind} : {kind, id}});
-const asset = (id, kind, extra = {}) => ({
-  id, kind, path:`fx/${id}.webp`, mediaType:"webp", sha256:"0".repeat(64), bytes:1, width:1, height:1,
-  frames:null, anchor:null, crop:null, hitbox:null, actorId:null, expression:null, outfit:null,
-  reveal:T, fallbackId:null, adoption:{status:"adopted", ref:"fixture"}, source:src, ...extra,
+export const semantic = (subjectId, extra = {}) => ({subjectId, actorId:null, sceneId:null, regionId:null, variant:null,
+  expression:null, outfit:null, pose:null, facing:null, tier:null, state:null, level:null, ...extra});
+export const render = (extra = {}) => ({fit:null, cropRect:null, anchor:null, focalPoint:null, textSafeArea:null,
+  worldSize:null, hitArea:null, layer:null, alpha:null, filter:null, ...extra});
+// registry entry = one approved art-delivery slot (id = assetKey). use: asset | alias | built-in | omit
+export const asset = (id, kind, use = {}) => ({
+  id, kind, demand:{demandId:`demand.${id}`, scope:"V0", priority:"P0", required:false},
+  use: use.kind && use.kind !== "asset" ? use : {kind:"asset", renditionId:`fx-${id}-v1`,
+    file:{uri:`assets/fx/${id}.webp`, mime:"image/webp", bytes:1, sha256:"0".repeat(64), width:8, height:8},
+    render:render(), animation:null, semantic:semantic(id), ...use},
+  reveal:T, source:src,
 });
 export const say = (speakerId, text, portraitId = null) => ({kind:"say", speakerId, portraitId, expression:null, text});
 export function makeCatalog() {
@@ -48,9 +55,10 @@ export function makeCatalog() {
       startGuard:T, required:true, repeat:"once", latePolicy:"defer", stale:null, priority:0,
       skipPolicy:"finish", allowFormalReread:true, castActorIds:["hero"],
       variants:[{id:"main", when:T, steps:[
-        {kind:"background", assetId:"bg_one", fallbackId:null},
+        {kind:"background", assetId:"bg_one"},
         say("hero", "Synthetic line", "p_hero"), say("cmd", "Synthetic reply")]}],
       recallVariantId:null, unlocksCgIds:[], estimatedSeconds:10}],
-    assets:[asset("p_hero","portrait",{actorId:"hero"}), asset("bg_one","background"), asset("cg_one","cg")],
+    audioCues:[{id:"cue_hit", kind:"sound", synth:"hit", assetKey:null, source:src}],
+    assets:[asset("p_hero","portrait",{semantic:semantic("hero",{actorId:"hero"})}), asset("bg_one","background"), asset("cg_one","cg")],
   };
 }

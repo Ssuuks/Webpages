@@ -60,9 +60,21 @@ SceneView.frame(PresentationFrame) 표시 규칙:
 
 ## 4. 에셋 연결과 대체 (AS01/V18/V19)
 
-- 실행 에셋 = catalog.assets(채택 행)뿐. 경로는 `public/assets/<path>`(자동화 도구가 manifest 원본에서 복사·sha256 검증, 모델은 이미지 열람 금지).
-- 해석 순서: assetId → fallbackId 사슬 → (absent) 기본 표현. `required=true` 사용처가 absent면 개발 빌드는 화면 모서리에 “ASSET MISSING <id>” 표시, release check(DIP-10)는 실패로 보고.
-- 필수 사용처 목록: 아트 총괄 manifest의 사용처 행(장면 id·step 위치·kind) → compiler가 `requiredAssetUsages`로 보고(현재 manifest에 필드 없음 → UD-05).
+- 입력: 아트 총괄 납품 manifest([ART-HANDOFF-CONTRACT](../ART-HANDOFF-CONTRACT.md)) → compiler가 승인 binding만 registry로 만든다(01 §7, DIP-01 §4). 실행 에셋 = `catalog.assets`(슬롯 id = assetKey)뿐. 파일은 asset-audit 도구가 `public/assets/`로 복사·sha256 검증(모델은 이미지 열람 금지, manifest 행과 도구 결과 텍스트만).
+- `AssetPort.resolve(slotId)`(ports.ts) 결과별 표현:
+
+| 결과 | 장면 플레이어 | 전투/마을 렌더 | UI 아이콘 |
+|---|---|---|---|
+| image | crop → fit(contain/cover/stretch/native) → focalPoint 기준 자르기, textSafeArea를 대사 상자가 피함 | anchor를 투영 위치(x,z)에 맞추고 worldSize(world-m=투영 월드 단위)로 그림. hitArea가 있으면 그 영역이 투영 radius/폭과 같아지도록 배율 보정, 둘 다 null이면 투영 radius 기준 크기. clip은 표시용(durationMs), 충돌은 투영 값 | rect 그대로, filter nearest/linear → imageSmoothing |
+| builtin `portrait_text` | 초상 칸 없이 화자 이름판 + 대사 | — | 이름 텍스트 |
+| builtin `silhouette` | 화자 위치의 단색 실루엣 판 | 단색 외곽 도형(투영 radius) | 단색 원형 |
+| builtin `neutral` | 단색/그라디언트 배경, CG 층 비움 | 벡터 기본 도형(병력 점·적 원·게이트 판·탄 선, 숫자 라벨) | 중립 아이콘 틀 |
+| omit | 해당 층 비움 | 그리지 않음(충돌·HUD는 그대로) | 비움 |
+| absent(dev만) | neutral과 같고 모서리에 “ASSET MISSING <slotId>” | neutral과 같음 + 같은 표시 | neutral |
+
+- 필수/선택: demand.required ∧ scope ≤ 빌드 scope인 슬롯이 registry에 없으면 release 컴파일이 실패한다(DIP-01 §4f, DIP-10 §4). 화면 코드는 required를 판단하지 않는다.
+- 납품 현황(v1): V0 demand 2(프롤로그 CG·뭉치 초상), binding 0, V0 전투/HUD demand 미등록. V0 개발은 위 builtin/absent 표현으로 끝까지 진행하고(VN03), V0 release는 아트 binding 공급까지 HOLD.
+- 개발 측 해석 3건(아트 총괄 확인 요청, 확인 전에는 이 해석으로 구현): (1) `visibilityRef` 문법 = `public` | `scene:` | `actor:` | `stage:` | `feature:` + id(DIP-01 §4c) (2) `portrait_text`/`silhouette`/`neutral` = 이미지 없는 renderer 기본 표현(위 표) (3) `world-m` = 전투/마을 투영의 월드 단위. 추가 요청 1건: 납품 스키마 `render`에 선택 필드 `hitArea`(정규화 rect, 충돌 정렬용) — 없으면 null로 처리.
 - 공개 가드(VN05): 도감/썸네일은 asset.reveal 참 ∧ 해당 장면 read일 때만. 장면 재생 중 표시는 장면 자체가 공개 근거.
 - 로드 예산(목표, 구현 시 실측 확정): 첫 화면 ≤ 1.5MB 전송, 장면 진입 전 해당 장면 에셋 preload, 디코드 실패는 fallback으로 진행(흐름을 막지 않는다).
 
@@ -80,7 +92,7 @@ SceneView.frame(PresentationFrame) 표시 규칙:
 ## 6. 음향 (VN04/A16)
 
 - 첫 사용자 제스처에서 `audio.unlock()`. 실패/차단 시 무음으로 계속(흐름 차단 금지).
-- 전투 cue → 효과음 표(UX 소유 매핑), 장면 `sound`/`music` step → 재생/교체. hidden 시 음악 일시정지.
+- 전투 cue → 효과음 표(UX 소유 매핑), 장면 `sound`/`music` step의 `cueId` → `catalog.audioCues`(합성음 `synth` 기호 또는 승인 오디오 슬롯 `assetKey`) → 재생/교체. hidden 시 음악 일시정지. synth 기호 목록은 platform/audio 이식 표가 정본이고, 테스트가 catalog의 모든 synth 기호가 표에 있는지 확인한다(VN04).
 - 레거시 audio.js L123 sfx, music.js L49 SONGS/L214 tuneOf/L225 createMusic은 P(그대로 모듈 이식, 전역 상태는 인스턴스화).
 
 ## 7. 화면 상태 (오류 포함)
@@ -105,4 +117,4 @@ SceneView.frame(PresentationFrame) 표시 규칙:
 | V10 | 렌더/오디오 호출 횟수 변화가 snapshot hash 불변 | Node |
 | V18/V19 | 승인 대사·초상·CG 표시, 승인 대체 표시 | Playwright + 스크린샷(지정 실제 화면 검증 담당만 시각 확인) |
 | V21 | 390×844 터치 이동·스킬, 실제 대상 기기 1대 이상 | 수동 + Playwright 모바일 에뮬레이션 |
-| AS01-b | 필수 에셋 누락 시 release check 실패, 선택 누락은 정상 진행 | Node |
+| AS01-b | resolve: alias 사슬·builtin·omit·absent 결과가 위 표대로 그려짐(합성 registry); scope 내 required demand 미해소 → release 실패, 선택 슬롯 누락은 정상 진행 | Node + Playwright 합성 페이지 |

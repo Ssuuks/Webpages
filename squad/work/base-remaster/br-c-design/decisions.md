@@ -12,7 +12,7 @@ D01~D08(사용자 승인)은 다시 열지 않는다. 아래 DD는 설계 총괄
 | DD04 | 명령 파이프라인(멱등 receipt → 신선도 → 입장 → 순수 handler → launch → reconcile → commit) | 단일 쓰기 경로, UI 위조 차단 |
 | DD05 | Active 슬롯 1개(battle/settlement/scene) + 필수 큐. 시작 불가한 큐 앞은 출격을 막지 않음 | 흐름 단순화·교착 방지 |
 | DD06 | 서사 owner MD에 구조화 `runtime` 블록(서사 소유)을 추가해 컴파일. 자연어 조건 해석 금지, approved만 | DT01/AGENTS 0절 |
-| DD07 | 런타임 에셋 = 채택 행만. 대체 사슬 + 필수/선택 사용처. 필수 미해결은 release 실패 | AS01, 아트 미채택 상태에서도 진행 가능 |
+| DD07 | 런타임 에셋 = 납품 manifest의 승인 binding만(슬롯 = assetKey). 대체는 binding(alias/builtin/omit)이 소유. release scope 내 required demand 미해소·HOLD 슬롯 참조는 release 실패 | AS01, 아트 미채택 상태에서도 dev 진행 가능 |
 | DD08 | 모드별 루프 + `battle/common` 동일 산식만 공유. ECS/이벤트 버스 없음 | D05 |
 | DD09 | 고정 60Hz tick, 프레임당 최대 5 tick, hidden 시 정지, tick별 입력 샘플 + latched 스킬 | V09 프레임률 불변 |
 | DD10 | 전투 checkpoint 300 tick마다 + hidden + 종료. 종료는 2단계(terminal → settle) | 손실 ≤5초, 정산 재실행 안전 |
@@ -35,6 +35,7 @@ D01~D08(사용자 승인)은 다시 열지 않는다. 아래 DD는 설계 총괄
 | DD27 | 정산 통지는 run receipt의 `notices`에 저장해 `settlement(runId)`가 active=null 뒤에도 같은 화면을 만든다 | 재부팅 후에도 정산 화면 재현 |
 | DD28 | `starRules`는 catalog 최상위, `growth.heroLevel/heroRank`는 null 허용(명령 locked). 성급 효과 = 레벨 상한(`rankCap`)뿐 | V0 catalog가 미승인 성장 수치를 요구하지 않음(HL01) |
 | DD29 | 스냅숏의 `gun.damage`는 레벨 반영 완료값, support는 `kit.supportPassive`만 적용 | 이중 적용·해석 차이 제거 |
+| DD30 | `AssetDef` = 아트 납품 계약(#242)의 슬롯 registry: `use` = asset(rendition·file·render·animation·semantic) / alias / portrait_text·silhouette·neutral / omit. 장면 step의 step별 fallbackId 제거, hitbox는 정렬 전용 `render.hitArea`로 축소(판정은 전투 규칙), 음향은 `audioCues`(synth 기호 또는 audio 슬롯) | 아트 단일 소유 binding과 이중 대체 정의 방지, 그림-충돌 분리, 합성음은 manifest 대상 아님(납품 계약 §4) |
 
 ## 2. 사용자 결정 목록 (UD)
 
@@ -44,7 +45,7 @@ D01~D08(사용자 승인)은 다시 열지 않는다. 아래 DD는 설계 총괄
 | UD-02 | P02 L5 첫 경보가 출격을 막는가(blocking) | 막음(첫 경보는 서사 사건이므로 해결 후 진행) — 이후 주기 경보는 비차단 | 데이터 필드라 V2 데이터 공급 시 결정 |
 | UD-03 | 저장 호환: 출시 전 개발 저장은 schema 변경 시 초기화, 출시 후에는 순방향 변환만 + 삭제된 콘텐츠 id는 조용히 무시 | 권고안대로 | 출시 전 초기화 허용으로 진행 |
 | UD-04 | 포기한 판: 보상·별·day·통계 모두 없음 | 권고안대로(DD21) | 권고안으로 구현 |
-| UD-05 | 아트 총괄에 runtime 채택 manifest 확장 요청(안정 id, kind, 프레임/앵커/crop/hitbox, 표정/복장, 공개 조건, 대체, 필수 사용처) 및 V0에서 필수 CG 대신 승인 대체 허용 여부 | 요청 + V0는 대체 허용(VN03 정상 완료) | 대체로 진행, V18은 HOLD 유지 |
+| UD-05 | 아트 납품 계약·스키마 v1(#242, “두 총괄 승인 대상”)을 신규 제품 에셋 입력으로 확정할지. 개발 측은 이 설계에서 수용(DD30)하고 해석 3건(visibilityRef 문법, builtin 표현 의미, world-m 단위 — DIP-09 §4)을 제시 | 확정 + 해석 3건 아트 총괄 확인. V0 대체(CG→배경/builtin)는 아트 binding의 APPROVED_FALLBACK로 처리(사용자 결정 불필요) | 이 해석으로 구현, 실행 registry 비어 있음(binding 0) → V0 release·V18/V19 HOLD |
 | UD-06 | 방어전/자동/위임이 하루를 소비하는가 | 소비 안 함(DD21) | 권고안으로 구현 |
 | UD-07 | “완전 위임” = 경보별 수동 위임(레거시) vs 상시 자동 위임 설정 | 경보별 위임만(V2). 상시 설정은 필요 시 후속 | 경보별 위임 |
 | UD-08 | 레거시 보조 기능의 신규 포함 여부: 3패 지원 병력(supportFor), 방어 소모품·침식 흔적·잠든 주민, 숙소 꾸미기 인연 보너스, 무한 각성/숙련 | 본편 V0~V2 제외, 플레이테스트 후 재검토 | 제외(계약에 없음) |

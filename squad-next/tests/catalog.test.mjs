@@ -36,9 +36,11 @@ test("VN01/AS01/DT01: dangling or wrong-kind references and path traversal rejec
   rejects(c => { c.actors[0].portraitId = "missing"; }, /asset:portrait reference: missing/);
   rejects(c => { c.scenes[0].startGuard = fact("stage-cleared", "missing"); }, /stage reference: missing/);
   rejects(c => { c.stages[0].firstWinGrants = [{kind:"actor", actorId:"missing"}]; }, /actor reference: missing/);
-  rejects(c => { c.assets[0].path = "../other.webp"; });
-  rejects(c => { c.assets[0].path = "/abs.webp"; });
-  rejects(c => { c.scenes[0].variants[0].steps = [{kind:"cg", assetId:"p_hero", fallbackId:null}]; }, /asset:cg reference: p_hero/);
+  rejects(c => { c.assets[0].use.file.uri = "../other.webp"; });
+  rejects(c => { c.assets[0].use.file.uri = "/abs.webp"; });
+  rejects(c => { c.scenes[0].variants[0].steps = [{kind:"cg", assetId:"p_hero"}]; }, /asset:cg reference: p_hero/);
+  rejects(c => { c.scenes[0].variants[0].steps = [{kind:"sound", cueId:"missing"}]; }, /audio-cue reference: missing/);
+  rejects(c => { c.audioCues[0].assetKey = "bg_one"; }, /exactly one of synth\/assetKey/);
   rejects(c => { c.scenes[0].variants[0].steps = [say("nobody", "x")]; }, /speaker reference: nobody/);
 });
 
@@ -69,11 +71,31 @@ test("EV01/EV05/ST03: scene policy invariants", () => {
   rejects(c => { c.scenes[0].variants[0].steps.push({kind:"choice", options:[{id:"a", text:"A", big:false, effects:[]}]}); });
 });
 
-test("AS01: asset fallback chains stay within kind and are acyclic; frame grid bounded", () => {
-  rejects(c => { c.assets[1].fallbackId = "p_hero"; }, /asset fallback reference: bg_one/);
-  rejects(c => { c.assets.push({...c.assets[2], id:"cg_two", fallbackId:"cg_one"}); c.assets[2].fallbackId = "cg_two"; }, /asset fallback cycle/);
-  rejects(c => { c.assets[0].frames = {cols:2, rows:1, count:3, fps:null, animations:[]}; }, /frame count exceeds grid/);
-  rejects(c => { c.assets[0].adoption = {status:"pending", ref:"x"}; });
+test("AS01: registry slots follow the art delivery contract (alias kinds, cycles, rects, clips, hitbox not art data)", () => {
+  // approved fallback: a CG slot may alias a background slot; a background may not alias a portrait
+  const ok = makeCatalog(); ok.assets[2] = {...ok.assets[2], use:{kind:"alias", key:"bg_one"}};
+  assert.equal(parseCatalog(ok).assets[2].use.kind, "alias");
+  rejects(c => { c.assets[1].use = {kind:"alias", key:"p_hero"}; }, /asset alias reference: bg_one/);
+  rejects(c => { c.assets[1].use = {kind:"alias", key:"nope"}; }, /asset alias reference: bg_one/);
+  rejects(c => { c.assets.push({...c.assets[2], id:"cg_two", use:{kind:"alias", key:"cg_one"}}); c.assets[2].use = {kind:"alias", key:"cg_two"}; }, /asset alias cycle/);
+  // built-in presentations carry no file
+  const bi = makeCatalog(); bi.assets[0].use = {kind:"portrait_text"};
+  assert.equal(parseCatalog(bi).assets[0].use.kind, "portrait_text");
+  rejects(c => { c.assets[0].use.render.cropRect = [4, 4, 8, 8]; }, /crop outside image: p_hero/);
+  rejects(c => { c.assets[0].use.file.width = null; }, /image dimensions: p_hero/);
+  rejects(c => { c.assets[0].use.render.anchor = [0.5, 1.2]; });
+  rejects(c => { c.assets[0].use.render.hitbox = [0, 0, 1, 1]; });   // unknown field (strict)
+  const ha = makeCatalog(); ha.assets[0].use.render.hitArea = [0.25, 0.5, 0.5, 0.5];   // alignment only
+  assert.deepEqual(parseCatalog(ha).assets[0].use.render.hitArea, [0.25, 0.5, 0.5, 0.5]);
+  rejects(c => { c.assets[0].use.render.hitArea = [0, 0, 1.5, 1]; });
+  const anim = (clips) => ({frames:[{id:"f0", rect:[0,0,4,4], anchor:[0.5,1], durationMs:100}], clips});
+  rejects(c => { c.assets[0].use.animation = anim([{id:"walk", sequence:["f9"], loop:true, facing:null, pose:null}]); }, /clip frame reference/);
+  rejects(c => { c.assets[0].use.animation = {...anim([{id:"walk", sequence:["f0"], loop:true, facing:null, pose:null}]),
+    frames:[{id:"f0", rect:[6,0,4,4], anchor:[0.5,1], durationMs:100}]}; }, /frame outside image/);
+  rejects(c => { c.assets[0].use.animation = {...anim([{id:"w", sequence:["f0"], loop:true, facing:null, pose:null}]),
+    frames:[{id:"f0", rect:[0,0,4,4], anchor:[0.5,1], durationMs:0}]}; });
+  rejects(c => { c.assets[0].demand.scope = "V4"; });
+  rejects(c => { c.assets[0].use.semantic = {}; });
 });
 
 test("GR03/GR04: shops cannot grant ownership; shards only in rank costs; development never costs notes", () => {

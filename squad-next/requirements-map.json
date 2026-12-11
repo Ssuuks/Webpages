@@ -952,7 +952,7 @@
         "src/contracts/scene.ts",
         "src/contracts/battle.ts"
       ],
-      "tests": "catalog.test(채택만·대체 사슬) / AS01-a/b, V18/V19",
+      "tests": "catalog.test(슬롯 registry·alias·rect/clip) / AS01-a/b, V18/V19",
       "status": [
         "contract-ready",
         "data-pending"

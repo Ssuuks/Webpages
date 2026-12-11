@@ -113,7 +113,7 @@ export type DefensePrepView = Readonly<{
 export type CodexView = Readonly<{
   actors: readonly Readonly<{ actorId: string; name: string; portraitId: string | null; owned: boolean;
     npcStage: "discovered" | "accompanying" | "settled" | null }>[];
-  cgs: readonly Readonly<{ assetId: string; sceneIds: readonly string[] }>[];
+  cgs: readonly Readonly<{ assetId: string; sceneIds: readonly string[] }>[];  // assetId = registry slot id
   stories: readonly Readonly<{ occurrenceId: string; sceneId: string; variantId: string; finishedDay: number;
     read: boolean; skipped: boolean; omitted: boolean;
     /** local read-only replay (feature replay ∧ read) */ replayable: boolean;

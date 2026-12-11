@@ -39,8 +39,9 @@ export type RefKind =
   | "destination" | "location" | "visual-tier" | "building" | "service" | "decor" | "guard-class"
   | "facility" | "slot" | "equipment" | "alarm" | "defense-encounter" | "card" | "relic"
   | "synergy" | "mutator" | "ambient" | "hint" | "scene" | "upgrade-track"
-  | "asset" | "asset:portrait" | "asset:cg" | "asset:background" | "asset:sprite"
-  | "asset:ui" | "asset:sound" | "asset:music" | "asset:atlas";
+  | "audio-cue"
+  | "asset" | "asset:portrait" | "asset:fullbody" | "asset:cutin" | "asset:cg" | "asset:background"
+  | "asset:sprite" | "asset:atlas" | "asset:icon" | "asset:vfx" | "asset:ui" | "asset:font" | "asset:audio";
 
 type Collector = {
   defs: Map<RefKind, Map<string, number>>;

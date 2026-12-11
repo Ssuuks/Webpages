@@ -10,7 +10,7 @@ AGENTS.md → [br-c-design/README](../squad/work/base-remaster/br-c-design/READM
 | src/contracts/schema.ts | 공통 schema(Id·숫자·경로), 참조 수집, deepFreeze |
 | src/contracts/determinism.ts | hash32·deriveSeed·unitRoll·pickWeighted·canonicalJson·stateHash (골든 값 고정) |
 | src/contracts/condition.ts | 유한 조건 AST(삼값, unknown fail closed), Fact/Metric 어휘 |
-| src/contracts/catalog.ts | 전체 제품 catalog schema + parseCatalog 의미 검증 + scalarAt/oddsAt |
+| src/contracts/catalog.ts | 전체 제품 catalog schema + parseCatalog 의미 검증 + scalarAt/oddsAt (에셋 = 아트 납품 슬롯 registry, 음향 cue) |
 | src/contracts/state.ts | GameState·SaveEnvelope·Active·Notice·receipt, emptyGameState, guardOf |
 | src/contracts/commands.ts | UiCommand schema, 내부 op, 거절 사유, handler 계약, 진입 표 |
 | src/contracts/battle.ts | 모드별 전투 Config/Input/Result/Projection/Cue/Checkpoint/Session, abandonedResult |
