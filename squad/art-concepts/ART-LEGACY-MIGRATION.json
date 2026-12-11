@@ -873,7 +873,7 @@
         "binding",
         "expression",
         "outfit",
-        "sceneMappingConflict"
+        "sceneUseConfirmation"
       ]
     },
     {
@@ -1024,6 +1024,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_bear_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "기존 곰 인형 휴식",
+          "actualDescription": "인형을 안고 쉬는 일상 포즈 참고. 수선 장면과 손동작이 달라 인연 2에는 새 수선 컷을 연결.",
+          "role": null,
+          "sourceSceneId": "br_fox_daily_10",
+          "mode": null,
+          "review": "인형을 안고 쉬는 일상 포즈 참고. 수선 장면과 손동작이 달라 인연 2에는 새 수선 컷을 연결."
+        }
       ]
     },
     {
@@ -1074,6 +1089,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_guard_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "기존 권투 가드",
+          "actualDescription": "자신감 있는 기본 가드 전신. 출격 포즈 참고. 하의·신발·소품 세부는 총괄 검수 대상.",
+          "role": null,
+          "sourceSceneId": "br_fox_sortie",
+          "mode": null,
+          "review": "자신감 있는 기본 가드 전신. 출격 포즈 참고. 하의·신발·소품 세부는 총괄 검수 대상."
+        }
       ]
     },
     {
@@ -1174,6 +1204,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_02_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "내 거예요",
+          "actualDescription": "모루가 수선을 끝낸 곰 인형을 탁자에 세워 조금 삐뚤어진 귀를 보여 준다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_02",
+          "mode": null,
+          "review": "귀의 수선 실밥, 실타래, 탁자 위의 인형을 보여 주는 손과 당당한 미소 확인. 기준보다 크게 웃는 표정이지만 곰 인형을 껴안는 기존 휴식 컷과 구별됨."
+        }
       ]
     },
     {
@@ -1224,6 +1269,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_02_v05",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "내 거예요",
+          "actualDescription": "모루가 수선을 끝낸 곰 인형을 탁자에 세워 조금 삐뚤어진 귀를 보여 준다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_02",
+          "mode": null,
+          "review": "탁자 가까이에서 두 손과 곰 인형의 삐뚤어진 귀, 수선 실밥이 먼저 보인다. 얼굴은 입가만 의도적으로 남겼다. 실밥 수는 지시보다 많지만 수선을 마친 행동이 분명하다."
+        }
       ]
     },
     {
@@ -1277,6 +1337,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_02_v06",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "내 거예요",
+          "actualDescription": "모루가 수선을 끝낸 곰 인형을 탁자에 세워 조금 삐뚤어진 귀를 보여 준다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_02",
+          "mode": null,
+          "review": "v01보다 팔과 어깨의 부피를 줄이고, 얼굴과 인형을 비슷한 거리에 배치했다. 모루의 작은 미소, 귀를 짚는 손과 수선 자국이 함께 읽힌다. 포니테일 윗부분은 화면 경계에 닿는다. v05와 연속 사용 시 인형의 천 색과 몸통 실밥 차이를 확인한다."
+        }
       ]
     },
     {
@@ -1328,6 +1403,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_03_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "좋은 눈을 가졌네요",
+          "actualDescription": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_03",
+          "mode": null,
+          "review": "내민 글러브와 여유 있는 시선, 연습장·단일 인물 확인. 팔이 지시보다 곧게 뻗어 글러브 표적과 잽의 중간처럼 보이나 접촉과 효과는 없음. 목의 운동용 수건에는 고백 장면의 문맥이 없음."
+        }
       ]
     },
     {
@@ -1379,6 +1469,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_03_v02",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "좋은 눈을 가졌네요",
+          "actualDescription": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_03",
+          "mode": null,
+          "review": "팔꿈치를 굽혀 글러브를 어깨 옆까지 내미는 자세와 차콜 탱크탑, 약간 웃는 표정을 확인했다. 어깨와 팔이 탄탄하게 보이면서 v01의 과장된 근육 분할과 잽 실루엣은 완화됐다."
+        }
       ]
     },
     {
@@ -1430,6 +1535,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_03_v03",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "좋은 눈을 가졌네요",
+          "actualDescription": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_03",
+          "mode": null,
+          "review": "고개를 오른쪽으로 돌려 글러브 너머를 보는 옆얼굴, 좁힌 눈매와 다문 입을 확인했다. 몸과 글러브 자세, 탱크탑과 훈련장 구도를 유지했다."
+        }
       ]
     },
     {
@@ -1481,6 +1601,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_03_v04",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "좋은 눈을 가졌네요",
+          "actualDescription": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_03",
+          "mode": null,
+          "review": "모루를 화면 오른쪽에 배치했다. 얼굴과 눈, 들어 올린 글러브가 모두 화면 왼쪽을 향하고 차양 아래 상대가 설 공간을 비웠다. 보이는 쪽 뺨에 붕대가 그려져 v03과 착용 쪽이 다르게 읽힌다."
+        }
       ]
     },
     {
@@ -1532,6 +1667,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_03_v05",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "좋은 눈을 가졌네요",
+          "actualDescription": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_03",
+          "mode": null,
+          "review": "모루가 화면 오른쪽에서 왼쪽을 향하고 머리부터 두 부츠까지 들어온다. 인물 높이는 화면의 약 절반이며, 차양·마당·울타리가 훈련 공간을 먼저 보여 준다. 작은 화면에서는 표정 세부가 약해져 장소 도입 컷에 적합하다."
+        }
       ]
     },
     {
@@ -1583,6 +1733,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_04_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "마지막 경기",
+          "actualDescription": "모루가 글러브 곁에서 두려웠던 기억을 털어놓는다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_04",
+          "mode": null,
+          "review": "내려놓은 글러브, 풀린 끈과 내려간 시선으로 담담한 고백을 표현. 뒤쪽에 걸린 천은 희미한 배경이며 회상·링·수건 투척·눈물 없음. 인연 4 구간 전용."
+        }
       ]
     },
     {
@@ -1634,6 +1799,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_05_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "오늘은 나랑 놀아요",
+          "actualDescription": "모루가 먼저 훈련을 끝내고 웃으며 함께 시간을 보내자고 한다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_05",
+          "mode": null,
+          "review": "벗어 둔 붉은 글러브 한 쌍, 편한 차림, 열린 문, 크게 웃는 표정과 손짓 확인. 엄지가 길의 방향을 정확히 가리키기보다 어깨 너머를 가리키지만 훈련 종료 동작은 분명함."
+        }
       ]
     },
     {
@@ -1684,6 +1864,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_fullbody_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "대표 전신",
+          "actualDescription": "휴게소 문 앞. 앞치마를 맨 모루가 두 글러브를 한 손에 들고 손님을 맞는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "전신과 부츠 양쪽, 앞치마와 붉은 글러브, 갈색 포니테일·주황 머리띠·강한 체형 및 단일 장면 확인."
+        }
       ]
     },
     {
@@ -1734,6 +1929,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_fullbody_v02",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "대표 전신",
+          "actualDescription": "휴게소 문 앞. 앞치마를 맨 모루가 두 글러브를 한 손에 들고 손님을 맞는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "탱크탑과 허리 앞치마, 포니테일·주황 머리띠·뺨 붕대·붉은 글러브 확인. 팔과 어깨가 v01보다 가볍고 양쪽 부츠까지 보인다. 어깨 수건과 손목 붕대는 제품 초상에서 따라온 소품."
+        }
       ]
     },
     {
@@ -1784,6 +1994,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_fullbody_v04",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "대표 전신",
+          "actualDescription": "휴게소 문 앞. 앞치마를 맨 모루가 두 글러브를 한 손에 들고 손님을 맞는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "코와 양쪽 눈이 정면을 향하고 카메라를 곧게 본다. 양개문 중심에 서서 한 손을 허리에 얹고 다른 손에 붉은 글러브를 든다. 머리와 두 부츠가 프레임 안에 들어온다."
+        }
       ]
     },
     {
@@ -1834,6 +2059,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_serving_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "국밥 한 그릇",
+          "actualDescription": "휴게소에서 방금 도착한 손님 앞으로 따뜻한 국밥을 내려놓는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "국밥과 손동작, 앞치마·근육형 실루엣·표정, 화면 밖 상대 및 단일 장면 확인. 밀착 프레이밍으로 머리 끝과 그릇 밑단 일부는 화면 경계에 닿음."
+        }
       ]
     },
     {
@@ -1884,6 +2124,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_serving_v02",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "국밥 한 그릇",
+          "actualDescription": "휴게소에서 방금 도착한 손님 앞으로 따뜻한 국밥을 내려놓는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "민소매 탱크탑 위 앞치마가 보이고, 팔 실루엣과 국밥 그릇·손동작을 확인했다. 그릇 전체가 들어오며 포니테일 윗부분은 화면 가장자리에 닿는다."
+        }
       ]
     },
     {
@@ -1934,6 +2189,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_serving_v03",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "국밥 한 그릇",
+          "actualDescription": "휴게소에서 방금 도착한 손님 앞으로 따뜻한 국밥을 내려놓는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "그릇으로 내려간 시선, 고개를 숙인 각도, 입을 다문 작은 미소를 확인했다. 국밥과 손, 탱크탑과 앞치마가 화면에 들어온다. 머리 윗부분은 v02처럼 화면 가장자리에 닿는다."
+        }
       ]
     },
     {
@@ -1984,6 +2254,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_02_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "내 거예요",
+          "actualDescription": "모루가 수선을 끝낸 곰 인형을 탁자에 세워 조금 삐뚤어진 귀를 보여 준다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_02",
+          "mode": null,
+          "review": "귀의 수선 실밥, 실타래, 탁자 위의 인형을 보여 주는 손과 당당한 미소 확인. 기준보다 크게 웃는 표정이지만 곰 인형을 껴안는 기존 휴식 컷과 구별됨."
+        }
       ]
     },
     {
@@ -2034,6 +2319,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_02_v05",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "내 거예요",
+          "actualDescription": "모루가 수선을 끝낸 곰 인형을 탁자에 세워 조금 삐뚤어진 귀를 보여 준다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_02",
+          "mode": null,
+          "review": "탁자 가까이에서 두 손과 곰 인형의 삐뚤어진 귀, 수선 실밥이 먼저 보인다. 얼굴은 입가만 의도적으로 남겼다. 실밥 수는 지시보다 많지만 수선을 마친 행동이 분명하다."
+        }
       ]
     },
     {
@@ -2084,6 +2384,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_02_v06",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "내 거예요",
+          "actualDescription": "모루가 수선을 끝낸 곰 인형을 탁자에 세워 조금 삐뚤어진 귀를 보여 준다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_02",
+          "mode": null,
+          "review": "v01보다 팔과 어깨의 부피를 줄이고, 얼굴과 인형을 비슷한 거리에 배치했다. 모루의 작은 미소, 귀를 짚는 손과 수선 자국이 함께 읽힌다. 포니테일 윗부분은 화면 경계에 닿는다. v05와 연속 사용 시 인형의 천 색과 몸통 실밥 차이를 확인한다."
+        }
       ]
     },
     {
@@ -2135,6 +2450,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_03_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "좋은 눈을 가졌네요",
+          "actualDescription": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_03",
+          "mode": null,
+          "review": "내민 글러브와 여유 있는 시선, 연습장·단일 인물 확인. 팔이 지시보다 곧게 뻗어 글러브 표적과 잽의 중간처럼 보이나 접촉과 효과는 없음. 목의 운동용 수건에는 고백 장면의 문맥이 없음."
+        }
       ]
     },
     {
@@ -2186,6 +2516,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_03_v02",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "좋은 눈을 가졌네요",
+          "actualDescription": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_03",
+          "mode": null,
+          "review": "팔꿈치를 굽혀 글러브를 어깨 옆까지 내미는 자세와 차콜 탱크탑, 약간 웃는 표정을 확인했다. 어깨와 팔이 탄탄하게 보이면서 v01의 과장된 근육 분할과 잽 실루엣은 완화됐다."
+        }
       ]
     },
     {
@@ -2237,6 +2582,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_03_v03",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "좋은 눈을 가졌네요",
+          "actualDescription": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_03",
+          "mode": null,
+          "review": "고개를 오른쪽으로 돌려 글러브 너머를 보는 옆얼굴, 좁힌 눈매와 다문 입을 확인했다. 몸과 글러브 자세, 탱크탑과 훈련장 구도를 유지했다."
+        }
       ]
     },
     {
@@ -2288,6 +2648,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_03_v04",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "좋은 눈을 가졌네요",
+          "actualDescription": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_03",
+          "mode": null,
+          "review": "모루를 화면 오른쪽에 배치했다. 얼굴과 눈, 들어 올린 글러브가 모두 화면 왼쪽을 향하고 차양 아래 상대가 설 공간을 비웠다. 보이는 쪽 뺨에 붕대가 그려져 v03과 착용 쪽이 다르게 읽힌다."
+        }
       ]
     },
     {
@@ -2339,6 +2714,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_03_v05",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "좋은 눈을 가졌네요",
+          "actualDescription": "모루가 안전한 연습장에서 한쪽 글러브를 내밀고 상대의 반응을 살핀다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_03",
+          "mode": null,
+          "review": "모루가 화면 오른쪽에서 왼쪽을 향하고 머리부터 두 부츠까지 들어온다. 인물 높이는 화면의 약 절반이며, 차양·마당·울타리가 훈련 공간을 먼저 보여 준다. 작은 화면에서는 표정 세부가 약해져 장소 도입 컷에 적합하다."
+        }
       ]
     },
     {
@@ -2390,6 +2780,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_04_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "마지막 경기",
+          "actualDescription": "모루가 글러브 곁에서 두려웠던 기억을 털어놓는다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_04",
+          "mode": null,
+          "review": "내려놓은 글러브, 풀린 끈과 내려간 시선으로 담담한 고백을 표현. 뒤쪽에 걸린 천은 희미한 배경이며 회상·링·수건 투척·눈물 없음. 인연 4 구간 전용."
+        }
       ]
     },
     {
@@ -2441,6 +2846,21 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_bond_05_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "오늘은 나랑 놀아요",
+          "actualDescription": "모루가 먼저 훈련을 끝내고 웃으며 함께 시간을 보내자고 한다.",
+          "role": null,
+          "sourceSceneId": "br_fox_bond_05",
+          "mode": null,
+          "review": "벗어 둔 붉은 글러브 한 쌍, 편한 차림, 열린 문, 크게 웃는 표정과 손짓 확인. 엄지가 길의 방향을 정확히 가리키기보다 어깨 너머를 가리키지만 훈련 종료 동작은 분명함."
+        }
       ]
     },
     {
@@ -2491,6 +2911,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_fullbody_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "대표 전신",
+          "actualDescription": "휴게소 문 앞. 앞치마를 맨 모루가 두 글러브를 한 손에 들고 손님을 맞는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "전신과 부츠 양쪽, 앞치마와 붉은 글러브, 갈색 포니테일·주황 머리띠·강한 체형 및 단일 장면 확인."
+        }
       ]
     },
     {
@@ -2541,6 +2976,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_fullbody_v02",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "대표 전신",
+          "actualDescription": "휴게소 문 앞. 앞치마를 맨 모루가 두 글러브를 한 손에 들고 손님을 맞는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "탱크탑과 허리 앞치마, 포니테일·주황 머리띠·뺨 붕대·붉은 글러브 확인. 팔과 어깨가 v01보다 가볍고 양쪽 부츠까지 보인다. 어깨 수건과 손목 붕대는 제품 초상에서 따라온 소품."
+        }
       ]
     },
     {
@@ -2591,6 +3041,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_fullbody_v04",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "대표 전신",
+          "actualDescription": "휴게소 문 앞. 앞치마를 맨 모루가 두 글러브를 한 손에 들고 손님을 맞는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "코와 양쪽 눈이 정면을 향하고 카메라를 곧게 본다. 양개문 중심에 서서 한 손을 허리에 얹고 다른 손에 붉은 글러브를 든다. 머리와 두 부츠가 프레임 안에 들어온다."
+        }
       ]
     },
     {
@@ -2641,6 +3106,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_serving_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "국밥 한 그릇",
+          "actualDescription": "휴게소에서 방금 도착한 손님 앞으로 따뜻한 국밥을 내려놓는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "국밥과 손동작, 앞치마·근육형 실루엣·표정, 화면 밖 상대 및 단일 장면 확인. 밀착 프레이밍으로 머리 끝과 그릇 밑단 일부는 화면 경계에 닿음."
+        }
       ]
     },
     {
@@ -2691,6 +3171,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_serving_v02",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "국밥 한 그릇",
+          "actualDescription": "휴게소에서 방금 도착한 손님 앞으로 따뜻한 국밥을 내려놓는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "민소매 탱크탑 위 앞치마가 보이고, 팔 실루엣과 국밥 그릇·손동작을 확인했다. 그릇 전체가 들어오며 포니테일 윗부분은 화면 가장자리에 닿는다."
+        }
       ]
     },
     {
@@ -2741,6 +3236,21 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/moru-sol/manifest.json",
+            "recordId": "br_a1_fox_sol_serving_v03",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "국밥 한 그릇",
+          "actualDescription": "휴게소에서 방금 도착한 손님 앞으로 따뜻한 국밥을 내려놓는다.",
+          "role": null,
+          "sourceSceneId": "join_fox",
+          "mode": null,
+          "review": "그릇으로 내려간 시선, 고개를 숙인 각도, 입을 다문 작은 미소를 확인했다. 국밥과 손, 탱크탑과 앞치마가 화면에 들어온다. 머리 윗부분은 v02처럼 화면 가장자리에 닿는다."
+        }
       ]
     },
     {
@@ -4318,6 +4828,26 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/penguin/manifest.json",
+            "recordId": "br_a1_penguin_bond_01_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "지휘관님 전용 주파수",
+          "actualDescription": "눈앞의 지휘관을 향해 열린 손바닥을 들어 보이며 웃고 휴대 장비의 유선 마이크로 수신 확인",
+          "role": "bond-cg",
+          "sourceSceneId": "br_penguin_bond_01",
+          "mode": "RGB",
+          "review": {
+            "result": "pass_with_layout_notes",
+            "mobile": "얼굴·유선 마이크·열린 손바닥 유지. 아래쪽 케이블과 손목 일부 가림. 세로 중앙 cover에서는 열린 손이 잘림.",
+            "sceneMatch": true,
+            "commanderUnidentified": true
+          }
+        }
       ]
     },
     {
@@ -4371,6 +4901,26 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/penguin/manifest.json",
+            "recordId": "br_a1_penguin_bond_02_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "모자는 벗지 마세요!",
+          "actualDescription": "턱선 단발 그대로 모자를 들어 눌린 머리 한 가닥을 들키고 얼굴이 붉어짐",
+          "role": "bond-cg",
+          "sourceSceneId": "br_penguin_bond_02",
+          "mode": "RGB",
+          "review": {
+            "result": "pass_with_layout_notes",
+            "mobile": "모자·들어 올린 손·머리 한 가닥·부끄러운 표정 유지. 모자 꼭대기가 원본 상단에 닿음.",
+            "sceneMatch": true,
+            "commanderUnidentified": true
+          }
+        }
       ]
     },
     {
@@ -4424,6 +4974,27 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/penguin/manifest.json",
+            "recordId": "br_a1_penguin_bond_03_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "우리 둘만의 암호",
+          "actualDescription": "휴대 무전기와 펭귄 그림 메모를 내보이며 진지한 척 웃음을 참는 순간",
+          "role": "bond-cg",
+          "sourceSceneId": "br_penguin_bond_03",
+          "mode": "RGB",
+          "review": {
+            "result": "pass_with_layout_notes",
+            "mobile": "메모의 펭귄 그림과 무전기 상부 및 참는 웃음 유지. 팜그립 하단 가림. 세로 중앙 cover에서는 메모가 잘림.",
+            "sceneMatch": true,
+            "commanderUnidentified": true,
+            "notes": "펭귄 낙서는 대사 속 암호를 시각화한 소품 변주."
+          }
+        }
       ]
     },
     {
@@ -4477,6 +5048,27 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/penguin/manifest.json",
+            "recordId": "br_a1_penguin_bond_04_v02",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "수신 양호",
+          "actualDescription": "마을 숙소 처마 아래에서 무전기를 두 손으로 가슴 높이 받치고 안도하며 미소",
+          "role": "bond-cg",
+          "sourceSceneId": "br_penguin_bond_04",
+          "mode": "RGB",
+          "review": {
+            "result": "pass_with_layout_notes",
+            "mobile": "v02에서 얼굴·무전기·양손의 그립 유지. 손목 하단 일부 가림. 왼쪽 배치라 세로 중앙 cover에서 왼쪽 얼굴과 무전기 동시 보존 어려움.",
+            "sceneMatch": true,
+            "commanderUnidentified": true,
+            "notes": "사흘 관련 회상 그림 없음. v01의 하단 그립 가림을 v02에서 보정."
+          }
+        }
       ]
     },
     {
@@ -4530,6 +5122,26 @@
         "binding",
         "sceneId/shot",
         "focalPoint"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/penguin/manifest.json",
+            "recordId": "br_a1_penguin_bond_05_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "오늘 제일 좋은 소식",
+          "actualDescription": "노을 무렵 벤치 옆자리의 지휘관 쪽으로 몸과 시선을 돌리며 방울이 행복하게 웃음",
+          "role": "bond-cg",
+          "sourceSceneId": "br_penguin_bond_05",
+          "mode": "RGB",
+          "review": {
+            "result": "pass_with_layout_notes",
+            "mobile": "얼굴과 벤치 등받이 유지. 벤치 아래와 손목 일부 가림. 모자 꼭대기가 원본 상단에서 일부 크롭.",
+            "sceneMatch": true,
+            "commanderUnidentified": true
+          }
+        }
       ]
     },
     {
@@ -4580,6 +5192,27 @@
         "visibility",
         "binding",
         "category/role"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/penguin/manifest.json",
+            "recordId": "br_a1_penguin_fullbody_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "대표 전신",
+          "actualDescription": "밝게 눈을 맞추며 휴대 무전기의 유선 마이크를 쥔 전신",
+          "role": "character-reference",
+          "sourceSceneId": "br_penguin_join",
+          "mode": "RGBA",
+          "review": {
+            "result": "pass_with_layout_notes",
+            "mobile": "모자부터 발끝까지 210px 세로 썸네일에서 외형과 무전 장비 실루엣 식별.",
+            "sceneMatch": true,
+            "commanderUnidentified": true,
+            "notes": "전신은 콘셉트 비율. 제품 SD는 실루엣과 색 기준으로 비교. 하늘색 모자는 최신 원고와 기존 전투 얼굴에 근거."
+          }
+        }
       ]
     },
     {
@@ -4631,6 +5264,26 @@
         "binding",
         "expression",
         "outfit"
+      ],
+      "visualEvidence": [
+        {
+          "sourceRef": {
+            "path": "squad/art-concepts/br-character/penguin/manifest.json",
+            "recordId": "br_a1_penguin_portrait_v01",
+            "commit": "bf6066eb336309d48741e37386410db613526a69"
+          },
+          "title": "대화용 초상",
+          "actualDescription": "고개를 기울여 상대를 맞으며 짓는 작은 미소",
+          "role": "dialogue-portrait",
+          "sourceSceneId": "br_penguin_join",
+          "mode": "RGBA",
+          "review": {
+            "result": "pass_with_layout_notes",
+            "mobile": "소형 대화 초상에서 모자·헤드셋·얼굴 식별. 투명 가장자리와 명암 확인.",
+            "sceneMatch": true,
+            "commanderUnidentified": true
+          }
+        }
       ]
     },
     {
@@ -4682,7 +5335,7 @@
         "binding",
         "expression",
         "outfit",
-        "sceneMappingConflict"
+        "sceneUseConfirmation"
       ]
     },
     {
@@ -18859,7 +19512,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "단일 CG: 양손에 작아진 빵 조각을 들고 웃으며 지휘관에게 내미는 뭉치. 입가 빵 부스러기, 기존 제복/모자. 방울 인연5 빵 일화와 일치."
     },
     {
       "sceneId": "br_mungchi_bond_02",
@@ -18886,7 +19541,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "단일 CG: 사인한 사진을 내밀며 자신만만하게 웃는 뭉치, 뒤편 박수 치는 부대원들. 사진 앞면은 퍼레이드 당시 뭉치 단독, 사인은 지문으로 전달해도 됨. 하루/사고/새 과거 인물 없음. 현재 제품 외형 유지, 옛 복장은 연출 후보."
     },
     {
       "sceneId": "br_mungchi_bond_03",
@@ -18913,7 +19570,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "단일 CG: 지휘관 팔에 매달린 채 양동이임을 알아차리고 안도하는 뭉치. 놀람·안도·머쓱함, 비뚤어진 모자, 굴러간 양동이와 손전등. 지휘관 얼굴/정체 미노출. 실제 경보·적·전투 없음."
     },
     {
       "sceneId": "br_mungchi_bond_04",
@@ -18942,7 +19601,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "confession"
+      ],
+      "legacyCue": "단일 CG: 밤 입구 벤치, 모자를 무릎에 둔 뭉치가 먼저 지휘관 손을 잡고 바라보는 모습. 평소와 달리 여리고 진지한 표정, 눈가 약간의 물기, 따뜻한 마을 조명. 지휘관 얼굴/하루 회상 금지."
     },
     {
       "sceneId": "br_mungchi_bond_05",
@@ -18971,7 +19634,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "confession"
+      ],
+      "legacyCue": "단일 CG: 헐렁한 티셔츠와 돌핀팬츠, 모자 벗은 귤빛 단발, 침대에 편하게 기대어 한쪽 무릎을 세우고 옆자리를 두드리며 웃는 뭉치. 제복/장교 모자/확성기는 배경, 햇살. 꾸민 외출복·홍조·포옹 중심 금지."
     },
     {
       "sceneId": "br_fox_bond_01",
@@ -19000,7 +19667,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "평소 무표정에서 크게 웃음; 팔씨름 결과는 서사 지문뿐"
     },
     {
       "sceneId": "br_fox_bond_02",
@@ -19029,7 +19698,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "인형 소품; 당당한 표정에서 작게 웃음"
     },
     {
       "sceneId": "br_fox_bond_03",
@@ -19056,7 +19727,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 제품 얼굴·체형 유지. 복싱용 스포츠 브라와 트렁크, 자연스럽게 드러난 복부·어깨, 자신 있게 웃으며 가드를 올린 모루 중심의 독립 CG. 가벼운 안전 대련, 실제 피해·전투 결과 없음."
     },
     {
       "sceneId": "br_fox_bond_04",
@@ -19083,7 +19756,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "제품 체형 그대로, 클래식 흑백 메이드복과 프릴·리본, 건강한 팔과 어깨; 국밥집에서 장난스럽게 웃으며 치맛자락을 펼치는 한 장 CG"
     },
     {
       "sceneId": "br_fox_bond_05",
@@ -19110,7 +19785,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "공주님 안기로 지휘관을 안정적으로 받친 모루의 미소와 놀랐다 편안해지는 지휘관. 단일 CG에서 안기 동작과 모루 얼굴 우선. 타격은 앞선 지문, 실제 피해·강제 이동 없음."
     },
     {
       "sceneId": "br_bori_bond_01",
@@ -19139,7 +19816,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "탁자에 펼친 그림과 눈을 반짝이는 보리. 중거리, 그림은 탁자에 두고 손가락 클로즈업 없이 표정과 선택 행동 중심."
     },
     {
       "sceneId": "br_bori_bond_02",
@@ -19168,7 +19847,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "dawn1_1"
+      ],
+      "legacyCue": "오래된 환자 기록을 무릎이나 탁자에 둔 보리. 따뜻한 오후 햇살, 아련한 표정. 이름·환자 외형 비식별."
     },
     {
       "sceneId": "br_bori_bond_03",
@@ -19199,7 +19882,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_SCENE_MAPPING_CONFLICT"
+      "reviewDisposition": "HOLD_SCENE_MAPPING_CONFLICT",
+      "legacyRequiredSeen": [
+        "dawn1_1"
+      ],
+      "legacyCue": "상반신 중심, 특이한 관절과 여러 마디가 남은 반투명한 허물을 품에 안고 행복해하는 보리. 보석·사체·결정체 아님. 손 클로즈업 금지."
     },
     {
       "sceneId": "br_bori_bond_04",
@@ -19230,7 +19917,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_SCENE_MAPPING_CONFLICT"
+      "reviewDisposition": "HOLD_SCENE_MAPPING_CONFLICT",
+      "legacyRequiredSeen": [
+        "dawn1_1"
+      ],
+      "legacyCue": "최우선 독립 CG. 청진기를 건넨 뒤 가까이 다가오는 근거리 POV, 기존 간호복, 옅은 홍조와 자연스러운 미소. 노출·성적 행위·손 접점 클로즈업 없음."
     },
     {
       "sceneId": "br_bori_bond_05",
@@ -19259,7 +19950,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "dawn1_1"
+      ],
+      "legacyCue": "노을 속 벤치에서 지휘관을 바라보며 웃는 보리. 그림은 무릎에. 지휘관 외형·변이·그림자·정체 암시 연출 금지."
     },
     {
       "sceneId": "br_penguin_bond_01",
@@ -19288,7 +19983,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "CG 후보 1장: 휴대 무전기를 든 방울이 눈앞의 지휘관에게 활짝 웃으며 수신을 확인. 기존 하늘색 모자·헤드셋·파카, 지휘관 외형 미노출. 신규 채널 기능 구현 아님."
     },
     {
       "sceneId": "br_penguin_bond_02",
@@ -19317,7 +20014,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "CG 후보 1장: 실내에서 모자를 살짝 들어 눌린 머리 한 가닥을 들킨 방울, 민망한 웃음. 후반 단정한 머리 모습은 기존 초상·표정 또는 선택 보조 컷; 기본 헤어 디자인은 제품 원화와 아트 승인 우선."
     },
     {
       "sceneId": "br_penguin_bond_03",
@@ -19346,7 +20045,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "CG 후보 1장: 작은 암호 메모와 휴대 무전기를 든 방울이 진지한 시늉을 하다 웃음을 터뜨리는 순간. 업무용 암호·보안 기능 아님."
     },
     {
       "sceneId": "br_penguin_bond_04",
@@ -19375,7 +20076,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "CG 후보 1장: 휴대 무전기를 가슴 가까이 들고 평소보다 차분하게 미소 짓는 방울. 현재 마을의 평온한 배경, 새 사고 회상·희생자·눈물 강요 없음."
     },
     {
       "sceneId": "br_penguin_bond_05",
@@ -19404,7 +20107,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "CG 후보 1장: 해 질 무렵 마을 벤치에서 몸을 살짝 돌려 지휘관을 바라보며 행복하게 웃는 방울. 이야기하던 생동감과 마지막의 친밀한 미소, 기존 외형 유지. 지휘관 외형·얼굴 노출 금지. 모루·뭉치의 별도 CG는 필수 아님."
     },
     {
       "sceneId": "br_nabi_bond_01",
@@ -19431,7 +20136,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "침묵 네 번의 짧은 템포; 마지막 작은 미소; 효과는 기존 단계 알림 대체 연출만"
     },
     {
       "sceneId": "br_nabi_bond_02",
@@ -19460,7 +20167,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "손으로 옆자리 톡톡; 만족"
     },
     {
       "sceneId": "br_nabi_bond_03",
@@ -19487,7 +20196,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "먼저 찾아오기; 대기 자세"
     },
     {
       "sceneId": "br_nabi_bond_04",
@@ -19516,7 +20227,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": false,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "deulkkak"
+      ],
+      "legacyCue": "손가락 점호; 호출에 시선으로 응답"
     },
     {
       "sceneId": "br_nabi_bond_05",
@@ -19545,7 +20260,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": false,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "deulkkak"
+      ],
+      "legacyCue": "두 번 따라가기; 평소보다 조금 웃는 표정"
     },
     {
       "sceneId": "br_cat_bond_01",
@@ -19576,7 +20295,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
     },
     {
       "sceneId": "br_cat_bond_02",
@@ -19605,7 +20326,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_SCENE_MAPPING_CONFLICT"
+      "reviewDisposition": "HOLD_PORTRAIT_ALTERNATIVE_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "CG 후보: 지휘관 시점, 작은 업무 글씨와 큼직한 별 표시가 있는 수첩을 펼친 쪽지의 자랑스러운 미소. 글씨 자체를 읽어야만 이해하는 CG는 피함; 지문으로 보완. 제품 원화 기준 안경·단발·체형 유지."
     },
     {
       "sceneId": "br_cat_bond_03",
@@ -19634,7 +20357,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "dawn1_3"
+      ],
+      "legacyCue": "CG 후보: 회의 후 수정 흔적이 가득한 종이를 내려다보며 감정을 누르는 쪽지, 혹은 마지막에 밝게 웃는 표정. 한 장의 주된 감정은 현재의 행복; 고백은 지문·표정으로 보완."
     },
     {
       "sceneId": "br_cat_bond_04",
@@ -19663,7 +20390,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "dawn1_3"
+      ],
+      "legacyCue": "CG 후보: 꽃밭의 안전한 공터, 보라색 포인트의 사복, 안경·제품 체형 유지. 계획서로 접은 종이비행기를 날리며 환하게 웃는 쪽지 한 장. 정식 사복 디자인 및 새 공간 구현은 아트/UX 승인 후보."
     },
     {
       "sceneId": "br_cat_bond_05",
@@ -19692,7 +20423,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "dawn1_3"
+      ],
+      "legacyCue": "CG 1장 우선: 축제 조명 아래 두꺼워진 수첩을 품에 안고 지휘관을 향해 환하게 웃는 쪽지. 공동 인사·박수·손잡기는 지문으로 보완하거나 후보 구도로 검토. 지휘관 외형 확정·실명·새 발화 금지."
     },
     {
       "sceneId": "br_sprite_bond_01",
@@ -19723,7 +20458,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
     },
     {
       "sceneId": "br_sprite_bond_02",
@@ -19754,7 +20491,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
     },
     {
       "sceneId": "br_sprite_bond_03",
@@ -19785,7 +20524,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
     },
     {
       "sceneId": "br_sprite_bond_04",
@@ -19818,7 +20559,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "dawn1_4"
+      ],
+      "legacyCue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
     },
     {
       "sceneId": "br_sprite_bond_05",
@@ -19849,7 +20594,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
     },
     {
       "sceneId": "br_newt_bond_01",
@@ -19880,7 +20627,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD"
     },
     {
       "sceneId": "br_newt_bond_02",
@@ -19911,7 +20660,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD"
     },
     {
       "sceneId": "br_newt_bond_03",
@@ -19942,7 +20693,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD"
     },
     {
       "sceneId": "br_newt_bond_04",
@@ -19975,7 +20728,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "dawn1_5"
+      ],
+      "legacyCue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD"
     },
     {
       "sceneId": "br_newt_bond_05",
@@ -20006,7 +20763,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD"
     },
     {
       "sceneId": "br_puppy_bond_01",
@@ -20037,7 +20796,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
     },
     {
       "sceneId": "br_puppy_bond_02",
@@ -20068,7 +20829,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
     },
     {
       "sceneId": "br_puppy_bond_03",
@@ -20099,7 +20862,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD"
     },
     {
       "sceneId": "br_puppy_bond_04",
@@ -20130,7 +20895,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_SCENE_MAPPING_CONFLICT"
+      "reviewDisposition": "HOLD_PORTRAIT_ALTERNATIVE_REVIEW",
+      "legacyRequiredSeen": [
+        "ending1"
+      ],
+      "legacyCue": "입장권·드문 무표정에서 따뜻한 미소로; 불길한 예고 금지. 초상/지문 우선"
     },
     {
       "sceneId": "br_puppy_bond_05",
@@ -20159,7 +20928,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "ending1"
+      ],
+      "legacyCue": "빈 금고→커튼→사진 벽·일기·유리 상자→카메라; 처음부터 끝까지 밝은 표정/평소 음악. 지문에 반전 필수, 신규 아트 HOLD"
     },
     {
       "sceneId": "br_eutteum_bond_01",
@@ -20186,7 +20959,9 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [],
+      "legacyCue": "CG 후보 P1: 거대 기계/으깬 계란/온전한 계란. 표정은 진지한 불만, 안전한 생활 발명"
     },
     {
       "sceneId": "br_eutteum_bond_02",
@@ -20215,7 +20990,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "br_eutteum_bond_01"
+      ],
+      "legacyCue": "CG 후보 P1: 해 질 녘 퍼즐이 쌓인 탁자, 입가에 즐거운 미소. 실제 퍼즐 기능 불필요"
     },
     {
       "sceneId": "br_eutteum_bond_03",
@@ -20244,7 +21023,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "br_eutteum_bond_02"
+      ],
+      "legacyCue": "CG 후보 P1: 서로 다른 두 필체의 연구 수첩. 이름/사진/친구 외형 금지"
     },
     {
       "sceneId": "br_eutteum_bond_04",
@@ -20273,7 +21056,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "br_eutteum_bond_03"
+      ],
+      "legacyCue": "CG P1: 연구 수첩과 미완 계획서. 무표정·굳은 손, 눈물/위로 강요 없음"
     },
     {
       "sceneId": "br_eutteum_bond_05",
@@ -20302,7 +21089,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": true,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "br_eutteum_bond_04"
+      ],
+      "legacyCue": "A1 핵심 CG P0: 계획서가 중심, 으뜸의 손과 오만한 미소, 지휘관 비식별 POV. 글자는 UI 별도. REVISION I의 내용/책임자 추정 금지"
     },
     {
       "sceneId": "br_click_bond_01",
@@ -20331,7 +21122,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": false,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "deulkkak"
+      ],
+      "legacyCue": "A1 인연01 핵심 CG: 밝은 표정과 손등 갸루피스, 머리핀, 어깨 가까이의 1인칭 구도. 카메라 손/프레임 선택. 지휘관 외형 없음."
     },
     {
       "sceneId": "br_click_bond_02",
@@ -20360,7 +21155,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": false,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "deulkkak"
+      ],
+      "legacyCue": "A1 인연02: 무릎 또는 탁자 위 낡은 패션 잡지, 여러 색 천/장신구, 가까이 몸을 기울인 웃음. 실존 브랜드·글자 불필요."
     },
     {
       "sceneId": "br_click_bond_03",
@@ -20389,7 +21188,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": false,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "deulkkak"
+      ],
+      "legacyCue": "A1 인연03: 처마 바깥 빗줄기, 젖은 앞머리/물기, 빵과 예쁜 천, 솔직하게 웃는 딸깍. 실제 비 렌더러 불필요."
     },
     {
       "sceneId": "br_click_bond_04",
@@ -20418,7 +21221,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": false,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "deulkkak"
+      ],
+      "legacyCue": "A1 인연04 P0: 실제 같은 얼굴/은회색 짧은 머리, 진한 아이라인·립·인조 속눈썹 없는 생얼, 조금 흐트러진 헤어, 넉넉한 생활복, 얼굴을 가렸다가 부끄럽게 웃음. 연령/외형을 어린 인물처럼 변경 금지. 개인 감상용 CG, 지휘관 POV."
     },
     {
       "sceneId": "br_click_bond_05",
@@ -20447,7 +21254,11 @@
       },
       "cueTextMatches": true,
       "requiredSeenMatches": false,
-      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW",
+      "legacyRequiredSeen": [
+        "deulkkak"
+      ],
+      "legacyCue": "A1 인연05 최우선 핵심 CG: 해 질 녘의 따뜻한 역광, 성인 딸깍이 단정히 꾸민 데이트복(기존 단발/색/헤드폰은 소지 또는 목에 걸침), 뺨에 옅은 홍조, 가볍게 풀린 입꼬리와 직접 시선. 1인칭 근접 구도; 지휘관 얼굴/신체 식별 금지. 과장된 윙크·갸루피스보다 손을 내린 순간, 눈빛·거리·미소가 핵심. 셔터 전/후 2표정 파생 우선 후보. 키스·노골적 성적 묘사·고백·연인 확정 없음."
     }
   ],
   "v13Groups": [
@@ -25491,56 +26302,125 @@
       "assetKey": "scene.c1-p01.start.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.assets.town.story.camp.webp.0dc8eeba165f",
+        "legacy.assets.town.portraits.webp.ec88e32e2344"
+      ],
+      "reviewNotes": [
+        "Old prologue mapping camp + existing Mungchi portrait; possible portrait/text alternative, not proof of required POV CG."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.scene.c1-p01.end.cg.main",
       "assetKey": "scene.c1-p01.end.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.assets.town.scene.tent.webp.f64e234816ec",
+        "legacy.assets.town.portraits.webp.ec88e32e2344"
+      ],
+      "reviewNotes": [
+        "Tent stage and portrait/text alternative only; dawn/three-character interaction unverified."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.scene.c1-p02.start.cg.main",
       "assetKey": "scene.c1-p02.start.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.art.concepts.remaster.batches.A31.snow.road.tile.v01.png.7900e0382680",
+        "legacy.art.concepts.remaster.batches.A31.snow.ground.tile.v01.png.05979b257009",
+        "legacy.art.concepts.remaster.batches.A31.pine.64.v01.png.83dfd6442891",
+        "legacy.art.concepts.remaster.batches.A31.pine2.64.v01.png.b79cf0a33743"
+      ],
+      "reviewNotes": [
+        "Snow biome component only; outpost and specific cast/POV missing."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.scene.c1-p02.end.cg.main",
       "assetKey": "scene.c1-p02.end.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.c1-p03.start.cg.main",
       "assetKey": "scene.c1-p03.start.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.art.concepts.remaster.batches.A32.city.far.layer.v01.png.4e2b7a02fdeb",
+        "legacy.art.concepts.remaster.batches.A32.city.mid.layer.v01.png.225e86309629"
+      ],
+      "reviewNotes": [
+        "City background components only; truck, crane and actors not established."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.scene.c1-p03.end.cg.main",
       "assetKey": "scene.c1-p03.end.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.art.concepts.remaster.batches.A32.city.far.layer.v01.png.4e2b7a02fdeb",
+        "legacy.art.concepts.remaster.batches.A32.city.mid.layer.v01.png.225e86309629",
+        "legacy.art.concepts.remaster.batches.A32.rubble.64.v01.png.6b9691eed635"
+      ],
+      "reviewNotes": [
+        "City layers/rubble component only; opened-road scene requires verification."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.scene.c1-p04.start.cg.main",
       "assetKey": "scene.c1-p04.start.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.art.concepts.remaster.batches.A33.forest.far.layer.v01.png.83c10cdc77b4",
+        "legacy.art.concepts.remaster.batches.A33.forest.mid.layer.v01.png.76e48abf8d1e",
+        "legacy.art.concepts.remaster.batches.A33.shroom.64.v01.png.7e60168e1a5e"
+      ],
+      "reviewNotes": [
+        "Forest component only; sprite reveal and pose HOLD."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.scene.c1-p04.end.cg.main",
       "assetKey": "scene.c1-p04.end.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.art.concepts.remaster.batches.A33.forest.far.layer.v01.png.83c10cdc77b4",
+        "legacy.art.concepts.remaster.batches.A33.forest.mid.layer.v01.png.76e48abf8d1e"
+      ],
+      "reviewNotes": [
+        "Forest component only; memorial and cast interaction still needed."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.portrait.mungchi.default.neutral",
@@ -25564,7 +26444,38 @@
             0
           ]
         }
-      ]
+      ],
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.mungchi.base.v02.webp.488074aa78f9",
+          "legacyDisposition": "REFERENCE",
+          "sourceCategory": "portrait",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "expression",
+            "outfit"
+          ],
+          "approval": "HOLD"
+        },
+        {
+          "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
+          "legacyDisposition": "legacy_product_or_batch",
+          "sourceCategory": null,
+          "missing": [
+            "category/semantic",
+            "render",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.portrait.fox.default.neutral",
@@ -25588,7 +26499,38 @@
             1
           ]
         }
-      ]
+      ],
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.fox.base.v02.webp.6bee89f063f2",
+          "legacyDisposition": "REFERENCE",
+          "sourceCategory": "portrait",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "expression",
+            "outfit"
+          ],
+          "approval": "HOLD"
+        },
+        {
+          "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
+          "legacyDisposition": "legacy_product_or_batch",
+          "sourceCategory": null,
+          "missing": [
+            "category/semantic",
+            "render",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.portrait.bori.default.neutral",
@@ -25613,7 +26555,53 @@
             0
           ]
         }
-      ]
+      ],
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.bori.base.v02.webp.b10174b5db19",
+          "legacyDisposition": "REFERENCE",
+          "sourceCategory": "portrait",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "expression",
+            "outfit"
+          ],
+          "approval": "HOLD"
+        },
+        {
+          "assetId": "legacy.art.concepts.br.character.bori.bori.rework.listen.v01.webp.27b3c46150cc",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "portrait",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "expression",
+            "outfit"
+          ],
+          "approval": "HOLD"
+        },
+        {
+          "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
+          "legacyDisposition": "legacy_product_or_batch",
+          "sourceCategory": null,
+          "missing": [
+            "category/semantic",
+            "render",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.portrait.nabi.default.neutral",
@@ -25637,7 +26625,38 @@
             0
           ]
         }
-      ]
+      ],
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.nabi.base.v02.webp.4cdcd2d83d56",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "portrait",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "expression",
+            "outfit"
+          ],
+          "approval": "HOLD"
+        },
+        {
+          "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
+          "legacyDisposition": "legacy_product_or_batch",
+          "sourceCategory": null,
+          "missing": [
+            "category/semantic",
+            "render",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.portrait.penguin.default.neutral",
@@ -25662,13 +26681,60 @@
             1
           ]
         }
-      ]
+      ],
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.penguin.base.v02.webp.74e16af1d1af",
+          "legacyDisposition": "REFERENCE",
+          "sourceCategory": "portrait",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "expression",
+            "outfit"
+          ],
+          "approval": "HOLD"
+        },
+        {
+          "assetId": "legacy.art.concepts.br.character.penguin.penguin.portrait.v01.webp.6f9dd6273a3e",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "portrait",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "expression",
+            "outfit"
+          ],
+          "approval": "HOLD"
+        },
+        {
+          "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
+          "legacyDisposition": "legacy_product_or_batch",
+          "sourceCategory": null,
+          "missing": [
+            "category/semantic",
+            "render",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.portrait.cat.default.neutral",
       "assetKey": "portrait.cat.default.neutral",
       "candidateAssetIds": [
-        "legacy.assets.town.portraits.webp.ec88e32e2344"
+        "legacy.assets.town.portraits.webp.ec88e32e2344",
+        "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968"
       ],
       "status": "HOLD",
       "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
@@ -25686,9 +26752,38 @@
           ]
         }
       ],
-      "conflictingCandidateAssetIds": [
-        "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968"
-      ]
+      "candidateReview": [
+        {
+          "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
+          "legacyDisposition": "legacy_product_or_batch",
+          "sourceCategory": null,
+          "missing": [
+            "category/semantic",
+            "render",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        },
+        {
+          "assetId": "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968",
+          "legacyDisposition": "ALTERNATIVE",
+          "sourceCategory": "portrait",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "expression",
+            "outfit",
+            "sceneUseConfirmation"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.portrait.sprite.default.neutral",
@@ -25712,7 +26807,38 @@
             2
           ]
         }
-      ]
+      ],
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.sprite.base.v02.webp.1da76da57446",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "portrait",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "expression",
+            "outfit"
+          ],
+          "approval": "HOLD"
+        },
+        {
+          "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
+          "legacyDisposition": "legacy_product_or_batch",
+          "sourceCategory": null,
+          "missing": [
+            "category/semantic",
+            "render",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.portrait.newt.default.neutral",
@@ -25736,13 +26862,45 @@
             2
           ]
         }
-      ]
+      ],
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.newt.base.v02.webp.384a2e011edc",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "portrait",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "expression",
+            "outfit"
+          ],
+          "approval": "HOLD"
+        },
+        {
+          "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
+          "legacyDisposition": "legacy_product_or_batch",
+          "sourceCategory": null,
+          "missing": [
+            "category/semantic",
+            "render",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.portrait.puppy.default.neutral",
       "assetKey": "portrait.puppy.default.neutral",
       "candidateAssetIds": [
-        "legacy.assets.town.portraits.webp.ec88e32e2344"
+        "legacy.assets.town.portraits.webp.ec88e32e2344",
+        "legacy.art.concepts.br.character.puppy.base.v02.webp.99e0da8127b6"
       ],
       "status": "HOLD",
       "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
@@ -25760,37 +26918,100 @@
           ]
         }
       ],
-      "conflictingCandidateAssetIds": [
-        "legacy.art.concepts.br.character.puppy.base.v02.webp.99e0da8127b6"
-      ]
+      "candidateReview": [
+        {
+          "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
+          "legacyDisposition": "legacy_product_or_batch",
+          "sourceCategory": null,
+          "missing": [
+            "category/semantic",
+            "render",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        },
+        {
+          "assetId": "legacy.art.concepts.br.character.puppy.base.v02.webp.99e0da8127b6",
+          "legacyDisposition": "ALTERNATIVE",
+          "sourceCategory": "portrait",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "expression",
+            "outfit",
+            "sceneUseConfirmation"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.portrait.eutteum.default.neutral",
       "assetKey": "portrait.eutteum.default.neutral",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.portrait.click.default.neutral",
       "assetKey": "portrait.click.default.neutral",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.prop.c1-p01.sign",
       "assetKey": "prop.c1-p01.sign",
-      "candidateAssetIds": [],
+      "candidateAssetIds": [
+        "legacy.art.concepts.remaster.batches.A19.sign.64.v01.png.a49552cd4527"
+      ],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "reviewNotes": [
+        "A19 production explicitly identifies sign prop; exact repeated appearance and text gate still review."
+      ],
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.remaster.batches.A19.sign.64.v01.png.a49552cd4527",
+          "legacyDisposition": "legacy_product_or_batch",
+          "sourceCategory": null,
+          "missing": [
+            "category/semantic",
+            "render",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.background.c1-p01.camp",
       "assetKey": "background.c1-p01.camp",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.assets.town.scene.tent.webp.f64e234816ec",
+        "legacy.assets.town.story.camp.webp.0dc8eeba165f"
+      ],
+      "reviewNotes": [
+        "Old tent scene and camp CG as background reuse candidate; dawn and no wooden houses must be checked."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.battle.boss.uragi.normal",
@@ -25799,63 +27020,106 @@
         "legacy.art.concepts.remaster.batches.B02.boss.normal.11f.v02.png.2d8b6b3677e3"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.normal.11f.v02.png.2d8b6b3677e3",
+          "legacyDisposition": "implemented-awaiting-independent-verification",
+          "sourceCategory": "sprite",
+          "missing": [
+            "anchor",
+            "worldSize",
+            "durationMs",
+            "clips",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.vfx.crown.break",
       "assetKey": "vfx.crown.break",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.background.c1-p02.outpost",
       "assetKey": "background.c1-p02.outpost",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.art.concepts.remaster.batches.A31.snow.road.tile.v01.png.7900e0382680",
+        "legacy.art.concepts.remaster.batches.A31.snow.ground.tile.v01.png.05979b257009",
+        "legacy.art.concepts.remaster.batches.A31.pine.64.v01.png.83dfd6442891",
+        "legacy.art.concepts.remaster.batches.A31.pine2.64.v01.png.b79cf0a33743"
+      ],
+      "reviewNotes": [
+        "Snow biome components; no verified empty outpost or rotating lights."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.prop.c1-p02.beacon.running",
       "assetKey": "prop.c1-p02.beacon.running",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.prop.c1-p02.beacon.stopped",
       "assetKey": "prop.c1-p02.beacon.stopped",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.prop.c1-p02.radar.running",
       "assetKey": "prop.c1-p02.radar.running",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.prop.c1-p02.radar.stopped",
       "assetKey": "prop.c1-p02.radar.stopped",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.prop.c1-p02.duty-roster",
       "assetKey": "prop.c1-p02.duty-roster",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.prop.c1-p02.frozen-guard",
       "assetKey": "prop.c1-p02.frozen-guard",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.battle.boss.bingsu.normal",
@@ -25864,49 +27128,206 @@
         "legacy.art.concepts.remaster.batches.B02.boss.snow.normal.11f.v02.png.fd9f5320e52a"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.snow.normal.11f.v02.png.fd9f5320e52a",
+          "legacyDisposition": "implemented-awaiting-independent-verification",
+          "sourceCategory": "sprite",
+          "missing": [
+            "anchor",
+            "worldSize",
+            "durationMs",
+            "clips",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.background.c1-p03.city.blocked",
       "assetKey": "background.c1-p03.city.blocked",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.art.concepts.remaster.batches.A32.city.road.tile.v01.png.9d2e06e83a7b",
+        "legacy.art.concepts.remaster.batches.A32.city.ground.tile.v01.png.5d648bd1213c",
+        "legacy.art.concepts.remaster.batches.A32.city.far.layer.v01.png.4e2b7a02fdeb",
+        "legacy.art.concepts.remaster.batches.A32.city.mid.layer.v01.png.225e86309629",
+        "legacy.art.concepts.remaster.batches.A32.rubble.64.v01.png.6b9691eed635"
+      ],
+      "reviewNotes": [
+        "Shared city layer candidates; before/after wall and path contrast not verified."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.background.c1-p03.city.open",
       "assetKey": "background.c1-p03.city.open",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.art.concepts.remaster.batches.A32.city.road.tile.v01.png.9d2e06e83a7b",
+        "legacy.art.concepts.remaster.batches.A32.city.ground.tile.v01.png.5d648bd1213c",
+        "legacy.art.concepts.remaster.batches.A32.city.far.layer.v01.png.4e2b7a02fdeb",
+        "legacy.art.concepts.remaster.batches.A32.city.mid.layer.v01.png.225e86309629",
+        "legacy.art.concepts.remaster.batches.A32.rubble.64.v01.png.6b9691eed635"
+      ],
+      "reviewNotes": [
+        "Shared city layer candidates; before/after wall and path contrast not verified."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.prop.c1-p03.marked-map",
       "assetKey": "prop.c1-p03.marked-map",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.prop.c1-p03.report",
       "assetKey": "prop.c1-p03.report",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.town.facility.watchtower",
       "assetKey": "town.facility.watchtower",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.assets.town.atlas.webp.6a77b58e2294"
+      ],
+      "reviewNotes": [
+        "Old watch / lookout0..3 atlas slots; verify new facility mapping and approved stage."
+      ],
+      "legacySlotRefs": [
+        {
+          "assetId": "legacy.assets.town.atlas.webp.6a77b58e2294",
+          "legacySlot": "watch",
+          "cropRect": [
+            186,
+            434,
+            130,
+            246
+          ],
+          "legacyDisplaySize": [
+            71.5,
+            135.3
+          ],
+          "unit": "legacy units; not new renderer worldSize"
+        },
+        {
+          "assetId": "legacy.assets.town.atlas.webp.6a77b58e2294",
+          "legacySlot": "lookout0",
+          "cropRect": [
+            0,
+            1150,
+            60,
+            65
+          ],
+          "legacyDisplaySize": [
+            30,
+            32.6
+          ],
+          "unit": "legacy units; not new renderer worldSize"
+        },
+        {
+          "assetId": "legacy.assets.town.atlas.webp.6a77b58e2294",
+          "legacySlot": "lookout1",
+          "cropRect": [
+            1499,
+            1035,
+            70,
+            74
+          ],
+          "legacyDisplaySize": [
+            35,
+            37
+          ],
+          "unit": "legacy units; not new renderer worldSize"
+        },
+        {
+          "assetId": "legacy.assets.town.atlas.webp.6a77b58e2294",
+          "legacySlot": "lookout2",
+          "cropRect": [
+            1211,
+            1035,
+            82,
+            87
+          ],
+          "legacyDisplaySize": [
+            41,
+            43.6
+          ],
+          "unit": "legacy units; not new renderer worldSize"
+        },
+        {
+          "assetId": "legacy.assets.town.atlas.webp.6a77b58e2294",
+          "legacySlot": "lookout3",
+          "cropRect": [
+            1295,
+            1035,
+            90,
+            86
+          ],
+          "legacyDisplaySize": [
+            45,
+            43.1
+          ],
+          "unit": "legacy units; not new renderer worldSize"
+        }
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.town.building.wood-house",
       "assetKey": "town.building.wood-house",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.assets.town.atlas.webp.6a77b58e2294",
+        "legacy.assets.town.scene.wood.webp.740e39bb8fb0"
+      ],
+      "reviewNotes": [
+        "Old house atlas and wood stage; use only after approved P03, verify exact building."
+      ],
+      "legacySlotRefs": [
+        {
+          "assetId": "legacy.assets.town.atlas.webp.6a77b58e2294",
+          "legacySlot": "house",
+          "cropRect": [
+            1512,
+            434,
+            197,
+            192
+          ],
+          "legacyDisplaySize": [
+            110.3,
+            107.5
+          ],
+          "unit": "legacy units; not new renderer worldSize"
+        }
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.battle.boss.wajangchang.normal",
@@ -25915,35 +27336,75 @@
         "legacy.art.concepts.remaster.batches.B02.boss.city.normal.11f.v02.png.0f7769ced409"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.city.normal.11f.v02.png.0f7769ced409",
+          "legacyDisposition": "implemented-awaiting-independent-verification",
+          "sourceCategory": "sprite",
+          "missing": [
+            "anchor",
+            "worldSize",
+            "durationMs",
+            "clips",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.background.c1-p04.forest",
       "assetKey": "background.c1-p04.forest",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.art.concepts.remaster.batches.A33.forest.road.tile.v01.png.5c224d92ecbc",
+        "legacy.art.concepts.remaster.batches.A33.forest.ground.tile.v01.png.cf577e12874e",
+        "legacy.art.concepts.remaster.batches.A33.forest.far.layer.v01.png.83c10cdc77b4",
+        "legacy.art.concepts.remaster.batches.A33.forest.mid.layer.v01.png.76e48abf8d1e",
+        "legacy.art.concepts.remaster.batches.A33.shroom.64.v01.png.7e60168e1a5e",
+        "legacy.art.concepts.remaster.batches.A33.shroom2.64.v01.png.0e0f0f7c7cf5",
+        "legacy.art.concepts.remaster.batches.A33.fern.64.v01.png.dea7dabe21f7",
+        "legacy.art.concepts.remaster.batches.A33.log.64.v01.png.18c5649b36e2",
+        "legacy.art.concepts.remaster.batches.A33.stump.64.v01.png.aea94f12d968"
+      ],
+      "reviewNotes": [
+        "Forest layers and props; not a finished scene background."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.prop.c1-p04.trail-marker",
       "assetKey": "prop.c1-p04.trail-marker",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.prop.c1-p04.memorial.covered",
       "assetKey": "prop.c1-p04.memorial.covered",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.prop.c1-p04.memorial.clean",
       "assetKey": "prop.c1-p04.memorial.clean",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.battle.boss.ppogeuli.normal",
@@ -25952,7 +27413,25 @@
         "legacy.art.concepts.remaster.batches.B02.boss.forest.normal.11f.v02.png.42188dc0982e"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.remaster.batches.B02.boss.forest.normal.11f.v02.png.42188dc0982e",
+          "legacyDisposition": "implemented-awaiting-independent-verification",
+          "sourceCategory": "sprite",
+          "missing": [
+            "anchor",
+            "worldSize",
+            "durationMs",
+            "clips",
+            "adoption",
+            "visibility",
+            "binding"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_01.cg.main",
@@ -25961,35 +27440,61 @@
         "legacy.art.concepts.br.character.mungchi.mungchi.bond.01.v01.webp.4881e227d069"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.mungchi.mungchi.bond.01.v01.webp.4881e227d069",
+          "legacyDisposition": "ALTERNATIVE",
+          "sourceCategory": "cg",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "sceneId/shot",
+            "focalPoint"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_02.cg.main",
       "assetKey": "scene.br_mungchi_bond_02.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_03.cg.main",
       "assetKey": "scene.br_mungchi_bond_03.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_04.cg.main",
       "assetKey": "scene.br_mungchi_bond_04.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_05.cg.main",
       "assetKey": "scene.br_mungchi_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_fox_bond_02.cg.main",
@@ -25998,28 +27503,52 @@
         "legacy.art.concepts.br.character.moru.sol.moru.bond.02.sol.v06.webp.523731ac0495"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.moru.sol.moru.bond.02.sol.v06.webp.523731ac0495",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "cg",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "sceneId/shot",
+            "focalPoint"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.scene.br_fox_bond_03.cg.main",
       "assetKey": "scene.br_fox_bond_03.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_fox_bond_04.cg.main",
       "assetKey": "scene.br_fox_bond_04.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_fox_bond_05.cg.main",
       "assetKey": "scene.br_fox_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_bori_bond_01.cg.main",
@@ -26028,14 +27557,34 @@
         "legacy.art.concepts.br.character.bori.bori.rework.bond.01.v01.webp.8dd29d7a3051"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.bori.bori.rework.bond.01.v01.webp.8dd29d7a3051",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "cg",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "sceneId/shot",
+            "focalPoint"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.scene.br_bori_bond_02.cg.main",
       "assetKey": "scene.br_bori_bond_02.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_bori_bond_03.cg.main",
@@ -26045,7 +27594,9 @@
       "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
       "conflictingCandidateAssetIds": [
         "legacy.art.concepts.br.character.bori.bori.rework.bond.03.v01.webp.ef4505fcc73d"
-      ]
+      ],
+      "candidateReview": [],
+      "coverage": "mapping_conflict"
     },
     {
       "demandId": "demand.scene.br_bori_bond_04.cg.main",
@@ -26055,14 +27606,18 @@
       "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
       "conflictingCandidateAssetIds": [
         "legacy.art.concepts.br.character.bori.bori.rework.bond.04.v01.webp.3ce494a40ddd"
-      ]
+      ],
+      "candidateReview": [],
+      "coverage": "mapping_conflict"
     },
     {
       "demandId": "demand.scene.br_bori_bond_05.cg.main",
       "assetKey": "scene.br_bori_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_penguin_bond_01.cg.main",
@@ -26071,7 +27626,25 @@
         "legacy.art.concepts.br.character.penguin.penguin.bond.01.v01.webp.98fdd31b8d49"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.penguin.penguin.bond.01.v01.webp.98fdd31b8d49",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "cg",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "sceneId/shot",
+            "focalPoint"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.scene.br_penguin_bond_02.cg.main",
@@ -26080,7 +27653,25 @@
         "legacy.art.concepts.br.character.penguin.penguin.bond.02.v01.webp.bf8dfafb311d"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.penguin.penguin.bond.02.v01.webp.bf8dfafb311d",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "cg",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "sceneId/shot",
+            "focalPoint"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.scene.br_penguin_bond_03.cg.main",
@@ -26089,7 +27680,25 @@
         "legacy.art.concepts.br.character.penguin.penguin.bond.03.v01.webp.a2b07c793821"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.penguin.penguin.bond.03.v01.webp.a2b07c793821",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "cg",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "sceneId/shot",
+            "focalPoint"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.scene.br_penguin_bond_04.cg.main",
@@ -26098,7 +27707,25 @@
         "legacy.art.concepts.br.character.penguin.penguin.bond.04.v02.webp.ff4dff11060f"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.penguin.penguin.bond.04.v02.webp.ff4dff11060f",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "cg",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "sceneId/shot",
+            "focalPoint"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.scene.br_penguin_bond_05.cg.main",
@@ -26107,7 +27734,25 @@
         "legacy.art.concepts.br.character.penguin.penguin.bond.05.v01.webp.161a81e3fa40"
       ],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending",
+      "candidateReview": [
+        {
+          "assetId": "legacy.art.concepts.br.character.penguin.penguin.bond.05.v01.webp.161a81e3fa40",
+          "legacyDisposition": "RECOMMENDED",
+          "sourceCategory": "cg",
+          "missing": [
+            "render",
+            "latestSourceReview",
+            "adoption",
+            "visibility",
+            "binding",
+            "sceneId/shot",
+            "focalPoint"
+          ],
+          "approval": "HOLD"
+        }
+      ],
+      "coverage": "associated_candidate"
     },
     {
       "demandId": "demand.scene.br_cat_bond_02.cg.main",
@@ -26115,184 +27760,248 @@
       "candidateAssetIds": [],
       "status": "HOLD",
       "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
-      "conflictingCandidateAssetIds": [
+      "componentCandidateAssetIds": [
         "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968"
-      ]
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.scene.br_cat_bond_03.cg.main",
       "assetKey": "scene.br_cat_bond_03.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_cat_bond_04.cg.main",
       "assetKey": "scene.br_cat_bond_04.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_cat_bond_05.cg.main",
       "assetKey": "scene.br_cat_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_01.cg.main",
       "assetKey": "scene.br_eutteum_bond_01.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_02.cg.main",
       "assetKey": "scene.br_eutteum_bond_02.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_03.cg.main",
       "assetKey": "scene.br_eutteum_bond_03.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_04.cg.main",
       "assetKey": "scene.br_eutteum_bond_04.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_05.cg.main",
       "assetKey": "scene.br_eutteum_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_click_bond_01.cg.main",
       "assetKey": "scene.br_click_bond_01.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_click_bond_02.cg.main",
       "assetKey": "scene.br_click_bond_02.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_click_bond_03.cg.main",
       "assetKey": "scene.br_click_bond_03.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_click_bond_04.cg.main",
       "assetKey": "scene.br_click_bond_04.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.br_click_bond_05.cg.main",
       "assetKey": "scene.br_click_bond_05.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.c1-p06.empty-suit.cg.main",
       "assetKey": "scene.c1-p06.empty-suit.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.assets.town.story.mask.webp.b784c5a41644"
+      ],
+      "reviewNotes": [
+        "Legacy ending1 mask source only; latest empty-suit scene and spoiler require review."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.background.c2-p01.mirror-entry",
       "assetKey": "background.c2-p01.mirror-entry",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.c2-p01.click-discovery.cg.main",
       "assetKey": "scene.c2-p01.click-discovery.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.c2-p02.bingsu-recovery.cg.main",
       "assetKey": "scene.c2-p02.bingsu-recovery.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.portrait.bingsu.recovery.neutral",
       "assetKey": "portrait.bingsu.recovery.neutral",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.c2-p03.operations-clue.cg.main",
       "assetKey": "scene.c2-p03.operations-clue.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.c2-p04.memory-recall.cg.main",
       "assetKey": "scene.c2-p04.memory-recall.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.c2-p06.chief-confession.cg.main",
       "assetKey": "scene.c2-p06.chief-confession.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.battle.boss.last-parade.normal",
       "assetKey": "battle.boss.last-parade.normal",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.c2-p06.farewell.cg.main",
       "assetKey": "scene.c2-p06.farewell.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "componentCandidateAssetIds": [
+        "legacy.assets.town.story.dawn.webp.ab471ad2131f"
+      ],
+      "reviewNotes": [
+        "Legacy ending2 source only; not proof of farewell CG or final guard."
+      ],
+      "candidateReview": [],
+      "coverage": "partial_component_only"
     },
     {
       "demandId": "demand.prop.c2-p06.memorial",
       "assetKey": "prop.c2-p06.memorial",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     },
     {
       "demandId": "demand.scene.c2-p06.fireworks.cg.main",
       "assetKey": "scene.c2-p06.fireworks.cg.main",
       "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "no explicit safe match in migrated metadata; manual selection or new art"
+      "reason": "no explicit safe match in migrated metadata; manual selection or new art",
+      "candidateReview": [],
+      "coverage": "no_candidate_confirmed"
     }
   ],
   "mismatches": [],
@@ -26348,7 +28057,82 @@
             "path": "squad/art-concepts/remaster/batches/A01/flame-remaster-8f-v03.png",
             "sha": "1f974df1be813ae95fd9b156859667e0e828d791"
           },
-          "assetId": "legacy.art.concepts.remaster.batches.A01.flame.remaster.8f.v03.png.1f974df1be81"
+          "assetId": "legacy.art.concepts.remaster.batches.A01.flame.remaster.8f.v03.png.1f974df1be81",
+          "frameRects": [
+            {
+              "id": "walk0",
+              "rect": [
+                0,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "walk1",
+              "rect": [
+                56,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "walk2",
+              "rect": [
+                112,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "walk3",
+              "rect": [
+                168,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "idle0",
+              "rect": [
+                224,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "idle1",
+              "rect": [
+                280,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "windup",
+              "rect": [
+                336,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "throw",
+              "rect": [
+                392,
+                0,
+                56,
+                56
+              ]
+            }
+          ],
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A01/flame-master-v03.png",
@@ -26646,7 +28430,37 @@
             "path": "squad/art-concepts/remaster/batches/A02/captive-sniper-3f-v01.png",
             "sha": "9249426e7dc8829f3f0e247d64ae89bf734d2c2f"
           },
-          "assetId": "legacy.art.concepts.remaster.batches.A02.captive.sniper.3f.v01.png.9249426e7dc8"
+          "assetId": "legacy.art.concepts.remaster.batches.A02.captive.sniper.3f.v01.png.9249426e7dc8",
+          "frameRects": [
+            {
+              "id": "left wave",
+              "rect": [
+                0,
+                0,
+                56,
+                60
+              ]
+            },
+            {
+              "id": "right wave",
+              "rect": [
+                56,
+                0,
+                56,
+                60
+              ]
+            },
+            {
+              "id": "sad/tears",
+              "rect": [
+                112,
+                0,
+                56,
+                60
+              ]
+            }
+          ],
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -26783,7 +28597,37 @@
             "path": "squad/art-concepts/remaster/batches/A03/captive-rocket-3f-v01.png",
             "sha": "854797473e0dea4a102f29d72bccacea8d1fed73"
           },
-          "assetId": "legacy.art.concepts.remaster.batches.A03.captive.rocket.3f.v01.png.854797473e0d"
+          "assetId": "legacy.art.concepts.remaster.batches.A03.captive.rocket.3f.v01.png.854797473e0d",
+          "frameRects": [
+            {
+              "id": "left wave",
+              "rect": [
+                0,
+                0,
+                56,
+                60
+              ]
+            },
+            {
+              "id": "right wave",
+              "rect": [
+                56,
+                0,
+                56,
+                60
+              ]
+            },
+            {
+              "id": "sad/tears",
+              "rect": [
+                112,
+                0,
+                56,
+                60
+              ]
+            }
+          ],
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -26839,7 +28683,37 @@
             "name": "captive-flame-3f-v01.png",
             "sha": "7d58cddc9bfac058761ea3bcb6cf8577ab01de4c"
           },
-          "assetId": "legacy.art.concepts.remaster.batches.A04.captive.flame.3f.v01.png.7d58cddc9bfa"
+          "assetId": "legacy.art.concepts.remaster.batches.A04.captive.flame.3f.v01.png.7d58cddc9bfa",
+          "frameRects": [
+            {
+              "id": "left wave",
+              "rect": [
+                0,
+                0,
+                56,
+                60
+              ]
+            },
+            {
+              "id": "right wave",
+              "rect": [
+                56,
+                0,
+                56,
+                60
+              ]
+            },
+            {
+              "id": "sad",
+              "rect": [
+                112,
+                0,
+                56,
+                60
+              ]
+            }
+          ],
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -26935,7 +28809,82 @@
             "name": "rocket-remaster-8f-v01.png",
             "sha": "f7daa0aa9645c22b3ea25610e5673a1f31eaa1ae"
           },
-          "assetId": "legacy.art.concepts.remaster.batches.A05.rocket.remaster.8f.v01.png.f7daa0aa9645"
+          "assetId": "legacy.art.concepts.remaster.batches.A05.rocket.remaster.8f.v01.png.f7daa0aa9645",
+          "frameRects": [
+            {
+              "id": "walk0",
+              "rect": [
+                0,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "walk1",
+              "rect": [
+                56,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "walk2",
+              "rect": [
+                112,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "walk3",
+              "rect": [
+                168,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "idle0",
+              "rect": [
+                224,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "idle1",
+              "rect": [
+                280,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "aim",
+              "rect": [
+                336,
+                0,
+                56,
+                56
+              ]
+            },
+            {
+              "id": "fire",
+              "rect": [
+                392,
+                0,
+                56,
+                56
+              ]
+            }
+          ],
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -27080,7 +29029,145 @@
             "name": "hero-mungchi-15f-v01.png",
             "sha": "8d430ab6710937ff09df92d39630b5b77898ed91"
           },
-          "assetId": "legacy.art.concepts.remaster.batches.A06.hero.mungchi.15f.v01.png.8d430ab67109"
+          "assetId": "legacy.art.concepts.remaster.batches.A06.hero.mungchi.15f.v01.png.8d430ab67109",
+          "frameRects": [
+            {
+              "id": "walk0",
+              "rect": [
+                0,
+                0,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "walk1",
+              "rect": [
+                72,
+                0,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "walk2",
+              "rect": [
+                144,
+                0,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "walk3",
+              "rect": [
+                216,
+                0,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "flap0",
+              "rect": [
+                288,
+                0,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "flap1",
+              "rect": [
+                0,
+                88,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "flap2",
+              "rect": [
+                72,
+                88,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "flap3",
+              "rect": [
+                144,
+                88,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "idle0",
+              "rect": [
+                216,
+                88,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "idle1",
+              "rect": [
+                288,
+                88,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "KO",
+              "rect": [
+                0,
+                176,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "skill0",
+              "rect": [
+                72,
+                176,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "skill1",
+              "rect": [
+                144,
+                176,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "look",
+              "rect": [
+                216,
+                176,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "blink",
+              "rect": [
+                288,
+                176,
+                72,
+                88
+              ]
+            }
+          ],
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A06/hero-mungchi-walk-preview-v01.gif",
@@ -27329,7 +29416,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A07/hero-bori-walk-preview-v02.gif",
@@ -27562,7 +29649,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -27802,7 +29889,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -28022,7 +30109,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -28106,7 +30193,46 @@
             "name": "hero-nabi-walk-4f-v01.png",
             "sha": "8b2c33c9bca617d6786e0b5f1329265180cff801"
           },
-          "assetId": "legacy.art.concepts.remaster.batches.A08.hero.nabi.walk.4f.v01.png.8b2c33c9bca6"
+          "assetId": "legacy.art.concepts.remaster.batches.A08.hero.nabi.walk.4f.v01.png.8b2c33c9bca6",
+          "frameRects": [
+            {
+              "id": "walk0",
+              "rect": [
+                0,
+                0,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "walk1",
+              "rect": [
+                72,
+                0,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "walk2",
+              "rect": [
+                144,
+                0,
+                72,
+                88
+              ]
+            },
+            {
+              "id": "walk3",
+              "rect": [
+                216,
+                0,
+                72,
+                88
+              ]
+            }
+          ],
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A08/hero-nabi-walk-preview-v01.gif",
@@ -28355,7 +30481,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A09/hero-fox-walk-preview-v02.gif",
@@ -28588,7 +30714,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -28828,7 +30954,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A10/hero-penguin-walk-preview-v02.gif",
@@ -29061,7 +31187,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -29301,7 +31427,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A11/hero-cat-walk-preview-v02.gif",
@@ -29534,7 +31660,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -29774,7 +31900,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A12/hero-sprite-walk-preview-v02.gif",
@@ -30007,7 +32133,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -30247,7 +32373,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A13/hero-newt-walk-preview-v02.gif",
@@ -30480,7 +32606,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -30703,7 +32829,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A14/hero-puppy-walk-preview-v02.gif",
@@ -30936,7 +33062,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -32138,7 +34264,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -33706,7 +35832,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A36/runner-snow-2x-v01.png",
@@ -33842,7 +35968,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A36/spit-snow-2x-v01.png",
@@ -33964,7 +36090,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A36/brute-snow-2x-v01.png",
@@ -34068,7 +36194,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -34231,7 +36357,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A37/runner-city-2x-v01.png",
@@ -34367,7 +36493,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A37/spit-city-2x-v01.png",
@@ -34489,7 +36615,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A37/brute-city-2x-v01.png",
@@ -34593,7 +36719,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -34756,7 +36882,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A38/runner-forest-2x-v01.png",
@@ -34892,7 +37018,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A38/spit-forest-2x-v01.png",
@@ -35014,7 +37140,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A38/brute-forest-2x-v01.png",
@@ -35118,7 +37244,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -35281,7 +37407,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A39/runner-lava-2x-v01.png",
@@ -35417,7 +37543,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A39/spit-lava-2x-v01.png",
@@ -35539,7 +37665,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A39/brute-lava-2x-v01.png",
@@ -35643,7 +37769,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -35806,7 +37932,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A40/runner-park-2x-v01.png",
@@ -35942,7 +38068,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A40/spit-park-2x-v01.png",
@@ -36064,7 +38190,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A40/brute-park-2x-v01.png",
@@ -36168,7 +38294,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -36413,7 +38539,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A41/boss-rage-11f-v01.png",
@@ -36550,7 +38676,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -36791,7 +38917,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A42/boss_snow-rage-11f-v01.png",
@@ -36928,7 +39054,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -37173,7 +39299,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A43/boss_city-rage-11f-v01.png",
@@ -37310,7 +39436,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -37555,7 +39681,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A44/boss_forest-rage-11f-v01.png",
@@ -37692,7 +39818,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -37937,7 +40063,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A45/boss_lava-rage-11f-v01.png",
@@ -38074,7 +40200,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -38319,7 +40445,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/A46/boss_park-rage-11f-v01.png",
@@ -38456,7 +40582,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -39631,7 +41757,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/B02/boss_city-rage-11f-v02.png",
@@ -39744,7 +41870,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/B02/boss_forest-normal-11f-v02.png",
@@ -39857,7 +41983,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/B02/boss_forest-rage-11f-v02.png",
@@ -39970,7 +42096,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/B02/boss_lava-normal-11f-v02.png",
@@ -40083,7 +42209,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/B02/boss_lava-rage-11f-v02.png",
@@ -40196,7 +42322,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/B02/boss_park-normal-11f-v02.png",
@@ -40309,7 +42435,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/B02/boss_park-rage-11f-v02.png",
@@ -40422,7 +42548,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/B02/boss_snow-normal-11f-v02.png",
@@ -40535,7 +42661,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/B02/boss_snow-rage-11f-v02.png",
@@ -40648,7 +42774,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/B02/boss-comparison-v02.png",
@@ -40770,7 +42896,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         },
         {
           "path": "squad/art-concepts/remaster/batches/B02/boss-rage-11f-v02.png",
@@ -40883,7 +43009,7 @@
               ]
             }
           ],
-          "frameRectEvidence": "explicit cell/grid/mapping with matching recorded dimensions; anchor and duration still require review"
+          "frameRectEvidence": "explicit cell/grid/mapping with matching image dimensions; anchor, duration and clip review still required"
         }
       ],
       "status": "HOLD"
@@ -41263,17 +43389,23 @@
     "bossFrames": 132,
     "townSlots": 92,
     "legacyPortraitSlots": 9,
-    "linkedDemands": 21,
+    "linkedDemands": 22,
     "demands": 88,
     "runtimeSources": 19,
-    "additionalBatchRectRecords": 61,
+    "additionalBatchRectRecords": 68,
     "metadataMismatches": 0,
     "approvedAssets": 0,
     "approvedBindings": 0,
     "byteVerified": 205,
     "bondCueTextMatches": 55,
     "bondGuardMatches": 48,
-    "sceneMappingConflicts": 4
+    "sceneMappingConflicts": 2,
+    "partialDemands": 17,
+    "mappingConflictDemands": 2,
+    "noConfirmedCandidateDemands": 47,
+    "sceneMappingGaps": 2,
+    "selectedV13": 20,
+    "visualEvidenceFiles": 41
   },
   "byteVerification": [
     {
@@ -42322,14 +44454,16 @@
       "bondSceneId": "br_bori_bond_04",
       "source": "same production manifest: assets.sceneIds versus bondScenes.assetPaths",
       "resolution": "HOLD; art owner correct original association after review; no automatic relabel"
-    },
+    }
+  ],
+  "sceneMappingGaps": [
     {
       "assetId": "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968",
       "path": "squad/art-concepts/br-character/cat-base-v02.webp",
       "assetSceneIds": [],
       "bondSceneId": "br_cat_bond_02",
       "source": "same production manifest: assets.sceneIds versus bondScenes.assetPaths",
-      "resolution": "HOLD; art owner correct original association after review; no automatic relabel"
+      "resolution": "No explicit scene ID on reusable portrait. May be a partial portrait/text alternative; not an independent CG."
     },
     {
       "assetId": "legacy.art.concepts.br.character.puppy.base.v02.webp.99e0da8127b6",
@@ -42337,7 +44471,1111 @@
       "assetSceneIds": [],
       "bondSceneId": "br_puppy_bond_04",
       "source": "same production manifest: assets.sceneIds versus bondScenes.assetPaths",
-      "resolution": "HOLD; art owner correct original association after review; no automatic relabel"
+      "resolution": "No explicit scene ID on reusable portrait. May be a partial portrait/text alternative; not an independent CG."
     }
-  ]
+  ],
+  "selectedV13": [
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.soldier.soldier.size.test.14x14.v01.png.d607cbbda7cb",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A20/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/soldier/soldier-size-test-14x14-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 1,
+      "legacyCell": [
+        14,
+        14
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          14,
+          14
+        ],
+        [
+          14,
+          0,
+          14,
+          14
+        ],
+        [
+          28,
+          0,
+          14,
+          14
+        ],
+        [
+          0,
+          14,
+          14,
+          14
+        ],
+        [
+          14,
+          14,
+          14,
+          14
+        ],
+        [
+          28,
+          14,
+          14,
+          14
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.soldier.soldier.density2x.test.v01.png.c6392d786418",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A20/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/soldier/soldier-density2x-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 2,
+      "legacyCell": [
+        14,
+        14
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          28,
+          28
+        ],
+        [
+          28,
+          0,
+          28,
+          28
+        ],
+        [
+          56,
+          0,
+          28,
+          28
+        ],
+        [
+          0,
+          28,
+          28,
+          28
+        ],
+        [
+          28,
+          28,
+          28,
+          28
+        ],
+        [
+          56,
+          28,
+          28,
+          28
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.sq10.sq10.size.test.18x18.v01.png.b470040cf4e8",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A21/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/sq10/sq10-size-test-18x18-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 1,
+      "legacyCell": [
+        18,
+        18
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          18,
+          18
+        ],
+        [
+          18,
+          0,
+          18,
+          18
+        ],
+        [
+          36,
+          0,
+          18,
+          18
+        ],
+        [
+          0,
+          18,
+          18,
+          18
+        ],
+        [
+          18,
+          18,
+          18,
+          18
+        ],
+        [
+          36,
+          18,
+          18,
+          18
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.sq10.sq10.density2x.test.v01.png.bfd476e3f121",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A21/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/sq10/sq10-density2x-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 2,
+      "legacyCell": [
+        18,
+        18
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          36,
+          36
+        ],
+        [
+          36,
+          0,
+          36,
+          36
+        ],
+        [
+          72,
+          0,
+          36,
+          36
+        ],
+        [
+          0,
+          36,
+          36,
+          36
+        ],
+        [
+          36,
+          36,
+          36,
+          36
+        ],
+        [
+          72,
+          36,
+          36,
+          36
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.sq100.sq100.size.test.v01.png.59f952047d2f",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A22/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/sq100/sq100-size-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 1,
+      "legacyCell": [
+        22,
+        22
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          22,
+          22
+        ],
+        [
+          22,
+          0,
+          22,
+          22
+        ],
+        [
+          44,
+          0,
+          22,
+          22
+        ],
+        [
+          0,
+          22,
+          22,
+          22
+        ],
+        [
+          22,
+          22,
+          22,
+          22
+        ],
+        [
+          44,
+          22,
+          22,
+          22
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.sq100.sq100.density2x.test.v01.png.075b944dca7d",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A22/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/sq100/sq100-density2x-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 2,
+      "legacyCell": [
+        22,
+        22
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          44,
+          44
+        ],
+        [
+          44,
+          0,
+          44,
+          44
+        ],
+        [
+          88,
+          0,
+          44,
+          44
+        ],
+        [
+          0,
+          44,
+          44,
+          44
+        ],
+        [
+          44,
+          44,
+          44,
+          44
+        ],
+        [
+          88,
+          44,
+          44,
+          44
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.sq1000.sq1000.size.test.v01.png.9076bf921ea4",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A23/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-size-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 1,
+      "legacyCell": [
+        30,
+        22
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          30,
+          22
+        ],
+        [
+          30,
+          0,
+          30,
+          22
+        ],
+        [
+          60,
+          0,
+          30,
+          22
+        ],
+        [
+          0,
+          22,
+          30,
+          22
+        ],
+        [
+          30,
+          22,
+          30,
+          22
+        ],
+        [
+          60,
+          22,
+          30,
+          22
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.sq1000.sq1000.density2x.test.v01.png.3cf065617fe9",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A23/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/sq1000/sq1000-density2x-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 2,
+      "legacyCell": [
+        30,
+        22
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          60,
+          44
+        ],
+        [
+          60,
+          0,
+          60,
+          44
+        ],
+        [
+          120,
+          0,
+          60,
+          44
+        ],
+        [
+          0,
+          44,
+          60,
+          44
+        ],
+        [
+          60,
+          44,
+          60,
+          44
+        ],
+        [
+          120,
+          44,
+          60,
+          44
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.medic.medic.size.test.v01.png.ba65724ac8eb",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A24/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/medic/medic-size-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 1,
+      "legacyCell": [
+        14,
+        14
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          14,
+          14
+        ],
+        [
+          14,
+          0,
+          14,
+          14
+        ],
+        [
+          28,
+          0,
+          14,
+          14
+        ],
+        [
+          0,
+          14,
+          14,
+          14
+        ],
+        [
+          14,
+          14,
+          14,
+          14
+        ],
+        [
+          28,
+          14,
+          14,
+          14
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.medic.medic.density2x.test.v01.png.2a6de9f7c428",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A24/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/medic/medic-density2x-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 2,
+      "legacyCell": [
+        14,
+        14
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          28,
+          28
+        ],
+        [
+          28,
+          0,
+          28,
+          28
+        ],
+        [
+          56,
+          0,
+          28,
+          28
+        ],
+        [
+          0,
+          28,
+          28,
+          28
+        ],
+        [
+          28,
+          28,
+          28,
+          28
+        ],
+        [
+          56,
+          28,
+          28,
+          28
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.sniper.sniper.size.test.v01.png.81393625ccc3",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A25/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/sniper/sniper-size-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 1,
+      "legacyCell": [
+        14,
+        14
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          14,
+          14
+        ],
+        [
+          14,
+          0,
+          14,
+          14
+        ],
+        [
+          28,
+          0,
+          14,
+          14
+        ],
+        [
+          0,
+          14,
+          14,
+          14
+        ],
+        [
+          14,
+          14,
+          14,
+          14
+        ],
+        [
+          28,
+          14,
+          14,
+          14
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.sniper.sniper.density2x.test.v01.png.cbaf32d76da0",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A25/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/sniper/sniper-density2x-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 2,
+      "legacyCell": [
+        14,
+        14
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          28,
+          28
+        ],
+        [
+          28,
+          0,
+          28,
+          28
+        ],
+        [
+          56,
+          0,
+          28,
+          28
+        ],
+        [
+          0,
+          28,
+          28,
+          28
+        ],
+        [
+          28,
+          28,
+          28,
+          28
+        ],
+        [
+          56,
+          28,
+          28,
+          28
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.captive.medic.captive.medic.1x.test.v01.png.bee1ff5f06f1",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A26/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-1x-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 1,
+      "legacyCell": [
+        14,
+        15
+      ],
+      "legacyGrid": [
+        3,
+        1
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          14,
+          15
+        ],
+        [
+          14,
+          0,
+          14,
+          15
+        ],
+        [
+          28,
+          0,
+          14,
+          15
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.allies.captive.medic.captive.medic.2x.test.v01.png.e49c4aa27268",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A26/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/allies/captive_medic/captive_medic-2x-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 2,
+      "legacyCell": [
+        14,
+        15
+      ],
+      "legacyGrid": [
+        3,
+        1
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          28,
+          30
+        ],
+        [
+          28,
+          0,
+          28,
+          30
+        ],
+        [
+          56,
+          0,
+          28,
+          30
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.enemies.grunt.grunt.size.test.14x15.v01.png.4454deffcee3",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A27/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-size-test-14x15-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 1,
+      "legacyCell": [
+        14,
+        15
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          14,
+          15
+        ],
+        [
+          14,
+          0,
+          14,
+          15
+        ],
+        [
+          28,
+          0,
+          14,
+          15
+        ],
+        [
+          0,
+          15,
+          14,
+          15
+        ],
+        [
+          14,
+          15,
+          14,
+          15
+        ],
+        [
+          28,
+          15,
+          14,
+          15
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.enemies.grunt.grunt.density2x.test.v01.png.bdc5bbb1c4aa",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A27/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 2,
+      "legacyCell": [
+        14,
+        15
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          28,
+          30
+        ],
+        [
+          28,
+          0,
+          28,
+          30
+        ],
+        [
+          56,
+          0,
+          28,
+          30
+        ],
+        [
+          0,
+          30,
+          28,
+          30
+        ],
+        [
+          28,
+          30,
+          28,
+          30
+        ],
+        [
+          56,
+          30,
+          28,
+          30
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.enemies.runner.runner.size.test.v01.png.2e8b957e5615",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A28/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/enemies/runner/runner-size-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 1,
+      "legacyCell": [
+        14,
+        15
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          14,
+          15
+        ],
+        [
+          14,
+          0,
+          14,
+          15
+        ],
+        [
+          28,
+          0,
+          14,
+          15
+        ],
+        [
+          0,
+          15,
+          14,
+          15
+        ],
+        [
+          14,
+          15,
+          14,
+          15
+        ],
+        [
+          28,
+          15,
+          14,
+          15
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.enemies.runner.runner.density2x.test.v01.png.7f49fe47a8db",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A28/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 2,
+      "legacyCell": [
+        14,
+        15
+      ],
+      "legacyGrid": [
+        3,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          28,
+          30
+        ],
+        [
+          28,
+          0,
+          28,
+          30
+        ],
+        [
+          56,
+          0,
+          28,
+          30
+        ],
+        [
+          0,
+          30,
+          28,
+          30
+        ],
+        [
+          28,
+          30,
+          28,
+          30
+        ],
+        [
+          56,
+          30,
+          28,
+          30
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.enemies.brute.brute.size.test.v01.png.7de76fd24bdc",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A30/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/enemies/brute/brute-size-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 1,
+      "legacyCell": [
+        30,
+        33
+      ],
+      "legacyGrid": [
+        2,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          30,
+          33
+        ],
+        [
+          30,
+          0,
+          30,
+          33
+        ],
+        [
+          0,
+          33,
+          30,
+          33
+        ],
+        [
+          30,
+          33,
+          30,
+          33
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    },
+    {
+      "assetId": "legacy.art.concepts.remaster.v13.enemies.brute.brute.density2x.test.v01.png.9ed44fa46146",
+      "sourceRef": {
+        "path": "squad/art-concepts/remaster/batches/A30/manifest.json",
+        "recordId": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+        "commit": "bf6066eb336309d48741e37386410db613526a69"
+      },
+      "scale": 2,
+      "legacyCell": [
+        30,
+        33
+      ],
+      "legacyGrid": [
+        2,
+        2
+      ],
+      "frameRects": [
+        [
+          0,
+          0,
+          60,
+          66
+        ],
+        [
+          60,
+          0,
+          60,
+          66
+        ],
+        [
+          0,
+          66,
+          60,
+          66
+        ],
+        [
+          60,
+          66,
+          60,
+          66
+        ]
+      ],
+      "status": "HOLD",
+      "note": "Earlier batch selected source test; not new engine approval; frame names, anchor, timing need verification."
+    }
+  ],
+  "manualRegistrationReview": {
+    "scope": "V0",
+    "sourceRef": {
+      "path": "squad/work/base-remaster/ART-HANDOFF-CONTRACT.md",
+      "recordId": "§5 V0",
+      "commit": "bf6066eb336309d48741e37386410db613526a69"
+    },
+    "existingDemandIds": [
+      "demand.scene.c1-p01.start.cg.main",
+      "demand.portrait.mungchi.default.neutral"
+    ],
+    "pendingGroups": [
+      "first sortie hero sprite/cutin",
+      "soldier and basic enemy sprites",
+      "boss variants",
+      "gate + − ×",
+      "bullet/projectile and combat VFX",
+      "road/ground/background layers",
+      "HUD/result/buttons"
+    ],
+    "note": "Function/engine owner must manually select exact required logical slots; this list is not a generated demand or unlock decision."
+  }
 }
