@@ -102,6 +102,30 @@ test('declarative variable registry, logic, typed refs and depth',()=>{
   rejects((ds,x)=>x.condition={kind:'any',children:[]},'RANGE','data.condition.children');
   rejects((ds,x)=>{let c={kind:'always'};for(let i=0;i<32;i++)c={kind:'not',child:c};x.condition=c;},'DEPTH');
 });
+test('AR-03 typed compare accepts numeric, string, boolean and enum values without coercion',()=>{
+  const typed={...contracts,variables:{...contracts.variables,metric:{...contracts.variables.metric,
+    status:{fields:{},value:{type:'string'}},seen:{fields:{},value:{type:'boolean'}},
+    mode:{fields:{},value:{type:'enum',values:['campaign','raid']}}
+  }}};
+  const run=(kind,op,value)=>{
+    const defs=fixture();
+    defs[1].data.condition={kind:'compare',metric:{kind},op,value};
+    return compileCatalog({schemaVersion:1,rulesVersion:1,profile:'fixture',definitions:defs},typed);
+  };
+  for(const [kind,op,value] of [['stars','gte',2],['status','eq','ready'],['status','ne','locked'],['seen','eq',false],['seen','ne',true],['mode','eq','raid']]){
+    const c=run(kind,op,value);assert.equal(c.require('thing','thing:new-id').data.condition.value,value);
+  }
+  assert.throws(()=>run('status','gte','ready'),{code:'CONDITION_OP',field:'data.condition.op'});
+  assert.throws(()=>run('seen','lt',true),{code:'CONDITION_OP'});
+  assert.throws(()=>run('seen','eq',0),{code:'TYPE',field:'data.condition.value'});
+  assert.throws(()=>run('status','eq',1),{code:'TYPE'});
+  assert.throws(()=>run('stars','eq','2'),{code:'INVALID_VALUE'});
+  assert.throws(()=>run('stars','eq',1.5),{code:'INVALID_VALUE'});
+  assert.throws(()=>run('mode','eq','unknown'),{code:'ENUM'});
+  assert.throws(()=>run('constructor','eq','x'),{code:'CONDITION_KIND'});
+  const defs=fixture();defs[1].data.condition={kind:'compare',metric:{kind:'seen'},op:'eq'};
+  assert.throws(()=>compileCatalog({schemaVersion:1,rulesVersion:1,profile:'fixture',definitions:defs},typed),{code:'REQUIRED',field:'data.condition.value'});
+});
 test('legacy source-backed actor, skill, effects and enemy behavior parameters',()=>{
   const c=createRepresentativeCatalog(),a=c.require('actor','actor:mungchi').data;
   const s=c.require('skill',a.kitIds[0]).data,e=c.require('effect',s.effects[0]).data;
