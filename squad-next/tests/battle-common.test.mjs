@@ -10,7 +10,7 @@ import * as K from "../src/battle/common/constants.ts";
 import { hitHalf, touches, moveTime, moveTimeFrom, fairWarn, slamFairWarn, stepMove, squadBody, pickCell, cellSpan, slamZone } from "../src/battle/common/move.ts";
 import { squadDps, stepFire, volleyLayout, pickBulletTarget } from "../src/battle/common/fire.ts";
 import { SUPPORTED_BEHAVIORS, stepEnemy, createFoe, foeTouches, contactLoss, damageFoe } from "../src/battle/common/enemy.ts";
-import { SUPPORTED_BOSS_PATTERNS, unsupportedBossPatterns, initBoss, stepBoss, damageBoss, bossPhaseIndex } from "../src/battle/common/boss.ts";
+import { SUPPORTED_BOSS_PATTERNS, unsupportedBossPatterns, initBoss, stepBoss, damageBoss, bossPhaseIndex, bossView, bossReach, spitRange } from "../src/battle/common/boss.ts";
 import { SUPPORTED_KIT_KINDS, unsupportedKitKinds, activeEffects, damageMul, gateAddMul, applyGateKit, composeMul, composeFrac, stepSkill } from "../src/battle/common/kit.ts";
 import { starThresholds, starsFor } from "../src/battle/common/stars.ts";
 import { makeCatalog, src } from "./fixtures/catalog-fixture.mjs";
@@ -458,6 +458,24 @@ test("U05-boss PR #261 (사용자 확인 2026-12-11): barrage throws shots at th
   assert.equal(ev(edgeIn, "strike")[0].hit, true);
   const edgeOut = run(initBoss(def, 0, 120), def, ctx, 134, i => (i < 61 ? 0 : 1.2 + H + 0.01));
   assert.equal(ev(edgeOut, "strike")[0].hit, false);
+});
+
+test("U05-boss PR #261 (사용자 확인 2026-12-11): screen view — warning zones clipped to the road, shield, action", () => {
+  const def = bossDef([{ belowHpFrac: 1, patterns: [
+    { kind: "barrage", shots: 2, gapSec: 0.5, radius: 1.2, cost: 2, warnSec: 1.2, everySec: 1 },
+    { kind: "shield", absorbFrac: 0.5, durationSec: 2, everySec: 1 }] }]);
+  const ctx = { squadX: 4, squadZ: 100, R: 1, count: 10, edge: 4.4, random: () => 0.5 };
+  const b = run(initBoss(def, 0, 120), def, ctx, 91).boss;          // shots thrown at 61 and 91
+  const v = bossView(b, def, 100, 1, 4.4);
+  const [lo, hi] = spitRange(4, 1.2, 1);
+  assert.deepEqual(v.warnZones.map(z => [z.x0, z.x1]), [[lo, 4.4], [lo, 4.4]]);   // clipped to +edge
+  close(v.warnZones[0].leftSec, 1.2 - 30 * DT); close(v.warnZones[1].leftSec, 1.2);
+  assert.ok(hi > 4.4);
+  assert.deepEqual(v.shield, { leftSec: b.shieldLeft, absorbFrac: 0.5 }); assert.ok(b.shieldLeft > 0);
+  assert.equal(v.action, "walk");
+  assert.equal(bossView({ ...b, stunLeft: 0.2 }, def, 100, 1, 4.4).action, "stun");
+  assert.equal(bossView({ ...b, clash: true }, def, 100, 1, 4.4).action, "clash");
+  assert.equal(bossView({ ...b, z: bossReach(def, 100, 1) }, def, 100, 1, 4.4).action, "hold");
 });
 
 test("U05-boss: damage never goes below 0; crown break fires once at ≤ 50 %; stepBoss is pure", () => {

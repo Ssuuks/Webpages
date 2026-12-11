@@ -58,6 +58,10 @@ export function slamZone(x0: number, x1: number, R: number): [number, number] {
  * `edge`; laneW is the strike's own width (legacy lanes are the strike width: slam L5826~5841, charge L5617). */
 export function slamFairWarn(x: number, vx: number, R: number, x0: number, x1: number, laneW: number, edge: number): number {
   const [a, b] = slamZone(x0, x1, R);
+  return rangeFairWarn(x, vx, a, b, laneW, edge);
+}
+/** slamFairWarn for a squad-centre hit range [a, b] given directly (barrage shots, PR #261 사용자 확인 2026-12-11). */
+export function rangeFairWarn(x: number, vx: number, a: number, b: number, laneW: number, edge: number): number {
   if (x < a || x > b) return 0;
   let best = Infinity;
   const exits: ReadonlyArray<readonly [boolean, number]> = [[a - 0.01 >= -edge, -(x - (a - 0.01))], [b + 0.01 <= edge, b + 0.01 - x]];

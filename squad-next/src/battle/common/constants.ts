@@ -59,6 +59,24 @@ export const RADIUS_CAP = 2.4;
 export const RECENT_SEC = 5;
 export const RECENT_TICKS = RECENT_SEC * TICK_HZ;
 
+/* boss walk / clash / charge dash — 2026-12-11 사용자 확인 (PR #261), legacy core.js @ 750602fb */
+/** boss x drifts toward the squad x at this m/s — L100 BOSS_TRACK */
+export const BOSS_TRACK = 0.6;
+/** boss x tracking clamp (also clipped to the road edge) — L5765 */
+export const BOSS_X_MAX = 2.5;
+/** clash distance: reach = squad z + SQUAD_DEPTH·R + BOSS_REACH_FRAC·boss radius — L5766 */
+export const BOSS_REACH_FRAC = 0.6;
+/** first stomp after the clash starts, then every CLASH_EVERY — L5776, L5792 */
+export const CLASH_FIRST = 0.3;
+export const CLASH_EVERY = 0.5;
+/** stomp loss = ceil(CLASH_FRAC·count) + CLASH_ADD troops — L5794 */
+export const CLASH_FRAC = 0.12;
+export const CLASH_ADD = 1;
+/** charge starts only farther than this from reach; a miss stops CHARGE_NEAR short and stuns — roster.js @ 750602fb L602 */
+export const CHARGE_MIN_DIST = 4;
+export const CHARGE_NEAR = 0.8;
+export const CHARGE_MISS_STUN = 0.4;
+
 /** Comparison slack for accumulated float timers (cooldowns, charge, warnings). */
 export const EPS = 1e-9;
 
@@ -71,4 +89,6 @@ export const ENGINE_RULES = Object.freeze({
   LUCKY_TRAP_FRAC, LUCKY_SMALL_COINS, LUCKY_SMALL_FRAC, LUCKY_MID_FRAC,
   LUCKY_BIG_FRAC_GROUP, LUCKY_BIG_FRAC_SOLO, SPIT_WARN,
   FOE_HX, BULLET_SPEED, BULLET_HALF, MUZZLE_FRAC, RADIUS_CAP, RECENT_SEC,
+  BOSS_TRACK, BOSS_X_MAX, BOSS_REACH_FRAC, CLASH_FIRST, CLASH_EVERY, CLASH_FRAC, CLASH_ADD,
+  CHARGE_MIN_DIST, CHARGE_NEAR, CHARGE_MISS_STUN,
 });

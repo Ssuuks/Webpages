@@ -3,6 +3,8 @@
  * The legacy core.js globals (RCAP, emit queue, run-level mutable arrays) become fields here or session
  * parameters (see PR table "전역 상태 → 매개변수").
  */
+import type { BossState } from "../common/boss.ts";
+
 export type RunnerPhase = "run" | "arena" | "won" | "lost";
 export type RunnerOutcome = "win" | "loss" | "aborted";
 
@@ -22,15 +24,9 @@ export type CellState = {
 export type RowState = { z: number; done: boolean; cells: CellState[] };
 export type FoeRec = { id: number; enemyId: string; x: number; z: number; hp: number; maxHp: number };
 export type BulletRec = { id: number; x: number; z: number; dmg: number; left: number; hits: number[] };
-/** The attack warning being shown, fixed when it started (PR #261: judged as shown, one at a time). */
-export type BossWarnRec = { phase: number; index: number; kind: "slam" | "charge"; left: number; x: number; x0: number; x1: number; cost: number };
-export type BossRec = {
-  /** entity id (projection, bullet target) */
-  id: number;
-  bossId: string; x: number; z: number; hp: number; maxHp: number;
-  phase: number; timers: number[]; warn: BossWarnRec | null;
-  shieldLeft: number; shieldFrac: number; crownBroken: boolean;
-};
+/** Boss record: the pure boss state (battle/common/boss.ts — plain JSON: attack in progress, shots in flight,
+ * clash/stun, shield) plus its entity id (projection, bullet target). */
+export type BossRec = BossState & { id: number };
 export type SkillRec = { charge: number; activeLeft: number; uses: number };
 /** Loss entries [tick, troops] of the last RECENT_TICKS ticks (heal-recent window, DIP-04 §4). */
 export type RecentRec = [number, number];

@@ -24,7 +24,7 @@ import { BULLET_HALF, BULLET_SPEED, DT, EPS, RECENT_TICKS, SPAWN_AHEAD } from ".
 import { cellSpan, pickCell, squadBody, stepMove } from "../common/move.ts";
 import { pickBulletTarget, squadDps, stepFire, volleyLayout, type BulletTarget } from "../common/fire.ts";
 import { contactLoss, createFoe, damageFoe, foeTouches, stepEnemy, type EnemyDef } from "../common/enemy.ts";
-import { bossWarning, damageBoss, initBoss, stepBoss, type BossState } from "../common/boss.ts";
+import { bossView, bossWarning, damageBoss, initBoss, stepBoss, type BossState } from "../common/boss.ts";
 import { activeEffects, applyGateKit, damageMul, stepSkill } from "../common/kit.ts";
 import { starsFor } from "../common/stars.ts";
 import { buildRows, resolveCourse, type Course } from "./course.ts";
@@ -36,11 +36,7 @@ export { UnsupportedBattleError } from "./course.ts";
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
 function bossRec(id: number, b: BossState): BossRec {
-  return {
-    id, bossId: b.bossId, x: b.x, z: b.z, hp: b.hp, maxHp: b.maxHp, phase: b.phase,
-    timers: [...b.timers], warn: b.warn ? { ...b.warn } : null,
-    shieldLeft: b.shieldLeft, shieldFrac: b.shieldFrac, crownBroken: b.crownBroken,
-  };
+  return { ...clone(b), id };                      // plain JSON copy (a BossRec's own id is replaced)
 }
 
 type HitRef =
@@ -206,13 +202,15 @@ class Runner implements RunnerSession<RunnerState> {
     // 13 보스 (RNG #2: inside stepBoss — slam SLAM_OTHER roll, summon x)
     if (s.phase === "arena" && s.boss && s.boss.hp > 0) {
       const def = this.course.boss, R = squadBody(s.count).R;
-      const { boss, events } = stepBoss(s.boss, def, { squadX: s.x, vx: s.vx, R, edge: enc.edge, random: () => this.rand() });
+      const { boss, events } = stepBoss(s.boss, def, { squadX: s.x, vx: s.vx, squadZ: s.z, count: s.count, R, edge: enc.edge, random: () => this.rand() });
       s.boss = bossRec(s.boss.id, boss);
       for (const ev of events) {
         switch (ev.kind) {
           case "phase": this.cue({ kind: "boss-phase", tick: s.tick, x: boss.x, z: boss.z, phase: ev.phase }); break;
           case "warn": this.cue({ kind: "boss-warn", tick: s.tick, x: ev.x, z: s.z, pattern: ev.pattern }); break;
           case "strike": if (ev.hit) this.lose("boss", ev.loss); break;
+          case "stomp": this.lose("boss", ev.loss); break;      // clashed boss (legacy L5792~5794)
+          case "clash": break;                                  // shown by the projection's action
           case "summon": {
             const sd = this.enemy(ev.enemyId);
             for (const x of ev.xs) s.foes.push({ ...createFoe(s.nextId++, sd, x, ev.z) });
@@ -332,7 +330,8 @@ class Runner implements RunnerSession<RunnerState> {
     if (s.boss) {
       const b = s.boss;
       entities.push({ id: b.id, x: b.x, z: b.z, kind: "boss", bossId: b.bossId, hp: b.hp, maxHp: b.maxHp, radius: this.course.boss.radius,
-        phase: b.phase, warn: b.hp > 0 ? bossWarning(b) : null });
+        phase: b.phase, warn: b.hp > 0 ? bossWarning(b) : null,
+        ...(b.hp > 0 ? bossView(b, this.course.boss, s.z, R, enc.edge) : { warnZones: [], shield: null, action: "hold" as const }) });
     }
     for (const b of s.bullets) entities.push({ id: b.id, x: b.x, z: b.z, kind: "projectile", owner: "squad" });
     const act = L.leader?.active ?? null;
@@ -388,9 +387,10 @@ function validate(config: RunnerConfig, course: Course): void {
   if (!Number.isSafeInteger(L.startTroops) || L.startTroops < 0) throw new RangeError("runner: startTroops");
   if (!(L.gun.intervalSec > 0) || !(L.gun.rangeM > 0) || !(L.gun.damage >= 0) || !Number.isSafeInteger(L.gun.pierce) || L.gun.pierce < 0)
     throw new RangeError("runner: gun");
-  // PR #261 P1-4: the squad stops at arenaZ and the boss stands at lengthM (DIP-04 §5 has no boss walk).
-  // A bullet leaves at arenaZ + muzzle offset (≥ 0) and flies rangeM; it must get to the boss front.
-  if (enc.arenaZ + L.gun.rangeM < enc.lengthM - course.boss.radius - EPS)
+  // PR #261 P1-4: the squad stops at arenaZ. A walking boss comes to the squad (DIP-04 §5, 사용자 확인
+  // 2026-12-11); one that stands still (walkSpeed 0) stays at lengthM, so a bullet leaving arenaZ + muzzle
+  // offset (≥ 0) and flying rangeM must get to its front, or the run could never be won.
+  if (course.boss.walkSpeed === 0 && enc.arenaZ + L.gun.rangeM < enc.lengthM - course.boss.radius - EPS)
     throw new RangeError(`runner: gun range ${L.gun.rangeM} cannot reach the boss (needs ≥ lengthM − arenaZ − boss radius)`);
   for (const r of enc.rows) if (r.z > enc.arenaZ) throw new TypeError("runner: row beyond arenaZ");
 }
