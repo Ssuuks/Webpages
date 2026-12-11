@@ -16,15 +16,15 @@ const count = (n,id) => {
   return n;
 };
 const freezeState = balances => Object.freeze({balances:Object.freeze(balances)});
-// Only definitions registered by the wallet schema are admitted; unrelated item definitions are not balances.
+// These three namespaces are Wallet-owned. Other owners reference them from their own schemas.
 function definitions(catalog) {
-  const defs = [...catalog.list('currency'),...catalog.list('blueprint'),...catalog.list('item').filter(d=>d.data.walletKind==='stock')];
+  const defs = [...catalog.list('currency'),...catalog.list('blueprint'),...catalog.list('item')];
   const result = new Map();
   for (const d of defs) {
     const {initial,max,walletKind} = d.data;
     if ((d.namespace==='currency' && walletKind!=='currency') ||
         (d.namespace==='blueprint' && walletKind!=='knowledge') ||
-        !['currency','knowledge','stock'].includes(walletKind))
+        (d.namespace==='item' && walletKind!=='stock'))
       fail('INVALID_DEFINITION',d.id,'invalid wallet kind');
     count(initial,d.id); count(max,d.id);
     if (initial>max || (walletKind==='knowledge' && max!==1))
@@ -74,9 +74,15 @@ function deltaEntry(entry) {
   if (!record(entry) || Reflect.ownKeys(entry).length!==2 || !own(entry,'id') || !own(entry,'delta') ||
       !own(Object.getOwnPropertyDescriptor(entry,'id'),'value') || !own(Object.getOwnPropertyDescriptor(entry,'delta'),'value'))
     fail('INVALID_DELTA',null,'expected {id,delta}');
-  if (!Number.isSafeInteger(entry.delta) || Object.is(entry.delta,-0))
+  if (!Number.isSafeInteger(entry.delta))
     fail('INVALID_DELTA',typeof entry.id==='string'?entry.id:null,'safe signed integer required');
-  return entry;
+  // A zero cost negated by its owner is still a no-op, not an invalid stored count.
+  return {id:entry.id,delta:entry.delta===0?0:entry.delta};
+}
+function arrayEntry(list,i) {
+  const desc=Object.getOwnPropertyDescriptor(list,String(i));
+  if (!desc || !own(desc,'value')) fail('INVALID_DELTA',null,'dense array of plain data required');
+  return desc.value;
 }
 /** Ordered plan: each prefix must be payable; no netting a future credit against an earlier debit.
  * All checks operate on a private copy. Failure returns no candidate state or events.
@@ -86,8 +92,8 @@ export function planWalletChange(catalog,state,changes) {
     const defs=definitions(catalog), balances=checkedBalances(defs,state);
     if (!Array.isArray(changes)) fail('INVALID_DELTA',null,'changes array required');
     const next=Object.fromEntries([...defs.keys()].map(id=>[id,balances[id]])), applied=[];
-    for (const raw of changes) {
-      const {id,delta}=deltaEntry(raw), d=definition(defs,id), before=next[id];
+    for (let i=0;i<changes.length;i++) {
+      const {id,delta}=deltaEntry(arrayEntry(changes,i)), d=definition(defs,id), before=next[id];
       if (d.walletKind==='knowledge' && delta<0) fail('NOT_SPENDABLE',id,'blueprint knowledge is not consumed');
       if (delta<0 && -delta>before) fail('INSUFFICIENT',id,'insufficient balance');
       if (delta>0 && delta>d.max-before) fail('OVERFLOW',id,'balance exceeds maximum');
@@ -103,13 +109,15 @@ export function planWalletChange(catalog,state,changes) {
 export function canPay(catalog,state,costs) {
   try {
     if (!Array.isArray(costs)) fail('INVALID_DELTA',null,'costs array required');
-    const changes=costs.map(x=>{
+    const changes=[];
+    for (let i=0;i<costs.length;i++) {
+      const x=arrayEntry(costs,i);
       if (!record(x) || Reflect.ownKeys(x).length!==2 || !own(x,'id') || !own(x,'amount') ||
           !own(Object.getOwnPropertyDescriptor(x,'id'),'value') || !own(Object.getOwnPropertyDescriptor(x,'amount'),'value'))
         fail('INVALID_DELTA',null,'expected {id,amount}');
       const amount=count(x.amount,x.id);
-      return {id:x.id,delta:amount===0?0:-amount};
-    });
+      changes.push({id:x.id,delta:-amount});
+    }
     const result=planWalletChange(catalog,state,changes);
     return result.ok?Object.freeze({ok:true}):result;
   } catch(e) { return failure(e); }

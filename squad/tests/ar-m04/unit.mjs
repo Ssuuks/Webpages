@@ -57,7 +57,7 @@ test('partial debit rejected, exact source unchanged; future credits do not net 
   assert.equal(run(z,delta(I.coins,5),delta(I.coins,-5)).ok,true);
 });
 test('invalid amounts, missing IDs, invalid state and overflow do not coerce',()=>{
-  for(const n of [NaN,Infinity,-Infinity,1.1,-0,'1',null,undefined,Number.MAX_SAFE_INTEGER+1]){
+  for(const n of [NaN,Infinity,-Infinity,1.1,'1',null,undefined,Number.MAX_SAFE_INTEGER+1]){
     assert.equal(run(z,delta(I.coins,n)).error.code,'INVALID_DELTA');
   }
   assert.equal(run(z,delta('currency:unknown',1)).error.code,'UNKNOWN_ID');
@@ -70,10 +70,26 @@ test('invalid amounts, missing IDs, invalid state and overflow do not coerce',()
   assert.equal(run({balances:{...z.balances,[I.coins]:-1}},delta(I.coins,1)).error.code,'INVALID_AMOUNT');
   assert.equal(reduceWallet(c,z,{type:'unknown'}).error.code,'INVALID_COMMAND');
   assert.equal(run(z,delta(I.coins,0)).changes.length,0);
+  assert.equal(run({balances:{...z.balances,[I.coins]:-0}},delta(I.coins,1)).error.code,'INVALID_AMOUNT');
+  assert.equal(canPay(c,z,[{id:I.coins,amount:-0}]).error.code,'INVALID_AMOUNT');
   const trap=()=>{throw Error('accessor must not execute');};
   assert.equal(run({get balances(){return trap();}},delta(I.coins,1)).error.code,'INVALID_STATE');
   assert.equal(reduceWallet(c,z,{get type(){return trap();},changes:[]}).error.code,'INVALID_COMMAND');
   assert.equal(reduceWallet(c,z,{type:'wallet.change',get changes(){return trap();}}).error.code,'INVALID_COMMAND');
+  const bad=[delta(I.coins,1)];Object.defineProperty(bad,0,{get:trap});
+  assert.equal(planWalletChange(c,z,bad).error.code,'INVALID_DELTA');
+  assert.equal(canPay(c,z,bad).error.code,'INVALID_DELTA');
+  assert.equal(planWalletChange(c,z,Array(1)).error.code,'INVALID_DELTA');
+  assert.equal(canPay(c,z,Array(1)).error.code,'INVALID_DELTA');
+});
+test('zero-cost debit agrees with canPay; no zero event, strict stored counts',()=>{
+  const s=add(z,delta(I.coins,120),delta(I.relicTicket,1));
+  assert.equal(canPay(c,s,[{id:I.coins,amount:120},{id:I.parts,amount:0}]).ok,true);
+  const r=run(s,delta(I.coins,-120),delta(I.parts,-0),delta(I.relicTicket,-1));
+  assert.equal(r.ok,true);assert.deepEqual(r.state,z);
+  assert.deepEqual(r.events.map(e=>e.id),[I.coins,I.relicTicket]);
+  assert.equal(Object.is(get(r.state,I.parts),-0),false);
+  assert.equal(run(z,delta(I.relicTicket,-1)).error.code,'INSUFFICIENT');
 });
 test('blueprints are unique knowledge not consumables; stock and signals remain separate',()=>{
   const bp=blueprintId('sandbag'), kit=kitId('sandbag'), sig=signalId('fox');

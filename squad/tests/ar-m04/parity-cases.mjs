@@ -4,7 +4,7 @@ import { walletSchemas, walletDefinitions, WALLET_IDS as I, signalId, blueprintI
 import { createWallet, planWalletChange, blueprintCount } from '../../assets/domain/wallet.js';
 const c=compileCatalog({schemaVersion:1,rulesVersion:1,profile:'fixture',definitions:walletDefinitions()},{schemas:walletSchemas});
 const z=createWallet(c), ch=(id,delta)=>({id,delta});
-const pay=(coin,parts=0)=>[ch(I.coins,coin===0?0:-coin),ch(I.parts,parts===0?0:-parts)];
+const pay=(coin,parts=0)=>[ch(I.coins,-coin),ch(I.parts,-parts)];
 // Projection is test-only, NOT a runtime old-save migration.
 function projection(d,R,G,D,T){
   return {
