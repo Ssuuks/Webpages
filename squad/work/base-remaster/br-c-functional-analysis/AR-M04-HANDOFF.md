@@ -45,18 +45,21 @@ User M04-A/B/C/D and verification 1–10; AR-02 ownership, AR-03 state/commands/
 
 | Requirement | Implementation and evidence target | Status |
 |---|---|---|
-| W1 M04-A, AR-03 initial/unit/IDs | walletDefinitions, create/validateWallet; unit catalog IDs/initial/units; owner inventory above | implemented; execution pending |
-| W2 M04-B reads and positive/negative deltas | walletBalance, canPay, reduceWallet; single/multi exact, readonly tests | implemented; execution pending |
-| W3 M04-B invalid/overflow/atomic failure | planWalletChange, count/checkedBalances; invalid and partial debit tests | implemented; execution pending |
+| W1 M04-A, AR-03 initial/unit/IDs | walletDefinitions, create/validateWallet; unit catalog IDs/initial/units; owner inventory above | implemented; initial head unit PASS (see below) |
+| W2 M04-B reads and positive/negative deltas | walletBalance, canPay, reduceWallet; single/multi exact, readonly tests | implemented; initial head unit PASS (see below) |
+| W3 M04-B invalid/overflow/atomic failure | planWalletChange, count/checkedBalances; invalid and partial debit tests | implemented; initial head unit PASS (see below) |
 | W4 AR-03 determinism, M04-D no partial/persistent duplicate | pure plan, ordered result; M01/A01/P01 fixture includes commit failure and repeat behavior | implemented fixture; real integration assigned A01/P01 |
-| W5 M04-C owner prices | inventory + parity-cases native buyPack/call/givePick/stepUp/gear/build/craft/equip/shop | implemented; execution pending |
-| W6 F19-06 blueprint | catalog knowledge, blueprintCount, no spend, cap 1; native raid rewards including repeated chance, facility prerequisite, equipment craft | implemented; execution pending; M03 owns runtime wiring, AR-EQ integrated closure |
-| W7 legacy economic parity | unit native legacy functions current tree; parity.mjs exact clean oracle checkout | required pinned execution pending |
-| W8 AR-02 dependency, SW | unit imports and SHELL; no storage, no core edits | implemented; execution pending |
+| W5 M04-C owner prices | inventory + parity-cases native buyPack/call/givePick/stepUp/gear/build/craft/equip/shop | implemented; initial head unit PASS (see below) |
+| W6 F19-06 blueprint | catalog knowledge, blueprintCount, no spend, cap 1; native raid rewards including repeated chance, facility prerequisite, equipment craft | implemented; initial head unit PASS (see below); M03 owns runtime wiring, AR-EQ integrated closure |
+| W7 legacy economic parity | unit native legacy functions current tree; parity.mjs exact clean oracle checkout | current-source parity PASS; pinned execution required |
+| W8 AR-02 dependency, SW | unit imports and SHELL; no storage, no core edits | implemented; initial head unit PASS (see below) |
 | W9 M01/A01/P01 | M01 ordered plan; A01 validates revision/executes reducers; P01 atomic envelope+receipt+active clear | normal assignment, fixture only; integration gate |
-| W10 M02/M03/M05/P02 legacy call sites and broader regression | source inventory; owner replacement and reason/meta; AR-EQ | normal assignment; applicable regression evidence pending |
+| W10 M02/M03/M05/P02 legacy call sites and broader regression | source inventory; owner replacement and reason/meta; AR-EQ | normal assignment; focused existing regression required |
 
 Commands: node --experimental-default-type=module --test squad/tests/ar-m04/unit.mjs; git worktree add --detach /tmp/ar-m04-legacy c8e037a9b3da520f09ee154a573154ffab7cd5df; node --experimental-default-type=module squad/tests/ar-m04/parity.mjs /tmp/ar-m04-legacy. Related existing regression: node --test --test-name-pattern='저장: 저장소가 없어도|강화 값' squad/tests/run.mjs squad/tests/endgame.mjs (plus relevant defense/town tests at owner integration). No existing expected values changed. Full integrated regression at AR-EQ; required current package execution not waived. Local checkout unavailable (GitHub DNS blocked in container); GitHub light-CI exact head is primary evidence; report pending or actual result separately. No P0/P1 completion assertion before execution and independent review.
+
+## Execution evidence
+Initial head e1a87a6eed24c371739b53d939a25bfc9fdb433f: GitHub Actions run 48817708045 / job 150097792440, Node 22.23.5, 30 PASS (M04 8, K01 9, C01 13), zero failures/skips. Current-source legacy comparison passed. Follow-up rejects state/command accessors and runs pinned worktree parity plus two selected existing tests inside the existing light workflow only when M04 source/tests change. Exact final-head result is recorded in PR #286; no new workflow. Full integrated regression and independent review remain separate gates.
 
 ## Handoff
 M02: preserve signal spend/first join, pity/pack counters, stage/level/price rules and batch short circuit. M03: move blueprint ownership and unequipped kits to Wallet; read bpCount and named blueprint, preserve choice draws and facility aliases (mg_tower/mortar). M05: move purchased count only; coordinate found/derived decor inventory ownership and generic item schema without duplicating quantities, preserve placement and cap. M01: emit ordered resolved deltas including per-mode distinct settlement and approved endless timing. A01: execution/ordered fact and revision/transaction admission, provisional events after commit; map error codes to UI. P01: validate wallet against compiled admitted catalog and persist entire owner state, receipt, active marker atomically, no legacy import. P02: preserve source/reason, parts log and no RNG changes. Independent review must check requirement omissions, not only CI. M04 does not wire product shell or mutate B01/P01; F19-06 closes at AR-EQ only after owner integration.
