@@ -36,3 +36,32 @@ jobs:
           name: ar-t01-actual
           path: artifacts/
           if-no-files-found: warn
+
+  reward-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exact legacy checkout
+        run: git worktree add --detach "$RUNNER_TEMP/ar-legacy" c8e037a9b3da520f09ee154a573154ffab7cd5df
+      - name: Install existing browser runner
+        run: |
+          npm install --no-save --package-lock=false playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Reward boundary and interruption
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          node squad/tests/ar-t01/reward.mjs "$RUNNER_TEMP/ar-legacy" | tee artifacts/ar-t01-reward.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: ar-t01-reward
+          path: artifacts/
+          if-no-files-found: warn
