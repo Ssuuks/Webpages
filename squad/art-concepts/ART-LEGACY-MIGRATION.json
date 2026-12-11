@@ -10028,7 +10028,8 @@
         "bytes": 656,
         "gitBlobSha": "292b388c1b4c85c2b6e39cc5eb35442454e4e4da",
         "width": 12,
-        "height": 12
+        "height": 12,
+        "sha256": "ae87b79d4355c13cc1962e3a427fc1b96bef13440a29b7814b9a290440268dad"
       },
       "sourceRefs": [
         {
@@ -10057,9 +10058,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A55.face.cat.portrait.palette.v01.png.81fb0c9a7ce2",
@@ -10069,7 +10070,8 @@
         "bytes": 7298,
         "gitBlobSha": "81fb0c9a7ce249822010f63d6671adcea2eff27e",
         "width": 60,
-        "height": 30
+        "height": 30,
+        "sha256": "13e35cbc997fbd74a9f247ed89d1a1767d2cacfafc95388d67899160740bb9c5"
       },
       "sourceRefs": [
         {
@@ -10098,9 +10100,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A55.face.fox.portrait.palette.v01.png.095585982815",
@@ -10110,7 +10112,8 @@
         "bytes": 7298,
         "gitBlobSha": "095585982815d01091e12edc5bbbda7a98877ff9",
         "width": 60,
-        "height": 30
+        "height": 30,
+        "sha256": "63229b46113b5b59cbbd40a29f84ef3a1805b5e8f46543c1d2bbb37bef65a164"
       },
       "sourceRefs": [
         {
@@ -10139,9 +10142,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A55.face.newt.portrait.palette.v01.png.1301728bae3d",
@@ -10151,7 +10154,8 @@
         "bytes": 7298,
         "gitBlobSha": "1301728bae3ddb8333be66cbba1ed2f1298fd448",
         "width": 60,
-        "height": 30
+        "height": 30,
+        "sha256": "c187eb1fc22188dada351b28fefdab5e38b48e96841e9b25c1621a0d5e74f1cf"
       },
       "sourceRefs": [
         {
@@ -10180,9 +10184,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A55.face.penguin.portrait.palette.v01.png.3b612428aead",
@@ -10192,7 +10196,8 @@
         "bytes": 7298,
         "gitBlobSha": "3b612428aead38a6ac5fac58bcfe3261d64be8db",
         "width": 60,
-        "height": 30
+        "height": 30,
+        "sha256": "2786f6bd00994ee46ee27149ee72d30cdd139486b858792f175d9cdea1836994"
       },
       "sourceRefs": [
         {
@@ -10221,9 +10226,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.A55.face.puppy.portrait.palette.v01.png.6cd26dd748a6",
@@ -10233,7 +10238,8 @@
         "bytes": 7298,
         "gitBlobSha": "6cd26dd748a6d0126e7b10ce38d275a9d085ad47",
         "width": 60,
-        "height": 30
+        "height": 30,
+        "sha256": "84a678ce8b48be2c4884b0d906ae841f9fdf5effe8fb84e5b53c3e3bf5216e25"
       },
       "sourceRefs": [
         {
@@ -10262,9 +10268,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.concepts.remaster.batches.B02.boss.city.normal.11f.v02.png.0f7769ced409",
@@ -17783,7 +17789,10 @@
         "path": "squad/art-src/town/cast.webp",
         "mime": "image/webp",
         "bytes": 474174,
-        "gitBlobSha": "5350eaa788bdcc43936a996901f95f797c8a72a4"
+        "gitBlobSha": "5350eaa788bdcc43936a996901f95f797c8a72a4",
+        "sha256": "61ca2dcbaed34b75df05a9fb0119d21ec6687d574f6b05358d23f391ca7dccf1",
+        "width": 1254,
+        "height": 1254
       },
       "sourceRefs": [
         {
@@ -17807,10 +17816,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.src.town.decor.webp.534829f0f229",
@@ -17818,7 +17826,10 @@
         "path": "squad/art-src/town/decor.webp",
         "mime": "image/webp",
         "bytes": 459638,
-        "gitBlobSha": "534829f0f229622976ac8db6fdbb625cd7f410bb"
+        "gitBlobSha": "534829f0f229622976ac8db6fdbb625cd7f410bb",
+        "sha256": "529afcb1df19750787a078f7394a143ddab24d1d580ed3493af022097b5ebf7b",
+        "width": 1536,
+        "height": 1024
       },
       "sourceRefs": [
         {
@@ -17848,10 +17859,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.src.town.defenses.webp.9659b76e0c45",
@@ -17859,7 +17869,10 @@
         "path": "squad/art-src/town/defenses.webp",
         "mime": "image/webp",
         "bytes": 588494,
-        "gitBlobSha": "9659b76e0c45aa15a0c064c80cdbbd7dd2b29cc2"
+        "gitBlobSha": "9659b76e0c45aa15a0c064c80cdbbd7dd2b29cc2",
+        "sha256": "26668812a5c9e4bacf5e2a4b8c70ee6246c56cefd23bcbe7cd03014476b9a4c4",
+        "width": 1536,
+        "height": 1024
       },
       "sourceRefs": [
         {
@@ -17889,10 +17902,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.src.town.facilities.webp.4d9ce426621b",
@@ -17900,7 +17912,10 @@
         "path": "squad/art-src/town/facilities.webp",
         "mime": "image/webp",
         "bytes": 616640,
-        "gitBlobSha": "4d9ce426621b8b9f424803ae117eb2de9d488a92"
+        "gitBlobSha": "4d9ce426621b8b9f424803ae117eb2de9d488a92",
+        "sha256": "1c8068a8865d21cc487d8a44ecbc49aa32c4b8cd360eeaee65b0a1c742bfe818",
+        "width": 1536,
+        "height": 1024
       },
       "sourceRefs": [
         {
@@ -17930,10 +17945,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.src.town.forge.webp.dfdef274c558",
@@ -17941,7 +17955,10 @@
         "path": "squad/art-src/town/forge.webp",
         "mime": "image/webp",
         "bytes": 165852,
-        "gitBlobSha": "dfdef274c558b9e240a781a1670eacb3b36e7156"
+        "gitBlobSha": "dfdef274c558b9e240a781a1670eacb3b36e7156",
+        "sha256": "c680dc185310e0e3de0274362ab4cb5078c968cad63262229326df6f7b08e9b2",
+        "width": 1376,
+        "height": 768
       },
       "sourceRefs": [
         {
@@ -17965,10 +17982,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.src.town.hq.webp.15978e6f5c4a",
@@ -17976,7 +17992,10 @@
         "path": "squad/art-src/town/hq.webp",
         "mime": "image/webp",
         "bytes": 152222,
-        "gitBlobSha": "15978e6f5c4aa85fade64cb8e0ce6685e016d36a"
+        "gitBlobSha": "15978e6f5c4aa85fade64cb8e0ce6685e016d36a",
+        "sha256": "1ac59c122ad5bcc0c67f8ab2569b8d4dc16e33cf23a26a41b352910ece5d41da",
+        "width": 1376,
+        "height": 768
       },
       "sourceRefs": [
         {
@@ -18000,10 +18019,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.src.town.lab.webp.d07d1e53e2cb",
@@ -18011,7 +18029,10 @@
         "path": "squad/art-src/town/lab.webp",
         "mime": "image/webp",
         "bytes": 158410,
-        "gitBlobSha": "d07d1e53e2cb71172d500f7b07061d40b6d96fae"
+        "gitBlobSha": "d07d1e53e2cb71172d500f7b07061d40b6d96fae",
+        "sha256": "559ea5437a909359b98d4584f81bf47b686ace756141931b82bf2e9db4e7f0cb",
+        "width": 1376,
+        "height": 768
       },
       "sourceRefs": [
         {
@@ -18035,10 +18056,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.src.town.radio.webp.7e568c7af411",
@@ -18046,7 +18066,10 @@
         "path": "squad/art-src/town/radio.webp",
         "mime": "image/webp",
         "bytes": 128284,
-        "gitBlobSha": "7e568c7af4111b1c5ba06876e4511a13aa858d0f"
+        "gitBlobSha": "7e568c7af4111b1c5ba06876e4511a13aa858d0f",
+        "sha256": "c11e98c756c539df1df54d81e2fda03cf98e3730c105c7a8d3f53d6372a5f6b2",
+        "width": 1376,
+        "height": 768
       },
       "sourceRefs": [
         {
@@ -18070,10 +18093,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.art.src.town.sheet.webp.53f62805f5b8",
@@ -18081,7 +18103,10 @@
         "path": "squad/art-src/town/sheet.webp",
         "mime": "image/webp",
         "bytes": 260038,
-        "gitBlobSha": "53f62805f5b8c6de533d66c88169dccf3c98e8a2"
+        "gitBlobSha": "53f62805f5b8c6de533d66c88169dccf3c98e8a2",
+        "sha256": "9c6e01b1c3538c6c840b2ba1f7ff152886ab739d548f614a4c9c8e322f03379c",
+        "width": 1376,
+        "height": 768
       },
       "sourceRefs": [
         {
@@ -18105,10 +18130,9 @@
         "render",
         "adoption",
         "visibility",
-        "binding",
-        "sha256",
-        "width/height"
-      ]
+        "binding"
+      ],
+      "fileMetadataVerification": "tool-only byte SHA-256 + image header dimensions; not visual decode"
     },
     {
       "assetId": "legacy.assets.town.atlas.webp.6a77b58e2294",
@@ -41156,8 +41180,8 @@
   ],
   "summary": {
     "files": 446,
-    "recordedSha256": 431,
-    "recordedDimensions": 274,
+    "recordedSha256": 446,
+    "recordedDimensions": 283,
     "characterImages": 93,
     "sourceChangedBondScenes": 55,
     "batchManifests": 71,
@@ -41174,7 +41198,7 @@
     "metadataMismatches": 0,
     "approvedAssets": 0,
     "approvedBindings": 0,
-    "byteVerified": 154,
+    "byteVerified": 169,
     "bondCueTextMatches": 55,
     "bondGuardMatches": 48,
     "sceneMappingConflicts": 4
@@ -41949,6 +41973,81 @@
       "path": "squad/art-concepts/remaster/batches/A48/puff-2x-v01.png",
       "w": 160,
       "h": 40
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A48/rocketShot-2x-v01.png",
+      "w": 12,
+      "h": 12
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A55/face-cat-portrait-palette-v01.png",
+      "w": 60,
+      "h": 30
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A55/face-fox-portrait-palette-v01.png",
+      "w": 60,
+      "h": 30
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A55/face-newt-portrait-palette-v01.png",
+      "w": 60,
+      "h": 30
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A55/face-penguin-portrait-palette-v01.png",
+      "w": 60,
+      "h": 30
+    },
+    {
+      "path": "squad/art-concepts/remaster/batches/A55/face-puppy-portrait-palette-v01.png",
+      "w": 60,
+      "h": 30
+    },
+    {
+      "path": "squad/art-src/town/cast.webp",
+      "w": 1254,
+      "h": 1254
+    },
+    {
+      "path": "squad/art-src/town/decor.webp",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "path": "squad/art-src/town/defenses.webp",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "path": "squad/art-src/town/facilities.webp",
+      "w": 1536,
+      "h": 1024
+    },
+    {
+      "path": "squad/art-src/town/forge.webp",
+      "w": 1376,
+      "h": 768
+    },
+    {
+      "path": "squad/art-src/town/hq.webp",
+      "w": 1376,
+      "h": 768
+    },
+    {
+      "path": "squad/art-src/town/lab.webp",
+      "w": 1376,
+      "h": 768
+    },
+    {
+      "path": "squad/art-src/town/radio.webp",
+      "w": 1376,
+      "h": 768
+    },
+    {
+      "path": "squad/art-src/town/sheet.webp",
+      "w": 1376,
+      "h": 768
     }
   ],
   "sceneMappingConflicts": [
