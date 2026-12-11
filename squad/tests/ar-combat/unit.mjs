@@ -186,3 +186,20 @@ test('B03 crate rewards request B02/G02 owner commands, without writing foreign 
  assert.equal(events[1].lv,2);
  assert.equal(state.squad.tier,0);assert.equal(state.endless.bld.gl.shotgun,1);
 });
+
+test('B02: normal bullet impact provider changes actual foe HP using a bounded command',async()=>{
+ const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ let called=0,retained;
+ const slots=createModifierSlots([{slot:'projectile.impact',ordinal:0,owner:'test',apply:(_,facts)=>{
+  assert.equal(facts.targetKind,'foe');assert.equal(facts.targetId,987);
+  assert.ok(Object.isFrozen(facts));assert.ok(Object.isFrozen(facts.commands));
+  called++;facts.commands.damage(5);retained=facts.commands.damage;
+ }}]);
+ const a=core.newGame(core.prepareLevel(1),{start:48});
+ a.foes=[{id:987,kind:'grunt',x:0,z:4,hp:100,max:100,r:.8,spd:0,awake:true,alive:true}];
+ a.bullets=[{x:0,z:3.3,d:0,dmg:10,hm:1}];
+ const b=core.restore(core.snapshot(a));
+ core.createLegacyBattleShell({}, {slots})(a,{dir:0});core.step(b,{dir:0});
+ assert.equal(called,1);assert.equal(a.foes[0].hp,85);assert.equal(b.foes[0].hp,90);
+ assert.throws(()=>retained(5),/expired projectile impact command/);
+});
