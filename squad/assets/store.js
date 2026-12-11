@@ -3,6 +3,7 @@
 import { HEROES, HERO_IDS, HERO_MAX_LV, HERO_LV_HARD, heroesEarned, heroCap, CAPS, PET_IDS, PET_MAX_LV, PET_SLOTS, AMMO, RELICS, RELIC_IDS, GUNS, LEARN, LEARN_IDS, MATES, MATE_IDS, matesEarned, STAR_MAX, CALL, CHAPTER_UNLOCKS } from './roster.js';
 import { SCENES } from './story.js';
 import { normalizeAcquisitions, normalizeNews } from './brstate.js';
+export { UPG_CYCLE_K, upgradePrice as upgCost } from './domain/roster.js';
 
 const KEY = 'squad.v1';
 const BAK = 'squad.bak';
@@ -486,8 +487,6 @@ export const UPGRADES = [
    40·1.5^(단계 % 10) × (1 + UPG_CYCLE_K·⌊단계/10⌋): 11단계 68, 20단계 2614, 21단계 96 …
    회차 c의 +10단계 × 3종 = 13,600 × (1 + 0.7·(c−1))코인. 보급(코인 +10%/단계)이 회차마다 +100%p씩 벌이를 키우는 것과 걸음이 맞는다
    (1회차의 '벌어서 사는 순서'가 회차마다 되풀이된다 — core.expectAt(L, c)의 가정) */
-export const UPG_CYCLE_K = 0.7;
-export const upgCost = (lv) => Math.round(40 * Math.pow(1.5, lv % 10) * (1 + UPG_CYCLE_K * Math.floor(lv / 10)));
 
 /* 모은 별: 모든 회차의 합(예전에 L61+에서 받은 별도 남는다) */
 export function totalStars(d) {
