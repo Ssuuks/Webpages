@@ -1123,14 +1123,14 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_newt_progress_tape5"
-placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"tape5_AND_dawn2_5","flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"MAIN_INSERT_CANDIDATE","review":"selected_body_or_excerpt_review","anchor":"C2-P05 사고 인과 공개 AND dawn2_5","flowCandidate":"R"}
 owner: "newt"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 기존 SCENES/진실 공개 순서 유지"
 event: "progress_tape5"
-condition: "joined(newt) AND seen(tape5) AND C2-P05 발전소 기록과 사고 인과 실제 공개 및 dawn2_5 이후 총괄 검수; 책임 선언 원문 별도 AND seen(dawn2_5)"
+condition: "joined(newt) AND C2-P05 발전소 기록과 사고 인과 실제 공개 AND seen(dawn2_5); 책임 선언 원문 별도"
 requiredJoins: ["newt"]
-requiredSeen: ["tape5","dawn2_5"]
+requiredSeen: ["dawn2_5"]
 cycleLStars: "C2-P05 발전소 기록과 사고 인과 실제 공개 및 dawn2_5 이후 총괄 검수; 책임 선언 원문 별도"
 location: "광장 안전 지상 또는 기존 초상·지문"
 cast: ["newt"]

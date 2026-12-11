@@ -1043,7 +1043,7 @@ lines: [{"who":"mungchi","text":"경위서에는 아무도 없었다는데, 비�
 cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"
-variants: "추모비 마지막 줄/신원 금지; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
+variants: "별도 실종 기록/지휘관 신원 선공개 금지; 최신 공개 게이트 우선으로 과거 감정 반복 방지, 일반 일상 대체"
 crossReview: ["총괄 (요청)"]
 canonRefs: ["TIMELINE.md","story.js SCENES.dawn1_4","CANON.md"]
 ```
@@ -1143,7 +1143,7 @@ location: "광장 또는 실제 열린 캠프의 안전한 자리"
 cast: ["mungchi"]
 purpose: "지휘관의 정체를 알고 자기와 같은 과도한 책임감을 돌아봄"
 conflictActionDecision: ["진행 결과 여운","일상 행동으로 반응","다음 장면 사실 선행 금지"]
-lines: [{"who":"mungchi","text":"지휘관, 너도 그날 사람들을 구하려고 남았구나. 앞으로는 우리 둘 다 무사히 돌아오자."}]
+lines: [{"who":"mungchi","text":"지휘관, 너도 그날 거기 있었구나. 앞으로는 우리 둘 다 무사히 돌아오자."}]
 cue: "장면 내용을 생각하며 지휘관에게 말함"
 estimatedReadingSeconds: 5
 skipReplay: "선택적 표시/닫기; 별도 재생은 읽기 전용, 보상·소유·인연 변경 없음"

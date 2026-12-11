@@ -1006,14 +1006,14 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_05"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"tape1","phaseFloorCandidate":"C2-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C2-P01 해당 단서 확인","phaseFloorCandidate":"C2-P01","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
 event: "progress_05"
-condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(tape1)"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND C2-P01 해당 단서 실제 공개 완료"
 requiredJoins: ["cat"]
-requiredSeen: ["tape1"]
+requiredSeen: []
 cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
 location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]
@@ -1069,9 +1069,9 @@ requiredSeen: ["lastline"]
 cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
 location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]
-purpose: "마지막 줄"
-conflictActionDecision: ["장면의 실제 조건 확인","마지막 줄에 해당하는 행동과 반응","새 정보/보상/규칙 없이 마무리"]
-lines: [{"who":"cat","text":"추모비의 마지막 줄이 지휘관님 이름이었다니요. 이제 그 줄에 왜 이름이 있었는지 알겠습니다."}]
+purpose: "별도 실종 기록에서 지휘관 확인"
+conflictActionDecision: ["장면의 실제 조건 확인","별도 실종 기록 확인에 대한 반응","새 정보/보상/규칙 없이 마무리"]
+lines: [{"who":"cat","text":"실종 기록에 있던 안전요원이 지휘관님이었다니요. 이제야 찾았네요."}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD"
 estimatedReadingSeconds: 7
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
@@ -1084,14 +1084,14 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_08"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"tape5","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"C2-P05 사고 인과 공개","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
 event: "progress_08"
-condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(tape5)"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND C2-P05 사고 인과 실제 공개 완료"
 requiredJoins: ["cat"]
-requiredSeen: ["tape5"]
+requiredSeen: []
 cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
 location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]

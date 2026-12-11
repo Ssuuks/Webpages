@@ -3,7 +3,7 @@
 **#223 D02 행적 (작가 전용, 공개 가드 유지):** 현재 27/당시 24세. 사고 당시 군 복무 중이며 놀이공원 사고의 직접 구조·무전·명령과 무관하다. 이후 정상 부대 근무. 대침식 때 책임자가 잘못 판단해 떠난 뒤 외곽 초소에서 자발적 대기. 정확한 고립 기간 HOLD. 기존 실행 가드 ID는 이행 검증용으로 보존하되 군 사고 정보 및 녹음 공개는 폐기. [공통 연표](../TIMELINE.md) 참조. 인연 구조/ID/보상 불변.
 기준 main: b8f2979415d55275c5857a63a3349da54b413f6b (#159 머지). #149·150·152·153·154·155·156·157·158 승인본 포함. 사용자 방향 승인 2026-12-09: 합류는 과거 설명보다 능청스러운 첫인상, 인연은 침묵→지정석→먼저 찾아옴→고립 경험→그냥 옆에 있고 싶음. 제품 v2.100.1 및 기존 정본/타 원고 불변. 이 문서는 BR4 채택 후보, 구현 완료가 아님.
 
-**P02 최신 사용자 승인:** 나비는 떠날 수 있었으나 외곽 초소에서 스스로 교대와 돌아올 대원들을 기다렸다. 방울은 같은 부대의 별도 통신 시설 근무. 부대 책임자는 둘을 근무지에 남겨 두고 떠났고 이후 빙수로 침식(작가 지식, C2 공개). 떠난 이유·구체 편제·기간 HOLD. L10 저격 실력→사람을 기다리기보다 찾아 나서기로 결정. 문 파괴/감금 설정 금지. 인연·캠프 공개 가드 보존.
+**P02 최신 사용자 승인:** 나비는 떠날 수 있었으나 외곽 초소에서 스스로 교대와 돌아올 대원들을 기다렸다. 방울은 같은 부대의 별도 통신 시설 근무. 부대 책임자는 둘을 근무지에 남겨 두고 떠났고 이후 빙수로 침식(작가 지식, C2 공개). C1에서 설인의 정체는 알지 못한다. C2-P02 교대·생환·장기 요양 및 필수 회수는 [메인 원고](../../../lore/SCENARIO.md) 소유. 떠난 세부 이유·구체 편제·기간 HOLD. L10 저격 실력→사람을 기다리기보다 찾아 나서기로 결정. 문 파괴/감금 설정 금지. 인연·캠프 공개 가드 보존.
 
 ## A. 매력 연구와 최종 방향
 
@@ -37,12 +37,12 @@
 | main.js heroForRun/petsForRun, raidview.js, core RAID.heroLv | 1회차 L<3 대장 제한, 캠페인 실제 덱/레벨/성. 직접 방어는 별도 고정 Lv3 대장 계약, 일반 출격 덱/지원/성/공명 그대로라고 단정 금지. 자동/위임 결과에서 나비가 직접 싸웠다고 주장 금지. | 기존 결과/카드만, 방어 스킬·경제 변경 없음. |
 | townworld.js stationsFor/pick/syncAgents | lodgeBench, sit1/sit2/aim 실제 조건; aim/sit1/sit2 목재 tier부터, lodgeBench 별도. 선호 lodgeBench2/sit1 4/aim3/sit2 2. free 선호가 절대 독점은 아님. 앉기 z는 나비의 연출; 매 행동 수면 아님. 방문/파견/경보 조건 확인 필요. 지붕 이동 station 없음. | 열린 광장 대체; 따라가기/지정석/두 사람 함께 앉기/표정/차/간식 등 BR5/8 후보. 실제 이동과 물리/시설·재화 생성 없음. |
 | roster.js MATES/matesEarned, store.totalStars, mates.joinByProgress | 전체 누적 별30, 정상 3별씩 L10~1별씩 L30, 재도전/동시 합류/기존 저장 가능. 지급 Lv1/1성 한 번, 거부/지연 없음. | 기지/지역/특정 동료 고정 금지. 합류 자체로 발견 겸용. |
-| chronicle.js dueScenes/recallDue/tapeNoisy, storyview.startScene | seen 시작 시 기록, 완독 아님. tape2/deulkkak은 기존 제품 ID이며 녹음 수집·해독 서사는 폐기. | bond4/5 및 camp3 기존 공개 권리와 순서를 보존; 대체 공개 앵커는 BR-C에서 검증. 기존 s/q/seen 유지, 이미 공개된 저장 강제 재생 없음. |
+| chronicle.js dueScenes/recallDue/tapeNoisy, storyview.startScene | seen 시작 시 기록, 완독 아님. tape2/deulkkak은 기존 제품 ID이며 녹음 수집·해독 서사는 폐기. | bond4/5 및 camp3은 dawn2_2 빙수 생환·교대 이후로 변경; 순서·점수·보상 보존; BR-C에서 검증. 기존 s/q/seen 유지, 이미 공개된 저장 강제 재생 없음. |
 | bond.js lineOpen/syncBond/plazaInfo/campWho/answerCamp/pairLine | p 0/10/30/60/100, s 공개, q 질문, t 탭. 3/5점 기존 답 big. plaza 하루 한 번, 캠프 기존 5회 주기. PAIR 양쪽 덱 및 s>=3 첫 매치; WIN s>=4, SHOUT s>=5. | 침묵은 추가 점수 메커니즘 아님. 기존 단계 해금 연출의 만족감. 확장/compact 중 하나, 읽기 선택, 재생 무보상. |
  
 ## C. 공개 시점 및 공동 장면 교차 검수
 
-1회차: 지켜보는 실력자, 잔재/사람 구별은 기존 정보 공개 뒤. C2-P02 dawn2_2의 '나도 거기 있었어'는 기지의 마지막 교대와 관련된 반응으로만 사용한다. 놀이공원 사고에 있었다는 의미로 연출하지 않는다. C2-P02 기지의 마지막 교대 이후 과거 대기·기지 점호를 회상하며 기존 deulkkak 이후 개인 가드는 유지. 2/40 lastline 이후 지휘관 정체만(실명 금지). 2/50 dawn2_5 및 이후 촌장 공개로 전체 인과. 2회차 결말은 총괄 소유, 출구의 마지막 한 사람까지 스스로 경계한다는 기존 lore 보존. FIRE_LINES 기존 그대로, 별도 선택 인연 열람 전제 없음. 3회차 순찰. 지휘관의 말풍선 '……'은 침묵이지 새 발화가 아니다.
+1회차: 지켜보는 실력자, 잔재/사람 구별은 기존 정보 공개 뒤. C2-P02 dawn2_2의 '나도 거기 있었어'는 기지의 교대와 생환에 관련된 반응으로만 사용한다. 놀이공원 사고에 있었다는 의미로 연출하지 않는다. C2-P02 기지의 교대 및 생환 이후 과거 대기·기지 점호를 회상하며 개인 인연4/5·모닥불3은 사용자 승인에 따라 dawn2_2 빙수 생환·교대 이후. 2/40 lastline 이후 지휘관 정체만(실명 금지). 2/50 dawn2_5 및 이후 촌장 공개로 전체 인과. 2회차 결말은 총괄 소유, 출구의 마지막 한 사람까지 스스로 경계한다는 기존 lore 보존. FIRE_LINES 기존 그대로, 별도 선택 인연 열람 전제 없음. 3회차 순찰. 지휘관의 말풍선 '……'은 침묵이지 새 발화가 아니다.
 
 | 기존 owner ID | 검수 및 BR4 선별 |
 |---|---|
@@ -204,9 +204,9 @@ owner: "nabi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.nabi[3] 기존 위치; p=60 / s=4; 확장 또는 compact 한 종류만"
 event: "bond_stage_4"
-condition: "joined(nabi) AND 기존 단계 p>=60 및 syncBond 순서 AND seen(deulkkak)"
+condition: "joined(nabi) AND 기존 단계 p>=60 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료"
 requiredJoins: ["nabi"]
-requiredSeen: ["deulkkak"]
+requiredSeen: ["dawn2_2"]
 cycleLStars: "C2-P03 공개 이후/순찰; 기존 s 유지"
 location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
@@ -216,7 +216,7 @@ lines: [{"who":"narr","text":"기지 이야기를 꺼낸 나비가 손가락을 
 cue: "손가락 점호; 호출에 시선으로 응답"
 estimatedReadingSeconds: 14
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"
-variants: "deulkkak 공개 완료 이후만. 2회차 엔딩 후에는 '그때 기지에서 매일 점호했어. 지금은 부르면 돌아봐 주네.' 회상 대체; 정체/사고 전모 언급 없음."
+variants: "빙수 생환 및 교대 공개 완료 이후만. 2회차 엔딩 후에는 '그때 기지에서 매일 점호했어. 지금은 부르면 돌아봐 주네.' 회상 대체; 정체/사고 전모 언급 없음."
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 originalLine: "…그 녹음, 내 목소리 맞아. 대기한다고 했어. 이번엔 안 해."
@@ -232,9 +232,9 @@ owner: "nabi"
 status: "proposed"
 runtimeMapping: "BOND_LINES.nabi[4] 기존 위치; p=100 / s=5; 확장 또는 compact 한 종류만"
 event: "bond_stage_5"
-condition: "joined(nabi) AND 기존 단계 p>=100 및 syncBond 순서 AND seen(deulkkak)"
+condition: "joined(nabi) AND 기존 단계 p>=100 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료"
 requiredJoins: ["nabi"]
-requiredSeen: ["deulkkak"]
+requiredSeen: ["dawn2_2"]
 cycleLStars: "C2-P03 공개 이후/순찰; 기존 s 유지"
 location: "광장/열린 휴식 자리"
 cast: ["nabi","cmd","narr"]
@@ -316,13 +316,13 @@ owner: "nabi"
 status: "proposed"
 runtimeMapping: "CAMP_LINES.nabi[2] 기존 q/답/big 유지"
 event: "camp_question"
-condition: "joined(nabi) AND 기존 campWho/campInfo/q 순서 AND seen(deulkkak)"
+condition: "joined(nabi) AND 기존 campWho/campInfo/q 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료"
 requiredJoins: ["nabi"]
-requiredSeen: ["deulkkak"]
+requiredSeen: ["dawn2_2"]
 cycleLStars: "전체 회차; 현재 소유/조건 기준"
 location: "모닥불"
 cast: ["nabi","cmd"]
-purpose: "deulkkak 이후, 스스로 판단을 말함"
+purpose: "dawn2_2 이후, 스스로 판단을 말함"
 conflictActionDecision: ["기존 질문","기존 답 선택","나비 반응"]
 lines: [{"who":"nabi","text":"지휘관, 틀린 명령인 걸 알면서 따라 본 적 있어?"}]
 cue: "불빛; 기존 선택 UI"
@@ -1380,7 +1380,7 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md"]
 
 - **자연스러움/사건성:** 합류·인연1~5는 사용자 수정 반영. 인연1 침묵 반복, 2 자리 지정, 3 자발적 접근, 4 구체적 점호 경험, 5 두 번 따라가는 행동; 서로 다른 변화. 인연1/5만 침묵 기호 사용. 인연5는 작전 경로나 명령 논리로 회귀하지 않음. 인연4 원문 추상 표현 대신 경험을 말하고 지휘관의 시선에 반응. 인연4는 다른 인물과 동일한 과거 고백 구조가 아니라 혼자 불렀던 경험과 현재 응답의 대비. 5는 과거를 극복한다는 교훈을 말하지 않음.
 - **원문 보존:** join ID, BOND 배열/점수/q/답/big, MATE call/star5, skill, 짝, SHOUT, FIRE_LINES, dawn2_2 핵심 대사. 기존 PLAZA 지붕에서 '다 있어'는 실제 부재/파견 상태 단정 및 미구현 지붕 station 때문에 폐기 후보. WIN '다 맞혔어'는 실제 명중 검증 없으므로 교정. CAMP2 '다 있어' 교정, CAMP3 답 인덱스 유지. BOND5 '명령 말고 너를 따를게'는 무조건적 복종을 연상시키고 인연 결말과 어긋나 교체. 인연4/5/camp3 need 보강은 별도 승인 및 엔진 검토 필요.
-- **공개/선행:** br_nabi_bond_04/05, camp_03은 deulkkak 이후; 05 자체는 과거 스포일러 없으나 기존 단계 계약을 유지. progress_c2_20/30/40/50는 각 메인 사실을 앞서지 않음. seen 시작과 완독 차이, 공개 큐 및 late unlock 회상 처리 BR4 HOLD. 기존 s 유지하고 p 누적, 기존 답 보상/다음 단계 소비 변화 없음. ending2 대사는 총괄 검토 후보만, 기존 엔딩 수정 없음.
+- **공개/선행:** br_nabi_bond_04/05, camp_03은 dawn2_2 빙수 생환·교대 이후; 05 자체는 과거 스포일러 없으나 기존 단계 계약을 유지. progress_c2_20/30/40/50는 각 메인 사실을 앞서지 않음. seen 시작과 완독 차이, 공개 큐 및 late unlock 회상 처리 BR4 HOLD. 기존 s 유지하고 p 누적, 기존 답 보상/다음 단계 소비 변화 없음. ending2 대사는 총괄 검토 후보만, 기존 엔딩 수정 없음.
 - **구현 HOLD:** 인연1의 침묵 말풍선·기존 단계 알림 1회 대체, 인연2 공동 벤치, 3·5 방문/따라가기, 나비 표정, 소품, 실제 현장/파견/경보 guard. 구현이 없으면 compact만 선택. 실제 사용자가 여러 번 침묵하거나 따라다니면 추가 인연점을 얻는 새 시스템은 만들지 않는다. 고정 장소/나비 동시 출격/전투 캔버스 신규 글/재화·스킬 변경 없음.
 - **선별:** daily_02/03은 같은 날 연속 표시 금지; daily_05/17 소품 컷 미지원 시 HOLD; daily_19는 방울 pair02와 의미 중복 가능하므로 우선순위 낮음. progress_c2_30/choice와 bond4/camp3는 같은 공개 직후 중복 표시 금지. 메인 scene 중 대사가 이미 있으면 별도 후보 표시 생략. 모루/방울 조용한 자리 교류 선별은 총괄에게 요청. 이슬 교차 승인 미확보.
 - **테스트 요청:** 누적 별30 다양한 레벨/동시 합류/늦은 복구, 390×844 확장/compact/스킵/리플레이, 복수 단계 같은 정산, 경보·모달·리로드·오프라인, p/s/q/t/저장/보상 불변, 기존 공개 ID의 대체 앵커 이행, 2/40 정체, 2/50 인과, 엔딩 이후 첫 열람과 순찰. 명중/보스/지원/방어는 기존 제품 계약 검증만. 이번 PR은 문서 검수로 제품 실행 테스트 하지 않음.
