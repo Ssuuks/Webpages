@@ -2032,7 +2032,7 @@ export function createRenderer(cvs) {
     if (!vface(c0.x0 - 0.17, cN.x1 + 0.17, H, H + 0.4, row.z)) return;
     const a = fadeIn(face.d);
     if (!a) return;
-    const beamY = face.dy;   // 윗 띠의 위 끝(빨간 칸의 MAX 표가 그 위에 붙는다)
+    const beamY = face.dy;   // 현재 MAX 표는 미표시; 위치 계산은 보존.
     ctx.globalAlpha = a;
     // 윗 띠 + 깜빡이는 전구(쫓아가는 무늬, 번쩍임 아님)
     ctx.fillStyle = '#3A3550';
@@ -2108,7 +2108,7 @@ export function createRenderer(cvs) {
       trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, sel ? 2 : 1);
       const mx = (face.ax + face.bx) / 2, my = (face.ay + face.dy) / 2 - bump;
       cellLabel(c, st, mx, my, pw, ph, sel);   // 74절: 게이트 숫자는 늘 보인다(밤길도 — 71절 v2.69.0의 '?'를 되돌림)
-      // 파고들기(SIM 9)의 'MAX+끝' 표는 그리지 않는다(사용자 판단: 너무 노골적 — 어느 빨간 칸이 빨리 오르는지는 쏴 보고 알아낸다). 규칙은 그대로
+      // MAX+끝 표는 그리지 않는다. 빨간 칸의 상승 속도는 사격하며 알아내도록 한다(전투 규칙은 유지).
       void maxTag; void beamY;
       if (preview && c.op && dz < 40 && dz > 0 && ph > 16) {
         const r = Math.max(0, applyOp(q.n, c.op, c.v, nMax(s)));

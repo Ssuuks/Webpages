@@ -37,9 +37,9 @@ export const TRAP3 = {
   overlap: { from: 22, kinds: ['fireDrum', 'mineHorde', 'windSaw', 'shutterCart', 'rockThief'], horde: 6 },   // 84절 · 86절: 낙석 + 도둑(도둑은 서 있다 — 가장 좋은 칸 앞 자리에 돌이 떨어진다)
   // 83절(67.2 남은 것): 셔터 · 땅굴 좀비 · 보스 드럼통 굴리기 · 불 뿌리기
   shutter: { from: 15, p: 0.5, per: 3, open: 1.2, hp: 1 },
-  mole: { from: 16, p: 0.4, rise: 6, warn: 0.9, r: 1.2, hit: 0.05 },   // 85절(warnprobe): 들썩임 0.6 → 0.9초 — 들썩임만 보고도 P14(옆으로 3.5m · 0.84초)
+  mole: { from: 16, p: 0.4, rise: 6, warn: 0.9, r: 1.2, hit: 0.05 },   // 공격 예고 0.9초: 3.5m 이동(0.84초)으로 회피할 수 있도록 보장
   bossRoll: { from: 13, n: 3, cd: 7, first: 3 },
-  bossFire: { from: 18, cd: 8, first: 5, warn: 0.9, T: 4, w: 2.4, len: 6 },   // 85절(warnprobe): 예고 0.8 → 0.9초(남는 몫 +0.05초뿐이었다)
+  bossFire: { from: 18, cd: 8, first: 5, warn: 0.9, T: 4, w: 2.4, len: 6 },   // 공격 예고 0.9초: 회피 시간 확보(측정 여유 0.05초)
 };
 export const PHYS = { blast: 1, wall: 1.5, push: 0.8, near: 0.03, fire: 1, fuse: 1, melt: 1, saw: 1, sawBite: 0.5, sawRate: 1.5, sawHorde: { from: 7, p: 0.25, ahead: 6 }, snipe: 1, shatter: 2 };
 /* 72절(B1): 아는 길의 것(roster.LEARN — 2회차에서 깬 레벨이 가르친 것). 구간 · 레벨을 만드는 동안만 걸린다(buildSegment가 걸었다 푼다).
@@ -86,16 +86,16 @@ export const BULLET_RANGE = 30;
 export const WEAPON = [1, 1.35, 1.7, 2.1, 2.5, 2.8, 3.1, 3.4, 3.7, 4];   // 무기 단계 0~3(캠페인·보통 판), 넷째 값은 과부하 코일(무한모드 유물). 개편 판은 이것이 총 ★1~10(ENDGAME.md 18.3 — ★마다 약 +30%: 다섯째 값 뒤는 +0.3씩) [초안]
 export const TIER_MAX = 3;        // 보통 판의 무기 단계 상한(유물이 올리면 tierMax(s))
 /* 총 ★(개편 판 — 무기 단계 tier = ★ − 1): 상자와 카드가 모두 ★를 올린다. 상한은 ★5(바퀴 1~3), 19구간(바퀴 4)부터 ★10. 과부하 코일이면 +1 */
-export const STAR = { cap: 5, capLate: 10, lateFrom: 13 };   // 총 ★ 상한: ★5 → lateFrom구간부터 ★10(예전 19 — ENDGAME.md 20절)
+export const STAR = { cap: 5, capLate: 10, lateFrom: 13 };   // 총 ★ 상한: ★5, lateFrom구간부터 ★10 (ENDGAME.md 20절)
 export const THREAT_TIER = 3;     // 무한모드 위협 식(buildSegment)이 보는 무기 단계 상한 — 코일의 넷째 단계는 위협에 안 들어가 오래 남는 이득이다
 export const WAKE = 45;           // 이 거리 안에 들어온 적이 다가오기 시작
 export const BOSS_GAP = 28;       // 보스가 나타나는 거리
 export const VERSION = 'squad-v1';   // 레벨 배치의 소금 — 바꾸지 않는다(바꾸면 모든 레벨이 달라진다)
 export const SIM = 11;               // 규칙이 바뀌면 올린다(이어하기 스냅숏·보정 표는 같은 SIM에서만 쓴다)
-/* SIM 11(배치의 벽 검사): 시뮬레이션 규칙은 그대로이고 보정이 배치를 고르는 기준만 늘었다 — 일반·쉼 레벨은 사람 흉내 봇이 경기장까지 가야 한다(WALL).
-   무리·지킨 줄·몰이가 가까이 몰린 배치(L43·44·47 …)는 보스 체력을 아무리 맞춰도 달리기에서 사람 봇이 절반 넘게 죽는 '벽'이었다. 표의 배치가 몇 곳 바뀐다 */
-/* SIM 9(파고들기): 빨간(−) 덧셈 칸의 끝(cap)이 같은 줄 파랑 칸의 끝보다 높다(RED_OVER) — 오르는 빠르기는 그대로라 기대 강화로는 끝까지 못 올리고,
-   화력 강화·뭉치(쏘아 올리기·스킬)·그 칸 앞에 서서 몰아 쏘기가 있어야 닿는다. 같은 특수병을 또 구하면 그 특수병의 레벨이 오른다(Lv3까지) */
+/* 레벨 배치 보정: 일반·쉼 레벨은 사람 흉내 봇의 경기장 도달 검사를 통과해야 한다(WALL).
+   적 무리·지켜진 줄·몰이의 과도한 밀집은 보스 체력 조정만으로 해결되지 않으므로 배치 선택에서 걸러낸다. */
+/* 게이트 파고들기: 빨간(−) 덧셈 칸의 상한이 같은 줄 파란 칸보다 높다(RED_OVER). 기대 강화만으로는 상한에 닿기 어렵고,
+   화력 강화·뭉치의 쏘아 올리기/스킬·집중 사격이 필요하다. 같은 특수병을 다시 구하면 기본 규칙에서 Lv3까지 오른다. */
 /* 보스: 피하기에 대가가 있게 — 좌우로 천천히 따라오고(초당 m), 총알은 가운데 ±BOSS_HIT m 안만 맞고, 첫 내려찍기는 빨리 온다 */
 export const BOSS_TRACK = 0.6;
 export const BOSS_HIT = 1.8;      // 몸통(팔 안쪽 — 보라 옷·허리띠·다리 폭). 그 밖의 총알은 보스 옆(팔 아래)으로 지나간다 — 화면은 보스 뒤로 그린다
@@ -231,7 +231,7 @@ export const SP = {
   // (로켓병과 같은 고르기 — crowdAt), 보스전에서는 보스 발밑. 레벨별 간격·크기·유지·초당 피해는 roster.js UNITS.flame.lv
   flame: { every: unitVal('flame', 'every', 1), dmg: unitVal('flame', 'dmg', 1), w: unitVal('flame', 'w', 1), len: unitVal('flame', 'len', 1), T: unitVal('flame', 'T', 1), near: 8, far: 20, min: 0.3 },
 };
-/* 회복 풀로 가는 몫의 상한(의무병 + 보리). SIM 9: 0.8 → 0.9 — 의무병 Lv2·Lv3과 보리 짝 효과가 쌓일 자리(Lv1 의무병 + 보리 Lv5 = 0.78은 그대로) */
+/* 회복 풀로 가는 몫의 상한(의무병 + 보리): 0.9. 상위 레벨 및 짝 효과가 누적될 여유를 둔다. */
 export const SHARE_MAX = 0.9;
 /* 캠페인·화염병 줄을 안 연 판의 병과(이 순서 그대로 — 철창·금색 칸·카드의 병과 뽑기가 이 목록의 길이·차례로 고른다. 늘리면 캠페인 배치와 앞 단계 지문이 바뀐다).
    SP_FLAME: 화염병 줄(4단계)을 연 무한모드 판의 병과 — 판마다 spKindsOf(s) */
@@ -365,7 +365,7 @@ export const BOSS_SPEC = {
   onboard: { mode: 'ref', m: 0.65, c: 1.6, qaKeep: 0.92 },
   early: { mode: 'ref', m: 0.95, c: 1.2, qaKeep: 0.75 },    // L5-10 일반
   // L11+ 일반 — 2단계: 판 중 위협이 세져 m을 낮추고, 보스가 늦게 닿게(c↑ — 이긴 판의 20~50%만 맞붙게).
-  // SIM 8: 0.55 → 0.565 — 스치기가 안 물어 사람 흉내 봇이 기준 봇보다 조금 더 남겨 온다(산만한 사람 +4%p). SIM 7의 승률·보스 접촉에 맞춘다
+  // 일반 레벨의 보스 보정은 사람 흉내 봇의 승률과 보스 접촉 목표를 고려한다.
   normal: { mode: 'ref', m: 0.565, c: 1.04, qaKeep: 0.45 },
   rest: { mode: 'ref', m: 0.42, c: 1.4, qaKeep: 0.88 },
   // band: 사람 흉내 무리(POP)의 첫 시도 승률 목표 [하한, 상한] — on 집중(스킬 씀), off 집중(스킬 안 씀), sl3 산만
@@ -1018,7 +1018,7 @@ export const SURGE_K = { normal: 0.6, hard: 1.3, super: 1.6 };
 /* 위기(L3·L4): ÷2 대 −a, a = 병력 × (CRISIS_LOSS ± 0.05) — 어느 쪽이 덜 나쁜지는 지금 병력에 따라 다르다 */
 export const CRISIS_LOSS = 0.5;
 /* 열쇠(어려운 레벨): 30m 구간 안 보상(열쇠 상자 + 다른 보상) 체력 합 = 그 구간에서 쏠 수 있는 양의 1.05~1.35배 — 다 가질 수 없다 */
-export const KEY_WIN = [0.45, 0.6];   // 3단계: 0.72~0.85 → 0.45~0.6(산만하지 않은 사람도 거의 못 깨서 열쇠가 쓸모없었다)
+export const KEY_WIN = [0.45, 0.6];   // 열쇠 판의 승률 보정 범위.
 /* 지킨 줄의 '쏴서 키우는 +' 칸이 JACK_T초 몰아 쏘면 오르는 몫(병력 비율) */
 export const GUARD_PUMP = [0.8, 1.0];
 export const RIVAL_WIN = [0.6, 0.75];
@@ -1028,7 +1028,7 @@ export const RIVAL_WIN = [0.6, 0.75];
 export const FORK_FROM = 2;
 /* 지형(ENDGAME.md 18.7 — 빌드 개편 판만, 바퀴 3·4·5부터): 늦게 보이는 길(갈림길 위험한 쪽의 벽·문 숫자가 HIDE_DIST m 안에서야 보인다, 대신 병사 보상 ×HIDE_BONUS),
    촘촘한 함정(쉼 줄이 30 → TIGHT_REST m, 톱날 하나 더), 연속 갈림길(갈림길 바로 뒤에 또 하나). 세 갈래는 분대 몸(반지름 2.4m)이 칸(3.3m)에 안 들어가 넣지 않는다 [수치는 초안] */
-export const TERRAIN = { hideFrom: 13, hideP: 0.25, hideDist: 16, hideRef: 14, hideBonus: 1.3, tightFrom: 19, tightRest: 16, chainFrom: 25 };   // 74절: 늦게 보이는 갈림길 hideP 0.5 → 0.25('?'가 너무 잦다)
+export const TERRAIN = { hideFrom: 13, hideP: 0.25, hideDist: 16, hideRef: 14, hideBonus: 1.3, tightFrom: 19, tightRest: 16, chainFrom: 25 };   // 늦게 보이는 갈림길·좁은 길·연쇄 구간 배치 설정.
 /* 늦게 보이는 길의 숫자가 보이는 거리(64절): hideDist m는 hideRef m/s에서의 거리 — 더 빠르면 그만큼 멀리(보이는 시간 1.14초 그대로) */
 export const hideDistOf = (v) => TERRAIN.hideDist * Math.max(1, (v || 0) / TERRAIN.hideRef);
 /* 칸막이 구간(ENDGAME.md 22절 — 개편 판만, 몸이 좁아(BUILD.narrow) 세 칸에 들어간다): 길을 칸막이 둘(LANE_X)로 세 칸으로 나눈다.
@@ -1037,17 +1037,17 @@ export const hideDistOf = (v) => TERRAIN.hideDist * Math.max(1, (v || 0) / TERRA
    - maze 칸막이 미로(mazeFrom구간부터 mazeP): stretch토막, 토막이 바뀌는 곳마다 칸막이 하나에 열린 곳(앞 pre m + open m) — 막힌 칸(벽)·좀비 칸, 늘 이어지는 빈 칸이 있다 */
 export const LANE_X = [-ROAD / 3, ROAD / 3];
 export const laneC = (i) => ((i | 0) - 1) * (2 * ROAD) / 3;   // 84절: 칸 i(0 · 1 · 2)의 가운데(LANE_X는 칸 경계)
-export const LANES = { vRef: 14, luckFrom: 13, luckP: 0.2, mazeFrom: 9, mazeP: 0.4, luckLen: 48, mazeLen: 84, stretch: 4, pre: 1, open: 3, both: false, wallP: 0.75, trap: 0.3, big: 0.6, foeN: [4, 7] };   // 59절: 열린 곳(초록)을 거의 없게 — 토막이 바뀌는 곳마다 빈 칸 쪽 칸막이 하나만(both false), 앞 1m + 3m = 4m(칸막이 길이의 43 → 7%, 초당 14m로 0.29초 — 미리 칸막이에 붙어 있어야 건넌다) · 51절: 토막이 바뀌는 곳마다 칸막이 둘 다(both) 열리고 열린 곳이 7 → 10m(앞 2m부터 12m) — 좌우로 막힌 칸막이를 줄였다(열린 몫 16 → 43%)   // 39.4: 행운 길 34 → 48m(들어가며 고르고 오래 간다) · 39.6: 꽝(trap — 병력 −15%) · 대는 병력 +60% · 49절: 꽝 −15 → −30%, 미로 좀비 칸 foeN마리(3~5 → 4~6)
-/* 게이트 몰이(39.5 — 개편 판만): rushFrom구간부터 rushP로 보스 앞 몰이 전에 한 번. 게이트 n줄이 gap m 간격으로(45절: 11 → 7 → 3.5m, 줄은 모두 세 칸 — 끝 칸에서 반대쪽 끝 칸까지(5m)는 손가락 끌기(초당 16m)로도 0.31초라 달리는 동안(6구간 초당 12m) 3.75m — 한 줄 사이에 끝에서 끝으로는 못 간다, 옆 칸까지만) — 쏴서 올리는 덧셈 칸이 많고, 큰 + 줄 하나(51절 전 ×2)·÷2 줄 하나.
+export const LANES = { vRef: 14, luckFrom: 13, luckP: 0.2, mazeFrom: 9, mazeP: 0.4, luckLen: 48, mazeLen: 84, stretch: 4, pre: 1, open: 3, both: false, wallP: 0.75, trap: 0.3, big: 0.6, foeN: [4, 7] };   // 미로는 빈 칸 쪽 칸막이 하나만 1+3m 열고, 행운 길은 꽝·중·대 중 하나를 고른다. 꽝·대의 병력 몫과 미로 무리 수는 위 설정 참조.
+/* 게이트 몰이(개편 판만): RUSH.from부터 RUSH.p 확률로 보스 앞 몰이 전에 한 번. 세 칸 게이트 n줄을 gap m 간격으로 배치하고 가속 발판을 적용한다. 쏴서 올리는 덧셈 칸이 많고 큰 + 줄과 ÷2 줄이 각각 하나다.
    숫자는 그 구간 기준 병력(bkScale)으로, 굴림은 따로(hash — 다른 청크의 배치가 밀리지 않게). 골든 값은 늘리지 않는다(잘 고르면 앞서 나가고, 못 고르면 뒤처진다)
-   51절: 몰이의 ×2 줄은 큰 + 줄(jack — 기준 병력의 몫)로 — ×는 앞선 병력일수록 크게 불어나(덧셈 칸은 기준 병력이라 그대로) 한 번만 지나도 판이 뻥튀기됐다
-   미로 게이트(39.5): 미로 토막 끝마다 칸마다 게이트 — 빈 칸 = 작은 +, 좀비 칸 뒤·벽 뒤 = 큰 +(마지막 토막은 더 큰 + — 51절 전 ×2), 벽 칸 몇은 벽 대신 ÷2 */
-export const RUSH = { from: 6, p: 0.3, n: [10, 14], gap: 7, boost: 2.5, blue3: 0.2, red3: 0.2, add: [0.2, 0.45], sub: [0.2, 0.4], jack: [0.8, 1.1], mazeAdd: 0.15, mazeBig: 0.4, mazeEnd: 0.8, mazeDiv: 0.6 };   // 49절: 미로 벽 자리의 ÷2 몫 0.4 → 0.6(빌드와 상관없는 페널티 — 벽·좀비 체력을 올리면 총을 덜 키운 빌드만 크게 졌다) · 46.2: 간격 3.5 → 7m + 들머리 길 전체 가속 발판 ×boost — 줄 사이 시간(0.29초)은 같고, 앞 줄 판이 뒷줄 숫자를 안 가린다
+   큰 +는 기준 병력의 몫으로 산정하여 앞선 병력의 과도한 곱셈 성장을 막는다.
+   미로 토막 끝의 게이트: 빈 칸은 작은 +, 좀비·벽 뒤는 큰 +(마지막 토막은 더 큰 +), 벽 칸 일부는 벽 대신 ÷2. */
+export const RUSH = { from: 6, p: 0.3, n: [10, 14], gap: 7, boost: 2.5, blue3: 0.2, red3: 0.2, add: [0.2, 0.45], sub: [0.2, 0.4], jack: [0.8, 1.1], mazeAdd: 0.15, mazeBig: 0.4, mazeEnd: 0.8, mazeDiv: 0.6 };   // 몰이 간격 7m, 가속 ×boost로 앞 줄이 뒷줄 숫자를 가리지 않게 한다. 미로 벽 자리 ÷2는 빌드와 무관한 페널티.
 /* 가속 발판(46.1 — 개편 판만): 분대 몸 가운데가 판의 x 범위 안에서 판 줄을 지나면 앞으로 달리는 속도 ×mul, len m 동안. 옆 빠르기는 그대로.
    gaunt·fork·spit·wave: 함정 길(가속 톱날)·갈림길 위험한 쪽·독침 앞·무리 앞에 놓는 판의 배수 · 열리는 구간 · 몫 · 길이 */
 export const PAD = {
   gaunt: 1.7, gauntLen: 32,
-  fork: { mul: 1.6, from: 4, p: 0.35, len: 16 },   // 64절: 갈림길 10 → 4 · 독침 8 → 3 · 무리 12 → 5구간(2·3구간에도 피할 것)
+  fork: { mul: 1.6, from: 4, p: 0.35, len: 16 },   // 갈림길의 위협 배수·시작 구간·확률·길이.
   spit: { mul: 1.5, from: 3, p: 0.4, len: 30 },
   wave: { mul: 1.5, from: 5, p: 0.25, len: 22 },
   gate: { mul: 1.4, from: 3, p: 0.3, before: 20, len: 22 },   // 64절 게이트 앞 가속: 구간마다 p로 세 칸 게이트 줄 하나 — before m 앞부터 길 전체 발판(len m — 줄을 지나도록). 숫자는 발판 전에 보이니 미리 자리를 잡는다
@@ -1058,7 +1058,7 @@ const padMul = (k, m) => (k <= PAD.early.to ? Math.min(PAD.early.mul, m) : m);
 /* 함정 길(46.4 — 개편 판만): from구간부터 구간마다 하나(two구간부터 둘). pats = [패턴, 열리는 구간] — 열린 것 중 무작위.
    pair 쌍 톱날(반쪽 둘이 거울처럼) · zig 엇갈린 톱날(반쪽 셋 지그재그) · boost 가속 톱날 · guard 톱날 문지기(좋은 칸 앞 톱날 + 반쪽 가속) · double 겹 쌍 톱날.
    gate: 마지막 톱날에서 게이트 줄까지(m), add·sub: 세 칸 게이트의 +a · −b(그 구간 기준 병력 몫) */
-export const GAUNT = { from: 2, two: 16, pats: [['pair', 2], ['fence', 4], ['zig', 7], ['boost', 10], ['guard', 7], ['double', 19]], gate: 6, add: [0.25, 0.5], sub: [0.2, 0.4], early: 6, addEarly: [0.15, 0.3] };   // 64절: 2구간부터(2~6구간은 쌍 톱날만 — 예전 4), 톱날 문지기 13 → 7구간, early구간까지는 세 칸 게이트의 + 몫 addEarly(앞당긴 함정 길의 큰 +가 보스를 쉽게 했다 — 62.1 E3)
+export const GAUNT = { from: 2, two: 16, pats: [['pair', 2], ['fence', 4], ['zig', 7], ['boost', 10], ['guard', 7], ['double', 19]], gate: 6, add: [0.25, 0.5], sub: [0.2, 0.4], early: 6, addEarly: [0.15, 0.3] };   // 함정 길은 2구간부터; early까지는 게이트 +에 addEarly를 사용한다.
 /* 새 적 셋(46.6 — 개편 판만, 무리의 졸개를 바꾼다 — 따로 굴림):
    bomb 자폭 좀비(질주 몸): 닿으면 병력 hit + 제 체력 몫, 총에 쓰러지면 둘레 r m 좀비에게 지금 화력 × dmg초 몫, 분대가 그 안이면 병력 near
    leap 도약 좀비: at m 안에 오면 crouch초 웅크렸다가 dist m 앞으로(분대 x 쪽으로) T초에 뛴다
@@ -1069,7 +1069,7 @@ export const FOE2 = {
   thief: { from: 14, two: 24, hp: 1.2, ahead: 4, near: 40, drain: 0.35 },
 };
 /* 구간 성격(39.6 — 개편 판만, 2구간부터): 풍요(rich — 좋은 칸 ×good·나쁜 칸 ×bad) · 보통 · 기근(lean). 시드·구간으로 정해 카드 화면에서 다음 구간 것을 미리 보인다 */
-export const MOOD = { from: 2, rich: { p: 0.2, good: 1.6, bad: 0.7, rare: true }, lean: { p: 0.25, good: 0.4, bad: 2 } };   // 64절: 기근 좋은 칸 ×0.5 → 0.4 · 나쁜 칸 ×1.6 → 2(보스는 기근 전 골든 패스로 만들어 — 기근 구간은 보스 앞 병력이 모자란다)
+export const MOOD = { from: 2, rich: { p: 0.2, good: 1.6, bad: 0.7, rare: true }, lean: { p: 0.25, good: 0.4, bad: 2 } };   // 기근 구간은 보스 보정의 기준 골든 패스에 비해 병력이 부족해지기 쉽다.
 export function segMood(seed, k) {
   if (k < MOOD.from) return '';
   const r = rand({ rs: hash(VERSION, 'mood', seed >>> 0, k) });
@@ -1167,8 +1167,8 @@ const CHUNK = {
     const stake = has(p.L, 'shoot') && chance(g, 0.7);
     // 판돈이 아니면 '쏴서 키우는 +'(L4+): 작게 보이지만 몰아 쏘면 ×2와 비슷해진다 — 벽을 뚫고 ×2냐, 열린 칸을 키우냐
     let poor;
-    // 판돈 칸 −a는 판돈 줄의 나쁜 칸과 같은 크기(병력의 30~50% — SIM 8: 20~35%에서 올렸다. 스치기가 안 물어 잘못 고른 뒤 무너지는 판이 줄어,
-    // 판돈 줄 최악 칸의 손해·승→패 뒤집힘이 SIM 7보다 낮아졌다 — 갈라 보기 시드 8로 0.22·22% → 0.23·23%, SIM 7과 같다)
+    // 판돈 칸의 손실량은 기준 병력 ng의 20~35%를 뽑아 nice로 반올림하며 최소 3이다.
+    // 판돈 분기는 아래 식을 기준으로 한다.
     if (stake) poor = ['add', -Math.max(3, nice(ng * U(g, 0.2, 0.35)))];
     else if (p.L >= JACK_FROM) {
       const c = Math.max(2, nice(G(ng * U(g, 0.08, 0.2))));
@@ -1428,7 +1428,7 @@ const CHUNK = {
     for (let i = 0; i < n; i++) {
       const rowZ = z + 20 + i * gap;
       const edges = [-ROAD, LANE_X[0], LANE_X[1], ROAD];   // 45절: 늘 세 칸(두 칸이면 가운데 선 하나만 넘으면 돼 끝에서 끝이 짧다)
-      // 55절: 보통 줄은 파랑 하나 · 빨강 둘(셋째 칸이 파랑인 몫 blue3 — 예전 50%), red3 몫은 셋 다 빨강(덜 나쁜 칸을 고르는 줄). 굴림 수는 줄마다 같게(r3 · r4)
+      // 보통 줄은 파랑 하나·빨강 둘; blue3 확률로 셋째 칸도 파랑, red3 확률로 모두 빨강. 줄마다 r3·r4 두 번을 굴린다.
       const r3 = rand(g2), r4 = rand(g2);
       const ops = i === iMul ? [['add', Math.max(4, nice(ng * U(g2, RUSH.jack[0], RUSH.jack[1])))], ['add', Bv()], ['add', Bv()]] : i === iDiv ? [['div', 2], ['add', A()], ['add', Bv()]]
         : r4 < RUSH.red3 ? [['add', Bv()], ['add', Bv()], ['add', Bv()]] : [['add', A()], ['add', Bv()], r3 < RUSH.blue3 ? ['add', A()] : ['add', Bv()]];
@@ -1465,11 +1465,11 @@ const CHUNK = {
     else if (pat === 'zig') { const sd = rand(g2) < 0.5 ? -1 : 1; for (let i = 0; i < 3; i++) half(z + 18 + 5 * i, i & 1 ? -sd : sd, rand(g2)); last = z + 28; }
     else if (pat === 'boost') { addPad(lv, -ROAD - 1, ROAD + 1, z + 8, PAD.gauntLen, PAD.gaunt); pair(z + 20, rand(g2)); full(z + 28); last = z + 28; }
     else if (pat === 'fence') { pair(z + 16, rand(g2)); spawnWave(lv, g2, p, z + 24, ng, 0.35, { noBrute: true, noRunner: true }); last = z + 16; }   // 게이트는 톱날 바로 뒤(6m), 졸개는 그 뒤에서 게이트 · 톱날을 지나 온다   // 73절 톱날 울타리: 쌍 톱날 8m 뒤 졸개 — 톱날 쪽에 서면 좀비가 끌려와 갈린다
-    else if (pat === 'double') { const u = rand(g2); pair(z + 20, u); pair(z + 26, (u + 0.5) % 1); last = z + 26; ops = [['add', 2 * A()], ['div', 2], ['add', A()]]; }   // 51절: ×2 → 큰 +
+    else if (pat === 'double') { const u = rand(g2); pair(z + 20, u); pair(z + 26, (u + 0.5) % 1); last = z + 26; ops = [['add', 2 * A()], ['div', 2], ['add', A()]]; }   // 이중 톱날의 좋은 칸은 큰 +.
     if (pat === 'guard') {   // 톱날 문지기: 좋은 칸 4m 앞을 그 칸 폭만 오가는 톱날, 좋은 칸 쪽 반에 반쪽 가속 발판
       guard = Math.floor(rand(g2) * 3);
       ops = [['add', Bv()], ['add', Bv()], ['add', Bv()]];
-      ops[guard] = ['add', 2 * A()];   // 51절: 좋은 칸은 늘 큰 +(예전 반은 ×2)
+      ops[guard] = ['add', 2 * A()];   // 문지기의 좋은 칸은 큰 +.
       pair(z + 16, rand(g2));   // 가속된 채 쌍 톱날부터
       last = z + 24;
     } else if (!ops) ops = shuffle(g2, [['add', A()], ['add', Bv()], rand(g2) < 0.5 ? ['add', A()] : ['add', Bv()]]);
@@ -1493,7 +1493,7 @@ const CHUNK = {
   luck(lv, g, p, z, ng) {
     const D = threatD(lv, ng);
     const z0 = z + 14, z1 = z0 + LANES.luckLen;
-    const sizes = shuffle(g, [0, 2, 3]);   // 39.6: 꽝 · 중 · 대(예전 소 · 중 · 대) — 손해 보는 칸이 하나 있다
+    const sizes = shuffle(g, [0, 2, 3]);   // 꽝·중·대 — 손해 보는 칸이 하나 있다.
     const lg = lv.nextId++;   // 39.4: 셋 중 하나(같은 lg의 상자는 하나만 열린다)
     for (let c = 0; c < 3; c++) {
       const x0 = c === 0 ? -ROAD : LANE_X[c - 1], x1 = c === 2 ? ROAD : LANE_X[c], cx = (x0 + x1) / 2;
@@ -1504,7 +1504,7 @@ const CHUNK = {
     addZone(lv, 'luck', z0, z1);
     return { len: z1 - z + 10, ng };
   },
-  /* 칸막이 미로(22절): stretch토막. 토막이 바뀌는 곳마다 칸막이가 LANES.pre + LANES.open m 열린다(51절에 둘 다 12m — 59절에 다시 빈 칸 쪽 하나만 4m). 토막마다 '빈 칸'(벽 없음)이 하나 있고
+  /* 칸막이 미로: stretch토막. 토막 경계의 빈 칸 쪽 칸막이 하나(both=false)가 LANES.pre + LANES.open m 열린다. 토막마다 빈 칸(벽 없음)이 하나 있고
      다음 토막의 빈 칸은 그 옆이나 그대로 — 열린 곳을 따라가면 늘 벽 없이 지난다. 나머지 칸은 단단한 벽(wallP)이나 좀비 무리 */
   maze(lv, g, p, z, ng) {
     const D = threatD(lv, ng);
@@ -1519,7 +1519,7 @@ const CHUNK = {
       if (i > 0) {
         const nb = free === 0 ? 1 : free === 2 ? 1 : chance(g, 0.5) ? 0 : 2;   // 옆 칸
         const od = (p.dense || 1) / Math.max(1, p.speed / LANES.vRef), oa = za - LANES.pre / od, ob = za + LANES.open / od;   // 64절: 14m/s보다 빠르면 열린 곳도 그만큼 길게(지나가는 시간 0.29초 그대로)   // 55절: 열린 곳의 길이는 간격을 좁혀도(denseZ) 그대로 LANES.pre + LANES.open m
-        if (LANES.both) lane.open.push([0, oa, ob], [1, oa, ob]);   // 51절: 양쪽 칸막이 — 옆 칸 어디로든(굴림은 예전과 같게 nb를 그대로 굴린다)
+        if (LANES.both) lane.open.push([0, oa, ob], [1, oa, ob]);   // both이면 양쪽 칸막이를 연다. nb의 난수 호출은 유지한다.
         else lane.open.push([Math.min(free, nb), oa, ob]);   // 59절: 빈 칸과 옆 칸(nb) 사이 칸막이 하나만 — 빈 칸이 옮겨 가면(75%) 길, 그대로면(25%) 꾐
         if (chance(g, 0.75)) free = nb;
       }
@@ -1531,7 +1531,7 @@ const CHUNK = {
           else { wallProp(lv, x0 + 0.15, x1 - 0.15, za + sl * 0.62, wh, { maze: true }); kinds[c] = 'wall'; }
         } else if (c !== free || chance(g, 0.5)) {
           if (c !== free) kinds[c] = 'foe';
-          const m = LANES.foeN[0] + Math.floor(rand(g) * (LANES.foeN[1] - LANES.foeN[0]));   // 49절: 3~5 → 4~6마리
+          const m = LANES.foeN[0] + Math.floor(rand(g) * (LANES.foeN[1] - LANES.foeN[0]));   // foeN 하한 포함·상한 제외.
           for (let k = 0; k < m; k++) addFoe(lv, g, 'grunt', U(g, x0 + 0.6, x1 - 0.6), za + 3 + U(g, 0, sl - 6), hp, { maze: true });
           // 미로 보상(28절): 빈 칸이 아닌 좀비 칸은 무리 뒤에 작은 행운 상자 — 뚫고 가면 얻는다(굴림 없이 — 뒤 배치가 밀리지 않게)
           if (c !== free && i > 0) lv.props.push({ id: lv.nextId++, kind: 'crate', x0: (x0 + x1) / 2 - 0.9, x1: (x0 + x1) / 2 + 0.9, z: za + sl - 1.5, hp: Math.max(1, Math.round(D * 0.06)), max: Math.max(1, Math.round(D * 0.06)), alive: true, hitT: -9, reward: { type: 'lucky', size: 1 }, luck: true, mazeBox: true });
@@ -1548,7 +1548,7 @@ const CHUNK = {
         makeRow(lv, za + sl - 3, cells, ng, 'gate', 'maze');
       }
     }
-    // 미로 끝 보물(28절): 열린 곳을 따라온 마지막 빈 칸 끝에 행운 상자 중·대(길을 읽은 보상). 크기는 따로 굴린다(뒤 배치가 밀리지 않게)
+    // 미로 끝 보물: 마지막 빈 칸 끝에 중·대 행운 상자(길을 읽은 보상). 크기는 독립적으로 결정하여 이후 배치의 난수 흐름을 보존한다.
     { const x0 = free === 0 ? -ROAD : LANE_X[free - 1], x1 = free === 2 ? ROAD : LANE_X[free], cx = (x0 + x1) / 2, hp = Math.max(1, Math.round(D * 0.06));
       const big = hash(VERSION, 'mazeTreasure', Math.round(z0 * 10), ng) % 3 === 0 ? 3 : 2;
       lv.props.push({ id: lv.nextId++, kind: 'crate', x0: cx - 1.0, x1: cx + 1.0, z: z1 - 4, hp, max: hp, alive: true, hitT: -9, reward: { type: 'lucky', size: big }, luck: true, mazeBox: true, treasure: true }); }
@@ -1593,8 +1593,8 @@ function placeSpecials(lv, p, bare = false, seed = null, flame = false) {
   const sg = { rs: seed ?? hash(VERSION, 'sp', p.L, lv.attempt) };
   const intro = kinds.find((k) => UNLOCK[k] === p.L);
   let last = '';
-  // SIM 9: 같은 병과를 또 구하면 레벨이 오르므로 '바로 앞과 다른 병과' 규칙(SIM 8 — 겹치면 병사로 바뀌어 쓸모없던 때)을 없애고
-  // 열린 병과 중 그냥 무작위로 — 같은 rand 한 번이라 철창·금색 칸의 수·자리는 SIM 8과 같다(병과만 다를 수 있다). bare는 SIM 8 그대로
+  // 같은 병과를 다시 구하면 레벨이 올라 일반 배치는 열린 병과 전체에서 뽑는다.
+  // bare에서는 바로 앞 병과를 제외한다. rand 호출은 한 번으로 유지한다.
   const pickKind = () => {
     let list = bare ? kinds.filter((k) => k !== last) : kinds;
     if (!list.length) list = kinds;
@@ -1890,14 +1890,14 @@ export function segInfo(k) {
 export const segKings = (bosses) => Math.floor(Math.max(0, bosses | 0) / 6);
 /* 구간 k의 달리는 속도 배수: 구간마다 speedStep씩 빨라지고 speedMax에서 멈춘다(ARSENAL.md 9절) */
 export const segSpeed = (k) => Math.min(ENDLESS.speedMax, 1 + ENDLESS.speedStep * (Math.max(1, k) - 1));
-/* 개편 판의 달리는 속도 배수(64절): segSpeed가 멈춘 뒤(11구간)로 구간마다 speedStep2씩, speedMax2에서 멈춘다 — 뒤 구간은 '촘촘해지기'보다 '빨라지기'(DENSE.min 0.7 → 0.85) */
+/* 개편 판의 달리는 속도 배수: BUILD.speed.mid까지 step, 이후 step2씩 증가하여 max에서 멈춘다. 뒤 구간은 밀도보다 속도로 난도를 높인다. */
 export const bldSpeed = (k) => { const V = BUILD.speed, x = Math.max(1, k) - 1, a = 1 + V.step * x; if (a <= V.mid) return Math.round(a * 1e6) / 1e6; return Math.min(V.max, Math.round((V.mid + V.step2 * (x - (V.mid - 1) / V.step)) * 1e6) / 1e6); };   // 76절(66.7)
 export const segMul = (k) => ENDLESS.mul0 * Math.pow(ENDLESS.mulStep, Math.max(1, k) - 1);
 /* 바닥선: 1구간에는 없다(누구나 제 병력 기준으로 출발한다), 2구간부터 floor0 × floorGrow^(k−1) */
 export const segFloor = (k) => (k <= 1 ? 0 : Math.min(ENDLESS.maxN, Math.round(ENDLESS.floor0 * Math.pow(ENDLESS.floorGrow, k - 1))));
 /* 구간 기준 병력 B(k)(개편 판 — 덧셈 칸의 크기, 18.8): 바닥선(1구간은 floor0) × BUILD.bk.mul */
 export const segBk = (k) => (segFloor(k) || ENDLESS.floor0) * BUILD.bk.mul;
-/* 개편 판 자동 보급(51절 — 절대치): 방금 잡은 구간 k의 B(k) × BUILD.supply[등급]. 지금 병력과 상관없다(예전 병력 +20% · 대왕 +50%는 앞선 판일수록 크게 불었다) */
+/* 개편 판 자동 보급(절대치): 방금 잡은 구간 k의 B(k) × BUILD.supply[등급]. 현재 병력에 비례해 불어나지 않는다. */
 export const segSupply = (k) => Math.max(1, Math.round(segBk(k) * BUILD.supply[segInfo(k).tag]));
 /* 구간 k의 보스를 잡으면 적립되는 코인: 그 지역의 기본 몫 × 등급 × (1 + 0.25·바퀴 수). 죽어도·포기해도 받는다 */
 export function segCoins(k) {
@@ -2021,7 +2021,7 @@ function buildSegment0(seed, k, n, tier, attempt, opt) {
 /* 55절(개편 판 지형): 뒤 구간일수록 구간 안의 거리를 줄인다 — 달리는 속도는 11구간에서 멈추지만(segSpeed) 오브젝트 사이 간격이 계속 좁아져
    다음 것을 쳐다볼 시간이 준다. from구간까지 1, 그 뒤 구간마다 −step, min에서 멈춘다. 다 만든 배치의 z(구간 시작 0 기준)를 그 비율로 곱한다 —
    무엇이 어디에 몇 개인지 · 숫자 · 체력은 그대로, 줄 · 좀비 · 상자 · 톱날 · 칸막이 · 발판 · 특별 구간 · 보스 자리까지 같은 비율 */
-export const DENSE = { from: 7, step: 0.02, min: 0.85 };   // 64절: min 0.7 → 0.85(14구간에서 멈춤) — 그 뒤로는 거리 대신 달리는 속도가 오른다(bldSpeed)
+export const DENSE = { from: 7, step: 0.02, min: 0.85 };   // 15구간부터 min에 고정. 속도는 bldSpeed에서 별도로 계산.
 export const segDense = (k) => clamp(1 - DENSE.step * (Math.max(1, k) - DENSE.from), DENSE.min, 1);
 function denseZ(lv, c) {
   if (!(c < 1)) return;
@@ -2031,7 +2031,7 @@ function denseZ(lv, c) {
   for (const o of lv.props) o.z = f(o.z);
   for (const o of lv.saws) o.z = f(o.z);
   for (const o of lv.marks) o.z = f(o.z);
-  for (const k of ['rocks', 'mines', 'fires', 'winds']) for (const o of lv[k] || []) o.z = f(o.z);   // 86절: 함정 셋째 묶음도(예전엔 빠져 14구간부터 겹침의 짝이 어긋났다 — 지뢰 줄과 무리 · 낙석과 도둑). 길이(불 · 바람)는 그대로 — 시간으로 읽는 것
+  for (const k of ['rocks', 'mines', 'fires', 'winds']) for (const o of lv[k] || []) o.z = f(o.z);   // 함정 위치도 같은 거리 보정을 적용한다. 불·바람의 길이는 유지.
   for (const o of lv.pads || []) { o.z = f(o.z); o.len *= c; }
   for (const k of ['divs', 'zones', 'rush']) for (const o of lv[k] || []) { o.z0 = f(o.z0); o.z1 = f(o.z1); }
   for (const l of lv.lanes || []) { l.z0 = f(l.z0); l.z1 = f(l.z1); for (const o of l.open) { o[1] = f(o[1]); o[2] = f(o[2]); } }
@@ -2200,8 +2200,8 @@ export const bldRamp = (k, fire) => {
   return 1 + (v - 1) * w;
 };
 export const bldThreat = (k, fire) => bldRamp(k, fire) * Math.pow(BUILD.thr.step, Math.max(0, k - BUILD.thr.from)) * Math.pow(BUILD.thr.late || 1, Math.max(0, k - (BUILD.thr.lateFrom || 1e9)));   // 82절: lateFrom구간 뒤로 구간마다 ×late 더(25분쯤엔 누구든 끝난다 — 70.6)
-/* 개편 판의 앞 구간은 위협을 '실제 강화(fire)'의 화력으로 만든다(기준은 ENDLESS.fire) — 강화가 높아도 처음 보스·좀비가 같은 시간을 버틴다(가만히 서 있는 분대가 첫 보스를 넘지 못한다).
-   BUILD.early구간에 걸쳐 기준으로 돌아간다(1구간 전부 → early구간에 0) — 그 뒤로는 강화가 높은 만큼 더 멀리 간다 */
+/* 개편 판의 위협 기준 화력: BUILD.fireRef에 실제 강화 초과분을 earlyK와 구간 감쇠로 더할 수 있다.
+   현재 earlyK=0이므로 실제 강화와 구간에 관계없이 fireRef(20)만 적용된다. */
 export const bldFe = (k, fire) => BUILD.fireRef + Math.max(0, (fire | 0) - BUILD.fireRef) * BUILD.earlyK * clamp(1 - (Math.max(1, k) - 1) / BUILD.early, 0, 1);   // 71절: 기준 BUILD.fireRef(20)
 const newBld = () => ({ sets: {}, crit: 0, gun: 0, chg: 0, dur: 0, shield: 0, armor: 0, shieldLeft: 0, spec: {}, down: [], rr: BUILD.reroll, rrn: 0, pi: 0, more: 0, curse: 0, rel: 0, pre: 0 });   // pre: 이 보스 뒤 카드 앞에 고른 장 수(유물·총 바꾸기)
 export function newEndless(opt = {}) {
@@ -2235,7 +2235,7 @@ export function newEndless(opt = {}) {
     if (opt.build === 2) {
       s.endless.bld = newBld();
       if (learn) s.learn = learn;   // 72절: 아는 것(다 알면 필드가 없다 — 지문 그대로)
-      const g = GUNS[opt.gun] ? opt.gun : 'rifle';   // 총 종류(21절): 출격 때 고른 총, Lv1 — 판 끝까지 그 총(48절: 총 바꾸기 없앰). gl = 총의 Lv, gp는 옛 필드(늘 '')
+      const g = GUNS[opt.gun] ? opt.gun : 'rifle';   // 출격 때 고른 총, Lv1부터 판 끝까지 유지. gl=총 Lv, gp는 호환 필드(빈 문자열).
       Object.assign(s.endless.bld, { gt: g, gl: { [g]: 1 }, gp: '' });
       // 8-E3 연구소(STORY.md 10.1): 고른 갈래(판 안의 것만 — 넘긴 판에만 필드). 출발 상태를 여기서 바꾸고, 판 안의 셋(card4 · crate · trap · sp2)은 labOn으로 읽는다
       const lab = (Array.isArray(opt.lab) ? opt.lab : []).filter((id, i, l) => LAB_RUN.includes(id) && l.indexOf(id) === i);
@@ -2530,7 +2530,7 @@ function trap78(lv, p, seed, inSpecial) {
   const g = { rs: hash(VERSION, 'trap78', seed >>> 0, p.seg) }, k = p.seg, T = TRAP3;
   const free = lv.chunks.filter((c) => c.kind !== 'rest' && !inSpecial(c.z + 20) && c.z > 20);
   const pick = (id) => { const f = TEACH && TEACH === id && free.length > 2 ? free.slice(0, -2) : free; return f.length ? f[Math.floor(rand(g) * f.length)] : null; };   // 72절: 가르치는 것은 보스 앞 두 청크 밖에
-  const lane = () => laneC(Math.floor(rand(g) * 3));   // 84절: 칸 가운데(예전엔 칸 경계 ±1.67 · 0에 놓였다)
+  const lane = () => laneC(Math.floor(rand(g) * 3));   // 세 칸의 가운데에 놓는다.
   if (k >= T.roll.from) for (let i = k >= T.roll.two ? 2 : 1; i > 0; i--) {   // 굴러오는 드럼통
     if (rand(g) >= tp('roll', T.roll.p)) continue;
     const c = pick('roll'); if (!c) break;
@@ -3060,7 +3060,7 @@ function trimB(s) {
 const trimThreat = (s) => {
   const e = s.endless, q = s.squad;
   if (!e || !e.bld) return q.n;
-  const tr = e.trim, n = tr && tr.add != null && e.trimAt === e.bosses ? Math.max(1, q.n - tr.keep + tr.n0) : q.n;   // 93절: 정비 전(의용군 합류 전) 병력 + 카드로 바뀐 몫 — 보급은 예전처럼 위협 밖의 덤
+  const tr = e.trim, n = tr && tr.add != null && e.trimAt === e.bosses ? Math.max(1, q.n - tr.keep + tr.n0) : q.n;   // 정비 전 병력에 카드로 바뀐 몫을 합산하여 다음 위협을 정한다; 보급은 위협 계산 밖.
   return Math.min(n, trimT(e.seg));
 };
 /* 개편 판의 다음 구간: 계약의 위협 배수로 만들고, 게이트 방패를 채운다(자동 보급은 보스를 잡은 정비에서 — trimB) */
@@ -3538,7 +3538,7 @@ export function newRaid(opt = {}) {
 /* D8: opt-in candidate, stationary world. The legacy raid table remains a
    comparison baseline, not a measured fixed-front difficulty table. */
 export const RAID_FRONT = Object.freeze({ spawnZ: 36, lineZ: -2 });
-// D8: all 36 independently verified candidates (Test B, #117 comment 7506558825).
+// D8 stationary-wave tuning: 36 stage/grade combinations; separate from legacy raid tuning.
 // Separate from RAID_TABLE: legacy raid/automatic defense must not inherit these.
 const RAID_FRONT_TUNE = Object.freeze({
   '1:1': Object.freeze({ wave: 1.23, boss: 1.1 }),
@@ -3640,7 +3640,7 @@ export function restore(o) {
   if (!Array.isArray(o.rockets)) o.rockets = [];
   if (!Array.isArray(o.marks)) o.marks = [];
   if (!Array.isArray(q.sp)) q.sp = [];
-  // SIM 8까지의 스냅숏에는 특수병 레벨이 없다(Lv1로 본다)
+  // 저장 호환성: SIM 8 이하의 레벨 없는 특수병은 Lv1로 복구한다.
   for (const m of q.sp) m.lv = Math.max(1, Math.min(spLvMax(o), Number.isFinite(m.lv) ? Math.floor(m.lv) : 1));
   num0(q, ['pool', 'healAcc', 'recent', 'lossFrac']);
   if (o.stats && typeof o.stats === 'object') { num0(o.stats, ['spUp', 'flips']); for (const k of ['dmg', 'kb', 'lostBy']) if (!o.stats[k] || typeof o.stats[k] !== 'object') o.stats[k] = {}; if (o.stats.death && typeof o.stats.death !== 'object') o.stats.death = null; }   // 플레이 기록(32절)
@@ -3839,7 +3839,7 @@ function lose(s, k, cause, x, z, sub) {
     if (k <= 0) return;
   }
   if (B) {
-    const medB = MED_CAUSE.has(cause) ? spLv(q, 'medic') : 0;   // 55절: 좀비 · 보스 피해에만(예전엔 독안개 · 웅덩이 · 벽 · 상자에도)
+    const medB = MED_CAUSE.has(cause) ? spLv(q, 'medic') : 0;   // 의무병 방호는 MED_CAUSE에 해당하는 피해만.
     if (medB) {   // 의무병: 좀비·보스에게 잃는 병사 ÷(1 + med × 레벨)
       const a = k / (1 + BUILD.med * medB) + q.lossFrac;
       k = Math.floor(a);
@@ -3918,9 +3918,9 @@ function lose(s, k, cause, x, z, sub) {
     const bori = h && h.id === 'bori' ? heroV(s, 'bori', B ? 'shareB' : 'share', h.lv) : 0;   // 56절: 개편 판 보리는 응급 간호(shareB — 게이트 밖 모든 손실)
     const share = sub === 'stomp' ? 0 : Math.min(Math.max(SHARE_MAX, med ? unitVal('medic', 'share', med) : 0), (med ? unitVal('medic', 'share', med) : 0) + bori * (med ? synergyOf(med) : 1));
     // 개편 판(55절): 되살림은 좀비 · 보스 피해만(MED_CAUSE), Lv5 진화는 '방역'(독안개 한 단계 낮게 · 오염 웅덩이 절반 — mutWard, 58절)
-    const mLeg = 0;   // 34절: 의무병 전설은 '응급 수혈'(아래)   // 전설 강화 '기적의 손': 더 돌아온다
+    const mLeg = 0;   // 현재 회복 몫에 더해지는 값은 0이다(전설 수혈은 아래 별도 경로).
     if (!B || MED_CAUSE.has(cause)) q.pool += real * Math.min(1, share + mLeg);
-    else if (bori && sub !== 'stomp') q.pool += real * Math.min(1, bori);   // 56절: 의무병이 못 살리는 손실(톱날 · 벽 · 상자 · 독안개 · 웅덩이)도 보리는 되살린다   // 55절: 개편 판은 좀비 · 보스에게 잃은 병사만 되살린다(Lv5 '소생' +30%p는 '방역'으로 바뀌었다)
+    else if (bori && sub !== 'stomp') q.pool += real * Math.min(1, bori);   // 보리는 의무병이 못 살리는 손실(톱날·벽·상자·독안개·웅덩이)도 되살린다. stomp 제외.
     const pk = petBy(s, 'kit');   // 단계 4 지원 보리 '응급 키트': 게이트 밖에서 잃은 병사가 확률로 회복 풀로(천천히 돌아온다)
     if (pk) {
       const p = petPr(s, pk);
@@ -4049,10 +4049,10 @@ export function step(s, input) {
   if (s.endless && s.endless.offer) return s;   // 보스 뒤 3택 1: 고를 때까지(pickCard) 판이 멈춘다 — 틱도 세지 않는다
   s.tick++;
   s.t += DT;
-  lxTick(s);   // 플레이 기록 v3: 흐름(2초마다)
+  lxTick(s);   // 플레이 흐름 기록(2초마다)
   const q = s.squad;
   const R = radius(q.n);
-  if (s.endless && q.sp.length) { const pk = s.stats.spPk || (s.stats.spPk = {}); for (const m of q.sp) if ((m.lv || 1) > (pk[m.k] | 0)) pk[m.k] = m.lv || 1; }   // 플레이 기록 v2: 판 동안 가장 높았던 특수병 레벨(떠나도 남는다)
+  if (s.endless && q.sp.length) { const pk = s.stats.spPk || (s.stats.spPk = {}); for (const m of q.sp) if ((m.lv || 1) > (pk[m.k] | 0)) pk[m.k] = m.lv || 1; }   // 판 동안의 특수병 최고 레벨 기록(떠나도 유지)
 
   /* 좌우 이동 */
   const tx = input && input.tx != null ? clamp(input.tx, -EDGE, EDGE) : null;
@@ -4110,7 +4110,7 @@ export function step(s, input) {
       if (q.x > hi) { if (c < 2 && ladderUse(s, q.vx > 0.5)) q.x = LANE_X[c] + hitHalf(R) + 0.15; else { q.x = hi; if (q.vx > 0) q.vx = 0; } }
     }
   }
-  /* 전진 — D8 직접 방어전은 시간에 따라 적만 전진한다. */
+  /* 전진: 고정 전선 방어전에서는 시간에 따라 적만 전진한다. */
   if (s.raid?.front) advanceRaidFront(s);
   else if (s.phase === 'run') {
     const zPrev = q.z;
@@ -4794,7 +4794,7 @@ function bulletsUpdate(s) {
   for (let i = 0; i < list.length; i++) {
     const b = list[i];
     if (b.g === 's' && gw) b.dmg = b.base * (b.d <= gw.near ? 1 : 1 - (1 - gw.fall) * Math.min(1, (b.d - gw.near) / Math.max(1, gw.range - gw.near)));   // 산탄: near m 뒤로 range에서 fall까지 준다
-    if (b.dx) b.x += b.dx * adv;   // 63절: 저격 총알은 쏠 때 정한 기울기(앞으로 1m에 옆 dx m)로 곧게 — 표적을 따라가지 않는다(예전 43절: 틱마다 표적 x로 0.6씩 휘었다)
+    if (b.dx) b.x += b.dx * adv;   // 저격 총알은 발사 시 기울기 dx로 직진하며 표적을 추적하지 않는다.
     const z0 = b.z;
     const z1 = z0 + adv;
     let bestZ = Infinity;
@@ -5459,11 +5459,11 @@ function openCrate(s, p) {
   }
 }
 
-/* 보스가 부르는 졸개 한 마리 체력 = 기준 병력 화력 × SUMMON_HP(2단계: 0.08 → 0.1, 걸음·따라붙기는 판 중 졸개와 같다) */
+/* 보스가 부르는 졸개 한 마리 체력 = 기준 병력 화력 × SUMMON_HP; 걸음·따라붙기는 판 중 졸개와 같다. */
 export const SUMMON_HP = 0.1;
 export const SUMMON_FIRST = 2.5;
 export const SUMMON_FLANK_Z = 14;    // 가장자리 질주 좀비가 생기는 거리(분대 앞)
-export const SUMMON_FLANK_HP = 1.2;  // 가장자리 질주 좀비 체력 = 졸개 × 이 배수   // 첫 소환까지 초(2단계: 4.5 → 2.5 — 보스전에서도 병력이 줄 수 있게)
+export const SUMMON_FLANK_HP = 1.2;  // 가장자리 질주 좀비 체력 = 졸개 × 이 배수   // 가장자리 질주 좀비 체력 = 졸개 × 이 배수.
 /* 내려찍기가 분대를 맞히나: 중심이 빨간 구역을 SLAM_EDGE·R만큼 넓힌 안에 있으면(분대 몸의 바깥쪽 일부가 구역에 걸친 것) */
 export function slamHits(x, R, slam) { const z = slamZone(slam, R); return x >= z.x0 && x <= z.x1; }
 /* 개편 판 보스가 이 구간에 쓰는 패턴(23절 — 시드·구간으로 정해진다, 숨은 난수 없음): [{ k, up }]. 개편 판이 아니면 [].
@@ -5576,7 +5576,7 @@ function bossPatUpdate(s, R, b) {
     b.ps = b.t;
     patSay(s, b, 'volley');
   }
-  // 돌진(93절 — 예전 42절의 '1.5초 서 있다 2m 뛰기'는 공짜로 쏘는 때였다): 분대가 선 칸을 겨누고(warn — 비키는 데 드는 시간이 길면 공정성 규칙 P14만큼 늘린다,
+  // 돌진: 분대가 선 칸을 겨누고(warn — 비키는 시간이 길면 공정성 규칙에 따라 늘린다,
   //   주황 띠) → dash초 동안 그 칸을 따라 분대 앞까지 들이받는다. 못 막으면 보스는 그대로 분대 앞에 남는다(넉백 BOSS_KNOCK으로 떼어 낸다):
   //   끝에 분대 중심이 띠(± SLAM_EDGE·R) 안이면 받힘 — 병력 hit(바닥 BOSS_FLOOR.charge) · 곧바로 붙는다. 비켰으면 빗나감 — 분대 바로 앞(near m)에서 miss초 비틀거린 뒤 붙으러 온다.
   //   겨누는 동안 최대 체력의 block을 깎으면 막는다 — push m 뒤로 밀려나 blockStun초 비틀(되돌아간다)
@@ -5806,7 +5806,7 @@ function bossUpdate(s, R) {
       const wide1 = b.slam.wide && !b.slam.w2 ? b.slam.safe : -1;
       b.slam = null;
       b.slamCd = p.slamEvery * (b.enraged ? 0.8 : 1) * rageCd(s) * (specialsOn(b) >= 2 ? BUILD.bossPat.slam2 : 1);   // 대왕: 특수 패턴이 둘 켜진 동안 바탕 내려찍기는 느리게
-      if (one && (patOn(b, 'double') || (patOn(b, 'slam') && upOf(b, 'slam') & 1))) { b.slamCd = BOSS_PAT.slam.then; b.dblNext = 1; }   // 내려찍기 간격 강화(예전 연속 내려찍기): 곧바로 지금 선 칸을 한 번 더
+      if (one && (patOn(b, 'double') || (patOn(b, 'slam') && upOf(b, 'slam') & 1))) { b.slamCd = BOSS_PAT.slam.then; b.dblNext = 1; }   // 내려찍기 간격 강화: 곧바로 현재 칸을 한 번 더 겨눈다.
       else if (wide1 >= 0 && patOn(b, 'wide') && upOf(b, 'wide') & 2) { b.slamCd = BOSS_PAT.wide.then2; b.wide2 = 2 - wide1; }   // 넓은 내려찍기 범위 강화: 안전 칸이 반대쪽으로 옮겨 한 번 더
     }
   } else {
@@ -6137,8 +6137,8 @@ export function heroWants(s) {
   }
   return false;
 }
-/* 사람의 '스킬 자동 발동': 뭉치는 싸움 먼저, 게이트는 앞이 비었을 때만(ENDGAME.md 26.1 — 예전 규칙은 '앞에 덜 찬 덧셈 칸'만 있어도 써서
-   거의 늘 게이트에 써 버렸다). 다른 영웅은 heroWants 그대로 */
+/* 사람의 스킬 자동 발동: 뭉치는 싸움 먼저, 게이트는 앞이 비었을 때만.
+   다른 영웅은 heroWants 그대로. */
 export function heroWantsAuto(s) {
   const h = s.hero;
   if (!h || h.id !== 'mungchi') return heroWants(s);
@@ -6597,7 +6597,7 @@ function specialsUpdate(s, R) {
         for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + rand(s) * 0.8, d = rk.r * (0.7 + 0.5 * rand(s)); s.rockets.push({ ...rk, id: s.nextId++, x: rk.x + Math.cos(a) * d, z: rk.z + Math.sin(a) * d, t: 0.18 + 0.06 * i, T: 0.18 + 0.06 * i, r: rk.r * 0.45, dmg: rk.dmg * CL.v, again: 0, fire: false, cluster: 0, small: 1, fid: -1 }); }
       }
       if (rk.fire) {   // 불씨 로켓(Lv10): 떨어진 자리에 불 지대(2초)
-        const F = BUILD.rocket.fire, zn = { id: s.nextId++, x: rk.x, z: rk.z, w: rk.r * F.w, len: rk.r * F.w, t: F.T, T: F.T, d: rk.dmg * F.d, lv: 1, src: 'rocket' };   // 34절: 예전 폭 ×1.6 · 2초 · ×0.4 — 쌍발·잦은 로켓에 겹쳐 길을 덮었다
+        const F = BUILD.rocket.fire, zn = { id: s.nextId++, x: rk.x, z: rk.z, w: rk.r * F.w, len: rk.r * F.w, t: F.T, T: F.T, d: rk.dmg * F.d, lv: 1, src: 'rocket' };   // 로켓 화염 지대의 크기·지속·피해는 BUILD.rocket.fire를 따른다.
         (s.flames || (s.flames = [])).push(zn);
         emit(s, { t: 'flame', id: zn.id, x0: rk.x, z0: rk.z, x: zn.x, z: zn.z, w: zn.w, len: zn.len, T: zn.T, lv: 1, boss: false });
       }
@@ -7165,7 +7165,7 @@ function fightFrom(a, pol, hp, maxTicks, mod) {
 
 /* 3패 지원: 시작 병력에 더하면 '약한 기준'의 도착 병력이 HELP_GAIN만큼 늘어나는 수(×게이트를 거치며 불어나는 몫을 뺀다).
    지원 판은 별 1개까지(main.js) */
-export const HELP_GAIN = { '': 0.85, rest: 0.4, hard: 1.9, super: 3.0 };   // 2단계: 판 중 실패가 늘어 1단계(0.6·0.25·1.5·0.7)보다 크게. 3단계: 매우 어려움 1.0 → 3.0(지원 받은 산만한 사람 72~75% → 85~95%)
+export const HELP_GAIN = { '': 0.85, rest: 0.4, hard: 1.9, super: 3.0 };   // 레벨 태그별 지원량 계수.
 function helpFor(lv, co, w, maxTicks) {
   const gain = HELP_GAIN[lv.tag || ''] ?? 0.25;
   const arr0 = w.squad.n;
@@ -7541,7 +7541,7 @@ export function stateHash(s) {
   for (const rk of s.rockets) h = hash(h, rk.x.toFixed(4), rk.z.toFixed(4), rk.t.toFixed(4));
   if (s.hero) h = hash(h, s.hero.charge.toFixed(4), s.hero.act.toFixed(4), s.hero.cd.toFixed(4), s.hero.shot.toFixed(4));
   if (s.hero && s.hero.star) h = hash(h, 'star', s.hero.star);   // 성 특성(3성 이상인 대장만 — 없으면 해시 그대로)
-  // 3단계: 2단계 상태도(상자·열쇠·벽, 몰이 알림, 톱날, 무기 단계·속도, 독침, 총알, 줄 고른 칸, 난수, 코인)
+  // 결정론 검사에 포함: 상자·열쇠·벽, 몰이 알림, 톱날, 무기 단계·속도, 독침, 총알, 선택한 게이트 칸, 난수, 코인
   h = hash(h, s.rs >>> 0, q.tier, q.vx.toFixed(4), s.stats.coins, s.stats.lost, s.nextId);
   for (const p of s.props) h = hash(h, p.id, p.alive ? 1 : 0, p.passed ? 1 : 0, p.hp.toFixed(3));
   for (const m of s.marks) h = hash(h, m.z, m.done ? 1 : 0);
