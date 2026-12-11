@@ -567,7 +567,8 @@
         "visibility",
         "binding",
         "sceneId/shot",
-        "focalPoint"
+        "focalPoint",
+        "sceneMappingConflict"
       ]
     },
     {
@@ -620,7 +621,8 @@
         "visibility",
         "binding",
         "sceneId/shot",
-        "focalPoint"
+        "focalPoint",
+        "sceneMappingConflict"
       ]
     },
     {
@@ -870,7 +872,8 @@
         "visibility",
         "binding",
         "expression",
-        "outfit"
+        "outfit",
+        "sceneMappingConflict"
       ]
     },
     {
@@ -4678,7 +4681,8 @@
         "visibility",
         "binding",
         "expression",
-        "outfit"
+        "outfit",
+        "sceneMappingConflict"
       ]
     },
     {
@@ -18674,7 +18678,20 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/mungchi.md",
+        "blob": "2415f846659ca33c9dc5a4ebdb2195a22c1c9d5d",
+        "line": 123,
+        "endLine": 147,
+        "cue": "단일 CG: 양손에 작아진 빵 조각을 들고 웃으며 지휘관에게 내미는 뭉치. 입가 빵 부스러기, 기존 제복/모자. 방울 인연5 빵 일화와 일치.",
+        "condition": "joined(mungchi) AND syncBond next=1 AND p>=0",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_mungchi_bond_02",
@@ -18688,7 +18705,20 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/mungchi.md",
+        "blob": "2415f846659ca33c9dc5a4ebdb2195a22c1c9d5d",
+        "line": 152,
+        "endLine": 176,
+        "cue": "단일 CG: 사인한 사진을 내밀며 자신만만하게 웃는 뭉치, 뒤편 박수 치는 부대원들. 사진 앞면은 퍼레이드 당시 뭉치 단독, 사인은 지문으로 전달해도 됨. 하루/사고/새 과거 인물 없음. 현재 제품 외형 유지, 옛 복장은 연출 후보.",
+        "condition": "joined(mungchi) AND syncBond next=2 AND p>=10",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_mungchi_bond_03",
@@ -18702,7 +18732,20 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/mungchi.md",
+        "blob": "2415f846659ca33c9dc5a4ebdb2195a22c1c9d5d",
+        "line": 181,
+        "endLine": 205,
+        "cue": "단일 CG: 지휘관 팔에 매달린 채 양동이임을 알아차리고 안도하는 뭉치. 놀람·안도·머쓱함, 비뚤어진 모자, 굴러간 양동이와 손전등. 지휘관 얼굴/정체 미노출. 실제 경보·적·전투 없음.",
+        "condition": "joined(mungchi) AND syncBond next=3 AND p>=30",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_mungchi_bond_04",
@@ -18716,7 +18759,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/mungchi.md",
+        "blob": "2415f846659ca33c9dc5a4ebdb2195a22c1c9d5d",
+        "line": 210,
+        "endLine": 234,
+        "cue": "단일 CG: 밤 입구 벤치, 모자를 무릎에 둔 뭉치가 먼저 지휘관 손을 잡고 바라보는 모습. 평소와 달리 여리고 진지한 표정, 눈가 약간의 물기, 따뜻한 마을 조명. 지휘관 얼굴/하루 회상 금지.",
+        "condition": "joined(mungchi) AND syncBond next=4 AND p>=60 AND seen(confession)",
+        "requiredSeen": [
+          "confession"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_mungchi_bond_05",
@@ -18730,7 +18788,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/mungchi.md",
+        "blob": "2415f846659ca33c9dc5a4ebdb2195a22c1c9d5d",
+        "line": 239,
+        "endLine": 263,
+        "cue": "단일 CG: 헐렁한 티셔츠와 돌핀팬츠, 모자 벗은 귤빛 단발, 침대에 편하게 기대어 한쪽 무릎을 세우고 옆자리를 두드리며 웃는 뭉치. 제복/장교 모자/확성기는 배경, 햇살. 꾸민 외출복·홍조·포옹 중심 금지.",
+        "condition": "joined(mungchi) AND syncBond next=5 AND p>=100 AND seen(confession)",
+        "requiredSeen": [
+          "confession"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_fox_bond_01",
@@ -18746,7 +18819,20 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/fox.md",
+        "blob": "a342fdbeedc3fdc71ba2c408a57c5abffd1ff054",
+        "line": 124,
+        "endLine": 148,
+        "cue": "평소 무표정에서 크게 웃음; 팔씨름 결과는 서사 지문뿐",
+        "condition": "joined(fox) AND syncBond next=1 AND p>=0; 확장 현장 컷은 안전·현장 가능시에만",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_fox_bond_02",
@@ -18762,7 +18848,20 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/fox.md",
+        "blob": "a342fdbeedc3fdc71ba2c408a57c5abffd1ff054",
+        "line": 153,
+        "endLine": 177,
+        "cue": "인형 소품; 당당한 표정에서 작게 웃음",
+        "condition": "joined(fox) AND syncBond next=2 AND p>=10; 확장 현장 컷은 안전·현장 가능시에만",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_fox_bond_03",
@@ -18776,7 +18875,20 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/fox.md",
+        "blob": "a342fdbeedc3fdc71ba2c408a57c5abffd1ff054",
+        "line": 182,
+        "endLine": 206,
+        "cue": "기존 제품 얼굴·체형 유지. 복싱용 스포츠 브라와 트렁크, 자연스럽게 드러난 복부·어깨, 자신 있게 웃으며 가드를 올린 모루 중심의 독립 CG. 가벼운 안전 대련, 실제 피해·전투 결과 없음.",
+        "condition": "joined(fox) AND syncBond next=3 AND p>=30; 확장 현장 컷은 안전·현장 가능시에만",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_fox_bond_04",
@@ -18790,7 +18902,20 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/fox.md",
+        "blob": "a342fdbeedc3fdc71ba2c408a57c5abffd1ff054",
+        "line": 211,
+        "endLine": 235,
+        "cue": "제품 체형 그대로, 클래식 흑백 메이드복과 프릴·리본, 건강한 팔과 어깨; 국밥집에서 장난스럽게 웃으며 치맛자락을 펼치는 한 장 CG",
+        "condition": "joined(fox) AND syncBond next=4 AND p>=60; 확장 현장 컷은 안전·현장 가능시에만",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_fox_bond_05",
@@ -18804,7 +18929,20 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/fox.md",
+        "blob": "a342fdbeedc3fdc71ba2c408a57c5abffd1ff054",
+        "line": 240,
+        "endLine": 264,
+        "cue": "공주님 안기로 지휘관을 안정적으로 받친 모루의 미소와 놀랐다 편안해지는 지휘관. 단일 CG에서 안기 동작과 모루 얼굴 우선. 타격은 앞선 지문, 실제 피해·강제 이동 없음.",
+        "condition": "joined(fox) AND syncBond next=5 AND p>=100; 확장 현장 컷은 안전·현장 가능시에만",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_bori_bond_01",
@@ -18820,7 +18958,20 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/bori.md",
+        "blob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
+        "line": 131,
+        "endLine": 155,
+        "cue": "탁자에 펼친 그림과 눈을 반짝이는 보리. 중거리, 그림은 탁자에 두고 손가락 클로즈업 없이 표정과 선택 행동 중심.",
+        "condition": "joined(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND s≥1; 선택 열람",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_bori_bond_02",
@@ -18834,7 +18985,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/bori.md",
+        "blob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
+        "line": 160,
+        "endLine": 185,
+        "cue": "오래된 환자 기록을 무릎이나 탁자에 둔 보리. 따뜻한 오후 햇살, 아련한 표정. 이름·환자 외형 비식별.",
+        "condition": "joined(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND s≥2 AND seen(dawn1_1); 선택 열람",
+        "requiredSeen": [
+          "dawn1_1"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_bori_bond_03",
@@ -18850,7 +19016,22 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/bori.md",
+        "blob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
+        "line": 190,
+        "endLine": 215,
+        "cue": "상반신 중심, 특이한 관절과 여러 마디가 남은 반투명한 허물을 품에 안고 행복해하는 보리. 보석·사체·결정체 아님. 손 클로즈업 금지.",
+        "condition": "joined(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND s≥3 AND seen(dawn1_1); 선택 열람",
+        "requiredSeen": [
+          "dawn1_1"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_SCENE_MAPPING_CONFLICT"
     },
     {
       "sceneId": "br_bori_bond_04",
@@ -18866,7 +19047,22 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/bori.md",
+        "blob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
+        "line": 220,
+        "endLine": 245,
+        "cue": "최우선 독립 CG. 청진기를 건넨 뒤 가까이 다가오는 근거리 POV, 기존 간호복, 옅은 홍조와 자연스러운 미소. 노출·성적 행위·손 접점 클로즈업 없음.",
+        "condition": "joined(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND s≥4 AND seen(dawn1_1); 선택 열람",
+        "requiredSeen": [
+          "dawn1_1"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_SCENE_MAPPING_CONFLICT"
     },
     {
       "sceneId": "br_bori_bond_05",
@@ -18880,7 +19076,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/bori.md",
+        "blob": "9ff664d07f4e8ca1bec51e4b4c266ce228aeed06",
+        "line": 250,
+        "endLine": 275,
+        "cue": "노을 속 벤치에서 지휘관을 바라보며 웃는 보리. 그림은 무릎에. 지휘관 외형·변이·그림자·정체 암시 연출 금지.",
+        "condition": "joined(bori) AND settled(bori) AND 실제 현장 가능·비경보 AND s≥5 AND seen(dawn1_1); 선택 열람",
+        "requiredSeen": [
+          "dawn1_1"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_penguin_bond_01",
@@ -18896,7 +19107,20 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/penguin.md",
+        "blob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
+        "line": 138,
+        "endLine": 161,
+        "cue": "CG 후보 1장: 휴대 무전기를 든 방울이 눈앞의 지휘관에게 활짝 웃으며 수신을 확인. 기존 하늘색 모자·헤드셋·파카, 지휘관 외형 미노출. 신규 채널 기능 구현 아님.",
+        "condition": "joined(penguin) AND 기존 syncBond next=1 AND p>=0; 확장 선택 열람 시 s>=1 및 안전/현장 가능",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_penguin_bond_02",
@@ -18912,7 +19136,20 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/penguin.md",
+        "blob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
+        "line": 166,
+        "endLine": 189,
+        "cue": "CG 후보 1장: 실내에서 모자를 살짝 들어 눌린 머리 한 가닥을 들킨 방울, 민망한 웃음. 후반 단정한 머리 모습은 기존 초상·표정 또는 선택 보조 컷; 기본 헤어 디자인은 제품 원화와 아트 승인 우선.",
+        "condition": "joined(penguin) AND 기존 syncBond next=2 AND p>=10; 확장 선택 열람 시 s>=2 및 안전/현장 가능",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_penguin_bond_03",
@@ -18928,7 +19165,20 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/penguin.md",
+        "blob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
+        "line": 194,
+        "endLine": 217,
+        "cue": "CG 후보 1장: 작은 암호 메모와 휴대 무전기를 든 방울이 진지한 시늉을 하다 웃음을 터뜨리는 순간. 업무용 암호·보안 기능 아님.",
+        "condition": "joined(penguin) AND 기존 syncBond next=3 AND p>=30; 확장 선택 열람 시 s>=3 및 안전/현장 가능",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_penguin_bond_04",
@@ -18944,7 +19194,20 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/penguin.md",
+        "blob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
+        "line": 222,
+        "endLine": 245,
+        "cue": "CG 후보 1장: 휴대 무전기를 가슴 가까이 들고 평소보다 차분하게 미소 짓는 방울. 현재 마을의 평온한 배경, 새 사고 회상·희생자·눈물 강요 없음.",
+        "condition": "joined(penguin) AND 기존 syncBond next=4 AND p>=60; 확장 선택 열람 시 s>=4 및 안전/현장 가능",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_penguin_bond_05",
@@ -18960,7 +19223,20 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/penguin.md",
+        "blob": "9c2f16e1d711ae65772f747576a90d6c9d02d401",
+        "line": 250,
+        "endLine": 273,
+        "cue": "CG 후보 1장: 해 질 무렵 마을 벤치에서 몸을 살짝 돌려 지휘관을 바라보며 행복하게 웃는 방울. 이야기하던 생동감과 마지막의 친밀한 미소, 기존 외형 유지. 지휘관 외형·얼굴 노출 금지. 모루·뭉치의 별도 CG는 필수 아님.",
+        "condition": "joined(penguin) AND 기존 syncBond next=5 AND p>=100; 확장 선택 열람 시 s>=5 및 안전/현장 가능",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_nabi_bond_01",
@@ -18974,7 +19250,20 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/nabi.md",
+        "blob": "55ff54561afcf30fa3e808a44c7656f69e0d34dd",
+        "line": 117,
+        "endLine": 140,
+        "cue": "침묵 네 번의 짧은 템포; 마지막 작은 미소; 효과는 기존 단계 알림 대체 연출만",
+        "condition": "joined(nabi) AND 기존 단계 p>=0 및 syncBond 순서",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_nabi_bond_02",
@@ -18990,7 +19279,20 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/nabi.md",
+        "blob": "55ff54561afcf30fa3e808a44c7656f69e0d34dd",
+        "line": 145,
+        "endLine": 168,
+        "cue": "손으로 옆자리 톡톡; 만족",
+        "condition": "joined(nabi) AND 기존 단계 p>=10 및 syncBond 순서",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_nabi_bond_03",
@@ -19004,7 +19306,20 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/nabi.md",
+        "blob": "55ff54561afcf30fa3e808a44c7656f69e0d34dd",
+        "line": 173,
+        "endLine": 196,
+        "cue": "먼저 찾아오기; 대기 자세",
+        "condition": "joined(nabi) AND 기존 단계 p>=30 및 syncBond 순서",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_nabi_bond_04",
@@ -19018,7 +19333,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/nabi.md",
+        "blob": "55ff54561afcf30fa3e808a44c7656f69e0d34dd",
+        "line": 201,
+        "endLine": 224,
+        "cue": "손가락 점호; 호출에 시선으로 응답",
+        "condition": "joined(nabi) AND 기존 단계 p>=60 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료",
+        "requiredSeen": [
+          "dawn2_2"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": false,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_nabi_bond_05",
@@ -19032,7 +19362,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/nabi.md",
+        "blob": "55ff54561afcf30fa3e808a44c7656f69e0d34dd",
+        "line": 229,
+        "endLine": 252,
+        "cue": "두 번 따라가기; 평소보다 조금 웃는 표정",
+        "condition": "joined(nabi) AND 기존 단계 p>=100 및 syncBond 순서 AND seen(dawn2_2) AND 빙수 생환·교대 메인 완료",
+        "requiredSeen": [
+          "dawn2_2"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": false,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_cat_bond_01",
@@ -19050,7 +19395,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/cat.md",
+        "blob": "541841b8d7eb6edd22293e28186a47853b7d6538",
+        "line": 124,
+        "endLine": 147,
+        "cue": "기존 초상·지문 우선; 표정/소품/공동 동작은 구현 HOLD",
+        "condition": "joined(cat) AND 기존 syncBond 순서 p>=0",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_cat_bond_02",
@@ -19066,7 +19424,20 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/cat.md",
+        "blob": "541841b8d7eb6edd22293e28186a47853b7d6538",
+        "line": 152,
+        "endLine": 175,
+        "cue": "CG 후보: 지휘관 시점, 작은 업무 글씨와 큼직한 별 표시가 있는 수첩을 펼친 쪽지의 자랑스러운 미소. 글씨 자체를 읽어야만 이해하는 CG는 피함; 지문으로 보완. 제품 원화 기준 안경·단발·체형 유지.",
+        "condition": "joined(cat) AND 기존 syncBond 순서 p>=10",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_SCENE_MAPPING_CONFLICT"
     },
     {
       "sceneId": "br_cat_bond_03",
@@ -19080,7 +19451,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/cat.md",
+        "blob": "541841b8d7eb6edd22293e28186a47853b7d6538",
+        "line": 180,
+        "endLine": 203,
+        "cue": "CG 후보: 회의 후 수정 흔적이 가득한 종이를 내려다보며 감정을 누르는 쪽지, 혹은 마지막에 밝게 웃는 표정. 한 장의 주된 감정은 현재의 행복; 고백은 지문·표정으로 보완.",
+        "condition": "joined(cat) AND 기존 syncBond 순서 p>=30 AND isSeen(dawn1_3) (BR4 공개 가드 추가 후보)",
+        "requiredSeen": [
+          "dawn1_3"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_cat_bond_04",
@@ -19094,7 +19480,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/cat.md",
+        "blob": "541841b8d7eb6edd22293e28186a47853b7d6538",
+        "line": 208,
+        "endLine": 231,
+        "cue": "CG 후보: 꽃밭의 안전한 공터, 보라색 포인트의 사복, 안경·제품 체형 유지. 계획서로 접은 종이비행기를 날리며 환하게 웃는 쪽지 한 장. 정식 사복 디자인 및 새 공간 구현은 아트/UX 승인 후보.",
+        "condition": "joined(cat) AND 기존 syncBond 순서 p>=60 AND isSeen(dawn1_3)",
+        "requiredSeen": [
+          "dawn1_3"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_cat_bond_05",
@@ -19108,7 +19509,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/cat.md",
+        "blob": "541841b8d7eb6edd22293e28186a47853b7d6538",
+        "line": 236,
+        "endLine": 259,
+        "cue": "CG 1장 우선: 축제 조명 아래 두꺼워진 수첩을 품에 안고 지휘관을 향해 환하게 웃는 쪽지. 공동 인사·박수·손잡기는 지문으로 보완하거나 후보 구도로 검토. 지휘관 외형 확정·실명·새 발화 금지.",
+        "condition": "joined(cat) AND 기존 syncBond 순서 p>=100 AND isSeen(dawn1_3)",
+        "requiredSeen": [
+          "dawn1_3"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_sprite_bond_01",
@@ -19126,7 +19542,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/sprite.md",
+        "blob": "2af2dca989afa0b052baccca0e56b583026e6135",
+        "line": 128,
+        "endLine": 152,
+        "cue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD",
+        "condition": "joined(sprite) AND 기존 syncBond 순서 p>=0; 열람 자체로 후속 단계 차단 금지",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_sprite_bond_02",
@@ -19144,7 +19573,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/sprite.md",
+        "blob": "2af2dca989afa0b052baccca0e56b583026e6135",
+        "line": 157,
+        "endLine": 181,
+        "cue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD",
+        "condition": "joined(sprite) AND 기존 syncBond 순서 p>=10; 열람 자체로 후속 단계 차단 금지",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_sprite_bond_03",
@@ -19162,7 +19604,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/sprite.md",
+        "blob": "2af2dca989afa0b052baccca0e56b583026e6135",
+        "line": 186,
+        "endLine": 210,
+        "cue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD",
+        "condition": "joined(sprite) AND 기존 syncBond 순서 p>=30; 열람 자체로 후속 단계 차단 금지",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_sprite_bond_04",
@@ -19180,7 +19635,22 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/sprite.md",
+        "blob": "2af2dca989afa0b052baccca0e56b583026e6135",
+        "line": 215,
+        "endLine": 239,
+        "cue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD",
+        "condition": "joined(sprite) AND 기존 syncBond 순서 p>=60 AND seen(dawn1_4); 열람 자체로 후속 단계 차단 금지",
+        "requiredSeen": [
+          "dawn1_4"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_sprite_bond_05",
@@ -19198,7 +19668,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/sprite.md",
+        "blob": "2af2dca989afa0b052baccca0e56b583026e6135",
+        "line": 244,
+        "endLine": 268,
+        "cue": "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD",
+        "condition": "joined(sprite) AND 기존 syncBond 순서 p>=100; 열람 자체로 후속 단계 차단 금지",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_newt_bond_01",
@@ -19216,7 +19699,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/newt.md",
+        "blob": "f642fed7d72c093b9543d573da1c92a326f50e62",
+        "line": 126,
+        "endLine": 150,
+        "cue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD",
+        "condition": "joined(newt) AND 기존 syncBond 순서 p>=0; 열람 자체는 후속 공개 전제 아님",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_newt_bond_02",
@@ -19234,7 +19730,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/newt.md",
+        "blob": "f642fed7d72c093b9543d573da1c92a326f50e62",
+        "line": 155,
+        "endLine": 179,
+        "cue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD",
+        "condition": "joined(newt) AND 기존 syncBond 순서 p>=10; 열람 자체는 후속 공개 전제 아님",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_newt_bond_03",
@@ -19252,7 +19761,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/newt.md",
+        "blob": "f642fed7d72c093b9543d573da1c92a326f50e62",
+        "line": 184,
+        "endLine": 208,
+        "cue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD",
+        "condition": "joined(newt) AND 기존 syncBond 순서 p>=30; 열람 자체는 후속 공개 전제 아님",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_newt_bond_04",
@@ -19270,7 +19792,22 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/newt.md",
+        "blob": "f642fed7d72c093b9543d573da1c92a326f50e62",
+        "line": 213,
+        "endLine": 237,
+        "cue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD",
+        "condition": "joined(newt) AND 기존 syncBond 순서 p>=60 AND seen(dawn1_5); 열람 자체는 후속 공개 전제 아님",
+        "requiredSeen": [
+          "dawn1_5"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_newt_bond_05",
@@ -19288,7 +19825,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/newt.md",
+        "blob": "f642fed7d72c093b9543d573da1c92a326f50e62",
+        "line": 242,
+        "endLine": 266,
+        "cue": "기존 초상·지문 우선; 표정/동작/소품은 구현 HOLD",
+        "condition": "joined(newt) AND 기존 syncBond 순서 p>=100 AND 앞 단계의 기존 공개 조건 충족; 열람 자체는 후속 공개 전제 아님",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_puppy_bond_01",
@@ -19306,7 +19856,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/puppy.md",
+        "blob": "9ad5506a7d0c267012130c8f11d52da5becbf2f0",
+        "line": 124,
+        "endLine": 147,
+        "cue": "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD",
+        "condition": "joined(puppy) AND syncBond 순서 p>=0",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_puppy_bond_02",
@@ -19324,7 +19887,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/puppy.md",
+        "blob": "9ad5506a7d0c267012130c8f11d52da5becbf2f0",
+        "line": 152,
+        "endLine": 175,
+        "cue": "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD",
+        "condition": "joined(puppy) AND syncBond 순서 p>=10",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_puppy_bond_03",
@@ -19342,7 +19918,20 @@
         "implemented": false
       },
       "legacyAdoption": "manuscript cue approved; product use pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/puppy.md",
+        "blob": "9ad5506a7d0c267012130c8f11d52da5becbf2f0",
+        "line": 180,
+        "endLine": 203,
+        "cue": "기존 초상/지문 우선; 소품·표정·동작은 구현 HOLD",
+        "condition": "joined(puppy) AND syncBond 순서 p>=30",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_puppy_bond_04",
@@ -19358,7 +19947,22 @@
       ],
       "reusePlan": null,
       "legacyAdoption": "pending",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/puppy.md",
+        "blob": "9ad5506a7d0c267012130c8f11d52da5becbf2f0",
+        "line": 208,
+        "endLine": 231,
+        "cue": "입장권·드문 무표정에서 따뜻한 미소로; 불길한 예고 금지. 초상/지문 우선",
+        "condition": "joined(puppy) AND syncBond 순서 p>=60 AND seen(ending1)",
+        "requiredSeen": [
+          "ending1"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_SCENE_MAPPING_CONFLICT"
     },
     {
       "sceneId": "br_puppy_bond_05",
@@ -19372,7 +19976,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/puppy.md",
+        "blob": "9ad5506a7d0c267012130c8f11d52da5becbf2f0",
+        "line": 236,
+        "endLine": 259,
+        "cue": "빈 금고→커튼→사진 벽·일기·유리 상자→카메라; 처음부터 끝까지 밝은 표정/평소 음악. 지문에 반전 필수, 신규 아트 HOLD",
+        "condition": "joined(puppy) AND syncBond 순서 p>=100 AND seen(ending1)",
+        "requiredSeen": [
+          "ending1"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_eutteum_bond_01",
@@ -19386,7 +20005,20 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/eutteum.md",
+        "blob": "79e410043b8bf1711029a744e3d466bd155679cf",
+        "line": 143,
+        "endLine": 167,
+        "cue": "CG 후보 P1: 거대 기계/으깬 계란/온전한 계란. 표정은 진지한 불만, 안전한 생활 발명",
+        "condition": "joined(eutteum) AND syncBond 순서 p>=0 AND C2 엔딩 완료",
+        "requiredSeen": [],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_eutteum_bond_02",
@@ -19400,7 +20032,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/eutteum.md",
+        "blob": "79e410043b8bf1711029a744e3d466bd155679cf",
+        "line": 172,
+        "endLine": 196,
+        "cue": "CG 후보 P1: 해 질 녘 퍼즐이 쌓인 탁자, 입가에 즐거운 미소. 실제 퍼즐 기능 불필요",
+        "condition": "joined(eutteum) AND syncBond 순서 p>=10 AND C2 엔딩 완료",
+        "requiredSeen": [
+          "br_eutteum_bond_01"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_eutteum_bond_03",
@@ -19414,7 +20061,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/eutteum.md",
+        "blob": "79e410043b8bf1711029a744e3d466bd155679cf",
+        "line": 201,
+        "endLine": 225,
+        "cue": "CG 후보 P1: 서로 다른 두 필체의 연구 수첩. 이름/사진/친구 외형 금지",
+        "condition": "joined(eutteum) AND syncBond 순서 p>=30 AND C2 엔딩 완료",
+        "requiredSeen": [
+          "br_eutteum_bond_02"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_eutteum_bond_04",
@@ -19428,7 +20090,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/eutteum.md",
+        "blob": "79e410043b8bf1711029a744e3d466bd155679cf",
+        "line": 230,
+        "endLine": 254,
+        "cue": "CG P1: 연구 수첩과 미완 계획서. 무표정·굳은 손, 눈물/위로 강요 없음",
+        "condition": "joined(eutteum) AND syncBond 순서 p>=60 AND C2 엔딩 완료",
+        "requiredSeen": [
+          "br_eutteum_bond_03"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_eutteum_bond_05",
@@ -19442,7 +20119,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/eutteum.md",
+        "blob": "79e410043b8bf1711029a744e3d466bd155679cf",
+        "line": 259,
+        "endLine": 283,
+        "cue": "A1 핵심 CG P0: 계획서가 중심, 으뜸의 손과 오만한 미소, 지휘관 비식별 POV. 글자는 UI 별도. REVISION I의 내용/책임자 추정 금지",
+        "condition": "joined(eutteum) AND syncBond 순서 p>=100 AND C2 엔딩 완료",
+        "requiredSeen": [
+          "br_eutteum_bond_04"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": true,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_click_bond_01",
@@ -19456,7 +20148,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/click.md",
+        "blob": "790af14acb3a45d8db04cab0f1f111f57deba72f",
+        "line": 144,
+        "endLine": 168,
+        "cue": "A1 인연01 핵심 CG: 밝은 표정과 손등 갸루피스, 머리핀, 어깨 가까이의 1인칭 구도. 카메라 손/프레임 선택. 지휘관 외형 없음.",
+        "condition": "D AND S AND O; 기존 인연 1단계 실제 개방(후보)",
+        "requiredSeen": [
+          "br_click_discover"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": false,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_click_bond_02",
@@ -19470,7 +20177,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/click.md",
+        "blob": "790af14acb3a45d8db04cab0f1f111f57deba72f",
+        "line": 173,
+        "endLine": 197,
+        "cue": "A1 인연02: 무릎 또는 탁자 위 낡은 패션 잡지, 여러 색 천/장신구, 가까이 몸을 기울인 웃음. 실존 브랜드·글자 불필요.",
+        "condition": "D AND S AND O; 기존 인연 2단계 실제 개방(후보)",
+        "requiredSeen": [
+          "br_click_discover"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": false,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_click_bond_03",
@@ -19484,7 +20206,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/click.md",
+        "blob": "790af14acb3a45d8db04cab0f1f111f57deba72f",
+        "line": 202,
+        "endLine": 226,
+        "cue": "A1 인연03: 처마 바깥 빗줄기, 젖은 앞머리/물기, 빵과 예쁜 천, 솔직하게 웃는 딸깍. 실제 비 렌더러 불필요.",
+        "condition": "D AND S AND O; 기존 인연 3단계 실제 개방(후보)",
+        "requiredSeen": [
+          "br_click_discover"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": false,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_click_bond_04",
@@ -19498,7 +20235,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/click.md",
+        "blob": "790af14acb3a45d8db04cab0f1f111f57deba72f",
+        "line": 231,
+        "endLine": 255,
+        "cue": "A1 인연04 P0: 실제 같은 얼굴/은회색 짧은 머리, 진한 아이라인·립·인조 속눈썹 없는 생얼, 조금 흐트러진 헤어, 넉넉한 생활복, 얼굴을 가렸다가 부끄럽게 웃음. 연령/외형을 어린 인물처럼 변경 금지. 개인 감상용 CG, 지휘관 POV.",
+        "condition": "D AND S AND O; 기존 인연 4단계 실제 개방(후보)",
+        "requiredSeen": [
+          "br_click_discover"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": false,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     },
     {
       "sceneId": "br_click_bond_05",
@@ -19512,7 +20264,22 @@
       "assetIds": [],
       "reusePlan": null,
       "legacyAdoption": "not_applicable",
-      "approval": "HOLD"
+      "approval": "HOLD",
+      "latestSource": {
+        "path": "squad/work/base-remaster/cast/click.md",
+        "blob": "790af14acb3a45d8db04cab0f1f111f57deba72f",
+        "line": 260,
+        "endLine": 284,
+        "cue": "A1 인연05 최우선 핵심 CG: 해 질 녘의 따뜻한 역광, 성인 딸깍이 단정히 꾸민 데이트복(기존 단발/색/헤드폰은 소지 또는 목에 걸침), 뺨에 옅은 홍조, 가볍게 풀린 입꼬리와 직접 시선. 1인칭 근접 구도; 지휘관 얼굴/신체 식별 금지. 과장된 윙크·갸루피스보다 손을 내린 순간, 눈빛·거리·미소가 핵심. 셔터 전/후 2표정 파생 우선 후보. 키스·노골적 성적 묘사·고백·연인 확정 없음.",
+        "condition": "D AND S AND O; 기존 인연 5단계 실제 개방(후보)",
+        "requiredSeen": [
+          "br_click_discover"
+        ],
+        "placement": "reference_only"
+      },
+      "cueTextMatches": true,
+      "requiredSeenMatches": false,
+      "reviewDisposition": "HOLD_LATEST_SOURCE_AND_VISUAL_REVIEW"
     }
   ],
   "v13Groups": [
@@ -24733,11 +25500,10 @@
       "demandId": "demand.portrait.cat.default.neutral",
       "assetKey": "portrait.cat.default.neutral",
       "candidateAssetIds": [
-        "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968",
         "legacy.assets.town.portraits.webp.ec88e32e2344"
       ],
       "status": "HOLD",
-      "reason": "A1 portrait candidates and legacy 3x3 sheet; metadata association only, latest review and approval pending",
+      "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
       "legacySlotRefs": [
         {
           "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -24751,6 +25517,9 @@
             1
           ]
         }
+      ],
+      "conflictingCandidateAssetIds": [
+        "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968"
       ]
     },
     {
@@ -24805,11 +25574,10 @@
       "demandId": "demand.portrait.puppy.default.neutral",
       "assetKey": "portrait.puppy.default.neutral",
       "candidateAssetIds": [
-        "legacy.art.concepts.br.character.puppy.base.v02.webp.99e0da8127b6",
         "legacy.assets.town.portraits.webp.ec88e32e2344"
       ],
       "status": "HOLD",
-      "reason": "A1 portrait candidates and legacy 3x3 sheet; metadata association only, latest review and approval pending",
+      "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
       "legacySlotRefs": [
         {
           "assetId": "legacy.assets.town.portraits.webp.ec88e32e2344",
@@ -24823,6 +25591,9 @@
             2
           ]
         }
+      ],
+      "conflictingCandidateAssetIds": [
+        "legacy.art.concepts.br.character.puppy.base.v02.webp.99e0da8127b6"
       ]
     },
     {
@@ -25101,20 +25872,22 @@
     {
       "demandId": "demand.scene.br_bori_bond_03.cg.main",
       "assetKey": "scene.br_bori_bond_03.cg.main",
-      "candidateAssetIds": [
-        "legacy.art.concepts.br.character.bori.bori.rework.bond.03.v01.webp.ef4505fcc73d"
-      ],
+      "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
+      "conflictingCandidateAssetIds": [
+        "legacy.art.concepts.br.character.bori.bori.rework.bond.03.v01.webp.ef4505fcc73d"
+      ]
     },
     {
       "demandId": "demand.scene.br_bori_bond_04.cg.main",
       "assetKey": "scene.br_bori_bond_04.cg.main",
-      "candidateAssetIds": [
-        "legacy.art.concepts.br.character.bori.bori.rework.bond.04.v01.webp.3ce494a40ddd"
-      ],
+      "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
+      "conflictingCandidateAssetIds": [
+        "legacy.art.concepts.br.character.bori.bori.rework.bond.04.v01.webp.3ce494a40ddd"
+      ]
     },
     {
       "demandId": "demand.scene.br_bori_bond_05.cg.main",
@@ -25171,11 +25944,12 @@
     {
       "demandId": "demand.scene.br_cat_bond_02.cg.main",
       "assetKey": "scene.br_cat_bond_02.cg.main",
-      "candidateAssetIds": [
-        "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968"
-      ],
+      "candidateAssetIds": [],
       "status": "HOLD",
-      "reason": "legacy metadata association only; latest source/visual/technical/adoption review pending"
+      "reason": "legacy association inconsistent; conflicting candidates separated until owner review",
+      "conflictingCandidateAssetIds": [
+        "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968"
+      ]
     },
     {
       "demandId": "demand.scene.br_cat_bond_03.cg.main",
@@ -40321,14 +41095,17 @@
     "bossFrames": 132,
     "townSlots": 92,
     "legacyPortraitSlots": 9,
-    "linkedDemands": 24,
+    "linkedDemands": 21,
     "demands": 88,
     "runtimeSources": 19,
     "additionalBatchRectRecords": 61,
     "metadataMismatches": 0,
     "approvedAssets": 0,
     "approvedBindings": 0,
-    "byteVerified": 82
+    "byteVerified": 82,
+    "bondCueTextMatches": 55,
+    "bondGuardMatches": 48,
+    "sceneMappingConflicts": 4
   },
   "byteVerification": [
     {
@@ -40740,6 +41517,44 @@
       "path": "squad/art-concepts/remaster/batches/A32/city-mid-layer-v01.png",
       "w": 192,
       "h": 64
+    }
+  ],
+  "sceneMappingConflicts": [
+    {
+      "assetId": "legacy.art.concepts.br.character.bori.bori.rework.bond.03.v01.webp.ef4505fcc73d",
+      "path": "squad/art-concepts/br-character/bori/bori-rework-bond-03-v01.webp",
+      "assetSceneIds": [
+        "br_bori_bond_01"
+      ],
+      "bondSceneId": "br_bori_bond_03",
+      "source": "same production manifest: assets.sceneIds versus bondScenes.assetPaths",
+      "resolution": "HOLD; art owner correct original association after review; no automatic relabel"
+    },
+    {
+      "assetId": "legacy.art.concepts.br.character.bori.bori.rework.bond.04.v01.webp.3ce494a40ddd",
+      "path": "squad/art-concepts/br-character/bori/bori-rework-bond-04-v01.webp",
+      "assetSceneIds": [
+        "br_bori_bond_01"
+      ],
+      "bondSceneId": "br_bori_bond_04",
+      "source": "same production manifest: assets.sceneIds versus bondScenes.assetPaths",
+      "resolution": "HOLD; art owner correct original association after review; no automatic relabel"
+    },
+    {
+      "assetId": "legacy.art.concepts.br.character.cat.base.v02.webp.19e891645968",
+      "path": "squad/art-concepts/br-character/cat-base-v02.webp",
+      "assetSceneIds": [],
+      "bondSceneId": "br_cat_bond_02",
+      "source": "same production manifest: assets.sceneIds versus bondScenes.assetPaths",
+      "resolution": "HOLD; art owner correct original association after review; no automatic relabel"
+    },
+    {
+      "assetId": "legacy.art.concepts.br.character.puppy.base.v02.webp.99e0da8127b6",
+      "path": "squad/art-concepts/br-character/puppy-base-v02.webp",
+      "assetSceneIds": [],
+      "bondSceneId": "br_puppy_bond_04",
+      "source": "same production manifest: assets.sceneIds versus bondScenes.assetPaths",
+      "resolution": "HOLD; art owner correct original association after review; no automatic relabel"
     }
   ]
 }
