@@ -21,7 +21,7 @@ export const sampleContracts = {
     growth:{fields:{maxLevel:count,perLevelMultiplier:ratio}},
   },
   rules:{
-    effect:{'bullet-damage-multiplier':{levelEndpoints:pair},'approach-slow':{range:q('M'),fraction:frac,max:frac,perLevel:ratio}},
+    effect:{'bullet-damage-multiplier':{levelEndpoints:pair},'approach-slow':{range:q('M'),fraction:frac,max:frac}},
     behavior:{'walk-home':{}},
     gate:{multiply:{}},
     obstacle:{wall:{}}
