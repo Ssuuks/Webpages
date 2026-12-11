@@ -6,7 +6,7 @@
 **Freeze 미승인.** 전체 완료가 아닌 부분 수행 기록. Git clone DNS 제한으로 로컬 전체 저장소/테스트 실행 불가; 연결 도구로 실제 소스 수정 및 읽기 검증을 수행했다. 새 PR/브랜치 없음.
 
 ## 1. 범위·인벤토리
-원본 squad/ Git tree 1111개 blob을 분류했다(트리 truncated=false). 파일별 원본/후보 blob SHA 및 바이트는 `asis-refactor-inventory.json`에 있다. 이미지·원화의 본문은 열지 않았다. 분류는 처리 완료를 의미하지 않는다.
+원본 squad/ Git tree 1111개 blob을 분류했다(트리 truncated=false). 제품·검증·공급 자산 161개 파일의 원본/후보 blob SHA 및 바이트는 `asis-refactor-inventory.json`에 있다. 제외 원화 및 참고 문서 950개는 경로군·개수만 기록해 분석 인벤토리의 중복 부담을 줄였다. 이미지·원화의 본문은 열지 않았다. 분류는 처리 완료를 의미하지 않는다.
 
 | 유형 | 파일 수 |
 |---|---:|
