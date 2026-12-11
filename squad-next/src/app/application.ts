@@ -75,7 +75,9 @@ export class Application {
   /** 00 §5.1 step 4. Called once by main.ts after the catalog parsed. */
   start(): Promise<BootState> { return this.#serial(() => this.#start()); }
   /** Explicit "continue in this tab" from taken-over (never automatic). */
-  takeOver(): Promise<BootState> { return this.#serial(() => this.#start()); }
+  takeOver(): Promise<BootState> {
+    return this.#serial(async () => (this.#boot.kind === "ready" ? this.#boot : this.#start())); // already the writer
+  }
   /** From new-game-required, or from corrupt after the user confirmed the reset. Never automatic. */
   newGame(): Promise<BootState> { return this.#serial(() => this.#newGame()); }
   execute(command: UiCommand): Promise<CommandResult> { return this.#serial(() => this.#execute(command)); }
@@ -166,7 +168,8 @@ export class Application {
     if (this.#boot.kind === "taken-over") return reject("stale", "taken-over");
     if (env === null || this.#boot.kind !== "ready") return reject("busy", `boot: ${this.#boot.kind}`);
     // 3 replay
-    const prior = env.game.receipts.commands[cmd.commandId];
+    const commands = env.game.receipts.commands;                 // own keys only: "constructor" etc. are new ids
+    const prior = Object.hasOwn(commands, cmd.commandId) ? commands[cmd.commandId] : undefined;
     if (prior !== undefined) return { ok: true, receipt: prior as CommandReceipt, replayed: true };
     const handler = this.#handlers[cmd.kind] as ((g: GameState, a: Active | null, c: UiCommand, ctx: { catalog: Catalog }) => HandlerOutcome) | null;
     if (handler === null) return reject("unsupported", cmd.kind);
@@ -223,7 +226,7 @@ export class Application {
   /** CAS commit; on success swaps the cache and notifies. Returns the rejection or null. */
   async #commit(env: SaveEnvelope, next: SaveEnvelope): Promise<CommandResult | null> {
     const w = await this.#d.repo.commit(guardOf(env), next);
-    if (w.ok) { this.#env = w.value; this.#notify(); return null; }
+    if (w.ok) { this.#adopt(w.value); return null; }
     switch (w.reason) {
       case "storage-error": return reject("storage-error", null);   // cache unchanged, no success shown
       case "invalid": this.#log("commit rejected envelope as invalid"); return reject("invalid", "envelope");
@@ -231,12 +234,19 @@ export class Application {
     }
   }
 
+  /** Swap the cache to a committed envelope; ready.revision follows it (discarded is left as it was). */
+  #adopt(env: SaveEnvelope): void {
+    this.#env = env;
+    if (this.#boot.kind === "ready") this.#boot = { ...this.#boot, revision: env.revision };
+    this.#notify();
+  }
+
   /** After stale: re-read. Another writer epoch → taken-over; same epoch → adopt the stored envelope. */
   async #resync(env: SaveEnvelope): Promise<void> {
     const r = await this.#d.repo.read();
     if (r.kind === "found") {
       if (r.value.writerEpoch !== env.writerEpoch) this.#setBoot({ kind: "taken-over" });
-      else { this.#env = r.value; this.#notify(); }
+      else this.#adopt(r.value);
     } else if (r.kind === "missing") this.#setBoot({ kind: "new-game-required", reason: "no-save" }, null);
     else if (r.kind === "incompatible") this.#setBoot({ kind: "new-game-required", reason: "other-version" }, null);
     else if (r.kind === "corrupt") this.#setBoot({ kind: "corrupt", detail: r.detail }, null);

@@ -34,17 +34,26 @@ export function classifyRecord(cur: unknown): SaveRead {
   if (!p.success) return { kind: "corrupt", detail: firstIssue(p.error) };
   return { kind: "found", value: cur as SaveEnvelope };
 }
-/** takeOver(): CAS on revision+epoch; both +1. */
+/** The stored record as a current-version envelope, or null (another schemaVersion, corrupt, not an
+ * object). Writes only ever replace such a record: anything else is left for read() to classify. */
+function currentEnvelope(cur: unknown): SaveEnvelope | null {
+  const r = classifyRecord(cur);
+  return r.kind === "found" ? r.value : null;
+}
+/** takeOver(): CAS on revision+epoch; both +1. A record that is not a current-version envelope is
+ * never rewritten (DIP-02 §3.1): stale, and the caller's re-read reports incompatible/corrupt. */
 export function decideTakeOver(cur: unknown, expectedRevision: number, expectedEpoch: number): SaveWrite {
   if (cur === undefined) return reject("missing");
-  const c = cur as SaveEnvelope;
+  const c = currentEnvelope(cur);
+  if (c === null) return reject("stale");
   if (c.revision !== expectedRevision || c.writerEpoch !== expectedEpoch) return reject("stale");
   return { ok: true, value: { ...c, revision: expectedRevision + 1, writerEpoch: expectedEpoch + 1 } };
 }
 /** commit(): stale checks first (revision, epoch, active identity, +1 / fixed epoch), then validation. */
 export function decideCommit(cur: unknown, guard: WriteGuard, next: SaveEnvelope, nextValid: boolean): SaveWrite {
   if (cur === undefined) return reject("missing");
-  const c = cur as SaveEnvelope;
+  const c = currentEnvelope(cur);
+  if (c === null) return reject("stale");                       // other version / corrupt: never overwritten
   if (c.revision !== guard.revision || c.writerEpoch !== guard.writerEpoch) return reject("stale");
   let storedGuard: WriteGuard;
   try { storedGuard = guardOf(c); } catch { return reject("stale"); }
@@ -64,23 +73,37 @@ export function createIdbRepository(options: IdbRepositoryOptions = {}): IdbSave
   const dbName = options.dbName ?? SAVE_DB_NAME;
   const factory = options.factory ?? indexedDB;
   let dbPromise: Promise<IDBDatabase> | null = null;
+  let dbOpen: IDBDatabase | null = null;
+
+  /** Drop a connection that can no longer serve transactions; the next call opens a new one. */
+  function forget(db: IDBDatabase): void {
+    if (dbOpen !== db) return;
+    dbOpen = null;
+    dbPromise = null;
+    try { db.close(); } catch { /* already closed */ }
+  }
 
   function open(): Promise<IDBDatabase> {
     if (dbPromise) return dbPromise;
+    let failed = false;
     const p = new Promise<IDBDatabase>((resolve, rejectOpen) => {
+      const fail = (e: unknown) => { failed = true; rejectOpen(e); };
       let req: IDBOpenDBRequest;
-      try { req = factory.open(dbName, SAVE_DB_VERSION); } catch (e) { rejectOpen(e); return; }
+      try { req = factory.open(dbName, SAVE_DB_VERSION); } catch (e) { fail(e); return; }
       req.onupgradeneeded = () => {
         const db = req.result;
         if (!db.objectStoreNames.contains(SAVE_STORE)) db.createObjectStore(SAVE_STORE);
       };
       req.onsuccess = () => {
         const db = req.result;
-        db.onversionchange = () => { db.close(); dbPromise = null; };
+        if (failed || dbPromise !== p) { db.close(); return; } // late success after blocked, or close() meanwhile
+        dbOpen = db;
+        db.onversionchange = () => forget(db);
+        db.onclose = () => forget(db);                         // closed abnormally by the browser
         resolve(db);
       };
-      req.onerror = () => rejectOpen(req.error ?? new Error("indexedDB.open failed"));
-      req.onblocked = () => rejectOpen(new Error("indexedDB.open blocked"));
+      req.onerror = () => fail(req.error ?? new Error("indexedDB.open failed"));
+      req.onblocked = () => fail(new Error("indexedDB.open blocked"));
     });
     dbPromise = p;
     p.catch(() => { if (dbPromise === p) dbPromise = null; });
@@ -93,7 +116,11 @@ export function createIdbRepository(options: IdbRepositoryOptions = {}): IdbSave
     try { db = await open(); } catch (e) { return { ok: false, detail: describe(e) }; }
     return new Promise<TxOut<T>>(resolve => {
       let t: IDBTransaction;
-      try { t = db.transaction(SAVE_STORE, mode); } catch (e) { resolve({ ok: false, detail: describe(e) }); return; }
+      try { t = db.transaction(SAVE_STORE, mode); } catch (e) {
+        forget(db);                                              // e.g. InvalidStateError: connection closing
+        resolve({ ok: false, detail: describe(e) });
+        return;
+      }
       let has = false;
       let value: T | undefined;
       let settled = false;
@@ -128,6 +155,7 @@ export function createIdbRepository(options: IdbRepositoryOptions = {}): IdbSave
     close(): void {
       const p = dbPromise;
       dbPromise = null;
+      dbOpen = null;
       p?.then(db => db.close(), () => undefined);
     },
     async read(): Promise<SaveRead> {
