@@ -65,14 +65,14 @@ event: "discover"
 condition: "C1-P06 승리 파티 실제 귀환 후; 정착 표시 전"
 requiredJoins: []
 requiredSeen: []
-cycleLStars: "C1 엔딩 귀환·축하 이후; 전투 소유 불필요"
+cycleLStars: "C1 L20 승리·귀환·축하 이후; 전투 소유 불필요"
 location: "축하 파티 광장"
-cast: ["narr","eutteum"]
+cast: ["narr","eutteum","newt"]
 purpose: "당대 최고의 지성"
 conflictActionDecision: ["승리 파티 조명 관찰","으뜸이 자발적으로 거처 요청","지휘관이 처음부터 작업 공간 제공"]
-lines: [{"who":"narr","text":"승리 축하 파티. 보라색 머리의 여성이 파티에 쓰인 조명을 살피다 지휘관 쪽으로 걸어온다."},{"who":"eutteum","text":"광량의 편차가 상당하군. 축하 행사의 미학적 완성도에는 개선의 여지가 있어."},{"who":"narr","text":"그녀가 조명 하나를 바로잡고 밝아진 광장을 만족스럽게 본다."},{"who":"eutteum","text":"으뜸. 명실상부한 당대 최고의 지성이자 발명가. 영광인 줄 알아."},{"who":"eutteum","text":"내 연구를 계속할 장소가 필요해. 네 마을이면 적합하겠군."},{"who":"narr","text":"지휘관은 망설임 없이 작업 공간을 가리킨다."},{"who":"eutteum","text":"합리적인 판단이야. 적어도 의사결정권자의 지적 수준은 기대해 볼 만하겠어."}]
+lines: [{"who":"narr","text":"승리 축하 파티. 보라색 머리의 여성이 파티에 쓰인 조명을 살피다 지휘관 쪽으로 걸어온다."},{"who":"eutteum","text":"광량의 편차가 상당하군. 축하 행사의 미학적 완성도에는 개선의 여지가 있어."},{"who":"narr","text":"그녀가 조명 하나를 바로잡고 밝아진 광장을 만족스럽게 본다."},{"who":"eutteum","text":"으뜸. 명실상부한 당대 최고의 지성이자 발명가. 영광인 줄 알아."},{"who":"eutteum","text":"내 연구를 계속할 장소가 필요해. 네 마을이면 적합하겠군."},{"who":"narr","text":"지휘관은 망설임 없이 작업 공간을 가리킨다."},{"who":"eutteum","text":"합리적인 판단이야. 적어도 의사결정권자의 지적 수준은 기대해 볼 만하겠어."},{"who":"newt","text":"저 조명 내가 단 건데?"}]
 cue: "A1 개인 등장 컷/조명; 지휘관 비식별. 메인 축하 군중은 A2"
-estimatedReadingSeconds: 37
+estimatedReadingSeconds: 39
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
 variants: "현장·표정 미지원 시 초상/지문. 실제 조건 불충족 시 미표시."
 crossReview: ["총괄","엔진","UX"]
