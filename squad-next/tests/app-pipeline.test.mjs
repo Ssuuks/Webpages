@@ -236,3 +236,54 @@ test("Q02: command receipts are pruned to COMMAND_RECEIPT_KEEP by ascending revi
   for (const gone of ["k1", "k2", "k3"]) assert.ok(!ids.includes(gone));
   assert.ok(ids.includes(`k${COMMAND_RECEIPT_KEEP + 3}`));
 });
+
+test("replay: only own receipts count — inherited names (constructor, toString, __proto__, …) are new commands", async () => {
+  const { app, repo } = await readyApp({ handlers: { ...allNull, "set-loadout": setLeader } });
+  for (const id of ["constructor", "toString", "hasOwnProperty", "valueOf", "__proto__"]) {
+    const writes = repo.calls.writes;
+    const cmd = loadoutCmd(app, "hero", { commandId: id });
+    const r = await app.execute(cmd);
+    assert.equal(r.ok, true, id);
+    assert.equal(r.replayed, false, id);
+    assert.equal(r.receipt.commandId, id);
+    assert.equal(repo.calls.writes, writes + 1, id);
+    assert.ok(Object.hasOwn(app.envelope().game.receipts.commands, id), id);
+    assert.deepEqual(repo.peek(), app.envelope(), id);       // survives the store round trip
+    assert.deepEqual(await app.execute(cmd), { ok: true, receipt: r.receipt, replayed: true }, id);
+    assert.equal(repo.calls.writes, writes + 1, id);
+  }
+});
+
+test("boot.revision follows the committed envelope (commit and same-epoch resync)", async () => {
+  const { app, repo } = await readyApp({ handlers: { ...allNull, "set-loadout": setLeader } });
+  assert.equal((await app.execute(loadoutCmd(app))).ok, true);
+  assert.equal(app.boot().kind, "ready");
+  assert.equal(app.boot().revision, app.envelope().revision);
+  // the stored envelope moved on under the same writer epoch → stale, then the cache adopts it
+  const moved = { ...repo.peek(), revision: app.envelope().revision + 1 };
+  repo.poke(moved);
+  assert.equal((await app.execute(loadoutCmd(app))).reason, "stale");
+  assert.deepEqual(app.envelope(), moved);
+  assert.equal(app.boot().revision, moved.revision);
+});
+
+test("takeOver() in ready is a no-op: no write, writer epoch unchanged", async () => {
+  const { app, repo } = await readyApp();
+  const before = repo.peek();
+  const writes = repo.calls.writes;
+  assert.deepEqual(await app.takeOver(), app.boot());
+  assert.equal(app.boot().kind, "ready");
+  assert.equal(repo.calls.writes, writes);
+  assert.deepEqual(repo.peek(), before);
+});
+
+test("version boundary mid-session: another tab stored another schemaVersion → stale, other-version, record untouched", async () => {
+  const { app, repo } = await readyApp({ handlers: { ...allNull, "set-loadout": setLeader } });
+  const e = app.envelope();
+  const foreign = { ...e, schemaVersion: 2 };                 // same revision, epoch and active
+  repo.poke(foreign);
+  const r = await app.execute(loadoutCmd(app));
+  assert.equal(r.ok, false); assert.equal(r.reason, "stale");
+  assert.deepEqual(app.boot(), { kind: "new-game-required", reason: "other-version" });
+  assert.deepEqual(repo.peek(), foreign);
+});
