@@ -194,8 +194,9 @@ update (tick 13, 보스 생존 시):
 처치: hp ≤ 0 → boss-defeat cue, phase won
 ```
 - 레거시에서 옮기지 않는 것: 분노 ×1.25 걷기·×0.8 내려찍기(카탈로그 필드 없음), 개편 판 넉백(BOSS_KNOCK)·돌진 막기(CH.block/push), 칸(lane) 맞춤 구역(구역 폭은 데이터), 질주 중 칸 중앙으로의 x 이동.
+- 회피 가능성(2026-12-11, PR #261·#268 ⑦ 검토 P1-5; 사용자 방향 "공격 판정의 공정성"): 예고 시간이 길어도 출구가 없으면 피할 수 없다. 레거시는 칸 구조로 늘 한 칸을 남겼다(넓은 내려찍기도 가장자리 한 칸, L5826~5841). 새 제품은 폭이 데이터이므로 runner factory(create·restore 공통)가 시작 전에 검사한다. troopCap 병력의 R(최대 몸 크기)에서 각 공격의 분대 중심 피격 폭 W가 `W + 2·0.01 ≤ 2·edge`(fairWarn 출구 여유 0.01 m, L166~180)가 아니면 그 코스를 거절한다. W = slam `width + 2·SLAM_EDGE·R`, charge `2·hitHalfWidth + 2·SLAM_EDGE·R`, barrage `2·(radius + hitHalf(R))`. 이 폭이면 구역이 길 어디에 놓여도 한쪽 출구가 길 안에 남는다(대상 x가 길 끝으로 잘려도 성립). R은 병력에 따라 커지기만 하므로 최댓값 하나로 충분하다. 콘텐츠 검사는 같은 판정을 R = RADIUS_CAP으로 쓸 수 있다.
 - 종료 보장: walkSpeed > 0이면 보스가 반드시 분대에 붙어 밟기로 병력이 줄고, maxTicks도 있다. walkSpeed = 0인 보스는 분대 총의 사거리가 `lengthM − arenaZ − radius` 이상이어야 시작한다(runner factory 거절).
-- 투영(§8): 보스 엔티티에 `warn`(예고 중인 공격 종류), `warnZones`(분대 중심 기준 맞는 범위 [x0, x1]를 ±edge로 자른 것과 판정까지 남은 초 — slam/charge 1개, barrage 날아가는 탄마다 1개; 레거시 slamZone L150 "화면도 이 범위를 그린다"), `shield`(남은 초, absorbFrac) 또는 null, `action`(walk/hold/dash/stun/clash).
+- 투영(§8): 보스 엔티티에 `warn`(예고 중인 공격 종류), `warnZones`(분대 중심 기준 맞는 범위 [x0, x1]를 ±edge로 자른 것과 판정까지 남은 초 — charge 예고 중에는 남은 예고 + 지금 분대 기준 질주 거리 / speed, 질주 중에는 남은 거리 / speed로 끊김 없이 줄어든다; slam/charge 1개, barrage 날아가는 탄마다 1개; 레거시 slamZone L150 "화면도 이 범위를 그린다"), `shield`(남은 초, absorbFrac) 또는 null, `action`(walk/hold/dash/stun/clash).
 - 보스 이름/외형/컷인은 표현(DIP-09). 처치 후 연출 장면은 after-win scene(데이터)이며 전투는 결과만 만든다(BT04: “실제 보스 상태/격파 결과와 후속 컷 일치”).
 
 ## 6. 키트 효과 의미 (BT03/GR01) — 수치는 데이터, 의미는 여기서 고정
