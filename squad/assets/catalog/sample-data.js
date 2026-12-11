@@ -11,11 +11,11 @@ export function representativeDefinitions() {
     d('effect','horn-bullet-damage','roster.js#HEROES.mungchi.num.dmg',{rule:{kind:'bullet-damage-multiplier',levelEndpoints:[1.12,1.25]}}),
     d('enemy','grunt','core.js#FOE_BASE.grunt/foesUpdate',{behavior:{kind:'walk-home'},radius:q(.42,'M'),speed:q(3.2,'MPerSec'),home:q(.9,'MPerSec'),homeDist:q(24,'M')}),
     d('gate','mul','core.js#UNLOCK/applyOp',{rule:{kind:'multiply'},introducedAt:2}),
-    d('obstacle','wall','core.js#UNLOCK/addWall',{rule:{kind:'wall'},introducedAt:3}),
+    d('obstacle','wall','core.js#UNLOCK/wallProp',{rule:{kind:'wall'},introducedAt:3}),
     // Availability subset, NOT an authored encounter layout. G01 retains seed generation.
     d('stage','campaign-3','core.js#UNLOCK/buildLevel',{level:3,enemyIds:['enemy:grunt'],gateIds:['gate:mul'],obstacleIds:['obstacle:wall']}),
     d('facility','lamp','facilities.js#FACILITY_TRIAL.lamp',{effects:['effect:lamp-slow'],growthId:'growth:lamp',auto:.035,hp:.1}),
-    d('effect','lamp-slow','facilities.js#facilityMoveRate',{rule:{kind:'approach-slow',range:q(12,'M'),fraction:.2,max:.45,perLevel:.2}}),
+    d('effect','lamp-slow','facilities.js#facilityMoveRate',{rule:{kind:'approach-slow',range:q(12,'M'),fraction:.2,max:.45}}),
     d('growth','lamp','facilities.js#level/facilityMoveRate',{maxLevel:3,perLevelMultiplier:.2}),
   ];
 }
