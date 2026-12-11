@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   base: "./",
-  publicDir: "public", // catalog.json + adopted assets (DIP-01 §4-9); absent until V0-03
+  publicDir: "public", // catalog.json (committed) + assets/ (copied from the lock by asset-audit --sync, gitignored)
   build: {
     outDir: "dist",
     emptyOutDir: true,
@@ -13,4 +13,6 @@ export default defineConfig({
     rollupOptions: { input: "index.html" },
   },
   server: { port: 5173, strictPort: true },
+  // DIP-01 §5: a release build refuses a dev-profile catalog (provisional data) at load time.
+  define: { __SQUAD_RELEASE__: JSON.stringify(process.env.SQUAD_NEXT_RELEASE === "1") },
 });
