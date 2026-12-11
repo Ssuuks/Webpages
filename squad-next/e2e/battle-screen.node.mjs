@@ -184,3 +184,34 @@ test("DIP-09 §7 390×844: discarded notice shows once; taken-over continues onl
     await b.page.waitForFunction(() => window.__boot.calls.includes("takeOver"));
   } finally { await b.ctx.close(); }
 });
+
+test("V0-07 keyboard: Space on resume is native; no paused skill leaks into the run", async () => {
+  const { page, ctx, errors } = await open("/e2e/harness/battle.html");
+  try {
+    await waitTicks(page, 10);
+    await page.getByTestId("hud-pause").focus();
+    await page.keyboard.press("Space");
+    await page.waitForFunction(() => window.__battle.state === "paused");
+    const t0 = await read(page, "ticks");
+    await page.getByTestId("hud-resume").focus();
+    await page.keyboard.press("Space");
+    await waitTicks(page, t0 + 5);
+    assert.equal(await read(page, "skillUses"), 0, "resume is not a skill");
+    await page.getByTestId("hud-pause").focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => window.__battle.state === "paused");
+    const t1 = await read(page, "ticks");
+    await page.evaluate(() => document.activeElement.blur());
+    await page.keyboard.press("Space");
+    assert.equal(await read(page, "ticks"), t1);
+    await page.getByTestId("hud-resume").click();
+    await waitTicks(page, t1 + 5);
+    assert.equal(await read(page, "skillUses"), 0, "paused background Space must not leak");
+    await page.getByTestId("hud-skill").focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => window.__battle.skillUses === 1);
+    await page.waitForTimeout(100);
+    assert.equal(await read(page, "skillUses"), 1, "keyboard skill activates exactly once");
+    assert.deepEqual(errors, []);
+  } finally { await ctx.close(); }
+});
