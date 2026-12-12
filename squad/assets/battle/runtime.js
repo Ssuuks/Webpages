@@ -8,7 +8,7 @@ import { EDGE } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session } from './l2/engine.js';
-import { BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
+import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
@@ -16,7 +16,7 @@ import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
 
-export const BATTLE_STATE_VERSION = 2;
+export const BATTLE_STATE_VERSION = 4;
 /** Follow-up rounds per tick after C3 (§5 R8, provisional). Remaining follow-ups go to deferred[]. */
 export const FOLLOW_MAX = 4;
 /** Event activations per tick (deferred at R6a + follow-up rounds; §6.13 budget, provisional). */
@@ -32,8 +32,10 @@ const COMMANDS = {
   choose: ['offer'], grantTroops: ['run', 'arena', 'offer'], setWeapon: ['run', 'arena', 'offer'], addSpecial: ['run', 'arena', 'offer'],
   beginSegment: ['run', 'offer'], enterArena: ['run', 'offer'], abort: ['run', 'arena', 'offer'], openOffer: ['run', 'arena'],
   setMods: ['run', 'arena', 'offer'], levelSpecial: ['run', 'arena', 'offer'],
-  // Closed set from §4.3; the defence front (G03) and card reroll (G02) are not engine work of E05-A and reject explicitly.
-  setFront: [], reroll: [],
+  // E05-B/C Runtime boundaries only (§8): setFront{hold} is the defence front input (G03 owns the defence policy);
+  // reroll{offerId, choices} replaces the open offer's choices with the typed commands a mode policy returned (G02 owns
+  // cards/economy); facility{index, active} switches a facility READY <-> INACTIVE (G03/M03 own repair/records).
+  setFront: ['run', 'offer'], reroll: ['offer'], facility: ['run', 'arena', 'offer'],
 };
 const bad = (f, m) => { throw new ValidationError(f, m); };
 const STATE_KEYS = ['clock', 'squad', 'field', 'foes', 'forces', 'raidFac', 'mods', 'mode', 'stats', 'rng', 'nextId', 'deferred', 'pendingFacts', 'registry', 'tombstones', 'diagnostics'].sort().join(',');
@@ -64,13 +66,31 @@ function defOf(content, id, ns) {
 /** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
 function admitStage(s, content, f) {
   if (!s || typeof s !== 'object') bad(f, 'object required');
-  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ'].includes(k)) bad(f + '.' + k, 'unknown');
+  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ', 'walls', 'pads', 'winds', 'zones'].includes(k)) bad(f + '.' + k, 'unknown');
   if (!(s.speed >= 0) || !Number.isFinite(s.speed)) bad(f + '.speed', 'nonnegative');
   const sorted = (list, g) => { if (!Array.isArray(list)) bad(g, 'array'); list.forEach((x, i) => { if (!x || !Number.isFinite(x.z) || (i && x.z < list[i - 1].z)) bad(g, 'sorted by z'); }); };
   sorted(s.rows, f + '.rows'); sorted(s.foes, f + '.foes'); sorted(s.props, f + '.props');
-  for (const r of s.rows) { if (!Array.isArray(r.cells) || !r.cells.length) bad(f + '.rows', 'cells'); for (const cell of r.cells) if (!['add', 'mul', 'div', 'unit'].includes(cell.op) || !Number.isFinite(cell.value) || !(cell.x1 >= cell.x0) || (cell.op === 'div' && !(cell.value > 0)) || (cell.op === 'mul' && !(cell.value >= 0))) bad(f + '.rows', 'gate cell'); }
-  for (const x of s.foes) { defOf(content, x.def, 'bfoe'); if (!Number.isFinite(x.x)) bad(f + '.foes', 'x'); }
-  for (const x of s.props) { defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); }
+  for (const r of s.rows) {
+    if (!Array.isArray(r.cells) || !r.cells.length) bad(f + '.rows', 'cells');
+    for (const cell of r.cells) {
+      if (!['add', 'mul', 'div', 'unit'].includes(cell.op) || !Number.isFinite(cell.value) || !(cell.x1 >= cell.x0) || (cell.op === 'div' && !(cell.value > 0)) || (cell.op === 'mul' && !(cell.value >= 0))) bad(f + '.rows', 'gate cell');
+      // E05-B shot-changed cell: every `per` damage moves the value by `step` toward `cap` (add/mul only).
+      const sh = cell.shot;
+      if (sh !== undefined && (!sh || !['add', 'mul'].includes(cell.op) || Object.keys(sh).sort().join(',') !== 'cap,per,step' || !(sh.per > 0) || !Number.isFinite(sh.per)
+        || !Number.isFinite(sh.step) || sh.step === 0 || !Number.isFinite(sh.cap) || (sh.step > 0 ? sh.cap < cell.value : sh.cap > cell.value) || (cell.op === 'mul' && sh.cap < 0))) bad(f + '.rows', 'shot cell');
+    }
+  }
+  for (const x of s.foes) { defOf(content, x.def, 'bfoe'); if (!Number.isFinite(x.x)) bad(f + '.foes', 'x'); if (x.at !== undefined && !(x.at >= 0 && Number.isFinite(x.at))) bad(f + '.foes', 'at >= 0'); }
+  const band = (list, g, extra) => {
+    if (list === undefined) return;
+    if (!Array.isArray(list)) bad(g, 'array');
+    list.forEach((x, i) => { if (!x || !Number.isFinite(x.z0) || !Number.isFinite(x.z1) || x.z1 < x.z0 || (i && x.z0 < list[i - 1].z0)) bad(g, 'z0 <= z1, sorted by z0'); extra(x); });
+  };
+  band(s.walls, f + '.walls', w => { if (!(Math.abs(w.x) < EDGE)) bad(f + '.walls', 'x inside the road'); });
+  band(s.pads, f + '.pads', w => { if (!(w.mul >= 0 && w.mul <= 10)) bad(f + '.pads', 'mul in [0, 10]'); });
+  band(s.winds, f + '.winds', w => { if (!(Math.abs(w.vx) <= 20)) bad(f + '.winds', '|vx| <= 20'); });
+  band(s.zones, f + '.zones', w => { defOf(content, w.def, 'bzone'); if (!Number.isFinite(w.x0) || !Number.isFinite(w.x1) || w.x1 < w.x0) bad(f + '.zones', 'x0 <= x1'); });
+  for (const x of s.props) { defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); }
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
   return s;
@@ -87,7 +107,13 @@ function admitConfig(c, content) {
   if (!l || !Array.isArray(l.specials) || !Array.isArray(l.facilities) || !Number.isSafeInteger(l.specialCap) || l.specialCap < 0) bad('config.loadout', 'specials/facilities/specialCap');
   if (l.specials.length > l.specialCap) bad('config.loadout.specials', 'exceeds specialCap');
   l.specials.forEach(k => defOf(content, k, 'bspecial'));
-  l.facilities.forEach(f => { defOf(content, f.def, 'bfacility'); if (!Number.isFinite(f.x) || !Number.isFinite(f.z)) bad('config.loadout.facilities', 'x/z'); });
+  l.facilities.forEach(f => {
+    defOf(content, f.def, 'bfacility');
+    if (!Number.isFinite(f.x) || !Number.isFinite(f.z)) bad('config.loadout.facilities', 'x/z');
+    if (Object.keys(f).some(k => !['def', 'x', 'z', 'level', 'active'].includes(k))) bad('config.loadout.facilities', 'def/x/z/level/active');
+    if (f.level !== undefined && !(Number.isSafeInteger(f.level) && f.level >= 1 && f.level <= BD.MAX_FAC_LEVEL)) bad('config.loadout.facilities', 'level 1..' + BD.MAX_FAC_LEVEL);
+    if (f.active !== undefined && typeof f.active !== 'boolean') bad('config.loadout.facilities', 'active boolean');
+  });
   if (new Set(l.specials).size !== l.specials.length) bad('config.loadout.specials', 'one roster entry per special kind (levels, not copies)');
   if (l.hero !== undefined) defOf(content, l.hero, 'bhero');
   if (l.supports !== undefined && (!Array.isArray(l.supports) || l.supports.length > 4 || new Set(l.supports).size !== l.supports.length)) bad('config.loadout.supports', 'up to 4 distinct supports');
@@ -111,8 +137,8 @@ export function createBattle({ config, content, ports = {} }) {
   const st = {
     clock: { tick: 0, t: 0, phase: 'run', endT: 0, cause: null, epoch: 0 },
     squad: BS.createSquad(sqDef, 0, 0),
-    field: BF.createField(), foes: BE.createFoes(), forces: { body: null, hero: null, supports: [], sources: [] }, raidFac: { list: [] },
-    mods: [], mode: { offer: null, reached: false }, stats: { damage: {}, kills: {}, healing: {}, events: 0 },
+    field: BF.createField(), foes: BE.createFoes(), forces: { body: null, hero: null, supports: [], sources: [] }, raidFac: BD.createRaidFac(),
+    mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0 }, stats: { damage: {}, kills: {}, healing: {}, events: 0 },
     rng: { ai: rng('ai'), field: rng('field'), squad: rng('squad') }, nextId: 1, deferred: [], pendingFacts: [], registry: {}, tombstones: {},
     diagnostics: { droppedDeferred: 0, saturated: 0, ignoredTerminalCmds: 0, hookRejected: 0, rootFallback: 0 },
   };
@@ -154,6 +180,7 @@ function runtime(cfg, content, st0, l20, ports) {
     cue: c => cues.push(c),
     at: point => contributions(point),
     kitAction: (a, k, d) => kitAction(a, k, d),
+    fieldCheck: a => BF.fieldAction(ctx, a, true),
   };
   // ---------- modifiers (§7.6): instances {mod, owner, src, lv, left, uses} in BR `mods`; pipelines are derived per read ----------
   // The effect id (mod) and the granting source (src) are separate: one instance per (mod, owner, src). The same mod from
@@ -195,7 +222,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }
   }
   /** BS stage pipe: contributions + BD loss links (§7.1 stages 4/5). */
-  const pipe = () => ({ at: contributions, use: useMod, tick: S.st.clock.tick, absorb: (u, k) => BD.absorbLoss(ctx, u, k), onLoss: (u, r, p) => BD.onSquadLoss(ctx, u, r, p) });
+  const pipe = () => ({ at: contributions, use: useMod, tick: S.st.clock.tick, absorb: (u, k) => BD.absorbLoss(ctx, u, k), onLoss: () => {} });
   // ---------- kit actions (§7.2) ----------
   // A timed modifier from a cast is owned by the casting kit (src = its def id): a second cast of the same kit refreshes
   // it, another kit granting the same mod is a separate instance.
@@ -205,7 +232,11 @@ function runtime(cfg, content, st0, l20, ports) {
       upsertMod(a.mod, 'skill', k.def, a.lv ?? 1, a.duration ?? (d.duration || null) ?? m.duration ?? null, m.uses ?? null);
       cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill', src: k.def });
     } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, a.n, 'skill', sqDef, pipe());
-    else if (a.kind === 'recruitSpecial') {
+    else if (a.kind === 'fieldAction') {
+      // The cast pre-check (fieldCheck) already admitted it; nothing changed between the check and here.
+      const why = BF.fieldAction(ctx, a, false);
+      if (why) fault('fieldAction changed between its pre-check and its apply: ' + why);
+    } else if (a.kind === 'recruitSpecial') {
       // A recruit that cannot add, level or fall back is skipped (the cast already happened); nothing is half-applied.
       try { acquire(a.special); } catch (e) { if (!(e instanceof Reject)) throw e; cues.push({ kind: 'recruit', special: a.special, ok: false, reason: e.reason }); }
     }
@@ -248,7 +279,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const evs = S.l2.drainEvents();
       if (evs.length) distribute(evs);
       if (first && post) { first = false; post(); continue; }
-      if (!evs.length) return S.st.squad.wiped;
+      if (!evs.length) { BD.pruneMarks(ctx); return S.st.squad.wiped; }
     }
     fault('barrier did not settle');
   }
@@ -276,7 +307,8 @@ function runtime(cfg, content, st0, l20, ports) {
       }
       const u = units.get(key);
       if (u) u.amount += ev.amount;
-      else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb) });
+      else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
+        x: S.l2.entity(ev.src)?.x ?? sq.x });
     });
     for (const u of units.values()) {
       if (sq.wiped) break;
@@ -288,24 +320,48 @@ function runtime(cfg, content, st0, l20, ports) {
     evs.forEach((ev, i) => {
       const who = roles[i];
       if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef, pipe()); }
-      else if (ev.type === 'damage') { const k = who.creditRole ?? who.role, d = roleRec(ev.tgt).def; const m = st.stats.damage[k] ??= {}; m[d] = (m[d] ?? 0) + ev.amount; }
+      else if (ev.type === 'port' && ev.mode === 'damage' && (!body || ev.tgt !== body.l2)) BF.onPort(ctx, ev);
+      else if (ev.type === 'damage') {
+        const k = who.creditRole ?? who.role, d = roleRec(ev.tgt).def; const m = st.stats.damage[k] ??= {}; m[d] = (m[d] ?? 0) + ev.amount;
+        if (who.kind === 'facility') BD.credit(ctx, who, ev.amount);
+        if (roleRec(ev.tgt).kind === 'boss') BE.onBossDamage(ctx, ev.amount);
+      }
       else if (ev.type === 'heal') { const k = who.creditRole ?? who.role, d = roleRec(ev.tgt).def; const m = st.stats.healing[k] ??= {}; m[d] = (m[d] ?? 0) + ev.amount; }
       else if (ev.type === 'kill') {
         const k = who.creditRole ?? who.role, tgt = roleRec(ev.tgt);
         const m = st.stats.kills[k] ??= {}; m[tgt.def] = (m[tgt.def] ?? 0) + 1;
         tomb(ev.tgt);
-        const fe = BE.onKill(ctx, ev.tgt);
-        if (fe === 'boss') tickFacts.push({ kind: 'bossDown', def: tgt.def });
-        const pf = BF.onKill(ctx, ev.tgt, k);
+        // E05-B: death behaviour reads the kill point (L2 kill x/z, captured before R7 removal) and the killer role.
+        const fe = BE.onKill(ctx, ev, k);
+        if (fe?.boss) tickFacts.push({ kind: 'bossDown', def: tgt.def });
+        if (fe && !sq.wiped) followups.push(...fe.payloads);
+        const pf = BF.onKill(ctx, ev, k);
         if (pf?.payload && !sq.wiped) followups.push(pf.payload);
-        cues.push({ kind: 'kill', tgt: ev.tgt, role: k });
+        if (pf?.reward && !sq.wiped) reward(pf.reward);
+        cues.push({ kind: 'kill', tgt: ev.tgt, role: k, x: ev.x, z: ev.z });
       } else if (ev.type === 'retire') { delete st.tombstones[ev.src]; delete st.registry[ev.src]; }
       else if (ev.type === 'saturated') st.diagnostics.saturated++;
     });
   }
 
+  /** Crate / cage reward (BF data): troops through the gain path, a special through the acquisition rules (a refused
+   *  acquisition is skipped and reported). */
+  function reward(r) {
+    if (r.kind === 'troops') BS.applyGain(S.st.squad, r.n, 'crate', sqDef, pipe());
+    else if (r.kind === 'lose') BS.applyGate(S.st.squad, 'add', -r.n, sqDef, pipe());
+    else if (r.kind === 'none') { /* empty box */ }
+    else try { acquire(r.special); } catch (e) { if (!(e instanceof Reject)) throw e; cues.push({ kind: 'recruit', special: r.special, ok: false, reason: e.reason }); }
+    cues.push({ kind: 'reward', what: r.kind });
+  }
   // ---------- event activation (§6.13): temporary typed source -> activate -> remove, attribution via registry ----------
+  // A spawn payload (death split / boss summon) has no source: BE spawns its children at the payload point.
   function runEvent(p) {
+    if (p.kind === 'spawn') {
+      const n = BE.spawnChildren(ctx, p);
+      S.st.stats.events++; eventsThisTick++;
+      cues.push({ kind: 'event', what: 'spawn', x: p.x, z: p.z, ok: true, n });
+      return;
+    }
     const l2id = S.l2.spawn({ label: p.role, team: p.team, defense: 'human', vitals: 'port', portAffinity: 'none', x: p.x, z: p.z, r: 0.1,
       attack: p.attack, attackSpeed: 1, moveSpeed: 0, killable: false, displaceable: false, hittable: false, guidance: 'none',
       abilities: [{ ability: p.ability, auto: false }], reactions: [] });
@@ -342,9 +398,12 @@ function runtime(cfg, content, st0, l20, ports) {
     if (c.phase === 'offer') return;
     c.tick++; c.t += DT; // R1
     tickFacts = []; followups = []; eventsThisTick = 0;
-    const sq = st.squad, prevZ = sq.z;
-    // R2 squad: move, R once per tick, shape only when it changes (S1), companions follow.
-    BS.moveSquad(sq, input, c.phase === 'arena' ? 0 : ctx.stage.speed, finiteProduct(contributions('move.mul').map(x => x.v), MOVE_MUL_LIMIT));
+    const sq = st.squad, prevZ = sq.z, prevX = sq.x;
+    // R2 squad: move (pads scale the forward speed; a held defence front stops it), wind and dividers (BF), R once per
+    // tick, shape only when it changes (S1), companions follow.
+    const fwd = c.phase === 'arena' || st.mode.front?.hold ? 0 : ctx.stage.speed * BF.forwardMul(ctx);
+    BS.moveSquad(sq, input, fwd, finiteProduct(contributions('move.mul').map(x => x.v), MOVE_MUL_LIMIT));
+    for (const k of BF.constrainSquad(ctx, prevX)) cues.push(k);
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
     if (!BS.sameShape(shape, S.l2.entity(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
     sq.shapeN = sq.n;
@@ -355,23 +414,43 @@ function runtime(cfg, content, st0, l20, ports) {
   }
   function live(input, R, prevZ) {
     const st = S.st, sq = st.squad;
-    // R3 field: number gates (BS 'gate' path), prop window.
-    for (const g of BF.crossGates(ctx, prevZ)) { BS.applyGate(sq, g.op, g.value, sqDef, pipe()); cues.push({ kind: 'gate', op: g.op, value: g.value, n: sq.n }); }
+    // R3 field: number gates (BS 'gate' path; gate.bonus through the gain path), windows, prop motion and triggers.
+    for (const g of BF.crossGates(ctx, prevZ)) {
+      BS.applyGate(sq, g.op, g.value, sqDef, pipe());
+      if (g.bonus > 0) BS.applyGain(sq, g.bonus, 'rally', sqDef, pipe());
+      cues.push({ kind: 'gate', op: g.op, value: g.value, n: sq.n });
+    }
     if (sq.wiped) return end();
-    BF.propWindow(ctx);
+    BF.gateWindow(ctx); BF.propWindow(ctx); BF.zoneWindow(ctx);
+    followups.push(...BF.moveProps(ctx));
     // R4 foes: window, move, boss phase/telegraphs, contact detection (BE + BF).
-    BE.spawnWindow(ctx); BE.moveFoes(ctx); BE.bossUpdate(ctx);
+    BE.spawnWindow(ctx);
+    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z))) cues.push(k);
+    for (const f of BE.drainers(ctx)) BF.drainNear(ctx, f.x, f.z, f.reach, f.frac);
+    BE.bossUpdate(ctx);
     const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R)];
     // R5 domain timers and periodic recovery (§7.1: pool -> N, never after a wipe), then queues only (role slots,
     // targets); no resource spent.
     tickMods();
     BS.periodicHeal(sq, sqDef, pipe(), DT);
+    for (const k of BD.restoreTick(ctx, (n, exclude) => BS.restoreLosses(sq, n, 'facility', sqDef, exclude))) cues.push(k);
     const fq = BD.queueFacilities(ctx), aq = BA.queueAllied(ctx, input);
     // R6a threat: deferred (current epoch) then contacts.
     runDeferredNow();
-    for (const k of contacts) { const r = S.l2.activate(k.src, k.ability, { targetId: st.forces.body.l2 }); cues.push({ kind: 'contact', owner: k.owner, ok: r.ok, reason: r.reason }); }
-    // C1
-    if (barrier(() => { BE.consumeAndCull(ctx); BF.consumeAndCull(ctx); })) return end();
+    const contactEvents = [];
+    for (const k of contacts) {
+      const r = S.l2.activate(k.src, k.ability, { targetId: st.forces.body.l2 });
+      cues.push({ kind: 'contact', owner: k.owner, ok: r.ok, reason: r.reason });
+      if (r.ok && k.payloads?.length) contactEvents.push(...k.payloads);
+    }
+    // C1: distribute bites with their live source coordinates; then consume without kill credit before
+    // collateral events, which are still drained in this barrier. Separate death payloads cannot double-fire.
+    if (barrier(() => {
+      BE.consumeAndCull(ctx); BF.consumeAndCull(ctx);
+      // The direct contact loss has already settled, including revive/wipe. No new effects after a wipe.
+      if (sq.wiped) return;
+      for (const p of contactEvents) { if (eventsThisTick >= EVENT_BUDGET) followups.push(p); else runEvent(p); }
+    })) return end();
     BA.sync(ctx); // R9'
     // R6b allied: facilities -> skill -> targeted (C1 results re-filtered inside; refusals spend nothing).
     for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability });
@@ -382,7 +461,9 @@ function runtime(cfg, content, st0, l20, ports) {
     if (S.l2.tick !== t0 + 1) fault('l2 tick');
     if (barrier()) return end(); // C2
     // R8 patterns -> C3, then follow-up rounds (<= FOLLOW_MAX), remaining -> deferred.
-    for (const r of BE.resolvePatterns(ctx)) cues.push({ kind: 'pattern', pat: r.pat, ok: r.ok });
+    const pr = BE.resolvePatterns(ctx);
+    for (const r of pr.results) cues.push({ kind: 'pattern', pat: r.pat, ok: r.ok, ...(r.ok ? {} : { reason: r.reason }) });
+    followups.push(...pr.payloads);
     if (barrier()) return end(); // C3
     for (let round = 0; round < FOLLOW_MAX && followups.length; round++) {
       const batch = followups.splice(0);
@@ -502,12 +583,12 @@ function runtime(cfg, content, st0, l20, ports) {
         st.clock.epoch++;
         dropDeferred();
         for (const f of st.foes.active) ctx.drop(f.l2);
-        for (const p of st.field.props) ctx.drop(p.l2);
-        st.foes.active = []; st.field.props = [];
+        BF.clearSegment(ctx);
+        st.foes.active = [];
         if (st.foes.boss && !st.foes.boss.down && S.l2.entity(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
         st.foes.boss = null;
         if (stage) {
-          st.field = { ...BF.createField(), stage }; st.foes = BE.createFoes(); st.mode.reached = false;
+          st.field = { ...BF.createField(st.clock.t), stage }; st.foes = BE.createFoes(); st.mode.reached = false;
           if (st.clock.phase === 'offer') st.mode.back = 'run'; else st.clock.phase = 'run';
         }
         if (cmd.kind === 'enterArena') {
@@ -519,11 +600,25 @@ function runtime(cfg, content, st0, l20, ports) {
       }
       case 'openOffer':
         if (typeof cmd.offerId !== 'string' || !Array.isArray(cmd.choices) || !cmd.choices.length || !cmd.choices.every(Array.isArray)) reject('bad-offer');
-        for (const ch of cmd.choices) for (const x of ch) if (!x || !Object.hasOwn(COMMANDS, x.kind) || ['choose', 'openOffer', 'abort'].includes(x.kind)) reject('bad-offer-choice');
+        for (const ch of cmd.choices) for (const x of ch) if (!x || !Object.hasOwn(COMMANDS, x.kind) || ['choose', 'openOffer', 'abort', 'reroll'].includes(x.kind)) reject('bad-offer-choice');
         st.mode.offer = { id: cmd.offerId, choices: clone(cmd.choices) };
         st.mode.back = st.clock.phase; st.clock.phase = 'offer';
         pendingNew.push({ kind: 'offerOpen', id: cmd.offerId });
         return;
+      case 'setFront':
+        if (Object.keys(cmd).some(k => k !== 'kind' && k !== 'hold') || typeof cmd.hold !== 'boolean') reject('bad-front');
+        st.mode.front = { hold: cmd.hold }; return;
+      case 'reroll':
+        if (Object.keys(cmd).some(k => !['kind', 'offerId', 'choices'].includes(k)) || !st.mode.offer || st.mode.offer.id !== cmd.offerId) reject('unknown-offer');
+        if (!Array.isArray(cmd.choices) || !cmd.choices.length || !cmd.choices.every(Array.isArray)) reject('bad-offer');
+        for (const ch of cmd.choices) for (const x of ch) if (!x || !Object.hasOwn(COMMANDS, x.kind) || ['choose', 'openOffer', 'abort', 'reroll'].includes(x.kind)) reject('bad-offer-choice');
+        st.mode.offer.choices = clone(cmd.choices); st.mode.rerolls++; return;
+      case 'facility': {
+        if (Object.keys(cmd).some(k => !['kind', 'index', 'active'].includes(k)) || !Number.isSafeInteger(cmd.index) || typeof cmd.active !== 'boolean') reject('bad-facility');
+        const why = BD.setActive(ctx, cmd.index, cmd.active);
+        if (why) reject(why);
+        return;
+      }
       case 'closeOffer':
         if (st.clock.phase !== 'offer') reject('phase');
         st.clock.phase = st.mode.back ?? 'run'; st.mode.offer = null; delete st.mode.back; return;
@@ -570,7 +665,8 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const m of Object.values(st.stats.kills)) for (const [d, n] of Object.entries(m)) byDef[d] = (byDef[d] ?? 0) + n;
     return deepFreeze(clone({ runId: cfg.runId, mode: cfg.mode, outcome: st.clock.phase, cause: st.clock.cause,
       troops: { start: sqDef.start, end: sq.n, peak: sq.peak, lost: sq.ledger.lost, gained: sq.ledger.gained, healed: sq.ledger.healed, byCause: sq.ledger.byCause },
-      kills: { byDef }, contributions: { byRole: st.stats.damage }, specials: sq.sp, stats: st.stats, diagnostics: st.diagnostics }));
+      kills: { byDef }, contributions: { byRole: st.stats.damage }, specials: sq.sp, stats: st.stats, diagnostics: st.diagnostics,
+      facilities: BD.resultOf(ctx), rerolls: st.mode.rerolls }));
   }
   const domainDigest = () => hash(canonical(S.st)).toString(16).padStart(8, '0');
   function guard(fn) {
@@ -618,7 +714,7 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const [ns, k] of kitDefs()) for (const p of defOf(content, k, ns).passive ?? []) upsertMod(p.mod, 'kit', k, p.lv ?? 1, null, modDef(p.mod).uses ?? null);
     BA.sync(ctx);
     BD.spawnFacilities(ctx);
-    BF.propWindow(ctx); BE.spawnWindow(ctx);
+    BF.gateWindow(ctx); BF.propWindow(ctx); BF.zoneWindow(ctx); BE.spawnWindow(ctx);
     if (S.l2.drainEvents().length) fault('events at creation');
   }
   const kitDefs = () => [...(cfg.loadout.hero ? [['bhero', cfg.loadout.hero]] : []), ...(cfg.loadout.supports ?? []).map(k => ['bsupport', k])];
@@ -650,6 +746,10 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const [k, v] of Object.entries(sq.ledger.byCause)) for (const f of Object.keys(tot)) { int(v[f], 0, Number.MAX_SAFE_INTEGER, 'squad.ledger.byCause.' + k + '.' + f); tot[f] += v[f]; }
     for (const f of Object.keys(tot)) need(sq.ledger[f] === tot[f], 'squad.ledger.' + f, 'ledger total differs from byCause');
     need(sq.n === sqDef.start + tot.gained + tot.healed - tot.lost, 'squad.ledger', 'N differs from start + gained + healed - lost');
+    need(sq.recoveryByCause && typeof sq.recoveryByCause === 'object' && !Array.isArray(sq.recoveryByCause), 'squad.recoveryByCause', 'cause ledger');
+    for (const [cause, n] of Object.entries(sq.recoveryByCause)) int(n, 1, sq.ledger.byCause[cause]?.lost ?? 0, 'squad.recoveryByCause.' + cause);
+    need(BS.recoverable(sq) === tot.lost - (sq.ledger.byCause.gate?.lost ?? 0) - tot.healed, 'squad.recoveryByCause', 'combat loss ledger does not close');
+    need(sq.pool === BS.recoverable(sq, sqDef.pool?.exclude), 'squad.pool', 'derived ordinary heal subtotal');
     need(sq.sp.length <= cfg.loadout.specialCap, 'squad.sp', 'exceeds specialCap');
     int(sq.nextOrder, 1, Number.MAX_SAFE_INTEGER, 'squad.nextOrder');
     const orders = new Set();
@@ -682,19 +782,24 @@ function runtime(cfg, content, st0, l20, ports) {
     need((c.phase === 'offer') === !!st.mode.offer, 'mode.offer', 'offer iff phase offer');
     need(c.phase === 'offer' ? ['run', 'arena'].includes(st.mode.back) : st.mode.back === undefined, 'mode.back', 'back run|arena only during an offer');
     need(typeof st.mode.reached === 'boolean', 'mode.reached', 'boolean');
+    need(st.mode.front === null || (Object.keys(st.mode.front).join(',') === 'hold' && typeof st.mode.front.hold === 'boolean'), 'mode.front', 'null or {hold}');
+    int(st.mode.rerolls, 0, Number.MAX_SAFE_INTEGER, 'mode.rerolls');
     if (st.mode.offer) {
       const o = st.mode.offer;
       need(typeof o.id === 'string' && Array.isArray(o.choices) && o.choices.length > 0, 'mode.offer', 'id/choices');
-      for (const ch of o.choices) need(Array.isArray(ch) && ch.every(x => x && Object.hasOwn(COMMANDS, x.kind) && !['choose', 'openOffer', 'abort'].includes(x.kind)), 'mode.offer.choices', 'choice commands');
+      for (const ch of o.choices) need(Array.isArray(ch) && ch.every(x => x && Object.hasOwn(COMMANDS, x.kind) && !['choose', 'openOffer', 'abort', 'reroll'].includes(x.kind)), 'mode.offer.choices', 'choice commands');
     }
     for (const f of st.pendingFacts) need(FACT_ORDER.includes(f?.kind), 'pendingFacts', 'unknown fact ' + f?.kind);
     // stage cursors (BF / BE)
     if (st.field.stage !== null) admitStage(st.field.stage, content, 'checkpoint.field.stage');
     int(st.field.row, 0, ctx.stage.rows.length, 'field.row'); int(st.field.propNext, 0, ctx.stage.props.length, 'field.propNext'); int(st.foes.next, 0, ctx.stage.foes.length, 'foes.next');
+    int(st.field.gateNext, 0, ctx.stage.rows.length, 'field.gateNext'); int(st.field.zoneNext, 0, (ctx.stage.zones ?? []).length, 'field.zoneNext');
+    need(Number.isFinite(st.field.t0) && st.field.t0 >= 0 && st.field.t0 <= c.t + 1e-9, 'field.t0', 'segment start time');
+    for (const [k, v] of Object.entries(st.field.cross)) { need(!!(ctx.stage.walls ?? [])[k], 'field.cross', 'unknown divider ' + k); int(v, 1, 1e6, 'field.cross.' + k); }
     for (const k of ['ai', 'field', 'squad']) requireUint32(st.rng?.[k]?.rs, 'checkpoint.rng.' + k);
     // registry / tombstones
     int(st.nextId, 1, Number.MAX_SAFE_INTEGER, 'nextId');
-    const KINDS = ['body', 'special', 'hero', 'support', 'foe', 'prop', 'boss', 'facility', 'event'];
+    const KINDS = ['body', 'special', 'hero', 'support', 'foe', 'prop', 'boss', 'facility', 'event', 'gate', 'zone'];
     for (const [id, r] of [...Object.entries(st.registry), ...Object.entries(st.tombstones)]) {
       need(r && KINDS.includes(r.kind) && typeof r.role === 'string' && Number.isSafeInteger(r.id) && r.id < st.nextId, 'registry', 'record ' + id);
     }
@@ -752,12 +857,48 @@ function runtime(cfg, content, st0, l20, ports) {
         need(!!r && r.attack === x.atk && r.attackSpeed === x.spd, 'forces.base', 'L2 base differs from the assembly');
       }
     }
-    // facilities (BD)
-    need(st.raidFac.list.length === cfg.loadout.facilities.length && st.raidFac.list.every((f, i) => f.def === cfg.loadout.facilities[i].def), 'raidFac', 'facilities differ from the loadout');
-    for (const f of st.raidFac.list) linked(f, 'facility', 'raidFac');
-    // foes / props / boss (BE / BF)
-    for (const f of st.foes.active) { known('bfoe', f.def, 'foes.active'); linked(f, 'foe', 'foes.active'); }
-    for (const p of st.field.props) { known('bprop', p.def, 'field.props'); linked(p, 'prop', 'field.props'); }
+    // facilities (BD): loadout order, state, durability ledger, L2 source iff READY with an ability, heal ledgers
+    const rf = st.raidFac, start = sqDef.start;
+    need(Object.keys(rf).sort().join(',') === 'list,marks', 'raidFac', 'keys');
+    need(rf.list.length === cfg.loadout.facilities.length && rf.list.every((f, i) => f.def === cfg.loadout.facilities[i].def && f.lv === (cfg.loadout.facilities[i].level ?? 1)
+      && f.x === cfg.loadout.facilities[i].x && f.z === cfg.loadout.facilities[i].z), 'raidFac', 'facilities differ from the loadout');
+    for (const [id, until] of Object.entries(rf.marks)) need(Number.isFinite(until) && until > 0 && !!l2.entity(Number(id))?.alive, 'raidFac.marks', 'mark ' + id);
+    for (const f of rf.list) {
+      const d = defOf(content, f.def, 'bfacility'), k = d.behavior?.kind ?? 'attack';
+      need(['READY', 'INACTIVE', 'BROKEN'].includes(f.state), 'raidFac.state', 'state');
+      int(f.durMax, 0, Number.MAX_SAFE_INTEGER, 'raidFac.durMax'); int(f.dur, 0, f.durMax, 'raidFac.dur');
+      need((f.durMax > 0) === !!d.dur, 'raidFac.durMax', 'durability iff the facility has dur');
+      need(f.state !== 'BROKEN' || (f.dur === 0 && f.broke && Number.isFinite(f.broke.t)), 'raidFac.broke', 'broken record');
+      need(f.state === 'BROKEN' || f.broke === null, 'raidFac.broke', 'broke only when BROKEN');
+      if (f.state === 'READY' && d.ability !== undefined) linked(f, 'facility', 'raidFac'); else need(f.l2 === null, 'raidFac.l2', 'no L2 source unless READY');
+      // damage is an L2 amount (fractional); soldier counts and activations are whole.
+      for (const [k, x] of Object.entries(f.c)) if (k === 'damage') need(Number.isFinite(x) && x >= 0, 'raidFac.c', 'damage'); else int(x, 0, Number.MAX_SAFE_INTEGER, 'raidFac.c');
+      need(Object.keys(f.c).sort().join(',') === 'absorbed,acts,breach,damage,healed', 'raidFac.c', 'contribution keys');
+      need(f.atk > 0 || d.attack === 0 || f.l2 === null, 'raidFac.atk', 'attack');
+      need(typeof f.used === 'boolean' && (f.next === null || Number.isFinite(f.next)), 'raidFac.next', 'clock');
+      if (k === 'restore' && d.behavior.budget !== undefined) int(f.budget, 0, Math.ceil(d.behavior.budget * start * BD.powerScale(f.lv)), 'raidFac.budget'); else need(f.budget === null, 'raidFac.budget', 'budget only for budgeted restore');
+    }
+    // foes / props / gates / zones / boss (BE / BF)
+    for (const f of st.foes.active) {
+      known('bfoe', f.def, 'foes.active'); linked(f, 'foe', 'foes.active');
+      const d = defOf(content, f.def, 'bfoe'), m = f.mv;
+      need(typeof f.used === 'boolean' && (f.ev === null) === !d.evade, 'foes.active', 'movement record');
+      need(m === null || (f.used && ['charge', 'leap', 'burrow'].includes(m.k) && m.k === d.move?.kind && Number.isFinite(m.at)), 'foes.active.mv', 'movement act');
+      if (m?.k === 'burrow') need(l2.entity(f.l2).defense === 'building', 'foes.active.mv', 'burrowed foe is S8 building');
+    }
+    for (const p of st.field.props) {
+      known('bprop', p.def, 'field.props'); linked(p, 'prop', 'field.props');
+      need(p.trig === null || (!!defOf(content, p.def, 'bprop').trigger && Number.isFinite(p.trig.at)), 'field.props.trig', 'trigger');
+    }
+    for (const g of st.field.gates) { linked(g, 'gate', 'field.gates'); need(!!ctx.stage.rows[g.row]?.cells[g.cell]?.shot && g.row >= st.field.row && Number.isFinite(g.v) && g.acc >= 0, 'field.gates', 'gate cell'); }
+    for (const z of st.field.zones) { known('bzone', z.def, 'field.zones'); linked(z, 'zone', 'field.zones'); }
+    const groups = new Set(ctx.stage.props.filter(x => x.group !== undefined).map(x => x.group));
+    need(Array.isArray(st.field.opened) && st.field.opened.every(g => groups.has(g)) && new Set(st.field.opened).size === st.field.opened.length, 'field.opened', 'opened prop groups');
+    for (const p of st.field.props) need(p.group === null || (groups.has(p.group) && (!st.field.opened.includes(p.group) || p.bit)), 'field.props.group', 'group');
+    for (const [k, v] of Object.entries(st.field.drain ?? {})) {
+      const [ri, ci] = k.split(':').map(Number);
+      need(ctx.stage.rows[ri]?.cells[ci]?.op === 'add' && ri >= st.field.row && Number.isFinite(v) && v >= 0, 'field.drain', 'drained add cell');
+    }
     const boss = st.foes.boss, inArena = c.phase === 'arena' || (c.phase === 'offer' && st.mode.back === 'arena');
     if (inArena) need(!!boss, 'foes.boss', 'arena needs a boss');
     if (boss) {
@@ -767,16 +908,31 @@ function runtime(cfg, content, st0, l20, ports) {
       const slots = boss.phase === 0 ? d.slots : d.phases[boss.phase - 1].slots;
       need(canonical(boss.slots) === canonical(Object.fromEntries(slots.map(x => [x.role, x.ability]))), 'foes.boss.slots', 'slots differ from the boss phase');
       need(Array.isArray(boss.pats) && boss.pats.length === d.patterns.length, 'foes.boss.pats', 'pattern clocks');
-      for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role, 'foes.boss.tele', 'telegraph ability not installed');
-      if (!boss.down) linked(boss, 'boss', 'foes.boss');
+      for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && t.kind === (d.patterns[t.pat].kind ?? 'strike'), 'foes.boss.tele', 'telegraph ability not installed');
+      need(boss.rep === null || (!!d.patterns[boss.rep.pat]?.repeat && Number.isSafeInteger(boss.rep.left) && boss.rep.left >= 1), 'foes.boss.rep', 'repeat');
+      need(Number.isFinite(boss.gapT), 'foes.boss.gapT', 'gap clock');
+      need(Number.isFinite(boss.acc) && boss.acc >= 0 && (!d.stagger ? boss.acc === 0 : boss.acc < d.stagger.damage) && Number.isFinite(boss.stun) && boss.stun <= c.t + (d.stagger?.time ?? 0) + 1e-9, 'foes.boss.stagger', 'stagger state');
+      if (!boss.down) {
+        linked(boss, 'boss', 'foes.boss');
+        // The boss holds still while a telegraph is pending: the drawn origin is the judged origin.
+        const be = l2.entity(boss.l2);
+        for (const t of boss.tele) need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
+      } else need(!boss.tele.length && boss.rep === null, 'foes.boss', 'a downed boss keeps no telegraph');
     }
     // deferred / diagnostics
     need(st.deferred.length <= MAX_DEFERRED, 'deferred', 'bound');
     for (const d of st.deferred) {
       const p = d.payload;
       if (!(d.epoch <= c.epoch)) bad('checkpoint.deferred', 'future epoch');
-      content.l2.require('l2ability', p.ability);
-      need(Number.isFinite(p.x) && Number.isFinite(p.z) && p.attack >= 0 && ['ally', 'enemy'].includes(p.team) && typeof p.role === 'string', 'deferred', 'payload');
+      need(Number.isFinite(p.x) && Number.isFinite(p.z) && typeof p.role === 'string', 'deferred', 'payload');
+      if (p.kind === 'spawn') {
+        known('bfoe', p.foe, 'deferred.foe'); int(p.count, 1, 8, 'deferred.count'); need(p.spread >= 0 && p.spread <= 4, 'deferred', 'spread');
+        if (p.rows !== undefined || p.skip !== undefined || p.dz !== undefined) {
+          int(p.rows, 1, 3, 'deferred.rows'); need(p.dz >= 0 && p.dz <= 4, 'deferred', 'dz');
+          need(Array.isArray(p.skip) && p.skip.length === p.rows && p.skip.every(r => Array.isArray(r) && r.length < p.count && new Set(r).size === r.length && r.every(i => Number.isInteger(i) && i >= 0 && i < p.count)), 'deferred.skip', 'gap slots');
+        }
+      }
+      else { const a = content.l2.require('l2ability', p.ability).data; need(typeof p.kind === 'string' && p.kind.length > 0 && eventShape(a) && p.attack >= 0 && ['ally', 'enemy'].includes(p.team), 'deferred', 'payload'); }
       need(typeof p.def === 'string' && !!content.battle.get(nsOf(p.def), p.def), 'deferred', 'payload def');
     }
     need(Object.keys(st.diagnostics).sort().join(',') === 'droppedDeferred,hookRejected,ignoredTerminalCmds,rootFallback,saturated', 'diagnostics', 'keys');

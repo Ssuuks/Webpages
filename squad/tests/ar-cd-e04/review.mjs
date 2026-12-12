@@ -239,7 +239,10 @@ test('V1-05 boss patterns: only point/instant/circle single-shot abilities are a
   const golem = RT_BATTLE.find(x => x.id === 'bboss:golem').data;
   const boss = slots => def('bboss', 'rv', { ...structuredClone(golem), slots: [{ ability: 'l2ability:rt-spit', role: 'spit', auto: true }, { ability: slots[0], role: 'slam', auto: false }],
     phases: [{ ...structuredClone(golem.phases[0]), slots: [{ ability: 'l2ability:rt-spit', role: 'spit', auto: true }, { ability: slots[1], role: 'slam', auto: false }] }] });
-  for (const bad of ['l2ability:rt-spit', 'l2ability:rv-stomp', 'l2ability:rv-sweep', 'l2ability:rv-lob', 'l2ability:rv-pair']) {
+  // E05-B widened the telegraph contract to fixed-anchor areas (and line/cone from a still boss): rv-lob is admitted now
+  // (CD-E05-BC-HANDOFF §5); self/forward/target/burst patterns stay refused.
+  await contentOf({ l2, battle: [boss(['l2ability:rv-lob', 'l2ability:rt-slam2'])] });
+  for (const bad of ['l2ability:rt-spit', 'l2ability:rv-stomp', 'l2ability:rv-sweep', 'l2ability:rv-pair']) {
     await assert.rejects(contentOf({ l2, battle: [boss([bad, 'l2ability:rt-slam2'])] }), /pattern ability/, 'base ' + bad);
     await assert.rejects(contentOf({ l2, battle: [boss(['l2ability:rt-slam', bad])] }), /pattern ability/, 'phase ' + bad);
   }

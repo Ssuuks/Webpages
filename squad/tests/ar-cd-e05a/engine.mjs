@@ -223,8 +223,9 @@ test('E05A-K1 hero kit: resource/cooldown/duration gate; one L2 activation first
   const h0 = none.state().forces.hero;
   assert.equal(h0.charge, 100);
   const c0 = run(none, 1, { skill: true });
-  assert.deepEqual(c0.filter(c => c.kind === 'allied' && c.what === 'skill').map(c => c.reason), ['no-target']);
-  assert.equal(none.state().forces.hero.charge, 100); assert.equal(none.state().squad.n, 10); assert.equal(none.state().squad.sp.length, 0);
+  assert.ok(c0.some(c => c.kind === 'allied' && c.what === 'skill' && c.ok));
+  assert.ok(c0.some(c => c.kind === 'skillSkipped' && c.reason === 'no-target'));
+  assert.equal(none.state().forces.hero.uses, 1); assert.ok(none.state().forces.hero.charge < 100); assert.ok(none.state().squad.n > 10); assert.equal(none.state().squad.sp.length, 1);
   const bt = battle({ stage: { speed: 0, foes: grunts(3, 6, 1, 'bfoe:post') }, hero: 'bhero:chief' });
   run(bt, 130);
   const c1 = run(bt, 1, { skill: true });
@@ -327,7 +328,9 @@ test('E05A-K4 kit targets follow the ability filter (V1-07): a friendly targeted
   assert.equal(quiet.state().squad.n, 10, 'nothing to return: the pool is empty');
   const chief = battle({ stage: { speed: 0 }, hero: 'bhero:chief' });
   run(chief, 130);
-  assert.deepEqual(run(chief, 1, { skill: true }).filter(x => x.kind === 'allied' && x.what === 'skill').map(x => x.reason), ['no-target'], 'hostile point ability still needs an enemy');
+  const skipped = run(chief, 1, { skill: true });
+  assert.ok(skipped.some(x => x.kind === 'skillSkipped' && x.reason === 'no-target'));
+  assert.ok(skipped.some(x => x.kind === 'allied' && x.what === 'skill' && x.ok));
 });
 
 test('E05A-B1 runtime loss wiring: contact-only reduction, cause-excluded pool, periodic recovery, revive before wipe, move.mul', () => {
