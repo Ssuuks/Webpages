@@ -1,0 +1,65 @@
+{
+  "workId": "AP3·4-P04",
+  "world": "C1-P04",
+  "kind": "representative-concept",
+  "baseSha": "d2b99263fd181db82e89e56bfb2896396548ea26",
+  "entries": [
+    {
+      "subjectId": "world",
+      "file": "mushroom-forest-keyvisual-v01.png",
+      "combatId": null,
+      "assetKeys": [
+        "background.c1-p04.forest",
+        "prop.c1-p04.trail-marker",
+        "prop.c1-p04.memorial.covered"
+      ],
+      "status": "ADOPTED",
+      "sha256": "f4711970d4bd4cedde5ca649c1e6658316bab458ff9df52cbbdf6dc90fb12f23",
+      "referenceOnly": true
+    },
+    {
+      "subjectId": "miniboss",
+      "file": "mycelium-giant-concept-v01.png",
+      "combatId": null,
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "25fdd762269e172cec333db8ddc3edf3611b92f46f380c2d1304f9679d666c00",
+      "combatIdStatus": "UNCONFIRMED",
+      "placementStatus": "PROPOSED_P04"
+    },
+    {
+      "subjectId": "toxic",
+      "file": "toxic-concept-v01.png",
+      "combatId": "elite:toxic",
+      "assetKeys": [
+        "battle.foe.contaminated.default"
+      ],
+      "status": "ADOPTED",
+      "sha256": "80bb0cdcf40372246d21600c9ce5085d1b7ba7539963fabc25cbe5ce87f20ee9",
+      "firstAppearance": "P04 L11"
+    },
+    {
+      "subjectId": "split",
+      "file": "split-concept-v01.png",
+      "combatId": "elite:split",
+      "assetKeys": [
+        "battle.foe.split.default"
+      ],
+      "status": "ADOPTED",
+      "sha256": "8eecb6e60d4ec6f59eca285139f086684298e80b1bdbc678b819269c418b5bf2",
+      "firstAppearance": "P04 L16"
+    },
+    {
+      "subjectId": "mycelium",
+      "file": "mycelium-concept-v01.png",
+      "combatId": null,
+      "combatIdStatus": "UNCONFIRMED",
+      "proposedCombatId": "elite:mycelium",
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "00a0675189c8e1338e0b1e6875425b42868f712c679c4062c0ba665434c84b1c",
+      "placementStatus": "PROPOSED_P04",
+      "mechanic": "분대 접촉 시 균사 부착 후 일정 시간 지속 피해(DoT); 신규 기능 방향 채택, 기존 상태이상 재사용 검토; ID·수치·중첩·배치 미확정"
+    }
+  ]
+}
