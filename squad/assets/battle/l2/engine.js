@@ -361,7 +361,7 @@ function runtime(catalog, plans, state) {
     else if (p.mode === 'point') { px = aim.x; pz = aim.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
     const unitAmount = st.attack * p.coef; // per projectile / pulse / instant application; never divided by shot count
     if (!Number.isFinite(unitAmount)) bad('activation', 'non-finite damage'); // unreachable: bounded admission + saturation
-    const act = { id: state.nextId++, src: src.id, ab: p.id, team: src.team, at: p.attackType, atk: st.attack, unit: unitAmount, dx, dz, px, pz, tgt, cnt: {}, live: 1, depth };
+    const act = { id: state.nextId++, src: src.id, ab: p.id, team: src.team, at: p.attackType, atk: st.attack, unit: unitAmount, dx, dz, px, pz, tgt, cnt: {}, live: 1, halt: false, depth };
     state.acts[act.id] = act;
     credit(src.id, p.id, 'activations', 1);
     emit({ type: 'activate', src: src.id, ab: p.id, act: act.id, depth });
@@ -383,7 +383,7 @@ function runtime(catalog, plans, state) {
   }
   function shot(act, p) {
     const src = index.get(act.src);
-    if (!src || !src.alive || !stats(src).canAttack) return; // pending burst shots cancel
+    if (act.halt || !src || !src.alive || !stats(src).canAttack) { act.halt = true; return; } // remaining burst shots cancel for good
     const d = p.delivery;
     for (let i = 0; i < p.volley; i++) {
       const [dx, dz] = rotate(act.dx, act.dz, fanAngle(i, p.volley, p.spread));
@@ -409,8 +409,10 @@ function runtime(catalog, plans, state) {
   function runPulse(item, act, p) {
     let { ox, oz } = item;
     if (!item.fixed) {
+      // Source-bound output (direct spray/aura) stops for good once its source dies or cannot attack;
+      // fixed areas, fired projectiles and applied statuses are independent and continue.
       const src = index.get(act.src);
-      if (!src || !src.alive) { release(act); return; }
+      if (act.halt || !src || !src.alive || !stats(src).canAttack) { act.halt = true; release(act); return; }
       [ox, oz] = shapeOrigin(act, p, src);
     }
     applyShape(act, p, ox, oz, item.dx, item.dz, act.unit);

@@ -582,6 +582,40 @@ test('E02-05/06 moving targets: fixed point does not follow; continuous move is 
   }
 });
 
+test('E02 §0 stun policy: source-bound spray/aura and unfired burst stop for good; fixed area, fired projectile continue', () => {
+  const area = (pulses, anchor) => ({ kind: 'area', delay: S(0), pulses, interval: S(0.2), anchor });
+  const extra = [
+    effect('daze', { op: { kind: 'restrict', move: false, attack: true }, duration: S(0.3), stacking: { policy: 'refresh', max: 1 } }),
+    ability('apply-daze', { coefficient: 0, targeting: tgt, delivery: instant, effects: ['l2effect:daze'] }),
+    ability('spray', { attackType: 'light', period: S(100), targeting: { mode: 'self' }, delivery: area(10, 'source'), shape: { kind: 'circle', radius: M(5), maxTargets: 4 }, effects: ['l2effect:direct'] }),
+    ability('pool', { attackType: 'light', period: S(100), targeting: { mode: 'point', select: 'nearest' }, delivery: area(10, 'fixed'), shape: { kind: 'circle', radius: M(3), maxTargets: 4 }, effects: ['l2effect:direct'] }),
+    ability('tri', { attackType: 'light', period: S(100), targeting: tgt, burst: { count: 5, interval: S(0.2) }, delivery: instant, effects: ['l2effect:direct'] }),
+    ability('slow', { attackType: 'light', period: S(100), delivery: proj(2, 20), effects: ['l2effect:direct'] }),
+  ];
+  const cases = { spray: [10, 2], pool: [10, 10], tri: [5, 2], slow: [1, 1] };
+  for (const [key, [free, stunned]] of Object.entries(cases)) {
+    for (const stun of [false, true]) {
+      for (const viaRestore of stun ? [false, true] : [false]) {
+        let s = session(extra);
+        const t = s.spawn(dummy({ z: 3, hp: 1e6, maxHp: 1e6 }));
+        const src = spawnShooter(s, key, { auto: false });
+        const stunner = s.spawn(dummy({ x: 8, z: 0, attack: 1, abilities: [slot('apply-daze', false)] }));
+        const aim = key === 'pool' ? { x: 0, z: 3 } : key === 'tri' ? { targetId: t } : undefined;
+        assert.equal(s.activate(src, 'l2ability:' + key, aim).ok, true, key);
+        run(s, ticks(0.3), { ai: false });
+        if (stun) {
+          assert.equal(s.activate(stunner, 'l2ability:apply-daze', { targetId: src }).ok, true);
+          assert.equal(s.entity(src).canAttack, false);
+        }
+        if (viaRestore) s = restoreL2Session({ catalog: fixtureCatalog(extra), snapshot: s.snapshot() });
+        run(s, ticks(3), { ai: false });
+        assert.equal(s.entity(src).canAttack, true, 'stun expired');
+        assert.equal(s.ledger()[src].byAbility['l2ability:' + key].hits, stun ? stunned : free, `${key} stun=${stun} restore=${viaRestore}`);
+      }
+    }
+  }
+});
+
 test('E02-07 numeric bounds: non-finite/overflow input rejected before state change; derived values saturate finite', () => {
   const s = session();
   const before = s.digest();

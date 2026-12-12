@@ -30,7 +30,7 @@
 | AR-I-U03 | 설정·음향·진동·저사양 | UX | A01 설정 계약 | 제안 | AR 상세 U03 |
 | AR-EQ | 247 기능 동등성·독립 검증 및 통합 | 테스트/총괄 | AR-I | 보류 | AR 상세 검증 게이트 |
 | CD01 | 공통 L2 전투 기본 설계·AS-IS 매핑·전환 전략 | 설계 총괄 | #295 AS-IS 인수, #290 머지 | 진행 (#296 기본 설계; 독립 L2 선행 구축 승인) | [TO-BE](work/combat-design/TOBE-COMBAT.md), [매핑](work/combat-design/COMBAT-MAPPING.md), [전환·결정](work/combat-design/COMBAT-TRANSITION.md) |
-| CD-E01 | 독립 L2 판정 엔진 상세 설계·구현·시험 | 엔진 | #296 승인 방향/정확한 head 인수, K01/C01 | 재검토 대기 ([#297](https://github.com/Ssuuks/Webpages/pull/297): `assets/battle/l2/` v2, CD-E02 P0 1·P1 7 수정, unit 29/29; 제품 미연결, 새 head CD-E02 재검토 필요) | [작업 계약 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정), [상세 계약](work/combat-design/CD-E01-L2-CONTRACT.md), [추적·인계](work/combat-design/CD-E01-HANDOFF.md) |
+| CD-E01 | 독립 L2 판정 엔진 상세 설계·구현·시험 | 엔진 | #296 승인 방향/정확한 head 인수, K01/C01 | 재검토 대기 ([#297](https://github.com/Ssuuks/Webpages/pull/297): `assets/battle/l2/` v2, CD-E02 P0 1·P1 7 수정 + §0 추가 결정 반영, unit 30/30; 제품 미연결, 새 head CD-E02 재검토 필요) | [작업 계약 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정), [상세 계약](work/combat-design/CD-E01-L2-CONTRACT.md), [추적·인계](work/combat-design/CD-E01-HANDOFF.md) |
 | CD-E02 / CD-M01~05 | 독립 검토 → 본대/특수병/영웅/적/보스/시설/모드 이관 및 레거시 제거 | 엔진/독립 검증 | E01 및 관련 AR 기준선 | 제안 (제품 연결 별도 승인) | [전환 전략](work/combat-design/COMBAT-TRANSITION.md) |
 | ST-03R | 동등성 검증 후 TO-BE 80개 재매핑 및 잉여 기능 활용 검토 | 설계 총괄 | AR-EQ | 보류 | #278 예비 매핑 보존 |
 | ST-04/06 | 잉여/부족 기능·신규 구현/콘텐츠 통합 범위 확정 | 총괄/사용자 | ST-03R | 보류 | 승인/미결 및 작업 분할 |

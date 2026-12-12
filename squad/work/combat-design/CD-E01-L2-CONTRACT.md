@@ -2,6 +2,7 @@
 2026-12-12 / 엔진 / **v2(CD-E02 검토 반영: `L2_RULES_VERSION`·`L2_SCHEMA_VERSION`·`L2_STATE_VERSION` = 2; v1 Catalog/스냅샷은 거절, 마이그레이션 없음)** / 기준 main `e4b20441b01c5a360f16407ec1963bb8e9ee7f7d` (#296 head `1161a8a2a74eee51ca0a4a4c86336e3acb223d92` 머지 포함). 상위 정본: [TOBE](TOBE-COMBAT.md), [전환 §2 CD-E01](COMBAT-TRANSITION.md#cd-e01--독립-엔진-구현-작업지시). 인수/추적/성능/후속: [CD-E01-HANDOFF](CD-E01-HANDOFF.md).
 **제품 미연결.** core.js·B01~05·G/M/A/P·UI·SW·제품 Catalog·버전·해시 기대값 변경 없음. 상성 배율/확률/지속/중첩 등 모든 수치는 fixture 값이며 확정이 아니다.
 **2026-12-12 사용자 후속 방향(CD-E02 검토 §0) 반영:** 분대 HP 없음(병력 N이 생존 자원, 치료는 병력 회복 port 방향), 적 회복 없음, 특수병·영웅 HP 없음(현재), 시설은 내구 장부(port), 직접 피해는 실제 적중 탄별 합산(다발 강제 분할 없음), 본대 N은 집계 논리탄(§4.6), 같은 DoT 그룹은 최강 1개·다른 그룹 합산. L2 공통 `hp` vitals·회복 op는 일반 HP 대상(적·보스 등)과 계약 시험용으로 유지하며 아군 HP 회복 fixture는 **비제품**이다.
+**2026-12-12 추가 결정(CD-E02 §0) 반영:** 4×4 유지(대형=주로 보스), 별도 방탄/장갑/AP·보스 추가 피해 상한은 폐지 방향(L2 신규 규칙 없음), 유도 미구현은 E01 지원 범위 제한일 뿐 영구 정책이 아님(특수병/영웅 유도·연쇄는 CD-M02), source 기절 시 지속 영역 정책(§4.3).
 
 ## 1. 구성과 의존
 | 파일 | 책임 |
@@ -49,8 +50,8 @@ spawn spec(모든 필드 명시, 기본값 없음): `label, team(ally|enemy), de
 ### 4.3 발동 → 발사 → 전달 → 적중
 1. 발동 조건: 생존, 공격 제한 없음, 유효 공격속도>0, `next ≤ t`, 이 tick 미발동. 유효 주기 = max(period/공격속도, DT). 자동은 표적/후보가 범위 내 있을 때만(없으면 대기, 주기 소모 없음). `next`는 누적(`next+주기`, 뒤처지면 `t+주기`).
 2. **snapshot**: 발동 레코드(act)에 유효 공격력 `atk`, 단위 피해 `unit = atk × coefficient`(탄·펄스·즉시 적용 1회당), 공격 유형, 방향/지점/표적을 고정. 이후 source 능력치·병력·버프 변화/사망/제거는 이미 발동된 탄·펄스에 소급되지 않는다(D01 A안 정합). 직접 피해 총량 = 실제 적중 횟수 × unit × 상성(관통 잔여 반영)이며 발사 수로 강제 분할하지 않는다(2026-12-12 방향); 다발 무기의 총량은 계수 데이터로 조절.
-3. 연속 발사 k≥1은 `t+k·interval` 예약. 발사 시점에 source가 사망/제거/공격 제한이면 남은 연발 취소. 각 발사는 현재 source 위치에서 고정 방향(+부채꼴 회전) 사용 — 추적·유도 없음.
-4. 전달: **instant** 즉시 모양 적용. **projectile** 탄 = `{위치, 방향, 잔여 거리, dmg(=unit), 잔여 관통 수, 적중 목록}`; 매 tick 대상 기준 **상대 운동** 선분 sweep(탄 이동 − 대상의 `move` 경로)으로 최초 접촉(경로 비율, 동률 id) 판정 → 고속 탄·이동 대상 교차 누락 없음(grid는 대상의 step 시작~현재 경로 상자로 색인). 탄은 자기 source를 판정하지 않는다. single: 적중마다 `dmg ×= retain`, `maxTargets` 소진 시 소멸, 같은 탄은 같은 대상 재적중 불가. circle impact: 첫 접촉점에서 원형 적용 후 소멸. 사거리 소진 시 소멸(`expire`). **area** `delay` 후 `pulses`회, fixed는 발사 시 중심 고정(박격포: 지점 고정·지연 착탄, 곡선은 표현), source는 펄스마다 source 위치 재평가(사망 시 종료). 각 펄스는 대상당 1회.
+3. 연속 발사 k≥1은 `t+k·interval` 예약. 발사 시점에 source가 사망/제거/공격 제한이면 act `halt` — 남은 연발은 제한이 풀려도 **영구 취소**(CD-E02 §0 지속 영역 정책). 각 발사는 현재 source 위치에서 고정 방향(+부채꼴 회전) 사용 — 추적·유도 없음(**E01 구현 범위 제한이며 영구 정책 아님**: 특수병/영웅 유도는 §6·CD-M02).
+4. 전달: **instant** 즉시 모양 적용. **projectile** 탄 = `{위치, 방향, 잔여 거리, dmg(=unit), 잔여 관통 수, 적중 목록}`; 매 tick 대상 기준 **상대 운동** 선분 sweep(탄 이동 − 대상의 `move` 경로)으로 최초 접촉(경로 비율, 동률 id) 판정 → 고속 탄·이동 대상 교차 누락 없음(grid는 대상의 step 시작~현재 경로 상자로 색인). 탄은 자기 source를 판정하지 않는다. single: 적중마다 `dmg ×= retain`, `maxTargets` 소진 시 소멸, 같은 탄은 같은 대상 재적중 불가. circle impact: 첫 접촉점에서 원형 적용 후 소멸. 사거리 소진 시 소멸(`expire`). **area** `delay` 후 `pulses`회, fixed는 발사 시 중심 고정(박격포: 지점 고정·지연 착탄, 곡선은 표현), source는 펄스마다 source 위치 재평가 — source 사망/제거/공격 제한 시 act `halt`로 남은 펄스 영구 중단(직접 분사·오라 등 source 종속 출력). fixed 영역(독립 장판)·이미 발사된 탄·부여된 상태는 source 상태와 무관하게 지속. 무기 ID 분기 없음. 각 펄스는 대상당 1회.
 5. 모양: 원=중심(self:source, target:대상 현재 위치, point:고정점) 거리 ≤ R+r; 직선=source 기점 방향 길이 L·폭 W 사각형을 대상 반경만큼 확장; 부채꼴=거리 ≤ R+r 및 중심각 ≤ angle/2(대상 중심이 r 안이면 포함); single=지정 대상. 후보는 grid AABB 질의 후 `(거리, id)` 정렬, `maxTargets` 상한.
 6. 적중(`hitTarget`): 생존·피격 가능·filter 통과 시. hostile이면 `hit` 이벤트·원장 hits, 효과 선언 순 적용, 대상이 살아 있으면 피격(struck) 반응.
 ### 4.4 효과
@@ -68,12 +69,12 @@ source 개체별 `{label, activations, shots, hits, damage(실제 HP 감소), he
 본대는 병사 개체를 만들지 않는다. 본대 1개 = `vitals:'port'` 개체, 병력 N의 집계 화력 D(N)을 `setBase({attack: D})`로 주입하고, 능력 `volley.count`는 N과 무관한 **고정 논리탄 수**(표현 탄 수와 별개). 각 논리탄 피해 = D × 계수, 실제 적중한 논리탄만 합산. N=100…1e8에서도 개체·탄 수·RNG 소비·상태 크기가 일정하고 결과는 유한(D ≤ 1e15). N→D 변환식, 논리탄 수, 피해 한도·반올림은 B02/CD-M01 소유.
 
 ## 5. 상태·저장·복구
-`state = {v:2, rulesVersion:2, schemaVersion:2, catalogHash, affinity, tick, t, rs, nextId, seq, entities[], projectiles[], queue[], acts{}, gates{}, ledger{}, retired{}}` — 순수 JSON(유한성 검사). 개체는 `px,pz`(step 시작 위치), 상태 인스턴스는 `g`(그룹)·`seq` 포함. 미래 판정에 필요한 비행 탄·예약 연발/펄스·발동별 한도 카운터·상태·대기·RNG 커서 전부 포함; 실행 함수·plan·grid·이벤트는 제외(파생). `snapshot()`=JSON 왕복, `restore`는 버전·catalog contentHash·rulesVersion/schemaVersion 일치 및 참조 ID 존재 확인 후 재구성, 불일치는 거절(자동 초기화 없음). P01 envelope/A01 admission 연결은 후속(체크포인트 무결성 checksum은 P01 소유).
+`state = {v:2, rulesVersion:2, schemaVersion:2, catalogHash, affinity, tick, t, rs, nextId, seq, entities[], projectiles[], queue[], acts{}, gates{}, ledger{}, retired{}}` — 순수 JSON(유한성 검사). 개체는 `px,pz`(step 시작 위치), 상태 인스턴스는 `g`(그룹)·`seq`, act는 `halt` 포함. 미래 판정에 필요한 비행 탄·예약 연발/펄스·발동별 한도 카운터·상태·대기·RNG 커서 전부 포함; 실행 함수·plan·grid·이벤트는 제외(파생). `snapshot()`=JSON 왕복, `restore`는 버전·catalog contentHash·rulesVersion/schemaVersion 일치 및 참조 ID 존재 확인 후 재구성, 불일치는 거절(자동 초기화 없음). P01 envelope/A01 admission 연결은 후속(체크포인트 무결성 checksum은 P01 소유).
 
 ## 6. 미결·보류 (사용자/총괄 결정 사항, E01이 임의 확정하지 않음)
-- 실제 4×4 배율, 4×3 통합 여부(D03), 기존 방탄/장갑/AP/일시 경감·보스 피해 budget(D03/D04)의 L2 표현 — 현재 L2는 상성×HP만 구현, 나머지는 port/모드 정책 자리로 남김.
-- 로켓 추적·저격 조준 보조(D02), 연쇄 전격·도탄·분열·상태 전이(D05), 복합 물리/원소(D06): 미구현(유도·추적 제외 원칙).
+- 실제 4×4 배율(4×4 유지, 대형=주로 보스; 2026-12-12 §0). 별도 방탄/장갑/AP와 보스 source별 피해 budget은 **폐지 방향 — L2에 신규 규칙으로 도입하지 않음**(L2는 상성×HP만). 기존 장비/유물 가치의 병력 확보·회복 재매핑과 일시 경감/무효·보호 능력의 치환식은 미확정(CD-M02/M03).
+- 유도(D02: 본대 일반 총기 무유도, 특수병/영웅 중화기 제한 유도·전용 저격총 완전 유도 방향), 연쇄 전격(D05 유지 방향), 도탄→관통/제한 후속 공격, 상태 전이→공통 조합(D06): E01 미구현 — 현재 구현 지원 범위 제한일 뿐 영구 금지가 아님. 세부(목표 상실, 회전 제한, 수명, 장애물, 연쇄 거리/횟수/감쇠/미방문)는 미확정, CD-M02에서 기존 규칙 위 최소 확장(별도 유도 엔진 분리 없음)으로 구현·검증.
 - 확률·지속·중첩·한도 실수치(D07)와 보스 저항, 버프 기여 정량 귀속.
 - 산성 DoT의 동적 D 참조 등 snapshot 예외 이행 방식(D01)은 CD-M02에서 차이 대장으로 처리.
 - 병력 회복(치료) 장부, 특수병 확률 사망, 영웅 생존 정책(M/G), 적·보스 HP/budget은 L2 밖 owner(§4.6, HANDOFF §6). L2 아군 HP 회복 fixture는 비제품 계약 시험.
-- source 고정 영역이 기절 중 펄스를 지속하는 정책, 반격 사거리 무제한 등 P2 백로그는 HANDOFF §5.
+- 반격 사거리 무제한 등 P2 백로그는 HANDOFF §5.
