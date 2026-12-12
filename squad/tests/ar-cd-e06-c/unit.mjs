@@ -4,13 +4,31 @@ import assert from 'node:assert/strict';
 import { l2 as shared, AFFINITY_ID } from '../../assets/catalog/battle-common.js';
 import * as foes from '../../assets/catalog/battle-foes.js';
 import * as field from '../../assets/catalog/battle-field.js';
-import { assembleBattleContent } from '../../assets/battle/content.js';
+import { assembleBattleContent, compileBattleContent } from '../../assets/battle/content.js';
+import { pickTarget, targetMetadata } from '../../assets/battle/targeting.js';
 import { createBattle, restoreBattle } from '../../assets/battle/runtime.js';
 const d = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, source: 'tests/ar-cd-e06-c/unit.mjs', data });
 const gun = d('l2ability','c-test-gun',{ attackType:'l2attack:rifle', coefficient:1, period:{value:0.2,unit:'Sec'}, range:{value:14,unit:'M'},
   targeting:{mode:'target',select:'nearest'}, filter:'hostile', volley:{count:1,spreadDeg:0}, burst:{count:1,interval:{value:0,unit:'Sec'}},
   shape:{kind:'single'}, delivery:{kind:'instant'}, effects:['l2effect:direct'] });
+const pointGun = d('l2ability','c-test-point',{...gun.data,targeting:{mode:'point',select:'nearest'},shape:{kind:'circle',radius:{value:0.6,unit:'M'},maxTargets:4}});
+const pointBattle = [
+  ...['highestTier','valueTarget','nearest'].flatMap(aim=>[
+    d('bhero','c-test-point-'+aim,{label:'point hero',ability:pointGun.id,chargeMax:1,cost:1,chargePerSec:100,cd:0.2,actions:[{kind:'l2Activate',ability:pointGun.id,aim}]}),
+    d('bsupport','c-test-point-'+aim,{label:'point support',ability:pointGun.id,chargeMax:1,cost:1,chargePerSec:100,cd:0.2,actions:[{kind:'l2Activate',ability:pointGun.id,aim}],auto:{when:'target'}}),
+    d('bfacility','c-test-point-'+aim,{label:'point facility',ability:pointGun.id,attack:3,select:aim,behavior:{kind:'attack',markFirst:true}})]),
+  d('bfacility','c-test-marker',{label:'marker',ability:gun.id,attack:1,select:'highestTier',behavior:{kind:'attack',mark:2}}),
+  ...['grunt','brute'].map(k=>d('bfoe','c-test-static-'+k,{...foes.battle.find(x=>x.id==='bfoe:'+k).data,speed:0})),
+  ];
 const testBattle = [
+  ...['valueTarget','highestTier','highestHp'].flatMap(aim=>[
+    d('bweapon','c-test-'+aim,{template:gun.id,role:'gun',aim,shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
+    d('bsquad','c-test-'+aim,{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-'+aim,death:{minLoss:3,frac:0.2,chance:1},escortMin:0})]),
+  d('bspecial','c-test-value',{label:'test special',ability:gun.id,role:'snipe',policy:'targeted',select:'valueTarget',attackScale:2}),
+  d('bfacility','c-test-value',{label:'test facility',ability:gun.id,attack:3,select:'valueTarget'}),
+  d('bhero','c-test-value',{label:'test hero',ability:gun.id,chargeMax:1,cost:1,chargePerSec:100,cd:0.2,actions:[{kind:'l2Activate',ability:gun.id,aim:'valueTarget'}]}),
+  d('bsupport','c-test-value',{label:'test support',ability:gun.id,chargeMax:1,cost:1,chargePerSec:100,cd:0.2,actions:[{kind:'l2Activate',ability:gun.id,aim:'valueTarget'}],auto:{when:'target'}}),
+
   d('bweapon','c-test-gun',{template:gun.id,role:'gun',aim:'nearest',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
   d('bweapon','c-test-strong',{template:gun.id,role:'gun',aim:'nearest',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:100}]}),
   d('bsquad','c-test-strong',{label:'strong',start:100,nMax:300,weapon:'bweapon:c-test-strong',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
@@ -18,6 +36,7 @@ const testBattle = [
   d('bspecial','medic',{label:'fixture cage target',ability:'l2ability:c-heal',role:'heal',policy:'auto',attackScale:1}),
 ];
 const C = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun],battle:[...foes.battle,...field.battle,...testBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c'}});
+const P = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,pointGun],battle:[...foes.battle,...field.battle,...testBattle,...pointBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-target-point'}});
 const cfg = (stage, strong=false) => ({runId:'c-test',seed:7,squad:strong?'bsquad:c-test-strong':'bsquad:c-test-squad',stage:{speed:0,rows:[],foes:[],props:[],window:{ahead:60,back:4},...stage},mode:{win:'none'},loadout:{specials:[],facilities:[],specialCap:4}});
 const make = (stage,strong=false) => createBattle({config:cfg(stage,strong),content:C});
 function run(bt,n,input,each) {const cues=[]; for(let i=0;i<n&&!bt.result();i++){bt.step(typeof input==='function'?input(i):input);cues.push(...bt.cues());each?.(bt);}return cues;}
@@ -211,4 +230,115 @@ test('C production boss stagger is contact-only and pushes away before reapproac
   assert.ok(kind(cs,'bossStagger').length);assert.ok(ent(near,b).z>z0+1);
   assert.ok(near.state().foes.boss.stun>near.state().clock.t);
   const copy=restoreBattle({checkpoint:near.checkpoint(),content:C});assert.equal(near.digest(),copy.digest());
+});
+
+test('TARGET01 all 31 production enemy types classified, hittable props and enemy scores unique',()=>{
+  const ds=[...C.battle.list('bfoe'),...C.battle.list('bboss')];
+  assert.equal(ds.length,31);
+  for(const {data:d} of ds){
+    assert.ok(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=5);
+    assert.ok(Number.isInteger(d.targetPriority)&&d.targetPriority>=0&&d.targetPriority<=100);
+    assert.ok(d.tags.length>0 && new Set(d.tags).size===d.tags.length);
+  }
+  const props=C.battle.list('bprop').filter(x=>x.data.hittable!==false);
+  assert.equal(props.length,11);
+  const scores=[...ds,...props].map(x=>x.data.targetPriority);
+  assert.equal(new Set(scores).size,42);
+  assert.ok(C.battle.require('bfoe','bfoe:officer').data.targetPriority>C.battle.require('bboss','bboss:lava').data.targetPriority);
+});
+test('TARGET02 catalog rejects invalid tier, fractional priority, unknown/duplicate tag and partial metadata',()=>{
+  const base=[...foes.battle,...field.battle,...testBattle];
+  const errors=[{tier:0},{tier:6},{targetPriority:-1},{targetPriority:101},{targetPriority:1.5},{tags:['unknown']},{tags:['melee','melee']},{tags:undefined}];
+  for(const patch of errors){
+    const battle=base.map(x=>{
+      if(x.id!=='bfoe:grunt')return x;
+      const data={...x.data,...patch}; if(data.tags===undefined)delete data.tags; return {...x,data};
+    });
+    assert.throws(()=>compileBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun],battle,affinity:AFFINITY_ID}));
+  }
+});
+test('TARGET03 tier and value independent, range enforced, deterministic ties, old HP policy unchanged',()=>{
+  const origin={x:0,z:0}, mk=(id,z,hp)=>({id,x:0,z,r:0.5,hp,circles:null});
+  const xs=[mk(1,10,100),mk(2,4,90),mk(3,3,10),mk(4,30,999),mk(5,3,10)];
+  const table={1:{tier:5,targetPriority:85},2:{tier:3,targetPriority:76},3:{tier:2,targetPriority:95},4:{tier:5,targetPriority:100},5:{tier:2,targetPriority:95}};
+  const meta=id=>table[id];
+  for(const candidates of [xs,[...xs].reverse()]){
+    assert.equal(pickTarget(origin,candidates,15,'highestTier',meta).id,1);
+    assert.equal(pickTarget(origin,candidates,15,'valueTarget',meta).id,3);
+    assert.equal(pickTarget(origin,candidates,15,'highestHp',meta).id,1);
+  }
+  assert.equal(pickTarget(origin,[xs[3]],15,'valueTarget',meta),null);
+  assert.equal(pickTarget(origin,[xs[0],xs[2]],15,'valueTarget').id,3);
+  const ctx={st:{registry:{1:{kind:'foe',def:'bfoe:officer'},2:{kind:'prop',def:'bprop:wall'},3:{kind:'gate',def:null}}},def:id=>C.battle.require(id.split(':')[0],id).data};
+  assert.deepEqual(targetMetadata(ctx,1),{tier:3,targetPriority:95,tags:['support']});
+  assert.equal(targetMetadata(ctx,2).tier,0);assert.equal(targetMetadata(ctx,2).targetPriority,58);
+  assert.equal(targetMetadata(ctx,3).targetPriority,0);
+});
+const targetStage={foes:[{z:6,x:0,def:'bfoe:grunt'},{z:8,x:-1,def:'bfoe:brute'},{z:10,x:1,def:'bfoe:bomb'},{z:30,x:0,def:'bfoe:officer'}]};
+const targetHp=(bt,k)=>ent(bt,rec(bt,'bfoe:'+k)[0]).hp;
+test('TARGET04 actual weapon selects value or tier using live domain registry; checkpoint deterministic',()=>{
+  for(const [aim,hit,other] of [['valueTarget','bomb','brute'],['highestTier','brute','bomb'],['highestHp','brute','bomb']]){
+    const bt=createBattle({config:{...cfg(targetStage),squad:'bsquad:c-test-'+aim},content:C});
+    run(bt,12);
+    assert.ok(targetHp(bt,hit)<C.battle.require('bfoe','bfoe:'+hit).data.hp,aim);
+    assert.equal(targetHp(bt,other),C.battle.require('bfoe','bfoe:'+other).data.hp,aim);
+    assert.equal(targetHp(bt,'officer'),45);
+    const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
+    assert.deepEqual(run(bt,24),run(copy,24));assert.equal(bt.digest(),copy.digest());
+  }
+});
+test('TARGET05 special, hero, support and facility select actual value target without altering nearest body',()=>{
+  for(const loadout of [
+    {specials:['bspecial:c-test-value']},
+    {hero:'bhero:c-test-value'},
+    {supports:['bsupport:c-test-value']},
+    {facilities:[{def:'bfacility:c-test-value',x:0,z:0}]}
+  ]){
+    const base=cfg(targetStage);
+    const bt=createBattle({config:{...base,loadout:{...base.loadout,...loadout}},content:C});
+    run(bt,12,{skill:true});
+    assert.ok(targetHp(bt,'bomb')<36,JSON.stringify(loadout));
+    assert.equal(targetHp(bt,'brute'),90);
+  }
+});
+
+
+test('TARGET06 point range filters centres before ranking; target range still includes body edge',()=>{
+  const o={x:0,z:0}, inside={id:1,x:0,z:3,r:0.5,hp:10,circles:null},
+    edge={id:2,x:0,z:14.75,r:1,hp:100,circles:null}, boundary={...edge,z:14};
+  const meta=id=>id===2?{tier:3,targetPriority:90}:{tier:1,targetPriority:10};
+  for(const policy of ['highestTier','valueTarget','highestHp','nearest']){
+    assert.equal(pickTarget(o,[inside,edge],14,policy,meta,'point').id,1);
+    assert.equal(pickTarget(o,[edge],14,policy,meta,'point'),null);
+    assert.equal(pickTarget(o,[boundary],14,policy,meta,'point').id,2);
+    assert.equal(pickTarget(o,[edge],14,policy,meta,'target').id,2);
+  }
+});
+test('TARGET07 point hero, support, facility activate on eligible near foe for both new policies',()=>{
+  const stage={foes:[{z:3,x:0,def:'bfoe:c-test-static-grunt'},{z:14.75,x:0,def:'bfoe:c-test-static-brute'}]};
+  for(const aim of ['highestTier','valueTarget','nearest']){
+    for(const source of ['hero','support','facility']){
+      const base=cfg(stage);
+      const id='c-test-point-'+aim;
+      const loadout=source==='hero'?{hero:'bhero:'+id}:source==='support'?{supports:['bsupport:'+id]}:{facilities:[{def:'bfacility:'+id,x:0,z:0}]};
+      const bt=createBattle({config:{...base,loadout:{...base.loadout,...loadout}},content:P});
+      run(bt,12,{skill:true});
+      const st=bt.state();
+      const uses=source==='hero'?st.forces.hero.uses:source==='support'?st.forces.supports[0].uses:st.raidFac.list[0].c.acts;
+      assert.ok(uses>0,aim+' '+source);
+      assert.ok(ent(bt,rec(bt,'bfoe:c-test-static-grunt')[0]).hp<30);
+      assert.equal(ent(bt,rec(bt,'bfoe:c-test-static-brute')[0]).hp,90);
+      const copy=restoreBattle({checkpoint:bt.checkpoint(),content:P});
+      assert.deepEqual(run(bt,12,{skill:true}),run(copy,12,{skill:true}));assert.equal(bt.digest(),copy.digest());
+    }
+  }
+});
+test('TARGET08 mark-first point facility ignores out-of-range centre marked by target facility',()=>{
+  const base=cfg({foes:[{z:3,x:0,def:'bfoe:c-test-static-grunt'},{z:14.75,x:0,def:'bfoe:c-test-static-brute'}]});
+  const bt=createBattle({config:{...base,loadout:{...base.loadout,facilities:[{def:'bfacility:c-test-marker',x:0,z:0},{def:'bfacility:c-test-point-valueTarget',x:0,z:0}]}},content:P});
+  run(bt,24);
+  const far=rec(bt,'bfoe:c-test-static-brute')[0],st=bt.state();
+  assert.ok(st.raidFac.marks[far.l2]!==undefined,'entity marker reaches body edge');
+  assert.ok(st.raidFac.list[1].c.acts>=2,'point facility keeps firing despite invalid mark');
+  assert.ok(ent(bt,far).hp<90,'entity attack still reaches edge');
 });
