@@ -5,14 +5,15 @@
 - 기준 main `5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0`(#306 머지). #303 merge `e32856e1668acdcd2a2b8d8084ba4e956060600c`, #306 head `7ba5f4f3f86d46f8532b1eece3d98dabc7362310` 이후 main 변경 없음을 확인했다.
 - L2: #297 merge `274c30c770deaa1651fb12dda15a6ccd7c863df0`, rules 5 / state 5 / schema 4.
 - **계약 정본은 [CD-E03-ARCHITECTURE v4](CD-E03-ARCHITECTURE.md)다.** 이 문서는 결정 근거, 통합 검토 결과(P0/P1/P2), E04~08 인수 범위, E04 착수 자료를 모은다. 계약 문장을 여기에 다시 쓰지 않고 절 번호로 가리킨다(정본 중복 금지).
-- 관련: [GAPS](CD-E03-B-GAPS.md) §5, [차이 대장](CD-DIFF-LEDGER.md) DL01~16, [기능 매핑](CD-E03-FEATURE-MAPPING.md), [매핑 계약](CD-E03-MAPPING-CONTRACT.md) §9, [전환 전략](COMBAT-TRANSITION.md) §2.3.
+- 관련: [GAPS](CD-E03-B-GAPS.md) §5, [차이 대장](CD-DIFF-LEDGER.md) DL01~18, [기능 매핑](CD-E03-FEATURE-MAPPING.md), [매핑 계약](CD-E03-MAPPING-CONTRACT.md) §9, [전환 전략](COMBAT-TRANSITION.md) §2.3.
 
 ## 0. 최종 판정 — READY
 
-- P0 0건, P1 10건(모두 이 PR에서 정본 수정), P2 11건(후속 단계·콘텐츠 결정으로 배정).
-- S1·S2·S3·S7·S8 계약이 고정됐다. E04는 추가 조사 없이 §6의 파일·API·시험 목록으로 착수할 수 있다.
+- P0 0건, P1 12건(모두 이 PR에서 정본 수정), P2 14건(후속 단계·콘텐츠 결정으로 배정).
+- **v4.1 보완(2026-12-12, #308 사용자 후속 결정):** 병력별 실제 논리탄 수·대형 폭 도로 1/3·혼성 4티어 표현을 아키텍처 §6.15에 최소 계약으로 넣었다. 사용자가 "가능성을 고려, 완벽 구현 불필요, 비용 고려"로 범위를 정해 엔진 계약은 S2 교체 재사용 + S9 `volley.lane` 하나로 끝내고, 그림·티어 표·수치는 E06·E07 후보로 두었다. 기존 판정과 어긋난 계약 결손은 P1-11·P1-12 두 건이었고 이 PR에서 고쳤으므로 READY는 유지한다.
+- S1·S2·S3·S7·S8·S9 계약이 고정됐다. E04는 추가 조사 없이 §6의 파일·API·시험 목록으로 착수할 수 있다.
 - 남은 사용자 결정(§4.2)은 콘텐츠 효과·수치이며 E04 엔진 구현을 막지 않는다. E06 전까지 정하면 된다.
-- 판정 기준(사용자 지시): P0/P1 공백이 없고 S1·S2·S3·S7·S8 계약이 확정되면 READY. 콘텐츠 수치·데이터 이관 미완은 HOLD 사유가 아니다.
+- 판정 기준(사용자 지시): P0/P1 공백이 없고 S1·S2·S3·S7·S8 계약(v4.1에서 S9 포함)이 확정되면 READY. 콘텐츠 수치·데이터 이관 미완은 HOLD 사유가 아니다.
 
 ## 1. 범위와 읽은 근거
 - 읽음: AGENTS.md, PLAN §0, CD-E03-ARCHITECTURE(전문), CD-E03-MAPPING-CONTRACT, CD-E03-FEATURE-MAPPING(머리말·반환 8행·§3 집계), CD-E03-B-GAPS, CD-DIFF-LEDGER, COMBAT-TRANSITION §1~§6, L2 `geometry.js`(전문)·`engine.js`(spawn·판정·상태·halt·activate·질의)·`contracts.js`(버전·방어 유형), `tests/ar-cd-e01/unit.mjs`(#10 경계 시험 등)·`fixtures.mjs`, 구 기하 근거(`battle/geometry.js`, `core.js` `BOSS_HIT`·`hitShapes`, `facilities.js` 접촉 흡수·돌파).
@@ -79,6 +80,8 @@ P0 없음.
 | P1-08 | `hitId`를 `nextId`에서 뽑으면 기존 id가 밀려 "52 unit 불변" 위반 | 별도 카운터 `hitSeq` | §6.14.3 |
 | P1-09 | rider의 연쇄·cast 후속 적용 범위와 실행 순서 미정 | 직접(depth 0)·연쇄 적중만, 능력 효과 → rider 순서, cast 후속은 rider 없음 | §6.14.2 |
 | P1-10 | 시설 피격 자격 미정(아군 port 몸체가 피격 가능하면 적 탄을 막는 새 동작) | 시설 기본 `hittable:false`, 내구는 BD 장부만(구 동작과 같음) | §6.5, §7.5, DL16 |
+| P1-11 | (v4.1) E01 §4.7 "`volley.count`는 N 무관 고정"이 사용자 후속 결정(병력에 따라 실제 판정 탄 수 증가)과 충돌 | 탄수 단계별 profile 변형(BC) + BA의 S2 `from` 교체. 새 API 없음, 단계 ≤ 12·탄수 ≤ 12 provisional, L2 분할 없음 | §6.3, §6.4, §6.15 1), E01 §4.7 메모, DL01·DL18 |
+| P1-12 | (v4.1) 전방 직진 탄이 한 점에서 나가 탄수가 늘어도 폭이 생기지 않음 | S9 `volley.lane` 평행 원점(rules 6, 상태 없음), 대형 폭 ≤ 도로 1/3 | §6.11, §6.15 2)·3), DL17 |
 
 ### 3.3 P2 — 후속 배정
 | ID | 항목 | 담당 단계 |
@@ -94,11 +97,15 @@ P0 없음.
 | P2-09 | 학습 모드 잠복 안내를 새 의미로 수정 | E07 |
 | P2-10 | 추가 37 묶음·활성 콘텐츠 경로 검증(G12/G13) | E05~E08 |
 | P2-11 | 피격 가능 시설 도입 여부(기본 없음) | 콘텐츠 결정, E05 전 |
+| P2-12 | (v4.1) 탄수 단계 경계·탄수, 탄당 공격력 분할 여부, 대형 폭 상한 최종값, 표시 티어 문턱·환산비 | CD-BAL, E06 |
+| P2-13 | (v4.1) 병력 감소 시 티어 역전환(A 즉시 되돌림 권고 / B 유지 시간), 최대 티어 이후 표현 | E07 화면 확인 뒤 사용자 |
+| P2-14 | (v4.1) 4티어 세부 아트(일반병·중장병사·장갑차·전차), 혼성 장식 보병, 티어별 탄 외형, 발사 시차 값 | E07·아트 |
 
 ## 4. 사용자 결정 반영
 ### 4.1 반영 완료
 - #303 D-E03-1~6: 아키텍처 §15 표(변경 없음, 잠복 관련 D-E03-5 문구는 #306 결정으로 갱신).
 - #306 후속 결정 6묶음: 아키텍처 §15 "D-E03B-1~6" 표와 각 절. 요지는 모드 공통 엔진, S8 채택·잠복 building, 아군 N+경감·회피·회복/적 HP+유형, 초과 피해 관통 폐지·본대 무유도, 원소 상호작용 제거·드럼 단순화·healer L2, 미확정 콘텐츠 효과 비등록.
+- #308 후속 결정(v4.1): 병력에 따른 실제 논리탄 증가, 탄별 독립 판정 유지, 대형 폭 도로 1/3, 중앙부터 한 자리씩 티어 전환, 4티어 우선안, 티어는 무기·효과와 별개, 발사 시차는 연출. 아키텍처 §6.15, §15 C-11~C-13.
 - 사용자 전제(지시 §3): 단일 BR+L2, 5×4, 분대 상성 미적용, 저격 제한 조준 후 직진, 특수 중화기 제한 유도, 일반 관통 유지, 특수병·영웅 개별 HP 없음, 단발 대량 손실 사망 정책, 병력의 특수병 화력 기여 — 모두 기존 정본과 일치함을 확인했다.
 
 ### 4.2 남은 사용자·콘텐츠 결정 (E04를 막지 않음)
@@ -107,17 +114,18 @@ P0 없음.
 3. 드럼 연쇄 허용 범위(P2-06)
 4. 피격 가능 시설 도입 여부(P2-11)
 5. 정확한 부채꼴 판정 채택(P2-03, 선택)
-6. 성장 곡선·모든 수치(CD-BAL)
+6. 탄수 단계·분할 정책·대형 폭·티어 문턱과 환산비(P2-12), 티어 역전환·최대 티어 이후 표현(P2-13), 4티어 아트(P2-14)
+7. 성장 곡선·모든 수치(CD-BAL)
 
 ## 5. E04~E08 인수 범위
 공통: 각 PR은 기준·인수 SHA, 요구사항 원본 → 구현 → 실행 증거, 대장 행, P0/P1과 다음 담당을 적는다. 시험은 `squad/tests/ar-cd-e0N/unit.mjs`(CI `squad-ar-light`). oracle·기존 기대값은 바꾸지 않는다. 구현과 독립 검토는 다른 서비스가 맡는다.
 
 | 단계 | 입력 | 범위 | 산출 | 시험 | 완료 기준 |
 |---|---|---|---|---|---|
-| E04 | 아키텍처 v4 §4~7.2·§6.11~6.14, 이 문서 §6 | L2 S1·S2·S3·S7·S8(state·rules 6), BR runtime·state·barrier·deferred·checkpoint, 본대 port·D(N)·논리탄·분대 형상, 걷는 적·접촉 물기, 숫자 게이트, 사건 발동, BP 최소 view(`bodies`·`telegraphs`). 제품 미연결 | 런타임 API 문서, 불변식 시험, Node 성능 초기 측정(하위 원 포함) | 이 문서 §6.3 전부 + 아키텍처 §13 E04 행 | 52 unit 불변 통과, §6.3 전부 PASS, 성능 측정 기록, 독립 검토 P0/P1 0 |
+| E04 | 아키텍처 v4 §4~7.2·§6.11~6.15, 이 문서 §6 | L2 S1·S2·S3·S7·S8·S9(state·rules 6), 본대 탄수 단계 교체·R 상한(최소 fixture), BR runtime·state·barrier·deferred·checkpoint, 본대 port·D(N)·논리탄·분대 형상, 걷는 적·접촉 물기, 숫자 게이트, 사건 발동, BP 최소 view(`bodies`·`telegraphs`). 제품 미연결 | 런타임 API 문서, 불변식 시험, Node 성능 초기 측정(하위 원 포함) | 이 문서 §6.3 전부 + 아키텍처 §13 E04 행 | 52 unit 불변 통과, §6.3 전부 PASS, 성능 측정 기록, 독립 검토 P0/P1 0 |
 | E05 | E04 머지, 기능 매핑·GAPS | 손실 파이프라인 기여점, 특수병·영웅·지원, 장애물·드럼·위험물, 적·정예·보스 AI·패턴·예고(형상 데이터), healer, 시설 8종(비피격), mode hook, 보스 budget 제거 | 차이 대장 실측판 | 기능군 시나리오, 경감·게이트 분리, 공정 예고 회피(예고 = 판정 형상), 드럼 사격/접촉, 잠복 S8 전환, 구 엔진 비교 harness(시험 전용) | 매핑 "유지·흡수·L2 대체" 행 실행 증거, 대장 실측 |
-| E06 | E05, 콘텐츠 인벤토리 237 | production catalog 전수, 형상·`lossUnit`·`threat`·역할 slot 표·rider 데이터, provisional 대장, P2-02/04/05/06/08 반영 | `CD-PROVISIONAL.md`, catalog | 등록 ID 전부 조립·실행, ID 분기 정적 검사, admission 예산(형상 상한 포함) 거절 | 인벤토리 커버리지 100% |
-| E07 | E06 | 5 모드 단일 진입, 레거시 B01~05 삭제, BP view·render overlay(`hitShapes` 대체), run checkpoint, 학습 안내(P2-09) | 새 기준 SHA, 삭제 목록 | 모드별 시작→종료 봇, 390×844 화면·콘솔, oracle 불변 | 제품 단일 경로 |
+| E06 | E05, 콘텐츠 인벤토리 237 | production catalog 전수, 형상·`lossUnit`·`threat`·역할 slot 표·rider 데이터, provisional 대장, 본대 탄수 단계 표·티어 표(P2-12), P2-02/04/05/06/08 반영 | `CD-PROVISIONAL.md`, catalog | 등록 ID 전부 조립·실행, ID 분기 정적 검사, admission 예산(형상 상한 포함) 거절 | 인벤토리 커버리지 100% |
+| E07 | E06 | 5 모드 단일 진입, 레거시 B01~05 삭제, BP view·render overlay(`hitShapes` 대체), 혼성 대형·티어 그림·탄 외형·발사 시차(P2-13·14), run checkpoint, 학습 안내(P2-09) | 새 기준 SHA, 삭제 목록 | 모드별 시작→종료 봇, 390×844 화면·콘솔, oracle 불변 | 제품 단일 경로 |
 | E08 | E07 정확한 head | 요구사항 전수 추적, 실제 플레이, 저장·결정론, 모바일 성능(하위 원 포함), admission | 신규 전투 계약, AR 인계 | 아키텍처 §14 전부 | P0/P1 0, AR 재개 승인 요청 |
 
 ## 6. E04 착수 자료
@@ -126,10 +134,10 @@ P0 없음.
 | 파일(신규·수정) | 담는 것 | 정본 절 |
 |---|---|---|
 | `squad/assets/battle/l2/geometry.js` | `rowCircles`, `reach`, `near`, 하위 원 순회 도우미, 정확한 `inLine` | 아키텍처 §6.12-2·5·6 |
-| `squad/assets/battle/l2/engine.js` | `sh`·`setShape`, 하위 원 sweep·영역·연쇄·autoAim, `setAbilities`, rider 실행·`act.rd`, `portAffinity`, `act.root`·`hitSeq`·이벤트 필드, `setDefense`, state 6 검증·복구 | §6.11, §6.12, §6.14 |
-| `squad/assets/battle/l2/contracts.js` | rules 6, rider 컴파일 검사, 상한 상수(`MAX_SUBCIRCLES` 8, `MAX_SHAPE_CIRCLES` 256, `MAX_SHAPE_OFFSET` 16) | §6.11, §6.12-11, §6.14.2 |
+| `squad/assets/battle/l2/engine.js` | `sh`·`setShape`, 하위 원 sweep·영역·연쇄·autoAim, `setAbilities`, rider 실행·`act.rd`, `portAffinity`, `act.root`·`hitSeq`·이벤트 필드, `setDefense`, S9 평행 원점, state 6 검증·복구 | §6.11, §6.12, §6.14, §6.15 |
+| `squad/assets/battle/l2/contracts.js` | rules 6, rider 컴파일 검사, S9 `volley.lane` 스키마·조합 검사, 상한 상수(`MAX_SUBCIRCLES` 8, `MAX_SHAPE_CIRCLES` 256, `MAX_SHAPE_OFFSET` 16) | §6.11, §6.12-11, §6.14.2 |
 | `squad/tests/ar-cd-e01/fixtures.mjs` | port spawn에 `portAffinity:'l2'` 입력 보강만 | §6.14.3 |
-| `squad/assets/battle/runtime.js`·`state.js`·`content.js`·`squad.js`·`forces.js`·`foes.js`·`field.js` | BR·BC·BS·BA·BE·BF 최소 골격 | §4, §5, §6.1~6.10, §6.13, §7.1~7.3 |
+| `squad/assets/battle/runtime.js`·`state.js`·`content.js`·`squad.js`·`forces.js`·`foes.js`·`field.js` | BR·BC·BS·BA·BE·BF 최소 골격(BC 탄수 단계 변형, BA 단계 교체) | §4, §5, §6.1~6.10, §6.13, §6.15, §7.1~7.3 |
 | `squad/tests/ar-cd-e04/unit.mjs` | §6.3 시험 | — |
 
 ### 6.2 API·불변식 요약 (정본 문장은 해당 절)
@@ -138,6 +146,7 @@ P0 없음.
 - 개체당 적중 1회 구조(sweep 진입 1개, 영역 목록 1항목), 관통·`maxTargets`·`pr.hits`·연쇄 미방문은 개체 id 단위.
 - 이벤트 `act`·`root`·`hitId`: 상태 tick은 null, `hitId`는 `hitSeq` 카운터.
 - 보스 phase 순서 R4에서 S2 → S8 → S1. 분대 형상은 R2에서 R 변화 시에만.
+- 본대 탄수 단계: N → 단계(BC 표) → 바뀔 때만 S2 `from` 교체(R9′·R9, tick당 최종 N 기준 1회). `volley.lane` 원점은 발동 시점 source 좌우 끝 + pad, `act.id` 결정론 흔들림.
 
 ### 6.3 필수 시험 목록 (E04 `tests/ar-cd-e04/`)
 **S1 형상**
@@ -178,6 +187,13 @@ P0 없음.
 29. 시설 `hittable:false`: 적 탄·영역이 시설을 대상으로 삼지 않음, 접촉 흡수는 BD 장부만.
 30. 성능 측정(Node): 분대 3원 + 보스 4원 + 장애물 4원 ×6 + 일반 적 150 + 투사체 다수에서 step+drain 시간 기록.
 
+**본대 사격(v4.1, 최소 fixture)**
+31. 병력 증가로 탄수 단계 경계를 넘으면 S2 교체 1회, 다음 발동부터 실제 투사체 수 증가. 단계 표 상한에서 더 늘지 않음. 같은 tick에 경계를 여러 번 넘어도 교체 1회.
+32. 교체 직후 발사 주기가 당겨지지 않음(`next` 상속), 이미 날아가는 탄의 수·피해·귀속 불변.
+33. S9: 모든 탄 원점이 기준 방향 수직으로 `±(bodyHalfX + pad)` 안, 방향은 평행. `point`·비 projectile·`spreadDeg`와의 조합 거절. 같은 seed·복구 후 원점 동일.
+34. R 상한: 병력이 커져도 `R ≤ ROAD/3`(fixture 상한), 분대 형상 3원 이하, L2 몸체 수 1 불변.
+35. 동일 seed 결정론: 병력 변화가 섞인 시나리오의 digest 일치, 중간 checkpoint 복구 후 같은 결과.
+
 ### 6.4 핵심 fixture 정의
 - `squadBody(N, cap)`: `rowCircles(hitHalf(R), 0.55R, 3)`로 만든 분대 port 몸체(`portAffinity:'none'`).
 - `bossBody(depth)`: `rowCircles(1.8, depth, 4)` 보스 hp 몸체(`large`, `killable:false`).
@@ -187,7 +203,7 @@ P0 없음.
 - 각 fixture는 시험 데이터이며 production catalog가 아니다(수치 provisional).
 
 ## 7. 설계 동결 기준과 변경 절차
-- 동결 대상: 아키텍처 v4 §3~§7, §6.11~6.14, §13. E04~E08은 이 계약을 바꾸지 않고 구현한다.
+- 동결 대상: 아키텍처 v4 §3~§7, §6.11~6.15, §13. §6.15의 4)·5) 표현 규칙과 후보는 E07에서 화면 확인 뒤 조정할 수 있다(판정 계약 아님). E04~E08은 이 계약을 바꾸지 않고 구현한다.
 - 구현 중 계약으로 표현할 수 없는 사례가 나오면, 그 단계 PR에 사례·영향·최소 보완안을 적어 총괄에 반환한다(매핑 계약 §6 형식). 총괄 승인 없이 L2 규칙·API를 늘리지 않는다.
 - provisional 수치(K·예산·깊이 계수·FOLLOW_MAX·성능 목표·사망 임계치)는 측정 근거로 총괄이 조정할 수 있으며 구조 변경이 아니다.
 - 기존 시험 기대값 변경은 승인된 대장 행과 재현 fixture가 있을 때만 한다.
@@ -202,9 +218,13 @@ P0 없음.
 | `rowCircles` 계산 스크립트(§2.2 표) | 표 값 산출 |
 | 기능 매핑 판정 재집계 스크립트 | 85행: 유지 13, 흡수 26, 승인 변경 18, L2 대체 26, 이관 2, 반환 0 |
 | `git status` (실험 후) | 제품 파일 변경 없음 |
+| (v4.1) 구 `volleySize(n)` 단계 계산 | N 1~100에서 10단계(3→12발), 100 이상 12발 고정 → 단계 ≤ 12 상한 안 |
+| (v4.1) S9 원점 식과 구 `projectiles.js` 퍼뜨림 식 비교(같은 발동 번호, jitter 0.8, 탄 1~12, 발동 1~499) | 최대 차이 0. jitter 1에서도 모든 원점이 `±w` 안 |
+| (v4.1) R 상한 1.4에서 분대 형상 | H 1.28, 깊이 0.77, 3원 ρ 0.77·중심 0·±0.51, `ROAD/3` = 1.667 이하. 상한 도달 병력 약 35명 |
 
 **검증하지 않은 범위**
 - S1~S8 실제 구현·성능(설계 단계, E04 측정).
 - 보스 6종·장애물 외형별 실제 깊이 값(E05/E06 데이터).
 - 브라우저·모바일 실기 회피(E05·E07·E08).
 - 85 기능·237 콘텐츠의 행별 재검증(지시 범위 밖, #306 결과 인수).
+- (v4.1) 탄수 단계 교체·S9 원점·티어 배치는 계약과 계산만 확인했고 구현·화면은 E04·E07에서 확인한다. 1회차 몸 폭 축소(DL17)의 밸런스 영향은 미측정이다.

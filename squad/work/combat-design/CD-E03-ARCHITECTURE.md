@@ -8,6 +8,7 @@
 - 상위 정본: [COMBAT-TRANSITION](COMBAT-TRANSITION.md) §2 및 §5.3 D01~08, [TOBE-COMBAT](TOBE-COMBAT.md), [AR-ARCHITECTURE](../base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md).
 - 부속: [CD-E03-MAPPING-CONTRACT](CD-E03-MAPPING-CONTRACT.md)는 E03-B 기능 매핑 인수 계약이다.
 - **v4 E03-C(2026-12-12):** 기준 main `5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0`(#306 머지). #303 v3과 #306 매핑·사용자 후속 결정을 통합해 동결했다. S1 피격 형상 확정(§6.12), S2·S3·S7·S8 확정(§6.11·§6.14), 드럼·잠복·healer·원소 정합(§6.5·§6.13·§7.4), E04~08 인수(§13). 추적은 §17.3.
+- **v4.1 E03-C 보완(2026-12-12):** #308 사용자 후속 결정(병력별 실제 논리탄 수·대형 폭 도로 1/3·혼성 4티어 표현)을 §6.15에 최소 계약으로 반영했다. 추가 L2 보완은 S9 `volley.lane` 하나(rules 6에 포함, state 변화 없음)다. 추적은 §17.3 P1-11·P1-12.
 - **v3(2026-12-12):** [#303 재검토 v2](https://github.com/Ssuuks/Webpages/pull/303#issuecomment-7646560838)(HOLD, P1 R1~R5)를 반영했다(§17.2).
 - **v2(2026-12-12):** [#303 독립 설계 검토](https://github.com/Ssuuks/Webpages/pull/303#issuecomment-7646140545)(HOLD, P1 6건)와 그 안의 사용자 결정 D-E03-1~6을 반영했다. 사용자 결정은 §15가 정본이며 v1 권고보다 우선한다. 반영 추적은 §17에 있다.
 
@@ -17,6 +18,7 @@
 
 1. **L2 최소 보완이 필요하다** (§6.11).
    - 필수 5건(E03-C 확정): S1 피격 형상(복수 원, §6.12), S2 `setAbilities`, S3 slot rider(탑재 효과), S7 이벤트 provenance와 port 상성 정책, S8 `setDefense`(§6.14). L2 state·rules 6으로 한 번에 올린다.
+   - 보완 1건(v4.1): S9 평행 발사 폭 `volley.lane`(§6.15). rules 6에 함께 넣고 상태 필드는 없다.
    - 조건부 2건: S4 slot 조회, S5 세션 예약 상한 인자. S6 피해 수신 보정은 철회했다(D-E03-5).
    - 필수 보완이 없으면 다음을 표현할 수 없다: 병력에 따른 분대 크기, 무기·탄종·카드 교체, 무한모드 탄 효과 조합, 논리 공격 단위의 손실·사망 판정, source 제거 뒤 귀속, 본대의 상성 미적용, 잠복·보스 phase의 방어 유형 전환. 대안인 source 재생성은 쿨다운·상태·귀속을 잃으므로 금지한다.
 2. **판정 경계를 지킨다.**
@@ -286,6 +288,7 @@ R10 end     1) 전멸 → lost(같은 tick 보스 처치보다 우선). deferred
 
 ### 6.3 공격 주체와 유효 전력
 - 본대는 `vitals:'port'` 몸체 1개이며, `r=R`(형상은 §6.12), `attack=D(N)`, `guidance:'none'`이다.
+  - 한 발동의 실제 논리탄 수는 병력 N의 탄수 단계로 정하고, 탄은 대형 폭 안에서 평행하게 나간다(§6.15, v4.1). L2는 탄수로 피해를 나누지 않는다. `attack`을 D(N)으로 둘지 탄수로 나눈 값으로 둘지는 BA 조립 정책(CD-BAL)이다.
   - **본대에는 적 방어 상성(5×4)을 적용하지 않는다**(D-E03-4). 분대 port 몸체는 S7 `portAffinity:'none'`으로 spawn한다. L2는 이 몸체에 대한 피해에서 상성 곱셈을 하지 않으므로 상태 선택·snapshot·이벤트·원장이 모두 같은 유효값(상성 전 값)을 쓴다. `defense`는 필수 필드라 `human`으로 두지만 피해 산술에 쓰이지 않는다. 본대의 피해 감소는 BS의 경감·회피 정책(§7.1)뿐이다. 동반 source(특수병·지원·영웅)도 `none`이다.
   - D(N)은 기존 산식(`6·N^0.8·WEAPON[tier]·(1+0.05·fireLv)`)을 provisional로 쓰고 HZ로 환산한다(TOBE §4.2).
   - 공격속도 보정(속사·보급·카드)은 `attackSpeed`로 둔다. 둘을 DPS 하나로 합치지 않는다.
@@ -306,6 +309,7 @@ R10 end     1) 전멸 → lost(같은 tick 보스 처치보다 우선). deferred
 source 하나의 능력 = **profile 변형 능력**(delivery·shape·관통·연쇄·발사 수가 달라지는 축) + **rider**(적중 시 추가 효과: 상태·DoT·추가 피해·후속) + **source 능력치**(`setBase`).
 - **profile 축** (BC 생성):
   - 무기 × 진화 단계 × 탄종(delivery 영향분)을 축 표에서 결정론적으로 생성한 `l2ability` 정의다. 사람이 손으로 조합하지 않는다.
+  - 본대 profile은 여기에 **탄수 단계** 축(`volley.count`만 다름, 단계 ≤ 12 provisional)을 더한다. BA가 N으로 단계를 고르고 S2 `from` 교체로 바꾼다(§6.15).
   - 축 값은 BA가 facts(tier·gun·ammo·카드 단계·진화)로 고르는 데이터 조회 결과다. 콘텐츠 ID 비교를 쓰지 않는다.
 - **rider:** 무한모드 탄 효과·유물·변이·시너지·지원의 적중 효과 부가는 레벨별 `l2effect` 참조를 slot에 탑재한다(S3). 합 조합이므로 정의 수가 곱으로 늘지 않는다.
 - **교체** (S2 `setAbilities`):
@@ -401,7 +405,7 @@ source 하나의 능력 = **profile 변형 능력**(delivery·shape·관통·연
   - 보스 몸통·내려찍기·일제사격·돌진·광역의 구 기하는 S1 복수 원과 L2 circle/line/cone 모양으로 표현한다(E03-C, §6.12). 새 기하 규칙은 만들지 않는다.
 
 ### 6.11 L2 최소 API 보완 (CD-E04에서 구현, L2 재개발 아님)
-**E03-C 확정(2026-12-12):** 필수 5건 S1·S2·S3·S7·S8을 채택한다. S4·S5는 조건부, S6은 철회 상태를 유지한다. 필수 5건의 상태·규칙 변경은 한 번에 묶어 **L2 state 6 / rules 6**(schema 4 유지)으로 올린다. 상세 계약은 S1이 §6.12, 나머지가 §6.14다.
+**E03-C 확정(2026-12-12):** 필수 5건 S1·S2·S3·S7·S8을 채택한다. v4.1에서 S9 `volley.lane`(§6.15)을 같은 rules 6 묶음에 더한다(상태 필드 없음). S4·S5는 조건부, S6은 철회 상태를 유지한다. 필수 5건의 상태·규칙 변경은 한 번에 묶어 **L2 state 6 / rules 6**(schema 4 유지)으로 올린다. 상세 계약은 S1이 §6.12, 나머지가 §6.14다.
 
 | ID | 필요 | 계약 요약(정본 절) | 버전 | 시험 |
 |---|---|---|---|---|
@@ -410,6 +414,7 @@ source 하나의 능력 = **profile 변형 능력**(delivery·shape·관통·연
 | **S3** slot rider | 필수 | slot `riders`(l2effect ≤ 8, 중복 금지, trigger hit/kill), 실행 순서 능력 효과 → rider(slot 순), 발동 시 snapshot, 직접·연쇄 적중에만 적용(§6.14.2) | **state 6, rules 6** | HANDOFF §6.3 |
 | **S7** 이벤트 provenance·port 상성 정책 | 필수 | spawn `portAffinity`(port 필수 `none`/`l2`, hp 금지), 이벤트 `act`·`root`·`hitId`(별도 카운터), 상태 tick은 null·`cause:'status'`(§6.14.3) | state 6, rules 6 | 기존 52 unit 기대값 불변 + HANDOFF §6.3 |
 | **S8** `setDefense(id, type)` | **필수(E03-C 채택)** | 4분류만, 같은 id·HP·port·slot·상태·형상 유지, 직접 적중은 적중 시점 유형, 기존 DoT는 부여 시 snapshot 유지, 저장·복구, 보스 phase·잠복에 사용(§6.14.4) | state 6(기존 `defense` 필드 재사용, 필드 추가 없음) | HANDOFF §6.3 |
+| **S9** 평행 발사 폭 | 필수(v4.1) | ability `volley.lane = {from:'body'\|'fixed', half?, pad, jitter}`, 발동 시점 source 좌우 끝 기준 평행 원점, `act.id` 기반 결정론 흔들림, projectile·`forward`/`target`만, `spreadDeg`와 배타(§6.15) | rules 6(상태 없음) | HANDOFF §6.3 S9 |
 | S4 `slots(id)` 조회 | 조건부(E04 측정·UI) | 읽기 전용 `{ability,auto,next,riders}` | 없음 | — |
 | S5 `createL2Session({…, limits:{maxPending}})` | 조건부(E08 모바일) | ≤4096 범위에서 제품 예약 상한 하향 | snapshot에 포함 | 상한 거절·복구 |
 | ~~S6~~ 피해 수신 보정 stat | **철회**(D-E03-5) | 도입하지 않는다 | — | — |
@@ -454,7 +459,7 @@ E03-C(2026-12-12)에서 §6.12 대안 중 **B 복수 원**을 채택하고 아�
 
 | 몸체 | 형상 | 산출 | 상한 |
 |---|---|---|---|
-| 분대(본대) | `rowCircles(H, 0.55·R, 3)`. `H = hitHalf(R) = min(R − 0.12, 0.34 + 1.5·(R − 0.53))`, `R = radiusWithCap(N, cap)` | 구 직사각 판정(폭 ±H, 깊이 ±0.55R)을 근사. N=1은 단일 원(r 0.34), N 2~3은 2원, N≥4는 3원, R 2.4에서 ρ 1.32·중심 0·±0.96 | 3 |
+| 분대(본대) | (v4.1) `R` 상한은 도로 유효 폭 1/3(`R ≤ ROAD/3`, 출발값 1.4, §6.15 3)). `rowCircles(H, 0.55·R, 3)`. `H = hitHalf(R) = min(R − 0.12, 0.34 + 1.5·(R − 0.53))`, `R = radiusWithCap(N, cap)` | 구 직사각 판정(폭 ±H, 깊이 ±0.55R)을 근사. N=1은 단일 원(r 0.34), N 2~3은 2원, N≥4는 3원, R 2.4에서 ρ 1.32·중심 0·±0.96 | 3 |
 | 동반 source(영웅·특수병·지원) | 피격체 아님(`hittable:false`, 분대가 피격) | — | — |
 | 일반 적(grunt·runner·spit 등) | 단일 원, `r = FOE_BASE.r` 데이터 | 현행 | 1 |
 | 대형 적(brute·cart 등) | 단일 원이 기본. 외형 비율이 1.25를 넘는 것만 `rowCircles` | E06 인벤토리에서 지정 | 4 |
@@ -575,6 +580,54 @@ E04 구현 기준이다. 모든 명령은 L2 step 사이에서만 호출하고, 
   - 잠복 적(mole 등): 잠복 시작 R4에서 `setDefense('building')`, 출현 R4에서 정의상 본래 유형으로 되돌린다. `hittable`은 계속 true다. 구 "잠복 중 폭발만 피격"과 같지 않음은 DL13 승인 차이다.
   - 보스 phase: R4 phase 전환에서 S2·S1과 같은 tick, 순서 S2(능력) → S8(유형) → S1(형상)으로 호출한다.
 - **표식·약점 표시 같은 기존 가치는 이것으로 바꾸지 않는다**(보편 피해 증폭이 아님, D-E03-5). 최종 효과는 콘텐츠 결정(P2-04).
+
+### 6.15 본대 병력별 사격·혼성 대형 (E03-C 보완, 사용자 결정 2026-12-12)
+[#308 사용자 후속 결정](https://github.com/Ssuuks/Webpages/pull/308#issuecomment-7648316976)을 확정 방향으로 받는다. 사용자는 "가능성을 고려하되 완벽하게 구현하지 않아도 되고 비용을 생각한다"고 범위를 정했다. 그래서 이 절은 **엔진이 지켜야 할 최소 계약**만 정하고, 대형 그림·티어 표·수치는 후보로 두어 E06(CD-BAL)·E07(아트)에서 완성한다. E03-C의 다른 동결 결정은 바꾸지 않는다.
+
+**1) 실제 논리탄 수는 병력에 따라 늘어난다(E01 §4.7 "N 무관 고정" 대체)**
+- 본대 한 번의 발동이 쏘는 **실제 판정 투사체 수**는 병력 N의 단계(탄수 단계)로 정한다. 그림만 늘리는 것이 아니다. 탄마다 독립 적중·독립 상성(적 대상)·독립 관통이라는 L2 원칙은 그대로다.
+- **새 API 없이 BC profile 조립으로 한다.** BC는 본대 profile 능력마다 탄수 단계별 변형(`volley.count`만 다른 `l2ability`)을 결정론적으로 생성한다. BA는 N이 단계 경계를 넘을 때 S2 `setAbilities`로 같은 역할 slot을 `from`과 함께 교체한다(§6.14.1, 쿨다운 `next` 상속). 탄수를 런타임 stat으로 두는 안은 예약량(`workOf`) 계산이 동적이 되고 L2 admission이 커져서 채택하지 않는다.
+- **비용 상한:** 탄수 단계 표는 profile당 최대 12단계(provisional), 단계별 탄수 ≤ 12(provisional, 구 `volleySize` 상한과 같음). L2의 `volley.count ≤ 64`, `volley×burst ≤ 256`, `MAX_PENDING 4096`은 그대로 안전 상한이다. 생성 정의 수는 "profile × 단계 수"로 유계다. 단계 경계·탄수는 CD-BAL 데이터이며, 출발값은 구 `volleySize(n) = min(12, 2 + ⌊√n⌋)`이다.
+- **탄 하나의 피해 = 발동 시점 `attack × coef`(L2 불변).** L2는 탄수로 나누지 않는다. 총화력을 탄수로 나눌지, 탄수와 탄당 공격력이 함께 늘지는 BA가 `attack`을 조립하는 데이터 정책(CD-BAL)이다. 엔진 규칙으로 분할을 강제하거나 금지하지 않는다. 구 엔진은 `dps/(HZ·b)`로 나눴으므로 출발값은 분할이며, 바꾸면 차이 대장 DL18에 적는다.
+- **보존:** 교체 순간 이미 날아가는 탄·고정 영역·부여된 상태는 발동 snapshot 그대로다(S2). 같은 역할 교체는 `from` 필수라 탄수 단계가 바뀌어도 발사 주기가 당겨지지 않는다. 공격속도는 발동 주기, 탄수는 한 주기의 실제 투사체 수로 구분한다.
+- **호출 시점:** N이 바뀌는 손실·획득 처리 뒤 BA의 R9′·R9 재주입(D(N)·형상과 같은 자리)에서만 교체한다. 같은 tick에 여러 번 경계를 넘어도 교체는 최종 N 기준 1회다.
+
+**2) S9 평행 발사 폭 `volley.lane` (L2 최소 보완, rules 6에 포함, state 변화 없음)**
+- 본대 총기는 전방 직진이라, 탄수만 늘고 발사 원점이 한 점이면 모든 탄이 같은 선을 지나 폭이 생기지 않는다. 그래서 평행 탄 분산에 필요한 최소 필드 하나만 추가한다.
+- 데이터: `volley.lane = {from: 'body' | 'fixed', half?, pad, jitter}`(선택 필드, 없으면 현행 한 점 발사). `from:'body'`이면 반폭 `w = bodyHalfX + pad`, `bodyHalfX`는 발동 시점 source 형상의 좌우 끝(단일 원 `r`, 복수 원 `max|x_i| + r_i`, §6.12)이다. `from:'fixed'`이면 `w = half`.
+- 원점: 기준 방향에 수직으로 `u_i = −w + ((i + 0.5 + jitter·j_i)/count)·2w`, `j_i = frac(act.id·0.618034 + i·0.381966) − 0.5`. 모든 탄은 같은 기준 방향으로 평행하게 나간다. 난수를 쓰지 않으므로 결정론·복구가 유지된다(구 `projectiles.js` 퍼뜨림과 같은 방식).
+- 조합 제한(admission): `delivery.kind === 'projectile'`만, `targeting.mode`는 `forward`·`target`만(`point` 금지), `spreadDeg`와 함께 쓰지 않는다(`lane`이면 `spreadDeg = 0`). 저격총의 제한 조준은 기존 `target` 모드를 그대로 쓰고 `lane`은 데이터 선택이다.
+- 비용: 투사체 생성 위치 계산만 바뀌고 저장 필드·이벤트·예약량은 같다. 시험은 HANDOFF §6.3 S9 항목.
+
+**3) 대형 폭 상한 — 도로 유효 폭의 1/3**
+- 분대 좌우 전체 폭(그린 무리의 끝, `2R`)은 도로 유효 폭(`2·ROAD`)의 1/3 이하다. 즉 `R ≤ ROAD/3`(현재 ROAD 5 → 1.67). 출발값은 이미 2회차부터 쓰는 좁은 몸 상한 `BUILD.narrow 1.4`(`roster.js`)를 모든 판에 적용하는 것이다. 1회차의 `R_MAX 2.4`(폭 4.8)는 이 결정과 맞지 않아 차이 대장 DL17로 바꾼다. 최종 값은 CD-BAL.
+- S1 형상은 그대로 `radiusWithCap(N, cap)` → `hitHalf(R)` → `rowCircles(H, 0.55R, 3)`이다. R 1.4에서 H 1.28, 3원 ρ 0.77·중심 0·±0.51. 피격 형상이 대형 그림보다 커지지 않는다(H ≤ R − 0.12).
+- **그림이 늘어도 L2 몸체·HP·port·형상 수는 늘지 않는다.** 표시 병사·차량은 BP의 그림일 뿐이다.
+
+**4) 혼성 대형과 표시 티어 (BP 표현, 엔진 상태 없음)**
+- **표시 티어**는 병력의 집약 표현이자 전력 성장 단계다. 무기 단계(★·`tier`)·탄종·특수병 레벨과 별개이며, 티어만으로 관통·폭발·범위 효과를 붙이지 않는다. 피해는 언제나 1)의 논리탄 판정만 따른다.
+- 우선안은 **일반병 → 중장병사 → 장갑차 → 전차** 4티어다(기존 3단계 병사·중장병사·전차가 출발점). 현대 밀리터리 콘셉트를 유지하고 미래형 에너지·외골격 표현은 쓰지 않는다. 최종 아트는 E07.
+- **배치 규칙(순수 함수, 저장 안 함):** `formationOf(N, R, table)`가 대형 자리 목록과 자리별 티어를 돌려준다.
+  - 대형이 최대 크기(R 상한)에 닿기 전에는 병력만큼 일반병 자리를 채운다.
+  - 최대 직사각 대형에 닿으면 폭·깊이를 유지한 채, 정해진 순서(중앙 열 → 바깥 열, 같은 열은 앞 → 뒤)로 자리를 하나씩 상위 티어로 바꾼다. 한 티어를 모든 자리에 채운 뒤 다음 티어로 넘어간다. 대형 전체를 절반으로 줄였다 다시 채우는 일괄 집탄은 하지 않는다.
+  - 자리 하나가 나타내는 병력 수(환산비)와 전환 문턱은 CD-BAL 표다.
+  - 상위 장비 주변·사이에 보병 그림을 함께 그려 대형이 꽉 찬 혼성부대로 보이게 한다. 이 보병은 장식이며 병력 수에 들어가지 않는다(E07).
+- **병력 감소 시(후보):** A안 — 위 함수가 N만으로 정해지므로 줄면 같은 순서를 거꾸로 되돌린다(비용 0, 기본 권고). B안 — 경계에서 깜빡임이 보이면 BP에 짧은 유지 시간(히스테리시스)을 둔다. 최종 선택은 E07 화면 확인 뒤.
+- **최대 티어 이후(후보):** 모든 자리가 최상위 티어가 된 뒤에도 전력은 D(N)과 탄수 단계 상한까지 계속 오른다. 표현은 대형 크기 고정 + 배지·숫자·효과 강화 중에서 E07이 고른다.
+
+**5) 탄 외형·발사 연출 (BP)**
+- 논리탄 i의 외형은 그 발사 원점 `u_i`가 놓인 대형 열의 티어를 따른다(같은 원점 → 같은 자리 → 같은 외형). 표시 병사 수·총구 불꽃 수와 논리탄 수는 1:1일 필요가 없다.
+- 앞줄이 먼저 쏘고 뒷줄이 뒤따르는 느낌은 BP의 짧은 그림 시차(provisional 수십 ms)로만 낸다. L2의 실제 발사는 발동 tick에 한 번이며, 시차를 실제 예약 발사(`burst`)로 만들지 않는다. 병사·대열별 공격 source나 정밀 총구 좌표는 만들지 않는다.
+
+**6) 책임 분리**
+
+| 모듈 | 하는 일 | 하지 않는 일 |
+|---|---|---|
+| BS | N·R 계산, 손실·획득 | 탄수·티어 판단 |
+| BC | 탄수 단계별 profile 변형 생성, 단계 표·`lane` admission | 런타임 상태 |
+| BA | N → 탄수 단계 → S2 교체(`from`), `attack` 조립, S1 `setShape` | 그림·티어 배치 |
+| L2 | 발동 snapshot, 탄별 판정, `lane` 원점 계산 | 병력·티어 인식 |
+| BP | `formationOf`, 티어 그림·탄 외형·발사 시차, 혼성 장식 | 판정·전력 계산, 저장 |
 
 ## 7. 도메인 규칙
 
@@ -780,10 +833,10 @@ provisional 수치 대장 `CD-PROVISIONAL.md`는 E06이 생성한다. 각 행: �
 
 | 단계 | 소유 파일 | 선행 계약 | 구현 대상 | 시험·종료 기준 | 다음 인수 자료 |
 |---|---|---|---|---|---|
-| **E04** 엔진 — Runtime + 본대 수직 슬라이스 | `battle/runtime.js`, `state.js`, `content.js`(fixture 조립), `squad.js`·`forces.js`·`foes.js`·`field.js`(최소), `l2/engine.js`·`contracts.js`·`geometry.js`(S1·S2·S3·S7·S8, §6.11·§6.12·§6.14, state·rules 6), 사건 발동(§6.13), `tests/ar-cd-e04/` | E03-C 동결본(이 문서 v4)과 [HANDOFF](CD-E03-C-HANDOFF.md) §5~6, 사용자 착수 승인 | create/step/command/checkpoint/restore, §5 순서 전체 골격, 소비 barrier(C1·C1b·C2·C3·라운드·R10)·follow-up·deferred, 명령 원자성, RNG stream, ID link, registry·tombstone, 본대 port(`portAffinity:none`)·D(N)·논리탄, 손실 단위, 걷는 적 + 접촉 물기, 숫자 게이트, 전멸·승리, BP 최소 view | L2 52개 회귀(기대값 불변, port spawn `portAffinity:'l2'` 입력 보강만 허용) + S1·S2·S3·S7·S8 unit(HANDOFF §6.3), tick 정렬·단일 drain 불변식, 손실 단위(`hit`/`activation`/DoT/독립 공격), R3 게이트 전멸·C1 전멸(N=1 접촉 치명타 + 같은 tick 스킬 입력·시설·표적형 공격) 시 아군 발동 0·자원 미소비·L2 step 없음, 특수병 사망 후 같은 tick 수동 발동 거절, 전멸+보스 처치 같은 tick → lost, C1 특수병 사망 → R7 발동 없음·비행탄 귀속, 제거 후 피해·복구·`retire` 귀속, FOLLOW_MAX 초과 + 종료(deferred 폐기 기록), bossDown → offer(deferred 보존 → choose 후 실행), 복합 명령 일부 거절·개별 유효/조합 초과 거절 시 digest 불변(트랜잭션 복귀), 구간 변경 직전 deferred 폐기, R10 적용 중 새 사실 → pendingFacts → checkpoint → 복구, 사건 발동(사망·retire 같은 step, FOLLOW_MAX 초과 후 복구), `portAffinity:none` 상태 선택 일관성, checkpoint 직후 복구, 회복 hostile 거절·적 진영 friendly 회복·재생, 동일 seed digest·중간 복구·교차 세션, 비교 fixture(구 엔진 대비 대표 1구간 병력·처치 추세 기록, 동일성 요구 없음), 제품 미연결 | 런타임 API 문서, 불변식 시험 목록, 성능 초기 측정(§6.12-11 하위 원 상한 확정 근거) |
+| **E04** 엔진 — Runtime + 본대 수직 슬라이스 | `battle/runtime.js`, `state.js`, `content.js`(fixture 조립), `squad.js`·`forces.js`·`foes.js`·`field.js`(최소), `l2/engine.js`·`contracts.js`·`geometry.js`(S1·S2·S3·S7·S8·S9, §6.11·§6.12·§6.14·§6.15, state·rules 6), 사건 발동(§6.13), `tests/ar-cd-e04/` | E03-C 동결본(이 문서 v4)과 [HANDOFF](CD-E03-C-HANDOFF.md) §5~6, 사용자 착수 승인 | create/step/command/checkpoint/restore, §5 순서 전체 골격, 소비 barrier(C1·C1b·C2·C3·라운드·R10)·follow-up·deferred, 명령 원자성, RNG stream, ID link, registry·tombstone, 본대 port(`portAffinity:none`)·D(N)·논리탄(탄수 단계 S2 교체·S9 평행 폭·R 상한, §6.15), 손실 단위, 걷는 적 + 접촉 물기, 숫자 게이트, 전멸·승리, BP 최소 view | L2 52개 회귀(기대값 불변, port spawn `portAffinity:'l2'` 입력 보강만 허용) + S1·S2·S3·S7·S8·S9 unit(HANDOFF §6.3), 병력 변화 → 논리탄 증가·상한·폭 상한·교체 시 쿨다운과 비행 탄 보존·결정론(최소 fixture), tick 정렬·단일 drain 불변식, 손실 단위(`hit`/`activation`/DoT/독립 공격), R3 게이트 전멸·C1 전멸(N=1 접촉 치명타 + 같은 tick 스킬 입력·시설·표적형 공격) 시 아군 발동 0·자원 미소비·L2 step 없음, 특수병 사망 후 같은 tick 수동 발동 거절, 전멸+보스 처치 같은 tick → lost, C1 특수병 사망 → R7 발동 없음·비행탄 귀속, 제거 후 피해·복구·`retire` 귀속, FOLLOW_MAX 초과 + 종료(deferred 폐기 기록), bossDown → offer(deferred 보존 → choose 후 실행), 복합 명령 일부 거절·개별 유효/조합 초과 거절 시 digest 불변(트랜잭션 복귀), 구간 변경 직전 deferred 폐기, R10 적용 중 새 사실 → pendingFacts → checkpoint → 복구, 사건 발동(사망·retire 같은 step, FOLLOW_MAX 초과 후 복구), `portAffinity:none` 상태 선택 일관성, checkpoint 직후 복구, 회복 hostile 거절·적 진영 friendly 회복·재생, 동일 seed digest·중간 복구·교차 세션, 비교 fixture(구 엔진 대비 대표 1구간 병력·처치 추세 기록, 동일성 요구 없음), 제품 미연결 | 런타임 API 문서, 불변식 시험 목록, 성능 초기 측정(§6.12-11 하위 원 상한 확정 근거) |
 | **E05** 엔진 — 도메인 통합 | 위 도메인 모듈 전체, `battle/facilities.js`, modifier 기여점 | E04, E03-B 매핑 | §7 전부: 파이프라인 단계표(경감·회피·회복 기여점), 특수병·영웅·지원, 위험물·장애물·상자, 적·정예·보스 AI·패턴·예고, healer 등 진영 내 회복, 시설 8종, mode hook·명령, 보스 budget 제거 | 기능군별 시나리오 unit, 경감·회피·게이트 경계 fixture(게이트 연산이 경감을 거치지 않음), 공정 예고 회피 가능성(판정 형상 = 예고 형상), 모드 hook fixture(G 구현 금지), 구 엔진 비교 harness(시험 전용)로 차이 대장 실측 갱신 | 차이 대장 실측판, 미표현 반환 목록 |
-| **E06** 엔진 — 콘텐츠 전수 이관 | `catalog/battle-*.js`(도메인·L2 product 데이터), `content.js`(변형 생성·admission 예산) | E05, E03-B 콘텐츠 인벤토리 | 무기·탄종·영웅·특수병·지원·적·정예·보스·패턴·위험물·시설·카드·탄 효과·유물·변이·시너지 정의, provisional 대장 | 인벤토리 커버리지 시험(등록 ID 전부 조립·실행 가능), ID 분기 정적 검사, 신규 합성 ID 실행, admission 예산 위반 거절 | 생산 catalog, `CD-PROVISIONAL.md` |
-| **E07** 엔진/UX — 단일 제품 cutover | 엔진: `core.js`(전투부 삭제·모드 어댑트), `main.js` 판 흐름, `save.js` run 형식, `sw.js` SHELL·버전, `patch.js`, RULES 머리. UX: `render.js`·view 최소 연결 | E06 | 5 모드(캠페인·학습·순찰·무한·방어) 신규 런타임 단일 진입, 레거시 B01~05·`combat-*` 삭제, BP view·cue, run checkpoint, 자동·위임 경계 유지, 신규 기준선 캡처(rulesVersion) | core import·부팅, 모드별 시작→종료 Node 봇, 390×844 모바일 화면·콘솔, 구 테스트 중 신규 계약 대상은 승인 대장 기준으로 신규 시험 대체 명시(삭제·고정값 조정 금지), 고정 oracle 불변 확인 | 새 기준 SHA, 삭제 목록, 기준선 |
+| **E06** 엔진 — 콘텐츠 전수 이관 | `catalog/battle-*.js`(도메인·L2 product 데이터), `content.js`(변형 생성·admission 예산) | E05, E03-B 콘텐츠 인벤토리 | 무기·탄종·영웅·특수병·지원·적·정예·보스·패턴·위험물·시설·카드·탄 효과·유물·변이·시너지 정의, 본대 탄수 단계 표·탄당 공격력 정책·표시 티어 문턱·환산비(§6.15, CD-BAL), provisional 대장 | 인벤토리 커버리지 시험(등록 ID 전부 조립·실행 가능), ID 분기 정적 검사, 신규 합성 ID 실행, admission 예산 위반 거절 | 생산 catalog, `CD-PROVISIONAL.md` |
+| **E07** 엔진/UX — 단일 제품 cutover | 엔진: `core.js`(전투부 삭제·모드 어댑트), `main.js` 판 흐름, `save.js` run 형식, `sw.js` SHELL·버전, `patch.js`, RULES 머리. UX: `render.js`·view 최소 연결 | E06 | 5 모드(캠페인·학습·순찰·무한·방어) 신규 런타임 단일 진입, 레거시 B01~05·`combat-*` 삭제, BP view·cue(혼성 대형 `formationOf`·티어 그림·탄 외형·발사 시차, §6.15), run checkpoint, 자동·위임 경계 유지, 신규 기준선 캡처(rulesVersion) | core import·부팅, 모드별 시작→종료 Node 봇, 390×844 모바일 화면·콘솔, 구 테스트 중 신규 계약 대상은 승인 대장 기준으로 신규 시험 대체 명시(삭제·고정값 조정 금지), 고정 oracle 불변 확인 | 새 기준 SHA, 삭제 목록, 기준선 |
 | **E08** 테스트/총괄 — 독립 검증·AR 인계 | `tests/`, 검증 문서 | E07 정확한 head | §14 전부 | 요구사항 전수 추적(85+37+콘텐츠), 5 모드 실제 플레이, 저장·복구·결정론, 모바일 성능·admission, P0/P1=0 | 신규 전투 계약, G/M/N/P/A/U 인계, AR 재개 승인 요청 |
 
 - **병렬:** E06 데이터 준비는 E05와 병행할 수 있지만, 같은 파일을 동시에 고치지 않는다.
@@ -839,6 +892,9 @@ provisional 수치 대장 `CD-PROVISIONAL.md`는 E06이 생성한다. 각 행: �
 | C-7 | L2 `contact` 반응 | 제품 admission 금지 유지 |
 | C-8 | 시설 | 기본 피격체 아님, port 상성 기본 `none`. 피격 가능 시설은 콘텐츠 결정 시에만 |
 | C-9 | 성능 목표 | §14 provisional 유지, E04 Node·E08 브라우저 측정으로 확정 |
+| C-11 | 본대 논리탄 수 | 병력 N의 탄수 단계로 실제 판정 탄 수가 늘어남. BC 단계별 profile 변형 + BA의 S2 `from` 교체, 새 탄수 API 없음. 단계 ≤ 12·탄수 ≤ 12 provisional(§6.15) |
+| C-12 | 평행 발사·대형 폭 | S9 `volley.lane` 채택. 대형 전체 폭 ≤ 도로 유효 폭 1/3(`R ≤ ROAD/3`, 출발값 `BUILD.narrow` 1.4를 모든 판에, DL17) |
+| C-13 | 혼성 대형·표시 티어 | BP 순수 표현. 중앙부터 한 자리씩 상위 티어 전환, 4티어 우선안(일반병→중장병사→장갑차→전차), 티어는 판정·효과와 무관. 감소 역전환·최대 티어 이후는 후보(§6.15) |
 | C-10 | 상위 문서 정합 | TOBE-COMBAT·COMBAT-TRANSITION·L2 계약 §0의 앞선 문구보다 이 문서 v4가 우선(COMBAT-TRANSITION §2.3에 메모) |
 
 **남은 사용자·콘텐츠 결정 (E04 착수를 막지 않음, 상세는 HANDOFF §4)**
@@ -847,6 +903,8 @@ provisional 수치 대장 `CD-PROVISIONAL.md`는 E06이 생성한다. 각 행: �
 - 드럼 연쇄 폭발 허용 범위(E06).
 - 피격 가능 시설 여부(E05 전, 기본 아님).
 - 정확한 원–부채꼴 판정으로의 기대값 변경 승인 여부(선택, 기본은 현행 유지).
+- 병력 감소 시 티어 역전환 방식(A 즉시 되돌림 권고 / B 유지 시간), 최대 티어 이후 표현(E07 화면 확인 뒤).
+- 탄수 단계 경계·탄수·탄당 공격력 분할 여부·대형 폭 상한 최종값·티어 문턱·환산비(CD-BAL), 4티어 세부 아트(E07).
 - 수치 전부(탄속·각도·사거리·임계치·K·예산·회복량)는 provisional, CD-BAL.
 
 **알려진 한계**
@@ -890,7 +948,7 @@ provisional 수치 대장 `CD-PROVISIONAL.md`는 E06이 생성한다. 각 행: �
 | R5 복합 명령 누적 검증·구간 전환 | v2 §4.3이 기존 facts로 일괄 검사 | §4.3 트랜잭션(저장점 → 누적 상태로 순차 검증·적용 → 실패 시 도메인·L2 복귀, digest 불변). epoch로 이전 구간 deferred 폐기·기록, R10·command 중 새 사실은 `pendingFacts`(checkpoint 포함) | fixture는 §13 E04 |
 
 ### 17.3 E03-C 총괄 정합·동결 (v4)
-기준 main `5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0`(#303 merge `e32856e…`, #306 head `7ba5f4f3…` 이후 변경 없음). 판정 전체와 검증 기록은 [CD-E03-C-HANDOFF](CD-E03-C-HANDOFF.md) §3. 여기서는 정본 수정 위치만 적는다. P0 0건, P1 10건(모두 이 PR에서 정본 수정), P2 11건(후속 단계 배정).
+기준 main `5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0`(#303 merge `e32856e…`, #306 head `7ba5f4f3…` 이후 변경 없음). 판정 전체와 검증 기록은 [CD-E03-C-HANDOFF](CD-E03-C-HANDOFF.md) §3. 여기서는 정본 수정 위치만 적는다. P0 0건, P1 12건(모두 이 PR에서 정본 수정, v4.1에서 2건 추가), P2 14건(후속 단계 배정).
 
 | ID | 문제 | 수정 위치 |
 |---|---|---|
@@ -904,3 +962,5 @@ provisional 수치 대장 `CD-PROVISIONAL.md`는 E06이 생성한다. 각 행: �
 | P1-08 | S7 `hitId`를 `nextId`에서 뽑으면 기존 개체·act id가 밀려 "52 unit 불변"이 깨짐 | §6.14.3 별도 카운터 `hitSeq` |
 | P1-09 | S3 rider의 연쇄·cast 후속 적용 범위와 실행 순서 미정 | §6.14.2 |
 | P1-10 | 시설 피격 자격 미정(아군 port 몸체가 hittable이면 적 탄을 막는 새 동작) | §6.5, §7.5, §6.12 표 |
+| P1-11 | (v4.1) E01 §4.7 "`volley.count`는 N과 무관한 고정 논리탄 수"가 사용자 후속 결정(병력에 따라 실제 판정 탄 수 증가)과 충돌. 그대로면 E04 본대 논리탄 구현이 결정과 어긋남 | §6.3, §6.4, §6.15 1), L2 계약 §4.7 갱신 메모 |
+| P1-12 | (v4.1) 전방 직진 본대 탄이 한 점에서 나가면 탄수가 늘어도 폭이 생기지 않음(평행 분산 계약 없음) | §6.11 S9, §6.15 2) |
