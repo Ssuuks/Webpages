@@ -354,11 +354,13 @@
       "subjectId": "uragi",
       "refs": [
         "world:C1-P01",
-        "source:squad/lore/SCENARIO.md#C1-P01"
+        "source:squad/lore/SCENARIO.md#C1-P01",
+        "source:squad/art-concepts/br-boss/urak/DESIGN.md",
+        "source:squad/art-concepts/br-boss/urak/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "우락이의 C1 괴물 전투 표현; 인간 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "우락이의 C1 괴물 전투 표현; 인간 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: 최초 인간형·일반/대왕 비교판 채택. 일반 정류장 없음, 대왕 작은 보라 정류장. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/urak/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
     },
     {
       "demandId": "demand.vfx.crown.break",
@@ -498,11 +500,13 @@
       "subjectId": "bingsu",
       "refs": [
         "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02"
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "source:squad/art-concepts/br-boss/bingsu/DESIGN.md",
+        "source:squad/art-concepts/br-boss/bingsu/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "대왕 빙수의 C1 설인 표현, 인간 정체 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "대왕 빙수의 C1 괴물 표현(기존 설인 표현은 역사 참고), 인간 정체 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: BV-02 최신 채택 외형은 비인간 설녀·지박령과 얼어붙은 괴물 군인 간접 연출. 설인은 별도 지역 중간보스 방향; 서사/등장표 정합은 해당 owner 후속. 최초 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/bingsu/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
     },
     {
       "demandId": "demand.background.c1-p03.city.blocked",
@@ -610,11 +614,13 @@
       "subjectId": "wajangchang",
       "refs": [
         "world:C1-P03",
-        "source:squad/lore/SCENARIO.md#C1-P03"
+        "source:squad/lore/SCENARIO.md#C1-P03",
+        "source:squad/art-concepts/br-boss/jangchang/DESIGN.md",
+        "source:squad/art-concepts/br-boss/jangchang/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "와장창 괴물/벽 파괴 표현, C2 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "와장창 괴물/벽 파괴 표현, C2 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: 최종 인간형·다족 도시 구조물 비교판 채택. 대왕 공사 경광등 및 국소 보라색. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/jangchang/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
     },
     {
       "demandId": "demand.background.c1-p04.forest",
@@ -690,11 +696,13 @@
       "subjectId": "ppogeuli",
       "refs": [
         "world:C1-P04",
-        "source:squad/lore/SCENARIO.md#C1-P04"
+        "source:squad/lore/SCENARIO.md#C1-P04",
+        "source:squad/art-concepts/br-boss/bogeul/DESIGN.md",
+        "source:squad/art-concepts/br-boss/bogeul/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "뽀글이 괴물, 포자·균사; 인간 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "뽀글이 괴물, 포자·균사; 인간 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: 최초 인간형·균류 괴물 v05 비교판 채택. 일반 황금빛 눈, 대왕 버섯 군락 표식과 국소 보라색. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/bogeul/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_01.cg.main",
@@ -1395,11 +1403,13 @@
       "subjectId": "last-parade",
       "refs": [
         "subject:last-parade",
-        "source:squad/lore/SCENARIO.md#후반-메인-시나리오"
+        "source:squad/lore/SCENARIO.md#후반-메인-시나리오",
+        "source:squad/art-concepts/br-boss/parade/DESIGN.md",
+        "source:squad/art-concepts/br-boss/parade/manifest.json"
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "꽃수레·스피커·곰곰이 탈; 단계별 외피 표현, 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님."
+      "notes": "꽃수레·스피커·곰곰이 탈; 단계별 외피 표현, 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님.\n2026-12-12 BV 인수: v01 보존, v02 역사 비교, v03 기괴화 후보 최종 채택 미결. C2-P06 전용. 기존 도형 원본 paradeCart 참조. 별도 인격/단계 추가 없음. 대표 디자인 근거 squad/art-concepts/br-boss/parade/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
     },
     {
       "demandId": "demand.scene.c2-p06.farewell.cg.main",
@@ -1999,11 +2009,13 @@
       "refs": [
         "world:C1-P05",
         "source:squad/lore/SCENARIO.md#C1-P05",
-        "source:squad/work/base-remaster/bosses/hareuruk.md"
+        "source:squad/work/base-remaster/bosses/hareuruk.md",
+        "source:squad/art-concepts/br-boss/hareuruk/DESIGN.md",
+        "source:squad/art-concepts/br-boss/hareuruk/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "화르륵의 괴물 전투 외형. B02 boss_lava normal 및 rage 후보, A45 역사 비교. 인간 정체 비공개; 기존 패턴·후퇴 유지. 과잉 가동 연출은 기존 VFX/지문 우선. rage 별도 요구는 실제 encounter 결정 뒤."
+      "notes": "화르륵의 괴물 전투 외형. B02 boss_lava normal 및 rage 후보, A45 역사 비교. 인간 정체 비공개; 기존 패턴·후퇴 유지. 과잉 가동 연출은 기존 VFX/지문 우선. rage 별도 요구는 실제 encounter 결정 뒤.\n2026-12-12 BV 인수: 인간형 v02, 일반 기존 비교판 및 대왕 안전모 통합형 독립 v01 채택. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/hareuruk/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
     },
     {
       "demandId": "demand.battle.boss.gomgom.normal",
@@ -2016,11 +2028,13 @@
       "refs": [
         "world:C1-P06",
         "source:squad/lore/SCENARIO.md#C1-P06",
-        "source:squad/work/base-remaster/bosses/gomgom.md"
+        "source:squad/work/base-remaster/bosses/gomgom.md",
+        "source:squad/art-concepts/br-boss/gomgom/DESIGN.md",
+        "source:squad/art-concepts/br-boss/gomgom/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "곰곰이 인형탈 보스. B02 boss_park normal 및 rage 후보, A46 역사 비교. 하루 본인 아님; 인간형/미러 정보 선공개 금지. P06 상세 및 BR-N4C 검수 뒤 채택. BR-N4C: 관객 찾는 인사/손 내밀기. 기존 idle/등장과 지문 우선; 신규 전투 패턴·별도 필수 프레임 없음."
+      "notes": "곰곰이 인형탈 보스. B02 boss_park normal 및 rage 후보, A46 역사 비교. 하루 본인 아님; 인간형/미러 정보 선공개 금지. P06 상세 및 BR-N4C 검수 뒤 채택. BR-N4C: 관객 찾는 인사/손 내밀기. 기존 idle/등장과 지문 우선; 신규 전투 패턴·별도 필수 프레임 없음.\n2026-12-12 BV 인수: 정상 인형탈·일반·대왕 비교판 채택. 대왕 불투명 외피와 기괴한 체급, 내부 노출 금지. 대표 디자인 근거 squad/art-concepts/br-boss/gomgom/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
     },
     {
       "demandId": "demand.battle.obstacle.wall",
