@@ -4,10 +4,11 @@
 // Domain modules (BS/BA/BE/BF/BD) never import each other; BR calls them in order with one ctx. Not wired into the
 // product: core.js/step.js/state.js (B01~05) are untouched until E07.
 import { DT, ValidationError, requireUint32 } from '../kernel/contracts.js';
+import { EDGE } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session } from './l2/engine.js';
-import { BATTLE_RULES_VERSION, variantId, shotTierOf, admitSwap } from './content.js';
+import { BATTLE_RULES_VERSION, variantId, shotTierOf, admitSwap, requiredAhead } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
@@ -77,9 +78,6 @@ function admitConfig(c, content) {
   requireUint32(c.seed, 'config.seed');
   const sq = defOf(content, c.squad, 'bsquad');
   const s = admitStage(c.stage, content, 'config.stage');
-  // §6.1: the activation window must cover the longest allied reach so dormant bodies never hide a hittable target.
-  const w = defOf(content, sq.weapon, 'bweapon'), range = content.l2.require('l2ability', BA.bodyAbility(w, 1)).data.range.value;
-  if (!(s.window.ahead >= range)) bad('config.stage.window', 'ahead >= body range');
   const m = c.mode;
   if (!m || !['boss', 'distance', 'none'].includes(m.win) || (m.win === 'distance' && !Number.isFinite(m.endZ))) bad('config.mode', 'win boss|distance(endZ)|none');
   const l = c.loadout;
@@ -88,6 +86,9 @@ function admitConfig(c, content) {
   l.specials.forEach(k => defOf(content, k, 'bspecial'));
   l.facilities.forEach(f => { defOf(content, f.def, 'bfacility'); if (!Number.isFinite(f.x) || !Number.isFinite(f.z)) bad('config.loadout.facilities', 'x/z'); });
   if (l.hero !== undefined) defOf(content, l.hero, 'bhero');
+  // §6.1 / V1-04: the activation window covers the longest allied reach so a dormant body never hides a hittable target.
+  const need = requiredAhead(content, s, { weapon: sq.weapon, specials: l.specials, hero: l.hero, facilities: l.facilities }, 0);
+  if (!(s.window.ahead >= need)) bad('config.stage.window', 'ahead ' + s.window.ahead + ' < required ' + need);
   return deepFreeze(clone(c));
 }
 function admitContent(content) {
@@ -123,6 +124,8 @@ export function restoreBattle({ checkpoint: cp, content, ports = {} }) {
   const { v, battleRules, contentIdentity, config, l2: snap, ...rest } = clone(cp);
   const keys = Object.keys(rest).sort().join(',');
   if (keys !== STATE_KEYS) bad('checkpoint', 'state keys ' + keys);
+  // V1-03: the L2 affinity table is part of the battle content, not a free snapshot choice.
+  if (snap?.affinity !== content.affinity) bad('checkpoint.l2.affinity', 'L2 affinity differs from the battle content affinity');
   const l2 = restoreL2Session({ catalog: content.l2, snapshot: snap });
   const rt = runtime(cfg, content, rest, l2, ports);
   rt.verify();
@@ -148,6 +151,11 @@ function runtime(cfg, content, st0, l20, ports) {
   const roleRec = id => S.st.registry[id] ?? S.st.tombstones[id] ?? fault('attribution: unknown source ' + id);
   function fault(msg) { broken = msg; throw new Error('battle runtime fault: ' + msg); }
   const policyOf = ab => content.policies[ab];
+  /** V1-04: the same window contract as admission, for the live loadout (create/beginSegment/setWeapon/addSpecial). */
+  function windowCheck(stage, { weapon = S.st.forces.body.weapon, specials = S.st.squad.sp.map(x => x.kind) } = {}) {
+    const need = requiredAhead(content, stage, { weapon, specials, hero: cfg.loadout.hero, facilities: cfg.loadout.facilities }, S.st.squad.z);
+    if (!(stage.window.ahead >= need)) reject('window');
+  }
 
   // ---------- barrier: drain -> distribute -> domain removals -> drain again (exactly once per event) ----------
   function barrier(post) {
@@ -253,7 +261,7 @@ function runtime(cfg, content, st0, l20, ports) {
     const sq = st.squad, prevZ = sq.z;
     // R2 squad: move, R once per tick, shape only when it changes (S1), companions follow.
     BS.moveSquad(sq, input, c.phase === 'arena' ? 0 : ctx.stage.speed);
-    const R = BS.radiusOf(sq.n, sqDef), shape = BS.shapeOf(R);
+    const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
     if (!BS.sameShape(shape, S.l2.entity(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
     sq.shapeN = sq.n;
     BA.followSquad(ctx);
@@ -354,6 +362,7 @@ function runtime(cfg, content, st0, l20, ports) {
       case 'addSpecial': {
         defOf(content, cmd.special, 'bspecial');
         if (sq.sp.length >= cfg.loadout.specialCap) reject('special-cap');
+        windowCheck(ctx.stage, { specials: [...sq.sp.map(x => x.kind), cmd.special] });
         const order = BS.addSpecial(sq, cmd.special);
         BA.spawnSpecial(ctx, order, cmd.special); return;
       }
@@ -362,6 +371,7 @@ function runtime(cfg, content, st0, l20, ports) {
         // re-injected from the new curve. Flying shots keep their activation snapshot.
         const w = defOf(content, cmd.weapon, 'bweapon'), body = st.forces.body, old = ctx.def(body.weapon);
         if (w.role !== old.role) reject('role-mismatch');
+        windowCheck(ctx.stage, { weapon: cmd.weapon });
         const from = variantId(old.template, old.shotTable[body.tier].shots), to = BA.bodyAbility(w, sq.n);
         if (from !== to) {
           const next = [{ ability: to, auto: w.aim === undefined, from }];
@@ -373,9 +383,14 @@ function runtime(cfg, content, st0, l20, ports) {
       }
       case 'beginSegment': case 'enterArena': {
         // Epoch boundary (§4.3/§6.13): previous-epoch deferred dropped and counted; previous-segment bodies removed by
-        // BF/BE in this transaction. beginSegment{stage?} installs a new StageSpec (dormant lists restart).
-        const stage = cmd.kind === 'beginSegment' && cmd.stage !== undefined ? clone(admitStage(cmd.stage, content, 'beginSegment.stage')) : null;
-        if (cmd.kind === 'enterArena') defOf(content, cmd.boss, 'bboss');
+        // BF/BE in this transaction. beginSegment{stage} (required, V1-01) installs a new StageSpec admitted like
+        // config.stage (z is absolute road z; dormant lists restart) and returns the run to 'run' (from an offer: back).
+        let stage = null;
+        if (cmd.kind === 'beginSegment') {
+          if (cmd.stage === undefined) reject('stage-required');
+          stage = clone(admitStage(cmd.stage, content, 'beginSegment.stage'));
+          windowCheck(stage);
+        } else defOf(content, cmd.boss, 'bboss');
         st.clock.epoch++;
         dropDeferred();
         for (const f of st.foes.active) ctx.drop(f.l2);
@@ -383,7 +398,10 @@ function runtime(cfg, content, st0, l20, ports) {
         st.foes.active = []; st.field.props = [];
         if (st.foes.boss && !st.foes.boss.down && S.l2.entity(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
         st.foes.boss = null;
-        if (stage) { st.field = { ...BF.createField(), stage }; st.foes = BE.createFoes(); st.mode.reached = false; }
+        if (stage) {
+          st.field = { ...BF.createField(), stage }; st.foes = BE.createFoes(); st.mode.reached = false;
+          if (st.clock.phase === 'offer') st.mode.back = 'run'; else st.clock.phase = 'run';
+        }
         if (cmd.kind === 'enterArena') {
           BE.enterArena(ctx, cmd.boss, Number.isFinite(cmd.x) ? cmd.x : 0, sq.z + (Number.isFinite(cmd.dz) ? cmd.dz : 12));
           if (st.clock.phase === 'run') st.clock.phase = 'arena'; else st.mode.back = 'arena';
@@ -482,32 +500,118 @@ function runtime(cfg, content, st0, l20, ports) {
 
   function init() {
     const st = S.st, sq = st.squad;
-    BA.spawnBody(ctx, BS.shapeOf(BS.radiusOf(sq.n, sqDef)));
+    BA.spawnBody(ctx, BS.shapeOf(BS.radiusOf(sq.n)));
     if (cfg.loadout.hero) BA.spawnHero(ctx, cfg.loadout.hero);
     for (const k of cfg.loadout.specials) BA.spawnSpecial(ctx, BS.addSpecial(sq, k), k);
     BD.spawnFacilities(ctx);
     BF.propWindow(ctx); BE.spawnWindow(ctx);
     if (S.l2.drainEvents().length) fault('events at creation');
   }
-  /** Restore cross checks (§10): references, links, derived shape and installed tier agree with the L2 snapshot. */
+  /** Restore cross checks (§10, V1-03): domain invariants of every state owner, references, links, derived shape and
+   *  installed tier against the L2 snapshot. Allowed differences: squad.shapeN may lag N until the next R2, and a
+   *  terminal session's L2 tick stops while the clock keeps counting (R0). */
   function verify() {
-    const st = S.st, l2 = S.l2;
-    if (!PHASES.includes(st.clock.phase)) bad('checkpoint.clock.phase', 'unknown phase');
+    const st = S.st, l2 = S.l2, c = st.clock, sq = st.squad;
+    const int = (v, min, max, f) => { if (!Number.isSafeInteger(v) || v < min || v > max) bad('checkpoint.' + f, 'integer in [' + min + ', ' + max + '] required'); };
+    const unit = (v, f) => { if (!(typeof v === 'number' && v >= 0 && v < 1)) bad('checkpoint.' + f, 'value in [0, 1) required'); };
+    const need = (ok, f, m) => { if (!ok) bad('checkpoint.' + f, m); };
+    const known = (ns, id, f) => need(typeof id === 'string' && id.startsWith(ns + ':') && !!content.battle.get(ns, id), f, 'unknown ' + ns + ' ' + id);
+    // clock / phase / terminal
+    need(PHASES.includes(c.phase), 'clock.phase', 'unknown phase');
+    int(c.tick, 0, Number.MAX_SAFE_INTEGER, 'clock.tick'); int(c.epoch, 0, Number.MAX_SAFE_INTEGER, 'clock.epoch');
+    need(Math.abs(c.t - c.tick * DT) <= 1e-6 * Math.max(1, c.tick * DT), 'clock.t', 't differs from tick * DT');
+    const terminal = TERMINAL.has(c.phase);
+    need(terminal ? typeof c.cause === 'string' && c.endT >= 0 : c.cause === null && c.endT === 0, 'clock.cause', 'cause/endT iff terminal');
+    need(terminal ? l2.tick <= c.tick : l2.tick === c.tick, 'clock.tick', 'L2 tick differs from the battle tick');
+    need((c.phase === 'lost') === sq.wiped, 'clock.phase', 'lost iff the squad is wiped');
+    if (terminal) need(!st.deferred.length && !st.pendingFacts.length && !st.mode.offer, 'clock.phase', 'terminal keeps no deferred/pending/offer');
+    // squad (BS)
+    int(sq.n, 0, sqDef.nMax, 'squad.n'); int(sq.peak, Math.max(sq.n, sqDef.start), sqDef.nMax, 'squad.peak'); int(sq.shapeN, 1, sqDef.nMax, 'squad.shapeN');
+    int(sq.pool, 0, sq.ledger.lost, 'squad.pool'); unit(sq.lossFrac, 'squad.lossFrac'); unit(sq.healAcc, 'squad.healAcc');
+    need(sq.wiped === (sq.n === 0), 'squad.wiped', 'wiped iff N = 0');
+    need(Math.abs(sq.x) <= EDGE && Number.isFinite(sq.vx) && sq.z >= 0, 'squad.x', 'position');
+    const tot = { lost: 0, gained: 0, healed: 0 };
+    for (const [k, v] of Object.entries(sq.ledger.byCause)) for (const f of Object.keys(tot)) { int(v[f], 0, Number.MAX_SAFE_INTEGER, 'squad.ledger.byCause.' + k + '.' + f); tot[f] += v[f]; }
+    for (const f of Object.keys(tot)) need(sq.ledger[f] === tot[f], 'squad.ledger.' + f, 'ledger total differs from byCause');
+    need(sq.n === sqDef.start + tot.gained + tot.healed - tot.lost, 'squad.ledger', 'N differs from start + gained + healed - lost');
+    need(sq.sp.length <= cfg.loadout.specialCap, 'squad.sp', 'exceeds specialCap');
+    int(sq.nextOrder, 1, Number.MAX_SAFE_INTEGER, 'squad.nextOrder');
+    const orders = new Set();
+    for (const x of sq.sp) { known('bspecial', x.kind, 'squad.sp'); int(x.order, 1, sq.nextOrder - 1, 'squad.sp.order'); need(!orders.has(x.order), 'squad.sp', 'duplicate order'); orders.add(x.order); }
+    // offer / mode
+    need((c.phase === 'offer') === !!st.mode.offer, 'mode.offer', 'offer iff phase offer');
+    need(c.phase === 'offer' ? ['run', 'arena'].includes(st.mode.back) : st.mode.back === undefined, 'mode.back', 'back run|arena only during an offer');
+    need(typeof st.mode.reached === 'boolean', 'mode.reached', 'boolean');
+    if (st.mode.offer) {
+      const o = st.mode.offer;
+      need(typeof o.id === 'string' && Array.isArray(o.choices) && o.choices.length > 0, 'mode.offer', 'id/choices');
+      for (const ch of o.choices) need(Array.isArray(ch) && ch.every(x => x && Object.hasOwn(COMMANDS, x.kind) && !['choose', 'openOffer', 'abort'].includes(x.kind)), 'mode.offer.choices', 'choice commands');
+    }
+    for (const f of st.pendingFacts) need(FACT_ORDER.includes(f?.kind), 'pendingFacts', 'unknown fact ' + f?.kind);
+    // stage cursors (BF / BE)
     if (st.field.stage !== null) admitStage(st.field.stage, content, 'checkpoint.field.stage');
+    int(st.field.row, 0, ctx.stage.rows.length, 'field.row'); int(st.field.propNext, 0, ctx.stage.props.length, 'field.propNext'); int(st.foes.next, 0, ctx.stage.foes.length, 'foes.next');
     for (const k of ['ai', 'field', 'squad']) requireUint32(st.rng?.[k]?.rs, 'checkpoint.rng.' + k);
+    // registry / tombstones
+    int(st.nextId, 1, Number.MAX_SAFE_INTEGER, 'nextId');
+    const KINDS = ['body', 'special', 'hero', 'foe', 'prop', 'boss', 'facility', 'event'];
+    for (const [id, r] of [...Object.entries(st.registry), ...Object.entries(st.tombstones)]) {
+      need(r && KINDS.includes(r.kind) && typeof r.role === 'string' && Number.isSafeInteger(r.id) && r.id < st.nextId, 'registry', 'record ' + id);
+    }
+    for (const id of Object.keys(st.tombstones)) {
+      need(!st.registry[id], 'tombstones', 'id ' + id + ' is both live and a tombstone');
+      const e = l2.entity(Number(id)); need(!e || !e.alive, 'tombstones', 'tombstone ' + id + ' is alive in L2');
+    }
     for (const id of Object.keys(st.registry)) if (!l2.entity(Number(id))) bad('checkpoint.registry', 'registry id ' + id + ' not in L2');
     // A body killed this tick stays in L2 (not alive) until the next step's cleanup; its record is already a tombstone.
     for (const id of l2.ids()) if (!(l2.entity(id).alive ? st.registry[id] : st.registry[id] ?? st.tombstones[id])) bad('checkpoint.registry', 'L2 entity ' + id + ' has no registry record');
+    const linked = (x, kind, f) => need(x && st.registry[x.l2]?.kind === kind && st.registry[x.l2].id === x.id, f, kind + ' link');
+    // forces (BA): body, specials <-> roster, hero <-> loadout
     const b = st.forces.body;
-    if (!b || !st.registry[b.l2]) bad('checkpoint.forces.body', 'body link');
+    linked(b, 'body', 'forces.body');
     const w = defOf(content, b.weapon, 'bweapon');
+    need(w.role === defOf(content, defOf(content, cfg.squad, 'bsquad').weapon, 'bweapon').role, 'forces.body.weapon', 'role differs from the squad weapon');
     if (!Number.isSafeInteger(b.tier) || !w.shotTable[b.tier] || !l2.slots(b.l2).some(x => x.ability === variantId(w.template, w.shotTable[b.tier].shots))) bad('checkpoint.forces.body.tier', 'installed tier differs from L2 slot');
-    const shape = BS.shapeOf(BS.radiusOf(st.squad.shapeN, sqDef));
+    const shape = BS.shapeOf(BS.radiusOf(sq.shapeN));
     if (!BS.sameShape(shape, l2.entity(b.l2))) bad('checkpoint.squad', 'squad shape differs from (N, cap)');
-    for (const d of st.deferred) { if (!(d.epoch <= st.clock.epoch)) bad('checkpoint.deferred', 'future epoch'); content.l2.require('l2ability', d.payload.ability); }
-    for (const s of st.forces.sources) if (!st.registry[s.l2]) bad('checkpoint.forces.sources', 'source link');
-    for (const f of st.foes.active) if (!st.registry[f.l2]) bad('checkpoint.foes', 'foe link');
-    for (const p of st.field.props) if (!st.registry[p.l2]) bad('checkpoint.field', 'prop link');
+    need(st.forces.sources.length === sq.sp.length && st.forces.sources.every(x => sq.sp.some(p => p.order === x.order && p.kind === x.def)), 'forces.sources', 'sources differ from the special roster');
+    for (const x of st.forces.sources) linked(x, 'special', 'forces.sources');
+    const h = st.forces.hero, hid = cfg.loadout.hero;
+    need((h === null) === (hid === undefined), 'forces.hero', 'hero iff the loadout has one');
+    if (h) {
+      const d = defOf(content, hid, 'bhero');
+      need(h.def === hid && h.charge >= 0 && h.charge <= d.chargeMax && h.cd >= 0 && h.cd <= d.cd && Number.isSafeInteger(h.uses) && h.uses >= 0, 'forces.hero', 'hero state');
+      linked(h, 'hero', 'forces.hero');
+    }
+    // facilities (BD)
+    need(st.raidFac.list.length === cfg.loadout.facilities.length && st.raidFac.list.every((f, i) => f.def === cfg.loadout.facilities[i].def), 'raidFac', 'facilities differ from the loadout');
+    for (const f of st.raidFac.list) linked(f, 'facility', 'raidFac');
+    // foes / props / boss (BE / BF)
+    for (const f of st.foes.active) { known('bfoe', f.def, 'foes.active'); linked(f, 'foe', 'foes.active'); }
+    for (const p of st.field.props) { known('bprop', p.def, 'field.props'); linked(p, 'prop', 'field.props'); }
+    const boss = st.foes.boss, inArena = c.phase === 'arena' || (c.phase === 'offer' && st.mode.back === 'arena');
+    if (inArena) need(!!boss, 'foes.boss', 'arena needs a boss');
+    if (boss) {
+      known('bboss', boss.def, 'foes.boss');
+      const d = defOf(content, boss.def, 'bboss');
+      int(boss.phase, 0, d.phases.length, 'foes.boss.phase');
+      const slots = boss.phase === 0 ? d.slots : d.phases[boss.phase - 1].slots;
+      need(canonical(boss.slots) === canonical(Object.fromEntries(slots.map(x => [x.role, x.ability]))), 'foes.boss.slots', 'slots differ from the boss phase');
+      need(Array.isArray(boss.pats) && boss.pats.length === d.patterns.length, 'foes.boss.pats', 'pattern clocks');
+      for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role, 'foes.boss.tele', 'telegraph ability not installed');
+      if (!boss.down) linked(boss, 'boss', 'foes.boss');
+    }
+    // deferred / diagnostics
+    need(st.deferred.length <= MAX_DEFERRED, 'deferred', 'bound');
+    for (const d of st.deferred) {
+      const p = d.payload;
+      if (!(d.epoch <= c.epoch)) bad('checkpoint.deferred', 'future epoch');
+      content.l2.require('l2ability', p.ability);
+      need(Number.isFinite(p.x) && Number.isFinite(p.z) && p.attack >= 0 && ['ally', 'enemy'].includes(p.team) && typeof p.role === 'string', 'deferred', 'payload');
+      need(typeof p.def === 'string' && !!content.battle.get(nsOf(p.def), p.def), 'deferred', 'payload def');
+    }
+    need(Object.keys(st.diagnostics).sort().join(',') === 'droppedDeferred,hookRejected,ignoredTerminalCmds,rootFallback,saturated', 'diagnostics', 'keys');
+    for (const [k, v] of Object.entries(st.diagnostics)) int(v, 0, Number.MAX_SAFE_INTEGER, 'diagnostics.' + k);
     if (l2.drainEvents().length) bad('checkpoint.l2', 'events');
   }
   return { api, init, verify };

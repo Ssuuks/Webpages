@@ -6,10 +6,11 @@ import { DT } from '../kernel/contracts.js';
 import { rand } from '../kernel/rng.js';
 import { EDGE, ACCEL, VMAX, TURN, hitHalf, radiusWithCap, SQUAD_DEPTH } from './geometry.js';
 import { applyGateOperation } from './gate.js';
+import { SQUAD_R_CAP } from './content.js';
 import { rowCircles } from './l2/geometry.js';
 
-/** Formation radius cap is data (bsquad.cap, every run 1.4, §6.15-3). */
-export function radiusOf(n, def) { return radiusWithCap(Math.max(1, n), def.cap); }
+/** Formation radius with the single engine cap SQUAD_R_CAP = 1.4 (§6.15-3, V1-02). */
+export function radiusOf(n) { return radiusWithCap(Math.max(1, n), SQUAD_R_CAP); }
 /** S1 squad hit shape: rowCircles(hitHalf(R), 0.55R, 3); a single circle becomes {r}. */
 export function shapeOf(R) {
   const c = rowCircles(hitHalf(R), SQUAD_DEPTH * R, 3);

@@ -24,7 +24,7 @@ function contentFor(lvs) {
   const l2 = [ability('cmp-rifle', { attackType: 'rifle', period: S(0.1), range: M(30), volley: { count: 1, spreadDeg: 0, lane: { from: 'body', pad: 0.42, jitter: 0.8 } }, delivery: { kind: 'projectile', speed: MPS(48), radius: M(0.1), maxDistance: M(30), pierce: { maxTargets: 1, retain: 1 } }, effects: ['l2effect:direct'] })];
   const battle = [
     b('bweapon', 'cmp', { template: 'l2ability:cmp-rifle', role: 'gun', shotTable: SHOT_TABLE, shotAttack: curve }),
-    b('bsquad', 'cmp', { start: L.START_N, nMax: L.MAX_N, cap: 1.4, weapon: 'bweapon:cmp', label: 'cmp', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 }),
+    b('bsquad', 'cmp', { start: L.START_N, nMax: L.MAX_N, weapon: 'bweapon:cmp', label: 'cmp', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 }),
   ];
   const seen = new Set();
   for (const lv of lvs) {

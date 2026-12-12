@@ -27,7 +27,7 @@ function fieldConfig(single) {
   }
   foes.sort((a, c) => a.z - c.z);
   const props = [...Array.from({ length: 6 }, (_, i) => ({ z: 8 + i * 1.8, x: i % 2 ? 3 : -3, def: single ? 'bprop:slab1' : 'bprop:slab' })), { z: 17, x: 0, def: single ? 'bprop:colossus1' : 'bprop:colossus' }].sort((a, c) => a.z - c.z);
-  return configOf({ seed: SEED, squad: 'bsquad:still', stage: { speed: 0, ahead: 22, back: 4, foes, props }, hero: 'bhero:captain', specials: ['bspecial:medic', 'bspecial:gunner', 'bspecial:rifleman'], facilities: [{ def: 'bfacility:turret', x: 0, z: 0 }], specialCap: 4 });
+  return configOf({ seed: SEED, squad: 'bsquad:still', stage: { speed: 0, ahead: 26, back: 4, foes, props }, hero: 'bhero:captain', specials: ['bspecial:medic', 'bspecial:gunner', 'bspecial:rifleman'], facilities: [{ def: 'bfacility:turret', x: 0, z: 0 }], specialCap: 4 });
 }
 function measure(name, config, setup, keepAlive) {
   const bt = createBattle({ config, content: C });

@@ -15,7 +15,7 @@ import { shotsOf } from '../../assets/battle/forces.js';
 import { createL2Session } from '../../assets/battle/l2/engine.js';
 import { rowCircles } from '../../assets/battle/l2/geometry.js';
 import { ability } from '../ar-cd-e01/fixtures.mjs';
-import { contentOf, configOf, grunts, volleySize, RT_BATTLE } from './content.mjs';
+import { contentOf, configOf, stageOf, grunts, volleySize, RT_BATTLE } from './content.mjs';
 
 const C = await contentOf();
 const battle = (o = {}, ports) => createBattle({ config: configOf(o), content: o.content ?? C, ports });
@@ -74,7 +74,7 @@ test('E04-14 R change -> one setShape at R2; R unchanged (cap) -> none; restore 
   assert.equal(kinds(run(bt, 1), 'shape').length, 1, 'one setShape for the R change');
   assert.equal(kinds(run(bt, 5), 'shape').length, 0);
   const body = bt.l2view().entity(bodyOf(bt).l2);
-  assert.deepEqual({ circles: body.circles.map(c => ({ ...c })) }, shapeOf(radiusOf(30, { cap: 1.4 })));
+  assert.deepEqual({ circles: body.circles.map(c => ({ ...c })) }, shapeOf(radiusOf(30)));
   bt.command({ kind: 'grantTroops', n: 90 }); run(bt, 1);
   bt.command({ kind: 'grantTroops', n: 20 });
   assert.equal(kinds(run(bt, 1), 'shape').length, 0, 'R at the 1.4 cap: N 120 -> 140 changes no shape');
@@ -144,7 +144,7 @@ test('E04-34 R <= 1.4 for every N, squad shape <= 3 circles, exactly one L2 body
   for (let k = 0; k < 6; k++) {
     bt.command({ kind: 'grantTroops', n: 50 }); run(bt, 1);
     const st = bt.state(), e = bt.l2view().entity(st.forces.body.l2);
-    assert.ok(radiusOf(st.squad.n, { cap: 1.4 }) <= 1.4);
+    assert.ok(radiusOf(st.squad.n) <= 1.4);
     assert.ok((e.circles?.length ?? 1) <= 3);
     assert.ok(Math.max(...(e.circles ?? [{ x: 0, r: e.r }]).map(c => Math.abs(c.x) + c.r)) <= 1.4 + 1e-9);
     assert.equal(Object.values(st.registry).filter(r => r.kind === 'body').length, 1);
@@ -202,14 +202,14 @@ test('E04-27c drum chain beyond FOLLOW_MAX -> deferred (epoch) -> checkpoint/res
 });
 
 test('E04-27d deferred is dropped and counted at a terminal state (abort) and at a segment change', () => {
-  for (const cmd of [{ kind: 'abort' }, { kind: 'beginSegment' }]) {
+  for (const cmd of [{ kind: 'abort' }, { kind: 'beginSegment', stage: stageOf({ speed: 0 }) }]) {
     const bt = battle(chainStage(12));
     runUntil(bt, b => b.state().deferred.length > 0, 600);
     assert.ok(bt.command(cmd).ok);
     const st = bt.state();
     assert.equal(st.deferred.length, 0);
     assert.equal(st.diagnostics.droppedDeferred, 1);
-    if (cmd.kind === 'beginSegment') { assert.equal(st.clock.epoch, 1); assert.equal(st.field.props.length, 0); }
+    if (cmd.kind === 'beginSegment') { assert.equal(st.clock.epoch, 1); assert.equal(st.field.props.length, 0); assert.equal(st.clock.phase, 'run'); }
     else assert.equal(bt.result().outcome, 'aborted');
   }
 });
@@ -349,7 +349,7 @@ test('E04-W5 wipe and boss kill in the same tick -> lost (wipe has priority over
 function alignBite(o, want, extra = [], z0 = 11, z1 = 15) {
   for (let z = z0; z <= z1; z += 0.0125) {
     const foes = [{ z, x: 0, def: 'bfoe:tank' }, ...extra].sort((a, b) => a.z - b.z);
-    const bt = battle({ ...o, stage: { speed: 0, ahead: 22, foes } }), src = bodyOf(bt).l2, seen = new Set();
+    const bt = battle({ ...o, stage: { speed: 0, ahead: 26, foes } }), src = bodyOf(bt).l2, seen = new Set();
     for (let i = 0; i < 600; i++) {
       bt.step();
       const cues = bt.cues(), shots = newShots(bt, src, seen);
@@ -363,7 +363,7 @@ test('E04-36 same tick, opposite boundaries: C1 9->8 swaps at R9\' (R7 fires 4),
   // A second static target keeps the forward body firing after the biting foe is consumed at C1.
   const hit = alignBite(o, (c, shots) => kinds(c, 'swap').length === 2 && shots.length === 1, [{ z: 13.9, x: 0.6, def: 'bfoe:tower' }]);
   assert.ok(hit, 'an aligned tick exists');
-  const bt = battle({ ...o, stage: { speed: 0, ahead: 22, foes: hit.foes } });
+  const bt = battle({ ...o, stage: { speed: 0, ahead: 26, foes: hit.foes } });
   const src = bodyOf(bt).l2, seen = new Set();
   let atT = null, after = null;
   for (let i = 0; i < 700 && !after; i++) {
@@ -384,7 +384,7 @@ test('E04-37 targeted body across a C1 boundary: queued role slot resolves to th
   const okAt = c => c.some(x => x.kind === 'allied' && x.what === 'targeted' && x.ok);
   const hit = alignBite(o, okAt, tower);
   assert.ok(hit);
-  const bt = battle({ ...o, stage: { speed: 0, ahead: 22, foes: hit.foes } });
+  const bt = battle({ ...o, stage: { speed: 0, ahead: 26, foes: hit.foes } });
   const src = bodyOf(bt).l2, tpl = W('bweapon:sniper-hp').template;
   const acts = () => Object.values(bt.l2view().ledger()[src].byAbility).reduce((a, b) => a + b.activations, 0);
   run(bt, hit.T - 1);
@@ -398,7 +398,7 @@ test('E04-37 targeted body across a C1 boundary: queued role slot resolves to th
   // The queued target was the biting foe, consumed at C1: refused, cooldown untouched.
   const gone = alignBite({ squad: 'bsquad:marks9' }, cs => cs.some(x => x.kind === 'allied' && x.reason === 'invalid-aim'));
   assert.ok(gone);
-  const g = battle({ squad: 'bsquad:marks9', stage: { speed: 0, ahead: 22, foes: gone.foes } }), gs = bodyOf(g).l2;
+  const g = battle({ squad: 'bsquad:marks9', stage: { speed: 0, ahead: 26, foes: gone.foes } }), gs = bodyOf(g).l2;
   run(g, gone.T - 1);
   const next0 = g.l2view().slots(gs)[0].next;
   g.step();
@@ -410,7 +410,7 @@ test('E04-37 targeted body across a C1 boundary: queued role slot resolves to th
 });
 
 // ---------------- hooks, offers, commands, pendingFacts ----------------
-const offerHook = (log, on = 'bossDown') => ({ onFact: (f, facts) => { log.push({ ...f, tick: facts.tick }); return f.kind === on ? [{ kind: 'openOffer', offerId: 'o1', choices: [[{ kind: 'grantTroops', n: 5 }], [{ kind: 'beginSegment' }], [{ kind: 'addSpecial', special: 'bspecial:medic' }, { kind: 'addSpecial', special: 'bspecial:gunner' }]] }] : []; } });
+const offerHook = (log, on = 'bossDown') => ({ onFact: (f, facts) => { log.push({ ...f, tick: facts.tick }); return f.kind === on ? [{ kind: 'openOffer', offerId: 'o1', choices: [[{ kind: 'grantTroops', n: 5 }], [{ kind: 'beginSegment', stage: stageOf({ speed: 0 }) }], [{ kind: 'addSpecial', special: 'bspecial:medic' }, { kind: 'addSpecial', special: 'bspecial:gunner' }]] }] : []; } });
 test('E04-O1 bossDown -> hook openOffer (atomic) -> offer pauses the battle -> choose applies the pick and resumes', () => {
   const log = [];
   const bt = battle({ squad: 'bsquad:still', stage: { speed: 0 }, mode: { win: 'none' } }, offerHook(log));

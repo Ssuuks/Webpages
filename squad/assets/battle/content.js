@@ -15,8 +15,10 @@ export const BATTLE_SCHEMA_VERSION = 1;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;
 export const MAX_SHOTS = 12;
-/** Formation half-width cap R <= ROAD/3 (§6.15-3); the approved value for every run is 1.4. */
-export const R_CAP_LIMIT = ROAD / 3;
+/** Formation half-width cap (§6.15-3, V1-02): one engine constant for every run, not content data.
+ *  It also satisfies the R <= ROAD/3 ceiling; bsquad has no cap field, so any other value is refused as an unknown key. */
+export const SQUAD_R_CAP = 1.4;
+if (!(SQUAD_R_CAP <= ROAD / 3)) throw new Error('SQUAD_R_CAP exceeds ROAD/3');
 /** Product admission shape caps (§6.12-11, provisional): squad 3, boss 4, obstacle 4, normal foe 1. */
 export const SHAPE_CAPS = Object.freeze({ squad: 3, boss: 4, prop: 4, foe: 1 });
 export const LOSS_UNITS = Object.freeze(['hit', 'activation', 'own', 'inherit']);
@@ -58,7 +60,7 @@ export const battleContracts = Object.freeze({
     // Body weapon profile: template L2 ability + shot-count tiers (old volleySize table) + per-shot attack curve.
     bweapon: { fields: { template: str, role: str, aim: opt(enm(TARGET_POLICIES)), shotTable: arr(obj({ from: count1, shots: num({ count: true, min: 1, max: MAX_SHOTS }) }), 1, MAX_SHOT_TIERS),
       shotAttack: arr(obj({ n: count1, value: pos(MAX_MAGNITUDE) }), 1, 32) }, semantic: semanticWeapon },
-    bsquad: { fields: { start: count1, nMax: count1, cap: num({ min: 0.34, max: R_CAP_LIMIT }), weapon: ref('bweapon'), label: str,
+    bsquad: { fields: { start: count1, nMax: count1, weapon: ref('bweapon'), label: str,
       death: obj({ minLoss: count1, frac: num({ probability: true }), chance: num({ probability: true }) }), escortMin: num({ count: true, min: 0 }) } },
     bfoe: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
       contact: obj({ ability: str, reach: pos(8) }), abilities: opt(arr(str, 0, 4)) } },
@@ -130,6 +132,16 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     for (const s of [...x.data.slots, ...x.data.phases.flatMap(p => p.slots)]) ab('bboss', x.id, 'slots', s.ability);
     const roles = new Set(x.data.slots.map(s => s.role));
     for (const p of x.data.patterns) if (!roles.has(p.role) && !x.data.phases.some(ph => ph.slots.some(s => s.role === p.role))) fail('bboss', x.id, 'patterns', 'pattern role has no slot ' + p.role);
+    // V1-05: a telegraph fixes one ground point at its start and draws the ability's circle there, so E04 admits only
+    // pattern abilities whose judgement is exactly that point: point targeting, instant delivery, circle shape, one shot,
+    // no chain. self/forward/target/projectile/area patterns are refused until E05 brings their telegraph contracts.
+    const patRoles = new Set(x.data.patterns.map(p => p.role));
+    for (const s of [...x.data.slots, ...x.data.phases.flatMap(p => p.slots)]) {
+      if (!patRoles.has(s.role)) continue;
+      const a = c.require('l2ability', s.ability).data;
+      if (a.targeting.mode !== 'point' || a.delivery.kind !== 'instant' || a.shape.kind !== 'circle' || a.burst.count !== 1 || a.volley.count !== 1 || a.chain)
+        fail('bboss', x.id, 'patterns', 'pattern ability must be point/instant/circle with one shot (E04 telegraph contract): ' + s.ability);
+    }
   }
   for (const x of b.list('bspecial')) { ab('bspecial', x.id, 'ability', x.data.ability); if (x.data.policy === 'targeted' && !x.data.select) fail('bspecial', x.id, 'select', 'targeted special needs a policy'); }
   for (const x of b.list('bhero')) ab('bhero', x.id, 'ability', x.data.ability);
@@ -138,6 +150,43 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
   const policies = {};
   for (const x of b.list('bpolicy')) { if (policies[x.data.ability]) fail('bpolicy', x.id, 'ability', 'one policy per ability'); policies[x.data.ability] = Object.freeze({ ...x.data }); }
   return Object.freeze({ profile, l2: c, battle: b, affinity, policies: Object.freeze(policies), roleTables: Object.freeze(roleTables) });
+}
+
+/** Margin added to the activation window over the longest allied reach + largest enemy body half-extent (§6.1, V1-04). */
+export const WINDOW_MARGIN = 1;
+
+/** Upper bound of how far ahead of its caster an allied ability can affect a body (§6.1, V1-04): selection range or
+ *  projectile travel (+ projectile radius), plus the judged shape extent, chain jumps and onHit cast follow-ups. */
+export function abilityReach(l2, abilityId, seen = new Set()) {
+  if (seen.has(abilityId)) return 0;
+  seen.add(abilityId);
+  const a = l2.require('l2ability', abilityId).data, d = a.delivery, sh = a.shape;
+  const travel = d.kind === 'projectile' ? Math.max(a.range.value, d.maxDistance.value + d.radius.value) : a.range.value;
+  const extent = sh.kind === 'circle' || sh.kind === 'cone' ? sh.radius.value : sh.kind === 'line' ? sh.length.value : 0;
+  const chain = a.chain ? a.chain.jumps * a.chain.range.value : 0;
+  let follow = 0;
+  for (const id of a.effects) { const e = l2.require('l2effect', id).data; if (e.op.kind === 'cast') follow = Math.max(follow, abilityReach(l2, e.op.ability, new Set(seen))); }
+  return travel + extent + chain + follow;
+}
+/** Largest enemy body half-extent a StageSpec can place (spawn compares the center z with the window edge). */
+function stageBodyReach(content, stage) {
+  let r = 0;
+  for (const x of stage.foes) r = Math.max(r, content.battle.require('bfoe', x.def).data.r);
+  for (const x of stage.props) { const d = content.battle.require('bprop', x.def).data; r = Math.max(r, d.halfX, d.halfZ); }
+  return r;
+}
+/** Required window.ahead for the allied loadout against a StageSpec (V1-04). Moving sources (body shot-tier variants,
+ *  specials, hero) are measured from the squad; facilities are static, so their reach is measured from their own z
+ *  relative to the squad z at admission (the squad only moves forward, so that is their largest lead).
+ *  loadout: { weapon, specials: [bspecial id], hero?: bhero id, facilities: [{def, z}] }, squadZ: current squad z. */
+export function requiredAhead(content, stage, loadout, squadZ = 0) {
+  const reach = id => abilityReach(content.l2, id), def = (ns, id) => content.battle.require(ns, id).data;
+  const w = def('bweapon', loadout.weapon);
+  let need = Math.max(...w.shotTable.map(r => reach(variantId(w.template, r.shots))));
+  for (const k of loadout.specials) need = Math.max(need, reach(def('bspecial', k).ability));
+  if (loadout.hero !== undefined) need = Math.max(need, reach(def('bhero', loadout.hero).ability));
+  for (const f of loadout.facilities) need = Math.max(need, f.z - squadZ + reach(def('bfacility', f.def).ability));
+  return need + stageBodyReach(content, stage) + WINDOW_MARGIN;
 }
 
 /** Async assembly: compile then attach the P01 product identity of both catalogs (definitions included, SHA-256).

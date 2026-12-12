@@ -42,8 +42,8 @@ export const RT_BATTLE = [
   b('bweapon', 'sniper', { ...tiers('rt-sniper'), aim: 'nearest' }),
   b('bweapon', 'sniper-hp', { ...tiers('rt-sniper'), aim: 'highestHp' }),
   b('bweapon', 'carbine', { ...tiers('rt-rifle'), shotAttack: [{ n: 1, value: 2 }, { n: 200, value: 4 }] }),
-  b('bsquad', 'main', { start: 10, nMax: 300, cap: 1.4, weapon: 'bweapon:rifle', label: 'main', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 3 }),
-  b('bsquad', 'marks', { start: 10, nMax: 300, cap: 1.4, weapon: 'bweapon:sniper', label: 'marks', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 3 }),
+  b('bsquad', 'main', { start: 10, nMax: 300, weapon: 'bweapon:rifle', label: 'main', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 3 }),
+  b('bsquad', 'marks', { start: 10, nMax: 300, weapon: 'bweapon:sniper', label: 'marks', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 3 }),
   b('bfoe', 'grunt', { label: 'grunt', defense: 'human', hp: 6, r: 0.35, speed: 2, attack: 1, contact: { ability: 'l2ability:rt-bite', reach: 1.2 } }),
   b('bfoe', 'brute', { label: 'brute', defense: 'human', hp: 30, r: 0.5, speed: 1.5, attack: 4, contact: { ability: 'l2ability:rt-bite', reach: 1.2 } }),
   b('bfoe', 'mender', { label: 'mender', defense: 'human', hp: 20, r: 0.35, speed: 0, attack: 2, contact: { ability: 'l2ability:rt-bite', reach: 1.2 }, abilities: ['l2ability:rt-mendzone'] }),
@@ -57,11 +57,11 @@ export const RT_BATTLE = [
   b('bspecial', 'gunner', { label: 'gunner', ability: 'l2ability:rt-gunner', role: 'gunner', policy: 'targeted', select: 'highestHp', attackScale: 1 }),
   b('bhero', 'captain', { label: 'captain', ability: 'l2ability:rt-grenade', chargeMax: 100, chargePerSec: 20, cost: 50, cd: 1 }),
   b('bfacility', 'turret', { label: 'turret', ability: 'l2ability:rt-turret', select: 'nearest', attack: 2 }),
-  b('bsquad', 'solo', { start: 1, nMax: 300, cap: 1.4, weapon: 'bweapon:rifle', label: 'solo', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 3 }),
-  b('bsquad', 'one', { start: 1, nMax: 300, cap: 1.4, weapon: 'bweapon:rifle', label: 'one', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 }),
-  b('bsquad', 'nine', { start: 9, nMax: 300, cap: 1.4, weapon: 'bweapon:carbine', label: 'nine', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 }),
-  b('bsquad', 'marks9', { start: 9, nMax: 300, cap: 1.4, weapon: 'bweapon:sniper-hp', label: 'marks9', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 }),
-  b('bsquad', 'still', { start: 10, nMax: 300, cap: 1.4, weapon: 'bweapon:carbine', label: 'still', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 }),
+  b('bsquad', 'solo', { start: 1, nMax: 300, weapon: 'bweapon:rifle', label: 'solo', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 3 }),
+  b('bsquad', 'one', { start: 1, nMax: 300, weapon: 'bweapon:rifle', label: 'one', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 }),
+  b('bsquad', 'nine', { start: 9, nMax: 300, weapon: 'bweapon:carbine', label: 'nine', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 }),
+  b('bsquad', 'marks9', { start: 9, nMax: 300, weapon: 'bweapon:sniper-hp', label: 'marks9', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 }),
+  b('bsquad', 'still', { start: 10, nMax: 300, weapon: 'bweapon:carbine', label: 'still', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 }),
   b('bfoe', 'post', { label: 'post', defense: 'human', hp: 1e5, r: 0.35, speed: 0, attack: 1, contact: { ability: 'l2ability:rt-bite', reach: 1.2 } }),
   b('bprop', 'bigdrum', { label: 'bigdrum', defense: 'building', hp: 1e5, halfX: 0.45, halfZ: 0.45, attack: 3, contact: { ability: 'l2ability:rt-crash', reach: 1 }, death: { ability: 'l2ability:rt-blast', attack: 8, kind: 'explode' } }),
   b('bfoe', 'tower', { label: 'tower', defense: 'human', hp: 5e5, r: 0.35, speed: 0, attack: 1, contact: { ability: 'l2ability:rt-bite', reach: 1.2 } }),
@@ -86,9 +86,10 @@ export const DESCRIPTOR = Object.freeze({ app: 'squad-ar-test', fixture: 'cd-e04
 export const contentOf = (o = {}) => assembleBattleContent({ profile: 'product', l2: fixtureDefinitions([...RT_L2, ...(o.l2 ?? [])]),
   battle: structuredClone([...RT_BATTLE, ...(o.battle ?? [])]), affinity: o.affinity ?? INITIAL_AFFINITY_ID, descriptor: DESCRIPTOR });
 
-/** Stage builder: rows [{z, cells}], foes [{z, x, def}], props [{z, x, def}]; window ahead >= body range (14). */
+/** Stage builder: rows [{z, cells}], foes [{z, x, def}], props [{z, x, def}]. Default ahead 26 meets the V1-04 window
+ *  contract for every fixture loadout (sniper reach 22.05 + wall half 1.6 + margin 1 = 24.65): contract-conforming input. */
 export function stageOf(o = {}) {
-  return { speed: o.speed ?? 6, rows: o.rows ?? [], foes: o.foes ?? [], props: o.props ?? [], window: { ahead: o.ahead ?? 20, back: o.back ?? 4 }, ...(o.arenaZ !== undefined ? { arenaZ: o.arenaZ } : {}) };
+  return { speed: o.speed ?? 6, rows: o.rows ?? [], foes: o.foes ?? [], props: o.props ?? [], window: { ahead: o.ahead ?? 26, back: o.back ?? 4 }, ...(o.arenaZ !== undefined ? { arenaZ: o.arenaZ } : {}) };
 }
 export function configOf(o = {}) {
   return { runId: o.runId ?? 'e04-test', seed: o.seed ?? 7, squad: o.squad ?? 'bsquad:main', stage: stageOf(o.stage), mode: o.mode ?? { win: 'none' },

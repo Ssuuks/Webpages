@@ -111,8 +111,8 @@ export function resolvePatterns(ctx) {
   const e = ctx.l2.entity(b.l2);
   if (!e || !e.alive) return out;
   for (const t of due) {
-    const aim = t.mode === 'point' ? { x: t.x, z: t.z } : t.mode === 'target' ? { targetId: ctx.st.forces.body.l2 } : undefined;
-    out.push({ ...ctx.l2.activate(b.l2, t.ability, aim), pat: t.pat });
+    // BC admits only point/instant/circle pattern abilities (V1-05): the judged point is the telegraphed point.
+    out.push({ ...ctx.l2.activate(b.l2, t.ability, { x: t.x, z: t.z }), pat: t.pat });
   }
   return out;
 }
