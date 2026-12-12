@@ -117,3 +117,9 @@ d61a61c / Actions 48985272129: 303/304, split 실제 사망/2 runner 소환 통�
 - `6a65860` Actions 48989857501 job 150681664847 **310/310 PASS**: 복합 보상 원자 청구·중복 거절·restore/R10 hook 포함. 이전 임시 오폭/상자 계약 HOLD 문구는 이 후속 계약으로 대체(실제 모드 공급/경제 정산은 여전히 G/E07).
 - 추가 증거: 실제 근접 폭발 적 피해 및 접촉 중 boss stagger/후퇴 시험 등록; 추가 HEAD CI 확인 필요.
 - DL09, E06 실행 계약 및 FOE-BOARD 수레 행 최신 결정 동기화. 티어 분류 미확정·개별 보스/영웅 스킬 별도 세션, 수치 CD-BAL. 제품 컷오버 및 T 통합/독립 검증 미수행.
+
+### 사용자 후속 승인 — CD-TARGET 적 분류 및 참조
+- T1~T5, 복수 전술 tags, 독립 정수 targetPriority(0~100) 등록. 19 bfoe + 12 bboss 31개 및 11 피격 가능 prop 점수 모두 상이. 비피격 prop 3개 0. FOE-BOARD §6 색인, 기존 배치/수치/상성 유지.
+- Battle rules 5/schema 3, state version 4 및 L2 계약 그대로. 분류는 catalog 정본에서 registry.def를 통해 읽고 신규 상태에 복제하지 않는다. 기존 fixture는 선택 필드 미등록 허용(0 fallback), C 생산 정의 전체 검증.
+- highestTier: tier desc, priority desc, 거리 asc, id asc. valueTarget: priority desc, 거리 asc, id asc. 사거리/필터/시설 표식 기존 우선 조건 유지. 기존 4개 정책과 production loadout 선택값은 그대로. BA 무기/특수병/kit와 BD 시설 공통 참조. 현재 점수는 정적, 거리·HP의 동적 가중합이나 AI mode 선택은 미래 #332.
+- 검증: C 단위시험 및 경량 CI에서 schema 범위/유형/누락/중복, 생산 분류 및 유일 점수, 실제 표적 피해, 사거리/동점/restore 및 기존 정책 회귀 확인. PR 결과를 근거로 판정.

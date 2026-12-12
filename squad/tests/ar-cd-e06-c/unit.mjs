@@ -4,13 +4,22 @@ import assert from 'node:assert/strict';
 import { l2 as shared, AFFINITY_ID } from '../../assets/catalog/battle-common.js';
 import * as foes from '../../assets/catalog/battle-foes.js';
 import * as field from '../../assets/catalog/battle-field.js';
-import { assembleBattleContent } from '../../assets/battle/content.js';
+import { assembleBattleContent, compileBattleContent } from '../../assets/battle/content.js';
+import { pickTarget, targetMetadata } from '../../assets/battle/targeting.js';
 import { createBattle, restoreBattle } from '../../assets/battle/runtime.js';
 const d = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, source: 'tests/ar-cd-e06-c/unit.mjs', data });
 const gun = d('l2ability','c-test-gun',{ attackType:'l2attack:rifle', coefficient:1, period:{value:0.2,unit:'Sec'}, range:{value:14,unit:'M'},
   targeting:{mode:'target',select:'nearest'}, filter:'hostile', volley:{count:1,spreadDeg:0}, burst:{count:1,interval:{value:0,unit:'Sec'}},
   shape:{kind:'single'}, delivery:{kind:'instant'}, effects:['l2effect:direct'] });
 const testBattle = [
+  ...['valueTarget','highestTier','highestHp'].flatMap(aim=>[
+    d('bweapon','c-test-'+aim,{template:gun.id,role:'gun',aim,shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
+    d('bsquad','c-test-'+aim,{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-'+aim,death:{minLoss:3,frac:0.2,chance:1},escortMin:0})]),
+  d('bspecial','c-test-value',{label:'test special',ability:gun.id,role:'snipe',policy:'targeted',select:'valueTarget',attackScale:2}),
+  d('bfacility','c-test-value',{label:'test facility',ability:gun.id,attack:3,select:'valueTarget'}),
+  d('bhero','c-test-value',{label:'test hero',ability:gun.id,chargeMax:1,cost:1,chargePerSec:100,cd:0.2,actions:[{kind:'l2Activate',ability:gun.id,aim:'valueTarget'}]}),
+  d('bsupport','c-test-value',{label:'test support',ability:gun.id,chargeMax:1,cost:1,chargePerSec:100,cd:0.2,actions:[{kind:'l2Activate',ability:gun.id,aim:'valueTarget'}],auto:{when:'target'}}),
+
   d('bweapon','c-test-gun',{template:gun.id,role:'gun',aim:'nearest',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
   d('bweapon','c-test-strong',{template:gun.id,role:'gun',aim:'nearest',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:100}]}),
   d('bsquad','c-test-strong',{label:'strong',start:100,nMax:300,weapon:'bweapon:c-test-strong',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
@@ -212,3 +221,74 @@ test('C production boss stagger is contact-only and pushes away before reapproac
   assert.ok(near.state().foes.boss.stun>near.state().clock.t);
   const copy=restoreBattle({checkpoint:near.checkpoint(),content:C});assert.equal(near.digest(),copy.digest());
 });
+
+test('TARGET01 all 31 production enemy types classified, hittable props and enemy scores unique',()=>{
+  const ds=[...C.battle.list('bfoe'),...C.battle.list('bboss')];
+  assert.equal(ds.length,31);
+  for(const {data:d} of ds){
+    assert.ok(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=5);
+    assert.ok(Number.isInteger(d.targetPriority)&&d.targetPriority>=0&&d.targetPriority<=100);
+    assert.ok(d.tags.length>0 && new Set(d.tags).size===d.tags.length);
+  }
+  const props=C.battle.list('bprop').filter(x=>x.data.hittable!==false);
+  assert.equal(props.length,11);
+  const scores=[...ds,...props].map(x=>x.data.targetPriority);
+  assert.equal(new Set(scores).size,42);
+  assert.ok(C.battle.require('bfoe','bfoe:officer').data.targetPriority>C.battle.require('bboss','bboss:lava').data.targetPriority);
+});
+test('TARGET02 catalog rejects invalid tier, fractional priority, unknown/duplicate tag and partial metadata',()=>{
+  const base=[...foes.battle,...field.battle,...testBattle];
+  const errors=[{tier:0},{tier:6},{targetPriority:-1},{targetPriority:101},{targetPriority:1.5},{tags:['unknown']},{tags:['melee','melee']},{tags:undefined}];
+  for(const patch of errors){
+    const battle=base.map(x=>{
+      if(x.id!=='bfoe:grunt')return x;
+      const data={...x.data,...patch}; if(data.tags===undefined)delete data.tags; return {...x,data};
+    });
+    assert.throws(()=>compileBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun],battle,affinity:AFFINITY_ID}));
+  }
+});
+test('TARGET03 tier and value independent, range enforced, deterministic ties, old HP policy unchanged',()=>{
+  const origin={x:0,z:0}, mk=(id,z,hp)=>({id,x:0,z,r:0.5,hp,circles:null});
+  const xs=[mk(1,10,100),mk(2,4,90),mk(3,3,10),mk(4,30,999),mk(5,3,10)];
+  const table={1:{tier:5,targetPriority:85},2:{tier:3,targetPriority:76},3:{tier:2,targetPriority:95},4:{tier:5,targetPriority:100},5:{tier:2,targetPriority:95}};
+  const meta=id=>table[id];
+  for(const candidates of [xs,[...xs].reverse()]){
+    assert.equal(pickTarget(origin,candidates,15,'highestTier',meta).id,1);
+    assert.equal(pickTarget(origin,candidates,15,'valueTarget',meta).id,3);
+    assert.equal(pickTarget(origin,candidates,15,'highestHp',meta).id,1);
+  }
+  assert.equal(pickTarget(origin,[xs[3]],15,'valueTarget',meta),null);
+  assert.equal(pickTarget(origin,[xs[0],xs[2]],15,'valueTarget').id,3);
+  const ctx={st:{registry:{1:{kind:'foe',def:'bfoe:officer'},2:{kind:'prop',def:'bprop:wall'},3:{kind:'gate',def:null}}},def:id=>C.battle.require(id.split(':')[0],id).data};
+  assert.deepEqual(targetMetadata(ctx,1),{tier:3,targetPriority:95,tags:['support']});
+  assert.equal(targetMetadata(ctx,2).tier,0);assert.equal(targetMetadata(ctx,2).targetPriority,58);
+  assert.equal(targetMetadata(ctx,3).targetPriority,0);
+});
+const targetStage={foes:[{z:6,x:0,def:'bfoe:grunt'},{z:8,x:-1,def:'bfoe:brute'},{z:10,x:1,def:'bfoe:bomb'},{z:30,x:0,def:'bfoe:officer'}]};
+const targetHp=(bt,k)=>ent(bt,rec(bt,'bfoe:'+k)[0]).hp;
+test('TARGET04 actual weapon selects value or tier using live domain registry; checkpoint deterministic',()=>{
+  for(const [aim,hit,other] of [['valueTarget','bomb','brute'],['highestTier','brute','bomb'],['highestHp','brute','bomb']]){
+    const bt=createBattle({config:{...cfg(targetStage),squad:'bsquad:c-test-'+aim},content:C});
+    run(bt,12);
+    assert.ok(targetHp(bt,hit)<C.battle.require('bfoe','bfoe:'+hit).data.hp,aim);
+    assert.equal(targetHp(bt,other),C.battle.require('bfoe','bfoe:'+other).data.hp,aim);
+    assert.equal(targetHp(bt,'officer'),45);
+    const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
+    assert.deepEqual(run(bt,24),run(copy,24));assert.equal(bt.digest(),copy.digest());
+  }
+});
+test('TARGET05 special, hero, support and facility select actual value target without altering nearest body',()=>{
+  for(const loadout of [
+    {specials:['bspecial:c-test-value']},
+    {hero:'bhero:c-test-value'},
+    {supports:['bsupport:c-test-value']},
+    {facilities:[{def:'bfacility:c-test-value',x:0,z:0}]}
+  ]){
+    const base=cfg(targetStage);
+    const bt=createBattle({config:{...base,loadout:{...base.loadout,...loadout}},content:C});
+    run(bt,12,{skill:true});
+    assert.ok(targetHp(bt,'bomb')<36,JSON.stringify(loadout));
+    assert.equal(targetHp(bt,'brute'),90);
+  }
+});
+

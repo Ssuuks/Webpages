@@ -7,14 +7,29 @@ export const DENSE_R = 2.5;
 /** candidates: L2 entity query views (alive hittable hostile bodies). Returns the chosen entity or null.
  *  nearest: [near, id]; frontmost: [z toward the source facing (smallest |dz| ahead), id]; highestHp: [-hp, near, id];
  *  densest: [-(hostile centres within DENSE_R of the candidate, all candidates counted), near, id]. */
-export function pickTarget(origin, candidates, range, policy) {
+/** Domain metadata is read from the existing registry, not duplicated in L2/state. */
+const UNCLASSIFIED = Object.freeze({ tier: 0, targetPriority: 0, tags: Object.freeze([]) });
+export function targetMetadata(ctx, id) {
+  const r = ctx.st.registry[id];
+  if (!r || !['foe','boss','prop'].includes(r.kind)) return UNCLASSIFIED;
+  const d = ctx.def(r.def);
+  return { tier: d.tier ?? 0, targetPriority: d.targetPriority ?? 0, tags: d.tags ?? UNCLASSIFIED.tags };
+}
+const before = (a, b) => {
+  for (let i = 0; i < a.length; i++) { if (a[i] !== b[i]) return a[i] < b[i]; }
+  return false;
+};
+/** highestTier: tier -> priority -> distance -> id. valueTarget: explicit priority -> distance -> id.
+ *  Metadata is resolved only for these opt-in policies; old targeting behaviour is unchanged. */
+export function pickTarget(origin, candidates, range, policy, metadata = () => UNCLASSIFIED) {
   let best = null, key = null;
   for (const e of candidates) {
     if (reach(origin.x, origin.z, e.x, e.z, e.r, e.circles) > range) continue;
     const d = near(origin.x, origin.z, e.x, e.z, e.circles);
     const dense = () => -candidates.reduce((n, o) => n + ((o.x - e.x) ** 2 + (o.z - e.z) ** 2 <= DENSE_R * DENSE_R ? 1 : 0), 0);
-    const k = policy === 'highestHp' ? [-(e.hp ?? 0), d, e.id] : policy === 'frontmost' ? [Math.abs(e.z - origin.z), d, e.id] : policy === 'densest' ? [dense(), d, e.id] : [d, e.id, 0];
-    if (!best || k[0] < key[0] || (k[0] === key[0] && (k[1] < key[1] || (k[1] === key[1] && k[2] < key[2])))) { best = e; key = k; }
+    const m = policy === 'highestTier' || policy === 'valueTarget' ? metadata(e.id) : null;
+    const k = policy === 'highestTier' ? [-m.tier, -m.targetPriority, d, e.id] : policy === 'valueTarget' ? [-m.targetPriority, d, e.id] : policy === 'highestHp' ? [-(e.hp ?? 0), d, e.id] : policy === 'frontmost' ? [Math.abs(e.z - origin.z), d, e.id] : policy === 'densest' ? [dense(), d, e.id] : [d, e.id, 0];
+    if (!best || before(k, key)) { best = e; key = k; }
   }
   return best;
 }
