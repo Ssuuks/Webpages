@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "workId": "AP3·4-P01",
+  "sourceCommit": "84f83e244bc35bf70258b8d1e703c5e19f97d9c4",
+  "decisionDate": "2026-12-12",
+  "status": "DESIGN_ADOPTED",
+  "assets": [
+    {
+      "assetId": "br_ap34_p01_key_visual_v01",
+      "path": "squad/art-concepts/br-world/c1-p01/sand-pass-key-visual-v01.webp",
+      "region": "C1-P01",
+      "purpose": "representative visual lore only",
+      "sourceReference": {
+        "commit": "84f83e244bc35bf70258b8d1e703c5e19f97d9c4",
+        "paths": [
+          "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+          "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
+          "squad/art-concepts/remaster/batches/A16/sand-pass-mid-ridge-v01.png"
+        ]
+      },
+      "sourceStatus": "generated with imagegen; user adopted",
+      "conversion": "original PNG to WebP quality 94, dimensions unchanged",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 491212,
+      "sha256": "049f2e5ba75d347d96d0289589a14154345182b8377db0e66b019ab81598e6f5",
+      "gitBlobSha": "1c1b984e22e6c2b4738b366e0730d25ef41d2590",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "appliedStatus": false,
+      "reuseOrNew": "new representative art",
+      "relatedAssetKeys": [
+        "background.c1-p01.camp",
+        "background.c1-p01.battle.far",
+        "background.c1-p01.battle.mid",
+        "prop.c1-p01.sign"
+      ],
+      "productDeliveryStatus": "NOT_DELIVERED",
+      "limits": "concept only; no renderer, sprite, combat ID or asset binding approval"
+    },
+    {
+      "assetId": "br_ap34_p01_midboss_v01",
+      "path": "squad/art-concepts/br-world/c1-p01/sand-pass-midboss-v01.webp",
+      "region": "C1-P01",
+      "purpose": "representative visual lore only",
+      "sourceReference": {
+        "commit": "84f83e244bc35bf70258b8d1e703c5e19f97d9c4",
+        "paths": [
+          "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+          "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
+          "squad/art-concepts/remaster/batches/A16/sand-pass-mid-ridge-v01.png"
+        ]
+      },
+      "sourceStatus": "generated with imagegen; user adopted",
+      "conversion": "original PNG to WebP quality 94, dimensions unchanged",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "bytes": 371114,
+      "sha256": "e005771a06a55aaf34b0fa7f3e4db59fbe192f3f7f4f43b38d122b3b4d2f82f5",
+      "gitBlobSha": "b56d264cb2599055cfcf7b16bd56fd672af2bd8c",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "appliedStatus": false,
+      "reuseOrNew": "new representative art",
+      "relatedAssetKeys": [],
+      "productDeliveryStatus": "NOT_DELIVERED",
+      "limits": "concept only; no renderer, sprite, combat ID or asset binding approval"
+    }
+  ],
+  "verification": {
+    "visualReview": "both previews inspected and user approved",
+    "gitBlobHashMatched": 2,
+    "productTests": "not applicable; no runtime change"
+  },
+  "handoff": {
+    "owner": "art lead / combat content design",
+    "action": "link design references where appropriate; midboss combat requirements and sprite specifications deferred",
+    "deliverySSOTModified": false
+  }
+}
