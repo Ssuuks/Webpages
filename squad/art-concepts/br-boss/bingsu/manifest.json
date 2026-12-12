@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "character": "bingsu",
+  "workId": "BV-02",
+  "sourceCommit": "93c7399141e22b08ab55477a45aa2a0ee1ed7fb7",
+  "sourcePRs": [
+    298,
+    299
+  ],
+  "sourceCanon": "squad/work/base-remaster/bosses/bingsu.md",
+  "driveFolder": "https://drive.google.com/drive/folders/1QjISl29Wa4If-CQGbiWKDd1zyGGCWsKD",
+  "designStatus": "user_adopted_first_pass_closed",
+  "adoptedDesignSlots": 2,
+  "independentDeliveryCount": 0,
+  "productApplied": false,
+  "assets": [
+    {
+      "assetId": "br_bv_bingsu_human_board_v01",
+      "purpose": "human_design_reference_board",
+      "file": "bingsu-human-board-v01.webp",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "60247ce5616cec7244e5fb01443f8b03541d148ea7b63bf27cc9a367d2210525",
+      "gitBlobSha": "11f60285f29418cead656b0ee5fe7a859ba4ec93",
+      "originalId": "1QOfMIaJtx49lQnrsoXPkTyZaNOZz4jIB",
+      "originalSha256": "b559639389b9c6d599eda481b80a6c4a86f7b7a2885989ae1156b872093a1a23",
+      "bytes": 377208,
+      "visibility": "author_only_until_C2_identity_reveal",
+      "path": "squad/art-concepts/br-boss/bingsu/bingsu-human-board-v01.webp",
+      "originalPath": "https://drive.google.com/file/d/1QOfMIaJtx49lQnrsoXPkTyZaNOZz4jIB/view",
+      "originalStatus": "verified_drive_png",
+      "convertedStatus": "webp_decoded_hash_verified",
+      "reviewStatus": "user_design_adopted",
+      "deliveryStatus": "reference_board_only",
+      "productApplied": false,
+      "sceneIDs": [],
+      "reuse": "new"
+    },
+    {
+      "assetId": "br_bv_bingsu_boss_tier_board_v05",
+      "purpose": "monster_tier_comparison_design_board",
+      "file": "bingsu-boss-tier-board-v05.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "02c793cfeeb3667e03be3be927749dcf459dbdac6e0a3510e135f5845cc59dc3",
+      "gitBlobSha": "229815a14c93d53b7ceb206f115ef8b55c00f5c3",
+      "originalId": "1l464eiXFxGi3jvrsSq0y7j_vp2bMB1TU",
+      "originalSha256": "bea4d54a813c5ba2fdda6dfd7355bbbf2f5abe2acff11d709e5296112063a0d8",
+      "bytes": 491518,
+      "visibility": "author_only_combined_spoiler_board",
+      "path": "squad/art-concepts/br-boss/bingsu/bingsu-boss-tier-board-v05.webp",
+      "originalPath": "https://drive.google.com/file/d/1l464eiXFxGi3jvrsSq0y7j_vp2bMB1TU/view",
+      "originalStatus": "verified_drive_png",
+      "convertedStatus": "webp_decoded_hash_verified",
+      "reviewStatus": "user_design_adopted",
+      "deliveryStatus": "reference_board_only",
+      "productApplied": false,
+      "sceneIDs": [],
+      "reuse": "new"
+    }
+  ],
+  "remaining": [
+    "independent human and monster art as demanded",
+    "apex scale and purple restraint",
+    "C1/C2 narrative wording reconciliation by owner",
+    "mobile legibility and battle cue integration"
+  ]
+}
