@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "workId": "BV-06",
+  "character": "gomgom",
+  "productId": "park",
+  "scope": "normal mascot suit concept plus ordinary/king boss comparison; no production sprites",
+  "sourceCommit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0",
+  "sourceCanon": "squad/work/base-remaster/bosses/gomgom.md",
+  "designStatus": "candidate_waiting_user_adoption",
+  "adoptedDesignSlots": 0,
+  "independentDeliveryCount": 0,
+  "productApplied": false,
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "gitBlobSha": "a00949ac2c7dd4cb96ed96bd69483c495dda82f6",
+      "role": "project and art ownership rules"
+    },
+    {
+      "path": "squad/PLAN.md",
+      "gitBlobSha": "1d0003d89a253fc30201776cd9a67ed3eb432839",
+      "role": "current project workboard"
+    },
+    {
+      "path": "squad/work/base-remaster/ART-PIPELINE.md",
+      "gitBlobSha": "c8763dc1e63d9c10f5455304695c86d0dc241fdb",
+      "role": "art direction and image workflow"
+    },
+    {
+      "path": "squad/work/base-remaster/BOSS-ART-BOARD.md",
+      "gitBlobSha": "989bf2216d5e93a0a6970c016e3f83d590d6566c",
+      "role": "BV task status and shared boss standards"
+    },
+    {
+      "path": "squad/work/base-remaster/bosses/gomgom.md",
+      "gitBlobSha": "26ea8597763452e73ee643518040b57e97a9600b",
+      "role": "Gomgom canon and public disclosure limits"
+    },
+    {
+      "path": "squad/work/base-remaster/world-rules/last-parade.md",
+      "gitBlobSha": "e1daf7462ca93b2567e023b47976ba6d5e743d1d",
+      "role": "last parade world rule"
+    },
+    {
+      "path": "squad/lore/SCENARIO.md",
+      "gitBlobSha": "072a0ad80a2de351422c36fc88ee23ed021f7689",
+      "role": "C1-P06 and C2-P06 disclosure sequence"
+    },
+    {
+      "path": "squad/lore/FIELD.md",
+      "gitBlobSha": "3a8ab738e2d019843022e03f7935e7e342cae2a5",
+      "role": "park and parade battle descriptions"
+    },
+    {
+      "path": "squad/assets/roster.js",
+      "gitBlobSha": "8cf85e3efdee56940c311a2c578882e49332271f",
+      "role": "product identity and Gomgom boss card"
+    },
+    {
+      "path": "squad/assets/story.js",
+      "gitBlobSha": "9ec0dfdc5d9d1b22eac6cea176a20b881120b97a",
+      "role": "C1 and C2 in-game story lines"
+    },
+    {
+      "path": "squad/assets/pix/bosses.js",
+      "gitBlobSha": "1d3c6dea62af766a200f96f07c2199fcd8b72dbe",
+      "role": "existing boss_park pixel-art sheet"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp",
+      "gitBlobSha": "731a56f9c0f88caa6821c784be601e30a1075929",
+      "role": "approved illustration style reference only"
+    },
+    {
+      "path": "squad/art-concepts/battle/parade-boss/l60-before-after.webp",
+      "gitBlobSha": "6cdc9362fe8344c5d313d8622b255e95a2393422",
+      "role": "parade-cart design distinction reference"
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "br_bv_gomgom_normal_mascot_v01",
+      "character": "gomgom",
+      "productId": "park",
+      "purpose": "normal mascot suit three-view concept sheet",
+      "path": "squad/art-concepts/br-boss/gomgom/gomgom-normal-mascot-v01.webp",
+      "convertedPath": "squad/art-concepts/br-boss/gomgom/gomgom-normal-mascot-v01.webp",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "bytes": 311452,
+      "sha256": "d804c23ad212e8edb56ba340a7eb7745a92ea3512981777adc58a46504566540",
+      "gitBlobSha": "4b939789d3a02cabd69bfa670a77658ae07bb1c0",
+      "originalPath": "generated_images/exec-82e22e5e-163a-41b8-a53f-3f9c3cee766f.png",
+      "originalBytes": 2188880,
+      "originalSha256": "d21d5da672289d1bdf1e516f3c7dd992d37b1127772a8c20b3602de04a9b0018",
+      "originalStatus": "full-resolution ImageGen PNG retained outside the GitHub PR",
+      "convertedStatus": "WebP quality 95; decoded and SHA-256 verified locally",
+      "sourceStatus": "new ImageGen illustration; normal mascot identity refined from current in-game sprite",
+      "appearanceReference": [
+        "squad/assets/pix/bosses.js#boss_park",
+        "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp"
+      ],
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "fixed friendly stitched smile; matte button eyes, one slightly loose on a short thread",
+      "pose": "front three-quarter greeting, side view, and back view",
+      "props": [],
+      "outfit": "clean caramel plush bear mascot suit with cream muzzle, pink bow tie, and warm heart patch",
+      "sceneIDs": [],
+      "visibility": "authoring-only",
+      "spoiler": "normal mascot concept only; no human identity, performer, boundary, mirror, or first-core reveal",
+      "reviewStatus": "self-reviewed; user requested matte eyes without gloss; applied; user adoption pending",
+      "adoptionStatus": "pending_user_adoption",
+      "deliveryStatus": "representative concept sheet only; not a production sprite",
+      "productApplied": false
+    },
+    {
+      "assetId": "br_bv_gomgom_boss_tier_board_v01",
+      "character": "gomgom",
+      "productId": "park",
+      "purpose": "ordinary boss and king boss comparison concept",
+      "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-king-v01.webp",
+      "convertedPath": "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-king-v01.webp",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "bytes": 504048,
+      "sha256": "37355fab0b6a53b78a7b95b3a5332115f0c8b2769272d5834c5721709b33a720",
+      "gitBlobSha": "f47ff82cf018e439861894dc7523e9940a76927d",
+      "originalPath": "generated_images/exec-48faf796-8900-4b95-9cb4-09b9a0b5442c.png",
+      "originalBytes": 2656451,
+      "originalSha256": "aec3b6623b3b1a29db60157fb9eb1b06730a19bdaa0d5d6e5912f48da2b52e99",
+      "originalStatus": "full-resolution ImageGen PNG retained outside the GitHub PR",
+      "convertedStatus": "WebP quality 95; decoded and SHA-256 verified locally",
+      "sourceStatus": "new ImageGen comparison concept; final King form transformed into an almost-monster empty suit",
+      "appearanceReference": [
+        "squad/assets/pix/bosses.js#boss_park",
+        "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp",
+        "squad/art-concepts/battle/parade-boss/l60-before-after.webp"
+      ],
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "ordinary fixed smile; King keeps a tilted, stretched stitched smile and matte button eyes without reflections",
+      "pose": "ordinary boss reaches and waves; King hunches low with a collapsed oversized body and floor-dragging padded arms",
+      "props": [
+        "King-only sewn felt headliner rosette with embroidered star"
+      ],
+      "outfit": "ordinary uses worn plush; King is an asymmetrical, partly opened and near-monster empty fabric shell",
+      "sceneIDs": [],
+      "visibility": "authoring-only",
+      "spoiler": "C1-safe visual only; no Haru face, voice, survival, human form, boundary, mirror, or first-core reveal",
+      "reviewStatus": "self-reviewed; user requested matte eyes and a near-monster final boss; both changes applied; user adoption pending",
+      "adoptionStatus": "pending_user_adoption",
+      "deliveryStatus": "ordinary/near-monster King comparison board only; no standalone boss production art or runtime mapping",
+      "productApplied": false
+    }
+  ],
+  "hold": [
+    "user adoption or requested design edits",
+    "independent production artwork, sprites, CG, and mobile-scale legibility review",
+    "product binding, scene IDs, combat behavior, and runtime changes",
+    "original PNG archival outside the session workspace"
+  ],
+  "conceptStatus": "representative design candidates submitted for user review"
+}
