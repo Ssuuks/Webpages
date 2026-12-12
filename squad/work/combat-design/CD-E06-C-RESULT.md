@@ -1,0 +1,81 @@
+# CD-E06-C — 적·보스·환경 콘텐츠 인수 (검증 진행)
+기준 `4885514e29a1d60292a60fe4405f63cba227f7da` (#326). E06 실행 계약, E03 inventory §1/2, E05-BC §6~9/11~12, FOE-BOARD §1/5, CANON/bosses 7종, roster BOSS_PAT/BIOMES, combat-tuning, ART-DELIVERY assetKey 기준. 제품 연결·버전·스테이지 배치 없음. 숫자는 초기 provisional; CD-BAL에서 조정한다.
+
+## 기존 48행 추적
+아래는 각 catalog bindings의 등록/별칭 결과. 자세한 효과·손실 정책은 실제 정의의 data 및 bpolicy 참조. `trap:wind`는 catalog 정의 없는 typed StageSpec band 정상 이관이므로 가짜 ID를 만들지 않는다.
+
+| inventory | 처리 | 실제 ID/계약 | 역할·차이 |
+|---|---|---|---|
+| foe:grunt | 등록 | bfoe:grunt | 접촉·몸체/속도/방어형 |
+| foe:runner | 등록 | bfoe:runner | 접촉·몸체/속도/방어형 |
+| foe:brute | 등록 | bfoe:brute | 접촉·몸체/속도/방어형 |
+| foe:spit | 등록 | bfoe:spit | 고정 위치, 지연 착탄 |
+| elite:toxic | 등록 | bfoe:toxic | 사망 지연 독 웅덩이 |
+| elite:split | 등록 | bfoe:split | 사망 runner 2개 |
+| elite:shield | 등록 | bfoe:shield | shield 상성 |
+| elite:bomb | 등록 | bfoe:bomb | 접촉/사망 양 진영 사건 |
+| elite:cart | 등록 | bfoe:cart | 접촉/사망 1회 양 진영 폭발 |
+| elite:leap | 등록 | bfoe:leap | 예고 후 고정점 도약 |
+| elite:healer | 등록 | bfoe:healer | 주변 foe HP 회복 |
+| elite:thief | 등록 | bfoe:thief | 미통과 add 수치 감소 |
+| elite:firez | 등록 | bfoe:firez | 이동 지점 고정 펄스/사망 불 |
+| elite:mole | 등록 | bfoe:mole | 잠복 building→human |
+| elite:cannon | 등록 | bfoe:cannon | 지연 원거리 포격 |
+| elite:ice | 등록 | bfoe:ice | shield 상성 및 사망 주변 적 둔화 |
+| pattern:slam | 등록 | l2ability:c-slam + bboss patterns | 좁은 선형 타격 |
+| pattern:volley | 등록 | l2ability:c-volley + bboss patterns | 반복 지연 원형 타격 |
+| pattern:line | 등록 | l2ability:c-line + bboss patterns | 빈틈 2열 소환 |
+| pattern:charge | 등록 | l2ability:c-charge + bboss patterns | 예고 선형 돌진 |
+| pattern:wide | 등록 | l2ability:c-wide + bboss patterns | 넓은 선형 타격 |
+| pattern:double | 등록 | l2ability:c-double + bboss patterns | 재예고 두 번 |
+| pattern:drumroll | 등록 | l2ability:c-drumroll + bboss patterns | 굴러오는 파괴 가능 몸체 소환 |
+| pattern:firespray | 등록 | l2ability:c-firespray + bboss patterns | 고정 지점 연속 불 펄스 |
+| boss:desert | 등록 | bboss:desert | 우락이: 좁은 타격/벽/돌진 |
+| boss:snow | 등록 | bboss:snow | 빙수: 줄 소환/연속 타격 |
+| boss:city | 등록 | bboss:city | 와장창: 넓은 타격/드럼 |
+| boss:forest | 등록 | bboss:forest | 뽀글이: 포자 연타/벽 |
+| boss:lava | 등록 | bboss:lava | 화르륵: 넓은 타격/지속 불 |
+| boss:park | 등록 | bboss:park | 곰곰이: 돌진/공연 연타/행렬 |
+| obstacle:door | 등록 | bprop:door | 건물·접촉 |
+| obstacle:drum | 등록 | bprop:drum | 사격 폭발 적/보스/prop, 접촉 별도 |
+| obstacle:shield | 별칭 | bfoe:shield | 중복 정의 금지 |
+| trap:roll | 등록 | bprop:roll | 기존 선택/배치 G01~03 유지 |
+| trap:cart | 별칭 | bfoe:cart | 기존 선택/배치 G01~03 유지 |
+| trap:fire | 등록 | bzone:fire | 기존 선택/배치 G01~03 유지 |
+| trap:rock | 등록 | bprop:rock | 기존 선택/배치 G01~03 유지 |
+| trap:heal | 별칭 | bfoe:healer | 기존 선택/배치 G01~03 유지 |
+| trap:firez | 별칭 | bfoe:firez | 기존 선택/배치 G01~03 유지 |
+| trap:mine | 등록 | bprop:mine | 기존 선택/배치 G01~03 유지 |
+| trap:wind | 정상 이관 | StageSpec.winds / G01~03 | 기존 선택/배치 G01~03 유지 |
+| trap:cannon | 별칭 | bfoe:cannon | 기존 선택/배치 G01~03 유지 |
+| trap:ice | 별칭 | bfoe:ice | 기존 선택/배치 G01~03 유지 |
+| trap:overlap | 조합/이관 | bindings의 실제 구성요소 / G01~03 배치 | 기존 선택/배치 G01~03 유지 |
+| trap:shutter | 등록 | bprop:shutter | 기존 선택/배치 G01~03 유지 |
+| trap:mole | 별칭 | bfoe:mole | 기존 선택/배치 G01~03 유지 |
+| trap:bossRoll | 별칭 | l2ability:c-drumroll + bfoe:rolling-drum | 기존 선택/배치 G01~03 유지 |
+| trap:bossFire | 별칭 | l2ability:c-firespray | 기존 선택/배치 G01~03 유지 |
+
+## 신규 후보 및 미등록 assetKey
+장교 bfoe:officer: source pulse 0.5s/4m, moveSpeed×1.25, 1s refresh, group officer-command; foe만(장교 자기 자신 가능, 보스/prop 제외). 사망/이탈 후 1초 내 만료. 다른 group은 기존 엔진 곱연산.
+균사 bfoe:mycelium: 접촉 + attack×0.2 / 0.5s / 3s, mycelium-contact group strongest; 사망 웅덩이와 독립. 둘 다 G01/서사 배치 및 AP/U02 assetKey 신규 요구. 의무병/박격포병/굴착/게이트 도둑은 healer/cannon/mole/thief 기존 ID, assetKey 미등록.
+중간보스(모두 assetKey 미등록, AP/U02·G01/서사): mid-lost-giant(길 잃은 거인: slam/charge), mid-yeti(설인: slam/double), mid-demolition(철거 작업자: wide/drumroll), mid-mycelium(균사 거인: volley/line), mid-coal(석탄 노동 거인: volley/slam), mid-conductor(악단 지휘자: double/wide; #327 외형 후보, 머지 전 제품 출현 금지).
+기존 foe assetKey `battle.foe.{grunt,runner,brute,spit,contaminated,split,shield,suicide,cart,fire,ice}.default`; leap/healer/thief/mole/cannon 미등록. 보스 `battle.boss.{uragi,bingsu,wajangchang,ppogeuli,hareuruk,gomgom}.normal`; 최종 퍼레이드 별개 서사, 6 보스 인벤토리와 혼동 금지. 장판 `battle.hazard.poison-pool`/`battle.hazard.fire`. 추가 가칭 assetKey 발급 없음.
+
+## 동적 StageSpec 및 조립 인수
+- 게이트 add ±/mul/div/unit, shot, walls/pads/winds/zones, lucky group: 기존 StageSpec의 실제 기하·공급은 G01~03. fog는 시야 표현 U02, 독 장판은 bzone:poison. prop wall/door/drum/roll/saw/rock/mine/shutter/crate/cage/lucky 3종 정의. cage는 bspecial:medic(AB 의존; 단위시험은 test stub, T 실제 결합 필수).
+- 상자의 gun/fx/gunlv/coin/gunx 보상 및 mode별 선택은 현 breward 4종 밖. **G/E07 HOLD**: 외부 보상 연결 확인 필요. 새 엔진 규칙/가짜 ID 없음. 다른 특수병 철창은 G/AB/T 참조 계약 확인.
+- rolling boss drum: summon은 bfoe만 가능하므로 bfoe:rolling-drum(건물형, 사격 파괴/직접 접촉 분리). StageSpec의 bprop:roll과 별개이며 foe 대상 회복/강화·충돌 차이는 T/사용자 확인. firespray는 사각 생성 대신 fixed circle 펄스, 기존 시각 표시 U02와 일치 필요.
+- 보스 50% phase rate×1.25, depth/defense 유지. 넓은 선형 패턴은 단일 넓은 띠로 대체, 기존 2차선 안전구역/교대 위치와 완전 동등하지 않음. 기존 charge block은 stagger 가능한 우락이로 근사. 원소 상호 배제는 승인 폐기.
+- 카트 근접 피해는 직접 접촉과 별개로 enemy 원형 사건; 사격 파괴 때도 근접 피해 가능(일반 드럼통은 제외). 카트/자폭은 ally collateral 별도이며 소스 사망/접촉 사건 중복 없음. 기존 잔여 HP 비례/개별 모드 배율의 완전 동등성 미보장. 회복량/기본 HP는 flat 초기 설계. 원본 역할 유지, 수치 전부 CD-BAL.
+
+## 요구사항 추적 및 검증
+| 요구사항 | 코드 | 검증/판정 |
+|---|---|---|
+| 48행 및 신규 §5 | bindings, 이 문서, FOE §5.2 | 정적 추적 47 binding + wind 1 외부. 통합 T에서 정확한 ID 및 도달 확인 |
+| 4방어형·5×4 | common + bfoe/bprop/bboss | unit admission; 수치 provisional |
+| 분열·사망/접촉, 드럼·잠복·치유·장교·균사 | bfoe, bprop, bpolicy, l2 | unit 일부 대표 실행 및 admission. 사망 분열 실제 실행, 독 웅덩이/드럼 사격/치유/서로 다른 원천/장교 사망 추가 필요 |
+| phase, warning/shape | bboss, c-* | admission, 실제 패턴 회피/표시 검증 추가 필요 |
+| 환경 | bprop/bzone, StageSpec | unit zone/접촉 일부; 나머지 G/E07/T |
+| SW, 경계 | sw.js, 두 catalog | 경량 CI; 직접 로컬 실행 불가(연결 도구만), **CI 미확인, 완료/머지 HOLD** |
+
+실행 명령: `node --test squad/tests/ar-cd-e06-c/unit.mjs` 및 경량 CI. 본 문서 시점 실행 전; CI 정확한 head 및 independent review에서 P0/P1 해결 전 머지 금지.

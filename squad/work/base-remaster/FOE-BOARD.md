@@ -80,3 +80,22 @@
 - AR-I-G01~03 및 시나리오 담당: 관련 월드/모드의 §5 항목을 검토하고 배치/보류 및 근거를 기록한다. 배치 후보를 첫 등장 확정으로 간주하지 않는다. 승인 후에만 SCENARIO 및 encounter/catalog를 소유자가 갱신한다.
 - AP/U02: 승인된 콘텐츠 요구를 ART-DELIVERY에 수동 등록/연결하고 실제 표시/도트 검증을 수행한다. 제작 manifest의 채택을 READY로 승격하지 않는다.
 - 각 게이트의 인수/보류 결과를 해당 소유 원본과 §5에 같은 PR로 반영하고, 승인 원본/PR 링크 및 다음 담당을 남긴다. 결정되지 않은 항목은 삭제하지 않는다. 미결 후보 자체가 기존 엔진 전환 완료를 무조건 막는 것은 아니며, 사용자 승인 신규 방향은 명시적 이관 없이는 누락 처리 금지.
+
+### 5.2 CD-E06-C 전투 인수 (후보 배치·납품 미승인)
+
+실제 정의: [battle-foes.js](../../assets/catalog/battle-foes.js), [C 결과](../combat-design/CD-E06-C-RESULT.md). 모든 신규 assetKey 미등록, G01/서사 배치·AP/U02 납품. CI 및 T 조립/독립검증 전 구현 완료로 승격하지 않는다. 아래 행은 §5 원본/동시 아트 변경을 대체하지 않는다.
+
+| 대상 | 전투 인수 | 실제 ID / 다음 게이트 |
+|---|---|---|
+| 장교 | 신규 등록: 이동속도 1.25배, 4m, 원천 유형 refresh | bfoe:officer / T, G01, AP/U02 |
+| 의무병 | 기존 재사용 | bfoe:healer / G01, AP/U02 |
+| 박격포병 | 기존 재사용 | bfoe:cannon / G01, AP/U02 |
+| 길 잃은 거인 | 신규 후보 등록 | bboss:mid-lost-giant / G01, AP/U02 |
+| 설인 | 신규 후보 등록 | bboss:mid-yeti / G01, AP/U02 |
+| 철거 작업자 | 신규 후보 등록 | bboss:mid-demolition / G01, AP/U02 |
+| 균사 거인 | 신규 후보 등록 | bboss:mid-mycelium / G01, AP/U02 |
+| 균사 좀비 | 신규 등록: 접촉 DoT, group strongest | bfoe:mycelium / T, G01, AP/U02 |
+| 석탄 노동 거인 | 신규 후보 등록 | bboss:mid-coal / G01, AP/U02 |
+| 굴착 좀비 | 기존 재사용 | bfoe:mole / G01, AP/U02 |
+| 악단 지휘자 (#327 후보) | 신규 후보 등록, 아트 PR 머지 확인 후 인수 | bboss:mid-conductor / G01, AP/U02 |
+| 게이트 도둑 (#327 후보) | 기존 재사용, 아트 PR 머지 확인 후 인수 | bfoe:thief / G01, AP/U02 |
