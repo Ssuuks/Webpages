@@ -82,3 +82,5 @@
 
 ### 1차 CI
 346d827 / Actions 48985029162: 296/297, 신규 unit admission 실패(비공격 능력 attackType 및 test forward instant shape). 해당 정의 보완 및 분열/드럼 사격/치유/보스 대표 실행 추가. 수정 head CI 별도 확인.
+
+150a477 / Actions 48985190701: 296/297, 테스트용 selected-target weapon의 aim 필드 누락. 테스트 fixture aim 추가. 제품 콘텐츠 정의 변경 없음.

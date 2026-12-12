@@ -11,8 +11,8 @@ const gun = d('l2ability','c-test-gun',{ attackType:'l2attack:rifle', coefficien
   targeting:{mode:'target',select:'nearest'}, filter:'hostile', volley:{count:1,spreadDeg:0}, burst:{count:1,interval:{value:0,unit:'Sec'}},
   shape:{kind:'single'}, delivery:{kind:'instant'}, effects:['l2effect:direct'] });
 const testBattle = [
-  d('bweapon','c-test-gun',{template:gun.id,role:'gun',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
-  d('bweapon','c-test-strong',{template:gun.id,role:'gun',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:100}]}),
+  d('bweapon','c-test-gun',{template:gun.id,role:'gun',aim:'nearest',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
+  d('bweapon','c-test-strong',{template:gun.id,role:'gun',aim:'nearest',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:100}]}),
   d('bsquad','c-test-strong',{label:'strong',start:100,nMax:300,weapon:'bweapon:c-test-strong',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
   d('bsquad','c-test-squad',{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-gun',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
   d('bspecial','medic',{label:'fixture cage target',ability:'l2ability:c-heal',role:'heal',policy:'auto',attackScale:1}),
