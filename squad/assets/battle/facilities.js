@@ -5,7 +5,7 @@
 // its source-bound schedules and pulses end; fired shots and fixed areas keep their activation snapshot. Heals go through
 // the BS shared outstanding-loss ledger ('facility', ledger healed), with per-facility exclusions.
 // Owns `state.raidFac` only. No content-ID branches. No boss/facility damage budget (abolished in E05).
-import { pickTarget } from './targeting.js';
+import { pickTarget, targetMetadata } from './targeting.js';
 import { finiteProduct } from './content.js';
 import { recoverable } from './squad.js';
 
@@ -89,7 +89,7 @@ export function queueFacilities(ctx) {
       continue;
     }
     if (d.behavior?.markFirst) { const m = cands.filter(e => rf.marks[e.id] !== undefined && pickTarget(o, [e], range, 'nearest')); if (m.length) cands = m; }
-    const tg = pickTarget(o, cands, range, d.select);
+    const tg = pickTarget(o, cands, range, d.select, id => targetMetadata(ctx, id));
     if (tg) q.push({ kind: 'facility', src: f.id, target: tg.id, x: tg.x, z: tg.z });
   }
   return q;
