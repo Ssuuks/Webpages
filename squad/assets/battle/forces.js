@@ -9,7 +9,7 @@ import { DT } from '../kernel/contracts.js';
 import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct } from './content.js';
 import { MAX_RIDERS } from './l2/contracts.js';
 import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
-import { pickTarget } from './targeting.js';
+import { pickTarget, targetMetadata } from './targeting.js';
 
 const companion = { team: 'ally', defense: 'human', vitals: 'port', portAffinity: 'none', attackSpeed: 1, moveSpeed: 0,
   killable: false, displaceable: false, guidance: 'none', reactions: [] };
@@ -173,7 +173,7 @@ const candidates = (ctx, ability, foes) => {
 function aimOf(ctx, k, a, foes) {
   const mode = abilityOf(ctx, a.ability).targeting.mode;
   if (mode !== 'target' && mode !== 'point') return {};
-  const t = pickTarget(ctx.l2.entity(k.l2), candidates(ctx, a.ability, foes), rangeOf(ctx, a.ability), a.aim ?? 'nearest');
+  const t = pickTarget(ctx.l2.entity(k.l2), candidates(ctx, a.ability, foes), rangeOf(ctx, a.ability), a.aim ?? 'nearest', id => targetMetadata(ctx, id));
   return !t ? null : mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
 }
 /** Activation condition of a kit (§6.9 grade C): resource ready, then the auto condition. */
@@ -202,7 +202,7 @@ export function queueAllied(ctx, input) {
   }
   const w = ctx.def(f.body.weapon);
   const add = (srcId, l2, ability, policy, role) => {
-    const t = pickTarget(ctx.l2.entity(l2), candidates(ctx, ability, foes), rangeOf(ctx, ability), policy);
+    const t = pickTarget(ctx.l2.entity(l2), candidates(ctx, ability, foes), rangeOf(ctx, ability), policy, id => targetMetadata(ctx, id));
     if (t) q.push({ kind: 'targeted', src: srcId, role, target: t.id });
   };
   if (w.aim !== undefined) add(f.body.id, f.body.l2, ctx.l2.slots(f.body.l2)[0].ability, w.aim, w.role);
