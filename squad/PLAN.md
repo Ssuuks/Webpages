@@ -14,18 +14,18 @@
 |---|---|---|---|---|---|
 | CD-E03 | B01~05 전면 대체 설계·상태/실행·외부 계약·기능 매핑 | 설계 총괄 | #279/#280/#287/#290/#294/#296/#297 인수 | 완료 — [#308](https://github.com/Ssuuks/Webpages/pull/308) 머지(`d6a9e7b`, 설계 최종 HEAD `dc6cf44`, v4.3 동결). E03-A #303·E03-B #306·E03-C #308. E04 착수 승인 | [E03 설계 v4](work/combat-design/CD-E03-ARCHITECTURE.md), [E03-C 인수](work/combat-design/CD-E03-C-HANDOFF.md), [E03-B 매핑](work/combat-design/CD-E03-FEATURE-MAPPING.md), [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-E04 | 신규 Battle Runtime 및 본대 수직 슬라이스 | 엔진 | E03 승인(E03-C 머지) | 진행 — #312 검토 P1 V1-01~05·재검토 V2-01 보완 완료, 재검토 대기: L2 state·rules 6(S1·S2·S3·S7·S8·S9), BR/BC/BS/BA/BE/BF/BD·BP 최소 Runtime, 본대 수직 슬라이스(병력별 논리탄·R≤1.4), §6.3 39개 + §13 E04 행 + 검토 반례 V1-01~05·V2-01·P2-2 시험(unit 69, 기존 52 불변), Node 성능·구 엔진 추세 기록. 제품 미연결 | [E04 인수](work/combat-design/CD-E04-HANDOFF.md), [E03-C 인수 §5~6](work/combat-design/CD-E03-C-HANDOFF.md), [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
-| CD-E05 | 병력·게이트·환경·적/보스 AI·시설·생존 도메인 통합 | 엔진 | E04 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
+| CD-E05 | 병력·게이트·환경·적/보스 AI·시설·생존 도메인 통합; [FOE 미결 인계 §5](work/base-remaster/FOE-BOARD.md#5-미결-콘텐츠-인계--신규-기능배치중간보스) 공통 지원 검토 | 엔진 | E04 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-E05-A | 아군 전투 엔진: BS 손실 파이프라인·회복/획득, 특수병 명단·레벨, 영웅·지원 kit, Modifier 기여점, 공격 능력 조립 | 엔진 | E04(#312) | 진행 — PR 등록, 독립 검토 V1(P1 7)·V2(P1 1) 보완 후 재검토 대기: `MOD_POINTS` 닫힌 기여점·원천별 인스턴스·기여점별 고정 합성, `setMods`(src)/`levelSpecial`, §7.1 7단계 손실(잔여 합성 1회 정수화)·부활·회복 풀, kit typed action(능력 filter 표적), profile·rider·특수병 레벨 조립(기술 포화, 배율 유한 합성), `densest` 표적. 신규 시험 25(전체 ar-* 234/234). 제품 미연결 | [E05-A 인수](work/combat-design/CD-E05-A-HANDOFF.md) |
 | CD-E05-B | 적·보스·환경 도메인(BE·BF 기여점, kit `fieldAction`, 적 도달 window) | 엔진 | E05-A | 제안 | [E05-A 인수 §6~7](work/combat-design/CD-E05-A-HANDOFF.md#6-e05-bc-인터페이스인수사항) |
 | CD-E05-C | 시설 8종(BD `absorbLoss`·`onSquadLoss` 실제 규칙, 표식 표적) | 엔진 | E05-A | 제안 | [E05-A 인수 §6~7](work/combat-design/CD-E05-A-HANDOFF.md#6-e05-bc-인터페이스인수사항) |
-| CD-E06 | 전투 콘텐츠/효과 전체 데이터 이관 | 엔진 | E05 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
+| CD-E06 | 전투 콘텐츠/효과 전체 데이터 이관; [FOE-BOARD](work/base-remaster/FOE-BOARD.md) §5 인수/보류 명시 | 엔진 | E05 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-E07 | 제품 단일 경로 cutover·중복 B01~05 제거 | 엔진/UX | E06 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-E08 | 구조·기능·결정론·실제 플레이/성능 독립 검증 및 AR 인계 | 테스트/총괄 | E07 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-BAL | 최종 수치·성장·난이도 밸런싱 | 설계/엔진 | AR 구조 및 실제 콘텐츠 통합, 별도 승인 | 보류 (E08 선행 아님) | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | AR-I | 기존 기능 보존 리팩토링 및 순차 통합 | 엔진/UX | CD-E08 완료 및 재개 승인 | 보류 (기반 K/C/M02/M04/P01 유지; B01~05는 CD-E03~08 대체) | [AR 상세](work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md), [247 배정](work/base-remaster/br-c-functional-analysis/AR-FEATURE-OWNERSHIP.md) |
-| AR-I-G01 | 캠페인·학습·순찰·스테이지 생성 | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G01 |
-| AR-I-G02 | 무한모드·카드·유물·변이·보스 보상 ledger | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G02 |
-| AR-I-G03 | 방어전·전선·시설 효과/파손 ledger | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G03 |
+| AR-I-G01 | 캠페인·학습·순찰·스테이지 생성; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G01 |
+| AR-I-G02 | 무한모드·카드·유물·변이·보스 보상 ledger; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G02 |
+| AR-I-G03 | 방어전·전선·시설 효과/파손 ledger; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G03 |
 | AR-I-M01 | 진행·별·기록·정산 | 엔진 | M04/M02, G01~03 결과 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 M01 |
 | AR-I-M03 | 방어 관리·경보·자동/위임·시설/수비대 | 엔진 | M04/C01, G03 결과 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 M03 |
 | AR-I-M05 | 마을·시간·파견·의뢰·연구·꾸미기 | 엔진 | M04/M02/M03 query 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 M05 |
