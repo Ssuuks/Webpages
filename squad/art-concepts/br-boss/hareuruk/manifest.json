@@ -12,9 +12,9 @@
   ],
   "sourceCanon": "squad/work/base-remaster/bosses/hareuruk.md",
   "driveFolder": "https://drive.google.com/drive/folders/1apcOBa5cZjPlMmSec0vkm0p9bALzZmoU",
-  "designStatus": "user_adopted_human_v02_followup_in_progress",
+  "designStatus": "user_adopted_human_v02_king_v01",
   "adoptedDesignSlots": 2,
-  "independentRepresentativeFileCount": 1,
+  "independentRepresentativeFileCount": 2,
   "independentDeliveryCount": 0,
   "productApplied": false,
   "assets": [
@@ -95,13 +95,36 @@
       "sceneIDs": [],
       "reuse": "new",
       "basedOn": "br_bv_hareuruk_human_v01"
+    },
+    {
+      "assetId": "br_bv_hareuruk_boss_king_v01",
+      "file": "hareuruk-boss-king-v01.webp",
+      "purpose": "final boss full-body representative",
+      "dimensions": [
+        1283,
+        1226
+      ],
+      "bytes": 373482,
+      "sha256": "d6edd5f030491a1a7e1591ee075d8a6ff7cc92f19b51d01858789e17f78b232e",
+      "gitBlobSha": "c73e2484dabd245397a221818ee82905e3da569e",
+      "originalId": "1rzNKUV9gMuBF1TCmfKyTLrS_8I1nFLjo",
+      "originalSha256": "0b2095f89f9c684f04258d72e95d8b4cd5d68ad0c9403590e3d381edf360d295",
+      "visibility": "author_only_design_board",
+      "deliveryStatus": "representative_reference_only",
+      "path": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-king-v01.webp",
+      "originalPath": "https://drive.google.com/file/d/1rzNKUV9gMuBF1TCmfKyTLrS_8I1nFLjo/view",
+      "originalStatus": "verified_drive_png",
+      "convertedStatus": "webp_q90_decoded_sha256_git_blob_verified",
+      "reviewStatus": "user_design_adopted",
+      "productApplied": false,
+      "sceneIDs": [],
+      "reuse": "new",
+      "basedOn": "br_bv_hareuruk_boss_tier_board_final"
     }
   ],
   "remaining": [
-    "W01 human v02 adopted; v01 original retained as historical reference",
-    "optional independent monster art: organic eyes and subtle brow/stance resemblance, no human face",
+    "W01 human v02 and W03 king v01 adopted; human v01 and original comparison board retained unchanged",
     "art lead delivery review and legacy crown cue reconciliation",
-    "mobile legibility and product integration",
-    "W02 general boss and W03 king revisions pending user review"
+    "mobile legibility and product integration"
   ]
 }
