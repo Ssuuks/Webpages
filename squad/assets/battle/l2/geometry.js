@@ -18,10 +18,12 @@ export function fanAngle(i, count, spreadDeg) { return count === 1 ? 0 : -spread
 
 /** Shape membership for a target circle. o = origin/center, d = unit direction. */
 export function inCircle(ox, oz, R, e) { return Math.hypot(e.x - ox, e.z - oz) <= R + e.r; }
-/** Line = rectangle from o along d with length L and width W, inflated by target radius. */
+/** Line = rectangle from o along d with length L and width W; exact circle–rectangle test (CD-E03 §6.12-5, E04):
+ *  distance from the circle center to the rectangle <= r (no corner over-reach of the old per-axis inflation). */
 export function inLine(ox, oz, dx, dz, L, W, e) {
   const px = e.x - ox, pz = e.z - oz, u = px * dx + pz * dz, v = Math.abs(px * dz - pz * dx);
-  return u >= -e.r && u <= L + e.r && v <= W / 2 + e.r;
+  const du = Math.max(0, -u, u - L), dv = Math.max(0, v - W / 2);
+  return du * du + dv * dv <= e.r * e.r;
 }
 /** Cone: within R (+r) and center angle within half of angleDeg. Center inside r always counts. */
 export function inCone(ox, oz, dx, dz, R, angleDeg, e) {
@@ -43,6 +45,40 @@ export function sweepCircle(x0, z0, x1, z1, cx, cz, R) {
   if (disc < 0) return -1;
   const s = (-b - Math.sqrt(disc)) / (2 * a);
   return s >= 0 && s <= 1 ? s : -1;
+}
+
+// ---------- S1 hit shapes (CD-E03 §6.12): one entity = one center + optional offset sub-circles ----------
+/** Common row-of-circles layout for a body with half extents hx (lateral) x hz (depth). Returns offsets
+ *  [{x, z, r}] relative to the body center. Ratio long/short <= 1.25 -> one circle of radius = long half.
+ *  Else k = 1 + ceil(2(long/short - 1)) (<= kMax) equal circles rho = max(short, 2 long/(k+1)) on one row with
+ *  ends exactly at ±long and spacing s <= rho. hz > hx swaps the axis. BC, BS, BP and fixtures share this. */
+export function rowCircles(hx, hz, kMax) {
+  const swap = hz > hx, L = swap ? hz : hx, S = swap ? hx : hz;
+  let k = L / S <= 1.25 ? 1 : 1 + Math.ceil(2 * (L / S - 1));
+  if (k > kMax) k = kMax;
+  if (k <= 1) return [{ x: 0, z: 0, r: L }];
+  const rho = Math.max(S, (2 * L) / (k + 1)), s = (2 * L - 2 * rho) / (k - 1), out = [];
+  for (let i = 0; i < k; i++) { const c = -L + rho + i * s; out.push(swap ? { x: 0, z: c, r: rho } : { x: c, z: 0, r: rho }); }
+  return out;
+}
+/** Bounding radius of offset circles: max_i(|c_i| + r_i). */
+export function boundRadius(circles) { let r = 0; for (const c of circles) r = Math.max(r, Math.hypot(c.x, c.z) + c.r); return r; }
+/** Lateral half-width (x) of a body: single circle r, else max_i(|x_i| + r_i). */
+export function bodyHalfX(r, circles) { if (!circles) return r; let h = 0; for (const c of circles) h = Math.max(h, Math.abs(c.x) + c.r); return h; }
+/** Reach = distance from point p to the nearest sub-circle boundary: min_i(|p - c_i| - r_i). Range entry is reach <= range.
+ *  Single circle: |p - c| - r (identical to the old dist <= range + r). circles = offsets or null. */
+export function reach(px, pz, x, z, r, circles) {
+  if (!circles) return Math.hypot(x - px, z - pz) - r;
+  let m = Infinity;
+  for (const c of circles) m = Math.min(m, Math.hypot(x + c.x - px, z + c.z - pz) - c.r);
+  return m;
+}
+/** Near = distance from p to the nearest sub-circle center (sort key). Single circle: center distance. */
+export function near(px, pz, x, z, circles) {
+  if (!circles) return Math.hypot(x - px, z - pz);
+  let m = Infinity;
+  for (const c of circles) m = Math.min(m, Math.hypot(x + c.x - px, z + c.z - pz));
+  return m;
 }
 
 /** Uniform bucket grid over target circles; rebuilt by the engine when positions change.

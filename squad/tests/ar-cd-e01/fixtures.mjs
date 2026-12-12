@@ -114,7 +114,7 @@ export function unitSpec(o = {}) {
   const port = o.vitals === 'port';
   const spec = { label: 'unit', team: 'enemy', defense: 'human', vitals: 'hp', hp: 100, maxHp: 100, x: 0, z: 10, r: 0.5,
     attack: 10, attackSpeed: 1, moveSpeed: 2, killable: true, displaceable: true, hittable: true, guidance: 'full', abilities: [], reactions: [], ...o };
-  if (port) { delete spec.hp; delete spec.maxHp; }
+  if (port) { delete spec.hp; delete spec.maxHp; if (!Object.hasOwn(o, 'portAffinity')) spec.portAffinity = 'l2'; } // CD-E04 S7: port input only (§6.14.3)
   return spec;
 }
 export const slot = (key, auto = true) => ({ ability: 'l2ability:' + key, auto });

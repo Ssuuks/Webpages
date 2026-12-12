@@ -4,10 +4,12 @@
 import { DT, ValidationError, requireFinite, requireUint32 } from '../../kernel/contracts.js';
 import { hash } from '../../kernel/hash.js';
 import { createRng, chance } from '../../kernel/rng.js';
-import { DEFENSE_TYPES, GUIDANCE, guidanceOf, L2_RULES_VERSION, L2_SCHEMA_VERSION, assertAffinityCoverage, workOf } from './contracts.js';
-import { rotate, unit, fanAngle, angleTo, inCircle, inLine, inCone, sweepCircle, createGrid } from './geometry.js';
+import { DEFENSE_TYPES, GUIDANCE, guidanceOf, L2_RULES_VERSION, L2_SCHEMA_VERSION, assertAffinityCoverage, workOf, laneProblem,
+  MAX_SUBCIRCLES, MAX_SHAPE_CIRCLES, MAX_SHAPE_OFFSET, MAX_RIDERS } from './contracts.js';
+import { rotate, unit, fanAngle, angleTo, inCircle, inLine, inCone, sweepCircle, createGrid, boundRadius, bodyHalfX, reach, near } from './geometry.js';
 
-export const L2_STATE_VERSION = 5;
+/** State 6 (CD-E04): S1 entity `sh`, S7 entity `pa` + state `hitSeq` + act `root`, S2/S3 slot `rd` + act `rd`. */
+export const L2_STATE_VERSION = 6;
 const EPS = 1e-9;
 const COORD_LIMIT = 100000;
 /** Admission bound for external magnitudes (aggregate attack D(N), hp). Safe-integer range, finite derived values. */
@@ -27,6 +29,7 @@ export const MAX_PENDING = 4096;
 const MAX_LABEL_LENGTH = 64;
 const own = Object.hasOwn;
 const bad = (field, msg) => { throw new ValidationError(field, msg); };
+const frac = v => v - Math.floor(v);
 
 // ---------- catalog → immutable runtime plans (derived, never saved) ----------
 function planEffect(d) {
@@ -50,6 +53,7 @@ function planAbility(d, effects) {
     id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, period: x.period.value, range: x.range.value,
     mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter,
     volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value,
+    lane: x.volley.lane ? Object.freeze({ ...x.volley.lane }) : null,
     delivery: Object.freeze({ ...delivery, pierce: delivery.pierce ? delivery.pierce.maxTargets : 1, retain: delivery.pierce ? delivery.pierce.retain : 1,
       homing: delivery.homing ? Object.freeze({ turn: delivery.homing.turnRateDeg * DT, lost: delivery.homing.onLost }) : null }),
     guidance: guidanceOf(x),
@@ -57,13 +61,19 @@ function planAbility(d, effects) {
     shape,
     onActivation: by('activation'), onProjectile: by('projectile'), onHit: by('hit'), onKill: by('kill'),
     casts: Object.freeze(effs.filter(e => e.op.kind === 'cast').map(e => e.op.ability)),
+    effectIds: Object.freeze([...x.effects]),
     work: workOf(x), // records reserved per activation (state.work), released as each record ends
   });
 }
 function buildPlans(catalog) {
   const effects = new Map(), abilities = new Map();
   for (const d of catalog.list('l2effect')) effects.set(d.id, planEffect(d));
-  for (const d of catalog.list('l2ability')) abilities.set(d.id, planAbility(d, effects));
+  for (const d of catalog.list('l2ability')) {
+    // S9 lane rule re-checked on every plan build (session create and restore), not only at compile.
+    const why = Object.hasOwn(d.data.volley, 'lane') ? laneProblem(d.data) : null;
+    if (why) bad('catalog.' + d.id + '.volley.lane', why[1]);
+    abilities.set(d.id, planAbility(d, effects));
+  }
   return { effects, abilities };
 }
 function affinityTable(catalog, id) {
@@ -77,54 +87,108 @@ function admitCatalog(catalog) {
 
 // ---------- admission of external owner input ----------
 const bounded = (v, max, f) => { nonneg(v, f); if (v > max) bad(f, 'exceeds admitted maximum ' + max); return v; };
-const SPAWN_KEYS = ['label', 'team', 'defense', 'vitals', 'hp', 'maxHp', 'x', 'z', 'r', 'attack', 'attackSpeed', 'moveSpeed', 'killable', 'displaceable', 'hittable', 'guidance', 'abilities', 'reactions'];
+const SPAWN_KEYS = ['label', 'team', 'defense', 'vitals', 'portAffinity', 'hp', 'maxHp', 'x', 'z', 'r', 'circles', 'attack', 'attackSpeed', 'moveSpeed', 'killable', 'displaceable', 'hittable', 'guidance', 'abilities', 'reactions'];
 const nonneg = (v, f) => { requireFinite(v, f); if (v < 0) bad(f, 'nonnegative required'); return v; };
 const coord = (v, f) => { requireFinite(v, f); if (Math.abs(v) > COORD_LIMIT) bad(f, 'coordinate out of range'); return v; };
 const bool = (v, f) => { if (typeof v !== 'boolean') bad(f, 'boolean required'); return v; };
 const STAT_MAX = { attack: MAX_MAGNITUDE, attackSpeed: MAX_RATE, moveSpeed: MAX_RATE };
 function admitStats(o, prefix) { for (const k of Object.keys(STAT_MAX)) if (own(o, k) || prefix === 'spawn.') bounded(o[k], STAT_MAX[k], prefix + k); }
+/** S1 shape input: exactly one of {r} (single circle, sh = null) or {circles} (2..8 offset circles). */
+function admitShape(o, prefix) {
+  if (own(o, 'r') === own(o, 'circles')) bad(prefix + 'r', 'exactly one of r or circles required');
+  if (own(o, 'r')) return { r: bounded(o.r, MAX_RATE, prefix + 'r'), sh: null };
+  const c = o.circles;
+  if (!Array.isArray(c) || c.length < 2 || c.length > MAX_SUBCIRCLES) bad(prefix + 'circles', '2..' + MAX_SUBCIRCLES + ' circles required');
+  const sh = c.map((x, i) => {
+    const f = prefix + 'circles.' + i;
+    if (!x || typeof x !== 'object' || Object.keys(x).some(k => k !== 'x' && k !== 'z' && k !== 'r')) bad(f, 'x/z/r only');
+    for (const k of ['x', 'z']) { requireFinite(x[k], f + '.' + k); if (Math.abs(x[k]) > MAX_SHAPE_OFFSET) bad(f + '.' + k, 'offset exceeds ' + MAX_SHAPE_OFFSET); }
+    return { x: x.x, z: x.z, r: bounded(x.r, MAX_RATE, f + '.r') };
+  });
+  return { r: boundRadius(sh), sh };
+}
+/** Source guidance policy (product admission, e.g. squad guns 'none'): every reachable ability must be within it. */
+function guidanceCheck(plans, guidance, prefix) {
+  const allowed = GUIDANCE.indexOf(guidance);
+  if (allowed < 0) bad(prefix + 'guidance', 'none|limited|full');
+  return (ids, f) => {
+    for (const id of ids) {
+      const p = plans.abilities.get(id);
+      if (p && [p, ...p.casts.map(c => plans.abilities.get(c))].some(x => GUIDANCE.indexOf(x.guidance) > allowed)) bad(f, 'ability guidance exceeds source policy ' + guidance);
+    }
+  };
+}
+/** S3 riders (CD-E03 §6.14.2): <= 8 effect ids, no duplicate, not one of the ability's own effects, trigger hit|kill,
+ *  and the same filter/attackType/cast/guidance constraints the catalog applies to an ability's own effects. */
+function admitRiders(list, p, plans, guided, f) {
+  if (list === undefined) return [];
+  if (!Array.isArray(list) || list.length > MAX_RIDERS) bad(f, '0..' + MAX_RIDERS + ' riders required');
+  const seen = new Set();
+  for (const [i, id] of list.entries()) {
+    const fi = f + '.' + i, e = plans.effects.get(id);
+    if (!e) bad(fi, 'unknown effect ' + id);
+    if (seen.has(id)) bad(fi, 'duplicate rider');
+    if (p.effectIds.includes(id)) bad(fi, 'rider repeats an ability effect');
+    seen.add(id);
+    if (e.trigger !== 'hit' && e.trigger !== 'kill') bad(fi, 'rider trigger hit|kill');
+    const op = e.op;
+    if (e.to === 'target' && e.trigger === 'hit') {
+      const hostileOnly = (op.kind === 'hp' && op.mode === 'damage') || op.kind === 'execute' || op.kind === 'displace' || op.kind === 'cast';
+      if (hostileOnly && p.filter !== 'hostile') bad(fi, 'rider targets hostile only');
+      if (op.kind === 'hp' && op.mode === 'heal' && p.filter === 'hostile') bad(fi, 'heal rider cannot ride a hostile ability');
+    }
+    if (op.kind === 'hp' && op.mode === 'damage' && p.attackType === null) bad(fi, 'damage rider needs an ability attackType');
+    if (op.kind === 'cast') guided([op.ability], fi);
+  }
+  return [...list];
+}
+/** Slots + reactions admission shared by spawn and S2 setAbilities. `from` only for setAbilities. */
+function admitSlots(abilities, reactions, plans, guided, prefix, allowFrom) {
+  if (!Array.isArray(abilities) || !Array.isArray(reactions)) bad(prefix + 'abilities', 'arrays required');
+  const seen = new Set();
+  const slots = abilities.map((a, i) => {
+    const f = prefix + 'abilities.' + i;
+    if (!a || Object.keys(a).some(k => k !== 'ability' && k !== 'auto' && k !== 'riders' && !(allowFrom && k === 'from'))) bad(f, allowFrom ? 'ability/auto/from/riders only' : 'ability/auto/riders only');
+    const p = plans.abilities.get(a.ability);
+    if (!p) bad(f, 'unknown ability ' + a.ability);
+    if (seen.has(a.ability)) bad(f, 'duplicate ability slot');
+    guided([a.ability], f);
+    seen.add(a.ability);
+    return { ab: a.ability, auto: bool(a.auto, f + '.auto'), next: 0, rd: admitRiders(a.riders, p, plans, guided, f + '.riders'), from: a.from };
+  });
+  const reacts = reactions.map((a, i) => {
+    if (!a || Object.keys(a).some(k => k !== 'on' && k !== 'ability')) bad(prefix + 'reactions.' + i, 'on/ability only');
+    if (a.on !== 'struck' && a.on !== 'contact') bad(prefix + 'reactions.' + i, 'struck|contact');
+    const p = plans.abilities.get(a.ability);
+    if (!p) bad(prefix + 'reactions.' + i, 'unknown ability ' + a.ability);
+    if (p.mode !== 'target' && p.mode !== 'self') bad(prefix + 'reactions.' + i, 'reaction ability must be target or self mode');
+    guided([a.ability], prefix + 'reactions.' + i);
+    return { on: a.on, ab: a.ability };
+  });
+  return { slots, reactions: reacts };
+}
 function admitSpawn(spec, plans) {
   if (!spec || typeof spec !== 'object') bad('spawn', 'object required');
   for (const k of Object.keys(spec)) if (!SPAWN_KEYS.includes(k)) bad('spawn.' + k, 'unknown field');
   if (typeof spec.label !== 'string' || !spec.label || spec.label.length > MAX_LABEL_LENGTH) bad('spawn.label', 'opaque nonempty label (<= 64 chars) required');
-  // Source guidance policy (product admission, e.g. squad guns 'none'): every reachable ability must be within it.
-  const allowed = GUIDANCE.indexOf(spec.guidance);
-  if (allowed < 0) bad('spawn.guidance', 'none|limited|full');
-  const guided = (id, f) => {
-    const p = plans.abilities.get(id);
-    if (p && [p, ...p.casts.map(c => plans.abilities.get(c))].some(x => GUIDANCE.indexOf(x.guidance) > allowed)) bad(f, 'ability guidance exceeds source policy ' + spec.guidance);
-  };
+  const guided = guidanceCheck(plans, spec.guidance, 'spawn.');
   if (spec.team !== 'ally' && spec.team !== 'enemy') bad('spawn.team', 'ally|enemy');
   if (!DEFENSE_TYPES.includes(spec.defense)) bad('spawn.defense', 'unknown defense type');
   if (spec.vitals === 'hp') {
+    if (own(spec, 'portAffinity')) bad('spawn.portAffinity', 'hp vitals take the L2 affinity; portAffinity is port-only (S7)');
     bounded(spec.maxHp, MAX_MAGNITUDE, 'spawn.maxHp'); bounded(spec.hp, MAX_MAGNITUDE, 'spawn.hp');
     if (!(spec.maxHp > 0) || !(spec.hp > 0) || spec.hp > spec.maxHp) bad('spawn.hp', '0 < hp <= maxHp required');
   } else if (spec.vitals === 'port') {
     if (own(spec, 'hp') || own(spec, 'maxHp')) bad('spawn.hp', 'port vitals are owned outside L2');
+    if (spec.portAffinity !== 'none' && spec.portAffinity !== 'l2') bad('spawn.portAffinity', 'port vitals require portAffinity none|l2 (S7)');
   } else bad('spawn.vitals', 'hp|port');
-  coord(spec.x, 'spawn.x'); coord(spec.z, 'spawn.z'); bounded(spec.r, MAX_RATE, 'spawn.r');
+  coord(spec.x, 'spawn.x'); coord(spec.z, 'spawn.z');
+  const shape = admitShape(spec, 'spawn.');
   admitStats(spec, 'spawn.');
   for (const k of ['killable', 'displaceable', 'hittable']) bool(spec[k], 'spawn.' + k);
-  if (!Array.isArray(spec.abilities) || !Array.isArray(spec.reactions)) bad('spawn.abilities', 'arrays required');
-  const seen = new Set();
-  const slots = spec.abilities.map((a, i) => {
-    if (!a || Object.keys(a).some(k => k !== 'ability' && k !== 'auto')) bad('spawn.abilities.' + i, 'ability/auto only');
-    if (!plans.abilities.has(a.ability)) bad('spawn.abilities.' + i, 'unknown ability ' + a.ability);
-    if (seen.has(a.ability)) bad('spawn.abilities.' + i, 'duplicate ability slot');
-    guided(a.ability, 'spawn.abilities.' + i);
-    seen.add(a.ability);
-    return { ab: a.ability, auto: bool(a.auto, 'spawn.abilities.' + i + '.auto'), next: 0 };
-  });
-  const reactions = spec.reactions.map((a, i) => {
-    if (!a || Object.keys(a).some(k => k !== 'on' && k !== 'ability')) bad('spawn.reactions.' + i, 'on/ability only');
-    if (a.on !== 'struck' && a.on !== 'contact') bad('spawn.reactions.' + i, 'struck|contact');
-    const p = plans.abilities.get(a.ability);
-    if (!p) bad('spawn.reactions.' + i, 'unknown ability ' + a.ability);
-    if (p.mode !== 'target' && p.mode !== 'self') bad('spawn.reactions.' + i, 'reaction ability must be target or self mode');
-    guided(a.ability, 'spawn.reactions.' + i);
-    return { on: a.on, ab: a.ability };
-  });
-  return { slots, reactions };
+  const { slots, reactions } = admitSlots(spec.abilities, spec.reactions, plans, guided, 'spawn.', false);
+  for (const sl of slots) delete sl.from;
+  return { slots, reactions, shape };
 }
 
 // ---------- session ----------
@@ -135,7 +199,7 @@ export function createL2Session({ catalog, affinity, seed }) {
   affinityTable(catalog, affinity);
   const state = {
     v: L2_STATE_VERSION, rulesVersion: catalog.rulesVersion, schemaVersion: catalog.schemaVersion, catalogHash: catalog.contentHash,
-    affinity, tick: 0, t: 0, rs: createRng(seed).rs, nextId: 1, seq: 0,
+    affinity, tick: 0, t: 0, rs: createRng(seed).rs, nextId: 1, seq: 0, hitSeq: 0,
     entities: [], projectiles: [], queue: [], acts: {}, work: 0, gates: {}, ledger: {}, retired: [], retiredOther: null,
   };
   return runtime(catalog, plans, state);
@@ -150,12 +214,26 @@ export function restoreL2Session({ catalog, snapshot }) {
   requireUint32(state.rs, 'snapshot.rs');
   const plans = buildPlans(catalog);
   affinityTable(catalog, state.affinity);
+  if (!Number.isSafeInteger(state.hitSeq) || state.hitSeq < 0) bad('snapshot.hitSeq', 'nonnegative counter required');
+  let shapeTotal = 0;
   for (const e of state.entities) {
-    for (const s of e.slots) if (!plans.abilities.has(s.ab)) bad('snapshot.slot', 'unknown ability ' + s.ab);
-    for (const r of e.reactions) if (!plans.abilities.has(r.ab)) bad('snapshot.reaction', 'unknown ability ' + r.ab);
+    // State 6 entity fields re-admitted with the spawn rules: shape (S1), port affinity (S7), slots/riders (S2/S3).
+    const f = 'snapshot.entity.' + e.id;
+    const shape = admitShape(e.sh === null ? { r: e.r } : { circles: e.sh }, f + '.');
+    if (e.sh !== null) { shapeTotal += e.sh.length; if (Math.abs(shape.r - e.r) > 1e-9) bad(f + '.r', 'bounding radius does not match the stored shape'); }
+    if (e.vitals === 'port' ? e.pa !== 'none' && e.pa !== 'l2' : e.pa !== null) bad(f + '.pa', 'port affinity none|l2 for port, null for hp');
+    if (!DEFENSE_TYPES.includes(e.defense)) bad(f + '.defense', 'unknown defense type');
+    const guided = guidanceCheck(plans, e.guidance, f + '.');
+    admitSlots(e.slots.map(x => ({ ability: x.ab, auto: x.auto, riders: x.rd })), e.reactions.map(r => ({ on: r.on, ability: r.ab })), plans, guided, f + '.', false);
     for (const s of e.st) if (!plans.effects.has(s.e)) bad('snapshot.status', 'unknown effect ' + s.e);
   }
-  for (const a of Object.values(state.acts)) if (!plans.abilities.has(a.ab)) bad('snapshot.act', 'unknown ability ' + a.ab);
+  if (shapeTotal > MAX_SHAPE_CIRCLES) bad('snapshot.shape', 'shape budget exceeded');
+  for (const a of Object.values(state.acts)) {
+    const p = plans.abilities.get(a.ab);
+    if (!p) bad('snapshot.act', 'unknown ability ' + a.ab);
+    if (!Number.isSafeInteger(a.root) || a.root < 1) bad('snapshot.act.root', 'root act id required');
+    admitRiders(a.rd, p, plans, () => {}, 'snapshot.act.' + a.id + '.rd');
+  }
   return runtime(catalog, plans, state);
 }
 
@@ -179,6 +257,24 @@ function runtime(catalog, plans, state) {
   const facing = e => (e.team === 'ally' ? 1 : -1);
   const plan = id => plans.abilities.get(id);
   const effect = id => plans.effects.get(id);
+  // S3: execution plan of (ability, riders) = ability effects then rider effects in slot order. Derived cache, never saved.
+  const riderPlans = new Map();
+  function planWith(abId, rd) {
+    const p = plan(abId);
+    if (!rd || !rd.length) return p;
+    const key = abId + '|' + rd.join('|');
+    let x = riderPlans.get(key);
+    if (!x) {
+      const rs = rd.map(effect);
+      x = Object.freeze({ ...p, onHit: Object.freeze([...p.onHit, ...rs.filter(f => f.trigger === 'hit')]), onKill: Object.freeze([...p.onKill, ...rs.filter(f => f.trigger === 'kill')]) });
+      riderPlans.set(key, x);
+    }
+    return x;
+  }
+  const actPlan = act => planWith(act.ab, act.rd);
+  /** S7 provenance carried by hit/damage/heal/port/kill events; status ticks carry nulls. */
+  const prov = ctx => ({ act: ctx.act ? ctx.act.id : null, root: ctx.act ? ctx.act.root : null, hitId: ctx.hitId ?? null });
+  function shapeLoad(except) { let n = 0; for (const e of state.entities) if (e.sh !== null && e !== except) n += e.sh.length; return n; }
 
   function ensureGrid() {
     if (!gridDirty) return;
@@ -249,7 +345,7 @@ function runtime(catalog, plans, state) {
     if (rec.vitals === 'port') {
       if (!rec.alive) return 0;
       credit(ctx.src, ctx.ab, mode === 'damage' ? 'portDamage' : 'portHealing', amount);
-      emit({ type: 'port', mode, tgt: rec.id, src: ctx.src, ab: ctx.ab, amount, cause });
+      emit({ type: 'port', mode, tgt: rec.id, src: ctx.src, ab: ctx.ab, amount, cause, ...prov(ctx) });
       return amount;
     }
     if (!rec.alive) return 0;
@@ -257,20 +353,20 @@ function runtime(catalog, plans, state) {
       const applied = Math.min(rec.maxHp - rec.hp, amount);
       if (applied <= 0) return 0;
       rec.hp += applied; credit(ctx.src, ctx.ab, 'healing', applied);
-      emit({ type: 'heal', tgt: rec.id, src: ctx.src, ab: ctx.ab, amount: applied, cause });
+      emit({ type: 'heal', tgt: rec.id, src: ctx.src, ab: ctx.ab, amount: applied, cause, ...prov(ctx) });
       return applied;
     }
     const applied = Math.min(rec.hp, amount);
     rec.hp -= applied; credit(ctx.src, ctx.ab, 'damage', applied);
     if (cause === 'status') credit(ctx.src, null, 'statusDamage', applied);
-    emit({ type: 'damage', tgt: rec.id, src: ctx.src, ab: ctx.ab, amount: applied, raw: amount, cause });
+    emit({ type: 'damage', tgt: rec.id, src: ctx.src, ab: ctx.ab, amount: applied, raw: amount, cause, ...prov(ctx) });
     if (rec.hp <= 0) kill(rec, ctx, cause);
     return applied;
   }
   function kill(rec, ctx, cause) {
     rec.hp = 0; rec.alive = false; rec.st.length = 0; gridDirty = true;
     credit(ctx.src, ctx.ab, 'kills', 1);
-    emit({ type: 'kill', tgt: rec.id, src: ctx.src, ab: ctx.ab, cause });
+    emit({ type: 'kill', tgt: rec.id, src: ctx.src, ab: ctx.ab, cause, ...prov(ctx) });
     // Kill triggers: direct pipeline only (depth 0), apply to a living source, never cascade.
     if (ctx.depth === 0 && ctx.plan && ctx.plan.onKill.length) {
       const src = index.get(ctx.src);
@@ -319,7 +415,9 @@ function runtime(catalog, plans, state) {
     switch (op.kind) {
       case 'hp': {
         let v = amountOf(f, ctx);
-        if (op.mode === 'damage') v *= AFF.get(ctx.at)[rec.defense];
+        // S7: a port body spawned with portAffinity 'none' takes the pre-affinity value everywhere (direct, DoT snapshot,
+        // strongest/refresh, events, ledger). hp bodies (pa null) and 'l2' ports keep the #297 affinity arithmetic.
+        if (op.mode === 'damage' && rec.pa !== 'none') v *= AFF.get(ctx.at)[rec.defense];
         if (f.duration !== null) addStatus(rec, f, ctx, v); else changeHp(rec, op.mode, v, ctx, 'hit');
         break;
       }
@@ -429,7 +527,15 @@ function runtime(catalog, plans, state) {
     emit({ type: 'saturated', src: src.id, ab: p.id });
     return true;
   }
-  function inRange(src, p, e) { return Math.hypot(e.x - src.x, e.z - src.z) <= p.range + e.r; }
+  // S1 (§6.12-6): single circle keeps the original expressions bit for bit; multi-circle uses reach/near.
+  function inRange(src, p, e) { return e.sh === null ? Math.hypot(e.x - src.x, e.z - src.z) <= p.range + e.r : reach(src.x, src.z, e.x, e.z, e.r, e.sh) <= p.range; }
+  const nearOf = (ox, oz, e, q = e) => (e.sh === null ? Math.hypot(q.x - ox, q.z - oz) : near(ox, oz, q.x, q.z, e.sh));
+  /** Any sub-circle of entity e (at position q) satisfies test(circle). Single circle: test(q) itself. */
+  function anyCircle(e, q, test) {
+    if (e.sh === null) return test(q);
+    for (const c of e.sh) if (test({ x: q.x + c.x, z: q.z + c.z, r: c.r })) return true;
+    return false;
+  }
   function autoAim(src, p) {
     const R = p.range, fz = facing(src);
     const list = candidates(src.x - R, src.z - R, src.x + R, src.z + R);
@@ -437,7 +543,7 @@ function runtime(catalog, plans, state) {
     for (const e of list) {
       if (!eligible(src.team, src.id, p.filter, e) || !inRange(src, p, e)) continue;
       if (p.mode === 'forward' && (e.z - src.z) * fz < 0) continue;
-      const dist = Math.hypot(e.x - src.x, e.z - src.z);
+      const dist = nearOf(src.x, src.z, e);
       let key;
       if (p.select === 'mostInjured') { if (e.vitals !== 'hp' || e.hp >= e.maxHp) continue; key = [e.hp / e.maxHp, dist, e.id]; }
       else key = [dist, e.id];
@@ -448,14 +554,17 @@ function runtime(catalog, plans, state) {
     if (p.mode === 'point') return { x: best.x, z: best.z };
     return {};
   }
-  function activate(src, p, aim, depth) {
+  function activate(src, p, aim, depth, rd = []) {
     const st = stats(src), fz = facing(src);
     let dx = 0, dz = fz, px = src.x, pz = src.z, tgt = null;
     if (p.mode === 'target') { const e = index.get(aim.targetId); tgt = e.id; px = e.x; pz = e.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
     else if (p.mode === 'point') { px = aim.x; pz = aim.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
     const unitAmount = st.attack * p.coef; // per projectile / pulse / instant application; never divided by shot count
     if (!Number.isFinite(unitAmount)) bad('activation', 'non-finite damage'); // unreachable: bounded admission + saturation
-    const act = { id: state.nextId++, src: src.id, ab: p.id, team: src.team, at: p.attackType, atk: st.attack, unit: unitAmount, dx, dz, px, pz, tgt, cnt: {}, live: 1, halt: false, depth };
+    const id = state.nextId++;
+    // S7 root: a fresh activation is its own root; S3: the slot riders are snapshotted on the act (act.rd).
+    const act = { id, root: id, src: src.id, ab: p.id, team: src.team, at: p.attackType, atk: st.attack, unit: unitAmount, dx, dz, px, pz, tgt, cnt: {}, live: 1, halt: false, depth, rd: [...rd] };
+    p = actPlan(act);
     state.acts[act.id] = act;
     state.work += p.work;
     credit(src.id, p.id, 'activations', 1);
@@ -469,7 +578,7 @@ function runtime(catalog, plans, state) {
     return act.id;
   }
   function ctxOf(act, p, amount, ox, oz, dx, dz) {
-    return { act, plan: p, src: act.src, ab: act.ab, at: act.at, atk: act.atk, amount, ox, oz, dx, dz, depth: act.depth };
+    return { act, plan: p, src: act.src, ab: act.ab, at: act.at, atk: act.atk, amount, ox, oz, dx, dz, depth: act.depth, hitId: null };
   }
   function shapeOrigin(act, p, src) {
     if (p.shape.kind !== 'circle') return [src.x, src.z];
@@ -487,13 +596,20 @@ function runtime(catalog, plans, state) {
     const d = p.delivery;
     // Point mode: every shot (incl. later burst shots after the source moved) heads for the committed point (E02-V3-03).
     const [bx, bz] = p.mode === 'point' ? unit(act.px - src.x, act.pz - src.z, act.dx, act.dz) : [act.dx, act.dz];
+    // S9 (§6.15-2): parallel origins across the source width read from the CURRENT shape at shot creation.
+    const lane = p.lane, w = lane ? (lane.from === 'body' ? bodyHalfX(src.r, src.sh) + lane.pad : lane.half) : 0;
     for (let i = 0; i < p.volley; i++) {
       const [dx, dz] = rotate(bx, bz, fanAngle(i, p.volley, p.spread));
       credit(src.id, null, 'shots', 1);
+      let sx = src.x, sz = src.z;
+      if (lane) {
+        const j = frac(act.id * 0.618034 + i * 0.381966) - 0.5, u = -w + ((i + 0.5 + lane.jitter * j) / p.volley) * 2 * w;
+        sx += u * bz; sz -= u * bx; // perpendicular to the base direction (forward ally: +x)
+      }
       if (d.kind === 'projectile') {
         // Point mode: travel to the committed point; a circle impact detonates there if nothing is struck first.
         const toPoint = p.mode === 'point' ? Math.hypot(act.px - src.x, act.pz - src.z) : Infinity;
-        state.projectiles.push({ id: state.nextId++, act: act.id, ab: p.id, src: src.id, team: src.team, x: src.x, z: src.z, dx, dz,
+        state.projectiles.push({ id: state.nextId++, act: act.id, ab: p.id, src: src.id, team: src.team, x: sx, z: sz, dx, dz,
           left: Math.min(d.maxDistance, toPoint), dmg: act.unit, pierce: d.pierce, hits: [],
           tgt: d.homing ? act.tgt : null, det: p.mode === 'point' && p.shape.kind === 'circle' });
         act.live++;
@@ -542,8 +658,9 @@ function runtime(catalog, plans, state) {
     for (const e of candidates(box[0], box[1], box[2], box[3])) {
       if (e === opt.exclude || !eligible(act.team, act.src, p.filter, e)) continue;
       const q = at === 1 ? e : { x: e.px + (e.x - e.px) * at, z: e.pz + (e.z - e.pz) * at, r: e.r };
-      const inside = e === opt.must || (sh.kind === 'circle' ? inCircle(ox, oz, sh.radius, q) : sh.kind === 'line' ? inLine(ox, oz, dx, dz, sh.length, sh.width, q) : inCone(ox, oz, dx, dz, sh.radius, sh.angleDeg, q));
-      if (inside) hits.push([e === opt.must ? -1 : Math.hypot(q.x - ox, q.z - oz), e]);
+      // S1: one list entry per entity when any sub-circle is inside (entity-level dedup by construction).
+      const inside = e === opt.must || anyCircle(e, q, c => (sh.kind === 'circle' ? inCircle(ox, oz, sh.radius, c) : sh.kind === 'line' ? inLine(ox, oz, dx, dz, sh.length, sh.width, c) : inCone(ox, oz, dx, dz, sh.radius, sh.angleDeg, c)));
+      if (inside) hits.push([e === opt.must ? -1 : nearOf(ox, oz, e, q), e]);
     }
     hits.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id);
     for (let i = 0; i < hits.length && i < sh.maxTargets; i++) hitTarget(act, p, hits[i][1], amount, ox, oz, dx, dz);
@@ -552,8 +669,10 @@ function runtime(catalog, plans, state) {
     if (!eligible(act.team, act.src, p.filter, e)) return false;
     const hostile = p.filter === 'hostile';
     credit(act.src, act.ab, 'hits', 1);
-    if (hostile) emit({ type: 'hit', tgt: e.id, src: act.src, ab: act.ab, act: act.id, amount });
+    const hitId = ++state.hitSeq; // S7: own counter, never nextId (entity/act/projectile ids unchanged)
+    if (hostile) emit({ type: 'hit', tgt: e.id, src: act.src, ab: act.ab, act: act.id, root: act.root, hitId, amount });
     const ctx = ctxOf(act, p, amount, ox, oz, dx, dz);
+    ctx.hitId = hitId;
     const src = index.get(act.src);
     for (const f of p.onHit) applyEffect(ctx, f, f.to === 'target' ? e : src);
     if (hostile && act.depth === 0 && e.alive) for (const r of e.reactions) if (r.on === 'struck') react(e, r, act.src);
@@ -571,8 +690,8 @@ function runtime(catalog, plans, state) {
       let best = null, bd = Infinity;
       for (const e of candidates(cur.x - c.range, cur.z - c.range, cur.x + c.range, cur.z + c.range)) {
         if (seen.has(e.id) || !eligible(act.team, act.src, p.filter, e)) continue;
-        const dist = Math.hypot(e.x - cur.x, e.z - cur.z);
-        if (dist > c.range + e.r) continue;
+        if (e.sh === null ? Math.hypot(e.x - cur.x, e.z - cur.z) > c.range + e.r : reach(cur.x, cur.z, e.x, e.z, e.r, e.sh) > c.range) continue;
+        const dist = nearOf(cur.x, cur.z, e);
         if (dist < bd || (dist === bd && e.id < best.id)) { best = e; bd = dist; }
       }
       if (!best) return;
@@ -588,8 +707,9 @@ function runtime(catalog, plans, state) {
   function followUp(ctx, p, origin) {
     const parent = ctx.act;
     if (!parent) return;
-    const act = { id: state.nextId++, src: parent.src, ab: p.id, team: parent.team, at: p.attackType, atk: parent.atk, unit: parent.atk * p.coef,
-      dx: ctx.dx, dz: ctx.dz, px: origin.x, pz: origin.z, tgt: null, cnt: {}, live: 1, halt: false, depth: 1 };
+    // S7: the follow-up inherits the parent's root; S3: riders are not inherited (own plan only).
+    const act = { id: state.nextId++, root: parent.root, src: parent.src, ab: p.id, team: parent.team, at: p.attackType, atk: parent.atk, unit: parent.atk * p.coef,
+      dx: ctx.dx, dz: ctx.dz, px: origin.x, pz: origin.z, tgt: null, cnt: {}, live: 1, halt: false, depth: 1, rd: [] };
     state.acts[act.id] = act;
     credit(act.src, p.id, 'activations', 1);
     emit({ type: 'cast', src: act.src, ab: p.id, act: act.id, from: origin.id, parent: parent.id });
@@ -598,8 +718,8 @@ function runtime(catalog, plans, state) {
       let best = null, bd = Infinity;
       for (const e of candidates(origin.x - p.range, origin.z - p.range, origin.x + p.range, origin.z + p.range)) {
         if (e === origin || !eligible(act.team, act.src, p.filter, e)) continue;
-        const dist = Math.hypot(e.x - origin.x, e.z - origin.z);
-        if (dist > p.range + e.r) continue;
+        if (e.sh === null ? Math.hypot(e.x - origin.x, e.z - origin.z) > p.range + e.r : reach(origin.x, origin.z, e.x, e.z, e.r, e.sh) > p.range) continue;
+        const dist = nearOf(origin.x, origin.z, e);
         if (dist < bd || (dist === bd && e.id < best.id)) { best = e; bd = dist; }
       }
       if (best) {
@@ -625,7 +745,7 @@ function runtime(catalog, plans, state) {
     const n = state.projectiles.length;
     let removed = false;
     for (let i = 0; i < n; i++) {
-      const pr = state.projectiles[i], act = state.acts[pr.act], p = plan(pr.ab), d = p.delivery;
+      const pr = state.projectiles[i], act = state.acts[pr.act], p = actPlan(act), d = p.delivery;
       if (pr.tgt !== null) {
         // Homing: turn toward the tracked target by at most turnRate*DT; no RNG. Still hits only by real contact.
         const e = index.get(pr.tgt);
@@ -644,7 +764,15 @@ function runtime(catalog, plans, state) {
         if (e.id === pr.src || !eligible(pr.team, pr.src, p.filter, e) || pr.hits.includes(e.id)) continue;
         // Relative sweep: target moved continuously prev(px,pz) -> (x,z) during this step (teleports reset prev).
         const ex = f === 1 ? e.x : e.px + (e.x - e.px) * f, ez = f === 1 ? e.z : e.pz + (e.z - e.pz) * f;
-        const s = sweepCircle(pr.x - e.px, pr.z - e.pz, x1 - ex, z1 - ez, 0, 0, e.r + rr);
+        let s;
+        if (e.sh === null) s = sweepCircle(pr.x - e.px, pr.z - e.pz, x1 - ex, z1 - ez, 0, 0, e.r + rr);
+        else { // S1: earliest entry over the sub-circles = this entity's single contact candidate
+          s = -1;
+          for (const c of e.sh) {
+            const v = sweepCircle(pr.x - e.px - c.x, pr.z - e.pz - c.z, x1 - ex - c.x, z1 - ez - c.z, 0, 0, c.r + rr);
+            if (v >= 0 && (s < 0 || v < s)) s = v;
+          }
+        }
         if (s >= 0) hits.push([s, e]);
       }
       hits.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id);
@@ -677,7 +805,7 @@ function runtime(catalog, plans, state) {
     state.queue = rest;
     due.sort((a, b) => a.at - b.at || a.seq - b.seq);
     for (const q of due) {
-      const act = state.acts[q.act], p = plan(act.ab);
+      const act = state.acts[q.act], p = actPlan(act);
       if (q.kind === 'shot') { state.work--; shot(act, p); release(act); } else runPulse(q, act, p);
     }
   }
@@ -690,7 +818,7 @@ function runtime(catalog, plans, state) {
         if (!st.canAttack) break;
         const p = plan(slot.ab), aim = autoAim(e, p);
         if (!aim || saturated(e, p)) continue;
-        activate(e, p, aim, 0);
+        activate(e, p, aim, 0, slot.rd);
         markFired(e, slot.ab);
         const period = periodOf(p, st);
         slot.next = slot.next + period > state.t ? slot.next + period : state.t + period;
@@ -701,7 +829,8 @@ function runtime(catalog, plans, state) {
     for (const e of state.entities) {
       if (!e.alive || !e.reactions.some(r => r.on === 'contact')) continue;
       const others = candidates(e.x - e.r, e.z - e.r, e.x + e.r, e.z + e.r)
-        .filter(o => o.alive && o.hittable && o.team !== e.team && Math.hypot(o.x - e.x, o.z - e.z) <= o.r + e.r)
+        .filter(o => o.alive && o.hittable && o.team !== e.team && (e.sh === null && o.sh === null ? Math.hypot(o.x - e.x, o.z - e.z) <= o.r + e.r
+          : anyCircle(o, o, a => anyCircle(e, e, b => Math.hypot(a.x - b.x, a.z - b.z) <= a.r + b.r))))
         .sort((a, b) => a.id - b.id);
       for (const o of others) for (const r of e.reactions) if (r.on === 'contact' && e.alive) react(e, r, o.id);
     }
@@ -740,10 +869,11 @@ function runtime(catalog, plans, state) {
   function need(id) { const e = index.get(id); if (!e) bad('id', 'unknown entity ' + id); return e; }
   const api = {
     spawn(spec) {
-      const { slots, reactions } = admitSpawn(spec, plans);
-      const e = { id: state.nextId++, label: spec.label, team: spec.team, defense: spec.defense, vitals: spec.vitals,
+      const { slots, reactions, shape } = admitSpawn(spec, plans);
+      if (shape.sh && shapeLoad(null) + shape.sh.length > MAX_SHAPE_CIRCLES) bad('spawn.circles', 'shape budget: session sub-circles exceed ' + MAX_SHAPE_CIRCLES);
+      const e = { id: state.nextId++, label: spec.label, team: spec.team, defense: spec.defense, vitals: spec.vitals, pa: spec.vitals === 'port' ? spec.portAffinity : null,
         hp: spec.vitals === 'hp' ? spec.hp : null, maxHp: spec.vitals === 'hp' ? spec.maxHp : null,
-        x: spec.x, z: spec.z, px: spec.x, pz: spec.z, r: spec.r, base: { attack: spec.attack, attackSpeed: spec.attackSpeed, moveSpeed: spec.moveSpeed },
+        x: spec.x, z: spec.z, px: spec.x, pz: spec.z, r: shape.r, sh: shape.sh, base: { attack: spec.attack, attackSpeed: spec.attackSpeed, moveSpeed: spec.moveSpeed },
         alive: true, hittable: spec.hittable, killable: spec.killable, displaceable: spec.displaceable, guidance: spec.guidance, slots, reactions, st: [], fired: {} };
       state.entities.push(e); index.set(e.id, e); gridDirty = true;
       state.ledger[e.id] = { label: e.label, ...totals(), byAbility: {} };
@@ -762,6 +892,55 @@ function runtime(catalog, plans, state) {
       if (!stats(e).canAttack) haltActsOf(e.id);
     },
     setHittable(id, v) { need(id).hittable = bool(v, 'hittable'); gridDirty = true; },
+    /** S1: replace the hit shape between steps ({r} single or {circles} 2..8). HP, statuses, slots, acts, position
+     *  and previous position are unchanged; no event (the caller records the domain fact). Applies from the next step. */
+    setShape(id, shapeIn) {
+      const e = need(id);
+      if (!shapeIn || typeof shapeIn !== 'object' || Object.keys(shapeIn).some(k => k !== 'r' && k !== 'circles')) bad('shape', 'r or circles only');
+      const shape = admitShape(shapeIn, 'shape.');
+      if (shape.sh && shapeLoad(e) + shape.sh.length > MAX_SHAPE_CIRCLES) bad('shape.circles', 'shape budget: session sub-circles exceed ' + MAX_SHAPE_CIRCLES);
+      e.r = shape.r; e.sh = shape.sh; gridDirty = true;
+    },
+    /** S2 (§6.14.1): atomic ability-set replacement on the same entity. Kept abilities keep next/fired; `from` inherits the
+     *  replaced ability's next; new ones are ready now. Removed abilities' source-bound scheduled output (queued burst shots,
+     *  source-anchored pulses) halts and returns its reserved work once; fired projectiles, fixed areas, statuses and
+     *  follow-ups continue with their activation snapshot. id/HP/port policy/statuses/position/shape/defense unchanged. */
+    setAbilities(id, set) {
+      const e = need(id);
+      if (!set || typeof set !== 'object' || Object.keys(set).some(k => k !== 'abilities' && k !== 'reactions')) bad('abilities', 'abilities/reactions only');
+      const { slots, reactions } = admitSlots(set.abilities, set.reactions, plans, guidanceCheck(plans, e.guidance, 'abilities.'), 'abilities.', true);
+      const old = new Map(e.slots.map(x => [x.ab, x])), keep = new Set(slots.map(x => x.ab)), used = new Set();
+      for (const [i, sl] of slots.entries()) {
+        if (sl.from === undefined) continue;
+        if (!old.has(sl.from) || keep.has(sl.from)) bad('abilities.' + i + '.from', 'from must name a current slot that the new set drops');
+        if (used.has(sl.from)) bad('abilities.' + i + '.from', 'each from is used once');
+        used.add(sl.from);
+      }
+      // ---- all checks passed: apply ----
+      const removed = new Set([...old.keys()].filter(ab => !keep.has(ab)));
+      const fired = {};
+      e.slots = slots.map(sl => {
+        const was = old.get(sl.ab);
+        if (was) { if (own(e.fired, sl.ab)) fired[sl.ab] = e.fired[sl.ab]; return { ab: sl.ab, auto: sl.auto, next: was.next, rd: sl.rd }; }
+        if (sl.from !== undefined) return { ab: sl.ab, auto: sl.auto, next: old.get(sl.from).next, rd: sl.rd };
+        return { ab: sl.ab, auto: sl.auto, next: state.t, rd: sl.rd };
+      });
+      e.fired = fired;
+      e.reactions = reactions;
+      if (removed.size) {
+        const ids = new Set();
+        for (const q of state.queue) { const a = state.acts[q.act]; if (a.src === id && removed.has(a.ab) && !a.halt && !(q.kind === 'pulse' && q.fixed)) { a.halt = true; ids.add(a.id); } }
+        haltActs(ids);
+      }
+    },
+    /** S8 (§6.14.4): change the defense class (4 classes). Same id/HP/port policy/slots/statuses/shape/hittable.
+     *  Later direct hits use the new class; running DoTs keep their application snapshot. Rejected on portAffinity 'none'. */
+    setDefense(id, type) {
+      const e = need(id);
+      if (!DEFENSE_TYPES.includes(type)) bad('defense', 'unknown defense type');
+      if (e.pa === 'none') bad('defense', 'portAffinity none body has no affinity to change');
+      e.defense = type;
+    },
     /** Manual activation now. Rejections return a reason and change nothing. */
     activate(id, abilityId, aim) {
       const e = index.get(id);
@@ -784,7 +963,7 @@ function runtime(catalog, plans, state) {
         a = { x: aim.x, z: aim.z };
       } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
       if (saturated(e, p)) return { ok: false, reason: 'saturated' };
-      const act = activate(e, p, a, 0);
+      const act = activate(e, p, a, 0, slot.rd);
       markFired(e, abilityId);
       slot.next = state.t + periodOf(p, st);
       return { ok: true, act };
@@ -814,11 +993,14 @@ function runtime(catalog, plans, state) {
     entity(id) {
       const e = index.get(id); if (!e) return undefined;
       const s = stats(e);
-      return Object.freeze({ id: e.id, label: e.label, team: e.team, defense: e.defense, vitals: e.vitals, hp: e.hp, maxHp: e.maxHp, x: e.x, z: e.z, r: e.r,
+      return Object.freeze({ id: e.id, label: e.label, team: e.team, defense: e.defense, vitals: e.vitals, portAffinity: e.pa, hp: e.hp, maxHp: e.maxHp, x: e.x, z: e.z, r: e.r,
+        circles: e.sh === null ? null : Object.freeze(e.sh.map(c => Object.freeze({ ...c }))),
         alive: e.alive, hittable: e.hittable, killable: e.killable, attack: s.attack, attackSpeed: s.attackSpeed, moveSpeed: s.moveSpeed, canMove: s.canMove, canAttack: s.canAttack,
         statuses: Object.freeze(e.st.map(x => Object.freeze({ effect: x.e, src: x.src, group: x.g, stacks: x.stacks, remaining: x.until - state.t }))) });
     },
-    projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
+    projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, act: p.act, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
+    /** S4-like read-only slot view (CD-E03 §6.11 S4 is conditional; E04 tests and BA read slots through this). */
+    slots(id) { const e = index.get(id); return e ? e.slots.map(x => Object.freeze({ ability: x.ab, auto: x.auto, next: x.next, riders: Object.freeze([...x.rd]) })) : undefined; },
     pending() { return state.queue.map(q => Object.freeze({ at: q.at, kind: q.kind, act: q.act, ab: state.acts[q.act].ab, remaining: q.kind === 'pulse' ? q.n - q.k : 1 })); },
     /** Scheduled work counted against MAX_PENDING: queued records + live projectiles + shots not yet fired. */
     load() { return state.work; },
