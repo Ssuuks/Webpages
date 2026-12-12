@@ -516,3 +516,40 @@ test('HR-P4 duration snapshot: action order, existing modifiers, subsequent cast
   const rs = restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(bt.checkpoint()))});
   run(bt,120); run(rs,120); assert.equal(bt.digest(),rs.digest());
 });
+
+
+test('HR-P5 permanent level scales active modifiers and grants; basic fires without skill; tampered kit level rejected',async()=>{
+  const m=hrMod('hr-lv-active',[{kind:'attack.mul',src:['body'],value:[1.2,1.5,2]}],3);
+  const p=hrMod('hr-lv-passive',[{kind:'heal.periodic',value:[0.1,0.2,0.3]}],3);
+  const kit=hrDef('bhero','hr-levelled',hrKit('levelled',{basic:{ability:'l2ability:rt-grenade',aim:'nearest'},
+    power:{attackScale:[1,2,3],troopInfluence:0},passive:[{mod:p.id,scaleWithLevel:true}],
+    actions:[{kind:'timedModifier',mod:m.id,scaleWithLevel:true,duration:5},{kind:'grantTroops',nByLevel:[2,4,6]}]}));
+  const content=await contentOf({battle:[m,p,kit]});
+  const cfg=configOf({stage:{speed:0,foes:grunts(3,6,1,'bfoe:post')},hero:kit.id});
+  const bt=createBattle({content,config:{...cfg,loadout:{...cfg.loadout,kitLevels:{[kit.id]:3}}}});
+  const hero=bt.state().forces.hero;
+  const cues=run(bt,120);
+  const fired=bt.l2view().ledger()[hero.l2]?.byAbility?.['l2ability:rt-grenade'];
+  assert.ok(fired?.activations>0&&fired.damage>0,'actual basic attack');
+  assert.equal(bt.state().forces.hero.uses,0);
+  const before=bt.state().squad.n;
+  run(bt,1,{skill:true});
+  assert.equal(bt.state().squad.n,before+6);
+  assert.equal(bt.state().mods.find(x=>x.mod===m.id).lv,3);
+  assert.equal(bt.state().mods.find(x=>x.mod===p.id).lv,3);
+  for(const id of [m.id,p.id]){
+    const cp=JSON.parse(JSON.stringify(bt.checkpoint()));cp.mods.find(x=>x.mod===id).lv=2;
+    assert.throws(()=>restoreBattle({content,checkpoint:cp}),/level not from/);
+  }
+  const rs=restoreBattle({content,checkpoint:bt.checkpoint()});run(bt,60);run(rs,60);assert.equal(bt.digest(),rs.digest());
+});
+test('HR-P6 level-scaled reference recruitment and invalid mixed amounts', async()=>{
+  const mk=(key,action)=>hrDef('bhero',key,hrKit(key,{actions:[action]}));
+  const good=mk('hr-fraction-level',{kind:'grantTroops',fractionByLevel:[0.1,0.2]});
+  const content=await contentOf({battle:[good]});
+  const cfg=configOf({stage:{speed:0},hero:good.id});
+  assert.throws(()=>createBattle({content,config:cfg}),/referenceTroops/);
+  const bt=createBattle({content,config:{...cfg,loadout:{...cfg.loadout,referenceTroops:30,kitLevels:{[good.id]:2}}}});
+  run(bt,62,{skill:true});assert.equal(bt.state().squad.n,16);
+  await assert.rejects(contentOf({battle:[mk('hr-mixed',{kind:'grantTroops',n:2,fractionByLevel:[0.1]})]}),CatalogError);
+});

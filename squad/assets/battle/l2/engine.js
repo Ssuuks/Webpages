@@ -40,6 +40,7 @@ function planEffect(d) {
     duration: x.duration?.value ?? null, interval: x.interval?.value ?? null,
     policy: x.stacking?.policy ?? null, max: x.stacking?.max ?? 1,
     when: x.when ?? null, chance: x.chance ?? null,
+    targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
     perActivation: x.limit?.perActivation ?? null, cooldown: x.limit?.targetCooldown?.value ?? null,
     keyed: x.interval !== undefined || (x.op.kind === 'stat' && x.group !== undefined), // instance per (effect, source)
   });
@@ -401,6 +402,7 @@ function runtime(catalog, plans, state) {
   function amountOf(f, ctx) { const b = f.op.basis; return (b === 'unit' ? ctx.amount : b === 'attack' ? ctx.atk : 1) * f.op.factor; }
   function applyEffect(ctx, f, rec) {
     if (!rec || (!rec.alive && f.op.kind !== 'cast')) return false; // cast uses a (possibly killed) target as origin
+    if (f.targetLabels && !f.targetLabels.includes(rec.label)) return false;
     const gate = f.cooldown !== null ? 'e|' + f.id + '|' + rec.id : null;
     if (gate && (state.gates[gate] ?? -1) > state.t + EPS) return false;
     if (f.when && !evalCond(f.when, rec)) return false;

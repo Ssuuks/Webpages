@@ -8,7 +8,7 @@ import { EDGE } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session } from './l2/engine.js';
-import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, kitForMode, MOD_POINTS, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
+import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, kitForMode, kitModLevel, kitTroopGrant, usesReferenceTroops, MOD_POINTS, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
@@ -123,7 +123,7 @@ function admitConfig(c, content) {
   if (l.kitMode !== undefined && !['attack','defense'].includes(l.kitMode)) bad('config.loadout.kitMode', 'attack|defense');
   if (l.kitLevels !== undefined && (!l.kitLevels || typeof l.kitLevels !== 'object' || Array.isArray(l.kitLevels) || Object.entries(l.kitLevels).some(([id, lv]) => !ids.includes(id) || !Number.isSafeInteger(lv) || lv < 1 || lv > 10))) bad('config.loadout.kitLevels', 'equipped kit IDs with level 1..10');
   if (l.referenceTroops !== undefined && (!Number.isSafeInteger(l.referenceTroops) || l.referenceTroops < 1 || l.referenceTroops > sq.nMax)) bad('config.loadout.referenceTroops', 'positive reference troops within nMax');
-  if (l.referenceTroops === undefined && ids.some(id => kitActions(kitForMode(defOf(content, id, id.split(':')[0]), l.kitMode)).some(a => a.kind === 'grantTroops' && a.fraction !== undefined))) bad('config.loadout.referenceTroops', 'required by ratio troop grant');
+  if (l.referenceTroops === undefined && ids.some(id => kitActions(kitForMode(defOf(content, id, id.split(':')[0]), l.kitMode)).some(usesReferenceTroops))) bad('config.loadout.referenceTroops', 'required by ratio troop grant');
   // §6.1 / V1-04: the activation window covers the longest allied reach so a dormant body never hides a hittable target.
   const need = requiredAhead(content, s, { weapon: sq.weapon, specials: l.specials, hero: l.hero, supports: l.supports, facilities: l.facilities }, 0);
   if (!(s.window.ahead >= need)) bad('config.stage.window', 'ahead ' + s.window.ahead + ' < required ' + need);
@@ -245,9 +245,9 @@ function runtime(cfg, content, st0, l20, ports) {
   function kitAction(a, k, d, durationMul) {
     if (a.kind === 'timedModifier') {
       const m = modDef(a.mod);
-      upsertMod(a.mod, 'skill', k.def, a.lv ?? 1, BA.kitDuration(a.duration ?? (d.duration || null) ?? m.duration ?? null, durationMul, 3600), m.uses ?? null);
+      upsertMod(a.mod, 'skill', k.def, kitModLevel(a, ctx.kitLevel(k.def), m.maxLv), BA.kitDuration(a.duration ?? (d.duration || null) ?? m.duration ?? null, durationMul, 3600), m.uses ?? null);
       cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill', src: k.def });
-    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, a.n ?? Math.max(1, Math.floor(cfg.loadout.referenceTroops * a.fraction)), 'skill', sqDef, pipe());
+    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, kitTroopGrant(a, ctx.kitLevel(k.def), cfg.loadout.referenceTroops), 'skill', sqDef, pipe());
     else if (a.kind === 'fieldAction') {
       // The cast pre-check (fieldCheck) already admitted it; nothing changed between the check and here.
       const why = BF.fieldAction(ctx, a, false);
@@ -582,6 +582,7 @@ function runtime(cfg, content, st0, l20, ports) {
         for (const a of add) {
           shape(a, ['mod', 'src', 'lv', 'duration', 'uses']);
           const m = modDef(a.mod), lv = a.lv ?? 1;
+          if (m.kitOnly) reject('kit-only-mod');
           if (!lvOk(a.mod, lv)) reject('bad-level');
           if (a.duration !== undefined && !(Number.isFinite(a.duration) && a.duration > 0 && a.duration <= 3600)) reject('bad-duration');
           if (a.uses !== undefined && !(Number.isSafeInteger(a.uses) && a.uses >= 1)) reject('bad-uses');
@@ -745,7 +746,7 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const k of cfg.loadout.supports ?? []) BA.spawnSupport(ctx, k);
     for (const k of cfg.loadout.specials) BA.spawnSpecial(ctx, BS.addSpecial(sq, k), k);
     // Kit passives (§7.2): permanent 'kit' instances; a count-limited one ends when its uses run out.
-    for (const [, k] of kitDefs()) for (const p of ctx.kit(k).passive ?? []) upsertMod(p.mod, 'kit', k, p.scaleWithLevel ? Math.min(ctx.kitLevel(k), modDef(p.mod).maxLv) : p.lv ?? 1, null, modDef(p.mod).uses ?? null);
+    for (const [, k] of kitDefs()) for (const p of ctx.kit(k).passive ?? []) upsertMod(p.mod, 'kit', k, kitModLevel(p, ctx.kitLevel(k), modDef(p.mod).maxLv), null, modDef(p.mod).uses ?? null);
     BA.sync(ctx);
     BD.spawnFacilities(ctx);
     BF.gateWindow(ctx); BF.propWindow(ctx); BF.zoneWindow(ctx); BE.spawnWindow(ctx);
@@ -795,9 +796,16 @@ function runtime(cfg, content, st0, l20, ports) {
     // modifiers (BR mods): known, owner, source, level, timer, count, one instance per (mod, owner, src); kit instances are
     // the loadout kit's own passives, skill instances belong to a loadout kit that grants that mod
     need(Array.isArray(st.mods), 'mods', 'array');
-    const kitMods = (k, ns, pick) => pick(ctx.kit(k)).map(x => x.mod);
-    const passives = new Set(kitDefs().flatMap(([ns, k]) => kitMods(k, ns, d => d.passive ?? []).map(m => k + '|' + m)));
-    const casts = new Set(kitDefs().flatMap(([ns, k]) => kitMods(k, ns, d => kitActions(d).filter(a => a.kind === 'timedModifier')).map(m => k + '|' + m)));
+    const kitMods = pick => {
+      const out = new Map();
+      for (const [, k] of kitDefs()) for (const a of pick(ctx.kit(k))) {
+        const key = k + '|' + a.mod, lv = kitModLevel(a, ctx.kitLevel(k), modDef(a.mod).maxLv);
+        out.set(key, Math.max(out.get(key) ?? 0, lv));
+      }
+      return out;
+    };
+    const passives = kitMods(d => d.passive ?? []);
+    const casts = kitMods(d => kitActions(d).filter(a => a.kind === 'timedModifier'));
     const keys = new Set();
     for (const m of st.mods) {
       need(m && Object.keys(m).sort().join(',') === 'left,lv,mod,owner,src,uses', 'mods', 'instance fields');
@@ -809,8 +817,9 @@ function runtime(cfg, content, st0, l20, ports) {
       if (m.uses !== null) int(m.uses, 1, Number.MAX_SAFE_INTEGER, 'mods.uses');
       const key = m.mod + '|' + m.owner + '|' + m.src;
       need(!keys.has(key), 'mods', 'one instance per (mod, owner, src)'); keys.add(key);
-      if (m.owner === 'kit') need(passives.has(m.src + '|' + m.mod) && m.left === null, 'mods', 'kit instance not from the loadout');
-      if (m.owner === 'skill') need(casts.has(m.src + '|' + m.mod), 'mods', 'skill instance not from a loadout kit');
+      if (m.owner === 'cmd') need(!modDef(m.mod).kitOnly, 'mods', 'kit-only modifier cannot be command owned');
+      if (m.owner === 'kit') need(passives.get(m.src + '|' + m.mod) === m.lv && m.left === null, 'mods', 'kit instance or level not from the loadout');
+      if (m.owner === 'skill') need(casts.get(m.src + '|' + m.mod) === m.lv, 'mods', 'skill instance or level not from a loadout kit');
     }
     // offer / mode
     need((c.phase === 'offer') === !!st.mode.offer, 'mode.offer', 'offer iff phase offer');

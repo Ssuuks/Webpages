@@ -12,8 +12,8 @@ export const SELECTS = Object.freeze(['nearest', 'mostInjured']);
 export const TRIGGERS = Object.freeze(['activation', 'projectile', 'hit', 'kill']);
 export const STATS = Object.freeze(['attack', 'attackSpeed', 'moveSpeed']);
 /** Bumped whenever any L2 rule semantics change (C01: behavior change requires explicit version). */
-export const L2_RULES_VERSION = 8;
-export const L2_SCHEMA_VERSION = 5;
+export const L2_RULES_VERSION = 9;
+export const L2_SCHEMA_VERSION = 6;
 /** S1 hit shapes (CD-E03 §6.12-11): sub-circles per entity, session-wide sub-circle total of multi-circle entities,
  *  max |offset| per axis. Hard L2 safety caps; product admission (BC) is narrower. Provisional values. */
 export const MAX_SUBCIRCLES = 8;
@@ -209,6 +209,7 @@ export const l2Contracts = Object.freeze({
         stacking: opt(obj({ policy: enm(['refresh', 'stack', 'ignore']), max: num({ count: true, min: 1, max: 100 }) })),
         group: opt({ type: 'string' }),
         when: opt({ type: 'condition' }), chance: opt(num({ probability: true })),
+        targetLabels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
         limit: opt(obj({ perActivation: opt(count1), targetCooldown: opt(q('Sec')) })),
       },
       semantic: semanticEffect,
