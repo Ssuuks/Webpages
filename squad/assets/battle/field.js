@@ -9,8 +9,9 @@ import { rowCircles } from './l2/geometry.js';
 import { GATE_DEPTH } from './content.js';
 
 /** t0: segment start time (foe rows with `at`); gates: live shot-changed cells; zones: active floor zones; cross:
- *  divider index -> crossings used. */
-export function createField(t0 = 0) { return { row: 0, propNext: 0, props: [], stage: null, t0, gateNext: 0, gates: [], zoneNext: 0, zones: [], cross: {} }; }
+ *  divider index -> crossings used; drain: 'row:cell' -> value drained from an add cell (thief, fractional);
+ *  opened: prop groups already opened (lucky boxes: the other boxes of the group are gone, dormant ones never spawn). */
+export function createField(t0 = 0) { return { row: 0, propNext: 0, props: [], stage: null, t0, gateNext: 0, gates: [], zoneNext: 0, zones: [], cross: {}, drain: {}, opened: [] }; }
 const shapeOf = (hx, hz) => { const c = rowCircles(hx, hz, 4); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
 const inRange = (list, z) => (list ?? []).filter(w => z >= w.z0 && z <= w.z1);
 const sumAt = (ctx, point) => ctx.at(point).reduce((s, c) => s + c.v, 0);
@@ -80,12 +81,38 @@ export function crossGates(ctx, prevZ) {
       if (d < bd) { best = ci; bd = d; }
     });
     if (best === null) continue;
-    const c = row.cells[best], g = fd.gates.find(x => x.row === ri && x.cell === best), value = g ? g.v : c.value;
+    // A drained add cell (thief) applies its live value minus the drained amount, rounded down (gate arithmetic is whole).
+    const c = row.cells[best], g = fd.gates.find(x => x.row === ri && x.cell === best), dr = fd.drain[ri + ':' + best];
+    const value = dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
     const positive = (c.op === 'add' && value > 0) || (c.op === 'mul' && value > 1);
     out.push({ op: c.op, value, z: row.z, bonus: positive ? Math.floor(sumAt(ctx, 'gate.bonus') + 1e-9) : 0 });
   }
   dropGates(ctx, g => g.row >= fd.row);
+  for (const k of Object.keys(fd.drain)) if (+k.slice(0, k.indexOf(':')) < fd.row) delete fd.drain[k];
   return out;
+}
+/** Thief drain (BE calls it for a foe with `drain`): the nearest add cell of an uncrossed row within `reach` of (x, z)
+ *  loses frac x |its base value| per second (fractional, may go below 0). Returns true when a cell was drained. */
+export function drainNear(ctx, x, z, reach, frac) {
+  const rows = ctx.stage.rows, fd = ctx.st.field;
+  let best = null, bd = Infinity;
+  for (let ri = fd.row; ri < rows.length && rows[ri].z <= z + reach; ri++) {
+    if (rows[ri].z < z - reach) continue;
+    rows[ri].cells.forEach((c, ci) => {
+      if (c.op !== 'add') return;
+      const d = Math.hypot((c.x0 + c.x1) / 2 - x, rows[ri].z - z);
+      if (d <= reach && d < bd - 1e-12) { bd = d; best = ri + ':' + ci; }
+    });
+  }
+  if (best === null) return false;
+  const [ri, ci] = best.split(':').map(Number);
+  fd.drain[best] = (fd.drain[best] ?? 0) + frac * Math.abs(rows[ri].cells[ci].value) * DT;
+  return true;
+}
+/** Live value of an add/mul cell as it would apply now (projection). */
+export function cellValue(ctx, ri, ci) {
+  const fd = ctx.st.field, c = ctx.stage.rows[ri].cells[ci], g = fd.gates.find(x => x.row === ri && x.cell === ci), dr = fd.drain[ri + ':' + ci];
+  return dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
 }
 
 // ---------------- props ----------------
@@ -94,17 +121,22 @@ export function propWindow(ctx) {
   const list = ctx.stage.props, fd = ctx.st.field, sz = ctx.st.squad.z, w = ctx.stage.window;
   while (fd.propNext < list.length && list[fd.propNext].z <= sz + w.ahead) {
     const row = list[fd.propNext++];
+    if (row.group !== undefined && fd.opened.includes(row.group)) continue; // an opened group's dormant boxes never come
     const d = ctx.def(row.def);
     const l2 = ctx.l2.spawn({ label: 'prop', team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x: row.x, z: row.z,
       ...shapeOf(d.halfX, d.halfZ), attack: d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
-      hittable: d.hittable ?? true, guidance: 'none', abilities: d.contact ? [{ ability: d.contact.ability, auto: false }] : [], reactions: [] });
+      hittable: (d.hittable ?? true) && !isOpen(d, ctx.st.clock.t), guidance: 'none', abilities: d.contact ? [{ ability: d.contact.ability, auto: false }] : [], reactions: [] });
     const id = ctx.newId();
     ctx.link(l2, { role: 'hazard:' + d.label, def: row.def, kind: 'prop', id });
-    // x0: sway centre; next: persistent contact clock; trig: telegraphed trigger {at, x, z} once started.
-    fd.props.push({ id, def: row.def, l2, x: row.x, z: row.z, x0: row.x, bit: false, next: 0, trig: null });
+    // x0: sway centre; next: persistent contact clock; trig: telegraphed trigger {at, x, z} once started; group: lucky
+    // box group of the stage row (null = none).
+    fd.props.push({ id, def: row.def, l2, x: row.x, z: row.z, x0: row.x, bit: false, next: 0, trig: null, group: row.group ?? null });
   }
 }
-/** R3: prop motion (sway / roll) and triggers. A trigger fixes its point at the telegraph start (the prop stops) and,
+/** Shutter cycle (bprop.cycle): open during the first `open` s of every `period` (shifted by `offset`), from the
+ *  absolute clock, so it needs no state. Open = shots and the squad pass (not hittable, no contact). */
+export const isOpen = (d, t) => !!d.cycle && ((t + (d.cycle.offset ?? 0)) % d.cycle.period + d.cycle.period) % d.cycle.period < d.cycle.open - 1e-9;
+/** R3: prop motion (sway / roll), shutter cycles and triggers. A trigger fixes its point at the telegraph start (the prop stops) and,
  *  after `warn`, returns its event payload (BR runs it in the follow-up rounds) and the prop is removed (no kill). */
 export function moveProps(ctx) {
   const fd = ctx.st.field, sq = ctx.st.squad, t = ctx.st.clock.t, payloads = [];
@@ -122,6 +154,7 @@ export function moveProps(ctx) {
     if (d.move?.kind === 'sway') p.x = Math.max(-EDGE, Math.min(EDGE, p.x0 + d.move.amp * Math.sin(2 * Math.PI * t / d.move.period)));
     else if (d.move?.kind === 'roll') p.z -= d.move.speed * DT;
     if (d.move) ctx.l2.move(p.l2, p.x, p.z);
+    if (d.cycle) { const h = (d.hittable ?? true) && !isOpen(d, t); if (e.hittable !== h) { ctx.l2.setHittable(p.l2, h); ctx.cue({ kind: 'shutter', id: p.id, open: !h }); } }
     if (d.trigger && Math.hypot(sq.x - p.x, sq.z - p.z) <= d.trigger.dist) p.trig = { at: t + d.trigger.warn, x: p.x, z: p.z };
   }
   return payloads;
@@ -132,7 +165,7 @@ export function detectContacts(ctx, R) {
   const sq = ctx.st.squad, hx = hitHalf(R), hz = SQUAD_DEPTH * R, t = ctx.st.clock.t, out = [];
   for (const p of ctx.st.field.props) {
     const d = ctx.def(p.def);
-    if (p.bit || !d.contact || p.trig) continue;
+    if (p.bit || !d.contact || p.trig || isOpen(d, t)) continue;
     if (!touches(p.x - sq.x, p.z - sq.z, hx, hz, d.halfX, d.halfZ)) continue;
     if (d.contact.every === undefined) p.bit = true;
     else if (t + 1e-9 >= p.next) p.next = t + d.contact.every;
@@ -183,7 +216,20 @@ export function onKill(ctx, ev, killerRole) {
   if (!p) return null;
   fd.props = fd.props.filter(x => x !== p);
   const d = ctx.def(p.def);
-  return { kind: 'prop', reward: d.reward ?? null,
+  // Lucky boxes: opening one box of a group closes the others: they stop being hittable now and leave at the next
+  // consume barrier (no reward, no kill; L2 bodies are never dropped while this tick's events are read); dormant
+  // members never spawn. A second box of an opened group killed in the same tick gives nothing.
+  let reward = d.reward ?? null;
+  if (p.group !== null && reward) {
+    if (fd.opened.includes(p.group)) reward = null;
+    else {
+      fd.opened.push(p.group);
+      const gone = fd.props.filter(x => x.group === p.group);
+      for (const x of gone) { x.bit = true; const e = ctx.l2.entity(x.l2); if (e && e.alive) ctx.l2.setHittable(x.l2, false); }
+      ctx.cue({ kind: 'groupOpened', group: p.group, removed: gone.length });
+    }
+  }
+  return { kind: 'prop', reward,
     payload: d.death ? { kind: d.death.kind, epoch: ctx.st.clock.epoch, x: ev.x, z: ev.z, team: 'ally', ability: d.death.ability, attack: d.death.attack,
       role: 'hazard:' + d.label, def: p.def, creditRole: killerRole } : null };
 }

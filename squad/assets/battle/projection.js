@@ -41,6 +41,9 @@ export function buildView(st, l2, content) {
     telegraphs: [...(b ? b.tele.map(t => telegraphShape(content, t)) : []), ...fieldTelegraphs(st, def).map(t => telegraphShape(content, t))],
     facilities: st.raidFac.list.map((f, index) => ({ index, def: f.def, x: f.x, z: f.z, state: f.state, dur: f.dur, durMax: f.durMax })),
     gates: st.field.gates.map(g => ({ id: g.id, row: g.row, cell: g.cell, value: g.v })),
+    // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).
+    drain: { ...st.field.drain },
+    boss: b && !b.down ? { phase: b.phase, staggerUntil: b.stun > st.clock.t ? b.stun : null } : null,
     projectiles: l2.projectiles().map(p => ({ id: p.id, act: p.act, x: p.x, z: p.z, dx: p.dx, dz: p.dz })),
     hero: hero ? { charge: hero.charge, cd: hero.cd } : null,
     offer: st.mode.offer ? { id: st.mode.offer.id, choices: st.mode.offer.choices.length } : null,

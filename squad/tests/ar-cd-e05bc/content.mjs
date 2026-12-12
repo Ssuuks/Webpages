@@ -55,6 +55,11 @@ export const BC_BATTLE = [
   b('bprop', 'mine', { label: 'mine', defense: 'building', hp: 1e5, halfX: 0.3, halfZ: 0.3, attack: 3, hittable: false, trigger: { dist: 4, warn: 0.8, ability: 'l2ability:bc-mine', attack: 3, team: 'enemy' } }),
   b('bprop', 'crate', { label: 'crate', defense: 'building', hp: 2, halfX: 0.4, halfZ: 0.4, attack: 1, reward: { kind: 'troops', n: 4 } }),
   b('bprop', 'cage', { label: 'cage', defense: 'building', hp: 2, halfX: 0.4, halfZ: 0.4, attack: 1, reward: { kind: 'special', special: 'bspecial:medic' } }),
+  // shutter (opens 1.2 s of every 3 s), lucky boxes (a blank that costs soldiers, an empty one), thief (drains add gates)
+  b('bprop', 'shutter', { label: 'shutter', defense: 'building', hp: 1e5, halfX: 1, halfZ: 0.3, attack: 2, contact: { ability: 'l2ability:rt-crash', reach: 1 }, cycle: { period: 3, open: 1.2 } }),
+  b('bprop', 'blank', { label: 'blank', defense: 'building', hp: 2, halfX: 0.4, halfZ: 0.4, attack: 1, reward: { kind: 'lose', n: 3 } }),
+  b('bprop', 'empty', { label: 'empty', defense: 'building', hp: 2, halfX: 0.4, halfZ: 0.4, attack: 1, reward: { kind: 'none' } }),
+  foe('thief', { hp: 1e5, speed: 0, drain: { reach: 3, frac: 0.5 } }),
   b('bzone', 'fire', { label: 'fire', ability: 'l2ability:bc-scorch', attack: 1, every: 0.5 }),
   // ---- bosses (B2) ----
   b('bboss', 'liner', { label: 'liner', defense: 'large', hp: 1e6, halfX: 1, depth: 0.6, attack: 4, slots: [{ ability: 'l2ability:bc-line', role: 'line', auto: false }], phases: [], patterns: [{ role: 'line', every: 2, warn: 1 }] }),
@@ -70,6 +75,10 @@ export const BC_BATTLE = [
     slots: [{ ability: 'l2ability:rt-slam', role: 'slam', auto: false }, { ability: 'l2ability:bc-line', role: 'line', auto: false }],
     phases: [{ below: 0.5, slots: [{ ability: 'l2ability:rt-slam', role: 'slam', auto: false }, { ability: 'l2ability:bc-line2', role: 'line', auto: false }], defense: 'shield', depth: 0.4, rate: 2 }],
     patterns: [{ role: 'slam', every: 0.4, warn: 2 }, { role: 'line', every: 0.4, warn: 2 }] }),
+  b('bboss', 'brute', { label: 'brute', defense: 'large', hp: 1e6, halfX: 1, depth: 0.6, attack: 4, slots: [{ ability: 'l2ability:rt-slam', role: 'slam', auto: false }], phases: [],
+    patterns: [{ role: 'slam', every: 0.5, warn: 1 }], stagger: { damage: 300, time: 2, push: 1.5 } }),
+  b('bboss', 'liner2', { label: 'liner2', defense: 'large', hp: 1e6, halfX: 1, depth: 0.6, attack: 4, slots: [{ ability: 'l2ability:rt-slam', role: 'call', auto: false }], phases: [],
+    patterns: [{ role: 'call', every: 2, warn: 0.5, kind: 'summon', foe: 'bfoe:walker', count: 5, spread: 4, line: { gaps: 1, rows: 2, dz: 1.5 } }] }),
   b('bpolicy', 'leapslam', { ability: 'l2ability:bc-leapslam', lossUnit: 'activation', threat: 'heavy', cause: 'leap' }),
   b('bpolicy', 'line', { ability: 'l2ability:bc-line', lossUnit: 'activation', threat: 'heavy', cause: 'boss' }),
   b('bpolicy', 'cone', { ability: 'l2ability:bc-cone', lossUnit: 'activation', threat: 'heavy', cause: 'boss' }),

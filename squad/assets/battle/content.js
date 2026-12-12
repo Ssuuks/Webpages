@@ -146,7 +146,9 @@ const battleRules = {
     spawn: { foe: ref('bfoe'), count: num({ count: true, min: 1, max: 8 }), spread: pos(4) },
   },
   bpropMove: { sway: { amp: pos(4), period: num({ min: 0.2, max: 60 }) }, roll: { speed: pos(100) } },
-  breward: { troops: { n: count1 }, special: { special: ref('bspecial') } },
+  // troops: gain path; special: acquisition rules; lose: a lucky-box blank that costs n soldiers (BS gate arithmetic,
+  // no combat pipeline); none: an empty box.
+  breward: { troops: { n: count1 }, special: { special: ref('bspecial') }, lose: { n: count1 }, none: {} },
   bfacBehavior: {
     attack: { minRange: opt(pos(60)), mark: opt(num({ min: 0.05, max: 60 })), markFirst: opt(bool) },
     barricade: {},
@@ -189,9 +191,16 @@ function semanticWeapon(w, { fail }) {
     if (a[i].value < a[i - 1].value) fail('shotAttack.' + i + '.value', 'MONOTONIC', 'per-shot attack must not decrease with N');
   }
 }
+function semanticProp(p, { fail }) {
+  if (p.cycle && !(p.cycle.open < p.cycle.period)) fail('cycle.open', 'RANGE', 'a shutter is open for part of its period');
+}
 function semanticBoss(b, { fail }) {
   for (let i = 1; i < b.phases.length; i++) if (!(b.phases[i].below < b.phases[i - 1].below)) fail('phases.' + i + '.below', 'RANGE', 'phase thresholds strictly decrease');
-  b.patterns.forEach((p, i) => { if ((p.kind === 'summon') !== (p.foe !== undefined)) fail('patterns.' + i + '.foe', 'REQUIRED', 'summon patterns (only) name a foe'); });
+  b.patterns.forEach((p, i) => {
+    if ((p.kind === 'summon') !== (p.foe !== undefined)) fail('patterns.' + i + '.foe', 'REQUIRED', 'summon patterns (only) name a foe');
+    if (p.line && p.kind !== 'summon') fail('patterns.' + i + '.line', 'RANGE', 'only a summon pattern has a line');
+    if (p.line && p.line.gaps >= (p.count ?? 1)) fail('patterns.' + i + '.line.gaps', 'RANGE', 'gaps leave at least one foe per row');
+  });
 }
 function semanticFacility(f, { fail }) {
   const k = f.behavior?.kind ?? 'attack';
@@ -214,15 +223,19 @@ export const battleContracts = Object.freeze({
     // (absent = walk). evade: periodic sidestep (ai stream). death: payload/children at the L2 kill point.
     bfoe: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
       contact: obj({ ability: str, reach: pos(8) }), abilities: opt(arr(str, 0, 4)), move: opt(rule('bfoeMove')),
-      evade: opt(obj({ every: num({ min: 0.1, max: 60 }), dx: pos(4) })), death: opt(arr(rule('bdeath'), 1, 4)) } },
+      evade: opt(obj({ every: num({ min: 0.1, max: 60 }), dx: pos(4) })), death: opt(arr(rule('bdeath'), 1, 4)),
+      // drain (thief): the nearest add cell of an uncrossed gate row within reach loses frac x |base value| per second.
+      drain: opt(obj({ reach: pos(30), frac: num({ min: 0, max: 10 }) })) } },
     // contact.every: a persistent hazard (saw) bites again every `every` s instead of being consumed. trigger: a mine/
     // boulder telegraphs at `dist` and fires its event ability at its own point after `warn` (then it is removed).
     // reward: crate (troops) / cage (special) granted to the squad when an allied source destroys it.
     bprop: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), halfZ: pos(8), attack: pos(MAX_MAGNITUDE),
       contact: opt(obj({ ability: str, reach: pos(8), every: opt(num({ min: 0.1, max: 60 })) })), death: opt(obj({ ability: str, attack: pos(MAX_MAGNITUDE), kind: str })),
       hittable: opt(bool), move: opt(rule('bpropMove')),
+      // cycle (shutter): open (shots and the squad pass) for the first `open` s of every `period`, shifted by offset.
+      cycle: opt(obj({ period: num({ min: 0.2, max: 60 }), open: num({ min: 0.05, max: 60 }), offset: opt(num({ min: 0, max: 60 })) })),
       trigger: opt(obj({ dist: pos(60), warn: num({ min: 0, max: 10 }), ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) })),
-      reward: opt(rule('breward')) } },
+      reward: opt(rule('breward')) }, semantic: semanticProp },
     // Floor zone (fire / poison fog / floor): while the squad centre is inside the stage rectangle, the zone source
     // activates its target ability on the squad body every `every` s (L2 owns damage/status).
     bzone: { fields: { label: str, ability: str, attack: pos(MAX_MAGNITUDE), every: num({ min: 0.1, max: 60 }) } },
@@ -231,7 +244,11 @@ export const battleContracts = Object.freeze({
       phases: arr(obj({ below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), rate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
       patterns: arr(obj({ role: str, every: num({ min: 0.1, max: 600 }), warn: num({ min: 0, max: 60 }), kind: opt(enm(PATTERN_KINDS)),
         repeat: opt(obj({ count: num({ count: true, min: 2, max: 8 }), gap: num({ min: 0.05, max: 10 }) })), weight: opt(num({ min: 0.01, max: 100 })),
-        foe: opt(ref('bfoe')), count: opt(num({ count: true, min: 1, max: 8 })), spread: opt(pos(4)) }), 0, 8) }, semantic: semanticBoss },
+        foe: opt(ref('bfoe')), count: opt(num({ count: true, min: 1, max: 8 })), spread: opt(pos(4)),
+        // line (summon only): `rows` rows `dz` apart, each leaving `gaps` slots empty (drawn at resolution).
+        line: opt(obj({ gaps: num({ count: true, min: 0, max: 7 }), rows: opt(num({ count: true, min: 1, max: 3 })), dz: opt(pos(4)) })) }), 0, 8),
+      // stagger (legacy clash knockback): `damage` taken -> `time` s without movement / pattern starts, pushed `push` m.
+      stagger: opt(obj({ damage: pos(MAX_MAGNITUDE), time: num({ min: 0.05, max: 30 }), push: opt(num({ min: 0, max: 20 })) })) }, semantic: semanticBoss },
     // levels: lv 2.. overrides (ability of the same role, attack scale); fallback: troops granted when an acquisition
     // cannot add or level the special (cap reached / max level), else the acquisition is refused.
     bspecial: { fields: { label: str, ability: str, role: str, policy: enm(['auto', 'targeted']), select: opt(enm(TARGET_POLICIES)), attackScale: pos(1000),

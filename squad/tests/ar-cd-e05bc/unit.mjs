@@ -4,3 +4,4 @@ import './enemies.mjs';
 import './field.mjs';
 import './facilities.mjs';
 import './integration.mjs';
+import './gaps.mjs';

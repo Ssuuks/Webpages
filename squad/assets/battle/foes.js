@@ -41,9 +41,24 @@ export function spawnWindow(ctx) {
   }
 }
 /** Children of a death `spawn` payload or a boss summon (event path, counted in the event budget by BR). */
+/** A summon line (boss `line`) has `rows` rows `dz` apart, each with its own `skip` slots left empty (the gaps). */
 export function spawnChildren(ctx, p) {
-  for (let i = 0; i < p.count; i++) spawnFoe(ctx, p.foe, clampX(p.x + (p.count === 1 ? 0 : p.spread * (2 * i / (p.count - 1) - 1))), p.z);
-  return p.count;
+  let n = 0;
+  for (let r = 0; r < (p.rows ?? 1); r++) for (let i = 0; i < p.count; i++) {
+    if (p.skip?.[r]?.includes(i)) continue;
+    spawnFoe(ctx, p.foe, clampX(p.x + (p.count === 1 ? 0 : p.spread * (2 * i / (p.count - 1) - 1))), p.z - r * (p.dz ?? 0));
+    n++;
+  }
+  return n;
+}
+/** Thieves (bfoe.drain): active foes that drain a nearby gate cell this tick (BF applies it: BR R4 after movement). */
+export function drainers(ctx) {
+  const out = [];
+  for (const f of ctx.st.foes.active) {
+    const d = ctx.def(f.def), e = ctx.l2.entity(f.l2);
+    if (d.drain && e && e.alive) out.push({ x: e.x, z: e.z, reach: d.drain.reach, frac: d.drain.frac });
+  }
+  return out;
 }
 
 /** R4 movement intent. walk: straight -z at the L2 effective move speed (stunned/rooted read 0), holding at stopAt.
@@ -148,8 +163,25 @@ export function enterArena(ctx, def, x, z) {
   const id = ctx.newId();
   ctx.link(l2, { role: 'boss:' + d.label, def, kind: 'boss', id });
   // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
+  // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
   ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
-    tele: [], down: false, gapT: ctx.st.clock.t, rep: null };
+    tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0 };
+}
+/** Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at `damage` the boss is
+ *  staggered for `time` s (pending telegraphs and a repeat are cancelled, no carry), pushed `push` m away from the
+ *  squad. Called by BR for every L2 damage event on the boss (C2/C3 order). */
+export function onBossDamage(ctx, amount) {
+  const b = ctx.st.foes.boss;
+  if (!b || b.down) return;
+  const d = ctx.def(b.def), t = ctx.st.clock.t;
+  if (!d.stagger || t + 1e-9 < b.stun) return;
+  b.acc += amount;
+  if (b.acc + 1e-9 < d.stagger.damage) return;
+  b.acc = 0; b.stun = t + d.stagger.time;
+  const cancelled = b.tele.length; b.tele = []; b.rep = null;
+  const e = ctx.l2.entity(b.l2);
+  if (d.stagger.push && e && e.alive) ctx.l2.move(b.l2, e.x, e.z + Math.sign(e.z - ctx.st.squad.z || 1) * d.stagger.push);
+  ctx.cue({ kind: 'bossStagger', until: b.stun, cancelled });
 }
 /** Pattern interval divisor: the current phase's enrage rate x the boss.rate modifiers (multiply). */
 export function bossRate(ctx, b) {
@@ -207,6 +239,7 @@ export function bossUpdate(ctx) {
     if (b.rep && b.slots[d.patterns[b.rep.pat].role] === undefined) b.rep = null;
     ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
+  if (t + 1e-9 < b.stun) return; // staggered: no movement, no pattern start (due patterns start when it ends)
   if (d.move && !b.tele.length && !b.rep) {
     const sq = ctx.st.squad, step = Math.min(Math.abs(sq.x - e.x), d.move.speed * DT);
     if (step > 0) ctx.l2.move(b.l2, clampX(e.x + Math.sign(sq.x - e.x) * step), e.z);
@@ -251,8 +284,14 @@ export function resolvePatterns(ctx) {
   for (const x of due) {
     const p = d.patterns[x.pat];
     if (x.kind === 'summon') {
-      payloads.push({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz - d.depth - 1, foe: p.foe, count: p.count ?? 1, spread: p.spread ?? 1,
-        role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
+      // A summon line leaves `gaps` distinct empty slots per row, drawn from the ai stream at resolution.
+      const line = p.line, count = p.count ?? 1, skip = line ? Array.from({ length: line.rows ?? 1 }, () => {
+        const free = Array.from({ length: count }, (_, i) => i), out = [];
+        for (let g = 0; g < line.gaps; g++) out.push(free.splice(Math.floor(rand(ctx.st.rng.ai) * free.length), 1)[0]);
+        return out.sort((a, c) => a - c);
+      }) : null;
+      payloads.push({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz - d.depth - 1, foe: p.foe, count, spread: p.spread ?? 1,
+        ...(line ? { rows: line.rows ?? 1, dz: line.dz ?? 1, skip } : {}), role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
       results.push({ pat: x.pat, ok: true });
       continue;
     }
