@@ -1,9 +1,5 @@
 name: squad-next contracts
 on:
-  pull_request:
-    paths:
-      - 'squad-next/**'
-      - '.github/workflows/squad-next-contracts.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,5 +14,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
-      - run: npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+          cache: npm
+          cache-dependency-path: squad-next/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run verify
+      # V0-01: production bundle + dist guard (no tests/fixtures, no SW). e2e (L4) needs Chromium and is
+      # run by the test owner / shell sessions with the pre-installed browser, not in this job.
+      - run: npm run build

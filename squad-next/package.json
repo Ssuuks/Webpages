@@ -9,10 +9,20 @@
   "scripts": {
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/*.test.mjs",
-    "verify": "npm run check && npm test"
+    "verify": "npm run check && npm test",
+    "dev": "vite",
+    "build": "node tools/content/asset-audit.mjs --sync && vite build && node tools/check-dist.mjs",
+    "preview": "vite preview --port 4173 --strictPort",
+    "verify:battle": "node tools/verify-battle.mjs",
+    "content": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/content/compile.mjs --profile dev --scope V0",
+    "verify:content": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/content/compile.mjs --profile dev --scope V0 --check",
+    "e2e": "playwright test"
   },
   "devDependencies": {
-    "typescript": "5.8.3"
+    "@playwright/test": "1.63.0",
+    "typescript": "5.8.3",
+    "vite": "8.4.2",
+    "yaml": "2.9.1"
   },
   "dependencies": {
     "zod": "3.25.76"

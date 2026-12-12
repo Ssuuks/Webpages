@@ -1,3 +1,4 @@
+import {AMMO_NUM} from './catalog/combat-tuning.js';
 /* 영웅·특수병과 명단 — 이름·소개·수치를 한곳에 둔다(시뮬레이션·화면·테스트가 함께 읽는다). DOM 없음. */
 
 /* 특수병과: 판 안에서만 얻는다(철창 구출, 금색 게이트). 분대에 최대 3명, 병과마다 1명.
@@ -353,14 +354,14 @@ export function openEggs(pets, n, rnd = Math.random) {
    splash·r: 좀비에 맞으면 둘레 r(m)의 다른 좀비에 주는 몫, slow·T: 맞은 좀비가 T초 동안 느려지는 몫(보스는 안 느려진다) */
 /* 42절: 별 문턱을 당겼다 — 캠페인 탄 20·40·70·100, 무한모드 탄 130·160·190, 총 50·90(한 회차 별 180개 — 2회차 중반이면 다 열린다) */
 export const AMMO = {
-  pierce: { name: '관통탄', stars: 20, dmg: 0.96, pierce: 0.6, color: '#F4F7FF' },
-  burst: { name: '작렬탄', stars: 40, range: 27, splash: 0.35, r: 1, color: '#FFB347' },
-  rapid: { name: '속사탄', stars: 70, dmg: 1.15, range: 24, color: '#FFE38A' },
-  frost: { name: '빙결탄', stars: 100, dmg: 0.97, slow: 0.25, T: 0.8, color: '#8FD3FF' },
+  pierce: { name: '관통탄', stars: 20, ...AMMO_NUM.pierce, color: '#F4F7FF' },
+  burst: { name: '작렬탄', stars: 40, ...AMMO_NUM.burst, color: '#FFB347' },
+  rapid: { name: '속사탄', stars: 70, ...AMMO_NUM.rapid, color: '#FFE38A' },
+  frost: { name: '빙결탄', stars: 100, ...AMMO_NUM.frost, color: '#8FD3FF' },
   // 24절 새 탄(개편 판 무한모드만 — b2): 출격 탄종 화면에는 '무한모드 전용'으로, 캠페인 출격에는 안 든다(보통탄으로). 효과는 fx2Val
-  shock: { name: '전격탄', stars: 130, chain: 0.4, color: '#D6CCFF', b2: true },
-  acid: { name: '부식탄', stars: 160, acid: 0.03, color: '#9BE36B', b2: true },
-  cure: { name: '치료탄', stars: 190, cure: 0.1, color: '#FF8FB8', b2: true },   // 58절: Lv1 확률 4 → 10%
+  shock: { name: '전격탄', stars: 130, ...AMMO_NUM.shock, color: '#D6CCFF', b2: true },
+  acid: { name: '부식탄', stars: 160, ...AMMO_NUM.acid, color: '#9BE36B', b2: true },
+  cure: { name: '치료탄', stars: 190, ...AMMO_NUM.cure, color: '#FF8FB8', b2: true },   // 58절: Lv1 확률 4 → 10%
 };
 /* 소개 글(좋은 점 · 대신 잃는 점)은 수치에서 만든다 — 수치를 고치면 글도 따라간다 */
 const apc = (x) => Math.round(x * 100);
@@ -798,15 +799,18 @@ export const GUNK = {
   shotgun: { dmg: 2, grow: 0.08, spread: 1.4, range: 24, near: 8, fall: 0.6, wall: 2.5, crate: 1.5 },   // 58절: 산탄/로켓류 — 벽·장갑문 ×2 → 2.5(Lv3 ×1.25), 상자·철창 ×1 → crate   // 48절 초반형: 바탕 1.5 → 2, 각성 몫 0.2 → grow(0.08)·(a−1) — 봇 16판 1~6구간 보스전 7.6 → 6.4초(소총 6.5), 31구간~ 11.4초(소총 9.9)   // 21.12: 1.4·22m·40%·×1.6이면 20.9구간(소총 29.4) — 1.6·24m·60%·×2로 28.4, 총 Lv 카드가 들어간 뒤 32.3(소총 27.5)이라 1.5·Lv4 감쇠 +2m로 28.3
   marksman: { hz: 3, range: 40, aim: 1.5, dmg: 0.5, lv: 0.08, awk: 0.6, head: 3, thru: 5, boss: 1.6, obst: 0.4, slope: 0.15 },   // 63절: slope — 총알은 쏠 때 표적이 있던 자리로 곧게(앞으로 1m에 옆 slope m까지, 따라가지 않는다 — 예전 43절 0.6으로 휘며 따라감), 그 기울기로 닿는 적만 노린다   // 58절: 저격류 — 장애물(벽·장갑문·상자·철창)에는 같은 화력의 소총 총알 × obst(총 Lv로 오른 피해 배수는 안 든다 — 좀비·보스 피해는 그대로)   // 48절 후반형: 피해 0.6 → 0.5 × (1 + lv·(Lv−1), Lv5까지) × (1 + awk·(각성 − 1)), 헤드샷 Lv head(3), 넘침 관통 Lv thru(5 — 진화)   // 21.12: 조준 ±2.5m·피해 ×1이면 37.5구간(너무 셌다) — ±1.5m·×0.6·보스 ×1.6으로 29.6
 };
-export function gunVal(id, lv) {
+const gunCurves = Object.freeze({rifle:'uniform',shotgun:'pellets',marksman:'aimed'});
+export function gunVal(id, lv) { return gunCurve(gunCurves[id] || 'uniform', lv); }
+
+export function gunCurve(curve, lv) {
   const L = Math.max(1, Math.floor(lv) || 1), l = Math.min(BUILD.evo, L), a = awk(L);
   const evo = l >= BUILD.evo, evo2 = L >= 10;
   const r3 = (x) => Math.round(x * 1000) / 1000;
-  if (id === 'shotgun') {
+  if (curve === 'pellets') {
     const K = GUNK.shotgun, wRaw = (l >= 3 ? K.wall * 1.25 : K.wall) * (1 + 0.5 * (a - 1));
     return { hz: 4, pel: l >= 2 ? 3.75 : 3, pelMax: 36, spread: K.spread, range: K.range, near: l >= 4 ? K.near + 2 : K.near, fall: K.fall, dmg: r3(K.dmg + K.grow * (a - 1)), wall: r3(wRaw), crate: K.crate, boss: 1, slug: evo ? 0.6 : 0, shard: evo2 ? r3(0.3 * a) : 0, evo, evo2, a };
   }
-  if (id === 'marksman') {
+  if (curve === 'aimed') {
     const K = GUNK.marksman;
     const hRaw = l >= K.head ? 0.2 + 0.1 * (a - 1) : 0, over = Math.max(0, hRaw - 0.5);   // 헤드샷(Lv3 — 48절) 문턱 50% 상한 → 넘친 몫은 피해로(21.10)
     const dmg = K.dmg * (1 + K.lv * (l - 1)) * (1 + K.awk * (a - 1)) * (1 + 0.5 * over);   // 48절 후반형: 처음엔 약하고 Lv마다 크게

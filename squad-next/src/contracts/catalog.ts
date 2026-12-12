@@ -93,9 +93,11 @@ export const HintSchema = z.object({ id: defId("hint"), text: Text, source: Sour
 export const CellSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("empty") }).strict(),
   z.object({ kind: z.literal("gate"), op: z.enum(["add", "mul", "div"]), value: Int }).strict(),
-  /** sniping gate: value rises by perHit per bullet hit up to max (before the squad crosses). */
+  /** sniping gate: value rises by perHit per bullet hit up to max (before the squad crosses).
+   * The gate absorbs the bullet even at max; crossing uses floor(current value), including negative values. */
   z.object({ kind: z.literal("fire-gate"), value: Int, perHit: Pos, max: Int }).strict(),
   z.object({ kind: z.literal("wall"), hp: Pos }).strict(),
+  /** On destruction, Runner adds floor(troops × resolved supplyMul), capped at troopCap. */
   z.object({ kind: z.literal("crate"), hp: Pos, troops: Nat }).strict(),
   z.object({ kind: z.literal("cage"), hp: Pos, specialId: ref("special") }).strict(),
   /** lucky box (legacy crate reward 'lucky', core.js L5392~5408): size fixed by data/generator, never
@@ -123,9 +125,12 @@ export const HazardSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("shutter"), z: Real, x: Real, width: Real, hp: Pos, periodSec: Real.refine(v => v > 0, "positive"),
     openSec: Real.refine(v => v > 0, "positive"), phase: Frac }).strict(),
 ]);
+/** Runner: numeric x is shared by all count enemies; spread draws one uniform x per enemy. */
 export const SpawnSchema = z.object({
   z: Real, enemyId: ref("enemy"), count: Pos, x: z.union([Real, z.literal("spread")]),
 }).strict();
+/** Authored Runner: 0 < arenaZ < lengthM; rows have z ≤ arenaZ (parseCatalog).
+ * Squad stops at arenaZ; boss starts at (0, lengthM). Rows at arenaZ are processed on entry. */
 export const EncounterDefSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("authored"), id: defId("encounter"), lengthM: Real, speed: Real, edge: Real,
@@ -170,18 +175,28 @@ export const EnemyDefSchema = z.object({
   hp: Real, speed: Real, radius: Real, armor: Frac, params: z.record(z.string().regex(/^[a-z][a-zA-Z0-9]*$/), Real),
   spriteId: ref("asset:sprite").nullable(), source: SourceRefSchema,
 }).strict();
+/* Boss patterns — meaning in DIP-04 §5. 2026-12-11 사용자 확인 (PR #261, legacy core.js @ 750602fb):
+ *  charge.speed = dash m/s from the boss toward the squad front after the warning, judged on arrival (legacy dash L5593~5611);
+ *  barrage = `shots` spits thrown at the squad x every gapSec, each landing warnSec later with half-width
+ *  `radius` (legacy volley L5560~5572, spitsUpdate L4581). */
+const BossPos = Real.refine(v => v > 0, "positive");
 export const BossPatternSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("slam"), warnSec: Real, width: Real, cost: Pos, everySec: Real }).strict(),
-  z.object({ kind: z.literal("charge"), warnSec: Real, speed: Real, cost: Pos, everySec: Real }).strict(),
+  z.object({ kind: z.literal("charge"), warnSec: Real, speed: BossPos, cost: Pos, everySec: Real }).strict(),
   z.object({ kind: z.literal("summon"), enemyId: ref("enemy"), count: Pos, everySec: Real }).strict(),
-  z.object({ kind: z.literal("barrage"), shots: Pos, cost: Pos, warnSec: Real, everySec: Real }).strict(),
+  z.object({ kind: z.literal("barrage"), shots: Pos, gapSec: BossPos, radius: BossPos, cost: Pos, warnSec: Real, everySec: Real }).strict(),
   z.object({ kind: z.literal("shield"), absorbFrac: Frac, durationSec: Real, everySec: Real }).strict(),
 ]);
+/** walkSpeed (m/s, ≥ 0): the boss walks toward the squad until it reaches it, then clashes (DIP-04 §5;
+ * legacy bossUpdate L5766~5797, default walk 1.3 L4211). 2026-12-11 사용자 확인 (PR #261). */
+/** hitHalfWidth is the boss bullet hit half-width and the base charge attack half-width (DIP-04 §5). */
 export const BossDefSchema = z.object({
-  id: defId("boss"), name: Text, hp: Real, radius: Real, hitHalfWidth: Real,
+  id: defId("boss"), name: Text, hp: Real, radius: Real, hitHalfWidth: Real, walkSpeed: Real.refine(v => v >= 0, "≥ 0"),
   phases: z.array(z.object({ belowHpFrac: Frac, patterns: z.array(BossPatternSchema) }).strict()).min(1),
   crownBreak: z.boolean(), spriteId: ref("asset:sprite").nullable(), source: SourceRefSchema,
 }).strict();
+/** pierce: number of additional ordinary enemy hits per bullet in V0; a row cell or boss absorbs it.
+ * V3 gun/ammo-specific overflow, wall penetration, etc. require their own approved rules (DIP-04 §7). */
 export const GunDefSchema = z.object({
   id: defId("gun"), name: Text, damage: Real, intervalSec: Real, rangeM: Real, pierce: Nat,
   maxLevel: Pos, levelCost: CostTableSchema, damagePerLevel: Real, unlock: cond, reveal: cond,
@@ -746,6 +761,11 @@ export function parseCatalog(input: unknown): Catalog {
     s.firstWinGrants.forEach(grantOk);
   }
   if (c.stages.length > 0 && c.growth === null) fail("stages require growth rules (baseTroops)");
+  // Authored Runner rows must be reachable before the squad stops at arenaZ (DIP-04 §4).
+  for (const enc of c.encounters) if (enc.kind === "authored") {
+    if (!(enc.arenaZ > 0 && enc.arenaZ < enc.lengthM)) fail("encounter requires 0 < arenaZ < lengthM: " + enc.id);
+    if (enc.rows.some(row => row.z > enc.arenaZ)) fail("row beyond arenaZ: " + enc.id);
+  }
   for (const e of c.enemies) {
     const want = [...ENEMY_PARAM_KEYS[e.behavior]].sort(), got = Object.keys(e.params).sort();
     if (want.join() !== got.join()) fail(`enemy params for ${e.behavior} must be exactly [${want.join(",")}]: ${e.id}`);

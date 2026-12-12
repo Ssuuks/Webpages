@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "character": "jangchang",
+  "productId": "city",
+  "workId": "BV-04",
+  "sourceCommit": "e32856e1668acdcd2a2b8d8084ba4e956060600c",
+  "sourcePRs": [
+    298,
+    300,
+    304
+  ],
+  "sourceCanon": "squad/work/base-remaster/bosses/jangchang.md",
+  "driveFolder": "https://drive.google.com/drive/folders/1hKcqcc6B6OJm4kL7hhvUB5RVbkr-Vglw",
+  "designStatus": "user_adopted_first_pass_closed",
+  "adoptedDesignSlots": 2,
+  "independentRepresentativeFileCount": 0,
+  "independentDeliveryCount": 0,
+  "productApplied": false,
+  "assets": [
+    {
+      "assetId": "br_bv_jangchang_human_board_final",
+      "purpose": "human design board with full-body and expressions",
+      "file": "jangchang-human-board-final.webp",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 219976,
+      "sha256": "fd8a4e112757d078acb79b5182dcd3ff9327460e95c43f06ffc9ca7db073e6e6",
+      "gitBlobSha": "ef854ea8c4a133978fd157cb60b9a2010eb9ae4d",
+      "originalId": "1zdzex0nqthbE3u_AMDa2c9rGaCjzV6AI",
+      "originalSha256": "63c00ccb39375a70d63642a383cf6b2d0960dc79fb8b835a718ed7e4162d72c5",
+      "convertedDriveId": "1RGseGZX3y9e0YAJ_g1izGpPsZc1maV26",
+      "visibility": "author_only_until_C2_identity_reveal",
+      "deliveryStatus": "reference_board_only",
+      "path": "squad/art-concepts/br-boss/jangchang/jangchang-human-board-final.webp",
+      "originalPath": "https://drive.google.com/file/d/1zdzex0nqthbE3u_AMDa2c9rGaCjzV6AI/view",
+      "convertedDrivePath": "https://drive.google.com/file/d/1RGseGZX3y9e0YAJ_g1izGpPsZc1maV26/view",
+      "originalStatus": "verified_drive_png",
+      "convertedStatus": "webp_decoded_drive_sha256_git_blob_verified",
+      "reviewStatus": "user_design_adopted",
+      "productApplied": false,
+      "sceneIDs": [],
+      "reuse": "new"
+    },
+    {
+      "assetId": "br_bv_jangchang_boss_tier_board_final",
+      "purpose": "normal_and_final_boss_design_comparison",
+      "file": "jangchang-boss-tier-board-final.webp",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 486720,
+      "sha256": "f7b4f9e4133af1fcf011f55eabd209d5297fc586b2048d8dc835c87484d6ab24",
+      "gitBlobSha": "7c0a1ee519f364578d9f3568c66fb52f6cc14670",
+      "originalId": "1HK4x3gWnyNO3_HWfNZAw2a6m9wXWdjRf",
+      "originalSha256": "b40dc81fe49e389ebfe814852736ec705889960b61b7cd2a1d2d5d24425ab70d",
+      "convertedDriveId": "1r27GaU-_apgs7xQ30DXZeQtahlhSuThE",
+      "visibility": "author_only_design_board_contains_human_identity",
+      "deliveryStatus": "reference_board_only",
+      "path": "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+      "originalPath": "https://drive.google.com/file/d/1HK4x3gWnyNO3_HWfNZAw2a6m9wXWdjRf/view",
+      "convertedDrivePath": "https://drive.google.com/file/d/1r27GaU-_apgs7xQ30DXZeQtahlhSuThE/view",
+      "originalStatus": "verified_drive_png",
+      "convertedStatus": "webp_decoded_drive_sha256_git_blob_verified",
+      "reviewStatus": "user_design_adopted",
+      "productApplied": false,
+      "sceneIDs": [],
+      "reuse": "new"
+    }
+  ],
+  "remaining": [
+    "art lead delivery review",
+    "independent human and monster full-body art only as demanded",
+    "apex beacon and legacy crown battle cue reconciliation by owners",
+    "mobile legibility and product integration"
+  ]
+}

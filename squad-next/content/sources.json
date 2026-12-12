@@ -1,0 +1,8 @@
+{
+  "narrative": [
+    { "path": "squad/lore/SCENARIO.md" },
+    { "path": "squad/work/base-remaster/cast/mungchi.md" }
+  ],
+  "data": [],
+  "art": { "delivery": "squad/art-concepts/ART-DELIVERY.json" }
+}

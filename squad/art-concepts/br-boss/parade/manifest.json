@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "workId": "BV-07",
+  "character": "parade",
+  "productId": "boss_parade",
+  "scope": "normal parade float concept plus two corrupted outer shell illustrations of same entity; no new mechanics or production sprites",
+  "sourceCommit": "13dbb09298028708dc37479c1a4111f94c7166b8",
+  "sourceCanon": "squad/work/base-remaster/bosses/parade.md",
+  "designStatus": "v01_retained_v03_pending_user_selection",
+  "adoptedDesignSlots": 0,
+  "independentDeliveryCount": 0,
+  "productApplied": false,
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "gitBlobSha": "a00949ac2c7dd4cb96ed96bd69483c495dda82f6"
+    },
+    {
+      "path": "squad/PLAN.md",
+      "gitBlobSha": "1d0003d89a253fc30201776cd9a67ed3eb432839"
+    },
+    {
+      "path": "squad/work/base-remaster/ART-PIPELINE.md",
+      "gitBlobSha": "c8763dc1e63d9c10f5455304695c86d0dc241fdb"
+    },
+    {
+      "path": "squad/work/base-remaster/BOSS-ART-BOARD.md",
+      "gitBlobSha": "989bf2216d5e93a0a6970c016e3f83d590d6566c"
+    },
+    {
+      "path": "squad/work/base-remaster/bosses/parade.md",
+      "gitBlobSha": "d279e7b2aa56da04dbb5686976ab8253c2a66c2b"
+    },
+    {
+      "path": "squad/work/base-remaster/world-rules/last-parade.md",
+      "gitBlobSha": "e1daf7462ca93b2567e023b47976ba6d5e743d1d"
+    },
+    {
+      "path": "squad/work/base-remaster/bosses/gomgom.md",
+      "gitBlobSha": "26ea8597763452e73ee643518040b57e97a9600b"
+    },
+    {
+      "path": "squad/lore/SCENARIO.md",
+      "gitBlobSha": "072a0ad80a2de351422c36fc88ee23ed021f7689"
+    },
+    {
+      "path": "squad/lore/FIELD.md",
+      "gitBlobSha": "3a8ab738e2d019843022e03f7935e7e342cae2a5"
+    },
+    {
+      "path": "squad/assets/story.js",
+      "gitBlobSha": "9ec0dfdc5d9d1b22eac6cea176a20b881120b97a"
+    },
+    {
+      "path": "squad/assets/pix/bosses.js",
+      "gitBlobSha": "1d3c6dea62af766a200f96f07c2199fcd8b72dbe"
+    },
+    {
+      "path": "squad/art-concepts/battle/parade-boss/l60-before-after.webp",
+      "gitBlobSha": "6cdc9362fe8344c5d313d8622b255e95a2393422"
+    },
+    {
+      "path": "squad/art-concepts/battle/parade-boss/l60-shell-phases.webp",
+      "gitBlobSha": "e16a7a3cd968e01e72044f3ea4f2b33e58190ea8"
+    },
+    {
+      "path": "squad/art-concepts/br-boss/gomgom/DESIGN.md",
+      "gitBlobSha": "9ef4fa17eeafc6fac9d210dda85bfb041ae16885"
+    },
+    {
+      "path": "squad/art-concepts/br-boss/gomgom/gomgom-normal-mascot-v01.webp",
+      "gitBlobSha": "4b939789d3a02cabd69bfa670a77658ae07bb1c0"
+    },
+    {
+      "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-king-v01.webp",
+      "gitBlobSha": "f463aa3f99373d1db155c19c29219be2fbf9d467"
+    },
+    {
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp",
+      "gitBlobSha": "731a56f9c0f88caa6821c784be601e30a1075929"
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "br_bv_parade_final_boss_v01",
+      "character": "parade",
+      "productId": "boss_parade",
+      "purpose": "festive corrupted float base concept",
+      "path": "squad/art-concepts/br-boss/parade/parade-final-boss-v01.webp",
+      "convertedPath": "squad/art-concepts/br-boss/parade/parade-final-boss-v01.webp",
+      "dimensions": {
+        "width": 1199,
+        "height": 1312
+      },
+      "bytes": 666168,
+      "sha256": "6e1789adb9687e5c315ad34204fee84a4ecad3649ac101b91698e5235b8f52bc",
+      "gitBlobSha": "62b3c67a0de3453ec70c233d10b0a064d4073fb4",
+      "originalPath": "generated_images/exec-80c99da6-ba3f-4400-b530-6aaa516e7a9e.png",
+      "originalBytes": 3100044,
+      "originalSha256": "88c26daa51b589053e6daafeee05464e91b2cc7fe2ab137a2d2ff053ddc172fe",
+      "originalStatus": "full-resolution ImageGen PNG retained in generation session; not committed to GitHub",
+      "convertedStatus": "WebP quality 95, decoded and hash verified",
+      "sourceStatus": "new ImageGen standalone concept",
+      "appearanceReference": [
+        "squad/assets/pix/bosses.js#paradeCart",
+        "squad/art-concepts/battle/parade-boss/l60-before-after.webp",
+        "squad/art-concepts/br-boss/gomgom/gomgom-normal-mascot-v01.webp",
+        "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-king-v01.webp",
+        "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp"
+      ],
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "fixed warm incandescent bulb smile; closed plush mascot with matte button eyes",
+      "pose": "centered monumental proscenium on spoked wheels",
+      "props": [
+        "five brass horn speakers",
+        "flower garlands",
+        "two visible wheels",
+        "single cord-suspended waving mascot"
+      ],
+      "outfit": "rose and cream painted wood/enamel, ornate gilt trim, torn fabric; localized purple fissures",
+      "sceneIDs": [],
+      "visibility": "authoring-only; C2-P06 exclusive concept",
+      "spoiler": "No C1 reveal, human face, new dialogue, survival, driver, separate persona or exposed core.",
+      "reviewStatus": "user liked this concept and requested separate more imposing final boss",
+      "adoptionStatus": "retain_by_user_feedback",
+      "deliveryStatus": "standalone representative concept only; no production sprite or runtime mapping",
+      "productApplied": false
+    },
+    {
+      "assetId": "br_bv_parade_final_boss_v02",
+      "character": "parade",
+      "productId": "boss_parade",
+      "purpose": "climactic warped float final boss concept",
+      "path": "squad/art-concepts/br-boss/parade/parade-final-boss-v02.webp",
+      "convertedPath": "squad/art-concepts/br-boss/parade/parade-final-boss-v02.webp",
+      "dimensions": {
+        "width": 1199,
+        "height": 1312
+      },
+      "bytes": 724682,
+      "sha256": "f644fed64c5a58603d82b9630bfb345c056f8eab37c1d83fbf2cad88891566d8",
+      "gitBlobSha": "77c9869a0e7861eb2ac24f6121e65c662402685e",
+      "originalPath": "generated_images/exec-d81df9f5-d279-43f8-82bd-ca381f77931d.png",
+      "originalBytes": 3229224,
+      "originalSha256": "00d36153335be1f4445d3a140d0ddc62124bfe1d678d881d5861c762597b432b",
+      "originalStatus": "full-resolution ImageGen PNG retained in generation session; not committed to GitHub",
+      "convertedStatus": "WebP quality 95, decoded and hash verified",
+      "sourceStatus": "new ImageGen standalone concept",
+      "appearanceReference": [
+        "squad/art-concepts/br-boss/parade/parade-final-boss-v01.webp",
+        "squad/art-concepts/br-boss/gomgom/gomgom-normal-mascot-v01.webp"
+      ],
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "fixed warm incandescent bulb smile; closed plush mascot with matte button eyes",
+      "pose": "asymmetric leaning ruined proscenium on skewed wheels",
+      "props": [
+        "five brass horn speakers",
+        "flower garlands",
+        "two visible wheels",
+        "single cord-suspended waving mascot"
+      ],
+      "outfit": "rose and cream painted wood/enamel, ornate gilt trim, torn fabric; localized purple fissures",
+      "sceneIDs": [],
+      "visibility": "authoring-only; C2-P06 exclusive concept",
+      "spoiler": "No C1 reveal, human face, new dialogue, survival, driver, separate persona or exposed core.",
+      "reviewStatus": "historical comparison; user requested more grotesque alternative",
+      "adoptionStatus": "superseded_candidate",
+      "deliveryStatus": "standalone representative concept only; no production sprite or runtime mapping",
+      "productApplied": false
+    },
+    {
+      "assetId": "br_bv_parade_final_boss_v03",
+      "character": "parade",
+      "productId": "boss_parade",
+      "purpose": "surreal grotesque final outer shell concept",
+      "path": "squad/art-concepts/br-boss/parade/parade-final-boss-v03.webp",
+      "convertedPath": "squad/art-concepts/br-boss/parade/parade-final-boss-v03.webp",
+      "dimensions": {
+        "width": 1199,
+        "height": 1312
+      },
+      "bytes": 845540,
+      "sha256": "4d1bba0d971b2ebba3501bf3fdee1106ddc23fb466a7f5f7940ecf63e5022c5e",
+      "gitBlobSha": "c062663d6b09133c26aa3bf748e76bf88c1a75bf",
+      "originalPath": "generated_images/exec-b0ca0001-93b1-49f8-88ed-e069b634028b.png",
+      "originalBytes": 3567486,
+      "originalSha256": "cf507378f21cceb9724437282cb99243d0207c3e7a51f643fabe7686d45f07fe",
+      "originalStatus": "full-resolution ImageGen PNG retained in generation session; not committed to GitHub",
+      "convertedStatus": "WebP quality 95, decoded and hash verified",
+      "sourceStatus": "new ImageGen standalone concept",
+      "appearanceReference": [
+        "squad/art-concepts/br-boss/parade/parade-final-boss-v02.webp",
+        "squad/art-concepts/br-boss/gomgom/gomgom-normal-mascot-v01.webp"
+      ],
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "grossly skewed incandescent smile, mismatched spiral eyes, warped carnival masks",
+      "pose": "warped, asymmetric mobile stage with twisted spiral wheels and horns",
+      "props": [
+        "five brass horn speakers",
+        "flower garlands",
+        "two visible wheels",
+        "single cord-suspended waving mascot"
+      ],
+      "outfit": "rose and cream painted wood/enamel, ornate gilt trim, torn fabric; localized purple fissures",
+      "sceneIDs": [],
+      "visibility": "authoring-only; C2-P06 exclusive concept",
+      "spoiler": "No C1 reveal, human face, new dialogue, survival, driver, separate persona or exposed core.",
+      "reviewStatus": "visual check passed; grotesque revision requested by user; final adoption pending",
+      "adoptionStatus": "candidate",
+      "deliveryStatus": "standalone representative concept only; no production sprite or runtime mapping",
+      "productApplied": false
+    }
+  ],
+  "hold": [
+    "User final selection of v03; actual scene/runtime mapping",
+    "No independent parade SVG exists on pinned main; procedural source and screenshots directly checked",
+    "Production sprites and mobile validation deferred"
+  ],
+  "conceptStatus": "v01 retained by user, v02 historical comparison, v03 final boss candidate awaiting user decision; product not applied."
+}
