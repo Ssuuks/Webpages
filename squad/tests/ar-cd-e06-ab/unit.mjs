@@ -9,8 +9,8 @@ import { createL2Session, restoreL2Session } from '../../assets/battle/l2/engine
 
 const weapons = ['rifle','shotgun','marksman'];
 const specials = ['medic','sniper','rocket','flame'];
-const heroes = ['mungchi','bori','nabi','fox','penguin','cat','sprite','newt','puppy'];
-const supports = heroes.filter(x => x !== 'puppy');
+const heroes = ['mungchi','bori','nabi','fox','penguin','cat','sprite','newt','puppy','eutteum','click'];
+const supports = heroes.filter(x => x !== 'click');
 const def = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, source: 'tests/ar-cd-e06-ab/unit.mjs', data });
 const squad = battle.find(d => d.id === 'bsquad:main').data;
 const contact = { coefficient: 1, period: { value: 1, unit: 'Sec' }, range: { value: 2, unit: 'M' },
@@ -38,9 +38,9 @@ function run(bt, n, input) { const cues=[]; for(let i=0;i<n && !bt.result();i++)
 const mod = (bt, ...keys) => bt.command({kind:'setMods',add:keys.map(k=>({mod:'bmod:ally-' + k,src:'test:' + k}))});
 const post = { z:15, x:0, def:'bfoe:ab-target' };
 
-test('AB01 production compile and 31 internal bindings plus settlement owner', () => {
-  assert.equal(Object.keys(bindings).length,31);
-  assert.equal(bindings['support:puppy'],undefined);
+test('AB01 production compile and 35 battle bindings; Click retention remains external', () => {
+  assert.equal(Object.keys(bindings).length,35);
+  assert.equal(bindings['support:click'],undefined);
   const all = [...common,...l2,...battle]; const ids = new Set(all.map(d=>d.id));
   assert.equal(ids.size,all.length);
   for(const refs of Object.values(bindings)) for(const id of refs) assert.ok(ids.has(id),id);
@@ -93,7 +93,7 @@ test('AB04 profile and independent riders execute with actual body',()=>{
   const cp=bt.checkpoint(), copy=restoreBattle({checkpoint:structuredClone(cp),content:C});
   for(let i=0;i<30;i++){bt.step({dir:0});copy.step({dir:0});assert.equal(copy.digest(),bt.digest());}
 });
-test('AB05 manual no target spends once; auto target absent never spends',()=>{
+test('AB05 manual no-target spends once; redesigned supports never attack',()=>{
   const bt=make({loadout:{hero:'bhero:nabi',supports:['bsupport:nabi']}});
   run(bt,1500);
   assert.equal(bt.state().forces.hero.uses,0);
@@ -104,7 +104,7 @@ test('AB05 manual no target spends once; auto target absent never spends',()=>{
   run(bt,10,{skill:true});assert.equal(bt.state().forces.hero.uses,1);
   const withTarget=make({stage:{foes:[post]},loadout:{supports:['bsupport:nabi','bsupport:penguin']}});
   run(withTarget,600);
-  assert.ok(withTarget.state().forces.supports.every(s=>s.uses>0));
+  assert.ok(withTarget.state().forces.supports.every(s=>s.uses===0 && withTarget.l2view().slots(s.l2).length===0));
 });
 test('AB06 timed power, field skip and reinforcement',()=>{
   const horn=make({loadout:{hero:'bhero:mungchi'}});
@@ -269,4 +269,51 @@ test('HR-AMMO2 actual execute and knockback effects, label/HP/boss protection an
     }
   }
   assert.ok(seen>0,'actual knockback must occur');
+});
+
+for (const h of heroes) test('HR production '+h+' basic damages a live target, levels scale, manual cast executes',()=>{
+ const id='bhero:'+h, label='l2ability:ally-basic-'+h, foes=[{...post,z:2.8}];
+ const at=lv=>make({stage:{foes},loadout:{hero:id,kitLevels:{[id]:lv},...(h==='click'?{referenceTroops:10}:{})}});
+ const lo=at(1),hi=at(10);
+ const lowAtk=lo.state().forces.hero.atk, highAtk=hi.state().forces.hero.atk;
+ assert.ok(highAtk>lowAtk);assert.equal(hi.state().forces.hero.uses,0);
+ run(lo,120);run(hi,120);
+ const damage=b=>b.l2view().ledger()[b.state().forces.hero.l2].byAbility?.[label]?.damage;
+ assert.ok(damage(lo)>0,JSON.stringify(lo.l2view().ledger()));assert.ok(damage(hi)>damage(lo));
+ assert.equal(hi.state().forces.hero.uses,0);
+ const b=make({loadout:{hero:id,kitLevels:{[id]:10},...(h==='click'?{referenceTroops:20}:{})}});
+ run(b,1380);
+ const before=b.state().squad.n, cues=run(b,1,{skill:true});
+ assert.equal(b.state().forces.hero.uses,1);
+ assert.ok(cues.some(c=>c.kind==='allied'&&c.what==='skill'&&c.ok));
+ if(h==='click') assert.equal(b.state().squad.n,before+5);
+ if(h==='puppy') assert.equal(b.state().squad.n,before+14);
+ const copy=restoreBattle({content:C,checkpoint:structuredClone(b.checkpoint())});
+ run(copy,60);run(b,60);assert.equal(copy.digest(),b.digest());
+});
+test('HR production targeted support: only sniper grows; Medic power scales; no synthetic attacks',()=>{
+ const loadout={specials:['bspecial:sniper','bspecial:rocket','bspecial:medic'],hero:'bhero:bori'};
+ const s=make({loadout}),b=make({loadout:{...loadout,supports:['bsupport:nabi','bsupport:cat'],
+   kitLevels:{'bsupport:nabi':8,'bsupport:cat':8,'bhero:bori':8}}});
+ const sources=t=>Object.fromEntries(t.state().forces.sources.map(e=>[e.def,e]));
+ const a=sources(s),q=sources(b);
+ assert.ok(q['bspecial:sniper'].atk>a['bspecial:sniper'].atk);assert.ok(q['bspecial:sniper'].spd>1);
+ assert.equal(q['bspecial:rocket'].atk,a['bspecial:rocket'].atk);assert.equal(q['bspecial:rocket'].spd,1);
+ assert.ok(q['bspecial:medic'].atk>a['bspecial:medic'].atk);
+ for(const x of b.state().forces.supports) assert.deepEqual(b.l2view().slots(x.l2),[]);
+});
+test('HR fixed reference, not current N; defense substitutions and allowed amplification stay deterministic',()=>{
+ const b=make({loadout:{hero:'bhero:click',referenceTroops:100,supports:['bsupport:puppy','bsupport:penguin','bsupport:cat']}});
+ const b2=make({loadout:{hero:'bhero:click',referenceTroops:100,supports:['bsupport:puppy','bsupport:penguin','bsupport:cat']}});
+ assert.equal(b2.command({kind:'grantTroops',n:100}).ok,true);
+ for(const x of [b,b2])run(x,1400);
+ const before=[b.state().squad.n,b2.state().squad.n];
+ for(const x of [b,b2])run(x,1,{skill:true});
+ assert.equal(b.state().squad.n-before[0],b2.state().squad.n-before[1]);
+ const d=make({loadout:{hero:'bhero:cat',supports:['bsupport:mungchi'],kitMode:'defense'}});
+ assert.ok(d.state().forces.body.atk>body(make()).atk);
+ run(d,1020);
+ const cues=run(d,1,{skill:true});
+ assert.ok(cues.some(c=>c.kind==='modOn'&&c.mod==='bmod:ally-cat-siege'));
+ assert.ok(!cues.some(c=>c.kind==='fieldAction'));
 });
