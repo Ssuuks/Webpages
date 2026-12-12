@@ -69,7 +69,7 @@
 | 철거 작업자 / P03 | 미정 | 중간보스 외형 채택, 패턴·등록·assetKey 미정 | P03 중간보스 방향 채택, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [#319 manifest](../../art-concepts/br-world/c1-p03/manifest.json) |
 
 | 균사 거인 / P04 | 미정 | 중간보스 외형 채택, 패턴·등록·assetKey 미정 | P04 중간보스 후보, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [P04 manifest: miniboss](../../art-concepts/br-world/c1-p04/manifest.json) |
-| 균사 좀비 / P04 | 미정 (가칭 elite:mycelium) | **분대 접촉 후 균사 부착·지속 피해 신규 기능 방향 채택**; 외형 채택, 미구현/assetKey 미등록, 지속시간·틱·피해 및 원천별 중첩 미정 | P04 후보, 레벨 미정 | CD-E05 접촉 효과·상태이상 조합 지원 확인, CD-E06 상세 계약/등록, G01·서사 배치, AP/U02 납품 | [P04 manifest: mycelium](../../art-concepts/br-world/c1-p04/manifest.json) |
+| 균사 좀비 / P04 | 미정 (가칭 elite:mycelium) | **분대 접촉 후 균사 부착·지속 피해 신규 기능 방향 채택**; 외형 채택, 미구현/assetKey 미등록, 지속시간·틱·피해 및 원천별 중첩 미정 | P04 후보, 레벨 미정 | CD-E05 기존 접촉 효과·주기 피해 조합(E05B-D5 회귀시험) 지원 검증, CD-E06 상세 계약/등록, G01·서사 배치, AP/U02 납품 | [P04 manifest: mycelium](../../art-concepts/br-world/c1-p04/manifest.json) |
 
 ### 5.1 담당별 필수 인수 게이트
 

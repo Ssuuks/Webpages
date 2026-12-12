@@ -54,6 +54,7 @@ export const BC_BATTLE = [
   foe('nest', { hp: 1, speed: 0, death: [{ kind: 'spawn', foe: 'bfoe:splitter', count: 2, spread: 0.5 }] }),
   foe('slowpoke', { hp: 1, speed: 0 }),
   foe('contact-exploder', { hp: 1e5, speed: 0, contact: { ...bite, events: [{ ability: 'l2ability:bc-contact-splash', attack: 10, team: 'ally' }, { ability: 'l2ability:rt-blast', attack: 2, team: 'enemy' }] }, death: [{ kind: 'event', ability: 'l2ability:rt-blast', attack: 2 }] }),
+  foe('contact-dot', { speed: 0, attack: 4, contact: { ability: 'l2ability:rt-poison', reach: 1.2 } }),
   foe('officer', { speed: 0, abilities: ['l2ability:bc-rally'] }),
   // ---- environment (B3) ----
   b('bprop', 'saw', { label: 'saw', defense: 'building', hp: 1e5, halfX: 0.6, halfZ: 0.3, attack: 1, contact: { ability: 'l2ability:rt-crash', reach: 1, every: 1 }, hittable: false, move: { kind: 'sway', amp: 2, period: 4 } }),

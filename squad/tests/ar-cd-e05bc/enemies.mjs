@@ -299,3 +299,19 @@ test('E05B-D4 contact payloads: two sides, one consumption, no death payload', (
   assert.equal(restore(bt.checkpoint()).digest(), bt.digest());
   assert.equal(kinds(run(bt, 10), 'event').length, 0);
 });
+
+// The same status payload can be attached on contact; the original entity need not remain alive.
+test('E05B-D5 contact DoT persists after consume and restores deterministically', () => {
+  const bt = battle({ squad: 'bsquad:raid', stage: { speed: 0, foes: [{ z: 0.5, x: 0, def: 'bfoe:contact-dot' }] } });
+  const first = run(bt, 1);
+  assert.ok(kinds(first, 'contact').some(c => c.ok));
+  assert.equal(foeRec(bt, 'bfoe:contact-dot').length, 0);
+  const copy = restore(bt.checkpoint());
+  const after = run(bt, 200);
+  const dot = kinds(after, 'loss').filter(c => c.unit.startsWith('s:'));
+  assert.ok(dot.length >= 3, 'periodic damage persists after source consume');
+  assert.ok(dot.every(c => near(c.raw, 4 * 0.05)));
+  assert.equal(kinds(after, 'contact').length, 0);
+  assert.deepEqual(run(copy, 200), after);
+  assert.equal(copy.digest(), bt.digest());
+});
