@@ -315,3 +315,22 @@ test('E05B-D5 contact DoT persists after consume and restores deterministically'
   assert.deepEqual(run(copy, 200), after);
   assert.equal(copy.digest(), bt.digest());
 });
+
+test('E05B-D6 lethal contact stops collateral events after C1 wipe and restores terminal state', () => {
+  const bt = battle({ squad: 'bsquad:one', stage: { speed: 0, foes: [
+    { z: 0.4, x: 0, def: 'bfoe:brute' },
+    { z: 0.5, x: 0, def: 'bfoe:contact-exploder' },
+    { z: 2.8, x: 0, def: 'bfoe:post' },
+  ] } });
+  const cs = run(bt, 1);
+  assert.equal(bt.result().outcome, 'lost');
+  assert.equal(bt.result().cause, 'wipe');
+  assert.equal(kinds(cs, 'contact').filter(c => c.ok).length, 2, 'exploder contact was accepted');
+  assert.equal(foeRec(bt, 'bfoe:contact-exploder').length, 0, 'consumption still settles');
+  assert.equal(kinds(cs, 'event').length, 0, 'no new collateral after confirmed wipe');
+  assert.equal(bt.state().stats.events, 0);
+  assert.deepEqual(bt.state().deferred, []);
+  const post = ent(bt, foeRec(bt, 'bfoe:post')[0].l2);
+  assert.equal(post.hp, post.maxHp, 'no collateral damage after wipe');
+  assert.equal(restore(bt.checkpoint()).digest(), bt.digest());
+});
