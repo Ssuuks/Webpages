@@ -6,8 +6,8 @@
   "scope": "normal parade float concept plus two corrupted outer shell illustrations of same entity; no new mechanics or production sprites",
   "sourceCommit": "13dbb09298028708dc37479c1a4111f94c7166b8",
   "sourceCanon": "squad/work/base-remaster/bosses/parade.md",
-  "designStatus": "v01_retained_v03_pending_user_selection",
-  "adoptedDesignSlots": 0,
+  "designStatus": "adopted_representative_designs",
+  "adoptedDesignSlots": 2,
   "independentDeliveryCount": 0,
   "productApplied": false,
   "references": [
@@ -122,8 +122,8 @@
       "sceneIDs": [],
       "visibility": "authoring-only; C2-P06 exclusive concept",
       "spoiler": "No C1 reveal, human face, new dialogue, survival, driver, separate persona or exposed core.",
-      "reviewStatus": "user liked this concept and requested separate more imposing final boss",
-      "adoptionStatus": "retain_by_user_feedback",
+      "reviewStatus": "base festive outer shell retained by user; final outer shell v04 adopted separately as same entity",
+      "adoptionStatus": "adopted_by_user",
       "deliveryStatus": "standalone representative concept only; no production sprite or runtime mapping",
       "productApplied": false
     },
@@ -208,16 +208,60 @@
       "sceneIDs": [],
       "visibility": "authoring-only; C2-P06 exclusive concept",
       "spoiler": "No C1 reveal, human face, new dialogue, survival, driver, separate persona or exposed core.",
-      "reviewStatus": "visual check passed; grotesque revision requested by user; final adoption pending",
-      "adoptionStatus": "candidate",
+      "reviewStatus": "historical grotesque proposal superseded by user-adopted v04",
+      "adoptionStatus": "superseded_candidate",
       "deliveryStatus": "standalone representative concept only; no production sprite or runtime mapping",
+      "productApplied": false
+    },
+    {
+      "assetId": "br_bv_parade_final_boss_v04",
+      "character": "parade",
+      "productId": "boss_parade",
+      "purpose": "adopted warped final outer shell standalone concept",
+      "path": "squad/art-concepts/br-boss/parade/parade-final-boss-v04.webp",
+      "convertedPath": "squad/art-concepts/br-boss/parade/parade-final-boss-v04.webp",
+      "dimensions": {
+        "width": 1199,
+        "height": 1312
+      },
+      "bytes": 684214,
+      "sha256": "2fc7160f91a673f210bebd681d7e3a5023e43531db40a8cb3f0d4cd875bd2b30",
+      "gitBlobSha": "d08ea7753d2cbf6b6e4c4448d76539d06497e709",
+      "originalPath": "generated_images/exec-1cd12428-e5fb-4df1-aadd-6339a28bdab1.png",
+      "originalBytes": 3106359,
+      "originalSha256": "171c3d33ad1a6ba6b3689e2af7b967584bb9ec5bd9c756e4e439bc3849f7d773",
+      "originalStatus": "full-resolution ImageGen PNG retained outside GitHub PR",
+      "convertedStatus": "WebP quality 95; decoded and SHA-256 verified locally",
+      "sourceStatus": "new ImageGen standalone illustration; existing approved identity preserved",
+      "appearanceReference": [
+        "squad/art-concepts/br-boss/parade/parade-final-boss-v01.webp",
+        "squad/art-concepts/br-boss/parade/parade-final-boss-v03.webp",
+        "squad/art-concepts/br-boss/gomgom/gomgom-normal-mascot-v01.webp"
+      ],
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "huge fixed yellow bulb smile, spiral eye and small offset bulb eye",
+      "pose": "asymmetric crooked mobile stage, two uneven spiral wheels",
+      "props": [
+        "five brass horn speakers",
+        "flower garlands",
+        "two visible wheels",
+        "single cord-suspended waving mascot"
+      ],
+      "outfit": "rose-cream stage fabric, gold/brass, dark faceplate, localized orange fire and purple fissures",
+      "sceneIDs": [],
+      "visibility": "authoring-only; C2-P06 exclusive concept",
+      "spoiler": "C2-P06 exclusive; no human identity, driver, separate persona, exposed interior or core",
+      "reviewStatus": "2026-12-12 user explicitly adopted latest redesign",
+      "adoptionStatus": "adopted_by_user",
+      "deliveryStatus": "standalone representative concept only; not production sprite or runtime mapping",
       "productApplied": false
     }
   ],
   "hold": [
-    "User final selection of v03; actual scene/runtime mapping",
+    "Actual scene/runtime mapping and production delivery pending",
     "No independent parade SVG exists on pinned main; procedural source and screenshots directly checked",
     "Production sprites and mobile validation deferred"
   ],
-  "conceptStatus": "v01 retained by user, v02 historical comparison, v03 final boss candidate awaiting user decision; product not applied."
+  "conceptStatus": "v01 festive outer shell retained and v04 final warped outer shell adopted by user; v02/v03 historical; product not applied."
 }

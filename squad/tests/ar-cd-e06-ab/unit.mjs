@@ -161,3 +161,53 @@ test('AB10 saw loss guard preserves special at identical first loss',()=>{
   assert.equal(a.sp.length,0);
   assert.equal(b.sp.length,1);
 });
+
+const flameKey = lv => 'l2ability:ally-special-flame' + (lv===1?'':'-lv'+lv);
+const flameStat = bt => {
+  const src=bt.state().forces.sources[0];
+  return bt.l2view().ledger()[src.l2].byAbility[slot(bt,src.l2).ability] ?? {activations:0,hits:0,damage:0};
+};
+const addLv = (bt,kind,lv) => {
+  for(let i=1;i<lv;i++) assert.ok(bt.command({kind:'levelSpecial',special:'bspecial:'+kind}).ok);
+};
+const hpByFoe = bt => bt.state().foes.active.map(f=>bt.l2view().entity(f.l2).hp);
+for(const lv of [1,2,3]) test('AB11 flame Lv'+lv+' actual activation, multiple area pulses and two distinct enemies damaged',()=>{
+  const stage={foes:[{...post,x:-1},{...post,x:1}]};
+  const control=make({stage,squad:'bsquad:ab-rifle'});
+  const bt=make({stage,squad:'bsquad:ab-rifle',loadout:{specials:['bspecial:flame']}});
+  addLv(bt,'flame',lv);
+  run(control,360);
+  const cues=run(bt,360),src=bt.state().forces.sources[0],id=flameKey(lv);
+  assert.equal(slot(bt,src.l2).ability,id);
+  const stat=flameStat(bt);
+  assert.ok(stat.activations>0 && stat.damage>0,JSON.stringify(stat));
+  // A single victim could take at most 5 hits per activation; more requires actual area hits.
+  assert.ok(stat.hits>5*stat.activations,JSON.stringify(stat));
+  const baseline=hpByFoe(control), actual=hpByFoe(bt);
+  assert.equal(actual.length,2);
+  assert.ok(actual.every((hp,i)=>hp<baseline[i]),JSON.stringify({actual,baseline}));
+  assert.ok(cues.some(c=>c.kind==='allied'&&c.ability===id&&c.ok));
+  assert.ok(!cues.some(c=>c.kind==='allied'&&c.ability===id&&c.reason==='invalid-aim'));
+  const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
+  assert.deepEqual(run(bt,180),run(copy,180));assert.equal(bt.digest(),copy.digest());
+});
+test('AB12 flame point range excludes body-edge-only targets; eligible near target still attacked',()=>{
+  const far=[{...post,z:21,x:-0.5,def:'bfoe:ab-wide'},{...post,z:21,x:0.5,def:'bfoe:ab-wide'}];
+  const opts={squad:'bsquad:ab-rifle',loadout:{specials:['bspecial:flame']}};
+  const none=make({...opts,stage:{foes:far}});
+  const emptyCues=run(none,360);
+  assert.equal(flameStat(none).activations,0);
+  assert.ok(!emptyCues.some(c=>c.kind==='allied'&&c.ability===flameKey(1)),'invalid centre should not be queued');
+  const bt=make({...opts,stage:{foes:[post,...far]}});
+  const cues=run(bt,360);
+  assert.ok(flameStat(bt).activations>0&&flameStat(bt).damage>0);
+  assert.ok(!cues.some(c=>c.kind==='allied'&&c.ability===flameKey(1)&&['invalid-aim','out-of-range'].includes(c.reason)));
+  const exact=make({...opts,stage:{foes:[{...post,z:20}]}});
+  run(exact,360);assert.ok(flameStat(exact).activations>0);
+});
+for(const kind of ['sniper','rocket']) test('AB13 '+kind+' entity-target execution remains functional',()=>{
+  const bt=make({stage:{foes:[post]},loadout:{specials:['bspecial:'+kind]}});
+  run(bt,360);
+  const stat=flameStat(bt);
+  assert.ok(stat.activations>0&&stat.damage>0,JSON.stringify(stat));
+});

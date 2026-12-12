@@ -1,0 +1,40 @@
+{
+  "workId": "AP3·4-P06",
+  "world": "C1-P06",
+  "kind": "representative-concept",
+  "baseSha": "9d926451077acb64c3234c78fb5d74e49284e8ee",
+  "entries": [
+    {
+      "subjectId": "world",
+      "file": "midnight-park-keyvisual-v01.webp",
+      "combatId": null,
+      "assetKeys": [
+        "background.c1-p06.park"
+      ],
+      "status": "ADOPTED",
+      "sha256": "0d02b9ff9be6ed75ba527dc76f1cbe8ea32ee41d56085d32a3f9350235e54ae7",
+      "referenceOnly": true
+    },
+    {
+      "subjectId": "miniboss",
+      "file": "conductor-miniboss-v01.webp",
+      "combatId": null,
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "a4b99b089231952faade48e3e25e384938dd12bb23afa421b6d7dfd02b36a230",
+      "combatIdStatus": "UNCONFIRMED",
+      "placementStatus": "PROPOSED_P06",
+      "mechanic": "지휘봉 내려찍기·휘두르기 후보; ID·공격 방식·수치·배치 미확정"
+    },
+    {
+      "subjectId": "thief",
+      "file": "thief-concept-v01.webp",
+      "combatId": "elite:thief",
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "41b8a1614dc633526bed65804a8b8a8e8dd8634a6d47a61c482ad9b9c45199a4",
+      "placementStatus": "PROPOSED_P06",
+      "mechanic": "기존 미통과 덧셈 게이트 수치 감소 재사용; 레벨·assetKey 미확정"
+    }
+  ]
+}

@@ -10,8 +10,8 @@ import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
 import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
 import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH } from './geometry.js';
 
-export const BATTLE_RULES_VERSION = 4;
-export const BATTLE_SCHEMA_VERSION = 2;
+export const BATTLE_RULES_VERSION = 5;
+export const BATTLE_SCHEMA_VERSION = 3;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;
 export const MAX_SHOTS = 12;
@@ -23,7 +23,7 @@ if (!(SQUAD_R_CAP <= ROAD / 3)) throw new Error('SQUAD_R_CAP exceeds ROAD/3');
 export const SHAPE_CAPS = Object.freeze({ squad: 3, boss: 4, prop: 4, foe: 1 });
 export const LOSS_UNITS = Object.freeze(['hit', 'activation', 'own', 'inherit']);
 export const THREATS = Object.freeze(['normal', 'heavy']);
-export const TARGET_POLICIES = Object.freeze(['nearest', 'frontmost', 'highestHp', 'densest']);
+export const TARGET_POLICIES = Object.freeze(['nearest', 'frontmost', 'highestHp', 'densest', 'highestTier', 'valueTarget']);
 /** Most levels a special or a modifier can declare (CD-E05-A, provisional). */
 export const MAX_LEVEL = 10;
 /** Modifier owners in their fixed contribution order inside one bmod (§7.6): kit passive, command, skill timer. */
@@ -148,7 +148,7 @@ const battleRules = {
   bpropMove: { sway: { amp: pos(4), period: num({ min: 0.2, max: 60 }) }, roll: { speed: pos(100) } },
   // troops: gain path; special: acquisition rules; lose: a lucky-box blank that costs n soldiers (BS gate arithmetic,
   // no combat pipeline); none: an empty box.
-  breward: { troops: { n: count1 }, special: { special: ref('bspecial') }, lose: { n: count1 }, none: {} },
+  breward: { troops: { n: count1 }, special: { special: ref('bspecial') }, lose: { n: count1 }, none: {}, external: { key: str } },
   bfacBehavior: {
     attack: { minRange: opt(pos(60)), mark: opt(num({ min: 0.05, max: 60 })), markFirst: opt(bool) },
     barricade: {},
@@ -191,10 +191,22 @@ function semanticWeapon(w, { fail }) {
     if (a[i].value < a[i - 1].value) fail('shotAttack.' + i + '.value', 'MONOTONIC', 'per-shot attack must not decrease with N');
   }
 }
+// Optional only for older fixture/definition inputs; production C requires complete classification.
+export const TARGET_TAGS = Object.freeze(['melee','fast','ranged','tank','support','explosive','summon','control','area','burrow','drain','obstacle','reward']);
+const targetFields = { tier: opt(num({ count: true, min: 1, max: 5 })),
+  tags: opt(arr(enm(TARGET_TAGS), 1, TARGET_TAGS.length)), targetPriority: opt(num({ count: true, min: 0, max: 100 })) };
+function semanticTarget(d, { fail }) {
+  const n = ['tier','tags','targetPriority'].filter(k => d[k] !== undefined).length;
+  if (n !== 0 && n !== 3) fail('tier', 'REQUIRED', 'tier, tags and targetPriority must be supplied together');
+  if (d.tags && new Set(d.tags).size !== d.tags.length) fail('tags', 'RANGE', 'unique target tags');
+}
 function semanticProp(p, { fail }) {
+  if (p.reward?.kind === 'external' && (!p.reward.key.length || p.reward.key.length > 64)) fail('reward.key', 'RANGE', 'external reward key 1..64 chars');
   if (p.cycle && !(p.cycle.open < p.cycle.period)) fail('cycle.open', 'RANGE', 'a shutter is open for part of its period');
 }
-function semanticBoss(b, { fail }) {
+function semanticBoss(b, ctx) {
+  semanticTarget(b, ctx);
+  const { fail } = ctx;
   for (let i = 1; i < b.phases.length; i++) if (!(b.phases[i].below < b.phases[i - 1].below)) fail('phases.' + i + '.below', 'RANGE', 'phase thresholds strictly decrease');
   b.patterns.forEach((p, i) => {
     if ((p.kind === 'summon') !== (p.foe !== undefined)) fail('patterns.' + i + '.foe', 'REQUIRED', 'summon patterns (only) name a foe');
@@ -221,16 +233,16 @@ export const battleContracts = Object.freeze({
       pool: opt(obj({ exclude: arr(str, 1, 16) })) } },
     // abilities: L2 auto slots (ranged shots; same-team heal/support with an L2 friendly filter). move: BE intent rule
     // (absent = walk). evade: periodic sidestep (ai stream). death: payload/children at the L2 kill point.
-    bfoe: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
+    bfoe: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
       contact: obj({ ability: str, reach: pos(8), events: opt(arr(obj({ ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) }), 1, 4)) }), abilities: opt(arr(str, 0, 4)), move: opt(rule('bfoeMove')),
       evade: opt(obj({ every: num({ min: 0.1, max: 60 }), dx: pos(4) })), death: opt(arr(rule('bdeath'), 1, 4)),
       // drain (thief): the nearest add cell of an uncrossed gate row within reach loses frac x |base value| per second.
-      drain: opt(obj({ reach: pos(30), frac: num({ min: 0, max: 10 }) })) } },
+      drain: opt(obj({ reach: pos(30), frac: num({ min: 0, max: 10 }) })) }, semantic: semanticTarget },
     // contact.every: a persistent hazard (saw) bites again every `every` s instead of being consumed. trigger: a mine/
     // boulder telegraphs at `dist` and fires its event ability at its own point after `warn` (then it is removed).
     // reward: crate (troops) / cage (special) granted to the squad when an allied source destroys it.
-    bprop: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), halfZ: pos(8), attack: pos(MAX_MAGNITUDE),
-      contact: opt(obj({ ability: str, reach: pos(8), every: opt(num({ min: 0.1, max: 60 })) })), death: opt(obj({ ability: str, attack: pos(MAX_MAGNITUDE), kind: str })),
+    bprop: { fields: { targetPriority: targetFields.targetPriority, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), halfZ: pos(8), attack: pos(MAX_MAGNITUDE),
+      contact: opt(obj({ ability: str, reach: pos(8), every: opt(num({ min: 0.1, max: 60 })) })), death: opt(obj({ ability: str, attack: pos(MAX_MAGNITUDE), kind: str, extra: opt(arr(obj({ ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) }), 1, 3)) })),
       hittable: opt(bool), move: opt(rule('bpropMove')),
       // cycle (shutter): open (shots and the squad pass) for the first `open` s of every `period`, shifted by offset.
       cycle: opt(obj({ period: num({ min: 0.2, max: 60 }), open: num({ min: 0.05, max: 60 }), offset: opt(num({ min: 0, max: 60 })) })),
@@ -239,16 +251,16 @@ export const battleContracts = Object.freeze({
     // Floor zone (fire / poison fog / floor): while the squad centre is inside the stage rectangle, the zone source
     // activates its target ability on the squad body every `every` s (L2 owns damage/status).
     bzone: { fields: { label: str, ability: str, attack: pos(MAX_MAGNITUDE), every: num({ min: 0.1, max: 60 }) } },
-    bboss: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), attack: pos(MAX_MAGNITUDE),
-      slots: arr(slotRow, 0, 8), move: opt(obj({ speed: pos(100) })), gap: opt(num({ min: 0, max: 60 })),
-      phases: arr(obj({ below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), rate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
+    bboss: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), attack: pos(MAX_MAGNITUDE),
+      slots: arr(slotRow, 0, 8), move: opt(obj({ speed: pos(100), approach: opt(pos(100)) })), clash: opt(str), gap: opt(num({ min: 0, max: 60 })),
+      phases: arr(obj({ below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), rate: opt(num({ min: 0.1, max: 10 })), moveRate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
       patterns: arr(obj({ role: str, every: num({ min: 0.1, max: 600 }), warn: num({ min: 0, max: 60 }), kind: opt(enm(PATTERN_KINDS)),
         repeat: opt(obj({ count: num({ count: true, min: 2, max: 8 }), gap: num({ min: 0.05, max: 10 }) })), weight: opt(num({ min: 0.01, max: 100 })),
         foe: opt(ref('bfoe')), count: opt(num({ count: true, min: 1, max: 8 })), spread: opt(pos(4)),
         // line (summon only): `rows` rows `dz` apart, each leaving `gaps` slots empty (drawn at resolution).
         line: opt(obj({ gaps: num({ count: true, min: 0, max: 7 }), rows: opt(num({ count: true, min: 1, max: 3 })), dz: opt(pos(4)) })) }), 0, 8),
       // stagger (legacy clash knockback): `damage` taken -> `time` s without movement / pattern starts, pushed `push` m.
-      stagger: opt(obj({ damage: pos(MAX_MAGNITUDE), time: num({ min: 0.05, max: 30 }), push: opt(num({ min: 0, max: 20 })) })) }, semantic: semanticBoss },
+      stagger: opt(obj({ damage: pos(MAX_MAGNITUDE), time: num({ min: 0.05, max: 30 }), push: opt(num({ min: 0, max: 20 })), contactOnly: opt(bool) })) }, semantic: semanticBoss },
     // levels: lv 2.. overrides (ability of the same role, attack scale); fallback: troops granted when an acquisition
     // cannot add or level the special (cap reached / max level), else the acquisition is refused.
     bspecial: { fields: { label: str, ability: str, role: str, policy: enm(['auto', 'targeted']), select: opt(enm(TARGET_POLICIES)), attackScale: pos(1000),
@@ -371,6 +383,7 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
       const da = ab('bprop', p.id, 'death.ability', p.data.death.ability);
       // §6.13: event ability has no source-bound schedule, so the temporary source can be removed at once.
       if (!eventShape(da)) fail('bprop', p.id, 'death.ability', 'event ability must be non-target, burst 1 and fixed-anchor');
+      for (const e of p.data.death.extra ?? []) if (!eventShape(ab('bprop', p.id, 'death.extra', e.ability))) fail('bprop', p.id, 'death.extra', 'event ability must be non-target, burst 1 and fixed-anchor');
     }
     if (p.data.trigger && !eventShape(ab('bprop', p.id, 'trigger.ability', p.data.trigger.ability))) fail('bprop', p.id, 'trigger', 'trigger ability must be non-target, burst 1 and fixed-anchor');
     if (p.data.reward && p.data.hittable === false) fail('bprop', p.id, 'reward', 'a reward prop must be hittable');
@@ -383,6 +396,15 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
   }
   for (const x of b.list('bboss')) {
     for (const s of [...x.data.slots, ...x.data.phases.flatMap(p => p.slots)]) ab('bboss', x.id, 'slots', s.ability);
+    if (x.data.clash !== undefined) {
+      for (const slots of [x.data.slots, ...x.data.phases.map(p => p.slots)]) {
+        const slot = slots.find(s => s.role === x.data.clash);
+        if (!slot || slot.auto) fail('bboss', x.id, 'clash', 'manual clash role must exist in every phase');
+        const a = ab('bboss', x.id, 'clash', slot.ability);
+        if (a.targeting.mode !== 'target' || a.filter !== 'hostile' || a.delivery.kind !== 'instant') fail('bboss', x.id, 'clash', 'instant hostile target ability required');
+      }
+    }
+    if (x.data.stagger?.contactOnly && x.data.clash === undefined) fail('bboss', x.id, 'stagger', 'contact-only stagger requires clash');
     const roles = new Set(x.data.slots.map(s => s.role));
     for (const p of x.data.patterns) if (!roles.has(p.role) && !x.data.phases.some(ph => ph.slots.some(s => s.role === p.role))) fail('bboss', x.id, 'patterns', 'pattern role has no slot ' + p.role);
     // V1-05 / E05-B telegraph contract: a telegraph fixes its point (and the boss origin, which holds still while a
@@ -447,7 +469,7 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
   for (const x of b.list('bpolicy')) { if (policies[x.data.ability]) fail('bpolicy', x.id, 'ability', 'one policy per ability'); policies[x.data.ability] = Object.freeze({ ...x.data }); }
   // Contact abilities (§6.10) mark their loss units as contact for the stage-2 contribution (data, no ID branch).
   const contacts = new Set([...b.list('bfoe').map(f => f.data.contact.ability), ...b.list('bprop').filter(p => p.data.contact).map(p => p.data.contact.ability),
-    ...b.list('bboss').flatMap(x => x.data.patterns.filter(p => p.kind === 'charge').flatMap(p => [...x.data.slots, ...x.data.phases.flatMap(ph => ph.slots)].filter(s => s.role === p.role).map(s => s.ability)))]);
+    ...b.list('bboss').flatMap(x => [...x.data.patterns.filter(p => p.kind === 'charge').map(p => p.role), ...(x.data.clash ? [x.data.clash] : [])].flatMap(role => [...x.data.slots, ...x.data.phases.flatMap(ph => ph.slots)].filter(s => s.role === role).map(s => s.ability)))]);
   // Same-stage contributions follow the catalog declaration order (canonical id order), then MOD_OWNERS (§7.6).
   const modOrder = Object.fromEntries(b.list('bmod').map((m, i) => [m.id, i]));
   return Object.freeze({ profile, l2: c, battle: b, affinity, policies: Object.freeze(policies), roleTables: Object.freeze(roleTables),

@@ -8,6 +8,8 @@ const SHELL = [
   './assets/catalog/compile.js', './assets/catalog/sample-schema.js', './assets/catalog/sample-data.js',
   './assets/catalog/battle-common.js',
   './assets/catalog/battle-allies.js',
+  './assets/catalog/battle-foes.js',
+  './assets/catalog/battle-field.js',
   './assets/persistence/envelope.js', './assets/persistence/repository.js', './assets/persistence/idb.js',
   './assets/kernel/hash.js', './assets/kernel/rng.js', './assets/kernel/math.js', './assets/kernel/contracts.js',
   './assets/battle/geometry.js', './assets/battle/terrain.js', './assets/battle/motion.js', './assets/battle/state.js', './assets/battle/slots.js', './assets/battle/step.js', './assets/battle/turn-context.js',
