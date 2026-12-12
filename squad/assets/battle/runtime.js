@@ -447,6 +447,8 @@ function runtime(cfg, content, st0, l20, ports) {
     // collateral events, which are still drained in this barrier. Separate death payloads cannot double-fire.
     if (barrier(() => {
       BE.consumeAndCull(ctx); BF.consumeAndCull(ctx);
+      // The direct contact loss has already settled, including revive/wipe. No new effects after a wipe.
+      if (sq.wiped) return;
       for (const p of contactEvents) { if (eventsThisTick >= EVENT_BUDGET) followups.push(p); else runEvent(p); }
     })) return end();
     BA.sync(ctx); // R9'
