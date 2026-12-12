@@ -21,10 +21,16 @@ const before = (a, b) => {
 };
 /** highestTier: tier -> priority -> distance -> id. valueTarget: explicit priority -> distance -> id.
  *  Metadata is resolved only for these opt-in policies; old targeting behaviour is unchanged. */
-export function pickTarget(origin, candidates, range, policy, metadata = () => UNCLASSIFIED) {
+/** Match the actual L2 activation contract: point aims use the exact centre,
+ *  entity aims keep body reach. Self/forward availability keeps existing reach. */
+export function inTargetRange(origin, e, range, mode = 'target') {
+  if (mode === 'point') return Math.hypot(e.x - origin.x, e.z - origin.z) <= range;
+  return reach(origin.x, origin.z, e.x, e.z, e.r, e.circles) <= range;
+}
+export function pickTarget(origin, candidates, range, policy, metadata = () => UNCLASSIFIED, mode = 'target') {
   let best = null, key = null;
   for (const e of candidates) {
-    if (reach(origin.x, origin.z, e.x, e.z, e.r, e.circles) > range) continue;
+    if (!inTargetRange(origin, e, range, mode)) continue;
     const d = near(origin.x, origin.z, e.x, e.z, e.circles);
     const dense = () => -candidates.reduce((n, o) => n + ((o.x - e.x) ** 2 + (o.z - e.z) ** 2 <= DENSE_R * DENSE_R ? 1 : 0), 0);
     const m = policy === 'highestTier' || policy === 'valueTarget' ? metadata(e.id) : null;

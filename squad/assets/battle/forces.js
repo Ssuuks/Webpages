@@ -173,7 +173,7 @@ const candidates = (ctx, ability, foes) => {
 function aimOf(ctx, k, a, foes) {
   const mode = abilityOf(ctx, a.ability).targeting.mode;
   if (mode !== 'target' && mode !== 'point') return {};
-  const t = pickTarget(ctx.l2.entity(k.l2), candidates(ctx, a.ability, foes), rangeOf(ctx, a.ability), a.aim ?? 'nearest', id => targetMetadata(ctx, id));
+  const t = pickTarget(ctx.l2.entity(k.l2), candidates(ctx, a.ability, foes), rangeOf(ctx, a.ability), a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
   return !t ? null : mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
 }
 /** Activation condition of a kit (§6.9 grade C): resource ready, then the auto condition. */
