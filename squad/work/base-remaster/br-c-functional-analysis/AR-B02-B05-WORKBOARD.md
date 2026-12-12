@@ -1,0 +1,83 @@
+# AR-I-B02–B05 — serialized integration board
+
+Base `34b9e06e357cff1d7ac72ed2686a03e3307a0848` (contains B01 #287 and P01 #288). Frozen analysis `852774c98665797137cc8087a9433403dfa4b3c1`, execution oracle `c8e037a9b3da520f09ee154a573154ffab7cd5df`. M02 #289 is not a prerequisite for fixture-backed composition. No merge authorized.
+
+| Phase | Acceptance condition | State |
+|---|---|---|
+| 0 | Pin base/oracle; inventory owner fields, call-sites, order, and B01 review gates | baseline inputs pinned; manifests below |
+| 1 B02 | Live weapon/projectile replacement, damage command boundary, ordered parity | live extracted; fast parity PASS; boundary closure open |
+| 2 B03 | Gate/hazard replacement, boundary cases and accumulated parity | live extracted; fast parity PASS; boundary closure open |
+| 3 B04 | Enemy/boss replacement, bound contact resolver, behavior and accumulated parity | live extracted; fast parity PASS; boundary closure open |
+| 4 B05 | Kit/special replacement, ordered effects, projection fixture and accumulated parity | live extracted; M02 consumer tested; boundary closure open |
+| 5 | Actual call/mutation evidence, independent-oracle replays, requirements trace and performance | in progress |
+| 6 | Mode/application handoff and single unmerged PR; exact light CI | pending |
+
+## Shared inputs and writes
+
+- `fireLv`: B02 reads effective power; battle initialization and G02 permanent-growth modifier provide it. G02 still writes during legacy endless initialization; no progression code in B02.
+- `params`: read-only stage configuration from mode generation; G02 replaces it on segment transition, not a shared mutable B-owned object.
+- `bossHp`, `bossRef`: B04 arena initialization inputs; G01/G02/G03 and calibration provision them, B04 owns live `boss.hp`.
+- `refFire`, `refMul`: inputs to enemy scaling; G module provisions, B04 consumes without changing. `mode` is selected by G mode at initialization, not by battle submodules.
+- `blastNow`: synchronous damage context, not an independent progression or saved-state authority. B04 consumes it at mole protection boundary. Existing blast trace/hash must be preserved.
+- K01 owns RNG math, session owns cursor. T01's `noFx/fxChainN/hornSafe` are synchronous transient guards to isolate per state; do not serialize executable providers or restart a draw. Telemetry remains P02.
+- B01 main contract stays authoritative: 03 arena, 04 gates/environment, 05 enemies/effects, 06 facility then hero, 07 budget/fire/bullets/special/boss. Cross-boundary commands remain synchronous; preserve guard → frost rounds → early shatter → medic capture → absorption/breach → loss → late shatter/heal.
+- P2-1 raw mode context stays a G02/G03 gate; P2-2 side effects must retain exact legacy order; P2-3 needs a bound injectable contact resolver before B04; P2-4 fields above plus T01 caller and write verification. T01 lexical inventory is not proof that a call executed.
+
+## Integration checkpoint (not acceptance or merge approval)
+
+The four replacements are live through core.step/BattleStep, not a parallel test-only engine. See [70 owned IDs and evidence](AR-B02-B05-REQUIREMENTS.md). B02 projectiles/weapon curves, B03 gate/hazard, B04 opponent/boss, B05 kit/special keep their original evaluation order. Numeric combat/weapon/foe data moved into combat-tuning plus validated profiles. B01 step owns ordering; direct imports from a battle owner into core, G/M packages, browser or test fixtures are prohibited. B01 now owns ID allocation; transient blast/penetration/horn recursion guards are per session outside snapshots. Ordinary save shapes and SIM11 are unchanged. Optional projected kit metadata is serialized by the BattleState snapshot and consumed on this composition path only.
+
+### Evidence already executed
+
+- Package staging: B02 fast native differential, then cumulative B03, B04 and B05 fast differential each gave 19 cases / 11,130 comparisons / 19 restorations, unchanged tick trace, with targeted units before continuing to the next checkpoint. Cumulative functional smoke passing is not owner-contract closure.
+- Full native `node squad/tests/ar-combat/parity.mjs <clean oracle>`: 28 cases, 82,361 ticks, 28 restorations; hash/event/cursor every tick, snapshots at events and fixed intervals; normal/learning/patrol campaign, endless builds and fixed/legacy/repair raids. No-op firing substitution diverges. Full-step scenarios do not individually trigger every special branch.
+- `boundaries.mjs <clean oracle>`: 26 fixtures, 8,765 exact snapshots and event/cursor comparisons. All nine hero activations, five gate cases, 12 boss starts, `slamWarn/slam`, charge, roll, fire and raid-independent boss behavior. An observed event is not proof of the complete modifier matrix.
+- `projection.mjs <clean #289 checkout>` at `730ed885dc72755287b4af851e87dfb3c33385f0`: 18 actual BattleStep fixtures, 7,560 ticks. Campaign/endless projection consumed; event/snapshot/hash parity with the same legacy kit. Unit tests also mutate projected stat and duration and observe different live effects, and validate restore. No G03 or A01 product admission claim.
+- Native K01: SIM11 campaign 40/40, aggregate 4115398684; B01 five-mode restore/interleave; active damage/contact/skill slot mutation evidence. Light local units 57/57 and kits/DR 26/26; source-location-only original assertions reviewed/re-run (4/4). Old TODO thresholds stay TODO; selected legacy statistical checks are not an acceptance gate.
+- Performance sample compares prepared main and candidate on the same inputs. 29,400 ticks/side per sample; concurrent-work runs were noisy with differing directions, so no no-regression claim before isolated follow-up. Use `perf.mjs <clean main>`.
+
+### Owner handoff / open gates
+
+| Owner | Public surface and exact remaining gate |
+|---|---|
+| B01 / B02 | B01 `BattleStep` connects phase 07 shots and bullets. B04 owns target damage/slow/movement; B03 owns acid on obstacles; B02 still reads legacy target handles and writes some status/effect counters through compatibility objects. Move remaining writes to named commands, verify sealed ownership and exact replay. |
+| B03 | Phase 04 rows use narrow gate commands; wall, mine, rolling barrel, flame, pool and related paths still have legacy owner bridges. G01/G02 own placement and learned hazard rules, never move RNG/effect changes into generation. |
+| B04 | Contact resolver uses the composed registry. Preserve exact counter → bite → base/bomb/cart → guard/frost/early action/flame → medic capture → absorption/breach action → lose → late shatter/heal. Arena/pattern/bonus extensions connected but legacy G02/G03 providers still contain unapplied typed fact/admission boundaries. |
+| B05 / M02 | Optional `projectedLoadout` in campaign/endless factories; B05 consumes kit stat/charge floor/duration/cooldown/support chance with existing star/resonance rules. Phase 06/07 action hooks. Legacy character initialization and some effect IDs/party compatibility remain until full Catalog/A01 assembly; G03 must choose defense roster. |
+| G01 | B01 stage/in-flight snapshots, normal stage result and boss placement unchanged. Stage generation, learning, calibration data and its ambient caches stay G01. |
+| G02 | Arena context, mode-generation facts, selected relics, warmup/offer and endless ledger stay in core compatibility. Boss death delegates to `finishEndlessBoss` (mode port), which does not persist permanent awards. Move dedicated mode providers to G02 and prove segment transitions and all relevant variants before deleting this bridge. |
+| G03 | Facility stage order unchanged. Existing absorption function still mutates facility durability as part of G03 compatibility; breach action is now distinct. G03 retains proven direct/fixed/repair paths and D8 statistical gate. |
+| P01/A01 | Existing snapshot/restore round-trips projected fields; P01 owns digest/session envelope and A01 owns admission/checkpoint. No permanent settlement as a side effect of battle. Integration with actual A01 repository is not implemented here. |
+| P02 | Telemetry is still bridged in named places but some combat rules directly write legacy stats (kill/heal/flips etc.). Finish owner port without moving order-sensitive reads or mutating old receipts. |
+
+B01 review dispositions: P2-3 injectable contact resolved/coordinator-tested; P2-4 field ownership recorded above; P2-2 early shatter and breach split at original positions, G03 absorption remains legacy; P2-1 raw modifier-provider contexts were narrowed in the later checkpoint below; internal compatibility still remains. T01 nested projectile/hazard/hero modifier sites are partially migrated, not an asserted 43/43. Current structural HOLD: full raw compatibility state is still passed into several active B owner functions, Catalog registries cover selected rule families rather than all legacy kit/attack decisions, and not every branch has individual evidence. No PR, merge, or G01–G03 integration approval until gates close.
+
+### Additional boundary pass before handoff
+
+- P02 compatibility commands now own healing, specials, casts, crates, flips, kill and arena counters; B04 commands apply acid damage/expiration, movement/chill/stun and target marks. B03/B05 commands own scenario prop, poison pool and flame creation. B02 commands own weapon rush and reschedule; B01 owns allocation and arena lifecycle. Any residual direct mode effects still fall under the HOLD above.
+- A projected actor with a new ID and a supported Catalog lead-kit reference can run the actual skill path; the unit asserts the new ID on the cast event and effects from projection, not an ID fallback. Projection still uses the admitted built-in kit behavior registry; a new behavior type requires an owner implementation.
+- Remaining next actions: close borrowed/mutable state views for affected effects (especially G02 cure/bolt/quasi-root state), branch-by-branch slot/behavior assertions, and isolate representative performance before judging. Do not restart the baseline or repeat long statistical balance tests.
+
+### Before-07:00 self-review checkpoint
+
+- Contact and mode modifier providers receive frozen scalar facts or bound commands, not a live battle, opponent, or squad object. Live fixtures check injection and the supplied fact shapes. B02/G02 cure accounting and bolt timer are now behind the compatibility port with the existing persisted fields.
+- B03 rolling-barrel updates, B04 pushed-target reset/direct facility boss damage, and B05 ember creation now run through their owners. Facility boss damage intentionally still bypasses the boss bonus budget.
+- Integration remains HOLD. Some active B02/B03/B04/B05 handlers still borrow a mutable full state, and parts of the elite/boss/effect registries still dispatch on legacy content IDs rather than Catalog behavior. These are implementation gaps, not just missing tests. No merged-product or G01–G03 promotion claim.
+
+- Verified code tree (before this documentation-only update): 28 frozen-oracle cases / 82,361 ticks / 28 restorations; 29 boundary cases / 8,779 ticks; 18 real M02 cases / 7,560 ticks; 58 local light units; 26 legacy kit/defense regressions; T01 SIM11 campaign aggregate 4115398684 (40/40); B01 same-mode interleave and no-op mutation detection. No GitHub PR CI on this unsubmitted branch.
+- Isolated performance comparison: Node v24.24.0, one CPU, 9 interleaved baseline/candidate trials, 43,200 active ticks/side each for campaign and endless and 33,768 for defense; setup and post-result no-ops excluded. Median CPU cost in microseconds per tick (main → candidate): campaign 6.09→7.14, endless 6.73→7.81, defense 3.57→4.27. The absolute differences are under 1.1 microseconds here, but the measured increases are about 16–20%, with wide trial variation. This is not browser FPS evidence or a no-regression claim.
+
+
+### Independent review remediation (2026-12-12; HOLD)
+
+Source review: [#290 independent partial review](https://github.com/Ssuuks/Webpages/pull/290#issuecomment-7637496241), runtime base `b8fea23`. User authorized direct correction on this PR, not merge.
+
+| Finding | Implemented change | Remaining acceptance gate |
+|---|---|---|
+| P1-1 | `0b8c32e`: M02 support effect/params validated and preserved through battle admission, use and restore. Runtime lookup uses projected behavior, with legacy fallback for existing non-projected input. Rally/sniper parameters and campaign cheer duration consume projection. New-ID crit live-step unit and checkpoint continuation. | Elite and boss behavior/parameter Catalog migration, full M02 support variants, real projection.mjs using latest main/M02 and new-ID live cases. Existing legacy-only UI/auto-bot admissions and full hash/checkpoint semantics are not claimed migrated. |
+| P1-2 | `0b8c32e`: B03 weapon tier via B02 command; build gun level through named G02 temporary command; B05 drum fuse via B03, thaw via B04. Read-only foreign-state crate fixture. | Audit remaining direct mutable state/handles and actual B-owner boundary isolation, mode compatibility writes must have explicit named ownership. |
+| P1-3 | `f2fe8a5`: primary projectile impact dispatch after base hit on gate/prop/foe/boss routes. Frozen facts + bounded synchronous damage command; boss uses existing bonus budget. Expired command rejected; normal foe live mutation verified by CI unit. | Confirm semantic contract (first/overflow, lethal effect, boss budget, gate/prop timing), nested secondary hit effects and hazard/skill/special/boss provider commands. New command semantics are proposed for independent review; no new default provider or balance change. |
+
+Exact runtime `f2fe8a555e80b4539b762e0a6ac6945b70bf65cd`: [light CI 48892947400](https://github.com/Ssuuks/Webpages/actions/runs/48892947400), job 150363974145, syntax/import success, TAP 61 pass / 0 fail / 0 skipped, including three new unit cases. Supplemental V8 pre-commit syntax and focused support/crate checks passed. Prior 82,361/8,779/7,560 ticks, SIM11 and Node performance figures are historical b8fea23 evidence, not re-executed on this runtime. Local GitHub clone DNS failed; regular Node full differential, actual M02 projection, combined latest main, Chromium frame measurement remain HOLD. No oracle or golden values changed; projection comparison strips only representation metadata and explicitly asserts the metadata before comparison.
+
+Do not promote G01–G03 from this checkpoint. Close remaining B-side contracts and independent Node/Chromium checks, reconcile latest main/SW and synchronize product version at merge-prep. No merge without user approval.

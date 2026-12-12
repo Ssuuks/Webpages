@@ -75,11 +75,11 @@ export function padsUpdate(s, z0, emit) {
   }
 }
 export const MARK_AHEAD = 45;
-export function applyWinds(s, canPushFoe) {
+export function applyWinds(s, pushFoe) {
   const q = s.squad;
   for (const w of s.winds) {
     if (q.z >= w.z && q.z <= w.z + w.len) q.x = clamp(q.x + w.v * DT, -EDGE, EDGE);
-    for (const f of s.foes) if (f.alive && f.z >= w.z && f.z <= w.z + w.len && canPushFoe(f)) f.x = clamp(f.x + w.v * DT, -4.6, 4.6);
+    for (const f of s.foes) if (f.alive && f.z >= w.z && f.z <= w.z + w.len) pushFoe(f, w.v * DT);
   }
   s.winds = s.winds.filter((w) => w.z + w.len > q.z - 10);
   if (!s.winds.length) delete s.winds;

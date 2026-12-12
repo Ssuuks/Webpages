@@ -1,8 +1,8 @@
 // B01 named synchronous extension points. No implicit sorting or combined rounding.
 export const SLOT_KIND=Object.freeze({
  'move.lateralScale':'scalar','terrain.forkPeek':'query','terrain.crossing':'decision','advance.front':'decision',
- 'arena.entry':'action','gate.gainBonus':'scalar','enemy.contactCounter':'decision','enemy.contactCost':'scalar',
- 'enemy.contactPreLoss.medic':'decision','enemy.contactPreLoss.facility':'scalar','enemy.contactPostLoss.shatter':'action',
+ 'arena.entry':'action','gate.gainBonus':'scalar','enemy.contactCounter':'decision','enemy.contactCost':'scalar','enemy.contactCost.earlyAction':'action','enemy.contactCost.final':'scalar',
+ 'enemy.contactPreLoss.medic':'decision','enemy.contactPreLoss.facility':'scalar','enemy.contactPreLoss.facilityAction':'action','enemy.contactPostLoss.shatter':'action',
  'enemy.contactPostLoss.medic':'action','damage.hit':'scalar','projectile.impact':'action','hazard.hit':'action',
  'skill.cast':'action','special.update':'action','boss.bonusCap':'scalar','boss.pattern':'action',
  'boss.entryCharge':'scalar','facility.step':'action'
@@ -16,7 +16,7 @@ export function createModifierSlots(registrations=[]){
   group.push(Object.freeze({ordinal,owner,apply}));
  }
  for(const group of Object.values(groups))Object.freeze(group);
- return Object.freeze({run(slot,value,context,trace){
+ return Object.freeze({has:slot=>Object.hasOwn(groups,slot),run(slot,value,context,trace){
   if(!Object.hasOwn(SLOT_KIND,slot))throw new RangeError('unknown slot: '+slot);
   for(const entry of groups[slot]??[]){
    const before=value,result=entry.apply(value,context);
@@ -29,15 +29,19 @@ export function createModifierSlots(registrations=[]){
 // Exact ordering: counter, bite, base cost, bomb/cart, modifiers, medic snapshot,
 // facility, loss, late shatter, heal using post-facility cost. Never combine rounds.
 export function resolveContact(context,ports,slots,trace){
- if(slots.run('enemy.contactCounter',false,context,trace))return;
+ const run=(name,value,details={})=>slots.run(name,value,
+   ports.slotFacts?ports.slotFacts(name,context,details):{...context,...details},trace);
+ if(run('enemy.contactCounter',false))return;
  ports.bite(context);
  let cost=ports.baseCost(context);
  cost=ports.bomb(context,cost);ports.cart(context);
- cost=slots.run('enemy.contactCost',cost,context,trace);
- const medic=slots.run('enemy.contactPreLoss.medic',false,context,trace);
- cost=slots.run('enemy.contactPreLoss.facility',cost,context,trace);
+ cost=run('enemy.contactCost',cost);
+ run('enemy.contactCost.earlyAction',undefined);
+ cost=run('enemy.contactCost.final',cost);
+ const medic=run('enemy.contactPreLoss.medic',false);
+ cost=run('enemy.contactPreLoss.facility',cost);
+ run('enemy.contactPreLoss.facilityAction',undefined,{cost});
  if(cost>0)ports.lose(context,cost);
- const after={...context,cost,medic};
- slots.run('enemy.contactPostLoss.shatter',undefined,after,trace);
- slots.run('enemy.contactPostLoss.medic',undefined,after,trace);
+ run('enemy.contactPostLoss.shatter',undefined,{cost,medic});
+ run('enemy.contactPostLoss.medic',undefined,{cost,medic});
 }
