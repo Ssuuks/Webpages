@@ -74,10 +74,11 @@ for(const s of specials) test('AB03 special growth ' + s, () => {
 });
 test('AB04 profile and independent riders execute with actual body',()=>{
   const bt=make({stage:{foes:[post]}});
-  assert.ok(mod(bt,'ammo-pierce','ammo-frost','ammo-acid','ammo-rapid','ammo-burst','ammo-cure').ok);
+  assert.ok(mod(bt,'ammo-pierce','ammo-shock','ammo-frost','ammo-acid','ammo-rapid','ammo-burst','ammo-cure').ok);
   run(bt,120);
   assert.equal(body(bt).profile,'pierce');
   const sl=slot(bt,body(bt).l2);
+  assert.ok(sl.riders.includes('l2effect:ally-shock'));
   assert.ok(sl.riders.includes('l2effect:ally-frost'));
   assert.ok(sl.riders.includes('l2effect:ally-acid'));
   assert.ok(sl.riders.includes('l2effect:ally-burst'));
@@ -126,4 +127,20 @@ test('AB08 positive gate support and gate loss remain outside heal pool',()=>{
   const bt=make({stage,loadout:{supports:['bsupport:mungchi','bsupport:bori']}});
   run(bt,80);const q=bt.state().squad;
   assert.equal(q.n,13);assert.equal(q.pool,0);assert.equal(q.ledger.healed,0);
+});
+
+test('AB09 all seven ammo coexist; pierce and shock actually hit distinct targets',()=>{
+  // Two broad on-axis targets and a nearby off-axis recipient of shock.
+  const foes=[{...post,z:12},{...post,z:13.2},{...post,x:1.5,z:12.6}];
+  const bt=make({stage:{foes},squad:'bsquad:ab-marksman'});
+  assert.ok(mod(bt,'ammo-pierce','ammo-shock','ammo-burst','ammo-rapid','ammo-frost','ammo-acid','ammo-cure').ok);
+  run(bt,240);
+  const b=body(bt), sl=slot(bt,b.l2), log=bt.l2view().ledger()[b.l2].byAbility;
+  assert.equal(b.profile,'pierce');
+  assert.equal(sl.riders.length,5);
+  const direct=log[sl.ability], arc=log['l2ability:ally-shock-arc'];
+  assert.ok(direct.hits>direct.activations*3,'pierce must strike more than one target per projectile on average');
+  assert.ok(arc.hits>0 && arc.damage>0,'shock must actually damage a neighbour');
+  assert.equal(arc.activations,direct.hits,'one nonrecursive shock cast per direct hit');
+  assert.ok(arc.hits<=arc.activations);
 });
