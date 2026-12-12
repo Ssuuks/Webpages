@@ -1431,7 +1431,7 @@
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "꽃수레·스피커·곰곰이 탈; 단계별 외피 표현, 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님.\n2026-12-12 BV 인수: v01 보존, v02 역사 비교, v03 기괴화 후보 최종 채택 미결. C2-P06 전용. 기존 도형 원본 paradeCart 참조. 별도 인격/단계 추가 없음. 대표 디자인 근거 squad/art-concepts/br-boss/parade/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
+      "notes": "꽃수레·스피커·곰곰이 탈; 단계별 외피 표현, 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님.\n2026-12-12 BV 인수: v01 유지, v02/v03 역사 비교, 진보스 독립 v04 사용자 채택. C2-P06 전용. 기존 도형 원본 paradeCart 참조. 별도 인격/단계 추가 없음. 대표 디자인 근거 squad/art-concepts/br-boss/parade/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
     },
     {
       "demandId": "demand.scene.c2-p06.farewell.cg.main",
@@ -2076,7 +2076,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "곰곰이 인형탈 보스. B02 boss_park normal 및 rage 후보, A46 역사 비교. 하루 본인 아님; 인간형/미러 정보 선공개 금지. P06 상세 및 BR-N4C 검수 뒤 채택. BR-N4C: 관객 찾는 인사/손 내밀기. 기존 idle/등장과 지문 우선; 신규 전투 패턴·별도 필수 프레임 없음.\n2026-12-12 BV 인수: 정상 인형탈·일반·대왕 비교판 채택. 대왕 불투명 외피와 기괴한 체급, 내부 노출 금지. 대표 디자인 근거 squad/art-concepts/br-boss/gomgom/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
+      "notes": "곰곰이 인형탈 보스. B02 boss_park normal 및 rage 후보, A46 역사 비교. 하루 본인 아님; 인간형/미러 정보 선공개 금지. P06 상세 및 BR-N4C 검수 뒤 채택. BR-N4C: 관객 찾는 인사/손 내밀기. 기존 idle/등장과 지문 우선; 신규 전투 패턴·별도 필수 프레임 없음.\n2026-12-12 BV 인수: 정상 인형탈 v01 유지, 일반·대왕 독립 v02 사용자 교체 채택 (기존 비교판은 이력). 대왕 불투명 외피와 기괴한 체급, 내부 노출 금지. 대표 디자인 근거 squad/art-concepts/br-boss/gomgom/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
     },
     {
       "demandId": "demand.battle.obstacle.wall",
