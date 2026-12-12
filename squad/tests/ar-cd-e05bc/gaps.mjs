@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CatalogError } from '../../assets/catalog/compile.js';
 import { contentOf } from './content.mjs';
-import { battle, restore, kinds, run, ent, near } from './helpers.mjs';
+import { battle, restore, kinds, run, ent, near, foeRec } from './helpers.mjs';
 
 test('E05B-G1 shutter: open the first 1.2 s of every 3 s (not hittable, no contact), closed otherwise; same clock after restore', () => {
   const bt = battle({ squad: 'bsquad:main', stage: { speed: 0, props: [{ z: 9, x: 0, def: 'bprop:shutter' }] } });
@@ -130,4 +130,26 @@ test('E05B-G5 summon line: rows `dz` apart, each with `gaps` empty slots drawn f
   await assert.rejects(() => contentOf({ battle: [{ namespace: 'bboss', id: 'bboss:bl2', source: 't', data: { label: 'bl2', defense: 'large', hp: 9, halfX: 1, depth: 0.6, attack: 1,
     slots: [{ ability: 'l2ability:rt-slam', role: 'c', auto: false }], phases: [], patterns: [{ role: 'c', every: 2, warn: 0.5, line: { gaps: 0 } }] } }] }), CatalogError);
   await bad({ gaps: 2, rows: 3 });
+});
+
+test('E05B-G6 FOE-BOARD §5 officer: nearby-foe buff from existing L2 parts (friendly source pulse + refreshed stat status), released after leaving', () => {
+  // Officer at z 40 (speed 0). Walker A starts beside it and walks away; walker B starts 10 m to the side (out of range).
+  const bt = battle({ stage: { foes: [{ z: 40, x: 0, def: 'bfoe:officer' }, { z: 40, x: 1, def: 'bfoe:walker' }, { z: 40, x: 10, def: 'bfoe:walker' }] } });
+  const [a, b] = foeRec(bt, 'bfoe:walker').sort((p, q) => p.x - q.x);
+  const rallied = id => ent(bt, id).statuses.some(s => s.effect === 'l2effect:bc-rallied');
+  const log = [];
+  run(bt, 300, undefined, () => { const ea = ent(bt, a.l2), eb = ent(bt, b.l2); if (ea && eb) log.push({ t: bt.state().clock.t, za: ea.z, zb: eb.z, ra: rallied(a.l2), rb: rallied(b.l2) }); });
+  assert.ok(log.some(r => r.ra), 'the walker beside the officer is buffed');
+  assert.ok(log.every(r => !r.rb), 'the walker out of range is never buffed');
+  // While buffed, A walks 1.5x faster than B (same base speed); once it is 4 m+ away the refresh stops and the status ends.
+  const on = log.findIndex(r => r.ra), off = log.findIndex((r, i) => i > on && !r.ra);
+  assert.ok(off > on, 'buff released after leaving the radius');
+  assert.ok(40 - log[off].za >= 4 - 1e-6, 'released only after leaving the 4 m radius');
+  const i = on + 5, da = log[i - 1].za - log[i].za, db = log[i - 1].zb - log[i].zb;
+  assert.ok(log[i].ra && db > 0 && near(da, 1.5 * db, 1e-9), `buffed step ${da} vs ${db}`);
+  const j = off + 5; assert.ok(near(log[j - 1].za - log[j].za, log[j - 1].zb - log[j].zb, 1e-9), 'same speed after release');
+  // Determinism: a restore mid-buff continues identically.
+  const c = battle({ stage: { foes: [{ z: 40, x: 0, def: 'bfoe:officer' }, { z: 40, x: 1, def: 'bfoe:walker' }] } });
+  run(c, 30); const d = restore(c.checkpoint()); run(c, 200); run(d, 200);
+  assert.equal(c.digest(), d.digest());
 });

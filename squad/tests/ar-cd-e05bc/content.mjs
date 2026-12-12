@@ -33,6 +33,9 @@ export const BC_L2 = [
   ability('bc-lamp', { coefficient: 0, period: S(1), range: M(6), targeting: { mode: 'self' }, delivery: area(0, 4, 0.5, 'source'), shape: { kind: 'circle', radius: M(6), maxTargets: 12 }, effects: ['l2effect:chill'] }),
   ability('bc-supply', { coefficient: 0, period: S(0.1), range: M(60), targeting: near('target'), filter: 'friendly', delivery: inst, effects: ['l2effect:bc-haste'] }),
   // Magazine support: a scheduled attack-speed buff on the squad body (ends before the next supply).
+  // FOE-BOARD §5 officer check: a source-anchored friendly pulse that refreshes a move-speed status on nearby foes.
+  ability('bc-rally', { coefficient: 0, period: S(0.5), range: M(4), targeting: { mode: 'self' }, filter: 'friendly', delivery: area(0, 1, 0, 'source'), shape: { kind: 'circle', radius: M(4), maxTargets: 12 }, effects: ['l2effect:bc-rallied'] }),
+  effect('bc-rallied', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 1.5 }, duration: S(1), stacking: { policy: 'refresh', max: 1 } }),
   effect('bc-haste', { op: { kind: 'stat', stat: 'attackSpeed', multiplier: 1.5 }, duration: S(2), stacking: { policy: 'refresh', max: 1 } }),
 ];
 
@@ -49,6 +52,7 @@ export const BC_BATTLE = [
   foe('splitter', { hp: 1, speed: 0, attack: 2, death: [{ kind: 'event', ability: 'l2ability:rt-blast', attack: 2 }, { kind: 'spawn', foe: 'bfoe:mite', count: 3, spread: 1 }] }),
   foe('nest', { hp: 1, speed: 0, death: [{ kind: 'spawn', foe: 'bfoe:splitter', count: 2, spread: 0.5 }] }),
   foe('slowpoke', { hp: 1, speed: 0 }),
+  foe('officer', { speed: 0, abilities: ['l2ability:bc-rally'] }),
   // ---- environment (B3) ----
   b('bprop', 'saw', { label: 'saw', defense: 'building', hp: 1e5, halfX: 0.6, halfZ: 0.3, attack: 1, contact: { ability: 'l2ability:rt-crash', reach: 1, every: 1 }, hittable: false, move: { kind: 'sway', amp: 2, period: 4 } }),
   b('bprop', 'boulder', { label: 'boulder', defense: 'building', hp: 1e5, halfX: 0.6, halfZ: 0.6, attack: 3, contact: { ability: 'l2ability:rt-crash', reach: 1 }, hittable: false, move: { kind: 'roll', speed: 3 } }),
