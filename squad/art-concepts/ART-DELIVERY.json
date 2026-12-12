@@ -392,11 +392,13 @@
       "subjectId": "outpost",
       "refs": [
         "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02"
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "source:squad/art-concepts/br-world/c1-p02/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "빈 초소·눈보라·경계등, 해방 전후 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "빈 초소·눈보라·경계등, 해방 전후 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.beacon.running",
@@ -408,11 +410,13 @@
       "subjectId": "beacon",
       "refs": [
         "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02"
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "source:squad/art-concepts/br-world/c1-p02/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "반복해서 회전하는 경계등; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "반복해서 회전하는 경계등; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.beacon.stopped",
@@ -424,11 +428,13 @@
       "subjectId": "beacon",
       "refs": [
         "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02"
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "source:squad/art-concepts/br-world/c1-p02/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "정지한 경계등, 새벽 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "정지한 경계등, 새벽 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.radar.running",
@@ -440,11 +446,13 @@
       "subjectId": "radar",
       "refs": [
         "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02"
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "source:squad/art-concepts/br-world/c1-p02/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "반복해서 도는 레이더; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "반복해서 도는 레이더; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.radar.stopped",
@@ -456,11 +464,13 @@
       "subjectId": "radar",
       "refs": [
         "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02"
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "source:squad/art-concepts/br-world/c1-p02/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "멈춘 레이더; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "멈춘 레이더; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.duty-roster",
@@ -472,11 +482,13 @@
       "subjectId": "duty-roster",
       "refs": [
         "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02"
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "source:squad/art-concepts/br-world/c1-p02/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "교대 근무표; 인간 정체·정확한 과거 경위 확증 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "교대 근무표; 인간 정체·정확한 과거 경위 확증 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.frozen-guard",
@@ -488,11 +500,13 @@
       "subjectId": "frozen-guard",
       "refs": [
         "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02"
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "source:squad/art-concepts/br-world/c1-p02/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "얼어붙은 보초, 생사·생환 수 확증 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "얼어붙은 보초, 생사·생환 수 확증 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
     },
     {
       "demandId": "demand.battle.boss.bingsu.normal",
@@ -1898,11 +1912,13 @@
       "subjectId": "shield",
       "refs": [
         "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02"
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "source:squad/art-concepts/br-world/c1-p02/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L6 방패 정예 시각 요구. A47 riotShield는 장비 부분 후보, 몸/방패 상태 합성 검토. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+      "notes": "L6 방패 정예 시각 요구. A47 riotShield는 장비 부분 후보, 몸/방패 상태 합성 검토. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/shield-concept-v01.png. elite:shield: 몸보다 넓은 둥근 사각 방패(청록색 면/회색 테두리), 군복·헬멧·방어 자세; 몸과 방패 분리 후보. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
     },
     {
       "demandId": "demand.battle.foe.ice.default",
@@ -1914,11 +1930,13 @@
       "subjectId": "ice",
       "refs": [
         "world:C1-P02",
-        "source:squad/lore/SCENARIO.md#C1-P02"
+        "source:squad/lore/SCENARIO.md#C1-P02",
+        "source:squad/art-concepts/br-world/c1-p02/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p02/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L11 얼음 적 시각 요구. A36 snow 변주 자체를 별도 얼음 기믹으로 동일시 금지. 구 foes.js 표현 metadata/export 조사. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+      "notes": "L11 얼음 적 시각 요구. A36 snow 변주 자체를 별도 얼음 기믹으로 동일시 금지. 구 foes.js 표현 metadata/export 조사. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/ice-concept-v02.png. elite:ice: 얼음 전사 갑옷형 v01 미채택. v02는 얼어붙은 옷·살, 비대칭 동결 덩어리·고드름·뻣뻣한 자세. 청백색과 국소 보라 균열 분리. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
     },
     {
       "demandId": "demand.battle.foe.suicide.default",
