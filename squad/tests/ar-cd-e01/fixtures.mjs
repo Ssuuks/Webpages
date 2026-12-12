@@ -7,13 +7,25 @@ const S = v => ({ value: v, unit: 'Sec' });
 const M = v => ({ value: v, unit: 'M' });
 const MPS = v => ({ value: v, unit: 'MPerSec' });
 
-// Injected 4x4 table: distinct test multipliers per cell so every combination is observable. NOT approved values.
+// Attack classes are Catalog data (2026-12-12 user decision: SMG/light, rifle, shotgun, heavy, sniper -> 5x4).
+export const ATTACK_CLASSES = ['light', 'rifle', 'shotgun', 'heavy', 'sniper'];
+// Injected 5x4 table: distinct test multipliers per column so every combination is observable. NOT approved values.
 export const TEST_AFFINITY = {
   light: { human: 1, shield: 0.9, large: 0.8, building: 0.7 },
-  heavy: { human: 0.6, shield: 1.1, large: 1.5, building: 2 },
+  rifle: { human: 1.1, shield: 1.2, large: 1.15, building: 0.9 },
   shotgun: { human: 1.6, shield: 0.5, large: 0.4, building: 0.3 },
+  heavy: { human: 0.6, shield: 1.1, large: 1.5, building: 2 },
   sniper: { human: 1.2, shield: 1.7, large: 1.3, building: 0.25 },
 };
+// User initial 5x4 candidates (2026-12-12): comparison/simulation values for the approved roles, NOT final balance.
+export const INITIAL_AFFINITY = {
+  light: { human: 1.1, shield: 0.9, large: 1.0, building: 1.0 },
+  rifle: { human: 1.0, shield: 1.2, large: 1.2, building: 1.0 },
+  shotgun: { human: 1.5, shield: 0.7, large: 1.0, building: 1.5 },
+  heavy: { human: 0.8, shield: 1.2, large: 1.5, building: 1.5 },
+  sniper: { human: 1.2, shield: 1.5, large: 1.3, building: 0.5 },
+};
+const rows = table => ({ rows: Object.entries(table).map(([a, r]) => ({ attack: 'l2attack:' + a, ...r })) });
 
 const hp = (mode, basis, factor) => ({ kind: 'hp', mode, basis, factor });
 export const effect = (key, data) => d('l2effect', key, { trigger: 'hit', to: 'target', ...data });
@@ -39,7 +51,12 @@ const base = { coefficient: 1, period: S(1), range: M(20), targeting: { mode: 'f
   volley: { count: 1, spreadDeg: 0 }, burst: { count: 1, interval: S(0) }, shape: { kind: 'single' } };
 const proj = (speed, maxDistance, extra = {}) => ({ kind: 'projectile', speed: MPS(speed), radius: M(0.1), maxDistance: M(maxDistance), pierce: { maxTargets: 1, retain: 1 }, ...extra });
 const area = (delay, pulses, interval, anchor) => ({ kind: 'area', delay: S(delay), pulses, interval: S(interval), anchor });
-export const ability = (key, data) => d('l2ability', key, { ...base, ...data });
+const attackRef = a => (a === undefined || a.includes(':') ? a : 'l2attack:' + a);
+export const ability = (key, data) => {
+  const x = { ...base, ...data };
+  if (x.attackType === undefined) delete x.attackType; else x.attackType = attackRef(x.attackType);
+  return d('l2ability', key, x);
+};
 const nearest = mode => ({ mode, select: 'nearest' });
 
 /** The 18 required representative attacks (CD-E01 §6). Test definitions only.
@@ -49,7 +66,7 @@ const nearest = mode => ({ mode, select: 'nearest' });
 export function fixtureAbilities() {
   return [
     ability('pistol', { attackType: 'light', period: S(0.5), delivery: proj(30, 20), effects: ['l2effect:direct'] }),
-    ability('rifle', { attackType: 'light', period: S(0.2), range: M(22), delivery: proj(40, 22), effects: ['l2effect:direct'] }),
+    ability('rifle', { attackType: 'rifle', period: S(0.2), range: M(22), delivery: proj(40, 22), effects: ['l2effect:direct'] }),
     ability('machinegun', { attackType: 'light', coefficient: 0.3, period: S(0.08), range: M(22), volley: { count: 2, spreadDeg: 6 }, delivery: proj(45, 22), effects: ['l2effect:direct'] }),
     ability('burst', { attackType: 'light', coefficient: 1, period: S(1), burst: { count: 3, interval: S(0.1) }, delivery: proj(40, 20), effects: ['l2effect:direct'] }),
     ability('shotgun', { attackType: 'shotgun', coefficient: 0.7, range: M(8), volley: { count: 6, spreadDeg: 30 }, delivery: proj(25, 8), effects: ['l2effect:direct'] }),
@@ -85,10 +102,12 @@ export const EXTENDED = ['seeker', 'marksman', 'airburst', 'chainshock', 'ricoch
 export const REPRESENTATIVE = ['pistol', 'rifle', 'machinegun', 'burst', 'shotgun', 'sniper', 'rocket', 'mortar', 'laser', 'flamer', 'frost', 'gas', 'shock', 'impact', 'executioner', 'healgun', 'healzone', 'warcry'];
 
 export function fixtureDefinitions(extra = []) {
-  return structuredClone([d('l2affinity', 'test', TEST_AFFINITY), ...fixtureEffects(), ...fixtureAbilities(), ...extra]);
+  return structuredClone([...ATTACK_CLASSES.map(a => d('l2attack', a, {})), d('l2affinity', 'test', rows(TEST_AFFINITY)), d('l2affinity', 'initial', rows(INITIAL_AFFINITY)),
+    ...fixtureEffects(), ...fixtureAbilities(), ...extra]);
 }
 export function fixtureCatalog(extra = []) { return compileL2Catalog({ profile: 'fixture', definitions: fixtureDefinitions(extra) }); }
 export const AFFINITY_ID = 'l2affinity:test';
+export const INITIAL_AFFINITY_ID = 'l2affinity:initial';
 
 /** Spawn spec helper with explicit full fields (the engine has no defaults). */
 export function unitSpec(o = {}) {

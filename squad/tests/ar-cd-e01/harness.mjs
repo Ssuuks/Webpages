@@ -2,7 +2,7 @@
 // plain commands so the L2 engine runs real fixture battles. Not product code.
 import { DT } from '../../assets/kernel/contracts.js';
 import { createL2Session } from '../../assets/battle/l2/engine.js';
-import { fixtureCatalog, AFFINITY_ID, unitSpec, slot, REPRESENTATIVE } from './fixtures.mjs';
+import { fixtureCatalog, AFFINITY_ID, INITIAL_AFFINITY_ID, unitSpec, slot, ability, REPRESENTATIVE } from './fixtures.mjs';
 
 /** Minimal external "AI": hostile walkers advance toward z=stopZ at their effective (L2-modified) move speed. */
 export function walkEnemies(session, stopZ = 1) {
@@ -46,3 +46,37 @@ export function summarize(key, r) {
     statusEvents: count('status'), displace: count('displace'), portHeal: r.events.filter(e => e.type === 'port' && e.mode === 'heal').length, digest: r.session.digest() };
 }
 export function allScenarios(opts) { return REPRESENTATIVE.map(k => summarize(k, scenario(k, opts))); }
+
+// ---- User initial weapon candidates (2026-12-12) for comparison only: rate/speed/range/guidance from the decision,
+// coefficient 1 per shot/pellet and shotgun 6 pellets x 20 deg are placeholders (per-shot coefficients undecided).
+const S = v => ({ value: v, unit: 'Sec' }), M = v => ({ value: v, unit: 'M' }), MPS = v => ({ value: v, unit: 'MPerSec' });
+const cproj = (speed, range, extra = {}) => ({ kind: 'projectile', speed: MPS(speed), radius: M(0.1), maxDistance: M(range), pierce: { maxTargets: 1, retain: 1 }, ...extra });
+const near = { mode: 'target', select: 'nearest' };
+export const CANDIDATE_WEAPONS = [
+  ability('cand-smg', { attackType: 'light', period: S(1 / 10), range: M(32), delivery: cproj(48, 32), effects: ['l2effect:direct'] }),
+  ability('cand-rifle', { attackType: 'rifle', period: S(1 / 5), range: M(40), delivery: cproj(80, 40), effects: ['l2effect:direct'] }),
+  ability('cand-shotgun', { attackType: 'shotgun', period: S(1 / 3), range: M(20), volley: { count: 6, spreadDeg: 20 }, delivery: cproj(35, 20), effects: ['l2effect:direct'] }),
+  ability('cand-heavy', { attackType: 'heavy', period: S(1 / 0.5), range: M(45), targeting: near, delivery: cproj(25, 45, { radius: M(0.2), homing: { turnRateDeg: 90, onLost: 'straight' } }),
+    shape: { kind: 'circle', radius: M(2), maxTargets: 4 }, effects: ['l2effect:direct'] }),
+  ability('cand-sniper', { attackType: 'sniper', period: S(1), range: M(60), targeting: near, delivery: cproj(150, 60, { radius: M(0.05), homing: { turnRateDeg: 1e5, onLost: 'straight' } }), effects: ['l2effect:direct'] }),
+];
+/** Damage in `seconds` by one source (attack 1) against one target per defense class at `dist` m, stationary or strafing. */
+export function candidateMatrix({ seconds = 10, dist = 15, strafe = 0, seed = 3 } = {}) {
+  const catalog = fixtureCatalog(CANDIDATE_WEAPONS);
+  return CANDIDATE_WEAPONS.map(w => {
+    const key = w.id.slice('l2ability:'.length), row = { weapon: key.slice(5) };
+    for (const def of DEFENSES) {
+      const s = createL2Session({ catalog, affinity: INITIAL_AFFINITY_ID, seed });
+      s.spawn(unitSpec({ label: 'source', team: 'ally', x: 0, z: 0, attack: 1, moveSpeed: 0, abilities: [slot(key)] }));
+      const t = s.spawn(unitSpec({ label: 'target', defense: def, x: 0, z: dist, hp: 1e9, maxHp: 1e9, moveSpeed: 0 }));
+      let x = 0, dir = 1;
+      run(s, Math.round(seconds / DT), { ai: false, onTick: () => {
+        if (!strafe) return;
+        x += dir * strafe * DT; if (Math.abs(x) >= 4) dir = -dir;
+        s.move(t, x, dist);
+      } });
+      row[def] = +(1e9 - s.entity(t).hp).toFixed(2);
+    }
+    return row;
+  });
+}

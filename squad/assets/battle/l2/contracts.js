@@ -1,9 +1,10 @@
 // CD-E01 L2 combat data contracts. Trusted owner schemas for C01 compileCatalog.
 // Inert data only: no content callbacks, no content IDs, no per-weapon/character rule.
-import { compileCatalog } from '../../catalog/compile.js';
+import { compileCatalog, CatalogError } from '../../catalog/compile.js';
 import { DT } from '../../kernel/contracts.js';
 
-export const ATTACK_TYPES = Object.freeze(['light', 'heavy', 'shotgun', 'sniper']);
+// Attack classes are Catalog data (namespace l2attack, e.g. SMG/rifle/shotgun/heavy/sniper); each affinity table must
+// cover every registered class exactly once x the fixed defense classes below. The engine only looks values up.
 export const DEFENSE_TYPES = Object.freeze(['human', 'shield', 'large', 'building']);
 export const TARGETING_MODES = Object.freeze(['forward', 'target', 'point', 'self']);
 export const FILTERS = Object.freeze(['hostile', 'friendly', 'self']);
@@ -11,8 +12,8 @@ export const SELECTS = Object.freeze(['nearest', 'mostInjured']);
 export const TRIGGERS = Object.freeze(['activation', 'projectile', 'hit', 'kill']);
 export const STATS = Object.freeze(['attack', 'attackSpeed', 'moveSpeed']);
 /** Bumped whenever any L2 rule semantics change (C01: behavior change requires explicit version). */
-export const L2_RULES_VERSION = 3;
-export const L2_SCHEMA_VERSION = 3;
+export const L2_RULES_VERSION = 4;
+export const L2_SCHEMA_VERSION = 4;
 /** Time quantum: every repeating interval/period must be >= one fixed step (no sub-tick loops). */
 export const MIN_INTERVAL = DT;
 /** Upper bound for data coefficients/factors; keeps every derived value finite (E02-07). */
@@ -27,6 +28,18 @@ export function guidanceOf(ability) {
   const h = ability?.delivery?.kind === 'projectile' ? ability.delivery.homing : undefined;
   return !h ? 'none' : h.turnRateDeg >= FULL_TURN_DEG_PER_SEC ? 'full' : 'limited';
 }
+/** Scheduled records one activation may create (volley x burst shots/areas/projectiles); admission cap (E02-V3-01). */
+export const MAX_SHOTS_PER_ACTIVATION = 256;
+/** Records one ability keeps scheduled at attack speed 1 (records per activation x activations alive at once); admission
+ *  cap so a single ability cannot flood the session-wide bound by itself (E02-V3-01). Safety limit, not balance. */
+export const MAX_SUSTAINED_WORK = 2048;
+/** Scheduled records an activation reserves: queued burst shots + one projectile or one (compressed) area per shot. */
+export function workOf(a) { return (a.burst.count - 1) + (a.delivery.kind === 'instant' ? 0 : a.volley.count * a.burst.count); }
+/** Seconds an activation keeps records scheduled (burst spread + area pulses or projectile flight). */
+export function lifetimeOf(a) {
+  const d = a.delivery, b = (a.burst.count - 1) * a.burst.interval.value;
+  return b + (d.kind === 'area' ? d.delay.value + (d.pulses - 1) * d.interval.value : d.kind === 'projectile' && d.speed.value > 0 ? d.maxDistance.value / d.speed.value : 0);
+}
 const tickOk = v => v >= MIN_INTERVAL - 1e-12;
 
 const num = (extra = {}) => ({ type: 'number', ...extra });
@@ -40,7 +53,12 @@ const countMax = max => num({ count: true, min: 1, max });
 const enm = values => ({ type: 'enum', values: [...values] });
 const rule = family => ({ type: 'rule', family });
 const obj = fields => ({ type: 'object', fields });
-const affinityRow = obj(Object.fromEntries(DEFENSE_TYPES.map(d => [d, num({ min: 0, max: 100 })])));
+const affinityRow = obj({ attack: { type: 'ref', namespace: 'l2attack' }, ...Object.fromEntries(DEFENSE_TYPES.map(d => [d, num({ min: 0, max: 100 })])) });
+
+function semanticAffinity(t, { fail }) {
+  const seen = new Set();
+  t.rows.forEach((r, i) => { if (seen.has(r.attack)) fail('rows.' + i + '.attack', 'DUPLICATE_REF', 'attack class listed twice'); seen.add(r.attack); });
+}
 
 /** Effects reachable from an ability, in declared order. */
 function effectsOf(ability, get) { return ability.effects.map(id => [id, get(id)]); }
@@ -80,7 +98,12 @@ function semanticEffect(e, { get, fail }) {
     if (f.delivery.kind !== 'instant') fail('op.ability', 'COMBINATION', 'follow-up ability must be instant');
     if (f.targeting.mode !== 'self' && f.targeting.mode !== 'target') fail('op.ability', 'COMBINATION', 'follow-up ability targets self (around origin) or target (next from origin)');
     if (f.burst.count !== 1 || f.volley.count !== 1) fail('op.ability', 'COMBINATION', 'follow-up ability is a single application');
-    for (const id of f.effects) if (get(id)?.op.kind === 'cast') fail('op.ability', 'COMBINATION', 'follow-up cannot cast again');
+    for (const id of f.effects) {
+      const x = get(id);
+      if (x?.op.kind === 'cast') fail('op.ability', 'COMBINATION', 'follow-up cannot cast again');
+      // A follow-up runs only its hit pipeline (depth 1): activation/kill/projectile effects would be silently ignored (E02-V3-05).
+      if (x && x.trigger !== 'hit') fail('op.ability', 'COMBINATION', 'follow-up ability effects must trigger on hit');
+    }
   } else if (e.trigger !== 'hit' && e.to !== 'self') fail('to', 'COMBINATION', e.trigger + ' trigger applies to self only');
   if (op === 'hp' && e.op.mode === 'damage' && e.to === 'self' && e.trigger === 'hit') fail('to', 'COMBINATION', 'self damage on hit is not supported');
 }
@@ -95,6 +118,11 @@ function semanticAbility(a, { get, fail }) {
     fail('targeting.select', 'COMBINATION', 'select is required for target/point and forbidden otherwise');
   if (a.filter === 'self' && mode !== 'self') fail('filter', 'COMBINATION', 'self filter requires self targeting');
   if (a.volley.count === 1 && a.volley.spreadDeg !== 0) fail('volley.spreadDeg', 'COMBINATION', 'single volley has no spread');
+  // Point mode commits one ground point; every shot of every burst goes to that point (E02-V3-03), so no fan spread.
+  if (mode === 'point' && a.volley.spreadDeg !== 0) fail('volley.spreadDeg', 'COMBINATION', 'point targeting has no spread (all shots land on the committed point)');
+  if (a.volley.count * a.burst.count > MAX_SHOTS_PER_ACTIVATION) fail('volley.count', 'RANGE', 'volley x burst exceeds ' + MAX_SHOTS_PER_ACTIVATION + ' per activation');
+  else if (tickOk(a.period.value) && workOf(a) * Math.ceil(lifetimeOf(a) / a.period.value + 1) > MAX_SUSTAINED_WORK)
+    fail('period.value', 'RANGE', 'sustained scheduled work exceeds ' + MAX_SUSTAINED_WORK + ' records at attack speed 1');
   if ((a.burst.count > 1) !== (a.burst.interval.value > 0)) fail('burst.interval', 'COMBINATION', 'burst interval must be positive iff count > 1');
   if (a.burst.count > 1 && !tickOk(a.burst.interval.value)) fail('burst.interval.value', 'RANGE', 'burst interval must be at least one step');
   if (d === 'projectile') {
@@ -144,7 +172,8 @@ function semanticAbility(a, { get, fail }) {
 
 export const l2Contracts = Object.freeze({
   schemas: {
-    l2affinity: { fields: Object.fromEntries(ATTACK_TYPES.map(a => [a, affinityRow])) },
+    l2attack: { fields: {} },
+    l2affinity: { fields: { rows: { type: 'array', min: 1, max: 32, items: affinityRow } }, semantic: semanticAffinity },
     l2effect: {
       fields: {
         trigger: enm(TRIGGERS), to: enm(['target', 'self']), op: rule('l2op'),
@@ -158,7 +187,7 @@ export const l2Contracts = Object.freeze({
     },
     l2ability: {
       fields: {
-        attackType: opt(enm(ATTACK_TYPES)), coefficient: factor,
+        attackType: opt({ type: 'ref', namespace: 'l2attack' }), coefficient: factor,
         period: q('Sec'), range: len(),
         targeting: obj({ mode: enm(TARGETING_MODES), select: opt(enm(SELECTS)) }),
         filter: enm(FILTERS),
@@ -201,7 +230,19 @@ export const l2Contracts = Object.freeze({
   },
 });
 
-/** Explicit profile: fixture for tests/harness; product admission is a later A01/CD-M decision. */
-export function compileL2Catalog({ profile, definitions, schemaVersion = L2_SCHEMA_VERSION, rulesVersion = L2_RULES_VERSION }) {
-  return compileCatalog({ schemaVersion, rulesVersion, profile, definitions }, l2Contracts);
+/** Explicit profile: fixture for tests/harness; product admission is a later A01/CD-M decision.
+ *  Always the current L2 schema/rules version (sessions reject any other). Every affinity table must cover every
+ *  registered attack class (missing -> REQUIRED; duplicate -> DUPLICATE_REF; unregistered -> REF_MISSING). */
+export function compileL2Catalog({ profile, definitions }) {
+  const c = compileCatalog({ schemaVersion: L2_SCHEMA_VERSION, rulesVersion: L2_RULES_VERSION, profile, definitions }, l2Contracts);
+  assertAffinityCoverage(c);
+  return c;
+}
+export function assertAffinityCoverage(c) {
+  const classes = c.list('l2attack').map(d => d.id);
+  for (const t of c.list('l2affinity')) {
+    const have = new Set(t.data.rows.map(r => r.attack));
+    for (const a of classes) if (!have.has(a))
+      throw new CatalogError({ source: t.source, namespace: t.namespace, id: t.id, field: 'data.rows' }, 'REQUIRED', 'affinity misses attack class ' + a);
+  }
 }

@@ -4,7 +4,15 @@
 // the real policy (B02/B05/M/G) is decided at product integration.
 import { createRng, chance } from '../../assets/kernel/rng.js';
 
-export function createSquadAdapter({ id, N, cap, troopHp, specials, K, seed, dOf }) {
+/** Special-unit death probability for a loss L out of N_before. 'linear' p = min(1, K*L/N) (user initial candidate);
+ *  'power' p = 1-(1-L/N)^K: invariant to how one loss is split into hits (no recovery in between). Comparison only. */
+export function deathChance(model, K, loss, before) {
+  if (before <= 0) return 0;
+  const r = Math.min(1, Math.max(0, loss / before));
+  return model === 'power' ? 1 - Math.pow(1 - r, K) : Math.min(1, K * r);
+}
+
+export function createSquadAdapter({ id, N, cap, troopHp, specials, K, seed, dOf, deathModel = 'linear' }) {
   const st = { N, cap, rs: createRng(seed).rs, specials: specials.map(label => ({ label, alive: true })) };
   return {
     /** Consume drained L2 events once, in order. Returns the attack value to feed back with session.setBase. */
@@ -14,10 +22,10 @@ export function createSquadAdapter({ id, N, cap, troopHp, specials, K, seed, dOf
         if (ev.mode === 'damage') {
           const before = st.N, loss = Math.min(before, ev.amount / troopHp);
           st.N = before - loss;
-          // each special independently: p = clamp(K * L / N_before); seeded adapter RNG, fixed special order
+          // each special independently with p = deathChance(model); seeded adapter RNG, fixed special order
           for (const sp of st.specials) {
             if (!sp.alive || before <= 0) continue;
-            const p = Math.min(1, Math.max(0, (K * loss) / before));
+            const p = deathChance(deathModel, K, loss, before);
             if (p >= 1 || (p > 0 && chance(st, p))) sp.alive = false;
           }
         } else st.N = Math.min(st.cap, st.N + ev.amount / troopHp); // troop recovery (heal request), capped

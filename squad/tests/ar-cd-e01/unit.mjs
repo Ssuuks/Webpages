@@ -6,12 +6,13 @@ import path from 'node:path';
 import { DT, ValidationError } from '../../assets/kernel/contracts.js';
 import { createRng, rand } from '../../assets/kernel/rng.js';
 import { CatalogError } from '../../assets/catalog/compile.js';
-import { createL2Session, restoreL2Session, MAX_RETIRED_LABELS } from '../../assets/battle/l2/engine.js';
-import { ATTACK_TYPES, DEFENSE_TYPES, compileL2Catalog, guidanceOf, MAX_LENGTH } from '../../assets/battle/l2/contracts.js';
+import { createL2Session, restoreL2Session, MAX_RETIRED_LABELS, MAX_PENDING } from '../../assets/battle/l2/engine.js';
+import { DEFENSE_TYPES, compileL2Catalog, guidanceOf, MAX_LENGTH, MAX_SHOTS_PER_ACTIVATION, MAX_SUSTAINED_WORK, l2Contracts, L2_RULES_VERSION } from '../../assets/battle/l2/contracts.js';
+import { compileCatalog } from '../../assets/catalog/compile.js';
 import { createGrid } from '../../assets/battle/l2/geometry.js';
-import { fixtureCatalog, fixtureDefinitions, AFFINITY_ID, TEST_AFFINITY, unitSpec, slot, ability, effect, REPRESENTATIVE, EXTENDED } from './fixtures.mjs';
+import { fixtureCatalog, fixtureDefinitions, AFFINITY_ID, INITIAL_AFFINITY_ID, TEST_AFFINITY, INITIAL_AFFINITY, ATTACK_CLASSES, unitSpec, slot, ability, effect, REPRESENTATIVE, EXTENDED } from './fixtures.mjs';
 import { run, scenario, summarize, enemyPack } from './harness.mjs';
-import { createSquadAdapter } from './adapter.mjs';
+import { createSquadAdapter, deathChance } from './adapter.mjs';
 
 const S = v => ({ value: v, unit: 'Sec' }), M = v => ({ value: v, unit: 'M' }), MPS = v => ({ value: v, unit: 'MPerSec' });
 const instant = { kind: 'instant' };
@@ -38,7 +39,15 @@ test('catalog: invalid data, references and forbidden variable combinations are 
     assert.throws(() => compileL2Catalog({ profile: 'fixture', definitions: defs }), e => e instanceof CatalogError && e.code === code, msg);
   };
   rejects((ds, a) => { a('pistol').effects = ['l2effect:missing']; }, 'REF_MISSING', 'unknown effect ref');
-  rejects((ds) => { delete ds[0].data.sniper.building; }, 'REQUIRED', 'affinity cell missing');
+  const rowOf = (ds, a) => ds.find(d => d.id === AFFINITY_ID).data.rows.find(r => r.attack === 'l2attack:' + a);
+  const table = ds => ds.find(d => d.id === AFFINITY_ID).data.rows;
+  rejects((ds) => { delete rowOf(ds, 'sniper').building; }, 'REQUIRED', 'affinity cell missing');
+  // 5x4 attack classes are Catalog data: missing / duplicate / unregistered class rows are rejected
+  rejects((ds) => { const t = table(ds); t.splice(t.indexOf(rowOf(ds, 'rifle')), 1); }, 'REQUIRED', 'affinity misses a registered class');
+  rejects((ds) => { table(ds).push({ ...rowOf(ds, 'light') }); }, 'DUPLICATE_REF', 'affinity lists a class twice');
+  rejects((ds) => { rowOf(ds, 'rifle').attack = 'l2attack:laserbeam'; }, 'REF_MISSING', 'affinity row of an unregistered class');
+  rejects((ds, a) => { a('pistol').attackType = 'l2attack:laserbeam'; }, 'REF_MISSING', 'ability with an unregistered class');
+  rejects((ds) => { rowOf(ds, 'heavy').large = 101; }, 'RANGE', 'affinity cell bound');
   rejects((ds, a) => { a('pistol').coefficient = NaN; }, 'INVALID_VALUE', 'nonfinite');
   rejects((ds, a) => { a('pistol').delivery = { kind: 'homing' }; }, 'RULE_KIND', 'unregistered delivery');
   rejects((ds, a) => { a('pistol').unknown = 1; }, 'UNKNOWN_FIELD', 'unknown field');
@@ -48,7 +57,7 @@ test('catalog: invalid data, references and forbidden variable combinations are 
   rejects((ds, a) => { a('healgun').filter = 'hostile'; }, 'COMBINATION', 'heal hostile');
   rejects((ds, a) => { a('pistol').filter = 'friendly'; }, 'COMBINATION', 'damage friendly');
   rejects((ds, a) => { delete a('pistol').attackType; }, 'COMBINATION', 'damage without attack type');
-  rejects((ds, a) => { a('warcry').attackType = 'light'; }, 'COMBINATION', 'attack type without damage');
+  rejects((ds, a) => { a('warcry').attackType = 'l2attack:light'; }, 'COMBINATION', 'attack type without damage');
   rejects((ds, a) => { a('burst').burst.interval = S(0); }, 'COMBINATION', 'burst without interval');
   rejects((ds, a) => { delete a('sniper').targeting.select; }, 'COMBINATION', 'target without select');
   rejects((ds, a) => { a('laser').shape = { kind: 'circle', radius: M(2), maxTargets: 3 }; }, 'COMBINATION', 'forward circle');
@@ -80,17 +89,28 @@ test('catalog: invalid data, references and forbidden variable combinations are 
   rejects((ds, a, e) => { e('rally').stacking = { policy: 'stack', max: 1000 }; }, 'RANGE', 'stack bound');
   rejects((ds, a) => { a('shotgun').volley = { count: 1e6, spreadDeg: 30 }; }, 'RANGE', 'volley throughput cap');
   rejects((ds, a) => { a('gas').delivery.pulses = 1e9; }, 'RANGE', 'pulse throughput cap');
+  // E02-V3-01/03/05: volley x burst cap, point mode spread, follow-up effects limited to its hit pipeline
+  rejects((ds, a) => { a('mortar').volley = { count: 64, spreadDeg: 0 }; a('mortar').burst = { count: 64, interval: S(DT) }; }, 'RANGE', 'volley x burst > cap');
+  rejects((ds, a) => { a('airburst').volley = { count: 3, spreadDeg: 10 }; }, 'COMBINATION', 'point mode spread');
+  rejects((ds, a, e) => { a('ricochet-shot').effects = ['l2effect:direct', 'l2effect:rally']; e('rally').trigger = 'activation'; e('rally').to = 'self'; }, 'COMBINATION', 'follow-up activation effect');
 });
 
-test('4x4 affinity: every attack/defense cell is applied at hit from the injected table', () => {
-  const extra = ATTACK_TYPES.map(a => ability('aff-' + a, { attackType: a, targeting: tgt, delivery: instant, effects: ['l2effect:direct'] }));
-  for (const a of ATTACK_TYPES) for (const d of DEFENSE_TYPES) {
-    const s = session(extra);
-    const t = s.spawn(dummy({ defense: d, hp: 1000, maxHp: 1000, z: 5 }));
-    const src = spawnShooter(s, 'aff-' + a, { auto: false });
-    assert.deepEqual(s.activate(src, 'l2ability:aff-' + a, { targetId: t }).ok, true);
-    assert.equal(s.entity(t).hp, 1000 - 10 * TEST_AFFINITY[a][d], a + '/' + d);
+test('5x4 affinity: every attack/defense cell (20) is applied at hit from the injected table; rifle and sniper are distinct', () => {
+  const extra = ATTACK_CLASSES.map(a => ability('aff-' + a, { attackType: a, targeting: tgt, delivery: instant, effects: ['l2effect:direct'] }));
+  for (const [id, table] of [[AFFINITY_ID, TEST_AFFINITY], [INITIAL_AFFINITY_ID, INITIAL_AFFINITY]]) {
+    let cells = 0;
+    for (const a of ATTACK_CLASSES) for (const d of DEFENSE_TYPES) {
+      const s = createL2Session({ catalog: fixtureCatalog(extra), affinity: id, seed: 1 });
+      const t = s.spawn(dummy({ defense: d, hp: 1000, maxHp: 1000, z: 5 }));
+      const src = spawnShooter(s, 'aff-' + a, { auto: false });
+      assert.deepEqual(s.activate(src, 'l2ability:aff-' + a, { targetId: t }).ok, true);
+      assert.equal(s.entity(t).hp, 1000 - 10 * table[a][d], id + ' ' + a + '/' + d);
+      cells++;
+    }
+    assert.equal(cells, 20);
   }
+  assert.notDeepEqual(INITIAL_AFFINITY.rifle, INITIAL_AFFINITY.sniper);
+  assert.ok(INITIAL_AFFINITY.sniper.building < INITIAL_AFFINITY.rifle.building, 'sniper deals less to buildings (user decision)');
 });
 
 test('attack and attack speed are independent; period = period/attackSpeed, damage = attack x coefficient', () => {
@@ -498,8 +518,8 @@ test('new ability/effect IDs and a new source kind run without engine changes', 
   assert.ok(s.ledger()[drone].damage > 0); assert.ok(of(ev, 'displace').length > 0);
   const src = ['engine.js', 'contracts.js', 'geometry.js'].map(f => readFileSync(new URL('../../assets/battle/l2/' + f, import.meta.url), 'utf8')).join('\n');
   const keys = [...REPRESENTATIVE, 'bite', 'spit', 'direct', 'mend', 'chill', 'toxin', 'stun', 'rally', 'zz-novel'];
-  for (const k of keys.filter(k => !ATTACK_TYPES.includes(k))) assert.ok(!new RegExp('[\'"`]' + k + '[\'"`]').test(src), 'engine mentions fixture key ' + k);
-  assert.ok(!/l2(ability|effect|affinity):[a-z0-9]/.test(src), 'no concrete content IDs');
+  for (const k of [...keys, ...ATTACK_CLASSES]) assert.ok(!new RegExp('[\'"`]' + k + '[\'"`]').test(src), 'engine mentions fixture key ' + k);
+  assert.ok(!/l2(ability|effect|affinity|attack):[a-z0-9]/.test(src), 'no concrete content IDs');
   assert.ok(!/\.label\s*[!=]==\s*['"]|['"]\s*[!=]==\s*\w+\.label|switch\s*\(\s*\w+\.label/.test(src.replaceAll('typeof spec.label', '')), 'labels are never compared with content values');
   assert.ok(!/Math\.random|Date\.now|performance\.now|document|window/.test(src), 'no ambient entropy/clock/DOM');
 });
@@ -1017,4 +1037,135 @@ test('port contract fixture: an external squad owner turns port events into troo
   assert.ok(Math.abs(a.s.entity(a.squad).attack - a.ad.N * 0.1) < 1e-9, 'D(N) fed back');
   assert.deepEqual(a.ad.snapshot(), b.ad.snapshot(), 'deterministic with the adapter seed');
   assert.ok(a.ad.specials.some(x => !x.alive), 'loss-proportional special deaths happen (K fixture)');
+});
+
+test('E02-V3-01 bounded scheduled work: per-ability admission, session-wide reservation cap, one record per area; restore equal', () => {
+  const area = (delay, pulses) => ({ kind: 'area', delay: S(delay), pulses, interval: S(DT), anchor: 'fixed' });
+  const flood = (key, delay, pulses) => ability(key, { attackType: 'heavy', coefficient: 0.01, period: S(DT), range: M(30), targeting: { mode: 'point', select: 'nearest' },
+    volley: { count: 4, spreadDeg: 0 }, burst: { count: 4, interval: S(DT) }, delivery: area(delay, pulses), shape: { kind: 'circle', radius: M(1), maxTargets: 4 }, effects: ['l2effect:direct'] });
+  // Reviewer counterexample (delay 100 s, every step, 4x4x10) and its maximum (64x64x600) no longer compile.
+  const compiles = x => { try { fixtureCatalog([x]); return 'ok'; } catch (e) { return e.code; } };
+  assert.equal(compiles(flood('flood', 100, 10)), 'RANGE', 'sustained work at attack speed 1 exceeds the per-ability bound');
+  const max = flood('flood', 100, 600); max.data.volley.count = 64; max.data.burst.count = 64;
+  assert.equal(compiles(max), 'RANGE', 'volley x burst exceeds the per-activation bound');
+  assert.equal(MAX_SHOTS_PER_ACTIVATION, 256);
+  // An admitted ability (19 records x 72 live activations) still floods when several sources stack: the session cap holds.
+  const extra = [flood('flood', 1, 10)];
+  const s = session(extra);
+  s.spawn(dummy({ hp: 1e9, maxHp: 1e9, z: 5 }));
+  const srcs = [0, 1, 2, 3, 4].map(i => s.spawn(shooter('flood', { x: i })));
+  const manual = s.spawn(shooter('flood', { x: -1, auto: false }));
+  let peak = 0, refused = 0, mid = null;
+  for (let i = 0; i < 300; i++) {
+    s.step();
+    refused += of(s.drainEvents(), 'saturated').length;
+    peak = Math.max(peak, s.load());
+    assert.ok(s.load() >= s.pending().length + s.projectiles().length, 'reservation covers every live record');
+    if (i === 150) mid = s.snapshot();
+  }
+  assert.ok(peak <= MAX_PENDING, 'reserved work never exceeds the bound: ' + peak);
+  assert.ok(peak > MAX_PENDING - 64 && refused > 0, 'the bound is reached and further activations are refused');
+  assert.ok(s.pending().every(q => q.kind !== 'pulse' || q.remaining <= 10), 'one compressed record per area');
+  assert.deepEqual(s.activate(manual, 'l2ability:flood', { x: 0, z: 5 }), { ok: false, reason: 'saturated' }, 'manual activation reports saturation');
+  // restore mid-flood continues identically; once sources stop, all reserved work is released
+  const a = restoreL2Session({ catalog: fixtureCatalog(extra), snapshot: mid });
+  const b = restoreL2Session({ catalog: fixtureCatalog(extra), snapshot: mid });
+  for (let i = 0; i < 120; i++) { a.step(); b.step(); }
+  assert.equal(a.digest(), b.digest());
+  for (const id of [...srcs, manual]) s.remove(id);
+  for (let i = 0; i < 200; i++) s.step();
+  assert.deepEqual([s.load(), s.pending().length], [0, 0]);
+  // Compressed pulses keep the exact schedule: gas fires its pulses at delay + k*interval (representative totals unchanged).
+  const g = summarize('gas', scenario('gas'));
+  assert.deepEqual([g.activations, g.hits, g.damage, g.kills], [2, 48, 411.5, 1]);
+});
+
+test('E02-V3-02 a same-group DoT that already expired never suppresses the weaker one; last regular tick kept', () => {
+  const dot = (key, factor, dur) => effect(key, { op: { kind: 'hp', mode: 'damage', basis: 'flat', factor }, duration: S(dur), interval: S(DT), stacking: { policy: 'refresh', max: 1 }, group: 'grp' });
+  const extra = [dot('strongdot', 20, 0.025), dot('weakdot', 10, 0.1),
+    ability('dots', { attackType: 'light', coefficient: 0, targeting: tgt, delivery: instant, effects: ['l2effect:strongdot', 'l2effect:weakdot'] })];
+  const s = session(extra);
+  const t = s.spawn(dummy({ hp: 1000, maxHp: 1000, z: 5 }));
+  s.activate(s.spawn(shooter('dots', { auto: false })), 'l2ability:dots', { targetId: t });
+  s.drainEvents();
+  const per = [];
+  for (let i = 0; i < 6; i++) { s.step(); per.push(of(s.drainEvents(), 'damage', { cause: 'status' }).reduce((x, e) => x + e.amount, 0)); }
+  assert.deepEqual(per, [20, 10, 10, 10, 10, 10]);
+});
+
+test('E02-V3-03 point mode: later burst shots still land on the committed point after the source moves', () => {
+  const extra = [ability('lob', { attackType: 'heavy', period: S(2), range: M(30), targeting: { mode: 'point', select: 'nearest' }, burst: { count: 2, interval: S(0.1) },
+    delivery: proj(60, 30), shape: { kind: 'circle', radius: M(1), maxTargets: 4 }, effects: ['l2effect:direct'] })];
+  const s = session(extra);
+  const src = s.spawn(shooter('lob', { auto: false }));
+  assert.equal(s.activate(src, 'l2ability:lob', { x: 0, z: 8 }).ok, true);
+  s.place(src, 4, 0);
+  const det = of(run(s, ticks(1), { ai: false }), 'detonate');
+  assert.equal(det.length, 2);
+  for (const e of det) { assert.ok(Math.abs(e.x) < 1e-9 && Math.abs(e.z - 8) < 1e-9, JSON.stringify([e.x, e.z])); }
+});
+
+test('E02-V3-04 final short flight segment sweeps targets over the same fraction of the step (negative and positive)', () => {
+  const extra = [ability('dart', { attackType: 'light', delivery: proj(600, 1, { radius: M(0.01) }), effects: ['l2effect:direct'] }),
+    ability('dart40', { attackType: 'light', delivery: proj(600, 40, { radius: M(0.01) }), effects: ['l2effect:direct'] })];
+  const shot = (key, z, x0, x1) => {
+    const s = session(extra);
+    const t = s.spawn(dummy({ x: x0, z, r: 0.02, hp: 1000, maxHp: 1000 }));
+    s.activate(s.spawn(shooter(key, { auto: false })), 'l2ability:' + key);
+    s.move(t, x1, z);
+    run(s, 2, { ai: false });
+    return s.entity(t).hp;
+  };
+  assert.equal(shot('dart', 0.5, 1, -1), 1000, 'dart ends after 0.1 step; target crosses the path later in the step');
+  assert.equal(shot('dart', 0.5, 0.02, -0.02), 990, 'slow crossing still met within the short segment');
+  assert.equal(shot('dart40', 5, 1, -1), 990, 'full-step flight meets the crossing target at mid-step');
+});
+
+test('E02-V3-05 follow-up abilities run only their hit pipeline: other triggers rejected at compile; hit self-buff allowed', () => {
+  const defs = fixtureDefinitions([effect('selfbuff', { trigger: 'activation', to: 'self', op: { kind: 'stat', stat: 'attack', multiplier: 2 }, duration: S(5), stacking: { policy: 'refresh', max: 1 } }),
+    ability('child', { attackType: 'light', coefficient: 1, range: M(5), targeting: tgt, delivery: instant, effects: ['l2effect:direct', 'l2effect:selfbuff'] }),
+    effect('tochild', { op: { kind: 'cast', ability: 'l2ability:child' } }),
+    ability('parent', { attackType: 'light', targeting: tgt, delivery: instant, effects: ['l2effect:direct', 'l2effect:tochild'] })]);
+  assert.throws(() => compileL2Catalog({ profile: 'fixture', definitions: defs }), e => e instanceof CatalogError && e.code === 'COMBINATION' && /hit/.test(e.message));
+  const killChild = fixtureDefinitions([effect('onkill', { trigger: 'kill', to: 'self', op: { kind: 'stat', stat: 'attack', multiplier: 2 }, duration: S(5), stacking: { policy: 'refresh', max: 1 } }),
+    ability('child', { attackType: 'light', range: M(5), targeting: tgt, delivery: instant, effects: ['l2effect:direct', 'l2effect:onkill'] }),
+    effect('tochild', { op: { kind: 'cast', ability: 'l2ability:child' } }),
+    ability('parent', { attackType: 'light', targeting: tgt, delivery: instant, effects: ['l2effect:direct', 'l2effect:tochild'] })]);
+  assert.throws(() => compileL2Catalog({ profile: 'fixture', definitions: killChild }), e => e instanceof CatalogError && e.code === 'COMBINATION');
+  // A hit-triggered self effect in the follow-up is supported and executed (source attack 10 -> 20).
+  const extra = [effect('hitbuff', { to: 'self', op: { kind: 'stat', stat: 'attack', multiplier: 2 }, duration: S(5), stacking: { policy: 'refresh', max: 1 } }),
+    ability('child', { attackType: 'light', range: M(5), targeting: tgt, delivery: instant, effects: ['l2effect:direct', 'l2effect:hitbuff'] }),
+    effect('tochild', { op: { kind: 'cast', ability: 'l2ability:child' } }),
+    ability('parent', { attackType: 'light', targeting: tgt, delivery: instant, effects: ['l2effect:direct', 'l2effect:tochild'] })];
+  const s = session(extra);
+  const a = s.spawn(dummy({ hp: 1000, maxHp: 1000, z: 5 })), b = s.spawn(dummy({ hp: 1000, maxHp: 1000, x: 2, z: 5 }));
+  const src = s.spawn(shooter('parent', { auto: false }));
+  s.activate(src, 'l2ability:parent', { targetId: a });
+  assert.equal(s.entity(a).hp, 990); assert.equal(s.entity(b).hp, 990); assert.equal(s.entity(src).attack, 20);
+});
+
+test('version admission: only the current L2 rules/schema catalog creates or restores a session', () => {
+  const defs = fixtureDefinitions();
+  const old = compileCatalog({ schemaVersion: 3, rulesVersion: 3, profile: 'fixture', definitions: defs }, l2Contracts);
+  assert.throws(() => createL2Session({ catalog: old, affinity: AFFINITY_ID, seed: 1 }), ValidationError);
+  const snap = session().snapshot();
+  assert.throws(() => restoreL2Session({ catalog: old, snapshot: snap }), ValidationError);
+  assert.equal(fixtureCatalog().rulesVersion, L2_RULES_VERSION);
+  assert.throws(() => restoreL2Session({ catalog: fixtureCatalog(), snapshot: { ...snap, v: 3 } }), ValidationError);
+});
+
+test('special death model comparison (port fixture): power model is split-invariant, linear is not; both deterministic', () => {
+  const N = 1000, K = 0.5;
+  const survive = (model, losses) => { let n = N, q = 1; for (const L of losses) { q *= 1 - deathChance(model, K, L, n); n -= L; } return q; };
+  assert.ok(Math.abs(survive('power', [300]) - survive('power', [100, 100, 100])) < 1e-12);
+  assert.ok(Math.abs(survive('power', [300]) - survive('power', Array(300).fill(1))) < 1e-9);
+  assert.ok(Math.abs(survive('linear', [300]) - survive('linear', [100, 100, 100])) > 1e-4, 'linear depends on the split');
+  assert.equal(deathChance('linear', 20, 100, 100), 1);
+  const go = model => {
+    const ad = createSquadAdapter({ id: 1, N: 100, cap: 100, troopHp: 10, specials: ['a', 'b', 'c'], K: 2, seed: 9, dOf: n => n, deathModel: model });
+    for (let i = 0; i < 20; i++) ad.apply([{ type: 'port', mode: 'damage', tgt: 1, amount: 20 }]);
+    return [ad.N, ad.specials.map(x => x.alive)];
+  };
+  assert.deepEqual(go('power'), go('power'));
+  assert.deepEqual(go('linear'), go('linear'));
 });

@@ -16,7 +16,12 @@ const extra = [ability('swarm', { attackType: 'light', coefficient: 1, period: S
     chain: { jumps: 16, range: M(3), falloff: 0.9 }, effects: ['l2effect:direct'] }),
   // aggregate squad: fixed 5 logical bullets carrying D(N)
   ability('agg5', { attackType: 'light', coefficient: 0.2, period: S(0.05), range: M(45), volley: { count: 5, spreadDeg: 20 },
-    delivery: { kind: 'projectile', speed: MPS(30), radius: M(0.3), maxDistance: M(45), pierce: { maxTargets: 1, retain: 1 } }, effects: ['l2effect:direct'] })];
+    delivery: { kind: 'projectile', speed: MPS(30), radius: M(0.3), maxDistance: M(45), pierce: { maxTargets: 1, retain: 1 } }, effects: ['l2effect:direct'] }),
+  // E02-V3-01 worst admitted floods (volley 64 x burst 4 = per-activation cap; sustained work within the per-ability cap):
+  // 'live' re-activates every step with short pulsing areas; 'long' pulses every step for 10 s after a 5 s delay.
+  ...[['flood-live', 1 / 60, 0, 4], ['flood-long', 3, 5, 600]].map(([k, period, delay, pulses]) => ability(k, { attackType: 'heavy', coefficient: 0.001, period: S(period), range: M(45),
+    targeting: { mode: 'point', select: 'nearest' }, volley: { count: 64, spreadDeg: 0 }, burst: { count: 4, interval: S(1 / 60) },
+    delivery: { kind: 'area', delay: S(delay), pulses, interval: S(1 / 60), anchor: 'fixed' }, shape: { kind: 'circle', radius: M(1), maxTargets: 4 }, effects: ['l2effect:direct'] }))];
 const catalog = fixtureCatalog(extra);
 const pct = (xs, p) => xs[Math.min(xs.length - 1, Math.floor(p * xs.length))];
 
@@ -35,7 +40,7 @@ function measure(name, s, ticks, { ai = false, drive = null } = {}) {
     events += ev.length;
     for (const e of ev) { if (e.type === 'hit') hits++; else if (e.type === 'kill') kills++; }
     peakProj = Math.max(peakProj, s.projectiles().length);
-    peakPending = Math.max(peakPending, s.pending().length);
+    peakPending = Math.max(peakPending, s.load());
   }
   const sorted = [...times].sort((a, b) => a - b), mean = times.reduce((a, b) => a + b, 0) / times.length;
   return { scenario: name, ticks, entities: s.ids().length, peakProjectiles: peakProj, peakPending, eventsPerTick: +(events / ticks).toFixed(1), hits, kills,
@@ -79,7 +84,8 @@ const env = { node: process.version, platform: `${os.platform()} ${os.arch()}`, 
 const rows = [measure('wave-150', wave(150), 1200, { ai: true }), measure('wave-300', wave(300), 1200, { ai: true }), measure('stress-10src-400t', stress(10, 400), 600), measure('stress-10src-1000t', stress(10, 1000, 40), 600),
   measure('homing-10src-1000t-moving', field('hswarm', 10, 1000, { move: true }), 600, { drive: lateral }),
   measure('chain16-10src-1000t', field('arc16', 10, 1000), 600),
-  ...[1e2, 1e8].map(N => measure('aggregate-N' + N.toExponential(0) + '-1000t', field('agg5', 1, 1000, { N }), 600))];
+  ...[1e2, 1e8].map(N => measure('aggregate-N' + N.toExponential(0) + '-1000t', field('agg5', 1, 1000, { N }), 600)),
+  measure('flood-live-10src-1000t', field('flood-live', 10, 1000), 600), measure('flood-long-10src-1000t', field('flood-long', 10, 1000), 600)];
 // checkpoint cost mid-battle
 const s = wave(300); for (let i = 0; i < 300; i++) { walkEnemies(s); s.step(); s.drainEvents(); }
 let t0 = process.hrtime.bigint(); const snap = s.snapshot(); const snapMs = Number(process.hrtime.bigint() - t0) / 1e6;

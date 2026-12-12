@@ -4,10 +4,10 @@
 import { DT, ValidationError, requireFinite, requireUint32 } from '../../kernel/contracts.js';
 import { hash } from '../../kernel/hash.js';
 import { createRng, chance } from '../../kernel/rng.js';
-import { DEFENSE_TYPES, ATTACK_TYPES, GUIDANCE, guidanceOf } from './contracts.js';
+import { DEFENSE_TYPES, GUIDANCE, guidanceOf, L2_RULES_VERSION, L2_SCHEMA_VERSION, assertAffinityCoverage, workOf } from './contracts.js';
 import { rotate, unit, fanAngle, angleTo, inCircle, inLine, inCone, sweepCircle, createGrid } from './geometry.js';
 
-export const L2_STATE_VERSION = 3;
+export const L2_STATE_VERSION = 4;
 const EPS = 1e-9;
 const COORD_LIMIT = 100000;
 /** Admission bound for external magnitudes (aggregate attack D(N), hp). Safe-integer range, finite derived values. */
@@ -20,6 +20,10 @@ const MAX_STATUS_TICKS_PER_STEP = 2;
 const GATE_PRUNE_TICKS = 60;
 /** Retired-ledger aggregates kept per distinct label; further labels fold into one overflow bucket (E02-09R). */
 export const MAX_RETIRED_LABELS = 64;
+/** Session-wide scheduled work: records reserved by activations (queued burst shots, live projectiles, compressed
+ *  areas, plus shots not yet fired). An activation whose reservation would exceed it is refused ('saturated'), so
+ *  pending work never grows without bound (E02-V3-01). Safety valve, not balance (stress peak ~2.4k). */
+export const MAX_PENDING = 4096;
 const MAX_LABEL_LENGTH = 64;
 const own = Object.hasOwn;
 const bad = (field, msg) => { throw new ValidationError(field, msg); };
@@ -53,6 +57,7 @@ function planAbility(d, effects) {
     shape,
     onActivation: by('activation'), onProjectile: by('projectile'), onHit: by('hit'), onKill: by('kill'),
     casts: Object.freeze(effs.filter(e => e.op.kind === 'cast').map(e => e.op.ability)),
+    work: workOf(x), // records reserved per activation (state.work), released as each record ends
   });
 }
 function buildPlans(catalog) {
@@ -63,7 +68,11 @@ function buildPlans(catalog) {
 }
 function affinityTable(catalog, id) {
   const d = catalog.require('l2affinity', id).data;
-  return Object.freeze(Object.fromEntries(ATTACK_TYPES.map(a => [a, Object.freeze({ ...d[a] })])));
+  return new Map(d.rows.map(r => [r.attack, Object.freeze(Object.fromEntries(DEFENSE_TYPES.map(k => [k, r[k]])))]));
+}
+function admitCatalog(catalog) {
+  if (catalog.rulesVersion !== L2_RULES_VERSION || catalog.schemaVersion !== L2_SCHEMA_VERSION) bad('catalog.rulesVersion', 'L2 rules/schema version ' + L2_RULES_VERSION + ' required');
+  assertAffinityCoverage(catalog);
 }
 
 // ---------- admission of external owner input ----------
@@ -121,12 +130,13 @@ function admitSpawn(spec, plans) {
 // ---------- session ----------
 export function createL2Session({ catalog, affinity, seed }) {
   requireUint32(seed, 'seed');
+  admitCatalog(catalog);
   const plans = buildPlans(catalog);
   affinityTable(catalog, affinity);
   const state = {
     v: L2_STATE_VERSION, rulesVersion: catalog.rulesVersion, schemaVersion: catalog.schemaVersion, catalogHash: catalog.contentHash,
     affinity, tick: 0, t: 0, rs: createRng(seed).rs, nextId: 1, seq: 0,
-    entities: [], projectiles: [], queue: [], acts: {}, gates: {}, ledger: {}, retired: [], retiredOther: null,
+    entities: [], projectiles: [], queue: [], acts: {}, work: 0, gates: {}, ledger: {}, retired: [], retiredOther: null,
   };
   return runtime(catalog, plans, state);
 }
@@ -134,6 +144,7 @@ export function restoreL2Session({ catalog, snapshot }) {
   if (!snapshot || snapshot.v !== L2_STATE_VERSION) bad('snapshot.v', 'unsupported L2 state version');
   if (snapshot.catalogHash !== catalog.contentHash || snapshot.rulesVersion !== catalog.rulesVersion || snapshot.schemaVersion !== catalog.schemaVersion)
     bad('snapshot.catalogHash', 'catalog/rules mismatch; checkpoint not restorable');
+  admitCatalog(catalog);
   assertFinite(snapshot, 'snapshot');
   const state = JSON.parse(JSON.stringify(snapshot));
   requireUint32(state.rs, 'snapshot.rs');
@@ -204,12 +215,13 @@ function runtime(catalog, plans, state) {
     const m = statFactor(f, s);
     return m === 0 ? Infinity : Math.abs(Math.log(m));
   }
-  /** Same group (and, for stats, same stat): strongest instance applies; ties go to the earlier instance. */
-  function strongest(e, ref) {
+  /** Same group (and, for stats, same stat): strongest instance active at time `at` applies; ties go to the earlier
+   *  instance. An instance already past its end never suppresses another (E02-V3-02). */
+  function strongest(e, ref, at = state.t) {
     const rf = effect(ref.e);
     let best = null, bestV = -1;
     for (const x of e.st) {
-      if (x.g !== ref.g) continue;
+      if (x.g !== ref.g || x.until < at - EPS) continue;
       const xf = effect(x.e);
       if (xf.op.kind !== rf.op.kind || (rf.op.kind === 'stat' && xf.op.stat !== rf.op.stat)) continue;
       const v = strength(x);
@@ -307,7 +319,7 @@ function runtime(catalog, plans, state) {
     switch (op.kind) {
       case 'hp': {
         let v = amountOf(f, ctx);
-        if (op.mode === 'damage') v *= AFF[ctx.at][rec.defense];
+        if (op.mode === 'damage') v *= AFF.get(ctx.at)[rec.defense];
         if (f.duration !== null) addStatus(rec, f, ctx, v); else changeHp(rec, op.mode, v, ctx, 'hit');
         break;
       }
@@ -369,10 +381,10 @@ function runtime(catalog, plans, state) {
       for (let i = 0; i < e.st.length && e.alive; i++) {
         const s = e.st[i], f = effect(s.e);
         for (let n = 0; n < MAX_STATUS_TICKS_PER_STEP && e.alive && s.next !== null && s.next <= s.until + EPS && s.next <= state.t + EPS; n++) {
-          const next = s.next + f.interval;
-          if (!(next > s.next)) bad('status.interval', 'no time progress'); // unreachable: interval >= DT
+          const at = s.next, next = at + f.interval;
+          if (!(next > at)) bad('status.interval', 'no time progress'); // unreachable: interval >= DT
           s.next = next;
-          if (strongest(e, s) === s) changeHp(e, f.op.mode, s.amt * s.stacks, { src: s.src, ab: s.ab, at: s.at, act: null, plan: null, depth: 1 }, 'status');
+          if (strongest(e, s, at) === s) changeHp(e, f.op.mode, s.amt * s.stacks, { src: s.src, ab: s.ab, at: s.at, act: null, plan: null, depth: 1 }, 'status');
         }
       }
       if (!e.alive) continue;
@@ -390,6 +402,12 @@ function runtime(catalog, plans, state) {
   /** One activation per (source, ability) per tick, shared by auto, manual and reaction paths (E02-08R). */
   const firedNow = (e, ab) => e.fired[ab] === state.tick;
   const markFired = (e, ab) => { e.fired[ab] = state.tick; };
+  /** Reserve the activation's scheduled work; refuse when the session-wide pending bound would be exceeded. */
+  function saturated(src, p) {
+    if (state.work + p.work <= MAX_PENDING) return false;
+    emit({ type: 'saturated', src: src.id, ab: p.id });
+    return true;
+  }
   function inRange(src, p, e) { return Math.hypot(e.x - src.x, e.z - src.z) <= p.range + e.r; }
   function autoAim(src, p) {
     const R = p.range, fz = facing(src);
@@ -418,6 +436,7 @@ function runtime(catalog, plans, state) {
     if (!Number.isFinite(unitAmount)) bad('activation', 'non-finite damage'); // unreachable: bounded admission + saturation
     const act = { id: state.nextId++, src: src.id, ab: p.id, team: src.team, at: p.attackType, atk: st.attack, unit: unitAmount, dx, dz, px, pz, tgt, cnt: {}, live: 1, halt: false, depth };
     state.acts[act.id] = act;
+    state.work += p.work;
     credit(src.id, p.id, 'activations', 1);
     emit({ type: 'activate', src: src.id, ab: p.id, act: act.id, depth });
     const ctx = ctxOf(act, p, act.unit, src.x, src.z, dx, dz);
@@ -438,10 +457,16 @@ function runtime(catalog, plans, state) {
   }
   function shot(act, p) {
     const src = index.get(act.src);
-    if (act.halt || !src || !src.alive || !stats(src).canAttack) { act.halt = true; return; } // remaining burst shots cancel for good
+    if (act.halt || !src || !src.alive || !stats(src).canAttack) { // remaining burst shots cancel for good
+      act.halt = true;
+      if (p.delivery.kind !== 'instant') state.work -= p.volley; // reserved records of this shot never materialize
+      return;
+    }
     const d = p.delivery;
+    // Point mode: every shot (incl. later burst shots after the source moved) heads for the committed point (E02-V3-03).
+    const [bx, bz] = p.mode === 'point' ? unit(act.px - src.x, act.pz - src.z, act.dx, act.dz) : [act.dx, act.dz];
     for (let i = 0; i < p.volley; i++) {
-      const [dx, dz] = rotate(act.dx, act.dz, fanAngle(i, p.volley, p.spread));
+      const [dx, dz] = rotate(bx, bz, fanAngle(i, p.volley, p.spread));
       credit(src.id, null, 'shots', 1);
       if (d.kind === 'projectile') {
         // Point mode: travel to the committed point; a circle impact detonates there if nothing is struck first.
@@ -456,26 +481,29 @@ function runtime(catalog, plans, state) {
         const [ox, oz] = shapeOrigin(act, p, src);
         applyShape(act, p, ox, oz, dx, dz, act.unit);
       } else {
-        const fixed = d.anchor === 'fixed', [ox, oz] = fixed ? shapeOrigin(act, p, src) : [0, 0];
-        for (let k = 0; k < d.pulses; k++) {
-          const item = { at: state.t + d.delay + k * d.interval, seq: state.seq++, kind: 'pulse', act: act.id, fixed, ox, oz, dx, dz };
-          act.live++;
-          if (item.at <= state.t + EPS) runPulse(item, act, p); else state.queue.push(item);
-        }
+        // One compressed record per area: pulse k fires at t0 + k*interval (E02-V3-01: records per area = 1, not pulses).
+        const fixed = d.anchor === 'fixed', [ox, oz] = fixed ? shapeOrigin(act, p, src) : [0, 0], t0 = state.t + d.delay;
+        const item = { at: t0, t0, k: 0, n: d.pulses, seq: state.seq++, kind: 'pulse', act: act.id, fixed, ox, oz, dx, dz };
+        act.live++;
+        if (item.at <= state.t + EPS) runPulse(item, act, p); else state.queue.push(item);
       }
     }
   }
   function runPulse(item, act, p) {
-    let { ox, oz } = item;
-    if (!item.fixed) {
-      // Source-bound output (direct spray/aura) stops for good once its source dies or cannot attack;
-      // fixed areas, fired projectiles and applied statuses are independent and continue.
-      const src = index.get(act.src);
-      if (act.halt || !src || !src.alive || !stats(src).canAttack) { act.halt = true; release(act); return; }
-      [ox, oz] = shapeOrigin(act, p, src);
+    while (item.k < item.n && item.at <= state.t + EPS) {
+      let { ox, oz } = item;
+      if (!item.fixed) {
+        // Source-bound output (direct spray/aura) stops for good once its source dies or cannot attack;
+        // fixed areas, fired projectiles and applied statuses are independent and continue.
+        const src = index.get(act.src);
+        if (act.halt || !src || !src.alive || !stats(src).canAttack) { act.halt = true; state.work--; release(act); return; }
+        [ox, oz] = shapeOrigin(act, p, src);
+      }
+      applyShape(act, p, ox, oz, item.dx, item.dz, act.unit);
+      item.k++;
+      item.at = item.t0 + item.k * p.delivery.interval; // same schedule as uncompressed pulses: (t + delay) + k*interval
     }
-    applyShape(act, p, ox, oz, item.dx, item.dz, act.unit);
-    release(act);
+    if (item.k < item.n) state.queue.push(item); else { state.work--; release(act); }
   }
   /** opt.must: entity struck first (always included); opt.s: judge positions at this fraction of the step
    *  (contact time, E02-06R); opt.exclude: origin entity of a follow-up. */
@@ -565,7 +593,7 @@ function runtime(catalog, plans, state) {
     if (p.mode === 'target' && !eligible(owner.team, owner.id, p.filter, other)) return;
     // Per-opponent reaction cooldown (reaction period) on top of the shared per-tick activation cap.
     const key = 'r|' + owner.id + '|' + p.id + '|' + otherId;
-    if ((state.gates[key] ?? -1) > state.t + EPS) return;
+    if ((state.gates[key] ?? -1) > state.t + EPS || saturated(owner, p)) return;
     state.gates[key] = state.t + periodOf(p, st);
     markFired(owner, p.id);
     activate(owner, p, p.mode === 'target' ? { targetId: otherId } : {}, 1);
@@ -584,19 +612,23 @@ function runtime(catalog, plans, state) {
         } else if (d.homing.lost === 'straight') pr.tgt = null;
         else { pr.dead = true; removed = true; emit({ type: 'expire', proj: pr.id, src: pr.src, ab: pr.ab, lost: true }); release(act); continue; }
       }
-      const step = Math.min(d.speed * DT, pr.left), x1 = pr.x + pr.dx * step, z1 = pr.z + pr.dz * step, rr = d.radius;
+      const full = d.speed * DT, step = Math.min(full, pr.left), x1 = pr.x + pr.dx * step, z1 = pr.z + pr.dz * step, rr = d.radius;
+      // The projectile flies only the fraction `f` of this step before it ends; targets are swept over the same
+      // fraction of their step (E02-V3-04). Contact at segment fraction s happens at step time s*f.
+      const f = step < full ? step / full : 1;
       const hits = [];
       for (const e of candidates(Math.min(pr.x, x1) - rr, Math.min(pr.z, z1) - rr, Math.max(pr.x, x1) + rr, Math.max(pr.z, z1) + rr)) {
         if (e.id === pr.src || !eligible(pr.team, pr.src, p.filter, e) || pr.hits.includes(e.id)) continue;
         // Relative sweep: target moved continuously prev(px,pz) -> (x,z) during this step (teleports reset prev).
-        const s = sweepCircle(pr.x - e.px, pr.z - e.pz, x1 - e.x, z1 - e.z, 0, 0, e.r + rr);
+        const ex = f === 1 ? e.x : e.px + (e.x - e.px) * f, ez = f === 1 ? e.z : e.pz + (e.z - e.pz) * f;
+        const s = sweepCircle(pr.x - e.px, pr.z - e.pz, x1 - ex, z1 - ez, 0, 0, e.r + rr);
         if (s >= 0) hits.push([s, e]);
       }
       hits.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id);
       let done = false;
       for (const [s, e] of hits) {
         const cx = pr.x + (x1 - pr.x) * s, cz = pr.z + (z1 - pr.z) * s;
-        if (p.shape.kind === 'circle') { applyShape(act, p, cx, cz, pr.dx, pr.dz, pr.dmg, { must: e, s }); done = true; break; }
+        if (p.shape.kind === 'circle') { applyShape(act, p, cx, cz, pr.dx, pr.dz, pr.dmg, { must: e, s: s * f }); done = true; break; }
         if (!hitTarget(act, p, e, pr.dmg, cx, cz, pr.dx, pr.dz)) continue;
         runChain(act, p, e, pr.dmg, pr.dx, pr.dz);
         pr.hits.push(e.id); pr.pierce--; pr.dmg *= d.retain;
@@ -612,7 +644,7 @@ function runtime(catalog, plans, state) {
       }
       if (done) { pr.dead = true; removed = true; release(act); }
     }
-    if (removed) state.projectiles = state.projectiles.filter(pr => !pr.dead);
+    if (removed) { const before = state.projectiles.length; state.projectiles = state.projectiles.filter(pr => !pr.dead); state.work -= before - state.projectiles.length; }
   }
   function runQueue() {
     if (!state.queue.length) return;
@@ -623,7 +655,7 @@ function runtime(catalog, plans, state) {
     due.sort((a, b) => a.at - b.at || a.seq - b.seq);
     for (const q of due) {
       const act = state.acts[q.act], p = plan(act.ab);
-      if (q.kind === 'shot') { shot(act, p); release(act); } else runPulse(q, act, p);
+      if (q.kind === 'shot') { state.work--; shot(act, p); release(act); } else runPulse(q, act, p);
     }
   }
   function autoFire() {
@@ -634,7 +666,7 @@ function runtime(catalog, plans, state) {
         const st = stats(e);
         if (!st.canAttack) break;
         const p = plan(slot.ab), aim = autoAim(e, p);
-        if (!aim) continue;
+        if (!aim || saturated(e, p)) continue;
         activate(e, p, aim, 0);
         markFired(e, slot.ab);
         const period = periodOf(p, st);
@@ -728,6 +760,7 @@ function runtime(catalog, plans, state) {
         if (Math.hypot(aim.x - e.x, aim.z - e.z) > p.range) return { ok: false, reason: 'out-of-range' };
         a = { x: aim.x, z: aim.z };
       } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
+      if (saturated(e, p)) return { ok: false, reason: 'saturated' };
       const act = activate(e, p, a, 0);
       markFired(e, abilityId);
       slot.next = state.t + periodOf(p, st);
@@ -763,7 +796,9 @@ function runtime(catalog, plans, state) {
         statuses: Object.freeze(e.st.map(x => Object.freeze({ effect: x.e, src: x.src, group: x.g, stacks: x.stacks, remaining: x.until - state.t }))) });
     },
     projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
-    pending() { return state.queue.map(q => Object.freeze({ at: q.at, kind: q.kind, act: q.act, ab: state.acts[q.act].ab })); },
+    pending() { return state.queue.map(q => Object.freeze({ at: q.at, kind: q.kind, act: q.act, ab: state.acts[q.act].ab, remaining: q.kind === 'pulse' ? q.n - q.k : 1 })); },
+    /** Scheduled work counted against MAX_PENDING: queued records + live projectiles + shots not yet fired. */
+    load() { return state.work; },
     ledger() { return structuredClone(state.ledger); },
     /** Retired ledgers: per-label aggregates (bounded) plus one overflow bucket. Labels are opaque; safe own keys. */
     retired() { return { labels: Object.fromEntries(state.retired.map(x => [x.label, structuredClone(x)])), other: structuredClone(state.retiredOther) }; },
