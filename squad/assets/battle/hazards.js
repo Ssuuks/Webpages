@@ -1,4 +1,4 @@
-import {runActionSlot,commandAmount} from './turn-context.js';
+import {runActionSlot,hasBattleSlot,commandAmount} from './turn-context.js';
 import {MARK_AHEAD, LANES} from './terrain.js';
 import {SQUAD_DEPTH, hitHalf, SOLDIER_HP, touches} from './geometry.js';
 import {overlap, clamp} from '../kernel/math.js';
@@ -104,6 +104,7 @@ export function createHazards(rules, ports) {
   // hazard.hit: squad loss from a hazard before it is applied. spare(n) withholds up to the
   // pending integer loss; it cannot add loss or touch other state. Returns the loss to apply.
   function hazardHit(s, kind, phase, h, count) {
+    if (!hasBattleSlot(s,'hazard.hit')) return count;
     let spared = 0;
     runActionSlot(s,'hazard.hit',{kind,phase,id:h.id,count,x:h.x,z:h.z,units:s.squad.n},{
       spare:n=>{ const take=Math.min(commandAmount(n,'hazard spare',true),count-spared); spared+=take; return take; },

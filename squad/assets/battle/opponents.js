@@ -3,7 +3,7 @@ import {DT} from '../kernel/contracts.js';
 import {divAt, laneAt, laneBounds, laneCell, LANE_X} from './terrain.js';
 import {clamp, overlap} from '../kernel/math.js';
 import {touches, hitHalf, SQUAD_DEPTH, SOLDIER_HP, REACT_FAR, VMAX, ACCEL, EDGE, moveTimeFrom, ROAD, slamFairWarn} from './geometry.js';
-import {runBattleSlot,runActionSlot,commandAmount,turnContext} from './turn-context.js';
+import {runBattleSlot,runActionSlot,hasBattleSlot,commandAmount,turnContext} from './turn-context.js';
 import {rand} from '../kernel/rng.js';
 
 // B04 rule execution. Bound once at the composition root; no reverse import into core.
@@ -415,7 +415,7 @@ export function createOpponents(rules, ports) {
 
   function bossPatUpdate(s, R, b) {
     // boss.pattern: delay(sec) pushes back every active pattern cooldown; it cannot fire a pattern.
-    runActionSlot(s,'boss.pattern',{time:s.t,phase:b.ph??0,hp:b.hp,patterns:Object.freeze(b.pat.slice())},{
+    if (hasBattleSlot(s,'boss.pattern')) runActionSlot(s,'boss.pattern',{time:s.t,phase:b.ph??0,hp:b.hp,patterns:Object.freeze(b.pat.slice())},{
       delay:sec=>{ commandAmount(sec,'boss pattern delay'); for (const k of b.pat) if (b.pcd[k] != null) b.pcd[k] += sec; },
     });
     const q = s.squad;

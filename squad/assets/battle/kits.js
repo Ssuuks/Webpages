@@ -1,7 +1,7 @@
 import {allocateBattleId} from './state.js';
 import {rand} from '../kernel/rng.js';
 import {DT} from '../kernel/contracts.js';
-import {runActionSlot,commandAmount,turnContext} from './turn-context.js';
+import {runActionSlot,hasBattleSlot,commandAmount,turnContext} from './turn-context.js';
 import {SQUAD_DEPTH, ROAD, EDGE} from './geometry.js';
 import {clamp, overlap} from '../kernel/math.js';
 
@@ -571,7 +571,7 @@ export function createKits(rules, ports) {
 
   function specialsUpdate(s, R) {
     // special.update: haste(sec) shortens every special's pending cooldown (never below 0).
-    runActionSlot(s,'special.update',{time:s.t,count:s.squad.sp.length,units:s.squad.n},{
+    if (hasBattleSlot(s,'special.update')) runActionSlot(s,'special.update',{time:s.t,count:s.squad.sp.length,units:s.squad.n},{
       haste:sec=>{ commandAmount(sec,'special haste'); for (const m of s.squad.sp) m.cd = Math.max(0, m.cd - sec); },
     });
     const q = s.squad;
