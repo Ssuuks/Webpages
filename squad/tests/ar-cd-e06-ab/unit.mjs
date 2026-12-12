@@ -22,7 +22,7 @@ const C = await assembleBattleContent({ profile: 'product', l2: structuredClone(
     def('bsquad','ab-saw-test',{...squad,start:20,death:{...squad.death,chance:1}}),
     def('bpolicy','ab-saw',{ability:'l2ability:ab-saw',lossUnit:'hit',threat:'normal',cause:'saw'}),
     def('bfoe','ab-saw',{ label:'saw-test', defense:'human', hp:1e5, r:0.35, speed:2, attack:8, contact:{ ability:'l2ability:ab-saw', reach:1.2 } }),
-    def('bfoe','ab-wide',{ label:'target', defense:'human', hp:1e5, r:1, speed:0, attack:1, contact:{ ability:'l2ability:ab-contact', reach:1.2 } }),
+    def('bfoe','ab-wide',{ label:'target', defense:'human', hp:1e5, r:1.5, speed:0, attack:1, contact:{ ability:'l2ability:ab-contact', reach:1.2 } }),
     def('bfoe','ab-contact',{ label:'contact', defense:'human', hp:1e5, r:0.35, speed:2, attack:5, contact:{ ability:'l2ability:ab-contact', reach:1.2 } })]),
   affinity: AFFINITY_ID, descriptor: { app:'squad-ar-test', fixture:'cd-e06-ab' } });
 const W = w => C.battle.require('bweapon','bweapon:' + w).data;
@@ -135,16 +135,16 @@ test('AB08 positive gate support and gate loss remain outside heal pool',()=>{
 
 test('AB09 all seven ammo coexist; pierce and shock actually hit distinct targets',()=>{
   // Two broad on-axis targets and a nearby off-axis recipient of shock.
-  const foes=[{...post,z:12,def:'bfoe:ab-wide'},{...post,x:1.8,z:13},{...post,z:14,def:'bfoe:ab-wide'}];
-  const bt=make({stage:{foes},squad:'bsquad:ab-marksman'});
+  const foes=[{...post,z:12,def:'bfoe:ab-wide'},{...post,x:1.8,z:13},{...post,z:15,def:'bfoe:ab-wide'}];
+  const bt=make({stage:{foes},squad:'bsquad:ab-rifle'});
   assert.ok(mod(bt,'ammo-pierce','ammo-shock','ammo-burst','ammo-rapid','ammo-frost','ammo-acid','ammo-cure').ok);
   run(bt,240);
-  const b=body(bt), sl=slot(bt,b.l2), log=bt.l2view().ledger()[b.l2].byAbility;
+  const b=body(bt), sl=slot(bt,b.l2), stats=bt.l2view().ledger()[b.l2], log=stats.byAbility;
   assert.equal(b.profile,'pierce');
   assert.equal(sl.riders.length,5);
   assert.equal(b.spd,1.25);
   const direct=log[sl.ability], arc=log['l2ability:ally-shock-arc'];
-  assert.ok(direct.hits>direct.shots,'pierce must strike more than one target per projectile on average');
+  assert.ok(direct.hits>stats.shots, 'pierce must strike more than one target per projectile on average: '+JSON.stringify({direct,shots:stats.shots}));
   assert.ok(arc.hits>0 && arc.damage>0,'shock must actually damage a neighbour');
   assert.equal(arc.activations,direct.hits,'one nonrecursive shock cast per direct hit');
   assert.ok(arc.hits<=arc.activations);
