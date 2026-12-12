@@ -1,7 +1,7 @@
 // CD-E05-B/C TEST-ONLY content: one representative definition per enemy / boss / environment / facility family, built
 // only from typed rules (bfoeMove, bdeath, boss patterns, bprop/bzone, bfacBehavior). Not product content, not balance:
 // every number is an arbitrary fixture value. Layered on the E04 + E05-A fixture catalogs.
-import { ability } from '../ar-cd-e01/fixtures.mjs';
+import { ability, effect } from '../ar-cd-e01/fixtures.mjs';
 import { contentOf as e05aContent, E5_BATTLE } from '../ar-cd-e05a/content.mjs';
 
 const S = v => ({ value: v, unit: 'Sec' }), M = v => ({ value: v, unit: 'M' });
@@ -31,7 +31,9 @@ export const BC_L2 = [
   ability('bc-mg', { attackType: 'light', coefficient: 0.5, period: S(1), range: M(14), targeting: near('target'), burst: { count: 4, interval: S(0.05) }, delivery: inst, effects: ['l2effect:direct'] }),
   ability('bc-mortar', { attackType: 'heavy', coefficient: 3, period: S(2), range: M(30), targeting: near('point'), delivery: area(0.6, 1, 0, 'fixed'), shape: { kind: 'circle', radius: M(2), maxTargets: 8 }, effects: ['l2effect:direct'] }),
   ability('bc-lamp', { coefficient: 0, period: S(1), range: M(6), targeting: { mode: 'self' }, delivery: area(0, 4, 0.5, 'source'), shape: { kind: 'circle', radius: M(6), maxTargets: 12 }, effects: ['l2effect:chill'] }),
-  ability('bc-supply', { coefficient: 0, period: S(0.1), range: M(60), targeting: near('target'), filter: 'friendly', delivery: inst, effects: ['l2effect:rally'] }),
+  ability('bc-supply', { coefficient: 0, period: S(0.1), range: M(60), targeting: near('target'), filter: 'friendly', delivery: inst, effects: ['l2effect:bc-haste'] }),
+  // Magazine support: a scheduled attack-speed buff on the squad body (ends before the next supply).
+  effect('bc-haste', { op: { kind: 'stat', stat: 'attackSpeed', multiplier: 1.5 }, duration: S(2), stacking: { policy: 'refresh', max: 1 } }),
 ];
 
 const foe = (key, data) => b('bfoe', key, { label: key, defense: 'human', hp: 1e5, r: 0.35, speed: 2, attack: 1, contact: bite, ...data });
@@ -87,15 +89,17 @@ export const BC_BATTLE = [
   b('bhero', 'guard', { label: 'guard', ability: 'l2ability:rt-medic', chargeMax: 10, chargePerSec: 100, cost: 10, cd: 1,
     actions: [{ kind: 'fieldAction', field: 'pathGuard', dist: 10 }] }),
   b('bsupport', 'xwallkit', { label: 'xwallkit', ability: 'l2ability:rt-medic', chargeMax: 10, chargePerSec: 1, cost: 10, cd: 1, passive: [{ mod: 'bmod:xwall' }] }),
-  // ---- facilities (C): the 8 kinds from 4 behaviour kinds + data ----
+  // ---- defence squad (C): contact losses ('foe') never enter the recovery pool, so they are facility-heal eligible ----
+  b('bsquad', 'raid', { start: 20, nMax: 300, weapon: 'bweapon:carbine', label: 'raid', death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0, pool: { exclude: ['foe'] } }),
+  // ---- facilities (C): the 8 kinds from 4 behaviour kinds + data (bell / infirmary sit behind the line: no breach) ----
   b('bfacility', 'barricade', { label: 'barricade', attack: 1, behavior: { kind: 'barricade' }, dur: { value: 0.6, per: 'troops' } }),
   b('bfacility', 'tower', { label: 'tower', ability: 'l2ability:bc-tower', select: 'nearest', attack: 4, behavior: { kind: 'attack', mark: 2 }, dur: { value: 6, per: 'flat' }, breach: true }),
   b('bfacility', 'mg', { label: 'mg', ability: 'l2ability:bc-mg', select: 'nearest', attack: 1, behavior: { kind: 'attack', markFirst: true }, dur: { value: 6, per: 'flat' }, breach: true }),
   b('bfacility', 'mortar', { label: 'mortar', ability: 'l2ability:bc-mortar', select: 'densest', attack: 2, behavior: { kind: 'attack', minRange: 6 }, dur: { value: 6, per: 'flat' }, breach: true }),
   b('bfacility', 'lamp', { label: 'lamp', ability: 'l2ability:bc-lamp', attack: 1, behavior: { kind: 'attack' }, dur: { value: 6, per: 'flat' }, breach: true }),
   b('bfacility', 'magazine', { label: 'magazine', ability: 'l2ability:bc-supply', attack: 1, behavior: { kind: 'supply', every: 3 }, dur: { value: 6, per: 'flat' }, breach: true }),
-  b('bfacility', 'bell', { label: 'bell', attack: 1, behavior: { kind: 'restore', below: 0.5, frac: 0.3 }, dur: { value: 6, per: 'flat' }, breach: true }),
-  b('bfacility', 'infirmary', { label: 'infirmary', attack: 1, behavior: { kind: 'restore', every: 1, frac: 0.1, budget: 0.3 }, dur: { value: 6, per: 'flat' }, breach: true }),
+  b('bfacility', 'bell', { label: 'bell', attack: 1, behavior: { kind: 'restore', below: 0.5, frac: 0.3 }, dur: { value: 6, per: 'flat' } }),
+  b('bfacility', 'infirmary', { label: 'infirmary', attack: 1, behavior: { kind: 'restore', every: 1, frac: 0.1, budget: 0.3 }, dur: { value: 6, per: 'flat' } }),
 ];
 
 export const contentOf = (o = {}) => e05aContent({ l2: [...BC_L2, ...(o.l2 ?? [])], battle: [...BC_BATTLE, ...(o.battle ?? [])] });

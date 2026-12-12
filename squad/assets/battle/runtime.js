@@ -853,7 +853,8 @@ function runtime(cfg, content, st0, l20, ports) {
       need(f.state !== 'BROKEN' || (f.dur === 0 && f.broke && Number.isFinite(f.broke.t)), 'raidFac.broke', 'broken record');
       need(f.state === 'BROKEN' || f.broke === null, 'raidFac.broke', 'broke only when BROKEN');
       if (f.state === 'READY' && d.ability !== undefined) linked(f, 'facility', 'raidFac'); else need(f.l2 === null, 'raidFac.l2', 'no L2 source unless READY');
-      for (const x of Object.values(f.c)) int(x, 0, Number.MAX_SAFE_INTEGER, 'raidFac.c');
+      // damage is an L2 amount (fractional); soldier counts and activations are whole.
+      for (const [k, x] of Object.entries(f.c)) if (k === 'damage') need(Number.isFinite(x) && x >= 0, 'raidFac.c', 'damage'); else int(x, 0, Number.MAX_SAFE_INTEGER, 'raidFac.c');
       need(Object.keys(f.c).sort().join(',') === 'absorbed,acts,breach,damage,healed', 'raidFac.c', 'contribution keys');
       need(f.atk > 0 || d.attack === 0 || f.l2 === null, 'raidFac.atk', 'attack');
       need(typeof f.used === 'boolean' && (f.next === null || Number.isFinite(f.next)), 'raidFac.next', 'clock');

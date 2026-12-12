@@ -480,7 +480,8 @@ export function requiredAhead(content, stage, loadout, squadZ = 0) {
   for (const k of loadout.specials) for (const a of specialAbilities(def('bspecial', k))) need = Math.max(need, reach(a));
   if (loadout.hero !== undefined) for (const a of kitAbilities(def('bhero', loadout.hero))) need = Math.max(need, reach(a));
   for (const k of loadout.supports ?? []) for (const a of kitAbilities(def('bsupport', k))) need = Math.max(need, reach(a));
-  for (const f of loadout.facilities) need = Math.max(need, f.z - squadZ + reach(def('bfacility', f.def).ability));
+  // Barricade / restore facilities have no L2 source (no ability): nothing of theirs reaches ahead (E05-C).
+  for (const f of loadout.facilities) { const a = def('bfacility', f.def).ability; if (a !== undefined) need = Math.max(need, f.z - squadZ + reach(a)); }
   // A rider cast follows from the struck body, already inside the reach above: any catalog rider can be activated by
   // setMods, so its cast reach is added once (conservative, P2-7).
   let rider = 0;
