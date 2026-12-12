@@ -7,6 +7,7 @@ const SHELL = [
   './assets/domain/wallet.js', './assets/catalog/wallet-data.js',
   './assets/catalog/compile.js', './assets/catalog/sample-schema.js', './assets/catalog/sample-data.js',
   './assets/catalog/battle-common.js',
+  './assets/catalog/battle-allies.js',
   './assets/catalog/battle-foes.js',
   './assets/catalog/battle-field.js',
   './assets/persistence/envelope.js', './assets/persistence/repository.js', './assets/persistence/idb.js',

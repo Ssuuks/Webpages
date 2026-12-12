@@ -487,7 +487,8 @@ test('HR-P4 duration snapshot: action order, existing modifiers, subsequent cast
   const create = h => createBattle({content,config:configOf({stage:{speed:0},hero:h.id})});
   const castNext = bt => {
     const prev = bt.state().forces.hero.uses;
-    for (let i=0;i<300 && !bt.result();i++) {
+    // Allow 4s active time plus 1s recharge and floating-point tick boundaries.
+    for (let i=0;i<600 && !bt.result();i++) {
       bt.step({skill:true});
       if (bt.state().forces.hero.uses > prev) return;
     }

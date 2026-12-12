@@ -1,0 +1,213 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { l2 as common, AFFINITY_ID } from '../../assets/catalog/battle-common.js';
+import { l2, battle, bindings } from '../../assets/catalog/battle-allies.js';
+import { assembleBattleContent, shotAttackOf, shotTierOf, variantId } from '../../assets/battle/content.js';
+import { radiusOf } from '../../assets/battle/squad.js';
+import { createBattle, restoreBattle } from '../../assets/battle/runtime.js';
+
+const weapons = ['rifle','shotgun','marksman'];
+const specials = ['medic','sniper','rocket','flame'];
+const heroes = ['mungchi','bori','nabi','fox','penguin','cat','sprite','newt','puppy'];
+const supports = heroes.filter(x => x !== 'puppy');
+const def = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, source: 'tests/ar-cd-e06-ab/unit.mjs', data });
+const squad = battle.find(d => d.id === 'bsquad:main').data;
+const contact = { coefficient: 1, period: { value: 1, unit: 'Sec' }, range: { value: 2, unit: 'M' },
+  targeting: { mode: 'target', select: 'nearest' }, filter: 'hostile', volley: { count: 1, spreadDeg: 0 },
+  burst: { count: 1, interval: { value: 0, unit: 'Sec' } }, shape: { kind: 'single' },
+  delivery: { kind: 'instant' }, attackType: 'l2attack:light', effects: ['l2effect:direct'] };
+const C = await assembleBattleContent({ profile: 'product', l2: structuredClone([...common, ...l2, def('l2ability','ab-contact',contact),def('l2ability','ab-saw',contact)]),
+  battle: structuredClone([...battle, ...weapons.map(w => def('bsquad','ab-' + w,{ ...squad, start: 1, weapon: 'bweapon:' + w })),
+    def('bfoe','ab-target',{ label:'target', defense:'human', hp:1e5, r:0.35, speed:0, attack:1, contact:{ ability:'l2ability:ab-contact', reach:1.2 } }),
+    def('bsquad','ab-saw-test',{...squad,start:20,death:{...squad.death,chance:1}}),
+    def('bpolicy','ab-saw',{ability:'l2ability:ab-saw',lossUnit:'hit',threat:'normal',cause:'saw'}),
+    def('bfoe','ab-saw',{ label:'saw-test', defense:'human', hp:1e5, r:0.35, speed:2, attack:8, contact:{ ability:'l2ability:ab-saw', reach:1.2 } }),
+    def('bfoe','ab-wide',{ label:'target', defense:'human', hp:1e5, r:1.5, speed:0, attack:1, contact:{ ability:'l2ability:ab-contact', reach:1.2 } }),
+    def('bfoe','ab-contact',{ label:'contact', defense:'human', hp:1e5, r:0.35, speed:2, attack:5, contact:{ ability:'l2ability:ab-contact', reach:1.2 } })]),
+  affinity: AFFINITY_ID, descriptor: { app:'squad-ar-test', fixture:'cd-e06-ab' } });
+const W = w => C.battle.require('bweapon','bweapon:' + w).data;
+const make = (o={}) => createBattle({ content:C, config:{ runId:'e06ab', seed:7, squad:o.squad ?? 'bsquad:main',
+  stage:{ speed:0, rows:[], foes:[], props:[], window:{ ahead:90, back:4 }, ...o.stage },
+  mode:{ win:'none' }, loadout:{ specials:[], facilities:[], specialCap:4, ...o.loadout } } });
+const body = bt => bt.state().forces.body;
+const slot = (bt, l2) => bt.l2view().slots(l2)[0];
+function run(bt, n, input) { const cues=[]; for(let i=0;i<n && !bt.result();i++){bt.step(input);cues.push(...bt.cues());} return cues; }
+const mod = (bt, ...keys) => bt.command({kind:'setMods',add:keys.map(k=>({mod:'bmod:ally-' + k,src:'test:' + k}))});
+const post = { z:15, x:0, def:'bfoe:ab-target' };
+
+test('AB01 production compile and 31 internal bindings plus settlement owner', () => {
+  assert.equal(Object.keys(bindings).length,31);
+  assert.equal(bindings['support:puppy'],undefined);
+  const all = [...common,...l2,...battle]; const ids = new Set(all.map(d=>d.id));
+  assert.equal(ids.size,all.length);
+  for(const refs of Object.values(bindings)) for(const id of refs) assert.ok(ids.has(id),id);
+  for(const h of heroes) assert.equal(C.battle.require('bhero','bhero:' + h).data.auto,undefined);
+  for(const s of supports) assert.ok(C.battle.require('bsupport','bsupport:' + s));
+});
+for(const w of weapons) test('AB02 ' + w + ' ten tier boundaries, attack independent, radius capped', () => {
+  const bt=make({squad:'bsquad:ab-' + w}), d=W(w);
+  assert.equal(d.shotTable.length,10);
+  const ns=[1,3,4,8,9,15,16,24,25,35,36,48,49,63,64,80,81,99,100,9999];
+  let prev=0;
+  for(const n of ns){
+    if(n>bt.state().squad.n) assert.ok(bt.command({kind:'grantTroops',n:n-bt.state().squad.n}).ok);
+    run(bt,1);
+    const shots=Math.min(12,2+Math.floor(Math.sqrt(n)));
+    assert.equal(d.shotTable[shotTierOf(d,n)].shots,shots);
+    assert.equal(slot(bt,body(bt).l2).ability,variantId(d.template,shots));
+    const atk=shotAttackOf(d,n);
+    assert.ok(atk>=prev); assert.equal(body(bt).atk,atk); prev=atk;
+    assert.ok(radiusOf(n)<=1.4);
+  }
+  for(const a of [d.template,...d.profiles.map(p=>p.template)]){
+    const t=C.l2.require('l2ability',a).data;
+    assert.equal(t.delivery.homing,undefined);
+    assert.equal(t.targeting.mode,w==='marksman'?'target':'forward');
+  }
+});
+for(const s of specials) test('AB03 special growth ' + s, () => {
+  const bt=make({loadout:{specials:['bspecial:' + s]}}); let prev=0;
+  for(let lv=1;lv<=10;lv++){
+    if(lv>1) assert.ok(bt.command({kind:'levelSpecial',special:'bspecial:' + s}).ok);
+    run(bt,1);
+    const source=bt.state().forces.sources[0];
+    const atk=bt.l2view().entity(source.l2).attack;
+    assert.ok(atk>prev); prev=atk;
+  }
+  assert.equal(bt.command({kind:'levelSpecial',special:'bspecial:' + s}).reason,'max-level');
+});
+test('AB04 profile and independent riders execute with actual body',()=>{
+  const bt=make({stage:{foes:[post]}});
+  assert.ok(mod(bt,'ammo-pierce','ammo-shock','ammo-frost','ammo-acid','ammo-rapid','ammo-burst','ammo-cure').ok);
+  run(bt,120);
+  assert.equal(body(bt).profile,'pierce');
+  const sl=slot(bt,body(bt).l2);
+  assert.ok(sl.riders.includes('l2effect:ally-shock'));
+  assert.ok(sl.riders.includes('l2effect:ally-frost'));
+  assert.ok(sl.riders.includes('l2effect:ally-acid'));
+  assert.ok(sl.riders.includes('l2effect:ally-burst'));
+  assert.ok(sl.riders.includes('l2effect:ally-cure'));
+  const cp=bt.checkpoint(), copy=restoreBattle({checkpoint:structuredClone(cp),content:C});
+  for(let i=0;i<30;i++){bt.step({dir:0});copy.step({dir:0});assert.equal(copy.digest(),bt.digest());}
+});
+test('AB05 manual no target spends once; auto target absent never spends',()=>{
+  const bt=make({loadout:{hero:'bhero:nabi',supports:['bsupport:nabi']}});
+  run(bt,1500);
+  assert.equal(bt.state().forces.hero.uses,0);
+  assert.equal(bt.state().forces.supports[0].uses,0);
+  const cues=run(bt,1,{skill:true});
+  assert.equal(bt.state().forces.hero.uses,1);
+  assert.ok(cues.some(c=>c.kind==='skillSkipped'&&c.reason==='no-target'));
+  run(bt,10,{skill:true});assert.equal(bt.state().forces.hero.uses,1);
+  const withTarget=make({stage:{foes:[post]},loadout:{supports:['bsupport:nabi','bsupport:penguin']}});
+  run(withTarget,600);
+  assert.ok(withTarget.state().forces.supports.every(s=>s.uses>0));
+});
+test('AB06 timed power, field skip and reinforcement',()=>{
+  const horn=make({loadout:{hero:'bhero:mungchi'}});
+  run(horn,1500);const initial=body(horn).atk;
+  run(horn,1,{skill:true});run(horn,1);
+  assert.equal(horn.state().forces.hero.uses,1);assert.ok(body(horn).atk>initial);
+  const cat=make({loadout:{hero:'bhero:cat'}});
+  run(cat,1500);run(cat,1,{skill:true});assert.equal(cat.state().forces.hero.uses,1);
+  const puppy=make({loadout:{hero:'bhero:puppy'}});
+  run(puppy,1500);run(puppy,1,{skill:true});
+  assert.equal(puppy.state().squad.n,15);assert.equal(puppy.state().squad.pool,0);
+});
+test('AB07 medic, Bori and support share one loss pool; no heal-generated reinforcement',()=>{
+  const foe={z:1.5,x:0,def:'bfoe:ab-contact'};
+  const plain=make({stage:{foes:[foe]}}), aid=make({stage:{foes:[foe]},loadout:{specials:['bspecial:medic'],hero:'bhero:bori',supports:['bsupport:bori']}});
+  run(plain,600);run(aid,600);
+  const p=plain.state().squad,q=aid.state().squad;
+  assert.ok(p.ledger.lost>0);assert.ok(q.ledger.lost>0);
+  assert.ok(q.ledger.healed>0);assert.ok(q.ledger.healed<=q.ledger.lost);
+  assert.equal(q.ledger.gained,0);assert.ok(q.pool<=q.ledger.lost-q.ledger.healed);
+  assert.ok(q.n>p.n);
+  const empty=make({loadout:{specials:['bspecial:medic'],supports:['bsupport:bori']}});
+  run(empty,600);assert.equal(empty.state().squad.n,10);
+});
+test('AB08 positive gate support and gate loss remain outside heal pool',()=>{
+  const stage={speed:6,rows:[{z:1,cells:[{op:'add',value:5,x0:-5,x1:5}]},{z:3,cells:[{op:'add',value:-3,x0:-5,x1:5}]}]};
+  const bt=make({stage,loadout:{supports:['bsupport:mungchi','bsupport:bori']}});
+  run(bt,80);const q=bt.state().squad;
+  assert.equal(q.n,13);assert.equal(q.pool,0);assert.equal(q.ledger.healed,0);
+});
+
+test('AB09 all seven ammo coexist; pierce and shock actually hit distinct targets',()=>{
+  // Two broad on-axis targets and a nearby off-axis recipient of shock.
+  const foes=[{...post,z:12,def:'bfoe:ab-wide'},{...post,x:1.8,z:13},{...post,z:15,def:'bfoe:ab-wide'}];
+  const bt=make({stage:{foes},squad:'bsquad:ab-rifle'});
+  assert.ok(mod(bt,'ammo-pierce','ammo-shock','ammo-burst','ammo-rapid','ammo-frost','ammo-acid','ammo-cure').ok);
+  run(bt,240);
+  const b=body(bt), sl=slot(bt,b.l2), stats=bt.l2view().ledger()[b.l2], log=stats.byAbility;
+  assert.equal(b.profile,'pierce');
+  assert.equal(sl.riders.length,5);
+  assert.equal(b.spd,1.25);
+  const direct=log[sl.ability], arc=log['l2ability:ally-shock-arc'];
+  assert.ok(direct.hits>stats.shots, 'pierce must strike more than one target per projectile on average: '+JSON.stringify({direct,shots:stats.shots}));
+  assert.ok(arc.hits>0 && arc.damage>0,'shock must actually damage a neighbour');
+  assert.equal(arc.activations,direct.hits,'one nonrecursive shock cast per direct hit');
+  assert.ok(arc.hits<=arc.activations);
+});
+
+test('AB10 saw loss guard preserves special at identical first loss',()=>{
+  const o={squad:'bsquad:ab-saw-test',stage:{foes:[{z:1.5,x:0,def:'bfoe:ab-saw'}]},loadout:{specials:['bspecial:sniper']}};
+  const plain=make(o), protectedRun=make(o);
+  assert.ok(mod(protectedRun,'saw-special-guard').ok);
+  for(const bt of [plain,protectedRun]) for(let i=0;i<120&&!bt.state().squad.ledger.lost;i++) run(bt,1);
+  const a=plain.state().squad,b=protectedRun.state().squad;
+  assert.ok(a.ledger.byCause.saw.lost>=4);
+  assert.equal(a.n,b.n);
+  assert.equal(a.sp.length,0);
+  assert.equal(b.sp.length,1);
+});
+
+const flameKey = lv => 'l2ability:ally-special-flame' + (lv===1?'':'-lv'+lv);
+const flameStat = bt => {
+  const src=bt.state().forces.sources[0];
+  return bt.l2view().ledger()[src.l2].byAbility[slot(bt,src.l2).ability] ?? {activations:0,hits:0,damage:0};
+};
+const addLv = (bt,kind,lv) => {
+  for(let i=1;i<lv;i++) assert.ok(bt.command({kind:'levelSpecial',special:'bspecial:'+kind}).ok);
+};
+const hpByFoe = bt => bt.state().foes.active.map(f=>bt.l2view().entity(f.l2).hp);
+for(const lv of [1,2,3]) test('AB11 flame Lv'+lv+' actual activation, multiple area pulses and two distinct enemies damaged',()=>{
+  const stage={foes:[{...post,x:2.2},{...post,x:3.5}]};
+  const control=make({stage,squad:'bsquad:main'});
+  const bt=make({stage,squad:'bsquad:main',loadout:{specials:['bspecial:flame']}});
+  addLv(bt,'flame',lv);
+  run(control,360);
+  const cues=run(bt,360),src=bt.state().forces.sources[0],id=flameKey(lv);
+  assert.equal(slot(bt,src.l2).ability,id);
+  const stat=flameStat(bt);
+  assert.ok(stat.activations>0 && stat.damage>0,JSON.stringify(stat));
+  // A single victim could take at most 5 hits per activation; more requires actual area hits.
+  assert.ok(stat.hits>5*stat.activations,JSON.stringify(stat));
+  const baseline=hpByFoe(control), actual=hpByFoe(bt);
+  assert.equal(actual.length,2);
+  assert.ok(actual.every((hp,i)=>hp<baseline[i]),JSON.stringify({actual,baseline}));
+  assert.ok(cues.some(c=>c.kind==='allied'&&c.ability===id&&c.ok));
+  assert.ok(!cues.some(c=>c.kind==='allied'&&c.ability===id&&c.reason==='invalid-aim'));
+  const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
+  assert.deepEqual(run(bt,180),run(copy,180));assert.equal(bt.digest(),copy.digest());
+});
+test('AB12 flame point range excludes body-edge-only targets; eligible near target still attacked',()=>{
+  const far=[{...post,z:21,x:-0.5,def:'bfoe:ab-wide'},{...post,z:21,x:0.5,def:'bfoe:ab-wide'}];
+  const opts={squad:'bsquad:main',loadout:{specials:['bspecial:flame']}};
+  const none=make({...opts,stage:{foes:far}});
+  const emptyCues=run(none,360);
+  assert.equal(flameStat(none).activations,0);
+  assert.ok(!emptyCues.some(c=>c.kind==='allied'&&c.ability===flameKey(1)),'invalid centre should not be queued');
+  const bt=make({...opts,stage:{foes:[post,...far]}});
+  const cues=run(bt,360);
+  assert.ok(flameStat(bt).activations>0&&flameStat(bt).damage>0);
+  assert.ok(!cues.some(c=>c.kind==='allied'&&c.ability===flameKey(1)&&['invalid-aim','out-of-range'].includes(c.reason)));
+  const exact=make({...opts,stage:{foes:[{...post,z:20}]}});
+  run(exact,360);assert.ok(flameStat(exact).activations>0);
+});
+for(const kind of ['sniper','rocket']) test('AB13 '+kind+' entity-target execution remains functional',()=>{
+  const bt=make({stage:{foes:[post]},loadout:{specials:['bspecial:'+kind]}});
+  run(bt,360);
+  const stat=flameStat(bt);
+  assert.ok(stat.activations>0&&stat.damage>0,JSON.stringify(stat));
+});
