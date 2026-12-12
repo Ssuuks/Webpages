@@ -11,7 +11,7 @@ const d = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, sou
 const gun = d('l2ability','c-test-gun',{ attackType:'l2attack:rifle', coefficient:1, period:{value:0.2,unit:'Sec'}, range:{value:14,unit:'M'},
   targeting:{mode:'target',select:'nearest'}, filter:'hostile', volley:{count:1,spreadDeg:0}, burst:{count:1,interval:{value:0,unit:'Sec'}},
   shape:{kind:'single'}, delivery:{kind:'instant'}, effects:['l2effect:direct'] });
-const pointGun = d('l2ability','c-test-point',{...gun.data,targeting:{mode:'point'},shape:{kind:'circle',radius:{value:0.6,unit:'M'},maxTargets:4}});
+const pointGun = d('l2ability','c-test-point',{...gun.data,targeting:{mode:'point',select:'nearest'},shape:{kind:'circle',radius:{value:0.6,unit:'M'},maxTargets:4}});
 const pointBattle = [
   ...['highestTier','valueTarget','nearest'].flatMap(aim=>[
     d('bhero','c-test-point-'+aim,{label:'point hero',ability:pointGun.id,chargeMax:1,cost:1,chargePerSec:100,cd:0.2,actions:[{kind:'l2Activate',ability:pointGun.id,aim}]}),
