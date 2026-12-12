@@ -17,6 +17,7 @@ export const BC_L2 = [
   ability('bc-emerge', { attackType: 'heavy', range: M(3), targeting: { mode: 'self' }, delivery: inst, shape: { kind: 'circle', radius: M(1.5), maxTargets: 4 }, effects: ['l2effect:direct'] }),
   ability('bc-scorch', { attackType: 'heavy', period: S(0.5), range: M(3), targeting: near('target'), delivery: inst, effects: ['l2effect:direct'] }),
   ability('bc-mine', { attackType: 'heavy', range: M(30), targeting: near('point'), delivery: inst, shape: { kind: 'circle', radius: M(2), maxTargets: 4 }, effects: ['l2effect:direct'] }),
+  ability('bc-contact-splash', { attackType: 'heavy', range: M(3), targeting: near('point'), targetLabels: ['foe', 'boss'], delivery: inst, shape: { kind: 'circle', radius: M(3), maxTargets: 8 }, effects: ['l2effect:direct'] }),
   // Boss pattern abilities: point, one shot, instant or fixed area, circle / line / cone (judged from the boss origin).
   ability('bc-line', { attackType: 'heavy', range: M(40), targeting: near('point'), delivery: inst, shape: { kind: 'line', length: M(20), width: M(2), maxTargets: 4 }, effects: ['l2effect:direct'] }),
   ability('bc-line2', { attackType: 'heavy', coefficient: 2, range: M(40), targeting: near('point'), delivery: inst, shape: { kind: 'line', length: M(20), width: M(2.4), maxTargets: 4 }, effects: ['l2effect:direct'] }),
@@ -52,6 +53,7 @@ export const BC_BATTLE = [
   foe('splitter', { hp: 1, speed: 0, attack: 2, death: [{ kind: 'event', ability: 'l2ability:rt-blast', attack: 2 }, { kind: 'spawn', foe: 'bfoe:mite', count: 3, spread: 1 }] }),
   foe('nest', { hp: 1, speed: 0, death: [{ kind: 'spawn', foe: 'bfoe:splitter', count: 2, spread: 0.5 }] }),
   foe('slowpoke', { hp: 1, speed: 0 }),
+  foe('contact-exploder', { hp: 1e5, speed: 0, contact: { ...bite, events: [{ ability: 'l2ability:bc-contact-splash', attack: 10, team: 'ally' }, { ability: 'l2ability:rt-blast', attack: 2, team: 'enemy' }] }, death: [{ kind: 'event', ability: 'l2ability:rt-blast', attack: 2 }] }),
   foe('officer', { speed: 0, abilities: ['l2ability:bc-rally'] }),
   // ---- environment (B3) ----
   b('bprop', 'saw', { label: 'saw', defense: 'building', hp: 1e5, halfX: 0.6, halfZ: 0.3, attack: 1, contact: { ability: 'l2ability:rt-crash', reach: 1, every: 1 }, hittable: false, move: { kind: 'sway', amp: 2, period: 4 } }),

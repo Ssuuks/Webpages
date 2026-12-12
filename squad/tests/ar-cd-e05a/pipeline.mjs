@@ -132,7 +132,7 @@ test('E05A-L4 stage 6 conditional revive: before the wipe, once per tick, uses, 
   let p = pipeOf(mods()), sq = squad(5);
   const r = applyLossUnit(sq, unit(5), DEF, rng(), p);
   assert.equal(r.revived, 6); assert.equal(sq.n, 6); assert.equal(sq.wiped, false, 'revive runs before the wipe check');
-  assert.equal(sq.pool, 0, 'pool 5 spent by the revive'); assert.equal(sq.ledger.healed, 6); assert.deepEqual(p.used, ['loss.revive']);
+  assert.equal(sq.pool, 0, 'pool 5 spent by the revive'); assert.equal(sq.ledger.healed, 5); assert.equal(sq.ledger.gained, 1); assert.deepEqual(p.used, ['loss.revive']);
   assert.equal(applyHeal(sq, 10, DEF), 0, 'nothing left to heal back: no double recovery');
   // Same tick: a second wipe does not revive again (one per tick) even with uses left.
   p = pipeOf([{ kind: 'loss.revive', v: 6 }]); sq = squad(5);

@@ -180,10 +180,10 @@ test('E05C-H1 bell: once, when N <= ceil(start x below); heals min(frac x start,
   assert.equal(f.used, true);
   assert.equal(sq.ledger.byCause.facility?.healed ?? heals[0].n, heals[0].n);
   assert.equal(sq.n, 20 - sq.ledger.lost + sq.ledger.healed + sq.ledger.gained, 'ledger closes');
-  assert.equal(bt.state().raidFac.eligible, sq.ledger.lost - f.c.healed, 'eligible keeps the unhealed real losses');
+  assert.equal(Object.values(sq.recoveryByCause).reduce((a, b) => a + b, 0), sq.ledger.lost - f.c.healed, 'eligible keeps the unhealed real losses');
 });
 
-test('E05C-H2 infirmary: every period within its budget; pooled losses are never eligible (no double heal with the pool)', () => {
+test('E05C-H2 infirmary: every period within its budget; shares outstanding losses with ordinary recovery', () => {
   const mk = squad => battle({ squad, facilities: [{ def: 'bfacility:infirmary', x: 0, z: 1 }], stage: { foes: ogres(4, 6, 2) } });
   const raid = mk('bsquad:raid'); raid.command({ kind: 'grantTroops', n: 30 });
   const hr = kinds(run(raid, 900), 'facilityHeal');
@@ -191,12 +191,13 @@ test('E05C-H2 infirmary: every period within its budget; pooled losses are never
   assert.equal(hr.reduce((a, c) => a + c.n, 0), 6, 'budget ceil(0.3 x 20) = 6 in total');
   assert.ok(hr.every(c => c.n <= 2), 'per period at most ceil(0.1 x 20) = 2');
   assert.equal(f.budget, 0); assert.equal(f.c.healed, 6);
-  assert.equal(raid.state().raidFac.eligible, raid.state().squad.ledger.lost - 6);
-  // Default squad: every contact loss enters the recovery pool, so nothing is facility-eligible.
+  assert.equal(Object.values(raid.state().squad.recoveryByCause).reduce((a, b) => a + b, 0), raid.state().squad.ledger.lost - 6);
+  // Default squad: ordinary recovery and infirmary now consume the same combat-loss ledger.
   const still = mk('bsquad:still'); still.command({ kind: 'grantTroops', n: 30 });
-  assert.equal(kinds(run(still, 900), 'facilityHeal').length, 0);
-  assert.equal(still.state().raidFac.eligible, 0);
-  assert.ok(still.state().squad.ledger.lost > 0);
+  assert.ok(kinds(run(still, 900), 'facilityHeal').length > 0);
+  const ss = still.state().squad;
+  assert.equal(ss.pool, ss.ledger.lost - ss.ledger.healed);
+  assert.ok(ss.ledger.lost > 0);
 });
 
 test('E05C-H3 bell + infirmary share one eligible ledger (no soldier returned twice); no heal after a wipe', () => {
@@ -230,7 +231,7 @@ test('E05C-R1 restore mid-run (broken facility, pending mortar area, marks, budg
     c => { c.raidFac.list[0].dur = c.raidFac.list[0].durMax + 1; },
     c => { c.raidFac.list[0].state = 'GONE'; },
     c => { c.raidFac.list[0].state = 'BROKEN'; },
-    c => { c.raidFac.eligible = -1; },
+    c => { c.squad.recoveryByCause.foe = -1; },
     c => { c.raidFac.list[2].budget = 99; },
     c => { c.raidFac.list.pop(); },
     c => { c.raidFac.marks = { 999: 5 }; },

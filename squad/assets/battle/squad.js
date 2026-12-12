@@ -24,9 +24,9 @@ export function sameShape(a, entity) {
 }
 export function createSquad(def, x = 0, z = 0) {
   // shapeN: the N the current L2 shape was derived from (restore recomputes the shape from it, §10).
-  // pool: combat losses that port heal may return (E04 minimal recovery pool; E05 maps the full pool/period rules).
+  // recoveryByCause is the single outstanding combat-loss ledger. pool is its derived ordinary-heal subtotal.
   // evadeAcc: expected-value carry of large evade units; reviveTick: the tick of the last revive (one per tick).
-  return { x, vx: 0, z, n: def.start, peak: def.start, lossFrac: 0, healAcc: 0, evadeAcc: 0, reviveTick: -1, pool: 0, shapeN: def.start, sp: [], nextOrder: 1, wiped: false,
+  return { x, vx: 0, z, n: def.start, peak: def.start, lossFrac: 0, healAcc: 0, evadeAcc: 0, reviveTick: -1, pool: 0, recoveryByCause: {}, shapeN: def.start, sp: [], nextOrder: 1, wiped: false,
     ledger: { lost: 0, gained: 0, healed: 0, byCause: {} } };
 }
 
@@ -46,6 +46,24 @@ export function moveSquad(sq, input, fwd, vmul = 1) {
 
 const bump = (sq, cause, field, v) => { const c = sq.ledger.byCause[cause] ??= { lost: 0, gained: 0, healed: 0 }; c[field] += v; sq.ledger[field] += v; };
 
+/** Read the shared outstanding-loss ledger with a consumer-specific cause filter. */
+export const recoverable = (sq, exclude = []) => Object.entries(sq.recoveryByCause).reduce((n, [cause, v]) => n + (exclude.includes(cause) ? 0 : v), 0);
+function syncPool(sq, def) {
+  sq.pool = recoverable(sq, def.pool?.exclude);
+  if (!sq.pool) sq.healAcc = 0;
+}
+/** Deterministic cause order; all consumers debit the same ledger, never another consumer's private copy. */
+function spendRecovery(sq, amount, def, exclude = []) {
+  let left = amount;
+  for (const cause of Object.keys(sq.recoveryByCause).sort()) {
+    if (exclude.includes(cause) || left <= 0) continue;
+    const v = Math.min(left, sq.recoveryByCause[cause]);
+    sq.recoveryByCause[cause] -= v; left -= v;
+    if (!sq.recoveryByCause[cause]) delete sq.recoveryByCause[cause];
+  }
+  syncPool(sq, def);
+  return amount - left;
+}
 /** Evade draws per soldier up to this unit size; larger units use the expected value with a carry (old block rule). */
 export const EVADE_DRAWS = 40;
 const matches = (e, u) => (!e.causes || e.causes.includes(u.cause)) && (!e.except || !e.except.includes(u.cause)) && (!e.threat || e.threat === u.threat);
@@ -88,7 +106,8 @@ export function applyLossUnit(sq, unit, def, rng, pipe) {
   const real = Math.min(nBefore, k);
   sq.n = nBefore - real;
   const pooled = real > 0 && !(def.pool?.exclude ?? []).includes(unit.cause) ? real : 0;
-  sq.pool += pooled;
+  if (real > 0) Object.defineProperty(sq.recoveryByCause, unit.cause, { value: (Object.hasOwn(sq.recoveryByCause, unit.cause) ? sq.recoveryByCause[unit.cause] : 0) + real, writable: true, enumerable: true, configurable: true });
+  syncPool(sq, def);
   bump(sq, unit.cause, 'lost', real);
   if (real > 0) pipe.onLoss(unit, real, pooled);
   let revived = 0;
@@ -96,9 +115,11 @@ export function applyLossUnit(sq, unit, def, rng, pipe) {
     if (!live(c) || sq.n > (c.e.below ?? 0)) continue;
     const to = Math.min(def.nMax, c.v);
     if (to <= sq.n) continue;
-    // A revive returns lost soldiers: it is recovery (ledger healed) and spends the pool it overlaps (no double return).
-    revived = to - sq.n; sq.n = to; sq.pool -= Math.min(sq.pool, revived); sq.peak = Math.max(sq.peak, sq.n);
-    bump(sq, 'revive', 'healed', revived);
+    // A revive consumes outstanding losses first; any excess is reinforcement, not a second return.
+    revived = to - sq.n; sq.n = to; sq.peak = Math.max(sq.peak, sq.n);
+    const returned = spendRecovery(sq, revived, def);
+    if (returned) bump(sq, 'revive', 'healed', returned);
+    if (revived > returned) bump(sq, 'revive', 'gained', revived - returned);
     sq.reviveTick = pipe.tick;
     if (c.inst.uses !== null) pipe.use(c.inst);
     break;
@@ -125,16 +146,22 @@ export function escortCheck(sq, def) {
   sq.sp = [];
   return out;
 }
-/** Gain pipeline (reinforcement, never the pool): gain.mul contributions, cap nMax; ignored once wiped.
- *  field 'healed' (E05-C facility restore): the same writer returns lost soldiers, without gain.mul (a return is not a
- *  reinforcement), and books them as healed under `why`. */
-export function applyGain(sq, amount, why, def, pipe, field = 'gained') {
+/** Return outstanding losses with the consumer's own exclusion filter; never apply reinforcement modifiers. */
+export function restoreLosses(sq, amount, why, def, exclude = []) {
   if (sq.wiped || !(amount > 0)) return 0;
-  const x = field === 'healed' ? amount : finiteProduct([amount, ...(pipe?.at('gain.mul') ?? []).filter(c => !c.e.causes || c.e.causes.includes(why)).map(c => c.v)]);
+  const n = spendRecovery(sq, Math.min(Math.floor(amount), def.nMax - sq.n), def, exclude);
+  sq.n += n; sq.peak = Math.max(sq.peak, sq.n);
+  if (n) bump(sq, why, 'healed', n);
+  return n;
+}
+/** Gain pipeline (reinforcement, never the loss ledger): gain.mul contributions, cap nMax; ignored once wiped. */
+export function applyGain(sq, amount, why, def, pipe) {
+  if (sq.wiped || !(amount > 0)) return 0;
+  const x = finiteProduct([amount, ...(pipe?.at('gain.mul') ?? []).filter(c => !c.e.causes || c.e.causes.includes(why)).map(c => c.v)]);
   const before = sq.n;
   sq.n = Math.min(def.nMax, sq.n + Math.floor(x));
   sq.peak = Math.max(sq.peak, sq.n);
-  bump(sq, why, field, sq.n - before);
+  bump(sq, why, 'gained', sq.n - before);
   return sq.n - before;
 }
 /** Port heal: fractional accumulator, returns at most the recovery pool (combat losses), cap nMax; after the
@@ -145,12 +172,7 @@ export function applyHeal(sq, amount, def, pipe) {
   if (sq.pool <= 0) { sq.healAcc = 0; return 0; }
   const v = amount + sq.healAcc, whole = Math.min(Math.floor(v), sq.pool);
   sq.healAcc = whole < Math.floor(v) ? 0 : v - Math.floor(v);
-  const before = sq.n;
-  sq.n = Math.min(def.nMax, sq.n + whole);
-  sq.pool -= sq.n - before;
-  sq.peak = Math.max(sq.peak, sq.n);
-  bump(sq, 'heal', 'healed', sq.n - before);
-  return sq.n - before;
+  return restoreLosses(sq, whole, 'heal', def, def.pool?.exclude);
 }
 /** R5 periodic recovery (heal.periodic, soldiers per second): the same pool/accumulator as port heal. */
 export function periodicHeal(sq, def, pipe, dt) {

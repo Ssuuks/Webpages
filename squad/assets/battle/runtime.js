@@ -16,7 +16,7 @@ import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
 
-export const BATTLE_STATE_VERSION = 3;
+export const BATTLE_STATE_VERSION = 4;
 /** Follow-up rounds per tick after C3 (§5 R8, provisional). Remaining follow-ups go to deferred[]. */
 export const FOLLOW_MAX = 4;
 /** Event activations per tick (deferred at R6a + follow-up rounds; §6.13 budget, provisional). */
@@ -222,7 +222,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }
   }
   /** BS stage pipe: contributions + BD loss links (§7.1 stages 4/5). */
-  const pipe = () => ({ at: contributions, use: useMod, tick: S.st.clock.tick, absorb: (u, k) => BD.absorbLoss(ctx, u, k), onLoss: (u, r, p) => BD.onSquadLoss(ctx, u, r, p) });
+  const pipe = () => ({ at: contributions, use: useMod, tick: S.st.clock.tick, absorb: (u, k) => BD.absorbLoss(ctx, u, k), onLoss: () => {} });
   // ---------- kit actions (§7.2) ----------
   // A timed modifier from a cast is owned by the casting kit (src = its def id): a second cast of the same kit refreshes
   // it, another kit granting the same mod is a separate instance.
@@ -433,11 +433,20 @@ function runtime(cfg, content, st0, l20, ports) {
     // targets); no resource spent.
     tickMods();
     BS.periodicHeal(sq, sqDef, pipe(), DT);
-    for (const k of BD.restoreTick(ctx, n => BS.applyGain(sq, n, 'facility', sqDef, null, 'healed'))) cues.push(k);
+    for (const k of BD.restoreTick(ctx, (n, exclude) => BS.restoreLosses(sq, n, 'facility', sqDef, exclude))) cues.push(k);
     const fq = BD.queueFacilities(ctx), aq = BA.queueAllied(ctx, input);
     // R6a threat: deferred (current epoch) then contacts.
     runDeferredNow();
-    for (const k of contacts) { const r = S.l2.activate(k.src, k.ability, { targetId: st.forces.body.l2 }); cues.push({ kind: 'contact', owner: k.owner, ok: r.ok, reason: r.reason }); }
+    for (const k of contacts) {
+      const r = S.l2.activate(k.src, k.ability, { targetId: st.forces.body.l2 });
+      cues.push({ kind: 'contact', owner: k.owner, ok: r.ok, reason: r.reason });
+      if (r.ok && k.payloads?.length) {
+        // The bite is already accepted. Consume its source without kill credit before collateral events, so an
+        // ally-team explosion cannot kill the original and accidentally trigger the separate death payload.
+        ctx.drop(k.src);
+        for (const p of k.payloads) { if (eventsThisTick >= EVENT_BUDGET) followups.push(p); else runEvent(p); }
+      }
+    }
     // C1
     if (barrier(() => { BE.consumeAndCull(ctx); BF.consumeAndCull(ctx); })) return end();
     BA.sync(ctx); // R9'
@@ -735,6 +744,10 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const [k, v] of Object.entries(sq.ledger.byCause)) for (const f of Object.keys(tot)) { int(v[f], 0, Number.MAX_SAFE_INTEGER, 'squad.ledger.byCause.' + k + '.' + f); tot[f] += v[f]; }
     for (const f of Object.keys(tot)) need(sq.ledger[f] === tot[f], 'squad.ledger.' + f, 'ledger total differs from byCause');
     need(sq.n === sqDef.start + tot.gained + tot.healed - tot.lost, 'squad.ledger', 'N differs from start + gained + healed - lost');
+    need(sq.recoveryByCause && typeof sq.recoveryByCause === 'object' && !Array.isArray(sq.recoveryByCause), 'squad.recoveryByCause', 'cause ledger');
+    for (const [cause, n] of Object.entries(sq.recoveryByCause)) int(n, 1, sq.ledger.byCause[cause]?.lost ?? 0, 'squad.recoveryByCause.' + cause);
+    need(BS.recoverable(sq) === tot.lost - (sq.ledger.byCause.gate?.lost ?? 0) - tot.healed, 'squad.recoveryByCause', 'combat loss ledger does not close');
+    need(sq.pool === BS.recoverable(sq, sqDef.pool?.exclude), 'squad.pool', 'derived ordinary heal subtotal');
     need(sq.sp.length <= cfg.loadout.specialCap, 'squad.sp', 'exceeds specialCap');
     int(sq.nextOrder, 1, Number.MAX_SAFE_INTEGER, 'squad.nextOrder');
     const orders = new Set();
@@ -844,10 +857,9 @@ function runtime(cfg, content, st0, l20, ports) {
     }
     // facilities (BD): loadout order, state, durability ledger, L2 source iff READY with an ability, heal ledgers
     const rf = st.raidFac, start = sqDef.start;
-    need(Object.keys(rf).sort().join(',') === 'eligible,list,marks', 'raidFac', 'keys');
+    need(Object.keys(rf).sort().join(',') === 'list,marks', 'raidFac', 'keys');
     need(rf.list.length === cfg.loadout.facilities.length && rf.list.every((f, i) => f.def === cfg.loadout.facilities[i].def && f.lv === (cfg.loadout.facilities[i].level ?? 1)
       && f.x === cfg.loadout.facilities[i].x && f.z === cfg.loadout.facilities[i].z), 'raidFac', 'facilities differ from the loadout');
-    int(rf.eligible, 0, sq.ledger.lost, 'raidFac.eligible');
     for (const [id, until] of Object.entries(rf.marks)) need(Number.isFinite(until) && until > 0 && !!(st.registry[id] ?? st.tombstones[id]), 'raidFac.marks', 'mark ' + id);
     for (const f of rf.list) {
       const d = defOf(content, f.def, 'bfacility'), k = d.behavior?.kind ?? 'attack';

@@ -127,7 +127,12 @@ export function detectContacts(ctx, R) {
     if (f.bit) continue;
     const e = ctx.l2.entity(f.l2);
     if (!e || !e.alive) continue;
-    if (touches(e.x - sq.x, e.z - sq.z, hx, hz, e.r, e.r)) { f.bit = true; out.push({ src: f.l2, ability: ctx.def(f.def).contact.ability, owner: 'foe', id: f.id }); }
+    if (touches(e.x - sq.x, e.z - sq.z, hx, hz, e.r, e.r)) {
+      f.bit = true;
+      const d = ctx.def(f.def), role = 'foe:' + d.label;
+      const payloads = (d.contact.events ?? []).map(p => ({ kind: 'event', epoch: ctx.st.clock.epoch, x: e.x, z: e.z, role, def: f.def, creditRole: role, ...p }));
+      out.push({ src: f.l2, ability: d.contact.ability, owner: 'foe', id: f.id, payloads });
+    }
   }
   return out;
 }

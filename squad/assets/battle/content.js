@@ -11,7 +11,7 @@ import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
 import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH } from './geometry.js';
 
 export const BATTLE_RULES_VERSION = 4;
-export const BATTLE_SCHEMA_VERSION = 1;
+export const BATTLE_SCHEMA_VERSION = 2;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;
 export const MAX_SHOTS = 12;
@@ -222,7 +222,7 @@ export const battleContracts = Object.freeze({
     // abilities: L2 auto slots (ranged shots; same-team heal/support with an L2 friendly filter). move: BE intent rule
     // (absent = walk). evade: periodic sidestep (ai stream). death: payload/children at the L2 kill point.
     bfoe: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
-      contact: obj({ ability: str, reach: pos(8) }), abilities: opt(arr(str, 0, 4)), move: opt(rule('bfoeMove')),
+      contact: obj({ ability: str, reach: pos(8), events: opt(arr(obj({ ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) }), 1, 4)) }), abilities: opt(arr(str, 0, 4)), move: opt(rule('bfoeMove')),
       evade: opt(obj({ every: num({ min: 0.1, max: 60 }), dx: pos(4) })), death: opt(arr(rule('bdeath'), 1, 4)),
       // drain (thief): the nearest add cell of an uncrossed gate row within reach loses frac x |base value| per second.
       drain: opt(obj({ reach: pos(30), frac: num({ min: 0, max: 10 }) })) } },
@@ -351,6 +351,7 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     // §6.10: a detected contact must never be refused as out-of-range.
     if (!(ca.range.value >= f.data.contact.reach)) fail('bfoe', f.id, 'contact', 'contact ability range below contact reach');
     if (ca.targeting.mode !== 'target' || ca.delivery.kind !== 'instant') fail('bfoe', f.id, 'contact', 'contact ability is instant/target');
+    for (const x of f.data.contact.events ?? []) if (!eventShape(ab('bfoe', f.id, 'contact.events', x.ability))) fail('bfoe', f.id, 'contact.events', 'contact event must be non-target, burst 1 and fixed-anchor');
     for (const x of f.data.abilities ?? []) ab('bfoe', f.id, 'abilities', x);
     if (f.data.r > 0 && 2 * f.data.r > MAX_LENGTH) fail('bfoe', f.id, 'r', 'radius');
     const mv = f.data.move;

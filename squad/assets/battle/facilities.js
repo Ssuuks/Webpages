@@ -3,10 +3,11 @@
 // L2-hittable: durability falls only through the BD contact-absorb and breach ledgers (BS loss stages 4/5) and is never
 // mirrored in L2 HP. States READY / INACTIVE / BROKEN. A break stops attacks and support and removes the L2 source, so
 // its source-bound schedules and pulses end; fired shots and fixed areas keep their activation snapshot. Heals go through
-// the BS gain path ('facility', ledger healed) and only return eligible losses (real - pooled), deducted once.
+// the BS shared outstanding-loss ledger ('facility', ledger healed), with per-facility exclusions.
 // Owns `state.raidFac` only. No content-ID branches. No boss/facility damage budget (abolished in E05).
 import { pickTarget } from './targeting.js';
 import { finiteProduct } from './content.js';
+import { recoverable } from './squad.js';
 
 /** Level scales (legacy facilities.js): durability 1 + 0.3(lv - 1); attack / heal amount 1 + 0.25(lv - 1). */
 export const durScale = lv => 1 + 0.3 * (lv - 1);
@@ -14,7 +15,7 @@ export const powerScale = lv => 1 + 0.25 * (lv - 1);
 export const MAX_FAC_LEVEL = 10;
 const kindOf = d => d.behavior?.kind ?? 'attack';
 
-export function createRaidFac() { return { list: [], eligible: 0, marks: {} }; }
+export function createRaidFac() { return { list: [], marks: {} }; }
 function spawnBody(ctx, f) {
   const d = ctx.def(f.def);
   const l2 = ctx.l2.spawn({ label: 'facility', team: 'ally', defense: 'building', vitals: 'port', portAffinity: 'none', x: f.x, z: f.z, r: 0.5,
@@ -123,10 +124,11 @@ export function restoreTick(ctx, gain) {
     const b = d.behavior;
     if (b.below !== undefined) { if (f.used || sq.n > Math.ceil(start * b.below)) continue; }
     else { if (t + 1e-9 < f.next) continue; f.next = t + b.every; }
-    const want = Math.min(Math.ceil(b.frac * start * powerScale(f.lv)), rf.eligible, f.budget ?? Infinity);
+    const want = Math.min(Math.ceil(b.frac * start * powerScale(f.lv)), recoverable(sq, b.exclude), f.budget ?? Infinity);
     if (!(want > 0)) continue;
-    const healed = gain(want);
-    rf.eligible -= healed; f.c.healed += healed; f.c.acts++;
+    const healed = gain(want, b.exclude);
+    if (!healed) continue;
+    f.c.healed += healed; f.c.acts++;
     if (f.budget !== null) f.budget -= healed;
     if (b.below !== undefined && healed > 0) f.used = true;
     out.push({ kind: 'facilityHeal', index: rf.list.indexOf(f), n: healed });
@@ -161,15 +163,6 @@ export function absorbLoss(ctx, unit, k) {
     }
   }
   return Math.max(0, k);
-}
-/** BS loss stage 5: real loss `real`, of which `pooled` entered the recovery pool. The heal-eligible ledger keeps only
- *  the part the pool cannot return (real - pooled), so bell/infirmary and port heal never return the same soldier twice;
- *  causes listed in a restore facility's `exclude` never become eligible. */
-export function onSquadLoss(ctx, unit, real, pooled) {
-  const rf = ctx.st.raidFac;
-  if (!rf.list.length || !(real - pooled > 0)) return;
-  for (const f of rf.list) if ((ctx.def(f.def).behavior?.exclude ?? []).includes(unit.cause)) return;
-  rf.eligible += real - pooled;
 }
 /** Damage credit of a facility source (registry record of the damage event's source). */
 export function credit(ctx, rec, amount) {

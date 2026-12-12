@@ -30,6 +30,7 @@ test('E05B-C1 catalog: fair telegraph, event-shaped move/death/trigger abilities
   const foe = (key, data) => ({ namespace: 'bfoe', id: 'bfoe:' + key, source: 't', data: { label: key, defense: 'human', hp: 5, r: 0.3, speed: 1, attack: 1, contact: { ability: 'l2ability:rt-bite', reach: 1.2 }, ...data } });
   await bad([foe('f1', { move: { kind: 'leap', trigger: 5, warn: 0.5, ability: 'l2ability:rt-blast' } })], [], 'landing ability is self-targeted');
   await bad([foe('f2', { death: [{ kind: 'event', ability: 'l2ability:bc-srcarea', attack: 1 }] })], [], 'death event is fixed-anchor');
+  await bad([foe('f3', { death: [{ kind: 'event', ability: 'l2ability:rt-bite', attack: 1 }] })], [], 'target death event cannot run');
   await bad([foe('f3', { death: [{ kind: 'spawn', foe: 'bfoe:f3', count: 2, spread: 1 }] })], [], 'a foe that splits into itself (cycle)');
   await bad([foe('f4', { move: { kind: 'charge', trigger: 5, warn: 0.5, speed: 0, length: 3 } })]);
   await bad([foe('f5', { death: [{ kind: 'spawn', foe: 'bfoe:walker', count: 9, spread: 1 }] })]);
@@ -283,4 +284,18 @@ test('E05B-B7 boss.rate modifier divides pattern intervals; a downed boss keeps 
   const count = mod => { const bt = arena('bboss:liner'); if (mod) assert.ok(bt.command({ kind: 'setMods', add: [{ mod: 'bmod:xrage', src: 'relic:1' }] }).ok); return kinds(run(bt, 600, { tx: 4.4 }), 'pattern').length; };
   const n0 = count(false), n1 = count(true);
   assert.ok(n1 >= 2 * n0 - 1 && n1 > n0, n0 + ' -> ' + n1);
+});
+
+// Contact explosion uses its own event list, not the death list; the consumed source is not a kill.
+test('E05B-D4 contact payloads: two sides, one consumption, no death payload', () => {
+  const bt = battle({ squad: 'bsquad:raid', stage: { speed: 0, foes: [{ z: 0.5, x: 0, def: 'bfoe:contact-exploder' }, { z: 2.8, x: 0, def: 'bfoe:post' }] } });
+  const cs = run(bt, 1);
+  assert.equal(kinds(cs, 'contact').filter(c => c.ok).length, 1);
+  assert.equal(kinds(cs, 'event').filter(c => c.ok).length, 2);
+  assert.equal(foeRec(bt, 'bfoe:contact-exploder').length, 0);
+  assert.ok(bt.state().stats.damage['foe:contact-exploder']?.['bfoe:post'] > 0);
+  assert.ok(bt.state().squad.ledger.lost > 0);
+  assert.equal(bt.state().stats.kills['foe:contact-exploder']?.['bfoe:contact-exploder'] ?? 0, 0);
+  assert.equal(restore(bt.checkpoint()).digest(), bt.digest());
+  assert.equal(kinds(run(bt, 10), 'event').length, 0);
 });
