@@ -172,9 +172,9 @@ const addLv = (bt,kind,lv) => {
 };
 const hpByFoe = bt => bt.state().foes.active.map(f=>bt.l2view().entity(f.l2).hp);
 for(const lv of [1,2,3]) test('AB11 flame Lv'+lv+' actual activation, multiple area pulses and two distinct enemies damaged',()=>{
-  const stage={foes:[{...post,x:-1},{...post,x:1}]};
-  const control=make({stage,squad:'bsquad:ab-rifle'});
-  const bt=make({stage,squad:'bsquad:ab-rifle',loadout:{specials:['bspecial:flame']}});
+  const stage={foes:[{...post,x:2.2},{...post,x:3.5}]};
+  const control=make({stage,squad:'bsquad:main'});
+  const bt=make({stage,squad:'bsquad:main',loadout:{specials:['bspecial:flame']}});
   addLv(bt,'flame',lv);
   run(control,360);
   const cues=run(bt,360),src=bt.state().forces.sources[0],id=flameKey(lv);
@@ -193,7 +193,7 @@ for(const lv of [1,2,3]) test('AB11 flame Lv'+lv+' actual activation, multiple a
 });
 test('AB12 flame point range excludes body-edge-only targets; eligible near target still attacked',()=>{
   const far=[{...post,z:21,x:-0.5,def:'bfoe:ab-wide'},{...post,z:21,x:0.5,def:'bfoe:ab-wide'}];
-  const opts={squad:'bsquad:ab-rifle',loadout:{specials:['bspecial:flame']}};
+  const opts={squad:'bsquad:main',loadout:{specials:['bspecial:flame']}};
   const none=make({...opts,stage:{foes:far}});
   const emptyCues=run(none,360);
   assert.equal(flameStat(none).activations,0);
