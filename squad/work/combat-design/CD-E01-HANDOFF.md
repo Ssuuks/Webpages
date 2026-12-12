@@ -99,12 +99,17 @@
 |---|---|---|---|
 | E02-V4-01 | 지점 도달 폭발이 step 종료 위치로 판정 | 도달 시각 f의 보간 위치로 판정(충돌 폭발과 같은 `opt.s`) | #51(진입·이탈 반례, 수정 되돌리면 실패) |
 
+### 최종 검증 (head `aeae786`, P0 0 / P1 1) → 이번 head
+| ID | 원인 | 조치 | 증거 |
+|---|---|---|---|
+| E02-V5-01 | 취소된 연발·source 종속 펄스가 예정 시각까지 예약량을 점유해 새 공격이 `saturated` | 중단 즉시 큐에서 제거하고 `work`·act 참조를 1회 반환. 같은 tick 처리 중 항목은 재삽입하지 않음. 발사된 탄·fixed 영역 유지. rules/state 5 | #52(반례 3780→0·즉시 재발동·복구, 같은 tick 반응 기절, 탄·장판 유지; 수정 전 엔진에서 실패) |
+
 ## 3. 실행 결과 (2026-12-12, 로컬 Node v22.23.5, linux x64, 이번 head 작업 트리)
-- `node --experimental-default-type=module --test squad/tests/ar-cd-e01/unit.mjs` → **51/51 pass**.
+- `node --experimental-default-type=module --test squad/tests/ar-cd-e01/unit.mjs` → **52/52 pass**.
 - squad-ar-light 동등:
   - 변경 JS `node --check` 통과.
   - core import smoke 통과.
-  - `node --experimental-default-type=module --test squad/tests/ar-*/unit.mjs` → **139/139 pass**(기존 88 + 51).
+  - `node --experimental-default-type=module --test squad/tests/ar-*/unit.mjs` → **140/140 pass**(기존 88 + 52).
 - 기존 전수 `node --test squad/tests/run.mjs` → 이번 head 코드에서 재실행: tests 84 / pass 61 / fail 0 / todo 23(기존 TODO), 285 s.
 - 수정 효과 확인: V3-01·02·03·04 수정을 각각 되돌리면 해당 시험(#44~#47)이 실패함을 확인했다(작업 트리 임시 변경 후 원복).
 - 미실행(DEFERRED): 브라우저·다른 전수 `*.mjs`, T01/K01 oracle parity(제품 규칙·호출부 무변경), 실기 모바일.

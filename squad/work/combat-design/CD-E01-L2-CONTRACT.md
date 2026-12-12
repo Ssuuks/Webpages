@@ -1,5 +1,5 @@
 # CD-E01 — 독립 L2 전투 판정 엔진 상세 계약 (v4)
-2026-12-12 / 엔진 / **v4: `L2_RULES_VERSION`·`L2_SCHEMA_VERSION`·`L2_STATE_VERSION` = 4** (CD-E02 v3 재검토 E02-V3-01~05 + 사용자 5×4 결정 반영; 다른 버전의 Catalog·스냅샷은 세션 생성·복구에서 거절, 마이그레이션 없음). 기준 main `e4b20441b01c5a360f16407ec1963bb8e9ee7f7d`. 상위 정본: [TOBE](TOBE-COMBAT.md), [전환 §2 CD-E01](COMBAT-TRANSITION.md#cd-e01--독립-엔진-구현-작업지시). 추적/성능/인계: [CD-E01-HANDOFF](CD-E01-HANDOFF.md).
+2026-12-12 / 엔진 / **v4(+E02-V5-01): `L2_SCHEMA_VERSION` = 4, `L2_RULES_VERSION`·`L2_STATE_VERSION` = 5** (CD-E02 v3 재검토 E02-V3-01~05 + 사용자 5×4 결정 반영; 다른 버전의 Catalog·스냅샷은 세션 생성·복구에서 거절, 마이그레이션 없음). 기준 main `e4b20441b01c5a360f16407ec1963bb8e9ee7f7d`. 상위 정본: [TOBE](TOBE-COMBAT.md), [전환 §2 CD-E01](COMBAT-TRANSITION.md#cd-e01--독립-엔진-구현-작업지시). 추적/성능/인계: [CD-E01-HANDOFF](CD-E01-HANDOFF.md).
 
 **제품 미연결.** core.js·B01~05·G/M/A/P·UI·SW·제품 Catalog·버전·해시 기대값은 변경하지 않았다. 상성 배율·확률·지속·중첩·유도 회전율·연쇄 수치 등 모든 수치는 fixture 값이며 확정값이 아니다.
 
@@ -165,6 +165,7 @@
    - k ≥ 1번째 연발은 `t+k·interval`에 예약한다. 발사 방향은 발동 시 고정이며, **point 모드는 연발마다 현재 source 위치에서 확정 지점을 향한다**(source가 이동해도 같은 지점에 착탄, E02-V3-03).
    - source가 사망·제거되거나 공격 불가(기절, 공격속도 0)가 되는 순간 그 source의 예약된 연발과 source anchor 펄스는 `halt`로 **영구 중단**한다. 예약 사이의 짧은 기절도 포함한다.
    - fixed 영역(독립 장판), 이미 발사된 탄, 부여된 상태는 유지한다.
+   - 중단은 즉시 정산한다: 중단된 act의 대기 연발과 source 종속 펄스를 큐에서 바로 빼고 선예약(`work`)과 act 참조를 정확히 1회 반환한다. 같은 tick에 이미 처리 중이던 항목은 자기 중단 경로에서 1회 반환하며 다시 큐에 넣지 않는다(E02-V5-01).
 4. **전달**
    - **instant**: 즉시 모양을 적용한다.
    - **projectile** 탄 = `{위치, 방향, 잔여 거리, dmg, 잔여 관통, 적중 목록, tgt(유도 대상), det(지점 폭발)}`.
@@ -261,7 +262,7 @@
 
 ## 5. 상태·저장·복구
 ```
-state = {v:4, rulesVersion:4, schemaVersion:4, catalogHash, affinity, tick, t, rs, nextId, seq,
+state = {v:5, rulesVersion:5, schemaVersion:4, catalogHash, affinity, tick, t, rs, nextId, seq,
          entities[], projectiles[], queue[], acts{}, work, gates{}, ledger{}, retired[], retiredOther}
 ```
 - 순수 JSON이며 유한성을 검사한다.

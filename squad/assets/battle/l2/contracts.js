@@ -12,7 +12,7 @@ export const SELECTS = Object.freeze(['nearest', 'mostInjured']);
 export const TRIGGERS = Object.freeze(['activation', 'projectile', 'hit', 'kill']);
 export const STATS = Object.freeze(['attack', 'attackSpeed', 'moveSpeed']);
 /** Bumped whenever any L2 rule semantics change (C01: behavior change requires explicit version). */
-export const L2_RULES_VERSION = 4;
+export const L2_RULES_VERSION = 5;
 export const L2_SCHEMA_VERSION = 4;
 /** Time quantum: every repeating interval/period must be >= one fixed step (no sub-tick loops). */
 export const MIN_INTERVAL = DT;

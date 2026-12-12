@@ -1185,3 +1185,52 @@ test('E02-V4-01 point detonation is judged at arrival time within the step (ente
   assert.equal(blast(5, 0), 1000, 'enters the radius after the detonation (arrival at 0.1 of the step)');
   assert.equal(blast(0, 5), 1000 - 10 * TEST_AFFINITY.heavy.human, 'was inside at detonation, left later in the step');
 });
+
+test('E02-V5-01 cancelled burst shots / source-bound pulses return their reservation at once; fired shots and fixed areas stay', () => {
+  // Reviewer counterexample: 4-pellet volley x 64-shot burst every 2 s, 60 m/s, 1 m flight, 12 sources, removed after 1 tick.
+  const extra = [ability('salvo', { attackType: 'light', period: S(200), volley: { count: 4, spreadDeg: 0 }, burst: { count: 64, interval: S(2) }, delivery: proj(60, 1), effects: ['l2effect:direct'] })];
+  const s = session(extra);
+  s.spawn(dummy({ hp: 1e9, maxHp: 1e9, z: 10 }));
+  const srcs = Array.from({ length: 12 }, (_, i) => s.spawn(shooter('salvo', { x: i, auto: false })));
+  for (const id of srcs) assert.equal(s.activate(id, 'l2ability:salvo').ok, true);
+  const extraSrc = s.spawn(shooter('salvo', { x: -1, auto: false }));
+  assert.deepEqual(s.activate(extraSrc, 'l2ability:salvo'), { ok: false, reason: 'saturated' }, 'near the bound before the cancel');
+  s.step();
+  assert.equal(s.projectiles().length, 0);
+  for (const id of srcs) s.remove(id);
+  assert.deepEqual([s.load(), s.pending().length, Object.keys(s.snapshot().acts).length], [0, 0, 0], 'reservation and act references released at once');
+  const snap = s.snapshot();
+  assert.equal(s.activate(extraSrc, 'l2ability:salvo').ok, true, 'a new source fires right after the cancel');
+  const r = restoreL2Session({ catalog: fixtureCatalog(extra), snapshot: snap });
+  assert.deepEqual([r.load(), r.pending().length], [0, 0]);
+  assert.equal(r.activate(extraSrc, 'l2ability:salvo').ok, true, 'same after restore');
+
+  // Same-tick due items: a struck reaction stuns the source during the first of two due source-bound pulses.
+  const extra2 = [ability('zap', { coefficient: 0, targeting: tgt, delivery: instant, effects: ['l2effect:stun'] }),
+    ability('aura2', { attackType: 'light', range: M(3), targeting: { mode: 'self' }, volley: { count: 2, spreadDeg: 0 }, delivery: { kind: 'area', delay: S(0.1), pulses: 5, interval: S(0.25), anchor: 'source' },
+      shape: { kind: 'circle', radius: M(3), maxTargets: 4 }, effects: ['l2effect:direct'] })];
+  const s2 = session(extra2);
+  const foe = s2.spawn(dummy({ hp: 1000, maxHp: 1000, z: 1, reactions: [{ on: 'struck', ability: 'l2ability:zap' }] }));
+  const src2 = s2.spawn(shooter('aura2', { auto: false }));
+  s2.activate(src2, 'l2ability:aura2');
+  let ev = [];
+  for (let i = 0; i < ticks(2); i++) {
+    s2.step(); ev = ev.concat(s2.drainEvents());
+    assert.ok(s2.load() >= s2.pending().length + s2.projectiles().length && s2.load() >= 0, 'never negative / never below live records');
+  }
+  assert.equal(of(ev, 'hit', { src: src2 }).length, 1, 'stunned after the first pulse: the second due pulse and the rest stop');
+  assert.equal(s2.entity(foe).hp, 990);
+  assert.deepEqual([s2.load(), s2.pending().length, Object.keys(s2.snapshot().acts).length], [0, 0, 0], 'returned exactly once, no requeue');
+
+  // Kept: a projectile already in flight and a fixed area keep working after their source is removed.
+  const s3 = session();
+  const t3 = s3.spawn(dummy({ hp: 1e6, maxHp: 1e6, z: 6 }));
+  const gun = s3.spawn(shooter('pistol', { auto: false })), lobber = s3.spawn(shooter('gas', { auto: false }));
+  s3.activate(gun, 'l2ability:pistol'); s3.activate(lobber, 'l2ability:gas', { x: 0, z: 6 });
+  s3.step(); s3.remove(gun); s3.remove(lobber);
+  assert.equal(s3.projectiles().length, 1); assert.ok(s3.pending().some(q => q.kind === 'pulse'), 'fixed area kept');
+  assert.equal(s3.load(), s3.projectiles().length + s3.pending().length);
+  run(s3, ticks(5), { ai: false });
+  assert.ok(s3.entity(t3).hp < 1e6 - 10, 'projectile hit and fixed pulses continued');
+  assert.deepEqual([s3.load(), s3.pending().length, s3.projectiles().length], [0, 0, 0]);
+});

@@ -7,7 +7,7 @@ import { createRng, chance } from '../../kernel/rng.js';
 import { DEFENSE_TYPES, GUIDANCE, guidanceOf, L2_RULES_VERSION, L2_SCHEMA_VERSION, assertAffinityCoverage, workOf } from './contracts.js';
 import { rotate, unit, fanAngle, angleTo, inCircle, inLine, inCone, sweepCircle, createGrid } from './geometry.js';
 
-export const L2_STATE_VERSION = 4;
+export const L2_STATE_VERSION = 5;
 const EPS = 1e-9;
 const COORD_LIMIT = 100000;
 /** Admission bound for external magnitudes (aggregate attack D(N), hp). Safe-integer range, finite derived values. */
@@ -364,16 +364,37 @@ function runtime(catalog, plans, state) {
   }
   /** Source lost the ability to attack (stun, 0 attack speed, death, removal): its pending source-bound output stops for good. */
   // Only scheduled source-bound items (burst shots, source-anchored pulses) can be halted; scan the queue, not all acts.
-  function haltActsOf(id) { for (const q of state.queue) { const a = state.acts[q.act]; if (a.src === id) a.halt = true; } }
+  // Halting is permanent: the halted acts' queued burst shots and source-bound pulses are dropped from the queue at
+  // once and their reserved work is returned exactly once (E02-V5-01). Fired projectiles and fixed areas stay.
+  // Items already taken out of the queue for this tick's processing are released by their own halt path.
+  function haltActs(ids) {
+    if (!ids.size) return;
+    const freed = new Map();
+    state.queue = state.queue.filter(q => {
+      if (!ids.has(q.act) || (q.kind === 'pulse' && q.fixed)) return true;
+      const p = plan(state.acts[q.act].ab);
+      state.work -= q.kind === 'shot' ? 1 + (p.delivery.kind === 'instant' ? 0 : p.volley) : 1;
+      freed.set(q.act, (freed.get(q.act) ?? 0) + 1);
+      return false;
+    });
+    for (const [id, n] of freed) { const a = state.acts[id]; for (let i = 0; i < n; i++) release(a); }
+  }
+  function haltAct(act) { if (act.halt) return; act.halt = true; haltActs(new Set([act.id])); }
+  function haltActsOf(id) {
+    const ids = new Set();
+    for (const q of state.queue) { const a = state.acts[q.act]; if (a.src === id && !a.halt) { a.halt = true; ids.add(a.id); } }
+    haltActs(ids);
+  }
   function haltSweep() {
     if (!state.queue.length) return;
-    const lost = new Map();
+    const lost = new Map(), ids = new Set();
     for (const q of state.queue) {
       const a = state.acts[q.act];
       if (a.halt || (q.kind === 'pulse' && q.fixed)) continue;
       if (!lost.has(a.src)) { const e = index.get(a.src); lost.set(a.src, !e || !e.alive || !stats(e).canAttack); }
-      if (lost.get(a.src)) a.halt = true;
+      if (lost.get(a.src)) { a.halt = true; ids.add(a.id); }
     }
+    haltActs(ids);
   }
   function tickStatuses() {
     for (const e of state.entities) {
@@ -442,7 +463,8 @@ function runtime(catalog, plans, state) {
     const ctx = ctxOf(act, p, act.unit, src.x, src.z, dx, dz);
     for (const f of p.onActivation) applyEffect(ctx, f, src);
     shot(act, p);
-    for (let k = 1; k < p.burst; k++) { state.queue.push({ at: state.t + k * p.burstInterval, seq: state.seq++, kind: 'shot', act: act.id }); act.live++; }
+    if (act.halt) state.work -= (p.burst - 1) * (1 + (p.delivery.kind === 'instant' ? 0 : p.volley)); // never queued
+    else for (let k = 1; k < p.burst; k++) { state.queue.push({ at: state.t + k * p.burstInterval, seq: state.seq++, kind: 'shot', act: act.id }); act.live++; }
     release(act);
     return act.id;
   }
@@ -458,8 +480,8 @@ function runtime(catalog, plans, state) {
   function shot(act, p) {
     const src = index.get(act.src);
     if (act.halt || !src || !src.alive || !stats(src).canAttack) { // remaining burst shots cancel for good
-      act.halt = true;
       if (p.delivery.kind !== 'instant') state.work -= p.volley; // reserved records of this shot never materialize
+      haltAct(act); // drops the act's other queued shots/source-bound pulses now
       return;
     }
     const d = p.delivery;
@@ -496,14 +518,15 @@ function runtime(catalog, plans, state) {
         // Source-bound output (direct spray/aura) stops for good once its source dies or cannot attack;
         // fixed areas, fired projectiles and applied statuses are independent and continue.
         const src = index.get(act.src);
-        if (act.halt || !src || !src.alive || !stats(src).canAttack) { act.halt = true; state.work--; release(act); return; }
+        if (act.halt || !src || !src.alive || !stats(src).canAttack) { state.work--; haltAct(act); release(act); return; }
         [ox, oz] = shapeOrigin(act, p, src);
       }
       applyShape(act, p, ox, oz, item.dx, item.dz, act.unit);
       item.k++;
       item.at = item.t0 + item.k * p.delivery.interval; // same schedule as uncompressed pulses: (t + delay) + k*interval
     }
-    if (item.k < item.n) state.queue.push(item); else { state.work--; release(act); }
+    // A source-bound area whose act was halted during this pulse (e.g. a reaction stunned the source) is not requeued.
+    if (item.k < item.n && !(act.halt && !item.fixed)) state.queue.push(item); else { state.work--; release(act); }
   }
   /** opt.must: entity struck first (always included); opt.s: judge positions at this fraction of the step
    *  (contact time, E02-06R); opt.exclude: origin entity of a follow-up. */
