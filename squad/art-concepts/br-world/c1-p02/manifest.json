@@ -51,6 +51,37 @@
       "status": "ADOPTED",
       "sha256": "03b5f243bae67d5dee851b701d07bb7d600485532df9ae3219967347f7bd7df4",
       "firstAppearance": "P02 L11"
+    },
+    {
+      "subjectId": "medic",
+      "file": "medic-concept-v01.png",
+      "combatId": "elite:healer",
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "fc2d935750473866c26d61fad98f192000afe02816c0e4a88f6be7a820267ee6",
+      "placementStatus": "PROPOSED_P02",
+      "mechanic": "주변 적 지속 회복"
+    },
+    {
+      "subjectId": "officer",
+      "file": "officer-concept-v01.png",
+      "combatId": null,
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "a11fc86bb27abdc4c838621e68064db8b30d3369b748af15cd262c3cb0b09268",
+      "placementStatus": "PROPOSED_P02",
+      "mechanic": "주변 적 능력 강화(신규 지휘관 속성; 상세 수치/중첩/ID 미확정)",
+      "combatIdStatus": "UNCONFIRMED"
+    },
+    {
+      "subjectId": "mortar",
+      "file": "mortar-concept-v01.png",
+      "combatId": "elite:cannon",
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "8d3f3b782bf40485cacafb12e5dea53ff3573829e82480fefc6a96901bed81bc",
+      "placementStatus": "PROPOSED_P02",
+      "mechanic": "원거리 예고 범위 공격"
     }
   ]
 }
