@@ -6,7 +6,7 @@
 // shots keep their activation snapshot). BR calls it once at R9' and R9 and after a command, so a body tier swaps at
 // most once per point. Queue items name a ROLE slot, resolved at R6b (v4.3). No content-ID branches.
 import { DT } from '../kernel/contracts.js';
-import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct } from './content.js';
+import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches } from './content.js';
 import { MAX_RIDERS } from './l2/contracts.js';
 import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
 import { pickTarget, targetMetadata } from './targeting.js';
@@ -19,9 +19,12 @@ export const shotsOf = (weapon, n) => weapon.shotTable[shotTierOf(weapon, n)].sh
 export function bodyAbility(weapon, n, key = null) { return variantId(profileTemplate(weapon, key), weapon.shotTable[shotTierOf(weapon, n)].shots); }
 
 // ---------- modifier reads (BA contribution points; BR supplies ctx.at(point) in declaration order) ----------
-const forKind = (ctx, point, kind) => ctx.at(point).filter(c => c.e.src.includes(kind));
+const forKind = (ctx, point, kind, defId) => ctx.at(point).filter(c => attackSourceMatches(c.e, kind, defId));
 /** Composed multiplier of one point for a source kind, times `base` last (finite, V2-01; saturated by base()). */
-const mul = (ctx, point, kind, base = 1) => finiteProduct([...forKind(ctx, point, kind).map(c => c.v), base]);
+const mul = (ctx, point, kind, base = 1, defId) => finiteProduct([...forKind(ctx, point, kind, defId).map(c => c.v), base]);
+export const kitDuration = (ctx, k, value, cap = 600) => value == null ? value : finiteProduct([value, mul(ctx, 'kit.duration', k.def.startsWith('bhero:') ? 'hero' : 'support', 1, k.def)], cap);
+const kitPower = (ctx, d, k, shotAtk) => d.power ? d.power.attackScale[Math.min(ctx.kitLevel(k.def), d.power.attackScale.length) - 1] * (1 + d.power.troopInfluence * (shotAtk - 1)) : 1;
+const basicAuto = (ctx, d, a) => d.basic?.ability === a && ['self','forward'].includes(ctx.content.l2.require('l2ability', a).data.targeting.mode);
 /** Technical saturation (V1-04): a composed base is clamped to what L2 admits (attack <= MAX_MAGNITUDE, attackSpeed <=
  *  MAX_RATE) and riders to the first MAX_RIDERS in the fixed order. These are L2 technical limits, not balance caps:
  *  growth past them keeps the limit instead of stopping the step or half-applying an assembly. */
@@ -31,16 +34,16 @@ function base(atk, spd, slots) {
   for (const s of slots) delete s.over;
   return { slots, atk: Math.min(atk, LIMIT.atk), spd: Math.min(spd, LIMIT.spd), sat };
 }
-const slot = (ctx, kind, ability, auto) => { const all = ridersFor(ctx, kind, ability); return { ability, auto, riders: all.slice(0, MAX_RIDERS), over: all.length > MAX_RIDERS }; };
+const slot = (ctx, kind, ability, auto, defId) => { const all = ridersFor(ctx, kind, ability, defId); return { ability, auto, riders: all.slice(0, MAX_RIDERS), over: all.length > MAX_RIDERS }; };
 /** attack.profile: the first contribution in declaration order whose key the weapon has (else the base template). */
 export function profileKey(ctx, weapon) {
   for (const c of ctx.at('attack.profile')) if (weapon.profiles?.some(p => p.key === c.e.key)) return c.e.key;
   return null;
 }
 /** attack.rider ids for a slot ability of a source kind, declaration order, no duplicate, BC-probed applicability. */
-export function ridersFor(ctx, kind, ability) {
+export function ridersFor(ctx, kind, ability, defId) {
   const out = [];
-  for (const c of forKind(ctx, 'attack.rider', kind)) if (!out.includes(c.v) && riderApplies(ctx.content.l2, ability, c.v)) out.push(c.v);
+  for (const c of forKind(ctx, 'attack.rider', kind, defId)) if (!out.includes(c.v) && riderApplies(ctx.content.l2, ability, c.v)) out.push(c.v);
   return out;
 }
 
@@ -68,8 +71,8 @@ export function spawnSpecial(ctx, order, kind) {
 }
 /** Hero (kind 'hero') or support (kind 'support') kit body: one slot per kit ability, all domain-driven (grade C). */
 function spawnKit(ctx, def, kind) {
-  const d = ctx.def(def), sq = ctx.st.squad;
-  const l2 = ctx.l2.spawn({ label: kind, ...companion, hittable: false, x: sq.x, z: sq.z, r: 0.3, attack: 1, abilities: kitAbilities(d).map(ability => ({ ability, auto: false })) });
+  const d = ctx.kit(def), sq = ctx.st.squad;
+  const l2 = ctx.l2.spawn({ label: kind, ...companion, hittable: false, x: sq.x, z: sq.z, r: 0.3, attack: 1, abilities: kitAbilities(d).map(ability => ({ ability, auto: basicAuto(ctx, d, ability) })) });
   const id = ctx.newId();
   ctx.link(l2, { role: kind + ':' + d.label, def, kind, id });
   return { id, l2, def, charge: 0, cd: 0, act: 0, uses: 0, atk: 1, spd: 1 };
@@ -94,12 +97,15 @@ export function dropSpecial(ctx, order) {
 export function desired(ctx, n = ctx.st.squad.n) {
   const f = ctx.st.forces, sq = ctx.st.squad, w = ctx.def(f.body.weapon), shotAtk = shotAttackOf(w, n);
   const key = profileKey(ctx, w), tier = shotTierOf(w, n), ability = bodyAbility(w, n, key);
-  const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', shotAtk), mul(ctx, 'attack.speed', 'body'), [slot(ctx, 'body', ability, w.aim === undefined)]) }, sources: [], kits: [] };
+  const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', shotAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', 1, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon)]) }, sources: [], kits: [] };
   for (const s of f.sources) {
     const d = ctx.def(s.def), L = specialLevel(d, sq.sp.find(x => x.order === s.order).lv);
-    out.sources.push(base(mul(ctx, 'attack.mul', 'special', L.attackScale * shotAtk), mul(ctx, 'attack.speed', 'special'), [slot(ctx, 'special', L.ability, d.policy === 'auto')]));
+    out.sources.push(base(mul(ctx, 'attack.mul', 'special', L.attackScale * shotAtk, s.def), mul(ctx, 'attack.speed', 'special', 1, s.def), [slot(ctx, 'special', L.ability, d.policy === 'auto', s.def)]));
   }
-  for (const [k, kind] of kitsOf(f)) out.kits.push(base(mul(ctx, 'attack.mul', kind), mul(ctx, 'attack.speed', kind), kitAbilities(ctx.def(k.def)).map(a => slot(ctx, kind, a, false))));
+  for (const [k, kind] of kitsOf(f)) {
+    const d = ctx.kit(k.def);
+    out.kits.push(base(mul(ctx, 'attack.mul', kind, kitPower(ctx, d, k, shotAtk), k.def), mul(ctx, 'attack.speed', kind, 1, k.def), kitAbilities(d).map(a => slot(ctx, kind, a, basicAuto(ctx, d, a), k.def))));
+  }
   return out;
 }
 export const kitsOf = f => [...(f.hero ? [[f.hero, 'hero']] : []), ...f.supports.map(s => [s, 'support'])];
@@ -177,7 +183,7 @@ function aimOf(ctx, k, a, foes) {
   return !t ? null : mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
 }
 /** Activation condition of a kit (§6.9 grade C): resource ready, then the auto condition. */
-function ready(k, d) { return k.charge >= d.cost && k.cd <= 0 && k.act <= 0 && (d.uses === undefined || k.uses < d.uses); }
+export function ready(k, d) { return kitActions(d).length > 0 && k.charge >= d.cost && k.cd <= 0 && k.act <= 0 && (d.uses === undefined || k.uses < d.uses); }
 function wantsAuto(ctx, k, d, foes) {
   if (!d.auto || !ready(k, d)) return false;
   if (d.auto.when === 'troopsBelow') return ctx.st.squad.n <= d.auto.frac * ctx.st.squad.peak;
@@ -193,12 +199,16 @@ function wantsAuto(ctx, k, d, foes) {
 export function queueAllied(ctx, input) {
   const f = ctx.st.forces, q = [], foes = hostiles(ctx);
   for (const [k, kind] of kitsOf(f)) {
-    const d = ctx.def(k.def);
+    const d = ctx.kit(k.def);
     k.act = Math.max(0, k.act - DT);
     k.cd = Math.max(0, k.cd - DT);
-    if (k.act <= 0) k.charge = Math.min(d.chargeMax, k.charge + d.chargePerSec * DT);
+    if (k.act <= 0) k.charge = Math.min(d.chargeMax, k.charge + finiteProduct([d.chargePerSec, mul(ctx, 'kit.charge', kind, 1, k.def), DT], d.chargeMax));
     const manual = kind === 'hero' && !!input?.skill;
-    if (manual || wantsAuto(ctx, k, d, foes)) q.push({ kind: 'skill', src: k.id, manual });
+    if (kitActions(d).length && (manual || wantsAuto(ctx, k, d, foes))) q.push({ kind: 'skill', src: k.id, manual });
+    if (d.basic && !basicAuto(ctx, d, d.basic.ability)) {
+      const aim = aimOf(ctx, k, d.basic, foes);
+      if (aim !== null) q.push({ kind: 'basic', src: k.id, ability: d.basic.ability, aim });
+    }
   }
   const w = ctx.def(f.body.weapon);
   const add = (srcId, l2, ability, policy, role) => {
@@ -212,7 +222,7 @@ export function queueAllied(ctx, input) {
 /** One kit cast: ready first, then at most one L2 activation. Manual casts skip absent targets/field objects and
  *  spend once; technical activation failures still refuse. Auto keeps its target/field preconditions. */
 function cast(ctx, k, item) {
-  const d = ctx.def(k.def);
+  const d = ctx.kit(k.def);
   if (!ready(k, d)) return { ...item, ok: false, reason: 'resource' };
   const actions = kitActions(d);
   // BR domain pre-check (E05-B fieldAction): a field action that cannot apply refuses the whole cast before L2 runs.
@@ -229,7 +239,7 @@ function cast(ctx, k, item) {
       if (!r.ok) return { ...item, ...r };
     }
   }
-  k.charge -= d.cost; k.cd = d.cd; k.act = d.duration ?? 0; k.uses++;
+  k.charge -= d.cost; k.cd = d.cd; k.act = kitDuration(ctx, k, d.duration ?? 0); k.uses++;
   for (const x of actions) if (x.kind !== 'l2Activate') {
     if (x.kind === 'fieldAction') {
       const why = ctx.fieldCheck(x);
@@ -245,6 +255,10 @@ export function runAllied(ctx, queue) {
   for (const item of queue.filter(x => x.kind === 'skill')) {
     const k = kitsOf(f).find(([x]) => x.id === item.src)?.[0];
     if (k) out.push(cast(ctx, k, item));
+  }
+  for (const item of queue.filter(x => x.kind === 'basic')) {
+    const k = f.hero?.id === item.src ? f.hero : null;
+    if (k) out.push({ ...item, ...ctx.l2.activate(k.l2, item.ability, item.aim) });
   }
   for (const item of queue.filter(x => x.kind === 'targeted').sort((a, b) => a.src - b.src)) {
     const s = resolve(ctx, item.src);

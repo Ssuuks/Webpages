@@ -405,3 +405,72 @@ test('E05A-R1 checkpoint/restore with mods, kits, levels and riders continues id
     [x => { x.forces.supports = []; }, /supports/],
   ]) assert.throws(() => restore(t(f)), re);
 });
+
+
+// CD-HR common foundation: all values and IDs below are fixtures, not production hero tuning.
+const hrDef = (namespace, key, data) => ({namespace, id: namespace + ':' + key, source:'hr-fixture', data});
+const hrMod = (key, effects, maxLv = 1) => hrDef('bmod', key, {label:key, maxLv, effects});
+const hrKit = (label, extra) => ({label, chargeMax:10, chargePerSec:10, cost:10, cd:2, ...extra});
+test('HR-P1 definition-ID scopes: power, rate, rider, expiration, restore and invalid IDs', async () => {
+  const target = ['bspecial:lvgun'];
+  const defs = [hrMod('hr-id', [
+    {kind:'attack.mul',src:['special'],targetIds:target,value:[2]},
+    {kind:'attack.speed',src:['special'],targetIds:target,value:[1.5]},
+    {kind:'attack.rider',src:['special'],targetIds:target,ids:[RIDERS[0]]}
+  ])];
+  const content = await contentOf({battle:defs});
+  const bt = createBattle({content,config:configOf({stage:{speed:0},specials:['bspecial:lvgun','bspecial:plain']})});
+  const [a,b] = bt.state().forces.sources;
+  const oldA = ent(bt,a.l2).attack, oldB = ent(bt,b.l2).attack;
+  assert.ok(setMods(bt,{add:[{mod:'bmod:hr-id',duration:0.5}]}).ok);
+  assert.equal(ent(bt,a.l2).attack,oldA*2); assert.equal(ent(bt,b.l2).attack,oldB);
+  assert.equal(ent(bt,a.l2).attackSpeed,1.5); assert.equal(ent(bt,b.l2).attackSpeed,1);
+  assert.deepEqual(slot(bt,a.l2).riders,[RIDERS[0]]); assert.deepEqual(slot(bt,b.l2).riders,[]);
+  const rs = restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(bt.checkpoint()))});
+  run(bt,40); run(rs,40); assert.equal(bt.digest(),rs.digest());
+  assert.equal(ent(bt,a.l2).attack,oldA); assert.deepEqual(slot(bt,a.l2).riders,[]);
+  for (const ids of [['bspecial:missing'],['bhero:chief'],[...target,...target]]) {
+    await assert.rejects(contentOf({battle:[hrMod('bad-hr',[{kind:'attack.mul',src:['special'],targetIds:ids,value:[2]}])]}), CatalogError);
+  }
+});
+test('HR-P2 mode, basic slot, independent skill, effective level and fixed reference recruitment', async () => {
+  const basic = {ability:'l2ability:rt-grenade',aim:'nearest',visualKey:'fixture'};
+  const h = hrDef('bhero','hr-main',hrKit('hr-main',{basic,power:{attackScale:[2,4],troopInfluence:0.5},
+    actions:[{kind:'grantTroops',fraction:0.1}],defense:hrKit('hr-main',{actions:[{kind:'grantTroops',n:2}]})}));
+  const content = await contentOf({battle:[h]});
+  const cfg = configOf({stage:{speed:0},hero:h.id});
+  const create = (extra) => createBattle({content,config:{...cfg,loadout:{...cfg.loadout,...extra}}});
+  assert.throws(()=>create({kitLevels:{[h.id]:2}}), /referenceTroops/);
+  assert.throws(()=>create({referenceTroops:30,kitLevels:{[h.id]:11}}), /kitLevels/);
+  const a = create({referenceTroops:30,kitLevels:{[h.id]:2}});
+  const hero = a.state().forces.hero;
+  assert.equal(ent(a,hero.l2).attack,4*(1+0.5*(shotAttackOf(RIFLE,10)-1)));
+  assert.equal(slot(a,hero.l2).ability,basic.ability);
+  run(a,62,{skill:true}); assert.equal(a.state().squad.n,13);
+  const b = create({kitMode:'defense'}); assert.equal(b.l2view().slots(b.state().forces.hero.l2).length,0);
+  run(b,62,{skill:true}); assert.equal(b.state().squad.n,12);
+  const rs = restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(a.checkpoint()))});
+  run(a,30);run(rs,30);assert.equal(a.digest(),rs.digest());
+});
+test('HR-P3 effect-only supports and one-pass amplification, level growth, charge and duration', async () => {
+  const defs = [
+    hrMod('hr-amp',[{kind:'support.amp',value:[1.5]}]),
+    hrMod('hr-boost',[{kind:'attack.mul',src:['body'],value:[1.1,1.2]},{kind:'kit.charge',src:['hero'],value:[1.5,2]},{kind:'kit.duration',src:['hero'],value:[1.2,1.4]}],2),
+    hrMod('hr-rush',[{kind:'attack.mul',src:['body'],value:[2]}]),
+    hrDef('bsupport','hr-a',hrKit('a',{passive:[{mod:'bmod:hr-amp'}]})),
+    hrDef('bsupport','hr-b',hrKit('b',{passive:[{mod:'bmod:hr-boost',scaleWithLevel:true},{mod:'bmod:hr-amp'}]})),
+    hrDef('bhero','hr-h',hrKit('h',{duration:2,actions:[{kind:'timedModifier',mod:'bmod:hr-rush',duration:2}]}))
+  ];
+  const content = await contentOf({battle:defs});
+  const cfg = configOf({stage:{speed:0},hero:'bhero:hr-h',supports:['bsupport:hr-a','bsupport:hr-b']});
+  const bt = createBattle({content,config:{...cfg,loadout:{...cfg.loadout,kitLevels:{'bsupport:hr-b':2}}}});
+  assert.equal(bt.l2view().slots(bt.state().forces.supports[0].l2).length,0);
+  const base = shotAttackOf(RIFLE,10);
+  assert.ok(Math.abs(ent(bt,body(bt).l2).attack-base*1.3)<1e-8);
+  run(bt,30,{skill:true});
+  const timed = bt.state().mods.find(x=>x.mod==='bmod:hr-rush');
+  assert.ok(timed && timed.left>3 && timed.left<=3.2);
+  assert.ok(bt.state().forces.hero.act>3);
+  const rs = restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(bt.checkpoint()))});
+  run(bt,240);run(rs,240);assert.equal(bt.digest(),rs.digest());
+});
