@@ -12,8 +12,17 @@ export const SELECTS = Object.freeze(['nearest', 'mostInjured']);
 export const TRIGGERS = Object.freeze(['activation', 'projectile', 'hit', 'kill']);
 export const STATS = Object.freeze(['attack', 'attackSpeed', 'moveSpeed']);
 /** Bumped whenever any L2 rule semantics change (C01: behavior change requires explicit version). */
-export const L2_RULES_VERSION = 5;
+export const L2_RULES_VERSION = 6;
 export const L2_SCHEMA_VERSION = 4;
+/** S1 hit shapes (CD-E03 §6.12-11): sub-circles per entity, session-wide sub-circle total of multi-circle entities,
+ *  max |offset| per axis. Hard L2 safety caps; product admission (BC) is narrower. Provisional values. */
+export const MAX_SUBCIRCLES = 8;
+export const MAX_SHAPE_CIRCLES = 256;
+export const MAX_SHAPE_OFFSET = 16;
+/** S3 slot riders per slot (CD-E03 §6.14.2). */
+export const MAX_RIDERS = 8;
+/** S9 parallel lane origins (CD-E03 §6.15-2): fixed keys per lane source. */
+export const LANE_KEYS = Object.freeze({ body: Object.freeze(['from', 'pad', 'jitter']), fixed: Object.freeze(['from', 'half', 'jitter']) });
 /** Time quantum: every repeating interval/period must be >= one fixed step (no sub-tick loops). */
 export const MIN_INTERVAL = DT;
 /** Upper bound for data coefficients/factors; keeps every derived value finite (E02-07). */
@@ -108,6 +117,24 @@ function semanticEffect(e, { get, fail }) {
   if (op === 'hp' && e.op.mode === 'damage' && e.to === 'self' && e.trigger === 'hit') fail('to', 'COMBINATION', 'self damage on hit is not supported');
 }
 
+/** S9 lane admission, shared by catalog compile and engine plan admission (restore/spawn/setAbilities read compiled
+ *  plans). Returns [code, message] or null. Keys and ranges are fixed (v4.3): body -> pad, fixed -> half, jitter 0..1. */
+export function laneProblem(a) {
+  const l = a.volley.lane;
+  if (!l || typeof l !== 'object' || Array.isArray(l)) return ['TYPE', 'lane object required'];
+  const keys = LANE_KEYS[l.from];
+  if (!keys) return ['ENUM', 'lane.from body|fixed'];
+  for (const k of Object.keys(l)) if (!keys.includes(k)) return ['COMBINATION', 'lane.' + k + ' not allowed for from ' + l.from];
+  const n = v => typeof v === 'number' && Number.isFinite(v);
+  if (l.from === 'body' && !(n(l.pad) && l.pad >= 0 && l.pad <= MAX_LENGTH)) return ['RANGE', 'lane.pad 0..' + MAX_LENGTH + ' required'];
+  if (l.from === 'fixed' && !(n(l.half) && l.half > 0 && l.half <= MAX_LENGTH)) return ['RANGE', 'lane.half (0,' + MAX_LENGTH + '] required'];
+  if (!(n(l.jitter) && l.jitter >= 0 && l.jitter <= 1)) return ['RANGE', 'lane.jitter 0..1 required'];
+  if (a.delivery.kind !== 'projectile') return ['COMBINATION', 'lane needs projectile delivery'];
+  if (a.targeting.mode !== 'forward' && a.targeting.mode !== 'target') return ['COMBINATION', 'lane needs forward or target mode'];
+  if (a.volley.spreadDeg !== 0) return ['COMBINATION', 'lane and spreadDeg are exclusive'];
+  return null;
+}
+
 function semanticAbility(a, { get, fail }) {
   const has = k => Object.hasOwn(a, k);
   const d = a.delivery.kind, sh = a.shape.kind, mode = a.targeting.mode;
@@ -118,6 +145,7 @@ function semanticAbility(a, { get, fail }) {
     fail('targeting.select', 'COMBINATION', 'select is required for target/point and forbidden otherwise');
   if (a.filter === 'self' && mode !== 'self') fail('filter', 'COMBINATION', 'self filter requires self targeting');
   if (a.volley.count === 1 && a.volley.spreadDeg !== 0) fail('volley.spreadDeg', 'COMBINATION', 'single volley has no spread');
+  if (Object.hasOwn(a.volley, 'lane')) { const why = laneProblem(a); if (why) fail('volley.lane', why[0], why[1]); }
   // Point mode commits one ground point; every shot of every burst goes to that point (E02-V3-03), so no fan spread.
   if (mode === 'point' && a.volley.spreadDeg !== 0) fail('volley.spreadDeg', 'COMBINATION', 'point targeting has no spread (all shots land on the committed point)');
   if (a.volley.count * a.burst.count > MAX_SHOTS_PER_ACTIVATION) fail('volley.count', 'RANGE', 'volley x burst exceeds ' + MAX_SHOTS_PER_ACTIVATION + ' per activation');
@@ -191,7 +219,9 @@ export const l2Contracts = Object.freeze({
         period: q('Sec'), range: len(),
         targeting: obj({ mode: enm(TARGETING_MODES), select: opt(enm(SELECTS)) }),
         filter: enm(FILTERS),
-        volley: obj({ count: countMax(64), spreadDeg: num({ min: 0, max: 180 }) }),
+        // S9 (rules 6): lane is checked by laneProblem (fixed keys/ranges) so the same rule serves compile and restore.
+        volley: obj({ count: countMax(64), spreadDeg: num({ min: 0, max: 180 }), lane: opt({ type: 'object', fields: {
+          from: enm(['body', 'fixed']), pad: opt(num({ min: -1e9, max: 1e9 })), half: opt(num({ min: -1e9, max: 1e9 })), jitter: num({ min: -1e9, max: 1e9 }) } }) }),
         burst: obj({ count: countMax(64), interval: q('Sec') }),
         delivery: rule('l2delivery'), shape: rule('l2shape'),
         effects: { type: 'array', min: 1, max: 16, items: { type: 'ref', namespace: 'l2effect' } },
