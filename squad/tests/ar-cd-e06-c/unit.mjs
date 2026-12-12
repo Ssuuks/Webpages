@@ -75,7 +75,7 @@ test('C split death spawns two runners (not contact), drum shot and direct conta
   assert.ok(kind(csSplit,'kill').some(c=>c.role==='squad'));
   assert.ok(kind(csSplit,'event').some(c=>c.what==='spawn'&&c.n===2));
   const fast= C.battle.require('bfoe','bfoe:split').data;
-  assert.deepEqual(fast.death,[{kind:'spawn',foe:'bfoe:runner',count:2,spread:1}]);
+  assert.deepEqual(fast.death.map(x=>({...x})),[{kind:'spawn',foe:'bfoe:runner',count:2,spread:1}]);
   const drum=C.battle.require('bprop','bprop:drum').data;
   assert.notEqual(drum.contact.ability,drum.death.ability);
   const a=make({props:[{z:0.5,x:0,def:'bprop:drum'}]});
@@ -103,4 +103,18 @@ test('C boss warning is the admitted judged shape and resolves in play',()=>{
   for(const k of ['radius','length','width'])assert.equal(tele[k],a.shape[k]?.value);
   assert.equal(tele.x,st.x);assert.equal(tele.z,st.z);
   assert.ok(kind(cs,'pattern').some(c=>c.ok));
+});
+
+test('C officer: separate source type multiplies with officer group, not entity count',async()=>{
+  const find=(ds,id)=>ds.find(x=>x.id===id).data;
+  const ef=find(foes.l2,'l2effect:c-officer'), ab=find(foes.l2,'l2ability:c-officer'), body=find(foes.battle,'bfoe:officer');
+  const extra=[d('l2effect','c-test-other',{...ef,group:'c-test-other',op:{...ef.op,multiplier:1.1}}),
+    d('l2ability','c-test-other',{...ab,effects:['l2effect:c-test-other']})];
+  const content=await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,...extra],
+    battle:[...foes.battle,...field.battle,...testBattle,d('bfoe','c-test-other',{...body,abilities:['l2ability:c-test-other']})],
+    affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c-cross-group'}});
+  const bt=createBattle({config:cfg({foes:[{z:40,x:-1,def:'bfoe:officer'},{z:40,x:1,def:'bfoe:officer'},
+    {z:40,x:0,def:'bfoe:runner'},{z:40,x:0.5,def:'bfoe:c-test-other'}]}),content});
+  run(bt,20);
+  assert.ok(Math.abs(ent(bt,rec(bt,'bfoe:runner')[0]).moveSpeed-6.2*1.25*1.1)<1e-7);
 });
