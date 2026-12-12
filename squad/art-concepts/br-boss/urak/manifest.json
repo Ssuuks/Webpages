@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "character": "urak",
+  "productId": "desert",
+  "workId": "BV-03",
+  "sourceCommit": "e83be182cb79b2480b5c744bf5b17971da1c764a",
+  "sourcePRs": [
+    298,
+    299,
+    300
+  ],
+  "sourceCanon": "squad/work/base-remaster/bosses/urak.md",
+  "driveFolder": "https://drive.google.com/drive/folders/1B1BvX08mDr9RRoZLhKT8F2czhk5O5FzP",
+  "designStatus": "user_adopted_first_pass_closed",
+  "adoptedDesignSlots": 2,
+  "independentRepresentativeFileCount": 1,
+  "independentDeliveryCount": 0,
+  "productApplied": false,
+  "assets": [
+    {
+      "assetId": "br_bv_urak_human_v01",
+      "purpose": "representative human full body",
+      "file": "urak-human-v01.webp",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 354902,
+      "sha256": "9f6c1c37ca06e8c2baead58db02d978675229bb3e85a617046a6c573a56557ef",
+      "gitBlobSha": "0973a1a7f609a15320826445ef230d75a8d44d2f",
+      "originalId": "1L7N1AMWlZnVvf6LwTeX0SrTaJtiip2Dv",
+      "originalSha256": "ae6a17de266cf756ed831502ed44d43849e697d6cb7b7207d9edf631075342a5",
+      "convertedDriveId": "1Pca0eWJcX7KOzmyBvQ3xP2HWINfRq5os",
+      "visibility": "author_only_until_C2_identity_reveal",
+      "deliveryStatus": "independent_representative_concept_art_art_lead_review_pending",
+      "path": "squad/art-concepts/br-boss/urak/urak-human-v01.webp",
+      "originalPath": "https://drive.google.com/file/d/1L7N1AMWlZnVvf6LwTeX0SrTaJtiip2Dv/view",
+      "convertedDrivePath": "https://drive.google.com/file/d/1Pca0eWJcX7KOzmyBvQ3xP2HWINfRq5os/view",
+      "originalStatus": "verified_drive_png",
+      "convertedStatus": "webp_decoded_drive_sha256_git_blob_verified",
+      "reviewStatus": "user_design_adopted",
+      "productApplied": false,
+      "sceneIDs": [],
+      "reuse": "new"
+    },
+    {
+      "assetId": "br_bv_urak_boss_tier_board_final",
+      "purpose": "normal_and_final_boss_design_comparison",
+      "file": "urak-boss-tier-board-final.webp",
+      "dimensions": [
+        1535,
+        1024
+      ],
+      "bytes": 372338,
+      "sha256": "ff473843fe01b5d308edd15fe13729802792b9b95eddef1cfa37e5c9f2cc8ac9",
+      "gitBlobSha": "e3eb9c45781d8c6f127c46ae71930fe3beeb7cf5",
+      "originalId": "1z-H3NN-9pfNeZypD9YlYE2YJi_bnO0tv",
+      "originalSha256": "b9a59ae27fbc2e163b6459618f22e1b3125b38927c35c47ff70ad68c6b5c22c9",
+      "convertedDriveId": "1omRBjqufjr2k-ysiYAnsumeLCSH0199n",
+      "visibility": "author_only_design_board",
+      "deliveryStatus": "reference_board_only",
+      "path": "squad/art-concepts/br-boss/urak/urak-boss-tier-board-final.webp",
+      "originalPath": "https://drive.google.com/file/d/1z-H3NN-9pfNeZypD9YlYE2YJi_bnO0tv/view",
+      "convertedDrivePath": "https://drive.google.com/file/d/1omRBjqufjr2k-ysiYAnsumeLCSH0199n/view",
+      "originalStatus": "verified_drive_png",
+      "convertedStatus": "webp_decoded_drive_sha256_git_blob_verified",
+      "reviewStatus": "user_design_adopted",
+      "productApplied": false,
+      "sceneIDs": [],
+      "reuse": "new"
+    }
+  ],
+  "remaining": [
+    "art lead delivery review",
+    "independent monster full body art only as demanded",
+    "bus-stop apex battle cue and narrative terminology reconciliation by owners",
+    "mobile legibility and battle cue integration"
+  ]
+}
