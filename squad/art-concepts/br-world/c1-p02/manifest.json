@@ -1,0 +1,87 @@
+{
+  "workId": "AP3·4-P02",
+  "world": "C1-P02",
+  "kind": "representative-concept",
+  "baseSha": "5a7c142dc63fdbd4d92c486c65563933e189bef8",
+  "entries": [
+    {
+      "subjectId": "outpost",
+      "file": "outpost-concept-v01.png",
+      "combatId": null,
+      "assetKeys": [
+        "background.c1-p02.outpost",
+        "prop.c1-p02.beacon.running",
+        "prop.c1-p02.beacon.stopped",
+        "prop.c1-p02.radar.running",
+        "prop.c1-p02.radar.stopped",
+        "prop.c1-p02.duty-roster",
+        "prop.c1-p02.frozen-guard"
+      ],
+      "status": "ADOPTED",
+      "sha256": "ac58ae55918b427e05ec2563529c4a6b443025d95cf23e9034b6a25c696d45bb",
+      "referenceOnly": true
+    },
+    {
+      "subjectId": "yeti",
+      "file": "yeti-concept-v01.png",
+      "combatId": null,
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "eaff3d03a67d180c14635fe769e3db3a44d48a5892a11d7ee06d7dfb9415a3e5",
+      "combatIdStatus": "UNCONFIRMED"
+    },
+    {
+      "subjectId": "shield",
+      "file": "shield-concept-v01.png",
+      "combatId": "elite:shield",
+      "assetKeys": [
+        "battle.foe.shield.default"
+      ],
+      "status": "ADOPTED",
+      "sha256": "20c9a03db228c618c31543e5146a39bf20ea8af12dae75e7ea038cd421289c57",
+      "firstAppearance": "P02 L6"
+    },
+    {
+      "subjectId": "ice",
+      "file": "ice-concept-v02.png",
+      "combatId": "elite:ice",
+      "assetKeys": [
+        "battle.foe.ice.default"
+      ],
+      "status": "ADOPTED",
+      "sha256": "03b5f243bae67d5dee851b701d07bb7d600485532df9ae3219967347f7bd7df4",
+      "firstAppearance": "P02 L11"
+    },
+    {
+      "subjectId": "medic",
+      "file": "medic-concept-v01.png",
+      "combatId": "elite:healer",
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "fc2d935750473866c26d61fad98f192000afe02816c0e4a88f6be7a820267ee6",
+      "placementStatus": "PROPOSED_P02",
+      "mechanic": "주변 적 지속 회복"
+    },
+    {
+      "subjectId": "officer",
+      "file": "officer-concept-v01.png",
+      "combatId": null,
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "a11fc86bb27abdc4c838621e68064db8b30d3369b748af15cd262c3cb0b09268",
+      "placementStatus": "PROPOSED_P02",
+      "mechanic": "주변 적 능력 강화(신규 지휘관 속성; 상세 수치/중첩/ID 미확정)",
+      "combatIdStatus": "UNCONFIRMED"
+    },
+    {
+      "subjectId": "mortar",
+      "file": "mortar-concept-v01.png",
+      "combatId": "elite:cannon",
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "8d3f3b782bf40485cacafb12e5dea53ff3573829e82480fefc6a96901bed81bc",
+      "placementStatus": "PROPOSED_P02",
+      "mechanic": "원거리 예고 범위 공격"
+    }
+  ]
+}
