@@ -67,9 +67,13 @@ const hostiles = ctx => {
 /** R5: facility.attack refresh (writeBase), mark expiry, then the queue (targets only; nothing spent). attack: closed
  *  policy over living enemies and the boss in range (minRange excluded); markFirst prefers marked targets; self/forward
  *  abilities fire when any enemy is in range. supply: the squad body when its period is due. */
+export function pruneMarks(ctx) {
+  const rf = ctx.st.raidFac, t = ctx.st.clock.t;
+  for (const [id, until] of Object.entries(rf.marks)) { const e = ctx.l2.entity(Number(id)); if (until <= t + 1e-9 || !e || !e.alive) delete rf.marks[id]; }
+}
 export function queueFacilities(ctx) {
   const rf = ctx.st.raidFac, t = ctx.st.clock.t, q = [], foes = hostiles(ctx);
-  for (const [id, until] of Object.entries(rf.marks)) { const e = ctx.l2.entity(Number(id)); if (until <= t + 1e-9 || !e || !e.alive) delete rf.marks[id]; }
+  pruneMarks(ctx);
   for (const f of rf.list) {
     if (f.state !== 'READY' || f.l2 === null) continue;
     const atk = attackOf(ctx, f);
@@ -78,7 +82,7 @@ export function queueFacilities(ctx) {
     if (k === 'supply') { if (t + 1e-9 >= f.next) q.push({ kind: 'facility', src: f.id, target: ctx.st.forces.body.l2 }); continue; }
     if (k !== 'attack') continue;
     const range = a.range.value, minR = d.behavior?.minRange ?? 0;
-    let cands = foes.filter(e => Math.hypot(e.x - o.x, e.z - o.z) >= minR);
+    let cands = foes.filter(e => (!a.targetLabels || a.targetLabels.includes(e.label)) && Math.hypot(e.x - o.x, e.z - o.z) >= minR);
     if (a.targeting.mode === 'self' || a.targeting.mode === 'forward') {
       if (pickTarget(o, cands, range, 'nearest')) q.push({ kind: 'facility', src: f.id, target: null });
       continue;

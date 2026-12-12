@@ -10,7 +10,7 @@ import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
 import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
 import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH } from './geometry.js';
 
-export const BATTLE_RULES_VERSION = 3;
+export const BATTLE_RULES_VERSION = 4;
 export const BATTLE_SCHEMA_VERSION = 1;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;
@@ -273,7 +273,7 @@ export const battleContracts = Object.freeze({
 const fail = (ns, id, field, msg) => { throw new CatalogError({ source: 'battle-content', namespace: ns, id, field }, 'CROSS_REF', msg); };
 
 /** Event payload abilities (§6.13): one burst and no source-bound pulse, so the temporary source can go at once. */
-const eventShape = a => a.burst.count === 1 && !(a.delivery.kind === 'area' && a.delivery.anchor !== 'fixed');
+const eventShape = a => a.targeting.mode !== 'target' && a.burst.count === 1 && !(a.delivery.kind === 'area' && a.delivery.anchor !== 'fixed');
 /** Lane width used by the fair-telegraph check (three lanes over the road). */
 export const LANE_W = (2 * ROAD) / 3;
 /** Lateral distance a squad at the width cap moves to leave a pattern shape (worst case: centred on its axis). */
@@ -358,7 +358,7 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
       const a = ab('bfoe', f.id, 'move.ability', mv.ability);
       if (a.targeting.mode !== 'self' || !eventShape(a)) fail('bfoe', f.id, 'move.ability', 'landing/emerge ability is self-targeted, burst 1 and fixed-anchor');
     }
-    for (const d of f.data.death ?? []) if (d.kind === 'event' && !eventShape(ab('bfoe', f.id, 'death', d.ability))) fail('bfoe', f.id, 'death', 'event ability must be burst 1 and fixed-anchor');
+    for (const d of f.data.death ?? []) if (d.kind === 'event' && !eventShape(ab('bfoe', f.id, 'death', d.ability))) fail('bfoe', f.id, 'death', 'event ability must be non-target, burst 1 and fixed-anchor');
   }
   for (const p of b.list('bprop')) {
     if (p.data.contact) {
@@ -369,9 +369,9 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     if (p.data.death) {
       const da = ab('bprop', p.id, 'death.ability', p.data.death.ability);
       // §6.13: event ability has no source-bound schedule, so the temporary source can be removed at once.
-      if (da.burst.count !== 1 || (da.delivery.kind === 'area' && da.delivery.anchor !== 'fixed')) fail('bprop', p.id, 'death.ability', 'event ability must be burst 1 and fixed-anchor');
+      if (!eventShape(da)) fail('bprop', p.id, 'death.ability', 'event ability must be non-target, burst 1 and fixed-anchor');
     }
-    if (p.data.trigger && !eventShape(ab('bprop', p.id, 'trigger.ability', p.data.trigger.ability))) fail('bprop', p.id, 'trigger', 'trigger ability must be burst 1 and fixed-anchor');
+    if (p.data.trigger && !eventShape(ab('bprop', p.id, 'trigger.ability', p.data.trigger.ability))) fail('bprop', p.id, 'trigger', 'trigger ability must be non-target, burst 1 and fixed-anchor');
     if (p.data.reward && p.data.hittable === false) fail('bprop', p.id, 'reward', 'a reward prop must be hittable');
   }
   for (const z of b.list('bzone')) {

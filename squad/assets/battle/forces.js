@@ -164,7 +164,11 @@ const abilityOf = (ctx, ability) => ctx.content.l2.require('l2ability', ability)
 const rangeOf = (ctx, ability) => abilityOf(ctx, ability).range.value;
 /** Kit target candidates follow the ability's own L2 filter (V1-07): hostile -> enemies, friendly -> live hittable
  *  allies (the squad body; L2 port heal/buff then reaches BS through the port path). No content branch. */
-const candidates = (ctx, ability, foes) => abilityOf(ctx, ability).filter === 'friendly' ? team(ctx, 'ally') : foes;
+const candidates = (ctx, ability, foes) => {
+  const a = abilityOf(ctx, ability);
+  const all = a.filter === 'friendly' ? team(ctx, 'ally') : foes;
+  return a.targetLabels ? all.filter(e => a.targetLabels.includes(e.label)) : all;
+};
 /** Aim of one kit activation: null when the ability needs a target and none is eligible; {} for self/forward. */
 function aimOf(ctx, k, a, foes) {
   const mode = abilityOf(ctx, a.ability).targeting.mode;
@@ -193,35 +197,46 @@ export function queueAllied(ctx, input) {
     k.act = Math.max(0, k.act - DT);
     k.cd = Math.max(0, k.cd - DT);
     if (k.act <= 0) k.charge = Math.min(d.chargeMax, k.charge + d.chargePerSec * DT);
-    if ((kind === 'hero' && input?.skill) || wantsAuto(ctx, k, d, foes)) q.push({ kind: 'skill', src: k.id });
+    const manual = kind === 'hero' && !!input?.skill;
+    if (manual || wantsAuto(ctx, k, d, foes)) q.push({ kind: 'skill', src: k.id, manual });
   }
   const w = ctx.def(f.body.weapon);
   const add = (srcId, l2, ability, policy, role) => {
-    const t = pickTarget(ctx.l2.entity(l2), foes, rangeOf(ctx, ability), policy);
+    const t = pickTarget(ctx.l2.entity(l2), candidates(ctx, ability, foes), rangeOf(ctx, ability), policy);
     if (t) q.push({ kind: 'targeted', src: srcId, role, target: t.id });
   };
   if (w.aim !== undefined) add(f.body.id, f.body.l2, ctx.l2.slots(f.body.l2)[0].ability, w.aim, w.role);
   for (const s of [...f.sources].sort((a, b) => a.id - b.id)) { const d = ctx.def(s.def); if (d.policy === 'targeted') add(s.id, s.l2, ctx.l2.slots(s.l2)[0].ability, d.select, d.role); }
   return q;
 }
-/** One kit cast: resource and use cap, BR domain pre-check, then at most one L2 activation first; an L2 refusal or no
- *  target spends nothing and runs no domain action. Accepted: spend, then domain actions in declared order. */
+/** One kit cast: ready first, then at most one L2 activation. Manual casts skip absent targets/field objects and
+ *  spend once; technical activation failures still refuse. Auto keeps its target/field preconditions. */
 function cast(ctx, k, item) {
   const d = ctx.def(k.def);
   if (!ready(k, d)) return { ...item, ok: false, reason: 'resource' };
   const actions = kitActions(d);
   // BR domain pre-check (E05-B fieldAction): a field action that cannot apply refuses the whole cast before L2 runs.
-  for (const x of actions) if (x.kind === 'fieldAction') { const why = ctx.fieldCheck(x); if (why) return { ...item, ok: false, reason: why }; }
+  if (!item.manual) for (const x of actions) if (x.kind === 'fieldAction') { const why = ctx.fieldCheck(x); if (why) return { ...item, ok: false, reason: why }; }
   let r = { ok: true };
   const a = actions.find(x => x.kind === 'l2Activate');
   if (a) {
     const aim = aimOf(ctx, k, a, hostiles(ctx));
-    if (aim === null) return { ...item, ok: false, reason: 'no-target' };
-    r = ctx.l2.activate(k.l2, a.ability, aim.targetId !== undefined || aim.x !== undefined ? aim : undefined);
-    if (!r.ok) return { ...item, ...r };
+    if (aim === null) {
+      if (!item.manual) return { ...item, ok: false, reason: 'no-target' };
+      ctx.cue({ kind: 'skillSkipped', action: 'l2Activate', reason: 'no-target' });
+    } else {
+      r = ctx.l2.activate(k.l2, a.ability, aim.targetId !== undefined || aim.x !== undefined ? aim : undefined);
+      if (!r.ok) return { ...item, ...r };
+    }
   }
   k.charge -= d.cost; k.cd = d.cd; k.act = d.duration ?? 0; k.uses++;
-  for (const x of actions) if (x.kind !== 'l2Activate') ctx.kitAction(x, k, d);
+  for (const x of actions) if (x.kind !== 'l2Activate') {
+    if (x.kind === 'fieldAction') {
+      const why = ctx.fieldCheck(x);
+      if (why === 'no-gate' || why === 'no-hazard') { ctx.cue({ kind: 'skillSkipped', action: x.field, reason: why }); continue; }
+    }
+    ctx.kitAction(x, k, d);
+  }
   return { ...item, ...r };
 }
 /** R6b (kit skills in loadout order, then targeted in source id order). Rejections spend nothing. */

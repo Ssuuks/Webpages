@@ -33,7 +33,7 @@ test('E05B-F2 gate.bonus (adds): a positive gate also grants v soldiers through 
   assert.equal(go(-2, true).n, go(-2, false).n);
 });
 
-test('E05B-F3 fieldAction gatePull: the nearest gate row ahead is set to its cap; with no gate the whole cast is refused (no L2 act, no charge spent)', () => {
+test('E05B-F3 fieldAction gatePull: the nearest gate row ahead is set to its cap; with no gate manual cast still runs L2 and spends once', () => {
   const bt = battle({ hero: 'bhero:puller', stage: { speed: 0, rows: [gateRow(10, 1, { per: 1000, step: 1, cap: 9 })] } });
   run(bt, 10);
   const cues = run(bt, 1, { skill: true });
@@ -44,21 +44,23 @@ test('E05B-F3 fieldAction gatePull: the nearest gate row ahead is set to its cap
   const h0 = none.state().forces.hero, d0 = none.digest();
   const c = run(none, 1, { skill: true });
   const sk = kinds(c, 'allied').filter(x => x.what === 'skill');
-  assert.deepEqual(sk.map(x => [x.ok, x.reason]), [[false, 'no-gate']]);
+  assert.deepEqual(sk.map(x => x.ok), [true]);
+  assert.ok(kinds(c, 'skillSkipped').some(x => x.reason === 'no-gate'));
   const h1 = none.state().forces.hero;
-  assert.ok(h1.charge >= h0.charge, 'charge not spent');
-  assert.equal(none.l2view().ledger()[h1.l2]?.byAbility?.['l2ability:rt-medic']?.activations ?? 0, 0, 'the L2 part did not run');
+  assert.ok(h1.charge < h0.charge, 'charge spent once');
+  assert.equal(none.l2view().ledger()[h1.l2]?.byAbility?.['l2ability:rt-medic']?.activations ?? 0, 1, 'the L2 part ran');
   assert.notEqual(none.digest(), d0, 'time advanced (sanity)');
 });
 
-test('E05B-F4 fieldAction pathGuard: untriggered hazards within dist ahead are removed without effect; none -> refused', () => {
+test('E05B-F4 fieldAction pathGuard: untriggered hazards within dist ahead are removed without effect; none -> manual cast with skipped effect', () => {
   const bt = battle({ hero: 'bhero:guard', stage: { speed: 0, props: [{ z: 8, x: 0, def: 'bprop:mine' }, { z: 30, x: 0, def: 'bprop:mine' }] } });
   run(bt, 10);
   const cues = run(bt, 1, { skill: true });
   assert.deepEqual(kinds(cues, 'fieldAction').map(c => c.removed), [1]);
   assert.deepEqual(bt.state().field.props.map(p => p.z), [30]);
   const c2 = run(bt, 70, { skill: true });
-  assert.ok(kinds(c2, 'allied').some(x => x.what === 'skill' && x.reason === 'no-hazard'));
+  assert.ok(kinds(c2, 'skillSkipped').some(x => x.reason === 'no-hazard'));
+  assert.ok(kinds(c2, 'allied').some(x => x.what === 'skill' && x.ok));
 });
 
 test('E05B-F5 mine: telegraph at a fixed point when the squad comes within dist; after warn its event fires there (squad that stays is hit, one that left is not)', () => {

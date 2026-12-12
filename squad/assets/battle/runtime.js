@@ -279,7 +279,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const evs = S.l2.drainEvents();
       if (evs.length) distribute(evs);
       if (first && post) { first = false; post(); continue; }
-      if (!evs.length) return S.st.squad.wiped;
+      if (!evs.length) { BD.pruneMarks(ctx); return S.st.squad.wiped; }
     }
     fault('barrier did not settle');
   }

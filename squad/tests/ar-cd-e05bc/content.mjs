@@ -34,8 +34,8 @@ export const BC_L2 = [
   ability('bc-supply', { coefficient: 0, period: S(0.1), range: M(60), targeting: near('target'), filter: 'friendly', delivery: inst, effects: ['l2effect:bc-haste'] }),
   // Magazine support: a scheduled attack-speed buff on the squad body (ends before the next supply).
   // FOE-BOARD §5 officer check: a source-anchored friendly pulse that refreshes a move-speed status on nearby foes.
-  ability('bc-rally', { coefficient: 0, period: S(0.5), range: M(4), targeting: { mode: 'self' }, filter: 'friendly', delivery: area(0, 1, 0, 'source'), shape: { kind: 'circle', radius: M(4), maxTargets: 12 }, effects: ['l2effect:bc-rallied'] }),
-  effect('bc-rallied', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 1.5 }, duration: S(1), stacking: { policy: 'refresh', max: 1 } }),
+  ability('bc-rally', { coefficient: 0, period: S(0.5), range: M(4), targeting: { mode: 'self' }, filter: 'friendly', targetLabels: ['foe', 'boss'], delivery: area(0, 1, 0, 'source'), shape: { kind: 'circle', radius: M(4), maxTargets: 12 }, effects: ['l2effect:bc-rallied'] }),
+  effect('bc-rallied', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 1.5 }, duration: S(1), group: 'officer-command', stacking: { policy: 'refresh', max: 1 } }),
   effect('bc-haste', { op: { kind: 'stat', stat: 'attackSpeed', multiplier: 1.5 }, duration: S(2), stacking: { policy: 'refresh', max: 1 } }),
 ];
 
