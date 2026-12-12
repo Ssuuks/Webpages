@@ -12,13 +12,13 @@
 ## 1. 통합 GAP 및 처리 방향
 | ID | 현 판정 | 기능 및 콘텐츠 | AS-IS 조사 근거 / 기존 차이 | 확정 방향 또는 인수 작업 | 단계 |
 |---|---|---|---|---|---|
-| G01 | R-GEO | 분대 이동·접촉, 적/보스/시설/벽·장애물, slam/charge/volley/line | battle/geometry.js:1–28 직사각 분대(hx/hz) vs 타원, CONTACT_GRACE=.12, SQUAD_DEPTH=.55, core BOSS_HIT=1.8 몸통, props x0/x1; facilities.js:7 부품 배치 및 :26–28 흡수/돌파 기반 피해. L2 단일 원은 화면·경계 불일치, 시설은 단순 신규 표적화 시 게임 변화 | E03-C 상세 설계: S1 피격 형상·중복 제거·예고/화면 일치, 개체당 ID/HP 하나. | E03-C → E04/E05/E07 |
+| G01 | **해소(E03-C S1)** | 분대 이동·접촉, 적/보스/시설/벽·장애물, slam/charge/volley/line | battle/geometry.js:1–28 직사각 분대(hx/hz) vs 타원, CONTACT_GRACE=.12, SQUAD_DEPTH=.55, core BOSS_HIT=1.8 몸통, props x0/x1; facilities.js:7 부품 배치 및 :26–28 흡수/돌파 기반 피해. L2 단일 원은 화면·경계 불일치, 시설은 단순 신규 표적화 시 게임 변화 | E03-C 확정: 복수 원 `rowCircles`, 개체 단위 중복 제거, `reach`/`near`, `inLine` 정확 판정, 상한, BP 공유([아키텍처 §6.12](CD-E03-ARCHITECTURE.md)). | E04 구현 → E05 보스·장애물 → E07 overlay |
 | G02 | 처리 방향 확정 | foe contact, brute/rock, boss slam/stomp/spit, road hazard, mine, toxic, kill explosion, wall | opponents.js 접촉 및 패턴, hazards.js 접촉/폭발, core lose; 잔여 HP/최대HP·N 비례·겹침 비율·최소 1·특수 원인 등. L2 unit/attack/flat만으로 수신자 자원 비례 전부 표현 불가; BS N은 L2 소유 아님 | 공통 능력 피해 및 BS/BE 도메인 산정. 구 최대HP/N/겹침 공식의 완전 복제 대신 콘텐츠 역할에 맞는 산식. | E04/E05/E06 |
 | G03 | 처리 방향 확정 | shield, ice, door, relic ap, acid, rifle.legend, sniper.legend, big target bonus | opponents.js:312–333 markT(시설 제외)·rifle stk 총알만·얼음 .7; kits.js:371–437 특수 저격 big/mark/acid; OBSTACLES/ENH. S6 철회; 단일 defense 전환은 모든 무기에 영향, 기존 증폭의 의미와 다름 | 5×4 상성/BS 경감; S8 채택. 약점 표시와 집중사격의 새 효과는 미확정, 크리티컬 채택도 미확정. | E06/CD-BAL |
 | G04 | 처리 방향 확정 | drum/cart/bomb/mine/rock/fire/rocket/kill burst/powder/charge, split/toxic/ice/firez | hazards.js:214–260 drum 폭발, phys일 때 props/지뢰/보스/아군 near 3%·touch 별도, legacy crate/cage 소실; opponents.js:270–333 사망 분열/풀/폭발/불/slow, cartDone 1회. 단일 team filter로 양 진영 및 환경 중립 처리, 동기 chain→v3 deferred 순서/종료 조건 미정 | 드럼통 사격 파괴 적 원형 피해, 직접 충돌 분대 손실, 고유 위력, 근접 오폭 제외. 사건 payload/귀속은 #303 v3; 연쇄 후순위. | E04 사건 계약/E05/E06 |
 | G05 | 처리 방향 확정 | acid/frost/fire/ice/firez, acidSniper, frostSniper/frostFlame, cryo, source anchor flame | kits.js:391–437 acid 잔여량 소모, opponents.js hitFoe/elites81의 thaw·freeze 해제/사망 전이; 기존 상태 저장·그룹 refresh/가장 강한 것 선택과 다른 stack/소모·동적 D·면역. source-bound 불은 이동/사망 수명 확인 필요 | 원소 상호작용 제거, 독립 상태 효과. 화상·빙결 상호배제는 미확정. | E05/E06 |
 | G06 | 처리 방향 확정 | 치유 적 healer (F05-09 직접 행), trap heal | opponents.js:703–719: 살아 있고 awake인 healer가 다른 alive foe(o!==f, hp<max)에게 abs(dx)<3 AND abs(dz)<3에서 o.max*.15*DT, cap max. 다른 정예도 포함, boss는 s.foes 밖, 대상 awake 조건 없음, 복수 healer 합산 가능. 현재 friendly 포함 자기, hittable 제한, hp basis unit/attack/flat, circle과 사각 차이. 범위 회복 자체는 기존 L2 가능 | 기존 L2 friendly circle/source-area 회복. 회복량·대상 정책 E06. | E05/E06 |
-| G07 | 처리 방향 확정 | mole, shutter, shock.legend boss 제외, 특수 target eligibility | opponents.js:312–314 잠복 중 폭발만 허용(s.blastNow); shutter 열림 통과; stun boss 제외 등. setHittable(false)는 폭발까지 차단 | S8 setDefense: 잠복 building, 출현 본래 유형. 동일 ID/HP/slot, 적중 시 상성, DoT snapshot 유지. | E03-C S8 계약/E04/E05 |
+| G07 | 처리 방향 확정 | mole, shutter, shock.legend boss 제외, 특수 target eligibility | opponents.js:312–314 잠복 중 폭발만 허용(s.blastNow); shutter 열림 통과; stun boss 제외 등. setHittable(false)는 폭발까지 차단 | S8 setDefense: 잠복 building, 출현 본래 유형. 동일 ID/HP/slot, 적중 시 상성, DoT snapshot 유지. **E03-C 계약 확정(아키텍처 §6.14.4).** | E04 구현/E05 적용 |
 | G08 | 콘텐츠 재구성 | rifle/gunevo1/2, rapid/evo2, manual, ENH rifle.legend | projectiles.js:76–80 q.volley 4회마다 피해 배율, Lv10 overflow; heat engagement 및 split, roster BUILD/ENH, core manualPick. rider hit/kill로 발동 전 매 n번째 강화 불가 | 공통 profile/rider/연발 기반 진화·성장 효과. 기존 카운터 exact 동등성 대신 효과 구성 E06. | E06 |
 | G09 | 처리 방향 확정 | marksman/rifle/shotgun, pierce/burst/rocket/flame, special sniper, combos | projectiles.js:42–57 distinct target HP sort, width R+aim/slope, boss fallback; :60–132 muzzle가 폭 내 분산, marksman N400/4000 rounds, 고정 bl.dx. 한 발동 1 target/원점 L2 vs 다중 조준, 잔여 피해 관통 vs 고정 retain, 거리 falloff, 폭발/도탄 및 pull 방향. kits.js:371–437 표적 가중/직선 추가/소모 | 본대 무유도·제한 조준 후 고속 직진; 일반 관통 유지, 초과 피해 관통 폐지. 나머지 발사 효과 공통 profile. | E04/E05/E06 |
 | G10 | 기존 구현 범위 | BS loss/gate, medic, cat/mungchi/bori/sprite/newt, guard/ward, armor, FIN.start, lab.trap | core.js:3602–3740 lose의 원인별 floor·lossFrac·raid wall→armor→final/start→medic→block→실손실→수혈/부활→회복 pool→특수병 손실. gate와 saw는 soft=false로 특수병 직접 사망 제외. kits.js:165–166 cat gate 손실 감경. 1회 보호/누적·기대값·분기까지 v3 §7.1/7.2 정책과 대조 필요 | BS 경감·회피·회복, 게이트 분리, 단발 대량 손실 특수병 정책. 구체 수치/기여점 E05/CD-BAL. | E04/E05 |
@@ -48,6 +48,7 @@
 | DEF.gear/cons/KITS auto | 자동·위임 방어 R/전력·보상은 전투 외 | M03 유지, 직접전 입력만 BA/BS/BE | 모드별 회귀 |
 
 ## 3. 형상 후보 및 판정
+**E03-C 확정:** 아래 후보는 [아키텍처 §6.12](CD-E03-ARCHITECTURE.md) 2)의 종류별 표로 확정됐다(분대 3원, 일반 적 단일 원, 대형 적 단일 기본·외형 비율 1.25 초과만 복수, 보스 4원, 장애물 ≤4원, 시설 기본 비피격). 아래는 근거 기록이다.
 - 분대: 현재 x/z와 radiusWithCap 기반 가로 폭 및 깊이, CONTACT_GRACE. 복수 원 후보, K 고정·상한 미확정.
 - grunt/runner/spit: FOE_BASE.r .42/.36/.5 단일 원 기본 후보; brute .95 및 cart 등 대형/부품 복수원 후보. 기존 접촉 타원과 실제 피격 형상 차이 fixture.
 - 보스 6 지역: 기존 공통 몸통 폭 BOSS_HIT=1.8, 패턴 예고는 별도 기하. 복수원 후보, 외형별 차이 자료 미확인(G12). 실제 art는 보지 않음.
@@ -61,3 +62,22 @@
 - E06: 활성 콘텐츠 ID·효과·성장·해금 참조를 새 catalog로 연결. G12/G13 인수, 미확정 콘텐츠 효과 결정.
 - E07: 단일 제품 경로, 저장·표현·모드/시설/경제 및 해금·학습 UI 연결.
 - E08: 85/37 및 활성 콘텐츠 추적, 신규 계약·결정론·저장·모바일·실제 플레이 검증. 전체 247 AR-EQ 별도.
+
+## 5. E03-C 최종 처리 (2026-12-12, main 5f5cca8)
+GAP ID는 추적용으로 유지한다. 처리 근거는 [아키텍처 v4](CD-E03-ARCHITECTURE.md)와 [CD-E03-C-HANDOFF](CD-E03-C-HANDOFF.md) §3·§4.
+
+| ID | 최종 상태 | 계약 위치 | 남은 일(단계) |
+|---|---|---|---|
+| G01 | 해소: S1 복수 원 확정 | 아키텍처 §6.12 | 구현·형상 fixture(E04), 보스·장애물 형상 데이터(E05/E06), overlay(E07), 모바일 회피(E08) |
+| G02 | 방향 확정: 공통 능력 피해 + BS/BE 도메인 산정(접촉 = 도메인 감지 → L2 instant port) | §6.10, §7.1 | 콘텐츠별 접촉 피해 산식 provisional(E05/E06) |
+| G03 | 방향 확정: 5×4·BS 경감, S8 채택. 약점 표시·집중사격·크리티컬은 콘텐츠 결정 | §6.14.4, HANDOFF §4 | 사용자 결정(E06 전), 수치 CD-BAL |
+| G04 | 방향 확정: 드럼 = 사격 파괴 시 적 원형 피해(고유 위력), 직접 충돌 = 접촉 손실, 오폭 없음, 연쇄는 FOLLOW_MAX로 유한 | §6.13 | 사건 fixture(E04), 사망 행동 데이터(E05/E06), 연쇄 허용 범위(P2-06) |
+| G05 | 방향 확정: 독립 상태 효과, 원소 상호작용 없음 | §6.11 | 상호배제 여부(P2-05, E06) |
+| G06 | 방향 확정: L2 friendly circle 회복, 자기·보스 포함은 승인 차이 | §6.5, DL06 | 회복량·주기·범위(E06), 장애물 회복 측정(P2-07, E05) |
+| G07 | 해소: S8 `building` 전환, 피격 자격 규칙 없음 | §6.14.4, §7.4, DL13 | 학습 안내(E07) |
+| G08 | 콘텐츠 재구성: 카운터 발동은 rider로 만들지 않고 공통 profile·연발로 | §6.4, §6.14.2 | E06 |
+| G09 | 방향 확정: 본대 무유도·제한 조준 후 직진, 일반 관통(대상 수·잔여 비율), 초과 피해 관통 폐지 | §6.9, §6.12-7 | 수치 provisional(E06), CD-BAL |
+| G10 | BS/Runtime 계약으로 흡수: 손실 파이프라인·게이트 분리·특수병 임계치 | §5, §7.1, §7.2 | 기여점 순서 fixture(E04/E05) |
+| G11 | BS/Runtime/L2 계약으로 흡수: 발동 수명·귀속·RNG는 S2·S3·S7과 §6.7 | §6.7, §6.14 | 시설·지원 데이터(E05/E06) |
+| G12 | 이관: 추가 37 묶음·분기 근거 | — | E05~E07, E08·AR-EQ |
+| G13 | 이관: 활성 콘텐츠·해금·생성 참조 도달성 | — | E06~E08 |

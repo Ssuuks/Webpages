@@ -12,8 +12,8 @@
 
 | ID | 할 일 / 종료 산출물 | 역할 | 선행 | 상태 | PR·정본 |
 |---|---|---|---|---|---|
-| CD-E03 | B01~05 전면 대체 설계·상태/실행·외부 계약·기능 매핑 | 설계 총괄 | #279/#280/#287/#290/#294/#296/#297 인수 | 진행 — E03-A 아키텍처 설계 [#303](https://github.com/Ssuuks/Webpages/pull/303) v3 제출(1차 P1 6건·재검토 R1~R5·사용자 결정 D-E03-1~6 반영, 총괄 재검토 대기), E03-B 기능 매핑 별도 담당(v2 기준), E03-C 총괄 합류(피격 형상 계약 확정 포함) 후 E04 착수 승인 | [E03-A 설계](work/combat-design/CD-E03-ARCHITECTURE.md), [E03-B 인수 계약](work/combat-design/CD-E03-MAPPING-CONTRACT.md), [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
-| CD-E04 | 신규 Battle Runtime 및 본대 수직 슬라이스 | 엔진 | E03 승인 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
+| CD-E03 | B01~05 전면 대체 설계·상태/실행·외부 계약·기능 매핑 | 설계 총괄 | #279/#280/#287/#290/#294/#296/#297 인수 | 사용자 승인 대기 — E03-A [#303](https://github.com/Ssuuks/Webpages/pull/303)·E03-B [#306](https://github.com/Ssuuks/Webpages/pull/306) 머지. E03-C 총괄 동결 문서 PR(설계 총괄) 제출: S1 복수 원 피격 형상·S2/S3/S7/S8 확정(L2 state·rules 6), P0 0·P1 10 정본 수정·P2 11 후속 배정, 판정 READY. 머지 후 E04 착수 승인 | [E03 설계 v4](work/combat-design/CD-E03-ARCHITECTURE.md), [E03-C 인수](work/combat-design/CD-E03-C-HANDOFF.md), [E03-B 매핑](work/combat-design/CD-E03-FEATURE-MAPPING.md), [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
+| CD-E04 | 신규 Battle Runtime 및 본대 수직 슬라이스 | 엔진 | E03 승인(E03-C 머지) | 제안 | [E03-C 인수 §5~6](work/combat-design/CD-E03-C-HANDOFF.md), [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-E05 | 병력·게이트·환경·적/보스 AI·시설·생존 도메인 통합 | 엔진 | E04 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-E06 | 전투 콘텐츠/효과 전체 데이터 이관 | 엔진 | E05 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-E07 | 제품 단일 경로 cutover·중복 B01~05 제거 | 엔진/UX | E06 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
