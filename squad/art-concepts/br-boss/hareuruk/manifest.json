@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "character": "hareuruk",
+  "productId": "lava",
+  "workId": "BV-05",
+  "sourceCommit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0",
+  "sourcePRs": [
+    298,
+    300,
+    304,
+    305
+  ],
+  "sourceCanon": "squad/work/base-remaster/bosses/hareuruk.md",
+  "driveFolder": "https://drive.google.com/drive/folders/1apcOBa5cZjPlMmSec0vkm0p9bALzZmoU",
+  "designStatus": "user_adopted_first_pass_closed",
+  "adoptedDesignSlots": 2,
+  "independentRepresentativeFileCount": 1,
+  "independentDeliveryCount": 0,
+  "productApplied": false,
+  "assets": [
+    {
+      "assetId": "br_bv_hareuruk_human_v01",
+      "file": "hareuruk-human-v01.webp",
+      "purpose": "human full-body representative",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "bytes": 207132,
+      "sha256": "847bbeb56330f0a4a8fbe4fa8db9083f6852f0787f2da78d928bec68642a78af",
+      "gitBlobSha": "33117296e6acb7b68588d2985f21954118cca8ff",
+      "originalId": "1WifukBQsVl4024ki-LWZ4RLOC5_b57P9",
+      "originalSha256": "6b5ff78fba1b76a2d8bdd77e4521393c42e007c8a616644016068222a70096a2",
+      "convertedDriveId": "1_Frx5vQ5c_PVpfvHiiKRlh0EWfBgbi4G",
+      "visibility": "author_only_until_C2_identity_reveal",
+      "deliveryStatus": "representative_reference_only",
+      "path": "squad/art-concepts/br-boss/hareuruk/hareuruk-human-v01.webp",
+      "originalPath": "https://drive.google.com/file/d/1WifukBQsVl4024ki-LWZ4RLOC5_b57P9/view",
+      "convertedDrivePath": "https://drive.google.com/file/d/1_Frx5vQ5c_PVpfvHiiKRlh0EWfBgbi4G/view",
+      "originalStatus": "verified_drive_png",
+      "convertedStatus": "webp_decoded_drive_sha256_git_blob_verified",
+      "reviewStatus": "user_design_adopted",
+      "productApplied": false,
+      "sceneIDs": [],
+      "reuse": "new"
+    },
+    {
+      "assetId": "br_bv_hareuruk_boss_tier_board_final",
+      "file": "hareuruk-boss-tier-board-final.webp",
+      "purpose": "normal_and_final_boss_design_comparison",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 449396,
+      "sha256": "bd3c0e4eb821734b65c7c52901a9bebe67f6a49e5bfa54c34c7bd87f044bcf0a",
+      "gitBlobSha": "b64f41a176ea75bbed63284de5f7f4cd3e6475e7",
+      "originalId": "1u2IjXfwLmFcQqmLX4dtiX8JUekfIWsOE",
+      "originalSha256": "59016b46bb2a30785a79278abca38d0a245a8296c38678550c97d1c953aabc8b",
+      "convertedDriveId": "11z6j9MLhrwGu2vi9NltuhLli67N0eHE4",
+      "visibility": "author_only_design_board",
+      "deliveryStatus": "reference_board_only",
+      "path": "squad/art-concepts/br-boss/hareuruk/hareuruk-boss-tier-board-final.webp",
+      "originalPath": "https://drive.google.com/file/d/1u2IjXfwLmFcQqmLX4dtiX8JUekfIWsOE/view",
+      "convertedDrivePath": "https://drive.google.com/file/d/11z6j9MLhrwGu2vi9NltuhLli67N0eHE4/view",
+      "originalStatus": "verified_drive_png",
+      "convertedStatus": "webp_decoded_drive_sha256_git_blob_verified",
+      "reviewStatus": "user_design_adopted",
+      "productApplied": false,
+      "sceneIDs": [],
+      "reuse": "new"
+    }
+  ],
+  "remaining": [
+    "optional Work local edit of misplaced helmet on human; keep approved baseline unless explicitly superseded",
+    "optional independent monster art: organic eyes and subtle brow/stance resemblance, no human face",
+    "art lead delivery review and legacy crown cue reconciliation",
+    "mobile legibility and product integration"
+  ]
+}
