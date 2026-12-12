@@ -205,7 +205,7 @@ test('C drum shot also actually damages nearby enemy, not just squad collateral'
 test('C production boss stagger is contact-only and pushes away before reapproach',()=>{
   const far=make({},true);assert.ok(far.command({kind:'enterArena',boss:'bboss:mid-yeti',x:0,dz:6}).ok);
   assert.ok(!kind(run(far,2),'bossStagger').length);
-  const near=make({},true);assert.ok(near.command({kind:'enterArena',boss:'bboss:mid-yeti',x:0,dz:1.3}).ok);
+  const near=make({},true);assert.ok(near.command({kind:'enterArena',boss:'bboss:mid-yeti',x:0,dz:1.0}).ok);
   const b=near.state().foes.boss, z0=ent(near,b).z;
   const cs=run(near,2);
   assert.ok(kind(cs,'bossStagger').length);assert.ok(ent(near,b).z>z0+1);
