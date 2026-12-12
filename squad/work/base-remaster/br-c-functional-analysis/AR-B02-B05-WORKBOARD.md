@@ -81,3 +81,52 @@ Source review: [#290 independent partial review](https://github.com/Ssuuks/Webpa
 Exact runtime `f2fe8a555e80b4539b762e0a6ac6945b70bf65cd`: [light CI 48892947400](https://github.com/Ssuuks/Webpages/actions/runs/48892947400), job 150363974145, syntax/import success, TAP 61 pass / 0 fail / 0 skipped, including three new unit cases. Supplemental V8 pre-commit syntax and focused support/crate checks passed. Prior 82,361/8,779/7,560 ticks, SIM11 and Node performance figures are historical b8fea23 evidence, not re-executed on this runtime. Local GitHub clone DNS failed; regular Node full differential, actual M02 projection, combined latest main, Chromium frame measurement remain HOLD. No oracle or golden values changed; projection comparison strips only representation metadata and explicitly asserts the metadata before comparison.
 
 Do not promote G01–G03 from this checkpoint. Close remaining B-side contracts and independent Node/Chromium checks, reconcile latest main/SW and synchronize product version at merge-prep. No merge without user approval.
+
+
+### Requirement-driven remediation round 2 (2026-12-12; independent review required)
+
+Branch `claude/elegant-feynman-0e0688`, base `38808ad`. The user asked the independent reviewer of [#290 re-review](https://github.com/Ssuuks/Webpages/pull/290#issuecomment-7638552150) to fix its findings and then re-check B02–B05 against the requirements. Because the same session reviewed and fixed, another reviewer has to check these commits independently. Commits: `fc24422` impact/support fixes, `0bcff27` owner commands, `5a6925d` evidence harness, `ab4053e` elite/boss behaviors, `ca327e3` special/kit behaviors and action slots, `02fb866`/`31e3f94`/`d9eca42` hot-path lookups. No product version, oracle or golden value was changed. The one existing assertion that changed is the `skill.cast` facts check. It now checks the extended contract (`level`, `commands.extend`) and keeps the original fields.
+
+| Requirement (source anchor) | Implementation | Evidence | Judgment |
+|---|---|---|---|
+| Content-ID strings must not drive engine branches; behavior types may (AR-ARCHITECTURE 공통 규칙 카탈로그). R04 enemy behaviors | Catalog `elite`: toxic, split, shield, bomb→explode, cart, leap, healer→heal, thief→steal, firez→fire, mole→burrow, cannon, ice→freeze. B02/B03/B04/B05 compare `eliteBehavior(f.elite)` | Unit: new IDs `glacier`/`digger` run freeze/burrow. A legacy ID that is not in the Catalog gets no behavior. A static guard rejects `.elite === '…'` in the battle modules. Frozen-oracle parity and branch evidence below | Met. Tuning stays in the keyed TRAP3/FOE2/ELITE records. Per-ID parameter overrides are left to a later generalization, after the comparison passes |
+| R05 boss patterns (slam/barrage/dash/wall/compound; phase scheduling) | Catalog `bossPattern`: slam, volley→barrage, charge→dash, line→wall, wide→wide-slam, double→double-slam, drumroll→roll, firespray→spray. `patOn`/`specialsOn`/`kingPats`/`kingPhase`/`bossPatUpdate`/`bossUpdate` resolve the pattern ID by behavior. Cooldown, up-bit, cue and seen keys stay the content ID | Unit: new ID `storm` (barrage) fires a volley, keeps the `pcd.storm` cooldown and emits the `bossPat k:'storm'` cue. Static guard | Met. Pattern assignment (`bossPats`/`cycBoss`/`knS`) is G01/G02 content composition by ID, which is a permitted content relation |
+| R07 SpecialDef behavior; B05 owns the hero-ID → kit behavior inventory | Catalog `special`: medic, sniper→marksman, rocket, flame→flamer. Special branches and `spLvBy` use behaviors; data lookups use the unit's own ID. Hero kit keys resolve through `kitKeyOf` | Unit: new special `hawk` counts as marksman. **Defect found and fixed:** `heroRange` and the endless horn pump dispatched on `hero.id`. A new actor ID on the penguin kit lost its range bonus (bullet reach 24.92 vs 32.10 for the legacy ID on `38808ad`). Unit asserts equal reach | Met. G02 enhancement keys (`legOn`/`legKs`/`enhN`/`ENH`/`SP_EVO`, keyed by unit ID) are G02 modifier data and are handed off to G02 |
+| P1-2 B-owner writes through named commands | B04 `stunFoe`/`counterPush`/`markTarget`/`clearAcid`/`drainCell` via B03. B03 `accrueLoss`/`countBattleStat`. G02 `clearDownedSpecial`/`takeRecentLoss`/`takeWholeLoss`/`finishBattle`/`recordBossTime`. Ownership table: B02 `acids`, B03 `mineAt`/`fireFrac` | Parity, boundaries and branch evidence oracle-exact | Met for the audited writes. Handlers that still take the full mutable battle state remain an A-gate concern |
+| P1-3 slot contracts: "typed actions" for projectile.impact, hazard.hit, skill.cast, special.update, boss.pattern | `runActionSlot`: frozen facts plus bounded commands that expire when the slot returns. `projectile.impact.damage` is a no-op on a dead target, keeps overflow `noFx` and returns the applied amount (boss: within its bonus budget). `hazard.hit.spare(n)` (saw bite and contact) withholds part of the pending loss. `skill.cast.extend(sec)` is capped at the starting duration. `special.update.haste(sec)` floors at 0. `boss.pattern.delay(sec)` affects active pattern cooldowns only | Units for each command: bounds, invalid amounts, expiry, single kill/crate/blast/wall, boss budget invariant | Met. These are **proposed semantics for owner review.** No product provider is registered, so outcomes are unchanged |
+| Restore validation (P2) | `admittedSupport` validates projected metadata for every ID | Unit: forged `rally` on a legacy ID is rejected on admission and restore | Met |
+
+Contract notes:
+- `projectile.impact` covers the primary bullet contact only. Secondary hits (wallThru, ricochet, shock chain, splash) reach providers through `damage.hit`, which runs on every damage source in `hitFoe`.
+- If a provider kills the first target, the base-hit `kill` flag stays as it was, so no sniper pop or overflow pierce follows. The kill is still counted once.
+- `hazard.hit` sits at `sawsUpdate`, the call site the slot table names. Other hazards are not dispatched.
+
+Verification (Node v22.23.5). Code SHA `d9eca42` unless a different SHA is stated:
+- `node --test squad/tests/ar-*/unit.mjs`: 73/73 PASS.
+- Frozen-oracle runs:
+  - `ar-combat/parity.mjs`: 28 cases / 82,361 ticks / 28 restores.
+  - `boundaries.mjs`: 29 / 8,779.
+  - `projection.mjs` against main `4e13c41` (M02): 18 / 7,560.
+  - `ar-k01/parity.mjs`: SIM11 40/40, aggregate 4115398684.
+- Legacy regressions on `ca327e3`: `kits.mjs` 10/10, `defense.mjs` 20/20, `bosses.mjs` 10/10. Later commits change only lookup caching and slot guards, re-covered by parity and the fast evidence run.
+- Requirement-evidence harness `node squad/tests/ar-combat/features.mjs <oracle>`:
+  - It compares stateHash, RNG cursor, events and snapshot every tick, including restores.
+  - Full mode on `02fb866`: 228 runs (generated campaign levels 1–60 × cycles 1–3, endless gun/ammo/mutation runs with card picks, crafted crate/gun-level/cage/drum-thaw fixtures) / 909,573 ticks / 192 restores, all oracle-exact. 78/78 requirement keys evidenced: 70 IDs plus 9 kit casts; see the updated [requirements table](AR-B02-B05-REQUIREMENTS.md).
+  - Fast mode (`AR_FAST=1`): 96 runs / 371,718 ticks / 60 restores, 78/78.
+- Node CPU per active tick, single-core separate processes, 3 interleaved rounds, medians in µs: `38808ad` → `d9eca42`:
+  - campaign 4.35 → 4.29
+  - endless 5.74 → 5.72
+  - defense 2.63 → 2.68
+
+  These are within run-to-run noise. Optimizations: the behavior lookup is skipped for foes without an elite ID, base patterns are resolved once, and action-slot facts are built only for a registered provider.
+- Chromium (Playwright headless, 390×844 mobile, `38808ad` vs `d9eca42` interleaved, no other load). Measured with an uncommitted scratch harness.
+  - In-page engine µs/tick, median of 4: campaign 3.57 → 3.66, endless 3.60 → 3.72, defense 1.92 → 2.03. A clean run on `31e3f94` gave 3.51 → 3.50, 3.49 → 3.50 and 1.57 → 1.69, so the difference is 0–7% and at about the timer resolution.
+  - Auto-play frames at 4× CPU throttle, 3 rounds × campaign/endless: p50 16.7 ms and p95 16.7–16.8 ms in both builds, 0 errors. The only long tasks fall on the first-run guide screens, in both builds.
+  - This is relative to `38808ad`. The earlier review's +16–31% engine-only gap of `38808ad` against main is not re-measured here.
+
+Still open, with owner or gate:
+- G02 enhancement, relic, mutation and lab modifiers keyed by content ID → G02.
+- Elite and boss-pattern assignment in the generators → R08/G01.
+- `parFor` drops new support IDs → G01.
+- Remaining borrowed full-state handlers and the full 247-ID AR-EQ → A gate.
+- An independent review of this branch, the product version bump at merge-prep, and user merge approval.
