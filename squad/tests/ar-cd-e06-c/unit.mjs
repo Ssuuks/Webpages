@@ -11,14 +11,16 @@ const d = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, sou
 const gun = d('l2ability','c-test-gun',{ attackType:'l2attack:rifle', coefficient:1, period:{value:0.2,unit:'Sec'}, range:{value:14,unit:'M'},
   targeting:{mode:'target',select:'nearest'}, filter:'hostile', volley:{count:1,spreadDeg:0}, burst:{count:1,interval:{value:0,unit:'Sec'}},
   shape:{kind:'single'}, delivery:{kind:'instant'}, effects:['l2effect:direct'] });
-const pointGun = d('l2ability','c-test-point',{...gun.data,targeting:{mode:'point'},shape:{kind:'circle',radius:{value:0.6,unit:'M'}}});
-const testBattle = [
+const pointGun = d('l2ability','c-test-point',{...gun.data,targeting:{mode:'point'},shape:{kind:'circle',radius:{value:0.6,unit:'M'},maxTargets:4}});
+const pointBattle = [
   ...['highestTier','valueTarget','nearest'].flatMap(aim=>[
     d('bhero','c-test-point-'+aim,{label:'point hero',ability:pointGun.id,chargeMax:1,cost:1,chargePerSec:100,cd:0.2,actions:[{kind:'l2Activate',ability:pointGun.id,aim}]}),
     d('bsupport','c-test-point-'+aim,{label:'point support',ability:pointGun.id,chargeMax:1,cost:1,chargePerSec:100,cd:0.2,actions:[{kind:'l2Activate',ability:pointGun.id,aim}],auto:{when:'target'}}),
     d('bfacility','c-test-point-'+aim,{label:'point facility',ability:pointGun.id,attack:3,select:aim,behavior:{kind:'attack',markFirst:true}})]),
   d('bfacility','c-test-marker',{label:'marker',ability:gun.id,attack:1,select:'highestTier',behavior:{kind:'attack',mark:2}}),
   ...['grunt','brute'].map(k=>d('bfoe','c-test-static-'+k,{...foes.battle.find(x=>x.id==='bfoe:'+k).data,speed:0})),
+  ];
+const testBattle = [
   ...['valueTarget','highestTier','highestHp'].flatMap(aim=>[
     d('bweapon','c-test-'+aim,{template:gun.id,role:'gun',aim,shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
     d('bsquad','c-test-'+aim,{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-'+aim,death:{minLoss:3,frac:0.2,chance:1},escortMin:0})]),
@@ -33,7 +35,8 @@ const testBattle = [
   d('bsquad','c-test-squad',{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-gun',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
   d('bspecial','medic',{label:'fixture cage target',ability:'l2ability:c-heal',role:'heal',policy:'auto',attackScale:1}),
 ];
-const C = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,pointGun],battle:[...foes.battle,...field.battle,...testBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c'}});
+const C = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun],battle:[...foes.battle,...field.battle,...testBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c'}});
+const P = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,pointGun],battle:[...foes.battle,...field.battle,...testBattle,...pointBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-target-point'}});
 const cfg = (stage, strong=false) => ({runId:'c-test',seed:7,squad:strong?'bsquad:c-test-strong':'bsquad:c-test-squad',stage:{speed:0,rows:[],foes:[],props:[],window:{ahead:60,back:4},...stage},mode:{win:'none'},loadout:{specials:[],facilities:[],specialCap:4}});
 const make = (stage,strong=false) => createBattle({config:cfg(stage,strong),content:C});
 function run(bt,n,input,each) {const cues=[]; for(let i=0;i<n&&!bt.result();i++){bt.step(typeof input==='function'?input(i):input);cues.push(...bt.cues());each?.(bt);}return cues;}
@@ -251,7 +254,7 @@ test('TARGET02 catalog rejects invalid tier, fractional priority, unknown/duplic
       if(x.id!=='bfoe:grunt')return x;
       const data={...x.data,...patch}; if(data.tags===undefined)delete data.tags; return {...x,data};
     });
-    assert.throws(()=>compileBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,pointGun],battle,affinity:AFFINITY_ID}));
+    assert.throws(()=>compileBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun],battle,affinity:AFFINITY_ID}));
   }
 });
 test('TARGET03 tier and value independent, range enforced, deterministic ties, old HP policy unchanged',()=>{
@@ -318,21 +321,21 @@ test('TARGET07 point hero, support, facility activate on eligible near foe for b
       const base=cfg(stage);
       const id='c-test-point-'+aim;
       const loadout=source==='hero'?{hero:'bhero:'+id}:source==='support'?{supports:['bsupport:'+id]}:{facilities:[{def:'bfacility:'+id,x:0,z:0}]};
-      const bt=createBattle({config:{...base,loadout:{...base.loadout,...loadout}},content:C});
+      const bt=createBattle({config:{...base,loadout:{...base.loadout,...loadout}},content:P});
       run(bt,12,{skill:true});
       const st=bt.state();
       const uses=source==='hero'?st.forces.hero.uses:source==='support'?st.forces.supports[0].uses:st.raidFac.list[0].c.acts;
       assert.ok(uses>0,aim+' '+source);
       assert.ok(ent(bt,rec(bt,'bfoe:c-test-static-grunt')[0]).hp<30);
       assert.equal(ent(bt,rec(bt,'bfoe:c-test-static-brute')[0]).hp,90);
-      const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
+      const copy=restoreBattle({checkpoint:bt.checkpoint(),content:P});
       assert.deepEqual(run(bt,12,{skill:true}),run(copy,12,{skill:true}));assert.equal(bt.digest(),copy.digest());
     }
   }
 });
 test('TARGET08 mark-first point facility ignores out-of-range centre marked by target facility',()=>{
   const base=cfg({foes:[{z:3,x:0,def:'bfoe:c-test-static-grunt'},{z:14.75,x:0,def:'bfoe:c-test-static-brute'}]});
-  const bt=createBattle({config:{...base,loadout:{...base.loadout,facilities:[{def:'bfacility:c-test-marker',x:0,z:0},{def:'bfacility:c-test-point-valueTarget',x:0,z:0}]}},content:C});
+  const bt=createBattle({config:{...base,loadout:{...base.loadout,facilities:[{def:'bfacility:c-test-marker',x:0,z:0},{def:'bfacility:c-test-point-valueTarget',x:0,z:0}]}},content:P});
   run(bt,24);
   const far=rec(bt,'bfoe:c-test-static-brute')[0],st=bt.state();
   assert.ok(st.raidFac.marks[far.l2]!==undefined,'entity marker reaches body edge');
