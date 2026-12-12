@@ -64,7 +64,7 @@
 ## 3. 실행 결과 (2026-12-12, 이 세션 로컬, Node v22.23.5, linux x64; v2 작업 트리)
 - `node --experimental-default-type=module --test squad/tests/ar-cd-e01/unit.mjs` → **29/29 pass**.
 - squad-ar-light 동등 로컬 실행: 변경 JS 문법 검사(`node --check`) 9파일 통과, core import smoke 통과, `node --experimental-default-type=module --test squad/tests/ar-*/unit.mjs` → **117/117 pass**(기존 ar-* 88 + 신규 29).
-- 기존 전수 `node --test squad/tests/run.mjs` → 이 커밋 시점 실행 중(결과는 후속 커밋·PR 댓글에 기록; 제품 파일 무변경).
+- 기존 전수 `node --test squad/tests/run.mjs` → tests 84 / **pass 61 / fail 0** / todo 23(기존 TODO, K01 인수 기록과 동일) / 288 s (c4119d2 작업 트리). 제품 파일 무변경 확인용.
 - 미실행(DEFERRED, 무관): 브라우저/전수 다른 `*.mjs`, T01/K01 고정 oracle parity(제품 규칙·호출부 무변경), 실기 모바일.
 - `node squad/tests/ar-cd-e01/sim.mjs` (seed 7, 6초, source attack 20, 대상 6체 HP 100; 지원 시나리오는 port 아군 1개 추가):
 
