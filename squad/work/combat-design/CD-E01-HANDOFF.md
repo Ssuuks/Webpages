@@ -94,12 +94,17 @@
 | 사용자: 초기 후보 | — | 무기 5종 초기 후보(발동/탄속/사거리/유도)를 비교 시뮬레이션으로 실행(탄당 계수 1, 비밸런스) | sim 후보 표 |
 | 사용자: 특수병 사망식 비교 | — | adapter `deathModel` 선형 min(1,KL/N) / 지수 1−(1−L/N)^K, 지수식 분할 불변 시험 | #50 |
 
+### v4 재검토 (head `dcdadbf`, P0 0 / P1 1) → 이번 head
+| ID | 원인 | 조치 | 증거 |
+|---|---|---|---|
+| E02-V4-01 | 지점 도달 폭발이 step 종료 위치로 판정 | 도달 시각 f의 보간 위치로 판정(충돌 폭발과 같은 `opt.s`) | #51(진입·이탈 반례, 수정 되돌리면 실패) |
+
 ## 3. 실행 결과 (2026-12-12, 로컬 Node v22.23.5, linux x64, 이번 head 작업 트리)
-- `node --experimental-default-type=module --test squad/tests/ar-cd-e01/unit.mjs` → **50/50 pass**.
+- `node --experimental-default-type=module --test squad/tests/ar-cd-e01/unit.mjs` → **51/51 pass**.
 - squad-ar-light 동등:
   - 변경 JS `node --check` 통과.
   - core import smoke 통과.
-  - `node --experimental-default-type=module --test squad/tests/ar-*/unit.mjs` → **138/138 pass**(기존 88 + 50).
+  - `node --experimental-default-type=module --test squad/tests/ar-*/unit.mjs` → **139/139 pass**(기존 88 + 51).
 - 기존 전수 `node --test squad/tests/run.mjs` → 이번 head 코드에서 재실행: tests 84 / pass 61 / fail 0 / todo 23(기존 TODO), 285 s.
 - 수정 효과 확인: V3-01·02·03·04 수정을 각각 되돌리면 해당 시험(#44~#47)이 실패함을 확인했다(작업 트리 임시 변경 후 원복).
 - 미실행(DEFERRED): 브라우저·다른 전수 `*.mjs`, T01/K01 oracle parity(제품 규칙·호출부 무변경), 실기 모바일.

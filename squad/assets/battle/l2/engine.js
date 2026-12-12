@@ -638,7 +638,7 @@ function runtime(catalog, plans, state) {
         pr.x = x1; pr.z = z1; pr.left -= step;
         if (pr.left <= EPS) {
           done = true;
-          if (pr.det) { emit({ type: 'detonate', proj: pr.id, src: pr.src, ab: pr.ab, x: pr.x, z: pr.z }); applyShape(act, p, pr.x, pr.z, pr.dx, pr.dz, pr.dmg); }
+          if (pr.det) { emit({ type: 'detonate', proj: pr.id, src: pr.src, ab: pr.ab, x: pr.x, z: pr.z }); applyShape(act, p, pr.x, pr.z, pr.dx, pr.dz, pr.dmg, { s: f }); } // judged at arrival time f (E02-V4-01)
           else emit({ type: 'expire', proj: pr.id, src: pr.src, ab: pr.ab });
         }
       }

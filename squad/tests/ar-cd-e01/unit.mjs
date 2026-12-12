@@ -1169,3 +1169,19 @@ test('special death model comparison (port fixture): power model is split-invari
   assert.deepEqual(go('power'), go('power'));
   assert.deepEqual(go('linear'), go('linear'));
 });
+
+test('E02-V4-01 point detonation is judged at arrival time within the step (enter after / leave after)', () => {
+  const extra = [ability('flash', { attackType: 'heavy', range: M(30), targeting: { mode: 'point', select: 'nearest' }, delivery: proj(600, 30),
+    shape: { kind: 'circle', radius: M(1), maxTargets: 4 }, effects: ['l2effect:direct'] })];
+  const blast = (x0, x1) => {
+    const s = session(extra);
+    const t = s.spawn(dummy({ x: x0, z: 1, r: 0.02, hp: 1000, maxHp: 1000 }));
+    s.activate(s.spawn(shooter('flash', { auto: false })), 'l2ability:flash', { x: 0, z: 1 });
+    s.move(t, x1, 1);
+    const ev = run(s, 1, { ai: false });
+    assert.equal(of(ev, 'detonate').length, 1);
+    return s.entity(t).hp;
+  };
+  assert.equal(blast(5, 0), 1000, 'enters the radius after the detonation (arrival at 0.1 of the step)');
+  assert.equal(blast(0, 5), 1000 - 10 * TEST_AFFINITY.heavy.human, 'was inside at detonation, left later in the step');
+});
