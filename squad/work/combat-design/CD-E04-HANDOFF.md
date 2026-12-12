@@ -17,7 +17,7 @@
 | BF | `squad/assets/battle/field.js` | 숫자 게이트(BS `gate` 경로), 장애물/드럼 window·접촉·사망 payload 캡처 (`state.field`) |
 | BD(최소) | `squad/assets/battle/facilities.js` | 비피격 시설 source, R5 큐·R6b 선두 실행 (`state.raidFac`) |
 | BP(최소) | `squad/assets/battle/projection.js`, `targeting.js` | 읽기 전용 view(`bodies` 하위 원 world 좌표·`telegraphs`·탄·분대·영웅·offer), cue 동결 / 도메인 표적 정책 3종 |
-| 시험 | `squad/tests/ar-cd-e04/{unit,l2,runtime,review,content}.mjs` | CI `squad-ar-light` 진입점 `unit.mjs` (L2 27 + Runtime 32 + 검토 반례 9) |
+| 시험 | `squad/tests/ar-cd-e04/{unit,l2,runtime,review,content}.mjs` | CI `squad-ar-light` 진입점 `unit.mjs` (L2 27 + Runtime 32 + 검토 반례 10) |
 | 수동 측정 | `squad/tests/ar-cd-e04/{perf,compare}.mjs` | Node 성능, 구 엔진 대비 추세 |
 
 `squad/tests/ar-cd-e01/fixtures.mjs`는 port spawn `portAffinity:'l2'` 입력 보강 1줄만 변경했다(HANDOFF §6.1 허용).
@@ -41,7 +41,7 @@ const again = restoreBattle({ checkpoint, content, ports });
 - **R10:** 전멸 → `lost`(같은 tick 승리 조건보다 우선) → 승리 조건 → `won` → 그 밖은 `pendingFacts` 먼저, 이어 이번 tick 사실(`arenaEnter → segmentEnd → bossDown → offerOpen`)을 `onFact`에 넘기고 반환 명령을 한 트랜잭션으로 적용. 적용 중 생긴 사실은 `pendingFacts`(다음 R10). 종결 시 deferred·pending 폐기 기록, 종결 후 hook 명령은 무시·기록.
 - **barrier 분배:** 이벤트 1회 분배. 순서 = 손실 단위(첫 이벤트 순) → 전멸 → 특수병 사망·호위 → port 회복(전멸 아님) → damage/heal/kill(통계·tombstone·BE/BF 처리·bossDown·follow-up payload) → `retire`(registry/tombstone 해제) → `saturated` 기록. 귀속은 `damage/heal/kill/port`만 registry → tombstone 순으로 조회(없으면 결함 → 세션 차단).
 - **손실 단위(§7.1):** 정책 = root 능력의 `bpolicy`(없으면 hit/normal). `hit`=hitId, `activation`=root, 후속 능력 정책 `own`=act, 상태 tick(act·hitId null)=이벤트 1건. 같은 barrier에 root 발동 이벤트가 없는 지연 후속은 자기 능력 정책으로 대체하고 `diagnostics.rootFallback`에 기록.
-- **command(§4.3):** `grantTroops{n,why?}`, `setWeapon{weapon}`(같은 역할, S2 `from`), `addSpecial{special}`(`specialCap`), `beginSegment{stage}`(stage 필수, config.stage와 같은 admission + window 계약; phase는 `run`으로, offer 중이면 닫힌 뒤 `run`으로 복귀; 보스 제거·`reached` 리셋)/`enterArena{boss,x?,dz?}`(둘 다 epoch++, deferred 폐기·기록, 이전 구간 몸체 remove), `choose{offerId,pick}`(선택지 하위 명령 전개 + 닫기), `abort`. `openOffer`는 hook 전용. `setMods/setFront/levelSpecial/reroll`은 `unsupported-e05`로 거절. 반환 `{ok:true}` 또는 `{ok:false, reason, index}`; 실패 시 도메인 JSON + `l2.snapshot()` savepoint로 전부 복귀(digest 불변).
+- **command(§4.3):** `grantTroops{n,why?}`, `setWeapon{weapon}`(같은 역할, S2 `from`), `addSpecial{special}`(`specialCap`), `beginSegment{stage}`(stage 필수, config.stage와 같은 admission + window 계약; phase는 `run`으로, offer 중이면 닫힌 뒤 `run`으로 복귀; 보스 제거·`reached` 리셋)/`enterArena{boss,x?,dz?}`(둘 다 epoch++, deferred 폐기·기록, 이전 구간 몸체 remove), `choose{offerId,pick}`(선택지 하위 명령 전개 + 닫기), `abort`(run/arena/offer에서 종결; offer 중이면 offer·back도 닫음). `openOffer`는 hook 전용. `setMods/setFront/levelSpecial/reroll`은 `unsupported-e05`로 거절. 반환 `{ok:true}` 또는 `{ok:false, reason, index}`; 실패 시 도메인 JSON + `l2.snapshot()` savepoint로 전부 복귀(digest 불변).
 - **offer:** phase `offer`에서는 `step`이 시계를 진행하지 않는다(전투 정지). deferred는 epoch가 같으면 보존되어 `choose` 뒤 다음 tick R6a에서 실행.
 - **checkpoint:** tick 경계·재진입 금지·L2 미소비 이벤트 0이어야 함(아니면 세션 차단). 키 `{v, battleRules, contentIdentity, config, clock, squad, field, foes, forces, raidFac, mods, mode, stats, rng, nextId, deferred, pendingFacts, registry, tombstones, diagnostics, l2}`.
 - **restore 검증(V1-03):** 버전·rules, identity canonical 일치, 상태 키 집합, 유한수, config·StageSpec 재admission(window 계약 포함), L2 affinity = content affinity, L2 restore(형상·slot·rider·act 재검증 포함) 뒤 도메인 불변식:
@@ -50,6 +50,7 @@ const again = restoreBattle({ checkpoint, content, ports });
   - offer/mode: phase `offer` ⇔ offer 존재, `back`은 offer 중에만 run|arena, 선택지 명령 집합, pendingFacts 종류.
   - 커서·참조: field.row/propNext/foes.next 범위, registry/tombstone 기록 형식·id < nextId·교집합 없음·tombstone 비생존, registry ↔ L2 id, body/특수병/영웅/시설/적/장애물/보스 링크(kind·id 일치), 특수병 source ↔ 명단, 영웅 ↔ loadout(charge·cd 범위), 시설 ↔ loadout, 보스 정의·phase 범위·현재 phase slot·예고 능력, arena ⇒ 보스, 설치 tier ↔ L2 slot, 본대 무기 역할.
   - deferred(epoch ≤ 현재, MAX_DEFERRED, payload 능력·좌표·진영·정의), diagnostics 키·비음수 정수, rng uint32.
+  - 현재 stage window ≥ 현재 loadout(설치 무기·특수병 명단·영웅·시설, 현재 분대 z 기준) `requiredAhead`(재검토 P2 권장 반영).
 - **질의:** `view()`(동결, 저장 안 함, 쓰기 없음), `cues()`(tick 단위 동결: `shape/gate/contact/loss{amount,raw,cause,threat,role,unit}/specialLost/specialLeft/kill/event/swap{tier,shots,n}/allied/pattern/bossPhase{cancelled}/end`), `facts()`(hook 입력과 같은 동결 요약), `result()`(종결 시 `{runId, mode, outcome, cause, troops, kills.byDef, contributions.byRole, specials, stats, diagnostics}`). `l2view()`·`state()`는 시험·진단용 읽기 접근(제품 미사용, E07에서 노출 범위 확정).
 
 ## 3. 요구사항 추적 (원본 → 구현 → 증거 → 판정)
@@ -114,6 +115,7 @@ const again = restoreBattle({ checkpoint, content, ports });
 | V1-03 | checkpoint 도메인 불변식(N/shapeN/ledger/rng/phase/offer/참조/affinity), shapeN 지연·종결 L2 tick 차이 보존, 변조·정상 복구 시험 | runtime `verify` 확장(§2 restore 검증), `restoreBattle` affinity 대조 | V1-03 변조 29종 거절(N −10·nMax+1·ledger 불일치·소수, pool, lossFrac, shapeN 0, wiped, peak, offer/back/arena 무보스, fact, 특수병 desync, 영웅 charge, 시설, 커서, tombstone, nextId, L2 tick, t, cause, diagnostics, deferred def, 무기, affinity) + 정상 복구 run(shapeN ≠ N)·arena·offer·won(종결 후 L2 tick 정지)·lost, 기존 E04-C1 | 충족 |
 | V1-04 | BC가 `ahead ≥ 아군 최대 사거리 + 최대 탄 이동 + 여유` 산출·검증, create/beginSegment/setWeapon/addSpecial 동일 적용, 반례 시험 | BC `abilityReach/requiredAhead/WINDOW_MARGIN`, runtime `admitConfig`·`windowCheck` | V1-04(sniper 반례: 종전 허용 ahead 20 → 거절, 경계 23.4 통과·23.39 거절, wall·영웅·전방 시설 반례, setWeapon sniper·addSpecial longshot·beginSegment 짧은 window `window` 거절 digest 불변) | 충족 |
 | V1-05 | 예고 형상 ≠ 판정(self/forward/target) → 안전 조합만 admit, 나머지 거절, A안 취소 유지, 고정점 회피 시험 | BC `bboss` 교차 검사: 패턴 역할의 기본·phase slot 능력은 point + instant + circle + burst 1 + volley 1 + chain 없음. BE `resolvePatterns`는 예고 지점 하나로 해결 | V1-05 2건(target 투사체·self·forward line·area 지연·burst 2를 기본/phase slot 각각 거절, 비패턴 역할은 자유 / 예고 고정점 이탈 시 보스 손실 0·패턴은 해결, 잔류 시 heavy 1단위), E04-B1·B2(A안 취소) | 충족 |
+| V2-01 | 재검토 P1: offer 중 abort 후 정상 checkpoint 복구 불가(offer/back 잔존 vs terminal 검증). 검증 완화 금지 | runtime `apply` abort가 `mode.offer = null`, `mode.back` 삭제 | V2-01(run/arena/offer 각각 abort → offer·back 없음, facts/view offer null, R0에서 L2 tick 정지, 명령 `terminal` 거절, checkpoint → 복구 동일·이어 digest 동일). 수정 전 코드에서 같은 시험 실패 확인 | 충족 |
 | P2-2 | rootFallback 반례 확인: projectile parent → instant cast BR 통합 시험, 불법 지연 cast 금지 | 변경 없음(L2 admission이 이미 cast 후속을 instant·self/target·단일 적용으로 제한) | P2-2(투사체 activation/heavy 부모 + 후속 splash own: 분대 손실은 발동당 `r:` 1단위, splash 손실 0, rootFallback 0 / area 지연 후속 cast CatalogError) | 반례 없음 확인, 계측 유지(E05) |
 
 ## 4. 실행 결과 (HEAD 기준, 로컬 Node v22.23.5)
@@ -121,8 +123,8 @@ const again = restoreBattle({ checkpoint, content, ports });
 | 명령 | 결과 |
 |---|---|
 | `node --test squad/tests/ar-cd-e01/unit.mjs` | 52/52 PASS (기준 SHA에서도 52/52) |
-| `node --test squad/tests/ar-cd-e04/unit.mjs` | 68/68 PASS (L2 27 + Runtime 32 + 검토 반례 9) |
-| `node --experimental-default-type=module --test squad/tests/ar-*/unit.mjs` | 208/208 PASS (CI `squad-ar-light`와 같은 명령) |
+| `node --test squad/tests/ar-cd-e04/unit.mjs` | 69/69 PASS (L2 27 + Runtime 32 + 검토 반례 10) |
+| `node --experimental-default-type=module --test squad/tests/ar-*/unit.mjs` | 209/209 PASS (CI `squad-ar-light`와 같은 명령) |
 | core import smoke, 변경 JS `node --check` | PASS |
 | 구·신 L2 단일 원 동등성(seed 7, 360 tick, REPRESENTATIVE 18 + EXTENDED 6 + bite + spit) | 26 시나리오 이벤트·id·투사체 id 동일(S7 신규 필드 제외) — 일회성 scratch 스크립트, 저장소 밖 |
 
@@ -155,7 +157,7 @@ warmup 300, 표본 3000 tick, seed 7, step(+barrier·drain 포함) 실측. 예�
 
 ## 7. 결정·예외·계약 공백 (P0/P1/P2)
 
-PR #312 독립 검토(HOLD, P0 0 · P1 5)의 P1 V1-01~05는 §3.3에서 해결했다. 결정은 2026-12-12 사용자 결정을 반영했다.
+PR #312 독립 검토(HOLD, P0 0 · P1 5)의 P1 V1-01~05와 재검토 P1 V2-01은 §3.3에서 해결했다. 결정은 2026-12-12 사용자 결정을 반영했다.
 
 | ID | 내용 | 영향·대안 | 처리 |
 |---|---|---|---|
@@ -171,6 +173,7 @@ PR #312 독립 검토(HOLD, P0 0 · P1 5)의 P1 V1-01~05는 §3.3에서 해결�
 | P2-3 | arena에 구간 장애물이 없으므로 "bossDown과 같은 tick의 deferred"는 E04 콘텐츠로 만들 수 없다 | 같은 offer 경로를 `segmentEnd` hook으로 검증(E04-O3) + bossDown → offer는 E04-O1 | E05 보스 사망 행동/소환에서 결합 시험 |
 | P2-4 | rng stream `ai`·`field`는 예약(E04 미사용), `squad`만 특수병 사망 확률에 사용 | 결정론 영향 없음 | E05 |
 | P2-5 | `l2view()`·`state()` 진단 접근, 종결 view의 탄 숨김 | 제품 노출 금지 범위는 E07 | E07 |
+| P2-7 | window는 전투 중 바꾸지 않고, 계약을 넘는 무기 교체·특수병 획득은 `window`로 거절(E04 최소 계약) | 정상 성장 선택이 거절되지 않도록 E06 콘텐츠 조립 때 해당 모드에서 얻을 수 있는 모든 공격의 최대 도달 거리(필요하면 공통 전역 최대)로 고정 window를 산출하고 실제 콘텐츠 전수 admission. E05/E06 확장 때 rider·chain·발사 원점·이벤트 reach 검토. 동적 window 재조정 불필요 | E05/E06 |
 | P2-6 | 시설 접촉 흡수·내구 장부, 8종, `setMods/setFront/levelSpecial/reroll` | 명시 거절(`unsupported-e05`) | E05 |
 
 설계 문서 수정은 없다(정본 우선, 위 공백은 사례·영향·최소 대안만 기록).
