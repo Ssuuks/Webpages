@@ -11,7 +11,7 @@ const shapeOfBody = (hx, hz, k) => { const c = rowCircles(hx, hz, k); return c.l
 
 /** R4: dormant -> active when inside [squad.z - back, squad.z + ahead]. Dormant foes never touch L2. */
 export function spawnWindow(ctx) {
-  const list = ctx.cfg.stage.foes, fs = ctx.st.foes, sz = ctx.st.squad.z, w = ctx.cfg.stage.window;
+  const list = ctx.stage.foes, fs = ctx.st.foes, sz = ctx.st.squad.z, w = ctx.stage.window;
   while (fs.next < list.length && list[fs.next].z <= sz + w.ahead) {
     const row = list[fs.next++];
     if (row.z < sz - w.back) continue;
@@ -45,7 +45,7 @@ export function detectContacts(ctx, R) {
 }
 /** After C1: bitten foes are consumed by domain remove (no kill credit). Passed foes leave the window. */
 export function consumeAndCull(ctx) {
-  const fs = ctx.st.foes, sz = ctx.st.squad.z, back = ctx.cfg.stage.window.back;
+  const fs = ctx.st.foes, sz = ctx.st.squad.z, back = ctx.stage.window.back;
   for (const f of [...fs.active]) {
     const e = ctx.l2.entity(f.l2);
     if (f.bit || (e && e.z < sz - back)) { fs.active = fs.active.filter(x => x !== f); if (e) ctx.drop(f.l2); }
@@ -87,7 +87,11 @@ export function bossUpdate(ctx) {
     ctx.l2.setDefense(b.l2, ph.defense); // S8
     ctx.l2.setShape(b.l2, shapeOfBody(d.halfX, ph.depth, 4)); // S1
     b.slots = Object.fromEntries(ph.slots.map(s => [s.role, s.ability]));
-    ctx.cue({ kind: 'bossPhase', phase: b.phase });
+    // A telegraph shows the judgement shape of the ability captured at its start (§6.10). If the phase removed that
+    // ability, the telegraph is cancelled instead of resolving with another shape (provisional; E05 pattern AI).
+    const live = new Set(Object.values(b.slots)), cancelled = b.tele.filter(t => !live.has(t.ability));
+    b.tele = b.tele.filter(t => live.has(t.ability));
+    ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
   d.patterns.forEach((p, i) => {
     if (b.slots[p.role] === undefined || ctx.st.clock.t + 1e-9 < b.pats[i]) return;

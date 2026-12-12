@@ -57,23 +57,29 @@ function defOf(content, id, ns) {
   if (!d) bad('config', 'unknown ' + id);
   return d.data;
 }
+/** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
+function admitStage(s, content, f) {
+  if (!s || typeof s !== 'object') bad(f, 'object required');
+  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ'].includes(k)) bad(f + '.' + k, 'unknown');
+  if (!(s.speed >= 0) || !Number.isFinite(s.speed)) bad(f + '.speed', 'nonnegative');
+  const sorted = (list, g) => { if (!Array.isArray(list)) bad(g, 'array'); list.forEach((x, i) => { if (!x || !Number.isFinite(x.z) || (i && x.z < list[i - 1].z)) bad(g, 'sorted by z'); }); };
+  sorted(s.rows, f + '.rows'); sorted(s.foes, f + '.foes'); sorted(s.props, f + '.props');
+  for (const r of s.rows) { if (!Array.isArray(r.cells) || !r.cells.length) bad(f + '.rows', 'cells'); for (const cell of r.cells) if (!['add', 'mul', 'div', 'unit'].includes(cell.op) || !Number.isFinite(cell.value) || !(cell.x1 >= cell.x0) || (cell.op === 'div' && !(cell.value > 0)) || (cell.op === 'mul' && !(cell.value >= 0))) bad(f + '.rows', 'gate cell'); }
+  for (const x of s.foes) { defOf(content, x.def, 'bfoe'); if (!Number.isFinite(x.x)) bad(f + '.foes', 'x'); }
+  for (const x of s.props) { defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); }
+  if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
+  if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
+  return s;
+}
 function admitConfig(c, content) {
   if (!c || typeof c !== 'object') bad('config', 'object required');
   if (typeof c.runId !== 'string' || !c.runId) bad('config.runId', 'nonempty string');
   requireUint32(c.seed, 'config.seed');
   const sq = defOf(content, c.squad, 'bsquad');
-  const s = c.stage;
-  if (!s || typeof s !== 'object') bad('config.stage', 'object required');
-  if (!(s.speed >= 0)) bad('config.stage.speed', 'nonnegative');
-  const sorted = (list, f) => { if (!Array.isArray(list)) bad(f, 'array'); list.forEach((x, i) => { if (!Number.isFinite(x.z) || (i && x.z < list[i - 1].z)) bad(f, 'sorted by z'); }); };
-  sorted(s.rows, 'config.stage.rows'); sorted(s.foes, 'config.stage.foes'); sorted(s.props, 'config.stage.props');
-  for (const r of s.rows) for (const cell of r.cells) if (!['add', 'mul', 'div', 'unit'].includes(cell.op) || !Number.isFinite(cell.value) || !(cell.x1 >= cell.x0) || (cell.op === 'div' && !(cell.value > 0))) bad('config.stage.rows', 'gate cell');
-  for (const f of s.foes) { defOf(content, f.def, 'bfoe'); if (!Number.isFinite(f.x)) bad('config.stage.foes', 'x'); }
-  for (const p of s.props) { defOf(content, p.def, 'bprop'); if (!Number.isFinite(p.x)) bad('config.stage.props', 'x'); }
+  const s = admitStage(c.stage, content, 'config.stage');
   // §6.1: the activation window must cover the longest allied reach so dormant bodies never hide a hittable target.
   const w = defOf(content, sq.weapon, 'bweapon'), range = content.l2.require('l2ability', BA.bodyAbility(w, 1)).data.range.value;
-  if (!s.window || !(s.window.ahead >= range) || !(s.window.back >= 0)) bad('config.stage.window', 'ahead >= body range and back >= 0');
-  if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad('config.stage.arenaZ', 'finite');
+  if (!(s.window.ahead >= range)) bad('config.stage.window', 'ahead >= body range');
   const m = c.mode;
   if (!m || !['boss', 'distance', 'none'].includes(m.win) || (m.win === 'distance' && !Number.isFinite(m.endZ))) bad('config.mode', 'win boss|distance(endZ)|none');
   const l = c.loadout;
@@ -130,6 +136,8 @@ function runtime(cfg, content, st0, l20, ports) {
   const nsOf = id => id.slice(0, id.indexOf(':'));
   const ctx = {
     get st() { return S.st; }, get l2() { return S.l2; }, cfg, content,
+    /** Current segment StageSpec: config.stage until beginSegment{stage} replaces it (saved in field.stage). */
+    get stage() { return S.st.field.stage ?? cfg.stage; },
     def: id => content.battle.require(nsOf(id), id).data,
     newId: () => S.st.nextId++,
     link: (l2id, rec) => { S.st.registry[l2id] = rec; },
@@ -181,7 +189,7 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const u of units.values()) {
       if (sq.wiped) break;
       const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad);
-      cues.push({ kind: 'loss', amount: r.real, cause: u.cause, role: u.role, unit: u.unitKey });
+      cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey });
       for (const o of r.deaths) { BA.dropSpecial(ctx, o); cues.push({ kind: 'specialLost', order: o }); }
     }
     if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) { BA.dropSpecial(ctx, o); cues.push({ kind: 'specialLeft', order: o }); }
@@ -244,12 +252,13 @@ function runtime(cfg, content, st0, l20, ports) {
     tickFacts = []; followups = []; eventsThisTick = 0;
     const sq = st.squad, prevZ = sq.z;
     // R2 squad: move, R once per tick, shape only when it changes (S1), companions follow.
-    BS.moveSquad(sq, input, c.phase === 'arena' ? 0 : cfg.stage.speed);
+    BS.moveSquad(sq, input, c.phase === 'arena' ? 0 : ctx.stage.speed);
     const R = BS.radiusOf(sq.n, sqDef), shape = BS.shapeOf(R);
     if (!BS.sameShape(shape, S.l2.entity(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
     sq.shapeN = sq.n;
     BA.followSquad(ctx);
-    if (!st.mode.reached && cfg.stage.arenaZ !== undefined && sq.z >= cfg.stage.arenaZ) { st.mode.reached = true; tickFacts.push({ kind: 'segmentEnd', z: cfg.stage.arenaZ }); }
+    const az = ctx.stage.arenaZ;
+    if (!st.mode.reached && az !== undefined && sq.z >= az) { st.mode.reached = true; tickFacts.push({ kind: 'segmentEnd', z: az }); }
     return live(input, R, prevZ);
   }
   function live(input, R, prevZ) {
@@ -363,6 +372,10 @@ function runtime(cfg, content, st0, l20, ports) {
         BA.refreshPower(ctx); return;
       }
       case 'beginSegment': case 'enterArena': {
+        // Epoch boundary (§4.3/§6.13): previous-epoch deferred dropped and counted; previous-segment bodies removed by
+        // BF/BE in this transaction. beginSegment{stage?} installs a new StageSpec (dormant lists restart).
+        const stage = cmd.kind === 'beginSegment' && cmd.stage !== undefined ? clone(admitStage(cmd.stage, content, 'beginSegment.stage')) : null;
+        if (cmd.kind === 'enterArena') defOf(content, cmd.boss, 'bboss');
         st.clock.epoch++;
         dropDeferred();
         for (const f of st.foes.active) ctx.drop(f.l2);
@@ -370,8 +383,8 @@ function runtime(cfg, content, st0, l20, ports) {
         st.foes.active = []; st.field.props = [];
         if (st.foes.boss && !st.foes.boss.down && S.l2.entity(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
         st.foes.boss = null;
+        if (stage) { st.field = { ...BF.createField(), stage }; st.foes = BE.createFoes(); st.mode.reached = false; }
         if (cmd.kind === 'enterArena') {
-          defOf(content, cmd.boss, 'bboss');
           BE.enterArena(ctx, cmd.boss, Number.isFinite(cmd.x) ? cmd.x : 0, sq.z + (Number.isFinite(cmd.dz) ? cmd.dz : 12));
           if (st.clock.phase === 'run') st.clock.phase = 'arena'; else st.mode.back = 'arena';
           pendingNew.push({ kind: 'arenaEnter', boss: cmd.boss });
@@ -444,8 +457,8 @@ function runtime(cfg, content, st0, l20, ports) {
     step: guard(step),
     command: guard(cmd => {
       if (S.l2.drainEvents().length) fault('events at a command boundary');
+      if (cmd?.kind === 'openOffer' || cmd?.kind === 'closeOffer') return { ok: false, reason: 'hook-only', index: 0 };
       try { precheck(cmd); } catch (e) { if (e instanceof Reject) return { ok: false, reason: e.reason, index: 0 }; throw e; }
-      if (cmd.kind === 'openOffer' || cmd.kind === 'closeOffer') return { ok: false, reason: 'hook-only', index: 0 };
       cues = [];
       return transact([cmd], 'command');
     }),
@@ -480,9 +493,11 @@ function runtime(cfg, content, st0, l20, ports) {
   function verify() {
     const st = S.st, l2 = S.l2;
     if (!PHASES.includes(st.clock.phase)) bad('checkpoint.clock.phase', 'unknown phase');
+    if (st.field.stage !== null) admitStage(st.field.stage, content, 'checkpoint.field.stage');
     for (const k of ['ai', 'field', 'squad']) requireUint32(st.rng?.[k]?.rs, 'checkpoint.rng.' + k);
     for (const id of Object.keys(st.registry)) if (!l2.entity(Number(id))) bad('checkpoint.registry', 'registry id ' + id + ' not in L2');
-    for (const id of l2.ids()) if (!st.registry[id]) bad('checkpoint.registry', 'L2 entity ' + id + ' has no registry record');
+    // A body killed this tick stays in L2 (not alive) until the next step's cleanup; its record is already a tombstone.
+    for (const id of l2.ids()) if (!(l2.entity(id).alive ? st.registry[id] : st.registry[id] ?? st.tombstones[id])) bad('checkpoint.registry', 'L2 entity ' + id + ' has no registry record');
     const b = st.forces.body;
     if (!b || !st.registry[b.l2]) bad('checkpoint.forces.body', 'body link');
     const w = defOf(content, b.weapon, 'bweapon');

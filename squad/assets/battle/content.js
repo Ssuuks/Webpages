@@ -58,7 +58,7 @@ export const battleContracts = Object.freeze({
     // Body weapon profile: template L2 ability + shot-count tiers (old volleySize table) + per-shot attack curve.
     bweapon: { fields: { template: str, role: str, aim: opt(enm(TARGET_POLICIES)), shotTable: arr(obj({ from: count1, shots: num({ count: true, min: 1, max: MAX_SHOTS }) }), 1, MAX_SHOT_TIERS),
       shotAttack: arr(obj({ n: count1, value: pos(MAX_MAGNITUDE) }), 1, 32) }, semantic: semanticWeapon },
-    bsquad: { fields: { start: count1, nMax: count1, cap: num({ min: 0.34, max: R_CAP_LIMIT }), speed: pos(100), weapon: ref('bweapon'), label: str,
+    bsquad: { fields: { start: count1, nMax: count1, cap: num({ min: 0.34, max: R_CAP_LIMIT }), weapon: ref('bweapon'), label: str,
       death: obj({ minLoss: count1, frac: num({ probability: true }), chance: num({ probability: true }) }), escortMin: num({ count: true, min: 0 }) } },
     bfoe: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
       contact: obj({ ability: str, reach: pos(8) }), abilities: opt(arr(str, 0, 4)) } },

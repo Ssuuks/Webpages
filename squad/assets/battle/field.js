@@ -4,12 +4,12 @@
 import { hitHalf, SQUAD_DEPTH, touches } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
 
-export function createField() { return { row: 0, propNext: 0, props: [] }; }
+export function createField() { return { row: 0, propNext: 0, props: [], stage: null }; }
 
 /** R3: rows crossed by the squad this tick, in z order; the cell under the squad x (else the nearest) applies.
  *  Returns the gate operations to apply (BR hands them to BS). */
 export function crossGates(ctx, prevZ) {
-  const rows = ctx.cfg.stage.rows, fd = ctx.st.field, sq = ctx.st.squad, out = [];
+  const rows = ctx.stage.rows, fd = ctx.st.field, sq = ctx.st.squad, out = [];
   while (fd.row < rows.length && rows[fd.row].z <= sq.z) {
     const row = rows[fd.row++];
     if (row.z < prevZ - 1e-9) continue;
@@ -24,7 +24,7 @@ export function crossGates(ctx, prevZ) {
 }
 /** R3: props enter the window as L2 hp bodies (placed, static); passed props are removed (no kill credit). */
 export function propWindow(ctx) {
-  const list = ctx.cfg.stage.props, fd = ctx.st.field, sz = ctx.st.squad.z, w = ctx.cfg.stage.window;
+  const list = ctx.stage.props, fd = ctx.st.field, sz = ctx.st.squad.z, w = ctx.stage.window;
   while (fd.propNext < list.length && list[fd.propNext].z <= sz + w.ahead) {
     const row = list[fd.propNext++];
     const d = ctx.def(row.def), c = rowCircles(d.halfX, d.halfZ, 4);
@@ -48,7 +48,7 @@ export function detectContacts(ctx, R) {
 }
 /** After C1: a drum hit by the squad body is removed (contact loss only, no explosion, no kill). Passed props leave. */
 export function consumeAndCull(ctx) {
-  const fd = ctx.st.field, sz = ctx.st.squad.z, back = ctx.cfg.stage.window.back;
+  const fd = ctx.st.field, sz = ctx.st.squad.z, back = ctx.stage.window.back;
   for (const p of [...fd.props]) if (p.bit || p.z < sz - back) { fd.props = fd.props.filter(x => x !== p); ctx.drop(p.l2); }
 }
 /** L2 kill of a prop: capture the immutable event payload now (no L2 id inside). creditRole = the destroyer's role. */
