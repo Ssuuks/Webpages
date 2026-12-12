@@ -6,8 +6,8 @@
   "scope": "normal mascot suit concept plus ordinary/king boss comparison; no production sprites",
   "sourceCommit": "5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0",
   "sourceCanon": "squad/work/base-remaster/bosses/gomgom.md",
-  "designStatus": "candidate_waiting_user_adoption",
-  "adoptedDesignSlots": 0,
+  "designStatus": "adopted_representative_designs",
+  "adoptedDesignSlots": 3,
   "independentDeliveryCount": 0,
   "productApplied": false,
   "references": [
@@ -75,6 +75,10 @@
       "path": "squad/art-concepts/battle/parade-boss/l60-before-after.webp",
       "gitBlobSha": "6cdc9362fe8344c5d313d8622b255e95a2393422",
       "role": "parade-cart design distinction reference"
+    },
+    {
+      "path": "https://store.steampowered.com/app/319510/Five_Nights_at_Freddys/",
+      "role": "high-level mascot-horror contrast only; no specific character or mechanical design copied"
     }
   ],
   "assets": [
@@ -111,8 +115,8 @@
       "sceneIDs": [],
       "visibility": "authoring-only",
       "spoiler": "normal mascot concept only; no human identity, performer, boundary, mirror, or first-core reveal",
-      "reviewStatus": "self-reviewed; user requested matte eyes without gloss; applied; user adoption pending",
-      "adoptionStatus": "pending_user_adoption",
+      "reviewStatus": "user adopted; matte button eyes and the friendly three-view mascot concept retained",
+      "adoptionStatus": "adopted_by_user",
       "deliveryStatus": "representative concept sheet only; not a production sprite",
       "productApplied": false
     },
@@ -127,15 +131,15 @@
         "width": 1536,
         "height": 1024
       },
-      "bytes": 504048,
-      "sha256": "37355fab0b6a53b78a7b95b3a5332115f0c8b2769272d5834c5721709b33a720",
-      "gitBlobSha": "f47ff82cf018e439861894dc7523e9940a76927d",
-      "originalPath": "generated_images/exec-48faf796-8900-4b95-9cb4-09b9a0b5442c.png",
-      "originalBytes": 2656451,
-      "originalSha256": "aec3b6623b3b1a29db60157fb9eb1b06730a19bdaa0d5d6e5912f48da2b52e99",
+      "bytes": 547760,
+      "sha256": "c0a581eee6e11de2c27bcefd518d3688fd245edcc83c3caceca61a68e8db443e",
+      "gitBlobSha": "f463aa3f99373d1db155c19c29219be2fbf9d467",
+      "originalPath": "generated_images/exec-5da7604b-d0ed-4f69-aa2a-49971e46e929.png",
+      "originalBytes": 2769311,
+      "originalSha256": "8566347c728ece472570aa262cda682ece7616c56bb0e34e78deab1174beb499",
       "originalStatus": "full-resolution ImageGen PNG retained outside the GitHub PR",
       "convertedStatus": "WebP quality 95; decoded and SHA-256 verified locally",
-      "sourceStatus": "new ImageGen comparison concept; final King form transformed into an almost-monster empty suit",
+      "sourceStatus": "new ImageGen comparison concept; ordinary form uses a fixed mascot smile and misaligned gesture; King has a near-monster silhouette with a closed, opaque plush shell",
       "appearanceReference": [
         "squad/assets/pix/bosses.js#boss_park",
         "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp",
@@ -143,26 +147,21 @@
       ],
       "reuse": "new",
       "duplicate": false,
-      "expression": "ordinary fixed smile; King keeps a tilted, stretched stitched smile and matte button eyes without reflections",
-      "pose": "ordinary boss reaches and waves; King hunches low with a collapsed oversized body and floor-dragging padded arms",
+      "expression": "ordinary fixed smile and matte button eyes; King keeps the stitched smile and matte button eyes without reflections",
+      "pose": "ordinary boss waves at the empty park with a subtly misaligned posture; King hunches low with a collapsed oversized body and floor-dragging padded arms",
       "props": [
         "King-only sewn felt headliner rosette with embroidered star"
       ],
-      "outfit": "ordinary uses worn plush; King is an asymmetrical, partly opened and near-monster empty fabric shell",
+      "outfit": "ordinary uses worn plush; King is a closed, opaque asymmetrical plush shell with no visible interior or gaps",
       "sceneIDs": [],
       "visibility": "authoring-only",
       "spoiler": "C1-safe visual only; no Haru face, voice, survival, human form, boundary, mirror, or first-core reveal",
-      "reviewStatus": "self-reviewed; user requested matte eyes and a near-monster final boss; both changes applied; user adoption pending",
-      "adoptionStatus": "pending_user_adoption",
+      "reviewStatus": "user adopted after revisions: matte button eyes, uncanny ordinary mascot pose, and near-monster King form with no visible interior",
+      "adoptionStatus": "adopted_by_user",
       "deliveryStatus": "ordinary/near-monster King comparison board only; no standalone boss production art or runtime mapping",
       "productApplied": false
     }
   ],
-  "hold": [
-    "user adoption or requested design edits",
-    "independent production artwork, sprites, CG, and mobile-scale legibility review",
-    "product binding, scene IDs, combat behavior, and runtime changes",
-    "original PNG archival outside the session workspace"
-  ],
-  "conceptStatus": "representative design candidates submitted for user review"
+  "hold": [],
+  "conceptStatus": "normal mascot, ordinary boss, and king boss representative designs adopted by user; production application remains pending"
 }
