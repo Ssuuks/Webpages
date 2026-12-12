@@ -27,6 +27,10 @@ export function fixtureEffects() {
     effect('stun', { op: { kind: 'restrict', move: true, attack: true }, duration: S(1), stacking: { policy: 'refresh', max: 1 }, limit: { perActivation: 1, targetCooldown: S(3) } }),
     effect('push', { op: { kind: 'displace', distance: M(2) } }),
     effect('execute', { op: { kind: 'execute' }, when: { kind: 'compare', metric: { kind: 'hp-ratio' }, op: 'lte', value: 0.25 }, chance: 0.5, limit: { perActivation: 1 } }),
+    // Follow-up casts (ricochet on hit, spread on kill) and a grouped slow for the extended set.
+    effect('bounce', { op: { kind: 'cast', ability: 'l2ability:ricochet-shot' } }),
+    effect('spread', { trigger: 'kill', op: { kind: 'cast', ability: 'l2ability:frost-nova' } }),
+    effect('frostbite', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 0.5 }, duration: S(2), stacking: { policy: 'refresh', max: 1 }, group: 'slow' }),
     effect('rally', { op: { kind: 'stat', stat: 'attack', multiplier: 1.5 }, duration: S(5), stacking: { policy: 'refresh', max: 1 } }),
   ];
 }
@@ -65,8 +69,19 @@ export function fixtureAbilities() {
     // Generic enemy-side fixtures (contact bite, ranged spit). Same rules, different source data.
     ability('bite', { attackType: 'light', range: M(1), targeting: nearest('target'), delivery: { kind: 'instant' }, effects: ['l2effect:direct'] }),
     ability('spit', { attackType: 'heavy', period: S(1.5), range: M(15), targeting: nearest('target'), delivery: proj(12, 15), effects: ['l2effect:direct'] }),
+    // Extended (CD-E02 re-review §3): guidance levels, point detonation, chain, follow-up casts. Fixture values only.
+    ability('seeker', { attackType: 'heavy', coefficient: 4, period: S(1.5), range: M(25), targeting: nearest('target'), delivery: proj(14, 30, { radius: M(0.2), homing: { turnRateDeg: 90, onLost: 'straight' } }), shape: { kind: 'circle', radius: M(1.5), maxTargets: 6 }, effects: ['l2effect:direct'] }),
+    ability('marksman', { attackType: 'sniper', coefficient: 8, period: S(1.5), range: M(40), targeting: nearest('target'), delivery: proj(120, 45, { radius: M(0.05), homing: { turnRateDeg: 1e5, onLost: 'expire' } }), effects: ['l2effect:direct'] }),
+    ability('airburst', { attackType: 'heavy', coefficient: 4, period: S(2), range: M(25), targeting: nearest('point'), delivery: proj(20, 30, { radius: M(0.2) }), shape: { kind: 'circle', radius: M(2), maxTargets: 8 }, effects: ['l2effect:direct'] }),
+    ability('chainshock', { attackType: 'light', coefficient: 2, period: S(1), range: M(12), targeting: nearest('target'), delivery: { kind: 'instant' }, chain: { jumps: 3, range: M(3), falloff: 0.5 }, effects: ['l2effect:direct'] }),
+    ability('ricochet', { attackType: 'light', period: S(0.6), range: M(20), targeting: nearest('target'), delivery: proj(40, 20), effects: ['l2effect:direct', 'l2effect:bounce'] }),
+    ability('ricochet-shot', { attackType: 'light', coefficient: 0.5, range: M(4), targeting: nearest('target'), delivery: { kind: 'instant' }, effects: ['l2effect:direct'] }),
+    ability('harvester', { attackType: 'sniper', coefficient: 3, period: S(1), range: M(20), targeting: nearest('target'), delivery: { kind: 'instant' }, effects: ['l2effect:direct', 'l2effect:spread'] }),
+    ability('frost-nova', { coefficient: 0, range: M(3), targeting: { mode: 'self' }, delivery: { kind: 'instant' }, shape: { kind: 'circle', radius: M(3), maxTargets: 8 }, effects: ['l2effect:frostbite'] }),
   ];
 }
+/** Extended combat-judgement set added by the re-review (guidance, detonation, chain, follow-up). */
+export const EXTENDED = ['seeker', 'marksman', 'airburst', 'chainshock', 'ricochet', 'harvester'];
 export const REPRESENTATIVE = ['pistol', 'rifle', 'machinegun', 'burst', 'shotgun', 'sniper', 'rocket', 'mortar', 'laser', 'flamer', 'frost', 'gas', 'shock', 'impact', 'executioner', 'healgun', 'healzone', 'warcry'];
 
 export function fixtureDefinitions(extra = []) {
@@ -79,7 +94,7 @@ export const AFFINITY_ID = 'l2affinity:test';
 export function unitSpec(o = {}) {
   const port = o.vitals === 'port';
   const spec = { label: 'unit', team: 'enemy', defense: 'human', vitals: 'hp', hp: 100, maxHp: 100, x: 0, z: 10, r: 0.5,
-    attack: 10, attackSpeed: 1, moveSpeed: 2, killable: true, displaceable: true, hittable: true, abilities: [], reactions: [], ...o };
+    attack: 10, attackSpeed: 1, moveSpeed: 2, killable: true, displaceable: true, hittable: true, guidance: 'full', abilities: [], reactions: [], ...o };
   if (port) { delete spec.hp; delete spec.maxHp; }
   return spec;
 }

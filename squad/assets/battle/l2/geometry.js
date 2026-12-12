@@ -2,6 +2,8 @@
 // Targets are circles (center, radius r). Every comparison is inclusive.
 const DEG = Math.PI / 180;
 
+/** Signed angle (deg) from direction a to direction b, in (-180, 180]. */
+export function angleTo(ax, az, bx, bz) { return Math.atan2(ax * bz - az * bx, ax * bx + az * bz) / DEG; }
 export function rotate(dx, dz, deg) {
   if (deg === 0) return [dx, dz];
   const c = Math.cos(deg * DEG), s = Math.sin(deg * DEG);
@@ -44,16 +46,21 @@ export function sweepCircle(x0, z0, x1, z1, cx, cz, R) {
 }
 
 /** Uniform bucket grid over target circles; rebuilt by the engine when positions change.
- * Query returns candidate indices (deduplicated, unsorted). Callers sort by their own rule. */
-export function createGrid(cell = 4) {
-  const buckets = new Map(), marks = [], out = [];
-  let stamp = 0;
+ * Query returns candidate indices (deduplicated, unsorted). Callers sort by their own rule.
+ * Work is bounded (E02-R01): a box spanning more than `maxCells` cells is never walked cell by cell —
+ * such entries go to an always-returned list, and such queries return every inserted index. */
+export function createGrid(cell = 4, maxCells = 256) {
+  const buckets = new Map(), marks = [], out = [], big = [];
+  let stamp = 0, count = 0;
   const key = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768);
   const cellOf = v => Math.floor(v / cell);
+  const span = (minX, minZ, maxX, maxZ) => (cellOf(maxX) - cellOf(minX) + 1) * (cellOf(maxZ) - cellOf(minZ) + 1);
   return {
-    clear() { buckets.clear(); },
+    clear() { buckets.clear(); big.length = 0; count = 0; },
     /** Insert target i covering the box (swept previous..current position, inflated by radius). */
     insert(i, minX, minZ, maxX, maxZ) {
+      count = Math.max(count, i + 1);
+      if (!(span(minX, minZ, maxX, maxZ) <= maxCells)) { big.push(i); return; }
       const x0 = cellOf(minX), x1 = cellOf(maxX), z0 = cellOf(minZ), z1 = cellOf(maxZ);
       for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) {
         const k = key(cx, cz); let b = buckets.get(k);
@@ -64,12 +71,14 @@ export function createGrid(cell = 4) {
     query(minX, minZ, maxX, maxZ) {
       out.length = 0; stamp++;
       if (stamp > 0x3fffffff) { stamp = 1; marks.length = 0; }
+      if (!(span(minX, minZ, maxX, maxZ) <= maxCells)) { for (let i = 0; i < count; i++) out.push(i); return out; }
       const x0 = cellOf(minX), x1 = cellOf(maxX), z0 = cellOf(minZ), z1 = cellOf(maxZ);
       for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) {
         const b = buckets.get(key(cx, cz));
         if (!b) continue;
         for (const i of b) if (marks[i] !== stamp) { marks[i] = stamp; out.push(i); }
       }
+      for (const i of big) if (marks[i] !== stamp) { marks[i] = stamp; out.push(i); }
       return out;
     },
   };

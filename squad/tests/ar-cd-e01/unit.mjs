@@ -6,10 +6,12 @@ import path from 'node:path';
 import { DT, ValidationError } from '../../assets/kernel/contracts.js';
 import { createRng, rand } from '../../assets/kernel/rng.js';
 import { CatalogError } from '../../assets/catalog/compile.js';
-import { createL2Session, restoreL2Session } from '../../assets/battle/l2/engine.js';
-import { ATTACK_TYPES, DEFENSE_TYPES, compileL2Catalog } from '../../assets/battle/l2/contracts.js';
-import { fixtureCatalog, fixtureDefinitions, AFFINITY_ID, TEST_AFFINITY, unitSpec, slot, ability, effect, REPRESENTATIVE } from './fixtures.mjs';
+import { createL2Session, restoreL2Session, MAX_RETIRED_LABELS } from '../../assets/battle/l2/engine.js';
+import { ATTACK_TYPES, DEFENSE_TYPES, compileL2Catalog, guidanceOf, MAX_LENGTH } from '../../assets/battle/l2/contracts.js';
+import { createGrid } from '../../assets/battle/l2/geometry.js';
+import { fixtureCatalog, fixtureDefinitions, AFFINITY_ID, TEST_AFFINITY, unitSpec, slot, ability, effect, REPRESENTATIVE, EXTENDED } from './fixtures.mjs';
 import { run, scenario, summarize, enemyPack } from './harness.mjs';
+import { createSquadAdapter } from './adapter.mjs';
 
 const S = v => ({ value: v, unit: 'Sec' }), M = v => ({ value: v, unit: 'M' }), MPS = v => ({ value: v, unit: 'MPerSec' });
 const instant = { kind: 'instant' };
@@ -65,7 +67,12 @@ test('catalog: invalid data, references and forbidden variable combinations are 
   // E02-03: periodic hp needs a stack group, no per-effect stack counting
   rejects((ds, a, e) => { delete e('burn').group; }, 'COMBINATION', 'periodic hp without group');
   rejects((ds, a, e) => { e('burn').stacking = { policy: 'stack', max: 3 }; }, 'COMBINATION', 'periodic hp stack policy');
-  rejects((ds, a, e) => { e('chill').group = 'cold'; }, 'COMBINATION', 'group on non-periodic');
+  rejects((ds, a, e) => { e('stun').group = 'cc'; }, 'COMBINATION', 'group on restrict');
+  rejects((ds, a, e) => { e('push').group = 'kb'; }, 'COMBINATION', 'group on instantaneous op');
+  rejects((ds, a, e) => { e('chill').group = 'cold'; e('chill').stacking = { policy: 'stack', max: 3 }; }, 'COMBINATION', 'grouped stat stack policy');
+  // E02-R01: lengths bounded so spatial work stays bounded
+  rejects((ds, a) => { a('sniper').range = M(1e9); }, 'RANGE', 'range 1e9');
+  rejects((ds, a) => { a('rocket').shape.radius = M(1e5); }, 'RANGE', 'radius 1e5');
   // E02-04: duplicate effect references; E02-05: area + single; E02-07: unbounded factors
   rejects((ds, a) => { a('pistol').effects = ['l2effect:direct', 'l2effect:direct']; }, 'DUPLICATE_REF', 'duplicate effect ref');
   rejects((ds, a) => { a('mortar').targeting = { mode: 'target', select: 'nearest' }; a('mortar').shape = { kind: 'single' }; }, 'COMBINATION', 'fixed area following a single target');
@@ -659,13 +666,355 @@ test('E02-09 ledger retention: retired sources fold into per-label aggregates af
   const ev = run(s, ticks(2), { ai: false });
   assert.equal(s.ledger()[g], undefined);
   const retire = of(ev, 'retire', { src: g })[0];
-  assert.equal(retire.ledger.damage, 10); assert.equal(s.retired().gunner.damage, 10);
+  assert.equal(retire.ledger.damage, 10); assert.equal(s.retired().labels.gunner.damage, 10);
   for (let round = 0; round < 5; round++) {
     for (let i = 0; i < 2000; i++) s.remove(s.spawn(dummy({ label: 'churn', z: 50 })));
     s.step(); s.drainEvents();
   }
   assert.ok(Object.keys(s.ledger()).length <= s.ids().length, 'ledger bounded by live entities');
-  assert.equal(s.retired().churn.entities, 10000);
+  assert.equal(s.retired().labels.churn.entities, 10000);
   assert.ok(JSON.stringify(s.snapshot()).length < 10000, 'checkpoint does not grow with history');
   assert.equal(s.entity(t).hp, 1e9 - 10);
+  // E02-09R: unique labels are bounded (per-label buckets capped, the rest fold into one overflow bucket);
+  // labels are opaque data, never object-prototype keys.
+  const before = JSON.stringify(s.snapshot()).length;
+  for (let round = 0; round < 5; round++) {
+    for (let i = 0; i < 2000; i++) s.remove(s.spawn(dummy({ label: i === 0 && round === 0 ? '__proto__' : 'u' + round + '-' + i, z: 50 })));
+    s.step(); s.drainEvents();
+  }
+  const r = s.retired();
+  assert.equal(Object.keys(r.labels).length, MAX_RETIRED_LABELS);
+  assert.ok(Object.hasOwn(r.labels, '__proto__') && r.labels.__proto__.entities === 1, '__proto__ is an ordinary own label');
+  assert.equal(Object.values(r.labels).reduce((n, x) => n + x.entities, 0) + r.other.entities, 20001);
+  assert.ok(JSON.stringify(s.snapshot()).length - before < 30000, 'unique labels do not grow the checkpoint without bound');
+  const back = restoreL2Session({ catalog: fixtureCatalog([ability('slow', { attackType: 'light', delivery: proj(5), effects: ['l2effect:direct'] })]), snapshot: s.snapshot() });
+  assert.deepEqual(back.retired(), r);
+});
+
+// ---------------- CD-E02 re-review (head b9c6cd7) blockers ----------------
+
+test('E02-R01 bounded spatial work: lengths capped by catalog; oversized boxes never walk cells; huge moves stay correct', () => {
+  // grid: a box wider than maxCells goes to an always-returned list; an oversized query returns all inserted (no cell walk)
+  const g = createGrid(4, 16);
+  g.insert(0, 0, 0, 1, 1); g.insert(1, -1e9, -1e9, 1e9, 1e9); g.insert(2, 100, 100, 101, 101);
+  assert.deepEqual([...g.query(0, 0, 1, 1)].sort(), [0, 1]);
+  const t0 = performance.now();
+  assert.deepEqual([...g.query(-1e9, -1e9, 1e9, 1e9)].sort(), [0, 1, 2]);
+  assert.ok(performance.now() - t0 < 50, 'oversized query is O(entries), not O(cells)');
+  assert.equal(MAX_LENGTH, 1e4);
+  // engine: a target moving across the whole admitted coordinate range in one step is still swept, quickly
+  const extra = [ability('rail', { attackType: 'light', range: M(MAX_LENGTH), delivery: proj(600, 40, { radius: M(0.02) }), effects: ['l2effect:direct'] })];
+  const s = session(extra);
+  const t = s.spawn(dummy({ x: -1e5, z: 5, r: 0.02, hp: 1000, maxHp: 1000 }));
+  const src = spawnShooter(s, 'rail', { auto: false });
+  s.activate(src, 'l2ability:rail');
+  s.move(t, 1e5, 5);
+  const t1 = performance.now(); s.step();
+  assert.ok(performance.now() - t1 < 200);
+  assert.equal(s.entity(t).hp, 990);
+  // max-range auto aim over the full grid
+  const s2 = session(extra);
+  for (let i = 0; i < 50; i++) s2.spawn(dummy({ x: (i - 25) * 300, z: 200 + i * 150 }));
+  spawnShooter(s2, 'rail');
+  const t2 = performance.now(); run(s2, 30, { ai: false });
+  assert.ok(performance.now() - t2 < 500);
+});
+
+test('E02-03R refresh keeps the attribution of the stronger snapshot (same effect, same source, weaker ability)', () => {
+  const extra = [effect('sear', { op: { kind: 'hp', mode: 'damage', basis: 'unit', factor: 1 }, duration: S(2), interval: S(0.5), stacking: { policy: 'refresh', max: 1 }, group: 'fire' }),
+    ability('hot', { attackType: 'light', coefficient: 3, targeting: tgt, delivery: instant, effects: ['l2effect:sear'] }),
+    ability('warm', { attackType: 'light', coefficient: 1, targeting: tgt, delivery: instant, effects: ['l2effect:sear'] })];
+  const s = session(extra);
+  const t = s.spawn(dummy({ z: 3, hp: 1e6, maxHp: 1e6 }));
+  const src = s.spawn(unitSpec({ label: 'src', team: 'ally', x: 0, z: 0, attack: 10, moveSpeed: 0, abilities: [slot('hot', false), slot('warm', false)] }));
+  s.activate(src, 'l2ability:hot', { targetId: t }); s.activate(src, 'l2ability:warm', { targetId: t });
+  const ev = run(s, ticks(1.05), { ai: false });
+  const dot = of(ev, 'damage', { cause: 'status' });
+  assert.deepEqual(dot.map(e => [e.amount, e.ab]), [[30, 'l2ability:hot'], [30, 'l2ability:hot']]);
+  const by = s.ledger()[src].byAbility;
+  assert.equal(by['l2ability:hot'].damage, 60); assert.equal(by['l2ability:warm'].damage, 0, 'weaker refresh credits nothing');
+  // a stronger later application takes over amount and attribution; the timer only extends
+  s.activate(src, 'l2ability:hot', { targetId: t });
+  assert.ok(Math.abs(s.entity(t).statuses[0].remaining - 2) < 1e-9);
+});
+
+test('E02-06R impact circle judged at contact time; the contacted target is always included', () => {
+  const extra = [ability('flak', { attackType: 'light', delivery: proj(600, 40, { radius: M(0.02) }), shape: { kind: 'circle', radius: M(0.05), maxTargets: 4 }, effects: ['l2effect:direct'] })];
+  for (const [how, hp] of [['move', 990], ['place', 1000]]) {
+    const s = session(extra);
+    const t = s.spawn(dummy({ x: -0.5, z: 5, r: 0.02, hp: 1000, maxHp: 1000 }));
+    const bystander = s.spawn(dummy({ x: -0.5, z: 5.3, r: 0.02, hp: 1000, maxHp: 1000 })); // not in the path, outside the burst
+    const src = spawnShooter(s, 'flak', { auto: false });
+    s.activate(src, 'l2ability:flak');
+    s[how](t, 0.5, 5); s[how](bystander, 0.03, 5.3);
+    const ev = run(s, 1, { ai: false });
+    assert.equal(s.entity(t).hp, hp, how);
+    if (how === 'move') {
+      assert.equal(of(ev, 'hit').length, 1);
+      // contact-time judgement: a target that was inside the burst at contact time is hit even if it moved away
+      const wide = [ability('flak2', { attackType: 'light', delivery: proj(600, 40, { radius: M(0.02) }), shape: { kind: 'circle', radius: M(1), maxTargets: 4 }, effects: ['l2effect:direct'] })];
+      const s2 = session(wide);
+      const a = s2.spawn(dummy({ x: -0.5, z: 5, r: 0.02, hp: 1000, maxHp: 1000 }));
+      const b = s2.spawn(dummy({ x: -0.6, z: 5.5, r: 0.02, hp: 1000, maxHp: 1000 }));
+      s2.activate(spawnShooter(s2, 'flak2', { auto: false }), 'l2ability:flak2');
+      s2.move(a, 0.5, 5); s2.move(b, 2, 5.5);
+      run(s2, 1, { ai: false });
+      assert.equal(s2.entity(a).hp, 990); assert.equal(s2.entity(b).hp, 990, 'b was inside the burst at contact time (not at step end)');
+    }
+  }
+});
+
+test('E02-07R effective stats saturate per factor: huge buff stacks then a 0 factor give 0, never NaN; checkpoint ok', () => {
+  const effs = Array.from({ length: 161 }, (_, i) => effect('m' + i, { trigger: 'activation', to: 'self', op: { kind: 'stat', stat: 'attack', multiplier: i === 160 ? 0 : 100 }, duration: S(5), stacking: { policy: 'refresh', max: 1 } }));
+  const abs = [];
+  for (let j = 0; j * 16 < effs.length; j++) abs.push(ability('pump' + j, { coefficient: 0, targeting: { mode: 'self' }, filter: 'self', delivery: instant, shape: { kind: 'circle', radius: M(0.1), maxTargets: 1 }, effects: effs.slice(j * 16, j * 16 + 16).map(e => e.id) }));
+  const extra = [...effs, ...abs];
+  const s = session(extra);
+  const src = s.spawn(unitSpec({ label: 'p', team: 'ally', x: 0, z: 0, attack: 10, moveSpeed: 0, abilities: abs.map((a, j) => slot('pump' + j, false)) }));
+  for (let j = 0; j < abs.length - 1; j++) assert.equal(s.activate(src, 'l2ability:pump' + j).ok, true);
+  assert.equal(s.entity(src).attack, 1e18, 'saturated, finite');
+  assert.equal(s.activate(src, 'l2ability:pump' + (abs.length - 1)).ok, true);
+  assert.equal(s.entity(src).attack, 0);
+  assert.ok(!Number.isNaN(s.entity(src).attack));
+  const back = restoreL2Session({ catalog: fixtureCatalog(extra), snapshot: s.snapshot() });
+  assert.equal(back.entity(src).attack, 0); assert.equal(back.digest(), s.digest());
+});
+
+test('E02-08R the per-tick activation cap is shared by auto, manual and reactions (two strikers, manual then struck)', () => {
+  const extra = [ability('zap', { attackType: 'light', targeting: tgt, delivery: instant, effects: ['l2effect:direct'] }),
+    ability('retort', { attackType: 'light', targeting: tgt, delivery: instant, effects: ['l2effect:direct'] })];
+  const s = session(extra);
+  const r = s.spawn(unitSpec({ label: 'reactor', x: 0, z: 3, hp: 1e6, maxHp: 1e6, attack: 10, moveSpeed: 0, abilities: [slot('retort', false)], reactions: [{ on: 'struck', ability: 'l2ability:retort' }] }));
+  const a = spawnShooter(s, 'zap', { auto: false, x: -1, hp: 1e6, maxHp: 1e6 }), b = spawnShooter(s, 'zap', { auto: false, x: 1, hp: 1e6, maxHp: 1e6 });
+  s.activate(a, 'l2ability:zap', { targetId: r }); s.activate(b, 'l2ability:zap', { targetId: r });
+  let ev = s.drainEvents();
+  assert.equal(of(ev, 'activate', { src: r }).length, 1, 'one reaction per tick');
+  assert.equal(s.entity(a).hp + s.entity(b).hp, 2e6 - 10);
+  s.step(); s.drainEvents();
+  // manual retort, then struck in the same tick: the reaction does not fire a second time
+  assert.equal(s.activate(r, 'l2ability:retort', { targetId: a }).ok, true);
+  s.activate(b, 'l2ability:zap', { targetId: r });
+  ev = s.drainEvents();
+  assert.equal(of(ev, 'activate', { src: r }).length, 1);
+  // next tick: the per-opponent reaction cooldown (reaction period 1s) still limits b; a different opponent may trigger once
+  s.step(); s.drainEvents();
+  s.activate(b, 'l2ability:zap', { targetId: r });
+  assert.equal(of(s.drainEvents(), 'activate', { src: r }).length, 0, 'b on reaction cooldown');
+});
+
+test('E02-R02 a restriction between scheduled pulses/shots stops source-bound output for good', () => {
+  const extra = [effect('blink', { op: { kind: 'restrict', move: false, attack: true }, duration: S(0.1), stacking: { policy: 'refresh', max: 1 } }),
+    ability('blinker', { coefficient: 0, targeting: tgt, delivery: instant, effects: ['l2effect:blink'] }),
+    ability('aura', { attackType: 'light', period: S(100), targeting: { mode: 'self' }, delivery: { kind: 'area', delay: S(0), pulses: 3, interval: S(0.5), anchor: 'source' }, shape: { kind: 'circle', radius: M(5), maxTargets: 4 }, effects: ['l2effect:direct'] }),
+    ability('triple', { attackType: 'light', period: S(100), targeting: tgt, burst: { count: 3, interval: S(0.5) }, delivery: instant, effects: ['l2effect:direct'] }),
+    ability('puddle', { attackType: 'light', period: S(100), targeting: { mode: 'point', select: 'nearest' }, delivery: { kind: 'area', delay: S(0), pulses: 3, interval: S(0.5), anchor: 'fixed' }, shape: { kind: 'circle', radius: M(2), maxTargets: 4 }, effects: ['l2effect:direct'] })];
+  for (const [key, expect] of [['aura', 1], ['triple', 1], ['puddle', 3]]) {
+    const s = session(extra);
+    const t = s.spawn(dummy({ z: 3, hp: 1000, maxHp: 1000 }));
+    const src = spawnShooter(s, key, { auto: false });
+    const stunner = s.spawn(dummy({ x: 8, z: 0, attack: 1, abilities: [slot('blinker', false)] }));
+    s.activate(src, 'l2ability:' + key, key === 'puddle' ? { x: 0, z: 3 } : key === 'triple' ? { targetId: t } : undefined);
+    run(s, ticks(0.1), { ai: false });
+    s.activate(stunner, 'l2ability:blinker', { targetId: src });
+    run(s, ticks(0.2), { ai: false });
+    assert.equal(s.entity(src).canAttack, true, 'stun over before the next pulse');
+    run(s, ticks(2), { ai: false });
+    assert.equal(s.entity(t).hp, 1000 - 10 * expect, key);
+  }
+  // attack speed driven to 0 by the owner also halts source-bound output
+  const s = session(extra);
+  const t = s.spawn(dummy({ z: 3, hp: 1000, maxHp: 1000 }));
+  const src = spawnShooter(s, 'aura', { auto: false });
+  s.activate(src, 'l2ability:aura'); s.setBase(src, { attackSpeed: 0 }); s.setBase(src, { attackSpeed: 1 });
+  run(s, ticks(2), { ai: false });
+  assert.equal(s.entity(t).hp, 990);
+});
+
+// ---------------- CD-E02 re-review §3: combat judgement completed in L2 ----------------
+
+test('guidance: none / limited / full from one projectile rule; real contact only; lost target; admission by source policy', () => {
+  assert.deepEqual(['pistol', 'seeker', 'marksman'].map(k => guidanceOf(fixtureDefinitions().find(d => d.id === 'l2ability:' + k).data)), ['none', 'limited', 'full']);
+  const extra = [ability('dumb', { attackType: 'sniper', coefficient: 8, period: S(5), range: M(40), targeting: tgt, delivery: proj(20, 45, { radius: M(0.05) }), effects: ['l2effect:direct'] })];
+  const shootAt = (key, opts = {}) => {
+    const s = session(extra);
+    const t = s.spawn(dummy({ x: 0, z: 12, r: 0.3, hp: 1000, maxHp: 1000 }));
+    const decoy = opts.decoy ? s.spawn(dummy({ x: 0, z: 20, r: 0.3, hp: 1000, maxHp: 1000 })) : null;
+    const src = spawnShooter(s, key, { auto: false, attack: 10 });
+    s.activate(src, 'l2ability:' + key, { targetId: t });
+    const ev = [];
+    for (let i = 0; i < ticks(3); i++) {
+      const e = s.entity(t);
+      if (e) { if (opts.vanish && i === 2) s.remove(t); else s.move(t, e.x + 6 * DT, e.z); }
+      s.step(); ev.push(...s.drainEvents());
+    }
+    return { s, t, decoy, ev };
+  };
+  assert.equal(of(shootAt('dumb').ev, 'hit').length, 0, 'unguided misses a lateral mover');
+  const full = shootAt('marksman');
+  assert.equal(of(full.ev, 'hit', { tgt: full.t }).length, 1, 'full guidance hits by contact');
+  const lim = shootAt('seeker');
+  assert.equal(of(lim.ev, 'hit', { tgt: lim.t }).length, 1, 'limited guidance (90 deg/s) still catches a slow mover');
+  // fast lateral mover beats limited turning, not full turning
+  const fast = (key) => {
+    const s = session(extra), t = s.spawn(dummy({ x: 0, z: 12, r: 0.3, hp: 1000, maxHp: 1000 })), src = spawnShooter(s, key, { auto: false });
+    s.activate(src, 'l2ability:' + key, { targetId: t }); const ev = [];
+    for (let i = 0; i < ticks(3); i++) { const e = s.entity(t); if (e) s.move(t, e.x + 25 * DT, e.z); s.step(); ev.push(...s.drainEvents()); }
+    return of(ev, 'hit', { tgt: t }).length;
+  };
+  assert.equal(fast('seeker'), 0); assert.equal(fast('marksman'), 1);
+  // lost target: 'expire' removes the projectile; 'straight' keeps flying and can hit something in its path
+  const lost = shootAt('marksman', { vanish: true });
+  assert.equal(of(lost.ev, 'expire').filter(e => e.lost).length, 1); assert.equal(of(lost.ev, 'hit').length, 0);
+  const cont = shootAt('seeker', { vanish: true, decoy: true });
+  assert.ok(of(cont.ev, 'hit', { tgt: cont.decoy }).length === 1, 'straight after loss, hits by contact');
+  // unhittable target is not struck through (no guaranteed damage)
+  const s = session(extra), t = s.spawn(dummy({ z: 12, hp: 1000, maxHp: 1000 })), src = spawnShooter(s, 'marksman', { auto: false });
+  s.activate(src, 'l2ability:marksman', { targetId: t }); s.setHittable(t, false);
+  run(s, ticks(1), { ai: false });
+  assert.equal(s.entity(t).hp, 1000);
+  // source policy: squad guns 'none' cannot carry guided abilities (slots, reactions, follow-ups)
+  const s2 = session(extra);
+  assert.throws(() => s2.spawn(unitSpec({ guidance: 'none', abilities: [slot('seeker')] })), ValidationError);
+  assert.throws(() => s2.spawn(unitSpec({ guidance: 'limited', abilities: [slot('marksman')] })), ValidationError);
+  assert.throws(() => s2.spawn(unitSpec({ guidance: 'none', reactions: [{ on: 'struck', ability: 'l2ability:marksman' }] })), ValidationError);
+  assert.throws(() => s2.spawn(unitSpec({ guidance: 'sometimes' })), ValidationError);
+  s2.spawn(unitSpec({ guidance: 'limited', abilities: [slot('seeker')] }));
+  s2.spawn(unitSpec({ guidance: 'none', abilities: [slot('rifle'), slot('shotgun'), slot('machinegun')] }));
+  // homing mid-flight restores exactly
+  const s3 = session(extra), t3 = s3.spawn(dummy({ z: 12, hp: 1000, maxHp: 1000 })), src3 = spawnShooter(s3, 'seeker', { auto: false });
+  s3.activate(src3, 'l2ability:seeker', { targetId: t3 }); run(s3, 5, { ai: false });
+  const move = sess => { for (let i = 0; i < 90; i++) { const e = sess.entity(t3); if (e) sess.move(t3, e.x + 4 * DT, e.z); sess.step(); } return sess.drainEvents(); };
+  const snap = s3.snapshot(), A = move(s3), B = move(restoreL2Session({ catalog: fixtureCatalog(extra), snapshot: snap }));
+  assert.equal(JSON.stringify(B), JSON.stringify(A));
+});
+
+test('point detonation: a circle-impact projectile aimed at a point bursts there unless it strikes something first', () => {
+  const s = session();
+  const a = s.spawn(dummy({ x: 1.2, z: 8, hp: 1000, maxHp: 1000 })), b = s.spawn(dummy({ x: -1, z: 8.5, hp: 1000, maxHp: 1000 })), far = s.spawn(dummy({ x: 4, z: 8, hp: 1000, maxHp: 1000 }));
+  const src = spawnShooter(s, 'airburst', { auto: false });
+  assert.equal(s.activate(src, 'l2ability:airburst', { x: 0, z: 8 }).ok, true);
+  const ev = run(s, ticks(1), { ai: false });
+  const det = of(ev, 'detonate');
+  assert.equal(det.length, 1); assert.ok(Math.abs(det[0].z - 8) < 1e-9 && Math.abs(det[0].x) < 1e-9);
+  assert.equal(s.entity(a).hp, 1000 - 40 * 1.5 * 0.6 / 1.5); // heavy x human 0.6, coefficient 4 x attack 10
+  assert.equal(s.entity(b).hp, s.entity(a).hp); assert.equal(s.entity(far).hp, 1000);
+});
+
+test('chain: nearest unvisited within range, id tie-break, falloff per jump, bounded jumps; chain hits never chain', () => {
+  const run1 = (projectile) => {
+    const extra = projectile ? [ability('arcbolt', { attackType: 'light', coefficient: 1, targeting: tgt, delivery: proj(40, 20), chain: { jumps: 3, range: M(3), falloff: 0.5 }, effects: ['l2effect:direct'] })]
+      : [ability('arcbolt', { attackType: 'light', coefficient: 1, targeting: tgt, delivery: instant, chain: { jumps: 3, range: M(3), falloff: 0.5 }, effects: ['l2effect:direct'] })];
+    const s = session(extra);
+    const t0 = s.spawn(dummy({ x: 0, z: 5, hp: 1000, maxHp: 1000 })), t1 = s.spawn(dummy({ x: 2, z: 5, hp: 1000, maxHp: 1000 }));
+    const t2 = s.spawn(dummy({ x: -2, z: 5, hp: 1000, maxHp: 1000 })), t3 = s.spawn(dummy({ x: 4, z: 5, hp: 1000, maxHp: 1000 }));
+    const src = spawnShooter(s, 'arcbolt', { auto: false, attack: 10 });
+    s.activate(src, 'l2ability:arcbolt', { targetId: t0 });
+    const ev = run(s, ticks(1), { ai: false });
+    assert.deepEqual([t0, t1, t2, t3].map(t => 1000 - s.entity(t).hp), [10, 5, 0, 2.5], projectile ? 'projectile' : 'instant');
+    assert.deepEqual(of(ev, 'chain').map(e => [e.from, e.tgt, e.k]), [[t0, t1, 1], [t1, t3, 2]]);
+  };
+  run1(false); run1(true);
+  // jumps cap: a long line of targets stops after `jumps`
+  const s = session();
+  const ts = Array.from({ length: 10 }, (_, i) => s.spawn(dummy({ x: i * 2, z: 5, hp: 1e6, maxHp: 1e6 })));
+  const src = spawnShooter(s, 'chainshock', { auto: false });
+  s.activate(src, 'l2ability:chainshock', { targetId: ts[0] });
+  assert.equal(of(s.drainEvents(), 'hit').length, 4);
+});
+
+test('follow-up cast: ricochet to the next target on hit, status spread around a kill (state transfer); depth 1, no recursion', () => {
+  const s = session();
+  const t0 = s.spawn(dummy({ x: 0, z: 6, hp: 1000, maxHp: 1000 })), t1 = s.spawn(dummy({ x: 0, z: 9, hp: 1000, maxHp: 1000 })), t2 = s.spawn(dummy({ x: 0, z: 20, hp: 1000, maxHp: 1000 }));
+  const src = spawnShooter(s, 'ricochet', { auto: false });
+  s.activate(src, 'l2ability:ricochet', { targetId: t0 });
+  let ev = run(s, ticks(1), { ai: false });
+  assert.deepEqual([t0, t1, t2].map(t => 1000 - s.entity(t).hp), [10, 5, 0]);
+  assert.equal(of(ev, 'cast').length, 1);
+  assert.equal(s.ledger()[src].byAbility['l2ability:ricochet-shot'].damage, 5);
+  // kill spread: frost-nova around the killed target (excluding it), grouped slow
+  const s2 = session();
+  const v = s2.spawn(dummy({ x: 0, z: 6, hp: 20, maxHp: 20 })), n = s2.spawn(dummy({ x: 1, z: 6, hp: 1000, maxHp: 1000, moveSpeed: 2 })), f = s2.spawn(dummy({ x: 0, z: 15, hp: 1000, maxHp: 1000, moveSpeed: 2 }));
+  const k = spawnShooter(s2, 'harvester', { auto: false });
+  s2.activate(k, 'l2ability:harvester', { targetId: v });
+  ev = s2.drainEvents();
+  assert.equal(of(ev, 'kill', { tgt: v }).length, 1);
+  assert.equal(s2.entity(n).moveSpeed, 1, 'slowed by spread'); assert.equal(s2.entity(f).moveSpeed, 2);
+  assert.equal(of(ev, 'cast', { from: v }).length, 1);
+  // catalog: follow-up must be a single instant application that cannot cast again; cycles rejected
+  const bad = (extra, code) => assert.throws(() => fixtureCatalog(extra), e => e instanceof CatalogError && e.code === code);
+  bad([effect('again', { op: { kind: 'cast', ability: 'l2ability:ricochet' } }), ability('loop', { attackType: 'light', targeting: tgt, delivery: instant, effects: ['l2effect:direct', 'l2effect:again'] })], 'COMBINATION');
+  bad([effect('selfcast', { trigger: 'activation', to: 'self', op: { kind: 'cast', ability: 'l2ability:frost-nova' } }), ability('x', { attackType: 'light', targeting: tgt, delivery: instant, effects: ['l2effect:direct', 'l2effect:selfcast'] })], 'COMBINATION');
+  bad([effect('cyc', { op: { kind: 'cast', ability: 'l2ability:cycab' } }), ability('cycab', { attackType: 'light', targeting: tgt, delivery: instant, effects: ['l2effect:direct', 'l2effect:cyc'] })], 'REF_CYCLE');
+});
+
+test('agreed status rules: grouped stats strongest per group (slow and buff), groups multiply; refresh never shortens; boss execute immunity', () => {
+  const st = (key, stat, m, group, sec = 2) => effect(key, { op: { kind: 'stat', stat, multiplier: m }, duration: S(sec), stacking: { policy: 'refresh', max: 1 }, ...(group ? { group } : {}) });
+  const ap = key => ability('ap-' + key, { coefficient: 0, targeting: tgt, filter: 'hostile', range: M(50), delivery: instant, effects: ['l2effect:' + key] });
+  const extra = [st('slowA', 'moveSpeed', 0.5, 'slow'), st('slowB', 'moveSpeed', 0.8, 'slow', 4), st('mud', 'moveSpeed', 0.5, 'terrain'),
+    ...['slowA', 'slowB', 'mud', 'stun'].map(ap)];
+  const s = session(extra);
+  const t = s.spawn(dummy({ z: 5, hp: 1000, maxHp: 1000, moveSpeed: 4 }));
+  const src = s.spawn(unitSpec({ label: 'c', team: 'ally', x: 0, z: 0, moveSpeed: 0, abilities: ['slowA', 'slowB', 'mud', 'stun'].map(k => slot('ap-' + k, false)) }));
+  s.activate(src, 'l2ability:ap-slowB', { targetId: t }); s.activate(src, 'l2ability:ap-slowA', { targetId: t });
+  assert.equal(s.entity(t).moveSpeed, 2, 'same group: strongest slow (x0.5) only');
+  s.activate(src, 'l2ability:ap-mud', { targetId: t });
+  assert.equal(s.entity(t).moveSpeed, 1, 'different groups multiply');
+  run(s, ticks(2.05), { ai: false });
+  assert.equal(s.entity(t).moveSpeed, 3.2, 'strong slow expired; weaker same-group slow resumes');
+  // stun: a shorter refresh never shortens the running stun
+  const extra2 = [effect('longstun', { op: { kind: 'restrict', move: true, attack: true }, duration: S(3), stacking: { policy: 'refresh', max: 1 } }),
+    ability('ls', { coefficient: 0, targeting: tgt, delivery: instant, effects: ['l2effect:longstun'] })];
+  const s2 = session(extra2);
+  const t2 = s2.spawn(dummy({ z: 5 }));
+  const c2 = s2.spawn(unitSpec({ label: 'c', team: 'ally', x: 0, z: 0, abilities: [slot('ls', false)] }));
+  s2.activate(c2, 'l2ability:ls', { targetId: t2 }); s2.step();
+  const remaining = () => s2.entity(t2).statuses[0].remaining;
+  const r0 = remaining();
+  // same effect re-applied after 1s by a weaker duration source is still capped at max(remaining, new)
+  run(s2, ticks(1), { ai: false });
+  s2.activate(c2, 'l2ability:ls', { targetId: t2 });
+  assert.ok(remaining() >= r0 - 1 - 1e-9 && Math.abs(remaining() - 3) < 1e-9);
+  // probabilistic/conditional execute excludes bosses (killable:false)
+  const s3 = session();
+  const boss = s3.spawn(dummy({ z: 5, defense: 'large', hp: 10, maxHp: 100, killable: false }));
+  const ex = spawnShooter(s3, 'executioner', { auto: false, attack: 0.001 });
+  for (let i = 0; i < 20; i++) { s3.activate(ex, 'l2ability:executioner', { targetId: boss }); run(s3, ticks(1.6), { ai: false }); }
+  assert.equal(s3.entity(boss).alive, true);
+});
+
+test('extended set runs as data-only combinations and is deterministic', () => {
+  for (const key of EXTENDED) {
+    const a = summarize(key, scenario(key)), b = summarize(key, scenario(key));
+    assert.deepEqual(a, b, key);
+    assert.ok(a.hits > 0, key + ' hits');
+  }
+  const r = scenario('chainshock');
+  assert.ok(of(r.events, 'chain').length > 0);
+});
+
+test('port contract fixture: an external squad owner turns port events into troop loss/recovery and special deaths; L2 holds no troops', () => {
+  const battle = (seed) => {
+    const s = session();
+    const squad = s.spawn(unitSpec({ label: 'aggregate', team: 'ally', vitals: 'port', x: 0, z: 0, r: 1, attack: 100, moveSpeed: 0 }));
+    const spitter = s.spawn(unitSpec({ label: 'spitter', x: 0, z: 8, attack: 50, moveSpeed: 0, abilities: [slot('spit')] }));
+    const medic = s.spawn(unitSpec({ label: 'medic', team: 'ally', x: 1, z: -1, attack: 200, moveSpeed: 0, abilities: [slot('healzone', false)] }));
+    const ad = createSquadAdapter({ id: squad, N: 1000, cap: 1000, troopHp: 1, specials: ['a', 'b', 'c', 'd'], K: 20, seed, dOf: n => n * 0.1 });
+    let portDamage = 0, portHeal = 0;
+    const tick = () => { s.step(); const ev = s.drainEvents(); for (const e of of(ev, 'port')) e.mode === 'damage' ? portDamage += e.amount : portHeal += e.amount; s.setBase(squad, ad.apply(ev)); };
+    for (let i = 0; i < ticks(6); i++) tick();
+    const afterDamage = ad.N;
+    s.remove(spitter); for (let i = 0; i < ticks(2); i++) tick(); // let in-flight spit land
+    const beforeHeal = ad.N;
+    s.activate(medic, 'l2ability:healzone');
+    for (let i = 0; i < ticks(6); i++) tick();
+    return { s, squad, ad, afterDamage: beforeHeal, portDamage, portHeal };
+  };
+  const a = battle(9), b = battle(9);
+  assert.ok(a.portDamage > 0 && a.portHeal > 0);
+  assert.equal(a.s.entity(a.squad).hp, null, 'no squad HP in L2');
+  assert.equal(a.s.ids().length, 2, 'no troop/special entities (squad + medic)');
+  assert.ok(a.afterDamage < 1000 && a.ad.N > a.afterDamage && a.ad.N <= 1000, 'loss then capped recovery');
+  assert.ok(Math.abs(a.s.entity(a.squad).attack - a.ad.N * 0.1) < 1e-9, 'D(N) fed back');
+  assert.deepEqual(a.ad.snapshot(), b.ad.snapshot(), 'deterministic with the adapter seed');
+  assert.ok(a.ad.specials.some(x => !x.alive), 'loss-proportional special deaths happen (K fixture)');
 });

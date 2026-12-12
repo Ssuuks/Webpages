@@ -7,17 +7,27 @@ import { walkEnemies } from './harness.mjs';
 
 const MPS = v => ({ value: v, unit: 'MPerSec' }), M = v => ({ value: v, unit: 'M' }), S = v => ({ value: v, unit: 'Sec' });
 const extra = [ability('swarm', { attackType: 'light', coefficient: 1, period: S(0.05), range: M(45), volley: { count: 8, spreadDeg: 40 },
-  delivery: { kind: 'projectile', speed: MPS(20), radius: M(0.1), maxDistance: M(45), pierce: { maxTargets: 1, retain: 1 } }, effects: ['l2effect:direct'] })];
+  delivery: { kind: 'projectile', speed: MPS(20), radius: M(0.1), maxDistance: M(45), pierce: { maxTargets: 1, retain: 1 } }, effects: ['l2effect:direct'] }),
+  // guided swarm: every projectile turns toward its (moving) target each step
+  ability('hswarm', { attackType: 'heavy', coefficient: 1, period: S(0.05), range: M(45), targeting: { mode: 'target', select: 'nearest' }, volley: { count: 8, spreadDeg: 40 },
+    delivery: { kind: 'projectile', speed: MPS(20), radius: M(0.1), maxDistance: M(45), pierce: { maxTargets: 1, retain: 1 }, homing: { turnRateDeg: 360, onLost: 'straight' } }, effects: ['l2effect:direct'] }),
+  // maximal chain: 16 jumps every 3 steps per source over a dense field
+  ability('arc16', { attackType: 'light', coefficient: 1, period: S(0.05), range: M(45), targeting: { mode: 'target', select: 'nearest' }, delivery: { kind: 'instant' },
+    chain: { jumps: 16, range: M(3), falloff: 0.9 }, effects: ['l2effect:direct'] }),
+  // aggregate squad: fixed 5 logical bullets carrying D(N)
+  ability('agg5', { attackType: 'light', coefficient: 0.2, period: S(0.05), range: M(45), volley: { count: 5, spreadDeg: 20 },
+    delivery: { kind: 'projectile', speed: MPS(30), radius: M(0.3), maxDistance: M(45), pierce: { maxTargets: 1, retain: 1 } }, effects: ['l2effect:direct'] })];
 const catalog = fixtureCatalog(extra);
 const pct = (xs, p) => xs[Math.min(xs.length - 1, Math.floor(p * xs.length))];
 
-function measure(name, s, ticks, { ai = false } = {}) {
+function measure(name, s, ticks, { ai = false, drive = null } = {}) {
   const times = [];
   let peakProj = 0, events = 0, hits = 0, kills = 0, peakPending = 0;
-  for (let i = 0; i < 60; i++) { if (ai) walkEnemies(s); s.step(); s.drainEvents(); } // warm-up (JIT), excluded
+  for (let i = 0; i < 60; i++) { if (ai) walkEnemies(s); if (drive) drive(s); s.step(); s.drainEvents(); } // warm-up (JIT), excluded
   const heap0 = process.memoryUsage().heapUsed;
   for (let i = 0; i < ticks; i++) {
     if (ai) walkEnemies(s);
+    if (drive) drive(s); // owner movement (outside the timed step, like walkEnemies)
     const t0 = process.hrtime.bigint();
     s.step();
     const ev = s.drainEvents();
@@ -57,8 +67,19 @@ function stress(sources, targets, cols = 25) {
   return s;
 }
 
+function field(key, sources, targets, { move = false, N = 0 } = {}) {
+  const s = createL2Session({ catalog, affinity: AFFINITY_ID, seed: 11 });
+  for (let i = 0; i < targets; i++) s.spawn(unitSpec({ label: 't', x: (-20 + (i % 40)) * 1.2, z: 15 + Math.floor(i / 40) * 1.2, r: 0.3, hp: 1e15, maxHp: 1e15, moveSpeed: move ? 1.5 : 0 }));
+  for (let i = 0; i < sources; i++) s.spawn(unitSpec({ label: 's', team: 'ally', vitals: N ? 'port' : 'hp', x: -9 + i * 2, z: 0, attack: N ? N * 0.1 : 1, moveSpeed: 0, abilities: [slot(key)] }));
+  return s;
+}
+function lateral(s) { for (const id of s.ids()) { const e = s.entity(id); if (e.team === 'enemy' && e.moveSpeed > 0) s.move(id, e.x + Math.sin(s.time + id) * e.moveSpeed / 60, e.z); } }
+
 const env = { node: process.version, platform: `${os.platform()} ${os.arch()}`, cpu: os.cpus()[0]?.model, cores: os.cpus().length };
-const rows = [measure('wave-150', wave(150), 1200, { ai: true }), measure('wave-300', wave(300), 1200, { ai: true }), measure('stress-10src-400t', stress(10, 400), 600), measure('stress-10src-1000t', stress(10, 1000, 40), 600)];
+const rows = [measure('wave-150', wave(150), 1200, { ai: true }), measure('wave-300', wave(300), 1200, { ai: true }), measure('stress-10src-400t', stress(10, 400), 600), measure('stress-10src-1000t', stress(10, 1000, 40), 600),
+  measure('homing-10src-1000t-moving', field('hswarm', 10, 1000, { move: true }), 600, { drive: lateral }),
+  measure('chain16-10src-1000t', field('arc16', 10, 1000), 600),
+  ...[1e2, 1e8].map(N => measure('aggregate-N' + N.toExponential(0) + '-1000t', field('agg5', 1, 1000, { N }), 600))];
 // checkpoint cost mid-battle
 const s = wave(300); for (let i = 0; i < 300; i++) { walkEnemies(s); s.step(); s.drainEvents(); }
 let t0 = process.hrtime.bigint(); const snap = s.snapshot(); const snapMs = Number(process.hrtime.bigint() - t0) / 1e6;

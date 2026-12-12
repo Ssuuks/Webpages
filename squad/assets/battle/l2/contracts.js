@@ -11,17 +11,28 @@ export const SELECTS = Object.freeze(['nearest', 'mostInjured']);
 export const TRIGGERS = Object.freeze(['activation', 'projectile', 'hit', 'kill']);
 export const STATS = Object.freeze(['attack', 'attackSpeed', 'moveSpeed']);
 /** Bumped whenever any L2 rule semantics change (C01: behavior change requires explicit version). */
-export const L2_RULES_VERSION = 2;
-export const L2_SCHEMA_VERSION = 2;
+export const L2_RULES_VERSION = 3;
+export const L2_SCHEMA_VERSION = 3;
 /** Time quantum: every repeating interval/period must be >= one fixed step (no sub-tick loops). */
 export const MIN_INTERVAL = DT;
 /** Upper bound for data coefficients/factors; keeps every derived value finite (E02-07). */
 export const MAX_FACTOR = 1e4;
+/** Upper bound for any data length (range, distance, radius, width); bounded spatial work (E02-R01). */
+export const MAX_LENGTH = 1e4;
+/** Turn rate at or above which a homing projectile can reverse within one step: 'full' guidance. */
+export const FULL_TURN_DEG_PER_SEC = 180 / DT;
+/** Guidance level of an ability, derived from data only: none < limited < full. */
+export const GUIDANCE = Object.freeze(['none', 'limited', 'full']);
+export function guidanceOf(ability) {
+  const h = ability?.delivery?.kind === 'projectile' ? ability.delivery.homing : undefined;
+  return !h ? 'none' : h.turnRateDeg >= FULL_TURN_DEG_PER_SEC ? 'full' : 'limited';
+}
 const tickOk = v => v >= MIN_INTERVAL - 1e-12;
 
 const num = (extra = {}) => ({ type: 'number', ...extra });
 const opt = s => ({ ...s, optional: true });
 const q = unit => ({ type: 'quantity', unit, numeric: { min: 0 } });
+const len = () => ({ type: 'quantity', unit: 'M', numeric: { min: 0, max: MAX_LENGTH } });
 const count1 = num({ count: true, min: 1 });
 const factor = num({ min: 0, max: MAX_FACTOR });
 /** Throughput caps per activation (E02-01): bounded shots, pulses and targets; values are safety limits, not balance. */
@@ -34,7 +45,7 @@ const affinityRow = obj(Object.fromEntries(DEFENSE_TYPES.map(d => [d, num({ min:
 /** Effects reachable from an ability, in declared order. */
 function effectsOf(ability, get) { return ability.effects.map(id => [id, get(id)]); }
 
-function semanticEffect(e, { fail }) {
+function semanticEffect(e, { get, fail }) {
   const op = e.op.kind, has = k => Object.hasOwn(e, k);
   if (has('duration') !== has('stacking')) fail(has('duration') ? 'stacking' : 'duration', 'COMBINATION', 'duration and stacking must be declared together');
   if (has('duration') && !(e.duration.value > 0)) fail('duration.value', 'RANGE', 'positive duration required');
@@ -44,10 +55,11 @@ function semanticEffect(e, { fail }) {
     if (has('interval') !== has('group')) fail('group', 'COMBINATION', 'periodic hp change requires a stack group (and only it)');
     if (has('interval') && e.stacking.policy === 'stack') fail('stacking.policy', 'COMBINATION', 'periodic hp uses group strongest rule, not stack');
   } else if (op === 'stat' || op === 'restrict') {
+    if (op === 'stat' && has('group') && e.stacking?.policy === 'stack') fail('stacking.policy', 'COMBINATION', 'grouped stat uses group strongest rule, not stack');
     if (!has('duration')) fail('duration', 'COMBINATION', op + ' requires duration');
     if (has('interval')) fail('interval', 'COMBINATION', op + ' has no interval');
   } else if (has('duration') || has('interval')) fail('duration', 'COMBINATION', op + ' is instantaneous');
-  if (op !== 'hp' && has('group')) fail('group', 'COMBINATION', 'group applies to periodic hp only');
+  if (op !== 'hp' && op !== 'stat' && has('group')) fail('group', 'COMBINATION', 'group applies to periodic hp and stat only');
   if (op === 'execute' && !has('when')) fail('when', 'COMBINATION', 'execute requires an explicit condition');
   if (op === 'restrict' && !e.op.move && !e.op.attack) fail('op', 'COMBINATION', 'restrict must block move or attack');
   if (op === 'displace' && !(e.op.distance.value > 0)) fail('op.distance.value', 'RANGE', 'positive distance required');
@@ -61,7 +73,15 @@ function semanticEffect(e, { fail }) {
     if (!Object.hasOwn(l, 'perActivation') && !Object.hasOwn(l, 'targetCooldown')) fail('limit', 'REQUIRED', 'empty limit');
     if (Object.hasOwn(l, 'targetCooldown') && !(l.targetCooldown.value > 0)) fail('limit.targetCooldown.value', 'RANGE', 'positive cooldown required');
   }
-  if (e.trigger !== 'hit' && e.to !== 'self') fail('to', 'COMBINATION', e.trigger + ' trigger applies to self only');
+  if (op === 'cast') {
+    // Follow-up attack (ricochet / spread on hit or kill): origin = the hit/killed target. Depth 1, never recursive.
+    if ((e.trigger !== 'hit' && e.trigger !== 'kill') || e.to !== 'target') fail('trigger', 'COMBINATION', 'cast follows a hit or kill at the target');
+    const f = get(e.op.ability);
+    if (f.delivery.kind !== 'instant') fail('op.ability', 'COMBINATION', 'follow-up ability must be instant');
+    if (f.targeting.mode !== 'self' && f.targeting.mode !== 'target') fail('op.ability', 'COMBINATION', 'follow-up ability targets self (around origin) or target (next from origin)');
+    if (f.burst.count !== 1 || f.volley.count !== 1) fail('op.ability', 'COMBINATION', 'follow-up ability is a single application');
+    for (const id of f.effects) if (get(id)?.op.kind === 'cast') fail('op.ability', 'COMBINATION', 'follow-up cannot cast again');
+  } else if (e.trigger !== 'hit' && e.to !== 'self') fail('to', 'COMBINATION', e.trigger + ' trigger applies to self only');
   if (op === 'hp' && e.op.mode === 'damage' && e.to === 'self' && e.trigger === 'hit') fail('to', 'COMBINATION', 'self damage on hit is not supported');
 }
 
@@ -84,6 +104,10 @@ function semanticAbility(a, { get, fail }) {
     if (sh !== 'single' && sh !== 'circle') fail('shape.kind', 'COMBINATION', 'projectile impact is single or circle');
     if (sh === 'circle' && p.pierce.maxTargets !== 1) fail('delivery.pierce.maxTargets', 'COMBINATION', 'area impact consumes the projectile');
     if (p.pierce.maxTargets === 1 && p.pierce.retain !== 1) fail('delivery.pierce.retain', 'COMBINATION', 'retain applies only to piercing');
+    if (Object.hasOwn(p, 'homing')) {
+      if (mode !== 'target') fail('delivery.homing', 'COMBINATION', 'homing tracks the selected target (target mode)');
+      if (!(p.homing.turnRateDeg > 0)) fail('delivery.homing.turnRateDeg', 'RANGE', 'positive turn rate');
+    }
   } else {
     if (sh === 'single' && mode !== 'target') fail('shape.kind', 'COMBINATION', 'single shape needs a specific target');
     if (sh === 'circle' && mode === 'forward') fail('shape.kind', 'COMBINATION', 'forward circle has no center; use self or point');
@@ -95,6 +119,12 @@ function semanticAbility(a, { get, fail }) {
     if (sh === 'single') fail('shape.kind', 'COMBINATION', 'area judges a space; a fixed area cannot follow a single target');
     if (z.anchor === 'source' && mode !== 'self' && mode !== 'forward') fail('delivery.anchor', 'COMBINATION', 'source anchor needs self/forward');
   }
+  if (has('chain')) {
+    const c = a.chain;
+    if (sh !== 'single' || d === 'area') fail('chain', 'COMBINATION', 'chain continues a single-target hit (instant or projectile)');
+    if (d === 'projectile' && a.delivery.pierce.maxTargets !== 1) fail('chain', 'COMBINATION', 'chain and pierce are exclusive');
+    if (!(c.range.value > 0) || !(c.falloff > 0)) fail('chain', 'RANGE', 'positive chain range and falloff');
+  }
   if (sh === 'cone' && !(a.shape.angleDeg > 0)) fail('shape.angleDeg', 'RANGE', 'positive cone angle');
   if ((sh === 'line') && (!(a.shape.length.value > 0) || !(a.shape.width.value > 0))) fail('shape', 'RANGE', 'positive line size');
   if ((sh === 'circle' || sh === 'cone') && !(a.shape.radius.value > 0)) fail('shape.radius.value', 'RANGE', 'positive radius');
@@ -103,7 +133,7 @@ function semanticAbility(a, { get, fail }) {
     if (e.op.kind === 'hp' && e.op.mode === 'damage') damages = true;
     if (e.trigger === 'projectile' && d !== 'projectile') fail('effects', 'COMBINATION', id + ' needs projectile delivery');
     if (e.to === 'target' && e.trigger === 'hit') {
-      const hostileOnly = (e.op.kind === 'hp' && e.op.mode === 'damage') || e.op.kind === 'execute' || e.op.kind === 'displace';
+      const hostileOnly = (e.op.kind === 'hp' && e.op.mode === 'damage') || e.op.kind === 'execute' || e.op.kind === 'displace' || e.op.kind === 'cast';
       const friendlyOnly = e.op.kind === 'hp' && e.op.mode === 'heal';
       if (hostileOnly && a.filter !== 'hostile') fail('filter', 'COMBINATION', id + ' targets hostile only');
       if (friendlyOnly && a.filter === 'hostile') fail('filter', 'COMBINATION', id + ' heal cannot target hostile');
@@ -129,13 +159,14 @@ export const l2Contracts = Object.freeze({
     l2ability: {
       fields: {
         attackType: opt(enm(ATTACK_TYPES)), coefficient: factor,
-        period: q('Sec'), range: q('M'),
+        period: q('Sec'), range: len(),
         targeting: obj({ mode: enm(TARGETING_MODES), select: opt(enm(SELECTS)) }),
         filter: enm(FILTERS),
         volley: obj({ count: countMax(64), spreadDeg: num({ min: 0, max: 180 }) }),
         burst: obj({ count: countMax(64), interval: q('Sec') }),
         delivery: rule('l2delivery'), shape: rule('l2shape'),
         effects: { type: 'array', min: 1, max: 16, items: { type: 'ref', namespace: 'l2effect' } },
+        chain: opt(obj({ jumps: countMax(16), range: len(), falloff: num({ min: 0, max: 1 }) })),
       },
       semantic: semanticAbility,
     },
@@ -143,21 +174,24 @@ export const l2Contracts = Object.freeze({
   rules: {
     l2delivery: {
       instant: {},
-      projectile: { speed: q('MPerSec'), radius: q('M'), maxDistance: q('M'), pierce: obj({ maxTargets: countMax(1000), retain: num({ probability: true }) }) },
+      projectile: { speed: { type: 'quantity', unit: 'MPerSec', numeric: { min: 0, max: MAX_LENGTH / DT } }, radius: len(), maxDistance: len(),
+        pierce: obj({ maxTargets: countMax(1000), retain: num({ probability: true }) }),
+        homing: opt(obj({ turnRateDeg: num({ min: 0, max: 1e6 }), onLost: enm(['straight', 'expire']) })) },
       area: { delay: q('Sec'), pulses: countMax(600), interval: q('Sec'), anchor: enm(['fixed', 'source']) },
     },
     l2shape: {
       single: {},
-      circle: { radius: q('M'), maxTargets: countMax(1000) },
-      line: { length: q('M'), width: q('M'), maxTargets: countMax(1000) },
-      cone: { radius: q('M'), angleDeg: num({ min: 0, max: 360 }), maxTargets: countMax(1000) },
+      circle: { radius: len(), maxTargets: countMax(1000) },
+      line: { length: len(), width: len(), maxTargets: countMax(1000) },
+      cone: { radius: len(), angleDeg: num({ min: 0, max: 360 }), maxTargets: countMax(1000) },
     },
     l2op: {
       hp: { mode: enm(['damage', 'heal']), basis: enm(['unit', 'attack', 'flat']), factor },
       stat: { stat: enm(STATS), multiplier: num({ min: 0, max: 100 }) },
       restrict: { move: { type: 'boolean' }, attack: { type: 'boolean' } },
-      displace: { distance: q('M') },
+      displace: { distance: len() },
       execute: {},
+      cast: { ability: { type: 'ref', namespace: 'l2ability' } },
     },
   },
   // Conditions are evaluated by the L2 engine against the effect recipient only.

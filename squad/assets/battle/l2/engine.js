@@ -4,10 +4,10 @@
 import { DT, ValidationError, requireFinite, requireUint32 } from '../../kernel/contracts.js';
 import { hash } from '../../kernel/hash.js';
 import { createRng, chance } from '../../kernel/rng.js';
-import { DEFENSE_TYPES, ATTACK_TYPES } from './contracts.js';
-import { rotate, unit, fanAngle, inCircle, inLine, inCone, sweepCircle, createGrid } from './geometry.js';
+import { DEFENSE_TYPES, ATTACK_TYPES, GUIDANCE, guidanceOf } from './contracts.js';
+import { rotate, unit, fanAngle, angleTo, inCircle, inLine, inCone, sweepCircle, createGrid } from './geometry.js';
 
-export const L2_STATE_VERSION = 2;
+export const L2_STATE_VERSION = 3;
 const EPS = 1e-9;
 const COORD_LIMIT = 100000;
 /** Admission bound for external magnitudes (aggregate attack D(N), hp). Safe-integer range, finite derived values. */
@@ -18,6 +18,9 @@ const MAX_RATE = 1e3;
 /** Safety valve: periodic applications per status instance per step (intervals are validated >= DT). */
 const MAX_STATUS_TICKS_PER_STEP = 2;
 const GATE_PRUNE_TICKS = 60;
+/** Retired-ledger aggregates kept per distinct label; further labels fold into one overflow bucket (E02-09R). */
+export const MAX_RETIRED_LABELS = 64;
+const MAX_LABEL_LENGTH = 64;
 const own = Object.hasOwn;
 const bad = (field, msg) => { throw new ValidationError(field, msg); };
 
@@ -31,6 +34,7 @@ function planEffect(d) {
     policy: x.stacking?.policy ?? null, max: x.stacking?.max ?? 1,
     when: x.when ?? null, chance: x.chance ?? null,
     perActivation: x.limit?.perActivation ?? null, cooldown: x.limit?.targetCooldown?.value ?? null,
+    keyed: x.interval !== undefined || (x.op.kind === 'stat' && x.group !== undefined), // instance per (effect, source)
   });
 }
 function planAbility(d, effects) {
@@ -42,9 +46,13 @@ function planAbility(d, effects) {
     id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, period: x.period.value, range: x.range.value,
     mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter,
     volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value,
-    delivery: Object.freeze({ ...delivery, pierce: delivery.pierce ? delivery.pierce.maxTargets : 1, retain: delivery.pierce ? delivery.pierce.retain : 1 }),
+    delivery: Object.freeze({ ...delivery, pierce: delivery.pierce ? delivery.pierce.maxTargets : 1, retain: delivery.pierce ? delivery.pierce.retain : 1,
+      homing: delivery.homing ? Object.freeze({ turn: delivery.homing.turnRateDeg * DT, lost: delivery.homing.onLost }) : null }),
+    guidance: guidanceOf(x),
+    chain: x.chain ? Object.freeze({ jumps: x.chain.jumps, range: x.chain.range.value, falloff: x.chain.falloff }) : null,
     shape,
     onActivation: by('activation'), onProjectile: by('projectile'), onHit: by('hit'), onKill: by('kill'),
+    casts: Object.freeze(effs.filter(e => e.op.kind === 'cast').map(e => e.op.ability)),
   });
 }
 function buildPlans(catalog) {
@@ -60,7 +68,7 @@ function affinityTable(catalog, id) {
 
 // ---------- admission of external owner input ----------
 const bounded = (v, max, f) => { nonneg(v, f); if (v > max) bad(f, 'exceeds admitted maximum ' + max); return v; };
-const SPAWN_KEYS = ['label', 'team', 'defense', 'vitals', 'hp', 'maxHp', 'x', 'z', 'r', 'attack', 'attackSpeed', 'moveSpeed', 'killable', 'displaceable', 'hittable', 'abilities', 'reactions'];
+const SPAWN_KEYS = ['label', 'team', 'defense', 'vitals', 'hp', 'maxHp', 'x', 'z', 'r', 'attack', 'attackSpeed', 'moveSpeed', 'killable', 'displaceable', 'hittable', 'guidance', 'abilities', 'reactions'];
 const nonneg = (v, f) => { requireFinite(v, f); if (v < 0) bad(f, 'nonnegative required'); return v; };
 const coord = (v, f) => { requireFinite(v, f); if (Math.abs(v) > COORD_LIMIT) bad(f, 'coordinate out of range'); return v; };
 const bool = (v, f) => { if (typeof v !== 'boolean') bad(f, 'boolean required'); return v; };
@@ -69,7 +77,14 @@ function admitStats(o, prefix) { for (const k of Object.keys(STAT_MAX)) if (own(
 function admitSpawn(spec, plans) {
   if (!spec || typeof spec !== 'object') bad('spawn', 'object required');
   for (const k of Object.keys(spec)) if (!SPAWN_KEYS.includes(k)) bad('spawn.' + k, 'unknown field');
-  if (typeof spec.label !== 'string' || !spec.label) bad('spawn.label', 'opaque nonempty label required');
+  if (typeof spec.label !== 'string' || !spec.label || spec.label.length > MAX_LABEL_LENGTH) bad('spawn.label', 'opaque nonempty label (<= 64 chars) required');
+  // Source guidance policy (product admission, e.g. squad guns 'none'): every reachable ability must be within it.
+  const allowed = GUIDANCE.indexOf(spec.guidance);
+  if (allowed < 0) bad('spawn.guidance', 'none|limited|full');
+  const guided = (id, f) => {
+    const p = plans.abilities.get(id);
+    if (p && [p, ...p.casts.map(c => plans.abilities.get(c))].some(x => GUIDANCE.indexOf(x.guidance) > allowed)) bad(f, 'ability guidance exceeds source policy ' + spec.guidance);
+  };
   if (spec.team !== 'ally' && spec.team !== 'enemy') bad('spawn.team', 'ally|enemy');
   if (!DEFENSE_TYPES.includes(spec.defense)) bad('spawn.defense', 'unknown defense type');
   if (spec.vitals === 'hp') {
@@ -87,8 +102,9 @@ function admitSpawn(spec, plans) {
     if (!a || Object.keys(a).some(k => k !== 'ability' && k !== 'auto')) bad('spawn.abilities.' + i, 'ability/auto only');
     if (!plans.abilities.has(a.ability)) bad('spawn.abilities.' + i, 'unknown ability ' + a.ability);
     if (seen.has(a.ability)) bad('spawn.abilities.' + i, 'duplicate ability slot');
+    guided(a.ability, 'spawn.abilities.' + i);
     seen.add(a.ability);
-    return { ab: a.ability, auto: bool(a.auto, 'spawn.abilities.' + i + '.auto'), next: 0, last: -1 };
+    return { ab: a.ability, auto: bool(a.auto, 'spawn.abilities.' + i + '.auto'), next: 0 };
   });
   const reactions = spec.reactions.map((a, i) => {
     if (!a || Object.keys(a).some(k => k !== 'on' && k !== 'ability')) bad('spawn.reactions.' + i, 'on/ability only');
@@ -96,6 +112,7 @@ function admitSpawn(spec, plans) {
     const p = plans.abilities.get(a.ability);
     if (!p) bad('spawn.reactions.' + i, 'unknown ability ' + a.ability);
     if (p.mode !== 'target' && p.mode !== 'self') bad('spawn.reactions.' + i, 'reaction ability must be target or self mode');
+    guided(a.ability, 'spawn.reactions.' + i);
     return { on: a.on, ab: a.ability };
   });
   return { slots, reactions };
@@ -109,7 +126,7 @@ export function createL2Session({ catalog, affinity, seed }) {
   const state = {
     v: L2_STATE_VERSION, rulesVersion: catalog.rulesVersion, schemaVersion: catalog.schemaVersion, catalogHash: catalog.contentHash,
     affinity, tick: 0, t: 0, rs: createRng(seed).rs, nextId: 1, seq: 0,
-    entities: [], projectiles: [], queue: [], acts: {}, gates: {}, ledger: {}, retired: {},
+    entities: [], projectiles: [], queue: [], acts: {}, gates: {}, ledger: {}, retired: [], retiredOther: null,
   };
   return runtime(catalog, plans, state);
 }
@@ -165,16 +182,40 @@ function runtime(catalog, plans, state) {
 
   function stats(e) {
     let attack = e.base.attack, attackSpeed = e.base.attackSpeed, moveSpeed = e.base.moveSpeed, canMove = true, canAttack = true;
+    // Saturate after every factor (E02-07R): never Infinity, so a later 0 factor yields 0, not NaN.
+    const mul = (v, m) => Math.min(v * m, MAX_DERIVED);
     for (const s of e.st) {
       const f = effect(s.e), op = f.op;
       if (op.kind === 'stat') {
-        const m = Math.max(0, 1 + (op.multiplier - 1) * s.stacks);
-        if (op.stat === 'attack') attack *= m; else if (op.stat === 'attackSpeed') attackSpeed *= m; else moveSpeed *= m;
+        if (s.g !== null && strongest(e, s) !== s) continue; // grouped: only the strongest per (group, stat)
+        const m = statFactor(f, s);
+        if (op.stat === 'attack') attack = mul(attack, m); else if (op.stat === 'attackSpeed') attackSpeed = mul(attackSpeed, m); else moveSpeed = mul(moveSpeed, m);
       } else if (op.kind === 'restrict') { if (op.move) canMove = false; if (op.attack) canAttack = false; }
     }
     if (!canMove) moveSpeed = 0;
     attack = Math.min(attack, MAX_DERIVED); attackSpeed = Math.min(attackSpeed, MAX_DERIVED); moveSpeed = Math.min(moveSpeed, MAX_DERIVED);
     return { attack, attackSpeed, moveSpeed, canMove, canAttack: canAttack && attackSpeed > 0 };
+  }
+  function statFactor(f, s) { return Math.max(0, 1 + (f.op.multiplier - 1) * s.stacks); }
+  /** Strength of a grouped instance: DPS for periodic hp; distance from 1 (|ln factor|) for stats (0 factor = strongest). */
+  function strength(s) {
+    const f = effect(s.e);
+    if (f.op.kind === 'hp') return s.amt / f.interval;
+    const m = statFactor(f, s);
+    return m === 0 ? Infinity : Math.abs(Math.log(m));
+  }
+  /** Same group (and, for stats, same stat): strongest instance applies; ties go to the earlier instance. */
+  function strongest(e, ref) {
+    const rf = effect(ref.e);
+    let best = null, bestV = -1;
+    for (const x of e.st) {
+      if (x.g !== ref.g) continue;
+      const xf = effect(x.e);
+      if (xf.op.kind !== rf.op.kind || (rf.op.kind === 'stat' && xf.op.stat !== rf.op.stat)) continue;
+      const v = strength(x);
+      if (v > bestV || (v === bestV && x.seq < best.seq)) { best = x; bestV = v; }
+    }
+    return best;
   }
   /** Effective activation period: data period / attack speed, never below one step (one activation per tick). */
   function periodOf(p, st) { return Math.max(p.period / st.attackSpeed, DT); }
@@ -221,7 +262,10 @@ function runtime(catalog, plans, state) {
     // Kill triggers: direct pipeline only (depth 0), apply to a living source, never cascade.
     if (ctx.depth === 0 && ctx.plan && ctx.plan.onKill.length) {
       const src = index.get(ctx.src);
-      if (src && src.alive) for (const f of ctx.plan.onKill) applyEffect({ ...ctx, depth: 1 }, f, src);
+      for (const f of ctx.plan.onKill) {
+        if (f.op.kind === 'cast') applyEffect({ ...ctx, depth: 1 }, f, rec);
+        else if (src && src.alive) applyEffect({ ...ctx, depth: 1 }, f, src);
+      }
     }
   }
 
@@ -248,7 +292,7 @@ function runtime(catalog, plans, state) {
   }
   function amountOf(f, ctx) { const b = f.op.basis; return (b === 'unit' ? ctx.amount : b === 'attack' ? ctx.atk : 1) * f.op.factor; }
   function applyEffect(ctx, f, rec) {
-    if (!rec || !rec.alive) return false;
+    if (!rec || (!rec.alive && f.op.kind !== 'cast')) return false; // cast uses a (possibly killed) target as origin
     const gate = f.cooldown !== null ? 'e|' + f.id + '|' + rec.id : null;
     if (gate && (state.gates[gate] ?? -1) > state.t + EPS) return false;
     if (f.when && !evalCond(f.when, rec)) return false;
@@ -279,37 +323,45 @@ function runtime(catalog, plans, state) {
       case 'execute':
         if (rec.killable && rec.vitals === 'hp') changeHp(rec, 'damage', rec.hp, ctx, 'execute');
         break;
+      case 'cast': followUp(ctx, plan(op.ability), rec); break;
     }
     if (gate) state.gates[gate] = state.t + f.cooldown;
     return true;
   }
-  // Periodic hp instances are keyed by (effect, source): a later or weaker application never overwrites
-  // another source's instance. Within one stack group only the strongest DPS instance applies (ties: earlier
-  // instance); different groups add. Instances expire independently, so a suppressed one resumes.
-  // Other statuses (stat/restrict) keep one instance per effect with refresh/stack/ignore.
+  // Keyed instances (periodic hp, grouped stat) are per (effect, source): a later or weaker application never
+  // overwrites another source's instance. Within one group only the strongest instance applies (ties: earlier);
+  // different groups add/multiply. Instances expire independently, so a suppressed one resumes.
+  // Ungrouped stat/restrict keep one instance per effect with refresh/stack/ignore.
+  // Refresh never shortens a running instance; the snapshot amount and its source/ability attribution change
+  // only when the new application is stronger (E02-03R).
   function addStatus(rec, f, ctx, amt) {
-    const periodic = f.interval !== null;
-    const s = rec.st.find(x => x.e === f.id && (!periodic || x.src === ctx.src));
+    const s = rec.st.find(x => x.e === f.id && (!f.keyed || x.src === ctx.src));
     const until = state.t + f.duration;
     if (s) {
       if (f.policy === 'ignore') return;
       if (f.policy === 'stack') s.stacks = Math.min(f.max, s.stacks + 1);
-      s.until = until; s.ab = ctx.ab; s.at = ctx.at;
-      if (periodic) s.amt = Math.max(s.amt, amt); else { s.amt = amt; s.src = ctx.src; }
+      s.until = Math.max(s.until, until);
+      if (f.interval !== null) { if (amt > s.amt) { s.amt = amt; s.ab = ctx.ab; s.at = ctx.at; } }
+      else { s.src = ctx.src; s.ab = ctx.ab; s.at = ctx.at; }
       emit({ type: 'status', op: f.policy, tgt: rec.id, src: ctx.src, effect: f.id, stacks: s.stacks });
-      return;
+    } else {
+      rec.st.push({ e: f.id, g: f.group, src: ctx.src, ab: ctx.ab, at: ctx.at, amt, stacks: 1, until, next: f.interval !== null ? state.t + f.interval : null, seq: state.seq++ });
+      emit({ type: 'status', op: 'apply', tgt: rec.id, src: ctx.src, effect: f.id, stacks: 1 });
     }
-    rec.st.push({ e: f.id, g: periodic ? f.group : null, src: ctx.src, ab: ctx.ab, at: ctx.at, amt, stacks: 1, until, next: periodic ? state.t + f.interval : null, seq: state.seq++ });
-    emit({ type: 'status', op: 'apply', tgt: rec.id, src: ctx.src, effect: f.id, stacks: 1 });
+    if (!stats(rec).canAttack) haltActsOf(rec.id); // a restriction between scheduled shots/pulses still stops source-bound output
   }
-  function strongest(e, g) {
-    let best = null, bestDps = -1;
-    for (const x of e.st) {
-      if (x.g !== g) continue;
-      const dps = x.amt / effect(x.e).interval;
-      if (dps > bestDps || (dps === bestDps && x.seq < best.seq)) { best = x; bestDps = dps; }
+  /** Source lost the ability to attack (stun, 0 attack speed, death, removal): its pending source-bound output stops for good. */
+  // Only scheduled source-bound items (burst shots, source-anchored pulses) can be halted; scan the queue, not all acts.
+  function haltActsOf(id) { for (const q of state.queue) { const a = state.acts[q.act]; if (a.src === id) a.halt = true; } }
+  function haltSweep() {
+    if (!state.queue.length) return;
+    const lost = new Map();
+    for (const q of state.queue) {
+      const a = state.acts[q.act];
+      if (a.halt || (q.kind === 'pulse' && q.fixed)) continue;
+      if (!lost.has(a.src)) { const e = index.get(a.src); lost.set(a.src, !e || !e.alive || !stats(e).canAttack); }
+      if (lost.get(a.src)) a.halt = true;
     }
-    return best;
   }
   function tickStatuses() {
     for (const e of state.entities) {
@@ -320,7 +372,7 @@ function runtime(catalog, plans, state) {
           const next = s.next + f.interval;
           if (!(next > s.next)) bad('status.interval', 'no time progress'); // unreachable: interval >= DT
           s.next = next;
-          if (strongest(e, s.g) === s) changeHp(e, f.op.mode, s.amt * s.stacks, { src: s.src, ab: s.ab, at: s.at, act: null, plan: null, depth: 1 }, 'status');
+          if (strongest(e, s) === s) changeHp(e, f.op.mode, s.amt * s.stacks, { src: s.src, ab: s.ab, at: s.at, act: null, plan: null, depth: 1 }, 'status');
         }
       }
       if (!e.alive) continue;
@@ -335,6 +387,9 @@ function runtime(catalog, plans, state) {
 
   // ----- activation → shots → delivery → hit -----
   function release(act) { if (--act.live === 0) delete state.acts[act.id]; }
+  /** One activation per (source, ability) per tick, shared by auto, manual and reaction paths (E02-08R). */
+  const firedNow = (e, ab) => e.fired[ab] === state.tick;
+  const markFired = (e, ab) => { e.fired[ab] = state.tick; };
   function inRange(src, p, e) { return Math.hypot(e.x - src.x, e.z - src.z) <= p.range + e.r; }
   function autoAim(src, p) {
     const R = p.range, fz = facing(src);
@@ -389,7 +444,11 @@ function runtime(catalog, plans, state) {
       const [dx, dz] = rotate(act.dx, act.dz, fanAngle(i, p.volley, p.spread));
       credit(src.id, null, 'shots', 1);
       if (d.kind === 'projectile') {
-        state.projectiles.push({ id: state.nextId++, act: act.id, ab: p.id, src: src.id, team: src.team, x: src.x, z: src.z, dx, dz, left: d.maxDistance, dmg: act.unit, pierce: d.pierce, hits: [] });
+        // Point mode: travel to the committed point; a circle impact detonates there if nothing is struck first.
+        const toPoint = p.mode === 'point' ? Math.hypot(act.px - src.x, act.pz - src.z) : Infinity;
+        state.projectiles.push({ id: state.nextId++, act: act.id, ab: p.id, src: src.id, team: src.team, x: src.x, z: src.z, dx, dz,
+          left: Math.min(d.maxDistance, toPoint), dmg: act.unit, pierce: d.pierce, hits: [],
+          tgt: d.homing ? act.tgt : null, det: p.mode === 'point' && p.shape.kind === 'circle' });
         act.live++;
         const ctx = ctxOf(act, p, act.unit, src.x, src.z, dx, dz);
         for (const f of p.onProjectile) applyEffect(ctx, f, src);
@@ -418,19 +477,22 @@ function runtime(catalog, plans, state) {
     applyShape(act, p, ox, oz, item.dx, item.dz, act.unit);
     release(act);
   }
-  function applyShape(act, p, ox, oz, dx, dz, amount) {
+  /** opt.must: entity struck first (always included); opt.s: judge positions at this fraction of the step
+   *  (contact time, E02-06R); opt.exclude: origin entity of a follow-up. */
+  function applyShape(act, p, ox, oz, dx, dz, amount, opt = {}) {
     const sh = p.shape;
-    if (sh.kind === 'single') { const e = index.get(act.tgt); if (e) hitTarget(act, p, e, amount, ox, oz, dx, dz); return; }
+    if (sh.kind === 'single') { const e = index.get(act.tgt); if (e && hitTarget(act, p, e, amount, ox, oz, dx, dz)) runChain(act, p, e, amount, dx, dz); return; }
     let box;
     if (sh.kind === 'line') {
       const ex = ox + dx * sh.length, ez = oz + dz * sh.length, w = sh.width / 2;
       box = [Math.min(ox, ex) - w, Math.min(oz, ez) - w, Math.max(ox, ex) + w, Math.max(oz, ez) + w];
     } else box = [ox - sh.radius, oz - sh.radius, ox + sh.radius, oz + sh.radius];
-    const hits = [];
+    const hits = [], at = opt.s ?? 1;
     for (const e of candidates(box[0], box[1], box[2], box[3])) {
-      if (!eligible(act.team, act.src, p.filter, e)) continue;
-      const inside = sh.kind === 'circle' ? inCircle(ox, oz, sh.radius, e) : sh.kind === 'line' ? inLine(ox, oz, dx, dz, sh.length, sh.width, e) : inCone(ox, oz, dx, dz, sh.radius, sh.angleDeg, e);
-      if (inside) hits.push([Math.hypot(e.x - ox, e.z - oz), e]);
+      if (e === opt.exclude || !eligible(act.team, act.src, p.filter, e)) continue;
+      const q = at === 1 ? e : { x: e.px + (e.x - e.px) * at, z: e.pz + (e.z - e.pz) * at, r: e.r };
+      const inside = e === opt.must || (sh.kind === 'circle' ? inCircle(ox, oz, sh.radius, q) : sh.kind === 'line' ? inLine(ox, oz, dx, dz, sh.length, sh.width, q) : inCone(ox, oz, dx, dz, sh.radius, sh.angleDeg, q));
+      if (inside) hits.push([e === opt.must ? -1 : Math.hypot(q.x - ox, q.z - oz), e]);
     }
     hits.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id);
     for (let i = 0; i < hits.length && i < sh.maxTargets; i++) hitTarget(act, p, hits[i][1], amount, ox, oz, dx, dz);
@@ -446,13 +508,66 @@ function runtime(catalog, plans, state) {
     if (hostile && act.depth === 0 && e.alive) for (const r of e.reactions) if (r.on === 'struck') react(e, r, act.src);
     return true;
   }
+  /** Chain (e.g. chained shock): from the last struck target to the nearest unvisited eligible target within
+   *  range (ties by id), amount x falloff per jump, at most `jumps`. Iterative, chain hits never chain again. */
+  function runChain(act, p, first, amount, dx, dz) {
+    const c = p.chain;
+    if (!c) return;
+    const seen = new Set([first.id]);
+    let cur = first, amt = amount;
+    for (let k = 1; k <= c.jumps; k++) {
+      amt *= c.falloff;
+      let best = null, bd = Infinity;
+      for (const e of candidates(cur.x - c.range, cur.z - c.range, cur.x + c.range, cur.z + c.range)) {
+        if (seen.has(e.id) || !eligible(act.team, act.src, p.filter, e)) continue;
+        const dist = Math.hypot(e.x - cur.x, e.z - cur.z);
+        if (dist > c.range + e.r) continue;
+        if (dist < bd || (dist === bd && e.id < best.id)) { best = e; bd = dist; }
+      }
+      if (!best) return;
+      seen.add(best.id);
+      emit({ type: 'chain', src: act.src, ab: act.ab, act: act.id, from: cur.id, tgt: best.id, k });
+      const [ux, uz] = unit(best.x - cur.x, best.z - cur.z, dx, dz);
+      hitTarget(act, p, best, amt, cur.x, cur.z, ux, uz);
+      cur = best;
+    }
+  }
+  /** Follow-up attack from a hit/killed target (ricochet, spread on kill). Uses the parent attack's snapshot
+   *  (attack, team, source), origin = target position, depth 1 (no reactions, no kill triggers, no further cast). */
+  function followUp(ctx, p, origin) {
+    const parent = ctx.act;
+    if (!parent) return;
+    const act = { id: state.nextId++, src: parent.src, ab: p.id, team: parent.team, at: p.attackType, atk: parent.atk, unit: parent.atk * p.coef,
+      dx: ctx.dx, dz: ctx.dz, px: origin.x, pz: origin.z, tgt: null, cnt: {}, live: 1, halt: false, depth: 1 };
+    state.acts[act.id] = act;
+    credit(act.src, p.id, 'activations', 1);
+    emit({ type: 'cast', src: act.src, ab: p.id, act: act.id, from: origin.id, parent: parent.id });
+    if (p.mode === 'self') applyShape(act, p, origin.x, origin.z, ctx.dx, ctx.dz, act.unit, { exclude: origin });
+    else {
+      let best = null, bd = Infinity;
+      for (const e of candidates(origin.x - p.range, origin.z - p.range, origin.x + p.range, origin.z + p.range)) {
+        if (e === origin || !eligible(act.team, act.src, p.filter, e)) continue;
+        const dist = Math.hypot(e.x - origin.x, e.z - origin.z);
+        if (dist > p.range + e.r) continue;
+        if (dist < bd || (dist === bd && e.id < best.id)) { best = e; bd = dist; }
+      }
+      if (best) {
+        act.tgt = best.id;
+        const [ux, uz] = unit(best.x - origin.x, best.z - origin.z, ctx.dx, ctx.dz);
+        applyShape(act, p, origin.x, origin.z, ux, uz, act.unit);
+      }
+    }
+    release(act);
+  }
   function react(owner, r, otherId) {
     const p = plan(r.ab), other = index.get(otherId), st = stats(owner);
-    if (!owner.alive || !st.canAttack) return;
+    if (!owner.alive || !st.canAttack || firedNow(owner, p.id)) return;
     if (p.mode === 'target' && !eligible(owner.team, owner.id, p.filter, other)) return;
+    // Per-opponent reaction cooldown (reaction period) on top of the shared per-tick activation cap.
     const key = 'r|' + owner.id + '|' + p.id + '|' + otherId;
     if ((state.gates[key] ?? -1) > state.t + EPS) return;
     state.gates[key] = state.t + periodOf(p, st);
+    markFired(owner, p.id);
     activate(owner, p, p.mode === 'target' ? { targetId: otherId } : {}, 1);
   }
   function moveProjectiles() {
@@ -460,6 +575,15 @@ function runtime(catalog, plans, state) {
     let removed = false;
     for (let i = 0; i < n; i++) {
       const pr = state.projectiles[i], act = state.acts[pr.act], p = plan(pr.ab), d = p.delivery;
+      if (pr.tgt !== null) {
+        // Homing: turn toward the tracked target by at most turnRate*DT; no RNG. Still hits only by real contact.
+        const e = index.get(pr.tgt);
+        if (e && e.alive && e.hittable) {
+          const a = angleTo(pr.dx, pr.dz, e.x - pr.x, e.z - pr.z);
+          [pr.dx, pr.dz] = unit(...rotate(pr.dx, pr.dz, Math.max(-d.homing.turn, Math.min(d.homing.turn, a))), pr.dx, pr.dz);
+        } else if (d.homing.lost === 'straight') pr.tgt = null;
+        else { pr.dead = true; removed = true; emit({ type: 'expire', proj: pr.id, src: pr.src, ab: pr.ab, lost: true }); release(act); continue; }
+      }
       const step = Math.min(d.speed * DT, pr.left), x1 = pr.x + pr.dx * step, z1 = pr.z + pr.dz * step, rr = d.radius;
       const hits = [];
       for (const e of candidates(Math.min(pr.x, x1) - rr, Math.min(pr.z, z1) - rr, Math.max(pr.x, x1) + rr, Math.max(pr.z, z1) + rr)) {
@@ -472,12 +596,20 @@ function runtime(catalog, plans, state) {
       let done = false;
       for (const [s, e] of hits) {
         const cx = pr.x + (x1 - pr.x) * s, cz = pr.z + (z1 - pr.z) * s;
-        if (p.shape.kind === 'circle') { applyShape(act, p, cx, cz, pr.dx, pr.dz, pr.dmg); done = true; break; }
+        if (p.shape.kind === 'circle') { applyShape(act, p, cx, cz, pr.dx, pr.dz, pr.dmg, { must: e, s }); done = true; break; }
         if (!hitTarget(act, p, e, pr.dmg, cx, cz, pr.dx, pr.dz)) continue;
+        runChain(act, p, e, pr.dmg, pr.dx, pr.dz);
         pr.hits.push(e.id); pr.pierce--; pr.dmg *= d.retain;
         if (pr.pierce === 0) { done = true; break; }
       }
-      if (!done) { pr.x = x1; pr.z = z1; pr.left -= step; if (pr.left <= EPS) { done = true; emit({ type: 'expire', proj: pr.id, src: pr.src, ab: pr.ab }); } }
+      if (!done) {
+        pr.x = x1; pr.z = z1; pr.left -= step;
+        if (pr.left <= EPS) {
+          done = true;
+          if (pr.det) { emit({ type: 'detonate', proj: pr.id, src: pr.src, ab: pr.ab, x: pr.x, z: pr.z }); applyShape(act, p, pr.x, pr.z, pr.dx, pr.dz, pr.dmg); }
+          else emit({ type: 'expire', proj: pr.id, src: pr.src, ab: pr.ab });
+        }
+      }
       if (done) { pr.dead = true; removed = true; release(act); }
     }
     if (removed) state.projectiles = state.projectiles.filter(pr => !pr.dead);
@@ -498,13 +630,13 @@ function runtime(catalog, plans, state) {
     for (const e of state.entities) {
       if (!e.alive || !e.slots.length) continue;
       for (const slot of e.slots) {
-        if (!e.alive || !slot.auto || slot.next > state.t + EPS || slot.last === state.tick) continue;
+        if (!e.alive || !slot.auto || slot.next > state.t + EPS || firedNow(e, slot.ab)) continue;
         const st = stats(e);
         if (!st.canAttack) break;
         const p = plan(slot.ab), aim = autoAim(e, p);
         if (!aim) continue;
         activate(e, p, aim, 0);
-        slot.last = state.tick;
+        markFired(e, slot.ab);
         const period = periodOf(p, st);
         slot.next = slot.next + period > state.t ? slot.next + period : state.t + period;
       }
@@ -532,7 +664,12 @@ function runtime(catalog, plans, state) {
     for (const k of ids) {
       const id = Number(k);
       if (index.has(id) || busy.has(id)) continue;
-      const l = state.ledger[k], agg = state.retired[l.label] ??= { entities: 0, ...totals(), byAbility: {} };
+      const l = state.ledger[k];
+      let agg = state.retired.find(x => x.label === l.label);
+      if (!agg) {
+        if (state.retired.length < MAX_RETIRED_LABELS) state.retired.push(agg = { label: l.label, entities: 0, ...totals(), byAbility: {} });
+        else agg = state.retiredOther ??= { label: null, entities: 0, ...totals(), byAbility: {} };
+      }
       agg.entities++;
       for (const f of Object.keys(totals())) agg[f] += l[f];
       for (const [ab, b] of Object.entries(l.byAbility)) {
@@ -552,12 +689,12 @@ function runtime(catalog, plans, state) {
       const e = { id: state.nextId++, label: spec.label, team: spec.team, defense: spec.defense, vitals: spec.vitals,
         hp: spec.vitals === 'hp' ? spec.hp : null, maxHp: spec.vitals === 'hp' ? spec.maxHp : null,
         x: spec.x, z: spec.z, px: spec.x, pz: spec.z, r: spec.r, base: { attack: spec.attack, attackSpeed: spec.attackSpeed, moveSpeed: spec.moveSpeed },
-        alive: true, hittable: spec.hittable, killable: spec.killable, displaceable: spec.displaceable, slots, reactions, st: [] };
+        alive: true, hittable: spec.hittable, killable: spec.killable, displaceable: spec.displaceable, guidance: spec.guidance, slots, reactions, st: [], fired: {} };
       state.entities.push(e); index.set(e.id, e); gridDirty = true;
       state.ledger[e.id] = { label: e.label, ...totals(), byAbility: {} };
       return e.id;
     },
-    remove(id) { const e = need(id); e.alive = false; e.st.length = 0; state.entities = state.entities.filter(x => x !== e); index.delete(id); gridDirty = true; emit({ type: 'remove', tgt: id }); },
+    remove(id) { const e = need(id); haltActsOf(id); e.alive = false; e.st.length = 0; state.entities = state.entities.filter(x => x !== e); index.delete(id); gridDirty = true; emit({ type: 'remove', tgt: id }); },
     /** Teleport/spawn placement: no swept path this step. */
     place(id, x, z) { const e = need(id); e.x = e.px = coord(x, 'x'); e.z = e.pz = coord(z, 'z'); gridDirty = true; },
     /** Continuous movement before step(): projectiles sweep against the path from the step-start position. */
@@ -567,6 +704,7 @@ function runtime(catalog, plans, state) {
       for (const k of Object.keys(patch)) if (!own(e.base, k)) bad('base.' + k, 'unknown stat');
       admitStats(patch, 'base.');
       Object.assign(e.base, patch);
+      if (!stats(e).canAttack) haltActsOf(e.id);
     },
     setHittable(id, v) { need(id).hittable = bool(v, 'hittable'); gridDirty = true; },
     /** Manual activation now. Rejections return a reason and change nothing. */
@@ -577,7 +715,7 @@ function runtime(catalog, plans, state) {
       if (!slot) return { ok: false, reason: 'unknown-ability' };
       const st = stats(e);
       if (!st.canAttack) return { ok: false, reason: 'restricted' };
-      if (slot.next > state.t + EPS || slot.last === state.tick) return { ok: false, reason: 'cooldown' };
+      if (slot.next > state.t + EPS || firedNow(e, abilityId)) return { ok: false, reason: 'cooldown' };
       const p = plan(abilityId);
       let a = {};
       if (p.mode === 'target') {
@@ -591,7 +729,7 @@ function runtime(catalog, plans, state) {
         a = { x: aim.x, z: aim.z };
       } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
       const act = activate(e, p, a, 0);
-      slot.last = state.tick;
+      markFired(e, abilityId);
       slot.next = state.t + periodOf(p, st);
       return { ok: true, act };
     },
@@ -609,6 +747,7 @@ function runtime(catalog, plans, state) {
       }
       if (state.tick % GATE_PRUNE_TICKS === 0) for (const k of Object.keys(state.gates)) if (state.gates[k] <= state.t + EPS) delete state.gates[k];
       for (const e of state.entities) { e.px = e.x; e.pz = e.z; }
+      haltSweep();
       retireLedgers();
     },
     drainEvents() { const out = events; events = []; return out; },
@@ -626,7 +765,8 @@ function runtime(catalog, plans, state) {
     projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
     pending() { return state.queue.map(q => Object.freeze({ at: q.at, kind: q.kind, act: q.act, ab: state.acts[q.act].ab })); },
     ledger() { return structuredClone(state.ledger); },
-    retired() { return structuredClone(state.retired); },
+    /** Retired ledgers: per-label aggregates (bounded) plus one overflow bucket. Labels are opaque; safe own keys. */
+    retired() { return { labels: Object.fromEntries(state.retired.map(x => [x.label, structuredClone(x)])), other: structuredClone(state.retiredOther) }; },
     snapshot() { assertFinite(state); return JSON.parse(JSON.stringify(state)); },
     digest() { return hash(canonical(JSON.parse(JSON.stringify(state)))).toString(16).padStart(8, '0'); },
   };
