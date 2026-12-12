@@ -8,7 +8,7 @@ import { EDGE } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session } from './l2/engine.js';
-import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
+import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, kitForMode, MOD_POINTS, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
@@ -119,6 +119,11 @@ function admitConfig(c, content) {
   if (l.hero !== undefined) defOf(content, l.hero, 'bhero');
   if (l.supports !== undefined && (!Array.isArray(l.supports) || l.supports.length > 4 || new Set(l.supports).size !== l.supports.length)) bad('config.loadout.supports', 'up to 4 distinct supports');
   (l.supports ?? []).forEach(k => defOf(content, k, 'bsupport'));
+  const ids = [...(l.hero ? [l.hero] : []), ...(l.supports ?? [])];
+  if (l.kitMode !== undefined && !['attack','defense'].includes(l.kitMode)) bad('config.loadout.kitMode', 'attack|defense');
+  if (l.kitLevels !== undefined && (!l.kitLevels || typeof l.kitLevels !== 'object' || Array.isArray(l.kitLevels) || Object.entries(l.kitLevels).some(([id, lv]) => !ids.includes(id) || !Number.isSafeInteger(lv) || lv < 1 || lv > 10))) bad('config.loadout.kitLevels', 'equipped kit IDs with level 1..10');
+  if (l.referenceTroops !== undefined && (!Number.isSafeInteger(l.referenceTroops) || l.referenceTroops < 1 || l.referenceTroops > sq.nMax)) bad('config.loadout.referenceTroops', 'positive reference troops within nMax');
+  if (l.referenceTroops === undefined && ids.some(id => kitActions(kitForMode(defOf(content, id, id.split(':')[0]), l.kitMode)).some(a => a.kind === 'grantTroops' && a.fraction !== undefined))) bad('config.loadout.referenceTroops', 'required by ratio troop grant');
   // §6.1 / V1-04: the activation window covers the longest allied reach so a dormant body never hides a hittable target.
   const need = requiredAhead(content, s, { weapon: sq.weapon, specials: l.specials, hero: l.hero, supports: l.supports, facilities: l.facilities }, 0);
   if (!(s.window.ahead >= need)) bad('config.stage.window', 'ahead ' + s.window.ahead + ' < required ' + need);
@@ -175,12 +180,14 @@ function runtime(cfg, content, st0, l20, ports) {
     /** Current segment StageSpec: config.stage until beginSegment{stage} replaces it (saved in field.stage). */
     get stage() { return S.st.field.stage ?? cfg.stage; },
     def: id => content.battle.require(nsOf(id), id).data,
+    kit: id => kitForMode(content.battle.require(nsOf(id), id).data, cfg.loadout.kitMode),
+    kitLevel: id => cfg.loadout.kitLevels?.[id] ?? 1,
     newId: () => S.st.nextId++,
     link: (l2id, rec) => { S.st.registry[l2id] = rec; },
     drop: l2id => { S.l2.remove(l2id); tomb(l2id); },
     cue: c => cues.push(c),
     at: point => contributions(point),
-    kitAction: (a, k, d) => kitAction(a, k, d),
+    kitAction: (a, k, d, durationMul) => kitAction(a, k, d, durationMul),
     fieldCheck: a => BF.fieldAction(ctx, a, true),
   };
   // ---------- modifiers (§7.6): instances {mod, owner, src, lv, left, uses} in BR `mods`; pipelines are derived per read ----------
@@ -197,7 +204,15 @@ function runtime(cfg, content, st0, l20, ports) {
     const list = [...S.st.mods].sort((a, b) => content.modOrder[a.mod] - content.modOrder[b.mod] || ownerIx(a.owner) - ownerIx(b.owner) || srcCmp(a, b));
     for (const inst of list) for (const e of modDef(inst.mod).effects) {
       if (e.kind !== point) continue;
-      out.push({ inst, e, v: e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1] });
+      let v = e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1];
+      // Only original numeric support contributions are amplified, once. Never recurse or amplify the amplifier itself.
+      const multipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','move.mul','facility.attack','kit.charge','kit.duration'];
+      const absolute = ['heal.periodic','loss.reduce','loss.contact','gate.reduce'];
+      if (['kit','skill'].includes(inst.owner) && inst.src.startsWith('bsupport:') && (multipliers.includes(point) || absolute.includes(point))) {
+        const amp = finiteProduct(list.filter(x => x.src !== inst.src && ['kit','skill'].includes(x.owner) && x.src.startsWith('bsupport:')).flatMap(x => modDef(x.mod).effects.filter(y => y.kind === 'support.amp').map(y => y.value[x.lv - 1])), 4);
+        if (amp !== 1) { const origin = multipliers.includes(point) ? 1 : 0; const p = MOD_POINTS[point]; v = Math.max(p.min, Math.min(p.max, origin + (v - origin) * amp)); }
+      }
+      out.push({ inst, e, v });
     }
     return out;
   }
@@ -227,12 +242,12 @@ function runtime(cfg, content, st0, l20, ports) {
   // ---------- kit actions (§7.2) ----------
   // A timed modifier from a cast is owned by the casting kit (src = its def id): a second cast of the same kit refreshes
   // it, another kit granting the same mod is a separate instance.
-  function kitAction(a, k, d) {
+  function kitAction(a, k, d, durationMul) {
     if (a.kind === 'timedModifier') {
       const m = modDef(a.mod);
-      upsertMod(a.mod, 'skill', k.def, a.lv ?? 1, a.duration ?? (d.duration || null) ?? m.duration ?? null, m.uses ?? null);
+      upsertMod(a.mod, 'skill', k.def, a.lv ?? 1, BA.kitDuration(a.duration ?? (d.duration || null) ?? m.duration ?? null, durationMul, 3600), m.uses ?? null);
       cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill', src: k.def });
-    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, a.n, 'skill', sqDef, pipe());
+    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, a.n ?? Math.max(1, Math.floor(cfg.loadout.referenceTroops * a.fraction)), 'skill', sqDef, pipe());
     else if (a.kind === 'fieldAction') {
       // The cast pre-check (fieldCheck) already admitted it; nothing changed between the check and here.
       const why = BF.fieldAction(ctx, a, false);
@@ -677,7 +692,7 @@ function runtime(cfg, content, st0, l20, ports) {
     const st = S.st, b = st.foes.boss, be = b && S.l2.entity(b.l2);
     return deepFreeze({ tick: st.clock.tick, phase: st.clock.phase, epoch: st.clock.epoch, n: st.squad.n, specials: st.squad.sp.length,
       boss: b ? { def: b.def, phase: b.phase, down: b.down, hp: be ? be.hp / be.maxHp : 0 } : null, offer: st.mode.offer ? st.mode.offer.id : null,
-      hero: st.forces.hero ? { charge: st.forces.hero.charge, ready: st.forces.hero.cd <= 0 } : null });
+      hero: st.forces.hero ? { charge: st.forces.hero.charge, ready: BA.ready(st.forces.hero, ctx.kit(st.forces.hero.def)) } : null });
   }
   function buildResult() {
     const st = S.st, sq = st.squad, byDef = {};
@@ -730,7 +745,7 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const k of cfg.loadout.supports ?? []) BA.spawnSupport(ctx, k);
     for (const k of cfg.loadout.specials) BA.spawnSpecial(ctx, BS.addSpecial(sq, k), k);
     // Kit passives (§7.2): permanent 'kit' instances; a count-limited one ends when its uses run out.
-    for (const [ns, k] of kitDefs()) for (const p of defOf(content, k, ns).passive ?? []) upsertMod(p.mod, 'kit', k, p.lv ?? 1, null, modDef(p.mod).uses ?? null);
+    for (const [, k] of kitDefs()) for (const p of ctx.kit(k).passive ?? []) upsertMod(p.mod, 'kit', k, p.scaleWithLevel ? Math.min(ctx.kitLevel(k), modDef(p.mod).maxLv) : p.lv ?? 1, null, modDef(p.mod).uses ?? null);
     BA.sync(ctx);
     BD.spawnFacilities(ctx);
     BF.gateWindow(ctx); BF.propWindow(ctx); BF.zoneWindow(ctx); BE.spawnWindow(ctx);
@@ -780,7 +795,7 @@ function runtime(cfg, content, st0, l20, ports) {
     // modifiers (BR mods): known, owner, source, level, timer, count, one instance per (mod, owner, src); kit instances are
     // the loadout kit's own passives, skill instances belong to a loadout kit that grants that mod
     need(Array.isArray(st.mods), 'mods', 'array');
-    const kitMods = (k, ns, pick) => pick(defOf(content, k, ns)).map(x => x.mod);
+    const kitMods = (k, ns, pick) => pick(ctx.kit(k)).map(x => x.mod);
     const passives = new Set(kitDefs().flatMap(([ns, k]) => kitMods(k, ns, d => d.passive ?? []).map(m => k + '|' + m)));
     const casts = new Set(kitDefs().flatMap(([ns, k]) => kitMods(k, ns, d => kitActions(d).filter(a => a.kind === 'timedModifier')).map(m => k + '|' + m)));
     const keys = new Set();
@@ -864,8 +879,8 @@ function runtime(cfg, content, st0, l20, ports) {
     need((h === null) === (hid === undefined), 'forces.hero', 'hero iff the loadout has one');
     need(Array.isArray(sup) && sup.length === sids.length && sup.every((x, i) => x.def === sids[i]), 'forces.supports', 'supports differ from the loadout');
     for (const [k, ns, kind] of [...(h ? [[h, 'bhero', 'hero']] : []), ...sup.map(x => [x, 'bsupport', 'support'])]) {
-      const d = defOf(content, k.def, ns);
-      need(k.charge >= 0 && k.charge <= d.chargeMax && k.cd >= 0 && k.cd <= d.cd && k.act >= 0 && k.act <= (d.duration ?? 0) && Number.isSafeInteger(k.uses) && k.uses >= 0 && (d.uses === undefined || k.uses <= d.uses), 'forces.' + kind, kind + ' state');
+      const d = ctx.kit(k.def);
+      need(k.charge >= 0 && k.charge <= d.chargeMax && k.cd >= 0 && k.cd <= d.cd && k.act >= 0 && k.act <= (d.duration ? 600 : 0) && Number.isSafeInteger(k.uses) && k.uses >= 0 && (d.uses === undefined || k.uses <= d.uses), 'forces.' + kind, kind + ' state');
       linked(k, kind, 'forces.' + kind);
     }
     if (h) need(h.def === hid, 'forces.hero', 'hero def differs from the loadout');

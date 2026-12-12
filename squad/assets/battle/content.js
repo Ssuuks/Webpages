@@ -10,8 +10,8 @@ import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
 import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
 import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH } from './geometry.js';
 
-export const BATTLE_RULES_VERSION = 5;
-export const BATTLE_SCHEMA_VERSION = 3;
+export const BATTLE_RULES_VERSION = 6;
+export const BATTLE_SCHEMA_VERSION = 4;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;
 export const MAX_SHOTS = 12;
@@ -50,6 +50,8 @@ export const MOD_POINTS = Object.freeze({
   'gate.reduce': { owner: 'BS', min: 0, max: 1 }, 'move.mul': { owner: 'BS', min: 0, max: 10 },
   'attack.mul': { owner: 'BA', min: 0, max: 1e6 }, 'attack.speed': { owner: 'BA', min: 0, max: 100 },
   'attack.rider': { owner: 'BA', min: 0, max: 0 }, 'attack.profile': { owner: 'BA', min: 0, max: 0 },
+  'kit.charge': { owner: 'BA', min: 0, max: 10 }, 'kit.duration': { owner: 'BA', min: 1, max: 10 },
+  'support.amp': { owner: 'BA', min: 1, max: 2 },
   // CD-E05-B/C rows (same instance/composition rules; each point has one reader at one fixed stage):
   // foe.move      BE R4: foe walking/charge speed *= v (multiplies)      boss.rate  BE R4: boss pattern interval /= v (multiplies)
   // gate.bonus    BF R3: a positive add/mul gate adds v soldiers (adds; BS gain path, cause 'rally')
@@ -86,6 +88,11 @@ export function finiteProduct(values, limit = Number.MAX_VALUE) {
 export const MOVE_MUL_LIMIT = 1e3;
 /** Source kinds a BA contribution may target. */
 export const SOURCE_KINDS = Object.freeze(['body', 'special', 'hero', 'support']);
+const SOURCE_NAMESPACE = Object.freeze({ body: 'bweapon', special: 'bspecial', hero: 'bhero', support: 'bsupport' });
+/** Optional definition-ID filter narrows (never expands) the existing source-kind scope. */
+export function attackSourceMatches(effect, kind, defId) {
+  return effect.src.includes(kind) && (effect.targetIds === undefined || effect.targetIds.includes(defId));
+}
 /** Closed typed kit actions (CD-E03 §7.2). fieldAction is the BF contract (E05-B): BR delegates it to BF. */
 export const KIT_ACTIONS = Object.freeze(['l2Activate', 'timedModifier', 'grantTroops', 'recruitSpecial', 'fieldAction']);
 /** fieldAction kinds (BF): gatePull = the next gate row ahead has its shot-changed cells raised to their cap;
@@ -119,8 +126,12 @@ const battleRules = {
     'loss.revive': { value: perLevel, below: opt(num({ count: true, min: 0 })) }, 'death.guard': { value: perLevel, ...filters },
     'heal.periodic': { value: perLevel }, 'heal.mul': { value: perLevel }, 'gain.mul': { value: perLevel, causes: opt(arr(str, 1, 16)) },
     'gate.reduce': { value: perLevel }, 'move.mul': { value: perLevel },
-    'attack.mul': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4) }, 'attack.speed': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4) },
-    'attack.rider': { ids: arr(str, 1, 10), src: arr(enm(SOURCE_KINDS), 1, 4) }, 'attack.profile': { key: str },
+    'attack.mul': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
+    'attack.speed': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
+    'attack.rider': { ids: arr(str, 1, 10), src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) }, 'attack.profile': { key: str },
+    'kit.charge': { value: perLevel, src: arr(enm(['hero', 'support']), 1, 2), targetIds: opt(arr(str, 1, 32)) },
+    'kit.duration': { value: perLevel, src: arr(enm(['hero', 'support']), 1, 2), targetIds: opt(arr(str, 1, 32)) },
+    'support.amp': { value: perLevel },
     // E05-B/C points (value per level; ranges in MOD_POINTS).
     'foe.move': { value: perLevel }, 'boss.rate': { value: perLevel }, 'gate.bonus': { value: perLevel }, 'field.cross': { value: perLevel },
     'facility.attack': { value: perLevel }, 'facility.dur': { value: perLevel },
@@ -128,7 +139,7 @@ const battleRules = {
   bkitAction: {
     l2Activate: { ability: str, aim: opt(enm(TARGET_POLICIES)) },
     timedModifier: { mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })), duration: opt(num({ min: 0.05, max: 600 })) },
-    grantTroops: { n: num({ count: true, min: 1 }) },
+    grantTroops: { n: opt(num({ count: true, min: 1 })), fraction: opt(num({ min: 0.000001, max: 1 })) },
     recruitSpecial: { special: ref('bspecial') },
     fieldAction: { field: enm(FIELD_ACTIONS), dist: opt(pos(60)) },
   },
@@ -160,6 +171,7 @@ const battleRules = {
 function semanticMod(m, { fail }) {
   m.effects.forEach((e, i) => {
     const p = MOD_POINTS[e.kind], len = e.kind === 'attack.rider' ? e.ids.length : e.value?.length;
+    if (e.targetIds && new Set(e.targetIds).size !== e.targetIds.length) fail('effects.' + i + '.targetIds', 'COMBINATION', 'duplicate target definition ID');
     if (e.kind !== 'attack.profile' && len !== m.maxLv) fail('effects.' + i, 'RANGE', 'one value per level (maxLv ' + m.maxLv + ')');
     for (const v of e.value ?? []) if (v < p.min || v > p.max) fail('effects.' + i + '.value', 'RANGE', e.kind + ' value in [' + p.min + ', ' + p.max + ']');
     // A revive sets N to a whole number of soldiers (troops are integers everywhere, V1-06).
@@ -167,15 +179,22 @@ function semanticMod(m, { fail }) {
   });
 }
 function semanticKit(k, { fail }) {
-  const l2 = k.actions?.filter(a => a.kind === 'l2Activate') ?? [];
+  for (const d of [k, ...(k.defense ? [k.defense] : [])]) {
+  const l2 = kitActions(d).filter(a => a.kind === 'l2Activate');
+  for (const a of kitActions(d)) if (a.kind === 'grantTroops' && ((a.n === undefined) === (a.fraction === undefined))) fail('actions', 'COMBINATION', 'grantTroops needs exactly one of n or fraction');
+  if (d.basic && l2.some(a => a.ability === d.basic.ability)) fail('basic', 'COMBINATION', 'basic and active ability IDs must differ');
   // A cast is atomic: at most one L2 activation, run first; domain actions apply only after it is accepted (§6.9).
   if (l2.length > 1) fail('actions', 'RANGE', 'at most one l2Activate per kit');
-  if (k.auto?.when === 'troopsBelow' && k.auto.frac === undefined) fail('auto.frac', 'REQUIRED', 'troopsBelow needs frac');
+  if (d.auto?.when === 'troopsBelow' && d.auto.frac === undefined) fail('auto.frac', 'REQUIRED', 'troopsBelow needs frac');
+  }
 }
-const kitFields = { label: str, ability: str, chargeMax: pos(1e6), chargePerSec: pos(1e6), cost: pos(1e6), cd: pos(600),
+const kitFields = { label: str, ability: opt(str), chargeMax: pos(1e6), chargePerSec: pos(1e6), cost: pos(1e6), cd: pos(600),
+  basic: opt(obj({ ability: str, aim: opt(enm(TARGET_POLICIES)), visualKey: opt(str) })),
+  power: opt(obj({ attackScale: arr(num({ min: 0, max: 1e6 }), 1, 10), troopInfluence: num({ min: 0, max: 1 }) })),
   actions: opt(arr(rule('bkitAction'), 1, 4)), duration: opt(num({ min: 0, max: 600 })), uses: opt(count1),
   auto: opt(obj({ when: enm(['ready', 'target', 'troopsBelow']), frac: opt(num({ probability: true })) })),
-  passive: opt(arr(obj({ mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })) }), 1, 4)) };
+  passive: opt(arr(obj({ mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })), scaleWithLevel: opt(bool) }), 1, 4)) };
+const modeKitFields = { ...kitFields, defense: opt(obj(kitFields)) };
 
 function semanticWeapon(w, { fail }) {
   const t = w.shotTable;
@@ -267,8 +286,8 @@ export const battleContracts = Object.freeze({
       levels: opt(arr(obj({ ability: opt(str), attackScale: pos(1000) }), 1, MAX_LEVEL - 1)), fallback: opt(count1) } },
     // Hero / support kit (§7.2): resource (charge/cost/cd), act duration, use cap, activation condition, typed actions,
     // passive modifiers. No actions = one l2Activate of `ability` (E04 behaviour). Supports are kits without a manual input.
-    bhero: { fields: kitFields, semantic: semanticKit },
-    bsupport: { fields: kitFields, semantic: semanticKit },
+    bhero: { fields: modeKitFields, semantic: semanticKit },
+    bsupport: { fields: modeKitFields, semantic: semanticKit },
     // Modifier (§7.6): typed contributions per level; duration/uses are the default timer/count of an instance.
     bmod: { fields: { label: str, maxLv: num({ count: true, min: 1, max: MAX_LEVEL }), duration: opt(num({ min: 0.05, max: 3600 })), uses: opt(count1),
       effects: arr(rule('bmodEffect'), 1, 8) }, semantic: semanticMod },
@@ -317,8 +336,10 @@ export function specialLevel(d, lv) {
 export const specialMaxLv = d => 1 + (d.levels?.length ?? 0);
 export const specialAbilities = d => [...new Set([1, ...(d.levels ?? []).map((_, i) => i + 2)].map(lv => specialLevel(d, lv).ability))];
 /** Kit actions (no actions = one l2Activate of the kit ability, E04 behaviour) and the slot abilities of a kit body. */
-export const kitActions = d => d.actions ?? [{ kind: 'l2Activate', ability: d.ability }];
-export const kitAbilities = d => [...new Set([d.ability, ...kitActions(d).filter(a => a.kind === 'l2Activate').map(a => a.ability)])];
+export const kitActions = d => d.actions ?? (d.ability === undefined ? [] : [{ kind: 'l2Activate', ability: d.ability }]);
+export const kitAbilities = d => [...new Set([d.ability, d.basic?.ability, ...kitActions(d).filter(a => a.kind === 'l2Activate').map(a => a.ability)].filter(x => x !== undefined))];
+export const kitForMode = (d, mode) => mode === 'defense' && d.defense ? d.defense : d;
+const kitVariants = d => [d, ...(d.defense ? [d.defense] : [])];
 /** S3 rider applicability (BA): only on hostile damage slots with an attack type, never repeating an own effect. */
 export function riderApplies(l2, abilityId, effectId) {
   const a = l2.require('l2ability', abilityId).data;
@@ -430,25 +451,34 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     if (x.data.policy === 'targeted' && !x.data.select) fail('bspecial', x.id, 'select', 'targeted special needs a policy');
   }
   const maxLv = id => b.require('bmod', id).data.maxLv;
-  for (const ns of ['bhero', 'bsupport']) for (const x of b.list(ns)) {
-    for (const a of kitAbilities(x.data)) ab(ns, x.id, 'actions', a);
-    for (const a of kitActions(x.data)) if (a.kind === 'timedModifier' && (a.lv ?? 1) > maxLv(a.mod)) fail(ns, x.id, 'actions', 'level above ' + a.mod + ' maxLv');
-    for (const p of x.data.passive ?? []) if ((p.lv ?? 1) > maxLv(p.mod)) fail(ns, x.id, 'passive', 'level above ' + p.mod + ' maxLv');
+  for (const ns of ['bhero', 'bsupport']) for (const x of b.list(ns)) for (const d of kitVariants(x.data)) {
+    for (const a of kitAbilities(d)) ab(ns, x.id, 'actions', a);
+    if (d.basic) {
+      const a = ab(ns, x.id, 'basic', d.basic.ability);
+      if (ns !== 'bhero' || a.filter !== 'hostile' || !a.attackType) fail(ns, x.id, 'basic', 'only heroes may have hostile basic attack');
+      if (['target','point'].includes(a.targeting.mode) && d.basic.aim === undefined) fail(ns, x.id, 'basic.aim', 'target/point requires aim policy');
+    }
+    for (const a of kitActions(d)) if (a.kind === 'timedModifier' && (a.lv ?? 1) > maxLv(a.mod)) fail(ns, x.id, 'actions', 'level above ' + a.mod + ' maxLv');
+    for (const p of d.passive ?? []) if ((p.lv ?? 1) > maxLv(p.mod)) fail(ns, x.id, 'passive', 'level above ' + p.mod + ' maxLv');
   }
   // S3 riders: every (allied hostile damage slot, rider) pair the BA filter can produce must pass the L2 admission, so a
   // modifier change never fails at run time. Probed once on a throwaway L2 session (L2 owns the rule; no copy here).
-  const allied = new Set([...b.list('bweapon').flatMap(w => weaponAbilities(w.data)), ...b.list('bspecial').flatMap(x => specialAbilities(x.data)),
-    ...['bhero', 'bsupport'].flatMap(ns => b.list(ns).flatMap(x => kitAbilities(x.data)))]);
+  const allied = SOURCE_KINDS.flatMap(kind => b.list(SOURCE_NAMESPACE[kind]).map(x => ({ kind, id: x.id,
+    abilities: kind === 'body' ? weaponAbilities(x.data) : kind === 'special' ? specialAbilities(x.data) : kitVariants(x.data).flatMap(kitAbilities) })));
   const profileKeys = new Set(b.list('bweapon').flatMap(w => (w.data.profiles ?? []).map(p => p.key)));
   let probe = null;
   for (const m of b.list('bmod')) for (const e of m.data.effects) {
     if (e.kind === 'attack.profile' && !profileKeys.has(e.key)) fail('bmod', m.id, 'effects', 'no weapon has profile ' + e.key);
+    if (e.targetIds) for (const id of e.targetIds) {
+      if (!e.src.some(kind => b.get(SOURCE_NAMESPACE[kind], id))) fail('bmod', m.id, 'effects.targetIds', 'unknown or out-of-scope target definition ' + id);
+    }
     if (e.kind !== 'attack.rider') continue;
+    const selected = new Set(allied.filter(x => attackSourceMatches(e, x.kind, x.id)).flatMap(x => x.abilities));
     for (const r of e.ids) {
       const ef = c.get('l2effect', r);
       if (!ef) fail('bmod', m.id, 'effects', 'unknown L2 effect ' + r);
       if (ef.data.trigger !== 'hit' && ef.data.trigger !== 'kill') fail('bmod', m.id, 'effects', 'rider trigger hit|kill: ' + r);
-      for (const a of allied) {
+      for (const a of selected) {
         if (!riderApplies(c, a, r)) continue;
         probe ??= createL2Session({ catalog: c, affinity, seed: 1 });
         try {
@@ -518,8 +548,8 @@ export function requiredAhead(content, stage, loadout, squadZ = 0) {
   const reach = id => abilityReach(content.l2, id), def = (ns, id) => content.battle.require(ns, id).data;
   let need = Math.max(...weaponAbilities(def('bweapon', loadout.weapon)).map(reach));
   for (const k of loadout.specials) for (const a of specialAbilities(def('bspecial', k))) need = Math.max(need, reach(a));
-  if (loadout.hero !== undefined) for (const a of kitAbilities(def('bhero', loadout.hero))) need = Math.max(need, reach(a));
-  for (const k of loadout.supports ?? []) for (const a of kitAbilities(def('bsupport', k))) need = Math.max(need, reach(a));
+  if (loadout.hero !== undefined) for (const a of kitVariants(def('bhero', loadout.hero)).flatMap(kitAbilities)) need = Math.max(need, reach(a));
+  for (const k of loadout.supports ?? []) for (const a of kitVariants(def('bsupport', k)).flatMap(kitAbilities)) need = Math.max(need, reach(a));
   // Barricade / restore facilities have no L2 source (no ability): nothing of theirs reaches ahead (E05-C).
   for (const f of loadout.facilities) { const a = def('bfacility', f.def).ability; if (a !== undefined) need = Math.max(need, f.z - squadZ + reach(a)); }
   // A rider cast follows from the struck body, already inside the reach above: any catalog rider can be activated by
