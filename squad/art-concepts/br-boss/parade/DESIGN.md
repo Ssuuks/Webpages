@@ -34,7 +34,11 @@ v01: 다층 꽃수레에 장막과 스피커를 얹고 전구 얼굴을 차체 �
 
 ![v02 크게 뒤틀린 최종 외피](parade-final-boss-v02.webp)
 
-v02: v01의 조형을 같은 축제 구조물의 더 거대한 비대칭 형태로 확장했다. 휘어진 기둥, 파손된 난간과 바퀴, 늘어진 장막, 커진 불길과 균열이 특징이다. 다섯 스피커·전구 미소·매달린 곰곰이·꽃·바퀴는 유지. 양측 장식 가면은 v02에서 생략됐다. 사용자 최종 채택 대기. v01은 사용자 호평에 따라 보존하며, 최종 외피의 실제 채택/장면 매핑은 후속 결정으로 남긴다.
+v02: v01의 조형을 같은 축제 구조물의 더 거대한 비대칭 형태로 확장했다. 휘어진 기둥, 파손된 난간과 바퀴, 늘어진 장막, 커진 불길과 균열이 특징이다. 다섯 스피커·전구 미소·매달린 곰곰이·꽃·바퀴는 유지. 양측 장식 가면은 v02에서 생략됐다. 사용자 후속 요청에 따라 괴물성을 강화한 v03으로 발전. v02는 비교 이력으로 보존한다.
+
+![v03 기괴한 나선형 최종 외피](parade-final-boss-v03.webp)
+
+v03: 사용자 요청에 따라 일본 초현실 공포 만화의 일반적 모티브(반복·나선·불균형·과도한 미소)를 참고하되 기존 작품의 등장괴물이나 그림을 복제하지 않았다. 크기가 다른 전구 눈, 나선형 스피커 내부·바퀴, 가면의 과장된 웃음, 늘어난 전구 미소를 중심으로 동일한 수레의 괴물성을 강화했다. 5개 스피커·꽃·바퀴·줄에 매달린 곰곰이 탈 및 따뜻한 색감은 유지. v01 보존, v03 최종 사용자 채택 대기. 새로운 인격이나 단계/규칙을 정하지 않는다.
 
 ## 공개 가드
 
@@ -56,3 +60,8 @@ Expand the architecture like a majestic warped carnival proscenium: layered vint
 ### 최종 외피 별도 시안
 undefined
 
+
+
+### v03 기괴화
+Create a drastically new, more disturbing FINAL BOSS concept using the reference as identity, not a simple damage edit. Original Japanese surreal horror manga and grotesque folk-monster motifs: uncanny multiplicity, claustrophobic spiral repetition, radically distorted proportions, absurdly wide fixed grins, a festive object with the presence of something alive, unsettling ink-like textures. Do not copy any existing manga monster or specific art. Keep the same game's richly painterly anime RPG color rendering.
+A monstrous, enormous corrupted parade float at an abandoned amusement park at night. Make it truly look like an impossible carnival abomination, not a beautiful cart with extra fire. The entire original vehicle has twisted into a towering crooked, hunched, asymmetric structure made of its own stretched lacquered wood, warped gilded metal and ripped dusty rose theater fabric, almost crawling on its huge deformed wheels; it resembles a monstrous mobile stage, no actual limbs or biological flesh. ORIGINAL iconic face still the focus: giant dark plum enamel faceplate pulled into an impossibly long, lopsided, sickening yet friendly crescent smile made from glowing yellow individual bulbs, not teeth; one huge spiraling concentric incandescent eye and one much smaller offset bulb eye, the eyes remain fixtures. Curving rows of extra tiny bulbs repeat like a hall of mirrors along the bent faceplate, atmospheric dark apertures and impossible curvature; sharp silhouettes of warped ornament, wheel spokes spiraling like involuted patterns, brass ribbons stretching outward in knotlike tentacular loops made of actual bent metal not meat. Some of the side carnival masks have been fused into distorted decorative masks with unnaturally long smiling painted mouths, no real people. MASSIVE five original tarnished brass horn loudspeakers twist grotesquely from its crown, like crooked ceremonial chimneys with spiralling interior rims, loudspeaker shapes recognizable and exactly five. Center a SINGLE small original caramel plush bear mascot with matte black button eyes, cream muzzle, pink bow tie, stitched smile, heart patch suspended by taut crossed marionette cords high inside the stage, one hand waving, dangling limply and wrong; still a closed opaque nonhuman costume. No human identity or other entities. Existing flowers, ribbons, wheels, smoked golden lamps and dusty red/pink/cream fabric remain visible; selectively burning thorn-like rose garlands, purple ash, localized violet fissures, warm gold bulbs still lovely and cheerful against dark indigo night. Mood: claustrophobic, unsettling supernatural manga monster, surreal tragedy of compulsory happiness; the worst thing is that its smile is still welcoming. More grotesque and threatening by fundamental shape change, not black fog or mere aging. Use sharp fine dark hatching, expressive texture, rich painterly antique gold color, strong readable composition and full-body far enough to fit all horns and wheels. No gore, blood, exposed flesh, victim, skeleton, human face, humanoid boss, hidden pilot, new core, guns, teeth, tank, text, or UI. Single full-figure concept, no side-by-side comparison.

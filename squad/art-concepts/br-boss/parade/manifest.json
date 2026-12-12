@@ -6,7 +6,7 @@
   "scope": "normal parade float concept plus two corrupted outer shell illustrations of same entity; no new mechanics or production sprites",
   "sourceCommit": "13dbb09298028708dc37479c1a4111f94c7166b8",
   "sourceCanon": "squad/work/base-remaster/bosses/parade.md",
-  "designStatus": "v01_retained_v02_pending_user_selection",
+  "designStatus": "v01_retained_v03_pending_user_selection",
   "adoptedDesignSlots": 0,
   "independentDeliveryCount": 0,
   "productApplied": false,
@@ -165,16 +165,59 @@
       "sceneIDs": [],
       "visibility": "authoring-only; C2-P06 exclusive concept",
       "spoiler": "No C1 reveal, human face, new dialogue, survival, driver, separate persona or exposed core.",
-      "reviewStatus": "visual checks passed; user final selection pending",
+      "reviewStatus": "historical comparison; user requested more grotesque alternative",
+      "adoptionStatus": "superseded_candidate",
+      "deliveryStatus": "standalone representative concept only; no production sprite or runtime mapping",
+      "productApplied": false
+    },
+    {
+      "assetId": "br_bv_parade_final_boss_v03",
+      "character": "parade",
+      "productId": "boss_parade",
+      "purpose": "surreal grotesque final outer shell concept",
+      "path": "squad/art-concepts/br-boss/parade/parade-final-boss-v03.webp",
+      "convertedPath": "squad/art-concepts/br-boss/parade/parade-final-boss-v03.webp",
+      "dimensions": {
+        "width": 1199,
+        "height": 1312
+      },
+      "bytes": 845540,
+      "sha256": "4d1bba0d971b2ebba3501bf3fdee1106ddc23fb466a7f5f7940ecf63e5022c5e",
+      "gitBlobSha": "c062663d6b09133c26aa3bf748e76bf88c1a75bf",
+      "originalPath": "generated_images/exec-b0ca0001-93b1-49f8-88ed-e069b634028b.png",
+      "originalBytes": 3567486,
+      "originalSha256": "cf507378f21cceb9724437282cb99243d0207c3e7a51f643fabe7686d45f07fe",
+      "originalStatus": "full-resolution ImageGen PNG retained in generation session; not committed to GitHub",
+      "convertedStatus": "WebP quality 95, decoded and hash verified",
+      "sourceStatus": "new ImageGen standalone concept",
+      "appearanceReference": [
+        "squad/art-concepts/br-boss/parade/parade-final-boss-v02.webp",
+        "squad/art-concepts/br-boss/gomgom/gomgom-normal-mascot-v01.webp"
+      ],
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "grossly skewed incandescent smile, mismatched spiral eyes, warped carnival masks",
+      "pose": "warped, asymmetric mobile stage with twisted spiral wheels and horns",
+      "props": [
+        "five brass horn speakers",
+        "flower garlands",
+        "two visible wheels",
+        "single cord-suspended waving mascot"
+      ],
+      "outfit": "rose and cream painted wood/enamel, ornate gilt trim, torn fabric; localized purple fissures",
+      "sceneIDs": [],
+      "visibility": "authoring-only; C2-P06 exclusive concept",
+      "spoiler": "No C1 reveal, human face, new dialogue, survival, driver, separate persona or exposed core.",
+      "reviewStatus": "visual check passed; grotesque revision requested by user; final adoption pending",
       "adoptionStatus": "candidate",
       "deliveryStatus": "standalone representative concept only; no production sprite or runtime mapping",
       "productApplied": false
     }
   ],
   "hold": [
-    "User final selection of v02; actual scene/runtime mapping",
+    "User final selection of v03; actual scene/runtime mapping",
     "No independent parade SVG exists on pinned main; procedural source and screenshots directly checked",
     "Production sprites and mobile validation deferred"
   ],
-  "conceptStatus": "Two standalone illustrations, one user-retained, second candidate; final adoption separate from production application."
+  "conceptStatus": "v01 retained by user, v02 historical comparison, v03 final boss candidate awaiting user decision; product not applied."
 }
