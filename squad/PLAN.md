@@ -18,7 +18,7 @@
 | CD-E05-A | 아군 전투 엔진: BS 손실 파이프라인·회복/획득, 특수병 명단·레벨, 영웅·지원 kit, Modifier 기여점, 공격 능력 조립 | 엔진 | E04(#312) | 완료 — [#315](https://github.com/Ssuuks/Webpages/pull/315) 머지(`10b2d7c`). 독립 검토 V1·V2 보완 후 머지. 미승인 제안 U-1~U-3은 총괄·E06. 제품 미연결 | [E05-A 인수](work/combat-design/CD-E05-A-HANDOFF.md) |
 | CD-E05-B | 적·보스·환경 도메인 | 엔진 | E05-A | 완료 — [#324](https://github.com/Ssuuks/Webpages/pull/324) 머지. 장교 원천 유형별 상태 그룹, 접촉/사망 사건 분리 등 최종 계약 인수. 콘텐츠 E06-C | [E05-B/C 인수](work/combat-design/CD-E05-BC-HANDOFF.md) |
 | CD-E05-C | 시설 8종 및 공동 회복 명부 | 엔진 | E05-A | 완료 — [#324](https://github.com/Ssuuks/Webpages/pull/324) 머지. 콘텐츠 E06-D1 | [E05-B/C 인수](work/combat-design/CD-E05-BC-HANDOFF.md) |
-| CD-E06 | 전투 콘텐츠 재설계·production catalog 등록 | 엔진/총괄 | E05 | 착수 — E06-0 공통 계약/작업판, AB·C·D1 병렬, D2는 AB/D1 이후, T 통합. 기존 237행 + FOE §5 전수 인수 | [실행 계약·담당 프롬프트](work/combat-design/CD-E06-EXECUTION.md), [작업판](work/combat-design/CD-E06-WORKBOARD.md) |
+| CD-E06 | 전투 콘텐츠 재설계·production catalog 등록 | 엔진/총괄 | E05 | 통합 Draft/HOLD — D1→AB 영웅 11인→D2→T, 237+12행 추적. 승인 필요 차이·독립 검증 전 완료 아님 | [실행 계약·담당 프롬프트](work/combat-design/CD-E06-EXECUTION.md), [작업판](work/combat-design/CD-E06-WORKBOARD.md), [T 자체 검증·HOLD](work/combat-design/CD-E06-T-RESULT.md) |
 | CD-E07 | 제품 단일 경로 cutover·중복 B01~05 제거 | 엔진/UX | E06 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-E08 | 구조·기능·결정론·실제 플레이/성능 독립 검증 및 AR 인계 | 테스트/총괄 | E07 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-BAL | 최종 수치·성장·난이도 밸런싱 | 설계/엔진 | AR 구조 및 실제 콘텐츠 통합, 별도 승인 | 보류 (E08 선행 아님) | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |

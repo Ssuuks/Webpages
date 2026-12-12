@@ -10,9 +10,9 @@ import * as fac from '../../assets/catalog/battle-facilities.js';
 import * as growth from '../../assets/catalog/battle-growth.js';
 const layers=[ab,field,foes,fac,growth];
 const c=await assembleBattleContent({profile:'product',l2:[...l2,...layers.flatMap(p=>p.l2)],battle:layers.flatMap(p=>p.battle),affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-d1'}});
-const make=(facilities,foes=[])=>createBattle({content:c,config:{
+const make=(facilities,foes=[],additionalStage={})=>createBattle({content:c,config:{
   seed:42,runId:'d1',squad:'bsquad:main',mode:{win:'none'},
-  stage:{speed:0,rows:[],foes,props:[],window:{ahead:90,back:4}},
+  stage:{speed:0,rows:[],foes,props:[],window:{ahead:90,back:4},...additionalStage},
   loadout:{specials:[],facilities,specialCap:4},
 }});
 const f=(id,rest={})=>({def:'bfacility:'+id,x:0,z:1,...rest});
@@ -29,12 +29,14 @@ test('D1 all eight facilities compile; level and inactive state preserved; real 
 for(const id of ['tower','mg_tower','mortar']) test('D1 '+id+' applies real damage to a foe',()=>{
   const b=make([f(id)],[row(3,14)]);run(b,180);assert.ok(entry(b).c.acts>0);assert.ok(entry(b).c.damage>0);
 });
-test('D1 lamp slows foes; magazine applies body attack-speed status',()=>{
+test('D1 lamp slows foes; magazine increases actual body shots',()=>{
  const a=make([f('lamp')],[row(3,9)]), b=make([],[row(3,9)]);run(a,45);run(b,45);
  const z=t=>t.l2view().entity(t.state().foes.active[0].l2).z;
  assert.ok(z(a)>z(b));
- const s=make([f('magazine')]);run(s,840);
+ const target=[row(4.5,14,'thief')];
+ const s=make([f('magazine')],target), o=make([],target);run(s,840);run(o,840);
  assert.equal(s.l2view().entity(s.state().forces.body.l2).attackSpeed,1.2,JSON.stringify(entry(s)));assert.ok(entry(s).c.acts>0);
+ const shots=t=>t.l2view().ledger()[t.state().forces.body.l2].shots;assert.ok(shots(s)>shots(o),JSON.stringify([shots(s),shots(o)]));
 });
 test('D1 attack upgrades compose on the actual body with exact factors',()=>{
  const b=make([]),base=b.state().forces.body.atk;
@@ -57,4 +59,18 @@ for(const id of ['bell','infirmary'])test('D1 '+id+' returns actual eligible los
  assert.equal(b.state().squad.ledger.gained,0);
  assert.equal(b.state().squad.ledger.healed,entry(b).c.healed);
  assert.ok(entry(b).c.healed<=b.state().squad.ledger.lost);
+});
+
+test('D1 limited Ward stops only the first fire loss and preserves independent cause charges',()=>{
+ const stage={zones:[{def:'bzone:fire',x0:-2,x1:2,z0:-1,z1:4}]};
+ const bare=make([],[],stage), ward=make([],[],stage);
+ const ids=growth.bindings['relic:ward'];
+ assert.ok(ward.command({kind:'setMods',add:ids.map(mod=>({mod,src:'relic:ward'}))}).ok);
+ run(bare,39);run(ward,39);
+ assert.ok(bare.state().squad.ledger.lost>1);
+ assert.equal(bare.state().squad.ledger.lost-ward.state().squad.ledger.lost,1);
+ const mods=ward.state().mods;
+ assert.ok(!mods.some(m=>m.mod.endsWith('ward-fire')));
+ assert.equal(mods.find(m=>m.mod.endsWith('ward-saw')).uses,2);
+ assert.equal(mods.find(m=>m.mod.endsWith('ward-spit')).uses,1);
 });

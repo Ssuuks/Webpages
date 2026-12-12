@@ -103,7 +103,12 @@ const mods=[];
 export const bindings = {};
 const add=(key,modsEffects,extra,product=key)=>{const d=b(key.replace(':','-'),modsEffects,extra);mods.push(d);bindings[product]=[d.id];return d.id;};
 for(let i=0;i<types.length;i++) for(let j=0;j<2;j++) add('evo'+(j+1)+':'+types[i],ammoRows[i][j]);
-for(const [key,levels] of Object.entries(enhancement)) for(let i=0;i<2;i++) add('enh:'+key+'.'+(i?'legend':'rare'),levels[i]);
+// A materially different candidate is not part of the selectable release set.
+const heldLegend = new Set(['flame','rifle','medic']);
+for(const [key,levels] of Object.entries(enhancement)) for(let i=0;i<2;i++) {
+  if(i&&heldLegend.has(key))continue;
+  add('enh:'+key+'.'+(i?'legend':'rare'),levels[i]);
+}
 for(const [key,,effects] of combo) if(effects.length)add('combo:'+key,effects);
 bindings['combo:pierceBurst']=['bmod:ally-ammo-pierce','bmod:ally-ammo-burst'];
 export const combos=Object.fromEntries(combo.map(([key,need,effects,active,note])=>[key,{

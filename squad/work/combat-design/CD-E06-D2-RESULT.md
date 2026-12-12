@@ -62,7 +62,7 @@
 | enh:rocket.rare | 등록 | enh:rocket.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:rocket.legend | 등록/대안 | enh:rocket.legend | 자탄 다섯 오브젝트 대신 근접 범위 추가 피해 |
 | enh:flame.rare | 등록/대안 | enh:flame.rare | 지대 위 위치 판정 대신 화염병 속도 |
-| enh:flame.legend | HOLD/대안 | enh:flame.legend | 방호 대신 장판 명중 시 좁은 불씨; 실질 변경 HOLD |
+| enh:flame.legend | HOLD/대안 미등록 | E06/G02 | 지대 위 접촉 방호 조건 미지원; 방호 아닌 좁은 불씨 대안은 활성 미등록 |
 | enh:shock.rare | 등록 | enh:shock.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:shock.legend | 등록/대안 | enh:shock.legend | 적은 확률의 일반 적 정지, 보스 제외 |
 | enh:acid.rare | 등록 | enh:acid.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
@@ -70,10 +70,10 @@
 | enh:cure.rare | 대체 | enh:execute.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:cure.legend | 대체 | enh:execute.legend | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:rifle.rare | 등록 | enh:rifle.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
-| enh:rifle.legend | HOLD/대안 | enh:rifle.legend | 대상 누적 대신 동일 무기 전력 상승; 실질 변경 HOLD |
+| enh:rifle.legend | HOLD/대안 미등록 | E06/G02 | 대상별 누적 조건 미지원; 단순 총기 전력 상승 대안은 활성 미등록 |
 | enh:shotgun.rare | 등록/대안 | enh:shotgun.rare | 레인 기반 탄 분포와 전력; 펠릿 수 제한 유지 |
 | enh:shotgun.legend | 등록 | enh:shotgun.legend | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:marksman.rare | 등록/대안 | enh:marksman.rare | 추가 조준폭 대신 전력; 구 조준폭 제한 없음 |
 | enh:marksman.legend | 등록 | enh:marksman.legend | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:medic.rare | 등록/대안 | enh:medic.rare | 회복 시 차례 당김 대신 공격/회복 주기 감소 |
-| enh:medic.legend | HOLD/대안 | enh:medic.legend | 비상 회복 대신 공동 명부 지속 회복; 실질 변경 HOLD |
+| enh:medic.legend | HOLD/대안 미등록 | E06/G02 | 구간 기준량 아래 단발 회복 계약 필요; 상시 명부 회복 대안은 활성 미등록 |

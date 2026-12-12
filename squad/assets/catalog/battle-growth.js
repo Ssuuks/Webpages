@@ -11,7 +11,6 @@ const one = (kind,value,extra={}) => ({kind,value:[value],...extra});
 const hazards = ['saw','fire','rock','mine'];
 const rows = [
   ['relic:boots',[one('move.mul',1.25)]],
-  ['relic:ward',[one('loss.reduce',1,{causes:['saw']})],{uses:2}],
   ['relic:guard',[one('death.guard',1,{threat:'heavy'})],{uses:3}],
   ['mutation:rush',[{kind:'foe.move',value:[1.3,1.5]}]],
   ['upgrade:fire',[attack('attack.mul',lv(n=>1+0.05*n))]],
@@ -22,10 +21,14 @@ const rows = [
   ['equipment:sandbag',[one('loss.reduce',0.05)]],
   ['cons:ammo',[attack('attack.mul',[1.05,1.10])]],
 ];
+// Finite guards consume a use in loss.evade. loss.reduce is not a consuming point.
+const ward=['saw','spit','fire','rock','mine'].map(cause=>def('relic:ward-'+cause,
+  [one('loss.evade',1,{causes:[cause]})],{uses:cause==='saw'?2:1}));
 export const l2 = [];
-export const battle = rows.map(([id, effects,opts])=>def(id,effects,opts));
+export const battle = [...rows.map(([id, effects,opts])=>def(id,effects,opts)),...ward];
 export const bindings = {
   ...Object.fromEntries(rows.map(([id],i)=>[id,[battle[i].id]])),
+  'relic:ward':ward.map(x=>x.id),
   'guardclass:sniper':['bspecial:sniper'],
   'guardclass:heavy':['bspecial:rocket'],
   'guardclass:engineer':['bfacility:barricade'],
