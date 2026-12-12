@@ -441,7 +441,7 @@ test('E04-O2 compound command: individually valid parts exceeding the cap togeth
   assert.deepEqual({ ok: r.ok, reason: r.reason, index: r.index }, { ok: false, reason: 'special-cap', index: 1 });
   assert.equal(bt.digest(), d); assert.equal(JSON.stringify(bt.checkpoint()), cp);
   assert.equal(bt.facts().phase, 'offer'); assert.equal(bt.facts().specials, 0);
-  for (const [cmd, reason] of [[{ kind: 'grantTroops', n: -1 }, 'bad-n'], [{ kind: 'setMods' }, 'unsupported-e05'], [{ kind: 'reroll' }, 'unsupported-e05'], [{ kind: 'nope' }, 'unknown-command'], [{ kind: 'setWeapon', weapon: 'bweapon:nope' }, null], [{ kind: 'beginSegment', stage: { speed: -1 } }, null]]) {
+  for (const [cmd, reason] of [[{ kind: 'grantTroops', n: -1 }, 'bad-n'], [{ kind: 'setMods' }, 'bad-mods'], [{ kind: 'setFront' }, 'unsupported-e05'], [{ kind: 'reroll' }, 'unsupported-e05'], [{ kind: 'nope' }, 'unknown-command'], [{ kind: 'setWeapon', weapon: 'bweapon:nope' }, null], [{ kind: 'beginSegment', stage: { speed: -1 } }, null]]) {
     const x = bt.command(cmd);
     assert.equal(x.ok, false);
     if (reason) assert.equal(x.reason, reason);

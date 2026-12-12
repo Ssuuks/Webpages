@@ -1,4 +1,4 @@
-// CD-E04 BR — Battle Runtime (CD-E03 §3~5, §6.1~6.10, §6.13, §10). Session create/restore, the fixed tick order
+// CD-E04/E05-A BR — Battle Runtime (CD-E03 §3~5, §6.1~6.10, §6.13, §10). Session create/restore, the fixed tick order
 // R0..R10 with consumption barriers C1/C1b/C2/C3/follow-up rounds/R10, typed atomic commands, checkpoints.
 // Owns clock/phase/epoch, rng streams, domain ids, registry/tombstones, deferred/pendingFacts, stats and the L2 handle.
 // Domain modules (BS/BA/BE/BF/BD) never import each other; BR calls them in order with one ctx. Not wired into the
@@ -8,7 +8,7 @@ import { EDGE } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session } from './l2/engine.js';
-import { BATTLE_RULES_VERSION, variantId, shotTierOf, admitSwap, requiredAhead } from './content.js';
+import { BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, MOD_OWNERS } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
@@ -16,7 +16,7 @@ import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
 
-export const BATTLE_STATE_VERSION = 1;
+export const BATTLE_STATE_VERSION = 2;
 /** Follow-up rounds per tick after C3 (§5 R8, provisional). Remaining follow-ups go to deferred[]. */
 export const FOLLOW_MAX = 4;
 /** Event activations per tick (deferred at R6a + follow-up rounds; §6.13 budget, provisional). */
@@ -31,8 +31,9 @@ const ATTRIBUTED = new Set(['damage', 'heal', 'kill', 'port']);
 const COMMANDS = {
   choose: ['offer'], grantTroops: ['run', 'arena', 'offer'], setWeapon: ['run', 'arena', 'offer'], addSpecial: ['run', 'arena', 'offer'],
   beginSegment: ['run', 'offer'], enterArena: ['run', 'offer'], abort: ['run', 'arena', 'offer'], openOffer: ['run', 'arena'],
-  // Closed set from §4.3; these are E05 (no modifier pipeline / front / special levels yet) and reject explicitly.
-  setMods: [], setFront: [], levelSpecial: [], reroll: [],
+  setMods: ['run', 'arena', 'offer'], levelSpecial: ['run', 'arena', 'offer'],
+  // Closed set from §4.3; the defence front (G03) and card reroll (G02) are not engine work of E05-A and reject explicitly.
+  setFront: [], reroll: [],
 };
 const bad = (f, m) => { throw new ValidationError(f, m); };
 const STATE_KEYS = ['clock', 'squad', 'field', 'foes', 'forces', 'raidFac', 'mods', 'mode', 'stats', 'rng', 'nextId', 'deferred', 'pendingFacts', 'registry', 'tombstones', 'diagnostics'].sort().join(',');
@@ -85,9 +86,12 @@ function admitConfig(c, content) {
   if (l.specials.length > l.specialCap) bad('config.loadout.specials', 'exceeds specialCap');
   l.specials.forEach(k => defOf(content, k, 'bspecial'));
   l.facilities.forEach(f => { defOf(content, f.def, 'bfacility'); if (!Number.isFinite(f.x) || !Number.isFinite(f.z)) bad('config.loadout.facilities', 'x/z'); });
+  if (new Set(l.specials).size !== l.specials.length) bad('config.loadout.specials', 'one roster entry per special kind (levels, not copies)');
   if (l.hero !== undefined) defOf(content, l.hero, 'bhero');
+  if (l.supports !== undefined && (!Array.isArray(l.supports) || l.supports.length > 4 || new Set(l.supports).size !== l.supports.length)) bad('config.loadout.supports', 'up to 4 distinct supports');
+  (l.supports ?? []).forEach(k => defOf(content, k, 'bsupport'));
   // §6.1 / V1-04: the activation window covers the longest allied reach so a dormant body never hides a hittable target.
-  const need = requiredAhead(content, s, { weapon: sq.weapon, specials: l.specials, hero: l.hero, facilities: l.facilities }, 0);
+  const need = requiredAhead(content, s, { weapon: sq.weapon, specials: l.specials, hero: l.hero, supports: l.supports, facilities: l.facilities }, 0);
   if (!(s.window.ahead >= need)) bad('config.stage.window', 'ahead ' + s.window.ahead + ' < required ' + need);
   return deepFreeze(clone(c));
 }
@@ -105,7 +109,7 @@ export function createBattle({ config, content, ports = {} }) {
   const st = {
     clock: { tick: 0, t: 0, phase: 'run', endT: 0, cause: null, epoch: 0 },
     squad: BS.createSquad(sqDef, 0, 0),
-    field: BF.createField(), foes: BE.createFoes(), forces: { body: null, hero: null, sources: [] }, raidFac: { list: [] },
+    field: BF.createField(), foes: BE.createFoes(), forces: { body: null, hero: null, supports: [], sources: [] }, raidFac: { list: [] },
     mods: [], mode: { offer: null, reached: false }, stats: { damage: {}, kills: {}, healing: {}, events: 0 },
     rng: { ai: rng('ai'), field: rng('field'), squad: rng('squad') }, nextId: 1, deferred: [], pendingFacts: [], registry: {}, tombstones: {},
     diagnostics: { droppedDeferred: 0, saturated: 0, ignoredTerminalCmds: 0, hookRejected: 0, rootFallback: 0 },
@@ -146,14 +150,95 @@ function runtime(cfg, content, st0, l20, ports) {
     link: (l2id, rec) => { S.st.registry[l2id] = rec; },
     drop: l2id => { S.l2.remove(l2id); tomb(l2id); },
     cue: c => cues.push(c),
+    at: point => contributions(point),
+    kitPrecheck: actions => kitPrecheck(actions),
+    kitAction: (a, k, d) => kitAction(a, k, d),
   };
+  // ---------- modifiers (§7.6): instances {mod, owner, lv, left, uses} in BR `mods`; pipelines are derived per read ----------
+  const modDef = id => content.battle.require('bmod', id).data;
+  const ownerIx = o => MOD_OWNERS.indexOf(o);
+  /** Contributions of a point in the fixed order: bmod declaration order, then owner order, then effect order. */
+  function contributions(point) {
+    const out = [];
+    const list = [...S.st.mods].sort((a, b) => content.modOrder[a.mod] - content.modOrder[b.mod] || ownerIx(a.owner) - ownerIx(b.owner));
+    for (const inst of list) for (const e of modDef(inst.mod).effects) {
+      if (e.kind !== point) continue;
+      out.push({ inst, e, v: e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1] });
+    }
+    return out;
+  }
+  /** A count-limited contribution fired: one use; the instance ends at zero. */
+  function useMod(inst) {
+    inst.uses--;
+    if (inst.uses <= 0) { S.st.mods = S.st.mods.filter(x => x !== inst); cues.push({ kind: 'modEnd', mod: inst.mod, owner: inst.owner, why: 'uses' }); }
+  }
+  function upsertMod(mod, owner, lv, left, uses) {
+    const cur = S.st.mods.find(x => x.mod === mod && x.owner === owner);
+    // Re-adding refreshes the timer and count and keeps the higher level (no stacking of one mod per owner).
+    if (cur) { cur.lv = Math.max(cur.lv, lv); cur.left = left; cur.uses = uses; return cur; }
+    const inst = { mod, owner, lv, left, uses };
+    S.st.mods.push(inst);
+    return inst;
+  }
+  /** R5 domain timers of timed modifiers (§6.6: not L2 statuses). */
+  function tickMods() {
+    for (const inst of [...S.st.mods]) {
+      if (inst.left === null) continue;
+      inst.left = Math.max(0, inst.left - DT);
+      if (inst.left <= 1e-9) { S.st.mods = S.st.mods.filter(x => x !== inst); cues.push({ kind: 'modEnd', mod: inst.mod, owner: inst.owner, why: 'time' }); }
+    }
+  }
+  /** BS stage pipe: contributions + BD loss links (§7.1 stages 4/5). */
+  const pipe = () => ({ at: contributions, use: useMod, tick: S.st.clock.tick, absorb: (u, k) => BD.absorbLoss(ctx, u, k), onLoss: (u, r, p) => BD.onSquadLoss(ctx, u, r, p) });
+  // ---------- kit actions (§7.2) ----------
+  function kitPrecheck(actions) {
+    const timed = actions.filter(a => a.kind === 'timedModifier');
+    if (!timed.length) return null;
+    const saved = JSON.stringify(S.st.mods);
+    for (const a of timed) upsertMod(a.mod, 'skill', a.lv ?? 1, null, null);
+    const fit = BA.ridersFit(ctx);
+    S.st.mods = JSON.parse(saved);
+    return fit ? null : 'rider-cap';
+  }
+  function kitAction(a, k, d) {
+    if (a.kind === 'timedModifier') {
+      const m = modDef(a.mod);
+      upsertMod(a.mod, 'skill', a.lv ?? 1, a.duration ?? (d.duration || null) ?? m.duration ?? null, m.uses ?? null);
+      cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill' });
+    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, a.n, 'skill', sqDef, pipe());
+    else if (a.kind === 'recruitSpecial') {
+      // A recruit that cannot add, level or fall back is skipped (the cast already happened); nothing is half-applied.
+      try { acquire(a.special); } catch (e) { if (!(e instanceof Reject)) throw e; cues.push({ kind: 'recruit', special: a.special, ok: false, reason: e.reason }); }
+    }
+  }
+  /** Special acquisition (§7.2, F06-04): same kind -> level up; max level or full roster -> the special's troop fallback,
+   *  else refused; a new kind is admitted against the cap and the window contract. Pre-checks before any write. */
+  function acquire(kind) {
+    const d = defOf(content, kind, 'bspecial'), sq = S.st.squad, have = sq.sp.find(x => x.kind === kind);
+    if (have && have.lv < specialMaxLv(d)) return levelUp(have);
+    if (have || sq.sp.length >= cfg.loadout.specialCap) {
+      if (d.fallback === undefined) reject(have ? 'max-level' : 'special-cap');
+      BS.applyGain(sq, d.fallback, 'special', sqDef, pipe());
+      cues.push({ kind: 'specialFallback', special: kind, n: d.fallback });
+      return;
+    }
+    windowCheck(ctx.stage, { specials: [...sq.sp.map(x => x.kind), kind] });
+    const order = BS.addSpecial(sq, kind);
+    BA.spawnSpecial(ctx, order, kind);
+    BA.sync(ctx);
+  }
+  function levelUp(entry) {
+    entry.lv++;
+    BA.sync(ctx);
+    cues.push({ kind: 'specialLevel', order: entry.order, lv: entry.lv });
+  }
   function tomb(l2id) { const r = S.st.registry[l2id]; if (r) { S.st.tombstones[l2id] = r; delete S.st.registry[l2id]; } }
   const roleRec = id => S.st.registry[id] ?? S.st.tombstones[id] ?? fault('attribution: unknown source ' + id);
   function fault(msg) { broken = msg; throw new Error('battle runtime fault: ' + msg); }
   const policyOf = ab => content.policies[ab];
   /** V1-04: the same window contract as admission, for the live loadout (create/beginSegment/setWeapon/addSpecial). */
   function windowCheck(stage, { weapon = S.st.forces.body.weapon, specials = S.st.squad.sp.map(x => x.kind) } = {}) {
-    const need = requiredAhead(content, stage, { weapon, specials, hero: cfg.loadout.hero, facilities: cfg.loadout.facilities }, S.st.squad.z);
+    const need = requiredAhead(content, stage, { weapon, specials, hero: cfg.loadout.hero, supports: cfg.loadout.supports, facilities: cfg.loadout.facilities }, S.st.squad.z);
     if (!(stage.window.ahead >= need)) reject('window');
   }
 
@@ -180,30 +265,30 @@ function runtime(cfg, content, st0, l20, ports) {
     const units = new Map();
     evs.forEach((ev, i) => {
       if (ev.type !== 'port' || ev.mode !== 'damage' || !body || ev.tgt !== body.l2) return;
-      let key, pol;
-      if (ev.hitId === null && ev.act === null) { key = 's:' + i; pol = policyOf(ev.ab); }
+      let key, pol, polAb;
+      if (ev.hitId === null && ev.act === null) { key = 's:' + i; pol = policyOf(ev.ab); polAb = ev.ab; }
       else {
         let rootAb = ev.root === ev.act ? ev.ab : abOf.get(ev.root);
         // A delayed follow-up (its root activated in an earlier barrier) falls back to its own policy (recorded).
         if (rootAb === undefined) { st.diagnostics.rootFallback++; rootAb = ev.ab; }
         const rp = policyOf(rootAb), fp = ev.root !== ev.act ? policyOf(ev.ab) : null;
-        if (fp && fp.lossUnit === 'own') { key = 'a:' + ev.act; pol = fp; }
-        else { pol = rp; key = (rp?.lossUnit === 'activation') ? 'r:' + ev.root : ev.hitId !== null ? 'h:' + ev.hitId : 'a:' + ev.act; }
+        if (fp && fp.lossUnit === 'own') { key = 'a:' + ev.act; pol = fp; polAb = ev.ab; }
+        else { pol = rp; polAb = rootAb; key = (rp?.lossUnit === 'activation') ? 'r:' + ev.root : ev.hitId !== null ? 'h:' + ev.hitId : 'a:' + ev.act; }
       }
       const u = units.get(key);
       if (u) u.amount += ev.amount;
-      else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role });
+      else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb) });
     });
     for (const u of units.values()) {
       if (sq.wiped) break;
-      const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad);
-      cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey });
+      const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe());
+      cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
       for (const o of r.deaths) { BA.dropSpecial(ctx, o); cues.push({ kind: 'specialLost', order: o }); }
     }
     if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) { BA.dropSpecial(ctx, o); cues.push({ kind: 'specialLeft', order: o }); }
     evs.forEach((ev, i) => {
       const who = roles[i];
-      if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef); }
+      if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef, pipe()); }
       else if (ev.type === 'damage') { const k = who.creditRole ?? who.role, d = roleRec(ev.tgt).def; const m = st.stats.damage[k] ??= {}; m[d] = (m[d] ?? 0) + ev.amount; }
       else if (ev.type === 'heal') { const k = who.creditRole ?? who.role, d = roleRec(ev.tgt).def; const m = st.stats.healing[k] ??= {}; m[d] = (m[d] ?? 0) + ev.amount; }
       else if (ev.type === 'kill') {
@@ -260,7 +345,7 @@ function runtime(cfg, content, st0, l20, ports) {
     tickFacts = []; followups = []; eventsThisTick = 0;
     const sq = st.squad, prevZ = sq.z;
     // R2 squad: move, R once per tick, shape only when it changes (S1), companions follow.
-    BS.moveSquad(sq, input, c.phase === 'arena' ? 0 : ctx.stage.speed);
+    BS.moveSquad(sq, input, c.phase === 'arena' ? 0 : ctx.stage.speed, contributions('move.mul').reduce((m, x) => m * x.v, 1));
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
     if (!BS.sameShape(shape, S.l2.entity(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
     sq.shapeN = sq.n;
@@ -272,20 +357,23 @@ function runtime(cfg, content, st0, l20, ports) {
   function live(input, R, prevZ) {
     const st = S.st, sq = st.squad;
     // R3 field: number gates (BS 'gate' path), prop window.
-    for (const g of BF.crossGates(ctx, prevZ)) { BS.applyGate(sq, g.op, g.value, sqDef); cues.push({ kind: 'gate', op: g.op, value: g.value, n: sq.n }); }
+    for (const g of BF.crossGates(ctx, prevZ)) { BS.applyGate(sq, g.op, g.value, sqDef, pipe()); cues.push({ kind: 'gate', op: g.op, value: g.value, n: sq.n }); }
     if (sq.wiped) return end();
     BF.propWindow(ctx);
     // R4 foes: window, move, boss phase/telegraphs, contact detection (BE + BF).
     BE.spawnWindow(ctx); BE.moveFoes(ctx); BE.bossUpdate(ctx);
     const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R)];
-    // R5 forces/facilities: queues only (role slots, targets); no resource spent.
+    // R5 domain timers and periodic recovery (§7.1: pool -> N, never after a wipe), then queues only (role slots,
+    // targets); no resource spent.
+    tickMods();
+    BS.periodicHeal(sq, sqDef, pipe(), DT);
     const fq = BD.queueFacilities(ctx), aq = BA.queueAllied(ctx, input);
     // R6a threat: deferred (current epoch) then contacts.
     runDeferredNow();
     for (const k of contacts) { const r = S.l2.activate(k.src, k.ability, { targetId: st.forces.body.l2 }); cues.push({ kind: 'contact', owner: k.owner, ok: r.ok, reason: r.reason }); }
     // C1
     if (barrier(() => { BE.consumeAndCull(ctx); BF.consumeAndCull(ctx); })) return end();
-    BA.refreshPower(ctx); // R9'
+    BA.sync(ctx); // R9'
     // R6b allied: facilities -> skill -> targeted (C1 results re-filtered inside; refusals spend nothing).
     for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability });
     if (barrier()) return end(); // C1b
@@ -304,7 +392,7 @@ function runtime(cfg, content, st0, l20, ports) {
       if (eventsThisTick >= EVENT_BUDGET) break;
     }
     pushDeferred(followups.splice(0));
-    BA.refreshPower(ctx); // R9
+    BA.sync(ctx); // R9
     return end();
   }
   function runDeferredNow() {
@@ -358,28 +446,50 @@ function runtime(cfg, content, st0, l20, ports) {
     switch (cmd.kind) {
       case 'grantTroops':
         if (!Number.isSafeInteger(cmd.n) || cmd.n < 0) reject('bad-n');
-        BS.applyGain(sq, cmd.n, typeof cmd.why === 'string' ? cmd.why : 'command', sqDef); return;
-      case 'addSpecial': {
-        defOf(content, cmd.special, 'bspecial');
-        if (sq.sp.length >= cfg.loadout.specialCap) reject('special-cap');
-        windowCheck(ctx.stage, { specials: [...sq.sp.map(x => x.kind), cmd.special] });
-        const order = BS.addSpecial(sq, cmd.special);
-        BA.spawnSpecial(ctx, order, cmd.special); return;
+        BS.applyGain(sq, cmd.n, typeof cmd.why === 'string' ? cmd.why : 'command', sqDef, pipe()); return;
+      case 'addSpecial': acquire(cmd.special); return;
+      case 'levelSpecial': {
+        const d = defOf(content, cmd.special, 'bspecial'), have = sq.sp.find(x => x.kind === cmd.special);
+        if (!have) reject('not-in-roster');
+        if (have.lv >= specialMaxLv(d)) reject('max-level');
+        levelUp(have); return;
+      }
+      case 'setMods': {
+        for (const k of Object.keys(cmd)) if (!['kind', 'add', 'remove', 'levels'].includes(k)) reject('bad-mods');
+        const list = (v, f) => { if (v === undefined) return []; if (!Array.isArray(v)) reject('bad-mods'); return v.map(f); };
+        const remove = list(cmd.remove, x => x), add = list(cmd.add, x => x), levels = list(cmd.levels, x => x);
+        if (!remove.length && !add.length && !levels.length) reject('bad-mods');
+        const lvOk = (id, lv) => Number.isSafeInteger(lv) && lv >= 1 && lv <= modDef(id).maxLv;
+        const mine = id => st.mods.find(x => x.mod === id && x.owner === 'cmd');
+        // remove -> add -> levels; each step sees the previous one (§4.3 sequential sub-commands).
+        for (const id of remove) { defOf(content, id, 'bmod'); const m = mine(id); if (!m) reject('unknown-mod'); st.mods = st.mods.filter(x => x !== m); }
+        for (const a of add) {
+          if (!a || typeof a !== 'object' || Object.keys(a).some(k => !['mod', 'lv', 'duration', 'uses'].includes(k))) reject('bad-mods');
+          const m = defOf(content, a.mod, 'bmod'), lv = a.lv ?? 1;
+          if (!lvOk(a.mod, lv)) reject('bad-level');
+          if (a.duration !== undefined && !(Number.isFinite(a.duration) && a.duration > 0 && a.duration <= 3600)) reject('bad-duration');
+          if (a.uses !== undefined && !(Number.isSafeInteger(a.uses) && a.uses >= 1)) reject('bad-uses');
+          upsertMod(a.mod, 'cmd', lv, a.duration ?? m.duration ?? null, a.uses ?? m.uses ?? null);
+        }
+        for (const x of levels) {
+          if (!x || typeof x !== 'object') reject('bad-mods');
+          defOf(content, x.mod, 'bmod');
+          const m = mine(x.mod);
+          if (!m) reject('unknown-mod');
+          if (!lvOk(x.mod, x.lv)) reject('bad-level');
+          m.lv = x.lv;
+        }
+        if (!BA.ridersFit(ctx)) reject('rider-cap');
+        BA.sync(ctx); return;
       }
       case 'setWeapon': {
-        // Same role only; the installed variant is swapped with `from` (S2 keeps the cooldown), the per-shot attack is
-        // re-injected from the new curve. Flying shots keep their activation snapshot.
+        // Same role only; sync swaps the installed variant with `from` (S2 keeps the cooldown) and re-injects the per-shot
+        // attack from the new curve. Flying shots keep their activation snapshot.
         const w = defOf(content, cmd.weapon, 'bweapon'), body = st.forces.body, old = ctx.def(body.weapon);
         if (w.role !== old.role) reject('role-mismatch');
         windowCheck(ctx.stage, { weapon: cmd.weapon });
-        const from = variantId(old.template, old.shotTable[body.tier].shots), to = BA.bodyAbility(w, sq.n);
-        if (from !== to) {
-          const next = [{ ability: to, auto: w.aim === undefined, from }];
-          admitSwap(a => content.roleTables[body.weapon][a] ?? content.roleTables[cmd.weapon][a], [from], next);
-          S.l2.setAbilities(body.l2, { abilities: next, reactions: [] });
-        }
-        body.weapon = cmd.weapon; body.tier = shotTierOf(w, sq.n); body.n = -1;
-        BA.refreshPower(ctx); return;
+        body.weapon = cmd.weapon;
+        BA.sync(ctx); return;
       }
       case 'beginSegment': case 'enterArena': {
         // Epoch boundary (§4.3/§6.13): previous-epoch deferred dropped and counted; previous-segment bodies removed by
@@ -504,11 +614,16 @@ function runtime(cfg, content, st0, l20, ports) {
     const st = S.st, sq = st.squad;
     BA.spawnBody(ctx, BS.shapeOf(BS.radiusOf(sq.n)));
     if (cfg.loadout.hero) BA.spawnHero(ctx, cfg.loadout.hero);
+    for (const k of cfg.loadout.supports ?? []) BA.spawnSupport(ctx, k);
     for (const k of cfg.loadout.specials) BA.spawnSpecial(ctx, BS.addSpecial(sq, k), k);
+    // Kit passives (§7.2): permanent 'kit' instances; a count-limited one ends when its uses run out.
+    for (const [ns, k] of kitDefs()) for (const p of defOf(content, k, ns).passive ?? []) upsertMod(p.mod, 'kit', p.lv ?? 1, null, modDef(p.mod).uses ?? null);
+    BA.sync(ctx);
     BD.spawnFacilities(ctx);
     BF.propWindow(ctx); BE.spawnWindow(ctx);
     if (S.l2.drainEvents().length) fault('events at creation');
   }
+  const kitDefs = () => [...(cfg.loadout.hero ? [['bhero', cfg.loadout.hero]] : []), ...(cfg.loadout.supports ?? []).map(k => ['bsupport', k])];
   /** Restore cross checks (§10, V1-03): domain invariants of every state owner, references, links, derived shape and
    *  installed tier against the L2 snapshot. Allowed differences: squad.shapeN may lag N until the next R2, and a
    *  terminal session's L2 tick stops while the clock keeps counting (R0). */
@@ -529,7 +644,8 @@ function runtime(cfg, content, st0, l20, ports) {
     if (terminal) need(!st.deferred.length && !st.pendingFacts.length && !st.mode.offer, 'clock.phase', 'terminal keeps no deferred/pending/offer');
     // squad (BS)
     int(sq.n, 0, sqDef.nMax, 'squad.n'); int(sq.peak, Math.max(sq.n, sqDef.start), sqDef.nMax, 'squad.peak'); int(sq.shapeN, 1, sqDef.nMax, 'squad.shapeN');
-    int(sq.pool, 0, sq.ledger.lost, 'squad.pool'); unit(sq.lossFrac, 'squad.lossFrac'); unit(sq.healAcc, 'squad.healAcc');
+    int(sq.pool, 0, sq.ledger.lost, 'squad.pool'); unit(sq.lossFrac, 'squad.lossFrac'); unit(sq.healAcc, 'squad.healAcc'); unit(sq.evadeAcc, 'squad.evadeAcc');
+    int(sq.reviveTick, -1, c.tick, 'squad.reviveTick');
     need(sq.wiped === (sq.n === 0), 'squad.wiped', 'wiped iff N = 0');
     need(Math.abs(sq.x) <= EDGE && Number.isFinite(sq.vx) && sq.z >= 0, 'squad.x', 'position');
     const tot = { lost: 0, gained: 0, healed: 0 };
@@ -539,7 +655,25 @@ function runtime(cfg, content, st0, l20, ports) {
     need(sq.sp.length <= cfg.loadout.specialCap, 'squad.sp', 'exceeds specialCap');
     int(sq.nextOrder, 1, Number.MAX_SAFE_INTEGER, 'squad.nextOrder');
     const orders = new Set();
-    for (const x of sq.sp) { known('bspecial', x.kind, 'squad.sp'); int(x.order, 1, sq.nextOrder - 1, 'squad.sp.order'); need(!orders.has(x.order), 'squad.sp', 'duplicate order'); orders.add(x.order); }
+    for (const x of sq.sp) {
+      known('bspecial', x.kind, 'squad.sp'); int(x.order, 1, sq.nextOrder - 1, 'squad.sp.order'); need(!orders.has(x.order), 'squad.sp', 'duplicate order'); orders.add(x.order);
+      int(x.lv, 1, specialMaxLv(defOf(content, x.kind, 'bspecial')), 'squad.sp.lv');
+    }
+    need(new Set(sq.sp.map(x => x.kind)).size === sq.sp.length, 'squad.sp', 'one roster entry per kind');
+    // modifiers (BR mods): known, owner, level, timer, count, one instance per (mod, owner), kit instances from the loadout
+    need(Array.isArray(st.mods), 'mods', 'array');
+    const passives = new Set(kitDefs().flatMap(([ns, k]) => (defOf(content, k, ns).passive ?? []).map(p => p.mod)));
+    const keys = new Set();
+    for (const m of st.mods) {
+      need(m && Object.keys(m).sort().join(',') === 'left,lv,mod,owner,uses', 'mods', 'instance fields');
+      known('bmod', m.mod, 'mods.mod');
+      need(MOD_OWNERS.includes(m.owner), 'mods.owner', 'unknown owner');
+      int(m.lv, 1, defOf(content, m.mod, 'bmod').maxLv, 'mods.lv');
+      need(m.left === null || (typeof m.left === 'number' && m.left > 0 && m.left <= 3600), 'mods.left', 'timer');
+      if (m.uses !== null) int(m.uses, 1, Number.MAX_SAFE_INTEGER, 'mods.uses');
+      need(!keys.has(m.mod + '|' + m.owner), 'mods', 'one instance per (mod, owner)'); keys.add(m.mod + '|' + m.owner);
+      if (m.owner === 'kit') need(passives.has(m.mod) && m.left === null, 'mods', 'kit instance not from the loadout');
+    }
     // offer / mode
     need((c.phase === 'offer') === !!st.mode.offer, 'mode.offer', 'offer iff phase offer');
     need(c.phase === 'offer' ? ['run', 'arena'].includes(st.mode.back) : st.mode.back === undefined, 'mode.back', 'back run|arena only during an offer');
@@ -556,7 +690,7 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const k of ['ai', 'field', 'squad']) requireUint32(st.rng?.[k]?.rs, 'checkpoint.rng.' + k);
     // registry / tombstones
     int(st.nextId, 1, Number.MAX_SAFE_INTEGER, 'nextId');
-    const KINDS = ['body', 'special', 'hero', 'foe', 'prop', 'boss', 'facility', 'event'];
+    const KINDS = ['body', 'special', 'hero', 'support', 'foe', 'prop', 'boss', 'facility', 'event'];
     for (const [id, r] of [...Object.entries(st.registry), ...Object.entries(st.tombstones)]) {
       need(r && KINDS.includes(r.kind) && typeof r.role === 'string' && Number.isSafeInteger(r.id) && r.id < st.nextId, 'registry', 'record ' + id);
     }
@@ -573,20 +707,37 @@ function runtime(cfg, content, st0, l20, ports) {
     linked(b, 'body', 'forces.body');
     const w = defOf(content, b.weapon, 'bweapon');
     need(w.role === defOf(content, defOf(content, cfg.squad, 'bsquad').weapon, 'bweapon').role, 'forces.body.weapon', 'role differs from the squad weapon');
-    if (!Number.isSafeInteger(b.tier) || !w.shotTable[b.tier] || !l2.slots(b.l2).some(x => x.ability === variantId(w.template, w.shotTable[b.tier].shots))) bad('checkpoint.forces.body.tier', 'installed tier differs from L2 slot');
+    need(b.profile === null || !!w.profiles?.some(p => p.key === b.profile), 'forces.body.profile', 'unknown profile key');
+    if (!Number.isSafeInteger(b.tier) || !w.shotTable[b.tier] || !l2.slots(b.l2).some(x => x.ability === variantId(profileTemplate(w, b.profile), w.shotTable[b.tier].shots))) bad('checkpoint.forces.body.tier', 'installed tier differs from L2 slot');
     const shape = BS.shapeOf(BS.radiusOf(sq.shapeN));
     if (!BS.sameShape(shape, l2.entity(b.l2))) bad('checkpoint.squad', 'squad shape differs from (N, cap)');
     need(st.forces.sources.length === sq.sp.length && st.forces.sources.every(x => sq.sp.some(p => p.order === x.order && p.kind === x.def)), 'forces.sources', 'sources differ from the special roster');
-    for (const x of st.forces.sources) linked(x, 'special', 'forces.sources');
+    for (const x of st.forces.sources) {
+      linked(x, 'special', 'forces.sources');
+      const lv = sq.sp.find(p => p.order === x.order).lv;
+      need(l2.slots(x.l2).length === 1 && l2.slots(x.l2)[0].ability === specialLevel(defOf(content, x.def, 'bspecial'), lv).ability, 'forces.sources', 'installed ability differs from the special level');
+    }
     // Window contract (V1-04) for the live stage and loadout: every admitted change kept it, so a violation is tampering.
-    const ahead = requiredAhead(content, ctx.stage, { weapon: b.weapon, specials: sq.sp.map(x => x.kind), hero: cfg.loadout.hero, facilities: cfg.loadout.facilities }, sq.z);
+    const ahead = requiredAhead(content, ctx.stage, { weapon: b.weapon, specials: sq.sp.map(x => x.kind), hero: cfg.loadout.hero, supports: cfg.loadout.supports, facilities: cfg.loadout.facilities }, sq.z);
     need(ctx.stage.window.ahead >= ahead, 'field.stage.window', 'ahead below the live loadout requirement ' + ahead);
-    const h = st.forces.hero, hid = cfg.loadout.hero;
+    const h = st.forces.hero, hid = cfg.loadout.hero, sup = st.forces.supports, sids = cfg.loadout.supports ?? [];
     need((h === null) === (hid === undefined), 'forces.hero', 'hero iff the loadout has one');
-    if (h) {
-      const d = defOf(content, hid, 'bhero');
-      need(h.def === hid && h.charge >= 0 && h.charge <= d.chargeMax && h.cd >= 0 && h.cd <= d.cd && Number.isSafeInteger(h.uses) && h.uses >= 0, 'forces.hero', 'hero state');
-      linked(h, 'hero', 'forces.hero');
+    need(Array.isArray(sup) && sup.length === sids.length && sup.every((x, i) => x.def === sids[i]), 'forces.supports', 'supports differ from the loadout');
+    for (const [k, ns, kind] of [...(h ? [[h, 'bhero', 'hero']] : []), ...sup.map(x => [x, 'bsupport', 'support'])]) {
+      const d = defOf(content, k.def, ns);
+      need(k.charge >= 0 && k.charge <= d.chargeMax && k.cd >= 0 && k.cd <= d.cd && k.act >= 0 && k.act <= (d.duration ?? 0) && Number.isSafeInteger(k.uses) && k.uses >= 0 && (d.uses === undefined || k.uses <= d.uses), 'forces.' + kind, kind + ' state');
+      linked(k, kind, 'forces.' + kind);
+    }
+    if (h) need(h.def === hid, 'forces.hero', 'hero def differs from the loadout');
+    // Installed riders/profile are derived from the active mods (sync after every change point); a terminal session may
+    // have stopped before its R9.
+    if (!terminal) {
+      need(b.profile === BA.profileKey(ctx, w), 'forces.body.profile', 'profile differs from the active modifiers');
+      const kindOf = { body: 'body', special: 'special', hero: 'hero', support: 'support' };
+      for (const x of [b, ...st.forces.sources, ...(h ? [h] : []), ...sup]) {
+        const kind = kindOf[st.registry[x.l2].kind];
+        for (const sl of l2.slots(x.l2)) need(canonical(sl.riders) === canonical(BA.ridersFor(ctx, kind, sl.ability)), 'forces.riders', 'installed riders differ from the active modifiers');
+      }
     }
     // facilities (BD)
     need(st.raidFac.list.length === cfg.loadout.facilities.length && st.raidFac.list.every((f, i) => f.def === cfg.loadout.facilities[i].def), 'raidFac', 'facilities differ from the loadout');

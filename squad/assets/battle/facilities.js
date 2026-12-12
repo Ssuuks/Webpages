@@ -33,3 +33,10 @@ export function runFacilities(ctx, q) {
   }
   return out;
 }
+/** BS loss stage 4 link (§7.1, raid only): facilities absorb or let through part of a loss unit's whole soldiers k.
+ *  Returns the soldiers that still reach the squad (0..k). E05-A has no absorbing facility: everything passes.
+ *  E05-C fills this from the durability/breach ledger of its 8 kinds; it must stay pure arithmetic on BD state. */
+export function absorbLoss(ctx, unit, k) { return k; }
+/** BS loss stage 5 link: a real loss `real` of which `pooled` entered the recovery pool. E05-C keeps the facility heal
+ *  eligibility ledger here (bell/infirmary: eligible losses not already pooled, so no soldier is returned twice). */
+export function onSquadLoss(ctx, unit, real, pooled) {}
