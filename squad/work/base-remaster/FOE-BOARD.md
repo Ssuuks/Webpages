@@ -99,3 +99,44 @@
 | 굴착 좀비 | 기존 재사용 | bfoe:mole / G01, AP/U02 |
 | 악단 지휘자 (#327 후보) | 신규 후보 등록, 아트 PR 머지 확인 후 인수 | bboss:mid-conductor / G01, AP/U02 |
 | 게이트 도둑 (#327 후보) | 기존 재사용, 아트 PR 머지 확인 후 인수 | bfoe:thief / G01, AP/U02 |
+
+
+## 6. 적 티어·전술 유형·표적 우선순위 (CD-TARGET, 사용자 승인)
+
+정본은 [battle-foes.js](../../assets/catalog/battle-foes.js)의 tier/tags/targetPriority. 아래는 인수용 색인이다. 티어는 T1 일반, T2 특수, T3 정예, T4 중간보스, T5 정식 보스. 방어 상성·실제 HP와 독립. tags 복수 허용, 우선순위는 0~100 정수(높을수록 우선), 티어와 독립. 아래 점수는 초기값이며 CD-BAL 조정 대상이다. 후보의 등장/아트 승격 아님.
+
+| 실제 ID | 티어 | 우선순위 | 유형 |
+|---|---|---:|---|
+| bfoe:grunt | T1 | 10 | melee |
+| bfoe:runner | T2 | 34 | melee, fast |
+| bfoe:brute | T3 | 76 | melee, tank |
+| bfoe:spit | T2 | 60 | ranged, area |
+| bfoe:toxic | T2 | 37 | melee, area |
+| bfoe:split | T2 | 42 | melee, summon |
+| bfoe:shield | T3 | 66 | melee, tank |
+| bfoe:bomb | T2 | 83 | fast, explosive |
+| bfoe:cart | T2 | 81 | melee, explosive |
+| bfoe:leap | T2 | 71 | fast, area |
+| bfoe:healer | T3 | 89 | support |
+| bfoe:thief | T2 | 53 | drain |
+| bfoe:firez | T2 | 45 | melee, area |
+| bfoe:mole | T3 | 73 | burrow, area |
+| bfoe:cannon | T3 | 92 | ranged, area |
+| bfoe:ice | T2 | 62 | tank, control |
+| bfoe:officer | T3 | 95 | support |
+| bfoe:mycelium | T2 | 49 | melee, control |
+| bfoe:rolling-drum | T2 | 55 | fast, explosive, obstacle |
+| bboss:desert | T5 | 85 | tank, melee, summon |
+| bboss:snow | T5 | 86 | tank, melee, summon |
+| bboss:city | T5 | 87 | tank, melee, area, summon |
+| bboss:forest | T5 | 88 | tank, ranged, summon |
+| bboss:lava | T5 | 91 | tank, area, ranged |
+| bboss:park | T5 | 90 | tank, melee, summon |
+| bboss:mid-lost-giant | T4 | 77 | tank, melee |
+| bboss:mid-yeti | T4 | 78 | tank, melee |
+| bboss:mid-demolition | T4 | 79 | tank, area, summon |
+| bboss:mid-mycelium | T4 | 80 | tank, ranged, summon |
+| bboss:mid-coal | T4 | 82 | tank, ranged, melee |
+| bboss:mid-conductor | T4 | 84 | tank, area |
+
+파괴 가능한 환경 물체는 적 티어가 아닌 T0 취급, 별도 targetPriority([battle-field.js](../../assets/catalog/battle-field.js)). 점수 없음/분류 없음은 0, 비피격 개체는 후보에서 제외. 현재 모든 등록 적/보스 및 피격 가능 prop 점수는 서로 다름. 같은 개체 종류가 여러 마리인 경우 거리 및 L2 id로 결정론적 동점 처리. highestTier / valueTarget 공통 선택 지원, 기존 highestHp 유지. 동적 상황 점수·AI 모드 UI는 #332 미래 후보.
