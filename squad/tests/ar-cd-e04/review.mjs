@@ -99,7 +99,7 @@ test('V1-02 formation radius cap is one engine constant 1.4: any bsquad cap is r
 // ---------------- V1-03 ----------------
 const busy = () => ({ stage: { speed: 6, foes: grunts(60, 10, 1.2), rows: [{ z: 4, cells: [{ op: 'add', value: 12, x0: -5, x1: 0 }, { op: 'mul', value: 2, x0: 0, x1: 5 }] }, { z: 40, cells: [{ op: 'div', value: 2, x0: -5, x1: 5 }] }], props: [{ z: 15, x: -2, def: 'bprop:drum' }, { z: 16, x: 0.5, def: 'bprop:drum' }, { z: 25, x: 3, def: 'bprop:wall' }] }, hero: 'bhero:captain', specials: ['bspecial:medic', 'bspecial:gunner'], facilities: [{ def: 'bfacility:turret', x: 0, z: 0 }], mode: { win: 'distance', endZ: 70 } });
 const input = i => ({ dir: (i % 150) < 75 ? 1 : -1, skill: i % 37 === 0 });
-test('V1-03 checkpoint domain invariants: tampered N/ledger/pool/shapeN/phase/offer/links/cursors/affinity are rejected', () => {
+test('V1-03 checkpoint domain invariants: tampered N/ledger/pool/shapeN/phase/offer/links/cursors/affinity/live window are rejected', () => {
   const a = battle(busy());
   run(a, 200, input);
   const cp = a.checkpoint();
@@ -135,6 +135,7 @@ test('V1-03 checkpoint domain invariants: tampered N/ledger/pool/shapeN/phase/of
     ['deferred payload def', x => { x.deferred.push({ epoch: x.clock.epoch, payload: { kind: 'explode', x: 0, z: 0, team: 'ally', ability: 'l2ability:rt-blast', attack: 8, role: 'hazard:drum', def: 'bprop:nope' } }); }, /deferred/],
     ['body weapon unknown', x => { x.forces.body.weapon = 'bweapon:nope'; }, ValidationError],
     ['L2 affinity differs from content', x => { x.l2.affinity = AFFINITY_ID; }, /affinity/],
+    ['live window below the loadout reach', x => { x.field.stage = { ...structuredClone(x.config.stage), window: { ahead: 15, back: 4 } }; }, /field\.stage\.window/],
   ];
   for (const [name, f, why] of cases) assert.throws(() => restore(t(f)), why, name);
   assert.deepEqual(restore(cp).checkpoint(), cp, 'untampered checkpoint still restores');
@@ -169,6 +170,34 @@ test('V1-03 normal checkpoints restore in run / offer / arena / terminal, incl. 
   runUntil(l, () => false, 200);
   assert.equal(l.result().outcome, 'lost');
   same(l);
+});
+
+// ---------------- V2-01 ----------------
+test('V2-01 abort from run / arena / offer -> terminal without offer/back -> checkpoint restores; L2 frozen, commands refused', () => {
+  const hook = { onFact: f => (f.kind === 'bossDown' ? [{ kind: 'openOffer', offerId: 'o', choices: [[{ kind: 'grantTroops', n: 1 }]] }] : []) };
+  const make = where => {
+    const bt = battle({ squad: 'bsquad:still', stage: { speed: 0, foes: grunts(3) } }, hook);
+    if (where !== 'run') { bt.command({ kind: 'enterArena', boss: 'bboss:dummy', x: 0, dz: 8 }); bt.step(); }
+    if (where === 'offer') assert.ok(runUntil(bt, b => b.facts().phase === 'offer', 600));
+    assert.equal(bt.facts().phase, where);
+    return bt;
+  };
+  for (const where of ['run', 'arena', 'offer']) {
+    const bt = make(where);
+    assert.ok(bt.command({ kind: 'abort' }).ok, where);
+    const st = bt.state();
+    assert.equal(st.clock.phase, 'aborted'); assert.equal(st.mode.offer, null); assert.equal(st.mode.back, undefined, where + ': no back after abort');
+    assert.equal(bt.facts().offer, null); assert.equal(bt.view().offer, null);
+    assert.equal(bt.result().outcome, 'aborted');
+    const l2t = bt.l2view().tick;
+    bt.step(); bt.step();
+    assert.equal(bt.l2view().tick, l2t, 'terminal: L2 frozen');
+    for (const cmd of [{ kind: 'grantTroops', n: 1 }, { kind: 'choose', offerId: 'o', pick: 0 }, { kind: 'abort' }]) assert.equal(bt.command(cmd).reason, 'terminal', where + ' ' + cmd.kind);
+    const cp = bt.checkpoint(), r = restore(cp, hook);
+    assert.deepEqual(r.checkpoint(), cp, where + ': restore');
+    r.step(); bt.step(); assert.equal(r.digest(), bt.digest());
+    assert.equal(r.facts().offer, null); assert.equal(r.result().outcome, 'aborted');
+  }
 });
 
 // ---------------- V1-04 ----------------

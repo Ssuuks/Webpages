@@ -420,7 +420,9 @@ function runtime(cfg, content, st0, l20, ports) {
         if (st.clock.phase !== 'offer') reject('phase');
         st.clock.phase = st.mode.back ?? 'run'; st.mode.offer = null; delete st.mode.back; return;
       case 'abort':
-        st.clock.phase = 'aborted'; st.clock.cause = 'abort'; dropDeferred(); st.pendingFacts = []; pendingNew = []; return;
+        // Terminal contract (V2-01): an abort from an offer closes it, so no offer/back survives into the terminal state.
+        st.clock.phase = 'aborted'; st.clock.cause = 'abort'; st.mode.offer = null; delete st.mode.back;
+        dropDeferred(); st.pendingFacts = []; pendingNew = []; return;
     }
   }
   let pendingNew = [];
@@ -576,6 +578,9 @@ function runtime(cfg, content, st0, l20, ports) {
     if (!BS.sameShape(shape, l2.entity(b.l2))) bad('checkpoint.squad', 'squad shape differs from (N, cap)');
     need(st.forces.sources.length === sq.sp.length && st.forces.sources.every(x => sq.sp.some(p => p.order === x.order && p.kind === x.def)), 'forces.sources', 'sources differ from the special roster');
     for (const x of st.forces.sources) linked(x, 'special', 'forces.sources');
+    // Window contract (V1-04) for the live stage and loadout: every admitted change kept it, so a violation is tampering.
+    const ahead = requiredAhead(content, ctx.stage, { weapon: b.weapon, specials: sq.sp.map(x => x.kind), hero: cfg.loadout.hero, facilities: cfg.loadout.facilities }, sq.z);
+    need(ctx.stage.window.ahead >= ahead, 'field.stage.window', 'ahead below the live loadout requirement ' + ahead);
     const h = st.forces.hero, hid = cfg.loadout.hero;
     need((h === null) === (hid === undefined), 'forces.hero', 'hero iff the loadout has one');
     if (h) {
