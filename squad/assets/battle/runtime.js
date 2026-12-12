@@ -8,7 +8,7 @@ import { EDGE } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session } from './l2/engine.js';
-import { BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
+import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
@@ -437,18 +437,18 @@ function runtime(cfg, content, st0, l20, ports) {
     const fq = BD.queueFacilities(ctx), aq = BA.queueAllied(ctx, input);
     // R6a threat: deferred (current epoch) then contacts.
     runDeferredNow();
+    const contactEvents = [];
     for (const k of contacts) {
       const r = S.l2.activate(k.src, k.ability, { targetId: st.forces.body.l2 });
       cues.push({ kind: 'contact', owner: k.owner, ok: r.ok, reason: r.reason });
-      if (r.ok && k.payloads?.length) {
-        // The bite is already accepted. Consume its source without kill credit before collateral events, so an
-        // ally-team explosion cannot kill the original and accidentally trigger the separate death payload.
-        ctx.drop(k.src);
-        for (const p of k.payloads) { if (eventsThisTick >= EVENT_BUDGET) followups.push(p); else runEvent(p); }
-      }
+      if (r.ok && k.payloads?.length) contactEvents.push(...k.payloads);
     }
-    // C1
-    if (barrier(() => { BE.consumeAndCull(ctx); BF.consumeAndCull(ctx); })) return end();
+    // C1: distribute bites with their live source coordinates; then consume without kill credit before
+    // collateral events, which are still drained in this barrier. Separate death payloads cannot double-fire.
+    if (barrier(() => {
+      BE.consumeAndCull(ctx); BF.consumeAndCull(ctx);
+      for (const p of contactEvents) { if (eventsThisTick >= EVENT_BUDGET) followups.push(p); else runEvent(p); }
+    })) return end();
     BA.sync(ctx); // R9'
     // R6b allied: facilities -> skill -> targeted (C1 results re-filtered inside; refusals spend nothing).
     for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability });
@@ -860,7 +860,7 @@ function runtime(cfg, content, st0, l20, ports) {
     need(Object.keys(rf).sort().join(',') === 'list,marks', 'raidFac', 'keys');
     need(rf.list.length === cfg.loadout.facilities.length && rf.list.every((f, i) => f.def === cfg.loadout.facilities[i].def && f.lv === (cfg.loadout.facilities[i].level ?? 1)
       && f.x === cfg.loadout.facilities[i].x && f.z === cfg.loadout.facilities[i].z), 'raidFac', 'facilities differ from the loadout');
-    for (const [id, until] of Object.entries(rf.marks)) need(Number.isFinite(until) && until > 0 && !!(st.registry[id] ?? st.tombstones[id]), 'raidFac.marks', 'mark ' + id);
+    for (const [id, until] of Object.entries(rf.marks)) need(Number.isFinite(until) && until > 0 && !!l2.entity(Number(id))?.alive, 'raidFac.marks', 'mark ' + id);
     for (const f of rf.list) {
       const d = defOf(content, f.def, 'bfacility'), k = d.behavior?.kind ?? 'attack';
       need(['READY', 'INACTIVE', 'BROKEN'].includes(f.state), 'raidFac.state', 'state');
@@ -930,7 +930,7 @@ function runtime(cfg, content, st0, l20, ports) {
           need(Array.isArray(p.skip) && p.skip.length === p.rows && p.skip.every(r => Array.isArray(r) && r.length < p.count && new Set(r).size === r.length && r.every(i => Number.isInteger(i) && i >= 0 && i < p.count)), 'deferred.skip', 'gap slots');
         }
       }
-      else { content.l2.require('l2ability', p.ability); need(p.attack >= 0 && ['ally', 'enemy'].includes(p.team), 'deferred', 'payload'); }
+      else { const a = content.l2.require('l2ability', p.ability).data; need(p.kind === 'event' && eventShape(a) && p.attack >= 0 && ['ally', 'enemy'].includes(p.team), 'deferred', 'payload'); }
       need(typeof p.def === 'string' && !!content.battle.get(nsOf(p.def), p.def), 'deferred', 'payload def');
     }
     need(Object.keys(st.diagnostics).sort().join(',') === 'droppedDeferred,hookRejected,ignoredTerminalCmds,rootFallback,saturated', 'diagnostics', 'keys');

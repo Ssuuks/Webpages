@@ -153,3 +153,13 @@ test('E05B-G6 FOE-BOARD §5 officer: nearby-foe buff from existing L2 parts (fri
   run(c, 30); const d = restore(c.checkpoint()); run(c, 200); run(d, 200);
   assert.equal(c.digest(), d.digest());
 });
+
+test('E05B-G7 officer target labels and source-type group: two officers do not multiply and props are excluded', () => {
+  const bt = battle({ stage: { speed: 0, foes: [{ z: 40, x: -1, def: 'bfoe:officer' }, { z: 40, x: 1, def: 'bfoe:officer' }, { z: 40, x: 0, def: 'bfoe:walker' }], props: [{ z: 40, x: 0, def: 'bprop:crate' }] } });
+  run(bt, 30);
+  const w = ent(bt, foeRec(bt, 'bfoe:walker')[0].l2), prop = ent(bt, bt.state().field.props[0].l2);
+  assert.ok(near(w.moveSpeed, 3));
+  assert.ok(w.statuses.some(s => s.effect === 'l2effect:bc-rallied'));
+  assert.ok(!prop.statuses.some(s => s.effect === 'l2effect:bc-rallied'));
+  assert.equal(restore(bt.checkpoint()).digest(), bt.digest());
+});

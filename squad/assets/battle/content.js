@@ -273,7 +273,7 @@ export const battleContracts = Object.freeze({
 const fail = (ns, id, field, msg) => { throw new CatalogError({ source: 'battle-content', namespace: ns, id, field }, 'CROSS_REF', msg); };
 
 /** Event payload abilities (§6.13): one burst and no source-bound pulse, so the temporary source can go at once. */
-const eventShape = a => a.targeting.mode !== 'target' && a.burst.count === 1 && !(a.delivery.kind === 'area' && a.delivery.anchor !== 'fixed');
+export const eventShape = a => a.targeting.mode !== 'target' && a.burst.count === 1 && !(a.delivery.kind === 'area' && a.delivery.anchor !== 'fixed');
 /** Lane width used by the fair-telegraph check (three lanes over the road). */
 export const LANE_W = (2 * ROAD) / 3;
 /** Lateral distance a squad at the width cap moves to leave a pattern shape (worst case: centred on its axis). */

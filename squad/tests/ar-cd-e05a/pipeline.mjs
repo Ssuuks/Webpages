@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { keyedRng } from '../../assets/kernel/rng.js';
-import { createSquad, applyLossUnit, applyGate, applyHeal, applyGain, periodicHeal, addSpecial, EVADE_DRAWS } from '../../assets/battle/squad.js';
+import { createSquad, applyLossUnit, applyGate, applyHeal, applyGain, periodicHeal, addSpecial, EVADE_DRAWS, restoreLosses, recoverable } from '../../assets/battle/squad.js';
 import { finiteProduct } from '../../assets/battle/content.js';
 
 const DEF = { start: 10, nMax: 300, death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 };
@@ -227,4 +227,21 @@ test('E05A-F1 finite composition (V2-01): overflow x 0 = 0 (not NaN), overflow t
   assert.ok([sq.n, sq.healAcc, sq.lossFrac, sq.ledger.healed].every(Number.isFinite));
   sq = squad(20); applyLossUnit(sq, unit(6), DEF, rng(), pipeOf());
   assert.equal(periodicHeal(sq, DEF, pipeOf([{ kind: 'heal.periodic', v: 1e6 }, ...heals, { kind: 'heal.mul', v: 0 }]), 1 / 60), 0, 'periodic recovery through a 0x heal.mul');
+});
+
+test('E05A-H2 shared recovery ledger: facility exclusion, ordinary healing, reinforcement and revive', () => {
+  const def = { ...DEF, pool: { exclude: ['boss'] } }, sq = squad(20, def);
+  applyLossUnit(sq, unit(4, { cause: 'boss' }), def, rng(), pipeOf());
+  applyLossUnit(sq, unit(6), def, rng(), pipeOf());
+  assert.equal(recoverable(sq), 10); assert.equal(sq.pool, 6);
+  assert.equal(restoreLosses(sq, 2, 'facility', def, ['boss']), 2);
+  assert.equal(sq.pool, 4);
+  assert.equal(applyHeal(sq, 3, def, pipeOf()), 3);
+  assert.equal(restoreLosses(sq, 4, 'facility', def), 4);
+  assert.equal(recoverable(sq), 1);
+  applyGain(sq, 5, 'skill', def, pipeOf()); assert.equal(recoverable(sq), 1);
+  applyGate(sq, 'add', -2, def, pipeOf()); assert.equal(recoverable(sq), 1);
+  applyLossUnit(sq, unit(1), def, rng(), pipeOf([{ kind: 'loss.revive', v: 30 }]));
+  assert.equal(recoverable(sq), 0); assert.equal(sq.pool, 0);
+  assert.equal(sq.ledger.healed, 11); assert.equal(sq.n, 20 + sq.ledger.gained + sq.ledger.healed - sq.ledger.lost);
 });

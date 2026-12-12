@@ -32,7 +32,7 @@ test('E05I-W1 wipe and a foe kill in the same barrier: the kill is recorded, its
   assert.equal(kinds(before.all, 'event').length, 2, 'one tick earlier: blast + split run');
 });
 
-test('E05I-O1 allied order: a facility fires before the hero skill in R6b; its instant kill is re-filtered (skill spends nothing)', () => {
+test('E05I-O1 allied order: a facility fires before the hero skill in R6b; its instant kill is re-filtered (manual skill spends once)', () => {
   const bt = battle({ squad: 'bsquad:raid', hero: 'bhero:captain', facilities: [{ def: 'bfacility:tower', x: 3, z: 1, active: false }], stage: { foes: [{ z: 5, x: 3, def: 'bfoe:mite' }] } });
   run(bt, 170);
   const charge = bt.state().forces.hero.charge;
@@ -40,9 +40,12 @@ test('E05I-O1 allied order: a facility fires before the hero skill in R6b; its i
   assert.ok(bt.command({ kind: 'facility', index: 0, active: true }).ok);
   bt.step({ skill: true });
   const cues = bt.cues(), al = kinds(cues, 'allied');
-  assert.deepEqual(al.map(c => [c.what, c.ok]), [['facility', true], ['skill', false]]);
+  assert.deepEqual(al.map(c => [c.what, c.ok]), [['facility', true], ['skill', true]]);
   assert.equal(kinds(cues, 'kill')[0].role, 'facility:tower');
-  assert.ok(bt.state().forces.hero.charge >= charge, 'refused skill spent no charge');
+  assert.ok(bt.state().forces.hero.charge < charge, 'manual skill spends once');
+  assert.ok(kinds(cues, 'skillSkipped').some(c => c.reason === 'no-target'));
+  assert.deepEqual(bt.state().raidFac.marks, {}, 'same-tick dead target is pruned');
+  assert.equal(restore(bt.checkpoint()).digest(), bt.digest(), 'checkpoint immediately after kill restores');
   assert.equal(bt.state().raidFac.list[0].c.acts, 1);
 });
 

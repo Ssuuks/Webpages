@@ -11,7 +11,7 @@
 | BC | `squad/assets/battle/content.js` | `BATTLE_RULES_VERSION` 3. rules 계열 `bfoeMove`(walk·charge·leap·burrow), `bdeath`(event·spawn), `bpropMove`(sway·roll), `breward`(troops·special·lose·none), `bfacBehavior`(attack·barricade·supply·restore). 스키마 `bfoe`(contact·abilities·move·evade·death·drain), `bprop`(contact.every·trigger·reward·move·cycle·hittable), `bzone`, `bboss`(slots·phases·patterns·gap·move·stagger, pattern kind strike·charge·summon, weight·repeat·line), `bfacility`(behavior·dur·breach·select). `MOD_POINTS` 6행 추가(§2). `KIT_ACTIONS`에 `fieldAction`(`FIELD_ACTIONS` gatePull·pathGuard). 교차 검사: 공정 예고(`fairWarn`), 사건형 능력(이동·사망·trigger), 순환 금지(사망 spawn·소환 체인), zone·지속 접촉 `every` ≥ 능력 주기, charge speed·length ≥ 0.1, 셔터 open < period, 소환 line gaps < count. `requiredAhead`가 적 몸체 반폭·사망 자식·시설 능력(능력 있는 시설만)을 포함 |
 | BE | `squad/assets/battle/foes.js` | 이동 의도(walk 정지거리, charge 예고 시작 시 방향 고정, leap 착지점 고정, burrow 잠복 중 S8 building → 출현 시 원래 유형), evade(ai 스트림), 접촉, 사망 payload(L2 kill 지점), 소환(line·gaps·rows), 보스 단계(S2→S8→S1 한 tick), 패턴 가중 선택·gap·repeat·charge·summon, `canStart`(예고 = 약속), `boss.rate`, 경직(stagger), 도둑(drain) 목록 |
 | BF | `squad/assets/battle/field.js` | 사격 변경 게이트(`shot`), `gate.bonus`, 분리대·사다리(`field.cross`), 발판·바람, prop 이동·지속 접촉·trigger 예고, 상자·철창 보상, 행운 상자 그룹, 셔터 주기, 바닥 zone, 도둑 감소(`drainNear`), `fieldAction` gatePull·pathGuard |
-| BD | `squad/assets/battle/facilities.js` | 시설 8종을 행동 4종 + 데이터로: attack(tower 표식·mg `markFirst`·mortar `densest`+`minRange`·lamp 상태), barricade(흡수), supply(magazine 주기 보급), restore(bell 1회·infirmary 주기·예산). 상태 READY/INACTIVE/BROKEN, 내구·흡수·돌파·파손, `facility.attack`/`facility.dur`, 회복 적격 장부(`onSquadLoss`), `setActive`, 기여 집계 |
+| BD | `squad/assets/battle/facilities.js` | 시설 8종을 행동 4종 + 데이터로: attack(tower 표식·mg `markFirst`·mortar `densest`+`minRange`·lamp 상태), barricade(흡수), supply(magazine 주기 보급), restore(bell 1회·infirmary 주기·예산). 상태 READY/INACTIVE/BROKEN, 내구·흡수·돌파·파손, `facility.attack`/`facility.dur`, BS 공동 회복 명부(`recoveryByCause`, `restoreLosses`), `setActive`, 기여 집계 |
 | BR | `squad/assets/battle/runtime.js` | `BATTLE_STATE_VERSION` 3. R2~R8에 BE/BF/BD 연결, 사망·소환 follow-up, 보상, 보스 피해 → 경직, 명령 `setFront{hold}`·`reroll{offerId, choices}`·`facility{index, active}`, 결과 `facilities`·`heal`, restore 검증 확장 |
 | BS/BA | `squad.js`, `forces.js` | 시설 회복 반환 경로(`gain.mul` 미적용), kit `fieldAction` 사전 검사(원자 발동) |
 | BP | `squad/assets/battle/projection.js` | `telegraphShape`(판정과 같은 모양 데이터), `fieldTelegraphs`(mine·leap·charge), view `facilities`·`gates`·`drain`·`boss.staggerUntil` |
@@ -25,7 +25,7 @@
 - **보스(BE):** 단계 `phases[{below, slots, defense, depth, rate?}]`는 한 방향(회복해도 되돌아가지 않음), 한 tick에 S2→S8→S1. 단계가 지운 능력의 예고는 취소, 나머지는 유지. 패턴 `{role, every, warn, kind, weight?, repeat?, foe?/count?/spread?/line?}`. `gap`이 없으면 기한 된 패턴 전부 시작(E04), 있으면 ai 스트림 가중 추첨으로 한 번에 하나. 예고 시작 시 점·원점 고정, 예고 중에는 이동하지 않음. charge는 판정 뒤 선 끝으로 이동. summon은 사건 경로(예산 계수). `stagger{damage, time, push?}`: 경직 밖에서 받은 피해 누적 → 문턱에서 `time`초 이동·패턴 시작 정지, 대기 예고·repeat 취소, 분대 반대쪽으로 `push` m.
 - **예고 = 판정(BP):** `telegraphShape`가 판정에 쓰는 능력의 shape(circle·line·cone)·점·원점·`judgeAt`(고정 영역 delay 포함)을 그대로 낸다. `canStart`: 판정 시각에 능력이 준비될 때만 예고를 시작하므로 예고가 쿨다운 거절로 끝나지 않는다.
 - **환경(BF):** StageSpec `rows`(cells, `shot{per, step, cap}`), `props[{def, x, z, group?}]`, `zones[{z0, z1, x0, x1, def}]`, `walls`, `pads`, `winds`, `foes[{def, x, z, at?}]`. prop: `contact.every`(톱날 지속 접촉), `trigger{dist, warn, ability, attack, team}`(지뢰·낙석 예고 후 고정 지점 사건), `move` sway·roll, `reward`, `cycle{period, open, offset?}`(셔터: 열림 동안 피격·접촉 없음, 절대 시각에서 도출하므로 상태 없음), `group`(행운 상자: 하나를 열면 나머지는 보상 없이 사라지고 아직 창 밖인 상자는 나오지 않음). 보상 `lose{n}`은 BS 게이트 산술(전투 파이프라인·회복 풀 밖), `none`은 빈 상자. 도둑 `drain{reach, frac}`: 미통과 행 중 가장 가까운 add 칸이 초당 `frac × |원값|`만큼 줄고(소수 누적, 0 아래 가능), 통과 시 `floor(값 − 감소량)`.
-- **시설(BD):** `bfacility{ability?, select?, attack, behavior, dur{value, per: flat|troops}, breach?}`. 레벨 배율: 내구 1 + 0.3(lv−1), 공격·회복 1 + 0.25(lv−1). attack: `mark`(표식 초), `markFirst`(표식 우선 표적), `minRange`. barricade: 접촉 손실을 내구만큼 흡수(4단계, 바리케이드 먼저), 0이 되면 BROKEN `absorb`, 다음 바리케이드가 이어받음. 돌파: 흡수 뒤 남은 손실 단위가 근처 READY `breach` 시설(손실원과 |dx| 최소)의 내구를 깎고 0이면 BROKEN `breach`, L2 source 제거(발사된 고정 영역은 착탄·기여 유지). supply: `every`초마다 능력(예: 공속 상태). restore: `below`(N 비율 이하 1회) 또는 `every`(주기), `frac`·`budget`, 회복 적격 장부(`pool.exclude` 원인 실손실)에서만 반환.
+- **시설(BD):** `bfacility{ability?, select?, attack, behavior, dur{value, per: flat|troops}, breach?}`. 레벨 배율: 내구 1 + 0.3(lv−1), 공격·회복 1 + 0.25(lv−1). attack: `mark`(표식 초), `markFirst`(표식 우선 표적), `minRange`. barricade: 접촉 손실을 내구만큼 흡수(4단계, 바리케이드 먼저), 0이 되면 BROKEN `absorb`, 다음 바리케이드가 이어받음. 돌파: 흡수 뒤 남은 손실 단위가 근처 READY `breach` 시설(손실원과 |dx| 최소)의 내구를 깎고 0이면 BROKEN `breach`, L2 source 제거(발사된 고정 영역은 착탄·기여 유지). supply: `every`초마다 능력(예: 공속 상태). restore: `below`(N 비율 이하 1회) 또는 `every`(주기), `frac`·`budget`, BS 공통 미회복 전투 손실에서 시설별 `exclude`를 적용해 반환.
 - **기여점 6행(`MOD_POINTS`):** `foe.move`(BE R4 곱), `boss.rate`(BE R4 패턴 간격 ÷, 곱), `gate.bonus`(BF R3 양의 게이트에 v명 합, BS 획득 경로 원인 `rally`), `field.cross`(BF R2 분리대당 추가 통과 횟수 합), `facility.attack`(BD R5 곱), `facility.dur`(BD 생성 시 곱). 인스턴스·합성·정렬은 E05-A 규칙 그대로.
 - **kit `fieldAction`:** `{kind:'fieldAction', field:'gatePull'}`(가장 가까운 앞 사격 변경 게이트 행을 cap으로), `{field:'pathGuard', dist?}`(앞 dist 안 미발동 위험물 제거). 대상이 없으면 발동 전체 거절(자원 미소비, 원자 발동).
 - **명령(Runtime 경계만, 모드 정책은 G02/G03):** `setFront{hold}`(run·offer, 방어 전선 정지/해제), `reroll{offerId, choices}`(offer, 모드 정책이 만든 typed 명령으로 선택지 교체, `rerolls` 집계), `facility{index, active}`(READY↔INACTIVE). 거절: `bad-front`, `unknown-offer`, `bad-offer`, `bad-offer-choice`, `bad-facility`, `unknown-facility`, `broken`, `unchanged`, 단계 밖 `phase`.
@@ -67,7 +67,7 @@
 | C magazine 보급·비활성 종료(DL10) | supply | E05C-S1 | 충족 |
 | C 바리케이드 흡수·파손·인계 | `absorbLoss` | E05C-D1 | 충족 |
 | C 돌파·파손·L2 제거·명령 거절 | `absorbLoss` breach, `setActive` | E05C-D2 | 충족 |
-| C 회복 적격 장부(bell·infirmary·공유·전멸 뒤 없음) | `onSquadLoss`, restore | E05C-H1, H2, H3 | 충족 |
+| C 회복 명부(bell·infirmary·공유·전멸 뒤 없음) | BS `recoveryByCause`, `restoreLosses` | E05C-H1~H3, E05A-H2 | 수정 후 CI 확인 |
 | C raidFac restore·고정 영역 착탄 | restore 검증 | E05C-R1, R2 | 충족 |
 | 통합: 전멸 tick 사건 차단 | barrier | E05I-W1 | 충족 |
 | 통합: 같은 tick 시설·아군 순서 | R6b | E05I-O1 | 충족 |
@@ -167,12 +167,12 @@ E04 비교값(2000 샘플): A p95 0.45 / 최대 2.38, A1 0.295 / 0.753, B 0.062 
 
 ### 6.1 FOE-BOARD §5 장교(주변 적 강화) 공통 지원 검토
 
-결론: **새 엔진 기능 없이 기존 조합으로 표현할 수 있다.** 장교의 능력 하나를 `targeting self` + `filter friendly` + source 고정 area 펄스로 두고, 효과를 `stat` 상태로 둔다. 시험 fixture(수치는 임의, 확정값 아님):
+결론: **기존 펄스·상태 조합과 공통 선택적 `targetLabels`로 표현한다. 새 오라 엔진은 추가하지 않는다.** 장교의 능력 하나를 `targeting self` + `filter friendly` + source 고정 area 펄스로 두고, 효과를 `stat` 상태로 둔다. 시험 fixture(수치는 임의, 확정값 아님):
 
 ```js
-ability('bc-rally', { coefficient: 0, period: 0.5s, range: 4m, targeting: { mode: 'self' }, filter: 'friendly',
+ability('bc-rally', { coefficient: 0, period: 0.5s, range: 4m, targeting: { mode: 'self' }, filter: 'friendly', targetLabels: ['foe', 'boss'],
   delivery: area(0, 1, 0, 'source'), shape: { kind: 'circle', radius: 4m, maxTargets: 12 }, effects: ['l2effect:bc-rallied'] })
-effect('bc-rallied', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 1.5 }, duration: 1s, stacking: { policy: 'refresh', max: 1 } })
+effect('bc-rallied', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 1.5 }, duration: 1s, group: 'officer-command', stacking: { policy: 'refresh', max: 1 } })
 { id: 'bfoe:officer', abilities: ['l2ability:bc-rally'] }
 ```
 
@@ -180,10 +180,10 @@ E05B-G6이 확인한 것: 반경 안의 적만 받는다, 받은 적은 같은 �
 
 CD-E06 상세 계약에 넘기는 항목(값은 이 PR에서 정하지 않음):
 
-- **대상 필터:** `friendly`는 같은 팀 전체(일반 적·엘리트·보스)다. self area는 시전자를 빼므로 장교 자신은 받지 않는다. 자신도 받으려면 `self` 대상 능력을 하나 더 둔다. **보스만 빼는 필터는 L2에 없다.** 필요하면 총괄 결정 후 후속 보완(E06 계약 확정 때 판단).
+- **대상 필터:** 진영 + 선택적 `targetLabels`(L2 label allowlist). 장교 fixture는 `foe`, `boss`를 대상으로 하고 `prop`, `gate`, `zone`은 제외한다. 자기 제외 전용 규칙은 추가하지 않는다. 실제 E06 수치·대상 결정은 별도.
 - **범위·갱신:** shape 반경 = 적용 범위, `period` = 갱신 주기. 반경 이탈 시 해제까지 지연은 `duration` 이하.
 - **사망 해제:** source 고정 펄스는 장교가 죽으면 멈춘다(L2 규칙). 이미 걸린 상태는 `duration`까지 남는다. 즉시 해제가 필요하면 짧은 `duration`으로 맞춘다.
-- **중첩:** 같은 효과는 `refresh`(최대 1)로 출처가 여럿이어도 한 번만 적용된다. 출처별로 다른 값이 겹칠 때는 `stat` + `group`(강한 것 하나) 규칙을 쓴다. 곱 중첩(`stack`)은 group과 함께 못 쓴다(L2 admission).
+- **중첩:** 개체 ID가 아니라 원천 유형을 `group`으로 명시한다. 같은 그룹/스탯은 strongest 한 개, 서로 다른 그룹은 곱연산. 개체 src는 귀속·잔여 기간용이고 기존 BR 아군 modifier 계약은 유지한다.
 - **스탯:** `attack`·`attackSpeed`·`moveSpeed` 중 하나 이상(효과별 1개). 후보인 공격력·이동속도 둘 다 이 범위 안이다.
 - **결정론·검증:** 추첨 없음(ai stream 미사용). E06은 admission(효과·능력 참조)과 G6 같은 반경 안/밖·해제 시험을 실제 정의로 다시 돌린다.
 
@@ -196,7 +196,7 @@ CD-E06 상세 계약에 넘기는 항목(값은 이 PR에서 정하지 않음):
 
 ## 8. 엔진 공백
 
-총괄로 반환할 엔진 계약 결손은 없다. E03 매핑 대조에서 찾은 규칙 종류 부족 5건은 이 PR에서 메웠다(§6). FOE-BOARD §5 장교의 주변 적 강화도 기존 조합으로 표현된다(§6.1). 보스 제외 필터만 L2에 없으며, 필요 여부는 E06 상세 계약 때 총괄이 정한다(결손이 아니라 후속 선택).
+총괄로 반환할 엔진 계약 결손은 없다. E03 매핑 대조에서 찾은 규칙 종류 부족 5건은 이 PR에서 메웠다(§6). FOE-BOARD §5 장교의 주변 적 강화도 기존 조합으로 표현된다(§6.1). 공통 `targetLabels` 및 원천 유형별 상태 그룹을 보완했고 실제 대상·수치·콘텐츠 ID는 E06에서 확정한다.
 
 ## 9. P0/P1/P2
 
@@ -221,3 +221,14 @@ CD-E06 상세 계약에 넘기는 항목(값은 이 PR에서 정하지 않음):
 - 변경 파일 구문 검사(`node --check`), 구 `core.js` import smoke: 통과.
 - 수동: `ar-cd-e05bc/compare.mjs`(G-5·FT), `ar-cd-e04/compare.mjs 3 8 15`(추세), `ar-cd-e05bc/perf.mjs`·`ar-cd-e04/perf.mjs`.
 - 실행 안 함: squad-engine 대상 워크플로(economy·recovery·raidfront, 수동 dispatch 전용), 브라우저·oracle, `art.mjs`, squad-tests.yml 끝판 패턴 검사. 제품 미연결이라 영향 없음(DEFERRED). 실제 기기 성능은 E08.
+
+## 11. #324 독립 리뷰 V1 보완 (2026-12-12)
+
+- P1-01: BS 공동 미회복 전투 손실 `recoveryByCause`, 보통 회복의 `pool`은 검증되는 파생 소계. 시설별 제외 적용, 부활 초과분은 증원. 게이트 손실 제외. `raidFac.eligible` 제거. 같은 원인 내 명부는 수량으로 관리하고 원인 순서(사전순)로 소비한다. 구조의 종 증원 전환은 E06 후보 유지.
+- P1-02: L2 `targetLabels` 선택적 allowlist와 BR 대상 선택, 장교 원천 유형 그룹. 기존 그룹 strongest 및 독립 기간을 재사용. 아군 modifier 계약 불변. 오라 엔진 추가 없음.
+- P1-03: 수동 스킬은 ready 충족 시 정상 대상/게이트/위험물 부재 효과를 건너뛰며 한 번 소모한다. 기술적 거절은 그대로. 자동 조건 유지. `skillSkipped` cue.
+- P1-04: barrier 표식 정리, 같은 tick 제거 뒤 restore.
+- P1-05: 선택적 `bfoe.contact.events`의 양 진영 사건; 직접 접촉 손실 분배 후 소스 consume, 같은 C1에서 부가 사건 실행, 사망 payload와 분리. 사건 예산 유지. 드럼 오폭 제외 기존 계약 유지. 균사 접촉 DoT는 기존 접촉 능력의 상태 효과 조합 후보(E06 실제 정의·시험). 신규 제품 ID/밸런스 확정 없음.
+- P1-06: 사건 admission 및 deferred restore에서 target 모드 금지.
+- 계약 버전 BR rules/state 4, battle schema 2; L2 rules 8/schema 5. 기존 checkpoint 호환 불필요. 제품 버전 및 연결 변경 없음.
+- `f8c3683` CI 289/290, `70f0442` CI 290/291: 모두 이전 스킬 거절 기대값 E05I-O1 단독 실패, 새 규칙에 맞게 수정. 최종 head CI를 별도 확인해야 함. 기존 레거시 61 pass/23 todo는 구현자 보고이며 수정 후 재실행 증거 없음. E06 콘텐츠 이관·E07 단일화·E08 성능/동등성 게이트 유지.

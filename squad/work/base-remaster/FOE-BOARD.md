@@ -61,7 +61,7 @@
 
 | 대상 / 월드 | 기존 전투 ID | 기능·외형 상태 | 배치 상태 | 담당 / 다음 결정 | 채택 근거 |
 |---|---|---|---|---|---|
-| 장교 / P02 | 미정 | **주변 적 버프 신규 지휘관 속성 방향 채택**; 공격력·이동속도는 후보; 외형 채택, 미구현/assetKey 미등록 | P02 후보, 레벨 미정 | CD-E05 확인: 기존 조합(우군 source 펄스 + stat 상태)으로 표현 가능, 보스 제외 필터만 없음([E05-B/C 인수 §6.1](../combat-design/CD-E05-BC-HANDOFF.md#61-foe-board-5-장교주변-적-강화-공통-지원-검토)); CD-E06 상세 계약/등록, G01·서사 배치, AP/U02 납품 | [#321 manifest: officer](../../art-concepts/br-world/c1-p02/manifest.json) |
+| 장교 / P02 | 미정 | **주변 적 버프 신규 지휘관 속성 방향 채택**; 공격력·이동속도는 후보; 외형 채택, 미구현/assetKey 미등록 | P02 후보, 레벨 미정 | CD-E05 확인: 기존 조합(우군 source 펄스 + stat 상태) + 공통 `targetLabels`로 표현 가능, 원천 유형 그룹 적용([E05-B/C 인수 §6.1](../combat-design/CD-E05-BC-HANDOFF.md#61-foe-board-5-장교주변-적-강화-공통-지원-검토)); CD-E06 상세 계약/등록, G01·서사 배치, AP/U02 납품 | [#321 manifest: officer](../../art-concepts/br-world/c1-p02/manifest.json) |
 | 의무병 / P02 | elite:healer | 기존 주변 적 회복 기능 재사용, 외형 채택, assetKey 미등록 | P02 후보, 레벨 미정 | CD-E06 기존 ID 이관 확인, G01·서사 배치, AP/U02 요구 등록 | [#321 manifest: medic](../../art-concepts/br-world/c1-p02/manifest.json) |
 | 박격포병 / P02 | elite:cannon | 기존 원거리 예고 범위 공격 재사용, 외형 채택, assetKey 미등록 | P02 후보, 레벨 미정 | CD-E06 기존 ID 이관 확인, G01·서사 배치, AP/U02 요구 등록 | [#321 manifest: mortar](../../art-concepts/br-world/c1-p02/manifest.json) |
 | 길 잃은 거인 / P01 | 미정 | 중간보스 외형 채택, 패턴·등록·assetKey 미정 | P01 중간보스 방향 채택, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [#316 manifest](../../art-concepts/br-world/c1-p01/manifest.json) |
