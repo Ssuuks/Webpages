@@ -5238,7 +5238,9 @@ const opponentBehavior = battleBehaviors(combatCatalog,'opponent');
 const eliteBehavior = battleBehaviors(combatCatalog,'elite');
 const bossPatternBehavior = battleBehaviors(combatCatalog,'bossPattern');
 const specialBehavior = battleBehaviors(combatCatalog,'special');
-const basePattern = kind => combatCatalog.list('bossPattern').find(({data}) => data.behavior === kind)?.id.slice('bossPattern:'.length);
+const basePatterns = new Map();
+for (const {id,data} of combatCatalog.list('bossPattern')) if (!basePatterns.has(data.behavior)) basePatterns.set(data.behavior, id.slice('bossPattern:'.length));
+const basePattern = kind => basePatterns.get(kind);
 // The kit a hero runs: its projected Catalog kit, else its legacy ID (R07).
 const kitKeyOf = h=>h?.projected?.kitKey??h?.id;
 const kitBehaviorOf = h=>kitBehavior(kitKeyOf(h));
