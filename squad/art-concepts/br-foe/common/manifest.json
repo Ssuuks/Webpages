@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "workId": "AP3-C",
+  "sourceCommit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+  "decisionDate": "2026-12-12",
+  "status": "DESIGN_ADOPTED",
+  "assets": [
+    {
+      "assetId": "br_ap3c_grunt_concept_v01",
+      "path": "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
+      "region": "common",
+      "purpose": "representative visual lore only",
+      "sceneIDs": [],
+      "visibility": "internal art reference; no new reveal",
+      "spoiler": "no named identity or recovery inference",
+      "pose": "사람에 가장 가까운 이족 형태, 낡은 생활복, 자주색 머리, 국소 침식색",
+      "sourceReference": {
+        "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+        "batch": "A27",
+        "path": "squad/art-concepts/remaster/v13/enemies/grunt/grunt-density2x-test-v01.png",
+        "gitBlobSha": "bdc5bbb1c4aaf68f6d0b750ef06a1e21aaaa6d05"
+      },
+      "originalPath": "https://drive.google.com/file/d/14-kGyWLypP4LxE6plzNQPc_WygGOaiJw/view",
+      "sourceStatus": "stored and raw readback verified",
+      "convertedPath": null,
+      "conversion": "none; original PNG byte-identical in GitHub",
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "bytes": 1673614,
+      "sha256": "f7f7294f4a480a45306dc7ff0b20ea07c3ca5178f262c22c06d89661a35b9692",
+      "gitBlobSha": "a59d1b9b31b73f7d8b69c4eeb32a6f65b637d1c3",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "appliedStatus": false,
+      "reuseOrNew": "new representative art; existing product sprite retained",
+      "duplicate": false,
+      "relatedDemandId": "demand.battle.foe.grunt.default",
+      "relatedAssetKey": "battle.foe.grunt.default",
+      "productDeliveryStatus": "NOT_DELIVERED",
+      "limits": "not sprite, clip, anchor, size, hitbox or runtime approval"
+    },
+    {
+      "assetId": "br_ap3c_runner_concept_v01",
+      "path": "squad/art-concepts/br-foe/common/runner-concept-v01.png",
+      "region": "common",
+      "purpose": "representative visual lore only",
+      "sceneIDs": [],
+      "visibility": "internal art reference; no new reveal",
+      "spoiler": "no named identity or recovery inference",
+      "pose": "붉은 머리, 마른 몸, 길어진 사지와 비정상적 관절, 낮게 숙인 추격 자세",
+      "sourceReference": {
+        "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+        "batch": "A28",
+        "path": "squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png",
+        "gitBlobSha": "7f49fe47a8dbaeb701eb0cc23e37fff61f20c218"
+      },
+      "originalPath": "https://drive.google.com/file/d/1XYto8wSF29fZ-WBBuLjkZf-PayMnbH-J/view",
+      "sourceStatus": "stored and raw readback verified",
+      "convertedPath": null,
+      "conversion": "none; original PNG byte-identical in GitHub",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "bytes": 1773225,
+      "sha256": "4f88590028a9433fc65f73798f4348668fef6c6363943665c5d467ced2d2a2e8",
+      "gitBlobSha": "bd69df143f4ec67b30c104b7663a2ff19d74f029",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "appliedStatus": false,
+      "reuseOrNew": "new representative art; existing product sprite retained",
+      "duplicate": false,
+      "relatedDemandId": "demand.battle.foe.runner.default",
+      "relatedAssetKey": "battle.foe.runner.default",
+      "productDeliveryStatus": "NOT_DELIVERED",
+      "limits": "not sprite, clip, anchor, size, hitbox or runtime approval"
+    },
+    {
+      "assetId": "br_ap3c_brute_concept_v01",
+      "path": "squad/art-concepts/br-foe/common/brute-concept-v01.png",
+      "region": "common",
+      "purpose": "representative visual lore only",
+      "sceneIDs": [],
+      "visibility": "internal art reference; no new reveal",
+      "spoiler": "no named identity or recovery inference",
+      "pose": "과대 상체와 팔, 비대칭 어깨·잔해 융합, 인간의 옷과 얼굴 흔적",
+      "sourceReference": {
+        "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+        "batch": "A30",
+        "path": "squad/art-concepts/remaster/v13/enemies/brute/brute-density2x-test-v01.png",
+        "gitBlobSha": "9ed44fa4614608f6e41df0ea50c79ecaa31e2141"
+      },
+      "originalPath": "https://drive.google.com/file/d/1nJK-CJJfT73j8z4UX6sNztE_sU5BqjQ9/view",
+      "sourceStatus": "stored and raw readback verified",
+      "convertedPath": null,
+      "conversion": "none; original PNG byte-identical in GitHub",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "bytes": 1758325,
+      "sha256": "0f5a114b5892e0f587c9d678f944283320872115df0eeb47cc0137abb1566cad",
+      "gitBlobSha": "5b60c39e99b240d1bb5e557ebcc901bda8b4c288",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "appliedStatus": false,
+      "reuseOrNew": "new representative art; existing product sprite retained",
+      "duplicate": false,
+      "relatedDemandId": "demand.battle.foe.brute.default",
+      "relatedAssetKey": "battle.foe.brute.default",
+      "productDeliveryStatus": "NOT_DELIVERED",
+      "limits": "not sprite, clip, anchor, size, hitbox or runtime approval"
+    },
+    {
+      "assetId": "br_ap3c_spit_concept_v01",
+      "path": "squad/art-concepts/br-foe/common/spit-concept-v01.png",
+      "region": "common",
+      "purpose": "representative visual lore only",
+      "sceneIDs": [],
+      "visibility": "internal art reference; no new reveal",
+      "spoiler": "no named identity or recovery inference",
+      "pose": "인간형, 팽창한 목, 커진 입과 눈, 길어진 손; 양서류형 폐기",
+      "sourceReference": {
+        "commit": "763e2f997976fb5ca116808cbb6bd2d5aa4d89a0",
+        "batch": "A29",
+        "path": "squad/art-concepts/remaster/batches/A29/spit-5f-projectile-separated-v01.png",
+        "gitBlobSha": "999f80798794e3838202aed0be8ab29f82bb5569"
+      },
+      "originalPath": "https://drive.google.com/file/d/1qgds_YILXLgogv19WFSHeY3_Byd5ASY4/view",
+      "sourceStatus": "stored and raw readback verified",
+      "convertedPath": null,
+      "conversion": "none; original PNG byte-identical in GitHub",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "bytes": 1598822,
+      "sha256": "84d16607bf7421d35044ce17fa0e94aa7d0d4d1b598c50ae44af068a79da10e3",
+      "gitBlobSha": "f49923a1bf12f77f1d429cf7eacd46542ae47f44",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "appliedStatus": false,
+      "reuseOrNew": "new representative art; existing product sprite retained",
+      "duplicate": false,
+      "relatedDemandId": "demand.battle.foe.spit.default",
+      "relatedAssetKey": "battle.foe.spit.default",
+      "productDeliveryStatus": "NOT_DELIVERED",
+      "limits": "not sprite, clip, anchor, size, hitbox or runtime approval"
+    }
+  ],
+  "regionalPolicy": {
+    "commonFoeVariants": "pixel palette recolor only; reuse A36-A40, no regional repaints",
+    "newRegionalFoes": "focus distinct artwork on genuinely new regional foes, 1–2 candidates per world, subject to existing design/requirements",
+    "nonHumanoid": "primarily humanoid except giant forms; broad mutation permitted; avoid mascot-like common enemies to preserve Gomgom reveal",
+    "worlds": [
+      "A36 snow",
+      "A37 city",
+      "A38 forest",
+      "A39 lava",
+      "A40 park"
+    ]
+  },
+  "verification": {
+    "legacyCommonSheetsViewed": 4,
+    "legacyRegionalSheetsViewed": 20,
+    "bossRepresentativeReferencesViewed": 6,
+    "originalsStoredInDrive": 4,
+    "originalGitBlobHashMatched": 4,
+    "productTests": "not applicable; no runtime change",
+    "mobileReadability": "deferred to actual sprite/render contract"
+  },
+  "handoff": {
+    "owner": "art lead",
+    "action": "connect each existing demand refs/notes to DESIGN.md and this manifest; preserve current demand state; regional specific demands not automatically bound",
+    "deliverySSOTModified": false
+  }
+}
