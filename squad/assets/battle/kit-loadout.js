@@ -23,6 +23,16 @@ export function isProjectedSupport(p) {
   try {supportProfile(p.projectedSupport.effect,p.projectedSupport.params);return true;} catch {return false;}
 }
 
+// One admission rule for factory input and checkpoint restore: projected
+// metadata is always validated, whatever the actor ID; a legacy-only support
+// must be a known legacy ID and may carry only a valid projected chance.
+export function admittedSupport(p,isLegacyId) {
+  if(!p||typeof p!=='object'||typeof p.id!=='string'||!p.id)return false;
+  if(p.projectedSupport!==undefined)return isProjectedSupport(p);
+  if(!isLegacyId(p.id))return false;
+  return p.projectedChance===undefined||(Number.isFinite(p.projectedChance)&&p.projectedChance>=0&&p.projectedChance<=1);
+}
+
 export function battleLoadout(projection,mode,options={}){
   if(projection?.mode!==mode||!['campaign','endless'].includes(mode))throw new TypeError('unsupported battle loadout mode');
   const h=projection.hero;

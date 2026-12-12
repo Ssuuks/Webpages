@@ -1,14 +1,14 @@
 import {allocateBattleId} from './state.js';
 import {rand} from '../kernel/rng.js';
 import {DT} from '../kernel/contracts.js';
-import {runBattleSlot,turnContext} from './turn-context.js';
+import {runActionSlot,hasBattleSlot,commandAmount,turnContext} from './turn-context.js';
 import {SQUAD_DEPTH, ROAD, EDGE} from './geometry.js';
 import {clamp, overlap} from '../kernel/math.js';
 
 // B05 rule execution. Bound once at the composition root; no reverse import into core.
 export function createKits(rules, ports) {
-  const {BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehaviorOf, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}=rules;
-  const {countBattleStat, disruptByHorn,stunBoss,pullGate,spawnProp,igniteDrum,thawTarget,acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, rollingDrums, radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate}=ports;
+  const {eliteBehavior, specialBehavior, BUILD, COMBOS, ENH, HEROES, HORN, legacyKit, kitBehaviorOf, kitKeyOf, LAB, OBSTACLES, PETS, PET_CHEER_DUR, PHYS, RELICS, RES, ROAD_CAUSE, SNIPE_W, SP, SP_EVO, SP_EVO2, SP_MAX, STAR_TRAIT, TRAP3, UNITS, awk, comboV, fx2Val, heroEff, legK, lvNext, petP, synergyOf, unitVal}=rules;
+  const {counterPush, markTarget, clearAcid, clearDownedSpecial, takeRecentLoss, takeWholeLoss, countBattleStat, disruptByHorn,stunBoss,pullGate,spawnProp,igniteDrum,thawTarget,acidPer, blastFoe, bldOf, bossInFire, comboEmit, comboK, comboOn, combosBy, dps, elites81, emit, enhN, enhV, fxBoom, fxHit2, fxOf, gain, hasSp, heroUpOf, heroV, hitBossBonus, hitFoe, hitProp, inFire, labOn, legK2, legKs, legOn, meshAdd, minesUpdate, nice, physOf, pickCell, pushedDrums, rollingDrums, radiusFor, relicOn, resN, roadFire, rocksUpdate, spEscort, spLvMax, spMax, windsUpdate}=ports;
 
   const supportEffect=p=>p.projectedSupport?.effect ?? PETS[p.id]?.fx;
   const supportParams=p=>p.projectedSupport?.params ?? PETS[p.id];
@@ -32,6 +32,8 @@ export function createKits(rules, ports) {
   }
 
   function spLv(q, k) { for (const m of q.sp) if (m.k === k) return m.lv || 1; return 0; }
+  // Level of the first special whose Catalog behavior is kind (R07); 0 when none.
+  function spLvBy(q, kind) { for (const m of q.sp) if (specialBehavior(m.k) === kind) return m.lv || 1; return 0; }
 
   function spDrop(s, cause) {
     const q = s.squad;
@@ -46,7 +48,7 @@ export function createKits(rules, ports) {
 
   function escort(s) {
     const q = s.squad;
-    const need = spEscort(s) * (s.hero && kitBehaviorOf(s.hero) === 'unit-chorus' ? 1 - heroV(s, 'newt', 'song', s.hero.lv) / 2 : 1);   // 단계 4 영차 '노동요': 호위 병사가 덜 든다
+    const need = spEscort(s) * (s.hero && kitBehaviorOf(s.hero) === 'unit-chorus' ? 1 - heroV(s, kitKeyOf(s.hero), 'song', s.hero.lv) / 2 : 1);   // 단계 4 영차 '노동요': 호위 병사가 덜 든다
     while (q.sp.length && q.n < need * q.sp.length) spDrop(s, 'escort');
   }
 
@@ -75,7 +77,7 @@ export function createKits(rules, ports) {
     emit(s, { t: 'spGet', k, via, x: x ?? q.x, z: z ?? q.z });
     if (h && HEROES[h.projected?.kitKey??h.id].match === k) chargeHero(s, 0.25);
     if (on.length) comboEmit(s, on, x, z);
-    if (s.endless && s.endless.bld) { const B = s.endless.bld; B.down = B.down.filter((d) => d.k !== k); }
+    if (s.endless && s.endless.bld) clearDownedSpecial(s, k);
   }
 
   function chargeHero(s, a) {
@@ -88,7 +90,7 @@ export function createKits(rules, ports) {
 
   function heroDmg(s) {
     const h = s.hero;
-    return h && kitBehaviorOf(h) === 'charge-horn' && h.act > 0 ? heroV(s, 'mungchi', 'dmg', h.lv) : 1;
+    return h && kitBehaviorOf(h) === 'charge-horn' && h.act > 0 ? heroV(s, kitKeyOf(s.hero), 'dmg', h.lv) : 1;
   }
 
   function heroUpdate(s, input) {
@@ -106,7 +108,7 @@ export function createKits(rules, ports) {
   function castHero(s) {
     const h = s.hero;
     const q = s.squad;
-    const H = HEROES[h.projected?.kitKey??h.id];
+    const H = HEROES[kitKeyOf(h)];
     h.charge = 0;
     const duration=h.projected?.duration ?? H.skill.dur;
     h.T = kitBehaviorOf(h) === 'charge-horn' && fxOf(s) && comboOn(s, 'rapidMungchi') ? duration + (comboV('rapidMungchi', !!bldOf(s)) - duration) * comboK(s, 'rapidMungchi') : duration;   // 긴 나팔(속사 + 뭉치)
@@ -116,13 +118,18 @@ export function createKits(rules, ports) {
     h.shot = 0;
     countBattleStat(s,'heroUses');
     emit(s, { t: 'heroCast', id: h.id, x: q.x, z: q.z });
-    runBattleSlot(s,'skill.cast',undefined,{heroId:h.id,behavior:kitBehaviorOf(h),duration:h.T});
+    {   // skill.cast: extend(sec) lengthens this cast, at most doubling the duration it started with.
+      const base = h.T;
+      let added = 0;
+      runActionSlot(s,'skill.cast',{heroId:h.id,behavior:kitBehaviorOf(h),duration:base,level:h.lv},{
+        extend:sec=>{ const x=Math.min(commandAmount(sec,'skill extension'),base-added); added+=x; h.T+=x; h.act+=x; return x; },
+      });
+    }
     if (kitBehaviorOf(h) === 'charge-horn' && B) hornWave(s);   // 46.7 개편 판: 나팔 충격파
     if (legacyKit(h)) kitCast(s, h);   // 단계 4: 고개 길 여섯
     if (kitBehaviorOf(h) === 'triage') {
-      const med = spLv(q, 'medic');
-      const k = Math.round(Math.min(0.95, heroV(s, 'bori', 'heal', h.lv) * (med ? synergyOf(med) : 1)) * q.recent);
-      q.recent = 0;
+      const med = spLvBy(q, 'medic');
+      const k = Math.round(Math.min(0.95, heroV(s, kitKeyOf(s.hero), 'heal', h.lv) * (med ? synergyOf(med) : 1)) * takeRecentLoss(s));
       if (k > 0) {
         q.pool = Math.max(0, q.pool - k);
         countBattleStat(s,'healed',k);
@@ -143,7 +150,7 @@ export function createKits(rules, ports) {
       if (dz < -0.5 || dz > reach || Math.abs(f.x - q.x) > R + HORN.side || f.kind === 'spit') continue;
       n++;
       disruptByHorn(f,HORN.push,s.t,HORN.stun);
-      if (f.elite === 'bomb') bombs.push(f);
+      if ((f.elite && eliteBehavior(f.elite) === 'explode')) bombs.push(f);
     }
     turnContext(s).hornSafe = true;
     for (const f of bombs) if (f.alive) hitFoe(s, f, f.hp + 1, 'hero');
@@ -153,20 +160,20 @@ export function createKits(rules, ports) {
     emit(s, { t: 'horn', x: q.x, z: q.z, reach, w: R + HORN.side, n });
   }
 
-  function cutK(s, k, f) { const q = s.squad; const a = k * f + q.lossFrac; const n = Math.floor(a); q.lossFrac = a - n; return n; }
+  function cutK(s, k, f) { return takeWholeLoss(s, k * f); }
 
   function kitLoss(s, h, k, cause) {
-    if (kitBehaviorOf(h) === 'gate-pull' && cause === 'gate') return cutK(s, k, 1 - heroV(s, 'cat', 'paper', h.lv));
+    if (kitBehaviorOf(h) === 'gate-pull' && cause === 'gate') return cutK(s, k, 1 - heroV(s, kitKeyOf(s.hero), 'paper', h.lv));
     if (kitBehaviorOf(h) === 'road-aegis' && ROAD_CAUSE.has(cause)) {
       if (h.act > 0) { emit(s, { t: 'rope', n: k, x: s.squad.x, z: s.squad.z }); return 0; }   // 끌어올려: 2초 동안 길의 것 손실 0
-      return cutK(s, k, 1 - heroV(s, 'sprite', 'rope', h.lv));
+      return cutK(s, k, 1 - heroV(s, kitKeyOf(s.hero), 'rope', h.lv));
     }
-    if (kitBehaviorOf(h) === 'unit-chorus' && h.act > 0 && (cause === 'wall' || cause === 'boss')) return cutK(s, k, HEROES.newt.num.cut);
+    if (kitBehaviorOf(h) === 'unit-chorus' && h.act > 0 && (cause === 'wall' || cause === 'boss')) return cutK(s, k, HEROES[kitKeyOf(s.hero)].num.cut);
     return k;
   }
 
   function songKeep(s, h) {
-    h.keep = (h.keep ?? 0.5) + heroV(s, 'newt', 'song', h.lv);
+    h.keep = (h.keep ?? 0.5) + heroV(s, kitKeyOf(s.hero), 'song', h.lv);
     if (h.keep < 1) return false;
     h.keep -= 1;
     emit(s, { t: 'song', x: s.squad.x, z: s.squad.z });
@@ -174,11 +181,9 @@ export function createKits(rules, ports) {
   }
 
   function counterHit(s, f, R) {
-    const q = s.squad, K = HEROES.fox.num;
-    if (f.elite === 'bomb') { turnContext(s).hornSafe = true; hitFoe(s, f, f.hp + 1, 'hero'); turnContext(s).hornSafe = false; return; }
-    f.z = q.z + SQUAD_DEPTH * R + f.r + K.push;
-    f.holdT = s.t + K.stun;
-    if (f.lp === 1 || f.lp === 2) f.lp = 3;
+    const q = s.squad, K = HEROES[kitKeyOf(s.hero)].num;
+    if ((f.elite && eliteBehavior(f.elite) === 'explode')) { turnContext(s).hornSafe = true; hitFoe(s, f, f.hp + 1, 'hero'); turnContext(s).hornSafe = false; return; }
+    counterPush(f, q.z + SQUAD_DEPTH * R + f.r + K.push, s.t + K.stun);
     emit(s, { t: 'counter', x: f.x, z: f.z });
   }
 
@@ -186,18 +191,17 @@ export function createKits(rules, ports) {
     const q = s.squad, D = dps(q.n, q.tier, s.fireLv) * heroDmg(s);
     if (kitBehaviorOf(h) === 'contact-counter') {
       const b = s.boss;
-      if (b && b.hp > 0 && b.z - q.z < HORN.reach + b.r) b.stun = Math.max(b.stun || 0, HEROES.fox.num.boss);
+      if (b && b.hp > 0 && b.z - q.z < HORN.reach + b.r) stunBoss(b, HEROES[kitKeyOf(s.hero)].num.boss);
     } else if (kitBehaviorOf(h) === 'targeted-shells') shellsCall(s, h, D);
     else if (kitBehaviorOf(h) === 'gate-pull') pullGate(s);
     else if (kitBehaviorOf(h) === 'road-aegis') {
-      const k = Math.round(Math.min(0.95, heroV(s, 'sprite', 'pull', h.lv)) * q.recent);
-      q.recent = 0;
+      const k = Math.round(Math.min(0.95, heroV(s, kitKeyOf(s.hero), 'pull', h.lv)) * takeRecentLoss(s));
       if (k > 0) { q.pool = Math.max(0, q.pool - k); countBattleStat(s,'healed',k); gain(s, k, q.x, q.z, 'hero'); emit(s, { t: 'heal', n: k, x: q.x, z: q.z }); }
     } else if (kitBehaviorOf(h) === 'crate-deal') saleCrate(s, h, D);
   }
 
   function shellsCall(s, h, D) {
-    const q = s.squad, K = HEROES.penguin.num, b = s.boss && s.boss.hp > 0 ? s.boss : null;
+    const q = s.squad, K = HEROES[kitKeyOf(s.hero)].num, b = s.boss && s.boss.hp > 0 ? s.boss : null;
     let cz = q.z + 13, cx = q.x;
     if (b) { cz = b.z - 1; cx = b.x; }
     else {
@@ -208,7 +212,7 @@ export function createKits(rules, ports) {
         if (hp > best) { best = hp; cz = z0 + 3; cx = sx / hp; }
       }
     }
-    const dmg = heroV(s, 'penguin', 'shell', h.lv) * D;
+    const dmg = heroV(s, kitKeyOf(s.hero), 'shell', h.lv) * D;
     for (let i = 0; i < K.shells; i++) {
       const x = clamp(cx + ((i % 3) - 1) * 2.6, -ROAD + 0.5, ROAD - 0.5), z = cz + (i < 3 ? -1.6 : 1.6), T = K.delay + 0.07 * i;
       const rk = { id: allocateBattleId(s), x0: q.x, z0: q.z + 0.5, x, z, t: T, T, r: K.r, dmg, fid: -1, shell: 1 };
@@ -219,9 +223,9 @@ export function createKits(rules, ports) {
   }
 
   function saleCrate(s, h, D) {
-    const q = s.squad, K = HEROES.puppy.num;
+    const q = s.squad, K = HEROES[kitKeyOf(s.hero)].num;
     const cx = clamp(q.x, -EDGE + 0.6, EDGE - 0.6), hp = Math.max(1, Math.round(D * 0.5));
-    const v = Math.max(5, nice(q.n * heroV(s, 'puppy', 'sale', h.lv)));
+    const v = Math.max(5, nice(q.n * heroV(s, kitKeyOf(s.hero), 'sale', h.lv)));
     const p = { id: allocateBattleId(s), kind: 'crate', x0: cx - 1.1, x1: cx + 1.1, z: q.z + K.ahead, hp, max: hp, alive: true, hitT: -9, reward: { type: 'men', v }, sale: true };
     spawnProp(s,p);
     emit(s, { t: 'sale', x: cx, z: p.z, v });
@@ -240,7 +244,7 @@ export function createKits(rules, ports) {
       for (const r of s.rows) if (!r.done && r.z > q.z + 1 && (!row || r.z < row.z)) row = r;
       return !!row && row.z - q.z >= 6 && row.z - q.z <= 32 && row.cells.some((c) => c.op === 'add' && c.cap - c.v >= 3);
     }
-    if (kitBehaviorOf(h) === 'crate-deal') return !boss && s.phase === 'run' && s.arenaZ - q.z > HEROES.puppy.num.ahead + 10;
+    if (kitBehaviorOf(h) === 'crate-deal') return !boss && s.phase === 'run' && s.arenaZ - q.z > HEROES[kitKeyOf(s.hero)].num.ahead + 10;
     if (kitBehaviorOf(h) === 'unit-chorus' && boss) return !!(s.boss.clash || (s.boss.slam && s.boss.slam.t < 1.5) || q.sp.length >= 2);   // 영차!: 보스가 붙거나 내려찍을 때
     if (boss) return true;
     if (kitBehaviorOf(h) === 'contact-counter') {
@@ -403,16 +407,16 @@ export function createKits(rules, ports) {
       kill = hitFoe(s, t.o, dUse, src === 'hero' ? 'hero' : src === 'pet' ? 'pet' : 'sniper');
       const fxs = s.endless && s.endless.bld && PHYS.snipe && fxOf(s);
       if (fxs && Object.keys(fxs).length) { fxHit2(s, { dmg: Math.min(dUse, Math.max(0, hp0)), x: x1, z: z1, d: 0, r: 20 }, t.o, s.foes, fxs); }
-      if (!kill && src === 'sniper' && legOn(s, 'sniper')) { t.o.markT = s.t + ENH.sniper.legend.T; emit(s, { t: 'mark', id: t.o.id }); }   // 34절 전설 '약점 표시'
+      if (!kill && src === 'sniper' && legOn(s, 'sniper')) { markTarget(t.o, s.t + ENH.sniper.legend.T); emit(s, { t: 'mark', id: t.o.id }); }   // 34절 전설 '약점 표시'
       if (!kill && fx && t.o.acid > 0 && bldOf(s) && fx.acid && comboOn(s, 'acidSniper')) {   // 녹이는 저격(부식 + 저격수): 쌓인 부식을 한 번에
         const left = t.o.acid * acidPer(s) * Math.max(0, t.o.acT - s.t) * comboV('acidSniper', true);
-        t.o.acid = 0;
+        clearAcid(t.o);
         kill = hitFoe(s, t.o, left, 'sniper');
         emit(s, { t: 'melt', x: x1, z: z1 });
       }
     }
     else if (t.kind === 'prop') { x1 = (t.o.x0 + t.o.x1) / 2; z1 = t.o.z; hitProp(s, t.o, t.o.kind === 'crate' || t.o.kind === 'cage' ? dmg * BUILD.spCrate : dmg); kill = !t.o.alive; }   // 37절: 상자·철창에는 저격 몫만
-    else { x1 = t.o.x; z1 = t.o.z - 1; hitBossBonus(s, dmg, src); if (src === 'sniper' && legOn(s, 'sniper')) t.o.markT = s.t + ENH.sniper.legend.T; }
+    else { x1 = t.o.x; z1 = t.o.z - 1; hitBossBonus(s, dmg, src); if (src === 'sniper' && legOn(s, 'sniper')) markTarget(t.o, s.t + ENH.sniper.legend.T); }
     emit(s, { t: 'snipe', x0: q.x, z0: q.z, x1, z1, src, kill });
     if (boom && kill && t.kind === 'foe') fxBoom(s, x1, z1, 1.6, t.o.max * SP_EVO2.sniper.v, t.o);   // 저격수 Lv10 터지는 저격
     if (kill && src === 'sniper' && s.hero && enhN(s, 'sniper', 'r')) { chargeHero(s, ENH.sniper.rare.v * enhV(s, 'sniper', 'r')); emit(s, { t: 'morale', x: x1, z: z1, k: enhN(s, 'sniper', 'r') }); }   // 희귀 강화 '사기 충전'(그림: 빛 알갱이가 영웅에게)
@@ -524,25 +528,25 @@ export function createKits(rules, ports) {
     const pow = P ? P.dmg * (1 + P.lv * (L5 - 1)) * a : 1;
     const evo = lv >= BUILD.evo;   // Lv5 고유 능력(roster.SP_EVO)
     const evo2 = lv >= 10;   // Lv10 2차 진화(roster.SP_EVO2)
-    const fx = !!fxOf(s);
-    if (m.k === 'sniper') {
-      const nabiBoost = h && kitBehaviorOf(h) === 'support-marksman' ? 1 + heroV(s, 'nabi', 'boost', h.lv) * synergyOf(lv) : 1;
+    const fx = !!fxOf(s), kind = specialBehavior(m.k);
+    if (kind === 'marksman') {
+      const nabiBoost = h && kitBehaviorOf(h) === 'support-marksman' ? 1 + heroV(s, kitKeyOf(s.hero), 'boost', h.lv) * synergyOf(lv) : 1;
       const sLeg = 0;   // 34절: 저격수 전설은 '약점 표시'(snipe)
-      const dmg = unitVal('sniper', 'dmg', L5) * D * nabiBoost * pow * legK(sLeg);
-      const big = evo ? SP_EVO.sniper.v : 1;
+      const dmg = unitVal(m.k, 'dmg', L5) * D * nabiBoost * pow * legK(sLeg);
+      const big = evo ? SP_EVO[m.k].v : 1;
       const ok = snipe(s, dmg, 'sniper', big, evo2 || sLeg > 0);
-      m.cd = ok ? unitVal('sniper', 'every', L5) : 0.25;
-    } else if (m.k === 'rocket') {
+      m.cd = ok ? unitVal(m.k, 'every', L5) : 0.25;
+    } else if (kind === 'rocket') {
       const k = 1;
-      const r = unitVal('rocket', 'r', L5) * k;
+      const r = unitVal(m.k, 'r', L5) * k;
       const t = rocketTarget(s, D, r, BUILD.rocket.wallZ);
       if (!t) { m.cd = 0.25; return; }
       const T = Math.max(0.15, (t.z - q.z) / BUILD.rocket.speed);   // 개편 판: 빨리 날아간다
-      const rk = { id: allocateBattleId(s), x0: q.x, z0: q.z + 0.5, x: t.x, z: t.z, t: T, T, r, dmg: SP.rocket.dmg * D * pow * k * legKs(s, 'rocket'), fid: t.fid };   // 전설 강화 '융단 폭격': 피해 ×legK
+      const rk = { id: allocateBattleId(s), x0: q.x, z0: q.z + 0.5, x: t.x, z: t.z, t: T, T, r, dmg: SP[m.k].dmg * D * pow * k * legKs(s, m.k), fid: t.fid };   // 전설 강화 '융단 폭격': 피해 ×legK
       rk.wk = BUILD.rocket.wall; rk.ck = BUILD.rocket.crate;   // 개편 판: 벽·장갑문에 로켓 피해 ×wall, 상자·철창 ×crate(58절 — 산탄/로켓류)
       if (evo2) rk.fire = true;
-      if (legOn(s, 'rocket')) rk.cluster = 1;   // 34절 전설 '집속탄': 터질 때 작은 폭탄이 흩어진다   // 로켓병 Lv10 불씨 로켓(전설 강화면 바로): 떨어진 자리에 불 지대
-      if (enhN(s, 'rocket', 'r')) rk.again = ENH.rocket.rare.v * enhV(s, 'rocket', 'r');   // 희귀 강화 '이어 터짐': 한 번 더 터진다
+      if (legOn(s, m.k)) rk.cluster = 1;   // 34절 전설 '집속탄': 터질 때 작은 폭탄이 흩어진다   // 로켓병 Lv10 불씨 로켓(전설 강화면 바로): 떨어진 자리에 불 지대
+      if (enhN(s, m.k, 'r')) rk.again = ENH[m.k].rare.v * enhV(s, m.k, 'r');   // 희귀 강화 '이어 터짐': 한 번 더 터진다
       s.rockets.push(rk);
       emit(s, { t: 'rocket', id: rk.id, x0: rk.x0, z0: rk.z0, x: rk.x, z: rk.z });
       if (evo) {   // 로켓병 Lv5 쌍발: 한 발 더(조금 늦게 같은 자리에)
@@ -550,31 +554,34 @@ export function createKits(rules, ports) {
         s.rockets.push(r2);
         emit(s, { t: 'rocket', id: r2.id, x0: r2.x0, z0: r2.z0, x: r2.x, z: r2.z });
       }
-      m.cd = unitVal('rocket', 'every', L5) * BUILD.rocket.cd * (fx && comboOn(s, 'rapidRocket') ? Math.max(0.3, 1 - (1 - comboV('rapidRocket', true)) * comboK(s, 'rapidRocket')) : 1);   // 개편 판: 간격 ×cd(발동이 너무 느렸다)
-    } else if (m.k === 'flame') {
-      const w = unitVal('flame', 'w', L5) * (h && kitBehaviorOf(h) === 'charge-horn' && h.act > 0 ? 1 + UNITS.flame.horn * synergyOf(lv) : 1);
-      const len = unitVal('flame', 'len', L5) * (evo ? SP_EVO.flame.v : 1);   // 화염병 Lv5 불바다: 불 지대 길이 ×2
+      m.cd = unitVal(m.k, 'every', L5) * BUILD.rocket.cd * (fx && comboOn(s, 'rapidRocket') ? Math.max(0.3, 1 - (1 - comboV('rapidRocket', true)) * comboK(s, 'rapidRocket')) : 1);   // 개편 판: 간격 ×cd(발동이 너무 느렸다)
+    } else if (kind === 'flamer') {
+      const w = unitVal(m.k, 'w', L5) * (h && kitBehaviorOf(h) === 'charge-horn' && h.act > 0 ? 1 + UNITS[m.k].horn * synergyOf(lv) : 1);
+      const len = unitVal(m.k, 'len', L5) * (evo ? SP_EVO[m.k].v : 1);   // 화염병 Lv5 불바다: 불 지대 길이 ×2
       const t = flameTarget(s, D, w, len);
       if (!t) { m.cd = 0.25; return; }
-      const T = unitVal('flame', 'T', L5);
+      const T = unitVal(m.k, 'T', L5);
       const zn = { id: allocateBattleId(s), x: t.x, z: t.z, w, len, t: T, T, follow: evo2 ? t.z - q.z : undefined,   // 화염병 Lv10 · 전설 강화 '따라오는 불'
-      d: unitVal('flame', 'dmg', L5) * D * pow * legKs(s, 'flame'), lv };   // 전설 강화 '불의 행진': 불 피해 ×legK
+      d: unitVal(m.k, 'dmg', L5) * D * pow * legKs(s, m.k), lv };   // 전설 강화 '불의 행진': 불 피해 ×legK
       (s.flames || (s.flames = [])).push(zn);
       emit(s, { t: 'flame', id: zn.id, x0: q.x, z0: q.z, x: zn.x, z: zn.z, w, len, T, lv, boss: !!t.boss });
-      m.cd = unitVal('flame', 'every', L5);
+      m.cd = unitVal(m.k, 'every', L5);
     } else m.cd = 1;
   }
 
   function specialsUpdate(s, R) {
-    runBattleSlot(s,'special.update',undefined,{time:s.t,count:s.squad.sp.length});
+    // special.update: haste(sec) shortens every special's pending cooldown (never below 0).
+    if (hasBattleSlot(s,'special.update')) runActionSlot(s,'special.update',{time:s.t,count:s.squad.sp.length,units:s.squad.n},{
+      haste:sec=>{ commandAmount(sec,'special haste'); for (const m of s.squad.sp) m.cd = Math.max(0, m.cd - sec); },
+    });
     const q = s.squad;
     if (q.n <= 0) return;
     const D0 = dps(q.n, q.tier, s.fireLv) * heroDmg(s);
-    const D = s.hero && kitBehaviorOf(s.hero) === 'unit-chorus' && s.hero.act > 0 ? D0 * heroV(s, 'newt', 'fire', s.hero.lv) : D0;   // 단계 4 영차 '영차!': 특수병 화력 ×
+    const D = s.hero && kitBehaviorOf(s.hero) === 'unit-chorus' && s.hero.act > 0 ? D0 * heroV(s, kitKeyOf(s.hero), 'fire', s.hero.lv) : D0;   // 단계 4 영차 '영차!': 특수병 화력 ×
     // 회복 풀(의무병·보리)
     q.recent *= 1 - DT / 4;
     if (q.pool > 0) {
-      const medLv = s.endless && s.endless.bld ? spLv(q, 'medic') : 0;   // 개편 판: 의무병 레벨마다 회복이 50% 빨라진다
+      const medLv = s.endless && s.endless.bld ? spLvBy(q, 'medic') : 0;   // 개편 판: 의무병 레벨마다 회복이 50% 빨라진다
       q.healAcc += Math.max(1.5, 0.35 * q.pool) * DT * (medLv ? (1 + 0.5 * medLv) * legKs(s, 'medic') : 1);   // 전설 강화 '기적의 손': 회복 ×legK
       const k = Math.floor(Math.min(q.healAcc, q.pool));
       if (k >= 1) {
@@ -595,43 +602,44 @@ export function createKits(rules, ports) {
       if (m.cd > 0) continue;
       const lv = m.lv || 1;
       if (B) { specialActB(s, m, lv, D, B); continue; }
-      if (m.k === 'sniper') {
+      const kind = specialBehavior(m.k);
+      if (kind === 'marksman') {
         // 저격수: 레벨마다 더 자주·더 세게. 나비가 있으면 위력 +boost — 저격수 레벨만큼 더(짝 효과)
-        const nabiBoost = h && kitBehaviorOf(h) === 'support-marksman' ? 1 + heroV(s, 'nabi', 'boost', h.lv) * synergyOf(lv) : 1;
-        m.cd = snipe(s, unitVal('sniper', 'dmg', lv) * D * nabiBoost, 'sniper') ? unitVal('sniper', 'every', lv) : 0.25;
-      } else if (m.k === 'rocket') {
+        const nabiBoost = h && kitBehaviorOf(h) === 'support-marksman' ? 1 + heroV(s, kitKeyOf(s.hero), 'boost', h.lv) * synergyOf(lv) : 1;
+        m.cd = snipe(s, unitVal(m.k, 'dmg', lv) * D * nabiBoost, 'sniper') ? unitVal(m.k, 'every', lv) : 0.25;
+      } else if (kind === 'rocket') {
         // 로켓병: 레벨마다 더 자주·더 넓게
-        let r = unitVal('rocket', 'r', lv);
+        let r = unitVal(m.k, 'r', lv);
         if (fxOf(s) && comboOn(s, 'burstRocket')) r += COMBOS.burstRocket.v;   // 대폭발(작렬 + 로켓병): 폭발 반경 +
         const t = rocketTarget(s, D, r);
         if (!t) { m.cd = 0.25; continue; }
-        const T = Math.max(0.25, (t.z - q.z) / SP.rocket.speed);
-        const rk = { id: allocateBattleId(s), x0: q.x, z0: q.z + 0.5, x: t.x, z: t.z, t: T, T, r, dmg: SP.rocket.dmg * D, fid: t.fid };
+        const T = Math.max(0.25, (t.z - q.z) / SP[m.k].speed);
+        const rk = { id: allocateBattleId(s), x0: q.x, z0: q.z + 0.5, x: t.x, z: t.z, t: T, T, r, dmg: SP[m.k].dmg * D, fid: t.fid };
         s.rockets.push(rk);
         emit(s, { t: 'rocket', id: rk.id, x0: rk.x0, z0: rk.z0, x: rk.x, z: rk.z });
-        m.cd = unitVal('rocket', 'every', lv);
-      } else if (m.k === 'flame') {
+        m.cd = unitVal(m.k, 'every', lv);
+      } else if (kind === 'flamer') {
         // 화염병(4단계): 레벨마다 더 자주·더 오래·더 세게(Lv3은 더 넓게). 짝 영웅 뭉치의 돌격 나팔 동안 폭 +horn(화염병 레벨만큼 ×1·×1.25·×1.5).
         // 피해는 놓는 순간의 D(로켓처럼 — 뭉치 스킬 배수 포함)로 정해 지대에 싣는다. 그 틱부터 태운다(flamesUpdate)
-        const w = unitVal('flame', 'w', lv) * (h && kitBehaviorOf(h) === 'charge-horn' && h.act > 0 ? 1 + UNITS.flame.horn * synergyOf(lv) : 1);
-        const len = unitVal('flame', 'len', lv);
+        const w = unitVal(m.k, 'w', lv) * (h && kitBehaviorOf(h) === 'charge-horn' && h.act > 0 ? 1 + UNITS[m.k].horn * synergyOf(lv) : 1);
+        const len = unitVal(m.k, 'len', lv);
         const t = flameTarget(s, D, w, len);
         if (!t) { m.cd = 0.25; continue; }
-        const T = unitVal('flame', 'T', lv);
-        const zn = { id: allocateBattleId(s), x: t.x, z: t.z, w, len, t: T, T, d: unitVal('flame', 'dmg', lv) * D, lv };
+        const T = unitVal(m.k, 'T', lv);
+        const zn = { id: allocateBattleId(s), x: t.x, z: t.z, w, len, t: T, T, d: unitVal(m.k, 'dmg', lv) * D, lv };
         (s.flames || (s.flames = [])).push(zn);
         emit(s, { t: 'flame', id: zn.id, x0: q.x, z0: q.z, x: zn.x, z: zn.z, w, len, T, lv, boss: !!t.boss });
-        m.cd = unitVal('flame', 'every', lv);
+        m.cd = unitVal(m.k, 'every', lv);
       } else m.cd = 1;
     }
     // 영웅 나비: 패시브 직접 저격(저격수가 없을 때), 스킬 중에는 연속 저격
     if (h && kitBehaviorOf(h) === 'support-marksman') {
       if (h.act > 0) {
         h.shot -= DT;
-        if (h.shot <= 0) { h.shot = HEROES.nabi.skill.dur / (bldOf(s) ? heroUpOf(BUILD.nabiShots, h.lv) : HEROES.nabi.num.shots); snipe(s, heroV(s, 'nabi', 'shot', h.lv) * D, 'hero'); }
-      } else if (!hasSp(q, 'sniper')) {
+        if (h.shot <= 0) { h.shot = HEROES[kitKeyOf(s.hero)].skill.dur / (bldOf(s) ? heroUpOf(BUILD.nabiShots, h.lv) : HEROES[kitKeyOf(s.hero)].num.shots); snipe(s, heroV(s, kitKeyOf(s.hero), 'shot', h.lv) * D, 'hero'); }
+      } else if (!spLvBy(q, 'marksman')) {
         h.cd -= DT;
-        if (h.cd <= 0) h.cd = snipe(s, heroV(s, 'nabi', 'snipe', h.lv) * D, 'hero') ? HEROES.nabi.num.every : 0.25;
+        if (h.cd <= 0) h.cd = snipe(s, heroV(s, kitKeyOf(s.hero), 'snipe', h.lv) * D, 'hero') ? HEROES[kitKeyOf(s.hero)].num.every : 0.25;
       }
     }
     if (s.pet) petSnipe(s, D0);   // 단계 4 지원 나비 '먼 저격'(그 지원이 있을 때만)
@@ -692,5 +700,5 @@ export function createKits(rules, ports) {
     (s.flames||(s.flames=[])).push(flame);
   }
 
-  return Object.freeze({incrementProc,spawnFlame,petBy, petPr, petOver, petEnd, spLv, spDrop, escort, addSpecial, chargeHero, heroDmg, heroUpdate, castHero, hornWave, cutK, kitLoss, songKeep, counterHit, kitCast, shellsCall, saleCrate, kitWants, rallyMore, petSnipe, heroWants, heroWantsAuto, bldProp, snipeTarget, snipe, snipeThru, crowdAt, rocketTarget, flameTarget, flamesUpdate, specialActB, specialsUpdate});
+  return Object.freeze({incrementProc,spawnFlame,petBy, petPr, petOver, petEnd, spLv, spLvBy, spDrop, escort, addSpecial, chargeHero, heroDmg, heroUpdate, castHero, hornWave, cutK, kitLoss, songKeep, counterHit, kitCast, shellsCall, saleCrate, kitWants, rallyMore, petSnipe, heroWants, heroWantsAuto, bldProp, snipeTarget, snipe, snipeThru, crowdAt, rocketTarget, flameTarget, flamesUpdate, specialActB, specialsUpdate});
 }

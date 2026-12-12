@@ -1,4 +1,4 @@
-import {runBattleSlot} from './turn-context.js';
+import {runActionSlot,hasBattleSlot,commandAmount} from './turn-context.js';
 import {MARK_AHEAD, LANES} from './terrain.js';
 import {SQUAD_DEPTH, hitHalf, SOLDIER_HP, touches} from './geometry.js';
 import {overlap, clamp} from '../kernel/math.js';
@@ -6,8 +6,8 @@ import {DT} from '../kernel/contracts.js';
 
 // B03 rule execution. Bound once at the composition root; no reverse import into core.
 export function createHazards(rules, ports) {
-  const {FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}=rules;
-  const {countBattleStat, consumePush, markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock,raiseWeaponTier,upgradeBuildGun}=ports;
+  const {eliteBehavior, FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}=rules;
+  const {accrueLoss, countBattleStat, consumePush, markSawContact,acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock,raiseWeaponTier,upgradeBuildGun}=ports;
 
   function zonesUpdate(s) {
     const q = s.squad;
@@ -101,6 +101,17 @@ export function createHazards(rules, ports) {
     }
   }
 
+  // hazard.hit: squad loss from a hazard before it is applied. spare(n) withholds up to the
+  // pending integer loss; it cannot add loss or touch other state. Returns the loss to apply.
+  function hazardHit(s, kind, phase, h, count) {
+    if (!hasBattleSlot(s,'hazard.hit')) return count;
+    let spared = 0;
+    runActionSlot(s,'hazard.hit',{kind,phase,id:h.id,count,x:h.x,z:h.z,units:s.squad.n},{
+      spare:n=>{ const take=Math.min(commandAmount(n,'hazard spare',true),count-spared); spared+=take; return take; },
+    });
+    return count - spared;
+  }
+
   function sawsUpdate(s, R) {
     const q = s.squad;
     const B = physOf(s);
@@ -119,17 +130,12 @@ export function createHazards(rules, ports) {
         if (wardBlock(s, 'saw', w.id, w.x, w.z)) continue;   // 방패막(유물): 구간마다 처음 닿은 톱날 하나
         if (B && !w.bit && q.n > 0) {   // 49절: 처음 닿는 순간 한 입 — 스치기만 해도, 가속돼 빨리 지나가도 이만큼은 잃는다
           w.bit = 1;
-          const k = Math.max(1, Math.round(q.n * SAW2.bite));
-          runBattleSlot(s,'hazard.hit',undefined,{kind:'saw',id:w.id,count:k});
+          const k = hazardHit(s, 'saw', 'bite', w, Math.max(1, Math.round(q.n * SAW2.bite)));
           emit(s, { t: 'sawBite', n: k, x: w.x, z: w.z });
           lose(s, k, 'saw', w.x, w.z);
         }
-        q.lossAcc += (B ? SAW2.flat + SAW2.rate * q.n : 4 + 0.35 * q.n) * DT;
-        if (q.lossAcc >= 1) {
-          const k = Math.floor(q.lossAcc);
-          q.lossAcc -= k;
-          lose(s, k, 'saw', w.x, w.z);
-        }
+        const k = accrueLoss(s, (B ? SAW2.flat + SAW2.rate * q.n : 4 + 0.35 * q.n) * DT);
+        if (k) lose(s, hazardHit(s, 'saw', 'contact', w, k), 'saw', w.x, w.z);
       }
     }
   }
@@ -264,7 +270,7 @@ export function createHazards(rules, ports) {
     if (r.type === 'lucky') {
       const coin = relicOn(s, 'lucky');
       if (s.stats.luck) s.stats.luck[clamp(r.size | 0, 0, 3)]++;
-      if (p.treasure) s.stats.treasure = (s.stats.treasure | 0) + 1;
+      if (p.treasure) countBattleStat(s,'treasure');
       if (p.lg) for (const o of s.props) if (o !== p && o.lg === p.lg && o.alive) { o.alive = false; emit(s, { t: 'luckSeal', x: (o.x0 + o.x1) / 2, z: o.z }); }
       if (coin && (r.size | 0) >= 3) gain(s, Math.max(1, Math.round(q.n * RELICS.lucky.big)), x, p.z, 'crate');
       const sz = clamp((r.size | 0) + (coin ? 1 : 0), 0, 3);
@@ -308,7 +314,7 @@ export function createHazards(rules, ports) {
     if (r.type === 'lucky') {   // 행운 길(22절): 꽝 — 독가스 병력 −LUCK.trap(39.6), 소 — 코인 + 병력 10%, 중 — 병력 30%, 대 — ★ +1(상한이면 병력 30%) + 병력 LUCK.big
       const coin = relicOn(s, 'lucky') && bldOf(s);   // 행운의 동전(24절): 한 단계 위로, 대는 병력 +big 더
       if (s.stats.luck) s.stats.luck[clamp(r.size | 0, 0, 3)]++;
-      if (p.treasure) s.stats.treasure = (s.stats.treasure | 0) + 1;
+      if (p.treasure) countBattleStat(s,'treasure');
       if (p.lg) for (const o of s.props) if (o !== p && o.lg === p.lg && o.alive) { o.alive = false; emit(s, { t: 'luckSeal', x: (o.x0 + o.x1) / 2, z: o.z }); }   // 39.4: 행운 길은 셋 중 하나 — 하나가 열리면 나머지는 잠긴다
       if (coin && (r.size | 0) >= 3) gain(s, Math.max(1, Math.round(q.n * RELICS.lucky.big)), x, p.z, 'crate');
       const sz = clamp((r.size | 0) + (coin ? 1 : 0), 0, 3);
@@ -335,7 +341,7 @@ export function createHazards(rules, ports) {
     const q = s.squad, F = TRAP3.fire, R = radiusFor(s);
     if (zn.z + zn.len / 2 < q.z - 12) { zn.t = 0; return; }
     if (zn.arm > s.t) return;   // 83절 보스 불 뿌리기: 예고(warn초) 동안은 안 탄다
-    for (const f of s.foes) if (f.alive && f.elite !== 'firez' && inFire(zn, f.x, f.z)) hitFoe(s, f, f.max * F.foe * DT, 'fire');   // 81절: 불 좀비는 불에 안 탄다
+    for (const f of s.foes) if (f.alive && !(f.elite && eliteBehavior(f.elite) === 'fire') && inFire(zn, f.x, f.z)) hitFoe(s, f, f.max * F.foe * DT, 'fire');   // 81절: 불 좀비는 불에 안 탄다
     const on = Math.abs(q.x - zn.x) < zn.w / 2 + hitHalf(R) * 0.6 && Math.abs(q.z - zn.z) < zn.len / 2 + SQUAD_DEPTH * R * 0.5 && (s.phase === 'run' || s.phase === 'arena');
     if (!on || q.n <= 0) return;
     if (wardBlock(s, 'road', zn.id ?? 0, q.x, q.z)) return;   // 84절 방패막: 구간마다 처음 닿은 길의 불 한 곳(닿아 있는 동안 통째로)
@@ -433,5 +439,7 @@ export function createHazards(rules, ports) {
 
   // B03 owns fuse timing; the caller chooses the original collision position.
   function igniteDrum(prop,until) { prop.fuse=until; }
-  return Object.freeze({igniteDrum,spawnPool,fogTick,acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums, rollingDrums});
+  // B03 owns gate cells; B04 thieves request the drain and read back the value.
+  function drainCell(cell,k) { cell.v-=k; return cell.v; }
+  return Object.freeze({drainCell,igniteDrum,spawnPool,fogTick,acidProp,pullGate,spawnProp,zonesUpdate, pickCell, rowsUpdate, marksUpdate, obstacleSeen, propsUpdate, sawsUpdate, poolsUpdate, cellShot, raiseCell, hitProp, drumBlast, blastWorld, crateGive, openCrate, roadFire, rocksUpdate, mineBoom, minesUpdate, pushedDrums, rollingDrums});
 }
