@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "workId": "AP3·4-P03",
+  "sourceCommit": "65b880329af5bcf9e96c3cca98bbb2b92476179b",
+  "decisionDate": "2026-12-12",
+  "status": "DESIGN_ADOPTED",
+  "assets": [
+    {
+      "assetId": "br_ap34_p03_city_cart_v02",
+      "path": "squad/art-concepts/br-world/c1-p03/city-cart-v02.webp",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "bytes": 110296,
+      "sha256": "e7ec5d01a0e84d00b479fd0b6774f6827ffdb0564a60061d3449d0088835a86c",
+      "gitBlobSha": "8c78452cc73d6441df2814949f215aad06631cab",
+      "region": "C1-P03",
+      "purpose": "representative visual lore only",
+      "sourceReference": {
+        "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b",
+        "paths": [
+          "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+          "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
+          "squad/art-concepts/remaster/batches/A32/city-mid-layer-v01.png",
+          "squad/work/base-remaster/FOE-BOARD.md"
+        ]
+      },
+      "sourceStatus": "generated with imagegen; user adopted",
+      "conversion": "PNG to WebP quality 88, dimensions unchanged",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "appliedStatus": false,
+      "reuseOrNew": "new representative art",
+      "combatId": "elite:cart",
+      "relatedAssetKeys": [
+        "battle.foe.cart.default"
+      ],
+      "productDeliveryStatus": "NOT_DELIVERED",
+      "limits": "concept only; no renderer, sprite or binding approval; midboss ID unassigned"
+    },
+    {
+      "assetId": "br_ap34_p03_city_key_visual_v01",
+      "path": "squad/art-concepts/br-world/c1-p03/city-key-visual-v01.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 510242,
+      "sha256": "7f63edcbcbc02ad3f932973f19c75b97d0b6a40faa1c0fad606b68d9f677d2e1",
+      "gitBlobSha": "f440b4d76af2a3eeff623f4d34e7d3f7e63b5dfd",
+      "region": "C1-P03",
+      "purpose": "representative visual lore only",
+      "sourceReference": {
+        "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b",
+        "paths": [
+          "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+          "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
+          "squad/art-concepts/remaster/batches/A32/city-mid-layer-v01.png",
+          "squad/work/base-remaster/FOE-BOARD.md"
+        ]
+      },
+      "sourceStatus": "generated with imagegen; user adopted",
+      "conversion": "PNG to WebP quality 88, dimensions unchanged",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "appliedStatus": false,
+      "reuseOrNew": "new representative art",
+      "combatId": null,
+      "relatedAssetKeys": [
+        "background.c1-p03.city.blocked",
+        "background.c1-p03.city.open"
+      ],
+      "productDeliveryStatus": "NOT_DELIVERED",
+      "limits": "concept only; no renderer, sprite or binding approval; midboss ID unassigned"
+    },
+    {
+      "assetId": "br_ap34_p03_city_midboss_v01",
+      "path": "squad/art-concepts/br-world/c1-p03/city-midboss-v01.webp",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "bytes": 130680,
+      "sha256": "7f492eed6a3be4de9239a75b9d5c0153a67a327bdd2ac6ed9336caf1da434f1c",
+      "gitBlobSha": "b90c3a7633fdc603065acee3626e367e0e5bf956",
+      "region": "C1-P03",
+      "purpose": "representative visual lore only",
+      "sourceReference": {
+        "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b",
+        "paths": [
+          "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+          "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
+          "squad/art-concepts/remaster/batches/A32/city-mid-layer-v01.png",
+          "squad/work/base-remaster/FOE-BOARD.md"
+        ]
+      },
+      "sourceStatus": "generated with imagegen; user adopted",
+      "conversion": "PNG to WebP quality 88, dimensions unchanged",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "appliedStatus": false,
+      "reuseOrNew": "new representative art",
+      "combatId": null,
+      "relatedAssetKeys": [],
+      "productDeliveryStatus": "NOT_DELIVERED",
+      "limits": "concept only; no renderer, sprite or binding approval; midboss ID unassigned"
+    },
+    {
+      "assetId": "br_ap34_p03_city_suicide_v02",
+      "path": "squad/art-concepts/br-world/c1-p03/city-suicide-v02.webp",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "bytes": 102204,
+      "sha256": "05edf70e9e92818d2e1f309e4d0f937342acf68f38131ffb1a533e0a046a1d27",
+      "gitBlobSha": "a4aa58b12e43232fe3f2045dacc478b3e9be6e0d",
+      "region": "C1-P03",
+      "purpose": "representative visual lore only",
+      "sourceReference": {
+        "commit": "65b880329af5bcf9e96c3cca98bbb2b92476179b",
+        "paths": [
+          "squad/art-concepts/br-boss/jangchang/jangchang-boss-tier-board-final.webp",
+          "squad/art-concepts/br-foe/common/grunt-concept-v01.png",
+          "squad/art-concepts/remaster/batches/A32/city-mid-layer-v01.png",
+          "squad/work/base-remaster/FOE-BOARD.md"
+        ]
+      },
+      "sourceStatus": "generated with imagegen; user adopted",
+      "conversion": "PNG to WebP quality 88, dimensions unchanged",
+      "reviewStatus": "USER_ADOPTED_DESIGN",
+      "appliedStatus": false,
+      "reuseOrNew": "new representative art",
+      "combatId": "elite:bomb",
+      "relatedAssetKeys": [
+        "battle.foe.suicide.default"
+      ],
+      "productDeliveryStatus": "NOT_DELIVERED",
+      "limits": "concept only; no renderer, sprite or binding approval; midboss ID unassigned"
+    }
+  ],
+  "verification": {
+    "visualReview": "four final previews inspected and user approved",
+    "gitBlobHashMatched": 4,
+    "productTests": "not applicable; no runtime change",
+    "pixelSpriteValidation": "deferred"
+  },
+  "handoff": {
+    "owner": "art lead / combat content design",
+    "action": "link design references; sprite specification and midboss combat ID deferred",
+    "deliverySSOTModified": false
+  }
+}
