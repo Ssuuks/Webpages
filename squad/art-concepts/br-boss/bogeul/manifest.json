@@ -3,7 +3,7 @@
   "workId": "BV-01",
   "sourceCommit": "e4b20441b01c5a360f16407ec1963bb8e9ee7f7d",
   "sourcePR": 293,
-  "scope": "two representative full-body slots; one comparison reference",
+  "scope": "human representative plus approved normal/final boss comparison concept; historical references preserved",
   "canon": "squad/work/base-remaster/bosses/bogeul.md",
   "driveFolder": "https://drive.google.com/drive/folders/1l94SluaRAqXLKQiHTolhrdsWivugyTX2",
   "assets": [
@@ -110,9 +110,9 @@
       "sceneIDs": [],
       "visibility": "authoring-only",
       "spoiler": "C1-P04 monster appearance only; identity hidden",
-      "reviewStatus": "user selected nonhuman design direction; standalone realization self-reviewed, art lead handoff pending",
-      "adoptionStatus": "design-direction-selected",
-      "deliveryStatus": "representative concept submission; art lead review pending; no runtime binding",
+      "reviewStatus": "user selected nonhuman design direction; standalone realization self-reviewed, art lead handoff pending; superseded by v05 tier board",
+      "adoptionStatus": "superseded-reference-only",
+      "deliveryStatus": "historical reference; not current monster design",
       "appliedStatus": false
     },
     {
@@ -175,18 +175,61 @@
       "sceneIDs": [],
       "visibility": "authoring-only",
       "spoiler": "contains both forms; never player-facing",
-      "reviewStatus": "user approved design direction; reference only",
-      "adoptionStatus": "reference-only",
-      "deliveryStatus": "representative concept submission; art lead review pending; no runtime binding",
+      "reviewStatus": "user approved design direction; reference only; superseded by v05 tier board",
+      "adoptionStatus": "superseded-reference-only",
+      "deliveryStatus": "historical reference; not current monster design",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_bv_bogeul_boss_tier_board_v05",
+      "character": "bogeul",
+      "productId": "forest",
+      "purpose": "approved normal/final boss tier design comparison",
+      "path": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+      "convertedPath": "squad/art-concepts/br-boss/bogeul/bogeul-boss-tier-board-v05.webp",
+      "dimensions": {
+        "width": 1754,
+        "height": 897
+      },
+      "bytes": 414612,
+      "sha256": "0396923c66f5c19189452bf067f46a7590168e537b8302c2d34f8f772e8262eb",
+      "gitBlobSha": "25c43f89b623ac20ab3e38fbd36605400a85e3dd",
+      "originalPath": "https://drive.google.com/file/d/1KD8oRXh8OWysZPDCEDrPtc35X3ytkZGv/view",
+      "originalSha256": "b01f3aaabc30a6fc4598c37ab1469d18087427e356d08276631a29f37bb6cf45",
+      "originalStatus": "Drive archived and checksum verified",
+      "convertedDrivePath": "https://drive.google.com/file/d/1rMCyos9oKyO6L3xxkpuXJKYh2twV2RXw/view",
+      "convertedStatus": "webp quality 90, local decode and blob hash verified",
+      "sourceCommit": "ee4238c1294368221dccf0d0cafc3d13eae81a3d",
+      "appearanceReference": [
+        "squad/art-concepts/br-boss/bogeul/bogeul-monster-v01.webp"
+      ],
+      "sourceStatus": "new AI-generated comparison",
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "nonhuman eyes; amber normal, violet final",
+      "pose": "same fungal body silhouette",
+      "props": [
+        "compact organic fungal crest, violet accent on final"
+      ],
+      "outfit": "none",
+      "sceneIDs": [],
+      "visibility": "authoring-only",
+      "spoiler": "C1 identity not revealed; no human reference",
+      "reviewStatus": "user approved final comparison; art lead handoff pending",
+      "adoptionStatus": "selected-first-concept",
+      "deliveryStatus": "comparison concept only; independent updated full-body deliverables deferred",
       "appliedStatus": false
     }
   ],
   "hold": [
     "exact age, name, personal history remain HOLD",
     "runtime scene IDs, demand/bindings, sprites and CG out of scope",
-    "standalone monster generated from selected direction rather than identical crop; final art-lead review pending"
+    "standalone monster generated from selected direction rather than identical crop; final art-lead review pending",
+    "v05 shows residual gold band under fungal crest; not a universal metal crown requirement; resolve in downstream production without revisiting approved first concept",
+    "updated standalone normal/final boss images and runtime mapping deferred; old v01 monster superseded"
   ],
   "rejected": [
     "two generated concept boards with wrong style/color or younger human appearance excluded"
-  ]
+  ],
+  "conceptStatus": "BV-01 first concept design complete (user approved 2026-12-12)"
 }
