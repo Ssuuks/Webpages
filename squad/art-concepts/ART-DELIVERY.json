@@ -654,11 +654,13 @@
       "subjectId": "forest",
       "refs": [
         "world:C1-P04",
-        "source:squad/lore/SCENARIO.md#C1-P04"
+        "source:squad/lore/SCENARIO.md#C1-P04",
+        "source:squad/art-concepts/br-world/c1-p04/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p04/manifest.json"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "푸른 숲, 버섯, 나무와 숲길; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "푸른 숲, 버섯, 나무와 숲길; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
     },
     {
       "demandId": "demand.prop.c1-p04.trail-marker",
@@ -670,11 +672,13 @@
       "subjectId": "trail-marker",
       "refs": [
         "world:C1-P04",
-        "source:squad/lore/SCENARIO.md#C1-P04"
+        "source:squad/lore/SCENARIO.md#C1-P04",
+        "source:squad/art-concepts/br-world/c1-p04/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p04/manifest.json"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "숲길 표식, 후속 회수 전 정체 단서 제한; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "숲길 표식, 후속 회수 전 정체 단서 제한; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
     },
     {
       "demandId": "demand.prop.c1-p04.memorial.covered",
@@ -686,11 +690,13 @@
       "subjectId": "memorial",
       "refs": [
         "world:C1-P04",
-        "source:squad/lore/SCENARIO.md#C1-P04"
+        "source:squad/lore/SCENARIO.md#C1-P04",
+        "source:squad/art-concepts/br-world/c1-p04/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p04/manifest.json"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "균사에 덮인 추모비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "균사에 덮인 추모비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
     },
     {
       "demandId": "demand.prop.c1-p04.memorial.clean",
@@ -2002,11 +2008,13 @@
       "subjectId": "contaminated",
       "refs": [
         "world:C1-P04",
-        "source:squad/lore/SCENARIO.md#C1-P04"
+        "source:squad/lore/SCENARIO.md#C1-P04",
+        "source:squad/art-concepts/br-world/c1-p04/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p04/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L11~15 오염 적 시각 요구. A38 기본 몸 후보 + 오염 표식/웅덩이 분리 검토. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+      "notes": "L11~15 오염 적 시각 요구. A38 기본 몸 후보 + 오염 표식/웅덩이 분리 검토. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/toxic-concept-v01.png. 황록색 독성 낭과 누출액; 사망 후 별도 독 웅덩이. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
     },
     {
       "demandId": "demand.battle.foe.split.default",
@@ -2018,11 +2026,13 @@
       "subjectId": "split",
       "refs": [
         "world:C1-P04",
-        "source:squad/lore/SCENARIO.md#C1-P04"
+        "source:squad/lore/SCENARIO.md#C1-P04",
+        "source:squad/art-concepts/br-world/c1-p04/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p04/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L16~19 분열 적 시각 요구. A38 기본 몸 후보 + 분열 전후 읽히는 형태; 단순 색상만으로 구분 금지. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+      "notes": "L16~19 분열 적 시각 요구. A38 기본 몸 후보 + 분열 전후 읽히는 형태; 단순 색상만으로 구분 금지. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/split-concept-v01.png. 공통 골반 위 두 상체·머리, 밝은 중앙 균사와 V자 윤곽. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
     },
     {
       "demandId": "demand.battle.foe.fire.default",
@@ -2034,11 +2044,13 @@
       "subjectId": "fire",
       "refs": [
         "world:C1-P05",
-        "source:squad/lore/SCENARIO.md#C1-P05"
+        "source:squad/lore/SCENARIO.md#C1-P05",
+        "source:squad/art-concepts/br-world/c1-p05/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p05/manifest.json"
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "L1~5 불 좀비 후보 시각 요구. A39 lava 변주 자체를 별도 불 기믹으로 동일시 금지; 구 표현 조사. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+      "notes": "L1~5 불 좀비 후보 시각 요구. A39 lava 변주 자체를 별도 불 기믹으로 동일시 금지; 구 표현 조사. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #325 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p05/firez-concept-v04.webp. 탄화 인간형과 큰 적색/주황 화염; 기존 이동·사망 불 기믹의 조형 참고, 기술 HOLD 유지. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
     },
     {
       "demandId": "demand.battle.boss.hareuruk.normal",
@@ -2348,11 +2360,13 @@
       "subjectId": "park",
       "refs": [
         "world:C1-P06",
-        "source:squad/lore/SCENARIO.md#C1-P06"
+        "source:squad/lore/SCENARIO.md#C1-P06",
+        "source:squad/art-concepts/br-world/c1-p06/DESIGN.md",
+        "source:squad/art-concepts/br-world/c1-p06/manifest.json"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "입구/매표소·빈 놀이시설·객석·공연장/광장. 기존 지역 배경 우선, 신규 미러/위협 금지."
+      "notes": "입구/매표소·빈 놀이시설·객석·공연장/광장. 기존 지역 배경 우선, 신규 미러/위협 금지.\n2026-12-12 #327 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p06/midnight-park-keyvisual-v01.webp. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
     }
   ],
   "assets": [
