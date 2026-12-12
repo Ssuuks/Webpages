@@ -51,7 +51,7 @@ function planAbility(d, effects) {
   const by = t => Object.freeze(effs.filter(e => e.trigger === t));
   return Object.freeze({
     id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, period: x.period.value, range: x.range.value,
-    mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter,
+    mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter, targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
     volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value,
     lane: x.volley.lane ? Object.freeze({ ...x.volley.lane }) : null,
     delivery: Object.freeze({ ...delivery, pierce: delivery.pierce ? delivery.pierce.maxTargets : 1, retain: delivery.pierce ? delivery.pierce.retain : 1,
@@ -328,9 +328,9 @@ function runtime(catalog, plans, state) {
   /** Effective activation period: data period / attack speed, never below one step (one activation per tick). */
   function periodOf(p, st) { return Math.max(p.period / st.attackSpeed, DT); }
   function totals() { return { activations: 0, shots: 0, hits: 0, damage: 0, healing: 0, kills: 0, portDamage: 0, portHealing: 0, statusDamage: 0 }; }
-  function eligible(team, srcId, filter, e) {
-    if (!e || !e.alive || !e.hittable) return false;
-    return filter === 'hostile' ? e.team !== team : filter === 'friendly' ? e.team === team : e.id === srcId;
+  function eligible(team, srcId, p, e) {
+    if (!e || !e.alive || !e.hittable || (p.targetLabels && !p.targetLabels.includes(e.label))) return false;
+    return p.filter === 'hostile' ? e.team !== team : p.filter === 'friendly' ? e.team === team : e.id === srcId;
   }
   function ledgerOf(id) { return state.ledger[id]; }
   function credit(src, ab, field, amount) {
@@ -366,7 +366,7 @@ function runtime(catalog, plans, state) {
   function kill(rec, ctx, cause) {
     rec.hp = 0; rec.alive = false; rec.st.length = 0; gridDirty = true;
     credit(ctx.src, ctx.ab, 'kills', 1);
-    emit({ type: 'kill', tgt: rec.id, src: ctx.src, ab: ctx.ab, cause, ...prov(ctx) });
+    emit({ type: 'kill', tgt: rec.id, src: ctx.src, ab: ctx.ab, cause, x: rec.x, z: rec.z, ...prov(ctx) });
     // Kill triggers: direct pipeline only (depth 0), apply to a living source, never cascade.
     if (ctx.depth === 0 && ctx.plan && ctx.plan.onKill.length) {
       const src = index.get(ctx.src);
@@ -541,7 +541,7 @@ function runtime(catalog, plans, state) {
     const list = candidates(src.x - R, src.z - R, src.x + R, src.z + R);
     let best = null, bestKey = null;
     for (const e of list) {
-      if (!eligible(src.team, src.id, p.filter, e) || !inRange(src, p, e)) continue;
+      if (!eligible(src.team, src.id, p, e) || !inRange(src, p, e)) continue;
       if (p.mode === 'forward' && (e.z - src.z) * fz < 0) continue;
       const dist = nearOf(src.x, src.z, e);
       let key;
@@ -656,7 +656,7 @@ function runtime(catalog, plans, state) {
     } else box = [ox - sh.radius, oz - sh.radius, ox + sh.radius, oz + sh.radius];
     const hits = [], at = opt.s ?? 1;
     for (const e of candidates(box[0], box[1], box[2], box[3])) {
-      if (e === opt.exclude || !eligible(act.team, act.src, p.filter, e)) continue;
+      if (e === opt.exclude || !eligible(act.team, act.src, p, e)) continue;
       const q = at === 1 ? e : { x: e.px + (e.x - e.px) * at, z: e.pz + (e.z - e.pz) * at, r: e.r };
       // S1: one list entry per entity when any sub-circle is inside (entity-level dedup by construction).
       const inside = e === opt.must || anyCircle(e, q, c => (sh.kind === 'circle' ? inCircle(ox, oz, sh.radius, c) : sh.kind === 'line' ? inLine(ox, oz, dx, dz, sh.length, sh.width, c) : inCone(ox, oz, dx, dz, sh.radius, sh.angleDeg, c)));
@@ -666,7 +666,7 @@ function runtime(catalog, plans, state) {
     for (let i = 0; i < hits.length && i < sh.maxTargets; i++) hitTarget(act, p, hits[i][1], amount, ox, oz, dx, dz);
   }
   function hitTarget(act, p, e, amount, ox, oz, dx, dz) {
-    if (!eligible(act.team, act.src, p.filter, e)) return false;
+    if (!eligible(act.team, act.src, p, e)) return false;
     const hostile = p.filter === 'hostile';
     credit(act.src, act.ab, 'hits', 1);
     const hitId = ++state.hitSeq; // S7: own counter, never nextId (entity/act/projectile ids unchanged)
@@ -689,7 +689,7 @@ function runtime(catalog, plans, state) {
       amt *= c.falloff;
       let best = null, bd = Infinity;
       for (const e of candidates(cur.x - c.range, cur.z - c.range, cur.x + c.range, cur.z + c.range)) {
-        if (seen.has(e.id) || !eligible(act.team, act.src, p.filter, e)) continue;
+        if (seen.has(e.id) || !eligible(act.team, act.src, p, e)) continue;
         if (e.sh === null ? Math.hypot(e.x - cur.x, e.z - cur.z) > c.range + e.r : reach(cur.x, cur.z, e.x, e.z, e.r, e.sh) > c.range) continue;
         const dist = nearOf(cur.x, cur.z, e);
         if (dist < bd || (dist === bd && e.id < best.id)) { best = e; bd = dist; }
@@ -717,7 +717,7 @@ function runtime(catalog, plans, state) {
     else {
       let best = null, bd = Infinity;
       for (const e of candidates(origin.x - p.range, origin.z - p.range, origin.x + p.range, origin.z + p.range)) {
-        if (e === origin || !eligible(act.team, act.src, p.filter, e)) continue;
+        if (e === origin || !eligible(act.team, act.src, p, e)) continue;
         if (e.sh === null ? Math.hypot(e.x - origin.x, e.z - origin.z) > p.range + e.r : reach(origin.x, origin.z, e.x, e.z, e.r, e.sh) > p.range) continue;
         const dist = nearOf(origin.x, origin.z, e);
         if (dist < bd || (dist === bd && e.id < best.id)) { best = e; bd = dist; }
@@ -733,7 +733,7 @@ function runtime(catalog, plans, state) {
   function react(owner, r, otherId) {
     const p = plan(r.ab), other = index.get(otherId), st = stats(owner);
     if (!owner.alive || !st.canAttack || firedNow(owner, p.id)) return;
-    if (p.mode === 'target' && !eligible(owner.team, owner.id, p.filter, other)) return;
+    if (p.mode === 'target' && !eligible(owner.team, owner.id, p, other)) return;
     // Per-opponent reaction cooldown (reaction period) on top of the shared per-tick activation cap.
     const key = 'r|' + owner.id + '|' + p.id + '|' + otherId;
     if ((state.gates[key] ?? -1) > state.t + EPS || saturated(owner, p)) return;
@@ -761,7 +761,7 @@ function runtime(catalog, plans, state) {
       const f = step < full ? step / full : 1;
       const hits = [];
       for (const e of candidates(Math.min(pr.x, x1) - rr, Math.min(pr.z, z1) - rr, Math.max(pr.x, x1) + rr, Math.max(pr.z, z1) + rr)) {
-        if (e.id === pr.src || !eligible(pr.team, pr.src, p.filter, e) || pr.hits.includes(e.id)) continue;
+        if (e.id === pr.src || !eligible(pr.team, pr.src, p, e) || pr.hits.includes(e.id)) continue;
         // Relative sweep: target moved continuously prev(px,pz) -> (x,z) during this step (teleports reset prev).
         const ex = f === 1 ? e.x : e.px + (e.x - e.px) * f, ez = f === 1 ? e.z : e.pz + (e.z - e.pz) * f;
         let s;
@@ -954,7 +954,7 @@ function runtime(catalog, plans, state) {
       let a = {};
       if (p.mode === 'target') {
         const t = index.get(aim?.targetId);
-        if (!eligible(e.team, e.id, p.filter, t)) return { ok: false, reason: 'invalid-aim' };
+        if (!eligible(e.team, e.id, p, t)) return { ok: false, reason: 'invalid-aim' };
         if (!inRange(e, p, t)) return { ok: false, reason: 'out-of-range' };
         a = { targetId: t.id };
       } else if (p.mode === 'point') {
