@@ -7,6 +7,7 @@
 - 고정 oracle은 #280 `c8e037a9b3da520f09ee154a573154ffab7cd5df`이며 변경하지 않는다. #276 `852774c98665797137cc8087a9433403dfa4b3c1`은 분석 전용으로 동결한다.
 - 상위 정본: [COMBAT-TRANSITION](COMBAT-TRANSITION.md) §2 및 §5.3 D01~08, [TOBE-COMBAT](TOBE-COMBAT.md), [AR-ARCHITECTURE](../base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md).
 - 부속: [CD-E03-MAPPING-CONTRACT](CD-E03-MAPPING-CONTRACT.md)는 E03-B 기능 매핑 인수 계약이다.
+- **v3(2026-12-12):** [#303 재검토 v2](https://github.com/Ssuuks/Webpages/pull/303#issuecomment-7646560838)(HOLD, P1 R1~R5)를 반영했다(§17.2).
 - **v2(2026-12-12):** [#303 독립 설계 검토](https://github.com/Ssuuks/Webpages/pull/303#issuecomment-7646140545)(HOLD, P1 6건)와 그 안의 사용자 결정 D-E03-1~6을 반영했다. 사용자 결정은 §15가 정본이며 v1 권고보다 우선한다. 반영 추적은 §17에 있다.
 
 ## 0. 결론 — 핵심 질문에 대한 판정
@@ -97,7 +98,7 @@ A01(현행 main.js) ─ G01/G02/G03(현행 core.js 모드 생성·카드·전선
 | 특수병 명단(병과·레벨·합류 순서)·생존 | BS | addSpecial·사망 판정(§7.2) | `squad.sp` | BA가 source 파생 |
 | 영웅 charge·act·cd·사용 횟수 | BA | 스킬·charge 규칙 | `forces.hero` | 버튼 표시 |
 | 개체 HP(적·보스·hp 장애물/상자) | **L2** | L2 효과만 | l2 | damage/kill 이벤트 → AI·통계 |
-| port 내구(게이트 숫자 카운터, 시설 내구, 기타 port 몸체) | 해당 몸체 owner(BF/BD) | port 이벤트 소비. 상성 적용 여부는 owner 정책(S7: `raw` 또는 `amount` 선택) | owner 상태 | — |
+| port 내구(게이트 숫자 카운터, 시설 내구, 기타 port 몸체) | 해당 몸체 owner(BF/BD) | port 이벤트 소비. 상성 적용 여부는 spawn 시 `portAffinity`(S7)로 고정 | owner 상태 | — |
 | 투사체·예약 연발·지속 영역·act | **L2** | L2 | l2 | view의 논리탄→그래픽 확장 |
 | 기본 공격력·공격속도·이동속도(base) | **L2**(`e.base`) | BA/BE가 R9에서 `setBase`(값이 다를 때만) | l2 | BA/BE는 facts에서 매번 재계산하고 저장하지 않음 |
 | 상태 효과(DoT·stat·restrict) 및 만료 | **L2** | L2 | l2 | entity query(이동 가능·이동속도) |
@@ -112,6 +113,7 @@ A01(현행 main.js) ─ G01/G02/G03(현행 core.js 모드 생성·카드·전선
 | RNG | L2 `rs`(L2 내부) / BR `rng.ai·field·squad` | 해당 단계 | 각 snapshot | 보상 RNG는 G02/M01 stream(전투 밖) |
 | ID | 도메인 `nextId`(BR), L2 `nextId`(L2), 연결은 도메인 기록의 `l2` 필드 | 생성 시 | 각각 | 역맵은 restore 때 재구성(파생) |
 | source 귀속 registry·tombstone(역할 label·def·도메인 종류) | BR | 생성·제거·처치 시 기록, L2 `retire`에서 해제(§6.7) | `registry`·`tombstones` | 이벤트 → 역할 귀속 |
+| 구간 epoch·미처리 사실(`pendingFacts`) | BR | `beginSegment`/`enterArena`가 epoch 증가, R10·`command()` 적용 중 생긴 사실은 다음 R10으로 | `clock.epoch`, `pendingFacts` | deferred 항목은 생성 epoch를 가진다 |
 | 이벤트 소비 | BR | 모든 소비 barrier와 `command()`가 반환 전에 drain을 끝낸다. tick 경계에서 L2 버퍼는 비어 있다. 초과 follow-up은 `deferred[]` | `deferred` | — |
 | 활성 modifier(모드·유물·변이·연구·키트 패시브) | BR(`mods`), 쓰기는 mode/BA 명령 | `command` | `mods` | 단계 파이프라인 컴파일(파생) |
 | 모드 slice(무한 구간·카드 offer·방어 전선·학습 facts) | G owner(Runtime이 보관) | `command`·mode hook | `mode` | — |
@@ -165,11 +167,13 @@ session.checkpoint()// tick 경계에서만 호출 가능(§4.4). 미소비 L2 �
 | `abort` | A01 | won·lost 외 전부 | outcome `aborted`(모드별 정산은 M01) |
 
 - 종료 phase(`won`/`lost`/`aborted`)에서는 모든 명령을 거절한다. `result()`는 불변이다.
-- **명령 원자성:** `command()`는 두 단계로 실행한다.
-  1. 계획 — 복합 명령(`choose`의 카드 효과 등)을 하위 명령 목록으로 펼치고, 전부를 facts·content·L2 admission 순수 검증기로 검사한다. 상태를 바꾸지 않는다.
-  2. 적용 — 하나라도 거절이면 아무것도 적용하지 않고 `{ok:false, reason, index}`를 돌려준다(상태·RNG·L2 불변, digest 동일). 전부 통과하면 선언 순서대로 적용한다.
-  - 적용 중 L2 명령이 낸 이벤트(`remove`·`activate` 등)는 `command()`가 반환하기 전에 drain·분배한다. 분배로 생긴 follow-up은 `deferred[]`에 넣고 다음 라이브 tick R6에서 실행한다.
-  - 검증을 통과한 뒤 적용이 실패하는 것은 검증기 결함이다. 세션을 오류 상태로 막고 시험으로 차단한다(부분 적용 상태로 계속하지 않음).
+- **명령 원자성 — 트랜잭션 계약:** `command()`(R10 hook 명령 묶음 적용도 같음)는 다음 순서로 실행한다.
+  1. 사전 검사 — phase·형식·content 참조를 순수 검사한다. 실패하면 즉시 거절.
+  2. 저장점 — checkpoint와 같은 내용(도메인 JSON + `l2.snapshot()`)을 메모리에 잡는다. tick 경계에서만 실행되므로 미소비 이벤트가 없다(§4.4).
+  3. 순차 적용 — 복합 명령을 하위 명령으로 펼쳐 선언 순서대로 적용한다. 각 하위 명령은 **앞선 하위 명령이 반영된 현재 상태**(N·명단·slot·admission 예산·phase)로 검증된다. 그래서 각각은 유효하지만 조합으로 상한을 넘는 경우도 해당 하위 명령에서 거절된다.
+  4. 확정 또는 복귀 — 전부 성공하면 적용 중 나온 L2 이벤트를 drain·분배하고 반환한다. 하나라도 거절이면 저장점으로 도메인 상태를 되돌리고 L2 세션을 `restoreL2Session`으로 복구한다. 적용 중 이벤트는 버린다. 결과는 `{ok:false, reason, index}`이며 상태·RNG·L2·digest가 호출 전과 같다.
+  - 분배로 생긴 follow-up은 `deferred[]`에 넣는다(현재 epoch). 적용 중 생긴 사실은 `pendingFacts`로 넘겨 다음 R10에서 소비한다(§4.4).
+  - 명령은 드물고(카드·구간 전환) tick 사이에서만 실행되므로 저장점 비용은 허용한다. E04에서 측정한다.
 - **모드 hook**(동기·닫힌 사실 종류): `arenaEnter`, `segmentEnd`, `bossDown`, `offerOpen`, `wipe`.
   - 사실은 tick 중 발생 지점(R2·R3 진입, C2·R8 처치, 소비 barrier 전멸)에서 BR이 순서대로 모으기만 한다. **G policy port `onFact(fact, facts) → modeCmd[]` 호출은 R10에서만 한다**(§5 R10). follow-up 라운드에서는 hook을 부르지 않는다.
   - hook이 돌려준 명령 묶음은 위 명령 원자성 규칙으로 R10에서 한꺼번에 검증·적용한다.
@@ -178,13 +182,15 @@ session.checkpoint()// tick 경계에서만 호출 가능(§4.4). 미소비 L2 �
 ### 4.4 종료·offer·checkpoint 경계
 | 상황 | `deferred[]` | 미처리 사실 | L2 | checkpoint |
 |---|---|---|---|---|
-| R10에서 offer 진입 | 보존. offer 중 실행하지 않음. `choose`로 `run`에 돌아간 뒤 첫 라이브 tick R6 맨 앞에서 실행 | R10에서 전부 소비 | step 없음. 명령은 `command()` 경로로만 | 허용 |
+| R10에서 offer 진입 | 보존. offer 중 실행하지 않음. `choose`로 `run`에 돌아간 뒤 첫 라이브 tick R6a 맨 앞에서 실행. 단 `choose`가 구간을 바꾸면(epoch 증가) 이전 epoch 항목은 폐기·기록 | 이번 R10 사실은 소비. 적용 중 새로 생긴 사실은 `pendingFacts` | step 없음. 명령은 `command()` 경로로만 | 허용 |
 | R10에서 `won`/`lost` | 폐기하고 `result.diagnostics.droppedDeferred`에 수를 기록 | `wipe`·`bossDown`은 결과 기록용으로만 G에 전달(상태 변경 명령 반환 금지) | 동결 | 허용(모드가 이어하기를 막을 수 있음) |
 | `abort` | 폐기·기록 | 폐기 | 동결 | 허용 |
-| tick 경계(run·arena) | 보존 | 없음(R10에서 소비) | 버퍼 비어 있음 | 허용 |
+| `beginSegment`/`enterArena`(epoch 증가) | 이전 epoch 항목 폐기·기록(이전 구간의 공격·스폰이 새 구간에서 실행되지 않음). 이전 구간 몸체는 BF/BE가 같은 트랜잭션에서 `remove` | 유지 | 이벤트는 트랜잭션 안에서 drain | 허용 |
+| tick 경계(run·arena) | 보존 | `pendingFacts`만(다음 R10에서 먼저 소비) | 버퍼 비어 있음 | 허용 |
 
 - **checkpoint 허용 조건:** (a) `step()`·`command()` 실행 중이 아니다(재진입 금지 가드), (b) BR 분배 대기열이 비어 있다, (c) `l2.drainEvents()`가 빈 배열을 돌려준다. (c)가 비어 있지 않으면 소비 누락 결함이므로 이벤트를 버리지 않고 세션을 오류 상태로 막는다. L2 snapshot은 미소비 이벤트를 스스로 검사하지 않으므로 이 검사는 BR 책임이다.
-- checkpoint에는 `deferred`, `registry`·`tombstones`, mode slice가 들어간다. 대기 중인 사실은 R10에서 모두 소비되므로 tick 경계에 남지 않는다.
+- checkpoint에는 `deferred`(epoch·사건 payload 포함), `pendingFacts`, `registry`·`tombstones`, mode slice가 들어간다.
+- deferred 항목은 L2 id 참조가 아니라 자기완결 payload다(§6.13). 그래서 그 사이 `retire`로 tombstone이 지워져도 귀속을 잃지 않는다.
 
 ## 5. 고정 tick 실행 순서
 ```
@@ -196,43 +202,49 @@ R2  squad   입력 → BS 이동(가속·방향·EDGE·차선 제약·발판/부
             L2 반영: move(분대·동반 source들, x, z), R이 바뀌면 S1 형상 갱신(분대, §6.12).
 R3  field   BF 비공격: 게이트 산술·선택(BS gain/lose 'gate'), 상자·보급·특수병 획득, 특별구간·분기·사다리·안개,
             장애물 이동(톱날·바위 등) → move/place, spawn window(진입 spawn·통과 remove).
+            게이트 산술로 N=0이 확정되면 R4 이후를 건너뛰고 R10으로 간다.
 R4  foes    BE: 활성 적 → L2 entity(위치·moveSpeed·canMove·hp) 읽기 → 이동 의도 → move.
             예고 시작·만료(해소는 R8). 대기→활성 spawn.
             BF·BE 몸체 접촉 감지(구 기하·grace·소모 규칙) → 접촉 발동 큐(§6.10).
-R5  forces  BA: 영웅 charge 누적, 입력 skill → 수동 스킬 큐(charge·cd는 도메인 판정), 도메인 표적형 source의 표적 선택 → 큐.
+R5  forces  BA: 영웅 charge 누적, 입력 skill → 수동 스킬 큐(charge·cd는 도메인 판정, 소비는 R6b 발동 성공 시), 도메인 표적형 source의 표적 선택 → 큐.
             BD: 시설 비공격(종탑·의무실 회복, 보급 스케줄), 시설 표적·발동 큐.
-R6  flush   deferred[] → 큐의 L2 명령을 고정 순서로 실행: 접촉 → 시설 → 스킬 → 표적형(source id 순).
-            수동 발동은 L2 시각 (k-1)·DT에 즉시 실행된다.
+R6a threat  deferred[](현재 epoch, 사건 발동 §6.13) → 접촉 발동(§6.10). 위협 쪽 발동만 실행한다.
 C1  barrier drain → 분배(§6.5, 손실 단위 처리 §7.1) → 전멸·특수병 사망·호위 판정 → 사망 source remove.
-            전멸이면 R7·C2·R8·R9를 건너뛰고 R10으로 간다.
-            아니면 R9′ 유효 전력 재주입.
+            전멸이면 R6b·R7·C2·R8·R9를 건너뛰고 R10으로 간다.
+            아니면 R9′ 유효 전력 재주입(살아남은 N·명단 기준).
+R6b allied  아군 수동 발동: 시설 → 스킬 → 표적형(source id 순). R5에서 만든 큐를 C1 결과로 다시 거른다
+            (제거된 source·자원 부족·사거리 밖은 발동하지 않고 자원도 소비하지 않음).
+            수동 발동은 L2 시각 (k-1)·DT에 즉시 실행된다.
+C1b barrier drain → 분배 → 판정(C1과 같음, 아군 발동의 반응·폭발이 분대를 해친 경우). 전멸이면 R10으로 간다.
 R7  l2      l2.step() — L2 §4.2 순서(상태 → 예약 → 자동 발동 → 투사체 → 반응 → 정리 → halt → 은퇴).
 C2  barrier drain → 분배 → 판정(C1과 같음). 전멸이면 R10으로 간다.
 R8  pattern BE: 이번 tick 해소 시각이 된 보스·정예 패턴 중 시전자가 살아 있는 것만(L2 query) 고정 지점에 수동 발동
             (L2 시각 k·DT; 구 07 bossUpdate가 사격 뒤에 실행되던 순서 보존) → barrier C3.
-            이어서 follow-up 라운드(사망 행동·제거·스폰) ≤ FOLLOW_MAX(=4, provisional):
-            [명령 실행 → barrier] 반복, 남은 명령은 deferred[] — 다음 라이브 tick R6 맨 앞에서 실행.
+            이어서 follow-up 라운드(사망 행동 사건 발동 §6.13·제거·스폰) ≤ FOLLOW_MAX(=4, provisional):
+            [명령 실행 → barrier] 반복, 남은 명령은 deferred[] — 다음 라이브 tick R6a 맨 앞에서 실행.
             어느 barrier에서든 전멸이면 남은 패턴·라운드를 실행하지 않고 R10으로 간다.
 R9  power   BA/BE: N·tier·mods·시설 보급 → 목표 base 계산 → 다른 값만 setBase.
             profile 변경 → S2. BD 보급 버프는 L2 status(§7.5).
 R10 end     1) 전멸 → lost(같은 tick 보스 처치보다 우선). deferred 폐기·기록, L2 동결.
             2) config 모드 정책의 종료 조건(캠페인 보스 처치·도착 등) → won. deferred 폐기·기록, L2 동결.
-            3) 그 밖: 모은 사실을 고정 순서(arenaEnter → segmentEnd → bossDown → offerOpen)로 G onFact에 전달하고,
+            3) 그 밖: `pendingFacts`를 먼저, 이어서 이번 tick 사실을 고정 순서(arenaEnter → segmentEnd → bossDown → offerOpen)로 G onFact에 전달하고,
                반환 명령 묶음을 원자적으로 검증·적용(§4.3). 적용으로 생긴 L2 이벤트는 여기서 drain·분배하고,
                그 분배가 만든 follow-up은 deferred[]로 보낸다(R10에서 라운드를 더 돌리지 않음).
-               이 적용 barrier에서 전멸이 나오면 1)로 처리한다.
+               이 적용 barrier에서 전멸이 나오면 1)로 처리한다. 적용 중 새로 생긴 사실은 `pendingFacts`로 넘긴다(같은 R10에서 재처리하지 않음).
                offer가 열리면 phase=offer(deferred 보존, §4.4).
 ```
 **소비 barrier 규칙**
-- barrier는 C1, C2, C3(패턴), 각 follow-up 라운드, R10 적용이다. 한 barrier는 그 시점까지 쌓인 L2 이벤트를 발생 순서대로 정확히 한 번 분배한다.
+- barrier는 C1, C1b, C2, C3(패턴), 각 follow-up 라운드, R10 적용이다. 한 barrier는 그 시점까지 쌓인 L2 이벤트를 발생 순서대로 정확히 한 번 분배한다.
 - 손실은 barrier마다 바로 처리한다. 뒤 barrier와 합치거나 tick 끝으로 미루지 않는다. 그래서 C1 손실은 R7 발사 전에 N에 반영된다.
 - 손실 단위(§7.1)는 한 barrier 안에서만 묶인다. barrier를 넘어 묶지 않는다.
 - barrier 안의 순서: 손실 단위(첫 이벤트 순) → 전멸 판정 → 특수병 사망·호위 → port 회복(전멸이 아니면) → `damage`·`heal`·`kill` 등 나머지 분배. 사망 행동·스폰 같은 후속은 다음 follow-up 라운드 명령이 된다.
+- barrier는 **drain 완료**로 끝난다. 분배 중 도메인이 낸 L2 명령(`remove` 등)의 이벤트는 같은 barrier에서 다시 drain한다. 이 명령은 `remove`만 내고 발동을 만들지 않으므로 반복은 1회로 끝난다. 다음 barrier나 tick 경계로 이벤트가 넘어가지 않는다.
 
 **같은 tick 규칙**
 - L2 step은 라이브 tick당 정확히 1회다. 수동 발동은 시간을 진행하지 않는다.
-- R7 직후 `l2.tick === 직전+1`을 검증한다(이중 진행 방지). offer와 종료 phase, 그리고 C1에서 전멸한 tick에는 L2를 step하지 않는다. 이후 L2는 동결되므로 L2 tick이 BR tick보다 1 작게 끝날 수 있다. 불변식은 "L2 tick = 라이브로 R7을 실행한 tick 수"다.
-- 위협 손실(C1의 접촉)은 같은 tick 본대 발사(R7)보다 먼저 N에 반영된다. C1에서 전멸하면 그 tick의 본대·영웅·특수병 발사는 없다. 이는 구 `step.js`가 05 위협 뒤 `wiped`면 06·07을 건너뛰던 동작과 같다.
+- R7 직후 `l2.tick === 직전+1`을 검증한다(이중 진행 방지). offer와 종료 phase, 그리고 R3·C1·C1b에서 전멸한 tick에는 L2를 step하지 않는다. 이후 L2는 동결되므로 L2 tick이 BR tick보다 1 작게 끝날 수 있다. 불변식은 "L2 tick = 라이브로 R7을 실행한 tick 수"다.
+- 위협 손실(R6a 접촉·사건 → C1)은 같은 tick 아군 수동 발동(R6b)과 본대 발사(R7)보다 먼저 N에 반영된다. R3 게이트 전멸이나 C1 전멸이면 그 tick의 시설·영웅·특수병·본대 발동은 하나도 없다. 이는 구 `step.js`가 05 위협 뒤 `wiped`면 06 시설·영웅과 07 사격을 건너뛰던 동작과 같다.
+- **알려진 순서 차이(차이 대장 후보, E03-B 확인):** 구 05의 적 투사체(`spits`)·장판(`pools`) 피해는 07 사격보다 먼저였다. 신규에서는 이것이 L2 투사체·영역이라 R7 안에서 처리되고, L2 step 순서상 자동 발동이 투사체 이동보다 먼저다. 그래서 적 투사체로 전멸하는 tick에도 그 tick의 아군 자동 발사는 이미 일어난다. 결과는 종료 동결로 반영되지 않지만(§4.2-6) 기록은 다를 수 있다.
 - 보스 패턴 해소(R8)는 사격 뒤에 실행된다. 구 05 위협 → 06 시설·영웅 → 07 사격 → 보스 순서를 보존한다.
 - R7 안에서 발생한 피해는 다음 tick 전력에 반영된다. 발동 시 snapshot은 L2 계약이다.
 - 분배기는 소비 후 버퍼를 보관하지 않는다. checkpoint는 R10 이후 tick 경계에서만 허용한다(§4.4).
@@ -273,7 +285,7 @@ R10 end     1) 전멸 → lost(같은 tick 보스 처치보다 우선). deferred
 
 ### 6.3 공격 주체와 유효 전력
 - 본대는 `vitals:'port'` 몸체 1개이며, `r=R`(형상은 §6.12), `attack=D(N)`, `guidance:'none'`이다.
-  - **본대에는 적 방어 상성(5×4)을 적용하지 않는다**(D-E03-4). spawn 필수 필드인 `defense`는 `human`으로 두지만, BS는 S7 port 이벤트의 `raw`(상성 전 요청량)만 소비한다. 본대의 피해 감소는 BS의 경감·회피 정책(§7.1)뿐이다.
+  - **본대에는 적 방어 상성(5×4)을 적용하지 않는다**(D-E03-4). 분대 port 몸체는 S7 `portAffinity:'none'`으로 spawn한다. L2는 이 몸체에 대한 피해에서 상성 곱셈을 하지 않으므로 상태 선택·snapshot·이벤트·원장이 모두 같은 유효값(상성 전 값)을 쓴다. `defense`는 필수 필드라 `human`으로 두지만 피해 산술에 쓰이지 않는다. 본대의 피해 감소는 BS의 경감·회피 정책(§7.1)뿐이다. 동반 source(특수병·지원·영웅)도 `none`이다.
   - D(N)은 기존 산식(`6·N^0.8·WEAPON[tier]·(1+0.05·fireLv)`)을 provisional로 쓰고 HZ로 환산한다(TOBE §4.2).
   - 공격속도 보정(속사·보급·카드)은 `attackSpeed`로 둔다. 둘을 DPS 하나로 합치지 않는다.
 - **조준·유도(D-E03-1):**
@@ -303,18 +315,18 @@ source 하나의 능력 = **profile 변형 능력**(delivery·shape·관통·연
 - **형상:** 분대 R은 병력에 따라 변한다. 보스는 phase 크기 변화가 있으면 S1 형상 갱신을 쓴다. 형상을 바꾸려고 재생성하지 않는다. 형상 계약 자체는 §6.12 결정을 따른다.
 
 ### 6.5 피해·회복 이벤트의 실제 적용 (분배기)
-아래 `raw`·`at`·`act`·`root`는 S7 보완 필드다(§6.11). 귀속은 이벤트의 `src` id를 BR registry 또는 tombstone에서 찾아 역할 label·def로 바꾼다(§6.7).
+아래 `act`·`root`·`hitId`는 S7 보완 필드다(§6.11). port `amount`는 몸체의 `portAffinity`에 따른 유효값이다. 귀속은 이벤트의 `src` id를 BR registry 또는 tombstone에서 찾아 역할 label·def로 바꾼다(§6.7).
 
 | L2 이벤트 | 대상 | 소비 owner → 효과 |
 |---|---|---|
-| `port{mode:'damage'}` | 분대 | BS: `raw`(상성 전 요청량)를 손실 단위(§7.1, 데이터 `lossUnit`)로 묶어 barrier 안에서 바로 손실 파이프라인 → 실손실. `amount`(상성 후)는 쓰지 않는다. L2 요청량을 실손실로 기록하지 않는다 |
+| `port{mode:'damage'}` | 분대 | BS: `amount`(분대는 `portAffinity:none`이므로 상성 전 값)를 손실 단위(§7.1)로 묶어 barrier 안에서 바로 손실 파이프라인 → 실손실. L2 요청량을 실손실로 기록하지 않는다 |
 | `port{mode:'heal'}` | 분대 | BS 회복(상한·풀 규칙). 같은 barrier의 손실 처리 뒤, 전멸이 아닐 때만 |
-| `port{mode:'damage'}` | 시설 | BD 내구 장부(흡수·파손·`fac_break`). 상성 정책은 시설 정의 데이터 `affinity: none(raw, provisional 기본) \| l2(amount)` — 구 시설 피해에는 상성이 없었다 |
+| `port{mode:'damage'}` | 시설 | BD 내구 장부(흡수·파손·`fac_break`). 상성 정책은 시설 정의 데이터가 spawn `portAffinity`로 정한다: `none`(provisional 기본, 구 시설 피해에는 상성이 없었다) \| `l2`(필요 콘텐츠만 별도 승인) |
 | `port{mode:'heal'}` | 시설 | BD: 시설 정의가 판내 수리를 허용할 때만 적용하고, 아니면 무시하고 통계만 남긴다(E03-B 확인) |
-| `port` | 게이트·기타 port 몸체 | BF(예: 쏘면 커지는 게이트의 숫자 변화). 상성 미적용(`raw`) |
+| `port` | 게이트·기타 port 몸체 | BF(예: 쏘면 커지는 게이트의 숫자 변화). `portAffinity:none` |
 | `damage` | 적·보스·hp 장애물·상자 | BR `stats`·기여(실제 적용량 `amount`, 역할×대상 def). BE/BF가 HP 임계 phase·접촉 비용 갱신 |
 | `heal` | hp 대상(적 진영 healer의 범위 회복·재생 등, D-E03-2) | BR `stats.healing`(시전 역할×대상 def). BE: HP 임계 phase는 한 방향이며 회복으로 되돌아가지 않는다. 보스가 회복 대상인지는 콘텐츠 정책이다. BP 회복 cue. 회복은 hit·kill·반응을 만들지 않는다(L2 계약) |
-| `kill` | 적·보스·hp 장애물·상자 | 기록을 tombstone으로 옮기고 사망 행동(분열·폭발·화염·빙결·드럼·상자 지급)을 follow-up 명령으로, 보스 → `bossDown` 사실 |
+| `kill` | 적·보스·hp 장애물·상자 | 기록을 tombstone으로 옮기고, 사망 행동이 있으면 **그 시점에 사건 payload를 캡처**해 follow-up 사건 발동 명령으로(§6.13, 분열·폭발·화염·빙결·드럼), 상자 지급은 BF 즉시 처리, 보스 → `bossDown` 사실 |
 | `status` / `displace` | 모두 | AI 참고(다음 tick query로 반영). cue |
 | `activate`·`hit`·`chain`·`cast`·`detonate`·`expire` | — | cue(BP)·통계 |
 | `retire` | — | 해당 id의 tombstone 해제만 한다. 이벤트의 원장 값은 읽지 않는다(BR `stats`와 이중 집계 금지) |
@@ -368,7 +380,7 @@ source 하나의 능력 = **profile 변형 능력**(delivery·shape·관통·연
 | A 자동 | 본대 총, 자동 특수병, 적 원거리, 시설 자동형 | L2 period/attackSpeed | L2 autoAim |
 | B 도메인 표적 반복 | 기존 표적 정책 보존(최강 HP·밀집·표식 우선·최전방): 본대 저격총(제한 각도), 시설, 일부 특수병, 지원 저격 | L2 period(도메인은 매 tick 시도, `cooldown` 거절은 정상) | BA/BD 닫힌 표적 정책 집합 |
 | C 자원 게이트 스킬 | 영웅 스킬·charge형 키트 | 도메인 charge·cd(성장 배율 포함) | 입력·정책 |
-| D 도메인 사건 | 몸체 접촉, 보스 패턴 해소, 사망 행동 폭발, 보급 | 도메인 사건 | 사건이 지정 |
+| D 도메인 사건 | 몸체 접촉, 보스 패턴 해소, 사망 행동 폭발(§6.13 사건 source), 보급 | 도메인 사건 | 사건이 지정 |
 
 - C/D의 L2 slot period는 데이터 최소값(DT 이상)이라 L2 쿨다운이 도메인 판정을 막지 않는다.
 - L2가 `restricted`·`saturated`로 거절하면 도메인은 자원을 소비하지 않는다.
@@ -393,7 +405,7 @@ source 하나의 능력 = **profile 변형 능력**(delivery·shape·관통·연
 | **S1** 피격 형상 갱신 | 필수(계약은 §6.12 E03-C 결정에 연동) | 단일 원이면 `setRadius(id, r)`, 복수 원이면 `setShape(id, {circles})`. admission(개수·크기 상한), 적용 시점(다음 step의 sweep부터, step 안에서는 고정), grid dirty, snapshot 포함 | §6.12 결정에 따름(복수 원이면 state 필드 추가 → v6에 합침) | §6.12 fixture 목록 |
 | **S2** `setAbilities(id, {abilities:[{ability,auto,from?,riders?}], reactions})` | 필수 | spawn과 같은 admission(guidance·중복·참조). 유지 능력 next/fired 보존, `from` 상속, 신규는 현재 t 즉시 가능, 제거 능력의 source 종속 예약 즉시 halt·반환(V5-01 경로 재사용) | rules 유지, state는 S3과 함께 | 쿨다운 우회 불가, 제거 능력 연발 반환, 비행탄 유지, 복구 일치 |
 | **S3** slot rider | 필수 | slot의 `riders`(l2effect ≤8)를 해당 능력의 효과 뒤에 덧붙인다. trigger `hit`/`kill`만, 기존 효과 규칙과 filter·attackType·cast 제약을 컴파일 규칙과 같게 검사. act가 발동 시 rider를 snapshot(비행 중 불변). 합성 plan은 (ability, riders) 키 파생 캐시 | **state 6, rules 6** | rider 순서·중복 제한·perActivation·guidance, snapshot 왕복, 52개 기존 unit 회귀 |
-| **S7** 이벤트 provenance·port 요청량 | 필수(P1-1·4·5) | ① `damage`·`heal`·`port`·`kill` 이벤트에 `act`(발동 인스턴스 id. 상태 tick은 `null`, `cause:'status'`)와 `root`(최상위 발동 id. `cast` 후속은 부모의 root를 상속)를 싣는다. ② `port` 이벤트에 `at`(공격 분류)와 `raw`(상성 전 요청량)를 싣는다. `amount`(상성 후)는 그대로 둔다. port 대상 DoT는 상태 인스턴스가 부여 시점의 `raw`도 snapshot한다. ③ port 대상은 `raw > 0`이면 `amount`가 0이어도 이벤트를 낸다. 기존 필드·값·HP 산술은 바뀌지 않는다 | act의 `root`, 상태의 `raw` 필드 추가 → **S3과 함께 state 6, rules 6** | 기존 52개 unit 기대값 불변(예: `unit.mjs` 391행 `amount = 4×AFF`), 후속 cast의 root 상속, 산탄·연쇄·펄스·DoT의 act/root, port DoT raw snapshot, 상성 0 칸의 port 이벤트, 복구 일치 |
+| **S7** 이벤트 provenance·port 상성 정책 | 필수(P1-1·4·5, R2·R3) | ① spawn `portAffinity: 'l2' \| 'none'` — `vitals:'port'`일 때 필수, `hp`이면 금지. `none`이면 그 몸체에 대한 피해 효과에서 상성 곱셈을 생략한다. 직접 피해·DoT snapshot·같은 그룹 strongest·refresh 비교·이벤트 `amount`·원장이 모두 같은 유효값을 쓴다. `l2`는 현행 산술 그대로다. ② `damage`·`heal`·`port`·`kill` 이벤트에 `act`(발동 인스턴스 id. 상태 tick은 `null`, `cause:'status'`), `root`(최상위 발동 id. `cast` 후속은 부모의 root 상속), `hitId`(적중 적용 1회의 id: `hitTarget` 1회 = 한 탄의 한 대상 접촉·한 펄스의 한 대상·instant 1대상·연쇄 1단계. 그 적용에서 나온 기본·rider·onHit 효과 이벤트가 같은 값을 공유. 상태 tick은 `null`)를 싣는다. ③ 기존 hp 대상 산술·이벤트 의미는 바뀌지 않는다 | act의 `root`, 몸체의 `portAffinity` 추가 → **S3과 함께 state 6, rules 6** | 기존 52개 unit 기대값 불변(시험 fixture의 port spawn에는 `portAffinity:'l2'`를 명시 입력으로 추가 — 입력 보강이며 기대값 변경 아님, 예: `unit.mjs` 391행 `amount = 4×AFF`), `none`에서 상성 0·0.5·1.5 칸의 직접·주기 피해, 같은 그룹·같은 effect refresh가 유효값으로 선택됨, snapshot 복구, root 상속·hitId 공유(기본+rider), 산탄·연쇄·펄스·DoT의 act/root/hitId |
 | S4 `slots(id)` 조회 | 조건부(E04 측정·UI) | 읽기 전용 `{ability,auto,next,riders}` | 없음 | — |
 | S5 `createL2Session({…, limits:{maxPending}})` | 조건부(E08 모바일) | ≤4096 범위에서 제품 예약 상한 하향 | snapshot에 포함 | 상한 거절·복구 |
 | ~~S6~~ 피해 수신 보정 stat | **철회**(D-E03-5) | 도입하지 않는다 | — | — |
@@ -408,12 +420,12 @@ source 하나의 능력 = **profile 변형 능력**(delivery·shape·관통·연
   - 차폐·곡사 우회: 벽을 hittable 개체로 두어 표현한다.
   - 중립 진영: 양 진영을 해치는 환경 폭발은 진영별 발동 2회로 표현한다(provisional, 귀속·순서 차이가 확인되면 반환).
 - S1~S3·S7은 HANDOFF §5 제약과 #297 테스트를 유지한 채 추가한다. 기존 unit 52개는 기대값 변경 없이 그대로 통과해야 한다.
-- **S7을 "port 대상 상성 미적용"이 아니라 `raw` 추가로 설계한 이유:** #297 계약(L2 계약 §4.5 상성, §4.7 port)과 기존 시험 기대값을 바꾸지 않고, 상성 적용 여부를 port owner가 고르게 하기 위해서다(본대 `raw`, 시설 데이터 선택). 대안(port에 상성을 아예 곱하지 않음)은 기존 시험 기대값을 바꾸는 계약 변경이라 채택하지 않았다.
+- **S7 상성 정책을 몸체 속성으로 둔 이유(R2):** v2의 `raw` 동시 발행안은 L2 내부의 상태 선택(`strongest`는 `amt/interval`, `addStatus` refresh는 `amt` 비교, `engine.js` 211–229·349–360)이 상성 후 값으로 이뤄져, `raw`를 소비해도 본대에 상성이 간접 적용됐다. 정책을 spawn 속성으로 고정하면 선택·저장·이벤트·통계가 한 유효값으로 일관된다. 기본 의미(`l2`)는 #297 계약(L2 계약 §4.5 상성, §4.7 port)과 같으므로 기존 시험 기대값은 바뀌지 않는다. `raw` 필드는 두지 않는다.
 
 ### 6.12 피격 형상·예고·사거리 공통 기하 계약 (D-E03-3, E03-C에서 E04 전 확정)
 **확정 원칙(사용자 결정)**
 - 단일 원 강제 통일은 승인되지 않았다. 일반 적은 단일 원이 기본이다. 분대·대형 보스·시설에는 복수 원(compound circle) 등 최소 대안을 비교해 E04 전에 계약을 확정한다. 아직 구현 승인은 아니다.
-- HP·port·상태·ID는 개체당 하나다. 같은 탄·펄스·발동이 여러 하위 원에 적중해도 한 개체에는 피해를 한 번만 준다.
+- HP·port·상태·ID는 개체당 하나다. **적중 판정 1회**(한 탄의 한 번 접촉, 한 펄스의 한 번 적용, instant 1회 적용)가 한 개체의 여러 하위 원에 걸쳐도 그 개체에는 1회만 적용한다(하위 원 중복 제거). 의도된 산탄 펠릿·연발·펄스 반복·관통·연쇄의 별도 적중은 그대로 각각 적용한다.
 - 개별 병사 수만큼 피격체를 만들지 않는다.
 - 엔진의 세계좌표 피격 형상과 보스 예고 기하를 BP·render가 그대로 공유한다. 디버그 overlay와 실제 모바일 회피 검증이 필수다.
 - 복수 원의 최대 개수와 성능 상한은 검증 후 확정한다.
@@ -446,21 +458,32 @@ source 하나의 능력 = **profile 변형 능력**(delivery·shape·관통·연
   - 상한: 개체당 하위 형상 수 K와 세션 전체 하위 형상 합(admission 예산, provisional).
   - 성능: E04에서 대표·최악 조합 측정 후 K 확정(§14).
 - **몸체 접촉과의 관계:** 몸체 접촉은 도메인 기하(§6.10)를 유지한다. 접촉 기하와 공격 피격 형상이 다르면 형상 표(E03-B가 실제 콘텐츠별로 작성)에 "의도적 차이"로 표시하고 차이 대장에 올린다.
-- **fixture:** 하위 원 2개 동시 적중 시 1회 피해, 관통 수 개체 단위, 직선 모서리·부채꼴 가장자리 경계, 형상 변경 전후 sweep, 복구 일치, 예고 범위와 실제 판정 범위 동일(BP 좌표 공유).
+- **fixture:** 하위 원 2개 동시 적중 시 1회 피해, 산탄 펠릿 2발이 같은 개체의 다른 하위 원에 맞으면 2회, 관통 수 개체 단위, 직선 모서리·부채꼴 가장자리 경계, 형상 변경 전후 sweep, 복구 일치, 예고 범위와 실제 판정 범위 동일(BP 좌표 공유).
+
+### 6.13 사건 발동 — 사망 행동·환경 폭발 (R4)
+- **문제:** L2 `activate`는 살아 있는 source와 등록 slot을 요구한다(`engine.js` 775–792). 처치된 개체는 그 step의 정리에서 제거되고, act·상태가 없으면 같은 step의 `retire`로 원장도 닫힌다. 그래서 죽은 드럼·적 id로 사망 폭발을 발동할 수 없고, deferred된 사망 명령이 tombstone에 의존하면 귀속을 잃는다.
+- **사건 payload:** 사망 행동이 있는 처치를 분배하는 barrier에서 BE/BF가 불변 payload를 캡처한다: `{kind, epoch, x, z, team, ability(l2), attack(snapshot), role, def, creditRole, abilityRiders?}`. payload는 L2 id를 참조하지 않는다. follow-up 명령과 deferred 항목은 이 payload만 가진다.
+- **사건 source:** 실행 시 BR이 typed 임시 source를 만든다: `spawn({label: role, team, vitals:'port', portAffinity:'none', hittable:false, killable:false, displaceable:false, guidance:'none', attack, attackSpeed: 1, moveSpeed: 0, abilities:[{ability, auto:false}], reactions:[]})` → `activate` → 같은 명령 안에서 `remove`. registry에 `{role, def, creditRole}`를 기록하므로 귀속은 일반 source와 같다(제거 뒤 tombstone, `retire`에서 해제).
+- **admission(BC):** 사건 능력은 source 종속 예약이 없어야 한다(`burst` 1, area `anchor: fixed`). 그래야 즉시 `remove`해도 halt되는 출력이 없다. 투사체·고정 영역·부여 상태·후속 cast는 L2 계약대로 남아 사건 source에 귀속된다. 위반은 content 컴파일 실패.
+- **예산:** tick당 사건 발동 수와 동시 사건 source 수 상한(provisional, admission 예산)을 둔다. 넘는 사건은 deferred로 넘기고(FOLLOW_MAX와 같은 규칙), 종료·epoch 변경 시 폐기·기록한다.
+- **기존 동작과 대조:** 구 `drumBlast`·`blastWorld`·분열 등의 귀속(처치자 vs 드럼)과 양 진영 피해는 E03-B가 매핑한다. `creditRole`로 처치자 귀속을 고를 수 있다. 양 진영 폭발은 진영별 사건 2회(§6.11)이며 R-TEAM 반환과 연계한다.
+- **fixture:** R7에서 처치·`retire`가 같은 step에 일어난 드럼의 폭발 귀속, 분열 스폰, FOLLOW_MAX 초과 사건 → checkpoint → 복구 → 다음 tick 실행·귀속, epoch 변경 시 폐기, terminal C1 직후 checkpoint(제거 이벤트까지 drain 완료).
 
 ## 7. 도메인 규칙
 
 ### 7.1 본대 병력 N
-- **분대 HP는 없다.** port `raw` 1 = 병사 1의 요청량이다. **본대에는 5×4 상성을 적용하지 않는다**(D-E03-4, §6.3). 본대 생존 모델은 병력 N + 피해 경감·회피다.
-- **손실 단위** (P1-4, D-E03-6). 손실 단위 하나가 손실 파이프라인 1회 통과이고, 특수병 사망 판정 1회의 입력이다.
-  - 능력 정의(battle 도메인 catalog)의 `lossUnit`이 단위를 정한다.
-    - `hit`(기본): port 피해 이벤트 1건 = 단위 1건. 구 `lose()` 호출 단위와 같다(투사체 1발·접촉 1회·패턴 1회 적중마다 1회).
-    - `activation`: 같은 barrier 안에서 같은 `root`(S7)를 가진 port 피해 이벤트를 한 단위로 묶는다. 산탄 펠릿·여러 하위 원·연쇄·후속 cast가 한 공격으로 합쳐진다. 새 콘텐츠나 "한 번의 강력한 공격"으로 다뤄야 하는 패턴에 쓴다. 구 동작과 단위가 달라지는 콘텐츠에 쓰면 차이 대장 행이 필요하다.
-  - DoT(상태 tick: `act:null`, `cause:'status'`)는 언제나 tick마다 단위 1건이며 다른 공격과 묶지 않는다.
+- **분대 HP는 없다.** port `amount` 1 = 병사 1의 요청량이다(분대 `portAffinity:none`). **본대에는 5×4 상성을 적용하지 않는다**(D-E03-4, §6.3). 본대 생존 모델은 병력 N + 피해 경감·회피다.
+- **손실 단위** (P1-4, R3, D-E03-6). 손실 단위 하나가 손실 파이프라인 1회 통과이고, 회피 판정과 특수병 사망 판정 1회의 입력이다.
+  - **정책 소유자:** 단위 정책(`lossUnit`, `threat`, `cause`)은 **root 발동의 능력 정의**(battle 도메인 catalog)가 가진다. `cast` 후속 능력은 기본 `inherit`로 root 정책을 그대로 쓴다. 후속 능력이 `lossUnit:'own'`을 선언하면 그 후속 발동(`act`)이 독립 단위가 되고 자기 `threat`·`cause`를 쓴다. 사건 발동(§6.13)은 그 자체가 root다.
+  - **단위 키**(한 barrier 안에서만 묶음):
+    - `hit`(기본): 같은 `hitId`. 한 번의 적중 적용에서 나온 기본 피해와 rider·onHit 피해는 한 단위다. 산탄 펠릿·연발·펄스·연쇄 단계는 각각 다른 적중이므로 각각 단위다. 구 `lose()` 호출 단위(투사체 1발·접촉 1회·패턴 1회)와 같다.
+    - `activation`: 같은 `root`(또는 `own` 후속의 `act`). 한 발동의 펠릿·하위 원·연쇄·`inherit` 후속이 한 단위로 합쳐진다. "한 번의 강력한 공격"으로 다룰 패턴에 쓴다. 구 동작과 단위가 달라지는 콘텐츠에 쓰면 차이 대장 행이 필요하다.
+    - DoT(상태 tick: `hitId:null`, `cause:'status'`): 상태 인스턴스의 tick 1회 = 단위 1건. 정책은 그 상태를 부여한 능력(`ab`)의 `threat`·`cause`를 쓰며 다른 공격과 묶지 않는다.
   - 서로 다른 `root`(같은 tick의 독립 공격)는 언제나 다른 단위다. 같은 `(src, ab)`라도 발동이 다르면 다른 단위다.
-  - 단위는 barrier를 넘어 묶지 않는다. 같은 발동의 연발·펄스라도 다른 barrier에서 오면 다른 단위다.
-  - 처리 순서는 barrier 안에서 그 단위의 첫 이벤트 순이다. 처리는 그 barrier에서 바로 한다(§5 소비 barrier 규칙). 손실을 tick 끝으로 미루거나 독립 공격을 합쳐 사망 판정을 바꾸지 않는다.
-  - 손실 기록: `{cause(원인 분류), sub, role(귀속 역할), threat, raw(Σ요청량), nBefore, unitKey}`. 표현 좌표는 분대 위치를 쓰고, 필요하면 BP가 `hit` cue로 보강한다.
+  - 단위는 barrier를 넘어 묶지 않는다. 처리 순서는 barrier 안에서 그 단위의 첫 이벤트 순이다. 처리는 그 barrier에서 바로 한다(§5). 손실을 tick 끝으로 미루거나 독립 공격을 합쳐 사망 판정을 바꾸지 않는다.
+  - **대표 provenance:** 단위의 `role`은 첫 이벤트 `src`의 registry/tombstone 역할, `threat`·`cause`는 위 정책 소유자의 값이다. 한 단위 안에서 값이 섞이지 않는다.
+  - 손실 기록: `{cause(원인 분류), sub, role, threat, amount(Σ요청량), nBefore, unitKey}`. 표현 좌표는 분대 위치를 쓰고, 필요하면 BP가 `hit` cue로 보강한다.
+  - fixture: 기본+rider 피해(1단위), 부모 `activation`+후속 `own`·`heavy`(2단위, 각자 threat), 다중 원+산탄(`hit` 펠릿별, `activation` 1단위), 같은 source·ability 독립 root(2단위), DoT tick별.
   - 원인 분류는 사건 발동 능력의 데이터 태그다(`foe|brute|bomb|summon|spit|boss|gate|saw|fog|pool|wall|crate`, 구 `MED_CAUSE` 의미 보존).
 - **손실 파이프라인** = BS가 소유하는 **고정 단계 순서표**. 각 단계는 활성 modifier가 기여하는 typed 기여점이며, 구 `lose()`와 접촉 slot 순서를 계승한다. 손실 단위마다 한 번 통과한다:
   1. **경감(reduction) 기여점** — 비율 경감. 연구 함정 지도, 키트 손실, triage, 의무병 빌드, 그리고 기존 방탄 강화·최종 방호·방어 벽 등 성장 효과의 재매핑분. 단계별 `floor`와 공유 `lossFrac`.
@@ -505,7 +528,7 @@ source 하나의 능력 = **profile 변형 능력**(delivery·shape·관통·연
 | 숫자 게이트 산술(add/mul/ceil div/unit), 행 선택, 동시 접촉 | BF 비공격, `applyGateOperation` 의미 보존(음수·상한·전멸) → BS gain/lose 'gate' |
 | 쏘면 변하는 게이트 | 게이트 = port 몸체(`building`). 본대 탄이 적중하면 L2 port 이벤트 → BF가 숫자 규칙 적용 |
 | 상자·보급·특수병 획득 | 접촉: BF 비공격. 사격으로 열기: hp 몸체 → `kill` → BF 지급 |
-| 드럼·벽·철창 등 파괴 장애물 | hp 몸체(L2 HP). 사망 행동(폭발 등)은 BF가 follow-up으로 L2 발동 |
+| 드럼·벽·철창 등 파괴 장애물 | hp 몸체(L2 HP). 사망 행동(폭발 등)은 BF가 처치 시 payload를 캡처해 사건 발동(§6.13) |
 | 톱날·지뢰·바위·화염길·독안개·웅덩이 | 움직임·스케줄은 BF. 분대 피해는 접촉 감지 → L2 발동(§6.10). 지속 장판은 L2 고정 영역 |
 | 차선·분리대·발판·바람·안개·특별구간·분기·사다리 | BF 비공격(이동 제약·보상 미리보기·교차 판정) |
 
@@ -616,7 +639,7 @@ source 하나의 능력 = **profile 변형 능력**(delivery·shape·관통·연
 | 구분 | 이번 설계에서 확정 | 데이터로 미룸(CD-BAL) |
 |---|---|---|
 | 판정 구조 | 5×4 상성(적 대상), 본대 상성 미적용, 탄별 피해·적중 합산, 본대 집계 논리탄·무유도(저격총은 발사 시 제한 조준 + 고속 직진), 보스 budget 폐지, 분대·특수병·영웅 HP 없음, 적 진영 회복 허용, 시설 port 내구, 발동 등급, 손실 파이프라인 단계 순서(경감·회피·회복 기여점) | 상성 배율, 계수, 탄속·조준 각·사거리, 피격 형상 수치(§6.12 K·크기) |
-| 병력 | port `raw` 1 = 병사 1, 단계별 floor + lossFrac, barrier 안 손실 단위(`lossUnit` 기본 `hit`), 단발 대량 손실 임계치 사망 판정 계약, `threat` 데이터 | 임계치(3명·15%)·사망 확률, 경감·회피 수치·상한·합성, 선형/비선형 D(N) |
+| 병력 | port 1 = 병사 1(`portAffinity:none`), 단계별 floor + lossFrac, barrier 안 손실 단위(root 정책, `lossUnit` 기본 `hit`=hitId), 단발 대량 손실 임계치 사망 판정 계약, `threat` 데이터 | 임계치(3명·15%)·사망 확률, 경감·회피 수치·상한·합성, 선형/비선형 D(N) |
 | 임시 이식 | 구 D(N)·WEAPON·fireLv, 적 HP·스케일, 패턴 타이밍, 시설 수치, 카드 수치를 provisional로 이식(출처 앵커 필수) | 무기 DPS, 적·보스 HP·TTK, 상태 확률·지속, 무한 난이도, 방어 승률, 경제 |
 | 정상 플레이 최소 조정 | 막힘(처치 불가·회피 불가·무한 대기) 해소에 필요한 provisional 조정만 E05~E07에서 허용하고 대장에 기록 | 최적화 튜닝 |
 
@@ -649,7 +672,7 @@ provisional 수치 대장 `CD-PROVISIONAL.md`는 E06이 생성한다. 각 행: �
 
 | 단계 | 소유 파일 | 선행 계약 | 구현 대상 | 시험·종료 기준 | 다음 인수 자료 |
 |---|---|---|---|---|---|
-| **E04** 엔진 — Runtime + 본대 수직 슬라이스 | `battle/runtime.js`, `state.js`, `content.js`(fixture 조립), `squad.js`·`forces.js`·`foes.js`·`field.js`(최소), `l2/engine.js`·`contracts.js`·`geometry.js`(S1·S2·S3·S7, §6.12 결정분), `tests/ar-cd-e04/` | E03 승인, **E03-C의 §6.12 기하 계약 확정**, 이 문서 §4~7.2, §6.11 | create/step/command/checkpoint/restore, §5 순서 전체 골격, 소비 barrier(C1·C2·C3·라운드·R10)·follow-up·deferred, 명령 원자성, RNG stream, ID link, registry·tombstone, 본대 port(`raw`)·D(N)·논리탄, 손실 단위, 걷는 적 + 접촉 물기, 숫자 게이트, 전멸·승리, BP 최소 view | L2 52개 회귀(기대값 불변) + S1·S2·S3·S7 unit, tick 정렬·단일 drain 불변식, 손실 단위(`hit`/`activation`/DoT/독립 공격), C1 전멸 시 아군 발동 0·L2 step 없음, 전멸+보스 처치 같은 tick → lost, C1 특수병 사망 → R7 발동 없음·비행탄 귀속, 제거 후 피해·복구·`retire` 귀속, FOLLOW_MAX 초과 + 종료(deferred 폐기 기록), bossDown → offer(deferred 보존 → choose 후 실행), 복합 명령 일부 거절 시 digest 불변, checkpoint 직후 복구, 회복 hostile 거절·적 진영 friendly 회복·재생, 동일 seed digest·중간 복구·교차 세션, 비교 fixture(구 엔진 대비 대표 1구간 병력·처치 추세 기록, 동일성 요구 없음), 제품 미연결 | 런타임 API 문서, 불변식 시험 목록, 성능 초기 측정(§6.12 K 포함) |
+| **E04** 엔진 — Runtime + 본대 수직 슬라이스 | `battle/runtime.js`, `state.js`, `content.js`(fixture 조립), `squad.js`·`forces.js`·`foes.js`·`field.js`(최소), `l2/engine.js`·`contracts.js`·`geometry.js`(S1·S2·S3·S7, §6.12 결정분), 사건 발동(§6.13), `tests/ar-cd-e04/` | E03 승인, **E03-C의 §6.12 기하 계약 확정**, 이 문서 §4~7.2, §6.11 | create/step/command/checkpoint/restore, §5 순서 전체 골격, 소비 barrier(C1·C1b·C2·C3·라운드·R10)·follow-up·deferred, 명령 원자성, RNG stream, ID link, registry·tombstone, 본대 port(`portAffinity:none`)·D(N)·논리탄, 손실 단위, 걷는 적 + 접촉 물기, 숫자 게이트, 전멸·승리, BP 최소 view | L2 52개 회귀(기대값 불변) + S1·S2·S3·S7 unit, tick 정렬·단일 drain 불변식, 손실 단위(`hit`/`activation`/DoT/독립 공격), R3 게이트 전멸·C1 전멸(N=1 접촉 치명타 + 같은 tick 스킬 입력·시설·표적형 공격) 시 아군 발동 0·자원 미소비·L2 step 없음, 특수병 사망 후 같은 tick 수동 발동 거절, 전멸+보스 처치 같은 tick → lost, C1 특수병 사망 → R7 발동 없음·비행탄 귀속, 제거 후 피해·복구·`retire` 귀속, FOLLOW_MAX 초과 + 종료(deferred 폐기 기록), bossDown → offer(deferred 보존 → choose 후 실행), 복합 명령 일부 거절·개별 유효/조합 초과 거절 시 digest 불변(트랜잭션 복귀), 구간 변경 직전 deferred 폐기, R10 적용 중 새 사실 → pendingFacts → checkpoint → 복구, 사건 발동(사망·retire 같은 step, FOLLOW_MAX 초과 후 복구), `portAffinity:none` 상태 선택 일관성, checkpoint 직후 복구, 회복 hostile 거절·적 진영 friendly 회복·재생, 동일 seed digest·중간 복구·교차 세션, 비교 fixture(구 엔진 대비 대표 1구간 병력·처치 추세 기록, 동일성 요구 없음), 제품 미연결 | 런타임 API 문서, 불변식 시험 목록, 성능 초기 측정(§6.12 K 포함) |
 | **E05** 엔진 — 도메인 통합 | 위 도메인 모듈 전체, `battle/facilities.js`, modifier 기여점 | E04, E03-B 매핑 | §7 전부: 파이프라인 단계표(경감·회피·회복 기여점), 특수병·영웅·지원, 위험물·장애물·상자, 적·정예·보스 AI·패턴·예고, healer 등 진영 내 회복, 시설 8종, mode hook·명령, 보스 budget 제거 | 기능군별 시나리오 unit, 경감·회피·게이트 경계 fixture(게이트 연산이 경감을 거치지 않음), 공정 예고 회피 가능성(판정 형상 = 예고 형상), 모드 hook fixture(G 구현 금지), 구 엔진 비교 harness(시험 전용)로 차이 대장 실측 갱신 | 차이 대장 실측판, 미표현 반환 목록 |
 | **E06** 엔진 — 콘텐츠 전수 이관 | `catalog/battle-*.js`(도메인·L2 product 데이터), `content.js`(변형 생성·admission 예산) | E05, E03-B 콘텐츠 인벤토리 | 무기·탄종·영웅·특수병·지원·적·정예·보스·패턴·위험물·시설·카드·탄 효과·유물·변이·시너지 정의, provisional 대장 | 인벤토리 커버리지 시험(등록 ID 전부 조립·실행 가능), ID 분기 정적 검사, 신규 합성 ID 실행, admission 예산 위반 거절 | 생산 catalog, `CD-PROVISIONAL.md` |
 | **E07** 엔진/UX — 단일 제품 cutover | 엔진: `core.js`(전투부 삭제·모드 어댑트), `main.js` 판 흐름, `save.js` run 형식, `sw.js` SHELL·버전, `patch.js`, RULES 머리. UX: `render.js`·view 최소 연결 | E06 | 5 모드(캠페인·학습·순찰·무한·방어) 신규 런타임 단일 진입, 레거시 B01~05·`combat-*` 삭제, BP view·cue, run checkpoint, 자동·위임 경계 유지, 신규 기준선 캡처(rulesVersion) | core import·부팅, 모드별 시작→종료 Node 봇, 390×844 모바일 화면·콘솔, 구 테스트 중 신규 계약 대상은 승인 대장 기준으로 신규 시험 대체 명시(삭제·고정값 조정 금지), 고정 oracle 불변 확인 | 새 기준 SHA, 삭제 목록, 기준선 |
@@ -688,12 +711,13 @@ provisional 수치 대장 `CD-PROVISIONAL.md`는 E06이 생성한다. 각 행: �
 
 **총괄 판단 항목 (E03-C)**
 - §6.12 피격 형상 대안 선택(권고 B 복수 원)과 S1 계약·버전·시험 확정, `inLine`·`inCone` 경계 오차 수정 여부. E04 착수 전 필수.
-- S2·S3·S7 착수 승인과 L2 state·rules v6 bump(S1이 상태를 바꾸면 v6에 합침).
+- S2·S3·S7(v3: `portAffinity`·`hitId` 포함) 착수 승인과 L2 state·rules v6 bump(S1이 상태를 바꾸면 v6에 합침).
+- 사건 발동 방식(§6.13 임시 source, 승인된 별도 사건 API 대신)과 사건 예산.
 - S8 `setDefense` 채택/보류(E03-B 근거 기준).
 - BattleContent 2-catalog 구조.
 - FOLLOW_MAX=4(provisional)와 deferred·종료 정책(§4.4). 초과 연쇄는 다음 라이브 tick, 종료 시 폐기·기록. 실측 후 확정.
 - L2 `contact` 반응 제품 금지.
-- 시설 port 상성 정책 기본값(`none`, provisional).
+- 시설 port 상성 정책 기본값(`portAffinity:none`, provisional; `l2`는 필요 콘텐츠만 별도 승인).
 - 성능 목표 provisional.
 - 이 결정과 맞지 않던 상위 문서 문구(TOBE-COMBAT, COMBAT-TRANSITION, L2 계약 §0)에 반영 메모를 넣었다(§17). 원문 전면 개정이 필요하면 E03-C에서 정리한다.
 
@@ -713,15 +737,27 @@ provisional 수치 대장 `CD-PROVISIONAL.md`는 E06이 생성한다. 각 행: �
 - **판정 코드:** 유지 / 흡수 / L2 대체 / 승인 변경 / 이관(외부 owner·게이트) / 삭제(대체 완료) / 반환(표현 불가·충돌).
 - **금지:** 독자적 신규 규칙이나 L2 기능 확정, 수치 확정, 기존 기능 임의 삭제.
 
-## 17. #303 검토 반영 추적 (v2)
+## 17. #303 검토 반영 추적
+### 17.1 1차 검토 (v2)
 검토 head `4750453142ab05e04b2fd82844d655ebb33fc7e7`의 P1 6건과 사용자 결정의 반영 위치다. 이 반영도 정적 설계이며 런타임 PASS가 아니다.
 
 | 검토 항목 | 확인한 근거 | 반영 | 남은 일·담당 |
 |---|---|---|---|
-| P1-1 정책 충돌, 아군 port 상성·회복 소비 누락 | `engine.js` 320–323 피해에 상성 곱셈 후 port 이벤트, 247–273 `heal` 별도 발행, `contracts.js` 167 회복 hostile 거절 | §6.3 본대 상성 미적용, §6.5 port·heal 분배표와 회복 정책, §7.1, S7 `raw`·`at`. 매핑 계약 §4·§6, TOBE-COMBAT, COMBAT-TRANSITION, L2 계약 §0에 결정 메모 | 회복 hostile 거절·적 진영 회복·재생·경감/회피/게이트 경계 fixture는 E04·E05(§13) |
+| P1-1 정책 충돌, 아군 port 상성·회복 소비 누락 | `engine.js` 320–323 피해에 상성 곱셈 후 port 이벤트, 247–273 `heal` 별도 발행, `contracts.js` 167 회복 hostile 거절 | §6.3 본대 상성 미적용, §6.5 port·heal 분배표와 회복 정책, §7.1, S7 `raw`·`at`(v3에서 `portAffinity`로 대체, §17.2 R2). 매핑 계약 §4·§6, TOBE-COMBAT, COMBAT-TRANSITION, L2 계약 §0에 결정 메모 | 회복 hostile 거절·적 진영 회복·재생·경감/회피/게이트 경계 fixture는 E04·E05(§13) |
 | P1-2 피격체·예고·사거리 공통 기하 미확정 | `geometry.js` `inLine` 축별 r 확장(모서리 과잉), `inCone` 중심 각도 기준(가장자리 누락), sweep·grid 단일 r 전제 | §6.12 신설(원칙, 오차 표, 대안 A/B/C 비교, 확정 항목, fixture), S1을 §6.12에 연동, §14 기하 검증 축 | 대안 선택·S1 계약·버전은 E03-C, E04 착수 전 |
 | P1-3 전멸·사망 특수병 source 발동 중지 | `autoFire`는 `alive`만 보고 `hittable`을 보지 않음(684–699), `setHittable`은 grid만 갱신(764), `remove`는 source 종속 예약 halt(`haltActsOf`) | §5 C1 전멸 시 R7~R9 건너뜀·L2 동결, §6.5 전멸·특수병 사망·호위 처리, §4.2-6 종료 뒤 미해소, `setHittable` 방식 폐기 | C1/R7 경계·전멸+보스 처치·사망 특수병 예약 fixture는 E04 |
 | P1-4 손실 집계 단위와 소비 순서 불일치 | port 이벤트에 act·root 없음(247–273), 상태 tick은 `act:null`(408) | §5 소비 barrier 규칙, §7.1 손실 단위(`lossUnit` hit/activation, DoT, 독립 공격), §7.2 `threat` 데이터, S7 `act`·`root` | 단위별 fixture는 E04, 콘텐츠별 `lossUnit`·`threat` 지정은 E03-B/E06 |
 | P1-5 source 귀속·drain 계약과 실제 API 불일치 | emit은 tick만 보강(178), `retire`만 label을 실음(734), snapshot은 이벤트 버퍼를 검사하지 않음 | §6.7 registry + bounded tombstone, §6.5 `retire`는 해제 신호만, §6.8 이중 집계 금지, §4.4 checkpoint 조건 | 제거 후 피해·복구·은퇴·동일 label fixture는 E04 |
 | P1-6 hook·command·checkpoint 원자성과 종료 경계 | v1 §4.3(라운드에서 hook)과 §5 R10(hook) 충돌 | §4.3 명령 phase·원자성·hook은 R10에서만, §4.4 종료·offer·checkpoint 경계 표, §5 R10 순서 | FOLLOW_MAX 초과+종료, bossDown→offer, 복합 명령 일부 거절, checkpoint 직후 복구 fixture는 E04 |
 | D-E03-1~6 | 검토 댓글의 사용자 결정 | §15 결정 표(정본)와 각 반영 절 | — |
+
+### 17.2 재검토 v2 (v3)
+검토 head `53c85c19352859f2ad96abeda28e1bdaf4437aa7`의 R1~R5다.
+
+| 항목 | 확인한 근거 | 반영 | 남은 일·담당 |
+|---|---|---|---|
+| R1 R6 아군 발동이 C1 전멸 검사보다 빠름 | v2 §5에서 R6가 접촉 → 시설 → 스킬 → 표적형을 한 번에 실행한 뒤 C1. legacy는 05 뒤 `wiped`면 06·07 생략 | §5 R6를 R6a(사건·접촉) → C1 → R6b(아군 수동, C1 결과로 재필터, 성공 시에만 자원 소비) → C1b로 분리. R3 게이트 전멸 즉시 R10. 적 투사체·장판의 순서 차이는 대장 후보로 명시 | fixture는 §13 E04 |
+| R2 `raw` 소비와 상태 선택 기준 불일치 | `strongest`(211–229)·`addStatus` refresh(349–360)·`tickStatuses`(399–409)가 상성 후 `amt` 사용 | S7을 spawn `portAffinity`(port 필수, `none`/`l2`)로 바꿔 선택·저장·이벤트·원장을 한 유효값으로. `raw` 폐기. 기본 `l2`라 기존 기대값 불변 | E03-C 승인, E04 구현·fixture |
+| R3 root 정책 소유·한 적중 다중 효과 | rider·onHit가 같은 `hitTarget`에서 여러 port 이벤트 생성(551–560) | §7.1 정책 소유자 = root 능력, 후속 `inherit`/`own`, 단위 키 `hitId`/`root`, DoT는 부여 능력 정책, 대표 provenance. S7에 `hitId`. §6.12 중복 금지를 하위 원 중복 제거로 한정 | 콘텐츠별 지정은 E03-B/E06 |
+| R4 사망 행동 주체·deferred 귀속 수명 | `activate`는 살아 있는 source 요구(775–792), 처치 개체는 step 정리에서 제거, 같은 step `retire` 가능 | §6.13 사건 payload 캡처 + typed 임시 source(spawn→activate→remove), 사건 능력 admission(source 종속 예약 금지), 예산, deferred는 자기완결 payload. barrier는 drain 완료로 끝남(§5) | 귀속·양 진영은 E03-B, E03-C 방식 승인 |
+| R5 복합 명령 누적 검증·구간 전환 | v2 §4.3이 기존 facts로 일괄 검사 | §4.3 트랜잭션(저장점 → 누적 상태로 순차 검증·적용 → 실패 시 도메인·L2 복귀, digest 불변). epoch로 이전 구간 deferred 폐기·기록, R10·command 중 새 사실은 `pendingFacts`(checkpoint 포함) | fixture는 §13 E04 |
