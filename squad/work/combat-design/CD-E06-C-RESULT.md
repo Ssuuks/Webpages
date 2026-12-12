@@ -110,3 +110,10 @@ d61a61c / Actions 48985272129: 303/304, split 실제 사망/2 runner 소환 통�
 - `breward.external{key}`, `bprop:reward-crate`, StageSpec prop `rewardKey` 선택 공급. 실제 보상 확률/상한/대체 정책은 G 소유. 파괴 시 run 내 유일한 prop domain ID를 receipt ID로 사용, `stats.rewards`에 영속화(결과에도 포함), R10 `rewardEarned` fact에 사본 전달. runId+id는 외부 정산 멱등키. 그룹 상자 기존 차단 유지.
 - `claimReward{id,commands}`로 기존 전투 성장 명령(grantTroops/setMods/setWeapon/addSpecial/levelSpecial) 최대 8개를 기존 transact에서 원자 실행. 실패 전체 rollback, 재청구 거절, checkpoint 검증. 무기 교체는 사용자 지양 정책이므로 G에서 공급하지 않음; 계약 자체는 기존 기능 활용 가능. `setMods`로 실제 강화 연결은 G/T 대상. 코인 등의 영구 경제 지급은 G/M01 외부 receipt 소비에서 멱등 정산(현재 BR이 지갑을 소유하지 않음). terminal receipt는 결과 조회, 전투 성장 청구는 live phase만.
 - 이 보완으로 상자 파괴→모드 정책→복합 전투 보상 연결이 가능해짐. 구 `crateNow` 우선순위/랜덤 및 경제를 임의 구현하지 않음. 실제 G01/02 공급·정산·cutover 미연결. 신규 시험은 복합 청구 실패 rollback, 중복, checkpoint 및 R10 hook. CI 확인 전.
+
+### 후속 구현 검증 이력
+- `7ffe9f7` Actions 48989297339 success: 공통 드럼 정책 및 얼음 사망 시험.
+- `c62a727` Actions 48989597651 success: 접근/접촉/복원 시험.
+- `6a65860` Actions 48989857501 job 150681664847 **310/310 PASS**: 복합 보상 원자 청구·중복 거절·restore/R10 hook 포함. 이전 임시 오폭/상자 계약 HOLD 문구는 이 후속 계약으로 대체(실제 모드 공급/경제 정산은 여전히 G/E07).
+- 추가 증거: 실제 근접 폭발 적 피해 및 접촉 중 boss stagger/후퇴 시험 등록; 추가 HEAD CI 확인 필요.
+- DL09, E06 실행 계약 및 FOE-BOARD 수레 행 최신 결정 동기화. 티어 분류 미확정·개별 보스/영웅 스킬 별도 세션, 수치 CD-BAL. 제품 컷오버 및 T 통합/독립 검증 미수행.

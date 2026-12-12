@@ -195,3 +195,20 @@ test('C supply reward policy hook gets a stable receipt and can claim it in R10'
   assert.equal(seen.length,1);assert.equal(b.state().squad.n,106);
   assert.equal(b.state().stats.rewards[0].claimed,true);
 });
+
+test('C drum shot also actually damages nearby enemy, not just squad collateral',()=>{
+  const b=make({props:[{z:2.2,x:0,def:'bprop:drum'}],foes:[{z:3.5,x:0,def:'bfoe:brute'}]},true);
+  const cs=run(b,2);
+  assert.ok(kind(cs,'loss').some(c=>c.cause==='drum'));
+  const r=rec(b,'bfoe:brute')[0];assert.ok(r&&ent(b,r).hp<90);
+});
+test('C production boss stagger is contact-only and pushes away before reapproach',()=>{
+  const far=make({},true);assert.ok(far.command({kind:'enterArena',boss:'bboss:mid-yeti',x:0,dz:6}).ok);
+  assert.ok(!kind(run(far,2),'bossStagger').length);
+  const near=make({},true);assert.ok(near.command({kind:'enterArena',boss:'bboss:mid-yeti',x:0,dz:1.3}).ok);
+  const b=near.state().foes.boss, z0=ent(near,b).z;
+  const cs=run(near,2);
+  assert.ok(kind(cs,'bossStagger').length);assert.ok(ent(near,b).z>z0+1);
+  assert.ok(near.state().foes.boss.stun>near.state().clock.t);
+  const copy=restoreBattle({checkpoint:near.checkpoint(),content:C});assert.equal(near.digest(),copy.digest());
+});
