@@ -16,9 +16,12 @@ const contact = { coefficient: 1, period: { value: 1, unit: 'Sec' }, range: { va
   targeting: { mode: 'target', select: 'nearest' }, filter: 'hostile', volley: { count: 1, spreadDeg: 0 },
   burst: { count: 1, interval: { value: 0, unit: 'Sec' } }, shape: { kind: 'single' },
   delivery: { kind: 'instant' }, attackType: 'l2attack:light', effects: ['l2effect:direct'] };
-const C = await assembleBattleContent({ profile: 'product', l2: structuredClone([...common, ...l2, def('l2ability','ab-contact',contact)]),
+const C = await assembleBattleContent({ profile: 'product', l2: structuredClone([...common, ...l2, def('l2ability','ab-contact',contact),def('l2ability','ab-saw',contact)]),
   battle: structuredClone([...battle, ...weapons.map(w => def('bsquad','ab-' + w,{ ...squad, start: 1, weapon: 'bweapon:' + w })),
     def('bfoe','ab-target',{ label:'target', defense:'human', hp:1e5, r:0.35, speed:0, attack:1, contact:{ ability:'l2ability:ab-contact', reach:1.2 } }),
+    def('bsquad','ab-saw-test',{...squad,start:20,death:{...squad.death,chance:1}}),
+    def('bpolicy','ab-saw',{ability:'l2ability:ab-saw',lossUnit:'hit',threat:'normal',cause:'saw'}),
+    def('bfoe','ab-saw',{ label:'saw-test', defense:'human', hp:1e5, r:0.35, speed:2, attack:8, contact:{ ability:'l2ability:ab-saw', reach:1.2 } }),
     def('bfoe','ab-wide',{ label:'target', defense:'human', hp:1e5, r:1, speed:0, attack:1, contact:{ ability:'l2ability:ab-contact', reach:1.2 } }),
     def('bfoe','ab-contact',{ label:'contact', defense:'human', hp:1e5, r:0.35, speed:2, attack:5, contact:{ ability:'l2ability:ab-contact', reach:1.2 } })]),
   affinity: AFFINITY_ID, descriptor: { app:'squad-ar-test', fixture:'cd-e06-ab' } });
@@ -145,4 +148,16 @@ test('AB09 all seven ammo coexist; pierce and shock actually hit distinct target
   assert.ok(arc.hits>0 && arc.damage>0,'shock must actually damage a neighbour');
   assert.equal(arc.activations,direct.hits,'one nonrecursive shock cast per direct hit');
   assert.ok(arc.hits<=arc.activations);
+});
+
+test('AB10 saw loss guard preserves special at identical first loss',()=>{
+  const o={squad:'bsquad:ab-saw-test',stage:{foes:[{z:1.5,x:0,def:'bfoe:ab-saw'}]},loadout:{specials:['bspecial:sniper']}};
+  const plain=make(o), protectedRun=make(o);
+  assert.ok(mod(protectedRun,'saw-special-guard').ok);
+  for(const bt of [plain,protectedRun]) for(let i=0;i<120&&!bt.state().squad.ledger.lost;i++) run(bt,1);
+  const a=plain.state().squad,b=protectedRun.state().squad;
+  assert.ok(a.ledger.byCause.saw.lost>=4);
+  assert.equal(a.n,b.n);
+  assert.equal(a.sp.length,0);
+  assert.equal(b.sp.length,1);
 });
