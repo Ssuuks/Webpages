@@ -5,6 +5,7 @@ import { l2, battle, bindings } from '../../assets/catalog/battle-allies.js';
 import { assembleBattleContent, shotAttackOf, shotTierOf, variantId } from '../../assets/battle/content.js';
 import { radiusOf } from '../../assets/battle/squad.js';
 import { createBattle, restoreBattle } from '../../assets/battle/runtime.js';
+import { createL2Session, restoreL2Session } from '../../assets/battle/l2/engine.js';
 
 const weapons = ['rifle','shotgun','marksman'];
 const specials = ['medic','sniper','rocket','flame'];
@@ -23,7 +24,9 @@ const C = await assembleBattleContent({ profile: 'product', l2: structuredClone(
     def('bpolicy','ab-saw',{ability:'l2ability:ab-saw',lossUnit:'hit',threat:'normal',cause:'saw'}),
     def('bfoe','ab-saw',{ label:'saw-test', defense:'human', hp:1e5, r:0.35, speed:2, attack:8, contact:{ ability:'l2ability:ab-saw', reach:1.2 } }),
     def('bfoe','ab-wide',{ label:'target', defense:'human', hp:1e5, r:1.5, speed:0, attack:1, contact:{ ability:'l2ability:ab-contact', reach:1.2 } }),
-    def('bfoe','ab-contact',{ label:'contact', defense:'human', hp:1e5, r:0.35, speed:2, attack:5, contact:{ ability:'l2ability:ab-contact', reach:1.2 } })]),
+    def('bfoe','ab-contact',{ label:'contact', defense:'human', hp:1e5, r:0.35, speed:2, attack:5, contact:{ ability:'l2ability:ab-contact', reach:1.2 } }),
+    def('bhero','ab-ammo-fixture',{label:'fixture',chargeMax:1,cost:1,chargePerSec:1,cd:1,passive:[{mod:'bmod:ally-eutteum-knockback'}],actions:[{kind:'timedModifier',mod:'bmod:ally-eutteum-knockback-specials',duration:2}]}),
+    def('bsupport','ab-ammo-fixture',{label:'fixture',chargeMax:1,cost:1,chargePerSec:1,cd:1,passive:[{mod:'bmod:ally-eutteum-knockback-sniper'}]})]),
   affinity: AFFINITY_ID, descriptor: { app:'squad-ar-test', fixture:'cd-e06-ab' } });
 const W = w => C.battle.require('bweapon','bweapon:' + w).data;
 const make = (o={}) => createBattle({ content:C, config:{ runId:'e06ab', seed:7, squad:o.squad ?? 'bsquad:main',
@@ -78,7 +81,7 @@ for(const s of specials) test('AB03 special growth ' + s, () => {
 });
 test('AB04 profile and independent riders execute with actual body',()=>{
   const bt=make({stage:{foes:[post]}});
-  assert.ok(mod(bt,'ammo-pierce','ammo-shock','ammo-frost','ammo-acid','ammo-rapid','ammo-burst','ammo-cure').ok);
+  assert.ok(mod(bt,'ammo-pierce','ammo-shock','ammo-frost','ammo-acid','ammo-rapid','ammo-burst','ammo-execute').ok);
   run(bt,120);
   assert.equal(body(bt).profile,'pierce');
   const sl=slot(bt,body(bt).l2);
@@ -86,7 +89,7 @@ test('AB04 profile and independent riders execute with actual body',()=>{
   assert.ok(sl.riders.includes('l2effect:ally-frost'));
   assert.ok(sl.riders.includes('l2effect:ally-acid'));
   assert.ok(sl.riders.includes('l2effect:ally-burst'));
-  assert.ok(sl.riders.includes('l2effect:ally-cure'));
+  assert.ok(sl.riders.includes('l2effect:ally-execute'));
   const cp=bt.checkpoint(), copy=restoreBattle({checkpoint:structuredClone(cp),content:C});
   for(let i=0;i<30;i++){bt.step({dir:0});copy.step({dir:0});assert.equal(copy.digest(),bt.digest());}
 });
@@ -137,7 +140,7 @@ test('AB09 all seven ammo coexist; pierce and shock actually hit distinct target
   // Two broad on-axis targets and a nearby off-axis recipient of shock.
   const foes=[{...post,z:12,def:'bfoe:ab-wide'},{...post,x:1.8,z:13},{...post,z:15,def:'bfoe:ab-wide'}];
   const bt=make({stage:{foes},squad:'bsquad:ab-rifle'});
-  assert.ok(mod(bt,'ammo-pierce','ammo-shock','ammo-burst','ammo-rapid','ammo-frost','ammo-acid','ammo-cure').ok);
+  assert.ok(mod(bt,'ammo-pierce','ammo-shock','ammo-burst','ammo-rapid','ammo-frost','ammo-acid','ammo-execute').ok);
   run(bt,240);
   const b=body(bt), sl=slot(bt,b.l2), stats=bt.l2view().ledger()[b.l2], log=stats.byAbility;
   assert.equal(b.profile,'pierce');
@@ -210,4 +213,60 @@ for(const kind of ['sniper','rocket']) test('AB13 '+kind+' entity-target executi
   run(bt,360);
   const stat=flameStat(bt);
   assert.ok(stat.activations>0&&stat.damage>0,JSON.stringify(stat));
+});
+
+
+test('HR-AMMO1 general pool replacement and private knockback modules, no commands or forged restore',()=>{
+  assert.ok(bindings['ammo:execute']);
+  assert.equal(bindings['ammo:cure'],undefined);
+  assert.equal(Object.keys(bindings).filter(k=>k.startsWith('ammo:')).length,7);
+  assert.ok(!Object.keys(bindings).some(k=>/knockback/.test(k)));
+  const bt=make({loadout:{hero:'bhero:ab-ammo-fixture',supports:['bsupport:ab-ammo-fixture'],specials:['bspecial:sniper','bspecial:rocket','bspecial:medic']}});
+  const [sniper,rocket,medic]=bt.state().forces.sources;
+  const kb='l2effect:ally-knockback';
+  assert.ok(slot(bt,body(bt).l2).riders.includes(kb));
+  assert.ok(slot(bt,sniper.l2).riders.includes(kb));
+  assert.ok(!slot(bt,rocket.l2).riders.includes(kb));
+  assert.ok(!slot(bt,medic.l2).riders.includes(kb));
+  const before=bt.digest();
+  for(const k of ['eutteum-knockback','eutteum-knockback-specials','eutteum-knockback-sniper']) assert.equal(mod(bt,k).reason,'kit-only-mod');
+  assert.equal(bt.digest(),before);
+  run(bt,62,{skill:true});
+  assert.ok(slot(bt,rocket.l2).riders.includes(kb));
+  assert.equal(slot(bt,sniper.l2).riders.filter(x=>x===kb).length,1);
+  assert.ok(!slot(bt,medic.l2).riders.includes(kb));
+  const copy=restoreBattle({content:C,checkpoint:bt.checkpoint()});
+  run(bt,150);run(copy,150);assert.equal(bt.digest(),copy.digest());
+  assert.ok(!slot(bt,rocket.l2).riders.includes(kb));
+  const tampered=structuredClone(bt.checkpoint());
+  tampered.mods.push({mod:'bmod:ally-eutteum-knockback',owner:'cmd',src:'test:forged',lv:1,left:null,uses:null});
+  assert.throws(()=>restoreBattle({content:C,checkpoint:tampered}),/kit-only/);
+});
+test('HR-AMMO2 actual execute and knockback effects, label/HP/boss protection and deterministic replay',()=>{
+  const spec=(label,team,hp,extra={})=>({label,team,defense:'human',vitals:'hp',hp,maxHp:100,x:0,z:team==='ally'?0:3,r:0.3,attack:1,attackSpeed:1,moveSpeed:0,killable:true,displaceable:true,hittable:true,guidance:'none',abilities:[],reactions:[],...extra});
+  const create=(label,hp,rider,seed=1,extra={})=>{
+    const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed});
+    const target=s.spawn(spec(label,'enemy',hp,extra));
+    const src=s.spawn(spec('test','ally',100,{abilities:[{ability:'l2ability:ab-contact',auto:false,riders:[rider]}]}));
+    // contact range 2m plus target radius; bring target into range.
+    s.move(target,0,1.5);
+    return {s,target,src};
+  };
+  const fire=x=>{assert.ok(x.s.activate(x.src,'l2ability:ab-contact',{targetId:x.target}).ok);return x.s.drainEvents();};
+  const exec='l2effect:ally-execute', kb='l2effect:ally-knockback';
+  const low=create('foe',11,exec);assert.ok(fire(low).some(x=>x.type==='kill'&&x.cause==='execute'));
+  for(const [label,hp,extra] of [['foe',30,{}],['boss',5,{killable:false,displaceable:false}],['prop',5,{}]]){
+    const x=create(label,hp,exec,1,extra);assert.ok(!fire(x).some(e=>e.type==='kill'));assert.ok(x.s.entity(x.target).alive);
+  }
+  let seen=0;
+  for(let seed=1;seed<=128;seed++){
+    const x=create('foe',100,kb,seed), y=restoreL2Session({catalog:C.l2,snapshot:x.s.snapshot()});
+    const ev=fire(x);assert.ok(y.activate(x.src,'l2ability:ab-contact',{targetId:x.target}).ok);assert.deepEqual(y.drainEvents(),ev);
+    assert.equal(x.s.digest(),y.digest());
+    if(ev.some(e=>e.type==='displace')) {seen++;assert.ok(x.s.entity(x.target).z>1.5);}
+    for(const label of ['boss','prop']){
+      const q=create(label,100,kb,seed);assert.ok(!fire(q).some(e=>e.type==='displace'));
+    }
+  }
+  assert.ok(seen>0,'actual knockback must occur');
 });

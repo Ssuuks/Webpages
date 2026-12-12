@@ -49,8 +49,10 @@ export const l2 = [
   ability('shock-arc', { ...atk('rifle'), coefficient: 0.4, range: M(2), targeting: near('target') }, 'AMMO'),
   effect('burst', { op: { kind: 'cast', ability: A('burst-splash') } }, 'AMMO'),
   ability('burst-splash', { ...atk('heavy'), coefficient: 0.35, range: M(1), targeting: { mode: 'self' }, shape: circle(1) }, 'AMMO'),
-  // Kill rider on the body returns an outstanding loss; it cannot create a soldier.
-  effect('cure', { trigger: 'kill', to: 'self', chance: 0.1, op: { kind: 'hp', mode: 'heal', basis: 'flat', factor: 1 } }, 'AMMO'),
+  // CD-HR: ordinary ammo replaces cure. Only actual foe bodies below the post-hit HP threshold; never bosses, gates or props.
+  effect('execute', { targetLabels: ['foe'], op: { kind: 'execute' }, when: { kind: 'compare', metric: { kind: 'hp-ratio' }, op: 'lte', value: 0.1 } }, 'AMMO'),
+  // Eutteum-only reusable effect: chance and per-target cooldown are provisional balance inputs, not engine constants.
+  effect('knockback', { targetLabels: ['foe'], chance: 0.1, op: { kind: 'displace', distance: M(1) }, limit: { targetCooldown: S(0.4) } }, 'HEROES'),
   effect('crit', { chance: 0.05, op: damage('unit', 1) }, 'PETS'),
   effect('push', { op: { kind: 'displace', distance: M(2) } }, 'HEROES'),
   effect('stun', { op: { kind: 'restrict', move: true, attack: true }, ...status(0.4) }, 'HEROES'),
@@ -75,7 +77,7 @@ export const l2 = [
 ];
 const shotTable = [1,4,9,16,25,36,49,64,81,100].map((from, i) => ({ from, shots: i + 3 }));
 const shotAttack = [{ n: 1, value: 1 }, { n: 100, value: 2 }, { n: 1000, value: 4 }, { n: 9999, value: 8 }];
-const mod = (key, effects, anchor) => def('bmod', 'ally-' + key, { label: key, maxLv: 1, effects }, anchor);
+const mod = (key, effects, anchor, extra = {}) => def('bmod', 'ally-' + key, { label: key, maxLv: 1, effects, ...extra }, anchor);
 const val = (kind, value, extra = {}) => ({ kind, value: [value], ...extra });
 const power = (v, src = ['body']) => val('attack.mul', v, { src });
 const rider = key => ({ kind: 'attack.rider', ids: [E(key)], src: ['body'] });
@@ -112,7 +114,11 @@ export const battle = [
   mod('ammo-frost', [rider('frost')], 'AMMO'),
   mod('ammo-shock', [rider('shock')], 'AMMO'),
   mod('ammo-acid', [rider('acid')], 'AMMO'),
-  mod('ammo-cure', [rider('cure')], 'AMMO'),
+  mod('ammo-execute', [rider('execute')], 'AMMO'),
+  // Private kit modules: no general ammo binding and no command/card/relic acquisition.
+  mod('eutteum-knockback', [rider('knockback')], 'HEROES', { kitOnly: true }),
+  mod('eutteum-knockback-specials', [{ kind: 'attack.rider', ids: [E('knockback')], src: ['special'], targetIds: ['bspecial:sniper','bspecial:rocket','bspecial:flame'] }], 'HEROES', { kitOnly: true }),
+  mod('eutteum-knockback-sniper', [{ kind: 'attack.rider', ids: [E('knockback')], src: ['special'], targetIds: ['bspecial:sniper'] }], 'HEROES', { kitOnly: true }),
   special('medic', '의무병', 'heal'),
   special('sniper', '저격수', 'snipe', 'highestHp'),
   special('rocket', '로켓병', 'rocket', 'densest'),
@@ -157,7 +163,7 @@ export const battle = [
 ];
 export const bindings = Object.fromEntries([
   ...guns.map(g => ['weapon:' + g.key, ['bweapon:' + g.key, A('gun-' + g.key), ...profiles.map(p => A('gun-' + g.key + '-' + p))]]),
-  ...['pierce','burst','rapid','frost','shock','acid','cure'].map(key => ['ammo:' + key, [B('ammo-' + key)]]),
+  ...['pierce','burst','rapid','frost','shock','acid','execute'].map(key => ['ammo:' + key, [B('ammo-' + key)]]),
   ...['medic','sniper','rocket','flame'].map(key => ['special:' + key, ['bspecial:' + key, A('special-' + key)]]),
   ...['mungchi','bori','nabi','fox','penguin','cat','sprite','newt','puppy'].map(key => ['kit:' + key, ['bhero:' + key]]),
   ...['fox','penguin','cat','sprite','newt','mungchi','bori','nabi'].map(key => ['support:' + key, ['bsupport:' + key]]),
