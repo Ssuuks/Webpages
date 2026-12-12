@@ -123,3 +123,6 @@ d61a61c / Actions 48985272129: 303/304, split 실제 사망/2 runner 소환 통�
 - Battle rules 5/schema 3, state version 4 및 L2 계약 그대로. 분류는 catalog 정본에서 registry.def를 통해 읽고 신규 상태에 복제하지 않는다. 기존 fixture는 선택 필드 미등록 허용(0 fallback), C 생산 정의 전체 검증.
 - highestTier: tier desc, priority desc, 거리 asc, id asc. valueTarget: priority desc, 거리 asc, id asc. 사거리/필터/시설 표식 기존 우선 조건 유지. 기존 4개 정책과 production loadout 선택값은 그대로. BA 무기/특수병/kit와 BD 시설 공통 참조. 현재 점수는 정적, 거리·HP의 동적 가중합이나 AI mode 선택은 미래 #332.
 - 검증: C 단위시험 및 경량 CI에서 schema 범위/유형/누락/중복, 생산 분류 및 유일 점수, 실제 표적 피해, 사거리/동점/restore 및 기존 정책 회귀 확인. PR 결과를 근거로 판정.
+
+### #334 독립 리뷰 P1 — 지점형 사거리
+- 지점형 skill/support/facility는 중심이 range 안인 후보만 순위 비교. 개체 지정/자기/전방의 기존 body reach 유지. 시설 markFirst도 같은 필터 적용. 신규 TARGET06~08: 14m/14.75m 경계, 두 우선순위+nearest, 실제 발동/복구 및 사거리 밖 표식 무시. 최종 실행 증거는 PR 본문 참조.

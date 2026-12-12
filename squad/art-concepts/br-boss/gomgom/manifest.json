@@ -156,12 +156,90 @@
       "sceneIDs": [],
       "visibility": "authoring-only",
       "spoiler": "C1-safe visual only; no Haru face, voice, survival, human form, boundary, mirror, or first-core reveal",
-      "reviewStatus": "user adopted after revisions: matte button eyes, uncanny ordinary mascot pose, and near-monster King form with no visible interior",
-      "adoptionStatus": "adopted_by_user",
+      "reviewStatus": "previously adopted comparison board; superseded by adopted standalone general v02 and king v02, retained for history",
+      "adoptionStatus": "superseded_representative_design",
       "deliveryStatus": "ordinary/near-monster King comparison board only; no standalone boss production art or runtime mapping",
+      "productApplied": false
+    },
+    {
+      "assetId": "br_bv_gomgom_boss_general_v02",
+      "character": "gomgom",
+      "productId": "park",
+      "purpose": "ordinary boss standalone representative concept",
+      "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-v02.webp",
+      "convertedPath": "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-v02.webp",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "bytes": 427710,
+      "sha256": "6a398cc7bc0b8e0349fefb6d0025009e5b61982bdadcb8828baf8557458c82b0",
+      "gitBlobSha": "5439fe7acd911ae5a2d5f4602edee95db4fcddee",
+      "originalPath": "generated_images/exec-53ad452b-f835-4a9e-aa02-d7e789293df0.png",
+      "originalBytes": 2424185,
+      "originalSha256": "f9bbdf23878a5a9345d08f385f2cf84e071afc81d6630088d5fc7a272faaf723",
+      "originalStatus": "full-resolution ImageGen PNG retained outside GitHub PR",
+      "convertedStatus": "WebP quality 95; decoded and SHA-256 verified locally",
+      "sourceStatus": "new ImageGen standalone illustration; existing approved identity preserved",
+      "appearanceReference": [
+        "squad/art-concepts/br-boss/gomgom/gomgom-normal-mascot-v01.webp",
+        "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-king-v01.webp"
+      ],
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "cute fixed sewn smile, matte button eyes, subtle head tilt",
+      "pose": "compact symmetrical short limbs, waving",
+      "props": [],
+      "outfit": "caramel plush, cream muzzle, pink bow tie, heart patch, localized purple stitches",
+      "sceneIDs": [],
+      "visibility": "authoring-only",
+      "spoiler": "C1-safe; opaque closed costume, no human identity or exposed interior",
+      "reviewStatus": "2026-12-12 user explicitly adopted latest redesign",
+      "adoptionStatus": "adopted_by_user",
+      "deliveryStatus": "standalone representative concept only; not production sprite or runtime mapping",
+      "productApplied": false
+    },
+    {
+      "assetId": "br_bv_gomgom_boss_king_v02",
+      "character": "gomgom",
+      "productId": "park",
+      "purpose": "king boss standalone representative concept",
+      "path": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+      "convertedPath": "squad/art-concepts/br-boss/gomgom/gomgom-boss-king-v02.webp",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "bytes": 590416,
+      "sha256": "0e47ab8959eed6ad284e6ce65365af732ff8565477c3ccef8c0467d5903979c2",
+      "gitBlobSha": "0b34bb69025a7dd710495daaf508c751bea067f0",
+      "originalPath": "generated_images/exec-ce8880fd-5298-436f-bed8-4a25ffab12f1.png",
+      "originalBytes": 2889801,
+      "originalSha256": "070131768bca86dd0c41cb0ca5515b5a9f5729653593a1b3b42b6aee928416c6",
+      "originalStatus": "full-resolution ImageGen PNG retained outside GitHub PR",
+      "convertedStatus": "WebP quality 95; decoded and SHA-256 verified locally",
+      "sourceStatus": "new ImageGen standalone illustration; existing approved identity preserved",
+      "appearanceReference": [
+        "squad/art-concepts/br-boss/gomgom/gomgom-normal-mascot-v01.webp",
+        "squad/art-concepts/br-boss/gomgom/gomgom-boss-general-king-v01.webp"
+      ],
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "fixed stitched grin and matte buttons",
+      "pose": "massive hunched distorted plush body, extreme asymmetry and floor-dragging arm",
+      "props": [
+        "sewn felt star rosette"
+      ],
+      "outfit": "closed opaque caramel plush, cream muzzle, pink bow, heart patch, localized purple stitching",
+      "sceneIDs": [],
+      "visibility": "authoring-only",
+      "spoiler": "C1-safe; closed opaque plush, no human identity or exposed interior",
+      "reviewStatus": "2026-12-12 user explicitly adopted latest redesign",
+      "adoptionStatus": "adopted_by_user",
+      "deliveryStatus": "standalone representative concept only; not production sprite or runtime mapping",
       "productApplied": false
     }
   ],
   "hold": [],
-  "conceptStatus": "normal mascot, ordinary boss, and king boss representative designs adopted by user; production application remains pending"
+  "conceptStatus": "normal mascot v01 retained; standalone general v02 and king v02 adopted; former comparison board historical; production application pending"
 }
