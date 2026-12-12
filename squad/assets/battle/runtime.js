@@ -1,0 +1,499 @@
+// CD-E04 BR — Battle Runtime (CD-E03 §3~5, §6.1~6.10, §6.13, §10). Session create/restore, the fixed tick order
+// R0..R10 with consumption barriers C1/C1b/C2/C3/follow-up rounds/R10, typed atomic commands, checkpoints.
+// Owns clock/phase/epoch, rng streams, domain ids, registry/tombstones, deferred/pendingFacts, stats and the L2 handle.
+// Domain modules (BS/BA/BE/BF/BD) never import each other; BR calls them in order with one ctx. Not wired into the
+// product: core.js/step.js/state.js (B01~05) are untouched until E07.
+import { DT, ValidationError, requireUint32 } from '../kernel/contracts.js';
+import { hash } from '../kernel/hash.js';
+import { keyedRng } from '../kernel/rng.js';
+import { createL2Session, restoreL2Session } from './l2/engine.js';
+import { BATTLE_RULES_VERSION, variantId, shotTierOf, admitSwap } from './content.js';
+import * as BS from './squad.js';
+import * as BA from './forces.js';
+import * as BE from './foes.js';
+import * as BF from './field.js';
+import * as BD from './facilities.js';
+import { buildView, freezeCues } from './projection.js';
+
+export const BATTLE_STATE_VERSION = 1;
+/** Follow-up rounds per tick after C3 (§5 R8, provisional). Remaining follow-ups go to deferred[]. */
+export const FOLLOW_MAX = 4;
+/** Event activations per tick (deferred at R6a + follow-up rounds; §6.13 budget, provisional). */
+export const EVENT_BUDGET = 16;
+/** deferred[] bound; overflow is dropped and counted (diagnostics), never grows without bound. */
+export const MAX_DEFERRED = 256;
+const PHASES = ['run', 'arena', 'offer', 'won', 'lost', 'aborted'];
+const TERMINAL = new Set(['won', 'lost', 'aborted']);
+const FACT_ORDER = ['arenaEnter', 'segmentEnd', 'bossDown', 'offerOpen'];
+/** Event types whose source is attributed through registry/tombstone (§6.5). */
+const ATTRIBUTED = new Set(['damage', 'heal', 'kill', 'port']);
+const COMMANDS = {
+  choose: ['offer'], grantTroops: ['run', 'arena', 'offer'], setWeapon: ['run', 'arena', 'offer'], addSpecial: ['run', 'arena', 'offer'],
+  beginSegment: ['run', 'offer'], enterArena: ['run', 'offer'], abort: ['run', 'arena', 'offer'], openOffer: ['run', 'arena'],
+  // Closed set from §4.3; these are E05 (no modifier pipeline / front / special levels yet) and reject explicitly.
+  setMods: [], setFront: [], levelSpecial: [], reroll: [],
+};
+const bad = (f, m) => { throw new ValidationError(f, m); };
+const STATE_KEYS = ['clock', 'squad', 'field', 'foes', 'forces', 'raidFac', 'mods', 'mode', 'stats', 'rng', 'nextId', 'deferred', 'pendingFacts', 'registry', 'tombstones', 'diagnostics'].sort().join(',');
+class Reject extends Error { constructor(reason) { super(reason); this.reason = reason; } }
+const reject = r => { throw new Reject(r); };
+
+function canonical(v) {
+  if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
+  return JSON.stringify(v);
+}
+function assertFinite(v, path) {
+  if (typeof v === 'number') { if (!Number.isFinite(v)) bad(path, 'non-finite value'); return; }
+  if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) assertFinite(x, path + '.' + k);
+}
+const clone = v => JSON.parse(JSON.stringify(v));
+const deepFreeze = v => { if (v && typeof v === 'object' && !Object.isFrozen(v)) { Object.freeze(v); for (const x of Object.values(v)) deepFreeze(x); } return v; };
+
+// ---------------- config admission ----------------
+function defOf(content, id, ns) {
+  if (typeof id !== 'string' || !id.startsWith(ns + ':')) bad('config', 'expected ' + ns + ' id, got ' + id);
+  const d = content.battle.get(ns, id);
+  if (!d) bad('config', 'unknown ' + id);
+  return d.data;
+}
+function admitConfig(c, content) {
+  if (!c || typeof c !== 'object') bad('config', 'object required');
+  if (typeof c.runId !== 'string' || !c.runId) bad('config.runId', 'nonempty string');
+  requireUint32(c.seed, 'config.seed');
+  const sq = defOf(content, c.squad, 'bsquad');
+  const s = c.stage;
+  if (!s || typeof s !== 'object') bad('config.stage', 'object required');
+  if (!(s.speed >= 0)) bad('config.stage.speed', 'nonnegative');
+  const sorted = (list, f) => { if (!Array.isArray(list)) bad(f, 'array'); list.forEach((x, i) => { if (!Number.isFinite(x.z) || (i && x.z < list[i - 1].z)) bad(f, 'sorted by z'); }); };
+  sorted(s.rows, 'config.stage.rows'); sorted(s.foes, 'config.stage.foes'); sorted(s.props, 'config.stage.props');
+  for (const r of s.rows) for (const cell of r.cells) if (!['add', 'mul', 'div', 'unit'].includes(cell.op) || !Number.isFinite(cell.value) || !(cell.x1 >= cell.x0) || (cell.op === 'div' && !(cell.value > 0))) bad('config.stage.rows', 'gate cell');
+  for (const f of s.foes) { defOf(content, f.def, 'bfoe'); if (!Number.isFinite(f.x)) bad('config.stage.foes', 'x'); }
+  for (const p of s.props) { defOf(content, p.def, 'bprop'); if (!Number.isFinite(p.x)) bad('config.stage.props', 'x'); }
+  // §6.1: the activation window must cover the longest allied reach so dormant bodies never hide a hittable target.
+  const w = defOf(content, sq.weapon, 'bweapon'), range = content.l2.require('l2ability', BA.bodyAbility(w, 1)).data.range.value;
+  if (!s.window || !(s.window.ahead >= range) || !(s.window.back >= 0)) bad('config.stage.window', 'ahead >= body range and back >= 0');
+  if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad('config.stage.arenaZ', 'finite');
+  const m = c.mode;
+  if (!m || !['boss', 'distance', 'none'].includes(m.win) || (m.win === 'distance' && !Number.isFinite(m.endZ))) bad('config.mode', 'win boss|distance(endZ)|none');
+  const l = c.loadout;
+  if (!l || !Array.isArray(l.specials) || !Array.isArray(l.facilities) || !Number.isSafeInteger(l.specialCap) || l.specialCap < 0) bad('config.loadout', 'specials/facilities/specialCap');
+  if (l.specials.length > l.specialCap) bad('config.loadout.specials', 'exceeds specialCap');
+  l.specials.forEach(k => defOf(content, k, 'bspecial'));
+  l.facilities.forEach(f => { defOf(content, f.def, 'bfacility'); if (!Number.isFinite(f.x) || !Number.isFinite(f.z)) bad('config.loadout.facilities', 'x/z'); });
+  if (l.hero !== undefined) defOf(content, l.hero, 'bhero');
+  return deepFreeze(clone(c));
+}
+function admitContent(content) {
+  if (!content || !content.identity || !content.l2 || !content.battle) bad('content', 'assembled BattleContent with identity required (assembleBattleContent)');
+  if (content.l2.profile !== 'product' || content.battle.profile !== 'product') bad('content.profile', 'product profile required');
+}
+
+// ---------------- session ----------------
+export function createBattle({ config, content, ports = {} }) {
+  admitContent(content);
+  const cfg = admitConfig(config, content);
+  const sqDef = defOf(content, cfg.squad, 'bsquad');
+  const rng = name => ({ rs: keyedRng(cfg.seed, 'battle:' + name).rs });
+  const st = {
+    clock: { tick: 0, t: 0, phase: 'run', endT: 0, cause: null, epoch: 0 },
+    squad: BS.createSquad(sqDef, 0, 0),
+    field: BF.createField(), foes: BE.createFoes(), forces: { body: null, hero: null, sources: [] }, raidFac: { list: [] },
+    mods: [], mode: { offer: null, reached: false }, stats: { damage: {}, kills: {}, healing: {}, events: 0 },
+    rng: { ai: rng('ai'), field: rng('field'), squad: rng('squad') }, nextId: 1, deferred: [], pendingFacts: [], registry: {}, tombstones: {},
+    diagnostics: { droppedDeferred: 0, saturated: 0, ignoredTerminalCmds: 0, hookRejected: 0, rootFallback: 0 },
+  };
+  const l2 = createL2Session({ catalog: content.l2, affinity: content.affinity, seed: keyedRng(cfg.seed, 'battle:l2').rs });
+  const rt = runtime(cfg, content, st, l2, ports);
+  rt.init();
+  return rt.api;
+}
+export function restoreBattle({ checkpoint: cp, content, ports = {} }) {
+  admitContent(content);
+  if (!cp || cp.v !== BATTLE_STATE_VERSION || cp.battleRules !== BATTLE_RULES_VERSION) bad('checkpoint.v', 'unsupported battle checkpoint/rules version');
+  if (canonical(cp.contentIdentity) !== canonical(JSON.parse(JSON.stringify(content.identity)))) bad('checkpoint.contentIdentity', 'content identity mismatch; not restorable');
+  assertFinite(cp, 'checkpoint');
+  const cfg = admitConfig(cp.config, content);
+  const { v, battleRules, contentIdentity, config, l2: snap, ...rest } = clone(cp);
+  const keys = Object.keys(rest).sort().join(',');
+  if (keys !== STATE_KEYS) bad('checkpoint', 'state keys ' + keys);
+  const l2 = restoreL2Session({ catalog: content.l2, snapshot: snap });
+  const rt = runtime(cfg, content, rest, l2, ports);
+  rt.verify();
+  return rt.api;
+}
+
+function runtime(cfg, content, st0, l20, ports) {
+  const S = { st: st0, l2: l20 };
+  let busy = false, broken = null, cues = [], tickFacts = [], followups = [], eventsThisTick = 0, result = null;
+  const sqDef = defOf(content, cfg.squad, 'bsquad');
+  const nsOf = id => id.slice(0, id.indexOf(':'));
+  const ctx = {
+    get st() { return S.st; }, get l2() { return S.l2; }, cfg, content,
+    def: id => content.battle.require(nsOf(id), id).data,
+    newId: () => S.st.nextId++,
+    link: (l2id, rec) => { S.st.registry[l2id] = rec; },
+    drop: l2id => { S.l2.remove(l2id); tomb(l2id); },
+    cue: c => cues.push(c),
+  };
+  function tomb(l2id) { const r = S.st.registry[l2id]; if (r) { S.st.tombstones[l2id] = r; delete S.st.registry[l2id]; } }
+  const roleRec = id => S.st.registry[id] ?? S.st.tombstones[id] ?? fault('attribution: unknown source ' + id);
+  function fault(msg) { broken = msg; throw new Error('battle runtime fault: ' + msg); }
+  const policyOf = ab => content.policies[ab];
+
+  // ---------- barrier: drain -> distribute -> domain removals -> drain again (exactly once per event) ----------
+  function barrier(post) {
+    let first = true;
+    for (let guard = 0; guard < 64; guard++) {
+      const evs = S.l2.drainEvents();
+      if (evs.length) distribute(evs);
+      if (first && post) { first = false; post(); continue; }
+      if (!evs.length) return S.st.squad.wiped;
+    }
+    fault('barrier did not settle');
+  }
+  function distribute(evs) {
+    const st = S.st, body = st.forces.body, sq = st.squad;
+    const abOf = new Map(), roles = [];
+    // Pass 1: attribution in event order (registry, else tombstone) and the local act -> ability map.
+    for (const ev of evs) {
+      if (ev.act != null && ev.ab) abOf.set(ev.act, ev.ab);
+      roles.push(ATTRIBUTED.has(ev.type) ? roleRec(ev.src) : null);
+    }
+    // Loss units (§7.1): squad port damage grouped inside this barrier only, ordered by first event.
+    const units = new Map();
+    evs.forEach((ev, i) => {
+      if (ev.type !== 'port' || ev.mode !== 'damage' || !body || ev.tgt !== body.l2) return;
+      let key, pol;
+      if (ev.hitId === null && ev.act === null) { key = 's:' + i; pol = policyOf(ev.ab); }
+      else {
+        let rootAb = ev.root === ev.act ? ev.ab : abOf.get(ev.root);
+        // A delayed follow-up (its root activated in an earlier barrier) falls back to its own policy (recorded).
+        if (rootAb === undefined) { st.diagnostics.rootFallback++; rootAb = ev.ab; }
+        const rp = policyOf(rootAb), fp = ev.root !== ev.act ? policyOf(ev.ab) : null;
+        if (fp && fp.lossUnit === 'own') { key = 'a:' + ev.act; pol = fp; }
+        else { pol = rp; key = (rp?.lossUnit === 'activation') ? 'r:' + ev.root : ev.hitId !== null ? 'h:' + ev.hitId : 'a:' + ev.act; }
+      }
+      const u = units.get(key);
+      if (u) u.amount += ev.amount;
+      else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role });
+    });
+    for (const u of units.values()) {
+      if (sq.wiped) break;
+      const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad);
+      cues.push({ kind: 'loss', amount: r.real, cause: u.cause, role: u.role, unit: u.unitKey });
+      for (const o of r.deaths) { BA.dropSpecial(ctx, o); cues.push({ kind: 'specialLost', order: o }); }
+    }
+    if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) { BA.dropSpecial(ctx, o); cues.push({ kind: 'specialLeft', order: o }); }
+    evs.forEach((ev, i) => {
+      const who = roles[i];
+      if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef); }
+      else if (ev.type === 'damage') { const k = who.creditRole ?? who.role, d = roleRec(ev.tgt).def; const m = st.stats.damage[k] ??= {}; m[d] = (m[d] ?? 0) + ev.amount; }
+      else if (ev.type === 'heal') { const k = who.creditRole ?? who.role, d = roleRec(ev.tgt).def; const m = st.stats.healing[k] ??= {}; m[d] = (m[d] ?? 0) + ev.amount; }
+      else if (ev.type === 'kill') {
+        const k = who.creditRole ?? who.role, tgt = roleRec(ev.tgt);
+        const m = st.stats.kills[k] ??= {}; m[tgt.def] = (m[tgt.def] ?? 0) + 1;
+        tomb(ev.tgt);
+        const fe = BE.onKill(ctx, ev.tgt);
+        if (fe === 'boss') tickFacts.push({ kind: 'bossDown', def: tgt.def });
+        const pf = BF.onKill(ctx, ev.tgt, k);
+        if (pf?.payload && !sq.wiped) followups.push(pf.payload);
+        cues.push({ kind: 'kill', tgt: ev.tgt, role: k });
+      } else if (ev.type === 'retire') { delete st.tombstones[ev.src]; delete st.registry[ev.src]; }
+      else if (ev.type === 'saturated') st.diagnostics.saturated++;
+    });
+  }
+
+  // ---------- event activation (§6.13): temporary typed source -> activate -> remove, attribution via registry ----------
+  function runEvent(p) {
+    const l2id = S.l2.spawn({ label: p.role, team: p.team, defense: 'human', vitals: 'port', portAffinity: 'none', x: p.x, z: p.z, r: 0.1,
+      attack: p.attack, attackSpeed: 1, moveSpeed: 0, killable: false, displaceable: false, hittable: false, guidance: 'none',
+      abilities: [{ ability: p.ability, auto: false }], reactions: [] });
+    S.st.registry[l2id] = { role: p.role, def: p.def, kind: 'event', id: ctx.newId(), creditRole: p.creditRole };
+    const mode = content.l2.require('l2ability', p.ability).data.targeting.mode;
+    const r = S.l2.activate(l2id, p.ability, mode === 'self' || mode === 'forward' ? undefined : { x: p.x, z: p.z });
+    ctx.drop(l2id);
+    S.st.stats.events++; eventsThisTick++;
+    cues.push({ kind: 'event', what: p.kind, x: p.x, z: p.z, ok: r.ok });
+  }
+  function pushDeferred(list) {
+    for (const p of list) {
+      if (S.st.deferred.length >= MAX_DEFERRED) { S.st.diagnostics.droppedDeferred++; continue; }
+      S.st.deferred.push({ epoch: S.st.clock.epoch, payload: p });
+    }
+  }
+  function dropDeferred() { S.st.diagnostics.droppedDeferred += S.st.deferred.length; S.st.deferred = []; }
+
+  // ---------- tick ----------
+  function admitInput(input) {
+    if (input === undefined || input === null) return {};
+    if (typeof input !== 'object') bad('input', 'object');
+    for (const k of Object.keys(input)) if (!['dir', 'tx', 'skill'].includes(k)) bad('input.' + k, 'unknown');
+    if (input.dir !== undefined && ![-1, 0, 1].includes(input.dir)) bad('input.dir', '-1|0|1');
+    if (input.tx !== undefined && !Number.isFinite(input.tx)) bad('input.tx', 'finite');
+    if (input.skill !== undefined && typeof input.skill !== 'boolean') bad('input.skill', 'boolean');
+    return input;
+  }
+  function step(inputIn) {
+    const input = admitInput(inputIn);
+    const st = S.st, c = st.clock;
+    cues = [];
+    if (TERMINAL.has(c.phase)) { c.tick++; c.t += DT; c.endT += DT; return; } // R0 (L2 frozen)
+    if (c.phase === 'offer') return;
+    c.tick++; c.t += DT; // R1
+    tickFacts = []; followups = []; eventsThisTick = 0;
+    const sq = st.squad, prevZ = sq.z;
+    // R2 squad: move, R once per tick, shape only when it changes (S1), companions follow.
+    BS.moveSquad(sq, input, c.phase === 'arena' ? 0 : cfg.stage.speed);
+    const R = BS.radiusOf(sq.n, sqDef), shape = BS.shapeOf(R);
+    if (!BS.sameShape(shape, S.l2.entity(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
+    sq.shapeN = sq.n;
+    BA.followSquad(ctx);
+    if (!st.mode.reached && cfg.stage.arenaZ !== undefined && sq.z >= cfg.stage.arenaZ) { st.mode.reached = true; tickFacts.push({ kind: 'segmentEnd', z: cfg.stage.arenaZ }); }
+    return live(input, R, prevZ);
+  }
+  function live(input, R, prevZ) {
+    const st = S.st, sq = st.squad;
+    // R3 field: number gates (BS 'gate' path), prop window.
+    for (const g of BF.crossGates(ctx, prevZ)) { BS.applyGate(sq, g.op, g.value, sqDef); cues.push({ kind: 'gate', op: g.op, value: g.value, n: sq.n }); }
+    if (sq.wiped) return end();
+    BF.propWindow(ctx);
+    // R4 foes: window, move, boss phase/telegraphs, contact detection (BE + BF).
+    BE.spawnWindow(ctx); BE.moveFoes(ctx); BE.bossUpdate(ctx);
+    const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R)];
+    // R5 forces/facilities: queues only (role slots, targets); no resource spent.
+    const fq = BD.queueFacilities(ctx), aq = BA.queueAllied(ctx, input);
+    // R6a threat: deferred (current epoch) then contacts.
+    runDeferredNow();
+    for (const k of contacts) { const r = S.l2.activate(k.src, k.ability, { targetId: st.forces.body.l2 }); cues.push({ kind: 'contact', owner: k.owner, ok: r.ok, reason: r.reason }); }
+    // C1
+    if (barrier(() => { BE.consumeAndCull(ctx); BF.consumeAndCull(ctx); })) return end();
+    BA.refreshPower(ctx); // R9'
+    // R6b allied: facilities -> skill -> targeted (C1 results re-filtered inside; refusals spend nothing).
+    for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability });
+    if (barrier()) return end(); // C1b
+    // R7 l2: exactly one step per live tick.
+    const t0 = S.l2.tick;
+    S.l2.step();
+    if (S.l2.tick !== t0 + 1) fault('l2 tick');
+    if (barrier()) return end(); // C2
+    // R8 patterns -> C3, then follow-up rounds (<= FOLLOW_MAX), remaining -> deferred.
+    for (const r of BE.resolvePatterns(ctx)) cues.push({ kind: 'pattern', pat: r.pat, ok: r.ok });
+    if (barrier()) return end(); // C3
+    for (let round = 0; round < FOLLOW_MAX && followups.length; round++) {
+      const batch = followups.splice(0);
+      for (const p of batch) { if (eventsThisTick >= EVENT_BUDGET) followups.push(p); else runEvent(p); }
+      if (barrier()) return end();
+      if (eventsThisTick >= EVENT_BUDGET) break;
+    }
+    pushDeferred(followups.splice(0));
+    BA.refreshPower(ctx); // R9
+    return end();
+  }
+  function runDeferredNow() {
+    const st = S.st, keep = [];
+    for (const d of st.deferred) {
+      if (d.epoch !== st.clock.epoch) { st.diagnostics.droppedDeferred++; continue; }
+      if (eventsThisTick >= EVENT_BUDGET) keep.push(d); else runEvent(d.payload);
+    }
+    st.deferred = keep;
+  }
+  // R10
+  function end() {
+    const st = S.st;
+    if (st.squad.wiped) return finish('lost', 'wipe');
+    if ((cfg.mode.win === 'boss' && tickFacts.some(f => f.kind === 'bossDown')) || (cfg.mode.win === 'distance' && st.squad.z >= cfg.mode.endZ)) return finish('won', cfg.mode.win);
+    const facts = [...st.pendingFacts, ...tickFacts.sort((a, b) => FACT_ORDER.indexOf(a.kind) - FACT_ORDER.indexOf(b.kind))];
+    st.pendingFacts = [];
+    const cmds = [];
+    for (const f of facts) for (const x of ports.onFact?.(f, facts_()) ?? []) cmds.push(x);
+    if (cmds.length) {
+      const r = transact(cmds, 'hook');
+      if (!r.ok) st.diagnostics.hookRejected++;
+      if (S.st.squad.wiped) return finish('lost', 'wipe');
+    }
+  }
+  function finish(outcome, cause) {
+    const st = S.st, facts = [...st.pendingFacts, ...tickFacts];
+    st.clock.phase = outcome; st.clock.cause = cause;
+    dropDeferred(); st.pendingFacts = [];
+    // Terminal facts are reported for records only; commands returned here are ignored.
+    for (const f of [...facts, ...(outcome === 'lost' ? [{ kind: 'wipe' }] : [])]) if ((ports.onFact?.(f, facts_()) ?? []).length) st.diagnostics.ignoredTerminalCmds++;
+    cues.push({ kind: 'end', outcome });
+  }
+
+  // ---------- commands (§4.3): pre-check, savepoint, sequential sub-commands, commit or full rollback ----------
+  function expand(cmd) {
+    if (cmd.kind !== 'choose') return [cmd];
+    const o = S.st.mode.offer;
+    if (!o || o.id !== cmd.offerId) reject('unknown-offer');
+    if (!Number.isSafeInteger(cmd.pick) || cmd.pick < 0 || cmd.pick >= o.choices.length) reject('bad-pick');
+    return [...clone(o.choices[cmd.pick]), { kind: 'closeOffer' }];
+  }
+  function precheck(cmd) {
+    if (!cmd || typeof cmd !== 'object' || typeof cmd.kind !== 'string' || (!Object.hasOwn(COMMANDS, cmd.kind) && cmd.kind !== 'closeOffer')) reject('unknown-command');
+    if (TERMINAL.has(S.st.clock.phase)) reject('terminal');
+    if (cmd.kind !== 'closeOffer' && !COMMANDS[cmd.kind].includes(S.st.clock.phase)) reject(COMMANDS[cmd.kind].length ? 'phase' : 'unsupported-e05');
+  }
+  function apply(cmd) {
+    precheck(cmd);
+    const st = S.st, sq = st.squad;
+    switch (cmd.kind) {
+      case 'grantTroops':
+        if (!Number.isSafeInteger(cmd.n) || cmd.n < 0) reject('bad-n');
+        BS.applyGain(sq, cmd.n, typeof cmd.why === 'string' ? cmd.why : 'command', sqDef); return;
+      case 'addSpecial': {
+        defOf(content, cmd.special, 'bspecial');
+        if (sq.sp.length >= cfg.loadout.specialCap) reject('special-cap');
+        const order = BS.addSpecial(sq, cmd.special);
+        BA.spawnSpecial(ctx, order, cmd.special); return;
+      }
+      case 'setWeapon': {
+        // Same role only; the installed variant is swapped with `from` (S2 keeps the cooldown), the per-shot attack is
+        // re-injected from the new curve. Flying shots keep their activation snapshot.
+        const w = defOf(content, cmd.weapon, 'bweapon'), body = st.forces.body, old = ctx.def(body.weapon);
+        if (w.role !== old.role) reject('role-mismatch');
+        const from = variantId(old.template, old.shotTable[body.tier].shots), to = BA.bodyAbility(w, sq.n);
+        if (from !== to) {
+          const next = [{ ability: to, auto: w.aim === undefined, from }];
+          admitSwap(a => content.roleTables[body.weapon][a] ?? content.roleTables[cmd.weapon][a], [from], next);
+          S.l2.setAbilities(body.l2, { abilities: next, reactions: [] });
+        }
+        body.weapon = cmd.weapon; body.tier = shotTierOf(w, sq.n); body.n = -1;
+        BA.refreshPower(ctx); return;
+      }
+      case 'beginSegment': case 'enterArena': {
+        st.clock.epoch++;
+        dropDeferred();
+        for (const f of st.foes.active) ctx.drop(f.l2);
+        for (const p of st.field.props) ctx.drop(p.l2);
+        st.foes.active = []; st.field.props = [];
+        if (st.foes.boss && !st.foes.boss.down && S.l2.entity(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
+        st.foes.boss = null;
+        if (cmd.kind === 'enterArena') {
+          defOf(content, cmd.boss, 'bboss');
+          BE.enterArena(ctx, cmd.boss, Number.isFinite(cmd.x) ? cmd.x : 0, sq.z + (Number.isFinite(cmd.dz) ? cmd.dz : 12));
+          if (st.clock.phase === 'run') st.clock.phase = 'arena'; else st.mode.back = 'arena';
+          pendingNew.push({ kind: 'arenaEnter', boss: cmd.boss });
+        }
+        return;
+      }
+      case 'openOffer':
+        if (typeof cmd.offerId !== 'string' || !Array.isArray(cmd.choices) || !cmd.choices.length || !cmd.choices.every(Array.isArray)) reject('bad-offer');
+        for (const ch of cmd.choices) for (const x of ch) if (!x || !Object.hasOwn(COMMANDS, x.kind) || ['choose', 'openOffer', 'abort'].includes(x.kind)) reject('bad-offer-choice');
+        st.mode.offer = { id: cmd.offerId, choices: clone(cmd.choices) };
+        st.mode.back = st.clock.phase; st.clock.phase = 'offer';
+        pendingNew.push({ kind: 'offerOpen', id: cmd.offerId });
+        return;
+      case 'closeOffer':
+        if (st.clock.phase !== 'offer') reject('phase');
+        st.clock.phase = st.mode.back ?? 'run'; st.mode.offer = null; delete st.mode.back; return;
+      case 'abort':
+        st.clock.phase = 'aborted'; st.clock.cause = 'abort'; dropDeferred(); st.pendingFacts = []; pendingNew = []; return;
+    }
+  }
+  let pendingNew = [];
+  function transact(cmds, origin) {
+    if (S.l2.drainEvents().length) fault('events at a command boundary');
+    const save = { st: JSON.stringify(S.st), l2: S.l2.snapshot() };
+    const savedFollow = followups;
+    pendingNew = []; followups = [];
+    let index = -1;
+    try {
+      const flat = [];
+      cmds.forEach(c => { precheck(c); for (const x of expand(c)) flat.push(x); });
+      for (index = 0; index < flat.length; index++) apply(flat[index]);
+      barrier();
+      pushDeferred(followups);
+      if (S.st.clock.phase !== 'aborted') S.st.pendingFacts.push(...pendingNew);
+      followups = savedFollow; pendingNew = [];
+      return { ok: true };
+    } catch (e) {
+      if (!(e instanceof Reject) && !(e instanceof ValidationError)) throw e;
+      S.st = JSON.parse(save.st);
+      S.l2 = restoreL2Session({ catalog: content.l2, snapshot: save.l2 });
+      followups = savedFollow; pendingNew = [];
+      return { ok: false, reason: e instanceof Reject ? e.reason : 'invalid:' + e.message, index: Math.max(0, index), origin };
+    }
+  }
+
+  // ---------- queries ----------
+  function facts_() {
+    const st = S.st, b = st.foes.boss, be = b && S.l2.entity(b.l2);
+    return deepFreeze({ tick: st.clock.tick, phase: st.clock.phase, epoch: st.clock.epoch, n: st.squad.n, specials: st.squad.sp.length,
+      boss: b ? { def: b.def, phase: b.phase, down: b.down, hp: be ? be.hp / be.maxHp : 0 } : null, offer: st.mode.offer ? st.mode.offer.id : null,
+      hero: st.forces.hero ? { charge: st.forces.hero.charge, ready: st.forces.hero.cd <= 0 } : null });
+  }
+  function buildResult() {
+    const st = S.st, sq = st.squad, byDef = {};
+    for (const m of Object.values(st.stats.kills)) for (const [d, n] of Object.entries(m)) byDef[d] = (byDef[d] ?? 0) + n;
+    return deepFreeze(clone({ runId: cfg.runId, mode: cfg.mode, outcome: st.clock.phase, cause: st.clock.cause,
+      troops: { start: sqDef.start, end: sq.n, peak: sq.peak, lost: sq.ledger.lost, gained: sq.ledger.gained, healed: sq.ledger.healed, byCause: sq.ledger.byCause },
+      kills: { byDef }, contributions: { byRole: st.stats.damage }, specials: sq.sp, stats: st.stats, diagnostics: st.diagnostics }));
+  }
+  const domainDigest = () => hash(canonical(S.st)).toString(16).padStart(8, '0');
+  function guard(fn) {
+    return (...a) => {
+      if (broken) throw new Error('battle runtime is blocked: ' + broken);
+      if (busy) throw new Error('re-entrant battle call');
+      busy = true;
+      try { return fn(...a); } finally { busy = false; }
+    };
+  }
+  const api = Object.freeze({
+    step: guard(step),
+    command: guard(cmd => {
+      if (S.l2.drainEvents().length) fault('events at a command boundary');
+      try { precheck(cmd); } catch (e) { if (e instanceof Reject) return { ok: false, reason: e.reason, index: 0 }; throw e; }
+      if (cmd.kind === 'openOffer' || cmd.kind === 'closeOffer') return { ok: false, reason: 'hook-only', index: 0 };
+      cues = [];
+      return transact([cmd], 'command');
+    }),
+    view: () => buildView(S.st, S.l2, content),
+    cues: () => freezeCues(cues),
+    facts: () => facts_(),
+    result: () => (TERMINAL.has(S.st.clock.phase) ? (result ??= buildResult()) : null),
+    /** Tick-boundary checkpoint (§4.4/§10): not re-entrant, no unconsumed L2 event (else the session is blocked). */
+    checkpoint: guard(() => {
+      const left = S.l2.drainEvents();
+      if (left.length) fault('unconsumed L2 events at checkpoint (' + left.length + ')');
+      const cp = { v: BATTLE_STATE_VERSION, battleRules: BATTLE_RULES_VERSION, contentIdentity: clone(content.identity), config: clone(cfg), ...clone(S.st), l2: S.l2.snapshot() };
+      assertFinite(cp, 'checkpoint');
+      return cp;
+    }),
+    digest: () => domainDigest() + S.l2.digest(),
+    /** Test/diagnostic read access: L2 query handle (read-only by convention; never used by the product). */
+    l2view: () => S.l2,
+    state: () => deepFreeze(clone(S.st)),
+  });
+
+  function init() {
+    const st = S.st, sq = st.squad;
+    BA.spawnBody(ctx, BS.shapeOf(BS.radiusOf(sq.n, sqDef)));
+    if (cfg.loadout.hero) BA.spawnHero(ctx, cfg.loadout.hero);
+    for (const k of cfg.loadout.specials) BA.spawnSpecial(ctx, BS.addSpecial(sq, k), k);
+    BD.spawnFacilities(ctx);
+    BF.propWindow(ctx); BE.spawnWindow(ctx);
+    if (S.l2.drainEvents().length) fault('events at creation');
+  }
+  /** Restore cross checks (§10): references, links, derived shape and installed tier agree with the L2 snapshot. */
+  function verify() {
+    const st = S.st, l2 = S.l2;
+    if (!PHASES.includes(st.clock.phase)) bad('checkpoint.clock.phase', 'unknown phase');
+    for (const k of ['ai', 'field', 'squad']) requireUint32(st.rng?.[k]?.rs, 'checkpoint.rng.' + k);
+    for (const id of Object.keys(st.registry)) if (!l2.entity(Number(id))) bad('checkpoint.registry', 'registry id ' + id + ' not in L2');
+    for (const id of l2.ids()) if (!st.registry[id]) bad('checkpoint.registry', 'L2 entity ' + id + ' has no registry record');
+    const b = st.forces.body;
+    if (!b || !st.registry[b.l2]) bad('checkpoint.forces.body', 'body link');
+    const w = defOf(content, b.weapon, 'bweapon');
+    if (!Number.isSafeInteger(b.tier) || !w.shotTable[b.tier] || !l2.slots(b.l2).some(x => x.ability === variantId(w.template, w.shotTable[b.tier].shots))) bad('checkpoint.forces.body.tier', 'installed tier differs from L2 slot');
+    const shape = BS.shapeOf(BS.radiusOf(st.squad.shapeN, sqDef));
+    if (!BS.sameShape(shape, l2.entity(b.l2))) bad('checkpoint.squad', 'squad shape differs from (N, cap)');
+    for (const d of st.deferred) { if (!(d.epoch <= st.clock.epoch)) bad('checkpoint.deferred', 'future epoch'); content.l2.require('l2ability', d.payload.ability); }
+    for (const s of st.forces.sources) if (!st.registry[s.l2]) bad('checkpoint.forces.sources', 'source link');
+    for (const f of st.foes.active) if (!st.registry[f.l2]) bad('checkpoint.foes', 'foe link');
+    for (const p of st.field.props) if (!st.registry[p.l2]) bad('checkpoint.field', 'prop link');
+    if (l2.drainEvents().length) bad('checkpoint.l2', 'events');
+  }
+  return { api, init, verify };
+}
