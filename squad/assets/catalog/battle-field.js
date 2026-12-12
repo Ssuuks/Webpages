@@ -42,6 +42,8 @@ export const battle = [
   prop('mine', { hp: 100, halfX: 0.3, halfZ: 0.3, hittable: false, trigger: trigger('mine', 6, 1.5, 5) }),
   prop('shutter', { hp: 90, halfX: 1.4, contact: contact(), cycle: { period: 3, open: 1.2 } }),
   prop('crate', { hp: 20, halfX: 0.4, reward: { kind: 'troops', n: 5 } }),
+  // G supplies a reward policy key; BR records a receipt, G resolves the actual reward and any fallback.
+  prop('reward-crate', { hp: 20, halfX: 0.4, reward: { kind: 'external', key: 'supply' } }),
   prop('cage', { hp: 20, halfX: 0.4, reward: { kind: 'special', special: 'bspecial:medic' } }),
   prop('lucky-good', { hp: 20, halfX: 0.4, reward: { kind: 'troops', n: 8 } }),
   prop('lucky-blank', { hp: 20, halfX: 0.4, reward: { kind: 'lose', n: 3 } }),

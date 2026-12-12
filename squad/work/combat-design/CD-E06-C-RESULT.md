@@ -105,3 +105,8 @@ d61a61c / Actions 48985272129: 303/304, split 실제 사망/2 runner 소환 통�
 ### 후속 구현 2 — 보스 공통 접근/접촉 복원
 - 근거 F05-16/17 및 사용자 12-13 결정, 이전 DIP-04 #268 확인. 선택적 move.approach, phase.moveRate, clash 역할(전 phase의 수동 target slot), contactOnly stagger 도입. BE가 예고 없는 동안 전방 접근·좌우 추적, 접촉에 도달하면 패턴 중단과 0.5초 능력 쿨다운의 R6a 접촉 공격, 접촉 중 누적 피해→경직/후퇴/재접근. 돌진 종료가 분대 뒤로 지나치지 않도록 접근형만 clamp. 기존 move만 가진 정의에는 종전 좌우 추적 유지. 런타임 신규 상태 없음.
 - 기존 12개 boss에 공통 기본값(좌우 0.6, 전진 1.3, phase 이동×1.25, 근접 고정 공격, 경직 문턱)은 provisional. 원본 병력 비례 stomp 손실·정밀 계수 및 공정 예고 중 연속 걷기의 정확한 legacy 재현은 별도 통합/밸런싱 검토. 신규 엔진은 고정 예고 원점 계약으로 예고 중 정지. 실제 이동/접촉/복원 테스트 추가, CI 확인 전. 개별 보스 스킬·페이즈는 별도 세션.
+
+### 후속 구현 3 — 범용 상자 보상 연결 계약
+- `breward.external{key}`, `bprop:reward-crate`, StageSpec prop `rewardKey` 선택 공급. 실제 보상 확률/상한/대체 정책은 G 소유. 파괴 시 run 내 유일한 prop domain ID를 receipt ID로 사용, `stats.rewards`에 영속화(결과에도 포함), R10 `rewardEarned` fact에 사본 전달. runId+id는 외부 정산 멱등키. 그룹 상자 기존 차단 유지.
+- `claimReward{id,commands}`로 기존 전투 성장 명령(grantTroops/setMods/setWeapon/addSpecial/levelSpecial) 최대 8개를 기존 transact에서 원자 실행. 실패 전체 rollback, 재청구 거절, checkpoint 검증. 무기 교체는 사용자 지양 정책이므로 G에서 공급하지 않음; 계약 자체는 기존 기능 활용 가능. `setMods`로 실제 강화 연결은 G/T 대상. 코인 등의 영구 경제 지급은 G/M01 외부 receipt 소비에서 멱등 정산(현재 BR이 지갑을 소유하지 않음). terminal receipt는 결과 조회, 전투 성장 청구는 live phase만.
+- 이 보완으로 상자 파괴→모드 정책→복합 전투 보상 연결이 가능해짐. 구 `crateNow` 우선순위/랜덤 및 경제를 임의 구현하지 않음. 실제 G01/02 공급·정산·cutover 미연결. 신규 시험은 복합 청구 실패 rollback, 중복, checkpoint 및 R10 hook. CI 확인 전.

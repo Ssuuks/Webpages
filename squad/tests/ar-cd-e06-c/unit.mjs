@@ -169,3 +169,29 @@ test('C production boss approaches, strikes en route, then clashes without range
   const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
   assert.deepEqual(run(bt,40),run(copy,40)); assert.equal(bt.digest(),copy.digest());
 });
+
+test('C external supply crate: one saved receipt, atomic claim, duplicate refusal and deterministic restore',()=>{
+  const stage={props:[{z:8,x:0,def:'bprop:reward-crate',rewardKey:'ammo-upgrade'}]};
+  const b=make(stage,true);
+  const cs=run(b,20);
+  const rr=b.state().stats.rewards;
+  assert.equal(rr.length,1); assert.equal(rr[0].key,'ammo-upgrade'); assert.equal(rr[0].claimed,false);
+  assert.ok(kind(cs,'reward').some(c=>c.id===rr[0].id&&c.key===rr[0].key));
+  const copy=restoreBattle({checkpoint:b.checkpoint(),content:C});
+  const before=b.digest(), n=b.state().squad.n;
+  assert.equal(b.command({kind:'claimReward',id:rr[0].id,commands:[{kind:'grantTroops',n:7},{kind:'grantTroops',n:-1}]}).ok,false);
+  assert.equal(b.digest(),before);
+  const cmd={kind:'claimReward',id:rr[0].id,commands:[{kind:'grantTroops',n:7}]};
+  assert.ok(b.command(cmd).ok); assert.ok(copy.command(cmd).ok); assert.equal(b.digest(),copy.digest());
+  assert.equal(b.state().squad.n,n+7);assert.equal(b.state().stats.rewards[0].claimed,true);
+  assert.equal(b.command(cmd).ok,false);
+  const final=restoreBattle({checkpoint:b.checkpoint(),content:C});assert.equal(final.command(cmd).ok,false);
+});
+test('C supply reward policy hook gets a stable receipt and can claim it in R10',()=>{
+  const seen=[];
+  const b=createBattle({config:cfg({props:[{z:8,x:0,def:'bprop:reward-crate',rewardKey:'random-build'}]},true),content:C,
+    ports:{onFact(f){if(f.kind==='rewardEarned'){seen.push(f.receipt);return [{kind:'claimReward',id:f.receipt.id,commands:[{kind:'grantTroops',n:6}]}];}return [];}}});
+  run(b,20);
+  assert.equal(seen.length,1);assert.equal(b.state().squad.n,106);
+  assert.equal(b.state().stats.rewards[0].claimed,true);
+});

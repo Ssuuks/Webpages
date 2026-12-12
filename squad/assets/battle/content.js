@@ -148,7 +148,7 @@ const battleRules = {
   bpropMove: { sway: { amp: pos(4), period: num({ min: 0.2, max: 60 }) }, roll: { speed: pos(100) } },
   // troops: gain path; special: acquisition rules; lose: a lucky-box blank that costs n soldiers (BS gate arithmetic,
   // no combat pipeline); none: an empty box.
-  breward: { troops: { n: count1 }, special: { special: ref('bspecial') }, lose: { n: count1 }, none: {} },
+  breward: { troops: { n: count1 }, special: { special: ref('bspecial') }, lose: { n: count1 }, none: {}, external: { key: str } },
   bfacBehavior: {
     attack: { minRange: opt(pos(60)), mark: opt(num({ min: 0.05, max: 60 })), markFirst: opt(bool) },
     barricade: {},
@@ -192,6 +192,7 @@ function semanticWeapon(w, { fail }) {
   }
 }
 function semanticProp(p, { fail }) {
+  if (p.reward?.kind === 'external' && (!p.reward.key.length || p.reward.key.length > 64)) fail('reward.key', 'RANGE', 'external reward key 1..64 chars');
   if (p.cycle && !(p.cycle.open < p.cycle.period)) fail('cycle.open', 'RANGE', 'a shutter is open for part of its period');
 }
 function semanticBoss(b, { fail }) {
