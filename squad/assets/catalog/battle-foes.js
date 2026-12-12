@@ -9,11 +9,15 @@ const near = mode => ({ mode, select: 'nearest' });
 const circle = (radius, maxTargets = 8) => ({ kind: 'circle', radius: M(radius), maxTargets });
 const line = (length, width) => ({ kind: 'line', length: M(length), width: M(width), maxTargets: 8 });
 const area = (delay, pulses = 1, interval = 0, anchor = 'fixed') => ({ kind: 'area', delay: S(delay), pulses, interval: S(interval), anchor });
-const ab = (key, data, origin) => d('l2ability', 'c-' + key, {
+const ab = (key, data, origin) => {
+  const value = {
   attackType: 'l2attack:heavy', coefficient: 1, period: S(0.5), range: M(4), targeting: near('target'), filter: 'hostile',
   volley: { count: 1, spreadDeg: 0 }, burst: { count: 1, interval: S(0) }, shape: { kind: 'single' },
   delivery: instant, effects: direct, ...data
-}, origin);
+  };
+  if (value.attackType === undefined) delete value.attackType;
+  return d('l2ability', 'c-' + key, value, origin);
+};
 const effect = (key, data) => d('l2effect', 'c-' + key, { trigger: 'hit', to: 'target', ...data });
 const refresh = { policy: 'refresh', max: 1 };
 const point = (radius, delay = 0, pulses = 1, interval = 0) => ({
@@ -36,13 +40,13 @@ export const l2 = [
   ab('cart-hostile', { ...event(2.2), coefficient: 0.5 }),
   ab('cart-collateral', { ...event(2.2), targetLabels: ['foe','boss','prop'], coefficient: 1.5 }),
   ab('leap', { ...event(1.2), coefficient: 1.2 }),
-  ab('heal', { ...event(3), ...friendly, coefficient: 0.5, period: S(0.8), effects: ['l2effect:mend'] }),
+  ab('heal', { attackType: undefined, ...event(3), ...friendly, coefficient: 0.5, period: S(0.8), effects: ['l2effect:mend'] }),
   ab('fire-trail', { ...event(0.8, 0.1, 4, 0.5), period: S(0.8), coefficient: 0.25 }),
   ab('fire-death', { ...event(1.2, 0.2, 5, 0.5), coefficient: 0.35 }),
   ab('emerge', { ...event(1.2), coefficient: 1.2 }),
   ab('cannon', { ...point(2, 1.2), range: M(30), period: S(2.5), coefficient: 1.6 }),
-  ab('ice-death', { ...event(1.5), ...friendly, coefficient: 0, effects: [E('ice-death')] }),
-  ab('officer', { ...event(4), ...friendly, coefficient: 0, period: S(0.5), delivery: area(0, 1, 0, 'source'), effects: [E('officer')] }),
+  ab('ice-death', { attackType: undefined, ...event(1.5), ...friendly, coefficient: 0, effects: [E('ice-death')] }),
+  ab('officer', { attackType: undefined, ...event(4), ...friendly, coefficient: 0, period: S(0.5), delivery: area(0, 1, 0, 'source'), effects: [E('officer')] }),
   // The telegraph draws these exact shapes; repeats get fresh warnings, not hidden second impacts.
   ab('slam', { targeting: near('point'), range: M(40), shape: line(26, 2.0) }),
   ab('volley', { ...point(1.2, 0.3), coefficient: 0.8 }),

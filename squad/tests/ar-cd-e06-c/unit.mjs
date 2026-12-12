@@ -8,16 +8,18 @@ import { assembleBattleContent } from '../../assets/battle/content.js';
 import { createBattle, restoreBattle } from '../../assets/battle/runtime.js';
 const d = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, source: 'tests/ar-cd-e06-c/unit.mjs', data });
 const gun = d('l2ability','c-test-gun',{ attackType:'l2attack:rifle', coefficient:1, period:{value:0.2,unit:'Sec'}, range:{value:14,unit:'M'},
-  targeting:{mode:'forward'}, filter:'hostile', volley:{count:1,spreadDeg:0}, burst:{count:1,interval:{value:0,unit:'Sec'}},
+  targeting:{mode:'target',select:'nearest'}, filter:'hostile', volley:{count:1,spreadDeg:0}, burst:{count:1,interval:{value:0,unit:'Sec'}},
   shape:{kind:'single'}, delivery:{kind:'instant'}, effects:['l2effect:direct'] });
 const testBattle = [
   d('bweapon','c-test-gun',{template:gun.id,role:'gun',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
+  d('bweapon','c-test-strong',{template:gun.id,role:'gun',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:100}]}),
+  d('bsquad','c-test-strong',{label:'strong',start:100,nMax:300,weapon:'bweapon:c-test-strong',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
   d('bsquad','c-test-squad',{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-gun',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
   d('bspecial','medic',{label:'fixture cage target',ability:'l2ability:c-heal',role:'heal',policy:'auto',attackScale:1}),
 ];
 const C = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun],battle:[...foes.battle,...field.battle,...testBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c'}});
-const cfg = stage => ({runId:'c-test',seed:7,squad:'bsquad:c-test-squad',stage:{speed:0,rows:[],foes:[],props:[],window:{ahead:60,back:4},...stage},mode:{win:'none'},loadout:{specials:[],facilities:[],specialCap:4}});
-const make = stage => createBattle({config:cfg(stage),content:C});
+const cfg = (stage, strong=false) => ({runId:'c-test',seed:7,squad:strong?'bsquad:c-test-strong':'bsquad:c-test-squad',stage:{speed:0,rows:[],foes:[],props:[],window:{ahead:60,back:4},...stage},mode:{win:'none'},loadout:{specials:[],facilities:[],specialCap:4}});
+const make = (stage,strong=false) => createBattle({config:cfg(stage,strong),content:C});
 function run(bt,n,input,each) {const cues=[]; for(let i=0;i<n&&!bt.result();i++){bt.step(typeof input==='function'?input(i):input);cues.push(...bt.cues());each?.(bt);}return cues;}
 const rec=(bt,def)=>bt.state().foes.active.filter(f=>f.def===def);
 const ent=(bt,r)=>bt.l2view().entity(r.l2);
@@ -68,8 +70,10 @@ test('C floor zone applies only while inside; same input deterministic',()=>{
   assert.deepEqual(run(b,100),cs); assert.equal(a.digest(),b.digest());
 });
 test('C split death spawns two runners (not contact), drum shot and direct contact are separate',()=>{
-  const s=make({foes:[{z:8,x:0,def:'bfoe:split'}]});
-  // Low attack fixture fires continuously; enough time before contact is obtained by a test-only stronger body below.
+  const s=make({foes:[{z:8,x:0,def:'bfoe:split'}]},true);
+  const csSplit=run(s,20);
+  assert.ok(kind(csSplit,'kill').some(c=>c.role==='squad'));
+  assert.ok(kind(csSplit,'event').some(c=>c.what==='spawn'&&c.n===2));
   const fast= C.battle.require('bfoe','bfoe:split').data;
   assert.deepEqual(fast.death,[{kind:'spawn',foe:'bfoe:runner',count:2,spread:1}]);
   const drum=C.battle.require('bprop','bprop:drum').data;
@@ -77,5 +81,26 @@ test('C split death spawns two runners (not contact), drum shot and direct conta
   const a=make({props:[{z:0.5,x:0,def:'bprop:drum'}]});
   const cs=run(a,2);assert.ok(kind(cs,'contact').some(c=>c.ok));assert.ok(kind(cs,'loss').length);
   assert.ok(!kind(cs,'event').length,'contact does not fire the shot-destruction payload');
-  assert.ok(s);
+  const shot=make({props:[{z:8,x:0,def:'bprop:drum'}]},true);
+  const shotCues=run(shot,20);
+  assert.ok(kind(shotCues,'event').some(c=>c.what==='event'));
+  assert.ok(!kind(shotCues,'loss').length,'shot destruction has no squad damage');
+});
+
+test('C healer damages are returned to enemies through friendly HP heal',()=>{
+  const bt=make({foes:[{z:10,x:0,def:'bfoe:healer'},{z:10,x:0.6,def:'bfoe:brute'}]});
+  run(bt,160);
+  assert.ok(Object.keys(bt.state().stats.healing).includes('foe:healer'),JSON.stringify(bt.state().stats.healing));
+});
+test('C boss warning is the admitted judged shape and resolves in play',()=>{
+  const bt=make({});
+  assert.ok(bt.command({kind:'enterArena',boss:'bboss:mid-lost-giant',x:0,dz:10}).ok);
+  let tele,st;
+  const cs=run(bt,600,undefined,b=>{if(!tele&&b.view().telegraphs.length){tele=b.view().telegraphs[0];st=b.state().foes.boss.tele[0];}});
+  assert.ok(tele&&st);
+  const a=C.l2.require('l2ability',st.ability).data;
+  assert.equal(tele.shape,a.shape.kind);
+  for(const k of ['radius','length','width'])assert.equal(tele[k],a.shape[k]?.value);
+  assert.equal(tele.x,st.x);assert.equal(tele.z,st.z);
+  assert.ok(kind(cs,'pattern').some(c=>c.ok));
 });

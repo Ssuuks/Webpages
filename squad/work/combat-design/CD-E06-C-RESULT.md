@@ -79,3 +79,6 @@
 | SW, 경계 | sw.js, 두 catalog | 경량 CI; 직접 로컬 실행 불가(연결 도구만), **CI 미확인, 완료/머지 HOLD** |
 
 실행 명령: `node --test squad/tests/ar-cd-e06-c/unit.mjs` 및 경량 CI. 본 문서 시점 실행 전; CI 정확한 head 및 independent review에서 P0/P1 해결 전 머지 금지.
+
+### 1차 CI
+346d827 / Actions 48985029162: 296/297, 신규 unit admission 실패(비공격 능력 attackType 및 test forward instant shape). 해당 정의 보완 및 분열/드럼 사격/치유/보스 대표 실행 추가. 수정 head CI 별도 확인.
