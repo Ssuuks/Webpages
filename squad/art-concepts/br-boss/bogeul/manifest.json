@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "workId": "BV-01",
+  "sourceCommit": "e4b20441b01c5a360f16407ec1963bb8e9ee7f7d",
+  "sourcePR": 293,
+  "scope": "two representative full-body slots; one comparison reference",
+  "canon": "squad/work/base-remaster/bosses/bogeul.md",
+  "driveFolder": "https://drive.google.com/drive/folders/1l94SluaRAqXLKQiHTolhrdsWivugyTX2",
+  "assets": [
+    {
+      "assetId": "br_bv_bogeul_human_v01",
+      "character": "bogeul",
+      "productId": "forest",
+      "purpose": "representative human full body",
+      "path": "squad/art-concepts/br-boss/bogeul/bogeul-human-v01.webp",
+      "convertedPath": "squad/art-concepts/br-boss/bogeul/bogeul-human-v01.webp",
+      "dimensions": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bytes": 231150,
+      "sha256": "d69658251048501049995cf08cecf44bbd06c9907d56551a08cdb89db901a6a9",
+      "gitBlobSha": "e158912e773f4f7d0d3a60e59348baacce0533d3",
+      "originalPath": "https://drive.google.com/file/d/1OCZkWFWUlIm3Wk-RtYobM_sHQuYYU8oh/view",
+      "originalSha256": "160325b2d75bb96e4506b1cf3442777c4d1ce262881b7a31098af0dfc7a35403",
+      "originalStatus": "Drive archived and checksum verified; original PNG not in GitHub",
+      "convertedDrivePath": "https://drive.google.com/file/d/1gtuD-jHVINu32lOZMHthASHSiy0EB28n/view",
+      "convertedStatus": "webp quality 90; blob SHA matches local",
+      "sourceCommit": "e4b20441b01c5a360f16407ec1963bb8e9ee7f7d",
+      "appearanceReference": [
+        {
+          "path": "squad/art-concepts/br-character/sprite-base-v02.webp",
+          "blob": "1da76da57446222caf12ae74ea83a8702e83362b"
+        },
+        {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp",
+          "blob": "731a56f9c0f88caa6821c784be601e30a1075929"
+        },
+        {
+          "path": "squad/art-concepts/br-character/mungchi-base-v02.webp",
+          "blob": "488074aa78f9d0763268b4c4e8bb577608c0725c"
+        },
+        {
+          "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp",
+          "blob": "06690858aa639f4eab690ae491f60243eec6ec0e"
+        },
+        {
+          "path": "squad/art-concepts/br-character/bori-base-v02.webp",
+          "blob": "b10174b5db19e2a7c54035448bbd662156dcd6b4"
+        }
+      ],
+      "sourceStatus": "new AI-generated illustration",
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "confident playful grin",
+      "pose": "standing, hand at hip",
+      "props": [
+        "map satchel",
+        "compass",
+        "trail ribbons"
+      ],
+      "outfit": "teal ranger coat, khaki trousers, boots",
+      "sceneIDs": [],
+      "visibility": "authoring-only",
+      "spoiler": "human identity C2-P04 reveal only; no C1",
+      "reviewStatus": "user selected original design; representative file self-reviewed",
+      "adoptionStatus": "design-direction-selected",
+      "deliveryStatus": "representative concept submission; art lead review pending; no runtime binding",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_bv_bogeul_monster_v01",
+      "character": "bogeul",
+      "productId": "forest",
+      "purpose": "representative monster full body",
+      "path": "squad/art-concepts/br-boss/bogeul/bogeul-monster-v01.webp",
+      "convertedPath": "squad/art-concepts/br-boss/bogeul/bogeul-monster-v01.webp",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "bytes": 460850,
+      "sha256": "51a6d95142b08abe8a0046bfd586f58cbc10293ef08472638eca65fd5b92d098",
+      "gitBlobSha": "011d07ff34a6e5ef5afed0612bd66b2516d1781c",
+      "originalPath": "https://drive.google.com/file/d/1wMy_JHQM-5hleQzjmXaqlQqfrKXzIiCZ/view",
+      "originalSha256": "e11f779cf90172f67638b3b801a549470eac4eeb57b6e1988ad8b07252ce26d3",
+      "originalStatus": "Drive archived and checksum verified; original PNG not in GitHub",
+      "convertedDrivePath": "https://drive.google.com/file/d/1scdmMC5BaOByC3D594sLhv-f8hB3HnkE/view",
+      "convertedStatus": "webp quality 90; blob SHA matches local",
+      "sourceCommit": "e4b20441b01c5a360f16407ec1963bb8e9ee7f7d",
+      "appearanceReference": [
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_forest-normal-11f-v02.png",
+          "blob": "42188dc0982e39d9ca00929851f8113e114de37f"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_forest-rage-11f-v02.png",
+          "blob": "70e00fe9810ca9ab5c61665d6293297f15ca4ad8"
+        }
+      ],
+      "sourceStatus": "new AI-generated illustration",
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "no human face",
+      "pose": "wide rooted asymmetric fungal mass",
+      "props": [
+        "gold crown (legacy boss pattern)"
+      ],
+      "outfit": "none",
+      "sceneIDs": [],
+      "visibility": "authoring-only",
+      "spoiler": "C1-P04 monster appearance only; identity hidden",
+      "reviewStatus": "user selected nonhuman design direction; standalone realization self-reviewed, art lead handoff pending",
+      "adoptionStatus": "design-direction-selected",
+      "deliveryStatus": "representative concept submission; art lead review pending; no runtime binding",
+      "appliedStatus": false
+    },
+    {
+      "assetId": "br_bv_bogeul_design_board_v03",
+      "character": "bogeul",
+      "productId": "forest",
+      "purpose": "approved design direction comparison board (authoring only)",
+      "path": "squad/art-concepts/br-boss/bogeul/bogeul-design-board-v03.webp",
+      "convertedPath": "squad/art-concepts/br-boss/bogeul/bogeul-design-board-v03.webp",
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "bytes": 409702,
+      "sha256": "be1c7697c6bc8d612d1d587d83d851dfbd54498b607dfd7a3639ec5dfb93e347",
+      "gitBlobSha": "c7cec24bd4ce6bad8f7cbb32b5784147ea9019b4",
+      "originalPath": "https://drive.google.com/file/d/10JWLILOrRboX6RneLXo-gXzmQHvwZGkO/view",
+      "originalSha256": "22492b8dcdc26308d609fb2ca687925b7c276e92123dae9034dfa7b106085a56",
+      "originalStatus": "Drive archived and checksum verified; original PNG not in GitHub",
+      "convertedDrivePath": "https://drive.google.com/file/d/13kv_2sHCXLar_qkfrdT1eGee39HdNJBV/view",
+      "convertedStatus": "webp quality 90; blob SHA matches local",
+      "sourceCommit": "e4b20441b01c5a360f16407ec1963bb8e9ee7f7d",
+      "appearanceReference": [
+        {
+          "path": "squad/art-concepts/br-character/sprite-base-v02.webp",
+          "blob": "1da76da57446222caf12ae74ea83a8702e83362b"
+        },
+        {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v01.webp",
+          "blob": "731a56f9c0f88caa6821c784be601e30a1075929"
+        },
+        {
+          "path": "squad/art-concepts/br-character/mungchi-base-v02.webp",
+          "blob": "488074aa78f9d0763268b4c4e8bb577608c0725c"
+        },
+        {
+          "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp",
+          "blob": "06690858aa639f4eab690ae491f60243eec6ec0e"
+        },
+        {
+          "path": "squad/art-concepts/br-character/bori-base-v02.webp",
+          "blob": "b10174b5db19e2a7c54035448bbd662156dcd6b4"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_forest-normal-11f-v02.png",
+          "blob": "42188dc0982e39d9ca00929851f8113e114de37f"
+        },
+        {
+          "path": "squad/art-concepts/remaster/batches/B02/boss_forest-rage-11f-v02.png",
+          "blob": "70e00fe9810ca9ab5c61665d6293297f15ca4ad8"
+        }
+      ],
+      "sourceStatus": "new AI-generated illustration",
+      "reuse": "new",
+      "duplicate": false,
+      "expression": "mixed comparison expressions; not authoritative",
+      "pose": "comparison only",
+      "props": [],
+      "outfit": "not authoritative",
+      "sceneIDs": [],
+      "visibility": "authoring-only",
+      "spoiler": "contains both forms; never player-facing",
+      "reviewStatus": "user approved design direction; reference only",
+      "adoptionStatus": "reference-only",
+      "deliveryStatus": "representative concept submission; art lead review pending; no runtime binding",
+      "appliedStatus": false
+    }
+  ],
+  "hold": [
+    "exact age, name, personal history remain HOLD",
+    "runtime scene IDs, demand/bindings, sprites and CG out of scope",
+    "standalone monster generated from selected direction rather than identical crop; final art-lead review pending"
+  ],
+  "rejected": [
+    "two generated concept boards with wrong style/color or younger human appearance excluded"
+  ]
+}
