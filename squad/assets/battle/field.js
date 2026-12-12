@@ -229,9 +229,12 @@ export function onKill(ctx, ev, killerRole) {
       ctx.cue({ kind: 'groupOpened', group: p.group, removed: gone.length });
     }
   }
-  return { kind: 'prop', reward,
-    payload: d.death ? { kind: d.death.kind, epoch: ctx.st.clock.epoch, x: ev.x, z: ev.z, team: 'ally', ability: d.death.ability, attack: d.death.attack,
-      role: 'hazard:' + d.label, def: p.def, creditRole: killerRole } : null };
+  const base = { epoch: ctx.st.clock.epoch, x: ev.x, z: ev.z, role: 'hazard:' + d.label, def: p.def, creditRole: killerRole };
+  const payloads = d.death ? [
+    { ...base, kind: d.death.kind, team: 'ally', ability: d.death.ability, attack: d.death.attack },
+    ...(d.death.extra ?? []).map(e => ({ ...base, kind: d.death.kind, ...e }))
+  ] : [];
+  return { kind: 'prop', reward, payloads };
 }
 
 // ---------------- fieldAction (kit) ----------------

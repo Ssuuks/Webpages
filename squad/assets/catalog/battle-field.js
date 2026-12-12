@@ -13,6 +13,7 @@ const point = radius => ({ targeting: near('point'), range: M(30), shape: { kind
 export const l2 = [
   ab('crash'),
   ab('drum-shot', { ...point(2.2), targetLabels: ['foe','boss','prop'], coefficient: 2 }),
+  ab('drum-near', { ...point(2.2), coefficient: 0.5 }),
   ab('saw', { coefficient: 0.6 }),
   ab('rock', { ...point(1.2), coefficient: 1.5 }),
   ab('mine', { ...point(2), coefficient: 1.2 }),
@@ -21,7 +22,13 @@ export const l2 = [
 ];
 const contact = (key = 'crash', every) => ({ ability: A(key), reach: 1, ...(every === undefined ? {} : { every }) });
 const prop = (key, data) => d('bprop', key, { label: key, defense: 'building', hp: 60, halfX: 0.6, halfZ: 0.4, attack: 4, ...data });
-const drumDeath = { kind: 'explode', ability: A('drum-shot'), attack: 8 };
+// Shared across stationary drums, rolling drums and cart enemies. Contact is separate from shot destruction.
+export const drumExplosion = [
+  { ability: A('drum-shot'), attack: 8, team: 'ally' },
+  { ability: A('drum-near'), attack: 8, team: 'enemy' },
+];
+export const drumContact = contact();
+const drumDeath = { kind: 'explode', ability: drumExplosion[0].ability, attack: drumExplosion[0].attack, extra: [drumExplosion[1]] };
 const trigger = (key, dist, warn, attack) => ({ ability: A(key), dist, warn, attack, team: 'enemy' });
 const zone = (key, attack, every) => d('bzone', key, { label: key, ability: A(key), attack, every });
 const policy = (key, cause) => d('bpolicy', 'field-' + key, { ability: A(key), lossUnit: 'hit', threat: 'normal', cause });
@@ -40,7 +47,7 @@ export const battle = [
   prop('lucky-blank', { hp: 20, halfX: 0.4, reward: { kind: 'lose', n: 3 } }),
   prop('lucky-empty', { hp: 20, halfX: 0.4, reward: { kind: 'none' } }),
   zone('fire', 2, 0.2), zone('poison', 2, 0.5),
-  policy('crash','prop'), policy('drum-shot','drum'), policy('saw','saw'), policy('rock','rock'),
+  policy('crash','prop'), policy('drum-shot','drum'), policy('drum-near','drum'), policy('saw','saw'), policy('rock','rock'),
   policy('mine','mine'), policy('fire','fire'), policy('poison','toxin'),
 ];
 // wind is a typed StageSpec band, not a catalog definition. G supplies coordinates.

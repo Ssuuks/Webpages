@@ -230,7 +230,7 @@ export const battleContracts = Object.freeze({
     // boulder telegraphs at `dist` and fires its event ability at its own point after `warn` (then it is removed).
     // reward: crate (troops) / cage (special) granted to the squad when an allied source destroys it.
     bprop: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), halfZ: pos(8), attack: pos(MAX_MAGNITUDE),
-      contact: opt(obj({ ability: str, reach: pos(8), every: opt(num({ min: 0.1, max: 60 })) })), death: opt(obj({ ability: str, attack: pos(MAX_MAGNITUDE), kind: str })),
+      contact: opt(obj({ ability: str, reach: pos(8), every: opt(num({ min: 0.1, max: 60 })) })), death: opt(obj({ ability: str, attack: pos(MAX_MAGNITUDE), kind: str, extra: opt(arr(obj({ ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) }), 1, 3)) })),
       hittable: opt(bool), move: opt(rule('bpropMove')),
       // cycle (shutter): open (shots and the squad pass) for the first `open` s of every `period`, shifted by offset.
       cycle: opt(obj({ period: num({ min: 0.2, max: 60 }), open: num({ min: 0.05, max: 60 }), offset: opt(num({ min: 0, max: 60 })) })),
@@ -371,6 +371,7 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
       const da = ab('bprop', p.id, 'death.ability', p.data.death.ability);
       // §6.13: event ability has no source-bound schedule, so the temporary source can be removed at once.
       if (!eventShape(da)) fail('bprop', p.id, 'death.ability', 'event ability must be non-target, burst 1 and fixed-anchor');
+      for (const e of p.data.death.extra ?? []) if (!eventShape(ab('bprop', p.id, 'death.extra', e.ability))) fail('bprop', p.id, 'death.extra', 'event ability must be non-target, burst 1 and fixed-anchor');
     }
     if (p.data.trigger && !eventShape(ab('bprop', p.id, 'trigger.ability', p.data.trigger.ability))) fail('bprop', p.id, 'trigger', 'trigger ability must be non-target, burst 1 and fixed-anchor');
     if (p.data.reward && p.data.hittable === false) fail('bprop', p.id, 'reward', 'a reward prop must be hittable');

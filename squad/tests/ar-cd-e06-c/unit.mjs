@@ -84,7 +84,8 @@ test('C split death spawns two runners (not contact), drum shot and direct conta
   const shot=make({props:[{z:8,x:0,def:'bprop:drum'}]},true);
   const shotCues=run(shot,20);
   assert.ok(kind(shotCues,'event').some(c=>c.what==='explode'&&c.ok));
-  assert.ok(!kind(shotCues,'loss').length,'shot destruction has no squad damage');
+  assert.ok(!kind(shotCues,'loss').length,'distant shot destruction has no squad damage');
+  assert.equal(kind(shotCues,'event').filter(c=>c.what==='explode'&&c.ok).length,2);
 });
 
 test('C healer damages are returned to enemies through friendly HP heal',()=>{
@@ -117,4 +118,35 @@ test('C officer: separate source type multiplies with officer group, not entity 
     {z:40,x:0,def:'bfoe:runner'},{z:40,x:0.5,def:'bfoe:c-test-other'}]}),content});
   run(bt,20);
   assert.ok(Math.abs(ent(bt,rec(bt,'bfoe:runner')[0]).moveSpeed-6.2*1.25*1.1)<1e-7);
+});
+
+test('C drum, roll, cart and boss drum share blast contract; near shot collateral only for drums',()=>{
+  const drum=C.battle.require('bprop','bprop:drum').data;
+  const roll=C.battle.require('bprop','bprop:roll').data;
+  assert.deepEqual(drum.death,roll.death);
+  for(const id of ['cart','rolling-drum']){
+    const d=C.battle.require('bfoe','bfoe:'+id).data;
+    assert.equal(d.contact.ability,drum.contact.ability);
+    assert.equal(d.death[0].ability,drum.death.ability);
+    assert.equal(d.death[0].attack,drum.death.attack);
+    assert.equal(d.death[0].team,'ally');
+    assert.equal(d.death[1].ability,drum.death.extra[0].ability);
+    assert.equal(d.death[1].attack,drum.death.extra[0].attack);
+    assert.equal(d.death[1].team,'enemy');
+  }
+  for(const [key,def] of [['props','bprop:drum'],['props','bprop:roll'],['foes','bfoe:cart'],['foes','bfoe:rolling-drum'],['foes','bfoe:bomb']]){
+    const b=make({[key]:[{z:2.2,x:0,def}]},true);
+    const cs=run(b,8);
+    assert.ok(kind(cs,'kill').length,def);
+    assert.ok(!kind(cs,'contact').length,def);
+    assert.equal(kind(cs,'loss').some(c=>c.cause==='drum'),!def.endsWith(':bomb'),def);
+    if(def.endsWith(':bomb'))assert.equal(kind(cs,'loss').length,0);
+  }
+});
+test('C ice death slows surviving enemies, not the squad',()=>{
+  const b=make({foes:[{z:8,x:0,def:'bfoe:ice'},{z:9,x:0,def:'bfoe:brute'}]},true);
+  run(b,2);
+  const e=rec(b,'bfoe:brute')[0];
+  assert.ok(e&&ent(b,e).statuses.some(s=>s.effect==='l2effect:c-ice-death'));
+  assert.ok(Math.abs(ent(b,e).moveSpeed-1.6*0.6)<1e-8);
 });

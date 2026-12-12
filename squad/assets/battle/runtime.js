@@ -336,7 +336,7 @@ function runtime(cfg, content, st0, l20, ports) {
         if (fe?.boss) tickFacts.push({ kind: 'bossDown', def: tgt.def });
         if (fe && !sq.wiped) followups.push(...fe.payloads);
         const pf = BF.onKill(ctx, ev, k);
-        if (pf?.payload && !sq.wiped) followups.push(pf.payload);
+        if (pf && !sq.wiped) followups.push(...pf.payloads);
         if (pf?.reward && !sq.wiped) reward(pf.reward);
         cues.push({ kind: 'kill', tgt: ev.tgt, role: k, x: ev.x, z: ev.z });
       } else if (ev.type === 'retire') { delete st.tombstones[ev.src]; delete st.registry[ev.src]; }

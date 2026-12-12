@@ -1,5 +1,6 @@
 // CD-E06-C production enemy definitions. Numbers are provisional until CD-BAL.
 // Legacy IDs are bindings, not runtime branches. No asset or encounter activation here.
+import { drumExplosion, drumContact } from './battle-field.js';
 const source = 'catalog/battle-foes.js';
 const d = (namespace, key, data, origin = key) => ({ namespace, id: namespace + ':' + key, source: source + '#' + origin, data });
 const S = value => ({ value, unit: 'Sec' }), M = value => ({ value, unit: 'M' });
@@ -37,8 +38,6 @@ export const l2 = [
   ab('toxic-pool', { ...event(1.5, 0.8, 5, 0.5), coefficient: 0.35 }),
   ab('bomb-hostile', { ...event(2.2), coefficient: 0.8 }),
   ab('bomb-collateral', { ...event(2.2), targetLabels: ['foe','boss','prop'], coefficient: 1.5 }),
-  ab('cart-hostile', { ...event(2.2), coefficient: 0.5 }),
-  ab('cart-collateral', { ...event(2.2), targetLabels: ['foe','boss','prop'], coefficient: 1.5 }),
   ab('leap', { ...event(1.2), coefficient: 1.2 }),
   ab('heal', { attackType: undefined, ...event(3), ...friendly, coefficient: 0.5, period: S(0.8), effects: ['l2effect:mend'] }),
   ab('fire-trail', { ...event(0.8, 0.1, 4, 0.5), period: S(0.8), coefficient: 0.25 }),
@@ -56,8 +55,6 @@ export const l2 = [
   ab('double', { targeting: near('point'), range: M(40), shape: line(26, 1.8) }),
   ab('drumroll', { ...point(1), coefficient: 0 }),
   ab('firespray', { ...point(1.8, 0.3, 5, 0.5), coefficient: 0.45 }),
-  ab('rolling-drum-contact', { range: M(2.5), coefficient: 1.5 }),
-  ab('rolling-drum-burst', { ...event(2.2), targetLabels: ['foe','boss','prop'], coefficient: 2 }),
 ];
 const contact = (ability = 'bite', events) => ({ ability: A(ability), reach: 1.2, ...(events ? { events } : {}) });
 const deathEvent = (ability, attack, team = 'enemy') => ({ kind: 'event', ability: A(ability), attack, team });
@@ -67,7 +64,8 @@ const blast = key => [
   contactEvent(key + '-hostile', 4, 'enemy'),
   contactEvent(key + '-collateral', 6, 'ally'),
 ];
-const deathBlast = key => [deathEvent(key + '-hostile', 4), deathEvent(key + '-collateral', 6, 'ally')];
+const bombDeath = [deathEvent('bomb-collateral', 6, 'ally')];
+const drumDeaths = drumExplosion.map(e => ({ kind: 'event', ...e }));
 const pattern = {
   slam: { role: 'slam', every: 3, warn: 1.8, weight: 3 },
   volley: { role: 'volley', every: 5, warn: 1.2, repeat: { count: 3, gap: 0.7 } },
@@ -93,8 +91,8 @@ export const battle = [
   foe('toxic', { hp: 35, death: [deathEvent('toxic-pool', 4)] }),
   foe('split', { hp: 45, death: [{ kind: 'spawn', foe: F('runner'), count: 2, spread: 1 }] }),
   foe('shield', { defense: 'shield', hp: 55, speed: 2.4 }),
-  foe('bomb', { hp: 36, speed: 4.4, r: 0.55, contact: contact('bite', blast('bomb')), death: deathBlast('bomb') }),
-  foe('cart', { hp: 48, speed: 2.8, r: 0.55, contact: contact('bite', blast('cart')), death: deathBlast('cart') }),
+  foe('bomb', { hp: 36, speed: 4.4, r: 0.55, contact: contact('bite', blast('bomb')), death: bombDeath }),
+  foe('cart', { hp: 48, speed: 2.8, r: 0.55, attack: 4, contact: drumContact, death: drumDeaths }),
   foe('leap', { hp: 45, attack: 5, move: { kind: 'leap', trigger: 8, warn: 1.1, ability: A('leap') } }),
   foe('healer', { hp: 42, speed: 2, attack: 4, abilities: [A('heal')] }),
   foe('thief', { hp: 36, speed: 0, drain: { reach: 4, frac: 0.35 } }),
@@ -105,8 +103,8 @@ export const battle = [
   foe('officer', { hp: 45, speed: 1.5, attack: 3, abilities: [A('officer')] }),
   foe('mycelium', { hp: 38, speed: 3, attack: 5, contact: contact('mycelium-bite') }),
   // Boss summon can spawn only bfoe. A shot-destructible large rolling object uses the same body/contact/event contract.
-  foe('rolling-drum', { label: '굴러오는 드럼통', defense: 'building', hp: 24, r: 0.48, speed: 5, attack: 5,
-    contact: contact('rolling-drum-contact'), death: [deathEvent('rolling-drum-burst', 8, 'ally')] }),
+  foe('rolling-drum', { label: '굴러오는 드럼통', defense: 'building', hp: 24, r: 0.48, speed: 5, attack: 4,
+    contact: drumContact, death: drumDeaths }),
   boss('desert', '우락이', 850, 6, ['slam','line','charge'], { stagger: { damage: 90, time: 1.3, push: 2 } }),
   boss('snow', '빙수', 950, 6, ['slam','line','double']),
   boss('city', '와장창', 1100, 7, ['slam','wide','drumroll']),
@@ -123,13 +121,11 @@ export const battle = [
   policy('bite','hit','normal','foe'), policy('mycelium-bite','hit','normal','mycelium'),
   policy('spit','hit','normal','spit'), policy('toxic-pool','hit','normal','toxin'),
   policy('bomb-hostile','hit','normal','bomb'), policy('bomb-collateral','hit','normal','bomb'),
-  policy('cart-hostile','hit','normal','cart'), policy('cart-collateral','hit','normal','cart'),
   policy('leap','hit','normal','leap'), policy('fire-trail','hit','normal','fire'), policy('fire-death','hit','normal','fire'),
   policy('emerge','hit','normal','mole'), policy('cannon','hit','normal','cannon'),
   policy('slam','activation','heavy','boss'), policy('volley','hit','normal','boss'),
   policy('charge','hit','normal','boss'), policy('wide','activation','heavy','boss'), policy('double','activation','heavy','boss'),
-  policy('firespray','hit','normal','fire'), policy('rolling-drum-contact','hit','normal','drum'),
-  policy('rolling-drum-burst','hit','normal','drum'),
+  policy('firespray','hit','normal','fire'),
 ];
 const bind = (namespace, keys, prefix) => Object.fromEntries(keys.map(key => [namespace + ':' + key, [prefix + key]]));
 export const bindings = {
