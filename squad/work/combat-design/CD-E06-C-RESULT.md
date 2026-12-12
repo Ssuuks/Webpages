@@ -101,3 +101,7 @@ d61a61c / Actions 48985272129: 303/304, split 실제 사망/2 runner 소환 통�
 ### 후속 구현 1 — 공통 드럼 폭발
 - stationary/rolling prop와 cart/boss rolling-drum은 동일 `drumExplosion`, `drumContact` 데이터를 공유한다. 사격 파괴는 적 반경 피해 + 분대 근접 오폭 두 typed 사건, 접촉은 한 번의 직접 손실 후 제거(사격 파괴 사건 미발동). 자폭은 직접 접촉의 양 진영 사건 유지, 사격 제거 시 적 피해만. 반경 2.2, 고유 attack 8, 적 계수 2 / 분대 0.5는 CD-BAL 임시 값.
 - bprop.death.extra 선택 필드로 기존 단일 death 계약 호환 유지. BF는 복수 payloads를 반환하고 BR은 기존 follow-up budget 경로에 전달. 엔진의 ID별 분기 없음. 실제 근접/원거리 파괴와 얼음 사망 시험 추가. CI 확인 전.
+
+### 후속 구현 2 — 보스 공통 접근/접촉 복원
+- 근거 F05-16/17 및 사용자 12-13 결정, 이전 DIP-04 #268 확인. 선택적 move.approach, phase.moveRate, clash 역할(전 phase의 수동 target slot), contactOnly stagger 도입. BE가 예고 없는 동안 전방 접근·좌우 추적, 접촉에 도달하면 패턴 중단과 0.5초 능력 쿨다운의 R6a 접촉 공격, 접촉 중 누적 피해→경직/후퇴/재접근. 돌진 종료가 분대 뒤로 지나치지 않도록 접근형만 clamp. 기존 move만 가진 정의에는 종전 좌우 추적 유지. 런타임 신규 상태 없음.
+- 기존 12개 boss에 공통 기본값(좌우 0.6, 전진 1.3, phase 이동×1.25, 근접 고정 공격, 경직 문턱)은 provisional. 원본 병력 비례 stomp 손실·정밀 계수 및 공정 예고 중 연속 걷기의 정확한 legacy 재현은 별도 통합/밸런싱 검토. 신규 엔진은 고정 예고 원점 계약으로 예고 중 정지. 실제 이동/접촉/복원 테스트 추가, CI 확인 전. 개별 보스 스킬·페이즈는 별도 세션.

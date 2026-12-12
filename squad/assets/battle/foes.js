@@ -5,9 +5,9 @@
 // typed data (bfoeMove / bdeath / boss patterns); labels are opaque role tails.
 import { DT } from '../kernel/contracts.js';
 import { rand } from '../kernel/rng.js';
-import { hitHalf, SQUAD_DEPTH, touches, EDGE } from './geometry.js';
+import { hitHalf, SQUAD_DEPTH, touches, EDGE, radiusWithCap } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
-import { admitSwap, finiteProduct } from './content.js';
+import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
 
 export function createFoes() { return { next: 0, active: [], boss: null }; }
 const shapeOfBody = (hx, hz, k) => { const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
@@ -160,10 +160,14 @@ export function onKill(ctx, ev, killerRole) {
 }
 
 // ---------------- boss ----------------
+const bossPhase = (d, b) => b.phase ? d.phases[b.phase - 1] : null;
+// Legacy front contact distance: squad depth plus the current boss body's front extent.
+const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ctx.st.squad.n, SQUAD_R_CAP) + (bossPhase(d, b)?.depth ?? d.depth) * 0.6;
+const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
 export function enterArena(ctx, def, x, z) {
   const d = ctx.def(def);
   const l2 = ctx.l2.spawn({ label: 'boss', team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
-    attack: d.attack, attackSpeed: 1, moveSpeed: 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
+    attack: d.attack, attackSpeed: 1, moveSpeed: d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
   const id = ctx.newId();
   ctx.link(l2, { role: 'boss:' + d.label, def, kind: 'boss', id });
@@ -180,6 +184,7 @@ export function onBossDamage(ctx, amount) {
   if (!b || b.down) return;
   const d = ctx.def(b.def), t = ctx.st.clock.t;
   if (!d.stagger || t + 1e-9 < b.stun) return;
+  if (d.stagger.contactOnly && !atClash(ctx, d, b, ctx.l2.entity(b.l2))) { b.acc = 0; return; }
   b.acc += amount;
   if (b.acc + 1e-9 < d.stagger.damage) return;
   b.acc = 0; b.stun = t + d.stagger.time;
@@ -245,11 +250,22 @@ export function bossUpdate(ctx) {
     ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
   if (t + 1e-9 < b.stun) return; // staggered: no movement, no pattern start (due patterns start when it ends)
-  if (d.move && !b.tele.length && !b.rep) {
-    const sq = ctx.st.squad, step = Math.min(Math.abs(sq.x - e.x), d.move.speed * DT);
-    if (step > 0) ctx.l2.move(b.l2, clampX(e.x + Math.sign(sq.x - e.x) * step), e.z);
+  if (d.move && !b.tele.length && !b.rep && e.canMove !== false) {
+    const sq = ctx.st.squad, phase = bossPhase(d, b), rate = phase?.moveRate ?? 1;
+    const mul = d.move.approach ? e.moveSpeed / d.move.approach : 1;
+    const step = Math.min(Math.abs(sq.x - e.x), d.move.speed * mul * DT);
+    const z = d.move.approach ? Math.max(bossReach(ctx, d, b), e.z - e.moveSpeed * rate * DT) : e.z;
+    if (step > 0 || z !== e.z) ctx.l2.move(b.l2, clampX(e.x + Math.sign(sq.x - e.x) * step), z);
   }
   const ee = ctx.l2.entity(b.l2);
+  if (atClash(ctx, d, b, ee)) {
+    // Like legacy clash: stop launching ranged patterns once the boss has reached the squad.
+    b.tele = []; b.rep = null;
+    const ability = b.slots[d.clash], slot = ctx.l2.slots(b.l2).find(s => s.ability === ability);
+    if (ee.canAttack && slot && slot.next <= t + 1e-9) return { src: b.l2, ability, owner: 'boss', id: b.id };
+    return;
+  }
+  if (d.stagger?.contactOnly) b.acc = 0;
   // A charge moves the boss when it resolves, so it starts alone and nothing starts while it is pending.
   const charging = () => b.tele.some(x => x.kind === 'charge');
   if (b.rep && t + 1e-9 >= b.rep.next && !charging()) {
@@ -304,7 +320,8 @@ export function resolvePatterns(ctx) {
     results.push({ ...r, pat: x.pat });
     if (x.kind === 'charge' && r.ok) {
       const len = ctx.content.l2.require('l2ability', x.ability).data.shape.length.value;
-      ctx.l2.move(b.l2, clampX(x.ox + x.dx * len), x.oz + x.dz * len);
+      const z = x.oz + x.dz * len;
+      ctx.l2.move(b.l2, clampX(x.ox + x.dx * len), d.move?.approach ? Math.max(bossReach(ctx, d, b), z) : z);
     }
   }
   return { results, payloads };

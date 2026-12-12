@@ -150,3 +150,22 @@ test('C ice death slows surviving enemies, not the squad',()=>{
   assert.ok(e&&ent(b,e).statuses.some(s=>s.effect==='l2effect:c-ice-death'));
   assert.ok(Math.abs(ent(b,e).moveSpeed-1.6*0.6)<1e-8);
 });
+
+test('C production boss approaches, strikes en route, then clashes without ranged pattern starts; restore matches',()=>{
+  const bt=make({});
+  assert.ok(bt.command({kind:'enterArena',boss:'bboss:mid-yeti',x:2,dz:6}).ok);
+  const boss=()=>bt.state().foes.boss;
+  const initial=ent(bt,boss());
+  const early=run(bt,60); const after=ent(bt,boss());
+  assert.ok(after.z<initial.z && Math.abs(after.x)<Math.abs(initial.x));
+  let clash=false, seenWarn=false, contactTicks=0;
+  for(let i=0;i<1500&&!bt.result()&&contactTicks<3;i++){
+    const cs=run(bt,1); if(bt.view().telegraphs.length)seenWarn=true;
+    if(kind(cs,'contact').some(c=>c.owner==='boss'&&c.ok)){clash=true;contactTicks++;}
+  }
+  assert.ok(seenWarn,'pattern warning during approach');
+  assert.ok(clash&&contactTicks>=2,'repeated clash attacks');
+  assert.equal(boss().tele.length,0);
+  const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
+  assert.deepEqual(run(bt,40),run(copy,40)); assert.equal(bt.digest(),copy.digest());
+});

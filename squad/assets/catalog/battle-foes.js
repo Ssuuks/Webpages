@@ -47,6 +47,7 @@ export const l2 = [
   ab('ice-death', { attackType: undefined, ...event(1.5), ...friendly, coefficient: 0, effects: [E('ice-death')] }),
   ab('officer', { attackType: undefined, ...event(4), ...friendly, coefficient: 0, period: S(0.5), delivery: area(0, 1, 0, 'source'), effects: [E('officer')] }),
   // The telegraph draws these exact shapes; repeats get fresh warnings, not hidden second impacts.
+  ab('clash', { range: M(8), period: S(0.5), coefficient: 2 }),
   ab('slam', { targeting: near('point'), range: M(40), shape: line(26, 2.0) }),
   ab('volley', { ...point(1.2, 0.3), coefficient: 0.8 }),
   ab('line', { ...point(1), coefficient: 0 }),
@@ -77,9 +78,10 @@ const pattern = {
   firespray: { role: 'firespray', every: 8, warn: 1.6 },
 };
 const boss = (key, label, hp, attack, roles, extra = {}) => {
-  const slots = roles.map(role => ({ role, ability: A(role), auto: false }));
+  const slots = [...roles, 'clash'].map(role => ({ role, ability: A(role), auto: false }));
   return d('bboss', key, { label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 0.8,
-    slots, phases: [{ below: 0.5, slots, defense: 'large', depth: 0.8, rate: 1.25 }],
+    move: { speed: 0.6, approach: 1.3 }, clash: 'clash', stagger: { damage: hp * 0.15, time: 1.3, push: 2, contactOnly: true },
+    slots, phases: [{ below: 0.5, slots, defense: 'large', depth: 0.8, rate: 1.25, moveRate: 1.25 }],
     patterns: roles.map(role => pattern[role]), ...extra });
 };
 const policy = (key, lossUnit, threat, cause) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause });
@@ -105,7 +107,7 @@ export const battle = [
   // Boss summon can spawn only bfoe. A shot-destructible large rolling object uses the same body/contact/event contract.
   foe('rolling-drum', { label: '굴러오는 드럼통', defense: 'building', hp: 24, r: 0.48, speed: 5, attack: 4,
     contact: drumContact, death: drumDeaths }),
-  boss('desert', '우락이', 850, 6, ['slam','line','charge'], { stagger: { damage: 90, time: 1.3, push: 2 } }),
+  boss('desert', '우락이', 850, 6, ['slam','line','charge'], { stagger: { damage: 90, time: 1.3, push: 2, contactOnly: true } }),
   boss('snow', '빙수', 950, 6, ['slam','line','double']),
   boss('city', '와장창', 1100, 7, ['slam','wide','drumroll']),
   boss('forest', '뽀글이', 1000, 6, ['volley','line','double']),
@@ -123,7 +125,7 @@ export const battle = [
   policy('bomb-hostile','hit','normal','bomb'), policy('bomb-collateral','hit','normal','bomb'),
   policy('leap','hit','normal','leap'), policy('fire-trail','hit','normal','fire'), policy('fire-death','hit','normal','fire'),
   policy('emerge','hit','normal','mole'), policy('cannon','hit','normal','cannon'),
-  policy('slam','activation','heavy','boss'), policy('volley','hit','normal','boss'),
+  policy('clash','hit','normal','boss-clash'), policy('slam','activation','heavy','boss'), policy('volley','hit','normal','boss'),
   policy('charge','hit','normal','boss'), policy('wide','activation','heavy','boss'), policy('double','activation','heavy','boss'),
   policy('firespray','hit','normal','fire'),
 ];

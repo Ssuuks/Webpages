@@ -427,8 +427,8 @@ function runtime(cfg, content, st0, l20, ports) {
     BE.spawnWindow(ctx);
     for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z))) cues.push(k);
     for (const f of BE.drainers(ctx)) BF.drainNear(ctx, f.x, f.z, f.reach, f.frac);
-    BE.bossUpdate(ctx);
-    const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R)];
+    const bossContact = BE.bossUpdate(ctx);
+    const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R), ...(bossContact ? [bossContact] : [])];
     // R5 domain timers and periodic recovery (§7.1: pool -> N, never after a wipe), then queues only (role slots,
     // targets); no resource spent.
     tickMods();
