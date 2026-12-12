@@ -187,7 +187,7 @@ function runtime(cfg, content, st0, l20, ports) {
     drop: l2id => { S.l2.remove(l2id); tomb(l2id); },
     cue: c => cues.push(c),
     at: point => contributions(point),
-    kitAction: (a, k, d) => kitAction(a, k, d),
+    kitAction: (a, k, d, durationMul) => kitAction(a, k, d, durationMul),
     fieldCheck: a => BF.fieldAction(ctx, a, true),
   };
   // ---------- modifiers (§7.6): instances {mod, owner, src, lv, left, uses} in BR `mods`; pipelines are derived per read ----------
@@ -242,10 +242,10 @@ function runtime(cfg, content, st0, l20, ports) {
   // ---------- kit actions (§7.2) ----------
   // A timed modifier from a cast is owned by the casting kit (src = its def id): a second cast of the same kit refreshes
   // it, another kit granting the same mod is a separate instance.
-  function kitAction(a, k, d) {
+  function kitAction(a, k, d, durationMul) {
     if (a.kind === 'timedModifier') {
       const m = modDef(a.mod);
-      upsertMod(a.mod, 'skill', k.def, a.lv ?? 1, BA.kitDuration(ctx, k, a.duration ?? (d.duration || null) ?? m.duration ?? null, 3600), m.uses ?? null);
+      upsertMod(a.mod, 'skill', k.def, a.lv ?? 1, BA.kitDuration(a.duration ?? (d.duration || null) ?? m.duration ?? null, durationMul, 3600), m.uses ?? null);
       cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill', src: k.def });
     } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, a.n ?? Math.max(1, Math.floor(cfg.loadout.referenceTroops * a.fraction)), 'skill', sqDef, pipe());
     else if (a.kind === 'fieldAction') {

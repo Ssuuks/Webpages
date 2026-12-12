@@ -8,7 +8,7 @@ Base b30a81c2640ff21d52928216f1c189f3ac603995. User approved easy–medium commo
 | Hero basic attack separate from skill activation; effect-only support | kit basic, kitActions, BA queue; no new L2 attack logic | HR-P2/P3 |
 | Permanent effective level + troop influence | loadout.kitLevels, kit power data and passive scaleWithLevel | HR-P2/P3 |
 | Attack/defense kit | loadout.kitMode, kitForMode; conservative window over both variants | HR-P2 |
-| Charge/duration modifiers | kit.charge, kit.duration; duration snapshotted on cast | HR-P3 |
+| Charge/duration modifiers | kit.charge, kit.duration; one duration multiplier captured at cast entry, shared by activation and all timed modifiers; new effects influence subsequent casts only | HR-P3/P4 |
 | One-pass support amplification | support.amp only original numeric support effects, no own or recursive amplification; excludes riders, probability/count and rewards | HR-P3 |
 | Fixed reference troop recruitment | grantTroops fraction + loadout.referenceTroops, not current N | HR-P2 |
 

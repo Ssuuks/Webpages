@@ -22,7 +22,7 @@ export function bodyAbility(weapon, n, key = null) { return variantId(profileTem
 const forKind = (ctx, point, kind, defId) => ctx.at(point).filter(c => attackSourceMatches(c.e, kind, defId));
 /** Composed multiplier of one point for a source kind, times `base` last (finite, V2-01; saturated by base()). */
 const mul = (ctx, point, kind, base = 1, defId) => finiteProduct([...forKind(ctx, point, kind, defId).map(c => c.v), base]);
-export const kitDuration = (ctx, k, value, cap = 600) => value == null ? value : finiteProduct([value, mul(ctx, 'kit.duration', k.def.startsWith('bhero:') ? 'hero' : 'support', 1, k.def)], cap);
+export const kitDuration = (value, multiplier, cap = 600) => value == null ? value : finiteProduct([value, multiplier], cap);
 const kitPower = (ctx, d, k, shotAtk) => d.power ? d.power.attackScale[Math.min(ctx.kitLevel(k.def), d.power.attackScale.length) - 1] * (1 + d.power.troopInfluence * (shotAtk - 1)) : 1;
 const basicAuto = (ctx, d, a) => d.basic?.ability === a && ['self','forward'].includes(ctx.content.l2.require('l2ability', a).data.targeting.mode);
 /** Technical saturation (V1-04): a composed base is clamped to what L2 admits (attack <= MAX_MAGNITUDE, attackSpeed <=
@@ -225,6 +225,8 @@ function cast(ctx, k, item) {
   const d = ctx.kit(k.def);
   if (!ready(k, d)) return { ...item, ok: false, reason: 'resource' };
   const actions = kitActions(d);
+  // One duration snapshot per cast: effects granted below cannot change this cast's duration.
+  const durationMul = mul(ctx, 'kit.duration', k.def.startsWith('bhero:') ? 'hero' : 'support', 1, k.def);
   // BR domain pre-check (E05-B fieldAction): a field action that cannot apply refuses the whole cast before L2 runs.
   if (!item.manual) for (const x of actions) if (x.kind === 'fieldAction') { const why = ctx.fieldCheck(x); if (why) return { ...item, ok: false, reason: why }; }
   let r = { ok: true };
@@ -239,13 +241,13 @@ function cast(ctx, k, item) {
       if (!r.ok) return { ...item, ...r };
     }
   }
-  k.charge -= d.cost; k.cd = d.cd; k.act = kitDuration(ctx, k, d.duration ?? 0); k.uses++;
+  k.charge -= d.cost; k.cd = d.cd; k.act = kitDuration(d.duration ?? 0, durationMul); k.uses++;
   for (const x of actions) if (x.kind !== 'l2Activate') {
     if (x.kind === 'fieldAction') {
       const why = ctx.fieldCheck(x);
       if (why === 'no-gate' || why === 'no-hazard') { ctx.cue({ kind: 'skillSkipped', action: x.field, reason: why }); continue; }
     }
-    ctx.kitAction(x, k, d);
+    ctx.kitAction(x, k, d, durationMul);
   }
   return { ...item, ...r };
 }

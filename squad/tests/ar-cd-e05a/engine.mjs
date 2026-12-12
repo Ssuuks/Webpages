@@ -474,3 +474,44 @@ test('HR-P3 effect-only supports and one-pass amplification, level growth, charg
   const rs = restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(bt.checkpoint()))});
   run(bt,240);run(rs,240);assert.equal(bt.digest(),rs.digest());
 });
+
+test('HR-P4 duration snapshot: action order, existing modifiers, subsequent casts and expiry', async () => {
+  const amp = hrMod('hr-time', [{kind:'kit.duration',src:['hero'],value:[2]}]);
+  const power = hrMod('hr-power', [{kind:'attack.mul',src:['body'],value:[2]}]);
+  const a = {kind:'timedModifier',mod:amp.id,duration:2};
+  const b = {kind:'timedModifier',mod:power.id,duration:2};
+  const hero = (key, actions) => hrDef('bhero',key,hrKit(key,{duration:2,actions}));
+  const first = hero('hr-time-first',[a,b]), last = hero('hr-time-last',[b,a]);
+  const long = hero('hr-time-long',[{...a,duration:6},b]);
+  const content = await contentOf({battle:[amp,power,first,last,long]});
+  const create = h => createBattle({content,config:configOf({stage:{speed:0},hero:h.id})});
+  const castNext = bt => {
+    const prev = bt.state().forces.hero.uses;
+    for (let i=0;i<300 && !bt.result();i++) {
+      bt.step({skill:true});
+      if (bt.state().forces.hero.uses > prev) return;
+    }
+    assert.fail('expected successful hero cast');
+  };
+  const left = (bt, id) => bt.state().mods.find(x=>x.mod===id && x.owner==='skill')?.left;
+  const check = (bt, seconds) => {
+    assert.equal(bt.state().forces.hero.act,seconds);
+    assert.equal(left(bt,power.id),seconds);
+  };
+  for (const h of [first,last]) {
+    const bt = create(h);
+    castNext(bt); check(bt,2); assert.equal(left(bt,amp.id),2);
+    castNext(bt); check(bt,2); // original modifier expired before the next cast
+    const ext = create(h);
+    assert.ok(setMods(ext,{add:[{mod:amp.id}]}).ok);
+    castNext(ext); check(ext,4); assert.equal(left(ext,amp.id),4);
+    assert.ok(setMods(ext,{remove:[amp.id]}).ok);
+    check(ext,4); // no retroactive shortening
+    castNext(ext); check(ext,2);
+  }
+  const bt = create(long);
+  castNext(bt); check(bt,2); assert.equal(left(bt,amp.id),6);
+  castNext(bt); check(bt,4); assert.equal(left(bt,amp.id),12);
+  const rs = restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(bt.checkpoint()))});
+  run(bt,120); run(rs,120); assert.equal(bt.digest(),rs.digest());
+});
