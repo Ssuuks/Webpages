@@ -138,8 +138,8 @@ const battleRules = {
   },
   bkitAction: {
     l2Activate: { ability: str, aim: opt(enm(TARGET_POLICIES)) },
-    timedModifier: { mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })), duration: opt(num({ min: 0.05, max: 600 })) },
-    grantTroops: { n: opt(num({ count: true, min: 1 })), fraction: opt(num({ min: 0.000001, max: 1 })) },
+    timedModifier: { mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })), scaleWithLevel: opt(bool), duration: opt(num({ min: 0.05, max: 600 })) },
+    grantTroops: { n: opt(num({ count: true, min: 1 })), fraction: opt(num({ min: 0.000001, max: 1 })), nByLevel: opt(arr(num({ count: true, min: 1 }), 1, 10)), fractionByLevel: opt(arr(num({ min: 0.000001, max: 1 }), 1, 10)) },
     recruitSpecial: { special: ref('bspecial') },
     fieldAction: { field: enm(FIELD_ACTIONS), dist: opt(pos(60)) },
   },
@@ -181,7 +181,11 @@ function semanticMod(m, { fail }) {
 function semanticKit(k, { fail }) {
   for (const d of [k, ...(k.defense ? [k.defense] : [])]) {
   const l2 = kitActions(d).filter(a => a.kind === 'l2Activate');
-  for (const a of kitActions(d)) if (a.kind === 'grantTroops' && ((a.n === undefined) === (a.fraction === undefined))) fail('actions', 'COMBINATION', 'grantTroops needs exactly one of n or fraction');
+  for (const a of kitActions(d)) {
+    if (a.kind === 'grantTroops' && ['n','fraction','nByLevel','fractionByLevel'].filter(k => a[k] !== undefined).length !== 1) fail('actions', 'COMBINATION', 'grantTroops needs exactly one fixed or level-scaled amount');
+    if (a.kind === 'timedModifier' && a.scaleWithLevel && a.lv !== undefined) fail('actions', 'COMBINATION', 'choose fixed lv or scaleWithLevel');
+  }
+  for (const p of d.passive ?? []) if (p.scaleWithLevel && p.lv !== undefined) fail('passive', 'COMBINATION', 'choose fixed lv or scaleWithLevel');
   if (d.basic && l2.some(a => a.ability === d.basic.ability)) fail('basic', 'COMBINATION', 'basic and active ability IDs must differ');
   // A cast is atomic: at most one L2 activation, run first; domain actions apply only after it is accepted (§6.9).
   if (l2.length > 1) fail('actions', 'RANGE', 'at most one l2Activate per kit');
@@ -289,7 +293,7 @@ export const battleContracts = Object.freeze({
     bhero: { fields: modeKitFields, semantic: semanticKit },
     bsupport: { fields: modeKitFields, semantic: semanticKit },
     // Modifier (§7.6): typed contributions per level; duration/uses are the default timer/count of an instance.
-    bmod: { fields: { label: str, maxLv: num({ count: true, min: 1, max: MAX_LEVEL }), duration: opt(num({ min: 0.05, max: 3600 })), uses: opt(count1),
+    bmod: { fields: { label: str, maxLv: num({ count: true, min: 1, max: MAX_LEVEL }), duration: opt(num({ min: 0.05, max: 3600 })), uses: opt(count1), kitOnly: opt(bool),
       effects: arr(rule('bmodEffect'), 1, 8) }, semantic: semanticMod },
     // Facility (§7.5 E03-C): behaviour kind + data (absent = attack, the E04 slice). dur: durability base (per 'troops'
     // = x squad start N), level scale 1 + 0.3(lv - 1); attack/heal scale 1 + 0.25(lv - 1). breach: takes breach cost.
@@ -339,6 +343,12 @@ export const specialAbilities = d => [...new Set([1, ...(d.levels ?? []).map((_,
 export const kitActions = d => d.actions ?? (d.ability === undefined ? [] : [{ kind: 'l2Activate', ability: d.ability }]);
 export const kitAbilities = d => [...new Set([d.ability, d.basic?.ability, ...kitActions(d).filter(a => a.kind === 'l2Activate').map(a => a.ability)].filter(x => x !== undefined))];
 export const kitForMode = (d, mode) => mode === 'defense' && d.defense ? d.defense : d;
+export const kitModLevel = (action, lv, maxLv) => action.scaleWithLevel ? Math.min(lv, maxLv) : action.lv ?? 1;
+export const usesReferenceTroops = a => a.kind === 'grantTroops' && (a.fraction !== undefined || a.fractionByLevel !== undefined);
+export function kitTroopGrant(a, lv, reference) {
+  const at = xs => xs[Math.min(lv, xs.length) - 1];
+  return a.n ?? (a.nByLevel ? at(a.nByLevel) : Math.max(1, Math.floor(reference * (a.fraction ?? at(a.fractionByLevel)))));
+}
 const kitVariants = d => [d, ...(d.defense ? [d.defense] : [])];
 /** S3 rider applicability (BA): only on hostile damage slots with an attack type, never repeating an own effect. */
 export function riderApplies(l2, abilityId, effectId) {
