@@ -13,6 +13,8 @@
 
 필요한 인물·세계 법칙만 CANON의 링크에서 추가로 읽는다. 용어집과 WORLD/CHARACTERS는 탐색·화면 용어 지도이며 소유 원본을 대체하지 않는다. 기존 제품의 ID와 서사 의미, 현재 확정 사항과 상세 연출 후보를 혼동하지 않는다. 실제 대사는 SCENARIO 또는 해당 cast 한 곳에서만 관리. [ROADMAP](BR4-ROADMAP.md)과 [DLC](DLC-ROADMAP.md), [미래 캐릭터 연구](BR-FUTURE-CHARACTER-NOTES.md)는 해당 미결·확장 작업 전용이다. 개발 운영은 [콘텐츠 총괄](BR4-CONTENT-DIRECTORS.md), 아트 운영은 [ART-PIPELINE](ART-PIPELINE.md), 실제 재고·채택·결손은 [아트 작업판](../../art-concepts/br-character/ART-DIRECTOR-BOARD.md)과 해당 manifest를 따른다. 기술 명세 BR01/BR56, 제품 코드·STORY, FIELD/SYSTEMS의 옛 수치·역할 표는 실제 구현 검증용이지 세계관 입력이 아니다.
 
+**적/전투 관련 집필·배치 작업만:** [FOE-BOARD](FOE-BOARD.md)에서 적 ID·행동·지역별 첫 등장·아트 참조의 해당 행을 확인한다. SCENARIO와 승인 전투 계약의 소유권은 유지하며, 미결 배치·외형 후보를 설정으로 확정하지 않는다.
+
 ## 현재 인수 및 다음 착수: C2 상세 설계
 
 BR-N4A/B(#237/#239), BR-N4I(#241), C1-P05(#232), C1-P01~04 해금 대사(#246)는 머지 완료. P06·BR-N4C는 [#249](https://github.com/Ssuuks/Webpages/pull/249) 사용자 방향 및 상세 원고 승인(동행·점진 기억·짤랑 기묘함 보강 반영), 독립 검수·머지 대상. 해당 PR 머지 뒤 C1 전체 115판과 비인간 보스 방향을 인수한다. 승인 원고·기억/공개 조건·55 인연은 유지하고 완료 연구나 P01~05를 반복하지 않는다.
