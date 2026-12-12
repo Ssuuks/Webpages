@@ -288,4 +288,7 @@
 - enh: 28
 - card: 8
 - cons: 3
-정적 행 총 237 (효과/별칭/튜닝 포함, 고유 캐릭터/제품 ID 총수 아님). hero 9와 support 9는 같은 인물의 별개 역할. ENH 28 = 14 대상×2, FX_EVO/2 7씩, GUN_EVO/2 3씩, SP_EVO/2 4씩. COMBOS 12 정의 vs COMBO_IDS2 8 선택 목록; RELIC_CUT 12 미출현 조건, SUPPLY_IDS 3 실제 선택 vs 정의 4. 실제 등록 facility 8은 FACS와 facilities.js FACILITY_IDS 별도 대조 필요. 자동 추출의 한계: 지정 테이블 중심이며 동적 개체/강화 효과 실제 분기 전수와 정확한 unlock 연결은 G13. 해당 미검증을 PASS로 선언하지 않는다.
+정적 행 총 237 (효과/별칭/튜닝 포함, 고유 캐릭터/제품 ID 총수 아님). hero 9와 support 9는 같은 인물의 별개 역할. ENH 28 = 14 대상×2, FX_EVO/2 7씩, GUN_EVO/2 3씩, SP_EVO/2 4씩. COMBOS 12 정의 vs COMBO_IDS2 8 선택 목록; RELIC_CUT 12 미출현 조건, SUPPLY_IDS 3 실제 선택 vs 정의 4. 시설 FACS 8개 및 facilities.js:2 FACILITY_IDS 8개와 인벤토리 facility:* 집합 일치(스크립트 Set 비교). 자동 추출의 한계: 지정 테이블 중심이며 동적 개체/강화 효과 실제 분기 전수와 정확한 unlock 연결은 G13. 해당 미검증을 PASS로 선언하지 않는다.
+
+## 4. 문서 read-back 검사
+`split('\n').filter(rowRegex).map(splitPipe)`로 4개 문서를 다시 읽어 ID·필수 셀·참조 검사. 결과: `{"direct":85,"unique":85,"missing":[],"unexpected":[],"extra":37,"extraUnique":37,"inventory":237,"inventoryUnique":237,"facIds":["barricade","tower","lamp","bell","magazine","infirmary","mg_tower","mortar"],"actualFac":["barricade","tower","lamp","bell","magazine","infirmary","mg_tower","mortar"],"facilityMatch":true,"gap":13,"ledger":12,"unresolvedRefs":[],"emptyRequired":[]}`. 이 검사는 구조/참조 검사이며 의미상 전수 확인이 아니다.
