@@ -24,6 +24,7 @@
 - 동일 항목의 최신 사용자 승인 및 소유 원본이 정본이다. 구 코드/원화/과거 PR·채팅·archive/는 비교/역사 자료이며 미결·후보를 사실로 승격하지 않는다.
 - 소유 원본 한 곳만 수정하고 연관 사건·공개·관계·해금·아트 참조·생성 색인을 같은 PR에서 검수한다. 승인된 대사·맥락·캐릭터성·ID/기존 권리를 보존한다. 신규 설정/실질적 개편은 기존 집필·승인 절차 준수. 생성 색인 직접 편집 금지.
 - **아트·에셋 단일 진입점:** [ART-PIPELINE](squad/work/base-remaster/ART-PIPELINE.md) (디렉팅·운영·현재 AP), [ART-DELIVERY.json](squad/art-concepts/ART-DELIVERY.json) (제품 요구·납품·binding SSOT), [ART-LEGACY-MIGRATION.json](squad/art-concepts/ART-LEGACY-MIGRATION.json) (기존 재고 이관 증거), [납품 계약](squad/work/base-remaster/ART-HANDOFF-CONTRACT.md) / [스키마](squad/work/base-remaster/ART-HANDOFF-SCHEMA.json). 먼저 관련 demand/assetKey 및 소유 제작 manifest만 조회한다. 과거 PR 반복 탐색, 재인벤토리화, 중복 에셋맵/SSOT 신설 금지. 개별 제작 manifest는 대표 디자인·후보·원본 이력, ART-DELIVERY만 제품용 승인/연결 정본이다. 대표 디자인 채택 시 기존 관련 demand에 제작 manifest/디자인 참조를 연결하되 기술 규격 미확정이면 READY 승격 금지. 런타임 registry는 승인 데이터의 생성 결과이며 활성 `squad/` 연결은 개발 담당. 개발·설계 모델은 원화·갤러리·Drive 이미지·inline 픽셀/RLE/base64를 직접 컨텍스트에 넣지 않는다. 필요한 metadata만 조회하고 파일 검사·copy/hash/디코딩은 자동화한다. 부족하면 아트 담당에게 요청/HOLD. 직접 시각 검수는 아트 전담 또는 지정된 화면/결함 검증만.
+- **적 콘텐츠 공통 참조:** 적의 설계·배치·아트·검증 작업은 [FOE-BOARD](squad/work/base-remaster/FOE-BOARD.md)의 해당 ID/월드 행부터 확인한다. 전투 규칙·수치는 승인 전투 계약/카탈로그, 등장·서사는 SCENARIO, 외형 채택은 제작 manifest, 제품 납품은 ART-DELIVERY가 소유한다. 적 추가·변경 시 소유 원본 및 관련 색인 행의 정합을 같은 PR에서 확인하고 필요한 경우 갱신한다. 전체 적 자료 반복 조회나 색인을 별도 SSOT로 승격하는 작업 금지.
 - S-DONE/A-DONE 및 제품 통합/출시, 별도 구현 착수 승인 게이트는 유지한다. C1 상세·캐릭터 원고 1차 완료를 전체 서사/아트 완료로 간주하지 않는다.
 
 ## 1. 역할
