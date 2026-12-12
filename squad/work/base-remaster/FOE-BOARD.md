@@ -21,7 +21,7 @@
 | 수레 / elite:cart | 사망/접촉 시 운반 드럼통 1회 폭발(phys 조건) | P03 L6~9 | cart / 채택 #319: 붉은 드럼통·황색 외바퀴 수레·미는 사람, 아래 §2 | F05-07 |
 | 도약 / elite:leap | 웅크림 예고→고정점 도약, 일부 CC로 중단 | 미결 | 미등록 / 도약 자세·변이된 다리 후보 | F05-08 |
 | 치유 / elite:healer | 주변 아군 적 지속 회복 | 미결 (P02 배치 후보, §5) | 미등록 / 채택 #321 의무병: 흰 의무 배낭·녹색 십자, 회복원/대상 효과 구분 | F05-09 |
-| 게이트 도둑 / elite:thief | 미통과 덧셈 게이트 수치 감소 | 미결 | 미등록 / 게이트 흡수 동작 | F05-10 |
+| 게이트 도둑 / elite:thief | 미통과 덧셈 게이트 수치 감소 | 미결 (P06 배치 후보, §5) | 미등록 / 채택 P06: 거대한 밝은 손·노란 티켓 가방·청록 매표복 | F05-10 |
 | 불 / elite:firez | 이동·사망 시 도로 불, 구 엔진 둔화/빙결 해제 | P05 L1~5 | fire / 채택 P05: 탄화 인간형·몸을 휩싼 큼직한 적색/주황 화염, 화염 전사 아님 | F05-11 |
 | 땅굴 / elite:mole | 지하 이동·폭발 예외·출현 예고/타격 | 미결 (P05 배치 후보, §5) | 미등록 / 채택 P05: 상체만큼 큰 밝은 은회색 드릴·황색 안전모, 출현 예고 별도 | F05-12 |
 | 대포 / elite:cannon | 원거리 예고 포탄·범위 폭발 | 미결 (P02 배치 후보, §5) | 미등록 / 채택 #321 박격포병: 큰 포신·탄약 배낭·낮은 자세, 착탄 표식 별도 | F05-13 |
@@ -42,7 +42,7 @@
 | P03 무너진 도시 | 자폭·수레 | 자폭·수레 채택 완료 [#319 manifest](../../art-concepts/br-world/c1-p03/manifest.json); 중간보스 ID 미정 | 공통 적 팔레트 |
 | P04 버섯 숲 | 독침·오염·분열 | 오염·분열 외형 채택; 균사 좀비·중간보스 신규 후보(§5) | [P04 manifest](../../art-concepts/br-world/c1-p04/manifest.json), 독침 채택 원화 및 공통 적 팔레트 |
 | P05 용암 협곡 | 불; 굴착 배치 후보 | [P05 manifest](../../art-concepts/br-world/c1-p05/manifest.json): 불·굴착·석탄 노동 거인 외형 채택, 미결 §5 | 공통 적 팔레트 |
-| P06 놀이공원 | 신규 첫 적 미확인; 기존 조합 | 신규 후보 별도 결정 | 방패·거구·질주 등 |
+| P06 놀이공원 | 신규 첫 적 미확인; 게이트 도둑 배치 후보 | [P06 manifest](../../art-concepts/br-world/c1-p06/manifest.json): 지휘자 중간보스·게이트 도둑 외형 채택, 미결 §5 | 방패·거구·질주 등 |
 
 공통 대표 원화 4종은 [AP3-C DESIGN](../../art-concepts/br-foe/common/DESIGN.md) / [manifest](../../art-concepts/br-foe/common/manifest.json) (#313) 참조. 후속 7종은 신규 원화 우선 후보이며 이미 진행된 작업의 실제 manifest를 먼저 확인하여 중복 생성 금지. 공통 적의 지역 차이는 도트 팔레트 변주(A36~40)만. 월드 중간보스는 별도 대표 디자인 후보이며 신규 전투 ID/규칙/납품 확정 아님. 기존 8개 보스 패턴(slam/volley/line/charge/wide/double/drumroll/firespray)과 적 능력 조합 가능성은 전투 담당 검토 대상; [보스 작업판](BOSS-ART-BOARD.md)과 혼동하지 않는다.
 
@@ -71,6 +71,8 @@
 | 균사 좀비 / P04 | 미정 (가칭 elite:mycelium) | **분대 접촉 후 균사 부착·지속 피해 신규 기능 방향 채택**; 외형 채택, 미구현/assetKey 미등록, 지속시간·틱·피해 및 원천별 중첩 미정 | P04 후보, 레벨 미정 | CD-E05 접촉 효과·상태이상 조합 지원 확인, CD-E06 상세 계약/등록, G01·서사 배치, AP/U02 납품 | [P04 manifest: mycelium](../../art-concepts/br-world/c1-p04/manifest.json) |
 | 석탄 노동 거인 / P05 | 미정 | 중간보스 외형 채택; 삽으로 석탄 퍼 던지기·내려찍기 후보, 패턴·등록·assetKey 미정 | P05 중간보스 후보, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [P05 manifest: miniboss](../../art-concepts/br-world/c1-p05/manifest.json) |
 | 굴착 좀비 / P05 | elite:mole | 기존 지하 접근·출현 예고·돌출 타격 재사용, 외형 채택, assetKey 미등록 | P05 후보, 레벨 미정 | CD-E06 기존 ID 이관 확인, G01·서사 배치, AP/U02 요구 등록 | [P05 manifest: mole](../../art-concepts/br-world/c1-p05/manifest.json) |
+| 악단 지휘자 / P06 | 미정 | 중간보스 외형 채택; 지휘봉 내려찍기·휘두르기 후보, 패턴·등록·assetKey 미정 | P06 후보, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [P06 manifest: miniboss](../../art-concepts/br-world/c1-p06/manifest.json) |
+| 게이트 도둑 / P06 | elite:thief | 기존 미통과 덧셈 게이트 감소 기능 재사용, 외형 채택, assetKey 미등록 | P06 후보, 레벨 미정 | CD-E06 기존 ID 이관 확인, G01·서사 배치, AP/U02 요구 등록 | [P06 manifest: thief](../../art-concepts/br-world/c1-p06/manifest.json) |
 
 ### 5.1 담당별 필수 인수 게이트
 
