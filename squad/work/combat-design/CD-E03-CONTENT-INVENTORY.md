@@ -305,3 +305,6 @@
 
 ## 5. G12/G13 후속 인수
 #306 댓글 7647556617 재조사: CHUNK의 lv 인수 메서드 18개, UNLOCK 20키, LEARN 34키(보스 8), MATES 9명. 생성/진행 공급 정의이며 각각 신규 L2 능력을 뜻하지 않는다. main.js:2027 신규 무한모드는 build:2. 기존 모드의 공급·해금은 유지하고 전투 실행은 공통 BR/L2. RELIC_CUT 12 및 bag 제외로 개편판 유물 후보 10, COMBO_IDS2 8, SUPPLY_IDS 3(시작 유물 별도 공급). 이는 현행 선택 정책 근거이며 비활성 콘텐츠 일괄 삭제 승인은 아니다. E06에서 활성 ID와 새 catalog 참조/효과, E07에서 해금·학습 문구 및 공급, E08에서 도달성을 대조한다.
+
+## 6. 후속 결정 반영 read-back
+구조/참조 재검사: `{"direct":85,"directUnique":85,"missing":[],"unexpected":[],"extra":37,"extraUnique":37,"inventory":237,"inventoryUnique":237,"ledger":14,"gap":13,"counts":{"유지":13,"흡수":25,"반환":8,"승인 변경":18,"L2 대체":19,"이관":2},"unresolvedRefs":[],"malformed":[],"empty":[],"returned":["F02-03","F04-01","F05-02","F05-19","F05-20","F05-21","F05-23","F05-28"],"stale":[]}`. 런타임 테스트나 개별 콘텐츠의 실제 동작 검증은 아니다.
