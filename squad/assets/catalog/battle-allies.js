@@ -80,7 +80,8 @@ const val = (kind, value, extra = {}) => ({ kind, value: [value], ...extra });
 const power = (v, src = ['body']) => val('attack.mul', v, { src });
 const rider = key => ({ kind: 'attack.rider', ids: [E(key)], src: ['body'] });
 const profile = key => ({ kind: 'attack.profile', key });
-const road = ['saw', 'wall', 'rock', 'mine', 'fire', 'fog', 'pool', 'spit'];
+// C #328 uses loss causes (not prop names): prop covers wall/door/shutter.
+const road = ['saw', 'prop', 'drum', 'rock', 'mine', 'fire', 'toxin', 'spit'];
 const levels = key => Array.from({ length: 9 }, (_, i) => ({
   attackScale: 1 + 0.2 * (i + 1),
   ...(key !== 'medic' && i < 2 ? { ability: A('special-' + key + '-lv' + (i + 2)) } : {})
@@ -103,6 +104,8 @@ export const battle = [
   ...guns.map(g => def('bweapon', g.key, { template: A('gun-' + g.key), role: 'gun', ...(g.aimed ? { aim: 'highestHp' } : {}),
     profiles: profiles.map(key => ({ key, template: A('gun-' + g.key + '-' + key) })), shotTable, shotAttack }, 'GUNS')),
   def('bsquad', 'main', { label: '숫자부대', start: 10, nMax: 9999, weapon: 'bweapon:rifle', death: { minLoss: 3, frac: 0.2, chance: 0.25 }, escortMin: 3 }, 'UNITS'),
+  // E07 must include this unconditional initial modifier in all applicable loadouts.
+  mod('saw-special-guard', [val('death.guard', 1, { causes: ['saw'] })], 'UNITS'),
   mod('ammo-pierce', [profile('pierce')], 'AMMO'),
   mod('ammo-burst', [rider('burst')], 'AMMO'),
   mod('ammo-rapid', [val('attack.speed', 1.25, { src: ['body'] })], 'AMMO'),
