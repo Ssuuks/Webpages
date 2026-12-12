@@ -1491,11 +1491,13 @@
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "feature:BT02",
-        "feature:BT04"
+        "feature:BT04",
+        "source:squad/art-concepts/br-foe/common/DESIGN.md",
+        "source:squad/art-concepts/br-foe/common/manifest.json"
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "L1/L2 기본 적 접근/피격 식별; A27 6 pose 후보. 질주/거구 등 후속 적 포함 금지. #245 HOLD 후보: legacy.art.concepts.remaster.v13.enemies.grunt.grunt.size.test.14x15.v01.png.4454deffcee3, legacy.art.concepts.remaster.v13.enemies.grunt.grunt.density2x.test.v01.png.bdc5bbb1c4aa. 구 코드 추출/표현 비교 후보: squad/assets/pix/foes.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A27 2x 외형 채택 확정. 프레임/anchor 후보는 검수표; 신규 worldSize 및 duration/clip 계약 미확정, asset row 보류."
+      "notes": "L1/L2 기본 적 접근/피격 식별; A27 6 pose 후보. 질주/거구 등 후속 적 포함 금지. #245 HOLD 후보: legacy.art.concepts.remaster.v13.enemies.grunt.grunt.size.test.14x15.v01.png.4454deffcee3, legacy.art.concepts.remaster.v13.enemies.grunt.grunt.density2x.test.v01.png.bdc5bbb1c4aa. 구 코드 추출/표현 비교 후보: squad/assets/pix/foes.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A27 2x 외형 채택 확정. 프레임/anchor 후보는 검수표; 신규 worldSize 및 duration/clip 계약 미확정, asset row 보류.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 사람에 가장 가까운 이족 형태, 낡은 생활복, 자주색 머리, 국소 침식색. 제작 assetId br_ap3c_grunt_concept_v01, 원화 squad/art-concepts/br-foe/common/grunt-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음."
     },
     {
       "demandId": "demand.battle.boss.basic.normal",
@@ -1848,11 +1850,13 @@
       "subjectId": "runner",
       "refs": [
         "world:C1-P01",
-        "source:squad/lore/SCENARIO.md#C1-P01"
+        "source:squad/lore/SCENARIO.md#C1-P01",
+        "source:squad/art-concepts/br-foe/common/DESIGN.md",
+        "source:squad/art-concepts/br-foe/common/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L5 질주 적 시각 요구. A28 runner 2x 6 pose; 지역 후보 A36~40. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+      "notes": "L5 질주 적 시각 요구. A28 runner 2x 6 pose; 지역 후보 A36~40. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 붉은 머리, 마른 몸, 길어진 사지와 비정상적 관절, 낮게 숙인 추격 자세. 제작 assetId br_ap3c_runner_concept_v01, 원화 squad/art-concepts/br-foe/common/runner-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음."
     },
     {
       "demandId": "demand.battle.foe.brute.default",
@@ -1864,11 +1868,13 @@
       "subjectId": "brute",
       "refs": [
         "world:C1-P01",
-        "source:squad/lore/SCENARIO.md#C1-P01"
+        "source:squad/lore/SCENARIO.md#C1-P01",
+        "source:squad/art-concepts/br-foe/common/DESIGN.md",
+        "source:squad/art-concepts/br-foe/common/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L10 거구 시각 요구. A30 brute 2x 4 pose; 지역 후보 A36~40. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+      "notes": "L10 거구 시각 요구. A30 brute 2x 4 pose; 지역 후보 A36~40. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 과대 상체와 팔, 비대칭 어깨·잔해 융합, 인간의 옷과 얼굴 흔적. 제작 assetId br_ap3c_brute_concept_v01, 원화 squad/art-concepts/br-foe/common/brute-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음."
     },
     {
       "demandId": "demand.battle.foe.shield.default",
@@ -1944,11 +1950,13 @@
       "subjectId": "spit",
       "refs": [
         "world:C1-P04",
-        "source:squad/lore/SCENARIO.md#C1-P04"
+        "source:squad/lore/SCENARIO.md#C1-P04",
+        "source:squad/art-concepts/br-foe/common/DESIGN.md",
+        "source:squad/art-concepts/br-foe/common/manifest.json"
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L1~5 독침 적 시각 요구. A29 spit 5 pose, A38 forest 변주; 별도 독침/예고 표현. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토."
+      "notes": "L1~5 독침 적 시각 요구. A29 spit 5 pose, A38 forest 변주; 별도 독침/예고 표현. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 인간형, 팽창한 목, 커진 입과 눈, 길어진 손; 양서류형 폐기. 제작 assetId br_ap3c_spit_concept_v01, 원화 squad/art-concepts/br-foe/common/spit-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음."
     },
     {
       "demandId": "demand.battle.foe.contaminated.default",
