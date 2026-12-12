@@ -8,7 +8,7 @@ import { EDGE } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session } from './l2/engine.js';
-import { BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, MOD_OWNERS } from './content.js';
+import { BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
@@ -344,7 +344,7 @@ function runtime(cfg, content, st0, l20, ports) {
     tickFacts = []; followups = []; eventsThisTick = 0;
     const sq = st.squad, prevZ = sq.z;
     // R2 squad: move, R once per tick, shape only when it changes (S1), companions follow.
-    BS.moveSquad(sq, input, c.phase === 'arena' ? 0 : ctx.stage.speed, contributions('move.mul').reduce((m, x) => m * x.v, 1));
+    BS.moveSquad(sq, input, c.phase === 'arena' ? 0 : ctx.stage.speed, finiteProduct(contributions('move.mul').map(x => x.v), MOVE_MUL_LIMIT));
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
     if (!BS.sameShape(shape, S.l2.entity(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
     sq.shapeN = sq.n;

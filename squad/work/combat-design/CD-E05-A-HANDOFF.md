@@ -27,7 +27,7 @@
   - `setWeapon{weapon}` — 같은 역할. 조립(`sync`)이 이전 무기 능력에서 `from` 교체(쿨다운 유지). 새 무기에 활성 profile key가 없으면 기본 template.
   - `setFront`·`reroll` — E05-A 범위 밖, `unsupported-e05` 유지(§7 G-1).
 - **modifier(§7.6):** `bmod{label, maxLv, duration?, uses?, effects:[{kind: 기여점, value[lv-1] | ids[lv-1] | key, 필터}]}`. 기여점·소유 모듈·읽는 단계는 `MOD_POINTS` 표가 유일한 정본이다(임의 priority·병합 없음). 인스턴스는 효과 id(`mod`)와 실제 부여 원천(`src`)을 구분해 (mod, owner, src)마다 하나다. owner(`kit`·`cmd`·`skill`)는 출처 분류일 뿐 원천 식별자가 아니다: kit 패시브 src = 그 kit 정의 id, kit 발동 timedModifier src = 발동한 kit 정의 id, 명령 src = 호출자가 준 원천 id. 레벨·기간·횟수·제거는 원천별. 같은 단계의 여러 기여는 catalog 선언 순서(정본 id 순) → owner 순서 `kit → cmd → skill` → 원천 id → 효과 순서. 필터: `causes`·`except`·`threat`(손실 계열), `causes`(gain), `src`(BA 계열 source 종류).
-  - **기여점별 고정 합성(A1/A4, 사용자 확정):** 공격력·공속·이속·획득·회복 배율은 곱, 피해 경감(`loss.reduce`·`loss.contact`·`gate.reduce`)은 잔여 비율 `∏(1−v)`의 곱, 주기 회복 절대량은 합, 회피는 원천별 독립 확률 판정(대량 기대값 정책 유지), profile은 단일 선택, 부활·사망 보호는 원천별 독립 발동. 배율을 모두 합성한 뒤 한 번 정수화한다(원천별 내림 없음). 7단계 순서와 결정론 실행 순서는 그대로. 무한모드의 강한 시너지는 오류가 아니며 게임 밸런스용 중첩 상한·모드별 산식 분기는 없다(수치는 CD-BAL).
+  - **기여점별 고정 합성(A1/A4, 사용자 확정):** 공격력·공속·이속·획득·회복 배율은 곱, 피해 경감(`loss.reduce`·`loss.contact`·`gate.reduce`)은 잔여 비율 `∏(1−v)`의 곱, 주기 회복 절대량은 합, 회피는 원천별 독립 확률 판정(대량 기대값 정책 유지), profile은 단일 선택, 부활·사망 보호는 원천별 독립 발동. 배율을 모두 합성한 뒤 한 번 정수화한다(원천별 내림 없음). 배율 곱은 공통 유한 합성 `finiteProduct`(content.js)로 계산한다(V2-01): 정상 구간은 단순 곱과 같은 값·순서, 중간 overflow/underflow는 2의 거듭제곱 재스케일로 유지해 Infinity × 0 = NaN이 생기지 않고 이후 감소 배율도 반영되며, 0배가 있으면 0, 마지막에 한 번만 목적지 범위로 포화(공격 조립은 L2 범위, 증원·회복은 nMax·회복 풀, 이동 배율은 기술 경계 `MOVE_MUL_LIMIT` 1000). 원천별 cap·원천 수 상한 없음. 7단계 순서와 결정론 실행 순서는 그대로. 무한모드의 강한 시너지는 오류가 아니며 게임 밸런스용 중첩 상한·모드별 산식 분기는 없다(수치는 CD-BAL).
   - **rider:** S3의 같은 rider id dedup과 slot당 최대 8(`MAX_RIDERS`)은 L2 기술 계약으로 그대로 둔다. 원천 중첩과는 별개다: 같은 rider를 주는 두 원천은 각자 인스턴스로 남지만 slot에는 rider id 하나만 설치된다.
   - BS: `loss.reduce`(1단계), `loss.contact`(2단계, 접촉 능력 단위만), `loss.evade`(3단계), `loss.revive`(6단계, `below` 이하이면 N = v), `death.guard`(7단계 사망 판정 앞), `heal.periodic`(R5, 병사/초), `heal.mul`(풀 반환 배율), `gain.mul`(획득, 게이트 제외), `gate.reduce`(게이트 손실만), `move.mul`(R2 횡이동 속도).
   - BA: `attack.mul`·`attack.speed`(source 종류별 base 배율), `attack.rider`(S3 rider, 적대·attackType 있는 slot만, 자기 효과 중복 없음), `attack.profile`(본대 profile 축, 선언 순서 첫 기여 중 무기가 가진 key).
@@ -66,19 +66,20 @@
 | 불변식: 경감·회복·전멸·특수병 사망 순서 | `applyLossUnit` 단계표 | E05A-L4, E05A-L5 | 충족 |
 | 불변식: 결정론 RNG·checkpoint/restore, 파생 상태 정합 (V1-05) | `squad` RNG만 사용, verify 조립 전체 대조(`desired(ctx, body.n)`, 캐시, L2 원본 base) | E05A-R1(캐시·원본 base·auto·src 변조), E05A-M3, E04-35/C1 유지 | 충족 |
 | 합성 결과·slot admission 단일 경로 (V1-04) | `forces.js` `desired`/`base`/`slot`(포화), `sameSlots`(auto 포함) | E05A-K3(rider 9 → 8, attack 1e18 → 1e15, speed 1e4 → 1e3, 포화 중 레벨·병력 변경) | 충족 |
+| 배율 유한 합성 (V2-01) | `content.js` `finiteProduct`, `forces.js` `mul`, `squad.js` `applyGain`/`applyHeal`, `runtime.js` move.mul | E05A-F1(overflow×0, overflow 뒤 감소, underflow 뒤 증가, 정상 구간 동일, gain/heal/주기 회복), E05A-K5(attack 1e6×53+0배 → 0, gain·move 0배, 제거 후 포화, restore 연속) | 충족 |
 | 불변식: 명령 원자성 | 기존 트랜잭션 + 형식 검사 | E05A-M1(복합 요청 롤백), E04-O2 | 충족 |
 | 불변식: 능력 교체 시 쿨다운·비행탄 보존 | S2 `from` 단일 경로(`writeSlots`) | E05A-A2(profile·무기), E05A-S1(특수병 레벨), E04-25 유지 | 충족 |
 | 불변식: 아군 portAffinity none | `companion` 공통 | E05A-A1(본대·특수병·영웅) | 충족 |
 | 불변식: 분대 폭 상한 1.4 | `SQUAD_R_CAP` 단일 상수(변경 없음) | E05A-A1(N 300까지), E04-34 | 충족 |
 | 불변식: 탄수와 탄당 공격력 독립 조립 | `desired`(tier ← N, atk ← curve × mod) | E05A-A1 | 충족 |
 | 불변식: 최대 공격 도달 범위 window | `requiredAhead`(profile·레벨·지원·rider) + admission/acquire/verify | E05A-S2 | 충족 |
-| 기존 E04·AR 경량 시험 유지 | — | `squad/tests/ar-*/unit.mjs` 232/232 | 충족 (E04-O2 기대값 1건 갱신, §1) |
+| 기존 E04·AR 경량 시험 유지 | — | `squad/tests/ar-*/unit.mjs` 234/234 | 충족 (E04-O2 기대값 1건 갱신, §1) |
 
 ## 4. 실행 결과 (로컬 Node v22.23.5)
 
-- `node --experimental-default-type=module --test squad/tests/ar-*/unit.mjs` → tests 232, pass 232, fail 0 (기준 main 209 + E05-A 23; V1 보완에서 L6·M3·K4 추가, L1·K3·R1 등 갱신).
+- `node --experimental-default-type=module --test squad/tests/ar-*/unit.mjs` → tests 234, pass 234, fail 0 (기준 main 209 + E05-A 25; V1 보완에서 L6·M3·K4, V2 보완에서 F1·K5 추가).
 - 변경 JS 문법(`node --input-type=module --check`) 전부 통과, `core.js` import smoke 통과.
-- 성능 `node --experimental-default-type=module squad/tests/ar-cd-e04/perf.mjs 3000`(V1 보완 후): A p95 0.389 ms / max 2.736 ms, A1 p95 0.282 ms, B p95 0.057 ms — E04 예산(p95 4 ms, max 8 ms, provisional) 안.
+- 성능 `node --experimental-default-type=module squad/tests/ar-cd-e04/perf.mjs 3000`(V2 보완 후): A p95 0.411 ms / max 2.465 ms, A1 p95 0.326 ms, B p95 0.056 ms — E04 예산(p95 4 ms, max 8 ms, provisional) 안.
 
 ## 5. 결정·예외 (provisional, 수치는 CD-BAL)
 
@@ -136,6 +137,12 @@
 | V1-05 restore 파생 상태 | 조립 전체 재도출 대조(slot·캐시·L2 원본 base, 조립 기준 N `body.n`) | E05A-R1 |
 | V1-06 정수 병력 | `loss.revive` 값 정수 admission | E05A-C1, L6 |
 | V1-07 아군 표적 | 능력 `filter`에 따른 표적 후보, auto 조건·발동 동일 경로 | E05A-K4 |
+
+## 10. 재검토 V2 대응 (HOLD P1 잔여 1)
+
+| 항목 | 조치 | 시험 |
+|---|---|---|
+| V2-01 합성 중간 overflow × 0 → NaN | 공통 유한 합성 `finiteProduct`: 0배 우선, 정상 구간은 단순 곱과 같은 값, 중간 overflow/underflow는 정확한 2의 거듭제곱 재스케일, 끝에서 한 번 목적지 범위로 포화. BA 공격력·공속(`mul`), BS 증원(`applyGain`)·회복(`applyHeal`, 주기 회복 포함), 이동(`move.mul`, `MOVE_MUL_LIMIT`)에 적용. 구조·밸런스·원천 수 상한 변경 없음 | E05A-F1, E05A-K5 |
 
 ## 8. 미검증·이관
 

@@ -53,6 +53,14 @@ export const E5_BATTLE = [
   // Strong-build modifiers at the top of their admitted ranges (technical saturation, V1-04).
   mod('mega', 1, [{ kind: 'attack.mul', value: lv(1e6), src: ['body'] }]),
   mod('hyper', 1, [{ kind: 'attack.speed', value: lv(100), src: ['body'] }]),
+  // Finite composition (V2-01): strong multipliers per point and a 0x one declared after them (sorted id order).
+  mod('surge', 1, [{ kind: 'gain.mul', value: lv(100) }]),
+  mod('tonic', 1, [{ kind: 'heal.mul', value: lv(100) }]),
+  mod('jet', 1, [{ kind: 'move.mul', value: lv(10) }]),
+  mod('zgain', 1, [{ kind: 'gain.mul', value: lv(0) }]),
+  mod('zheal', 1, [{ kind: 'heal.mul', value: lv(0) }]),
+  mod('zmove', 1, [{ kind: 'move.mul', value: lv(0) }]),
+  mod('zmul', 1, [{ kind: 'attack.mul', value: lv(0), src: ['body'] }]),
   mod('rush', 1, [{ kind: 'attack.mul', value: lv(2), src: ['body'] }], { duration: 1 }),
   mod('capa', 1, [{ kind: 'attack.rider', ids: [RIDERS[0]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[1]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[2]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[3]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[4]], src: ['body'] }]),
   mod('capb', 1, [{ kind: 'attack.rider', ids: [RIDERS[5]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[6]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[7]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[8]], src: ['body'] }]),

@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { keyedRng } from '../../assets/kernel/rng.js';
 import { createSquad, applyLossUnit, applyGate, applyHeal, applyGain, periodicHeal, addSpecial, EVADE_DRAWS } from '../../assets/battle/squad.js';
+import { finiteProduct } from '../../assets/battle/content.js';
 
 const DEF = { start: 10, nMax: 300, death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 };
 /** Fake BR pipe: mods = [{kind, v, uses?, g?, ...filters}] in declaration order; entries with the same g are effects
@@ -202,4 +203,28 @@ test('E05A-H1 recovery (pool) vs reinforcement (gain): heal.mul, periodic recove
   assert.equal(applyGain(sq, 3, 'skill', DEF, gm), 6); assert.equal(applyGain(sq, 3, 'card', DEF, gm), 3, 'cause filter');
   assert.equal(sq.pool, 0, 'reinforcement never fills the pool');
   sq.wiped = true; assert.equal(applyGain(sq, 3, 'skill', DEF, gm), 0, 'no gain once wiped');
+});
+
+test('E05A-F1 finite composition (V2-01): overflow x 0 = 0 (not NaN), overflow then reducing factors, underflow then growth, normal range unchanged; BS gain/heal stay finite', () => {
+  const big = k => Array(k).fill(1e6);
+  assert.equal(finiteProduct([...big(53), 0]), 0, '1e318 x 0 = 0');
+  assert.ok(Number.isNaN(big(53).reduce((m, v) => m * v, 1) * 0), 'the plain product is NaN here');
+  assert.ok(Math.abs(finiteProduct([...big(53), 1e-300, 1e-18]) - 1) < 1e-12, 'a later reducing factor still counts past an intermediate overflow');
+  assert.ok(Math.abs(finiteProduct([...Array(400).fill(1e-6), ...big(400)]) - 1) < 1e-9, 'underflow then growth');
+  assert.equal(finiteProduct(big(60)), Number.MAX_VALUE); assert.equal(finiteProduct(big(60), 1e15), 1e15, 'saturated once, at the end');
+  for (const xs of [[2, 3, 0.1], [0.7, 1.3, 2.9, 1e6], [5, 1e-3]]) assert.equal(finiteProduct(xs), xs.reduce((m, v) => m * v, 1), 'normal range: the same product');
+  // BS: gain.mul 100 x 155 sources then 0x -> no gain; without the 0x -> capped at nMax; heal likewise, never NaN.
+  const gains = [...Array(155).fill({ kind: 'gain.mul', v: 100 })];
+  let sq = squad(20);
+  assert.equal(applyGain(sq, 3, 'skill', DEF, pipeOf([...gains, { kind: 'gain.mul', v: 0 }])), 0); assert.equal(sq.n, 20);
+  assert.equal(applyGain(sq, 3, 'skill', DEF, pipeOf(gains)), 280); assert.equal(sq.n, 300);
+  assert.ok(Number.isFinite(sq.ledger.gained) && Number.isFinite(sq.peak));
+  const heals = [...Array(155).fill({ kind: 'heal.mul', v: 100 })];
+  sq = squad(20); applyLossUnit(sq, unit(6), DEF, rng(), pipeOf());
+  assert.equal(applyHeal(sq, 2, DEF, pipeOf([...heals, { kind: 'heal.mul', v: 0 }])), 0);
+  assert.equal(sq.pool, 6); assert.equal(sq.healAcc, 0); assert.equal(sq.n, 14);
+  assert.equal(applyHeal(sq, 2, DEF, pipeOf(heals)), 6, 'capped by the pool'); assert.equal(sq.pool, 0);
+  assert.ok([sq.n, sq.healAcc, sq.lossFrac, sq.ledger.healed].every(Number.isFinite));
+  sq = squad(20); applyLossUnit(sq, unit(6), DEF, rng(), pipeOf());
+  assert.equal(periodicHeal(sq, DEF, pipeOf([{ kind: 'heal.periodic', v: 1e6 }, ...heals, { kind: 'heal.mul', v: 0 }]), 1 / 60), 0, 'periodic recovery through a 0x heal.mul');
 });

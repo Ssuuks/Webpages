@@ -51,6 +51,31 @@ export const MOD_POINTS = Object.freeze({
   'attack.mul': { owner: 'BA', min: 0, max: 1e6 }, 'attack.speed': { owner: 'BA', min: 0, max: 100 },
   'attack.rider': { owner: 'BA', min: 0, max: 0 }, 'attack.profile': { owner: 'BA', min: 0, max: 0 },
 });
+/** Finite composition of multipliers (V2-01). Multiplies `values` left to right exactly like a plain product while the
+ *  running value stays in normal range; outside it the mantissa is rescaled by exact powers of two, so an intermediate
+ *  overflow or underflow never turns into Infinity x 0 = NaN and a later reducing factor still counts. Any 0 factor gives
+ *  0 (so does a non-positive input, which the callers already treat as nothing). The result is saturated once, at the end, to `limit` (the destination's technical bound). Factors are finite >= 0
+ *  (catalog admission); no per-source cap, no source-count cap. */
+const P = 2 ** 500, Q = 2 ** -500;
+export function finiteProduct(values, limit = Number.MAX_VALUE) {
+  let m = 1, e = 0;
+  for (let v of values) {
+    if (!(v > 0)) return 0;
+    if (v > Number.MAX_VALUE) v = Number.MAX_VALUE;
+    while (v >= P) { v *= Q; e += 500; }
+    while (v < Q) { v *= P; e -= 500; }
+    m *= v;
+    while (m >= P) { m *= Q; e += 500; }
+    while (m < Q) { m *= P; e -= 500; }
+  }
+  for (; e >= 500; e -= 500) { m *= P; if (!(m < limit)) return limit; }
+  for (; e <= -500; e += 500) m *= Q;
+  m *= 2 ** e;
+  return m < limit ? m : limit;
+}
+/** move.mul technical bound: the composed lateral speed factor stays finite (lane edge and acceleration already bound
+ *  the motion; not a balance cap). */
+export const MOVE_MUL_LIMIT = 1e3;
 /** Source kinds a BA contribution may target. */
 export const SOURCE_KINDS = Object.freeze(['body', 'special', 'hero', 'support']);
 /** Closed typed kit actions (CD-E03 §7.2). fieldAction is a BF contract and arrives with E05-B. */

@@ -6,7 +6,7 @@
 // shots keep their activation snapshot). BR calls it once at R9' and R9 and after a command, so a body tier swaps at
 // most once per point. Queue items name a ROLE slot, resolved at R6b (v4.3). No content-ID branches.
 import { DT } from '../kernel/contracts.js';
-import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies } from './content.js';
+import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct } from './content.js';
 import { MAX_RIDERS } from './l2/contracts.js';
 import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
 import { pickTarget } from './targeting.js';
@@ -20,7 +20,8 @@ export function bodyAbility(weapon, n, key = null) { return variantId(profileTem
 
 // ---------- modifier reads (BA contribution points; BR supplies ctx.at(point) in declaration order) ----------
 const forKind = (ctx, point, kind) => ctx.at(point).filter(c => c.e.src.includes(kind));
-const mul = (ctx, point, kind) => forKind(ctx, point, kind).reduce((m, c) => m * c.v, 1);
+/** Composed multiplier of one point for a source kind, times `base` last (finite, V2-01; saturated by base()). */
+const mul = (ctx, point, kind, base = 1) => finiteProduct([...forKind(ctx, point, kind).map(c => c.v), base]);
 /** Technical saturation (V1-04): a composed base is clamped to what L2 admits (attack <= MAX_MAGNITUDE, attackSpeed <=
  *  MAX_RATE) and riders to the first MAX_RIDERS in the fixed order. These are L2 technical limits, not balance caps:
  *  growth past them keeps the limit instead of stopping the step or half-applying an assembly. */
@@ -93,10 +94,10 @@ export function dropSpecial(ctx, order) {
 export function desired(ctx, n = ctx.st.squad.n) {
   const f = ctx.st.forces, sq = ctx.st.squad, w = ctx.def(f.body.weapon), shotAtk = shotAttackOf(w, n);
   const key = profileKey(ctx, w), tier = shotTierOf(w, n), ability = bodyAbility(w, n, key);
-  const out = { body: { tier, key, ...base(shotAtk * mul(ctx, 'attack.mul', 'body'), mul(ctx, 'attack.speed', 'body'), [slot(ctx, 'body', ability, w.aim === undefined)]) }, sources: [], kits: [] };
+  const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', shotAtk), mul(ctx, 'attack.speed', 'body'), [slot(ctx, 'body', ability, w.aim === undefined)]) }, sources: [], kits: [] };
   for (const s of f.sources) {
     const d = ctx.def(s.def), L = specialLevel(d, sq.sp.find(x => x.order === s.order).lv);
-    out.sources.push(base(L.attackScale * shotAtk * mul(ctx, 'attack.mul', 'special'), mul(ctx, 'attack.speed', 'special'), [slot(ctx, 'special', L.ability, d.policy === 'auto')]));
+    out.sources.push(base(mul(ctx, 'attack.mul', 'special', L.attackScale * shotAtk), mul(ctx, 'attack.speed', 'special'), [slot(ctx, 'special', L.ability, d.policy === 'auto')]));
   }
   for (const [k, kind] of kitsOf(f)) out.kits.push(base(mul(ctx, 'attack.mul', kind), mul(ctx, 'attack.speed', kind), kitAbilities(ctx.def(k.def)).map(a => slot(ctx, kind, a, false))));
   return out;

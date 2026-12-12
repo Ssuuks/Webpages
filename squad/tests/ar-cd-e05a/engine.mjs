@@ -294,6 +294,27 @@ test('E05A-K3 technical saturation (V1-04): strong builds keep the L2 limits ins
   assert.ok(st.state().forces.supports[0].uses > 0);
 });
 
+test('E05A-K5 finite composition in the runtime (V2-01): attack.mul 1e6 x 53 sources then 0x -> attack 0, gain/move through 0x, steps and restore stay finite', () => {
+  const finite = bt => { const sq = bt.state().squad; return [sq.n, sq.x, sq.vx, sq.pool, sq.healAcc, sq.lossFrac, sq.ledger.gained].every(Number.isFinite); };
+  const bt = battle({ stage: { speed: 0, foes: grunts(3, 8, 1, 'bfoe:post') } });
+  const srcs = Array.from({ length: 53 }, (_, i) => 'relic:' + i);
+  for (const src of srcs) assert.ok(setMods(bt, { add: [{ mod: 'bmod:mega' }, { mod: 'bmod:surge' }, { mod: 'bmod:jet' }] }, src).ok);
+  assert.equal(ent(bt, body(bt).l2).attack, 1e15, 'saturated without the 0x source');
+  assert.ok(setMods(bt, { add: [{ mod: 'bmod:zmul' }, { mod: 'bmod:zgain' }, { mod: 'bmod:zmove' }] }, 'relic:zero').ok, 'admitted, no exception');
+  assert.equal(ent(bt, body(bt).l2).attack, 0, '1e318 x 0 = 0, not NaN');
+  assert.ok(bt.command({ kind: 'grantTroops', n: 5 }).ok); assert.equal(bt.state().squad.n, 10, 'gain through 0x');
+  run(bt, 20, { dir: 1 });
+  assert.equal(bt.state().squad.vx, 0, 'move through 0x'); assert.ok(finite(bt)); assert.equal(bt.result(), null);
+  const rs = restore(JSON.parse(JSON.stringify(bt.checkpoint())));
+  assert.equal(rs.digest(), bt.digest());
+  assert.ok(setMods(bt, { remove: ['bmod:zmul', 'bmod:zgain', 'bmod:zmove'] }, 'relic:zero').ok);
+  assert.equal(ent(bt, body(bt).l2).attack, 1e15);
+  assert.ok(bt.command({ kind: 'grantTroops', n: 1 }).ok); assert.equal(bt.state().squad.n, 300, 'gain saturated at nMax');
+  run(bt, 30, { dir: -1 }); assert.ok(finite(bt)); assert.ok(bt.state().squad.x < 0, 'move factor saturated, motion stays finite (lane edge)');
+  const r2 = restore(JSON.parse(JSON.stringify(bt.checkpoint())));
+  run(bt, 10); run(r2, 10); assert.equal(r2.digest(), bt.digest(), 'restored saturated state continues identically');
+});
+
 test('E05A-K4 kit targets follow the ability filter (V1-07): a friendly targeted heal casts on the squad with no enemy; hostile kits keep enemies', () => {
   const bt = battle({ stage: { speed: 0, foes: [{ z: 1.5, x: 0, def: 'bfoe:ogre' }] }, hero: 'bhero:nurse' });
   run(bt, 120);

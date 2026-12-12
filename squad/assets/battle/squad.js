@@ -7,7 +7,7 @@ import { DT } from '../kernel/contracts.js';
 import { rand } from '../kernel/rng.js';
 import { EDGE, ACCEL, VMAX, TURN, hitHalf, radiusWithCap, SQUAD_DEPTH } from './geometry.js';
 import { applyGateOperation } from './gate.js';
-import { SQUAD_R_CAP } from './content.js';
+import { SQUAD_R_CAP, finiteProduct } from './content.js';
 import { rowCircles } from './l2/geometry.js';
 
 /** Formation radius with the single engine cap SQUAD_R_CAP = 1.4 (§6.15-3, V1-02). */
@@ -128,8 +128,7 @@ export function escortCheck(sq, def) {
 /** Gain pipeline (reinforcement, never the pool): gain.mul contributions, cap nMax; ignored once wiped. */
 export function applyGain(sq, amount, why, def, pipe) {
   if (sq.wiped || !(amount > 0)) return 0;
-  let x = amount;
-  for (const c of pipe?.at('gain.mul') ?? []) if (!c.e.causes || c.e.causes.includes(why)) x *= c.v;
+  const x = finiteProduct([amount, ...(pipe?.at('gain.mul') ?? []).filter(c => !c.e.causes || c.e.causes.includes(why)).map(c => c.v)]);
   const before = sq.n;
   sq.n = Math.min(def.nMax, sq.n + Math.floor(x));
   sq.peak = Math.max(sq.peak, sq.n);
@@ -139,7 +138,7 @@ export function applyGain(sq, amount, why, def, pipe) {
 /** Port heal: fractional accumulator, returns at most the recovery pool (combat losses), cap nMax; after the
  *  barrier's losses and only when not wiped. An empty pool keeps no accumulator (no banked heal). */
 export function applyHeal(sq, amount, def, pipe) {
-  for (const c of pipe?.at('heal.mul') ?? []) amount *= c.v;
+  amount = finiteProduct([amount, ...(pipe?.at('heal.mul') ?? []).map(c => c.v)]);
   if (sq.wiped || !(amount > 0)) return 0;
   if (sq.pool <= 0) { sq.healAcc = 0; return 0; }
   const v = amount + sq.healAcc, whole = Math.min(Math.floor(v), sq.pool);
