@@ -61,3 +61,6 @@ squad/assets/battle/product.js 단일 entry, 공통 파일/필요한 데이터 �
 
 ## 6. E06-0 CI 보완
 최초 head 0ed49a8 Actions 48983610647: 295/296, C01 dependency direction and SW registration 단독 실패. 신규 battle-common.js SHELL 등록 누락. 시험 변경 없이 SW 등록을 추가하고 후속 담당도 같은 계약 준수. 조립 entry는 catalog→battle 역의존 방지를 위해 battle/product.js로 확정. 제품 버전/실제 런타임 연결 불변. 최종 수정 head의 CI를 별도 확인한다.
+
+## 7. 통합 진행 (12/13, 최신 사용자 첨부 실행 기준)
+계약상 D1 → AB 최종 영웅/탄종 → D2 → T 순서로 단일 통합 브랜치와 PR에서 수행한다. 앞의 병렬/별도 PR 지침보다 이번 사용자 실행 지시가 우선한다. [T 결과](CD-E06-T-RESULT.md)의 상태는 Draft/HOLD이며 독립 검증과 이관 결정 전 E06 완료 또는 E07 실행 승인으로 간주하지 않는다. 신규 런타임 라이브 연결·버전·UI는 E07이다.

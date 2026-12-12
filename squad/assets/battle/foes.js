@@ -182,15 +182,18 @@ export function enterArena(ctx, def, x, z) {
 export function onBossDamage(ctx, amount) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
+  // L2 can retire a lethally hit body before BR drains the batched damage
+  // and kill events. Damage still counts in BR's ledger; no stagger on a dead boss.
+  const e = ctx.l2.entity(b.l2);
+  if (!e || !e.alive) return;
   const d = ctx.def(b.def), t = ctx.st.clock.t;
   if (!d.stagger || t + 1e-9 < b.stun) return;
-  if (d.stagger.contactOnly && !atClash(ctx, d, b, ctx.l2.entity(b.l2))) { b.acc = 0; return; }
+  if (d.stagger.contactOnly && !atClash(ctx, d, b, e)) { b.acc = 0; return; }
   b.acc += amount;
   if (b.acc + 1e-9 < d.stagger.damage) return;
   b.acc = 0; b.stun = t + d.stagger.time;
   const cancelled = b.tele.length; b.tele = []; b.rep = null;
-  const e = ctx.l2.entity(b.l2);
-  if (d.stagger.push && e && e.alive) ctx.l2.move(b.l2, e.x, e.z + Math.sign(e.z - ctx.st.squad.z || 1) * d.stagger.push);
+  if (d.stagger.push) ctx.l2.move(b.l2, e.x, e.z + Math.sign(e.z - ctx.st.squad.z || 1) * d.stagger.push);
   ctx.cue({ kind: 'bossStagger', until: b.stun, cancelled });
 }
 /** Pattern interval divisor: the current phase's enrage rate x the boss.rate modifiers (multiply). */
