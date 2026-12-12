@@ -50,6 +50,11 @@ const bump = (sq, cause, field, v) => { const c = sq.ledger.byCause[cause] ??= {
 export const EVADE_DRAWS = 40;
 const matches = (e, u) => (!e.causes || e.causes.includes(u.cause)) && (!e.except || !e.except.includes(u.cause)) && (!e.threat || e.threat === u.threat);
 const chance = (p, rng) => p >= 1 || (p > 0 && rand(rng) < p);
+/** A count-limited instance is checked when its contribution is applied: once its uses reach 0 its remaining
+ *  contributions (same stage or later stages, same unit or later units) do not apply (V1-03). */
+const live = c => c.inst.uses === null || c.inst.uses > 0;
+/** Residual product of the matching reductions of one point (each source's residual multiplies, §7.6 A1). */
+export function residual(list, ok) { let r = 1; for (const c of list) if (live(c) && ok(c)) r *= 1 - c.v; return r; }
 function evade(sq, k, p, rng) {
   if (p <= 0) return 0;
   if (p >= 1) return k;
@@ -59,21 +64,23 @@ function evade(sq, k, p, rng) {
   return b;
 }
 /** Loss pipeline for ONE loss unit (§7.1), stages in fixed order:
- *  whole soldiers k (shared lossFrac), 1 reduction, 2 contact-only reduction (each contribution floors with the carry);
+ *  1 reduction and 2 contact-only reduction compose their residual ratios (product of 1 - v) and the loss is made whole
+ *  ONCE: a = amount x residual + lossFrac, k = floor(a), lossFrac = a - k (the previous carry is not reduced again);
  *  3 evade (squad RNG per soldier, expected value above EVADE_DRAWS); 4 facility absorb (BD); 5 real loss -> recovery
  *  pool (eligible causes) -> facility ledger (BD); 6 revive (one per tick); 7 special death (guard first, threshold).
  *  unit {amount, cause, threat, role, unitKey, contact}; def = bsquad. Returns {real, k, nBefore, wiped, revived, deaths}. */
 export function applyLossUnit(sq, unit, def, rng, pipe) {
   const nBefore = sq.n;
   if (sq.wiped || nBefore <= 0) return { real: 0, k: 0, nBefore, wiped: sq.wiped, revived: 0, deaths: [] };
-  // Whole soldiers with the shared carry, then each reduction contribution in order: a = k(1 - v) + lossFrac, floor
-  // (the old sequential lose() floor with one shared lossFrac; composition values are CD-BAL).
-  const carry = a => { const k = Math.floor(a); sq.lossFrac = Math.min(a - k, 0.999999); return k; };
-  let k = carry(unit.amount + sq.lossFrac);
-  for (const c of pipe.at('loss.reduce')) if (k > 0 && matches(c.e, unit)) k = carry(k * (1 - c.v) + sq.lossFrac);
-  if (unit.contact) for (const c of pipe.at('loss.contact')) if (k > 0 && matches(c.e, unit)) k = carry(k * (1 - c.v) + sq.lossFrac);
+  const ok = c => matches(c.e, unit);
+  const r = residual(pipe.at('loss.reduce'), ok) * (unit.contact ? residual(pipe.at('loss.contact'), ok) : 1);
+  const a = unit.amount * r + sq.lossFrac;
+  let k = Math.floor(a + 1e-9);
+  sq.lossFrac = Math.min(Math.max(0, a - k), 0.999999);
+  // Evade: each source is an independent draw on what is left. A draw fires when k > 0 and its probability is > 0 (a 0%
+  // contribution never fires and spends no use); a fired count-limited draw spends one use whatever it rolled.
   for (const c of pipe.at('loss.evade')) {
-    if (k <= 0 || !matches(c.e, unit)) continue;
+    if (k <= 0 || !(c.v > 0) || !live(c) || !ok(c)) continue;
     k -= evade(sq, k, c.v, rng);
     if (c.inst.uses !== null) pipe.use(c.inst);
   }
@@ -86,7 +93,7 @@ export function applyLossUnit(sq, unit, def, rng, pipe) {
   if (real > 0) pipe.onLoss(unit, real, pooled);
   let revived = 0;
   if (real > 0 && sq.reviveTick !== pipe.tick) for (const c of pipe.at('loss.revive')) {
-    if (sq.n > (c.e.below ?? 0)) continue;
+    if (!live(c) || sq.n > (c.e.below ?? 0)) continue;
     const to = Math.min(def.nMax, c.v);
     if (to <= sq.n) continue;
     // A revive returns lost soldiers: it is recovery (ledger healed) and spends the pool it overlaps (no double return).
@@ -102,7 +109,7 @@ export function applyLossUnit(sq, unit, def, rng, pipe) {
     const latest = sq.sp.reduce((a, b) => (b.order > a.order ? b : a));
     let kept = false;
     for (const c of pipe.at('death.guard')) {
-      if (!matches(c.e, unit)) continue;
+      if (!live(c) || !ok(c)) continue;
       if (chance(c.v, rng)) { kept = true; if (c.inst.uses !== null) pipe.use(c.inst); break; }
     }
     if (!kept && rand(rng) < def.death.chance) deaths.push(latest.order);
@@ -151,12 +158,13 @@ export function periodicHeal(sq, def, pipe, dt) {
   return rate > 0 ? applyHeal(sq, rate * dt, def, pipe) : 0;
 }
 /** Number gate (BF -> BS 'gate' path): applyGateOperation semantics, no reduction/evade/special death/pool. Its own
- *  gate.reduce contributions cut a gate loss (loss -= floor(loss * v), in order); gains are untouched. */
+ *  gate.reduce contributions compose their residuals (product of 1 - v) and cut a gate loss once, in whole soldiers
+ *  (kept loss = ceil(loss x residual); no carry: gate arithmetic stays integer); gains are untouched. */
 export function applyGate(sq, op, value, def, pipe) {
   if (sq.wiped) return 0;
   const before = sq.n;
   let after = Math.floor(Math.max(0, applyGateOperation(before, op, value, def.nMax)));
-  if (after < before) { let loss = before - after; for (const c of pipe?.at('gate.reduce') ?? []) loss -= Math.floor(loss * c.v); after = before - loss; }
+  if (after < before) { const r = residual(pipe?.at('gate.reduce') ?? [], () => true); after = before - Math.max(0, Math.ceil((before - after) * r - 1e-9)); }
   sq.n = after;
   if (sq.n > before) { bump(sq, 'gate', 'gained', sq.n - before); sq.peak = Math.max(sq.peak, sq.n); }
   else if (sq.n < before) bump(sq, 'gate', 'lost', before - sq.n);

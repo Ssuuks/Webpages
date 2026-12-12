@@ -16,7 +16,7 @@ const COORD_LIMIT = 100000;
 export const MAX_MAGNITUDE = 1e15;
 /** Effective (status-modified) stats saturate here so every derived amount stays finite and JSON-exact. */
 export const MAX_DERIVED = 1e18;
-const MAX_RATE = 1e3;
+export const MAX_RATE = 1e3;
 /** Safety valve: periodic applications per status instance per step (intervals are validated >= DT). */
 const MAX_STATUS_TICKS_PER_STEP = 2;
 const GATE_PRUNE_TICKS = 60;

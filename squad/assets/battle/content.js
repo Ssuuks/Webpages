@@ -38,7 +38,11 @@ export const MOD_OWNERS = Object.freeze(['kit', 'cmd', 'skill']);
  *  gain.mul     BS gain pipeline (not gates): amount *= v gate.reduce BS gate path: a gate loss is cut by v (separate)
  *  move.mul     BS R2 lateral speed *= v
  *  attack.mul / attack.speed  BA base attack / attackSpeed *= v (per source kind)
- *  attack.rider BA S3 rider ids[lv-1] on hostile damage slots   attack.profile BA body profile axis key */
+ *  attack.rider BA S3 rider ids[lv-1] on hostile damage slots   attack.profile BA body profile axis key
+ *  Composition across instances (one instance per (mod, owner, src), §7.6 A1/A4/A5): multipliers (attack.*, move,
+ *  gain, heal) multiply; reductions (loss.reduce/contact, gate.reduce) multiply their residuals (1 - v) and are made
+ *  whole once; heal.periodic adds; evade draws independently per source; profile picks one key; revive and guard fire
+ *  per source. Riders dedupe by rider id and keep the first MAX_RIDERS (L2 S3 technical contract, not source stacking). */
 export const MOD_POINTS = Object.freeze({
   'loss.reduce': { owner: 'BS', min: 0, max: 1 }, 'loss.contact': { owner: 'BS', min: 0, max: 1 }, 'loss.evade': { owner: 'BS', min: 0, max: 1 },
   'loss.revive': { owner: 'BS', min: 1, max: 1e6 }, 'death.guard': { owner: 'BS', min: 0, max: 1 },
@@ -88,6 +92,8 @@ function semanticMod(m, { fail }) {
     const p = MOD_POINTS[e.kind], len = e.kind === 'attack.rider' ? e.ids.length : e.value?.length;
     if (e.kind !== 'attack.profile' && len !== m.maxLv) fail('effects.' + i, 'RANGE', 'one value per level (maxLv ' + m.maxLv + ')');
     for (const v of e.value ?? []) if (v < p.min || v > p.max) fail('effects.' + i + '.value', 'RANGE', e.kind + ' value in [' + p.min + ', ' + p.max + ']');
+    // A revive sets N to a whole number of soldiers (troops are integers everywhere, V1-06).
+    if (e.kind === 'loss.revive') for (const v of e.value) if (!Number.isInteger(v)) fail('effects.' + i + '.value', 'RANGE', 'loss.revive value is a whole number of soldiers');
   });
 }
 function semanticKit(k, { fail }) {

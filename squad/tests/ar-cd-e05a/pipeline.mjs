@@ -6,9 +6,12 @@ import { keyedRng } from '../../assets/kernel/rng.js';
 import { createSquad, applyLossUnit, applyGate, applyHeal, applyGain, periodicHeal, addSpecial, EVADE_DRAWS } from '../../assets/battle/squad.js';
 
 const DEF = { start: 10, nMax: 300, death: { minLoss: 3, frac: 0.2, chance: 1 }, escortMin: 0 };
-/** Fake BR pipe: mods = [{kind, v, uses?, ...filters}] in declaration order. */
+/** Fake BR pipe: mods = [{kind, v, uses?, g?, ...filters}] in declaration order; entries with the same g are effects
+ *  of ONE instance (one shared use count). */
 function pipeOf(mods = [], o = {}) {
-  const insts = mods.map(m => ({ inst: { uses: m.uses ?? null, kind: m.kind }, e: m, v: m.v }));
+  const shared = {};
+  const instOf = m => (m.g === undefined ? { uses: m.uses ?? null, kind: m.kind } : (shared[m.g] ??= { uses: m.uses ?? null, kind: m.g }));
+  const insts = mods.map(m => ({ inst: instOf(m), e: m, v: m.v }));
   const used = [], losses = [];
   return { used, losses, tick: o.tick ?? 1,
     at: point => insts.filter(c => c.e.kind === point && (c.inst.uses === null || c.inst.uses > 0)),
@@ -19,7 +22,7 @@ const squad = (n = 10, def = DEF) => ({ ...createSquad({ ...def, start: n }), sh
 const unit = (amount, o = {}) => ({ amount, cause: o.cause ?? 'contact', threat: o.threat ?? 'normal', role: 'x', unitKey: 'h:1', contact: o.contact ?? false });
 const rng = (s = 1) => keyedRng(s, 'test');
 
-test('E05A-L1 stage 1/2: each reduction contribution floors in order with the shared lossFrac (old lose() order); contact-only applies to contact units; cause/threat filters', () => {
+test('E05A-L1 stage 1/2: reductions compose their residuals (product of 1 - v) and the loss is made whole once with the carry; contact-only; cause/threat filters', () => {
   const p = pipeOf([{ kind: 'loss.reduce', v: 0.5 }, { kind: 'loss.reduce', v: 0.5, causes: ['volley'] }, { kind: 'loss.contact', v: 0.5 }]);
   let sq = squad(50);
   assert.equal(applyLossUnit(sq, unit(4, { contact: true }), DEF, rng(), p).real, 1, '4 x 0.5 x 0.5 = 1 (volley-only reduce skipped)');
@@ -30,8 +33,31 @@ test('E05A-L1 stage 1/2: each reduction contribution floors in order with the sh
   assert.equal(sq.n, 48, 'fractions carry in lossFrac (no per-unit rounding loss)');
   const two = pipeOf([{ kind: 'loss.reduce', v: 0.5 }, { kind: 'loss.reduce', v: 0.5 }]);
   sq = squad(50);
-  assert.equal(applyLossUnit(sq, unit(3), DEF, rng(), two).real, 1, '3 -> floor(1.5)=1 carry .5 -> floor(0.5+0.5)=1 (sequential, not 3 x 0.25)');
-  assert.equal(sq.lossFrac, 0);
+  assert.equal(applyLossUnit(sq, unit(3), DEF, rng(), two).real, 0, '3 x 0.5 x 0.5 = 0.75: one floor after composition');
+  assert.equal(sq.lossFrac, 0.75);
+  // V1-02 counterexample: 2 soldiers, 20% then 50% -> 0.8 -> 0 lost, carry 0.8; the reverse order gives the same.
+  for (const order of [[0.2, 0.5], [0.5, 0.2]]) {
+    sq = squad(50);
+    const pr = pipeOf(order.map(v => ({ kind: 'loss.reduce', v })));
+    assert.equal(applyLossUnit(sq, unit(2), DEF, rng(), pr).real, 0, 'order ' + order);
+    assert.ok(Math.abs(sq.lossFrac - 0.8) < 1e-9);
+    assert.equal(applyLossUnit(sq, unit(2), DEF, rng(), pr).real, 1, '0.8 + 0.8 = 1.6 -> 1, carry 0.6');
+    assert.ok(Math.abs(sq.lossFrac - 0.6) < 1e-9);
+  }
+  // The carry is not reduced again: carry 0.75 + 1 x 0.5 = 1.25 -> 1.
+  sq = squad(50); sq.lossFrac = 0.75;
+  assert.equal(applyLossUnit(sq, unit(1), DEF, rng(), pipeOf([{ kind: 'loss.reduce', v: 0.5 }])).real, 1);
+  assert.ok(Math.abs(sq.lossFrac - 0.25) < 1e-9);
+  // 0% and 100% edges; a fully reduced unit leaves the carry as it was.
+  sq = squad(50);
+  assert.equal(applyLossUnit(sq, unit(5), DEF, rng(), pipeOf([{ kind: 'loss.reduce', v: 0 }])).real, 5);
+  sq.lossFrac = 0.5;
+  assert.equal(applyLossUnit(sq, unit(5), DEF, rng(), pipeOf([{ kind: 'loss.reduce', v: 1 }, { kind: 'loss.reduce', v: 0.3 }])).real, 0);
+  assert.equal(sq.lossFrac, 0.5);
+  // Fractional inputs accumulate exactly as whole soldiers.
+  sq = squad(50);
+  for (let i = 0; i < 10; i++) applyLossUnit(sq, unit(0.3), DEF, rng(), pipeOf([{ kind: 'loss.contact', v: 0.5 }]));
+  assert.equal(sq.n, 47, 'non-contact 10 x 0.3 = 3 (contact reduction skipped)');
   const ex = pipeOf([{ kind: 'loss.reduce', v: 1, except: ['boss'] }, { kind: 'loss.reduce', v: 1, threat: 'heavy' }]);
   sq = squad(50);
   assert.equal(applyLossUnit(sq, unit(3), DEF, rng(), ex).real, 0);
@@ -62,6 +88,30 @@ test('E05A-L2 stage 3 evade: per-soldier draws up to EVADE_DRAWS (deterministic 
   assert.equal(lim.used.length, 0);
   for (let i = 0; i < 3; i++) applyLossUnit(sq, unit(2), DEF, rng(), lim);
   assert.equal(lim.used.length, 2); assert.equal(sq.n, 18, 'two uses block two units; the third lands');
+});
+
+test('E05A-L6 count-limited instances: checked when applied, so a spent instance never fires again (same stage, later stage, later unit); 0% never fires; sources independent', () => {
+  // One instance (uses 1) with two evade effects: the first fires and spends it, the second is skipped.
+  let p = pipeOf([{ kind: 'loss.evade', v: 1, uses: 1, g: 'a' }, { kind: 'loss.evade', v: 1, uses: 1, g: 'a' }]), sq = squad(20);
+  assert.equal(applyLossUnit(sq, unit(4), DEF, rng(), p).real, 0, 'first effect blocks all');
+  assert.deepEqual(p.used, ['a']);
+  p = pipeOf([{ kind: 'loss.evade', v: 0.5, uses: 1, g: 'a' }, { kind: 'loss.evade', v: 1, uses: 1, g: 'a' }]); sq = squad(300);
+  const r = applyLossUnit(sq, unit(100), DEF, rng(), p);
+  assert.equal(r.real, 50, 'the spent instance does not run its second evade (expected value 50 left)'); assert.equal(p.used.length, 1);
+  // Same instance across stages: evade spends it, its revive no longer fires.
+  p = pipeOf([{ kind: 'loss.evade', v: 0.5, uses: 1, g: 'b' }, { kind: 'loss.revive', v: 9, uses: 1, g: 'b' }]); sq = squad(2);
+  applyLossUnit(sq, unit(2), DEF, rng(1), p);
+  assert.equal(p.used.length, 1); assert.ok(sq.n < 9, 'no revive from a spent instance');
+  // 0% contribution: never fires, never spends.
+  p = pipeOf([{ kind: 'loss.evade', v: 0, uses: 1 }, { kind: 'death.guard', v: 0, uses: 1 }]); sq = squad(20); addSpecial(sq, 'a');
+  applyLossUnit(sq, unit(5), DEF, rng(), p); assert.deepEqual(p.used, [], '0% evade and a failed guard spend nothing');
+  // Two sources of the same effect are independent: each spends its own use.
+  p = pipeOf([{ kind: 'loss.evade', v: 1, uses: 1, g: 'x' }, { kind: 'loss.evade', v: 1, uses: 1, g: 'y' }]); sq = squad(20);
+  applyLossUnit(sq, unit(3), DEF, rng(), p); applyLossUnit(sq, unit(3), DEF, rng(), p); applyLossUnit(sq, unit(3), DEF, rng(), p);
+  assert.deepEqual(p.used, ['x', 'y']); assert.equal(sq.n, 17, 'two protected units, the third lands');
+  // A revive value is a whole number of soldiers: N stays an integer.
+  sq = squad(3); applyLossUnit(sq, unit(3), DEF, rng(), pipeOf([{ kind: 'loss.revive', v: 4 }]));
+  assert.ok(Number.isInteger(sq.n) && Number.isInteger(sq.pool) && Number.isInteger(sq.ledger.healed));
 });
 
 test('E05A-L3 stage 4/5: facility absorb link before real loss; pool takes eligible causes only; onLoss gets (real, pooled); real loss capped by N', () => {
@@ -129,6 +179,10 @@ test('E05A-G1 gate arithmetic is separate: no reduction/evade/pool/special death
   assert.equal(applyGate(sq, 'mul', 2, DEF, gr), 10, 'gain gate unchanged');
   assert.equal(applyLossUnit(sq, unit(4), DEF, rng(), gr).real, 4, 'gate.reduce never touches combat loss');
   sq = squad(4); assert.equal(applyGate(sq, 'add', -10, DEF, gr), -2, 'gate loss 4 cut by floor(4 x 0.5)');
+  // Several gate reductions compose their residuals once (whole soldiers, no carry): 9 x 0.5 x 0.5 = 2.25 -> 3 kept.
+  const gr2 = pipeOf([{ kind: 'gate.reduce', v: 0.5 }, { kind: 'gate.reduce', v: 0.5 }]);
+  sq = squad(20); assert.equal(applyGate(sq, 'add', -9, DEF, gr2), -3); assert.equal(sq.lossFrac, 0);
+  sq = squad(20); assert.equal(applyGate(sq, 'add', -9, DEF, pipeOf([{ kind: 'gate.reduce', v: 1 }])), 0, '100% gate reduction');
   sq = squad(4); assert.equal(applyGate(sq, 'add', -10, DEF, pipeOf()), -4); assert.equal(sq.wiped, true, 'gate wipe without reduction');
 });
 

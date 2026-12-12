@@ -8,7 +8,7 @@ import { EDGE } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session } from './l2/engine.js';
-import { BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, MOD_OWNERS } from './content.js';
+import { BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, MOD_OWNERS } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
@@ -39,6 +39,8 @@ const bad = (f, m) => { throw new ValidationError(f, m); };
 const STATE_KEYS = ['clock', 'squad', 'field', 'foes', 'forces', 'raidFac', 'mods', 'mode', 'stats', 'rng', 'nextId', 'deferred', 'pendingFacts', 'registry', 'tombstones', 'diagnostics'].sort().join(',');
 class Reject extends Error { constructor(reason) { super(reason); this.reason = reason; } }
 const reject = r => { throw new Reject(r); };
+/** Modifier source id: the granting relic/research/kit id (1..64 chars). */
+const isSrc = v => typeof v === 'string' && v.length >= 1 && v.length <= 64;
 
 function canonical(v) {
   if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
@@ -151,16 +153,20 @@ function runtime(cfg, content, st0, l20, ports) {
     drop: l2id => { S.l2.remove(l2id); tomb(l2id); },
     cue: c => cues.push(c),
     at: point => contributions(point),
-    kitPrecheck: actions => kitPrecheck(actions),
     kitAction: (a, k, d) => kitAction(a, k, d),
   };
-  // ---------- modifiers (§7.6): instances {mod, owner, lv, left, uses} in BR `mods`; pipelines are derived per read ----------
+  // ---------- modifiers (§7.6): instances {mod, owner, src, lv, left, uses} in BR `mods`; pipelines are derived per read ----------
+  // The effect id (mod) and the granting source (src) are separate: one instance per (mod, owner, src). The same mod from
+  // two sources is two instances and both contribute (each point's fixed composition rule applies: multipliers multiply,
+  // reductions multiply their residuals, absolute rates add). owner (kit | cmd | skill) is the source class, not its id.
   const modDef = id => content.battle.require('bmod', id).data;
   const ownerIx = o => MOD_OWNERS.indexOf(o);
-  /** Contributions of a point in the fixed order: bmod declaration order, then owner order, then effect order. */
+  const srcCmp = (a, b) => (a.src < b.src ? -1 : a.src > b.src ? 1 : 0);
+  const findMod = (mod, owner, src) => S.st.mods.find(x => x.mod === mod && x.owner === owner && x.src === src);
+  /** Contributions of a point in the fixed order: bmod declaration order, owner order, source id, then effect order. */
   function contributions(point) {
     const out = [];
-    const list = [...S.st.mods].sort((a, b) => content.modOrder[a.mod] - content.modOrder[b.mod] || ownerIx(a.owner) - ownerIx(b.owner));
+    const list = [...S.st.mods].sort((a, b) => content.modOrder[a.mod] - content.modOrder[b.mod] || ownerIx(a.owner) - ownerIx(b.owner) || srcCmp(a, b));
     for (const inst of list) for (const e of modDef(inst.mod).effects) {
       if (e.kind !== point) continue;
       out.push({ inst, e, v: e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1] });
@@ -170,13 +176,13 @@ function runtime(cfg, content, st0, l20, ports) {
   /** A count-limited contribution fired: one use; the instance ends at zero. */
   function useMod(inst) {
     inst.uses--;
-    if (inst.uses <= 0) { S.st.mods = S.st.mods.filter(x => x !== inst); cues.push({ kind: 'modEnd', mod: inst.mod, owner: inst.owner, why: 'uses' }); }
+    if (inst.uses <= 0) { S.st.mods = S.st.mods.filter(x => x !== inst); cues.push({ kind: 'modEnd', mod: inst.mod, owner: inst.owner, src: inst.src, why: 'uses' }); }
   }
-  function upsertMod(mod, owner, lv, left, uses) {
-    const cur = S.st.mods.find(x => x.mod === mod && x.owner === owner);
-    // Re-adding refreshes the timer and count and keeps the higher level (no stacking of one mod per owner).
+  function upsertMod(mod, owner, src, lv, left, uses) {
+    const cur = findMod(mod, owner, src);
+    // The SAME source re-granting refreshes its timer and count and keeps the higher level; other sources are untouched.
     if (cur) { cur.lv = Math.max(cur.lv, lv); cur.left = left; cur.uses = uses; return cur; }
-    const inst = { mod, owner, lv, left, uses };
+    const inst = { mod, owner, src, lv, left, uses };
     S.st.mods.push(inst);
     return inst;
   }
@@ -185,26 +191,19 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const inst of [...S.st.mods]) {
       if (inst.left === null) continue;
       inst.left = Math.max(0, inst.left - DT);
-      if (inst.left <= 1e-9) { S.st.mods = S.st.mods.filter(x => x !== inst); cues.push({ kind: 'modEnd', mod: inst.mod, owner: inst.owner, why: 'time' }); }
+      if (inst.left <= 1e-9) { S.st.mods = S.st.mods.filter(x => x !== inst); cues.push({ kind: 'modEnd', mod: inst.mod, owner: inst.owner, src: inst.src, why: 'time' }); }
     }
   }
   /** BS stage pipe: contributions + BD loss links (§7.1 stages 4/5). */
   const pipe = () => ({ at: contributions, use: useMod, tick: S.st.clock.tick, absorb: (u, k) => BD.absorbLoss(ctx, u, k), onLoss: (u, r, p) => BD.onSquadLoss(ctx, u, r, p) });
   // ---------- kit actions (§7.2) ----------
-  function kitPrecheck(actions) {
-    const timed = actions.filter(a => a.kind === 'timedModifier');
-    if (!timed.length) return null;
-    const saved = JSON.stringify(S.st.mods);
-    for (const a of timed) upsertMod(a.mod, 'skill', a.lv ?? 1, null, null);
-    const fit = BA.ridersFit(ctx);
-    S.st.mods = JSON.parse(saved);
-    return fit ? null : 'rider-cap';
-  }
+  // A timed modifier from a cast is owned by the casting kit (src = its def id): a second cast of the same kit refreshes
+  // it, another kit granting the same mod is a separate instance.
   function kitAction(a, k, d) {
     if (a.kind === 'timedModifier') {
       const m = modDef(a.mod);
-      upsertMod(a.mod, 'skill', a.lv ?? 1, a.duration ?? (d.duration || null) ?? m.duration ?? null, m.uses ?? null);
-      cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill' });
+      upsertMod(a.mod, 'skill', k.def, a.lv ?? 1, a.duration ?? (d.duration || null) ?? m.duration ?? null, m.uses ?? null);
+      cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill', src: k.def });
     } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, a.n, 'skill', sqDef, pipe());
     else if (a.kind === 'recruitSpecial') {
       // A recruit that cannot add, level or fall back is skipped (the cast already happened); nothing is half-applied.
@@ -460,26 +459,25 @@ function runtime(cfg, content, st0, l20, ports) {
         const remove = list(cmd.remove, x => x), add = list(cmd.add, x => x), levels = list(cmd.levels, x => x);
         if (!remove.length && !add.length && !levels.length) reject('bad-mods');
         const lvOk = (id, lv) => Number.isSafeInteger(lv) && lv >= 1 && lv <= modDef(id).maxLv;
-        const mine = id => st.mods.find(x => x.mod === id && x.owner === 'cmd');
+        // Every entry names the granting source (src: the caller's relic/research/mode id); (mod, src) is one instance.
+        const shape = (x, keys) => { if (!x || typeof x !== 'object' || Object.keys(x).some(k => !keys.includes(k)) || !isSrc(x.src)) reject('bad-mods'); defOf(content, x.mod, 'bmod'); return x; };
+        const mine = x => findMod(x.mod, 'cmd', x.src) ?? reject('unknown-mod');
         // remove -> add -> levels; each step sees the previous one (§4.3 sequential sub-commands).
-        for (const id of remove) { defOf(content, id, 'bmod'); const m = mine(id); if (!m) reject('unknown-mod'); st.mods = st.mods.filter(x => x !== m); }
+        for (const x of remove) { shape(x, ['mod', 'src']); const m = mine(x); st.mods = st.mods.filter(y => y !== m); }
         for (const a of add) {
-          if (!a || typeof a !== 'object' || Object.keys(a).some(k => !['mod', 'lv', 'duration', 'uses'].includes(k))) reject('bad-mods');
-          const m = defOf(content, a.mod, 'bmod'), lv = a.lv ?? 1;
+          shape(a, ['mod', 'src', 'lv', 'duration', 'uses']);
+          const m = modDef(a.mod), lv = a.lv ?? 1;
           if (!lvOk(a.mod, lv)) reject('bad-level');
           if (a.duration !== undefined && !(Number.isFinite(a.duration) && a.duration > 0 && a.duration <= 3600)) reject('bad-duration');
           if (a.uses !== undefined && !(Number.isSafeInteger(a.uses) && a.uses >= 1)) reject('bad-uses');
-          upsertMod(a.mod, 'cmd', lv, a.duration ?? m.duration ?? null, a.uses ?? m.uses ?? null);
+          upsertMod(a.mod, 'cmd', a.src, lv, a.duration ?? m.duration ?? null, a.uses ?? m.uses ?? null);
         }
         for (const x of levels) {
-          if (!x || typeof x !== 'object') reject('bad-mods');
-          defOf(content, x.mod, 'bmod');
-          const m = mine(x.mod);
-          if (!m) reject('unknown-mod');
+          shape(x, ['mod', 'src', 'lv']);
+          const m = mine(x);
           if (!lvOk(x.mod, x.lv)) reject('bad-level');
           m.lv = x.lv;
         }
-        if (!BA.ridersFit(ctx)) reject('rider-cap');
         BA.sync(ctx); return;
       }
       case 'setWeapon': {
@@ -617,7 +615,7 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const k of cfg.loadout.supports ?? []) BA.spawnSupport(ctx, k);
     for (const k of cfg.loadout.specials) BA.spawnSpecial(ctx, BS.addSpecial(sq, k), k);
     // Kit passives (§7.2): permanent 'kit' instances; a count-limited one ends when its uses run out.
-    for (const [ns, k] of kitDefs()) for (const p of defOf(content, k, ns).passive ?? []) upsertMod(p.mod, 'kit', p.lv ?? 1, null, modDef(p.mod).uses ?? null);
+    for (const [ns, k] of kitDefs()) for (const p of defOf(content, k, ns).passive ?? []) upsertMod(p.mod, 'kit', k, p.lv ?? 1, null, modDef(p.mod).uses ?? null);
     BA.sync(ctx);
     BD.spawnFacilities(ctx);
     BF.propWindow(ctx); BE.spawnWindow(ctx);
@@ -660,19 +658,25 @@ function runtime(cfg, content, st0, l20, ports) {
       int(x.lv, 1, specialMaxLv(defOf(content, x.kind, 'bspecial')), 'squad.sp.lv');
     }
     need(new Set(sq.sp.map(x => x.kind)).size === sq.sp.length, 'squad.sp', 'one roster entry per kind');
-    // modifiers (BR mods): known, owner, level, timer, count, one instance per (mod, owner), kit instances from the loadout
+    // modifiers (BR mods): known, owner, source, level, timer, count, one instance per (mod, owner, src); kit instances are
+    // the loadout kit's own passives, skill instances belong to a loadout kit that grants that mod
     need(Array.isArray(st.mods), 'mods', 'array');
-    const passives = new Set(kitDefs().flatMap(([ns, k]) => (defOf(content, k, ns).passive ?? []).map(p => p.mod)));
+    const kitMods = (k, ns, pick) => pick(defOf(content, k, ns)).map(x => x.mod);
+    const passives = new Set(kitDefs().flatMap(([ns, k]) => kitMods(k, ns, d => d.passive ?? []).map(m => k + '|' + m)));
+    const casts = new Set(kitDefs().flatMap(([ns, k]) => kitMods(k, ns, d => kitActions(d).filter(a => a.kind === 'timedModifier')).map(m => k + '|' + m)));
     const keys = new Set();
     for (const m of st.mods) {
-      need(m && Object.keys(m).sort().join(',') === 'left,lv,mod,owner,uses', 'mods', 'instance fields');
+      need(m && Object.keys(m).sort().join(',') === 'left,lv,mod,owner,src,uses', 'mods', 'instance fields');
+      need(isSrc(m.src), 'mods.src', 'source id');
       known('bmod', m.mod, 'mods.mod');
       need(MOD_OWNERS.includes(m.owner), 'mods.owner', 'unknown owner');
       int(m.lv, 1, defOf(content, m.mod, 'bmod').maxLv, 'mods.lv');
       need(m.left === null || (typeof m.left === 'number' && m.left > 0 && m.left <= 3600), 'mods.left', 'timer');
       if (m.uses !== null) int(m.uses, 1, Number.MAX_SAFE_INTEGER, 'mods.uses');
-      need(!keys.has(m.mod + '|' + m.owner), 'mods', 'one instance per (mod, owner)'); keys.add(m.mod + '|' + m.owner);
-      if (m.owner === 'kit') need(passives.has(m.mod) && m.left === null, 'mods', 'kit instance not from the loadout');
+      const key = m.mod + '|' + m.owner + '|' + m.src;
+      need(!keys.has(key), 'mods', 'one instance per (mod, owner, src)'); keys.add(key);
+      if (m.owner === 'kit') need(passives.has(m.src + '|' + m.mod) && m.left === null, 'mods', 'kit instance not from the loadout');
+      if (m.owner === 'skill') need(casts.has(m.src + '|' + m.mod), 'mods', 'skill instance not from a loadout kit');
     }
     // offer / mode
     need((c.phase === 'offer') === !!st.mode.offer, 'mode.offer', 'offer iff phase offer');
@@ -731,12 +735,21 @@ function runtime(cfg, content, st0, l20, ports) {
     if (h) need(h.def === hid, 'forces.hero', 'hero def differs from the loadout');
     // Installed riders/profile are derived from the active mods (sync after every change point); a terminal session may
     // have stopped before its R9.
+    // V1-05: the whole derived assembly is compared, not only its keys: tier/profile, every slot (ability, auto, riders),
+    // the BA caches (atk, spd) and the raw L2 base they were written to. A changed raw base with an unchanged cache would
+    // never be corrected by writeBase, so it is tampering.
     if (!terminal) {
-      need(b.profile === BA.profileKey(ctx, w), 'forces.body.profile', 'profile differs from the active modifiers');
-      const kindOf = { body: 'body', special: 'special', hero: 'hero', support: 'support' };
-      for (const x of [b, ...st.forces.sources, ...(h ? [h] : []), ...sup]) {
-        const kind = kindOf[st.registry[x.l2].kind];
-        for (const sl of l2.slots(x.l2)) need(canonical(sl.riders) === canonical(BA.ridersFor(ctx, kind, sl.ability)), 'forces.riders', 'installed riders differ from the active modifiers');
+      // N may move after the last assembly point (a troop command between ticks swaps at the next R9', E04-31b), so the
+      // assembly is re-derived from the N it was made for (body.n); mods and roster changes always re-assemble at once.
+      int(b.n, 1, sqDef.nMax, 'forces.body.n');
+      const d = BA.desired(ctx, b.n), raw = new Map(l2.snapshot().entities.map(e => [e.id, e.base]));
+      need(b.tier === d.body.tier && b.profile === d.body.key, 'forces.body.profile', 'tier/profile differ from (N, active modifiers)');
+      const pairs = [[b, d.body], ...st.forces.sources.map((x, i) => [x, d.sources[i]]), ...BA.kitsOf(st.forces).map(([x], i) => [x, d.kits[i]])];
+      for (const [x, want] of pairs) {
+        need(BA.sameSlots(l2.slots(x.l2), want.slots), 'forces.slots', 'installed slots differ from the assembly');
+        need(x.atk === want.atk && x.spd === want.spd, 'forces.base', 'cached attack/attackSpeed differ from the assembly');
+        const r = raw.get(x.l2);
+        need(!!r && r.attack === x.atk && r.attackSpeed === x.spd, 'forces.base', 'L2 base differs from the assembly');
       }
     }
     // facilities (BD)

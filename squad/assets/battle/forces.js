@@ -8,6 +8,7 @@
 import { DT } from '../kernel/contracts.js';
 import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies } from './content.js';
 import { MAX_RIDERS } from './l2/contracts.js';
+import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
 import { pickTarget } from './targeting.js';
 
 const companion = { team: 'ally', defense: 'human', vitals: 'port', portAffinity: 'none', attackSpeed: 1, moveSpeed: 0,
@@ -20,6 +21,16 @@ export function bodyAbility(weapon, n, key = null) { return variantId(profileTem
 // ---------- modifier reads (BA contribution points; BR supplies ctx.at(point) in declaration order) ----------
 const forKind = (ctx, point, kind) => ctx.at(point).filter(c => c.e.src.includes(kind));
 const mul = (ctx, point, kind) => forKind(ctx, point, kind).reduce((m, c) => m * c.v, 1);
+/** Technical saturation (V1-04): a composed base is clamped to what L2 admits (attack <= MAX_MAGNITUDE, attackSpeed <=
+ *  MAX_RATE) and riders to the first MAX_RIDERS in the fixed order. These are L2 technical limits, not balance caps:
+ *  growth past them keeps the limit instead of stopping the step or half-applying an assembly. */
+const LIMIT = { atk: MAX_MAGNITUDE, spd: MAX_RATE };
+function base(atk, spd, slots) {
+  const sat = !(atk <= LIMIT.atk) || !(spd <= LIMIT.spd) || slots.some(s => s.over);
+  for (const s of slots) delete s.over;
+  return { slots, atk: Math.min(atk, LIMIT.atk), spd: Math.min(spd, LIMIT.spd), sat };
+}
+const slot = (ctx, kind, ability, auto) => { const all = ridersFor(ctx, kind, ability); return { ability, auto, riders: all.slice(0, MAX_RIDERS), over: all.length > MAX_RIDERS }; };
 /** attack.profile: the first contribution in declaration order whose key the weapon has (else the base template). */
 export function profileKey(ctx, weapon) {
   for (const c of ctx.at('attack.profile')) if (weapon.profiles?.some(p => p.key === c.e.key)) return c.e.key;
@@ -37,16 +48,16 @@ export function ridersFor(ctx, kind, ability) {
 export function spawnBody(ctx, shape) {
   const sq = ctx.st.squad, sqDef = ctx.def(ctx.cfg.squad), w = ctx.def(sqDef.weapon), n = sq.n;
   const ability = bodyAbility(w, n);
-  const l2 = ctx.l2.spawn({ label: 'squad', ...companion, hittable: true, x: sq.x, z: sq.z, ...shape, attack: shotAttackOf(w, n),
+  const l2 = ctx.l2.spawn({ label: 'squad', ...companion, hittable: true, x: sq.x, z: sq.z, ...shape, attack: Math.min(shotAttackOf(w, n), LIMIT.atk),
     abilities: [{ ability, auto: w.aim === undefined }] });
   const id = ctx.newId();
   ctx.link(l2, { role: 'squad', def: sqDef.weapon, kind: 'body', id });
-  ctx.st.forces.body = { id, l2, weapon: sqDef.weapon, tier: shotTierOf(w, n), profile: null, atk: shotAttackOf(w, n), spd: 1 };
+  ctx.st.forces.body = { id, l2, weapon: sqDef.weapon, tier: shotTierOf(w, n), profile: null, n, atk: Math.min(shotAttackOf(w, n), LIMIT.atk), spd: 1 };
 }
 /** Special source at its roster level (§6.3: attack = levelScale x shotAttack(N), re-injected by sync). */
 export function spawnSpecial(ctx, order, kind) {
   const d = ctx.def(kind), sq = ctx.st.squad, lv = sq.sp.find(x => x.order === order)?.lv ?? 1, L = specialLevel(d, lv);
-  const w = ctx.def(ctx.st.forces.body?.weapon ?? ctx.def(ctx.cfg.squad).weapon), atk = L.attackScale * shotAttackOf(w, sq.n);
+  const w = ctx.def(ctx.st.forces.body?.weapon ?? ctx.def(ctx.cfg.squad).weapon), atk = Math.min(L.attackScale * shotAttackOf(w, sq.n), LIMIT.atk);
   const l2 = ctx.l2.spawn({ label: 'special', ...companion, hittable: false, x: sq.x, z: sq.z, r: 0.3, attack: atk,
     abilities: [{ ability: L.ability, auto: d.policy === 'auto' }] });
   const id = ctx.newId();
@@ -78,32 +89,27 @@ export function dropSpecial(ctx, order) {
 }
 
 // ---------- assembly ----------
-/** Desired assembly of every source from (N, roster levels, mods). Pure read. */
-export function desired(ctx) {
-  const f = ctx.st.forces, sq = ctx.st.squad, n = sq.n, w = ctx.def(f.body.weapon), base = shotAttackOf(w, n);
+/** Desired assembly of every source from (N, roster levels, mods). Pure read; n defaults to the live N. */
+export function desired(ctx, n = ctx.st.squad.n) {
+  const f = ctx.st.forces, sq = ctx.st.squad, w = ctx.def(f.body.weapon), shotAtk = shotAttackOf(w, n);
   const key = profileKey(ctx, w), tier = shotTierOf(w, n), ability = bodyAbility(w, n, key);
-  const out = { body: { tier, key, slots: [{ ability, auto: w.aim === undefined, riders: ridersFor(ctx, 'body', ability) }], atk: base * mul(ctx, 'attack.mul', 'body'), spd: mul(ctx, 'attack.speed', 'body') }, sources: [], kits: [] };
+  const out = { body: { tier, key, ...base(shotAtk * mul(ctx, 'attack.mul', 'body'), mul(ctx, 'attack.speed', 'body'), [slot(ctx, 'body', ability, w.aim === undefined)]) }, sources: [], kits: [] };
   for (const s of f.sources) {
     const d = ctx.def(s.def), L = specialLevel(d, sq.sp.find(x => x.order === s.order).lv);
-    out.sources.push({ slots: [{ ability: L.ability, auto: d.policy === 'auto', riders: ridersFor(ctx, 'special', L.ability) }], atk: L.attackScale * base * mul(ctx, 'attack.mul', 'special'), spd: mul(ctx, 'attack.speed', 'special') });
+    out.sources.push(base(L.attackScale * shotAtk * mul(ctx, 'attack.mul', 'special'), mul(ctx, 'attack.speed', 'special'), [slot(ctx, 'special', L.ability, d.policy === 'auto')]));
   }
-  for (const [k, kind] of kitsOf(f)) {
-    out.kits.push({ slots: kitAbilities(ctx.def(k.def)).map(a => ({ ability: a, auto: false, riders: ridersFor(ctx, kind, a) })), atk: mul(ctx, 'attack.mul', kind), spd: mul(ctx, 'attack.speed', kind) });
-  }
+  for (const [k, kind] of kitsOf(f)) out.kits.push(base(mul(ctx, 'attack.mul', kind), mul(ctx, 'attack.speed', kind), kitAbilities(ctx.def(k.def)).map(a => slot(ctx, kind, a, false))));
   return out;
 }
-const kitsOf = f => [...(f.hero ? [[f.hero, 'hero']] : []), ...f.supports.map(s => [s, 'support'])];
-/** Every desired slot fits the L2 rider cap (a modifier change that would exceed it is refused before any write). */
-export function ridersFit(ctx) {
-  const d = desired(ctx);
-  return [d.body, ...d.sources, ...d.kits].every(x => x.slots.every(s => s.riders.length <= MAX_RIDERS));
-}
+export const kitsOf = f => [...(f.hero ? [[f.hero, 'hero']] : []), ...f.supports.map(s => [s, 'support'])];
 const sameRiders = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
-/** Write the desired slots of one source: a changed single-slot ability swaps with `from` (cooldown kept); riders only
- *  -> same abilities, new riders. */
+/** Installed slots equal the desired ones (ability, auto policy and riders). */
+export const sameSlots = (cur, want) => cur.length === want.length && cur.every((c, i) => c.ability === want[i].ability && c.auto === want[i].auto && sameRiders(c.riders, want[i].riders));
+/** Write the desired slots of one source: a changed single-slot ability swaps with `from` (cooldown kept); riders or
+ *  auto policy only -> same abilities rewritten. */
 function writeSlots(ctx, l2, want, roleOf) {
   const cur = ctx.l2.slots(l2);
-  if (cur.length === want.length && cur.every((c, i) => c.ability === want[i].ability && sameRiders(c.riders, want[i].riders))) return false;
+  if (sameSlots(cur, want)) return false;
   const next = want.map((x, i) => {
     const s = { ability: x.ability, auto: x.auto, riders: x.riders };
     if (want.length === 1 && cur.length === 1 && cur[0].ability !== x.ability) s.from = cur[0].ability;
@@ -117,6 +123,12 @@ function writeBase(ctx, rec, want) {
   if (rec.atk !== want.atk) { ctx.l2.setBase(rec.l2, { attack: want.atk }); rec.atk = want.atk; }
   if (rec.spd !== want.spd) { ctx.l2.setBase(rec.l2, { attackSpeed: want.spd }); rec.spd = want.spd; }
 }
+/** One source: slots then base; a write of a saturated assembly is reported once per write (cue, not an error). */
+function write(ctx, rec, want, roleOf) {
+  const a = rec.atk, sp = rec.spd, w = writeSlots(ctx, rec.l2, want.slots, roleOf);
+  writeBase(ctx, rec, want);
+  if (want.sat && (w || a !== rec.atk || sp !== rec.spd)) ctx.cue({ kind: 'assemblySaturated', src: rec.id });
+}
 /** Role of a body ability across every weapon table (a weapon change swaps from the old weapon's ability). */
 function roleOfAny(ctx, a) {
   for (const t of Object.values(ctx.content.roleTables)) if (t[a] !== undefined) return t[a];
@@ -127,12 +139,11 @@ function roleOfAny(ctx, a) {
 export function sync(ctx) {
   const f = ctx.st.forces, d = desired(ctx);
   const b = f.body, tierChanged = d.body.tier !== b.tier;
-  writeSlots(ctx, b.l2, d.body.slots, a => roleOfAny(ctx, a));
+  write(ctx, b, d.body, a => roleOfAny(ctx, a));
   if (tierChanged) { const w = ctx.def(b.weapon); ctx.cue({ kind: 'swap', tier: d.body.tier, shots: w.shotTable[d.body.tier].shots, n: ctx.st.squad.n }); }
-  b.tier = d.body.tier; b.profile = d.body.key;
-  writeBase(ctx, b, d.body);
-  f.sources.forEach((s, i) => { writeSlots(ctx, s.l2, d.sources[i].slots); writeBase(ctx, s, d.sources[i]); });
-  kitsOf(f).forEach(([k], i) => { writeSlots(ctx, k.l2, d.kits[i].slots); writeBase(ctx, k, d.kits[i]); });
+  b.tier = d.body.tier; b.profile = d.body.key; b.n = ctx.st.squad.n;
+  f.sources.forEach((s, i) => write(ctx, s, d.sources[i]));
+  kitsOf(f).forEach(([k], i) => write(ctx, k, d.kits[i]));
 }
 export const refreshPower = sync;
 
@@ -142,12 +153,24 @@ function resolve(ctx, srcId) {
   const s = f.body?.id === srcId ? f.body : f.sources.find(x => x.id === srcId);
   return s ? { l2: s.l2, ability: ctx.l2.slots(s.l2)[0].ability } : null;
 }
-function hostiles(ctx) {
+function hostiles(ctx) { return team(ctx, 'enemy'); }
+function team(ctx, t) {
   const out = [];
-  for (const id of ctx.l2.ids()) { const e = ctx.l2.entity(id); if (e.team === 'enemy' && e.alive && e.hittable) out.push(e); }
+  for (const id of ctx.l2.ids()) { const e = ctx.l2.entity(id); if (e.team === t && e.alive && e.hittable) out.push(e); }
   return out;
 }
-const rangeOf = (ctx, ability) => ctx.content.l2.require('l2ability', ability).data.range.value;
+const abilityOf = (ctx, ability) => ctx.content.l2.require('l2ability', ability).data;
+const rangeOf = (ctx, ability) => abilityOf(ctx, ability).range.value;
+/** Kit target candidates follow the ability's own L2 filter (V1-07): hostile -> enemies, friendly -> live hittable
+ *  allies (the squad body; L2 port heal/buff then reaches BS through the port path). No content branch. */
+const candidates = (ctx, ability, foes) => abilityOf(ctx, ability).filter === 'friendly' ? team(ctx, 'ally') : foes;
+/** Aim of one kit activation: null when the ability needs a target and none is eligible; {} for self/forward. */
+function aimOf(ctx, k, a, foes) {
+  const mode = abilityOf(ctx, a.ability).targeting.mode;
+  if (mode !== 'target' && mode !== 'point') return {};
+  const t = pickTarget(ctx.l2.entity(k.l2), candidates(ctx, a.ability, foes), rangeOf(ctx, a.ability), a.aim ?? 'nearest');
+  return !t ? null : mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
+}
 /** Activation condition of a kit (§6.9 grade C): resource ready, then the auto condition. */
 function ready(k, d) { return k.charge >= d.cost && k.cd <= 0 && k.act <= 0 && (d.uses === undefined || k.uses < d.uses); }
 function wantsAuto(ctx, k, d, foes) {
@@ -156,7 +179,7 @@ function wantsAuto(ctx, k, d, foes) {
   if (d.auto.when === 'target') {
     const a = kitActions(d).find(x => x.kind === 'l2Activate');
     if (!a) return foes.length > 0;
-    return !!pickTarget(ctx.l2.entity(k.l2), foes, rangeOf(ctx, a.ability), a.aim ?? 'nearest');
+    return aimOf(ctx, k, a, foes) !== null;
   }
   return true;
 }
@@ -185,19 +208,13 @@ export function queueAllied(ctx, input) {
 function cast(ctx, k, item) {
   const d = ctx.def(k.def);
   if (!ready(k, d)) return { ...item, ok: false, reason: 'resource' };
-  const actions = kitActions(d), pre = ctx.kitPrecheck(actions);
-  if (pre) return { ...item, ok: false, reason: pre };
+  const actions = kitActions(d);
   let r = { ok: true };
   const a = actions.find(x => x.kind === 'l2Activate');
   if (a) {
-    const mode = ctx.content.l2.require('l2ability', a.ability).data.targeting.mode;
-    let aim;
-    if (mode === 'target' || mode === 'point') {
-      const t = pickTarget(ctx.l2.entity(k.l2), hostiles(ctx), rangeOf(ctx, a.ability), a.aim ?? 'nearest');
-      if (!t) return { ...item, ok: false, reason: 'no-target' };
-      aim = mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
-    }
-    r = ctx.l2.activate(k.l2, a.ability, aim);
+    const aim = aimOf(ctx, k, a, hostiles(ctx));
+    if (aim === null) return { ...item, ok: false, reason: 'no-target' };
+    r = ctx.l2.activate(k.l2, a.ability, aim.targetId !== undefined || aim.x !== undefined ? aim : undefined);
     if (!r.ok) return { ...item, ...r };
   }
   k.charge -= d.cost; k.cd = d.cd; k.act = d.duration ?? 0; k.uses++;

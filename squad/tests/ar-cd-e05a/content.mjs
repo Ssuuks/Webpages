@@ -18,6 +18,8 @@ export const E5_L2 = [
   ability('e5-long', { attackType: 'sniper', period: S(1), range: M(40), targeting: { mode: 'target', select: 'nearest' }, delivery: { kind: 'instant' }, effects: ['l2effect:direct'] }),
   ability('e5-slowgun', { attackType: 'rifle', period: S(3), range: M(14), delivery: proj(4, 14), effects: ['l2effect:direct'] }),
   ability('e5-slowgun2', { attackType: 'rifle', coefficient: 2, period: S(3), range: M(14), delivery: proj(4, 14), effects: ['l2effect:direct'] }),
+  // Friendly targeted heal (a kit picks an ally by the ability's own filter, V1-07).
+  ability('e5-aid', { coefficient: 2, period: S(0.5), range: M(5), targeting: { mode: 'target', select: 'nearest' }, filter: 'friendly', delivery: { kind: 'instant' }, effects: ['l2effect:mend'] }),
   ...RIDERS.map(id => effect(id.slice('l2effect:'.length), { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 0.9 }, duration: S(1), stacking: { policy: 'refresh', max: 1 } })),
 ];
 
@@ -48,6 +50,9 @@ export const E5_BATTLE = [
   mod('haste', 1, [{ kind: 'attack.speed', value: lv(1.5), src: ['body', 'special'] }]),
   mod('frost', 2, [{ kind: 'attack.rider', ids: ['l2effect:chill', 'l2effect:burn'], src: ['body'] }]),
   mod('ammo', 1, [{ kind: 'attack.profile', key: 'pierce' }]),
+  // Strong-build modifiers at the top of their admitted ranges (technical saturation, V1-04).
+  mod('mega', 1, [{ kind: 'attack.mul', value: lv(1e6), src: ['body'] }]),
+  mod('hyper', 1, [{ kind: 'attack.speed', value: lv(100), src: ['body'] }]),
   mod('rush', 1, [{ kind: 'attack.mul', value: lv(2), src: ['body'] }], { duration: 1 }),
   mod('capa', 1, [{ kind: 'attack.rider', ids: [RIDERS[0]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[1]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[2]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[3]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[4]], src: ['body'] }]),
   mod('capb', 1, [{ kind: 'attack.rider', ids: [RIDERS[5]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[6]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[7]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[8]], src: ['body'] }]),
@@ -57,11 +62,16 @@ export const E5_BATTLE = [
   // Hero with only domain actions, auto when troops fall to half of the peak.
   b('bhero', 'saver', kit({ label: 'saver', ability: 'l2ability:rt-medic', cost: 10, chargeMax: 10, chargePerSec: 100, cd: 5,
     actions: [{ kind: 'grantTroops', n: 3 }], auto: { when: 'troopsBelow', frac: 0.5 } })),
-  // Hero whose timed modifier would exceed the rider cap with capa+capb (cast refused before anything is spent).
+  // Hero whose timed modifier pushes the body past the rider cap with capa+capb (riders saturate at MAX_RIDERS).
   b('bhero', 'overload', kit({ label: 'overload', ability: 'l2ability:rt-medic', cost: 10, chargeMax: 10, chargePerSec: 100, actions: [{ kind: 'timedModifier', mod: 'bmod:capb', duration: 2 }] })),
   // Support: kit passive (permanent kit instance) + auto timed modifier with a use cap.
   b('bsupport', 'drum', kit({ label: 'drum', ability: 'l2ability:rt-medic', cost: 10, chargeMax: 10, chargePerSec: 100, cd: 2, uses: 2,
     actions: [{ kind: 'timedModifier', mod: 'bmod:rush', duration: 0.5 }], auto: { when: 'ready' }, passive: [{ mod: 'bmod:armor' }] })),
+  // Second support granting the SAME passive and timed mod: separate sources, separate instances (V1-01).
+  b('bsupport', 'drum2', kit({ label: 'drum2', ability: 'l2ability:rt-medic', cost: 10, chargeMax: 10, chargePerSec: 100, cd: 2, uses: 2,
+    actions: [{ kind: 'timedModifier', mod: 'bmod:rush', duration: 0.5 }], auto: { when: 'ready' }, passive: [{ mod: 'bmod:armor' }] })),
+  // Hero healing an ally with a friendly targeted L2 ability (auto when a target exists).
+  b('bhero', 'nurse', kit({ label: 'nurse', ability: 'l2ability:e5-aid', cost: 10, chargeMax: 10, chargePerSec: 100, cd: 0.5, auto: { when: 'target' } })),
   b('bsupport', 'sniper', kit({ label: 'sniper', ability: 'l2ability:e5-long', cost: 10, chargeMax: 10, chargePerSec: 100, cd: 1, auto: { when: 'target' } })),
 ];
 

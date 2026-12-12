@@ -26,7 +26,10 @@ function run(bt, n, input) {
   for (let i = 0; i < n && !bt.result(); i++) { bt.step(typeof input === 'function' ? input(i) : input); out.push(...bt.cues()); }
   return out;
 }
-const setMods = (bt, x) => bt.command({ kind: 'setMods', ...x });
+/** setMods with a default granting source (src) on every entry; remove accepts mod ids for that source. */
+const setMods = (bt, x, src = 'relic:1') => bt.command({ kind: 'setMods',
+  ...(x.add ? { add: x.add.map(a => ({ src, ...a })) } : {}), ...(x.remove ? { remove: x.remove.map(r => (typeof r === 'string' ? { mod: r, src } : r)) } : {}),
+  ...(x.levels ? { levels: x.levels.map(l => ({ src, ...l })) } : {}), ...Object.fromEntries(Object.entries(x).filter(([k]) => !['add', 'remove', 'levels'].includes(k))) });
 /** A file of ogres straight ahead (each makes one contact loss unit of 5 and is removed). */
 const ogres = (k, z0 = 1.5, gap = 1.5) => Array.from({ length: k }, (_, i) => ({ z: z0 + i * gap, x: 0, def: 'bfoe:ogre' }));
 
@@ -38,6 +41,7 @@ test('E05A-C1 catalog: one value per level, point value ranges, profile key, rid
   await bad([m('x3', { maxLv: 1, effects: [{ kind: 'attack.profile', key: 'nope' }] })]);
   await bad([m('x4', { maxLv: 1, effects: [{ kind: 'attack.rider', ids: ['l2effect:nope'], src: ['body'] }] })]);
   await bad([m('x5', { maxLv: 1, effects: [{ kind: 'warp.speed', value: [1] }] })]);
+  await bad([m('x6', { maxLv: 1, effects: [{ kind: 'loss.revive', value: [1.5] }] })], [], 'revive N is a whole number');
   const k = (key, data) => ({ namespace: 'bhero', id: 'bhero:' + key, source: 't', data: { label: key, ability: 'l2ability:rt-grenade', chargeMax: 1, chargePerSec: 1, cost: 1, cd: 1, ...data } });
   await bad([k('h1', { actions: [{ kind: 'l2Activate', ability: 'l2ability:rt-grenade' }, { kind: 'l2Activate', ability: 'l2ability:rt-medic' }] })]);
   await bad([k('h2', { actions: [{ kind: 'timedModifier', mod: 'bmod:armor', lv: 3 }] })]);
@@ -58,8 +62,10 @@ test('E05A-M1 setMods is one transaction: every invalid request (also a valid pa
   for (const [x, reason] of [
     [{ add: [{ mod: 'bmod:armor', lv: 3 }] }, 'bad-level'], [{ add: [{ mod: 'bmod:armor', duration: 0 }] }, 'bad-duration'],
     [{ add: [{ mod: 'bmod:armor', uses: 0 }] }, 'bad-uses'], [{ remove: ['bmod:armor'] }, 'unknown-mod'], [{ levels: [{ mod: 'bmod:power', lv: 2 }] }, 'unknown-mod'],
-    [{ add: [{ mod: 'bmod:capa' }, { mod: 'bmod:capb' }] }, 'rider-cap'], [{ add: [{ mod: 'bmod:power' }], levels: [{ mod: 'bmod:power', lv: 9 }] }, 'bad-level'],
-    [{}, 'bad-mods'], [{ add: [{ mod: 'bmod:armor', owner: 'kit' }] }, 'bad-mods'], [{ add: [{ mod: 'bmod:nope' }] }, null],
+    [{ add: [{ mod: 'bmod:power' }], levels: [{ mod: 'bmod:power', lv: 9 }] }, 'bad-level'],
+    [{ add: [{ mod: 'bmod:power' }], remove: [{ mod: 'bmod:power', src: 'relic:2' }] }, 'unknown-mod'],
+    [{}, 'bad-mods'], [{ add: [{ mod: 'bmod:armor', owner: 'kit' }] }, 'bad-mods'], [{ add: [{ mod: 'bmod:armor', src: '' }] }, 'bad-mods'],
+    [{ add: [{ mod: 'bmod:armor', src: 7 }] }, 'bad-mods'], [{ remove: ['bmod:armor'] }, 'unknown-mod'], [{ add: [{ mod: 'bmod:nope' }] }, null],
   ]) {
     const r = setMods(bt, x);
     assert.equal(r.ok, false, JSON.stringify(x));
@@ -81,7 +87,7 @@ test('E05A-M2 levels, refresh, timers and counts: power lv1 -> lv2 -> removed; a
   assert.equal(ent(bt, b0.l2).attack, base);
   assert.ok(setMods(bt, { add: [{ mod: 'bmod:power', lv: 2, duration: 0.5 }] }).ok);
   assert.ok(setMods(bt, { add: [{ mod: 'bmod:power', lv: 1, duration: 0.5 }] }).ok, 're-add refreshes');
-  assert.deepEqual(mods(bt).map(m => [m.mod, m.owner, m.lv]), [['bmod:power', 'cmd', 2]], 'one instance per (mod, owner), higher level kept');
+  assert.deepEqual(mods(bt).map(m => [m.mod, m.owner, m.src, m.lv]), [['bmod:power', 'cmd', 'relic:1', 2]], 'same source refreshes, higher level kept');
   const cues = run(bt, 29);
   assert.equal(cues.filter(c => c.kind === 'modEnd').length, 0);
   const end = run(bt, 2).filter(c => c.kind === 'modEnd');
@@ -93,6 +99,36 @@ test('E05A-M2 levels, refresh, timers and counts: power lv1 -> lv2 -> removed; a
   const c2 = run(bd, 240);
   assert.deepEqual(c2.filter(c => c.kind === 'modEnd').map(c => c.why), ['uses']);
   assert.equal(bd.state().squad.n, 5, 'two units blocked, the third lands');
+});
+
+test('E05A-M3 source identity (A5): the same mod from different sources stacks by its point rule; each source keeps its own level/timer/uses/removal', () => {
+  const bt = battle({ stage: { speed: 0 } });
+  const b0 = body(bt), base = shotAttackOf(RIFLE, 10);
+  assert.ok(setMods(bt, { add: [{ mod: 'bmod:power' }] }, 'relic:1').ok);
+  assert.ok(setMods(bt, { add: [{ mod: 'bmod:power', lv: 2, duration: 0.5 }] }, 'research:7').ok);
+  assert.equal(ent(bt, b0.l2).attack, 2 * 3 * base, 'two sources multiply (x2 x x3)');
+  assert.deepEqual(mods(bt).map(m => [m.src, m.lv]), [['relic:1', 1], ['research:7', 2]]);
+  assert.ok(setMods(bt, { levels: [{ mod: 'bmod:power', lv: 2 }] }, 'relic:1').ok);
+  assert.equal(ent(bt, b0.l2).attack, 9 * base, 'x3 x x3');
+  const rs = restore(JSON.parse(JSON.stringify(bt.checkpoint())));
+  assert.equal(rs.digest(), bt.digest());
+  for (let i = 0; i < 40; i++) { rs.step(); }
+  const end = run(bt, 31).filter(c => c.kind === 'modEnd');
+  run(bt, 9); assert.equal(rs.digest(), bt.digest(), 'restored two-source state continues identically');
+  assert.deepEqual(end.map(c => [c.src, c.why]), [['research:7', 'time']], 'only the timed source expires');
+  assert.equal(ent(bt, b0.l2).attack, 3 * base, 'the other source stays');
+  assert.ok(setMods(bt, { add: [{ mod: 'bmod:power' }] }, 'research:7').ok);
+  assert.ok(setMods(bt, { remove: ['bmod:power'] }, 'relic:1').ok);
+  assert.equal(ent(bt, b0.l2).attack, 2 * base, 'removing one source keeps the other');
+  // Two supports granting the same passive: two kit instances, residuals multiply (0.5 x 0.5); both cast the same timed mod.
+  const two = battle({ stage: { speed: 0, foes: [{ z: 1.5, x: 0, def: 'bfoe:ogre' }] }, supports: ['bsupport:drum', 'bsupport:drum2'] });
+  assert.deepEqual(mods(two).map(m => [m.mod, m.owner, m.src]), [['bmod:armor', 'kit', 'bsupport:drum'], ['bmod:armor', 'kit', 'bsupport:drum2']]);
+  const c = run(two, 7);
+  assert.deepEqual(c.filter(x => x.kind === 'modOn').map(x => x.src), ['bsupport:drum', 'bsupport:drum2'], 'each kit owns its cast');
+  assert.equal(ent(two, body(two).l2).attack, 4 * base, 'rush from two kits: x2 x x2');
+  run(two, 120);
+  assert.equal(two.state().squad.ledger.lost, 1, 'contact 5 x 0.5 x 0.5 = 1.25 -> 1');
+  assert.equal(setMods(two, { remove: ['bmod:armor'] }, 'bsupport:drum').reason, 'unknown-mod', 'a command never removes a kit instance');
 });
 
 test('E05A-A1 assembly: shot count from N and per-shot attack x modifier grow independently; attack.speed per source kind', () => {
@@ -206,7 +242,7 @@ test('E05A-K1 hero kit: resource/cooldown/duration gate; one L2 activation first
 
 test('E05A-K2 support kit: passive kit instance, auto ready timed modifier (kit duration overrides the mod), use cap; troopsBelow hero', () => {
   const bt = battle({ stage: { speed: 0 }, supports: ['bsupport:drum'] });
-  assert.deepEqual(mods(bt), [{ mod: 'bmod:armor', owner: 'kit', lv: 1, left: null, uses: null }]);
+  assert.deepEqual(mods(bt), [{ mod: 'bmod:armor', owner: 'kit', src: 'bsupport:drum', lv: 1, left: null, uses: null }]);
   const b0 = body(bt), base = shotAttackOf(RIFLE, 10);
   const cues = run(bt, 7);
   assert.ok(cues.some(c => c.kind === 'modOn' && c.mod === 'bmod:rush'));
@@ -217,6 +253,7 @@ test('E05A-K2 support kit: passive kit instance, auto ready timed modifier (kit 
   run(bt, 600);
   assert.equal(bt.state().forces.supports[0].uses, 2, 'use cap');
   assert.equal(setMods(bt, { remove: ['bmod:armor'] }).reason, 'unknown-mod', 'a command never removes a kit instance');
+  assert.equal(setMods(bt, { remove: ['bmod:armor'] }, 'bsupport:drum').reason, 'unknown-mod', 'not even by naming its source');
   // troopsBelow: the saver only casts while N <= 0.5 x peak.
   const sv = battle({ stage: { speed: 0, foes: [{ z: 1.5, x: 0, def: 'bfoe:ogre' }] }, hero: 'bhero:saver' });
   let casts = 0;
@@ -228,24 +265,48 @@ test('E05A-K2 support kit: passive kit instance, auto ready timed modifier (kit 
   assert.ok(casts > 0); assert.equal(sv.state().squad.ledger.byCause.skill.gained, 3 * casts);
 });
 
-test('E05A-K3 a kit cast whose timed modifier would exceed the rider cap is refused before any spend; target auto waits for a target', () => {
+test('E05A-K3 technical saturation (V1-04): strong builds keep the L2 limits instead of failing the step; riders keep the first MAX_RIDERS; target auto waits', () => {
+  // Rider cap: capa (5) + capb (4, from a kit cast) -> the first 8 in the fixed order; the cast itself is not refused.
   const bt = battle({ stage: { speed: 0 }, hero: 'bhero:overload' });
   assert.ok(setMods(bt, { add: [{ mod: 'bmod:capa' }] }).ok);
   run(bt, 10);
   const c = run(bt, 1, { skill: true });
-  assert.deepEqual(c.filter(x => x.kind === 'allied' && x.what === 'skill').map(x => x.reason), ['rider-cap']);
-  assert.equal(bt.state().forces.hero.charge, 10); assert.equal(bt.state().forces.hero.uses, 0);
-  assert.equal(mods(bt).some(m => m.mod === 'bmod:capb'), false);
-  assert.ok(setMods(bt, { remove: ['bmod:capa'] }).ok);
-  run(bt, 1, { skill: true });
-  assert.equal(bt.state().forces.hero.uses, 1);
-  assert.deepEqual(slot(bt, body(bt).l2).riders, RIDERS.slice(5));
+  assert.deepEqual(c.filter(x => x.kind === 'allied' && x.what === 'skill').map(x => x.ok), [true]);
+  assert.deepEqual(slot(bt, body(bt).l2).riders, RIDERS.slice(0, MAX_RIDERS));
+  assert.ok(c.some(x => x.kind === 'assemblySaturated'));
+  run(bt, 200);
+  assert.deepEqual(slot(bt, body(bt).l2).riders, RIDERS.slice(0, 5), 'timed riders leave, the rest stays');
+  // Base saturation: attack.mul 1e6 from three sources and attack.speed 100 from two keep the L2 limits; steps go on.
+  const sb = battle({ stage: { speed: 0, foes: grunts(3, 8, 1, 'bfoe:post') }, specials: ['bspecial:lvgun'] });
+  for (const src of ['a', 'b', 'c']) assert.ok(setMods(sb, { add: [{ mod: 'bmod:mega' }] }, src).ok);
+  for (const src of ['a', 'b']) assert.ok(setMods(sb, { add: [{ mod: 'bmod:hyper' }] }, src).ok);
+  const b1 = body(sb);
+  assert.equal(ent(sb, b1.l2).attack, 1e15); assert.equal(ent(sb, b1.l2).attackSpeed, 1000);
+  run(sb, 30);
+  assert.equal(sb.result(), null); assert.ok(sb.command({ kind: 'addSpecial', special: 'bspecial:lvgun' }).ok, 'level change under saturation');
+  assert.ok(sb.command({ kind: 'grantTroops', n: 200 }).ok); run(sb, 2);
+  assert.equal(ent(sb, b1.l2).attack, 1e15);
   const sn = battle({ stage: { speed: 0, ahead: 46 }, supports: ['bsupport:sniper'] });
   run(sn, 60);
   assert.equal(sn.state().forces.supports[0].uses, 0, 'no target -> no auto cast, nothing spent');
   const st = battle({ stage: { speed: 0, ahead: 46, foes: [{ z: 20, x: 0, def: 'bfoe:post' }] }, supports: ['bsupport:sniper'] });
   run(st, 60);
   assert.ok(st.state().forces.supports[0].uses > 0);
+});
+
+test('E05A-K4 kit targets follow the ability filter (V1-07): a friendly targeted heal casts on the squad with no enemy; hostile kits keep enemies', () => {
+  const bt = battle({ stage: { speed: 0, foes: [{ z: 1.5, x: 0, def: 'bfoe:ogre' }] }, hero: 'bhero:nurse' });
+  run(bt, 120);
+  const sq = bt.state().squad;
+  assert.ok(bt.state().forces.hero.uses > 0, 'auto target found an ally');
+  assert.ok((sq.ledger.byCause.heal?.healed ?? 0) > 0, 'L2 port heal returns pool soldiers through BS');
+  const quiet = battle({ stage: { speed: 0 }, hero: 'bhero:nurse' });
+  const c = run(quiet, 10);
+  assert.ok(c.some(x => x.kind === 'allied' && x.what === 'skill' && x.ok), 'no enemy needed for a friendly ability');
+  assert.equal(quiet.state().squad.n, 10, 'nothing to return: the pool is empty');
+  const chief = battle({ stage: { speed: 0 }, hero: 'bhero:chief' });
+  run(chief, 130);
+  assert.deepEqual(run(chief, 1, { skill: true }).filter(x => x.kind === 'allied' && x.what === 'skill').map(x => x.reason), ['no-target'], 'hostile point ability still needs an enemy');
 });
 
 test('E05A-B1 runtime loss wiring: contact-only reduction, cause-excluded pool, periodic recovery, revive before wipe, move.mul', () => {
@@ -305,7 +366,15 @@ test('E05A-R1 checkpoint/restore with mods, kits, levels and riders continues id
     [x => { x.mods[0].owner = 'boss'; }, /owner/],
     [x => { x.mods.push({ ...x.mods[0] }); }, /one instance/],
     [x => { x.mods = x.mods.filter(m => m.mod !== 'bmod:ammo'); }, /profile|riders/],
-    [x => { x.mods.push({ mod: 'bmod:swift', owner: 'kit', lv: 1, left: null, uses: null }); }, /kit instance/],
+    [x => { x.mods.push({ mod: 'bmod:swift', owner: 'kit', src: 'bsupport:drum', lv: 1, left: null, uses: null }); }, /kit instance/],
+    [x => { x.mods.push({ mod: 'bmod:swift', owner: 'skill', src: 'bhero:chief', lv: 1, left: 1, uses: null }); }, /skill instance/],
+    [x => { delete x.mods[0].src; }, /instance fields/],
+    [x => { x.mods[0].src = ''; }, /source id/],
+    [x => { x.forces.body.atk *= 2; }, /forces\.base/],
+    [x => { x.l2.entities.find(e => e.id === x.forces.body.l2).base.attack += 1; }, /L2 base/],
+    [x => { x.l2.entities.find(e => e.id === x.forces.sources[0].l2).base.attackSpeed = 2; }, /L2 base/],
+    [x => { const sl = x.l2.entities.find(e => e.id === x.forces.body.l2).slots[0]; sl.auto = !sl.auto; }, /slots/],
+    [x => { x.forces.body.n = 0; }, /body\.n/],
     [x => { x.squad.sp[0].lv = 9; }, /sp\.lv/],
     [x => { x.squad.evadeAcc = 1; }, /evadeAcc/],
     [x => { x.forces.supports[0].uses = 9; }, /support state/],
