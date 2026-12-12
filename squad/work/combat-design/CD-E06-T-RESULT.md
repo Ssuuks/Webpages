@@ -34,6 +34,9 @@
 | 대규모 군단 | 기준 100 고정, 현재 10·360 모두 +13, 복원 후 재지급 없음. |
 | 필살기 집중 | 속사-뭉치 7.0초→영차·쪽지 포함 7.9408초, 방울로 충전 빨라짐. |
 
+### 추가 스트레스 검증 (Node, 렌더링 제외)
+`node squad/tests/ar-cd-e06-t/stress.mjs`: 혼합 64시드, 51,343틱, 113개 실제 checkpoint 복원·재실행, 보스 처치 20, 비교한 digest 불일치 0. 틱 p50 0.403ms, p95 0.729ms, p99 0.999ms (클라우드 CPU 단일 실행 관측). 모바일 FPS나 밸런스 검증 아님.
+
 ## E07 / 후속 담당 계약
 
 1. `createProductBattleContent()`를 세션 진입 전 한 번 컴파일한 뒤 Battle Runtime에 전달. Catalog를 mode/개인 레벨마다 재정의하지 않음. `productBindings`는 단일 룩업, 원본 제품 ID/서사 공개·소유를 대신하지 않는다.
