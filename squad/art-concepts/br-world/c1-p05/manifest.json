@@ -1,0 +1,49 @@
+{
+  "workId": "AP3·4-P05",
+  "world": "C1-P05",
+  "kind": "representative-concept",
+  "baseSha": "a300c2f6247f47f7b5e41a8701d6115fc43f9bcd",
+  "entries": [
+    {
+      "subjectId": "world",
+      "file": "steelworks-keyvisual-v01.webp",
+      "combatId": null,
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "95fff6e3e12266c858d05d206943de5cc4baf9243d9282e0b9d51f973844a22e",
+      "referenceOnly": true
+    },
+    {
+      "subjectId": "miniboss",
+      "file": "coal-laborer-miniboss-v02.webp",
+      "combatId": null,
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "9dbd2d875c858138f135ccbe618bb41cd730ad3f75da3b0368995b1270df1bcf",
+      "combatIdStatus": "UNCONFIRMED",
+      "placementStatus": "PROPOSED_P05",
+      "mechanic": "거대한 삽으로 석탄 퍼 던지기·내려찍기 후보; 공격 방식·수치·ID 미확정"
+    },
+    {
+      "subjectId": "firez",
+      "file": "firez-concept-v04.webp",
+      "combatId": "elite:firez",
+      "assetKeys": [
+        "battle.foe.fire.default"
+      ],
+      "status": "ADOPTED",
+      "sha256": "567c539ff08c2263ac32376561f4db3def967b421ee5d7e0cef14ff1b9580681",
+      "firstAppearance": "P05 L1~5"
+    },
+    {
+      "subjectId": "mole",
+      "file": "mole-concept-v03.webp",
+      "combatId": "elite:mole",
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "2f3d056573601acbdf412c1e4c7a8f06fe05b03219ca54426f9718f145de581a",
+      "placementStatus": "PROPOSED_P05",
+      "mechanic": "기존 지하 접근·출현 예고·돌출 타격 재사용; 레벨·assetKey 미확정"
+    }
+  ]
+}
