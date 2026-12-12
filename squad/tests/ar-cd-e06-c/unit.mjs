@@ -83,7 +83,7 @@ test('C split death spawns two runners (not contact), drum shot and direct conta
   assert.ok(!kind(cs,'event').length,'contact does not fire the shot-destruction payload');
   const shot=make({props:[{z:8,x:0,def:'bprop:drum'}]},true);
   const shotCues=run(shot,20);
-  assert.ok(kind(shotCues,'event').some(c=>c.what==='event'));
+  assert.ok(kind(shotCues,'event').some(c=>c.what==='explode'&&c.ok));
   assert.ok(!kind(shotCues,'loss').length,'shot destruction has no squad damage');
 });
 

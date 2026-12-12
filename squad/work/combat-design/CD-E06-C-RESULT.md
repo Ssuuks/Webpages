@@ -86,3 +86,5 @@
 150a477 / Actions 48985190701: 296/297, 테스트용 selected-target weapon의 aim 필드 누락. 테스트 fixture aim 추가. 제품 콘텐츠 정의 변경 없음.
 
 d61a61c / Actions 48985272129: 303/304, split 실제 사망/2 runner 소환 통과 후 null-prototype 정의와 plain object 비교에서 실패. 비교를 값 기준으로 수정. 다른 원천 group 곱연산 실제 합성 검증 추가. 다음 head 결과 별도 확인.
+
+72cf7a1 / Actions 48985463913: 304/305, cross-group 곱연산 통과. 드럼 사격 파괴 테스트의 cue what 값은 field.onKill이 반환하는 death.kind인 explode이므로 계약에 맞게 assertion 수정. 실행 결과는 다음 head에서 확인.
