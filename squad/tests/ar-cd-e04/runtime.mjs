@@ -527,8 +527,10 @@ test('E04-C2 unconsumed L2 events at a checkpoint block the session (no silent d
 });
 
 // ---------------- product isolation ----------------
-test('E04-P1 not wired into the product: no legacy/product module imports the new runtime files; sw.js does not cache them', () => {
+test('E04-P1 product isolation: E06 compiler is registered but unreachable from legacy boot; runtime stays uncached', () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../'), NEW = ['runtime', 'content', 'squad', 'forces', 'foes', 'field', 'facilities', 'projection', 'targeting'];
+  const product = path.join(root, 'assets/battle/product.js');
+  const compiler = path.join(root, 'assets/battle/content.js');
   const isNew = f => path.dirname(f) === path.join(root, 'assets/battle') && NEW.includes(path.basename(f, '.js'));
   const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.js') ? [path.join(d, e.name)] : []);
   for (const f of [...walk(path.join(root, 'assets')), path.join(root, 'sw.js')]) {
@@ -536,13 +538,16 @@ test('E04-P1 not wired into the product: no legacy/product module imports the ne
     const src = readFileSync(f, 'utf8');
     for (const m of src.matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)) {
       const target = path.resolve(path.dirname(f), m[1]);
-      assert.ok(!isNew(target), f + ' imports ' + m[1]);
+      const e06CompileEdge = f === product && target === compiler;
+      assert.ok(e06CompileEdge || (!isNew(target) && target !== product), f + ' imports ' + m[1]);
     }
   }
   const sw = readFileSync(path.join(root, 'sw.js'), 'utf8');
   for (const n of NEW) assert.ok(!sw.includes('assets/battle/' + n + '.js'), 'sw.js lists ' + n);
   assert.ok(!sw.includes('battle/l2/'));
-  assert.ok(!readFileSync(path.join(root, 'index.html'), 'utf8').includes('battle/runtime'));
+  assert.ok(sw.includes('assets/battle/product.js'));
+  const html = readFileSync(path.join(root, 'index.html'), 'utf8');
+  for (const n of [...NEW,'product'])assert.ok(!html.includes('battle/' + n), 'index.html imports ' + n);
 });
 
 // ---------------- boss phase / patterns (BE) and BP view ----------------
