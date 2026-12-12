@@ -1,0 +1,56 @@
+{
+  "workId": "AP3·4-P02",
+  "world": "C1-P02",
+  "kind": "representative-concept",
+  "baseSha": "5a7c142dc63fdbd4d92c486c65563933e189bef8",
+  "entries": [
+    {
+      "subjectId": "outpost",
+      "file": "outpost-concept-v01.png",
+      "combatId": null,
+      "assetKeys": [
+        "background.c1-p02.outpost",
+        "prop.c1-p02.beacon.running",
+        "prop.c1-p02.beacon.stopped",
+        "prop.c1-p02.radar.running",
+        "prop.c1-p02.radar.stopped",
+        "prop.c1-p02.duty-roster",
+        "prop.c1-p02.frozen-guard"
+      ],
+      "status": "ADOPTED",
+      "sha256": "ac58ae55918b427e05ec2563529c4a6b443025d95cf23e9034b6a25c696d45bb",
+      "referenceOnly": true
+    },
+    {
+      "subjectId": "yeti",
+      "file": "yeti-concept-v01.png",
+      "combatId": null,
+      "assetKeys": [],
+      "status": "ADOPTED",
+      "sha256": "eaff3d03a67d180c14635fe769e3db3a44d48a5892a11d7ee06d7dfb9415a3e5",
+      "combatIdStatus": "UNCONFIRMED"
+    },
+    {
+      "subjectId": "shield",
+      "file": "shield-concept-v01.png",
+      "combatId": "elite:shield",
+      "assetKeys": [
+        "battle.foe.shield.default"
+      ],
+      "status": "ADOPTED",
+      "sha256": "20c9a03db228c618c31543e5146a39bf20ea8af12dae75e7ea038cd421289c57",
+      "firstAppearance": "P02 L6"
+    },
+    {
+      "subjectId": "ice",
+      "file": "ice-concept-v02.png",
+      "combatId": "elite:ice",
+      "assetKeys": [
+        "battle.foe.ice.default"
+      ],
+      "status": "ADOPTED",
+      "sha256": "03b5f243bae67d5dee851b701d07bb7d600485532df9ae3219967347f7bd7df4",
+      "firstAppearance": "P02 L11"
+    }
+  ]
+}
