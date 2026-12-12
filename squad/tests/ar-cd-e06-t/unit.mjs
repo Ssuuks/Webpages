@@ -8,7 +8,7 @@ const file=name=>readFileSync(new URL('../../work/combat-design/'+name+'.md',imp
 const wave=Array.from({length:22},(_,i)=>({def:'bfoe:thief',z:4+Math.floor(i/2)*0.35,x:(i%2===0?1:-1)*(1.8+(i%3)*0.5),at:0.1+i*0.82}));
 // For a candidate-heavy stage g2 can replace props/spawn rows; this bound includes all allowed content reach.
 const skeleton={
- rows:[{z:3,cells:[{op:'add',value:10,x0:-5.5,x1:5.5,shot:{cap:20}}]}],
+ rows:[{z:3,cells:[{op:'add',value:10,x0:-5.5,x1:5.5,shot:{per:10,step:1,cap:20}}]}],
  foes:C.battle.list('bfoe').map((x,i)=>({def:x.id,x:0,z:8+i})),
  props:C.battle.list('bprop').map((x,i)=>({def:x.id,x:0,z:18+i})),
 };
@@ -135,4 +135,36 @@ test('T skill-focused: charge larger, duration longer with one pass from origina
  const at=x=>x.state().mods.find(z=>z.mod==='bmod:ally-mungchi-horn').left;
  assert.ok(Math.abs(at(a)-7)<1e-9);
  assert.ok(Math.abs(at(b)-7*(1+0.12*1.12))<1e-9);t.diagnostic(JSON.stringify({base:at(a),build:at(b)}));
+});
+
+for(const h of ['mungchi','fox','nabi','penguin','sprite'])test('T actual production active deals damage: '+h,()=>{
+ const x=['mungchi','fox'].includes(h)?0.8:2.3;
+ const b=make({hero:h,stage:{foes:[{def:'bfoe:brute',x,z:2.7,at:23.01}]},start:0});
+ run(b,1380,false);
+ const hId=b.state().forces.hero.l2;
+ run(b,100);
+ const key='l2ability:ally-hero-'+h, fire=b.l2view().ledger()[hId]?.byAbility?.[key];
+ assert.ok(fire?.activations>0&&fire.damage>0,JSON.stringify({key,fire}));
+});
+test('T Bori active heals newly incurred actual losses without creating troops',()=>{
+ const b=make({hero:'bori',stage:{foes:[{def:'bfoe:brute',x:0,z:0.5,at:23.01}]},start:0});
+ run(b,1380,false);
+ assert.equal(b.state().squad.ledger.healed,0);
+ const id=b.state().forces.hero.l2;
+ run(b,1);
+ assert.ok(b.state().squad.ledger.lost>0);assert.ok(b.state().squad.ledger.healed>0);
+ assert.ok(b.l2view().ledger()[id].byAbility['l2ability:ally-hero-bori'].portHealing>0);
+ assert.equal(b.state().squad.ledger.gained,0);
+});
+test('T Cat attack kit actually changes the next gate and removes an untriggered hazard',()=>{
+ const stage={foes:[],rows:[{z:7,cells:[{op:'add',value:2,x0:3.5,x1:5,shot:{per:1000000,step:1,cap:8}}]}],
+  props:[{def:'bprop:mine',x:-3,z:10}]};
+ const b=make({hero:'cat',stage,start:0});
+ run(b,1380,false);
+ assert.equal(b.state().field.gates[0].v,2);
+ const mine=b.state().field.props[0];assert.equal(mine.def,'bprop:mine');
+ run(b,1);
+ assert.equal(b.state().field.gates[0].v,8);
+ assert.equal(b.state().field.props.length,0);
+ assert.deepEqual(b.cues().filter(c=>c.kind==='fieldAction').map(c=>c.field),['gatePull','pathGuard']);
 });
