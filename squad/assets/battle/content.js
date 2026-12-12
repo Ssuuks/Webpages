@@ -8,9 +8,9 @@ import { ValidationError } from '../kernel/contracts.js';
 import { productIdentity } from '../persistence/envelope.js';
 import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
 import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
-import { ROAD } from './geometry.js';
+import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH } from './geometry.js';
 
-export const BATTLE_RULES_VERSION = 2;
+export const BATTLE_RULES_VERSION = 3;
 export const BATTLE_SCHEMA_VERSION = 1;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;
@@ -50,6 +50,14 @@ export const MOD_POINTS = Object.freeze({
   'gate.reduce': { owner: 'BS', min: 0, max: 1 }, 'move.mul': { owner: 'BS', min: 0, max: 10 },
   'attack.mul': { owner: 'BA', min: 0, max: 1e6 }, 'attack.speed': { owner: 'BA', min: 0, max: 100 },
   'attack.rider': { owner: 'BA', min: 0, max: 0 }, 'attack.profile': { owner: 'BA', min: 0, max: 0 },
+  // CD-E05-B/C rows (same instance/composition rules; each point has one reader at one fixed stage):
+  // foe.move      BE R4: foe walking/charge speed *= v (multiplies)      boss.rate  BE R4: boss pattern interval /= v (multiplies)
+  // gate.bonus    BF R3: a positive add/mul gate adds v soldiers (adds; BS gain path, cause 'rally')
+  // field.cross   BF R2: v extra divider crossings per divider (adds, whole)
+  // facility.attack BD R5: facility attack *= v (multiplies)          facility.dur BD spawn: durability *= v (multiplies)
+  'foe.move': { owner: 'BE', min: 0, max: 10 }, 'boss.rate': { owner: 'BE', min: 0.1, max: 10 },
+  'gate.bonus': { owner: 'BF', min: 0, max: 1e6 }, 'field.cross': { owner: 'BF', min: 0, max: 100 },
+  'facility.attack': { owner: 'BD', min: 0, max: 1e6 }, 'facility.dur': { owner: 'BD', min: 0, max: 100 },
 });
 /** Finite composition of multipliers (V2-01). Multiplies `values` left to right exactly like a plain product while the
  *  running value stays in normal range; outside it the mantissa is rescaled by exact powers of two, so an intermediate
@@ -78,8 +86,17 @@ export function finiteProduct(values, limit = Number.MAX_VALUE) {
 export const MOVE_MUL_LIMIT = 1e3;
 /** Source kinds a BA contribution may target. */
 export const SOURCE_KINDS = Object.freeze(['body', 'special', 'hero', 'support']);
-/** Closed typed kit actions (CD-E03 §7.2). fieldAction is a BF contract and arrives with E05-B. */
-export const KIT_ACTIONS = Object.freeze(['l2Activate', 'timedModifier', 'grantTroops', 'recruitSpecial']);
+/** Closed typed kit actions (CD-E03 §7.2). fieldAction is the BF contract (E05-B): BR delegates it to BF. */
+export const KIT_ACTIONS = Object.freeze(['l2Activate', 'timedModifier', 'grantTroops', 'recruitSpecial', 'fieldAction']);
+/** fieldAction kinds (BF): gatePull = the next gate row ahead has its shot-changed cells raised to their cap;
+ *  pathGuard = untriggered hazards (trigger/contact props) within dist ahead are removed without effect. */
+export const FIELD_ACTIONS = Object.freeze(['gatePull', 'pathGuard']);
+/** Facility behaviour kinds (BD, E05-C). attack covers tower/mg_tower/mortar/lamp by data; barricade absorbs contact;
+ *  supply re-applies a friendly status to the squad body; restore returns eligible losses (bell once / infirmary period). */
+export const FACILITY_KINDS = Object.freeze(['attack', 'barricade', 'supply', 'restore']);
+/** Boss pattern kinds (BE, E05-B): strike = telegraphed judgement; charge = strike then the boss moves to the line end;
+ *  summon = telegraphed spawn of foes (event path). */
+export const PATTERN_KINDS = Object.freeze(['strike', 'charge', 'summon']);
 
 const num = (extra = {}) => ({ type: 'number', ...extra });
 const opt = s => ({ ...s, optional: true });
@@ -104,12 +121,38 @@ const battleRules = {
     'gate.reduce': { value: perLevel }, 'move.mul': { value: perLevel },
     'attack.mul': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4) }, 'attack.speed': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4) },
     'attack.rider': { ids: arr(str, 1, 10), src: arr(enm(SOURCE_KINDS), 1, 4) }, 'attack.profile': { key: str },
+    // E05-B/C points (value per level; ranges in MOD_POINTS).
+    'foe.move': { value: perLevel }, 'boss.rate': { value: perLevel }, 'gate.bonus': { value: perLevel }, 'field.cross': { value: perLevel },
+    'facility.attack': { value: perLevel }, 'facility.dur': { value: perLevel },
   },
   bkitAction: {
     l2Activate: { ability: str, aim: opt(enm(TARGET_POLICIES)) },
     timedModifier: { mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })), duration: opt(num({ min: 0.05, max: 600 })) },
     grantTroops: { n: num({ count: true, min: 1 }) },
     recruitSpecial: { special: ref('bspecial') },
+    fieldAction: { field: enm(FIELD_ACTIONS), dist: opt(pos(60)) },
+  },
+  // BE foe movement (§6.10): walk (stopAt = ranged hold distance to the squad), charge (direction fixed at telegraph start),
+  // leap (landing point fixed at telegraph start), burrow (S8 'building' while underground, original class on emerge).
+  bfoeMove: {
+    walk: { stopAt: opt(pos(60)) },
+    charge: { trigger: pos(60), warn: num({ min: 0, max: 10 }), speed: num({ min: 0.1, max: 100 }), length: num({ min: 0.1, max: 60 }) },
+    leap: { trigger: pos(60), warn: num({ min: 0, max: 10 }), ability: opt(str) },
+    burrow: { trigger: pos(60), time: num({ min: 0.05, max: 30 }), ability: opt(str) },
+  },
+  // Death behaviour (§6.13): event = payload activation at the death point; spawn = children at the death point.
+  bdeath: {
+    event: { ability: str, attack: pos(MAX_MAGNITUDE), team: opt(enm(['ally', 'enemy'])) },
+    spawn: { foe: ref('bfoe'), count: num({ count: true, min: 1, max: 8 }), spread: pos(4) },
+  },
+  bpropMove: { sway: { amp: pos(4), period: num({ min: 0.2, max: 60 }) }, roll: { speed: pos(100) } },
+  breward: { troops: { n: count1 }, special: { special: ref('bspecial') } },
+  bfacBehavior: {
+    attack: { minRange: opt(pos(60)), mark: opt(num({ min: 0.05, max: 60 })), markFirst: opt(bool) },
+    barricade: {},
+    supply: { every: num({ min: 0.1, max: 600 }) },
+    restore: { below: opt(num({ probability: true })), every: opt(num({ min: 0.1, max: 600 })), frac: num({ probability: true }),
+      budget: opt(num({ probability: true })), exclude: opt(arr(str, 1, 16)) },
   },
 };
 function semanticMod(m, { fail }) {
@@ -148,6 +191,12 @@ function semanticWeapon(w, { fail }) {
 }
 function semanticBoss(b, { fail }) {
   for (let i = 1; i < b.phases.length; i++) if (!(b.phases[i].below < b.phases[i - 1].below)) fail('phases.' + i + '.below', 'RANGE', 'phase thresholds strictly decrease');
+  b.patterns.forEach((p, i) => { if ((p.kind === 'summon') !== (p.foe !== undefined)) fail('patterns.' + i + '.foe', 'REQUIRED', 'summon patterns (only) name a foe'); });
+}
+function semanticFacility(f, { fail }) {
+  const k = f.behavior?.kind ?? 'attack';
+  if ((k === 'attack' || k === 'supply') && f.ability === undefined) fail('ability', 'REQUIRED', k + ' facility needs an ability');
+  if (k === 'restore' && (f.behavior.below === undefined) === (f.behavior.every === undefined)) fail('behavior', 'RANGE', 'restore takes exactly one of below / every');
 }
 
 /** Battle domain catalog schema (E04 minimal slice; E05/E06 extend with the full inventory). */
@@ -161,14 +210,28 @@ export const battleContracts = Object.freeze({
       death: obj({ minLoss: count1, frac: num({ probability: true }), chance: num({ probability: true }) }), escortMin: num({ count: true, min: 0 }),
       // Recovery pool eligibility (D5): causes whose real loss never enters the pool (gates never do).
       pool: opt(obj({ exclude: arr(str, 1, 16) })) } },
+    // abilities: L2 auto slots (ranged shots; same-team heal/support with an L2 friendly filter). move: BE intent rule
+    // (absent = walk). evade: periodic sidestep (ai stream). death: payload/children at the L2 kill point.
     bfoe: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
-      contact: obj({ ability: str, reach: pos(8) }), abilities: opt(arr(str, 0, 4)) } },
+      contact: obj({ ability: str, reach: pos(8) }), abilities: opt(arr(str, 0, 4)), move: opt(rule('bfoeMove')),
+      evade: opt(obj({ every: num({ min: 0.1, max: 60 }), dx: pos(4) })), death: opt(arr(rule('bdeath'), 1, 4)) } },
+    // contact.every: a persistent hazard (saw) bites again every `every` s instead of being consumed. trigger: a mine/
+    // boulder telegraphs at `dist` and fires its event ability at its own point after `warn` (then it is removed).
+    // reward: crate (troops) / cage (special) granted to the squad when an allied source destroys it.
     bprop: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), halfZ: pos(8), attack: pos(MAX_MAGNITUDE),
-      contact: opt(obj({ ability: str, reach: pos(8) })), death: opt(obj({ ability: str, attack: pos(MAX_MAGNITUDE), kind: str })) } },
+      contact: opt(obj({ ability: str, reach: pos(8), every: opt(num({ min: 0.1, max: 60 })) })), death: opt(obj({ ability: str, attack: pos(MAX_MAGNITUDE), kind: str })),
+      hittable: opt(bool), move: opt(rule('bpropMove')),
+      trigger: opt(obj({ dist: pos(60), warn: num({ min: 0, max: 10 }), ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) })),
+      reward: opt(rule('breward')) } },
+    // Floor zone (fire / poison fog / floor): while the squad centre is inside the stage rectangle, the zone source
+    // activates its target ability on the squad body every `every` s (L2 owns damage/status).
+    bzone: { fields: { label: str, ability: str, attack: pos(MAX_MAGNITUDE), every: num({ min: 0.1, max: 60 }) } },
     bboss: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), attack: pos(MAX_MAGNITUDE),
-      slots: arr(slotRow, 0, 8),
-      phases: arr(obj({ below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8) }), 0, 8),
-      patterns: arr(obj({ role: str, every: num({ min: 0.1, max: 600 }), warn: num({ min: 0, max: 60 }) }), 0, 8) }, semantic: semanticBoss },
+      slots: arr(slotRow, 0, 8), move: opt(obj({ speed: pos(100) })), gap: opt(num({ min: 0, max: 60 })),
+      phases: arr(obj({ below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), rate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
+      patterns: arr(obj({ role: str, every: num({ min: 0.1, max: 600 }), warn: num({ min: 0, max: 60 }), kind: opt(enm(PATTERN_KINDS)),
+        repeat: opt(obj({ count: num({ count: true, min: 2, max: 8 }), gap: num({ min: 0.05, max: 10 }) })), weight: opt(num({ min: 0.01, max: 100 })),
+        foe: opt(ref('bfoe')), count: opt(num({ count: true, min: 1, max: 8 })), spread: opt(pos(4)) }), 0, 8) }, semantic: semanticBoss },
     // levels: lv 2.. overrides (ability of the same role, attack scale); fallback: troops granted when an acquisition
     // cannot add or level the special (cap reached / max level), else the acquisition is refused.
     bspecial: { fields: { label: str, ability: str, role: str, policy: enm(['auto', 'targeted']), select: opt(enm(TARGET_POLICIES)), attackScale: pos(1000),
@@ -180,7 +243,10 @@ export const battleContracts = Object.freeze({
     // Modifier (§7.6): typed contributions per level; duration/uses are the default timer/count of an instance.
     bmod: { fields: { label: str, maxLv: num({ count: true, min: 1, max: MAX_LEVEL }), duration: opt(num({ min: 0.05, max: 3600 })), uses: opt(count1),
       effects: arr(rule('bmodEffect'), 1, 8) }, semantic: semanticMod },
-    bfacility: { fields: { label: str, ability: str, select: enm(TARGET_POLICIES), attack: pos(MAX_MAGNITUDE) } },
+    // Facility (§7.5 E03-C): behaviour kind + data (absent = attack, the E04 slice). dur: durability base (per 'troops'
+    // = x squad start N), level scale 1 + 0.3(lv - 1); attack/heal scale 1 + 0.25(lv - 1). breach: takes breach cost.
+    bfacility: { fields: { label: str, ability: opt(str), select: opt(enm(TARGET_POLICIES)), attack: pos(MAX_MAGNITUDE), behavior: opt(rule('bfacBehavior')),
+      dur: opt(obj({ value: pos(1e6), per: enm(['flat', 'troops']) })), breach: opt(bool) }, semantic: semanticFacility },
     // Loss-unit policy owned by the root ability's domain definition (§7.1). Absent = {hit|inherit, normal}.
     bpolicy: { fields: { ability: str, lossUnit: enm(LOSS_UNITS), threat: enm(THREATS), cause: str } },
   },
@@ -188,6 +254,21 @@ export const battleContracts = Object.freeze({
 });
 
 const fail = (ns, id, field, msg) => { throw new CatalogError({ source: 'battle-content', namespace: ns, id, field }, 'CROSS_REF', msg); };
+
+/** Event payload abilities (§6.13): one burst and no source-bound pulse, so the temporary source can go at once. */
+const eventShape = a => a.burst.count === 1 && !(a.delivery.kind === 'area' && a.delivery.anchor !== 'fixed');
+/** Lane width used by the fair-telegraph check (three lanes over the road). */
+export const LANE_W = (2 * ROAD) / 3;
+/** Lateral distance a squad at the width cap moves to leave a pattern shape (worst case: centred on its axis). */
+export function dodgeDistance(sh) {
+  const half = hitHalf(SQUAD_R_CAP), q = v => (v ? v.value : 0);
+  if (sh.kind === 'circle') return q(sh.radius) + half;
+  if (sh.kind === 'line') return q(sh.width) / 2 + half;
+  if (sh.kind === 'cone') return q(sh.radius) * Math.sin(Math.min(90, sh.angleDeg / 2) * Math.PI / 180) + half;
+  return half;
+}
+/** True if a lateral dodge out of the shape stays inside the road (a shape wider than the road is undodgeable). */
+export const dodgeable = sh => dodgeDistance(sh) <= EDGE;
 
 /** Deterministic variant id of a template for a shot count (generated, never hand-authored). */
 export const variantId = (template, shots) => template + '~x' + shots;
@@ -255,28 +336,53 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     if (ca.targeting.mode !== 'target' || ca.delivery.kind !== 'instant') fail('bfoe', f.id, 'contact', 'contact ability is instant/target');
     for (const x of f.data.abilities ?? []) ab('bfoe', f.id, 'abilities', x);
     if (f.data.r > 0 && 2 * f.data.r > MAX_LENGTH) fail('bfoe', f.id, 'r', 'radius');
+    const mv = f.data.move;
+    if (mv?.ability !== undefined) {
+      const a = ab('bfoe', f.id, 'move.ability', mv.ability);
+      if (a.targeting.mode !== 'self' || !eventShape(a)) fail('bfoe', f.id, 'move.ability', 'landing/emerge ability is self-targeted, burst 1 and fixed-anchor');
+    }
+    for (const d of f.data.death ?? []) if (d.kind === 'event' && !eventShape(ab('bfoe', f.id, 'death', d.ability))) fail('bfoe', f.id, 'death', 'event ability must be burst 1 and fixed-anchor');
   }
   for (const p of b.list('bprop')) {
-    if (p.data.contact) { const ca = ab('bprop', p.id, 'contact.ability', p.data.contact.ability); if (!(ca.range.value >= p.data.contact.reach)) fail('bprop', p.id, 'contact', 'contact ability range below contact reach'); }
+    if (p.data.contact) {
+      const ca = ab('bprop', p.id, 'contact.ability', p.data.contact.ability);
+      if (!(ca.range.value >= p.data.contact.reach)) fail('bprop', p.id, 'contact', 'contact ability range below contact reach');
+      if (p.data.contact.every !== undefined && ca.period.value > p.data.contact.every + 1e-9) fail('bprop', p.id, 'contact.every', 'every below the contact ability period');
+    }
     if (p.data.death) {
       const da = ab('bprop', p.id, 'death.ability', p.data.death.ability);
       // §6.13: event ability has no source-bound schedule, so the temporary source can be removed at once.
       if (da.burst.count !== 1 || (da.delivery.kind === 'area' && da.delivery.anchor !== 'fixed')) fail('bprop', p.id, 'death.ability', 'event ability must be burst 1 and fixed-anchor');
     }
+    if (p.data.trigger && !eventShape(ab('bprop', p.id, 'trigger.ability', p.data.trigger.ability))) fail('bprop', p.id, 'trigger', 'trigger ability must be burst 1 and fixed-anchor');
+    if (p.data.reward && p.data.hittable === false) fail('bprop', p.id, 'reward', 'a reward prop must be hittable');
+  }
+  for (const z of b.list('bzone')) {
+    const a = ab('bzone', z.id, 'ability', z.data.ability);
+    if (a.targeting.mode !== 'target' || a.delivery.kind !== 'instant') fail('bzone', z.id, 'ability', 'zone ability is instant/target');
+    // A bite every `every` s must never be refused by the ability's own cooldown (base attack speed).
+    if (a.period.value > z.data.every + 1e-9) fail('bzone', z.id, 'every', 'every below the ability period');
   }
   for (const x of b.list('bboss')) {
     for (const s of [...x.data.slots, ...x.data.phases.flatMap(p => p.slots)]) ab('bboss', x.id, 'slots', s.ability);
     const roles = new Set(x.data.slots.map(s => s.role));
     for (const p of x.data.patterns) if (!roles.has(p.role) && !x.data.phases.some(ph => ph.slots.some(s => s.role === p.role))) fail('bboss', x.id, 'patterns', 'pattern role has no slot ' + p.role);
-    // V1-05: a telegraph fixes one ground point at its start and draws the ability's circle there, so E04 admits only
-    // pattern abilities whose judgement is exactly that point: point targeting, instant delivery, circle shape, one shot,
-    // no chain. self/forward/target/projectile/area patterns are refused until E05 brings their telegraph contracts.
-    const patRoles = new Set(x.data.patterns.map(p => p.role));
-    for (const s of [...x.data.slots, ...x.data.phases.flatMap(p => p.slots)]) {
-      if (!patRoles.has(s.role)) continue;
-      const a = c.require('l2ability', s.ability).data;
-      if (a.targeting.mode !== 'point' || a.delivery.kind !== 'instant' || a.shape.kind !== 'circle' || a.burst.count !== 1 || a.volley.count !== 1 || a.chain)
-        fail('bboss', x.id, 'patterns', 'pattern ability must be point/instant/circle with one shot (E04 telegraph contract): ' + s.ability);
+    // V1-05 / E05-B telegraph contract: a telegraph fixes its point (and the boss origin, which holds still while a
+    // telegraph is pending) at its start and draws the judged shape there, so a pattern ability is point-targeted, one
+    // shot, no chain, instant or a fixed-anchor area, with a circle/line/cone shape (line/cone from the boss origin).
+    // A charge needs a line. Fairness (§6.10): warn + area delay >= fairWarn(dodge distance) for a squad at the cap.
+    for (const p of x.data.patterns) {
+      if (p.kind === 'summon') continue;
+      const abs = [...x.data.slots, ...x.data.phases.flatMap(ph => ph.slots)].filter(s => s.role === p.role).map(s => s.ability);
+      for (const id of abs) {
+        const a = c.require('l2ability', id).data, d = a.delivery;
+        if (a.targeting.mode !== 'point' || !['circle', 'line', 'cone'].includes(a.shape.kind) || a.burst.count !== 1 || a.volley.count !== 1 || a.chain
+          || !(d.kind === 'instant' || (d.kind === 'area' && d.anchor === 'fixed')))
+          fail('bboss', x.id, 'patterns', 'pattern ability must be point / one shot / instant or fixed area / circle|line|cone: ' + id);
+        if (p.kind === 'charge' && a.shape.kind !== 'line') fail('bboss', x.id, 'patterns', 'charge pattern needs a line ability: ' + id);
+        const warn = p.warn + (d.kind === 'area' ? d.delay.value : 0), need = fairWarn(dodgeDistance(a.shape), LANE_W);
+        if (warn + 1e-9 < need) fail('bboss', x.id, 'patterns', 'unfair telegraph for ' + id + ': warn ' + warn + ' < ' + need.toFixed(3));
+      }
     }
   }
   for (const x of b.list('bspecial')) {
@@ -312,12 +418,18 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
       }
     }
   }
-  for (const x of b.list('bfacility')) ab('bfacility', x.id, 'ability', x.data.ability);
+  for (const x of b.list('bfacility')) {
+    if (x.data.ability === undefined) continue;
+    const a = ab('bfacility', x.id, 'ability', x.data.ability), k = x.data.behavior?.kind ?? 'attack';
+    if (k === 'attack' && a.targeting.mode !== 'self' && a.targeting.mode !== 'forward' && !x.data.select) fail('bfacility', x.id, 'select', 'targeted/point facility needs a policy');
+    if (k === 'supply' && (a.targeting.mode !== 'target' || a.filter !== 'friendly')) fail('bfacility', x.id, 'ability', 'supply ability targets a friendly body');
+  }
   for (const x of b.list('bpolicy')) ab('bpolicy', x.id, 'ability', x.data.ability);
   const policies = {};
   for (const x of b.list('bpolicy')) { if (policies[x.data.ability]) fail('bpolicy', x.id, 'ability', 'one policy per ability'); policies[x.data.ability] = Object.freeze({ ...x.data }); }
   // Contact abilities (§6.10) mark their loss units as contact for the stage-2 contribution (data, no ID branch).
-  const contacts = new Set([...b.list('bfoe').map(f => f.data.contact.ability), ...b.list('bprop').filter(p => p.data.contact).map(p => p.data.contact.ability)]);
+  const contacts = new Set([...b.list('bfoe').map(f => f.data.contact.ability), ...b.list('bprop').filter(p => p.data.contact).map(p => p.data.contact.ability),
+    ...b.list('bboss').flatMap(x => x.data.patterns.filter(p => p.kind === 'charge').flatMap(p => [...x.data.slots, ...x.data.phases.flatMap(ph => ph.slots)].filter(s => s.role === p.role).map(s => s.ability)))]);
   // Same-stage contributions follow the catalog declaration order (canonical id order), then MOD_OWNERS (§7.6).
   const modOrder = Object.fromEntries(b.list('bmod').map((m, i) => [m.id, i]));
   return Object.freeze({ profile, l2: c, battle: b, affinity, policies: Object.freeze(policies), roleTables: Object.freeze(roleTables),
@@ -343,10 +455,21 @@ export function abilityReach(l2, abilityId, seen = new Set()) {
 /** Largest enemy body half-extent a StageSpec can place (spawn compares the center z with the window edge). */
 function stageBodyReach(content, stage) {
   let r = 0;
-  for (const x of stage.foes) r = Math.max(r, content.battle.require('bfoe', x.def).data.r);
-  for (const x of stage.props) { const d = content.battle.require('bprop', x.def).data; r = Math.max(r, d.halfX, d.halfZ); }
+  const foe = (id, seen = new Set()) => {
+    if (seen.has(id)) return; seen.add(id);
+    const d = content.battle.require('bfoe', id).data;
+    // Children appear at the parent's death point, inside the window already; their body extent still counts (E05-B).
+    r = Math.max(r, d.r, ...(d.death ?? []).filter(x => x.kind === 'spawn').map(x => x.spread));
+    for (const x of d.death ?? []) if (x.kind === 'spawn') foe(x.foe, seen);
+  };
+  for (const x of stage.foes) foe(x.def);
+  for (const x of stage.props) { const p = content.battle.require('bprop', x.def).data; r = Math.max(r, p.halfX, p.halfZ, p.move?.kind === 'sway' ? p.halfX + p.move.amp : 0); }
+  // Shot-changed gate cells are hittable bodies (half width of the cell, GATE_DEPTH deep).
+  for (const row of stage.rows) for (const cell of row.cells) if (cell.shot) r = Math.max(r, (cell.x1 - cell.x0) / 2, GATE_DEPTH);
   return r;
 }
+/** Depth (z half-extent) of a shot-changed gate cell body. */
+export const GATE_DEPTH = 0.3;
 /** Required window.ahead for the allied loadout against a StageSpec (V1-04). Moving sources (body shot-tier variants,
  *  specials, hero) are measured from the squad; facilities are static, so their reach is measured from their own z
  *  relative to the squad z at admission (the squad only moves forward, so that is their largest lead).

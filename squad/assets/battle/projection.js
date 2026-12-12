@@ -3,10 +3,26 @@
 // never saved, never written back, no RNG. Formation tiers/shot looks/muzzle timing are E07 (§6.15-4/5).
 const deepFreeze = v => { if (v && typeof v === 'object' && !Object.isFrozen(v)) { Object.freeze(v); for (const x of Object.values(v)) deepFreeze(x); } return v; };
 
+const len = q => (q ? q.value : undefined);
+/** A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03 §6.10).
+ *  Boss strike/charge: shape at the fixed point from the fixed origin (ox/oz). Summon: a marker only (no damage shape). */
 export function telegraphShape(content, t) {
-  const a = content.l2.require('l2ability', t.ability).data, sh = a.shape;
-  const len = q => (q ? q.value : undefined);
-  return { shape: sh.kind, x: t.x, z: t.z, dx: t.dx, dz: t.dz, at: t.at, radius: len(sh.radius), length: len(sh.length), width: len(sh.width), angle: sh.angleDeg };
+  const base = { source: t.source ?? 'boss', kind: t.kind ?? 'strike', x: t.x, z: t.z, ox: t.ox, oz: t.oz, dx: t.dx, dz: t.dz, at: t.at, judgeAt: t.judgeAt ?? t.at };
+  if (!t.ability || t.kind === 'summon') return { ...base, shape: t.kind === 'summon' ? 'marker' : t.shape ?? 'marker', length: t.length };
+  const sh = content.l2.require('l2ability', t.ability).data.shape;
+  return { ...base, shape: sh.kind, radius: len(sh.radius), length: len(sh.length), width: len(sh.width), angle: sh.angleDeg };
+}
+/** Foe movement telegraphs (charge line from its fixed start, leap landing point) and prop triggers (fixed point). */
+function fieldTelegraphs(st, ctxDef) {
+  const out = [];
+  for (const f of st.foes.active) {
+    const m = f.mv, d = ctxDef(f.def);
+    if (!m) continue;
+    if (m.k === 'charge' && m.ph === 'warn') out.push({ source: 'foe', kind: 'charge', x: m.x, z: m.z, ox: m.x, oz: m.z, dx: m.dx, dz: m.dz, at: m.at, shape: 'line', length: d.move.length });
+    else if (m.k === 'leap') out.push({ source: 'foe', kind: 'leap', x: m.x, z: m.z, ox: m.x, oz: m.z, at: m.at, ability: d.move.ability, shape: 'marker' });
+  }
+  for (const p of st.field.props) if (p.trig) out.push({ source: 'hazard', kind: 'trigger', x: p.trig.x, z: p.trig.z, ox: p.trig.x, oz: p.trig.z, at: p.trig.at, ability: ctxDef(p.def).trigger.ability });
+  return out;
 }
 export function buildView(st, l2, content) {
   const bodies = [];
@@ -16,13 +32,15 @@ export function buildView(st, l2, content) {
     const circles = e.circles ? e.circles.map(c => ({ x: e.x + c.x, z: e.z + c.z, r: c.r })) : [{ x: e.x, z: e.z, r: e.r }];
     bodies.push({ id, role: reg ? reg.role : null, team: e.team, hp: e.hp, maxHp: e.maxHp, circles });
   }
-  const b = st.foes.boss;
+  const b = st.foes.boss, def = id => content.battle.require(id.slice(0, id.indexOf(':')), id).data;
   const sq = st.squad, hero = st.forces.hero;
   return deepFreeze({
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
     squad: { x: sq.x, z: sq.z, shots: st.forces.body ? st.forces.body.tier : null },
     bodies,
-    telegraphs: b ? b.tele.map(t => telegraphShape(content, t)) : [],
+    telegraphs: [...(b ? b.tele.map(t => telegraphShape(content, t)) : []), ...fieldTelegraphs(st, def).map(t => telegraphShape(content, t))],
+    facilities: st.raidFac.list.map((f, index) => ({ index, def: f.def, x: f.x, z: f.z, state: f.state, dur: f.dur, durMax: f.durMax })),
+    gates: st.field.gates.map(g => ({ id: g.id, row: g.row, cell: g.cell, value: g.v })),
     projectiles: l2.projectiles().map(p => ({ id: p.id, act: p.act, x: p.x, z: p.z, dx: p.dx, dz: p.dz })),
     hero: hero ? { charge: hero.charge, cd: hero.cd } : null,
     offer: st.mode.offer ? { id: st.mode.offer.id, choices: st.mode.offer.choices.length } : null,

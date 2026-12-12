@@ -1,36 +1,109 @@
-// CD-E04 BE — enemy spawn window, walking intent, contact detection, boss phase (S2 -> S8 -> S1) and fixed-point
-// patterns with telegraphs (CD-E03 §6.2, §6.10, §6.14.4, §7.4). Owns `state.foes` only. HP and active positions are
-// L2's: BE reads entity queries each tick and keeps no copy. No content-ID branches; labels are opaque role tails.
+// CD-E04/E05-B BE — enemy spawn window, typed movement intent (walk / charge / leap / burrow), evade, contact detection,
+// death behaviour (payload / children at the L2 kill point), boss phases (S2 -> S8 -> S1), pattern selection/schedule/
+// cooldown/enrage and telegraphs (CD-E03 §6.2, §6.10, §6.13, §6.14.4, §7.4). Owns `state.foes` only. HP, damage and
+// statuses are L2's: BE reads entity queries each tick and keeps no copy. No content-ID branches: behaviour comes from
+// typed data (bfoeMove / bdeath / boss patterns); labels are opaque role tails.
 import { DT } from '../kernel/contracts.js';
-import { hitHalf, SQUAD_DEPTH, touches } from './geometry.js';
+import { rand } from '../kernel/rng.js';
+import { hitHalf, SQUAD_DEPTH, touches, EDGE } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
-import { admitSwap } from './content.js';
+import { admitSwap, finiteProduct } from './content.js';
 
 export function createFoes() { return { next: 0, active: [], boss: null }; }
 const shapeOfBody = (hx, hz, k) => { const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
+const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
+/** Composed foe.move modifier (multiplies; one reader: BE R4). */
+const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
 
-/** R4: dormant -> active when inside [squad.z - back, squad.z + ahead]. Dormant foes never touch L2. */
+/** One foe body (window rows, death children and boss summons share it). Returns the record. */
+export function spawnFoe(ctx, defId, x, z) {
+  const d = ctx.def(defId);
+  const l2 = ctx.l2.spawn({ label: 'foe', team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, r: d.r,
+    attack: d.attack, attackSpeed: 1, moveSpeed: d.speed, killable: true, displaceable: true, hittable: true, guidance: 'full',
+    abilities: [{ ability: d.contact.ability, auto: false }, ...(d.move?.ability !== undefined ? [{ ability: d.move.ability, auto: false }] : []),
+      ...(d.abilities ?? []).map(ability => ({ ability, auto: true }))], reactions: [] });
+  const id = ctx.newId();
+  ctx.link(l2, { role: 'foe:' + d.label, def: defId, kind: 'foe', id });
+  // mv: the movement act in progress (charge/leap/burrow); used: the one-shot act already started; ev: next evade time.
+  const rec = { id, def: defId, l2, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null };
+  ctx.st.foes.active.push(rec);
+  return rec;
+}
+/** R4: dormant -> active when inside [squad.z - back, squad.z + ahead] and (optional row `at`) the segment time came. */
 export function spawnWindow(ctx) {
-  const list = ctx.stage.foes, fs = ctx.st.foes, sz = ctx.st.squad.z, w = ctx.stage.window;
+  const list = ctx.stage.foes, fs = ctx.st.foes, sz = ctx.st.squad.z, w = ctx.stage.window, t0 = ctx.st.field.t0;
   while (fs.next < list.length && list[fs.next].z <= sz + w.ahead) {
-    const row = list[fs.next++];
+    const row = list[fs.next];
+    if (row.at !== undefined && ctx.st.clock.t + 1e-9 < t0 + row.at) break; // a wave waits for its time (rows stay ordered)
+    fs.next++;
     if (row.z < sz - w.back) continue;
-    const d = ctx.def(row.def);
-    const l2 = ctx.l2.spawn({ label: 'foe', team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x: row.x, z: row.z, r: d.r,
-      attack: d.attack, attackSpeed: 1, moveSpeed: d.speed, killable: true, displaceable: true, hittable: true, guidance: 'full',
-      abilities: [{ ability: d.contact.ability, auto: false }, ...(d.abilities ?? []).map(ability => ({ ability, auto: true }))], reactions: [] });
-    const id = ctx.newId();
-    ctx.link(l2, { role: 'foe:' + d.label, def: row.def, kind: 'foe', id });
-    fs.active.push({ id, def: row.def, l2, bit: false });
+    spawnFoe(ctx, row.def, row.x, row.z);
   }
 }
-/** R4: walk toward the squad (straight -z) at the L2 effective move speed; stunned/rooted foes read 0. */
-export function moveFoes(ctx) {
+/** Children of a death `spawn` payload or a boss summon (event path, counted in the event budget by BR). */
+export function spawnChildren(ctx, p) {
+  for (let i = 0; i < p.count; i++) spawnFoe(ctx, p.foe, clampX(p.x + (p.count === 1 ? 0 : p.spread * (2 * i / (p.count - 1) - 1))), p.z);
+  return p.count;
+}
+
+/** R4 movement intent. walk: straight -z at the L2 effective move speed (stunned/rooted read 0), holding at stopAt.
+ *  charge: at `trigger` distance the direction is fixed (telegraph) for `warn`, then a dash of `length` along it.
+ *  leap: the landing point (squad position) is fixed at the telegraph start; after `warn` the foe lands there (place)
+ *  and fires its self ability; a foe that cannot move when the warn ends loses the leap.
+ *  burrow: S8 'building' while underground (still hittable), the original class back on emerge (+ optional ability).
+ *  evade: every `every` s a sidestep of dx to a side drawn from the ai stream. windAt(z): lateral push (BF data). */
+export function moveFoes(ctx, windAt = () => 0) {
+  const t = ctx.st.clock.t, sq = ctx.st.squad, mul = moveMul(ctx), out = [];
   for (const f of ctx.st.foes.active) {
     const e = ctx.l2.entity(f.l2);
-    if (!e || !e.alive || !(e.moveSpeed > 0)) continue;
-    ctx.l2.move(f.l2, e.x, e.z - e.moveSpeed * DT);
+    if (!e || !e.alive) continue;
+    const d = ctx.def(f.def), mv = d.move, canMove = e.moveSpeed > 0 && e.canMove !== false;
+    let x = e.x, z = e.z;
+    if (f.mv) {
+      const m = f.mv;
+      if (m.k === 'charge') {
+        if (m.ph === 'warn') {
+          if (!canMove) { f.mv = null; out.push({ kind: 'foeAct', act: 'charge', ok: false, reason: 'restricted' }); continue; }
+          if (t + 1e-9 >= m.at) m.ph = 'go';
+        }
+        if (m.ph === 'go' && canMove) {
+          const step = Math.min(m.left, mv.speed * mul * DT);
+          x += m.dx * step; z += m.dz * step; m.left -= step;
+          if (m.left <= 1e-9) f.mv = null;
+        }
+      } else if (m.k === 'leap') {
+        if (t + 1e-9 < m.at) continue;
+        f.mv = null;
+        if (!canMove) { out.push({ kind: 'foeAct', act: 'leap', ok: false, reason: 'restricted' }); continue; }
+        ctx.l2.place(f.l2, clampX(m.x), m.z);
+        if (mv.ability) { const r = ctx.l2.activate(f.l2, mv.ability); out.push({ kind: 'foeAct', act: 'leap', ok: r.ok, reason: r.reason }); }
+        continue;
+      } else if (m.k === 'burrow') {
+        if (t + 1e-9 >= m.at) {
+          f.mv = null;
+          ctx.l2.setDefense(f.l2, d.defense);
+          if (mv.ability) { const r = ctx.l2.activate(f.l2, mv.ability); out.push({ kind: 'foeAct', act: 'emerge', ok: r.ok, reason: r.reason }); }
+        } else if (canMove) z -= e.moveSpeed * mul * DT;
+      }
+      x = clampX(x + windAt(z) * DT);
+      if (x !== e.x || z !== e.z) ctx.l2.move(f.l2, x, z);
+      continue;
+    }
+    const dist = Math.hypot(sq.x - e.x, sq.z - e.z);
+    if (mv && mv.kind !== 'walk' && !f.used && dist <= mv.trigger && canMove) {
+      f.used = true;
+      if (mv.kind === 'charge') { const l = dist || 1; f.mv = { k: 'charge', ph: 'warn', at: t + mv.warn, x: e.x, z: e.z, dx: (sq.x - e.x) / l, dz: (sq.z - e.z) / l, left: mv.length }; }
+      else if (mv.kind === 'leap') f.mv = { k: 'leap', at: t + mv.warn, x: sq.x, z: sq.z };
+      else { f.mv = { k: 'burrow', at: t + mv.time }; ctx.l2.setDefense(f.l2, 'building'); }
+      out.push({ kind: 'foeAct', act: mv.kind, ok: true });
+      continue;
+    }
+    if (canMove && !(mv?.kind === 'walk' && mv.stopAt !== undefined && dist <= mv.stopAt)) z -= e.moveSpeed * mul * DT;
+    if (d.evade && t + 1e-9 >= f.ev) { f.ev = t + d.evade.every; x += (rand(ctx.st.rng.ai) < 0.5 ? -1 : 1) * d.evade.dx; }
+    x = clampX(x + windAt(z) * DT);
+    if (x !== e.x || z !== e.z) ctx.l2.move(f.l2, x, z);
   }
+  return out;
 }
 /** R4: body contact with the squad's legacy rectangle (±hitHalf(R), ±0.55R) vs the foe footprint; one bite each. */
 export function detectContacts(ctx, R) {
@@ -51,13 +124,19 @@ export function consumeAndCull(ctx) {
     if (f.bit || (e && e.z < sz - back)) { fs.active = fs.active.filter(x => x !== f); if (e) ctx.drop(f.l2); }
   }
 }
-/** L2 kill of an active foe/boss: forget the record (BR moves the registry entry to a tombstone). */
-export function onKill(ctx, l2id) {
+/** L2 kill of an active foe/boss (ev: the L2 kill event with its death point x/z, E05-B P2-1). Forgets the record and
+ *  returns { boss, payloads } built now from the immutable death data (no L2 id inside), or null. */
+export function onKill(ctx, ev, killerRole) {
   const fs = ctx.st.foes;
-  if (fs.boss && fs.boss.l2 === l2id) { fs.boss.down = true; return 'boss'; }
-  const n = fs.active.length;
-  fs.active = fs.active.filter(f => f.l2 !== l2id);
-  return fs.active.length !== n ? 'foe' : null;
+  if (fs.boss && fs.boss.l2 === ev.tgt) { fs.boss.down = true; fs.boss.tele = []; fs.boss.rep = null; return { boss: true, payloads: [] }; }
+  const f = fs.active.find(x => x.l2 === ev.tgt);
+  if (!f) return null;
+  fs.active = fs.active.filter(x => x !== f);
+  const d = ctx.def(f.def), base = { epoch: ctx.st.clock.epoch, x: ev.x, z: ev.z, role: 'foe:' + d.label, def: f.def, creditRole: killerRole };
+  const payloads = (d.death ?? []).map(x => x.kind === 'spawn'
+    ? { kind: 'spawn', ...base, foe: x.foe, count: x.count, spread: x.spread }
+    : { kind: 'event', ...base, team: x.team ?? 'enemy', ability: x.ability, attack: x.attack });
+  return { boss: false, payloads };
 }
 
 // ---------------- boss ----------------
@@ -68,15 +147,49 @@ export function enterArena(ctx, def, x, z) {
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
   const id = ctx.newId();
   ctx.link(l2, { role: 'boss:' + d.label, def, kind: 'boss', id });
-  ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every), tele: [], down: false };
+  // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
+  ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
+    tele: [], down: false, gapT: ctx.st.clock.t, rep: null };
 }
-/** R4: HP-threshold phase (one way; healing never reverts) applies S2 -> S8 -> S1 in one tick; telegraph start. */
+/** Pattern interval divisor: the current phase's enrage rate x the boss.rate modifiers (multiply). */
+export function bossRate(ctx, b) {
+  const d = ctx.def(b.def), ph = b.phase > 0 ? d.phases[b.phase - 1] : null;
+  return finiteProduct([ph?.rate ?? 1, ...ctx.at('boss.rate').map(c => c.v)], 100);
+}
+/** A telegraph is a promise (§6.10): it starts only when its ability will be ready at the judge time (slot cooldown and
+ *  the pending telegraphs of the same ability at the current attack speed), so it never resolves as a cooldown refusal.
+ *  Not startable now = the pattern stays due and retries next tick. Summons activate nothing. */
+function canStart(ctx, b, e, i) {
+  const p = ctx.def(b.def).patterns[i], ab = b.slots[p.role];
+  if (ab === undefined) return false;
+  if ((p.kind ?? 'strike') === 'summon') return true;
+  const a = ctx.content.l2.require('l2ability', ab).data, slot = ctx.l2.slots(b.l2).find(s => s.ability === ab);
+  const per = Math.max(a.period.value / Math.max(e.attackSpeed, 1e-9), DT);
+  let ready = slot ? slot.next : Infinity;
+  for (const x of b.tele) if (x.ability === ab) ready = Math.max(ready, x.at + per);
+  return ready <= ctx.st.clock.t + p.warn + 1e-9;
+}
+/** Telegraph start: point = squad position now, origin = boss position now (the boss holds still while any telegraph is
+ *  pending, so a line/cone judged from the source position matches the drawn origin). */
+function startTele(ctx, b, e, i) {
+  if (!canStart(ctx, b, e, i)) return false;
+  const d = ctx.def(b.def), p = d.patterns[i], ab = b.slots[p.role];
+  const sq = ctx.st.squad, t = ctx.st.clock.t, kind = p.kind ?? 'strike';
+  const a = ctx.content.l2.require('l2ability', ab).data;
+  const dx = sq.x - e.x, dz = sq.z - e.z, l = Math.hypot(dx, dz) || 1;
+  const delay = kind !== 'summon' && a.delivery.kind === 'area' ? a.delivery.delay.value : 0;
+  b.tele.push({ pat: i, role: p.role, kind, ability: ab, x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + p.warn, judgeAt: t + p.warn + delay });
+  return true;
+}
+/** R4: HP-threshold phase (one way; healing never reverts) applies S2 -> S8 -> S1 in one tick; then movement (only while
+ *  no telegraph is pending), repeats and pattern starts. Without `gap` every due pattern starts (E04 behaviour); with
+ *  `gap` one due pattern per start is drawn from the ai stream by weight and the next start waits `gap`. */
 export function bossUpdate(ctx) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
   const e = ctx.l2.entity(b.l2);
   if (!e || !e.alive) return;
-  const d = ctx.def(b.def);
+  const d = ctx.def(b.def), t = ctx.st.clock.t;
   while (b.phase < d.phases.length && e.hp / e.maxHp < d.phases[b.phase].below) {
     const ph = d.phases[b.phase++];
     const roleOf = new Map([...Object.entries(b.slots).map(([r, a]) => [a, r]), ...ph.slots.map(s => [s.ability, s.role])]);
@@ -87,32 +200,68 @@ export function bossUpdate(ctx) {
     ctx.l2.setDefense(b.l2, ph.defense); // S8
     ctx.l2.setShape(b.l2, shapeOfBody(d.halfX, ph.depth, 4)); // S1
     b.slots = Object.fromEntries(ph.slots.map(s => [s.role, s.ability]));
-    // A telegraph shows the judgement shape of the ability captured at its start (§6.10). If the phase removed that
-    // ability, the telegraph is cancelled instead of resolving with another shape (provisional; E05 pattern AI).
-    const live = new Set(Object.values(b.slots)), cancelled = b.tele.filter(t => !live.has(t.ability));
-    b.tele = b.tele.filter(t => live.has(t.ability));
+    // A telegraph shows the judgement shape of the ability captured at its start (§6.10): one whose ability the phase
+    // removed is cancelled; the others keep their point and resolve. A repeat whose role lost its slot stops.
+    const live = new Set(Object.values(b.slots)), cancelled = b.tele.filter(x => !live.has(x.ability));
+    b.tele = b.tele.filter(x => live.has(x.ability));
+    if (b.rep && b.slots[d.patterns[b.rep.pat].role] === undefined) b.rep = null;
     ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
-  d.patterns.forEach((p, i) => {
-    if (b.slots[p.role] === undefined || ctx.st.clock.t + 1e-9 < b.pats[i]) return;
-    b.pats[i] += p.every;
-    const sq = ctx.st.squad, ab = b.slots[p.role], data = ctx.content.l2.require('l2ability', ab).data;
-    const dx = sq.x - e.x, dz = sq.z - e.z, l = Math.hypot(dx, dz) || 1;
-    // Point fixed at telegraph start; the telegraph shape is read from the same ability data the resolution uses.
-    b.tele.push({ pat: i, role: p.role, ability: ab, x: sq.x, z: sq.z, dx: dx / l, dz: dz / l, at: ctx.st.clock.t + p.warn, mode: data.targeting.mode });
-  });
-}
-/** R8: resolve telegraphs due this tick while the caster is alive (L2 query). Returns the activation results. */
-export function resolvePatterns(ctx) {
-  const b = ctx.st.foes.boss, out = [];
-  if (!b || !b.tele.length) return out;
-  const due = b.tele.filter(t => t.at <= ctx.st.clock.t + 1e-9);
-  b.tele = b.tele.filter(t => !due.includes(t));
-  const e = ctx.l2.entity(b.l2);
-  if (!e || !e.alive) return out;
-  for (const t of due) {
-    // BC admits only point/instant/circle pattern abilities (V1-05): the judged point is the telegraphed point.
-    out.push({ ...ctx.l2.activate(b.l2, t.ability, { x: t.x, z: t.z }), pat: t.pat });
+  if (d.move && !b.tele.length && !b.rep) {
+    const sq = ctx.st.squad, step = Math.min(Math.abs(sq.x - e.x), d.move.speed * DT);
+    if (step > 0) ctx.l2.move(b.l2, clampX(e.x + Math.sign(sq.x - e.x) * step), e.z);
   }
-  return out;
+  const ee = ctx.l2.entity(b.l2);
+  // A charge moves the boss when it resolves, so it starts alone and nothing starts while it is pending.
+  const charging = () => b.tele.some(x => x.kind === 'charge');
+  if (b.rep && t + 1e-9 >= b.rep.next && !charging()) {
+    if (startTele(ctx, b, ee, b.rep.pat) && --b.rep.left > 0) b.rep.next = t + d.patterns[b.rep.pat].repeat.gap; else b.rep = null;
+  }
+  const due = d.patterns.map((p, i) => i).filter(i => b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
+  if (!due.length || charging() || b.rep) return;
+  const rate = bossRate(ctx, b);
+  const start = i => {
+    const p = d.patterns[i];
+    if (b.rep || charging() || (p.kind === 'charge' && b.tele.length) || !startTele(ctx, b, ee, i)) return;
+    b.pats[i] = t + p.every / rate;
+    if (p.repeat) b.rep = { pat: i, left: p.repeat.count - 1, next: t + p.repeat.gap };
+  };
+  if (d.gap === undefined) { for (const i of due) start(i); return; }
+  if (t + 1e-9 < b.gapT) return;
+  // One start per gap: a weighted draw (ai stream) among the due patterns that can start now (charge: only alone).
+  const ok = due.filter(i => canStart(ctx, b, ee, i) && !(d.patterns[i].kind === 'charge' && b.tele.length));
+  if (!ok.length) return;
+  const total = ok.reduce((sum, i) => sum + (d.patterns[i].weight ?? 1), 0);
+  let r = rand(ctx.st.rng.ai) * total, pick = ok[ok.length - 1];
+  for (const i of ok) { r -= d.patterns[i].weight ?? 1; if (r < 0) { pick = i; break; } }
+  start(pick);
+  b.gapT = t + d.gap;
+}
+/** R8: resolve telegraphs due this tick while the caster is alive. strike: the slot ability at the fixed point (shape
+ *  from the fixed origin); charge: the same, then the boss moves to the line end; summon: a spawn payload at the boss
+ *  front (event path). Returns { results, payloads }. */
+export function resolvePatterns(ctx) {
+  const b = ctx.st.foes.boss, results = [], payloads = [];
+  if (!b || !b.tele.length) return { results, payloads };
+  const due = b.tele.filter(x => x.at <= ctx.st.clock.t + 1e-9);
+  b.tele = b.tele.filter(x => !due.includes(x));
+  const e = ctx.l2.entity(b.l2);
+  if (!e || !e.alive) return { results, payloads };
+  const d = ctx.def(b.def);
+  for (const x of due) {
+    const p = d.patterns[x.pat];
+    if (x.kind === 'summon') {
+      payloads.push({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz - d.depth - 1, foe: p.foe, count: p.count ?? 1, spread: p.spread ?? 1,
+        role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
+      results.push({ pat: x.pat, ok: true });
+      continue;
+    }
+    const r = ctx.l2.activate(b.l2, x.ability, { x: x.x, z: x.z });
+    results.push({ ...r, pat: x.pat });
+    if (x.kind === 'charge' && r.ok) {
+      const len = ctx.content.l2.require('l2ability', x.ability).data.shape.length.value;
+      ctx.l2.move(b.l2, clampX(x.ox + x.dx * len), x.oz + x.dz * len);
+    }
+  }
+  return { results, payloads };
 }

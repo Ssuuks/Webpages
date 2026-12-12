@@ -210,6 +210,8 @@ function cast(ctx, k, item) {
   const d = ctx.def(k.def);
   if (!ready(k, d)) return { ...item, ok: false, reason: 'resource' };
   const actions = kitActions(d);
+  // BR domain pre-check (E05-B fieldAction): a field action that cannot apply refuses the whole cast before L2 runs.
+  for (const x of actions) if (x.kind === 'fieldAction') { const why = ctx.fieldCheck(x); if (why) return { ...item, ok: false, reason: why }; }
   let r = { ok: true };
   const a = actions.find(x => x.kind === 'l2Activate');
   if (a) {

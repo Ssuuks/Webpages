@@ -366,7 +366,7 @@ function runtime(catalog, plans, state) {
   function kill(rec, ctx, cause) {
     rec.hp = 0; rec.alive = false; rec.st.length = 0; gridDirty = true;
     credit(ctx.src, ctx.ab, 'kills', 1);
-    emit({ type: 'kill', tgt: rec.id, src: ctx.src, ab: ctx.ab, cause, ...prov(ctx) });
+    emit({ type: 'kill', tgt: rec.id, src: ctx.src, ab: ctx.ab, cause, x: rec.x, z: rec.z, ...prov(ctx) });
     // Kill triggers: direct pipeline only (depth 0), apply to a living source, never cascade.
     if (ctx.depth === 0 && ctx.plan && ctx.plan.onKill.length) {
       const src = index.get(ctx.src);

@@ -125,14 +125,16 @@ export function escortCheck(sq, def) {
   sq.sp = [];
   return out;
 }
-/** Gain pipeline (reinforcement, never the pool): gain.mul contributions, cap nMax; ignored once wiped. */
-export function applyGain(sq, amount, why, def, pipe) {
+/** Gain pipeline (reinforcement, never the pool): gain.mul contributions, cap nMax; ignored once wiped.
+ *  field 'healed' (E05-C facility restore): the same writer returns lost soldiers, without gain.mul (a return is not a
+ *  reinforcement), and books them as healed under `why`. */
+export function applyGain(sq, amount, why, def, pipe, field = 'gained') {
   if (sq.wiped || !(amount > 0)) return 0;
-  const x = finiteProduct([amount, ...(pipe?.at('gain.mul') ?? []).filter(c => !c.e.causes || c.e.causes.includes(why)).map(c => c.v)]);
+  const x = field === 'healed' ? amount : finiteProduct([amount, ...(pipe?.at('gain.mul') ?? []).filter(c => !c.e.causes || c.e.causes.includes(why)).map(c => c.v)]);
   const before = sq.n;
   sq.n = Math.min(def.nMax, sq.n + Math.floor(x));
   sq.peak = Math.max(sq.peak, sq.n);
-  bump(sq, why, 'gained', sq.n - before);
+  bump(sq, why, field, sq.n - before);
   return sq.n - before;
 }
 /** Port heal: fractional accumulator, returns at most the recovery pool (combat losses), cap nMax; after the
