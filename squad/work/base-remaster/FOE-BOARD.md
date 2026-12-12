@@ -14,8 +14,8 @@
 | 질주 / foe:runner | 빠른 이동·강한 추적·접촉 | P01 L5 | runner / 낮은 추격 자세·긴 사지 | F05-27 |
 | 거구 / foe:brute | 높은 HP·큰 충돌 범위·느린 이동 | P01 L10 | brute / 과대 상체·비대칭 | F05-28 |
 | 독침 / foe:spit | 예측 지점 지연 착탄·회피 예고; 일반 캠페인 이동 없음 | P04 L1~5 | spit / 팽창한 목·커진 입, 인간형 | F05-02 |
-| 오염 / elite:toxic | 사망 시 예고된 독 웅덩이·접촉 손실 | P04 L11~15 | contaminated / 균사·오염액, 웅덩이와 구별 | F05-03 |
-| 분열 / elite:split | 사망 시 질주형 자식 2개체 | P04 L16~19 | split / 분열 가능한 불완전 융합체 후보 | F05-04 |
+| 오염 / elite:toxic | 사망 시 예고된 독 웅덩이·접촉 손실 | P04 L11~15 | contaminated / 채택 #323: 황록색 독성 낭·누출액, 사망 웅덩이 별도 | F05-03 |
+| 분열 / elite:split | 사망 시 질주형 자식 2개체 | P04 L16~19 | split / 채택 #323: 공통 골반 위 두 상체·머리, V자 윤곽·중앙 균사 | F05-04 |
 | 방패 / elite:shield | 일반 총격 저항·관통/공격 상성 | P02 L6 | shield / 채택 #321: 넓은 청록색 진압 방패·군복·헬멧, 몸과 장비 분리 후보 | F05-05 |
 | 자폭 / elite:bomb | 빠른 추격·접촉/사망 폭발, 주변 적·근접 분대 피해 | P03 L5 | suicide / 채택 #319: 구형 팽창 몸통·작은 사지·큰 보라 균열, 폭발 예고/효과 별도 | F05-06 |
 | 수레 / elite:cart | 사망/접촉 시 운반 드럼통 1회 폭발(phys 조건) | P03 L6~9 | cart / 채택 #319: 붉은 드럼통·황색 외바퀴 수레·미는 사람, 아래 §2 | F05-07 |
@@ -44,7 +44,7 @@
 | P05 용암 협곡 | 불; 굴착 배치 후보 | [P05 manifest](../../art-concepts/br-world/c1-p05/manifest.json): 불·굴착·석탄 노동 거인 외형 채택, 미결 §5 | 공통 적 팔레트 |
 | P06 놀이공원 | 신규 첫 적 미확인; 게이트 도둑 배치 후보 | [P06 manifest](../../art-concepts/br-world/c1-p06/manifest.json): 지휘자 중간보스·게이트 도둑 외형 채택, 미결 §5 | 방패·거구·질주 등 |
 
-공통 대표 원화 4종은 [AP3-C DESIGN](../../art-concepts/br-foe/common/DESIGN.md) / [manifest](../../art-concepts/br-foe/common/manifest.json) (#313) 참조. 후속 7종은 신규 원화 우선 후보이며 이미 진행된 작업의 실제 manifest를 먼저 확인하여 중복 생성 금지. 공통 적의 지역 차이는 도트 팔레트 변주(A36~40)만. 월드 중간보스는 별도 대표 디자인 후보이며 신규 전투 ID/규칙/납품 확정 아님. 기존 8개 보스 패턴(slam/volley/line/charge/wide/double/drumroll/firespray)과 적 능력 조합 가능성은 전투 담당 검토 대상; [보스 작업판](BOSS-ART-BOARD.md)과 혼동하지 않는다.
+공통 대표 원화 4종은 [AP3-C DESIGN](../../art-concepts/br-foe/common/DESIGN.md) / [manifest](../../art-concepts/br-foe/common/manifest.json) (#313) 참조. 기존 16 ID 중 대표 조형은 15종 확보(공통 4, 지역 11); 도약 elite:leap만 미채택·배치 미결. 미배치 기존 ID의 실제 출현·납품은 후속 승인 사항이며 별도 신규 원화 제작을 강제하지 않는다. 6지역 대표 디자인 제작 종료. #330 보스 최신 조형은 BOSS-ART-BOARD와 개별 manifest를 우선한다. 공통 적의 지역 차이는 도트 팔레트 변주(A36~40)만. 월드 중간보스는 별도 대표 디자인 후보이며 신규 전투 ID/규칙/납품 확정 아님. 기존 8개 보스 패턴(slam/volley/line/charge/wide/double/drumroll/firespray)과 적 능력 조합 가능성은 전투 담당 검토 대상; [보스 작업판](BOSS-ART-BOARD.md)과 혼동하지 않는다.
 
 ## 4. 소유 원본 및 갱신 규칙
 
@@ -73,6 +73,8 @@
 | 굴착 좀비 / P05 | elite:mole | 기존 지하 접근·출현 예고·돌출 타격 재사용, 외형 채택, assetKey 미등록 | P05 후보, 레벨 미정 | CD-E06 기존 ID 이관 확인, G01·서사 배치, AP/U02 요구 등록 | [P05 manifest: mole](../../art-concepts/br-world/c1-p05/manifest.json) |
 | 악단 지휘자 / P06 | 미정 | 중간보스 외형 채택; 지휘봉 내려찍기·휘두르기 후보, 패턴·등록·assetKey 미정 | P06 후보, 등장 조건 미정 | CD-E06 보스 프로필/기존 패턴 조합, G01·서사 등장, AP/U02 납품 | [P06 manifest: miniboss](../../art-concepts/br-world/c1-p06/manifest.json) |
 | 게이트 도둑 / P06 | elite:thief | 기존 미통과 덧셈 게이트 감소 기능 재사용, 외형 채택, assetKey 미등록 | P06 후보, 레벨 미정 | CD-E06 기존 ID 이관 확인, G01·서사 배치, AP/U02 요구 등록 | [P06 manifest: thief](../../art-concepts/br-world/c1-p06/manifest.json) |
+
+2026-12-12 지역 제작 종료 시점 총 12행(중간보스 6·기존 ID 배치 후보 4·신규 기능 방향 2). [CD-E06 실행 계약](../combat-design/CD-E06-EXECUTION.md)은 최신 §5 전수 인수를 요구하며 237개 기존 인벤토리 행과 별도 관리한다. 기존 작업판의 10행 표기는 작성 시점 스냅샷으로, #327 추가 악단 지휘자·게이트 도둑을 포함한 최신 12행을 C/T가 판정한다. 진행 중인 C/T 소유 파일 및 계약은 아트 총괄이 수정하지 않는다.
 
 ### 5.1 담당별 필수 인수 게이트
 
