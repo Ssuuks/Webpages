@@ -930,7 +930,7 @@ function runtime(cfg, content, st0, l20, ports) {
           need(Array.isArray(p.skip) && p.skip.length === p.rows && p.skip.every(r => Array.isArray(r) && r.length < p.count && new Set(r).size === r.length && r.every(i => Number.isInteger(i) && i >= 0 && i < p.count)), 'deferred.skip', 'gap slots');
         }
       }
-      else { const a = content.l2.require('l2ability', p.ability).data; need(p.kind === 'event' && eventShape(a) && p.attack >= 0 && ['ally', 'enemy'].includes(p.team), 'deferred', 'payload'); }
+      else { const a = content.l2.require('l2ability', p.ability).data; need(typeof p.kind === 'string' && p.kind.length > 0 && eventShape(a) && p.attack >= 0 && ['ally', 'enemy'].includes(p.team), 'deferred', 'payload'); }
       need(typeof p.def === 'string' && !!content.battle.get(nsOf(p.def), p.def), 'deferred', 'payload def');
     }
     need(Object.keys(st.diagnostics).sort().join(',') === 'droppedDeferred,hookRejected,ignoredTerminalCmds,rootFallback,saturated', 'diagnostics', 'keys');

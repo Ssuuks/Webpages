@@ -241,7 +241,7 @@ test('E05A-H2 shared recovery ledger: facility exclusion, ordinary healing, rein
   assert.equal(recoverable(sq), 1);
   applyGain(sq, 5, 'skill', def, pipeOf()); assert.equal(recoverable(sq), 1);
   applyGate(sq, 'add', -2, def, pipeOf()); assert.equal(recoverable(sq), 1);
-  applyLossUnit(sq, unit(1), def, rng(), pipeOf([{ kind: 'loss.revive', v: 30 }]));
+  applyLossUnit(sq, unit(1), def, rng(), pipeOf([{ kind: 'loss.revive', v: 30, below: 29 }]));
   assert.equal(recoverable(sq), 0); assert.equal(sq.pool, 0);
   assert.equal(sq.ledger.healed, 11); assert.equal(sq.n, 20 + sq.ledger.gained + sq.ledger.healed - sq.ledger.lost);
 });
