@@ -11,12 +11,12 @@
 | weapon:shotgun | 등록 bweapon:shotgun / A gun-shotgun | 50별 | 24m, 4Hz, coef 2, pad 1.52, 넓은 전방; 거리 감쇠 폐지, 상성으로 근접 광역 역할 |
 | weapon:marksman | 등록 bweapon:marksman / A gun-marksman | 90별 | 40m, 3Hz, coef 2.5, pad .12, 최고 HP 조준 후 직선; 구 ±1.5m/slope 제한은 현행 BA 선택 규칙에 없음; D2 성장/헤드샷 |
 | ammo:pierce | 등록 M ammo-pierce | 20별, 캠페인/무한 | profile pierce: 2대상, 잔존 .6, coef .96 |
-| ammo:burst | 등록 M ammo-burst / E burst / A burst-splash | 40별 | hit 후 1m, coef .35 범위, 최대 8; 동일 표적 재피해 가능 |
+| ammo:burst | 등록 M ammo-burst / E burst / A burst-splash | 40별 | hit 후 1m, coef .35 범위, 최대 8; L2 followUp은 원래 명중 대상을 제외 |
 | ammo:rapid | 등록 M ammo-rapid | 70별 | body attack.speed ×1.25, 구 사거리 페널티 없음 |
 | ammo:frost | 등록 M ammo-frost / E frost | 100별 | 이속 ×.75/0.8초, group ally-frost |
-| ammo:shock | 등록 M ammo-shock | 130별, build2 무한 전용 | profile shock: 1회 2m 점프, .4 피해 |
+| ammo:shock | 등록 M ammo-shock | 130별, build2 무한 전용 | hit rider → A shock-arc: 명중 지점에서 2m 내 가장 가까운 다른 적 1명, 원 공격 전력×.4(rifle 상성). 관통 및 다른 탄종과 독립 결합 |
 | ammo:acid | 등록 M ammo-acid / E acid | 160별, build2 무한 전용 | 3초 매1초 attack×.1, ally-acid strongest/refresh; 누적 대신 독립 지속피해 |
-| ammo:cure | 등록 M ammo-cure / E cure | 190별, build2 무한 전용 | body kill 10% 확률 공동 명부 1명 회복, 적의 병력화/증원 아님. 실질 차이 사용자 검토 |
+| ammo:cure | 등록 M ammo-cure / E cure | 190별, build2 무한 전용 | body kill 10% 확률 공동 명부 1명 회복, 적의 병력화/증원 아님. 사용자 승인 |
 | special:medic | 등록 bspecial:medic / A special-medic | L5 | friendly 2m, 1초마다 .7×전력 회복, 공동 명부 |
 | special:sniper | 등록 bspecial:sniper / A special-sniper | L9 | 40m 강적 선택, coef 3, 1.2→1.05→.9초, 무유도 |
 | special:rocket | 등록 bspecial:rocket / A special-rocket | L13 | 30m 밀집 표적, coef 2.5, 2.4→2.2→2초, 반경 2.2→2.6→3m |
@@ -42,14 +42,15 @@
 
 ## 2. 공통 수치/계약 및 D2 인수
 - 본대 1/4/9/16/25/36/49/64/81/100 → 3~12발, 탄당 독립 1@N1→2@100→4@1000→8@9999, 선형 보간. 세 무기 공통 곡선으로 특수병 전력이 무기 교체로 왜곡되지 않게 함. 무기 차이는 능력 coefficient/period/shape/affinity. R1.4는 기존 엔진, lane jitter .8. 탄속 45/40/120m/s.
-- bsquad:main 초기값 10, cap9999, escortMin3, 공통 death minLoss3/frac .2/chance .25, 전투 손실 전량 공동 명부(게이트 제외). 톱날 특수병 사망 제외는 공통 임계에 포함되어 기존 보호 상실 가능; 현행 엔진으로 cause-filter death.guard 100% modifier 가능하나 모든 모드의 기본 공급은 E07/D1 소유. 해당 원인 이름 C/T 합의 후 부여 여부 사용자 판단. 회복은 공동 명부 소진, grantTroops는 별도 gain, 부활은 기존 loss.revive; 기본 아군에 전멸 부활 신규 부여 없음(D2 기존 의무병 진화).
-- 무기 template: l2ability:ally-gun-{rifle,shotgun,marksman}; role gun. 각 profile key pierce/shock -> template suffix -pierce/-shock. 8개 제한 중 2개 사용, 나머지 6개. 단일 profile: 관통/전격 동시 적용 불가, 공통 선언 순서 우선. D2는 별도 기여 정의 후 T가 동일 bweapon에 합성. 기본 탄수/조준/role 유지. rider ammo-burst/frost/acid/cure와 attack.speed ammo-rapid 독립 조합. 관통×전격의 별도 조합은 D2가 선택/대체, 엔진 추가 금지.
-- 특수병 A special-{medic,sniper,rocket,flame}; role heal/snipe/rocket/flame. lv2/3 능력 suffix -lv2/-lv3(의무병 제외); Lv4~10 마지막 능력 유지, 전력 1→2.8 (+.2/level), 중복 획득 fallback4. 캠페인 Lv3 및 무한 획득 정책 G/E07, 엔진 최대10. 기존 무한 상한 없음과의 차이는 D2/G에 인계. 의무병 비율은 회복량으로, 회복률·진화 효과 D2/BAL.
+- bsquad:main 초기값 10, cap9999, escortMin3, 공통 death minLoss3/frac .2/chance .25, 전투 손실 전량 공동 명부(게이트 제외). 톱날 특수병 사망 제외 보존 사용자 승인: bmod:ally-saw-special-guard (death.guard 1, causes ['saw']) 등록. C #328 field-saw 원인 확인. E07/D1은 해당 모든 모드의 초기 loadout에 이 modifier를 필수 공급; T 조립 및 공급 검증 필요. escortMin에 의한 이탈은 별도 유지. 회복은 공동 명부 소진, grantTroops는 별도 gain, 부활은 기존 loss.revive; 기본 아군에 전멸 부활 신규 부여 없음(D2 기존 의무병 진화).
+- 무기 template: l2ability:ally-gun-{rifle,shotgun,marksman}; role gun. profile key pierce -> template suffix -pierce. 8개 제한 중 1개 사용, 나머지 7개. 단일 profile 제약은 유지하되 전격을 독립 hit rider(A shock-arc)로 분리하여 기본 관통+전격 포함 7탄종 동시 사용 가능. 원 명중 대상 제외, 후속 공격에 rider 상속/재귀 cast 없음. 전격 위력은 원본 공격의 최종 명중 피해가 아니라 activation attack snapshot×.4(rifle 상성)이며 잠정 수치. D2는 별도 기여 정의 후 T가 동일 bweapon에 합성. 기본 탄수/조준/role 유지. rider ammo-shock/burst/frost/acid/cure와 attack.speed ammo-rapid 독립 조합. D2 진화/강화 역시 전격을 profile로 되돌리지 않고 rider 또는 기존 typed 효과 사용; 관통 profile 변형/무기 진화 우선순위는 통합 시 검증.
+- 특수병 A special-{medic,sniper,rocket,flame}; role heal/snipe/rocket/flame. lv2/3 능력 suffix -lv2/-lv3(의무병 제외); Lv4~10 마지막 능력 유지, 전력 1→2.8 (+.2/level), 중복 획득 fallback4. 캠페인 Lv3 및 무한 획득 정책 G/E07, 엔진 최대10. 기존 무한 상한 없음과의 차이는 사용자 결정으로 Lv10 잠정 유지, 무한모드 개발 후 단일 병과 집중/다병과 조합 평가 뒤 결정(#332). 의무병은 병력 기반 전력×레벨 계수의 초당 절대 회복 유지 승인, 비율 회복 신규 엔진 금지, 계수/진화 CD-BAL/D2.
 - 영웅/지원 정의는 roster/cast와 분리; 수동 영웅만, 자동 지원 3개, 나머지 지원 passive. typed action과 bmod, l2 effect만 사용. 비L2 키트의 required ability 참조는 dormant, actions가 실제 효과. 같은 crit effect 중복은 엔진 동일 rider dedup. 영웅/지원 영구 레벨별 강화 및 짝 특화는 별도 성장/시너지 owner(G/M/D2); 기본 maxLv1 정의는 임의 추가 단계 없이 인수. 수동 준비 완료 후 no-target/no-field만 생략하고 소비, 기술 거절은 현행 그대로.
 - 신규 능력/모드 해금·활성화 없음. 짤랑 지원은 settlement-only: T 237행 집계에서 외부 owner로 처리(31 binding + 1 외부).
-- E07/E08: 기존 지원 최대/동일 캐릭터 동시 편성 제한/해금, 서사 배치, 스킬 설명·cooldown 표시, 필요한 StageSpec ahead, 합성 출격 테스트. T: 모든 도달 거리, C와 환경 원인 문자열(road filter), profile 조합, source stack 검증. 본 문서 road 후보 saw/wall/rock/mine/fire/fog/pool/spit은 C 원인과 합치 필요. D2: 기본 ID 재등록 금지, 성장 곡선 및 재설계 상호작용 검토.
+- E07/E08: 기존 지원 최대/동일 캐릭터 동시 편성 제한/해금, 서사 배치, 스킬 설명·cooldown 표시, 필요한 StageSpec ahead, 합성 출격 테스트. T: 모든 도달 거리, C와 환경 원인 문자열(road filter), profile 조합, source stack 검증. C #328의 실제 loss cause를 대조하여 road saw/prop/drum/rock/mine/fire/toxin/spit으로 정렬. prop은 벽/문/셔터 공유. T는 최종 C 변경과 재대조. D2: 기본 ID 재등록 금지, 성장 곡선 및 재설계 상호작용 검토.
 
 ## 3. 검증
 - 신규 tests/ar-cd-e06-ab/unit.mjs: 생산 정의+공통+최소 적/스쿼드 fixture 명시 조립, 31 binding/1 외부, 3무기 10구간·경계·독립 탄당·radius, 4특수병 Lv1~10, profile/rider 결합과 checkpoint, manual/auto, 전력·게이트·증원·회복 명부의 대표 실행 assertion.
 - 로컬 실행 환경에서 GitHub clone DNS 제한. 이 브랜치에 실행용 시험 등록; 정확한 head CI/독립 검증 미확인 상태는 HOLD. 테스트 파일 존재를 PASS로 세지 않는다. 제품 미연결, 기존 전체 플레이/모바일은 E07/E08. P0/P1 미결은 실제 실행 및 통합 후 판정.
-- 사용자가 직접 검토할 실질 차이: 치료탄의 구 적 병력화 대신 공동 회복, 저격총의 구 각도/폭 제한 부재, 톱날 특수병 보호 기본 공급, 지원 영차의 게이지 보조 대신 특수병 공속. 나머지 provisional 수치는 CD-BAL.
+- 2026-12-12 후속 사용자 결정: 치료탄 회복, 저격총 조준 변경, 톱날 보호, 영차 지원 공속 대체 승인. 영웅/지원은 별도 리워크 세션으로 분리(현재 데이터는 이관용). 사거리 증가 신규 modifier는 지금 만들지 않고 대체 효과 유지. highestHp 현재 잔여 HP 기준 유지, 가치표적/적 분류/AI 모드 후보는 미래. 특수병 Lv10 유지; 회복 병력 기반 전력 방식 유지, coefficient는 CD-BAL. 관련 미래 후보(고정형 보스, 가치표적/AI, 오라, 사거리, 무한 성장) 및 영웅 별도 설계는 [#332](https://github.com/Ssuuks/Webpages/issues/332). 총괄 PLAN §0 인계 대상, 현재 자동 착수 금지.
+- 추가 검증 AB09: 7탄종 동시 장착, 실제 관통 명중 및 전격 피해, 원명중별 비재귀 cast. AB10: 동일 톱날 원인 손실에 특수병 보존, 병력 손실 자체 유지. 최신 CI 정확 SHA 및 결과는 PR 본문 참고.
