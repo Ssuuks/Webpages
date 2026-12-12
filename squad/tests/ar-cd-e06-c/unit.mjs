@@ -1,0 +1,214 @@
+// Production catalog admission and representative runtime checks; only the test squad/weapon and cage dependency are fixtures.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { l2 as shared, AFFINITY_ID } from '../../assets/catalog/battle-common.js';
+import * as foes from '../../assets/catalog/battle-foes.js';
+import * as field from '../../assets/catalog/battle-field.js';
+import { assembleBattleContent } from '../../assets/battle/content.js';
+import { createBattle, restoreBattle } from '../../assets/battle/runtime.js';
+const d = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, source: 'tests/ar-cd-e06-c/unit.mjs', data });
+const gun = d('l2ability','c-test-gun',{ attackType:'l2attack:rifle', coefficient:1, period:{value:0.2,unit:'Sec'}, range:{value:14,unit:'M'},
+  targeting:{mode:'target',select:'nearest'}, filter:'hostile', volley:{count:1,spreadDeg:0}, burst:{count:1,interval:{value:0,unit:'Sec'}},
+  shape:{kind:'single'}, delivery:{kind:'instant'}, effects:['l2effect:direct'] });
+const testBattle = [
+  d('bweapon','c-test-gun',{template:gun.id,role:'gun',aim:'nearest',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
+  d('bweapon','c-test-strong',{template:gun.id,role:'gun',aim:'nearest',shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:100}]}),
+  d('bsquad','c-test-strong',{label:'strong',start:100,nMax:300,weapon:'bweapon:c-test-strong',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
+  d('bsquad','c-test-squad',{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-gun',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
+  d('bspecial','medic',{label:'fixture cage target',ability:'l2ability:c-heal',role:'heal',policy:'auto',attackScale:1}),
+];
+const C = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun],battle:[...foes.battle,...field.battle,...testBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c'}});
+const cfg = (stage, strong=false) => ({runId:'c-test',seed:7,squad:strong?'bsquad:c-test-strong':'bsquad:c-test-squad',stage:{speed:0,rows:[],foes:[],props:[],window:{ahead:60,back:4},...stage},mode:{win:'none'},loadout:{specials:[],facilities:[],specialCap:4}});
+const make = (stage,strong=false) => createBattle({config:cfg(stage,strong),content:C});
+function run(bt,n,input,each) {const cues=[]; for(let i=0;i<n&&!bt.result();i++){bt.step(typeof input==='function'?input(i):input);cues.push(...bt.cues());each?.(bt);}return cues;}
+const rec=(bt,def)=>bt.state().foes.active.filter(f=>f.def===def);
+const ent=(bt,r)=>bt.l2view().entity(r.l2);
+const kind=(c,k)=>c.filter(x=>x.kind===k);
+test('C inventory: 47 bound rows, wind is StageSpec-only, eight new IDs; every binding resolves',()=>{
+  const bindings={...foes.bindings,...field.bindings};
+  const old=Object.keys(bindings).filter(k=>!k.startsWith('midboss:')&&!['elite:officer','elite:mycelium'].includes(k));
+  assert.equal(old.length,47);
+  assert.equal(Object.keys(bindings).length,55);
+  for(const ids of Object.values(bindings)) for(const id of ids) {
+    const ns=id.split(':')[0]; assert.ok((ns.startsWith('l2')?C.l2:C.battle).get(ns,id),id);
+  }
+  assert.equal(C.battle.list('bboss').length,12);
+  assert.equal(C.battle.list('bfoe').length,19);
+  const affinity=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
+  assert.equal(affinity.length,5);
+  for(const row of affinity) for(const type of ['human','shield','large','building']) assert.ok(Number.isFinite(row[type]));
+});
+test('C contact mycelium persists after consumption, periodic port damage and restore',()=>{
+  const bt=make({foes:[{z:0.5,x:0,def:'bfoe:mycelium'}]});
+  assert.ok(kind(run(bt,1),'contact').some(c=>c.ok));
+  assert.equal(rec(bt,'bfoe:mycelium').length,0);
+  const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
+  const after=run(bt,220);
+  const dot=kind(after,'loss').filter(c=>c.unit.startsWith('s:'));
+  assert.ok(dot.length>=3); assert.ok(dot.every(c=>Math.abs(c.raw-1)<1e-8));
+  assert.deepEqual(run(copy,220),after); assert.equal(copy.digest(),bt.digest());
+});
+test('C officer: same source group strongest, nearby foe only, expiry and restore',()=>{
+  const bt=make({foes:[{z:40,x:-1,def:'bfoe:officer'},{z:40,x:1,def:'bfoe:officer'},{z:40,x:0,def:'bfoe:runner'},{z:40,x:4.3,def:'bfoe:grunt'}],props:[{z:40,x:0,def:'bprop:crate'}]});
+  run(bt,20);
+  const r=rec(bt,'bfoe:runner')[0], e=ent(bt,r), p=bt.l2view().entity(bt.state().field.props[0].l2);
+  assert.ok(Math.abs(e.moveSpeed-6.2*1.25)<1e-7); assert.ok(!p.statuses.some(s=>s.effect==='l2effect:c-officer'));
+  const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
+  run(bt,180); run(copy,180); assert.equal(copy.digest(),bt.digest());
+  assert.ok(!ent(bt,r).statuses.some(s=>s.effect==='l2effect:c-officer'));
+});
+test('C mole transitions building to human and emits emergence',()=>{
+  const bt=make({foes:[{z:16,x:3,def:'bfoe:mole'}]}); const seen=[];
+  const cues=run(bt,260,undefined,b=>{const r=rec(b,'bfoe:mole')[0];if(r)seen.push(ent(b,r).defense);});
+  assert.ok(seen.includes('building')); assert.ok(seen.lastIndexOf('human')>seen.indexOf('building'));
+  assert.ok(kind(cues,'foeAct').some(c=>c.act==='emerge'&&c.ok));
+});
+test('C floor zone applies only while inside; same input deterministic',()=>{
+  const stage={zones:[{def:'bzone:fire',x0:-2,x1:2,z0:-1,z1:4}]};
+  const a=make(stage),b=make(stage);
+  const cs=run(a,100); assert.ok(kind(cs,'loss').some(c=>c.cause==='fire'));
+  assert.deepEqual(run(b,100),cs); assert.equal(a.digest(),b.digest());
+});
+test('C split death spawns two runners (not contact), drum shot and direct contact are separate',()=>{
+  const s=make({foes:[{z:8,x:0,def:'bfoe:split'}]},true);
+  const csSplit=run(s,20);
+  assert.ok(kind(csSplit,'kill').some(c=>c.role==='squad'));
+  assert.ok(kind(csSplit,'event').some(c=>c.what==='spawn'&&c.n===2));
+  const fast= C.battle.require('bfoe','bfoe:split').data;
+  assert.deepEqual(fast.death.map(x=>({...x})),[{kind:'spawn',foe:'bfoe:runner',count:2,spread:1}]);
+  const drum=C.battle.require('bprop','bprop:drum').data;
+  assert.notEqual(drum.contact.ability,drum.death.ability);
+  const a=make({props:[{z:0.5,x:0,def:'bprop:drum'}]});
+  const cs=run(a,2);assert.ok(kind(cs,'contact').some(c=>c.ok));assert.ok(kind(cs,'loss').length);
+  assert.ok(!kind(cs,'event').length,'contact does not fire the shot-destruction payload');
+  const shot=make({props:[{z:8,x:0,def:'bprop:drum'}]},true);
+  const shotCues=run(shot,20);
+  assert.ok(kind(shotCues,'event').some(c=>c.what==='explode'&&c.ok));
+  assert.ok(!kind(shotCues,'loss').length,'distant shot destruction has no squad damage');
+  assert.equal(kind(shotCues,'event').filter(c=>c.what==='explode'&&c.ok).length,2);
+});
+
+test('C healer damages are returned to enemies through friendly HP heal',()=>{
+  const bt=make({foes:[{z:10,x:0,def:'bfoe:healer'},{z:10,x:0.6,def:'bfoe:brute'}]});
+  run(bt,160);
+  assert.ok(Object.keys(bt.state().stats.healing).includes('foe:healer'),JSON.stringify(bt.state().stats.healing));
+});
+test('C boss warning is the admitted judged shape and resolves in play',()=>{
+  const bt=make({});
+  assert.ok(bt.command({kind:'enterArena',boss:'bboss:mid-lost-giant',x:0,dz:10}).ok);
+  let tele,st;
+  const cs=run(bt,600,undefined,b=>{if(!tele&&b.view().telegraphs.length){tele=b.view().telegraphs[0];st=b.state().foes.boss.tele[0];}});
+  assert.ok(tele&&st);
+  const a=C.l2.require('l2ability',st.ability).data;
+  assert.equal(tele.shape,a.shape.kind);
+  for(const k of ['radius','length','width'])assert.equal(tele[k],a.shape[k]?.value);
+  assert.equal(tele.x,st.x);assert.equal(tele.z,st.z);
+  assert.ok(kind(cs,'pattern').some(c=>c.ok));
+});
+
+test('C officer: separate source type multiplies with officer group, not entity count',async()=>{
+  const find=(ds,id)=>ds.find(x=>x.id===id).data;
+  const ef=find(foes.l2,'l2effect:c-officer'), ab=find(foes.l2,'l2ability:c-officer'), body=find(foes.battle,'bfoe:officer');
+  const extra=[d('l2effect','c-test-other',{...ef,group:'c-test-other',op:{...ef.op,multiplier:1.1}}),
+    d('l2ability','c-test-other',{...ab,effects:['l2effect:c-test-other']})];
+  const content=await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,...extra],
+    battle:[...foes.battle,...field.battle,...testBattle,d('bfoe','c-test-other',{...body,abilities:['l2ability:c-test-other']})],
+    affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c-cross-group'}});
+  const bt=createBattle({config:cfg({foes:[{z:40,x:-1,def:'bfoe:officer'},{z:40,x:1,def:'bfoe:officer'},
+    {z:40,x:0,def:'bfoe:runner'},{z:40,x:0.5,def:'bfoe:c-test-other'}]}),content});
+  run(bt,20);
+  assert.ok(Math.abs(ent(bt,rec(bt,'bfoe:runner')[0]).moveSpeed-6.2*1.25*1.1)<1e-7);
+});
+
+test('C drum, roll, cart and boss drum share blast contract; near shot collateral only for drums',()=>{
+  const drum=C.battle.require('bprop','bprop:drum').data;
+  const roll=C.battle.require('bprop','bprop:roll').data;
+  assert.deepEqual(drum.death,roll.death);
+  for(const id of ['cart','rolling-drum']){
+    const d=C.battle.require('bfoe','bfoe:'+id).data;
+    assert.equal(d.contact.ability,drum.contact.ability);
+    assert.equal(d.death[0].ability,drum.death.ability);
+    assert.equal(d.death[0].attack,drum.death.attack);
+    assert.equal(d.death[0].team,'ally');
+    assert.equal(d.death[1].ability,drum.death.extra[0].ability);
+    assert.equal(d.death[1].attack,drum.death.extra[0].attack);
+    assert.equal(d.death[1].team,'enemy');
+  }
+  for(const [key,def] of [['props','bprop:drum'],['props','bprop:roll'],['foes','bfoe:cart'],['foes','bfoe:rolling-drum'],['foes','bfoe:bomb']]){
+    const b=make({[key]:[{z:2.2,x:0,def}]},true);
+    const cs=run(b,8);
+    assert.ok(kind(cs,'kill').length,def);
+    assert.ok(!kind(cs,'contact').length,def);
+    assert.equal(kind(cs,'loss').some(c=>c.cause==='drum'),!def.endsWith(':bomb'),def);
+    if(def.endsWith(':bomb'))assert.equal(kind(cs,'loss').length,0);
+  }
+});
+test('C ice death slows surviving enemies, not the squad',()=>{
+  const b=make({foes:[{z:8,x:0,def:'bfoe:ice'},{z:9,x:0,def:'bfoe:brute'}]},true);
+  run(b,2);
+  const e=rec(b,'bfoe:brute')[0];
+  assert.ok(e&&ent(b,e).statuses.some(s=>s.effect==='l2effect:c-ice-death'));
+  assert.ok(Math.abs(ent(b,e).moveSpeed-1.6*0.6)<1e-8);
+});
+
+test('C production boss approaches, strikes en route, then clashes without ranged pattern starts; restore matches',()=>{
+  const bt=make({});
+  assert.ok(bt.command({kind:'enterArena',boss:'bboss:mid-yeti',x:2,dz:6}).ok);
+  const boss=()=>bt.state().foes.boss;
+  const initial=ent(bt,boss());
+  const early=run(bt,60); const after=ent(bt,boss());
+  assert.ok(after.z<initial.z && Math.abs(after.x)<Math.abs(initial.x));
+  let clash=false, seenWarn=false, contactTicks=0;
+  for(let i=0;i<1500&&!bt.result()&&contactTicks<3;i++){
+    const cs=run(bt,1); if(bt.view().telegraphs.length)seenWarn=true;
+    if(kind(cs,'contact').some(c=>c.owner==='boss'&&c.ok)){clash=true;contactTicks++;}
+  }
+  assert.ok(seenWarn,'pattern warning during approach');
+  assert.ok(clash&&contactTicks>=2,'repeated clash attacks');
+  assert.equal(boss().tele.length,0);
+  const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
+  assert.deepEqual(run(bt,40),run(copy,40)); assert.equal(bt.digest(),copy.digest());
+});
+
+test('C external supply crate: one saved receipt, atomic claim, duplicate refusal and deterministic restore',()=>{
+  const stage={props:[{z:8,x:0,def:'bprop:reward-crate',rewardKey:'ammo-upgrade'}]};
+  const b=make(stage,true);
+  const cs=run(b,20);
+  const rr=b.state().stats.rewards;
+  assert.equal(rr.length,1); assert.equal(rr[0].key,'ammo-upgrade'); assert.equal(rr[0].claimed,false);
+  assert.ok(kind(cs,'reward').some(c=>c.id===rr[0].id&&c.key===rr[0].key));
+  const copy=restoreBattle({checkpoint:b.checkpoint(),content:C});
+  const before=b.digest(), n=b.state().squad.n;
+  assert.equal(b.command({kind:'claimReward',id:rr[0].id,commands:[{kind:'grantTroops',n:7},{kind:'grantTroops',n:-1}]}).ok,false);
+  assert.equal(b.digest(),before);
+  const cmd={kind:'claimReward',id:rr[0].id,commands:[{kind:'grantTroops',n:7}]};
+  assert.ok(b.command(cmd).ok); assert.ok(copy.command(cmd).ok); assert.equal(b.digest(),copy.digest());
+  assert.equal(b.state().squad.n,n+7);assert.equal(b.state().stats.rewards[0].claimed,true);
+  assert.equal(b.command(cmd).ok,false);
+  const final=restoreBattle({checkpoint:b.checkpoint(),content:C});assert.equal(final.command(cmd).ok,false);
+});
+test('C supply reward policy hook gets a stable receipt and can claim it in R10',()=>{
+  const seen=[];
+  const b=createBattle({config:cfg({props:[{z:8,x:0,def:'bprop:reward-crate',rewardKey:'random-build'}]},true),content:C,
+    ports:{onFact(f){if(f.kind==='rewardEarned'){seen.push(f.receipt);return [{kind:'claimReward',id:f.receipt.id,commands:[{kind:'grantTroops',n:6}]}];}return [];}}});
+  run(b,20);
+  assert.equal(seen.length,1);assert.equal(b.state().squad.n,106);
+  assert.equal(b.state().stats.rewards[0].claimed,true);
+});
+
+test('C drum shot also actually damages nearby enemy, not just squad collateral',()=>{
+  const b=make({props:[{z:2.2,x:0,def:'bprop:drum'}],foes:[{z:3.5,x:0,def:'bfoe:brute'}]},true);
+  const cs=run(b,2);
+  assert.ok(kind(cs,'loss').some(c=>c.cause==='drum'));
+  const r=rec(b,'bfoe:brute')[0];assert.ok(r&&ent(b,r).hp<90);
+});
+test('C production boss stagger is contact-only and pushes away before reapproach',()=>{
+  const far=make({},true);assert.ok(far.command({kind:'enterArena',boss:'bboss:mid-yeti',x:0,dz:6}).ok);
+  assert.ok(!kind(run(far,2),'bossStagger').length);
+  const near=make({},true);assert.ok(near.command({kind:'enterArena',boss:'bboss:mid-yeti',x:0,dz:1.0}).ok);
+  const b=near.state().foes.boss, z0=ent(near,b).z;
+  const cs=run(near,2);
+  assert.ok(kind(cs,'bossStagger').length);assert.ok(ent(near,b).z>z0+1);
+  assert.ok(near.state().foes.boss.stun>near.state().clock.t);
+  const copy=restoreBattle({checkpoint:near.checkpoint(),content:C});assert.equal(near.digest(),copy.digest());
+});

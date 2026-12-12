@@ -25,13 +25,14 @@ export const EVENT_BUDGET = 16;
 export const MAX_DEFERRED = 256;
 const PHASES = ['run', 'arena', 'offer', 'won', 'lost', 'aborted'];
 const TERMINAL = new Set(['won', 'lost', 'aborted']);
-const FACT_ORDER = ['arenaEnter', 'segmentEnd', 'bossDown', 'offerOpen'];
+const FACT_ORDER = ['rewardEarned', 'arenaEnter', 'segmentEnd', 'bossDown', 'offerOpen'];
+const REWARD_COMMANDS = new Set(['grantTroops', 'setWeapon', 'setMods', 'addSpecial', 'levelSpecial']);
 /** Event types whose source is attributed through registry/tombstone (§6.5). */
 const ATTRIBUTED = new Set(['damage', 'heal', 'kill', 'port']);
 const COMMANDS = {
   choose: ['offer'], grantTroops: ['run', 'arena', 'offer'], setWeapon: ['run', 'arena', 'offer'], addSpecial: ['run', 'arena', 'offer'],
   beginSegment: ['run', 'offer'], enterArena: ['run', 'offer'], abort: ['run', 'arena', 'offer'], openOffer: ['run', 'arena'],
-  setMods: ['run', 'arena', 'offer'], levelSpecial: ['run', 'arena', 'offer'],
+  setMods: ['run', 'arena', 'offer'], levelSpecial: ['run', 'arena', 'offer'], claimReward: ['run', 'arena', 'offer'],
   // E05-B/C Runtime boundaries only (§8): setFront{hold} is the defence front input (G03 owns the defence policy);
   // reroll{offerId, choices} replaces the open offer's choices with the typed commands a mode policy returned (G02 owns
   // cards/economy); facility{index, active} switches a facility READY <-> INACTIVE (G03/M03 own repair/records).
@@ -90,7 +91,7 @@ function admitStage(s, content, f) {
   band(s.pads, f + '.pads', w => { if (!(w.mul >= 0 && w.mul <= 10)) bad(f + '.pads', 'mul in [0, 10]'); });
   band(s.winds, f + '.winds', w => { if (!(Math.abs(w.vx) <= 20)) bad(f + '.winds', '|vx| <= 20'); });
   band(s.zones, f + '.zones', w => { defOf(content, w.def, 'bzone'); if (!Number.isFinite(w.x0) || !Number.isFinite(w.x1) || w.x1 < w.x0) bad(f + '.zones', 'x0 <= x1'); });
-  for (const x of s.props) { defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); }
+  for (const x of s.props) { const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
   return s;
@@ -336,8 +337,8 @@ function runtime(cfg, content, st0, l20, ports) {
         if (fe?.boss) tickFacts.push({ kind: 'bossDown', def: tgt.def });
         if (fe && !sq.wiped) followups.push(...fe.payloads);
         const pf = BF.onKill(ctx, ev, k);
-        if (pf?.payload && !sq.wiped) followups.push(pf.payload);
-        if (pf?.reward && !sq.wiped) reward(pf.reward);
+        if (pf && !sq.wiped) followups.push(...pf.payloads);
+        if (pf?.reward && !sq.wiped) reward(pf.reward, tgt);
         cues.push({ kind: 'kill', tgt: ev.tgt, role: k, x: ev.x, z: ev.z });
       } else if (ev.type === 'retire') { delete st.tombstones[ev.src]; delete st.registry[ev.src]; }
       else if (ev.type === 'saturated') st.diagnostics.saturated++;
@@ -346,7 +347,16 @@ function runtime(cfg, content, st0, l20, ports) {
 
   /** Crate / cage reward (BF data): troops through the gain path, a special through the acquisition rules (a refused
    *  acquisition is skipped and reported). */
-  function reward(r) {
+  function reward(r, source) {
+    if (r.kind === 'external') {
+      const list = S.st.stats.rewards ??= [];
+      if (list.some(x => x.id === source.id)) return;
+      const receipt = { id: source.id, key: r.key, def: source.def, epoch: S.st.clock.epoch, claimed: false };
+      list.push(receipt);
+      tickFacts.push({ kind: 'rewardEarned', receipt: clone(receipt) });
+      cues.push({ kind: 'reward', what: r.kind, id: receipt.id, key: r.key });
+      return;
+    }
     if (r.kind === 'troops') BS.applyGain(S.st.squad, r.n, 'crate', sqDef, pipe());
     else if (r.kind === 'lose') BS.applyGate(S.st.squad, 'add', -r.n, sqDef, pipe());
     else if (r.kind === 'none') { /* empty box */ }
@@ -427,8 +437,8 @@ function runtime(cfg, content, st0, l20, ports) {
     BE.spawnWindow(ctx);
     for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z))) cues.push(k);
     for (const f of BE.drainers(ctx)) BF.drainNear(ctx, f.x, f.z, f.reach, f.frac);
-    BE.bossUpdate(ctx);
-    const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R)];
+    const bossContact = BE.bossUpdate(ctx);
+    const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R), ...(bossContact ? [bossContact] : [])];
     // R5 domain timers and periodic recovery (§7.1: pool -> N, never after a wipe), then queues only (role slots,
     // targets); no resource spent.
     tickMods();
@@ -524,6 +534,15 @@ function runtime(cfg, content, st0, l20, ports) {
     precheck(cmd);
     const st = S.st, sq = st.squad;
     switch (cmd.kind) {
+      case 'claimReward': {
+        if (Object.keys(cmd).sort().join(',') !== 'commands,id,kind' || !Number.isSafeInteger(cmd.id) || !Array.isArray(cmd.commands) || !cmd.commands.length || cmd.commands.length > 8 || cmd.commands.some(c => !c || !REWARD_COMMANDS.has(c.kind))) reject('bad-reward-claim');
+        const receipt = st.stats.rewards?.find(r => r.id === cmd.id);
+        if (!receipt || receipt.claimed) reject('reward-not-available');
+        // Same outer command transaction: a failed subcommand rolls back every grant and the claim flag.
+        for (const c of cmd.commands) apply(c);
+        receipt.claimed = true;
+        return;
+      }
       case 'grantTroops':
         if (!Number.isSafeInteger(cmd.n) || cmd.n < 0) reject('bad-n');
         BS.applyGain(sq, cmd.n, typeof cmd.why === 'string' ? cmd.why : 'command', sqDef, pipe()); return;
@@ -790,6 +809,18 @@ function runtime(cfg, content, st0, l20, ports) {
       for (const ch of o.choices) need(Array.isArray(ch) && ch.every(x => x && Object.hasOwn(COMMANDS, x.kind) && !['choose', 'openOffer', 'abort', 'reroll'].includes(x.kind)), 'mode.offer.choices', 'choice commands');
     }
     for (const f of st.pendingFacts) need(FACT_ORDER.includes(f?.kind), 'pendingFacts', 'unknown fact ' + f?.kind);
+    if (st.stats.rewards !== undefined) {
+      need(Array.isArray(st.stats.rewards), 'stats.rewards', 'receipt array');
+      const receiptIds = new Set();
+      for (const r of st.stats.rewards) {
+        need(r && Object.keys(r).sort().join(',') === 'claimed,def,epoch,id,key', 'stats.rewards', 'receipt fields');
+        int(r.id, 1, st.nextId - 1, 'stats.rewards.id'); int(r.epoch, 0, c.epoch, 'stats.rewards.epoch');
+        need(!receiptIds.has(r.id) && isSrc(r.key) && typeof r.claimed === 'boolean', 'stats.rewards', 'unique receipt, key, claim');
+        receiptIds.add(r.id);
+        known('bprop', r.def, 'stats.rewards.def');
+        need(defOf(content, r.def, 'bprop').reward?.kind === 'external', 'stats.rewards.def', 'external prop');
+      }
+    }
     // stage cursors (BF / BE)
     if (st.field.stage !== null) admitStage(st.field.stage, content, 'checkpoint.field.stage');
     int(st.field.row, 0, ctx.stage.rows.length, 'field.row'); int(st.field.propNext, 0, ctx.stage.props.length, 'field.propNext'); int(st.foes.next, 0, ctx.stage.foes.length, 'foes.next');
@@ -888,6 +919,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }
     for (const p of st.field.props) {
       known('bprop', p.def, 'field.props'); linked(p, 'prop', 'field.props');
+      if (p.rewardKey !== undefined) need(isSrc(p.rewardKey) && defOf(content, p.def, 'bprop').reward?.kind === 'external' && ctx.stage.props.some(x => x.def === p.def && x.rewardKey === p.rewardKey), 'field.props.rewardKey', 'supplied external key');
       need(p.trig === null || (!!defOf(content, p.def, 'bprop').trigger && Number.isFinite(p.trig.at)), 'field.props.trig', 'trigger');
     }
     for (const g of st.field.gates) { linked(g, 'gate', 'field.gates'); need(!!ctx.stage.rows[g.row]?.cells[g.cell]?.shot && g.row >= st.field.row && Number.isFinite(g.v) && g.acc >= 0, 'field.gates', 'gate cell'); }

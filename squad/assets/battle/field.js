@@ -130,7 +130,7 @@ export function propWindow(ctx) {
     ctx.link(l2, { role: 'hazard:' + d.label, def: row.def, kind: 'prop', id });
     // x0: sway centre; next: persistent contact clock; trig: telegraphed trigger {at, x, z} once started; group: lucky
     // box group of the stage row (null = none).
-    fd.props.push({ id, def: row.def, l2, x: row.x, z: row.z, x0: row.x, bit: false, next: 0, trig: null, group: row.group ?? null });
+    fd.props.push({ id, def: row.def, l2, x: row.x, z: row.z, x0: row.x, bit: false, next: 0, trig: null, group: row.group ?? null, ...(row.rewardKey === undefined ? {} : { rewardKey: row.rewardKey }) });
   }
 }
 /** Shutter cycle (bprop.cycle): open during the first `open` s of every `period` (shifted by `offset`), from the
@@ -219,7 +219,7 @@ export function onKill(ctx, ev, killerRole) {
   // Lucky boxes: opening one box of a group closes the others: they stop being hittable now and leave at the next
   // consume barrier (no reward, no kill; L2 bodies are never dropped while this tick's events are read); dormant
   // members never spawn. A second box of an opened group killed in the same tick gives nothing.
-  let reward = d.reward ?? null;
+  let reward = d.reward?.kind === 'external' && p.rewardKey !== undefined ? { ...d.reward, key: p.rewardKey } : d.reward ?? null;
   if (p.group !== null && reward) {
     if (fd.opened.includes(p.group)) reward = null;
     else {
@@ -229,9 +229,12 @@ export function onKill(ctx, ev, killerRole) {
       ctx.cue({ kind: 'groupOpened', group: p.group, removed: gone.length });
     }
   }
-  return { kind: 'prop', reward,
-    payload: d.death ? { kind: d.death.kind, epoch: ctx.st.clock.epoch, x: ev.x, z: ev.z, team: 'ally', ability: d.death.ability, attack: d.death.attack,
-      role: 'hazard:' + d.label, def: p.def, creditRole: killerRole } : null };
+  const base = { epoch: ctx.st.clock.epoch, x: ev.x, z: ev.z, role: 'hazard:' + d.label, def: p.def, creditRole: killerRole };
+  const payloads = d.death ? [
+    { ...base, kind: d.death.kind, team: 'ally', ability: d.death.ability, attack: d.death.attack },
+    ...(d.death.extra ?? []).map(e => ({ ...base, kind: d.death.kind, ...e }))
+  ] : [];
+  return { kind: 'prop', reward, payloads };
 }
 
 // ---------------- fieldAction (kit) ----------------
