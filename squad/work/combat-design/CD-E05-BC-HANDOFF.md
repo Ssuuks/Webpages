@@ -81,14 +81,14 @@
 
 - `MOD_POINTS`가 유일한 기여점 정본(행 추가만, 다른 등록 경로 없음). 인스턴스 (mod, owner, src) 유일, 합성 고정, `finiteProduct` 공통 사용.
 - 손실 7단계 순서·한 번 정수화 그대로. BD는 4단계 흡수·5단계 장부 연계점만 채웠다. 게이트(행운 상자 `lose` 포함)는 BS 게이트 경로만.
-- kit L2 활성 ≤ 1, 발동 원자성(`fieldAction` 대상 없음 = 전체 거절).
-- 회복은 풀/적격 장부에서만. 시설 회복은 `gain.mul`을 거치지 않는다(회복 반환이지 획득이 아님).
+- kit L2 활성 ≤ 1. 수동 발동은 정상 대상 부재 효과만 생략하며 한 번 소모, 자동 발동의 사전 조건 및 기술적 거절 유지(§11).
+- 회복은 공동 미회복 손실 명부에서만(§11). 시설 회복은 `gain.mul`을 거치지 않는다(회복 반환이지 획득이 아님).
 - 결정론: ai·field·squad 난수 스트림 분리, 같은 seed 같은 digest, restore 뒤 동일(E05I-D1: 300·750 tick).
 - 모드별 엔진 분기 없음. 모드 차이는 StageSpec·명령·hook 데이터.
 
 ## 5. 승인된 변경과 측정
 
-**버전:** L2 rules 7, battle rules 3, battle state 3. E04·E05-A checkpoint는 복구하지 않는다(구 저장 호환 불필요 방침).
+**버전:** L2 rules 8/schema 5, battle rules/state 4, battle schema 2. E04·E05-A checkpoint는 복구하지 않는다(구 저장 호환 불필요 방침).
 
 **이번에 정한 엔진 동작(계약 범위 안, 기록용):**
 - catalog: zone·지속 접촉 `every` ≥ 능력 주기, charge speed·length ≥ 0.1(무한 루프·정지 방지).
@@ -216,7 +216,7 @@ CD-E06 상세 계약에 넘기는 항목(값은 이 PR에서 정하지 않음):
 
 ## 10. 실행한 시험과 실행하지 않은 시험
 
-- `node --test squad/tests/ar-*/unit.mjs`: **290 / 290 통과**(E04·E05-A 기존 234 + E05-B 35 + E05-C 14 + 통합 7).
+- `node --test squad/tests/ar-*/unit.mjs`: **290 / 290 통과**(최초 구현 기준; 후속 독립 리뷰 보완 및 CI는 §11–12 참조).
 - 구 엔진 `node --test squad/tests/run.mjs`: 61 통과, 0 실패, 23 todo(제품 경로 영향 없음 확인).
 - 변경 파일 구문 검사(`node --check`), 구 `core.js` import smoke: 통과.
 - 수동: `ar-cd-e05bc/compare.mjs`(G-5·FT), `ar-cd-e04/compare.mjs 3 8 15`(추세), `ar-cd-e05bc/perf.mjs`·`ar-cd-e04/perf.mjs`.
@@ -232,3 +232,9 @@ CD-E06 상세 계약에 넘기는 항목(값은 이 PR에서 정하지 않음):
 - P1-06: 사건 admission 및 deferred restore에서 target 모드 금지.
 - 계약 버전 BR rules/state 4, battle schema 2; L2 rules 8/schema 5. 기존 checkpoint 호환 불필요. 제품 버전 및 연결 변경 없음.
 - `f8c3683` CI 289/290, `70f0442` CI 290/291: 모두 이전 스킬 거절 기대값 E05I-O1 단독 실패, 새 규칙에 맞게 수정. 최종 head CI를 별도 확인해야 함. 기존 레거시 61 pass/23 todo는 구현자 보고이며 수정 후 재실행 증거 없음. E06 콘텐츠 이관·E07 단일화·E08 성능/동등성 게이트 유지.
+
+## 12. 독립 리뷰 V2 보완
+
+- 1c9f725 기준 Actions [48981906604](https://github.com/Ssuuks/Webpages/actions/runs/48981906604): 294/294 통과, 구문·core import 성공(원본 로그 확인).
+- V2-01: C1 직접 접촉 손실/부활 판정 후 전멸이면 소스 consume/cull 정리만 수행하고 아직 실행하지 않은 접촉 부가 사건을 중단한다. 생존 시 기존 D4 사건 처리 유지. E05B-D6은 전멸 후 사건/주변 적 피해 없음 및 종료 checkpoint restore/digest 검증.
+- 최종 수정 커밋의 CI 결과는 PR Checks를 정본으로 한다. 레거시 전체 재실행은 별도 증거가 없으며 E07/E08 제품 게이트 유지.
