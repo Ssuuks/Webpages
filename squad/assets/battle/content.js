@@ -7,10 +7,10 @@ import { compileCatalog, CatalogError } from '../catalog/compile.js';
 import { ValidationError } from '../kernel/contracts.js';
 import { productIdentity } from '../persistence/envelope.js';
 import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
-import { MAX_MAGNITUDE } from './l2/engine.js';
+import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
 import { ROAD } from './geometry.js';
 
-export const BATTLE_RULES_VERSION = 1;
+export const BATTLE_RULES_VERSION = 2;
 export const BATTLE_SCHEMA_VERSION = 1;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;
@@ -23,7 +23,63 @@ if (!(SQUAD_R_CAP <= ROAD / 3)) throw new Error('SQUAD_R_CAP exceeds ROAD/3');
 export const SHAPE_CAPS = Object.freeze({ squad: 3, boss: 4, prop: 4, foe: 1 });
 export const LOSS_UNITS = Object.freeze(['hit', 'activation', 'own', 'inherit']);
 export const THREATS = Object.freeze(['normal', 'heavy']);
-export const TARGET_POLICIES = Object.freeze(['nearest', 'frontmost', 'highestHp']);
+export const TARGET_POLICIES = Object.freeze(['nearest', 'frontmost', 'highestHp', 'densest']);
+/** Most levels a special or a modifier can declare (CD-E05-A, provisional). */
+export const MAX_LEVEL = 10;
+/** Modifier owners in their fixed contribution order inside one bmod (§7.6): kit passive, command, skill timer. */
+export const MOD_OWNERS = Object.freeze(['kit', 'cmd', 'skill']);
+/** Typed modifier contribution points (CD-E03 §7.1, §7.6). Each point has ONE owner module that reads it at a fixed
+ *  stage; nothing else interprets it. `value[lv-1]` is the per-level value. E05-B/C extend this table with BE/BF/BD
+ *  points (owner + value range) and read them with modsAt(); no other registration path exists.
+ *  loss.reduce  BS stage 1: amount *= 1 - v            loss.contact BS stage 2 (contact units only): amount *= 1 - v
+ *  loss.evade   BS stage 3: each soldier blocked w.p. v  loss.revive  BS stage 6: N after the unit <= below -> N = v
+ *  death.guard  BS stage 7 (before the special death roll): the special is kept w.p. v
+ *  heal.periodic BS R5: v soldiers/s back from the pool  heal.mul BS: pool returns (port + periodic) *= v
+ *  gain.mul     BS gain pipeline (not gates): amount *= v gate.reduce BS gate path: a gate loss is cut by v (separate)
+ *  move.mul     BS R2 lateral speed *= v
+ *  attack.mul / attack.speed  BA base attack / attackSpeed *= v (per source kind)
+ *  attack.rider BA S3 rider ids[lv-1] on hostile damage slots   attack.profile BA body profile axis key
+ *  Composition across instances (one instance per (mod, owner, src), §7.6 A1/A4/A5): multipliers (attack.*, move,
+ *  gain, heal) multiply; reductions (loss.reduce/contact, gate.reduce) multiply their residuals (1 - v) and are made
+ *  whole once; heal.periodic adds; evade draws independently per source; profile picks one key; revive and guard fire
+ *  per source. Riders dedupe by rider id and keep the first MAX_RIDERS (L2 S3 technical contract, not source stacking). */
+export const MOD_POINTS = Object.freeze({
+  'loss.reduce': { owner: 'BS', min: 0, max: 1 }, 'loss.contact': { owner: 'BS', min: 0, max: 1 }, 'loss.evade': { owner: 'BS', min: 0, max: 1 },
+  'loss.revive': { owner: 'BS', min: 1, max: 1e6 }, 'death.guard': { owner: 'BS', min: 0, max: 1 },
+  'heal.periodic': { owner: 'BS', min: 0, max: 1e6 }, 'heal.mul': { owner: 'BS', min: 0, max: 100 }, 'gain.mul': { owner: 'BS', min: 0, max: 100 },
+  'gate.reduce': { owner: 'BS', min: 0, max: 1 }, 'move.mul': { owner: 'BS', min: 0, max: 10 },
+  'attack.mul': { owner: 'BA', min: 0, max: 1e6 }, 'attack.speed': { owner: 'BA', min: 0, max: 100 },
+  'attack.rider': { owner: 'BA', min: 0, max: 0 }, 'attack.profile': { owner: 'BA', min: 0, max: 0 },
+});
+/** Finite composition of multipliers (V2-01). Multiplies `values` left to right exactly like a plain product while the
+ *  running value stays in normal range; outside it the mantissa is rescaled by exact powers of two, so an intermediate
+ *  overflow or underflow never turns into Infinity x 0 = NaN and a later reducing factor still counts. Any 0 factor gives
+ *  0 (so does a non-positive input, which the callers already treat as nothing). The result is saturated once, at the end, to `limit` (the destination's technical bound). Factors are finite >= 0
+ *  (catalog admission); no per-source cap, no source-count cap. */
+const P = 2 ** 500, Q = 2 ** -500;
+export function finiteProduct(values, limit = Number.MAX_VALUE) {
+  let m = 1, e = 0;
+  for (let v of values) {
+    if (!(v > 0)) return 0;
+    if (v > Number.MAX_VALUE) v = Number.MAX_VALUE;
+    while (v >= P) { v *= Q; e += 500; }
+    while (v < Q) { v *= P; e -= 500; }
+    m *= v;
+    while (m >= P) { m *= Q; e += 500; }
+    while (m < Q) { m *= P; e -= 500; }
+  }
+  for (; e >= 500; e -= 500) { m *= P; if (!(m < limit)) return limit; }
+  for (; e <= -500; e += 500) m *= Q;
+  m *= 2 ** e;
+  return m < limit ? m : limit;
+}
+/** move.mul technical bound: the composed lateral speed factor stays finite (lane edge and acceleration already bound
+ *  the motion; not a balance cap). */
+export const MOVE_MUL_LIMIT = 1e3;
+/** Source kinds a BA contribution may target. */
+export const SOURCE_KINDS = Object.freeze(['body', 'special', 'hero', 'support']);
+/** Closed typed kit actions (CD-E03 §7.2). fieldAction is a BF contract and arrives with E05-B. */
+export const KIT_ACTIONS = Object.freeze(['l2Activate', 'timedModifier', 'grantTroops', 'recruitSpecial']);
 
 const num = (extra = {}) => ({ type: 'number', ...extra });
 const opt = s => ({ ...s, optional: true });
@@ -35,6 +91,46 @@ const arr = (items, min, max) => ({ type: 'array', items, min, max });
 const enm = values => ({ type: 'enum', values: [...values] });
 const ref = namespace => ({ type: 'ref', namespace });
 const slotRow = obj({ ability: str, role: str, auto: { type: 'boolean' } });
+const bool = { type: 'boolean' };
+const perLevel = arr(num({ min: 0, max: 1e6 }), 1, 10);
+const rule = family => ({ type: 'rule', family });
+// Modifier contributions (tagged by point) and kit actions (tagged by action kind): closed families, no DSL.
+const filters = { causes: opt(arr(str, 1, 16)), except: opt(arr(str, 1, 16)), threat: opt(enm(['normal', 'heavy'])) };
+const battleRules = {
+  bmodEffect: {
+    'loss.reduce': { value: perLevel, ...filters }, 'loss.contact': { value: perLevel, ...filters }, 'loss.evade': { value: perLevel, ...filters },
+    'loss.revive': { value: perLevel, below: opt(num({ count: true, min: 0 })) }, 'death.guard': { value: perLevel, ...filters },
+    'heal.periodic': { value: perLevel }, 'heal.mul': { value: perLevel }, 'gain.mul': { value: perLevel, causes: opt(arr(str, 1, 16)) },
+    'gate.reduce': { value: perLevel }, 'move.mul': { value: perLevel },
+    'attack.mul': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4) }, 'attack.speed': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4) },
+    'attack.rider': { ids: arr(str, 1, 10), src: arr(enm(SOURCE_KINDS), 1, 4) }, 'attack.profile': { key: str },
+  },
+  bkitAction: {
+    l2Activate: { ability: str, aim: opt(enm(TARGET_POLICIES)) },
+    timedModifier: { mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })), duration: opt(num({ min: 0.05, max: 600 })) },
+    grantTroops: { n: num({ count: true, min: 1 }) },
+    recruitSpecial: { special: ref('bspecial') },
+  },
+};
+function semanticMod(m, { fail }) {
+  m.effects.forEach((e, i) => {
+    const p = MOD_POINTS[e.kind], len = e.kind === 'attack.rider' ? e.ids.length : e.value?.length;
+    if (e.kind !== 'attack.profile' && len !== m.maxLv) fail('effects.' + i, 'RANGE', 'one value per level (maxLv ' + m.maxLv + ')');
+    for (const v of e.value ?? []) if (v < p.min || v > p.max) fail('effects.' + i + '.value', 'RANGE', e.kind + ' value in [' + p.min + ', ' + p.max + ']');
+    // A revive sets N to a whole number of soldiers (troops are integers everywhere, V1-06).
+    if (e.kind === 'loss.revive') for (const v of e.value) if (!Number.isInteger(v)) fail('effects.' + i + '.value', 'RANGE', 'loss.revive value is a whole number of soldiers');
+  });
+}
+function semanticKit(k, { fail }) {
+  const l2 = k.actions?.filter(a => a.kind === 'l2Activate') ?? [];
+  // A cast is atomic: at most one L2 activation, run first; domain actions apply only after it is accepted (§6.9).
+  if (l2.length > 1) fail('actions', 'RANGE', 'at most one l2Activate per kit');
+  if (k.auto?.when === 'troopsBelow' && k.auto.frac === undefined) fail('auto.frac', 'REQUIRED', 'troopsBelow needs frac');
+}
+const kitFields = { label: str, ability: str, chargeMax: pos(1e6), chargePerSec: pos(1e6), cost: pos(1e6), cd: pos(600),
+  actions: opt(arr(rule('bkitAction'), 1, 4)), duration: opt(num({ min: 0, max: 600 })), uses: opt(count1),
+  auto: opt(obj({ when: enm(['ready', 'target', 'troopsBelow']), frac: opt(num({ probability: true })) })),
+  passive: opt(arr(obj({ mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })) }), 1, 4)) };
 
 function semanticWeapon(w, { fail }) {
   const t = w.shotTable;
@@ -58,10 +154,13 @@ function semanticBoss(b, { fail }) {
 export const battleContracts = Object.freeze({
   schemas: {
     // Body weapon profile: template L2 ability + shot-count tiers (old volleySize table) + per-shot attack curve.
-    bweapon: { fields: { template: str, role: str, aim: opt(enm(TARGET_POLICIES)), shotTable: arr(obj({ from: count1, shots: num({ count: true, min: 1, max: MAX_SHOTS }) }), 1, MAX_SHOT_TIERS),
+    // profiles: optional profile-axis templates (ammo/evolution delivery variants) chosen by an attack.profile modifier.
+    bweapon: { fields: { template: str, role: str, aim: opt(enm(TARGET_POLICIES)), profiles: opt(arr(obj({ key: str, template: str }), 1, 8)), shotTable: arr(obj({ from: count1, shots: num({ count: true, min: 1, max: MAX_SHOTS }) }), 1, MAX_SHOT_TIERS),
       shotAttack: arr(obj({ n: count1, value: pos(MAX_MAGNITUDE) }), 1, 32) }, semantic: semanticWeapon },
     bsquad: { fields: { start: count1, nMax: count1, weapon: ref('bweapon'), label: str,
-      death: obj({ minLoss: count1, frac: num({ probability: true }), chance: num({ probability: true }) }), escortMin: num({ count: true, min: 0 }) } },
+      death: obj({ minLoss: count1, frac: num({ probability: true }), chance: num({ probability: true }) }), escortMin: num({ count: true, min: 0 }),
+      // Recovery pool eligibility (D5): causes whose real loss never enters the pool (gates never do).
+      pool: opt(obj({ exclude: arr(str, 1, 16) })) } },
     bfoe: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
       contact: obj({ ability: str, reach: pos(8) }), abilities: opt(arr(str, 0, 4)) } },
     bprop: { fields: { label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), halfZ: pos(8), attack: pos(MAX_MAGNITUDE),
@@ -70,12 +169,22 @@ export const battleContracts = Object.freeze({
       slots: arr(slotRow, 0, 8),
       phases: arr(obj({ below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8) }), 0, 8),
       patterns: arr(obj({ role: str, every: num({ min: 0.1, max: 600 }), warn: num({ min: 0, max: 60 }) }), 0, 8) }, semantic: semanticBoss },
-    bspecial: { fields: { label: str, ability: str, role: str, policy: enm(['auto', 'targeted']), select: opt(enm(TARGET_POLICIES)), attackScale: pos(1000) } },
-    bhero: { fields: { label: str, ability: str, chargeMax: pos(1e6), chargePerSec: pos(1e6), cost: pos(1e6), cd: pos(600) } },
+    // levels: lv 2.. overrides (ability of the same role, attack scale); fallback: troops granted when an acquisition
+    // cannot add or level the special (cap reached / max level), else the acquisition is refused.
+    bspecial: { fields: { label: str, ability: str, role: str, policy: enm(['auto', 'targeted']), select: opt(enm(TARGET_POLICIES)), attackScale: pos(1000),
+      levels: opt(arr(obj({ ability: opt(str), attackScale: pos(1000) }), 1, MAX_LEVEL - 1)), fallback: opt(count1) } },
+    // Hero / support kit (§7.2): resource (charge/cost/cd), act duration, use cap, activation condition, typed actions,
+    // passive modifiers. No actions = one l2Activate of `ability` (E04 behaviour). Supports are kits without a manual input.
+    bhero: { fields: kitFields, semantic: semanticKit },
+    bsupport: { fields: kitFields, semantic: semanticKit },
+    // Modifier (§7.6): typed contributions per level; duration/uses are the default timer/count of an instance.
+    bmod: { fields: { label: str, maxLv: num({ count: true, min: 1, max: MAX_LEVEL }), duration: opt(num({ min: 0.05, max: 3600 })), uses: opt(count1),
+      effects: arr(rule('bmodEffect'), 1, 8) }, semantic: semanticMod },
     bfacility: { fields: { label: str, ability: str, select: enm(TARGET_POLICIES), attack: pos(MAX_MAGNITUDE) } },
     // Loss-unit policy owned by the root ability's domain definition (§7.1). Absent = {hit|inherit, normal}.
     bpolicy: { fields: { ability: str, lossUnit: enm(LOSS_UNITS), threat: enm(THREATS), cause: str } },
   },
+  rules: battleRules,
 });
 
 const fail = (ns, id, field, msg) => { throw new CatalogError({ source: 'battle-content', namespace: ns, id, field }, 'CROSS_REF', msg); };
@@ -83,21 +192,48 @@ const fail = (ns, id, field, msg) => { throw new CatalogError({ source: 'battle-
 /** Deterministic variant id of a template for a shot count (generated, never hand-authored). */
 export const variantId = (template, shots) => template + '~x' + shots;
 
+/** Profile-axis templates of a body weapon: the base template first, then each profile (§6.4). */
+export const weaponTemplates = w => [w.template, ...(w.profiles ?? []).map(p => p.template)];
+/** Template of a profile key (null / unknown key = base template). */
+export const profileTemplate = (w, key) => (key == null ? w.template : w.profiles?.find(p => p.key === key)?.template ?? w.template);
+/** Every L2 ability a body weapon can install (all profiles x shot tiers). */
+export const weaponAbilities = w => weaponTemplates(w).flatMap(t => w.shotTable.map(r => variantId(t, r.shots)));
+/** Ability and attack scale of a special at level lv (levels override from lv 2; ability inherits). */
+export function specialLevel(d, lv) {
+  let ability = d.ability, attackScale = d.attackScale;
+  for (let i = 0; i < lv - 1 && d.levels; i++) { ability = d.levels[i].ability ?? ability; attackScale = d.levels[i].attackScale; }
+  return { ability, attackScale };
+}
+export const specialMaxLv = d => 1 + (d.levels?.length ?? 0);
+export const specialAbilities = d => [...new Set([1, ...(d.levels ?? []).map((_, i) => i + 2)].map(lv => specialLevel(d, lv).ability))];
+/** Kit actions (no actions = one l2Activate of the kit ability, E04 behaviour) and the slot abilities of a kit body. */
+export const kitActions = d => d.actions ?? [{ kind: 'l2Activate', ability: d.ability }];
+export const kitAbilities = d => [...new Set([d.ability, ...kitActions(d).filter(a => a.kind === 'l2Activate').map(a => a.ability)])];
+/** S3 rider applicability (BA): only on hostile damage slots with an attack type, never repeating an own effect. */
+export function riderApplies(l2, abilityId, effectId) {
+  const a = l2.require('l2ability', abilityId).data;
+  return a.filter === 'hostile' && a.attackType !== null && a.attackType !== undefined && !a.effects.includes(effectId);
+}
+
 function expandVariants(battle, l2Defs) {
   const byId = new Map(l2Defs.map(d => [d.id, d]));
   const out = [], seen = new Set();
   for (const w of battle.list('bweapon')) {
-    const t = byId.get(w.data.template);
-    if (!t || t.namespace !== 'l2ability') fail('bweapon', w.id, 'template', 'unknown L2 ability template ' + w.data.template);
-    // P1-13: a body profile swapped by shot tiers must fire one volley per activation (burst 1).
-    if (t.data.burst?.count !== 1) fail('bweapon', w.id, 'template', 'shot-tier body profile needs burst.count 1');
-    if ((w.data.aim !== undefined) !== (t.data.targeting.mode === 'target')) fail('bweapon', w.id, 'aim', 'aim policy iff the template targets a selected enemy');
-    for (const row of w.data.shotTable) {
-      const id = variantId(t.id, row.shots);
-      if (seen.has(id)) continue;
-      seen.add(id);
-      if (byId.has(id)) fail('bweapon', w.id, 'template', 'generated id collides with an authored definition ' + id);
-      out.push({ namespace: 'l2ability', id, source: 'generated:' + w.id, data: { ...structuredClone(t.data), volley: { ...structuredClone(t.data.volley), count: row.shots } } });
+    const keys = (w.data.profiles ?? []).map(p => p.key);
+    if (new Set(keys).size !== keys.length) fail('bweapon', w.id, 'profiles', 'duplicate profile key');
+    for (const tid of weaponTemplates(w.data)) {
+      const t = byId.get(tid);
+      if (!t || t.namespace !== 'l2ability') fail('bweapon', w.id, 'template', 'unknown L2 ability template ' + tid);
+      // P1-13: a body profile swapped by shot tiers must fire one volley per activation (burst 1).
+      if (t.data.burst?.count !== 1) fail('bweapon', w.id, 'template', 'shot-tier body profile needs burst.count 1');
+      if ((w.data.aim !== undefined) !== (t.data.targeting.mode === 'target')) fail('bweapon', w.id, 'aim', 'aim policy iff the template targets a selected enemy');
+      for (const row of w.data.shotTable) {
+        const id = variantId(t.id, row.shots);
+        if (seen.has(id)) continue;
+        seen.add(id);
+        if (byId.has(id)) fail('bweapon', w.id, 'template', 'generated id collides with an authored definition ' + id);
+        out.push({ namespace: 'l2ability', id, source: 'generated:' + w.id, data: { ...structuredClone(t.data), volley: { ...structuredClone(t.data.volley), count: row.shots } } });
+      }
     }
   }
   return out;
@@ -105,13 +241,13 @@ function expandVariants(battle, l2Defs) {
 
 /** Synchronous compile + cross validation (no identity). Throws CatalogError/ValidationError. */
 export function compileBattleContent({ profile, l2, battle, affinity }) {
-  const b = compileCatalog({ schemaVersion: BATTLE_SCHEMA_VERSION, rulesVersion: BATTLE_RULES_VERSION, profile, definitions: battle }, battleContracts);
+  const b = compileCatalog({ schemaVersion: BATTLE_SCHEMA_VERSION, rulesVersion: BATTLE_RULES_VERSION, profile, definitions: battle }, { schemas: battleContracts.schemas, rules: battleContracts.rules });
   const generated = expandVariants(b, l2);
   const c = compileL2Catalog({ profile, definitions: [...l2, ...generated] });
   c.require('l2affinity', affinity);
   const ab = (ns, id, field, v) => { if (!c.get('l2ability', v)) fail(ns, id, field, 'unknown L2 ability ' + v); return c.require('l2ability', v).data; };
   const roleTables = {};
-  for (const w of b.list('bweapon')) roleTables[w.id] = Object.fromEntries(w.data.shotTable.map(r => [variantId(w.data.template, r.shots), w.data.role]));
+  for (const w of b.list('bweapon')) roleTables[w.id] = Object.fromEntries(weaponAbilities(w.data).map(a => [a, w.data.role]));
   for (const f of b.list('bfoe')) {
     const ca = ab('bfoe', f.id, 'contact.ability', f.data.contact.ability);
     // §6.10: a detected contact must never be refused as out-of-range.
@@ -143,13 +279,49 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
         fail('bboss', x.id, 'patterns', 'pattern ability must be point/instant/circle with one shot (E04 telegraph contract): ' + s.ability);
     }
   }
-  for (const x of b.list('bspecial')) { ab('bspecial', x.id, 'ability', x.data.ability); if (x.data.policy === 'targeted' && !x.data.select) fail('bspecial', x.id, 'select', 'targeted special needs a policy'); }
-  for (const x of b.list('bhero')) ab('bhero', x.id, 'ability', x.data.ability);
+  for (const x of b.list('bspecial')) {
+    for (const a of specialAbilities(x.data)) ab('bspecial', x.id, 'ability', a);
+    if (x.data.policy === 'targeted' && !x.data.select) fail('bspecial', x.id, 'select', 'targeted special needs a policy');
+  }
+  const maxLv = id => b.require('bmod', id).data.maxLv;
+  for (const ns of ['bhero', 'bsupport']) for (const x of b.list(ns)) {
+    for (const a of kitAbilities(x.data)) ab(ns, x.id, 'actions', a);
+    for (const a of kitActions(x.data)) if (a.kind === 'timedModifier' && (a.lv ?? 1) > maxLv(a.mod)) fail(ns, x.id, 'actions', 'level above ' + a.mod + ' maxLv');
+    for (const p of x.data.passive ?? []) if ((p.lv ?? 1) > maxLv(p.mod)) fail(ns, x.id, 'passive', 'level above ' + p.mod + ' maxLv');
+  }
+  // S3 riders: every (allied hostile damage slot, rider) pair the BA filter can produce must pass the L2 admission, so a
+  // modifier change never fails at run time. Probed once on a throwaway L2 session (L2 owns the rule; no copy here).
+  const allied = new Set([...b.list('bweapon').flatMap(w => weaponAbilities(w.data)), ...b.list('bspecial').flatMap(x => specialAbilities(x.data)),
+    ...['bhero', 'bsupport'].flatMap(ns => b.list(ns).flatMap(x => kitAbilities(x.data)))]);
+  const profileKeys = new Set(b.list('bweapon').flatMap(w => (w.data.profiles ?? []).map(p => p.key)));
+  let probe = null;
+  for (const m of b.list('bmod')) for (const e of m.data.effects) {
+    if (e.kind === 'attack.profile' && !profileKeys.has(e.key)) fail('bmod', m.id, 'effects', 'no weapon has profile ' + e.key);
+    if (e.kind !== 'attack.rider') continue;
+    for (const r of e.ids) {
+      const ef = c.get('l2effect', r);
+      if (!ef) fail('bmod', m.id, 'effects', 'unknown L2 effect ' + r);
+      if (ef.data.trigger !== 'hit' && ef.data.trigger !== 'kill') fail('bmod', m.id, 'effects', 'rider trigger hit|kill: ' + r);
+      for (const a of allied) {
+        if (!riderApplies(c, a, r)) continue;
+        probe ??= createL2Session({ catalog: c, affinity, seed: 1 });
+        try {
+          probe.spawn({ label: 'probe', team: 'ally', defense: 'human', vitals: 'port', portAffinity: 'none', x: 0, z: 0, r: 0.3, attack: 1, attackSpeed: 1, moveSpeed: 0,
+            killable: false, displaceable: false, hittable: false, guidance: 'none', abilities: [{ ability: a, auto: false, riders: [r] }], reactions: [] });
+        } catch (err) { fail('bmod', m.id, 'effects', 'rider ' + r + ' not admissible on ' + a + ': ' + err.message); }
+      }
+    }
+  }
   for (const x of b.list('bfacility')) ab('bfacility', x.id, 'ability', x.data.ability);
   for (const x of b.list('bpolicy')) ab('bpolicy', x.id, 'ability', x.data.ability);
   const policies = {};
   for (const x of b.list('bpolicy')) { if (policies[x.data.ability]) fail('bpolicy', x.id, 'ability', 'one policy per ability'); policies[x.data.ability] = Object.freeze({ ...x.data }); }
-  return Object.freeze({ profile, l2: c, battle: b, affinity, policies: Object.freeze(policies), roleTables: Object.freeze(roleTables) });
+  // Contact abilities (§6.10) mark their loss units as contact for the stage-2 contribution (data, no ID branch).
+  const contacts = new Set([...b.list('bfoe').map(f => f.data.contact.ability), ...b.list('bprop').filter(p => p.data.contact).map(p => p.data.contact.ability)]);
+  // Same-stage contributions follow the catalog declaration order (canonical id order), then MOD_OWNERS (§7.6).
+  const modOrder = Object.fromEntries(b.list('bmod').map((m, i) => [m.id, i]));
+  return Object.freeze({ profile, l2: c, battle: b, affinity, policies: Object.freeze(policies), roleTables: Object.freeze(roleTables),
+    contacts: Object.freeze([...contacts].sort()), modOrder: Object.freeze(modOrder) });
 }
 
 /** Margin added to the activation window over the longest allied reach + largest enemy body half-extent (§6.1, V1-04). */
@@ -181,12 +353,19 @@ function stageBodyReach(content, stage) {
  *  loadout: { weapon, specials: [bspecial id], hero?: bhero id, facilities: [{def, z}] }, squadZ: current squad z. */
 export function requiredAhead(content, stage, loadout, squadZ = 0) {
   const reach = id => abilityReach(content.l2, id), def = (ns, id) => content.battle.require(ns, id).data;
-  const w = def('bweapon', loadout.weapon);
-  let need = Math.max(...w.shotTable.map(r => reach(variantId(w.template, r.shots))));
-  for (const k of loadout.specials) need = Math.max(need, reach(def('bspecial', k).ability));
-  if (loadout.hero !== undefined) need = Math.max(need, reach(def('bhero', loadout.hero).ability));
+  let need = Math.max(...weaponAbilities(def('bweapon', loadout.weapon)).map(reach));
+  for (const k of loadout.specials) for (const a of specialAbilities(def('bspecial', k))) need = Math.max(need, reach(a));
+  if (loadout.hero !== undefined) for (const a of kitAbilities(def('bhero', loadout.hero))) need = Math.max(need, reach(a));
+  for (const k of loadout.supports ?? []) for (const a of kitAbilities(def('bsupport', k))) need = Math.max(need, reach(a));
   for (const f of loadout.facilities) need = Math.max(need, f.z - squadZ + reach(def('bfacility', f.def).ability));
-  return need + stageBodyReach(content, stage) + WINDOW_MARGIN;
+  // A rider cast follows from the struck body, already inside the reach above: any catalog rider can be activated by
+  // setMods, so its cast reach is added once (conservative, P2-7).
+  let rider = 0;
+  for (const m of content.battle.list('bmod')) for (const e of m.data.effects) if (e.kind === 'attack.rider') for (const r of e.ids) {
+    const op = content.l2.require('l2effect', r).data.op;
+    if (op.kind === 'cast') rider = Math.max(rider, reach(op.ability));
+  }
+  return need + rider + stageBodyReach(content, stage) + WINDOW_MARGIN;
 }
 
 /** Async assembly: compile then attach the P01 product identity of both catalogs (definitions included, SHA-256).
