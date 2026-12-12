@@ -23,13 +23,12 @@ const guns = [
   { key: 'shotgun', type: 'shotgun', hz: 4, range: 24, pad: 1.52, speed: 40, coef: 2 },
   { key: 'marksman', type: 'sniper', hz: 3, range: 40, pad: 0.12, speed: 120, coef: 2.5, aimed: true },
 ];
-const profiles = ['pierce', 'shock'];
+const profiles = ['pierce'];
 const gunAbility = (g, profile = '') => ability('gun-' + g.key + (profile ? '-' + profile : ''), {
   ...atk(g.type), coefficient: g.coef * (profile === 'pierce' ? 0.96 : 1), period: S(1 / g.hz), range: M(g.range),
   targeting: g.aimed ? near('target') : { mode: 'forward' },
   volley: { count: 1, spreadDeg: 0, lane: { from: 'body', pad: g.pad, jitter: 0.8 } },
-  delivery: projectile(g.speed, g.range, profile === 'pierce' ? 2 : 1, profile === 'pierce' ? 0.6 : 1),
-  ...(profile === 'shock' ? { chain: { jumps: 1, range: M(2), falloff: 0.4 } } : {})
+  delivery: projectile(g.speed, g.range, profile === 'pierce' ? 2 : 1, profile === 'pierce' ? 0.6 : 1)
 }, 'GUNS/AMMO');
 const healing = (key, coefficient, period, anchor) => ability(key, { coefficient, period: S(period), range: M(2),
   targeting: { mode: 'self' }, filter: 'friendly', shape: circle(2, 4), effects: ['l2effect:mend'] }, anchor);
@@ -44,6 +43,10 @@ export const l2 = [
   ...guns.flatMap(g => [gunAbility(g), ...profiles.map(p => gunAbility(g, p))]),
   effect('frost', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 0.75 }, ...status(0.8, { group: 'ally-frost' }) }, 'AMMO'),
   effect('acid', { op: damage('attack', 0.1), ...status(3, { group: 'ally-acid', interval: S(1) }) }, 'AMMO'),
+  // Independent on-hit arc: the L2 follow-up picks the nearest other hostile from the impact target.
+  // It does not inherit riders, so pierce and other ammo stack without recursive arcs.
+  effect('shock', { op: { kind: 'cast', ability: A('shock-arc') } }, 'AMMO'),
+  ability('shock-arc', { ...atk('rifle'), coefficient: 0.4, range: M(2), targeting: near('target') }, 'AMMO'),
   effect('burst', { op: { kind: 'cast', ability: A('burst-splash') } }, 'AMMO'),
   ability('burst-splash', { ...atk('heavy'), coefficient: 0.35, range: M(1), targeting: { mode: 'self' }, shape: circle(1) }, 'AMMO'),
   // Kill rider on the body returns an outstanding loss; it cannot create a soldier.
@@ -104,7 +107,7 @@ export const battle = [
   mod('ammo-burst', [rider('burst')], 'AMMO'),
   mod('ammo-rapid', [val('attack.speed', 1.25, { src: ['body'] })], 'AMMO'),
   mod('ammo-frost', [rider('frost')], 'AMMO'),
-  mod('ammo-shock', [profile('shock')], 'AMMO'),
+  mod('ammo-shock', [rider('shock')], 'AMMO'),
   mod('ammo-acid', [rider('acid')], 'AMMO'),
   mod('ammo-cure', [rider('cure')], 'AMMO'),
   special('medic', '의무병', 'heal'),
