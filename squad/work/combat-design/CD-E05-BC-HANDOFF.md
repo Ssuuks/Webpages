@@ -1,6 +1,6 @@
 # CD-E05-B/C — 적·보스·환경·방어시설 통합 엔진 인수 문서
 
-- 작업 ID: CD-E05-B(적·보스·환경) + CD-E05-C(방어시설 8종·방어전 규칙) + 통합 검증, 한 세션·한 PR. 브랜치 `chat/engine-cd-e05-bc` · 기준 main `65b8803`(#308·#312·#315 머지 포함).
+- 작업 ID: CD-E05-B(적·보스·환경) + CD-E05-C(방어시설 8종·방어전 규칙) + 통합 검증, 한 세션·한 PR [#324](https://github.com/Ssuuks/Webpages/pull/324). 브랜치 `chat/engine-cd-e05-bc` · 기준 main `d2b9926`(#308·#312·#315·#322 머지 포함, 작업 시작은 `65b8803`).
 - 정본: #308 CD-E03 v4.3 [아키텍처](CD-E03-ARCHITECTURE.md) §6.10~6.13·§7.3~7.5·§8, [E04 인수](CD-E04-HANDOFF.md) §2·§7·§8, [E05-A 인수](CD-E05-A-HANDOFF.md) §6~7, [기능 매핑](CD-E03-FEATURE-MAPPING.md) F03~F05 행, [차이 대장](CD-DIFF-LEDGER.md). 재분석·재설계 없음. E05-A §7 U-1~U-3은 다시 정하지 않았다.
 - 범위: 승인된 계약의 엔진 구현과 대표 fixture. 콘텐츠 237종 이관(E06), 제품 연결·구 코드 삭제(E07), 밸런싱(CD-BAL), 모드 정책(G02/G03)은 제외. 제품 미연결, 제품 버전·`PATCH.ver`·`sw.js` 불변. 구 파일(`opponents.js`·`hazards.js`·`terrain.js`·`assets/facilities.js`·`assets/core.js`)은 참고만 했고 신규 코드가 호출하지 않는다.
 
