@@ -9,7 +9,7 @@ export function walkEnemies(session, stopZ = 1) {
   for (const id of session.ids()) {
     const e = session.entity(id);
     if (e.team !== 'enemy' || e.moveSpeed <= 0 || e.z <= stopZ) continue;
-    session.place(id, e.x, Math.max(stopZ, e.z - e.moveSpeed * DT));
+    session.move(id, e.x, Math.max(stopZ, e.z - e.moveSpeed * DT)); // continuous movement (swept)
   }
 }
 export function run(session, ticks, { ai = true, onTick } = {}) {
@@ -35,6 +35,7 @@ export function scenario(key, { seed = 7, seconds = 6, catalog = fixtureCatalog(
   const support = key === 'healgun' || key === 'healzone' || key === 'warcry';
   const src = s.spawn(unitSpec({ label: 'source', team: 'ally', x: 0, z: 0, hp: support ? 50 : 100, attack: 20, moveSpeed: 0, abilities: [slot(key)] }));
   const allies = support ? [0, 1, 2].map(i => s.spawn(unitSpec({ label: 'ally', team: 'ally', x: -2 + i * 2, z: 2, hp: 30, attack: 10, moveSpeed: 0 }))) : [];
+  if (support) allies.push(s.spawn(unitSpec({ label: 'aggregate', team: 'ally', vitals: 'port', x: 0, z: -3, r: 1, attack: 0, moveSpeed: 0 })));
   const foes = enemyPack(s, { z0: key === 'impact' || key === 'flamer' ? 3 : 8, hp: key === 'executioner' ? 30 : 100 });
   const events = run(s, Math.round(seconds / DT), { ai: !support });
   return { session: s, src, allies, foes, events, ledger: s.ledger() };
@@ -42,6 +43,6 @@ export function scenario(key, { seed = 7, seconds = 6, catalog = fixtureCatalog(
 export function summarize(key, r) {
   const l = r.ledger[r.src], count = t => r.events.filter(e => e.type === t).length;
   return { ability: key, activations: l.activations, shots: l.shots, hits: l.hits, damage: +l.damage.toFixed(2), healing: +l.healing.toFixed(2), kills: l.kills,
-    statusEvents: count('status'), displace: count('displace'), digest: r.session.digest() };
+    statusEvents: count('status'), displace: count('displace'), portHeal: r.events.filter(e => e.type === 'port' && e.mode === 'heal').length, digest: r.session.digest() };
 }
 export function allScenarios(opts) { return REPRESENTATIVE.map(k => summarize(k, scenario(k, opts))); }

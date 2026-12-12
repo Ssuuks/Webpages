@@ -22,8 +22,8 @@ export function fixtureEffects() {
     effect('direct', { op: hp('damage', 'unit', 1) }),
     effect('mend', { op: hp('heal', 'unit', 1) }),
     effect('chill', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 0.4 }, duration: S(2), stacking: { policy: 'refresh', max: 1 } }),
-    effect('burn', { op: hp('damage', 'attack', 0.05), duration: S(3), interval: S(0.5), stacking: { policy: 'refresh', max: 1 } }),
-    effect('toxin', { op: hp('damage', 'unit', 0.5), duration: S(2), interval: S(0.5), stacking: { policy: 'stack', max: 3 } }),
+    effect('burn', { op: hp('damage', 'attack', 0.05), duration: S(3), interval: S(0.5), stacking: { policy: 'refresh', max: 1 }, group: 'burn' }),
+    effect('toxin', { op: hp('damage', 'unit', 0.5), duration: S(2), interval: S(0.5), stacking: { policy: 'refresh', max: 1 }, group: 'toxin' }),
     effect('stun', { op: { kind: 'restrict', move: true, attack: true }, duration: S(1), stacking: { policy: 'refresh', max: 1 }, limit: { perActivation: 1, targetCooldown: S(3) } }),
     effect('push', { op: { kind: 'displace', distance: M(2) } }),
     effect('execute', { op: { kind: 'execute' }, when: { kind: 'compare', metric: { kind: 'hp-ratio' }, op: 'lte', value: 0.25 }, chance: 0.5, limit: { perActivation: 1 } }),
@@ -38,26 +38,29 @@ const area = (delay, pulses, interval, anchor) => ({ kind: 'area', delay: S(dela
 export const ability = (key, data) => d('l2ability', key, { ...base, ...data });
 const nearest = mode => ({ mode, select: 'nearest' });
 
-/** The 18 required representative attacks (CD-E01 §6). Test definitions only. */
+/** The 18 required representative attacks (CD-E01 §6). Test definitions only.
+ * coefficient = damage per projectile/pulse/instant application (E02-04): total = hits x unit, never split by shot count.
+ * healgun/healzone heal HP entities only as NON-PRODUCT engine-semantics fixtures (2026-12-12 direction: no ally HP healing in the
+ * product contract). healzone on a port target shows the product direction: a port 'heal' request (troop recovery owner). */
 export function fixtureAbilities() {
   return [
     ability('pistol', { attackType: 'light', period: S(0.5), delivery: proj(30, 20), effects: ['l2effect:direct'] }),
     ability('rifle', { attackType: 'light', period: S(0.2), range: M(22), delivery: proj(40, 22), effects: ['l2effect:direct'] }),
-    ability('machinegun', { attackType: 'light', coefficient: 0.6, period: S(0.08), range: M(22), volley: { count: 2, spreadDeg: 6 }, delivery: proj(45, 22), effects: ['l2effect:direct'] }),
-    ability('burst', { attackType: 'light', coefficient: 3, period: S(1), burst: { count: 3, interval: S(0.1) }, delivery: proj(40, 20), effects: ['l2effect:direct'] }),
-    ability('shotgun', { attackType: 'shotgun', coefficient: 4, range: M(8), volley: { count: 6, spreadDeg: 30 }, delivery: proj(25, 8), effects: ['l2effect:direct'] }),
+    ability('machinegun', { attackType: 'light', coefficient: 0.3, period: S(0.08), range: M(22), volley: { count: 2, spreadDeg: 6 }, delivery: proj(45, 22), effects: ['l2effect:direct'] }),
+    ability('burst', { attackType: 'light', coefficient: 1, period: S(1), burst: { count: 3, interval: S(0.1) }, delivery: proj(40, 20), effects: ['l2effect:direct'] }),
+    ability('shotgun', { attackType: 'shotgun', coefficient: 0.7, range: M(8), volley: { count: 6, spreadDeg: 30 }, delivery: proj(25, 8), effects: ['l2effect:direct'] }),
     ability('sniper', { attackType: 'sniper', coefficient: 10, period: S(2), range: M(40), targeting: nearest('target'), delivery: proj(240, 40, { radius: M(0.05), pierce: { maxTargets: 3, retain: 0.5 } }), effects: ['l2effect:direct'] }),
     ability('rocket', { attackType: 'heavy', coefficient: 6, period: S(2), range: M(25), targeting: nearest('target'), delivery: proj(15, 25, { radius: M(0.2) }), shape: { kind: 'circle', radius: M(2.5), maxTargets: 8 }, effects: ['l2effect:direct'] }),
     ability('mortar', { attackType: 'heavy', coefficient: 6, period: S(3), range: M(30), targeting: nearest('point'), delivery: area(1.2, 1, 0, 'fixed'), shape: { kind: 'circle', radius: M(2), maxTargets: 8 }, effects: ['l2effect:direct'] }),
     ability('laser', { attackType: 'light', coefficient: 2, range: M(18), delivery: { kind: 'instant' }, shape: { kind: 'line', length: M(18), width: M(1), maxTargets: 6 }, effects: ['l2effect:direct'] }),
-    ability('flamer', { attackType: 'light', coefficient: 3, period: S(1.5), range: M(6), delivery: area(0, 6, 0.25, 'source'), shape: { kind: 'cone', radius: M(6), angleDeg: 60, maxTargets: 8 }, effects: ['l2effect:direct', 'l2effect:burn'] }),
+    ability('flamer', { attackType: 'light', coefficient: 0.5, period: S(1.5), range: M(6), delivery: area(0, 6, 0.25, 'source'), shape: { kind: 'cone', radius: M(6), angleDeg: 60, maxTargets: 8 }, effects: ['l2effect:direct', 'l2effect:burn'] }),
     ability('frost', { attackType: 'light', period: S(0.6), targeting: nearest('target'), delivery: proj(30, 20), effects: ['l2effect:direct', 'l2effect:chill'] }),
-    ability('gas', { attackType: 'heavy', coefficient: 2, period: S(4), targeting: nearest('point'), delivery: area(0.5, 8, 0.5, 'fixed'), shape: { kind: 'circle', radius: M(3), maxTargets: 10 }, effects: ['l2effect:direct', 'l2effect:toxin'] }),
+    ability('gas', { attackType: 'heavy', coefficient: 0.25, period: S(4), targeting: nearest('point'), delivery: area(0.5, 8, 0.5, 'fixed'), shape: { kind: 'circle', radius: M(3), maxTargets: 10 }, effects: ['l2effect:direct', 'l2effect:toxin'] }),
     ability('shock', { attackType: 'light', coefficient: 2, period: S(1.2), range: M(10), targeting: nearest('target'), delivery: { kind: 'instant' }, effects: ['l2effect:direct', 'l2effect:stun'] }),
     ability('impact', { attackType: 'heavy', coefficient: 3, period: S(2.5), range: M(4), targeting: { mode: 'self' }, delivery: { kind: 'instant' }, shape: { kind: 'circle', radius: M(4), maxTargets: 8 }, effects: ['l2effect:direct', 'l2effect:push'] }),
     ability('executioner', { attackType: 'sniper', coefficient: 2, period: S(1.5), range: M(30), targeting: nearest('target'), delivery: proj(60, 30), effects: ['l2effect:direct', 'l2effect:execute'] }),
     ability('healgun', { coefficient: 1, period: S(0.5), range: M(12), targeting: { mode: 'target', select: 'mostInjured' }, filter: 'friendly', delivery: proj(30, 12, { radius: M(0.2) }), effects: ['l2effect:mend'] }),
-    ability('healzone', { coefficient: 0.5, period: S(5), range: M(5), targeting: { mode: 'self' }, filter: 'friendly', delivery: area(0, 5, 1, 'source'), shape: { kind: 'circle', radius: M(5), maxTargets: 10 }, effects: ['l2effect:mend'] }),
+    ability('healzone', { coefficient: 0.1, period: S(5), range: M(5), targeting: { mode: 'self' }, filter: 'friendly', delivery: area(0, 5, 1, 'source'), shape: { kind: 'circle', radius: M(5), maxTargets: 10 }, effects: ['l2effect:mend'] }),
     ability('warcry', { coefficient: 0, period: S(10), range: M(6), targeting: { mode: 'self' }, filter: 'friendly', delivery: { kind: 'instant' }, shape: { kind: 'circle', radius: M(6), maxTargets: 10 }, effects: ['l2effect:rally'] }),
     // Generic enemy-side fixtures (contact bite, ranged spit). Same rules, different source data.
     ability('bite', { attackType: 'light', range: M(1), targeting: nearest('target'), delivery: { kind: 'instant' }, effects: ['l2effect:direct'] }),

@@ -4,12 +4,19 @@
 import { DT, ValidationError, requireFinite, requireUint32 } from '../../kernel/contracts.js';
 import { hash } from '../../kernel/hash.js';
 import { createRng, chance } from '../../kernel/rng.js';
-import { DEFENSE_TYPES, ATTACK_TYPES, L2_RULES_VERSION } from './contracts.js';
+import { DEFENSE_TYPES, ATTACK_TYPES } from './contracts.js';
 import { rotate, unit, fanAngle, inCircle, inLine, inCone, sweepCircle, createGrid } from './geometry.js';
 
-export const L2_STATE_VERSION = 1;
+export const L2_STATE_VERSION = 2;
 const EPS = 1e-9;
 const COORD_LIMIT = 100000;
+/** Admission bound for external magnitudes (aggregate attack D(N), hp). Safe-integer range, finite derived values. */
+export const MAX_MAGNITUDE = 1e15;
+/** Effective (status-modified) stats saturate here so every derived amount stays finite and JSON-exact. */
+export const MAX_DERIVED = 1e18;
+const MAX_RATE = 1e3;
+/** Safety valve: periodic applications per status instance per step (intervals are validated >= DT). */
+const MAX_STATUS_TICKS_PER_STEP = 2;
 const GATE_PRUNE_TICKS = 60;
 const own = Object.hasOwn;
 const bad = (field, msg) => { throw new ValidationError(field, msg); };
@@ -19,7 +26,7 @@ function planEffect(d) {
   const x = d.data, op = { ...x.op };
   for (const k of Object.keys(op)) if (op[k] && typeof op[k] === 'object' && own(op[k], 'unit')) op[k] = op[k].value;
   return Object.freeze({
-    id: d.id, trigger: x.trigger, to: x.to, op: Object.freeze(op),
+    id: d.id, trigger: x.trigger, to: x.to, op: Object.freeze(op), group: x.group ?? null,
     duration: x.duration?.value ?? null, interval: x.interval?.value ?? null,
     policy: x.stacking?.policy ?? null, max: x.stacking?.max ?? 1,
     when: x.when ?? null, chance: x.chance ?? null,
@@ -31,13 +38,12 @@ function planAbility(d, effects) {
   const delivery = flat(x.delivery), shape = flat(x.shape);
   const effs = x.effects.map(id => effects.get(id));
   const by = t => Object.freeze(effs.filter(e => e.trigger === t));
-  const pulses = delivery.kind === 'area' ? delivery.pulses : 1;
   return Object.freeze({
     id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, period: x.period.value, range: x.range.value,
     mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter,
     volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value,
     delivery: Object.freeze({ ...delivery, pierce: delivery.pierce ? delivery.pierce.maxTargets : 1, retain: delivery.pierce ? delivery.pierce.retain : 1 }),
-    shape, units: x.volley.count * x.burst.count * pulses,
+    shape,
     onActivation: by('activation'), onProjectile: by('projectile'), onHit: by('hit'), onKill: by('kill'),
   });
 }
@@ -53,10 +59,13 @@ function affinityTable(catalog, id) {
 }
 
 // ---------- admission of external owner input ----------
+const bounded = (v, max, f) => { nonneg(v, f); if (v > max) bad(f, 'exceeds admitted maximum ' + max); return v; };
 const SPAWN_KEYS = ['label', 'team', 'defense', 'vitals', 'hp', 'maxHp', 'x', 'z', 'r', 'attack', 'attackSpeed', 'moveSpeed', 'killable', 'displaceable', 'hittable', 'abilities', 'reactions'];
 const nonneg = (v, f) => { requireFinite(v, f); if (v < 0) bad(f, 'nonnegative required'); return v; };
 const coord = (v, f) => { requireFinite(v, f); if (Math.abs(v) > COORD_LIMIT) bad(f, 'coordinate out of range'); return v; };
 const bool = (v, f) => { if (typeof v !== 'boolean') bad(f, 'boolean required'); return v; };
+const STAT_MAX = { attack: MAX_MAGNITUDE, attackSpeed: MAX_RATE, moveSpeed: MAX_RATE };
+function admitStats(o, prefix) { for (const k of Object.keys(STAT_MAX)) if (own(o, k) || prefix === 'spawn.') bounded(o[k], STAT_MAX[k], prefix + k); }
 function admitSpawn(spec, plans) {
   if (!spec || typeof spec !== 'object') bad('spawn', 'object required');
   for (const k of Object.keys(spec)) if (!SPAWN_KEYS.includes(k)) bad('spawn.' + k, 'unknown field');
@@ -64,13 +73,13 @@ function admitSpawn(spec, plans) {
   if (spec.team !== 'ally' && spec.team !== 'enemy') bad('spawn.team', 'ally|enemy');
   if (!DEFENSE_TYPES.includes(spec.defense)) bad('spawn.defense', 'unknown defense type');
   if (spec.vitals === 'hp') {
-    requireFinite(spec.maxHp, 'spawn.maxHp'); requireFinite(spec.hp, 'spawn.hp');
+    bounded(spec.maxHp, MAX_MAGNITUDE, 'spawn.maxHp'); bounded(spec.hp, MAX_MAGNITUDE, 'spawn.hp');
     if (!(spec.maxHp > 0) || !(spec.hp > 0) || spec.hp > spec.maxHp) bad('spawn.hp', '0 < hp <= maxHp required');
   } else if (spec.vitals === 'port') {
     if (own(spec, 'hp') || own(spec, 'maxHp')) bad('spawn.hp', 'port vitals are owned outside L2');
   } else bad('spawn.vitals', 'hp|port');
-  coord(spec.x, 'spawn.x'); coord(spec.z, 'spawn.z'); nonneg(spec.r, 'spawn.r');
-  nonneg(spec.attack, 'spawn.attack'); nonneg(spec.attackSpeed, 'spawn.attackSpeed'); nonneg(spec.moveSpeed, 'spawn.moveSpeed');
+  coord(spec.x, 'spawn.x'); coord(spec.z, 'spawn.z'); bounded(spec.r, MAX_RATE, 'spawn.r');
+  admitStats(spec, 'spawn.');
   for (const k of ['killable', 'displaceable', 'hittable']) bool(spec[k], 'spawn.' + k);
   if (!Array.isArray(spec.abilities) || !Array.isArray(spec.reactions)) bad('spawn.abilities', 'arrays required');
   const seen = new Set();
@@ -79,7 +88,7 @@ function admitSpawn(spec, plans) {
     if (!plans.abilities.has(a.ability)) bad('spawn.abilities.' + i, 'unknown ability ' + a.ability);
     if (seen.has(a.ability)) bad('spawn.abilities.' + i, 'duplicate ability slot');
     seen.add(a.ability);
-    return { ab: a.ability, auto: bool(a.auto, 'spawn.abilities.' + i + '.auto'), next: 0 };
+    return { ab: a.ability, auto: bool(a.auto, 'spawn.abilities.' + i + '.auto'), next: 0, last: -1 };
   });
   const reactions = spec.reactions.map((a, i) => {
     if (!a || Object.keys(a).some(k => k !== 'on' && k !== 'ability')) bad('spawn.reactions.' + i, 'on/ability only');
@@ -100,7 +109,7 @@ export function createL2Session({ catalog, affinity, seed }) {
   const state = {
     v: L2_STATE_VERSION, rulesVersion: catalog.rulesVersion, schemaVersion: catalog.schemaVersion, catalogHash: catalog.contentHash,
     affinity, tick: 0, t: 0, rs: createRng(seed).rs, nextId: 1, seq: 0,
-    entities: [], projectiles: [], queue: [], acts: {}, gates: {}, ledger: {},
+    entities: [], projectiles: [], queue: [], acts: {}, gates: {}, ledger: {}, retired: {},
   };
   return runtime(catalog, plans, state);
 }
@@ -108,6 +117,7 @@ export function restoreL2Session({ catalog, snapshot }) {
   if (!snapshot || snapshot.v !== L2_STATE_VERSION) bad('snapshot.v', 'unsupported L2 state version');
   if (snapshot.catalogHash !== catalog.contentHash || snapshot.rulesVersion !== catalog.rulesVersion || snapshot.schemaVersion !== catalog.schemaVersion)
     bad('snapshot.catalogHash', 'catalog/rules mismatch; checkpoint not restorable');
+  assertFinite(snapshot, 'snapshot');
   const state = JSON.parse(JSON.stringify(snapshot));
   requireUint32(state.rs, 'snapshot.rs');
   const plans = buildPlans(catalog);
@@ -121,6 +131,11 @@ export function restoreL2Session({ catalog, snapshot }) {
   return runtime(catalog, plans, state);
 }
 
+/** Reject any non-finite number before it can be silently coerced by JSON (E02-07). */
+function assertFinite(v, path = 'state') {
+  if (typeof v === 'number') { if (!Number.isFinite(v)) bad(path, 'non-finite value'); return; }
+  if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) assertFinite(x, path + '.' + k);
+}
 function canonical(v) {
   if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
   if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
@@ -140,7 +155,10 @@ function runtime(catalog, plans, state) {
   function ensureGrid() {
     if (!gridDirty) return;
     grid.clear(); gridList = [];
-    for (const e of state.entities) if (e.alive && e.hittable) { grid.insert(gridList.length, e.x, e.z, e.r); gridList.push(e); }
+    for (const e of state.entities) if (e.alive && e.hittable) {
+      grid.insert(gridList.length, Math.min(e.x, e.px) - e.r, Math.min(e.z, e.pz) - e.r, Math.max(e.x, e.px) + e.r, Math.max(e.z, e.pz) + e.r);
+      gridList.push(e);
+    }
     gridDirty = false;
   }
   function candidates(minX, minZ, maxX, maxZ) { ensureGrid(); return grid.query(minX, minZ, maxX, maxZ).map(i => gridList[i]); }
@@ -155,8 +173,12 @@ function runtime(catalog, plans, state) {
       } else if (op.kind === 'restrict') { if (op.move) canMove = false; if (op.attack) canAttack = false; }
     }
     if (!canMove) moveSpeed = 0;
+    attack = Math.min(attack, MAX_DERIVED); attackSpeed = Math.min(attackSpeed, MAX_DERIVED); moveSpeed = Math.min(moveSpeed, MAX_DERIVED);
     return { attack, attackSpeed, moveSpeed, canMove, canAttack: canAttack && attackSpeed > 0 };
   }
+  /** Effective activation period: data period / attack speed, never below one step (one activation per tick). */
+  function periodOf(p, st) { return Math.max(p.period / st.attackSpeed, DT); }
+  function totals() { return { activations: 0, shots: 0, hits: 0, damage: 0, healing: 0, kills: 0, portDamage: 0, portHealing: 0, statusDamage: 0 }; }
   function eligible(team, srcId, filter, e) {
     if (!e || !e.alive || !e.hittable) return false;
     return filter === 'hostile' ? e.team !== team : filter === 'friendly' ? e.team === team : e.id === srcId;
@@ -249,7 +271,8 @@ function runtime(catalog, plans, state) {
       case 'displace': {
         if (!rec.displaceable) break;
         const [ux, uz] = unit(rec.x - ctx.ox, rec.z - ctx.oz, ctx.dx, ctx.dz);
-        rec.x += ux * op.distance; rec.z += uz * op.distance; gridDirty = true;
+        rec.x = rec.px = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.x + ux * op.distance));
+        rec.z = rec.pz = Math.max(-COORD_LIMIT, Math.min(COORD_LIMIT, rec.z + uz * op.distance)); gridDirty = true;
         emit({ type: 'displace', tgt: rec.id, src: ctx.src, ab: ctx.ab, x: rec.x, z: rec.z });
         break;
       }
@@ -260,34 +283,51 @@ function runtime(catalog, plans, state) {
     if (gate) state.gates[gate] = state.t + f.cooldown;
     return true;
   }
+  // Periodic hp instances are keyed by (effect, source): a later or weaker application never overwrites
+  // another source's instance. Within one stack group only the strongest DPS instance applies (ties: earlier
+  // instance); different groups add. Instances expire independently, so a suppressed one resumes.
+  // Other statuses (stat/restrict) keep one instance per effect with refresh/stack/ignore.
   function addStatus(rec, f, ctx, amt) {
-    const s = rec.st.find(x => x.e === f.id);
+    const periodic = f.interval !== null;
+    const s = rec.st.find(x => x.e === f.id && (!periodic || x.src === ctx.src));
     const until = state.t + f.duration;
     if (s) {
       if (f.policy === 'ignore') return;
       if (f.policy === 'stack') s.stacks = Math.min(f.max, s.stacks + 1);
-      s.until = until; s.amt = amt; s.src = ctx.src; s.ab = ctx.ab; s.at = ctx.at;
+      s.until = until; s.ab = ctx.ab; s.at = ctx.at;
+      if (periodic) s.amt = Math.max(s.amt, amt); else { s.amt = amt; s.src = ctx.src; }
       emit({ type: 'status', op: f.policy, tgt: rec.id, src: ctx.src, effect: f.id, stacks: s.stacks });
       return;
     }
-    rec.st.push({ e: f.id, src: ctx.src, ab: ctx.ab, at: ctx.at, amt, stacks: 1, until, next: f.interval !== null ? state.t + f.interval : null });
+    rec.st.push({ e: f.id, g: periodic ? f.group : null, src: ctx.src, ab: ctx.ab, at: ctx.at, amt, stacks: 1, until, next: periodic ? state.t + f.interval : null, seq: state.seq++ });
     emit({ type: 'status', op: 'apply', tgt: rec.id, src: ctx.src, effect: f.id, stacks: 1 });
+  }
+  function strongest(e, g) {
+    let best = null, bestDps = -1;
+    for (const x of e.st) {
+      if (x.g !== g) continue;
+      const dps = x.amt / effect(x.e).interval;
+      if (dps > bestDps || (dps === bestDps && x.seq < best.seq)) { best = x; bestDps = dps; }
+    }
+    return best;
   }
   function tickStatuses() {
     for (const e of state.entities) {
       if (!e.alive || !e.st.length) continue;
       for (let i = 0; i < e.st.length && e.alive; i++) {
         const s = e.st[i], f = effect(s.e);
-        while (e.alive && s.next !== null && s.next <= s.until + EPS && s.next <= state.t + EPS) {
-          s.next += f.interval;
-          changeHp(e, f.op.mode, s.amt * s.stacks, { src: s.src, ab: s.ab, at: s.at, act: null, plan: null, depth: 1 }, 'status');
+        for (let n = 0; n < MAX_STATUS_TICKS_PER_STEP && e.alive && s.next !== null && s.next <= s.until + EPS && s.next <= state.t + EPS; n++) {
+          const next = s.next + f.interval;
+          if (!(next > s.next)) bad('status.interval', 'no time progress'); // unreachable: interval >= DT
+          s.next = next;
+          if (strongest(e, s.g) === s) changeHp(e, f.op.mode, s.amt * s.stacks, { src: s.src, ab: s.ab, at: s.at, act: null, plan: null, depth: 1 }, 'status');
         }
       }
       if (!e.alive) continue;
       const keep = [];
       for (const s of e.st) {
         if (s.until > state.t + EPS) keep.push(s);
-        else emit({ type: 'status', op: 'expire', tgt: e.id, effect: s.e });
+        else emit({ type: 'status', op: 'expire', tgt: e.id, effect: s.e, src: s.src });
       }
       if (keep.length !== e.st.length) e.st = keep;
     }
@@ -319,7 +359,9 @@ function runtime(catalog, plans, state) {
     let dx = 0, dz = fz, px = src.x, pz = src.z, tgt = null;
     if (p.mode === 'target') { const e = index.get(aim.targetId); tgt = e.id; px = e.x; pz = e.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
     else if (p.mode === 'point') { px = aim.x; pz = aim.z; [dx, dz] = unit(px - src.x, pz - src.z, 0, fz); }
-    const act = { id: state.nextId++, src: src.id, ab: p.id, team: src.team, at: p.attackType, atk: st.attack, unit: (st.attack * p.coef) / p.units, dx, dz, px, pz, tgt, cnt: {}, live: 1, depth };
+    const unitAmount = st.attack * p.coef; // per projectile / pulse / instant application; never divided by shot count
+    if (!Number.isFinite(unitAmount)) bad('activation', 'non-finite damage'); // unreachable: bounded admission + saturation
+    const act = { id: state.nextId++, src: src.id, ab: p.id, team: src.team, at: p.attackType, atk: st.attack, unit: unitAmount, dx, dz, px, pz, tgt, cnt: {}, live: 1, depth };
     state.acts[act.id] = act;
     credit(src.id, p.id, 'activations', 1);
     emit({ type: 'activate', src: src.id, ab: p.id, act: act.id, depth });
@@ -408,7 +450,7 @@ function runtime(catalog, plans, state) {
     if (p.mode === 'target' && !eligible(owner.team, owner.id, p.filter, other)) return;
     const key = 'r|' + owner.id + '|' + p.id + '|' + otherId;
     if ((state.gates[key] ?? -1) > state.t + EPS) return;
-    state.gates[key] = state.t + p.period / st.attackSpeed;
+    state.gates[key] = state.t + periodOf(p, st);
     activate(owner, p, p.mode === 'target' ? { targetId: otherId } : {}, 1);
   }
   function moveProjectiles() {
@@ -419,8 +461,9 @@ function runtime(catalog, plans, state) {
       const step = Math.min(d.speed * DT, pr.left), x1 = pr.x + pr.dx * step, z1 = pr.z + pr.dz * step, rr = d.radius;
       const hits = [];
       for (const e of candidates(Math.min(pr.x, x1) - rr, Math.min(pr.z, z1) - rr, Math.max(pr.x, x1) + rr, Math.max(pr.z, z1) + rr)) {
-        if (!eligible(pr.team, pr.src, p.filter, e) || pr.hits.includes(e.id)) continue;
-        const s = sweepCircle(pr.x, pr.z, x1, z1, e.x, e.z, e.r + rr);
+        if (e.id === pr.src || !eligible(pr.team, pr.src, p.filter, e) || pr.hits.includes(e.id)) continue;
+        // Relative sweep: target moved continuously prev(px,pz) -> (x,z) during this step (teleports reset prev).
+        const s = sweepCircle(pr.x - e.px, pr.z - e.pz, x1 - e.x, z1 - e.z, 0, 0, e.r + rr);
         if (s >= 0) hits.push([s, e]);
       }
       hits.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id);
@@ -453,13 +496,14 @@ function runtime(catalog, plans, state) {
     for (const e of state.entities) {
       if (!e.alive || !e.slots.length) continue;
       for (const slot of e.slots) {
-        if (!e.alive || !slot.auto || slot.next > state.t + EPS) continue;
+        if (!e.alive || !slot.auto || slot.next > state.t + EPS || slot.last === state.tick) continue;
         const st = stats(e);
         if (!st.canAttack) break;
         const p = plan(slot.ab), aim = autoAim(e, p);
         if (!aim) continue;
         activate(e, p, aim, 0);
-        const period = p.period / st.attackSpeed;
+        slot.last = state.tick;
+        const period = periodOf(p, st);
         slot.next = slot.next + period > state.t ? slot.next + period : state.t + period;
       }
     }
@@ -474,6 +518,30 @@ function runtime(catalog, plans, state) {
     }
   }
 
+  // Per-entity ledgers live while the entity exists or something it sourced can still deal damage
+  // (acts with projectiles/queued shots/pulses, status instances). Then the record is emitted once
+  // as a 'retire' event and folded into a per-label aggregate, so state does not grow with history.
+  function retireLedgers() {
+    const ids = Object.keys(state.ledger);
+    if (ids.length <= state.entities.length) return;
+    const busy = new Set();
+    for (const a of Object.values(state.acts)) busy.add(a.src);
+    for (const e of state.entities) for (const x of e.st) busy.add(x.src);
+    for (const k of ids) {
+      const id = Number(k);
+      if (index.has(id) || busy.has(id)) continue;
+      const l = state.ledger[k], agg = state.retired[l.label] ??= { entities: 0, ...totals(), byAbility: {} };
+      agg.entities++;
+      for (const f of Object.keys(totals())) agg[f] += l[f];
+      for (const [ab, b] of Object.entries(l.byAbility)) {
+        const t = agg.byAbility[ab] ??= { activations: 0, hits: 0, damage: 0, healing: 0, kills: 0, portDamage: 0, portHealing: 0 };
+        for (const f of Object.keys(t)) t[f] += b[f];
+      }
+      emit({ type: 'retire', src: id, label: l.label, ledger: structuredClone(l) });
+      delete state.ledger[k];
+    }
+  }
+
   // ----- external owner commands (synchronous, between steps) -----
   function need(id) { const e = index.get(id); if (!e) bad('id', 'unknown entity ' + id); return e; }
   const api = {
@@ -481,17 +549,21 @@ function runtime(catalog, plans, state) {
       const { slots, reactions } = admitSpawn(spec, plans);
       const e = { id: state.nextId++, label: spec.label, team: spec.team, defense: spec.defense, vitals: spec.vitals,
         hp: spec.vitals === 'hp' ? spec.hp : null, maxHp: spec.vitals === 'hp' ? spec.maxHp : null,
-        x: spec.x, z: spec.z, r: spec.r, base: { attack: spec.attack, attackSpeed: spec.attackSpeed, moveSpeed: spec.moveSpeed },
+        x: spec.x, z: spec.z, px: spec.x, pz: spec.z, r: spec.r, base: { attack: spec.attack, attackSpeed: spec.attackSpeed, moveSpeed: spec.moveSpeed },
         alive: true, hittable: spec.hittable, killable: spec.killable, displaceable: spec.displaceable, slots, reactions, st: [] };
       state.entities.push(e); index.set(e.id, e); gridDirty = true;
-      state.ledger[e.id] = { label: e.label, activations: 0, shots: 0, hits: 0, damage: 0, healing: 0, kills: 0, portDamage: 0, portHealing: 0, statusDamage: 0, byAbility: {} };
+      state.ledger[e.id] = { label: e.label, ...totals(), byAbility: {} };
       return e.id;
     },
     remove(id) { const e = need(id); e.alive = false; e.st.length = 0; state.entities = state.entities.filter(x => x !== e); index.delete(id); gridDirty = true; emit({ type: 'remove', tgt: id }); },
-    place(id, x, z) { const e = need(id); e.x = coord(x, 'x'); e.z = coord(z, 'z'); gridDirty = true; },
+    /** Teleport/spawn placement: no swept path this step. */
+    place(id, x, z) { const e = need(id); e.x = e.px = coord(x, 'x'); e.z = e.pz = coord(z, 'z'); gridDirty = true; },
+    /** Continuous movement before step(): projectiles sweep against the path from the step-start position. */
+    move(id, x, z) { const e = need(id); coord(x, 'x'); coord(z, 'z'); e.x = x; e.z = z; gridDirty = true; },
     setBase(id, patch) {
       const e = need(id);
-      for (const k of Object.keys(patch)) { if (!own(e.base, k)) bad('base.' + k, 'unknown stat'); nonneg(patch[k], 'base.' + k); }
+      for (const k of Object.keys(patch)) if (!own(e.base, k)) bad('base.' + k, 'unknown stat');
+      admitStats(patch, 'base.');
       Object.assign(e.base, patch);
     },
     setHittable(id, v) { need(id).hittable = bool(v, 'hittable'); gridDirty = true; },
@@ -503,7 +575,7 @@ function runtime(catalog, plans, state) {
       if (!slot) return { ok: false, reason: 'unknown-ability' };
       const st = stats(e);
       if (!st.canAttack) return { ok: false, reason: 'restricted' };
-      if (slot.next > state.t + EPS) return { ok: false, reason: 'cooldown' };
+      if (slot.next > state.t + EPS || slot.last === state.tick) return { ok: false, reason: 'cooldown' };
       const p = plan(abilityId);
       let a = {};
       if (p.mode === 'target') {
@@ -517,7 +589,8 @@ function runtime(catalog, plans, state) {
         a = { x: aim.x, z: aim.z };
       } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
       const act = activate(e, p, a, 0);
-      slot.next = state.t + p.period / st.attackSpeed;
+      slot.last = state.tick;
+      slot.next = state.t + periodOf(p, st);
       return { ok: true, act };
     },
     /** One fixed step (kernel DT). Order: clock, statuses, scheduled shots/pulses, auto activations, projectiles, contacts, cleanup. */
@@ -533,6 +606,8 @@ function runtime(catalog, plans, state) {
         gridDirty = true;
       }
       if (state.tick % GATE_PRUNE_TICKS === 0) for (const k of Object.keys(state.gates)) if (state.gates[k] <= state.t + EPS) delete state.gates[k];
+      for (const e of state.entities) { e.px = e.x; e.pz = e.z; }
+      retireLedgers();
     },
     drainEvents() { const out = events; events = []; return out; },
     // ----- read-only queries (detached copies) -----
@@ -544,12 +619,13 @@ function runtime(catalog, plans, state) {
       const s = stats(e);
       return Object.freeze({ id: e.id, label: e.label, team: e.team, defense: e.defense, vitals: e.vitals, hp: e.hp, maxHp: e.maxHp, x: e.x, z: e.z, r: e.r,
         alive: e.alive, hittable: e.hittable, killable: e.killable, attack: s.attack, attackSpeed: s.attackSpeed, moveSpeed: s.moveSpeed, canMove: s.canMove, canAttack: s.canAttack,
-        statuses: Object.freeze(e.st.map(x => Object.freeze({ effect: x.e, stacks: x.stacks, remaining: x.until - state.t }))) });
+        statuses: Object.freeze(e.st.map(x => Object.freeze({ effect: x.e, src: x.src, group: x.g, stacks: x.stacks, remaining: x.until - state.t }))) });
     },
     projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
     pending() { return state.queue.map(q => Object.freeze({ at: q.at, kind: q.kind, act: q.act, ab: state.acts[q.act].ab })); },
     ledger() { return structuredClone(state.ledger); },
-    snapshot() { return JSON.parse(JSON.stringify(state)); },
+    retired() { return structuredClone(state.retired); },
+    snapshot() { assertFinite(state); return JSON.parse(JSON.stringify(state)); },
     digest() { return hash(canonical(JSON.parse(JSON.stringify(state)))).toString(16).padStart(8, '0'); },
   };
   return Object.freeze(api);

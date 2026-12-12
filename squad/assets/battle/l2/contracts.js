@@ -1,6 +1,7 @@
 // CD-E01 L2 combat data contracts. Trusted owner schemas for C01 compileCatalog.
 // Inert data only: no content callbacks, no content IDs, no per-weapon/character rule.
 import { compileCatalog } from '../../catalog/compile.js';
+import { DT } from '../../kernel/contracts.js';
 
 export const ATTACK_TYPES = Object.freeze(['light', 'heavy', 'shotgun', 'sniper']);
 export const DEFENSE_TYPES = Object.freeze(['human', 'shield', 'large', 'building']);
@@ -10,13 +11,21 @@ export const SELECTS = Object.freeze(['nearest', 'mostInjured']);
 export const TRIGGERS = Object.freeze(['activation', 'projectile', 'hit', 'kill']);
 export const STATS = Object.freeze(['attack', 'attackSpeed', 'moveSpeed']);
 /** Bumped whenever any L2 rule semantics change (C01: behavior change requires explicit version). */
-export const L2_RULES_VERSION = 1;
-export const L2_SCHEMA_VERSION = 1;
+export const L2_RULES_VERSION = 2;
+export const L2_SCHEMA_VERSION = 2;
+/** Time quantum: every repeating interval/period must be >= one fixed step (no sub-tick loops). */
+export const MIN_INTERVAL = DT;
+/** Upper bound for data coefficients/factors; keeps every derived value finite (E02-07). */
+export const MAX_FACTOR = 1e4;
+const tickOk = v => v >= MIN_INTERVAL - 1e-12;
 
 const num = (extra = {}) => ({ type: 'number', ...extra });
 const opt = s => ({ ...s, optional: true });
 const q = unit => ({ type: 'quantity', unit, numeric: { min: 0 } });
 const count1 = num({ count: true, min: 1 });
+const factor = num({ min: 0, max: MAX_FACTOR });
+/** Throughput caps per activation (E02-01): bounded shots, pulses and targets; values are safety limits, not balance. */
+const countMax = max => num({ count: true, min: 1, max });
 const enm = values => ({ type: 'enum', values: [...values] });
 const rule = family => ({ type: 'rule', family });
 const obj = fields => ({ type: 'object', fields });
@@ -31,11 +40,14 @@ function semanticEffect(e, { fail }) {
   if (has('duration') && !(e.duration.value > 0)) fail('duration.value', 'RANGE', 'positive duration required');
   if (op === 'hp') {
     if (has('interval') !== has('duration')) fail('interval', 'COMBINATION', 'periodic hp change needs both duration and interval');
-    if (has('interval') && !(e.interval.value > 0)) fail('interval.value', 'RANGE', 'positive interval required');
+    if (has('interval') && !tickOk(e.interval.value)) fail('interval.value', 'RANGE', 'interval must be at least one step');
+    if (has('interval') !== has('group')) fail('group', 'COMBINATION', 'periodic hp change requires a stack group (and only it)');
+    if (has('interval') && e.stacking.policy === 'stack') fail('stacking.policy', 'COMBINATION', 'periodic hp uses group strongest rule, not stack');
   } else if (op === 'stat' || op === 'restrict') {
     if (!has('duration')) fail('duration', 'COMBINATION', op + ' requires duration');
     if (has('interval')) fail('interval', 'COMBINATION', op + ' has no interval');
   } else if (has('duration') || has('interval')) fail('duration', 'COMBINATION', op + ' is instantaneous');
+  if (op !== 'hp' && has('group')) fail('group', 'COMBINATION', 'group applies to periodic hp only');
   if (op === 'execute' && !has('when')) fail('when', 'COMBINATION', 'execute requires an explicit condition');
   if (op === 'restrict' && !e.op.move && !e.op.attack) fail('op', 'COMBINATION', 'restrict must block move or attack');
   if (op === 'displace' && !(e.op.distance.value > 0)) fail('op.distance.value', 'RANGE', 'positive distance required');
@@ -56,13 +68,15 @@ function semanticEffect(e, { fail }) {
 function semanticAbility(a, { get, fail }) {
   const has = k => Object.hasOwn(a, k);
   const d = a.delivery.kind, sh = a.shape.kind, mode = a.targeting.mode;
-  if (!(a.period.value > 0)) fail('period.value', 'RANGE', 'positive period required');
+  if (!tickOk(a.period.value)) fail('period.value', 'RANGE', 'period must be at least one step');
+  if (new Set(a.effects).size !== a.effects.length) fail('effects', 'DUPLICATE_REF', 'the same effect may be referenced once per ability');
   if (!(a.range.value > 0)) fail('range.value', 'RANGE', 'positive range required');
   if ((mode === 'target' || mode === 'point') !== Object.hasOwn(a.targeting, 'select'))
     fail('targeting.select', 'COMBINATION', 'select is required for target/point and forbidden otherwise');
   if (a.filter === 'self' && mode !== 'self') fail('filter', 'COMBINATION', 'self filter requires self targeting');
   if (a.volley.count === 1 && a.volley.spreadDeg !== 0) fail('volley.spreadDeg', 'COMBINATION', 'single volley has no spread');
   if ((a.burst.count > 1) !== (a.burst.interval.value > 0)) fail('burst.interval', 'COMBINATION', 'burst interval must be positive iff count > 1');
+  if (a.burst.count > 1 && !tickOk(a.burst.interval.value)) fail('burst.interval.value', 'RANGE', 'burst interval must be at least one step');
   if (d === 'projectile') {
     const p = a.delivery;
     if (mode === 'self') fail('targeting.mode', 'COMBINATION', 'projectile cannot be self-targeted');
@@ -77,6 +91,8 @@ function semanticAbility(a, { get, fail }) {
   if (d === 'area') {
     const z = a.delivery;
     if ((z.pulses > 1) !== (z.interval.value > 0)) fail('delivery.interval', 'COMBINATION', 'pulse interval must be positive iff pulses > 1');
+    if (z.pulses > 1 && !tickOk(z.interval.value)) fail('delivery.interval.value', 'RANGE', 'pulse interval must be at least one step');
+    if (sh === 'single') fail('shape.kind', 'COMBINATION', 'area judges a space; a fixed area cannot follow a single target');
     if (z.anchor === 'source' && mode !== 'self' && mode !== 'forward') fail('delivery.anchor', 'COMBINATION', 'source anchor needs self/forward');
   }
   if (sh === 'cone' && !(a.shape.angleDeg > 0)) fail('shape.angleDeg', 'RANGE', 'positive cone angle');
@@ -103,7 +119,8 @@ export const l2Contracts = Object.freeze({
       fields: {
         trigger: enm(TRIGGERS), to: enm(['target', 'self']), op: rule('l2op'),
         duration: opt(q('Sec')), interval: opt(q('Sec')),
-        stacking: opt(obj({ policy: enm(['refresh', 'stack', 'ignore']), max: count1 })),
+        stacking: opt(obj({ policy: enm(['refresh', 'stack', 'ignore']), max: num({ count: true, min: 1, max: 100 }) })),
+        group: opt({ type: 'string' }),
         when: opt({ type: 'condition' }), chance: opt(num({ probability: true })),
         limit: opt(obj({ perActivation: opt(count1), targetCooldown: opt(q('Sec')) })),
       },
@@ -111,12 +128,12 @@ export const l2Contracts = Object.freeze({
     },
     l2ability: {
       fields: {
-        attackType: opt(enm(ATTACK_TYPES)), coefficient: num({ min: 0 }),
+        attackType: opt(enm(ATTACK_TYPES)), coefficient: factor,
         period: q('Sec'), range: q('M'),
         targeting: obj({ mode: enm(TARGETING_MODES), select: opt(enm(SELECTS)) }),
         filter: enm(FILTERS),
-        volley: obj({ count: count1, spreadDeg: num({ min: 0, max: 180 }) }),
-        burst: obj({ count: count1, interval: q('Sec') }),
+        volley: obj({ count: countMax(64), spreadDeg: num({ min: 0, max: 180 }) }),
+        burst: obj({ count: countMax(64), interval: q('Sec') }),
         delivery: rule('l2delivery'), shape: rule('l2shape'),
         effects: { type: 'array', min: 1, max: 16, items: { type: 'ref', namespace: 'l2effect' } },
       },
@@ -126,17 +143,17 @@ export const l2Contracts = Object.freeze({
   rules: {
     l2delivery: {
       instant: {},
-      projectile: { speed: q('MPerSec'), radius: q('M'), maxDistance: q('M'), pierce: obj({ maxTargets: count1, retain: num({ probability: true }) }) },
-      area: { delay: q('Sec'), pulses: count1, interval: q('Sec'), anchor: enm(['fixed', 'source']) },
+      projectile: { speed: q('MPerSec'), radius: q('M'), maxDistance: q('M'), pierce: obj({ maxTargets: countMax(1000), retain: num({ probability: true }) }) },
+      area: { delay: q('Sec'), pulses: countMax(600), interval: q('Sec'), anchor: enm(['fixed', 'source']) },
     },
     l2shape: {
       single: {},
-      circle: { radius: q('M'), maxTargets: count1 },
-      line: { length: q('M'), width: q('M'), maxTargets: count1 },
-      cone: { radius: q('M'), angleDeg: num({ min: 0, max: 360 }), maxTargets: count1 },
+      circle: { radius: q('M'), maxTargets: countMax(1000) },
+      line: { length: q('M'), width: q('M'), maxTargets: countMax(1000) },
+      cone: { radius: q('M'), angleDeg: num({ min: 0, max: 360 }), maxTargets: countMax(1000) },
     },
     l2op: {
-      hp: { mode: enm(['damage', 'heal']), basis: enm(['unit', 'attack', 'flat']), factor: num({ min: 0 }) },
+      hp: { mode: enm(['damage', 'heal']), basis: enm(['unit', 'attack', 'flat']), factor },
       stat: { stat: enm(STATS), multiplier: num({ min: 0, max: 100 }) },
       restrict: { move: { type: 'boolean' }, attack: { type: 'boolean' } },
       displace: { distance: q('M') },

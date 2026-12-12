@@ -52,8 +52,9 @@ export function createGrid(cell = 4) {
   const cellOf = v => Math.floor(v / cell);
   return {
     clear() { buckets.clear(); },
-    insert(i, x, z, r) {
-      const x0 = cellOf(x - r), x1 = cellOf(x + r), z0 = cellOf(z - r), z1 = cellOf(z + r);
+    /** Insert target i covering the box (swept previous..current position, inflated by radius). */
+    insert(i, minX, minZ, maxX, maxZ) {
+      const x0 = cellOf(minX), x1 = cellOf(maxX), z0 = cellOf(minZ), z1 = cellOf(maxZ);
       for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) {
         const k = key(cx, cz); let b = buckets.get(k);
         if (!b) buckets.set(k, b = []);
