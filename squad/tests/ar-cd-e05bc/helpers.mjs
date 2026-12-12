@@ -3,7 +3,7 @@ import { createBattle, restoreBattle } from '../../assets/battle/runtime.js';
 import { contentOf, configOf } from './content.mjs';
 
 export const C = await contentOf();
-export const battle = (o = {}) => createBattle({ config: configOf(o), content: o.content ?? C });
+export const battle = (o = {}, ports) => createBattle({ config: configOf(o), content: o.content ?? C, ports });
 export const restore = (cp, content = C) => restoreBattle({ checkpoint: cp, content });
 export const kinds = (cues, k) => cues.filter(c => c.kind === k);
 export function run(bt, n, input, each) {
