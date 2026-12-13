@@ -24,6 +24,7 @@
 | F31-06 | render.drawBullets/drawSpits/drawDecals/drawFx | 기존 art 시험 일부 인수; 실제 예고/판정 비교 추가 — 부분 |
 | F31-07 | render.renderBossTitle/drawBossCut + cues | 기존 보스·스킬 연출 연결; 화면 시간 지점 직접 대조 — 미검증 |
 | F31-10 | render.pickBuffer/lensOpt/createRenderer | 기존 art 내부 버퍼 단위; 성능/판정 무변이 통합 증거 필요 — 부분 |
+| F21-01 | main.openBuilding/townview 시설 진입·귀환 | 제품 대역 여러 시설 출입, 최신 화면 터치/조건 전수 확인은 미완 — 부분 |
 | F32-01 | townview.createTownView + townworld + main.openBuilding | 마을 화면 제품 대역 통과, 실제 시설별 클릭/크롭 추가 — 부분 |
 | F32-02 | storyview.startScene/nextScene, settlementart.paintedPortrait | Chromium 정상/404/잘못된 초상 390×844, S7 실제 장면 복원·실패 재시도 — 부분(화자·표시 전체) |
 | F32-03 | storyview.renderBand/openPast | 기존 로직, 현재 보상 띠·회상 전체 추가 — 미검증 |

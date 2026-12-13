@@ -40,7 +40,12 @@ function scratch(m,view){
   Object.assign(x,copy(m.visual),copy(m.policy));
   x.squad={...x.squad,tier:m.gunStars,n:m.n};
   x.stats.coins=m.crateCoins;x.stats.luck=copy(m.luck??[0,0,0,0]);x.stats.bossT=m.bossT??0;x.stats.segs=copy(m.segs??[]);
-  if(view)player(x,view);
+  if(view){
+    player(x,view);
+    // The existing first-recruit research cap uses cumulative acquisitions,
+    // not the current roster size. The live BR counter also survives a checkpoint.
+    x.stats.spGot=view.activity.spGot;
+  }
   return x;
 }
 

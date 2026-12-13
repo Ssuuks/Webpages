@@ -134,3 +134,25 @@ test('P03 F38-05: broken install cannot activate; a shell request never mixes ca
   assert.deepEqual(hit.opened,['squad-v2.108.0']);
   assert.equal(hit.network(),0);
 });
+
+test('S9 trace retains every authoritative ID once, the 30 S8 IDs, and proof for any accepted row',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const spec='work/base-remaster/br-c-functional-analysis/';
+  const read=file=>readFileSync(productFile(spec+file),'utf8');
+  const ids=text=>[...text.matchAll(/^\| (F\d\d-\d\d) \|/gm)].map(m=>m[1]);
+  const asis=ids(read('ASIS-FEATURE-MAP.md'));
+  assert.equal(asis.length,247);assert.equal(new Set(asis).size,247);
+  assert.deepEqual(ids(read('AR-FEATURE-OWNERSHIP.md')).sort(),[...asis].sort());
+  const rows=read('AR-EQ-TRACE.tsv').trimEnd().split('\n').slice(1).map(l=>l.split('\t'));
+  assert.equal(rows.length,247);
+  assert.deepEqual(rows.map(r=>r[0]).sort(),[...asis].sort());
+  const s8=ids(read('AR-U01-U03-P03-HANDOFF.md'));
+  assert.equal(s8.length,30);
+  assert.deepEqual([...s8].sort(),rows.filter(r=>/^(U01|U02|U03|P03)\./.test(r[3])).map(r=>r[0]).sort());
+  for(const row of rows){
+    assert.equal(row.length,11,row[0]);assert.ok(row.every(Boolean),row[0]);
+    assert.ok(['PASS','APPROVED-DIFF','FAIL','UNVERIFIED','P2-DEFERRED'].includes(row[9]),row[0]);
+    if(row[9]!=='UNVERIFIED')assert.notEqual(row[8],'—',row[0]);
+    if(row[9]==='APPROVED-DIFF')assert.notEqual(row[6],'별도 승인 차이 미기록',row[0]);
+  }
+});
