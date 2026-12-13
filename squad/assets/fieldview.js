@@ -3,7 +3,7 @@ import { ROAD } from './core.js';
 import { BIOMES } from './roster.js';
 import { maxCycle } from './store.js';
 import { questInfo, notesInfo, QUEST } from './quest.js';
-import { choose, labInfo, labOpen, LAB_OPEN } from './lab.js';
+import { labInfo, labOpen, LAB_OPEN } from './lab.js';
 import { newsText } from './village.js';
 import { DECO_BY_ID, dawnMap } from './deco.js';
 import { BIOME, SHEETS } from './pix/art.js';
@@ -70,7 +70,7 @@ function regionTile(i) {
   return tile;
 }
 
-export function createFieldView({ data, save, open, startQuest, startExpedition, sfx, toast }) {
+export function createFieldView({ data, village, open, startQuest, startExpedition, sfx, toast }) {
   const $ = (id) => document.getElementById(id);
   const boardRegions = $('fieldQuestRegions');
   const boardList = $('fieldQuestList');
@@ -151,15 +151,15 @@ export function createFieldView({ data, save, open, startQuest, startExpedition,
         button.append(el('b', '', option.name), el('span', 'field-effect', option.text));
         if (picked) button.append(el('small', 'field-state', '✓ 선택됨'));
         button.addEventListener('click', () => {
-          const result = choose(data(), row.n, option.id);
-          if (!result?.ok) {
-            sfx.deny();
-            if (result) toast(result);
-            return;
-          }
-          save();
-          sfx.click();
-          renderLab(option.id);
+          village({ type: 'choose-research', row: row.n, id: option.id }).then((result) => {
+            if (!result.ok) {
+              if (!result.storage) sfx.deny();
+              if (result.why) toast(result.why);
+              return;
+            }
+            sfx.click();
+            renderLab(option.id);
+          });
         });
         choices.append(button);
         if (option.id === focusId) focus = button;

@@ -4,7 +4,8 @@
 import {prepareSummon} from '../domain/roster.js';
 import {planCampaignSettlement,planEndlessSettlement,planEnding} from '../domain/settlement.js';
 import {WALLET_IDS as W} from '../catalog/wallet-data.js';
-import {rosterFactsOf} from './owners.js';
+import {rosterFactsOf,narrativeCtx} from './owners.js';
+import {sceneQuery} from '../domain/scene.js';
 import {defaults} from '../store.js';
 import {walletPort,SUPPLY_EMPTY} from './game.js';
 
@@ -14,7 +15,7 @@ export const UI_OWNER_COMMANDS=Object.freeze({
   M02:Object.freeze(['raise-upgrade','raise-final','raise-lead','raise-star','buy-pack','summon','give-pick',
     'set-lead','toggle-support','buy-slot','set-ammo','set-gun']),
   M03:Object.freeze(['recruit','gear','hire-unit','promote','train','craft-kit','equip-kit','build-facility',
-    'repair-pay','auto','hire']),
+    'repair-pay','auto','hire','direct-cons','sync-defense']),
   M05:Object.freeze(['buy-decor','place-decor','unplace-decor','dispatch','choose-research']),
   N01:Object.freeze(['start-scene','replay-scene','advance-scene','choose-scene','skip-scene','complete-scene']),
   N02:Object.freeze(['tap-plaza','answer-camp']),
@@ -29,6 +30,8 @@ const SETTINGS_KEYS=new Set(Object.keys(defaults().set));
 const CODEX_KINDS=new Set(['foe','unit','hero','biome']);
 const uint32=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 
+/** N01 read model over one game (queue head, active session, past list). */
+export const sceneNow=(catalog,g)=>sceneQuery(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog);
 export function createCommands({catalog}){
   const handlers={
     /** Player owner command (whitelisted). */
@@ -110,6 +113,29 @@ export function createCommands({catalog}){
     'run.discard'(tx,{runId,source}){
       if(typeof runId!=='string'||!RUN_SOURCES.includes(source))return reject('INVALID_INPUT');
       return {commit:'clear',target:{runId,source},value:{runId}};
+    },
+    /** N01: queue the scenes due at a trigger point (legacy dueScenes order + C01). */
+    'scene.enqueue'(tx,{where}){
+      if(!record(where))return reject('INVALID_INPUT');
+      const r=tx.run('N01',{type:'enqueue-scenes',where,continuation:null},{internal:true});
+      return {value:{continuation:r?.continuation??null,nextId:sceneNow(catalog,tx.game).nextId}};
+    },
+    /** N01: close the shown scene in one transaction (read to the end, or skipped). */
+    'scene.finish'(tx,{id,sessionId,read}){
+      const a=tx.game.app.sceneSession;
+      if(!a||a.occurrenceId!==id||a.sessionId!==sessionId||typeof read!=='boolean')return reject('STALE_SCENE');
+      let continuation=null;
+      if(read){
+        for(let c=a.cursor;c<a.frames.length;c++)tx.run('N01',{type:'advance-scene',id,sessionId,cursor:c});
+        continuation=tx.run('N01',{type:'complete-scene',id,sessionId,cursor:a.frames.length})?.continuation??null;
+      }else{
+        for(let guard=0;tx.game.app.sceneSession&&guard<=a.frames.length;guard++){
+          const s=tx.game.app.sceneSession;
+          continuation=tx.run('N01',{type:'skip-scene',id,sessionId,cursor:s.cursor})?.continuation??null;
+        }
+        if(tx.game.app.sceneSession)return reject('CHOICE_REQUIRED');
+      }
+      return {value:{continuation,nextId:sceneNow(catalog,tx.game).nextId}};
     },
     'progress.resumed'(tx){tx.editProgress(p=>{p.stats.resumes++;});return {};},
     /** S04 direct defense / repair terminal (no resumable battle): one CAS. */

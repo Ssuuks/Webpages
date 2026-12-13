@@ -15,7 +15,7 @@ import {walletPort} from './game.js';
 const copy=structuredClone;
 const MAX_STEPS=512;
 export class StepError extends Error{
-  constructor(code,owner,command){super(code);this.name='StepError';this.code=code;this.owner=owner;this.command=command;}
+  constructor(code,owner,command,why){super(code);this.name='StepError';this.code=code;this.owner=owner;this.command=command;if(why)this.why=why;}
 }
 /** M02 progress/village facts derived from the provisional candidate. */
 export function rosterFactsOf(game){
@@ -25,7 +25,7 @@ export function rosterFactsOf(game){
 }
 export const narrativeCtx=(catalog,g,extra={})=>({progress:g.progress,roster:g.roster,defense:g.defense,village:g.village,
   relationship:g.relationship,scene:g.scene,wallet:walletPort(catalog,g.wallet),receipt:false,...extra});
-const fail=(r,owner,command)=>{throw new StepError(r?.code??r?.error?.code??'REJECTED',owner,command);};
+const fail=(r,owner,command)=>{const why=r?.why??r?.error?.why;throw new StepError(r?.code??r?.error?.code??'REJECTED',owner,command,typeof why==='string'?why:undefined);};
 const validProgress=p=>p&&typeof p==='object'&&p.endless&&p.stats&&p.cyc&&Number.isSafeInteger(p.maxL);
 
 /** Run one owner command against `g` (mutable working copy of frozen parts). */

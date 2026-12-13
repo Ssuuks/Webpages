@@ -66,6 +66,32 @@ export function clearRaidSettlement(id){
   try{localStorage.removeItem(RAID_SETTLEMENT_KEY);}catch{/* receipt prevents replay */}
 }
 
+// AR-I-A01 direct defense / repair outbox (v2). Not canonical state: it only
+// keeps the terminal facts of a finished S04 battle until the app commits
+// them once (command id raid:<id>). The receipt, not this outbox, prevents replay.
+const RAID_OUTBOX_KEY='squad.raid.result.v2';
+const unitRoll=x=>Number.isFinite(x)&&x>=0&&x<1;
+export function validRaidOutbox(p){
+  return !!p&&p.v===2&&typeof p.id==='string'&&!!p.id&&!!p.facts&&typeof p.facts==='object'&&p.facts.runId===p.id&&
+    !!p.rec&&typeof p.rec==='object'&&typeof p.lead==='string'&&typeof p.scar==='string'&&
+    Number.isSafeInteger(p.sleep)&&p.sleep>=0&&Array.isArray(p.rolls)&&p.rolls.length===2&&p.rolls.every(unitRoll);
+}
+export function loadRaidOutbox(ls=globalThis.localStorage){
+  try{const p=JSON.parse(ls.getItem(RAID_OUTBOX_KEY));return validRaidOutbox(p)?p:null;}catch{return null;}
+}
+/** Keep one pending terminal. A different pending one must be committed first (caller). */
+export function stageRaidOutbox(p,ls=globalThis.localStorage){
+  if(!validRaidOutbox(p))return false;
+  const old=loadRaidOutbox(ls);
+  if(old&&old.id!==p.id)return false;
+  if(old)return true;
+  try{ls.setItem(RAID_OUTBOX_KEY,JSON.stringify(p));return true;}catch{return false;}
+}
+export function clearRaidOutbox(id,ls=globalThis.localStorage){
+  if(loadRaidOutbox(ls)?.id!==id)return;
+  try{ls.removeItem(RAID_OUTBOX_KEY);}catch{/* receipt prevents replay */}
+}
+
 /* The same origin lock protects ownership, checkpoint writes (including synchronous pagehide)
    and explicit settlement/restart. Retain it only while an actual battle owns the slot. */
 export function createRunWriter({locks, onBlocked, memoryOnly=()=>false}) {

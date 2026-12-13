@@ -3,7 +3,7 @@
 import { buildRaid, newRaid, raidL } from './core.js';
 import { WHO, RAID_LINES } from './story.js';
 import { GUARD, BLUEPRINTS, guardOn, guardReady, baseB, raidDue } from './guard.js';
-import { DEF, FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, needRepair, repairCost, repair, repairRun, syncDefense } from './defense.js';
+import { DEF, FACS, FAC, facLv, scarred, facSlots, facCount, facCost, facUnlocked, needRepair, repairCost, repairRun, syncDefense } from './defense.js';
 import { defenseBadge } from './settlementart.js';
 import { FACILITY_UNLOCK, FACILITY_BP } from './facilities.js';
 import { facilityRaster } from './pix/townprops.js';
@@ -12,7 +12,7 @@ import { rasterCanvas } from './pix/atlas.js';
 const $ = (id) => document.getElementById(id);
 
 export function createFortView(ctx) {
-  /* ctx: { data(), save(), sfx, toast(t, ms), open(mode, screenId), goTitle(), start(level, state, meta), compact(n) } */
+  /* ctx: { data(), defense(command) → M03 명령, purchaseFacility(id, lv), sfx, toast(t, ms), open(mode, screenId), goTitle(), start(level, state, meta), compact(n) } */
   const D = () => ctx.data();
   const line = (el, L) => {
     el.textContent = '';
@@ -75,17 +75,18 @@ export function createFortView(ctx) {
     }catch(error){ctx.sfx.deny();ctx.toast('저장 상태를 확인한 뒤 다시 시도해 주세요.',2200);console.error('facility purchase',error);}
     finally{purchasing=false;render();}
   }
+  /* AR-I-A01: 수리 비용 · 결과는 M03 명령이 확정한 뒤에만 보인다 */
   function act(res, okText) {
-    if (!res.ok) { ctx.sfx.deny(); if (res.why) ctx.toast(res.why, 2200); return; }
+    if (!res.ok) { if (!res.storage) ctx.sfx.deny(); if (res.why) ctx.toast(res.why, 2200); return; }
     ctx.sfx.coin();
-    ctx.save();
     if (okText) ctx.toast(okText, 1800);
     render();
   }
 
   function open(from = 'title') {
     const d = D();
-    syncDefense(d);
+    /* 시설 설정이 바뀌었을 때만 M03이 맞춘다(화면은 진행을 직접 고치지 않는다) */
+    if (syncDefense(structuredClone(d))) ctx.defense({ type: 'sync-defense' }).then(() => render());
     $('ftBack').dataset.back = from === 'raid' ? 'raid' : 'title';
     $('ftBack').textContent = from === 'raid' ? '브리핑으로' : '마을로';
     ctx.sfx.click();
@@ -123,7 +124,13 @@ export function createFortView(ctx) {
       pay.append(quote);
       const short = missing(d, rc);
       pay.disabled = !!short;
-      pay.addEventListener('click', () => { const r = repair(D(), 'pay'); act(r, r.ok ? fixedText(r) : ''); });
+      pay.addEventListener('click', () => {
+        const f = D().fort;
+        ctx.defense({ type: 'repair-pay', scar: f.scar[0] ?? '', sleep: f.sleep }).then((res) => {
+          const r = res.ok ? { ok: true, ...(res.value?.outcome || {}) } : res;
+          act(r, r.ok ? fixedText(r) : '');
+        });
+      });
       const run = document.createElement('button');
       run.className = 'btn';
       run.textContent = '복구 의뢰 · 무료';

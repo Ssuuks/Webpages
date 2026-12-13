@@ -126,7 +126,7 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     const tx=makeTx(game);
     let plan;
     try{plan=handler(tx,cmd)??{};}
-    catch(e){if(e instanceof StepError)return {ok:false,code:e.code,owner:e.owner};throw e;}
+    catch(e){if(e instanceof StepError)return {ok:false,code:e.code,owner:e.owner,...(e.why?{why:e.why}:{})};throw e;}
     if(plan.ok===false)return plan;
     const commit=plan.commit??'update';
     if(commit==='none')return {ok:true,value:plan.value??null};
@@ -152,7 +152,7 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     const tx=makeTx(game);
     let plan;
     try{plan=settler(tx,structuredClone(a.payload))??{};}
-    catch(e){if(e instanceof StepError)return {ok:false,code:e.code,owner:e.owner,pending:true};throw e;}
+    catch(e){if(e instanceof StepError)return {ok:false,code:e.code,owner:e.owner,...(e.why?{why:e.why}:{}),pending:true};throw e;}
     if(plan.ok===false)return {...plan,pending:true};
     const {candidate,events}=seal(tx,a.cmdId);
     const r=await repo.settle(token,{runId:a.runId,source:a.source,cmdId:a.cmdId,game:candidate});

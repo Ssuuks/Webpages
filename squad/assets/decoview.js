@@ -1,6 +1,6 @@
 /* 꾸미기 · 생활 시설 · 상점 화면(7-U1) — 셈은 deco.js, 저장은 엔진 함수에 맡긴다. */
 import { BUILDINGS } from './town.js';
-import { buy, decoInfo, joyInfo, place, unplace } from './deco.js';
+import { decoInfo, joyInfo } from './deco.js';
 import { decoRaster } from './pix/townprops.js';
 
 const el = (tag, cls, text) => {
@@ -88,10 +88,11 @@ export function createDecoView(ctx) {
       button.setAttribute('aria-label', (item ? item.name : '꾸미기') + ' 칸에서 빼기');
       button.prepend(preview(id));
       button.addEventListener('click', () => {
-        const result = unplace(d, target, rawIndex);
-        if (!result.ok) { ctx.sfx.deny(); return; }
-        selected = '';
-        ctx.sfx.click(); ctx.save(); render();
+        ctx.village({ type: 'unplace-decor', building: target, index: rawIndex, expectedId: id }).then((result) => {
+          if (!result.ok) { if (!result.storage) ctx.sfx.deny(); return; }
+          selected = '';
+          ctx.sfx.click(); render();
+        });
       });
       slots.append(button);
     });
@@ -102,10 +103,11 @@ export function createDecoView(ctx) {
       button.type = 'button';
       button.disabled = !free || available <= 0;
       button.addEventListener('click', () => {
-        const result = place(d, target, selected);
-        if (!result.ok) { ctx.sfx.deny(); if (result.why) ctx.toast(result.why); return; }
-        selected = '';
-        ctx.sfx.click(); ctx.save(); render();
+        ctx.village({ type: 'place-decor', building: target, id: selected }).then((result) => {
+          if (!result.ok) { if (!result.storage) ctx.sfx.deny(); if (result.why) ctx.toast(result.why); return; }
+          selected = '';
+          ctx.sfx.click(); render();
+        });
       });
       slots.append(button);
     }
@@ -141,9 +143,11 @@ export function createDecoView(ctx) {
       button.type = 'button';
       button.disabled = !shop.open || item.n >= item.max;
       button.addEventListener('click', () => {
-        const result = buy(d, item.id);
-        if (!result.ok) { ctx.sfx.deny(); if (result.why) ctx.toast(result.why); return; }
-        ctx.sfx.buy(); ctx.save(); ctx.toast(item.name + '을 샀어요'); render();
+        /* 재고(가진 개수)를 함께 보내 두 번 눌러도 한 번만 산다 */
+        ctx.village({ type: 'buy-decor', id: item.id, expectedCount: item.n }).then((result) => {
+          if (!result.ok) { if (!result.storage) ctx.sfx.deny(); if (result.why) ctx.toast(result.why); return; }
+          ctx.sfx.buy(); ctx.toast(item.name + '을 샀어요'); render();
+        });
       });
       row.append(preview(item.id), detail, button);
       shopList.append(row);

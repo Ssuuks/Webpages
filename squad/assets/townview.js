@@ -187,11 +187,15 @@ export function createTownView({ root, host, onOpen, onVisit, onCamp, onNewsClos
   function speak(id) {
     const visit = visits.find((v) => v.id === id);
     if (!visit) return;
-    const reply = visit.tapped ? visit : onVisit(id);
-    if (!visit.tapped && !reply.ok) return;
-    const line = reply.line || '오늘 이야기를 나눴어요.';
-    const reward = !visit.tapped && reply.gain > 0 ? `\n인연 +${reply.gain}` : '';
-    world.sayVisitor(id, `${MATES[id].name}\n${line}${reward}`);
+    const say = (reply) => {
+      if (!visit.tapped && !reply?.ok) return;
+      const line = reply.line || '오늘 이야기를 나눴어요.';
+      const reward = !visit.tapped && reply.gain > 0 ? `\n인연 +${reply.gain}` : '';
+      world.sayVisitor(id, `${MATES[id].name}\n${line}${reward}`);
+    };
+    // A01: a new talk is confirmed by the app first (onVisit may return a Promise).
+    if (visit.tapped) say(visit);
+    else Promise.resolve(onVisit(id)).then(say, () => {});
   }
   function renderVisits(who) {
     visits = who.map((visit) => ({ ...visit, location: BUILDINGS.find((b) => b.id === visit.spot)?.name || '광장' }));
