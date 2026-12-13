@@ -19,7 +19,7 @@
 | AR-I-G03 | 방어전·전선·시설 효과/파손 ledger; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 완료 — S1 #348 머지, 독립 GO | [S1 인수](work/base-remaster/br-c-functional-analysis/AR-G01-G03-HANDOFF.md) |
 | AR-I-M01 | 진행·별·기록·정산 | 엔진 | M04/M02, G01~03 결과 계약 | 완료 — S3 #353 머지 | [S3 인수](work/base-remaster/br-c-functional-analysis/AR-M01-M03-HANDOFF.md) |
 | AR-I-M03 | 방어 관리·경보·자동/위임·시설/수비대 | 엔진 | M04/C01, G03 결과 계약 | 완료 — S3 #353 머지 | [S3 인수](work/base-remaster/br-c-functional-analysis/AR-M01-M03-HANDOFF.md) |
-| AR-I-M05 | 마을·시간·파견·의뢰·연구·꾸미기 | 엔진 | M04/M02/M03 query 계약 | S4 구현 후보 — 사용자 승인 의뢰 재설계 반영, 독립 검증 대기 | [S4 인수](work/base-remaster/br-c-functional-analysis/AR-M05-HANDOFF.md) |
+| AR-I-M05 | 마을·시간·파견·의뢰·연구·꾸미기 | 엔진 | M04/M02/M03 query 계약 | S4 — #355 독립 검증 및 L35 P1 수정, 최종 CI 후 머지; N01~03/A01 인수 계약 확정 | [S4 인수](work/base-remaster/br-c-functional-analysis/AR-M05-HANDOFF.md) |
 | AR-I-N01 | 장면·occurrence·선택·재열람 | 엔진 | C01/M01 query 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 N01 |
 | AR-I-N02 | 인연·모닥불·관계 트리거 | 엔진 | M02/M05 query 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 N02 |
 | AR-I-N03 | 알림·읽음·정산 receipt projection | 엔진 | M01/M02/N01 event 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 N03 |
