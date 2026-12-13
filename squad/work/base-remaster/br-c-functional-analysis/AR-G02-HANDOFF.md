@@ -11,7 +11,7 @@
 - endlessOptionsFromRoster(M02, admission): 시작/화력/영웅·지원·탄종(소유 cure, 엔진 execute)·총·공명·최종 강화/시작 방호. 승인된 admission은 실제 보급 적용 start, 전체 판내 탄 후보(기본 AMMO_IDS2)와 별 권리, 유물/학습/해금 제공. 영구 M02 소비 연결은 A01, 상세 kit/stat/cooldown/coinPct는 A01/AR-EQ; 기존 실제 제품 경로 불변.
 
 ## FUT 의사결정 (현행 잠정값 유지; 승인 전 구현 금지)
-- 불굴: 출격 1회 전멸 시 20명, 마지막 응급: 논리 구간 1회 전멸 시 10명, 수혈: 구간 1회 9명 이하에서 15명. 명부 우선 회복 후 부족분 증원 허용, 순서 마지막 응급→불굴→수혈, arena/reload는 초기화 아님. 고성장 구간에서 10~20명은 화력 급락으로 보험 가치가 작다. 권고 A: 불굴은 기존 역할대로 구간 기준 B(k) 100%의 최소 복구(출격 1회), 마지막 응급 B(k) 50%(구간 1회), 수혈은 실제 구간 시작 병력 50% 미만에서 부족분 일부(구간 1회)로 전멸과 구분; 현재 병력/바닥선/실제 시작/peak/회복 명부 분리, 회복 가능한 명부 우선·증원 상한과 특수병 자동 복귀 금지, 전멸 보호 우선순위 유지. 동적 비율·명부/중복 조건에 새 엔진 규칙 필요할 수 있어 사용자 승인 후 별도 CD 구현. 대안 B 현행 고정량 유지/수치만 CD-BAL(후반 보험 가치 낮음). A 승인 없이는 현행 유지.
+- 불굴: 출격 1회 전멸 시 20명, 마지막 응급: 논리 구간 1회 전멸 시 10명, 수혈: 구간 1회 9명 이하에서 15명. 명부 우선 회복 후 부족분 증원 허용, 순서 마지막 응급→불굴→수혈, arena/reload는 초기화 아님. 고성장 구간에서 10~20명은 화력 급락으로 보험 가치가 작다. 권고 A: 불굴은 기존 역할대로 기존 구간 바닥선 segFloor(k) 100%의 복구(출격 1회), 마지막 응급 바닥선 50%(구간 1회). 1구간은 실제 시작 병력으로 대체(제안). B(k)는 바닥선×1.5인 별도 생성 기준이므로 혼용하지 않음, 수혈은 실제 구간 시작 병력 50% 미만에서 부족분 일부(구간 1회)로 전멸과 구분; 현재 병력/바닥선/실제 시작/peak/회복 명부 분리, 회복 가능한 명부 우선·증원 상한과 특수병 자동 복귀 금지, 전멸 보호 우선순위 유지. 동적 비율·명부/중복 조건에 새 엔진 규칙 필요할 수 있어 사용자 승인 후 별도 CD 구현. 대안 B 현행 고정량 유지/수치만 CD-BAL(후반 보험 가치 낮음). A 승인 없이는 현행 유지.
 - 공명기: 현행 본대·공격 특수병 적중 12% → 공격력 30% 반경 1.5 광역, 같은 대상 0.6초 제한·공격당 1회. 원본 시너지·폭발·톱날 피해 ×1.3은 조합을 노린 전문 유물, 원천 구분/오폭/재귀/중복 제한 필요. 권고: 현행 유지(범용 유물), 조합 특화가 필요하다는 사용자 결정 시 원본 방향의 원천별 강화(일반 공격에 미적용, 후속 재귀 금지, 적 대상만) 별도 승인/실측. 새 공통 규칙 및 최종 수치 CD-BAL 전 임의 변경 금지.
 - 진격 북 drum, 폭약 배낭 charge, 사다리 ladder: ENDLESS_DEFERRED_RELICS/RELIC_CUT 유지. 기존 소유/해금 목록 삭제하지 않음, 현재 개편 판 신규 공급 제외. 이유: CD에서 기존 행동 원천·공급을 보류했으므로 효과를 임의 복원하면 승인 밖 전투/경로 변경. FOE §5.4: 기존 12행 인수, 신규 배치 미승인; ST-03R/SCENARIO→BR10/AP/U02.
 
@@ -20,7 +20,7 @@
 |---|---|---|
 | F10-01/03/04 | core.buildSegment, modeNewEndless/modeNextSegment, endlessSession | multi-seed/실제 road→boss→offer→restore→road, terminal; 증거 부족(미실행) |
 | F11-01~05/07 | modeMakeOffer3/modeRelicOfferB/modePickCardB/modeRerollCards/modeTrimB/modeStartSegmentB, planEndlessLoadout | 기존 E07 + 신규 stale/구간·arena stamp/roster, 보류 유물; 증거 부족 |
-| F11-06 | modeMutRoll/modeMutSeg, 기존 catalog | 다중 시드 및 기존 회귀; 정확한 mutation 차등은 독립 검토 필요 |
+| F11-06 | modeMutRoll/modeMutSeg, 기존 catalog | 다중 시드 대왕 정책(유물/변이/재굴림/다음 구간 공급) 및 기존 회귀; 고정 oracle 차등은 독립 검토 필요 |
 | #262/ledger | recordEndlessBoss/creditEndlessBoss/endlessSettlementFacts, main.abandonRun | 신규 immutable ledger/abort restore, 기존 S05/S06; 증거 부족 |
 | FUT 두 건 | 위 사용자 결정 제안, 현행 유지 | 승인 전 기능 변경 금지; CD-BAL/별도 승인 정상 이관 |
 | M01/M03/A01/P02 | 위 결과·입력 및 영구 owner | 정상 이관 |

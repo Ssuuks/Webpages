@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {newEndless,buildSegment,segCoins,segInfo,relicFits} from '../../assets/core.js';
+import {newEndless,buildSegment,segCoins,segInfo,relicFits,finishEndlessModePolicy,pickCard,rerollCards} from '../../assets/core.js';
 import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {campaignBotInput} from '../../assets/battle/campaign-view.js';
@@ -67,4 +67,19 @@ test('G02 actual loss through gate, immutable terminal clock and JSON restore',(
   for(let i=0;i<90;i++)p.step({tx:0});assert.deepEqual(p.settlementFacts(),f);
   const q=makeEndlessProduct({content,checkpoint:clone(p.checkpoint()),runId:'g02-loss'});
   assert.deepEqual(q.settlementFacts(),f);
+});
+
+test('G02 multi-seed king policy: relic offer, mutation, reroll, choice and segment supply deterministic',()=>{
+  for(const seed of [17,531,909]){
+    const a=newEndless({seed,start:500,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost'],
+      relicsOpen:['boots','cryo','guard','ward'],supply:{legend:true}});
+    a.endless.seg=6;a.endless.bosses=5;a.params.tag='super';
+    const b=structuredClone(a),boss={x:0,z:a.arenaZ,t:10,touch:false};
+    finishEndlessModePolicy(a,boss);finishEndlessModePolicy(b,boss);
+    assert.deepEqual(a,b);assert.equal(a.endless.bosses,6);assert.equal(a.endless.mut.length,1);
+    assert.ok(a.endless.offer.every(c=>c.k==='relic'));assert.equal(a.endless.trimAt,6);
+    assert.equal(rerollCards(a),true);assert.equal(rerollCards(b),true);assert.deepEqual(a,b);
+    for(let i=0;i<5&&a.endless.offer;i++){assert.equal(pickCard(a,0),true);assert.equal(pickCard(b,0),true);assert.deepEqual(a,b);}
+    assert.equal(a.endless.seg,7);assert.equal(a.endless.relics.length,1);assert.equal(a.endless.n0,a.squad.n);
+  }
 });
