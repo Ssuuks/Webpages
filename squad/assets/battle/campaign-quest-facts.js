@@ -1,7 +1,18 @@
 // Read-only campaign terminal facts for quests, shared by G01/M01/M05.
 // No runtime state, RNG, source-attribution requirement or save changes.
 const count=n=>Number.isSafeInteger(n)&&n>=0;
-export function questFactsFromBattle(result,rewardInfo){
+const numeric=n=>Number.isFinite(n)&&n>=0;
+const map=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const sum=(o,match)=>Object.entries(o).reduce((n,[id,v])=>n+(match(id)?v:0),0);
+const boss=id=>id.startsWith('bboss:');
+const foe=id=>id.startsWith('bfoe:');
+const special=role=>role.startsWith('special:');
+const companion=role=>role.startsWith('hero:')||role.startsWith('support:');
+function rolesTotal(roles,roleMatch,targetMatch){
+  if(!map(roles)||!Object.values(roles).every(x=>map(x)&&Object.values(x).every(numeric)))return undefined;
+  return Object.entries(roles).reduce((n,[role,targets])=>n+(roleMatch(role)?sum(targets,targetMatch):0),0);
+}
+export function questFactsFromBattle(result,rewardInfo,{heroUses}={}){
   if(!result||!['won','lost','aborted'].includes(result.outcome))throw new TypeError('Terminal result required');
   const receipts=result.stats?.rewards??[],luck=[0,0,0,0];
   let treasure=0,treasureKnown=true;
@@ -18,7 +29,30 @@ export function questFactsFromBattle(result,rewardInfo){
   const byDef=result.kills?.byDef;
   const kills=byDef&&Object.values(byDef).every(count)?
     Object.entries(byDef).reduce((n,[id,v])=>n+(id.startsWith('bfoe:')?v:0),0):undefined;
+  const a=result.stats?.activity,t=result.troops;
+  const loss=t?.byCause;
+  const lossesByCause=map(loss)&&Object.values(loss).every(x=>map(x)&&count(x.lost))?
+    Object.freeze(Object.fromEntries(Object.entries(loss).map(([k,v])=>[k,v.lost]))):undefined;
+  const damage=result.contributions?.byRole;
+  const bossDamage=rolesTotal(damage,()=>true,boss);
+  const specialBossDamage=rolesTotal(damage,special,boss);
+  const companionBossDamage=rolesTotal(damage,companion,boss);
+  const specialKills=rolesTotal(result.stats?.kills,special,foe);
+  const validTargets=map(byDef)&&Object.values(byDef).every(count);
+  const metrics={
+    ...(count(heroUses)?{heroUses}:{}),
+    ...(count(a?.spUp)?{specialUp:a.spUp}:{}),
+    ...(count(t?.healed)?{healed:t.healed}:{}),
+    ...(count(loss?.gate?.gained)?{gateGain:loss.gate.gained}:map(loss)&&!Object.hasOwn(loss,'gate')?{gateGain:0}:{}),
+    ...(validTargets?{drums:sum(byDef,id=>['bprop:drum','bprop:roll','bfoe:rolling-drum'].includes(id)),
+      walls:sum(byDef,id=>['bprop:wall','bprop:door','bprop:shutter'].includes(id))}:{}),
+    ...(count(specialKills)?{specialKills}:{}),
+    ...(numeric(specialBossDamage)?{specialBossDamage}:{}),
+    ...(numeric(companionBossDamage)?{companionBossDamage}:{}),
+    ...(numeric(bossDamage)&&bossDamage>0&&numeric(specialBossDamage)&&numeric(companionBossDamage)?
+      {teamBossShare:(specialBossDamage+companionBossDamage)/bossDamage}:{}),
+  };
   return Object.freeze({end:result.troops?.end,peak:result.troops?.peak,
     specials:result.specials?.length,flips:result.stats?.activity?.flips,crates:receipts.length,
-    luck:Object.freeze(luck),...(treasureKnown?{treasure}:{}),...(count(kills)?{kills}:{})});
+    luck:Object.freeze(luck),...(treasureKnown?{treasure}:{}),...(count(kills)?{kills}:{}),...metrics,...(lossesByCause?{lossesByCause}:{})});
 }
