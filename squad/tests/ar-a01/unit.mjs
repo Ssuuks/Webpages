@@ -442,3 +442,18 @@ test('a replaced scene never leaves an unfinishable save-retry overlay or calls 
   assert.equal(app.game().app.sceneSession,null);
   assert.equal(app.game().app.sceneRoute,null);
 });
+
+test('product retries only the failed scene route acknowledgement and opens later scenes',async()=>{
+  const {execFileSync}=await import('node:child_process');
+  const {mkdtempSync,rmSync}=await import('node:fs');
+  const {tmpdir}=await import('node:os');
+  const {join}=await import('node:path');
+  const dir=mkdtempSync(join(tmpdir(),'a01-route-'));
+  try{
+    for(const mode of ['card','ending']){
+      const out=execFileSync(process.execPath,[new URL('./scene-route-fault-phase.mjs',import.meta.url).pathname,join(dir,mode),mode],
+        {encoding:'utf8',timeout:18000});
+      assert.match(out,new RegExp('PASS '+mode));
+    }
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});

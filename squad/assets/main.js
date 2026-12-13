@@ -107,7 +107,12 @@ app.subscribe(({ why }) => {
 function onAppChange(why) {
   if (typeof applySettings === 'function') try { applySettings(); } catch { /* 부팅 중 */ }
   if (why === 'save-failed') { if (mode === 'title') renderTitle(); return; }
-  if (why === 'restore') story.resetView();
+  if (why === 'restore') {
+    story.resetView();
+    presentedSceneRouteId=null;
+    if(sceneRouteRetryId)$('scrNotice').hidden=true;
+    sceneRouteRetryId=null;
+  }
   if (why === 'takeover' || why === 'restore') reconcileBoot().then(() => { if (mode === 'title') renderTitle(); });
   if (['remote', 'lost-writer', 'stale', 'takeover', 'restore'].includes(why)) {
     if (ownedRunId && app.readOnly && ['play', 'pause', 'pick', 'card'].includes(mode)) {
@@ -131,7 +136,7 @@ function offerTakeover() {
   if (takeoverAsked) return;
   takeoverAsked = true;
   notice('다른 탭에서 열려 있어요', '진행은 한 번에 한 탭에서만 저장돼요. 이 탭에서 계속하면 다른 탭은 저장을 멈추고 읽기만 해요.', [
-    { label: '이 탭에서 계속하기', primary: true, fn: async () => { takeoverAsked = false; const r = await app.takeover(); toast(r.ok ? '이 탭에서 이어서 저장해요.' : storageText(r.code), 2600); if (mode === 'title') renderTitle(); } },
+    { label: '이 탭에서 계속하기', primary: true, fn: async () => { takeoverAsked = false; const r = await app.takeover(); toast(r.ok ? '이 탭에서 이어서 저장해요.' : storageText(r.code), 2600); if (mode === 'title') renderTitle(); if(r.ok&&app.game().app.sceneRoute)continueSceneRoute(); } },
     { label: '닫기', fn: () => { takeoverAsked = false; } },
   ]);
 }
@@ -378,7 +383,7 @@ window.addEventListener('popstate', () => {
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
   if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
-  if (!$('scrNotice').hidden) { if(!terminalRetry&&!pendingRaidResult())$('scrNotice').hidden = true; armHistory(); return; }
+  if (!$('scrNotice').hidden) { if(!terminalRetry&&!pendingRaidResult()&&!sceneRouteRetryId)$('scrNotice').hidden = true; armHistory(); return; }
   if (mode === 'play' || mode === 'pick') { pause(); armHistory(); return; }
   if (mode === 'card' && !$('cardQuestBack').hidden) {
     $('cardQuestBack').click();
@@ -899,32 +904,53 @@ async function dismissTownNews() {
   return showTownNews();
 }
 let renderingSceneRoute = false;
+let presentedSceneRouteId = null, sceneRouteRetryId = null;
+function offerSceneRouteRetry(id,fallback) {
+  if(app.game().app.sceneRoute?.id!==id)return;
+  if(app.readOnly){offerTakeover();return;}
+  sceneRouteRetryId=id;
+  notice('이야기 진행을 아직 저장하지 못했어요',
+    '장면은 끝났어요. 다시 저장하면 장면을 다시 보지 않고 계속할 수 있어요.',[
+      {label:'다시 저장',primary:true,fn:()=>continueSceneRoute(fallback)},
+    ]);
+  armHistory();
+}
 function continueSceneRoute(fallback) {
   const pending=app.game().app.sceneRoute;
-  if(!pending||renderingSceneRoute)return false;
+  if(!pending)return false;
+  if(renderingSceneRoute)return true;
   if(app.readOnly){offerTakeover();return true;}
+  const {route,id}=pending;
   renderingSceneRoute=true;
   (async()=>{
-    const {route,id}=pending;
-    if(route.kind==='card'){
-      if(fallback?.sceneCard?.cycle===route.cycle&&fallback.sceneCard.L===route.L)fallback();
-      else tryStart(route.L,{cycle:route.cycle,sceneRoute:true});
-      if(mode!=='card' && $('scrNotice').hidden)return;
-    } else if(route.kind==='ending-ack'){
-      if(!await openEndingScreen(route.cycle))return;
+    // An ack retry only clears the persisted marker; it never presents the
+    // card again or runs ending settlement again. A reload can present it anew.
+    if(presentedSceneRouteId!==id){
+      if(route.kind==='card'){
+        if(fallback?.sceneCard?.cycle===route.cycle&&fallback.sceneCard.L===route.L)fallback();
+        else tryStart(route.L,{cycle:route.cycle,sceneRoute:true});
+        if(mode!=='card' && $('scrNotice').hidden)return;
+      } else if(route.kind==='ending-ack'){
+        if(!await openEndingScreen(route.cycle)){offerSceneRouteRetry(id,fallback);return;}
+      }
+      if(app.game().app.sceneRoute?.id!==id)return;
+      presentedSceneRouteId=id;
     }
     const ack=await act({type:'scene.route.ack',id});
-    if(!ack.ok && ack.code!=='STALE_SCENE'){
-      toast('이야기 다음 화면을 아직 저장하지 못했어요.',3000);
+    if(!ack.ok){
+      if(ack.code!=='STALE_SCENE')offerSceneRouteRetry(id,fallback);
       return;
     }
-    // A hub is already the boot fallback. Clear its marker before the next
-    // action can enqueue a different scene (for example, the ending).
+    if(sceneRouteRetryId===id){sceneRouteRetryId=null;$('scrNotice').hidden=true;}
+    if(presentedSceneRouteId===id)presentedSceneRouteId=null;
+    // A hub is the boot fallback. Finish its saved marker before entering
+    // another story (for example, an ending after the result screen).
     if(route.kind==='hub'){
       if(fallback)fallback();
       else {renderTitle();setTimeout(nextJoinNotice,300);}
     }
-  })().catch(error=>console.warn('Scene continuation',error)).finally(()=>{renderingSceneRoute=false;});
+  })().catch(error=>{console.warn('Scene continuation',error);offerSceneRouteRetry(id,fallback);})
+    .finally(()=>{renderingSceneRoute=false;});
   return true;
 }
 function nextJoinNotice() {
@@ -1119,6 +1145,7 @@ async function startCycle(c) {
 let endingCycle = 0;
 /* 엔딩: 이야기 장면(1회차 '빈 탈' · 2회차 '폐장')을 먼저 보여 주고 엔딩 화면 */
 function openEnding(c) {
+  if(continueSceneRoute())return;
   if (story.playEnding(c, () => openEndingScreen(c))) return;
   openEndingScreen(c);
 }
@@ -1502,7 +1529,7 @@ let support = 0;        // 연패 지원 병력
 
 /* 진행 중인 판이 있으면 먼저 물어본다 */
 function tryStart(L, opts = {}) {
-  if (modalOpen()) return;
+  if (modalOpen() || (!opts.sceneRoute && continueSceneRoute())) return;
   const cyc = opts.cycle || data.cycle;
   opts = { ...opts, cycle: cyc };
   const r = pendingRun();
@@ -2913,6 +2940,7 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
 }
 
 function begin(L) {
+  if(continueSceneRoute())return;
   const record=run,screen=s;
   if(record?.mode==='raid')record.lineage=app.lineage;
   withRunSettlement(async()=>{
@@ -4565,6 +4593,7 @@ on('pSaveQuit', () => {
 });
 /* 결과 화면을 나갈 때: 못 본 이야기 장면(합류 · 깬 직후 · 장 끝)이 있으면 먼저 보여 주고 이어서 한다(story.playAfter — 단계 2) */
 const afterStory = (fn) => {
+  if(continueSceneRoute())return;
   if (recallDue(data)) fn = goTitle;   // 첫 승리: 회상 프롤로그를 보고 마을로(다음 판은 마을에서 — 3.6a)
   if (!story.playAfter(fn)) fn();
 };
