@@ -27,3 +27,8 @@ python .agents/skills/animated-webp-cleaner/scripts/clean.py input.gif output.we
 - 합격 조건: report의 size/프레임/duration/loop 및 lossless_pixels_verified, 연결 성분 확인. 밝은/어두운 배경의 실제 프레임과 재생을 직접 검수(머리 깜빡임/볼륨, 키색 잔상, 정체성, 소품 보존). 스무딩은 공간 처리로 시간축 flicker 제거를 보장하지 않는다. 필요한 경우 원본에서 국소 재실행하고 중첩 보정 금지.
 - 제작 manifest에 실제 파일, 원본/파생 관계, SHA, 크기/프레임/duration/loop, Skill 버전/옵션, 검수 및 제품 미적용 상태를 기록한다. ART-DELIVERY가 제품 납품/binding 정본이다. U02 전에는 제작용 후보만; READY/assetKey/binding/제품 규격 변경 금지.
 - 검증 결과는 [verification.md](references/verification.md). 원본 GIF에서 전체 파이프라인 복원은 HOLD. 픽셀 수 및 메타데이터만으로 시각 품질 합격을 선언하지 않는다.
+
+## 원본 GIF 직접 복원 후보 (사용자 시각 승인 대기)
+- `python .agents/skills/animated-webp-cleaner/scripts/recover.py input.gif candidate.webp --key-rgb 8 154 16` (키색은 실제 원본에 맞게 지정하거나 생략하여 추정).
+- 녹색 단색 배경의 불투명 원본만 대상으로, 약한 보정 35%와 강한 보정 65%를 premultiplied alpha로 합성한다. 머리 외곽 보강, 1px 알파 확장 검은색 합성 및 고립점 정리를 원본부터 실행한다. 두 중간 파일 불필요. 기존 #370 clean.py 단독 출력과 구분한다.
+- 후보는 원본 쪽지 29프레임에서 승인본 대비 외곽 합성 색 오차 약 78% 감소를 확인했다. 픽셀 동일하지 않으며 신규 후보의 사용자 승인, 다른 캐릭터 및 시간축 재생 검수는 미결이다. 승인 전까지 자동 적용 HOLD. 녹색 소품/복장·분리 소품·다른 키색 등은 별도 검토한다. 기존 채택 파일을 덮어쓰지 않는다.
