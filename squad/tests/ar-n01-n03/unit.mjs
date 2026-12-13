@@ -188,7 +188,9 @@ test('F26-03: C01 fixture choice, mandatory stop, effect step, followup and repl
   assert.equal(c.scene.queue[0].id,'narrative-scene:follow');
   scene(c,{type:'start-scene',id:'narrative-scene:follow',sessionId:'f1'},cat);
   const end=scene(c,activeCmd(c,'skip-scene'),cat);assert.deepEqual(end.continuation,{kind:'hub'});
-  const before=c.scene;scene(c,{type:'replay-scene',id,sessionId:'c2'},cat);
+  const before=c.scene;
+  assert.equal(reduceScene(c.scene,c,{type:'replay-scene',id:'missing',sessionId:'bad'},cat).ok,false);
+  scene(c,{type:'replay-scene',id,sessionId:'c2'},cat);
   assert.equal(sceneQuery(c.scene,c,cat).active.recordedChoice,'yes');
   assert.equal(reduceScene(c.scene,c,activeCmd(c,'choose-scene',{option:'yes'}),cat).ok,false);
   scene(c,activeCmd(c,'advance-scene'),cat);
@@ -206,4 +208,26 @@ test('F26-01/03: stale omit and recall are explicit candidate transitions',()=>{
   scene(c,{type:'start-scene',id:'narrative-scene:recall',sessionId:'recall'},cat);
   assert.equal(sceneQuery(c.scene,c,cat).active.frame.text,'recall');
   assert.deepEqual(scene(c,activeCmd(c,'skip-scene'),cat).continuation,{kind:'hub'});
+});
+
+test('F28-02/04: real route acknowledgement, defer, stale target and acquisition projection',()=>{
+  const c=context(1,0);
+  let s=notice(createNotice(),c,{type:'project-events',receiptId:'route1',events:[
+    entry('M02',{type:'MemberAcquired',id:'mate:fox',source:'call'}),
+    entry('N02',{type:'VillageNotice',item:{k:'joy',lv:1}})]}).notice;
+  const q=noticeQuery(s,c);
+  assert.equal(q.acquisitions[0].id,'fox');
+  assert.equal(q.head.action.destination,'town');
+  const token=q.head.token;
+  const later=notice(s,c,{type:'ack-news',token,action:{kind:'later'}});
+  assert.deepEqual(later.notice,s);assert.equal(later.already,true);
+  for(const action of [
+    {kind:'move',opened:false,destination:'town',targetId:null},
+    {kind:'move',opened:true,destination:'radio',targetId:null},
+    {kind:'move',opened:true,destination:'town',targetId:'fox'}]){
+    assert.equal(reduceNotice(s,c,{type:'ack-news',token,action}).ok,false);
+  }
+  s=notice(s,c,{type:'ack-news',token,action:{kind:'move',opened:true,destination:'town',targetId:null}}).notice;
+  assert.equal(s.news.length,0);
+  assert.equal(reduceNotice(s,c,{type:'ack-news',token}).ok,false);
 });
