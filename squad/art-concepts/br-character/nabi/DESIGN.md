@@ -20,3 +20,9 @@
 - **[V23](nabi-fullbody-v23.webp) 현재 유일한 대표 전신**. 사용자가 직접 첨부한 완료본의 디자인 톤 정비본을 최종 채택하고 실제 파일 등록. 추가 외형 재설계 종료.
 - 저채도 은회색 민트 장발·더스티 핑크 나비 장식·버건디 목도리·황갈색 롱코트·차콜 이너와 전술 바지·저격총·부츠. 나른한 표정과 자세, 소재·손상 의상 형태는 승인 원화 기준으로 보존; 향후 파생 에셋에서 임의 변경 금지. 회화적 질감, 균일한 피부, 정리된 조명과 배경을 기준으로 삼는다.
 - V15와 V07은 대안 백업, V05는 과거 채택 이력. 기존 V02 기본 초상은 U02에서 V23과 정합 및 표시 규격 검토. 기존 CG·공개 가드·REQUESTED·제품 binding 유지. 신규 제품 적용 승인 아님.
+
+## 제작용 투명 마스터 (Clean) — 2026-12-14
+
+- **후속 제작 기본 입력:** [nabi-fullbody-v23-transparent.png](nabi-fullbody-v23-transparent.png) — 사용자 채택, [manifest](manifest.json)의 `defaultGenerationReference: true` 항목.
+- **디자인 정본(Master):** [nabi-fullbody-v23.webp](nabi-fullbody-v23.webp) 불변 보존. Clean은 대표 외형의 제작용 투명 파생이며 미세 형상 차이가 있을 수 있다. 새 초상·표정·모션·스프라이트·CG 제작은 Clean에서 시작하고 세부 외형/특수 상태 정합이 필요하면 기존 승인 원화와 cast를 참조한다.
+- 기존 초상, 제품 납품 상태, 공개 조건 및 runtime binding은 변경하지 않는다. 제품용 crop/anchor/압축/실표시는 별도 검증한다.

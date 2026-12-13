@@ -13,3 +13,9 @@
 - 사용자 승인: v07 대표 전신 및 기존 기본 초상 유지. 오만한 천재의 자신만만한 송곳니 미소와 강한 첫인상 보존.
 - [v08 비교 전신](eutteum-fullbody-v08.webp): 비교 검토 이력; v07 특유의 오만한 천재 표정과 송곳니 미소가 더 명확하여 기존안 유지. 제품용/대표 참조 아님.
 - 1회 비교 및 사용자 결정 완료. 기존 공개 가드, 기술 납품 REQUESTED, 제품 binding 불변. AP1-C05 종료.
+
+## 제작용 투명 마스터 (Clean) — 2026-12-14
+
+- **후속 제작 기본 입력:** [eutteum-fullbody-v07-transparent.png](eutteum-fullbody-v07-transparent.png) — 사용자 채택, [manifest](manifest.json)의 `defaultGenerationReference: true` 항목.
+- **디자인 정본(Master):** [eutteum-fullbody-v07.webp](eutteum-fullbody-v07.webp) 불변 보존. Clean은 대표 외형의 제작용 투명 파생이며 미세 형상 차이가 있을 수 있다. 새 초상·표정·모션·스프라이트·CG 제작은 Clean에서 시작하고 세부 외형/특수 상태 정합이 필요하면 기존 승인 원화와 cast를 참조한다.
+- 기존 초상, 제품 납품 상태, 공개 조건 및 runtime binding은 변경하지 않는다. 제품용 crop/anchor/압축/실표시는 별도 검증한다.

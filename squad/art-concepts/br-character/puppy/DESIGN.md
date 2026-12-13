@@ -9,3 +9,9 @@
 - 소형 도트: 버건디 매표소 모자, 웨이브 양갈래와 분홍 리본, 버건디·크림 대비, 동전 지갑. 보리(파스텔 핑크·흰 간호복)와 딸깍(핫핑크·은회색 단발·갸루)과 구별.
 - C1-P06 L5 실제 발견 이전 외형/실루엣 공개 금지. V08은 C1 첫 발견 당시 침식 상태 연출 참고로만 사용. NPC 발견·C1 종료 후 정착·C2 전투 소유는 독립. 인연 후반 사진/일기 반전 선공개 금지; 지휘관 외형 식별 금지.
 - 기존 초상은 v04와 동일한 얼굴·헤어·모자·유니폼·밝은 표정으로 정합하므로 추가 생성/크롭 없이 재사용. `portrait.puppy.default.neutral` REQUESTED 유지. v01은 백업이며 v08 및 v01은 신규 assetKey/asset/binding 없이 제작 참조로만 보존. 제품 crop/anchor/alpha·모바일 표시 후속 검증. 런타임·해금·전투·서사 원본 변경 없음.
+
+## 제작용 투명 마스터 (Clean) — 2026-12-14
+
+- **후속 제작 기본 입력:** [puppy-fullbody-v04-transparent.png](puppy-fullbody-v04-transparent.png) — 사용자 채택, [manifest](manifest.json)의 `defaultGenerationReference: true` 항목.
+- **디자인 정본(Master):** [puppy-fullbody-v04.webp](puppy-fullbody-v04.webp) 불변 보존. Clean은 대표 외형의 제작용 투명 파생이며 미세 형상 차이가 있을 수 있다. 새 초상·표정·모션·스프라이트·CG 제작은 Clean에서 시작하고 세부 외형/특수 상태 정합이 필요하면 기존 승인 원화와 cast를 참조한다. 첫 발견 침식 상태는 기존 V08 전용 참조를 병용하며 기본 V04 Clean으로 덮어쓰지 않는다.
+- 기존 초상, 제품 납품 상태, 공개 조건 및 runtime binding은 변경하지 않는다. 제품용 crop/anchor/압축/실표시는 별도 검증한다.

@@ -9,3 +9,9 @@
 - 소형 도트: 노란 안전모/재킷·곱슬머리·큰 스패너·듬직한 체형 우선. 모루의 권투 선수 체형 및 뭉치의 주황색과 구별.
 - C1-P05 실제 발견 이전 외형 공개 금지. 기존 합류 및 뒤늦은 사고 관련 서사 공개 조건 유지.
 - 기존 `portrait.newt.default.neutral` REQUESTED 유지. 기존 초상 V02 및 V03 전신 크롭은 이력/참조로 보존. V08의 열린 눈과 복장 차이를 반영한 최신 기본 초상 크롭 및 제품 crop/anchor/alpha·표시 적합성은 U02에서 검수. 원본 수정 및 기존 CG 자동 교체 없음. 신규 assetKey/asset/binding 및 런타임 변경 없음.
+
+## 제작용 투명 마스터 (Clean) — 2026-12-14
+
+- **후속 제작 기본 입력:** [newt-fullbody-v08-transparent.png](newt-fullbody-v08-transparent.png) — 사용자 채택, [manifest](manifest.json)의 `defaultGenerationReference: true` 항목.
+- **디자인 정본(Master):** [newt-fullbody-v08.webp](newt-fullbody-v08.webp) 불변 보존. Clean은 대표 외형의 제작용 투명 파생이며 미세 형상 차이가 있을 수 있다. 새 초상·표정·모션·스프라이트·CG 제작은 Clean에서 시작하고 세부 외형/특수 상태 정합이 필요하면 기존 승인 원화와 cast를 참조한다.
+- 기존 초상, 제품 납품 상태, 공개 조건 및 runtime binding은 변경하지 않는다. 제품용 crop/anchor/압축/실표시는 별도 검증한다.
