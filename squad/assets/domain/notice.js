@@ -21,7 +21,7 @@ function snapshot(d,state){
 function cardFor(e,key){
   const fields=(source,keys)=>Object.fromEntries(keys.filter(k=>source?.[k]!==undefined).map(k=>[k,copy(source[k])]));
   switch(e.type){
-    case 'RunEnded':return {token:key,type:e.type,...fields(e,['runId','won','cycle','L','stars','coins','parts','firstClear','newAmmo','newGun','best','record','milestones','bosses','paid'])};
+    case 'RunEnded':return {token:key,type:e.type,...fields(e,['runId','won','cycle','L','stars','coins','baseCoins','joyCoins','parts','firstClear','newStars','newAmmo','newGun','perfectNew','record','bosses','prev','msMul','msEggs','msRelics','bossParts','prevT','t','opened','paid'])};
     case 'RunAbandoned':return {token:key,type:e.type,...fields(e,['runId','cycle','L','countedFailure'])};
     case 'DefenseResolved':return {token:key,type:e.type,...fields(e,['how','won','c','k','coin','parts','woke','open','loss'])};
     case 'DefenseTerminal':return {token:key,type:e.type,...fields(e,['runId','won','fix','c','k','result'])};
@@ -49,12 +49,14 @@ export function reduceNotice(state,ctx,cmd){
     case 'project-events': {
       // Atomic projection at end of provisional transaction, before CAS. Only
       // its committed snapshot may be published. A receipt is one complete batch.
-      if(ctx.internal!==true||!token(cmd.receiptId)||!Array.isArray(cmd.events)||cmd.events.some(e=>!record(e)||!token(e.type)))return reject('INVALID_EVENTS');
+      if(ctx.internal!==true||typeof cmd.receiptId!=='string'||!cmd.receiptId||cmd.receiptId.length>512||!Array.isArray(cmd.events)||cmd.events.some(x=>!record(x)||!token(x.owner)||!record(x.event)||!token(x.event.type)))return reject('INVALID_EVENTS');
       if(s.projectedReceipts.includes(cmd.receiptId))return done(null,true);
-      const news=[];
-      for(const [index,e] of cmd.events.entries()){
+      const news=[];let relevant=false;
+      for(const [index,row] of cmd.events.entries()){
+        const e=row.event;
         const key=JSON.stringify([cmd.receiptId,index]);
-        if(e.type==='MemberAcquired'){
+        if(e.type==='MemberAcquired'&&row.owner==='M02'){
+          relevant=true;
           const id=legacyMate(e.id);
           if(!id||!own(d.mates,id)||!sources.has(e.source))return reject('INVALID_ACQUISITION');
           // Legacy acquisition token is opaque, short, deterministic, and
@@ -67,17 +69,18 @@ export function reduceNotice(state,ctx,cmd){
             d.acquisitions.push({id,token:'acq:'+id,source:e.source,...origin,acknowledged:false,settled:false});
             events.push({type:'AcquisitionNoticeAdded',id:e.id,eventKey:key});
           }
-        }else if(e.type==='VillageNotice'){
+        }else if(e.type==='VillageNotice'&&['M05','N02'].includes(row.owner)){
+          relevant=true;
           if(!record(e.item)||!kinds.has(e.item.k))return reject('INVALID_NOTICE');
           news.push(copy(e.item));
         }
-        const card=cardFor(e,key);
-        if(card)s.results.push(card);
+        const card=(row.owner==='M01'&&['RunEnded','RunAbandoned','FirstEndingGift'].includes(e.type)||row.owner==='M02'&&e.type==='FirstSignal'||row.owner==='M03'&&['DefenseResolved','DefenseTerminal'].includes(e.type))?cardFor(e,key):null;
+        if(card){s.results.push(card);relevant=true;}
       }
       if(d.town.newsSerial>Number.MAX_SAFE_INTEGER-news.length)return reject('OVERFLOW');
       if(news.length)appendNews(d.town,news);
       s.results=s.results.slice(-NEWS_MAX);
-      s.projectedReceipts.push(cmd.receiptId);
+      if(relevant)s.projectedReceipts.push(cmd.receiptId);
       return done({projected:cmd.events.length});
     }
     case 'ack-acquisition': {
