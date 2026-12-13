@@ -89,7 +89,7 @@ function admitSweep(x, d, f) {
   if (x.sweep === undefined) return;
   const q = x.sweep;
   if (!q || d.move?.kind !== 'sway' || !Number.isFinite(q.min) || !Number.isFinite(q.max) ||
-      q.min < -EDGE || q.max > EDGE || q.min >= q.max ||
+      q.min < -ROAD || q.max > ROAD || q.min >= q.max ||
       x.x < q.min || x.x > q.max || !Number.isFinite(q.speed) || q.speed <= 0 ||
       q.speed > MAX_RATE || (q.dir !== -1 && q.dir !== 1)) bad(f, 'invalid bounded sweep');
 }

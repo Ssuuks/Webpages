@@ -112,6 +112,16 @@ test('F04-25 generated half-road saw remains inside its authored lane during act
   assert.deepEqual(re.checkpoint(),b.checkpoint());
   assert.ok(min>=s.xa-1e-6&&max<=s.xb+1e-6,JSON.stringify({seed:l.seed,segment:l.params.seg,authored:[s.xa,s.xb],start:s.x,observed:[min,max]}));
 });
+test('F04-25 stage admission uses the road for a saw, not the squad travel limit',()=>{
+  const level=prepareLevel(20,2);
+  const row=projected(level).props.find(p=>p.sweep?.min===-4.6);
+  assert.ok(row,'generated half sweep can extend beyond the squad-centre limit');
+  const b=battle({props:[{...row,z:8}]});
+  run(b,120);
+  const p=b.view().field.props[0];
+  assert.ok(p.x>=row.sweep.min&&p.x<=row.sweep.max);
+  assert.throws(()=>battle({props:[{...row,z:8,sweep:{...row.sweep,min:-5.1}}]}),/invalid bounded sweep/);
+});
 for(const [id,key] of [['F05-02','spit'],['F05-13','cannon']])test(id+' actual '+key+' ranged attack inflicts its own loss',()=>{
   const b=battle({foes:[foe(key,12,{hp:100000})]});
   const c=run(b,360);
