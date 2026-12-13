@@ -1,0 +1,104 @@
+{
+  "workId": "AP1-B02",
+  "character": "newt",
+  "kind": "representative-concept",
+  "baseSha": "e45070674d2224feac4899989bb760619cd93728",
+  "sourceCast": {
+    "path": "squad/work/base-remaster/cast/newt.md",
+    "blobSha": "dca7ad2c4cfff709afe6a4f3aa9fa4a87fb232a7",
+    "commitSha": "e45070674d2224feac4899989bb760619cd93728"
+  },
+  "styleReferences": [
+    "squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp",
+    "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v04.webp",
+    "squad/art-concepts/br-character/nabi/nabi-fullbody-v05.webp"
+  ],
+  "appearanceReferences": [
+    "squad/art-concepts/br-character/newt-base-v02.webp"
+  ],
+  "adoption": {
+    "status": "ADOPTED",
+    "date": "2026-12-13",
+    "revision": "v03",
+    "userDecision": "그래 이정도에서 마무리",
+    "superseded": "v01~02"
+  },
+  "sourceOriginal": {
+    "filename": "공구를 든 웃는 산업 현장 반장.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "bytes": 2094251,
+    "sha256": "8ab5a2280c4c829e767c8833e3088180937204097401ad832e4736b0e999dae1",
+    "gitBlobSha": "55f7d73d3bcf69ac7a563184c30cc6fbac829672",
+    "sourceStatus": "원본 PNG 개인 보관; repository에는 WebP와 검증 metadata만 등록"
+  },
+  "productApplied": false,
+  "visibility": "C1-P05 실제 발견 이전 외형 공개 금지. 기존 합류·사고 서사 조건 유지.",
+  "entries": [
+    {
+      "subjectId": "newt",
+      "role": "representative-fullbody",
+      "file": "newt-fullbody-v03.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "bytes": 228000,
+      "sha256": "8c513bd024686983ba86068e6c99a0ab39ccbcf4cd500e719712ede5b485268a",
+      "gitBlobSha": "000fa9a34079c618eec5115da7b5b3aace8626c4",
+      "derivedFrom": "sourceOriginal"
+    },
+    {
+      "subjectId": "newt",
+      "role": "default-dialogue-portrait",
+      "file": "newt-portrait-v03.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [
+        "portrait.newt.default.neutral"
+      ],
+      "dimensions": [
+        540,
+        820
+      ],
+      "mode": "RGB",
+      "bytes": 150610,
+      "sha256": "a689111008cebc0a3b489eeb13b17a92a178435009c9a117ab901f029fb6d80f",
+      "gitBlobSha": "fbed4f567c6c1310a01b3a2e718e9365b15cc521",
+      "derivedFrom": "sourceOriginal",
+      "crop": [
+        270,
+        0,
+        810,
+        820
+      ]
+    }
+  ],
+  "palette": {
+    "primary": "safety yellow",
+    "secondary": [
+      "orange",
+      "charcoal",
+      "earth brown"
+    ]
+  },
+  "review": {
+    "visual": "v03 사용자 채택. 기존 초상의 짧은 주황 곱슬머리와 호탕한 웃음을 유지하고 안전모·팔 수건·스패너 복원, 세이프티 옐로 중심으로 차별화. 채택 전신에서 초상 크롭; 기본 미소는 기존 초상과 일관. v03은 작업복 실루엣을 약간 슬림하게 조정.",
+    "technical": "전신 및 초상 WebP 디코딩·차원·SHA-256·Git blob SHA 확인. 제품 표시 규격 미검증."
+  },
+  "pixelFeatures": [
+    "노란 안전모",
+    "세이프티 옐로 재킷",
+    "주황색 곱슬머리",
+    "대형 스패너",
+    "팔 수건",
+    "듬직한 체형"
+  ]
+}
