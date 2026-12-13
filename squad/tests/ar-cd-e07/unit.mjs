@@ -444,3 +444,31 @@ test('E07 P1-07: snapshot authority is durable bytes, not Date.now or storage ev
     if(old)Object.defineProperty(globalThis,'localStorage',old);else delete globalThis.localStorage;
   }
 });
+
+test('body weapon restoration: all three real campaign and endless launches, crate receipt, deterministic resume',async()=>{
+  const {newEndless}=await import('../../assets/core.js');
+  const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');
+  const {bodyWeaponId}=await import('../../assets/battle/product.js');
+  for(const [weapon,id] of Object.entries({rifle:'bweapon:smg',shotgun:'bweapon:shotgun',marksman:'bweapon:rifle'})){
+    assert.equal(bodyWeaponId(weapon),id);
+    const lv=prepareLevel(1), props=[{kind:'crate',x0:-2,x1:2,z:4,hp:1,id:91,reward:{type:'coin',v:23}}];
+    const c=createCampaignSession({content,runId:'body-campaign-'+weapon,level:{...lv,speed:0,foes:[],props,rows:[]},biome:'desert',bossGap:BOSS_GAP,start:80,weapon});
+    assert.equal(c.checkpoint().battle.forces.body.weapon,id);
+    tick(c,30,{tx:0});
+    const cr=restore(c);tick(c,250,{tx:0});tick(cr,250,{tx:0});
+    assert.deepEqual(c.checkpoint(),cr.checkpoint());
+    assert.equal(c.checkpoint().battle.stats.rewards.length,1);
+    const screen=newEndless({seed:531,start:200,fire:12,build:2,unl:3,gun:weapon,ammoOpen:['pierce','rapid','frost']});
+    screen.speed=0;screen.rows=[];screen.arenaZ=120;screen.foes=[];screen.props=props;
+    const opts={content,runId:'body-endless-'+weapon};
+    const e=makeEndlessProduct({...opts,screen});
+    assert.equal(e.checkpoint().battle.forces.body.weapon,id);
+    assert.equal(e.screen.endless.bld.gt,weapon);
+    for(let i=0;i<30;i++)e.step({tx:0});
+    const resumed=makeEndlessProduct({...opts,checkpoint:JSON.parse(JSON.stringify(e.checkpoint()))});
+    for(let i=0;i<250;i++){e.step({tx:0});resumed.step({tx:0});}
+    assert.deepEqual(e.checkpoint(),resumed.checkpoint());
+    assert.equal(e.checkpoint().battle.stats.rewards.length,1);
+    assert.equal(e.screen.endless.bld.gt,weapon);
+  }
+});

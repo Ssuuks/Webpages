@@ -63,5 +63,52 @@
     "session": "new management session, then separate clean image generation chat"
   },
   "files": [],
-  "packaging": "none; no new art"
+  "packaging": "none; no new art",
+  "ap2Representative": {
+    "task": "AP2",
+    "date": "2026-12-14",
+    "subjectId": "flame",
+    "catalogId": "bspecial:flame",
+    "catalogRef": "squad/assets/catalog/battle-allies.js",
+    "source": {
+      "path": "squad/art-concepts/remaster/v13/allies/flame/flame-movement-source-v02.png",
+      "ref": "02d500a0a16b1667d851fffe3391d664de6ff2cd",
+      "gitBlobSha": "38ab73861b47fc6fdeef793ec9b57f70427c2cc2"
+    },
+    "output": {
+      "path": "squad/art-concepts/remaster/v13/allies/flame/ap2-representative-v01.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "transparentPixels": 797118,
+      "partiallyTransparentPixels": 775746,
+      "bounds128": [
+        35,
+        78,
+        948,
+        1462
+      ],
+      "edgeAlphaMax": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "sha256": "46705a7eabc65593e50f41a6e1a0602f7136e4cbc465fed1a1d9f7213c1cc5f7",
+      "gitBlobSha": "9ec69c37536c7242af081f02ddc3657d329b3aa9",
+      "bytes": 1865424
+    },
+    "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
+    "design": "적갈색 후드·차콜색 배낭·화염 문장·큰 녹색 병. A01 원안과 코드 외형 충돌의 시각 개선 후보, 과거 이동/공격 프레임 이력 불변.",
+    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
+    "adoption": "ADOPTED",
+    "referenceOnly": true,
+    "productApplied": false,
+    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도.",
+    "adoptionNote": "2026-12-14 사용자 종결 지시: 특수병 최초 4종 중 저격수만 길리슈트 V02로 교체, 나머지 최초 시안 유지."
+  }
 }
