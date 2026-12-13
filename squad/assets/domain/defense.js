@@ -23,11 +23,16 @@ export function createDefense(){
  */
 function projection(state,ctx,wallet){
   const d={...copy(ctx.progress),town:copy(ctx.town),quest:copy(ctx.quest??{}),...copy(state)};
-  if(d.guard){
-    d.guard.bp=Object.fromEntries(BLUEPRINTS.filter(b=>wallet.balance(blueprintId(b.id))===1).map(b=>[b.id,1]));
-    d.guard.kits=Object.fromEntries(KITS.map(k=>[k.id,wallet.balance(kitId(k.id))]).filter(([,n])=>n>0));
-  }
+  guardStock(d.guard,wallet);
   return d;
+}
+/** Legacy guard.bp / guard.kits read fields, derived from M04 balances (never stored in M03).
+ * Shared by this owner's policy projection and the A01 product read view. Mutates the detached copy. */
+export function guardStock(guard,wallet){
+  if(!guard)return guard;
+  guard.bp=Object.fromEntries(BLUEPRINTS.filter(b=>wallet.balance(blueprintId(b.id))===1).map(b=>[b.id,1]));
+  guard.kits=Object.fromEntries(KITS.map(k=>[k.id,wallet.balance(kitId(k.id))]).filter(([,n])=>n>0));
+  return guard;
 }
 function snapshot(d){
   const next={guard:d.guard,raid:d.raid,fort:d.fort};

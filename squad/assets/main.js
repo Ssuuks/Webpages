@@ -36,7 +36,7 @@ import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { firstSortie, recallDue, bossBand, patName, arenaLine } from './chronicle.js';
 import { raidRecord } from './guard.js';
-import { FACS, facOn } from './defense.js';
+import { FACS, facOn, facLv } from './defense.js';
 import { newsLeft, newsText, labOpt, bonusCoins } from './village.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf, peekBond } from './bond.js';
 import * as BR from './br.js';
@@ -4628,6 +4628,10 @@ window.__squad = {
   village: { plaza: () => plazaInfo(data), tap: talkToVisitor, tapPlaza: (id) => ownerAct('N02', { type: 'tap-plaza', id: 'mate:' + id, day: data.town.day | 0 }), bond: (id) => bondInfo(data, id), camp: () => campInfo(data),
     answer: (i) => answerCampNow(i), send: () => sendInfo(data), dispatch: (id, to) => ownerAct('M05', { type: 'dispatch', id: 'mate:' + id, to }), quest: (c, L) => questInfo(data, c, L), notes: () => notesInfo(data), lab: () => labInfo(data),
     choose: (n, id) => ownerAct('M05', { type: 'choose-research', row: n, id }) },
+  // 화면 열기·마을로·강화·시설 구매도 화면 버튼이 부르는 함수 그대로(시험 표면 — 새 경로 없음)
+  screen: (opens, only) => openBuilding({ opens, only }), title: () => goTitle(),
+  upgrade: (type, id) => buyUpgrade(type, id, () => true),
+  fort: { build: (id) => purchaseFacility(id, facLv(data, id)) },
   app: { get status() { return app.status; }, get revision() { return app.revision; }, get readOnly() { return app.readOnly; }, active: () => app.active(), game: () => app.game() },
 };
 if (hitboxParam) renderer.setHitbox(true);

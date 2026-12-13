@@ -6,7 +6,7 @@ import {HERO_IDS,HERO_MAX_LV} from '../roster.js';
 import {createProgress} from '../domain/progress.js';
 import {createRoster,validateRoster,deepFreeze} from '../domain/roster.js';
 import {createWallet,validateWallet,walletBalance,planWalletChange} from '../domain/wallet.js';
-import {createDefense} from '../domain/defense.js';
+import {createDefense,guardStock} from '../domain/defense.js';
 import {createVillage} from '../domain/village.js';
 import {createRelationship,bondProjection} from '../domain/relationship.js';
 import {createScene} from '../domain/scene.js';
@@ -52,6 +52,7 @@ export function legacyView(catalog,game,{freeze=false}={}){
   const d=narrativeProjection({progress:p,roster:r,defense:game.defense,village:game.village,
     relationship:game.relationship,scene:game.scene,wallet:w});
   d.v=defaults().v;
+  guardStock(d.guard,w);   // M03 keeps no blueprint/kit counts: the screens read them from M04
   const lv=(k)=>r.upgrades[k];
   d.upg=Object.fromEntries(['start','fire','coin'].map(k=>[k,Math.min(10,lv(k))]));
   d.upgX=Object.fromEntries(['start','fire','coin'].map(k=>[k,Math.max(0,lv(k)-10)]));

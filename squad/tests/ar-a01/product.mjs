@@ -1,0 +1,316 @@
+// A01 product-path run: boots the real squad/assets/main.js (not the app layer alone) on a DOM stub
+// and drives the shipped screens: first sortie, settle, next stage, save-and-quit, resume, restart,
+// backup make/check/restore, and village/economy commands through window.__squad.
+//
+// This is NOT a browser test. dom-stub.mjs has no layout or paint, and node has no IndexedDB, so the
+// app runs on its in-memory store. Reload/reconnect, real touch input, quota and multi-tab behaviour
+// are covered by the app-layer tests (unit.mjs, ar-p01) and stay browser-unverified here.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { install } from './dom-stub.mjs';
+import { createApp } from '../../assets/app/app.js';
+import { createCommands } from '../../assets/app/commands.js';
+import { appCatalog } from '../../assets/app/catalog.js';
+import { createMemoryAdapter } from '../../assets/app/memory.js';
+import { encodeBackupCode } from '../../assets/app/backup.js';
+import { FACS } from '../../assets/defense.js';
+
+install();
+const errors = [];
+const onErr = (e) => errors.push(e);
+process.on('unhandledRejection', onErr);
+process.on('uncaughtException', onErr);
+const origError = console.error;
+console.error = (...a) => { errors.push(a); };
+const origWarn = console.warn;
+const warns = [];
+console.warn = (...a) => { warns.push(a.map(String).join(' ')); };
+
+let T = 1000;
+Object.defineProperty(globalThis.performance, 'now', { value: () => T, configurable: true, writable: true });
+
+await import(new URL('../../assets/main.js', import.meta.url));
+const sq = globalThis.__squad;
+const el = (id) => document.getElementById(id);
+const click = (id) => el(id).__fire('click');
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function pump(frames, until) {
+  for (let i = 0; i < frames; i++) {
+    const q = globalThis.__raf.splice(0);
+    T += 16.7;
+    for (const f of q) f(T);
+    if (el('guide').hidden === false && i % 30 === 29) click('guide');
+    if (i % 60 === 0) await wait(0);
+    if (until && until()) return true;
+  }
+  return false;
+}
+async function settle(ms = 300) { for (let i = 0; i < 6; i++) { await pump(5); await wait(ms / 6); } }
+async function waitMode(m, tries = 80) {
+  for (let i = 0; i < tries && sq.mode !== m; i++) { T += 100; await pump(3); await wait(40); }
+  return sq.mode === m;
+}
+async function playToResult() {
+  sq.auto = true;
+  const ok = await pump(60 * 900, () => sq.mode === 'result');
+  await settle(400);
+  return ok;
+}
+// What a player does between screens: skip a story scene (N01 skip-scene) or leave a join card for later.
+async function clearOverlays() {
+  for (let i = 0; i < 40; i++) {
+    if (el('scrStory').hidden === false) el('scrStory').__fire('click', { target: { closest: (q) => (q === '#storySkip' ? {} : null) } });
+    else if (el('scrJoin').hidden === false) click('joinLater');
+    else return true;
+    await settle(120);
+  }
+  return false;
+}
+async function toTown() { click('resMenu'); await settle(); assert.ok(await clearOverlays(), 'overlays closed'); }
+const view = () => sq.data;
+const rev = () => sq.app.revision;
+
+test('boot reaches the app layer and auto-launches the first sortie through run.launch', async () => {
+  for (let i = 0; i < 40 && sq.mode !== 'play'; i++) { await pump(5); await wait(50); }
+  assert.ok(['ready', 'memory'].includes(sq.app.status) || sq.app.status, 'app booted');
+  assert.equal(sq.mode, 'play');
+  const a = sq.app.active();
+  assert.equal(a?.kind, 'battle', 'first sortie is the canonical active battle');
+  assert.equal(view().town.day, 1, 'sortie day advanced inside the launch transaction');
+});
+
+test('first sortie settles once: rewards and progress commit together, active cleared', async () => {
+  const before = view().coins | 0;
+  assert.ok(await playToResult(), 'reached result');
+  assert.equal(sq.state.phase, 'won');
+  assert.equal(sq.app.active(), null);
+  assert.ok(view().coins > before, 'coins credited');
+  assert.equal(view().maxL, 2);
+});
+
+let midRun = null;
+test('save and quit mid-battle keeps one checkpointed active run; resume finishes it once', async () => {
+  await toTown();
+  sq.startLevel(2);
+  assert.ok(await waitMode('play'), 'L2 started');
+  const runId = sq.app.active()?.runId;
+  assert.ok(runId);
+  sq.auto = true;
+  await pump(60 * 8);
+  sq.auto = false;
+  el('pauseBtn')?.__fire?.('click');
+  click('pSaveQuit');
+  await settle(500);
+  const a = sq.app.active();
+  assert.equal(a?.kind, 'battle');
+  assert.equal(a.runId, runId, 'same run still active after save-and-quit');
+  midRun = { runId, rev: rev(), coins: view().coins, day: view().town.day };
+
+  click('resumeGo');
+  assert.ok(await waitMode('pause'), 'resume restores into pause');
+  assert.equal(sq.app.active()?.runId, runId);
+  click('pResume');
+  assert.ok(await playToResult(), 'resumed run reaches result');
+  assert.equal(sq.app.active(), null);
+  assert.equal(view().maxL, 3);
+  assert.equal(view().town.day, midRun.day, 'resume does not spend a second sortie day');
+  assert.ok(view().coins > midRun.coins);
+});
+
+test('restart from pause abandons the old run and launches a fresh one (no double active)', async () => {
+  await toTown();
+  sq.startLevel(3);
+  assert.ok(await waitMode('play'));
+  const first = sq.app.active()?.runId;
+  sq.auto = true;
+  await pump(60 * 6);
+  sq.auto = false;
+  click('pRestart');
+  for (let i = 0; i < 60 && (sq.app.active()?.runId ?? first) === first; i++) { await pump(5); await wait(30); }
+  const second = sq.app.active()?.runId;
+  assert.ok(second && second !== first, 'a new run is active');
+  assert.ok(await waitMode('play'));
+  assert.ok(await playToResult());
+  assert.equal(sq.app.active(), null);
+});
+
+test('backup: make a code, an older same-progress code is refused, the latest restores', async () => {
+  await toTown();
+  click('bkMake');
+  for (let i = 0; i < 40 && !/^SQD/.test(el('bkCode').value); i++) await wait(25);
+  const older = el('bkCode').value;
+  assert.match(older, /^SQD/);
+
+  // progress so the older code is now behind the device's receipts
+  sq.startLevel(view().maxL);
+  assert.ok(await waitMode('play'));
+  assert.ok(await playToResult());
+  await toTown();
+
+  click('bkEnter');
+  el('bkInput').value = older;
+  click('bkCheck');
+  for (let i = 0; i < 40 && el('bkCompare').hidden !== false && !el('bkErr').textContent; i++) await wait(25);
+  assert.equal(el('bkCompare').hidden, false, 'older code decodes and previews');
+  const r0 = rev();
+  click('bkApply');
+  for (let i = 0; i < 40 && !el('bkErr').textContent; i++) await wait(25);
+  assert.match(el('bkErr').textContent, /오래된/, 'older same-lineage backup is refused (receipt regression)');
+  assert.equal(rev(), r0, 'refused restore changed nothing');
+
+  click('bkMake');
+  el('bkCode').value = '';
+  for (let i = 0; i < 40 && !/^SQD/.test(el('bkCode').value); i++) await wait(25);
+  const latest = el('bkCode').value;
+  click('bkEnter');
+  el('bkInput').value = latest;
+  click('bkCheck');
+  for (let i = 0; i < 40 && el('bkCompare').hidden !== false; i++) await wait(25);
+  const coins = view().coins, maxL = view().maxL;
+  click('bkApply');
+  for (let i = 0; i < 60 && sq.mode === 'backup'; i++) { await pump(2); await wait(25); }
+  assert.equal(el('bkErr').textContent, '');
+  assert.equal(view().coins, coins);
+  assert.equal(view().maxL, maxL);
+});
+
+test('village and economy commands go through owners: success commits, rejection changes nothing', async () => {
+  const r0 = rev();
+  const shop = sq.deco.info()?.shop;
+  const item = shop?.items?.find((x) => x.can !== false) ?? shop?.items?.[0];
+  if (item) {
+    const coins = view().coins;
+    const res = await sq.deco.buy(item.id);
+    if (res.ok) { assert.ok(rev() > r0); assert.ok(view().coins <= coins); }
+    else { assert.equal(typeof res.code, 'string'); assert.equal(rev(), r0); }
+  }
+  const r1 = rev();
+  const bad = await sq.village.dispatch('nobody-at-all', 'nowhere');
+  assert.equal(bad.ok, false, 'unknown mate dispatch is rejected');
+  assert.equal(rev(), r1, 'rejected command commits nothing');
+  const tapStale = await sq.village.tapPlaza('nobody-at-all');
+  assert.equal(tapStale.ok, false);
+  assert.equal(rev(), r1);
+});
+
+// Another device's progress (after the first ending, 50 000 coins), made through the same app layer
+// with one test-only handler, then moved in through the product's backup screen.
+async function otherDeviceCode() {
+  const { handlers, settlers } = createCommands({ catalog: appCatalog });
+  const seed = (tx) => {
+    tx.editProgress((p) => { p.maxL = 61; p.cur = 60; p.endSeen = 1; for (let L = 1; L <= 60; L++) p.stars[L] = 1; });
+    tx.run('M04', { type: 'wallet.change', changes: [{ id: 'currency:coins', delta: 50000 }] }, { internal: true });
+    tx.run('M03', { type: 'sync-defense' });
+    tx.run('M04', { type: 'wallet.change', changes: [{ id: 'currency:coins', delta: 50000 - (tx.game.wallet.balances['currency:coins'] | 0) }] }, { internal: true });
+    return { commit: 'update' };
+  };
+  const other = await createApp({ adapter: createMemoryAdapter(), lock: { held: true, acquire: async () => true, steal: async () => true, release() {}, onLost() {} },
+    channel: null, telemetry: null, writerId: 'other-device', handlers: { ...handlers, 'test.seed': seed }, settlers, log: null });
+  const r = await other.dispatch({ type: 'test.seed' });
+  assert.equal(r.ok, true, 'seed committed on the other device ' + JSON.stringify(r));
+  const b = await other.exportBackup();
+  assert.equal(b.ok, true);
+  return encodeBackupCode(b.backup);
+}
+
+test('device move through the backup screen, direct defense, raid hire and shop purchase go through owners', async (t) => {
+  const code = await otherDeviceCode();
+  click('bkEnter');
+  el('bkInput').value = code;
+  click('bkCheck');
+  for (let i = 0; i < 40 && el('bkCompare').hidden !== false && !el('bkErr').textContent; i++) await wait(25);
+  assert.equal(el('bkErr').textContent, '', 'other device code previews');
+  click('bkApply');
+  for (let i = 0; i < 60 && sq.mode === 'backup'; i++) { await pump(2); await wait(25); }
+  assert.equal(el('bkErr').textContent, '');
+  assert.equal(view().maxL, 61, 'moved progress is now the canonical state');
+  assert.equal(view().coins, 50000);
+  await clearOverlays();
+
+  // The first ending leaves a night horde due, so the shop is closed: the owner refuses with a reason and commits nothing.
+  const r0 = rev();
+  const closed = await sq.deco.buy('shop_flower');
+  assert.equal(closed.ok, false);
+  assert.equal(closed.code, 'BLOCKED');
+  assert.ok(closed.why);
+  assert.equal(rev(), r0);
+  assert.equal(view().coins, 50000);
+
+  // Real raid screen: open the band (the raid_form scene plays first and is skipped), pick the sure guard.
+  click('raidBand');
+  await settle();
+  await clearOverlays();
+  assert.equal(el('scrRaid').hidden, false, 'raid sheet open');
+
+  // Direct defense: launched as a raid battle, played by the bot, settled through the raid outbox v2 + defense.terminal.
+  const d0 = rev();
+  click('rdGo');
+  assert.ok(await waitMode('play'), 'direct defense started');
+  assert.equal(sq.state.mode, 'raid');
+  sq.auto = true;
+  for (let i = 0; i < 400 && el('scrRaidRes').hidden !== false && sq.mode !== 'title'; i++) await pump(60);
+  sq.auto = false;
+  await settle(300);
+  assert.equal(el('scrRaidRes').hidden, false, 'raid result shown after commit');
+  assert.equal(localStorage.getItem('squad.raid.result.v2'), null, 'outbox cleared after the receipt commit');
+  assert.ok(rev() > d0, 'terminal committed');
+  t.diagnostic('direct defense: ' + sq.state.phase);
+  const directWon = sq.state.phase === 'won';
+  click('rrTown');
+  await settle();
+  await clearOverlays();
+  if (!directWon) {
+    click('raidBand');
+    await settle();
+    await clearOverlays();
+  }
+  const before = { rev: rev(), coins: view().coins };
+  if (!directWon) click('rdHire');
+  if (!directWon) {
+    el('scrRaidRes').hidden = true;
+    for (let i = 0; i < 60 && el('scrRaidRes').hidden !== false; i++) { await pump(2); await wait(25); }
+    assert.equal(el('scrRaidRes').hidden, false, 'hire result shown after commit');
+    assert.equal(rev(), before.rev + 1, 'hire settled in one transaction');
+    assert.notEqual(view().coins, before.coins, 'hire cost and return applied');
+    click('rrTown');
+    await settle();
+    await clearOverlays();
+  }
+
+  const coins = view().coins;
+  const r1 = rev();
+  const bought = await sq.deco.buy('shop_flower');
+  assert.equal(bought.ok, true, 'shop opens once the horde is held: ' + JSON.stringify(bought));
+  assert.equal(view().coins, coins - 600, 'price paid once in the same transaction');
+  assert.equal(rev(), r1 + 1, 'one revision for the whole purchase');
+  assert.equal(view().town.buy.shop_flower, 1, 'owned item projected from M04 stock');
+});
+
+test('every town screen opens on the moved progress; upgrade and facility purchases commit once or refuse cleanly', async (t) => {
+  for (const opens of ['levels', 'hero', 'pet', 'guard', 'fort', 'quests', 'lab', 'deco', 'upg']) {
+    const before = errors.length;
+    sq.screen(opens);
+    await settle(150);
+    await clearOverlays();
+    assert.equal(errors.length, before, 'screen ' + opens + ' rendered without errors: ' + String(errors.slice(before)));
+    sq.title();
+    await settle(100);
+  }
+  for (const [label, run] of [['upgrade start', () => sq.upgrade('raise-upgrade', 'start')], ...FACS.slice(0, 3).map((f) => ['facility ' + f.id, () => sq.fort.build(f.id)])]) {
+    const r0 = rev(), c0 = view().coins;
+    const r = await run();
+    const committed = rev() === r0 + 1;
+    t.diagnostic(label + ': ' + (committed ? 'committed' : 'refused ' + (r?.why ?? r?.code ?? '')));
+    if (committed) assert.ok(view().coins < c0, label + ' paid');
+    else { assert.equal(rev(), r0, label + ' refused without a commit'); assert.equal(view().coins, c0); }
+    if (r && typeof r === 'object') assert.equal(r.ok ?? committed, committed, label + ' result matches the commit');
+  }
+});
+
+test('no stray errors and no rejected launch on the product path', () => {
+  console.error = origError;
+  console.warn = origWarn;
+  assert.deepEqual(errors.map(String), []);
+  assert.deepEqual(warns.filter((w) => /run\.launch rejected|Run restore rejected/.test(w)), []);
+});
