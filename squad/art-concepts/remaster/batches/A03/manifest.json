@@ -139,7 +139,7 @@
       "gitBlobSha": "7997d50ef7e8783225bdf1afcceec042fad0d6a8"
     },
     "output": {
-      "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v05.png",
+      "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v01.png",
       "dimensions": [
         1024,
         1536
@@ -147,62 +147,32 @@
       "mode": "RGBA",
       "alphaMin": 0,
       "alphaMax": 254,
-      "transparentPixels": 1094320,
-      "partiallyTransparentPixels": 478544,
+      "transparentPixels": 864361,
+      "partiallyTransparentPixels": 708503,
       "bounds128": [
-        114,
-        222,
-        961,
-        1410
+        14,
+        144,
+        1021,
+        1409
       ],
       "edgeAlphaMax": [
         0,
-        0,
         1,
-        0
+        1,
+        8
       ],
-      "sha256": "18c5cf1001cdb59bf9e080167603c9a1566e57ac66d172ec01359bcd58cdae37",
-      "gitBlobSha": "47dba4fd40ebb601a10be1d096959b19238bbe1a",
-      "bytes": 1564074
+      "sha256": "259392ad334b978be389c8accb19257f0b35ef269289172a1b60691d829fd13c",
+      "gitBlobSha": "ee78010a6c85a16d7350ecf9d75742c6a13640ea",
+      "bytes": 1813501
     },
     "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
-    "design": "V05: V04 황갈색 군장·청색 헬멧 줄·날개별 유지, 오른쪽 어깨에 길고 큰 발사관을 배치하고 전방 개구부를 노출하지 않는 후면 구도. 탄두 생략. 한 발 내딛는 대표 정적 자세; 애니메이션/프레임 제작 아님. V01~V04 비교 후보 보존.",
+    "design": "황갈색·청색 밴드, 과장된 굵은 발사관과 공통 날개별. 최초 V01 채택 유지; V02~V05 자세·탄두·구도 검토안은 미채택 비교 이력.",
     "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
-    "adoption": "CANDIDATE",
+    "adoption": "ADOPTED",
     "referenceOnly": true,
     "productApplied": false,
-    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도. V03 밝고 어두운 실제 알파 합성 및 오른쪽 어깨 자세, 장비와 발 전체 확인. V04 실제 밝고 어두운 배경 합성에서 전신·장비 온전, 가장자리 알파>=128 없음. V05 밝고 어두운 합성, 발사관 전방 개구부 비노출, 전신·장비 온전 확인.",
+    "visualReview": "V01 밝고 어두운 배경 및 72/36/18px 축소 개념 비교, 전신과 장비 확인. 오른쪽 유효 알파(>=128) 여백 3px, 경계 최대 알파 8; alpha max254 원본 보존, 제품 crop/anchor/U02 실물 확인 별도. V02~V05 비교 이력은 미채택.",
     "comparisonCandidates": [
-      {
-        "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v01.png",
-        "dimensions": [
-          1024,
-          1536
-        ],
-        "mode": "RGBA",
-        "alphaMin": 0,
-        "alphaMax": 254,
-        "transparentPixels": 864361,
-        "partiallyTransparentPixels": 708503,
-        "bounds128": [
-          14,
-          144,
-          1021,
-          1409
-        ],
-        "edgeAlphaMax": [
-          0,
-          1,
-          1,
-          8
-        ],
-        "sha256": "259392ad334b978be389c8accb19257f0b35ef269289172a1b60691d829fd13c",
-        "gitBlobSha": "ee78010a6c85a16d7350ecf9d75742c6a13640ea",
-        "bytes": 1813501,
-        "adoption": "CANDIDATE",
-        "referenceOnly": true,
-        "productApplied": false
-      },
       {
         "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v02.png",
         "dimensions": [
@@ -295,7 +265,39 @@
         "referenceOnly": true,
         "productApplied": false,
         "note": "V04 신규 구도; 개구부 시점 및 크기 개선 요청으로 V05 우선"
+      },
+      {
+        "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v05.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "transparentPixels": 1094320,
+        "partiallyTransparentPixels": 478544,
+        "bounds128": [
+          114,
+          222,
+          961,
+          1410
+        ],
+        "edgeAlphaMax": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "18c5cf1001cdb59bf9e080167603c9a1566e57ac66d172ec01359bcd58cdae37",
+        "gitBlobSha": "47dba4fd40ebb601a10be1d096959b19238bbe1a",
+        "bytes": 1564074,
+        "adoption": "CANDIDATE",
+        "referenceOnly": true,
+        "productApplied": false,
+        "note": "V05 후면 시점 및 크기 개선 비교 시안; 최종 V01 유지"
       }
-    ]
+    ],
+    "adoptionNote": "2026-12-14 사용자 종결 지시: 특수병 최초 4종 중 저격수만 길리슈트 V02로 교체, 나머지 최초 시안 유지."
   }
 }

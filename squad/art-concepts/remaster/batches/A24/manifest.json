@@ -120,9 +120,10 @@
     "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
     "design": "백색/분홍 헬멧·큰 십자 의료 배낭/가방·작은 공통 문장. 무기 대신 장비 과장.",
     "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
-    "adoption": "CANDIDATE",
+    "adoption": "ADOPTED",
     "referenceOnly": true,
     "productApplied": false,
-    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도."
+    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도.",
+    "adoptionNote": "2026-12-14 사용자 종결 지시: 특수병 최초 4종 중 저격수만 길리슈트 V02로 교체, 나머지 최초 시안 유지."
   }
 }
