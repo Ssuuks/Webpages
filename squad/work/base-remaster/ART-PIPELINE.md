@@ -101,9 +101,38 @@ A1 ID: mungchi(뭉치), fox(모루), bori(보리), penguin(방울), nabi(나비)
 
 - 한 전담당 독립 브랜치 chat/ux-br-a1-<id> 및 PR([UX] BR-A1 <인물>); A2/A3도 서로 겹치지 않는 경로·브랜치. 최신 main 기준, 미머지 선행 파일이 필요하면 exact ref/의존 PR 명시. 외부 계정 멘션·직접 머지·타 세션 브랜치 강제 변경 금지. 공통 PLAN/기존 flat manifest는 총괄 전용.
 - 원본 PNG/가능한 최대 해상도는 Drive의 BR-A1/<id>/ 등 하위 폴더에 보존; 실제 독립 변환 WebP/PNG는 GitHub 하위 경로에 등록한다. Drive 원본이 존재한다고 GitHub 등록으로 계산하지 않는다. 파일 SHA, 원본→변환 관계, Git blob readback/로컬 일치 검증. 원본 GitHub 미등록은 명시, 원본·후보·검수·제품 적용 분리. Drive 공유 상태 변경 금지.
+- **생성 이미지 바이너리 이관 필수:** 아래 'Drive → GitHub 바이너리 전달' 절차를 따른다. 작업 도구가 다르더라도 실제 바이트를 이관·검증하는 계약은 동일하다. 사용자에게 이미 성공한 전달 방법을 다시 설명하도록 요구하지 않는다.
 - 하위 manifest.json: assetId 고유 namespace(예 br_a1_<id>_<purpose>_vNN), 실제 경로, character/region, purpose, sceneIDs/조건/visibility·spoiler, expression/pose/props/outfit, appearance/source reference 및 exact commit, originalPath/sourceStatus, convertedPath/status, dimensions/hash/blob, reviewStatus, appliedStatus(false/none 기본), reuse/new, 중복 여부, 결손/실패. 미승인 장면은 HOLD. 기존 #177 snake_case 필드는 호환해 읽으며 새 하위 manifest 형식은 일관 유지. 파일 없는 항목을 완료로 계산 금지.
 - 총괄이 하위 manifest를 읽어 공통 인덱스 갱신·중복/공개/파일 일치 검사. 역할별 진행 보고는 GitHub PR과 사람이 전달하는 프롬프트 사용. 원본 저장은 Drive, 결정과 실제 파일 상태는 GitHub. 다른 세션을 자동으로 실행하거나 결과 도착을 보장하지 않는다.
 - 비제품 원화에는 제품 코드·저장·SW·버전·전투/DR 그래픽·밸런스 변경 없음. 관련 이미지 실제 열람, 파일 존재/해시·manifest 검증, 필수 CI/사용자 머지 절차 유지. 전체 제품 시험 반복 금지. G1/G2 및 BR-C/BR10은 기존 계약 유지.
+
+
+### Drive → GitHub 바이너리 전달
+
+ImageGen 결과가 직접 GitHub에 전달되지 않거나 생성 세션과 등록 세션이 분리된 경우 Google Drive를 바이너리 전달 경로로 사용한다. 과거 BR-A1 원화 납품에서 사용한 Drive 원본 보관 → GitHub 파일 등록 → 원격 readback 대조 방식을 재현한다.
+
+1. **생성 및 저장:** 실제 생성 원본의 파일 참조를 확보한다. 기존 승인 원본은 덮어쓰지 않는다. 지정된 프로젝트 Drive 하위 폴더에 실제 파일을 업로드한다. 연결 도구의 경우 `upload_file(file_uri, parent_folder_id, file_name, mime_type)`을 사용하고 응답의 file ID/URL 및 실제 크기·MIME·해시(제공되는 경우)를 확인한다. 파일 참조가 없는 단순 이미지 미리보기/채팅 링크를 파일 업로드 성공으로 간주하지 않는다.
+2. **원본 바이트 조회:** Drive 파일 URL을 대상으로 `fetch(url, download_raw_file=true, include_base64=true)`를 사용한다. 응답의 `result.b64_string`이 전체 파일 바이너리를 담은 Base64인지 확인한다. 기본 텍스트 fetch, 미리보기/썸네일, 설명문, 이미지 재생성으로 대체 금지. 실제 원본과 변환본이 다르면 각각 구분하며, 필요한 변환은 별도 파일로 보존한다.
+3. **GitHub 바이너리 등록:** 동일한 도구 실행 흐름에서 Drive 응답의 Base64 값을 그대로 GitHub `create_blob(repository_full_name="Ssuuks/Webpages", content=<b64_string>, encoding="base64")`에 전달한다. Base64를 모델 출력/프롬프트에 펼치거나 복사해 재작성하지 않는다. 반환 blob SHA로 기존 브랜치 기준 `create_tree`(path, mode=100644, type=blob, sha), `create_commit`, `update_ref`를 수행한다. 여러 원화 및 관련 텍스트 manifest는 같은 작업 커밋에 포함 가능하다. 브랜치 head 검증 및 동시 변경 보호, 강제 푸시 금지.
+4. **원격 검증:** 정확한 새 commit SHA에서 GitHub `fetch_file(path, ref, encoding="base64")`로 다시 읽어 원래 전달한 바이트(정규화한 Base64 또는 실제 SHA-256/바이트 크기)와 대조하고 Git blob SHA 일치를 확인한다. 실물 디코딩·크기·alpha 확인은 가능한 실제 파일 검사 도구로 수행한다. 변환본은 그 변환본의 바이트와 대조한다. 원본과 변환본의 SHA가 서로 다른 것은 정상이다. LFS 포인터·잘린 응답·미리보기·메타데이터만으로 PASS 금지.
+5. **기록 및 인계:** 기존 제작 manifest에 원본 Drive ID/경로/링크, GitHub 경로·commit/blob SHA, 크기·해시·원본→변환 관계·채택/검수/미결·제품 미적용 상태를 기록한다. PR에 직접 이미지 링크와 readback 결과 및 미실행 항목을 포함한다. 다른 세션은 이 문서와 실제 manifest를 인수하며 원본 재생성·사용자 재전달을 기본 해결책으로 삼지 않는다.
+
+연결 도구의 핵심 전달 예시(현재 도구 스키마 기준; 실제 반환된 file URL만 사용):
+
+```js
+const raw = await tools.mcp__Google_Drive__fetch({
+  url: driveFileUrl, download_raw_file: true, include_base64: true
+});
+const b64 = raw.result?.b64_string;
+if (!b64) throw new Error("Drive raw binary unavailable");
+const blob = await tools.mcp__GitHub__create_blob({
+  repository_full_name: "Ssuuks/Webpages",
+  content: b64, encoding: "base64"
+});
+// blob.result.sha를 tree/commit/ref에 연결하고 정확한 commit에서 원격 readback.
+```
+
+도구별 인자/응답은 실행 시 실제 스키마를 확인한다. Drive 원본 보관과 GitHub 등록은 독립적으로 검증한다. 원본 또는 Base64 접근이 불가능하거나 크기 제한/권한 오류가 발생하면 실제 파일 접근이 가능한 Work/로컬 환경의 바이너리 복사·Git 경로로 전환할 수 있다. 그 경로도 사용 불가하면 해당 파일만 HOLD하고 사유·확보된 파일 ID를 기록한다. 링크 공유 범위 확대, 우회 권한 획득, 가짜 파일 등록 금지. U02 이전에는 원본 해상도 보존 및 승인된 정적 마스터만 등록하며 제품 가공·READY 승격은 별도다.
 
 ## 6. 전담 세션 시작 프롬프트 (사용자가 새 세션에 전달)
 
