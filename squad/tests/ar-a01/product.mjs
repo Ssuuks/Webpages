@@ -13,7 +13,9 @@ import { createCommands } from '../../assets/app/commands.js';
 import { appCatalog } from '../../assets/app/catalog.js';
 import { createMemoryAdapter } from '../../assets/app/memory.js';
 import { encodeBackupCode } from '../../assets/app/backup.js';
-import { FACS } from '../../assets/defense.js';
+import { FACS, needRepair } from '../../assets/defense.js';
+import { legacyView } from '../../assets/app/game.js';
+import { raidDue } from '../../assets/guard.js';
 
 install();
 const errors = [];
@@ -172,7 +174,7 @@ test('backup: make a code, an older same-progress code is refused, the latest re
   for (let i = 0; i < 60 && sq.mode === 'backup'; i++) { await pump(2); await wait(25); }
   assert.equal(el('bkErr').textContent, '');
   assert.equal(view().coins, coins);
-  assert.equal(view().maxL, maxL);
+  assert.equal(view().maxL, maxL);  await settle(300);   // let the restore's boot reconciliation commit before the next test counts revisions
 });
 
 test('village and economy commands go through owners: success commits, rejection changes nothing', async () => {
@@ -197,13 +199,14 @@ test('village and economy commands go through owners: success commits, rejection
 // Another device's progress (after the first ending, 50 000 coins, mates joined; the guard is NOT formed there —
 // the product's boot reconciliation after the restore must form it), made through the same app layer
 // with one test-only handler, then moved in through the product's backup screen.
-async function otherDeviceCode() {
+async function otherDeviceCode(more = () => {}) {
   const { handlers, settlers } = createCommands({ catalog: appCatalog });
   const seed = (tx) => {
     tx.editProgress((p) => { p.maxL = 61; p.cur = 60; p.endSeen = 1; for (let L = 1; L <= 60; L++) p.stars[L] = 1; });
     tx.run('M04', { type: 'wallet.change', changes: [{ id: 'currency:coins', delta: 50000 }] }, { internal: true });
     tx.run('M02', { type: 'join-progress', origin: { runId: 'seed', cycle: 1, L: 60 }, autoLead: true }, { internal: true });
     tx.run('M04', { type: 'wallet.change', changes: [{ id: 'currency:coins', delta: 50000 - (tx.game.wallet.balances['currency:coins'] | 0) }] }, { internal: true });
+    more(tx);
     return { commit: 'update' };
   };
   const other = await createApp({ adapter: createMemoryAdapter(), lock: { held: true, acquire: async () => true, steal: async () => true, release() {}, onLost() {} },
@@ -379,6 +382,55 @@ test('endless: launch, save and quit, then end the run from the title settles on
   }
   assert.equal(view().endless.runs, runs0 + 1, 'counted once');
   assert.ok(view().coins >= coins0, 'collected coins paid, nothing taken');
+});
+
+// 복구전: a lost delegated defense leaves residents asleep on another device; after the move the fort screen's free
+// repair run is played and settles like a direct defense (no resume, raid outbox v2 + defense.terminal, one commit).
+test('recovery run from the fort screen: launch, play, one terminal commit, residents woken on a win', async (t) => {
+  const code = await otherDeviceCode((tx) => {
+    tx.run('M03', { type: 'sync-defense' }, { internal: true });
+    const due = raidDue(legacyView(appCatalog, tx.game));
+    const out = tx.run('M03', { type: 'auto', c: due.c, k: due.k, rolls: Array(16).fill(0.9999) }, { internal: true });
+    assert.equal(out.won, false, 'seeded delegated defense lost');
+  });
+  sq.title();
+  await settle(100);
+  click('bkEnter');
+  el('bkInput').value = code;
+  click('bkCheck');
+  for (let i = 0; i < 40 && el('bkCompare').hidden !== false && !el('bkErr').textContent; i++) await wait(25);
+  assert.equal(el('bkErr').textContent, '');
+  click('bkApply');
+  for (let i = 0; i < 60 && sq.mode === 'backup'; i++) { await pump(2); await wait(25); }
+  assert.equal(el('bkErr').textContent, '');
+  await settle(300);
+  await clearOverlays();
+  assert.equal(needRepair(sq.data), true, 'moved state needs repair');
+  const ids0 = new Set(sq.app.commandIds());
+  const f0 = { rev: rev(), sleep: sq.data.fort.sleep, scar: sq.data.fort.scar.length, coins: view().coins };
+  sq.screen('fort');
+  await settle(150);
+  await clearOverlays();
+  sq.fort.fix();
+  assert.ok(await waitMode('play'), 'recovery run started');
+  assert.equal(sq.state.mode, 'raid');
+  sq.auto = true;
+  for (let i = 0; i < 400 && el('scrRaidRes').hidden !== false; i++) await pump(60);
+  sq.auto = false;
+  await settle(300);
+  assert.equal(el('scrRaidRes').hidden, false, 'recovery result shown after commit');
+  assert.equal(localStorage.getItem('squad.raid.result.v2'), null, 'outbox cleared after the receipt commit');
+  // First-seen tips/codex marks may commit alongside (debounced app.* marks); the terminal itself is one receipt.
+  const fresh = sq.app.commandIds().filter((id) => !ids0.has(id));
+  assert.equal(fresh.filter((id) => id.startsWith('raid:')).length, 1, 'recovery settled in one terminal transaction');
+  assert.equal(fresh.length, rev() - f0.rev, 'one receipt per commit');
+  assert.equal(view().coins, f0.coins, 'recovery is free');
+  t.diagnostic(`recovery ${sq.state.phase}: sleep ${f0.sleep}→${sq.data.fort.sleep}, scar ${f0.scar}→${sq.data.fort.scar.length}`);
+  if (sq.state.phase === 'won') assert.ok(sq.data.fort.sleep < f0.sleep, 'a won recovery wakes the residents');
+  else assert.equal(sq.data.fort.sleep, f0.sleep, 'a lost recovery changes nothing permanent');
+  click('rrTown');
+  await settle();
+  await clearOverlays();
 });
 
 test('no stray errors and no rejected launch on the product path', () => {

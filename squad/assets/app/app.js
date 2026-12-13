@@ -188,6 +188,8 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     /** committed active slot (battle | scene | pending-settlement) or null */
     active:()=>env?.active?structuredClone(env.active):null,
     receipts:()=>env?structuredClone(env.receipts):[],
+    /** command ids in the committed receipt window, oldest first (read-only query) */
+    commandIds:()=>env?env.commands.map(x=>x.cmdId):[],
     hasReceipt:(runId,source)=>!!env?.receipts.some(x=>x.runId===runId&&x.source===source),
     /** legacy read projection for the existing UI (detached; writes are discarded) */
     view(){return view??=legacyView(catalog,game,{freeze:freezeView});},

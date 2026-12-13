@@ -4640,8 +4640,8 @@ window.__squad = {
   // 화면 열기·마을로·강화·시설 구매도 화면 버튼이 부르는 함수 그대로(시험 표면 — 새 경로 없음)
   screen: (opens, only) => openBuilding({ opens, only }), title: () => goTitle(),
   upgrade: (type, id) => buyUpgrade(type, id, () => true),
-  fort: { build: (id) => purchaseFacility(id, facLv(data, id)) },
-  app: { get status() { return app.status; }, get revision() { return app.revision; }, get readOnly() { return app.readOnly; }, active: () => app.active(), game: () => app.game() },
+  fort: { build: (id) => purchaseFacility(id, facLv(data, id)), fix: () => fortView.runFix() },
+  app: { get status() { return app.status; }, get revision() { return app.revision; }, get readOnly() { return app.readOnly; }, active: () => app.active(), game: () => app.game(), commandIds: () => app.commandIds() },
 };
 if (hitboxParam) renderer.setHitbox(true);
 

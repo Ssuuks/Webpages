@@ -245,3 +245,25 @@ test('app.boot reconciliation: nothing to change writes nothing; a due alert for
   ok(await seeded.dispatch({type:'app.boot'}));
   assert.equal(seeded.revision,r0+1,'second boot is a no-op');
 });
+
+test('single writer entry: screens never import a legacy writer; storage writes only in persistence, raid outbox, diagnostics',async()=>{
+  const {readFileSync,readdirSync}=await import('node:fs');
+  const dir=new URL('../../assets/',import.meta.url);
+  const src=f=>readFileSync(new URL(f,dir),'utf8');
+  const screens=['main.js',...readdirSync(dir).filter(f=>/view\.js$/.test(f))];
+  const banned=/\b(save|load|addUpg|addHeroLv|addFin|bumpDay|setLead|toggleSup|grantBoss|recordRoll|beginFirstSortie|healSortie|recordSettle|syncDefense|buildFac|autoDefend|hireDefend|applyRaidSettlement|onBoot|onBegin|onFinish|onEndless|onRaid|tapPlaza|answerCamp|chooseLab|placeDeco|unplaceDeco|buyDeco|saveRun|clearRun|loadRun)\b/;
+  for(const f of screens){
+    const s=src(f);
+    for(const m of s.matchAll(/import\s*\{([^}]*)\}\s*from\s*'\.\/(store|save|village|guard|defense|deco|lab|send|bond|mates)\.js'/g)){
+      const names=m[1].split(',').map(x=>x.trim().split(/\s+as\s+/)[0]).filter(Boolean);
+      for(const n of names){
+        // a dry-run probe on a structuredClone that only decides whether to dispatch the owner command is not a write
+        if(n==='syncDefense'&&[...s.matchAll(/syncDefense\(/g)].length===[...s.matchAll(/syncDefense\(structuredClone\(/g)].length)continue;
+        assert.doesNotMatch(n,banned,`${f} imports legacy writer ${n} from ${m[2]}.js`);
+      }
+    }
+    const writes=[...s.matchAll(/localStorage\.(setItem|removeItem|clear)\(([^,)]*)/g)].map(x=>x[2].trim());
+    if(f==='main.js')assert.deepEqual(writes,['UP_KEY'],'main writes only the diagnostics upload mark');
+    else assert.deepEqual(writes,[],f+' writes no storage');
+  }
+});

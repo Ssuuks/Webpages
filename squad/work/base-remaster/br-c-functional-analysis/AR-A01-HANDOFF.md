@@ -1,0 +1,74 @@
+# AR-I-A01 인수 (S7 전체 애플리케이션 통합)
+
+기준 main `752597731b167be9f136f459ab0e5bb49397175b`(v2.106.0) → 이 PR v2.107.0. 설계·대응표·트랜잭션 순서는 [AR-A01-WORKBOARD](AR-A01-WORKBOARD.md).
+
+## 1. 결과 요약
+
+- 제품(main.js와 village·mates·story·raid·fort·field·deco·town view)이 P01 repository 하나만 정본으로 쓴다. 모든 영구 변경은 `app.dispatch`·`app.settle`·`app.checkpoint` 세 진입점과 명령 하나당 CAS 한 번으로 확정된다.
+- 옛 저장(`squad.v1`·`squad.run.v1`·`squad.raid.result.v1`)은 제품이 읽지도 쓰지도 않는다. 옛 저장 이전은 기존 사용자 결정대로 하지 않는다.
+- 전투 엔진·RNG·카탈로그·수치는 바꾸지 않았다. 판 안 계산은 그대로이고, 판 밖 영구 반영만 owner 명령으로 옮겼다.
+- 직접 배정 기능:
+  - F30-03(일시정지·저장 후 나가기·다시 시작): 실제 main.js 경로 시험에서 확인.
+  - F30-04(이어하기·포기): 실제 main.js 경로 시험에서 확인.
+  - F35-01(checkpoint): battle active checkpoint를 P01에 묶어 쓰고, 이어하기가 같은 run으로 끝나는 것을 확인.
+
+## 2. 단계별 커밋
+
+| 단계 | 커밋 | 내용 |
+|---|---|---|
+| A01-1 | dc61e5f, 30a88b3, aeb02ad | P01 command receipt·원자적 출격 admission(저장 schema 2), application service, 단일 writer, 새로 시작, 백업 코드, 저장 장애 상태 |
+| A01-2~5 | 937959f | 화면 전부를 app 명령으로 연결, 기존 writer 제거, P02 기록, raid 보관함 v2 |
+| A01-5 | d1ca051 | 실제 main.js 경로 시험, 연결 오류 2건 수정(raid 시트의 장면 포트, 수비대 설계도·소모품 투영) |
+| A01-4 | f42a1dd | 제품 경로 시험에 인연·모닥불·무한 종료 정산 추가 |
+| A01-4 | 054c14f | 부팅 맞추기(`app.boot`)가 제품에서 한 번도 불리지 않던 것을 연결 |
+| 마감 | 이 PR 끝 커밋 | 복구전 제품 경로 시험, 화면 writer 정적 시험, 문서, v2.107.0 |
+
+## 3. S8(U01~03·P03)을 위한 공개 API
+
+화면은 아래만 써야 한다. 정본을 직접 고치면 다음 커밋에서 버려진다(`app.view()`는 분리된 투영).
+
+- 명령: `app.dispatch(cmd)` → `{ok, value?, code?, why?, duplicate?}`.
+  - owner 명령: `{type:'owner', owner, command}`. 허용 목록은 `UI_OWNER_COMMANDS`(app/commands.js).
+  - 앱 명령: `app.settings{key,value}`, `app.tips{keys}`, `app.codex{kind,ids}`, `app.heroes-seen{ids}`, `app.marks{seenSim,nagged,backupAt}`, `app.supply{supply}`, `campaign.ending{cycle}`, `app.boot`, `run.launch`, `run.discard{runId,source}`, `scene.enqueue{where}`, `scene.finish{id,sessionId,read}`, `progress.resumed`, `defense.terminal`.
+- 전투 수명: `app.checkpoint(active)`, `app.settle({runId,source,payload,cmdId?})`, `app.active()`, `app.hasReceipt(runId,source)`.
+- 조회: `app.view()`, `app.freshView()`, `app.game()`, `app.receipts()`, `app.commandIds()`, `sceneNow(catalog,game)`, `storageModeOf(app)`, `app.status`·`app.code`·`app.readOnly`·`app.saveFault`·`app.durable`·`app.revision`·`app.lineage`.
+- 구독: `app.subscribe(fn)`. `fn(why)`의 why는 boot·commit·remote·takeover·restore·lost-writer·stale·duplicate 등.
+- 저장 관리: `app.takeover()`, `app.exportBackup()`, `app.restoreBackup(backup)`, `app.replaceFromBackup(backup,{confirm:'discard-current-progress'})`, `app.exportPreviousBackup()`, `app.startOver(...)`, 손상 저장용 `app.exportRaw`·`resetDamaged`·`restoreDamaged`, 정산 재시도 `app.retryPending()`, `encodeBackupCode`·`decodeBackupCode`·`peekBackup`(app/backup.js).
+- 표시 묶음: `createMarks(app)`(product.js)가 팁·도감·본 영웅 같은 표시를 0.8초 단위로 묶어 `app.*` 명령 하나로 보낸다.
+- main.js 안의 `act(cmd)`·`ownerAct(owner,command)`가 거절 문구 토스트와 저장 장애 안내를 함께 처리한다. 새 화면도 이 둘을 쓰면 된다.
+- 시험 표면 `window.__squad`: 화면 버튼이 부르는 함수를 그대로 노출한다(deco·village·screen·title·upgrade·fort.build·fort.fix·app 조회). 새 상태 변경 경로는 없다.
+
+S8에 남기는 범위: 화면 흐름·튜토리얼·뒤로가기·입력 중복 방지(U01), 표현·에셋(U02), 설정·음향·진동·저사양(U03), 오프라인 캐시·PWA·버전(P03). 이 PR은 SW SHELL에 app/*.js 9개를 넣고 버전만 올렸다.
+
+## 4. 검증
+
+| 항목(지시 6절) | 근거 | 결과 |
+|---|---|---|
+| 1 캠페인·무한·직접 방어·복구전 출격~정산 | product.mjs 1~4, 7, 10, 11 | PASS (DOM 대역) |
+| 2 소환·편성·강화·재화 소비 | ar-m02/m04 unit, product.mjs 8(강화), unit(소환 seed 재전달) | PASS |
+| 3 마을 성장·파견·의뢰·연구·시설 구매·수리 | product.mjs 6~8·11, ar-m05/m03 unit | PASS |
+| 4 서사·선택·인연·알림·마을 복귀 | product.mjs 9, unit(N03 같은 커밋) | PASS |
+| 5 전투·장면 중 새로고침·재접속 | product.mjs 3(저장 후 나가기→이어하기), unit(재부팅 복구) | Node만 PASS, 실제 브라우저 새로고침 미검증 |
+| 6 정산 직전·직후 저장 실패·재시도 | unit 43·71(쿼터·settle 실패 주입) | PASS (Node) |
+| 7 동시 탭·낡은 writer·중복 명령·receipt | unit 95·107·124, ar-p01 201 | PASS (Node) |
+| 8 백업·복원·손상·권한·쿼터 | ar-p01, unit 154·189, product.mjs 5·7 | PASS (Node) |
+| 9 기존 관측 기록과 P02 중복 | playlog 관측 제거, P02 커밋 뒤 기록, unit 148 | PASS |
+| 10 영구 writer 단일 진입·의존 | unit 249(정적), 작업판 7절 | PASS |
+
+- `node --test squad/tests/ar-*/unit.mjs` 전체, `squad/tests/ar-a01/product.mjs` 12/12.
+- 기존 시험(squad-tests 행렬)은 같은 시험을 main 7525977에서도 돌려 비교했다. 실패는 모두 main에도 같은 이름으로 있는 기존 실패다(art 31, story 1, bond 21, lab 20·21, quest 2건). run.mjs는 SW 목록을 고친 뒤 main과 같다.
+- 실제 브라우저 E2E(town-flow·field-flow·dr-mobile, P01 브라우저 시험)는 이 환경에 Chromium이 없어 실행하지 않았다. PASS로 적지 않는다.
+
+## 5. 남은 일(P2·이관)
+
+- pagehide checkpoint는 최선 노력이다. 탭이 바로 죽으면 마지막 묶음 이후 몇 초가 사라질 수 있다(이어하기는 마지막 checkpoint에서).
+- N03 `projectedReceipts`가 계속 늘어난다. 상한·정리는 N03 담당.
+- 메모리 모드(IndexedDB 없음)에서는 저장 후 나가기 토스트가 "저장하지 못했어요"로 뜬다. 문구는 U01.
+- 장면은 줄 단위 checkpoint가 없다. 새로고침하면 장면 처음부터 다시 본다.
+- save.js의 run v1·raid v1 함수와 store.js 쓰기 함수는 제품이 부르지 않는 남은 코드다. 기존 시험이 참조해서 남겼다.
+- M03/N02 거절 중 owner가 이유를 주지 않는 경우 일반 문구가 뜬다.
+- raid `plays` 집계는 옮기지 않았다(쓰는 곳 없음).
+- P02 기록에 화면 빌드 메타가 빠진다.
+- raid 보관함 v2는 localStorage에 있다. 정본이 아니며 receipt가 중복 정산을 막는다.
+- town.got/joy 정규화는 두 번째 부팅의 boot-village에서만 일어난다(첫 부팅 새 게임에는 쓰지 않으려는 의도).
+- 실제 브라우저·Galaxy 실기기의 새로고침·동시 탭·IndexedDB 쿼터 시험은 S8/P03 또는 독립 검증으로 넘긴다.
