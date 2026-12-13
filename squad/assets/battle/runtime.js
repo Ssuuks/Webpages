@@ -586,7 +586,12 @@ function runtime(cfg, content, st0, l20, ports) {
       st.stats.activity.gates++;
       cues.push({ kind: 'gate', op:g.op, value:g.value, n:sq.n, before, row:g.row, cell:g.cell, z:g.z });
     }
-    if (sq.wiped) return end();
+    if (sq.wiped) {
+      // Crossing a shot gate removes its L2 bodies. Settle those events at
+      // the existing barrier before terminal R10, without running R4-R9.
+      barrier();
+      return end();
+    }
     BF.gateWindow(ctx); BF.propWindow(ctx); BF.zoneWindow(ctx);
     followups.push(...BF.moveProps(ctx));
     // R4 foes: window, move, boss phase/telegraphs, contact detection (BE + BF).

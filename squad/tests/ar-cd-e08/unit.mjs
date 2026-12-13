@@ -262,3 +262,37 @@ test('E08 D02: assembly reuse follows level, expiry, removal and transactional r
   assert.ok(bt.command({kind:'setMods',remove:[{mod,src}]}).ok);
   assert.equal(atk(bt),initial);
 });
+
+test('E08 final P1: shot gate wipe drains removal events before terminal checkpoint and restore',async()=>{
+  const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
+  const {createProductBattleContent}=await import('../../assets/battle/product.js');
+  const content=await createProductBattleContent();
+  for(const shot of [false,true]){
+    const config={runId:'e08-gate-wipe-'+shot,seed:81520,squad:'bsquad:main',
+      initial:{troops:10},mode:{win:'none'},stage:{speed:8,window:{ahead:120,back:14},foes:[],props:[],
+        rows:[{z:6,cells:[[-4.5,0],[0,4.5]].map(([x0,x1])=>({x0,x1,op:'add',value:-50,
+          ...(shot?{shot:{per:1e9,step:1,cap:0}}:{})}))}]},
+      loadout:{specials:[],specialCap:0,facilities:[]}};
+    const b=createBattle({content,config});
+    const gateIds=b.state().field.gates.map(g=>g.l2);
+    assert.equal(gateIds.length,shot?2:0);
+    for(let i=0;i<120&&!b.result();i++)b.step({dir:0,skill:false});
+    assert.equal(b.result()?.outcome,'lost');
+    assert.equal(b.result().cause,'wipe');
+    assert.equal(b.facts().n,0);
+    assert.equal(b.cues().filter(c=>c.kind==='end').length,1);
+    const digest=b.digest(), cp=JSON.parse(JSON.stringify(b.checkpoint()));
+    assert.equal(cp.field.gates.length,0);
+    assert.equal(cp.stats.activity.gates,1);
+    assert.equal(cp.squad.ledger.byCause.gate.lost,10);
+    for(const id of gateIds)assert.equal(b.l2view().entity(id),undefined);
+    assert.equal(b.digest(),digest);
+    const restored=restoreBattle({content,checkpoint:cp});
+    assert.deepEqual(restored.result(),b.result());
+    assert.deepEqual(restored.checkpoint(),cp);
+    assert.equal(restored.digest(),digest);
+    for(let i=0;i<80;i++){b.step({dir:0});restored.step({dir:0});}
+    assert.deepEqual(restored.checkpoint(),b.checkpoint());
+    assert.deepEqual(restored.result(),b.result());
+  }
+});

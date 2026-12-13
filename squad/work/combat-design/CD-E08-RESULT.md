@@ -85,3 +85,10 @@
 - 같은 기술적 admission 최대 표본, 각각 워밍업 120·측정 300틱: 8시설·150적은 **p95 5.9ms**, 63벽·150적(최대 255 복합 원)은 **5.6ms**, 모두 목표 8 이내. 정상 배치에 동일한 기술 fixture가 나타난다는 뜻은 아님. 명령 거절·드롭·포화 0.
 - 재현: `perf-product.py` / `perf-admission.py`와 동일 Playwright·Chromium, 저장소 HTTP 서버. `perf-parity.mjs <checkout>`으로 수정 전후 각 체크아웃의 전투 결과와 cue/화면 조회·checkpoint 해시를 같은 고정 입력 기준에서 대조한다. Galaxy 실기·최종 고급 모델 독립검증·사용자 머지/AR 재개 승인은 별도이며, Draft 유지.
 - 로컬 AR 450/450. 수정 전후 **34,404틱**(캠페인 3·방어/복구 2·원정 2개 보스/카드)에 대해 직렬화한 결과·cue·표시 조회·checkpoint 해시 일치. 캠페인 세 표본의 중간 reload 및 원정 두 offer reload 포함.
+
+### 외부 최종 교차검증 및 종료 결함 보완
+
+[Claude 독립 교차검증](https://github.com/Ssuuks/Webpages/pull/343#issuecomment-7668256710) (HEAD `92558148`): P0 0/P1 1/P2 1. D01 63벽 900틱/64벽 거절, 450 unit, 34,404틱 3개 checkout 동등성, 독립 60,590틱·명령 3,568건·복원 232회 일치 보고. Chromium 성능/장애는 이전 증거 재사용. 신규 설계/성능 작업 불필요.
+- P1: R3 shot gate 전멸 시 BF 제거 이벤트가 남은 채 R10 종료, checkpoint fault. 기존 barrier로 이벤트를 소비하고 즉시 R10; R4~R9를 추가 실행하지 않으며 판정·수치·저장 형식 불변.
+- P2: `main.finish`의 terminal checkpoint 생성 예외를 별도로 처리. 정상 저장 거절은 기존 S05/S06 흐름 유지. 예외 시 프레임 진행 중단·명시 안내·동일 탭 재시도/타이틀 복귀, 유효성 확인 전 영구 정산하지 않으며 이전 내구 checkpoint 보존. pagehide 예외 시 writer 해제.
+- 회귀: shot 유무 최소 전멸 fixture, 제거된 몸체/게이트 손실/종료 cue, JSON checkpoint·복원 및 terminal 시계 일치. 해당 HEAD CI 및 실제 제품 캠페인/원정 패배·예외 주입 확인, 정상 시나리오 perf-parity 비교 후 종료. 개발자 수정 증거와 외부 리뷰의 실행 증거를 분리. 현재 HOLD, 사용자 승인 전 머지하지 않는다.

@@ -3806,32 +3806,45 @@ function finish(unloading = false) {
   if(resultShown||!s||!runWriter.owns(run?.id))return;
   const resumable=run.mode!=='raid', owner=run;
   let terminalOnDisk=false, keepOwner=false;
-  if(resumable){
-    // If the current terminal cannot be written, an already-durable terminal
-    // still suffices; an older live checkpoint does not.
-    const wrote=saveRunNow(true), saved=wrote?null:loadDurableRun();
-    terminalOnDisk=!!wrote||(saved?.id===owner.id&&terminalSavedRun(saved));
-    if(unloading&&terminalOnDisk)return;
-  }
+  const onWriteFailure=(checkpointFault=false)=>{
+    if(unloading)return;
+    if(!checkpointFault&&resumable&&(terminalOnDisk||progressIsIsolated())){deferSettlement();return;}
+    readSettlementData();
+    keepOwner=true;
+    terminalRetry=owner;
+    // A checkpoint exception happens before finishNow sets these flags.
+    // Stop the live frame loop, keep the last durable checkpoint and never
+    // settle a result whose runtime checkpoint could not be validated.
+    if(checkpointFault){mode='result';resultShown=true;releaseWake();hideEta();}
+    show(null);
+    notice('결과를 아직 저장하지 못했어요',
+      checkpointFault?'전투 결과 기록을 만들지 못했어요. 다시 저장하거나 마지막으로 저장된 시점부터 이어 할 수 있어요.':resumable?'이 창에 결과를 보관하고 있어요. 기기 저장을 확인한 뒤 다시 저장을 누르세요. 창을 닫으면 마지막으로 저장된 시점으로 돌아갈 수 있어요.':'방어전 결과의 저장을 완료하지 못했어요. 다시 저장을 누르세요. 결과 기록까지 저장되지 않았다면 창을 닫을 때 결과가 사라질 수 있어요.',[
+      {label:'다시 저장',primary:true,fn:()=>{
+        if(terminalRetry!==owner||run!==owner||!runWriter.owns(owner.id))return;
+        terminalRetry=null;
+        resultShown=false;
+        finish();
+      }},
+      ...(checkpointFault?[{label:'타이틀로',fn:()=>goTitle()}]:[]),
+    ]);
+    armHistory();
+  };
   try {
-    finishNow(()=>{
-      if(unloading)return;
-      if(resumable&&(terminalOnDisk||progressIsIsolated())){deferSettlement();return;}
-      readSettlementData();
-      keepOwner=true;
-      terminalRetry=owner;
-      show(null);
-      notice('결과를 아직 저장하지 못했어요',
-        resumable?'이 창에 결과를 보관하고 있어요. 기기 저장을 확인한 뒤 다시 저장을 누르세요. 창을 닫으면 마지막으로 저장된 시점으로 돌아갈 수 있어요.':'방어전 결과의 저장을 완료하지 못했어요. 다시 저장을 누르세요. 결과 기록까지 저장되지 않았다면 창을 닫을 때 결과가 사라질 수 있어요.',[
-        {label:'다시 저장',primary:true,fn:()=>{
-          if(terminalRetry!==owner||run!==owner||!runWriter.owns(owner.id))return;
-          terminalRetry=null;
-          resultShown=false;
-          finish();
-        }},
-      ]);
-      armHistory();
-    });
+    if(resumable){
+      // If the current terminal cannot be written, an already-durable terminal
+      // still suffices; an older live checkpoint does not.
+      let wrote;
+      try { wrote=saveRunNow(true); }
+      catch(error){
+        console.warn('Terminal checkpoint failed',error);
+        onWriteFailure(true);
+        return;
+      }
+      const saved=wrote?null:loadDurableRun();
+      terminalOnDisk=!!wrote||(saved?.id===owner.id&&terminalSavedRun(saved));
+      if(unloading&&terminalOnDisk)return;
+    }
+    finishNow(()=>onWriteFailure());
   } finally { if(!keepOwner)runWriter.release(); }
 }
 // Do not erase a different tab's newly started run when showing an already settled result.
