@@ -3,7 +3,7 @@
 - 기준 main: ea7c1d950c136545af412b8c127bcece456346f5 (#351 merge, v2.104.0).
 - 선행 #348/#351 G01~03 terminal facts; #286 M04 wallet; M02 roster contracts.
 - 범위: domain 계획/후보 및 query. main 제품 writer, 전투 엔진, save, battle rules/state/L2 rules 변경 없음. A01까지 기존 제품 경로 유지.
-- 상태: 구현 초안, 신규 CI 및 독립 검증 확인 전 HOLD. 아래 시험은 등록한 시험이며 실행 결과가 아니다.
+- 상태: #353 최초 HEAD 3c87f0f 독립 검증 HOLD (P0 0 / P1 1). 474/474 및 CI 49096337101 PASS, 자동/위임 120건 및 실제 3모드 결과 정산 동등 확인은 사용자 전달 독립 보고 인수. P1 수정 HEAD는 신규 CI와 독립 재확인 전 HOLD.
 
 ## M01 계약
 
@@ -19,6 +19,7 @@
 
 `domain/defense.js`: createDefense, defenseFacts, defenseLaunchFacts, reduceDefense.
 - ctx.progress=M01 snapshot, town/quest=M05 facts. wallet.balance/plan=M04 read/plan 포트. guard/raid/fort만 소유; bp 및 kits는 조회 projection에서만 주입. 기존 계산 함수를 재사용하되 임시 후보에서만 호출한다.
+- 브리핑 조회: `defenseFacts(state,ctx,wallet,pick={})`에 UI의 현재 소모품 선택을 전달한다. `odds`는 실제 실행과 같은 `autoCalc` (정규화된 `cons` 포함), `briefing`은 `raidInfo`, `raidTwistInfo`, `raidScout`의 결과와 `showPlan`, 조건부 표시용 `plan`, `cons`, `consCost`, `autoCost`, `hireCost`를 반환한다. 정찰조가 다치거나 감시탑이 침식된 경우 기존 노출 정책 유지. 경보가 없으면 `odds`/`briefing`은 null. 기존 table/cache 참조는 복제 후 freeze한다. 선택 변경 시 같은 snapshot으로 조회를 다시 계산하고 A01 admission에서 같은 선택을 재검증한다.
 - command: record-settle, sync-defense, heal-sortie, take-news, recruit, gear, hire-unit, promote, train, craft-kit, equip-kit, build-facility, repair-pay, direct-cons, auto, hire, terminal.
 - 자동/위임은 현재 경보 c/k 확인, 비용 선검사 후 확정 roll tape 사용. 비용과 보상은 ordered delta로 M04 검증. 부족/낡은 target/누락 roll은 후보 반환 금지. RNG 생성·저장 및 admission은 A01.
 - 시설 8종, 전용 슬롯, Lv 1~3, 설계도 0/1 보유 권리 및 승급 조건. 유료 수리는 scar/sleep target 확인. 무료 복구전의 admission 및 terminal target 확인. run-only/town ledger는 판내 정보이며 BROKEN을 영구 scar로 승격하지 않음. 기존 직접 패배 부상 정책, 자동 패배 침식 정책 유지.
@@ -38,8 +39,8 @@
 | F08-03, F09-01, F10-02 | M01 progress/settlement: 별·학습·회차·순찰·해금 | campaign vectors, ending/learning/cycle |
 | F18-01~06 | M01 campaign/endless/ending: 승패·최초·기록·이정표·포기 | first clear/replay/loss/quit, endless vectors |
 | F19-01~05 | M01 ordered settlement/M04/M02, receipt 경계 | boss ledger, retry, first milestone, real reducers |
-| F12-01/02/06 | M03 raidDue/raidNext/sync-defense, launch facts | alarm/direct admission |
-| F13-01~04 | M03 auto/hire, sideReward, cost/roll | auto/hire success/failure/shortfall |
+| F12-01/02/06 | M03 raidDue/raidNext/sync-defense, launch/briefing facts | alarm/direct admission, scout/tower visibility |
+| F13-01~04 | M03 auto/hire, sideReward, cost/roll | auto/hire success/failure/shortfall, selection-aware quote vs execution |
 | F14-01~09 | M03 recruit/gear/unit/train/promote/kit/heal | guard growth, kit inventory, healing |
 | F15-01/02/12/13 | M03 build-facility/repair-pay/terminal | eight facilities x 3 levels, slots, repair |
 | F19-07 | M03 terminal and ordered wallet plan | direct win/loss/blueprint/retry |
