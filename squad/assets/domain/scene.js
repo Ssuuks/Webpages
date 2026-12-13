@@ -6,7 +6,7 @@ import {reject,count,positive} from './progress.js';
 import {accepted,copy,frozen,record,token,narrativeProjection,own} from './narrative-context.js';
 import {eligible,conditionValue,narrativeFacts} from './narrative-condition.js';
 export const createScene=()=>frozen({seen:[],queue:[],history:{}});
-function definition(id,catalog){const sc=C.sceneById(id);return sc?{id,legacy:sc}:catalog?.get('narrative-scene',id)?.data??null;}
+function definition(id,catalog){const sc=C.sceneById(id);return sc?{id,legacy:sc}:catalog?.list('narrative-scene').find(x=>x.id===id)?.data??null;}
 function whereValid(w,d){
   if(!record(w))return false;
   switch(w.kind){
