@@ -198,3 +198,46 @@ test('unverified floor backup with pending never reactivates the old run; health
   code(await a.settle(restored.token,settlement),'pending-mismatch');
   code(await a.restoreBackup(backup,restored.token),'lineage-mismatch');
 });
+test('A01 command receipts: re-delivery returns the committed outcome, writes nothing, survives stale tokens and backups', async () => {
+  const f=fixture(), a=f.repo();
+  const fresh=await a.create({coins:0});
+  const one=await a.update(fresh.token,{coins:5},{command:{cmdId:'cmd-1',outcome:{coins:5}}});
+  assert.equal(one.ok,true);
+  assert.deepEqual(one.envelope.commands,[{cmdId:'cmd-1',revision:1,outcome:{coins:5}}]);
+  const again=await a.update(one.token,{coins:10},{command:{cmdId:'cmd-1'}});
+  assert.deepEqual([again.ok,again.code,again.command.outcome,again.readOnly],[false,'duplicate-command',{coins:5},false]);
+  const stale=await a.update(fresh.token,{coins:10},{command:{cmdId:'cmd-1'}});
+  assert.deepEqual([stale.code,stale.readOnly],['duplicate-command',true]);
+  assert.equal((await a.read()).envelope.revision,1);
+  code(await a.update(fresh.token,{coins:10},{command:{cmdId:'cmd-2'}}),'stale-writer');
+  code(await a.update(one.token,{coins:1},{command:{cmdId:' bad'}}),'invalid-input');
+  code(await a.update(one.token,{coins:1},{command:{cmdId:'x',outcome:[1]}}),'invalid-input');
+  // bounded window, ordered, integrity-covered
+  let t=one.token;
+  for(let i=0;i<70;i++){ const r=await a.update(t,{coins:i},{command:{cmdId:'c'+i}}); assert.equal(r.ok,true); t=r.token; }
+  const cur=(await a.read()).envelope;
+  assert.equal(cur.commands.length,64); assert.equal(cur.commands[0].cmdId,'c6'); assert.equal(cur.commands.at(-1).cmdId,'c69');
+  f.raw(x=>{x.commands[0].outcome={coins:999};}); code(await a.read(),'corrupt');
+  f.raw(x=>{x.commands[0].outcome=null;});
+});
+test('A01 admission: start commits launch cost and active marker atomically; clearActive may commit an owner end', async () => {
+  const f=fixture(), a=f.repo();
+  const fresh=await a.create({coins:50});
+  f.fault('AbortError');
+  code(await a.start(fresh.token,battle,{game:{coins:20},command:{cmdId:'go'}}),'aborted');
+  assert.deepEqual([(await a.read()).envelope.active,(await a.read()).envelope.game.coins],[null,50]);
+  assert.equal((await a.start(fresh.token,battle,{game:{coins:20},command:{cmdId:'go'}})).ok,true);
+  const go=(await a.read()).envelope;
+  assert.equal(go.active.runId,battle.runId); assert.equal(go.game.coins,20);
+  assert.deepEqual(go.commands.map(x=>x.cmdId),['go']);
+  code(await a.start(fresh.token,battle,{game:{coins:0},command:{cmdId:'go'}}),'duplicate-command');
+  f.fault('QuotaExceededError');
+  const tok={revision:go.revision,writerEpoch:go.writerEpoch,writerId:go.writerId,lineage:go.lineage};
+  code(await a.clearActive(tok,battle,{game:{coins:1},command:{cmdId:'end'}}),'quota');
+  assert.equal((await a.read()).envelope.active.runId,battle.runId);
+  const end=await a.clearActive(tok,battle,{game:{coins:1},command:{cmdId:'end'}});
+  assert.equal(end.ok,true); assert.equal(end.envelope.active,null); assert.equal(end.envelope.game.coins,1);
+  const backup=(await a.exportBackup()).backup;
+  const restored=await a.restoreBackup(backup,end.token);
+  assert.deepEqual(restored.envelope.commands.map(x=>x.cmdId),['go','end']);
+});

@@ -1,4 +1,4 @@
-import { SAVE_SCHEMA_VERSION, SaveError, check, canonical, copy, id, record, receiptKey,
+import { SAVE_SCHEMA_VERSION, COMMAND_RECEIPT_LIMIT, SaveError, check, canonical, copy, id, record, receiptKey,
   validActive, seal, verify, verifyRecoveryFloor, backupChecksum, sameRaw } from './envelope.js';
 
 const keyOf = x => receiptKey(x.runId, x.source);
@@ -42,7 +42,8 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
       revision: current ? nextCounter(current.revision) : 0,
       writerEpoch: current?.writerEpoch ?? 0, writerId,
       lineage: current?.lineage ?? newLineage(),
-      game: current?.game, active: current?.active, receipts: current?.receipts, ...fields,
+      game: current?.game, active: current?.active, receipts: current?.receipts,
+      commands: current?.commands ?? [], ...fields,
     });
     const next = await seal(body);
     await verify(next, identity);
@@ -53,12 +54,25 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     }
     return expose(next);
   }
-  async function edit(token, build, signal) {
+  // A01 command receipt: a re-delivered cmdId returns the committed outcome and
+  // writes nothing, even from a stale token (readOnly tells the caller which).
+  const commandOf = input => {
+    if (input === undefined || input === null) return null;
+    const c = copy(input);
+    check(record(c) && id(c.cmdId) && (c.outcome === undefined || c.outcome === null || record(c.outcome)));
+    return { cmdId: c.cmdId, outcome: c.outcome ?? null };
+  };
+  const withCommand = (current, command, fields) => command ? { ...fields,
+    commands: [...current.commands, { cmdId: command.cmdId, revision: nextCounter(current.revision), outcome: command.outcome }]
+      .slice(-COMMAND_RECEIPT_LIMIT) } : fields;
+  async function edit(token, build, signal, command = null) {
     token = copy(token ?? null);
     const current = await get();
     if (!current) return fail('missing');
+    const done = command && current.commands.find(x => x.cmdId === command.cmdId);
+    if (done) return fail('duplicate-command', { command: done, readOnly: !same(token, current) || current.writerId !== writerId });
     if (!same(token, current) || current.writerId !== writerId) return stale(current);
-    return write(current, build(current), signal);
+    return write(current, withCommand(current, command, build(current)), signal);
   }
 
   async function parseBackup(backup) {
@@ -99,7 +113,7 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     const next = await seal(copy({
       schemaVersion: SAVE_SCHEMA_VERSION, ...identity, revision: nextCounter(source?.revision ?? 0),
       writerEpoch: nextCounter(source?.writerEpoch ?? 0), writerId, lineage,
-      game, active: null, receipts: source?.receipts ?? [],
+      game, active: null, receipts: source?.receipts ?? [], commands: [],
     }));
     await verify(next, identity);
     const result = await adapter.compareAndSwap(raw, next, {
@@ -113,7 +127,7 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     create: safely(async (game, { signal } = {}) => {
       game = copy(game); check(record(game));
       const current = await get();
-      return current ? fail('already-exists') : write(undefined, { game, active: null, receipts: [] }, signal);
+      return current ? fail('already-exists') : write(undefined, { game, active: null, receipts: [], commands: [] }, signal);
     }),
     takeover: safely(async (token, { signal } = {}) => {
       token = copy(token ?? null);
@@ -122,20 +136,23 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
       if (!same(token, current)) return stale(current);
       return write(current, { writerEpoch: nextCounter(current.writerEpoch) }, signal);
     }),
-    update: safely(async (token, game, { signal } = {}) => {
-      game = copy(game); check(record(game));
+    update: safely(async (token, game, { signal, command } = {}) => {
+      game = copy(game); check(record(game)); command = commandOf(command);
       return edit(token, current => {
         check(current.active?.kind !== 'pending-settlement', 'pending-settlement');
         return { game };
-      }, signal);
+      }, signal, command);
     }),
-    start: safely(async (token, active, { signal } = {}) => {
+    // A01 admission: optional game commits the launch cost with the active marker.
+    start: safely(async (token, active, { signal, game, command } = {}) => {
       active = copy(active); validActive(active); check(active && active.kind !== 'pending-settlement');
+      if (game !== undefined) { game = copy(game); check(record(game)); }
+      command = commandOf(command);
       return edit(token, current => {
         check(!current.active, 'active-exists');
         check(!current.receipts.some(x => keyOf(x) === keyOf(active)), 'duplicate-settlement');
-        return { active };
-      }, signal);
+        return game === undefined ? { active } : { active, game };
+      }, signal, command);
     }),
     checkpoint: safely(async (token, active, { signal } = {}) => {
       active = copy(active); validActive(active); check(active && active.kind !== 'pending-settlement');
@@ -144,13 +161,16 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
         return { active };
       }, signal);
     }),
-    clearActive: safely(async (token, target, { signal } = {}) => {
+    // Optional game: a non-paying end (e.g. an unresumable direct defense) commits its owner effects atomically.
+    clearActive: safely(async (token, target, { signal, game, command } = {}) => {
       target = copy(target); check(id(target?.runId) && id(target.source));
+      if (game !== undefined) { game = copy(game); check(record(game)); }
+      command = commandOf(command);
       return edit(token, current => {
         check(current.active && current.active.kind !== 'pending-settlement' &&
           keyOf(current.active) === keyOf(target), 'active-mismatch');
-        return { active: null };
-      }, signal);
+        return game === undefined ? { active: null } : { active: null, game };
+      }, signal, command);
     }),
     stageSettlement: safely(async (token, active, { signal } = {}) => {
       active = copy(active); validActive(active); check(active?.kind === 'pending-settlement');
@@ -213,6 +233,7 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
         revision: nextCounter(Math.max(current?.revision ?? 0, source.revision)),
         writerEpoch: nextCounter(Math.max(current?.writerEpoch ?? 0, source.writerEpoch)),
         lineage: source.lineage, game: source.game, active: source.active, receipts: source.receipts,
+        commands: source.commands,
       }, signal, preservePrevious, preserveQuarantine);
     }),
     // Raw exports are diagnostic data, never trusted backups. UI can serialize
