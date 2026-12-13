@@ -4,6 +4,9 @@ The second version is simulated by the local server; production is never modifie
 """
 import argparse
 import os
+import ssl
+import subprocess
+from tempfile import TemporaryDirectory
 import threading
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
@@ -32,14 +35,37 @@ class H(SimpleHTTPRequestHandler):
    self.send_response(200);self.send_header('Content-Type','text/javascript');self.send_header('Cache-Control','no-store')
    self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
   else:super().do_GET()
-s=ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=s.serve_forever,daemon=True).start()
-u=f'http://127.0.0.1:{s.server_port}/squad/'
+s=ThreadingHTTPServer(('127.0.0.1',0),H)
+with TemporaryDirectory() as cert_dir:
+ cert,key=Path(cert_dir)/'cert.pem',Path(cert_dir)/'key.pem'
+ subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-keyout',str(key),'-out',str(cert),'-days','1',
+                 '-subj','/CN=127.0.0.1','-addext','subjectAltName=IP:127.0.0.1'],check=True,capture_output=True)
+ tls=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);tls.load_cert_chain(cert,key)
+s.socket=tls.wrap_socket(s.socket,server_side=True)
+threading.Thread(target=s.serve_forever,daemon=True).start()
+u=f'https://127.0.0.1:{s.server_port}/squad/'
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=args.chromium,args=['--no-sandbox'])
+ b=p.chromium.launch(executable_path=args.chromium,args=['--no-sandbox','--ignore-certificate-errors'])
  c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
- c.add_init_script("if(location.pathname.startsWith('/squad/')) navigator.serviceWorker?.register('./sw.js').catch(console.warn)")
  g=c.new_page();errs=[];g.on('pageerror',lambda e:errs.append(str(e)))
  g.goto(u,wait_until='domcontentloaded');g.wait_for_function('window.__squad?.mode==="play"')
+ g.keyboard.down('ArrowRight');g.wait_for_function('__squad.state.squad.x>0.5');g.keyboard.up('ArrowRight')
+ canvas=g.locator('#cv').bounding_box()
+ assert canvas is not None
+ y=int(canvas['y']+canvas['height']*0.63); x=int(canvas['x']+canvas['width']/2)
+ cdp=c.new_cdp_session(g)
+ def touch(kind,px=None):
+  cdp.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[] if px is None else [{'x':px,'y':y,'id':1}]})
+ touch('touchStart',x);touch('touchMove',x-32);touch('touchMove',x-135)
+ g.wait_for_function('__squad.state.squad.x < -0.5')
+ touch('touchEnd')
+ assert g.locator('#tut').is_hidden()
+ touch('touchStart',x+100)
+ g.wait_for_function('__squad.state.squad.x > 0.5')
+ touch('touchEnd')
+ g.keyboard.press('p');g.wait_for_function('__squad.mode==="pause"')
+ g.locator('#pResume').tap();g.wait_for_function('__squad.mode==="play"')
+ print('mobile viewport: keyboard, touchscreen drag and side hold, tutorial dismissal, keyboard pause/tap resume',flush=True)
  g.evaluate('async()=>await navigator.serviceWorker.ready.then(()=>true)')
  print('installed from complete shell',flush=True)
  g.locator('#btnPause').tap();g.locator('#pSaveQuit').tap();g.wait_for_function('__squad.mode==="title"')

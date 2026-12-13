@@ -12,7 +12,7 @@
 | F29-06 | main.finishNow/result + renderResultStats | 제품 대역 첫 보상·이어하기·직접 방어·복구; 실제 UI 통계 전수 미검증 — 부분 |
 | F29-07 | main.openBuilding → 각 view | 제품 대역 모든 마을 화면 열림, 시설 지불/거절 — 부분(실제 터치 동선) |
 | F29-08 | main.show/armHistory/popstate | Chromium pause/save/resume, 단일 출격 경합 차단 — 부분, 중첩 뒤로가기 추가 |
-| F30-01 | main.currentInput/onDown/onMove 및 keydown | Chromium 390×844 키 이동/누른 채 pause/터치·재접속 — 부분(드래그·실기) |
+| F30-01 | main.currentInput/onDown/onMove 및 keydown | Chromium 390×844 키 이동·실제 터치 입력 드래그/홀드·재접속 — 브라우저 계약 통과, 실기 감각 별도 |
 | F30-02 | main.pressSkill/updateHeroUi → BR input | 수동 중복 요청과 반복키 차단 코드; 실제 영웅·자동 조건 실행 추가 — 부분 |
 | F31-08 | main.showGuide/watchTips/endTutorial | 실제 최초 출격 키 입력·이동, 안내 반복키 억제 — 부분 |
 | F31-09 | main.startAttract/frame | 비실전 BR로 구분; 타이틀 렌더 경로 확인 — 부분, 상태 무변이 재측정 필요 |
@@ -32,7 +32,7 @@
 | F33-02 | music.createMusic + main.updateMusic/musicMood | 브라우저 음악 플래그 유지, 지역 전환 재생/실청 — 부분 |
 | F33-03 | main.renderSet/applySettings → app.settings | Chromium 음악/효과음/저사양 저장, 다음 부팅 보존 — 부분(전체 옵션 적용) |
 | F33-04 | platform.createWakeKeeper + main.frame/requestWake | 늦은 lock·중복·미지원 브라우저 대역과 품질 설정 저장, 성능/하드웨어 추가 — 부분 |
-| F38-05 | sw.install/activate/fetch + manifest + A01 CAS | Chromium 오프라인·대기·캐시 정리, 151개 셸; 앱 설치 UI·stale writer 실제 단말은 추가 — 부분 |
+| F38-05 | sw.install/activate/fetch + manifest + A01 CAS | Chromium HTTPS 자동 등록·오프라인·대기·캐시 정리, 151개 셸 — 브라우저 계약 통과, OS 설치 UI 별도 |
 | F38-06 | patch.PATCH + sw.VERSION + RULES | 자동 정확 버전 정합성과 제품 로드, 화면 바인딩 확인 — 부분(패치 표시 관측 보강) |
 
 실기·물리 고갈/OS 강제 종료는 개발 환경으로 합격 처리하지 않는다. #363의 검증된 시나리오는 정확한 변경 범위를 대조해 인수한다. S8의 남은 UI/표현 근거와 S9 제품 247행 증거는 최종 게이트에서 함께 연결한다. 무한모드 신규 구현·정식 출시·아트/서사 전면 적용은 정상 이관.
