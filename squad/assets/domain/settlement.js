@@ -60,12 +60,12 @@ export function planCampaignSettlement(progress,f,ctx){
   if(!validTroops(f.troops)||!count(f.kills)||!count(f.crateCoins)||!count(f.specials)||
     !numeric(ctx.par)||typeof ctx.support!=='boolean'||!numeric(ctx.coinPct)||!numeric(ctx.joyPct)||
     !numeric(ctx.coinMultiplier)||ctx.coinMultiplier<1||!validActivity(ctx.activity)||
-    !validDeck(ctx.deck)||typeof ctx.anyInput!=='boolean')return reject('INVALID_TERMS');
+    !validDeck(ctx.deck)||!(ctx.runLead===null||ctx.runLead===ctx.deck[0]&&typeof ctx.runLead==='string')||typeof ctx.anyInput!=='boolean')return reject('INVALID_TERMS');
   const won=f.outcome==='won',lv={L,cycle:c,tag:f.tag};
   const stars=won?(ctx.support?1:starsFor(ctx.par,f.troops.end,true,lv)):0;
   const parts=campaignParts({paid:true,won,cycle:c,L,prevStars});
   const newStars=Math.max(0,stars-prevStars);
-  const base=coinsFor(lv,{stats:{kills:f.kills,coins:f.crateCoins},squad:{sp:Array(f.specials).fill(null)}},won,stars,ctx.coinPct)*ctx.coinMultiplier+20*newStars;
+  const base=coinsFor(lv,{stats:{kills:f.kills,coins:f.crateCoins},squad:{sp:{length:f.specials}}},won,stars,ctx.coinPct)*ctx.coinMultiplier+20*newStars;
   const joy=Math.max(0,Math.round(base*ctx.joyPct/100));
   if(!count(base)||!count(joy)||!count(base+joy))return reject('INVALID_COIN_AMOUNT');
   add(steps,W.parts,parts,'campaign-king-first',{cycle:c,L,runId:f.runId});
@@ -89,7 +89,7 @@ export function planCampaignSettlement(progress,f,ctx){
   step(steps,'M03',{type:'sync-defense'});
   const result={paid:true,won,cycle:c,L,stars,prevStars,newStars,firstClear:won&&!prevStars,
     coins:base+joy,baseCoins:base,joyCoins:joy,parts,newAmmo,newGun,perfectNew:!allStars(progress)&&allStars(p)};
-  step(steps,'M05',{type:'campaign-finished',...result,runId:f.runId,deck:ctx.deck.map(stable),facts:clone(f),questFacts:clone(ctx.questFacts??null)});
+  step(steps,'M05',{type:'campaign-finished',...result,runId:f.runId,deck:ctx.deck.map(stable),lead:ctx.runLead?stable(ctx.runLead):null,supports:ctx.deck.slice(ctx.runLead?1:0).map(stable),facts:clone(f),questFacts:clone(ctx.questFacts??null)});
   step(steps,'M02',{type:'join-progress',origin:{runId:f.runId,cycle:c,L},autoLead:true});
   event(events,'RunEnded',f,{...result,facts:clone(f)});
   event(events,'ProgressChanged',f,{facts:progressFacts(p)});
@@ -158,7 +158,7 @@ export function planEndlessSettlement(progress,f,ctx){
     bossParts:ctx.petOpen?f.parts:0,prevT:progress.endless.bestT,t:seconds,
     opened:{stages:Array.from({length:Math.max(0,after.unl-before.unl)},(_,i)=>before.unl+i+1),
       relics:after.relics.filter(id=>!before.relics.includes(id)),flame:after.flame&&!before.flame}};
-  step(steps,'M05',{type:'endless-finished',...result,runId:f.runId,deck:deck.map(stable),facts:clone(f)});
+  step(steps,'M05',{type:'endless-finished',...result,runId:f.runId,deck:deck.map(stable),lead:f.deck.hero?stable(f.deck.hero):null,supports:f.deck.supports.map(x=>stable(x.id)),facts:clone(f)});
   event(events,'RunEnded',f,{...result,facts:clone(f)});
   event(events,'ProgressChanged',f,{facts:progressFacts(p)});
   return finish(f,p,steps,events,result);
