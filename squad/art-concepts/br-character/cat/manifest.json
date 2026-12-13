@@ -91,6 +91,64 @@
       "sha256": "f26d0b31385262116adae65dd6be516c2a303dac0fefbde2b7e0be2eb8b1fe9f",
       "gitBlobSha": "49f73e376529231a76183356f0f502c62142b7cb",
       "derivedFrom": "ap1_c03.sourceOriginals.cat-base-v03.webp"
+    },
+    {
+      "subjectId": "cat",
+      "role": "representative-fullbody-clean-derivative",
+      "file": "cat-fullbody-v14-transparent.png",
+      "status": "CANDIDATE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 645407,
+      "sha256": "3756277986852f92f61ca6cfc0c6a3ed17c3f903735eb40d04a2851de1da82cb",
+      "gitBlobSha": "9e4ee3743ad664f280b532505678af64c5f98f53",
+      "derivedFrom": "cat-fullbody-v14.webp",
+      "source": {
+        "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14.webp",
+        "ref": "4706f11d96b884a8c0129757b6628db98396520d",
+        "gitBlobSha": "aea931a5ad906e5c00153c4d6d7612ff1b6eabeb",
+        "sha256": "512544cad9662954f85813ac392b2e9c3c63442edd8ea8c6fea82f3329480a3c"
+      },
+      "productApplied": false,
+      "review": {
+        "method": "사용자 승인 ImageGen 원화 참조 편집. 잔머리·미세 외곽선 단순화, 주요 디자인/자세/복장 및 내부 회화 질감 유지 지시. 생성 RGBA의 alpha endpoint만 0~5→0, 250~255→255 정규화; 완전 투명 RGB 초기화. 추가 코드 마스킹/리사이즈 없음.",
+        "alpha": {
+          "min": 0,
+          "max": 255,
+          "transparentPixels": 1260055,
+          "partialPixels": 18369,
+          "opaquePixels": 294440,
+          "bbox": [
+            313,
+            16,
+            728,
+            1486
+          ],
+          "normalizedPixels": 307961
+        },
+        "visual": "원본, 이전 마스킹 PoC, 새 흰색·검정·회색 합성 비교. 머리카락 외곽·신발 경계가 더 자연스럽고 굵은 다발 보존. ImageGen 파생으로 얼굴 세부와 소품/의상 주름·자세·코트 끝 등 미세 형상 차이 있음; 원본과 픽셀 동일하지 않음.",
+        "userApproval": "PENDING",
+        "productDisplay": "NOT_TESTED"
+      },
+      "revision": "clean-v02",
+      "previousPoC": {
+        "sha256": "699ebd5950ae0df645e37ba6bbb6e8108398909260434b89c522aebfbdd08332",
+        "gitBlobSha": "d3bfde4d4b932bf83761512c8f75d27a3b47935e",
+        "revisionCommit": "239c123f2631a391b70c31f95c72842a0479625c",
+        "method": "pixel-based masking/alpha matting",
+        "status": "SUPERSEDED_POC",
+        "reason": "사용자 결정: 미세 외곽 요소의 자연스러운 단순화가 코드 마스킹보다 중요; ImageGen 참조 편집으로 전환."
+      },
+      "sourceDimensions": [
+        1024,
+        1536
+      ],
+      "generatedOriginalSha256": "f02c3f4fcbdc0327eac5f11ec23fc1dcdeb1d911d7842f5cc5f067b6794213cf"
     }
   ],
   "review": {
