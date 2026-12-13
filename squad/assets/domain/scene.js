@@ -63,19 +63,29 @@ function policy(e,def,d,currentWhere,catalog){
   }
   return eligible(def.condition,read(d,e.where,catalog))?'ready':'defer';
 }
-function reconcile(s,d,catalog,where,events){
-  const next=[];let continuation=null;
+const queuePolicy=(e,d,catalog,where)=>policy(e,definition(e.sceneId,catalog),d,where,catalog);
+const runnable=p=>p==='ready'||p==='recall';
+const pendingRoute=s=>s.queue.find(e=>e.continuation!=null)?.continuation??null;
+const sameRoute=(a,b)=>a.kind===b.kind&&a.cycle===b.cycle&&a.L===b.L;
+// Only runnable occurrences hold the foreground route. Deferred occurrences
+// retain their identity/trigger, never an already released continuation.
+function reconcile(s,d,catalog,where,events,fallback=null){
+  const route=pendingRoute(s)??fallback;
+  const ready=[],deferred=[];
   for(const e of s.queue){
-    const p=policy(e,definition(e.sceneId,catalog),d,where,catalog);
+    const p=queuePolicy(e,d,catalog,where);
     if(p==='omit'){
       s.history[e.id]={sceneId:e.sceneId,omitted:true,read:false,skipped:false,choices:{}};
-      events.push({type:'SceneOmitted',id:e.id});continuation=e.continuation??null;continue;
+      events.push({type:'SceneOmitted',id:e.id});continue;
     }
     if(p==='recall')e.recall=true;
-    next.push(e);
+    e.continuation=runnable(p)?route:null;
+    (runnable(p)?ready:deferred).push(e);
   }
-  s.queue=next;
-  return next.length?null:continuation;
+  // Keep source order inside each class. A newly eligible deferred occurrence
+  // can join a subsequent batch, but cannot revive a consumed route.
+  s.queue=[...ready,...deferred];
+  return ready.length?null:route;
 }
 function activeValid(a){
   return a?.kind==='scene'&&token(a.occurrenceId)&&token(a.sessionId)&&count(a.cursor)&&Array.isArray(a.frames)&&
@@ -88,7 +98,9 @@ export function sceneQuery(s,ctx,catalog=null){
   const past=C.pastList(d),visible=past.filter(x=>x.open).map(({sc})=>({id:sc.id,title:sc.title,group:sc.grp,seen:C.isSeen(d,sc.id),noise:sc.kind==='tape'&&C.tapeNoisy(d,sc.tape)}));
   const others=catalog?.list('narrative-scene')??[];
   for(const def of others)if(openPast(d,s,def.id,catalog))visible.push({id:def.id,title:def.data.title,seen:s.seen.includes(def.id)});
-  return frozen({firstSortie:C.firstSortie(d),recallDue:C.recallDue(d),queue:s.queue.map(e=>({id:e.id,sceneId:e.sceneId,recall:e.recall})),
+  const queue=s.queue.map(e=>({id:e.id,sceneId:e.sceneId,recall:e.recall,status:queuePolicy(e,d,catalog)}));
+  return frozen({firstSortie:C.firstSortie(d),recallDue:C.recallDue(d),queue,
+    nextId:queue.find(e=>runnable(e.status))?.id??null,
     past:visible,lockedPast:past.length+others.length-visible.length,
     active:activeValid(a)?{occurrenceId:a.occurrenceId,sessionId:a.sessionId,cursor:a.cursor,length:a.frames.length,replay:a.replay,
       title:a.title,recall:a.recall,noise:a.noise,band:a.band,frame:a.frames[a.cursor]??null,
@@ -106,15 +118,20 @@ export function reduceScene(state,ctx,cmd,catalog=null){
   switch(cmd.type){
     case 'enqueue-scenes': {
       if(!idle()||ctx.internal!==true||!whereValid(cmd.where,d)||!validContinuation(cmd.continuation??null,d))return reject('INVALID_TRIGGER');
-      reconcile(s,d,catalog,cmd.where,events);
-      if(s.queue.length&&!sameWhere(s.queue[0].where,cmd.where))return reject('QUEUE_BUSY');
+      const released=reconcile(s,d,catalog,cmd.where,events);
+      const route=pendingRoute(s)??released;
+      const head=s.queue.find(e=>runnable(queuePolicy(e,d,catalog,cmd.where)));
+      if(head&&pendingRoute(s)&&!sameWhere(head.where,cmd.where))return reject('QUEUE_BUSY');
       const queued=new Set(s.queue.map(x=>x.id));
       const next=pending(d,s,cmd.where,catalog).filter(e=>!queued.has(e.id)&&!state.seen.includes(e.id));
       const c=cmd.where.kind==='ending'?{kind:'ending-ack',cycle:cmd.where.cycle}:cmd.continuation??null;
       // First victory recall returns to hub after all queued after-scenes.
       const follow=cmd.where.kind==='after'&&C.recallDue(d)?{kind:'hub'}:c;
-      for(const e of next){e.continuation=follow;s.queue.push(e);events.push({type:'SceneQueued',id:e.id});}
-      if(!s.queue.length)continuation=follow;
+      // A01 must settle a different outstanding route before admitting a new
+      // one. Null/same routes may share the batch without losing either.
+      if(route&&follow&&!sameRoute(route,follow))return reject('CONTINUATION_PENDING');
+      for(const e of next){s.queue.push(e);events.push({type:'SceneQueued',id:e.id});}
+      continuation=reconcile(s,d,catalog,cmd.where,events,route??follow);
       return done();
     }
     case 'reconcile-scenes':
@@ -122,9 +139,14 @@ export function reduceScene(state,ctx,cmd,catalog=null){
       continuation=reconcile(s,d,catalog,cmd.where,events);return done();
     case 'start-scene':case 'replay-scene': {
       if(!idle()||!token(cmd.id)||!token(cmd.sessionId))return reject('BUSY_OR_INVALID');
-      const replay=cmd.type==='replay-scene',e=replay?null:s.queue[0];
-      if(!replay&&e?.id!==cmd.id)return reject('STALE_OCCURRENCE');
-      if(replay&&(!openPast(d,s,cmd.id,catalog)||s.queue.length))return reject('LOCKED');
+      const replay=cmd.type==='replay-scene';
+      const first=s.queue.find(x=>runnable(queuePolicy(x,d,catalog)));
+      const e=replay?null:first;
+      if(!replay&&e?.id!==cmd.id){
+        const requested=s.queue.find(x=>x.id===cmd.id);
+        return reject(requested&&queuePolicy(requested,d,catalog)==='defer'?'LOCKED':'STALE_OCCURRENCE');
+      }
+      if(replay&&(!openPast(d,s,cmd.id,catalog)||first||pendingRoute(s)))return reject('LOCKED');
       const def=definition(cmd.id,catalog);
       if(!def)return reject('INVALID_SCENE');
       let recall=!!(e?.recall||s.history[cmd.id]?.recall||def.legacy?.recall);
@@ -138,7 +160,7 @@ export function reduceScene(state,ctx,cmd,catalog=null){
       const band=def.legacy?.kind==='band'?C.bandOf(def.legacy):null;
       active={kind:'scene',occurrenceId:cmd.id,sessionId:cmd.sessionId,cursor:0,frames:fs,replay,recall,
         title:def.legacy?.title??def.title,noise:def.legacy?.kind==='tape'&&C.tapeNoisy(d,def.legacy.tape),band,
-        choices:replay?copy(s.history[cmd.id]?.choices??{}):{},followups:[],continuation:e?.continuation??null};
+        choices:replay?copy(s.history[cmd.id]?.choices??{}):{},followups:[],continuation:replay?null:pendingRoute(s)};
       // Legacy marks seen when shown, not on completion. Reread is non-authoritative.
       if(!replay&&def.legacy&&!s.seen.includes(cmd.id)){s.seen.push(cmd.id);events.push({type:'SceneSeen',id:cmd.id});}
       return done();
@@ -164,7 +186,7 @@ export function reduceScene(state,ctx,cmd,catalog=null){
       }
       events.push({type:'SceneCompleted',id,skipped});
       steps.push({owner:'N02',command:{type:'sync-relationship'}},{owner:'M05',command:{type:'sync-village'}});
-      if(!s.queue.length)continuation=active.continuation;
+      continuation=reconcile(s,narrativeProjection({...ctx,scene:s}),catalog,undefined,events,active.continuation);
     }
     active=null;return done();
   };

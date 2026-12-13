@@ -167,6 +167,12 @@ function fixtureCatalog(){
     def('choice',{title:'fixture choice',trigger:'event',condition:{kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'Fixture'},priority:0,
       frames:[{who:'narr',text:'fixture',options:[{id:'yes',text:'yes',points:[{id:'mate:mungchi',points:3}],next:'narrative-scene:follow'}]}]}),
     def('follow',{title:'fixture follow',trigger:'followup',condition:{kind:'always'},priority:1,frames:[{who:'narr',text:'follow'}]}),
+    def('defer-a',{title:'fixture deferred A',trigger:'event',condition:{kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'Deferred'},priority:0,
+      stale:{kind:'compare',metric:{kind:'village-day'},op:'eq',value:1},late:'defer',frames:[{who:'narr',text:'A'}]}),
+    def('defer-b',{title:'fixture runnable B',trigger:'event',condition:{kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'Deferred'},priority:1,
+      frames:[{who:'narr',text:'B'}]}),
+    def('next-event',{title:'fixture new event',trigger:'event',condition:{kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'Next'},priority:0,
+      frames:[{who:'narr',text:'next'}]}),
     def('omit',{title:'fixture omit',trigger:'event',condition:{kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'Stale'},priority:0,
       stale:{kind:'compare',metric:{kind:'village-day'},op:'gte',value:1},late:'omit',frames:[{who:'narr',text:'omit'}]}),
     def('recall',{title:'fixture recall',trigger:'event',condition:{kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'Stale'},priority:1,
@@ -230,4 +236,62 @@ test('F28-02/04: real route acknowledgement, defer, stale target and acquisition
   s=notice(s,c,{type:'ack-news',token,action:{kind:'move',opened:true,destination:'town',targetId:null}}).notice;
   assert.equal(s.news.length,0);
   assert.equal(reduceNotice(s,c,{type:'ack-news',token}).ok,false);
+});
+
+test('F26 P1: deferred head cannot block B, hub, new trigger or replay; reactivation does not repeat route',()=>{
+  const c=context(),cat=fixtureCatalog(),a='narrative-scene:defer-a',b='narrative-scene:defer-b',n='narrative-scene:next-event';
+  scene(c,{type:'enqueue-scenes',where:{kind:'event',event:'Deferred'},continuation:{kind:'hub'}},cat);
+  c.village.town.day=1;
+  assert.equal(sceneQuery(c.scene,c,cat).nextId,b);
+  assert.equal(reduceScene(c.scene,c,{type:'start-scene',id:a,sessionId:'locked'},cat).ok,false);
+  const rec=scene(c,{type:'reconcile-scenes'},cat);
+  assert.equal(rec.continuation,null);assert.deepEqual(rec.scene.queue.map(e=>e.id),[b,a]);
+  assert.equal(rec.scene.queue[1].continuation,null);
+  scene(c,{type:'start-scene',id:b,sessionId:'b'},cat);
+  assert.deepEqual(scene(c,activeCmd(c,'skip-scene'),cat).continuation,{kind:'hub'});
+  assert.equal(c.scene.queue.length,1);assert.equal(c.scene.queue[0].id,a);
+  assert.equal(scene(c,{type:'reconcile-scenes'},cat).continuation,null);
+  scene(c,{type:'replay-scene',id:b,sessionId:'rb'},cat);
+  assert.equal(scene(c,activeCmd(c,'skip-scene'),cat).continuation,null);
+  scene(c,{type:'enqueue-scenes',where:{kind:'event',event:'Next'},continuation:{kind:'hub'}},cat);
+  assert.equal(sceneQuery(c.scene,c,cat).nextId,n);
+  scene(c,{type:'start-scene',id:n,sessionId:'n'},cat);
+  assert.deepEqual(scene(c,activeCmd(c,'skip-scene'),cat).continuation,{kind:'hub'});
+  c.village.town.day=2;
+  assert.equal(scene(c,{type:'reconcile-scenes'},cat).continuation,null);
+  assert.equal(sceneQuery(c.scene,c,cat).nextId,a);
+  scene(c,{type:'start-scene',id:a,sessionId:'a'},cat);
+  assert.equal(scene(c,activeCmd(c,'skip-scene'),cat).continuation,null);
+  assert.equal(c.scene.queue.length,0);
+});
+test('F26 P1: all deferred releases continuation once; completion also reconciles without explicit reconcile',()=>{
+  const c=context(),cat=fixtureCatalog(),a='narrative-scene:defer-a',b='narrative-scene:defer-b';
+  scene(c,{type:'enqueue-scenes',where:{kind:'event',event:'Deferred'},continuation:{kind:'hub'}},cat);
+  c.village.town.day=1;
+  // Direct start is allowed even before the explicit reconciliation.
+  scene(c,{type:'start-scene',id:b,sessionId:'b-direct'},cat);
+  assert.deepEqual(scene(c,activeCmd(c,'skip-scene'),cat).continuation,{kind:'hub'});
+  assert.equal(c.scene.queue[0].id,a);
+  assert.equal(scene(c,{type:'reconcile-scenes'},cat).continuation,null);
+  const d=context();scene(d,{type:'enqueue-scenes',where:{kind:'event',event:'Deferred'},continuation:{kind:'hub'}},cat);
+  // Simulate B already completed by an authoritative migrated checkpoint.
+  d.scene={...d.scene,queue:d.scene.queue.filter(e=>e.id===a),seen:[b],history:{[b]:{sceneId:b,read:true}}};
+  d.village.town.day=1;
+  assert.deepEqual(scene(d,{type:'reconcile-scenes'},cat).continuation,{kind:'hub'});
+  assert.equal(scene(d,{type:'reconcile-scenes'},cat).continuation,null);
+  assert.equal(sceneQuery(d.scene,d,cat).nextId,null);
+});
+test('F26 P1: conflicting foreground continuation is not silently overwritten',()=>{
+  const c=context(),cat=fixtureCatalog(),a='narrative-scene:defer-a',b='narrative-scene:defer-b';
+  scene(c,{type:'enqueue-scenes',where:{kind:'event',event:'Deferred'},continuation:{kind:'hub'}},cat);
+  c.scene={...c.scene,queue:c.scene.queue.filter(e=>e.id===a),seen:[b],history:{[b]:{sceneId:b,read:true}}};
+  c.village.town.day=1;
+  const cmd={type:'enqueue-scenes',where:{kind:'event',event:'Next'},continuation:{kind:'card',cycle:1,L:1}};
+  const before=JSON.stringify(c.scene);
+  assert.equal(reduceScene(c.scene,c,cmd,cat).ok,false);
+  assert.equal(JSON.stringify(c.scene),before);
+  assert.deepEqual(scene(c,{type:'reconcile-scenes'},cat).continuation,{kind:'hub'});
+  scene(c,cmd,cat);
+  scene(c,{type:'start-scene',id:'narrative-scene:next-event',sessionId:'next'},cat);
+  assert.deepEqual(scene(c,activeCmd(c,'skip-scene'),cat).continuation,cmd.continuation);
 });
