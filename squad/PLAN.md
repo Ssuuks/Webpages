@@ -56,6 +56,9 @@
 | CD01 | #296 기본 설계 머지. #295 AS-IS open 고정 head `e19dd0fe07553035610945bfa664dd2a9b4237c8` 인수; 별도 머지 여부 미결 |
 | CD-E01/E02 | #297 머지 `274c30c770deaa1651fb12dda15a6ccd7c863df0`; L2 rules/state 5, schema 4. 최종 head 개발자 unit 52/52, AR 140/140, CI 성공. 직전 head 독립 HOLD의 V5-01 수정은 E03 착수 시 집중 재현; 최종 독립 PASS로 오인 금지. [인수](work/combat-design/CD-E01-HANDOFF.md) |
 
+| CD-E03 | #308 머지 `d6a9e7b`(설계 v4.3 동결); [E03-C 인수](work/combat-design/CD-E03-C-HANDOFF.md) |
+| CD-E04 | #312 머지 `58b8567`; [E04 인수](work/combat-design/CD-E04-HANDOFF.md) |
+| CD-E05-A | #315 머지 `10b2d7c`; [E05-A 인수](work/combat-design/CD-E05-A-HANDOFF.md) |
 | CD-E05-B/C | #324 머지 `95b42f3`; [E05-B/C 인수](work/combat-design/CD-E05-BC-HANDOFF.md) |
 | CD-E06 | #337 머지 `d6d61de`; 237+12 등록/이관; [T 결과](work/combat-design/CD-E06-T-RESULT.md) |
 | CD-E07 | #340 머지 `9f4d6aff`; 제품 단일 실행 경로 전환; [결과](work/combat-design/CD-E07-RESULT.md) |
