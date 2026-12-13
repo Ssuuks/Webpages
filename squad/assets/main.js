@@ -9,6 +9,7 @@ import {
 import { createRenderer, RELIC_COL, WTIER } from './render.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
+import { createWakeKeeper } from './platform.js';
 import {
   defaults, UPGRADES, upgCost, totalStars,
   prog, endedCycles, maxCycle, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
@@ -174,7 +175,8 @@ let resultShown = false;
 let terminalRetry = null;  // 확정하지 못한 종료 결과(이 탭이 들고 있다 · 같은 명령 ID로 다시 저장)
 let frameTimes = [];
 let autoLow = false;
-let wake = null;
+const screenWake=createWakeKeeper({request:()=>navigator.wakeLock?.request('screen'),
+  canHold:()=>!document.hidden&&(mode==='play'||mode==='pick')});
 let par = 0;            // 이번 판 별 기준(강화·영웅 반영)
 let run = null;         // 이번 판 정보 { id, L, start, fire, support, hero, mode? } — mode 'endless'면 무한모드(L은 그 구간의 가상 레벨)
 let lastSaveT = 0;      // 마지막 자동 저장(시뮬레이션 시간)
@@ -4487,18 +4489,8 @@ window.addEventListener('resize', resize);
 })();
 
 /* ---------- 화면 꺼짐 방지 ---------- */
-async function requestWake() {
-  try {
-    if (navigator.wakeLock && !wake) {
-      wake = await navigator.wakeLock.request('screen');
-      wake.addEventListener('release', () => { wake = null; });
-    }
-  } catch { wake = null; }
-}
-function releaseWake() {
-  try { if (wake) wake.release(); } catch { /* 무시 */ }
-  wake = null;
-}
+function requestWake() { void screenWake.request(); }
+function releaseWake() { void screenWake.release(); }
 
 /* ---------- 버튼 ---------- */
 function on(id, fn) { $(id).addEventListener('click', (e) => { unlock(); fn(e); }); }

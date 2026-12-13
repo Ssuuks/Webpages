@@ -28,3 +28,35 @@ test('U02 F32-02: absent, malformed or unknown portrait keeps the approved pixel
     if(previousDocument)Object.defineProperty(globalThis,'document',previousDocument);else delete globalThis.document;
   }
 });
+
+test('U03 F33-04: release a late wake grant and do not drop a newer active lock',async()=>{
+  const {createWakeKeeper}=await import('../../assets/platform.js');
+  const requests=[];
+  let allowed=true;
+  const k=createWakeKeeper({request:()=>new Promise(resolve=>requests.push(resolve)),canHold:()=>allowed});
+  const fake=()=>({n:0,release(){this.n++;this.event?.();},addEventListener(type,fn){assert.equal(type,'release');this.event=fn;}});
+  const prior=k.request();
+  assert.equal(await k.request(),false);
+  allowed=false;await k.release();
+  allowed=true;const current=k.request();
+  const fresh=fake();requests[1](fresh);assert.equal(await current,true);
+  const late=fake();requests[0](late);assert.equal(await prior,false);
+  assert.equal(late.n,1);assert.equal(fresh.n,0);
+  late.event?.();
+  assert.equal(await k.request(),false);
+  await k.release();
+  assert.equal(fresh.n,1);
+});
+
+test('U03 F33-04: unsupported, rejected or hidden wake acquisition leaves play usable',async()=>{
+  const {createWakeKeeper}=await import('../../assets/platform.js');
+  const missing=createWakeKeeper({request:async()=>undefined,canHold:()=>true});
+  assert.equal(await missing.request(),false);
+  const rejected=createWakeKeeper({request:async()=>{throw Error('disabled');},canHold:()=>true});
+  assert.equal(await rejected.request(),false);
+  assert.equal(await rejected.request(),false);
+  let requests=0;
+  const hidden=createWakeKeeper({request:()=>++requests,canHold:()=>false});
+  assert.equal(await hidden.request(),false);
+  assert.equal(requests,0);
+});
