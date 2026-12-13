@@ -1,8 +1,8 @@
 {
-  "workId": "AP1-B02",
+  "workId": "AP1-C04",
   "character": "sprite",
   "kind": "representative-concept",
-  "baseSha": "e45070674d2224feac4899989bb760619cd93728",
+  "baseSha": "70f62a00ef0267741842239ac36dc85bffcf4bbe",
   "sourceCast": {
     "path": "squad/work/base-remaster/cast/sprite.md",
     "blobSha": "06082b13b7896da482a1483e85361a8b94bf71b6",
@@ -19,9 +19,16 @@
   "adoption": {
     "status": "ADOPTED",
     "date": "2026-12-13",
-    "revision": "v06",
-    "userDecision": "오키 이슬 끝",
-    "superseded": "v01~05 및 사용자 제공 중간 시안"
+    "revision": "v08",
+    "userDecision": "마무리",
+    "superseded": "v06 기존 채택본 백업, v07 비교 미채택, v01~05 검토 이력",
+    "previous": {
+      "status": "ADOPTED",
+      "date": "2026-12-13",
+      "revision": "v06",
+      "userDecision": "오키 이슬 끝",
+      "superseded": "v01~05 및 사용자 제공 중간 시안"
+    }
   },
   "sourceOriginal": {
     "filename": "버섯을 든 숲의 탐험가 이슬.png",
@@ -41,8 +48,26 @@
     {
       "subjectId": "sprite",
       "role": "representative-fullbody",
-      "file": "sprite-fullbody-v06.webp",
+      "file": "sprite-fullbody-v08.webp",
       "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "bytes": 233888,
+      "sha256": "de210afe77a5b6acb663d12d7f6797d601d489667495637b19a29b63641e4ec8",
+      "gitBlobSha": "da07cf8644ce30ab1e6f12acc4fc9e7a80790ab6",
+      "derivedFrom": "sprite-fullbody-v06.webp",
+      "source": "imagegen V06 색감 보정; 생성 원본 Library 개인 보관"
+    },
+    {
+      "subjectId": "sprite",
+      "role": "representative-fullbody",
+      "file": "sprite-fullbody-v06.webp",
+      "status": "SUPERSEDED",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -73,11 +98,29 @@
       "sha256": "605a9cccd60fc47d776496075bb1d64a5c11a556e5a5cfdec37f9879f8766c98",
       "gitBlobSha": "1da76da57446222caf12ae74ea83a8702e83362b",
       "reuse": true
+    },
+    {
+      "subjectId": "sprite",
+      "role": "representative-fullbody-alternative",
+      "file": "sprite-fullbody-v07.webp",
+      "status": "BACKUP",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "bytes": 246024,
+      "sha256": "58b66e160ebcb3698c037f659657bd16cf79b59b4697f50945747440b856c291",
+      "gitBlobSha": "3fe261355c4afc4cc0832c5b148ad6044860d8db",
+      "derivedFrom": "sprite-fullbody-v06.webp",
+      "review": "사용자 원본이 훨씬 나아 — 구도 변경 미채택"
     }
   ],
   "review": {
-    "visual": "v06 사용자 채택. 원래 초상과 얼굴·붉은 땋은 머리·상의 및 핵심 소품 일치. 발랄한 탐험가 실루엣과 세밀한 반무광 소재 표현.",
-    "technical": "WebP 디코딩, 차원, SHA-256 및 Git blob SHA 확인. 제품 표시 규격 미검증."
+    "visual": "AP1-C04 V08 사용자 최종 채택. V06 구도·표정·복장·탐험가 실루엣과 16세 연령 적합 비성적 표현 유지, 포레스트 그린과 적갈색 대비 개선. V07 포즈 변경은 미채택. 기존 초상 V02 참조 유지.",
+    "technical": "V08 WebP RGB 1024×1536 디코딩, SHA-256·Git blob SHA 확인. 제품 표시 규격 미검증."
   },
   "palette": {
     "primary": "forest green",
@@ -93,5 +136,25 @@
     "밧줄",
     "주전자",
     "버섯"
-  ]
+  ],
+  "ap1_c04": {
+    "baseRevision": "v06",
+    "comparisonRevision": "v07",
+    "comparisonDecision": "미채택 — 사용자 원본이 훨씬나아",
+    "finalRevision": "v08",
+    "userDecision": "마무리",
+    "sourceOriginal": {
+      "filename": "버섯을 든 숲의 탐험가.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "bytes": 2190439,
+      "sha256": "bc770896452921ef0a29825363b7a0748a356055a6338ebed9316b8fa3689cdf",
+      "gitBlobSha": "18950972c9b4aa7d5a1aacfd272f2d33118aa9ed",
+      "sourceStatus": "생성 PNG 개인 보관, WebP만 repository 등록"
+    },
+    "productApplied": false
+  }
 }
