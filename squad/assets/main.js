@@ -13,7 +13,7 @@ import {
   load, save as writeProgress, defaults, normalize, probe, storageMode, progressIsCurrent, progressIsIsolated, runWasSettled, rememberRunSettlement, keepBackup, readBackup, UPGRADES, upgCost, totalStars, seen, SAVE_V,
   prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
-import { saveRun, loadRun, clearRun, createRunWriter, encodeBackup, decodeBackup } from './save.js';
+import { saveRun, loadRun, loadDurableRun, launchIsCommitted, clearRun, createRunWriter, encodeBackup, decodeBackup } from './save.js';
 import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
@@ -96,6 +96,7 @@ let slowUntil = 0;
 let slowScale = 1;
 let tutorial = false;   // 1레벨 첫 입력 전 느린 진행
 let resultShown = false;
+let terminalRetry = null;  // a terminal result still owned by this tab, not durably recorded
 const runWriter=createRunWriter({locks:navigator.locks,memoryOnly:progressIsIsolated,
   onBlocked(reason,error){
     if(error)console.warn('Active run writer unavailable',error);
@@ -348,8 +349,10 @@ let reenterAtTitle=false;
 window.addEventListener('pagehide', () => {
   if(!runWriter.owns(run?.id))return;
   reenterAtTitle=true;
-  try { if (!settleIfOver(true)) saveRunNow(); }
-  finally { runWriter.release(); }
+  try {
+    if(terminalRetry===run){terminalRetry=null;resultShown=false;finish(true);}
+    else if (!settleIfOver(true)) saveRunNow();
+  } finally { runWriter.release(); }
 });
 // BFCache may restore the old JS instance after another tab acquired the slot.
 window.addEventListener('pageshow',e=>{if(e.persisted&&reenterAtTitle){reenterAtTitle=false;goTitle();}});
@@ -375,7 +378,7 @@ window.addEventListener('popstate', () => {
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
   if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
-  if (!$('scrNotice').hidden) { $('scrNotice').hidden = true; armHistory(); return; }
+  if (!$('scrNotice').hidden) { if(!terminalRetry)$('scrNotice').hidden = true; armHistory(); return; }
   if (mode === 'play' || mode === 'pick') { pause(); armHistory(); return; }
   if (mode === 'card' && !$('cardQuestBack').hidden) {
     $('cardQuestBack').click();
@@ -506,6 +509,8 @@ function show(id) {
 }
 
 function goTitle() {
+  if(terminalRetry)$('scrNotice').hidden=true;
+  terminalRetry=null;
   runWriter.release();
   mode = 'title';
   tutorial = false;
@@ -548,7 +553,7 @@ const terminalSavedRun=r=>['won','lost'].includes(r?.state?.battle?.clock?.phase
 const savedRestartCounts=r=>r.v===2?(r.state?.battle?.field?.row??0)>0:restartCounts(r.state);
 function pendingRun() {
   const r = loadRun();
-  if (!r || r.sim !== SIM || runWasSettled(data,r.id) || (r.mode==='endless'?r.v!==3:r.v!==2)) return null;
+  if (!r || !launchIsCommitted(r,data) || r.sim !== SIM || runWasSettled(data,r.id) || (r.mode==='endless'?r.v!==3:r.v!==2)) return null;
   return r;
 }
 
@@ -2222,10 +2227,10 @@ function unlockedBy(a, b) {
   if (b.unl >= 3) for (const id of b.relics) if (!a.relics.includes(id) && RELICS[id] && (a.unl >= 3 || RELICS[id].kings)) out.push(`유물 ${RELICS[id].name}`);
   return out;
 }
-function finishEndless() {
+function finishEndless(onWriteFailure) {
   const e = s.endless;
   const got = settleEndless(s, run ? run.id : '');
-  if(got.commitFailed){deferSettlement();return;}
+  if(got.commitFailed){onWriteFailure();return;}
   if (got.paid) logRun(s);
   clearSettledRun(run ? run.id : '');
   tutorial = false;
@@ -2819,6 +2824,17 @@ function begin(L) {
   });
 }
 function beginOwned(L) {
+  const stageLaunch=!isRaid();
+  // Publish the checkpoint before touching durable resources. Until the same
+  // save that charges the supply commits its launch id, the run is not playable.
+  if(stageLaunch){
+    if(!saveRunNow(false,true)&&!progressIsIsolated()){
+      clearRun();
+      rejectLaunch();
+      return;
+    }
+    data.lastLaunchId=run.id;
+  }
   if(L===1&&!isRaid()&&!isEndless()&&firstSortie(data)){
     beginFirstSortie(data);
     if(hasTags()&&(data.seenSim|0)<SIM)data.seenSim=SIM;
@@ -2859,14 +2875,18 @@ function beginOwned(L) {
   data.plays++;
   if (!isRaid()) { bumpDay(data); healSortie(data); onBegin(data, run); }   // 출격 1번 = 마을의 하루 · 다친 수비대가 한 출격만큼 낫는다(방어전은 그 밤의 일)
   if(!save(data)){
-    readSettlementData();
-    goTitle();
-    toast('출격 준비를 저장하지 못했어요. 기기 저장을 확인한 뒤 다시 시도하세요.',3200);
+    if(stageLaunch)clearRun();  // a failed delete still leaves an uncommitted, non-resumable stage
+    rejectLaunch();
     return;
   }
-  if(!isRaid())saveRunNow();
   // 카드가 떠 있는 동안 다른 앱으로 갔으면 멈춘 채로 시작
   if (blurred || document.hidden) pause();
+}
+
+function rejectLaunch(){
+  readSettlementData();
+  goTitle();
+  toast('출격 준비를 저장하지 못했어요. 기기 저장을 확인한 뒤 다시 시도하세요.',3200);
 }
 
 function pause() {
@@ -3192,16 +3212,17 @@ function resume() {
 }
 
 /* ---------- 이어하기 ---------- */
-function saveRunNow(terminal=false) {
+function saveRunNow(terminal=false,launchPending=false) {
   if (!s || !run || attract || !['run','arena','offer',...(terminal?['won','lost']:[])].includes(s.phase)) return;
   if (run.mode === 'raid' || !runWriter.owns(run.id)) return false;
+  const staged=launchPending?{launchPending:true}:{};
   if (run.mode === 'endless') {
-    const wrote=saveRun({ v:3,sim:SIM,mode:'endless',id:run.id,at:Date.now(),L:s.L,seed:run.seed,start:run.start,fire:run.fire,support:0,hero:run.hero,state:brFor(s).checkpoint() });
+    const wrote=saveRun({ ...staged,v:3,sim:SIM,mode:'endless',id:run.id,at:Date.now(),L:s.L,seed:run.seed,start:run.start,fire:run.fire,support:0,hero:run.hero,state:brFor(s).checkpoint() });
     lastSaveT=s.t;return wrote;
   }
   const br=brFor(s);
   if(!br) return false;
-  const wrote=saveRun({ v:2, sim:SIM, id:run.id, at:Date.now(), L:run.L, cycle:run.cycle||1, attempt:lv.attempt, bare:!!lv.bare,
+  const wrote=saveRun({ ...staged,v:2, sim:SIM, id:run.id, at:Date.now(), L:run.L, cycle:run.cycle||1, attempt:lv.attempt, bare:!!lv.bare,
     ...campaignOpts(run),support:run.support,par,worst:run.worst||null,arenaN:run.arenaN|0,state:br.checkpoint() });
   lastSaveT=s.t;
   return wrote;
@@ -3749,13 +3770,35 @@ function logRun(st, quit = false, r = run) {
 }
 function finish(unloading = false) {
   if(resultShown||!s||!runWriter.owns(run?.id))return;
-  if(run.mode!=='raid'){
-    // Persist terminal before claiming rewards. The same owner saves synchronously on pagehide.
-    saveRunNow(true);
-    if(unloading)return;
+  const resumable=run.mode!=='raid', owner=run;
+  let terminalOnDisk=false, keepOwner=false;
+  if(resumable){
+    // If the current terminal cannot be written, an already-durable terminal
+    // still suffices; an older live checkpoint does not.
+    const wrote=saveRunNow(true), saved=wrote?null:loadDurableRun();
+    terminalOnDisk=!!wrote||(saved?.id===owner.id&&terminalSavedRun(saved));
+    if(unloading&&terminalOnDisk)return;
   }
-  try { finishNow(); }
-  finally { runWriter.release(); }
+  try {
+    finishNow(()=>{
+      if(unloading)return;
+      if(!resumable||terminalOnDisk||progressIsIsolated()){deferSettlement();return;}
+      readSettlementData();
+      keepOwner=true;
+      terminalRetry=owner;
+      show(null);
+      notice('결과를 아직 저장하지 못했어요',
+        '이 창에 결과를 보관하고 있어요. 기기 저장을 확인한 뒤 다시 저장을 누르세요. 창을 닫으면 마지막으로 저장된 시점으로 돌아갈 수 있어요.',[
+        {label:'다시 저장',primary:true,fn:()=>{
+          if(terminalRetry!==owner||run!==owner||!runWriter.owns(owner.id))return;
+          terminalRetry=null;
+          resultShown=false;
+          finish();
+        }},
+      ]);
+      armHistory();
+    });
+  } finally { if(!keepOwner)runWriter.release(); }
 }
 // Do not erase a different tab's newly started run when showing an already settled result.
 function clearSettledRun(id) {
@@ -3763,19 +3806,19 @@ function clearSettledRun(id) {
   const committed = progressIsIsolated() ? data : load();
   if (snap?.id === id && runWasSettled(committed,id)) clearRun();
 }
-function finishNow() {
+function finishNow(onWriteFailure) {
   if (resultShown) return;
   resultShown = true;
   if (s.mode === 'raid') { if(s.raid?.front){if(storageMode()==='ok'){const fresh=load();if(!fresh.corrupt)data=fresh;}if(!claimDirectRaidSettlement(data,s.raid.c,s.raid.k,run?.id)){goTitle();toast('이미 정산됐거나 지난 행렬이에요',2200);return;}} mode = 'result'; releaseWake(); hideEta(); settlingFixedRaid=!!s.raid?.front; try { raidView.finish(s, run); if (!(s.raid && s.raid.fix)) { onRaid(data, { won: s.phase === 'won', lead: s.hero ? s.hero.id : '' }); save(data); } } finally { settlingFixedRaid=false; } return; }   // 방어전(raidview.js) — 플레이 기록 · 별 · 진행에는 넣지 않는다 · 대장 인연(village.onRaid — 7-E2)
   mode = 'result';
   releaseWake();
   hideEta();
-  if (s.endless) { finishEndless(); return; }
+  if (s.endless) { finishEndless(onWriteFailure); return; }
   const won = s.phase === 'won';
   const L = lv.L;
   const n = s.squad.n;
   // 다른 탭이 이미 정산(또는 포기)한 판이면 결과만 보여 주고 보상은 다시 주지 않는다
-  if(!readSettlementData()){deferSettlement();return;}
+  if(!readSettlementData()){onWriteFailure();return;}
   const paid = !runWasSettled(data,run?.id);
   const stars = won ? (support ? 1 : starsFor(par, n, true, lv)) : 0;
   const cyc = (run && run.cycle) || 1;
@@ -3838,7 +3881,7 @@ function finishNow() {
   // 정산 → 판 번호 기록 → 저장 → 이어하기 지우기(같은 판을 두 번 정산하지 않게)
   if (paid) {
     rememberRunSettlement(data,run?.id);
-    if(!save(data)){deferSettlement();return;}
+    if(!save(data)){onWriteFailure();return;}
     logRun(s);
   }
   clearSettledRun(run ? run.id : '');

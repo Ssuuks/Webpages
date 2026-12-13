@@ -18,6 +18,16 @@ export function loadRun() {
   // 메모리 사본은 저장소를 못 쓸 때만 본다(다른 탭이 지운 판을 되살리지 않게)
   let raw;
   try { raw = localStorage.getItem(RUN_KEY) ?? (runMemoryOnly ? runMemory : null); } catch { raw = runMemory; }
+  return parseRun(raw);
+}
+
+export function loadDurableRun() {
+  try { return parseRun(localStorage.getItem(RUN_KEY)); } catch { return null; }
+}
+
+export const launchIsCommitted=(snap,progress)=>!!snap&&(snap.launchPending!==true||snap.id===progress?.lastLaunchId);
+
+function parseRun(raw) {
   if (!raw) return null;
   try {
     const o = JSON.parse(raw);

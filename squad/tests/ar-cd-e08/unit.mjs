@@ -60,3 +60,33 @@ test('E08 B4: a worn town barricade does not disable the equipped engineer layer
     assert.equal(both[1].def,single[0].def);
   }
 });
+
+test('E08 S05/S06: durable run and refusable launch stage are distinguished from memory',async()=>{
+  const {saveRun,loadRun,loadDurableRun,launchIsCommitted,clearRun}=await import('../../assets/save.js');
+  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage'), kv=new Map();
+  let deny=false;
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    getItem:k=>kv.get(k)??null,
+    setItem:(k,v)=>{if(deny)throw new DOMException('run write failed','QuotaExceededError');kv.set(k,v);},
+    removeItem:k=>kv.delete(k),
+  }});
+  try{
+    const staged={id:'stage-A',L:1,launchPending:true,state:{battle:{clock:{phase:'arena'}}}};
+    assert.equal(saveRun(staged),true);
+    assert.equal(launchIsCommitted(null,load()),false);
+    assert.equal(launchIsCommitted(loadDurableRun(),load()),false);
+    assert.equal(launchIsCommitted(loadDurableRun(),loadWithLaunchId()),true);
+    assert.equal(launchIsCommitted({...staged,launchPending:false},{}),true); // pre-stage checkpoint
+    deny=true;
+    assert.equal(saveRun({...staged,state:{battle:{clock:{phase:'won'}}}}),false);
+    assert.equal(loadDurableRun().state.battle.clock.phase,'arena');
+    assert.equal(loadRun().state.battle.clock.phase,'arena');
+    kv.clear();
+    assert.equal(loadDurableRun(),null);
+    assert.equal(loadRun().state.battle.clock.phase,'won');
+  } finally {
+    clearRun();
+    if(original)Object.defineProperty(globalThis,'localStorage',original);else delete globalThis.localStorage;
+  }
+  function loadWithLaunchId(){const d=load();d.lastLaunchId='stage-A';return d;}
+});
