@@ -197,3 +197,42 @@ test('E08 S04: direct victory receipt commits coins, parts and village effects o
     if(original)Object.defineProperty(globalThis,'localStorage',original);else delete globalThis.localStorage;
   }
 });
+
+test('E08 D02: narrow L2 body query preserves effective fields, ordering and snapshot isolation',async()=>{
+  const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
+  const {createProductBattleContent}=await import('../../assets/battle/product.js');
+  const {buildView}=await import('../../assets/battle/projection.js');
+  const content=await createProductBattleContent();
+  const config={runId:'e08-read-parity',seed:81520,squad:'bsquad:main',initial:{troops:300},
+    mode:{win:'none'},stage:{speed:8,rows:[],window:{ahead:120,back:14},
+      foes:[{def:'bfoe:grunt',x:0,z:10,hp:1e5},{def:'bfoe:archer',x:2,z:15,hp:1e5}],
+      props:[{def:'bprop:wall',x:3,z:30,hp:1e5}]},loadout:{specials:[],specialCap:0,facilities:[]}};
+  const b=createBattle({content,config});
+  const verify=bt=>{
+    const l2=bt.l2view(), digest=bt.digest(), ids=l2.ids(), full=ids.map(id=>l2.entity(id));
+    for(const e of full){
+      const {targetMeta,statuses,...expected}=e;
+      const narrow=l2.body(e.id,true);
+      assert.deepEqual(narrow,expected);
+      assert.ok(Object.isFrozen(narrow));
+      if(narrow.circles){assert.ok(Object.isFrozen(narrow.circles));assert.ok(narrow.circles.every(Object.isFrozen));}
+      const {attack,attackSpeed,moveSpeed,canMove,canAttack,...physical}=expected;
+      assert.deepEqual(l2.body(e.id),physical);
+    }
+    for(const team of ['ally','enemy'])for(const hpOnly of [false,true]){
+      const expected=full.filter(e=>e.team===team&&e.alive&&e.hittable&&(!hpOnly||e.hp!==null)).map(e=>e.id);
+      assert.deepEqual(l2.targetBodies(team,hpOnly).map(e=>e.id),expected);
+    }
+    const oldRead={ids:()=>l2.ids(),body:id=>l2.entity(id),projectiles:()=>l2.projectiles()};
+    assert.deepEqual(bt.view(),buildView(bt.state(),oldRead,content,300));
+    assert.equal(bt.digest(),digest);
+  };
+  verify(b);
+  for(let i=0;i<120;i++)b.step({dir:0,skill:false});
+  verify(b);
+  const restored=restoreBattle({checkpoint:b.checkpoint(),content});
+  verify(restored);
+  assert.deepEqual(restored.view(),b.view());
+  for(let i=0;i<30;i++){b.step({dir:0,skill:false});restored.step({dir:0,skill:false});}
+  assert.equal(restored.digest(),b.digest());
+});

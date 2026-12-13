@@ -1034,7 +1034,6 @@ function runtime(catalog, plans, state) {
         if(e.team===team&&e.alive&&e.hittable&&(!hpOnly||e.hp!==null))out.push(bodyView(e));
       return out;
     },
-    teamOf(id) { return index.get(id)?.team; },
     entity(id) {
       const e = index.get(id); if (!e) return undefined;
       const s = stats(e);

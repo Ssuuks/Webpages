@@ -69,3 +69,9 @@
 | D02 | `eac6f00`: BR modifier 기여 순서와 point index를 파생 캐시(배열 교체/push 때 재생성, 레벨/사용횟수는 live read). 시설 공격 소스 없을 때 불필요한 적 snapshot 생략. `perf-product.py`에서 step, projection, renderer 직접 구간 측정 추가. 규칙·RNG·수치·저장 스키마 변경 없음. | [경량 CI](https://github.com/Ssuuks/Webpages/actions/runs/49068947257) 성공. 성능 개선량/목표 충족은 CPU4× Chromium 재측정 전 확정 금지. |
 
 수정 담당은 GitHub 커넥터로 코드를 반영했고 로컬 환경의 GitHub DNS 불가로 전체 checkout/브라우저 실측을 하지 못했다. CI 성공으로 브라우저 장애 또는 D02 성능을 PASS로 승격하지 않는다. 이전 측정은 수정 전 기준선으로 보존한다. 동일 #343에서 현재 범위의 추가 시험 후 고급 모델 전체 E01~08 종료 독립검증, 사용자 승인 순. 제품 버전 갱신 및 머지는 하지 않는다.
+
+### D02 2차 집중 보완 (사용자 요청)
+
+- 사용자 전달 Chromium 재검증: `eac6f00`에서 S04 직접 방어·복구의 오류 주입/재접속/정산 1회 PASS 보고. 실제 L60 CPU4× 전투 p95 12.0→10.5ms, projection p95 7.8ms 보고. 해당 결과는 전달받은 증거이며 독립 재측정 아님. `7549f3d` 이후 D02 경계 수정의 재검증은 계속 필요.
+- `598917a`: L2 기존 full entity() 유지, BR 핫패스에 immutable body()/targetBodies() 추가. 필요한 경우에만 유효 stat 계산; status/metadata 복제 제외. 표적 정렬/필터와 피해 판정은 유지. projection에서 각 entity 1회 조회 후 props/foes/shot attribution 재사용, kill 집계 1회; 화면 게이트·발사체·prop 순회 중복 감소. 전투 판정, RNG, 저장/hash/버전 변경 없음. 새로운 read contract와 복원 동등성 단위 시험 추가.
+- 종료 판정: 최신 HEAD CI·D01 900틱 및 실제 stage 회귀·동일 L60 CPU4× 성능 실측 확인 전 HOLD. S04 사용자 전달 실측은 보존, 이후 변경은 저장 정산 코드 비수정. 성능 목표 변경은 별도 사용자 승인. 고급 모델 전체 종료 검증은 기술 게이트 정리 후 1회.
