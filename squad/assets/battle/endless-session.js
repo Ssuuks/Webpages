@@ -1,7 +1,7 @@
 // BR transaction coordinator for G02. The mode policy supplies boss reward terms,
 // typed reward/choice commands and generated stages. No new card rules live here.
 import {createBattle,restoreBattle} from './runtime.js';
-import {recordEndlessBoss} from './endless-ledger.js';
+import {recordEndlessBoss,creditEndlessBoss} from './endless-ledger.js';
 
 export const ENDLESS_SESSION_VERSION=1;
 const copy=x=>structuredClone(x);
@@ -22,6 +22,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   if(cfg?.mode?.win!=='none'||cfg.mode.kind!=='endless'||!valid(mode)||
       (checkpoint&&checkpoint.v!==ENDLESS_SESSION_VERSION))throw new TypeError('Invalid endless active run');
   let pending=null, blocked=false, planned,revision=0;
+  const offerToken=()=>mode.offer?JSON.stringify([mode.offer.id,mode.offerGeneration??0]):null;
   const ports={planChoice:()=>planned,onFact(f,live){
     if(['won','lost','aborted'].includes(live.phase))return [];
     if(f.kind==='segmentEnd')return [copy(mode.arena)];
@@ -40,7 +41,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
       const plan=policy.afterBoss({...copy(base),ledger:copy(ledger)},live,b.view(),b.activeModifiers());
       if(!valid(plan.next)||!Array.isArray(plan.commands)||plan.next.segment<mode.segment||plan.next.segment>mode.segment+1||
           (plan.next.offer&&!validOffer(plan.next.offer,mode.segment)))throw new TypeError('Invalid endless boss plan');
-      pending= {...plan.next,ledger};
+      pending= {...plan.next,ledger:plan.bossCredit?creditEndlessBoss(ledger,base.segment,plan.bossCredit):ledger};
       return [...plan.commands,...(pending.offer?[{kind:'openOffer',offerId:pending.offer.id,choices:choices(pending.offer)}]:[])];
     }
     const offer=copy(policy.offer({...copy(mode),ledger:copy(ledger)},live));
@@ -67,10 +68,10 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   };
   return Object.freeze({
     step,view:b.view,facts:b.facts,cues:b.cues,result:b.result,
-    mode:()=>copy(mode),revision:()=>revision,
-    choose(i,drop){
+    mode:()=>copy(mode),revision:()=>revision,offerToken,
+    choose(i,drop,expected=offerToken()){
       const o=mode.offer,pick=o?.options[i];
-      if(blocked||!pick)return false;
+      if(blocked||!Number.isInteger(i)||!pick||expected!==offerToken())return false;
       if(policy.choose){
         const draft=policy.choose(copy(mode),i,drop,b.view(),b.activeModifiers());
         if(!draft||!valid(draft.next)||!Array.isArray(draft.commands)||
@@ -78,26 +79,28 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
         planned={commands:draft.commands,...(draft.next.offer?{followup:{offerId:draft.next.offer.id,choices:choices(draft.next.offer)}}:{})};
         try {
           if(!b.command({kind:'choose',offerId:o.id,pick:i}).ok)return false;
-          mode={...draft.next,ledger:mode.ledger};revision++;return true;
+          mode={...draft.next,ledger:mode.ledger,offerGeneration:(mode.offerGeneration??0)+1};revision++;return true;
         } finally { planned=undefined; }
       }
       const r=b.command({kind:'choose',offerId:o.id,pick:i});
       if(!r.ok)return false;
-      mode={...copy(pick.next),ledger:mode.ledger,offer:null};revision++;return true;
+      mode={...copy(pick.next),ledger:mode.ledger,offer:null,offerGeneration:(mode.offerGeneration??0)+1};revision++;return true;
     },
-    reroll(){
+    reroll(expected=offerToken()){
       const before=mode.offer;
-      if(blocked||!before)return false;
+      if(blocked||!before||expected!==offerToken())return false;
       const plan=copy(policy.reroll?.(copy(mode),b.facts()));
       const offer=plan?.offer??plan;
       if(!validOffer(offer,mode.segment)||offer.id!==before.id)return false;
       if(!b.command({kind:'reroll',offerId:offer.id,choices:choices(offer)}).ok)return false;
-      mode={...mode,...plan?.meta,offer};revision++;return true;
+      mode={...mode,...plan?.meta,offer,offerGeneration:(mode.offerGeneration??0)+1};revision++;return true;
     },
     abort(){
       if(blocked)return false;
       if(!b.command({kind:'abort'}).ok)return false;
-      mode={...mode,offer:null};revision++;return true;
+      mode={...mode,offer:null};
+      if(mode.policy?.endless)mode.policy.endless.offer=null;
+      revision++;return true;
     },
     checkpoint(){
       if(blocked)throw new Error('Endless BR transaction is blocked');

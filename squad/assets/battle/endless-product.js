@@ -7,6 +7,7 @@ import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
 import {supportCoinMultiplier,bossGrade} from './product.js';
+import {endlessSettlementFacts} from './endless-ledger.js';
 import {createEndlessSession} from './endless-session.js';
 
 const copy=x=>structuredClone(x);
@@ -103,7 +104,9 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
       s.boss=boss;
       if(arenaN!==null){s.endless.an0=arenaN;s.endless.al0=arenaLost;s.stats.cur={lost:Math.max(0,s.stats.lost-arenaLost),gate:0,nb:arenaN};}
       finishEndlessModePolicy(s,boss);
-      return modeDiff(content,m,s,view,mods);
+      const plan=modeDiff(content,m,s,view,mods);
+      return {...plan,bossCredit:{bonus:s.ev.find(e=>e.t==='bossClear')?.bonus??0,trimCoin:s.ev.find(e=>e.t==='rest')?.coin??0,
+        bankDelta:s.endless.bank-m.policy.endless.bank}};
     },
     choose(m,i,drop,view,mods){
       const s=scratch(m,view);
@@ -125,7 +128,8 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
   const session=createEndlessSession({content,policy,checkpoint,...initial});
   const terms=session.mode().coinSupport;
   if(!terms||!Array.isArray(terms.supports)||!Number.isSafeInteger(terms.seed))throw new TypeError('Invalid endless settlement support record');
-  const coinMultiplier=()=>supportCoinMultiplier({...terms,runId,outcome:session.facts().phase});
+  const coinMultiplier=()=>supportCoinMultiplier({...terms,runId:checkpoint?.battle?.config?.runId??runId,outcome:session.facts().phase});
+  const settlementFacts=()=>{const result=session.result();if(!result)return null;const v=session.view();return endlessSettlementFacts(result,session.mode(),{tick:v.tick,seconds:v.t,coinMultiplier:coinMultiplier()});};
   let current,m,revision=-1,arenaTick=null,arenaN=null,arenaLost=null;
   const update=()=>{
     if(revision===session.revision())return current;
@@ -165,7 +169,8 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     const after=session.facts();
     if(before.phase==='run'&&after.phase==='arena'){arenaTick=after.tick;arenaN=after.n;arenaLost=(session.view().ledger.lost-(session.view().losses.settled??0));}
     return sync(true);},
-    choose(i,drop){const ok=session.choose(i,drop);if(ok)sync(true);return ok;},
-    reroll(){const ok=session.reroll();if(ok)sync();return ok;},
-    checkpoint(){const cp=session.checkpoint();if(arenaTick!==null)Object.assign(cp.mode,{arenaTick,arenaN,arenaLost});return cp;}, facts:session.facts, view:session.view, abort:session.abort};
+    offerToken:session.offerToken,settlementFacts,
+    choose(i,drop,expected){const ok=session.choose(i,drop,expected);if(ok)sync(true);return ok;},
+    reroll(expected){const ok=session.reroll(expected);if(ok)sync();return ok;},
+    checkpoint(){const cp=session.checkpoint();if(arenaTick!==null)Object.assign(cp.mode,{arenaTick,arenaN,arenaLost});return cp;}, facts:session.facts, view:session.view, abort(){const ok=session.abort();if(ok)sync();return ok;}};
 }

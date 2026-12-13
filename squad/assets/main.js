@@ -1482,7 +1482,7 @@ function abandonRun(requested){
 
   if(r.mode==='endless'){
     let st;
-    try {st=endlessScreen({runId:r.id,checkpoint:r.state});}
+    try {st=endlessScreen({runId:r.id,checkpoint:r.state});if(!brFor(st).abort())throw new Error('Endless abort rejected');}
     catch(error){console.warn('Endless abandon restore rejected',error);toast('하던 판을 읽을 수 없어요. 저장은 그대로 뒀어요.',3000);return false;}
     const got=settleEndless(st,r.id);
     if(got.commitFailed){deferSettlement(false);return false;}
@@ -2787,11 +2787,11 @@ function pickActivate(b) {
   if (b.dataset.back) { pickDrop = null; renderPick(); sfx.click(); return; }
   choosePick(Number(b.dataset.i), b.dataset.drop);
 }
-function choosePick(i, drop) {
+function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
   if (mode !== 'pick' || !s || !offerOf(s)) return;
   if (restOn()) { if (!window.__squad.auto) return; restAck = s.endless.seg; }   // 93절: 정비 보고가 떠 있는 동안은 카드를 못 고른다(봇은 본 셈 치고 넘긴다)
   if (!drop && !window.__squad.auto) { const c = offerOf(s)[i], info = c && cardInfo(s, c); if (info && info.full && info.drops && info.drops.length > 1) { showDrop(i, info); return; } }
-  if (!brFor(s)?.choose?.(i,drop))return;
+  if (!brFor(s)?.choose?.(i,drop,expected))return;
   pickDrop = null;   // 소리는 카드 이벤트가 낸다(무기·증원·탄종 power, 특수병 join·levelUp) — 딸깍과 겹치지 않게
   mode = 'play';
   pickArm = null;
@@ -2810,7 +2810,7 @@ function choosePick(i, drop) {
     const b = e.target.closest && e.target.closest('.pick-card');
     if (!b || mode !== 'pick' || e.button > 0) return;   // 오른쪽·가운데 단추로는 고르지 않는다(되돌릴 수 없는 선택)
     if (performance.now() - pickAt < PICK_GRACE) { pickArm = null; return; }
-    pickArm = { id: e.pointerId, i: Number(b.dataset.i) };
+    pickArm = { id: e.pointerId, i: Number(b.dataset.i), offer:brFor(s)?.offerToken() };
     b.classList.add('press');
   });
   const release = (e, ok) => {
@@ -2818,7 +2818,7 @@ function choosePick(i, drop) {
     if (!arm || arm.id !== e.pointerId) return;
     pickArm = null;
     for (const c of list.children) c.classList.remove('press');
-    if (!ok || mode !== 'pick') return;
+    if (!ok || mode !== 'pick' || arm.offer!==brFor(s)?.offerToken()) return;
     // 터치는 누른 카드에 붙잡혀(암묵적 캡처) 뗀 자리의 카드를 따로 찾는다 — 다른 카드로 미끄러져 뗐으면 고르지 않는다
     const el = document.elementFromPoint(e.clientX, e.clientY);
     const b = el && el.closest && el.closest('.pick-card');
