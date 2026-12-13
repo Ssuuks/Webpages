@@ -19,15 +19,22 @@
   "adoption": {
     "status": "ADOPTED",
     "date": "2026-12-13",
-    "revision": "v07",
-    "userDecision": "그냥 내가 첨부한걸로 올리고 끝내",
-    "superseded": "v03 기존 채택 이력, v04~v06 비교 후보 백업, v01~02 검토 이력",
+    "revision": "v08",
+    "userDecision": "Pr359 참고해서 이걸로 영차 전환해줘",
+    "superseded": "v07 이전 채택 이력; v01~v06 기존 이력 유지",
     "previous": {
       "status": "ADOPTED",
       "date": "2026-12-13",
-      "revision": "v03",
-      "userDecision": "그래 이정도에서 마무리",
-      "superseded": "v01~02"
+      "revision": "v07",
+      "userDecision": "그냥 내가 첨부한걸로 올리고 끝내",
+      "superseded": "v03 기존 채택 이력, v04~v06 비교 후보 백업, v01~02 검토 이력",
+      "previous": {
+        "status": "ADOPTED",
+        "date": "2026-12-13",
+        "revision": "v03",
+        "userDecision": "그래 이정도에서 마무리",
+        "superseded": "v01~02"
+      }
     }
   },
   "sourceOriginal": {
@@ -146,7 +153,7 @@
       "subjectId": "newt",
       "role": "representative-fullbody",
       "file": "newt-fullbody-v07.webp",
-      "status": "ADOPTED",
+      "status": "SUPERSEDED",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -159,6 +166,24 @@
       "gitBlobSha": "aea88fda5186795835b59b3e20285b339b788e9f",
       "derivedFrom": "ap1_c04.sourceOriginal",
       "review": "사용자 첨부 PNG 원본 무편집 무손실 WebP 변환, RGBA 전체 픽셀 동일; 투명 보존"
+    },
+    {
+      "subjectId": "newt",
+      "role": "representative-fullbody",
+      "file": "newt-fullbody-v08.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 1483160,
+      "sha256": "d10b30e768f41afd46e09d4fc8f6c2718e89abd01552e8ef055242f8ca5ecd78",
+      "gitBlobSha": "ae3a8da090f1cabc0ff44536700119b85d7e8c6b",
+      "derivedFrom": "ap1_c04_v08.sourceOriginal",
+      "review": "사용자 최종 선택 이미지의 무손실 WebP 변환; RGBA 전체 픽셀 동일. 구릿빛 피부와 부분 검댕, 기존 작업복·표정·건강한 체형 유지."
     }
   ],
   "palette": {
@@ -170,8 +195,8 @@
     ]
   },
   "review": {
-    "visual": "V07 사용자 첨부 원본 채택: 호박색 눈동자가 보이는 호탕한 웃음, 세이프티 옐로 작업복·주황 곱슬머리·안전모·스패너·팔 수건과 듬직한 자세, 현장 장인 정체성 유지. V03 및 V04~V06 비교·수정 이력 보존.",
-    "technical": "무손실 WebP 디코딩 1024×1536 RGBA, 원본 전체 RGBA 픽셀 및 알파 완전 동일, SHA-256/Git blob SHA 확인. 기존 V03 크롭은 이력으로 보존, U02에서 V07 기준 기본 대화 초상·규격·표시 검수. 제품 납품 미승인."
+    "visual": "V08 사용자 최종 채택: 39세 현장 장인, 호탕한 웃음과 열린 호박색 눈, 햇볕에 그을린 피부·부분 검댕, 세이프티 옐로 작업복·주황 곱슬머리·안전모·스패너·팔 수건. V07 이전 채택 이력 보존.",
+    "technical": "V08 무손실 WebP 1024×1536 RGBA, 원본 전체 픽셀·알파 동일; SHA-256 및 Git blob 확인. V03 초상 이력 보존, U02에서 V08 기준 크롭·규격·표시 검수. 제품 납품 미승인."
   },
   "pixelFeatures": [
     "노란 안전모",
@@ -200,6 +225,29 @@
       "min": 0,
       "max": 254,
       "fullyTransparent": 1028357,
+      "totalPixels": 1572864,
+      "rgbaPixelEqual": true
+    },
+    "productApplied": false
+  },
+  "ap1_c04_v08": {
+    "sourceOriginal": {
+      "filename": "자신감_넘치는_정비공과_대형_렌치.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 2214759,
+      "sha256": "aede077188efabda7f4ea46b2a01d2f21fc552648844680a7fa5835bb1790ffd",
+      "sourceStatus": "사용자 선택 생성 PNG; repository 무손실 WebP"
+    },
+    "finalRevision": "v08",
+    "decision": "사용자 최종 대표 전환",
+    "alpha": {
+      "min": 0,
+      "max": 254,
+      "fullyTransparent": 991542,
       "totalPixels": 1572864,
       "rgbaPixelEqual": true
     },
