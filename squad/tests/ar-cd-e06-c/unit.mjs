@@ -1,5 +1,10 @@
 // Production catalog admission and representative runtime checks; only the test squad/weapon and cage dependency are fixtures.
 import { test } from 'node:test';
+import { DT } from '../../assets/kernel/contracts.js';
+import { VMAX } from '../../assets/battle/geometry.js';
+import { onPad, forwardMul } from '../../assets/battle/field.js';
+import { createL2Session } from '../../assets/battle/l2/engine.js';
+import { unitSpec, slot } from '../ar-cd-e01/fixtures.mjs';
 import assert from 'node:assert/strict';
 import { l2 as shared, AFFINITY_ID } from '../../assets/catalog/battle-common.js';
 import * as foes from '../../assets/catalog/battle-foes.js';
@@ -11,6 +16,7 @@ const d = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, sou
 const gun = d('l2ability','c-test-gun',{ attackType:'l2attack:rifle', coefficient:1, period:{value:0.2,unit:'Sec'}, range:{value:14,unit:'M'},
   targeting:{mode:'target',select:'nearest'}, filter:'hostile', volley:{count:1,spreadDeg:0}, burst:{count:1,interval:{value:0,unit:'Sec'}},
   shape:{kind:'single'}, delivery:{kind:'instant'}, effects:['l2effect:direct'] });
+const rider=d('l2effect','c-test-hit-rider',{trigger:'hit',to:'target',hitTarget:{labels:['foe'],defenses:['shield'],definitionIds:['bfoe:shield'],tags:['tank'],tiers:[3]},op:{kind:'hp',mode:'damage',basis:'unit',factor:0.5}});
 const pointGun = d('l2ability','c-test-point',{...gun.data,targeting:{mode:'point',select:'nearest'},shape:{kind:'circle',radius:{value:0.6,unit:'M'},maxTargets:4}});
 const pointBattle = [
   ...['highestTier','valueTarget','nearest'].flatMap(aim=>[
@@ -21,6 +27,8 @@ const pointBattle = [
   ...['grunt','brute'].map(k=>d('bfoe','c-test-static-'+k,{...foes.battle.find(x=>x.id==='bfoe:'+k).data,speed:0})),
   ];
 const testBattle = [
+  d('bmod','c-test-hit-rider',{label:'fixture armor bonus',maxLv:1,effects:[{kind:'attack.rider',src:['body'],targetIds:['bweapon:c-test-gun'],ids:[rider.id]}]}),
+  d('bmod','c-test-boots',{label:'fixture boots',maxLv:1,effects:[{kind:'move.mul',value:[1.25],terrain:'offPad'},{kind:'move.mul',value:[1.5],terrain:'pad'}]}),
   ...['valueTarget','highestTier','highestHp'].flatMap(aim=>[
     d('bweapon','c-test-'+aim,{template:gun.id,role:'gun',aim,shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
     d('bsquad','c-test-'+aim,{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-'+aim,death:{minLoss:3,frac:0.2,chance:1},escortMin:0})]),
@@ -35,8 +43,8 @@ const testBattle = [
   d('bsquad','c-test-squad',{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-gun',death:{minLoss:3,frac:0.2,chance:1},escortMin:0}),
   d('bspecial','medic',{label:'fixture cage target',ability:'l2ability:c-heal',role:'heal',policy:'auto',attackScale:1}),
 ];
-const C = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun],battle:[...foes.battle,...field.battle,...testBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c'}});
-const P = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,pointGun],battle:[...foes.battle,...field.battle,...testBattle,...pointBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-target-point'}});
+const C = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,rider],battle:[...foes.battle,...field.battle,...testBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c'}});
+const P = await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,pointGun,rider],battle:[...foes.battle,...field.battle,...testBattle,...pointBattle],affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-target-point'}});
 const cfg = (stage, strong=false) => ({runId:'c-test',seed:7,squad:strong?'bsquad:c-test-strong':'bsquad:c-test-squad',stage:{speed:0,rows:[],foes:[],props:[],window:{ahead:60,back:4},...stage},mode:{win:'none'},loadout:{specials:[],facilities:[],specialCap:4}});
 const make = (stage,strong=false) => createBattle({config:cfg(stage,strong),content:C});
 function run(bt,n,input,each) {const cues=[]; for(let i=0;i<n&&!bt.result();i++){bt.step(typeof input==='function'?input(i):input);cues.push(...bt.cues());each?.(bt);}return cues;}
@@ -130,7 +138,7 @@ test('C officer: separate source type multiplies with officer group, not entity 
   const ef=find(foes.l2,'l2effect:c-officer'), ab=find(foes.l2,'l2ability:c-officer'), body=find(foes.battle,'bfoe:officer');
   const extra=[d('l2effect','c-test-other',{...ef,group:'c-test-other',op:{...ef.op,multiplier:1.1}}),
     d('l2ability','c-test-other',{...ab,effects:['l2effect:c-test-other']})];
-  const content=await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,...extra],
+  const content=await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,rider,...extra],
     battle:[...foes.battle,...field.battle,...testBattle,d('bfoe','c-test-other',{...body,abilities:['l2ability:c-test-other']})],
     affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c-cross-group'}});
   const bt=createBattle({config:cfg({foes:[{z:40,x:-1,def:'bfoe:officer'},{z:40,x:1,def:'bfoe:officer'},
@@ -341,4 +349,92 @@ test('TARGET08 mark-first point facility ignores out-of-range centre marked by t
   assert.ok(st.raidFac.marks[far.l2]!==undefined,'entity marker reaches body edge');
   assert.ok(st.raidFac.list[1].c.acts>=2,'point facility keeps firing despite invalid mark');
   assert.ok(ent(bt,far).hp<90,'entity attack still reaches edge');
+});
+
+test('B1 rolling drum uses prop label, retains foe registry, moves and excludes officer/healer effects',()=>{
+  const bt=make({foes:[{z:40,x:0,def:'bfoe:officer'},{z:40,x:1,def:'bfoe:healer'},{z:40,x:0.5,def:'bfoe:runner'},{z:40,x:-0.5,def:'bfoe:rolling-drum'}]});
+  run(bt,1);
+  const drum=rec(bt,'bfoe:rolling-drum')[0], z=ent(bt,drum).z;
+  run(bt,20);
+  const e=ent(bt,drum), runner=ent(bt,rec(bt,'bfoe:runner')[0]);
+  assert.equal(e.label,'prop');assert.equal(bt.state().registry[drum.l2].kind,'foe');
+  assert.equal(e.targetMeta.definitionId,'bfoe:rolling-drum');assert.ok(e.z<z);
+  assert.equal(e.moveSpeed,5);assert.ok(runner.statuses.some(s=>s.effect==='l2effect:c-officer'));
+  assert.ok(!e.statuses.some(s=>s.effect==='l2effect:c-officer'));
+  const cp=bt.checkpoint(), copy=restoreBattle({checkpoint:cp,content:C});
+  assert.deepEqual(run(copy,20),run(bt,20));assert.equal(copy.digest(),bt.digest());
+  const bad=structuredClone(cp);bad.l2.entities.find(x=>x.id===drum.l2).label='foe';
+  assert.throws(()=>restoreBattle({checkpoint:bad,content:C}),/target metadata/);
+});
+test('B4 pad x/z centre boundaries, legacy full-width and malformed range admission',()=>{
+  const ctx={stage:{pads:[{x0:-2,x1:0,z0:1,z1:3,mul:2}]},st:{squad:{x:-2,z:1}}};
+  assert.ok(onPad(ctx));assert.equal(forwardMul(ctx),2);
+  ctx.st.squad.x=0;ctx.st.squad.z=3;assert.ok(onPad(ctx));
+  ctx.st.squad.x=0.001;assert.ok(!onPad(ctx));assert.equal(forwardMul(ctx),1);
+  ctx.st.squad.x=-1;ctx.st.squad.z=3.001;assert.ok(!onPad(ctx));
+  ctx.stage.pads=[{z0:0,z1:5,mul:2}];ctx.st.squad.x=4;assert.ok(onPad(ctx));
+  for(const pad of [{x0:1},{x1:1},{x0:2,x1:1},{x0:-6,x1:1},{x0:-1,x1:6},{x0:NaN,x1:1}])
+    assert.throws(()=>make({pads:[{z0:0,z1:3,mul:2,...pad}]}),/pads/);
+});
+test('B4 two lanes, entry/exit, mutually exclusive move.mul and checkpoint replay',()=>{
+  const stage={speed:1,pads:[{x0:-5,x1:0,z0:0,z1:100,mul:2}]};
+  const l=make(stage),r=make(stage);
+  run(l,30,{tx:-3});run(r,30,{tx:3});
+  const zl=l.state().squad.z,zr=r.state().squad.z;
+  run(l,1,{dir:0});run(r,1,{dir:0});
+  assert.ok(Math.abs(l.state().squad.z-zl-2*DT)<1e-8);
+  assert.ok(Math.abs(r.state().squad.z-zr-DT)<1e-8);
+  const copy=restoreBattle({checkpoint:l.checkpoint(),content:C});
+  assert.deepEqual(run(copy,60,{tx:3}),run(l,60,{tx:3}));assert.equal(copy.digest(),l.digest());
+  const z=l.state().squad.z;run(l,1,{dir:0});assert.ok(Math.abs(l.state().squad.z-z-DT)<1e-8);
+  const a=make({pads:[{z0:0,z1:100,mul:2}]}),b=make({});
+  for(const bt of [a,b])assert.ok(bt.command({kind:'setMods',add:[{mod:'bmod:c-test-boots',src:'fixture'}]}).ok);
+  run(a,15,{dir:1});run(b,15,{dir:1});
+  assert.ok(Math.abs(a.state().squad.vx-VMAX*1.5)<1e-8);
+  assert.ok(Math.abs(b.state().squad.vx-VMAX*1.25)<1e-8);
+});
+
+test('B1 actual production healer excludes rolling drum and boss summon retains movement owner',()=>{
+  const l2=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed:7});
+  const src=l2.spawn(unitSpec({label:'foe',x:0,z:0,abilities:[slot('c-heal',false)]}));
+  const t=l2.spawn(unitSpec({label:'foe',x:0,z:1,hp:10}));
+  const drumLabel=C.battle.require('bfoe','bfoe:rolling-drum').data.targetLabel;
+  const drum=l2.spawn(unitSpec({label:drumLabel,x:1,z:1,hp:10,defense:'building'}));
+  const act=l2.activate(src,'l2ability:c-heal');assert.ok(act.ok,JSON.stringify(act));
+  assert.ok(l2.entity(t).hp>10);assert.equal(l2.entity(drum).hp,10);
+  const bt=make({});assert.ok(bt.command({kind:'enterArena',boss:'bboss:city',x:0,dz:35}).ok);
+  for(let i=0;i<1200&&!rec(bt,'bfoe:rolling-drum').length&&!bt.result();i++)run(bt,1,{dir:0});
+  const body=rec(bt,'bfoe:rolling-drum')[0];assert.ok(body,'city summon must spawn a rolling drum');
+  const before=ent(bt,body);assert.equal(before.label,'prop');assert.equal(bt.state().registry[body.l2].kind,'foe');
+  const copy=restoreBattle({checkpoint:bt.checkpoint(),content:C});
+  assert.deepEqual(run(copy,12),run(bt,12));assert.equal(copy.digest(),bt.digest());
+  assert.ok(ent(bt,body).z<before.z);
+});
+test('B2 source targetIds selects the shooter and hitTarget independently selects the victim',()=>{
+  const shot=(def,squad,grants)=>{
+    const config=cfg({foes:[{def,x:0,z:8}]});if(squad)config.squad=squad;
+    const b=createBattle({config,content:C});
+    if(grants)assert.ok(b.command({kind:'setMods',add:Array.from({length:grants},(_,i)=>({mod:'bmod:c-test-hit-rider',src:'fixture:'+i}))}).ok);
+    run(b,1);
+    const e=ent(b,rec(b,def)[0]);
+    const copy=restoreBattle({checkpoint:b.checkpoint(),content:C});
+    assert.deepEqual(run(copy,30),run(b,30));assert.equal(copy.digest(),b.digest());
+    return C.battle.require('bfoe',def).data.hp-e.hp;
+  };
+  const base=shot('bfoe:shield',null,0), mod=shot('bfoe:shield',null,1);
+  assert.ok(base>0);assert.ok(Math.abs(mod-base*1.5)<1e-8);
+  assert.ok(Math.abs(shot('bfoe:shield',null,2)-mod)<1e-8,'same rider ID stays deduped across grants');
+  assert.ok(Math.abs(shot('bfoe:shield','bsquad:c-test-valueTarget',1)-base)<1e-8);
+  assert.equal(shot('bfoe:grunt',null,1),shot('bfoe:grunt',null,0));
+});
+test('B4 conditional boots switch lateral speed on pad exit and entry, including restore',()=>{
+  const boot=stage=>{const b=make(stage);assert.ok(b.command({kind:'setMods',add:[{mod:'bmod:c-test-boots',src:'fixture'}]}).ok);return b;};
+  const a=boot({speed:1,pads:[{z0:0,z1:0.45,mul:1.5}]});
+  run(a,15,{dir:1});assert.ok(Math.abs(a.state().squad.vx-VMAX*1.5)<1e-8);
+  const copy=restoreBattle({checkpoint:a.checkpoint(),content:C});
+  assert.deepEqual(run(copy,6,{dir:1}),run(a,6,{dir:1}));assert.equal(copy.digest(),a.digest());
+  assert.ok(Math.abs(a.state().squad.vx-VMAX*1.25)<1e-8);
+  const b=boot({speed:1,pads:[{z0:0.21,z1:2,mul:1.5}]});
+  run(b,12,{dir:1});assert.ok(Math.abs(b.state().squad.vx-VMAX*1.25)<1e-8);
+  run(b,5,{dir:1});assert.ok(Math.abs(b.state().squad.vx-VMAX*1.5)<1e-8);
 });

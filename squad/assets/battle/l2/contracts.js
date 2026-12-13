@@ -12,15 +12,16 @@ export const SELECTS = Object.freeze(['nearest', 'mostInjured']);
 export const TRIGGERS = Object.freeze(['activation', 'projectile', 'hit', 'kill']);
 export const STATS = Object.freeze(['attack', 'attackSpeed', 'moveSpeed']);
 /** Bumped whenever any L2 rule semantics change (C01: behavior change requires explicit version). */
-export const L2_RULES_VERSION = 9;
-export const L2_SCHEMA_VERSION = 6;
+export const L2_RULES_VERSION = 11;
+export const L2_SCHEMA_VERSION = 7;
 /** S1 hit shapes (CD-E03 §6.12-11): sub-circles per entity, session-wide sub-circle total of multi-circle entities,
  *  max |offset| per axis. Hard L2 safety caps; product admission (BC) is narrower. Provisional values. */
 export const MAX_SUBCIRCLES = 8;
 export const MAX_SHAPE_CIRCLES = 256;
 export const MAX_SHAPE_OFFSET = 16;
-/** S3 slot riders per slot (CD-E03 §6.14.2). */
-export const MAX_RIDERS = 8;
+/** S3 slot riders: E06 production upper bound is 23 (three ammo slots + all other source-compatible grants).
+ * Keep 24 as a bounded technical limit; no changes to queued-work, recursion or shape budgets. */
+export const MAX_RIDERS = 24;
 /** S9 parallel lane origins (CD-E03 §6.15-2): fixed keys per lane source. */
 export const LANE_KEYS = Object.freeze({ body: Object.freeze(['from', 'pad', 'jitter']), fixed: Object.freeze(['from', 'half', 'jitter']) });
 /** Time quantum: every repeating interval/period must be >= one fixed step (no sub-tick loops). */
@@ -62,6 +63,13 @@ const countMax = max => num({ count: true, min: 1, max });
 const enm = values => ({ type: 'enum', values: [...values] });
 const rule = family => ({ type: 'rule', family });
 const obj = fields => ({ type: 'object', fields });
+const hitTargetFields = {
+  labels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
+  defenses: opt({ type: 'array', min: 1, max: 4, items: enm(DEFENSE_TYPES) }),
+  definitionIds: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
+  tags: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
+  tiers: opt({ type: 'array', min: 1, max: 5, items: num({ count: true, min: 1, max: 5 }) }),
+};
 const affinityRow = obj({ attack: { type: 'ref', namespace: 'l2attack' }, ...Object.fromEntries(DEFENSE_TYPES.map(d => [d, num({ min: 0, max: 100 })])) });
 
 function semanticAffinity(t, { fail }) {
@@ -87,6 +95,8 @@ function semanticEffect(e, { get, fail }) {
     if (has('interval')) fail('interval', 'COMBINATION', op + ' has no interval');
   } else if (has('duration') || has('interval')) fail('duration', 'COMBINATION', op + ' is instantaneous');
   if (op !== 'hp' && op !== 'stat' && has('group')) fail('group', 'COMBINATION', 'group applies to periodic hp and stat only');
+  if (has('hitTarget') && e.trigger !== 'hit' && e.trigger !== 'kill') fail('hitTarget', 'COMBINATION', 'hitTarget requires hit or kill trigger');
+  if (has('hitTarget') && (!Object.keys(e.hitTarget).length || e.hitTarget.any?.some(x => !Object.keys(x).length))) fail('hitTarget', 'REQUIRED', 'empty target filter or alternative');
   if (op === 'execute' && !has('when')) fail('when', 'COMBINATION', 'execute requires an explicit condition');
   if (op === 'restrict' && !e.op.move && !e.op.attack) fail('op', 'COMBINATION', 'restrict must block move or attack');
   if (op === 'displace' && !(e.op.distance.value > 0)) fail('op.distance.value', 'RANGE', 'positive distance required');
@@ -209,6 +219,8 @@ export const l2Contracts = Object.freeze({
         stacking: opt(obj({ policy: enm(['refresh', 'stack', 'ignore']), max: num({ count: true, min: 1, max: 100 }) })),
         group: opt({ type: 'string' }),
         when: opt({ type: 'condition' }), chance: opt(num({ probability: true })),
+        // AND across fields, OR within lists; optional one-level union of alternatives (still one effect application).
+        hitTarget: opt(obj({ ...hitTargetFields, any: opt({ type: 'array', min: 1, max: 8, items: obj(hitTargetFields) }) })),
         targetLabels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
         limit: opt(obj({ perActivation: opt(count1), targetCooldown: opt(q('Sec')) })),
       },

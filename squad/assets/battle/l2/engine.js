@@ -9,7 +9,7 @@ import { DEFENSE_TYPES, GUIDANCE, guidanceOf, L2_RULES_VERSION, L2_SCHEMA_VERSIO
 import { rotate, unit, fanAngle, angleTo, inCircle, inLine, inCone, sweepCircle, createGrid, boundRadius, bodyHalfX, reach, near } from './geometry.js';
 
 /** State 6 (CD-E04): S1 entity `sh`, S7 entity `pa` + state `hitSeq` + act `root`, S2/S3 slot `rd` + act `rd`. */
-export const L2_STATE_VERSION = 6;
+export const L2_STATE_VERSION = 7;
 const EPS = 1e-9;
 const COORD_LIMIT = 100000;
 /** Admission bound for external magnitudes (aggregate attack D(N), hp). Safe-integer range, finite derived values. */
@@ -39,7 +39,7 @@ function planEffect(d) {
     id: d.id, trigger: x.trigger, to: x.to, op: Object.freeze(op), group: x.group ?? null,
     duration: x.duration?.value ?? null, interval: x.interval?.value ?? null,
     policy: x.stacking?.policy ?? null, max: x.stacking?.max ?? 1,
-    when: x.when ?? null, chance: x.chance ?? null,
+    when: x.when ?? null, chance: x.chance ?? null, hitTarget: x.hitTarget ?? null,
     targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
     perActivation: x.limit?.perActivation ?? null, cooldown: x.limit?.targetCooldown?.value ?? null,
     keyed: x.interval !== undefined || (x.op.kind === 'stat' && x.group !== undefined), // instance per (effect, source)
@@ -88,7 +88,7 @@ function admitCatalog(catalog) {
 
 // ---------- admission of external owner input ----------
 const bounded = (v, max, f) => { nonneg(v, f); if (v > max) bad(f, 'exceeds admitted maximum ' + max); return v; };
-const SPAWN_KEYS = ['label', 'team', 'defense', 'vitals', 'portAffinity', 'hp', 'maxHp', 'x', 'z', 'r', 'circles', 'attack', 'attackSpeed', 'moveSpeed', 'killable', 'displaceable', 'hittable', 'guidance', 'abilities', 'reactions'];
+const SPAWN_KEYS = ['targetMeta', 'label', 'team', 'defense', 'vitals', 'portAffinity', 'hp', 'maxHp', 'x', 'z', 'r', 'circles', 'attack', 'attackSpeed', 'moveSpeed', 'killable', 'displaceable', 'hittable', 'guidance', 'abilities', 'reactions'];
 const nonneg = (v, f) => { requireFinite(v, f); if (v < 0) bad(f, 'nonnegative required'); return v; };
 const coord = (v, f) => { requireFinite(v, f); if (Math.abs(v) > COORD_LIMIT) bad(f, 'coordinate out of range'); return v; };
 const bool = (v, f) => { if (typeof v !== 'boolean') bad(f, 'boolean required'); return v; };
@@ -119,7 +119,7 @@ function guidanceCheck(plans, guidance, prefix) {
     }
   };
 }
-/** S3 riders (CD-E03 §6.14.2): <= 8 effect ids, no duplicate, not one of the ability's own effects, trigger hit|kill,
+/** S3 riders (CD-E03 §6.14.2): <= MAX_RIDERS effect ids, no duplicate, not one of the ability's own effects, trigger hit|kill,
  *  and the same filter/attackType/cast/guidance constraints the catalog applies to an ability's own effects. */
 function admitRiders(list, p, plans, guided, f) {
   if (list === undefined) return [];
@@ -168,10 +168,20 @@ function admitSlots(abilities, reactions, plans, guided, prefix, allowFrom) {
   });
   return { slots, reactions: reacts };
 }
+/** Static owner-supplied metadata; defense is intentionally read live from the entity. */
+function admitTargetMeta(meta, field) {
+  if (meta === undefined) return;
+  if (!meta || typeof meta !== 'object' || Array.isArray(meta) || Object.keys(meta).some(k => !['definitionId', 'tags', 'tier'].includes(k))) bad(field, 'invalid target metadata');
+  const valid = v => typeof v === 'string' && v.length > 0 && v.length <= 128;
+  if (!valid(meta.definitionId)) bad(field + '.definitionId', 'nonempty definition id required');
+  if (meta.tags !== undefined && (!Array.isArray(meta.tags) || meta.tags.length > 32 || meta.tags.some(x => !valid(x)) || new Set(meta.tags).size !== meta.tags.length)) bad(field + '.tags', 'unique string tags');
+  if (meta.tier !== undefined && (!Number.isInteger(meta.tier) || meta.tier < 1 || meta.tier > 5)) bad(field + '.tier', 'integer 1..5');
+}
 function admitSpawn(spec, plans) {
   if (!spec || typeof spec !== 'object') bad('spawn', 'object required');
   for (const k of Object.keys(spec)) if (!SPAWN_KEYS.includes(k)) bad('spawn.' + k, 'unknown field');
   if (typeof spec.label !== 'string' || !spec.label || spec.label.length > MAX_LABEL_LENGTH) bad('spawn.label', 'opaque nonempty label (<= 64 chars) required');
+  admitTargetMeta(spec.targetMeta, 'spawn.targetMeta');
   const guided = guidanceCheck(plans, spec.guidance, 'spawn.');
   if (spec.team !== 'ally' && spec.team !== 'enemy') bad('spawn.team', 'ally|enemy');
   if (!DEFENSE_TYPES.includes(spec.defense)) bad('spawn.defense', 'unknown defense type');
@@ -224,6 +234,7 @@ export function restoreL2Session({ catalog, snapshot }) {
     if (e.sh !== null) { shapeTotal += e.sh.length; if (Math.abs(shape.r - e.r) > 1e-9) bad(f + '.r', 'bounding radius does not match the stored shape'); }
     if (e.vitals === 'port' ? e.pa !== 'none' && e.pa !== 'l2' : e.pa !== null) bad(f + '.pa', 'port affinity none|l2 for port, null for hp');
     if (!DEFENSE_TYPES.includes(e.defense)) bad(f + '.defense', 'unknown defense type');
+    admitTargetMeta(e.targetMeta, f + '.targetMeta');
     const guided = guidanceCheck(plans, e.guidance, f + '.');
     admitSlots(e.slots.map(x => ({ ability: x.ab, auto: x.auto, riders: x.rd })), e.reactions.map(r => ({ on: r.on, ability: r.ab })), plans, guided, f + '.', false);
     for (const s of e.st) if (!plans.effects.has(s.e)) bad('snapshot.status', 'unknown effect ' + s.e);
@@ -372,8 +383,8 @@ function runtime(catalog, plans, state) {
     if (ctx.depth === 0 && ctx.plan && ctx.plan.onKill.length) {
       const src = index.get(ctx.src);
       for (const f of ctx.plan.onKill) {
-        if (f.op.kind === 'cast') applyEffect({ ...ctx, depth: 1 }, f, rec);
-        else if (src && src.alive) applyEffect({ ...ctx, depth: 1 }, f, src);
+        if (f.op.kind === 'cast') applyEffect({ ...ctx, depth: 1, hitTarget: rec }, f, rec);
+        else if (src && src.alive) applyEffect({ ...ctx, depth: 1, hitTarget: rec }, f, src);
       }
     }
   }
@@ -400,9 +411,19 @@ function runtime(catalog, plans, state) {
     throw new ValidationError('when', 'unsupported condition'); // unreachable after catalog validation
   }
   function amountOf(f, ctx) { const b = f.op.basis; return (b === 'unit' ? ctx.amount : b === 'attack' ? ctx.atk : 1) * f.op.factor; }
+  function hitTargetMatches(filter, e) {
+    if (!filter) return true;
+    if (!e) return false;
+    const m = e.targetMeta;
+    return (!filter.labels || filter.labels.includes(e.label)) && (!filter.defenses || filter.defenses.includes(e.defense))
+      && (!filter.definitionIds || filter.definitionIds.includes(m?.definitionId)) && (!filter.tiers || filter.tiers.includes(m?.tier))
+      && (!filter.tags || filter.tags.some(t => m?.tags?.includes(t)))
+      && (!filter.any || filter.any.some(alternative => hitTargetMatches(alternative, e)));
+  }
   function applyEffect(ctx, f, rec) {
     if (!rec || (!rec.alive && f.op.kind !== 'cast')) return false; // cast uses a (possibly killed) target as origin
     if (f.targetLabels && !f.targetLabels.includes(rec.label)) return false;
+    if (!hitTargetMatches(f.hitTarget, ctx.hitTarget)) return false;
     const gate = f.cooldown !== null ? 'e|' + f.id + '|' + rec.id : null;
     if (gate && (state.gates[gate] ?? -1) > state.t + EPS) return false;
     if (f.when && !evalCond(f.when, rec)) return false;
@@ -675,6 +696,7 @@ function runtime(catalog, plans, state) {
     if (hostile) emit({ type: 'hit', tgt: e.id, src: act.src, ab: act.ab, act: act.id, root: act.root, hitId, amount });
     const ctx = ctxOf(act, p, amount, ox, oz, dx, dz);
     ctx.hitId = hitId;
+    ctx.hitTarget = e;
     const src = index.get(act.src);
     for (const f of p.onHit) applyEffect(ctx, f, f.to === 'target' ? e : src);
     if (hostile && act.depth === 0 && e.alive) for (const r of e.reactions) if (r.on === 'struck') react(e, r, act.src);
@@ -873,7 +895,7 @@ function runtime(catalog, plans, state) {
     spawn(spec) {
       const { slots, reactions, shape } = admitSpawn(spec, plans);
       if (shape.sh && shapeLoad(null) + shape.sh.length > MAX_SHAPE_CIRCLES) bad('spawn.circles', 'shape budget: session sub-circles exceed ' + MAX_SHAPE_CIRCLES);
-      const e = { id: state.nextId++, label: spec.label, team: spec.team, defense: spec.defense, vitals: spec.vitals, pa: spec.vitals === 'port' ? spec.portAffinity : null,
+      const e = { id: state.nextId++, label: spec.label, ...(spec.targetMeta === undefined ? {} : { targetMeta: structuredClone(spec.targetMeta) }), team: spec.team, defense: spec.defense, vitals: spec.vitals, pa: spec.vitals === 'port' ? spec.portAffinity : null,
         hp: spec.vitals === 'hp' ? spec.hp : null, maxHp: spec.vitals === 'hp' ? spec.maxHp : null,
         x: spec.x, z: spec.z, px: spec.x, pz: spec.z, r: shape.r, sh: shape.sh, base: { attack: spec.attack, attackSpeed: spec.attackSpeed, moveSpeed: spec.moveSpeed },
         alive: true, hittable: spec.hittable, killable: spec.killable, displaceable: spec.displaceable, guidance: spec.guidance, slots, reactions, st: [], fired: {} };
@@ -995,7 +1017,7 @@ function runtime(catalog, plans, state) {
     entity(id) {
       const e = index.get(id); if (!e) return undefined;
       const s = stats(e);
-      return Object.freeze({ id: e.id, label: e.label, team: e.team, defense: e.defense, vitals: e.vitals, portAffinity: e.pa, hp: e.hp, maxHp: e.maxHp, x: e.x, z: e.z, r: e.r,
+      return Object.freeze({ id: e.id, label: e.label, ...(e.targetMeta === undefined ? {} : { targetMeta: structuredClone(e.targetMeta) }), team: e.team, defense: e.defense, vitals: e.vitals, portAffinity: e.pa, hp: e.hp, maxHp: e.maxHp, x: e.x, z: e.z, r: e.r,
         circles: e.sh === null ? null : Object.freeze(e.sh.map(c => Object.freeze({ ...c }))),
         alive: e.alive, hittable: e.hittable, killable: e.killable, attack: s.attack, attackSpeed: s.attackSpeed, moveSpeed: s.moveSpeed, canMove: s.canMove, canAttack: s.canAttack,
         statuses: Object.freeze(e.st.map(x => Object.freeze({ effect: x.e, src: x.src, group: x.g, stacks: x.stacks, remaining: x.until - state.t }))) });

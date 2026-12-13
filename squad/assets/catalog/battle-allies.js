@@ -65,15 +65,37 @@ export const l2 = [
     ...atk('heavy'), coefficient: 0.55, period: S(3), range: M(20), targeting: near('point'),
     delivery: area(0, 5, 0.5), shape: circle(radius + 1, 12)
   }, 'UNITS')),
+  // Main-kit attacks. Ability/visual IDs are content metadata; no character switch in Battle Runtime.
   cone('hero-mungchi', 6, 2, 'HEROES'),
   healing('hero-bori', 6, 1, 'HEROES'),
   aimed('hero-nabi', 'sniper', 8, 1, 40, { burst: { count: 8, interval: S(0.35) }, delivery: projectile(120, 40) }, 'HEROES'),
   cone('hero-fox', 4, 5, 'HEROES'),
   ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: near('point'), delivery: area(1, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
-  healing('hero-sprite', 4, 1, 'HEROES'),
-  aimed('support-nabi', 'sniper', 4, 1, 40, { delivery: projectile(120, 40) }, 'PETS'),
-  aimed('support-penguin', 'rifle', 3, 1, 40, { delivery: projectile(65, 40) }, 'PETS'),
-  ability('support-cat', { ...atk('light'), coefficient: 1.5, range: M(24), volley: { count: 3, spreadDeg: 20 }, delivery: projectile(40, 24) }, 'PETS'),
+  ability('hero-sprite', { ...atk('heavy'), coefficient: 0.85, range: M(20), targeting: near('point'), delivery: area(0.35, 7, 0.55), shape: circle(3.3, 12) }, 'HEROES'),
+  ability('hero-sprite-defense', { ...atk('heavy'), coefficient: 0.8, range: M(20), targeting: near('point'), delivery: area(0.35, 7, 0.55),
+    shape: circle(3.3, 12), effects: ['l2effect:direct', E('frost')] }, 'HEROES'),
+  ...[
+    ['mungchi','shotgun',1.25,1.1,6,4,90],
+    ['fox','shotgun',1.2,0.65,4,2.8,80],
+    ['newt','heavy',1.4,0.95,5,3.5,100],
+  ].map(([key,type,coefficient,period,range,len,angleDeg])=>ability('basic-'+key,{
+    ...atk(type),coefficient,period:S(period),range:M(range),
+    shape:{kind:'cone',radius:M(len),angleDeg,maxTargets:8},
+  },'HEROES')),
+  ...[
+    ['bori','light',0.7,0.9,22,55],['nabi','sniper',4,2.3,40,125],
+    ['penguin','heavy',1.7,1.6,30,24],['cat','light',0.65,0.9,24,40],
+    ['sprite','rifle',0.85,1.1,26,48],['puppy','light',0.55,0.65,24,54],
+    ['eutteum','rifle',1.65,0.8,32,64],['click','rifle',1.15,1,28,52],
+  ].map(([key,type,coefficient,period,range,speed])=>{
+    const spread=key==='cat'?18:key==='puppy'?10:0;
+    return aimed('basic-'+key,type,coefficient,period,range,{
+      delivery:projectile(speed,range),
+      ...(spread?{volley:{count:key==='cat'?3:2,spreadDeg:spread}}:{}),
+      ...(key==='penguin'?{shape:circle(1.55,5)}:{}),
+      ...(key==='sprite'?{effects:['l2effect:direct',E('acid')]}:{})
+    },'HEROES');
+  }),
 ];
 const shotTable = [1,4,9,16,25,36,49,64,81,100].map((from, i) => ({ from, shots: i + 3 }));
 const shotAttack = [{ n: 1, value: 1 }, { n: 100, value: 2 }, { n: 1000, value: 4 }, { n: 9999, value: 8 }];
@@ -94,14 +116,29 @@ const special = (key, label, role, select) => def('bspecial', key, {
 }, 'UNITS');
 const active = (key, aim) => ({ kind: 'l2Activate', ability: A(key), ...(aim ? { aim } : {}) });
 const timed = (key, duration) => ({ kind: 'timedModifier', mod: B(key), duration });
-const passive = key => [{ mod: B(key) }];
-// Non-L2 kits have a dormant required ability reference; only the typed actions execute.
-const kit = (ns, key, label, cd, actions, extra = {}, abilityKey = 'hero-bori') => def(ns, key, {
-  label, ability: A(abilityKey), chargeMax: 100, cost: 100, chargePerSec: 100 / cd, cd, actions, ...extra
-}, ns === 'bhero' ? 'HEROES' : 'PETS');
-const hero = (...args) => kit('bhero', ...args);
-const support = (...args) => kit('bsupport', ...args);
-const passiveSupport = (key, label, modKey) => support(key, label, 600, [timed(modKey, 1)], { passive: passive(modKey) });
+const curve = (base, inc) => Array.from({length:10},(_,i)=>Math.round((base+inc*i)*10000)/10000);
+const linear = (kind, base, inc, extra={}) => ({kind,value:curve(base,inc),...extra});
+const targetSpecial = id => ({src:['special'],targetIds:['bspecial:'+id]});
+const hmod = (key, effects) => mod(key,effects,'CD-HR',{
+  kitOnly:true, maxLv:Math.max(...effects.map(e=>e.value?.length??e.ids?.length??1)),
+});
+const scaled = (key,duration) => ({...timed(key,duration),scaleWithLevel:true});
+const passives = mods => mods.length ? {passive:mods.map(key=>({mod:B(key),scaleWithLevel:true}))} : {};
+const gauge = cd => ({chargeMax:100,chargePerSec:100/cd,cost:100,cd});
+const aimedBasic = ['bori','nabi','penguin','cat','sprite','puppy','eutteum','click'];
+const visual = ['voicewave','boxingWave','syringeDart','longRifle','radioShell','paperPlane','toxinDart','spannerWave','coinShot','experimentShot','broadcastShot'];
+const heroKeys = ['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
+const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense}={}) => {
+  const shared={label,...gauge(cd),power:{attackScale:curve(base,base*0.09),troopInfluence},
+    basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
+  const variant=(effects,pass,dur)=>({...shared,actions:effects,...passives(pass),...(dur===undefined?{}:{duration:dur})});
+  return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:variant(defense.actions,defense.mods,defense.duration)}:{})},'CD-HR');
+};
+const effectSupport = (id,name,mods,defense) => {
+  const shared={label:name+' 지원',...gauge(600)};
+  return def('bsupport',id,{...shared,...passives(mods),...(defense?{defense:{...shared,...passives(defense)}}:{})},'CD-HR');
+};
+const grant = {kind:'grantTroops',nByLevel:[5,6,7,8,9,10,11,12,13,14]};
 export const battle = [
   ...guns.map(g => def('bweapon', g.key, { template: A('gun-' + g.key), role: 'gun', ...(g.aimed ? { aim: 'highestHp' } : {}),
     profiles: profiles.map(key => ({ key, template: A('gun-' + g.key + '-' + key) })), shotTable, shotAttack }, 'GUNS')),
@@ -123,48 +160,70 @@ export const battle = [
   special('sniper', '저격수', 'snipe', 'highestHp'),
   special('rocket', '로켓병', 'rocket', 'densest'),
   special('flame', '화염병', 'flame', 'densest'),
-  mod('mungchi-passive', [val('loss.contact', 0.1)], 'HEROES'),
-  mod('mungchi-horn', [power(1.12, ['body','special'])], 'HEROES'),
-  mod('bori-passive', [val('heal.periodic', 0.3)], 'HEROES'),
-  mod('bori-guard', [val('loss.reduce', 0.5)], 'HEROES'),
-  mod('nabi-passive', [power(1.15, ['special'])], 'HEROES'),
-  mod('fox-passive', [rider('crit')], 'HEROES'),
-  mod('fox-counter', [val('loss.contact', 1)], 'HEROES'),
-  mod('penguin-passive', [val('attack.speed', 1.1, { src: ['body'] })], 'HEROES'),
-  mod('cat-passive', [val('gate.reduce', 0.2)], 'HEROES'),
-  mod('sprite-passive', [val('loss.reduce', 0.42, { causes: road })], 'HEROES'),
-  mod('sprite-guard', [val('loss.reduce', 1, { causes: road })], 'HEROES'),
-  mod('newt-passive', [val('death.guard', 0.5)], 'HEROES'),
-  mod('newt-work', [power(1.6, ['special']), val('loss.reduce', 0.5, { threat: 'heavy' })], 'HEROES'),
-  mod('puppy-passive', [val('gain.mul', 1.2, { causes: ['crate'] })], 'HEROES'),
-  hero('mungchi', '뭉치', 16, [active('hero-mungchi'), timed('mungchi-horn',5)], { duration: 5, passive: passive('mungchi-passive') }, 'hero-mungchi'),
-  hero('bori', '보리', 20, [active('hero-bori'), timed('bori-guard',2.5)], { duration: 2.5, passive: passive('bori-passive') }),
-  hero('nabi', '나비', 15, [active('hero-nabi','highestHp')], { duration: 3, passive: passive('nabi-passive') }, 'hero-nabi'),
-  hero('fox', '모루', 15, [active('hero-fox'), timed('fox-counter',3)], { duration: 3, passive: passive('fox-passive') }, 'hero-fox'),
-  hero('penguin', '방울', 16, [active('hero-penguin','densest')], { duration: 1.5, passive: passive('penguin-passive') }, 'hero-penguin'),
-  hero('cat', '쪽지', 16, [{ kind: 'fieldAction', field: 'gatePull' }], { passive: passive('cat-passive') }),
-  hero('sprite', '이슬', 18, [active('hero-sprite'), timed('sprite-guard',2)], { duration: 2, passive: passive('sprite-passive') }, 'hero-sprite'),
-  hero('newt', '영차', 18, [timed('newt-work',4)], { duration: 4, passive: passive('newt-passive') }),
-  hero('puppy', '짤랑', 18, [{ kind: 'grantTroops', n: 5 }], { passive: passive('puppy-passive') }),
-  mod('support-fox', [rider('crit')], 'PETS'),
-  mod('support-sprite', [val('loss.evade', 0.04)], 'PETS'),
-  mod('support-newt', [val('attack.speed', 1.1, { src: ['special'] })], 'PETS'),
-  mod('support-mungchi', [val('gate.bonus', 1)], 'PETS'),
-  mod('support-bori', [val('heal.periodic', 0.2)], 'PETS'),
-  passiveSupport('fox', '모루 지원', 'support-fox'),
-  support('penguin', '방울 지원', 5, [active('support-penguin','highestHp')], { auto: { when: 'target' } }, 'support-penguin'),
-  support('cat', '쪽지 지원', 5, [active('support-cat')], { auto: { when: 'ready' } }, 'support-cat'),
-  passiveSupport('sprite', '이슬 지원', 'support-sprite'),
-  passiveSupport('newt', '영차 지원', 'support-newt'),
-  passiveSupport('mungchi', '뭉치 지원', 'support-mungchi'),
-  passiveSupport('bori', '보리 지원', 'support-bori'),
-  support('nabi', '나비 지원', 4, [active('support-nabi','highestHp')], { auto: { when: 'target' } }, 'support-nabi'),
-  // support:puppy is settlement-only, not a fake combat kit.
+  hmod('mungchi-passive', [linear('loss.contact',0.1,0.01)]),
+  hmod('mungchi-horn', [linear('attack.mul',1.12,0.02,{src:['body','special']})]),
+  hmod('bori-passive', [linear('heal.periodic',0.3,0.08), linear('attack.mul',1.15,0.035,targetSpecial('medic'))]),
+  hmod('bori-guard', [linear('loss.reduce',0.35,0.025)]),
+  hmod('nabi-passive', [linear('attack.mul',1.15,0.045,targetSpecial('sniper'))]),
+  hmod('fox-passive', [{kind:'attack.rider',ids:[E('crit')],src:['hero'],targetIds:['bhero:fox']}]),
+  hmod('fox-counter', [linear('loss.contact',0.45,0.05)]),
+  hmod('penguin-passive', [linear('attack.speed',1.15,0.03,targetSpecial('rocket'))]),
+  hmod('cat-passive', [linear('gate.reduce',0.2,0.03)]),
+  hmod('cat-defense', [linear('facility.attack',1.12,0.04)]),
+  hmod('cat-siege', [linear('facility.attack',1.45,0.065)]),
+  hmod('sprite-passive', [linear('loss.reduce',0.26,0.028,{causes:road})]),
+  hmod('sprite-defense', [linear('loss.contact',0.12,0.025)]),
+  hmod('newt-passive', [linear('death.guard',0.28,0.055)]),
+  hmod('newt-work', [linear('attack.mul',1.25,0.055,{src:['special']}),linear('attack.speed',1.15,0.04,{src:['special']})]),
+  hmod('newt-facility', [linear('facility.attack',1.25,0.06)]),
+  hmod('puppy-passive', [linear('gain.mul',1.2,0.04,{causes:['crate']})]),
+  hmod('puppy-defense', [linear('gain.mul',1.2,0.045,{causes:['skill']})]),
+  hmod('eutteum-haste', [linear('attack.speed',1.25,0.045,{src:['body']})]),
+  hmod('support-fox', [linear('attack.mul',1.1,0.035,{src:['hero']})]),
+  hmod('support-sprite', [linear('loss.reduce',0.07,0.02)]),
+  hmod('support-newt', [linear('kit.duration',1.12,0.035,{src:['hero']})]),
+  hmod('support-mungchi', [linear('gate.bonus',1,0.25)]),
+  hmod('support-mungchi-defense', [linear('attack.mul',1.08,0.027,{src:['body']})]),
+  hmod('support-bori', [linear('heal.periodic',0.2,0.08)]),
+  hmod('support-nabi', [linear('attack.mul',1.1,0.03,targetSpecial('sniper')),linear('attack.speed',1.12,0.035,targetSpecial('sniper'))]),
+  hmod('support-penguin', [linear('kit.charge',1.15,0.045,{src:['hero']})]),
+  hmod('support-cat', [linear('support.amp',1.12,0.035)]),
+  hmod('support-puppy', [linear('gain.mul',1.12,0.035,{causes:['crate','skill']})]),
+  captain('mungchi','뭉치',16,1.4,0.42,[active('hero-mungchi'),scaled('mungchi-horn',5)],['mungchi-passive'],{duration:5}),
+  captain('fox','모루',15,2.2,0.22,[active('hero-fox'),scaled('fox-counter',3)],['fox-passive'],{duration:3}),
+  captain('bori','보리',20,1.05,0.28,[active('hero-bori'),scaled('bori-guard',3)],['bori-passive'],{duration:3}),
+  captain('nabi','나비',15,1.75,0.3,[active('hero-nabi','highestHp')],['nabi-passive'],{duration:3,basicAim:'highestHp'}),
+  captain('penguin','방울',16,1.55,0.36,[active('hero-penguin','densest')],['penguin-passive'],{duration:1.5}),
+  captain('cat','쪽지',16,1.05,0.45,[{kind:'fieldAction',field:'gatePull'},{kind:'fieldAction',field:'pathGuard',dist:12}],['cat-passive'],{
+    defense:{mods:['cat-defense'],actions:[scaled('cat-siege',5)],duration:5},
+  }),
+  captain('sprite','이슬',18,1.2,0.35,[active('hero-sprite','densest')],['sprite-passive'],{
+    defense:{mods:['sprite-defense'],actions:[active('hero-sprite-defense','densest')]},
+  }),
+  captain('newt','영차',18,1.3,0.48,[scaled('newt-work',4)],['newt-passive'],{duration:4,
+    defense:{mods:['newt-passive'],actions:[scaled('newt-work',4),scaled('newt-facility',4)],duration:4},
+  }),
+  captain('puppy','짤랑',18,0.95,0.44,[grant],['puppy-passive'],{
+    defense:{mods:['puppy-defense'],actions:[grant]},
+  }),
+  captain('eutteum','으뜸',17,1.5,0.42,[scaled('eutteum-haste',5),timed('eutteum-knockback-specials',5)],['eutteum-knockback'],{duration:5}),
+  captain('click','딸깍',22,1.18,0.9,[{kind:'grantTroops',fractionByLevel:curve(0.12,0.018)}],[]),
+  effectSupport('mungchi','뭉치',['support-mungchi'],['support-mungchi-defense']),
+  effectSupport('fox','모루',['support-fox']),
+  effectSupport('bori','보리',['support-bori']),
+  effectSupport('nabi','나비',['support-nabi']),
+  effectSupport('penguin','방울',['support-penguin']),
+  effectSupport('cat','쪽지',['support-cat']),
+  effectSupport('sprite','이슬',['support-sprite']),
+  effectSupport('newt','영차',['support-newt']),
+  effectSupport('puppy','짤랑',['support-puppy']),
+  effectSupport('eutteum','으뜸',['eutteum-knockback-sniper']),
+  // Support click's retention is AR-I-G02 only. No in-battle proxy or modifier.
 ];
 export const bindings = Object.fromEntries([
   ...guns.map(g => ['weapon:' + g.key, ['bweapon:' + g.key, A('gun-' + g.key), ...profiles.map(p => A('gun-' + g.key + '-' + p))]]),
   ...['pierce','burst','rapid','frost','shock','acid','execute'].map(key => ['ammo:' + key, [B('ammo-' + key)]]),
   ...['medic','sniper','rocket','flame'].map(key => ['special:' + key, ['bspecial:' + key, A('special-' + key)]]),
-  ...['mungchi','bori','nabi','fox','penguin','cat','sprite','newt','puppy'].map(key => ['kit:' + key, ['bhero:' + key]]),
-  ...['fox','penguin','cat','sprite','newt','mungchi','bori','nabi'].map(key => ['support:' + key, ['bsupport:' + key]]),
+  ...heroKeys.map(key => ['kit:' + key, ['bhero:' + key]]),
+  ...heroKeys.filter(key=>key!=='click').map(key => ['support:' + key, ['bsupport:' + key]]),
 ]);

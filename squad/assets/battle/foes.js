@@ -18,7 +18,7 @@ const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
 /** One foe body (window rows, death children and boss summons share it). Returns the record. */
 export function spawnFoe(ctx, defId, x, z) {
   const d = ctx.def(defId);
-  const l2 = ctx.l2.spawn({ label: 'foe', team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, r: d.r,
+  const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, r: d.r,
     attack: d.attack, attackSpeed: 1, moveSpeed: d.speed, killable: true, displaceable: true, hittable: true, guidance: 'full',
     abilities: [{ ability: d.contact.ability, auto: false }, ...(d.move?.ability !== undefined ? [{ ability: d.move.ability, auto: false }] : []),
       ...(d.abilities ?? []).map(ability => ({ ability, auto: true }))], reactions: [] });
@@ -166,7 +166,7 @@ const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ct
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
 export function enterArena(ctx, def, x, z) {
   const d = ctx.def(def);
-  const l2 = ctx.l2.spawn({ label: 'boss', team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
+  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
     attack: d.attack, attackSpeed: 1, moveSpeed: d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
   const id = ctx.newId();
@@ -182,15 +182,18 @@ export function enterArena(ctx, def, x, z) {
 export function onBossDamage(ctx, amount) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
+  // L2 can retire a lethally hit body before BR drains the batched damage
+  // and kill events. Damage still counts in BR's ledger; no stagger on a dead boss.
+  const e = ctx.l2.entity(b.l2);
+  if (!e || !e.alive) return;
   const d = ctx.def(b.def), t = ctx.st.clock.t;
   if (!d.stagger || t + 1e-9 < b.stun) return;
-  if (d.stagger.contactOnly && !atClash(ctx, d, b, ctx.l2.entity(b.l2))) { b.acc = 0; return; }
+  if (d.stagger.contactOnly && !atClash(ctx, d, b, e)) { b.acc = 0; return; }
   b.acc += amount;
   if (b.acc + 1e-9 < d.stagger.damage) return;
   b.acc = 0; b.stun = t + d.stagger.time;
   const cancelled = b.tele.length; b.tele = []; b.rep = null;
-  const e = ctx.l2.entity(b.l2);
-  if (d.stagger.push && e && e.alive) ctx.l2.move(b.l2, e.x, e.z + Math.sign(e.z - ctx.st.squad.z || 1) * d.stagger.push);
+  if (d.stagger.push) ctx.l2.move(b.l2, e.x, e.z + Math.sign(e.z - ctx.st.squad.z || 1) * d.stagger.push);
   ctx.cue({ kind: 'bossStagger', until: b.stun, cancelled });
 }
 /** Pattern interval divisor: the current phase's enrage rate x the boss.rate modifiers (multiply). */

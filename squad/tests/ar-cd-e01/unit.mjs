@@ -1234,3 +1234,51 @@ test('E02-V5-01 cancelled burst shots / source-bound pulses return their reserva
   assert.ok(s3.entity(t3).hp < 1e6 - 10, 'projectile hit and fixed pulses continued');
   assert.deepEqual([s3.load(), s3.pending().length, s3.projectiles().length], [0, 0, 0]);
 });
+
+test('B2 hit target fields compose independently; live defense, missing metadata and kill casts',()=>{
+  const filter={labels:['foe','boss'],defenses:['shield'],definitionIds:['bfoe:fixture'],tags:['tank','elite'],tiers:[3,4]};
+  const bonus=effect('b2-bonus',{hitTarget:filter,op:{kind:'hp',mode:'damage',basis:'unit',factor:0.5}});
+  const chill=effect('b2-chill',{hitTarget:filter,op:{kind:'restrict',move:true,attack:false},duration:S(2),stacking:{policy:'refresh',max:1}});
+  const bounce=effect('b2-bounce',{hitTarget:filter,op:{kind:'cast',ability:'l2ability:ricochet-shot'}});
+  const kill=effect('b2-kill',{trigger:'kill',hitTarget:filter,op:{kind:'cast',ability:'l2ability:ricochet-shot'}});
+  const gun=ability('b2-gun',{attackType:'rifle',targeting:tgt,delivery:instant,effects:['l2effect:direct',bonus.id,chill.id,bounce.id,kill.id]});
+  const extra=[bonus,chill,bounce,kill,gun], catalog=fixtureCatalog(extra);
+  const meta={definitionId:'bfoe:fixture',tags:['tank'],tier:3};
+  const good={label:'foe',defense:'shield',targetMeta:meta};
+  for(const [patch,match] of [[{},true],[{label:'prop'},false],[{defense:'human'},false],[{targetMeta:{...meta,definitionId:'bfoe:other'}},false],[{targetMeta:{...meta,tags:['fast']}},false],[{targetMeta:{...meta,tier:2}},false],[{targetMeta:undefined},false],[{label:'boss',targetMeta:{...meta,tags:['elite'],tier:4}},true]]){
+    const s=createL2Session({catalog,affinity:AFFINITY_ID,seed:1});
+    const spec={...good,...patch,z:5};if(spec.targetMeta===undefined)delete spec.targetMeta;
+    const t=s.spawn(dummy(spec)), next=s.spawn(dummy({x:1,z:6}));
+    const src=spawnShooter(s,'b2-gun',{auto:false});
+    assert.ok(s.activate(src,gun.id,{targetId:t}).ok);
+    const base=10*TEST_AFFINITY.rifle[spec.defense];
+    assert.ok(Math.abs(s.entity(t).hp-(100-base*(match?1.5:1)))<1e-8);
+    assert.equal(s.entity(t).canMove,!match);assert.equal(s.entity(next).hp,match?95:100);
+    const copy=restoreL2Session({catalog,snapshot:s.snapshot()});assert.equal(copy.digest(),s.digest());
+    s.step();copy.step();assert.equal(copy.digest(),s.digest());
+  }
+  for(const [label,match] of [['foe',true],['prop',false]]){
+    const s=createL2Session({catalog,affinity:AFFINITY_ID,seed:2});
+    const t=s.spawn(dummy({...good,label,hp:1,z:5})), next=s.spawn(dummy({x:1,z:6}));
+    const src=spawnShooter(s,'b2-gun',{auto:false});
+    assert.ok(s.activate(src,gun.id,{targetId:t}).ok);
+    const casts=s.drainEvents().filter(x=>x.type==='cast');
+    // Base damage kills before the hit rider; kill-cast still sees the dead body's static metadata.
+    assert.equal(casts.length,match?2:0);
+    assert.equal(s.entity(next).hp,match?90:100);
+  }
+  assert.throws(()=>fixtureCatalog([effect('b2-bad',{...bonus.data,hitTarget:{tiers:[0]}})]));
+  assert.throws(()=>fixtureCatalog([effect('b2-empty',{...bonus.data,hitTarget:{}})]));
+});
+
+test('B2 alternatives are OR across fields and apply exactly once on overlapping matches',()=>{
+  const f=effect('b2-any',{hitTarget:{labels:['foe','boss'],any:[{labels:['boss']},{defenses:['large']},{tiers:[4,5]}]},op:{kind:'hp',mode:'damage',basis:'unit',factor:1}});
+  const g=ability('b2-any',{attackType:'rifle',targeting:tgt,delivery:instant,effects:['l2effect:direct',f.id]});
+  for(const [label,defense,tier,match] of [['boss','large',5,true],['foe','large',1,true],['foe','human',4,true],['foe','human',1,false],['prop','large',5,false]]){
+    const s=session([f,g]);const t=s.spawn(dummy({label,defense,targetMeta:{definitionId:'fixture',tier},z:5}));const src=spawnShooter(s,'b2-any',{auto:false});
+    assert.ok(s.activate(src,g.id,{targetId:t}).ok);
+    assert.ok(Math.abs(s.entity(t).hp-(100-10*TEST_AFFINITY.rifle[defense]*(match?2:1)))<1e-8);
+  }
+  assert.throws(()=>fixtureCatalog([effect('b2-empty-branch',{...f.data,hitTarget:{any:[{}]}})]));
+  assert.throws(()=>fixtureCatalog([effect('b2-activation',{...f.data,trigger:'activation',to:'self'})]));
+});

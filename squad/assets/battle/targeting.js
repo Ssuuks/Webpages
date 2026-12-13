@@ -7,7 +7,7 @@ export const DENSE_R = 2.5;
 /** candidates: L2 entity query views (alive hittable hostile bodies). Returns the chosen entity or null.
  *  nearest: [near, id]; frontmost: [z toward the source facing (smallest |dz| ahead), id]; highestHp: [-hp, near, id];
  *  densest: [-(hostile centres within DENSE_R of the candidate, all candidates counted), near, id]. */
-/** Domain metadata is read from the existing registry, not duplicated in L2/state. */
+/** Target selection priority is read from the registry/catalog; L2 independently owns the static hit-filter metadata snapshot. */
 const UNCLASSIFIED = Object.freeze({ tier: 0, targetPriority: 0, tags: Object.freeze([]) });
 export function targetMetadata(ctx, id) {
   const r = ctx.st.registry[id];

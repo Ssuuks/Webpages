@@ -17,8 +17,14 @@ const inRange = (list, z) => (list ?? []).filter(w => z >= w.z0 && z <= w.z1);
 const sumAt = (ctx, point) => ctx.at(point).reduce((s, c) => s + c.v, 0);
 
 // ---------------- squad lane: pads, wind, dividers ----------------
+/** One centre-point, inclusive x/z judgement for forward speed and lateral modifiers. Missing x bounds = full width. */
+export function padsAt(ctx) {
+  const { x, z } = ctx.st.squad;
+  return inRange(ctx.stage.pads, z).filter(p => p.x0 === undefined || (x >= p.x0 && x <= p.x1));
+}
+export function onPad(ctx) { return padsAt(ctx).length > 0; }
 /** Forward speed factor of the pads under the squad (multiply). */
-export function forwardMul(ctx) { return inRange(ctx.stage.pads, ctx.st.squad.z).reduce((m, p) => m * p.mul, 1); }
+export function forwardMul(ctx) { return padsAt(ctx).reduce((m, p) => m * p.mul, 1); }
 /** Lateral wind speed at z (adds). BE reads it for foes; BF applies it to the squad. */
 export function windAt(ctx, z) { return inRange(ctx.stage.winds, z).reduce((s, w) => s + w.vx, 0); }
 /** R2 after the squad move: wind push, then dividers. A divider [z0, z1] at x keeps the squad on its side; a crossing is
@@ -123,7 +129,7 @@ export function propWindow(ctx) {
     const row = list[fd.propNext++];
     if (row.group !== undefined && fd.opened.includes(row.group)) continue; // an opened group's dormant boxes never come
     const d = ctx.def(row.def);
-    const l2 = ctx.l2.spawn({ label: 'prop', team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x: row.x, z: row.z,
+    const l2 = ctx.l2.spawn({ label: 'prop', targetMeta: { definitionId: row.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x: row.x, z: row.z,
       ...shapeOf(d.halfX, d.halfZ), attack: d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
       hittable: (d.hittable ?? true) && !isOpen(d, ctx.st.clock.t), guidance: 'none', abilities: d.contact ? [{ ability: d.contact.ability, auto: false }] : [], reactions: [] });
     const id = ctx.newId();
@@ -188,7 +194,7 @@ export function zoneWindow(ctx) {
     const row = list[fd.zoneNext++];
     if (row.z1 < sz - w.back) continue;
     const d = ctx.def(row.def);
-    const l2 = ctx.l2.spawn({ label: 'zone', team: 'enemy', defense: 'human', vitals: 'port', portAffinity: 'none', x: (row.x0 + row.x1) / 2, z: (row.z0 + row.z1) / 2, r: 0.1,
+    const l2 = ctx.l2.spawn({ label: 'zone', targetMeta: { definitionId: row.def }, team: 'enemy', defense: 'human', vitals: 'port', portAffinity: 'none', x: (row.x0 + row.x1) / 2, z: (row.z0 + row.z1) / 2, r: 0.1,
       attack: d.attack, attackSpeed: 1, moveSpeed: 0, killable: false, displaceable: false, hittable: false, guidance: 'none', abilities: [{ ability: d.ability, auto: false }], reactions: [] });
     const id = ctx.newId();
     ctx.link(l2, { role: 'hazard:' + d.label, def: row.def, kind: 'zone', id });

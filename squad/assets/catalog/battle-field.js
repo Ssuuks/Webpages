@@ -21,7 +21,7 @@ export const l2 = [
   ab('poison', { coefficient: 0.35, period: S(0.5) }),
 ];
 const contact = (key = 'crash', every) => ({ ability: A(key), reach: 1, ...(every === undefined ? {} : { every }) });
-const prop = (key, data) => d('bprop', key, { label: key, defense: 'building', hp: 60, halfX: 0.6, halfZ: 0.4, attack: 4, ...data });
+const prop = (key, data) => d('bprop', key, { tags: [data.reward ? 'reward' : 'obstacle'], label: key, defense: 'building', hp: 60, halfX: 0.6, halfZ: 0.4, attack: 4, ...data });
 // Shared across stationary drums, rolling drums and cart enemies. Contact is separate from shot destruction.
 export const drumExplosion = [
   { ability: A('drum-shot'), attack: 8, team: 'ally' },

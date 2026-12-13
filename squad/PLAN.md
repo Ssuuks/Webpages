@@ -18,13 +18,13 @@
 | CD-E05-A | 아군 전투 엔진: BS 손실 파이프라인·회복/획득, 특수병 명단·레벨, 영웅·지원 kit, Modifier 기여점, 공격 능력 조립 | 엔진 | E04(#312) | 완료 — [#315](https://github.com/Ssuuks/Webpages/pull/315) 머지(`10b2d7c`). 독립 검토 V1·V2 보완 후 머지. 미승인 제안 U-1~U-3은 총괄·E06. 제품 미연결 | [E05-A 인수](work/combat-design/CD-E05-A-HANDOFF.md) |
 | CD-E05-B | 적·보스·환경 도메인 | 엔진 | E05-A | 완료 — [#324](https://github.com/Ssuuks/Webpages/pull/324) 머지. 장교 원천 유형별 상태 그룹, 접촉/사망 사건 분리 등 최종 계약 인수. 콘텐츠 E06-C | [E05-B/C 인수](work/combat-design/CD-E05-BC-HANDOFF.md) |
 | CD-E05-C | 시설 8종 및 공동 회복 명부 | 엔진 | E05-A | 완료 — [#324](https://github.com/Ssuuks/Webpages/pull/324) 머지. 콘텐츠 E06-D1 | [E05-B/C 인수](work/combat-design/CD-E05-BC-HANDOFF.md) |
-| CD-E06 | 전투 콘텐츠 재설계·production catalog 등록 | 엔진/총괄 | E05 | 착수 — E06-0 공통 계약/작업판, AB·C·D1 병렬, D2는 AB/D1 이후, T 통합. 기존 237행 + FOE §5 전수 인수 | [실행 계약·담당 프롬프트](work/combat-design/CD-E06-EXECUTION.md), [작업판](work/combat-design/CD-E06-WORKBOARD.md) |
+| CD-E06 | 전투 콘텐츠 재설계·production catalog 등록 | 엔진/총괄 | E05 | 통합 Draft/HOLD — D1→AB 영웅 11인→D2→T, 237+12행 추적. B1/B2/B4·C 대안·B3 임시 재등록, 독립 검증 대기 | [실행 계약·담당 프롬프트](work/combat-design/CD-E06-EXECUTION.md), [작업판](work/combat-design/CD-E06-WORKBOARD.md), [T 자체 검증·최신 결정 §2026-12-13](work/combat-design/CD-E06-T-RESULT.md) |
 | CD-E07 | 제품 단일 경로 cutover·중복 B01~05 제거 | 엔진/UX | E06 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-E08 | 구조·기능·결정론·실제 플레이/성능 독립 검증 및 AR 인계 | 테스트/총괄 | E07 | 제안 | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | CD-BAL | 최종 수치·성장·난이도 밸런싱 | 설계/엔진 | AR 구조 및 실제 콘텐츠 통합, 별도 승인 | 보류 (E08 선행 아님) | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | AR-I | 기존 기능 보존 리팩토링 및 순차 통합 | 엔진/UX | CD-E08 완료 및 재개 승인 | 보류 (기반 K/C/M02/M04/P01 유지; B01~05는 CD-E03~08 대체) | [AR 상세](work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md), [247 배정](work/base-remaster/br-c-functional-analysis/AR-FEATURE-OWNERSHIP.md) |
 | AR-I-G01 | 캠페인·학습·순찰·스테이지 생성; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G01 |
-| AR-I-G02 | 무한모드·카드·유물·변이·보스 보상 ledger; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G02 |
+| AR-I-G02 | 무한모드·카드·유물·변이·보스 보상 ledger; FOE-BOARD §5 관련 배치 후보 검토; 부활·응급 회복 통폐합 및 공명기 재설계 필수 인수 | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G02, [G02-FUT-REVIVE / RESONATOR](work/combat-design/CD-E06-T-RESULT.md#미래-할-일--ar-i-g02-무한모드-설계-착수-시-필수-인수) |
 | AR-I-G03 | 방어전·전선·시설 효과/파손 ledger; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G03 |
 | AR-I-M01 | 진행·별·기록·정산 | 엔진 | M04/M02, G01~03 결과 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 M01 |
 | AR-I-M03 | 방어 관리·경보·자동/위임·시설/수비대 | 엔진 | M04/C01, G03 결과 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 M03 |
