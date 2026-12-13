@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createProductBattleContent,productBindings,projectWeaponModifiers,projectComboModifiers,productCombos,productRequiredAhead} from '../../assets/battle/product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
+import {createL2Session} from '../../assets/battle/l2/engine.js';
+import {AFFINITY_ID} from '../../assets/catalog/battle-common.js';
+import {unitSpec} from '../ar-cd-e01/fixtures.mjs';
 const C=await createProductBattleContent();
 const file=name=>readFileSync(new URL('../../work/combat-design/'+name+'.md',import.meta.url),'utf8');
 const wave=Array.from({length:22},(_,i)=>({def:'bfoe:thief',z:4+Math.floor(i/2)*0.35,x:(i%2===0?1:-1)*(1.8+(i%3)*0.5),at:0.1+i*0.82}));
@@ -167,4 +170,24 @@ test('T Cat attack kit actually changes the next gate and removes an untriggered
  assert.equal(b.state().field.gates[0].v,8);
  assert.equal(b.state().field.props.length,0);
  assert.deepEqual(b.cues().filter(c=>c.kind==='fieldAction').map(c=>c.field),['gatePull','pathGuard']);
+});
+
+test('B1 production execute and knockback riders exclude moving props, without changing ordinary damage',()=>{
+  const hit=(def,rider,seed,hp)=>{
+    const s=createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed});
+    const d=C.battle.require('bfoe',def).data;
+    const src=s.spawn(unitSpec({label:'squad',team:'ally',x:0,z:0,attack:0.1,abilities:[{ability:'l2ability:c-bite',auto:false,riders:[rider]}]}));
+    const t=s.spawn(unitSpec({label:d.targetLabel??'foe',defense:d.defense,x:0,z:1,hp,maxHp:100}));
+    assert.ok(s.activate(src,'l2ability:c-bite',{targetId:t}).ok);
+    return {e:s.entity(t),events:s.drainEvents()};
+  };
+  assert.equal(hit('bfoe:grunt','l2effect:ally-execute',1,8).e.alive,false);
+  const drum=hit('bfoe:rolling-drum','l2effect:ally-execute',1,8).e;
+  assert.ok(drum.alive&&drum.hp<8);
+  let moved=0;
+  for(let seed=1;seed<=32;seed++){
+    if(hit('bfoe:grunt','l2effect:ally-knockback',seed,100).events.some(e=>e.type==='displace'))moved++;
+    assert.ok(!hit('bfoe:rolling-drum','l2effect:ally-knockback',seed,100).events.some(e=>e.type==='displace'));
+  }
+  assert.ok(moved>0);
 });

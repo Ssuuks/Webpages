@@ -417,7 +417,8 @@ function runtime(catalog, plans, state) {
     const m = e.targetMeta;
     return (!filter.labels || filter.labels.includes(e.label)) && (!filter.defenses || filter.defenses.includes(e.defense))
       && (!filter.definitionIds || filter.definitionIds.includes(m?.definitionId)) && (!filter.tiers || filter.tiers.includes(m?.tier))
-      && (!filter.tags || filter.tags.some(t => m?.tags?.includes(t)));
+      && (!filter.tags || filter.tags.some(t => m?.tags?.includes(t)))
+      && (!filter.any || filter.any.some(alternative => hitTargetMatches(alternative, e)));
   }
   function applyEffect(ctx, f, rec) {
     if (!rec || (!rec.alive && f.op.kind !== 'cast')) return false; // cast uses a (possibly killed) target as origin

@@ -62,6 +62,13 @@ const countMax = max => num({ count: true, min: 1, max });
 const enm = values => ({ type: 'enum', values: [...values] });
 const rule = family => ({ type: 'rule', family });
 const obj = fields => ({ type: 'object', fields });
+const hitTargetFields = {
+  labels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
+  defenses: opt({ type: 'array', min: 1, max: 4, items: enm(DEFENSE_TYPES) }),
+  definitionIds: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
+  tags: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
+  tiers: opt({ type: 'array', min: 1, max: 5, items: num({ count: true, min: 1, max: 5 }) }),
+};
 const affinityRow = obj({ attack: { type: 'ref', namespace: 'l2attack' }, ...Object.fromEntries(DEFENSE_TYPES.map(d => [d, num({ min: 0, max: 100 })])) });
 
 function semanticAffinity(t, { fail }) {
@@ -88,7 +95,7 @@ function semanticEffect(e, { get, fail }) {
   } else if (has('duration') || has('interval')) fail('duration', 'COMBINATION', op + ' is instantaneous');
   if (op !== 'hp' && op !== 'stat' && has('group')) fail('group', 'COMBINATION', 'group applies to periodic hp and stat only');
   if (has('hitTarget') && e.trigger !== 'hit' && e.trigger !== 'kill') fail('hitTarget', 'COMBINATION', 'hitTarget requires hit or kill trigger');
-  if (has('hitTarget') && !Object.keys(e.hitTarget).length) fail('hitTarget', 'REQUIRED', 'empty target filter');
+  if (has('hitTarget') && (!Object.keys(e.hitTarget).length || e.hitTarget.any?.some(x => !Object.keys(x).length))) fail('hitTarget', 'REQUIRED', 'empty target filter or alternative');
   if (op === 'execute' && !has('when')) fail('when', 'COMBINATION', 'execute requires an explicit condition');
   if (op === 'restrict' && !e.op.move && !e.op.attack) fail('op', 'COMBINATION', 'restrict must block move or attack');
   if (op === 'displace' && !(e.op.distance.value > 0)) fail('op.distance.value', 'RANGE', 'positive distance required');
@@ -211,12 +218,8 @@ export const l2Contracts = Object.freeze({
         stacking: opt(obj({ policy: enm(['refresh', 'stack', 'ignore']), max: num({ count: true, min: 1, max: 100 }) })),
         group: opt({ type: 'string' }),
         when: opt({ type: 'condition' }), chance: opt(num({ probability: true })),
-        // Hit/killed body, independent of effect recipient and BR source modifier filters. AND across fields, OR within.
-        hitTarget: opt(obj({ labels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
-          defenses: opt({ type: 'array', min: 1, max: 4, items: enm(DEFENSE_TYPES) }),
-          definitionIds: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
-          tags: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
-          tiers: opt({ type: 'array', min: 1, max: 5, items: num({ count: true, min: 1, max: 5 }) }) })),
+        // AND across fields, OR within lists; optional one-level union of alternatives (still one effect application).
+        hitTarget: opt(obj({ ...hitTargetFields, any: opt({ type: 'array', min: 1, max: 8, items: obj(hitTargetFields) }) })),
         targetLabels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
         limit: opt(obj({ perActivation: opt(count1), targetCooldown: opt(q('Sec')) })),
       },

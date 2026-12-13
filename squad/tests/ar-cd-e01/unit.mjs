@@ -1270,3 +1270,15 @@ test('B2 hit target fields compose independently; live defense, missing metadata
   assert.throws(()=>fixtureCatalog([effect('b2-bad',{...bonus.data,hitTarget:{tiers:[0]}})]));
   assert.throws(()=>fixtureCatalog([effect('b2-empty',{...bonus.data,hitTarget:{}})]));
 });
+
+test('B2 alternatives are OR across fields and apply exactly once on overlapping matches',()=>{
+  const f=effect('b2-any',{hitTarget:{labels:['foe','boss'],any:[{labels:['boss']},{defenses:['large']},{tiers:[4,5]}]},op:{kind:'hp',mode:'damage',basis:'unit',factor:1}});
+  const g=ability('b2-any',{attackType:'rifle',targeting:tgt,delivery:instant,effects:['l2effect:direct',f.id]});
+  for(const [label,defense,tier,match] of [['boss','large',5,true],['foe','large',1,true],['foe','human',4,true],['foe','human',1,false],['prop','large',5,false]]){
+    const s=session([f,g]);const t=s.spawn(dummy({label,defense,targetMeta:{definitionId:'fixture',tier},z:5}));const src=spawnShooter(s,'b2-any',{auto:false});
+    assert.ok(s.activate(src,g.id,{targetId:t}).ok);
+    assert.ok(Math.abs(s.entity(t).hp-(100-10*TEST_AFFINITY.rifle[defense]*(match?2:1)))<1e-8);
+  }
+  assert.throws(()=>fixtureCatalog([effect('b2-empty-branch',{...f.data,hitTarget:{any:[{}]}})]));
+  assert.throws(()=>fixtureCatalog([effect('b2-activation',{...f.data,trigger:'activation',to:'self'})]));
+});
