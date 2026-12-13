@@ -85,6 +85,14 @@ const scr = () => renderer.screen || renderer.view;
    명령은 소유 도메인 순서로 후보를 만들고 P01 한 번의 비교 후 교체로 확정된다.
    확정 전에는 화면에 성공을 보이지 않는다. */
 const app = await bootProductApp();
+/* 부팅 맞추기(옛 syncDefense · onBoot · 장면 정리 자리): M03 sync-defense → M05 boot-village → N01 reconcile-scenes 한 거래.
+   바뀐 것이 없으면 쓰지 않는다. 이 탭이 쓰는 탭일 때만(읽기 전용 탭은 쓰는 탭이 맞춘 결과를 받는다) */
+const reconcileBoot = async () => {
+  if (app.readOnly || app.status !== 'ready') return;
+  try { const r = await app.dispatch({ type: 'app.boot' }); if (!r.ok) console.warn('app.boot rejected', r.code); }
+  catch (e) { console.warn('app.boot failed', e); }
+};
+await reconcileBoot();
 const marks = createMarks(app);
 const readView = () => marks.apply(app.view());
 let data = readView();
@@ -99,6 +107,7 @@ app.subscribe(({ why }) => {
 function onAppChange(why) {
   if (typeof applySettings === 'function') try { applySettings(); } catch { /* 부팅 중 */ }
   if (why === 'save-failed') { if (mode === 'title') renderTitle(); return; }
+  if (why === 'takeover' || why === 'restore') reconcileBoot().then(() => { if (mode === 'title') renderTitle(); });
   if (['remote', 'lost-writer', 'stale', 'takeover', 'restore'].includes(why)) {
     if (ownedRunId && app.readOnly && ['play', 'pause', 'pick', 'card'].includes(mode)) {
       ownedRunId = null;

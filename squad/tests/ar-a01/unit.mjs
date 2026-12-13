@@ -225,3 +225,23 @@ test('screen ports: every ctx.story.* a view calls exists on the story view API'
       assert.match(api,new RegExp('\\b'+name+'\\b'),f+' uses story.'+name);
   }
 });
+
+test('app.boot reconciliation: nothing to change writes nothing; a due alert forms the guard once',async()=>{
+  const app=await boot();
+  const fresh=app.revision;
+  ok(await app.dispatch({type:'app.boot'}));
+  assert.equal(app.revision,fresh,'fresh game stays unwritten');
+  const {handlers,settlers}=(await import('../../assets/app/commands.js')).createCommands({catalog:appCatalog});
+  const {createApp}=await import('../../assets/app/app.js');
+  const adapter=createMemoryAdapter();
+  const seeded=await createApp({adapter,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},writerId:'s',
+    handlers:{...handlers,'test.progress':tx=>{tx.editProgress(p=>{p.maxL=61;p.cur=60;p.endSeen=1;});return {};}},settlers,log:null});
+  ok(await seeded.dispatch({type:'test.progress'}));
+  assert.equal(seeded.game().defense.guard,null);
+  const r0=seeded.revision;
+  ok(await seeded.dispatch({type:'app.boot'}));
+  assert.ok(seeded.game().defense.guard,'guard formed for the due alert');
+  assert.equal(seeded.revision,r0+1);
+  ok(await seeded.dispatch({type:'app.boot'}));
+  assert.equal(seeded.revision,r0+1,'second boot is a no-op');
+});

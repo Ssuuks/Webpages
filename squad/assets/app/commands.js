@@ -87,6 +87,8 @@ export function createCommands({catalog}){
     },
     /** Idempotent boot reconciliation (legacy syncDefense/onBoot/scene reconcile). */
     'app.boot'(tx){
+      // A never-written game has nothing to reconcile; P01 creates the save on the first real command.
+      if(!tx.created)return {commit:'none'};
       const before=tx.game;
       tx.run('M03',{type:'sync-defense'},{internal:true});
       tx.run('M05',{type:'boot-village'},{internal:true});

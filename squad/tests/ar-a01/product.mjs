@@ -194,14 +194,14 @@ test('village and economy commands go through owners: success commits, rejection
   assert.equal(rev(), r1);
 });
 
-// Another device's progress (after the first ending, 50 000 coins), made through the same app layer
+// Another device's progress (after the first ending, 50 000 coins, mates joined; the guard is NOT formed there —
+// the product's boot reconciliation after the restore must form it), made through the same app layer
 // with one test-only handler, then moved in through the product's backup screen.
 async function otherDeviceCode() {
   const { handlers, settlers } = createCommands({ catalog: appCatalog });
   const seed = (tx) => {
     tx.editProgress((p) => { p.maxL = 61; p.cur = 60; p.endSeen = 1; for (let L = 1; L <= 60; L++) p.stars[L] = 1; });
     tx.run('M04', { type: 'wallet.change', changes: [{ id: 'currency:coins', delta: 50000 }] }, { internal: true });
-    tx.run('M03', { type: 'sync-defense' });
     tx.run('M02', { type: 'join-progress', origin: { runId: 'seed', cycle: 1, L: 60 }, autoLead: true }, { internal: true });
     tx.run('M04', { type: 'wallet.change', changes: [{ id: 'currency:coins', delta: 50000 - (tx.game.wallet.balances['currency:coins'] | 0) }] }, { internal: true });
     return { commit: 'update' };
@@ -225,6 +225,7 @@ test('device move through the backup screen, direct defense, raid hire and shop 
   click('bkApply');
   for (let i = 0; i < 60 && sq.mode === 'backup'; i++) { await pump(2); await wait(25); }
   assert.equal(el('bkErr').textContent, '');
+  await settle(300);   // the restore is followed by the boot reconciliation commit (sync-defense, boot-village, scenes)
   assert.equal(view().maxL, 61, 'moved progress is now the canonical state');
   assert.equal(view().coins, 50000);
   await clearOverlays();

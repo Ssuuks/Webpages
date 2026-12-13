@@ -77,7 +77,7 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     let g={...base};const events=[];const revision=env?.revision??0;
     const tx={
       get game(){return g;},
-      events,now:clock(),newId,revision,
+      events,now:clock(),newId,revision,created:!!env,
       run(owner,command,{internal=false}={}){
         const r=execute(catalog,g,owner,command,{internal,revision});g=r.game;events.push(...r.events);return r.outcome;
       },
