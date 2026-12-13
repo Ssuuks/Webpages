@@ -91,6 +91,50 @@
       "sha256": "f26d0b31385262116adae65dd6be516c2a303dac0fefbde2b7e0be2eb8b1fe9f",
       "gitBlobSha": "49f73e376529231a76183356f0f502c62142b7cb",
       "derivedFrom": "ap1_c03.sourceOriginals.cat-base-v03.webp"
+    },
+    {
+      "subjectId": "cat",
+      "role": "representative-fullbody-transparent-derivative",
+      "file": "cat-fullbody-v14-transparent.png",
+      "status": "CANDIDATE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 642318,
+      "sha256": "699ebd5950ae0df645e37ba6bbb6e8108398909260434b89c522aebfbdd08332",
+      "gitBlobSha": "d3bfde4d4b932bf83761512c8f75d27a3b47935e",
+      "derivedFrom": "cat-fullbody-v14.webp",
+      "source": {
+        "path": "squad/art-concepts/br-character/cat/cat-fullbody-v14.webp",
+        "ref": "4706f11d96b884a8c0129757b6628db98396520d",
+        "gitBlobSha": "aea931a5ad906e5c00153c4d6d7612ff1b6eabeb",
+        "sha256": "512544cad9662954f85813ac392b2e9c3c63442edd8ea8c6fea82f3329480a3c"
+      },
+      "productApplied": false,
+      "review": {
+        "method": "원본 픽셀의 색차 마스크·연결 성분·수동 신발 외곽 마스크 및 가장자리 알파 매팅; 신규 생성/크롭/리사이즈 없음",
+        "alpha": {
+          "min": 0,
+          "max": 255,
+          "transparentPixels": 1256670,
+          "partialPixels": 13125,
+          "opaquePixels": 303069,
+          "bbox": [
+            311,
+            13,
+            728,
+            1481
+          ]
+        },
+        "opaqueRgbChangedPixels": 0,
+        "visual": "원본 및 흰색·검정·회색 합성 직접 비교. 원본의 주요 얼굴/의상/자세/장비 외곽 유지, 바닥 접지 그림자 제거. 밝은 배경의 머리카락 세선 및 신발 경계는 사용자 확대 검수 필요. RGB 원본에서 복원 불가능한 혼합 경계는 추정임.",
+        "userApproval": "PENDING",
+        "productDisplay": "NOT_TESTED"
+      }
     }
   ],
   "review": {

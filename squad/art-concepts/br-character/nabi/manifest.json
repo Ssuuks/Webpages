@@ -126,6 +126,50 @@
       "sha256": "50d35eb9e56194c165427b2817d5a0d5807292022124cad24961bb47b84731b9",
       "gitBlobSha": "781cfffe389103303006a4519cb063a6b9965f87",
       "derivedFrom": "ap1_c03.finalTone.sourceOriginal"
+    },
+    {
+      "subjectId": "nabi",
+      "role": "representative-fullbody-transparent-derivative",
+      "file": "nabi-fullbody-v23-transparent.png",
+      "status": "CANDIDATE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        970,
+        1621
+      ],
+      "mode": "RGBA",
+      "bytes": 1265452,
+      "sha256": "e1ea59938bd71038602d2fe170a3c89033c643c2117c12179be28ee32fd21ff8",
+      "gitBlobSha": "f7f882f7fb937db066895bef99e04cd31ae00f2d",
+      "derivedFrom": "nabi-fullbody-v23.webp",
+      "source": {
+        "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23.webp",
+        "ref": "4706f11d96b884a8c0129757b6628db98396520d",
+        "gitBlobSha": "781cfffe389103303006a4519cb063a6b9965f87",
+        "sha256": "50d35eb9e56194c165427b2817d5a0d5807292022124cad24961bb47b84731b9"
+      },
+      "productApplied": false,
+      "review": {
+        "method": "원본 픽셀의 색차 마스크·연결 성분·수동 신발 외곽 마스크 및 가장자리 알파 매팅; 신규 생성/크롭/리사이즈 없음",
+        "alpha": {
+          "min": 0,
+          "max": 255,
+          "transparentPixels": 967178,
+          "partialPixels": 42534,
+          "opaquePixels": 562658,
+          "bbox": [
+            144,
+            23,
+            818,
+            1593
+          ]
+        },
+        "opaqueRgbChangedPixels": 0,
+        "visual": "원본 및 흰색·검정·회색 합성 직접 비교. 원본의 주요 얼굴/의상/자세/장비 외곽 유지, 바닥 접지 그림자 제거. 밝은 배경의 머리카락 세선 및 신발 경계는 사용자 확대 검수 필요. RGB 원본에서 복원 불가능한 혼합 경계는 추정임.",
+        "userApproval": "PENDING",
+        "productDisplay": "NOT_TESTED"
+      }
     }
   ],
   "review": {
