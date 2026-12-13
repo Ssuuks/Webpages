@@ -65,7 +65,7 @@ function apply(state,ctx,w,cmd){
 }
 const day=(state,id='run')=>({type:'advance-day',mode:'campaign',expectedDay:state.town.day,runId:id});
 const campaign=(L,questFacts,extra={})=>({type:'campaign-finished',runId:'q'+L,paid:true,won:true,cycle:2,L,prevStars:0,lead:'mate:mungchi',supports:['mate:bori'],questFacts,...extra});
-const native={heroUses:2,specialKills:3,specialBossDamage:10,companionBossDamage:10,teamBossShare:.2,drums:2,walls:2,specialUp:2,healed:5,gateGain:20,lossesByCause:{},peak:100};
+const native={rocketCrates:1,heroUses:2,specialKills:3,specialBossDamage:10,companionBossDamage:10,teamBossShare:.2,drums:2,walls:2,specialUp:2,healed:5,gateGain:20,lossesByCause:{},peak:100};
 const perfect={questFacts:native,squad:{n:100,peak:100,sp:[1,2,3]},stats:{kills:30,kb:{drum:3},lostBy:{},flips:4,crates:4,luck:[0,0,1,1],treasure:1}};
 test('M05 population, rescue, progression, day phase, decoration, research and service query match legacy',()=>{
  for(const ctx of [context({late:false}),context(),context({full:true})]){
@@ -193,9 +193,9 @@ test('M05 native terminal fact projection, G01 settlement and M01 command',()=>{
    specials:[{},{}],stats:{kills:{'special:저격수':{'bfoe:grunt':2}},activity:{flips:3,spUp:1},rewards:[{key:'a',claimed:true},{key:'b',claimed:true},{key:'c',claimed:true}]}};
  const data={a:{type:'lucky',size:2,treasure:true},b:{type:'lucky',size:1,treasure:false},c:{type:'men'}};
  const f=questFactsFromBattle(result,key=>data[key],{heroUses:2});
- assert.deepEqual(f,{end:10,peak:20,specials:2,flips:3,crates:3,luck:[0,1,1,0],treasure:1,kills:15,heroUses:2,specialUp:1,healed:3,gateGain:12,drums:1,walls:2,specialKills:2,specialBossDamage:5,companionBossDamage:5,teamBossShare:.1,lossesByCause:{gate:0,boss:2}});
+ assert.deepEqual(f,{end:10,peak:20,specials:2,flips:3,crates:3,luck:[0,1,1,0],treasure:1,kills:15,rocketCrates:0,heroUses:2,specialUp:1,healed:3,gateGain:12,drums:1,walls:2,specialKills:2,specialBossDamage:5,companionBossDamage:5,teamBossShare:.1,lossesByCause:{gate:0,boss:2}});
  const state=createVillage(),ctx=context({full:true}),w=wallet();
- for(const [L,key,pass,fail] of [[17,'specialKills',1,0],[20,'heroUses',1,0],[25,'specialBossDamage',1,0],[27,'drums',1,0],[33,'walls',1,0],[35,'specialUp',1,0],[39,'healed',1,0],[50,'companionBossDamage',1,0],[52,'gateGain',10,9],[55,'heroUses',2,1],[60,'teamBossShare',.05,.049]]){
+ for(const [L,key,pass,fail] of [[17,'specialKills',1,0],[20,'heroUses',1,0],[25,'specialBossDamage',1,0],[27,'drums',1,0],[33,'walls',1,0],[35,'rocketCrates',1,0],[39,'healed',1,0],[50,'companionBossDamage',1,0],[52,'gateGain',10,9],[55,'heroUses',2,1],[60,'teamBossShare',.05,.049]]){
    assert.equal(questDecision(state,ctx,campaign(L,{...f,[key]:pass}),port(w)).earned,true);
    assert.equal(questDecision(state,ctx,campaign(L,{...f,[key]:fail}),port(w)).earned,false);
    assert.equal(questDecision(state,ctx,campaign(L,{...f,[key]:undefined}),port(w)).ok,false);
@@ -205,6 +205,20 @@ test('M05 native terminal fact projection, G01 settlement and M01 command',()=>{
  const terminal=campaignSettlementFacts(result,data,{heroUses:2});assert.deepEqual(terminal.questFacts,f);
  const m01=must(planCampaignSettlement(ctx.progress,terminal,{receipt:false,par:10,support:false,coinPct:0,joyPct:0,coinMultiplier:1,activity:{spGot:2,heroUses:2,spUp:1,flips:3},deck:['mungchi','bori'],runLead:'mungchi',currentLead:'mungchi',anyInput:true}));
  assert.deepEqual(m01.steps.find(s=>s.owner==='M05').command.questFacts,f);
+ // L35: actual rocket crate receipt, not a special acquisition/upgrade or a starting rocket.
+ const level=prepareLevel(35,2);
+ const boxes=level.props.filter(p=>p.reward?.type==='unit'&&p.reward.k==='rocket');
+ assert.equal(boxes.length,1);
+ const rocket={...result,specials:[],stats:{...result.stats,activity:{flips:0,spUp:0,spGot:1},rewards:[{key:'rocket',claimed:true}]}};
+ const index={rocket:{type:'unit',k:'rocket'}};
+ const opened=questFactsFromBattle(rocket,k=>index[k]);
+ assert.equal(opened.rocketCrates,1);
+ assert.equal(questDecision(state,ctx,campaign(35,opened),port(w)).earned,true);
+ for(const other of [{...rocket,stats:{...rocket.stats,rewards:[]},specials:[{kind:'bspecial:rocket'}]},{...rocket,stats:{...rocket.stats,rewards:[{key:'rocket',claimed:false}]} }]){
+   assert.equal(questDecision(state,ctx,campaign(35,questFactsFromBattle(other,k=>index[k])),port(w)).earned,false);
+ }
+ assert.equal(questDecision(state,ctx,campaign(35,questFactsFromBattle(rocket,()=>({type:'unit',k:'sniper'}))),port(w)).earned,false);
+ assert.equal(questDecision(state,ctx,campaign(35,opened,{won:false}),port(w)).earned,false);
  delete data.a.treasure;assert.equal(questFactsFromBattle(result,key=>data[key]).treasure,undefined);
 });
 test('M05 research unlock/notes/choice, free switch, rounding, M02 signals and duplicate receipt',()=>{
