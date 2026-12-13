@@ -297,20 +297,34 @@ function runtime(cfg, content, st0, l20, ports) {
   const ownerIx = o => MOD_OWNERS.indexOf(o);
   const srcCmp = (a, b) => (a.src < b.src ? -1 : a.src > b.src ? 1 : 0);
   const findMod = (mod, owner, src) => S.st.mods.find(x => x.mod === mod && x.owner === owner && x.src === src);
+  // Derived index only: ordering keys and effect definitions never change.
+  // Rebuild on replacement (including rollback/restore) or push; read live
+  // level/timer/use values on each call. No checkpoint or RNG changes.
+  let modArray=null,modCount=-1,orderedMods=[],effectsByPoint=new Map();
+  function modIndex(){
+    const src=S.st.mods;
+    if(src===modArray&&src.length===modCount)return;
+    modArray=src;modCount=src.length;
+    orderedMods=[...src].sort((a,b)=>content.modOrder[a.mod]-content.modOrder[b.mod]||ownerIx(a.owner)-ownerIx(b.owner)||srcCmp(a,b));
+    effectsByPoint=new Map();
+    for(const inst of orderedMods)for(const e of modDef(inst.mod).effects){
+      if(!effectsByPoint.has(e.kind))effectsByPoint.set(e.kind,[]);
+      effectsByPoint.get(e.kind).push({inst,e});
+    }
+  }
+  const supportMultipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','move.mul','facility.attack','kit.charge','kit.duration'];
+  const supportAbsolute = ['heal.periodic','loss.reduce','loss.contact','gate.reduce'];
   /** Contributions of a point in the fixed order: bmod declaration order, owner order, source id, then effect order. */
   function contributions(point) {
+    modIndex();
     const out = [];
-    const list = [...S.st.mods].sort((a, b) => content.modOrder[a.mod] - content.modOrder[b.mod] || ownerIx(a.owner) - ownerIx(b.owner) || srcCmp(a, b));
-    for (const inst of list) for (const e of modDef(inst.mod).effects) {
-      if (e.kind !== point) continue;
+    for (const {inst,e} of effectsByPoint.get(point)??[]) {
       if (point === 'move.mul' && e.terrain !== undefined && BF.onPad(ctx) !== (e.terrain === 'pad')) continue;
       let v = e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1];
       // Only original numeric support contributions are amplified, once. Never recurse or amplify the amplifier itself.
-      const multipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','move.mul','facility.attack','kit.charge','kit.duration'];
-      const absolute = ['heal.periodic','loss.reduce','loss.contact','gate.reduce'];
-      if (['kit','skill'].includes(inst.owner) && inst.src.startsWith('bsupport:') && (multipliers.includes(point) || absolute.includes(point))) {
-        const amp = finiteProduct(list.filter(x => x.src !== inst.src && ['kit','skill'].includes(x.owner) && x.src.startsWith('bsupport:')).flatMap(x => modDef(x.mod).effects.filter(y => y.kind === 'support.amp').map(y => y.value[x.lv - 1])), 4);
-        if (amp !== 1) { const origin = multipliers.includes(point) ? 1 : 0; const p = MOD_POINTS[point]; v = Math.max(p.min, Math.min(p.max, origin + (v - origin) * amp)); }
+      if (['kit','skill'].includes(inst.owner) && inst.src.startsWith('bsupport:') && (supportMultipliers.includes(point) || supportAbsolute.includes(point))) {
+        const amp = finiteProduct((effectsByPoint.get('support.amp')??[]).filter(x=>x.inst.src!==inst.src&&['kit','skill'].includes(x.inst.owner)&&x.inst.src.startsWith('bsupport:')).map(x=>x.e.value[x.inst.lv-1]),4);
+        if (amp !== 1) { const origin = supportMultipliers.includes(point) ? 1 : 0; const p = MOD_POINTS[point]; v = Math.max(p.min, Math.min(p.max, origin + (v - origin) * amp)); }
       }
       out.push({ inst, e, v });
     }

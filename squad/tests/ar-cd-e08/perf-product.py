@@ -8,8 +8,13 @@ RAW=(ROOT/'squad/assets/main.js').read_text()
 tick='br.step({dir:inp.dir??0,...(Number.isFinite(inp.tx)?{tx:inp.tx}:{}),skill:!!inp.skill});'
 assert RAW.count(tick)==1
 PATCHED=RAW.replace(tick, """const tick0=performance.now();"""+tick+"""if(window.__e08Perf?.active&&!attract)window.__e08Perf.steps.push(performance.now()-tick0);""")
+projection='if(!br.endless)syncCampaignView(s,br,{events:true});'
+draw='renderer.draw(s, Math.min(1, acc / DT), dtReal, prevZ);'
+assert PATCHED.count(projection)==1 and PATCHED.count(draw)==1
+PATCHED=PATCHED.replace(projection, "const proj0=performance.now();"+projection+"if(window.__e08Perf?.active&&!attract&&!br.endless)window.__e08Perf.projection.push(performance.now()-proj0);")
+PATCHED=PATCHED.replace(draw, "const draw0=performance.now();"+draw+"if(window.__e08Perf?.active&&!attract)window.__e08Perf.renderer.push(performance.now()-draw0);")
 INIT="""(() => {
-  const out=window.__e08Perf={active:false,gaps:[],steps:[],whole:[],counts:[],boss:[],draw:[]};
+  const out=window.__e08Perf={active:false,gaps:[],steps:[],projection:[],renderer:[],whole:[],counts:[],boss:[],draw:[]};
   const raf=window.requestAnimationFrame.bind(window); let last=null, n=0;
   window.requestAnimationFrame=(cb)=>raf((t)=>{
     if(cb.name!=='frame')return cb(t);
@@ -149,5 +154,5 @@ with sync_playwright() as w:
   p.evaluate('window.__e08Perf.active=false')
   real=p.evaluate('window.__e08Perf')
   hero1=p.evaluate("({uses:__squad.state.stats.heroUses,charge:__squad.state.hero?.charge,mode:__squad.mode})")
-  report(k+'CPU4',dict(gaps=dist(real['gaps']),frameWork=dist(real['whole']),tick=dist(real['steps']),counts={a:max(q[a] for q in real['counts']) for a in ('n','foes','targetBodies','projectile','sprites')} if real['counts'] else {},comp=list({x['composition'] for x in real['counts']})[:10],modes=sorted({j['quality'] for j in real['counts']}),draw=dist(real['draw']),warnings=real['boss'][:3],hero0=hero0,hero1=hero1,errs=errs))
+  report(k+'CPU4',dict(gaps=dist(real['gaps']),frameWork=dist(real['whole']),tick=dist(real['steps']),projection=dist(real['projection']),renderer=dist(real['renderer']),counts={a:max(q[a] for q in real['counts']) for a in ('n','foes','targetBodies','projectile','sprites')} if real['counts'] else {},comp=list({x['composition'] for x in real['counts']})[:10],modes=sorted({j['quality'] for j in real['counts']}),draw=dist(real['draw']),warnings=real['boss'][:3],hero0=hero0,hero1=hero1,errs=errs))
  b.close()
