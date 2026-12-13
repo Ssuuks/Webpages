@@ -332,13 +332,22 @@ export function createRaidView(ctx) {
     if(ctx.withWriter)ctx.withWriter(open);else open();
   }
   function startOwned(r) {
+    if(sideBusy)return;
     const d = D();
     const ro = raidOpts(d, r.c, r.k, pick);
     if (Object.keys(ro.cons).length) {
       /* 소모품 값은 출격 전에 M03이 받는다(알림 대상이 그대로일 때만) — 확정된 뒤에 판을 연다 */
+      sideBusy=true;
+      $('rdGo').disabled=$('rdAuto').disabled=$('rdHire').disabled=true;
       ctx.defense({ type: 'direct-cons', c: r.c, k: r.k, pick: { ...pick } }).then((pc) => {
+        sideBusy=false;
         if (!pc.ok) { fillSide(r); if (!pc.storage) ctx.sfx.deny(); if (pc.why) ctx.toast(pc.why, 2200); return; }
         launch(r, ro);
+      }, (error)=>{
+        sideBusy=false;
+        console.warn('Defense supply admission',error);
+        fillSide(r);
+        ctx.toast('출격 준비를 저장하지 못했어요.',2200);
       });
       return;
     }

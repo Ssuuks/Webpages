@@ -104,8 +104,15 @@ test('first sortie settles once: rewards and progress commit together, active cl
 let midRun = null;
 test('save and quit mid-battle keeps one checkpointed active run; resume finishes it once', async () => {
   await toTown();
+  const priorDay=view().town.day, priorScreen=sq.state;
   sq.startLevel(2);
+  // Exercise manual double activation while the preview's automatic launch is also armed.
+  for(let i=0;i<20&&(sq.state===priorScreen||sq.state?.L!==2);i++)await wait(15);
+  assert.notEqual(sq.state,priorScreen,'preview session prepared');
+  assert.equal(sq.mode,'card','prepared card before its automatic timer');
+  click('cardGo');click('cardGo');
   assert.ok(await waitMode('play'), 'L2 started');
+  assert.equal(view().town.day,priorDay+1,'rapid launch advances the town day once');
   const runId = sq.app.active()?.runId;
   assert.ok(runId);
   sq.auto = true;

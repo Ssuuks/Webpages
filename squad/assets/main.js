@@ -319,12 +319,12 @@ const SKILL = (e) => e.key === ' ' || e.key === 'ArrowUp' || e.code === 'KeyW' |
 const FINE = typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches;
 window.addEventListener('keydown', (e) => {
   unlock();
-  if (guideHold && mode === 'play') { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); closeGuide(); } return; }   // 안내 멈춤: 확인으로만 넘어간다
+  if (guideHold && mode === 'play') { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); if(!e.repeat)closeGuide(); } return; }   // 안내 멈춤: 확인으로만 넘어간다
   if (mode === 'pick') { pickKey(e); return; }
   if (LEFT(e)) { keys.left = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
   else if (RIGHT(e)) { keys.right = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
-  else if (SKILL(e) && mode === 'play') { pressSkill(); e.preventDefault(); }
-  else if (e.key === 'Escape' || e.code === 'KeyP') {
+  else if (SKILL(e) && mode === 'play') { if(!e.repeat)pressSkill(); e.preventDefault(); }
+  else if ((e.key === 'Escape' || e.code === 'KeyP') && !e.repeat) {
     if (mode === 'play') pause();
     else if (mode === 'pause') resume();
   }
@@ -380,6 +380,7 @@ function armHistory() {
 }
 window.addEventListener('popstate', () => {
   historyArmed = false;
+  if(beginPending){armHistory();return;}
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
   if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
@@ -2798,7 +2799,7 @@ function markPickSel() {
 }
 /* 글쇠: 1·2·3 바로 고르기, ←/→(↑/↓) 옮기고 Enter·Space로 고르기, Esc는 일시정지. 누르고 있던 글쇠(반복)와 뜬 직후는 무시 */
 function pickKey(e) {
-  if (e.key === 'Escape' || e.code === 'KeyP') { pause(); return; }
+  if (e.key === 'Escape' || e.code === 'KeyP') { if(!e.repeat)pause(); return; }
   if (restOn()) { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) closeRest(); } return; }   // 93절: 정비 보고가 떠 있으면 넘기기만
   if (e.code === 'KeyR' && !e.repeat) { e.preventDefault(); rerollPick(); return; }
   const cards = $('pickList').children;
@@ -2939,31 +2940,36 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
   window.addEventListener('pointercancel', (e) => release(e, false));
 }
 
+let beginPending=false;
 function begin(L) {
-  if(continueSceneRoute())return;
+  if(beginPending||continueSceneRoute())return;
   const record=run,screen=s;
   if(record?.mode==='raid')record.lineage=app.lineage;
   withRunSettlement(async()=>{
     if(record!==run||screen!==s||!record||!screen)return;
-    if(record.mode!=='raid'){
-      await discardUnusable();
-      if(record!==run||screen!==s)return;
-      if(app.active()){
-        goTitle();
-        toast('이미 저장된 판이 있어요. 먼저 이어 하거나 정산하세요.',3000);
-        return;
+    beginPending=true;
+    try {
+      if(record.mode!=='raid'){
+        await discardUnusable();
+        if(record!==run||screen!==s)return;
+        if(app.active()){
+          goTitle();
+          toast('이미 저장된 판이 있어요. 먼저 이어 하거나 정산하세요.',3000);
+          return;
+        }
       }
-    }
-    if(record.sup){
-      const latest=supplyNow();
-      if(['men','legend','revive','relic','relicFree','cost'].some(k=>latest[k]!==record.sup[k])){
-        goTitle();
-        toast('다른 탭에서 보급품을 살 조건이 바뀌었어요. 함께 출격에서 다시 골라 주세요.',3200);
-        return;
+      if(record.sup){
+        const latest=supplyNow();
+        if(['men','legend','revive','relic','relicFree','cost'].some(k=>latest[k]!==record.sup[k])){
+          goTitle();
+          toast('다른 탭에서 보급품을 살 조건이 바뀌었어요. 함께 출격에서 다시 골라 주세요.',3200);
+          return;
+        }
       }
-    }
-    if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
-    await beginOwned(L);
+      if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
+      await beginOwned(L);
+    }catch(error){console.warn('Sortie admission',error);if(record===run)rejectLaunch();}
+    finally{beginPending=false;}
   });
 }
 /* 출격 승인(A01): 보급품 값 · 마을 하루 · 첫 체크포인트를 run.launch 한 번으로 확정한 뒤에만 판을 움직인다.
@@ -4543,7 +4549,7 @@ for (const b of document.querySelectorAll('[data-back]')) {
 on('btnPause', () => { sfx.click(); pause(); });   // 3택 1 중에도 눌린다(카드 화면은 카드 밖을 눌러도 가로막지 않는다)
 on('skillBtn', () => pressSkill());
 function pressSkill() {
-  if (mode !== 'play') return;
+  if (mode !== 'play' || skillPressed || guideHold || modalOpen()) return;
   const h = s && s.hero;
   if (h && h.charge < 1 && h.act <= 0) {
     sfx.deny();
