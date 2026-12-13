@@ -63,14 +63,33 @@ export function gateWindow(ctx) {
     });
   }
 }
+function countGateFlip(ctx,g,before){
+  const row=ctx.stage.rows[g.row],c=row.cells[g.cell];
+  if(c.value<0&&before<=0&&g.v>0){
+    ctx.st.stats.activity.flips++;
+    ctx.cue({kind:'gateFlip',row:g.row,cell:g.cell,value:g.v,cap:c.shot.cap,z:row.z});
+  }
+}
 /** Port damage on a gate cell: every `per` damage raises its value by `step` up to `cap` (no carry past the cap). */
 export function onPort(ctx, ev) {
   const g = ctx.st.field.gates.find(x => x.l2 === ev.tgt);
   if (!g) return false;
   const s = ctx.stage.rows[g.row].cells[g.cell].shot;
+  const before=g.v;
   g.acc += ev.amount;
+  // Long endless runs can deal millions in one hit. Bulk-advance before the
+  // small ordinary loop, keeping the same cap and fractional remainder.
+  const whole=Math.floor(g.acc/s.per);
+  if(whole>4096){
+    const toCap=Math.max(0,Math.ceil((s.cap-g.v)/s.step)), count=Math.min(whole-1,toCap);
+    if(count>0){
+      g.acc-=count*s.per;
+      g.v=count===toCap?s.cap:g.v+count*s.step;
+    }
+  }
   while (g.acc >= s.per && (s.step > 0 ? g.v < s.cap : g.v > s.cap)) { g.acc -= s.per; g.v = s.step > 0 ? Math.min(s.cap, g.v + s.step) : Math.max(s.cap, g.v + s.step); }
   if (g.v === s.cap) g.acc = 0;
+  countGateFlip(ctx,g,before);
   return true;
 }
 const dropGates = (ctx, keep) => { const fd = ctx.st.field; for (const g of fd.gates) if (!keep(g)) ctx.drop(g.l2); fd.gates = fd.gates.filter(keep); };
@@ -91,7 +110,7 @@ export function crossGates(ctx, prevZ) {
     const c = row.cells[best], g = fd.gates.find(x => x.row === ri && x.cell === best), dr = fd.drain[ri + ':' + best];
     const value = dr === undefined ? (g ? g.v : c.value) : Math.floor((g ? g.v : c.value) - dr + 1e-9);
     const positive = (c.op === 'add' && value > 0) || (c.op === 'mul' && value > 1);
-    out.push({ op: c.op, value, z: row.z, bonus: positive ? Math.floor(sumAt(ctx, 'gate.bonus') + 1e-9) : 0 });
+    out.push({ op: c.op, special:c.special,row:ri,cell:best,value, z: row.z, bonus: positive ? Math.floor(sumAt(ctx, 'gate.bonus') + 1e-9) : 0 });
   }
   dropGates(ctx, g => g.row >= fd.row);
   for (const k of Object.keys(fd.drain)) if (+k.slice(0, k.indexOf(':')) < fd.row) delete fd.drain[k];
@@ -129,8 +148,8 @@ export function propWindow(ctx) {
     const row = list[fd.propNext++];
     if (row.group !== undefined && fd.opened.includes(row.group)) continue; // an opened group's dormant boxes never come
     const d = ctx.def(row.def);
-    const l2 = ctx.l2.spawn({ label: 'prop', targetMeta: { definitionId: row.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x: row.x, z: row.z,
-      ...shapeOf(d.halfX, d.halfZ), attack: d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
+    const l2 = ctx.l2.spawn({ label: 'prop', targetMeta: { definitionId: row.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: row.hp ?? d.hp, maxHp: row.hp ?? d.hp, x: row.x, z: row.z,
+      ...shapeOf(d.halfX, d.halfZ), attack: row.attack ?? d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
       hittable: (d.hittable ?? true) && !isOpen(d, ctx.st.clock.t), guidance: 'none', abilities: d.contact ? [{ ability: d.contact.ability, auto: false }] : [], reactions: [] });
     const id = ctx.newId();
     ctx.link(l2, { role: 'hazard:' + d.label, def: row.def, kind: 'prop', id });
@@ -254,7 +273,7 @@ export function fieldAction(ctx, a, check) {
     if (!cand.length) return 'no-gate';
     const ri = Math.min(...cand.map(g => g.row));
     if (check) return null;
-    for (const g of cand) if (g.row === ri) { g.v = rows[ri].cells[g.cell].shot.cap; g.acc = 0; }
+    for (const g of cand) if (g.row === ri) { const before=g.v; g.v = rows[ri].cells[g.cell].shot.cap; g.acc = 0; countGateFlip(ctx,g,before); }
     ctx.cue({ kind: 'fieldAction', field: a.field, row: ri });
     return null;
   }

@@ -10,7 +10,7 @@ import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
 import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
 import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH } from './geometry.js';
 
-export const BATTLE_RULES_VERSION = 7;
+export const BATTLE_RULES_VERSION = 10;
 export const BATTLE_SCHEMA_VERSION = 5;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;

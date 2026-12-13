@@ -5,7 +5,7 @@
 // hp), walls (contact cost ceil(hp/10)). Both sides use the same greedy gate policy (steer to the best cell of the
 // next row). The new body uses the old volleySize table and a nondecreasing per-shot curve enveloping the legacy
 // 6·n^0.8 / (10·volleySize) split (v4.3: per-shot never decreases with N).
-import * as L from '../../assets/core.js';
+import * as L from '../archived-pre-e07/core.js';
 import { createBattle } from '../../assets/battle/runtime.js';
 import { applyGateOperation } from '../../assets/battle/gate.js';
 import { contentOf, configOf, SHOT_TABLE } from './content.mjs';

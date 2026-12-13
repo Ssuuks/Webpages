@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as C from '../assets/core.js';
-import {getDefenseLayout,FACILITY_IDS,FACILITY_TRIAL,initRaidFacilities,stepRaidFacilities,absorbFacilityContact,damageFacilityOnBreach,recordFacilityLoss,getFacilityResultStats} from '../assets/facilities.js';
+import * as C from './archived-pre-e07/core.js';
+import {getDefenseLayout,FACILITY_IDS,FACILITY_TRIAL,initRaidFacilities,stepRaidFacilities,absorbFacilityContact,damageFacilityOnBreach,recordFacilityLoss,getFacilityResultStats} from './archived-pre-e07/facilities.js';
 import { normalize, defaults } from '../assets/store.js';
 import {claimDirectRaidSettlement,raidDue} from '../assets/guard.js';
 import {facCount,facUnlocked,buildFac,syncDefense,facCost} from '../assets/defense.js';
@@ -19,7 +19,7 @@ test('DR settlement claim exact attempt id and active alert',()=>{const d=defaul
 
 
 // Test A: separate assertions, pinned trial source; no changes to product or prior assertions.
-import {facilityMoveRate,facilitySupplyRate} from '../assets/facilities.js';
+import {facilityMoveRate,facilitySupplyRate} from './archived-pre-e07/facilities.js';
 import {facSlots,raidOpts} from '../assets/defense.js';
 function single(id){
   const s={raid:{},squad:{n:100},tick:0,ev:[],foes:[]};

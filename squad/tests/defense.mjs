@@ -3,11 +3,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import * as C from '../assets/core.js';
+import * as C from './archived-pre-e07/core.js';
 import * as S from '../assets/store.js';
 import * as G from '../assets/guard.js';
 import * as D from '../assets/defense.js';
-import { FACILITY_BP } from '../assets/facilities.js';
+import { FACILITY_BP } from './archived-pre-e07/facilities.js';
 import { RAID_LINES, WHO } from '../assets/story.js';
 import { BUILDINGS } from '../assets/town.js';
 

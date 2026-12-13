@@ -50,7 +50,7 @@ export function ridersFor(ctx, kind, ability, defId) {
 // ---------- spawn ----------
 /** Body source. shape = BS squad shape for the current R. */
 export function spawnBody(ctx, shape) {
-  const sq = ctx.st.squad, sqDef = ctx.def(ctx.cfg.squad), w = ctx.def(sqDef.weapon), n = sq.n;
+  const sq = ctx.st.squad, sqDef = ctx.sqDef, w = ctx.def(sqDef.weapon), n = sq.n;
   const ability = bodyAbility(w, n);
   const l2 = ctx.l2.spawn({ label: 'squad', targetMeta: { definitionId: ctx.cfg.squad }, ...companion, hittable: true, x: sq.x, z: sq.z, ...shape, attack: Math.min(shotAttackOf(w, n), LIMIT.atk),
     abilities: [{ ability, auto: w.aim === undefined }] });
@@ -61,7 +61,7 @@ export function spawnBody(ctx, shape) {
 /** Special source at its roster level (§6.3: attack = levelScale x shotAttack(N), re-injected by sync). */
 export function spawnSpecial(ctx, order, kind) {
   const d = ctx.def(kind), sq = ctx.st.squad, lv = sq.sp.find(x => x.order === order)?.lv ?? 1, L = specialLevel(d, lv);
-  const w = ctx.def(ctx.st.forces.body?.weapon ?? ctx.def(ctx.cfg.squad).weapon), atk = Math.min(L.attackScale * shotAttackOf(w, sq.n), LIMIT.atk);
+  const w = ctx.def(ctx.st.forces.body?.weapon ?? ctx.sqDef.weapon), atk = Math.min(L.attackScale * shotAttackOf(w, sq.n), LIMIT.atk);
   const l2 = ctx.l2.spawn({ label: 'special', targetMeta: { definitionId: kind }, ...companion, hittable: false, x: sq.x, z: sq.z, r: 0.3, attack: atk,
     abilities: [{ ability: L.ability, auto: d.policy === 'auto' }] });
   const id = ctx.newId();
@@ -95,7 +95,7 @@ export function dropSpecial(ctx, order) {
 // ---------- assembly ----------
 /** Desired assembly of every source from (N, roster levels, mods). Pure read; n defaults to the live N. */
 export function desired(ctx, n = ctx.st.squad.n) {
-  const f = ctx.st.forces, sq = ctx.st.squad, w = ctx.def(f.body.weapon), shotAtk = shotAttackOf(w, n);
+  const f = ctx.st.forces, sq = ctx.st.squad, w = ctx.def(f.body.weapon), shotAtk = shotAttackOf(w, n) * (ctx.cfg.initial?.attackMul ?? 1);
   const key = profileKey(ctx, w), tier = shotTierOf(w, n), ability = bodyAbility(w, n, key);
   const out = { body: { tier, key, ...base(mul(ctx, 'attack.mul', 'body', shotAtk, f.body.weapon), mul(ctx, 'attack.speed', 'body', 1, f.body.weapon), [slot(ctx, 'body', ability, w.aim === undefined, f.body.weapon)]) }, sources: [], kits: [] };
   for (const s of f.sources) {

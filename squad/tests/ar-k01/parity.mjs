@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { runInNewContext } from 'node:vm';
-import * as C from '../../assets/core.js';
+import * as C from '../archived-pre-e07/core.js';
 import { clamp, overlap } from '../../assets/kernel/math.js';
 import { rand, randomBetween, chance } from '../../assets/kernel/rng.js';
 import { hash } from '../../assets/kernel/hash.js';

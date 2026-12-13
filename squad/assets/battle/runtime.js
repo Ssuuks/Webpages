@@ -7,7 +7,7 @@ import { DT, ValidationError, requireUint32 } from '../kernel/contracts.js';
 import { EDGE, ROAD } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
-import { createL2Session, restoreL2Session } from './l2/engine.js';
+import { createL2Session, restoreL2Session, MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
 import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, kitForMode, kitModLevel, kitTroopGrant, usesReferenceTroops, MOD_POINTS, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
@@ -26,12 +26,14 @@ export const MAX_DEFERRED = 256;
 const PHASES = ['run', 'arena', 'offer', 'won', 'lost', 'aborted'];
 const TERMINAL = new Set(['won', 'lost', 'aborted']);
 const FACT_ORDER = ['rewardEarned', 'arenaEnter', 'segmentEnd', 'bossDown', 'offerOpen'];
-const REWARD_COMMANDS = new Set(['grantTroops', 'setWeapon', 'setMods', 'addSpecial', 'levelSpecial']);
+const REWARD_COMMANDS = new Set(['raiseRank','trapLoss','retireTroops','grantTroops', 'setWeapon', 'setMods', 'addSpecial', 'levelSpecial']);
 /** Event types whose source is attributed through registry/tombstone (§6.5). */
 const ATTRIBUTED = new Set(['damage', 'heal', 'kill', 'port']);
 const COMMANDS = {
   choose: ['offer'], grantTroops: ['run', 'arena', 'offer'], setWeapon: ['run', 'arena', 'offer'], addSpecial: ['run', 'arena', 'offer'],
-  beginSegment: ['run', 'offer'], enterArena: ['run', 'offer'], abort: ['run', 'arena', 'offer'], openOffer: ['run', 'arena'],
+  raiseRank:['run','arena','offer'],trapLoss:['run','arena','offer'],
+  retireTroops:['run','arena','offer'],setSpecialCap:['run','arena','offer'],
+  beginSegment: ['run', 'offer', 'arena'], enterArena: ['run', 'offer'], abort: ['run', 'arena', 'offer'], openOffer: ['run', 'arena'],
   setMods: ['run', 'arena', 'offer'], levelSpecial: ['run', 'arena', 'offer'], claimReward: ['run', 'arena', 'offer'],
   // E05-B/C Runtime boundaries only (§8): setFront{hold} is the defence front input (G03 owns the defence policy);
   // reroll{offerId, choices} replaces the open offer's choices with the typed commands a mode policy returned (G02 owns
@@ -64,6 +66,19 @@ function defOf(content, id, ns) {
   if (!d) bad('config', 'unknown ' + id);
   return d.data;
 }
+// Instance values come from the mode generator, not another Catalog.
+const initialSquad = (cfg, content) => ({...defOf(content, cfg.squad, 'bsquad'),
+  ...(cfg.initial?.troops === undefined ? {} : {start: cfg.initial.troops}),
+  ...(cfg.initial?.cap === undefined ? {} : {nMax: cfg.initial.cap}),
+  ...(cfg.initial?.weapon === undefined ? {} : {weapon: cfg.initial.weapon})});
+const bounded = (value, min, max, field) => {
+  if (!Number.isFinite(value) || value < min || value > max) bad(field, 'number outside bounds');
+};
+function admitEncounter(row, field, speed = false) {
+  if (row.hp !== undefined) bounded(row.hp, Number.MIN_VALUE, MAX_MAGNITUDE, field + '.hp');
+  if (row.attack !== undefined) bounded(row.attack, 0, MAX_MAGNITUDE, field + '.attack');
+  if (speed && row.speed !== undefined) bounded(row.speed, 0, MAX_RATE, field + '.speed');
+}
 /** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
 function admitStage(s, content, f) {
   if (!s || typeof s !== 'object') bad(f, 'object required');
@@ -75,13 +90,14 @@ function admitStage(s, content, f) {
     if (!Array.isArray(r.cells) || !r.cells.length) bad(f + '.rows', 'cells');
     for (const cell of r.cells) {
       if (!['add', 'mul', 'div', 'unit'].includes(cell.op) || !Number.isFinite(cell.value) || !(cell.x1 >= cell.x0) || (cell.op === 'div' && !(cell.value > 0)) || (cell.op === 'mul' && !(cell.value >= 0))) bad(f + '.rows', 'gate cell');
+      if (cell.special !== undefined) { if (cell.op !== 'unit') bad(f + '.rows', 'special requires unit gate'); defOf(content, cell.special, 'bspecial'); }
       // E05-B shot-changed cell: every `per` damage moves the value by `step` toward `cap` (add/mul only).
       const sh = cell.shot;
       if (sh !== undefined && (!sh || !['add', 'mul'].includes(cell.op) || Object.keys(sh).sort().join(',') !== 'cap,per,step' || !(sh.per > 0) || !Number.isFinite(sh.per)
         || !Number.isFinite(sh.step) || sh.step === 0 || !Number.isFinite(sh.cap) || (sh.step > 0 ? sh.cap < cell.value : sh.cap > cell.value) || (cell.op === 'mul' && sh.cap < 0))) bad(f + '.rows', 'shot cell');
     }
   }
-  for (const x of s.foes) { defOf(content, x.def, 'bfoe'); if (!Number.isFinite(x.x)) bad(f + '.foes', 'x'); if (x.at !== undefined && !(x.at >= 0 && Number.isFinite(x.at))) bad(f + '.foes', 'at >= 0'); }
+  for (const x of s.foes) { admitEncounter(x, f + '.foes', true); defOf(content, x.def, 'bfoe'); if (!Number.isFinite(x.x)) bad(f + '.foes', 'x'); if (x.at !== undefined && !(x.at >= 0 && Number.isFinite(x.at))) bad(f + '.foes', 'at >= 0'); }
   const band = (list, g, extra) => {
     if (list === undefined) return;
     if (!Array.isArray(list)) bad(g, 'array');
@@ -97,7 +113,7 @@ function admitStage(s, content, f) {
   });
   band(s.winds, f + '.winds', w => { if (!(Math.abs(w.vx) <= 20)) bad(f + '.winds', '|vx| <= 20'); });
   band(s.zones, f + '.zones', w => { defOf(content, w.def, 'bzone'); if (!Number.isFinite(w.x0) || !Number.isFinite(w.x1) || w.x1 < w.x0) bad(f + '.zones', 'x0 <= x1'); });
-  for (const x of s.props) { const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
+  for (const x of s.props) { admitEncounter(x, f + '.props'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
   return s;
@@ -106,23 +122,41 @@ function admitConfig(c, content) {
   if (!c || typeof c !== 'object') bad('config', 'object required');
   if (typeof c.runId !== 'string' || !c.runId) bad('config.runId', 'nonempty string');
   requireUint32(c.seed, 'config.seed');
-  const sq = defOf(content, c.squad, 'bsquad');
+  const start = c.initial;
+  if (start !== undefined) {
+    if (!start || typeof start !== 'object' || Array.isArray(start) ||
+        Object.keys(start).some(k => !['troops','cap','weapon','attackMul','lossMul','heroCharge'].includes(k))) bad('config.initial', 'unknown initial fields');
+    if (start.lossMul !== undefined) bounded(start.lossMul,Number.MIN_VALUE,1,'config.initial.lossMul');
+    if (start.attackMul !== undefined) bounded(start.attackMul, Number.MIN_VALUE, MAX_MAGNITUDE, 'config.initial.attackMul');
+  }
+  const sq = initialSquad(c, content);
+  if (!Number.isSafeInteger(sq.start) || !Number.isSafeInteger(sq.nMax) || sq.start < 1 || sq.start > sq.nMax) bad('config.initial', 'troops and cap');
+  defOf(content, sq.weapon, 'bweapon');
   const s = admitStage(c.stage, content, 'config.stage');
   const m = c.mode;
   if (!m || !['boss', 'distance', 'none'].includes(m.win) || (m.win === 'distance' && !Number.isFinite(m.endZ))) bad('config.mode', 'win boss|distance(endZ)|none');
   const l = c.loadout;
   if (!l || !Array.isArray(l.specials) || !Array.isArray(l.facilities) || !Number.isSafeInteger(l.specialCap) || l.specialCap < 0) bad('config.loadout', 'specials/facilities/specialCap');
+  if(l.startSpecialCap!==undefined&&(!Number.isSafeInteger(l.startSpecialCap)||l.startSpecialCap<l.specials.length||l.startSpecialCap>l.specialCap))bad('config.loadout.startSpecialCap','initial slot cap');
   if (l.specials.length > l.specialCap) bad('config.loadout.specials', 'exceeds specialCap');
   l.specials.forEach(k => defOf(content, k, 'bspecial'));
   l.facilities.forEach(f => {
     defOf(content, f.def, 'bfacility');
     if (!Number.isFinite(f.x) || !Number.isFinite(f.z)) bad('config.loadout.facilities', 'x/z');
-    if (Object.keys(f).some(k => !['def', 'x', 'z', 'level', 'active'].includes(k))) bad('config.loadout.facilities', 'def/x/z/level/active');
+    if (Object.keys(f).some(k => !['def', 'x', 'z', 'level', 'active', 'durability'].includes(k))) bad('config.loadout.facilities', 'def/x/z/level/active/durability');
+    if(f.durability!==undefined && (!Number.isSafeInteger(f.durability)||f.durability<1)) bad('config.loadout.facilities','positive whole durability');
     if (f.level !== undefined && !(Number.isSafeInteger(f.level) && f.level >= 1 && f.level <= BD.MAX_FAC_LEVEL)) bad('config.loadout.facilities', 'level 1..' + BD.MAX_FAC_LEVEL);
     if (f.active !== undefined && typeof f.active !== 'boolean') bad('config.loadout.facilities', 'active boolean');
   });
   if (new Set(l.specials).size !== l.specials.length) bad('config.loadout.specials', 'one roster entry per special kind (levels, not copies)');
   if (l.hero !== undefined) defOf(content, l.hero, 'bhero');
+  if (start?.heroCharge !== undefined) {
+    if (l.hero === undefined) bad('config.initial.heroCharge', 'hero required');
+    bounded(start.heroCharge, 0, kitForMode(defOf(content, l.hero, 'bhero'), l.kitMode).chargeMax, 'config.initial.heroCharge');
+  }
+  if (l.specialLevels !== undefined && (!l.specialLevels || typeof l.specialLevels !== 'object' || Array.isArray(l.specialLevels) ||
+      Object.entries(l.specialLevels).some(([id, lv]) => !l.specials.includes(id) || !Number.isSafeInteger(lv) ||
+        lv < 1 || lv > specialMaxLv(defOf(content, id, 'bspecial'))))) bad('config.loadout.specialLevels', 'equipped specials and Catalog level bounds required');
   if (l.supports !== undefined && (!Array.isArray(l.supports) || l.supports.length > 4 || new Set(l.supports).size !== l.supports.length)) bad('config.loadout.supports', 'up to 4 distinct supports');
   (l.supports ?? []).forEach(k => defOf(content, k, 'bsupport'));
   const ids = [...(l.hero ? [l.hero] : []), ...(l.supports ?? [])];
@@ -144,13 +178,13 @@ function admitContent(content) {
 export function createBattle({ config, content, ports = {} }) {
   admitContent(content);
   const cfg = admitConfig(config, content);
-  const sqDef = defOf(content, cfg.squad, 'bsquad');
+  const sqDef = initialSquad(cfg, content);
   const rng = name => ({ rs: keyedRng(cfg.seed, 'battle:' + name).rs });
   const st = {
     clock: { tick: 0, t: 0, phase: 'run', endT: 0, cause: null, epoch: 0 },
     squad: BS.createSquad(sqDef, 0, 0),
     field: BF.createField(), foes: BE.createFoes(), forces: { body: null, hero: null, supports: [], sources: [] }, raidFac: BD.createRaidFac(),
-    mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0 }, stats: { damage: {}, kills: {}, healing: {}, events: 0 },
+    mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0, ...(cfg.loadout.startSpecialCap===undefined?{}:{specialCap:cfg.loadout.startSpecialCap}) }, stats: { damage: {}, kills: {}, healing: {}, events: 0, activity:{gates:0,flips:0,spGot:0,spUp:0,spLost:0,spPk:{},down:{}} },
     rng: { ai: rng('ai'), field: rng('field'), squad: rng('squad') }, nextId: 1, deferred: [], pendingFacts: [], registry: {}, tombstones: {},
     diagnostics: { droppedDeferred: 0, saturated: 0, ignoredTerminalCmds: 0, hookRejected: 0, rootFallback: 0 },
   };
@@ -179,10 +213,10 @@ export function restoreBattle({ checkpoint: cp, content, ports = {} }) {
 function runtime(cfg, content, st0, l20, ports) {
   const S = { st: st0, l2: l20 };
   let busy = false, broken = null, cues = [], tickFacts = [], followups = [], eventsThisTick = 0, result = null;
-  const sqDef = defOf(content, cfg.squad, 'bsquad');
+  const sqDef = initialSquad(cfg, content);
   const nsOf = id => id.slice(0, id.indexOf(':'));
   const ctx = {
-    get st() { return S.st; }, get l2() { return S.l2; }, cfg, content,
+    get st() { return S.st; }, get l2() { return S.l2; }, cfg, content, sqDef,
     /** Current segment StageSpec: config.stage until beginSegment{stage} replaces it (saved in field.stage). */
     get stage() { return S.st.field.stage ?? cfg.stage; },
     def: id => content.battle.require(nsOf(id), id).data,
@@ -269,7 +303,7 @@ function runtime(cfg, content, st0, l20, ports) {
   function acquire(kind) {
     const d = defOf(content, kind, 'bspecial'), sq = S.st.squad, have = sq.sp.find(x => x.kind === kind);
     if (have && have.lv < specialMaxLv(d)) return levelUp(have);
-    if (have || sq.sp.length >= cfg.loadout.specialCap) {
+    if (have || sq.sp.length >= (S.st.mode.specialCap??cfg.loadout.specialCap)) {
       if (d.fallback === undefined) reject(have ? 'max-level' : 'special-cap');
       BS.applyGain(sq, d.fallback, 'special', sqDef, pipe());
       cues.push({ kind: 'specialFallback', special: kind, n: d.fallback });
@@ -277,11 +311,16 @@ function runtime(cfg, content, st0, l20, ports) {
     }
     windowCheck(ctx.stage, { specials: [...sq.sp.map(x => x.kind), kind] });
     const order = BS.addSpecial(sq, kind);
+    delete S.st.stats.activity.down[kind];
     BA.spawnSpecial(ctx, order, kind);
+    S.st.stats.activity.spGot++;
+    S.st.stats.activity.spPk[kind] = Math.max(1,S.st.stats.activity.spPk[kind]??0);
     BA.sync(ctx);
   }
   function levelUp(entry) {
     entry.lv++;
+    S.st.stats.activity.spUp++;
+    S.st.stats.activity.spPk[entry.kind]=Math.max(entry.lv,S.st.stats.activity.spPk[entry.kind]??0);
     BA.sync(ctx);
     cues.push({ kind: 'specialLevel', order: entry.order, lv: entry.lv });
   }
@@ -333,13 +372,20 @@ function runtime(cfg, content, st0, l20, ports) {
       else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
         x: S.l2.entity(ev.src)?.x ?? sq.x });
     });
+    const before = new Map(sq.sp.map(x=>[x.order,x]));
+    const drop = (o,kind) => {
+      const x=before.get(o);
+      if(x) st.stats.activity.down[x.kind]=x.lv;
+      BA.dropSpecial(ctx,o);st.stats.activity.spLost++;
+      cues.push({kind,order:o});
+    };
     for (const u of units.values()) {
       if (sq.wiped) break;
-      const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe());
+      const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe(), cfg.initial?.lossMul ?? 1);
       cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
-      for (const o of r.deaths) { BA.dropSpecial(ctx, o); cues.push({ kind: 'specialLost', order: o }); }
+      for (const o of r.deaths) drop(o,'specialLost');
     }
-    if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) { BA.dropSpecial(ctx, o); cues.push({ kind: 'specialLeft', order: o }); }
+    if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) drop(o,'specialLeft');
     evs.forEach((ev, i) => {
       const who = roles[i];
       if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef, pipe()); }
@@ -361,7 +407,7 @@ function runtime(cfg, content, st0, l20, ports) {
         const pf = BF.onKill(ctx, ev, k);
         if (pf && !sq.wiped) followups.push(...pf.payloads);
         if (pf?.reward && !sq.wiped) reward(pf.reward, tgt);
-        cues.push({ kind: 'kill', tgt: ev.tgt, role: k, x: ev.x, z: ev.z });
+        cues.push({ kind: 'kill', tgt: ev.tgt, def:tgt.def, role: k, x: ev.x, z: ev.z });
       } else if (ev.type === 'retire') { delete st.tombstones[ev.src]; delete st.registry[ev.src]; }
       else if (ev.type === 'saturated') st.diagnostics.saturated++;
     });
@@ -448,9 +494,13 @@ function runtime(cfg, content, st0, l20, ports) {
     const st = S.st, sq = st.squad;
     // R3 field: number gates (BS 'gate' path; gate.bonus through the gain path), windows, prop motion and triggers.
     for (const g of BF.crossGates(ctx, prevZ)) {
-      BS.applyGate(sq, g.op, g.value, sqDef, pipe());
+      const before=sq.n;
+      if (g.special !== undefined) {
+        try { acquire(g.special); } catch (e) { if (!(e instanceof Reject)) throw e; cues.push({kind:'recruit',special:g.special,ok:false,reason:e.reason}); }
+      } else BS.applyGate(sq, g.op, g.value, sqDef, pipe());
       if (g.bonus > 0) BS.applyGain(sq, g.bonus, 'rally', sqDef, pipe());
-      cues.push({ kind: 'gate', op: g.op, value: g.value, n: sq.n });
+      st.stats.activity.gates++;
+      cues.push({ kind: 'gate', op:g.op, value:g.value, n:sq.n, before, row:g.row, cell:g.cell, z:g.z });
     }
     if (sq.wiped) return end();
     BF.gateWindow(ctx); BF.propWindow(ctx); BF.zoneWindow(ctx);
@@ -526,7 +576,7 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const f of facts) for (const x of ports.onFact?.(f, facts_()) ?? []) cmds.push(x);
     if (cmds.length) {
       const r = transact(cmds, 'hook');
-      if (!r.ok) st.diagnostics.hookRejected++;
+      if (!r.ok) S.st.diagnostics.hookRejected++;
       if (S.st.squad.wiped) return finish('lost', 'wipe');
     }
   }
@@ -545,12 +595,17 @@ function runtime(cfg, content, st0, l20, ports) {
     const o = S.st.mode.offer;
     if (!o || o.id !== cmd.offerId) reject('unknown-offer');
     if (!Number.isSafeInteger(cmd.pick) || cmd.pick < 0 || cmd.pick >= o.choices.length) reject('bad-pick');
-    return [...clone(o.choices[cmd.pick]), { kind: 'closeOffer' }];
+    const planned=ports.planChoice?.(cmd.offerId,cmd.pick);
+    if (planned === undefined) return [...clone(o.choices[cmd.pick]), {kind:'closeOffer'}];
+    if (!Array.isArray(planned.commands)||planned.commands.length>64||
+        planned.commands.some(c=>!c||!Object.hasOwn(COMMANDS,c.kind)||['choose','openOffer','abort','reroll'].includes(c.kind))) reject('bad-mode-choice');
+    if (planned.followup&&planned.commands.some(c=>c.kind==='beginSegment'||c.kind==='enterArena')) reject('bad-followup-choice');
+    return [...clone(planned.commands),...(planned.followup?[{kind:'advanceOffer',...clone(planned.followup)}]:[{kind:'closeOffer'}])];
   }
   function precheck(cmd) {
-    if (!cmd || typeof cmd !== 'object' || typeof cmd.kind !== 'string' || (!Object.hasOwn(COMMANDS, cmd.kind) && cmd.kind !== 'closeOffer')) reject('unknown-command');
+    if (!cmd || typeof cmd !== 'object' || typeof cmd.kind !== 'string' || (!Object.hasOwn(COMMANDS, cmd.kind) && !['advanceOffer','closeOffer'].includes(cmd.kind))) reject('unknown-command');
     if (TERMINAL.has(S.st.clock.phase)) reject('terminal');
-    if (cmd.kind !== 'closeOffer' && !COMMANDS[cmd.kind].includes(S.st.clock.phase)) reject(COMMANDS[cmd.kind].length ? 'phase' : 'unsupported-e05');
+    if (!['advanceOffer','closeOffer'].includes(cmd.kind) && !COMMANDS[cmd.kind].includes(S.st.clock.phase)) reject(COMMANDS[cmd.kind].length ? 'phase' : 'unsupported-e05');
   }
   function apply(cmd) {
     precheck(cmd);
@@ -568,6 +623,29 @@ function runtime(cfg, content, st0, l20, ports) {
       case 'grantTroops':
         if (!Number.isSafeInteger(cmd.n) || cmd.n < 0) reject('bad-n');
         BS.applyGain(sq, cmd.n, typeof cmd.why === 'string' ? cmd.why : 'command', sqDef, pipe()); return;
+      case 'raiseRank': {
+        if(!isSrc(cmd.src)||!Number.isSafeInteger(cmd.fallback)||cmd.fallback<0)reject('bad-rank');
+        const d=defOf(content,cmd.mod,'bmod');
+        if(d.kitOnly||d.uses!==undefined||d.duration!==undefined)reject('bad-rank-mod');
+        const lv=findMod(cmd.mod,'cmd',cmd.src)?.lv??0;
+        if(lv===d.maxLv)BS.applyGain(sq,cmd.fallback,'crate',sqDef,pipe());
+        else upsertMod(cmd.mod,'cmd',cmd.src,lv+1,null,null);
+        BA.sync(ctx);return;
+      }
+      case 'trapLoss': {
+        if(!Number.isSafeInteger(cmd.n)||cmd.n<1)reject('bad-trap-loss');
+        BS.applyGate(sq,'add',-cmd.n,sqDef,pipe());BA.sync(ctx);return;
+      }
+      case 'setSpecialCap': {
+        if(cfg.mode.kind!=='endless'||!Number.isSafeInteger(cmd.cap)||cmd.cap<sq.sp.length||cmd.cap>cfg.loadout.specialCap)
+          reject('bad-special-cap');
+        st.mode.specialCap=cmd.cap;return;
+      }
+      case 'retireTroops': {
+        if(cfg.mode.kind!=='endless'||!Number.isSafeInteger(cmd.n)||cmd.n<1||cmd.n>=sq.n)reject('bad-retirement');
+        BS.retireTroops(sq,cmd.n);
+        BA.sync(ctx);return;
+      }
       case 'addSpecial': acquire(cmd.special); return;
       case 'levelSpecial': {
         const d = defOf(content, cmd.special, 'bspecial'), have = sq.sp.find(x => x.kind === cmd.special);
@@ -618,10 +696,11 @@ function runtime(cfg, content, st0, l20, ports) {
         // config.stage (z is absolute road z; dormant lists restart) and returns the run to 'run' (from an offer: back).
         let stage = null;
         if (cmd.kind === 'beginSegment') {
+          if(st.clock.phase==='arena'&&!st.foes.boss?.down)reject('boss-still-alive');
           if (cmd.stage === undefined) reject('stage-required');
           stage = clone(admitStage(cmd.stage, content, 'beginSegment.stage'));
           windowCheck(stage);
-        } else defOf(content, cmd.boss, 'bboss');
+        } else { defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true); }
         st.clock.epoch++;
         dropDeferred();
         for (const f of st.foes.active) ctx.drop(f.l2);
@@ -630,21 +709,25 @@ function runtime(cfg, content, st0, l20, ports) {
         if (st.foes.boss && !st.foes.boss.down && S.l2.entity(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
         st.foes.boss = null;
         if (stage) {
+          st.stats.activity.down={};
           st.field = { ...BF.createField(st.clock.t), stage }; st.foes = BE.createFoes(); st.mode.reached = false;
           if (st.clock.phase === 'offer') st.mode.back = 'run'; else st.clock.phase = 'run';
         }
         if (cmd.kind === 'enterArena') {
-          BE.enterArena(ctx, cmd.boss, Number.isFinite(cmd.x) ? cmd.x : 0, sq.z + (Number.isFinite(cmd.dz) ? cmd.dz : 12));
+          BE.enterArena(ctx, cmd.boss, Number.isFinite(cmd.x) ? cmd.x : 0, sq.z + (Number.isFinite(cmd.dz) ? cmd.dz : 12), cmd);
           if (st.clock.phase === 'run') st.clock.phase = 'arena'; else st.mode.back = 'arena';
           pendingNew.push({ kind: 'arenaEnter', boss: cmd.boss });
         }
         return;
       }
+      case 'advanceOffer':
       case 'openOffer':
+        if(cmd.kind==='advanceOffer'&&st.clock.phase!=='offer')reject('phase');
         if (typeof cmd.offerId !== 'string' || !Array.isArray(cmd.choices) || !cmd.choices.length || !cmd.choices.every(Array.isArray)) reject('bad-offer');
         for (const ch of cmd.choices) for (const x of ch) if (!x || !Object.hasOwn(COMMANDS, x.kind) || ['choose', 'openOffer', 'abort', 'reroll'].includes(x.kind)) reject('bad-offer-choice');
         st.mode.offer = { id: cmd.offerId, choices: clone(cmd.choices) };
-        st.mode.back = st.clock.phase; st.clock.phase = 'offer';
+        if(cmd.kind==='openOffer')st.mode.back=st.clock.phase;
+        st.clock.phase='offer';
         pendingNew.push({ kind: 'offerOpen', id: cmd.offerId });
         return;
       case 'setFront':
@@ -674,7 +757,7 @@ function runtime(cfg, content, st0, l20, ports) {
   function transact(cmds, origin) {
     if (S.l2.drainEvents().length) fault('events at a command boundary');
     const save = { st: JSON.stringify(S.st), l2: S.l2.snapshot() };
-    const savedFollow = followups;
+    const savedFollow = followups, savedCueCount = cues.length;
     pendingNew = []; followups = [];
     let index = -1;
     try {
@@ -689,6 +772,7 @@ function runtime(cfg, content, st0, l20, ports) {
     } catch (e) {
       if (!(e instanceof Reject) && !(e instanceof ValidationError)) throw e;
       S.st = JSON.parse(save.st);
+      cues.length = savedCueCount;
       S.l2 = restoreL2Session({ catalog: content.l2, snapshot: save.l2 });
       followups = savedFollow; pendingNew = [];
       return { ok: false, reason: e instanceof Reject ? e.reason : 'invalid:' + e.message, index: Math.max(0, index), origin };
@@ -698,7 +782,7 @@ function runtime(cfg, content, st0, l20, ports) {
   // ---------- queries ----------
   function facts_() {
     const st = S.st, b = st.foes.boss, be = b && S.l2.entity(b.l2);
-    return deepFreeze({ tick: st.clock.tick, phase: st.clock.phase, epoch: st.clock.epoch, n: st.squad.n, specials: st.squad.sp.length,
+    return deepFreeze({ tick: st.clock.tick, phase: st.clock.phase, epoch: st.clock.epoch, n: st.squad.n, specials: st.squad.sp.length,hookRejected:st.diagnostics.hookRejected,
       boss: b ? { def: b.def, phase: b.phase, down: b.down, hp: be ? be.hp / be.maxHp : 0 } : null, offer: st.mode.offer ? st.mode.offer.id : null,
       hero: st.forces.hero ? { charge: st.forces.hero.charge, ready: BA.ready(st.forces.hero, ctx.kit(st.forces.hero.def)) } : null });
   }
@@ -723,12 +807,13 @@ function runtime(cfg, content, st0, l20, ports) {
     step: guard(step),
     command: guard(cmd => {
       if (S.l2.drainEvents().length) fault('events at a command boundary');
-      if (cmd?.kind === 'openOffer' || cmd?.kind === 'closeOffer') return { ok: false, reason: 'hook-only', index: 0 };
+      if (['openOffer','advanceOffer','closeOffer'].includes(cmd?.kind)) return { ok: false, reason: 'hook-only', index: 0 };
       try { precheck(cmd); } catch (e) { if (e instanceof Reject) return { ok: false, reason: e.reason, index: 0 }; throw e; }
       cues = [];
       return transact([cmd], 'command');
     }),
-    view: () => buildView(S.st, S.l2, content),
+    activeModifiers:()=>deepFreeze(clone(S.st.mods)),
+    view: () => buildView(S.st, S.l2, content, sqDef.start),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
     result: () => (TERMINAL.has(S.st.clock.phase) ? (result ??= buildResult()) : null),
@@ -749,9 +834,9 @@ function runtime(cfg, content, st0, l20, ports) {
   function init() {
     const st = S.st, sq = st.squad;
     BA.spawnBody(ctx, BS.shapeOf(BS.radiusOf(sq.n)));
-    if (cfg.loadout.hero) BA.spawnHero(ctx, cfg.loadout.hero);
+    if (cfg.loadout.hero) { BA.spawnHero(ctx, cfg.loadout.hero); st.forces.hero.charge = cfg.initial?.heroCharge ?? 0; }
     for (const k of cfg.loadout.supports ?? []) BA.spawnSupport(ctx, k);
-    for (const k of cfg.loadout.specials) BA.spawnSpecial(ctx, BS.addSpecial(sq, k), k);
+    for (const k of cfg.loadout.specials) { const order = BS.addSpecial(sq, k); sq.sp.at(-1).lv = cfg.loadout.specialLevels?.[k] ?? 1; st.stats.activity.spPk[k]=sq.sp.at(-1).lv; BA.spawnSpecial(ctx, order, k); }
     // Kit passives (§7.2): permanent 'kit' instances; a count-limited one ends when its uses run out.
     for (const [, k] of kitDefs()) for (const p of ctx.kit(k).passive ?? []) upsertMod(p.mod, 'kit', k, kitModLevel(p, ctx.kitLevel(k), modDef(p.mod).maxLv), null, modDef(p.mod).uses ?? null);
     BA.sync(ctx);
@@ -790,8 +875,10 @@ function runtime(cfg, content, st0, l20, ports) {
     need(sq.n === sqDef.start + tot.gained + tot.healed - tot.lost, 'squad.ledger', 'N differs from start + gained + healed - lost');
     need(sq.recoveryByCause && typeof sq.recoveryByCause === 'object' && !Array.isArray(sq.recoveryByCause), 'squad.recoveryByCause', 'cause ledger');
     for (const [cause, n] of Object.entries(sq.recoveryByCause)) int(n, 1, sq.ledger.byCause[cause]?.lost ?? 0, 'squad.recoveryByCause.' + cause);
-    need(BS.recoverable(sq) === tot.lost - (sq.ledger.byCause.gate?.lost ?? 0) - tot.healed, 'squad.recoveryByCause', 'combat loss ledger does not close');
+    need(BS.recoverable(sq) === tot.lost - (sq.ledger.byCause.gate?.lost ?? 0) - (sq.ledger.byCause.settled?.lost??0) - tot.healed, 'squad.recoveryByCause', 'combat loss ledger does not close');
     need(sq.pool === BS.recoverable(sq, sqDef.pool?.exclude), 'squad.pool', 'derived ordinary heal subtotal');
+    if(st.mode.specialCap!==undefined)int(st.mode.specialCap,sq.sp.length,cfg.loadout.specialCap,'mode.specialCap');
+    if(cfg.loadout.startSpecialCap!==undefined)need(st.mode.specialCap!==undefined,'mode.specialCap','missing configured limit');
     need(sq.sp.length <= cfg.loadout.specialCap, 'squad.sp', 'exceeds specialCap');
     int(sq.nextOrder, 1, Number.MAX_SAFE_INTEGER, 'squad.nextOrder');
     const orders = new Set();
@@ -840,6 +927,13 @@ function runtime(cfg, content, st0, l20, ports) {
       for (const ch of o.choices) need(Array.isArray(ch) && ch.every(x => x && Object.hasOwn(COMMANDS, x.kind) && !['choose', 'openOffer', 'abort', 'reroll'].includes(x.kind)), 'mode.offer.choices', 'choice commands');
     }
     for (const f of st.pendingFacts) need(FACT_ORDER.includes(f?.kind), 'pendingFacts', 'unknown fact ' + f?.kind);
+    const activity=st.stats.activity;
+    need(activity && Object.keys(activity).sort().join(',')==='down,flips,gates,spGot,spLost,spPk,spUp', 'stats.activity', 'keys');
+    for(const k of ['flips','gates','spGot','spLost','spUp'])int(activity[k],0,Number.MAX_SAFE_INTEGER,'stats.activity.'+k);
+    need(activity.spPk && typeof activity.spPk==='object' && !Array.isArray(activity.spPk),'stats.activity.spPk','shape');
+    for(const [id,lv] of Object.entries(activity.spPk))int(lv,1,specialMaxLv(defOf(content,id,'bspecial')),'stats.activity.spPk.level');
+    need(activity.down && typeof activity.down==='object' && !Array.isArray(activity.down),'stats.activity.down','shape');
+    for(const [id,lv] of Object.entries(activity.down))int(lv,1,specialMaxLv(defOf(content,id,'bspecial')),'stats.activity.down.level');
     if (st.stats.rewards !== undefined) {
       need(Array.isArray(st.stats.rewards), 'stats.rewards', 'receipt array');
       const receiptIds = new Set();
@@ -885,7 +979,7 @@ function runtime(cfg, content, st0, l20, ports) {
     const b = st.forces.body;
     linked(b, 'body', 'forces.body');
     const w = defOf(content, b.weapon, 'bweapon');
-    need(w.role === defOf(content, defOf(content, cfg.squad, 'bsquad').weapon, 'bweapon').role, 'forces.body.weapon', 'role differs from the squad weapon');
+    need(w.role === defOf(content, sqDef.weapon, 'bweapon').role, 'forces.body.weapon', 'role differs from the squad weapon');
     need(b.profile === null || !!w.profiles?.some(p => p.key === b.profile), 'forces.body.profile', 'unknown profile key');
     if (!Number.isSafeInteger(b.tier) || !w.shotTable[b.tier] || !l2.slots(b.l2).some(x => x.ability === variantId(profileTemplate(w, b.profile), w.shotTable[b.tier].shots))) bad('checkpoint.forces.body.tier', 'installed tier differs from L2 slot');
     const shape = BS.shapeOf(BS.radiusOf(sq.shapeN));

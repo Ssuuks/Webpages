@@ -1,5 +1,5 @@
-import {AMMO_NUM,FOE_BASE} from './combat-tuning.js';
-import {compileCatalog} from './compile.js';
+import {AMMO_NUM,FOE_BASE} from '../../../assets/catalog/combat-tuning.js';
+import {compileCatalog} from '../../../assets/catalog/compile.js';
 
 // IDs are content, the profile kinds name engine behavior. Legacy wire IDs and
 // serialized bullet markers are intentionally unchanged.

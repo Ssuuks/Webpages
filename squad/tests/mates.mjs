@@ -1,7 +1,7 @@
 /* node --test squad/tests/mates.mjs — 동료 통합 · 호출 · 원정 신호 · 공명(PLAN.md 단계 3, STORY.md 4 · 5 · 8.3) */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as C from '../assets/core.js';
+import * as C from './archived-pre-e07/core.js';
 import * as R from '../assets/roster.js';
 import * as S from '../assets/store.js';
 import * as M from '../assets/mates.js';

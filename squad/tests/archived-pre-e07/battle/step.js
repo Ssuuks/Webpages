@@ -1,7 +1,7 @@
 import {turnContext} from './turn-context.js';
-import {DT} from '../kernel/contracts.js';
-import {radiusWithCap} from './geometry.js';
-import {moveLateral,constrainTerrain,advanceMotion} from './motion.js';
+import {DT} from '../../../assets/kernel/contracts.js';
+import {radiusWithCap} from '../../../assets/battle/geometry.js';
+import {moveLateral,constrainTerrain,advanceMotion} from '../../../assets/battle/motion.js';
 import {createModifierSlots} from './slots.js';
 export const STEP_STAGES=Object.freeze(['00.begin','01.clock','02.motion','03.advance','04.terrain','05.threats','06.facilityHero','07.attack']);
 const required=['capFor','prepareLegacyCap','offerFrozen','logTick','recordSpecialPeak','emit','enterArena','rows','zones','marks','props','saws','fog','foes','fxEnabled','fx','spits','pools','wiped','hero','bonus','fire','bullets','specials','boss'];

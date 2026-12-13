@@ -4,7 +4,7 @@
    sloppy0.1 봇(대장 뭉치 Lv3 · 스킬 씀)의 승률이 목표(TARGET, 70~85%의 가운데)가 되는 위협 배수 mul을 로그 이분법으로 찾는다.
    결과는 assets/raidtable.js(손으로 고치지 않는다)와 화면 표(PR 설명용). 판은 같은 (c, k, 표)면 늘 같고, 봇의 시드만 바뀐다 */
 import fs from 'node:fs';
-import * as C from '../assets/core.js';
+import * as C from '../tests/archived-pre-e07/core.js';
 import { baseGuards } from '../assets/guard.js';
 import { RAID_TABLE } from '../assets/raidtable.js';
 import { play, makePool, median } from './benchlib.mjs';

@@ -11,7 +11,7 @@ import { raidDue, syncRaid } from '../assets/guard.js';
 import { joinByProgress } from '../assets/mates.js';
 import { heroesEarned, HERO_IDS } from '../assets/roster.js';
 import { SCENES } from '../assets/story.js';
-import { SIM, RAID, raidL } from '../assets/core.js';
+import { SIM, RAID, raidL } from './archived-pre-e07/core.js';
 import { syncBond } from '../assets/bond.js';
 import { onFinish } from '../assets/village.js';
 import { questInfo } from '../assets/quest.js';

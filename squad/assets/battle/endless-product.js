@@ -1,0 +1,171 @@
+// Existing G02 generation and rules, applied to detached candidates. BR never steps
+// legacy state; the only commits are typed BR commands + the matching mode record.
+import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
+  segInfo,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
+import {biomeOf,CALL} from '../roster.js';
+import {projectCampaignStage} from './campaign-session.js';
+import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
+import {planEndlessLoadout} from './endless-loadout.js';
+import {supportCoinMultiplier,bossGrade} from './product.js';
+import {createEndlessSession} from './endless-session.js';
+
+const copy=x=>structuredClone(x);
+const tail=id=>id.split(':').at(-1);
+const visualKeys=['L','params','speed','arenaZ','stopZ','bossHp','bossRef','refMul','refFire','nextId',
+  'rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds','learn'];
+const contextKeys=['endless','hero','pet','pets','ammo','res','fireLv','rs'];
+const fields=(s,keys)=>Object.fromEntries(keys.filter(k=>s[k]!==undefined).map(k=>[k,copy(s[k])]));
+const visualOf=s=>fields(s,visualKeys);
+const modeOf=s=>fields(s,contextKeys);
+const offerOf=(s,id)=>s.endless.offer?.length?{id,options:s.endless.offer.map(card=>({card}))}:null;
+const source = s=>({...s,seed:s.rs,fires:s.flames?.filter(x=>x.road)});
+const arenaOf=s=>({kind:'enterArena',boss:'bboss:'+biomeOf(s.L).id,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk});
+
+function stageOf(content,s){return projectCampaignStage(content,source(s),{scope:'endless:'+s.endless.seg,endless:true});}
+function player(s,view){
+  s.squad={...s.squad,n:view.n,peak:view.peak,x:view.squad.x,z:view.squad.z,vx:view.squad.vx,pool:view.squad.pool,
+    sp:view.squad.specials.map(x=>({id:x.order,k:tail(x.kind),lv:x.lv,cd:0}))};
+  s.stats.lost=Math.max(0,view.ledger.lost-(view.losses.settled??0));
+  s.tick=view.tick;s.t=view.t;s.phase=view.phase;
+  return s;
+}
+function scratch(m,view){
+  const x=newCampaignDisplay({...m.visual,rows:m.visual.rows},{hero:m.policy.hero});
+  Object.assign(x,copy(m.visual),copy(m.policy));
+  x.squad={...x.squad,tier:m.gunStars,n:m.n};
+  x.stats.coins=m.crateCoins;x.stats.luck=copy(m.luck??[0,0,0,0]);x.stats.bossT=m.bossT??0;x.stats.segs=copy(m.segs??[]);
+  if(view)player(x,view);
+  return x;
+}
+
+function planMods(content,s,mode,activeMods){
+  const e=s.endless,B=e.bld;
+  const upgrades=[];
+  for(const id of e.lab??[])if(id==='crate'||id==='trap')upgrades.push({key:'lab:'+id,lv:1});
+  if(e.fin?.def)upgrades.push({key:'final:start',lv:e.fin.def});
+  return planEndlessLoadout({content,activeMods,issued:mode.issued,
+    facts:{segment:e.seg,weapon:B?.gt??'rifle',weaponLevel:B?.gl?.[B.gt]??1,gunStars:s.squad.tier,
+      ammoLevels:fxOf(s)??(s.ammo?{[s.ammo]:1}:{}),hero:s.hero?.id,enh:B?.enh,
+      specialLevels:Object.fromEntries(s.squad.sp.map(p=>[p.k,p.lv])),
+      relics:e.relics??[],scoped:e.sup?.revive?['supply:revive']:[],upgrades,mutationRush:mutLv(s,'rush')}});
+}
+function modeDiff(content,mode,s,view,activeMods,{id,allowStage=true}={}){
+  const e=s.endless,advance=e.seg!==mode.segment;
+  const prep=advance?stageOf(content,s):null;
+  if(advance&&!allowStage)throw new Error('Unexpected stage inside reward');
+  const commands=[],n=Math.round(s.squad.n)-view.n,slotCap=spMax(s);
+  if(slotCap!==mode.slotCap)commands.push({kind:'setSpecialCap',cap:slotCap});
+  if(n>0)commands.push({kind:'grantTroops',n,why:allowStage?'mode':'crate'});
+  if(n<0)commands.push({kind:allowStage?'retireTroops':'trapLoss',n:-n});
+  for(const p of s.squad.sp){
+    const from=view.squad.specials.find(x=>tail(x.kind)===p.k)?.lv??0;
+    const d=content.battle.require('bspecial','bspecial:'+p.k).data;
+    for(let l=from;l<Math.min(1+d.levels.length,p.lv);l++)commands.push({kind:'addSpecial',special:'bspecial:'+p.k});
+  }
+  const mod=planMods(content,s,mode,activeMods);
+  if(mod.command)commands.push(mod.command);
+  if(prep)commands.push({kind:'beginSegment',stage:prep.stage});
+  const offer=offerOf(s,id??mode.offer?.id??('boss:'+mode.segment));
+  return {commands,next:{...mode,segment:e.seg,policy:modeOf(s),gunStars:s.squad.tier,n:s.squad.n,
+    bossT:s.stats.bossT,segs:s.stats.segs,luck:s.stats.luck,crateCoins:s.stats.coins,
+    ...(prep?{visual:visualOf(s),arena:arenaOf(s),rewards:prep.rewards}:{}),offer,
+    issued:mod.issued,slotCap,unmapped:mod.unmapped,events:copy(s.ev)}};
+}
+
+export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
+  let initial=screen;
+  if(!checkpoint){
+    const out=stageOf(content,initial);
+    const e=initial.endless,start=initial.squad.n, weapon=e.bld?.gt??'rifle',hero=initial.hero;
+    const support=petsOf(initial).filter(x=>x.id!=='click');
+    const kitLevels=Object.fromEntries([...(hero?[[`bhero:${hero.id}`,Math.min(10,hero.lv)]]:[]),
+      ...support.map(p=>[`bsupport:${p.id}`,Math.min(10,p.lv)])]);
+    const mods=planMods(content,initial,{issued:{}},[]);
+    initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless'},stage:out.stage,
+      initial:{troops:start,cap:ENDLESS.maxN,attackMul:1+0.05*(initial.fireLv??baseFire??0),weapon:'bweapon:'+weapon,
+        ...(hero?{heroCharge:(hero.charge??0)*100}:{})},
+      loadout:{specialCap:4,startSpecialCap:spMax(initial),specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,
+        ...(hero?{hero:'bhero:'+hero.id}:{}),supports:support.map(x=>'bsupport:'+x.id)}},
+      meta:{segment:1,arena:arenaOf(initial),rewards:out.rewards,ledger:[],issued:mods.issued,
+        initialCommand:{kind:'setMods',...(mods.command??{}),add:[{src:'core:launch',mod:'bmod:ally-saw-special-guard'},...(mods.command?.add??[])]},
+        visual:visualOf(initial),policy:modeOf(initial),coinSupport:{seed:e.seed,supports:support,resonance:initial.res??{}},slotCap:spMax(initial),gunStars:initial.squad.tier,n:start,crateCoins:0,events:[],unmapped:mods.unmapped}};
+  }
+  const policy={
+    bossTerms:m=>{const s=scratch(m),i=segInfo(m.segment);return {grade:i.tag,coin:segCoins(m.segment),parts:CALL.egg,eggChance:eggP(s)};},
+    afterBoss(m,_,view,mods){
+      const s=scratch(m,view);
+      if(s.endless.bld)for(const [id,lv] of Object.entries(view.activity.down)){
+        const k=tail(id), down=s.endless.bld.down;
+        if(!down.some(x=>x.k===k))down.push({k,lv});
+      }
+      const oldStart=arenaTick??view.tick;
+      const boss={...view.boss,t:Math.max(0,(view.tick-oldStart)/60),r:view.boss?.depth??1};
+      s.boss=boss;
+      if(arenaN!==null){s.endless.an0=arenaN;s.endless.al0=arenaLost;s.stats.cur={lost:Math.max(0,s.stats.lost-arenaLost),gate:0,nb:arenaN};}
+      finishEndlessModePolicy(s,boss);
+      return modeDiff(content,m,s,view,mods);
+    },
+    choose(m,i,drop,view,mods){
+      const s=scratch(m,view);
+      if(!Number.isInteger(i)||i<0||i>=m.offer.options.length||!pickCard(s,i,drop?{drop}:undefined))return null;
+      return modeDiff(content,m,s,view,mods,{id:'boss:'+m.segment+':'+(s.endless.bld?.pi??0)});
+    },
+    reroll(m){
+      const s=scratch(m);
+      if(!rerollCards(s))return null;
+      return {offer:offerOf(s,m.offer.id),meta:{policy:modeOf(s)}};
+    },
+    reward(r,live,_,m,view,mods){
+      if(!r)throw new Error('Endless crate not in stage plan');
+      const s=scratch(m,view);
+      applyEndlessCratePolicy(s,r,r.propId);
+      return modeDiff(content,m,s,view,mods,{allowStage:false});
+    },
+  };
+  const session=createEndlessSession({content,policy,checkpoint,...initial});
+  const terms=session.mode().coinSupport;
+  if(!terms||!Array.isArray(terms.supports)||!Number.isSafeInteger(terms.seed))throw new TypeError('Invalid endless settlement support record');
+  const coinMultiplier=()=>supportCoinMultiplier({...terms,runId,outcome:session.facts().phase});
+  let current,m,revision=-1,arenaTick=null,arenaN=null,arenaLost=null;
+  const update=()=>{
+    if(revision===session.revision())return current;
+    const k=(m=session.mode()).segment;
+    revision=session.revision();
+    if(!current){current=newCampaignDisplay({...m.visual,rows:m.visual.rows},{hero:m.policy.hero});}
+    if(current.endless?.seg!==k){
+      for(const x of visualKeys)delete current[x];
+      Object.assign(current,copy(m.visual));
+      current.foes=[];current.props=[];current.saws=[];
+    }
+    Object.assign(current,copy(m.policy));
+    current.stats.bossT=m.bossT??0;current.stats.segs=copy(m.segs??[]);current.stats.luck=copy(m.luck??[0,0,0,0]);
+    return current;
+  };
+  const asView={...session,settlementFacts:()=>null,rewardInfo:key=>m.rewards[key]};
+  let lastEvents;
+  const sync=(withEvents=false)=>{
+    const st=update();
+    syncCampaignView(st,asView,{events:withEvents});
+    st.stats.coins=m.crateCoins;st.stats.lost-=st.stats.lostBy.settled??0;const {settled,...losses}=st.stats.lostBy;st.stats.lostBy=losses;
+    st.bossLedger=m.ledger;st.bossGrade=bossGrade(segInfo(m.segment).tag);st.squad.tier=m.gunStars;
+    if(withEvents){
+      const key=JSON.stringify(m.events);
+      if(key!==lastEvents&&m.events?.length){
+        st.ev.push(...m.events.filter(e=>e.t!=='bossDead'));
+      }
+      lastEvents=key;
+    }
+    return st;
+  };
+  sync();
+  if(checkpoint?.battle?.clock?.phase==='arena'){arenaTick=checkpoint.mode.arenaTick??checkpoint.battle.clock.tick;arenaN=checkpoint.mode.arenaN??null;arenaLost=checkpoint.mode.arenaLost??null;}
+  return {screen:current,session,endless:true,coinMultiplier,step(input){
+    const before=session.facts();
+    session.step(input);
+    const after=session.facts();
+    if(before.phase==='run'&&after.phase==='arena'){arenaTick=after.tick;arenaN=after.n;arenaLost=(session.view().ledger.lost-(session.view().losses.settled??0));}
+    return sync(true);},
+    choose(i,drop){const ok=session.choose(i,drop);if(ok)sync(true);return ok;},
+    reroll(){const ok=session.reroll();if(ok)sync();return ok;},
+    checkpoint(){const cp=session.checkpoint();if(arenaTick!==null)Object.assign(cp.mode,{arenaTick,arenaN,arenaLost});return cp;}, facts:session.facts, view:session.view, abort:session.abort};
+}

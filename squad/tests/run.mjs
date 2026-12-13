@@ -2,7 +2,7 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import os from 'node:os';
-import * as C from '../assets/core.js';
+import * as C from './archived-pre-e07/core.js';
 import { CAL } from '../assets/caltable.js';
 import { load, save, wipe, upgCost, UPGRADES } from '../assets/store.js';
 import { HERO_IDS, heroCap, heroVal, unitVal, synergyOf } from '../assets/roster.js';

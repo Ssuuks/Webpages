@@ -29,6 +29,7 @@ export function defaults() {
     codex: { foe: [], unit: [], hero: [], biome: [] },
     stats: { wins: 0, kills: 0, bossKills: 0, maxN: 0, spGot: 0, heroUses: 0, resumes: 0, spUp: 0, flips: 0 },   // spUp·flips: SIM 9(특수병 레벨 업·빨간 게이트 역전)
     lastRunId: '',
+    settledRuns: [],
     backupAt: 0,
     nagged: 0,
     updated: 0,
@@ -169,6 +170,7 @@ export function normalize(o) {
   const d = defaults();
   const out = {
     ...d, ...o,
+    settledRuns:Array.isArray(o.settledRuns)?[...new Set(o.settledRuns.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/i.test(x)))]:[],
     upg: { ...d.upg, ...(o.upg || {}) },
     set: { ...d.set, ...(o.set || {}) },
     stars: { ...(o.stars || {}) },
@@ -421,21 +423,40 @@ function migrateMates(o, out) {
   out.pets.sel = out.pets.team[0] || '';
 }
 
+// Record the exact durable input behind each mutable progress copy. Timestamps
+// are for display, not write authority; distinct writes can share a clock tick.
+const progressSource = new WeakMap();
+export function progressIsIsolated() {
+  try { localStorage.getItem(KEY); return false; } catch { return true; }
+}
+export function progressIsCurrent(data) {
+  if (!progressSource.has(data) || data.corrupt || data.v > SAVE_V) return false;
+  try { return progressSource.get(data) === localStorage.getItem(KEY); }
+  catch { return progressSource.get(data) === memory; }
+}
 export function load() {
   let raw = null;
   try { raw = localStorage.getItem(KEY); } catch { raw = memory; }
-  if (!raw) return normalize(defaults());
+  let data;
   try {
-    return normalize(JSON.parse(raw));
+    data = normalize(raw ? JSON.parse(raw) : defaults());
   } catch {
     // 읽지 못한 원본은 지우지 않고 옆에 둔다
     try { localStorage.setItem(CORRUPT, raw); } catch { /* 무시 */ }
-    const d = normalize(defaults());
-    d.corrupt = true;
-    return d;
+    data = normalize(defaults());
+    data.corrupt = true;
   }
+  progressSource.set(data, raw);
+  return data;
 }
 
+export const runWasSettled=(d,id)=>!!id&&(d.lastRunId===id||d.settledRuns?.includes(id));
+export function rememberRunSettlement(d,id){
+  if(!id||runWasSettled(d,id))return false;
+  d.settledRuns=[...(d.settledRuns??[]),id];
+  d.lastRunId=id;
+  return true;
+}
 export function save(data) {
   data.updated = Date.now();
   const copy = { ...data };
@@ -447,9 +468,10 @@ export function save(data) {
     if (mode === 'full') {
       // 부수적인 칸부터 비우고 한 번 더
       // 되돌리기용 보관(BAK)은 남긴다 — 방금 약속한 되돌리기가 사라지지 않게
-      try { localStorage.removeItem('squad.run.v1'); localStorage.removeItem(CORRUPT); localStorage.setItem(KEY, raw); mode = 'ok'; } catch { /* 메모리에만 */ }
+      try { localStorage.removeItem(CORRUPT); localStorage.setItem(KEY, raw); mode = 'ok'; } catch { /* 메모리에만 */ }
     }
   }
+  if (mode === 'ok' || progressIsIsolated()) progressSource.set(data, raw);
 }
 
 export function wipe() {

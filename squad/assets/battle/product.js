@@ -7,6 +7,22 @@ import * as field from '../catalog/battle-field.js';
 import * as facilities from '../catalog/battle-facilities.js';
 import * as growth from '../catalog/battle-growth.js';
 import * as variants from '../catalog/battle-variants.js';
+import {PETS,RES,petP} from '../roster.js';
+import {keyedRng,rand} from '../kernel/rng.js';
+import {WEAPON} from '../catalog/combat-tuning.js';
+// Settlement is mode-owned; a run-ID keyed roll works identically after restore
+// and on a second tab, without consuming combat or card RNG.
+export function supportCoinMultiplier({runId,seed,outcome,supports,resonance={}}){
+  if(outcome!=='won'&&outcome!=='lost')return 1;
+  const p=supports.find(x=>PETS[x.id]?.fx==='coin');
+  if(!p||p.avg)return 1;
+  const odds=petP(p.id,p.lv)*(1+RES.sup*Math.max(0,resonance[p.id]|0));
+  return rand(keyedRng('support:coin:settlement',seed,runId,p.id))<Math.min(1,odds)?1+Math.max(1,odds):1;
+}
+// Grade comes from the mode, not the biome/pattern. BR handles all pattern and phase execution.
+export const bossGrade = tag=>tag==='super'?'king':tag==='hard'?'elite':'normal';
+export const ENDLESS_WEAPON_RANK='bmod:endless-weapon-rank';
+export const CAMPAIGN_CRATE_RANK='bmod:campaign-crate-rank';
 
 const parts=[allies,foes,field,facilities,growth,variants];
 const copy=v=>structuredClone(v);
@@ -31,6 +47,10 @@ export const productBindings=Object.freeze((()=>{
 function definitionSet() {
   const l2=newMap(copy([...common,...parts.flatMap(p=>p.l2)]),'L2');
   const battle=newMap(copy(parts.flatMap(p=>p.battle)),'Battle');
+  battle.set(CAMPAIGN_CRATE_RANK,{namespace:'bmod',id:CAMPAIGN_CRATE_RANK,source:'campaign legacy WEAPON rank (G01 crates)',
+    data:{label:'campaign crate rank',maxLv:3,effects:[{kind:'attack.mul',value:WEAPON.slice(1,4),src:['body']}]}});
+  battle.set(ENDLESS_WEAPON_RANK,{namespace:'bmod',id:ENDLESS_WEAPON_RANK,source:'endless legacy WEAPON rank',
+    data:{label:'endless weapon rank',maxLv:WEAPON.length-1,effects:[{kind:'attack.mul',value:WEAPON.slice(1),src:['body']}]}});
   for(const p of [...variants.weaponProfiles].sort((a,b)=>a.template<b.template?-1:a.template>b.template?1:0)) {
     const w=lookup(battle,'bweapon:'+p.weaponKey).data;
     const pristine=lookup(l2,w.template);

@@ -6,8 +6,8 @@ import { representativeDefinitions, createRepresentativeCatalog } from '../../as
 import { sampleContracts } from '../../assets/catalog/sample-schema.js';
 import { stableId, ValidationError } from '../../assets/kernel/contracts.js';
 import { HEROES, HERO_MAX_LV, heroesEarned, heroVal } from '../../assets/roster.js';
-import { FOE_BASE, UNLOCK, levelParams, applyOp } from '../../assets/core.js';
-import { FACILITY_TRIAL, facilityMoveRate, getDefenseLayout } from '../../assets/facilities.js';
+import { FOE_BASE, UNLOCK, levelParams, applyOp } from '../archived-pre-e07/core.js';
+import { FACILITY_TRIAL, facilityMoveRate, getDefenseLayout } from '../archived-pre-e07/facilities.js';
 
 const d=(namespace,key,data)=>({namespace,id:stableId(namespace,key),source:'unit fixture',data});
 const n=(extra={})=>({type:'number',...extra});

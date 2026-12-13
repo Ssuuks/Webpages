@@ -6,7 +6,7 @@ import { SHEETS, PAL, OUT, WORLD_H, SEMANTIC, BOSS_POSE_NAMES, BOSS_SKIN, BOSS_C
 import { BOSS_POSE_NAMES as POSES_NEW } from '../assets/pix/bosses.js';
 import { frameRaster, outline, downscale, deltaE } from '../assets/pix/raster.js';
 import { BIOMES, bossNameOf } from '../assets/roster.js';
-import * as Core from '../assets/core.js';
+import * as Core from './archived-pre-e07/core.js';
 
 const BOSSES = [...new Set(Object.values(BOSS_SKIN))];
 const raw = (name, f, pal) => frameRaster(SHEETS[name].frames[f], pal || SHEETS[name].pal);

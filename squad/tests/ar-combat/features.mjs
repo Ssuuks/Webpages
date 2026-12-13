@@ -8,7 +8,7 @@ import {writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
-import * as C from '../../assets/core.js';
+import * as C from '../archived-pre-e07/core.js';
 const sha='c8e037a9b3da520f09ee154a573154ffab7cd5df';
 assert.ok(process.argv[2],'provide clean detached T01 oracle worktree');
 const dir=resolve(process.argv[2]), git=(...args)=>execFileSync('git',['-C',dir,...args],{encoding:'utf8'}).trim();

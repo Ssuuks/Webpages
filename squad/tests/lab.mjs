@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import * as C from '../assets/core.js';
+import * as C from './archived-pre-e07/core.js';
 import * as R from '../assets/roster.js';
 import * as S from '../assets/store.js';
 import * as L from '../assets/lab.js';
@@ -273,14 +273,14 @@ test('판 밖 연구소 갈래는 잠금·노트 부족이면 무시하고, 열�
 
 test('함정 갈래의 원인 키는 실제 네 원인만 둔다', async () => {
   assert.deepEqual(R.LAB.trapBy, ['saw', 'fire', 'rock', 'mine']);
-  const core = await readFile(new URL('../assets/core.js', import.meta.url), 'utf8');
+  const core = await readFile(new URL('./archived-pre-e07/core.js', import.meta.url), 'utf8');
   for (const cause of R.LAB.trapBy) assert.match(core, new RegExp(`lose\\(s,[^;]*'${cause}'`), cause);
   assert.ok(!R.LAB.trapBy.includes('trap'));
 });
 
 test('첫 특수병 갈래의 Lv2 인원은 LAB.spN으로 센다', async () => {
   assert.ok(Number.isInteger(R.LAB.spN) && R.LAB.spN >= 1);
-  const core = await readFile(new URL('../assets/core.js', import.meta.url), 'utf8');
+  const core = await readFile(new URL('./archived-pre-e07/core.js', import.meta.url), 'utf8');
   assert.match(core, /labOn\(s, 'sp2'\) && \(s\.stats\.spGot\s*\|\s*0\) < LAB\.spN/);
 });
 

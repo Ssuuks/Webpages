@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import * as C from '../../assets/core.js';
+import * as C from '../archived-pre-e07/core.js';
 const root=resolve(process.argv[2]||'.');
 const git=(...args)=>execFileSync('git',['-C',root,...args],{encoding:'utf8'}).trim();
 assert.equal(git('rev-parse','HEAD'),'c8e037a9b3da520f09ee154a573154ffab7cd5df');

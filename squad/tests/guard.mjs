@@ -2,7 +2,7 @@
    방어전이 같은 입력에 같은 결과 · 캠페인 · 원정 해시 그대로 · 수비대가 줄지 않는다(부상은 상태) · 1회차에서 행렬 12번을 직접 막으며 갈 수 있다 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as C from '../assets/core.js';
+import * as C from './archived-pre-e07/core.js';
 import * as S from '../assets/store.js';
 import * as G from '../assets/guard.js';
 import { townPopInfo, BUILDINGS } from '../assets/town.js';

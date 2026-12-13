@@ -1,0 +1,118 @@
+// Temporary presentation boundary for the reused renderer and progression screens.
+// BR is the only battle writer. These presentation/record fields never travel back to it.
+import {DT} from '../kernel/contracts.js';
+const tail = id => id?.slice(id.indexOf(':')+1);
+const normal = new Set(['grunt','runner','brute','spit']);
+
+export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo}={}){
+  const out={
+    L:level.L,t:0,tick:0,phase:'run',endT:0,cause:'',speed:level.speed,arenaZ:level.arenaZ,stopZ:level.arenaZ+6,
+    fireLv:fire,params:level.params,squad:{x:0,z:0,vx:0,vz:level.speed,n:0,peak:0,sp:[],tier:0,pool:0},
+    rows:structuredClone(level.rows),marks:structuredClone(level.marks??[]),props:[],saws:[],foes:[],spits:[],bullets:[],rockets:[],
+    ev:[],boss:null,hero:hero?{...hero,charge:0,act:0,T:0,cd:0}:null,
+    stats:{kills:0,gained:0,lost:0,healed:0,coins:0,crates:0,gates:0,bossT:0,spGot:0,spLost:0,spUp:0,heroUses:0,flips:0,dmg:{},kb:{},lostBy:{},spPk:{},segs:[]},
+  };
+  if(level.cycle>1)out.cyc=level.cycle;
+  if(ammo)out.ammo=ammo;
+  if(pets.length)out.pet={...pets[0],procs:0};
+  if(pets.length>1)out.pets=pets.slice(1).map(p=>({...p,procs:0}));
+  for(const k of ['divs','lanes','pads','zones','winds','learn','rocks','mines'])if(level[k])out[k]=structuredClone(level[k]);
+  if(level.fires)out.flames=level.fires.map((p,id)=>({...p,id,t:1e9,T:1e9,road:1,lv:0}));
+  return out;
+}
+
+export function campaignBotInput(screen) {
+  const q=screen.squad;
+  const row=screen.rows.find(r=>!r.done&&r.z>=q.z&&r.z-q.z<16);
+  const good=c=>c.op==='mul'?q.n*c.v:c.op==='div'?q.n/c.v:c.op==='unit'?q.n+8:q.n+c.v;
+  const cell=row?.cells.reduce((a,b)=>good(a)>=good(b)?a:b);
+  let tx=cell?(cell.x0+cell.x1)/2:screen.phase==='arena'?(screen.boss?.x??0):0;
+  const warn=screen.newTelegraphs?.find(t=>t.kind!=='summon'&&t.at>screen.t&&Math.abs((t.x??0)-tx)<2);
+  if(warn) tx=(warn.x??0)>=0?-3.6:3.6;
+  return {tx,skill:true};
+}
+
+export function syncCampaignView(screen, session, {events=false}={}) {
+  const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
+  const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets;
+  screen.t=p.t;screen.tick=p.tick;screen.phase=p.phase;screen.endT=p.endT;screen.cause=p.cause??'';
+  Object.assign(q,{n:p.n,peak:p.peak,x:p.squad.x,z:p.squad.z,vx:p.squad.vx,pool:p.squad.pool,
+    vz:oldTick+1===p.tick?(p.squad.z-lastZ)/DT:p.phase==='run'?screen.speed:0,
+    tier:Math.max(0,Math.min(3,p.squad.shots)),
+    sp:p.squad.specials.map(o=>({id:o.order,k:tail(o.kind),lv:o.lv,cd:0}))});
+  if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act});
+  const gates=new Map(p.gates.map(g=>[g.row+':'+g.cell,g.value]));
+  screen.rows.forEach((row,ri)=>{
+    row.done=ri<p.field.row||p.phase!=='run';
+    row.cells.forEach((c,ci)=>{const key=ri+':'+ci;if(gates.has(key))c.v=Math.floor(gates.get(key)-(p.drain[key]??0)+1e-9);});
+  });
+  screen.foes=p.foes.map(o=>{const id=tail(o.def);return {id:o.id,kind:normal.has(id)?id:'grunt',
+    ...(normal.has(id)?{}:{elite:id}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:-9,seed:o.id};});
+  screen.saws=p.field.props.filter(o=>o.def==='bprop:saw').map(o=>({id:o.id,x:o.x,z:o.z,w:o.halfX,spd:0,dir:1,xa:o.x,xb:o.x}));
+  screen.props=p.field.props.filter(o=>o.def!=='bprop:saw').map(o=>{
+    const reward=session.rewardInfo(o.rewardKey);
+    return {id:o.id,kind:reward?(reward.type==='unit'?'cage':'crate'):tail(o.def),x0:o.x-o.halfX,x1:o.x+o.halfX,
+      hp:o.hp,max:o.maxHp,z:o.z,alive:true,hitT:-9,open:o.open,reward};
+  });
+  screen.battleHostileShots=p.projectiles.filter(o=>o.team==='enemy');
+  screen.bullets=p.projectiles.filter(o=>o.team==='ally').map(o=>({...o,dx:o.dx,d:0,g:p.squad.weapon==='bweapon:shotgun'?'s':p.squad.weapon==='bweapon:marksman'?'m':undefined}));
+  // Keep the dead boss position during the existing result animation.
+  screen.boss=p.boss?{def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
+    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,hitT:-9}:
+    p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
+  screen.newTelegraphs=p.telegraphs;
+  screen.battleBodies=p.bodies;
+  screen.battleRadius=p.squad.radius;
+  screen.battlePhase=p.boss?.phase??null;
+  if (screen.raid?.facilities) for(const f of screen.raid.facilities) {
+    const live=p.facilities.find(x=>tail(x.def)===f.id);
+    if(live)Object.assign(f,{state:live.state,hp:live.dur,maxHp:live.durMax,contribution:live.contribution});
+  }
+  if (screen.mode==='raid'&&screen.boss) screen.boss.t=(oldBoss?.t??0)+(events&&oldPhase==='arena'?DT:0);
+  screen.stats.kills=p.kills;
+  const {spPk,kb,down:_,...activity}=p.activity;
+  Object.assign(screen.stats,activity,{kb:{...kb},spPk:Object.fromEntries(Object.entries(spPk).map(([id,lv])=>[tail(id),lv]))});
+  screen.stats.lost=p.ledger.lost;screen.stats.healed=p.ledger.healed;screen.stats.gained=p.ledger.gained;
+  screen.stats.lostBy=p.losses;
+  screen.stats.coins=p.rewards.reduce((n,r)=>{const x=session.rewardInfo(r.key);return n+(x?.type==='coin'?x.v:x?.type==='lucky'&&x.size===1&&r.claimed?13:0);},0);
+  if(p.hero)screen.stats.heroUses=p.hero.uses;
+  const ev=[];
+  if(events){
+    if(oldPhase==='run'&&p.phase==='arena'&&screen.boss)ev.push({t:'boss',x:screen.boss.x,z:screen.boss.z});
+    if(!['won','lost'].includes(oldPhase)&&p.phase==='won'&&screen.boss)ev.push({t:'bossDead',x:screen.boss.x,z:screen.boss.z});
+    if(oldPhase!=='lost'&&p.phase==='lost')ev.push({t:'lose'});
+    const seenShots=new Set(oldBullets.map(b=>b.id));
+    if(screen.bullets.some(b=>!seenShots.has(b.id)))ev.push({t:'shot'});
+    for(const c of session.cues()) {
+      if(c.kind==='gate'){
+        const row=screen.rows[c.row], cell=row?.cells[c.cell];
+        if(cell)ev.push({t:'gate',row:row.id,cell:c.cell,op:c.op,v:c.value,before:c.before,after:c.n,
+          x:(cell.x0+cell.x1)/2,z:c.z});
+        if(c.n===0)screen.cause='gate';
+      } else if(c.kind==='gateFlip'){
+        const row=screen.rows[c.row],cell=row?.cells[c.cell];
+        if(cell)ev.push({t:'flip',row:row.id,v:c.value,cap:c.cap,x:(cell.x0+cell.x1)/2,x0:cell.x0,x1:cell.x1,z:c.z});
+      } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){
+        const id=tail(c.def);
+        ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z});
+      } else if(c.kind==='loss'&&c.amount){
+        ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
+        if(!q.n)screen.cause=c.cause;
+      } else if(c.kind==='allied'&&c.what==='skill'&&c.ok&&screen.hero)ev.push({t:'heroCast',id:screen.hero.id,x:q.x,z:q.z});
+    }
+    for(const x of q.sp){
+      const old=oldSp.find(a=>a.id===x.id);
+      if(!old){ev.push({t:'spGet',k:x.k,x:q.x,z:q.z});}
+      else if(old.lv<x.lv){ev.push({t:'spUp',k:x.k,lv:x.lv,x:q.x,z:q.z});}
+    }
+  }
+  const end=session.result();
+  if(end) {
+    const settle=session.settlementFacts();
+    if(settle)screen.stats.kills=settle.kills;
+    for(const [role,amounts] of Object.entries(end.contributions.byRole))
+      screen.stats.dmg[role]=Object.values(amounts).reduce((a,b)=>a+b,0);
+  }
+  screen.ev=ev;
+  return screen;
+}

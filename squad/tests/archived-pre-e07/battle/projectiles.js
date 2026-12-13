@@ -1,7 +1,7 @@
 import {allocateBattleId} from './state.js';
-import {clamp, overlap} from '../kernel/math.js';
-import {DT} from '../kernel/contracts.js';
-import {rand} from '../kernel/rng.js';
+import {clamp, overlap} from '../../../assets/kernel/math.js';
+import {DT} from '../../../assets/kernel/contracts.js';
+import {rand} from '../../../assets/kernel/rng.js';
 import {runBattleSlot,runActionSlot,hasBattleSlot,commandAmount,turnContext} from './turn-context.js';
 
 // B02 rule execution. Bound once at the composition root; no reverse import into core.

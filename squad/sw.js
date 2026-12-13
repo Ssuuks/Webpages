@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.101.3';
+const VERSION = 'squad-v2.102.0';
 /* 게임이 불러오는 모든 파일 — tests/run.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
@@ -14,13 +14,29 @@ const SHELL = [
   './assets/catalog/battle-growth.js',
   './assets/catalog/battle-variants.js',
   './assets/battle/product.js',
+  './assets/battle/campaign-session.js',
+  './assets/battle/campaign-view.js',
+  './assets/battle/raid-session.js',
+  './assets/battle/endless-product.js', './assets/battle/endless-session.js',
+  './assets/battle/endless-ledger.js', './assets/battle/endless-loadout.js',
+  './assets/battle/telegraph-view.js',
+  './assets/battle/runtime.js',
+  './assets/battle/squad.js',
+  './assets/battle/forces.js',
+  './assets/battle/foes.js',
+  './assets/battle/field.js',
+  './assets/battle/facilities.js',
+  './assets/battle/content.js',
+  './assets/battle/projection.js',
+  './assets/battle/targeting.js',
+  './assets/battle/l2/engine.js',
+  './assets/battle/l2/contracts.js',
+  './assets/battle/l2/geometry.js',
   './assets/persistence/envelope.js', './assets/persistence/repository.js', './assets/persistence/idb.js',
   './assets/kernel/hash.js', './assets/kernel/rng.js', './assets/kernel/math.js', './assets/kernel/contracts.js',
-  './assets/battle/geometry.js', './assets/battle/terrain.js', './assets/battle/motion.js', './assets/battle/state.js', './assets/battle/slots.js', './assets/battle/step.js', './assets/battle/turn-context.js',
-  './assets/battle/kits.js', './assets/battle/kit-loadout.js',
-  './assets/battle/opponents.js',
-  './assets/battle/hazards.js', './assets/battle/gate.js',
-  './assets/battle/projectiles.js', './assets/catalog/combat-data.js', './assets/catalog/combat-tuning.js',
+  './assets/battle/geometry.js', './assets/battle/terrain.js', './assets/battle/motion.js',
+  './assets/battle/gate.js',
+  './assets/catalog/combat-tuning.js',
   './assets/pix/art.js', './assets/pix/raster.js', './assets/pix/atlas.js', './assets/pix/font.js', './assets/pix/ground.js',
   './assets/pix/heroines.js', './assets/pix/foes.js', './assets/pix/biomes.js', './assets/pix/bosses.js', './assets/pix/boss-direct.js', './assets/pix/pets.js', './assets/pix/obstacles.js', './assets/pix/town.js',
   './assets/audio.js', './assets/music.js', './assets/store.js', './assets/brstate.js', './assets/br.js', './assets/save.js', './assets/roster.js', './assets/caltable.js', './assets/cyctable.js', './assets/insight.js', './assets/patch.js', './assets/playlog.js', './assets/town.js', './assets/townview.js', './assets/decoview.js', './assets/townworld.js', './assets/townart.js', './assets/pix/townprops.js', './assets/mates.js', './assets/matesview.js', './assets/story.js', './assets/chronicle.js', './assets/storyview.js', './assets/guard.js', './assets/raidview.js', './assets/raidtable.js', './assets/defense.js', './assets/facilities.js', './assets/fortview.js', './assets/village.js', './assets/bond.js', './assets/deco.js', './assets/send.js', './assets/town/atlas.webp',
@@ -38,7 +54,6 @@ const TOWN_PLATES = new Set([
 ].map((path) => new URL(path, self.registration.scope).href));
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const plateLoads = new Map();
-
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).catch(() => {}));
   self.skipWaiting();
@@ -65,7 +80,6 @@ self.addEventListener('fetch', (e) => {
     .then((r) => r || (req.mode === 'navigate' ? caches.match('./index.html') : null))
     .then((r) => r || Response.error())));
 });
-
 async function townPlate(url) {
   let load = plateLoads.get(url);
   if (!load) {

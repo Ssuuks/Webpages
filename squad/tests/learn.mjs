@@ -1,7 +1,7 @@
 /* 72절 — 캠페인 2회차가 무한모드(개편 판)를 가르친다: 배울 것 표(roster.LEARN) · 저장의 '배운 것'(store.learnedOf) · 무한모드에는 배운 것만(B1) */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as C from '../assets/core.js';
+import * as C from './archived-pre-e07/core.js';
 import * as S from '../assets/store.js';
 import * as R from '../assets/roster.js';
 import { makeBot } from './bots.mjs';

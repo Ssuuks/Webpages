@@ -10,7 +10,7 @@ import { syncRaid } from '../assets/guard.js';
 import { joinByProgress } from '../assets/mates.js';
 import { heroesEarned } from '../assets/roster.js';
 import { SCENES } from '../assets/story.js';
-import { SIM } from '../assets/core.js';
+import { SIM } from './archived-pre-e07/core.js';
 
 let chromium;
 try { ({ chromium } = await import('playwright')); }
@@ -52,7 +52,7 @@ function playedSave({ maxL, plays, stars }) {
 }
 
 
-import { FACILITY_IDS } from '../assets/facilities.js';
+import { FACILITY_IDS } from './archived-pre-e07/facilities.js';
 import { FAC, facCost, facSlots, facCount } from '../assets/defense.js';
 import { raidDue, raidReward, BLUEPRINTS } from '../assets/guard.js';
 

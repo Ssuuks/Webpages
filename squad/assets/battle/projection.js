@@ -1,3 +1,4 @@
+import {radiusOf} from './squad.js';
 // CD-E04 BP (minimal) — read-only projection: bodies (world sub-circles from L2 queries), telegraphs (the same ability
 // data the resolution uses), projectiles, squad, hero button and tick cues (CD-E03 §6.12-9). Derived every call,
 // never saved, never written back, no RNG. Formation tiers/shot looks/muzzle timing are E07 (§6.15-4/5).
@@ -24,28 +25,50 @@ function fieldTelegraphs(st, ctxDef) {
   for (const p of st.field.props) if (p.trig) out.push({ source: 'hazard', kind: 'trigger', x: p.trig.x, z: p.trig.z, ox: p.trig.x, oz: p.trig.z, at: p.trig.at, ability: ctxDef(p.def).trigger.ability });
   return out;
 }
-export function buildView(st, l2, content) {
+export function buildView(st, l2, content, start) {
   const bodies = [];
   for (const id of l2.ids()) {
     const e = l2.entity(id), reg = st.registry[id];
-    if (!e.hittable) continue;
+    if (!e.alive || !e.hittable) continue;
     const circles = e.circles ? e.circles.map(c => ({ x: e.x + c.x, z: e.z + c.z, r: c.r })) : [{ x: e.x, z: e.z, r: e.r }];
     bodies.push({ id, role: reg ? reg.role : null, team: e.team, hp: e.hp, maxHp: e.maxHp, circles });
   }
-  const b = st.foes.boss, def = id => content.battle.require(id.slice(0, id.indexOf(':')), id).data;
+  const b = st.foes.boss, be=b&&l2.entity(b.l2), def = id => content.battle.require(id.slice(0, id.indexOf(':')), id).data;
   const sq = st.squad, hero = st.forces.hero;
   return deepFreeze({
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
-    squad: { x: sq.x, z: sq.z, shots: st.forces.body ? st.forces.body.tier : null },
+    endT: st.clock.endT, cause: st.clock.cause,
+    squad: { x:sq.x,z:sq.z,vx:sq.vx,pool:sq.pool,radius:radiusOf(sq.n),
+      shots:st.forces.body?.tier??0, weapon:st.forces.body?.weapon??null,
+      specials:sq.sp.map(x=>({...x})) },
+    field: { row:st.field.row, props:st.field.props.flatMap(p=>{
+      const e=l2.entity(p.l2);
+      return e?.alive&&!p.bit?[{id:p.id,def:p.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,
+        halfX:def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable}]:[];
+    }) },
+    foes:st.foes.active.flatMap(f=>{
+      const e=l2.entity(f.l2);
+      return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed}]:[];
+    }),
+    activity:{...st.stats.activity,spPk:{...st.stats.activity.spPk},down:{...st.stats.activity.down},spawned:start,
+      kb:Object.fromEntries(Object.entries(st.stats.kills).map(([role,defs])=>[role,Object.entries(defs).reduce((n,[id,count])=>n+(id.startsWith('bfoe:')?count:0),0)]).filter(([,n])=>n>0))},
+    losses:Object.fromEntries(Object.entries(sq.ledger.byCause).map(([k,x])=>[k,x.lost])),
+    kills:Object.values(st.stats.kills).reduce((sum,row)=>sum+Object.entries(row).reduce((n,[id,count])=>n+(id.startsWith('bfoe:')?count:0),0),0),
+    ledger:{lost:sq.ledger.lost,healed:sq.ledger.healed,gained:sq.ledger.gained},
+    rewards:(st.stats.rewards??[]).map(x=>({...x})),
     bodies,
     telegraphs: [...(b ? b.tele.map(t => telegraphShape(content, t)) : []), ...fieldTelegraphs(st, def).map(t => telegraphShape(content, t))],
-    facilities: st.raidFac.list.map((f, index) => ({ index, def: f.def, x: f.x, z: f.z, state: f.state, dur: f.dur, durMax: f.durMax })),
+    facilities: st.raidFac.list.map((f, index) => ({ index, def: f.def, x: f.x, z: f.z, state: f.state, dur: f.dur, durMax:f.durMax,level:f.lv,contribution:{damage:f.c.damage,absorbed:f.c.absorbed,returned:f.c.healed,activations:f.c.acts} })),
     gates: st.field.gates.map(g => ({ id: g.id, row: g.row, cell: g.cell, value: g.v })),
     // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).
     drain: { ...st.field.drain },
-    boss: b && !b.down ? { phase: b.phase, staggerUntil: b.stun > st.clock.t ? b.stun : null } : null,
-    projectiles: l2.projectiles().map(p => ({ id: p.id, act: p.act, x: p.x, z: p.z, dx: p.dx, dz: p.dz })),
-    hero: hero ? { charge: hero.charge, cd: hero.cd } : null,
+    boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
+    projectiles:l2.projectiles().map(p=>{
+      const src=st.registry[p.src]??st.tombstones[p.src];
+      const team=l2.entity(p.src)?.team??(['foe','boss','prop','zone'].includes(src?.kind)?'enemy':'ally');
+      return {id:p.id,act:p.act,x:p.x,z:p.z,dx:p.dx,dz:p.dz,team,ability:p.ab,source:src?.kind??null};
+    }),
+    hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses} : null,
     offer: st.mode.offer ? { id: st.mode.offer.id, choices: st.mode.offer.choices.length } : null,
   });
 }

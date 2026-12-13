@@ -28,11 +28,11 @@ const attackOf = (ctx, f) => finiteProduct([ctx.def(f.def).attack * powerScale(f
 /** Creation: one record per loadout entry {def, x, z, level?, active?}. durMax = dur.value (x squad start N for
  *  'troops') x durScale(lv) x facility.dur (whole, at least 1 when the facility has durability). */
 export function spawnFacilities(ctx) {
-  const start = ctx.def(ctx.cfg.squad).start, t = ctx.st.clock.t;
+  const start = ctx.sqDef.start, t = ctx.st.clock.t;
   ctx.cfg.loadout.facilities.forEach(e => {
     const d = ctx.def(e.def), lv = e.level ?? 1, k = kindOf(d), b = d.behavior ?? {};
     const raw = d.dur ? d.dur.value * (d.dur.per === 'troops' ? start : 1) * durScale(lv) * finiteProduct(ctx.at('facility.dur').map(c => c.v), 100) : 0;
-    const durMax = d.dur ? Math.max(1, Math.round(raw)) : 0;
+    const durMax = e.durability ?? (d.dur ? Math.max(1, Math.round(raw)) : 0);
     const f = { id: ctx.newId(), def: e.def, l2: null, x: e.x, z: e.z, lv, state: e.active === false ? 'INACTIVE' : 'READY', dur: durMax, durMax, atk: 0,
       next: k === 'supply' || (k === 'restore' && b.every !== undefined) ? t + (b.every ?? 0) : null, used: false,
       budget: k === 'restore' && b.budget !== undefined ? Math.ceil(b.budget * start * powerScale(lv)) : null,
@@ -116,7 +116,7 @@ export function runFacilities(ctx, q) {
  *  once, when N <= ceil(start x below); infirmary (every): each period within its budget. want = min(ceil(frac x start x
  *  powerScale), eligible, budget); the eligible ledger and the budget lose exactly what was healed (cap / wipe aware). */
 export function restoreTick(ctx, gain) {
-  const rf = ctx.st.raidFac, sq = ctx.st.squad, start = ctx.def(ctx.cfg.squad).start, t = ctx.st.clock.t, out = [];
+  const rf = ctx.st.raidFac, sq = ctx.st.squad, start = ctx.sqDef.start, t = ctx.st.clock.t, out = [];
   for (const f of rf.list) {
     if (f.state !== 'READY') continue;
     const d = ctx.def(f.def);

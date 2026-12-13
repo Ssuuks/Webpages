@@ -1,0 +1,54 @@
+// CD-E07 B4. Raid/repair generation and the permanent ledger remain G03/M03-owned.
+// The old initializer supplies resolved layout, wave scale, consumables and roster only.
+import {createBattle} from './runtime.js';
+import {productRequiredAhead,bossGrade} from './product.js';
+import {projectCampaignStage} from './campaign-session.js';
+import {DT} from '../kernel/contracts.js';
+import {MAX_N} from './geometry.js';
+
+export function createRaidSession({content,level,screen,runId,biome,bossGap,armorPerLevel}) {
+  const front=screen.raid.front;
+  const layout=screen.raid.facilities??[];
+  const facilities=layout.map(f=>({def:'bfacility:'+f.id,x:f.x,z:f.z,level:f.level,active:f.active}));
+  if(screen.raid.wall&&!facilities.some(f=>f.def==='bfacility:barricade')){
+    facilities.push({def:'bfacility:barricade',x:0,z:-2,level:1,active:true,durability:screen.raid.wall});
+  }
+  const source={...level,rows:screen.rows,props:screen.props,foes:front?
+    front.pending.map(w=>({...w.foe,at:w.at})):screen.foes,
+    speed:front?0:level.speed,arenaZ:front?undefined:level.arenaZ,saws:screen.saws};
+  if(front)for(const k of ['pads','divs','lanes','winds','fires','rocks','mines'])delete source[k];
+  const {stage,rewards}=projectCampaignStage(content,source);
+  if(front)delete stage.arenaZ;
+  stage.window.ahead=productRequiredAhead(content,stage,{facilityMaxZ:Math.max(0,...facilities.map(f=>f.z))});
+  const boss='bboss:'+biome, arena={kind:'enterArena',boss,dz:bossGap,hp:screen.bossHp,speed:level.params.bossWalk};
+  content.battle.require('bboss',boss);
+  const start=screen.squad.n, hero=screen.hero?'bhero:'+screen.hero.id:undefined;
+  const specials=screen.squad.sp.map(f=>'bspecial:'+f.k);
+  const config={runId,seed:level.seed>>>0,squad:'bsquad:main',stage,
+    mode:{win:'boss',kind:screen.raid.fix?'repair':'defense',level:level.L,cycle:screen.raid.c,grade:bossGrade(level.tag)},
+    initial:{troops:start,cap:MAX_N,attackMul:1+.05*screen.fireLv,lossMul:1/(1+armorPerLevel*screen.raid.armor),
+      ...(hero?{heroCharge:35}:{})},
+    loadout:{specialCap:3,specials,specialLevels:Object.fromEntries(screen.squad.sp.map(f=>['bspecial:'+f.k,f.lv])),facilities,
+      kitMode:'defense',referenceTroops:start,...(hero?{hero,kitLevels:{[hero]:screen.hero.lv}}:{})}};
+  const b=createBattle({config,content,ports:{onFact(f,live){
+    if(['won','lost','aborted'].includes(live.phase))return [];
+    if(f.kind==='segmentEnd')return [arena];
+    if(f.kind!=='rewardEarned')return [];
+    const r=rewards[f.receipt.key];
+    const commands=r?.type==='men'?[{kind:'grantTroops',n:r.v,why:'crate'}]:
+      r?.type==='unit'?[{kind:'addSpecial',special:'bspecial:'+r.k}]:[];
+    return commands.length?[{kind:'claimReward',id:f.receipt.id,commands}]:[];
+  }}});
+  const equip=b.command({kind:'setMods',add:[{src:'raid:launch',mod:'bmod:ally-saw-special-guard'}]});
+  if(!equip.ok)throw new Error('Raid loadout: '+equip.reason);
+  return Object.freeze({view:b.view,facts:b.facts,result:b.result,cues:b.cues,settlementFacts:()=>null,
+    rewardInfo:key=>rewards[key]?Object.freeze({...rewards[key]}):null,
+    step(input){
+      const f=b.facts();
+      if(front&&f.phase==='run'&&f.tick*DT>=front.bossAt){
+        const r=b.command(arena);if(!r.ok)throw new Error('Raid arena: '+r.reason);
+      }
+      return b.step(input);
+    },
+  });
+}
