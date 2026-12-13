@@ -585,6 +585,7 @@ const NATIVE_QUEST_METRIC = {
   drums: n=>`드럼통 ${n}개 이상 파괴`,
   walls: n=>`벽·문·셔터 ${n}개 이상 파괴`,
   specialUp: n=>`특수병 ${n}회 이상 강화`,
+  rocketCrates: ()=> '로켓병 상자를 열고 승리',
   healed: n=>`잃은 병력 ${n}명 이상 회복`,
   companionBossDamage: ()=> '대장 또는 지원 동료가 우두머리에게 피해 주기',
   gateGain: n=>`게이트로 병력 ${n}명 이상 늘리기`,
