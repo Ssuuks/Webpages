@@ -5,6 +5,7 @@ import {prepareSummon} from '../domain/roster.js';
 import {planCampaignSettlement,planEndlessSettlement,planEnding} from '../domain/settlement.js';
 import {WALLET_IDS as W} from '../catalog/wallet-data.js';
 import {rosterFactsOf} from './owners.js';
+import {defaults} from '../store.js';
 import {walletPort,SUPPLY_EMPTY} from './game.js';
 
 /** UI-admissible owner commands (owner → command types). */
@@ -24,7 +25,7 @@ const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 const reject=code=>({ok:false,code});
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const SETTINGS_KEYS=new Set(['sound','vibe','low','hint','music','bot','fps','left']);
+const SETTINGS_KEYS=new Set(Object.keys(defaults().set));
 const CODEX_KINDS=new Set(['foe','unit','hero','biome']);
 const uint32=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 

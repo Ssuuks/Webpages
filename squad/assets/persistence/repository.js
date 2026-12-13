@@ -282,6 +282,18 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
       return current ? { ok: true, token: saveToken(current), readOnly: current.writerId !== writerId }
         : fail('missing');
     }),
+    // A01 "start over": a fresh lineage; the discarded save stays exportable
+    // as the previous backup (explicit confirmation, current writer only).
+    startOver: safely(async (token, game, { signal, confirm } = {}) => {
+      check(confirm === 'discard-current-progress', 'confirmation-required');
+      game = copy(game); check(record(game));
+      token = copy(token ?? null);
+      const current = await get();
+      if (!current) return fail('missing');
+      if (!same(token, current) || current.writerId !== writerId) return stale(current);
+      return write(current, { game, active: null, receipts: [], commands: [], lineage: newLineage(),
+        writerEpoch: nextCounter(current.writerEpoch) }, signal, true);
+    }),
     reset: safely(async (token, game, { signal } = {}) => {
       game = copy(game); check(record(game));
       token = copy(token ?? null);

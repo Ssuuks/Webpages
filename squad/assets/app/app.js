@@ -29,7 +29,7 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
   identity??=await appIdentity();
   const repo=createRepository({adapter,identity,writerId});
   let env=null,token=null,game=null,view=null;
-  let status='booting',code=null,readOnly=true,fresh=false;
+  let status='booting',code=null,readOnly=true,fresh=false,saveFault=null;
   const listeners=new Set();
   let chain=Promise.resolve();
   const queue=fn=>{const p=chain.then(fn,fn);chain=p.catch(()=>{});return p;};
@@ -46,6 +46,8 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     else if(r.code==='missing'){env=null;token=null;game=freezeGame(createGame(catalog));fresh=true;status='ready';readOnly=false;rebuild();}
     else if(DAMAGED_CODES.includes(r.code)){status='damaged';code=r.code;}
     else {status='unavailable';code=r.code;}
+    // A damaged/unavailable slot still renders (read-only) from a fresh model.
+    if(status!=='ready')game??=freezeGame(createGame(catalog)),rebuild();
     emit(why);
     return r;
   }
@@ -98,7 +100,7 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     return r;
   }
   function published(r,candidate,events,receiptId,run){
-    env=r.envelope;token=r.token;game=candidate;readOnly=false;rebuild();
+    env=r.envelope;token=r.token;game=candidate;readOnly=false;saveFault=null;rebuild();
     broadcast('commit');
     if(telemetry)try{
       telemetry.publishCommitted({committed:true,lineage:env.lineage,revision:env.revision,receiptId,at:clock(),
@@ -109,7 +111,7 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
   }
   async function failed(r){
     if(r.code==='stale-writer'){readOnly=true;await refresh('stale');}
-    else emit('save-failed',{code:r.code});
+    else {saveFault=r.code;emit('save-failed',{code:r.code});}
     return {ok:false,code:r.code};
   }
   const guard=()=>status!=='ready'?{ok:false,code:status==='damaged'?'damaged':'unavailable'}
@@ -174,6 +176,8 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     get code(){return code;},
     get readOnly(){return readOnly;},
     get fresh(){return fresh;},
+    /** last storage failure code since the last successful commit (quota, permission, ...) */
+    get saveFault(){return saveFault;},
     get durable(){return adapter.durable!==false;},
     get writerId(){return writerId;},
     get revision(){return env?.revision??-1;},
@@ -237,6 +241,16 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
         const r=await repo.replaceFromBackup(text,env?token:null,{confirm});
         if(r.ok){adopt(r);broadcast('commit');emit('restore');}
         return r.ok?{ok:true}:r;
+      });
+    },
+    /** explicit start over: new lineage, prior save kept as the previous backup */
+    startOver({confirm}={}){
+      return queue(async()=>{
+        if(!env){game=freezeGame(createGame(catalog));rebuild();emit('restore');return {ok:true};}
+        if(readOnly)return {ok:false,code:'read-only'};
+        const r=await repo.startOver(token,createGame(catalog),{confirm});
+        if(r.ok){adopt(r);broadcast('commit');emit('restore');return {ok:true};}
+        return failed(r);
       });
     },
     exportRaw:()=>queue(()=>repo.exportRaw()),

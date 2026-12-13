@@ -177,3 +177,25 @@ test('run.discard drops an unrestorable checkpoint without payment',async()=>{
   ok(await app.dispatch({type:'run.discard',runId:'r8',source:'campaign'}));
   assert.equal(app.active(),null);assert.equal(app.hasReceipt('r8','campaign'),false);
 });
+
+test('start over: confirmation required, then a fresh game on a new lineage',async()=>{
+  const app=await boot();ok(await earn(app,'r9'));
+  const before=app.lineage;
+  assert.equal((await app.startOver()).code,'confirmation-required');
+  ok(await app.startOver({confirm:'discard-current-progress'}));
+  assert.equal(coins(app),0);assert.notEqual(app.lineage,before);assert.equal(app.hasReceipt('r9','campaign'),false);
+});
+
+test('backup code: round trip, typo and legacy codes are rejected with a reason',async()=>{
+  const {encodeBackupCode,decodeBackupCode,peekBackup}=await import('../../assets/app/backup.js');
+  const app=await boot();ok(await earn(app,'r10'));
+  const text=ok(await app.exportBackup()).backup;
+  const code=await encodeBackupCode(text);
+  assert.match(code,/^SQD[23]\./);
+  assert.equal(await decodeBackupCode(code),text);
+  assert.equal(peekBackup(text).lineage,app.lineage);
+  const bad=code.slice(0,10)+(code[10]==='A'?'B':'A')+code.slice(11);
+  await assert.rejects(decodeBackupCode(bad),e=>e.code==='checksum');
+  await assert.rejects(decodeBackupCode('SQD1.abc.def'),e=>e.code==='legacy-code');
+  await assert.rejects(decodeBackupCode('hello'),e=>e.code==='shape');
+});

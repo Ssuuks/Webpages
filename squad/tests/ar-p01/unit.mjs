@@ -258,3 +258,15 @@ test('A01 device move: another lineage replaces only with confirmation; same lin
   assert.equal(JSON.parse(prev.backup).envelope.game.coins,99);
   code(await d.replaceFromBackup(moved,r.token,{confirm:'discard-current-progress'}),'same-lineage');
 });
+
+test('A01 start over: explicit confirmation, new lineage, receipts and active cleared, stale token refused', async () => {
+  const f=fixture(), r=f.repo('one');
+  const x=await begin(r);
+  code(await r.startOver(x.token,{coins:0}),'confirmation-required');
+  code(await r.startOver(null,{coins:0},{confirm:'discard-current-progress'}),'stale-writer');
+  const y=await r.startOver(x.token,{coins:0},{confirm:'discard-current-progress'});
+  assert.equal(y.ok,true); assert.equal(y.envelope.active,null); assert.deepEqual(y.envelope.receipts,[]);
+  assert.notEqual(y.envelope.lineage,x.envelope.lineage);
+  assert.ok(y.envelope.writerEpoch>x.envelope.writerEpoch);
+  code(await r.startOver(x.token,{coins:0},{confirm:'discard-current-progress'}),'stale-writer');
+});
