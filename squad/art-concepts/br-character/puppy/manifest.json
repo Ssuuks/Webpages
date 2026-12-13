@@ -149,7 +149,7 @@
       "subjectId": "puppy",
       "role": "representative-fullbody-clean-derivative",
       "file": "puppy-fullbody-v04-transparent.png",
-      "status": "CANDIDATE",
+      "status": "ADOPTED",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -194,9 +194,12 @@
           "outside10pxMax": 0
         },
         "visual": "웨이브/리본 정리, 동전·입장권·표정 유지; 기존 후광 제거. 원본/흰색/검정/회색/고채도 청색 합성 검사. ImageGen 파생으로 픽셀 동일하지 않음.",
-        "userApproval": "PENDING",
-        "productDisplay": "NOT_TESTED"
-      }
+        "userApproval": "APPROVED",
+        "productDisplay": "NOT_TESTED",
+        "approvalDate": "2026-12-14",
+        "approvalScope": "사용자 결정: 투명 마스터 완성, 후속 제작 기본 입력으로 채택. 제품 납품/표시 승인 아님."
+      },
+      "defaultGenerationReference": true
     }
   ],
   "palette": {

@@ -103,7 +103,7 @@
       "subjectId": "eutteum",
       "role": "representative-fullbody-clean-derivative",
       "file": "eutteum-fullbody-v07-transparent.png",
-      "status": "CANDIDATE",
+      "status": "ADOPTED",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -148,15 +148,18 @@
           "outside10pxMax": 0
         },
         "visual": "포니테일 및 비대칭 실험복 보존. 재시도 후광으로 불합격; 첫 결과 본체 잘림 없음 확대 확인, 24px 좌우/36px 상하 투명 캔버스 확장(리샘플링·픽셀 수정 없음). 원본/흰색/검정/회색/고채도 청색 합성 검사. ImageGen 파생으로 픽셀 동일하지 않음.",
-        "userApproval": "PENDING",
-        "productDisplay": "NOT_TESTED"
+        "userApproval": "APPROVED",
+        "productDisplay": "NOT_TESTED",
+        "approvalDate": "2026-12-14",
+        "approvalScope": "사용자 결정: 투명 마스터 완성, 후속 제작 기본 입력으로 채택. 제품 납품/표시 승인 아님."
       },
       "canvasPadding": [
         24,
         36,
         24,
         36
-      ]
+      ],
+      "defaultGenerationReference": true
     }
   ],
   "review": {

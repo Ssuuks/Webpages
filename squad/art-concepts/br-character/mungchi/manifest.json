@@ -41,7 +41,7 @@
         "subjectId": "mungchi",
         "role": "representative-fullbody-clean-derivative",
         "file": "mungchi-hero-v07-transparent.png",
-        "status": "CANDIDATE",
+        "status": "ADOPTED",
         "referenceOnly": true,
         "assetKeys": [],
         "dimensions": [
@@ -86,10 +86,13 @@
             "outside10pxMax": 0
           },
           "visual": "스카프 흐름/확성기/코트 보존 및 잔머리 정리; 미세 얼굴·스카프 주름 차이. 원본/흰색/검정/회색/고채도 청색 합성 검사. ImageGen 파생으로 픽셀 동일하지 않음.",
-          "userApproval": "PENDING",
-          "productDisplay": "NOT_TESTED"
+          "userApproval": "APPROVED",
+          "productDisplay": "NOT_TESTED",
+          "approvalDate": "2026-12-14",
+          "approvalScope": "사용자 결정: 투명 마스터 완성, 후속 제작 기본 입력으로 채택. 제품 납품/표시 승인 아님."
         },
-        "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png"
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+        "defaultGenerationReference": true
       }
     ],
     "portrait": {
