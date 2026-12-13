@@ -279,6 +279,7 @@ async function storyHarness(t, failAt) {
   const element=()=>({hidden:true,dataset:{},style:{},classList:{toggle(){},remove(){}},
     appendChild(){},append(){},removeAttribute(){},addEventListener(type,fn){this[type]=fn;}});
   const el=id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);};
+  el('storySkip').hidden=false; // real HTML shows the skip button initially
   const prior=Object.getOwnPropertyDescriptor(globalThis,'document');
   Object.defineProperty(globalThis,'document',{configurable:true,value:{
     getElementById:el,createElement:element,addEventListener(){}}});
