@@ -11,7 +11,7 @@
 - endlessOptionsFromRoster(M02, admission): 시작/화력/영웅·지원·탄종(소유 cure, 엔진 execute)·총·공명·최종 강화/시작 방호. 승인된 admission은 실제 보급 적용 start, 전체 판내 탄 후보(기본 AMMO_IDS2)와 별 권리, 유물/학습/해금 제공. 영구 M02 소비 연결은 A01, 상세 kit/stat/cooldown/coinPct는 A01/AR-EQ; 기존 실제 제품 경로 불변.
 
 ## FUT 의사결정 (사용자 승인)
-- G02-FUT-REVIVE: 공통 loss.revive 확장 승인. 기존 정수 목표/문턱 호환; 기준 runStart/segmentStart/segmentFloor/segmentPeak/runPeak/current/recoverable, fixed/ratio target/add/deficit, 독립 threshold basis/ratio 및 lt/lte, minTroops, 명부 한도 선택. 임의 수식 없음. 실제 구간 시작/최대 병력은 BR checkpoint, 바닥선은 G02 StageSpec에서 주입; 첫 구간은 실제 시작 병력 fallback. beginSegment만 초기화, arena/reload 불변. 명부 우선 소진/특수병 사망·중복 사용·기존 순서 유지; 산술 게이트는 기존 별도 경계. 불굴 100%/출격 1회, 마지막 응급 50%/구간 1회, 수혈 1명 이상 및 시작 병력 50% 미만에서 부족분 30%/구간 1회(명부 한도). 수치는 CD-BAL provisional, 사용자 승인 없이 최종 조정하지 않음.
+- G02-FUT-REVIVE: 공통 loss.revive 확장 승인. 기존 정수 목표/문턱 호환; 기준 runStart/segmentStart/segmentFloor/segmentPeak/runPeak/current/recoverable, fixed/ratio target/add/deficit, 독립 threshold basis/ratio 및 lt/lte, minTroops, 명부 한도 선택. 임의 수식 없음. 실제 구간 시작/최대 병력은 BR checkpoint, 바닥선은 G02 StageSpec에서 주입; 첫 구간은 실제 시작 병력 fallback. beginSegment만 초기화, arena/reload 불변. 명부 우선 소진/특수병 사망·중복 사용·기존 순서 유지; 산술 게이트는 기존 별도 경계. 불굴 100%/출격 1회, 마지막 응급 50%/구간 1회, 수혈 1명 이상 및 시작 병력 50% 미만에서 부족분 30%/구간 1회(명부 한도). 수치는 catalog/combat-tuning.js RECOVERY_TUNING의 공유 정본, 카탈로그/roster 표시가 동일 값 참조. basis/method/threshold/uses는 battle-growth.js 데이터. CD-BAL provisional, 사용자 승인 없이 최종 조정하지 않음.
 - G02-FUT-RESONATOR: 사용자 결정 현행 유지·CD-BAL 이관 확정. 원천 증폭 미구현. 현행 12%/30%/1.5m/0.6초 유지.
 - 진격 북 drum, 폭약 배낭 charge, 사다리 ladder: ENDLESS_DEFERRED_RELICS/RELIC_CUT 유지. 기존 소유/해금 목록 삭제하지 않음, 현재 개편 판 신규 공급 제외. 이유: CD에서 기존 행동 원천·공급을 보류했으므로 효과를 임의 복원하면 승인 밖 전투/경로 변경. FOE §5.4: 기존 12행 인수, 신규 배치 미승인; ST-03R/SCENARIO→BR10/AP/U02.
 

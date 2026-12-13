@@ -45,3 +45,7 @@ export const AMMO_NUM = {
   acid: { acid: 0.03 },
   cure: { cure: 0.1 },
 };
+
+// G02-FUT-REVIVE: provisional balance inputs shared by catalog and roster descriptions.
+// The basis/method/threshold contracts live in battle-growth; these values can be tuned without engine changes.
+export const RECOVERY_TUNING=Object.freeze({supply:1,medic:.5,transfusion:.3,transfusionThreshold:.5});

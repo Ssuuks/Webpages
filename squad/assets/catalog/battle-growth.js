@@ -1,6 +1,7 @@
 // E06 D1. Only battle-executable contributions are registered here. Generation, eligibility,
 // permanent balances/costs and settlement remain external; see CD-E06-D1-RESULT.md.
 import {frozenTarget} from './battle-variants.js';
+import {RECOVERY_TUNING as RT} from './combat-tuning.js';
 const lv = f => Array.from({length:10}, (_, i) => f(i+1));
 const attack = (kind,value,src=['body']) => ({kind,value,src});
 const def = (product, effects, opts={}) => ({
@@ -39,9 +40,9 @@ export const l2=[
 // Order by modifier ID preserves wipe priority: medic revival, supply, then non-wipe transfusion.
 // Ratios/thresholds are provisional CD-BAL values, not engine constants.
 const recovery=[
-  ['spevo2:medic','segment',one('loss.revive',.5,{basis:'segmentFloor',below:0}),'bmod:growth-recovery-1-medic'],
-  ['supply:revive','run',one('loss.revive',1,{basis:'segmentFloor',below:0}),'bmod:growth-recovery-2-supply'],
-  ['enh:medic.legend','segment',one('loss.revive',.3,{basis:'segmentStart',method:'deficit',threshold:{basis:'segmentStart',ratio:.5,comparison:'lt'},minTroops:1,allowReinforcement:false}),'bmod:growth-recovery-3-transfusion'],
+  ['spevo2:medic','segment',one('loss.revive',RT.medic,{basis:'segmentFloor',below:0}),'bmod:growth-recovery-1-medic'],
+  ['supply:revive','run',one('loss.revive',RT.supply,{basis:'segmentFloor',below:0}),'bmod:growth-recovery-2-supply'],
+  ['enh:medic.legend','segment',one('loss.revive',RT.transfusion,{basis:'segmentStart',method:'deficit',threshold:{basis:'segmentStart',ratio:RT.transfusionThreshold,comparison:'lt'},minTroops:1,allowReinforcement:false}),'bmod:growth-recovery-3-transfusion'],
 ];
 export const scopedGrants=Object.freeze(Object.fromEntries([
   ...recovery.map(([id,scope,,mod])=>[id,Object.freeze({scope,mod})]),
@@ -84,7 +85,7 @@ export const descriptions = {
   'relic:cryo': `본대·공격 특수병이 빙결 상태의 적이나 보스에 적중하면 해당 공격 피해 ${pct(cryoPower)} 추가.`,
   'relic:powder': `본대·공격 특수병이 벽이나 장갑문을 파괴하면 주변에 공격력 ${pct(powder.power)} 피해.`,
   'relic:ap': `본대가 방패형 적·보스 또는 장갑문에 적중하면 해당 공격 피해 ${pct(armorPower)} 추가. 기존 상성은 유지됩니다.`,
-  'spevo2:medic': '구간당 1회, 전투 손실로 전멸 시 구간 바닥선의 50%까지 회복합니다(첫 구간은 시작 병력 기준).',
-  'supply:revive': '출격당 1회, 전투 손실로 전멸 시 구간 바닥선의 100%까지 회복합니다(첫 구간은 시작 병력 기준).',
-  'enh:medic.legend': '구간당 1회, 전투 손실 후 병력이 구간 시작의 50% 미만이고 1명 이상이면 부족분의 30%를 회복합니다(회복 명부 한도).',
+  'spevo2:medic': `구간당 1회, 전투 손실로 전멸 시 구간 바닥선의 ${pct(RT.medic)}까지 회복합니다(첫 구간은 시작 병력 기준).`,
+  'supply:revive': `출격당 1회, 전투 손실로 전멸 시 구간 바닥선의 ${pct(RT.supply)}까지 회복합니다(첫 구간은 시작 병력 기준).`,
+  'enh:medic.legend': `구간당 1회, 전투 손실 후 병력이 구간 시작의 ${pct(RT.transfusionThreshold)} 미만이고 1명 이상이면 부족분의 ${pct(RT.transfusion)}를 회복합니다(회복 명부 한도).`,
 };

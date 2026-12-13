@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {newEndless,buildSegment,segCoins,segInfo,relicFits,finishEndlessModePolicy,pickCard,rerollCards} from '../../assets/core.js';
+import {newEndless,buildSegment,segCoins,segInfo,segFloor,relicFits,finishEndlessModePolicy,pickCard,rerollCards} from '../../assets/core.js';
 import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {campaignBotInput} from '../../assets/battle/campaign-view.js';
@@ -40,7 +40,7 @@ test('G02 kill-time credit ledger: base, bonus, trim, parts and immutable termin
 });
 test('G02 actual offer pause, stale reroll/choose, restore and one run-only supply stamp',()=>{
   let p=expedition();for(let i=0;i<5000&&p.facts().phase==='run';i++)p.step(campaignBotInput(p.screen));
-  assert.equal(p.facts().phase,'arena');const arena=p.checkpoint();assert.equal(arena.mode.segment,1);
+  assert.equal(p.facts().phase,'arena');const arena=p.checkpoint();assert.equal(arena.mode.segment,1);assert.equal(arena.battle.squad.segmentStart,200);assert.equal(arena.battle.config.stage.recoveryFloor,undefined);
   const restoredArena=makeEndlessProduct({content,checkpoint:clone(arena),runId:'g02-test'});
   assert.deepEqual(restoredArena.checkpoint(),arena);assert.equal(restoredArena.checkpoint().mode.issued['supply:revive'],0);
   p=restoredArena;firstOffer(p);const before=p.checkpoint(),token=p.offerToken(),tick=p.facts().tick;
@@ -50,6 +50,8 @@ test('G02 actual offer pause, stale reroll/choose, restore and one run-only supp
   const q=makeEndlessProduct({content,checkpoint:clone(next),runId:'g02-test'});assert.equal(q.offerToken(),p.offerToken());
   assert.equal(q.choose(0,undefined,q.offerToken()),true);assert.equal(q.screen.endless.seg,2);assert.equal(q.screen.bossLedger.length,1);
   assert.equal(q.checkpoint().mode.issued['supply:revive'],0);assert.equal(before.mode.issued['supply:revive'],0);
+  const road=q.checkpoint();assert.equal(road.battle.squad.segmentStart,q.facts().n);assert.equal(road.battle.squad.segmentPeak,q.facts().n);assert.equal(road.battle.field.stage.recoveryFloor,segFloor(2));
+  const tampered=clone(road);tampered.battle.squad.segmentPeak=0;assert.throws(()=>makeEndlessProduct({content,checkpoint:tampered,runId:'g02-test'}));
   assert.equal(q.settlementFacts(),null);
   assert.equal(q.abort(),true);const f=q.settlementFacts();assert.equal(f.outcome,'aborted');assert.equal(f.bosses,1);assert.equal(f.bank,q.screen.endless.bank);
   const restored=makeEndlessProduct({content,checkpoint:clone(q.checkpoint()),runId:'g02-test'});
