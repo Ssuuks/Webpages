@@ -109,7 +109,21 @@ export function summarize(log, ver = '') {
   out.byMain = avg(end, (x) => { const e = Object.entries(x.dmg || {}).sort((a, b) => b[1] - a[1]); return e.length ? e[0][0] : ''; });
   // 39.10: 총 × 가장 높은 탄 효과 · 걸린 적 변이(기록 v2부터 — 판 하나에 변이가 여럿이면 그 각각에 센다)
   out.byBuild = avg(end, (x) => { const f = Object.entries(x.fx || {}).sort((a, b) => b[1] - a[1]); const g = (x.gun || '').split(':')[0]; return g && f.length ? `${g}+${f[0][0]}` : ''; });
-  { const m = new Map(); for (const x of end) for (const id of new Set((x.mut || []).map((r) => r[1]))) { const g = m.get(id) || { k: id, n: 0, b: 0 }; g.n++; g.b += x.bosses; m.set(id, g); } out.byMut = [...m.values()].map((g) => ({ k: g.k, n: g.n, bosses: r1(g.b / g.n) })).sort((a, b) => b.bosses - a.bosses); }
+  // fmt3 and older: observed [segment,id] rows. fmt4: G02 terminal
+  // mutation IDs, not invented segment numbers. The terminal list is authoritative
+  // when present (even empty); only absent lists fall back to observed legacy rows.
+  { const m = new Map();
+    for (const x of end) {
+      const ids = x.fmt >= 4 && Array.isArray(x.mutations)
+        ? x.mutations
+        : (Array.isArray(x.mut) ? x.mut.filter(Array.isArray).map(r => r[1]) : []);
+      for (const id of new Set(ids.filter(v => typeof v === 'string' && v.length))) {
+        const g = m.get(id) || { k: id, n: 0, b: 0 };
+        g.n++; g.b += x.bosses; m.set(id, g);
+      }
+    }
+    out.byMut = [...m.values()].map(g => ({ k: g.k, n: g.n, bosses: r1(g.b / g.n) })).sort((a, b) => b.bosses - a.bosses);
+  }
   const cnt = (rows, key) => { const m = {}; for (const x of rows) { const k = key(x); if (k) m[k] = (m[k] | 0) + 1; } return Object.entries(m).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n); };
   const dead = end.filter((x) => x.death);
   out.death = cnt(dead, (x) => (x.death.sub ? `${x.death.cause}:${x.death.sub}` : x.death.cause) + (x.death.arena ? '@boss' : ''));
