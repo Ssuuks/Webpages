@@ -13,7 +13,7 @@ import {
   load, save, wipe, normalize, probe, storageMode, runWasSettled, rememberRunSettlement, keepBackup, readBackup, UPGRADES, upgCost, totalStars, seen, SAVE_V,
   prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
-import { saveRun, loadRun, clearRun, encodeBackup, decodeBackup } from './save.js';
+import { saveRun, loadRun, clearRun, createRunWriter, encodeBackup, decodeBackup } from './save.js';
 import { PATCH } from './patch.js';
 import {createProductBattleContent} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
@@ -96,7 +96,13 @@ let slowUntil = 0;
 let slowScale = 1;
 let tutorial = false;   // 1레벨 첫 입력 전 느린 진행
 let resultShown = false;
-let finishPending = null; // ordinary result settlement waiting for the same-origin Web Lock
+const runWriter=createRunWriter({locks:navigator.locks,memoryOnly:()=>storageMode()==='memory',
+  onBlocked(reason,error){
+    if(error)console.warn('Active run writer unavailable',error);
+    toast(reason==='busy'?'다른 탭에서 전투 중이에요. 그 탭에서 저장하고 나온 뒤 다시 시도하세요.':'이 브라우저에서 전투 저장을 안전하게 잠글 수 없어요.',3200);
+    if(['card','boot'].includes(mode))goTitle();
+  },
+});
 let frameTimes = [];
 let autoLow = false;
 let wake = null;
@@ -272,7 +278,7 @@ window.addEventListener('focus', () => {
 });
 /* 승패가 정해진 뒤 결과 화면 전(1~2초 연출 중)에 페이지를 떠나면 그 자리에서 정산한다 */
 function settleIfOver(unloading = false) {
-  if (s && (mode === 'play' || finishPending === s) && !attract && (s.phase === 'won' || s.phase === 'lost')) { finish(unloading); return true; }
+  if (s && (mode === 'play') && !attract && (s.phase === 'won' || s.phase === 'lost')) { finish(unloading); return true; }
   return false;
 }
 document.addEventListener('visibilitychange', () => {
@@ -284,7 +290,15 @@ document.addEventListener('visibilitychange', () => {
   } else if (mode === 'play') requestWake();
   else if (mode === 'pick') { pickAt = performance.now(); pickArm = null; requestWake(); }   // 돌아오며 화면을 누른 손가락이 카드를 고르지 않게
 });
-window.addEventListener('pagehide', () => { if (!settleIfOver(true) && (mode === 'play' || mode === 'pause' || mode === 'pick')) saveRunNow(); });
+let reenterAtTitle=false;
+window.addEventListener('pagehide', () => {
+  if(!runWriter.owns(run?.id))return;
+  reenterAtTitle=true;
+  try { if (!settleIfOver(true)) saveRunNow(); }
+  finally { runWriter.release(); }
+});
+// BFCache may restore the old JS instance after another tab acquired the slot.
+window.addEventListener('pageshow',e=>{if(e.persisted&&reenterAtTitle){reenterAtTitle=false;goTitle();}});
 /* 다른 탭에서 진행이 바뀌면(같은 게임을 두 탭에 열었을 때) 어느 화면에서든 다시 읽는다.
    판 진행(run·par·지원)은 따로 있어서, 판 도중에 읽어도 그 판은 그대로 이어진다. */
 window.addEventListener('storage', (e) => {
@@ -438,6 +452,7 @@ function show(id) {
 }
 
 function goTitle() {
+  runWriter.release();
   mode = 'title';
   tutorial = false;
   $('tut').hidden = true;
@@ -696,6 +711,7 @@ const raidView = createRaidView({
   data: () => data, save: () => { if(!settlingFixedRaid) save(data); }, settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
+  withWriter: action => withRunSettlement(()=>{readSettlementData();action();}),
   start: (level, st, meta) => startRaid(level, st, meta),
   fix: (st) => fortView.finish(st),
 });
@@ -1278,6 +1294,9 @@ async function checkImport() {
   }
 }
 function applyImport() {
+  withRunSettlement(applyImportLocked);
+}
+function applyImportLocked() {
   if (!pendingImport) return;
   keepBackup(data);
   data = pendingImport;
@@ -1290,6 +1309,9 @@ function applyImport() {
   goTitle();
 }
 function undoImport() {
+  withRunSettlement(undoImportLocked);
+}
+function undoImportLocked() {
   const b = readBackup();
   if (!b) return;
   keepBackup(data);   // 되돌리기도 되돌릴 수 있게 맞바꾼다
@@ -1369,38 +1391,31 @@ function tryStart(L, opts = {}) {
     { label: '취소' },
   ]);
 }
-// All explicit finish/abandon paths use the same browser-wide transaction lock.
-function withRunSettlement(action){
-  if(storageMode()!=='ok'||!navigator.locks?.request){action();return;}
-  let entered=false;
-  try{navigator.locks.request('squad.v1:settlement',()=>{entered=true;action();}).catch(error=>{
-    if(!entered)action();else console.error(error);
-  });}catch{if(!entered)action();}
+// A title action takes the same lock a playing/paused tab holds.
+const withRunSettlement=action=>runWriter.withLock(action);
+function readSettlementData(){
+  if(storageMode()!=='memory'){const fresh=load();if(!fresh.corrupt)data=fresh;}
 }
-function abandonRun(r){
-  if(storageMode()==='ok'){const fresh=load();if(!fresh.corrupt)data=fresh;}
-  if(runWasSettled(data,r.id)){clearSettledRun(r.id);return true;}
-  // A second tab can save a terminal checkpoint while this confirmation is open.
-  // Do not abandon it, or start a new run over a paid result that is still pending.
-  const latest=pendingRun();
-  if(latest && latest.id!==r.id){renderTitle();return false;}
-  if(terminalSavedRun(latest??r)){resumeRun();return false;}
+function abandonRun(requested){
+  readSettlementData();
+  const r=pendingRun();
+  if(!r||r.id!==requested.id){ renderTitle();return false; }
+  if(terminalSavedRun(r)){resumeRun();return false;}
 
-  if (r.mode === 'endless') {
-    // 무한모드는 포기해도 모은 코인·기록을 받는다 — 최고 기록·대왕 누적(settleEndless)과 플레이 기록 한 줄(그만둔 판 — 50절)
-    let st;try{st=endlessScreen({runId:r.id,checkpoint:r.state});}catch(error){console.warn('Endless abandon restore rejected',error);}
-    if (st && st.endless) {
-      const got = settleEndless(st, r.id);   // 다른 탭이 이미 정산한 판이면 paid false — 기록도 두 번 쌓지 않는다
-      if (got.paid) { logRun(st, true, r); toast(`무한모드 정산 · 보스 ${got.bosses}${got.record ? ' · 최고 기록!' : ''}${got.coins > 0 ? ` · 코인 +${got.coins}` : ''}`, 2200); }
-    }
-    else { rememberRunSettlement(data,r.id); save(data); }
-    clearSettledRun(r.id);
-    return true;
+  if(r.mode==='endless'){
+    let st;
+    try {st=endlessScreen({runId:r.id,checkpoint:r.state});}
+    catch(error){console.warn('Endless abandon restore rejected',error);toast('하던 판을 읽을 수 없어요. 저장은 그대로 뒀어요.',3000);return false;}
+    const got=settleEndless(st,r.id);
+    if(storageMode()==='full'){toast('저장 공간이 가득 차 정산을 보류했어요.',3000);return false;}
+    if(got.paid){logRun(st,true,r);toast(`무한모드 정산 · 보스 ${got.bosses}${got.coins>0?` · 코인 +${got.coins}`:''}`,2200);}
+  }else{
+    if(savedRestartCounts(r)){const F=prog(data,r.cycle||1).fails;F[r.L]=(F[r.L]|0)+1;}
+    rememberRunSettlement(data,r.id);
+    save(data);
+    if(storageMode()==='full'){toast('저장 공간이 가득 차 정산을 보류했어요.',3000);return false;}
   }
-  if (savedRestartCounts(r)) { const F = prog(data, r.cycle || 1).fails; F[r.L] = (F[r.L] | 0) + 1; }
-  rememberRunSettlement(data,r.id);
   clearSettledRun(r.id);
-  save(data);
   return true;
 }
 
@@ -2748,6 +2763,22 @@ function choosePick(i, drop) {
 }
 
 function begin(L) {
+  const record=run,screen=s;
+  withRunSettlement(()=>{
+    if(record!==run||screen!==s||!record||!screen)return;
+    readSettlementData();
+    if(record.mode!=='raid'&&pendingRun()){
+      goTitle();
+      toast('이미 저장된 판이 있어요. 먼저 이어 하거나 정산하세요.',3000);
+      return;
+    }
+    if(record.mode!=='raid'&&loadRun())clearRun(); // incompatible or already settled
+    runWriter.claim(record.id);
+    beginOwned(L);
+  });
+}
+function beginOwned(L) {
+  if(L===1&&!isRaid()&&!isEndless()&&firstSortie(data))beginFirstSortie(data);
   acc = 0;
   mode = 'play';
   resultShown = false;
@@ -2784,6 +2815,7 @@ function begin(L) {
   data.plays++;
   if (!isRaid()) { bumpDay(data); healSortie(data); onBegin(data, run); }   // 출격 1번 = 마을의 하루 · 다친 수비대가 한 출격만큼 낫는다(방어전은 그 밤의 일)
   save(data);
+  if(!isRaid())saveRunNow();
   // 카드가 떠 있는 동안 다른 앱으로 갔으면 멈춘 채로 시작
   if (blurred || document.hidden) pause();
 }
@@ -3100,6 +3132,7 @@ function renderPauseUnits() {
 const READY_TOAST = '준비되면 계속하기를 누르세요';
 function resume() {
   if (mode !== 'pause' || attract || !s) return;
+  if (!runWriter.owns(run?.id)) { goTitle(); return; }
   if ($('toast').textContent === READY_TOAST) $('toast').hidden = true;
   mode = 'play';
   last = performance.now();
@@ -3113,7 +3146,7 @@ function resume() {
 /* ---------- 이어하기 ---------- */
 function saveRunNow(terminal=false) {
   if (!s || !run || attract || !['run','arena','offer',...(terminal?['won','lost']:[])].includes(s.phase)) return;
-  if (run.mode === 'raid') return;   // 방어전은 이어 하지 않는다(짧은 한 판 — 비상은 그대로 남는다)
+  if (run.mode === 'raid' || !runWriter.owns(run.id)) return false;
   if (run.mode === 'endless') {
     const wrote=saveRun({ v:3,sim:SIM,mode:'endless',id:run.id,at:Date.now(),L:s.L,seed:run.seed,start:run.start,fire:run.fire,support:0,hero:run.hero,state:brFor(s).checkpoint() });
     lastSaveT=s.t;return wrote;
@@ -3126,7 +3159,12 @@ function saveRunNow(terminal=false) {
   return wrote;
 }
 function resumeRun() {
-  if (modalOpen()) return;
+  if(modalOpen())return;
+  withRunSettlement(resumeOwned);
+}
+function resumeOwned() {
+  if(modalOpen())return;
+  readSettlementData();
   const r = pendingRun();
   if (!r) { renderTitle(); return; }
   const endless = r.mode === 'endless';
@@ -3144,6 +3182,7 @@ function resumeRun() {
     renderTitle();
     return;
   }
+  runWriter.claim(r.id);
   attract = false;
   s = st;
   restInfo = null; restAck = 0;   // 93절: 이어 한 판은 정비 보고 없이 카드로(보고는 그 자리에서 한 번)
@@ -3660,36 +3699,20 @@ function logRun(st, quit = false, r = run) {
   const w = wallT.get(st);
   try { const en = entryOf(st, { ver: PATCH.ver, sim: SIM, cycle: r && r.cycle, sup: r && r.sup ? { ...r.sup } : null, quit, wall: w ? { play: Math.round(w.play), pick: Math.round(w.pick) } : null, bot: !!window.__squad.auto }); addLog(en); shipLog(); } catch { /* 기록은 놀이를 막지 않는다 */ }
 }
-// The existing lastRunId read/check/write remains synchronous inside the lock.
-// Queue fixed-front settlement too; legacy/repair, memory-only and actual pagehide remain synchronous.
-// Web Locks are optional in older/non-secure browsers. This is a narrow normal-result fix, not a storage transaction system.
 function finish(unloading = false) {
-  if (resultShown || !s) return;
-  if(unloading&&brFor(s)&&run?.mode!=='raid'){saveRunNow(true);return;}
-  if (finishPending === s && !unloading) return;
-  if (unloading || (s.mode === 'raid'&&!s.raid?.front) || !run?.id || storageMode() !== 'ok' || !navigator.locks?.request) { finishNow(); return; }
-  const state = s, id = run.id;
-  finishPending = state;
-  let entered = false;
-  const current = () => s === state && run?.id === id && !resultShown;
-  const release = () => { if (finishPending === state) finishPending = null; };
-  try {
-    navigator.locks.request('squad.v1:settlement', () => {
-      entered = true;
-      if (current()) finishNow();
-    }).catch(error => {
-      if (!entered && current()) finishNow();
-      else if (entered) console.error(error);
-    }).finally(release);
-  } catch {
-    release();
-    if (current()) finishNow();
+  if(resultShown||!s||!runWriter.owns(run?.id))return;
+  if(run.mode!=='raid'){
+    // Persist terminal before claiming rewards. The same owner saves synchronously on pagehide.
+    saveRunNow(true);
+    if(unloading)return;
   }
+  try { finishNow(); }
+  finally { runWriter.release(); }
 }
 // Do not erase a different tab's newly started run when showing an already settled result.
 function clearSettledRun(id) {
   const snap = loadRun();
-  if (!snap || snap.id === id) clearRun();
+  if (storageMode()!=='full' && snap?.id === id) clearRun();
 }
 function finishNow() {
   if (resultShown) return;
@@ -4124,7 +4147,7 @@ function frame(now) {
       while (acc >= DT && n < 5) {
         prevZ = s.squad.z;
         const br=brFor(s);
-        if(!br){acc=0;break;}
+        if(!br||(!attract&&!runWriter.owns(run?.id))){acc=0;break;}
         const inp=attract||window.__squad.auto?campaignBotInput(s):currentInput();
         br.step({dir:inp.dir??0,...(Number.isFinite(inp.tx)?{tx:inp.tx}:{}),skill:!!inp.skill});
         if(!br.endless)syncCampaignView(s,br,{events:true});
@@ -4318,26 +4341,23 @@ function pressSkill() {
 on('pResume', () => { sfx.click(); resume(); });
 /* 처음부터 다시(일시정지): 카드 없이 바로. 첫 게이트를 지난 뒤면 진 판으로 센다(3번이면 지원) — 그 전에는 공짜 */
 function restartRun(opts = {}) {
-  if (!lv) return;
-  if (isRaid()) { if (run.fix) fortView.runFix(); else raidView.restart(); return; }
-  if (isEndless()) {
-    // 무한모드: 지금 판을 정산(모은 코인을 받는다)하고 새 판
-    const old=s,r=run;
-    withRunSettlement(()=>{
-      if(s!==old||r!==run)return;
-      if(old&&r){const got=settleEndless(old,r.id);if(got.paid)logRun(old,true,r);if(got.coins>0)toast(`코인 +${got.coins}`,1400);}
-      clearSettledRun(r?.id);startEndless({quick:true});
-    });
+  if(!lv||!run||!runWriter.owns(run.id))return;
+  if(isRaid()){
+    runWriter.rotate(run.id,()=>{if(run.fix)fortView.runFix();else raidView.restart();});
     return;
   }
-  if (run && s && !attract && (brFor(s)?brFor(s).view().field.row>0:restartCounts(s)) && !runWasSettled(data,run.id)) {
-    const F = prog(data, run.cycle || 1).fails;
-    F[lv.L] = (F[lv.L] | 0) + 1;
-    rememberRunSettlement(data,run.id);
-    save(data);
-  }
-  clearRun();
-  startLevel(lv.L, { support: opts.support ?? support, quick: true, cycle: runCycle });
+  const r=run,endless=isEndless(),level=lv.L,cycle=runCycle,aid=opts.support??support;
+  withRunSettlement(()=>{
+    if(r!==run||!runWriter.owns(r.id))return;
+    if(!saveRunNow(true)&&storageMode()!=='memory'){
+      toast('저장하지 못해 다시 시작을 멈췄어요.',3000);return;
+    }
+    if(!abandonRun(r))return;
+    runWriter.rotate(r.id,()=>{
+      if(endless)startEndless({quick:true});
+      else startLevel(level,{support:aid,quick:true,cycle});
+    });
+  });
 }
 on('pRestart', () => restartRun());
 on('pHelp', () => restartRun({ support: Number($('pHelp').dataset.n) || 0 }));
@@ -4428,7 +4448,7 @@ on('bkCheck', () => { sfx.click(); checkImport(); });
 on('bkApply', () => { sfx.click(); applyImport(); });
 on('resetAsk', () => { sfx.click(); $('resetAsk').hidden = true; $('resetConfirm').hidden = false; });
 on('resetNo', () => { sfx.click(); $('resetAsk').hidden = false; $('resetConfirm').hidden = true; });
-on('resetYes', () => {
+on('resetYes', () => withRunSettlement(() => {
   keepBackup(data);
   data = wipe();
   clearRun();
@@ -4437,24 +4457,23 @@ on('resetYes', () => {
   sfx.click();
   toast('초기화했어요. 설정의 되돌리기로 한 번은 살릴 수 있어요.', 3000);
   goTitle();
-});
+}));
 
 /* ---------- 시작 ---------- */
 function start(hotData) {
   // HUD의 보스 표시도 도트 아이콘으로(글꼴마다 ☠ 모양이 다르다)
   try { const sk = document.querySelector('#hud .skull'); const ic = renderer.icon && renderer.icon('skull', 2); if (sk && ic) { ic.classList.add('pix'); sk.replaceChildren(ic); } } catch { /* 글자 그대로 */ }
   if (hotData && hotData.save) data = normalize({ ...data, ...hotData.save });
-  if (hotData && hotData.run && !loadRun()) saveRun(hotData.run);
+  if (hotData?.run && !loadRun()) withRunSettlement(()=>{if(!loadRun())saveRun(hotData.run);});
   applySettings();
   resize();
   prepBiome(curProg().cur, data.cycle);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
   // 규칙(SIM)이 바뀌기 전에 저장한 판은 이어 할 수 없다 — 조용히 사라지지 않게 알린다(진 판으로 세지 않는다)
   const oldRun = loadRun();
   const dropped = oldRun && (oldRun.sim !== SIM || (oldRun.mode==='endless'?oldRun.v!==3:oldRun.v!==2)) && !runWasSettled(data,oldRun.id) ? oldRun : null;
-  if (dropped) clearRun();
   goTitle();
   // 첫 출격(PLAN.md 3.6a): 새 진행은 메뉴 · 대화 없이 L1로 바로(첫 입력까지 느린 진행) — 손상 · 새 버전 저장 · 하던 판이 있으면 마을부터
-  if (!dropped && !data.corrupt && !(data.v > SAVE_V) && !pendingRun() && firstSortie(data)) { beginFirstSortie(data); startLevel(1, { quick: true, cycle: 1 }); }
+  if (!dropped && !data.corrupt && !(data.v > SAVE_V) && !pendingRun() && firstSortie(data)) { startLevel(1, { quick: true, cycle: 1 }); }
   if (dropped) toast(`게임이 업데이트돼서 하던 판(레벨 ${dropped.L})은 처음부터 다시 해요`, 3600);
   // 난이도 개편 뒤 처음 열었을 때 한 번: 기존 플레이어에게 무엇이 바뀌었는지
   // (영웅 합류 안내 다음 차례에 — nextJoinNotice)

@@ -165,3 +165,10 @@
 ### T 종료 및 E08 인계 (v2.102.0)
 
 11:35 사용자 결정 반영: 기존 구조·성장·소유·보상 권리 유지, BR 패턴/움직임 단일화, 원정 미대응은 기존 계약 재사용 또는 C01/C02 이관. 구 전투 step/slots/turn-context/projectiles/kits/opponents/hazards/state/kit-loadout와 중복 데이터 어댑터·시설 전투기 제거. old SIM11 하네스는 `tests/archived-pre-e07`에만 있으며 import 경로만 전환. 제품 core에는 단계 생성·정산 등 비전투 소비만 남음. 기존 표 baseline으로 1~4회차 240개 입장·등급 확인. 제품 graph와 SW 94모듈, legacy 명령 경로·포함 0. 경량 438/438 확인. 정확한 범위/미해결/검증 지시는 [CD-E08-HANDOFF.md](CD-E08-HANDOFF.md). 실기·독립 검증은 E08, 밸런싱은 별도. 머지/배포하지 않음.
+
+### P1-06 경쟁 탭 저장·정산
+
+- 동일 origin Web Lock을 출격·이어하기부터 결과·저장하고 나가기·페이지 종료까지 단일 탭이 보유한다. 다른 탭은 기존 판을 읽을 수 있지만 진행·포기 정산은 활성 탭이 나간 뒤에만 가능하다. 일시정지 재시작은 잠금을 유지하고 현재 판에서 다음 판으로 소유권을 넘긴다.
+- 포기 확인을 열었을 때의 checkpoint가 아니라 잠금 후 다시 읽은 최신 checkpoint로 정산한다. 확정 승리는 포기하지 않고 결과를 복원한다. 잠금을 놓은 JS 인스턴스와 bfcache 복귀 화면은 이전 판을 쓰거나 지우지 못한다. 저장 공간 정리를 할 때도 활성 판을 지우지 않는다.
+- Web Locks를 지원하지 않거나 열 수 없는 상태에서는 실제 공유 저장을 잠금 없이 변경하지 않는다. 저장 자체가 불가능한 환경의 단일 탭 메모리 모드는 유지한다. 일반 마을 변경의 전역 동시성이나 P01 전체 마이그레이션은 대상 아님.
+- 로컬 검증: node --test squad/tests/ar-*/unit.mjs. 실제 Chromium 두 탭 재현은 저장소 루트에서 python -m http.server 8799 실행 뒤 python squad/tests/ar-cd-e07/two-tabs.py (Playwright Chromium; 별도 실행 파일은 SQUAD_CHROMIUM). 두 보스의 최신 checkpoint, 확정 승리, 새 판, 정상 소유자 재시작을 각각 확인한다.

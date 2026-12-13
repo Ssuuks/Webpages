@@ -32,6 +32,58 @@ export function clearRun() {
   try { localStorage.removeItem(RUN_KEY); } catch { /* 무시 */ }
 }
 
+/* The same origin lock protects ownership, checkpoint writes (including synchronous pagehide)
+   and explicit settlement/restart. Retain it only while an actual battle owns the slot. */
+export function createRunWriter({locks, onBlocked, memoryOnly=()=>false}) {
+  let current=null, acquiring=false;
+  function release() {
+    const old=current;
+    current=null;
+    old?.unlock();
+  }
+  function enter(unlock,action) {
+    const handle={unlock,id:null};
+    current=handle;
+    try { action(); }
+    catch(error) { if(current===handle)release(); throw error; }
+    finally { if(current===handle&&!handle.id)release(); }
+  }
+  return Object.freeze({
+    claim(id) {
+      if(!current||typeof id!=='string'||!id)throw new Error('Active run claim outside its writer lock');
+      if(current.id&&current.id!==id)throw new Error('Another run already owns this writer');
+      current.id=id;
+    },
+    owns:id=>!!id&&current?.id===id,
+    rotate(id,action) {
+      if(current?.id!==id)return;
+      const handle=current;
+      handle.id=null;
+      try { action(); }
+      catch(error) { if(current===handle)release(); throw error; }
+      finally { if(current===handle&&!handle.id)release(); }
+    },
+    release,
+    withLock(action) {
+      if(current){action();return;}
+      if(acquiring)return;
+      if(!locks?.request){
+        if(memoryOnly())enter(()=>{},action);
+        else onBlocked('unsupported');
+        return;
+      }
+      acquiring=true;
+      try {
+        locks.request('squad.v1:settlement',{ifAvailable:true},lock=>{
+          acquiring=false;
+          if(!lock){onBlocked('busy');return;}
+          return new Promise(unlock=>enter(unlock,action));
+        }).catch(error=>{acquiring=false;onBlocked('lock-error',error);});
+      } catch(error) {acquiring=false;onBlocked('lock-error',error);}
+    },
+  });
+}
+
 /* ---------- 백업 코드 ---------- */
 function toB64url(bytes) {
   let bin = '';

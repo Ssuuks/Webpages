@@ -320,6 +320,14 @@ export function createRaidView(ctx) {
     start(r);
   }
   function start(r) {
+    const open=()=>{
+      const latest=due();
+      if(!latest||latest.c!==r.c||latest.k!==r.k){ctx.toast('이미 정산됐거나 지난 행렬이에요',2400);return;}
+      startOwned(latest);
+    };
+    if(ctx.withWriter)ctx.withWriter(open);else open();
+  }
+  function startOwned(r) {
     const d = D();
     const ro = raidOpts(d, r.c, r.k, pick);
     if (Object.keys(ro.cons).length) {

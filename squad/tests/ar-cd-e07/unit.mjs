@@ -381,3 +381,39 @@ test('E07 T: table-backed campaign 240 layouts and normal/elite/king launch grad
   }
   assert.ok(grades.get('normal')<grades.get('elite')&&grades.get('elite')<grades.get('king'));
 });
+
+test('E07 P1-06: an active writer fences a second tab; release admits the newest owner',async()=>{
+  const {createRunWriter}=await import('../../assets/save.js');
+  let held=false;
+  const locks={request:async(name,opt,enter)=>{
+    assert.equal(name,'squad.v1:settlement');assert.equal(opt.ifAvailable,true);
+    if(held)return enter(null);
+    held=true;try{return await enter({name});}finally{held=false;}
+  }};
+  const blocked=[];
+  const a=createRunWriter({locks,onBlocked:why=>blocked.push(why)});
+  const b=createRunWriter({locks,onBlocked:why=>blocked.push(why)});
+  a.withLock(()=>a.claim('original'));
+  assert.ok(a.owns('original'));
+  b.withLock(()=>assert.fail('second writer admitted'));
+  assert.deepEqual(blocked,['busy']);
+  a.withLock(()=>assert.throws(()=>a.claim('other'),/already owns/));
+  a.release();
+  await new Promise(r=>setImmediate(r));
+  b.withLock(()=>b.claim('successor'));
+  assert.ok(b.owns('successor'));assert.equal(a.owns('original'),false);
+  b.rotate('successor',()=>b.withLock(()=>b.claim('restart')));
+  assert.equal(b.owns('successor'),false);assert.ok(b.owns('restart'));
+  a.withLock(()=>assert.fail('restart released the shared lock'));
+  b.release();
+  assert.equal(b.owns('successor'),false);
+});
+test('E07 P1-06: no unlocked persistent fallback when Web Locks are unavailable or rejected',async()=>{
+  const {createRunWriter}=await import('../../assets/save.js');
+  const blocked=[];
+  createRunWriter({onBlocked:why=>blocked.push(why)}).withLock(()=>assert.fail('unsafe persistent fallback'));
+  createRunWriter({locks:{request:()=>Promise.reject(new Error('blocked'))},onBlocked:why=>blocked.push(why)})
+    .withLock(()=>assert.fail('unsafe rejection fallback'));
+  await new Promise(r=>setImmediate(r));
+  assert.deepEqual(blocked,['unsupported','lock-error']);
+});
