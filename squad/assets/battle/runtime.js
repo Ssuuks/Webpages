@@ -8,6 +8,7 @@ import { EDGE, ROAD } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session, MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
+import { MAX_SHAPE_CIRCLES } from './l2/contracts.js';
 import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, kitForMode, kitModLevel, kitTroopGrant, usesReferenceTroops, MOD_POINTS, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
@@ -79,6 +80,62 @@ function admitEncounter(row, field, speed = false) {
   if (row.attack !== undefined) bounded(row.attack, 0, MAX_MAGNITUDE, field + '.attack');
   if (speed && row.speed !== undefined) bounded(row.speed, 0, MAX_RATE, field + '.speed');
 }
+// Only multi-circle bodies consume L2's shape budget. Foes (including wave/child
+// spawns), companions, facilities and event/zone sources use a single radius.
+// Reserve the squad's maximum shape, regardless of starting troop count.
+const SQUAD_SHAPE_RESERVE = 3;
+const BOSS_SHAPE_RESERVE = 4;
+function stageShapes(s, content, propNext = 0, gateNext = 0) {
+  const rows = [];
+  for (const p of s.props.slice(propNext)) {
+    const d = defOf(content, p.def, 'bprop');
+    const n = BF.fieldShape(d.halfX, d.halfZ).circles?.length ?? 0;
+    if (n) rows.push({ z: p.z, n, prop: true });
+  }
+  for (const r of s.rows.slice(gateNext)) for (const c of r.cells) {
+    if (!c.shot) continue;
+    const n = BF.gateShape(c).circles?.length ?? 0;
+    if (n) rows.push({ z: r.z, n, prop: false });
+  }
+  return rows.sort((a,b) => a.z-b.z);
+}
+function checkShapeCount(n, field, reserve = SQUAD_SHAPE_RESERVE) {
+  if (n + reserve > MAX_SHAPE_CIRCLES)
+    bad(field, 'shape budget: simultaneous sub-circles exceed ' + MAX_SHAPE_CIRCLES);
+}
+function maxStageAdvance(s) {
+  // R2 advances by speed * overlapping forward pads * DT; the lateral
+  // move modifier does not affect z. Conservatively multiply all speedups.
+  return s.speed * (s.pads ?? []).reduce((m,p) => m*Math.max(1,p.mul),1) * DT;
+}
+function admitStageShapes(s, content, field) {
+  const rows = stageShapes(s, content);
+  // R3 spawns before C1 culls. A prop retained from the previous tick may
+  // still occupy shape capacity, so cover one maximum forward step too.
+  // Rolling props only move toward the squad: original z is an upper bound.
+  const span = s.window.ahead + s.window.back + maxStageAdvance(s);
+  let left=0, total=0;
+  for (let right=0;right<rows.length;right++) {
+    while (left<right && rows[right].z-rows[left].z > span+1e-8) total-=rows[left++].n;
+    total+=rows[right].n;
+    checkShapeCount(total, field);
+  }
+}
+function admitInitialShapes(s, content, field, z, advancing = false) {
+  // Initial propWindow consumes every earlier prop row, including rows behind
+  // the squad, before the first cull. beginSegment first spawns on R3.
+  const end = z + s.window.ahead + (advancing ? maxStageAdvance(s) : 0);
+  const n = stageShapes(s,content).filter(r=>r.z<=end+1e-8 && (r.prop || r.z>=z-s.window.back-1e-8)).reduce((a,r)=>a+r.n,0);
+  checkShapeCount(n,field);
+}
+function admitArenaShapes(s, content, field, z, fd) {
+  // enterArena clears all current field bodies but retains dormant cursors.
+  // No further z advance in arena; budget the pending bodies plus the
+  // maximum boss phase geometry (including later shape changes).
+  const n = stageShapes(s,content,fd.propNext,fd.gateNext).filter(r=>r.z<=z+s.window.ahead+1e-8 && (r.prop || r.z>=z-s.window.back-1e-8)).reduce((a,r)=>a+r.n,0);
+  checkShapeCount(n,field,SQUAD_SHAPE_RESERVE+BOSS_SHAPE_RESERVE);
+}
+
 /** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
 function admitStage(s, content, f) {
   if (!s || typeof s !== 'object') bad(f, 'object required');
@@ -116,6 +173,7 @@ function admitStage(s, content, f) {
   for (const x of s.props) { admitEncounter(x, f + '.props'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
+  admitStageShapes(s,content,f);
   return s;
 }
 function admitConfig(c, content) {
@@ -133,6 +191,7 @@ function admitConfig(c, content) {
   if (!Number.isSafeInteger(sq.start) || !Number.isSafeInteger(sq.nMax) || sq.start < 1 || sq.start > sq.nMax) bad('config.initial', 'troops and cap');
   defOf(content, sq.weapon, 'bweapon');
   const s = admitStage(c.stage, content, 'config.stage');
+  admitInitialShapes(s,content,'config.stage',0);
   const m = c.mode;
   if (!m || !['boss', 'distance', 'none'].includes(m.win) || (m.win === 'distance' && !Number.isFinite(m.endZ))) bad('config.mode', 'win boss|distance(endZ)|none');
   const l = c.loadout;
@@ -699,8 +758,12 @@ function runtime(cfg, content, st0, l20, ports) {
           if(st.clock.phase==='arena'&&!st.foes.boss?.down)reject('boss-still-alive');
           if (cmd.stage === undefined) reject('stage-required');
           stage = clone(admitStage(cmd.stage, content, 'beginSegment.stage'));
+          admitInitialShapes(stage,content,'beginSegment.stage',sq.z,true);
           windowCheck(stage);
-        } else { defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true); }
+        } else {
+          defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true);
+          admitArenaShapes(ctx.stage,content,'enterArena.stage',sq.z,st.field);
+        }
         st.clock.epoch++;
         dropDeferred();
         for (const f of st.foes.active) ctx.drop(f.l2);

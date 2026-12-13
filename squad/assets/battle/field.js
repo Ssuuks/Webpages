@@ -12,7 +12,8 @@ import { GATE_DEPTH } from './content.js';
  *  divider index -> crossings used; drain: 'row:cell' -> value drained from an add cell (thief, fractional);
  *  opened: prop groups already opened (lucky boxes: the other boxes of the group are gone, dormant ones never spawn). */
 export function createField(t0 = 0) { return { row: 0, propNext: 0, props: [], stage: null, t0, gateNext: 0, gates: [], zoneNext: 0, zones: [], cross: {}, drain: {}, opened: [] }; }
-const shapeOf = (hx, hz) => { const c = rowCircles(hx, hz, 4); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
+export const fieldShape = (hx, hz) => { const c = rowCircles(hx, hz, 4); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
+export const gateShape = c => fieldShape(Math.max(0.05, (c.x1 - c.x0) / 2), GATE_DEPTH);
 const inRange = (list, z) => (list ?? []).filter(w => z >= w.z0 && z <= w.z1);
 const sumAt = (ctx, point) => ctx.at(point).reduce((s, c) => s + c.v, 0);
 
@@ -55,7 +56,7 @@ export function gateWindow(ctx) {
     row.cells.forEach((c, ci) => {
       if (!c.shot) return;
       const l2 = ctx.l2.spawn({ label: 'gate', team: 'enemy', defense: 'building', vitals: 'port', portAffinity: 'l2', x: (c.x0 + c.x1) / 2, z: row.z,
-        ...shapeOf(Math.max(0.05, (c.x1 - c.x0) / 2), GATE_DEPTH), attack: 0, attackSpeed: 1, moveSpeed: 0, killable: false, displaceable: false,
+        ...gateShape(c), attack: 0, attackSpeed: 1, moveSpeed: 0, killable: false, displaceable: false,
         hittable: true, guidance: 'none', abilities: [], reactions: [] });
       const id = ctx.newId();
       ctx.link(l2, { role: 'gate:' + c.op, def: null, kind: 'gate', id });
@@ -145,17 +146,18 @@ export function cellValue(ctx, ri, ci) {
 export function propWindow(ctx) {
   const list = ctx.stage.props, fd = ctx.st.field, sz = ctx.st.squad.z, w = ctx.stage.window;
   while (fd.propNext < list.length && list[fd.propNext].z <= sz + w.ahead) {
-    const row = list[fd.propNext++];
-    if (row.group !== undefined && fd.opened.includes(row.group)) continue; // an opened group's dormant boxes never come
+    const row = list[fd.propNext];
+    if (row.group !== undefined && fd.opened.includes(row.group)) { fd.propNext++; continue; } // an opened group's dormant boxes never come
     const d = ctx.def(row.def);
     const l2 = ctx.l2.spawn({ label: 'prop', targetMeta: { definitionId: row.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: row.hp ?? d.hp, maxHp: row.hp ?? d.hp, x: row.x, z: row.z,
-      ...shapeOf(d.halfX, d.halfZ), attack: row.attack ?? d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
+      ...fieldShape(d.halfX, d.halfZ), attack: row.attack ?? d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
       hittable: (d.hittable ?? true) && !isOpen(d, ctx.st.clock.t), guidance: 'none', abilities: d.contact ? [{ ability: d.contact.ability, auto: false }] : [], reactions: [] });
     const id = ctx.newId();
     ctx.link(l2, { role: 'hazard:' + d.label, def: row.def, kind: 'prop', id });
     // x0: sway centre; next: persistent contact clock; trig: telegraphed trigger {at, x, z} once started; group: lucky
     // box group of the stage row (null = none).
     fd.props.push({ id, def: row.def, l2, x: row.x, z: row.z, x0: row.x, bit: false, next: 0, trig: null, group: row.group ?? null, ...(row.rewardKey === undefined ? {} : { rewardKey: row.rewardKey }) });
+    fd.propNext++;
   }
 }
 /** Shutter cycle (bprop.cycle): open during the first `open` s of every `period` (shifted by `offset`), from the

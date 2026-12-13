@@ -90,3 +90,21 @@ test('E08 S05/S06: durable run and refusable launch stage are distinguished from
   }
   function loadWithLaunchId(){const d=load();d.lastLaunchId='stage-A';return d;}
 });
+
+test('E08 D01: cold field shapes admitted only within the shared L2 budget',async()=>{
+  const {createBattle}=await import('../../assets/battle/runtime.js');
+  const {createProductBattleContent}=await import('../../assets/battle/product.js');
+  const content=await createProductBattleContent();
+  const stage=(count,spacing=.3)=>({speed:8,rows:[],foes:[],window:{ahead:120,back:14},
+    props:Array.from({length:count},(_,i)=>({def:'bprop:wall',x:i%2?3:-3,z:180+i*spacing,hp:1e7}))});
+  const config=s=>({runId:'e08-shape',seed:81520,squad:'bsquad:main',initial:{troops:9999},mode:{win:'none'},stage:s,loadout:{specials:[],specialCap:0,facilities:[]}});
+  const near=createBattle({content,config:config(stage(63))});
+  assert.ok(near);
+  assert.throws(()=>createBattle({content,config:config(stage(64))}),/shape budget/);
+  assert.ok(createBattle({content,config:config(stage(64,3))}));
+  const before=near.digest();
+  const bad=near.command({kind:'beginSegment',stage:stage(64)});
+  assert.equal(bad.ok,false);
+  assert.match(bad.reason,/shape budget/);
+  assert.equal(near.digest(),before);
+});
