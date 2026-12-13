@@ -1,6 +1,7 @@
 // CD-E07-A: campaign generation/progression is supplied by G01; only BR/L2 executes the encounter.
 // No DOM, Wallet, legacy tick or storage dependency. The app owns settlement and save publication.
 import {createBattle, restoreBattle} from './runtime.js';
+import {questFactsFromBattle} from './campaign-quest-facts.js';
 import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade} from './product.js';
 import {nice} from '../kernel/math.js';
 import {LANES} from './terrain.js';
@@ -50,7 +51,7 @@ export function projectCampaignStage(content, level, {scope='campaign',endless=f
       const rewardKey=scope+':prop:'+p.id;
       if (Object.hasOwn(rewards,rewardKey)) throw new TypeError('Duplicate campaign prop '+p.id);
       const {type,v,k,size}=p.reward;
-      rewards[rewardKey]=endless?{...p.reward,propId:p.id,...(p.lg?{group:p.lg}:{}),...(p.treasure?{treasure:true}:{})}:type==='unit'?{type,k}:type==='lucky'?{type,size,grouped:!!p.lg}:type==='gun'?{type}:{type,v};
+      rewards[rewardKey]=endless?{...p.reward,propId:p.id,...(p.lg?{group:p.lg}:{}),...(p.treasure?{treasure:true}:{})}:type==='unit'?{type,k}:type==='lucky'?{type,size,grouped:!!p.lg,treasure:!!p.treasure}:type==='gun'?{type}:{type,v};
       return {...loc,def:'bprop:reward-crate',rewardKey,...(p.lg?{group:'campaign:lucky:'+p.lg}:{})};
     }
     if (!props.has(p.kind)) throw new TypeError('Unmapped campaign prop '+p.kind);
@@ -79,7 +80,7 @@ function validateArena(content, mode) {
 
 /** Immutable projection for the application's existing settlement writer.
  * Calling repeatedly is read-only. No Wallet, receipt, save or progression mutation here. */
-export function campaignSettlementFacts(result,rewards) {
+export function campaignSettlementFacts(result,rewards,activity={}) {
   if (!result||!['won','lost','aborted'].includes(result.outcome)) return null;
   let crateCoins=0;
   const unresolved=[];
@@ -93,7 +94,7 @@ export function campaignSettlementFacts(result,rewards) {
   const kills=Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count:0),0);
   return Object.freeze({runId:result.runId,kind:result.mode.kind,outcome:result.outcome,level:result.mode.level,cycle:result.mode.cycle,
     tag:result.mode.tag,grade:result.mode.grade,cause:result.cause,
-    troops:result.troops,kills,crateCoins,specials:result.specials.length,unresolved:Object.freeze(unresolved)});
+    troops:result.troops,kills,crateCoins,specials:result.specials.length,questFacts:questFactsFromBattle(result,key=>rewards[key],activity),unresolved:Object.freeze(unresolved)});
 }
 
 const portsFor = (mode, rewards) => ({
@@ -152,7 +153,7 @@ function sessionOf(battle,rewards,supports) {
   return Object.freeze({
     step:battle.step, view:battle.view, cues:battle.cues, facts:battle.facts, result:battle.result,
     rewardInfo:key=>rewardIndex[key]?Object.freeze({...rewardIndex[key]}):null,
-    settlementFacts:()=>campaignSettlementFacts(battle.result(),rewardIndex),
+    settlementFacts:()=>{const result=battle.result();return result?campaignSettlementFacts(result,rewardIndex,{heroUses:battle.view().hero?.uses??0}):null;},
     coinMultiplier:()=>supportCoinMultiplier({runId:config.runId,seed:config.seed,outcome:battle.facts().phase,supports:entries}),
     abort:()=>battle.command({kind:'abort'}),
     checkpoint:()=>({v:CAMPAIGN_SESSION_VERSION,battle:battle.checkpoint(),coinSupports:structuredClone(entries),rewards:structuredClone(rewardIndex)}),

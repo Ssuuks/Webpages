@@ -227,12 +227,12 @@ export function syncDeco(d, news = []) {
   if (t.wait > 0 && !raidDue(d)) { const n = t.wait; t.mig = (t.mig | 0) + n; news.push({ k: 'mig', n }); t.wait = 0; changed = true; }
   return changed;
 }
-export function dayDeco(d, news = []) {
+export function dayDeco(d, news = [], grantParts = (n) => { d.parts = (d.parts | 0) + n; partsEvent(d, 'festival', n); }) {
   const t = townOf(d), stage = joyStage(d);
   const n = Math.max(0, Math.min(DECO.joyMig[stage - 1], DECO.migMax - (t.mig | 0) - (t.wait | 0)));
   if (n > 0) { if (raidDue(d)) t.wait = (t.wait | 0) + n; else t.mig = (t.mig | 0) + n; }
   if (stage === 3 && endedCycles(d) >= 1 && townDay(d) - t.fest >= DECO.festEvery) {
-    d.parts = (d.parts | 0) + DECO.festParts; partsEvent(d, 'festival', DECO.festParts); t.fest = townDay(d); news.push({ k: 'fest', parts: DECO.festParts });
+    grantParts(DECO.festParts); t.fest = townDay(d); news.push({ k: 'fest', parts: DECO.festParts });
   }
 }
 export function newsText(n) {

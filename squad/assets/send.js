@@ -67,7 +67,14 @@ export function dispatch(d, id, to) {
 
 export const roll = (id, to, at, tag) => (hash(VERSION, 'send', tag, id, to, at) >>> 0) / 4294967296;
 
-export function daySend(d, news = []) {
+// The optional grant port is used by M05 to plan ordered owner commands, not
+// to mutate wallet/roster or call the global diagnostic observer.
+export function daySend(d, news = [], grant = (x, coin, sig, parts) => {
+  d.coins = (d.coins | 0) + coin;
+  addSig(d, x.id, sig);
+  d.parts = (d.parts | 0) + parts;
+  partsEvent(d, 'dispatch-return', parts, { to: x.to, mate: x.id });
+}) {
   const day = townDay(d), current = Array.isArray(d.send) ? d.send : [], remain = [];
   for (const x of current) {
     if (day < x.back) { remain.push(x); continue; }
@@ -84,10 +91,7 @@ export function daySend(d, news = []) {
         deco = item.id;
       } else parts += SEND.parts;
     }
-    d.coins = (d.coins | 0) + coin;
-    addSig(d, x.id, sig);
-    d.parts = (d.parts | 0) + parts;
-    partsEvent(d, 'dispatch-return', parts, { to: x.to, mate: x.id });
+    grant(x, coin, sig, parts);
     news.push({ k: 'send', id: x.id, to: x.to, coin, sig, parts, deco });
   }
   d.send = remain;

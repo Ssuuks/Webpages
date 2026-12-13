@@ -117,7 +117,15 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   const end=session.result();
   if(end) {
     const settle=session.settlementFacts();
-    if(settle)screen.stats.kills=settle.kills;
+    if(settle){
+      screen.stats.kills=settle.kills;
+      // Existing product quest judge reads the same immutable terminal facts.
+      if(settle.questFacts){
+        const {crates,luck,treasure}=settle.questFacts;
+        Object.assign(screen.stats,{crates,luck:[...luck],treasure});
+        screen.questFacts=settle.questFacts;
+      }
+    }
     for(const [role,amounts] of Object.entries(end.contributions.byRole))
       screen.stats.dmg[role]=Object.values(amounts).reduce((a,b)=>a+b,0);
   }

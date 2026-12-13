@@ -89,7 +89,7 @@ export function planCampaignSettlement(progress,f,ctx){
   step(steps,'M03',{type:'sync-defense'});
   const result={paid:true,won,cycle:c,L,stars,prevStars,newStars,firstClear:won&&!prevStars,
     coins:base+joy,baseCoins:base,joyCoins:joy,parts,newAmmo,newGun,perfectNew:!allStars(progress)&&allStars(p)};
-  step(steps,'M05',{type:'campaign-finished',...result,runId:f.runId,deck:ctx.deck.map(stable),lead:ctx.runLead?stable(ctx.runLead):null,supports:ctx.deck.slice(ctx.runLead?1:0).map(stable),facts:clone(f),questFacts:clone(ctx.questFacts??null)});
+  step(steps,'M05',{type:'campaign-finished',...result,runId:f.runId,deck:ctx.deck.map(stable),lead:ctx.runLead?stable(ctx.runLead):null,supports:ctx.deck.slice(ctx.runLead?1:0).map(stable),facts:clone(f),questFacts:clone(f.questFacts??ctx.questFacts??null)});
   step(steps,'M02',{type:'join-progress',origin:{runId:f.runId,cycle:c,L},autoLead:true});
   event(events,'RunEnded',f,{...result,facts:clone(f)});
   event(events,'ProgressChanged',f,{facts:progressFacts(p)});

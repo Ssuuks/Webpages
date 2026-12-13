@@ -40,16 +40,21 @@ export function labOpt(d) {
   if (!labOpen(d)) return [];
   return labPicks(d).filter((id) => id && LAB_RUN.includes(id));
 }
-export function labMeta(d, res, news = []) {
+// A single reward formula; M05 supplies exact safe-integer coin base and
+// plans grants instead of mutating other owners.
+export function labMeta(d, res, news = [], grant = {
+  coin: n => { d.coins += n; },
+  signal: (id, n) => addSig(d, id, n),
+}, coinBase = res?.coins | 0) {
   if (!res || res.mode !== 'endless' || !res.paid) return;
   const picked = labOpen(d) ? labPicks(d)[5] : '';
   let coin = 0, sig = 0;
   if (picked === 'coin') {
-    coin = Math.round((res.coins | 0) * LAB_META.coin);
-    d.coins += coin;
+    coin = Math.round(coinBase * LAB_META.coin);
+    grant.coin(coin);
   } else if (picked === 'sig') {
     const ids = [res.lead, ...(Array.isArray(res.sup) ? res.sup : [])];
-    for (const id of new Set(ids)) if (id && d.mates && d.mates[id]) { addSig(d, id, LAB_META.sig); sig += LAB_META.sig; }
+    for (const id of new Set(ids)) if (id && d.mates && d.mates[id]) { grant.signal(id, LAB_META.sig); sig += LAB_META.sig; }
   }
   if (coin || sig) news.push({ k: 'lab', coin, sig });
 }
