@@ -66,3 +66,38 @@ jobs:
             node --experimental-default-type=module --test "${tests[@]}"
           fi
           echo 'Legacy full, browser and oracle parity suites are manual/DEFERRED unless required by the package.' >> "$GITHUB_STEP_SUMMARY"
+
+  integration-extended:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Product path and reload
+        run: node --experimental-default-type=module --test squad/tests/ar-a01/product.mjs squad/tests/ar-a01/reload.mjs squad/tests/ar-a01/savefail.mjs
+      - name: 64-seed battle stress
+        if: always()
+        run: node --experimental-default-type=module squad/tests/ar-cd-e06-t/stress.mjs
+      - uses: actions/setup-python@v5
+        if: always()
+        with:
+          python-version: '3.12'
+      - name: Chromium prerequisites
+        if: always()
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Actual old-worker and incompatible checkpoint migration
+        if: always()
+        run: |
+          git worktree add --detach /tmp/squad-old-v2107 f8f0d488874292c938313e3bfcee687bb8c31571
+          python squad/tests/ar-s8/weapon-identity-upgrade-browser.py --old-root /tmp/squad-old-v2107
+      - name: Damaged-save recovery
+        if: always()
+        run: python squad/tests/ar-s8/save-recovery-browser.py

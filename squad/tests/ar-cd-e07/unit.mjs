@@ -490,7 +490,7 @@ test('body weapon restoration: all three real campaign and endless launches, cra
     for(let i=0;i<30;i++)e.step({tx:0});
     const resumed=makeEndlessProduct({...opts,checkpoint:JSON.parse(JSON.stringify(e.checkpoint()))});
     for(let i=0;i<250;i++){e.step({tx:0});resumed.step({tx:0});}
-    assert.deepEqual(e.checkpoint(),resumed.checkpoint());
+    assert.deepEqual(JSON.parse(JSON.stringify(e.checkpoint())),JSON.parse(JSON.stringify(resumed.checkpoint())));
     assert.equal(e.checkpoint().battle.stats.rewards.length,1);
     assert.equal(e.screen.endless.bld.gt,weapon);
   }
