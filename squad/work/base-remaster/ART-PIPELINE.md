@@ -78,7 +78,9 @@ A1 ID: mungchi(뭉치), fox(모루), bori(보리), penguin(방울), nabi(나비)
 
 ### 애니메이션 제작용 후처리 — 2026-12-14 사용자 결정
 
-- 신규/사용자 제공 단색 배경 GIF의 투명 WebP 전환 및 외곽선·점·머리 외곽 보정은 [animated-webp-cleaner Skill](../../../.agents/skills/animated-webp-cleaner/SKILL.md)의 코드와 검수 절차를 사용한다. 승인된 medium-plus 외곽선, 머리 볼륨 유지, 점 제거, 지글거림 완화가 기준이다. 기존 승인본을 자동 재처리하거나 ImageGen으로 후처리하지 않는다.
+**2026-12-14 사용자 승인 갱신:** 쪽지 `jjokji_medium_plus_outline.webp` 및 `jjokji_blend_verified.webp`, 보리 `bori_air_noise_clean.webp`가 시각 품질 기준이다. 투명 애니메이션의 허공 저알파 잔상 제거 `air_noise.py`는 승인된 최종 단계로 사용한다. #370 미채택 자동 변환 및 원본 GIF→중간본 전체 자동화의 일괄 적용 HOLD는 유지한다. 이미 채택된 모션은 재처리하지 않는다.
+
+- 신규/사용자 제공 단색 배경 GIF의 투명 WebP 전환 및 외곽선·점·머리 외곽 보정은 [animated-webp-cleaner Skill](../../../.agents/skills/animated-webp-cleaner/SKILL.md)의 단계별 승인 절차를 사용한다. 승인된 최종 허공 잔상 제거는 기존 투명 후보에 적용하고, 미검증 원본 자동 변환은 HOLD로 둔다. 승인된 medium-plus 외곽선, 머리 볼륨 유지, 점 제거, 지글거림 완화가 기준이다. 기존 승인본을 자동 재처리하거나 ImageGen으로 후처리하지 않는다.
 - 원본 canvas·프레임 수/순서·프레임별 시간·loop를 반드시 보존한다. 검수는 실제 동작/소품/헤어/외곽 및 밝고 어두운 배경에서 수행하고 원본/파생 파일, SHA, 프레임 정보, 옵션, 검수 결과를 기존 제작 manifest에 남긴다. 전체 캐릭터에 적용되는 공통 규칙으로 개별 DESIGN의 외형 정본을 변경하지 않는다.
 - 이 Skill은 제작용 모션 정리 도구이며 U02 제품 에셋 규격 확정이나 대량 제작 승인에 해당하지 않는다. 제품 크기/anchor/FPS/압축/표시/성능은 U02에서 결정한다. ART-DELIVERY만 제품용 승인·연결 정본이다.
 
