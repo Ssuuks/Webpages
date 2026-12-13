@@ -428,3 +428,17 @@ test('damaged recovery requires confirmation and preserves a verified run receip
   assert.equal(app.hasReceipt('paid-run','campaign'),true);
   assert.deepEqual(await adapter.readQuarantine(),raw);
 });
+
+test('a replaced scene never leaves an unfinishable save-retry overlay or calls the old route',async t=>{
+  const {app,view,el,wait}=await storyHarness(t,null);
+  let callbacks=0;
+  assert.equal(view.playCard(2,1,()=>{callbacks++;}),true);
+  await wait(()=>app.game().app.sceneSession?.occurrenceId==='prologue2'&&!el('scrStory').hidden);
+  ok(await app.startOver({confirm:'discard-current-progress'}));
+  view.skip();
+  await wait(()=>!view.isOpen());
+  assert.equal(el('scrStory').hidden,true);
+  assert.equal(callbacks,0);
+  assert.equal(app.game().app.sceneSession,null);
+  assert.equal(app.game().app.sceneRoute,null);
+});

@@ -107,6 +107,7 @@ app.subscribe(({ why }) => {
 function onAppChange(why) {
   if (typeof applySettings === 'function') try { applySettings(); } catch { /* 부팅 중 */ }
   if (why === 'save-failed') { if (mode === 'title') renderTitle(); return; }
+  if (why === 'restore') story.resetView();
   if (why === 'takeover' || why === 'restore') reconcileBoot().then(() => { if (mode === 'title') renderTitle(); });
   if (['remote', 'lost-writer', 'stale', 'takeover', 'restore'].includes(why)) {
     if (ownedRunId && app.readOnly && ['play', 'pause', 'pick', 'card'].includes(mode)) {
@@ -785,6 +786,7 @@ const story = createStoryView({
   }, sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   onFirstRecall: () => { if (mode === 'title') townView.showFirstReturn(); },
+  onStale: () => goTitle(),
 });
 /* 밤 행렬(raidview.js — 단계 5): 비상 띠 · 방어 시트 · 수비대 막사 · 방어전 결과. 셈은 guard.js, 판은 core.newRaid */
 /* 자동 · 위임 방어는 M03 한 명령(비용 · 확률 · 보상이 한 번에 확정). 확률 값은 명령과 함께 간다(재전달에도 같은 결과) */
@@ -926,7 +928,7 @@ function continueSceneRoute(fallback) {
   return true;
 }
 function nextJoinNotice() {
-  if (mode !== 'title' || modalOpen()) return;
+  if (mode !== 'title' || modalOpen() || renderingSceneRoute) return;
   if(continueSceneRoute())return;
   // 이야기(단계 2): 처음 실행의 프롤로그 · 결과 화면 뒤에 못 본 장면(합류 · 새벽 · 장 끝)을 먼저 — 대장 합류 안내는 그 뒤에
   const again = () => { renderTitle(); setTimeout(nextJoinNotice, 300); };

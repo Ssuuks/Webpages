@@ -175,6 +175,26 @@ export function createStoryView(ctx) {
     $('storySkip').hidden = false;
     fn();
   }
+  let viewGeneration=0;
+  function resetView() {
+    viewGeneration++;
+    pumping=false;
+    stopTyping();
+    root().hidden=true;
+    cur=null;
+    after=null;
+    missing=null;
+    retry=null;
+    queue=[];
+    firstRecall=false;
+    $('storySkip').hidden=false;
+  }
+  function staleCompletion(r) {
+    if(r.code!=='STALE_SCENE')return false;
+    resetView();
+    ctx.onStale?.();
+    return true;
+  }
   async function nextScene(read = false, where = null) {
     if (pumping) return;
     const done = cur;
@@ -183,6 +203,7 @@ export function createStoryView(ctx) {
       if (queue.length) { startScene(queue.shift().sc, true); return; }
       close(); return;
     }
+    const generation=viewGeneration;
     pumping = true;
     stopTyping();
     root().hidden = true;
@@ -190,15 +211,18 @@ export function createStoryView(ctx) {
     try {
       if (where) {
         const r = await ctx.scene.enqueue(where);
+        if(generation!==viewGeneration)return;
         if (!r.ok) { showRetry(() => nextScene(false, where)); return; }
       }
       if (done?.sessionId) {
         const r = await ctx.scene.finish(done.sc.id, done.sessionId, done.read);
+        if(generation!==viewGeneration||staleCompletion(r))return;
         if (!r.ok) { cur = done; showRetry(() => nextScene(read), true); return; }
       }
       for (let guard = 0; guard < 64; guard++) {
         if (missing) {
           const r = await ctx.scene.finish(missing.id, missing.sessionId, false);
+          if(generation!==viewGeneration||staleCompletion(r))return;
           if (!r.ok) { showRetry(() => nextScene()); return; }
           missing = null;
           continue;
@@ -206,13 +230,14 @@ export function createStoryView(ctx) {
         const id = ctx.scene.next();
         if (!id) break;
         const st = await ctx.scene.start(id);
+        if(generation!==viewGeneration)return;
         if (!st.ok) { showRetry(() => nextScene()); return; }
         const sc = sceneById(id);
         if (!sc) { missing = { id, sessionId: st.sessionId }; continue; }
         startScene(sc, false, st.sessionId);
         return;
       }
-    } finally { pumping = false; }
+    } finally { if(generation===viewGeneration)pumping = false; }
     // close() calls the continuation synchronously. Release the lock FIRST,
     // and don't clear it afterwards: the continuation may open another scene.
     close();
@@ -376,7 +401,7 @@ export function createStoryView(ctx) {
   $('rollTab2').addEventListener('click', () => { ctx.sfx.click(); rollCycle = 2; renderRoll(); });
 
   return {
-    isOpen, skip, openPast, openRoll, play, resume, playWhere,
+    isOpen, skip, openPast, openRoll, play, resume, playWhere, resetView,
     playFirst: (done) => playWhere({ kind: 'first' }, done),
     playCard: (cycle, L, done) => playWhere({ kind: 'card', cycle, L }, done),
     playAfter: (done) => playWhere({ kind: 'after' }, done),
