@@ -4,7 +4,7 @@
 
 - Base: `7bff41c9b8ad1cbf2e8911711bf4392bbd63cd9b` (v2.104.0, #351/#353 merged).
 - 범위: M05 후보 구현. 기존 제품 경로는 유지. 저장/commit, N01~03 구현 및 엔진 수정 없음.
-- **HOLD**: 실제 의뢰 피해/처치 원인 attribution 미완성(P1), 경량 CI 및 독립 검증 필요. 기능 수치·설계 변경 승인 요청 없음.
+- 사용자 결정(2026-12-13): 원인별 의뢰를 판정 가능한 의뢰로 재설계. P1 attribution 요구를 제거하고 전투 엔진은 유지한다. 새 HEAD 경량 CI 및 독립 검증 대기.
 - 독립 frozen oracle: #280 `c8e037a9b3da520f09ee154a573154ffab7cd5df`. 기존 정책 원문을 재사용했지만 frozen oracle 실행 증거는 아직 없음.
 
 ## 2. 소유 및 공개 API
@@ -28,11 +28,18 @@
 
 ## 4. 실제 questFacts
 
-`questFactsFromLegacy(s)`는 완전한 기존 terminal snapshot adapter. `questFactsFromBattle(result,rewardInfo,attribution)`은 BR result/확정 reward descriptor로 end,peak,specials,flips,crates,luck,treasure를 구성. G01 campaign-session은 lucky descriptor에 treasure boolean 보존. 전투 수치 변경 없음. M01의 campaign-finished.questFacts에 공급.
+사용자 승인 변경: 원인별 safe 17개와 drum kill 1개, 총 18개를 실제 terminal facts로 판정 가능한 의뢰로 교체한다. 나머지 42개, 레벨 ID, 보상(노트 1/구조 3/인연 2), 연구 해금 및 게시판 제약은 그대로 유지. 기존 달성 기록도 유지한다.
 
-keep/sp/flip/crate/treasure/luck/kill/safe는 기존 questDone 조건 그대로 적용. 승리, 유료 정산, C2, 미달성, 게시판 열림 조건을 먼저 판정. 필요한 metric이 누락되면 MISSING_QUEST_FACTS reject; 0으로 추정하거나 의뢰를 자동 완료하지 않는다.
+| 교체 유형 | 레벨 및 목표 |
+|---|---|
+| 병력 유지율 | L4/13/33 50%, L25/35 55%, L20/30/50/55 60%, L60 70% |
+| 전체 좀비 처치 | L9 10, L17 12, L27/29/34/39 15, L52/57 20 |
 
-**P1 / G01·전투 telemetry owner 협업, A01 연결 필수**: BR troops.byCause는 wall/drum contact를 prop, boss 개별 공격을 boss 등으로 합산한다. stats.kills는 creditRole 우선이라 drum-caused kill과 직접 처치가 분리되지 않는다. 따라서 현재 terminal aggregate만으로 safe/kill 의뢰 동등성을 보장할 수 없다. legacy stats.lostBy/stats.kb 의미와 일치하는 durable attribution maps(lossesByCause/killsByCause)를 실제 전투→checkpoint→restore→result까지 공급해야 한다. L27 drum kill 및 safe 의뢰별 positive/negative trace, 동일 checkpoint 복원 해시 검증 필요. M05 범위에서 전투 엔진을 수정하지 않는다. 실측 결과 없는 빈 map 금지. 이 결함은 A01에서 추측 adapter로 덮거나 P2로 내리지 말 것.
+수치는 보수적으로 선택한 초기 설계값이며 실제 달성률/최종 밸런스는 별도 게이트. 출현 수량의 구조적 가능성과 판정 경계를 테스트한다. 특정 처치 출처 또는 특정 피해 종류를 판정할 필요가 없어졌으므로 attribution 확장 및 전투 runtime 변경은 하지 않는다. 과거 safe/kill predicate는 과거 자료 비교용으로만 남고 활성 QUESTS에는 없다.
+
+`battle/campaign-quest-facts.js::questFactsFromBattle(result,rewardInfo)` → end,peak,specials,flips,crates,luck,treasure,kills. kills는 bfoe:* 합계(보스/장애물 제외). 상자는 실제 reward receipt, lucky/treasure는 reward descriptor를 읽는다. `campaign-session.js::campaignSettlementFacts`가 questFacts를 직접 제공하며 M01은 이 facts를 우선 전달한다. 기존 제품도 campaign-view 종료 projection에서 crates/luck/treasure를 채워 같은 평가 정보를 소비한다. G01 lucky descriptor의 treasure boolean 보존; 미확정 treasure는 추정하지 않는다. `questFactsFromLegacy`는 비교용 adapter.
+
+활성 predicate: keep/kills/sp/flip/crate/treasure/luck. 승리/유료 정산/C2/미달성/게시판 조건 유지. 필요한 metric 누락은 MISSING_QUEST_FACTS reject. A01은 실제 G01 terminal result의 questFacts를 사용한다.
 
 ## 5. S5 N01~03 계약
 
@@ -47,10 +54,10 @@ keep/sp/flip/crate/treasure/luck/kill/safe는 기존 questDone 조건 그대로 
 | F20-01~05, F21-02~03 | town/population/stage/day/phase/facts | legacy query parity, day, migration |
 | F22-01~05 | decor purchase/place/unplace, joy, festival, migration, coinPct | wallet ownership, stale/shortage/overflow, legacy query |
 | F23-01~02 | dispatch / return / away | actual M02/M04, legacy daySend, observer silence |
-| F24-01~02 | questDecision, terminal projection, notes/once-only, N02 trigger | 60 predicates, board boundary, missing facts, duplicate; actual safe/kill attribution HOLD |
+| F24-01~02 | questDecision, terminal projection, notes/once-only, N02 trigger | 60 predicates, spawn target bounds, G01→M01 terminal facts, board boundary, missing facts, duplicate; approved redesign |
 | F25-01~02 | research choose/labOpt/labMeta ordered grant | unlock/choice/switch, rounding/actual M02/M04 |
 
-Test entry: `node --test squad/tests/ar-m05/unit.mjs`; existing AR light workflow. Same-source legacy policy comparison is not independent frozen-oracle execution. Final evidence must use exact tested HEAD and CI results; do not mark unexecuted tests PASS. Existing product call path not replaced before A01. No change to game balance, version, permanent storage or N01~03 implementation. No merge before independent verification and P1 closure.
+Test entry: `node --test squad/tests/ar-m05/unit.mjs`; existing AR light workflow. Same-source legacy policy comparison is not independent frozen-oracle execution. Final evidence must use exact tested HEAD and CI results; do not mark unexecuted tests PASS. Existing product writer not replaced before A01; terminal projection supplies missing quest metrics. No combat balance, version, permanent storage or N01~03 change. The 18 quest targets are the user-approved exception to legacy equality. No merge before current HEAD verification and independent GO.
 
 ## 7. P2 / normal downstream handoff
 
