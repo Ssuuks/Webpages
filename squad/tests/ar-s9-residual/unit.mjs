@@ -98,15 +98,16 @@ test('F04-22 compound trap: fire, mine and saw all reach the real stage and reso
   for(const cause of ['fire','mine','saw'])assert.ok(has(c,'loss',x=>x.cause===cause),cause);
 });
 test('F04-25 generated half-road saw remains inside its authored lane during active movement',()=>{
-  const isHorde=s=>!s.trap&&s.xa*s.xb>0&&s.x>=s.xa&&s.x<=s.xb;
-  const l=findLevel(l=>(l.saws??[]).some(isHorde));
-  const s=l.saws.filter(isHorde).sort((a,b)=>Math.min(a.x-a.xa,a.xb-a.x)-Math.min(b.x-b.xa,b.xb-b.x))[0];
+  // Generator CHUNK.wave places its half saw exactly z + 26 - PHYS.sawHorde.ahead (6).
+  const cases=levels().flatMap(l=>(l.saws??[]).filter(s=>s.trap&&s.xa*s.xb>0&&l.chunks?.some(c=>c.kind==='wave'&&Math.abs(s.z-c.z-20)<1e-8)).map(s=>({l,s})));
+  assert.ok(cases.length,'actual generated wave-front half-saw witness required');
+  const {l,s}=cases.sort((a,b)=>Math.abs(a.s.x)-Math.abs(b.s.x))[0];
   const p=projected(l).props.find(x=>x.def==='bprop:saw'&&x.z===s.z&&x.x===s.x);
   assert.ok(p);
   const b=battle({props:[{...p,z:8}]});let min=Infinity,max=-Infinity;
   run(b,240,{},x=>{const q=x.state().field.props[0];if(q){min=Math.min(min,q.x);max=Math.max(max,q.x);}});
   assert.ok(min<=max);
-  assert.ok(min>=s.xa-1e-6&&max<=s.xb+1e-6,JSON.stringify({authored:[s.xa,s.xb],observed:[min,max]}));
+  assert.ok(min>=s.xa-1e-6&&max<=s.xb+1e-6,JSON.stringify({seed:l.seed,segment:l.params.seg,authored:[s.xa,s.xb],start:s.x,observed:[min,max]}));
 });
 for(const [id,key] of [['F05-02','spit'],['F05-13','cannon']])test(id+' actual '+key+' ranged attack inflicts its own loss',()=>{
   const b=battle({foes:[foe(key,12,{hp:100000})]});
@@ -138,7 +139,7 @@ test('F05-11 production moving fire enemy leaves fixed periodic hazard at succes
       assert.equal(q.fixed,true);assert.equal(q.n,4);positions.add(Math.round(q.oz*100));
     }
   });
-  assert.ok(positions.size>=2,'moving foe must leave more than one fixed trail area');
+  assert.ok(positions.size>=2,'moving foe must leave more than one fixed trail area; observed='+positions.size);
 });
 for(const [id,biome,roles] of [['F05-20','forest',['volley']],['F05-23','snow',['double']],['F05-23','city',['wide']]])test(id+' production '+biome+' boss resolves '+roles.join('/')+' pattern with warning',()=>{
   const b=battle();ok(b.command({kind:'enterArena',boss:'bboss:'+biome,x:0,dz:30,speed:0.01,hp:100000}));
