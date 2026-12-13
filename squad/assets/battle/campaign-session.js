@@ -1,7 +1,7 @@
 // CD-E07-A: campaign generation/progression is supplied by G01; only BR/L2 executes the encounter.
 // No DOM, Wallet, legacy tick or storage dependency. The app owns settlement and save publication.
 import {createBattle, restoreBattle} from './runtime.js';
-import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier} from './product.js';
+import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade} from './product.js';
 import {nice} from '../kernel/math.js';
 import {LANES} from './terrain.js';
 import {MAX_N, ROAD} from './geometry.js';
@@ -50,7 +50,7 @@ export function projectCampaignStage(content, level, {scope='campaign',endless=f
       const rewardKey=scope+':prop:'+p.id;
       if (Object.hasOwn(rewards,rewardKey)) throw new TypeError('Duplicate campaign prop '+p.id);
       const {type,v,k,size}=p.reward;
-      rewards[rewardKey]=endless?{...p.reward,...(p.lg?{group:p.lg}:{}),...(p.treasure?{treasure:true}:{})}:type==='unit'?{type,k}:type==='lucky'?{type,size,grouped:!!p.lg}:type==='gun'?{type}:{type,v};
+      rewards[rewardKey]=endless?{...p.reward,propId:p.id,...(p.lg?{group:p.lg}:{}),...(p.treasure?{treasure:true}:{})}:type==='unit'?{type,k}:type==='lucky'?{type,size,grouped:!!p.lg}:type==='gun'?{type}:{type,v};
       return {...loc,def:'bprop:reward-crate',rewardKey,...(p.lg?{group:'campaign:lucky:'+p.lg}:{})};
     }
     if (!props.has(p.kind)) throw new TypeError('Unmapped campaign prop '+p.kind);
@@ -122,7 +122,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
     throw new TypeError('Invalid campaign launch metadata');
   const {stage,rewards}=projectCampaignStage(content,level);
   const boss=get(content,'bboss','bboss:'+biome).id;
-  const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,
+  const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),
     arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp,speed:level.params.bossWalk}};
   validateArena(content,mode);
   const kitLevels=Object.fromEntries([

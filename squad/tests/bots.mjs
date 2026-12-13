@@ -13,7 +13,7 @@
    - misjudge sloppy와 같은 손놀림 + 결과가 15% 안으로 비슷한 줄에서 30% 틀린 칸 — 계산 실수형
    - 꼼수: idle(가만히), random(마구), hold(x 고정), faceworst(늘 겉보기로 가장 나쁜 칸 — 잭팟 줄에서는 쏘아 올리기 전략이 된다,
      옛 이름 worst), trueworst(늘 끝까지 쏘아 올려도 가장 나쁜 칸) */
-import * as C from '../assets/core.js';
+import * as C from './archived-pre-e07/core.js';
 
 /* mulberry32 — 상태를 객체에 둬서 복제할 수 있게 */
 function next(st) {

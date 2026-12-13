@@ -1,8 +1,8 @@
 import {runActionSlot,hasBattleSlot,commandAmount} from './turn-context.js';
-import {MARK_AHEAD, LANES} from './terrain.js';
-import {SQUAD_DEPTH, hitHalf, SOLDIER_HP, touches} from './geometry.js';
-import {overlap, clamp} from '../kernel/math.js';
-import {DT} from '../kernel/contracts.js';
+import {MARK_AHEAD, LANES} from '../../../assets/battle/terrain.js';
+import {SQUAD_DEPTH, hitHalf, SOLDIER_HP, touches} from '../../../assets/battle/geometry.js';
+import {overlap, clamp} from '../../../assets/kernel/math.js';
+import {DT} from '../../../assets/kernel/contracts.js';
 
 // B03 rule execution. Bound once at the composition root; no reverse import into core.
 export function createHazards(rules, ports) {

@@ -5,7 +5,7 @@
           node squad/tools/dawn-confirm.mjs --summarize /tmp/dawn-0.jsonl ... /tmp/dawn-3.jsonl
    All output JSONL is raw evidence. No production rules or values changed. */
 import fs from 'node:fs';
-import * as C from '../assets/core.js';
+import * as C from '../tests/archived-pre-e07/core.js';
 import * as R from '../assets/roster.js';
 import { runEndless, makePicker } from './endless.mjs';
 import { makeBot } from '../tests/bots.mjs';

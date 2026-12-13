@@ -6,7 +6,7 @@ import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
-import {supportCoinMultiplier} from './product.js';
+import {supportCoinMultiplier,bossGrade} from './product.js';
 import {createEndlessSession} from './endless-session.js';
 
 const copy=x=>structuredClone(x);
@@ -55,8 +55,8 @@ function modeDiff(content,mode,s,view,activeMods,{id,allowStage=true}={}){
   if(advance&&!allowStage)throw new Error('Unexpected stage inside reward');
   const commands=[],n=Math.round(s.squad.n)-view.n,slotCap=spMax(s);
   if(slotCap!==mode.slotCap)commands.push({kind:'setSpecialCap',cap:slotCap});
-  if(n>0)commands.push({kind:'grantTroops',n,why:'mode'});
-  if(n<0&&s.squad.n>0)commands.push({kind:'retireTroops',n:-n});
+  if(n>0)commands.push({kind:'grantTroops',n,why:allowStage?'mode':'crate'});
+  if(n<0)commands.push({kind:allowStage?'retireTroops':'trapLoss',n:-n});
   for(const p of s.squad.sp){
     const from=view.squad.specials.find(x=>tail(x.kind)===p.k)?.lv??0;
     const d=content.battle.require('bspecial','bspecial:'+p.k).data;
@@ -94,6 +94,10 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     bossTerms:m=>{const s=scratch(m),i=segInfo(m.segment);return {grade:i.tag,coin:segCoins(m.segment),parts:CALL.egg,eggChance:eggP(s)};},
     afterBoss(m,_,view,mods){
       const s=scratch(m,view);
+      if(s.endless.bld)for(const [id,lv] of Object.entries(view.activity.down)){
+        const k=tail(id), down=s.endless.bld.down;
+        if(!down.some(x=>x.k===k))down.push({k,lv});
+      }
       const oldStart=arenaTick??view.tick;
       const boss={...view.boss,t:Math.max(0,(view.tick-oldStart)/60),r:view.boss?.depth??1};
       s.boss=boss;
@@ -114,7 +118,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     reward(r,live,_,m,view,mods){
       if(!r)throw new Error('Endless crate not in stage plan');
       const s=scratch(m,view);
-      applyEndlessCratePolicy(s,r);
+      applyEndlessCratePolicy(s,r,r.propId);
       return modeDiff(content,m,s,view,mods,{allowStage:false});
     },
   };
@@ -143,7 +147,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     const st=update();
     syncCampaignView(st,asView,{events:withEvents});
     st.stats.coins=m.crateCoins;st.stats.lost-=st.stats.lostBy.settled??0;const {settled,...losses}=st.stats.lostBy;st.stats.lostBy=losses;
-    st.bossLedger=m.ledger;st.squad.tier=m.gunStars;
+    st.bossLedger=m.ledger;st.bossGrade=bossGrade(segInfo(m.segment).tag);st.squad.tier=m.gunStars;
     if(withEvents){
       const key=JSON.stringify(m.events);
       if(key!==lastEvents&&m.events?.length){

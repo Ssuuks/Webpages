@@ -1,10 +1,10 @@
 import {allocateBattleId} from './state.js';
-import {DT} from '../kernel/contracts.js';
-import {divAt, laneAt, laneBounds, laneCell, LANE_X} from './terrain.js';
-import {clamp, overlap} from '../kernel/math.js';
-import {touches, hitHalf, SQUAD_DEPTH, SOLDIER_HP, REACT_FAR, VMAX, ACCEL, EDGE, moveTimeFrom, ROAD, slamFairWarn} from './geometry.js';
+import {DT} from '../../../assets/kernel/contracts.js';
+import {divAt, laneAt, laneBounds, laneCell, LANE_X} from '../../../assets/battle/terrain.js';
+import {clamp, overlap} from '../../../assets/kernel/math.js';
+import {touches, hitHalf, SQUAD_DEPTH, SOLDIER_HP, REACT_FAR, VMAX, ACCEL, EDGE, moveTimeFrom, ROAD, slamFairWarn} from '../../../assets/battle/geometry.js';
 import {runBattleSlot,runActionSlot,hasBattleSlot,commandAmount,turnContext} from './turn-context.js';
-import {rand} from '../kernel/rng.js';
+import {rand} from '../../../assets/kernel/rng.js';
 
 // B04 rule execution. Bound once at the composition root; no reverse import into core.
 export function createOpponents(rules, ports) {

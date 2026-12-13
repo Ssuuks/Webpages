@@ -1,7 +1,7 @@
 // CD-E07 B4. Raid/repair generation and the permanent ledger remain G03/M03-owned.
 // The old initializer supplies resolved layout, wave scale, consumables and roster only.
 import {createBattle} from './runtime.js';
-import {productRequiredAhead} from './product.js';
+import {productRequiredAhead,bossGrade} from './product.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {DT} from '../kernel/contracts.js';
 import {MAX_N} from './geometry.js';
@@ -25,7 +25,7 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const start=screen.squad.n, hero=screen.hero?'bhero:'+screen.hero.id:undefined;
   const specials=screen.squad.sp.map(f=>'bspecial:'+f.k);
   const config={runId,seed:level.seed>>>0,squad:'bsquad:main',stage,
-    mode:{win:'boss',kind:screen.raid.fix?'repair':'defense',level:level.L,cycle:screen.raid.c},
+    mode:{win:'boss',kind:screen.raid.fix?'repair':'defense',level:level.L,cycle:screen.raid.c,grade:bossGrade(level.tag)},
     initial:{troops:start,cap:MAX_N,attackMul:1+.05*screen.fireLv,lossMul:1/(1+armorPerLevel*screen.raid.armor),
       ...(hero?{heroCharge:35}:{})},
     loadout:{specialCap:3,specials,specialLevels:Object.fromEntries(screen.squad.sp.map(f=>['bspecial:'+f.k,f.lv])),facilities,

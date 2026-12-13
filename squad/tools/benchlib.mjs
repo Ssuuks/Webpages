@@ -7,7 +7,7 @@
      core.js·store.js가 새 함수를 내보내면 그것을 쓰고, 없으면 지금(main.js) 규칙을 흉내 낸다. */
 import fs from 'node:fs';
 import { Worker } from 'node:worker_threads';
-import * as C from '../assets/core.js';
+import * as C from '../tests/archived-pre-e07/core.js';
 import * as S from '../assets/store.js';
 import * as R from '../assets/roster.js';
 import { makeBot, BOT_INFO, botKind } from '../tests/bots.mjs';

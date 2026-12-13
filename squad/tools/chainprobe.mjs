@@ -1,7 +1,7 @@
 /* 작렬 유폭 연쇄 · 저격총 넘침 관통 측정(ENDGAME.md 39.1): 120마리 무리(5줄 × 24, 간격 gap m)에 저격총 한 발(좀비 체력의 3배)을 쏘고
    1초 안에 쓰러진 수를 센다 — 넘침 관통(thru)이 있을 때 / 없을 때. 유폭(죽은 좀비가 제 최대 체력 × chain으로 터짐)은 깊이만 FX_CHAIN_MAX로 막고 폭은 안 막는다.
    node squad/tools/chainprobe.mjs */
-import * as C from '../assets/core.js';
+import * as C from '../tests/archived-pre-e07/core.js';
 import * as R from '../assets/roster.js';
 
 const BLD = { start: C.START_N + 20, fire: 10, hero: { id: 'mungchi', lv: 5 }, unl: 3, ammoOpen: R.AMMO_IDS2, relicsOpen: R.RELIC_IDS.slice(), flame: true, build: 2 };

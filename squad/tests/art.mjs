@@ -186,7 +186,7 @@ test('축소 단계 고르기: 로그 거리 + ±10% 머뭇거림', () => {
 import { pickBuffer, lensOpt, createFlashLimiter, sceneryHash, sceneryX, sceneryZ, SCENERY_STEP, FRAMES, GLYPH_PAIRS } from '../assets/render.js';
 import { createFont, compactTexts, opText, shortN, GLYPH_CHARS } from '../assets/pix/font.js';
 import { makeView, fitView, project, P } from '../assets/view.js';
-import { ROAD, radius } from '../assets/core.js';
+import { ROAD, radius } from './archived-pre-e07/core.js';
 
 test('길가 소품은 도로·연석 밖에만(|x| ≥ 도로 반폭 + 0.9, V1)', () => {
   let n = 0;
@@ -337,7 +337,7 @@ test('게이트 글자: 짧은 꼴 후보와 미리 굽는 글자(그리는 중�
 /* F1(3단계): 내려찍기 빨간 띠는 실제로 맞는 범위 — 렌더러는 core.slamZone(칸 ± SLAM_EDGE·분대 반지름)으로 그리고, core.slamHits도 같은 범위를 쓴다 */
 test('내려찍기 빨간 띠 = 맞는 범위: 렌더러는 slamZone으로 그리고 slamHits와 같은 가장자리를 쓴다(F1)', async () => {
   const fs = await import('node:fs');
-  const C = await import('../assets/core.js');
+  const C = await import('./archived-pre-e07/core.js');
   const src = fs.readFileSync(new URL('../assets/render.js', import.meta.url), 'utf8');
   assert.match(src, /const zn = slamZone\(band, radius\(q\.n\)\)/, '렌더러가 slamZone으로 범위를 구한다(93절: 내려찍기 · 돌진이 같은 laneBand)');
   assert.match(src, /if \(b && b\.slam && b\.hp > 0\) laneBand\(q, b, b\.slam,/, '내려찍기 띠는 b.slam 범위로');
@@ -355,7 +355,7 @@ test('내려찍기 빨간 띠 = 맞는 범위: 렌더러는 slamZone으로 그�
    원칙: 위협이 맞히는 범위는 그린 것과 같거나 조금 작다(그린 크기의 80~100%, 더 크지 않게) — 화면에서 아슬아슬하게 비켜 갔으면 안 맞은 것.
    폰 두 화면(360×640@2, 390×844@3)과 데스크톱(1280×720@1), 달리기·보스전 렌즈 모두에서 그림 자료(SHEETS)와 카메라로 잰다. */
 import { formationPlan, formArrange, formGeom, composeSquad, greedyComp, nextComp, compSum, compCount, compWidth, needFor, muzzleOn, TIER, FORM_LIM, TANK_GAP, slotPos, heroZ, FORM_IN } from '../assets/render.js';
-import * as Core from '../assets/core.js';
+import * as Core from './archived-pre-e07/core.js';
 const HB_VIEWS = [['360x640', 360, 640, 2], ['390x844', 390, 844, 3], ['1280x720', 1280, 720, 1]];
 function hbView(w, h, dpr, dolly) {
   const b = pickBuffer(w, h, dpr);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
-import * as C from '../../assets/core.js';
+import * as C from '../archived-pre-e07/core.js';
 assert.ok(process.argv[2],'provide M02 checkout');
 const dir=resolve(process.argv[2]);
 const git=(...args)=>execFileSync('git',['-C',dir,...args],{encoding:'utf8'}).trim();

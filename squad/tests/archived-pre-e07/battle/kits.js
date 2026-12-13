@@ -1,9 +1,9 @@
 import {allocateBattleId} from './state.js';
-import {rand} from '../kernel/rng.js';
-import {DT} from '../kernel/contracts.js';
+import {rand} from '../../../assets/kernel/rng.js';
+import {DT} from '../../../assets/kernel/contracts.js';
 import {runActionSlot,hasBattleSlot,commandAmount,turnContext} from './turn-context.js';
-import {SQUAD_DEPTH, ROAD, EDGE} from './geometry.js';
-import {clamp, overlap} from '../kernel/math.js';
+import {SQUAD_DEPTH, ROAD, EDGE} from '../../../assets/battle/geometry.js';
+import {clamp, overlap} from '../../../assets/kernel/math.js';
 
 // B05 rule execution. Bound once at the composition root; no reverse import into core.
 export function createKits(rules, ports) {

@@ -134,10 +134,10 @@ test('E07 B1/B2: selected legacy loadout facts reach E06 as one command; run/seg
     loadout:{specialCap:4,specials:['bspecial:medic'],specialLevels:{'bspecial:medic':10},facilities:[]},
     stage:{rows:[],props:[],foes:[],speed:0,window:{ahead:120,back:10}}}});
   const b=make(),input={content,facts:{segment:1,weapon:'rifle',weaponLevel:10,ammoLevels:{pierce:5,cure:10},
-    specialLevels:{medic:10},enh:{medic:{l:1},rifle:{l:1}},relics:['guard','boots','resonator','pouch'],scoped:['supply:revive']}};
+    specialLevels:{medic:10},enh:{medic:{l:1},rifle:{l:1}},relics:['guard','boots','resonator','pouch','ladder'],scoped:['supply:revive']}};
   const plan=(battle,issued,facts=input.facts)=>planEndlessLoadout({...input,facts,activeMods:battle.checkpoint().mods,issued});
   const first=plan(b,{});
-  assert.deepEqual(first.unmapped,['relic:pouch']);
+  assert.deepEqual(first.unmapped,['relic:ladder']);
   assert.deepEqual(first.issued,{'spevo2:medic':1,'supply:revive':0,'enh:medic.legend':1,'relic:guard':1});
   assert.equal(b.command(first.command).ok,true);
   const copy=restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
@@ -369,4 +369,15 @@ test('E07 review P1-05: G02 real weapon crate rank raises rifle damage with no t
   assert.equal(crate.session.mode().policy.endless.bld.gl.rifle,1);
   const restored=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(crate.checkpoint())),runId:'g02-review-rank'});
   assert.equal(rankOf(restored),1);
+});
+test('E07 T: table-backed campaign 240 layouts and normal/elite/king launch grades survive cutover',()=>{
+  const grades=new Map();
+  for(let c=1;c<=4;c++)for(let L=1;L<=60;L++){
+    const lv=prepareLevel(L,c),kind=c===1?'campaign':c===2?'learning':'patrol';
+    const b=launch(L,c,{level:lv,kind}),m=b.checkpoint().battle.config.mode;
+    const grade=L%10===0?'king':L%5===0?'elite':'normal';
+    assert.equal(m.grade,grade);assert.ok(m.arena.hp>0);
+    if(c===1&&[4,5,10].includes(L))grades.set(grade,m.arena.hp);
+  }
+  assert.ok(grades.get('normal')<grades.get('elite')&&grades.get('elite')<grades.get('king'));
 });

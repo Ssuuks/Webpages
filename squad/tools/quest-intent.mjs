@@ -1,7 +1,7 @@
 /* 8-E5 representative screening; fixed candidates from G2. No QUESTS change here. */
 import { pathToFileURL } from 'node:url';
 import fs from 'node:fs';
-import * as C from '../assets/core.js';
+import * as C from '../tests/archived-pre-e07/core.js';
 import { QUESTS,questDone } from '../assets/quest.js';
 import { makeBot,play } from './benchlib.mjs';
 import { questBot } from './questbot.mjs';

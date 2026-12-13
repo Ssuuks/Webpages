@@ -1,10 +1,10 @@
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
   DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, starsFor, starGoals, parFor, coinsFor,
-  progress, radius, newEndless, endlessCoins, segInfo, upgCap, expectAt, petCoinMul,
+  progress, radius, newEndless, endlessCoins, segInfo, upgCap, expectAt,
   CARD, WEAPON, offerOf, segKings, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
   RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, fxCan, flameOn,
-  nMax, fmtN, trimT, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, rerollNext, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, COMBO_HALF, bossPatsAt, LANES, SAW2, segMood, segBk, petsOf,
+  nMax, fmtN, trimT, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, rerollNext, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, COMBO_HALF, LANES, SAW2, segMood, segBk, petsOf,
 } from './core.js';
 import { createRenderer, RELIC_COL, WTIER } from './render.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
@@ -19,6 +19,7 @@ import {createProductBattleContent} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView} from './battle/campaign-view.js';
 import {createRaidSession} from './battle/raid-session.js';
+import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
 import { paintedPortrait } from './settlementart.js';
 import { upgState, heroLimitOf, bumpDay, rescueOf, rescueTarget, migrantsOf, townPop, townStageInfo, townDots, anyDot, RESCUE } from './town.js';
@@ -1575,10 +1576,11 @@ function patIcons(box, list, b) {
     box.appendChild(c);
   }
 }
+const productBossPatList = def => battleContent.battle.require('bboss',def).data.patterns.map(p=>({k:p.role,up:0}));
 let patKey = '';
 function setBossPats() {
   const b = s && s.boss;
-  const list = b && b.all ? b.all.map((k) => ({ k, up: b.up ? b.up[k] | 0 : 0 })) : b && b.pat ? b.pat.map((k) => ({ k, up: 0 })) : [];
+  const list = b?.def ? productBossPatList(b.def) : [];
   const key = JSON.stringify([list, b && b.king ? b.pat : 0]);
   if (key === patKey) return;
   patKey = key;
@@ -1837,7 +1839,7 @@ function renderLoad() {
     }
     const R0 = P.relic && RELICS[P.relic];
     const tip = SUPPLY_IDS.filter((k) => P[k]).map((k) => `${SUPPLY[k].name}: ${SUPPLY[k].text()}`);
-    $('ldRelicInfo').textContent = R0 ? `${R0.name}: ${R0.text()}` : '';   // 69.1: 무한모드는 늘 개편 판 — 개편 판 유물에는 '대신'이 없다(판 안 카드의 relicBad와 같게)
+    $('ldRelicInfo').textContent = R0 ? `${R0.name}: ${relicGood(P.relic)}` : '';   // 69.1: 무한모드는 늘 개편 판 — 개편 판 유물에는 '대신'이 없다(판 안 카드의 relicBad와 같게)
     $('ldTotal').textContent = `${total() ? `보급 합계 ${total().toLocaleString()}코인 · ` : ''}가진 코인 ${data.coins.toLocaleString()}${tip.length ? `\n${tip.join(' · ')}` : ''}`;
     $('ldTotal').style.whiteSpace = 'pre-line';
   }
@@ -2116,7 +2118,7 @@ function settleEndless(st, id) {
         grantBoss(data,deckOfRun(st),row.segment,out.prev);
       }
     }
-    const coinMultiplier=brFor(st)?.coinMultiplier()??petCoinMul(st);
+    const coinMultiplier=brFor(st)?.coinMultiplier()??1;
     out.coins = Math.round(endlessCoins(st, 10 * upgOf('coin') + FIN.coin * finLv(data, 'coin')) * coinMultiplier * milestoneMul(st));   // 57.7 최종 보급: 무한모드 코인 +FIN.coin%p씩 · 80절 이정표 배수
     out.msMul = milestoneMul(st);
     out.lucky = coinMultiplier > 1;
@@ -2232,7 +2234,7 @@ let pickAt = 0;           // 카드가 뜬 시각(performance.now)
 let pickArm = null;       // 카드 위에서 새로 누른 손가락 { id, i }
 let pickSel = -1;         // 키보드로 고른 카드(-1: 아직)
 /* 유물의 좋은 점·대신 쪽 글 — 개편 판에서 달라진 것(넓은 탄낭: 슬롯 BUILD.pouch, 증원 카드가 없어 대신 쪽도 없다) */
-const relicGood = (id) => (id === 'pouch' && bldOf(s) ? `탄 효과를 ${FX_SLOTS}개 → ${BUILD.pouch}개까지 가질 수 있어요` : RELICS[id].text());
+const relicGood = (id) => ENDLESS_DEFERRED_RELICS.includes(id) ? '효과는 원정 개편에서 재검토해요. 획득·보유 기록은 유지돼요.' : (id === 'pouch' && bldOf(s) ? `탄 효과를 ${FX_SLOTS}개 → ${BUILD.pouch}개까지 가질 수 있어요` : RELICS[id].text());
 /* 유물 카드의 '지금 이 판에서는' 한 줄 — 무엇이 실제로 바뀌는지(설명만으로는 감이 안 오는 유물) */
 function relicNow(id) {
   if (!s || !s.endless) return '';
@@ -2516,7 +2518,11 @@ function renderPick() {
     list.appendChild(b);
   });
   $('pickNext').textContent = `다음: ${segToast(s.endless.seg + 1)}${bldOf(s) ? ` · 적정 ${fmtN(trimT(s.endless.seg))}명` : ''}`;   // 71절: 다음 구간 적정 병력(넘친 병력은 보스를 잡을 때 코인으로)
-  { const np = bossPatsAt(s, s.endless.seg + 1); if (np.length) { const w = document.createElement('span'); w.className = 'boss-pats'; patIcons(w, np, null); $('pickNext').appendChild(w); } }   // 다음 보스의 패턴 아이콘(23.5 — 들어가기 전에 안다)
+  const nextBoss = 'bboss:' + BIOMES[segInfo(s.endless.seg+1).biome].id;
+  const patterns = document.createElement('span');
+  patterns.className = 'boss-pats';
+  patIcons(patterns,productBossPatList(nextBoss),null);
+  $('pickNext').appendChild(patterns);
 }
 /* 93절 정비 보고: 보스를 잡은 뒤 카드보다 먼저 한 번(눌러야 넘어간다) — 의용군 합류 · 마을에 정착 · 다음 구간 출발 병력 · 코인.
    restInfo = 그 보스의 'rest'(core trimB) + 'segClear'(코인) + 'bossClear'(보스전 결과). restAck = 이미 넘긴 구간 */
@@ -3705,7 +3711,7 @@ function finishNow() {
   const P = prog(data, cyc);
   const prevStars = P.stars[L] | 0;
   const starsBefore = allStars(data);   // 57.7: 이 판으로 올 별3 보상(+5단계 · +1레벨)이 열렸는지 — 결과 화면 한 줄(2회차 엔딩 보상은 엔딩 화면이 알린다)
-  const coinMultiplier=brFor(s)?.coinMultiplier()??petCoinMul(s);
+  const coinMultiplier=brFor(s)?.coinMultiplier()??1;
   let coins = paid ? coinsFor(lv, s, won, stars, 10 * upgOf('coin')) * coinMultiplier : 0;
   // 부품(알 자리 — 알 하나 = 부품 CALL.egg): 2회차부터, 대왕 레벨(10의 배수)을 그 회차에서 처음 깰 때
   const partReward = campaignParts({ paid, won, cycle: cyc, L, prevStars });

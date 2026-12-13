@@ -2,7 +2,7 @@
  * E = distinct in-range eligible targets observed; S = distinct targets for which
  * a reachable geometric intent was available, not a proof of safe completion.
  * Unsupported target types keep E/S null. Actual stats remain the authority. */
-import * as C from '../assets/core.js';
+import * as C from '../tests/archived-pre-e07/core.js';
 import { rng } from '../tests/bots.mjs';
 const clamp=x=>Math.max(-C.EDGE,Math.min(C.EDGE,x));
 const center=p=>(p.x0+p.x1)/2;

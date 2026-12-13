@@ -8,7 +8,7 @@
    --dawn: 새벽 유물 풀(opt.dawn = 1) · --pair dawn: 같은 시드에서 dawn 없이/있이 두 판을 돌려 잡은 보스 차이(뒤 − 앞)를 잰다.
    --lab card4,rr,…: 연구소 판 안 갈래(opt.lab) · --pair lab:n: n단계 두 갈래를 같은 시드로 비교한다.
    --flame: 화염병 줄(4단계)을 연 판(특수병 카드·철창·금색 칸에 화염병이 나온다 — think는 화염병을 THINK.sp.flame으로 본다. '그 병과 우선' 고르기는 밸런스 때 더한다) */
-import * as C from '../assets/core.js';
+import * as C from '../tests/archived-pre-e07/core.js';
 import * as R from '../assets/roster.js';
 import { LAB_ROWS } from '../assets/lab.js';
 import { AMMO_IDS, fxK, RELICS, RELIC_IDS, BUILD, fx2Val, gunVal } from '../assets/roster.js';

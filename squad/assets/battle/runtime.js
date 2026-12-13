@@ -184,7 +184,7 @@ export function createBattle({ config, content, ports = {} }) {
     clock: { tick: 0, t: 0, phase: 'run', endT: 0, cause: null, epoch: 0 },
     squad: BS.createSquad(sqDef, 0, 0),
     field: BF.createField(), foes: BE.createFoes(), forces: { body: null, hero: null, supports: [], sources: [] }, raidFac: BD.createRaidFac(),
-    mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0, ...(cfg.loadout.startSpecialCap===undefined?{}:{specialCap:cfg.loadout.startSpecialCap}) }, stats: { damage: {}, kills: {}, healing: {}, events: 0, activity:{gates:0,flips:0,spGot:0,spUp:0,spLost:0,spPk:{}} },
+    mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0, ...(cfg.loadout.startSpecialCap===undefined?{}:{specialCap:cfg.loadout.startSpecialCap}) }, stats: { damage: {}, kills: {}, healing: {}, events: 0, activity:{gates:0,flips:0,spGot:0,spUp:0,spLost:0,spPk:{},down:{}} },
     rng: { ai: rng('ai'), field: rng('field'), squad: rng('squad') }, nextId: 1, deferred: [], pendingFacts: [], registry: {}, tombstones: {},
     diagnostics: { droppedDeferred: 0, saturated: 0, ignoredTerminalCmds: 0, hookRejected: 0, rootFallback: 0 },
   };
@@ -311,6 +311,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }
     windowCheck(ctx.stage, { specials: [...sq.sp.map(x => x.kind), kind] });
     const order = BS.addSpecial(sq, kind);
+    delete S.st.stats.activity.down[kind];
     BA.spawnSpecial(ctx, order, kind);
     S.st.stats.activity.spGot++;
     S.st.stats.activity.spPk[kind] = Math.max(1,S.st.stats.activity.spPk[kind]??0);
@@ -371,13 +372,20 @@ function runtime(cfg, content, st0, l20, ports) {
       else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
         x: S.l2.entity(ev.src)?.x ?? sq.x });
     });
+    const before = new Map(sq.sp.map(x=>[x.order,x]));
+    const drop = (o,kind) => {
+      const x=before.get(o);
+      if(x) st.stats.activity.down[x.kind]=x.lv;
+      BA.dropSpecial(ctx,o);st.stats.activity.spLost++;
+      cues.push({kind,order:o});
+    };
     for (const u of units.values()) {
       if (sq.wiped) break;
       const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe(), cfg.initial?.lossMul ?? 1);
       cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
-      for (const o of r.deaths) { BA.dropSpecial(ctx, o); st.stats.activity.spLost++; cues.push({ kind: 'specialLost', order: o }); }
+      for (const o of r.deaths) drop(o,'specialLost');
     }
-    if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) { BA.dropSpecial(ctx, o); st.stats.activity.spLost++; cues.push({ kind: 'specialLeft', order: o }); }
+    if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) drop(o,'specialLeft');
     evs.forEach((ev, i) => {
       const who = roles[i];
       if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef, pipe()); }
@@ -701,6 +709,7 @@ function runtime(cfg, content, st0, l20, ports) {
         if (st.foes.boss && !st.foes.boss.down && S.l2.entity(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
         st.foes.boss = null;
         if (stage) {
+          st.stats.activity.down={};
           st.field = { ...BF.createField(st.clock.t), stage }; st.foes = BE.createFoes(); st.mode.reached = false;
           if (st.clock.phase === 'offer') st.mode.back = 'run'; else st.clock.phase = 'run';
         }
@@ -919,10 +928,12 @@ function runtime(cfg, content, st0, l20, ports) {
     }
     for (const f of st.pendingFacts) need(FACT_ORDER.includes(f?.kind), 'pendingFacts', 'unknown fact ' + f?.kind);
     const activity=st.stats.activity;
-    need(activity && Object.keys(activity).sort().join(',')==='flips,gates,spGot,spLost,spPk,spUp', 'stats.activity', 'keys');
+    need(activity && Object.keys(activity).sort().join(',')==='down,flips,gates,spGot,spLost,spPk,spUp', 'stats.activity', 'keys');
     for(const k of ['flips','gates','spGot','spLost','spUp'])int(activity[k],0,Number.MAX_SAFE_INTEGER,'stats.activity.'+k);
     need(activity.spPk && typeof activity.spPk==='object' && !Array.isArray(activity.spPk),'stats.activity.spPk','shape');
     for(const [id,lv] of Object.entries(activity.spPk))int(lv,1,specialMaxLv(defOf(content,id,'bspecial')),'stats.activity.spPk.level');
+    need(activity.down && typeof activity.down==='object' && !Array.isArray(activity.down),'stats.activity.down','shape');
+    for(const [id,lv] of Object.entries(activity.down))int(lv,1,specialMaxLv(defOf(content,id,'bspecial')),'stats.activity.down.level');
     if (st.stats.rewards !== undefined) {
       need(Array.isArray(st.stats.rewards), 'stats.rewards', 'receipt array');
       const receiptIds = new Set();

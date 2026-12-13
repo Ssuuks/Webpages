@@ -4,7 +4,7 @@
    - 새 키트는 그 id가 아닐 때 옛 판 해시가 같다(옛 대장 셋 · 옛 펫으로 돈 판의 지문 = 단계 4 앞 커밋에서 잰 값) */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as C from '../assets/core.js';
+import * as C from './archived-pre-e07/core.js';
 import * as R from '../assets/roster.js';
 
 function run(lv, opt, pol, max = 9000) {

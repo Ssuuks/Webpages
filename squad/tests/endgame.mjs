@@ -2,7 +2,7 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import os from 'node:os';
-import * as C from '../assets/core.js';
+import * as C from './archived-pre-e07/core.js';
 import * as S from '../assets/store.js';
 import * as R from '../assets/roster.js';
 import { CYC } from '../assets/cyctable.js';
@@ -4022,7 +4022,7 @@ test('특수병 Lv1~5·짝 넷(개편 판, 18.3): 전문화 카드는 없고 Lv5
   const shots = (lv) => { const u = C.newEndless({ seed: 31, ...BLD }); u.endless.fx = {}; u.squad.n = 600; u.props = []; u.rows = []; u.saws = []; u.bullets = []; delete u.divs; u.squad.fireAcc = -99; u.squad.sp = [{ id: 7, k: 'rocket', cd: 0, lv }]; u.foes = [{ id: 99100, kind: 'grunt', x: 0, z: u.squad.z + 25, hp: 1e9, max: 1e9, spd: 0, home: 0, homeDist: 0, r: 0.42, alive: true, awake: true, hitT: -9 }]; C.step(u, { dir: 0 }); return u.rockets.length; };
   assert.deepEqual([shots(4), shots(5)], [1, 2]);
   // 저격수 Lv5: 보스·거구에게 ×3 — snipe 배수(big)
-  const src = (await import('node:fs')).readFileSync(new URL('../assets/battle/kits.js', import.meta.url), 'utf8');
+  const src = (await import('node:fs')).readFileSync(new URL('./archived-pre-e07/battle/kits.js', import.meta.url), 'utf8');
   assert.match(src, /const big = evo \? SP_EVO\.sniper\.v : 1;/);
   assert.equal(R.SP_EVO.sniper.v, 3);
   // 화염병 Lv5: 불 지대 길이 ×2
@@ -5898,7 +5898,7 @@ test('57.7절 — 최종 강화(무한모드 개편 판에만): 값 5,000 × 1.2
   };
   const w0 = wall(null), w10 = wall({ def: 10 });
   assert.ok(w0 > 0 && Math.abs(w10 - w0 / 1.3) <= 1, `벽 손실 ${w0} → ${w10}`);
-  const core = fs.readFileSync(new URL('../assets/core.js', import.meta.url), 'utf8');
+  const core = fs.readFileSync(new URL('./archived-pre-e07/core.js', import.meta.url), 'utf8');
   assert.ok(/\(fd > 0 \|\| sd > 0\) && cause !== 'gate'/.test(core), '방호는 게이트 손실에 안 든다');
   // 캠페인 · 앞 단계 판에는 없다
   const old = C.newEndless({ seed: 31, start: 40, fire: 30, unl: 3, fin: { fire: 10, def: 10 } });
@@ -5966,8 +5966,8 @@ test('58절 — 저격수는 상자·철창에 spCrate(작게), 로켓병은 상
     return 1e12 - p.hp;
   };
   assert.ok(run('rocket') > 0 && run('sniper') > 0, '로켓 · 저격이 길의 상자를 친다');
-  const core = fs.readFileSync(new URL('../assets/core.js', import.meta.url), 'utf8');
-  const kits = fs.readFileSync(new URL('../assets/battle/kits.js', import.meta.url), 'utf8');
+  const core = fs.readFileSync(new URL('./archived-pre-e07/core.js', import.meta.url), 'utf8');
+  const kits = fs.readFileSync(new URL('./archived-pre-e07/battle/kits.js', import.meta.url), 'utf8');
   assert.ok(/rk\.ck = BUILD\.rocket\.crate/.test(core) && /p\.kind === 'drum' \? 1 : rk\.ck \|\| 1/.test(kits), '로켓 상자 ×crate(드럼통은 그대로)');
   assert.ok(/hitProp\(s, t\.o, t\.o\.kind === 'crate' \|\| t\.o\.kind === 'cage' \? dmg \* BUILD\.spCrate : dmg\)/.test(kits), '저격수 상자 ×spCrate');
   assert.ok(/G && dv\.kind !== 'horde' \? G\.v\.dmg \* G\.v\.wall : 1/.test(core), '봇의 갈림길 판단도 총의 벽 몫을 본다(저격총으로 못 뚫는 벽에 들이받지 않게)');

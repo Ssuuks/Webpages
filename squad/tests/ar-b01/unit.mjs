@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as C from '../../assets/core.js';
+import * as C from '../archived-pre-e07/core.js';
 import {moveLateral} from '../../assets/battle/motion.js';
 import {radiusWithCap, touches, EDGE} from '../../assets/battle/geometry.js';
 import {laneBounds,divPad,padsUpdate} from '../../assets/battle/terrain.js';
-import {ownerSlice,readBattleFacts,addMen,removeMen,createOwnerPort} from '../../assets/battle/state.js';
-import {createModifierSlots,resolveContact} from '../../assets/battle/slots.js';
+import {ownerSlice,readBattleFacts,addMen,removeMen,createOwnerPort} from '../archived-pre-e07/battle/state.js';
+import {createModifierSlots,resolveContact} from '../archived-pre-e07/battle/slots.js';
 import {compileCatalog} from '../../assets/catalog/compile.js';
-import {STEP_STAGES} from '../../assets/battle/step.js';
+import {STEP_STAGES} from '../archived-pre-e07/battle/step.js';
 const make=()=>C.newGame(C.prepareLevel(1),C.expectLoadout(1));
 test('movement, collision and cap boundaries',()=>{
  const q={x:0,vx:0};assert.equal(moveLateral(q,{tx:100},1,null,()=>1),0);

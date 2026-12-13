@@ -1,7 +1,7 @@
 import test from 'node:test';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import * as C from '../assets/core.js';
+import * as C from './archived-pre-e07/core.js';
 import { RAID_TABLE } from '../assets/raidtable.js';
 import { raidSeedChunks, raidRuns, measure, FRONT_VERIFY_SEED, FRONT_VERIFY_N, frontSummary, frontVerificationTable, frontVerificationReports, frontReport, FRONT_EXPLORE_SEED } from '../tools/raidtable.mjs';
 

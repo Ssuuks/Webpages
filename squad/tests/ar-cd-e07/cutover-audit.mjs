@@ -10,11 +10,14 @@ function graph(rel) {
   seen.add(rel.href);
   const code=readFileSync(rel,'utf8');
   const path='./'+rel.pathname.split('/squad/').at(-1);
+  const banned = /(?:archived-pre-e07|assets\/battle\/(?:step|slots|turn-context|projectiles|kits|opponents|hazards|state|kit-loadout)\.js|assets\/catalog\/combat-data\.js)/;
+  assert.doesNotMatch(path,banned,'legacy engine cannot be shipped or loaded');
   if(!sw.includes(path))missing.push(path);
   for(const m of code.matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g))graph(new URL(m[1],rel));
 }
 graph(new URL('../../assets/main.js',import.meta.url));
 assert.equal(missing.length,0,missing.join(', '));
+assert.doesNotMatch(sw,/archived-pre-e07|battle\/(?:step|slots|turn-context|projectiles|kits|opponents|hazards|state|kit-loadout)\.js|catalog\/combat-data\.js/);
 const entries={
   campaign:main.includes('campaignScreen(lv,campaignOpts(run)'),
   attract:main.includes("id:'attract',kind:'attract'"),

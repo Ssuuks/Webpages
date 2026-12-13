@@ -57,7 +57,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   screen.battleHostileShots=p.projectiles.filter(o=>o.team==='enemy');
   screen.bullets=p.projectiles.filter(o=>o.team==='ally').map(o=>({...o,dx:o.dx,d:0,g:p.squad.weapon==='bweapon:shotgun'?'s':p.squad.weapon==='bweapon:marksman'?'m':undefined}));
   // Keep the dead boss position during the existing result animation.
-  screen.boss=p.boss?{x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
+  screen.boss=p.boss?{def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
     r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,hitT:-9}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.newTelegraphs=p.telegraphs;
@@ -70,7 +70,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   }
   if (screen.mode==='raid'&&screen.boss) screen.boss.t=(oldBoss?.t??0)+(events&&oldPhase==='arena'?DT:0);
   screen.stats.kills=p.kills;
-  const {spPk,kb,...activity}=p.activity;
+  const {spPk,kb,down:_,...activity}=p.activity;
   Object.assign(screen.stats,activity,{kb:{...kb},spPk:Object.fromEntries(Object.entries(spPk).map(([id,lv])=>[tail(id),lv]))});
   screen.stats.lost=p.ledger.lost;screen.stats.healed=p.ledger.healed;screen.stats.gained=p.ledger.gained;
   screen.stats.lostBy=p.losses;

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import * as C from '../assets/core.js';
+import * as C from './archived-pre-e07/core.js';
 import * as S from '../assets/store.js';
 import * as T from '../assets/town.js';
 
@@ -106,7 +106,7 @@ test('출격 날짜: bumpDay는 하루씩 올린다(town이 없어도)', () => {
 });
 
 test('판 규칙은 그대로다 — core.js는 마을을 모르고, sw.js VERSION과 patch.js ver가 짝이다', () => {
-  const core = fs.readFileSync(new URL('../assets/core.js', import.meta.url), 'utf8');
+  const core = fs.readFileSync(new URL('./archived-pre-e07/core.js', import.meta.url), 'utf8');
   assert.ok(!/town/i.test(core), 'core.js에 마을이 새지 않는다');
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   const patch = fs.readFileSync(new URL('../assets/patch.js', import.meta.url), 'utf8');

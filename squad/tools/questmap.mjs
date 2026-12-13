@@ -3,7 +3,7 @@
    Dynamic E/S and candidate acceptance require the separate intent-bot runs. */
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import * as C from '../assets/core.js';
+import * as C from '../tests/archived-pre-e07/core.js';
 import { LEARN } from '../assets/roster.js';
 
 const center = p => (p.x0 + p.x1) / 2;

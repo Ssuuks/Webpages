@@ -19,6 +19,8 @@ export function supportCoinMultiplier({runId,seed,outcome,supports,resonance={}}
   const odds=petP(p.id,p.lv)*(1+RES.sup*Math.max(0,resonance[p.id]|0));
   return rand(keyedRng('support:coin:settlement',seed,runId,p.id))<Math.min(1,odds)?1+Math.max(1,odds):1;
 }
+// Grade comes from the mode, not the biome/pattern. BR handles all pattern and phase execution.
+export const bossGrade = tag=>tag==='super'?'king':tag==='hard'?'elite':'normal';
 export const ENDLESS_WEAPON_RANK='bmod:endless-weapon-rank';
 export const CAMPAIGN_CRATE_RANK='bmod:campaign-crate-rank';
 

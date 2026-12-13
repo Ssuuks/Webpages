@@ -8,6 +8,9 @@ const actualAmmo = id => id==='cure'?'execute':id;
 const tierAt = (n,from,to) => n>=to?2:n>=from?1:0;
 const link=(key,lv=1)=>({key,lv});
 const modKey=x=>x.src+'|'+x.mod;
+// Owned by G02's offer/generator/reward/roster policy, not missing combat modifiers.
+const MODE_ONLY=new Set(['compass','dice','megaphone','coil','loot','scope','fourth','pledge','bag','pouch','lucky','hoard','manual']);
+export const ENDLESS_DEFERRED_RELICS=Object.freeze(['drum','charge','ladder']);
 
 /** A stage-boundary command and the matching next stamp. Caller must commit the stamp
  * only if the exact BR command succeeds, in the same active-run checkpoint. */
@@ -26,7 +29,7 @@ export function planEndlessLoadout({content,facts,activeMods,issued}) {
   if(gunStars>0)push('loadout:weapon-star',ENDLESS_WEAPON_RANK,gunStars);
   for(const mod of projectComboModifiers({ammo,specials,hero:hero?'bhero:'+kitTail(hero):undefined}))push('loadout:combo',mod);
   const known=[...upgrades, ...(mutationRush>0?[link('mutation:rush',mutationRush)]:[]),
-    ...relics.map(id=>link('relic:'+id)),
+    ...relics.filter(id=>!MODE_ONLY.has(id)).map(id=>link('relic:'+id)),
     ...Object.entries(enh).flatMap(([id,v])=>{
       const k=actualAmmo(id);
       const active=k===weapon||ammo.some(a=>a.id===k)||specials.includes('bspecial:'+k);

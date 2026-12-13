@@ -1,6 +1,6 @@
 import fs from 'node:fs';
-import * as C from '../assets/core.js';
-import {getDefenseLayout,getFacilityResultStats,FACILITY_IDS} from '../assets/facilities.js';
+import * as C from '../tests/archived-pre-e07/core.js';
+import {getDefenseLayout,getFacilityResultStats,FACILITY_IDS} from '../tests/archived-pre-e07/facilities.js';
 import {play,S,R} from './benchlib.mjs';
 import {flow} from './coinflow.mjs';
 import * as G from '../assets/guard.js';

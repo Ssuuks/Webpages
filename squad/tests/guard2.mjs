@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as S from '../assets/store.js';
 import * as G from '../assets/guard.js';
-import { RAID } from '../assets/core.js';
+import { RAID } from './archived-pre-e07/core.js';
 import { BOSS_PAT } from '../assets/roster.js';
 import { GUARD_REC } from '../assets/story.js';
 

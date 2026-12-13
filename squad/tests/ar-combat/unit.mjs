@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import * as core from '../../assets/core.js';
+import * as core from '../archived-pre-e07/core.js';
 import {gunCurve, gunVal} from '../../assets/roster.js';
-import {compileCombatCatalog,weaponDefinitions} from '../../assets/catalog/combat-data.js';
-import {createProjectiles} from '../../assets/battle/projectiles.js';
-import {turnContext} from '../../assets/battle/turn-context.js';
+import {compileCombatCatalog,weaponDefinitions} from '../archived-pre-e07/catalog/combat-data.js';
+import {createProjectiles} from '../archived-pre-e07/battle/projectiles.js';
+import {turnContext} from '../archived-pre-e07/battle/turn-context.js';
 
 test('B02: catalog-defined weapon with an unknown ID executes an existing curve', () => {
  const alias = {namespace:'weapon',id:'weapon:test-blunderbuss',source:'fixture',data:{pattern:'pellets',upgradeCurve:'pellets'}};
@@ -42,7 +42,7 @@ test('B03: signed addition, unit gain, caps, ceil and left-owned boundary', () =
 });
 
 test('B04: BattleStep threats use the composed contact resolver and existing bite path',async()=>{
- const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const {createModifierSlots}=await import('../archived-pre-e07/battle/slots.js');
  let contacts=0;
  const slots=createModifierSlots([{slot:'enemy.contactCounter',ordinal:0,owner:'test',apply:(_,facts)=>{
    assert.deepEqual(Object.keys(facts).sort(),['counter','eligible']);
@@ -84,8 +84,8 @@ test('B05: live BattleStep consumes projected kit stat, duration, charge and res
 });
 
 test('B04: nonlegacy opponent ID executes compiled ranged behavior in the wind command',async()=>{
- const {createOpponents}=await import('../../assets/battle/opponents.js');
- const {battleBehaviors}=await import('../../assets/catalog/combat-data.js');
+ const {createOpponents}=await import('../archived-pre-e07/battle/opponents.js');
+ const {battleBehaviors}=await import('../archived-pre-e07/catalog/combat-data.js');
  const alias={namespace:'opponent',id:'opponent:test-ranged',source:'fixture',data:{behavior:'ranged'}};
  const catalog=compileCombatCatalog([alias],'fixture');
  const opponents=createOpponents({opponentBehavior:battleBehaviors(catalog,'opponent')},{});
@@ -96,7 +96,7 @@ test('B04: nonlegacy opponent ID executes compiled ranged behavior in the wind c
 });
 
 test('B05: phase 06 invokes skill.cast once only when readiness admits the cast',async()=>{
- const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const {createModifierSlots}=await import('../archived-pre-e07/battle/slots.js');
  const casts=[];
  const slots=createModifierSlots([{slot:'skill.cast',ordinal:0,owner:'test',apply:(_,facts)=>casts.push(facts)}]);
  const s=core.newGame(core.prepareLevel(8),{start:48,hero:{id:'mungchi',lv:5}});
@@ -112,7 +112,7 @@ test('B05: phase 06 invokes skill.cast once only when readiness admits the cast'
 });
 
 test('B04: hit modifier is active in parent projectile step but no registry leaks after return',async()=>{
- const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const {createModifierSlots}=await import('../archived-pre-e07/battle/slots.js');
  const hits=[];
  const slots=createModifierSlots([{slot:'damage.hit',ordinal:0,owner:'test',apply:(n,facts)=>{hits.push([n,facts]);return n*2;}}]);
  const one=core.newGame(core.prepareLevel(1),{start:48});
@@ -128,7 +128,7 @@ test('B04: hit modifier is active in parent projectile step but no registry leak
 });
 
 test('B03: poison fog carries fractions and reports loss without owning troop count',async()=>{
- const {createHazards}=await import('../../assets/battle/hazards.js');
+ const {createHazards}=await import('../archived-pre-e07/battle/hazards.js');
  const owner=createHazards({},{});
  const q={n:60,fogAcc:0.75}, losses=[];
  owner.fogTick(q,0.125,n=>losses.push(n));
@@ -142,7 +142,7 @@ test('B03: poison fog carries fractions and reports loss without owning troop co
 
 
 test('BattleStep mode slot registrations receive narrow facts, never a battle object',async()=>{
- const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const {createModifierSlots}=await import('../archived-pre-e07/battle/slots.js');
  const seen=[];
  const check=(name,keys,result)=>({slot:name,ordinal:0,owner:'test',apply:(_,facts)=>{
    assert.deepEqual(Object.keys(facts),keys);
@@ -175,7 +175,7 @@ test('B05: an admitted new support ID executes its projected behavior in BattleS
  assert.throws(()=>core.newGame(core.prepareLevel(1),{projectedLoadout:{...projection,supports:[{...projection.supports[0],effect:'unknown'}]}}),/support behavior/);
 });
 test('B03 crate rewards request B02/G02 owner commands, without writing foreign state',async()=>{
- const {createHazards}=await import('../../assets/battle/hazards.js');
+ const {createHazards}=await import('../archived-pre-e07/battle/hazards.js');
  const commands=[],events=[];
  const state={squad:Object.freeze({tier:0}),endless:Object.freeze({bld:Object.freeze({gt:'shotgun',gl:Object.freeze({shotgun:1})})})};
  const h=createHazards({},{
@@ -191,7 +191,7 @@ test('B03 crate rewards request B02/G02 owner commands, without writing foreign 
 });
 
 test('B02: normal bullet impact provider changes actual foe HP using a bounded command',async()=>{
- const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const {createModifierSlots}=await import('../archived-pre-e07/battle/slots.js');
  let called=0,retained;
  const slots=createModifierSlots([{slot:'projectile.impact',ordinal:0,owner:'test',apply:(_,facts)=>{
   assert.equal(facts.targetKind,'foe');assert.equal(facts.targetId,987);
@@ -208,7 +208,7 @@ test('B02: normal bullet impact provider changes actual foe HP using a bounded c
 });
 
 test('B02: projectile.impact damage is a no-op after the base hit destroyed its target',async()=>{
- const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const {createModifierSlots}=await import('../archived-pre-e07/battle/slots.js');
  const facts=[],applied=[];
  const shell=core.createLegacyBattleShell({}, {slots:createModifierSlots([{slot:'projectile.impact',ordinal:0,owner:'test',apply:(_,f)=>{facts.push({kind:f.targetKind,alive:f.alive,hp:f.hp});applied.push(f.commands.damage(1));}}])});
  const lethal=core.newGame(core.prepareLevel(1),{start:48});
@@ -227,7 +227,7 @@ test('B02: projectile.impact damage is a no-op after the base hit destroyed its 
  assert.deepEqual(applied,[0,0,0]);
 });
 test('B02: provider damage on an overflow bullet keeps the 39.1 no-ammo-effect rule',async()=>{
- const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const {createModifierSlots}=await import('../archived-pre-e07/battle/slots.js');
  const make=hp=>{const s=core.newEndless({seed:781,start:300,build:2,unl:4,flame:true});Object.assign(s.endless.bld,{gt:'marksman',gl:{marksman:10}});s.endless.fx={acid:10,cure:5};
   s.foes=[{id:501,kind:'brute',x:s.squad.x,z:s.squad.z+4,hp,max:30,r:.8,spd:0,awake:true,alive:true}];
   s.bullets=[{x:s.squad.x,z:s.squad.z+3.3,d:0,dmg:10,base:10,hm:1,g:'m',thru:1,th:1}];return s;};
@@ -238,7 +238,7 @@ test('B02: provider damage on an overflow bullet keeps the 39.1 no-ammo-effect r
  assert.deepEqual(a.ev.map(e=>e.t),b.ev.map(e=>e.t));assert.equal(a.endless.cureN,b.endless.cureN);
 });
 test('B02: boss impact damage reports the bonus budget and the amount actually applied',async()=>{
- const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const {createModifierSlots}=await import('../archived-pre-e07/battle/slots.js');
  const s=core.newGame(core.prepareLevel(10),{start:300});
  for(let i=0;i<6000&&!(s.boss&&s.boss.hp>0&&s.bullets.length);i++)core.step(s,core.botInput(s));
  assert.ok(s.boss);
@@ -263,13 +263,13 @@ test('B05/P01: projected support metadata is validated on admission and restore 
 
 // Engine modules wired with only the named rules/ports a case needs; any other port is an inert stub.
 async function bareOpponents(rules,ports){
- const {createOpponents}=await import('../../assets/battle/opponents.js');
+ const {createOpponents}=await import('../archived-pre-e07/battle/opponents.js');
  const stub=(known)=>new Proxy(known,{get:(o,k)=>k in o?o[k]:(()=>undefined)});
  return createOpponents(new Proxy(rules,{get:(o,k)=>o[k]}),stub(ports));
 }
 
 test('B04/R04: a new elite ID runs the Catalog behavior it names, not a legacy ID branch',async()=>{
- const {battleBehaviors}=await import('../../assets/catalog/combat-data.js');
+ const {battleBehaviors}=await import('../archived-pre-e07/catalog/combat-data.js');
  const {TRAP3}=await import('../../assets/catalog/combat-tuning.js');
  const catalog=compileCombatCatalog([{namespace:'elite',id:'elite:glacier',source:'fixture',data:{behavior:'freeze'}},
   {namespace:'elite',id:'elite:digger',source:'fixture',data:{behavior:'burrow'}}],'fixture');
@@ -288,7 +288,7 @@ test('B04/R04: a new elite ID runs the Catalog behavior it names, not a legacy I
 });
 
 test('B04/R05: a new boss pattern ID runs its Catalog behavior and keeps its own cooldown/cue key',async()=>{
- const {battleBehaviors}=await import('../../assets/catalog/combat-data.js');
+ const {battleBehaviors}=await import('../archived-pre-e07/catalog/combat-data.js');
  const {BOSS_PAT,BUILD}=await import('../../assets/roster.js');
  const catalog=compileCombatCatalog([{namespace:'bossPattern',id:'bossPattern:storm',source:'fixture',data:{behavior:'barrage'}}],'fixture');
  const bossPatternBehavior=battleBehaviors(catalog,'bossPattern');
@@ -306,7 +306,7 @@ test('B04/R05: a new boss pattern ID runs its Catalog behavior and keeps its own
 test('B02–B05: battle engine modules carry no elite or boss-pattern content-ID branch',async()=>{
  const {readFile}=await import('node:fs/promises');
  for(const file of ['projectiles','hazards','opponents','kits']){
-  const text=await readFile(new URL(`../../assets/battle/${file}.js`,import.meta.url),'utf8');
+  const text=await readFile(new URL(`../archived-pre-e07/battle/${file}.js`,import.meta.url),'utf8');
   assert.doesNotMatch(text,/\.elite\s*[!=]==?\s*'/,file+': elite ID comparison');
   assert.doesNotMatch(text,/patOn\([^)]*'(volley|charge|line|wide|double|drumroll|firespray)'|BOSS_PAT\.\w|pcd\.\w|upOf\(b, '/,file+': boss pattern ID branch');
   assert.doesNotMatch(text,/\.k\s*[!=]==?\s*'|spLv\([^)]*'|hasSp\(/,file+': special-unit ID branch');
@@ -315,8 +315,8 @@ test('B02–B05: battle engine modules carry no elite or boss-pattern content-ID
 });
 
 test('B05/R07: special-unit level queries resolve Catalog behaviors, so a new special ID counts',async()=>{
- const {createKits}=await import('../../assets/battle/kits.js');
- const {battleBehaviors}=await import('../../assets/catalog/combat-data.js');
+ const {createKits}=await import('../archived-pre-e07/battle/kits.js');
+ const {battleBehaviors}=await import('../archived-pre-e07/catalog/combat-data.js');
  const catalog=compileCombatCatalog([{namespace:'special',id:'special:hawk',source:'fixture',data:{behavior:'marksman'}}],'fixture');
  const stub=(known)=>new Proxy(known,{get:(o,k)=>k in o?o[k]:(()=>undefined)});
  const kits=createKits(new Proxy({specialBehavior:battleBehaviors(catalog,'special')},{get:(o,k)=>o[k]}),stub({}));
@@ -338,7 +338,7 @@ test('B05/R07: a new actor ID on a Catalog kit gets that kit\'s passives (pengui
 });
 
 test('B03–B05 action slots: bounded owner commands only, expiring when the slot returns',async()=>{
- const {createModifierSlots}=await import('../../assets/battle/slots.js');
+ const {createModifierSlots}=await import('../archived-pre-e07/battle/slots.js');
  const kept={};
  const reg=(slot,apply)=>({slot,ordinal:0,owner:'test',apply:(_,facts)=>{assert.ok(Object.isFrozen(facts)&&Object.isFrozen(facts.commands));kept[slot]=facts.commands;return apply(facts);}});
  // skill.cast: extend lengthens only this cast and is capped at the starting duration
@@ -358,9 +358,9 @@ test('B03–B05 action slots: bounded owner commands only, expiring when the slo
 });
 
 test('B03: hazard.hit spare withholds part of a saw loss, never more than the pending loss',async()=>{
- const {createHazards}=await import('../../assets/battle/hazards.js');
- const {createModifierSlots}=await import('../../assets/battle/slots.js');
- const {turnContext}=await import('../../assets/battle/turn-context.js');
+ const {createHazards}=await import('../archived-pre-e07/battle/hazards.js');
+ const {createModifierSlots}=await import('../archived-pre-e07/battle/slots.js');
+ const {turnContext}=await import('../archived-pre-e07/battle/turn-context.js');
  const losses=[];
  const stub=(known)=>new Proxy(known,{get:(o,k)=>k in o?o[k]:(()=>undefined)});
  const hz=createHazards(new Proxy({PHYS:{saw:0},SAW2:{bite:0.1,flat:0,rate:0},SAW_HD:1,RELICS:{}},{get:(o,k)=>o[k]}),
@@ -375,10 +375,10 @@ test('B03: hazard.hit spare withholds part of a saw loss, never more than the pe
 });
 
 test('B04: boss.pattern delay only pushes back active pattern cooldowns',async()=>{
- const {battleBehaviors,compileCombatCatalog:compile}=await import('../../assets/catalog/combat-data.js');
+ const {battleBehaviors,compileCombatCatalog:compile}=await import('../archived-pre-e07/catalog/combat-data.js');
  const {BOSS_PAT,BUILD}=await import('../../assets/roster.js');
- const {createModifierSlots}=await import('../../assets/battle/slots.js');
- const {turnContext}=await import('../../assets/battle/turn-context.js');
+ const {createModifierSlots}=await import('../archived-pre-e07/battle/slots.js');
+ const {turnContext}=await import('../archived-pre-e07/battle/turn-context.js');
  const bossPatternBehavior=battleBehaviors(compile(),'bossPattern');
  const opponents=await bareOpponents({bossPatternBehavior,basePattern:()=>undefined,BOSS_PAT,BUILD,BOSS_PAT_UPTEXT:{}},
   {bossChill:()=>1,rageCd:()=>1,patFree:()=>false,upOf:()=>0,patOn:()=>false});
