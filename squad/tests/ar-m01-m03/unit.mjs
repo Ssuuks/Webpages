@@ -130,7 +130,7 @@ test('M03 alarm, settlement history and direct reward/defeat parity; battle dama
 });
 test('M03 auto / hire reward and failure cost parity with injected draws',()=>{
  for(const how of ['auto','hire'])for(const roll of [0,0.9999]){
-  const ctx=ctxAt(61),w=rich(),s=structuredClone(sync(ctx,w));s.fort.fac.tower=1;
+  const ctx=ctxAt(61),w=rich(),s=structuredClone(sync(ctx,w));s.fort.fac.tower=1;s.fort.scar=s.fort.scar.filter(id=>id!=='tower');
   const d=legacy(ctx,s,w),due=G.raidDue(d);assert.ok(due);
   const cmd={type:how,c:due.c,k:due.k,pick:{guard:1},rolls:[roll,0.2]};
   const a=must(reduceDefense(s,ctx,cmd,port(w)));let i=0;
@@ -167,4 +167,52 @@ test('M03 eight facility levels, dedicated slots, blueprint not spent, repair st
  assert.equal(reduceDefense(a.defense,ctx,r,port(a.wallet)).code,'STALE');
  const b=must(reduceDefense(s,ctx,{type:'terminal',facts:raidFact('won',true),receipt:false,scar:'barricade',sleep:5},port(w)));
  assert.deepEqual(b.defense.fort.scar,['tower']);assert.deepEqual(b.wallet,w);
+});
+
+test('M03 guard recruitment, gear, training, promotion and kit inventory preserve actual legacy policies',()=>{
+ const ctx=ctxAt(61);ctx.town.day=7;
+ let w=wallet({[C]:100000,[P]:1000,...Object.fromEntries(G.BLUEPRINTS.map(b=>['blueprint:'+b.id,1]))});
+ let s=structuredClone(sync(ctx,w));
+ s.guard.n=10;s.guard.gun=1;s.guard.armor=1;s.guard.units=[];s.guard.open=['sniper'];s.guard.uid=0;s.guard.hurt=0;s.guard.heal=0;
+ const cases=[
+  [{type:'recruit'},d=>G.buyRecruit(d)],
+  [{type:'gear',id:'gun'},d=>G.buyGear(d,'gun')],
+  [{type:'hire-unit',id:'sniper'},d=>G.hireUnit(d,'sniper')],
+  [{type:'train',uid:'u1'},d=>D.trainUnit(d,'u1')],
+  [{type:'promote',uid:'u1'},d=>G.promoteUnit(d,'u1')],
+  [{type:'craft-kit',id:'scope'},d=>D.craftKit(d,'scope')],
+  [{type:'equip-kit',uid:'u1',id:'scope'},d=>D.equipKit(d,'u1','scope')],
+  [{type:'equip-kit',uid:'u1',id:''},d=>D.equipKit(d,'u1','')],
+ ];
+ // Use explicit rescued population to exercise recruit (guard cap).
+ ctx.progress.stars=Object.fromEntries(Array.from({length:60},(_,i)=>[i+1,3]));
+ for(const [cmd,oldFn] of cases){
+  const old=legacy(ctx,s,w),before=structuredClone(s);
+  const a=must(reduceDefense(s,ctx,cmd,port(w))),o=oldFn(old);assert.equal(o.ok,true,JSON.stringify(o));
+  assert.deepEqual(s,before);
+  assert.equal(a.wallet.balances[C],old.coins);assert.equal(a.wallet.balances[P],old.parts);
+  for(const k of D.KITS)assert.equal(a.wallet.balances['item:guard-kit:'+k.id],old.guard.kits[k.id]??0);
+  delete old.guard.kits;delete old.guard.bp;assert.deepEqual(a.defense.guard,old.guard);
+  s=a.defense;w=a.wallet;
+ }
+});
+test('M03 direct admission consumable cost, free repair, repeated-blueprint draw and healing',()=>{
+ const ctx=ctxAt(),w=wallet({[C]:50000,[P]:1000,'blueprint:sandbag':1}),s=sync(ctx,w);
+ const a=must(defenseLaunchFacts(s,ctx,port(w),{c:1,k:1,pick:{guard:1,ammo:1}}));
+ const d=legacy(ctx,s,w),ro=D.raidOpts(d,1,1,{guard:1,ammo:1});
+ assert.deepEqual(a.garrison,{...G.guardReady(d),...ro.opt,c:1,k:1});
+ const pay=must(reduceDefense(s,ctx,{type:'direct-cons',c:1,k:1,pick:{guard:1,ammo:1}},port(w)));
+ assert.equal(w.balances[C]-pay.wallet.balances[C],a.cost.coin);
+ const terminal={type:'terminal',receipt:false,facts:raidFact(),rec:{},rolls:[0.1,0]};
+ const got=must(reduceDefense(s,ctx,terminal,port(w)));
+ assert.equal(got.outcome.bp,'scope');assert.equal(got.drawsUsed,2);
+ assert.equal(got.wallet.balances['blueprint:sandbag'],1);assert.equal(got.wallet.balances['blueprint:scope'],1);
+ const lose=must(reduceDefense(s,ctx,{...terminal,facts:raidFact('lost')},port(w)));
+ const healed=must(reduceDefense(lose.defense,ctx,{type:'heal-sortie'},port(w)));
+ assert.equal(healed.defense.guard.heal,Math.max(0,lose.defense.guard.heal-1));
+ const repair=structuredClone(s);repair.fort.sleep=3;repair.fort.scar=['tower'];
+ const fix=must(defenseLaunchFacts(repair,ctx,port(w),{c:1,k:1,fix:true,pick:{ammo:2}}));
+ assert.deepEqual(fix.cost,{coin:0,parts:0});assert.deepEqual(fix.garrison,{...G.guardReady(legacy(ctx,repair,w)),c:1,k:1,fix:1});
+ const loss=must(reduceDefense(repair,ctx,{type:'terminal',receipt:false,facts:raidFact('lost',true)},port(w)));
+ assert.deepEqual(loss.defense,repair);assert.deepEqual(loss.wallet,w);
 });
