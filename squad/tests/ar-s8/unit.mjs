@@ -60,3 +60,77 @@ test('U03 F33-04: unsupported, rejected or hidden wake acquisition leaves play u
   assert.equal(await hidden.request(),false);
   assert.equal(requests,0);
 });
+
+const productFile=path=>new URL('../../'+path,import.meta.url);
+async function shellHarness({broken=false,activeResult=null}={}){
+  const {readFileSync}=await import('node:fs');
+  const {runInNewContext}=await import('node:vm');
+  const scope='https://example.test/squad/';
+  const events={}, opened=[],deleted=[],precache=[];
+  let network=0,claimed=0;
+  const sw=readFileSync(productFile('sw.js'),'utf8');
+  const ctx={
+    URL,Request,Response,fetch:async()=>{network++;return new Response('network');},
+    caches:{
+      open:async n=>{opened.push(n);return{
+        match:async()=>activeResult,put:async()=>{},
+        addAll:async a=>{precache.push(...a);if(broken)throw Error('missing critical asset');}
+      };},
+      match:async()=>{throw Error('must not use global cache lookup');},
+      keys:async()=>['squad-v2.107.0','squad-v2.108.0','squad-art-private','other'],
+      delete:async n=>deleted.push(n),
+    },
+    self:{registration:{scope},clients:{claim:async()=>{claimed++;}},addEventListener:(n,f)=>{events[n]=f;}},
+  };
+  runInNewContext(sw+'\nglobalThis.shellPaths=SHELL;globalThis.currentVersion=VERSION;',ctx);
+  return {ctx,scope,events,opened,deleted,precache,readFileSync,
+    network:()=>network,claimed:()=>claimed,
+    event(n,fields={}){let result;events[n]({...fields,waitUntil:p=>{result=p;},respondWith:p=>{result=p;}});return result;},
+  };
+}
+
+test('P03 F38-05/06: deployable shell contains the complete live ESM graph and matching versions',async()=>{
+  const {existsSync}=await import('node:fs');
+  const h=await shellHarness();
+  const paths=new Set(h.ctx.shellPaths);
+  for(const p of paths)assert.ok(existsSync(productFile(p)),p);
+  const visited=new Set(),queue=['assets/main.js'];
+  while(queue.length){
+    const f=queue.pop();
+    if(visited.has(f))continue;
+    visited.add(f);
+    assert.ok(!/^(tests|tools|squad-next)\//.test(f),f);
+    assert.ok(paths.has('./'+f),'uncached import '+f);
+    const text=h.readFileSync(productFile(f),'utf8');
+    for(const m of text.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)['"]([.][^'"]+)['"]/g)){
+      const url=new URL(m[1],new URL(f,h.scope));
+      assert.ok(url.href.startsWith(h.scope),url.href);
+      const child=url.href.slice(h.scope.length);
+      assert.ok(existsSync(productFile(child)),'missing import '+child);
+      if(child.endsWith('.js'))queue.push(child);
+    }
+  }
+  assert.ok(visited.size>=120);
+  const {PATCH}=await import('../../assets/patch.js');
+  assert.equal(h.ctx.currentVersion,'squad-v'+PATCH.ver);
+  assert.ok(h.readFileSync(productFile('RULES.md'),'utf8').split('\n')[0].includes('v'+PATCH.ver));
+});
+
+test('P03 F38-05: broken install cannot activate; a shell request never mixes cache versions',async()=>{
+  const broken=await shellHarness({broken:true});
+  await assert.rejects(broken.event('install'),/missing critical/);
+  assert.equal(broken.claimed(),0);
+  const h=await shellHarness();
+  await h.event('install');
+  assert.ok(h.precache.every(req=>req.cache==='reload'));
+  await h.event('activate');
+  assert.deepEqual(h.deleted,['squad-v2.107.0']);
+  assert.equal(h.claimed(),0,'do not attach a different worker to an already loaded document');
+  const response=await h.event('fetch',{request:new Request(h.scope+'assets/platform.js?old-tab=1')});
+  assert.equal(response.status,503);
+  assert.equal(h.network(),0,'do not refill a critical file from a potentially new build');
+  const hit=await shellHarness({activeResult:new Response('current-cache')});
+  assert.equal(await(await hit.event('fetch',{request:new Request(hit.scope+'assets/main.js')})).text(),'current-cache');
+  assert.deepEqual(hit.opened,['squad-v2.108.0']);
+  assert.equal(hit.network(),0);
+});
