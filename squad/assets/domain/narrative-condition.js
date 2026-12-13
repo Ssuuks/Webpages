@@ -1,5 +1,6 @@
 // N01 evaluation for C01's validated inert conditions; unknown is not false.
-import {endedCycles,sceneReached} from '../store.js';
+import {endedCycles} from '../store.js';
+import {SCENES} from '../story.js';
 import {raidDue} from '../guard.js';
 import {isAway} from '../mates.js';
 import {townStage} from '../town.js';
@@ -33,12 +34,11 @@ export function narrativeFacts(d,extra={}){
     const key=legacyMate(f.id);
     if(type==='fact'){
       switch(f.kind){
-        case 'scene-seen':return typeof f.id==='string'?d.story.seen.includes(f.id):undefined;
+        case 'scene-seen':return typeof f.id==='string'&&(SCENES.some(s=>s.id===f.id)||extra.knownScenes?.has(f.id))?d.story.seen.includes(f.id):undefined;
         case 'member-owned':return key?own(d.mates,key):undefined;
         case 'member-present':return key?own(d.mates,key)&&!isAway(d,key):undefined;
         case 'no-alarm':return !raidDue(d);
         case 'guard-formed':return !!(d.guard&&d.guard.n>0);
-        case 'scene-reached':return f.when?sceneReached(d,f.when):undefined;
         default:return undefined;
       }
     }
@@ -52,6 +52,7 @@ export function narrativeFacts(d,extra={}){
         case 'bond-stage':return key&&own(d.mates,key)?d.bond[key]?.s??0:undefined;
         case 'trigger-cycle':return extra.cycle;
         case 'trigger-level':return extra.L;
+        case 'trigger-event':return extra.event;
         default:return undefined;
       }
     }
