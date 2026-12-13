@@ -156,3 +156,28 @@ test('S9 trace retains every authoritative ID once, the 30 S8 IDs, and proof for
     if(row[9]==='APPROVED-DIFF')assert.notEqual(row[6],'별도 승인 차이 미기록',row[0]);
   }
 });
+
+test('U02 skill ring derives the full modified window through checkpoint restoration',async()=>{
+ const [{prepareLevel,BOSS_GAP},{createProductBattleContent},{createCampaignSession,restoreCampaignSession},{newCampaignDisplay,syncCampaignView}]=await Promise.all([
+   import('../../assets/core.js'),import('../../assets/battle/product.js'),
+   import('../../assets/battle/campaign-session.js'),import('../../assets/battle/campaign-view.js'),
+ ]);
+ const content=await createProductBattleContent(),level=prepareLevel(3,1);
+ const make=supports=>createCampaignSession({content,level,runId:'skill-ring',biome:'desert',bossGap:BOSS_GAP,
+   start:100,fire:1,hero:{id:'mungchi',lv:2,charge:100},supports});
+ const regular=make([]), boosted=make([{id:'newt',lv:6}]);
+ for(const b of [regular,boosted])b.step({skill:true});
+ assert.equal(regular.heroActiveDuration(),5);
+ const duration=boosted.heroActiveDuration();
+ assert.ok(duration>5&&duration<10,duration);
+ for(let i=0;i<120;i++)boosted.step({dir:0});
+ const cp=boosted.checkpoint(),restored=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(cp))});
+ assert.deepEqual(restored.checkpoint(),cp);
+ for(const b of [boosted,restored]){
+   const screen=newCampaignDisplay(level,{hero:{id:'mungchi',lv:2}});
+   syncCampaignView(screen,b);
+   assert.ok(screen.hero.act>0&&screen.hero.act<duration);
+   assert.ok(Math.abs(screen.hero.T-duration)<1e-9,screen.hero);
+   assert.ok(screen.hero.act/screen.hero.T<0.85);
+ }
+});

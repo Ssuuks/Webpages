@@ -7,7 +7,7 @@ import os
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--chromium')
@@ -53,16 +53,22 @@ with sync_playwright() as p:
         g.goto(url+'/squad/',wait_until='domcontentloaded')
         g.wait_for_function('window.__squad?.mode==="title"')
         g.wait_for_timeout(1050)
-        for _ in range(15):
+        for _ in range(20):
             if g.locator('#scrStory').is_visible(): g.locator('#storySkip').tap(timeout=5000)
             elif g.locator('#scrJoin').is_visible(): g.locator('#joinLater').tap(timeout=5000)
             elif g.locator('#scrNotice').is_visible():
                 assert not any(x in g.locator('#noticeTitle').inner_text() for x in ['저장','오류','실패'])
                 g.locator('#noticeBtns button').first.tap(timeout=5000)
-            else: break
-            g.wait_for_timeout(350)
+            else:
+                try:
+                    g.locator('#btnPlay').tap(timeout=1600)
+                    break
+                except PlaywrightTimeout:
+                    if not any(g.locator('#'+name).is_visible() for name in ('scrStory','scrJoin','scrNotice')):
+                        raise
+            g.wait_for_timeout(450)
+        else: raise AssertionError('launch was blocked by town overlays')
         assert g.evaluate('__squad.app.game().app.set.autoSkill')==automatic
-        g.locator('#btnPlay').tap()
         g.wait_for_function('__squad.mode==="play"&&__squad.state?.hero?.id==="mungchi"')
         g.wait_for_function('__squad.state.tick>12')
         assert not g.evaluate('__squad.auto')
@@ -88,8 +94,25 @@ with sync_playwright() as p:
         assert g.locator('#skillLbl').inner_text()=='발동 중'
         first=g.evaluate('({uses:__squad.state.stats.heroUses,act:__squad.state.hero.act,charge:__squad.state.hero.charge,p:Number(document.querySelector("#skillBtn").style.getPropertyValue("--p"))})')
         assert first['act']>0 and first['charge']<1
+        assert 0.85 < first['p'] <= 1,first
         g.wait_for_timeout(450)
         last=g.evaluate('({uses:__squad.state.stats.heroUses,act:__squad.state.hero.act,p:Number(document.querySelector("#skillBtn").style.getPropertyValue("--p"))})')
         assert last['uses']==1 and last['act']<first['act'] and not errors,(first,last,errors)
+        assert 0 < last['p'] < first['p'] <= 1,(first,last)
+        assert abs(last['p'] - last['act'] / 5) < 0.006,last
+        if not automatic:
+            g.locator('#btnPause').tap();g.wait_for_function('__squad.mode==="pause"')
+            frozen=g.evaluate('({id:__squad.app.active().runId,act:__squad.state.hero.act,T:__squad.state.hero.T})')
+            g.locator('#pSaveQuit').tap();g.wait_for_function('__squad.mode==="title"')
+            g.reload(wait_until='domcontentloaded');g.wait_for_function('window.__squad?.mode==="title"')
+            g.locator('#resumeGo').tap();g.wait_for_function('__squad.mode==="pause"')
+            got=g.evaluate('({id:__squad.app.active().runId,act:__squad.state.hero.act,T:__squad.state.hero.T})')
+            assert got==frozen,(frozen,got)
+            g.locator('#pResume').tap()
+            g.wait_for_function('__squad.mode==="play"&&document.querySelector("#skillBtn").classList.contains("active")')
+            p_after=g.evaluate('Number(document.querySelector("#skillBtn").style.getPropertyValue("--p"))')
+            assert 0 < p_after <= last['p'],(last,p_after)
+            print('active duration and partial ring persist through IndexedDB reload',flush=True)
+        assert not errors,errors
         print(f'autoSkill={automatic}: one cast, real ready/active UI, authoritative use counter; active ring start={first["p"]:.2f}, after 450ms={last["p"]:.2f}',flush=True)
         c.close()

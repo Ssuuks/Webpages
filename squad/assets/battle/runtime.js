@@ -912,6 +912,15 @@ function runtime(cfg, content, st0, l20, ports) {
     }),
     activeModifiers:()=>deepFreeze(clone(S.st.mods)),
     view: () => buildView(S.st, S.l2, content, sqDef.start),
+    // Active and cooldown timers start together and count down by the same tick.
+    // The shipped active windows end before cooldown, even with duration
+    // modifiers. Derive the original window from saved timers so a restored
+    // battle doesn't show a freshly full ring. This query changes no state.
+    heroActiveDuration: () => {
+      const hero = S.st.forces.hero;
+      if (!hero || hero.act <= 0) return 0;
+      return hero.act + Math.max(0, ctx.kit(hero.def).cd - hero.cd);
+    },
     cues: () => freezeCues(cues),
     facts: () => facts_(),
     result: () => (TERMINAL.has(S.st.clock.phase) ? (result ??= buildResult()) : null),

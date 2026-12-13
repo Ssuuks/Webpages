@@ -151,7 +151,7 @@ function sessionOf(battle,rewards,supports) {
   const config=battle.checkpoint().config;
   const rewardIndex=structuredClone(rewards);
   return Object.freeze({
-    step:battle.step, view:battle.view, cues:battle.cues, facts:battle.facts, result:battle.result,
+    step:battle.step, view:battle.view, heroActiveDuration:battle.heroActiveDuration, cues:battle.cues, facts:battle.facts, result:battle.result,
     rewardInfo:key=>rewardIndex[key]?Object.freeze({...rewardIndex[key]}):null,
     settlementFacts:()=>{const result=battle.result();return result?campaignSettlementFacts(result,rewardIndex,{heroUses:battle.view().hero?.uses??0}):null;},
     coinMultiplier:()=>supportCoinMultiplier({runId:config.runId,seed:config.seed,outcome:battle.facts().phase,supports:entries}),
