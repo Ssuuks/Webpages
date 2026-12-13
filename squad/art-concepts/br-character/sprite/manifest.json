@@ -116,6 +116,36 @@
       "gitBlobSha": "3fe261355c4afc4cc0832c5b148ad6044860d8db",
       "derivedFrom": "sprite-fullbody-v06.webp",
       "review": "사용자 원본이 훨씬 나아 — 구도 변경 미채택"
+    },
+    {
+      "subjectId": "sprite",
+      "role": "idle-animation-reference",
+      "file": "sprite-idle-v01.webp",
+      "status": "CANDIDATE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        720,
+        1280
+      ],
+      "mode": "RGBA",
+      "bytes": 6284734,
+      "sha256": "2da5fd106a5a70fcc9b6cfd49b6cf408bd5f210aad90265417cd8ce226de7358",
+      "gitBlobSha": "eabd908c95c5abe99772740c0e13a6fa6b61a88d",
+      "source": "1000098681.gif (사용자 제공 GIF; 원본 개인 보관)",
+      "animation": {
+        "format": "animated-webp",
+        "frames": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": 0,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "losslessEncoding": true
+      },
+      "review": "청록색 크로마키 제거 후 Animated WebP 무손실 인코딩. 머리카락·버섯·녹색 작업복 보존, 외곽 일부 미세 청록색 잔흔. C1-P04 공개 가드와 연령 적합 표현 유지. 사용자 요청은 에셋 확보 기록에 한정. 대표 디자인 v08·초상·제품 binding 변경 없음. U02에서 실제 용도/표시 규격·모바일 성능·가장자리 및 재생 검수 후 제품 납품 여부 결정."
     }
   ],
   "review": {
