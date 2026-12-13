@@ -126,7 +126,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
       ...(hero?{hero:'bhero:'+hero.id}:{}),supports:supports.map(x=>'bsupport:'+x.id),
       specials:specials.map(x=>'bspecial:'+x.id),specialLevels:Object.fromEntries(specials.map(x=>['bspecial:'+x.id,x.lv]))}};
   const battle=createBattle({content,config,ports:portsFor(mode,rewards)});
-  const add=projectWeaponModifiers({weapon,ammo}).map(mod=>({mod,src:'campaign:launch'}));
+  const add=['bmod:ally-saw-special-guard',...projectWeaponModifiers({weapon,ammo})].map(mod=>({mod,src:'campaign:launch'}));
   if (add.length) {
     const applied=battle.command({kind:'setMods',add});
     if(!applied.ok) throw new Error('Campaign loadout: '+applied.reason);

@@ -4,6 +4,23 @@ import {DT} from '../kernel/contracts.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
 
+export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo}={}){
+  const out={
+    L:level.L,t:0,tick:0,phase:'run',endT:0,cause:'',speed:level.speed,arenaZ:level.arenaZ,stopZ:level.arenaZ+6,
+    fireLv:fire,params:level.params,squad:{x:0,z:0,vx:0,vz:level.speed,n:0,peak:0,sp:[],tier:0,pool:0},
+    rows:structuredClone(level.rows),marks:structuredClone(level.marks??[]),props:[],saws:[],foes:[],spits:[],bullets:[],rockets:[],
+    ev:[],boss:null,hero:hero?{...hero,charge:0,act:0,T:0,cd:0}:null,
+    stats:{kills:0,gained:0,lost:0,healed:0,coins:0,crates:0,gates:0,bossT:0,spGot:0,spLost:0,spUp:0,heroUses:0,flips:0,dmg:{},kb:{},lostBy:{},spPk:{},segs:[]},
+  };
+  if(level.cycle>1)out.cyc=level.cycle;
+  if(ammo)out.ammo=ammo;
+  if(pets.length)out.pet={...pets[0],procs:0};
+  if(pets.length>1)out.pets=pets.slice(1).map(p=>({...p,procs:0}));
+  for(const k of ['divs','lanes','pads','zones','winds','learn','rocks','mines'])if(level[k])out[k]=structuredClone(level[k]);
+  if(level.fires)out.flames=level.fires.map((p,id)=>({...p,id,t:1e9,T:1e9,road:1,lv:0}));
+  return out;
+}
+
 export function campaignBotInput(screen) {
   const q=screen.squad;
   const row=screen.rows.find(r=>!r.done&&r.z>=q.z&&r.z-q.z<16);
@@ -37,12 +54,16 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     return {id:o.id,kind:reward?(reward.type==='unit'?'cage':'crate'):tail(o.def),x0:o.x-o.halfX,x1:o.x+o.halfX,
       hp:o.hp,max:o.maxHp,z:o.z,alive:true,hitT:-9,open:o.open,reward};
   });
-  screen.bullets=p.projectiles.map(o=>({...o,dx:o.dx,d:0,g:p.squad.weapon==='bweapon:shotgun'?'s':p.squad.weapon==='bweapon:marksman'?'m':undefined}));
+  screen.battleHostileShots=p.projectiles.filter(o=>o.team==='enemy');
+  screen.bullets=p.projectiles.filter(o=>o.team==='ally').map(o=>({...o,dx:o.dx,d:0,g:p.squad.weapon==='bweapon:shotgun'?'s':p.squad.weapon==='bweapon:marksman'?'m':undefined}));
   // Keep the dead boss position during the existing result animation.
   screen.boss=p.boss?{x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
-    walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,hitT:-9}:
+    r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,hitT:-9}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.newTelegraphs=p.telegraphs;
+  screen.battleBodies=p.bodies;
+  screen.battleRadius=p.squad.radius;
+  screen.battlePhase=p.boss?.phase??null;
   if (screen.raid?.facilities) for(const f of screen.raid.facilities) {
     const live=p.facilities.find(x=>tail(x.def)===f.id);
     if(live)Object.assign(f,{state:live.state,hp:live.dur,maxHp:live.durMax,contribution:live.contribution});

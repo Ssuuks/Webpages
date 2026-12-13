@@ -163,3 +163,52 @@ test('E07 B3: fixed boss reward terms resolve once, in segment order, with indep
   assert.equal(two.at(-1).parts,4);
   assert.equal(two.reduce((n,x)=>n+x.coin,0),220);
 });
+test('E07 C: telegraphs consume the declared circle, line and cone geometry; body radius caps at 1.4',async()=>{
+  const {telegraphOutline}=await import('../../assets/battle/telegraph-view.js');
+  const p=telegraphOutline({shape:'line',x:3,z:8,ox:1,oz:1,dx:0,dz:1,length:7,width:4});
+  assert.deepEqual(p,[[-1,1],[-1,8],[3,8],[3,1]]);
+  const circle=telegraphOutline({shape:'circle',x:3,z:5,radius:4});
+  assert.ok(circle.every(([x,z])=>Math.abs(Math.hypot(x-3,z-5)-4)<1e-10));
+  const cone=telegraphOutline({shape:'cone',x:2,z:4,ox:1,oz:4,dx:1,dz:0,radius:5,angle:90});
+  assert.deepEqual(cone[0],[1,4]);
+  assert.ok(cone.slice(1).every(([x,z])=>x>1&&Math.abs(Math.hypot(x-1,z-4)-5)<1e-10));
+  for(const start of [1,10,35,150,1500,9999]){
+    const s=launch(1,1,{start});
+    const v=s.view();
+    assert.equal(v.n,start);assert.ok(v.squad.radius<=1.4);
+    assert.ok(v.bodies.some(x=>x.team==='ally'&&x.circles.length>=1));
+    assert.throws(()=>{v.bodies[0].circles[0].r=5;},TypeError);
+  }
+});
+test('E07 B3: actual BR boss opens an atomic offer; save, reroll, choice and road transition keep one ledger entry',async()=>{
+  const {createEndlessSession}=await import('../../assets/battle/endless-session.js');
+  const {buildSegment,segCoins}=await import('../../assets/core.js');
+  const seed=222,runId='g02:transition';
+  const seg=buildSegment(seed,2,100,0);
+  const bProj=projectCampaignStage(content,seg);
+  const next={segment:2,ledger:[],issued:{},rewards:bProj.rewards,
+    arena:{kind:'enterArena',boss:'bboss:snow',hp:seg.bossHp,dz:20}};
+  const stage={rows:[],foes:[],props:[],speed:1,arenaZ:0,window:{ahead:120,back:10}};
+  const cfg={squad:'bsquad:main',runId,seed,stage,mode:{win:'none',kind:'endless'},
+    initial:{troops:140},loadout:{specialCap:3,specials:[],facilities:[]}};
+  const meta={segment:1,ledger:[],issued:{},rewards:{},arena:{kind:'enterArena',boss:'bboss:desert',hp:10,dz:6}};
+  const option=n=>({commands:[{kind:'grantTroops',n},{kind:'beginSegment',stage:bProj.stage}],next});
+  const policy={
+    bossTerms:()=>({grade:'normal',coin:segCoins(1),parts:4,eggChance:0.25}),
+    offer:()=>({id:'s1',options:[option(2)]}),
+    reroll:()=>({id:'s1',options:[option(4)]}),
+  };
+  const b=createEndlessSession({content,policy,config:cfg,meta});
+  for(let i=0;i<1200&&b.facts().phase!=='offer';i++)b.step({tx:0});
+  assert.equal(b.facts().phase,'offer');
+  assert.equal(b.mode().ledger.length,1);
+  const cp=JSON.parse(JSON.stringify(b.checkpoint())),r=createEndlessSession({content,policy,checkpoint:cp});
+  assert.deepEqual(r.mode().ledger,b.mode().ledger);
+  const start=r.facts().n;
+  assert.equal(r.reroll(),true);
+  assert.equal(r.choose(0),true);
+  assert.equal(r.facts().phase,'run');assert.equal(r.facts().n,start+4);
+  assert.equal(r.mode().segment,2);
+  assert.equal(r.mode().ledger.length,1);
+  assert.equal(r.choose(0),false);
+});

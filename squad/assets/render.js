@@ -1,3 +1,4 @@
+import {telegraphOutline} from './battle/telegraph-view.js';
 /* 화면 그리기(도트) — 시뮬레이션 상태를 읽기만 한다(상태에 아무것도 쓰지 않는다).
    가로 약 190px의 낮은 해상도 버퍼에 그리고, 브라우저가 CSS image-rendering: pixelated 로 정수배 확대한다.
    이펙트(파편·떠오르는 숫자·흔들림)와 렌더러 전용 상태(축소 단계·번쩍임 제한)는 모두 여기서만 산다. */
@@ -3213,7 +3214,7 @@ export function createRenderer(cvs) {
      나누기(큰 것이 펑 → 작은 것들이 그 자리에서 튀어나와 흩어진다)·더하기(떨어져 내림)·빼기(연기 + 철모)를 고른다 */
   function updateFormation(s, dt, qx) {
     const q = sq;   // 카메라와 같은 시간축의 분대(R4)
-    const R = radius(Math.max(1, q.n));
+    const R = s.battleRadius ?? radius(Math.max(1, q.n));
     if (s !== formS) { units.length = 0; fading.length = 0; fComp = null; fArr = null; fGeo = null; fN = -1; formS = s; }
     // 배율: 분대 자리의 m당 px(옆)와, 앞뒤 끝까지의 화면 높이(원근 — 앞·뒤 따로)
     let ppm = 17, vf = 10, vb = 10, pb = 0;
@@ -4258,7 +4259,37 @@ export function createRenderer(cvs) {
     if (!project(view, x1, 0.03, z1)) return;
     pline(ax, ay, P.x, P.y);
   }
+  // Draw the runtime's exact world-space outline, not a legacy pattern estimate.
+  function drawBattleTelegraphs(s) {
+    for(const t of s.newTelegraphs??[]){
+      if(t.judgeAt<s.t)continue;
+      const poly=telegraphOutline(t);
+      if(poly.length<3)continue;
+      const p=[];
+      for(const [x,z] of poly)if(project(view,x,0.02,z))p.push([P.x,P.y]);
+      const mark=t.kind==='summon'||t.shape==='marker'||t.shape==='single';
+      ctx.fillStyle=mark?'#FFDA68':'#FF4659';
+      if(p.length===poly.length) {
+        ctx.save();
+        ctx.globalAlpha=mark?0.28:0.23;
+        ctx.beginPath();
+        for(let i=0;i<p.length;i++)if(i===0)ctx.moveTo(...p[i]);else ctx.lineTo(...p[i]);
+        ctx.closePath();ctx.fill();ctx.restore();
+      }
+      for(let i=0;i<poly.length;i++)hbLine(...poly[i],...poly[(i+1)%poly.length]);
+    }
+  }
   function drawHitbox(s, qx, lag) {
+    if(s.battleBodies){
+      for(const b of s.battleBodies) {
+        ctx.fillStyle=b.team==='ally'?HB_COL.squad:HB_COL.foe;
+        for(const c of b.circles)for(let i=0;i<16;i++){
+          const a=i*Math.PI/8,n=(i+1)*Math.PI/8;
+          hbLine(c.x+c.r*Math.cos(a),c.z+c.r*Math.sin(a),c.x+c.r*Math.cos(n),c.z+c.r*Math.sin(n));
+        }
+      }
+      return;
+    }
     const q = s.squad;
     const sh = hitShapes(s);
     const dxq = qx - q.x, dzq = sq.z - q.z;
@@ -4922,6 +4953,13 @@ export function createRenderer(cvs) {
     ctx.globalAlpha = 1;
     if (s.mode === 'raid') drawRaidApproach(s);
     drawDecals(s, bio, qx, lag);
+    drawBattleTelegraphs(s);
+    for(const p of s.battleHostileShots??[])if(project(view,p.x,0.55,p.z)){
+      const x=Math.round(P.x),y=Math.round(P.y),r=Math.max(1,Math.min(4,Math.round(P.s*.16)));
+      ctx.fillStyle='#20152C';ctx.fillRect(x-r-1,y-r-1,r*2+3,r*2+3);
+      ctx.fillStyle='#EA72ED';ctx.fillRect(x-r,y-r,r*2+1,r*2+1);
+      ctx.fillStyle='#FFE9FA';ctx.fillRect(x,y,1,1);
+    }
 
     // 정렬할 것 모으기
     nItems = 0;

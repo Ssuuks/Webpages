@@ -1,3 +1,4 @@
+import {radiusOf} from './squad.js';
 // CD-E04 BP (minimal) — read-only projection: bodies (world sub-circles from L2 queries), telegraphs (the same ability
 // data the resolution uses), projectiles, squad, hero button and tick cues (CD-E03 §6.12-9). Derived every call,
 // never saved, never written back, no RNG. Formation tiers/shot looks/muzzle timing are E07 (§6.15-4/5).
@@ -37,7 +38,7 @@ export function buildView(st, l2, content) {
   return deepFreeze({
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
     endT: st.clock.endT, cause: st.clock.cause,
-    squad: { x: sq.x, z: sq.z, vx:sq.vx, pool:sq.pool,
+    squad: { x:sq.x,z:sq.z,vx:sq.vx,pool:sq.pool,radius:radiusOf(sq.n),
       shots:st.forces.body?.tier??0, weapon:st.forces.body?.weapon??null,
       specials:sq.sp.map(x=>({...x})) },
     field: { row:st.field.row, props:st.field.props.flatMap(p=>{
@@ -58,8 +59,12 @@ export function buildView(st, l2, content) {
     gates: st.field.gates.map(g => ({ id: g.id, row: g.row, cell: g.cell, value: g.v })),
     // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).
     drain: { ...st.field.drain },
-    boss: be ? {def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
-    projectiles: l2.projectiles().map(p => ({ id: p.id, act: p.act, x: p.x, z: p.z, dx: p.dx, dz: p.dz })),
+    boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
+    projectiles:l2.projectiles().map(p=>{
+      const src=st.registry[p.src]??st.tombstones[p.src];
+      const team=l2.entity(p.src)?.team??(['foe','boss','prop','zone'].includes(src?.kind)?'enemy':'ally');
+      return {id:p.id,act:p.act,x:p.x,z:p.z,dx:p.dx,dz:p.dz,team,ability:p.ab,source:src?.kind??null};
+    }),
     hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses} : null,
     offer: st.mode.offer ? { id: st.mode.offer.id, choices: st.mode.offer.choices.length } : null,
   });
