@@ -589,4 +589,49 @@
       }
     }
   ]
+,
+  "ap1_c01": {
+    "workId": "AP1-C01",
+    "character": "penguin",
+    "date": "2026-12-13",
+    "revision": "v06",
+    "status": "CANDIDATE_PENDING_CONFIRMATION",
+    "decision": "기존 세션에서 V06 납품 준비 파일 확인, 직접 채택 발언은 현재 기록에서 미확인",
+    "features": "네이비 방한 파카·하늘색 모자와 헤드셋·휴대 무전기, 밝은 웃음. 겐키계 통신 전문가.",
+    "sourceOriginalSha256": "71f38f51384a0ab868b95adcb66d241c0594e52eccddd8cdbdfeed12ae426f22",
+    "design": "squad/art-concepts/br-character/penguin/AP1-C01-DESIGN.md",
+    "images": [
+      {
+        "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v06.webp",
+        "gitBlobSha": "9c7682e34500c15644631d0bb0b37649a594ce86",
+        "role": "representative-fullbody",
+        "referenceOnly": true,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGB"
+      },
+      {
+        "path": "squad/art-concepts/br-character/penguin/penguin-portrait-v06.webp",
+        "gitBlobSha": "257802d3bca3ddd9cdc261847f8fe25b639272b6",
+        "role": "default-dialogue-portrait",
+        "referenceOnly": true,
+        "dimensions": [
+          665,
+          660
+        ],
+        "mode": "RGB",
+        "cropXYWH": [
+          180,
+          0,
+          665,
+          660
+        ],
+        "assetKey": "portrait.penguin.default.neutral"
+      }
+    ],
+    "productApplied": false,
+    "review": "전신 및 동일 원본 크롭 직접 시각 검수, WebP 디코딩 및 Git blob 해시 확인. 제품 크롭/표정/alpha/anchor/모바일 미검증."
+  }
 }

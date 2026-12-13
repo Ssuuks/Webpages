@@ -1443,4 +1443,50 @@
     },
     "attempts": 1
   }
+,
+  "ap1_c01": {
+    "workId": "AP1-C01",
+    "character": "fox",
+    "date": "2026-12-13",
+    "revision": "v06",
+    "status": "ADOPTED",
+    "decision": "사용자 최신 정정: 모루는 v06이 맞는거같아",
+    "features": "붉은 앞치마·머리띠·권투 글러브, 탄탄한 어깨와 자신감 있는 웃음. 누님형 격투가와 접객의 갭.",
+    "sourceOriginalSha256": "9dcc1d152ad634882bdb00127e233cfce10a83d7a2e73e9fd80805b74790e0b6",
+    "sourceOriginalLibraryFileId": "libfile_c142814b5c948191af84fc8a9343d22c",
+    "design": "squad/art-concepts/br-character/moru-sol/AP1-C01-DESIGN.md",
+    "images": [
+      {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v06.webp",
+        "gitBlobSha": "257ae79bde3d12799e146f0fd7843e1104d81648",
+        "role": "representative-fullbody",
+        "referenceOnly": true,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGB"
+      },
+      {
+        "path": "squad/art-concepts/br-character/moru-sol/moru-portrait-sol-v06.webp",
+        "gitBlobSha": "eeffd3cdb6da4641bc1d4b236793b56b4c258763",
+        "role": "default-dialogue-portrait",
+        "referenceOnly": true,
+        "dimensions": [
+          665,
+          660
+        ],
+        "mode": "RGB",
+        "cropXYWH": [
+          180,
+          0,
+          665,
+          660
+        ],
+        "assetKey": "portrait.fox.default.neutral"
+      }
+    ],
+    "productApplied": false,
+    "review": "전신 및 동일 원본 크롭 직접 시각 검수, WebP 디코딩 및 Git blob 해시 확인. 제품 크롭/표정/alpha/anchor/모바일 미검증."
+  }
 }
