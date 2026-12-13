@@ -181,3 +181,32 @@ test('U02 skill ring derives the full modified window through checkpoint restora
    assert.ok(screen.hero.act/screen.hero.T<0.85);
  }
 });
+
+test('U02 F04-14/15 generated hidden wall stays hidden in the live view and JSON continuation',async()=>{
+ const [{prepareLevel,BOSS_GAP},{biomeOf},{createProductBattleContent},{createCampaignSession,restoreCampaignSession},{newCampaignDisplay,syncCampaignView}]=await Promise.all([
+   import('../../assets/core.js'),import('../../assets/roster.js'),import('../../assets/battle/product.js'),
+   import('../../assets/battle/campaign-session.js'),import('../../assets/battle/campaign-view.js'),
+ ]);
+ const content=await createProductBattleContent(),level=prepareLevel(27,2),prop=level.props.find(x=>x.hide===true);
+ assert.ok(prop);
+ const run=createCampaignSession({content,level,runId:'hidden-wall',biome:biomeOf(27).id,bossGap:BOSS_GAP,start:9999,fire:25});
+ function look(b){
+   const screen=newCampaignDisplay(level);syncCampaignView(screen,b);
+   const q=screen.props.find(x=>x.z===prop.z&&x.kind===prop.kind);
+   return [q,q?.z-screen.squad.z];
+ }
+ let observed=false;
+ for(let i=0;i<2000;i++){
+   const [p,d]=look(run);
+   if(p&&d>45){
+     assert.equal(p.hp,372);
+     assert.equal(p.hide,true);
+     const cp=run.checkpoint();const next=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(cp))});
+     assert.equal(look(next)[0]?.hide,true);
+     assert.deepEqual(next.checkpoint(),cp);
+     observed=true;break;
+   }
+   run.step({dir:0});
+ }
+ assert.ok(observed,'real BR prop admitted before reaching the reveal distance');
+});

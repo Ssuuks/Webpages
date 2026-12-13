@@ -4,7 +4,7 @@ import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
   segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
 import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
-import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
+import {newCampaignDisplay,syncCampaignView,hiddenPropKeys} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
 import {supportCoinMultiplier,bossGrade} from './product.js';
 import {endlessSettlementFacts} from './endless-ledger.js';
@@ -149,6 +149,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     if(current.endless?.seg!==k){
       for(const x of visualKeys)delete current[x];
       Object.assign(current,copy(m.visual));
+      current.hiddenProps=hiddenPropKeys(m.visual.props);
       current.foes=[];current.props=[];current.saws=[];
     }
     Object.assign(current,copy(m.policy));

@@ -26,6 +26,7 @@
 | AR-I-P02 | 플레이로그·분석/조언 | 엔진 | B/G 결과, M04 event 계약 | 완료 — S6 #356 머지 | [S6 인수](work/base-remaster/br-c-functional-analysis/AR-P02-HANDOFF.md) |
 | AR-I-A01 | 단일 writer·command/query·세션/저장/정산 통합 | 엔진 | G/M/N/P01 계약 | 완료 — S7 #363 머지; 제품 통합 인수, 실기기 경계는 AR-EQ | [A01 작업판](work/base-remaster/br-c-functional-analysis/AR-A01-WORKBOARD.md), [A01 인수](work/base-remaster/br-c-functional-analysis/AR-A01-HANDOFF.md) |
 | AR-I-U01 | 화면 흐름·입력·튜토리얼 | UX | A01 projection/command 계약 | S8 #366 후보 구현/증거 확보 중; 잔여 화면·실기 검증 | AR 상세 U01 |
+| FUT-HERO-AUTO | 플레이어 대장 자동 스킬 재개 | UX·전투 | 승인까지 강제 OFF; 공통 조건·데이터 정책 설계 및 실전 검증 후 별도 개방 | 미래 과제 (지원·특수병 및 시험 봇 무변경) | [S9 결과](work/base-remaster/br-c-functional-analysis/AR-EQ-RESULTS.md) |
 | AR-I-U02 | 전투/마을/장면 표현·에셋 | UX | A01/C01 계약 | S8 #366 후보; 기존 초상 fallback 검증, 표시·성능 실측 일부 미검증 | AR 상세 U02 |
 | AR-I-U03 | 설정·음향·진동·저사양 | UX | A01 설정 계약 | S8 #366 후보; 설정·wake lock 검증, 실제 음향/진동 확인 이관 | AR 상세 U03 |
 | AR-I-P03 | 오프라인·캐시·PWA·버전 통합 | UX/통합 | A01/U01~03 및 최종 모듈 목록 | S8 #366 후보; Chromium 오프라인·갱신 확인, 출시 승인 아님 | AR 상세 P03 |

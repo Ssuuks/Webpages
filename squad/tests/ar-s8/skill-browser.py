@@ -72,6 +72,8 @@ with sync_playwright() as p:
         g.wait_for_function('__squad.mode==="play"&&__squad.state?.hero?.id==="mungchi"')
         g.wait_for_function('__squad.state.tick>12')
         assert not g.evaluate('__squad.auto')
+        assert not g.evaluate('__squad.data.set.autoSkill')
+        assert g.locator('#set-autoSkill').count()==0
         assert g.locator('#skillBtn').is_visible()
         assert g.evaluate('__squad.state.stats.heroUses')==0
         if not automatic:
@@ -79,17 +81,18 @@ with sync_playwright() as p:
             assert g.evaluate('__squad.state.stats.heroUses')==0
         for _ in range(120):
             if g.locator('#guide').is_visible():g.locator('#guideOk').tap(timeout=2500)
-            if g.evaluate('__squad.state.stats.heroUses>0' if automatic else '__squad.state.hero.charge>=1'):
+            if g.evaluate('__squad.state.hero.charge>=1'):
                 break
             g.wait_for_timeout(225)
         else: raise AssertionError(g.evaluate('({mode:__squad.mode,t:__squad.state.t,hero:__squad.state.hero,phase:__squad.state.phase,uses:__squad.state.stats.heroUses})'))
-        if not automatic:
-            g.wait_for_function('document.querySelector("#skillBtn").classList.contains("ready")')
-            assert g.locator('#skillLbl').inner_text()=='준비!'
-            g.wait_for_timeout(400)
-            assert g.evaluate('__squad.state.stats.heroUses')==0
-            g.locator('#skillBtn').tap()
-            g.keyboard.down('Space');g.keyboard.down('Space');g.keyboard.up('Space')
+        g.wait_for_function('document.querySelector("#skillBtn").classList.contains("ready")')
+        assert g.locator('#skillLbl').inner_text()=='준비!'
+        g.wait_for_timeout(400)
+        assert g.evaluate('__squad.state.stats.heroUses')==0
+        # The ready button is deliberately animated, so tap inside its actual bounds.
+        box=g.locator('#skillBtn').bounding_box()
+        g.touchscreen.tap(box['x']+box['width']/2,box['y']+box['height']/2)
+        g.keyboard.down('Space');g.keyboard.down('Space');g.keyboard.up('Space')
         g.wait_for_function('__squad.state.stats.heroUses===1 && document.querySelector("#skillBtn").classList.contains("active")')
         assert g.locator('#skillLbl').inner_text()=='발동 중'
         first=g.evaluate('({uses:__squad.state.stats.heroUses,act:__squad.state.hero.act,charge:__squad.state.hero.charge,p:Number(document.querySelector("#skillBtn").style.getPropertyValue("--p"))})')
@@ -114,5 +117,5 @@ with sync_playwright() as p:
             assert 0 < p_after <= last['p'],(last,p_after)
             print('active duration and partial ring persist through IndexedDB reload',flush=True)
         assert not errors,errors
-        print(f'autoSkill={automatic}: one cast, real ready/active UI, authoritative use counter; active ring start={first["p"]:.2f}, after 450ms={last["p"]:.2f}',flush=True)
+        print(f'legacy autoSkill={automatic}, force OFF; one manual cast, real ready/active UI, authoritative use counter; active ring start={first["p"]:.2f}, after 450ms={last["p"]:.2f}',flush=True)
         c.close()

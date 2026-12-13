@@ -302,8 +302,7 @@ function currentInput() {
   if (keys.left !== keys.right) { dir = keys.left ? -1 : 1; tx = null; }
   $('touchL').classList.toggle('on', (!!p && !p.drag && p.side < 0) || keys.left);
   $('touchR').classList.toggle('on', (!!p && !p.drag && p.side > 0) || keys.right);
-  const br=brFor(s);
-  return { dir, tx, skill: skillPressed || (data.set.autoSkill && !!br?.facts().hero?.ready) };   // 사람의 자동 발동(뭉치는 싸움 먼저 — 26.1)
+  return { dir, tx, skill: skillPressed }; // Player auto-skill is not enabled until the approved policy lands.
 }
 
 cvs.addEventListener('pointerdown', onDown, { passive: false });
@@ -382,7 +381,7 @@ function armHistory() {
 }
 window.addEventListener('popstate', () => {
   historyArmed = false;
-  if(beginPending){armHistory();return;}
+  if(beginPending||raidView.claiming()){armHistory();return;}
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
   if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
@@ -805,6 +804,10 @@ async function settleSideRaid(how, expected, pick) {
   return { ok: true, ...o, news: newsOf(r) };
 }
 const raidView = createRaidView({
+  prepared: () => app?.game()?.app?.defensePrep ?? null,
+  prepare: (r,pick) => act({type:'defense.prepare',c:r.c,k:r.k,pick}),
+  claim: (r) => act({type:'defense.claim',id:r.id}),
+  canClaim: () => mode==='raid' && !modalOpen() && !app.active(),
   data: () => data, defense: (c) => ownerAct('M03', c), notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
@@ -1327,7 +1330,6 @@ const SETTINGS = [
   { id: 'sound', name: '효과음' },
   { id: 'music', name: '배경 음악' },
   { id: 'vibe', name: '진동' },
-  { id: 'autoSkill', name: '대장 스킬 자동 발동', note: '게이지가 차면 알맞은 때에 알아서 써요' },
   { id: 'shake', name: '화면 흔들림' },
   { id: 'preview', name: '게이트 결과 미리보기', note: '게이트 아래에 지나가면 몇 명이 되는지 보여줘요' },
   { id: 'low', name: '저사양 모드', note: '총구 불꽃과 효과를 줄여요' },
@@ -1693,6 +1695,7 @@ function cardWait(L) {
 
 /* opts.support: 지원 병력. opts.quick: 카드 없이 바로 달린다(다시 도전·처음부터 다시 — 카드 내용은 짧은 알림으로) */
 function startLevel(L, opts = {}) {
+  if (raidView.outboundBlocked()) { toast('방어 출격 준비를 저장 중이에요.', 1800); return; }
   attract = false;
   mode = 'card';
   support = opts.support || 0;
@@ -2243,6 +2246,7 @@ function tryEndless() {
 }
 /* 무한모드 카드 → 출발. opts.quick: 카드 없이 바로(다시 하기) */
 function startEndless(opts = {}) {
+  if (raidView.outboundBlocked()) { toast('방어 출격 준비를 저장 중이에요.', 1800); return; }
   attract = false;
   mode = 'card';
   support = 0;
@@ -2944,6 +2948,7 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
 
 let beginPending=false;
 function begin(L) {
+  if(run?.mode!=='raid' && raidView.outboundBlocked()){toast('방어 출격 준비를 저장 중이에요.',1800);return;}
   if(beginPending||continueSceneRoute())return;
   const record=run,screen=s;
   if(record?.mode==='raid')record.lineage=app.lineage;
@@ -3655,7 +3660,7 @@ function handleEvents(ev) {
       case 'heal': sfx.heal(); break;
       case 'heroReady':
         sfx.ready();
-        if (!data.set.autoSkill && s.hero && HEROES[s.hero.id]) {
+        if (s.hero && HEROES[s.hero.id]) {
           const H = HEROES[s.hero.id];
           tip('heroReady', `${H.skill.name} 준비! ${FINE ? 'Space 키나 ' : ''}아래 가운데 버튼: ${skillText(s)}`);
         }
@@ -4526,6 +4531,7 @@ on('btnSet', () => { sfx.click(); mode = 'set'; renderSet(); show('scrSet'); arm
 for (const b of document.querySelectorAll('[data-back]')) {
   b.addEventListener('click', () => {
     sfx.click();
+    if (raidView.claiming() && b.id==='rdBack') return;
     const to = b.dataset.back;
     if (to === 'pause') { mode = 'pause'; show('scrPause'); return; }
     if (to === 'result') { mode = 'result'; show('scrResult'); return; }
