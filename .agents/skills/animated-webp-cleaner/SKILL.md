@@ -19,6 +19,6 @@ python .agents/skills/animated-webp-cleaner/scripts/clean.py input.gif output.we
 - 기본 auto: 단색 배경이면 chroma-key, despill, 고립점 제거, medium-plus 검은 외곽선, 머리 외곽 스무딩, 잔여 점 제거. alpha 입력은 아웃라인 중첩을 방지하기 위해 기본 추가 outline=0. 이미 합격한 파일은 처리하지 않는다.
 - medium_plus 실행 기본값: key mode outline=2 (안쪽 1px 검정 + 바깥쪽 최대 1px 반투명 coverage 0.4), head-ratio=0.19, strength=0.65. 숫자는 원본 픽셀 단위이며 제품 규격이 아니다. 사용자 승인 쪽지 중간+ 스타일에 맞춘 실측 보정값이며 수동 결과와 픽셀 동일성을 보장하지 않는다.
 - 키색 지정: `--mode key --key-rgb R G B`; 이미 투명한 미보강 파일에 신규 외곽선이 필요한 경우 `--mode alpha --outline 2`; 더 얇게 `--outline 1`, 외곽 보강 제외 `--outline 0`. 분리점만 정리할 때 `--mode alpha --outline 0 --head-ratio 0`. 머리 위치가 다르거나 비인간형이면 head-ratio/strength 조절 또는 0.
-- 합격 조건: report의 dimensions/프레임/duration/loop 및 lossless_pixels_verified, 연결 성분 확인. 밝은/어두운 배경의 실제 프레임과 재생을 직접 검수(머리 깜빡임/볼륨, 키색 잔상, 정체성, 소품 보존). 스무딩은 공간 처리로 시간축 flicker 제거를 보장하지 않는다. 필요한 경우 원본에서 국소 재실행하고 중첩 보정 금지.
+- 합격 조건: report의 size/프레임/duration/loop 및 lossless_pixels_verified, 연결 성분 확인. 밝은/어두운 배경의 실제 프레임과 재생을 직접 검수(머리 깜빡임/볼륨, 키색 잔상, 정체성, 소품 보존). 스무딩은 공간 처리로 시간축 flicker 제거를 보장하지 않는다. 필요한 경우 원본에서 국소 재실행하고 중첩 보정 금지.
 - 제작 manifest에 실제 파일, 원본/파생 관계, SHA, 크기/프레임/duration/loop, Skill 버전/옵션, 검수 및 제품 미적용 상태를 기록한다. ART-DELIVERY가 제품 납품/binding 정본이다. U02 전에는 제작용 후보만; READY/assetKey/binding/제품 규격 변경 금지.
 - 검증 결과는 [verification.md](references/verification.md). 현재 테스트는 쪽지 1종의 원본 GIF로 수행했으며 다른 캐릭터/색상/소품은 개별 검수한다.
