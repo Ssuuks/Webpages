@@ -524,7 +524,7 @@ test('new ability/effect IDs and a new source kind run without engine changes', 
   assert.ok(!/Math\.random|Date\.now|performance\.now|document|window/.test(src), 'no ambient entropy/clock/DOM');
 });
 
-test('product isolation: L2 imports only kernel/catalog; product graph does not reach battle/l2', () => {
+test('E07 L2 boundary: dependencies remain downward; product reaches L2 only through BR', () => {
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
   for (const f of ['engine.js', 'contracts.js', 'geometry.js']) {
     const text = readFileSync(path.join(root, 'assets/battle/l2', f), 'utf8');
@@ -538,8 +538,15 @@ test('product isolation: L2 imports only kernel/catalog; product graph does not 
   };
   walk('assets/main.js');
   assert.ok(seen.size > 10);
-  for (const f of seen) assert.ok(!f.includes('battle/l2/'), 'product imports ' + f);
-  assert.ok(!readFileSync(path.join(root, 'sw.js'), 'utf8').includes('battle/l2'), 'not in SW shell (not a product file yet)');
+  const allowed=new Set(['assets/battle/runtime.js','assets/battle/content.js','assets/battle/forces.js',
+    'assets/battle/squad.js','assets/battle/field.js','assets/battle/foes.js','assets/battle/targeting.js','assets/battle/campaign-session.js']);
+  const sw=readFileSync(path.join(root,'sw.js'),'utf8');
+  assert.ok(seen.has('assets/battle/runtime.js'));
+  for (const f of seen) {
+    if(f.startsWith('assets/battle/l2/')) {assert.ok(sw.includes('./'+f));continue;}
+    const src=readFileSync(path.join(root,f),'utf8');
+    if(/(?:from|import)\s*['"][^'"]*\/l2\//.test(src))assert.ok(allowed.has(f),f+' directly reaches L2');
+  }
 });
 
 test('E02-03 periodic damage groups: same group strongest only (credited to its source), other groups add, independent expiry', () => {

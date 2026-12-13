@@ -138,6 +138,7 @@ function sessionOf(battle,rewards) {
   const rewardIndex=structuredClone(rewards);
   return Object.freeze({
     step:battle.step, view:battle.view, cues:battle.cues, facts:battle.facts, result:battle.result,
+    rewardInfo:key=>rewardIndex[key]?Object.freeze({...rewardIndex[key]}):null,
     settlementFacts:()=>campaignSettlementFacts(battle.result(),rewardIndex),
     abort:()=>battle.command({kind:'abort'}),
     checkpoint:()=>({v:CAMPAIGN_SESSION_VERSION,battle:battle.checkpoint(),rewards:structuredClone(rewardIndex)}),

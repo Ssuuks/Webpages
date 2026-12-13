@@ -390,7 +390,7 @@ function runtime(cfg, content, st0, l20, ports) {
         const pf = BF.onKill(ctx, ev, k);
         if (pf && !sq.wiped) followups.push(...pf.payloads);
         if (pf?.reward && !sq.wiped) reward(pf.reward, tgt);
-        cues.push({ kind: 'kill', tgt: ev.tgt, role: k, x: ev.x, z: ev.z });
+        cues.push({ kind: 'kill', tgt: ev.tgt, def:tgt.def, role: k, x: ev.x, z: ev.z });
       } else if (ev.type === 'retire') { delete st.tombstones[ev.src]; delete st.registry[ev.src]; }
       else if (ev.type === 'saturated') st.diagnostics.saturated++;
     });
@@ -477,11 +477,12 @@ function runtime(cfg, content, st0, l20, ports) {
     const st = S.st, sq = st.squad;
     // R3 field: number gates (BS 'gate' path; gate.bonus through the gain path), windows, prop motion and triggers.
     for (const g of BF.crossGates(ctx, prevZ)) {
+      const before=sq.n;
       if (g.special !== undefined) {
         try { acquire(g.special); } catch (e) { if (!(e instanceof Reject)) throw e; cues.push({kind:'recruit',special:g.special,ok:false,reason:e.reason}); }
       } else BS.applyGate(sq, g.op, g.value, sqDef, pipe());
       if (g.bonus > 0) BS.applyGain(sq, g.bonus, 'rally', sqDef, pipe());
-      cues.push({ kind: 'gate', op: g.op, value: g.value, n: sq.n });
+      cues.push({ kind: 'gate', op:g.op, value:g.value, n:sq.n, before, row:g.row, cell:g.cell, z:g.z });
     }
     if (sq.wiped) return end();
     BF.gateWindow(ctx); BF.propWindow(ctx); BF.zoneWindow(ctx);

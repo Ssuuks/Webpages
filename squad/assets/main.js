@@ -1,6 +1,6 @@
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
-  DT, START_N, EDGE, UNLOCK, SIM, prepareLevel, newGame, step, botInput, heroWantsAuto, starsFor, starGoals, parFor, coinsFor,
+  DT, START_N, BOSS_GAP, EDGE, UNLOCK, SIM, prepareLevel, newGame, step, botInput, heroWantsAuto, starsFor, starGoals, parFor, coinsFor,
   progress, radius, snapshot, restore, newEndless, endlessCoins, segInfo, upgCap, expectAt, petCoinMul,
   CARD, WEAPON, pickCard, offerOf, segKings, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
   RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, eggP, fxCan, flameOn,
@@ -15,6 +15,9 @@ import {
 } from './store.js';
 import { saveRun, loadRun, clearRun, encodeBackup, decodeBackup } from './save.js';
 import { PATCH } from './patch.js';
+import {createProductBattleContent} from './battle/product.js';
+import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
+import {campaignBotInput,syncCampaignView} from './battle/campaign-view.js';
 import { paintedPortrait } from './settlementart.js';
 import { upgState, heroLimitOf, bumpDay, rescueOf, rescueTarget, migrantsOf, townPop, townStageInfo, townDots, anyDot, RESCUE } from './town.js';
 import { createTownView, rescueLine } from './townview.js';
@@ -43,6 +46,24 @@ import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
 } from './insight.js';
 
+const battleContent = await createProductBattleContent();
+const brByScreen = new WeakMap();
+const brFor = st => st && brByScreen.get(st);
+const normalizedSkill = h => h ? {...h,lv:Math.min(10,h.lv),charge:(h.star?0.5:0.35)*100} : null;
+function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
+  // Temporary presentation shell only; no legacy tick owns this screen.
+  const screen=newGame(level,opt);
+  const br=checkpoint?restoreCampaignSession({content:battleContent,checkpoint}):
+    createCampaignSession({content:battleContent,level,runId:id,
+      kind:kind??(cycle===1?'campaign':cycle===2?'learning':'patrol'),biome:biomeOf(level.L).id,
+      bossGap:BOSS_GAP,start:opt.start,fire:opt.fire,hero:normalizedSkill(opt.hero),
+      // Click support is a G02 segment policy, not an E06 combat source.
+      supports:(opt.pets??[]).filter(x=>x.id!=='click').map(x=>({...x,lv:Math.min(10,x.lv)})),
+      ammo:opt.ammo?[{id:opt.ammo==='cure'?'execute':opt.ammo}]:[]});
+  brByScreen.set(screen,br);
+  return syncCampaignView(screen,br);
+}
+const campaignOpts = (r,pets=r.pets??[]) => ({start:r.start,fire:r.fire,hero:r.hero,pets,ammo:r.ammo});
 const $ = (id) => document.getElementById(id);
 const cvs = $('cv');
 const renderer = createRenderer(cvs);
@@ -195,7 +216,8 @@ function currentInput() {
   if (keys.left !== keys.right) { dir = keys.left ? -1 : 1; tx = null; }
   $('touchL').classList.toggle('on', (!!p && !p.drag && p.side < 0) || keys.left);
   $('touchR').classList.toggle('on', (!!p && !p.drag && p.side > 0) || keys.right);
-  return { dir, tx, skill: skillPressed || (data.set.autoSkill && heroWantsAuto(s)) };   // 사람의 자동 발동(뭉치는 싸움 먼저 — 26.1)
+  const br=brFor(s);
+  return { dir, tx, skill: skillPressed || (data.set.autoSkill && (br?!!br.facts().hero?.ready:heroWantsAuto(s))) };   // 사람의 자동 발동(뭉치는 싸움 먼저 — 26.1)
 }
 
 cvs.addEventListener('pointerdown', onDown, { passive: false });
@@ -439,9 +461,15 @@ const ago = (t) => {
   return h < 24 ? `${h}시간 전` : `${Math.round(h / 24)}일 전`;
 };
 
+function savedRunDisplay(r) {
+  if(r.v!==2)return r.state;
+  const x=r.state?.battle;
+  return {squad:{z:x?.squad?.z??0,n:x?.squad?.n??0},arenaZ:x?.config?.stage?.arenaZ??1,boss:x?.foes?.boss};
+}
+const savedRestartCounts=r=>r.v===2?(r.state?.battle?.field?.row??0)>0:restartCounts(r.state);
 function pendingRun() {
   const r = loadRun();
-  if (!r || r.sim !== SIM || r.id === data.lastRunId) return null;
+  if (!r || r.sim !== SIM || r.id === data.lastRunId || (r.mode !== 'endless' && r.v !== 2)) return null;
   return r;
 }
 
@@ -476,12 +504,12 @@ function renderTitle() {
   $('resumeCard').hidden = !r;
   $('resumeConfirm').hidden = true;
   if (r) {
-    const st = r.state;
+    const st = savedRunDisplay(r);
     const where = st.endless && st.endless.offer ? '카드 고르는 중' : st.boss ? '보스전' : `보스까지 ${Math.round(progress(st) * 100)}%`;
     $('resumeInfo').textContent = `${runName(r)} · ${fmtN(st.squad.n)}명 · ${where} · ${ago(r.at)} 저장`;
     // 첫 게이트를 지난 판만 진 판으로 센다(무한모드는 진 판이 없다 — 모은 코인을 받고 끝난다)
     $('resumeConfirm').querySelector('.warn').textContent = r.mode === 'endless' ? '이 판을 여기서 끝낼까요? 모은 코인을 받고, 최고 기록·플레이 기록에도 남아요.'
-      : restartCounts(st) ? '이 판을 포기할까요? 진 판으로 기록돼요.' : '이 판을 포기할까요?';
+      : savedRestartCounts(r) ? '이 판을 포기할까요? 진 판으로 기록돼요.' : '이 판을 포기할까요?';
   }
 }
 /* 저장된 판의 이름: '레벨 12' 또는 '무한모드 3구간' */
@@ -498,7 +526,7 @@ function startAttract() {
   setTimeout(() => {
     if (!['title', 'levels', 'hero', 'upg', 'set', 'backup', 'pet', 'ending', 'past', 'roll', 'raid', 'guard', 'fort'].includes(mode)) return;
     lv = prepareLevel(L);
-    s = newGame(lv, { start: START_N + 2 * upgOf('start'), fire: upgOf('fire'), hero: heroForRun(L, data.cycle) });
+    s = campaignScreen(lv, {start: START_N + 2 * upgOf('start'), fire: upgOf('fire'), hero: heroForRun(L, data.cycle)}, {id:'attract',kind:'attract'});
     prevZ = s.squad.z;
     renderer.reset();
   }, 40);
@@ -1314,7 +1342,7 @@ function tryStart(L, opts = {}) {
     return;
   }
   // 첫 게이트를 지난 판만 진 판으로 센다(그 전에 그만둔 판은 공짜)
-  const counts = restartCounts(r.state);
+  const counts = savedRestartCounts(r);
   if (r.L === L && (r.cycle || 1) === cyc && !opts.support) {
     notice('하던 판이 있어요', `${lvName(L, cyc)}${eul(L)} 저장한 곳부터 이어서 할까요?${counts ? ' 처음부터 하면 하던 판은 진 판으로 기록돼요.' : ''}`, [
       { label: '이어서 하기', primary: true, fn: resumeRun },
@@ -1340,7 +1368,7 @@ function abandonRun(r) {
     clearRun();
     return;
   }
-  if (restartCounts(r.state)) { const F = prog(data, r.cycle || 1).fails; F[r.L] = (F[r.L] | 0) + 1; }
+  if (savedRestartCounts(r)) { const F = prog(data, r.cycle || 1).fails; F[r.L] = (F[r.L] | 0) + 1; }
   data.lastRunId = r.id;
   clearRun();
   save(data);
@@ -1544,7 +1572,8 @@ function prepareRun(L) {
   const ammo = ammoForRun();
   run = { id: Math.random().toString(36).slice(2, 10), L, cycle: runCycle, start: base + support, fire, support, hero, pet, ammo, worst: null, arenaN: 0 };
   par = parFor(lv, base, fire, hero, pet, ammo);   // 별 기준에는 펫의 기대 효과도 넣는다(펫 때문에 별이 쉬워지지 않게)
-  s = newGame(lv, { start: run.start, fire: run.fire, hero, pets: petsForRun(), ammo });
+  run.pets = petsForRun();
+  s = campaignScreen(lv,campaignOpts(run),{id:run.id,cycle:run.cycle});
   prevZ = s.squad.z;
   renderer.reset();
   const g = starGoals(par, lv);
@@ -1928,7 +1957,7 @@ function tryEndless() {
     ]);
     return;
   }
-  const counts = restartCounts(r.state);
+  const counts = savedRestartCounts(r);
   notice('진행 중인 판이 있어요', `레벨 ${r.L}${eul(r.L)} 포기하고 무한모드를 시작할까요?${counts ? ' 포기한 판은 진 판으로 기록돼요.' : ''}`, [
     { label: '포기하고 시작', primary: true, fn: () => { abandonRun(r); startEndless(); } },
     { label: '취소' },
@@ -3042,8 +3071,12 @@ function saveRunNow() {
     lastSaveT = s.t;
     return;
   }
-  saveRun({ v: 1, sim: SIM, id: run.id, at: Date.now(), L: run.L, cycle: run.cycle || 1, attempt: lv.attempt, bare: !!lv.bare, start: run.start, fire: run.fire, support: run.support, hero: run.hero, par, worst: run.worst || null, arenaN: run.arenaN | 0, state: snapshot(s) });
-  lastSaveT = s.t;
+  const br=brFor(s);
+  if(!br) return false;
+  const wrote=saveRun({ v:2, sim:SIM, id:run.id, at:Date.now(), L:run.L, cycle:run.cycle||1, attempt:lv.attempt, bare:!!lv.bare,
+    ...campaignOpts(run),support:run.support,par,worst:run.worst||null,arenaN:run.arenaN|0,state:br.checkpoint() });
+  lastSaveT=s.t;
+  return wrote;
 }
 function resumeRun() {
   if (modalOpen()) return;
@@ -3051,7 +3084,13 @@ function resumeRun() {
   if (!r) { renderTitle(); return; }
   const endless = r.mode === 'endless';
   const level = endless ? null : prepareLevel(r.L, r.cycle || 1);
-  const st = restore(r.state);
+  let st;
+  try {
+    if(endless) st=restore(r.state);
+    else if(r.state?.battle?.config?.runId===r.id && r.state.battle.config.mode?.level===r.L &&
+        r.state.battle.config.mode.cycle===(r.cycle||1) && ['run','arena'].includes(r.state.battle.clock?.phase))
+      st=campaignScreen(level,campaignOpts(r),{id:r.id,cycle:r.cycle,checkpoint:r.state});
+  } catch(error){ console.warn('Run restore rejected',error); }
   if (!st || (endless ? !st.endless : level.attempt !== r.attempt || (r.bare != null && !!level.bare !== !!r.bare) || !!st.endless)) {
     clearRun();
     toast('게임이 바뀌어서 하던 판은 처음부터 다시 해요', 3000);
@@ -3068,7 +3107,7 @@ function resumeRun() {
   } else {
     lv = level;
     runCycle = r.cycle || 1;
-    run = { id: r.id, L: r.L, cycle: runCycle, start: r.start, fire: r.fire, support: r.support | 0, hero: r.hero || null, worst: r.worst && r.worst.k ? r.worst : null, arenaN: r.arenaN | 0 };
+    run = { id: r.id, L: r.L, cycle: runCycle, start: r.start, fire: r.fire, support: r.support | 0, hero: r.hero || null, pets:r.pets??[], ammo:r.ammo??'', worst: r.worst && r.worst.k ? r.worst : null, arenaN: r.arenaN | 0 };
   }
   support = run.support;
   par = endless ? 0 : r.par || lv.par;
@@ -4054,8 +4093,10 @@ function frame(now) {
       let n = 0;
       while (acc >= DT && n < 5) {
         prevZ = s.squad.z;
-        const inp = attract || window.__squad.auto ? botInput(s) : currentInput();
-        step(s, inp);
+        const br=brFor(s);
+        const inp=attract || window.__squad.auto ? (br?campaignBotInput(s):botInput(s)) : currentInput();
+        if(br) { br.step({dir:inp.dir??0,...(Number.isFinite(inp.tx)?{tx:inp.tx}:{}),skill:!!inp.skill}); syncCampaignView(s,br,{events:true}); }
+        else step(s,inp);
         skillPressed = false;
         handleEvents(s.ev);
         acc -= DT;
@@ -4064,7 +4105,7 @@ function frame(now) {
       }
       if (n === 5) acc = 0;
       if (attract && (s.phase === 'won' || s.phase === 'lost') && s.endT > 3) {
-        s = newGame(lv, { start: START_N + 2 * upgOf('start'), fire: upgOf('fire'), hero: heroForRun(lv.L, data.cycle) });
+        s = campaignScreen(lv, {start:START_N + 2 * upgOf('start'), fire:upgOf('fire'), hero:heroForRun(lv.L,data.cycle)}, {id:'attract',kind:'attract'});
         prevZ = s.squad.z;
         renderer.reset();
       }
@@ -4255,7 +4296,7 @@ function restartRun(opts = {}) {
     startEndless({ quick: true });
     return;
   }
-  if (run && s && !attract && restartCounts(s) && data.lastRunId !== run.id) {
+  if (run && s && !attract && (brFor(s)?brFor(s).view().field.row>0:restartCounts(s)) && data.lastRunId !== run.id) {
     const F = prog(data, run.cycle || 1).fails;
     F[lv.L] = (F[lv.L] | 0) + 1;
     data.lastRunId = run.id;
@@ -4270,8 +4311,8 @@ on('pSet', () => { sfx.click(); mode = 'set'; $('setBack').dataset.back = 'pause
 on('pSaveQuit', () => {
   sfx.click();
   if (isRaid()) { toast(run.fix ? '복구 의뢰는 언제든 다시 할 수 있어요' : '행렬은 아직 마을 앞에 있어요', 2000); goTitle(); return; }
-  saveRunNow();
-  toast(storageMode() === 'ok' ? '저장했어요. 타이틀에서 이어 할 수 있어요.' : '저장이 꺼져 있어서 이 창을 닫으면 사라져요', 2600);
+  const saved=saveRunNow();
+  toast(saved!==false && storageMode()==='ok' ? '저장했어요. 타이틀에서 이어 할 수 있어요.' : '저장하지 못했어요. 이 창을 닫으면 하던 판이 사라질 수 있어요.',2600);
   goTitle();
 });
 /* 결과 화면을 나갈 때: 못 본 이야기 장면(합류 · 깬 직후 · 장 끝)이 있으면 먼저 보여 주고 이어서 한다(story.playAfter — 단계 2) */
@@ -4375,7 +4416,7 @@ function start(hotData) {
   prepBiome(curProg().cur, data.cycle);   // 이어 할 레벨의 지역(첫 화면이 떠 있는 동안)
   // 규칙(SIM)이 바뀌기 전에 저장한 판은 이어 할 수 없다 — 조용히 사라지지 않게 알린다(진 판으로 세지 않는다)
   const oldRun = loadRun();
-  const dropped = oldRun && oldRun.sim !== SIM && oldRun.id !== data.lastRunId ? oldRun : null;
+  const dropped = oldRun && (oldRun.sim !== SIM || (oldRun.mode !== 'endless' && oldRun.v !== 2)) && oldRun.id !== data.lastRunId ? oldRun : null;
   if (dropped) clearRun();
   goTitle();
   // 첫 출격(PLAN.md 3.6a): 새 진행은 메뉴 · 대화 없이 L1로 바로(첫 입력까지 느린 진행) — 손상 · 새 버전 저장 · 하던 판이 있으면 마을부터

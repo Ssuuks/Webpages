@@ -48,3 +48,18 @@
   검토. 생성 180개 입장은 정상 난이도 및 전체 플레이 완주를 뜻하지 않는다.
 - **후속**: 모바일 실기·성능 E08, 개별 수치 조정 CD-BAL, 무한모드 확장 C01/C02 이후.
   E05/E06 데이터/규칙, 고정 oracle, 구 제품 저장/전투, 제품 버전은 변경하지 않았다.
+
+## A 두 번째 체크포인트 — 실제 제품 출격·저장 연결 / Draft HOLD
+
+- #339 머지 `781ab37`를 통합. `main.js:campaignScreen/prepareRun/startAttract/frame`에서
+  일반/학습/순찰·시연 전투 틱을 BR로 넘긴다. 키·드래그·스킬 입력, BR 결과→기존 결과
+  화면·정산 연결. 레거시 화면 shell은 표시·기록만 제공하며 이 경로에서 `step(s)` 미실행.
+- `main.js:saveRunNow/resumeRun`의 v2 active-run은 BR checkpoint만 저장. 기존
+  영구 저장·정산 lock 및 판 번호 유지. v1 캠페인 run은 명시적으로 갱신 안내 후 폐기;
+  v1 무한모드는 B 연결 전까지만 남김. 390×844 Chromium 첫 출격, 키 입력, 일시정지,
+  저장·새로고침·복원 동일 tick 확인. 자동 플레이 완료 및 경쟁 탭 시험은 아래 별도 추적.
+- `campaign-view.js`는 임시 읽기 투영 브리지. L2 의존 방향 및 SW 앱 import 가드에서
+  구 isolation 기대(신규 제품 미연결)를 현재 실제 경계 검사로 바꿨다. 기존 고정 oracle
+  미변경. `node --test squad/tests/ar-*/unit.mjs` 423/423.
+- HOLD: 무기/행운 공급 대안, 보스 예고/4티어 및 효과 상세(C), 5모드 단일 경로(T),
+  경쟁 탭·제품 실기 및 성능(E07 검증/ E08 독립). B/C/T 완료나 머지 가능 선언 아님.

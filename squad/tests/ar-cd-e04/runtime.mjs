@@ -526,32 +526,30 @@ test('E04-C2 unconsumed L2 events at a checkpoint block the session (no silent d
   assert.throws(() => a.step(), /blocked/);
 });
 
-// ---------------- product isolation ----------------
-test('E04-P1 interim isolation: E07-A adapter may reach BR but legacy boot cannot reach the adapter', () => {
-  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../'), NEW = ['runtime', 'content', 'squad', 'forces', 'foes', 'field', 'facilities', 'projection', 'targeting'];
-  const product = path.join(root, 'assets/battle/product.js');
-  const compiler = path.join(root, 'assets/battle/content.js');
-  const adapter = path.join(root, 'assets/battle/campaign-session.js');
-  const adapterDeps = new Set([product,path.join(root,'assets/battle/runtime.js'),path.join(root,'assets/battle/l2/engine.js')]);
-  const isNew = f => path.dirname(f) === path.join(root, 'assets/battle') && NEW.includes(path.basename(f, '.js'));
-  const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.js') ? [path.join(d, e.name)] : []);
-  for (const f of [...walk(path.join(root, 'assets')), path.join(root, 'sw.js')]) {
-    if (isNew(f)) continue;
-    const src = readFileSync(f, 'utf8');
-    for (const m of src.matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)) {
-      const target = path.resolve(path.dirname(f), m[1]);
-      const e06CompileEdge = f === product && target === compiler;
-      const e07AdapterEdge = f === adapter && adapterDeps.has(target);
-      assert.ok(e06CompileEdge || e07AdapterEdge || (!isNew(target) && target !== product && target !== adapter), f + ' imports ' + m[1]);
-    }
+// ---------------- product import boundary (E07-A) ----------------
+test('E07-A boots the campaign through its Runtime adapter and ships every dependency offline',()=>{
+  const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../');
+  const assets=path.join(root,'assets');
+  const main=readFileSync(path.join(assets,'main.js'),'utf8');
+  const sw=readFileSync(path.join(root,'sw.js'),'utf8');
+  const html=readFileSync(path.join(root,'index.html'),'utf8');
+  const visited=new Set();
+  function check(file) {
+    if(visited.has(file))return;
+    visited.add(file);
+    const src=readFileSync(file,'utf8');
+    const rel=path.relative(root,file).replaceAll('\\','/');
+    assert.ok(sw.includes('./'+rel),rel+' missing from SW SHELL');
+    if(rel.startsWith('assets/catalog/'))assert.ok(!src.match(/from\s+['"][^'"]*\/battle\//),rel+' must not import BR');
+    for(const m of src.matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g))check(path.resolve(path.dirname(file),m[1]));
   }
-  const sw = readFileSync(path.join(root, 'sw.js'), 'utf8');
-  for (const n of NEW) assert.ok(!sw.includes('assets/battle/' + n + '.js'), 'sw.js lists ' + n);
-  assert.ok(!sw.includes('battle/l2/'));
-  assert.ok(!sw.includes('assets/battle/campaign-session.js'));
-  assert.ok(sw.includes('assets/battle/product.js'));
-  const html = readFileSync(path.join(root, 'index.html'), 'utf8');
-  for (const n of [...NEW,'product','campaign-session'])assert.ok(!html.includes('battle/' + n), 'index.html imports ' + n);
+  check(path.join(assets,'battle/campaign-session.js'));
+  check(path.join(assets,'battle/campaign-view.js'));
+  assert.ok(main.includes('campaignScreen(lv'));
+  assert.ok(main.includes('br.step('));
+  assert.ok(html.includes('assets/main.js'));
+  const bridge=readFileSync(path.join(assets,'battle/campaign-session.js'),'utf8');
+  assert.ok(!bridge.match(/from\s+['"][^'"]*(?:core|step|state)\.js/),'adapter must not import legacy combat');
 });
 
 // ---------------- boss phase / patterns (BE) and BP view ----------------
