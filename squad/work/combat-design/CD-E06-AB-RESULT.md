@@ -1,5 +1,7 @@
 # CD-E06-AB — 아군 콘텐츠 등록·인수
 
+> **2026-12-14 사용자 재결정(#375, 검증 중):** 본대는 SMG·Shotgun·Rifle 3종이며 모두 전방 직진, 무유도·자동조준 없음. #303 D-E03-1 중 본대 저격총 제한 조준 정책을 대체한다. 전용 저격총/중화기·5×4 상성·공통 L2 규칙은 유지한다. 저장/공급 키 `rifle` / `shotgun` / `marksman` → 전투 ID `bweapon:smg` / `bweapon:shotgun` / `bweapon:rifle`; 이전 구현/증거의 문자열은 역사적 ID로 해석한다. 정본: [CD-BODY-WEAPON-RESTORE](CD-BODY-WEAPON-RESTORE.md).
+
 기준 main 4885514e29a1d60292a60fe4405f63cba227f7da (#326 머지). 범위: A14+B18=32. catalog/battle-allies.js의 l2/battle/bindings를 T가 공통 정의와 조립한다. 서사/로스터/제품 연결/엔진/PLAN/타 담당 파일 변경 없음. 기존 해금은 G/M/E07 소유이며 아래 표는 이행 비교용 레거시 값, 신규 서사 앵커를 덮어쓰지 않는다. cast 9인 최신 승인 원본을 확인했으며 특히 짤랑 C1 전투 소유 금지를 준수한다. 모든 수치는 provisional, CD-BAL에서 조정한다.
 
 ## 1. 인벤토리 32행
@@ -7,9 +9,9 @@
 
 | 기존 ID | 분류 / 실제 ID | 기존 활성/해금 | provisional 효과 및 변경 / owner |
 |---|---|---|---|
-| weapon:rifle | 등록 bweapon:rifle / A gun-rifle | 기본 0별 | 30m, 10Hz, coef 1, pad .42, 균등 전방 |
+| weapon:rifle | #375 bweapon:smg / A gun-rifle | 기본 0별 | 30m, 10Hz, coef 1, pad .42, 균등 전방 |
 | weapon:shotgun | 등록 bweapon:shotgun / A gun-shotgun | 50별 | 24m, 4Hz, coef 2, pad 1.52, 넓은 전방; 거리 감쇠 폐지, 상성으로 근접 광역 역할 |
-| weapon:marksman | 등록 bweapon:marksman / A gun-marksman | 90별 | 40m, 3Hz, coef 2.5, pad .12, 최고 HP 조준 후 직선; 구 ±1.5m/slope 제한은 현행 BA 선택 규칙에 없음; D2 성장/헤드샷 |
+| weapon:marksman | #375 bweapon:rifle / A gun-marksman | 90별 | 40m, 3Hz, coef 2.5, pad .12, 전방 직진; 자동 조준·헤드샷 없음 |
 | ammo:pierce | 등록 M ammo-pierce | 20별, 캠페인/무한 | profile pierce: 2대상, 잔존 .6, coef .96 |
 | ammo:burst | 등록 M ammo-burst / E burst / A burst-splash | 40별 | hit 후 1m, coef .35 범위, 최대 8; L2 followUp은 원래 명중 대상을 제외 |
 | ammo:rapid | 등록 M ammo-rapid | 70별 | body attack.speed ×1.25, 구 사거리 페널티 없음 |

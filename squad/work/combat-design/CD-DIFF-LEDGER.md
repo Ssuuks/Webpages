@@ -1,4 +1,6 @@
 # CD-E03-B 변경 차이 대장 — E03-C 판단용
+
+> **2026-12-14 사용자 재결정(#375, 검증 중):** 본대는 SMG·Shotgun·Rifle 3종이며 모두 전방 직진, 무유도·자동조준 없음. #303 D-E03-1 중 본대 저격총 제한 조준 정책을 대체한다. 전용 저격총/중화기·5×4 상성·공통 L2 규칙은 유지한다. 저장/공급 키 `rifle` / `shotgun` / `marksman` → 전투 ID `bweapon:smg` / `bweapon:shotgun` / `bweapon:rifle`; 이전 구현/증거의 문자열은 역사적 ID로 해석한다. 정본: [CD-BODY-WEAPON-RESTORE](CD-BODY-WEAPON-RESTORE.md).
 기준: #303 merge e32856e1668acdcd2a2b8d8084ba4e956060600c, v3 §15/17.2; **E03-C 갱신 main 5f5cca8588eb198f8d0e9aeca414cefa1a29e1f0(아키텍처 v4)**; #302 handoff e1808e37aee521498abcf3c546594cb3d9ccf6bb. 사용자 확정 방향과 미확정 콘텐츠 효과를 분리한다. 세부 AS-IS 동등성 대신 게임 구조·콘텐츠 역할·성장 동기를 검증한다. E05~08 신규 계약 fixture와 연결한다. 수치는 provisional.
 
 | ID | 기존 동작 / 근거 | 신규 방향 | 승인 상태 / 영향 | 재현 fixture / 관련 GAP |

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
-import {createProductBattleContent,projectWeaponModifiers,projectComboModifiers,productBindings,planScopedBattleSupply} from '../../assets/battle/product.js';
+import {createProductBattleContent,projectWeaponModifiers,projectComboModifiers,productBindings,planScopedBattleSupply,bodyWeaponId} from '../../assets/battle/product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
 const C=await createProductBattleContent(), cases=64;
 const heroes=C.battle.list('bhero').map(e=>e.id), supports=C.battle.list('bsupport').map(e=>e.id);
@@ -18,7 +18,7 @@ for(let s=1;s<=cases;s++){
     loadout:{hero,supports:ss,specials:special,facilities:s%2?allFac:[],specialCap:4,referenceTroops:100,kitMode:s%2?'defense':'attack',
       kitLevels:Object.fromEntries([hero,...ss].map(id=>[id,1+r(10)]))}};
   const b=createBattle({content:C,config:cfg}), weapon=guns[r(guns.length)];
-  assert.ok(b.command({kind:'setWeapon',weapon:'bweapon:'+weapon}).ok);
+  assert.ok(b.command({kind:'setWeapon',weapon:bodyWeaponId(weapon)}).ok);
   assert.ok(b.command({kind:'grantTroops',n:200}).ok);
   const ids=[0,1,2].map(i=>({id:ammo[(s+i)%ammo.length],tier:r(3)}));
   const mods=[...projectWeaponModifiers({weapon,gunTier:r(3),ammo:ids}),...projectComboModifiers({ammo:ids,specials:special,hero})];

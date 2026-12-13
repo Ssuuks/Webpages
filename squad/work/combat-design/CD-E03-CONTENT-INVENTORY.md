@@ -1,4 +1,6 @@
 # CD-E03-B 콘텐츠 인벤토리 — 등록 정의 정적 대조 초안
+
+> **2026-12-14 사용자 재결정(#375, 검증 중):** 본대는 SMG·Shotgun·Rifle 3종이며 모두 전방 직진, 무유도·자동조준 없음. #303 D-E03-1 중 본대 저격총 제한 조준 정책을 대체한다. 전용 저격총/중화기·5×4 상성·공통 L2 규칙은 유지한다. 저장/공급 키 `rifle` / `shotgun` / `marksman` → 전투 ID `bweapon:smg` / `bweapon:shotgun` / `bweapon:rifle`; 이전 구현/증거의 문자열은 역사적 ID로 해석한다. 정본: [CD-BODY-WEAPON-RESTORE](CD-BODY-WEAPON-RESTORE.md).
 기준 main e32856e1668acdcd2a2b8d8084ba4e956060600c, #303 v3. 출처는 모두 squad/assets/ 상대, 라인은 기준 SHA의 실제 등록 정의. 등록 ID와 효과 레벨/별칭/튜닝 키를 혼합한 합계는 제품 고유 콘텐츠 수가 아니다. 아래는 확인된 정적 정의 전수 **후보**이며 생성형 레벨/배치 및 활성 등록·해금 대조는 E06/E07/E08 인수(G12/G13). 기존 #302 및 COMBAT-MAPPING 원문 수치를 복제하지 않고 참조. 각 행의 이름공간은 후보; 제품 ID 변경 확정 아님. S8은 후속 사용자 결정으로 채택. v3 portAffinity none/l2, hitId/root, inherit/own, DoT 별도 단위 기준. 모든 수치는 provisional.
 
 ## 후속 확정 방향 (2026-12-12, #306 사용자 논의)
