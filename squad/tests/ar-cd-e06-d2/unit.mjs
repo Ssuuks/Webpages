@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createProductBattleContent,productBindings,projectWeaponModifiers,projectComboModifiers,productCombos} from '../../assets/battle/product.js';
+import {createProductBattleContent,productBindings,projectWeaponModifiers,projectComboModifiers,productCombos,bodyWeaponId} from '../../assets/battle/product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
 const c=await createProductBattleContent();
 const wr=['rifle','shotgun','marksman'];
@@ -18,7 +18,7 @@ test('D2 all selectable weapon/ammo axes map to one registered profile; no cure 
    assert.equal(new Set(mods).size,mods.length);
    const profiles=mods.flatMap(id=>c.battle.require('bmod',id).data.effects.filter(e=>e.kind==='attack.profile'));
    assert.equal(profiles.length,1);
-   assert.ok(c.battle.require('bweapon','bweapon:'+weapon).data.profiles.some(x=>x.key===profiles[0].key));
+   assert.ok(c.battle.require('bweapon',bodyWeaponId(weapon)).data.profiles.some(x=>x.key===profiles[0].key));
  }
  for(const id of ['cure','knockback','eutteum-knockback'])assert.throws(()=>projectWeaponModifiers({weapon:'rifle',ammo:[{id}]}),/acquisition/);
  assert.throws(()=>projectWeaponModifiers({weapon:'rifle',ammo:[{id:'frost'},{id:'frost',tier:2}]}),/duplicate/);

@@ -1,5 +1,7 @@
 # CD-E06-0 — 콘텐츠 재설계·등록 실행 계약
 
+> **2026-12-14 사용자 재결정(#375, 검증 중):** 본대는 SMG·Shotgun·Rifle 3종이며 모두 전방 직진, 무유도·자동조준 없음. #303 D-E03-1 중 본대 저격총 제한 조준 정책을 대체한다. 전용 저격총/중화기·5×4 상성·공통 L2 규칙은 유지한다. 저장/공급 키 `rifle` / `shotgun` / `marksman` → 전투 ID `bweapon:smg` / `bweapon:shotgun` / `bweapon:rifle`; 이전 구현/증거의 문자열은 역사적 ID로 해석한다. 정본: [CD-BODY-WEAPON-RESTORE](CD-BODY-WEAPON-RESTORE.md).
+
 기준 main `9d926451077acb64c3234c78fb5d74e49284e8ee`, #324 머지 `95b42f3b8e671b2ea19daa32c2752f0cba980055`, 최종 head `ab066c217c41e26f09cdc27f265f4f8445de2ce9` Actions 48982535512 success(295/295 수치는 사용자 제공 기준). L2 8/5, Battle 4/2. E05 종결, 엔진 추가 설계 금지. 목표는 30→80, 실제 실행 가능한 생산 catalog. 제품 연결/삭제/버전 변경은 E07(신규 파일 SW SHELL 등록은 각 생성 PR에서 필수), 수치 최적화 CD-BAL.
 
 ## 1. 담당·실행 순서
@@ -15,7 +17,7 @@
 
 ## 2. 조립 계약
 - 기존 battle/content.js의 assembleBattleContent({profile:'product',l2,battle,affinity,descriptor})를 유일 조립기로 호출한다. L2/BR 계약 및 identity는 그대로 사용. 각 데이터 모듈은 named exports l2, battle, bindings(제품 연결용 ID 매핑), 모두 순수 데이터. 중복 정의/런타임 변형 생성/fixture import 금지. 서로의 모듈을 실행 의존으로 import하지 않는다. 공통 battle-common.js의 l2 정의와 AFFINITY_ID만 공유. 제품 entry T는 공통+각 모듈을 한 번씩 모아 assembleBattleContent로 컴파일한다. 부분 검증은 필요한 정의만 테스트에서 명시적으로 조립, fixture는 테스트에만 사용. 최종 entry는 빈 파티션 또는 활성 능력 누락을 성공 처리하지 않는다.
-- 기존 제품 ID는 binding의 key로 보존; namespace:id는 실제 스키마에 맞춰 사용(bweapon, bspecial, bhero, bsupport, bfoe, bboss, bprop, bzone, bfacility, bmod, bsquad 등). 예: weapon:rifle → bweapon:rifle, kit:mungchi → bhero:mungchi. 실제 능력/효과는 l2ability/l2effect, 공통 공격 유형 l2attack:light/rifle/shotgun/heavy/sniper. 제품용 참조용 binding은 엔진 실행 분기 또는 새로운 저장 정본이 아니다. 별칭·튜닝·외부 owner는 가짜 catalog ID를 만들지 않는다. 제품 ID별 엔진 if/switch 금지.
+- 기존 제품 ID는 binding의 key로 보존; namespace:id는 실제 스키마에 맞춰 사용(bweapon, bspecial, bhero, bsupport, bfoe, bboss, bprop, bzone, bfacility, bmod, bsquad 등). 예(#375): weapon:rifle → bweapon:smg, weapon:marksman → bweapon:rifle, kit:mungchi → bhero:mungchi. 실제 능력/효과는 l2ability/l2effect, 공통 공격 유형 l2attack:light/rifle/shotgun/heavy/sniper. 제품용 참조용 binding은 엔진 실행 분기 또는 새로운 저장 정본이 아니다. 별칭·튜닝·외부 owner는 가짜 catalog ID를 만들지 않는다. 제품 ID별 엔진 if/switch 금지.
 - binding의 각 key는 기존 inventory namespace:id 또는 승인 신규 ID, value는 실제 등록 ID 문자열 배열(하나 이상). 기존 키 중복 금지. 단순 외부 정책·튜닝 필드는 결과 문서로 인계, 별칭은 같은 등록 ID를 가리킬 수 있다. T에서 모든 binding 및 L2/BR 참조 검증. 정의의 source는 해당 catalog 파일·출처 앵커; 임의 수치는 provisional 대장에 값/원본/경로/사유 기록. 공통 공격 상성은 E01 INITIAL_AFFINITY(사용자 초기 후보, CD-BAL 대상), TEST_AFFINITY 사용 금지. 5×4 전체 coverage.
 - 무기 profile/진화 조합은 현행 bweapon profiles 및 BC의 expandVariants 계약만 사용. AB가 기본 template/profile/role와 파생 확장용 ID를 먼저 공개. D2는 같은 bweapon 정의를 중복 등록하지 말고 데이터 변형 기여를 별도 export한 뒤 T가 기존 schema에 맞춰 최종 정의를 조립한다(AB는 profile 확장 지점과 한계 명시). profiles 최대 8 등 현행 admission을 넘지 않는다. 단일 선택 profile과 독립 rider/modifier를 활용해 조합 수 폭증을 피한다. 계약으로 표현 불가하면 역할 유지 대체/보류, 엔진 변경 금지.
 - StageSpec의 고정 ahead는 해당 모드에서 획득 가능한 무기/profile/특수병/영웅/지원/시설 및 전체 rider, 적 몸체/자식 등에서 requiredAhead 최대치로 검증. 시작 loadout만 검증하지 않는다. G/E07 공급 정책 유지, 실제 stage 생성 변경 금지. admission 실패/순환/예고 불공정은 데이터 수정으로 해결.

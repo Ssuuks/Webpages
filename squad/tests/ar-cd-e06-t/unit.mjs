@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createProductBattleContent,productBindings,projectWeaponModifiers,projectComboModifiers,productCombos,productRequiredAhead,planScopedBattleSupply,productContentDescriptions} from '../../assets/battle/product.js';
+import {createProductBattleContent,productBindings,projectWeaponModifiers,projectComboModifiers,productCombos,productRequiredAhead,planScopedBattleSupply,productContentDescriptions,bodyWeaponId} from '../../assets/battle/product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
 import {createL2Session} from '../../assets/battle/l2/engine.js';
 import {createSquad,addSpecial,applyLossUnit} from '../../assets/battle/squad.js';
@@ -61,7 +61,7 @@ test('T product identity, bindings, global lookahead max and actual narrow-stage
   assert.ok(bound>=82&&bound<=120,bound);
   const b=make({hero:'nabi',supports:['bori','eutteum','cat'],specials:['sniper','rocket','flame'],facilities:[{def:'bfacility:magazine',x:3.9,z:15}],
     stage:{window:{ahead:bound,back:4}}});
-  assert.equal(b.command({kind:'setWeapon',weapon:'bweapon:marksman'}).ok,true);
+  assert.equal(b.command({kind:'setWeapon',weapon:'bweapon:rifle'}).ok,true);
   assert.throws(()=>make({facilities:[{def:'bfacility:magazine',x:3.9,z:15}],stage:{window:{ahead:30,back:4}}}),/required/);
 });
 
@@ -470,7 +470,7 @@ test('E06 review P1-1: all 3-slot ammo tier selections fit, even with all other 
  const all=C.battle.list('bmod').map(x=>x.data), extra=C.battle.list('bmod').filter(x=>!ammoModIds.has(x.id));
  let peak=0,cases=0;
  for(const weapon of weapons){
-  const def='bweapon:'+weapon, rest=uniqueRiders(extra.map(x=>x.data),'body',def);
+  const def=bodyWeaponId(weapon), rest=uniqueRiders(extra.map(x=>x.data),'body',def);
   for(let i=0;i<ammoKinds.length;i++)for(let j=i+1;j<ammoKinds.length;j++)for(let k=j+1;k<ammoKinds.length;k++){
    for(let n=0;n<27;n++){
     const ammo=[i,j,k].map((index,p)=>({id:ammoKinds[index],tier:Math.floor(n/3**p)%3}));
@@ -487,7 +487,7 @@ test('E06 review P1-1: all 3-slot ammo tier selections fit, even with all other 
  }
  // Exercise a conservative 23-rider full runtime slice (all non-ammo grants, not a new acquisition rule).
  const b=make({hero:'eutteum',stage:stageReview,start:0,ammo:[{id:'frost',tier:1},{id:'acid',tier:2},{id:'execute',tier:1}]});
- const defs=extra.filter(x=>!x.data.kitOnly&&uniqueRiders([x.data],'body','bweapon:rifle').length);
+ const defs=extra.filter(x=>!x.data.kitOnly&&uniqueRiders([x.data],'body','bweapon:smg').length);
  assert.ok(b.command({kind:'setMods',add:defs.map(x=>({mod:x.id,src:x.id}))}).ok);
  assert.equal(bodySlot(b).riders.length,23);
  assert.ok(bodyHit(b,2)>0);
@@ -502,4 +502,23 @@ test('E06 review P1-2: frost rare increases real second-hit damage on all three 
   grant(enhanced,['enh:frost.rare']);
   near(bodyHit(enhanced,2)/bodyHit(bare,2),1.35);
  }
+});
+
+// #375: verify production affinity, not just the standalone L2 fixture.
+test('body-role restore: all 20 product affinity cells and evolved body profiles',()=>{
+ const expected={light:[1.1,.9,1,1],rifle:[1,1.2,1.2,1],shotgun:[1.5,.7,1,1.5],heavy:[.8,1.2,1.5,1.5],sniper:[1.2,1.5,1.3,.5]};
+ const defenses=['human','shield','large','building'];
+ const rows=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
+ assert.equal(rows.length,5);
+ for(const row of rows)assert.deepEqual(defenses.map(d=>row[d]),expected[row.attack.split(':')[1]]);
+ const roles={rifle:'light',shotgun:'shotgun',marksman:'rifle'};
+ for(const [key,type] of Object.entries(roles)){
+   const def=C.battle.require('bweapon',bodyWeaponId(key)).data;
+   assert.equal(def.aim,undefined);
+   for(const ability of [def.template,...def.profiles.map(x=>x.template)]){
+     const a=C.l2.require('l2ability',ability).data;
+     assert.equal(a.attackType,'l2attack:'+type);assert.equal(a.targeting.mode,'forward');assert.equal(a.delivery.homing,undefined);
+   }
+ }
+ assert.equal(C.battle.get('bweapon','bweapon:marksman'),undefined);
 });

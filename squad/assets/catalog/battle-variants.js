@@ -1,5 +1,6 @@
 // E06 D2: tier replacement and independent modifiers. No direct runtime/legacy imports.
 // T overlays weapon and special ability templates deterministically at compile time.
+import {bodyWeaponId} from './battle-allies.js';
 const S=value=>({value,unit:'Sec'});
 const M=value=>({value,unit:'M'});
 const id=(ns,k)=>ns+':var-'+k;
@@ -22,7 +23,7 @@ const varRider=(key,src,targetIds)=>rider(id('l2effect',key),src,targetIds);
 const speed=(v,src=['body'],targetIds)=>val('attack.speed',v,{src,...(targetIds?{targetIds}:{})});
 const power=(v,src=['body'],targetIds)=>val('attack.mul',v,{src,...(targetIds?{targetIds}:{})});
 const special=key=>['bspecial:'+key];
-const weapon=key=>['bweapon:'+key];
+const weapon=key=>[bodyWeaponId(key)];
 const kill={trigger:'kill'};
 const acidIds=['l2effect:ally-acid',...['acid-one','acid-two','acid-deep'].map(k=>id('l2effect',k))];
 const hasAnyEffect=ids=>({kind:'any',children:ids.map(effect=>({kind:'fact',fact:{kind:'has-effect',effect}}))});
@@ -167,7 +168,7 @@ export const battle=mods;
 
 export const descriptions = {
   'enh:flame.legend': `접촉 공격으로 잃는 병력 ${pct(flameContact)} 감소. 불 지대 밖에서도 적용됩니다.`,
-  'enh:rifle.legend': `소총이 보스나 거대형 적에 적중하면 해당 공격 피해 ${pct(focusPower)} 추가.`,
+  'enh:rifle.legend': `기관단총이 보스나 거대형 적에 적중하면 해당 공격 피해 ${pct(focusPower)} 추가.`,
   'spevo1:sniper': `저격수가 보스·상위 티어·거대형·독침 적에 적중하면 해당 공격 피해 ${pct(huntPower)} 추가.`,
   'spevo2:sniper': '거물 사냥을 유지하고 저격수의 처치 지점에 광역 피해를 줍니다.',
   'combo:frostMedic': `의무병의 회복 위력 +${pct(frostHeal-1)}.`,

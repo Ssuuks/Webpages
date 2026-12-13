@@ -2,7 +2,7 @@
 // No DOM, Wallet, legacy tick or storage dependency. The app owns settlement and save publication.
 import {createBattle, restoreBattle} from './runtime.js';
 import {questFactsFromBattle} from './campaign-quest-facts.js';
-import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade} from './product.js';
+import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {nice} from '../kernel/math.js';
 import {LANES} from './terrain.js';
 import {MAX_N, ROAD} from './geometry.js';
@@ -132,7 +132,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
     ...supports.map(s=>[get(content,'bsupport','bsupport:'+s.id).id,s.lv]),
   ]);
   const config={runId,seed:level.seed>>>0,squad:'bsquad:main',stage,mode,
-    initial:{troops:start,cap,weapon:'bweapon:'+weapon,attackMul:1+0.05*fire,
+    initial:{troops:start,cap,weapon:bodyWeaponId(weapon),attackMul:1+0.05*fire,
       ...(hero?.charge===undefined?{}:{heroCharge:hero.charge})},
     loadout:{kitMode:'attack',kitLevels,referenceTroops:start,facilities:[],specialCap,
       ...(hero?{hero:'bhero:'+hero.id}:{}),supports:supports.map(x=>'bsupport:'+x.id),

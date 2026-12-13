@@ -58,7 +58,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
       hp:o.hp,max:o.maxHp,z:o.z,alive:true,hitT:-9,open:o.open,reward});
   }
   screen.battleHostileShots=[];screen.bullets=[];
-  const shotLook=p.squad.weapon==='bweapon:shotgun'?'s':p.squad.weapon==='bweapon:marksman'?'m':undefined;
+  const shotLook=p.squad.weapon==='bweapon:shotgun'?'s':p.squad.weapon==='bweapon:rifle'?'m':undefined;
   for(const o of p.projectiles){
     if(o.team==='enemy')screen.battleHostileShots.push(o);
     else if(o.team==='ally')screen.bullets.push({...o,dx:o.dx,d:0,g:shotLook});
