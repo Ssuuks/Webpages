@@ -1,0 +1,92 @@
+{
+  "workId": "AP1-B01",
+  "character": "nabi",
+  "kind": "representative-concept",
+  "baseSha": "781ab37dae2441e385cc0251da252b1cce312c1b",
+  "sourceCast": {
+    "path": "squad/work/base-remaster/cast/nabi.md",
+    "blobSha": "55ff54561afcf30fa3e808a44c7656f69e0d34dd",
+    "commitSha": "781ab37dae2441e385cc0251da252b1cce312c1b"
+  },
+  "styleReferences": [
+    "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v04.webp",
+    "squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp",
+    "squad/art-concepts/br-character/penguin/penguin-fullbody-v01.webp"
+  ],
+  "appearanceReferences": [
+    "squad/art-concepts/br-character/nabi-base-v02.webp",
+    "squad/art-concepts/br-character/nabi-watch-v01.webp",
+    "squad/art-concepts/br-character/nabi-bench-v01.webp"
+  ],
+  "adoption": {
+    "status": "ADOPTED",
+    "date": "2026-12-13",
+    "revision": "v05",
+    "userDecision": "그래 이걸로가자",
+    "superseded": "v01~v04"
+  },
+  "sourceOriginal": {
+    "filename": "버건디 스카프의 야전 코트.png",
+    "dimensions": [
+      986,
+      1595
+    ],
+    "mode": "RGB",
+    "bytes": 1984020,
+    "sha256": "b85af8634edfe06e086b112fd65104a75f48343ab2a9e542318a999a57c6aa58",
+    "gitBlobSha": "2a713a36481ae46cb0d303fdaac6f4d31fe897e2",
+    "sourceStatus": "원본 PNG 개인 보관; 공개 저장소에는 변환 WebP 및 원본 검증 metadata만 등록"
+  },
+  "productApplied": false,
+  "visibility": "C1-P02 실제 발견 이전 외형 공개 금지. 발견 이후 전투 소유 및 서사 공개 조건 유지.",
+  "entries": [
+    {
+      "subjectId": "nabi",
+      "role": "representative-fullbody",
+      "file": "nabi-fullbody-v05.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        986,
+        1595
+      ],
+      "mode": "RGB",
+      "bytes": 194110,
+      "sha256": "c43c7e4bb76471423deef8a645cd80a5c4fafbe376a490e093c286c3125d8ba7",
+      "gitBlobSha": "cd0052abbb197210daae971417008f53f357e4a6",
+      "derivedFrom": "sourceOriginal"
+    },
+    {
+      "subjectId": "nabi",
+      "role": "default-dialogue-portrait",
+      "file": "../nabi-base-v02.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [
+        "portrait.nabi.default.neutral"
+      ],
+      "dimensions": [
+        336,
+        505
+      ],
+      "mode": "RGB",
+      "bytes": 51308,
+      "sha256": "df029099535bfa1f74b8f39a4720e1105d94fa8bdfb1db2bada8ec7aed0417cb",
+      "gitBlobSha": "4cdcd2d83d56996358fbc70b3de9d91a977d0b7a",
+      "reuse": true
+    }
+  ],
+  "review": {
+    "visual": "v05 사용자 채택. 기존 초상·경계/벤치 행동 원화 및 소형 도트와 비교, 얼굴·헤어·리본·직업 일관성 유지. 상의 디테일 완화 및 목도리 크기 절충.",
+    "technical": "WebP 디코딩, 차원, SHA-256/Git blob SHA 확인. 제품 미적용 및 표시 규격 미검증."
+  },
+  "pixelFeatures": [
+    "긴 민트 그린 머리",
+    "큰 분홍색 나비 리본",
+    "졸린 반달눈",
+    "황갈색 롱코트와 버건디 목도리",
+    "긴 저격총 실루엣",
+    "차콜 슬림핏 전술 바지"
+  ]
+}
