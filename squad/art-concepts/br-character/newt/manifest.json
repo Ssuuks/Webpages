@@ -1,8 +1,8 @@
 {
-  "workId": "AP1-B02",
+  "workId": "AP1-C04",
   "character": "newt",
   "kind": "representative-concept",
-  "baseSha": "e45070674d2224feac4899989bb760619cd93728",
+  "baseSha": "70f62a00ef0267741842239ac36dc85bffcf4bbe",
   "sourceCast": {
     "path": "squad/work/base-remaster/cast/newt.md",
     "blobSha": "dca7ad2c4cfff709afe6a4f3aa9fa4a87fb232a7",
@@ -19,9 +19,16 @@
   "adoption": {
     "status": "ADOPTED",
     "date": "2026-12-13",
-    "revision": "v03",
-    "userDecision": "그래 이정도에서 마무리",
-    "superseded": "v01~02"
+    "revision": "v07",
+    "userDecision": "그냥 내가 첨부한걸로 올리고 끝내",
+    "superseded": "v03 기존 채택 이력, v04~v06 비교 후보 백업, v01~02 검토 이력",
+    "previous": {
+      "status": "ADOPTED",
+      "date": "2026-12-13",
+      "revision": "v03",
+      "userDecision": "그래 이정도에서 마무리",
+      "superseded": "v01~02"
+    }
   },
   "sourceOriginal": {
     "filename": "공구를 든 웃는 산업 현장 반장.png",
@@ -42,7 +49,7 @@
       "subjectId": "newt",
       "role": "representative-fullbody",
       "file": "newt-fullbody-v03.webp",
-      "status": "ADOPTED",
+      "status": "SUPERSEDED",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -57,9 +64,9 @@
     },
     {
       "subjectId": "newt",
-      "role": "default-dialogue-portrait",
+      "role": "default-dialogue-portrait-alternative",
       "file": "newt-portrait-v03.webp",
-      "status": "ADOPTED",
+      "status": "SUPERSEDED",
       "referenceOnly": true,
       "assetKeys": [
         "portrait.newt.default.neutral"
@@ -78,7 +85,80 @@
         0,
         810,
         820
-      ]
+      ],
+      "review": "V03 기반 이전 초상 이력; V07과 웃음·눈·상의 외형 차이. 기존 파일 보존, U02 최신 대표 기준 재검수/크롭, 자동 교체 금지."
+    },
+    {
+      "subjectId": "newt",
+      "role": "representative-fullbody-alternative",
+      "file": "newt-fullbody-v04.webp",
+      "status": "BACKUP",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "bytes": 201414,
+      "sha256": "e90c70e67f199eddbb1c0bfc07b39050aa91926d376fe627e147f07d8d4766b4",
+      "gitBlobSha": "4f06a8a376d7f9e88b14e9a59c8115997d5ee36c",
+      "derivedFrom": "newt-fullbody-v03.webp",
+      "review": "여유로운 자세 비교, 미채택"
+    },
+    {
+      "subjectId": "newt",
+      "role": "representative-fullbody-alternative",
+      "file": "newt-fullbody-v05.webp",
+      "status": "BACKUP",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "bytes": 230876,
+      "sha256": "5f81a28b3566bf0444d9e219451ea75a9ba2d201ca9e9116b1d2e30d89eb27e9",
+      "gitBlobSha": "7c07e2406acb3401c9db5e8ac93cd4cb4796b156",
+      "derivedFrom": "userReference",
+      "review": "첨부본 기반 눈매 수정, 미채택"
+    },
+    {
+      "subjectId": "newt",
+      "role": "representative-fullbody-alternative",
+      "file": "newt-fullbody-v06.webp",
+      "status": "BACKUP",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 282426,
+      "sha256": "485b24a6cc3c5ac88c3564e6563acd40f9d86f5f93ab7439189964db7a6dac38",
+      "gitBlobSha": "15c4b84b965f0a268b7582310657fb8845ec9f29",
+      "derivedFrom": "newt-fullbody-v05.webp",
+      "review": "성숙미 보정·투명 비교, 미채택"
+    },
+    {
+      "subjectId": "newt",
+      "role": "representative-fullbody",
+      "file": "newt-fullbody-v07.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 1397316,
+      "sha256": "c3e00fb2e92d51740f827d9beb668f26959c22487e073dee406db87f85d467fb",
+      "gitBlobSha": "aea88fda5186795835b59b3e20285b339b788e9f",
+      "derivedFrom": "ap1_c04.sourceOriginal",
+      "review": "사용자 첨부 PNG 원본 무편집 무손실 WebP 변환, RGBA 전체 픽셀 동일; 투명 보존"
     }
   ],
   "palette": {
@@ -90,8 +170,8 @@
     ]
   },
   "review": {
-    "visual": "v03 사용자 채택. 기존 초상의 짧은 주황 곱슬머리와 호탕한 웃음을 유지하고 안전모·팔 수건·스패너 복원, 세이프티 옐로 중심으로 차별화. 채택 전신에서 초상 크롭; 기본 미소는 기존 초상과 일관. v03은 작업복 실루엣을 약간 슬림하게 조정.",
-    "technical": "전신 및 초상 WebP 디코딩·차원·SHA-256·Git blob SHA 확인. 제품 표시 규격 미검증."
+    "visual": "V07 사용자 첨부 원본 채택: 호박색 눈동자가 보이는 호탕한 웃음, 세이프티 옐로 작업복·주황 곱슬머리·안전모·스패너·팔 수건과 듬직한 자세, 현장 장인 정체성 유지. V03 및 V04~V06 비교·수정 이력 보존.",
+    "technical": "무손실 WebP 디코딩 1024×1536 RGBA, 원본 전체 RGBA 픽셀 및 알파 완전 동일, SHA-256/Git blob SHA 확인. 기존 V03 크롭은 이력으로 보존, U02에서 V07 기준 기본 대화 초상·규격·표시 검수. 제품 납품 미승인."
   },
   "pixelFeatures": [
     "노란 안전모",
@@ -100,5 +180,29 @@
     "대형 스패너",
     "팔 수건",
     "듬직한 체형"
-  ]
+  ],
+  "ap1_c04": {
+    "sourceOriginal": {
+      "filename": "1000098668.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 2099448,
+      "sha256": "40836d4efca150804af79986b23a2825c5c49cf077492a9934495af3f44780a7",
+      "gitBlobSha": "4a3b289749cc7a31a3488b9c00d41c2ddce61daf",
+      "sourceStatus": "사용자 첨부 원본, repository는 무손실 WebP 등록"
+    },
+    "finalRevision": "v07",
+    "decision": "사용자 첨부 원본 직접 채택; V04~V06 미채택",
+    "alpha": {
+      "min": 0,
+      "max": 254,
+      "fullyTransparent": 1028357,
+      "totalPixels": 1572864,
+      "rgbaPixelEqual": true
+    },
+    "productApplied": false
+  }
 }
