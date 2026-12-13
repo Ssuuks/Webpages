@@ -1,0 +1,52 @@
+{
+  "character": "bori",
+  "track": "A1",
+  "sourceMain": "c8d10dc5bc401e6600c7a848ff106d16228a46d7",
+  "workId": "AP1-C02",
+  "cast_path": "squad/work/base-remaster/cast/bori.md",
+  "historical_manifest": "squad/art-concepts/br-character/manifest.json",
+  "ap1_c02": {
+    "workId": "AP1-C02",
+    "character": "bori",
+    "date": "2026-12-13",
+    "revision": "v06",
+    "status": "ADOPTED",
+    "decision": "사용자 최종 승인: 엉 이걸 최종으로 (V06, V05의 피부 채색 정리).",
+    "features": "25세 치유계 히로인 × 의학 오타쿠. 로즈 핑크/아이보리/따뜻한 갈색; 분홍 트윈테일·흰 리본·하트 간호모·반창고·하트 의료 가방 유지. 원피스형 현장 간호복, 아이보리 니삭스와 갈색 메리제인, 치마 안쪽에서 연결되는 가터 스트랩, 수첩·청진기. 친절한 표정과 의학적 호기심의 갭.",
+    "comparison": "V01 기본 전신 보존; V02 재단 개선, V03 원피스 및 하체 차별화, V04 가터/길이, V05 가터 연결 수정, V06 피부 얼룩 정리로 최종. 기존 인연 CG 변경 없음.",
+    "sourceOriginalSha256": "a5fee65b81c36e435794038dfcf0c6364cbf3cbdc7c6fc64431e5ab227e8a98d",
+    "sourceOriginalLibraryFileId": "libfile_4d292f2500f08191a7ad73588c98f288",
+    "sourceOriginalBytes": 1945527,
+    "sourceOriginalDimensions": [
+      1024,
+      1536
+    ],
+    "design": "squad/art-concepts/br-character/bori/AP1-C02-DESIGN.md",
+    "images": [
+      {
+        "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06.webp",
+        "gitBlobSha": "90e1deb2b71bce60ba5d855d9e8285fea7d7ae21",
+        "sha256": "676d3b108cba380bf2ba246567ea9fc126b0bf0757e542d72a0d2831c33b7f80",
+        "bytes": 172330,
+        "role": "representative-fullbody",
+        "referenceOnly": true,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGB",
+        "conversion": "WebP quality=93 method=6; same dimensions, studio background retained"
+      }
+    ],
+    "portrait": {
+      "assetKey": "portrait.bori.default.neutral",
+      "existingPath": "squad/art-concepts/br-character/bori/bori-rework-listen-v01.webp",
+      "review": "기존 listen-v01은 얼굴·머리·모자·수첩·표정의 참조로 재사용 가능. 재킷 길이/소매가 새 원피스와 다르므로 신규 기본 초상 납품으로 자동 채택하지 않음. 후속 기술 작업은 V06 전신 기반 초상 후보와 기존 listen을 대조할 것. REQUESTED 유지.",
+      "status": "REQUESTED"
+    },
+    "publicGuard": "C1-P01 L10 발견 이후에만 외형 사용; L15 정착과 누적 별50 전투 소유는 별도. 인연/인간 정체 등 기존 공개 가드 유지.",
+    "dotIdentity": "로즈 핑크 트윈테일·하트 모자·큰 하트 가방·아이보리 하체를 우선; 미세 가터/자수는 축소 시 단순화.",
+    "productApplied": false,
+    "review": "실제 생성 원화 직접 시각 검수, PNG 및 WebP 해시 계산, WebP 인코딩 및 Git blob 일치. 얼굴·피부의 얼룩을 줄이고 천·가죽·금속 디테일 보존. 제품 alpha/crop/anchor/모바일 실표시는 미검증; AR-I-U02 후속."
+  }
+}
