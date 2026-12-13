@@ -13,7 +13,7 @@
 | F29-07 | main.openBuilding → 각 view | 제품 대역 모든 마을 화면 열림, 시설 지불/거절 — 부분(실제 터치 동선) |
 | F29-08 | main.show/armHistory/popstate | Chromium 전투→일시정지와 백업→설정→일시정지→같은 판 재개, 연구소→게시판→마을 뒤로가기 통과; Galaxy 제스처 별도 |
 | F30-01 | main.currentInput/onDown/onMove 및 keydown | Chromium 390×844 키 이동·실제 터치 입력 드래그/홀드·재접속 — 브라우저 계약 통과, 실기 감각 별도 |
-| F30-02 | main.pressSkill/updateHeroUi → BR input | 수동 중복 요청과 반복키 차단 코드; 실제 영웅·자동 조건 실행 추가 — 부분 |
+| F30-02 | main.pressSkill/updateHeroUi → BR input | 실제 Chromium L3 뭉치 수동 터치/키 중복 1회와 자동 ON/OFF 확인 — 부분(활성 링 P2, 기존 자동 타이밍 대조 별도) |
 | F31-08 | main.showGuide/watchTips/endTutorial | 실제 최초 출격 키 입력·이동, 안내 반복키 억제 — 부분 |
 | F31-09 | main.startAttract/frame | 비실전 BR로 구분; 타이틀 렌더 경로 확인 — 부분, 상태 무변이 재측정 필요 |
 | F31-01 | campaign-view → render.drawRow | 기존 BR cue/행 시각화 유지; actual gate preview 대조 — 미검증 |
