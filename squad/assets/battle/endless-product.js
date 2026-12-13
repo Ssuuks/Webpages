@@ -6,6 +6,7 @@ import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
+import {supportCoinMultiplier} from './product.js';
 import {createEndlessSession} from './endless-session.js';
 
 const copy=x=>structuredClone(x);
@@ -43,7 +44,7 @@ function planMods(content,s,mode,activeMods){
   for(const id of e.lab??[])if(id==='crate'||id==='trap')upgrades.push({key:'lab:'+id,lv:1});
   if(e.fin?.def)upgrades.push({key:'final:start',lv:e.fin.def});
   return planEndlessLoadout({content,activeMods,issued:mode.issued,
-    facts:{segment:e.seg,weapon:B?.gt??'rifle',weaponLevel:B?.gl?.[B.gt]??1,
+    facts:{segment:e.seg,weapon:B?.gt??'rifle',weaponLevel:B?.gl?.[B.gt]??1,gunStars:s.squad.tier,
       ammoLevels:fxOf(s)??(s.ammo?{[s.ammo]:1}:{}),hero:s.hero?.id,enh:B?.enh,
       specialLevels:Object.fromEntries(s.squad.sp.map(p=>[p.k,p.lv])),
       relics:e.relics??[],scoped:e.sup?.revive?['supply:revive']:[],upgrades,mutationRush:mutLv(s,'rush')}});
@@ -87,7 +88,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
         ...(hero?{hero:'bhero:'+hero.id}:{}),supports:support.map(x=>'bsupport:'+x.id)}},
       meta:{segment:1,arena:arenaOf(initial),rewards:out.rewards,ledger:[],issued:mods.issued,
         initialCommand:{kind:'setMods',...(mods.command??{}),add:[{src:'core:launch',mod:'bmod:ally-saw-special-guard'},...(mods.command?.add??[])]},
-        visual:visualOf(initial),policy:modeOf(initial),slotCap:spMax(initial),gunStars:initial.squad.tier,n:start,crateCoins:0,events:[],unmapped:mods.unmapped}};
+        visual:visualOf(initial),policy:modeOf(initial),coinSupport:{seed:e.seed,supports:support,resonance:initial.res??{}},slotCap:spMax(initial),gunStars:initial.squad.tier,n:start,crateCoins:0,events:[],unmapped:mods.unmapped}};
   }
   const policy={
     bossTerms:m=>{const s=scratch(m),i=segInfo(m.segment);return {grade:i.tag,coin:segCoins(m.segment),parts:CALL.egg,eggChance:eggP(s)};},
@@ -118,6 +119,9 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     },
   };
   const session=createEndlessSession({content,policy,checkpoint,...initial});
+  const terms=session.mode().coinSupport;
+  if(!terms||!Array.isArray(terms.supports)||!Number.isSafeInteger(terms.seed))throw new TypeError('Invalid endless settlement support record');
+  const coinMultiplier=()=>supportCoinMultiplier({...terms,runId,outcome:session.facts().phase});
   let current,m,revision=-1,arenaTick=null,arenaN=null,arenaLost=null;
   const update=()=>{
     if(revision===session.revision())return current;
@@ -151,7 +155,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
   };
   sync();
   if(checkpoint?.battle?.clock?.phase==='arena'){arenaTick=checkpoint.mode.arenaTick??checkpoint.battle.clock.tick;arenaN=checkpoint.mode.arenaN??null;arenaLost=checkpoint.mode.arenaLost??null;}
-  return {screen:current,session,endless:true,step(input){
+  return {screen:current,session,endless:true,coinMultiplier,step(input){
     const before=session.facts();
     session.step(input);
     const after=session.facts();

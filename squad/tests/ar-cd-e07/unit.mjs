@@ -223,6 +223,21 @@ test('E07 product: real G02 generated road, boss, exact existing offer, reload a
   assert.equal(p.screen.endless.bosses,1);
   assert.equal(p.screen.bossLedger.length,1);
   assert.ok(p.screen.endless.offer.length>=2);
+  // Use a rank card in the generated offer fixture without relying on its randomized deal.
+  const offer=structuredClone(p.checkpoint());
+  const card={k:'gun',n:2};
+  offer.mode.offer.options[0].card=card;
+  offer.mode.policy.endless.offer[0]=card;
+  const rankCard=makeEndlessProduct({content,checkpoint:offer,runId:'real-g02'});
+  const oldRank=rankCard.screen.squad.tier,oldLv=rankCard.screen.endless.bld.gl.rifle;
+  assert.equal(rankCard.choose(0),true);
+  assert.equal(rankCard.screen.endless.seg,2);
+  assert.equal(rankCard.screen.squad.tier,Math.min(4,oldRank+2));
+  assert.equal(rankCard.screen.endless.bld.gl.rifle,oldLv);
+  const cardSave=rankCard.checkpoint();
+  assert.equal(cardSave.battle.mods.find(x=>x.mod==='bmod:endless-weapon-rank').lv,rankCard.screen.squad.tier);
+  const rankResume=makeEndlessProduct({content,checkpoint:cardSave,runId:'real-g02'});
+  assert.deepEqual(rankResume.checkpoint(),cardSave);
   const restored=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(p.checkpoint())),runId:'real-g02'});
   assert.deepEqual(restored.screen.endless.offer,p.screen.endless.offer);
   assert.equal(restored.reroll(),true);
@@ -283,4 +298,75 @@ test('E07: campaign gun/lucky crates claim their combat and coin rewards once ac
   assert.equal(r.abort().ok,true);
   assert.equal(r.settlementFacts().crateCoins,13);
   assert.deepEqual(r.settlementFacts().unresolved,[]);
+});
+test('E07 review P1-01: real gate and cage acquisitions remain in run facts and logs after refresh',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const {entryOf}=await import('../../assets/playlog.js');
+  const lv0=prepareLevel(1), level={...lv0,speed:0,foes:[],rows:[
+    {z:8,cells:[{x0:-2,x1:2,op:'add',v:-1,step:.01,cap:2}]}
+  ],props:[4,6,10].map((z,i)=>({kind:'cage',x0:-1,x1:1,z,hp:1,id:301+i,reward:{type:'unit',k:i<2?'medic':'sniper'}}))};
+  const b=launch(1,1,{level,start:80,specials:[{id:'rocket',lv:2}]});
+  assert.equal(b.view().activity.spGot,0);
+  tick(b,250);
+  const a=b.view().activity;
+  assert.equal(a.flips,1);assert.equal(a.spGot,2);assert.equal(a.spUp,1);
+  const r=restore(b);
+  const project=x=>syncCampaignView(newCampaignDisplay(level),x);
+  assert.deepEqual(project(r).stats,project(b).stats);
+  assert.equal(entryOf(project(r)).start,80);
+  assert.deepEqual(entryOf(project(r)).sp,{rocket:2,medic:2,sniper:1});
+});
+test('E07 review P1-02: settlement support has a stable independent roll and preserves odds/resonance',async()=>{
+  const {supportCoinMultiplier}=await import('../../assets/battle/product.js');
+  const terms={seed:123,outcome:'lost',supports:[{id:'puppy',lv:10}]};
+  const ids=Array.from({length:64},(_,i)=>'coin-'+i);
+  assert.deepEqual(new Set(ids.map(runId=>supportCoinMultiplier({...terms,runId}))),new Set([1,2]));
+  assert.equal(supportCoinMultiplier({...terms,runId:'max',resonance:{puppy:70}}),3);
+  assert.equal(supportCoinMultiplier({...terms,runId:'max',supports:[]}),1);
+  assert.equal(supportCoinMultiplier({...terms,runId:'max',outcome:'aborted'}),1);
+  const base=prepareLevel(1),level={...base,rows:[{z:0,cells:[{x0:-5,x1:5,op:'add',v:-1000}]}],props:[],foes:[]};
+  const b=launch(1,1,{level,runId:'coin-end',coinSupports:terms.supports});
+  assert.equal(b.coinMultiplier(),1);
+  tick(b,4);
+  const r=restore(b);
+  assert.equal(r.result().outcome,'lost');
+  assert.equal(b.coinMultiplier(),r.coinMultiplier());
+  assert.equal(b.coinMultiplier(),supportCoinMultiplier({...terms,runId:'coin-end',seed:level.seed>>>0}));
+});
+test('E07 review P1-03: failed live reward hook leaves receipt and G02 stamp uncommitted',async()=>{
+  const {createEndlessSession}=await import('../../assets/battle/endless-session.js');
+  const stage={rows:[],props:[{def:'bprop:reward-crate',hp:1,x:0,z:3,rewardKey:'crate'}],foes:[],speed:0,window:{ahead:120,back:10}};
+  const config={runId:'e07-rollback',seed:92,squad:'bsquad:main',mode:{win:'none',kind:'endless'},stage,initial:{troops:70},loadout:{specialCap:3,specials:[],facilities:[]}};
+  const meta={segment:1,ledger:[],issued:{},rewards:{crate:{type:'gun'}},arena:{kind:'enterArena',boss:'bboss:desert',hp:10,dz:10}};
+  const policy={reward:(r,live,seg,m)=>({commands:[{kind:'grantTroops',n:20},{kind:'setSpecialCap',cap:4}],next:{...m,issued:{crate:1},ledger:[{coin:99}]}})};
+  const b=createEndlessSession({content,policy,config,meta});
+  assert.throws(()=>tick(b,150),/ledger not committed/);
+  assert.equal(b.facts().hookRejected,1);
+  assert.equal(b.view().n,70);
+  assert.equal(b.view().rewards[0].claimed,false);
+  assert.deepEqual(b.mode().ledger,[]);
+  assert.deepEqual(b.mode().issued,{});
+  assert.throws(()=>b.checkpoint(),/blocked/);
+});
+test('E07 review P1-05: G02 real weapon crate rank raises rifle damage with no troop or gun Lv increase',async()=>{
+  const {newEndless}=await import('../../assets/core.js');
+  const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');
+  function build(rank,crate) {
+    const screen=newEndless({seed:151,start:200,fire:0,build:2,unl:3,gun:'rifle',lab:rank?['tier']:[],relicsOpen:['coil'],relics:['coil']});
+    screen.speed=0;screen.rows=[];screen.arenaZ=120;screen.foes=[{kind:'grunt',x:0,z:11,hp:100000,spd:0}];
+    screen.props=crate?[{id:883,kind:'crate',x0:-1,x1:1,z:4,hp:1,reward:{type:'gun'}}]:[];
+    return makeEndlessProduct({content,screen,runId:'g02-review-rank'});
+  }
+  const baseline=build(false,false), initial=build(true,false), crate=build(false,true);
+  const rankOf=p=>p.checkpoint().battle.mods.find(x=>x.mod==='bmod:endless-weapon-rank')?.lv??0;
+  assert.equal(rankOf(initial),1);
+  tick(baseline.session,110);tick(crate.session,110);tick(initial.session,110);
+  const damage=p=>Object.values(p.checkpoint().battle.stats.damage).reduce((n,d)=>n+(d['bfoe:grunt']??0),0);
+  assert.equal(rankOf(crate),1);
+  assert.ok(damage(crate)>damage(baseline),JSON.stringify([damage(crate),damage(baseline)]));
+  assert.ok(Math.abs(damage(initial)/damage(baseline)-1.35)<1e-9);
+  assert.equal(crate.facts().n,baseline.facts().n);
+  assert.equal(crate.session.mode().policy.endless.bld.gl.rifle,1);
+  const restored=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(crate.checkpoint())),runId:'g02-review-rank'});
+  assert.equal(rankOf(restored),1);
 });

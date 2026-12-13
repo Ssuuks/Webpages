@@ -25,7 +25,7 @@ function fieldTelegraphs(st, ctxDef) {
   for (const p of st.field.props) if (p.trig) out.push({ source: 'hazard', kind: 'trigger', x: p.trig.x, z: p.trig.z, ox: p.trig.x, oz: p.trig.z, at: p.trig.at, ability: ctxDef(p.def).trigger.ability });
   return out;
 }
-export function buildView(st, l2, content) {
+export function buildView(st, l2, content, start) {
   const bodies = [];
   for (const id of l2.ids()) {
     const e = l2.entity(id), reg = st.registry[id];
@@ -50,6 +50,8 @@ export function buildView(st, l2, content) {
       const e=l2.entity(f.l2);
       return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed}]:[];
     }),
+    activity:{...st.stats.activity,spPk:{...st.stats.activity.spPk},spawned:start,
+      kb:Object.fromEntries(Object.entries(st.stats.kills).map(([role,defs])=>[role,Object.entries(defs).reduce((n,[id,count])=>n+(id.startsWith('bfoe:')?count:0),0)]).filter(([,n])=>n>0))},
     losses:Object.fromEntries(Object.entries(sq.ledger.byCause).map(([k,x])=>[k,x.lost])),
     kills:Object.values(st.stats.kills).reduce((sum,row)=>sum+Object.entries(row).reduce((n,[id,count])=>n+(id.startsWith('bfoe:')?count:0),0),0),
     ledger:{lost:sq.ledger.lost,healed:sq.ledger.healed,gained:sq.ledger.gained},

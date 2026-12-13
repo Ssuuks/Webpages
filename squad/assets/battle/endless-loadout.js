@@ -1,6 +1,6 @@
 // CD-E07 B1/B2: translate already-owned G02 facts into E06 definitions.
 // No decisions about which cards, relics, modifiers or equipment are earned here.
-import {projectComboModifiers,projectWeaponModifiers,productBindings,productScopedGrants,planScopedBattleSupply} from './product.js';
+import {ENDLESS_WEAPON_RANK,projectComboModifiers,projectWeaponModifiers,productBindings,productScopedGrants,planScopedBattleSupply} from './product.js';
 
 const capLevel = (content,mod,lv) => Math.min(content.battle.require('bmod',mod).data.maxLv,lv);
 const kitTail = id => id?.replace(/^bhero:/,'');
@@ -12,7 +12,7 @@ const modKey=x=>x.src+'|'+x.mod;
 /** A stage-boundary command and the matching next stamp. Caller must commit the stamp
  * only if the exact BR command succeeds, in the same active-run checkpoint. */
 export function planEndlessLoadout({content,facts,activeMods,issued}) {
-  const {segment,weapon,weaponLevel=1,ammoLevels={},specialLevels={},hero,enh={},relics=[],scoped=[],upgrades=[],mutationRush=0}=facts;
+  const {segment,weapon,weaponLevel=1,gunStars=0,ammoLevels={},specialLevels={},hero,enh={},relics=[],scoped=[],upgrades=[],mutationRush=0}=facts;
   const ammo=Object.entries(ammoLevels).filter(([,lv])=>lv>0)
     .map(([id,lv])=>({id:actualAmmo(id),tier:tierAt(lv,5,10)}));
   const specials=Object.keys(specialLevels).filter(id=>specialLevels[id]>0).map(id=>'bspecial:'+id);
@@ -23,6 +23,7 @@ export function planEndlessLoadout({content,facts,activeMods,issued}) {
     targetSources.add(src);entries.set(modKey(cfg),cfg);
   };
   for(const mod of projectWeaponModifiers({weapon,gunTier:tierAt(weaponLevel,5,10),ammo}))push('loadout:weapon',mod);
+  if(gunStars>0)push('loadout:weapon-star',ENDLESS_WEAPON_RANK,gunStars);
   for(const mod of projectComboModifiers({ammo,specials,hero:hero?'bhero:'+kitTail(hero):undefined}))push('loadout:combo',mod);
   const known=[...upgrades, ...(mutationRush>0?[link('mutation:rush',mutationRush)]:[]),
     ...relics.map(id=>link('relic:'+id)),

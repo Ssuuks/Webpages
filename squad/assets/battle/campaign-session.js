@@ -1,13 +1,13 @@
 // CD-E07-A: campaign generation/progression is supplied by G01; only BR/L2 executes the encounter.
 // No DOM, Wallet, legacy tick or storage dependency. The app owns settlement and save publication.
 import {createBattle, restoreBattle} from './runtime.js';
-import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK} from './product.js';
+import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier} from './product.js';
 import {nice} from '../kernel/math.js';
 import {LANES} from './terrain.js';
 import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
 
-export const CAMPAIGN_SESSION_VERSION = 1;
+export const CAMPAIGN_SESSION_VERSION = 2;
 const kinds = new Set(['campaign','learning','patrol','attract']);
 const byZ = (a,b) => a.z-b.z;
 const byZ0 = (a,b) => a.z0-b.z0;
@@ -117,7 +117,7 @@ const portsFor = (mode, rewards) => ({
 });
 
 export function createCampaignSession({content,level,runId,kind='campaign',biome,bossGap,
-  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],specials=[],specialCap=3,cap=MAX_N}) {
+  start,fire=0,weapon='rifle',ammo=[],hero,supports=[],coinSupports=supports,specials=[],specialCap=3,cap=MAX_N}) {
   if (!kinds.has(kind)||!Number.isFinite(bossGap)||bossGap<=0||!Number.isSafeInteger(fire)||fire<0)
     throw new TypeError('Invalid campaign launch metadata');
   const {stage,rewards}=projectCampaignStage(content,level);
@@ -141,24 +141,27 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
     const applied=battle.command({kind:'setMods',add});
     if(!applied.ok) throw new Error('Campaign loadout: '+applied.reason);
   }
-  return sessionOf(battle,rewards);
+  return sessionOf(battle,rewards,coinSupports);
 }
 
-function sessionOf(battle,rewards) {
+function sessionOf(battle,rewards,supports) {
+  const entries=structuredClone(supports);
+  const config=battle.checkpoint().config;
   const rewardIndex=structuredClone(rewards);
   return Object.freeze({
     step:battle.step, view:battle.view, cues:battle.cues, facts:battle.facts, result:battle.result,
     rewardInfo:key=>rewardIndex[key]?Object.freeze({...rewardIndex[key]}):null,
     settlementFacts:()=>campaignSettlementFacts(battle.result(),rewardIndex),
+    coinMultiplier:()=>supportCoinMultiplier({runId:config.runId,seed:config.seed,outcome:battle.facts().phase,supports:entries}),
     abort:()=>battle.command({kind:'abort'}),
-    checkpoint:()=>({v:CAMPAIGN_SESSION_VERSION,battle:battle.checkpoint(),rewards:structuredClone(rewardIndex)}),
+    checkpoint:()=>({v:CAMPAIGN_SESSION_VERSION,battle:battle.checkpoint(),coinSupports:structuredClone(entries),rewards:structuredClone(rewardIndex)}),
   });
 }
 
 export function restoreCampaignSession({content,checkpoint}) {
   const mode=checkpoint?.battle?.config?.mode;
   if (checkpoint?.v!==CAMPAIGN_SESSION_VERSION||!kinds.has(mode?.kind)||mode.win!=='boss'||
-      mode.arena?.kind!=='enterArena'||!checkpoint.rewards||Array.isArray(checkpoint.rewards))
+      mode.arena?.kind!=='enterArena'||!Array.isArray(checkpoint.coinSupports)||checkpoint.coinSupports.some(p=>typeof p?.id!=='string'||!Number.isSafeInteger(p.lv)||p.lv<1)||!checkpoint.rewards||Array.isArray(checkpoint.rewards))
     throw new TypeError('Unsupported campaign checkpoint');
   validateArena(content,mode);
   const rewards=structuredClone(checkpoint.rewards);
@@ -174,5 +177,5 @@ export function restoreCampaignSession({content,checkpoint}) {
     }
   })) throw new TypeError('Invalid campaign reward index');
   const b=restoreBattle({content,checkpoint:checkpoint.battle,ports:portsFor(mode,rewards)});
-  return sessionOf(b,rewards);
+  return sessionOf(b,rewards,checkpoint.coinSupports);
 }

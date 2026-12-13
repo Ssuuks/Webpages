@@ -63,11 +63,19 @@ export function gateWindow(ctx) {
     });
   }
 }
+function countGateFlip(ctx,g,before){
+  const row=ctx.stage.rows[g.row],c=row.cells[g.cell];
+  if(c.value<0&&before<=0&&g.v>0){
+    ctx.st.stats.activity.flips++;
+    ctx.cue({kind:'gateFlip',row:g.row,cell:g.cell,value:g.v,cap:c.shot.cap,z:row.z});
+  }
+}
 /** Port damage on a gate cell: every `per` damage raises its value by `step` up to `cap` (no carry past the cap). */
 export function onPort(ctx, ev) {
   const g = ctx.st.field.gates.find(x => x.l2 === ev.tgt);
   if (!g) return false;
   const s = ctx.stage.rows[g.row].cells[g.cell].shot;
+  const before=g.v;
   g.acc += ev.amount;
   // Long endless runs can deal millions in one hit. Bulk-advance before the
   // small ordinary loop, keeping the same cap and fractional remainder.
@@ -81,6 +89,7 @@ export function onPort(ctx, ev) {
   }
   while (g.acc >= s.per && (s.step > 0 ? g.v < s.cap : g.v > s.cap)) { g.acc -= s.per; g.v = s.step > 0 ? Math.min(s.cap, g.v + s.step) : Math.max(s.cap, g.v + s.step); }
   if (g.v === s.cap) g.acc = 0;
+  countGateFlip(ctx,g,before);
   return true;
 }
 const dropGates = (ctx, keep) => { const fd = ctx.st.field; for (const g of fd.gates) if (!keep(g)) ctx.drop(g.l2); fd.gates = fd.gates.filter(keep); };
@@ -264,7 +273,7 @@ export function fieldAction(ctx, a, check) {
     if (!cand.length) return 'no-gate';
     const ri = Math.min(...cand.map(g => g.row));
     if (check) return null;
-    for (const g of cand) if (g.row === ri) { g.v = rows[ri].cells[g.cell].shot.cap; g.acc = 0; }
+    for (const g of cand) if (g.row === ri) { const before=g.v; g.v = rows[ri].cells[g.cell].shot.cap; g.acc = 0; countGateFlip(ctx,g,before); }
     ctx.cue({ kind: 'fieldAction', field: a.field, row: ri });
     return null;
   }

@@ -59,6 +59,7 @@ function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
       kind:kind??(cycle===1?'campaign':cycle===2?'learning':'patrol'),biome:biomeOf(level.L).id,
       bossGap:BOSS_GAP,start:opt.start,fire:opt.fire,hero:normalizedSkill(opt.hero),
       // Click support is a G02 segment policy, not an E06 combat source.
+        coinSupports:opt.pets??[],
       supports:(opt.pets??[]).filter(x=>x.id!=='click').map(x=>({...x,lv:Math.min(10,x.lv)})),
       ammo:opt.ammo?[{id:opt.ammo==='cure'?'execute':opt.ammo}]:[]});
   brByScreen.set(screen,br);
@@ -473,6 +474,7 @@ function savedRunDisplay(r) {
   const x=r.state?.battle;
   return {squad:{z:x?.squad?.z??0,n:x?.squad?.n??0},arenaZ:x?.field?.stage?.arenaZ??x?.config?.stage?.arenaZ??1,boss:x?.foes?.boss,endless:r.state?.mode?.policy?.endless};
 }
+const terminalSavedRun=r=>['won','lost'].includes(r?.state?.battle?.clock?.phase);
 const savedRestartCounts=r=>r.v===2?(r.state?.battle?.field?.row??0)>0:restartCounts(r.state);
 function pendingRun() {
   const r = loadRun();
@@ -510,9 +512,11 @@ function renderTitle() {
   const r = pendingRun();
   $('resumeCard').hidden = !r;
   $('resumeConfirm').hidden = true;
+  $('resumeDrop').hidden = terminalSavedRun(r);
+  $('resumeGo').textContent = terminalSavedRun(r) ? '결과 보기' : '이어서 하기';
   if (r) {
     const st = savedRunDisplay(r);
-    const where = st.endless && st.endless.offer ? '카드 고르는 중' : st.boss ? '보스전' : `보스까지 ${Math.round(progress(st) * 100)}%`;
+    const where = terminalSavedRun(r) ? '결과 확정 · 정산 대기' : st.endless && st.endless.offer ? '카드 고르는 중' : st.boss ? '보스전' : `보스까지 ${Math.round(progress(st) * 100)}%`;
     $('resumeInfo').textContent = `${runName(r)} · ${fmtN(st.squad.n)}명 · ${where} · ${ago(r.at)} 저장`;
     // 첫 게이트를 지난 판만 진 판으로 센다(무한모드는 진 판이 없다 — 모은 코인을 받고 끝난다)
     $('resumeConfirm').querySelector('.warn').textContent = r.mode === 'endless' ? '이 판을 여기서 끝낼까요? 모은 코인을 받고, 최고 기록·플레이 기록에도 남아요.'
@@ -1338,12 +1342,13 @@ function tryStart(L, opts = {}) {
   if (modalOpen()) return;
   const cyc = opts.cycle || data.cycle;
   opts = { ...opts, cycle: cyc };
-  if (!opts.quick && story.playCard(cyc, L, () => tryStart(L, opts))) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   const r = pendingRun();
+  if (terminalSavedRun(r)) { resumeRun(); return; }
+  if (!opts.quick && story.playCard(cyc, L, () => tryStart(L, opts))) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
   if (r.mode === 'endless') {
     notice('하던 무한모드 판이 있어요', `${runName(r)}에서 멈춘 판을 끝내고 ${lvName(L, cyc)}${eul(L)} 시작할까요? 지금까지 모은 코인은 받아요.`, [
-      { label: '끝내고 시작', primary: true, fn: () => withRunSettlement(()=>{abandonRun(r);startLevel(L,opts);}) },
+      { label: '끝내고 시작', primary: true, fn: () => withRunSettlement(()=>{if(abandonRun(r))startLevel(L,opts);}) },
       { label: '취소' },
     ]);
     return;
@@ -1353,13 +1358,13 @@ function tryStart(L, opts = {}) {
   if (r.L === L && (r.cycle || 1) === cyc && !opts.support) {
     notice('하던 판이 있어요', `${lvName(L, cyc)}${eul(L)} 저장한 곳부터 이어서 할까요?${counts ? ' 처음부터 하면 하던 판은 진 판으로 기록돼요.' : ''}`, [
       { label: '이어서 하기', primary: true, fn: resumeRun },
-      { label: '처음부터', fn: () => withRunSettlement(()=>{abandonRun(r);startLevel(L,opts);}) },
+      { label: '처음부터', fn: () => withRunSettlement(()=>{if(abandonRun(r))startLevel(L,opts);}) },
       { label: '취소' },
     ]);
     return;
   }
   notice('진행 중인 판이 있어요', `${runName(r)}${eul(r.L)} 포기하고 ${lvName(L, cyc)}${eul(L)} 시작할까요?${counts ? ' 포기한 판은 진 판으로 기록돼요.' : ''}`, [
-    { label: '포기하고 시작', primary: true, fn: () => withRunSettlement(()=>{abandonRun(r);startLevel(L,opts);}) },
+    { label: '포기하고 시작', primary: true, fn: () => withRunSettlement(()=>{if(abandonRun(r))startLevel(L,opts);}) },
     { label: '취소' },
   ]);
 }
@@ -1373,7 +1378,12 @@ function withRunSettlement(action){
 }
 function abandonRun(r){
   if(storageMode()==='ok'){const fresh=load();if(!fresh.corrupt)data=fresh;}
-  if(runWasSettled(data,r.id)){clearSettledRun(r.id);return;}
+  if(runWasSettled(data,r.id)){clearSettledRun(r.id);return true;}
+  // A second tab can save a terminal checkpoint while this confirmation is open.
+  // Do not abandon it, or start a new run over a paid result that is still pending.
+  const latest=pendingRun();
+  if(latest && latest.id!==r.id){renderTitle();return false;}
+  if(terminalSavedRun(latest??r)){resumeRun();return false;}
 
   if (r.mode === 'endless') {
     // 무한모드는 포기해도 모은 코인·기록을 받는다 — 최고 기록·대왕 누적(settleEndless)과 플레이 기록 한 줄(그만둔 판 — 50절)
@@ -1384,12 +1394,13 @@ function abandonRun(r){
     }
     else { rememberRunSettlement(data,r.id); save(data); }
     clearSettledRun(r.id);
-    return;
+    return true;
   }
   if (savedRestartCounts(r)) { const F = prog(data, r.cycle || 1).fails; F[r.L] = (F[r.L] | 0) + 1; }
   rememberRunSettlement(data,r.id);
   clearSettledRun(r.id);
   save(data);
+  return true;
 }
 
 /* 이 저장이 실제로 들고 가는 강화(3패 지원 크기: 기대 강화보다 모자라면 그만큼 더 준다) */
@@ -1971,17 +1982,18 @@ function tryEndless() {
   if (modalOpen() || !endlessOpen()) return;
   const r = pendingRun();
   if (!r) { startEndless(); return; }
+  if (terminalSavedRun(r)) { resumeRun(); return; }
   if (r.mode === 'endless') {
     notice('하던 무한모드 판이 있어요', `${runName(r)}부터 이어서 할까요? 새로 시작하면 하던 판은 끝나고 모은 코인을 받아요.`, [
       { label: '이어서 하기', primary: true, fn: resumeRun },
-      { label: '새로 시작', fn: () => withRunSettlement(()=>{abandonRun(r);startEndless();}) },
+      { label: '새로 시작', fn: () => withRunSettlement(()=>{if(abandonRun(r))startEndless();}) },
       { label: '취소' },
     ]);
     return;
   }
   const counts = savedRestartCounts(r);
   notice('진행 중인 판이 있어요', `레벨 ${r.L}${eul(r.L)} 포기하고 무한모드를 시작할까요?${counts ? ' 포기한 판은 진 판으로 기록돼요.' : ''}`, [
-    { label: '포기하고 시작', primary: true, fn: () => withRunSettlement(()=>{abandonRun(r);startEndless();}) },
+    { label: '포기하고 시작', primary: true, fn: () => withRunSettlement(()=>{if(abandonRun(r))startEndless();}) },
     { label: '취소' },
   ]);
 }
@@ -2104,9 +2116,10 @@ function settleEndless(st, id) {
         grantBoss(data,deckOfRun(st),row.segment,out.prev);
       }
     }
-    out.coins = Math.round(endlessCoins(st, 10 * upgOf('coin') + FIN.coin * finLv(data, 'coin')) * petCoinMul(st) * milestoneMul(st));   // 57.7 최종 보급: 무한모드 코인 +FIN.coin%p씩 · 80절 이정표 배수
+    const coinMultiplier=brFor(st)?.coinMultiplier()??petCoinMul(st);
+    out.coins = Math.round(endlessCoins(st, 10 * upgOf('coin') + FIN.coin * finLv(data, 'coin')) * coinMultiplier * milestoneMul(st));   // 57.7 최종 보급: 무한모드 코인 +FIN.coin%p씩 · 80절 이정표 배수
     out.msMul = milestoneMul(st);
-    out.lucky = petCoinMul(st) > 1;
+    out.lucky = coinMultiplier > 1;
     data.coins += out.coins;
     const rec = { ...data.endless, ...endlessBest() };
     out.record = out.bosses > rec.best;
@@ -3157,9 +3170,10 @@ function resumeRun() {
   spKey = 0;
   hudCache = '';
   setSkillFace();
+  // A terminal restore must not write stale permanent data before the settlement lock.
+  if(['won','lost'].includes(s.phase)){mode='play';finish();return;}
   data.stats.resumes++;
   save(data);
-  if(['won','lost'].includes(s.phase)){mode='play';finish();return;}
   // 멈춘 채로 시작 — 준비되면 계속하기
   mode = 'pause';
   $('pRestart').textContent = isEndless() ? '여기서 끝내고 새로 시작' : '처음부터 다시';
@@ -3691,7 +3705,8 @@ function finishNow() {
   const P = prog(data, cyc);
   const prevStars = P.stars[L] | 0;
   const starsBefore = allStars(data);   // 57.7: 이 판으로 올 별3 보상(+5단계 · +1레벨)이 열렸는지 — 결과 화면 한 줄(2회차 엔딩 보상은 엔딩 화면이 알린다)
-  let coins = paid ? coinsFor(lv, s, won, stars, 10 * upgOf('coin')) * petCoinMul(s) : 0;
+  const coinMultiplier=brFor(s)?.coinMultiplier()??petCoinMul(s);
+  let coins = paid ? coinsFor(lv, s, won, stars, 10 * upgOf('coin')) * coinMultiplier : 0;
   // 부품(알 자리 — 알 하나 = 부품 CALL.egg): 2회차부터, 대왕 레벨(10의 배수)을 그 회차에서 처음 깰 때
   const partReward = campaignParts({ paid, won, cycle: cyc, L, prevStars });
   const egg = partReward > 0;
@@ -3773,7 +3788,7 @@ function finishNow() {
   }
   lines.push(['처치', `${s.stats.kills}`]);
   if (!paid) lines.push(['정산', '다른 탭에서 이미 완료']);
-  lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && petCoinMul(s) > 1 ? ' · 줍줍! 두 배' : '')]);
+  lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && coinMultiplier > 1 ? ' · 줍줍! 두 배' : '')]);
   if (won && cyc <= RESCUE.cycles) {   // 구조 = 마을 사람(town.js — 별 1 60% · 별 2 80% · 별 3 100%, 대왕이면 이주민)
     const bestStars = P.stars[L] | 0;
     const gain = paid ? rescueOf(L, bestStars) - rescueOf(L, prevStars) : 0;
@@ -4373,7 +4388,7 @@ on('resBackup', () => { sfx.click(); $('bkBack').dataset.back = 'result'; openBa
 on('resumeGo', () => { sfx.click(); resumeRun(); });
 on('resumeDrop', () => { sfx.click(); $('resumeConfirm').hidden = false; });
 on('resumeDropNo', () => { sfx.click(); $('resumeConfirm').hidden = true; });
-on('resumeDropYes', () => { sfx.click(); const r = pendingRun(); if(r)withRunSettlement(()=>{abandonRun(r);renderTitle();});else renderTitle(); });
+on('resumeDropYes', () => { sfx.click(); const r = pendingRun(); if(r)withRunSettlement(()=>{if(abandonRun(r))renderTitle();});else renderTitle(); });
 // 영웅 칩에 손가락이 닿으면 자동 출발을 멈추고 출격 버튼을 보인다(떼기 전에 출발해 버리지 않게)
 $('cardHero').addEventListener('pointerdown', () => { if (mode !== 'card') return; startToken++; $('cardGo').classList.remove('off'); });
 on('cardHero', () => {

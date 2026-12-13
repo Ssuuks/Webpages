@@ -70,6 +70,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   }
   if (screen.mode==='raid'&&screen.boss) screen.boss.t=(oldBoss?.t??0)+(events&&oldPhase==='arena'?DT:0);
   screen.stats.kills=p.kills;
+  const {spPk,kb,...activity}=p.activity;
+  Object.assign(screen.stats,activity,{kb:{...kb},spPk:Object.fromEntries(Object.entries(spPk).map(([id,lv])=>[tail(id),lv]))});
   screen.stats.lost=p.ledger.lost;screen.stats.healed=p.ledger.healed;screen.stats.gained=p.ledger.gained;
   screen.stats.lostBy=p.losses;
   screen.stats.coins=p.rewards.reduce((n,r)=>{const x=session.rewardInfo(r.key);return n+(x?.type==='coin'?x.v:x?.type==='lucky'&&x.size===1&&r.claimed?13:0);},0);
@@ -86,11 +88,12 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         const row=screen.rows[c.row], cell=row?.cells[c.cell];
         if(cell)ev.push({t:'gate',row:row.id,cell:c.cell,op:c.op,v:c.value,before:c.before,after:c.n,
           x:(cell.x0+cell.x1)/2,z:c.z});
-        screen.stats.gates++;
         if(c.n===0)screen.cause='gate';
+      } else if(c.kind==='gateFlip'){
+        const row=screen.rows[c.row],cell=row?.cells[c.cell];
+        if(cell)ev.push({t:'flip',row:row.id,v:c.value,cap:c.cap,x:(cell.x0+cell.x1)/2,x0:cell.x0,x1:cell.x1,z:c.z});
       } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){
         const id=tail(c.def);
-        screen.stats.kb[c.role]=(screen.stats.kb[c.role]??0)+1;
         ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z});
       } else if(c.kind==='loss'&&c.amount){
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
@@ -99,8 +102,8 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     }
     for(const x of q.sp){
       const old=oldSp.find(a=>a.id===x.id);
-      if(!old){screen.stats.spGot++;ev.push({t:'spGet',k:x.k,x:q.x,z:q.z});}
-      else if(old.lv<x.lv){screen.stats.spUp++;ev.push({t:'spUp',k:x.k,lv:x.lv,x:q.x,z:q.z});}
+      if(!old){ev.push({t:'spGet',k:x.k,x:q.x,z:q.z});}
+      else if(old.lv<x.lv){ev.push({t:'spUp',k:x.k,lv:x.lv,x:q.x,z:q.z});}
     }
   }
   const end=session.result();
