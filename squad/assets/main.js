@@ -910,10 +910,18 @@ function continueSceneRoute(fallback) {
       if(mode!=='card' && $('scrNotice').hidden)return;
     } else if(route.kind==='ending-ack'){
       if(!await openEndingScreen(route.cycle))return;
-    } else if(fallback) fallback();
-    else {renderTitle();setTimeout(nextJoinNotice,300);}
+    }
     const ack=await act({type:'scene.route.ack',id});
-    if(!ack.ok && ack.code!=='STALE_SCENE')toast('이야기 다음 화면을 아직 저장하지 못했어요.',3000);
+    if(!ack.ok && ack.code!=='STALE_SCENE'){
+      toast('이야기 다음 화면을 아직 저장하지 못했어요.',3000);
+      return;
+    }
+    // A hub is already the boot fallback. Clear its marker before the next
+    // action can enqueue a different scene (for example, the ending).
+    if(route.kind==='hub'){
+      if(fallback)fallback();
+      else {renderTitle();setTimeout(nextJoinNotice,300);}
+    }
   })().catch(error=>console.warn('Scene continuation',error)).finally(()=>{renderingSceneRoute=false;});
   return true;
 }

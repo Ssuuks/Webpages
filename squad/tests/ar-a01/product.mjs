@@ -69,7 +69,7 @@ async function clearOverlays() {
   }
   return false;
 }
-async function toTown() { click('resMenu'); await settle(); assert.ok(await clearOverlays(), 'overlays closed'); }
+async function toTown() { click('resMenu'); await settle(); assert.ok(await clearOverlays(), 'overlays closed: '+JSON.stringify({mode:sq.mode,scene:sq.app.game().app.sceneSession?.occurrenceId,route:sq.app.game().app.sceneRoute,storyNext:el('storyNext').textContent})); }
 const view = () => sq.data;
 const rev = () => sq.app.revision;
 function oneRecordedRun(kind,runId){
