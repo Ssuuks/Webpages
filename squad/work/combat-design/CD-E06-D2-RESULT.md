@@ -19,7 +19,7 @@
 | combo:burstFlame | 등록 | combo:burstFlame | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | combo:frostMedic | 등록/대안 | combo:frostMedic | 접촉 분류별 즉시 회복 대신 의무병 기여 증폭 |
 | combo:shockRocket | 등록 | combo:shockRocket | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
-| combo:acidSniper | 등록/대안 | combo:acidSniper | 부식 소모는 하지 않음; 부식 표적에 추가 피해 |
+| combo:acidSniper | 등록/대안 | combo:acidSniper | 기본·1/2차·강화 부식 상태에 저격 추가 피해. 부식 소모 없음 |
 | combo:cureMedic | 등록/대안 | combo:executeMedic | executeMedic로 교체: 손실 완화 엄호, 치료탄/회복 효과 재등록 없음 |
 | evo1:pierce | 등록 | evo1:pierce | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | evo1:burst | 등록 | evo1:burst | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
@@ -41,14 +41,14 @@
 | gunevo2:rifle | 등록/잠정 | gunevo2:rifle | 프로파일＋공통 보정. 소총의 사격 N번째 점사·파편·초과피해 등은 기존 공통 계약으로 재표현 |
 | gunevo2:shotgun | 등록/잠정 | gunevo2:shotgun | 프로파일＋공통 보정. 소총의 사격 N번째 점사·파편·초과피해 등은 기존 공통 계약으로 재표현 |
 | gunevo2:marksman | 등록/잠정 | gunevo2:marksman | 프로파일＋공통 보정. 소총의 사격 N번째 점사·파편·초과피해 등은 기존 공통 계약으로 재표현 |
-| spevo1:sniper | 등록/대안 | spevo1:sniper | 거물별 배율 대신 저격 전력 증가; 위협·보스 상성은 L2 |
+| spevo1:sniper | 등록/승인 대안 | spevo1:sniper | 보스·티어 3–5·거대형·독침만 추가 피해. 기존 보스 추가 피해 한도는 복원하지 않음 |
 | spevo1:rocket | 등록 | spevo1:rocket | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | spevo1:flame | 등록 | spevo1:flame | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | spevo1:medic | 등록/대안 | spevo1:medic | 독 계열 손실 완화; 독안개 생성 단계 보정 G02 |
 | spevo2:sniper | 등록/대안 | spevo2:sniper | 처치 연쇄 폭발, 대상 HP 비례 대신 발사 전력 비례 |
 | spevo2:rocket | 등록 | spevo2:rocket | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | spevo2:flame | 등록 | spevo2:flame | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
-| spevo2:medic | HOLD | G02 | G02 기준병력 바닥선의 전멸 직전 단발 부활 필요; 임의 고정 효과 미등록 |
+| spevo2:medic | 등록/잠정 | spevo2:medic | 구간당 1회 전멸 시 10명까지; G02-FUT-REVIVE |
 | enh:pierce.rare | 등록 | enh:pierce.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:pierce.legend | 등록 | enh:pierce.legend | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:burst.rare | 등록 | enh:burst.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
@@ -62,7 +62,7 @@
 | enh:rocket.rare | 등록 | enh:rocket.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:rocket.legend | 등록/대안 | enh:rocket.legend | 자탄 다섯 오브젝트 대신 근접 범위 추가 피해 |
 | enh:flame.rare | 등록/대안 | enh:flame.rare | 지대 위 위치 판정 대신 화염병 속도 |
-| enh:flame.legend | HOLD/대안 미등록 | E06/G02 | 지대 위 접촉 방호 조건 미지원; 방호 아닌 좁은 불씨 대안은 활성 미등록 |
+| enh:flame.legend | 등록/승인 대안 | enh:flame.legend | 상시 접촉 손실 15% 감소, 지대 조건 없음 |
 | enh:shock.rare | 등록 | enh:shock.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:shock.legend | 등록/대안 | enh:shock.legend | 적은 확률의 일반 적 정지, 보스 제외 |
 | enh:acid.rare | 등록 | enh:acid.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
@@ -70,10 +70,10 @@
 | enh:cure.rare | 대체 | enh:execute.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:cure.legend | 대체 | enh:execute.legend | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:rifle.rare | 등록 | enh:rifle.rare | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
-| enh:rifle.legend | HOLD/대안 미등록 | E06/G02 | 대상별 누적 조건 미지원; 단순 총기 전력 상승 대안은 활성 미등록 |
+| enh:rifle.legend | 등록/승인 대안 | enh:rifle.legend | 소총의 보스·거대형 추가 피해 35%, 피격 누적 없음 |
 | enh:shotgun.rare | 등록/대안 | enh:shotgun.rare | 레인 기반 탄 분포와 전력; 펠릿 수 제한 유지 |
 | enh:shotgun.legend | 등록 | enh:shotgun.legend | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:marksman.rare | 등록/대안 | enh:marksman.rare | 추가 조준폭 대신 전력; 구 조준폭 제한 없음 |
 | enh:marksman.legend | 등록 | enh:marksman.legend | 기존 획득 정책 유지; 데이터상 역할에 맞춘 잠정값 |
 | enh:medic.rare | 등록/대안 | enh:medic.rare | 회복 시 차례 당김 대신 공격/회복 주기 감소 |
-| enh:medic.legend | HOLD/대안 미등록 | E06/G02 | 구간 기준량 아래 단발 회복 계약 필요; 상시 명부 회복 대안은 활성 미등록 |
+| enh:medic.legend | 등록/잠정 | enh:medic.legend | 구간당 1회, 손실 후 9명 이하에서 15명까지. 구간 시작 병력 연동은 G02-FUT-REVIVE |

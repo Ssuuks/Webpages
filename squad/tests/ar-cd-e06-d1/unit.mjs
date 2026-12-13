@@ -8,8 +8,9 @@ import * as field from '../../assets/catalog/battle-field.js';
 import * as foes from '../../assets/catalog/battle-foes.js';
 import * as fac from '../../assets/catalog/battle-facilities.js';
 import * as growth from '../../assets/catalog/battle-growth.js';
+import {l2 as variantEffects} from '../../assets/catalog/battle-variants.js';
 const layers=[ab,field,foes,fac,growth];
-const c=await assembleBattleContent({profile:'product',l2:[...l2,...layers.flatMap(p=>p.l2)],battle:layers.flatMap(p=>p.battle),affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-d1'}});
+const c=await assembleBattleContent({profile:'product',l2:[...l2,...variantEffects,...layers.flatMap(p=>p.l2)],battle:layers.flatMap(p=>p.battle),affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-d1'}});
 const make=(facilities,foes=[],additionalStage={})=>createBattle({content:c,config:{
   seed:42,runId:'d1',squad:'bsquad:main',mode:{win:'none'},
   stage:{speed:0,rows:[],foes,props:[],window:{ahead:90,back:4},...additionalStage},

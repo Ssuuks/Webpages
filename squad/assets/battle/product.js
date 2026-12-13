@@ -97,6 +97,40 @@ export function projectComboModifiers({ammo=[],specials=[],hero}) {
   return [...new Set(Object.values(productCombos).filter(c=>c.active&&c.need.every(x=>have.has(x))).flatMap(c=>c.mods))].sort();
 }
 
+// Pre-cutover handoff: G02 supplies resolved eligibility, never raw card/Wallet state.
+export const productScopedGrants=growth.scopedGrants;
+export const productContentDescriptions=Object.freeze({...growth.descriptions,...variants.descriptions});
+
+/**
+ * Plan count-limited content supply against the current runtime checkpoint.
+ * issued is run-local and must be persisted atomically with a successful command.
+ * A consumed entry stays issued; command retries restore the matching pre-command pair.
+ * segment is the monotonic G02 road segment, not BR's epoch (a boss entry also bumps that).
+ * Call at real segment boundaries and eligibility changes, not on refresh/arena entry alone.
+ */
+export function planScopedBattleSupply({segment,eligible,issued={},activeMods=[]}) {
+  const policies=Object.entries(productScopedGrants);
+  if(!Number.isSafeInteger(segment)||segment<1||!Array.isArray(eligible)||
+    eligible.some(id=>!Object.hasOwn(productScopedGrants,id))||!Array.isArray(activeMods)||
+    !issued||typeof issued!=='object'||Array.isArray(issued)||
+    Object.entries(issued).some(([id,n])=>!Object.hasOwn(productScopedGrants,id)||
+      !Number.isSafeInteger(n)||(productScopedGrants[id].scope==='run'?n!==0:n<1||n>segment))) {
+    throw new TypeError('E06 scoped supply: expected a forward segment and run-local grant stamps');
+  }
+  const allowed=new Set(eligible), nextIssued={...issued}, add=[], remove=[];
+  for(const [src,{scope,mod}] of policies) {
+    const stamp=scope==='run'?0:segment;
+    const live=activeMods.some(m=>m.owner==='cmd'&&m.mod===mod&&m.src===src);
+    // Fail closed if persisting Battle and G02 bookkeeping separately left an unresolved grant.
+    if(live&&!Object.hasOwn(issued,src))throw new TypeError('E06 active supply without persisted stamp: '+src);
+    if(live&&scope==='segment'&&(issued[src]!==stamp||!allowed.has(src)))remove.push({src,mod});
+    if(allowed.has(src)&&issued[src]!==stamp) {
+      add.push({src,mod}); nextIssued[src]=stamp;
+    }
+  }
+  return {issued:nextIssued,command:add.length||remove.length?{kind:'setMods',add,remove}:null};
+}
+
 /** Conservative bound across all production weapons/loadouts and obtainable riders.
  * facilityMaxZ comes from E07 stage/layout, as lead relative to initial squad Z.
  * Pass a real stage (or maximal inventory skeleton) for its body geometry. */

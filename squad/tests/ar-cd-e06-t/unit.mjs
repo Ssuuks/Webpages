@@ -1,9 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createProductBattleContent,productBindings,projectWeaponModifiers,projectComboModifiers,productCombos,productRequiredAhead} from '../../assets/battle/product.js';
+import {createProductBattleContent,productBindings,projectWeaponModifiers,projectComboModifiers,productCombos,productRequiredAhead,planScopedBattleSupply,productContentDescriptions} from '../../assets/battle/product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
 import {createL2Session} from '../../assets/battle/l2/engine.js';
+import {createSquad,addSpecial,applyLossUnit} from '../../assets/battle/squad.js';
+import {createRng,rand} from '../../assets/kernel/rng.js';
 import {AFFINITY_ID} from '../../assets/catalog/battle-common.js';
 import {unitSpec} from '../ar-cd-e01/fixtures.mjs';
 const C=await createProductBattleContent();
@@ -190,4 +192,235 @@ test('B1 production execute and knockback riders exclude moving props, without c
     assert.ok(!hit('bfoe:rolling-drum','l2effect:ally-knockback',seed,100).events.some(e=>e.type==='displace'));
   }
   assert.ok(moved>0);
+});
+
+const E=(ns,key)=>'l2effect:'+ns+'-'+key;
+const stageEmpty={foes:[],rows:[],props:[],speed:0,window:{ahead:120,back:6}};
+const grant=(b,ids)=>assert.ok(b.command({kind:'setMods',add:ids.flatMap(src=>productBindings[src].map(mod=>({mod,src})))}).ok);
+const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-7,JSON.stringify({actual,expected}));
+const targetSpec=({definitionId='bfoe:grunt',label='foe',defense='human',tier=1,tags=[],hp=1000}={})=>
+ unitSpec({label,defense,x:0,z:1,hp,maxHp:hp,targetMeta:{definitionId,tier,tags}});
+const makeL2=seed=>createL2Session({catalog:C.l2,affinity:AFFINITY_ID,seed});
+const bite=(s,t,id,attack=10)=>{
+ const src=s.spawn(unitSpec({label:'squad',team:'ally',x:0,z:0,attack,
+    abilities:[{ability:'l2ability:c-bite',auto:false,riders:id?[id]:[]}]}));
+ assert.ok(s.activate(src,'l2ability:c-bite',{targetId:t}).ok);
+ return src;
+};
+const hp=(s,t)=>s.entity(t).hp;
+const damage=(victim,rider,status)=>{
+ const s=makeL2(1),t=s.spawn(targetSpec(victim));
+ if(status)bite(s,t,status);
+ const from=hp(s,t); bite(s,t,rider);
+ return from-hp(s,t);
+};
+
+test('E06-B2/C production impact: AP, rifle focus and Sniper hunt do not leak to other targets',()=>{
+ const samples=[
+  [{definitionId:'bfoe:grunt'},[0,0,0]],
+  [{definitionId:'bfoe:shield',defense:'shield',tier:3},[.35,0,.65]],
+  [{definitionId:'bprop:door',label:'prop',defense:'building'},[.35,0,0]],
+  [{definitionId:'bfoe:rolling-drum',label:'prop',defense:'building',tier:2},[0,0,0]],
+  [{definitionId:'bfoe:brute',defense:'large',tier:3},[0,.35,.65]],
+  [{definitionId:'bfoe:spit',tier:2},[0,0,.65]],
+  [{definitionId:'bboss:city',label:'boss',tier:5},[0,.35,.65]],
+ ];
+ for(const [victim,bonus] of samples){
+   const base=damage(victim);assert.ok(base>0);
+   [E('growth','ap'),E('var','rifle-focus'),E('var','sniper-hunt')].forEach((r,i)=>near(damage(victim,r)/base,1+bonus[i]));
+ }
+ const b=make({specials:['sniper','medic','rocket','flame'],stage:stageEmpty});
+ grant(b,['relic:ap','enh:rifle.legend','relic:cryo','relic:resonator']);
+ const riders=who=>b.l2view().slots(who.l2)[0].riders;
+ assert.ok(riders(b.state().forces.body).includes(E('growth','ap')));
+ assert.ok(riders(b.state().forces.body).includes(E('var','rifle-focus')));
+ for(const id of ['sniper','rocket','flame']){
+  assert.ok(riders(unit(b,id)).includes(E('growth','resonator')));
+  assert.ok(riders(unit(b,id)).includes(E('growth','cryo')));
+  assert.ok(!riders(unit(b,id)).includes(E('growth','ap')));
+ }
+ assert.ok(!riders(unit(b,'medic')).includes(E('growth','cryo')));
+ assert.ok(!riders(unit(b,'medic')).includes(E('growth','resonator')));
+ assert.ok(b.command({kind:'setWeapon',weapon:'bweapon:shotgun'}).ok);
+ assert.ok(!riders(b.state().forces.body).includes(E('var','rifle-focus')));
+});
+
+test('E06-C freeze and acid: base, both evolutions and applicable enhancement, not general slow/dot',()=>{
+ const victim={definitionId:'bfoe:grunt'};
+ for(const [r,ids,not,unrelated] of [
+   [E('growth','cryo'),[E('ally','frost'),E('var','frost-one'),E('var','frost-two'),E('var','frost-stop')],E('c','ice-death'),E('var','acid-one')],
+   [E('var','acid-trigger'),[E('ally','acid'),E('var','acid-one'),E('var','acid-two'),E('var','acid-deep')],E('var','fire-seed-burn'),E('ally','frost')],
+ ]) {
+  const bonus=r.endsWith('cryo')?.30:.45;
+  for(const status of ids){
+   const values=[];
+   // Frost-stop is probabilistic. Repeated, fixed fresh seeds prove actual proc, not just declaration.
+   for(let seed=1;seed<=(status.endsWith('frost-stop')?48:1);seed++){
+    const s=makeL2(seed),t=s.spawn(targetSpec(victim));
+    bite(s,t,status);const from=hp(s,t);bite(s,t,r);values.push((from-hp(s,t))/damage(victim));
+   }
+   near(Math.max(...values),1+bonus);
+   if(!status.endsWith('frost-stop')) near(Math.min(...values),1+bonus);
+  }
+  assert.ok(C.l2.get('l2effect',not));
+  for(const x of [undefined,not,unrelated])near(damage(victim,r,x)/damage(victim),1);
+ }
+});
+
+test('E06-C powder triggers only on destruction of wall/armored door; shock and crate are not powder',()=>{
+ for(const [key,label,defense,killed,yes] of [
+ ['bprop:wall','prop','building',true,true],['bprop:door','prop','building',true,true],
+ ['bprop:wall','prop','building',false,false],['bprop:crate','prop','building',true,false],
+ ['bprop:drum','prop','building',true,false],['bfoe:rolling-drum','prop','building',true,false],
+ ['bfoe:grunt','foe','human',true,false],
+ ]) {
+  const s=makeL2(1),t=s.spawn(targetSpec({definitionId:key,label,defense,hp:killed?1:100}));
+  const neighbor=s.spawn(unitSpec({label:'foe',x:1.5,z:1,hp:100,maxHp:100}));
+  const far=s.spawn(unitSpec({label:'foe',x:4,z:1,hp:100,maxHp:100}));
+  const src=bite(s,t,E('growth','powder'));
+  const entry=s.ledger()[src].byAbility['l2ability:growth-powder-pulse'];
+  assert.equal(entry?.activations??0,yes?1:0,key);
+  assert.equal(hp(s,neighbor)<100,yes,key);
+  assert.equal(hp(s,far),100);
+ }
+});
+
+test('E06-C resonator production RNG, bounded target cooldown and no recursive cast',()=>{
+ let fired=0;
+ for(let seed=1;seed<=75;seed++){
+   const s=makeL2(seed),t=s.spawn(targetSpec());
+   const neighbor=s.spawn(unitSpec({label:'foe',x:1,z:1,hp:100,maxHp:100}));
+   const src=bite(s,t,E('growth','resonator'));
+   const count=x=>s.ledger()[x].byAbility['l2ability:growth-resonator-pulse']?.activations??0;
+   assert.ok(count(src)<=1);
+   if(count(src)){
+    fired++;assert.ok(hp(s,neighbor)<100);
+    assert.equal(count(bite(s,t,E('growth','resonator'))),0);
+   }
+ }
+ assert.ok(fired>0&&fired<75,fired);
+});
+
+test('E06-C real production casts plus changed modifiers, deterministic checkpoint replay',()=>{
+ const b=make({start:340,specials:['sniper','flame','medic'],ammo:[{id:'acid',tier:2}],stage:{foes:wave,props:[
+   {def:'bprop:door',x:0,z:9},{def:'bprop:wall',x:0,z:12},{def:'bprop:crate',x:0,z:15}
+ ]}});
+ grant(b,['relic:ap','relic:cryo','relic:powder','relic:resonator','enh:rifle.legend','enh:flame.legend']);
+ for(let i=2;i<=10;i++)assert.ok(b.command({kind:'levelSpecial',special:'bspecial:sniper'}).ok);
+ const sniper=unit(b,'sniper').l2, body=b.state().forces.body.l2;
+ run(b,230,false);
+ const c=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+ for(let i=0;i<650;i++){
+   b.step({dir:0});c.step({dir:0});assert.deepEqual(c.cues(),b.cues());
+ }
+ assert.equal(c.digest(),b.digest());
+ const log=b.l2view().ledger();
+ assert.ok(log[sniper].byAbility['l2ability:var-special-sniper-10']?.damage>0);
+ assert.ok(log[body].byAbility['l2ability:growth-powder-pulse']?.activations>0);
+ assert.ok(log[body].byAbility['l2ability:growth-resonator-pulse']?.damage>0 ||
+   log[sniper].byAbility['l2ability:growth-resonator-pulse']?.damage>0);
+});
+
+test('E06-C flame shield reduces actual contact only; frozen medic retains healing role',()=>{
+ const combat={...stageEmpty,foes:[{def:'bfoe:brute',x:0,z:1}],zones:[{def:'bzone:fire',x0:-2,x1:2,z0:-1,z1:2}]};
+ const a=make({stage:combat}), b=make({stage:combat});
+ grant(b,['enh:flame.legend']);run(a,64,false);run(b,64,false);
+ const losses=x=>x.state().squad.ledger.byCause;
+ assert.ok(losses(a).foe.lost>losses(b).foe.lost);
+ assert.ok(losses(a).fire.lost>0);assert.equal(losses(a).fire.lost,losses(b).fire.lost);
+ const bare=make({stage:combat,specials:['medic']}),frost=make({stage:combat,specials:['medic'],ammo:[{id:'frost'}]});
+ near(unit(frost,'medic').atk/unit(bare,'medic').atk,1.2);
+ run(bare,180);run(frost,180);
+ assert.ok(frost.state().squad.ledger.healed>bare.state().squad.ledger.healed);
+});
+
+test('E06-B4 production boots are exclusive on lane and off lane; restore and no boots',()=>{
+ const stage={...stageEmpty,speed:1,pads:[{x0:-5,x1:0,z0:0,z1:50,mul:1.5}]};
+ const bare=make({stage}), lane=make({stage}), off=make({stage:{...stage,pads:[{x0:1,x1:5,z0:0,z1:50,mul:1.5}]}});
+ grant(lane,['relic:boots']);grant(off,['relic:boots']);
+ for(let i=0;i<15;i++){bare.step({dir:-1});lane.step({dir:-1});off.step({dir:-1});}
+ near(lane.state().squad.vx/bare.state().squad.vx,1.5);
+ near(off.state().squad.vx/bare.state().squad.vx,1.25);
+ near(lane.state().squad.z/off.state().squad.z,1.5);
+ const r=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(lane.checkpoint()))});
+ for(let i=0;i<38;i++){lane.step({dir:1});r.step({dir:1});}
+ assert.ok(lane.state().squad.x>0);assert.equal(r.digest(),lane.digest());
+});
+
+test('E06-B3 fixed recovery executes once, closes real pools and does not reissue on restore/arena',()=>{
+ const hazards={...stageEmpty,zones:[{def:'bzone:fire',x0:-2,x1:2,z0:-1,z1:2}]};
+ for(const [id,start,until,to] of [
+   ['supply:revive',0,1000,20],['spevo2:medic',0,1000,10],['enh:medic.legend',10,1000,15],
+ ]) {
+  const b=make({stage:hazards,start});
+  const p=planScopedBattleSupply({segment:1,eligible:[id]});
+  assert.ok(b.command(p.command).ok);
+  let restored;
+  for(let i=0;i<until&&!b.result();i++) {
+   b.step({dir:0});
+   const applied=b.cues().find(c=>c.kind==='loss'&&c.revived);
+   if(!applied)continue;
+   assert.equal(b.state().squad.n,to,id);
+   const ledger=b.state().squad.ledger;
+   assert.ok(ledger.healed>0);assert.ok(ledger.healed<=ledger.lost);
+   restored=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+   assert.equal(restored.digest(),b.digest());
+   assert.equal(planScopedBattleSupply({segment:1,eligible:[id],issued:p.issued,activeMods:restored.state().mods}).command,null);
+   const arena=restoreBattle({content:C,checkpoint:restored.checkpoint()});
+   assert.ok(arena.command({kind:'enterArena',boss:'bboss:desert',dz:30}).ok);
+   assert.equal(planScopedBattleSupply({segment:1,eligible:[id],issued:p.issued,activeMods:arena.state().mods}).command,null);
+   assert.ok(restored.command({kind:'beginSegment',stage:stageEmpty}).ok);
+   const next=planScopedBattleSupply({segment:2,eligible:[id],issued:p.issued,activeMods:restored.state().mods});
+   assert.equal(Boolean(next.command),id!=='supply:revive');
+   if(next.command)assert.ok(restored.command(next.command).ok);
+   assert.equal(planScopedBattleSupply({segment:2,eligible:[id],issued:next.issued,activeMods:restored.state().mods}).command,null);
+   break;
+  }
+  assert.ok(restored,id);
+ }
+});
+
+test('E06 supply rollover replaces unspent segment allowances but preserves unspent run supply',()=>{
+ const b=make({stage:stageEmpty});
+ const eligible=['supply:revive','spevo2:medic','enh:medic.legend','relic:guard'];
+ const one=planScopedBattleSupply({segment:1,eligible});
+ assert.ok(b.command(one.command).ok);
+ assert.throws(()=>planScopedBattleSupply({segment:1,eligible,activeMods:b.state().mods}),/persisted stamp/);
+ assert.equal(b.state().mods.find(m=>m.src==='relic:guard').uses,3);
+ const two=planScopedBattleSupply({segment:2,eligible:['supply:revive','relic:guard'],issued:one.issued,activeMods:b.state().mods});
+ assert.deepEqual(two.command.add.map(g=>g.src),['relic:guard']);
+ assert.deepEqual(two.command.remove.map(g=>g.src),eligible.slice(1));
+ assert.ok(b.command(two.command).ok);
+ assert.deepEqual(b.state().mods.filter(m=>eligible.includes(m.src)).map(m=>[m.src,m.uses]).sort(),[['relic:guard',3],['supply:revive',1]]);
+ assert.throws(()=>planScopedBattleSupply({segment:1,eligible,issued:two.issued}),/forward segment/);
+});
+
+test('E06 approved alternatives have bound content and replacement display descriptions',()=>{
+ for(const [id,desc] of Object.entries(productContentDescriptions)){
+   assert.ok(productBindings[id]?.length,id);
+   assert.ok(desc.length>0,id);
+ }
+ assert.match(productContentDescriptions['relic:boots'],/25%.*50%/);
+ assert.match(productContentDescriptions['relic:resonator'],/12%.*30%.*0.6초/);
+ assert.match(productContentDescriptions['enh:flame.legend'],/15%.*지대 밖/);
+ assert.match(productContentDescriptions['supply:revive'],/출격당 1회.*20명/);
+ assert.match(productContentDescriptions['spevo2:medic'],/구간당 1회.*10명/);
+});
+
+test('E06-C production guard on heavy loss: first three protected, then no extra draw or troop sacrifice',()=>{
+ const def={...C.battle.require('bsquad','bsquad:main').data,start:100};
+ const mod=C.battle.require('bmod',productBindings['relic:guard'][0]).data;
+ const inst={uses:mod.uses},e=mod.effects[0],g={inst,e,v:e.value[0]};
+ const sq=createSquad(def);addSpecial(sq,'bspecial:sniper');
+ const seed=Array.from({length:30},(_,i)=>i).find(i=>rand(createRng(i))<def.death.chance);
+ assert.notEqual(seed,undefined);
+ const rng=createRng(seed),pipe={tick:0,at:point=>point==='death.guard'?[g]:[],
+   absorb:(_,n)=>n,onLoss:()=>{},use:m=>m.uses--};
+ for(let i=0;i<4;i++){
+  pipe.tick++;
+  const loss=applyLossUnit(sq,{amount:4,cause:'boss',threat:'heavy',contact:true},def,rng,pipe);
+  assert.equal(loss.real,4);assert.equal(sq.n,100-4*(i+1));
+  assert.equal(inst.uses,Math.max(0,2-i));
+  assert.equal(loss.deaths.length,i===3?1:0);
+ }
 });

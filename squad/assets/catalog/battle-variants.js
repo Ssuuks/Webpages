@@ -24,6 +24,11 @@ const power=(v,src=['body'],targetIds)=>val('attack.mul',v,{src,...(targetIds?{t
 const special=key=>['bspecial:'+key];
 const weapon=key=>['bweapon:'+key];
 const kill={trigger:'kill'};
+const acidIds=['l2effect:ally-acid',...['acid-one','acid-two','acid-deep'].map(k=>id('l2effect',k))];
+const hasAnyEffect=ids=>({kind:'any',children:ids.map(effect=>({kind:'fact',fact:{kind:'has-effect',effect}}))});
+const huntPower=.65, focusPower=.35, flameContact=.15, acidPower=.45, frostHeal=1.20;
+const pct=n=>Math.round(n*100)+'%';
+const largeOrBoss={labels:['foe','boss'],any:[{labels:['boss']},{defenses:['large']}]};
 const foe={targetLabels:['foe']};
 const l2slow=(key,v,t)=>e(key,{kind:'stat',stat:'moveSpeed',multiplier:v},status('ally-frost',t));
 const l2acid=(key,v,t)=>e(key,dmg('attack',v),{interval:S(1),...status('ally-acid',t)});
@@ -58,7 +63,10 @@ export const l2=[
   l2acid('acid-deep',0.13,6),...corpse('acid-spread',0.30,3),
   ...corpse('shotgun-burst',0.6,1.6),...corpse('marksman-burst',0.55,1.6),
   ...corpse('execute-chain',0.35,2.4), ...burn('rocket-embers',0.18,1.6,2.5),
-  e('acid-trigger',dmg('unit',0.45),{when:{kind:'fact',fact:{kind:'has-effect',effect:'l2effect:ally-acid'}}}),
+  e('acid-trigger',dmg('unit',acidPower),{hitTarget:{labels:['foe','boss']},when:hasAnyEffect(acidIds)}),
+  e('sniper-hunt',dmg('unit',huntPower),{hitTarget:{...largeOrBoss,
+    any:[...largeOrBoss.any,{tiers:[3,4,5]},{definitionIds:['bfoe:spit']}]}}),
+  e('rifle-focus',dmg('unit',focusPower),{hitTarget:largeOrBoss}),
 ];
 const ammoRows=[
   ['pierce-one','pierce-two'].map(key=>[{kind:'attack.profile',key}]),
@@ -78,7 +86,7 @@ const combo = [
   ['frostFlame',['ammo:frost','special:flame'],[varRider('frost-crack',['special'],special('flame'))],false],
   ['rapidRocket',['ammo:rapid','special:rocket'],[speed(1/0.85,['special'],special('rocket'))],true],
   ['burstFlame',['ammo:burst','special:flame'],[varRider('shotgun-burst',['special'],special('flame'))],true],
-  ['frostMedic',['ammo:frost','special:medic'],[power(1.2,['special'],special('medic'))],true,'접촉 원천 상태 조건이 불가하여 의무병 회복 증폭으로 대체'],
+  ['frostMedic',['ammo:frost','special:medic'],[power(frostHeal,['special'],special('medic'))],true,'접촉 원천 상태 조건이 불가하여 의무병 회복 증폭으로 대체'],
   ['shockRocket',['ammo:shock','special:rocket'],[varRider('shock-one',['special'],special('rocket'))],true],
   ['acidSniper',['ammo:acid','special:sniper'],[varRider('acid-trigger',['special'],special('sniper'))],true],
   ['executeMedic',['ammo:execute','special:medic'],[val('loss.contact',0.16)],true,'기존 cureMedic의 교체: 엄호로 손실 감소, 회복·재획득 없음'],
@@ -90,23 +98,20 @@ const enhancement = {
   frost:[[varRider('frost-crack')],[varRider('frost-stop')]],
   sniper:[[val('kit.charge',1.10,{src:['hero']})],[power(1.35,['special'],special('sniper'))]],
   rocket:[[varRider('rocket-extra',['special'],special('rocket'))],[varRider('rocket-cluster',['special'],special('rocket'))]],
-  flame:[[speed(1.2,['special'],special('flame'))],[varRider('fire-seed',['special'],special('flame'))]],
+  flame:[[speed(1.2,['special'],special('flame'))],[val('loss.contact',flameContact)]],
   shock:[[varRider('shock-one')],[varRider('shock-stop')]],
   acid:[[varRider('acid-deep')],[varRider('acid-spread')]],
   execute:[[varRider('execute-chain')],[varRider('execute-two')]],
-  rifle:[[speed(1.15,['body'],weapon('rifle'))],[power(1.22,['body'],weapon('rifle'))]],
+  rifle:[[speed(1.15,['body'],weapon('rifle'))],[varRider('rifle-focus',['body'],weapon('rifle'))]],
   shotgun:[[power(1.2,['body'],weapon('shotgun'))],[varRider('shotgun-burst',['body'],weapon('shotgun'))]],
   marksman:[[power(1.14,['body'],weapon('marksman'))],[varRider('marksman-burst',['body'],weapon('marksman'))]],
-  medic:[[speed(1.2,['special'],special('medic'))],[val('heal.periodic',0.35)]],
+  medic:[[speed(1.2,['special'],special('medic'))]], // legend belongs to the scoped recovery supply in D1
 };
 const mods=[];
 export const bindings = {};
 const add=(key,modsEffects,extra,product=key)=>{const d=b(key.replace(':','-'),modsEffects,extra);mods.push(d);bindings[product]=[d.id];return d.id;};
 for(let i=0;i<types.length;i++) for(let j=0;j<2;j++) add('evo'+(j+1)+':'+types[i],ammoRows[i][j]);
-// A materially different candidate is not part of the selectable release set.
-const heldLegend = new Set(['flame','rifle','medic']);
-for(const [key,levels] of Object.entries(enhancement)) for(let i=0;i<2;i++) {
-  if(i&&heldLegend.has(key))continue;
+for(const [key,levels] of Object.entries(enhancement)) for(let i=0;i<levels.length;i++) {
   add('enh:'+key+'.'+(i?'legend':'rare'),levels[i]);
 }
 for(const [key,,effects] of combo) if(effects.length)add('combo:'+key,effects);
@@ -147,12 +152,24 @@ export const joinedProfiles=Object.fromEntries(weapons.map(w=>[w,[0,1,2].map(tie
   return rid;
 })]));
 export const specialPatches=[
-  ['sniper',5,{coefficient:4.6}],['sniper',10,{coefficient:5,effects:['l2effect:direct',id('l2effect','sniper-burst')]}],
+  ['sniper',5,{effects:['l2effect:direct',id('l2effect','sniper-hunt')]}],
+  ['sniper',10,{coefficient:3.3,effects:['l2effect:direct',id('l2effect','sniper-hunt'),id('l2effect','sniper-burst')]}],
   ['rocket',5,{burst:{count:2,interval:S(0.25)}}],['rocket',10,{burst:{count:2,interval:S(0.25)},effects:['l2effect:direct',id('l2effect','rocket-embers')]}],
   ['flame',5,{delivery:{kind:'area',delay:S(0),pulses:9,interval:S(0.5),anchor:'fixed'}}],
   ['flame',10,{delivery:{kind:'area',delay:S(0),pulses:6,interval:S(0.5),anchor:'source'},targeting:{mode:'self'},range:M(3.2),shape:{kind:'circle',radius:M(3.2),maxTargets:12}}],
 ];
 for(const [key,level] of specialPatches) bindings['spevo'+(level===5?1:2)+':'+key]=[id('l2ability','special-'+key+'-'+level)];
 add('spevo1:medic',[val('loss.reduce',0.5,{causes:['toxin','fog']})]);
-// Medic second evolution is supplied by the G02 segment-floor revive contract, not an unconditional heal.
+// Medic second evolution and legendary recovery bind in D1 (scoped supply).
 export const battle=mods;
+
+export const descriptions = {
+  'enh:flame.legend': `접촉 공격으로 잃는 병력 ${pct(flameContact)} 감소. 불 지대 밖에서도 적용됩니다.`,
+  'enh:rifle.legend': `소총이 보스나 거대형 적에 적중하면 해당 공격 피해 ${pct(focusPower)} 추가.`,
+  'spevo1:sniper': `저격수가 보스·상위 티어·거대형·독침 적에 적중하면 해당 공격 피해 ${pct(huntPower)} 추가.`,
+  'spevo2:sniper': '거물 사냥을 유지하고 저격수의 처치 지점에 광역 피해를 줍니다.',
+  'combo:frostMedic': `의무병의 회복 위력 +${pct(frostHeal-1)}.`,
+  'combo:acidSniper': `부식 상태의 적이나 보스에 저격수의 해당 공격 피해 ${pct(acidPower)} 추가.`,
+  'combo:burstFlame': '화염병이 적을 처치하면 처치 지점 주변에 추가 폭발 피해를 줍니다.',
+  'combo:pierceSniper': '저격 적중 시 피격 위치에서 가까운 다른 표적에게 후속 공격 1회. 직선 관통은 아닙니다.',
+};

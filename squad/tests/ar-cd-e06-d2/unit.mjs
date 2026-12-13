@@ -22,8 +22,10 @@ test('D2 all selectable weapon/ammo axes map to one registered profile; no cure 
  }
  for(const id of ['cure','knockback','eutteum-knockback'])assert.throws(()=>projectWeaponModifiers({weapon:'rifle',ammo:[{id}]}),/acquisition/);
  assert.throws(()=>projectWeaponModifiers({weapon:'rifle',ammo:[{id:'frost'},{id:'frost',tier:2}]}),/duplicate/);
- for(const key of ['flame','rifle','medic'])assert.equal(productBindings['enh:'+key+'.legend'],undefined);
- assert.equal(productBindings['spevo2:medic'],undefined);
+ for(const id of ['enh:flame.legend','enh:rifle.legend','enh:medic.legend','spevo2:medic']) {
+   assert.equal(productBindings[id].length,1);
+   assert.ok(c.battle.get('bmod',productBindings[id][0]));
+ }
 });
 test('D2 combined rifle/pierce evolution and final ammo buffs reach actual battle and checkpoint',()=>{
  const b=make(),a=[{id:'pierce',tier:2},{id:'rapid',tier:2},{id:'acid',tier:2},{id:'execute',tier:2}];

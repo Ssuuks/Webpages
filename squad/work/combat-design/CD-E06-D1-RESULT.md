@@ -11,7 +11,7 @@ Main `34fa5a3`. D1 > AB > D2 > T 순서. 제품 경로 또는 버전을 바꾸�
 
 ## 89행 추적
 
-등록은 compile/대표 시험과 구분한다. 각 행은 E03 인벤토리와 E06 작업판의 같은 ID를 인수한다. 부분 및 HOLD는 T의 완료 판정에서 별도 집계한다. 방패막은 톱날 2회와 독침·불·낙석·지뢰 각각 1회, 원천별 공통 피해 회피 Modifier의 uses를 소모한다. G02가 구간별 공급을 책임진다. 근위대의 중피해 특수병 보호와 별개인 호위 병력 비용은 G02 미연결. 질주의 실제 도약 적 교체는 G02. 장화의 발판 전용 배율과 모래주머니의 판정 단위는 후속 계약 검토.
+등록은 compile/대표 시험과 구분한다. 각 행은 E03 인벤토리와 E06 작업판의 같은 ID를 인수한다. 부분 및 HOLD는 T의 완료 판정에서 별도 집계한다. 방패막은 톱날 2회와 독침·불·낙석·지뢰 각각 1회, 원천별 공통 피해 회피 Modifier의 uses를 소모한다. G02가 구간별 공급을 책임진다. 근위대는 승인안에 따라 중피해 특수병 보호 3회만 공급한다. 장화의 발판 전용 배율은 등록·실행 검증했다. 질주의 실제 도약 적 교체는 G02, 모래주머니 방탄 +1의 원 성장 곡선 투영은 G03/E07.
 
 | 원본 ID | 판정 | 구현/잔여 계약 |
 |---|---|---|
@@ -30,7 +30,7 @@ Main `34fa5a3`. D1 > AB > D2 > T 순서. 제품 경로 또는 버전을 바꾸�
 | relic:loot | 비활성 | RELIC_CUT 또는 bag 제외; 신규 획득 정의 미등록 |
 | relic:scope | 비활성 | RELIC_CUT 또는 bag 제외; 신규 획득 정의 미등록 |
 | relic:fourth | 이관 | G02: 카드 확률·증원 제외·슬롯/호위는 공급/편성 계약 |
-| relic:resonator | HOLD | 현재 스키마에 기존 역할의 범위·조건을 동등 표현할 조합이 부족함; D2/G02와 검토. 새로운 효과를 꾸며 넣지 않음 |
+| relic:resonator | 등록/승인 대안 | 본대·공격 특수병 적중 확률 광역; 구 시너지/환경 증폭은 G02-FUT-RESONATOR |
 | relic:pledge | 비활성 | RELIC_CUT 또는 bag 제외; 신규 획득 정의 미등록 |
 | relic:drum | 비활성 | RELIC_CUT 또는 bag 제외; 신규 획득 정의 미등록 |
 | relic:bag | 비활성 | RELIC_CUT 또는 bag 제외; 신규 획득 정의 미등록 |
@@ -39,12 +39,12 @@ Main `34fa5a3`. D1 > AB > D2 > T 순서. 제품 경로 또는 버전을 바꾸�
 | relic:pouch | 이관 | G02: 카드 확률·증원 제외·슬롯/호위는 공급/편성 계약 |
 | relic:ward | 등록 | bmod:growth-relic-ward-{saw,spit,fire,rock,mine}; 불 실제 횟수 소모/타 원천 보존, G02 구간 재부여 |
 | relic:lucky | 비활성 | RELIC_CUT 또는 bag 제외; 신규 획득 정의 미등록 |
-| relic:guard | 등록/부분 | bmod:growth-relic-guard; 후속 공급은 G02/G03/E07 |
+| relic:guard | 등록/구간 공급 | 중피해 시 특수병 사망 방어 3회, 추가 병력 소모 없음 |
 | relic:hoard | 이관 | G02: 카드 확률·증원 제외·슬롯/호위는 공급/편성 계약 |
-| relic:boots | 등록/부분 | bmod:growth-relic-boots; 후속 공급은 G02/G03/E07 |
-| relic:cryo | HOLD | 현재 스키마에 기존 역할의 범위·조건을 동등 표현할 조합이 부족함; D2/G02와 검토. 새로운 효과를 꾸며 넣지 않음 |
-| relic:powder | HOLD | 현재 스키마에 기존 역할의 범위·조건을 동등 표현할 조합이 부족함; D2/G02와 검토. 새로운 효과를 꾸며 넣지 않음 |
-| relic:ap | HOLD | 현재 스키마에 기존 역할의 범위·조건을 동등 표현할 조합이 부족함; D2/G02와 검토. 새로운 효과를 꾸며 넣지 않음 |
+| relic:boots | 등록/차선 검증 | 평상시 ×1.25, 발판 위 ×1.50 상호배타. 실제 StageSpec 투영은 G02/E07 |
+| relic:cryo | 등록/승인 대안 | 빙결 상태군에 추가 피해; 일반 감속 제외 |
+| relic:powder | 등록/승인 대안 | 벽·장갑문 직접 파괴 시 공격력 비례 폭발 |
+| relic:ap | 등록/승인 대안 | 본대가 방패형 또는 장갑문에 추가 피해; 상성 유지 |
 | relic:manual | 비활성 | RELIC_CUT 또는 bag 제외; 신규 획득 정의 미등록 |
 | mutation:armor | 이관 | G02: StageSpec 공급에서 적·패턴·지형 교체 또는 추가; 기존 C 카탈로그 활용 |
 | mutation:swarm | 이관 | G02: StageSpec 공급에서 적·패턴·지형 교체 또는 추가; 기존 C 카탈로그 활용 |
@@ -62,7 +62,7 @@ Main `34fa5a3`. D1 > AB > D2 > T 순서. 제품 경로 또는 버전을 바꾸�
 | mutation:tunnel | 이관 | G02: StageSpec 공급에서 적·패턴·지형 교체 또는 추가; 기존 C 카탈로그 활용 |
 | supply:men | 이관 | G02/G01/E07: Runtime 생성 직전 시작 병력 투영; 기존 영구 규칙 보존 |
 | supply:legend | 이관 | G02: 원정 offer/reroll·시작 지급; relic은 시작 유물 별도 공급 정책 |
-| supply:revive | HOLD | G02: 현행 구간 바닥선에 연동하는 사용 한 번의 부활; 잘못된 고정 부활 미등록 |
+| supply:revive | 등록/잠정 | 출격당 1회, 전멸 시 20명까지. 동적 바닥선은 G02-FUT-REVIVE |
 | supply:relic | 이관 | G02: 원정 offer/reroll·시작 지급; relic은 시작 유물 별도 공급 정책 |
 | upgrade:start | 이관 | G02/G01/E07: Runtime 생성 직전 시작 병력 투영; 기존 영구 규칙 보존 |
 | upgrade:fire | 등록 | bmod:growth-upgrade-fire; 후속 공급은 G02/G03/E07 |
