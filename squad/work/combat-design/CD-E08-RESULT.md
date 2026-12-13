@@ -8,7 +8,7 @@
 
 ## 현재 판정
 
-**GO: 미해결 P0 0 / P1 0 / P2 0.** [#343](https://github.com/Ssuuks/Webpages/pull/343)의 사용자 머지 승인 대기. 아래 최초 HOLD·수정 과정은 이력으로 보존한다. Galaxy 실측은 AR-EQ 이관 후보이며 이 모드 재검증을 위해 다시 전수 시험하지 않는다. 증거 기준은 로직 수정 `af0809a85f15f7196763a24d8000a8567b6dc8e9`, 통합 main `8662fe4e975135b6fe9db448ac1776724860e496`, 제품 v2.102.1이다. 최종 배포·AR 재개는 승인 전 수행하지 않는다.
+**GO · 종료: 미해결 P0 0 / P1 0 / P2 0.** [#343](https://github.com/Ssuuks/Webpages/pull/343) 머지 확인(main `2b172c105fef861780c8305669b109a77236194c`, 2026-12-13). 사용자 AR 재개 지시에 따라 [AR 재개 작업판](../base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md)으로 인계. 아래 최초 HOLD·수정 과정은 이력으로 보존한다. Galaxy 실측은 AR-EQ 이관 후보이며 이 모드 재검증을 위해 다시 전수 시험하지 않는다. 증거 기준은 로직 수정 `af0809a85f15f7196763a24d8000a8567b6dc8e9`, 통합 main `8662fe4e975135b6fe9db448ac1776724860e496`, 제품 v2.102.1이다. AR 재개 승인 확인. 최종 배포/출시 승인은 별도. 아래 최초 HOLD/승인 대기 문구는 당시 기록이다.
 
 ## 요구사항별 판정
 

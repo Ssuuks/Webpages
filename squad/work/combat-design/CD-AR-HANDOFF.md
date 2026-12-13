@@ -1,6 +1,6 @@
-# CD → AR 인수 계약 (E08 검증 완료 · 승인 대기)
+# CD → AR 인수 계약 (E08 종료 · AR 재개)
 
-기술 인수 기준은 #343 최종 통합 트리(전투 코드 검증 SHA `af0809a85f15f7196763a24d8000a8567b6dc8e9`, 통합 main `8662fe4e975135b6fe9db448ac1776724860e496`), 제품 v2.102.1, Battle rules 10/state 4, L2 rules 11이다. 고정 AS-IS oracle `c8e037a9b3da520f09ee154a573154ffab7cd5df`는 과거 비교 증거만 유지한다. Catalog BR hash `e6394a5b`, L2 hash `404cc6eb`; 계약 검증은 SHA-256 identity 기준. [종료 결과](CD-E08-RESULT.md)는 GO이며 머지·AR 착수는 사용자 승인 전 하지 않는다.
+기술 인수 기준은 #343 최종 통합 트리(전투 코드 검증 SHA `af0809a85f15f7196763a24d8000a8567b6dc8e9`, 통합 main `8662fe4e975135b6fe9db448ac1776724860e496`), 제품 v2.102.1, Battle rules 10/state 4, L2 rules 11이다. 고정 AS-IS oracle `c8e037a9b3da520f09ee154a573154ffab7cd5df`는 과거 비교 증거만 유지한다. Catalog BR hash `e6394a5b`, L2 hash `404cc6eb`; 계약 검증은 SHA-256 identity 기준. [종료 결과](CD-E08-RESULT.md)는 GO이며 #343 머지 및 사용자 AR 재개 지시 확인(main `2b172c105fef861780c8305669b109a77236194c`). [AR 재개 작업판](../base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md)의 묶음·개별 착수 게이트를 따른다.
 
 ## 공통 계약
 
@@ -21,7 +21,7 @@
 | P01/P02/A01 | 전체 제품 변경은 A01 단일 writer 조립. P01은 run state·ledger·receipt 원자 commit과 version/hash/CAS; P02는 result.stats·이벤트의 읽기 전용 로그, 기록 오류가 판정을 변경하지 않음. 권한/쿼터, 새 버전, 전원 중단, 동시 탭, 활성 판과 보상 실패를 분리. |
 | U01/U02/U03 | Battle View/cue에서 기하/actor/ability/HP/경고를 읽고 플레이 입력만 전달. UI 시간·카메라·속도나 이펙트는 RNG/판정 권한 없음. 실제 열고 쓰는 카드/보급/시설 설명은 승인 Catalog/모드 정책에서 읽음. |
 
-**재개 권고 순서(아직 미승인):** E08 기술 게이트 통과 → 사용자 머지·재개 승인 → 기존 K01/C01/M02/M04/P01 재사용, G01/G02/G03 독립 착수 → 결과 계약을 쓰는 M01/M03 및 P02 → M05/N01–03의 선행 계약 순 → A01 → U01–03 → AR-EQ. CD-BAL, 서사/아트, 승인된 신 콘텐츠는 각각 별도 게이트. 기술 차단을 수치 밸런스나 아트 단계로 미루지 않는다.
+**기술 인수 시점의 재개 권고 순서(현행 세션 구성은 AR 재개 작업판 우선):** E08 기술 게이트 통과 → 사용자 머지·재개 승인 → 기존 K01/C01/M02/M04/P01 재사용, G01/G02/G03 독립 착수 → 결과 계약을 쓰는 M01/M03 및 P02 → M05/N01–03의 선행 계약 순 → A01 → U01–03 → AR-EQ. CD-BAL, 서사/아트, 승인된 신 콘텐츠는 각각 별도 게이트. 기술 차단을 수치 밸런스나 아트 단계로 미루지 않는다.
 
 **E08 확정 인수:** D01은 입장과 동적 활성창에서 기존 L2 복합 원 예산을 검사한다(상한/전투 수치 불변). S04는 직접/복구의 확정 종료 정보만 별도 `squad.raid.result.v1`에 staging하고 `squad.v1`의 동일 run receipt commit 뒤 UI/삭제를 수행한다. 활성 판 이어하기는 도입하지 않으며 기존 캠페인 checkpoint와 독립이다. A01/P01 인수 시 같은 단일 writer/receipt 정책으로 통합할 것. D02 파생 캐시는 저장/hash 밖에 있고 기존 기여 순서를 유지한다. D01/S04 확인 및 D02 기술 목표를 충족한 브라우저 증거를 인수한다.
 

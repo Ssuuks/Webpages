@@ -1,6 +1,6 @@
 # 숫자부대 돌격 — 구조 완성 작업판
 
-**현재 최우선 목표: 전투 시스템 완전 교체 → 구조 완성.** 2026-12-12 사용자 후속 결정: #297 L2 기반으로 B01~05 전체를 신규 전투 시스템으로 대체하고 실제 게임 기능/구조를 유지한 뒤 AR 후속 구현을 재개한다. 최종 밸런싱은 별도 후속 단계. 2026-12-11 사용자 방향. 11인 캐릭터 원고와 C1 6지역 115판의 상세 서사는 1차 완료(#249). C2의 큰 방향은 확보했으나 상세 원고/해금·전체 분량은 미결이다. 지금은 서사를 계속 늘리기보다 승인된 서사와 아트로 필요한 게임 구조를 완성하는 데 집중한다.
+**현재 최우선 목표: AR 잔여 구현 → 게임 구조 및 제품 통합 완성.** 2026-12-13 #343 머지 및 사용자 AR 재개 지시. CD-E01~08 전투 시스템은 완료 기반으로 인수하고 B01~05 실행 구현은 대체 완료한다. 최종 밸런싱은 구조·실제 콘텐츠 통합 후 별도 단계. [AR 재개 작업판](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md). 2026-12-11 사용자 방향. 11인 캐릭터 원고와 C1 6지역 115판의 상세 서사는 1차 완료(#249). C2의 큰 방향은 확보했으나 상세 원고/해금·전체 분량은 미결이다. 지금은 서사를 계속 늘리기보다 승인된 서사와 아트로 필요한 게임 구조를 완성하는 데 집중한다.
 
 기본 설계는 [데이터 주도형 모듈러 아키텍처](work/base-remaster/br-c-functional-analysis/TOBE-ARCHITECTURE.md)와 [AGENTS.md](../AGENTS.md)의 필수 원칙을 따른다. 엔진은 규칙/효과 실행, 콘텐츠는 ID/변수/조건/참조, 상태와 표현은 별도 책임. 기존 게임의 재미/검증된 규칙을 임의로 삭제하지 않는다.
 
@@ -12,42 +12,34 @@
 
 | ID | 할 일 / 종료 산출물 | 역할 | 선행 | 상태 | PR·정본 |
 |---|---|---|---|---|---|
-| CD-E03 | B01~05 전면 대체 설계·상태/실행·외부 계약·기능 매핑 | 설계 총괄 | #279/#280/#287/#290/#294/#296/#297 인수 | 완료 — [#308](https://github.com/Ssuuks/Webpages/pull/308) 머지(`d6a9e7b`, 설계 최종 HEAD `dc6cf44`, v4.3 동결). E03-A #303·E03-B #306·E03-C #308. E04 착수 승인 | [E03 설계 v4](work/combat-design/CD-E03-ARCHITECTURE.md), [E03-C 인수](work/combat-design/CD-E03-C-HANDOFF.md), [E03-B 매핑](work/combat-design/CD-E03-FEATURE-MAPPING.md), [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
-| CD-E04 | 신규 Battle Runtime 및 본대 수직 슬라이스 | 엔진 | E03 승인(E03-C 머지) | 완료 — [#312](https://github.com/Ssuuks/Webpages/pull/312) 머지(`58b8567`). L2 rules 6, BR/BC/BS/BA/BE/BF/BD·BP 최소 Runtime, 본대 수직 슬라이스. 제품 미연결 | [E04 인수](work/combat-design/CD-E04-HANDOFF.md) |
-| CD-E05 | 병력·게이트·환경·적/보스 AI·시설·생존 도메인 통합 | 엔진 | E04 | 완료 — [#324](https://github.com/Ssuuks/Webpages/pull/324) 머지(`95b42f3`), 최종 head `ab066c2` Actions 48982535512 success(사용자 제공 295/295). L2 8/5, Battle 4/2. 제품 미연결 | [E05-A 인수](work/combat-design/CD-E05-A-HANDOFF.md), [E05-B/C 인수](work/combat-design/CD-E05-BC-HANDOFF.md) |
-| CD-E05-A | 아군 전투 엔진: BS 손실 파이프라인·회복/획득, 특수병 명단·레벨, 영웅·지원 kit, Modifier 기여점, 공격 능력 조립 | 엔진 | E04(#312) | 완료 — [#315](https://github.com/Ssuuks/Webpages/pull/315) 머지(`10b2d7c`). 독립 검토 V1·V2 보완 후 머지. 미승인 제안 U-1~U-3은 총괄·E06. 제품 미연결 | [E05-A 인수](work/combat-design/CD-E05-A-HANDOFF.md) |
-| CD-E05-B | 적·보스·환경 도메인 | 엔진 | E05-A | 완료 — [#324](https://github.com/Ssuuks/Webpages/pull/324) 머지. 장교 원천 유형별 상태 그룹, 접촉/사망 사건 분리 등 최종 계약 인수. 콘텐츠 E06-C | [E05-B/C 인수](work/combat-design/CD-E05-BC-HANDOFF.md) |
-| CD-E05-C | 시설 8종 및 공동 회복 명부 | 엔진 | E05-A | 완료 — [#324](https://github.com/Ssuuks/Webpages/pull/324) 머지. 콘텐츠 E06-D1 | [E05-B/C 인수](work/combat-design/CD-E05-BC-HANDOFF.md) |
-| CD-E06 | 전투 콘텐츠 재설계·production catalog 등록 | 엔진/총괄 | E05 | 완료 — [#337](https://github.com/Ssuuks/Webpages/pull/337) 머지(`d6d61de`), 최종 HEAD `1475f4a`, [418/418 CI](https://github.com/Ssuuks/Webpages/actions/runs/49049755590), [독립 P0/P1/P2=0](https://github.com/Ssuuks/Webpages/pull/337#issuecomment-7663461879). 237+12행 추적·등록/이관, L2 11/7/7·Battle 7/5/4. 제품 연결은 E07 | [T 결과·최신 결정](work/combat-design/CD-E06-T-RESULT.md), [작업판](work/combat-design/CD-E06-WORKBOARD.md) |
-| CD-E07 | 제품 단일 경로 cutover·중복 B01~05 제거 | 엔진/UX | E06 | 완료 — [#340](https://github.com/Ssuuks/Webpages/pull/340) 머지 `9f4d6aff`, v2.102.0, BR rules 10. 최종 승인 게이트는 E08 | [E07 결과](work/combat-design/CD-E07-RESULT.md) |
-| CD-E08 | 구조·기능·결정론·실제 플레이/성능 독립 검증 및 AR 인계 | 테스트/총괄 | E07 | **검증 완료 / 머지 승인 대기** — #343 전멸·저장 장애 재검증 통과, P0/P1 0. v2.102.1. 사용자 승인 전 머지·AR 재개 금지 | [E08 결과](work/combat-design/CD-E08-RESULT.md) · [AR 인수 및 재개 순서](work/combat-design/CD-AR-HANDOFF.md) |
-| CD-BAL | 최종 수치·성장·난이도 밸런싱 | 설계/엔진 | AR 구조 및 실제 콘텐츠 통합, 별도 승인 | 보류 (E08 선행 아님) | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
-| AR-I | 기존 기능 보존 리팩토링 및 순차 통합 | 엔진/UX | CD-E08 완료 및 재개 승인 | 보류 (기반 K/C/M02/M04/P01 유지; B01~05는 CD-E03~08 대체) | [AR 상세](work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md), [247 배정](work/base-remaster/br-c-functional-analysis/AR-FEATURE-OWNERSHIP.md) |
-| AR-I-G01 | 캠페인·학습·순찰·스테이지 생성; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G01 |
-| AR-I-G02 | 무한모드·카드·유물·변이·보스 보상 ledger; FOE-BOARD §5 관련 배치 후보 검토; 부활·응급 회복 통폐합 및 공명기 재설계 필수 인수 | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G02, [G02-FUT-REVIVE / RESONATOR](work/combat-design/CD-E06-T-RESULT.md#미래-할-일--ar-i-g02-무한모드-설계-착수-시-필수-인수) |
-| AR-I-G03 | 방어전·전선·시설 효과/파손 ledger; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 G03 |
-| AR-I-M01 | 진행·별·기록·정산 | 엔진 | M04/M02, G01~03 결과 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 M01 |
-| AR-I-M03 | 방어 관리·경보·자동/위임·시설/수비대 | 엔진 | M04/C01, G03 결과 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 M03 |
-| AR-I-M05 | 마을·시간·파견·의뢰·연구·꾸미기 | 엔진 | M04/M02/M03 query 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 M05 |
-| AR-I-N01 | 장면·occurrence·선택·재열람 | 엔진 | C01/M01 query 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 N01 |
-| AR-I-N02 | 인연·모닥불·관계 트리거 | 엔진 | M02/M05 query 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 N02 |
-| AR-I-N03 | 알림·읽음·정산 receipt projection | 엔진 | M01/M02/N01 event 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 N03 |
-| AR-I-P02 | 플레이로그·분석/조언 | 엔진 | B/G 결과, M04 event 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 P02 |
-| AR-I-A01 | 단일 writer·command/query·세션/저장/정산 통합 | 엔진 | G/M/N/P01 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 A01, P01/M02 인수 및 아래 필수 게이트 |
-| AR-I-U01 | 화면 흐름·입력·튜토리얼 | UX | A01 projection/command 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 U01 |
-| AR-I-U02 | 전투/마을/장면 표현·에셋 | UX | A01/C01 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 U02 |
-| AR-I-U03 | 설정·음향·진동·저사양 | UX | A01 설정 계약 | 보류 (CD-E08 후 재개 승인) | AR 상세 U03 |
+| CD-BAL | 최종 수치·성장·난이도 밸런싱 | 설계/엔진 | AR 구조 및 실제 콘텐츠 통합, 별도 승인 | 정상 이관 (BR10 실제 콘텐츠 통합 후 별도 승인) | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
+| AR-I | 기존 기능 보존 리팩토링 및 순차 통합 | 엔진/UX | CD-E08 완료 및 재개 승인 | 재개 — 계획 머지 후 패키지별 착수; 기반 재사용, B01~05 대체 완료 | [AR 상세](work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md), [247 배정](work/base-remaster/br-c-functional-analysis/AR-FEATURE-OWNERSHIP.md) |
+| AR-I-G01 | 캠페인·학습·순찰·스테이지 생성; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 대기 — S1 통합 착수 (부분 구현) | AR 상세 G01 |
+| AR-I-G02 | 무한모드·카드·유물·변이·보스 보상 ledger; FOE-BOARD §5 관련 배치 후보 검토; 부활·응급 회복 통폐합 및 공명기 재설계 필수 인수 | 엔진 | CD-E08 신규 전투 계약 | 대기 — S2 (부분 구현; 공유 파일 S1 선행) | AR 상세 G02, [G02-FUT-REVIVE / RESONATOR](work/combat-design/CD-E06-T-RESULT.md#미래-할-일--ar-i-g02-무한모드-설계-착수-시-필수-인수) |
+| AR-I-G03 | 방어전·전선·시설 효과/파손 ledger; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 대기 — S1 통합 착수 (부분 구현) | AR 상세 G03 |
+| AR-I-M01 | 진행·별·기록·정산 | 엔진 | M04/M02, G01~03 결과 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 M01 |
+| AR-I-M03 | 방어 관리·경보·자동/위임·시설/수비대 | 엔진 | M04/C01, G03 결과 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 M03 |
+| AR-I-M05 | 마을·시간·파견·의뢰·연구·꾸미기 | 엔진 | M04/M02/M03 query 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 M05 |
+| AR-I-N01 | 장면·occurrence·선택·재열람 | 엔진 | C01/M01 query 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 N01 |
+| AR-I-N02 | 인연·모닥불·관계 트리거 | 엔진 | M02/M05 query 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 N02 |
+| AR-I-N03 | 알림·읽음·정산 receipt projection | 엔진 | M01/M02/N01 event 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 N03 |
+| AR-I-P02 | 플레이로그·분석/조언 | 엔진 | B/G 결과, M04 event 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 P02 |
+| AR-I-A01 | 단일 writer·command/query·세션/저장/정산 통합 | 엔진 | G/M/N/P01 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 A01, P01/M02 인수 및 아래 필수 게이트 |
+| AR-I-U01 | 화면 흐름·입력·튜토리얼 | UX | A01 projection/command 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 U01 |
+| AR-I-U02 | 전투/마을/장면 표현·에셋 | UX | A01/C01 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 U02 |
+| AR-I-U03 | 설정·음향·진동·저사양 | UX | A01 설정 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 U03 |
+| AR-I-P03 | 오프라인·캐시·PWA·버전 통합 | UX/통합 | A01/U01~03 및 최종 모듈 목록 | 보류 — S8 | AR 상세 P03 |
 | AR-EQ | 247 기능 동등성·독립 검증 및 통합 | 테스트/총괄 | AR-I | 보류 | AR 상세 검증 게이트 |
 | ST-03R | 동등성 검증 후 TO-BE 80개 재매핑 및 잉여 기능 활용 검토 | 설계 총괄 | AR-EQ | 보류 | #278 예비 매핑 보존 |
 | ST-04/06 | 잉여/부족 기능·신규 구현/콘텐츠 통합 범위 확정 | 총괄/사용자 | ST-03R | 보류 | 승인/미결 및 작업 분할 |
 | BR10 | 승인 범위의 엔진·UX 구현 및 실제 통합. 최초 플레이부터 수직 슬라이스 검증 | 엔진/UX | ST-04/06 및 사용자 착수 승인 | 보류 | 제품 경로 확정, 신규 범위는 ST-04/06에서 정합 |
-| BR11 | 최종 기술·플레이·출시 검증 | 테스트/총괄 | BR10, S-DONE/A-DONE, G1/G2 | 보류 | P0/P1 해결, 사용자 출시 승인 |
+| BR11 | 최종 기술·플레이·출시 검증 | 테스트/총괄 | BR10, CD-BAL, S-DONE/A-DONE, G1/G2 | 보류 | P0/P1 해결, 사용자 출시 승인 |
 | BR4 | C2 상세 분량·공개/해금 앵커 및 승인 원고, 필수 정합만 보완 | 서사 총괄 | 정본의 승인 게이트 | 진행 | [서사 진입점](work/base-remaster/BR4-NARRATIVE-INDEX.md), [ROADMAP](work/base-remaster/BR4-ROADMAP.md) |
 | BR-A1/A2/A3 · BR8/9 | 재사용 우선 에셋 확보·채택·납품, 필수 결손 및 표시 규격 대응. 실제 제품 적용은 별도 | 아트 총괄/전담 | 승인 원고 및 AP 게이트 | 진행 | [ART-PIPELINE](work/base-remaster/ART-PIPELINE.md), [#254](https://github.com/Ssuuks/Webpages/pull/254), [#258](https://github.com/Ssuuks/Webpages/pull/258); 신규 보스 리마스터와 정합 |
 
 ### 0.1 완료 작업 기록 (재착수 금지)
 
-2026-12-12, main `274c30c770deaa1651fb12dda15a6ccd7c863df0` 기준 GitHub 머지 확인. 완료는 해당 모듈/검증 산출물의 인수이며 실제 제품 연결·247 ID 동등성·출시 완료가 아니다.
+2026-12-13, main `2b172c105fef861780c8305669b109a77236194c` 기준 #343 머지 확인. 완료는 해당 모듈/검증 산출물의 인수이며 모든 제품 연결·247 ID 동등성·출시 완료가 아니다.
 
 | ID | 완료 PR·인수 정본 |
 |---|---|
@@ -57,23 +49,27 @@
 | AR-I-K01 | #282, #285 요구사항 보완; [K01 인수](work/base-remaster/br-c-functional-analysis/AR-K01-HANDOFF.md) |
 | AR-I-C01 | #284, #285 조건 타입 보완; [C01 인수](work/base-remaster/br-c-functional-analysis/AR-C01-HANDOFF.md), [기반 요구 추적](work/base-remaster/br-c-functional-analysis/AR-FOUNDATION-REQUIREMENTS.md) |
 | AR-I-M04 | #286; [M04 인수](work/base-remaster/br-c-functional-analysis/AR-M04-HANDOFF.md) |
-| AR-I-B01 | #287; [B01 인수](work/base-remaster/br-c-functional-analysis/AR-B01-HANDOFF.md), 후속 slot/port·직렬 차등 게이트 유지 |
+| AR-I-B01 | #287; [B01 인수](work/base-remaster/br-c-functional-analysis/AR-B01-HANDOFF.md), 실행 구조 CD 대체 완료; 기존 계약/기능 ID 증거 보존 |
 | AR-I-P01 | #288; [P01 인수](work/base-remaster/br-c-functional-analysis/AR-P01-HANDOFF.md), A01 구버전 탭 쓰기 차단 필수 |
 | AR-I-M02 | #289, 머지 head `730ed885dc72755287b4af851e87dfb3c33385f0`; [M02 인수](work/base-remaster/br-c-functional-analysis/AR-M02-HANDOFF.md), 제품 연결·실제 소비·정산 별도 |
-| AR-I-B02~05 | #290/#294 머지 완료. 검증된 계약/코드/증거는 CD 인수; 전투 판정 실행 경로는 E03~08 대체 대상으로 지정 |
+| AR-I-B02~05 | #290/#294 머지 완료. 검증된 계약/코드/증거는 CD 인수; 전투 판정 실행 경로는 CD-E03~08로 대체 완료 |
 | CD01 | #296 기본 설계 머지. #295 AS-IS open 고정 head `e19dd0fe07553035610945bfa664dd2a9b4237c8` 인수; 별도 머지 여부 미결 |
 | CD-E01/E02 | #297 머지 `274c30c770deaa1651fb12dda15a6ccd7c863df0`; L2 rules/state 5, schema 4. 최종 head 개발자 unit 52/52, AR 140/140, CI 성공. 직전 head 독립 HOLD의 V5-01 수정은 E03 착수 시 집중 재현; 최종 독립 PASS로 오인 금지. [인수](work/combat-design/CD-E01-HANDOFF.md) |
 | CD-E03 | #308 머지 `d6a9e7b`(설계 v4.3 동결); [E03-C 인수](work/combat-design/CD-E03-C-HANDOFF.md) |
 | CD-E04 | #312 머지 `58b8567`; [E04 인수](work/combat-design/CD-E04-HANDOFF.md) |
 | CD-E05-A | #315 머지 `10b2d7c`; [E05-A 인수](work/combat-design/CD-E05-A-HANDOFF.md) |
+| CD-E05-B/C | #324 머지 `95b42f3`; [E05-B/C 인수](work/combat-design/CD-E05-BC-HANDOFF.md) |
+| CD-E06 | #337 머지 `d6d61de`; 237+12 등록/이관; [T 결과](work/combat-design/CD-E06-T-RESULT.md) |
+| CD-E07 | #340 머지 `9f4d6aff`; 제품 단일 실행 경로 전환; [결과](work/combat-design/CD-E07-RESULT.md) |
+| CD-E08 | #343 머지 `2b172c1`; GO, P0/P1/P2 0, 451/451 기존 증거, v2.102.1, BR rules 10/L2 rules 11; [종료 결과](work/combat-design/CD-E08-RESULT.md), [AR 인수](work/combat-design/CD-AR-HANDOFF.md). B01~05 대체 완료. |
 
 ### 0.2 후속 패키지별 인수 메모 및 프롬프트 전달 계약
 
-**착수 게이트:** CD-E03~08을 전투 전면 교체 집중 구간으로 운영한다. #290/#294는 머지 완료, #297은 독립 L2 구축 머지 완료. 기존 AR-B01~05 실행 구조를 신규 Battle Runtime/L2로 대체하고 E08에서 전투 단일 경로·기능 보존·새 외부 계약을 검증한 뒤 AR 재개 승인을 받는다. 기존 G/A 전체 모듈 구현 완료를 CD의 선행조건으로 만들지 않으며 필요한 최소 연결은 CD에서 처리한다. 신규 AR G/M/N/P02/A/U 구현은 보류; 서사·아트 공급/요구사항 준비는 독립 병행 가능. 수치 후보는 provisional, 최종 밸런싱은 CD-BAL로 이연. 세부 계약: [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정).
+**착수 게이트:** CD-E01~08 종료·머지 및 AR 재개 사용자 지시 확인. [AR 재개 작업판](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md)의 실제 구현 범위, S1~S10 묶음과 의존성, 담당별 이관·첫 프롬프트를 따른다. G01/G03 S1부터, G02는 독립 정책 준비 가능하나 core/main 공유 쓰기는 직렬. 나머지는 선행 owner 계약 및 해당 착수 지시 이후 실행. 기존 K01/C01/M02/M04/P01을 재사용하며 제품 연결 여부와 모듈 완료를 분리한다. CD 전체 재검증·구 전투 실행 코드 복원 금지. 미결 후보·수치는 후속 owner/CD-BAL로 이관한다.
 
 | 인수 담당 | 기존 PR/자료 및 확인할 범위 |
 |---|---|
-| CD-E03~08 / B01~05 대체 | [#261](https://github.com/Ssuuks/Webpages/pull/261) 공통 전투·Runner 및 수정된 돌진 경고/회피 가능성 시험, [#268](https://github.com/Ssuuks/Webpages/pull/268) 보스 계약, #272 설계 해석, [#271](https://github.com/Ssuuks/Webpages/pull/271) 스킬 효과 테스트; 현행 AR 계약과 oracle에 부합하는 증거만 참고. 머지된 #290/#294의 계약 및 증거 재사용; 현재 제품의 판정 실행은 신규 런타임으로 대체 |
+| CD-E03~08 / B01~05 대체 (완료·역사 참조) | [#261](https://github.com/Ssuuks/Webpages/pull/261) 공통 전투·Runner 및 수정된 돌진 경고/회피 가능성 시험, [#268](https://github.com/Ssuuks/Webpages/pull/268) 보스 계약, #272 설계 해석, [#271](https://github.com/Ssuuks/Webpages/pull/271) 스킬 효과 테스트; 현행 AR 계약과 oracle에 부합하는 증거만 참고. 머지된 #290/#294의 계약 및 증거 재사용; 현재 제품의 판정 실행은 신규 런타임으로 대체 |
 | G01 | #261의 Runner 구성/시험 중 관련 부분, #280 기준선, B01~05와 #289 출격 입력 인수 |
 | G02 | #262 무한모드 loss/aborted 사용자 결정 및 기존 보상 증거, 실제 판내 ledger는 G02, 영구 정산은 M01/A01 |
 | G03 | [#130](https://github.com/Ssuuks/Webpages/pull/130), [#145](https://github.com/Ssuuks/Webpages/pull/145), [#146](https://github.com/Ssuuks/Webpages/pull/146) D8/시설/파손/복구 검증; #289 loadout 실제 소비. 구 테스트 증거와 고정 oracle 비교 |
@@ -90,7 +86,7 @@
 
 총괄이 후속 프롬프트를 작성할 때에는 해당 행의 **참고 PR 및 정확한 인수 범위, 미결/정상 이관, 선행 계약, 고정 oracle, 필수 검증**을 반드시 포함한다. 담당자는 실제 인수/미인수 및 이유·남은 owner/게이트를 PR 또는 소유 인수 문서에 기록한다. 관련 없는 과거 PR 전문·서사 원고·전체 CI 반복은 금지한다.
 
-#275 기능맵 247개 및 #278 예비 매핑을 인수하고 전투 시스템 완전 교체(CD-E03~08) → 신규 전투 계약 기준 AR 후속 리팩토링 → 247 ID 동등성/승인 변경 검증 → TO-BE 재매핑 → 잉여 활용 → 부족 기능 → 서사·아트 통합 순서로 진행한다. 기존 저장 마이그레이션/하위호환 불필요. #276 머지 금지. 제품 경로·언어·빌드 확정, 실제 구현 착수 별도 승인. C2 상세·아트 공급은 독립 병행한다.
+#275 기능맵 247개 및 #278 예비 매핑을 인수하고 완료된 CD 신규 전투 계약 기준 AR 후속 리팩토링 → 247 ID 동등성/승인 변경 검증 → TO-BE 재매핑 → 잉여 활용 → 부족 기능 → 서사·아트 통합 순서로 진행한다. 기존 저장 마이그레이션/하위호환 불필요. #276 머지 금지. 제품 경로·언어·빌드 확정, 실제 구현 착수 별도 승인. C2 상세·아트 공급은 독립 병행한다.
 
 **운영 규칙**
 
