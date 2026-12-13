@@ -18,7 +18,7 @@ const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
 /** One foe body (window rows, death children and boss summons share it). Returns the record. */
 export function spawnFoe(ctx, defId, x, z) {
   const d = ctx.def(defId);
-  const l2 = ctx.l2.spawn({ label: 'foe', team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, r: d.r,
+  const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, r: d.r,
     attack: d.attack, attackSpeed: 1, moveSpeed: d.speed, killable: true, displaceable: true, hittable: true, guidance: 'full',
     abilities: [{ ability: d.contact.ability, auto: false }, ...(d.move?.ability !== undefined ? [{ ability: d.move.ability, auto: false }] : []),
       ...(d.abilities ?? []).map(ability => ({ ability, auto: true }))], reactions: [] });
@@ -166,7 +166,7 @@ const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ct
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
 export function enterArena(ctx, def, x, z) {
   const d = ctx.def(def);
-  const l2 = ctx.l2.spawn({ label: 'boss', team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
+  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
     attack: d.attack, attackSpeed: 1, moveSpeed: d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
   const id = ctx.newId();

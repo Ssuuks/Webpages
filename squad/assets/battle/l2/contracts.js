@@ -12,8 +12,8 @@ export const SELECTS = Object.freeze(['nearest', 'mostInjured']);
 export const TRIGGERS = Object.freeze(['activation', 'projectile', 'hit', 'kill']);
 export const STATS = Object.freeze(['attack', 'attackSpeed', 'moveSpeed']);
 /** Bumped whenever any L2 rule semantics change (C01: behavior change requires explicit version). */
-export const L2_RULES_VERSION = 9;
-export const L2_SCHEMA_VERSION = 6;
+export const L2_RULES_VERSION = 10;
+export const L2_SCHEMA_VERSION = 7;
 /** S1 hit shapes (CD-E03 §6.12-11): sub-circles per entity, session-wide sub-circle total of multi-circle entities,
  *  max |offset| per axis. Hard L2 safety caps; product admission (BC) is narrower. Provisional values. */
 export const MAX_SUBCIRCLES = 8;
@@ -87,6 +87,8 @@ function semanticEffect(e, { get, fail }) {
     if (has('interval')) fail('interval', 'COMBINATION', op + ' has no interval');
   } else if (has('duration') || has('interval')) fail('duration', 'COMBINATION', op + ' is instantaneous');
   if (op !== 'hp' && op !== 'stat' && has('group')) fail('group', 'COMBINATION', 'group applies to periodic hp and stat only');
+  if (has('hitTarget') && e.trigger !== 'hit' && e.trigger !== 'kill') fail('hitTarget', 'COMBINATION', 'hitTarget requires hit or kill trigger');
+  if (has('hitTarget') && !Object.keys(e.hitTarget).length) fail('hitTarget', 'REQUIRED', 'empty target filter');
   if (op === 'execute' && !has('when')) fail('when', 'COMBINATION', 'execute requires an explicit condition');
   if (op === 'restrict' && !e.op.move && !e.op.attack) fail('op', 'COMBINATION', 'restrict must block move or attack');
   if (op === 'displace' && !(e.op.distance.value > 0)) fail('op.distance.value', 'RANGE', 'positive distance required');
@@ -209,6 +211,12 @@ export const l2Contracts = Object.freeze({
         stacking: opt(obj({ policy: enm(['refresh', 'stack', 'ignore']), max: num({ count: true, min: 1, max: 100 }) })),
         group: opt({ type: 'string' }),
         when: opt({ type: 'condition' }), chance: opt(num({ probability: true })),
+        // Hit/killed body, independent of effect recipient and BR source modifier filters. AND across fields, OR within.
+        hitTarget: opt(obj({ labels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
+          defenses: opt({ type: 'array', min: 1, max: 4, items: enm(DEFENSE_TYPES) }),
+          definitionIds: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
+          tags: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
+          tiers: opt({ type: 'array', min: 1, max: 5, items: num({ count: true, min: 1, max: 5 }) }) })),
         targetLabels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
         limit: opt(obj({ perActivation: opt(count1), targetCooldown: opt(q('Sec')) })),
       },

@@ -10,8 +10,8 @@ import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
 import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
 import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH } from './geometry.js';
 
-export const BATTLE_RULES_VERSION = 6;
-export const BATTLE_SCHEMA_VERSION = 4;
+export const BATTLE_RULES_VERSION = 7;
+export const BATTLE_SCHEMA_VERSION = 5;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;
 export const MAX_SHOTS = 12;
@@ -125,7 +125,7 @@ const battleRules = {
     'loss.reduce': { value: perLevel, ...filters }, 'loss.contact': { value: perLevel, ...filters }, 'loss.evade': { value: perLevel, ...filters },
     'loss.revive': { value: perLevel, below: opt(num({ count: true, min: 0 })) }, 'death.guard': { value: perLevel, ...filters },
     'heal.periodic': { value: perLevel }, 'heal.mul': { value: perLevel }, 'gain.mul': { value: perLevel, causes: opt(arr(str, 1, 16)) },
-    'gate.reduce': { value: perLevel }, 'move.mul': { value: perLevel },
+    'gate.reduce': { value: perLevel }, 'move.mul': { value: perLevel, terrain: opt(enm(['pad', 'offPad'])) },
     'attack.mul': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
     'attack.speed': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
     'attack.rider': { ids: arr(str, 1, 10), src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) }, 'attack.profile': { key: str },
@@ -224,6 +224,7 @@ function semanticTarget(d, { fail }) {
   if (d.tags && new Set(d.tags).size !== d.tags.length) fail('tags', 'RANGE', 'unique target tags');
 }
 function semanticProp(p, { fail }) {
+  if (p.tags && new Set(p.tags).size !== p.tags.length) fail('tags', 'RANGE', 'unique target tags');
   if (p.reward?.kind === 'external' && (!p.reward.key.length || p.reward.key.length > 64)) fail('reward.key', 'RANGE', 'external reward key 1..64 chars');
   if (p.cycle && !(p.cycle.open < p.cycle.period)) fail('cycle.open', 'RANGE', 'a shutter is open for part of its period');
 }
@@ -256,7 +257,7 @@ export const battleContracts = Object.freeze({
       pool: opt(obj({ exclude: arr(str, 1, 16) })) } },
     // abilities: L2 auto slots (ranged shots; same-team heal/support with an L2 friendly filter). move: BE intent rule
     // (absent = walk). evade: periodic sidestep (ai stream). death: payload/children at the L2 kill point.
-    bfoe: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
+    bfoe: { fields: { ...targetFields, targetLabel: opt(enm(['foe', 'prop'])), label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
       contact: obj({ ability: str, reach: pos(8), events: opt(arr(obj({ ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) }), 1, 4)) }), abilities: opt(arr(str, 0, 4)), move: opt(rule('bfoeMove')),
       evade: opt(obj({ every: num({ min: 0.1, max: 60 }), dx: pos(4) })), death: opt(arr(rule('bdeath'), 1, 4)),
       // drain (thief): the nearest add cell of an uncrossed gate row within reach loses frac x |base value| per second.
@@ -264,7 +265,7 @@ export const battleContracts = Object.freeze({
     // contact.every: a persistent hazard (saw) bites again every `every` s instead of being consumed. trigger: a mine/
     // boulder telegraphs at `dist` and fires its event ability at its own point after `warn` (then it is removed).
     // reward: crate (troops) / cage (special) granted to the squad when an allied source destroys it.
-    bprop: { fields: { targetPriority: targetFields.targetPriority, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), halfZ: pos(8), attack: pos(MAX_MAGNITUDE),
+    bprop: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), halfZ: pos(8), attack: pos(MAX_MAGNITUDE),
       contact: opt(obj({ ability: str, reach: pos(8), every: opt(num({ min: 0.1, max: 60 })) })), death: opt(obj({ ability: str, attack: pos(MAX_MAGNITUDE), kind: str, extra: opt(arr(obj({ ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) }), 1, 3)) })),
       hittable: opt(bool), move: opt(rule('bpropMove')),
       // cycle (shutter): open (shots and the squad pass) for the first `open` s of every `period`, shifted by offset.

@@ -88,7 +88,13 @@ function admitStage(s, content, f) {
     list.forEach((x, i) => { if (!x || !Number.isFinite(x.z0) || !Number.isFinite(x.z1) || x.z1 < x.z0 || (i && x.z0 < list[i - 1].z0)) bad(g, 'z0 <= z1, sorted by z0'); extra(x); });
   };
   band(s.walls, f + '.walls', w => { if (!(Math.abs(w.x) < EDGE)) bad(f + '.walls', 'x inside the road'); });
-  band(s.pads, f + '.pads', w => { if (!(w.mul >= 0 && w.mul <= 10)) bad(f + '.pads', 'mul in [0, 10]'); });
+  band(s.pads, f + '.pads', w => {
+    if (!Number.isFinite(w.mul) || w.mul < 0 || w.mul > 10) bad(f + '.pads', 'mul in [0, 10]');
+    if (Object.keys(w).some(k => !['x0','x1','z0','z1','mul'].includes(k))) bad(f + '.pads', 'unknown pad field');
+    if (w.x0 !== undefined || w.x1 !== undefined) {
+      if (!Number.isFinite(w.x0) || !Number.isFinite(w.x1) || w.x0 < -EDGE || w.x1 > EDGE || w.x0 > w.x1) bad(f + '.pads', 'both x bounds required inside road, x0 <= x1');
+    }
+  });
   band(s.winds, f + '.winds', w => { if (!(Math.abs(w.vx) <= 20)) bad(f + '.winds', '|vx| <= 20'); });
   band(s.zones, f + '.zones', w => { defOf(content, w.def, 'bzone'); if (!Number.isFinite(w.x0) || !Number.isFinite(w.x1) || w.x1 < w.x0) bad(f + '.zones', 'x0 <= x1'); });
   for (const x of s.props) { const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
@@ -204,6 +210,7 @@ function runtime(cfg, content, st0, l20, ports) {
     const list = [...S.st.mods].sort((a, b) => content.modOrder[a.mod] - content.modOrder[b.mod] || ownerIx(a.owner) - ownerIx(b.owner) || srcCmp(a, b));
     for (const inst of list) for (const e of modDef(inst.mod).effects) {
       if (e.kind !== point) continue;
+      if (point === 'move.mul' && e.terrain !== undefined && BF.onPad(ctx) !== (e.terrain === 'pad')) continue;
       let v = e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1];
       // Only original numeric support contributions are amplified, once. Never recurse or amplify the amplifier itself.
       const multipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','move.mul','facility.attack','kit.charge','kit.duration'];
