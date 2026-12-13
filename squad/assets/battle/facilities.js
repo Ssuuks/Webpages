@@ -18,7 +18,7 @@ const kindOf = d => d.behavior?.kind ?? 'attack';
 export function createRaidFac() { return { list: [], marks: {} }; }
 function spawnBody(ctx, f) {
   const d = ctx.def(f.def);
-  const l2 = ctx.l2.spawn({ label: 'facility', team: 'ally', defense: 'building', vitals: 'port', portAffinity: 'none', x: f.x, z: f.z, r: 0.5,
+  const l2 = ctx.l2.spawn({ label: 'facility', targetMeta: { definitionId: f.def }, team: 'ally', defense: 'building', vitals: 'port', portAffinity: 'none', x: f.x, z: f.z, r: 0.5,
     attack: f.atk, attackSpeed: 1, moveSpeed: 0, killable: false, displaceable: false, hittable: false, guidance: 'none',
     abilities: [{ ability: d.ability, auto: false }], reactions: [] });
   ctx.link(l2, { role: 'facility:' + d.label, def: f.def, kind: 'facility', id: f.id });

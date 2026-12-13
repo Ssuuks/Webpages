@@ -4,7 +4,7 @@
 // Domain modules (BS/BA/BE/BF/BD) never import each other; BR calls them in order with one ctx. Not wired into the
 // product: core.js/step.js/state.js (B01~05) are untouched until E07.
 import { DT, ValidationError, requireUint32 } from '../kernel/contracts.js';
-import { EDGE } from './geometry.js';
+import { EDGE, ROAD } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session } from './l2/engine.js';
@@ -92,7 +92,7 @@ function admitStage(s, content, f) {
     if (!Number.isFinite(w.mul) || w.mul < 0 || w.mul > 10) bad(f + '.pads', 'mul in [0, 10]');
     if (Object.keys(w).some(k => !['x0','x1','z0','z1','mul'].includes(k))) bad(f + '.pads', 'unknown pad field');
     if (w.x0 !== undefined || w.x1 !== undefined) {
-      if (!Number.isFinite(w.x0) || !Number.isFinite(w.x1) || w.x0 < -EDGE || w.x1 > EDGE || w.x0 > w.x1) bad(f + '.pads', 'both x bounds required inside road, x0 <= x1');
+      if (!Number.isFinite(w.x0) || !Number.isFinite(w.x1) || w.x0 < -ROAD || w.x1 > ROAD || w.x0 > w.x1) bad(f + '.pads', 'both x bounds required inside road, x0 <= x1');
     }
   });
   band(s.winds, f + '.winds', w => { if (!(Math.abs(w.vx) <= 20)) bad(f + '.winds', '|vx| <= 20'); });
@@ -869,7 +869,15 @@ function runtime(cfg, content, st0, l20, ports) {
       need(!st.registry[id], 'tombstones', 'id ' + id + ' is both live and a tombstone');
       const e = l2.entity(Number(id)); need(!e || !e.alive, 'tombstones', 'tombstone ' + id + ' is alive in L2');
     }
-    for (const id of Object.keys(st.registry)) if (!l2.entity(Number(id))) bad('checkpoint.registry', 'registry id ' + id + ' not in L2');
+    for (const [id, r] of Object.entries(st.registry)) {
+      const e = l2.entity(Number(id));
+      if (!e) bad('checkpoint.registry', 'registry id ' + id + ' not in L2');
+      if (['foe','boss','prop'].includes(r.kind)) {
+        const d = ctx.def(r.def), label = r.kind === 'foe' ? d.targetLabel ?? 'foe' : r.kind;
+        const meta = { definitionId: r.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) };
+        need(e.label === label && canonical(e.targetMeta) === canonical(meta), 'registry', 'target metadata differs from catalog: ' + id);
+      }
+    }
     // A body killed this tick stays in L2 (not alive) until the next step's cleanup; its record is already a tombstone.
     for (const id of l2.ids()) if (!(l2.entity(id).alive ? st.registry[id] : st.registry[id] ?? st.tombstones[id])) bad('checkpoint.registry', 'L2 entity ' + id + ' has no registry record');
     const linked = (x, kind, f) => need(x && st.registry[x.l2]?.kind === kind && st.registry[x.l2].id === x.id, f, kind + ' link');

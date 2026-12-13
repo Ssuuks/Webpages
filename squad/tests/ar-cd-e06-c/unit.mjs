@@ -1,5 +1,8 @@
 // Production catalog admission and representative runtime checks; only the test squad/weapon and cage dependency are fixtures.
 import { test } from 'node:test';
+import { DT } from '../../assets/kernel/contracts.js';
+import { VMAX } from '../../assets/battle/geometry.js';
+import { onPad, forwardMul } from '../../assets/battle/field.js';
 import assert from 'node:assert/strict';
 import { l2 as shared, AFFINITY_ID } from '../../assets/catalog/battle-common.js';
 import * as foes from '../../assets/catalog/battle-foes.js';
@@ -21,6 +24,7 @@ const pointBattle = [
   ...['grunt','brute'].map(k=>d('bfoe','c-test-static-'+k,{...foes.battle.find(x=>x.id==='bfoe:'+k).data,speed:0})),
   ];
 const testBattle = [
+  d('bmod','c-test-boots',{label:'fixture boots',maxLv:1,effects:[{kind:'move.mul',value:[1.25],terrain:'offPad'},{kind:'move.mul',value:[1.5],terrain:'pad'}]}),
   ...['valueTarget','highestTier','highestHp'].flatMap(aim=>[
     d('bweapon','c-test-'+aim,{template:gun.id,role:'gun',aim,shotTable:[{from:1,shots:1}],shotAttack:[{n:1,value:1}]}),
     d('bsquad','c-test-'+aim,{label:'test',start:100,nMax:300,weapon:'bweapon:c-test-'+aim,death:{minLoss:3,frac:0.2,chance:1},escortMin:0})]),
@@ -341,4 +345,47 @@ test('TARGET08 mark-first point facility ignores out-of-range centre marked by t
   assert.ok(st.raidFac.marks[far.l2]!==undefined,'entity marker reaches body edge');
   assert.ok(st.raidFac.list[1].c.acts>=2,'point facility keeps firing despite invalid mark');
   assert.ok(ent(bt,far).hp<90,'entity attack still reaches edge');
+});
+
+test('B1 rolling drum uses prop label, retains foe registry, moves and excludes officer/healer effects',()=>{
+  const bt=make({foes:[{z:40,x:0,def:'bfoe:officer'},{z:40,x:1,def:'bfoe:healer'},{z:40,x:0.5,def:'bfoe:runner'},{z:40,x:-0.5,def:'bfoe:rolling-drum'}]});
+  run(bt,1);
+  const drum=rec(bt,'bfoe:rolling-drum')[0], z=ent(bt,drum).z;
+  run(bt,20);
+  const e=ent(bt,drum), runner=ent(bt,rec(bt,'bfoe:runner')[0]);
+  assert.equal(e.label,'prop');assert.equal(bt.state().registry[drum.l2].kind,'foe');
+  assert.equal(e.targetMeta.definitionId,'bfoe:rolling-drum');assert.ok(e.z<z);
+  assert.equal(e.moveSpeed,5);assert.ok(runner.statuses.some(s=>s.effect==='l2effect:c-officer'));
+  assert.ok(!e.statuses.some(s=>s.effect==='l2effect:c-officer'));
+  const cp=bt.checkpoint(), copy=restoreBattle({checkpoint:cp,content:C});
+  assert.deepEqual(run(copy,20),run(bt,20));assert.equal(copy.digest(),bt.digest());
+  const bad=structuredClone(cp);bad.l2.entities.find(x=>x.id===drum.l2).label='foe';
+  assert.throws(()=>restoreBattle({checkpoint:bad,content:C}),/target metadata/);
+});
+test('B4 pad x/z centre boundaries, legacy full-width and malformed range admission',()=>{
+  const ctx={stage:{pads:[{x0:-2,x1:0,z0:1,z1:3,mul:2}]},st:{squad:{x:-2,z:1}}};
+  assert.ok(onPad(ctx));assert.equal(forwardMul(ctx),2);
+  ctx.st.squad.x=0;ctx.st.squad.z=3;assert.ok(onPad(ctx));
+  ctx.st.squad.x=0.001;assert.ok(!onPad(ctx));assert.equal(forwardMul(ctx),1);
+  ctx.st.squad.x=-1;ctx.st.squad.z=3.001;assert.ok(!onPad(ctx));
+  ctx.stage.pads=[{z0:0,z1:5,mul:2}];ctx.st.squad.x=4;assert.ok(onPad(ctx));
+  for(const pad of [{x0:1},{x1:1},{x0:2,x1:1},{x0:-6,x1:1},{x0:-1,x1:6},{x0:NaN,x1:1}])
+    assert.throws(()=>make({pads:[{z0:0,z1:3,mul:2,...pad}]}),/pads/);
+});
+test('B4 two lanes, entry/exit, mutually exclusive move.mul and checkpoint replay',()=>{
+  const stage={speed:1,pads:[{x0:-5,x1:0,z0:0,z1:100,mul:2}]};
+  const l=make(stage),r=make(stage);
+  run(l,30,{tx:-3});run(r,30,{tx:3});
+  const zl=l.state().squad.z,zr=r.state().squad.z;
+  run(l,1,{dir:0});run(r,1,{dir:0});
+  assert.ok(Math.abs(l.state().squad.z-zl-2*DT)<1e-8);
+  assert.ok(Math.abs(r.state().squad.z-zr-DT)<1e-8);
+  const copy=restoreBattle({checkpoint:l.checkpoint(),content:C});
+  assert.deepEqual(run(copy,60,{tx:3}),run(l,60,{tx:3}));assert.equal(copy.digest(),l.digest());
+  const z=l.state().squad.z;run(l,1,{dir:0});assert.ok(Math.abs(l.state().squad.z-z-DT)<1e-8);
+  const a=make({pads:[{z0:0,z1:100,mul:2}]}),b=make({});
+  for(const bt of [a,b])assert.ok(bt.command({kind:'setMods',add:[{mod:'bmod:c-test-boots',src:'fixture'}]}).ok);
+  run(a,15,{dir:1});run(b,15,{dir:1});
+  assert.ok(Math.abs(a.state().squad.vx-VMAX*1.5)<1e-8);
+  assert.ok(Math.abs(b.state().squad.vx-VMAX*1.25)<1e-8);
 });

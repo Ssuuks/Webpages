@@ -194,7 +194,7 @@ export function zoneWindow(ctx) {
     const row = list[fd.zoneNext++];
     if (row.z1 < sz - w.back) continue;
     const d = ctx.def(row.def);
-    const l2 = ctx.l2.spawn({ label: 'zone', team: 'enemy', defense: 'human', vitals: 'port', portAffinity: 'none', x: (row.x0 + row.x1) / 2, z: (row.z0 + row.z1) / 2, r: 0.1,
+    const l2 = ctx.l2.spawn({ label: 'zone', targetMeta: { definitionId: row.def }, team: 'enemy', defense: 'human', vitals: 'port', portAffinity: 'none', x: (row.x0 + row.x1) / 2, z: (row.z0 + row.z1) / 2, r: 0.1,
       attack: d.attack, attackSpeed: 1, moveSpeed: 0, killable: false, displaceable: false, hittable: false, guidance: 'none', abilities: [{ ability: d.ability, auto: false }], reactions: [] });
     const id = ctx.newId();
     ctx.link(l2, { role: 'hazard:' + d.label, def: row.def, kind: 'zone', id });

@@ -52,7 +52,7 @@ export function ridersFor(ctx, kind, ability, defId) {
 export function spawnBody(ctx, shape) {
   const sq = ctx.st.squad, sqDef = ctx.def(ctx.cfg.squad), w = ctx.def(sqDef.weapon), n = sq.n;
   const ability = bodyAbility(w, n);
-  const l2 = ctx.l2.spawn({ label: 'squad', ...companion, hittable: true, x: sq.x, z: sq.z, ...shape, attack: Math.min(shotAttackOf(w, n), LIMIT.atk),
+  const l2 = ctx.l2.spawn({ label: 'squad', targetMeta: { definitionId: ctx.cfg.squad }, ...companion, hittable: true, x: sq.x, z: sq.z, ...shape, attack: Math.min(shotAttackOf(w, n), LIMIT.atk),
     abilities: [{ ability, auto: w.aim === undefined }] });
   const id = ctx.newId();
   ctx.link(l2, { role: 'squad', def: sqDef.weapon, kind: 'body', id });
@@ -62,7 +62,7 @@ export function spawnBody(ctx, shape) {
 export function spawnSpecial(ctx, order, kind) {
   const d = ctx.def(kind), sq = ctx.st.squad, lv = sq.sp.find(x => x.order === order)?.lv ?? 1, L = specialLevel(d, lv);
   const w = ctx.def(ctx.st.forces.body?.weapon ?? ctx.def(ctx.cfg.squad).weapon), atk = Math.min(L.attackScale * shotAttackOf(w, sq.n), LIMIT.atk);
-  const l2 = ctx.l2.spawn({ label: 'special', ...companion, hittable: false, x: sq.x, z: sq.z, r: 0.3, attack: atk,
+  const l2 = ctx.l2.spawn({ label: 'special', targetMeta: { definitionId: kind }, ...companion, hittable: false, x: sq.x, z: sq.z, r: 0.3, attack: atk,
     abilities: [{ ability: L.ability, auto: d.policy === 'auto' }] });
   const id = ctx.newId();
   ctx.link(l2, { role: 'special:' + d.label, def: kind, kind: 'special', id });
@@ -72,7 +72,7 @@ export function spawnSpecial(ctx, order, kind) {
 /** Hero (kind 'hero') or support (kind 'support') kit body: one slot per kit ability, all domain-driven (grade C). */
 function spawnKit(ctx, def, kind) {
   const d = ctx.kit(def), sq = ctx.st.squad;
-  const l2 = ctx.l2.spawn({ label: kind, ...companion, hittable: false, x: sq.x, z: sq.z, r: 0.3, attack: 1, abilities: kitAbilities(d).map(ability => ({ ability, auto: basicAuto(ctx, d, ability) })) });
+  const l2 = ctx.l2.spawn({ label: kind, targetMeta: { definitionId: def }, ...companion, hittable: false, x: sq.x, z: sq.z, r: 0.3, attack: 1, abilities: kitAbilities(d).map(ability => ({ ability, auto: basicAuto(ctx, d, ability) })) });
   const id = ctx.newId();
   ctx.link(l2, { role: kind + ':' + d.label, def, kind, id });
   return { id, l2, def, charge: 0, cd: 0, act: 0, uses: 0, atk: 1, spd: 1 };
