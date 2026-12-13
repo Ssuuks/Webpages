@@ -5276,6 +5276,21 @@ function upgradeBuildGun(s) {
 const hazards = createHazards({eliteBehavior, FOE_HX, OBSTACLES, PHYS, POOL_HIT, POOL_R, RELICS, SAW2, SAW_HD, SP_EVO, TRAP3, lvNext}, { accrueLoss, raiseWeaponTier:(...a)=>projectiles.raiseWeaponTier(...a),upgradeBuildGun,countBattleStat, consumePush:f=>opponents.consumePush(f), markSawContact:(...a)=>opponents.markSawContact(...a), acidPool, addSpecial, applyOp, blastFoe, blastReach, bldOf, crateHitOf, crateMen, crateNow, crateSync, dps, emit, fxAdd, fxCan, fxLv, gain, heroDmg, hitBossBonus, hitFoe, inFire, lose, lxAdd, lxAt, meshAdd, mutWard, nMax, physOf, radiusFor, relicOn, segAcc, shutOpen, tierMax, wardBlock });
 
 // Temporary G02 transition bridge: ledger and build changes stay outside B04.
+/** CD-E07 mode-only policy adapter: input is a detached G02 candidate, never the live BR.
+ * Record the existing reward/grade and resolve resting cards. No simulation tick is run. */
+export function applyEndlessCratePolicy(s,reward){
+  s.ev=[];
+  hazards.openCrate(s,{id:-1,kind:reward.type==='unit'?'cage':'crate',reward,
+    x0:s.squad.x-1,x1:s.squad.x+1,z:s.squad.z,alive:true,lg:reward.group,treasure:reward.treasure});
+  return s;
+}
+export function finishEndlessModePolicy(s,b){
+  s.ev=[];
+  finishEndlessBoss(s,b,true);
+  s.endless.wait=0;
+  finishEndlessBoss(s,b,false);
+  return s;
+}
 function finishEndlessBoss(s,b,first) {
   const q=s.squad, p=s.params;
       const e = s.endless;

@@ -29,6 +29,7 @@ export function defaults() {
     codex: { foe: [], unit: [], hero: [], biome: [] },
     stats: { wins: 0, kills: 0, bossKills: 0, maxN: 0, spGot: 0, heroUses: 0, resumes: 0, spUp: 0, flips: 0 },   // spUp·flips: SIM 9(특수병 레벨 업·빨간 게이트 역전)
     lastRunId: '',
+    settledRuns: [],
     backupAt: 0,
     nagged: 0,
     updated: 0,
@@ -169,6 +170,7 @@ export function normalize(o) {
   const d = defaults();
   const out = {
     ...d, ...o,
+    settledRuns:Array.isArray(o.settledRuns)?[...new Set(o.settledRuns.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/i.test(x)))]:[],
     upg: { ...d.upg, ...(o.upg || {}) },
     set: { ...d.set, ...(o.set || {}) },
     stars: { ...(o.stars || {}) },
@@ -436,6 +438,13 @@ export function load() {
   }
 }
 
+export const runWasSettled=(d,id)=>!!id&&(d.lastRunId===id||d.settledRuns?.includes(id));
+export function rememberRunSettlement(d,id){
+  if(!id||runWasSettled(d,id))return false;
+  d.settledRuns=[...(d.settledRuns??[]),id];
+  d.lastRunId=id;
+  return true;
+}
 export function save(data) {
   data.updated = Date.now();
   const copy = { ...data };

@@ -69,6 +69,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     if(live)Object.assign(f,{state:live.state,hp:live.dur,maxHp:live.durMax,contribution:live.contribution});
   }
   if (screen.mode==='raid'&&screen.boss) screen.boss.t=(oldBoss?.t??0)+(events&&oldPhase==='arena'?DT:0);
+  screen.stats.kills=p.kills;
   screen.stats.lost=p.ledger.lost;screen.stats.healed=p.ledger.healed;screen.stats.gained=p.ledger.gained;
   screen.stats.lostBy=p.losses;
   screen.stats.coins=p.rewards.reduce((n,r)=>{const x=session.rewardInfo(r.key);return n+(x?.type==='coin'?x.v:0);},0);
@@ -89,7 +90,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
         if(c.n===0)screen.cause='gate';
       } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){
         const id=tail(c.def);
-        screen.stats.kills++;screen.stats.kb[c.role]=(screen.stats.kb[c.role]??0)+1;
+        screen.stats.kb[c.role]=(screen.stats.kb[c.role]??0)+1;
         ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z});
       } else if(c.kind==='loss'&&c.amount){
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});

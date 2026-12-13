@@ -194,4 +194,6 @@ export function applyGate(sq, op, value, def, pipe) {
   if (sq.n <= 0) { sq.n = 0; sq.wiped = true; }
   return sq.n - before;
 }
+// G02 population stays in the liberated village; not a combat loss or a healable injury.
+export function retireTroops(sq,n){sq.n-=n;bump(sq,'settled','lost',n);}
 export function addSpecial(sq, kind) { const order = sq.nextOrder++; sq.sp.push({ kind, lv: 1, order }); return order; }

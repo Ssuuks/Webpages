@@ -19,7 +19,7 @@ const entries={
   campaign:main.includes('campaignScreen(lv,campaignOpts(run)'),
   attract:main.includes("id:'attract',kind:'attract'"),
   directDefenseAndRepair:main.includes('createRaidSession({content:battleContent'),
-  endless:main.includes('createEndlessSession({content:battleContent'),
+  endless:main.includes('makeEndlessProduct({content:battleContent'),
 };
 const open=[];
 if(!entries.endless)open.push('G02 product still owns a legacy battle session');

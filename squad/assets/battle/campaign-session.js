@@ -29,7 +29,7 @@ function bandWalls(level) {
 const get = (content,ns,id) => content.battle.require(ns,id);
 /** Give generated objects their own HP/placement and keep rule/content IDs from E06.
  * External crate descriptors remain mode-owned; a distinct key is carried by each receipt. */
-export function projectCampaignStage(content, level) {
+export function projectCampaignStage(content, level, {scope='campaign',endless=false}={}) {
   const rewards={};
   const rows=level.rows.map(row=>({z:row.z,cells:row.cells.map(c=>({
     x0:c.x0,x1:c.x1,op:c.op,value:c.v,
@@ -42,13 +42,13 @@ export function projectCampaignStage(content, level) {
   const objects=level.props.map(p=>{
     const loc={x:(p.x0+p.x1)/2,z:p.z,hp:p.hp};
     if (p.kind==='crate'||p.kind==='cage') {
-      if (!p.reward||!['men','unit','coin','gun','lucky'].includes(p.reward.type))
+      if (!p.reward||!['men','unit','coin','gun','lucky',...(endless?['fx','gunlv']:[])].includes(p.reward.type))
         throw new TypeError('Unsupported campaign supply on prop '+p.id);
       if (p.reward.type==='unit') get(content,'bspecial','bspecial:'+p.reward.k);
-      const rewardKey='campaign:prop:'+p.id;
+      const rewardKey=scope+':prop:'+p.id;
       if (Object.hasOwn(rewards,rewardKey)) throw new TypeError('Duplicate campaign prop '+p.id);
       const {type,v,k,size}=p.reward;
-      rewards[rewardKey]=type==='unit'?{type,k}:type==='lucky'?{type,size}:type==='gun'?{type}:{type,v};
+      rewards[rewardKey]=endless?{...p.reward,...(p.lg?{group:p.lg}:{}),...(p.treasure?{treasure:true}:{})}:type==='unit'?{type,k}:type==='lucky'?{type,size}:type==='gun'?{type}:{type,v};
       return {...loc,def:'bprop:reward-crate',rewardKey,...(p.lg?{group:'campaign:lucky:'+p.lg}:{})};
     }
     if (!props.has(p.kind)) throw new TypeError('Unmapped campaign prop '+p.kind);

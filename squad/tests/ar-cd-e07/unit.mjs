@@ -212,3 +212,36 @@ test('E07 B3: actual BR boss opens an atomic offer; save, reroll, choice and roa
   assert.equal(r.mode().ledger.length,1);
   assert.equal(r.choose(0),false);
 });
+test('E07 product: real G02 generated road, boss, exact existing offer, reload and next segment',async()=>{
+  const {newEndless}=await import('../../assets/core.js');
+  const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');
+  const {campaignBotInput}=await import('../../assets/battle/campaign-view.js');
+  const screen=newEndless({seed:531,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost']});
+  const p=makeEndlessProduct({content,screen,runId:'real-g02'});
+  for(let i=0;i<5000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
+  assert.equal(p.facts().phase,'offer',JSON.stringify(p.facts()));
+  assert.equal(p.screen.endless.bosses,1);
+  assert.equal(p.screen.bossLedger.length,1);
+  assert.ok(p.screen.endless.offer.length>=2);
+  const restored=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(p.checkpoint())),runId:'real-g02'});
+  assert.deepEqual(restored.screen.endless.offer,p.screen.endless.offer);
+  assert.equal(restored.reroll(),true);
+  assert.equal(restored.choose(0),true);
+  assert.equal(restored.screen.endless.seg,2);
+  assert.equal(restored.screen.bossLedger.length,1);
+  assert.equal(restored.facts().phase,'run');
+  const before=restored.view().squad.z;
+  for(let i=0;i<120;i++)restored.step(campaignBotInput(restored.screen));
+  assert.ok(restored.view().squad.z>before);
+});
+test('E07 settlement receipts survive a later distinct run and save normalization',async()=>{
+  const {normalize,rememberRunSettlement,runWasSettled}=await import('../../assets/store.js');
+  const d=normalize({});
+  assert.equal(rememberRunSettlement(d,'run-older'),true);
+  assert.equal(rememberRunSettlement(d,'run-newer'),true);
+  const r=normalize(JSON.parse(JSON.stringify(d)));
+  assert.equal(r.lastRunId,'run-newer');
+  assert.ok(runWasSettled(r,'run-older'));
+  assert.equal(rememberRunSettlement(r,'run-older'),false);
+  assert.equal(rememberRunSettlement(r,'run-distinct'),true);
+});

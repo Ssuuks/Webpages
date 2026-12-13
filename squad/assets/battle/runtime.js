@@ -26,12 +26,13 @@ export const MAX_DEFERRED = 256;
 const PHASES = ['run', 'arena', 'offer', 'won', 'lost', 'aborted'];
 const TERMINAL = new Set(['won', 'lost', 'aborted']);
 const FACT_ORDER = ['rewardEarned', 'arenaEnter', 'segmentEnd', 'bossDown', 'offerOpen'];
-const REWARD_COMMANDS = new Set(['grantTroops', 'setWeapon', 'setMods', 'addSpecial', 'levelSpecial']);
+const REWARD_COMMANDS = new Set(['retireTroops','grantTroops', 'setWeapon', 'setMods', 'addSpecial', 'levelSpecial']);
 /** Event types whose source is attributed through registry/tombstone (§6.5). */
 const ATTRIBUTED = new Set(['damage', 'heal', 'kill', 'port']);
 const COMMANDS = {
   choose: ['offer'], grantTroops: ['run', 'arena', 'offer'], setWeapon: ['run', 'arena', 'offer'], addSpecial: ['run', 'arena', 'offer'],
-  beginSegment: ['run', 'offer'], enterArena: ['run', 'offer'], abort: ['run', 'arena', 'offer'], openOffer: ['run', 'arena'],
+  retireTroops:['run','arena','offer'],
+  beginSegment: ['run', 'offer', 'arena'], enterArena: ['run', 'offer'], abort: ['run', 'arena', 'offer'], openOffer: ['run', 'arena'],
   setMods: ['run', 'arena', 'offer'], levelSpecial: ['run', 'arena', 'offer'], claimReward: ['run', 'arena', 'offer'],
   // E05-B/C Runtime boundaries only (§8): setFront{hold} is the defence front input (G03 owns the defence policy);
   // reroll{offerId, choices} replaces the open offer's choices with the typed commands a mode policy returned (G02 owns
@@ -579,12 +580,17 @@ function runtime(cfg, content, st0, l20, ports) {
     const o = S.st.mode.offer;
     if (!o || o.id !== cmd.offerId) reject('unknown-offer');
     if (!Number.isSafeInteger(cmd.pick) || cmd.pick < 0 || cmd.pick >= o.choices.length) reject('bad-pick');
-    return [...clone(o.choices[cmd.pick]), { kind: 'closeOffer' }];
+    const planned=ports.planChoice?.(cmd.offerId,cmd.pick);
+    if (planned === undefined) return [...clone(o.choices[cmd.pick]), {kind:'closeOffer'}];
+    if (!Array.isArray(planned.commands)||planned.commands.length>64||
+        planned.commands.some(c=>!c||!Object.hasOwn(COMMANDS,c.kind)||['choose','openOffer','abort','reroll'].includes(c.kind))) reject('bad-mode-choice');
+    if (planned.followup&&planned.commands.some(c=>c.kind==='beginSegment'||c.kind==='enterArena')) reject('bad-followup-choice');
+    return [...clone(planned.commands),...(planned.followup?[{kind:'advanceOffer',...clone(planned.followup)}]:[{kind:'closeOffer'}])];
   }
   function precheck(cmd) {
-    if (!cmd || typeof cmd !== 'object' || typeof cmd.kind !== 'string' || (!Object.hasOwn(COMMANDS, cmd.kind) && cmd.kind !== 'closeOffer')) reject('unknown-command');
+    if (!cmd || typeof cmd !== 'object' || typeof cmd.kind !== 'string' || (!Object.hasOwn(COMMANDS, cmd.kind) && !['advanceOffer','closeOffer'].includes(cmd.kind))) reject('unknown-command');
     if (TERMINAL.has(S.st.clock.phase)) reject('terminal');
-    if (cmd.kind !== 'closeOffer' && !COMMANDS[cmd.kind].includes(S.st.clock.phase)) reject(COMMANDS[cmd.kind].length ? 'phase' : 'unsupported-e05');
+    if (!['advanceOffer','closeOffer'].includes(cmd.kind) && !COMMANDS[cmd.kind].includes(S.st.clock.phase)) reject(COMMANDS[cmd.kind].length ? 'phase' : 'unsupported-e05');
   }
   function apply(cmd) {
     precheck(cmd);
@@ -602,6 +608,11 @@ function runtime(cfg, content, st0, l20, ports) {
       case 'grantTroops':
         if (!Number.isSafeInteger(cmd.n) || cmd.n < 0) reject('bad-n');
         BS.applyGain(sq, cmd.n, typeof cmd.why === 'string' ? cmd.why : 'command', sqDef, pipe()); return;
+      case 'retireTroops': {
+        if(cfg.mode.kind!=='endless'||!Number.isSafeInteger(cmd.n)||cmd.n<1||cmd.n>=sq.n)reject('bad-retirement');
+        BS.retireTroops(sq,cmd.n);
+        BA.sync(ctx);return;
+      }
       case 'addSpecial': acquire(cmd.special); return;
       case 'levelSpecial': {
         const d = defOf(content, cmd.special, 'bspecial'), have = sq.sp.find(x => x.kind === cmd.special);
@@ -652,6 +663,7 @@ function runtime(cfg, content, st0, l20, ports) {
         // config.stage (z is absolute road z; dormant lists restart) and returns the run to 'run' (from an offer: back).
         let stage = null;
         if (cmd.kind === 'beginSegment') {
+          if(st.clock.phase==='arena'&&!st.foes.boss?.down)reject('boss-still-alive');
           if (cmd.stage === undefined) reject('stage-required');
           stage = clone(admitStage(cmd.stage, content, 'beginSegment.stage'));
           windowCheck(stage);
@@ -674,11 +686,14 @@ function runtime(cfg, content, st0, l20, ports) {
         }
         return;
       }
+      case 'advanceOffer':
       case 'openOffer':
+        if(cmd.kind==='advanceOffer'&&st.clock.phase!=='offer')reject('phase');
         if (typeof cmd.offerId !== 'string' || !Array.isArray(cmd.choices) || !cmd.choices.length || !cmd.choices.every(Array.isArray)) reject('bad-offer');
         for (const ch of cmd.choices) for (const x of ch) if (!x || !Object.hasOwn(COMMANDS, x.kind) || ['choose', 'openOffer', 'abort', 'reroll'].includes(x.kind)) reject('bad-offer-choice');
         st.mode.offer = { id: cmd.offerId, choices: clone(cmd.choices) };
-        st.mode.back = st.clock.phase; st.clock.phase = 'offer';
+        if(cmd.kind==='openOffer')st.mode.back=st.clock.phase;
+        st.clock.phase='offer';
         pendingNew.push({ kind: 'offerOpen', id: cmd.offerId });
         return;
       case 'setFront':
@@ -732,7 +747,7 @@ function runtime(cfg, content, st0, l20, ports) {
   // ---------- queries ----------
   function facts_() {
     const st = S.st, b = st.foes.boss, be = b && S.l2.entity(b.l2);
-    return deepFreeze({ tick: st.clock.tick, phase: st.clock.phase, epoch: st.clock.epoch, n: st.squad.n, specials: st.squad.sp.length,
+    return deepFreeze({ tick: st.clock.tick, phase: st.clock.phase, epoch: st.clock.epoch, n: st.squad.n, specials: st.squad.sp.length,hookRejected:st.diagnostics.hookRejected,
       boss: b ? { def: b.def, phase: b.phase, down: b.down, hp: be ? be.hp / be.maxHp : 0 } : null, offer: st.mode.offer ? st.mode.offer.id : null,
       hero: st.forces.hero ? { charge: st.forces.hero.charge, ready: BA.ready(st.forces.hero, ctx.kit(st.forces.hero.def)) } : null });
   }
@@ -757,11 +772,12 @@ function runtime(cfg, content, st0, l20, ports) {
     step: guard(step),
     command: guard(cmd => {
       if (S.l2.drainEvents().length) fault('events at a command boundary');
-      if (cmd?.kind === 'openOffer' || cmd?.kind === 'closeOffer') return { ok: false, reason: 'hook-only', index: 0 };
+      if (['openOffer','advanceOffer','closeOffer'].includes(cmd?.kind)) return { ok: false, reason: 'hook-only', index: 0 };
       try { precheck(cmd); } catch (e) { if (e instanceof Reject) return { ok: false, reason: e.reason, index: 0 }; throw e; }
       cues = [];
       return transact([cmd], 'command');
     }),
+    activeModifiers:()=>deepFreeze(clone(S.st.mods)),
     view: () => buildView(S.st, S.l2, content),
     cues: () => freezeCues(cues),
     facts: () => facts_(),
@@ -824,7 +840,7 @@ function runtime(cfg, content, st0, l20, ports) {
     need(sq.n === sqDef.start + tot.gained + tot.healed - tot.lost, 'squad.ledger', 'N differs from start + gained + healed - lost');
     need(sq.recoveryByCause && typeof sq.recoveryByCause === 'object' && !Array.isArray(sq.recoveryByCause), 'squad.recoveryByCause', 'cause ledger');
     for (const [cause, n] of Object.entries(sq.recoveryByCause)) int(n, 1, sq.ledger.byCause[cause]?.lost ?? 0, 'squad.recoveryByCause.' + cause);
-    need(BS.recoverable(sq) === tot.lost - (sq.ledger.byCause.gate?.lost ?? 0) - tot.healed, 'squad.recoveryByCause', 'combat loss ledger does not close');
+    need(BS.recoverable(sq) === tot.lost - (sq.ledger.byCause.gate?.lost ?? 0) - (sq.ledger.byCause.settled?.lost??0) - tot.healed, 'squad.recoveryByCause', 'combat loss ledger does not close');
     need(sq.pool === BS.recoverable(sq, sqDef.pool?.exclude), 'squad.pool', 'derived ordinary heal subtotal');
     need(sq.sp.length <= cfg.loadout.specialCap, 'squad.sp', 'exceeds specialCap');
     int(sq.nextOrder, 1, Number.MAX_SAFE_INTEGER, 'squad.nextOrder');

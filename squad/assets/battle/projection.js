@@ -51,6 +51,7 @@ export function buildView(st, l2, content) {
       return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed}]:[];
     }),
     losses:Object.fromEntries(Object.entries(sq.ledger.byCause).map(([k,x])=>[k,x.lost])),
+    kills:Object.values(st.stats.kills).reduce((sum,row)=>sum+Object.entries(row).reduce((n,[id,count])=>n+(id.startsWith('bfoe:')?count:0),0),0),
     ledger:{lost:sq.ledger.lost,healed:sq.ledger.healed,gained:sq.ledger.gained},
     rewards:(st.stats.rewards??[]).map(x=>({...x})),
     bodies,
