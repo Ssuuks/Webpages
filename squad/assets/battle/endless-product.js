@@ -1,7 +1,7 @@
 // Existing G02 generation and rules, applied to detached candidates. BR never steps
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
-  segInfo,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
+  segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
 import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
@@ -22,7 +22,12 @@ const offerOf=(s,id)=>s.endless.offer?.length?{id,options:s.endless.offer.map(ca
 const source = s=>({...s,seed:s.rs,fires:s.flames?.filter(x=>x.road)});
 const arenaOf=s=>({kind:'enterArena',boss:'bboss:'+biomeOf(s.L).id,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk});
 
-function stageOf(content,s){return projectCampaignStage(content,source(s),{scope:'endless:'+s.endless.seg,endless:true});}
+function stageOf(content,s){
+  const out=projectCampaignStage(content,source(s),{scope:'endless:'+s.endless.seg,endless:true});
+  // Segment 1 has no generator floor; use the actual BR segment-start reference instead.
+  const floor=segFloor(s.endless.seg);if(floor)out.stage.recoveryFloor=floor;
+  return out;
+}
 function player(s,view){
   s.squad={...s.squad,n:view.n,peak:view.peak,x:view.squad.x,z:view.squad.z,vx:view.squad.vx,pool:view.squad.pool,
     sp:view.squad.specials.map(x=>({id:x.order,k:tail(x.kind),lv:x.lv,cd:0}))};

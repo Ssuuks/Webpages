@@ -83,3 +83,29 @@ test('G02 multi-seed king policy: relic offer, mutation, reroll, choice and segm
     assert.equal(a.endless.seg,7);assert.equal(a.endless.relics.length,1);assert.equal(a.endless.n0,a.squad.n);
   }
 });
+
+// G02-FUT-REVIVE: approved relative rule, old fixed target remains supported.
+test('G02 typed recovery basis, threshold, target/add/deficit, cap and ledger',async()=>{
+  const {createSquad,recoveryTarget,applyLossUnit,applyGate,applyGain,beginRecoverySegment}=await import('../../assets/battle/squad.js');
+  const {createRng}=await import('../../assets/kernel/rng.js');
+  const def={start:100,nMax:1000,death:{minLoss:1,frac:1,chance:0},pool:{exclude:[]}};
+  const sq=createSquad(def),rng=createRng(1),mods=[];
+  const pipe={tick:1,recoveryFloor:200,at:k=>k==='loss.revive'?mods:[],use:i=>i.uses--,absorb:(_,n)=>n,onLoss:()=>{}};
+  applyGain(sq,400,'test',def,pipe);beginRecoverySegment(sq);applyGain(sq,200,'test',def,pipe);
+  assert.equal(sq.segmentStart,500);assert.equal(sq.segmentPeak,700);
+  const loss=n=>applyLossUnit(sq,{amount:n,cause:'foe',threat:'normal',role:'enemy',unitKey:'test'},def,rng,pipe);
+  const fixed={e:{below:200},v:300},relative={e:{basis:'segmentFloor',below:0},v:1};
+  const transfusion={e:{basis:'segmentStart',method:'deficit',threshold:{basis:'segmentStart',ratio:.5,comparison:'lt'},minTroops:1,allowReinforcement:false},v:.3,inst:{uses:1}};
+  loss(450);assert.equal(sq.n,250);assert.equal(recoveryTarget(sq,def,pipe,transfusion),250); // strict threshold
+  assert.equal(recoveryTarget(sq,def,pipe,{e:{basis:'runStart',method:'add',below:300},v:.5}),300);
+  assert.equal(recoveryTarget(sq,def,pipe,{e:{basis:'segmentPeak',below:300},v:.5}),350);
+  assert.equal(recoveryTarget(sq,def,pipe,{e:{basis:'current',method:'add',below:300},v:10}),1000);
+  mods.push(transfusion);pipe.tick++;assert.equal(loss(1).revived,75);assert.equal(sq.n,324);assert.equal(transfusion.inst.uses,0);
+  assert.equal(sq.ledger.healed,75);assert.equal(sq.recoveryByCause.foe,376);
+  mods.length=0;mods.push({...relative,inst:{uses:1}},{...fixed,inst:{uses:1}});pipe.tick++;
+  assert.equal(loss(1000).revived,200);assert.equal(mods[1].inst.uses,1);assert.equal(sq.n,200);
+  assert.equal(sq.segmentPeak,700);assert.equal(sq.ledger.healed,275);
+  assert.equal(recoveryTarget(sq,def,pipe,{e:{below:200},v:300}),300);
+  // No new gate revival rule: a lethal arithmetic gate bypasses combat loss pipeline as before.
+  applyGate(sq,'add',-1000,def,pipe);assert.equal(sq.wiped,true);
+});

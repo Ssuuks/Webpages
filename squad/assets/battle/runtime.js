@@ -17,7 +17,7 @@ import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
 
-export const BATTLE_STATE_VERSION = 4;
+export const BATTLE_STATE_VERSION = 5;
 /** Follow-up rounds per tick after C3 (§5 R8, provisional). Remaining follow-ups go to deferred[]. */
 export const FOLLOW_MAX = 4;
 /** Event activations per tick (deferred at R6a + follow-up rounds; §6.13 budget, provisional). */
@@ -139,7 +139,7 @@ function admitArenaShapes(s, content, field, z, fd) {
 /** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
 function admitStage(s, content, f) {
   if (!s || typeof s !== 'object') bad(f, 'object required');
-  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ', 'walls', 'pads', 'winds', 'zones'].includes(k)) bad(f + '.' + k, 'unknown');
+  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ', 'walls', 'pads', 'winds', 'zones', 'recoveryFloor'].includes(k)) bad(f + '.' + k, 'unknown');
   if (!(s.speed >= 0) || !Number.isFinite(s.speed)) bad(f + '.speed', 'nonnegative');
   const sorted = (list, g) => { if (!Array.isArray(list)) bad(g, 'array'); list.forEach((x, i) => { if (!x || !Number.isFinite(x.z) || (i && x.z < list[i - 1].z)) bad(g, 'sorted by z'); }); };
   sorted(s.rows, f + '.rows'); sorted(s.foes, f + '.foes'); sorted(s.props, f + '.props');
@@ -173,6 +173,7 @@ function admitStage(s, content, f) {
   for (const x of s.props) { admitEncounter(x, f + '.props'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
+  if(s.recoveryFloor!==undefined&&(!Number.isSafeInteger(s.recoveryFloor)||s.recoveryFloor<1))bad(f+'.recoveryFloor','positive integer');
   admitStageShapes(s,content,f);
   return s;
 }
@@ -191,6 +192,7 @@ function admitConfig(c, content) {
   if (!Number.isSafeInteger(sq.start) || !Number.isSafeInteger(sq.nMax) || sq.start < 1 || sq.start > sq.nMax) bad('config.initial', 'troops and cap');
   defOf(content, sq.weapon, 'bweapon');
   const s = admitStage(c.stage, content, 'config.stage');
+  if(s.recoveryFloor>sq.nMax)bad('config.stage.recoveryFloor','exceeds troop cap');
   admitInitialShapes(s,content,'config.stage',0);
   const m = c.mode;
   if (!m || !['boss', 'distance', 'none'].includes(m.win) || (m.win === 'distance' && !Number.isFinite(m.endZ))) bad('config.mode', 'win boss|distance(endZ)|none');
@@ -363,7 +365,7 @@ function runtime(cfg, content, st0, l20, ports) {
     }
   }
   /** BS stage pipe: contributions + BD loss links (§7.1 stages 4/5). */
-  const pipe = () => ({ at: contributions, use: useMod, tick: S.st.clock.tick, absorb: (u, k) => BD.absorbLoss(ctx, u, k), onLoss: () => {} });
+  const pipe = () => ({ at: contributions, use: useMod, tick: S.st.clock.tick, recoveryFloor:ctx.stage.recoveryFloor, absorb: (u, k) => BD.absorbLoss(ctx, u, k), onLoss: () => {} });
   // ---------- kit actions (§7.2) ----------
   // A timed modifier from a cast is owned by the casting kit (src = its def id): a second cast of the same kit refreshes
   // it, another kit granting the same mod is a separate instance.
@@ -788,6 +790,8 @@ function runtime(cfg, content, st0, l20, ports) {
           if(st.clock.phase==='arena'&&!st.foes.boss?.down)reject('boss-still-alive');
           if (cmd.stage === undefined) reject('stage-required');
           stage = clone(admitStage(cmd.stage, content, 'beginSegment.stage'));
+          if(stage.recoveryFloor>sqDef.nMax)reject('recovery-floor-cap');
+          if(sq.n<1)reject('segment-empty-squad');
           admitInitialShapes(stage,content,'beginSegment.stage',sq.z,true);
           windowCheck(stage);
         } else {
@@ -802,6 +806,7 @@ function runtime(cfg, content, st0, l20, ports) {
         if (st.foes.boss && !st.foes.boss.down && S.l2.body(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
         st.foes.boss = null;
         if (stage) {
+          BS.beginRecoverySegment(sq);
           st.stats.activity.down={};
           st.field = { ...BF.createField(st.clock.t), stage }; st.foes = BE.createFoes(); st.mode.reached = false;
           if (st.clock.phase === 'offer') st.mode.back = 'run'; else st.clock.phase = 'run';
@@ -960,6 +965,8 @@ function runtime(cfg, content, st0, l20, ports) {
     int(sq.n, 0, sqDef.nMax, 'squad.n'); int(sq.peak, Math.max(sq.n, sqDef.start), sqDef.nMax, 'squad.peak'); int(sq.shapeN, 1, sqDef.nMax, 'squad.shapeN');
     int(sq.pool, 0, sq.ledger.lost, 'squad.pool'); unit(sq.lossFrac, 'squad.lossFrac'); unit(sq.healAcc, 'squad.healAcc'); unit(sq.evadeAcc, 'squad.evadeAcc');
     int(sq.reviveTick, -1, c.tick, 'squad.reviveTick');
+    int(sq.segmentStart,1,sq.peak,'squad.segmentStart');int(sq.segmentPeak,Math.max(sq.segmentStart,sq.n),sq.peak,'squad.segmentPeak');
+    if(st.field.stage===null)need(sq.segmentStart===sqDef.start&&sq.segmentPeak===sq.peak,'squad.segmentStart','initial segment references');
     need(sq.wiped === (sq.n === 0), 'squad.wiped', 'wiped iff N = 0');
     need(Math.abs(sq.x) <= EDGE && Number.isFinite(sq.vx) && sq.z >= 0, 'squad.x', 'position');
     const tot = { lost: 0, gained: 0, healed: 0 };
@@ -1040,7 +1047,7 @@ function runtime(cfg, content, st0, l20, ports) {
       }
     }
     // stage cursors (BF / BE)
-    if (st.field.stage !== null) admitStage(st.field.stage, content, 'checkpoint.field.stage');
+    if (st.field.stage !== null) {admitStage(st.field.stage, content, 'checkpoint.field.stage');need(!(st.field.stage.recoveryFloor>sqDef.nMax),'field.stage.recoveryFloor','exceeds troop cap');}
     int(st.field.row, 0, ctx.stage.rows.length, 'field.row'); int(st.field.propNext, 0, ctx.stage.props.length, 'field.propNext'); int(st.foes.next, 0, ctx.stage.foes.length, 'foes.next');
     int(st.field.gateNext, 0, ctx.stage.rows.length, 'field.gateNext'); int(st.field.zoneNext, 0, (ctx.stage.zones ?? []).length, 'field.zoneNext');
     need(Number.isFinite(st.field.t0) && st.field.t0 >= 0 && st.field.t0 <= c.t + 1e-9, 'field.t0', 'segment start time');

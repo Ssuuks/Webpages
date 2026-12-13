@@ -10,8 +10,8 @@ import { compileL2Catalog, DEFENSE_TYPES, MAX_LENGTH } from './l2/contracts.js';
 import { MAX_MAGNITUDE, createL2Session } from './l2/engine.js';
 import { ROAD, EDGE, fairWarn, hitHalf, SQUAD_DEPTH } from './geometry.js';
 
-export const BATTLE_RULES_VERSION = 10;
-export const BATTLE_SCHEMA_VERSION = 5;
+export const BATTLE_RULES_VERSION = 11;
+export const BATTLE_SCHEMA_VERSION = 6;
 /** Body shot-count tiers (CD-E03 §6.15-1): at most 12 tiers per profile, at most 12 shots per tier. */
 export const MAX_SHOT_TIERS = 12;
 export const MAX_SHOTS = 12;
@@ -32,7 +32,7 @@ export const MOD_OWNERS = Object.freeze(['kit', 'cmd', 'skill']);
  *  stage; nothing else interprets it. `value[lv-1]` is the per-level value. E05-B/C extend this table with BE/BF/BD
  *  points (owner + value range) and read them with modsAt(); no other registration path exists.
  *  loss.reduce  BS stage 1: amount *= 1 - v            loss.contact BS stage 2 (contact units only): amount *= 1 - v
- *  loss.evade   BS stage 3: each soldier blocked w.p. v  loss.revive  BS stage 6: N after the unit <= below -> N = v
+ *  loss.evade   BS stage 3: each soldier blocked w.p. v  loss.revive  BS stage 6: fixed or reference-relative recovery after a loss unit
  *  death.guard  BS stage 7 (before the special death roll): the special is kept w.p. v
  *  heal.periodic BS R5: v soldiers/s back from the pool  heal.mul BS: pool returns (port + periodic) *= v
  *  gain.mul     BS gain pipeline (not gates): amount *= v gate.reduce BS gate path: a gate loss is cut by v (separate)
@@ -117,13 +117,17 @@ const ref = namespace => ({ type: 'ref', namespace });
 const slotRow = obj({ ability: str, role: str, auto: { type: 'boolean' } });
 const bool = { type: 'boolean' };
 const perLevel = arr(num({ min: 0, max: 1e6 }), 1, 10);
+export const RECOVERY_BASES = Object.freeze(['runStart','segmentStart','segmentFloor','segmentPeak','runPeak','current','recoverable']);
 const rule = family => ({ type: 'rule', family });
 // Modifier contributions (tagged by point) and kit actions (tagged by action kind): closed families, no DSL.
 const filters = { causes: opt(arr(str, 1, 16)), except: opt(arr(str, 1, 16)), threat: opt(enm(['normal', 'heavy'])) };
 const battleRules = {
   bmodEffect: {
     'loss.reduce': { value: perLevel, ...filters }, 'loss.contact': { value: perLevel, ...filters }, 'loss.evade': { value: perLevel, ...filters },
-    'loss.revive': { value: perLevel, below: opt(num({ count: true, min: 0 })) }, 'death.guard': { value: perLevel, ...filters },
+    'loss.revive': { value: perLevel, below: opt(num({ count: true, min: 0 })),
+      basis: opt(enm(RECOVERY_BASES)), method: opt(enm(['target','add','deficit'])),
+      threshold: opt(obj({basis:enm(RECOVERY_BASES),ratio:num({min:0,max:10}),comparison:enm(['lt','lte'])})),
+      minTroops: opt(num({count:true,min:0})), allowReinforcement:opt(bool) }, 'death.guard': { value: perLevel, ...filters },
     'heal.periodic': { value: perLevel }, 'heal.mul': { value: perLevel }, 'gain.mul': { value: perLevel, causes: opt(arr(str, 1, 16)) },
     'gate.reduce': { value: perLevel }, 'move.mul': { value: perLevel, terrain: opt(enm(['pad', 'offPad'])) },
     'attack.mul': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
@@ -173,9 +177,15 @@ function semanticMod(m, { fail }) {
     const p = MOD_POINTS[e.kind], len = e.kind === 'attack.rider' ? e.ids.length : e.value?.length;
     if (e.targetIds && new Set(e.targetIds).size !== e.targetIds.length) fail('effects.' + i + '.targetIds', 'COMBINATION', 'duplicate target definition ID');
     if (e.kind !== 'attack.profile' && len !== m.maxLv) fail('effects.' + i, 'RANGE', 'one value per level (maxLv ' + m.maxLv + ')');
-    for (const v of e.value ?? []) if (v < p.min || v > p.max) fail('effects.' + i + '.value', 'RANGE', e.kind + ' value in [' + p.min + ', ' + p.max + ']');
-    // A revive sets N to a whole number of soldiers (troops are integers everywhere, V1-06).
-    if (e.kind === 'loss.revive') for (const v of e.value) if (!Number.isInteger(v)) fail('effects.' + i + '.value', 'RANGE', 'loss.revive value is a whole number of soldiers');
+    if (e.kind === 'loss.revive') {
+      const method=e.method??'target';
+      if(e.threshold && e.below!==undefined)fail('effects.'+i,'COMBINATION','one recovery threshold');
+      if(method==='deficit'&&!e.basis)fail('effects.'+i,'COMBINATION','deficit recovery requires a reference basis');
+      for(const v of e.value) {
+        if(e.basis ? !(v>0&&v<=(method==='deficit'?1:10)) : !Number.isInteger(v)||v<1||v>p.max)
+          fail('effects.'+i+'.value','RANGE','recovery requires positive bounded ratio or whole fixed troops');
+      }
+    } else for (const v of e.value ?? []) if (v < p.min || v > p.max) fail('effects.' + i + '.value', 'RANGE', e.kind + ' value in [' + p.min + ', ' + p.max + ']');
   });
 }
 function semanticKit(k, { fail }) {

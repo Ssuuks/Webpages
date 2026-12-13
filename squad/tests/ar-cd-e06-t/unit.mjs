@@ -350,12 +350,12 @@ test('E06-B4 production boots are exclusive on lane and off lane; restore and no
  assert.ok(lane.state().squad.x>0);assert.equal(r.digest(),lane.digest());
 });
 
-test('E06-B3 fixed recovery executes once, closes real pools and does not reissue on restore/arena',()=>{
+test('G02 approved relative recovery executes once, closes real pools and does not reissue on restore/arena',()=>{
  const hazards={...stageEmpty,zones:[{def:'bzone:fire',x0:-2,x1:2,z0:-1,z1:2}]};
  for(const [id,start,until,to] of [
-   ['supply:revive',0,1000,20],['spevo2:medic',0,1000,10],['enh:medic.legend',10,1000,15],
+   ['supply:revive',0,1000,40],['spevo2:medic',0,1000,20],['enh:medic.legend',10,1000,null],
  ]) {
-  const b=make({stage:hazards,start});
+  const b=make({stage:{...hazards,recoveryFloor:40},start});
   const p=planScopedBattleSupply({segment:1,eligible:[id]});
   assert.ok(b.command(p.command).ok);
   let restored;
@@ -363,7 +363,10 @@ test('E06-B3 fixed recovery executes once, closes real pools and does not reissu
    b.step({dir:0});
    const applied=b.cues().find(c=>c.kind==='loss'&&c.revived);
    if(!applied)continue;
-   assert.equal(b.state().squad.n,to,id);
+   const sq=b.state().squad;
+   const nBeforeRecovery=sq.n-applied.revived;
+   const want=to??(nBeforeRecovery+Math.round((sq.segmentStart-nBeforeRecovery)*.3));
+   assert.equal(sq.n,want,id);
    const ledger=b.state().squad.ledger;
    assert.ok(ledger.healed>0);assert.ok(ledger.healed<=ledger.lost);
    restored=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
@@ -406,8 +409,8 @@ test('E06 approved alternatives have bound content and replacement display descr
  assert.match(productContentDescriptions['relic:boots'],/25%.*50%/);
  assert.match(productContentDescriptions['relic:resonator'],/12%.*30%.*0.6초/);
  assert.match(productContentDescriptions['enh:flame.legend'],/15%.*지대 밖/);
- assert.match(productContentDescriptions['supply:revive'],/출격당 1회.*20명/);
- assert.match(productContentDescriptions['spevo2:medic'],/구간당 1회.*10명/);
+ assert.match(productContentDescriptions['supply:revive'],/출격당 1회.*100%/);
+ assert.match(productContentDescriptions['spevo2:medic'],/구간당 1회.*50%/);
 });
 
 test('E06-C production guard on heavy loss: first three protected, then no extra draw or troop sacrifice',()=>{
