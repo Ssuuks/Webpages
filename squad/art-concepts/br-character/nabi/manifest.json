@@ -21,9 +21,9 @@
   "adoption": {
     "status": "ADOPTED",
     "date": "2026-12-13",
-    "revision": "v07",
-    "userDecision": "07 메인, 15 사고나 위기상황용 백업",
-    "superseded": "v05 보존"
+    "revision": "v15",
+    "userDecision": "2026-12-13 최신 사용자 정정: #354에 올라간 노출 강화 시안을 메인으로 사용. 등록 이미지 대조상 V15.",
+    "superseded": "v05 보존, v07 대안/백업 보존"
   },
   "sourceOriginal": {
     "filename": "버건디 스카프의 야전 코트.png",
@@ -78,9 +78,9 @@
     },
     {
       "subjectId": "nabi",
-      "role": "representative-fullbody",
+      "role": "representative-fullbody-alternative",
       "file": "nabi-fullbody-v07.webp",
-      "status": "ADOPTED",
+      "status": "BACKUP",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -95,9 +95,9 @@
     },
     {
       "subjectId": "nabi",
-      "role": "crisis-reference",
+      "role": "representative-fullbody",
       "file": "nabi-fullbody-v15.webp",
-      "status": "BACKUP",
+      "status": "ADOPTED",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -112,7 +112,7 @@
     }
   ],
   "review": {
-    "visual": "v05 사용자 채택. 기존 초상·경계/벤치 행동 원화 및 소형 도트와 비교, 얼굴·헤어·리본·직업 일관성 유지. 상의 디테일 완화 및 목도리 크기 절충.",
+    "visual": "V05/V07 채택 이력 보존. 현재 V15 대표 채택, 얼굴·헤어·리본·롱코트·저격총 유지, 찢어진 차콜 이너와 목도리 형태는 V15 원화 기준.",
     "technical": "WebP 디코딩, 차원, SHA-256/Git blob SHA 확인. 제품 미적용 및 표시 규격 미검증."
   },
   "pixelFeatures": [
@@ -159,7 +159,19 @@
       }
     },
     "productApplied": false,
-    "review": "V07 색감 개선 및 양발 자세, 기존 v02 초상 정합. V15 위기 상황 예비 참조만.",
-    "technical": "PNG/WebP RGB 디코딩, 크기, SHA-256 및 Git blob 일치; 제품 표시 미검증, REQUESTED 유지."
+    "review": "V15를 대표 전신으로 정정. V07은 기존 대표 이력/대안 보존. V02 초상은 얼굴·헤어 참조 및 현 기존 기본 초상 유지, 이너/목도리 차이는 U02 기술 납품에서 정합 확인.",
+    "technical": "PNG/WebP RGB 디코딩, 크기, SHA-256 및 Git blob 일치; 제품 표시 미검증, REQUESTED 유지.",
+    "adoptionCorrection": {
+      "date": "2026-12-13",
+      "previousAdoption": {
+        "status": "ADOPTED",
+        "date": "2026-12-13",
+        "revision": "v07",
+        "userDecision": "07 메인, 15 사고나 위기상황용 백업",
+        "superseded": "v05 보존"
+      },
+      "revision": "v15",
+      "reason": "최신 사용자 정정. 기존 V15 위기 전용 분류 해제; 기존 원화/제품/서사 미변경."
+    }
   }
 }
