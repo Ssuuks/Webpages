@@ -286,6 +286,7 @@ function runtime(cfg, content, st0, l20, ports) {
     drop: l2id => { S.l2.remove(l2id); tomb(l2id); },
     cue: c => cues.push(c),
     at: point => contributions(point),
+    get assemblyRevision() { modIndex(); return modRevision; },
     kitAction: (a, k, d, durationMul) => kitAction(a, k, d, durationMul),
     fieldCheck: a => BF.fieldAction(ctx, a, true),
   };
@@ -300,11 +301,14 @@ function runtime(cfg, content, st0, l20, ports) {
   // Derived index only: ordering keys and effect definitions never change.
   // Rebuild on replacement (including rollback/restore) or push; read live
   // level/timer/use values on each call. No checkpoint or RNG changes.
-  let modArray=null,modCount=-1,orderedMods=[],effectsByPoint=new Map();
+  let modArray=null,modCount=-1,modRevision=0,orderedMods=[],effectsByPoint=new Map();
+  const pointCache=new Map(), noContributors=Object.freeze([]);
+  function modValuesChanged(){modRevision++;pointCache.clear();}
+  function setModLevel(inst,lv){if(inst.lv!==lv){inst.lv=lv;modValuesChanged();}}
   function modIndex(){
     const src=S.st.mods;
     if(src===modArray&&src.length===modCount)return;
-    modArray=src;modCount=src.length;
+    modArray=src;modCount=src.length;modValuesChanged();
     orderedMods=[...src].sort((a,b)=>content.modOrder[a.mod]-content.modOrder[b.mod]||ownerIx(a.owner)-ownerIx(b.owner)||srcCmp(a,b));
     effectsByPoint=new Map();
     for(const inst of orderedMods)for(const e of modDef(inst.mod).effects){
@@ -317,8 +321,14 @@ function runtime(cfg, content, st0, l20, ports) {
   /** Contributions of a point in the fixed order: bmod declaration order, owner order, source id, then effect order. */
   function contributions(point) {
     modIndex();
+    const effects=effectsByPoint.get(point);
+    if(!effects)return noContributors;
+    // Terrain is evaluated against the live squad position; all other points
+    // depend only on indexed modifier levels, not their remaining time/uses.
+    const cacheable=point!=='move.mul', cached=cacheable&&pointCache.get(point);
+    if(cached)return cached;
     const out = [];
-    for (const {inst,e} of effectsByPoint.get(point)??[]) {
+    for (const {inst,e} of effects) {
       if (point === 'move.mul' && e.terrain !== undefined && BF.onPad(ctx) !== (e.terrain === 'pad')) continue;
       let v = e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1];
       // Only original numeric support contributions are amplified, once. Never recurse or amplify the amplifier itself.
@@ -328,6 +338,7 @@ function runtime(cfg, content, st0, l20, ports) {
       }
       out.push({ inst, e, v });
     }
+    if(cacheable)pointCache.set(point,out);
     return out;
   }
   /** A count-limited contribution fired: one use; the instance ends at zero. */
@@ -338,7 +349,7 @@ function runtime(cfg, content, st0, l20, ports) {
   function upsertMod(mod, owner, src, lv, left, uses) {
     const cur = findMod(mod, owner, src);
     // The SAME source re-granting refreshes its timer and count and keeps the higher level; other sources are untouched.
-    if (cur) { cur.lv = Math.max(cur.lv, lv); cur.left = left; cur.uses = uses; return cur; }
+    if (cur) { setModLevel(cur,Math.max(cur.lv,lv)); cur.left = left; cur.uses = uses; return cur; }
     const inst = { mod, owner, src, lv, left, uses };
     S.st.mods.push(inst);
     return inst;
@@ -750,7 +761,7 @@ function runtime(cfg, content, st0, l20, ports) {
           shape(x, ['mod', 'src', 'lv']);
           const m = mine(x);
           if (!lvOk(x.mod, x.lv)) reject('bad-level');
-          m.lv = x.lv;
+          setModLevel(m,x.lv);
         }
         BA.sync(ctx); return;
       }

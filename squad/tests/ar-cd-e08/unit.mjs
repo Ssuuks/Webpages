@@ -205,7 +205,7 @@ test('E08 D02: narrow L2 body query preserves effective fields, ordering and sna
   const content=await createProductBattleContent();
   const config={runId:'e08-read-parity',seed:81520,squad:'bsquad:main',initial:{troops:300},
     mode:{win:'none'},stage:{speed:8,rows:[],window:{ahead:120,back:14},
-      foes:[{def:'bfoe:grunt',x:0,z:10,hp:1e5},{def:'bfoe:archer',x:2,z:15,hp:1e5}],
+      foes:[{def:'bfoe:grunt',x:0,z:10,hp:1e5},{def:'bfoe:spit',x:2,z:15,hp:1e5}],
       props:[{def:'bprop:wall',x:3,z:30,hp:1e5}]},loadout:{specials:[],specialCap:0,facilities:[]}};
   const b=createBattle({content,config});
   const verify=bt=>{
@@ -235,4 +235,30 @@ test('E08 D02: narrow L2 body query preserves effective fields, ordering and sna
   assert.deepEqual(restored.view(),b.view());
   for(let i=0;i<30;i++){b.step({dir:0,skill:false});restored.step({dir:0,skill:false});}
   assert.equal(restored.digest(),b.digest());
+});
+
+test('E08 D02: assembly reuse follows level, expiry, removal and transactional rollback',async()=>{
+  const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
+  const {createProductBattleContent,ENDLESS_WEAPON_RANK}=await import('../../assets/battle/product.js');
+  const content=await createProductBattleContent();
+  const config={runId:'e08-assembly-cache',seed:81520,squad:'bsquad:main',initial:{troops:300},
+    mode:{win:'none'},stage:{speed:0,rows:[],foes:[],props:[],window:{ahead:120,back:14}},
+    loadout:{specials:[],specialCap:0,facilities:[]}};
+  const bt=createBattle({content,config});
+  const atk=b=>b.state().forces.body.atk;
+  const initial=atk(bt), mod=ENDLESS_WEAPON_RANK, src='test:rank';
+  assert.ok(bt.command({kind:'setMods',add:[{mod,src,lv:1,duration:.1}]}).ok);
+  const first=atk(bt);assert.ok(first>initial);
+  bt.step({dir:0,skill:false});assert.equal(atk(bt),first);
+  assert.ok(bt.command({kind:'setMods',levels:[{mod,src,lv:2}]}).ok);
+  const second=atk(bt);assert.ok(second>first);
+  const hash=bt.digest();
+  assert.equal(bt.command({kind:'setMods',remove:[{mod,src}],levels:[{mod,src,lv:1}]}).ok,false);
+  assert.equal(bt.digest(),hash);assert.equal(atk(bt),second);
+  const restored=restoreBattle({checkpoint:bt.checkpoint(),content});
+  for(let i=0;i<12;i++){bt.step({dir:0});restored.step({dir:0});}
+  assert.equal(atk(bt),initial);assert.equal(restored.digest(),bt.digest());
+  assert.ok(bt.command({kind:'setMods',add:[{mod,src,lv:1}]}).ok);
+  assert.ok(bt.command({kind:'setMods',remove:[{mod,src}]}).ok);
+  assert.equal(atk(bt),initial);
 });
