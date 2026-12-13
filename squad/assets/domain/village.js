@@ -171,7 +171,7 @@ export function reduceVillage(state,ctx,cmd,wallet){
       case 'advance-day':
         if(!run()||!['campaign','learning','patrol','endless'].includes(cmd.mode)||
           !count(cmd.expectedDay)||cmd.expectedDay!==state.town.day)return reject('STALE_DAY');
-        if(state.town.day>=dayMax-S.SEND.days)return reject('OVERFLOW');
+        if(state.town.day>=dayMax)return reject('OVERFLOW');
         T.bumpDay(d);
         step('M03',{type:'heal-sortie'});
         D.dayDeco(d,news,n=>money(W.parts,n,'festival',{day:d.town.day}));
