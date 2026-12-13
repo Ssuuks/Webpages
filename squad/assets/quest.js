@@ -44,7 +44,7 @@ export const QUESTS = {
   32: { t: 'crate', n: 2 },
   33: { t: 'metric', key: 'walls', n: 1 }, // M05: diverse native terminal metrics
   34: { t: 'loss', causes: ['mole'] }, // M05: diverse native terminal metrics
-  35: { t: 'metric', key: 'specialUp', n: 1 }, // M05: diverse native terminal metrics
+  35: { t: 'metric', key: 'rocketCrates', n: 1 }, // M05: diverse native terminal metrics
   36: { t: 'sp', n: 3 },
   37: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
   38: { t: 'treasure', n: 1 }, // 8-E5: independent 64-pair confirmation
