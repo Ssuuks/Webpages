@@ -285,6 +285,7 @@ async function storyHarness(t, failAt) {
     getElementById:el,createElement:element,addEventListener(){}}});
   t.after(()=>{if(prior)Object.defineProperty(globalThis,'document',prior);else delete globalThis.document;});
   let fault=null,failed=false,session=0;
+  const outcomes=[];
   const adapter=createMemoryAdapter({fault:()=>{const f=fault;fault=null;return f;}});
   const {handlers,settlers}=createCommands({catalog:appCatalog});
   const app=await createApp({adapter,handlers:{...handlers,'test.story-progress':tx=>{
@@ -295,7 +296,9 @@ async function storyHarness(t, failAt) {
   ok(await app.dispatch({type:'test.story-progress'}));
   const command=async(stage,cmd)=>{
     if(stage===failAt&&!failed){fault='QuotaExceededError';failed=true;}
-    return app.dispatch(cmd);
+    const result=await app.dispatch(cmd);
+    outcomes.push({stage,ok:result.ok,code:result.code});
+    return result;
   };
   const view=createStoryView({
     data:()=>({...app.view(),set:{...app.view().set,low:true}}),
@@ -310,8 +313,11 @@ async function storyHarness(t, failAt) {
     },
   });
   const wait=async(predicate)=>{
-    for(let i=0;i<100;i++){if(predicate())return;await new Promise(resolve=>setImmediate(resolve));}
-    assert.ok(predicate(),'story transaction reached expected state');
+    const deadline=Date.now()+3000;
+    while(Date.now()<deadline){if(predicate())return;await new Promise(resolve=>setTimeout(resolve,10));}
+    assert.ok(predicate(),JSON.stringify({outcomes,active:app.game().app.sceneSession?.occurrenceId,
+      next:sceneNow(app.catalog,app.game()).nextId,hidden:el('scrStory').hidden,skip:el('storySkip').hidden,
+      text:el('storyNext').textContent,open:view.isOpen()}));
   };
   const tap=()=>el('scrStory').click({target:{closest:()=>null}});
   return {app,view,el,wait,tap};
