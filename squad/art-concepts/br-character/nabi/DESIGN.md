@@ -8,3 +8,9 @@
 - 소형 도트: 긴 민트색 머리·큰 분홍 나비 리본·긴 저격총·롱코트 색면을 우선 유지. 옷 주름과 장비 장식은 단순화 가능.
 - C1-P02 실제 발견 이전 외형 공개 금지. 이후 전투 소유·서사 공개 조건 유지. 능력·전투 ID 변경 없음.
 - 기존 assetKey `portrait.nabi.default.neutral` REQUESTED 유지. 기존 초상 자체는 대표 외형과 정합하여 재사용. 제품 크기·crop·anchor·alpha/표시 규격은 후속 검증. 신규 assetKey/asset/binding·제품 버전 변경 없음.
+
+## AP1-C03 — 2026-12-13 최종
+
+- **[V07](nabi-fullbody-v07.webp) 대표 채택**, V05 보존. 탈력계 쿨데레 × 천재 저격수. 민트·더스티 핑크, 졸린 눈·양발 자세와 롱코트 유지. 도트: 민트 머리·나비 리본·롱코트·저격총.
+- **[V15](nabi-fullbody-v15.webp) 사고·위기 상황 예비 원화**, 신규 장면 지정/슬롯 승인 아님. 기존 [V02 기본 초상](../nabi-base-v02.webp) 재사용.
+- 공개 가드, REQUESTED, 기존 인연 CG 및 제품 binding 유지. 검증 정보 manifest 참조.

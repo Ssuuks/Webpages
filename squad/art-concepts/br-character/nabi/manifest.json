@@ -21,9 +21,9 @@
   "adoption": {
     "status": "ADOPTED",
     "date": "2026-12-13",
-    "revision": "v05",
-    "userDecision": "그래 이걸로가자",
-    "superseded": "v01~v04"
+    "revision": "v07",
+    "userDecision": "07 메인, 15 사고나 위기상황용 백업",
+    "superseded": "v05 보존"
   },
   "sourceOriginal": {
     "filename": "버건디 스카프의 야전 코트.png",
@@ -44,7 +44,7 @@
       "subjectId": "nabi",
       "role": "representative-fullbody",
       "file": "nabi-fullbody-v05.webp",
-      "status": "ADOPTED",
+      "status": "SUPERSEDED",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -75,6 +75,40 @@
       "sha256": "df029099535bfa1f74b8f39a4720e1105d94fa8bdfb1db2bada8ec7aed0417cb",
       "gitBlobSha": "4cdcd2d83d56996358fbc70b3de9d91a977d0b7a",
       "reuse": true
+    },
+    {
+      "subjectId": "nabi",
+      "role": "representative-fullbody",
+      "file": "nabi-fullbody-v07.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        987,
+        1594
+      ],
+      "mode": "RGB",
+      "bytes": 181198,
+      "sha256": "b232998673ceec951054b6b6635e8167c60659432182a27ddcd37a092e950be5",
+      "gitBlobSha": "ebaf905624ea9d08a28c6da3e9166b900cd1fb59",
+      "derivedFrom": "ap1_c03.sourceOriginals.nabi-fullbody-v07.webp"
+    },
+    {
+      "subjectId": "nabi",
+      "role": "crisis-reference",
+      "file": "nabi-fullbody-v15.webp",
+      "status": "BACKUP",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        987,
+        1594
+      ],
+      "mode": "RGB",
+      "bytes": 174910,
+      "sha256": "fe984e3200151ee8fa0b8fb31aec3ea324316c02aacd690d0e74a84b986d09a5",
+      "gitBlobSha": "c4d4556ae97f1c60c08b79d37fa1c90e343a2828",
+      "derivedFrom": "ap1_c03.sourceOriginals.nabi-fullbody-v15.webp"
     }
   ],
   "review": {
@@ -88,5 +122,44 @@
     "황갈색 롱코트와 버건디 목도리",
     "긴 저격총 실루엣",
     "차콜 슬림핏 전술 바지"
-  ]
+  ],
+  "ap1_c03": {
+    "workId": "AP1-C03",
+    "baseSha": "7bff41c9b8ad1cbf2e8911711bf4392bbd63cd9b",
+    "date": "2026-12-13",
+    "previousAdoption": {
+      "status": "ADOPTED",
+      "date": "2026-12-13",
+      "revision": "v05",
+      "userDecision": "그래 이걸로가자",
+      "superseded": "v01~v04"
+    },
+    "sourceOriginals": {
+      "nabi-fullbody-v07.webp": {
+        "filename": "exec-8e2b1475-370d-44e2-9705-1e1721a77571.png",
+        "dimensions": [
+          987,
+          1594
+        ],
+        "mode": "RGB",
+        "bytes": 2040194,
+        "sha256": "d08f73bc66d6f1564b4e087f800552ac3762fef8175a85eaf39a02cdbce2f302",
+        "gitBlobSha": "9e60782f190aa98c616d6e10d18c02a64352bf67"
+      },
+      "nabi-fullbody-v15.webp": {
+        "filename": "exec-5cc4fc4b-3e91-40a2-8090-391b90a3173d.png",
+        "dimensions": [
+          987,
+          1594
+        ],
+        "mode": "RGB",
+        "bytes": 2023270,
+        "sha256": "22c8ad22520abe1801de595b6c3bf5a1b300025d37490610fc30ae7f42fbe5c5",
+        "gitBlobSha": "64f72c30d22fc8487f50624a7ebda7ea71a6e7da"
+      }
+    },
+    "productApplied": false,
+    "review": "V07 색감 개선 및 양발 자세, 기존 v02 초상 정합. V15 위기 상황 예비 참조만.",
+    "technical": "PNG/WebP RGB 디코딩, 크기, SHA-256 및 Git blob 일치; 제품 표시 미검증, REQUESTED 유지."
+  }
 }
