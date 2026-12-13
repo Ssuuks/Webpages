@@ -59,3 +59,13 @@
 - **S05 확인:** 실제 Chromium의 캠페인 보스 직전 arena 체크포인트에서 두 키 쓰기 오류를 주입했다. 이전 코드: 승리 직후 타이틀로 돌아가며 저장은 arena, 100코인·0승·영수증 없음. 수정: 이전의 arena 상태를 승리 저장으로 간주하지 않고, 열린 탭이 권한을 보유한 채 승리 결과를 메모리에 잠시 잡고 다시 저장을 안내한다. 저장 복구 시 같은 결과만 다시 시도한다. 페이지를 떠나는 순간에도 먼저 terminal을 저장하고, 그것이 실패하면 가능한 경우 영구 정산을 시도한다. 두 저장이 모두 막힌 상태에서 탭/프로세스를 강제로 종료하면 마지막 내구 저장 이후의 결과는 보장할 수 없다.
 - **S06 확인:** 유료 보급 300코인과 무료 유물 1회가 준비된 실제 원정에서 판 키만 실패시키면 이전에는 코인 600→300, 무료권 1→0, 진행 중 판 없음. 수정: 현재 판 키에 초기 checkpoint를 먼저 표시하고, 영구 진행에 같은 출격 ID와 비용을 한 번에 기록해야 이어하기가 가능하다. 첫 쓰기가 실패하면 소비 없이 출격 중단. 두 번째 쓰기·임시판 삭제까지 실패해도 미확정 checkpoint를 재개할 수 없다. 정상 재시도는 비용·무료권 한 번, 페이지 재접속 후 판 복구.
 - `SQUAD_CHROMIUM=… python squad/tests/ar-cd-e08/commit-faults.py` (저장소 루트 HTTP, 기본 포트 8840). D01/D02 및 S04는 이 변경의 검증·수정 범위 밖, 기존 HOLD 유지. 제품 버전과 Battle/L2 판정은 변경 없음.
+
+### D01 / S04 / D02 사용자 요청 후 직접 보완 (#343)
+
+| ID | 코드 수정 및 근거 | 증거 / 판정 |
+|---|---|---|
+| D01 | `b17dff6`: `runtime.admitStageShapes/admitInitialShapes/admitArenaShapes`로 기존 L2 256개 복합 원 상한을 유지하며 cold window, 앞뒤 창 및 최대 1틱 이동, 초기/새 구간/arena의 예약 형상을 검사. 일반 적, wave/child·시설·event는 단일 원. `fieldShape/gateShape`를 생성과 입장이 공유하고 prop cursor를 성공 후 진행. | [경량 CI](https://github.com/Ssuuks/Webpages/actions/runs/49068654815) 성공. 63/64·분산 배치·beginSegment 롤백 단위 및 첫 활성화 tick 추가. 900틱 manual과 실제 전체 스테이지 입장/실행의 정확한 HEAD 재검증 필요. |
+| S04 | `24dbeab`: `defense.applyRaidSettlement`가 직접 보상/부상·인연·복구·run receipt를 한 번에 처리. UI `raidview/fortview.finish`는 commit 후 결과를 표시. `squad.raid.result.v1`은 종료 정산 전용 journal이며 활성 `squad.run.v1`은 건드리지 않는다. 저장 실패는 동일 탭 재시도 또는 journal 재접속 정산. 이미 적용한 receipt는 재지급/다음 흔적 복구 금지. 둘 다 쓰기 불가한 강제 종료 보장 불가. | [경량 CI](https://github.com/Ssuuks/Webpages/actions/runs/49068874415) 성공. 복구 실패/재시도/중복/캠페인 checkpoint 독립 단위 및 직접 승리 fault 단위 추가. 실제 Chromium 직접·복구 결과/오류/재접속 종단 시험 미실행. |
+| D02 | `eac6f00`: BR modifier 기여 순서와 point index를 파생 캐시(배열 교체/push 때 재생성, 레벨/사용횟수는 live read). 시설 공격 소스 없을 때 불필요한 적 snapshot 생략. `perf-product.py`에서 step, projection, renderer 직접 구간 측정 추가. 규칙·RNG·수치·저장 스키마 변경 없음. | [경량 CI](https://github.com/Ssuuks/Webpages/actions/runs/49068947257) 성공. 성능 개선량/목표 충족은 CPU4× Chromium 재측정 전 확정 금지. |
+
+수정 담당은 GitHub 커넥터로 코드를 반영했고 로컬 환경의 GitHub DNS 불가로 전체 checkout/브라우저 실측을 하지 못했다. CI 성공으로 브라우저 장애 또는 D02 성능을 PASS로 승격하지 않는다. 이전 측정은 수정 전 기준선으로 보존한다. 동일 #343에서 현재 범위의 추가 시험 후 고급 모델 전체 E01~08 종료 독립검증, 사용자 승인 순. 제품 버전 갱신 및 머지는 하지 않는다.

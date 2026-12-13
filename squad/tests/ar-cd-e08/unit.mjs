@@ -144,3 +144,56 @@ test('E08 S04: terminal raid receipt is independent of campaign state and repair
     if(original)Object.defineProperty(globalThis,'localStorage',original);else delete globalThis.localStorage;
   }
 });
+
+test('E08 D01: initially dormant near-capacity wall batch survives the first activation tick',async()=>{
+  const {createBattle}=await import('../../assets/battle/runtime.js');
+  const {createProductBattleContent}=await import('../../assets/battle/product.js');
+  const content=await createProductBattleContent();
+  const stage={speed:8,rows:[],foes:[],window:{ahead:120,back:14},
+    props:Array.from({length:63},(_,i)=>({def:'bprop:wall',x:i%2?3:-3,z:120.01,hp:1e7}))};
+  const b=createBattle({content,config:{runId:'e08-shape-live',seed:81520,squad:'bsquad:main',
+    initial:{troops:9999},mode:{win:'none'},stage,loadout:{specials:[],specialCap:0,facilities:[]}}});
+  assert.equal(b.checkpoint().field.props.length,0);
+  b.step({dir:0,skill:false});
+  const cp=b.checkpoint();
+  assert.equal(cp.field.props.length,63);
+  assert.equal(cp.field.propNext,63);
+});
+
+test('E08 S04: direct victory receipt commits coins, parts and village effects once after write failure',async()=>{
+  const {applyRaidSettlement,syncDefense}=await import('../../assets/defense.js');
+  const {raidDue}=await import('../../assets/guard.js');
+  const {normalize}=await import('../../assets/store.js');
+  const {stageRaidSettlement,loadRaidSettlement,clearRaidSettlement}=await import('../../assets/save.js');
+  const d0=normalize({plays:1,coins:100,maxL:5,stars:{1:3,2:3,3:3,4:3}});
+  syncDefense(d0);
+  const due=raidDue(d0);
+  assert.ok(due&&d0.guard);
+  const p={v:1,id:'raid-direct-01',c:due.c,k:due.k,fix:false,won:true,lead:'',rec:{p:1},rolls:[.2,.7],scar:'',sleep:0};
+  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  const rows=new Map([['squad.v1',JSON.stringify(d0)]]);
+  let fail=false;
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    getItem:k=>rows.get(k)??null,setItem:(k,v)=>{if(fail&&k==='squad.v1')throw new DOMException('progress failure','QuotaExceededError');rows.set(k,v);},removeItem:k=>rows.delete(k)
+  }});
+  const effect=d=>{d.stats.wins++;};
+  try{
+    assert.equal(stageRaidSettlement(p),true);
+    const attempt=load(), first=applyRaidSettlement(attempt,p,effect);
+    assert.equal(first.ok,true);assert.ok(first.result.coin>0);
+    fail=true;assert.equal(save(attempt),false);
+    assert.equal(load().coins,100);assert.equal(load().stats.wins,0);
+    assert.equal(loadRaidSettlement().id,p.id);
+    fail=false;const fresh=load(), result=applyRaidSettlement(fresh,loadRaidSettlement(),effect);
+    assert.deepEqual(result,first);assert.equal(save(fresh),true);
+    const again=load();
+    assert.equal(applyRaidSettlement(again,p,effect).already,true);
+    assert.equal(again.coins,100+first.result.coin);
+    assert.equal(again.parts,(d0.parts??0)+first.result.parts);
+    assert.equal(again.stats.wins,1);
+    assert.equal(again.settledRuns.filter(id=>id===p.id).length,1);
+    clearRaidSettlement(p.id);
+  }finally{
+    if(original)Object.defineProperty(globalThis,'localStorage',original);else delete globalThis.localStorage;
+  }
+});
