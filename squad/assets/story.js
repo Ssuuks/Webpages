@@ -578,7 +578,23 @@ export const QUEST_CAUSE = {
   wall: '벽 · 장갑문', boss: '보스', slam: '내려찍기', stomp: '발 구르기', charge: '돌진', bomb: '자폭 좀비', drum: '드럼통', fire: '불',
   mole: '땅굴 좀비', shell: '대포 포탄', saw: '톱날', mine: '지뢰', gate: '빨간 게이트',
 };
+const NATIVE_QUEST_METRIC = {
+  specialKills: n=>`특수병이 좀비 ${n}마리 이상 처치`,
+  heroUses: n=>`대장 기술 ${n}회 이상 사용`,
+  specialBossDamage: ()=> '특수병으로 우두머리에게 피해 주기',
+  drums: n=>`드럼통 ${n}개 이상 파괴`,
+  walls: n=>`벽·문·셔터 ${n}개 이상 파괴`,
+  specialUp: n=>`특수병 ${n}회 이상 강화`,
+  healed: n=>`잃은 병력 ${n}명 이상 회복`,
+  companionBossDamage: ()=> '대장 또는 지원 동료가 우두머리에게 피해 주기',
+  gateGain: n=>`게이트로 병력 ${n}명 이상 늘리기`,
+  teamBossShare: n=>`대장·지원·특수병의 우두머리 피해 기여도 ${Math.round(n*100)}% 이상`,
+};
+const NATIVE_QUEST_CAUSE={prop:'장애물 충돌',bomb:'폭발 좀비',drum:'드럼통 폭발',fire:'불',mole:'땅굴 공격',mine:'지뢰'};
 export const QUEST_TEXT = {
+  metric: q=>NATIVE_QUEST_METRIC[q.key](q.n),
+  loss: q=>`${q.causes.map(c=>NATIVE_QUEST_CAUSE[c]).join(' · ')}로 병력을 잃지 않고 이기기`,
+  bossLoss: q=>`우두머리 공격으로 잃은 병력을 최대 병력의 ${Math.round(q.pct*100)}% 이하로 제한`, 
   kills: (q) => `좀비 ${q.n}마리 이상 처치하고 이기기`,
   kill: (q) => `${QUEST_SRC[q.key]}로 좀비 ${q.n}마리`,
   safe: (q) => `${q.causes.map((c) => QUEST_CAUSE[c]).join(' · ')}에 한 명도 잃지 않고 이기기`,
