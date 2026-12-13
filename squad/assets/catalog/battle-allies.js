@@ -33,7 +33,7 @@ const guns = [
 const profiles = ['pierce'];
 const gunAbility = (g, profile = '') => ability('gun-' + g.key + (profile ? '-' + profile : ''), {
   ...atk(g.type), coefficient: g.coef * (profile === 'pierce' ? 0.96 : 1), period: S(1 / g.hz), range: M(g.range),
-  targeting: g.aimed ? near('target') : { mode: 'forward' },
+  targeting: { mode: 'forward' },
   volley: { count: 1, spreadDeg: 0, lane: { from: 'body', pad: g.pad, jitter: 0.8 } },
   delivery: projectile(g.speed, g.range, profile === 'pierce' ? 2 : 1, profile === 'pierce' ? 0.6 : 1)
 }, 'GUNS/AMMO');
@@ -147,7 +147,7 @@ const effectSupport = (id,name,mods,defense) => {
 };
 const grant = {kind:'grantTroops',nByLevel:[5,6,7,8,9,10,11,12,13,14]};
 export const battle = [
-  ...guns.map(g => def('bweapon', bodyWeaponId(g.key).slice('bweapon:'.length), { template: A('gun-' + g.key), role: 'gun', ...(g.aimed ? { aim: 'highestHp' } : {}),
+  ...guns.map(g => def('bweapon', bodyWeaponId(g.key).slice('bweapon:'.length), { template: A('gun-' + g.key), role: 'gun',
     profiles: profiles.map(key => ({ key, template: A('gun-' + g.key + '-' + key) })), shotTable, shotAttack }, 'GUNS')),
   def('bsquad', 'main', { label: '숫자부대', start: 10, nMax: 9999, weapon: 'bweapon:smg', death: { minLoss: 3, frac: 0.2, chance: 0.25 }, escortMin: 3 }, 'UNITS'),
   // E07 must include this unconditional initial modifier in all applicable loadouts.

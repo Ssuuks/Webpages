@@ -785,15 +785,15 @@ function fx2Base(id, lv) {
    - head 저격 Lv5 '헤드샷': 맞은 뒤 체력이 이 몫 아래인 일반 좀비는 바로 쓰러진다 · pop 저격 Lv10: 쓰러뜨린 적이 터져 둘레 1.6m에 제 체력의 몫 */
 export const GUNS = {
   rifle: { name: '기관단총', stars: 0, color: '#FFE38A', line: '빠른 연사 · 범용 기본 총', text: () => '초당 10회 · 사거리 30m · 전방 직진 · 인간형에 유리' },
-  shotgun: { name: '산탄총', stars: 50, color: '#FF8A5B', line: '가까이 · 넓게 · 세게 — 처음부터 센 총', text: () => `옆 칸까지 퍼지는 펠릿 · 피해 ×${GUNK.shotgun.dmg}(${GUNK.shotgun.near}m 넘으면 줄어 ${GUNK.shotgun.range}m에서 ${apc(GUNK.shotgun.fall)}%) · 벽·장갑문 ×${GUNK.shotgun.wall} · 상자·철창 ×${GUNK.shotgun.crate}` },
+  shotgun: { name: '산탄총', stars: 50, color: '#FF8A5B', line: '가까이 · 넓게 · 세게', text: () => '초당 4회 · 사거리 24m · 넓은 전방 직진 · 인간형과 건물형에 유리' },
   marksman: { name: '소총', stars: 90, color: '#7FE3FF', line: '중장거리 · 높은 단발 위력', text: () => '초당 3회 · 사거리 40m · 전방 직진 · 방패형과 대형에 유리' },
 };
 export const GUN_IDS = Object.keys(GUNS);
-export const GUN_EVO = { rifle: '점사', shotgun: '슬러그', marksman: '관통' };
+export const GUN_EVO = { rifle: '연사 강화', shotgun: '집중 산탄', marksman: '관통' };
 /* 36절: 화면 글에는 이름 대신 무엇을 하는지(이름은 일시정지 칸 이름에만) */
-export const GUN_EVO_TEXT = { rifle: '발사 위력과 연사 속도가 올라요', shotgun: '맨 앞 적을 밀어내요', marksman: '발사 위력 증가 · 관통' };
-export const GUN_EVO2 = { rifle: '관통 점사', shotgun: '파편', marksman: '터지는 한 발' };
-const GUN_EVO2_TEXT = { rifle: '발사 위력과 연사 속도 추가 증가 · 관통', shotgun: '부순 벽의 파편이 벽 뒤 좀비에게', marksman: '발사 위력 추가 증가 · 관통 유지' };
+export const GUN_EVO_TEXT = { rifle: '발사 위력과 연사 속도가 올라요', shotgun: '발사 위력 증가 · 탄 분포 폭 축소', marksman: '발사 위력 증가 · 관통' };
+export const GUN_EVO2 = { rifle: '관통 연사', shotgun: '강화 산탄', marksman: '강화 관통' };
+const GUN_EVO2_TEXT = { rifle: '발사 위력과 연사 속도 추가 증가 · 관통', shotgun: '발사 위력 추가 증가 · 집중 산탄', marksman: '발사 위력 추가 증가 · 관통 유지' };
 /* 총의 바탕 수치(Lv1) — 봇으로 맞춘다(21.12). 산탄: 피해·퍼짐·사거리·감쇠(near m부터 range에서 fall까지)·벽 / 저격: 초당 발·조준 폭·피해·보스 */
 export const GUNK = {
   shotgun: { dmg: 2, grow: 0.08, spread: 1.4, range: 24, near: 8, fall: 0.6, wall: 2.5, crate: 1.5 },   // 58절: 산탄/로켓류 — 벽·장갑문 ×2 → 2.5(Lv3 ×1.25), 상자·철창 ×1 → crate   // 48절 초반형: 바탕 1.5 → 2, 각성 몫 0.2 → grow(0.08)·(a−1) — 봇 16판 1~6구간 보스전 7.6 → 6.4초(소총 6.5), 31구간~ 11.4초(소총 9.9)   // 21.12: 1.4·22m·40%·×1.6이면 20.9구간(소총 29.4) — 1.6·24m·60%·×2로 28.4, 총 Lv 카드가 들어간 뒤 32.3(소총 27.5)이라 1.5·Lv4 감쇠 +2m로 28.3
@@ -820,13 +820,13 @@ export function gunCurve(curve, lv) {
   const hRaw = (l >= 2 ? 11 : 10) * (1 + 0.3 * (a - 1)), over = Math.max(0, hRaw - 18);   // 소총: 쏘는 속도 초당 18 상한 → 넘친 몫은 피해로
   return { hz: r3(Math.min(18, hRaw)), spread: l >= 3 ? 0.8 : 0.3, range: l >= 4 ? 35 : 30, dmg: r3(1 + over / 18), wall: 1, crate: 1, boss: 1, burst: evo ? { every: 4, k: r3(2 + 0.5 * (a - 1)), thru: evo2 } : null, over: r3(over), evo, evo2, a };
 }
+// Product-facing text: legacy gunCurve is retained for compatibility, not used as BR combat truth.
 export function gunText(id, lv) {
-  const v = gunVal(id, lv), L = Math.max(1, lv | 0);
-  const e = v.a > 1 ? `레벨 보너스 +${apc(v.a - 1)}% · ` : '';   // 36절: 진화 이름을 빼고 효과만
-  const tail = v.evo2 ? ` · ${GUN_EVO2_TEXT[id]}` : '';
-  if (id === 'shotgun') return e + `펠릿 ×${v.pel} · 피해 ×${v.dmg}(${v.near}m 넘으면 줄어요) · 벽·장갑문 ×${v.wall} · 상자·철창 ×${v.crate}${v.slug ? ' · 맨 앞 적을 밀어내요' : ''}` + tail;
-  if (id === 'marksman') return GUNS[id].text() + (L >= 10 ? ' · 위력 ×1.24 · 관통' : L >= 5 ? ' · 위력 ×1.12 · 관통' : '');
-  return GUNS.rifle.text() + (L >= 10 ? ' · 위력 ×1.18 · 연사 ×1.22 · 관통' : L >= 5 ? ' · 위력 ×1.09 · 연사 ×1.11' : '');
+  const L = Math.max(1, lv | 0), G=GUNS[id];
+  if(!G)return '';
+  if (id === 'shotgun') return G.text() + (L >= 10 ? ' · 위력 ×1.32 · 탄 분포 폭 ×0.79' : L >= 5 ? ' · 위력 ×1.16 · 탄 분포 폭 ×0.79' : '');
+  if (id === 'marksman') return G.text() + (L >= 10 ? ' · 위력 ×1.24 · 관통' : L >= 5 ? ' · 위력 ×1.12 · 관통' : '');
+  return G.text() + (L >= 10 ? ' · 위력 ×1.18 · 연사 ×1.22 · 관통' : L >= 5 ? ' · 위력 ×1.09 · 연사 ×1.11' : '');
 }
 /* 카드 등급 = 강화(개편 판 — ENDGAME.md 18.8): 일반은 레벨 +1, 희귀는 레벨 +1 + 그 대상(탄 효과·특수병)의 부가 능력, 전설은 레벨 +1 + 규칙을 바꾸는 능력(판 끝까지).
    같은 강화를 또 뽑으면 그 강화가 한 단계 세진다(수치 ×enhStr — 한 번 더 뽑을 때마다 +50%, 규칙형은 효과가 한 번 더 겹친다). 수치는 모두 [초안].
@@ -882,12 +882,12 @@ export const ENH = {
     legend: { name: '영웅의 귀환', v: 0.05, text: () => `치료로 병사가 돌아올 때마다 영웅 게이지 +${apc(ENH.cure.legend.v)}%` },
   },
   rifle: {   // 총 강화(21.9) — 총 Lv 카드가 희귀·전설이면
-    rare: { name: '확장 탄창', v: 1.15, text: (k, k0) => `쏘는 속도 ${ka((x) => `×${r2(1 + (ENH.rifle.rare.v - 1) * x)}`, k, k0)}` },
+    rare: { name: '확장 탄창', v: 1.15, text: () => '기관단총 연사 속도 +15%' },
     legend: { name: '집중 사격', step: 0.12, max: 0.8, text: () => '기관단총이 보스 또는 거대형 적을 맞히면 해당 공격 피해 +35%' },
   },
   shotgun: {
-    rare: { name: '넓은 총구', v: 0.6, pel: 1.2, text: (k, k0) => `퍼짐 ${ka((x) => `+${r2(ENH.shotgun.rare.v * x)}m`, k, k0)} · 펠릿 ${ka((x) => `×${r2(1 + (ENH.shotgun.rare.pel - 1) * x)}`, k, k0)}` },
-    legend: { name: '산탄 폭발', near: 8, r: 1.6, v: 0.6, text: () => `${ENH.shotgun.legend.near}m 안 좀비를 쓰러뜨리면 그 자리가 터져 둘레에 그 좀비 체력의 ${apc(ENH.shotgun.legend.v)}%` },
+    rare: { name: '강화 산탄', v: 0.6, pel: 1.2, text: () => '산탄총 공격 위력 +20%' },
+    legend: { name: '산탄 폭발', near: 8, r: 1.6, v: 0.6, text: () => '산탄총으로 적을 처치하면 처치 지점 주변 1.6m에 추가 폭발 피해' },
   },
   marksman: {
     rare: { name: '강화 탄약', v: 1.5, text: () => '소총 공격 위력 +14%' },

@@ -503,3 +503,22 @@ test('E06 review P1-2: frost rare increases real second-hit damage on all three 
   near(bodyHit(enhanced,2)/bodyHit(bare,2),1.35);
  }
 });
+
+// #375: verify production affinity, not just the standalone L2 fixture.
+test('body-role restore: all 20 product affinity cells and evolved body profiles',()=>{
+ const expected={light:[1.1,.9,1,1],rifle:[1,1.2,1.2,1],shotgun:[1.5,.7,1,1.5],heavy:[.8,1.2,1.5,1.5],sniper:[1.2,1.5,1.3,.5]};
+ const defenses=['human','shield','large','building'];
+ const rows=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
+ assert.equal(rows.length,5);
+ for(const row of rows)assert.deepEqual(defenses.map(d=>row[d]),expected[row.attack.split(':')[1]]);
+ const roles={rifle:'light',shotgun:'shotgun',marksman:'rifle'};
+ for(const [key,type] of Object.entries(roles)){
+   const def=C.battle.require('bweapon',bodyWeaponId(key)).data;
+   assert.equal(def.aim,undefined);
+   for(const ability of [def.template,...def.profiles.map(x=>x.template)]){
+     const a=C.l2.require('l2ability',ability).data;
+     assert.equal(a.attackType,'l2attack:'+type);assert.equal(a.targeting.mode,'forward');assert.equal(a.delivery.homing,undefined);
+   }
+ }
+ assert.equal(C.battle.get('bweapon','bweapon:marksman'),undefined);
+});

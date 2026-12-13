@@ -218,7 +218,9 @@ test('E07 product: real G02 generated road, boss, exact existing offer, reload a
   const {campaignBotInput}=await import('../../assets/battle/campaign-view.js');
   const screen=newEndless({seed:531,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost']});
   const p=makeEndlessProduct({content,screen,runId:'real-g02'});
-  for(let i=0;i<5000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
+  // #375: basic SMG now has large ×1.0 rather than rifle ×1.2. This is a
+  // bounded offer/reload integration test, not the old time-to-kill benchmark.
+  for(let i=0;i<6000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
   assert.equal(p.facts().phase,'offer',JSON.stringify(p.facts()));
   assert.equal(p.screen.endless.bosses,1);
   assert.equal(p.screen.bossLedger.length,1);
