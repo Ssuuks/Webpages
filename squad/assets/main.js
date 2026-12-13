@@ -1,6 +1,6 @@
 /* 숫자부대 돌격 — 게임 루프, 조작, 화면 흐름, 저장 */
 import {
-  DT, START_N, BOSS_GAP, EDGE, UNLOCK, SIM, prepareLevel, newGame, step, botInput, heroWantsAuto, starsFor, starGoals, parFor, coinsFor,
+  DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, newGame, step, botInput, heroWantsAuto, starsFor, starGoals, parFor, coinsFor,
   progress, radius, snapshot, restore, newEndless, endlessCoins, segInfo, upgCap, expectAt, petCoinMul,
   CARD, WEAPON, pickCard, offerOf, segKings, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
   RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, eggP, fxCan, flameOn,
@@ -18,6 +18,7 @@ import { PATCH } from './patch.js';
 import {createProductBattleContent} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
 import {campaignBotInput,syncCampaignView} from './battle/campaign-view.js';
+import {createRaidSession} from './battle/raid-session.js';
 import { paintedPortrait } from './settlementart.js';
 import { upgState, heroLimitOf, bumpDay, rescueOf, rescueTarget, migrantsOf, townPop, townStageInfo, townDots, anyDot, RESCUE } from './town.js';
 import { createTownView, rescueLine } from './townview.js';
@@ -1509,7 +1510,11 @@ function startRaid(level, st, meta) {
   lv = level;
   run = { id: Math.random().toString(36).slice(2, 10), mode: 'raid', L: level.L, cycle: meta.c, k: meta.k, start: meta.n, fire: st.fireLv | 0, support: 0, hero: st.hero ? { id: st.hero.id, lv: st.hero.lv } : null, worst: null, arenaN: 0, fix: !!meta.fix };
   par = 0;
-  s = st;
+  s=st;
+  const battle=createRaidSession({content:battleContent,level,screen:s,runId:run.id,
+    biome:biomeOf(level.L).id,bossGap:BOSS_GAP,armorPerLevel:RAID.armor});
+  brByScreen.set(s,battle);
+  syncCampaignView(s,battle);
   prevZ = s.squad.z;
   renderer.reset();
   renderer.setRaidGate(townStageInfo(data).n - 1, st.raid?.front

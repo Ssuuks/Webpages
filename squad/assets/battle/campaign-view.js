@@ -43,6 +43,11 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,hitT:-9}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.newTelegraphs=p.telegraphs;
+  if (screen.raid?.facilities) for(const f of screen.raid.facilities) {
+    const live=p.facilities.find(x=>tail(x.def)===f.id);
+    if(live)Object.assign(f,{state:live.state,hp:live.dur,maxHp:live.durMax,contribution:live.contribution});
+  }
+  if (screen.mode==='raid'&&screen.boss) screen.boss.t=(oldBoss?.t??0)+(events&&oldPhase==='arena'?DT:0);
   screen.stats.lost=p.ledger.lost;screen.stats.healed=p.ledger.healed;screen.stats.gained=p.ledger.gained;
   screen.stats.lostBy=p.losses;
   screen.stats.coins=p.rewards.reduce((n,r)=>{const x=session.rewardInfo(r.key);return n+(x?.type==='coin'?x.v:0);},0);

@@ -38,7 +38,7 @@ export function projectCampaignStage(content, level) {
       {shot:{per:c.step,step:1,cap:c.cap}}:{}),
   }))})).sort(byZ);
   const foes=level.foes.map(f=>({def:get(content,'bfoe','bfoe:'+(f.elite??f.kind)).id,
-    x:f.x,z:f.z,hp:f.hp,speed:f.spd})).sort(byZ);
+    x:f.x,z:f.z,hp:f.hp,speed:f.spd,...(f.at===undefined?{}:{at:f.at})})).sort(byZ);
   const objects=level.props.map(p=>{
     const loc={x:(p.x0+p.x1)/2,z:p.z,hp:p.hp};
     if (p.kind==='crate'||p.kind==='cage') {

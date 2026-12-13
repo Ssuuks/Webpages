@@ -87,11 +87,11 @@ function evade(sq, k, p, rng) {
  *  3 evade (squad RNG per soldier, expected value above EVADE_DRAWS); 4 facility absorb (BD); 5 real loss -> recovery
  *  pool (eligible causes) -> facility ledger (BD); 6 revive (one per tick); 7 special death (guard first, threshold).
  *  unit {amount, cause, threat, role, unitKey, contact}; def = bsquad. Returns {real, k, nBefore, wiped, revived, deaths}. */
-export function applyLossUnit(sq, unit, def, rng, pipe) {
+export function applyLossUnit(sq, unit, def, rng, pipe, initialLossMul = 1) {
   const nBefore = sq.n;
   if (sq.wiped || nBefore <= 0) return { real: 0, k: 0, nBefore, wiped: sq.wiped, revived: 0, deaths: [] };
   const ok = c => matches(c.e, unit);
-  const r = residual(pipe.at('loss.reduce'), ok) * (unit.contact ? residual(pipe.at('loss.contact'), ok) : 1);
+  const r = initialLossMul * residual(pipe.at('loss.reduce'), ok) * (unit.contact ? residual(pipe.at('loss.contact'), ok) : 1);
   const a = unit.amount * r + sq.lossFrac;
   let k = Math.floor(a + 1e-9);
   sq.lossFrac = Math.min(Math.max(0, a - k), 0.999999);

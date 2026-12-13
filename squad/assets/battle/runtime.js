@@ -123,7 +123,8 @@ function admitConfig(c, content) {
   const start = c.initial;
   if (start !== undefined) {
     if (!start || typeof start !== 'object' || Array.isArray(start) ||
-        Object.keys(start).some(k => !['troops','cap','weapon','attackMul','heroCharge'].includes(k))) bad('config.initial', 'unknown initial fields');
+        Object.keys(start).some(k => !['troops','cap','weapon','attackMul','lossMul','heroCharge'].includes(k))) bad('config.initial', 'unknown initial fields');
+    if (start.lossMul !== undefined) bounded(start.lossMul,Number.MIN_VALUE,1,'config.initial.lossMul');
     if (start.attackMul !== undefined) bounded(start.attackMul, Number.MIN_VALUE, MAX_MAGNITUDE, 'config.initial.attackMul');
   }
   const sq = initialSquad(c, content);
@@ -139,7 +140,8 @@ function admitConfig(c, content) {
   l.facilities.forEach(f => {
     defOf(content, f.def, 'bfacility');
     if (!Number.isFinite(f.x) || !Number.isFinite(f.z)) bad('config.loadout.facilities', 'x/z');
-    if (Object.keys(f).some(k => !['def', 'x', 'z', 'level', 'active'].includes(k))) bad('config.loadout.facilities', 'def/x/z/level/active');
+    if (Object.keys(f).some(k => !['def', 'x', 'z', 'level', 'active', 'durability'].includes(k))) bad('config.loadout.facilities', 'def/x/z/level/active/durability');
+    if(f.durability!==undefined && (!Number.isSafeInteger(f.durability)||f.durability<1)) bad('config.loadout.facilities','positive whole durability');
     if (f.level !== undefined && !(Number.isSafeInteger(f.level) && f.level >= 1 && f.level <= BD.MAX_FAC_LEVEL)) bad('config.loadout.facilities', 'level 1..' + BD.MAX_FAC_LEVEL);
     if (f.active !== undefined && typeof f.active !== 'boolean') bad('config.loadout.facilities', 'active boolean');
   });
@@ -364,7 +366,7 @@ function runtime(cfg, content, st0, l20, ports) {
     });
     for (const u of units.values()) {
       if (sq.wiped) break;
-      const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe());
+      const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe(), cfg.initial?.lossMul ?? 1);
       cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
       for (const o of r.deaths) { BA.dropSpecial(ctx, o); cues.push({ kind: 'specialLost', order: o }); }
     }

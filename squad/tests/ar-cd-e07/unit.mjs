@@ -97,3 +97,69 @@ test('E07 A: recovered real coin/supply crate receipts project settlement withou
   assert.deepEqual(r.settlementFacts(),r.settlementFacts());
   assert.deepEqual(r.checkpoint(),cp);
 });
+test('E07 B4: actual fixed-front and repair plans execute in BR, keeping permanent writers outside',async()=>{
+  const {newRaid,buildRaid,RAID}=await import('../../assets/core.js');
+  const {createRaidSession}=await import('../../assets/battle/raid-session.js');
+  const layout=['barricade','tower','lamp','bell','magazine','infirmary','mg_tower','mortar'].map((id,i)=>({id,level:2,active:i!==7}));
+  const launchRaid=fix=>{
+    const opt={k:1,c:1,n:120,gun:3,armor:3,fix,fixedFront:!fix,facilities:layout};
+    const level=buildRaid(opt.k,opt.c,{fix}), screen=newRaid(opt);
+    const b=createRaidSession({content,level,screen,runId:'raid:'+fix,biome:biomeOf(level.L).id,bossGap:BOSS_GAP,armorPerLevel:RAID.armor});
+    return {b,screen};
+  };
+  const {b,screen}=launchRaid(false);
+  assert.equal(b.checkpoint,undefined,'fixed raid is not resumable in product');
+  assert.equal(b.view().facilities.length,8);
+  assert.equal(b.view().facilities.find(f=>f.def==='bfacility:mortar').state,'INACTIVE');
+  assert.equal(b.view().facilities.find(f=>f.def==='bfacility:barricade').durMax,28);
+  assert.equal(b.view().foes.length,0);
+  tick(b,140);
+  assert.equal(b.view().squad.z,0);
+  assert.ok(b.view().foes.length>0);
+  tick(b,70*60);
+  assert.ok(['won','lost'].includes(b.result()?.outcome),JSON.stringify(b.facts()));
+  assert.equal(b.result().troops.start,screen.squad.n);
+  assert.equal(b.result().facilities.length,8);
+  assert.ok(b.result().facilities.some(f=>f.acts>0));
+  const repair=launchRaid(true);
+  assert.ok(repair.b.view().squad.z===0);
+  tick(repair.b,120);
+  assert.ok(repair.b.view().squad.z>0);
+  assert.equal(repair.b.checkpoint,undefined);
+});
+test('E07 B1/B2: selected legacy loadout facts reach E06 as one command; run/segment stamps survive JSON',async()=>{
+  const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
+  const {planEndlessLoadout}=await import('../../assets/battle/endless-loadout.js');
+  const make=()=>createBattle({content,config:{runId:'g02',seed:119,squad:'bsquad:main',mode:{win:'none'},initial:{troops:120},
+    loadout:{specialCap:4,specials:['bspecial:medic'],specialLevels:{'bspecial:medic':10},facilities:[]},
+    stage:{rows:[],props:[],foes:[],speed:0,window:{ahead:120,back:10}}}});
+  const b=make(),input={content,facts:{segment:1,weapon:'rifle',weaponLevel:10,ammoLevels:{pierce:5,cure:10},
+    specialLevels:{medic:10},enh:{medic:{l:1},rifle:{l:1}},relics:['guard','boots','resonator','pouch'],scoped:['supply:revive']}};
+  const plan=(battle,issued,facts=input.facts)=>planEndlessLoadout({...input,facts,activeMods:battle.checkpoint().mods,issued});
+  const first=plan(b,{});
+  assert.deepEqual(first.unmapped,['relic:pouch']);
+  assert.deepEqual(first.issued,{'spevo2:medic':1,'supply:revive':0,'enh:medic.legend':1,'relic:guard':1});
+  assert.equal(b.command(first.command).ok,true);
+  const copy=restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  assert.equal(plan(copy,first.issued).command,null);
+  const step2=plan(copy,first.issued,{...input.facts,segment:2,ammoLevels:{frost:5}});
+  assert.equal(step2.issued['spevo2:medic'],2);
+  assert.equal(step2.issued['supply:revive'],0);
+  assert.equal(copy.command(step2.command).ok,true);
+  const check=copy.checkpoint();
+  assert.equal(check.mods.filter(x=>x.src==='supply:revive').length,1);
+  assert.ok(!check.mods.some(x=>x.mod.includes('execute')));
+  assert.ok(check.mods.some(x=>x.mod.includes('frost')));
+});
+test('E07 B3: fixed boss reward terms resolve once, in segment order, with independent entropy',async()=>{
+  const {recordEndlessBoss}=await import('../../assets/battle/endless-ledger.js');
+  const args={runId:'ab',seed:889,segment:1,def:'bboss:desert',grade:'normal',coin:110,parts:4,eggChance:0.45};
+  const one=recordEndlessBoss([],args);
+  const restored=JSON.parse(JSON.stringify(one));
+  assert.deepEqual(restored,recordEndlessBoss([],args));
+  assert.equal(recordEndlessBoss(restored,args),restored);
+  assert.throws(()=>recordEndlessBoss(restored,{...args,segment:3}),/order/);
+  const two=recordEndlessBoss(restored,{...args,segment:2,grade:'super',eggChance:0});
+  assert.equal(two.at(-1).parts,4);
+  assert.equal(two.reduce((n,x)=>n+x.coin,0),220);
+});
