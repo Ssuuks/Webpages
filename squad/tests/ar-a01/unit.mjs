@@ -267,3 +267,101 @@ test('single writer entry: screens never import a legacy writer; storage writes 
     else assert.deepEqual(writes,[],f+' writes no storage');
   }
 });
+
+
+// Story view + real A01/N01/P01 on memory storage. A small DOM port replaces
+// layout only. Fail one CAS at each boundary, then use the actual story tap.
+async function storyHarness(t, failAt) {
+  const {createStoryView}=await import('../../assets/storyview.js');
+  const {createApp}=await import('../../assets/app/app.js');
+  const {createCommands,sceneNow}=await import('../../assets/app/commands.js');
+  const nodes=new Map();
+  const element=()=>({hidden:true,dataset:{},style:{},classList:{toggle(){},remove(){}},
+    appendChild(){},append(){},removeAttribute(){},addEventListener(type,fn){this[type]=fn;}});
+  const el=id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);};
+  const prior=Object.getOwnPropertyDescriptor(globalThis,'document');
+  Object.defineProperty(globalThis,'document',{configurable:true,value:{
+    getElementById:el,createElement:element,addEventListener(){}}});
+  t.after(()=>{if(prior)Object.defineProperty(globalThis,'document',prior);else delete globalThis.document;});
+  let fault=null,failed=false,session=0;
+  const adapter=createMemoryAdapter({fault:()=>{const f=fault;fault=null;return f;}});
+  const {handlers,settlers}=createCommands({catalog:appCatalog});
+  const app=await createApp({adapter,handlers:{...handlers,'test.story-progress':tx=>{
+    tx.editProgress(p=>{p.maxL=61;p.cur=60;p.endSeen=1;p.cycle=2;
+      p.cyc[2]={maxL:60,cur:1,stars:{},best:{},fails:{},roll:{}};});
+    return {};
+  }},settlers,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},log:null});
+  ok(await app.dispatch({type:'test.story-progress'}));
+  const command=async(stage,cmd)=>{
+    if(stage===failAt&&!failed){fault='QuotaExceededError';failed=true;}
+    return app.dispatch(cmd);
+  };
+  const view=createStoryView({
+    data:()=>({...app.view(),set:{...app.view().set,low:true}}),
+    sfx:{click(){}},faceEl:element,petFaceEl:element,
+    scene:{
+      active:()=>app.game().app.sceneSession,
+      next:()=>{const q=sceneNow(app.catalog,app.game());return q.active?null:q.nextId;},
+      enqueue:where=>command('enqueue',{type:'scene.enqueue',where}),
+      start:async id=>{const sessionId='test-scene-'+(++session);
+        return {...await command('start',{type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}),sessionId};},
+      finish:(id,sessionId,read)=>command('finish',{type:'scene.finish',id,sessionId,read}),
+    },
+  });
+  const wait=async(predicate)=>{
+    for(let i=0;i<100;i++){if(predicate())return;await new Promise(resolve=>setImmediate(resolve));}
+    assert.ok(predicate(),'story transaction reached expected state');
+  };
+  const tap=()=>el('scrStory').click({target:{closest:()=>null}});
+  return {app,view,el,wait,tap};
+}
+for(const failAt of [null,'enqueue','start','finish']){
+  test('story card continuation: '+(failAt??'normal')+' (real N01/P01)',async t=>{
+    const {app,view,el,wait,tap}=await storyHarness(t,failAt);
+    let callbacks=0,launches=0;
+    // Same synchronous modal guard and recursive card check as main.tryStart.
+    const launch=()=>{callbacks++;if(view.isOpen())return;
+      if(view.playCard(2,1,launch))return;launches++;};
+    assert.equal(view.playCard(2,1,launch),true);
+    if(failAt==='enqueue'||failAt==='start'){
+      await wait(()=>el('storyNext').textContent==='탭해서 저장 다시 시도');
+      assert.equal(callbacks,0);assert.equal(view.isOpen(),true);
+      assert.equal(app.game().app.sceneSession,null);
+      assert.equal(el('scrStory').hidden,false);
+      view.skip(); // Escape/back must not bypass failed persistence.
+      assert.equal(callbacks,0);
+      tap();
+    }
+    await wait(()=>app.game().app.sceneSession?.occurrenceId==='prologue2'&&el('storySkip').hidden===false&&el('scrStory').hidden===false);
+    const session=app.game().app.sceneSession.sessionId;
+    view.skip();
+    if(failAt==='finish'){
+      await wait(()=>el('storyNext').textContent==='탭해서 저장 다시 시도');
+      assert.equal(callbacks,0);assert.equal(launches,0);
+      assert.equal(view.isOpen(),true);assert.equal(el('scrStory').hidden,false);
+      assert.equal(app.game().app.sceneSession.sessionId,session);
+      assert.equal(app.game().scene.history.prologue2,undefined);
+      tap();
+    }
+    await wait(()=>launches===1);
+    assert.equal(callbacks,1);assert.equal(view.isOpen(),false);
+    assert.equal(app.game().app.sceneSession,null);
+    assert.equal(app.game().scene.history.prologue2.skipped,true);
+  });
+}
+
+test('story completion can synchronously open another card without losing its pumping lock',async t=>{
+  const {app,view,el,wait}=await storyHarness(t,null);
+  let secondOpen=false,secondLocked=false,finished=0;
+  assert.equal(view.playCard(2,1,()=>{
+    secondOpen=view.playCard(2,60,()=>{finished++;});
+    secondLocked=view.isOpen();
+  }),true);
+  await wait(()=>app.game().app.sceneSession?.occurrenceId==='prologue2'&&!el('scrStory').hidden);
+  view.skip();
+  await wait(()=>app.game().app.sceneSession?.occurrenceId==='parade'&&!el('scrStory').hidden);
+  assert.equal(secondOpen,true);assert.equal(secondLocked,true);
+  view.skip();
+  await wait(()=>finished===1);
+  assert.equal(view.isOpen(),false);assert.equal(app.game().app.sceneSession,null);
+});
