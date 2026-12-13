@@ -4,7 +4,7 @@ import {bondEpisode,lifeSnapshot} from '../br.js';
 import {QUEST} from '../quest.js';
 import {MATE_IDS} from '../roster.js';
 import {count,reject} from './progress.js';
-import {accepted,copy,frozen,legacyMate,narrativeProjection,own,stableMate,token} from './narrative-context.js';
+import {accepted,frozen,legacyMate,narrativeProjection,own,stableMate,token,record} from './narrative-context.js';
 export const createRelationship=()=>frozen({members:{},campDay:-1});
 export const bondProjection=state=>frozen(Object.fromEntries(Object.entries(state.members).map(([id,b])=>[legacyMate(id),b])));
 function projection(state,ctx){return narrativeProjection({...ctx,relationship:state});}
@@ -12,8 +12,8 @@ function owned(d,id){const key=legacyMate(id);return key&&own(d.mates,key)?key:n
 function snapshot(d){
   return {members:Object.fromEntries(Object.entries(d.bond).map(([id,b])=>[stableMate(id),b])),campDay:d.town.camp};
 }
-function valid(state){return Number.isSafeInteger(state.campDay)&&state.campDay>=-1&&Object.entries(state.members).every(([id,b])=>
-  legacyMate(id)&&count(b.p)&&count(b.s)&&b.s<=5&&Number.isSafeInteger(b.t)&&b.t>=-1&&count(b.q));}
+function valid(state){return record(state)&&record(state.members)&&Number.isSafeInteger(state.campDay)&&state.campDay>=-1&&Object.entries(state.members).every(([id,b])=>
+  legacyMate(id)&&record(b)&&count(b.p)&&count(b.s)&&b.s<=5&&Number.isSafeInteger(b.t)&&b.t>=-1&&count(b.q));}
 export function relationshipQuery(state,ctx){
   const d=projection(state,ctx),camp=B.campInfo(d);
   return frozen({bond:bondProjection(state),members:Object.fromEntries(MATE_IDS.filter(id=>own(d.mates,id)).map(id=>[stableMate(id),B.bondInfo(d,id)])),
@@ -34,8 +34,9 @@ export function reduceRelationship(state,ctx,cmd){
   if(ctx.receipt)return frozen({ok:true,already:true,relationship:state,events,steps,outcome:null});
   const d=projection(state,ctx),news=[];
   let outcome=null,refresh=false;
-  const id=owned(d,cmd.lead??cmd.id);
+  const id=owned(d,cmd.type==='sortie-completed'||cmd.type==='quest-completed'||cmd.type==='defense-completed'?cmd.lead:cmd.id);
   const run=()=>token(cmd.runId);
+  if(['init-camp','village-day','sortie-completed','quest-completed','defense-completed','sync-relationship','scene-points'].includes(cmd.type)&&ctx.internal!==true)return reject('OWNER_ONLY');
   switch(cmd.type){
     case 'init-camp':
       if(cmd.runId!==undefined&&!run())return reject('INVALID_RUN');
