@@ -121,5 +121,56 @@
         35
       ]
     ]
+  },
+  "ap2Representative": {
+    "task": "AP2",
+    "date": "2026-12-14",
+    "subjectId": "sq10",
+    "catalogId": "bsquad:main",
+    "catalogRef": "squad/assets/catalog/battle-allies.js",
+    "catalogNote": "병력 티어는 표현용 legacy art ID이며 별도 현행 전투 catalog ID가 아님.",
+    "source": {
+      "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-source-v01.png",
+      "ref": "02d500a0a16b1667d851fffe3391d664de6ff2cd",
+      "gitBlobSha": "8a4510c50e5ce82143e285f78dd0ab63e563d5dd"
+    },
+    "output": {
+      "path": "squad/art-concepts/remaster/v13/allies/sq10/ap2-representative-v01.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "transparentPixels": 1018757,
+      "partiallyTransparentPixels": 554107,
+      "bounds128": [
+        128,
+        152,
+        861,
+        1385
+      ],
+      "edgeAlphaMax": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "sha256": "8175c90096d905e372f9e678b28791249540bce5a45bf1a273a94836132a1595",
+      "gitBlobSha": "fa54746c58339b51ca8a66df145c9fa786da8492",
+      "bytes": 1607245
+    },
+    "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
+    "design": "10 장교: 적색 장교모·견장·짧은 망토·권총 실루엣. 기존 청금색 장교 후보를 색/장비에서 개선. v02 기존 비교 원본 보존.",
+    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
+    "adoption": "ADOPTED",
+    "referenceOnly": true,
+    "productApplied": false,
+    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도.",
+    "alternateLegacy": {
+      "path": "squad/art-concepts/remaster/v13/allies/sq10/sq10-source-v02.png",
+      "gitBlobSha": "affa3cf934de49880605d93ad9dbff659369a589"
+    }
   }
 }

@@ -78,5 +78,51 @@
   },
   "decision": "White/pink role recognizable. Existing glow/hurt runtime variants retained; derive/verify applied bitmap tint during UX adoption.",
   "runtimeAdoption": false,
-  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+  "ap2Representative": {
+    "task": "AP2",
+    "date": "2026-12-14",
+    "subjectId": "medic",
+    "catalogId": "bspecial:medic",
+    "catalogRef": "squad/assets/catalog/battle-allies.js",
+    "source": {
+      "path": "squad/art-concepts/remaster/v13/allies/medic/medic-source-v01.png",
+      "ref": "02d500a0a16b1667d851fffe3391d664de6ff2cd",
+      "gitBlobSha": "5f9ecb129092ad6e768176de64a32556cdeaa7e5"
+    },
+    "output": {
+      "path": "squad/art-concepts/remaster/v13/allies/medic/ap2-representative-v01.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "transparentPixels": 755512,
+      "partiallyTransparentPixels": 817352,
+      "bounds128": [
+        80,
+        36,
+        835,
+        1507
+      ],
+      "edgeAlphaMax": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "sha256": "1c1df47664e88335197d0b103722dc0fb136c4c6f3afff0693e14f390062cd6b",
+      "gitBlobSha": "add404887e08eeaf26946bf10869d526a5aa29db",
+      "bytes": 1807798
+    },
+    "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
+    "design": "백색/분홍 헬멧·큰 십자 의료 배낭/가방·작은 공통 문장. 무기 대신 장비 과장.",
+    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
+    "adoption": "CANDIDATE",
+    "referenceOnly": true,
+    "productApplied": false,
+    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도."
+  }
 }

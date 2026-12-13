@@ -126,5 +126,81 @@
       ]
     }
   },
-  "runtimeAdoption": false
+  "runtimeAdoption": false,
+  "ap2Representative": {
+    "task": "AP2",
+    "date": "2026-12-14",
+    "subjectId": "rocket",
+    "catalogId": "bspecial:rocket",
+    "catalogRef": "squad/assets/catalog/battle-allies.js",
+    "source": {
+      "path": "squad/art-concepts/remaster/v13/allies/rocket/rocket-movement-source-v02.png",
+      "ref": "02d500a0a16b1667d851fffe3391d664de6ff2cd",
+      "gitBlobSha": "7997d50ef7e8783225bdf1afcceec042fad0d6a8"
+    },
+    "output": {
+      "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v02.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "transparentPixels": 979099,
+      "partiallyTransparentPixels": 593765,
+      "bounds128": [
+        70,
+        160,
+        975,
+        1378
+      ],
+      "edgeAlphaMax": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "sha256": "4648bcfc6409a9a99a72c0eae81fc8cc7de6baa28616c3dccc1dbaa3c2384a19",
+      "gitBlobSha": "4d4b5e7b81ce3a9762327b0a9c3286892028804f",
+      "bytes": 1675028
+    },
+    "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
+    "design": "황갈색·청색 밴드, 어깨에 얹은 굵은 발사관·주황색 탄두 실루엣. 사용자 요청 수정 V02 우선 비교, V01 기존 비교 후보 보존.",
+    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
+    "adoption": "CANDIDATE",
+    "referenceOnly": true,
+    "productApplied": false,
+    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도.",
+    "comparisonCandidate": {
+      "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v01.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "transparentPixels": 864361,
+      "partiallyTransparentPixels": 708503,
+      "bounds128": [
+        14,
+        144,
+        1021,
+        1409
+      ],
+      "edgeAlphaMax": [
+        0,
+        1,
+        1,
+        8
+      ],
+      "sha256": "259392ad334b978be389c8accb19257f0b35ef269289172a1b60691d829fd13c",
+      "gitBlobSha": "ee78010a6c85a16d7350ecf9d75742c6a13640ea",
+      "bytes": 1813501,
+      "adoption": "CANDIDATE",
+      "referenceOnly": true,
+      "productApplied": false
+    }
+  }
 }

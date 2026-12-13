@@ -78,5 +78,81 @@
   },
   "decision": "Olive cap and long rifle from source; slender barrel subtle at 1x, acceptable first pass; muzzle anchor remains runtime check.",
   "runtimeAdoption": false,
-  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption."
+  "limits": "Candidate raster review only; no engine or mobile browser test. Existing gameplay, anchors, LOD, flash/variants unchanged until UX adoption.",
+  "ap2Representative": {
+    "task": "AP2",
+    "date": "2026-12-14",
+    "subjectId": "sniper",
+    "catalogId": "bspecial:sniper",
+    "catalogRef": "squad/assets/catalog/battle-allies.js",
+    "source": {
+      "path": "squad/art-concepts/remaster/v13/allies/sniper/sniper-source-v01.png",
+      "ref": "02d500a0a16b1667d851fffe3391d664de6ff2cd",
+      "gitBlobSha": "33b1b25a6c9fbd3f2ba4b6ab2a5a77e64090ae0d"
+    },
+    "output": {
+      "path": "squad/art-concepts/remaster/v13/allies/sniper/ap2-representative-v02.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "transparentPixels": 867970,
+      "partiallyTransparentPixels": 704894,
+      "bounds128": [
+        103,
+        23,
+        969,
+        1508
+      ],
+      "edgeAlphaMax": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "sha256": "fe9af6b9d069b36b17e30fb9a9c7bb9c6bd09fc58b4d5e97f775e5e1d78a6216",
+      "gitBlobSha": "82c2f86a494456aa465bae2c47145a8cc7347b71",
+      "bytes": 1925809
+    },
+    "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
+    "design": "올리브 길리슈트·큼직한 잎사귀 덩어리·긴 저격총 실루엣. 사용자 요청 수정 V02 우선 비교, V01 야전모 후보 보존.",
+    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
+    "adoption": "CANDIDATE",
+    "referenceOnly": true,
+    "productApplied": false,
+    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도.",
+    "comparisonCandidate": {
+      "path": "squad/art-concepts/remaster/v13/allies/sniper/ap2-representative-v01.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "transparentPixels": 919273,
+      "partiallyTransparentPixels": 653591,
+      "bounds128": [
+        153,
+        22,
+        970,
+        1509
+      ],
+      "edgeAlphaMax": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "sha256": "f7db2f99cb4b8612ba3d9f782eb73bc001e8651152b6d73492c31168def354f3",
+      "gitBlobSha": "b58b7cac2cbc06a7d882ca8ce5e6232ec43510a7",
+      "bytes": 1809311,
+      "adoption": "CANDIDATE",
+      "referenceOnly": true,
+      "productApplied": false
+    }
+  }
 }
