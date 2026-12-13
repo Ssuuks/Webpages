@@ -5,7 +5,7 @@ import {GUARD,CLASS,CLASSES,BLUEPRINTS,raidDue,raidNext,guardOn,guardReady,guard
   classOpen,baseB,recruitCost,gearCost,unitCost,promoteCost,raidReward,loseRaid,healSortie,syncRaid,recordSettle} from '../guard.js';
 import {FAC,FACS,KIT,KITS,DEF,facLv,facCount,facSlots,facCost,facUnlocked,scarred,autoOpen,hireOpen,autoCalc,autoCost,
   hireCost,consFix,consCost,sideReward,applyLoss,hurtLess,syncDefense,needRepair,repairCost,repair,trainCost,trainedToday,
-  kitCost,raidOpts,getDefenseLayout} from '../defense.js';
+  kitCost,raidOpts,repairRun,getDefenseLayout} from '../defense.js';
 import {raidL} from '../core.js';
 import {WALLET_IDS as W,blueprintId,kitId} from '../catalog/wallet-data.js';
 import {deepFreeze} from './roster.js';
@@ -64,9 +64,14 @@ export function defenseFacts(state,ctx,wallet){
 export function defenseLaunchFacts(state,ctx,wallet,{c,k,pick={},fix=false}){
   const d=projection(state,ctx,wallet);
   if(!positive(c)||!positive(k)||k>12||!guardOn(d)||(!fix&&!validAlert(d,{c,k}))||(fix&&!needRepair(d)))return reject('STALE');
-  const cons=consFix(d,c,k,pick);
-  return deepFreeze({ok:true,options:raidOpts(d,c,k,cons),cons,cost:consCost(d,cons),
-    repairTarget:fix?{scar:d.fort.scar[0]??'',sleep:d.fort.sleep}:null});
+  if(fix){
+    const target=repairRun(d);
+    if(c!==target.c||k!==target.k)return reject('STALE');
+    return deepFreeze({ok:true,garrison:{...guardReady(d),c,k,fix:1},cons:{},cost:{coin:0,parts:0},
+      repairTarget:{scar:d.fort.scar[0]??'',sleep:d.fort.sleep}});
+  }
+  const ro=raidOpts(d,c,k,pick);
+  return deepFreeze({ok:true,garrison:{...guardReady(d),...ro.opt,c,k},cons:ro.cons,cost:consCost(d,ro.cons),repairTarget:null});
 }
 /** Expected version/receipt, draw tape and alarm target belong to A01 admission.
  * Calls with stale target are rejected before producing candidate state.
