@@ -21,9 +21,9 @@
   "adoption": {
     "status": "ADOPTED",
     "date": "2026-12-13",
-    "revision": "v15",
-    "userDecision": "2026-12-13 최신 사용자 정정: #354에 올라간 노출 강화 시안을 메인으로 사용. 등록 이미지 대조상 V15.",
-    "superseded": "v05 보존, v07 대안/백업 보존"
+    "revision": "v23",
+    "userDecision": "사용자 첨부 완료본의 디자인 톤 정비 및 실제 업로드/반영 지시",
+    "superseded": "v15/v07 대안 백업, v05 이력 보존"
   },
   "sourceOriginal": {
     "filename": "버건디 스카프의 야전 코트.png",
@@ -95,9 +95,9 @@
     },
     {
       "subjectId": "nabi",
-      "role": "representative-fullbody",
+      "role": "representative-fullbody-alternative",
       "file": "nabi-fullbody-v15.webp",
-      "status": "ADOPTED",
+      "status": "BACKUP",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -109,10 +109,27 @@
       "sha256": "fe984e3200151ee8fa0b8fb31aec3ea324316c02aacd690d0e74a84b986d09a5",
       "gitBlobSha": "c4d4556ae97f1c60c08b79d37fa1c90e343a2828",
       "derivedFrom": "ap1_c03.sourceOriginals.nabi-fullbody-v15.webp"
+    },
+    {
+      "subjectId": "nabi",
+      "role": "representative-fullbody",
+      "file": "nabi-fullbody-v23.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        970,
+        1621
+      ],
+      "mode": "RGB",
+      "bytes": 184438,
+      "sha256": "50d35eb9e56194c165427b2817d5a0d5807292022124cad24961bb47b84731b9",
+      "gitBlobSha": "781cfffe389103303006a4519cb063a6b9965f87",
+      "derivedFrom": "ap1_c03.finalTone.sourceOriginal"
     }
   ],
   "review": {
-    "visual": "V05/V07 채택 이력 보존. 현재 V15 대표 채택, 얼굴·헤어·리본·롱코트·저격총 유지, 찢어진 차콜 이너와 목도리 형태는 V15 원화 기준.",
+    "visual": "V23 최종 대표. 사용자 완료본 기반 톤 정비: 피부, 색감, 배경, 소재 표현. V15/V07 대안 백업 및 V05 이력 보존. V02 초상과 제품 규격은 후속 검수.",
     "technical": "WebP 디코딩, 차원, SHA-256/Git blob SHA 확인. 제품 미적용 및 표시 규격 미검증."
   },
   "pixelFeatures": [
@@ -159,7 +176,7 @@
       }
     },
     "productApplied": false,
-    "review": "V15를 대표 전신으로 정정. V07은 기존 대표 이력/대안 보존. V02 초상은 얼굴·헤어 참조 및 현 기존 기본 초상 유지, 이너/목도리 차이는 U02 기술 납품에서 정합 확인.",
+    "review": "V15 채택 정정 이력 유지, 최종 사용자 완료본 톤 정비 V23 대표 채택. V02 초상 유지 및 U02에서 V23 정합 확인.",
     "technical": "PNG/WebP RGB 디코딩, 크기, SHA-256 및 Git blob 일치; 제품 표시 미검증, REQUESTED 유지.",
     "adoptionCorrection": {
       "date": "2026-12-13",
@@ -172,6 +189,39 @@
       },
       "revision": "v15",
       "reason": "최신 사용자 정정. 기존 V15 위기 전용 분류 해제; 기존 원화/제품/서사 미변경."
+    },
+    "finalTone": {
+      "date": "2026-12-13",
+      "previousAdoption": {
+        "status": "ADOPTED",
+        "date": "2026-12-13",
+        "revision": "v15",
+        "userDecision": "2026-12-13 최신 사용자 정정: #354에 올라간 노출 강화 시안을 메인으로 사용. 등록 이미지 대조상 V15.",
+        "superseded": "v05 보존, v07 대안/백업 보존"
+      },
+      "revision": "v23",
+      "userReference": {
+        "filename": "1000098550.png",
+        "dimensions": [
+          921,
+          1536
+        ],
+        "bytes": 89826,
+        "sha256": "de64b4cd93e063cfe8dd186eef27871bd27ca92dd168e2a099ee3881c2b9a2c8",
+        "gitBlobSha": "b8f71e82eef54498bec2bd93367dbf0a07e567ea"
+      },
+      "sourceOriginal": {
+        "filename": "a_highly_detailed_anime_style_full_body_character.png",
+        "dimensions": [
+          970,
+          1621
+        ],
+        "mode": "RGB",
+        "bytes": 2061958,
+        "sha256": "616a17fb2ef0fe52cad61f5d8ee6a58a677923c230ff853d327583485385747f",
+        "gitBlobSha": "efc6ac44447a0ddac2eb5db12f1dcb719419052b"
+      },
+      "technical": "Pillow RGB decode, WebP quality 92, SHA-256/Git blob SHA local and uploaded blob match. Product crop/display not tested."
     }
   }
 }
