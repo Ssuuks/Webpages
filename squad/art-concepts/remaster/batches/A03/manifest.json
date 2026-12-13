@@ -139,7 +139,7 @@
       "gitBlobSha": "7997d50ef7e8783225bdf1afcceec042fad0d6a8"
     },
     "output": {
-      "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v03.png",
+      "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v04.png",
       "dimensions": [
         1024,
         1536
@@ -147,31 +147,31 @@
       "mode": "RGBA",
       "alphaMin": 0,
       "alphaMax": 254,
-      "transparentPixels": 1002614,
-      "partiallyTransparentPixels": 570250,
+      "transparentPixels": 975321,
+      "partiallyTransparentPixels": 597543,
       "bounds128": [
-        74,
-        149,
-        981,
-        1367
+        150,
+        130,
+        978,
+        1418
       ],
       "edgeAlphaMax": [
         0,
-        1,
+        0,
         1,
         0
       ],
-      "sha256": "42cc7e6a585e230055a5842c4c2cc3723dcd1c863aba653cc82e5d1d867e005f",
-      "gitBlobSha": "da55abb8a527d281a8e7714ca13449b99bed7409",
-      "bytes": 1626316
+      "sha256": "589176f9e8ae0729e0cc9fb01566ce9b060cef09249e2e911a51578ec831ba49",
+      "gitBlobSha": "5d01eb722605c950293b8483e02067a358feb7ff",
+      "bytes": 1721399
     },
     "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
-    "design": "황갈색·청색 밴드, 오른쪽 어깨 위에만 얹은 굵은 발사관·주황색 탄두 실루엣. 목 뒤를 가로지르지 않도록 V03 수정. V01/V02 비교 후보 보존.",
+    "design": "V04 신규 제작: 일반병 채택 SD를 스타일 입력으로 사용, 황갈색 군장·청색 헬멧 줄·날개별 배낭·오른쪽 어깨에 둔 굵고 단순한 발사관. 탄두 생략, 자연스러운 자세 우선. V01~V03 비교 후보 보존.",
     "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
     "adoption": "CANDIDATE",
     "referenceOnly": true,
     "productApplied": false,
-    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도. V03 밝고 어두운 실제 알파 합성 및 오른쪽 어깨 자세, 장비와 발 전체 확인.",
+    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도. V03 밝고 어두운 실제 알파 합성 및 오른쪽 어깨 자세, 장비와 발 전체 확인. V04 실제 밝고 어두운 배경 합성에서 전신·장비 온전, 가장자리 알파>=128 없음.",
     "comparisonCandidates": [
       {
         "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v01.png",
@@ -233,6 +233,37 @@
         "referenceOnly": true,
         "productApplied": false,
         "note": "목 뒤를 가로지르는 자세 수정 요청으로 V03 우선"
+      },
+      {
+        "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v03.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "transparentPixels": 1002614,
+        "partiallyTransparentPixels": 570250,
+        "bounds128": [
+          74,
+          149,
+          981,
+          1367
+        ],
+        "edgeAlphaMax": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "sha256": "42cc7e6a585e230055a5842c4c2cc3723dcd1c863aba653cc82e5d1d867e005f",
+        "gitBlobSha": "da55abb8a527d281a8e7714ca13449b99bed7409",
+        "bytes": 1626316,
+        "adoption": "CANDIDATE",
+        "referenceOnly": true,
+        "productApplied": false,
+        "note": "V03 오른쪽 어깨 수정; 사용자 완전 신규 구도 요청으로 V04 우선"
       }
     ]
   }
