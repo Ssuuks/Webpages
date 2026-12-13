@@ -7,6 +7,8 @@ import * as field from '../catalog/battle-field.js';
 import * as facilities from '../catalog/battle-facilities.js';
 import * as growth from '../catalog/battle-growth.js';
 import * as variants from '../catalog/battle-variants.js';
+import {WEAPON} from '../catalog/combat-tuning.js';
+export const CAMPAIGN_CRATE_RANK='bmod:campaign-crate-rank';
 
 const parts=[allies,foes,field,facilities,growth,variants];
 const copy=v=>structuredClone(v);
@@ -31,6 +33,8 @@ export const productBindings=Object.freeze((()=>{
 function definitionSet() {
   const l2=newMap(copy([...common,...parts.flatMap(p=>p.l2)]),'L2');
   const battle=newMap(copy(parts.flatMap(p=>p.battle)),'Battle');
+  battle.set(CAMPAIGN_CRATE_RANK,{namespace:'bmod',id:CAMPAIGN_CRATE_RANK,source:'campaign legacy WEAPON rank (G01 crates)',
+    data:{label:'campaign crate rank',maxLv:3,effects:[{kind:'attack.mul',value:WEAPON.slice(1,4),src:['body']}]}});
   for(const p of [...variants.weaponProfiles].sort((a,b)=>a.template<b.template?-1:a.template>b.template?1:0)) {
     const w=lookup(battle,'bweapon:'+p.weaponKey).data;
     const pristine=lookup(l2,w.template);

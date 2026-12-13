@@ -72,7 +72,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   screen.stats.kills=p.kills;
   screen.stats.lost=p.ledger.lost;screen.stats.healed=p.ledger.healed;screen.stats.gained=p.ledger.gained;
   screen.stats.lostBy=p.losses;
-  screen.stats.coins=p.rewards.reduce((n,r)=>{const x=session.rewardInfo(r.key);return n+(x?.type==='coin'?x.v:0);},0);
+  screen.stats.coins=p.rewards.reduce((n,r)=>{const x=session.rewardInfo(r.key);return n+(x?.type==='coin'?x.v:x?.type==='lucky'&&x.size===1&&r.claimed?13:0);},0);
   if(p.hero)screen.stats.heroUses=p.hero.uses;
   const ev=[];
   if(events){

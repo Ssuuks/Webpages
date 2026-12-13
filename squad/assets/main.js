@@ -3,7 +3,7 @@ import {
   DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, starsFor, starGoals, parFor, coinsFor,
   progress, radius, newEndless, endlessCoins, segInfo, upgCap, expectAt, petCoinMul,
   CARD, WEAPON, offerOf, segKings, cardInfo, fxOf, fxSlots, combosOn, comboOn, doorMul, swapCombos,
-  RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, eggP, fxCan, flameOn,
+  RELIC, relicsOf, mutLv, mutRaw, mutWard, enhN, tierMax, spMax, spEscort, fxCan, flameOn,
   nMax, fmtN, trimT, bldSpeed, MILESTONE, milestoneMul, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, rerollNext, relicMax, PET_TEAM_MAX, gunOf, dps, fxLv, comboParts, comboList, COMBO_HALF, bossPatsAt, LANES, SAW2, segMood, segBk, petsOf,
 } from './core.js';
 import { createRenderer, RELIC_COL, WTIER } from './render.js';
@@ -2576,7 +2576,7 @@ function openPick() {
   $('scrPick').classList.toggle('rest', rest);
   if (rest) { restAt = performance.now(); renderRest(); setTimeout(() => { if (restOn()) $('restOk').focus({ preventScroll: true }); }, 30); }
   renderPick();
-  saveRunNow();   // phase는 'arena' 그대로라 저장된다 — 여기서 닫아도 같은 카드로 이어 한다
+  saveRunNow();   // BR offer와 G02 카드를 함께 저장; 이어 할 때 같은 카드
   show('scrPick');
   armHistory();
 }
@@ -3494,37 +3494,12 @@ function handleEvents(ev) {
         restInfo = { ...(restInfo && restInfo.seg === e.seg ? restInfo : {}), ...e };
         if (e.cut > 0) sfx.coin();
         break;
-      case 'brSegClear':
-        restInfo={...(restInfo?.seg===e.seg?restInfo:{}),seg:e.seg,coins:e.coins};
-        $('bossBar').hidden=true;bossBarFor=null;hideEta();
-        toast(`보스 격파! 코인 +${e.coins} 적립`,1800);break;
       case 'segClear':
-        // 무한모드: 보스를 잡았다 — 결과 화면 없이 곧 다음 구간(코인은 판 안에 적립)
-        restInfo = { ...(restInfo && restInfo.seg === e.seg ? restInfo : {}), seg: e.seg, coins: e.coins };   // 93절 정비 보고(코인)
-        $('bossBar').hidden = true;
-        $('bossBar').classList.remove('rage');
-        bossBarFor = null;
-        hideEta();
-        // 펫 알: 대왕은 반드시, 그 밖의 보스는 확률로(뽑기 난수는 시뮬레이션 밖). 바로 저장한다(이어하기로 두 번 받지 않게 판도 함께)
-        // 대왕이 아닌 보스의 확률은 core.eggP(수집가의 가방 유물이면 15 → 35%)
-        {
-          // 74절: 판 도중 최고 기록을 넘긴 그 보스에서 한 번 알린다(기록은 판이 끝나야 저장되니, 지금 기록 = 이 판 앞까지의 최고)
-          const eb = endlessBest(), nb = s.endless ? s.endless.bosses | 0 : 0;
-          const rec = eb.best > 0 && nb === eb.best + 1 && !testRun();
-          const head = rec ? `최고 기록 경신! 보스 ${nb} ·` : '보스 격파!';
-          // 단계 3: 덱 동료의 신호(보스마다 하나씩 차례로 · 대왕은 전원 · 처음 닿는 바퀴는 고르는 신호) — 부품과 함께 바로 저장한다
-          if (petOpen()) {
-            const egg = e.tag === 'super' || Math.random() < eggP(s);
-            if (egg) { data.parts += CALL.egg; partsEvent(data, e.tag === 'super' ? 'endless-king' : 'endless-boss', CALL.egg, { seg: nb }); if (run) run.eggs = (run.eggs | 0) + 1; }
-            const g = grantBoss(data, deckOfRun(s), nb, eb.best);
-            save(data);
-            saveRunNow();
-            const sg = Object.entries(g.sig).map(([id, n]) => `${MATES[id].name} +${n}`).join(' · ');
-            toast(`${head} 코인 +${e.coins} 적립${egg ? ` · 부품 +${CALL.egg}` : ''}${sg ? ` · 신호 ${sg}` : ''}${g.pick ? ` · 고르는 신호 +${g.pick}` : ''}`, rec || egg ? 2800 : 2200);
-            if (g.first.length) setTimeout(() => toast(g.first.map((id) => `${MATES[id].name}: “${MATE_LINES[id].call}”`).join(' '), 3200), 2300);
-          } else toast(`${head} 코인 +${e.coins} 적립`, rec ? 2800 : 1800);
-        }
-        break;
+        // G02 keeps the verified boss receipt in the active run; permanent currency and
+        // signals go through settleEndless, never through a visual event.
+        restInfo={...(restInfo?.seg===e.seg?restInfo:{}),seg:e.seg,coins:e.coins};
+        $('bossBar').hidden=true;$('bossBar').classList.remove('rage');bossBarFor=null;hideEta();
+        toast(`보스 격파! 코인 +${e.coins} 적립`,1800);break;
       case 'bossClear':   // 74절: 보스전 결과 띠
         restInfo = { ...(restInfo && restInfo.seg === e.seg ? restInfo : {}), seg: e.seg, secs: e.secs, perfect: e.perfect, close: e.close, lost: e.lost, bonus: e.bonus };   // 93절 정비 보고에도
         showBossClear(e);

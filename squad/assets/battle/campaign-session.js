@@ -1,7 +1,9 @@
 // CD-E07-A: campaign generation/progression is supplied by G01; only BR/L2 executes the encounter.
 // No DOM, Wallet, legacy tick or storage dependency. The app owns settlement and save publication.
 import {createBattle, restoreBattle} from './runtime.js';
-import {productRequiredAhead, projectWeaponModifiers} from './product.js';
+import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK} from './product.js';
+import {nice} from '../kernel/math.js';
+import {LANES} from './terrain.js';
 import {MAX_N, ROAD} from './geometry.js';
 import {MAX_MAGNITUDE, MAX_RATE} from './l2/engine.js';
 
@@ -48,7 +50,7 @@ export function projectCampaignStage(content, level, {scope='campaign',endless=f
       const rewardKey=scope+':prop:'+p.id;
       if (Object.hasOwn(rewards,rewardKey)) throw new TypeError('Duplicate campaign prop '+p.id);
       const {type,v,k,size}=p.reward;
-      rewards[rewardKey]=endless?{...p.reward,...(p.lg?{group:p.lg}:{}),...(p.treasure?{treasure:true}:{})}:type==='unit'?{type,k}:type==='lucky'?{type,size}:type==='gun'?{type}:{type,v};
+      rewards[rewardKey]=endless?{...p.reward,...(p.lg?{group:p.lg}:{}),...(p.treasure?{treasure:true}:{})}:type==='unit'?{type,k}:type==='lucky'?{type,size,grouped:!!p.lg}:type==='gun'?{type}:{type,v};
       return {...loc,def:'bprop:reward-crate',rewardKey,...(p.lg?{group:'campaign:lucky:'+p.lg}:{})};
     }
     if (!props.has(p.kind)) throw new TypeError('Unmapped campaign prop '+p.kind);
@@ -85,6 +87,7 @@ export function campaignSettlementFacts(result,rewards) {
     const r=rewards[receipt.key];
     if (!r) throw new TypeError('Unknown campaign settlement reward '+receipt.key);
     if (r.type==='coin') crateCoins+=r.v;
+    else if(r.type==='lucky'&&r.size===1&&receipt.claimed)crateCoins+=13;
     else if (!receipt.claimed) unresolved.push(Object.freeze({key:receipt.key,type:r.type}));
   }
   const kills=Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count:0),0);
@@ -99,9 +102,16 @@ const portsFor = (mode, rewards) => ({
     if (f.kind!=='rewardEarned') return [];
     const row=rewards[f.receipt.key];
     if (!row) throw new Error('Unknown campaign reward '+f.receipt.key);
-    const commands=row.type==='men'?[{kind:'grantTroops',n:row.v,why:'crate'}]:
-      row.type==='unit'?[{kind:'addSpecial',special:'bspecial:'+row.k}]:[];
-    // Coin/gun/lucky receipts are deliberately left pending for G01 policy integration.
+    const gain=n=>({kind:'grantTroops',n,why:'crate'});
+    const raise=fallback=>({kind:'raiseRank',src:'campaign:crate-rank',mod:CAMPAIGN_CRATE_RANK,fallback});
+    const part=p=>Math.max(1,Math.round(live.n*p));
+    const commands=row.type==='men'?[gain(row.v)]:
+      row.type==='unit'?[{kind:'addSpecial',special:'bspecial:'+row.k}]:
+      row.type==='gun'?[raise(Math.max(5,nice(live.n*.2)))]:
+      row.type==='coin'?[gain(0)]:
+      row.type==='lucky'?(row.size===0?[{kind:'trapLoss',n:part(LANES.trap)}]:
+        row.size===1?[gain(part(.1))]:row.size===2?[gain(part(.3))]:
+        [raise(part(.3)),gain(part(row.grouped?LANES.big:.4))]):[];
     return commands.length?[{kind:'claimReward',id:f.receipt.id,commands}]:[];
   },
 });

@@ -1,7 +1,7 @@
 // Existing G02 generation and rules, applied to detached candidates. BR never steps
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
-  segInfo,segCoins,eggP,mutLv,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
+  segInfo,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
 import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
@@ -52,7 +52,8 @@ function modeDiff(content,mode,s,view,activeMods,{id,allowStage=true}={}){
   const e=s.endless,advance=e.seg!==mode.segment;
   const prep=advance?stageOf(content,s):null;
   if(advance&&!allowStage)throw new Error('Unexpected stage inside reward');
-  const commands=[],n=Math.round(s.squad.n)-view.n;
+  const commands=[],n=Math.round(s.squad.n)-view.n,slotCap=spMax(s);
+  if(slotCap!==mode.slotCap)commands.push({kind:'setSpecialCap',cap:slotCap});
   if(n>0)commands.push({kind:'grantTroops',n,why:'mode'});
   if(n<0&&s.squad.n>0)commands.push({kind:'retireTroops',n:-n});
   for(const p of s.squad.sp){
@@ -67,7 +68,7 @@ function modeDiff(content,mode,s,view,activeMods,{id,allowStage=true}={}){
   return {commands,next:{...mode,segment:e.seg,policy:modeOf(s),gunStars:s.squad.tier,n:s.squad.n,
     bossT:s.stats.bossT,segs:s.stats.segs,luck:s.stats.luck,crateCoins:s.stats.coins,
     ...(prep?{visual:visualOf(s),arena:arenaOf(s),rewards:prep.rewards}:{}),offer,
-    issued:mod.issued,unmapped:mod.unmapped,events:copy(s.ev)}};
+    issued:mod.issued,slotCap,unmapped:mod.unmapped,events:copy(s.ev)}};
 }
 
 export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
@@ -82,11 +83,11 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless'},stage:out.stage,
       initial:{troops:start,cap:ENDLESS.maxN,attackMul:1+0.05*(initial.fireLv??baseFire??0),weapon:'bweapon:'+weapon,
         ...(hero?{heroCharge:(hero.charge??0)*100}:{})},
-      loadout:{specialCap:4,specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,
+      loadout:{specialCap:4,startSpecialCap:spMax(initial),specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,
         ...(hero?{hero:'bhero:'+hero.id}:{}),supports:support.map(x=>'bsupport:'+x.id)}},
       meta:{segment:1,arena:arenaOf(initial),rewards:out.rewards,ledger:[],issued:mods.issued,
         initialCommand:{kind:'setMods',...(mods.command??{}),add:[{src:'core:launch',mod:'bmod:ally-saw-special-guard'},...(mods.command?.add??[])]},
-        visual:visualOf(initial),policy:modeOf(initial),gunStars:initial.squad.tier,n:start,crateCoins:0,events:[],unmapped:mods.unmapped}};
+        visual:visualOf(initial),policy:modeOf(initial),slotCap:spMax(initial),gunStars:initial.squad.tier,n:start,crateCoins:0,events:[],unmapped:mods.unmapped}};
   }
   const policy={
     bossTerms:m=>{const s=scratch(m),i=segInfo(m.segment);return {grade:i.tag,coin:segCoins(m.segment),parts:CALL.egg,eggChance:eggP(s)};},
@@ -142,7 +143,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     if(withEvents){
       const key=JSON.stringify(m.events);
       if(key!==lastEvents&&m.events?.length){
-        st.ev.push(...m.events.filter(e=>e.t!=='bossDead').map(e=>e.t==='segClear'?{...e,t:'brSegClear'}:e));
+        st.ev.push(...m.events.filter(e=>e.t!=='bossDead'));
       }
       lastEvents=key;
     }

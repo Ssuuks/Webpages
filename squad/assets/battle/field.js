@@ -69,6 +69,16 @@ export function onPort(ctx, ev) {
   if (!g) return false;
   const s = ctx.stage.rows[g.row].cells[g.cell].shot;
   g.acc += ev.amount;
+  // Long endless runs can deal millions in one hit. Bulk-advance before the
+  // small ordinary loop, keeping the same cap and fractional remainder.
+  const whole=Math.floor(g.acc/s.per);
+  if(whole>4096){
+    const toCap=Math.max(0,Math.ceil((s.cap-g.v)/s.step)), count=Math.min(whole-1,toCap);
+    if(count>0){
+      g.acc-=count*s.per;
+      g.v=count===toCap?s.cap:g.v+count*s.step;
+    }
+  }
   while (g.acc >= s.per && (s.step > 0 ? g.v < s.cap : g.v > s.cap)) { g.acc -= s.per; g.v = s.step > 0 ? Math.min(s.cap, g.v + s.step) : Math.max(s.cap, g.v + s.step); }
   if (g.v === s.cap) g.acc = 0;
   return true;

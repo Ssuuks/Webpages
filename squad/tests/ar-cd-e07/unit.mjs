@@ -245,3 +245,42 @@ test('E07 settlement receipts survive a later distinct run and save normalizatio
   assert.equal(rememberRunSettlement(r,'run-older'),false);
   assert.equal(rememberRunSettlement(r,'run-distinct'),true);
 });
+test('E07: fourth special is gated by the adopted roster entitlement and persists after restore',async()=>{
+  const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
+  const b=createBattle({content,config:{runId:'g02-slots',seed:10,squad:'bsquad:main',mode:{win:'none',kind:'endless'},
+    initial:{troops:70},loadout:{specialCap:4,startSpecialCap:3,facilities:[],
+    specials:['bspecial:medic','bspecial:rocket','bspecial:sniper']},
+    stage:{rows:[],props:[],foes:[],speed:0,window:{ahead:120,back:10}}}});
+  b.command({kind:'addSpecial',special:'bspecial:flame'});
+  assert.equal(b.facts().specials,3);
+  assert.equal(b.command({kind:'setSpecialCap',cap:4}).ok,true);
+  assert.equal(b.command({kind:'addSpecial',special:'bspecial:flame'}).ok,true);
+  const r=restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  assert.equal(r.facts().specials,4);
+  assert.equal(r.command({kind:'setSpecialCap',cap:3}).ok,false);
+});
+test('E07: high-damage gate saturates without walking billions of increments',async()=>{
+  const {onPort}=await import('../../assets/battle/field.js');
+  const g={l2:1,row:0,cell:0,v:0,acc:0};
+  const ctx={st:{field:{gates:[g]}},stage:{rows:[{cells:[{shot:{per:.5,step:1,cap:10_000_000_000}}]}]}};
+  assert.ok(onPort(ctx,{tgt:1,amount:1e12}));
+  assert.equal(g.v,10_000_000_000);
+  assert.equal(g.acc,0);
+});
+test('E07: campaign gun/lucky crates claim their combat and coin rewards once across reload',()=>{
+  const level=prepareLevel(1),props=[
+    {kind:'crate',x0:-1,x1:1,z:4,hp:1,id:101,reward:{type:'gun'}},
+    {kind:'crate',x0:-1,x1:1,z:8,hp:1,id:102,reward:{type:'lucky',size:1}},
+  ];
+  const b=createCampaignSession({content,runId:'campaign-rank',level:{...level,props,speed:0,foes:[],rows:[]},
+    biome:'desert',bossGap:BOSS_GAP,start:60});
+  tick(b,300);
+  const r=restore(b),snapshot=r.checkpoint().battle;
+  assert.equal(snapshot.stats.rewards.length,2);
+  assert.ok(snapshot.stats.rewards.every(x=>x.claimed));
+  assert.equal(snapshot.squad.n,66);
+  assert.equal(snapshot.mods.find(x=>x.mod==='bmod:campaign-crate-rank').lv,1);
+  assert.equal(r.abort().ok,true);
+  assert.equal(r.settlementFacts().crateCoins,13);
+  assert.deepEqual(r.settlementFacts().unresolved,[]);
+});

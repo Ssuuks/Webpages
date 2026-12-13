@@ -26,12 +26,13 @@ export const MAX_DEFERRED = 256;
 const PHASES = ['run', 'arena', 'offer', 'won', 'lost', 'aborted'];
 const TERMINAL = new Set(['won', 'lost', 'aborted']);
 const FACT_ORDER = ['rewardEarned', 'arenaEnter', 'segmentEnd', 'bossDown', 'offerOpen'];
-const REWARD_COMMANDS = new Set(['retireTroops','grantTroops', 'setWeapon', 'setMods', 'addSpecial', 'levelSpecial']);
+const REWARD_COMMANDS = new Set(['raiseRank','trapLoss','retireTroops','grantTroops', 'setWeapon', 'setMods', 'addSpecial', 'levelSpecial']);
 /** Event types whose source is attributed through registry/tombstone (§6.5). */
 const ATTRIBUTED = new Set(['damage', 'heal', 'kill', 'port']);
 const COMMANDS = {
   choose: ['offer'], grantTroops: ['run', 'arena', 'offer'], setWeapon: ['run', 'arena', 'offer'], addSpecial: ['run', 'arena', 'offer'],
-  retireTroops:['run','arena','offer'],
+  raiseRank:['run','arena','offer'],trapLoss:['run','arena','offer'],
+  retireTroops:['run','arena','offer'],setSpecialCap:['run','arena','offer'],
   beginSegment: ['run', 'offer', 'arena'], enterArena: ['run', 'offer'], abort: ['run', 'arena', 'offer'], openOffer: ['run', 'arena'],
   setMods: ['run', 'arena', 'offer'], levelSpecial: ['run', 'arena', 'offer'], claimReward: ['run', 'arena', 'offer'],
   // E05-B/C Runtime boundaries only (§8): setFront{hold} is the defence front input (G03 owns the defence policy);
@@ -136,6 +137,7 @@ function admitConfig(c, content) {
   if (!m || !['boss', 'distance', 'none'].includes(m.win) || (m.win === 'distance' && !Number.isFinite(m.endZ))) bad('config.mode', 'win boss|distance(endZ)|none');
   const l = c.loadout;
   if (!l || !Array.isArray(l.specials) || !Array.isArray(l.facilities) || !Number.isSafeInteger(l.specialCap) || l.specialCap < 0) bad('config.loadout', 'specials/facilities/specialCap');
+  if(l.startSpecialCap!==undefined&&(!Number.isSafeInteger(l.startSpecialCap)||l.startSpecialCap<l.specials.length||l.startSpecialCap>l.specialCap))bad('config.loadout.startSpecialCap','initial slot cap');
   if (l.specials.length > l.specialCap) bad('config.loadout.specials', 'exceeds specialCap');
   l.specials.forEach(k => defOf(content, k, 'bspecial'));
   l.facilities.forEach(f => {
@@ -182,7 +184,7 @@ export function createBattle({ config, content, ports = {} }) {
     clock: { tick: 0, t: 0, phase: 'run', endT: 0, cause: null, epoch: 0 },
     squad: BS.createSquad(sqDef, 0, 0),
     field: BF.createField(), foes: BE.createFoes(), forces: { body: null, hero: null, supports: [], sources: [] }, raidFac: BD.createRaidFac(),
-    mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0 }, stats: { damage: {}, kills: {}, healing: {}, events: 0 },
+    mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0, ...(cfg.loadout.startSpecialCap===undefined?{}:{specialCap:cfg.loadout.startSpecialCap}) }, stats: { damage: {}, kills: {}, healing: {}, events: 0 },
     rng: { ai: rng('ai'), field: rng('field'), squad: rng('squad') }, nextId: 1, deferred: [], pendingFacts: [], registry: {}, tombstones: {},
     diagnostics: { droppedDeferred: 0, saturated: 0, ignoredTerminalCmds: 0, hookRejected: 0, rootFallback: 0 },
   };
@@ -301,7 +303,7 @@ function runtime(cfg, content, st0, l20, ports) {
   function acquire(kind) {
     const d = defOf(content, kind, 'bspecial'), sq = S.st.squad, have = sq.sp.find(x => x.kind === kind);
     if (have && have.lv < specialMaxLv(d)) return levelUp(have);
-    if (have || sq.sp.length >= cfg.loadout.specialCap) {
+    if (have || sq.sp.length >= (S.st.mode.specialCap??cfg.loadout.specialCap)) {
       if (d.fallback === undefined) reject(have ? 'max-level' : 'special-cap');
       BS.applyGain(sq, d.fallback, 'special', sqDef, pipe());
       cues.push({ kind: 'specialFallback', special: kind, n: d.fallback });
@@ -608,6 +610,24 @@ function runtime(cfg, content, st0, l20, ports) {
       case 'grantTroops':
         if (!Number.isSafeInteger(cmd.n) || cmd.n < 0) reject('bad-n');
         BS.applyGain(sq, cmd.n, typeof cmd.why === 'string' ? cmd.why : 'command', sqDef, pipe()); return;
+      case 'raiseRank': {
+        if(!isSrc(cmd.src)||!Number.isSafeInteger(cmd.fallback)||cmd.fallback<0)reject('bad-rank');
+        const d=defOf(content,cmd.mod,'bmod');
+        if(d.kitOnly||d.uses!==undefined||d.duration!==undefined)reject('bad-rank-mod');
+        const lv=findMod(cmd.mod,'cmd',cmd.src)?.lv??0;
+        if(lv===d.maxLv)BS.applyGain(sq,cmd.fallback,'crate',sqDef,pipe());
+        else upsertMod(cmd.mod,'cmd',cmd.src,lv+1,null,null);
+        BA.sync(ctx);return;
+      }
+      case 'trapLoss': {
+        if(!Number.isSafeInteger(cmd.n)||cmd.n<1)reject('bad-trap-loss');
+        BS.applyGate(sq,'add',-cmd.n,sqDef,pipe());BA.sync(ctx);return;
+      }
+      case 'setSpecialCap': {
+        if(cfg.mode.kind!=='endless'||!Number.isSafeInteger(cmd.cap)||cmd.cap<sq.sp.length||cmd.cap>cfg.loadout.specialCap)
+          reject('bad-special-cap');
+        st.mode.specialCap=cmd.cap;return;
+      }
       case 'retireTroops': {
         if(cfg.mode.kind!=='endless'||!Number.isSafeInteger(cmd.n)||cmd.n<1||cmd.n>=sq.n)reject('bad-retirement');
         BS.retireTroops(sq,cmd.n);
@@ -842,6 +862,8 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const [cause, n] of Object.entries(sq.recoveryByCause)) int(n, 1, sq.ledger.byCause[cause]?.lost ?? 0, 'squad.recoveryByCause.' + cause);
     need(BS.recoverable(sq) === tot.lost - (sq.ledger.byCause.gate?.lost ?? 0) - (sq.ledger.byCause.settled?.lost??0) - tot.healed, 'squad.recoveryByCause', 'combat loss ledger does not close');
     need(sq.pool === BS.recoverable(sq, sqDef.pool?.exclude), 'squad.pool', 'derived ordinary heal subtotal');
+    if(st.mode.specialCap!==undefined)int(st.mode.specialCap,sq.sp.length,cfg.loadout.specialCap,'mode.specialCap');
+    if(cfg.loadout.startSpecialCap!==undefined)need(st.mode.specialCap!==undefined,'mode.specialCap','missing configured limit');
     need(sq.sp.length <= cfg.loadout.specialCap, 'squad.sp', 'exceeds specialCap');
     int(sq.nextOrder, 1, Number.MAX_SAFE_INTEGER, 'squad.nextOrder');
     const orders = new Set();

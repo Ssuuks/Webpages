@@ -19,7 +19,7 @@ import {createModifierSlots,resolveContact} from './battle/slots.js';
 import {createBattleStep} from './battle/step.js';
 import { hash } from './kernel/hash.js';
 import { rand, randomBetween as U, chance } from './kernel/rng.js';
-import { clamp, overlap } from './kernel/math.js';
+import { clamp, overlap, nice } from './kernel/math.js';
 import { DT } from './kernel/contracts.js';
 export { hash, rand, DT };
 import { initRaidFacilities, absorbFacilityContact, recordFacilityLoss, facilitySupplyRate, facilityMoveRate, stepRaidFacilities, damageFacilityOnBreach } from './facilities.js';
@@ -169,17 +169,7 @@ export function radius(n) { return radiusWithCap(n, RCAP); }
 export const radiusFor = s => radiusWithCap(s.squad.n, capFor(s));
 export function volleySize(...args) { return projectiles.volleySize(...args); }
 
-/* 보기 좋은 숫자로 반올림 */
-export function nice(x) {
-  const a = Math.abs(x);
-  const s = x < 0 ? -1 : 1;
-  let r;
-  if (a < 20) r = Math.round(a);
-  else if (a < 100) r = Math.round(a / 5) * 5;
-  else if (a < 1000) r = Math.round(a / 10) * 10;
-  else r = Math.round(a / 50) * 50;
-  return s * r;
-}
+export {nice};
 
 /* 게이트 연산. 결과가 0 이하면 전멸(덧셈만 가능, 나눗셈은 올림이라 0이 되지 않는다) */
 export function applyOp(n, op, v, max = NCAP) {
