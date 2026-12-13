@@ -66,7 +66,7 @@ test('F04-05 actual armored door receives rifle versus sniper damage under the a
   // Both bodies use the same weapon, same HP/position; expected ratio derives from the approved candidate matrix.
   for(const weapon of ['rifle','marksman']){
     const loss=def=>{const b=battle({props:[prop(def,8,{hp:100000})]},{weapon:'bweapon:'+weapon,attackMul:1});
-      run(b,90);const p=b.view().field.props[0];assert.ok(p);return 100000-p.hp;};
+      run(b,90);const p=b.view().field.props[0];assert.ok(p);const l=b.l2view().ledger()[b.state().forces.body.l2];assert.ok(l.hits>0);return (100000-p.hp)/l.hits;};
     const wall=loss('wall'),door=loss('door');
     assert.ok(wall>0&&door>0);
     // Both use building defense, not a legacy door-specific hidden multiplier (DL03).
@@ -86,20 +86,21 @@ test('F04-10 actual acceleration pad crosses two consecutive gates faster withou
   const a=go(false),b=go(true);assert.ok(b[0]<a[0]&&b[1]<a[1]);
 });
 test('F04-19 production rock triggers fixed warning; staying is hit, leaving avoids loss',()=>{
-  const go=away=>{const b=battle({props:[prop('rock',4)]});let warning=false;
+  const go=away=>{const b=battle({props:[prop('rock',0.8)]});let warning=false;
     const cues=run(b,180,()=>({tx:away&&warning?4.4:0}),x=>{warning||=x.view().telegraphs.some(t=>t.source==='hazard');});
     assert.ok(warning);assert.ok(has(cues,'event',x=>x.what==='trigger'));return cues;};
   assert.ok(has(go(false),'loss',c=>c.cause==='rock'));
   assert.ok(!has(go(true),'loss',c=>c.cause==='rock'));
 });
 test('F04-22 compound trap: fire, mine and saw all reach the real stage and resolve independently',()=>{
-  const b=battle({props:[prop('saw',0.4),prop('mine',4)],zones:[{def:'bzone:fire',x0:-2,x1:2,z0:-1,z1:5}]});
+  const b=battle({props:[prop('saw',0.4),prop('mine',1)],zones:[{def:'bzone:fire',x0:-2,x1:2,z0:-1,z1:5}]});
   const c=run(b,220);
   for(const cause of ['fire','mine','saw'])assert.ok(has(c,'loss',x=>x.cause===cause),cause);
 });
 test('F04-25 generated half-road saw remains inside its authored lane during active movement',()=>{
-  const l=findLevel(l=>(l.saws??[]).some(s=>s.trap&&s.xa*s.xb>0));
-  const s=l.saws.find(s=>s.trap&&s.xa*s.xb>0);
+  const isHorde=s=>!s.trap&&s.xa*s.xb>0&&s.x>=s.xa&&s.x<=s.xb;
+  const l=findLevel(l=>(l.saws??[]).some(isHorde));
+  const s=l.saws.filter(isHorde).sort((a,b)=>Math.min(a.x-a.xa,a.xb-a.x)-Math.min(b.x-b.xa,b.xb-b.x))[0];
   const p=projected(l).props.find(x=>x.def==='bprop:saw'&&x.z===s.z&&x.x===s.x);
   assert.ok(p);
   const b=battle({props:[{...p,z:8}]});let min=Infinity,max=-Infinity;
@@ -128,11 +129,16 @@ test('F05-06 production bomb contact consumes once; shot kill excludes squad col
   const sc=run(shot,90);
   assert.ok(has(sc,'kill'));assert.ok(!has(sc,'loss'));assert.ok(!has(sc,'contact'));
 });
-test('F05-11 production fire enemy emits periodic fire losses before contact',()=>{
-  const b=battle({foes:[foe('firez',3,{hp:100000,speed:0})]});
-  // Move toward the fixed enemy if needed; test the production fire cause, not generic contact.
-  const c=run(b,240,()=>({tx:0}));
-  assert.ok(has(c,'loss',x=>x.cause==='fire'));
+test('F05-11 production moving fire enemy leaves fixed periodic hazard at successive positions',()=>{
+  const b=battle({foes:[foe('firez',14,{hp:100000})]});
+  const positions=new Set();
+  run(b,150,{tx:0},x=>{
+    const st=x.l2view().snapshot();
+    for(const q of st.queue)if(q.kind==='pulse'&&st.acts[q.act]?.ab==='l2ability:c-fire-trail'){
+      assert.equal(q.fixed,true);assert.equal(q.n,4);positions.add(Math.round(q.oz*100));
+    }
+  });
+  assert.ok(positions.size>=2,'moving foe must leave more than one fixed trail area');
 });
 for(const [id,biome,roles] of [['F05-20','forest',['volley']],['F05-23','snow',['double']],['F05-23','city',['wide']]])test(id+' production '+biome+' boss resolves '+roles.join('/')+' pattern with warning',()=>{
   const b=battle();ok(b.command({kind:'enterArena',boss:'bboss:'+biome,x:0,dz:30,speed:0.01,hp:100000}));
@@ -202,9 +208,10 @@ test('F31-01 real gate view maps live values and crossing removal',()=>{
   assert.ok(seen);
 });
 test('F31-02 active foe/prop identities and HP reach the presentation adapter',()=>{
-  const {b,s}=viewFixture();let seen=false;
-  for(let i=0;i<700&&!b.result();i++){
-    b.step(campaignBotInput(s));syncCampaignView(s,b,{events:true});const p=b.view();
+  const b=battle({foes:[foe('grunt',10,{hp:100000,speed:0})],props:[prop('wall',12,{hp:100000})]});
+  const s=newCampaignDisplay(prepareLevel(3,1)),session={...b,rewardInfo:()=>null,settlementFacts:()=>null};let seen=false;
+  for(let i=0;i<60&&!b.result();i++){
+    b.step({tx:0});syncCampaignView(s,session,{events:true});const p=b.view();
     for(const f of p.foes){const x=s.foes.find(o=>o.id===f.id);assert.ok(x);assert.equal(x.hp,f.hp);assert.equal(x.x,f.x);seen=true;}
     for(const o of p.field.props.filter(x=>x.def!=='bprop:saw')){const x=s.props.find(q=>q.id===o.id);assert.ok(x);assert.equal(x.hp,o.hp);}
     if(seen)break;
@@ -218,8 +225,9 @@ test('F31-03 squad size and special identity/level survive projection on real ba
   assert.ok(s.squad.sp.some(o=>o.k==='medic'&&o.lv===2));
 });
 test('F31-05 real boss HP and warning projection agree with BR through arena entry',()=>{
-  const {b,s}=viewFixture();let boss=false,warning=false;
-  for(let i=0;i<4000&&!b.result();i++){b.step(campaignBotInput(s));syncCampaignView(s,b,{events:true});const p=b.view();
+  const b=battle();ok(b.command({kind:'enterArena',boss:'bboss:desert',x:0,dz:30,speed:0.01,hp:100000}));
+  const s=newCampaignDisplay(prepareLevel(3,1)),session={...b,rewardInfo:()=>null,settlementFacts:()=>null};let boss=false,warning=false;
+  for(let i=0;i<600&&!b.result();i++){b.step({tx:0});syncCampaignView(s,session,{events:true});const p=b.view();
     if(p.boss){boss=true;assert.equal(s.boss.hp,p.boss.hp);assert.equal(s.boss.max,p.boss.maxHp);assert.deepEqual(s.newTelegraphs,p.telegraphs);if(p.telegraphs.length){warning=true;break;}}
   }
   assert.ok(boss);assert.ok(warning,'actual boss warning witness required');

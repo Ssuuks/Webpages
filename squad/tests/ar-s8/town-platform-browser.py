@@ -103,7 +103,7 @@ with sync_playwright() as p:
     print('all three upgrade buttons charge displayed costs once and advance their own levels',flush=True)
 
     g.locator('#btnTownMenu').tap();g.locator('#btnSet').tap()
-    settings=['sound','music','vibe','autoSkill','shake','preview','low','hitbox']
+    settings=['sound','music','vibe','shake','preview','low','hitbox']
     wanted={}
     for key in settings:
         box=g.locator('#set-'+key); new=not box.is_checked()

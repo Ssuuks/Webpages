@@ -61,6 +61,9 @@ const TOWN_PLATES = new Set([
 ].map((path) => new URL(path, self.registration.scope).href));
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const plateLoads = new Map();
+self.addEventListener('message', e=>{
+  if(e.data==='squad-shell-protocol') e.ports?.[0]?.postMessage('squad-atomic-shell-v1');
+});
 self.addEventListener('install', (e) => {
   // Atomic addAll; a missing shell file rejects install instead of activating a partial release.
   // Let an updated worker wait until the previous version's tabs have closed.
