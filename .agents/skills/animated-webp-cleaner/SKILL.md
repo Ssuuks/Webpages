@@ -3,9 +3,9 @@ name: animated-webp-cleaner
 description: Convert single-color-background character GIF animations to transparent lossless animated WebP, or clean existing transparent animations. Preserve original dimensions, frame count, order, per-frame durations and loop; review medium-plus black outline candidates, remove isolated specks, and stabilize head edges without redrawing. Use for GIF 투명 WebP 전환, 외곽선 보강, 허공 점 제거, 머리카락 지글거림 개선.
 ---
 
-# Animated WebP Cleaner — medium_plus_outline (자동 적용 HOLD)
+# Animated WebP Cleaner — medium-plus / alpha-only final cleanup (단계별 승인)
 
-**2026-12-14 사용자 재검수: HOLD.** `jjokji_medium_plus_outline.webp`만 승인 정본이며 #370의 자동 후처리 결과는 사용자 미채택. 새 원본에 #370 자동 보정을 기본 적용하지 않는다. 원본→중간본 생성의 동일 품질 재현 및 사용자 승인 전에는 실험 후보로만 사용한다. 이미 채택된 모션은 변경하지 않는다.
+**2026-12-14 사용자 승인 갱신:** 쪽지 `jjokji_medium_plus_outline.webp` 및 `jjokji_blend_verified.webp`, 보리 `bori_air_noise_clean.webp`가 시각 품질 기준이다. 투명 애니메이션의 허공 저알파 잔상 제거 `air_noise.py`는 승인된 최종 단계로 사용한다. #370 미채택 자동 변환 및 원본 GIF→중간본 전체 자동화의 일괄 적용 HOLD는 유지한다. 이미 채택된 모션은 재처리하지 않는다.
 
 - 승인 정본 SHA-256: `0f257e288432a2a727c65f76ec98284d220284004f6de159a6356e20cc8e005d`. 쪽지 원본/중간본은 사용자 보관 파일이며 저장소 파일로 간주하지 않는다.
 - 복원한 마지막 단계: 동일 원본에서 생성된 정렬된 중간 강도본 70% + 강한 외곽 안정화본 30%, premultiplied RGBA 합성. `python .agents/skills/animated-webp-cleaner/scripts/blend.py medium.webp strong.webp candidate.webp`. 두 입력이 같은 원본/동작인지 직접 확인한다. 원본 GIF→두 입력 생성은 아직 미복원. 이 명령 역시 후보 제작이며 사용자 승인 필요.
@@ -32,3 +32,10 @@ python .agents/skills/animated-webp-cleaner/scripts/clean.py input.gif output.we
 - `python .agents/skills/animated-webp-cleaner/scripts/recover.py input.gif candidate.webp --key-rgb 8 154 16` (키색은 실제 원본에 맞게 지정하거나 생략하여 추정).
 - 녹색 단색 배경의 불투명 원본만 대상으로, 약한 보정 35%와 강한 보정 65%를 premultiplied alpha로 합성한다. 머리 외곽 보강, 1px 알파 확장 검은색 합성 및 고립점 정리를 원본부터 실행한다. 두 중간 파일 불필요. 기존 #370 clean.py 단독 출력과 구분한다.
 - 후보는 원본 쪽지 29프레임에서 승인본 대비 외곽 합성 색 오차 약 78% 감소를 확인했다. 픽셀 동일하지 않으며 신규 후보의 사용자 승인, 다른 캐릭터 및 시간축 재생 검수는 미결이다. 승인 전까지 자동 적용 HOLD. 녹색 소품/복장·분리 소품·다른 키색 등은 별도 검토한다. 기존 채택 파일을 덮어쓰지 않는다.
+
+## 승인된 최종 단계 — 보리 허공 노이즈 제거 (2026-12-14)
+- 단일 캐릭터의 투명 모션 후보에만 실행한다. **추가 아웃라인, 재키잉, 색 보정, 재스무딩 없이** alpha만 정리한다. 승인 파일을 다시 처리하지 않는다.
+- `python .agents/skills/animated-webp-cleaner/scripts/air_noise.py transparent_candidate.webp final_candidate.webp`
+- alpha≥128 최대 연결 실루엣 기준 거리: sqrt(2)px 이내 유지, 2.15px까지 taper, 먼 약한 픽셀(alpha<18, 거리>1px) 제거, 분리된 저알파 점 제거. alpha≥128 픽셀 및 남는 모든 RGB 보호. 분리된 소품·반투명 효과·긴 투명 머리카락의 보존 여부는 실물 검수; 별도 마스크가 필요한 경우 실행하지 않는다. 고알파 분리 소품을 강제 삭제하지 않는다. 모든 외곽 노이즈의 완전 제거를 보장하는 것은 아니다.
+- 보리 안정화 중간본에서 사용자 승인본을 파일 SHA-256까지 정확 재현했다. 새 GIF 작업은 색상에 맞는 검수된 투명화 후보 → 필요시 시간축 안정화 후보 → air_noise.py → 실제 재생/밝고 어두운 배경 검수 순으로 진행한다. recover.py는 녹색 원본용 실험 후보이며 시간축 안정화 단계는 이번 PR에서 범용 코드로 복원하지 못했다. 파란색/기타 키색과 원본부터 전체 자동화는 개별 검수. 새 에셋에 일괄 자동 채택 금지.
+- 검증 기록: 29/29 프레임, 360×640, 각 100ms, loop=0, 11,466 픽셀 제거, 외곽 2px 초과 저알파 4,693→0. 실제 승인본과 동일한 파일 SHA-256 및 모든 RGBA 픽셀 일치. [검증 기록](references/verification.md).

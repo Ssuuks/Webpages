@@ -21,3 +21,8 @@
 - 사용자가 `jjokji_blend_verified.webp`의 시각 품질을 채택했다. 이를 비교 기준으로 삼아 `recover.py`를 개발했다. 이 신규 자동 출력은 아직 미채택이다.
 - 실제 원본 `1000098721.gif`에 `python scripts/recover.py input.gif candidate.webp --key-rgb 8 154 16` 실행. 360×640, 29개 프레임 각 100ms, loop=0, lossless visible RGBA와 alpha readback 검증 통과. 실행 파일 blob `1daeb55129e0f7f05a4b67a05bd767e358e74a1f` GitHub 일치. 결과 SHA-256 `08c3138cbd9bac8f7858550eb79c1102b9fcce430940e560c6e7b9867c5675c5`.
 - 외곽 오차: 프레임별 가시 영역 합집합 중 어느 한쪽이라도 alpha<255인 픽셀에서 검정/흰색 합성 RGB 절대차 평균(0–255)을 계산하고 29프레임 평균. 미채택 #370: 30.23, 신규 후보: 6.58 (78.2% 감소). 전체 가시 영역 동일 지표 2.757→0.824. 동일 픽셀 재현을 주장하지 않는다. 실제 프레임 14의 밝고 어두운 배경 머리 확대를 비교했다. 다른 캐릭터/키색, 시간축 재생 및 사용자 시각 검수는 미결. 수동 후보만 허용하며 자동 적용 HOLD 유지.
+
+## 보리 승인 최종 alpha-only 단계 — 2026-12-14
+- 사용자 채택 `bori_air_noise_clean.webp`. 입력 `bori_stabilized_candidate.webp` SHA-256 `55fedf105e897d0e1b5a9405d7d8d68961c8e1ebc71bc79721337ccca97946d9`. 사용자 파일이며 저장소 fixture 아님.
+- 실제 실행: `python scripts/air_noise.py bori_stabilized_candidate.webp bori_skill_verified.webp`. 코드 blob `a605be7441dbe8f2eb02a32b00b486251d0e4809`. 출력 및 승인본 SHA-256 동일: `b5dbe8ed8be171871d15ce059f2cfac4815efea95c05564517a50fa99418dd7d`. 29개 전체 decoded RGBA 프레임 배열과 duration 일치. 360×640, 29×100ms, loop=0, lossless verification true. 11,466 제거, 11,485 alpha 변경, 2px 초과 저알파 4,693→0. alpha≥128 RGBA와 남은 RGB 불변.
+- 최종 후처리 단계 승인. 원본 GIF→시간축 안정화 중간본의 자동화 코드 및 다른 캐릭터 일반화는 별도 검증 필요. 기존 승인본은 불변. #370 미채택 경로 HOLD 유지.
