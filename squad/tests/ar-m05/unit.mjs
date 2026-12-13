@@ -65,7 +65,8 @@ function apply(state,ctx,w,cmd){
 }
 const day=(state,id='run')=>({type:'advance-day',mode:'campaign',expectedDay:state.town.day,runId:id});
 const campaign=(L,questFacts,extra={})=>({type:'campaign-finished',runId:'q'+L,paid:true,won:true,cycle:2,L,prevStars:0,lead:'mate:mungchi',supports:['mate:bori'],questFacts,...extra});
-const perfect={squad:{n:100,peak:100,sp:[1,2,3]},stats:{kills:30,kb:{drum:3},lostBy:{},flips:4,crates:4,luck:[0,0,1,1],treasure:1}};
+const native={heroUses:2,specialKills:3,specialBossDamage:10,companionBossDamage:10,teamBossShare:.2,drums:2,walls:2,specialUp:2,healed:5,gateGain:20,lossesByCause:{},peak:100};
+const perfect={questFacts:native,squad:{n:100,peak:100,sp:[1,2,3]},stats:{kills:30,kb:{drum:3},lostBy:{},flips:4,crates:4,luck:[0,0,1,1],treasure:1}};
 test('M05 population, rescue, progression, day phase, decoration, research and service query match legacy',()=>{
  for(const ctx of [context({late:false}),context(),context({full:true})]){
   const w=wallet({[C]:10000,[P]:20,[B]:2});
@@ -159,13 +160,16 @@ test('M05 festival and migration preserve day order, cap, raid wait, and overflo
 test('M05 all 60 approved quest predicates use complete terminal facts and reject missing metrics',()=>{
  const ctx=context({full:true}),state=createVillage(),w=wallet();
  assert.equal(Object.keys(Q.QUESTS).length,60);
- const types=new Set(['keep','kills','sp','flip','crate','treasure','luck']);
+ const types=new Set(['keep','kills','sp','flip','crate','treasure','luck','loss','bossLoss','metric']);
  for(const [key,q] of Object.entries(Q.QUESTS)){
   const L=+key;assert.ok(types.has(q.t));
-  if(q.t==='kills')assert.ok(prepareLevel(L,2).foes.length>=q.n,'L'+L+' spawn target');
-  for(const s of [perfect,{squad:{n:1,peak:100,sp:[]},stats:{kills:0,kb:{},lostBy:Object.fromEntries((q.causes??[]).map(c=>[c+':sub',1])),flips:0,crates:0,treasure:0,luck:[0,0,0,0]}}]){
+  if(q.t==='metric'&&['drums','walls'].includes(q.key)){
+   const lv=prepareLevel(L,2),kinds=q.key==='drums'?['drum','roll']:['wall','door','shutter'];
+   assert.ok(lv.props.some(p=>kinds.includes(p.kind))||(q.key==='drums'&&lv.foes.some(f=>f.kind==='rolling-drum')),'L'+L+' target exists');
+  }
+  for(const s of [perfect,{questFacts:{...Object.fromEntries(Object.keys(native).filter(k=>!['lossesByCause','peak'].includes(k)).map(k=>[k,0])),peak:100,lossesByCause:{prop:1,bomb:1,drum:1,fire:1,mole:1,mine:1,boss:11}},squad:{n:1,peak:100,sp:[]},stats:{kills:0,kb:{},lostBy:Object.fromEntries((q.causes??[]).map(c=>[c+':sub',1])),flips:0,crates:0,treasure:0,luck:[0,0,0,0]}}]){
    const a=questDecision(state,ctx,campaign(L,questFactsFromLegacy(s)),port(w));
-   assert.deepEqual(a,{ok:true,earned:!!Q.questDone(q,s)});
+   assert.deepEqual(a,{ok:true,earned:!!Q.questDone(q,s)});assert.equal(a.earned,s===perfect,'L'+L+' positive/negative boundary');
   }
   assert.equal(questDecision(state,ctx,campaign(L,{}),port(w)).code,'MISSING_QUEST_FACTS');
  }
@@ -181,18 +185,25 @@ test('M05 all 60 approved quest predicates use complete terminal facts and rejec
  board.defense.fort.scar=['quests'];
  assert.equal(questDecision(state,board,campaign(4,f),port(w)).earned,false);
 });
-test('M05 terminal fact projection, G01 settlement and M01 command use observable facts only',()=>{
- const result={runId:'q27',mode:{kind:'learning',cycle:2,level:27,tag:'normal'},outcome:'won',troops:{end:10,peak:20},
-   kills:{byDef:{'bfoe:grunt':15,'bboss:desert':1,'bprop:drum':9}},specials:[{},{}],stats:{activity:{flips:3},rewards:[{key:'a',claimed:true},{key:'b',claimed:true},{key:'c',claimed:true}]}};
+test('M05 native terminal fact projection, G01 settlement and M01 command',()=>{
+ const result={runId:'q27',mode:{kind:'learning',cycle:2,level:27,tag:'normal'},outcome:'won',
+   troops:{end:10,peak:20,healed:3,byCause:{gate:{lost:0,gained:12},boss:{lost:2}}},
+   kills:{byDef:{'bfoe:grunt':15,'bboss:desert':1,'bprop:drum':1,'bprop:wall':2}},
+   contributions:{byRole:{squad:{'bboss:desert':90},'special:저격수':{'bboss:desert':5},'hero:뭉치':{'bboss:desert':5}}},
+   specials:[{},{}],stats:{kills:{'special:저격수':{'bfoe:grunt':2}},activity:{flips:3,spUp:1},rewards:[{key:'a',claimed:true},{key:'b',claimed:true},{key:'c',claimed:true}]}};
  const data={a:{type:'lucky',size:2,treasure:true},b:{type:'lucky',size:1,treasure:false},c:{type:'men'}};
- const f=questFactsFromBattle(result,key=>data[key]);
- assert.deepEqual(f,{end:10,peak:20,specials:2,flips:3,crates:3,luck:[0,1,1,0],treasure:1,kills:15});
+ const f=questFactsFromBattle(result,key=>data[key],{heroUses:2});
+ assert.deepEqual(f,{end:10,peak:20,specials:2,flips:3,crates:3,luck:[0,1,1,0],treasure:1,kills:15,heroUses:2,specialUp:1,healed:3,gateGain:12,drums:1,walls:2,specialKills:2,specialBossDamage:5,companionBossDamage:5,teamBossShare:.1,lossesByCause:{gate:0,boss:2}});
  const state=createVillage(),ctx=context({full:true}),w=wallet();
- assert.equal(questDecision(state,ctx,campaign(27,f),port(w)).earned,true);
- assert.equal(questDecision(state,ctx,campaign(27,{...f,kills:14}),port(w)).earned,false);
- assert.equal(questDecision(state,ctx,campaign(27,{...f,kills:undefined}),port(w)).ok,false);
- const terminal=campaignSettlementFacts(result,data);assert.deepEqual(terminal.questFacts,f);
- const m01=must(planCampaignSettlement(ctx.progress,terminal,{receipt:false,par:10,support:false,coinPct:0,joyPct:0,coinMultiplier:1,activity:{spGot:2,heroUses:0,spUp:0,flips:3},deck:['mungchi','bori'],runLead:'mungchi',currentLead:'mungchi',anyInput:true}));
+ for(const [L,key,pass,fail] of [[17,'specialKills',1,0],[20,'heroUses',1,0],[25,'specialBossDamage',1,0],[27,'drums',1,0],[33,'walls',1,0],[35,'specialUp',1,0],[39,'healed',1,0],[50,'companionBossDamage',1,0],[52,'gateGain',10,9],[55,'heroUses',2,1],[60,'teamBossShare',.05,.049]]){
+   assert.equal(questDecision(state,ctx,campaign(L,{...f,[key]:pass}),port(w)).earned,true);
+   assert.equal(questDecision(state,ctx,campaign(L,{...f,[key]:fail}),port(w)).earned,false);
+   assert.equal(questDecision(state,ctx,campaign(L,{...f,[key]:undefined}),port(w)).ok,false);
+ }
+ assert.equal(questDecision(state,ctx,campaign(30,f),port(w)).earned,true);
+ assert.equal(questDecision(state,ctx,campaign(30,{...f,lossesByCause:{boss:2,'boss-clash':1}}),port(w)).earned,false);
+ const terminal=campaignSettlementFacts(result,data,{heroUses:2});assert.deepEqual(terminal.questFacts,f);
+ const m01=must(planCampaignSettlement(ctx.progress,terminal,{receipt:false,par:10,support:false,coinPct:0,joyPct:0,coinMultiplier:1,activity:{spGot:2,heroUses:2,spUp:1,flips:3},deck:['mungchi','bori'],runLead:'mungchi',currentLead:'mungchi',anyInput:true}));
  assert.deepEqual(m01.steps.find(s=>s.owner==='M05').command.questFacts,f);
  delete data.a.treasure;assert.equal(questFactsFromBattle(result,key=>data[key]).treasure,undefined);
 });
