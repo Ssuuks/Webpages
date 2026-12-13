@@ -588,22 +588,23 @@
         "commanderUnidentified": true
       }
     }
-  ]
-,
+  ],
   "ap1_c01": {
     "workId": "AP1-C01",
     "character": "penguin",
     "date": "2026-12-13",
-    "revision": "v06",
-    "status": "CANDIDATE_PENDING_CONFIRMATION",
-    "decision": "기존 세션에서 V06 납품 준비 파일 확인, 직접 채택 발언은 현재 기록에서 미확인",
+    "revision": "v07",
+    "status": "ADOPTED",
+    "decision": "2026-12-13 사용자 ‘응 이걸 최종으로’ — V07 얼굴 채색 보정판 최종 채택.",
     "features": "네이비 방한 파카·하늘색 모자와 헤드셋·휴대 무전기, 밝은 웃음. 겐키계 통신 전문가.",
-    "sourceOriginalSha256": "71f38f51384a0ab868b95adcb66d241c0594e52eccddd8cdbdfeed12ae426f22",
+    "sourceOriginalSha256": "059eda2a7fdc904dcbd714f5cad5c72db8fa5f9ca16181952057360316a96030",
     "design": "squad/art-concepts/br-character/penguin/AP1-C01-DESIGN.md",
     "images": [
       {
-        "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v06.webp",
-        "gitBlobSha": "9c7682e34500c15644631d0bb0b37649a594ce86",
+        "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v07.webp",
+        "gitBlobSha": "833e34f9f9c47aa05d8befa6803b781f86571e89",
+        "sha256": "6965ba04fc93c953e3e19569e7fec2e01bca9291e85790e23140ef8638e6ba41",
+        "bytes": 97116,
         "role": "representative-fullbody",
         "referenceOnly": true,
         "dimensions": [
@@ -613,8 +614,10 @@
         "mode": "RGB"
       },
       {
-        "path": "squad/art-concepts/br-character/penguin/penguin-portrait-v06.webp",
-        "gitBlobSha": "257802d3bca3ddd9cdc261847f8fe25b639272b6",
+        "path": "squad/art-concepts/br-character/penguin/penguin-portrait-v07.webp",
+        "gitBlobSha": "7dd7d254bdea646566a00056eae63a7baf28977a",
+        "sha256": "96278b20a28a7148d5cff65df8e8681b778b6b98c8a1a6aaaac008b89d77b101",
+        "bytes": 58352,
         "role": "default-dialogue-portrait",
         "referenceOnly": true,
         "dimensions": [
@@ -632,6 +635,51 @@
       }
     ],
     "productApplied": false,
-    "review": "전신 및 동일 원본 크롭 직접 시각 검수, WebP 디코딩 및 Git blob 해시 확인. 제품 크롭/표정/alpha/anchor/모바일 미검증."
+    "review": "기존 V06 복장·장비·체형·표정 유지, 얼굴 불규칙한 명암과 얼룩 정돈. 전신 및 크롭 시각 검수, WebP 디코딩 및 Git blob 해시 확인. 제품 규격 미검증.",
+    "sourceOriginalLibraryFileId": "libfile_324c680b98248191bce841754a200376",
+    "previousRevision": {
+      "workId": "AP1-C01",
+      "character": "penguin",
+      "date": "2026-12-13",
+      "revision": "v06",
+      "status": "SUPERSEDED_REFERENCE",
+      "decision": "기존 세션에서 V06 납품 준비 파일 확인, 직접 채택 발언은 현재 기록에서 미확인",
+      "features": "네이비 방한 파카·하늘색 모자와 헤드셋·휴대 무전기, 밝은 웃음. 겐키계 통신 전문가.",
+      "sourceOriginalSha256": "71f38f51384a0ab868b95adcb66d241c0594e52eccddd8cdbdfeed12ae426f22",
+      "design": "squad/art-concepts/br-character/penguin/AP1-C01-DESIGN.md",
+      "images": [
+        {
+          "path": "squad/art-concepts/br-character/penguin/penguin-fullbody-v06.webp",
+          "gitBlobSha": "9c7682e34500c15644631d0bb0b37649a594ce86",
+          "role": "representative-fullbody",
+          "referenceOnly": true,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "mode": "RGB"
+        },
+        {
+          "path": "squad/art-concepts/br-character/penguin/penguin-portrait-v06.webp",
+          "gitBlobSha": "257802d3bca3ddd9cdc261847f8fe25b639272b6",
+          "role": "default-dialogue-portrait",
+          "referenceOnly": true,
+          "dimensions": [
+            665,
+            660
+          ],
+          "mode": "RGB",
+          "cropXYWH": [
+            180,
+            0,
+            665,
+            660
+          ],
+          "assetKey": "portrait.penguin.default.neutral"
+        }
+      ],
+      "productApplied": false,
+      "review": "전신 및 동일 원본 크롭 직접 시각 검수, WebP 디코딩 및 Git blob 해시 확인. 제품 크롭/표정/alpha/anchor/모바일 미검증."
+    }
   }
 }

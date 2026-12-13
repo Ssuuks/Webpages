@@ -214,7 +214,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지. AP1-C01 방울 V06 납품 준비 후보(승인 확인 대기); 동일 원본 크롭은 디자인 참조만. REQUESTED 유지."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지. AP1-C01 방울 V07 얼굴 보정판 사용자 최종 채택(V06 이력 보존); 동일 원본 크롭은 디자인 참조만. REQUESTED 유지."
     },
     {
       "demandId": "demand.portrait.cat.default.neutral",
