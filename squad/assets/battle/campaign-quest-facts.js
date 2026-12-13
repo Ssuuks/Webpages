@@ -15,10 +15,11 @@ function rolesTotal(roles,roleMatch,targetMatch){
 export function questFactsFromBattle(result,rewardInfo,{heroUses}={}){
   if(!result||!['won','lost','aborted'].includes(result.outcome))throw new TypeError('Terminal result required');
   const receipts=result.stats?.rewards??[],luck=[0,0,0,0];
-  let treasure=0,treasureKnown=true;
+  let treasure=0,treasureKnown=true,rocketCrates=0;
   for(const receipt of receipts){
     const r=rewardInfo(receipt.key);
     if(!r)throw new TypeError('Missing reward descriptor');
+    if(r.type==='unit'&&r.k==='rocket'&&receipt.claimed===true)rocketCrates++;
     if(r.type==='lucky'){
       if(!Number.isInteger(r.size)||r.size<0||r.size>3)throw new TypeError('Invalid lucky size');
       luck[r.size]++;
@@ -40,6 +41,7 @@ export function questFactsFromBattle(result,rewardInfo,{heroUses}={}){
   const specialKills=rolesTotal(result.stats?.kills,special,foe);
   const validTargets=map(byDef)&&Object.values(byDef).every(count);
   const metrics={
+    rocketCrates,
     ...(count(heroUses)?{heroUses}:{}),
     ...(count(a?.spUp)?{specialUp:a.spUp}:{}),
     ...(count(t?.healed)?{healed:t.healed}:{}),
