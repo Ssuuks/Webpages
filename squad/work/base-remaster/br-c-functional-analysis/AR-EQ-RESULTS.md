@@ -1,13 +1,13 @@
 # S9 AR-EQ 결과 / 작업 중 (HOLD)
 
-[247행 제품 검증판](AR-EQ-TRACE.tsv), [S8 30행](AR-U01-U03-P03-HANDOFF.md), [실행 작업판](AR-S8-S9-WORKBOARD.md). 고유 원본 247/247, 소유권 247/247, 중복 0. 현재 집계 **PASS 25 / APPROVED-DIFF 2 / FAIL 0 / UNVERIFIED 220 / P2-DEFERRED 0**. 코드·시험 후보 열은 기능 도달 완료 증거가 아니다. FAIL 0은 “검증된 열린 결함 없음”이지 247개 결함 0을 뜻하지 않는다. 출시 또는 AR-EQ GO 선언 금지.
+[247행 제품 검증판](AR-EQ-TRACE.tsv), [S8 30행](AR-U01-U03-P03-HANDOFF.md), [실행 작업판](AR-S8-S9-WORKBOARD.md). 고유 원본 247/247, 소유권 247/247, 중복 0. 현재 집계 **PASS 27 / APPROVED-DIFF 2 / FAIL 0 / UNVERIFIED 218 / P2-DEFERRED 0**. 코드·시험 후보 열은 기능 도달 완료 증거가 아니다. FAIL 0은 “검증된 열린 결함 없음”이지 247개 결함 0을 뜻하지 않는다. 출시 또는 AR-EQ GO 선언 금지.
 
 ## 실행 기준 대조
 - 고정 oracle `c8e037a9b3da520f09ee154a573154ffab7cd5df`를 shallow checkout으로 검증. `node squad/tests/ar-m02/parity.mjs <oracle>`: 상한·해금 81, 호출 42, 성 63, 무한 projection 입력 108, 캠페인 projection 입력 324, 탄 슬롯 56 일치. 투입 입력 동등은 모든 실제 전투 소비 검증과 분리한다.
 - `node squad/tests/ar-m04/parity.mjs <oracle>`: 대표 레거시 경제 트랜잭션 일치.
 - `node squad/tests/ar-cd-e08/perf-parity.mjs <tree>`: #363과 후보의 캠페인·학습·순찰·직접 방어·복구·무한 **34,404틱**, 이벤트/내부 digest 및 checkpoint 관측 동일. 보강한 연구 반례는 별도이며, 이 비교는 실기 프레임 시간이나 CD 이전 동작과의 동일성을 주장하지 않는다.
 
-- 실제 Chromium 동일 origin의 구·신 제품(v2.107.0/v2.108.0) 두 탭에서 takeover 전 새 탭 읽기 전용, 인수 뒤 구 탭 설정 쓰기 거절과 revision 불변, 같은 checkpoint 이어하기를 검증했다. 실제 HTTPS 제품의 자동 SW 등록·오프라인 갱신과 모바일 뷰포트 키보드/터치 이동은 `python squad/tests/ar-s8/offline-browser.py --chromium <binary>`에서 재현한다.
+- 실제 Chromium 동일 origin의 구·신 제품(v2.107.0/v2.108.0) 두 탭에서 takeover 전 새 탭 읽기 전용, 인수 뒤 구 탭 설정 쓰기 거절과 revision 불변, 새 탭을 다시 로드해 이전 탭의 쓰기가 영구 반영되지 않았고 같은 checkpoint에 이어가는 것까지 검증했다. 재현: `python squad/tests/ar-s8/old-writer-browser.py --old-root <f8f0d488 checkout> --chromium <binary>`. SW a/b 갱신 시험은 별도다. 실제 HTTPS 제품의 자동 SW 등록·오프라인 갱신과 모바일 뷰포트 키보드/터치 이동은 `python squad/tests/ar-s8/offline-browser.py --chromium <binary>`에서 재현한다.
 
 - Chromium 390×844 DPR2에서 BR 동일 입력 두 판을 480틱 실행 (한 판만 실제 canvas를 high→low로 렌더). 고정 195×422/late bake 0, 최종 checkpoint 동일, 병력 projection 106=BR 106. 모바일 실기 성능 수치로 해석하지 않는다.
 
