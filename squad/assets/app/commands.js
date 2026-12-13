@@ -33,6 +33,9 @@ const uint32=n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff;
 /** N01 read model over one game (queue head, active session, past list). */
 export const sceneNow=(catalog,g)=>sceneQuery(g.scene,narrativeCtx(catalog,g,{active:g.app.sceneSession}),catalog);
 export function createCommands({catalog}){
+  function keepRoute(tx,route){
+    if(route)tx.patchApp(a=>{a.sceneRoute={id:tx.newId(),route};});
+  }
   const handlers={
     /** Player owner command (whitelisted). */
     owner(tx,cmd){
@@ -92,7 +95,7 @@ export function createCommands({catalog}){
       const before=tx.game;
       tx.run('M03',{type:'sync-defense'},{internal:true});
       tx.run('M05',{type:'boot-village'},{internal:true});
-      tx.run('N01',{type:'reconcile-scenes'},{internal:true});
+      if(!tx.game.app.sceneSession && !tx.game.app.sceneRoute)keepRoute(tx,tx.run('N01',{type:'reconcile-scenes'},{internal:true})?.continuation);
       return same(before,tx.game)?{commit:'none'}:{};
     },
     /** Sortie admission: launch cost, village day and active battle in ONE CAS. */
@@ -119,7 +122,10 @@ export function createCommands({catalog}){
     /** N01: queue the scenes due at a trigger point (legacy dueScenes order + C01). */
     'scene.enqueue'(tx,{where}){
       if(!record(where))return reject('INVALID_INPUT');
-      const r=tx.run('N01',{type:'enqueue-scenes',where,continuation:null},{internal:true});
+      if(tx.game.app.sceneRoute)return reject('CONTINUATION_PENDING');
+      const continuation=where.kind==='card'?{kind:'card',cycle:where.cycle,L:where.L}:where.kind==='after'||where.kind==='first'?{kind:'hub'}:null;
+      const r=tx.run('N01',{type:'enqueue-scenes',where,continuation},{internal:true});
+      keepRoute(tx,r?.continuation);
       return {value:{continuation:r?.continuation??null,nextId:sceneNow(catalog,tx.game).nextId}};
     },
     /** N01: close the shown scene in one transaction (read to the end, or skipped). */
@@ -137,28 +143,33 @@ export function createCommands({catalog}){
         }
         if(tx.game.app.sceneSession)return reject('CHOICE_REQUIRED');
       }
+      keepRoute(tx,continuation);
       return {value:{continuation,nextId:sceneNow(catalog,tx.game).nextId}};
+    },
+    'scene.route.ack'(tx,{id}){
+      if(typeof id!=='string'||tx.game.app.sceneRoute?.id!==id)return reject('STALE_SCENE');
+      tx.patchApp(a=>{a.sceneRoute=null;});return {};
     },
     'progress.resumed'(tx){tx.editProgress(p=>{p.stats.resumes++;});return {};},
     /** S04 direct defense / repair terminal (no resumable battle): one CAS. */
-    'defense.terminal'(tx,{facts,rec,lead,scar,sleep,rolls}){
-      if(!record(facts)||typeof facts.runId!=='string')return reject('INVALID_INPUT');
+    'defense.terminal'(tx,{facts,rec,lead,scar,sleep,rolls,result,telemetry}){
+      if(!record(facts)||typeof facts.runId!=='string'||!['defense','repair'].includes(facts.kind))return reject('INVALID_INPUT');
       const outcome=tx.run('M03',{type:'terminal',facts,receipt:false,rec,lead,scar,sleep,rolls},{internal:true});
-      return {value:{outcome}};
+      return {value:{outcome},run:{facts,result,context:telemetry??{}}};
     },
   };
   const settlers={
-    campaign(tx,{facts,ctx}){
+    campaign(tx,{facts,ctx,result}){
       const plan=planCampaignSettlement(tx.game.progress,facts,{...ctx,receipt:false});
       if(!plan.ok)return plan;
       tx.plan(plan.steps);for(const e of plan.events)tx.event('M01',e);
-      return {value:{...plan.result,outcome:facts.outcome},run:{facts,context:ctx.telemetry??{}}};
+      return {value:{...plan.result,outcome:facts.outcome},run:{facts,result,context:ctx.telemetry??{}}};
     },
-    endless(tx,{facts,ctx}){
+    endless(tx,{facts,ctx,result}){
       const plan=planEndlessSettlement(tx.game.progress,facts,{...ctx,receipt:false});
       if(!plan.ok)return plan;
       tx.plan(plan.steps);for(const e of plan.events)tx.event('M01',e);
-      return {value:{...plan.result,outcome:facts.outcome},run:{facts,context:ctx.telemetry??{}}};
+      return {value:{...plan.result,outcome:facts.outcome},run:{facts,result,context:ctx.telemetry??{}}};
     },
   };
   return {handlers,settlers};

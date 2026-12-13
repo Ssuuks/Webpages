@@ -270,3 +270,24 @@ test('A01 start over: explicit confirmation, new lineage, receipts and active cl
   assert.ok(y.envelope.writerEpoch>x.envelope.writerEpoch);
   code(await r.startOver(x.token,{coins:0},{confirm:'discard-current-progress'}),'stale-writer');
 });
+
+test('direct defense/repair receipts survive the bounded command window and reject older backups',async()=>{
+  const f=fixture(), repo=f.repo();
+  let r=await repo.create({coins:0});
+  const old=(await repo.exportBackup()).backup;
+  const line=r.envelope.lineage;
+  const direct={runId:'raid-run',source:'defense',lineage:line,cmdId:'raid:raid-run',game:{coins:21}};
+  f.fault('QuotaExceededError');
+  code(await repo.settleDirect(r.token,direct),'quota');
+  assert.equal((await repo.read()).envelope.game.coins,0);
+  assert.equal((await repo.read()).envelope.receipts.length,0);
+  r=await repo.settleDirect(r.token,direct);
+  assert.equal(r.ok,true);assert.equal(r.envelope.active,null);
+  r=await repo.settleDirect(r.token,{...direct,source:'repair',cmdId:'repair-id',game:{coins:21}});
+  assert.equal(r.ok,true);
+  for(let i=0;i<66;i++)r=await repo.update(r.token,{coins:21},{command:{cmdId:'pref-'+i}});
+  code(await repo.settleDirect(r.token,direct),'duplicate-settlement');
+  code(await repo.settleDirect(r.token,{...direct,lineage:'wrong'}),'stale-writer');
+  code(await repo.restoreBackup(old,r.token),'receipt-regression');
+  assert.equal((await repo.read()).envelope.receipts.length,2);
+});

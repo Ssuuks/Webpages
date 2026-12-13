@@ -22,7 +22,7 @@ const SETTINGS=Object.freeze(defaults().set);
 export const SUPPLY_EMPTY=Object.freeze({men:false,legend:false,revive:false,relic:''});
 export function createAppSlice(){
   return deepFreeze({set:{...SETTINGS},tips:{},codex:{foe:[],unit:[],hero:[],biome:[]},seenHeroes:[],
-    seenSim:0,nagged:0,backupAt:0,supply:{...SUPPLY_EMPTY},sceneSession:null});
+    seenSim:0,nagged:0,backupAt:0,supply:{...SUPPLY_EMPTY},sceneSession:null,sceneRoute:null});
 }
 export function createGame(catalog){
   return deepFreeze({progress:copy(createProgress()),roster:copy(createRoster()),wallet:copy(createWallet(catalog)),
@@ -38,7 +38,11 @@ export function validGame(catalog,game){
   const a=game.app;
   return record(a.set)&&record(a.tips)&&record(a.codex)&&Array.isArray(a.seenHeroes)&&record(a.supply)&&
     Number.isSafeInteger(a.seenSim)&&Number.isSafeInteger(a.nagged)&&Number.isSafeInteger(a.backupAt)&&
-    (a.sceneSession===null||record(a.sceneSession));
+    (a.sceneSession===null||record(a.sceneSession)) &&
+    (a.sceneRoute==null || (record(a.sceneRoute) && typeof a.sceneRoute.id==='string' &&
+      record(a.sceneRoute.route) && ['hub','card','ending-ack'].includes(a.sceneRoute.route.kind) &&
+      (a.sceneRoute.route.kind==='hub'||(Number.isSafeInteger(a.sceneRoute.route.cycle)&&a.sceneRoute.route.cycle>0)) &&
+      (a.sceneRoute.route.kind!=='card'||(Number.isSafeInteger(a.sceneRoute.route.L)&&a.sceneRoute.route.L>=1&&a.sceneRoute.route.L<=60))));
 }
 /** M04 read/plan port over one wallet snapshot. */
 export const walletPort=(catalog,wallet)=>({

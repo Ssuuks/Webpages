@@ -197,6 +197,19 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
       if (!result.ok) return result;
       return { ...result, receipt: nextReceipt };
     }),
+    /** Non-resumable terminal: owner state and permanent run receipt share the CAS. */
+    settleDirect: safely(async (token, input, { signal, command } = {}) => {
+      input = copy(input);
+      check(id(input?.runId) && ['defense','repair'].includes(input.source) && id(input.cmdId) && record(input.game));
+      const current = await get();
+      if (!current) return fail('missing');
+      if (!same(token, current) || current.writerId !== writerId || current.lineage !== input.lineage) return stale(current);
+      const receipt = current.receipts.find(x => keyOf(x) === keyOf(input));
+      if (receipt) return fail('duplicate-settlement', { receipt });
+      check(current.active?.kind !== 'pending-settlement', 'pending-settlement');
+      const nextReceipt = {runId:input.runId,source:input.source,cmdId:input.cmdId,revision:nextCounter(current.revision)};
+      return write(current,withCommand(current,commandOf(command),{game:input.game,receipts:[...current.receipts,nextReceipt]}),signal);
+    }),
     recovery: safely(async () => {
       const current = await get();
       if (!current) return fail('missing');
@@ -214,11 +227,18 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
       await verify(prior, identity);
       return { ok: true, backup: canonical({ envelope: prior, checksum: await backupChecksum(prior) }) };
     }),
-    restoreBackup: safely(async (backup, token = null, { signal } = {}) => {
+    restoreBackup: safely(async (backup, token = null, { signal, repairRaw, validateGame } = {}) => {
       token = copy(token);
       const source = await parseBackup(backup);
+      if(validateGame)check(validateGame(source.game),'invalid-game');
+      const repair=repairRaw!==undefined;
       const current = await getForRepair();
-      if (current && (!same(token, current) || current.writerId !== writerId)) return stale(current);
+      if(repair){
+        if(!sameRaw(repairRaw,current))return fail('recovery-conflict');
+        // This explicit path is only for a damaged body with a verified receipt floor.
+        try{await verify(current,identity);return fail('recovery-conflict');}catch(e){if(e.code!=='corrupt')throw e;}
+      }
+      if (current && (!same(token, current) || (!repair && current.writerId !== writerId))) return stale(current);
       if (!current && token !== null) return stale(undefined);
       let preservePrevious = false, preserveQuarantine = false;
       if (current) {
@@ -275,6 +295,7 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
     }),
     restoreDamaged: safely(async (token, backup, options) => {
       const source = await parseBackup(backup);
+      if(options?.validateGame)check(options.validateGame(source.game),'invalid-game');
       return replaceDamaged(token, source.game, source, options);
     }),
     repairToken: safely(async () => {

@@ -227,7 +227,7 @@ export function createStoryView(ctx) {
     const arrived = firstRecall;
     after = null;
     firstRecall = false;
-    if (fn) fn();
+    if (!ctx.scene.continue?.(fn) && fn) fn();
     if (arrived) ctx.onFirstRecall?.();
   }
   function advance() {

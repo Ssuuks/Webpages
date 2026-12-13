@@ -174,7 +174,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     const after=session.facts();
     if(before.phase==='run'&&after.phase==='arena'){arenaTick=after.tick;arenaN=after.n;arenaLost=(session.view().ledger.lost-(session.view().losses.settled??0));}
     return sync(true);},
-    offerToken:session.offerToken,settlementFacts,
+    offerToken:session.offerToken,settlementFacts,result:session.result,
     choose(i,drop,expected){const ok=session.choose(i,drop,expected);if(ok)sync(true);return ok;},
     reroll(expected){const ok=session.reroll(expected);if(ok)sync();return ok;},
     checkpoint(){const cp=session.checkpoint();if(arenaTick!==null)Object.assign(cp.mode,{arenaTick,arenaN,arenaLost});return cp;}, facts:session.facts, view:session.view, abort(){const ok=session.abort();if(ok)sync();return ok;}};

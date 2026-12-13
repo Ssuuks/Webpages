@@ -780,6 +780,7 @@ const story = createStoryView({
     next: () => { const q = sceneNow(app.catalog, app.game()); return q.active ? null : q.nextId; },
     start: async (id) => { const sessionId = 'scene-' + randomSeed().toString(36) + Date.now().toString(36); const r = await ownerAct('N01', { type: 'start-scene', id, sessionId }); return { ...r, sessionId }; },
     finish: (id, sessionId, read) => act({ type: 'scene.finish', id, sessionId, read }),
+    continue: continueSceneRoute,
     active: () => { const a = app.game().app.sceneSession; return a ? { occurrenceId: a.occurrenceId, sessionId: a.sessionId, cursor: a.cursor, replay: a.replay } : null; },
   }, sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
@@ -895,8 +896,30 @@ async function dismissTownNews() {
   if (!result.ok && result.why !== 'stale') { toast('저장을 다시 확인해 주세요'); return false; }
   return showTownNews();
 }
+let renderingSceneRoute = false;
+function continueSceneRoute(fallback) {
+  const pending=app.game().app.sceneRoute;
+  if(!pending||renderingSceneRoute)return false;
+  if(app.readOnly){offerTakeover();return true;}
+  renderingSceneRoute=true;
+  (async()=>{
+    const {route,id}=pending;
+    if(route.kind==='card'){
+      if(fallback?.sceneCard?.cycle===route.cycle&&fallback.sceneCard.L===route.L)fallback();
+      else tryStart(route.L,{cycle:route.cycle,sceneRoute:true});
+      if(mode!=='card' && $('scrNotice').hidden)return;
+    } else if(route.kind==='ending-ack'){
+      if(!await openEndingScreen(route.cycle))return;
+    } else if(fallback) fallback();
+    else {renderTitle();setTimeout(nextJoinNotice,300);}
+    const ack=await act({type:'scene.route.ack',id});
+    if(!ack.ok && ack.code!=='STALE_SCENE')toast('이야기 다음 화면을 아직 저장하지 못했어요.',3000);
+  })().catch(error=>console.warn('Scene continuation',error)).finally(()=>{renderingSceneRoute=false;});
+  return true;
+}
 function nextJoinNotice() {
   if (mode !== 'title' || modalOpen()) return;
+  if(continueSceneRoute())return;
   // 이야기(단계 2): 처음 실행의 프롤로그 · 결과 화면 뒤에 못 본 장면(합류 · 새벽 · 장 끝)을 먼저 — 대장 합류 안내는 그 뒤에
   const again = () => { renderTitle(); setTimeout(nextJoinNotice, 300); };
   if (story.playFirst(again) || story.playAfter(again)) return;
@@ -1093,8 +1116,8 @@ async function openEndingScreen(c) {
   endingCycle = c;
   // 첫 엔딩 선물(부품 CALL.parts)과 본 엔딩 표시는 campaign.ending 한 확정(M01 + M04). 실패해도 화면은 보여 주고 다음에 다시 받는다
   mode = 'ending';
-  await act({ type: 'campaign.ending', cycle: c });
-  if (mode !== 'ending') return;
+  const endingResult = await act({ type: 'campaign.ending', cycle: c });
+  if (mode !== 'ending') return false;
   $('endTitle').textContent = c > 1 ? `${cycName(c)} 완료!` : '작전 완료!';
   $('endLine').textContent = c > 1 ? `더 세진 대왕 곰곰이도 물리쳤어요. 숫자부대는 멈추지 않아요!` : '대왕 곰곰이를 물리치고 여섯 지역을 모두 되찾았어요!';
   const st = data.stats;
@@ -1122,6 +1145,7 @@ async function openEndingScreen(c) {
   show('scrEnding');
   armHistory();
   sfx.win();
+  return endingResult.ok;
 }
 /* 엔딩을 아직 못 본 끝낸 회차가 있으면(예전에 L60을 넘긴 저장, 결과 화면에서 바로 나간 판) 첫 화면에서 한 번 보여 준다 */
 function pendingEnding() {
@@ -1304,6 +1328,7 @@ function renderSet() {
     list.appendChild(row);
   }
   const where = storageMode() === 'ok' ? '자동 저장: 켜짐 · 이 기기' : storageMode() === 'full' ? '저장 공간이 가득 찼어요 — 백업 코드를 만들어 두세요' : '저장 꺼짐 — 이 창을 닫으면 진행이 사라져요';
+  $('bkMake').textContent=app.status==='damaged'?'손상된 저장 내보내기':'백업 코드 만들기';
   $('dataInfo').textContent = `${where} · 마지막 백업: ${data.backupAt ? ago(data.backupAt) : '없음'}`;
   $('bkUndo').hidden = true;
   app.exportPreviousBackup().then((r) => { if (mode === 'set') $('bkUndo').hidden = !r.ok; }, () => {});
@@ -1363,7 +1388,43 @@ async function checkImport() {
 }
 const RESTORE_TEXT = { 'receipt-regression': '이 기기의 진행보다 오래된 같은 진행이라 넣을 수 없어요.', 'lineage-mismatch': '다른 진행의 코드예요. 다시 확인해 주세요.',
   corrupt: '코드 내용이 손상됐어요.', 'incompatible-schema': '이 게임 버전과 맞지 않는 백업이에요.', 'incompatible-rules': '이 게임 버전과 맞지 않는 백업이에요.', 'incompatible-catalog': '이 게임 버전과 맞지 않는 백업이에요.' };
+const RECOVERY_TEXT={
+  'read-only':'다른 탭에서 게임을 닫은 뒤 다시 시도해 주세요.',
+  'verified-history':'정산 기록이 확인돼요. 진행을 지우지 않고 같은 진행의 최신 백업으로 복구해 주세요.',
+  'recovery-conflict':'저장이 바뀌었어요. 새로고침한 뒤 다시 확인해 주세요.',
+  'corrupt-backup':'백업 코드가 손상됐어요.',
+};
+async function exportDamagedSave(){
+  const r=await app.exportRaw();
+  if(!r.ok){toast(storageText(r.code),3000);return;}
+  const url=URL.createObjectURL(new Blob([JSON.stringify(r.raw,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='numbers-squad-damaged-save.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function recoverDamagedSave(backup=null){
+  const r=await app.recoverDamaged({backup,confirm:'discard-unverified-history'});
+  if(!r.ok){
+    const message=RECOVERY_TEXT[r.code]||RESTORE_TEXT[r.code]||storageText(r.code);
+    if(mode==='backup')$('bkErr').textContent=message;else toast(message,3600);
+    return;
+  }
+  pendingImport=null;
+  marks.clear();
+  clearRaidSettlement(loadRaidSettlement()?.id);
+  data=readView();applySettings();
+  toast(backup?'백업에서 진행을 복구했어요.':'새 진행으로 시작했어요.',3000);
+  goTitle();
+}
 function applyImport() {
+  if(app.status==='damaged'){
+    if(!pendingImport)return;
+    const {text}=pendingImport;
+    notice('이 백업으로 복구할까요?','현재 손상본은 따로 보관해요. 확인할 수 없는 진행은 백업의 진행으로 바뀌어요.',[
+      {label:'백업으로 복구',primary:true,fn:()=>recoverDamagedSave(text)},{label:'취소'},
+    ]);
+    return;
+  }
   withRunSettlement(applyImportLocked);
 }
 /* 같은 진행(계보)이면 복원(받은 영수증은 줄지 않는다), 다른 기기의 진행이면 확인 뒤 바꾸기(지금 진행은 '되돌리기'로 남는다) */
@@ -1436,7 +1497,8 @@ function tryStart(L, opts = {}) {
   opts = { ...opts, cycle: cyc };
   const r = pendingRun();
   if (terminalSavedRun(r)) { resumeRun(); return; }
-  if (!opts.quick && story.playCard(cyc, L, () => tryStart(L, opts))) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
+  const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L}});
+  if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
   if (r.mode === 'endless') {
     notice('하던 무한모드 판이 있어요', `${runName(r)}에서 멈춘 판을 끝내고 ${lvName(L, cyc)}${eul(L)} 시작할까요? 지금까지 모은 코인은 받아요.`, [
@@ -1469,9 +1531,9 @@ const withRunSettlement=action=>{
 /* 방어전 · 복구전 종료 사실 보관함(save.js v2): 저장 전에 창이 닫혀도 같은 명령 ID(raid:판 번호)로 한 번만 정산한다 */
 function pendingRaidResult(){ return loadRaidSettlement(); }
 async function commitRaidResult(p){
-  const r=await act({type:'defense.terminal',cmdId:'raid:'+p.id,facts:p.facts,rec:p.rec,lead:p.lead,scar:p.scar,sleep:p.sleep,rolls:p.rolls});
+  const r=await act({type:'defense.terminal',cmdId:'raid:'+p.id,facts:p.facts,rec:p.rec,lead:p.lead,scar:p.scar,sleep:p.sleep,rolls:p.rolls,lineage:p.lineage,result:p.result,telemetry:p.telemetry});
   if(r.ok){clearRaidSettlement(p.id);return {ok:true,already:!!r.duplicate&&!r.value,result:r.value?.outcome??null,events:r.events??[]};}
-  if(['STALE','INVALID_RESULT','INVALID_RECORD'].includes(r.code)){clearRaidSettlement(p.id);return {ok:false,stale:true};}
+  if(['STALE','INVALID_RESULT','INVALID_RECORD','lineage-mismatch'].includes(r.code)){clearRaidSettlement(p.id);return {ok:false,stale:true};}
   return {ok:false,code:r.code};
 }
 let raidRetrying=false;
@@ -2254,7 +2316,7 @@ async function settleEndless(st, id) {
   if (!facts) return { paid: false, commitFailed: true };
   const ctx = { coinPct: 10 * upgOf('coin') + FIN.coin * finLv(data, 'coin'), settlementSeconds: Math.max(0, st.t || 0), bld: !!bldOf(st), petOpen: !!petOpen(),
     activity: activityOf(st), testRun: !!testRun(), testUnl: testUnl.unl != null, testFlame: testUnl.flame != null, telemetry: runTelemetry({ bot: !!testRun() }) };
-  const got = await app.settle({ runId: id, source: 'endless', payload: { type: 'endless', facts, ctx } });
+  const got = await app.settle({ runId: id, source: 'endless', payload: { type: 'endless', facts, ctx, result: brFor(st)?.result?.() ?? null } });
   if (!got.ok) { if (STORAGE_CODES.includes(got.code)) toast(storageText(got.code), 3000); return { paid: false, commitFailed: true, code: got.code, stored: got.pending === true }; }
   if (got.already || !got.value) return { paid: false, coins: 0, bosses: e.bosses | 0, record: false, prev, opened: [], news: [] };
   const v = got.value;
@@ -2842,6 +2904,7 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
 
 function begin(L) {
   const record=run,screen=s;
+  if(record?.mode==='raid')record.lineage=app.lineage;
   withRunSettlement(async()=>{
     if(record!==run||screen!==s||!record||!screen)return;
     if(record.mode!=='raid'){
@@ -3850,7 +3913,7 @@ async function finishRaid(onWriteFailure){
     try{facts=brFor(st)?.settlementFacts()??null;}catch(error){console.warn('Raid settlement facts rejected',error);}
     if(!facts){onWriteFailure(true);return;}
     const target=owner.repairTarget??{scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
-    p=owner.raidSettlement={v:2,id:owner.id,facts:JSON.parse(JSON.stringify(facts)),rec:raidRecord(st,owner.start||st.squad.n),
+    p=owner.raidSettlement={v:2,id:owner.id,lineage:owner.lineage,result:brFor(st)?.result(),telemetry:runTelemetry(),facts:JSON.parse(JSON.stringify(facts)),rec:raidRecord(st,owner.start||st.squad.n),
       lead:st.hero?.id??'',scar:target.scar,sleep:target.sleep,rolls:[Math.random(),Math.random()]};
   }
   // 앞서 보관된 다른 방어전 결과가 있으면 그것부터(같은 명령 ID라 두 번 정산되지 않는다)
@@ -3889,7 +3952,7 @@ async function finishNow(onWriteFailure) {
   const deck = deckOfRun(st);
   const ctx = { par, support: !!support, coinPct: 10 * upgOf('coin'), joyPct: decoCoinPct(data), coinMultiplier, activity: activityOf(st),
     deck, runLead: st.hero ? st.hero.id : null, currentLead: data.deck.lead || null, anyInput: !!anyInput, questFacts: null, telemetry: runTelemetry() };
-  const got = await app.settle({ runId: owner.id, source: 'campaign', payload: { type: 'campaign', facts, ctx } });
+  const got = await app.settle({ runId: owner.id, source: 'campaign', payload: { type: 'campaign', facts, ctx, result: brFor(st)?.result?.() ?? null } });
   if (st !== s) return;
   if (!got.ok) { onWriteFailure(false, got.pending === true); return; }
   const paid = !got.already && !!got.value;
@@ -4555,7 +4618,7 @@ on('storeChip', () => {
       { label: '괜찮아요' },
     ]);
 });
-on('bkMake', () => { sfx.click(); $('bkBack').dataset.back = 'set'; openBackup('make'); });
+on('bkMake', () => { sfx.click(); if(app.status==='damaged'){exportDamagedSave();return;} $('bkBack').dataset.back = 'set'; openBackup('make'); });
 on('bkEnter', () => { sfx.click(); $('bkBack').dataset.back = 'set'; openBackup('enter'); });
 on('bkUndo', () => {
   notice('이전 진행으로 되돌릴까요?', '백업 코드를 넣거나 초기화하기 직전의 진행으로 돌아가요. 지금 진행은 다시 되돌릴 수 있게 보관돼요.', [
@@ -4570,6 +4633,7 @@ on('bkApply', () => { sfx.click(); applyImport(); });
 on('resetAsk', () => { sfx.click(); $('resetAsk').hidden = true; $('resetConfirm').hidden = false; });
 on('resetNo', () => { sfx.click(); $('resetAsk').hidden = false; $('resetConfirm').hidden = true; });
 on('resetYes', () => {
+  if(app.status==='damaged'){recoverDamagedSave();return;}
   if (app.readOnly) { offerTakeover(); return; }
   // 새로 시작(P01): 지금 진행은 이전 백업으로 보관하고 새 lineage로 한 번에 바꾼다(되돌리기 한 번 가능)
   app.startOver({ confirm: 'discard-current-progress' }).then((r) => {
@@ -4597,7 +4661,7 @@ function start() {
   if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then((a) => { if (a) toast(`게임이 업데이트돼서 하던 판(레벨 ${a.payload?.L ?? '?'})은 처음부터 다시 해요`, 3600); renderTitle(); });
   // 보관된 방어전 결과 · 정산 대기는 goTitle이 먼저 알린다
   // 첫 출격(PLAN.md 3.6a): 새 진행은 메뉴 · 대화 없이 L1로 바로(첫 입력까지 느린 진행) — 손상 · 읽기 전용 · 하던 판이 있으면 마을부터
-  const autoFirst = ready && !app.active() && !app.game().app.sceneSession && !pendingRaidResult() && firstSortie(data);   // 보던 장면이 남아 있으면 마을에서 그 장면부터
+  const autoFirst = ready && !app.active() && !app.game().app.sceneSession && !app.game().app.sceneRoute && !pendingRaidResult() && firstSortie(data);   // 보던 장면이 남아 있으면 마을에서 그 장면부터
   if (autoFirst) startLevel(1, { quick: true, cycle: 1 });
   // 난이도 개편 뒤 처음 열었을 때 한 번: 기존 플레이어에게 무엇이 바뀌었는지(영웅 합류 안내 다음 차례에 — nextJoinNotice)
   if (!autoFirst && ready && hasTags() && (data.seenSim | 0) < SIM) {
@@ -4650,7 +4714,7 @@ window.__squad = {
   screen: (opens, only) => openBuilding({ opens, only }), title: () => goTitle(),
   upgrade: (type, id) => buyUpgrade(type, id, () => true),
   fort: { build: (id) => purchaseFacility(id, facLv(data, id)), fix: () => fortView.runFix() },
-  app: { get status() { return app.status; }, get revision() { return app.revision; }, get readOnly() { return app.readOnly; }, active: () => app.active(), game: () => app.game(), commandIds: () => app.commandIds() },
+  app: { get status() { return app.status; }, get revision() { return app.revision; }, get readOnly() { return app.readOnly; }, active: () => app.active(), game: () => app.game(), commandIds: () => app.commandIds(), receipts: () => app.receipts() },
 };
 if (hitboxParam) renderer.setHitbox(true);
 

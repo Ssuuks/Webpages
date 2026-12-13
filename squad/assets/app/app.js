@@ -36,7 +36,7 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
   const emit=(why,extra={})=>{for(const f of [...listeners])try{f({why,...extra});}catch(e){log?.warn?.('app listener',e);}};
   const rebuild=()=>{view=null;};
   function adopt(r){
-    if(!validGame(catalog,r.envelope.game)){status='damaged';code='invalid-game';return false;}
+    if(!validGame(catalog,r.envelope.game)){status='damaged';code='invalid-game';readOnly=true;return false;}
     env=r.envelope;token=r.token;game=freezeGame(env.game);readOnly=!!r.readOnly;fresh=false;
     status='ready';code=null;rebuild();return true;
   }
@@ -121,6 +121,10 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     const g0=guard();if(g0)return g0;
     const handler=handlers[cmd?.type];
     if(!handler)return {ok:false,code:'UNKNOWN_COMMAND'};
+    const direct=cmd.type==='defense.terminal';
+    if(direct && (!env || cmd.lineage!==env.lineage))return {ok:false,code:'lineage-mismatch'};
+    if(direct && env.receipts.some(x=>x.runId===cmd.facts?.runId&&x.source===cmd.facts?.kind))
+      return {ok:true,duplicate:true,value:null};
     const cmdId=cmd.cmdId??newId();
     if(env){const done=env.commands.find(x=>x.cmdId===cmdId);if(done)return {ok:true,duplicate:true,value:done.outcome?.value??null};}
     const tx=makeTx(game);
@@ -137,8 +141,10 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     let r;
     if(commit==='start')r=await repo.start(token,plan.active,{game:candidate,command});
     else if(commit==='clear')r=await repo.clearActive(token,plan.target,{game:candidate,command});
+    else if(direct)r=await repo.settleDirect(token,{runId:cmd.facts.runId,source:cmd.facts.kind,lineage:cmd.lineage,cmdId,game:candidate},{command});
     else r=await repo.update(token,candidate,{command});
     if(r.ok){published(r,candidate,events,cmdId,plan.run);return {ok:true,value,events};}
+    if(direct && r.code==='duplicate-settlement'){await refresh('duplicate');return {ok:true,duplicate:true,value:null};}
     if(r.code==='duplicate-command'){await refresh('duplicate');return {ok:true,duplicate:true,value:r.command?.outcome?.value??null};}
     return failed(r);
   }
@@ -258,7 +264,29 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     exportRaw:()=>queue(()=>repo.exportRaw()),
     damagedToken:()=>queue(()=>repo.damagedToken()),
     resetDamaged(t,{confirm}={}){return queue(async()=>{const r=await repo.resetDamaged(t,createGame(catalog),{confirm});if(r.ok){adopt(r);emit('restore');}return r;});},
-    restoreDamaged(t,text,{confirm}={}){return queue(async()=>{const r=await repo.restoreDamaged(t,text,{confirm});if(r.ok){adopt(r);emit('restore');}return r;});},
+    recoverDamaged({backup=null,confirm}={}){
+      return queue(async()=>{
+        if(status!=='damaged')return {ok:false,code:'recovery-conflict'};
+        if(confirm!=='discard-unverified-history')return {ok:false,code:'confirmation-required'};
+        if(!await lock.acquire())return {ok:false,code:'read-only'};
+        let recovered=false;
+        try{
+          const t=await repo.damagedToken(),validateGameSnapshot=g=>validGame(catalog,g);
+          let r;
+          if(t.ok)r=backup===null?await repo.resetDamaged(t.token,createGame(catalog),{confirm})
+            :await repo.restoreDamaged(t.token,backup,{confirm,validateGame:validateGameSnapshot});
+          else if(t.code==='verified-history'&&backup!==null){
+            const raw=await repo.exportRaw();
+            const repair=await repo.repairToken();
+            if(!raw.ok||!repair.ok)return {ok:false,code:'recovery-conflict'};
+            r=await repo.restoreBackup(backup,repair.token,{repairRaw:raw.raw,validateGame:validateGameSnapshot});
+          }else return t;
+          if(r.ok&&adopt(r)){recovered=true;broadcast('commit');emit('restore');return {ok:true};}
+          return r.ok?{ok:false,code:'invalid-game'}:r;
+        }finally{if(!recovered)lock.release?.();}
+      });
+    },
+    restoreDamaged(t,text,{confirm}={}){return queue(async()=>{const r=await repo.restoreDamaged(t,text,{confirm,validateGame:g=>validGame(catalog,g)});if(r.ok){adopt(r);emit('restore');}return r;});},
     idle:()=>queue(()=>undefined),
   };
   return app;

@@ -305,6 +305,13 @@ async function storyHarness(t, failAt) {
     sfx:{click(){}},faceEl:element,petFaceEl:element,
     scene:{
       active:()=>app.game().app.sceneSession,
+      continue(fn){
+        const pending=app.game().app.sceneRoute;
+        if(!pending)return false;
+        // Queue the route acknowledgement before a synthetic second player action.
+        void app.dispatch({type:'scene.route.ack',id:pending.id});
+        fn?.();return true;
+      },
       next:()=>{const q=sceneNow(app.catalog,app.game());return q.active?null:q.nextId;},
       enqueue:where=>command('enqueue',{type:'scene.enqueue',where}),
       start:async id=>{const sessionId='test-scene-'+(++session);
@@ -371,4 +378,53 @@ test('story completion can synchronously open another card without losing its pu
   view.skip();
   await wait(()=>finished===1);
   assert.equal(view.isOpen(),false);assert.equal(app.game().app.sceneSession,null);
+});
+
+test('card route survives active scene reboot and finish-before-screen reboot, then acks once',async()=>{
+  const adapter=createMemoryAdapter();
+  let app=await boot({adapter});
+  // Seed the already-completed campaign via the same owner transaction path.
+  const {createApp}=await import('../../assets/app/app.js');
+  const {createCommands}=await import('../../assets/app/commands.js');
+  const c=createCommands({catalog:appCatalog});
+  app=await createApp({adapter,handlers:{...c.handlers,seed(tx){tx.editProgress(p=>{p.maxL=61;p.endSeen=1;p.cur=60;p.cycle=2;});return{};}},settlers:c.settlers,channel:null,log:null});
+  ok(await app.dispatch({type:'seed'}));
+  const where={kind:'card',cycle:2,L:1};
+  ok(await app.dispatch({type:'scene.enqueue',where}));
+  const id=app.game().scene.queue[0]?.id;
+  assert.ok(id);
+  ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId:'card-session'}}));
+  app=await boot({adapter});
+  assert.equal(app.game().app.sceneSession.sessionId,'card-session');
+  ok(await app.dispatch({type:'scene.finish',id,sessionId:'card-session',read:false}));
+  app=await boot({adapter});
+  assert.equal(app.game().app.sceneSession,null);
+  assert.deepEqual(app.game().app.sceneRoute.route,where);
+  const cmd={type:'scene.route.ack',id:app.game().app.sceneRoute.id};
+  ok(await app.dispatch(cmd));
+  assert.equal((await app.dispatch(cmd)).code,'STALE_SCENE');
+  assert.equal((await boot({adapter})).game().app.sceneRoute,null);
+});
+
+test('damaged recovery requires confirmation and preserves a verified run receipt floor',async()=>{
+  const adapter=createMemoryAdapter();
+  let app=await boot({adapter});
+  ok(await app.dispatch({type:'app.settings',key:'sound',value:false}));
+  const older=(await app.exportBackup()).backup;
+  ok(await earn(app,'paid-run'));
+  const current=(await app.exportBackup()).backup;
+  const prior=await adapter.read();
+  const raw={...prior,game:{...prior.game,app:{...prior.game.app,backupAt:876}}};
+  await adapter.compareAndSwap(prior,raw);
+  app=await boot({adapter});
+  assert.equal(app.status,'damaged');
+  assert.deepEqual((await app.exportRaw()).raw,raw);
+  assert.equal((await app.recoverDamaged({backup:current})).code,'confirmation-required');
+  const confirm='discard-unverified-history';
+  assert.equal((await app.recoverDamaged({confirm})).code,'verified-history');
+  assert.equal((await app.recoverDamaged({backup:older,confirm})).code,'receipt-regression');
+  ok(await app.recoverDamaged({backup:current,confirm}));
+  assert.equal(app.readOnly,false);
+  assert.equal(app.hasReceipt('paid-run','campaign'),true);
+  assert.deepEqual(await adapter.readQuarantine(),raw);
 });

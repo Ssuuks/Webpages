@@ -72,6 +72,14 @@ async function clearOverlays() {
 async function toTown() { click('resMenu'); await settle(); assert.ok(await clearOverlays(), 'overlays closed'); }
 const view = () => sq.data;
 const rev = () => sq.app.revision;
+function oneRecordedRun(kind,runId){
+  const rows=JSON.parse(localStorage.getItem('squad-telemetry.v1')).runs
+    .filter(x=>runId ? x.runId===runId : x.kind===kind);
+  assert.equal(rows.length,1,kind+' recorded exactly once');
+  assert.equal(rows[0].kind,kind);
+  assert.ok(rows[0].kills && !rows[0].missing.includes('killsByDef'),kind+' has actual BR kill categories');
+}
+
 
 test('boot reaches the app layer and auto-launches the first sortie through run.launch', async () => {
   for (let i = 0; i < 40 && sq.mode !== 'play'; i++) { await pump(5); await wait(50); }
@@ -84,11 +92,13 @@ test('boot reaches the app layer and auto-launches the first sortie through run.
 
 test('first sortie settles once: rewards and progress commit together, active cleared', async () => {
   const before = view().coins | 0;
+  const runId=sq.app.active().runId;
   assert.ok(await playToResult(), 'reached result');
   assert.equal(sq.state.phase, 'won');
   assert.equal(sq.app.active(), null);
   assert.ok(view().coins > before, 'coins credited');
   assert.equal(view().maxL, 2);
+  oneRecordedRun('campaign',runId);
 });
 
 let midRun = null;
@@ -260,6 +270,8 @@ test('device move through the backup screen, direct defense, raid hire and shop 
   assert.equal(el('scrRaidRes').hidden, false, 'raid result shown after commit');
   assert.equal(localStorage.getItem('squad.raid.result.v2'), null, 'outbox cleared after the receipt commit');
   assert.ok(rev() > d0, 'terminal committed');
+  assert.equal(sq.app.receipts().filter(x=>x.source==='defense').length,1);
+  oneRecordedRun('defense');
   t.diagnostic('direct defense: ' + sq.state.phase);
   const directWon = sq.state.phase === 'won';
   click('rrTown');
@@ -381,6 +393,7 @@ test('endless: launch, save and quit, then end the run from the title settles on
     assert.equal(view().coins, c1);
   }
   assert.equal(view().endless.runs, runs0 + 1, 'counted once');
+  oneRecordedRun('endless',runId);
   assert.ok(view().coins >= coins0, 'collected coins paid, nothing taken');
 });
 
@@ -425,6 +438,8 @@ test('recovery run from the fort screen: launch, play, one terminal commit, resi
   assert.equal(fresh.filter((id) => id.startsWith('raid:')).length, 1, 'recovery settled in one terminal transaction');
   assert.equal(fresh.length, rev() - f0.rev, 'one receipt per commit');
   assert.equal(view().coins, f0.coins, 'recovery is free');
+  assert.equal(sq.app.receipts().filter(x=>x.source==='repair').length,1);
+  oneRecordedRun('repair');
   t.diagnostic(`recovery ${sq.state.phase}: sleep ${f0.sleep}→${sq.data.fort.sleep}, scar ${f0.scar}→${sq.data.fort.scar.length}`);
   if (sq.state.phase === 'won') assert.ok(sq.data.fort.sleep < f0.sleep, 'a won recovery wakes the residents');
   else assert.equal(sq.data.fort.sleep, f0.sleep, 'a lost recovery changes nothing permanent');
