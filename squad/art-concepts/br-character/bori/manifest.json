@@ -36,6 +36,60 @@
         ],
         "mode": "RGB",
         "conversion": "WebP quality=93 method=6; same dimensions, studio background retained"
+      },
+      {
+        "subjectId": "bori",
+        "role": "representative-fullbody-clean-derivative",
+        "file": "bori-rework-fullbody-v06-transparent.png",
+        "status": "CANDIDATE",
+        "referenceOnly": true,
+        "assetKeys": [],
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceDimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "bytes": 985196,
+        "sha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+        "gitBlobSha": "94c3e8d9d6a87b8ba611fad02176e91bd344c1ea",
+        "derivedFrom": "bori-rework-fullbody-v06.webp",
+        "source": {
+          "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06.webp",
+          "ref": "4706f11d96b884a8c0129757b6628db98396520d",
+          "gitBlobSha": "90e1deb2b71bce60ba5d855d9e8285fea7d7ae21",
+          "sha256": "676d3b108cba380bf2ba246567ea9fc126b0bf0757e542d72a0d2831c33b7f80"
+        },
+        "productApplied": false,
+        "revision": "clean-v01",
+        "generatedOriginalSha256": "37c3eef2a6a7adfc9e911e1e7c183628d3db3d13f63c188af54c6a22cf11367f",
+        "review": {
+          "method": "ImageGen 원본 1장 직접 참조 편집. #365와 같은 alpha endpoint 0~5→0, 250~255→255 정규화 및 완전 투명 RGB 초기화. 코드 형태 마스킹/리사이즈 없음.",
+          "alpha": {
+            "min": 0,
+            "max": 255,
+            "transparentPixels": 1156759,
+            "partialPixels": 27267,
+            "opaquePixels": 388838,
+            "bbox": [
+              199,
+              9,
+              829,
+              1505
+            ],
+            "normalizedPixels": 418734,
+            "outside10px": 0,
+            "outside20px": 0,
+            "outside10pxMax": 0
+          },
+          "visual": "트윈테일 끝, 가방·수첩 경계 정리; 표정과 의료복 유지, 미세 선화 차이. 원본/흰색/검정/회색/고채도 청색 합성 검사. ImageGen 파생으로 픽셀 동일하지 않음.",
+          "userApproval": "PENDING",
+          "productDisplay": "NOT_TESTED"
+        },
+        "path": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png"
       }
     ],
     "portrait": {

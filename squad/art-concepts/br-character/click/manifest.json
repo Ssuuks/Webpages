@@ -92,6 +92,59 @@
       "sha256": "c43ee7eb4a5802b6918841d5238220b5e5e79d89cc0417413e00b0f3b277ff8a",
       "gitBlobSha": "ce8a9b7e00dc8e61c4a3d5499669dd17db3509a7",
       "notes": "사용자 승인 윙크 표정 파생 제작용 전신 참조. 조형 완성도가 높으므로 보존하되 v15 대표 전신/기본 초상 대체 금지. 실제 표정 초상 제작·납품·binding은 후속 별도 승인."
+    },
+    {
+      "subjectId": "click",
+      "role": "representative-fullbody-clean-derivative",
+      "file": "click-fullbody-v15-transparent.png",
+      "status": "CANDIDATE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sourceDimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 997435,
+      "sha256": "f128e0f5cc8eeb41660df0ec0a48a796007e7e3216cf93cbf51a220a2b049407",
+      "gitBlobSha": "0dd0a6c28ca87dd2c100c6de4360ffb656fd501e",
+      "derivedFrom": "click-fullbody-v15.webp",
+      "source": {
+        "path": "squad/art-concepts/br-character/click/click-fullbody-v15.webp",
+        "ref": "4706f11d96b884a8c0129757b6628db98396520d",
+        "gitBlobSha": "facfec531ad181b52ed192cdace54ed7443f6329",
+        "sha256": "1014a0eef36994700beb2e04dd411d94c3c1e614aa64a14b9b026f48ca2375cb"
+      },
+      "productApplied": false,
+      "revision": "clean-v02",
+      "generatedOriginalSha256": "2db16d673220f3a0b4e4a9a472c92d5ca802a8f51812b72fe15930e877747be4",
+      "review": {
+        "method": "ImageGen 원본 1장 직접 참조 편집. #365와 같은 alpha endpoint 0~5→0, 250~255→255 정규화 및 완전 투명 RGB 초기화. 코드 형태 마스킹/리사이즈 없음.",
+        "alpha": {
+          "min": 0,
+          "max": 255,
+          "transparentPixels": 1169439,
+          "partialPixels": 20216,
+          "opaquePixels": 383209,
+          "bbox": [
+            240,
+            58,
+            816,
+            1498
+          ],
+          "normalizedPixels": 404732,
+          "outside10px": 0,
+          "outside20px": 0,
+          "outside10pxMax": 0
+        },
+        "visual": "단발·헤드폰·소품과 원래 포즈 유지. 재생성으로 상단 58px 하단 38px 투명 여백 확보. 원본/흰색/검정/회색/고채도 청색 합성 검사. ImageGen 파생으로 픽셀 동일하지 않음.",
+        "userApproval": "PENDING",
+        "productDisplay": "NOT_TESTED"
+      }
     }
   ],
   "review": {

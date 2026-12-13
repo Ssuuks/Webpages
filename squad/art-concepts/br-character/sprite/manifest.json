@@ -146,6 +146,59 @@
         "losslessEncoding": true
       },
       "review": "청록색 크로마키 제거 후 Animated WebP 무손실 인코딩. 머리카락·버섯·녹색 작업복 보존, 외곽 일부 미세 청록색 잔흔. C1-P04 공개 가드와 연령 적합 표현 유지. 사용자 요청은 에셋 확보 기록에 한정. 대표 디자인 v08·초상·제품 binding 변경 없음. U02에서 실제 용도/표시 규격·모바일 성능·가장자리 및 재생 검수 후 제품 납품 여부 결정."
+    },
+    {
+      "subjectId": "sprite",
+      "role": "representative-fullbody-clean-derivative",
+      "file": "sprite-fullbody-v08-transparent.png",
+      "status": "CANDIDATE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sourceDimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 1282468,
+      "sha256": "b4fa267e877a815763ef8a2f24bcdc173f18b96919358fc392d8b18ca7901ccc",
+      "gitBlobSha": "15e77b2e4e850ad09d0127342f85129ba36782a9",
+      "derivedFrom": "sprite-fullbody-v08.webp",
+      "source": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-fullbody-v08.webp",
+        "ref": "4706f11d96b884a8c0129757b6628db98396520d",
+        "gitBlobSha": "da07cf8644ce30ab1e6f12acc4fc9e7a80790ab6",
+        "sha256": "de210afe77a5b6acb663d12d7f6797d601d489667495637b19a29b63641e4ec8"
+      },
+      "productApplied": false,
+      "revision": "clean-v01",
+      "generatedOriginalSha256": "e4dff77c985ffaf60acf62fb4d3355f68f52aeefe6d432a02b44241ae18a4fa8",
+      "review": {
+        "method": "ImageGen 원본 1장 직접 참조 편집. #365와 같은 alpha endpoint 0~5→0, 250~255→255 정규화 및 완전 투명 RGB 초기화. 코드 형태 마스킹/리사이즈 없음.",
+        "alpha": {
+          "min": 0,
+          "max": 255,
+          "transparentPixels": 1070834,
+          "partialPixels": 35870,
+          "opaquePixels": 466160,
+          "bbox": [
+            126,
+            18,
+            877,
+            1504
+          ],
+          "normalizedPixels": 494550,
+          "outside10px": 0,
+          "outside20px": 0,
+          "outside10pxMax": 0
+        },
+        "visual": "땋은 머리·밧줄·버섯 및 배낭 보존; 바닥 그림자 제거, 연령 적합 표현 유지. 원본/흰색/검정/회색/고채도 청색 합성 검사. ImageGen 파생으로 픽셀 동일하지 않음.",
+        "userApproval": "PENDING",
+        "productDisplay": "NOT_TESTED"
+      }
     }
   ],
   "review": {

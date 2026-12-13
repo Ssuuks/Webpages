@@ -144,6 +144,59 @@
       "gitBlobSha": "99e0da8127b62096bee244fac32728a4d910c572",
       "derivedFrom": "existing approved appearance reference",
       "reuse": true
+    },
+    {
+      "subjectId": "puppy",
+      "role": "representative-fullbody-clean-derivative",
+      "file": "puppy-fullbody-v04-transparent.png",
+      "status": "CANDIDATE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sourceDimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 1009693,
+      "sha256": "f3a4edb4a9a872ace078b7ee16849c0490557007ad56d12fab377368a3321672",
+      "gitBlobSha": "007b30b3cc586e740497aa440171d32ef739a924",
+      "derivedFrom": "puppy-fullbody-v04.webp",
+      "source": {
+        "path": "squad/art-concepts/br-character/puppy/puppy-fullbody-v04.webp",
+        "ref": "4706f11d96b884a8c0129757b6628db98396520d",
+        "gitBlobSha": "e183336cd25f1893febecaa01adc1231a17b3a6c",
+        "sha256": "dbbb6c766399e51b5240b00df4f42722e602a69a93f91ea561fe965669606e51"
+      },
+      "productApplied": false,
+      "revision": "clean-v01",
+      "generatedOriginalSha256": "89769f9712e460e4b11e6eb6094abeec540b141343d3c15e15f1e3038808586f",
+      "review": {
+        "method": "ImageGen 원본 1장 직접 참조 편집. #365와 같은 alpha endpoint 0~5→0, 250~255→255 정규화 및 완전 투명 RGB 초기화. 코드 형태 마스킹/리사이즈 없음.",
+        "alpha": {
+          "min": 0,
+          "max": 255,
+          "transparentPixels": 1146611,
+          "partialPixels": 20760,
+          "opaquePixels": 405493,
+          "bbox": [
+            245,
+            8,
+            784,
+            1530
+          ],
+          "normalizedPixels": 420078,
+          "outside10px": 0,
+          "outside20px": 0,
+          "outside10pxMax": 0
+        },
+        "visual": "웨이브/리본 정리, 동전·입장권·표정 유지; 기존 후광 제거. 원본/흰색/검정/회색/고채도 청색 합성 검사. ImageGen 파생으로 픽셀 동일하지 않음.",
+        "userApproval": "PENDING",
+        "productDisplay": "NOT_TESTED"
+      }
     }
   ],
   "palette": {

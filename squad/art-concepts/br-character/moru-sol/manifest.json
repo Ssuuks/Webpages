@@ -1442,8 +1442,7 @@
       "reason": "초기 v01 체형. 체형 조정 후 단일 대표 컷 후보 미확보."
     },
     "attempts": 1
-  }
-,
+  },
   "ap1_c01": {
     "workId": "AP1-C01",
     "character": "fox",
@@ -1484,6 +1483,60 @@
           660
         ],
         "assetKey": "portrait.fox.default.neutral"
+      },
+      {
+        "subjectId": "fox",
+        "role": "representative-fullbody-clean-derivative",
+        "file": "moru-fullbody-sol-v06-transparent.png",
+        "status": "CANDIDATE",
+        "referenceOnly": true,
+        "assetKeys": [],
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceDimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "bytes": 860730,
+        "sha256": "1bc03e468436e09ef5d4887b04de024e6669c170f2525870c146bee8ca90e4e4",
+        "gitBlobSha": "80cceccc5bb89bea8323b5c948fd3d1cc54af54c",
+        "derivedFrom": "moru-fullbody-sol-v06.webp",
+        "source": {
+          "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v06.webp",
+          "ref": "4706f11d96b884a8c0129757b6628db98396520d",
+          "gitBlobSha": "257ae79bde3d12799e146f0fd7843e1104d81648",
+          "sha256": "793f429072fe28090b4e01d0715cb2e9b34beb71829fd5053601b738a8e3d23c"
+        },
+        "productApplied": false,
+        "revision": "clean-v01",
+        "generatedOriginalSha256": "cd89e7a223c0678d2de352b8cfd15504b355352e5d4f7e76fafcb10e48508891",
+        "review": {
+          "method": "ImageGen 원본 1장 직접 참조 편집. #365와 같은 alpha endpoint 0~5→0, 250~255→255 정규화 및 완전 투명 RGB 초기화. 코드 형태 마스킹/리사이즈 없음.",
+          "alpha": {
+            "min": 0,
+            "max": 255,
+            "transparentPixels": 1191903,
+            "partialPixels": 25699,
+            "opaquePixels": 355262,
+            "bbox": [
+              192,
+              17,
+              766,
+              1487
+            ],
+            "normalizedPixels": 375089,
+            "outside10px": 0,
+            "outside20px": 0,
+            "outside10pxMax": 0
+          },
+          "visual": "머리 외곽·장갑 끈 및 앞치마 경계 정리; 근육질 체형·표정 유지, 미세 소재/주름 차이. 원본/흰색/검정/회색/고채도 청색 합성 검사. ImageGen 파생으로 픽셀 동일하지 않음.",
+          "userApproval": "PENDING",
+          "productDisplay": "NOT_TESTED"
+        },
+        "path": "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v06-transparent.png"
       }
     ],
     "productApplied": false,
