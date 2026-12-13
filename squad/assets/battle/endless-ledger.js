@@ -45,6 +45,6 @@ export function endlessSettlementFacts(result,mode,{tick,seconds,coinMultiplier=
     ledger,baseBossCoins,bank,parts:ledger.reduce((n,x)=>n+x.parts,0),crateCoins:mode.crateCoins,kills,
     troops:result.troops,specials:result.specials,stats:result.stats,tick,seconds,coinMultiplier,
     policy:{unl:e.unl??0,flame:!!e.flame,relics:e.relics??[],mutations:e.mut??[],picks:e.picks??[],perfect:e.perfect??0,close:e.close??0},
-    deck:{hero:mode.policy.hero?.id??null,supports:mode.coinSupport?.supports??[],resonance:mode.coinSupport?.resonance??{}},
+    deck:{hero:mode.policy.hero?.id??null,supports:mode.policy.pet?[mode.policy.pet,...(mode.policy.pets??[])]:[],resonance:mode.policy.res??{}},
     contribution:result.contributions}));
 }

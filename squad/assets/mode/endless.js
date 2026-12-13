@@ -1,5 +1,6 @@
 // G02 generation and build policies. Explicit ports preserve existing core primitives, RNG and ordering.
 // No Runtime imports, storage, or permanent rewards.
+import {AMMO_IDS2} from '../roster.js';
 
 export function modeNewEndless(opt,{START_N,CARD,learnList,buildSegment,FLAME_ON,bldFe,newGame,AMMO,FX_BASE_LV,relicList,RELICS,BUILD,RELIC,newBld,GUNS,LAB_RUN,LAB,lvNext,tierMax,LV_SANE,finFireLv,relicSeg,resOf}) {
   const seed = (opt.seed >>> 0) || 1;
@@ -394,7 +395,7 @@ export function endlessOptionsFromRoster(snapshot,admission={}){
   const h=snapshot.hero, final=snapshot.final??{};
   // Admission chooses actual supply-adjusted starting count, all in-run ammo offer rights,
   // learning/unlock flags and owned relics; the M02 snapshot supplies only permanent roster facts.
-  const {start=snapshot.start,ammoOpen=snapshot.ammoAvailable.map(id=>localId(id,'roster-ammo:')),...rights}=admission;
+  const {start=snapshot.start,ammoOpen=AMMO_IDS2.slice(),...rights}=admission;
   return {...rights,start,fire:snapshot.fire,hero:h?{id:localId(h.id,'mate:'),lv:h.level,...(h.star?{star:h.star}:{})}:null,
     pets:snapshot.supports.map(p=>({id:localId(p.id,'mate:'),lv:p.level})),
     ammo:snapshot.ammo?localId(snapshot.ammo,'roster-ammo:'):'',

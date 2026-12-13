@@ -56,6 +56,12 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
     throw new TypeError('BR and G02 offer checkpoints disagree');
   if(checkpoint&&mode.offer&&JSON.stringify(choices(mode.offer))!==JSON.stringify(checkpoint.battle.mode.offer.choices))
     throw new TypeError('BR and G02 choice checkpoints disagree');
+  const captureTerminal=()=>{
+    if(!mode.terminalClock&&b.result()){
+      const v=b.view();mode={...mode,terminalClock:{tick:v.tick,seconds:v.t}};revision++;
+    }
+  };
+  captureTerminal();
   const step=input=>{
     if(blocked)throw new Error('Endless BR transaction is blocked');
     pending=null;
@@ -65,6 +71,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
       if(b.facts().hookRejected!==reject || (pending.offer&&b.facts().offer!==pending.offer.id)){blocked=true;throw new Error('Endless mode command rejected; ledger not committed');}
       mode=pending;pending=null;revision++;
     }
+    captureTerminal();
   };
   return Object.freeze({
     step,view:b.view,facts:b.facts,cues:b.cues,result:b.result,
@@ -100,7 +107,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
       if(!b.command({kind:'abort'}).ok)return false;
       mode={...mode,offer:null};
       if(mode.policy?.endless)mode.policy.endless.offer=null;
-      revision++;return true;
+      revision++;captureTerminal();return true;
     },
     checkpoint(){
       if(blocked)throw new Error('Endless BR transaction is blocked');

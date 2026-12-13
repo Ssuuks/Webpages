@@ -129,7 +129,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
   const terms=session.mode().coinSupport;
   if(!terms||!Array.isArray(terms.supports)||!Number.isSafeInteger(terms.seed))throw new TypeError('Invalid endless settlement support record');
   const coinMultiplier=()=>supportCoinMultiplier({...terms,runId:checkpoint?.battle?.config?.runId??runId,outcome:session.facts().phase});
-  const settlementFacts=()=>{const result=session.result();if(!result)return null;const v=session.view();return endlessSettlementFacts(result,session.mode(),{tick:v.tick,seconds:v.t,coinMultiplier:coinMultiplier()});};
+  const settlementFacts=()=>{const result=session.result();if(!result)return null;const m=session.mode();return endlessSettlementFacts(result,m,{...m.terminalClock,coinMultiplier:coinMultiplier()});};
   let current,m,revision=-1,arenaTick=null,arenaN=null,arenaLost=null;
   const update=()=>{
     if(revision===session.revision())return current;

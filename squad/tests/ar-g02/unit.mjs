@@ -33,13 +33,17 @@ test('G02 kill-time credit ledger: base, bonus, trim, parts and immutable termin
   assert.equal(creditEndlessBoss(ledger,1,{bonus:5,trimCoin:9,bankDelta:segCoins(1)+14}),ledger);
   assert.throws(()=>creditEndlessBoss(ledger,1,{bonus:5,trimCoin:9,bankDelta:0}));
   const result={runId:'ledger',outcome:'aborted',cause:'abort',kills:{byDef:{'bfoe:grunt':11,'bboss:desert':1}},troops:{end:10},specials:[],stats:{},contributions:{}};
-  const mode={segment:2,ledger,crateCoins:3,policy:{endless:{bosses:1,bank:segCoins(1)+14}}};
+  const mode={segment:2,ledger,crateCoins:3,policy:{hero:{id:'dog'},pet:{id:'click',lv:4},pets:[{id:'cat',lv:2}],res:{click:1},endless:{bosses:1,bank:segCoins(1)+14}}};
   const f=endlessSettlementFacts(result,mode,{tick:100,seconds:100/60});
-  assert.equal(f.bank,segCoins(1)+14);assert.equal(f.parts,4);assert.equal(f.kills,11);assert.equal(f.bosses,1);
+  assert.equal(f.bank,segCoins(1)+14);assert.equal(f.parts,4);assert.equal(f.kills,11);assert.equal(f.bosses,1);assert.deepEqual(f.deck,{hero:'dog',supports:[{id:'click',lv:4},{id:'cat',lv:2}],resonance:{click:1}});
   assert.ok(Object.isFrozen(f.ledger[0]));assert.equal(endlessSettlementFacts(null,mode),null);
 });
 test('G02 actual offer pause, stale reroll/choose, restore and one run-only supply stamp',()=>{
-  const p=expedition();firstOffer(p);const before=p.checkpoint(),token=p.offerToken(),tick=p.facts().tick;
+  let p=expedition();for(let i=0;i<5000&&p.facts().phase==='run';i++)p.step(campaignBotInput(p.screen));
+  assert.equal(p.facts().phase,'arena');const arena=p.checkpoint();assert.equal(arena.mode.segment,1);
+  const restoredArena=makeEndlessProduct({content,checkpoint:clone(arena),runId:'g02-test'});
+  assert.deepEqual(restoredArena.checkpoint(),arena);assert.equal(restoredArena.checkpoint().mode.issued['supply:revive'],0);
+  p=restoredArena;firstOffer(p);const before=p.checkpoint(),token=p.offerToken(),tick=p.facts().tick;
   p.step({tx:0});assert.equal(p.facts().tick,tick);
   assert.equal(p.reroll(token),true);assert.notEqual(p.offerToken(),token);
   const next=p.checkpoint();assert.equal(p.reroll(token),false);assert.equal(p.choose(0,undefined,token),false);assert.deepEqual(p.checkpoint(),next);
@@ -50,4 +54,17 @@ test('G02 actual offer pause, stale reroll/choose, restore and one run-only supp
   assert.equal(q.abort(),true);const f=q.settlementFacts();assert.equal(f.outcome,'aborted');assert.equal(f.bosses,1);assert.equal(f.bank,q.screen.endless.bank);
   const restored=makeEndlessProduct({content,checkpoint:clone(q.checkpoint()),runId:'g02-test'});
   assert.deepEqual(restored.settlementFacts(),f);assert.equal(restored.abort(),false);
+  restored.step({tx:0});assert.deepEqual(restored.settlementFacts(),f);
+});
+
+test('G02 actual loss through gate, immutable terminal clock and JSON restore',()=>{
+  const s=newEndless({seed:71,start:12,fire:0,build:2,unl:3});
+  s.rows=[{id:1,z:0,cells:[{x0:-5,x1:5,op:'add',v:-500}]}];s.foes=[];s.props=[];s.saws=[];
+  for(const key of ['divs','lanes','pads','zones','flames','rocks','mines','winds'])delete s[key];
+  const p=makeEndlessProduct({content,screen:s,runId:'g02-loss'});
+  for(let i=0;i<120&&!p.session.result();i++)p.step({tx:0});
+  const f=p.settlementFacts();assert.equal(f.outcome,'lost');assert.equal(f.bosses,0);assert.equal(f.bank,0);
+  for(let i=0;i<90;i++)p.step({tx:0});assert.deepEqual(p.settlementFacts(),f);
+  const q=makeEndlessProduct({content,checkpoint:clone(p.checkpoint()),runId:'g02-loss'});
+  assert.deepEqual(q.settlementFacts(),f);
 });
