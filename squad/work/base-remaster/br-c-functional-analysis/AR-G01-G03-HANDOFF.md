@@ -1,6 +1,8 @@
-# AR-I-G01/G03 — S1 인수 (GO · 사용자 머지 대기)
+# AR-I-G01/G03 — S1 인수 (GO · #348 머지 완료)
 
 기준 main 61e425a32fb149476e57e7c189dcc27a13cd9398, #346 및 #343 E08 GO. v2.102.1 → v2.103.0, BR rules 10/L2 rules 11 그대로. AGENTS 및 AR-RESUME-WORKBOARD §4 적용.
+
+2026-12-13 #348 merged, main `c8fe8e7fed45791e384075fcf1ce944b64d9b903`. 제품 증거는 아래 기존 SHA를 인수하며 재실행하지 않음. S2 착수는 [작업판 §4.1](AR-RESUME-WORKBOARD.md#41-s1-종료-및-s2-실행-프롬프트-2026-12-13) 참조.
 
 ## 제품 경계
 - mode/campaign.js: createCampaignGenerator, campaignLearning. 기존 CAL/CYC 선택, attempt/bare, 실제 회차별 캐시 및 4회차 표 재사용, 누락 표 RangeError 유지. core.prepareLevel façade와 공용 buildLevel0/배치 primitive 유지; G02 buildSegment/RNG 변경 없음.
