@@ -139,7 +139,7 @@
       "gitBlobSha": "7997d50ef7e8783225bdf1afcceec042fad0d6a8"
     },
     "output": {
-      "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v04.png",
+      "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v05.png",
       "dimensions": [
         1024,
         1536
@@ -147,13 +147,13 @@
       "mode": "RGBA",
       "alphaMin": 0,
       "alphaMax": 254,
-      "transparentPixels": 975321,
-      "partiallyTransparentPixels": 597543,
+      "transparentPixels": 1094320,
+      "partiallyTransparentPixels": 478544,
       "bounds128": [
-        150,
-        130,
-        978,
-        1418
+        114,
+        222,
+        961,
+        1410
       ],
       "edgeAlphaMax": [
         0,
@@ -161,17 +161,17 @@
         1,
         0
       ],
-      "sha256": "589176f9e8ae0729e0cc9fb01566ce9b060cef09249e2e911a51578ec831ba49",
-      "gitBlobSha": "5d01eb722605c950293b8483e02067a358feb7ff",
-      "bytes": 1721399
+      "sha256": "18c5cf1001cdb59bf9e080167603c9a1566e57ac66d172ec01359bcd58cdae37",
+      "gitBlobSha": "47dba4fd40ebb601a10be1d096959b19238bbe1a",
+      "bytes": 1564074
     },
     "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
-    "design": "V04 신규 제작: 일반병 채택 SD를 스타일 입력으로 사용, 황갈색 군장·청색 헬멧 줄·날개별 배낭·오른쪽 어깨에 둔 굵고 단순한 발사관. 탄두 생략, 자연스러운 자세 우선. V01~V03 비교 후보 보존.",
+    "design": "V05: V04 황갈색 군장·청색 헬멧 줄·날개별 유지, 오른쪽 어깨에 길고 큰 발사관을 배치하고 전방 개구부를 노출하지 않는 후면 구도. 탄두 생략. 한 발 내딛는 대표 정적 자세; 애니메이션/프레임 제작 아님. V01~V04 비교 후보 보존.",
     "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
     "adoption": "CANDIDATE",
     "referenceOnly": true,
     "productApplied": false,
-    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도. V03 밝고 어두운 실제 알파 합성 및 오른쪽 어깨 자세, 장비와 발 전체 확인. V04 실제 밝고 어두운 배경 합성에서 전신·장비 온전, 가장자리 알파>=128 없음.",
+    "visualReview": "밝은/어두운 배경 합성 및 72/36/18px 축소 개념 비교; 단일 전체 개체·장비·발/차체 확인. 제품 픽셀 규격 아님. 알파 max254는 생성 원본 그대로, 가장자리 알파>=128 없음. 제품 clean/anchor/clip 검증 별도. V03 밝고 어두운 실제 알파 합성 및 오른쪽 어깨 자세, 장비와 발 전체 확인. V04 실제 밝고 어두운 배경 합성에서 전신·장비 온전, 가장자리 알파>=128 없음. V05 밝고 어두운 합성, 발사관 전방 개구부 비노출, 전신·장비 온전 확인.",
     "comparisonCandidates": [
       {
         "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v01.png",
@@ -264,6 +264,37 @@
         "referenceOnly": true,
         "productApplied": false,
         "note": "V03 오른쪽 어깨 수정; 사용자 완전 신규 구도 요청으로 V04 우선"
+      },
+      {
+        "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v04.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "transparentPixels": 975321,
+        "partiallyTransparentPixels": 597543,
+        "bounds128": [
+          150,
+          130,
+          978,
+          1418
+        ],
+        "edgeAlphaMax": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "589176f9e8ae0729e0cc9fb01566ce9b060cef09249e2e911a51578ec831ba49",
+        "gitBlobSha": "5d01eb722605c950293b8483e02067a358feb7ff",
+        "bytes": 1721399,
+        "adoption": "CANDIDATE",
+        "referenceOnly": true,
+        "productApplied": false,
+        "note": "V04 신규 구도; 개구부 시점 및 크기 개선 요청으로 V05 우선"
       }
     ]
   }
