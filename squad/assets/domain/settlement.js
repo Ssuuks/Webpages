@@ -166,3 +166,16 @@ export function planEndlessSettlement(progress,f,ctx){
 export function planSettlement(progress,f,ctx){
   return f?.kind==='endless'?planEndlessSettlement(progress,f,ctx):planCampaignSettlement(progress,f,ctx);
 }
+
+/** First ending gift is awarded when the ending is acknowledged, not at L60
+ * result. A01 commits the gift flag and M04 delta atomically as a command. */
+export function planEnding(progress,cycle){
+  if(!positive(cycle)||cycle>endedCycles(progress))return reject('LOCKED');
+  const p=clone(progress),steps=[],events=[];
+  const parts=p.firstEndingGift?0:CALL.parts;
+  if(parts){add(steps,W.parts,parts,'first-ending',{cycle});p.firstEndingGift=true;}
+  p.endSeen=Math.max(p.endSeen,cycle);
+  applyProgress(steps,p);
+  if(parts)events.push({type:'FirstEndingGift',cycle,parts});
+  return deepFreeze({ok:true,progress:p,steps,events,result:{parts,cycle}});
+}
