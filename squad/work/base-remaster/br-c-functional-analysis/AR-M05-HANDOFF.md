@@ -4,7 +4,7 @@
 
 - Base: `7bff41c9b8ad1cbf2e8911711bf4392bbd63cd9b` (v2.104.0, #351/#353 merged).
 - 범위: M05 후보 구현. 기존 제품 경로는 유지. 저장/commit, N01~03 구현 및 엔진 수정 없음.
-- 사용자 결정(2026-12-13): 원인별 의뢰를 판정 가능한 의뢰로 재설계. P1 attribution 요구를 제거하고 전투 엔진은 유지한다. 새 HEAD 경량 CI 및 독립 검증 대기.
+- 사용자 결정(2026-12-13): 원인별 의뢰를 판정 가능한 의뢰로 재설계. P1 attribution 요구를 제거하고 전투 엔진은 유지한다. 독립 검증 1ee4cdb: 경량 484/484 및 19개 실제 전투 저장·복원 일치, P1 L35 강화 불가능 발견. 사용자 승인에 따라 로켓병 상자 개봉으로 교체. 수정 HEAD CI 확인 필요.
 - 독립 frozen oracle: #280 `c8e037a9b3da520f09ee154a573154ffab7cd5df`. 기존 정책 원문을 재사용했지만 frozen oracle 실행 증거는 아직 없음.
 
 ## 2. 소유 및 공개 API
@@ -43,7 +43,7 @@
 | 30 | 우두머리 일반 공격/충돌 손실 최대 병력 10% 이하 | troops.byCause boss + boss-clash |
 | 33 | 벽·문·셔터 1개 파괴 | kills.byDef bprop:wall/door/shutter |
 | 34 | 땅굴 공격 손실 0 | troops.byCause.mole |
-| 35 | 특수병 강화 1회 | stats.activity.spUp |
+| 35 | 로켓병 상자를 열고 승리 | claimed reward receipt + G01 descriptor type=unit,k=rocket |
 | 39 | 잃은 병력 1명 이상 회복 | troops.healed (실제 회복량) |
 | 50 | 대장/지원 동료 우두머리 피해 1 이상 | contributions.byRole hero:*/support:* → bboss:* |
 | 52 | 게이트 병력 증가 10명 | troops.byCause.gate.gained |
@@ -71,7 +71,7 @@
 | F24-01~02 | questDecision, terminal projection, notes/once-only, N02 trigger | 60 predicates, native metric boundaries, target availability, G01→M01 terminal facts, board boundary, missing facts, duplicate; diverse redesign |
 | F25-01~02 | research choose/labOpt/labMeta ordered grant | unlock/choice/switch, rounding/actual M02/M04 |
 
-Test entry: `node --test squad/tests/ar-m05/unit.mjs`; existing AR light workflow. Same-source legacy policy comparison is not independent frozen-oracle execution. Final evidence must use exact tested HEAD and CI results; do not mark unexecuted tests PASS. Existing product writer not replaced before A01; terminal projection supplies missing quest metrics. No combat balance, version, permanent storage or N01~03 change. The 18 quest targets are the user-approved exception to legacy equality. No merge before current HEAD verification and independent GO.
+Test entry: `node --test squad/tests/ar-m05/unit.mjs`; existing AR light workflow. Same-source legacy policy comparison is not independent frozen-oracle execution. Final evidence must use exact tested HEAD and CI results; do not mark unexecuted tests PASS. Existing product writer not replaced before A01; terminal projection supplies missing quest metrics. No combat balance, permanent storage or N01~03 change. Product version advanced to v2.105.0 at merge. The 18 quest targets are the user-approved exception to legacy equality. No merge before current HEAD verification and independent GO.
 
 ## 7. P2 / normal downstream handoff
 
