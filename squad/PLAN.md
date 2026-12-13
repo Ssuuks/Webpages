@@ -20,9 +20,9 @@
 | AR-I-M01 | 진행·별·기록·정산 | 엔진 | M04/M02, G01~03 결과 계약 | 완료 — S3 #353 머지 | [S3 인수](work/base-remaster/br-c-functional-analysis/AR-M01-M03-HANDOFF.md) |
 | AR-I-M03 | 방어 관리·경보·자동/위임·시설/수비대 | 엔진 | M04/C01, G03 결과 계약 | 완료 — S3 #353 머지 | [S3 인수](work/base-remaster/br-c-functional-analysis/AR-M01-M03-HANDOFF.md) |
 | AR-I-M05 | 마을·시간·파견·의뢰·연구·꾸미기 | 엔진 | M04/M02/M03 query 계약 | 완료 — #355 머지, S5 인수 가능 | [S4 인수](work/base-remaster/br-c-functional-analysis/AR-M05-HANDOFF.md) |
-| AR-I-N01 | 장면·occurrence·선택·재열람 | 엔진 | C01/M01 query 계약 | S5 진행 — 후보/독립검증 HOLD | AR 상세 N01 |
-| AR-I-N02 | 인연·모닥불·관계 트리거 | 엔진 | M02/M05 query 계약 | S5 진행 — 후보/독립검증 HOLD | AR 상세 N02 |
-| AR-I-N03 | 알림·읽음·정산 receipt projection | 엔진 | M01/M02/N01 event 계약 | S5 진행 — 후보/독립검증 HOLD | AR 상세 N03 |
+| AR-I-N01 | 장면·occurrence·선택·재열람 | 엔진 | C01/M01 query 계약 | S5 진행 — 후보/독립검증 HOLD | [S5 인수](work/base-remaster/br-c-functional-analysis/AR-N01-N03-HANDOFF.md) |
+| AR-I-N02 | 인연·모닥불·관계 트리거 | 엔진 | M02/M05 query 계약 | S5 진행 — 후보/독립검증 HOLD | [S5 인수](work/base-remaster/br-c-functional-analysis/AR-N01-N03-HANDOFF.md) |
+| AR-I-N03 | 알림·읽음·정산 receipt projection | 엔진 | M01/M02/N01 event 계약 | S5 진행 — 후보/독립검증 HOLD | [S5 인수](work/base-remaster/br-c-functional-analysis/AR-N01-N03-HANDOFF.md) |
 | AR-I-P02 | 플레이로그·분석/조언 | 엔진 | B/G 결과, M04 event 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 P02 |
 | AR-I-A01 | 단일 writer·command/query·세션/저장/정산 통합 | 엔진 | G/M/N/P01 계약 | 보류 — S7 고급 모델 투입 안내 | AR 상세 A01, P01/M02 인수 및 아래 필수 게이트 |
 | AR-I-U01 | 화면 흐름·입력·튜토리얼 | UX | A01 projection/command 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 U01 |
@@ -65,7 +65,7 @@
 
 ### 0.2 후속 패키지별 인수 메모 및 프롬프트 전달 계약
 
-**착수 게이트:** CD-E01~08 종료·머지 및 AR 재개 사용자 지시 확인. [AR 재개 작업판](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md)의 실제 구현 범위, S1~S10 묶음과 의존성, 담당별 이관·첫 프롬프트를 따른다. G01/G03 S1 #348 머지 완료, S2 G02 #351 검증 완료(사용자 확인); 머지 후 S3 M01/M03 착수. 고급 모델 투입 안내는 S7 착수 전/머지 전 검증 및 S9 종료 직전, [작업판 §4.2](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md#42-고급-모델-투입-알림-게이트-사용자-요청). 나머지는 선행 owner 계약 및 해당 착수 지시 이후 실행. 기존 K01/C01/M02/M04/P01을 재사용하며 제품 연결 여부와 모듈 완료를 분리한다. CD 전체 재검증·구 전투 실행 코드 복원 금지. 미결 후보·수치는 후속 owner/CD-BAL로 이관한다.
+**착수 게이트:** CD-E01~08 종료·머지 및 AR 재개 사용자 지시 확인. [AR 재개 작업판](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md)의 실제 구현 범위, S1~S10 묶음과 의존성, 담당별 이관·첫 프롬프트를 따른다. S1 #348, S2 #351, S3 #353, S4 #355 머지 완료. S5 N01~03 #357 후보/독립검증 HOLD, S6 P02 #356 병렬 진행. 고급 모델 투입 안내는 S7 착수 전/머지 전 검증 및 S9 종료 직전, [작업판 §4.2](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md#42-고급-모델-투입-알림-게이트-사용자-요청). 나머지는 선행 owner 계약 및 해당 착수 지시 이후 실행. 기존 K01/C01/M02/M04/P01을 재사용하며 제품 연결 여부와 모듈 완료를 분리한다. CD 전체 재검증·구 전투 실행 코드 복원 금지. 미결 후보·수치는 후속 owner/CD-BAL로 이관한다.
 
 | 인수 담당 | 기존 PR/자료 및 확인할 범위 |
 |---|---|
