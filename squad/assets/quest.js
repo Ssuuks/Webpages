@@ -13,42 +13,42 @@ export const QUESTS = {
   1: { t: 'keep', pct: 0.5 },
   2: { t: 'flip', n: 2 }, // 8-E5: independent 64-pair confirmation
   3: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
-  4: { t: 'safe', causes: ['wall'] },
+  4: { t: 'keep', pct: 0.5 }, // M05: user-approved terminal-fact redesign
   5: { t: 'flip', n: 2 }, // 8-E5: independent 64-pair confirmation
   6: { t: 'flip', n: 1 },
   7: { t: 'keep', pct: 0.5 }, // 측정으로 n 5 → 3, n 3 → 2, n 2 → 1, → keep 50%
   8: { t: 'crate', n: 2 }, // 측정으로 n 3 → 2
-  9: { t: 'safe', causes: ['bomb'] },
+  9: { t: 'kills', n: 10 }, // M05: user-approved terminal-fact redesign
   10: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
   11: { t: 'sp', n: 1 }, // 측정으로 n 3 → 2, n 2 → 1
   12: { t: 'flip', n: 2 }, // 8-E5: independent 64-pair confirmation
-  13: { t: 'safe', causes: ['drum'] }, // 8-E5: independent 64-pair confirmation
+  13: { t: 'keep', pct: 0.5 }, // M05: user-approved terminal-fact redesign
   14: { t: 'flip', n: 2 },
   15: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
   16: { t: 'sp', n: 1 }, // 측정으로 n 3 → 2, n 2 → 1
-  17: { t: 'safe', causes: ['drum'] },
+  17: { t: 'kills', n: 12 }, // M05: user-approved terminal-fact redesign
   18: { t: 'keep', pct: 0.5 }, // 측정으로 n 5 → 3, n 3 → 2, n 2 → 1, → keep 50%
   19: { t: 'crate', n: 2 },
-  20: { t: 'safe', causes: ['slam'] },
+  20: { t: 'keep', pct: 0.6 }, // M05: user-approved terminal-fact redesign
   21: { t: 'keep', pct: 0.6 },
   22: { t: 'flip', n: 1 },
   23: { t: 'crate', n: 2 }, // 측정으로 n 3 → 2
   24: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
-  25: { t: 'safe', causes: ['slam'] }, // 8-E5: independent 64-pair confirmation
+  25: { t: 'keep', pct: 0.55 }, // M05: user-approved terminal-fact redesign
   26: { t: 'sp', n: 2 }, // 측정으로 n 3 → 2
-  27: { t: 'kill', key: 'drum', n: 2 }, // 8-E5: independent 64-pair confirmation
+  27: { t: 'kills', n: 15 }, // M05: user-approved terminal-fact redesign
   28: { t: 'luck', size: 2 },
-  29: { t: 'safe', causes: ['fire'] },
-  30: { t: 'safe', causes: ['charge'] }, // 8-E5: independent 64-pair confirmation
+  29: { t: 'kills', n: 15 }, // M05: user-approved terminal-fact redesign
+  30: { t: 'keep', pct: 0.6 }, // M05: user-approved terminal-fact redesign
   31: { t: 'flip', n: 2 },
   32: { t: 'crate', n: 2 },
-  33: { t: 'safe', causes: ['wall'] },
-  34: { t: 'safe', causes: ['mole'] },
-  35: { t: 'safe', causes: ['drum'] },
+  33: { t: 'keep', pct: 0.5 }, // M05: user-approved terminal-fact redesign
+  34: { t: 'kills', n: 15 }, // M05: user-approved terminal-fact redesign
+  35: { t: 'keep', pct: 0.55 }, // M05: user-approved terminal-fact redesign
   36: { t: 'sp', n: 3 },
   37: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
   38: { t: 'treasure', n: 1 }, // 8-E5: independent 64-pair confirmation
-  39: { t: 'safe', causes: ['shell'] },
+  39: { t: 'kills', n: 15 }, // M05: user-approved terminal-fact redesign
   40: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
   41: { t: 'flip', n: 2 },
   42: { t: 'crate', n: 3 },
@@ -59,23 +59,24 @@ export const QUESTS = {
   47: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
   48: { t: 'crate', n: 2 }, // 측정으로 n 3 → 2
   49: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
-  50: { t: 'safe', causes: ['charge'] },
+  50: { t: 'keep', pct: 0.6 }, // M05: user-approved terminal-fact redesign
   51: { t: 'keep', pct: 0.5 }, // 측정으로 n 5 → 3, n 3 → 2, n 2 → 1, → keep 50%
-  52: { t: 'safe', causes: ['fire'] },
+  52: { t: 'kills', n: 20 }, // M05: user-approved terminal-fact redesign
   53: { t: 'luck', size: 2 },
   54: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
-  55: { t: 'safe', causes: ['slam'] }, // 8-E5: independent 64-pair confirmation
+  55: { t: 'keep', pct: 0.6 }, // M05: user-approved terminal-fact redesign
   56: { t: 'sp', n: 1 }, // 측정으로 n 4 → 2, n 2 → 1
-  57: { t: 'safe', causes: ['mine'] },
+  57: { t: 'kills', n: 20 }, // M05: user-approved terminal-fact redesign
   58: { t: 'flip', n: 3 },
   59: { t: 'keep', pct: 0.7 },
-  60: { t: 'safe', causes: ['boss', 'slam', 'stomp', 'charge'] },
+  60: { t: 'keep', pct: 0.7 }, // M05: user-approved terminal-fact redesign
 };
 const lostOf = (st, c) => Object.entries(st.lostBy || {}).reduce((n, [k, v]) => n + (k === c || k.startsWith(`${c}:`) || k.endsWith(`:${c}`) ? v : 0), 0);
 export function questDone(q, s) {
   if (!q || !s) return false;
   const st = s.stats || {};
   switch (q.t) {
+    case 'kills': return Number.isSafeInteger(st.kills) && st.kills >= q.n;
     case 'kill': return ((st.kb || {})[q.key] || 0) >= q.n;
     case 'safe': return q.causes.every((c) => lostOf(st, c) === 0);
     case 'flip': return (st.flips || 0) >= q.n;
