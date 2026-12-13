@@ -5,7 +5,7 @@ const numeric=n=>Number.isFinite(n)&&n>=0;
 const map=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const sum=(o,match)=>Object.entries(o).reduce((n,[id,v])=>n+(match(id)?v:0),0);
 const boss=id=>id.startsWith('bboss:');
-const foe=id=>id.startsWith('bfoe:');
+const foe=id=>id.startsWith('bfoe:')&&id!=='bfoe:rolling-drum';
 const special=role=>role.startsWith('special:');
 const companion=role=>role.startsWith('hero:')||role.startsWith('support:');
 function rolesTotal(roles,roleMatch,targetMatch){
