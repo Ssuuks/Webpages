@@ -168,7 +168,7 @@ export const isOpen = (d, t) => !!d.cycle && ((t + (d.cycle.offset ?? 0)) % d.cy
 export function moveProps(ctx) {
   const fd = ctx.st.field, sq = ctx.st.squad, t = ctx.st.clock.t, payloads = [];
   for (const p of [...fd.props]) {
-    const d = ctx.def(p.def), e = ctx.l2.entity(p.l2);
+    const d = ctx.def(p.def), e = ctx.l2.body(p.l2);
     if (!e || !e.alive) continue;
     if (p.trig) {
       if (t + 1e-9 < p.trig.at) continue;
@@ -252,7 +252,7 @@ export function onKill(ctx, ev, killerRole) {
     else {
       fd.opened.push(p.group);
       const gone = fd.props.filter(x => x.group === p.group);
-      for (const x of gone) { x.bit = true; const e = ctx.l2.entity(x.l2); if (e && e.alive) ctx.l2.setHittable(x.l2, false); }
+      for (const x of gone) { x.bit = true; const e = ctx.l2.body(x.l2); if (e && e.alive) ctx.l2.setHittable(x.l2, false); }
       ctx.cue({ kind: 'groupOpened', group: p.group, removed: gone.length });
     }
   }

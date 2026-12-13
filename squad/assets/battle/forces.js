@@ -161,11 +161,7 @@ function resolve(ctx, srcId) {
   return s ? { l2: s.l2, ability: ctx.l2.slots(s.l2)[0].ability } : null;
 }
 function hostiles(ctx) { return team(ctx, 'enemy'); }
-function team(ctx, t) {
-  const out = [];
-  for (const id of ctx.l2.ids()) { const e = ctx.l2.entity(id); if (e.team === t && e.alive && e.hittable) out.push(e); }
-  return out;
-}
+function team(ctx, t) { return ctx.l2.targetBodies(t); }
 const abilityOf = (ctx, ability) => ctx.content.l2.require('l2ability', ability).data;
 const rangeOf = (ctx, ability) => abilityOf(ctx, ability).range.value;
 /** Kit target candidates follow the ability's own L2 filter (V1-07): hostile -> enemies, friendly -> live hittable
@@ -179,7 +175,7 @@ const candidates = (ctx, ability, foes) => {
 function aimOf(ctx, k, a, foes) {
   const mode = abilityOf(ctx, a.ability).targeting.mode;
   if (mode !== 'target' && mode !== 'point') return {};
-  const t = pickTarget(ctx.l2.entity(k.l2), candidates(ctx, a.ability, foes), rangeOf(ctx, a.ability), a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
+  const t = pickTarget(ctx.l2.body(k.l2), candidates(ctx, a.ability, foes), rangeOf(ctx, a.ability), a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
   return !t ? null : mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
 }
 /** Activation condition of a kit (§6.9 grade C): resource ready, then the auto condition. */
@@ -214,7 +210,7 @@ export function queueAllied(ctx, input) {
   const add = (srcId, l2, ability, policy, role) => {
     const mode = abilityOf(ctx, ability).targeting.mode;
     // Same point-centre / entity-body range admission as kit and facility selection (#334).
-    const t = pickTarget(ctx.l2.entity(l2), candidates(ctx, ability, foes), rangeOf(ctx, ability), policy, id => targetMetadata(ctx, id), mode);
+    const t = pickTarget(ctx.l2.body(l2), candidates(ctx, ability, foes), rangeOf(ctx, ability), policy, id => targetMetadata(ctx, id), mode);
     if (t) q.push({ kind: 'targeted', src: srcId, role, target: t.id, ...(mode === 'point' ? { x: t.x, z: t.z } : {}) });
   };
   if (w.aim !== undefined) add(f.body.id, f.body.l2, ctx.l2.slots(f.body.l2)[0].ability, w.aim, w.role);

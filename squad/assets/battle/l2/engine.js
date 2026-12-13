@@ -891,6 +891,18 @@ function runtime(catalog, plans, state) {
 
   // ----- external owner commands (synchronous, between steps) -----
   function need(id) { const e = index.get(id); if (!e) bad('id', 'unknown entity ' + id); return e; }
+  // Narrow, detached query for domain movement/target selection and display.
+  // Static metadata and status records are intentionally not cloned here.
+  // Effective stats are computed only when the consumer actually needs them.
+  function bodyView(e, withStats = false) {
+    if (!e) return undefined;
+    const out = { id:e.id,label:e.label,team:e.team,defense:e.defense,vitals:e.vitals,
+      portAffinity:e.pa,hp:e.hp,maxHp:e.maxHp,x:e.x,z:e.z,r:e.r,
+      circles:e.sh===null?null:Object.freeze(e.sh.map(c=>Object.freeze({...c}))),
+      alive:e.alive,hittable:e.hittable,killable:e.killable };
+    if(withStats)Object.assign(out,stats(e));
+    return Object.freeze(out);
+  }
   const api = {
     spawn(spec) {
       const { slots, reactions, shape } = admitSpawn(spec, plans);
@@ -1014,6 +1026,15 @@ function runtime(catalog, plans, state) {
     get tick() { return state.tick; },
     get time() { return state.t; },
     ids() { return state.entities.map(e => e.id); },
+    body(id,withStats=false) { return bodyView(index.get(id),withStats); },
+    // Preserve entity insertion order and the exact alive/hittable predicate.
+    targetBodies(team,hpOnly=false) {
+      const out=[];
+      for(const e of state.entities)
+        if(e.team===team&&e.alive&&e.hittable&&(!hpOnly||e.hp!==null))out.push(bodyView(e));
+      return out;
+    },
+    teamOf(id) { return index.get(id)?.team; },
     entity(id) {
       const e = index.get(id); if (!e) return undefined;
       const s = stats(e);

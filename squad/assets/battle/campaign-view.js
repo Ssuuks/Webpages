@@ -41,21 +41,28 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     tier:Math.max(0,Math.min(3,p.squad.shots)),
     sp:p.squad.specials.map(o=>({id:o.order,k:tail(o.kind),lv:o.lv,cd:0}))});
   if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act});
-  const gates=new Map(p.gates.map(g=>[g.row+':'+g.cell,g.value]));
-  screen.rows.forEach((row,ri)=>{
-    row.done=ri<p.field.row||p.phase!=='run';
-    row.cells.forEach((c,ci)=>{const key=ri+':'+ci;if(gates.has(key))c.v=Math.floor(gates.get(key)-(p.drain[key]??0)+1e-9);});
-  });
+  // Only the active shot-gate projection writes cell values; the old
+  // implementation scanned every cell and constructed keys on every tick.
+  screen.rows.forEach((row,ri)=>{row.done=ri<p.field.row||p.phase!=='run';});
+  for(const g of p.gates){
+    const c=screen.rows[g.row]?.cells[g.cell];
+    if(c)c.v=Math.floor(g.value-(p.drain[g.row+':'+g.cell]??0)+1e-9);
+  }
   screen.foes=p.foes.map(o=>{const id=tail(o.def);return {id:o.id,kind:normal.has(id)?id:'grunt',
     ...(normal.has(id)?{}:{elite:id}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:-9,seed:o.id};});
-  screen.saws=p.field.props.filter(o=>o.def==='bprop:saw').map(o=>({id:o.id,x:o.x,z:o.z,w:o.halfX,spd:0,dir:1,xa:o.x,xb:o.x}));
-  screen.props=p.field.props.filter(o=>o.def!=='bprop:saw').map(o=>{
+  screen.saws=[];screen.props=[];
+  for(const o of p.field.props){
+    if(o.def==='bprop:saw'){screen.saws.push({id:o.id,x:o.x,z:o.z,w:o.halfX,spd:0,dir:1,xa:o.x,xb:o.x});continue;}
     const reward=session.rewardInfo(o.rewardKey);
-    return {id:o.id,kind:reward?(reward.type==='unit'?'cage':'crate'):tail(o.def),x0:o.x-o.halfX,x1:o.x+o.halfX,
-      hp:o.hp,max:o.maxHp,z:o.z,alive:true,hitT:-9,open:o.open,reward};
-  });
-  screen.battleHostileShots=p.projectiles.filter(o=>o.team==='enemy');
-  screen.bullets=p.projectiles.filter(o=>o.team==='ally').map(o=>({...o,dx:o.dx,d:0,g:p.squad.weapon==='bweapon:shotgun'?'s':p.squad.weapon==='bweapon:marksman'?'m':undefined}));
+    screen.props.push({id:o.id,kind:reward?(reward.type==='unit'?'cage':'crate'):tail(o.def),x0:o.x-o.halfX,x1:o.x+o.halfX,
+      hp:o.hp,max:o.maxHp,z:o.z,alive:true,hitT:-9,open:o.open,reward});
+  }
+  screen.battleHostileShots=[];screen.bullets=[];
+  const shotLook=p.squad.weapon==='bweapon:shotgun'?'s':p.squad.weapon==='bweapon:marksman'?'m':undefined;
+  for(const o of p.projectiles){
+    if(o.team==='enemy')screen.battleHostileShots.push(o);
+    else if(o.team==='ally')screen.bullets.push({...o,dx:o.dx,d:0,g:shotLook});
+  }
   // Keep the dead boss position during the existing result animation.
   screen.boss=p.boss?{def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
     r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,hitT:-9}:

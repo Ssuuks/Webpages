@@ -443,7 +443,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const u = units.get(key);
       if (u) u.amount += ev.amount;
       else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
-        x: S.l2.entity(ev.src)?.x ?? sq.x });
+        x: S.l2.body(ev.src)?.x ?? sq.x });
     });
     const before = new Map(sq.sp.map(x=>[x.order,x]));
     const drop = (o,kind) => {
@@ -556,7 +556,7 @@ function runtime(cfg, content, st0, l20, ports) {
     BS.moveSquad(sq, input, fwd, finiteProduct(contributions('move.mul').map(x => x.v), MOVE_MUL_LIMIT));
     for (const k of BF.constrainSquad(ctx, prevX)) cues.push(k);
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
-    if (!BS.sameShape(shape, S.l2.entity(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
+    if (!BS.sameShape(shape, S.l2.body(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
     sq.shapeN = sq.n;
     BA.followSquad(ctx);
     const az = ctx.stage.arenaZ;
@@ -783,7 +783,7 @@ function runtime(cfg, content, st0, l20, ports) {
         for (const f of st.foes.active) ctx.drop(f.l2);
         BF.clearSegment(ctx);
         st.foes.active = [];
-        if (st.foes.boss && !st.foes.boss.down && S.l2.entity(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
+        if (st.foes.boss && !st.foes.boss.down && S.l2.body(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
         st.foes.boss = null;
         if (stage) {
           st.stats.activity.down={};
@@ -858,7 +858,7 @@ function runtime(cfg, content, st0, l20, ports) {
 
   // ---------- queries ----------
   function facts_() {
-    const st = S.st, b = st.foes.boss, be = b && S.l2.entity(b.l2);
+    const st = S.st, b = st.foes.boss, be = b && S.l2.body(b.l2);
     return deepFreeze({ tick: st.clock.tick, phase: st.clock.phase, epoch: st.clock.epoch, n: st.squad.n, specials: st.squad.sp.length,hookRejected:st.diagnostics.hookRejected,
       boss: b ? { def: b.def, phase: b.phase, down: b.down, hp: be ? be.hp / be.maxHp : 0 } : null, offer: st.mode.offer ? st.mode.offer.id : null,
       hero: st.forces.hero ? { charge: st.forces.hero.charge, ready: BA.ready(st.forces.hero, ctx.kit(st.forces.hero.def)) } : null });
