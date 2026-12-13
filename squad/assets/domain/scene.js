@@ -1,13 +1,11 @@
 // N01: occurrence queue and active scene checkpoint candidate. A01 owns actual
 // active admission, storage, continuation and command/receipt replay.
 import * as C from '../chronicle.js';
-import {SCENES} from '../story.js';
 import {endedCycles,maxCycle,sceneReached} from '../store.js';
 import {reject,count,positive} from './progress.js';
 import {accepted,copy,frozen,record,token,narrativeProjection,own} from './narrative-context.js';
 import {eligible,conditionValue,narrativeFacts} from './narrative-condition.js';
 export const createScene=()=>frozen({seen:[],queue:[],history:{}});
-const legacyIds=new Set(SCENES.map(x=>x.id));
 function definition(id,catalog){const sc=C.sceneById(id);return sc?{id,legacy:sc}:catalog?.get('narrative-scene',id)?.data??null;}
 function whereValid(w,d){
   if(!record(w))return false;
@@ -19,12 +17,12 @@ function whereValid(w,d){
     default:return false;
   }
 }
-const read=(d,w)=>narrativeFacts(d,w);
+const read=(d,w,catalog)=>narrativeFacts(d,{...w,knownScenes:new Set((catalog?.list('narrative-scene')??[]).map(x=>x.id))});
 function entry(id,where,priority=0){return {id,sceneId:id,where:copy(where),priority,recall:false};}
 function pending(d,s,where,catalog){
   const out=C.dueScenes(d,where).map((sc,i)=>entry(sc.id,where,i));
   for(const def of catalog?.list('narrative-scene')??[]){
-    if(def.data.trigger===where.kind&&!s.seen.includes(def.id)&&!own(s.history,def.id)&&eligible(def.data.condition,read(d,where)))
+    if(def.data.trigger===where.kind&&!s.seen.includes(def.id)&&!own(s.history,def.id)&&eligible(def.data.condition,read(d,where,catalog)))
       out.push(entry(def.id,where,def.data.priority));
   }
   // Stable source order for equal priority. Legacy source order is unchanged.
@@ -52,35 +50,38 @@ function validContinuation(c,d){
   return c===null||record(c)&&(c.kind==='hub'||c.kind==='card'&&whereValid(c,d)||c.kind==='ending-ack'&&positive(c.cycle)&&c.cycle<=endedCycles(d));
 }
 const sameWhere=(a,b)=>a.kind===b.kind&&a.cycle===b.cycle&&a.L===b.L&&a.event===b.event;
-function policy(e,def,d,currentWhere){
+function policy(e,def,d,currentWhere,catalog){
   if(!def)return 'omit';
   if(def.legacy){
     if(e.where.kind==='card'&&currentWhere&&!sameWhere(e.where,currentWhere))return 'omit';
     return C.isSeen(d,e.sceneId)?'omit':'ready';
   }
   if(def.stale){
-    const stale=conditionValue(def.stale,read(d,e.where));
+    const stale=conditionValue(def.stale,read(d,e.where,catalog));
     if(stale===undefined)return 'defer';
     if(stale)return def.late??'defer';
   }
-  return eligible(def.condition,read(d,e.where))?'ready':'defer';
+  return eligible(def.condition,read(d,e.where,catalog))?'ready':'defer';
 }
 function reconcile(s,d,catalog,where,events){
-  const next=[];
+  const next=[];let continuation=null;
   for(const e of s.queue){
-    const p=policy(e,definition(e.sceneId,catalog),d,where);
+    const p=policy(e,definition(e.sceneId,catalog),d,where,catalog);
     if(p==='omit'){
       s.history[e.id]={sceneId:e.sceneId,omitted:true,read:false,skipped:false,choices:{}};
-      events.push({type:'SceneOmitted',id:e.id});continue;
+      events.push({type:'SceneOmitted',id:e.id});continuation=e.continuation??null;continue;
     }
     if(p==='recall')e.recall=true;
     next.push(e);
   }
   s.queue=next;
+  return next.length?null:continuation;
 }
 function activeValid(a){
   return a?.kind==='scene'&&token(a.occurrenceId)&&token(a.sessionId)&&count(a.cursor)&&Array.isArray(a.frames)&&
-    a.cursor<=a.frames.length&&record(a.choices)&&Array.isArray(a.followups)&&typeof a.replay==='boolean';
+    a.cursor<=a.frames.length&&record(a.choices)&&Array.isArray(a.followups)&&typeof a.replay==='boolean'&&
+    a.frames.every((f,i)=>record(f)&&(!f.options?.length||i>=a.cursor||own(a.choices,String(i))))&&
+    Object.entries(a.choices).every(([i,id])=>String(Number(i))===i&&a.frames[Number(i)]?.options?.some(o=>o.id===id));
 }
 export function sceneQuery(s,ctx,catalog=null){
   const d=narrativeProjection({...ctx,scene:s}),a=ctx.active;
@@ -96,7 +97,7 @@ export function sceneQuery(s,ctx,catalog=null){
     lastLine:C.lastLine(d)});
 }
 export function reduceScene(state,ctx,cmd,catalog=null){
-  if(!accepted(ctx,cmd))return reject('INVALID_COMMAND');
+  if(!accepted(ctx,cmd)||!record(state)||!Array.isArray(state.seen)||!Array.isArray(state.queue)||!record(state.history))return reject('INVALID_COMMAND');
   const s=copy(state),d=narrativeProjection({...ctx,scene:s}),events=[],steps=[];
   let active=ctx.active??null,continuation=null;
   const done=(already=false)=>frozen({ok:true,already,scene:s,active,steps,events,continuation});
@@ -118,7 +119,7 @@ export function reduceScene(state,ctx,cmd,catalog=null){
     }
     case 'reconcile-scenes':
       if(!idle()||ctx.internal!==true||(cmd.where!==undefined&&!whereValid(cmd.where,d)))return reject('BUSY');
-      reconcile(s,d,catalog,cmd.where,events);return done();
+      continuation=reconcile(s,d,catalog,cmd.where,events);return done();
     case 'start-scene':case 'replay-scene': {
       if(!idle()||!token(cmd.id)||!token(cmd.sessionId))return reject('BUSY_OR_INVALID');
       const replay=cmd.type==='replay-scene',e=replay?null:s.queue[0];
@@ -128,7 +129,7 @@ export function reduceScene(state,ctx,cmd,catalog=null){
       if(!def)return reject('INVALID_SCENE');
       let recall=!!(e?.recall||s.history[cmd.id]?.recall||def.legacy?.recall);
       if(e){
-        const p=policy(e,def,d);
+        const p=policy(e,def,d,undefined,catalog);
         if(p==='omit'||p==='defer')return reject(p==='omit'?'STALE_OCCURRENCE':'LOCKED');
         if(p==='recall')recall=true;
       }
