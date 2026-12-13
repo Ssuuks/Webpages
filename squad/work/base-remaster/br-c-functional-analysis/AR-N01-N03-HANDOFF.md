@@ -59,3 +59,6 @@ project-events 내부 명령: receiptId, events=[{owner,event,reason?,meta?}]. A
 | F28-04 | newsAction, alarmAction | 정확 대상/이동/경보 조회 |
 
 시험: squad/tests/ar-n01-n03/unit.mjs, node --experimental-default-type=module --test squad/tests/ar-n01-n03/unit.mjs. #280 고정 oracle c8e037a9b3da520f09ee154a573154ffab7cd5df와 비교하여 chronicle.js/bond.js/brstate.js/br.js blob 동일 확인; story.js 차이는 #355 의뢰 문구 구간. 이는 정적 근거이며 oracle 직접 실행 PASS가 아니다. 신규 후보를 기존 함수와 비교하는 단위 테스트와 독립 검증을 구별한다. 로컬 checkout DNS 제한으로 로컬 Node 실행 미확인. 최신 CI 및 독립 검증 전 Draft/HOLD. P0/P1 발견 시 수정; P2만 이관. S6 병렬 반영 후 main/공유 SW 등록/버전 및 최종 CI 재정합화 필요. 원고, 화면, 전투 엔진, 실제 영구 저장, P02 변경 없음.
+
+## 7. S6 머지 후 정합
+#356 merged main `23e6e3fc5fee6499a461d2480d8f05f08caa6e3d`. S5 후보 기존 HEAD `bd2b506220e9bde2a2ffad0c4bc0839cb43bde27` 경량 CI 495/495 성공(새 HEAD 증거와 구별). S6 telemetry.js를 SW SHELL에 등록, PLAN #356 완료, 버전 2.106.0 3곳 동기화. 실제 제품 연결·독립 검증 및 새 HEAD CI 전 HOLD. S6의 로그·경제 기록은 수정하지 않는다.

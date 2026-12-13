@@ -23,7 +23,7 @@
 | AR-I-N01 | 장면·occurrence·선택·재열람 | 엔진 | C01/M01 query 계약 | S5 진행 — 후보/독립검증 HOLD | [S5 인수](work/base-remaster/br-c-functional-analysis/AR-N01-N03-HANDOFF.md) |
 | AR-I-N02 | 인연·모닥불·관계 트리거 | 엔진 | M02/M05 query 계약 | S5 진행 — 후보/독립검증 HOLD | [S5 인수](work/base-remaster/br-c-functional-analysis/AR-N01-N03-HANDOFF.md) |
 | AR-I-N03 | 알림·읽음·정산 receipt projection | 엔진 | M01/M02/N01 event 계약 | S5 진행 — 후보/독립검증 HOLD | [S5 인수](work/base-remaster/br-c-functional-analysis/AR-N01-N03-HANDOFF.md) |
-| AR-I-P02 | 플레이로그·분석/조언 | 엔진 | B/G 결과, M04 event 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 P02 |
+| AR-I-P02 | 플레이로그·분석/조언 | 엔진 | B/G 결과, M04 event 계약 | 완료 — S6 #356 머지 | [S6 인수](work/base-remaster/br-c-functional-analysis/AR-P02-HANDOFF.md) |
 | AR-I-A01 | 단일 writer·command/query·세션/저장/정산 통합 | 엔진 | G/M/N/P01 계약 | 보류 — S7 고급 모델 투입 안내 | AR 상세 A01, P01/M02 인수 및 아래 필수 게이트 |
 | AR-I-U01 | 화면 흐름·입력·튜토리얼 | UX | A01 projection/command 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 U01 |
 | AR-I-U02 | 전투/마을/장면 표현·에셋 | UX | A01/C01 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 U02 |
