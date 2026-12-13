@@ -24,6 +24,7 @@ export const bossGrade = tag=>tag==='super'?'king':tag==='hard'?'elite':'normal'
 export const ENDLESS_WEAPON_RANK='bmod:endless-weapon-rank';
 export const CAMPAIGN_CRATE_RANK='bmod:campaign-crate-rank';
 
+export const bodyWeaponId=allies.bodyWeaponId;
 const parts=[allies,foes,field,facilities,growth,variants];
 const copy=v=>structuredClone(v);
 const lookup=(map,key)=>{if(!map.has(key))throw new Error('Missing E06 template: '+key);return map.get(key);};
@@ -52,7 +53,7 @@ function definitionSet() {
   battle.set(ENDLESS_WEAPON_RANK,{namespace:'bmod',id:ENDLESS_WEAPON_RANK,source:'endless legacy WEAPON rank',
     data:{label:'endless weapon rank',maxLv:WEAPON.length-1,effects:[{kind:'attack.mul',value:WEAPON.slice(1),src:['body']}]}});
   for(const p of [...variants.weaponProfiles].sort((a,b)=>a.template<b.template?-1:a.template>b.template?1:0)) {
-    const w=lookup(battle,'bweapon:'+p.weaponKey).data;
+    const w=lookup(battle,bodyWeaponId(p.weaponKey)).data;
     const pristine=lookup(l2,w.template);
     const source=copy(pristine);source.id=p.template;source.source='battle-variants.js#'+p.key;
     const a=source.data;

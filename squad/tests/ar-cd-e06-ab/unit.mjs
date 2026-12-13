@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { l2 as common, AFFINITY_ID } from '../../assets/catalog/battle-common.js';
-import { l2, battle, bindings } from '../../assets/catalog/battle-allies.js';
+import { l2, battle, bindings, bodyWeaponId } from '../../assets/catalog/battle-allies.js';
 import { assembleBattleContent, shotAttackOf, shotTierOf, variantId } from '../../assets/battle/content.js';
 import { radiusOf } from '../../assets/battle/squad.js';
 import { createBattle, restoreBattle } from '../../assets/battle/runtime.js';
@@ -18,7 +18,7 @@ const contact = { coefficient: 1, period: { value: 1, unit: 'Sec' }, range: { va
   burst: { count: 1, interval: { value: 0, unit: 'Sec' } }, shape: { kind: 'single' },
   delivery: { kind: 'instant' }, attackType: 'l2attack:light', effects: ['l2effect:direct'] };
 const C = await assembleBattleContent({ profile: 'product', l2: structuredClone([...common, ...l2, def('l2ability','ab-contact',contact),def('l2ability','ab-saw',contact)]),
-  battle: structuredClone([...battle, ...weapons.map(w => def('bsquad','ab-' + w,{ ...squad, start: 1, weapon: 'bweapon:' + w })),
+  battle: structuredClone([...battle, ...weapons.map(w => def('bsquad','ab-' + w,{ ...squad, start: 1, weapon: bodyWeaponId(w) })),
     def('bfoe','ab-target',{ label:'target', defense:'human', hp:1e5, r:0.35, speed:0, attack:1, contact:{ ability:'l2ability:ab-contact', reach:1.2 } }),
     def('bsquad','ab-saw-test',{...squad,start:20,death:{...squad.death,chance:1}}),
     def('bpolicy','ab-saw',{ability:'l2ability:ab-saw',lossUnit:'hit',threat:'normal',cause:'saw'}),
@@ -28,7 +28,7 @@ const C = await assembleBattleContent({ profile: 'product', l2: structuredClone(
     def('bhero','ab-ammo-fixture',{label:'fixture',chargeMax:1,cost:1,chargePerSec:1,cd:1,passive:[{mod:'bmod:ally-eutteum-knockback'}],actions:[{kind:'timedModifier',mod:'bmod:ally-eutteum-knockback-specials',duration:2}]}),
     def('bsupport','ab-ammo-fixture',{label:'fixture',chargeMax:1,cost:1,chargePerSec:1,cd:1,passive:[{mod:'bmod:ally-eutteum-knockback-sniper'}]})]),
   affinity: AFFINITY_ID, descriptor: { app:'squad-ar-test', fixture:'cd-e06-ab' } });
-const W = w => C.battle.require('bweapon','bweapon:' + w).data;
+const W = w => C.battle.require('bweapon',bodyWeaponId(w)).data;
 const make = (o={}) => createBattle({ content:C, config:{ runId:'e06ab', seed:7, squad:o.squad ?? 'bsquad:main',
   stage:{ speed:0, rows:[], foes:[], props:[], window:{ ahead:90, back:4 }, ...o.stage },
   mode:{ win:'none' }, loadout:{ specials:[], facilities:[], specialCap:4, ...o.loadout } } });
@@ -65,7 +65,8 @@ for(const w of weapons) test('AB02 ' + w + ' ten tier boundaries, attack indepen
   for(const a of [d.template,...d.profiles.map(p=>p.template)]){
     const t=C.l2.require('l2ability',a).data;
     assert.equal(t.delivery.homing,undefined);
-    assert.equal(t.targeting.mode,w==='marksman'?'target':'forward');
+    assert.equal(t.targeting.mode,'forward');
+    assert.equal(t.attackType,'l2attack:'+({rifle:'light',shotgun:'shotgun',marksman:'rifle'}[w]));
   }
 });
 for(const s of specials) test('AB03 special growth ' + s, () => {
@@ -316,4 +317,13 @@ test('HR fixed reference, not current N; defense substitutions and allowed ampli
  const cues=run(d,1,{skill:true});
  assert.ok(cues.some(c=>c.kind==='modOn'&&c.mod==='bmod:ally-cat-siege'));
  assert.ok(!cues.some(c=>c.kind==='fieldAction'));
+});
+
+// #297 regression: user-facing role identity is separate from saved roster slots.
+test('body guns are exactly SMG, shotgun, rifle; special sniper remains separate', () => {
+  assert.deepEqual(C.battle.list('bweapon').map(x=>x.id).sort(),['bweapon:rifle','bweapon:shotgun','bweapon:smg']);
+  assert.equal(squad.weapon,'bweapon:smg');
+  assert.equal(bodyWeaponId('rifle'),'bweapon:smg');
+  assert.equal(bodyWeaponId('marksman'),'bweapon:rifle');
+  assert.equal(C.l2.require('l2ability','l2ability:ally-special-sniper').data.attackType,'l2attack:sniper');
 });

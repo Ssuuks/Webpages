@@ -6,7 +6,7 @@ import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
-import {supportCoinMultiplier,bossGrade} from './product.js';
+import {supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {endlessSettlementFacts} from './endless-ledger.js';
 import {createEndlessSession} from './endless-session.js';
 
@@ -88,7 +88,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
       ...support.map(p=>[`bsupport:${p.id}`,Math.min(10,p.lv)])]);
     const mods=planMods(content,initial,{issued:{}},[]);
     initial={config:{runId,seed:e.seed,squad:'bsquad:main',mode:{win:'none',kind:'endless'},stage:out.stage,
-      initial:{troops:start,cap:ENDLESS.maxN,attackMul:1+0.05*(initial.fireLv??baseFire??0),weapon:'bweapon:'+weapon,
+      initial:{troops:start,cap:ENDLESS.maxN,attackMul:1+0.05*(initial.fireLv??baseFire??0),weapon:bodyWeaponId(weapon),
         ...(hero?{heroCharge:(hero.charge??0)*100}:{})},
       loadout:{specialCap:4,startSpecialCap:spMax(initial),specials:[],facilities:[],kitMode:'attack',kitLevels,referenceTroops:start,
         ...(hero?{hero:'bhero:'+hero.id}:{}),supports:support.map(x=>'bsupport:'+x.id)}},

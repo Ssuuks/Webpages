@@ -18,10 +18,17 @@ const atk = type => ({ attackType: 'l2attack:' + type });
 const effect = (key, data, anchor) => def('l2effect', 'ally-' + key, { trigger: 'hit', to: 'target', ...data }, anchor);
 const status = (duration, extra = {}) => ({ duration: S(duration), stacking: { policy: 'refresh', max: 1 }, ...extra });
 const damage = (basis, factor) => ({ kind: 'hp', mode: 'damage', basis, factor });
+// Save/roster keys predate the #297 body-weapon roles. Never reinterpret an old
+// 'rifle' unlock as the new long-range rifle: translate at the battle boundary.
+export const BODY_WEAPON_IDS = Object.freeze({rifle:'bweapon:smg',shotgun:'bweapon:shotgun',marksman:'bweapon:rifle'});
+export function bodyWeaponId(rosterKey) {
+  if (!Object.hasOwn(BODY_WEAPON_IDS, rosterKey)) throw new TypeError('Unknown roster gun: '+rosterKey);
+  return BODY_WEAPON_IDS[rosterKey];
+}
 const guns = [
-  { key: 'rifle', type: 'rifle', hz: 10, range: 30, pad: 0.42, speed: 45, coef: 1 },
+  { key: 'rifle', type: 'light', hz: 10, range: 30, pad: 0.42, speed: 45, coef: 1 },
   { key: 'shotgun', type: 'shotgun', hz: 4, range: 24, pad: 1.52, speed: 40, coef: 2 },
-  { key: 'marksman', type: 'sniper', hz: 3, range: 40, pad: 0.12, speed: 120, coef: 2.5, aimed: true },
+  { key: 'marksman', type: 'rifle', hz: 3, range: 40, pad: 0.12, speed: 120, coef: 2.5 },
 ];
 const profiles = ['pierce'];
 const gunAbility = (g, profile = '') => ability('gun-' + g.key + (profile ? '-' + profile : ''), {
@@ -140,9 +147,9 @@ const effectSupport = (id,name,mods,defense) => {
 };
 const grant = {kind:'grantTroops',nByLevel:[5,6,7,8,9,10,11,12,13,14]};
 export const battle = [
-  ...guns.map(g => def('bweapon', g.key, { template: A('gun-' + g.key), role: 'gun', ...(g.aimed ? { aim: 'highestHp' } : {}),
+  ...guns.map(g => def('bweapon', bodyWeaponId(g.key).slice('bweapon:'.length), { template: A('gun-' + g.key), role: 'gun', ...(g.aimed ? { aim: 'highestHp' } : {}),
     profiles: profiles.map(key => ({ key, template: A('gun-' + g.key + '-' + key) })), shotTable, shotAttack }, 'GUNS')),
-  def('bsquad', 'main', { label: '숫자부대', start: 10, nMax: 9999, weapon: 'bweapon:rifle', death: { minLoss: 3, frac: 0.2, chance: 0.25 }, escortMin: 3 }, 'UNITS'),
+  def('bsquad', 'main', { label: '숫자부대', start: 10, nMax: 9999, weapon: 'bweapon:smg', death: { minLoss: 3, frac: 0.2, chance: 0.25 }, escortMin: 3 }, 'UNITS'),
   // E07 must include this unconditional initial modifier in all applicable loadouts.
   mod('saw-special-guard', [val('death.guard', 1, { causes: ['saw'] })], 'UNITS'),
   mod('ammo-pierce', [profile('pierce')], 'AMMO'),
@@ -221,7 +228,7 @@ export const battle = [
   // Support click's retention is AR-I-G02 only. No in-battle proxy or modifier.
 ];
 export const bindings = Object.fromEntries([
-  ...guns.map(g => ['weapon:' + g.key, ['bweapon:' + g.key, A('gun-' + g.key), ...profiles.map(p => A('gun-' + g.key + '-' + p))]]),
+  ...guns.map(g => ['weapon:' + g.key, [bodyWeaponId(g.key), A('gun-' + g.key), ...profiles.map(p => A('gun-' + g.key + '-' + p))]]),
   ...['pierce','burst','rapid','frost','shock','acid','execute'].map(key => ['ammo:' + key, [B('ammo-' + key)]]),
   ...['medic','sniper','rocket','flame'].map(key => ['special:' + key, ['bspecial:' + key, A('special-' + key)]]),
   ...heroKeys.map(key => ['kit:' + key, ['bhero:' + key]]),

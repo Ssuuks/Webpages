@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createProductBattleContent,productBindings,projectWeaponModifiers,projectComboModifiers,productCombos,productRequiredAhead,planScopedBattleSupply,productContentDescriptions} from '../../assets/battle/product.js';
+import {createProductBattleContent,productBindings,projectWeaponModifiers,projectComboModifiers,productCombos,productRequiredAhead,planScopedBattleSupply,productContentDescriptions,bodyWeaponId} from '../../assets/battle/product.js';
 import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
 import {createL2Session} from '../../assets/battle/l2/engine.js';
 import {createSquad,addSpecial,applyLossUnit} from '../../assets/battle/squad.js';
@@ -61,7 +61,7 @@ test('T product identity, bindings, global lookahead max and actual narrow-stage
   assert.ok(bound>=82&&bound<=120,bound);
   const b=make({hero:'nabi',supports:['bori','eutteum','cat'],specials:['sniper','rocket','flame'],facilities:[{def:'bfacility:magazine',x:3.9,z:15}],
     stage:{window:{ahead:bound,back:4}}});
-  assert.equal(b.command({kind:'setWeapon',weapon:'bweapon:marksman'}).ok,true);
+  assert.equal(b.command({kind:'setWeapon',weapon:'bweapon:rifle'}).ok,true);
   assert.throws(()=>make({facilities:[{def:'bfacility:magazine',x:3.9,z:15}],stage:{window:{ahead:30,back:4}}}),/required/);
 });
 
@@ -470,7 +470,7 @@ test('E06 review P1-1: all 3-slot ammo tier selections fit, even with all other 
  const all=C.battle.list('bmod').map(x=>x.data), extra=C.battle.list('bmod').filter(x=>!ammoModIds.has(x.id));
  let peak=0,cases=0;
  for(const weapon of weapons){
-  const def='bweapon:'+weapon, rest=uniqueRiders(extra.map(x=>x.data),'body',def);
+  const def=bodyWeaponId(weapon), rest=uniqueRiders(extra.map(x=>x.data),'body',def);
   for(let i=0;i<ammoKinds.length;i++)for(let j=i+1;j<ammoKinds.length;j++)for(let k=j+1;k<ammoKinds.length;k++){
    for(let n=0;n<27;n++){
     const ammo=[i,j,k].map((index,p)=>({id:ammoKinds[index],tier:Math.floor(n/3**p)%3}));
@@ -487,7 +487,7 @@ test('E06 review P1-1: all 3-slot ammo tier selections fit, even with all other 
  }
  // Exercise a conservative 23-rider full runtime slice (all non-ammo grants, not a new acquisition rule).
  const b=make({hero:'eutteum',stage:stageReview,start:0,ammo:[{id:'frost',tier:1},{id:'acid',tier:2},{id:'execute',tier:1}]});
- const defs=extra.filter(x=>!x.data.kitOnly&&uniqueRiders([x.data],'body','bweapon:rifle').length);
+ const defs=extra.filter(x=>!x.data.kitOnly&&uniqueRiders([x.data],'body','bweapon:smg').length);
  assert.ok(b.command({kind:'setMods',add:defs.map(x=>({mod:x.id,src:x.id}))}).ok);
  assert.equal(bodySlot(b).riders.length,23);
  assert.ok(bodyHit(b,2)>0);
