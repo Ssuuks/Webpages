@@ -1,0 +1,97 @@
+{
+  "workId": "AP1-B02",
+  "character": "sprite",
+  "kind": "representative-concept",
+  "baseSha": "e45070674d2224feac4899989bb760619cd93728",
+  "sourceCast": {
+    "path": "squad/work/base-remaster/cast/sprite.md",
+    "blobSha": "06082b13b7896da482a1483e85361a8b94bf71b6",
+    "commitSha": "e45070674d2224feac4899989bb760619cd93728"
+  },
+  "styleReferences": [
+    "squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp",
+    "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v04.webp",
+    "squad/art-concepts/br-character/nabi/nabi-fullbody-v05.webp"
+  ],
+  "appearanceReferences": [
+    "squad/art-concepts/br-character/sprite-base-v02.webp"
+  ],
+  "adoption": {
+    "status": "ADOPTED",
+    "date": "2026-12-13",
+    "revision": "v06",
+    "userDecision": "오키 이슬 끝",
+    "superseded": "v01~05 및 사용자 제공 중간 시안"
+  },
+  "sourceOriginal": {
+    "filename": "버섯을 든 숲의 탐험가 이슬.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "bytes": 2409116,
+    "sha256": "0cff6a430ba7d5f563963b402c35e628dc5efe94e420d12cb0e4715477dec77b",
+    "gitBlobSha": "165c2787228e8aedf8f8a56ce68d0f6c150ce2d4",
+    "sourceStatus": "원본 PNG 개인 보관; repository에는 WebP 및 검증 metadata만 등록"
+  },
+  "productApplied": false,
+  "visibility": "C1-P04 실제 발견 이전 외형 공개 금지. 가족 및 추모비 관련 후속 서사 공개 조건 유지.",
+  "entries": [
+    {
+      "subjectId": "sprite",
+      "role": "representative-fullbody",
+      "file": "sprite-fullbody-v06.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "bytes": 269280,
+      "sha256": "5e2a902d83089b296df51ef00e5bef138250287681d90b7e9d199226e96dcb36",
+      "gitBlobSha": "9bf9d4de96c3e0301bb95ba5b175f52573523427",
+      "derivedFrom": "sourceOriginal"
+    },
+    {
+      "subjectId": "sprite",
+      "role": "default-dialogue-portrait",
+      "file": "../sprite-base-v02.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [
+        "portrait.sprite.default.neutral"
+      ],
+      "dimensions": [
+        336,
+        511
+      ],
+      "mode": "RGB",
+      "bytes": 53026,
+      "sha256": "605a9cccd60fc47d776496075bb1d64a5c11a556e5a5cfdec37f9879f8766c98",
+      "gitBlobSha": "1da76da57446222caf12ae74ea83a8702e83362b",
+      "reuse": true
+    }
+  ],
+  "review": {
+    "visual": "v06 사용자 채택. 원래 초상과 얼굴·붉은 땋은 머리·상의 및 핵심 소품 일치. 발랄한 탐험가 실루엣과 세밀한 반무광 소재 표현.",
+    "technical": "WebP 디코딩, 차원, SHA-256 및 Git blob SHA 확인. 제품 표시 규격 미검증."
+  },
+  "palette": {
+    "primary": "forest green",
+    "secondary": [
+      "auburn",
+      "khaki",
+      "earth brown"
+    ]
+  },
+  "pixelFeatures": [
+    "붉은 땋은 머리",
+    "녹색 상의",
+    "밧줄",
+    "주전자",
+    "버섯"
+  ]
+}

@@ -240,11 +240,13 @@
       "subjectId": "sprite",
       "refs": [
         "actor:sprite",
-        "source:squad/work/base-remaster/cast/sprite.md"
+        "source:squad/work/base-remaster/cast/sprite.md",
+        "source:squad/art-concepts/br-character/sprite/DESIGN.md",
+        "source:squad/art-concepts/br-character/sprite/manifest.json"
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B02 사용자 v06 대표 전신 채택: squad/art-concepts/br-character/sprite/sprite-fullbody-v06.webp; 기존 squad/art-concepts/br-character/sprite-base-v02.webp 기본 초상 재사용. 포레스트 그린·적갈색·카키, 붉은 땋은 머리·밧줄·주전자. C1-P04 실제 발견 이전 비공개, 가족/추모비 공개 조건 유지. 제품 규격 미확정, status/asset/binding 승격 없음."
     },
     {
       "demandId": "demand.portrait.newt.default.neutral",
