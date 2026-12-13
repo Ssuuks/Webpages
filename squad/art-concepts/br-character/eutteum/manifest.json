@@ -1,0 +1,97 @@
+{
+  "workId": "AP1-A01",
+  "character": "eutteum",
+  "kind": "representative-concept",
+  "baseSha": "34fa5a3eea4b37d317b9ad86be31a969bb2463ed",
+  "sourceCast": {
+    "path": "squad/work/base-remaster/cast/eutteum.md",
+    "blobSha": "d1904daf3c34a3172ca5f430c03db0ded217bf80"
+  },
+  "styleReferences": [
+    "squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp",
+    "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v04.webp",
+    "squad/art-concepts/br-character/penguin/penguin-fullbody-v01.webp"
+  ],
+  "adoption": {
+    "status": "ADOPTED",
+    "date": "2026-12-13",
+    "revision": "v07",
+    "userDecision": "오키 완료 v07",
+    "superseded": [
+      "v01",
+      "v02",
+      "v03",
+      "v04",
+      "v05",
+      "v06"
+    ]
+  },
+  "sourceOriginal": {
+    "libraryFileId": "libfile_982cbbf20d9c819184c50d56d9992eb2",
+    "filename": "비대칭 보라색 실험복과 가려진 반바지.png",
+    "url": "https://chatgpt.com/library?file_id=libfile_982cbbf20d9c819184c50d56d9992eb2&account_id=personal",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "bytes": 2001925,
+    "sha256": "57c112f1dbd412949548137ed0e42ab31864cffb22fea16ef983080a35c07a87"
+  },
+  "productApplied": false,
+  "visibility": "C1-P06 승리 파티 귀환 후 후일담 최초 공개. NPC 정착과 전투 소유 구분. 특수 탄종 공개 가드 및 지휘관 비식별 유지.",
+  "entries": [
+    {
+      "subjectId": "eutteum",
+      "role": "representative-fullbody",
+      "file": "eutteum-fullbody-v07.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 239960,
+      "sha256": "ef82579aeaaa096fc4cd2476af8ae1191b637a6d25f6222185747553f5e0c111",
+      "gitBlobSha": "20ad450afe402a01fecb2781361c411d1b985a9a"
+    },
+    {
+      "subjectId": "eutteum",
+      "role": "default-dialogue-portrait",
+      "file": "eutteum-portrait-v07.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [
+        "portrait.eutteum.default.neutral"
+      ],
+      "derivedFrom": "sourceOriginal",
+      "cropXYWH": [
+        140,
+        0,
+        820,
+        720
+      ],
+      "dimensions": [
+        820,
+        720
+      ],
+      "mode": "RGBA",
+      "bytes": 164248,
+      "sha256": "6eb640f6e62bf89f3104000a4374195d772d5f9733e8640cf14e9a15bafdcf52",
+      "gitBlobSha": "077eb3861adf305d739995e1c18ac905f4b54129"
+    }
+  ],
+  "review": {
+    "visual": "전신/상반신 실물 검수; 사용자 v07 채택. 동일 얼굴·포니테일·복장 유지.",
+    "technical": "WebP 디코딩, 크기, SHA-256 및 Git blob SHA 확인. 제품 표시/alpha/anchor/모바일 미검증, REQUESTED 유지."
+  },
+  "pixelFeatures": [
+    "높은 보라색 포니테일",
+    "황금색 눈",
+    "작은 송곳니 미소",
+    "허리 핏이 살아 있는 검정/보라 비대칭 긴 실험복과 금색 트림",
+    "워커와 수첩"
+  ]
+}
