@@ -16,10 +16,10 @@ const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
 
 /** One foe body (window rows, death children and boss summons share it). Returns the record. */
-export function spawnFoe(ctx, defId, x, z) {
+export function spawnFoe(ctx, defId, x, z, instance = {}) {
   const d = ctx.def(defId);
-  const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, r: d.r,
-    attack: d.attack, attackSpeed: 1, moveSpeed: d.speed, killable: true, displaceable: true, hittable: true, guidance: 'full',
+  const l2 = ctx.l2.spawn({ label: d.targetLabel ?? 'foe', targetMeta: { definitionId: defId, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, r: d.r,
+    attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.speed, killable: true, displaceable: true, hittable: true, guidance: 'full',
     abilities: [{ ability: d.contact.ability, auto: false }, ...(d.move?.ability !== undefined ? [{ ability: d.move.ability, auto: false }] : []),
       ...(d.abilities ?? []).map(ability => ({ ability, auto: true }))], reactions: [] });
   const id = ctx.newId();
@@ -37,7 +37,7 @@ export function spawnWindow(ctx) {
     if (row.at !== undefined && ctx.st.clock.t + 1e-9 < t0 + row.at) break; // a wave waits for its time (rows stay ordered)
     fs.next++;
     if (row.z < sz - w.back) continue;
-    spawnFoe(ctx, row.def, row.x, row.z);
+    spawnFoe(ctx, row.def, row.x, row.z, row);
   }
 }
 /** Children of a death `spawn` payload or a boss summon (event path, counted in the event budget by BR). */
@@ -164,10 +164,10 @@ const bossPhase = (d, b) => b.phase ? d.phases[b.phase - 1] : null;
 // Legacy front contact distance: squad depth plus the current boss body's front extent.
 const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ctx.st.squad.n, SQUAD_R_CAP) + (bossPhase(d, b)?.depth ?? d.depth) * 0.6;
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
-export function enterArena(ctx, def, x, z) {
+export function enterArena(ctx, def, x, z, instance = {}) {
   const d = ctx.def(def);
-  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: d.hp, maxHp: d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
-    attack: d.attack, attackSpeed: 1, moveSpeed: d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
+  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
+    attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
   const id = ctx.newId();
   ctx.link(l2, { role: 'boss:' + d.label, def, kind: 'boss', id });
