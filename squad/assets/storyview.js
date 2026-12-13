@@ -18,6 +18,8 @@ export function createStoryView(ctx) {
   const D = () => ctx.data();
   const root = () => $('scrStory');
   let queue = [];          // 다시 보기로 이어서 보여 줄 장면(저장 없음)
+  let retry = null;        // 저장 거절 시 같은 작업만 다시 시도 (완료 콜백은 보류)
+  let missing = null;      // 표시할 수 없는 장면의 종료가 실패해도 같은 세션으로 재시도
   let pumping = false;     // N01 확정을 기다리는 중(상자가 아직 안 떴어도 열린 것으로 친다)
   let cur = null;          // 지금 장면 { sc, lines, i, replay, noise }
   let after = null;        // 다 끝난 뒤 이어서 할 일
@@ -140,41 +142,87 @@ export function createStoryView(ctx) {
     if (sc.kind === 'band') renderBand(); else renderLine();
   }
   /* 지금 장면을 확정하고(끝까지 읽음 · 건너뜀) N01 큐의 다음 실행 가능 장면을 연다. 보류 장면은 건너뛰고 마을로 돌아간다 */
-  async function nextScene(read = false) {
+  // 저장 실패는 닫기/완료가 아니다. 이미 열린 장면은 현재 줄을 유지하고,
+  // enqueue/start 실패에는 같은 이야기 상자에서 다시 시도할 수 있게 한다.
+  function showRetry(fn, keepScene = false) {
+    retry = fn;
+    stopTyping();
+    if (!keepScene) {
+      root().dataset.scene = '';
+      root().classList.remove('story-recall', 'story-tape');
+      $('storyIllustration').hidden = true;
+      $('storyBox').className = 'story-box';
+      $('storyTag').textContent = '이야기 저장';
+      $('storyBand').hidden = true;
+      $('storyLine').hidden = false;
+      $('storyFace').hidden = true;
+      $('storyWho').textContent = '';
+      $('storyText').textContent = '이야기를 저장하지 못했어요. 다시 시도해 주세요.';
+      $('storyDots').textContent = '';
+    } else if (cur && cur.sc.kind !== 'band') {
+      $('storyText').textContent = cur.noise && cur.lines[cur.i].who !== 'sfx' ? scramble(full) : full;
+    }
+    shown = true;
+    $('storySkip').hidden = true;
+    $('storyNext').hidden = false;
+    $('storyNext').textContent = '탭해서 저장 다시 시도';
+    root().hidden = false;
+  }
+  function retryScene() {
+    if (!retry || pumping) return;
+    const fn = retry;
+    retry = null;
+    $('storySkip').hidden = false;
+    fn();
+  }
+  async function nextScene(read = false, where = null) {
+    if (pumping) return;
     const done = cur;
     if (done) done.read = read;
     if (done?.replay || (!done && queue.replay)) {
       if (queue.length) { startScene(queue.shift().sc, true); return; }
       close(); return;
     }
-    if (pumping) return;
     pumping = true;
     stopTyping();
     root().hidden = true;
     cur = null;
     try {
+      if (where) {
+        const r = await ctx.scene.enqueue(where);
+        if (!r.ok) { showRetry(() => nextScene(false, where)); return; }
+      }
       if (done?.sessionId) {
         const r = await ctx.scene.finish(done.sc.id, done.sessionId, done.read);
-        if (!r.ok) { close(); return; }
+        if (!r.ok) { cur = done; showRetry(() => nextScene(read), true); return; }
       }
       for (let guard = 0; guard < 64; guard++) {
+        if (missing) {
+          const r = await ctx.scene.finish(missing.id, missing.sessionId, false);
+          if (!r.ok) { showRetry(() => nextScene()); return; }
+          missing = null;
+          continue;
+        }
         const id = ctx.scene.next();
         if (!id) break;
         const st = await ctx.scene.start(id);
-        if (!st.ok) break;
+        if (!st.ok) { showRetry(() => nextScene()); return; }
         const sc = sceneById(id);
-        if (!sc) { const r = await ctx.scene.finish(id, st.sessionId, false); if (!r.ok) break; continue; }
-        pumping = false;
+        if (!sc) { missing = { id, sessionId: st.sessionId }; continue; }
         startScene(sc, false, st.sessionId);
         return;
       }
-      close();
     } finally { pumping = false; }
+    // close() calls the continuation synchronously. Release the lock FIRST,
+    // and don't clear it afterwards: the continuation may open another scene.
+    close();
   }
   function close() {
     stopTyping();
     root().hidden = true;
     cur = null;
+    retry = null;
+    $('storySkip').hidden = false;
     const fn = after;
     const arrived = firstRecall;
     after = null;
@@ -183,6 +231,7 @@ export function createStoryView(ctx) {
     if (arrived) ctx.onFirstRecall?.();
   }
   function advance() {
+    if (retry) { retryScene(); return; }
     if (!cur) return;
     if (!shown && cur.sc.kind !== 'band') { stopTyping(); $('storyText').textContent = cur.noise && cur.lines[cur.i].who !== 'sfx' ? scramble(full) : full; shown = true; $('storyNext').hidden = false; return; }
     ctx.sfx.click();
@@ -192,7 +241,7 @@ export function createStoryView(ctx) {
   }
   /* 건너뛰기: 이 장면을 닫고 다음 장면으로(보상 띠는 건너뛰지 않는다 — 한 장이라 짧다) */
   function skip() {
-    if (!cur) return;
+    if (retry || !cur) return;
     ctx.sfx.click();
     nextScene(false);
   }
@@ -218,12 +267,7 @@ export function createStoryView(ctx) {
     if (!fresh && !ctx.scene.next()) return false;
     queue = []; queue.replay = false;
     after = done || null;
-    pumping = true;
-    (async () => {
-      if (fresh) await ctx.scene.enqueue(where);
-      pumping = false;
-      nextScene();
-    })();
+    nextScene(false, fresh ? where : null);
     return true;
   }
   /* 새로고침 · 재접속: 확정된 진행 중 장면이 있으면 그 자리부터 다시 연다(같은 장면 · 같은 세션) */
