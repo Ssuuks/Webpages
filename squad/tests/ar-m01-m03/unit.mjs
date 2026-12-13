@@ -216,3 +216,57 @@ test('M03 direct admission consumable cost, free repair, repeated-blueprint draw
  const loss=must(reduceDefense(repair,ctx,{type:'terminal',receipt:false,facts:raidFact('lost',true)},port(w)));
  assert.deepEqual(loss.defense,repair);assert.deepEqual(loss.wallet,w);
 });
+
+test('M03 briefing probability follows selected consumables, admission and actual auto result (L31)',()=>{
+ const ctx=ctxAt(31),w=rich(),s=structuredClone(sync(ctx,w)),d=legacy(ctx,s,w);
+ const due=G.raidDue(d);assert.ok(due);assert.equal(due.k,6);
+ const before=structuredClone({ctx,s,w});
+ const base=defenseFacts(s,ctx,port(w));
+ const picked=defenseFacts(s,ctx,port(w),{guard:1});
+ assert.deepEqual(base.odds,D.autoCalc(d,due.c,due.k,{}));
+ assert.deepEqual(picked.odds,D.autoCalc(d,due.c,due.k,{guard:1}));
+ assert.ok(picked.odds.p>base.odds.p);
+ // Guarantee auto is open for comparison; the gift tower can be scarred in a fixture.
+ s.fort.fac.tower=1;s.fort.scar=s.fort.scar.filter(id=>id!=='tower');
+ const clean=legacy(ctx,s,w);
+ for(const pick of [{},{guard:1},{ammo:9,flare:9},{guard:1,ammo:2,flare:1}]){
+  const q=defenseFacts(s,ctx,port(w),pick),expected=D.autoCalc(clean,due.c,due.k,pick);
+  assert.deepEqual(q.odds,expected);
+  const a=must(defenseLaunchFacts(s,ctx,port(w),{c:due.c,k:due.k,pick}));
+  assert.deepEqual(q.briefing.cons,a.cons);
+  assert.deepEqual(q.briefing.consCost,a.cost);
+  assert.equal(q.briefing.autoCost.coin,D.autoCost(clean)+a.cost.coin);
+  assert.deepEqual(q.briefing.hireCost,{coin:D.hireCost(clean,due.k),parts:0});
+  const actual=must(reduceDefense(s,ctx,{type:'auto',c:due.c,k:due.k,pick,rolls:[0,0]},port(w)));
+  assert.equal(q.odds.p,actual.outcome.p);assert.equal(q.odds.R,actual.outcome.R);
+  assert.deepEqual(q.odds.cons,actual.outcome.cons);
+ }
+ assert.deepEqual({ctx,w},{ctx:before.ctx,w:before.w});
+ assert.deepEqual(base.odds,D.autoCalc(d,due.c,due.k,{}));
+});
+test('M03 briefing preserves legacy composition, mutations and scout/tower visibility without mutating sources',()=>{
+ const ctx={...ctxAt(),progress:level(2,35)},w=rich(),s=structuredClone(sync(ctx,w));
+ s.fort.fac.tower=1;s.fort.scar=[];
+ s.guard.units=[{id:'u1',cls:'scout',grade:1,lv:1,xp:0,kit:'',hurt:0}];
+ const check=(show,scoutOn)=>{
+  const d=legacy(ctx,s,w),due=G.raidDue(d),before=structuredClone({s,ctx,w});
+  const q=defenseFacts(s,ctx,port(w)),b=q.briefing;
+  assert.deepEqual(b.info,G.raidInfo(due.c,due.k));
+  assert.deepEqual(b.twist,D.raidTwistInfo(due.c,due.k));
+  assert.deepEqual(b.scout,G.raidScout(d,due.c,due.k));
+  assert.equal(b.scout.on,scoutOn);assert.equal(b.showPlan,show);
+  assert.deepEqual(b.plan,show?b.info.plan.map(id=>({id,name:G.RAID_CHUNK_NAME[id]||id})):null);
+  assert.ok(Object.isFrozen(b.info.plan)&&Object.isFrozen(b.scout.pats));
+  assert.deepEqual({s,ctx,w},before);
+  assert.deepEqual(defenseFacts(s,ctx,port(w)),q);
+  // Query must not freeze the legacy scout cache / table arrays.
+  assert.equal(Object.isFrozen(G.raidScout(d,due.c,due.k).pats),false);
+ };
+ check(true,true);
+ s.guard.units[0].hurt=1;check(true,false);
+ s.fort.scar=['tower'];check(false,false);
+ s.guard.units[0].hurt=0;check(true,true);
+ const due=G.raidDue(legacy(ctx,s,w));s.raid.done[due.L]='direct';
+ const q=defenseFacts(s,ctx,port(w),{guard:1});
+ assert.equal(q.due,null);assert.equal(q.odds,null);assert.equal(q.briefing,null);
+});
