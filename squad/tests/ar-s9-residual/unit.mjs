@@ -16,11 +16,11 @@ import {raidRecord,GUARD} from '../../assets/guard.js';
 const C=await createProductBattleContent();
 const clone=x=>structuredClone(x);
 const ok=r=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
-function battle(stage={},initial={}) {
+function battle(stage={},initial={},specials=[]) {
   const s={speed:0,rows:[],foes:[],props:[],...stage};
   s.window={ahead:Math.max(90,productRequiredAhead(C,s)),back:14};
   return createBattle({content:C,config:{seed:42,runId:'s9-residual',squad:'bsquad:main',mode:{win:'none'},
-    stage:s,initial:{troops:200,attackMul:0.000001,...initial},loadout:{specials:[],facilities:[],specialCap:4}}});
+    stage:s,initial:{troops:200,attackMul:0.000001,...initial},loadout:{specials,facilities:[],specialCap:4}}});
 }
 function run(b,n,input={tx:0},observe=()=>{}) {
   const cues=[];
@@ -62,11 +62,14 @@ test('F03-08 guard/trap/crisis linked rows keep order, geometry and operands',()
     assert.ok(p.rows.every((r,i)=>!i||r.z>=p.rows[i-1].z));
   }
 });
-test('F04-05 actual armored door receives rifle versus sniper damage under the adopted affinity matrix',()=>{
+test('F04-05 actual armored door receives SMG, shotgun, rifle and special sniper damage under the adopted affinity matrix',()=>{
   // Both bodies use the same weapon, same HP/position; expected ratio derives from the approved candidate matrix.
-  for(const weapon of ['rifle','marksman']){
-    const loss=def=>{const b=battle({props:[prop(def,8,{hp:100000})]},{weapon:'bweapon:'+weapon,attackMul:1});
-      run(b,90);const p=b.view().field.props[0];assert.ok(p);const l=b.l2view().ledger()[b.state().forces.body.l2];assert.ok(l.hits>0);return (100000-p.hp)/l.hits;};
+  for(const weapon of ['smg','shotgun','rifle','special-sniper']){
+    const loss=def=>{const sniper=weapon==='special-sniper';
+      const b=battle({props:[prop(def,8,{hp:100000})]},{weapon:'bweapon:'+(sniper?'smg':weapon),attackMul:1},sniper?['bspecial:sniper']:[]);
+      run(b,90);const p=b.view().field.props[0];assert.ok(p);
+      const source=sniper?b.state().forces.sources.find(x=>x.def==='bspecial:sniper'):b.state().forces.body;
+      assert.ok(source);const l=b.l2view().ledger()[source.l2];assert.ok(l?.hits>0&&l.damage>0);return l.damage/l.hits;};
     const wall=loss('wall'),door=loss('door');
     assert.ok(wall>0&&door>0);
     // Both use building defense, not a legacy door-specific hidden multiplier (DL03).
@@ -208,7 +211,8 @@ test('F19-04 direct defense perfect/close/fast record boundaries and non-win exc
 });
 test('F29-05 real endless offer projection, select one and advance through product owner',()=>{
   const p=makeEndlessProduct({content:C,runId:'s9-card',screen:newEndless({seed:531,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost'],supply:{revive:true}})});
-  for(let i=0;i<5000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
+  // #375 SMG large affinity changed; functional offer witness, not a TTK balance gate.
+  for(let i=0;i<6000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
   assert.equal(p.facts().phase,'offer');assert.ok(p.screen.endless.offer.length>=2);
   const t=p.facts().tick;p.step({tx:0});assert.equal(p.facts().tick,t);
   assert.equal(p.choose(0),true);assert.equal(p.screen.endless.seg,2);

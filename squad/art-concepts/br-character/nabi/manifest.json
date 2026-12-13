@@ -131,7 +131,7 @@
       "subjectId": "nabi",
       "role": "representative-fullbody-clean-derivative",
       "file": "nabi-fullbody-v23-transparent.png",
-      "status": "CANDIDATE",
+      "status": "ADOPTED",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -167,8 +167,10 @@
           "normalizedPixels": 592246
         },
         "visual": "원본, 이전 마스킹 PoC, 새 흰색·검정·회색 합성 비교. 머리카락 외곽·신발 경계가 더 자연스럽고 굵은 다발 보존. ImageGen 파생으로 얼굴 세부와 소품/의상 주름·자세·코트 끝 등 미세 형상 차이 있음; 원본과 픽셀 동일하지 않음.",
-        "userApproval": "PENDING",
-        "productDisplay": "NOT_TESTED"
+        "userApproval": "APPROVED",
+        "productDisplay": "NOT_TESTED",
+        "approvalDate": "2026-12-14",
+        "approvalScope": "사용자 결정: 투명 마스터 완성, 후속 제작 기본 입력으로 채택. 제품 납품/표시 승인 아님."
       },
       "revision": "clean-v02",
       "previousPoC": {
@@ -183,7 +185,8 @@
         970,
         1621
       ],
-      "generatedOriginalSha256": "5dd88730469303ea5932636ce2a7e404b515db03b491f705411f991430b81256"
+      "generatedOriginalSha256": "5dd88730469303ea5932636ce2a7e404b515db03b491f705411f991430b81256",
+      "defaultGenerationReference": true
     }
   ],
   "review": {

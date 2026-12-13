@@ -126,5 +126,209 @@
       ]
     }
   },
-  "runtimeAdoption": false
+  "runtimeAdoption": false,
+  "ap2Representative": {
+    "task": "AP2",
+    "date": "2026-12-14",
+    "subjectId": "rocket",
+    "catalogId": "bspecial:rocket",
+    "catalogRef": "squad/assets/catalog/battle-allies.js",
+    "source": {
+      "path": "squad/art-concepts/remaster/v13/allies/rocket/rocket-movement-source-v02.png",
+      "ref": "02d500a0a16b1667d851fffe3391d664de6ff2cd",
+      "gitBlobSha": "7997d50ef7e8783225bdf1afcceec042fad0d6a8"
+    },
+    "output": {
+      "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v06.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "transparentPixels": 876213,
+      "partiallyTransparentPixels": 696651,
+      "bounds128": [
+        5,
+        159,
+        1019,
+        1446
+      ],
+      "edgeAlphaMax": [
+        0,
+        1,
+        7,
+        4
+      ],
+      "sha256": "03a4523539299e470159aadc453b7095aecd89f8032dfdda0b080c00b9bd37e9",
+      "gitBlobSha": "8eb204827a00566e81ef8e877978b462b41d4bcb",
+      "bytes": 1742029
+    },
+    "purpose": "독립 고해상도 SD 제작 참조; ImageGen 생성, 원화 원본 해상도·alpha 그대로 보존",
+    "design": "황갈색 군복·청색 밴드·공통 황금 날개별, 우측을 향하는 후면 3/4 보행, 오른어깨에 자연스럽게 거치한 과장된 대형 발사기. 사용자 최종 V06 채택, V01~V05 비교 이력 보존.",
+    "emblem": "사용자 첨부 게임 로고 깃발의 황금 날개별 (축약 오각별), 의료병 역할 문장 우선",
+    "adoption": "ADOPTED",
+    "referenceOnly": true,
+    "productApplied": false,
+    "visualReview": "V06 사용자 실물 채택. PNG RGBA 및 원본 SHA-256/Git blob 일치 확인. 유효 알파(>=128) 좌우 여백 각 5px, 경계 최대 알파 7, 반투명 후광 및 alpha max254 원본 보존. V06 밝고 어두운 합성/축소 렌더링 및 제품 crop/anchor/U02 실물 검수 별도.",
+    "comparisonCandidates": [
+      {
+        "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v01.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "transparentPixels": 864361,
+        "partiallyTransparentPixels": 708503,
+        "bounds128": [
+          14,
+          144,
+          1021,
+          1409
+        ],
+        "edgeAlphaMax": [
+          0,
+          1,
+          1,
+          8
+        ],
+        "sha256": "259392ad334b978be389c8accb19257f0b35ef269289172a1b60691d829fd13c",
+        "gitBlobSha": "ee78010a6c85a16d7350ecf9d75742c6a13640ea",
+        "bytes": 1813501,
+        "adoption": "CANDIDATE",
+        "referenceOnly": true,
+        "productApplied": false,
+        "note": "최초 채택 V01; 2026-12-14 사용자 V06 최종 채택으로 비교 이력 보존."
+      },
+      {
+        "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v02.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "transparentPixels": 979099,
+        "partiallyTransparentPixels": 593765,
+        "bounds128": [
+          70,
+          160,
+          975,
+          1378
+        ],
+        "edgeAlphaMax": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "sha256": "4648bcfc6409a9a99a72c0eae81fc8cc7de6baa28616c3dccc1dbaa3c2384a19",
+        "gitBlobSha": "4d4b5e7b81ce3a9762327b0a9c3286892028804f",
+        "bytes": 1675028,
+        "adoption": "CANDIDATE",
+        "referenceOnly": true,
+        "productApplied": false,
+        "note": "목 뒤를 가로지르는 자세 수정 요청으로 V03 우선"
+      },
+      {
+        "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v03.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "transparentPixels": 1002614,
+        "partiallyTransparentPixels": 570250,
+        "bounds128": [
+          74,
+          149,
+          981,
+          1367
+        ],
+        "edgeAlphaMax": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "sha256": "42cc7e6a585e230055a5842c4c2cc3723dcd1c863aba653cc82e5d1d867e005f",
+        "gitBlobSha": "da55abb8a527d281a8e7714ca13449b99bed7409",
+        "bytes": 1626316,
+        "adoption": "CANDIDATE",
+        "referenceOnly": true,
+        "productApplied": false,
+        "note": "V03 오른쪽 어깨 수정; 사용자 완전 신규 구도 요청으로 V04 우선"
+      },
+      {
+        "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v04.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "transparentPixels": 975321,
+        "partiallyTransparentPixels": 597543,
+        "bounds128": [
+          150,
+          130,
+          978,
+          1418
+        ],
+        "edgeAlphaMax": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "589176f9e8ae0729e0cc9fb01566ce9b060cef09249e2e911a51578ec831ba49",
+        "gitBlobSha": "5d01eb722605c950293b8483e02067a358feb7ff",
+        "bytes": 1721399,
+        "adoption": "CANDIDATE",
+        "referenceOnly": true,
+        "productApplied": false,
+        "note": "V04 신규 구도; 개구부 시점 및 크기 개선 요청으로 V05 우선"
+      },
+      {
+        "path": "squad/art-concepts/remaster/v13/allies/rocket/ap2-representative-v05.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaMin": 0,
+        "alphaMax": 254,
+        "transparentPixels": 1094320,
+        "partiallyTransparentPixels": 478544,
+        "bounds128": [
+          114,
+          222,
+          961,
+          1410
+        ],
+        "edgeAlphaMax": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "18c5cf1001cdb59bf9e080167603c9a1566e57ac66d172ec01359bcd58cdae37",
+        "gitBlobSha": "47dba4fd40ebb601a10be1d096959b19238bbe1a",
+        "bytes": 1564074,
+        "adoption": "CANDIDATE",
+        "referenceOnly": true,
+        "productApplied": false,
+        "note": "V05 후면 시점 및 크기 개선 비교 시안; 최종 V01 유지"
+      }
+    ],
+    "adoptionNote": "2026-12-14 AP2-S03 사용자 최종 승인: V05 방향의 우측 후면 보행·오른어깨 거치 유지, 발사기 크기 과장 시안 V06으로 변경. 기존 V01~V05 보존. 다른 병과 및 제품 상태 불변."
+  }
 }

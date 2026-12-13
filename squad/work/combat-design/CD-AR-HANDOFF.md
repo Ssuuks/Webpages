@@ -1,5 +1,7 @@
 # CD → AR 인수 계약 (E08 종료 · AR 재개)
 
+> **2026-12-14 사용자 재결정(#375, 검증 중):** 본대는 SMG·Shotgun·Rifle 3종이며 모두 전방 직진, 무유도·자동조준 없음. #303 D-E03-1 중 본대 저격총 제한 조준 정책을 대체한다. 전용 저격총/중화기·5×4 상성·공통 L2 규칙은 유지한다. 저장/공급 키 `rifle` / `shotgun` / `marksman` → 전투 ID `bweapon:smg` / `bweapon:shotgun` / `bweapon:rifle`; 이전 구현/증거의 문자열은 역사적 ID로 해석한다. 정본: [CD-BODY-WEAPON-RESTORE](CD-BODY-WEAPON-RESTORE.md).
+
 기술 인수 기준은 #343 최종 통합 트리(전투 코드 검증 SHA `af0809a85f15f7196763a24d8000a8567b6dc8e9`, 통합 main `8662fe4e975135b6fe9db448ac1776724860e496`), 제품 v2.102.1, Battle rules 10/state 4, L2 rules 11이다. 고정 AS-IS oracle `c8e037a9b3da520f09ee154a573154ffab7cd5df`는 과거 비교 증거만 유지한다. Catalog BR hash `e6394a5b`, L2 hash `404cc6eb`; 계약 검증은 SHA-256 identity 기준. [종료 결과](CD-E08-RESULT.md)는 GO이며 #343 머지 및 사용자 AR 재개 지시 확인(main `2b172c105fef861780c8305669b109a77236194c`). [AR 재개 작업판](../base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md)의 묶음·개별 착수 게이트를 따른다.
 
 ## 공통 계약

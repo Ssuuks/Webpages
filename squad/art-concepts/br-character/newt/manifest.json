@@ -214,6 +214,62 @@
         "losslessEncoding": true
       },
       "review": "녹색 크로마키 제거 후 Animated WebP 무손실 인코딩. 스패너·안전모·주황 곱슬머리·팔 수건 보존. C1-P05 공개 가드 유지. 사용자 요청은 에셋 확보 기록에 한정. 대표 디자인 v08·초상·제품 binding 변경 없음. U02에서 실제 용도/표시 규격·모바일 성능·가장자리 및 재생 검수 후 제품 납품 여부 결정."
+    },
+    {
+      "subjectId": "newt",
+      "role": "representative-fullbody-clean-derivative",
+      "file": "newt-fullbody-v08-transparent.png",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sourceDimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 1142517,
+      "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72",
+      "gitBlobSha": "5eb7cf1a28fa26ef505f66d931c42d7d02d06476",
+      "derivedFrom": "newt-fullbody-v08.webp",
+      "source": {
+        "path": "squad/art-concepts/br-character/newt/newt-fullbody-v08.webp",
+        "ref": "4706f11d96b884a8c0129757b6628db98396520d",
+        "gitBlobSha": "ae3a8da090f1cabc0ff44536700119b85d7e8c6b",
+        "sha256": "d10b30e768f41afd46e09d4fc8f6c2718e89abd01552e8ef055242f8ca5ecd78"
+      },
+      "productApplied": false,
+      "revision": "clean-v02",
+      "generatedOriginalSha256": "f4d6ef0d713c45f2c17c1ac76fc692dbd60cf7a901de34ed8bd0bf6ef0452f28",
+      "review": {
+        "method": "ImageGen 원본 1장 직접 참조 편집. #365와 같은 alpha endpoint 0~5→0, 250~255→255 정규화 및 완전 투명 RGB 초기화. 코드 형태 마스킹/리사이즈 없음.",
+        "alpha": {
+          "min": 0,
+          "max": 255,
+          "transparentPixels": 1107469,
+          "partialPixels": 21999,
+          "opaquePixels": 443396,
+          "bbox": [
+            174,
+            63,
+            824,
+            1462
+          ],
+          "normalizedPixels": 464125,
+          "outside10px": 0,
+          "outside20px": 0,
+          "outside10pxMax": 0
+        },
+        "visual": "곱슬머리·스패너·안전모·검댕 보존; 재생성으로 상단 63px 하단 74px 투명 여백 확보. 원본/흰색/검정/회색/고채도 청색 합성 검사. ImageGen 파생으로 픽셀 동일하지 않음.",
+        "userApproval": "APPROVED",
+        "productDisplay": "NOT_TESTED",
+        "approvalDate": "2026-12-14",
+        "approvalScope": "사용자 결정: 투명 마스터 완성, 후속 제작 기본 입력으로 채택. 제품 납품/표시 승인 아님."
+      },
+      "defaultGenerationReference": true
     }
   ],
   "palette": {

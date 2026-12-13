@@ -1,5 +1,7 @@
 # CD-E03-A — 신규 전투 시스템 아키텍처 상세 설계
 
+> **2026-12-14 사용자 재결정(#375, 검증 중):** 본대는 SMG·Shotgun·Rifle 3종이며 모두 전방 직진, 무유도·자동조준 없음. #303 D-E03-1 중 본대 저격총 제한 조준 정책을 대체한다. 전용 저격총/중화기·5×4 상성·공통 L2 규칙은 유지한다. 저장/공급 키 `rifle` / `shotgun` / `marksman` → 전투 ID `bweapon:smg` / `bweapon:shotgun` / `bweapon:rifle`; 이전 구현/증거의 문자열은 역사적 ID로 해석한다. 정본: [CD-BODY-WEAPON-RESTORE](CD-BODY-WEAPON-RESTORE.md).
+
 2026-12-12 / 설계 총괄(E03-A·E03-C) / **E03-C 설계 동결본 — 제품 코드·콘텐츠·수치·버전 변경 없음.** E04는 이 문서와 [CD-E03-C-HANDOFF](CD-E03-C-HANDOFF.md)를 기준으로 착수한다(착수·머지는 사용자 승인).
 
 - 기준 main `e83be182cb79b2480b5c744bf5b17971da1c764a`(#301 머지). 인수팩 [#302](https://github.com/Ssuuks/Webpages/pull/302) head `e1808e37aee521498abcf3c546594cb3d9ccf6bb`의 `squad/work/combat-design/CD-E03-INPUT.md`(미머지, 이하 "인수팩"). 이 문서의 착수 시점에도 최신 main은 기준 SHA와 같았다.
@@ -902,6 +904,8 @@ provisional 수치 대장 `CD-PROVISIONAL.md`는 E06이 생성한다. 각 행: �
 - **새 기대값의 조건:** 승인된 대장과 재현 fixture를 함께 둔다. 기존 시험을 수정해서 통과시키지 않는다. 기능을 비워 합격시키지 않는다.
 
 ## 15. 사용자 결정과 미결
+
+> **2026-12-14 사용자 재결정(#375, 검증 중):** 본대는 SMG·Shotgun·Rifle 3종이며 모두 전방 직진, 무유도·자동조준 없음. #303 D-E03-1 중 본대 저격총 제한 조준 정책을 대체한다. 전용 저격총/중화기·5×4 상성·공통 L2 규칙은 유지한다. 저장/공급 키 `rifle` / `shotgun` / `marksman` → 전투 ID `bweapon:smg` / `bweapon:shotgun` / `bweapon:rifle`; 이전 구현/증거의 문자열은 역사적 ID로 해석한다. 정본: [CD-BODY-WEAPON-RESTORE](CD-BODY-WEAPON-RESTORE.md).
 **사용자 결정 (2026-12-12, #303 검토 댓글 — 정본. v1 권고보다 우선)**
 | ID | 결정 | 설계 반영 |
 |---|---|---|

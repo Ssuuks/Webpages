@@ -1,5 +1,5 @@
 """Browser compatibility witness for A01 single writer across actual product versions.
-Pass a separate checkout of the baseline commit (v2.107.0), not a copy of current assets.
+Pass a separate checkout of the baseline commit (v2.107.1), not a copy of current assets.
 Both app versions use the same real IndexedDB origin. See offline-browser.py for SW activation.
 """
 import argparse
@@ -32,7 +32,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(executable_path=args.chromium,args=['--no-sandbox'])
  c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
  old=c.new_page(); old.goto(u+'/old/squad/index.html');old.wait_for_function('window.__squad?.mode==="play"')
- assert old.evaluate('async()=> (await import("./assets/patch.js")).PATCH.ver')=='2.107.0'
+ assert old.evaluate('async()=> (await import("./assets/patch.js")).PATCH.ver')=='2.107.1'
  old.locator('#btnPause').tap();old.locator('#pSaveQuit').tap();old.wait_for_function('__squad.mode==="title"')
  rid=old.evaluate('__squad.app.active().runId')
  new=c.new_page();new.goto(u+'/new/squad/index.html');new.wait_for_function('window.__squad?.mode==="title"')
@@ -63,4 +63,4 @@ with sync_playwright() as p:
  assert new.evaluate('__squad.app.active().runId')==rid
  new.locator('#resumeGo').tap();new.wait_for_function('__squad.mode==="pause"')
  assert new.evaluate('__squad.app.active().runId')==rid
- print('v2.107.0→v2.108.0 same origin, Chrome Web Locks+IDB: explicit takeover, old tab blocked, same checkpoint resumed',flush=True)
+ print('v2.107.1→v2.108.0 same origin, Chrome Web Locks+IDB: explicit takeover, old tab blocked, same checkpoint resumed',flush=True)

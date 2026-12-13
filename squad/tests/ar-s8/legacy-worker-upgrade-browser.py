@@ -1,4 +1,4 @@
-"""Real same-scope v2.107 -> candidate Chromium rollout with a partial-deploy fault."""
+"""Real same-scope v2.107.1 -> candidate Chromium rollout with a partial-deploy fault."""
 import argparse
 import os
 import ssl
@@ -57,13 +57,13 @@ with sync_playwright() as p:
  g.reload(wait_until='domcontentloaded')
  g.wait_for_function('window.__squad?.mode==="title"&&!!navigator.serviceWorker.controller')
  auth='async()=> (await import("./assets/patch.js")).PATCH.ver'
- assert g.evaluate(auth)=='2.107.0'
+ assert g.evaluate(auth)=='2.107.1'
  state['stage']='new';state['bad']=True
  g.evaluate('async()=> (await navigator.serviceWorker.getRegistration()).update()')
  wait_async(g,'async()=>!(await navigator.serviceWorker.getRegistration()).installing')
  assert state['hit']>0,state
  assert (g.evaluate('async()=> (await navigator.serviceWorker.getRegistration()).waiting?.state??null')) is None
- assert g.evaluate(auth)=='2.107.0'
+ assert g.evaluate(auth)=='2.107.1'
  m=c.new_page();m.goto(u,wait_until='domcontentloaded')
  m.locator('#bootRecovery').wait_for(state='visible')
  assert m.locator('#bootRetry').is_visible()

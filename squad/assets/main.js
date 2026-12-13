@@ -3087,21 +3087,13 @@ let invSel = 0;
 function pauseStats() {
   const q = s.squad, G = gunOf(s), Bd = bldOf(s), fx = fxOf(s) || {};
   const rows = [];
-  const r2 = (x) => Math.round(x * 100) / 100;
-  const rp = Bd && fx.rapid ? fx2Val('rapid', fx.rapid) : null;
-  let D = dps(q.n, q.tier, s.fireLv) * (G ? G.v.dmg : 1) * (rp ? rp.dmg : 1);
+  // BR does not use the retired gunCurve/DPS formulas. Show the actual weapon
+  // role and base/level profile; don't label a legacy estimate as effective DPS.
   rows.push(['병력', `${fmtN(q.n)}명`]);
-  rows.push(['초당 총알 피해', fmtN(Math.round(D))]);
-  if (G) rows.push(['총', `${GUNS[G.id].name} Lv${LV(G.lv)} · ★${q.tier + 1}`]);
-  else rows.push(['무기', tierName(q.tier)]);
   if (G) {
-    rows.push(['쏘는 속도', `초당 ${r2(G.v.hz * (rp ? rp.rate : 1))}번`]);
-    rows.push(['사거리', `${G.v.range}m`]);
-    const pw = fx.pierce ? fx2Val('pierce', fx.pierce).wall * (enhN(s, 'pierce', 'l') ? 1 + (enhN(s, 'pierce', 'l') > 1 ? 1.5 : 1) : 1) * (1 + ENH.pierce.rare.v * (enhN(s, 'pierce', 'r') ? 1 + 0.5 * (enhN(s, 'pierce', 'r') - 1) : 0)) : 1;
-    rows.push(['벽·장갑문 피해', `×${r2(G.v.wall * pw)}`]);
-    if (G.v.crate !== 1) rows.push(['상자·철창 피해', `×${r2(G.v.crate)}`]);   // 58절: 저격총 ↓ · 산탄총 ↑
-    rows.push(['보스 피해', `×${r2(G.v.boss * (rp ? rp.boss : 1))}`]);
-  }
+    rows.push(['총', `${GUNS[G.id].name} Lv${LV(G.lv)} · ★${q.tier + 1}`]);
+    rows.push(['총 기본·진화', gunText(G.id,G.lv)]);
+  } else rows.push(['무기', tierName(q.tier)]);
   const med = (q.sp.find((m) => m.k === 'medic') || {}).lv || 0;
   if (Bd && med) rows.push(['좀비·보스에게 잃는 병사', `−${pct(1 - 1 / (1 + BUILD.med * med))}%`]);
   if (Bd && fx.frost && fx2Val('frost', fx.frost).loss < 1) rows.push(['느려진 좀비에게 잃는 병사', `−${pct(1 - fx2Val('frost', fx.frost).loss)}%`]);
