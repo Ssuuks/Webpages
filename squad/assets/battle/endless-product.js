@@ -4,7 +4,7 @@ import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
   segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
 import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
-import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
+import {newCampaignDisplay,syncCampaignView,hiddenPropKeys} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
 import {supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {endlessSettlementFacts} from './endless-ledger.js';
@@ -40,7 +40,12 @@ function scratch(m,view){
   Object.assign(x,copy(m.visual),copy(m.policy));
   x.squad={...x.squad,tier:m.gunStars,n:m.n};
   x.stats.coins=m.crateCoins;x.stats.luck=copy(m.luck??[0,0,0,0]);x.stats.bossT=m.bossT??0;x.stats.segs=copy(m.segs??[]);
-  if(view)player(x,view);
+  if(view){
+    player(x,view);
+    // The existing first-recruit research cap uses cumulative acquisitions,
+    // not the current roster size. The live BR counter also survives a checkpoint.
+    x.stats.spGot=view.activity.spGot;
+  }
   return x;
 }
 
@@ -144,6 +149,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     if(current.endless?.seg!==k){
       for(const x of visualKeys)delete current[x];
       Object.assign(current,copy(m.visual));
+      current.hiddenProps=hiddenPropKeys(m.visual.props);
       current.foes=[];current.props=[];current.saws=[];
     }
     Object.assign(current,copy(m.policy));

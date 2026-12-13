@@ -98,14 +98,25 @@ test('first sortie settles once: rewards and progress commit together, active cl
   assert.equal(sq.app.active(), null);
   assert.ok(view().coins > before, 'coins credited');
   assert.equal(view().maxL, 2);
+  assert.ok([1,2,3].includes(view().stars[1]), 'first campaign star tier is persisted');
+  assert.equal(sq.app.receipts().filter(r=>r.source==='campaign'&&r.runId===runId).length,1);
+  assert.equal(el('resTitle').textContent, '승리!');
   oneRecordedRun('campaign',runId);
 });
 
 let midRun = null;
 test('save and quit mid-battle keeps one checkpointed active run; resume finishes it once', async () => {
   await toTown();
+  const priorDay=view().town.day, priorScreen=sq.state;
+  assert.equal(el('scrTown').dataset.phase, 'dusk', 'town shows its first sortie day and corresponding phase');
   sq.startLevel(2);
+  // Exercise manual double activation while the preview's automatic launch is also armed.
+  for(let i=0;i<20&&(sq.state===priorScreen||sq.state?.L!==2);i++)await wait(15);
+  assert.notEqual(sq.state,priorScreen,'preview session prepared');
+  assert.equal(sq.mode,'card','prepared card before its automatic timer');
+  click('cardGo');click('cardGo');
   assert.ok(await waitMode('play'), 'L2 started');
+  assert.equal(view().town.day,priorDay+1,'rapid launch advances the town day once');
   const runId = sq.app.active()?.runId;
   assert.ok(runId);
   sq.auto = true;
@@ -302,6 +313,22 @@ test('device move through the backup screen, direct defense, raid hire and shop 
   assert.equal(view().coins, coins - 600, 'price paid once in the same transaction');
   assert.equal(rev(), r1 + 1, 'one revision for the whole purchase');
   assert.equal(view().town.buy.shop_flower, 1, 'owned item projected from M04 stock');
+
+  const beforePlace = sq.deco.info();
+  const target = Object.keys(beforePlace.slots).find(b => beforePlace.place[b].length < beforePlace.slots[b]);
+  assert.ok(target, 'at least one unlocked decoration slot');
+  const slot = beforePlace.place[target].length;
+  const heldCoins = view().coins;
+  assert.equal((await sq.deco.place(target,'shop_flower')).ok,true,'place through M05');
+  assert.equal(sq.deco.info().place[target][slot],'shop_flower');
+  assert.equal(sq.deco.info().owned.find(x=>x.id==='shop_flower').placed,1);
+  const placedRev = rev();
+  assert.equal((await sq.deco.place(target,'shop_flower')).ok,false,'cannot place a second copy without stock');
+  assert.equal(rev(),placedRev,'refusal commits nothing');
+  assert.equal((await sq.deco.unplace(target,slot)).ok,true,'unplace through M05');
+  assert.deepEqual(sq.deco.info().place[target],beforePlace.place[target]);
+  assert.equal(view().town.buy.shop_flower,1,'unplacing does not destroy the item');
+  assert.equal(view().coins,heldCoins,'moving a decoration neither charges nor refunds coins');
 });
 
 test('every town screen opens on the moved progress; upgrade and facility purchases commit once or refuse cleanly', async (t) => {

@@ -52,7 +52,7 @@ function planAbility(d, effects) {
   const by = t => Object.freeze(effs.filter(e => e.trigger === t));
   return Object.freeze({
     id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, period: x.period.value, range: x.range.value,
-    mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter, targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
+    mode: x.targeting.mode, autoWithoutTarget: x.targeting.autoWithoutTarget ?? false, select: x.targeting.select ?? null, filter: x.filter, targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
     volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value,
     lane: x.volley.lane ? Object.freeze({ ...x.volley.lane }) : null,
     delivery: Object.freeze({ ...delivery, pierce: delivery.pierce ? delivery.pierce.maxTargets : 1, retain: delivery.pierce ? delivery.pierce.retain : 1,
@@ -560,6 +560,7 @@ function runtime(catalog, plans, state) {
     return false;
   }
   function autoAim(src, p) {
+    if (p.autoWithoutTarget) return {};
     const R = p.range, fz = facing(src);
     // Aiming only reads candidates; no nested grid query before iteration ends.
     ensureGrid();
@@ -1053,6 +1054,16 @@ function runtime(catalog, plans, state) {
         circles: e.sh === null ? null : Object.freeze(e.sh.map(c => Object.freeze({ ...c }))),
         alive: e.alive, hittable: e.hittable, killable: e.killable, attack: s.attack, attackSpeed: s.attackSpeed, moveSpeed: s.moveSpeed, canMove: s.canMove, canAttack: s.canAttack,
         statuses: Object.freeze(e.st.map(x => Object.freeze({ effect: x.e, src: x.src, group: x.g, stacks: x.stacks, remaining: x.until - state.t }))) });
+    },
+    fixedAreas(abilities) {
+      const out = [];
+      for (const q of state.queue) {
+        if (q.kind !== 'pulse' || !q.fixed) continue;
+        const act = state.acts[q.act];
+        if (act.team !== 'enemy' || !abilities.has(act.ab)) continue;
+        out.push({ ability: act.ab, x: q.ox, z: q.oz, at: q.at, judgeAt: q.t0 + (q.n - 1) * plan(act.ab).delivery.interval });
+      }
+      return out;
     },
     projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, act: p.act, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
     /** S4-like read-only slot view (CD-E03 §6.11 S4 is conditional; E04 tests and BA read slots through this). */

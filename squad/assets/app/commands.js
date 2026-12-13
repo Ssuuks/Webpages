@@ -15,7 +15,7 @@ export const UI_OWNER_COMMANDS=Object.freeze({
   M02:Object.freeze(['raise-upgrade','raise-final','raise-lead','raise-star','buy-pack','summon','give-pick',
     'set-lead','toggle-support','buy-slot','set-ammo','set-gun']),
   M03:Object.freeze(['recruit','gear','hire-unit','promote','train','craft-kit','equip-kit','build-facility',
-    'repair-pay','auto','hire','direct-cons','sync-defense']),
+    'repair-pay','auto','hire','sync-defense']),
   M05:Object.freeze(['buy-decor','place-decor','unplace-decor','dispatch','choose-research']),
   N01:Object.freeze(['start-scene','replay-scene','advance-scene','choose-scene','skip-scene','complete-scene']),
   N02:Object.freeze(['tap-plaza','answer-camp']),
@@ -54,9 +54,25 @@ export function createCommands({catalog}){
         (!Array.isArray(command.rolls)||command.rolls.some(x=>!(Number.isFinite(x)&&x>=0&&x<1))))return reject('INVALID_ROLLS');
       return {value:{outcome:tx.run(owner,command)??null}};
     },
+    'defense.prepare'(tx,{c,k,pick}){
+      if(!count(c)||!count(k)||!record(pick))return reject('INVALID_INPUT');
+      const {cons}=tx.run('M03',{type:'prepare-direct',c,k,pick},{internal:true});
+      if(!Object.keys(cons).length)return reject('INVALID_INPUT');
+      const prepared={id:tx.newId(),c,k,pick:cons};
+      tx.patchApp(a=>{a.defensePrep=prepared;});
+      return {value:prepared};
+    },
+    'defense.claim'(tx,{id}){
+      if(tx.active)return reject('ACTIVE_RUN');
+      const p=tx.game.app.defensePrep;
+      if(!p||p.id!==id)return reject('STALE');
+      const {cons}=tx.run('M03',{type:'direct-cons',c:p.c,k:p.k,pick:p.pick},{internal:true});
+      tx.patchApp(a=>{a.defensePrep=null;});
+      return {value:{cons}};
+    },
     /** A01 app-slice preferences (no owner economy). */
     'app.settings'(tx,{key,value}){
-      if(!SETTINGS_KEYS.has(key)||typeof value!=='boolean')return reject('INVALID_INPUT');
+      if(!SETTINGS_KEYS.has(key)||typeof value!=='boolean'||(key==='autoSkill'&&value))return reject('INVALID_INPUT');
       tx.patchApp(a=>{a.set[key]=value;});return {};
     },
     'app.tips'(tx,{keys}){

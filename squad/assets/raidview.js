@@ -33,7 +33,15 @@ export function createRaidView(ctx) {
   let cur = null;         // 지금 시트의 행렬 { c, k, L }
   let last = null;        // 지난 방어전 { c, k } — 결과 화면의 '다시 막기'
   let barracksFrom = 'title';
-  let sideBusy = false;
+  let sideBusy = false, preparing = false, claiming = false;
+  const matching = r => {
+    const p=ctx.prepared?.();
+    return p&&p.c===r?.c&&p.k===r?.k?p:null;
+  };
+  const selectedPrep = r => {
+    const p=matching(r);
+    return p&&Object.keys(DEF.cons).every(k=>(p.pick[k]||0)===(pick[k]||0))?p:null;
+  };
   let pick = {};          // 고른 소모품 { guard, ammo, flare } — 시트를 새로 열면 비운다
   let returnFocus = '';
   let sheetScroll = 0;
@@ -104,9 +112,9 @@ export function createRaidView(ctx) {
     band.hidden = !r;
     if (!r) return;
     const info = raidInfo(r.c, r.k);
-    $('raidBandT').textContent = `밤 행렬 · ${info.name}`;
+    $('raidBandT').textContent = preparing ? '방어 출격 준비 중' : matching(r) ? '방어전 시작 준비 완료' : `밤 행렬 · ${info.name}`;
     $('raidBandS').textContent = `${REGION[info.region]}에서 접근 중 · 레벨 ${r.L}`;
-    band.setAttribute('aria-label', `밤 행렬이 와요 — ${info.name} 행렬, 눌러서 막기`);
+    band.setAttribute('aria-label', preparing?'방어 출격 준비 중':matching(r)?'방어전 준비 완료, 눌러서 시작 확인':`밤 행렬이 와요 — ${info.name} 행렬, 눌러서 막기`);
     // 북소리: 경보마다 한 번(이 세션) — 마을이 실제로 보인 뒤에(renderTitle은 화면을 띄우기 전에도 불린다)
     const key = `${r.c}:${r.k}`;
     if (drumFor !== key) setTimeout(() => {
@@ -125,7 +133,7 @@ export function createRaidView(ctx) {
     /* N01 큐로: 'after' 지점에 걸린 장면(raid_form 포함)을 확정 순서대로 */
     if (form && !isSeen(D(), form.id) && ctx.story.playWhere({ kind: 'after' }, () => openSheet())) return;
     cur = r;
-    pick = {};
+    pick = {...matching(r)?.pick};
     returnFocus = '';
     sheetScroll = 0;
     for (const id of ['rdConsBox', 'rdIntel', 'rdOdds']) $(id).open = false;
@@ -233,6 +241,8 @@ export function createRaidView(ctx) {
     const consPrice = price(cc.coin, cc.parts);
     const directShort = shortfall(d, cc.coin, cc.parts);
     $('rdGo').disabled = sideBusy || !!directShort;
+    $('rdGo').querySelector('b').textContent = preparing?'방어 출격 준비 중':claiming?'출격 중…':selectedPrep(r)?'방어전 시작':'직접 막기';
+    $('rdBack').disabled = $('rdBarracks').disabled = $('rdFort').disabled = claiming;
     $('rdGoCost').hidden = !directShort;
     $('rdGoCost').textContent = directShort ? '재화 부족' : '';
     $('rdGoS').textContent = consPrice
@@ -332,13 +342,35 @@ export function createRaidView(ctx) {
     if(ctx.withWriter)ctx.withWriter(open);else open();
   }
   function startOwned(r) {
+    if(sideBusy)return;
     const d = D();
     const ro = raidOpts(d, r.c, r.k, pick);
     if (Object.keys(ro.cons).length) {
-      /* 소모품 값은 출격 전에 M03이 받는다(알림 대상이 그대로일 때만) — 확정된 뒤에 판을 연다 */
-      ctx.defense({ type: 'direct-cons', c: r.c, k: r.k, pick: { ...pick } }).then((pc) => {
-        if (!pc.ok) { fillSide(r); if (!pc.storage) ctx.sfx.deny(); if (pc.why) ctx.toast(pc.why, 2200); return; }
-        launch(r, ro);
+      const prepared=selectedPrep(r), starting=!!prepared&&!!ctx.canClaim?.();
+      if(prepared&&!starting)return;
+      sideBusy=true; preparing=!starting; claiming=starting;
+      fillSide(r);
+      ctx.renderTitle();
+      const admission=starting?ctx.claim(prepared):ctx.prepare(r,{...pick});
+      Promise.resolve(admission).then(pc=>{
+        sideBusy=preparing=claiming=false;
+        const now=due(), same=now?.c===r.c&&now?.k===r.k;
+        if(!pc.ok){if(!$('scrRaid').hidden&&same)fillSide(r);ctx.renderTitle();
+          if(!pc.storage)ctx.toast(pc.why||'방어 출격을 준비할 수 없어요. 다시 시도해 주세요.',2200);
+          return;
+        }
+        if(starting&&same&&ctx.canClaim()){
+          $('rdBack').disabled=$('rdBarracks').disabled=$('rdFort').disabled=false;
+          launch(r,raidOpts(D(),r.c,r.k,pc.value?.cons??prepared.pick));
+          return;
+        }
+        if(same&&!$('scrRaid').hidden)fillSide(r);
+        ctx.renderTitle();
+        if(!starting&&same)ctx.toast('방어전 준비 완료. 시작 버튼을 누르면 소모품 값을 내고 출격해요.',2600);
+      }).catch(error=>{
+        sideBusy=preparing=claiming=false;
+        if(!$('scrRaid').hidden)fillSide(r);ctx.renderTitle();
+        console.warn('Defense supply admission',error);
       });
       return;
     }
@@ -606,6 +638,8 @@ export function createRaidView(ctx) {
 
   return {
     renderBand, openSheet, openBarracks, finish, restart,
+    outboundBlocked: () => preparing||claiming,
+    claiming: () => claiming,
     showSheet: () => {
       const r = due();
       if (!r) { ctx.goTitle(); return; }

@@ -1321,6 +1321,33 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 </section>
 
 <noscript><p style="padding:24px">이 게임은 자바스크립트가 필요해요.</p></noscript>
-<script type="module" src="./assets/main.js"></script>
+<section id="bootRecovery" hidden role="alert" style="position:fixed;inset:0;z-index:10000;padding:24px;align-content:center;background:#1c1724;color:#fff">
+  <h1>게임 파일을 불러오는 중 문제가 생겼어요</h1>
+  <p>저장 데이터는 지우지 않았어요. 열려 있는 게임 창을 모두 닫고 다시 열어 주세요.</p>
+  <button class="btn" id="bootRetry" type="button">다시 불러오기</button>
+</section>
+<script type="module">
+  // A v2.107 worker serves network-first HTML. Don't boot newer modules
+  // through that worker while an atomic-shell update is incomplete.
+  const worker = navigator.serviceWorker?.controller;
+  const compatible = !worker || await new Promise(resolve=>{
+    const channel=new MessageChannel();
+    const done=ok=>{clearTimeout(timer);channel.port1.close();resolve(ok);};
+    const timer=setTimeout(()=>done(false),1300);
+    channel.port1.onmessage=e=>done(e.data==='squad-atomic-shell-v1');
+    try { worker.postMessage('squad-shell-protocol',[channel.port2]); } catch { done(false); }
+  });
+  try {
+    if (!compatible) {
+      navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{});
+      throw new Error('Waiting for the matching game cache');
+    }
+    await import('./assets/main.js');
+  } catch(error) {
+    console.warn('Game startup is waiting for matching files.',error);
+    document.querySelector('#bootRecovery').hidden=false;
+    document.querySelector('#bootRetry').onclick=()=>location.reload();
+  }
+</script>
 </body>
 </html>

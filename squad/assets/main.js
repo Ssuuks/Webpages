@@ -9,6 +9,7 @@ import {
 import { createRenderer, RELIC_COL, WTIER } from './render.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
+import { createWakeKeeper } from './platform.js';
 import {
   defaults, UPGRADES, upgCost, totalStars,
   prog, endedCycles, maxCycle, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
@@ -174,7 +175,8 @@ let resultShown = false;
 let terminalRetry = null;  // 확정하지 못한 종료 결과(이 탭이 들고 있다 · 같은 명령 ID로 다시 저장)
 let frameTimes = [];
 let autoLow = false;
-let wake = null;
+const screenWake=createWakeKeeper({request:()=>navigator.wakeLock?.request('screen'),
+  canHold:()=>!document.hidden&&(mode==='play'||mode==='pick')});
 let par = 0;            // 이번 판 별 기준(강화·영웅 반영)
 let run = null;         // 이번 판 정보 { id, L, start, fire, support, hero, mode? } — mode 'endless'면 무한모드(L은 그 구간의 가상 레벨)
 let lastSaveT = 0;      // 마지막 자동 저장(시뮬레이션 시간)
@@ -300,8 +302,7 @@ function currentInput() {
   if (keys.left !== keys.right) { dir = keys.left ? -1 : 1; tx = null; }
   $('touchL').classList.toggle('on', (!!p && !p.drag && p.side < 0) || keys.left);
   $('touchR').classList.toggle('on', (!!p && !p.drag && p.side > 0) || keys.right);
-  const br=brFor(s);
-  return { dir, tx, skill: skillPressed || (data.set.autoSkill && !!br?.facts().hero?.ready) };   // 사람의 자동 발동(뭉치는 싸움 먼저 — 26.1)
+  return { dir, tx, skill: skillPressed }; // Player auto-skill is not enabled until the approved policy lands.
 }
 
 cvs.addEventListener('pointerdown', onDown, { passive: false });
@@ -319,12 +320,12 @@ const SKILL = (e) => e.key === ' ' || e.key === 'ArrowUp' || e.code === 'KeyW' |
 const FINE = typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches;
 window.addEventListener('keydown', (e) => {
   unlock();
-  if (guideHold && mode === 'play') { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); closeGuide(); } return; }   // 안내 멈춤: 확인으로만 넘어간다
+  if (guideHold && mode === 'play') { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); if(!e.repeat)closeGuide(); } return; }   // 안내 멈춤: 확인으로만 넘어간다
   if (mode === 'pick') { pickKey(e); return; }
   if (LEFT(e)) { keys.left = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
   else if (RIGHT(e)) { keys.right = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
-  else if (SKILL(e) && mode === 'play') { pressSkill(); e.preventDefault(); }
-  else if (e.key === 'Escape' || e.code === 'KeyP') {
+  else if (SKILL(e) && mode === 'play') { if(!e.repeat)pressSkill(); e.preventDefault(); }
+  else if ((e.key === 'Escape' || e.code === 'KeyP') && !e.repeat) {
     if (mode === 'play') pause();
     else if (mode === 'pause') resume();
   }
@@ -380,6 +381,7 @@ function armHistory() {
 }
 window.addEventListener('popstate', () => {
   historyArmed = false;
+  if(beginPending||raidView.claiming()){armHistory();return;}
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
   if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
@@ -802,6 +804,10 @@ async function settleSideRaid(how, expected, pick) {
   return { ok: true, ...o, news: newsOf(r) };
 }
 const raidView = createRaidView({
+  prepared: () => app?.game()?.app?.defensePrep ?? null,
+  prepare: (r,pick) => act({type:'defense.prepare',c:r.c,k:r.k,pick}),
+  claim: (r) => act({type:'defense.claim',id:r.id}),
+  canClaim: () => mode==='raid' && !modalOpen() && !app.active(),
   data: () => data, defense: (c) => ownerAct('M03', c), notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
@@ -1324,7 +1330,6 @@ const SETTINGS = [
   { id: 'sound', name: '효과음' },
   { id: 'music', name: '배경 음악' },
   { id: 'vibe', name: '진동' },
-  { id: 'autoSkill', name: '대장 스킬 자동 발동', note: '게이지가 차면 알맞은 때에 알아서 써요' },
   { id: 'shake', name: '화면 흔들림' },
   { id: 'preview', name: '게이트 결과 미리보기', note: '게이트 아래에 지나가면 몇 명이 되는지 보여줘요' },
   { id: 'low', name: '저사양 모드', note: '총구 불꽃과 효과를 줄여요' },
@@ -1690,6 +1695,7 @@ function cardWait(L) {
 
 /* opts.support: 지원 병력. opts.quick: 카드 없이 바로 달린다(다시 도전·처음부터 다시 — 카드 내용은 짧은 알림으로) */
 function startLevel(L, opts = {}) {
+  if (raidView.outboundBlocked()) { toast('방어 출격 준비를 저장 중이에요.', 1800); return; }
   attract = false;
   mode = 'card';
   support = opts.support || 0;
@@ -2240,6 +2246,7 @@ function tryEndless() {
 }
 /* 무한모드 카드 → 출발. opts.quick: 카드 없이 바로(다시 하기) */
 function startEndless(opts = {}) {
+  if (raidView.outboundBlocked()) { toast('방어 출격 준비를 저장 중이에요.', 1800); return; }
   attract = false;
   mode = 'card';
   support = 0;
@@ -2798,7 +2805,7 @@ function markPickSel() {
 }
 /* 글쇠: 1·2·3 바로 고르기, ←/→(↑/↓) 옮기고 Enter·Space로 고르기, Esc는 일시정지. 누르고 있던 글쇠(반복)와 뜬 직후는 무시 */
 function pickKey(e) {
-  if (e.key === 'Escape' || e.code === 'KeyP') { pause(); return; }
+  if (e.key === 'Escape' || e.code === 'KeyP') { if(!e.repeat)pause(); return; }
   if (restOn()) { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) closeRest(); } return; }   // 93절: 정비 보고가 떠 있으면 넘기기만
   if (e.code === 'KeyR' && !e.repeat) { e.preventDefault(); rerollPick(); return; }
   const cards = $('pickList').children;
@@ -2939,31 +2946,37 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
   window.addEventListener('pointercancel', (e) => release(e, false));
 }
 
+let beginPending=false;
 function begin(L) {
-  if(continueSceneRoute())return;
+  if(run?.mode!=='raid' && raidView.outboundBlocked()){toast('방어 출격 준비를 저장 중이에요.',1800);return;}
+  if(beginPending||continueSceneRoute())return;
   const record=run,screen=s;
   if(record?.mode==='raid')record.lineage=app.lineage;
   withRunSettlement(async()=>{
     if(record!==run||screen!==s||!record||!screen)return;
-    if(record.mode!=='raid'){
-      await discardUnusable();
-      if(record!==run||screen!==s)return;
-      if(app.active()){
-        goTitle();
-        toast('이미 저장된 판이 있어요. 먼저 이어 하거나 정산하세요.',3000);
-        return;
+    beginPending=true;
+    try {
+      if(record.mode!=='raid'){
+        await discardUnusable();
+        if(record!==run||screen!==s)return;
+        if(app.active()){
+          goTitle();
+          toast('이미 저장된 판이 있어요. 먼저 이어 하거나 정산하세요.',3000);
+          return;
+        }
       }
-    }
-    if(record.sup){
-      const latest=supplyNow();
-      if(['men','legend','revive','relic','relicFree','cost'].some(k=>latest[k]!==record.sup[k])){
-        goTitle();
-        toast('다른 탭에서 보급품을 살 조건이 바뀌었어요. 함께 출격에서 다시 골라 주세요.',3200);
-        return;
+      if(record.sup){
+        const latest=supplyNow();
+        if(['men','legend','revive','relic','relicFree','cost'].some(k=>latest[k]!==record.sup[k])){
+          goTitle();
+          toast('다른 탭에서 보급품을 살 조건이 바뀌었어요. 함께 출격에서 다시 골라 주세요.',3200);
+          return;
+        }
       }
-    }
-    if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
-    await beginOwned(L);
+      if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
+      await beginOwned(L);
+    }catch(error){console.warn('Sortie admission',error);if(record===run)rejectLaunch();}
+    finally{beginPending=false;}
   });
 }
 /* 출격 승인(A01): 보급품 값 · 마을 하루 · 첫 체크포인트를 run.launch 한 번으로 확정한 뒤에만 판을 움직인다.
@@ -3639,7 +3652,7 @@ function handleEvents(ev) {
       case 'heal': sfx.heal(); break;
       case 'heroReady':
         sfx.ready();
-        if (!data.set.autoSkill && s.hero && HEROES[s.hero.id]) {
+        if (s.hero && HEROES[s.hero.id]) {
           const H = HEROES[s.hero.id];
           tip('heroReady', `${H.skill.name} 준비! ${FINE ? 'Space 키나 ' : ''}아래 가운데 버튼: ${skillText(s)}`);
         }
@@ -4473,18 +4486,8 @@ window.addEventListener('resize', resize);
 })();
 
 /* ---------- 화면 꺼짐 방지 ---------- */
-async function requestWake() {
-  try {
-    if (navigator.wakeLock && !wake) {
-      wake = await navigator.wakeLock.request('screen');
-      wake.addEventListener('release', () => { wake = null; });
-    }
-  } catch { wake = null; }
-}
-function releaseWake() {
-  try { if (wake) wake.release(); } catch { /* 무시 */ }
-  wake = null;
-}
+function requestWake() { void screenWake.request(); }
+function releaseWake() { void screenWake.release(); }
 
 /* ---------- 버튼 ---------- */
 function on(id, fn) { $(id).addEventListener('click', (e) => { unlock(); fn(e); }); }
@@ -4520,6 +4523,7 @@ on('btnSet', () => { sfx.click(); mode = 'set'; renderSet(); show('scrSet'); arm
 for (const b of document.querySelectorAll('[data-back]')) {
   b.addEventListener('click', () => {
     sfx.click();
+    if (raidView.claiming() && b.id==='rdBack') return;
     const to = b.dataset.back;
     if (to === 'pause') { mode = 'pause'; show('scrPause'); return; }
     if (to === 'result') { mode = 'result'; show('scrResult'); return; }
@@ -4535,7 +4539,7 @@ for (const b of document.querySelectorAll('[data-back]')) {
 on('btnPause', () => { sfx.click(); pause(); });   // 3택 1 중에도 눌린다(카드 화면은 카드 밖을 눌러도 가로막지 않는다)
 on('skillBtn', () => pressSkill());
 function pressSkill() {
-  if (mode !== 'play') return;
+  if (mode !== 'play' || skillPressed || guideHold || modalOpen()) return;
   const h = s && s.hero;
   if (h && h.charge < 1 && h.act <= 0) {
     sfx.deny();
