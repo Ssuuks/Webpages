@@ -92,6 +92,7 @@ export function campaignSettlementFacts(result,rewards) {
   }
   const kills=Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count:0),0);
   return Object.freeze({runId:result.runId,kind:result.mode.kind,outcome:result.outcome,level:result.mode.level,cycle:result.mode.cycle,
+    tag:result.mode.tag,grade:result.mode.grade,cause:result.cause,
     troops:result.troops,kills,crateCoins,specials:result.specials.length,unresolved:Object.freeze(unresolved)});
 }
 

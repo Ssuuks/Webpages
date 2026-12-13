@@ -19,6 +19,7 @@ import {createProductBattleContent,productCombos,productContentDescriptions} fro
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView} from './battle/campaign-view.js';
 import {createRaidSession} from './battle/raid-session.js';
+import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
 import { paintedPortrait } from './settlementart.js';
@@ -52,17 +53,11 @@ import {
 const battleContent = await createProductBattleContent();
 const brByScreen = new WeakMap();
 const brFor = st => st && brByScreen.get(st);
-const normalizedSkill = h => h ? {...h,lv:Math.min(10,h.lv),charge:(h.star?0.5:0.35)*100} : null;
 function campaignScreen(level,opt,{id,cycle=1,kind,checkpoint}={}) {
   const screen=newCampaignDisplay(level,opt);
   const br=checkpoint?restoreCampaignSession({content:battleContent,checkpoint}):
     createCampaignSession({content:battleContent,level,runId:id,
-      kind:kind??(cycle===1?'campaign':cycle===2?'learning':'patrol'),biome:biomeOf(level.L).id,
-      bossGap:BOSS_GAP,start:opt.start,fire:opt.fire,hero:normalizedSkill(opt.hero),
-      // Click support is a G02 segment policy, not an E06 combat source.
-        coinSupports:opt.pets??[],
-      supports:(opt.pets??[]).filter(x=>x.id!=='click').map(x=>({...x,lv:Math.min(10,x.lv)})),
-      ammo:opt.ammo?[{id:opt.ammo==='cure'?'execute':opt.ammo}]:[]});
+      biome:biomeOf(level.L).id,bossGap:BOSS_GAP,...campaignLaunchOptions(opt,{cycle,kind})});
   brByScreen.set(screen,br);
   return syncCampaignView(screen,br);
 }

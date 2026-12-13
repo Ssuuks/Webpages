@@ -71,10 +71,11 @@ export function syncCampaignView(screen, session, {events=false}={}) {
   screen.battleBodies=p.bodies;
   screen.battleRadius=p.squad.radius;
   screen.battlePhase=p.boss?.phase??null;
-  if (screen.raid?.facilities) for(const f of screen.raid.facilities) {
-    const live=p.facilities.find(x=>tail(x.def)===f.id);
-    if(live)Object.assign(f,{state:live.state,hp:live.dur,maxHp:live.durMax,contribution:live.contribution});
-  }
+  // Town layout is the prefix; an appended run-only wall is never a town facility.
+  if(screen.raid?.facilities)screen.raid.facilities.forEach((f,index)=>{
+    const live=p.facilities[index];
+    if(live&&tail(live.def)===f.id)Object.assign(f,{state:live.state,hp:live.dur,maxHp:live.durMax,contribution:live.contribution});
+  });
   if (screen.mode==='raid'&&screen.boss) screen.boss.t=(oldBoss?.t??0)+(events&&oldPhase==='arena'?DT:0);
   screen.stats.kills=p.kills;
   const {spPk,kb,down:_,...activity}=p.activity;

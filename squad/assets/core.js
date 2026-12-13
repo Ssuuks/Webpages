@@ -3,7 +3,8 @@ import {PHYS,TRAP3,FOE_BASE,FOE2,WEAPON} from './catalog/combat-tuning.js';
 
 export { TRAP3, WEAPON };
 
-import {resolveFacilityLayout} from './facilities.js';
+import {createCampaignGenerator,campaignLearning} from './mode/campaign.js';
+import {selectRaidRow,selectRaidMix,selectRaidPlan,prepareRaidScreen} from './mode/defense.js';
 import {applyGateOperation} from './battle/gate.js';
 
 import { ROAD, EDGE, SOLDIER_HP, MAX_N, SQUAD_DEPTH, hitHalf, slamZone, R_MAX, radiusWithCap } from "./battle/geometry.js";
@@ -1565,18 +1566,7 @@ const LEARN_FIRST = {
 const CAMP = { kMin: 2 };
 
 /* 회차 c · 레벨 L의 섞기: { k, known(아는 것 { id: true } — null이면 다), teach(이 레벨이 가르치는 길의 것 — 없으면 null) }. 1회차는 null */
-function campOf(L, cycle = 1) {
-  const c = Math.max(1, Math.floor(cycle) || 1);
-  if (c < 2) return null;
-  const l = Math.max(1, Math.floor(L));
-  let k = CAMP.kMin;
-  for (const id in LEARN_FIRST) if (LEARN[id].L <= l) k = Math.max(k, LEARN_FIRST[id]);
-  if (c > 2) return { k, known: null, teach: null };
-  const known = {};
-  for (const id of LEARN_IDS) if (LEARN[id].L <= l) known[id] = true;
-  const t = learnAtLevel(l);
-  return { k, known, teach: t && !LEARN[t].boss ? t : null };
-}
+const campOf=(L,cycle=1)=>campaignLearning(L,cycle,{first:LEARN_FIRST,kMin:CAMP.kMin});
 
 /* 레벨 · 구간에서 길의 것 id가 처음 나오는 자리(z — 없으면 null). 2회차 안내('learn')와 시험이 본다 */
 function learnZ(lv, id) {
@@ -3221,32 +3211,11 @@ export const raidLook = (k) => (raidK(k) >= RAID.n ? 60 : 10 * Math.floor((raidL
 let RAIDT = RAID_TABLE;
 
 /* 행렬 (c, k)의 기본 수비대와 보정 배수. 표에 없는 회차는 표의 마지막 회차 줄 × cycStep^넘친 수, 표가 비면 초안 식 */
-export function raidRow(c0, k0) {
-  const c = Math.max(1, Math.floor(c0) || 1), k = raidK(k0);
-  const T = RAIDT && RAIDT.sim === SIM && RAIDT.rows ? RAIDT.rows : {};
-  if (T[c] && T[c][k]) return T[c][k];
-  let top = 0;
-  for (const key in T) if (+key < c && +key > top && T[key][k]) top = +key;
-  if (top) { const r = T[top][k]; return { ...r, mul: (r.mul || 1) * Math.pow(RAID.cycStep, c - top) }; }
-  return { n: 10 + 4 * (k - 1) + 30 * (c - 1), gun: Math.min(RAID.gunMax, 1 + Math.floor((k - 1) / 2) + 4 * (c - 1)), armor: Math.min(RAID.gunMax, 1 + Math.floor((k - 1) / 2) + 4 * (c - 1)), units: [], mul: 1 };
-}
+export function raidRow(c0,k0){return selectRaidRow(c0,k0,{table:RAIDT,sim:SIM,raid:RAID,raidK});}
 
 /* 행렬 k(회차 c)의 위협 청크 순서. 겹침(9~11)은 앞의 행렬 둘 · 셋을 회차마다 정해진 순서로 섞는다(raidMix) */
-export function raidMix(k0, c = 1) {
-  const k = raidK(k0);
-  const kind = RAID.kinds[k - 1];
-  if (kind !== 'mix') return [kind];
-  return shuffle({ rs: hash(VERSION, 'raidmix', Math.max(1, c | 0), k) }, RAID.kinds.slice(1, 8)).slice(0, RAID.mixOf[k]);
-}
-
-export function raidPlan(k0, c = 1) {
-  const k = raidK(k0);
-  const kinds = raidMix(k, c);
-  if (kinds.length === 1) return RAID.plan[kinds[0]].slice();
-  const out = [];
-  for (let i = 0; out.length < 3; i++) { const pl = RAID.plan[kinds[i % kinds.length]]; out.push(pl[Math.floor(i / kinds.length) % pl.length]); }
-  return out;
-}
+export function raidMix(k0,c=1){return selectRaidMix(k0,c,{raid:RAID,raidK,shuffle,hash,version:VERSION});}
+export function raidPlan(k0,c=1){return selectRaidPlan(k0,c,{raid:RAID,raidK,raidMix});}
 
 function raidWave(lv, p, ng, foes, cap = LEAK_CAP.wave, len = 46) {
   return { len, ng: Math.max(1, ng - capLeak(foes, ng, p, lv.fireE, cap)) };
@@ -3452,122 +3421,7 @@ function buildRaid0(k0, c0, opt) {
 /* 방어전 한 판의 상태. opt: { k, c, n(나가는 병력 — 다친 사람 빼고), gun, armor(공용 장비 단계), units: [{ cls, grade }](다치지 않은 병과 조), lead: { id }(덱의 대장) } */
 /* 단계 6 선택 옵션(STORY.md 7.4 — 없으면 판 그대로): fix(복구 의뢰 판), fire(탄약고 · 탄약 — 화력 +), wall(바리케이드 — 앞의 손실을 먼저 받는 수, 공병조에 더한다),
    lamp(조명등 단계 — 적 · 벽 · 상자 체력 −lamp × 3.5%), medic(의무실 — 의무병 Lv1로 시작), guardN(임시 경비 — 시작 병력 +10%), flare(조명탄 — 우두머리 체력 −15%), armorUp(모래주머니 — 방탄 +) */
-export function newRaid(opt = {}) {
-  const dr=opt.fixedFront===true&&!opt.fix&&Array.isArray(opt.facilities)&&opt.facilities.some(f=>f&&f.level>0);
-  if(dr)opt={...opt,fire:opt.facilityAmmo??0,wall:0,lamp:0,medic:0};
-  const lv = buildRaid(opt.k, opt.c, { fix: !!opt.fix });
-  const F = RAID.fac;
-  const n1 = clamp(Math.floor(Number(opt.n)) || 1, 1, MAX_N);
-  const n = opt.guardN ? Math.min(MAX_N, n1 + Math.max(1, Math.round(n1 * F.guardN))) : n1;
-  const lead = opt.lead && HEROES[opt.lead.id] ? { id: opt.lead.id, lv: RAID.heroLv } : null;
-  const fire = clamp(Math.floor(Number(opt.gun)) || 0, 0, RAID.gunMax) + clamp(Math.floor(Number(opt.fire)) || 0, 0, 5);
-  const s = newGame(lv, { start: n, fire, hero: lead });
-  s.mode = 'raid';
-  s.raid = { k: lv.raid.k, c: lv.raid.c, armor: clamp(Math.floor(Number(opt.armor)) || 0, 0, RAID.gunMax) + clamp(Math.floor(Number(opt.armorUp)) || 0, 0, 5), wall: 0 };
-  if (lv.raid.fix) s.raid.fix = 1;
-  const lamp = clamp(Math.floor(Number(opt.lamp)) || 0, 0, 3);
-  if (lamp) { const m = 1 - F.lamp * lamp; for (const f of s.foes) f.hp = f.max = Math.max(1, Math.round(f.hp * m)); for (const pr of s.props) if (pr.max > 0) pr.hp = pr.max = Math.max(1, Math.round(pr.max * m)); }
-  if (opt.flare) s.bossHp = Math.max(30, Math.round(s.bossHp * (1 - F.flare)));
-  // 병과 조: 병과마다 가장 높은 등급의 조 하나(저격 → 중화기 → 의무 차례로 SP_MAX까지), 공병은 바리케이드
-  const best = {};
-  for (const u of Array.isArray(opt.units) ? opt.units : []) {
-    if (!u || typeof u !== 'object') continue;
-    const gr = clamp(Math.floor(Number(u.grade)) || 1, 1, RAID.spLv.length);
-    if (!(best[u.cls] >= gr)) best[u.cls] = gr;
-  }
-  const spUp = opt.spUp && typeof opt.spUp === 'object' ? opt.spUp : {};   // 망원경 · 예비 탄통: 그 병과 특수병 +1레벨
-  for (const cls of Object.keys(RAID_SP)) if (best[cls] && s.squad.sp.length < SP_MAX) s.squad.sp.push({ id: s.nextId++, k: RAID_SP[cls], cd: 0.6, lv: Math.min(spLvMax(s), RAID.spLv[best[cls] - 1] + (spUp[cls] ? 1 : 0)) });
-  if (opt.medic && !best.medic && s.squad.sp.length < SP_MAX) s.squad.sp.push({ id: s.nextId++, k: 'medic', cd: 0.6, lv: 1 });
-  if (best.engineer) s.raid.wall = Math.max(2, Math.round(n * RAID.wall * best.engineer));
-  const wl = clamp(Math.floor(Number(opt.wall)) || 0, 0, 3);
-  if (wl) s.raid.wall += Math.max(2, Math.round(n * F.wall * wl));
-  if (opt.fixedFront === true && !s.raid.fix) initRaidFront(s, lamp, lv);
-  if(dr)s.raid.facilities=resolveFacilityLayout(opt.facilities);
-  return s;
-}
-
-/* D8: opt-in candidate, stationary world. The legacy raid table remains a
-   comparison baseline, not a measured fixed-front difficulty table. */
-const RAID_FRONT = Object.freeze({ spawnZ: 36, lineZ: -2 });
-
-// D8: all 36 independently verified candidates (Test B, #117 comment 7506558825).
-// Separate from RAID_TABLE: legacy raid/automatic defense must not inherit these.
-const RAID_FRONT_TUNE = Object.freeze({
-  '1:1': Object.freeze({ wave: 1.23, boss: 1.1 }),
-  '1:2': Object.freeze({ wave: 2.2, boss: 1 }),
-  '1:3': Object.freeze({ wave: 2, boss: 1 }),
-  '1:4': Object.freeze({ wave: 1.487, boss: 1 }),
-  '1:5': Object.freeze({ wave: 1.33, boss: 1 }),
-  '1:6': Object.freeze({ wave: 2.2, boss: 1 }),
-  '1:7': Object.freeze({ wave: 0.975, boss: 1 }),
-  '1:8': Object.freeze({ wave: 3.05, boss: 1 }),
-  '1:9': Object.freeze({ wave: 2.288, boss: 1 }),
-  '1:10': Object.freeze({ wave: 1.538, boss: 1 }),
-  '1:11': Object.freeze({ wave: 1.104, boss: 1 }),
-  '1:12': Object.freeze({ wave: 2.288, boss: 1 }),
-  '2:1': Object.freeze({ wave: 1.937, boss: 1 }),
-  '2:2': Object.freeze({ wave: 1.945, boss: 1 }),
-  '2:3': Object.freeze({ wave: 1.45, boss: 1.15 }),
-  '2:4': Object.freeze({ wave: 1.35, boss: 1 }),
-  '2:5': Object.freeze({ wave: 1.276, boss: 1 }),
-  '2:6': Object.freeze({ wave: 1.6, boss: 1 }),
-  '2:7': Object.freeze({ wave: 1.19, boss: 1 }),
-  '2:8': Object.freeze({ wave: 2.218, boss: 1 }),
-  '2:9': Object.freeze({ wave: 2.897, boss: 1 }),
-  '2:10': Object.freeze({ wave: 1.538, boss: 1 }),
-  '2:11': Object.freeze({ wave: 1.246, boss: 1 }),
-  '2:12': Object.freeze({ wave: 2.388, boss: 1 }),
-  '3:1': Object.freeze({ wave: 1.119, boss: 0.65 }),
-  '3:2': Object.freeze({ wave: 1.672, boss: 0.38 }),
-  '3:3': Object.freeze({ wave: 1.116, boss: 1 }),
-  '3:4': Object.freeze({ wave: 1.122, boss: 1 }),
-  '3:5': Object.freeze({ wave: 1.177, boss: 1.3 }),
-  '3:6': Object.freeze({ wave: 1.321, boss: 1 }),
-  '3:7': Object.freeze({ wave: 1.069, boss: 1 }),
-  '3:8': Object.freeze({ wave: 1.785, boss: 1.1 }),
-  '3:9': Object.freeze({ wave: 1.538, boss: 1 }),
-  '3:10': Object.freeze({ wave: 1.538, boss: 1 }),
-  '3:11': Object.freeze({ wave: 1.35, boss: 1 }),
-  '3:12': Object.freeze({ wave: 1.735, boss: 0.7 }),
-});
-
-function raidFrontTuning(c, k) {
-  const key = Math.max(1, Math.floor(c) || 1) + ':' + raidK(k);
-  // Offline raidtable.mjs can supply a candidate via the existing useRaid hook.
-  const override = raidRow(c, k).front;
-  if (override && Number.isFinite(override.wave) && override.wave > 0 &&
-      Number.isFinite(override.boss) && override.boss > 0) return { wave: override.wave, boss: override.boss };
-  return { ...(RAID_FRONT_TUNE[key] || { wave: 1, boss: 1 }) };
-}
-
-function initRaidFront(s, lamp, lv) {
-  const first = Math.min(...lv.foes.map(f => f.z)), last = Math.max(...lv.foes.map(f => f.z));
-  const bossAt = s.arenaZ / s.speed;
-  // Provisional stationary-wave budget, independent of the player's current upgrades.
-  // Preserve the lamp/flare reductions and the old wave composition, not the runner HP budget.
-  const ref = raidRow(s.raid.c, s.raid.k), refD = dps(ref.n, 0, ref.gun);
-  const raw = lv.foes.reduce((n, f) => n + f.hp, 0);
-  const p = Math.min(1, Math.max(0, (ref.n - 10) / 161));
-  const tune = raidFrontTuning(s.raid.c, s.raid.k);
-  const scale = refD * (12 + 18 * p) / Math.max(1, raw) * tune.wave;
-  s.bossHp = Math.max(30, Math.round(s.bossHp * refD * (6 + 2 * p) / lv.bossHp * tune.boss));
-  s.bossRef = ref.n;
-  const pending = s.foes.map((f) => {
-    const at = 0.5 + (f.z - first) / Math.max(1, last - first) * (bossAt - 11);
-    const hp = Math.max(1, Math.round(f.hp * scale));
-    const foe = { ...f, hp, max: hp, z: RAID_FRONT.spawnZ, awake: true, spd: f.kind === 'spit' ? 4 : f.spd + 2 };
-    // Gate thieves have no gate to steal from; retain the enemy as a normal advancing grunt.
-    if (foe.elite === 'thief') { delete foe.elite; delete foe.row; delete foe.ci; foe.spd = FOE_BASE.grunt.spd + 2; }
-    return { at, foe };
-  }).sort((a, b) => a.at - b.at || a.foe.id - b.foe.id);
-  s.raid.front = { pending, bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ, lineZ: RAID_FRONT.lineZ, lamp };
-  s.squad.z = 0;
-  s.squad.vz = 0;
-  s.stopZ = 0;
-  // No travelling gates or road traps. Candidate difficulty requires independent calibration.
-  s.rows = []; s.foes = []; s.props = []; s.saws = []; s.marks = [];
-  delete s.mines; delete s.flames; delete s.rocks; delete s.winds;
-}
+export function newRaid(opt={}){return prepareRaidScreen(opt,{buildRaid,newGame,raid:RAID,raidSp:RAID_SP,spMax:SP_MAX,spLvMax,raidRow,raidK,dps});}
 
 function emit(s, e) { s.ev.push(e); }
 
@@ -3708,45 +3562,8 @@ function foeLeftover(foes, x, R, span, D, vz, qz, sk = 1) {
    레벨마다 기준 봇을 '그 레벨의 기대 강화(EXPECT) + 기대 영웅의 상시 효과'로 돌려 보스 체력·별 기준·지원 병력을 정한다.
    기준 봇이 보정에 실패하면(경기장에 못 가거나 정한 보스를 못 이기면) 다른 시드로 다시 만든다.
    L1~120은 미리 계산한 표(caltable.js)를 쓰고, 그 뒤는 처음 열 때 계산한다. */
-const cache = new Map();
-
-const CAL_FIELDS = ['attempt', 'bare', 'bossHp', 'arrive', 'arriveStrong', 'arriveWeak', 'par', 'calTier', 'helpStart', 'Hstar', 'qa'];
-
-export function prepareLevel(L, cycle = 1) {
-  const key = Math.max(1, Math.floor(L));
-  const c = Math.max(1, Math.floor(cycle) || 1);
-  if (c > 1) return prepareCycle(key, c);
-  if (cache.has(key)) return cache.get(key);
-  const pre = CALT && CALT.sim === SIM && CALT.levels && CALT.levels[key];
-  if (pre) {
-    const lv = buildLevel(key, pre.attempt, !!pre.bare);
-    for (const f of CAL_FIELDS) lv[f] = pre[f];
-    cache.set(key, lv);
-    return lv;
-  }
-  // 표 밖 레벨(게임이 처음 열 때): 배치를 RUNTIME_TRIES번까지만 다시 만든다(휴대폰에서 레벨 시작이 늦지 않게)
-  throw new RangeError("missing campaign level row: "+key);
-}
-
-/* 회차 c(2부터)의 레벨: 회차 표(cyctable.js — 2 · 3 · 4회차)대로. 4회차부터는 회차마다 같은 레벨이라(기대 강화가 최종 상한 30단계 · Lv9에서 멈추고,
-   배치 · 대왕 패턴 순서도 3회차의 것 — buildLevel0 · cycBoss) 4회차 표를 쓴다(CYC_TOP). 72절 전에는 4회차부터 레벨을 처음 열 때 그 자리에서
-   보정했는데, 72절의 회차 배치는 그 빠른 길(배치 검사의 보스 올리기 없음)에서 서 있기 검사를 자주 못 넘어 배치를 거듭 보정했다(휴대폰에서 몇 초).
-   표가 없으면(SIM이 다르면) 예전처럼 그 자리에서 보정한다 — 배치는 cycKeep(4회차부터는 3회차 표의 배치)를 먼저 본다 */
-const CYC_TOP = 4;
-
-function prepareCycle(key, c) {
-  const ck = `${c}:${key}`;
-  if (cache.has(ck)) return cache.get(ck);
-  const T = CYCT && CYCT.sim === SIM && CYCT.cycles && CYCT.cycles[Math.min(c, CYC_TOP)];
-  const pre = T && T.levels && T.levels[key];
-  let lv;
-  if (pre) {
-    lv = buildLevel(key, pre.attempt, !!pre.bare, c);
-    for (const f of CAL_FIELDS) lv[f] = pre[f];
-  } else throw new RangeError("missing campaign cycle row: "+c+":"+key);
-  cache.set(ck, lv);
-  return lv;
-}
+// G01 owns calibrated selection/cache; the public facade preserves shared callers.
+export const prepareLevel=createCampaignGenerator({buildLevel,getCal:()=>CALT,getCycles:()=>CYCT,sim:SIM});
 
 /* 정면에 선 분대의 총알 중 보스에 맞는 몫(퍼짐 ±(반지름+0.3) 중 ±BOSS_HIT 안) */
 const bossHitFrac = (n) => Math.min(1, BOSS_HIT / (radius(n) + 0.3));

@@ -6,14 +6,31 @@ import {projectCampaignStage} from './campaign-session.js';
 import {DT} from '../kernel/contracts.js';
 import {MAX_N} from './geometry.js';
 
+// Terminal-only projection. Index, not definition, distinguishes two barricades.
+export function raidSettlementFacts(result,sources,raid) {
+  if(!result||!['won','lost','aborted'].includes(result.outcome))return null;
+  if(result.facilities.length!==sources.length)throw new TypeError('Raid facility result/layout mismatch');
+  const facilities=Object.freeze(result.facilities.map((f,index)=>{
+    const src=sources[index];if(f.def!==src.def||f.lv!==src.level)throw new TypeError('Raid facility result/source mismatch');
+    return Object.freeze({...f,index,id:src.id,scope:src.scope,broke:f.broke?Object.freeze({...f.broke}):null});
+  }));
+  const kills=Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count:0),0);
+  return Object.freeze({runId:result.runId,kind:result.mode.kind,level:result.mode.level,cycle:result.mode.cycle,k:raid.k,fix:raid.fix,
+    grade:result.mode.grade,outcome:result.outcome,cause:result.cause,troops:result.troops,kills,facilities,
+    townFacilities:Object.freeze(facilities.filter(f=>f.scope==='town')),runOnlyFacilities:Object.freeze(facilities.filter(f=>f.scope==='run-only'))});
+}
+
 export function createRaidSession({content,level,screen,runId,biome,bossGap,armorPerLevel}) {
   const front=screen.raid.front;
   const layout=screen.raid.facilities??[];
   const facilities=layout.map(f=>({def:'bfacility:'+f.id,x:f.x,z:f.z,level:f.level,active:f.active}));
+  const sources=layout.map(f=>({def:'bfacility:'+f.id,id:f.id,level:f.level,scope:'town'}));
+  const raid=Object.freeze({k:screen.raid.k,fix:!!screen.raid.fix});
   // Permanent town barricade stays first for the display/ledger mapping. The
   // equipped engineer owns a separate run-only protection layer.
   if(screen.raid.wall>0){
     facilities.push({def:'bfacility:barricade',x:0,z:-2,level:1,active:true,durability:screen.raid.wall});
+    sources.push({def:'bfacility:barricade',id:'run-wall',level:1,scope:'run-only'});
   }
   const source={...level,rows:screen.rows,props:screen.props,foes:front?
     front.pending.map(w=>({...w.foe,at:w.at})):screen.foes,
@@ -43,7 +60,7 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   }}});
   const equip=b.command({kind:'setMods',add:[{src:'raid:launch',mod:'bmod:ally-saw-special-guard'}]});
   if(!equip.ok)throw new Error('Raid loadout: '+equip.reason);
-  return Object.freeze({view:b.view,facts:b.facts,result:b.result,cues:b.cues,settlementFacts:()=>null,
+  return Object.freeze({view:b.view,facts:b.facts,result:b.result,cues:b.cues,settlementFacts:()=>raidSettlementFacts(b.result(),sources,raid),
     rewardInfo:key=>rewards[key]?Object.freeze({...rewards[key]}):null,
     step(input){
       const f=b.facts();
