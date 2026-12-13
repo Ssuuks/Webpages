@@ -1,0 +1,92 @@
+{
+  "workId": "AP1-A02",
+  "character": "click",
+  "kind": "representative-concept",
+  "baseSha": "bf0e9579b78035bf85695930411036a5e4d0ef26",
+  "sourceCast": {
+    "path": "squad/work/base-remaster/cast/click.md",
+    "blobSha": "790af14acb3a45d8db04cab0f1f111f57deba72f",
+    "commitSha": "781ab37dae2441e385cc0251da252b1cce312c1b"
+  },
+  "styleReferences": [
+    "squad/art-concepts/br-character/penguin/penguin-fullbody-v01.webp",
+    "squad/art-concepts/br-character/cat-base-v02.webp",
+    "squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp"
+  ],
+  "adoption": {
+    "status": "ADOPTED",
+    "date": "2026-12-13",
+    "revision": "v15",
+    "userDecision": "이걸로 가자",
+    "superseded": "v01~v14"
+  },
+  "sourceOriginal": {
+    "libraryFileId": "libfile_1193c39145d481918b40d9f715e46f2d",
+    "filename": "핑크 체크 DJ 클릭의 레트로 패션.png",
+    "url": "https://chatgpt.com/library?file_id=libfile_1193c39145d481918b40d9f715e46f2d&account_id=personal",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "bytes": 2068845,
+    "sha256": "75541bebdce175ad094d4d0a8072d230df5402322602926f18b93b4020eddf38"
+  },
+  "productApplied": false,
+  "visibility": "C1 비등장. C2-P01 종료 후 현실 놀이공원 실제 발견 이전 외형·실루엣·정체·보상 노출 금지. NPC/전투 소유 분리, 올3성 전투 소유 전 히든 비공개, C2-P03 운영 책임 단서 선공개 금지, 지휘관 비식별.",
+  "entries": [
+    {
+      "subjectId": "click",
+      "role": "representative-fullbody",
+      "file": "click-fullbody-v15.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 257764,
+      "sha256": "1014a0eef36994700beb2e04dd411d94c3c1e614aa64a14b9b026f48ca2375cb",
+      "gitBlobSha": "facfec531ad181b52ed192cdace54ed7443f6329"
+    },
+    {
+      "subjectId": "click",
+      "role": "default-dialogue-portrait",
+      "file": "click-portrait-v15.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [
+        "portrait.click.default.neutral"
+      ],
+      "dimensions": [
+        700,
+        660
+      ],
+      "mode": "RGBA",
+      "bytes": 147598,
+      "sha256": "ec7512c13e1c7b86f25c65f8ad4786656fb55fc15c2158bc4e3ef94f5686d2fb",
+      "gitBlobSha": "dd87f9951e5892b8989f505d5b9b2721316d4962",
+      "derivedFrom": "sourceOriginal",
+      "cropXYWH": [
+        165,
+        0,
+        700,
+        660
+      ]
+    }
+  ],
+  "review": {
+    "visual": "v15 사용자 채택. 전신/상반신 실물 검수, 보리·방울·쪽지 비교 및 상징색 차별화.",
+    "technical": "WebP 디코딩·크기·RGBA·SHA-256 및 Git blob SHA 확인. 제품 표시/alpha/anchor/모바일 미검증, REQUESTED 유지."
+  },
+  "pixelFeatures": [
+    "은회색 짧은 단발",
+    "고채도 핫핑크/차콜/아이보리",
+    "큰 헤드폰",
+    "웜톤 피부 및 밝은 미소",
+    "작업 조끼/체크 미니스커트",
+    "레그워머와 플랫폼 슈즈"
+  ]
+}
