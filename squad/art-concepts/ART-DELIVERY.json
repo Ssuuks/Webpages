@@ -200,7 +200,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B01 사용자 v05 대표 전신 채택: squad/art-concepts/br-character/nabi/nabi-fullbody-v05.webp; 기존 squad/art-concepts/br-character/nabi-base-v02.webp 기본 초상 재사용. 민트 그린·분홍 나비 리본·저격총·롱코트. C1-P02 실제 발견 이전 비공개. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C03 V07 대표 전신 채택; V15 사고·위기 예비 참조. 기존 V02 초상 유지. REQUESTED 및 공개/표시 계약 불변."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B01 사용자 v05 대표 전신 채택: squad/art-concepts/br-character/nabi/nabi-fullbody-v05.webp; 기존 squad/art-concepts/br-character/nabi-base-v02.webp 기본 초상 재사용. 민트 그린·분홍 나비 리본·저격총·롱코트. C1-P02 실제 발견 이전 비공개. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C03 최초 V07 대표/V15 위기 예비 참조 기록 이후 사용자 정정: V15 기본 대표 전신 채택, V07은 이전 대표 이력/대안 백업. V02 초상 유지, 이너/목도리 차이는 U02에서 정합 확인. REQUESTED 및 공개/표시 계약 불변."
     },
     {
       "demandId": "demand.portrait.penguin.default.neutral",
