@@ -4,17 +4,23 @@
    판 안(캔버스)에는 글이 없다 — 대화는 판 밖의 DOM 상자에서만 뜬다. */
 import { WHO } from './story.js';
 import { MATES, BIOMES } from './roster.js';
-import { dueScenes, linesOf, markSeen, tapeNoisy, graveChOf, gravesOf, gravesListed, gravesTotal, lastLine, bandOf, cardLine, pastList, rollList, STORY_CYCLES, isSeen } from './chronicle.js';
+import { dueScenes, linesOf, sceneById, tapeNoisy, graveChOf, gravesOf, gravesListed, gravesTotal, lastLine, bandOf, cardLine, pastList, rollList, STORY_CYCLES, isSeen } from './chronicle.js';
 import { maxCycle } from './store.js';
 import { SCENE_ART } from './settlementart.js';
 
 const $ = (id) => document.getElementById(id);
 
 export function createStoryView(ctx) {
-  /* ctx: { data, save, faceEl(id, scale), petFaceEl(id, scale), sfx, open(modeName, screenId), pop() 마을 주민 수 } */
+  /* ctx: { data, scene, faceEl(id, scale), petFaceEl(id, scale), sfx, open(modeName, screenId), pop() 마을 주민 수 }
+     scene(AR-I-A01 · N01 포트): enqueue(where) · next() · start(id) · finish(id, sessionId, read) · active().
+     장면을 보는 순간 N01 start-scene이 '본 것'과 진행 중 장면을 함께 확정하고, 닫을 때 finish가 끝까지 읽음/건너뜀을 확정한다.
+     지난 이야기 다시 보기는 아무것도 저장하지 않는다(재열람은 권위가 없다). */
   const D = () => ctx.data();
   const root = () => $('scrStory');
-  let queue = [];          // 이어서 보여 줄 장면
+  let queue = [];          // 다시 보기로 이어서 보여 줄 장면(저장 없음)
+  let retry = null;        // 저장 거절 시 같은 작업만 다시 시도 (완료 콜백은 보류)
+  let missing = null;      // 표시할 수 없는 장면의 종료가 실패해도 같은 세션으로 재시도
+  let pumping = false;     // N01 확정을 기다리는 중(상자가 아직 안 떴어도 열린 것으로 친다)
   let cur = null;          // 지금 장면 { sc, lines, i, replay, noise }
   let after = null;        // 다 끝난 뒤 이어서 할 일
   let firstRecall = false;
@@ -22,7 +28,7 @@ export function createStoryView(ctx) {
   let full = '';           // 지금 줄의 온전한 글
   let shown = false;       // 지금 줄이 다 나왔나
 
-  const isOpen = () => !root().hidden;
+  const isOpen = () => pumping || !root().hidden;
 
   /* 말하는 사람 얼굴: 얼굴이 있으면 그 그림, 없으면 이름 첫 글자 도장 */
   function faceOf(who, scale) {
@@ -110,7 +116,7 @@ export function createStoryView(ctx) {
     $('storyNext').textContent = '탭해서 닫아요';
   }
   /* 장면을 시작한다 — 보는 순간 '본 것'으로 적는다(건너뛰어도, 닫아도 다시 안 나온다. 지난 이야기에서 다시 본다) */
-  function startScene(sc, replay) {
+  function startScene(sc, replay, sessionId = null, at = 0) {
     const d = D();
     let lines = sc.kind === 'band' ? [] : linesOf(sc, d);
     const ch = graveChOf(sc);
@@ -118,9 +124,8 @@ export function createStoryView(ctx) {
       const names = gravesOf(sc.when.cycle, ch);
       if (names.length) lines = lines.concat([{ who: 'sys', text: `명부에 적혔어요 — ${names.map((g) => g.name || g.note).join(' · ')}`, grave: true }]);
     }
-    cur = { sc, lines, i: 0, replay, noise: sc.kind === 'tape' && tapeNoisy(d, sc.tape) };
+    cur = { sc, lines, i: Math.min(at, Math.max(0, lines.length - 1)), replay, sessionId, read: false, noise: sc.kind === 'tape' && tapeNoisy(d, sc.tape) };
     if (!replay && sc.id === 'prologue' && sc.recall) firstRecall = true;
-    if (!replay && !isSeen(d, sc.id)) { markSeen(d, sc.id); ctx.save(); }
     const art = $('storyIllustration');
     const scene = Object.hasOwn(SCENE_ART, sc.id) ? SCENE_ART[sc.id] : '';
     root().dataset.scene = scene;
@@ -136,34 +141,134 @@ export function createStoryView(ctx) {
     root().hidden = false;
     if (sc.kind === 'band') renderBand(); else renderLine();
   }
-  function nextScene() {
-    if (queue.length) { startScene(queue.shift().sc, queue.replay); return; }
+  /* 지금 장면을 확정하고(끝까지 읽음 · 건너뜀) N01 큐의 다음 실행 가능 장면을 연다. 보류 장면은 건너뛰고 마을로 돌아간다 */
+  // 저장 실패는 닫기/완료가 아니다. 이미 열린 장면은 현재 줄을 유지하고,
+  // enqueue/start 실패에는 같은 이야기 상자에서 다시 시도할 수 있게 한다.
+  function showRetry(fn, keepScene = false) {
+    retry = fn;
+    stopTyping();
+    if (!keepScene) {
+      root().dataset.scene = '';
+      root().classList.remove('story-recall', 'story-tape');
+      $('storyIllustration').hidden = true;
+      $('storyBox').className = 'story-box';
+      $('storyTag').textContent = '이야기 저장';
+      $('storyBand').hidden = true;
+      $('storyLine').hidden = false;
+      $('storyFace').hidden = true;
+      $('storyWho').textContent = '';
+      $('storyText').textContent = '이야기를 저장하지 못했어요. 다시 시도해 주세요.';
+      $('storyDots').textContent = '';
+    } else if (cur && cur.sc.kind !== 'band') {
+      $('storyText').textContent = cur.noise && cur.lines[cur.i].who !== 'sfx' ? scramble(full) : full;
+    }
+    shown = true;
+    $('storySkip').hidden = true;
+    $('storyNext').hidden = false;
+    $('storyNext').textContent = '탭해서 저장 다시 시도';
+    root().hidden = false;
+  }
+  function retryScene() {
+    if (!retry || pumping) return;
+    const fn = retry;
+    retry = null;
+    $('storySkip').hidden = false;
+    fn();
+  }
+  let viewGeneration=0;
+  function resetView() {
+    viewGeneration++;
+    pumping=false;
+    stopTyping();
+    root().hidden=true;
+    cur=null;
+    after=null;
+    missing=null;
+    retry=null;
+    queue=[];
+    firstRecall=false;
+    $('storySkip').hidden=false;
+  }
+  function staleCompletion(r) {
+    if(r.code!=='STALE_SCENE')return false;
+    resetView();
+    ctx.onStale?.();
+    return true;
+  }
+  async function nextScene(read = false, where = null) {
+    if (pumping) return;
+    const done = cur;
+    if (done) done.read = read;
+    if (done?.replay || (!done && queue.replay)) {
+      if (queue.length) { startScene(queue.shift().sc, true); return; }
+      close(); return;
+    }
+    const generation=viewGeneration;
+    pumping = true;
+    stopTyping();
+    root().hidden = true;
+    cur = null;
+    try {
+      if (where) {
+        const r = await ctx.scene.enqueue(where);
+        if(generation!==viewGeneration)return;
+        if (!r.ok) { showRetry(() => nextScene(false, where)); return; }
+      }
+      if (done?.sessionId) {
+        const r = await ctx.scene.finish(done.sc.id, done.sessionId, done.read);
+        if(generation!==viewGeneration||staleCompletion(r))return;
+        if (!r.ok) { cur = done; showRetry(() => nextScene(read), true); return; }
+      }
+      for (let guard = 0; guard < 64; guard++) {
+        if (missing) {
+          const r = await ctx.scene.finish(missing.id, missing.sessionId, false);
+          if(generation!==viewGeneration||staleCompletion(r))return;
+          if (!r.ok) { showRetry(() => nextScene()); return; }
+          missing = null;
+          continue;
+        }
+        const id = ctx.scene.next();
+        if (!id) break;
+        const st = await ctx.scene.start(id);
+        if(generation!==viewGeneration)return;
+        if (!st.ok) { showRetry(() => nextScene()); return; }
+        const sc = sceneById(id);
+        if (!sc) { missing = { id, sessionId: st.sessionId }; continue; }
+        startScene(sc, false, st.sessionId);
+        return;
+      }
+    } finally { if(generation===viewGeneration)pumping = false; }
+    // close() calls the continuation synchronously. Release the lock FIRST,
+    // and don't clear it afterwards: the continuation may open another scene.
     close();
   }
   function close() {
     stopTyping();
     root().hidden = true;
     cur = null;
+    retry = null;
+    $('storySkip').hidden = false;
     const fn = after;
     const arrived = firstRecall;
     after = null;
     firstRecall = false;
-    if (fn) fn();
+    if (!ctx.scene.continue?.(fn) && fn) fn();
     if (arrived) ctx.onFirstRecall?.();
   }
   function advance() {
+    if (retry) { retryScene(); return; }
     if (!cur) return;
     if (!shown && cur.sc.kind !== 'band') { stopTyping(); $('storyText').textContent = cur.noise && cur.lines[cur.i].who !== 'sfx' ? scramble(full) : full; shown = true; $('storyNext').hidden = false; return; }
     ctx.sfx.click();
-    if (cur.sc.kind === 'band' || cur.i >= cur.lines.length - 1) { nextScene(); return; }
+    if (cur.sc.kind === 'band' || cur.i >= cur.lines.length - 1) { nextScene(true); return; }
     cur.i++;
     renderLine();
   }
   /* 건너뛰기: 이 장면을 닫고 다음 장면으로(보상 띠는 건너뛰지 않는다 — 한 장이라 짧다) */
   function skip() {
-    if (!cur) return;
+    if (retry || !cur) return;
     ctx.sfx.click();
-    nextScene();
+    nextScene(false);
   }
 
   /* scenes: SCENES의 항목 목록. done: 다 끝난 뒤. opt.replay: 지난 이야기에서 다시 보기(본 것으로 다시 적지 않는다). 보여 줄 것이 없으면 false */
@@ -173,11 +278,34 @@ export function createStoryView(ctx) {
     queue = scenes.map((sc) => ({ sc }));
     queue.replay = !!opt.replay;
     after = done || null;
+    if (queue.replay) { startScene(queue.shift().sc, true); return true; }
     nextScene();
     return true;
   }
-  /* where에 걸린 장면이 있으면 보여 주고 done을 부른다. 없으면 false(done은 부르지 않는다 — 부르는 쪽이 이어서 한다) */
-  const playWhere = (where, done) => play(dueScenes(D(), where), done);
+  /* where에 걸린 장면이 있으면(새로 걸린 것 · N01 큐에 남은 실행 가능 장면) 보여 주고 done을 부른다.
+     없으면 false(done은 부르지 않는다 — 부르는 쪽이 이어서 한다). 큐에 넣기는 N01 enqueue 한 번으로 확정한다 */
+  function playWhere(where, done) {
+    if (isOpen()) return false;
+    // 새로고침 · 재접속으로 확정된 진행 중 장면이 남아 있으면 그 장면부터 다시 연다(N01은 진행 중 장면이 있으면 다음 장면을 주지 않는다)
+    if (resume(done)) return true;
+    const fresh = dueScenes(D(), where).length > 0;
+    if (!fresh && !ctx.scene.next()) return false;
+    queue = []; queue.replay = false;
+    after = done || null;
+    nextScene(false, fresh ? where : null);
+    return true;
+  }
+  /* 새로고침 · 재접속: 확정된 진행 중 장면이 있으면 그 자리부터 다시 연다(같은 장면 · 같은 세션) */
+  function resume(done) {
+    const a = ctx.scene.active();
+    if (!a || a.replay || isOpen()) return false;
+    const sc = sceneById(a.occurrenceId);
+    if (!sc) return false;
+    queue = []; queue.replay = false;
+    after = done || null;
+    startScene(sc, false, a.sessionId, a.cursor);
+    return true;
+  }
 
   root().addEventListener('click', (e) => { if (e.target.closest('#storySkip')) skip(); else advance(); });
   document.addEventListener('keydown', (e) => {
@@ -273,7 +401,7 @@ export function createStoryView(ctx) {
   $('rollTab2').addEventListener('click', () => { ctx.sfx.click(); rollCycle = 2; renderRoll(); });
 
   return {
-    isOpen, skip, openPast, openRoll, play,
+    isOpen, skip, openPast, openRoll, play, resume, playWhere, resetView,
     playFirst: (done) => playWhere({ kind: 'first' }, done),
     playCard: (cycle, L, done) => playWhere({ kind: 'card', cycle, L }, done),
     playAfter: (done) => playWhere({ kind: 'after' }, done),

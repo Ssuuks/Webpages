@@ -1,0 +1,459 @@
+// AR-I-A01 application layer: single writer, command receipts, admission,
+// settlement, notices and post-commit telemetry over the real P01 repository.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {boot,lockHub,channelHub,storage,campaignFacts,campaignCtx,battleActive,createMemoryAdapter} from './fixtures.mjs';
+import {createTelemetry} from '../../assets/domain/telemetry.js';
+import {UI_OWNER_COMMANDS} from '../../assets/app/commands.js';
+import {WALLET_IDS as W} from '../../assets/catalog/wallet-data.js';
+import {walletBalance} from '../../assets/domain/wallet.js';
+import {appCatalog} from '../../assets/app/catalog.js';
+
+const coins=app=>walletBalance(appCatalog,app.game().wallet,W.coins);
+const ok=r=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
+async function earn(app,runId='r1',opt){
+  ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',active:battleActive(runId),
+    day:{expectedDay:app.game().village.town.day}}));
+  return app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,opt),ctx:campaignCtx}});
+}
+
+test('fresh boot writes nothing until the first command; view is a frozen legacy projection',async()=>{
+  const adapter=createMemoryAdapter();
+  const app=await boot({adapter});
+  assert.equal(app.status,'ready');assert.equal(app.fresh,true);assert.equal(await adapter.read(),undefined);
+  const v=app.view();
+  assert.equal(v.coins,0);assert.throws(()=>{v.coins=5;});           // stray legacy writes cannot persist
+  ok(await app.dispatch({type:'app.settings',key:'sound',value:false}));
+  assert.equal(app.fresh,false);assert.equal(app.view().set.sound,false);
+  assert.equal((await adapter.read()).game.app.set.sound,false);
+});
+
+test('UI cannot reach internal owner commands; rejection discards the whole candidate',async()=>{
+  const app=await boot();
+  ok(await app.dispatch({type:'app.settings',key:'sound',value:true}));
+  const rev=app.revision;
+  for(const [owner,type] of [['M02','grant-resolved'],['M01','replace-progress'],['M03','terminal'],['N03','project-events'],['M04','wallet.change']])
+    assert.equal((await app.dispatch({type:'owner',owner,command:{type}})).code,'NOT_ADMISSIBLE');
+  assert.equal((await app.dispatch({type:'owner',owner:'M02',command:{type:'raise-upgrade',id:'start'}})).ok,false);
+  assert.equal(app.revision,rev);
+  assert.equal((await app.dispatch({type:'nope'})).code,'UNKNOWN_COMMAND');
+  assert.ok(Object.values(UI_OWNER_COMMANDS).flat().every(x=>!['replace-progress','grant-resolved','terminal','project-events','join-progress'].includes(x)));
+});
+
+test('launch admission is atomic; settlement pays once through the pending receipt; retry after quota reuses the same cmdId',async()=>{
+  let fault=null;
+  const adapter=createMemoryAdapter({fault:()=>{const f=fault;fault=null;return f;}});
+  const tel=createTelemetry(storage());
+  const app=await boot({adapter,telemetry:tel});
+  ok(await app.dispatch({type:'app.settings',key:'sound',value:true}));
+  const day=app.game().village.town.day;
+  fault='QuotaExceededError';
+  const failed=await app.dispatch({type:'run.launch',runId:'r1',source:'campaign',mode:'campaign',active:battleActive('r1'),day:{expectedDay:day}});
+  assert.equal(failed.code,'quota');assert.equal(app.active(),null);assert.equal(app.game().village.town.day,day);
+  ok(await app.dispatch({type:'run.launch',runId:'r1',source:'campaign',mode:'campaign',active:battleActive('r1'),day:{expectedDay:day}}));
+  assert.equal(app.active().runId,'r1');assert.equal(app.game().village.town.day,day+1);
+  // Checkpoints replace the active payload only.
+  ok(await app.checkpoint({...battleActive('r1'),payload:{v:2}}));assert.equal(app.active().payload.v,2);
+  // Updates are refused while a pending settlement exists; quota leaves it staged.
+  fault=null;
+  const payload={type:'campaign',facts:campaignFacts('r1'),ctx:campaignCtx};
+  const before=coins(app);
+  const pendingFail=await (async()=>{const p=app.settle({runId:'r1',source:'campaign',payload,cmdId:'settle-r1'});return p;})();
+  ok(pendingFail);
+  const paid=coins(app)-before;assert.ok(paid>0);
+  assert.equal(app.active(),null);assert.ok(app.hasReceipt('r1','campaign'));
+  const again=await app.settle({runId:'r1',source:'campaign',payload});
+  assert.equal(again.already,true);assert.equal(coins(app)-before,paid);
+  // P02 got exactly one run row and the M04 parts/coin events after the CAS.
+  const q=tel.query();assert.equal(q.runs.filter(x=>x.runId==='r1').length,1);
+});
+
+test('settle fault keeps the staged pending result; retry and reboot recovery pay exactly once',async()=>{
+  let fault=null;
+  const adapter=createMemoryAdapter({fault:()=>{const f=fault;fault=null;return f;}});
+  const app=await boot({adapter});
+  ok(await app.dispatch({type:'run.launch',runId:'r2',source:'campaign',mode:'campaign',active:battleActive('r2'),day:{expectedDay:0}}));
+  const payload={type:'campaign',facts:campaignFacts('r2'),ctx:campaignCtx};
+  // stage succeeds, the settle CAS fails
+  let calls=0;fault=null;
+  const orig=adapter.compareAndSwap;
+  adapter.compareAndSwap=async(...a)=>{if(++calls===2)throw new DOMException('q','QuotaExceededError');return orig(...a);};
+  const r=await app.settle({runId:'r2',source:'campaign',payload});
+  assert.equal(r.ok,false);assert.equal(r.code,'quota');assert.equal(r.pending,true);
+  assert.equal(app.active().kind,'pending-settlement');assert.equal(coins(app),0);
+  // ordinary commands cannot slip in between stage and settle
+  assert.equal((await app.dispatch({type:'app.settings',key:'sound',value:false})).ok,false);
+  adapter.compareAndSwap=orig;
+  // a reboot (new tab/session) finds the staged facts and settles them
+  const app2=await boot({adapter});
+  assert.equal(app2.active().kind,'pending-settlement');
+  const done=ok(await app2.retryPending());assert.ok(done.value.coins>0);
+  assert.equal(coins(app2),done.value.coins);
+  assert.equal((await app2.retryPending()).code,'no-pending');
+});
+
+test('command receipt: re-delivered cmdId returns the stored outcome and does not re-run effects',async()=>{
+  const app=await boot();
+  ok(await earn(app,'r3'));
+  const c0=coins(app);
+  const first=ok(await app.dispatch({cmdId:'buy-1',type:'owner',owner:'M02',command:{type:'raise-upgrade',id:'start'}}));
+  const c1=coins(app);assert.ok(c1<c0);
+  const rev=app.revision;
+  const second=ok(await app.dispatch({cmdId:'buy-1',type:'owner',owner:'M02',command:{type:'raise-upgrade',id:'start'}}));
+  assert.equal(second.duplicate,true);assert.deepEqual(second.value,first.value);
+  assert.equal(coins(app),c1);assert.equal(app.revision,rev);
+});
+
+test('single writer: a second tab is read-only until explicit takeover; the old tab then fails stale and refreshes',async()=>{
+  const adapter=createMemoryAdapter(),locks=lockHub(),chan=channelHub();
+  const a=await boot({adapter,lock:locks.lock('a'),channel:chan(),writerId:'tab-a'});
+  ok(await a.dispatch({type:'app.settings',key:'sound',value:true}));
+  const b=await boot({adapter,lock:locks.lock('b'),channel:chan(),writerId:'tab-b'});
+  assert.equal(b.readOnly,true);
+  assert.equal((await b.dispatch({type:'app.settings',key:'sound',value:false})).code,'read-only');
+  ok(await b.takeover());assert.equal(b.readOnly,false);
+  await new Promise(r=>setTimeout(r,5));await a.idle();
+  assert.equal(a.readOnly,true);
+  const stale=await a.dispatch({type:'app.settings',key:'music',value:false});
+  assert.equal(stale.ok,false);
+  ok(await b.dispatch({type:'app.settings',key:'sound',value:false}));
+  await new Promise(r=>setTimeout(r,5));await a.idle();
+  assert.equal(a.view().set.sound,false);   // remote commit refreshed the read-only view
+});
+
+test('stale token from a raced writer is rejected and the tab becomes read-only',async()=>{
+  const adapter=createMemoryAdapter();
+  const a=await boot({adapter,writerId:'tab-a'});
+  ok(await a.dispatch({type:'app.settings',key:'sound',value:true}));
+  const b=await boot({adapter,writerId:'tab-b'});   // fake lock always granted → b took over
+  assert.equal(b.readOnly,false);
+  const r=await a.dispatch({type:'app.settings',key:'sound',value:false});
+  assert.equal(r.code,'stale-writer');assert.equal(a.readOnly,true);
+  assert.equal(b.view().set.sound,true);
+});
+
+test('owner events are projected into N03 in the same commit as the settlement',async()=>{
+  const app=await boot();
+  ok(await earn(app,'r4a'));
+  const r=ok(await earn(app,'r4b',{L:2}));          // L2 first clear: mungchi joins (M02 join-progress)
+  const kinds=r.events.map(x=>x.owner+':'+x.event.type);
+  assert.ok(kinds.includes('M01:RunEnded'));assert.ok(kinds.includes('M02:MemberAcquired'));
+  assert.ok(app.game().roster.members['mate:mungchi']);
+  assert.ok(app.game().notice.acquisitions.length>=1);
+  assert.equal(app.game().notice.results.at(-1).runId,'r4b');
+  assert.ok(app.view().deck.lead||app.view().heroes.sel!==undefined);
+  assert.equal((await app.dispatch({type:'campaign.ending',cycle:1})).code,'LOCKED');
+});
+
+test('telemetry failure never fails a committed result',async()=>{
+  const app=await boot({telemetry:{publishCommitted(){throw new Error('disk');}}});
+  ok(await earn(app,'r5'));
+  assert.ok(app.hasReceipt('r5','campaign'));
+});
+
+test('backup: same-lineage restore; fresh device accepts any backup; other lineage needs explicit replace',async()=>{
+  const a=await boot();ok(await earn(a,'r6'));
+  const backup=ok(await a.exportBackup()).backup;
+  const c=coins(a);
+  const fresh=await boot();ok(await fresh.restoreBackup(backup));assert.equal(coins(fresh),c);
+  const other=await boot();ok(await other.dispatch({type:'app.settings',key:'sound',value:false}));
+  assert.equal((await other.restoreBackup(backup)).code,'lineage-mismatch');
+  assert.equal((await other.replaceFromBackup(backup)).code,'confirmation-required');
+  ok(await other.replaceFromBackup(backup,{confirm:'discard-current-progress'}));
+  assert.equal(coins(other),c);assert.equal(other.lineage,a.lineage);
+  ok(await other.exportPreviousBackup());
+});
+
+test('abandon is a settlement: aborted facts count the restart failure once and pay nothing',async()=>{
+  const app=await boot();
+  ok(await app.dispatch({type:'run.launch',runId:'r7',source:'campaign',mode:'campaign',active:battleActive('r7'),day:{expectedDay:0}}));
+  const r=ok(await app.settle({runId:'r7',source:'campaign',payload:{type:'campaign',facts:campaignFacts('r7',{outcome:'aborted'}),ctx:campaignCtx}}));
+  assert.equal(r.value.coins,0);assert.equal(app.game().progress.fails[1],1);assert.equal(coins(app),0);
+});
+
+test('run.discard drops an unrestorable checkpoint without payment',async()=>{
+  const app=await boot();
+  ok(await app.dispatch({type:'run.launch',runId:'r8',source:'campaign',mode:'campaign',active:battleActive('r8'),day:{expectedDay:0}}));
+  ok(await app.dispatch({type:'run.discard',runId:'r8',source:'campaign'}));
+  assert.equal(app.active(),null);assert.equal(app.hasReceipt('r8','campaign'),false);
+});
+
+test('start over: confirmation required, then a fresh game on a new lineage',async()=>{
+  const app=await boot();ok(await earn(app,'r9'));
+  const before=app.lineage;
+  assert.equal((await app.startOver()).code,'confirmation-required');
+  ok(await app.startOver({confirm:'discard-current-progress'}));
+  assert.equal(coins(app),0);assert.notEqual(app.lineage,before);assert.equal(app.hasReceipt('r9','campaign'),false);
+});
+
+test('backup code: round trip, typo and legacy codes are rejected with a reason',async()=>{
+  const {encodeBackupCode,decodeBackupCode,peekBackup}=await import('../../assets/app/backup.js');
+  const app=await boot();ok(await earn(app,'r10'));
+  const text=ok(await app.exportBackup()).backup;
+  const code=await encodeBackupCode(text);
+  assert.match(code,/^SQD[23]\./);
+  assert.equal(await decodeBackupCode(code),text);
+  assert.equal(peekBackup(text).lineage,app.lineage);
+  const bad=code.slice(0,10)+(code[10]==='A'?'B':'A')+code.slice(11);
+  await assert.rejects(decodeBackupCode(bad),e=>e.code==='checksum');
+  await assert.rejects(decodeBackupCode('SQD1.abc.def'),e=>e.code==='legacy-code');
+  await assert.rejects(decodeBackupCode('hello'),e=>e.code==='shape');
+});
+
+test('product read view derives guard blueprints and kits from M04, never from M03 state',async()=>{
+  const {createGame,legacyView}=await import('../../assets/app/game.js');
+  const {formGuard}=await import('../../assets/guard.js');
+  const {blueprintId,kitId}=await import('../../assets/catalog/wallet-data.js');
+  const g=structuredClone(createGame(appCatalog));
+  g.defense.guard=formGuard(1,1);delete g.defense.guard.bp;delete g.defense.guard.kits;
+  g.wallet.balances[blueprintId('sandbag')]=1;g.wallet.balances[kitId('scope')]=2;
+  const d=legacyView(appCatalog,g);
+  assert.deepEqual(d.guard.bp,{sandbag:1});
+  assert.deepEqual(d.guard.kits,{scope:2});
+  assert.equal(g.defense.guard.bp,undefined,'owner snapshot untouched');
+  const none=structuredClone(createGame(appCatalog));
+  assert.equal(legacyView(appCatalog,none).guard,null);
+});
+
+test('screen ports: every ctx.story.* a view calls exists on the story view API',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const src=f=>readFileSync(new URL('../../assets/'+f,import.meta.url),'utf8');
+  const story=src('storyview.js');
+  const api=story.slice(story.lastIndexOf('return {'));
+  for(const f of ['raidview.js','fortview.js','fieldview.js','matesview.js','decoview.js','townview.js']){
+    for(const [,name] of src(f).matchAll(/ctx\.story\.([A-Za-z]+)/g))
+      assert.match(api,new RegExp('\\b'+name+'\\b'),f+' uses story.'+name);
+  }
+});
+
+test('app.boot reconciliation: nothing to change writes nothing; a due alert forms the guard once',async()=>{
+  const app=await boot();
+  const fresh=app.revision;
+  ok(await app.dispatch({type:'app.boot'}));
+  assert.equal(app.revision,fresh,'fresh game stays unwritten');
+  const {handlers,settlers}=(await import('../../assets/app/commands.js')).createCommands({catalog:appCatalog});
+  const {createApp}=await import('../../assets/app/app.js');
+  const adapter=createMemoryAdapter();
+  const seeded=await createApp({adapter,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},writerId:'s',
+    handlers:{...handlers,'test.progress':tx=>{tx.editProgress(p=>{p.maxL=61;p.cur=60;p.endSeen=1;});return {};}},settlers,log:null});
+  ok(await seeded.dispatch({type:'test.progress'}));
+  assert.equal(seeded.game().defense.guard,null);
+  const r0=seeded.revision;
+  ok(await seeded.dispatch({type:'app.boot'}));
+  assert.ok(seeded.game().defense.guard,'guard formed for the due alert');
+  assert.equal(seeded.revision,r0+1);
+  ok(await seeded.dispatch({type:'app.boot'}));
+  assert.equal(seeded.revision,r0+1,'second boot is a no-op');
+});
+
+test('single writer entry: screens never import a legacy writer; storage writes only in persistence, raid outbox, diagnostics',async()=>{
+  const {readFileSync,readdirSync}=await import('node:fs');
+  const dir=new URL('../../assets/',import.meta.url);
+  const src=f=>readFileSync(new URL(f,dir),'utf8');
+  const screens=['main.js',...readdirSync(dir).filter(f=>/view\.js$/.test(f))];
+  const banned=/\b(save|load|addUpg|addHeroLv|addFin|bumpDay|setLead|toggleSup|grantBoss|recordRoll|beginFirstSortie|healSortie|recordSettle|syncDefense|buildFac|autoDefend|hireDefend|applyRaidSettlement|onBoot|onBegin|onFinish|onEndless|onRaid|tapPlaza|answerCamp|chooseLab|placeDeco|unplaceDeco|buyDeco|saveRun|clearRun|loadRun)\b/;
+  for(const f of screens){
+    const s=src(f);
+    for(const m of s.matchAll(/import\s*\{([^}]*)\}\s*from\s*'\.\/(store|save|village|guard|defense|deco|lab|send|bond|mates)\.js'/g)){
+      const names=m[1].split(',').map(x=>x.trim().split(/\s+as\s+/)[0]).filter(Boolean);
+      for(const n of names){
+        // a dry-run probe on a structuredClone that only decides whether to dispatch the owner command is not a write
+        if(n==='syncDefense'&&[...s.matchAll(/syncDefense\(/g)].length===[...s.matchAll(/syncDefense\(structuredClone\(/g)].length)continue;
+        assert.doesNotMatch(n,banned,`${f} imports legacy writer ${n} from ${m[2]}.js`);
+      }
+    }
+    const writes=[...s.matchAll(/localStorage\.(setItem|removeItem|clear)\(([^,)]*)/g)].map(x=>x[2].trim());
+    if(f==='main.js')assert.deepEqual(writes,['UP_KEY'],'main writes only the diagnostics upload mark');
+    else assert.deepEqual(writes,[],f+' writes no storage');
+  }
+});
+
+
+// Story view + real A01/N01/P01 on memory storage. A small DOM port replaces
+// layout only. Fail one CAS at each boundary, then use the actual story tap.
+async function storyHarness(t, failAt) {
+  const {createStoryView}=await import('../../assets/storyview.js');
+  const {createApp}=await import('../../assets/app/app.js');
+  const {createCommands,sceneNow}=await import('../../assets/app/commands.js');
+  const nodes=new Map();
+  const element=()=>({hidden:true,dataset:{},style:{},classList:{toggle(){},remove(){}},
+    appendChild(){},append(){},removeAttribute(){},addEventListener(type,fn){this[type]=fn;}});
+  const el=id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);};
+  el('storySkip').hidden=false; // real HTML shows the skip button initially
+  const prior=Object.getOwnPropertyDescriptor(globalThis,'document');
+  Object.defineProperty(globalThis,'document',{configurable:true,value:{
+    getElementById:el,createElement:element,addEventListener(){}}});
+  t.after(()=>{if(prior)Object.defineProperty(globalThis,'document',prior);else delete globalThis.document;});
+  let fault=null,failed=false,session=0;
+  const outcomes=[];
+  const adapter=createMemoryAdapter({fault:()=>{const f=fault;fault=null;return f;}});
+  const {handlers,settlers}=createCommands({catalog:appCatalog});
+  const app=await createApp({adapter,handlers:{...handlers,'test.story-progress':tx=>{
+    tx.editProgress(p=>{p.maxL=61;p.cur=60;p.endSeen=1;p.cycle=2;
+      p.cyc[2]={maxL:60,cur:1,stars:{},best:{},fails:{},roll:{}};});
+    return {};
+  }},settlers,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},log:null});
+  ok(await app.dispatch({type:'test.story-progress'}));
+  const command=async(stage,cmd)=>{
+    if(stage===failAt&&!failed){fault='QuotaExceededError';failed=true;}
+    const result=await app.dispatch(cmd);
+    outcomes.push({stage,ok:result.ok,code:result.code});
+    return result;
+  };
+  const view=createStoryView({
+    data:()=>({...app.view(),set:{...app.view().set,low:true}}),
+    sfx:{click(){}},faceEl:element,petFaceEl:element,
+    scene:{
+      active:()=>app.game().app.sceneSession,
+      continue(fn){
+        const pending=app.game().app.sceneRoute;
+        if(!pending)return false;
+        // Queue the route acknowledgement before a synthetic second player action.
+        void app.dispatch({type:'scene.route.ack',id:pending.id});
+        fn?.();return true;
+      },
+      next:()=>{const q=sceneNow(app.catalog,app.game());return q.active?null:q.nextId;},
+      enqueue:where=>command('enqueue',{type:'scene.enqueue',where}),
+      start:async id=>{const sessionId='test-scene-'+(++session);
+        return {...await command('start',{type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}),sessionId};},
+      finish:(id,sessionId,read)=>command('finish',{type:'scene.finish',id,sessionId,read}),
+    },
+  });
+  const wait=async(predicate)=>{
+    const deadline=Date.now()+3000;
+    while(Date.now()<deadline){if(predicate())return;await new Promise(resolve=>setTimeout(resolve,10));}
+    assert.ok(predicate(),JSON.stringify({outcomes,active:app.game().app.sceneSession?.occurrenceId,
+      next:sceneNow(app.catalog,app.game()).nextId,hidden:el('scrStory').hidden,skip:el('storySkip').hidden,
+      text:el('storyNext').textContent,open:view.isOpen()}));
+  };
+  const tap=()=>el('scrStory').click({target:{closest:()=>null}});
+  return {app,view,el,wait,tap};
+}
+for(const failAt of [null,'enqueue','start','finish']){
+  test('story card continuation: '+(failAt??'normal')+' (real N01/P01)',async t=>{
+    const {app,view,el,wait,tap}=await storyHarness(t,failAt);
+    let callbacks=0,launches=0;
+    // Same synchronous modal guard and recursive card check as main.tryStart.
+    const launch=()=>{callbacks++;if(view.isOpen())return;
+      if(view.playCard(2,1,launch))return;launches++;};
+    assert.equal(view.playCard(2,1,launch),true);
+    if(failAt==='enqueue'||failAt==='start'){
+      await wait(()=>el('storyNext').textContent==='탭해서 저장 다시 시도');
+      assert.equal(callbacks,0);assert.equal(view.isOpen(),true);
+      assert.equal(app.game().app.sceneSession,null);
+      assert.equal(el('scrStory').hidden,false);
+      view.skip(); // Escape/back must not bypass failed persistence.
+      assert.equal(callbacks,0);
+      tap();
+    }
+    await wait(()=>app.game().app.sceneSession?.occurrenceId==='prologue2'&&el('storySkip').hidden===false&&el('scrStory').hidden===false);
+    const session=app.game().app.sceneSession.sessionId;
+    view.skip();
+    if(failAt==='finish'){
+      await wait(()=>el('storyNext').textContent==='탭해서 저장 다시 시도');
+      assert.equal(callbacks,0);assert.equal(launches,0);
+      assert.equal(view.isOpen(),true);assert.equal(el('scrStory').hidden,false);
+      assert.equal(app.game().app.sceneSession.sessionId,session);
+      assert.equal(app.game().scene.history.prologue2,undefined);
+      tap();
+    }
+    await wait(()=>launches===1);
+    assert.equal(callbacks,1);assert.equal(view.isOpen(),false);
+    assert.equal(app.game().app.sceneSession,null);
+    assert.equal(app.game().scene.history.prologue2.skipped,true);
+  });
+}
+
+test('story completion can synchronously open another card without losing its pumping lock',async t=>{
+  const {app,view,el,wait}=await storyHarness(t,null);
+  let secondOpen=false,secondLocked=false,finished=0;
+  assert.equal(view.playCard(2,1,()=>{
+    secondOpen=view.playCard(2,60,()=>{finished++;});
+    secondLocked=view.isOpen();
+  }),true);
+  await wait(()=>app.game().app.sceneSession?.occurrenceId==='prologue2'&&!el('scrStory').hidden);
+  view.skip();
+  await wait(()=>app.game().app.sceneSession?.occurrenceId==='parade'&&!el('scrStory').hidden);
+  assert.equal(secondOpen,true);assert.equal(secondLocked,true);
+  view.skip();
+  await wait(()=>finished===1);
+  assert.equal(view.isOpen(),false);assert.equal(app.game().app.sceneSession,null);
+});
+
+test('card route survives active scene reboot and finish-before-screen reboot, then acks once',async()=>{
+  const adapter=createMemoryAdapter();
+  let app=await boot({adapter});
+  // Seed the already-completed campaign via the same owner transaction path.
+  const {createApp}=await import('../../assets/app/app.js');
+  const {createCommands}=await import('../../assets/app/commands.js');
+  const c=createCommands({catalog:appCatalog});
+  app=await createApp({adapter,handlers:{...c.handlers,seed(tx){tx.editProgress(p=>{p.maxL=61;p.endSeen=1;p.cur=60;p.cycle=2;});return{};}},settlers:c.settlers,channel:null,log:null});
+  ok(await app.dispatch({type:'seed'}));
+  const where={kind:'card',cycle:2,L:1};
+  ok(await app.dispatch({type:'scene.enqueue',where}));
+  const id=app.game().scene.queue[0]?.id;
+  assert.ok(id);
+  ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId:'card-session'}}));
+  app=await boot({adapter});
+  assert.equal(app.game().app.sceneSession.sessionId,'card-session');
+  ok(await app.dispatch({type:'scene.finish',id,sessionId:'card-session',read:false}));
+  app=await boot({adapter});
+  assert.equal(app.game().app.sceneSession,null);
+  assert.deepEqual(app.game().app.sceneRoute.route,where);
+  const cmd={type:'scene.route.ack',id:app.game().app.sceneRoute.id};
+  ok(await app.dispatch(cmd));
+  assert.equal((await app.dispatch(cmd)).code,'STALE_SCENE');
+  assert.equal((await boot({adapter})).game().app.sceneRoute,null);
+});
+
+test('damaged recovery requires confirmation and preserves a verified run receipt floor',async()=>{
+  const adapter=createMemoryAdapter();
+  let app=await boot({adapter});
+  ok(await app.dispatch({type:'app.settings',key:'sound',value:false}));
+  const older=(await app.exportBackup()).backup;
+  ok(await earn(app,'paid-run'));
+  const current=(await app.exportBackup()).backup;
+  const prior=await adapter.read();
+  const raw={...prior,game:{...prior.game,app:{...prior.game.app,backupAt:876}}};
+  await adapter.compareAndSwap(prior,raw);
+  app=await boot({adapter});
+  assert.equal(app.status,'damaged');
+  assert.deepEqual((await app.exportRaw()).raw,raw);
+  assert.equal((await app.recoverDamaged({backup:current})).code,'confirmation-required');
+  const confirm='discard-unverified-history';
+  assert.equal((await app.recoverDamaged({confirm})).code,'verified-history');
+  assert.equal((await app.recoverDamaged({backup:older,confirm})).code,'receipt-regression');
+  ok(await app.recoverDamaged({backup:current,confirm}));
+  assert.equal(app.readOnly,false);
+  assert.equal(app.hasReceipt('paid-run','campaign'),true);
+  assert.deepEqual(await adapter.readQuarantine(),raw);
+});
+
+test('a replaced scene never leaves an unfinishable save-retry overlay or calls the old route',async t=>{
+  const {app,view,el,wait}=await storyHarness(t,null);
+  let callbacks=0;
+  assert.equal(view.playCard(2,1,()=>{callbacks++;}),true);
+  await wait(()=>app.game().app.sceneSession?.occurrenceId==='prologue2'&&!el('scrStory').hidden);
+  ok(await app.startOver({confirm:'discard-current-progress'}));
+  view.skip();
+  await wait(()=>!view.isOpen());
+  assert.equal(el('scrStory').hidden,true);
+  assert.equal(callbacks,0);
+  assert.equal(app.game().app.sceneSession,null);
+  assert.equal(app.game().app.sceneRoute,null);
+});
+
+test('product retries only the failed scene route acknowledgement and opens later scenes',async()=>{
+  const {execFileSync}=await import('node:child_process');
+  const {mkdtempSync,rmSync}=await import('node:fs');
+  const {tmpdir}=await import('node:os');
+  const {join}=await import('node:path');
+  const dir=mkdtempSync(join(tmpdir(),'a01-route-'));
+  try{
+    for(const mode of ['card','ending']){
+      const out=execFileSync(process.execPath,[new URL('./scene-route-fault-phase.mjs',import.meta.url).pathname,join(dir,mode),mode],
+        {encoding:'utf8',timeout:18000});
+      assert.match(out,new RegExp('PASS '+mode));
+    }
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});

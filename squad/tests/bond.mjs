@@ -170,12 +170,18 @@ test('글: 동료 아홉의 단계 · 광장 대사 조건이 유효하고 화�
 
 test('연결: main.js가 마을 흐름을 부르고 새 모듈을 내보낸다', () => {
   const main = SRC('main.js');
-  assert.ok((main.match(/onBoot\(data\)/g) || []).length >= 2);
-  assert.match(main, /onBegin\(data, run\)/);
-  assert.match(main, /onFinish\(data, \{/);
-  assert.match(main, /onEndless\(data, \{/);
+  // AR-I-A01: main no longer calls the village writers. Boot = app.boot (M05 boot-village), sortie day = run.launch
+  // (M05 advance-day), campaign/endless finish = settlement M05 steps, news = N03 ack-news.
+  const cmds = SRC('app/commands.js'), settle = SRC('domain/settlement.js');
+  assert.match(main, /type: 'app\.boot'/);
+  assert.match(cmds, /tx\.run\('M05',\{type:'boot-village'\}/);
+  assert.match(main, /type:'run\.launch'/);
+  assert.match(cmds, /tx\.run\('M05',\{type:'advance-day'/);
+  assert.match(settle, /type:'campaign-finished'/);
+  assert.match(settle, /type:'endless-finished'/);
   assert.match(main, /brActions\.confirmNews\(head\.token\)/);
-  assert.match(main, /BR\.acknowledgeNews\(d,token\)/);
+  assert.match(main, /type: 'ack-news'/);
+  assert.doesNotMatch(main, /\bon(Boot|Begin|Finish|Endless)\(data/, 'no direct village writer left in main');
   assert.match(main, /village: \{ plaza:/);
   assert.equal(typeof V.onBoot, 'function');
 });

@@ -1,7 +1,9 @@
 import { snapshotRng } from '../kernel/rng.js';
 import { hash } from '../kernel/hash.js';
 
-export const SAVE_SCHEMA_VERSION = 1;
+export const SAVE_SCHEMA_VERSION = 2;
+// A01 general command receipts: bounded replay window, separate from paid run receipts.
+export const COMMAND_RECEIPT_LIMIT = 64;
 export const SAVE_NAMESPACE = 'numbers-squad.ar.save.v1';
 const hex = /^[0-9a-f]{64}$/;
 const int = x => Number.isSafeInteger(x) && x >= 0;
@@ -116,6 +118,17 @@ export function validActive(active) {
   }
 }
 
+// cmdId -> committed outcome. Integrity-covered; not part of the paid receipt floor.
+export function validCommands(commands, revision) {
+  check(Array.isArray(commands) && commands.length <= COMMAND_RECEIPT_LIMIT, 'corrupt');
+  const ids = new Set();
+  for (const c of commands) {
+    check(record(c) && Object.keys(c).length === 3 && id(c.cmdId) && !ids.has(c.cmdId) &&
+      int(c.revision) && c.revision <= revision && (c.outcome === null || record(c.outcome)), 'corrupt');
+    ids.add(c.cmdId);
+  }
+}
+
 export async function verify(envelope, identity) {
   check(record(envelope), 'corrupt');
   const { integrity, ...body } = envelope;
@@ -134,6 +147,7 @@ export async function verify(envelope, identity) {
       keys.add(keyOf(r));
     }
     check(!body.active || !keys.has(keyOf(body.active)), 'corrupt');
+    validCommands(body.commands, body.revision);
     await verifyRecoveryFloor(envelope, identity);
     check(integrity === await envelopeChecksum(body), 'corrupt');
   } catch (err) {

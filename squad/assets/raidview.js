@@ -8,11 +8,11 @@ import { townStageInfo } from './town.js';
 import { RAID_GATES, defenseBadge, raidGateTile } from './settlementart.js';
 import {
   GUARD, CLASSES, CLASS, BLUEPRINTS, RAID_CHUNK_NAME, raidInfo, raidDue, guardOn, guardCap, unitSlots, unitLv, hurtN, guardReady, classOpen, hasScout,
-  bpCount, baseB, recruitCost, gearCost, unitCost, promoteCost, buyRecruit, buyGear, hireUnit, promoteUnit, raidReward, raidRecord, winRaid, loseRaid, syncRaid,
+  bpCount, baseB, recruitCost, gearCost, unitCost, promoteCost, raidReward, raidRecord, winRaid, loseRaid, syncRaid,
 } from './guard.js';
 import {
-  DEF, KITS, KIT, autoCalc, autoOpen, autoWhy, hireOpen, autoCost, hireCost, sideReward, consFix, consCost, raidOpts, payCons,
-  raidTwistInfo, hurtLess, raidBellReturned, facOn, FAC, getDefenseLayout, getFacilityResultStats, takeNews, trainCost, trainUnit, trainedToday, kitCost, craftKit, equipKit, syncDefense,
+  DEF, KITS, KIT, autoCalc, autoOpen, autoWhy, hireOpen, autoCost, hireCost, sideReward, consFix, consCost, raidOpts,
+  raidTwistInfo, hurtLess, raidBellReturned, facOn, FAC, getDefenseLayout, getFacilityResultStats, trainCost, trainedToday, kitCost, syncDefense,
 } from './defense.js';
 
 const $ = (id) => document.getElementById(id);
@@ -27,7 +27,7 @@ const rewardText = (rw) => [`코인 +${fmt(rw.coin)}`, rw.parts ? `부품 +${fmt
   rw.woke ? `구조 ${fmt(rw.woke)}명` : ''].filter(Boolean).join(' · ');
 
 export function createRaidView(ctx) {
-  /* ctx: { data(), save(), sfx, vibe(p), toast(t, ms), story, open(mode, screenId), openFort(), goTitle(), renderTitle(), start(level, state, meta), compact(n) } */
+  /* ctx: { data(), defense(command) → M03, notice(command) → N03, sfx, vibe(p), toast(t, ms), story, open(mode, screenId), openFort(), goTitle(), renderTitle(), start(level, state, meta), compact(n) } */
   const D = () => ctx.data();
   let drumFor = '';       // 북소리를 이미 울린 경보(c:k — 한 세션에 한 번)
   let cur = null;         // 지금 시트의 행렬 { c, k, L }
@@ -80,9 +80,12 @@ export function createRaidView(ctx) {
   /* 지나간 행렬의 정리 소식(defense.syncDefense) — 마을에 돌아오면 한 번 */
   function showNews() {
     const d = D();
-    const list = takeNews(d);
+    const list = (d.raid && d.raid.news) || [];
     if (!list.length) return;
-    ctx.save();
+    /* 보여 준 목록 그대로를 확인 명령에 실어 보낸다 — 확정된 뒤에만 띄운다 */
+    ctx.notice({ type: 'ack-defense-news', expected: JSON.stringify(list) }).then((r) => { if (r.ok) showNewsList(list); });
+  }
+  function showNewsList(list) {
     const t = list.map((n) => {
       const info = raidInfo(n.c, n.k);
       if (n.won) return `${info.name} 행렬(레벨 ${info.L})은 수비대가 혼자 막았어요(보상 없음 · 확률 ${Math.round(100 * n.p)}%)`;
@@ -119,7 +122,8 @@ export function createRaidView(ctx) {
     if (!r) { ctx.goTitle(); return; }
     // 처음 행렬: 수비대 결성 장면(raid_form)을 먼저
     const form = SCENES.find((sc) => sc.id === 'raid_form');
-    if (form && !isSeen(D(), form.id) && ctx.story.play([form], () => openSheet())) return;
+    /* N01 큐로: 'after' 지점에 걸린 장면(raid_form 포함)을 확정 순서대로 */
+    if (form && !isSeen(D(), form.id) && ctx.story.playWhere({ kind: 'after' }, () => openSheet())) return;
     cur = r;
     pick = {};
     returnFocus = '';
@@ -331,10 +335,17 @@ export function createRaidView(ctx) {
     const d = D();
     const ro = raidOpts(d, r.c, r.k, pick);
     if (Object.keys(ro.cons).length) {
-      const pc = payCons(d, ro.cons);
-      if (!pc.ok) { fillSide(r); ctx.sfx.deny(); ctx.toast(pc.why, 2200); return; }
-      ctx.save();
+      /* 소모품 값은 출격 전에 M03이 받는다(알림 대상이 그대로일 때만) — 확정된 뒤에 판을 연다 */
+      ctx.defense({ type: 'direct-cons', c: r.c, k: r.k, pick: { ...pick } }).then((pc) => {
+        if (!pc.ok) { fillSide(r); if (!pc.storage) ctx.sfx.deny(); if (pc.why) ctx.toast(pc.why, 2200); return; }
+        launch(r, ro);
+      });
+      return;
     }
+    launch(r, ro);
+  }
+  function launch(r, ro) {
+    const d = D();
     const opt = { ...guardReady(d), ...ro.opt, k: r.k, c: r.c, lead: d.deck && d.deck.lead ? { id: d.deck.lead } : null };
     const level = buildRaid(r.k, r.c);
     // D8 direct defense is the default. Explicit fixedRaid=0 retains the legacy diagnostic route.
@@ -347,7 +358,7 @@ export function createRaidView(ctx) {
   /* ---------- 수비대 막사 ---------- */
   function openBarracks(from = 'title') {
     const d = D();
-    syncDefense(d);
+    if (syncDefense(structuredClone(d))) ctx.defense({ type: 'sync-defense' }).then(() => renderBarracks());
     barracksFrom = from;
     $('gdBack').dataset.back = from === 'raid' ? 'raid' : from === 'result' ? 'raidres' : 'title';
     $('gdBack').textContent = from === 'raid' ? '브리핑으로' : from === 'result' ? '결과로' : '마을로';
@@ -384,12 +395,14 @@ export function createRaidView(ctx) {
   const costText = (c) => c.coin.toLocaleString('ko');
   const partsText = (c) => (c.parts ? `부품 ${c.parts}` : '');
   const can = (d, c) => d.coins >= c.coin && (d.parts | 0) >= (c.parts | 0);
-  function act(res, okText) {
+  /* AR-I-A01: 막사 구매 · 훈련은 M03 명령으로만 — 확정된 뒤에만 성공을 보인다. okText는 확정 뒤 값으로 만든다 */
+  async function act(command, okText) {
+    const res = await ctx.defense(command);
     const d = D();
-    if (!res.ok) { ctx.sfx.deny(); if (res.why) ctx.toast(res.why, 2200); return; }
+    if (!res.ok) { if (!res.storage) ctx.sfx.deny(); if (res.why) ctx.toast(res.why, 2200); return; }
     ctx.sfx.coin();
-    ctx.save();
-    if (okText) ctx.toast(okText, 1600);
+    const text = typeof okText === 'function' ? okText(res.value?.outcome || {}, d) : okText;
+    if (text) ctx.toast(text, 1600);
     renderBarracks();
     if (barracksFrom === 'raid' && cur && d.guard) fillSheet(cur);
   }
@@ -427,14 +440,14 @@ export function createRaidView(ctx) {
     const hurt = hurtN(d);
     const squadCard = card(s1, `출전 가능 ${fmt(guardReady(d).n)}명`, `전체 ${fmt(g.n)}명 · 모집 상한 ${fmt(cap)}명${hurt ? ` · 출격 ${g.heal}번 뒤 회복` : ''}`,
       rc ? { label: costText(rc), sub: `+${rc.n}명`, disabled: !can(d, rc) } : { label: '상한', disabled: true },
-      () => act(buyRecruit(D()), RAID_LINES.recruit.text), !rc);
+      () => act({ type: 'recruit' }, RAID_LINES.recruit.text), !rc);
     if (hurt) squadCard.querySelector('.upg-head').append(defenseBadge('hurt', `부상 ${fmt(hurt)}명`));
     // 공용 장비
     const s2 = sec(body, '공용 장비');
     for (const id of ['gun', 'armor']) {
       const c = gearCost(d, id, B);
       card(s2, `${GEAR[id].name} ${g[id]}단계`, c ? `${GEAR[id].what(g[id])} → ${c.t}단계` : `${GEAR[id].what(g[id])} · 최대`,
-        c ? { label: costText(c), sub: partsText(c), disabled: !can(d, c) } : { label: '최대', disabled: true }, () => act(buyGear(D(), id)), !c);
+        c ? { label: costText(c), sub: partsText(c), disabled: !can(d, c) } : { label: '최대', disabled: true }, () => act({ type: 'gear', id }), !c);
     }
     // 병과 조
     const slots = unitSlots(d);
@@ -449,7 +462,7 @@ export function createRaidView(ctx) {
         const why = !pc.ready ? `Lv${lvMax} 필요` : !pc.bpOk ? `설계도 ${pc.bp}장 필요` : '';
         btn = why ? { label: '승급', sub: why, disabled: true } : { label: costText(pc), sub: `${pc.to}등급 · ${partsText(pc)}`, disabled: !can(d, pc) };
       }
-      const el = card(s3, `${C.name} ${u.grade}등급${u.kit && KIT[u.kit] ? ` · ${KIT[u.kit].name}` : ''}`, eff, btn, () => act(promoteUnit(D(), u.id), `${C.name} ${u.grade + 1}등급!`), false, u.hurt > 0 ? 'hurt' : '');
+      const el = card(s3, `${C.name} ${u.grade}등급${u.kit && KIT[u.kit] ? ` · ${KIT[u.kit].name}` : ''}`, eff, btn, () => act({ type: 'promote', uid: u.id }, `${C.name} ${u.grade + 1}등급!`), false, u.hurt > 0 ? 'hurt' : '');
       if (u.hurt > 0) el.querySelector('.upg-head').append(defenseBadge('hurt', '부상'));
       // 훈련(출격 1번마다 조 하나) · 전술 장비(한 칸)
       const tc = trainCost(d, u, B);
@@ -461,7 +474,7 @@ export function createRaidView(ctx) {
       const tWhy = trainedToday(d) ? '오늘 훈련함' : u.hurt > 0 ? '쉬는 중' : unitLv(u) >= lvMax ? '레벨 상한' : '';
       tb.textContent = tWhy ? `훈련 — ${tWhy}` : `훈련 ${tc.coin.toLocaleString('ko')}코인 · 경험치 +${tc.xp}`;
       tb.disabled = !!tWhy || d.coins < tc.coin;
-      tb.addEventListener('click', () => act(trainUnit(D(), u.id), `${C.name} 훈련 — Lv${unitLv(u)}`));
+      tb.addEventListener('click', () => act({ type: 'train', uid: u.id }, (o) => `${C.name} 훈련 — Lv${o.lv}`));
       ex.appendChild(tb);
       for (const K of KITS) {
         const own = g.kits[K.id] | 0;
@@ -470,7 +483,7 @@ export function createRaidView(ctx) {
         kb.type = 'button';
         kb.className = u.kit === K.id ? 'on' : '';
         kb.textContent = u.kit === K.id ? `${K.name} 떼기` : `${K.name} 달기(${own})`;
-        kb.addEventListener('click', () => act(equipKit(D(), u.id, u.kit === K.id ? '' : K.id)));
+        kb.addEventListener('click', () => act({ type: 'equip-kit', uid: u.id, id: u.kit === K.id ? '' : K.id }));
         ex.appendChild(kb);
       }
       el.appendChild(ex);
@@ -482,7 +495,7 @@ export function createRaidView(ctx) {
       const open = classOpen(d, C.id);
       const eff = open ? C.what : `레벨 ${5 * C.k} 행렬을 직접 막으면 열려요`;
       const btn = !open ? { label: '잠김', disabled: true } : full ? { label: '칸 없음', disabled: true } : { label: costText(uc), sub: `모집 · ${partsText(uc)}`, disabled: !can(d, uc) };
-      card(s3, C.name, eff, btn, () => act(hireUnit(D(), C.id), `${C.name} 합류!`), !open);
+      card(s3, C.name, eff, btn, () => act({ type: 'hire-unit', id: C.id }, `${C.name} 합류!`), !open);
     }
     if (full && slots < GUARD.slots[GUARD.slots.length - 1]) {
       const p = document.createElement('p');
@@ -499,7 +512,7 @@ export function createRaidView(ctx) {
       const own = g.kits[K.id] | 0;
       card(s5, `${K.name}${own ? ` · 창고 ${own}` : ''}`, has ? K.what : `${K.what} — 설계도가 있어야 만들어요`,
         has ? { label: costText(kc), sub: `만들기 · ${partsText(kc)}`, disabled: !can(d, kc) } : { label: '설계도 없음', disabled: true },
-        () => act(craftKit(D(), K.id), `${K.name}을 만들었어요 — 조 카드에서 달아요`), !has);
+        () => act({ type: 'craft-kit', id: K.id }, `${K.name}을 만들었어요 — 조 카드에서 달아요`), !has);
     }
     // 설계도(전술 장비 여섯 · 방어 시설 여섯 — 시설 2 · 3단계는 방어 시설 건물에서)
     const s4 = sec(body, `설계도 ${bpCount(d)}/${BLUEPRINTS.length}`);

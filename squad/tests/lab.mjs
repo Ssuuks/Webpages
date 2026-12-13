@@ -310,6 +310,7 @@ test('실제 원정 연결과 정산이 labOpt·coins를 넘긴다', async () =>
   const main = await readFile(new URL('../assets/main.js', import.meta.url), 'utf8');
   assert.match(main, /const lab = labOpt\(data\)/);
   assert.match(main, /\.\.\.\(lab\.length \? \{ lab \} : \{\}\)/);
-  assert.match(main, /onEndless\(data, \{[^}]*coins: out\.coins/s);
+  // AR-I-A01: the endless village step is the M05 endless-finished settlement step (coins from the settled result).
+  assert.match(await readFile(new URL('../assets/domain/settlement.js', import.meta.url), 'utf8'), /step\(steps,'M05',\{type:'endless-finished',\.\.\.result/);
   assert.match(main, /lab: \(\) => labInfo\(data\)/);
 });
