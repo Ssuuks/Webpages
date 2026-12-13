@@ -594,7 +594,7 @@ const NATIVE_QUEST_CAUSE={prop:'장애물 충돌',bomb:'폭발 좀비',drum:'드
 export const QUEST_TEXT = {
   metric: q=>NATIVE_QUEST_METRIC[q.key](q.n),
   loss: q=>`${q.causes.map(c=>NATIVE_QUEST_CAUSE[c]).join(' · ')}로 병력을 잃지 않고 이기기`,
-  bossLoss: q=>`우두머리 공격으로 잃은 병력을 최대 병력의 ${Math.round(q.pct*100)}% 이하로 제한`, 
+  bossLoss: q=>`우두머리 일반 공격·충돌로 잃은 병력을 최대 병력의 ${Math.round(q.pct*100)}% 이하로 제한`, 
   kills: (q) => `좀비 ${q.n}마리 이상 처치하고 이기기`,
   kill: (q) => `${QUEST_SRC[q.key]}로 좀비 ${q.n}마리`,
   safe: (q) => `${q.causes.map((c) => QUEST_CAUSE[c]).join(' · ')}에 한 명도 잃지 않고 이기기`,
