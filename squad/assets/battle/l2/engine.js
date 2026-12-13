@@ -119,7 +119,7 @@ function guidanceCheck(plans, guidance, prefix) {
     }
   };
 }
-/** S3 riders (CD-E03 §6.14.2): <= 8 effect ids, no duplicate, not one of the ability's own effects, trigger hit|kill,
+/** S3 riders (CD-E03 §6.14.2): <= MAX_RIDERS effect ids, no duplicate, not one of the ability's own effects, trigger hit|kill,
  *  and the same filter/attackType/cast/guidance constraints the catalog applies to an ability's own effects. */
 function admitRiders(list, p, plans, guided, f) {
   if (list === undefined) return [];

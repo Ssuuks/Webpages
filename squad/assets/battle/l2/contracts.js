@@ -12,15 +12,16 @@ export const SELECTS = Object.freeze(['nearest', 'mostInjured']);
 export const TRIGGERS = Object.freeze(['activation', 'projectile', 'hit', 'kill']);
 export const STATS = Object.freeze(['attack', 'attackSpeed', 'moveSpeed']);
 /** Bumped whenever any L2 rule semantics change (C01: behavior change requires explicit version). */
-export const L2_RULES_VERSION = 10;
+export const L2_RULES_VERSION = 11;
 export const L2_SCHEMA_VERSION = 7;
 /** S1 hit shapes (CD-E03 §6.12-11): sub-circles per entity, session-wide sub-circle total of multi-circle entities,
  *  max |offset| per axis. Hard L2 safety caps; product admission (BC) is narrower. Provisional values. */
 export const MAX_SUBCIRCLES = 8;
 export const MAX_SHAPE_CIRCLES = 256;
 export const MAX_SHAPE_OFFSET = 16;
-/** S3 slot riders per slot (CD-E03 §6.14.2). */
-export const MAX_RIDERS = 8;
+/** S3 slot riders: E06 production upper bound is 23 (three ammo slots + all other source-compatible grants).
+ * Keep 24 as a bounded technical limit; no changes to queued-work, recursion or shape budgets. */
+export const MAX_RIDERS = 24;
 /** S9 parallel lane origins (CD-E03 §6.15-2): fixed keys per lane source. */
 export const LANE_KEYS = Object.freeze({ body: Object.freeze(['from', 'pad', 'jitter']), fixed: Object.freeze(['from', 'half', 'jitter']) });
 /** Time quantum: every repeating interval/period must be >= one fixed step (no sub-tick loops). */

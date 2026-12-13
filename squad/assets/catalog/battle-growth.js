@@ -1,5 +1,6 @@
 // E06 D1. Only battle-executable contributions are registered here. Generation, eligibility,
 // permanent balances/costs and settlement remain external; see CD-E06-D1-RESULT.md.
+import {frozenTarget} from './battle-variants.js';
 const lv = f => Array.from({length:10}, (_, i) => f(i+1));
 const attack = (kind,value,src=['body']) => ({kind,value,src});
 const def = (product, effects, opts={}) => ({
@@ -26,14 +27,11 @@ const blast=(key,coefficient,radius)=>({namespace:'l2ability',id:'l2ability:grow
     volley:{count:1,spreadDeg:0},burst:{count:1,interval:S(0)},effects:['l2effect:direct']}});
 const bonus=factor=>({kind:'hp',mode:'damage',basis:'unit',factor});
 const cast=key=>({kind:'cast',ability:'l2ability:growth-'+key+'-pulse'});
-const statuses=ids=>({kind:'any',children:ids.map(effect=>({kind:'fact',fact:{kind:'has-effect',effect}}))});
-// Negative controls: enemy ice-death and lamp slow are not allied freeze; armor is not all building.
-const freezeIds=['l2effect:ally-frost','l2effect:var-frost-one','l2effect:var-frost-two','l2effect:var-frost-stop'];
 export const l2=[
   blast('resonator-pulse',resonance.power,resonance.radius),
   effect('resonator',cast('resonator'),{hitTarget:{labels:['foe','boss']},chance:resonance.chance,
     limit:{perActivation:1,targetCooldown:S(resonance.cooldown)}}),
-  effect('cryo',bonus(cryoPower),{hitTarget:{labels:['foe','boss']},when:statuses(freezeIds)}),
+  effect('cryo',bonus(cryoPower),{hitTarget:{labels:['foe','boss']},when:frozenTarget()}),
   blast('powder-pulse',powder.power,powder.radius),
   effect('powder',cast('powder'),{trigger:'kill',hitTarget:{labels:['prop'],definitionIds:['bprop:wall','bprop:door']}}),
   effect('ap',bonus(armorPower),{hitTarget:{any:[{labels:['foe','boss'],defenses:['shield']},{labels:['prop'],definitionIds:['bprop:door']}]}}),

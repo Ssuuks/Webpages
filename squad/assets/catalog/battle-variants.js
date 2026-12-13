@@ -26,6 +26,8 @@ const weapon=key=>['bweapon:'+key];
 const kill={trigger:'kill'};
 const acidIds=['l2effect:ally-acid',...['acid-one','acid-two','acid-deep'].map(k=>id('l2effect',k))];
 const hasAnyEffect=ids=>({kind:'any',children:ids.map(effect=>({kind:'fact',fact:{kind:'has-effect',effect}}))});
+// All allied freeze states; excludes generic speed debuffs and unrelated control.
+export const frozenTarget=()=>hasAnyEffect(['l2effect:ally-frost',...['frost-one','frost-two','frost-stop'].map(k=>id('l2effect',k))]);
 const huntPower=.65, focusPower=.35, flameContact=.15, acidPower=.45, frostHeal=1.20;
 const pct=n=>Math.round(n*100)+'%';
 const largeOrBoss={labels:['foe','boss'],any:[{labels:['boss']},{defenses:['large']}]};
@@ -56,7 +58,7 @@ export const l2=[
   cast('sniper-through','sniper-through-pulse',{limit:{perActivation:1}}),
   ...burn('fire-seed',0.19,1.4,1.5),...blast('burst-pressure',0.55,2),
   e('kill-haste',{kind:'stat',stat:'attackSpeed',multiplier:1.25},{...kill,to:'self',...status('var-kill-haste',1.5)}),
-  e('frost-crack',dmg('unit',0.35),{when:{kind:'fact',fact:{kind:'has-effect',effect:'l2effect:ally-frost'}}}),
+  e('frost-crack',dmg('unit',0.35),{when:frozenTarget()}),
   e('frost-stop',{kind:'restrict',move:true,attack:true},{...foe,chance:0.22,limit:{targetCooldown:S(1.6)},duration:S(0.4),stacking:{policy:'refresh',max:1}}),
   ...corpse('sniper-burst',0.50,1.6),...blast('rocket-extra',0.45,1.65),...blast('rocket-cluster',0.55,2.3),
   e('shock-stop',{kind:'restrict',move:true,attack:true},{...foe,chance:0.2,limit:{targetCooldown:S(1.6)},duration:S(0.6),stacking:{policy:'refresh',max:1}}),

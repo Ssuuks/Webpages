@@ -7,6 +7,8 @@ import {createL2Session} from '../../assets/battle/l2/engine.js';
 import {createSquad,addSpecial,applyLossUnit} from '../../assets/battle/squad.js';
 import {createRng,rand} from '../../assets/kernel/rng.js';
 import {AFFINITY_ID} from '../../assets/catalog/battle-common.js';
+import {MAX_RIDERS} from '../../assets/battle/l2/contracts.js';
+import {attackSourceMatches} from '../../assets/battle/content.js';
 import {unitSpec} from '../ar-cd-e01/fixtures.mjs';
 const C=await createProductBattleContent();
 const file=name=>readFileSync(new URL('../../work/combat-design/'+name+'.md',import.meta.url),'utf8');
@@ -249,9 +251,10 @@ test('E06-C freeze and acid: base, both evolutions and applicable enhancement, n
  const victim={definitionId:'bfoe:grunt'};
  for(const [r,ids,not,unrelated] of [
    [E('growth','cryo'),[E('ally','frost'),E('var','frost-one'),E('var','frost-two'),E('var','frost-stop')],E('c','ice-death'),E('var','acid-one')],
+   [E('var','frost-crack'),[E('ally','frost'),E('var','frost-one'),E('var','frost-two'),E('var','frost-stop')],E('c','ice-death'),E('var','acid-one')],
    [E('var','acid-trigger'),[E('ally','acid'),E('var','acid-one'),E('var','acid-two'),E('var','acid-deep')],E('var','fire-seed-burn'),E('ally','frost')],
  ]) {
-  const bonus=r.endsWith('cryo')?.30:.45;
+  const bonus=r.endsWith('cryo')?.30:r.endsWith('frost-crack')?.35:.45;
   for(const status of ids){
    const values=[];
    // Frost-stop is probabilistic. Repeated, fixed fresh seeds prove actual proc, not just declaration.
@@ -422,5 +425,78 @@ test('E06-C production guard on heavy loss: first three protected, then no extra
   assert.equal(loss.real,4);assert.equal(sq.n,100-4*(i+1));
   assert.equal(inst.uses,Math.max(0,2-i));
   assert.equal(loss.deaths.length,i===3?1:0);
+ }
+});
+
+const uniqueRiders=(mods,role,def)=>[...new Set(mods.flatMap(m=>m.effects
+  .filter(e=>e.kind==='attack.rider'&&attackSourceMatches(e,role,def)).flatMap(e=>e.ids)))];
+const modData=ids=>ids.map(id=>C.battle.require('bmod',id).data);
+const stageReview={...stageEmpty,foes:[{def:'bfoe:brute',x:0,z:7}]};
+const bodySlot=b=>b.l2view().slots(b.state().forces.body.l2)[0];
+const bodyHit=(b,n=1)=>{
+ for(let i=0,seen=0,prev=0;i<300;i++){
+  b.step({dir:0});
+  const p=b.state().stats.damage.squad?.['bfoe:brute']??0;
+  if(p>prev){if(++seen===n)return p-prev;prev=p;}
+ }
+ assert.fail('No body hit');
+};
+
+test('E06 review P1-1: nine allowed effects including Focus all survive installation and in-flight restoration',()=>{
+ const crowd=['relic:ap','relic:cryo','relic:powder','relic:resonator','enh:frost.rare','enh:acid.rare'];
+ const ammo=[{id:'frost'},{id:'acid'}], opts={ammo,stage:stageReview,start:0};
+ const plain=make(opts),active=make(opts);
+ grant(plain,crowd);grant(active,[...crowd,'enh:rifle.legend']);
+ assert.equal(bodySlot(active).riders.length,9);
+ assert.ok(bodySlot(active).riders.includes(E('var','rifle-focus')));
+ run(active,2,false); run(plain,2,false);
+ assert.ok(active.l2view().ledger()[active.state().forces.body.l2].shots>0);
+ assert.equal(active.state().stats.damage.squad?.['bfoe:brute']??0,0);
+ const copy=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(active.checkpoint()))});
+ const plainDamage=bodyHit(plain),withDamage=bodyHit(active);
+ // Flat 35% of the normal hit. Other active riders keep their own additive basis.
+ const base=bodyHit(make({stage:stageReview,start:0}));
+ near(withDamage-plainDamage,.35*base);
+ near(bodyHit(copy),withDamage);
+ assert.equal(copy.digest(),active.digest());
+});
+
+test('E06 review P1-1: all 3-slot ammo tier selections fit, even with all other compatible grants',()=>{
+ const weapons=['rifle','shotgun','marksman'], ammoKinds=['pierce','burst','rapid','frost','shock','acid','execute'];
+ const ammoModIds=new Set(Object.entries(productBindings).filter(([id])=>/^(ammo|evo[12]):/.test(id)).flatMap(([,ids])=>ids));
+ const all=C.battle.list('bmod').map(x=>x.data), extra=C.battle.list('bmod').filter(x=>!ammoModIds.has(x.id));
+ let peak=0,cases=0;
+ for(const weapon of weapons){
+  const def='bweapon:'+weapon, rest=uniqueRiders(extra.map(x=>x.data),'body',def);
+  for(let i=0;i<ammoKinds.length;i++)for(let j=i+1;j<ammoKinds.length;j++)for(let k=j+1;k<ammoKinds.length;k++){
+   for(let n=0;n<27;n++){
+    const ammo=[i,j,k].map((index,p)=>({id:ammoKinds[index],tier:Math.floor(n/3**p)%3}));
+    const mods=projectWeaponModifiers({weapon,ammo});
+    const count=new Set([...rest,...uniqueRiders(modData(mods),'body',def)]).size;
+    assert.ok(count<=MAX_RIDERS,JSON.stringify({weapon,ammo,count}));peak=Math.max(peak,count);cases++;
+   }
+  }
+ }
+ assert.equal(cases,2835);assert.ok(peak>=23);
+ // Specials and kits fit even without exclusivity assumptions.
+ for(const [role,ns] of [['special','bspecial'],['hero','bhero'],['support','bsupport']]){
+  for(const {id} of C.battle.list(ns)) assert.ok(uniqueRiders(all,role,id).length<=MAX_RIDERS,id);
+ }
+ // Exercise a conservative 23-rider full runtime slice (all non-ammo grants, not a new acquisition rule).
+ const b=make({hero:'eutteum',stage:stageReview,start:0,ammo:[{id:'frost',tier:1},{id:'acid',tier:2},{id:'execute',tier:1}]});
+ const defs=extra.filter(x=>!x.data.kitOnly&&uniqueRiders([x.data],'body','bweapon:rifle').length);
+ assert.ok(b.command({kind:'setMods',add:defs.map(x=>({mod:x.id,src:x.id}))}).ok);
+ assert.equal(bodySlot(b).riders.length,23);
+ assert.ok(bodyHit(b,2)>0);
+ const copy=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+ run(b,120,false);run(copy,120,false);assert.equal(b.digest(),copy.digest());
+});
+
+test('E06 review P1-2: frost rare increases real second-hit damage on all three frost tiers',()=>{
+ for(const tier of [0,1,2]){
+  const opts={ammo:[{id:'frost',tier}],stage:stageReview,start:0};
+  const bare=make(opts), enhanced=make(opts);
+  grant(enhanced,['enh:frost.rare']);
+  near(bodyHit(enhanced,2)/bodyHit(bare,2),1.35);
  }
 });

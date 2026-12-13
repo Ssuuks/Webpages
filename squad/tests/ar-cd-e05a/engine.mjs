@@ -9,6 +9,8 @@ import { shotAttackOf, variantId, SQUAD_R_CAP } from '../../assets/battle/conten
 import { radiusOf } from '../../assets/battle/squad.js';
 import { shotsOf } from '../../assets/battle/forces.js';
 import { pickTarget, DENSE_R } from '../../assets/battle/targeting.js';
+import { createL2Session, restoreL2Session } from '../../assets/battle/l2/engine.js';
+import { unitSpec } from '../ar-cd-e01/fixtures.mjs';
 import { MAX_RIDERS } from '../../assets/battle/l2/contracts.js';
 import { contentOf, configOf, grunts, E5_BATTLE, RIDERS } from './content.mjs';
 
@@ -72,7 +74,7 @@ test('E05A-M1 setMods is one transaction: every invalid request (also a valid pa
     if (reason) assert.equal(r.reason, reason, JSON.stringify(x)); else assert.match(r.reason, /^invalid:/);
     assert.equal(bt.digest(), d); assert.equal(JSON.stringify(bt.checkpoint()), cp);
   }
-  assert.equal(MAX_RIDERS, 8); assert.equal(RIDERS.length, 9);
+  assert.equal(RIDERS.length, MAX_RIDERS + 1);
 });
 
 test('E05A-M2 levels, refresh, timers and counts: power lv1 -> lv2 -> removed; a timed instance ends on time; re-add refreshes and keeps the higher level', () => {
@@ -266,17 +268,30 @@ test('E05A-K2 support kit: passive kit instance, auto ready timed modifier (kit 
   assert.ok(casts > 0); assert.equal(sv.state().squad.ledger.byCause.skill.gained, 3 * casts);
 });
 
+test('S3 hard limit: L2 admits 24 unique riders and rejects the 25th at spawn and restore', () => {
+  const catalog=C.l2, l2=createL2Session({catalog,affinity:C.identity.affinity,seed:1});
+  const spec=riders=>unitSpec({abilities:[{ability:RIFLE.template,auto:false,riders}]});
+  const count=new RegExp('0\\.\\.'+MAX_RIDERS+' riders');
+  const id=l2.spawn(spec(RIDERS.slice(0,MAX_RIDERS)));
+  const valid=l2.snapshot();
+  assert.equal(restoreL2Session({catalog,snapshot:valid}).slots(id)[0].riders.length,MAX_RIDERS);
+  assert.throws(()=>l2.spawn(spec(RIDERS)),count);
+  assert.deepEqual(l2.snapshot(),valid);
+  const over=JSON.parse(JSON.stringify(valid));over.entities[0].slots[0].rd.push(RIDERS[MAX_RIDERS]);
+  assert.throws(()=>restoreL2Session({catalog,snapshot:over}),count);
+});
+
 test('E05A-K3 technical saturation (V1-04): strong builds keep the L2 limits instead of failing the step; riders keep the first MAX_RIDERS; target auto waits', () => {
-  // Rider cap: capa (5) + capb (4, from a kit cast) -> the first 8 in the fixed order; the cast itself is not refused.
+  // Permanent riders + a timed rider grant cross the cap by one; the cast itself is not refused.
   const bt = battle({ stage: { speed: 0 }, hero: 'bhero:overload' });
-  assert.ok(setMods(bt, { add: [{ mod: 'bmod:capa' }] }).ok);
+  assert.ok(setMods(bt, { add: ['capa','capb','capc'].map(k=>({mod:'bmod:'+k})) }).ok);
   run(bt, 10);
   const c = run(bt, 1, { skill: true });
   assert.deepEqual(c.filter(x => x.kind === 'allied' && x.what === 'skill').map(x => x.ok), [true]);
   assert.deepEqual(slot(bt, body(bt).l2).riders, RIDERS.slice(0, MAX_RIDERS));
   assert.ok(c.some(x => x.kind === 'assemblySaturated'));
   run(bt, 200);
-  assert.deepEqual(slot(bt, body(bt).l2).riders, RIDERS.slice(0, 5), 'timed riders leave, the rest stays');
+  assert.deepEqual(slot(bt, body(bt).l2).riders, RIDERS.slice(0, MAX_RIDERS-3), 'timed riders leave, the rest stays');
   // Base saturation: attack.mul 1e6 from three sources and attack.speed 100 from two keep the L2 limits; steps go on.
   const sb = battle({ stage: { speed: 0, foes: grunts(3, 8, 1, 'bfoe:post') }, specials: ['bspecial:lvgun'] });
   for (const src of ['a', 'b', 'c']) assert.ok(setMods(sb, { add: [{ mod: 'bmod:mega' }] }, src).ok);

@@ -2,13 +2,14 @@
 // levelled specials, a hero kit and a support kit built only from typed actions. Not product content, not balance:
 // every number is an arbitrary fixture value. Layered on the E04 fixture catalog.
 import { ability, effect } from '../ar-cd-e01/fixtures.mjs';
+import { MAX_RIDERS } from '../../assets/battle/l2/contracts.js';
 import { contentOf as e04Content, stageOf, grunts, SHOT_TABLE } from '../ar-cd-e04/content.mjs';
 
 const S = v => ({ value: v, unit: 'Sec' }), M = v => ({ value: v, unit: 'M' }), MPS = v => ({ value: v, unit: 'MPerSec' });
 const proj = (speed, dist, extra = {}) => ({ kind: 'projectile', speed: MPS(speed), radius: M(0.1), maxDistance: M(dist), pierce: { maxTargets: 1, retain: 1 }, ...extra });
 const b = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, source: 'tests/ar-cd-e05a/content.mjs', data });
 const lane = { count: 1, spreadDeg: 0, lane: { from: 'body', pad: 0.42, jitter: 0.8 } };
-export const RIDERS = Array.from({ length: 9 }, (_, i) => 'l2effect:e5-r' + (i + 1));
+export const RIDERS = Array.from({ length: MAX_RIDERS + 1 }, (_, i) => 'l2effect:e5-r' + (i + 1));
 
 export const E5_L2 = [
   // Profile-axis template of the e5 rifle (pierce): same role, different delivery. Burst 1 as every body profile.
@@ -62,16 +63,16 @@ export const E5_BATTLE = [
   mod('zmove', 1, [{ kind: 'move.mul', value: lv(0) }]),
   mod('zmul', 1, [{ kind: 'attack.mul', value: lv(0), src: ['body'] }]),
   mod('rush', 1, [{ kind: 'attack.mul', value: lv(2), src: ['body'] }], { duration: 1 }),
-  mod('capa', 1, [{ kind: 'attack.rider', ids: [RIDERS[0]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[1]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[2]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[3]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[4]], src: ['body'] }]),
-  mod('capb', 1, [{ kind: 'attack.rider', ids: [RIDERS[5]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[6]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[7]], src: ['body'] }, { kind: 'attack.rider', ids: [RIDERS[8]], src: ['body'] }]),
+  ...[['capa',0,8],['capb',8,16],['capc',16,MAX_RIDERS-3],['capd',MAX_RIDERS-3,MAX_RIDERS+1]].map(([key,start,end])=>
+    mod(key,1,RIDERS.slice(start,end).map(id=>({kind:'attack.rider',ids:[id],src:['body']})))),
   // Hero: one L2 activation first, then typed domain actions (troops, recruit) in declared order.
   b('bhero', 'chief', kit({ label: 'chief', ability: 'l2ability:rt-grenade', duration: 0.5,
     actions: [{ kind: 'l2Activate', ability: 'l2ability:rt-grenade' }, { kind: 'grantTroops', n: 5 }, { kind: 'recruitSpecial', special: 'bspecial:lvmedic' }] })),
   // Hero with only domain actions, auto when troops fall to half of the peak.
   b('bhero', 'saver', kit({ label: 'saver', ability: 'l2ability:rt-medic', cost: 10, chargeMax: 10, chargePerSec: 100, cd: 5,
     actions: [{ kind: 'grantTroops', n: 3 }], auto: { when: 'troopsBelow', frac: 0.5 } })),
-  // Hero whose timed modifier pushes the body past the rider cap with capa+capb (riders saturate at MAX_RIDERS).
-  b('bhero', 'overload', kit({ label: 'overload', ability: 'l2ability:rt-medic', cost: 10, chargeMax: 10, chargePerSec: 100, actions: [{ kind: 'timedModifier', mod: 'bmod:capb', duration: 2 }] })),
+  // Hero whose timed modifier pushes the body past the rider cap with the capped fixture grants (riders saturate at MAX_RIDERS).
+  b('bhero', 'overload', kit({ label: 'overload', ability: 'l2ability:rt-medic', cost: 10, chargeMax: 10, chargePerSec: 100, actions: [{ kind: 'timedModifier', mod: 'bmod:capd', duration: 2 }] })),
   // Support: kit passive (permanent kit instance) + auto timed modifier with a use cap.
   b('bsupport', 'drum', kit({ label: 'drum', ability: 'l2ability:rt-medic', cost: 10, chargeMax: 10, chargePerSec: 100, cd: 2, uses: 2,
     actions: [{ kind: 'timedModifier', mod: 'bmod:rush', duration: 0.5 }], auto: { when: 'ready' }, passive: [{ mod: 'bmod:armor' }] })),
