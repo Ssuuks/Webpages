@@ -579,6 +579,7 @@ export const QUEST_CAUSE = {
   mole: '땅굴 좀비', shell: '대포 포탄', saw: '톱날', mine: '지뢰', gate: '빨간 게이트',
 };
 export const QUEST_TEXT = {
+  kills: (q) => `좀비 ${q.n}마리 이상 처치하고 이기기`,
   kill: (q) => `${QUEST_SRC[q.key]}로 좀비 ${q.n}마리`,
   safe: (q) => `${q.causes.map((c) => QUEST_CAUSE[c]).join(' · ')}에 한 명도 잃지 않고 이기기`,
   flip: (q) => (q.n > 1 ? `빨간 게이트 ${q.n}번 역전` : '빨간 게이트 역전'),
@@ -586,7 +587,7 @@ export const QUEST_TEXT = {
   treasure: (q) => (q.n > 1 ? `미로 끝 보물 상자 ${q.n}개 열기` : '미로 끝 보물 상자 열기'),
   luck: () => '행운 길에서 중간 이상 상자',
   sp: (q) => `특수병 ${q.n}명과 끝까지`,
-  keep: (q) => `병력을 최대의 ${Math.round(q.pct * 100)}% 넘게 지키고 이기기`,
+  keep: (q) => `병력을 최대의 ${Math.round(q.pct * 100)}% 이상 지키고 이기기`,
 };
 
 
