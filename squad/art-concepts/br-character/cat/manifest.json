@@ -60,11 +60,9 @@
       "subjectId": "cat",
       "role": "default-dialogue-portrait",
       "file": "../cat-base-v02.webp",
-      "status": "ADOPTED",
+      "status": "SUPERSEDED",
       "referenceOnly": true,
-      "assetKeys": [
-        "portrait.cat.default.neutral"
-      ],
+      "assetKeys": [],
       "dimensions": [
         336,
         508
@@ -74,6 +72,25 @@
       "sha256": "59237614d7a782254c96c81d59686a6825739b5cca61fbc5eac2ed6572b8f1cc",
       "gitBlobSha": "19e891645968e3b4f2cb14d0a16809aaf17eaa9a",
       "reuse": true
+    },
+    {
+      "subjectId": "cat",
+      "role": "default-dialogue-portrait",
+      "file": "../cat-base-v03.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [
+        "portrait.cat.default.neutral"
+      ],
+      "dimensions": [
+        1020,
+        1542
+      ],
+      "mode": "RGB",
+      "bytes": 305458,
+      "sha256": "f26d0b31385262116adae65dd6be516c2a303dac0fefbde2b7e0be2eb8b1fe9f",
+      "gitBlobSha": "49f73e376529231a76183356f0f502c62142b7cb",
+      "derivedFrom": "ap1_c03.sourceOriginals.cat-base-v03.webp"
     }
   ],
   "review": {
@@ -87,5 +104,33 @@
     "머스터드 서류철과 메모지",
     "짧은 차콜 펜슬 스커트",
     "20데니아 반투명 블랙 스타킹 및 펌프스"
-  ]
+  ],
+  "ap1_c03": {
+    "workId": "AP1-C03",
+    "baseSha": "7bff41c9b8ad1cbf2e8911711bf4392bbd63cd9b",
+    "date": "2026-12-13",
+    "previousAdoption": {
+      "status": "ADOPTED",
+      "date": "2026-12-13",
+      "revision": "v14",
+      "userDecision": "오키 굳 끝",
+      "superseded": "v01~v13 (v12 long-blazer study, v13 no-blazer, v14 restored original rendering quality)"
+    },
+    "sourceOriginals": {
+      "cat-base-v03.webp": {
+        "filename": "exec-89ad0626-2198-4ff6-8bd8-7ed8cd3ce4bf.png",
+        "dimensions": [
+          1020,
+          1542
+        ],
+        "mode": "RGB",
+        "bytes": 2497813,
+        "sha256": "31199748279a8bfa8316c54a069edd903a28fa8fe089ef81a324b95fa77603d7",
+        "gitBlobSha": "0fa5a06afeedd369691c008807e2ad44de294aba"
+      }
+    },
+    "productApplied": false,
+    "review": "V14 유지; V03 기본초상 채택. V02 노트/손 결합 오류 수정. V15 전신 비교 미채택.",
+    "technical": "PNG/WebP RGB 디코딩, 크기, SHA-256 및 Git blob 일치; 제품 표시 미검증, REQUESTED 유지."
+  }
 }
