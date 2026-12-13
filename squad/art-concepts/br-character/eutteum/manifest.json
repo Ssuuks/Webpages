@@ -84,9 +84,9 @@
     },
     {
       "subjectId": "eutteum",
-      "role": "representative-fullbody-candidate",
+      "role": "comparison-history",
       "file": "eutteum-fullbody-v08.webp",
-      "status": "CANDIDATE",
+      "status": "NOT_ADOPTED",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
@@ -96,11 +96,12 @@
       "mode": "RGBA",
       "bytes": 263338,
       "sha256": "8fd6d405e34511cd0ab0a0f5a7a51838b8b760029ebf8f8b36a3ffc63cc66133",
-      "gitBlobSha": "a6c80f2fe41fad5bfd9e1ab864131b5728a49b67"
+      "gitBlobSha": "a6c80f2fe41fad5bfd9e1ab864131b5728a49b67",
+      "notes": "비교 검토 이력; v07 특유의 오만한 천재 표정과 송곳니 미소가 더 명확하여 기존안 유지. 제품용/대표 참조 아님."
     }
   ],
   "review": {
-    "visual": "전신/상반신 실물 검수; 사용자 v07 채택. 동일 얼굴·포니테일·복장 유지.",
+    "visual": "전신/상반신 실물 검수; 사용자 v07 채택. 동일 얼굴·포니테일·복장 유지. AP1-C05 사용자 최종 결정: v07 대표 유지, v08 비교 이력 보존(미채택).",
     "technical": "WebP 디코딩, 크기, SHA-256 및 Git blob SHA 확인. 제품 표시/alpha/anchor/모바일 미검증, REQUESTED 유지."
   },
   "pixelFeatures": [
@@ -111,11 +112,16 @@
     "워커와 수첩"
   ],
   "remasterAP1C05": {
-    "status": "PENDING_USER_DECISION",
+    "status": "COMPLETED",
     "baseSha": "ff53d82d49b732349802bae02567fac58eae7d3f",
     "baseline": "v07",
     "candidate": "v08",
     "focus": "지적인 여유가 느껴지는 비대칭 미소",
-    "review": "전신 시각 검수 및 WebP 디코딩/해시 확인. RGBA alpha 0~254, 제품 alpha/anchor 미검수. 기존 대표/기본 초상 및 공개 가드 유지."
+    "review": "전신 시각 검수 및 WebP 디코딩/해시 확인. RGBA alpha 0~254, 제품 alpha/anchor 미검수. 기존 대표/기본 초상 및 공개 가드 유지.",
+    "date": "2026-12-13",
+    "selectedRepresentative": "v07",
+    "candidateDisposition": "NOT_ADOPTED_COMPARISON_HISTORY",
+    "userDecision": "오키 다만 v16은 조형 완성도가 높아서 표정으로 써먹을수있을듯 그거까진 저장하고 완료",
+    "reason": "비교 검토 이력; v07 특유의 오만한 천재 표정과 송곳니 미소가 더 명확하여 기존안 유지. 제품용/대표 참조 아님."
   }
 }

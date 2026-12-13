@@ -314,7 +314,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-A01 사용자 v07 대표 디자인 채택: squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07.webp 및 eutteum-portrait-v07.webp (동일 원본 상반신 크롭). 제품 크기·crop·anchor·alpha 미확정, C1-P06 승리 파티 후일담 최초 공개/전투 소유 구분 유지. 대표 외형 참고만으로 status/asset/binding 승격 없음."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-A01 사용자 v07 대표 디자인 채택: squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07.webp 및 eutteum-portrait-v07.webp (동일 원본 상반신 크롭). 제품 크기·crop·anchor·alpha 미확정, C1-P06 승리 파티 후일담 최초 공개/전투 소유 구분 유지. 대표 외형 참고만으로 status/asset/binding 승격 없음.\n2026-12-13 AP1-C05 사용자 최종 결정: v07 대표 전신 및 기본 초상 유지. v08은 미채택 비교 이력이며 대표/제품 참조 아님. REQUESTED 및 공개 가드 유지."
     },
     {
       "demandId": "demand.portrait.click.default.neutral",
@@ -332,7 +332,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-A02 사용자 v15 대표 디자인 채택: squad/art-concepts/br-character/click/click-fullbody-v15.webp 및 click-portrait-v15.webp (동일 원본 상반신 크롭). 핫핑크·은회색 단발·큰 헤드폰의 대표 외형. C2-P01 종료 후 실제 발견 이전 비공개, 전투 소유 전 히든 비공개. 제품 크기·crop·anchor·alpha 미확정, status/asset/binding 승격 없음."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-A02 사용자 v15 대표 디자인 채택: squad/art-concepts/br-character/click/click-fullbody-v15.webp 및 click-portrait-v15.webp (동일 원본 상반신 크롭). 핫핑크·은회색 단발·큰 헤드폰의 대표 외형. C2-P01 종료 후 실제 발견 이전 비공개, 전투 소유 전 히든 비공개. 제품 크기·crop·anchor·alpha 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C05 사용자 최종 결정: v15 대표 전신 및 기본 초상 유지. click-fullbody-v16.webp는 윙크 표정 파생용 참조로만 보존(DESIGN/manifest); 기본 중립 초상 대체·신규 assetKey·READY·binding 없음."
     },
     {
       "demandId": "demand.prop.c1-p01.sign",
