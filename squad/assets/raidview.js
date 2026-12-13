@@ -515,18 +515,16 @@ export function createRaidView(ctx) {
   }
 
   /* ---------- 방어전 결과 ---------- */
-  function finish(s, run) {
-    if (s.raid && s.raid.fix) { ctx.fix(s, run); return; }   // 복구 의뢰 판(fortview.js)
+  function finish(s, run, res) {
+    if (s.raid && s.raid.fix) { ctx.fix(s, res); return; }   // 복구 의뢰 판(fortview.js)
     const d = D();
     drawGate('rrGate');
     const won = s.phase === 'won';
-    const r = last || { c: s.raid.c, k: s.raid.k };
+    const r = { c: s.raid.c, k: s.raid.k };
     const info = raidInfo(r.c, r.k);
     const el = $('rrBody');
     const ul = box(el, won ? '받은 것' : '수비대');
     if (won) {
-      const res = winRaid(d, r.c, r.k, raidRecord(s, (run && run.start) || s.squad.n));
-      ctx.save();
       $('rrTitle').textContent = '막았어요!';
       line($('rrLine'), RAID_LINES.won);
       li(ul, `코인 +${res.coin.toLocaleString('ko')} · 부품 +${res.parts}`);
@@ -539,8 +537,6 @@ export function createRaidView(ctx) {
       const back = s.raid.front ? 0 : raidBellReturned(s,d);
       li(ul, `남은 병력 ${s.squad.n}명(나갈 때 ${(run && run.start) || s.squad.n}명)${back ? ` · 종탑 소리에 ${back}명이 돌아왔어요` : ''}`);
     } else {
-      const res = loseRaid(d, hurtLess(d));
-      ctx.save();
       $('rrTitle').textContent = '밀렸어요';
       line($('rrLine'), d.guard && d.guard.hurt ? RAID_LINES.hurt : RAID_LINES.lost);
       const g = d.guard;

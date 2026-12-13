@@ -196,7 +196,7 @@ export function createFortView(ctx) {
     const st = newRaid(opt);
     ctx.start(level, st, { c: r.c, k: r.k, n: st.squad.n, name: '복구 의뢰', label: `복구 의뢰 · 수비대 ${st.squad.n}명`, fix: true });
   }
-  function finish(s) {
+  function finish(s,r) {
     const d = D();
     const won = s.phase === 'won';
     const el = $('rrBody');
@@ -207,8 +207,6 @@ export function createFortView(ctx) {
     el.append(h, ul);
     const li = (t) => { const x = document.createElement('li'); x.textContent = t; ul.appendChild(x); };
     if (won) {
-      const r = repair(d, 'run');
-      ctx.save();
       $('rrTitle').textContent = '고쳤어요!';
       line($('rrLine'), RAID_LINES.fixed);
       li(r.ok ? fixedText(r) : '고칠 곳이 없었어요');

@@ -108,3 +108,39 @@ test('E08 D01: cold field shapes admitted only within the shared L2 budget',asyn
   assert.match(bad.reason,/shape budget/);
   assert.equal(near.digest(),before);
 });
+
+test('E08 S04: terminal raid receipt is independent of campaign state and repairs at most once',async()=>{
+  const {applyRaidSettlement}=await import('../../assets/defense.js');
+  const {normalize}=await import('../../assets/store.js');
+  const {stageRaidSettlement,loadRaidSettlement,clearRaidSettlement,loadDurableRun}=await import('../../assets/save.js');
+  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  const d0=normalize({plays:1,coins:100,fort:{fac:{tower:1,lamp:1},scar:['tower','lamp'],sleep:3,fixed:{}}});
+  const rows=new Map([['squad.v1',JSON.stringify(d0)],['squad.run.v1',JSON.stringify({id:'campaign',L:1,state:{}})]]);
+  let fail=false;
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    getItem:k=>rows.get(k)??null,setItem:(k,v)=>{if(fail&&k==='squad.v1')throw new DOMException('progress failure','SecurityError');rows.set(k,v);},removeItem:k=>rows.delete(k)
+  }});
+  const p={v:1,id:'raid-repair-01',c:1,k:1,fix:true,won:true,lead:'',rec:{},rolls:[.2,.7],scar:'tower',sleep:3};
+  try{
+    assert.equal(stageRaidSettlement(p),true);
+    const candidate=load(), first=applyRaidSettlement(candidate,p);
+    assert.equal(first.ok,true);
+    assert.equal(first.result.fixed,'tower');
+    fail=true;assert.equal(save(candidate),false);
+    assert.deepEqual(load().fort.scar,['tower','lamp']);
+    assert.equal(loadRaidSettlement().id,p.id);
+    assert.equal(loadDurableRun().id,'campaign');
+    fail=false;const fresh=load();
+    assert.equal(applyRaidSettlement(fresh,loadRaidSettlement()).ok,true);
+    assert.equal(save(fresh),true);
+    const again=load();
+    assert.equal(applyRaidSettlement(again,p).already,true);
+    assert.deepEqual(again.fort.scar,['lamp']);
+    assert.equal(again.fort.sleep,0);
+    clearRaidSettlement(p.id);assert.equal(loadRaidSettlement(),null);
+    assert.equal(loadDurableRun().id,'campaign');
+    assert.equal(applyRaidSettlement(again,{...p,id:'new-id'}).stale,true);
+  }finally{
+    if(original)Object.defineProperty(globalThis,'localStorage',original);else delete globalThis.localStorage;
+  }
+});

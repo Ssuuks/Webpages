@@ -13,7 +13,7 @@ import {
   load, save as writeProgress, defaults, normalize, probe, storageMode, progressIsCurrent, progressIsIsolated, runWasSettled, rememberRunSettlement, keepBackup, readBackup, UPGRADES, upgCost, totalStars, seen, SAVE_V,
   prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
-import { saveRun, loadRun, loadDurableRun, launchIsCommitted, clearRun, createRunWriter, encodeBackup, decodeBackup } from './save.js';
+import { saveRun, loadRun, loadDurableRun, launchIsCommitted, clearRun, loadRaidSettlement, stageRaidSettlement, clearRaidSettlement, createRunWriter, encodeBackup, decodeBackup } from './save.js';
 import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
@@ -30,8 +30,8 @@ import { createMatesView } from './matesview.js';
 import { MATE_LINES } from './story.js';
 import { createStoryView } from './storyview.js';
 import { recordRoll, firstSortie, beginFirstSortie, recallDue, bossBand, patName, arenaLine } from './chronicle.js';
-import { healSortie, recordSettle, claimDirectRaidSettlement, raidDue } from './guard.js';
-import { syncDefense, FACS, facOn, buildFac, autoDefend, hireDefend } from './defense.js';
+import { healSortie, recordSettle, raidRecord, raidDue } from './guard.js';
+import { syncDefense, FACS, facOn, buildFac, autoDefend, hireDefend, applyRaidSettlement } from './defense.js';
 import { onBoot, onBegin, onFinish, onEndless, onRaid, townNews, newsLeft, newsText, labOpt, bonusCoins, tapPlaza, answerCamp } from './village.js';
 import { plazaInfo, bondInfo, campInfo, winLine, shoutOf } from './bond.js';
 import * as BR from './br.js';
@@ -109,6 +109,7 @@ const runWriter=createRunWriter({locks:navigator.locks,memoryOnly:progressIsIsol
 // same origin lock as battle settlement. Never merge stale absolute balances.
 const pendingProgress = new WeakSet();
 function save(candidate) {
+  if(pendingRaidResult())return false; // terminal journal owns the next durable commit
   if(runWriter.held())return writeProgress(candidate);
   if(pendingProgress.has(candidate))return;
   pendingProgress.add(candidate);
@@ -119,6 +120,7 @@ function save(candidate) {
   runWriter.withLock(()=>{
     pendingProgress.delete(candidate);
     if(data!==candidate||!progressIsCurrent(candidate)){reject('stale');return;}
+    if(pendingRaidResult()){reject('unavailable');return;}
     if(!writeProgress(candidate))reject('unavailable');
   },reject);
 }
@@ -143,6 +145,7 @@ function progressWriteNotice(reason){
 // Run a domain command against freshly read progress, not a view's stale copy.
 function withFreshProgress(command,blocked){
   runWriter.withLock(()=>{
+    if(pendingRaidResult()){blocked('unavailable');return;}
     if(!progressIsIsolated()){
       const latest=load();
       if(latest.corrupt||latest.v>SAVE_V){blocked('unavailable');return;}
@@ -378,7 +381,7 @@ window.addEventListener('popstate', () => {
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
   if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
-  if (!$('scrNotice').hidden) { if(!terminalRetry)$('scrNotice').hidden = true; armHistory(); return; }
+  if (!$('scrNotice').hidden) { if(!terminalRetry&&!pendingRaidResult())$('scrNotice').hidden = true; armHistory(); return; }
   if (mode === 'play' || mode === 'pick') { pause(); armHistory(); return; }
   if (mode === 'card' && !$('cardQuestBack').hidden) {
     $('cardQuestBack').click();
@@ -526,7 +529,7 @@ function goTitle() {
   renderTitle();
   show('scrTown');
   startAttract();
-  setTimeout(nextJoinNotice, 600);
+  if(!showPendingRaid())setTimeout(nextJoinNotice, 600);
 }
 
 /* 숫자 뒤 조사: 레벨 15를 · 레벨 13을 (끝자리 0·1·3·6·7·8은 받침이 있다) */
@@ -743,7 +746,6 @@ const story = createStoryView({
   onFirstRecall: () => { if (mode === 'title') townView.showFirstReturn(); },
 });
 /* 밤 행렬(raidview.js — 단계 5): 비상 띠 · 방어 시트 · 수비대 막사 · 방어전 결과. 셈은 guard.js, 판은 core.newRaid */
-let settlingFixedRaid = false;
 // Side defense uses the same writer lock as direct settlement and facility purchase.
 // Re-read inside the lock; the displayed alert must still be the active alert.
 function settleSideRaid(how,expected,pick) {
@@ -757,12 +759,12 @@ function settleSideRaid(how,expected,pick) {
   },reason=>({ok:false,why:progressWriteNotice(reason)}));
 }
 const raidView = createRaidView({
-  data: () => data, save: () => { if(!settlingFixedRaid) save(data); }, settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
+  data: () => data, save: () => save(data), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
   withWriter: action => withRunSettlement(()=>{if(readSettlementData())action();else deferSettlement(false);}),
   start: (level, st, meta) => startRaid(level, st, meta),
-  fix: (st) => fortView.finish(st),
+  fix: (st,res) => fortView.finish(st,res),
 });
 /* 방어 시설 · 복구(fortview.js — 단계 6). 셈은 defense.js, 복구 의뢰 판은 core.newRaid({ fix }) */
 // Purchase and normal settlement share the same current-version writer lock.
@@ -1436,7 +1438,38 @@ function tryStart(L, opts = {}) {
   ]);
 }
 // A title action takes the same lock a playing/paused tab holds.
-const withRunSettlement=action=>runWriter.withLock(action);
+const withRunSettlement=action=>runWriter.withLock(()=>{
+  if(pendingRaidResult()){goTitle();return;}
+  action();
+});
+function pendingRaidResult(){
+  const p=loadRaidSettlement();
+  return p&&!runWasSettled(progressIsIsolated()?data:load(),p.id)?p:null;
+}
+function commitRaidResult(p){
+  if(!readSettlementData())return {ok:false};
+  const got=applyRaidSettlement(data,p,onRaid);
+  if(!got.ok)return got;
+  if(!got.already&&!writeProgress(data))return {ok:false};
+  clearRaidSettlement(p.id);
+  return got;
+}
+function showPendingRaid(){
+  const p=pendingRaidResult();
+  if(!p)return false;
+  notice('방어전 정산 대기','전투 결과만 보관했어요. 저장을 확인한 뒤 정산하세요. 전투를 다시 할 필요는 없어요.',[
+    {label:'정산 다시 저장',primary:true,fn:()=>runWriter.withLock(()=>{
+      const latest=loadRaidSettlement();
+      if(!latest||latest.id!==p.id){goTitle();return;}
+      const got=commitRaidResult(latest);
+      if(got.stale){
+        clearRaidSettlement(latest.id);goTitle();toast('지난 방어전이거나 복구 대상이 이미 바뀌었어요.',3000);
+      }else if(got.ok){goTitle();toast('방어전 정산을 저장했어요.',2500);}
+      else showPendingRaid();
+    },()=>showPendingRaid())}
+  ]);
+  return true;
+}
 function readSettlementData(){
   if(!progressIsIsolated())data=load();
   return !data.corrupt&&data.v<=SAVE_V;
@@ -2819,6 +2852,7 @@ function begin(L) {
       }
     }
     if(record.mode!=='raid'&&loadRun())clearRun(); // incompatible or already settled
+    if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
     runWriter.claim(record.id);
     beginOwned(L);
   });
@@ -3782,13 +3816,13 @@ function finish(unloading = false) {
   try {
     finishNow(()=>{
       if(unloading)return;
-      if(!resumable||terminalOnDisk||progressIsIsolated()){deferSettlement();return;}
+      if(resumable&&(terminalOnDisk||progressIsIsolated())){deferSettlement();return;}
       readSettlementData();
       keepOwner=true;
       terminalRetry=owner;
       show(null);
       notice('결과를 아직 저장하지 못했어요',
-        '이 창에 결과를 보관하고 있어요. 기기 저장을 확인한 뒤 다시 저장을 누르세요. 창을 닫으면 마지막으로 저장된 시점으로 돌아갈 수 있어요.',[
+        resumable?'이 창에 결과를 보관하고 있어요. 기기 저장을 확인한 뒤 다시 저장을 누르세요. 창을 닫으면 마지막으로 저장된 시점으로 돌아갈 수 있어요.':'방어전 결과의 저장을 완료하지 못했어요. 다시 저장을 누르세요. 결과 기록까지 저장되지 않았다면 창을 닫을 때 결과가 사라질 수 있어요.',[
         {label:'다시 저장',primary:true,fn:()=>{
           if(terminalRetry!==owner||run!==owner||!runWriter.owns(owner.id))return;
           terminalRetry=null;
@@ -3809,7 +3843,25 @@ function clearSettledRun(id) {
 function finishNow(onWriteFailure) {
   if (resultShown) return;
   resultShown = true;
-  if (s.mode === 'raid') { if(s.raid?.front){if(storageMode()==='ok'){const fresh=load();if(!fresh.corrupt)data=fresh;}if(!claimDirectRaidSettlement(data,s.raid.c,s.raid.k,run?.id)){goTitle();toast('이미 정산됐거나 지난 행렬이에요',2200);return;}} mode = 'result'; releaseWake(); hideEta(); settlingFixedRaid=!!s.raid?.front; try { raidView.finish(s, run); if (!(s.raid && s.raid.fix)) { onRaid(data, { won: s.phase === 'won', lead: s.hero ? s.hero.id : '' }); save(data); } } finally { settlingFixedRaid=false; } return; }   // 방어전(raidview.js) — 플레이 기록 · 별 · 진행에는 넣지 않는다 · 대장 인연(village.onRaid — 7-E2)
+  if(s.mode==='raid'){
+    mode='result';releaseWake();hideEta();
+    const target=run.repairTarget??{scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
+    const p=run.raidSettlement??= {
+      v:1,id:run.id,c:s.raid.c,k:s.raid.k,fix:!!s.raid.fix,won:s.phase==='won',
+      lead:s.hero?.id??'',rec:raidRecord(s,run.start||s.squad.n),rolls:[Math.random(),Math.random()],...target
+    };
+    const old=loadRaidSettlement();
+    if(old&&old.id!==p.id&&!runWasSettled(data,old.id)){onWriteFailure();return;}
+    // Even if the small journal cannot be stored, a successful progress
+    // commit is sufficient. If both fail the live tab retains its result.
+    stageRaidSettlement(p,!!old&&runWasSettled(data,old.id));
+    const got=commitRaidResult(p);
+    if(got.stale){clearRaidSettlement(p.id);goTitle();toast('이미 정산됐거나 지난 행렬/복구 대상이에요',2200);return;}
+    if(!got.ok){onWriteFailure();return;}
+    if(got.already){goTitle();toast('이미 정산됐어요',2200);return;}
+    raidView.finish(s,run,got.result);
+    return;
+  }
   mode = 'result';
   releaseWake();
   hideEta();
