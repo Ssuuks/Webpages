@@ -129,19 +129,19 @@
     },
     {
       "subjectId": "nabi",
-      "role": "representative-fullbody-transparent-derivative",
+      "role": "representative-fullbody-clean-derivative",
       "file": "nabi-fullbody-v23-transparent.png",
       "status": "CANDIDATE",
       "referenceOnly": true,
       "assetKeys": [],
       "dimensions": [
         970,
-        1621
+        1622
       ],
       "mode": "RGBA",
-      "bytes": 1265452,
-      "sha256": "e1ea59938bd71038602d2fe170a3c89033c643c2117c12179be28ee32fd21ff8",
-      "gitBlobSha": "f7f882f7fb937db066895bef99e04cd31ae00f2d",
+      "bytes": 1265250,
+      "sha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+      "gitBlobSha": "fb858ae88f44de1fb55900507d754545bb9745b1",
       "derivedFrom": "nabi-fullbody-v23.webp",
       "source": {
         "path": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23.webp",
@@ -151,25 +151,39 @@
       },
       "productApplied": false,
       "review": {
-        "method": "원본 픽셀의 색차 마스크·연결 성분·수동 신발 외곽 마스크 및 가장자리 알파 매팅; 신규 생성/크롭/리사이즈 없음",
+        "method": "사용자 승인 ImageGen 원화 참조 편집. 잔머리·미세 외곽선 단순화, 주요 디자인/자세/복장 및 내부 회화 질감 유지 지시. 생성 RGBA의 alpha endpoint만 0~5→0, 250~255→255 정규화; 완전 투명 RGB 초기화. 추가 코드 마스킹/리사이즈 없음.",
         "alpha": {
           "min": 0,
           "max": 255,
-          "transparentPixels": 967178,
-          "partialPixels": 42534,
-          "opaquePixels": 562658,
+          "transparentPixels": 978672,
+          "partialPixels": 30040,
+          "opaquePixels": 564628,
           "bbox": [
-            144,
-            23,
-            818,
-            1593
-          ]
+            148,
+            24,
+            814,
+            1596
+          ],
+          "normalizedPixels": 592246
         },
-        "opaqueRgbChangedPixels": 0,
-        "visual": "원본 및 흰색·검정·회색 합성 직접 비교. 원본의 주요 얼굴/의상/자세/장비 외곽 유지, 바닥 접지 그림자 제거. 밝은 배경의 머리카락 세선 및 신발 경계는 사용자 확대 검수 필요. RGB 원본에서 복원 불가능한 혼합 경계는 추정임.",
+        "visual": "원본, 이전 마스킹 PoC, 새 흰색·검정·회색 합성 비교. 머리카락 외곽·신발 경계가 더 자연스럽고 굵은 다발 보존. ImageGen 파생으로 얼굴 세부와 소품/의상 주름·자세·코트 끝 등 미세 형상 차이 있음; 원본과 픽셀 동일하지 않음.",
         "userApproval": "PENDING",
         "productDisplay": "NOT_TESTED"
-      }
+      },
+      "revision": "clean-v02",
+      "previousPoC": {
+        "sha256": "e1ea59938bd71038602d2fe170a3c89033c643c2117c12179be28ee32fd21ff8",
+        "gitBlobSha": "f7f882f7fb937db066895bef99e04cd31ae00f2d",
+        "revisionCommit": "239c123f2631a391b70c31f95c72842a0479625c",
+        "method": "pixel-based masking/alpha matting",
+        "status": "SUPERSEDED_POC",
+        "reason": "사용자 결정: 미세 외곽 요소의 자연스러운 단순화가 코드 마스킹보다 중요; ImageGen 참조 편집으로 전환."
+      },
+      "sourceDimensions": [
+        970,
+        1621
+      ],
+      "generatedOriginalSha256": "5dd88730469303ea5932636ce2a7e404b515db03b491f705411f991430b81256"
     }
   ],
   "review": {
