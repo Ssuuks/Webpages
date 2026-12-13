@@ -10,7 +10,7 @@ import { createRenderer, RELIC_COL, WTIER } from './render.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
 import {
-  load, save, wipe, normalize, probe, storageMode, runWasSettled, rememberRunSettlement, keepBackup, readBackup, UPGRADES, upgCost, totalStars, seen, SAVE_V,
+  load, save as writeProgress, wipe, normalize, probe, storageMode, progressIsCurrent, progressIsIsolated, runWasSettled, rememberRunSettlement, keepBackup, readBackup, UPGRADES, upgCost, totalStars, seen, SAVE_V,
   prog, endedCycles, maxCycle, upgLv, addUpg, heroLvOf, addHeroLv, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, addFin, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
 import { saveRun, loadRun, clearRun, createRunWriter, encodeBackup, decodeBackup } from './save.js';
@@ -96,13 +96,67 @@ let slowUntil = 0;
 let slowScale = 1;
 let tutorial = false;   // 1레벨 첫 입력 전 느린 진행
 let resultShown = false;
-const runWriter=createRunWriter({locks:navigator.locks,memoryOnly:()=>storageMode()==='memory',
+const runWriter=createRunWriter({locks:navigator.locks,memoryOnly:progressIsIsolated,
   onBlocked(reason,error){
     if(error)console.warn('Active run writer unavailable',error);
     toast(reason==='busy'?'다른 탭에서 전투 중이에요. 그 탭에서 저장하고 나온 뒤 다시 시도하세요.':'이 브라우저에서 전투 저장을 안전하게 잠글 수 없어요.',3200);
     if(['card','boot'].includes(mode))goTitle();
   },
 });
+// Legacy view callbacks mutate their current progress object before calling save.
+// Commit that whole snapshot only if its source is still current, inside the
+// same origin lock as battle settlement. Never merge stale absolute balances.
+const pendingProgress = new WeakSet();
+function save(candidate) {
+  if(runWriter.held())return writeProgress(candidate);
+  if(pendingProgress.has(candidate))return;
+  pendingProgress.add(candidate);
+  const reject=reason=>{
+    pendingProgress.delete(candidate);
+    if(data===candidate)refreshRejectedProgress(reason);
+  };
+  runWriter.withLock(()=>{
+    pendingProgress.delete(candidate);
+    if(data!==candidate||!progressIsCurrent(candidate)){reject('stale');return;}
+    writeProgress(candidate);
+  },reject);
+}
+function refreshRejectedProgress(reason) {
+  data=load();
+  syncDefense(data);
+  onBoot(data);
+  applySettings();
+  if(mode==='set')renderSet();
+  else if(mode==='upg')renderUpg();
+  else if(!['boot','play','pause','pick','result'].includes(mode)){
+    $('scrNotice').hidden=true;
+    goTitle();
+  }
+  toast(progressWriteNotice(reason),3200);
+}
+function progressWriteNotice(reason){
+  return reason==='busy'?'다른 탭이 저장을 사용 중이에요. 그 탭에서 나온 뒤 다시 시도하세요.'
+    :reason==='stale'?'다른 탭에서 진행이 바뀌었어요. 최신 진행에서 다시 시도하세요.'
+    :'저장을 안전하게 갱신하지 못했어요. 다시 시도해 주세요.';
+}
+// Run a domain command against freshly read progress, not a view's stale copy.
+function withFreshProgress(command,blocked){
+  runWriter.withLock(()=>{
+    if(!progressIsIsolated()){
+      const latest=load();
+      if(latest.corrupt||latest.v>SAVE_V){blocked('unavailable');return;}
+      data=latest;
+      syncDefense(data);
+      onBoot(data);
+    }
+    command();
+  },blocked);
+}
+function progressCommand(command,reject){
+  return new Promise((resolve,rejectError)=>withFreshProgress(()=>{
+    try{resolve(command());}catch(error){rejectError(error);}
+  },reason=>resolve(reject(reason))));
+}
 let frameTimes = [];
 let autoLow = false;
 let wake = null;
@@ -687,25 +741,15 @@ const story = createStoryView({
 let settlingFixedRaid = false;
 // Side defense uses the same writer lock as direct settlement and facility purchase.
 // Re-read inside the lock; the displayed alert must still be the active alert.
-async function settleSideRaid(how,expected,pick) {
-  const transact=()=>{
-    if(storageMode()==='ok'){
-      const fresh=load();
-      if(fresh.corrupt)return {ok:false,why:'저장을 확인해 주세요'};
-      data=fresh;
-    }
+function settleSideRaid(how,expected,pick) {
+  return progressCommand(()=>{
     const r=raidDue(data);
     if(!r||r.c!==expected.c||r.k!==expected.k)
       return {ok:false,stale:true,why:'이미 정산됐거나 지난 행렬이에요'};
     const res=how==='auto'?autoDefend(data,pick):hireDefend(data);
     if(res.ok)save(data);
     return res;
-  };
-  if(storageMode()==='ok'&&navigator.locks?.request){
-    try{return await navigator.locks.request('squad.v1:settlement',transact);}
-    catch(e){console.error(e);return {ok:false,why:'저장을 다시 확인해 주세요'};}
-  }
-  return transact();
+  },reason=>({ok:false,why:progressWriteNotice(reason)}));
 }
 const raidView = createRaidView({
   data: () => data, save: () => { if(!settlingFixedRaid) save(data); }, settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
@@ -718,15 +762,12 @@ const raidView = createRaidView({
 /* 방어 시설 · 복구(fortview.js — 단계 6). 셈은 defense.js, 복구 의뢰 판은 core.newRaid({ fix }) */
 // Purchase and normal settlement share the same current-version writer lock.
 // UI passes the displayed level and does not save a second time after this resolves.
-async function purchaseFacility(id,expectedLv) {
-  const transact=()=>{
-    if(storageMode()==='ok'){const fresh=load();if(fresh.corrupt)return {ok:false,why:'저장을 확인해 주세요'};data=fresh;}
+function purchaseFacility(id,expectedLv) {
+  return progressCommand(()=>{
     const res=buildFac(data,id,expectedLv);
     if(res.ok)save(data);
     return res;
-  };
-  if(storageMode()==='ok'&&navigator.locks?.request){try{return await navigator.locks.request('squad.v1:settlement',transact);}catch(e){console.error(e);return {ok:false,why:'저장을 다시 확인해 주세요'};}}
-  return transact();
+  },reason=>({ok:false,why:progressWriteNotice(reason)}));
 }
 const fortView = createFortView({
   data: () => data, save: () => save(data), purchaseFacility, sfx, toast, compact, goTitle: () => goTitle(),
@@ -743,22 +784,12 @@ function newlyEarned() {
 }
 /* New UI writes use the existing settlement lock, never a second lock domain.
    A callback is synchronous inside the lock; never await a screen animation here. */
-async function brWrite(fn) {
-  const transact = () => {
-    if (storageMode() === 'ok') {
-      const fresh = load();
-      if (fresh.corrupt) return {ok:false,changed:false,why:'corrupt'};
-      data = fresh; syncDefense(data); onBoot(data);
-    }
-    const result = fn(data);
-    if (result.changed) save(data);
+function brWrite(fn) {
+  return progressCommand(()=>{
+    const result=fn(data);
+    if(result.changed)save(data);
     return result;
-  };
-  if (storageMode() === 'ok' && navigator.locks?.request) {
-    try { return await navigator.locks.request('squad.v1:settlement', transact); }
-    catch(e) { console.error(e); return {ok:false,changed:false,why:'lock'}; }
-  }
-  return transact();
+  },reason=>({ok:false,changed:false,why:reason==='unavailable'?'corrupt':'lock'}));
 }
 const brActions = {
   acquisitions: () => BR.acquisitionCards(data),
@@ -1154,16 +1185,16 @@ function renderUpg() {
       fb.textContent = `${fc.toLocaleString('ko')} 코인`;
       fb.disabled = data.coins < fc;
       fb.setAttribute('aria-label', `${F.name} +${fn + 1} — ${fc.toLocaleString('ko')} 코인`);
-      fb.addEventListener('click', () => {
+      fb.addEventListener('click', () => withFreshProgress(() => {
         const c2 = finCost(finLv(data, u.id));
-        if (data.coins < c2 || !finOpenFor(data, u.id)) { sfx.deny(); return; }
+        if (data.coins < c2 || finLv(data,u.id)!==fn || !finOpenFor(data,u.id)) { sfx.deny(); renderUpg(); return; }
         data.coins -= c2;
         addFin(data, u.id);
         save(data);
         sfx.buy();
         renderUpg();
         renderTitle();
-      });
+      },refreshRejectedProgress));
       card.appendChild(fb);
       list.appendChild(card);
       continue;
@@ -1180,15 +1211,16 @@ function renderUpg() {
     btn.textContent = maxed ? '최대' : locked ? '상한' : `${cost.toLocaleString('ko')} 코인`;
     btn.disabled = maxed || locked || data.coins < cost;
     if (locked || maxed) btn.setAttribute('aria-label', `${u.name} 상한 — ${capText}`);
-    btn.addEventListener('click', () => {
-      if (data.coins < cost || maxed || !upgInfo(u).canBuy) { sfx.deny(); return; }
+    btn.addEventListener('click', () => withFreshProgress(() => {
+      const current=upgInfo(u);
+      if (data.coins < cost || current.lv!==lvU || !current.canBuy) { sfx.deny(); renderUpg(); return; }
       data.coins -= cost;
       addUpg(data, u.id);
       save(data);
       sfx.buy();
       renderUpg();
       renderTitle();
-    });
+    },refreshRejectedProgress));
     card.appendChild(btn);
     list.appendChild(card);
   }
@@ -1231,11 +1263,15 @@ function renderSet() {
     input.className = 'switch';
     input.checked = !!data.set[it.id] || (it.id === 'low' && autoLow);
     input.addEventListener('change', () => {
-      data.set[it.id] = input.checked;
-      if (it.id === 'low' && !input.checked) { autoLow = false; frameTimes = []; }
-      save(data);
-      applySettings();
-      sfx.click();
+      const checked=input.checked;
+      withFreshProgress(()=>{
+        data.set[it.id]=checked;
+        if(it.id==='low'&&!checked){autoLow=false;frameTimes=[];}
+        save(data);
+        applySettings();
+        if(mode==='set')renderSet();
+        sfx.click();
+      },refreshRejectedProgress);
     });
     row.appendChild(input);
     list.appendChild(row);
@@ -1298,6 +1334,7 @@ function applyImport() {
 }
 function applyImportLocked() {
   if (!pendingImport) return;
+  if(!progressIsCurrent(data)){refreshRejectedProgress('stale');return;}
   keepBackup(data);
   data = pendingImport;
   pendingImport = null;
@@ -1312,6 +1349,7 @@ function undoImport() {
   withRunSettlement(undoImportLocked);
 }
 function undoImportLocked() {
+  if(!progressIsCurrent(data)){refreshRejectedProgress('stale');return;}
   const b = readBackup();
   if (!b) return;
   keepBackup(data);   // 되돌리기도 되돌릴 수 있게 맞바꾼다
@@ -4449,6 +4487,7 @@ on('bkApply', () => { sfx.click(); applyImport(); });
 on('resetAsk', () => { sfx.click(); $('resetAsk').hidden = true; $('resetConfirm').hidden = false; });
 on('resetNo', () => { sfx.click(); $('resetAsk').hidden = false; $('resetConfirm').hidden = true; });
 on('resetYes', () => withRunSettlement(() => {
+  if(!progressIsCurrent(data)){refreshRejectedProgress('stale');return;}
   keepBackup(data);
   data = wipe();
   clearRun();

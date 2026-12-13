@@ -63,23 +63,24 @@ export function createRunWriter({locks, onBlocked, memoryOnly=()=>false}) {
       catch(error) { if(current===handle)release(); throw error; }
       finally { if(current===handle&&!handle.id)release(); }
     },
+    held:()=>!!current,
     release,
-    withLock(action) {
+    withLock(action, blocked=onBlocked) {
       if(current){action();return;}
-      if(acquiring)return;
+      if(acquiring){if(blocked!==onBlocked)blocked('busy');return;}
       if(!locks?.request){
         if(memoryOnly())enter(()=>{},action);
-        else onBlocked('unsupported');
+        else blocked('unsupported');
         return;
       }
       acquiring=true;
       try {
         locks.request('squad.v1:settlement',{ifAvailable:true},lock=>{
           acquiring=false;
-          if(!lock){onBlocked('busy');return;}
+          if(!lock){blocked('busy');return;}
           return new Promise(unlock=>enter(unlock,action));
-        }).catch(error=>{acquiring=false;onBlocked('lock-error',error);});
-      } catch(error) {acquiring=false;onBlocked('lock-error',error);}
+        }).catch(error=>{acquiring=false;blocked('lock-error',error);});
+      } catch(error) {acquiring=false;blocked('lock-error',error);}
     },
   });
 }

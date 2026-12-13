@@ -81,3 +81,53 @@ with sync_playwright() as w:
  assert snap(b)['id']!=new['id']
  assert not errors, errors
  print('PASS stale pagehide / restart preserve terminal and successor; terminal win credited once; owned restart proceeds',flush=True)
+ # P1-07: same origin, delay delivery of progress notifications to B/C only.
+ # Do not modify the durable save in the race: A settles through the product's resume UI.
+ browser.close()
+ browser=w.chromium.launch(executable_path=os.getenv('SQUAD_CHROMIUM'),headless=True,args=['--no-sandbox','--single-process','--disable-gpu','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'])
+ c=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
+ c.add_init_script("""if(location.protocol==='http:'&&!localStorage.getItem('squad.v1'))localStorage.setItem('squad.v1',JSON.stringify({plays:1,coins:100,maxL:8,stars:{1:3,2:3,3:3,4:3,5:3,6:3,7:3},seenSim:11,tips:{story:1,endgame:1,townStory:1}}));""")
+ def stored(p): return p.evaluate('JSON.parse(localStorage.getItem("squad.v1"))')
+ c.add_init_script("window.addEventListener('storage', e=>{if(window.holdProgressEvent&&e.key==='squad.v1')e.stopImmediatePropagation();},true)")
+ def stale(p): p.evaluate("window.holdProgressEvent=true")
+ a=page(); b=page(); d=page(); stale(b); stale(d)
+ click(b,'#btnSet');click(d,'#resUpg')
+ setrun(a,rows['terminal']);title(a);click(a,'#resumeGo')
+ a.wait_for_function('__squad.mode==="result"')
+ won=stored(a)
+ assert won['coins']>100 and won['stats']['wins']==1 and won['settledRuns'].count('terminal-fixture')==1
+ assert [p.evaluate('__squad.data.coins') for p in [b,d]]==[100,100], [p.evaluate('__squad.data.coins') for p in [b,d]]
+ click(b,'#set-sound')
+ b.wait_for_function("JSON.parse(localStorage.getItem('squad.v1')).set.sound===false")
+ after=stored(a)
+ assert [after[k] for k in ['coins','stats','settledRuns']]==[won[k] for k in ['coins','stats','settledRuns']], after
+ # A legacy optimistic save (ammo picker) must reject a stale full snapshot.
+ ammo=d.locator('#ammoList .buy:not([disabled])').first
+ assert ammo.count()==1
+ ammo.evaluate('e=>e.click()')
+ d.wait_for_function("document.querySelector('#toast').textContent.includes('다른 탭에서 진행이 바뀌었어요')")
+ assert stored(a)==after
+ # Re-open the purchase using a fourth stale view that missed settlement and setting.
+ g=page()
+ # Force this viewport's read to go stale with a real save from A under the run lock next.
+ stale(g);click(g,'#resUpg')
+ a.evaluate('__squad.startLevel(1,{quick:true,cycle:1})');a.wait_for_function('__squad.mode==="play"')
+ click(a,'#btnPause');a.wait_for_function('__squad.mode==="pause"')
+ b.wait_for_function('__squad.mode==="set"')
+ click(b,'#set-music')
+ b.wait_for_function("document.querySelector('#toast').textContent.includes('다른 탭이 저장을 사용')")
+ assert stored(a)['set']['music'] is True
+ # The owning tab can write settings from pause (same lock, no self-deadlock).
+ click(a,'#pSet');click(a,'#set-music')
+ a.wait_for_function("JSON.parse(localStorage.getItem('squad.v1')).set.music===false")
+ click(a,'#setBack');click(a,'#pSaveQuit')
+ a.wait_for_function('__squad.mode==="title"')
+ before=stored(a)
+ assert g.evaluate('__squad.data.set.music') is True
+ g.locator('#upgList .buy:not([disabled])').first.evaluate('e=>e.click()')
+ g.wait_for_function("JSON.parse(localStorage.getItem('squad.v1')).upg.start===1")
+ final=stored(a)
+ assert final['coins']==before['coins']-40 and final['set']['music'] is False
+ assert final['stats']['wins']==1 and final['settledRuns'].count('terminal-fixture')==1
+ assert not errors, errors
+ print('PASS stale settings and growth preserve win/coins/receipt; stale legacy write rejected; non-owner blocked and owner reenters',flush=True)

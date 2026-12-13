@@ -423,19 +423,31 @@ function migrateMates(o, out) {
   out.pets.sel = out.pets.team[0] || '';
 }
 
+// Record the exact durable input behind each mutable progress copy. Timestamps
+// are for display, not write authority; distinct writes can share a clock tick.
+const progressSource = new WeakMap();
+export function progressIsIsolated() {
+  try { localStorage.getItem(KEY); return false; } catch { return true; }
+}
+export function progressIsCurrent(data) {
+  if (!progressSource.has(data) || data.corrupt || data.v > SAVE_V) return false;
+  try { return progressSource.get(data) === localStorage.getItem(KEY); }
+  catch { return progressSource.get(data) === memory; }
+}
 export function load() {
   let raw = null;
   try { raw = localStorage.getItem(KEY); } catch { raw = memory; }
-  if (!raw) return normalize(defaults());
+  let data;
   try {
-    return normalize(JSON.parse(raw));
+    data = normalize(raw ? JSON.parse(raw) : defaults());
   } catch {
     // 읽지 못한 원본은 지우지 않고 옆에 둔다
     try { localStorage.setItem(CORRUPT, raw); } catch { /* 무시 */ }
-    const d = normalize(defaults());
-    d.corrupt = true;
-    return d;
+    data = normalize(defaults());
+    data.corrupt = true;
   }
+  progressSource.set(data, raw);
+  return data;
 }
 
 export const runWasSettled=(d,id)=>!!id&&(d.lastRunId===id||d.settledRuns?.includes(id));
@@ -459,6 +471,7 @@ export function save(data) {
       try { localStorage.removeItem(CORRUPT); localStorage.setItem(KEY, raw); mode = 'ok'; } catch { /* 메모리에만 */ }
     }
   }
+  if (mode === 'ok' || progressIsIsolated()) progressSource.set(data, raw);
 }
 
 export function wipe() {

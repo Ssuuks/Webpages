@@ -417,3 +417,28 @@ test('E07 P1-06: no unlocked persistent fallback when Web Locks are unavailable 
   await new Promise(r=>setImmediate(r));
   assert.deepEqual(blocked,['unsupported','lock-error']);
 });
+test('E07 P1-07: snapshot authority is durable bytes, not Date.now or storage event delivery',async()=>{
+  const {load,save,progressIsCurrent,progressIsIsolated}=await import('../../assets/store.js');
+  const old=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  const entries=new Map();
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    getItem:key=>entries.get(key)??null,setItem:(key,value)=>entries.set(key,value),
+  }});
+  const now=Date.now;Date.now=()=>123;
+  try{
+    const a=load(),b=load();
+    assert.equal(progressIsIsolated(),false);
+    assert.ok(progressIsCurrent(a)&&progressIsCurrent(b));
+    a.coins=214;a.stats.wins=1;a.settledRuns=['run'];
+    save(a);
+    const c=load();
+    assert.equal(c.updated,123);assert.ok(progressIsCurrent(a)&&progressIsCurrent(c));
+    assert.equal(progressIsCurrent(b),false);
+    a.set.sound=false;save(a);
+    assert.equal(load().updated,123);assert.equal(progressIsCurrent(c),false);
+    assert.deepEqual(load().settledRuns,['run']);
+  }finally{
+    Date.now=now;
+    if(old)Object.defineProperty(globalThis,'localStorage',old);else delete globalThis.localStorage;
+  }
+});
