@@ -1,0 +1,170 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createProgress,progressFacts,reduceProgress} from '../../assets/domain/progress.js';
+import {planCampaignSettlement,planEndlessSettlement,planEnding} from '../../assets/domain/settlement.js';
+import {createDefense,defenseFacts,reduceDefense,defenseLaunchFacts} from '../../assets/domain/defense.js';
+import {catalog,wallet,port,facts as rosterFacts} from '../ar-m02/fixtures.mjs';
+import {createRoster,reduceRoster} from '../../assets/domain/roster.js';
+import {planWalletChange} from '../../assets/domain/wallet.js';
+import {defaults} from '../../assets/store.js';
+import {starsFor,coinsFor,endlessCoins} from '../../assets/core.js';
+import {runSig,lapPick,campaignParts} from '../../assets/mates.js';
+import {CALL} from '../../assets/roster.js';
+import * as G from '../../assets/guard.js';
+import * as D from '../../assets/defense.js';
+
+const C='currency:coins',P='currency:parts',T='currency:relic-ticket';
+const must=r=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
+const cp=()=>structuredClone(createProgress());
+const level=(c,L)=>{const p=cp();if(c>1)p.maxL=61;for(let i=2;i<c;i++)p.cyc[i]={maxL:61,cur:60,stars:{},best:{},fails:{},roll:{}};if(c===1)p.maxL=L;else p.cyc[c]={maxL:L,cur:L,stars:{},best:{},fails:{},roll:{}};return p;};
+const activity={spGot:1,heroUses:2,spUp:3,flips:4};
+const campaign=(c,L,outcome='won')=>({runId:'c-'+c+'-'+L,kind:c===1?'campaign':c===2?'learning':'patrol',cycle:c,level:L,tag:'',outcome,troops:{end:100,peak:110},kills:23,crateCoins:13,specials:2});
+const terms={receipt:false,par:100,support:false,coinPct:30,joyPct:10,coinMultiplier:2,activity,deck:['mungchi'],currentLead:'mungchi',anyInput:true,restartCounts:true};
+const walletDeltas=plan=>plan.steps.filter(s=>s.owner==='M04').flatMap(s=>s.command.changes);
+const sum=(changes,id)=>changes.filter(x=>x.id===id).reduce((n,x)=>n+x.delta,0);
+test('M01 campaign reward vectors equal legacy star, coin, first-part and joy policies',()=>{
+ for(const c of [1,2,3])for(const L of [1,5,10,30,60])for(const outcome of ['won','lost'])for(const support of [true,false]){
+  const p=level(c,L),f=campaign(c,L,outcome),ctx={...terms,support},before=structuredClone(p);
+  const a=must(planCampaignSettlement(p,f,ctx));
+  const won=outcome==='won',lv={L,cycle:c,tag:f.tag};
+  const stars=won?(support?1:starsFor(ctx.par,f.troops.end,true,lv)):0;
+  const base=coinsFor(lv,{stats:{kills:f.kills,coins:f.crateCoins},squad:{sp:[{},{}]}},won,stars,ctx.coinPct)*ctx.coinMultiplier+stars*20;
+  assert.equal(a.result.stars,stars);assert.equal(a.result.baseCoins,base);
+  assert.equal(sum(walletDeltas(a),C),base+Math.round(base*ctx.joyPct/100));
+  assert.equal(sum(walletDeltas(a),P),campaignParts({paid:true,won,cycle:c,L,prevStars:0}));
+  assert.deepEqual(p,before);assert.deepEqual(planCampaignSettlement(p,f,ctx),a);
+  assert.equal(a.progress.stats.wins,won?1:0);
+  assert.equal(a.progress.stats.kills,f.kills);
+  const order=a.steps.map(x=>x.owner+':'+x.command.type);
+  assert.ok(order.indexOf('M03:record-settle')<order.indexOf('M01:replace-progress'));
+  assert.ok(order.indexOf('M03:sync-defense')<order.indexOf('M05:campaign-finished'));
+ }
+});
+test('M01 campaign first clear, replay, loss, quit and receipt',()=>{
+ const p=level(2,10),f=campaign(2,10),a=must(planCampaignSettlement(p,f,terms));
+ assert.equal(a.result.parts,CALL.egg);assert.equal(a.progress.cyc[2].maxL,11);
+ const again=must(planCampaignSettlement(a.progress,{...f,runId:'next'},terms));
+ assert.equal(again.result.parts,0);assert.equal(again.result.newStars,0);
+ assert.equal(again.progress.cyc[2].roll[10],'mungchi');
+ const dup=must(planCampaignSettlement(a.progress,f,{...terms,receipt:true}));
+ assert.equal(dup.already,true);assert.deepEqual(dup.steps,[]);
+ const quit=must(planCampaignSettlement(p,{...f,outcome:'aborted'},terms));
+ assert.equal(quit.progress.cyc[2].fails[10],1);assert.equal(walletDeltas(quit).length,0);
+ const free=must(planCampaignSettlement(p,{...f,outcome:'aborted'},{...terms,restartCounts:false}));
+ assert.equal(free.progress.cyc[2].fails[10],undefined);
+ assert.equal(planCampaignSettlement(p,{...f,kind:'attract'},terms).ok,false);
+});
+test('M01 ending gift one-time, learning and cycle selection',()=>{
+ const p=level(1,60);assert.equal(planEnding(p,1).ok,false);
+ const a=must(planCampaignSettlement(p,campaign(1,60),terms));
+ assert.equal(progressFacts(a.progress).endedCycles,1);
+ const b=must(planEnding(a.progress,1));assert.equal(sum(walletDeltas(b),P),CALL.parts);
+ assert.equal(sum(walletDeltas(must(planEnding(b.progress,1))),P),0);
+ assert.equal(must(reduceProgress(b.progress,{type:'select-cycle',cycle:2})).progress.cycle,2);
+ assert.equal(reduceProgress(b.progress,{type:'select-cycle',cycle:3}).ok,false);
+ const c=must(planCampaignSettlement(level(2,10),campaign(2,10),terms));
+ assert.ok(Object.keys(progressFacts(c.progress).learned).length>0);
+});
+function endless(n,outcome='lost'){
+ const runId='end-1',ledger=Array.from({length:n},(_,i)=>({id:runId+':boss:'+(i+1),runId,segment:i+1,grade:(i+1)%6===0?'super':'normal',coin:50,bonus:4,trimCoin:2,bankDelta:56,parts:i%2?10:0}));
+ return {runId,kind:'endless',outcome,segment:n+1,bosses:n,kings:Math.floor(n/6),ledger,baseBossCoins:n*50,bank:n*56,parts:Math.floor(n/2)*10,
+  troops:{end:0,peak:400},kills:127,crateCoins:9,coinMultiplier:2,policy:{unl:3,flame:false},
+  deck:{hero:'mungchi',supports:[{id:'fox'},{id:'bori'}]},stats:{}};
+}
+const ectx={receipt:false,coinPct:30,settlementSeconds:1200,bld:true,petOpen:true,activity};
+test('M01 endless reward vectors, durable clock, boss rows and real M02/M04 reducers',()=>{
+ for(const n of [0,1,5,6,7,12])for(const seconds of [0,299,300,599,600,1199,1200])for(const outcome of ['lost','aborted']){
+  const p=level(1,61),f=endless(n,outcome);if(outcome==='aborted')f.coinMultiplier=1;
+  const a=must(planEndlessSettlement(p,f,{...ectx,settlementSeconds:seconds}));
+  const mul=seconds>=1200?2:seconds>=600?1.5:seconds>=300?1.2:1;
+  const base=endlessCoins({endless:{bank:f.bank},stats:{kills:f.kills,coins:f.crateCoins}},30);
+  assert.equal(a.result.coins,Math.round(base*f.coinMultiplier*mul));
+  let w=wallet(),rs=createRoster();
+  for(const s of a.steps){
+    if(s.owner==='M04')w=must(planWalletChange(catalog,w,s.command.changes)).state;
+    if(s.owner==='M02'){const x=must(reduceRoster(catalog,rs,rosterFacts({maxLevel:61,endedCycles:1}),s.command,port(w)));rs=x.roster;w=x.wallet;}
+  }
+  const sig=runSig(['mungchi','fox','bori'],n);
+  for(const [id,num] of Object.entries(sig))assert.equal(w.balances['currency:signal:'+id],num);
+  assert.equal(w.balances['currency:pick-signal'],lapPick(0,n));
+  assert.equal(w.balances[P],f.parts+CALL.egg*(seconds>=1200?9:seconds>=600?4:seconds>=300?1:0));
+  assert.equal(w.balances[T],seconds>=1200?3:0);
+  assert.equal(w.balances[C],a.result.coins);
+ }
+});
+test('M01 rejects inconsistent ledger; retry immutable and first milestones never repeat',()=>{
+ const p=level(1,61),f=endless(6),a=must(planEndlessSettlement(p,f,ectx));
+ assert.deepEqual(planEndlessSettlement(p,f,ectx),a);
+ assert.equal(must(planEndlessSettlement(a.progress,f,{...ectx,receipt:true})).already,true);
+ const next=endless(6);next.runId='end-2';next.ledger.forEach(x=>{x.runId=next.runId;x.id=next.runId+':boss:'+x.segment;});
+ const b=must(planEndlessSettlement(a.progress,next,ectx));
+ assert.equal(b.result.msEggs,0);assert.equal(b.result.msRelics,0);
+ assert.equal(b.steps.filter(x=>x.owner==='M02').reduce((s,x)=>s+x.command.pick,0),0);
+ assert.equal(planEndlessSettlement(p,{...f,bank:f.bank+1},ectx).ok,false);
+ assert.equal(planEndlessSettlement(p,{...f,ledger:[f.ledger[0],...f.ledger.slice(0,-1)]},ectx).ok,false);
+});
+const ctxAt=(L=5)=>({progress:level(1,L),town:{day:1},quest:{}});
+const rich=()=>wallet({[C]:100000,[P]:1000});
+const sync=(ctx,w=rich())=>must(reduceDefense(createDefense(),ctx,{type:'sync-defense'},port(w))).defense;
+const legacy=(ctx,state,w)=>{
+ const d={...defaults(),...structuredClone(ctx.progress),town:structuredClone(ctx.town),quest:structuredClone(ctx.quest),...structuredClone(state),coins:w.balances[C],parts:w.balances[P]};
+ if(d.guard){d.guard.bp=Object.fromEntries(G.BLUEPRINTS.filter(b=>w.balances['blueprint:'+b.id]).map(b=>[b.id,1]));d.guard.kits=Object.fromEntries(D.KITS.filter(k=>w.balances['item:guard-kit:'+k.id]).map(k=>[k.id,w.balances['item:guard-kit:'+k.id]]));}
+ return d;
+};
+const raidFact=(outcome='won',fix=false)=>({kind:fix?'repair':'defense',runId:'raid-1',outcome,fix,cycle:1,k:1,facilities:[{id:'barricade',index:0,scope:'town',state:'BROKEN'},{id:'barricade',index:1,scope:'run-only',state:'BROKEN'}]});
+test('M03 alarm, settlement history and direct reward/defeat parity; battle damage is not permanent scar',()=>{
+ const ctx=ctxAt(),w=rich(),s=sync(ctx,w),d=legacy(ctx,s,w);
+ assert.deepEqual(defenseFacts(s,ctx,port(w)).due,G.raidDue(d));
+ const f=raidFact(),cmd={type:'terminal',facts:f,receipt:false,rec:{p:1},rolls:[0.1,0.2],lead:'mungchi'};
+ const a=must(reduceDefense(s,ctx,cmd,port(w))),rw=G.winRaid(d,1,1,{p:1},()=>0.1);
+ assert.equal(a.outcome.coin,rw.coin);assert.equal(a.outcome.parts,rw.parts);assert.equal(a.outcome.bp,rw.bp);
+ assert.equal(a.wallet.balances['blueprint:'+rw.bp],1);assert.equal(a.wallet.balances[C]-w.balances[C],rw.coin);
+ assert.deepEqual(a.defense.fort.scar,[]);assert.ok(!('bp' in a.defense.guard));assert.ok(!('kits' in a.defense.guard));
+ assert.deepEqual(reduceDefense(s,ctx,cmd,port(w)),a);
+ assert.equal(must(reduceDefense(a.defense,ctx,{...cmd,receipt:true},port(a.wallet))).already,true);
+ assert.equal(reduceDefense(a.defense,ctx,cmd,port(a.wallet)).code,'STALE');
+ const loss=must(reduceDefense(s,ctx,{...cmd,facts:raidFact('lost')},port(w)));
+ const old=legacy(ctx,s,w),h=G.loseRaid(old,D.hurtLess(old));
+ assert.deepEqual(loss.outcome,h);assert.deepEqual(loss.defense.fort.scar,[]);
+ assert.deepEqual(defenseFacts(loss.defense,ctx,port(w)).due,G.raidDue(old));
+});
+test('M03 auto / hire reward and failure cost parity with injected draws',()=>{
+ for(const how of ['auto','hire'])for(const roll of [0,0.9999]){
+  const ctx=ctxAt(61),w=rich(),s=structuredClone(sync(ctx,w));s.fort.fac.tower=1;
+  const d=legacy(ctx,s,w),due=G.raidDue(d);assert.ok(due);
+  const cmd={type:how,c:due.c,k:due.k,pick:{guard:1},rolls:[roll,0.2]};
+  const a=must(reduceDefense(s,ctx,cmd,port(w)));let i=0;
+  const old=how==='auto'?D.autoDefend(d,cmd.pick,()=>cmd.rolls[i++]):D.hireDefend(d);
+  assert.equal(old.ok,true);assert.equal(a.outcome.won,old.won);
+  assert.equal(a.wallet.balances[C],d.coins);assert.equal(a.wallet.balances[P],d.parts);
+  assert.deepEqual(a.defense.fort,d.fort);assert.deepEqual(a.defense.raid,d.raid);
+  assert.equal(reduceDefense(s,ctx,cmd,port(wallet())).ok,false);
+ }
+});
+test('M03 eight facility levels, dedicated slots, blueprint not spent, repair stale and failed costs',()=>{
+ const ctx=ctxAt(61);let w=wallet({[C]:100000,[P]:1000,...Object.fromEntries(G.BLUEPRINTS.map(b=>['blueprint:'+b.id,1]))});
+ let s=structuredClone(sync(ctx,w));let due=G.raidDue(legacy(ctx,s,w));
+ s.raid.done[due.L]='direct';
+ for(const id of D.FACS.map(f=>f.id)){
+  // Isolated purchase vector for each of the eight facilities and all three levels.
+  let t=structuredClone(s);t.fort.fac={};let money=w;
+  for(let lv=0;lv<3;lv++){
+   const d=legacy(ctx,t,money),expected=D.facCost(d,id);
+   const a=must(reduceDefense(t,ctx,{type:'build-facility',id,expectedLv:lv},port(money)));
+   assert.equal(a.defense.fort.fac[id],lv+1);
+   assert.equal(money.balances[C]-a.wallet.balances[C],expected.coin);
+   assert.equal(money.balances[P]-a.wallet.balances[P],expected.parts);
+   for(const b of G.BLUEPRINTS)assert.equal(a.wallet.balances['blueprint:'+b.id],1);
+   t=a.defense;money=a.wallet;
+  }
+  assert.equal(reduceDefense(t,ctx,{type:'build-facility',id,expectedLv:0},port(money)).code,'STALE');
+ }
+ s.fort.fac={barricade:1,tower:1};s.fort.scar=['barricade','tower'];s.fort.sleep=5;
+ const r={type:'repair-pay',scar:'barricade',sleep:5};
+ assert.equal(reduceDefense(s,ctx,r,port(wallet())).ok,false);
+ const a=must(reduceDefense(s,ctx,r,port(w)));
+ assert.deepEqual(a.defense.fort.scar,['tower']);assert.equal(a.defense.fort.sleep,0);
+ assert.equal(reduceDefense(a.defense,ctx,r,port(a.wallet)).code,'STALE');
+ const b=must(reduceDefense(s,ctx,{type:'terminal',facts:raidFact('won',true),receipt:false,scar:'barricade',sleep:5},port(w)));
+ assert.deepEqual(b.defense.fort.scar,['tower']);assert.deepEqual(b.wallet,w);
+});
