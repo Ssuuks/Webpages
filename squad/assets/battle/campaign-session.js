@@ -1,6 +1,7 @@
 // CD-E07-A: campaign generation/progression is supplied by G01; only BR/L2 executes the encounter.
 // No DOM, Wallet, legacy tick or storage dependency. The app owns settlement and save publication.
 import {createBattle, restoreBattle} from './runtime.js';
+import {questFactsFromBattle} from './campaign-quest-facts.js';
 import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade} from './product.js';
 import {nice} from '../kernel/math.js';
 import {LANES} from './terrain.js';
@@ -93,7 +94,7 @@ export function campaignSettlementFacts(result,rewards) {
   const kills=Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count:0),0);
   return Object.freeze({runId:result.runId,kind:result.mode.kind,outcome:result.outcome,level:result.mode.level,cycle:result.mode.cycle,
     tag:result.mode.tag,grade:result.mode.grade,cause:result.cause,
-    troops:result.troops,kills,crateCoins,specials:result.specials.length,unresolved:Object.freeze(unresolved)});
+    troops:result.troops,kills,crateCoins,specials:result.specials.length,questFacts:questFactsFromBattle(result,key=>rewards[key]),unresolved:Object.freeze(unresolved)});
 }
 
 const portsFor = (mode, rewards) => ({
