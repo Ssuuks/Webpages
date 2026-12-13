@@ -68,7 +68,15 @@ export function villageQuery(state,ctx,wallet,{cycle=1,level=1,dots={}}={}){
 function questState(q,f){
   if(!record(f))return null;
   const st={stats:{},squad:{}};
+  const validLoss=record(f.lossesByCause)&&Object.values(f.lossesByCause).every(count);
   switch(q.t){
+    case 'metric':
+      if(!Number.isFinite(f[q.key])||f[q.key]<0)return null;
+      st.questFacts=f;break;
+    case 'loss':
+      if(!validLoss)return null;st.questFacts=f;break;
+    case 'bossLoss':
+      if(!validLoss||!count(f.peak)||f.peak===0)return null;st.questFacts=f;break;
     case 'keep':
       if(!count(f.end)||!count(f.peak)||f.peak<f.end)return null;
       Object.assign(st.squad,{n:f.end,peak:f.peak});break;
@@ -95,7 +103,7 @@ function questState(q,f){
 export function questFactsFromLegacy(s){
   return deepFreeze(clone({end:s?.squad?.n,peak:s?.squad?.peak,specials:s?.squad?.sp?.length,
     flips:s?.stats?.flips,crates:s?.stats?.crates,treasure:s?.stats?.treasure,luck:s?.stats?.luck,
-    kills:s?.stats?.kills}));
+    kills:s?.stats?.kills,...(s?.questFacts??{})}));
 }
 export function questDecision(state,ctx,cmd,wallet){
   const q=own(Q.QUESTS,cmd.L)?Q.QUESTS[cmd.L]:null;
