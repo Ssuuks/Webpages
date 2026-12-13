@@ -138,7 +138,7 @@ test('C officer: separate source type multiplies with officer group, not entity 
   const ef=find(foes.l2,'l2effect:c-officer'), ab=find(foes.l2,'l2ability:c-officer'), body=find(foes.battle,'bfoe:officer');
   const extra=[d('l2effect','c-test-other',{...ef,group:'c-test-other',op:{...ef.op,multiplier:1.1}}),
     d('l2ability','c-test-other',{...ab,effects:['l2effect:c-test-other']})];
-  const content=await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,...extra],
+  const content=await assembleBattleContent({profile:'product',l2:[...shared,...foes.l2,...field.l2,gun,rider,...extra],
     battle:[...foes.battle,...field.battle,...testBattle,d('bfoe','c-test-other',{...body,abilities:['l2ability:c-test-other']})],
     affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-c-cross-group'}});
   const bt=createBattle({config:cfg({foes:[{z:40,x:-1,def:'bfoe:officer'},{z:40,x:1,def:'bfoe:officer'},
@@ -400,7 +400,7 @@ test('B1 actual production healer excludes rolling drum and boss summon retains 
   const t=l2.spawn(unitSpec({label:'foe',x:0,z:1,hp:10}));
   const drumLabel=C.battle.require('bfoe','bfoe:rolling-drum').data.targetLabel;
   const drum=l2.spawn(unitSpec({label:drumLabel,x:1,z:1,hp:10,defense:'building'}));
-  assert.ok(l2.activate(src,'l2ability:c-heal',{}).ok);
+  const act=l2.activate(src,'l2ability:c-heal');assert.ok(act.ok,JSON.stringify(act));
   assert.ok(l2.entity(t).hp>10);assert.equal(l2.entity(drum).hp,10);
   const bt=make({});assert.ok(bt.command({kind:'enterArena',boss:'bboss:city',x:0,dz:35}).ok);
   for(let i=0;i<1200&&!rec(bt,'bfoe:rolling-drum').length&&!bt.result();i++)run(bt,1,{dir:0});
