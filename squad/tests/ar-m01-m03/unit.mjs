@@ -19,7 +19,7 @@ const cp=()=>structuredClone(createProgress());
 const level=(c,L)=>{const p=cp();if(c>1)p.maxL=61;for(let i=2;i<c;i++)p.cyc[i]={maxL:61,cur:60,stars:{},best:{},fails:{},roll:{}};if(c===1)p.maxL=L;else p.cyc[c]={maxL:L,cur:L,stars:{},best:{},fails:{},roll:{}};return p;};
 const activity={spGot:1,heroUses:2,spUp:3,flips:4};
 const campaign=(c,L,outcome='won')=>({runId:'c-'+c+'-'+L,kind:c===1?'campaign':c===2?'learning':'patrol',cycle:c,level:L,tag:'',outcome,troops:{end:100,peak:110},kills:23,crateCoins:13,specials:2});
-const terms={receipt:false,par:100,support:false,coinPct:30,joyPct:10,coinMultiplier:2,activity,deck:['mungchi'],currentLead:'mungchi',anyInput:true,restartCounts:true};
+const terms={receipt:false,par:100,support:false,coinPct:30,joyPct:10,coinMultiplier:2,activity,deck:['mungchi'],runLead:'mungchi',currentLead:'mungchi',anyInput:true,restartCounts:true};
 const walletDeltas=plan=>plan.steps.filter(s=>s.owner==='M04').flatMap(s=>s.command.changes);
 const sum=(changes,id)=>changes.filter(x=>x.id===id).reduce((n,x)=>n+x.delta,0);
 test('M01 campaign reward vectors equal legacy star, coin, first-part and joy policies',()=>{
