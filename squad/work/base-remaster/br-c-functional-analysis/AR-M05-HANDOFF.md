@@ -28,18 +28,32 @@
 
 ## 4. 실제 questFacts
 
-사용자 승인 변경: 원인별 safe 17개와 drum kill 1개, 총 18개를 실제 terminal facts로 판정 가능한 의뢰로 교체한다. 나머지 42개, 레벨 ID, 보상(노트 1/구조 3/인연 2), 연구 해금 및 게시판 제약은 그대로 유지. 기존 달성 기록도 유지한다.
+사용자 후속 결정(2026-12-13): 병력 유지·총 처치 수로 단순 치환하는 안은 폐기. 새 BR의 기존 durable 활동/원장/기여도/대상 ID를 활용해 다양성을 높인다. 기존 원인별 18개 레벨만 재구성하고 나머지 42개, 레벨 ID, 보상(노트 1/구조 3/인연 2), 연구 해금, 게시판 조건 및 기존 달성 기록 유지.
 
-| 교체 유형 | 레벨 및 목표 |
-|---|---|
-| 병력 유지율 | L4/13/33 50%, L25/35 55%, L20/30/50/55 60%, L60 70% |
-| 전체 좀비 처치 | L9 10, L17 12, L27/29/34/39 15, L52/57 20 |
+| L | 의뢰 | 기존 원천 |
+|---|---|---|
+| 4 | 장애물 충돌로 병력 손실 0 | troops.byCause.prop |
+| 9 | 폭발 좀비 손실 0 | troops.byCause.bomb |
+| 13 | 드럼통 폭발 손실 0 | troops.byCause.drum |
+| 17 | 특수병 좀비 처치 1 | stats.kills special:* → bfoe:* |
+| 20 | 대장 기술 1회 | terminal view.hero.uses |
+| 25 | 특수병 우두머리 피해 1 이상 | contributions.byRole special:* → bboss:* |
+| 27 | 드럼통 1개 파괴 | kills.byDef bprop:drum/roll, bfoe:rolling-drum |
+| 29 | 불로 병력 손실 0 | troops.byCause.fire |
+| 30 | 우두머리 일반 공격/충돌 손실 최대 병력 10% 이하 | troops.byCause boss + boss-clash |
+| 33 | 벽·문·셔터 1개 파괴 | kills.byDef bprop:wall/door/shutter |
+| 34 | 땅굴 공격 손실 0 | troops.byCause.mole |
+| 35 | 특수병 강화 1회 | stats.activity.spUp |
+| 39 | 잃은 병력 1명 이상 회복 | troops.healed (실제 회복량) |
+| 50 | 대장/지원 동료 우두머리 피해 1 이상 | contributions.byRole hero:*/support:* → bboss:* |
+| 52 | 게이트 병력 증가 10명 | troops.byCause.gate.gained |
+| 55 | 대장 기술 2회 | terminal view.hero.uses |
+| 57 | 지뢰 손실 0 | troops.byCause.mine |
+| 60 | 대장·지원·특수병 우두머리 피해 기여도 5% | contributions.byRole, bboss:* 대상 전체 대비 |
 
-수치는 보수적으로 선택한 초기 설계값이며 실제 달성률/최종 밸런스는 별도 게이트. 출현 수량의 구조적 가능성과 판정 경계를 테스트한다. 특정 처치 출처 또는 특정 피해 종류를 판정할 필요가 없어졌으므로 attribution 확장 및 전투 runtime 변경은 하지 않는다. 과거 safe/kill predicate는 과거 자료 비교용으로만 남고 활성 QUESTS에는 없다.
+원인 구분이 가능한 기존 회피 의뢰는 유지 또는 정확한 엔진 분류로 표현하고, 불가능한 벽/개별 보스 패턴/드럼통 처치 출처 판정만 실제 기록 가능한 목표로 교체. 드럼통 **폭발** 손실과 장애물 **충돌** 손실은 구별한다. boss/boss-clash는 화염 등 별도 cause를 포함하지 않는다. 기여도는 기록된 대상별 피해 기준이며 킬 수, 보조 효과 또는 간접 기여를 추정하지 않는다. 대장 스킬은 기존 checkpoint의 hero.uses에서 파생된 terminal view 값이다. 목표 수치 및 조합은 제안된 초기값이며 실플레이 달성률/난이도 검증 별도. 전투 runtime, rules, RNG, checkpoint schema 변경 없음.
 
-`battle/campaign-quest-facts.js::questFactsFromBattle(result,rewardInfo)` → end,peak,specials,flips,crates,luck,treasure,kills. kills는 bfoe:* 합계(보스/장애물 제외). 상자는 실제 reward receipt, lucky/treasure는 reward descriptor를 읽는다. `campaign-session.js::campaignSettlementFacts`가 questFacts를 직접 제공하며 M01은 이 facts를 우선 전달한다. 기존 제품도 campaign-view 종료 projection에서 crates/luck/treasure를 채워 같은 평가 정보를 소비한다. G01 lucky descriptor의 treasure boolean 보존; 미확정 treasure는 추정하지 않는다. `questFactsFromLegacy`는 비교용 adapter.
-
-활성 predicate: keep/kills/sp/flip/crate/treasure/luck. 승리/유료 정산/C2/미달성/게시판 조건 유지. 필요한 metric 누락은 MISSING_QUEST_FACTS reject. A01은 실제 G01 terminal result의 questFacts를 사용한다.
+`battle/campaign-quest-facts.js::questFactsFromBattle(result,rewardInfo,{heroUses})` → 기존 8개 fact 및 위 원장/활동/대상별 파생 지표. G01 `campaignSettlementFacts` 및 실제 session.settlementFacts()가 questFacts를 제공하고 M01이 우선 전달. 기존 제품은 campaign-view 종료 projection에서 동일 questFacts와 상자/행운/보물 집계를 공급. M05 평가에서는 필요한 사실 누락을 MISSING_QUEST_FACTS로 거절. 원인별 기록을 새로 만들어야 하는 의뢰는 없음. 레거시 safe/kill predicate는 과거 비교용으로만 유지; 활성 QUESTS는 loss/bossLoss/metric 및 기존 keep/sp/flip/crate/treasure/luck.
 
 ## 5. S5 N01~03 계약
 
@@ -54,7 +68,7 @@
 | F20-01~05, F21-02~03 | town/population/stage/day/phase/facts | legacy query parity, day, migration |
 | F22-01~05 | decor purchase/place/unplace, joy, festival, migration, coinPct | wallet ownership, stale/shortage/overflow, legacy query |
 | F23-01~02 | dispatch / return / away | actual M02/M04, legacy daySend, observer silence |
-| F24-01~02 | questDecision, terminal projection, notes/once-only, N02 trigger | 60 predicates, spawn target bounds, G01→M01 terminal facts, board boundary, missing facts, duplicate; approved redesign |
+| F24-01~02 | questDecision, terminal projection, notes/once-only, N02 trigger | 60 predicates, native metric boundaries, target availability, G01→M01 terminal facts, board boundary, missing facts, duplicate; diverse redesign |
 | F25-01~02 | research choose/labOpt/labMeta ordered grant | unlock/choice/switch, rounding/actual M02/M04 |
 
 Test entry: `node --test squad/tests/ar-m05/unit.mjs`; existing AR light workflow. Same-source legacy policy comparison is not independent frozen-oracle execution. Final evidence must use exact tested HEAD and CI results; do not mark unexecuted tests PASS. Existing product writer not replaced before A01; terminal projection supplies missing quest metrics. No combat balance, version, permanent storage or N01~03 change. The 18 quest targets are the user-approved exception to legacy equality. No merge before current HEAD verification and independent GO.
