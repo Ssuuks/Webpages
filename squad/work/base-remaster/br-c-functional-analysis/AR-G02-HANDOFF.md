@@ -1,6 +1,6 @@
-# AR-I-G02 S2 — 인수 (HOLD: exact HEAD 실행/독립 검증 전)
+# AR-I-G02 S2 — 인수 (검증 완료 사용자 확인, 머지 대기)
 
-기준 #348 merge c8fe8e7fed45791e384075fcf1ce944b64d9b903, #349 선행 HEAD c0d03d1885feb1a36caa6895acabf7a3550fcd83 (문서만, 먼저 머지). v2.103.0→2.104.0; 사용자 승인 FUT-REVIVE에 한해 BR rules 11/schema 6/state 5, L2 rules 11 불변. 회복 카탈로그 3종·공통 BS/BR 계약만 변경. AR-RESUME-WORKBOARD §4.1 및 AR-ARCHITECTURE G02, #262 승인(포기/전멸 보상 동일 종료 1회), #280 oracle 인수. 구 PR 전체 머지 금지.
+기준 #348 merge c8fe8e7fed45791e384075fcf1ce944b64d9b903, #349 선행 HEAD c0d03d1885feb1a36caa6895acabf7a3550fcd83 (문서만, #349 머지 확인). v2.103.0→2.104.0; 사용자 승인 FUT-REVIVE에 한해 BR rules 11/schema 6/state 5, L2 rules 11 불변. 회복 카탈로그 3종·공통 BS/BR 계약만 변경. AR-RESUME-WORKBOARD §4.1 및 AR-ARCHITECTURE G02, #262 승인(포기/전멸 보상 동일 종료 1회), #280 oracle 인수. 구 PR 전체 머지 금지.
 
 ## 제품 책임 및 결과
 - mode/endless.js: 기존 newEndless/nextSegment, 유물·카드 생성/선택/재굴림, mutRoll/mutSeg, trimB/startSegmentB, 상자·보스 정책을 명시 포트로 추출. core의 공개 façade 및 공용 buildSegment/planChunks/primitive와 기존 숫자·RNG 순서 유지. 기존 BR E07 endless-product의 scratch→typed command→checkpoint/stamp 경계 유지.
@@ -15,13 +15,17 @@
 - G02-FUT-RESONATOR: 사용자 결정 현행 유지·CD-BAL 이관 확정. 원천 증폭 미구현. 현행 12%/30%/1.5m/0.6초 유지.
 - 진격 북 drum, 폭약 배낭 charge, 사다리 ladder: ENDLESS_DEFERRED_RELICS/RELIC_CUT 유지. 기존 소유/해금 목록 삭제하지 않음, 현재 개편 판 신규 공급 제외. 이유: CD에서 기존 행동 원천·공급을 보류했으므로 효과를 임의 복원하면 승인 밖 전투/경로 변경. FOE §5.4: 기존 12행 인수, 신규 배치 미승인; ST-03R/SCENARIO→BR10/AP/U02.
 
-## 요구→심벌→증거 (실행 전)
+## 요구→심벌→증거
 | ID | 정본/구현 | 시험/판정 |
 |---|---|---|
-| F10-01/03/04 | core.buildSegment, modeNewEndless/modeNextSegment, endlessSession | multi-seed/실제 road→boss→offer→restore→road, terminal; 증거 부족(미실행) |
-| F11-01~05/07 | modeMakeOffer3/modeRelicOfferB/modePickCardB/modeRerollCards/modeTrimB/modeStartSegmentB, planEndlessLoadout | 기존 E07 + 신규 stale/구간·arena stamp/roster, 보류 유물; 증거 부족 |
+| F10-01/03/04 | core.buildSegment, modeNewEndless/modeNextSegment, endlessSession | multi-seed/실제 road→boss→offer→restore→road, terminal; 경량 CI 실제 도로/아레나/offer/복원 통과 |
+| F11-01~05/07 | modeMakeOffer3/modeRelicOfferB/modePickCardB/modeRerollCards/modeTrimB/modeStartSegmentB, planEndlessLoadout | 기존 E07 + 신규 stale/구간·arena stamp/roster, 보류 유물; 경량 CI 통과 |
 | F11-06 | modeMutRoll/modeMutSeg, 기존 catalog | 다중 시드 대왕 정책(유물/변이/재굴림/다음 구간 공급) 및 기존 회귀; 고정 oracle 차등은 독립 검토 필요 |
-| #262/ledger | recordEndlessBoss/creditEndlessBoss/endlessSettlementFacts, main.abandonRun | 신규 immutable ledger/abort restore, 기존 S05/S06; 증거 부족 |
+| #262/ledger | recordEndlessBoss/creditEndlessBoss/endlessSettlementFacts, main.abandonRun | 신규 immutable ledger/abort restore, 기존 S05/S06 경량 회귀 통과 |
 | FUT 두 건 | 사용자 승인 recovery 계약/카탈로그, 공명기 현행 유지 | 상대 회복 구현·범위 시험, CD-BAL 수치/공명기 정상 이관 |
 | M01/M03/A01/P02 | 위 결과·입력 및 영구 owner | 정상 이관 |
-명령: node --test squad/tests/ar-*/unit.mjs (경량 CI), 관련 E07/08 실제 제품·저장, #280 oracle 및 main 차등. 개발자는 실행 전 결과를 PASS로 표기하지 않는다. 필수 실제 loss/aborted·다중 시드 생성/카드/유물/변이·supply arena/재진입·캠페인/방어 회귀·저장/브라우저 및 독립 검토 전 HOLD. 30→80, P0/P1 해결, P2 이관, 사용자만 머지.
+명령: node --test squad/tests/ar-*/unit.mjs (경량 CI), 관련 E07/08 실제 제품·저장, #280 oracle 및 main 차등. 개발자는 실행 전 결과를 PASS로 표기하지 않는다. 실제 제품/브라우저 및 oracle 차등은 개발자 직접 재실행하지 않음; 사용자가 독립 검증 완료를 전달했으나 상세 보고서/판정별 증거는 PR에서 확인되지 않음. 30→80, P0/P1 해결, P2 이관, 사용자만 머지.
+
+## S2 종료 기록 (2026-12-13)
+- 제품 검증 HEAD f1e1e973534de1dab40b4c245ed3186ec1b1ba42: [CI #49090552949](https://github.com/Ssuuks/Webpages/actions/runs/49090552949) 464/464, 실패/skip/todo 0. 최초 463/463에서 회복 신규 시험 추가. 사용자 독립 검증 완료 통보 수신. 개발자가 별도 브라우저/oracle 독립 시험을 수행했다는 의미는 아니다.
+- #349 머지 완료. 최신 main 86a148f9ea013387eb2e136d801ffb65e9eb4485의 변경과 S2 변경의 blob-level 3-way 비교 결과 충돌 0. 동기화는 S2 제품 blob 그대로 유지하고 main 아트 변경 보존. #351 머지 후 S3 M01/M03 착수. S3는 위 terminal/ledger 계약만 소비하고 전투 변경/기존 전체 재검증 금지.

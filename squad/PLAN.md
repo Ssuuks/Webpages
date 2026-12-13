@@ -15,7 +15,7 @@
 | CD-BAL | 최종 수치·성장·난이도 밸런싱 | 설계/엔진 | AR 구조 및 실제 콘텐츠 통합, 별도 승인 | 정상 이관 (BR10 실제 콘텐츠 통합 후 별도 승인) | [전환 전략 §2](work/combat-design/COMBAT-TRANSITION.md#2-확정-추진-방향-2026-12-12-사용자-후속-결정) |
 | AR-I | 기존 기능 보존 리팩토링 및 순차 통합 | 엔진/UX | CD-E08 완료 및 재개 승인 | 재개 — 계획 머지 후 패키지별 착수; 기반 재사용, B01~05 대체 완료 | [AR 상세](work/base-remaster/br-c-functional-analysis/AR-ARCHITECTURE.md), [247 배정](work/base-remaster/br-c-functional-analysis/AR-FEATURE-OWNERSHIP.md) |
 | AR-I-G01 | 캠페인·학습·순찰·스테이지 생성; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 완료 — S1 #348 머지, 독립 GO | [S1 인수](work/base-remaster/br-c-functional-analysis/AR-G01-G03-HANDOFF.md) |
-| AR-I-G02 | 무한모드·카드·유물·변이·보스 보상 ledger; FOE-BOARD §5 관련 배치 후보 검토; 부활·응급 회복 통폐합 및 공명기 재설계 필수 인수 | 엔진 | CD-E08 신규 전투 계약 | S2 구현 후보 — 실행·독립 검증 전 HOLD | AR 상세 G02, [G02-FUT-REVIVE / RESONATOR](work/combat-design/CD-E06-T-RESULT.md#미래-할-일--ar-i-g02-무한모드-설계-착수-시-필수-인수) |
+| AR-I-G02 | 무한모드·카드·유물·변이·보스 보상 ledger; FOE-BOARD §5 관련 배치 후보 검토; 부활·응급 회복 통폐합 및 공명기 재설계 필수 인수 | 엔진 | CD-E08 신규 전투 계약 | S2 검증 완료(사용자 확인), #351 머지 대기 | AR 상세 G02, [G02-FUT-REVIVE / RESONATOR](work/combat-design/CD-E06-T-RESULT.md#미래-할-일--ar-i-g02-무한모드-설계-착수-시-필수-인수) |
 | AR-I-G03 | 방어전·전선·시설 효과/파손 ledger; FOE-BOARD §5 관련 배치 후보 검토 | 엔진 | CD-E08 신규 전투 계약 | 완료 — S1 #348 머지, 독립 GO | [S1 인수](work/base-remaster/br-c-functional-analysis/AR-G01-G03-HANDOFF.md) |
 | AR-I-M01 | 진행·별·기록·정산 | 엔진 | M04/M02, G01~03 결과 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 M01 |
 | AR-I-M03 | 방어 관리·경보·자동/위임·시설/수비대 | 엔진 | M04/C01, G03 결과 계약 | 보류 — 선행 계약/착수 게이트 | AR 상세 M03 |
@@ -65,7 +65,7 @@
 
 ### 0.2 후속 패키지별 인수 메모 및 프롬프트 전달 계약
 
-**착수 게이트:** CD-E01~08 종료·머지 및 AR 재개 사용자 지시 확인. [AR 재개 작업판](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md)의 실제 구현 범위, S1~S10 묶음과 의존성, 담당별 이관·첫 프롬프트를 따른다. G01/G03 S1 #348 머지 완료, S2 G02부터 착수. 고급 모델 투입 안내는 S7 착수 전/머지 전 검증 및 S9 종료 직전, [작업판 §4.2](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md#42-고급-모델-투입-알림-게이트-사용자-요청). 나머지는 선행 owner 계약 및 해당 착수 지시 이후 실행. 기존 K01/C01/M02/M04/P01을 재사용하며 제품 연결 여부와 모듈 완료를 분리한다. CD 전체 재검증·구 전투 실행 코드 복원 금지. 미결 후보·수치는 후속 owner/CD-BAL로 이관한다.
+**착수 게이트:** CD-E01~08 종료·머지 및 AR 재개 사용자 지시 확인. [AR 재개 작업판](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md)의 실제 구현 범위, S1~S10 묶음과 의존성, 담당별 이관·첫 프롬프트를 따른다. G01/G03 S1 #348 머지 완료, S2 G02 #351 검증 완료(사용자 확인); 머지 후 S3 M01/M03 착수. 고급 모델 투입 안내는 S7 착수 전/머지 전 검증 및 S9 종료 직전, [작업판 §4.2](work/base-remaster/br-c-functional-analysis/AR-RESUME-WORKBOARD.md#42-고급-모델-투입-알림-게이트-사용자-요청). 나머지는 선행 owner 계약 및 해당 착수 지시 이후 실행. 기존 K01/C01/M02/M04/P01을 재사용하며 제품 연결 여부와 모듈 완료를 분리한다. CD 전체 재검증·구 전투 실행 코드 복원 금지. 미결 후보·수치는 후속 owner/CD-BAL로 이관한다.
 
 | 인수 담당 | 기존 PR/자료 및 확인할 범위 |
 |---|---|

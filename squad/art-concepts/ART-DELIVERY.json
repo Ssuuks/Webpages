@@ -140,11 +140,13 @@
       "subjectId": "mungchi",
       "refs": [
         "actor:mungchi",
-        "source:squad/work/base-remaster/cast/mungchi.md"
+        "source:squad/work/base-remaster/cast/mungchi.md",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/art-concepts/br-character/mungchi/AP1-C02-DESIGN.md"
       ],
       "owner": "A1",
       "status": "READY",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-11 승인 후 인수: D02 신규 A1 기본 대화 초상 채택. neutral은 기존 논리 슬롯 이름이며 실제 표정은 smile-speaking. 전투 SD 제복의 세부 차이 허용; 중립 표정 재제작 요구 없음. public은 첫 만남에서 사용 가능하다는 의미이며 장면 실행/도감 접근은 각 기능 가드 유지."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-11 승인 후 인수: D02 신규 A1 기본 대화 초상 채택. neutral은 기존 논리 슬롯 이름이며 실제 표정은 smile-speaking. 전투 SD 제복의 세부 차이 허용; 중립 표정 재제작 요구 없음. public은 첫 만남에서 사용 가능하다는 의미이며 장면 실행/도감 접근은 각 기능 가드 유지.\n2026-12-13 AP1-C02 V07 대표 디자인 사용자 채택. READY 초상은 직접 대조: 귤빛 단발·별 장교모·노란 목 스카프·네이비 제복·확성기·smile-speaking 표정 보존. 스카프의 매듭/길이와 신규 제복 디테일 차이는 존재. 기존 승인 초상과 binding 유지; 새 초상은 필요 시 V07 기반 후속 기술 후보만. 제품 상태/바인딩 불변."
     },
     {
       "demandId": "demand.portrait.fox.default.neutral",
@@ -174,11 +176,13 @@
       "subjectId": "bori",
       "refs": [
         "actor:bori",
-        "source:squad/work/base-remaster/cast/bori.md"
+        "source:squad/work/base-remaster/cast/bori.md",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/art-concepts/br-character/bori/AP1-C02-DESIGN.md"
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-C02 V06 대표 디자인 사용자 채택. 기존 listen-v01은 얼굴·머리·모자·수첩·표정의 참조로 재사용 가능. 재킷 길이/소매가 새 원피스와 다르므로 신규 기본 초상 납품으로 자동 채택하지 않음. 후속 기술 작업은 V06 전신 기반 초상 후보와 기존 listen을 대조할 것. REQUESTED 유지. 제품 상태/바인딩 불변."
     },
     {
       "demandId": "demand.portrait.nabi.default.neutral",
@@ -214,7 +218,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지. AP1-C01 방울 V06 납품 준비 후보(승인 확인 대기); 동일 원본 크롭은 디자인 참조만. REQUESTED 유지."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지. AP1-C01 방울 V07 얼굴 보정판 사용자 최종 채택(V06 이력 보존); 동일 원본 크롭은 디자인 참조만. REQUESTED 유지."
     },
     {
       "demandId": "demand.portrait.cat.default.neutral",
