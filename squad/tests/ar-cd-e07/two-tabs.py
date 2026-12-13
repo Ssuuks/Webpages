@@ -131,3 +131,15 @@ with sync_playwright() as w:
  assert final['stats']['wins']==1 and final['settledRuns'].count('terminal-fixture')==1
  assert not errors, errors
  print('PASS stale settings and growth preserve win/coins/receipt; stale legacy write rejected; non-owner blocked and owner reenters',flush=True)
+ # Clean startup must not compete with its own initial progress write.
+ browser.close()
+ browser=w.chromium.launch(executable_path=os.getenv('SQUAD_CHROMIUM'),headless=True,args=['--no-sandbox','--single-process','--disable-gpu'])
+ c=browser.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
+ fresh=c.new_page()
+ fresh.on('pageerror',lambda e:errors.append(str(e)))
+ fresh.goto(url,wait_until='domcontentloaded')
+ fresh.wait_for_function("""['play','pause'].includes(window.__squad?.mode)
+   && JSON.parse(localStorage.getItem('squad.run.v1'))?.L===1""")
+ initial=stored(fresh)
+ assert initial['plays']==1 and initial['seenSim']==rows['live']['sim'] and not errors, (initial,errors)
+ print('PASS pristine startup auto-launches L1 with a single initial progress commit',flush=True)

@@ -2816,7 +2816,10 @@ function begin(L) {
   });
 }
 function beginOwned(L) {
-  if(L===1&&!isRaid()&&!isEndless()&&firstSortie(data))beginFirstSortie(data);
+  if(L===1&&!isRaid()&&!isEndless()&&firstSortie(data)){
+    beginFirstSortie(data);
+    if(hasTags()&&(data.seenSim|0)<SIM)data.seenSim=SIM;
+  }
   acc = 0;
   mode = 'play';
   resultShown = false;
@@ -4512,12 +4515,15 @@ function start(hotData) {
   const dropped = oldRun && (oldRun.sim !== SIM || (oldRun.mode==='endless'?oldRun.v!==3:oldRun.v!==2)) && !runWasSettled(data,oldRun.id) ? oldRun : null;
   goTitle();
   // 첫 출격(PLAN.md 3.6a): 새 진행은 메뉴 · 대화 없이 L1로 바로(첫 입력까지 느린 진행) — 손상 · 새 버전 저장 · 하던 판이 있으면 마을부터
-  if (!dropped && !data.corrupt && !(data.v > SAVE_V) && !pendingRun() && firstSortie(data)) { startLevel(1, { quick: true, cycle: 1 }); }
+  const autoFirst=!dropped&&!data.corrupt&&data.v<=SAVE_V&&!pendingRun()&&firstSortie(data);
+  if (autoFirst) startLevel(1, { quick: true, cycle: 1 });
   if (dropped) toast(`게임이 업데이트돼서 하던 판(레벨 ${dropped.L})은 처음부터 다시 해요`, 3600);
   // 난이도 개편 뒤 처음 열었을 때 한 번: 기존 플레이어에게 무엇이 바뀌었는지
   // (영웅 합류 안내 다음 차례에 — nextJoinNotice)
-  if (hasTags() && (data.seenSim | 0) < SIM) {
-    if (!data.corrupt && data.maxL > 1 && !(data.v > SAVE_V)) balanceNote = true;
+  // A clean first sortie persists the marker with its first owned write. A
+  // second boot-time write would contend for the lock already being acquired.
+  if (!autoFirst&&!data.corrupt&&data.v<=SAVE_V&&hasTags()&&(data.seenSim|0)<SIM) {
+    if (data.maxL > 1) balanceNote = true;
     else { data.seenSim = SIM; save(data); }
   }
   if (data.corrupt) {
