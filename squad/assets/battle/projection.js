@@ -4,6 +4,8 @@ import {radiusOf} from './squad.js';
 // never saved, never written back, no RNG. Formation tiers/shot looks/muzzle timing are E07 (§6.15-4/5).
 const deepFreeze = v => { if (v && typeof v === 'object' && !Object.isFrozen(v)) { Object.freeze(v); for (const x of Object.values(v)) deepFreeze(x); } return v; };
 
+// Only visible enemy floor fire; generic fixed effects keep their own presentation.
+const floorFire = new Set(['l2ability:c-fire-trail', 'l2ability:c-fire-death']);
 const len = q => (q ? q.value : undefined);
 /** A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03 §6.10).
  *  Boss strike/charge: shape at the fixed point from the fixed origin (ox/oz). Summon: a marker only (no damage shape). */
@@ -71,7 +73,8 @@ export function buildView(st, l2, content, start) {
     ledger:{lost:sq.ledger.lost,healed:sq.ledger.healed,gained:sq.ledger.gained},
     rewards:(st.stats.rewards??[]).map(x=>({...x})),
     bodies,
-    telegraphs: [...(b ? b.tele.map(t => telegraphShape(content, t)) : []), ...fieldTelegraphs(st, def).map(t => telegraphShape(content, t))],
+    telegraphs: [...(b ? b.tele.map(t => telegraphShape(content, t)) : []), ...fieldTelegraphs(st, def).map(t => telegraphShape(content, t)),
+      ...l2.fixedAreas(floorFire).map(t => telegraphShape(content, {...t, source:'hazard', kind:'floorFire'}))],
     facilities: st.raidFac.list.map((f, index) => ({ index, def: f.def, x: f.x, z: f.z, state: f.state, dur: f.dur, durMax:f.durMax,level:f.lv,contribution:{damage:f.c.damage,absorbed:f.c.absorbed,returned:f.c.healed,activations:f.c.acts} })),
     gates: st.field.gates.map(g => ({ id: g.id, row: g.row, cell: g.cell, value: g.v })),
     // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).

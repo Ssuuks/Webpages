@@ -85,6 +85,14 @@ function admitEncounter(row, field, speed = false) {
 // Reserve the squad's maximum shape, regardless of starting troop count.
 const SQUAD_SHAPE_RESERVE = 3;
 const BOSS_SHAPE_RESERVE = 4;
+function admitSweep(x, d, f) {
+  if (x.sweep === undefined) return;
+  const q = x.sweep;
+  if (!q || d.move?.kind !== 'sway' || !Number.isFinite(q.min) || !Number.isFinite(q.max) ||
+      q.min < -EDGE || q.max > EDGE || q.min >= q.max ||
+      x.x < q.min || x.x > q.max || !Number.isFinite(q.speed) || q.speed <= 0 ||
+      q.speed > MAX_RATE || (q.dir !== -1 && q.dir !== 1)) bad(f, 'invalid bounded sweep');
+}
 function stageShapes(s, content, propNext = 0, gateNext = 0) {
   const rows = [];
   for (const p of s.props.slice(propNext)) {
@@ -170,7 +178,7 @@ function admitStage(s, content, f) {
   });
   band(s.winds, f + '.winds', w => { if (!(Math.abs(w.vx) <= 20)) bad(f + '.winds', '|vx| <= 20'); });
   band(s.zones, f + '.zones', w => { defOf(content, w.def, 'bzone'); if (!Number.isFinite(w.x0) || !Number.isFinite(w.x1) || w.x1 < w.x0) bad(f + '.zones', 'x0 <= x1'); });
-  for (const x of s.props) { admitEncounter(x, f + '.props'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
+  for (const x of s.props) { admitEncounter(x, f + '.props'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); admitSweep(x, d, f + '.props.sweep'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
   if(s.recoveryFloor!==undefined&&(!Number.isSafeInteger(s.recoveryFloor)||s.recoveryFloor<1))bad(f+'.recoveryFloor','positive integer');
@@ -1161,6 +1169,13 @@ function runtime(cfg, content, st0, l20, ports) {
     }
     for (const p of st.field.props) {
       known('bprop', p.def, 'field.props'); linked(p, 'prop', 'field.props');
+      if (p.sweepRow !== undefined) {
+        int(p.sweepRow, 0, st.field.propNext - 1, 'field.props.sweepRow');
+        const row = ctx.stage.props[p.sweepRow];
+        need(!!row.sweep && row.def === p.def && row.x === p.x0 && row.z === p.z &&
+          Number.isFinite(p.sweepAt) && p.sweepAt >= 0 && p.sweepAt <= st.clock.t &&
+          p.x >= row.sweep.min && p.x <= row.sweep.max, 'field.props.sweep', 'supplied sweep and clock');
+      }
       if (p.rewardKey !== undefined) need(isSrc(p.rewardKey) && defOf(content, p.def, 'bprop').reward?.kind === 'external' && ctx.stage.props.some(x => x.def === p.def && x.rewardKey === p.rewardKey), 'field.props.rewardKey', 'supplied external key');
       need(p.trig === null || (!!defOf(content, p.def, 'bprop').trigger && Number.isFinite(p.trig.at)), 'field.props.trig', 'trigger');
     }

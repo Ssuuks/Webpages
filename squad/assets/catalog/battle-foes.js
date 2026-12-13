@@ -40,7 +40,7 @@ export const l2 = [
   ab('bomb-collateral', { ...event(2.2), targetLabels: ['foe','boss','prop'], coefficient: 1.5 }),
   ab('leap', { ...event(1.2), coefficient: 1.2 }),
   ab('heal', { attackType: undefined, ...event(3), ...friendly, coefficient: 0.5, period: S(0.8), effects: ['l2effect:mend'] }),
-  ab('fire-trail', { ...event(0.8, 0.1, 4, 0.5), period: S(0.8), coefficient: 0.25 }),
+  ab('fire-trail', { ...event(0.8, 0.1, 4, 0.5), targeting: { mode: 'self', autoWithoutTarget: true }, period: S(0.8), coefficient: 0.25 }),
   ab('fire-death', { ...event(1.2, 0.2, 5, 0.5), coefficient: 0.35 }),
   ab('emerge', { ...event(1.2), coefficient: 1.2 }),
   ab('cannon', { ...point(2, 1.2), range: M(30), period: S(2.5), coefficient: 1.6 }),

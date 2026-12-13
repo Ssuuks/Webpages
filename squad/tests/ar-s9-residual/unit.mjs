@@ -1,0 +1,244 @@
+// S9 residual witnesses imported from #373 and extended for the #366 fixes.
+// These tests exercise the active BR and owner reducers; view projection is not canvas acceptance.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless} from '../../assets/core.js';
+import {biomeOf} from '../../assets/roster.js';
+import {createProductBattleContent,productRequiredAhead} from '../../assets/battle/product.js';
+import {createCampaignSession,projectCampaignStage} from '../../assets/battle/campaign-session.js';
+import {newCampaignDisplay,syncCampaignView,campaignBotInput} from '../../assets/battle/campaign-view.js';
+import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
+import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
+import {createProgress} from '../../assets/domain/progress.js';
+import {createDefense,reduceDefense,defenseFacts} from '../../assets/domain/defense.js';
+import {wallet,port} from '../ar-m02/fixtures.mjs';
+import {raidRecord,GUARD} from '../../assets/guard.js';
+const C=await createProductBattleContent();
+const clone=x=>structuredClone(x);
+const ok=r=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
+function battle(stage={},initial={}) {
+  const s={speed:0,rows:[],foes:[],props:[],...stage};
+  s.window={ahead:Math.max(90,productRequiredAhead(C,s)),back:14};
+  return createBattle({content:C,config:{seed:42,runId:'s9-residual',squad:'bsquad:main',mode:{win:'none'},
+    stage:s,initial:{troops:200,attackMul:0.000001,...initial},loadout:{specials:[],facilities:[],specialCap:4}}});
+}
+function run(b,n,input={tx:0},observe=()=>{}) {
+  const cues=[];
+  for(let i=0;i<n&&!b.result();i++){b.step(typeof input==='function'?input(i):input);cues.push(...b.cues());observe(b);}
+  return cues;
+}
+const foe=(id,z=12,more={})=>({def:'bfoe:'+id,x:0,z,...more});
+const prop=(id,z=8,more={})=>({def:'bprop:'+id,x:0,z,...more});
+const has=(c,k,p=()=>true)=>c.some(x=>x.kind===k&&p(x));
+const row=(z)=>({z,cells:[{op:'add',value:3,x0:-5,x1:5}]});
+let generated;
+function levels(){
+  if(!generated){
+    generated=[];
+    for(let L=1;L<=60;L++)generated.push(prepareLevel(L,2));
+    for(const seg of [7,13,19,25,36])for(let seed=1;seed<=12;seed++)
+      generated.push(buildSegment(seed,seg,200,1,0,{bk:true,terrain:true,obs:true}));
+  }
+  return generated;
+}
+function projected(lv){return projectCampaignStage(C,lv,{endless:true}).stage;}
+function findLevel(pred){const l=levels().find(pred);assert.ok(l,'required generated witness missing');return l;}
+
+test('F03-07 generated ordinary/stake/jack/think/last gate rows reach BR with exact operands',()=>{
+  for(const kind of ['plain','stake','jack','think','last']){
+    const lv=findLevel(l=>l.rows.some(r=>r.kind===kind)), r=lv.rows.find(r=>r.kind===kind);
+    const actual=projected(lv).rows.find(x=>x.z===r.z);
+    assert.deepEqual(actual.cells.map(c=>[c.op,c.value]),r.cells.map(c=>[c.op,c.v]));
+    if(kind==='jack')assert.ok(actual.cells.some(c=>c.shot&&c.shot.cap>c.value));
+  }
+});
+test('F03-08 guard/trap/crisis linked rows keep order, geometry and operands',()=>{
+  for(const kind of ['guard','trap','crisis']){
+    const lv=findLevel(l=>l.rows.some(r=>r.kind===kind)),p=projected(lv);
+    for(const r of lv.rows.filter(r=>r.kind===kind)){
+      const live=p.rows.find(x=>x.z===r.z);
+      assert.deepEqual(live.cells.map(c=>[c.x0,c.x1,c.op,c.value]),r.cells.map(c=>[c.x0,c.x1,c.op,c.v]));
+    }
+    assert.ok(p.rows.every((r,i)=>!i||r.z>=p.rows[i-1].z));
+  }
+});
+test('F04-05 actual armored door receives rifle versus sniper damage under the adopted affinity matrix',()=>{
+  // Both bodies use the same weapon, same HP/position; expected ratio derives from the approved candidate matrix.
+  for(const weapon of ['rifle','marksman']){
+    const loss=def=>{const b=battle({props:[prop(def,8,{hp:100000})]},{weapon:'bweapon:'+weapon,attackMul:1});
+      run(b,90);const p=b.view().field.props[0];assert.ok(p);const l=b.l2view().ledger()[b.state().forces.body.l2];assert.ok(l.hits>0);return (100000-p.hp)/l.hits;};
+    const wall=loss('wall'),door=loss('door');
+    assert.ok(wall>0&&door>0);
+    // Both use building defense, not a legacy door-specific hidden multiplier (DL03).
+    assert.ok(Math.abs(wall-door)<1e-5,JSON.stringify({weapon,wall,door}));
+  }
+});
+test('F04-08 generated gaunt contains saws before its follow-up gate',()=>{
+  const l=findLevel(l=>l.rows.some(r=>r.kind==='gaunt')), p=projected(l);
+  const r=l.rows.find(r=>r.kind==='gaunt');
+  assert.ok(p.props.some(x=>x.def==='bprop:saw'&&x.z<r.z&&r.z-x.z<30));
+  assert.ok(p.rows.some(x=>x.z===r.z&&x.cells.length===3));
+});
+test('F04-10 actual acceleration pad crosses two consecutive gates faster without double gain',()=>{
+  const go=pad=>{const b=battle({speed:3,rows:[row(4),row(8)],...(pad?{pads:[{z0:0,z1:12,mul:2}]}:{})});
+    const ticks=[];for(let i=0;i<240&&ticks.length<2;i++){b.step({tx:0});for(const c of b.cues())if(c.kind==='gate')ticks.push(i);}
+    assert.equal(ticks.length,2);assert.equal(b.facts().n,206);return ticks;};
+  const a=go(false),b=go(true);assert.ok(b[0]<a[0]&&b[1]<a[1]);
+});
+test('F04-19 production rock triggers fixed warning; staying is hit, leaving avoids loss',()=>{
+  const go=away=>{const b=battle({props:[prop('rock',0.8)]});let warning=false;
+    const cues=run(b,180,()=>({tx:away&&warning?4.4:0}),x=>{warning||=x.view().telegraphs.some(t=>t.source==='hazard');});
+    assert.ok(warning);assert.ok(has(cues,'event',x=>x.what==='trigger'));return cues;};
+  assert.ok(has(go(false),'loss',c=>c.cause==='rock'));
+  assert.ok(!has(go(true),'loss',c=>c.cause==='rock'));
+});
+test('F04-22 compound trap: fire, mine and saw all reach the real stage and resolve independently',()=>{
+  const b=battle({props:[prop('saw',0.4),prop('mine',1)],zones:[{def:'bzone:fire',x0:-2,x1:2,z0:-1,z1:5}]});
+  const c=run(b,220);
+  for(const cause of ['fire','mine','saw'])assert.ok(has(c,'loss',x=>x.cause===cause),cause);
+});
+test('F04-25 generated half-road saw remains inside its authored lane during active movement',()=>{
+  // Generator CHUNK.wave places its half saw exactly z + 26 - PHYS.sawHorde.ahead (6).
+  const cases=levels().flatMap(l=>(l.saws??[]).filter(s=>s.trap&&s.xa*s.xb>0&&l.chunks?.some(c=>c.kind==='wave'&&Math.abs(s.z-c.z-20)<1e-8)).map(s=>({l,s})));
+  assert.ok(cases.length,'actual generated wave-front half-saw witness required');
+  const {l,s}=cases.sort((a,b)=>Math.abs(a.s.x)-Math.abs(b.s.x))[0];
+  const p=projected(l).props.find(x=>x.def==='bprop:saw'&&x.z===s.z&&x.x===s.x);
+  assert.ok(p);
+  const b=battle({props:[{...p,z:8}]});let min=Infinity,max=-Infinity;
+  run(b,240,{},x=>{const q=x.state().field.props[0];if(q){min=Math.min(min,q.x);max=Math.max(max,q.x);}});
+  assert.ok(max-min>(s.xb-s.xa)*0.9,'the saw actually traverses its half');
+  const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  for(let i=0;i<90;i++){b.step({tx:0});re.step({tx:0});}
+  assert.deepEqual(re.checkpoint(),b.checkpoint());
+  assert.ok(min>=s.xa-1e-6&&max<=s.xb+1e-6,JSON.stringify({seed:l.seed,segment:l.params.seg,authored:[s.xa,s.xb],start:s.x,observed:[min,max]}));
+});
+for(const [id,key] of [['F05-02','spit'],['F05-13','cannon']])test(id+' actual '+key+' ranged attack inflicts its own loss',()=>{
+  const b=battle({foes:[foe(key,12,{hp:100000})]});
+  const c=run(b,360);
+  assert.ok(has(c,'loss',x=>x.cause===key),JSON.stringify(c.slice(-15)));
+});
+test('F05-05 actual shield enemy receives rifle affinity and shotgun differs',()=>{
+  const damage=(id,weapon)=>{const b=battle({foes:[foe(id,8,{hp:100000,speed:0})]},{weapon:'bweapon:'+weapon,attackMul:1});
+    run(b,90);return 100000-b.view().foes[0].hp;};
+  const rifle=damage('shield','rifle')/damage('grunt','rifle');
+  const shotgun=damage('shield','shotgun')/damage('grunt','shotgun');
+  assert.ok(rifle>1&&shotgun<1,JSON.stringify({rifle,shotgun}));
+});
+test('F05-06 production bomb contact consumes once; shot kill excludes squad collateral',()=>{
+  const touch=battle({foes:[foe('bomb',0.5)]});
+  const tc=run(touch,90);
+  assert.ok(has(tc,'contact',c=>c.ok));assert.ok(has(tc,'loss'));
+  assert.equal(touch.state().foes.active.length,0);
+  const shot=battle({foes:[foe('bomb',8,{hp:1})]},{attackMul:100});
+  const sc=run(shot,90);
+  assert.ok(has(sc,'kill'));assert.ok(!has(sc,'loss'));assert.ok(!has(sc,'contact'));
+});
+test('F05-11 production moving fire enemy leaves fixed periodic hazard at successive positions',()=>{
+  const b=battle({foes:[foe('firez',14,{hp:100000})]});
+  const positions=new Set();
+  run(b,150,{tx:0},x=>{
+    const st=x.l2view().snapshot();
+    for(const q of st.queue)if(q.kind==='pulse'&&st.acts[q.act]?.ab==='l2ability:c-fire-trail'){
+      assert.equal(q.fixed,true);assert.equal(q.n,4);positions.add(Math.round(q.oz*100));
+      assert.ok(x.view().telegraphs.some(t=>t.kind==='floorFire'&&t.x===q.ox&&t.z===q.oz&&t.radius===0.8),
+        'the actual danger circle reaches the renderer, even before the first pulse');
+    }
+  });
+  assert.ok(positions.size>=2,'moving foe must leave more than one fixed trail area; observed='+positions.size);
+  const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  assert.deepEqual(re.view().telegraphs,b.view().telegraphs);
+  for(let i=0;i<90;i++){b.step({tx:0});re.step({tx:0});}
+  assert.deepEqual(re.checkpoint(),b.checkpoint());
+});
+for(const [id,biome,roles] of [['F05-20','forest',['volley']],['F05-23','snow',['double']],['F05-23','city',['wide']]])test(id+' production '+biome+' boss resolves '+roles.join('/')+' pattern with warning',()=>{
+  const b=battle();ok(b.command({kind:'enterArena',boss:'bboss:'+biome,x:0,dz:30,speed:0.01,hp:100000}));
+  const d=C.battle.require('bboss','bboss:'+biome).data;
+  const keys=d.patterns.map(p=>p.role);
+  const tele=new Set(),c=run(b,1800,{tx:0},x=>{for(const t of x.state().foes.boss?.tele??[])tele.add(keys[t.pat]);});
+  for(const role of roles){assert.ok(tele.has(role),'warning '+role);assert.ok(has(c,'pattern',x=>x.ok&&keys[x.pat]===role),'resolve '+role);}
+});
+test('F05-28 production brute has more HP and moves more slowly than grunt',()=>{
+  const b=battle({foes:[foe('grunt',30,{x:-3}),foe('brute',30,{x:3})]});
+  run(b,60);const g=b.view().foes.find(x=>x.def==='bfoe:grunt'),r=b.view().foes.find(x=>x.def==='bfoe:brute');
+  assert.ok(g&&r);assert.ok(r.maxHp>g.maxHp&&r.z>g.z);
+});
+test('F10-03 rich and lean mood applies to the generated gate values consumed by BR',()=>{
+  for(const mood of ['rich','lean']){
+    const seed=Array.from({length:100},(_,i)=>i+1).find(s=>segMood(s,7)===mood);assert.ok(seed);
+    const lv=buildSegment(seed,7,200,1,0,{bk:true,terrain:true,obs:true});
+    assert.equal(lv.mood,mood);const p=projected(lv);
+    assert.deepEqual(p.rows.flatMap(r=>r.cells.map(c=>c.value)),lv.rows.slice().sort((a,b)=>a.z-b.z).flatMap(r=>r.cells.map(c=>c.v)));
+    assert.deepEqual(lv,buildSegment(seed,7,200,1,0,{bk:true,terrain:true,obs:true}));
+  }
+});
+const ctx=L=>({progress:{...clone(createProgress()),maxL:L},town:{day:1},quest:{}});
+const w=wallet({'currency:coins':100000,'currency:parts':1000});
+const sync=(state,L,money=w)=>ok(reduceDefense(state,ctx(L),{type:'sync-defense'},port(money)));
+test('F12-06 passed alert resolves without fee/reward and cannot repeat its notice',()=>{
+  const first=sync(createDefense(),6),next=sync(first.defense,11,first.wallet);
+  assert.deepEqual(next.wallet,first.wallet);assert.equal(next.defense.raid.pend.length,0);
+  assert.ok(['pass','lost'].includes(next.defense.raid.done[5]));assert.ok(next.defense.raid.news.some(n=>n.k===1&&n.how==='pass'));
+  const again=sync(next.defense,11,next.wallet);
+  assert.deepEqual(again.defense,next.defense);assert.deepEqual(again.wallet,next.wallet);
+});
+test('F15-13 L30 clear grants tower exactly once without payment',()=>{
+  const a=sync(createDefense(),30),b=sync(a.defense,31,a.wallet);
+  assert.equal(a.defense.fort.fac.tower??0,0);
+  assert.equal(b.defense.fort.fac.tower,1);assert.equal(b.defense.fort.gift,1);
+  assert.deepEqual(b.wallet,a.wallet);
+  assert.deepEqual(sync(b.defense,31,b.wallet).defense,b.defense);
+});
+test('F19-04 direct defense perfect/close/fast record boundaries and non-win exclusion',()=>{
+  const s={phase:'won',stats:{lost:0},squad:{n:100},boss:{t:GUARD.fast*10},params:{bossKill:10}};
+  assert.deepEqual(raidRecord(s,100),{p:1,f:1});
+  s.stats.lost=100;s.squad.n=Math.floor(GUARD.close*100);s.boss.t+=0.001;
+  assert.deepEqual(raidRecord(s,100),{a:1});
+  s.squad.n++;assert.deepEqual(raidRecord(s,100),{});
+  s.phase='lost';assert.deepEqual(raidRecord(s,100),{});
+});
+test('F29-05 real endless offer projection, select one and advance through product owner',()=>{
+  const p=makeEndlessProduct({content:C,runId:'s9-card',screen:newEndless({seed:531,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost'],supply:{revive:true}})});
+  for(let i=0;i<5000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
+  assert.equal(p.facts().phase,'offer');assert.ok(p.screen.endless.offer.length>=2);
+  const t=p.facts().tick;p.step({tx:0});assert.equal(p.facts().tick,t);
+  assert.equal(p.choose(0),true);assert.equal(p.screen.endless.seg,2);
+});
+function viewFixture(){
+  const l=prepareLevel(3,1);
+  const b=createCampaignSession({content:C,runId:'s9-view',level:l,biome:biomeOf(3).id,bossGap:BOSS_GAP,start:200,specials:[{id:'medic',lv:2}]});
+  const s=newCampaignDisplay(l);syncCampaignView(s,b);return {b,s};
+}
+test('F31-01 real gate view maps live values and crossing removal',()=>{
+  const {b,s}=viewFixture();let seen=false;
+  for(let i=0;i<1000&&!b.result();i++){
+    b.step(campaignBotInput(s));syncCampaignView(s,b,{events:true});const p=b.view();
+    for(const g of p.gates)assert.equal(s.rows[g.row].cells[g.cell].v,Math.floor(g.value-(p.drain[g.row+':'+g.cell]??0)+1e-9));
+    if(s.ev.some(e=>e.t==='gate')){seen=true;break;}
+  }
+  assert.ok(seen);
+});
+test('F31-02 active foe/prop identities and HP reach the presentation adapter',()=>{
+  const b=battle({foes:[foe('grunt',10,{hp:100000,speed:0})],props:[prop('wall',12,{hp:100000})]});
+  const s=newCampaignDisplay(prepareLevel(3,1)),session={...b,rewardInfo:()=>null,settlementFacts:()=>null};let seen=false;
+  for(let i=0;i<60&&!b.result();i++){
+    b.step({tx:0});syncCampaignView(s,session,{events:true});const p=b.view();
+    for(const f of p.foes){const x=s.foes.find(o=>o.id===f.id);assert.ok(x);assert.equal(x.hp,f.hp);assert.equal(x.x,f.x);seen=true;}
+    for(const o of p.field.props.filter(x=>x.def!=='bprop:saw')){const x=s.props.find(q=>q.id===o.id);assert.ok(x);assert.equal(x.hp,o.hp);}
+    if(seen)break;
+  }
+  assert.ok(seen);
+});
+test('F31-03 squad size and special identity/level survive projection on real battle ticks',()=>{
+  const {b,s}=viewFixture();for(let i=0;i<120;i++){b.step(campaignBotInput(s));syncCampaignView(s,b,{events:true});const p=b.view();
+    assert.equal(s.squad.n,p.n);assert.equal(s.battleRadius,p.squad.radius);
+    assert.deepEqual(s.squad.sp.map(o=>[o.k,o.lv]),p.squad.specials.map(o=>[o.kind.split(':').at(-1),o.lv]));}
+  assert.ok(s.squad.sp.some(o=>o.k==='medic'&&o.lv===2));
+});
+test('F31-05 real boss HP and warning projection agree with BR through arena entry',()=>{
+  const b=battle();ok(b.command({kind:'enterArena',boss:'bboss:desert',x:0,dz:30,speed:0.01,hp:100000}));
+  const s=newCampaignDisplay(prepareLevel(3,1)),session={...b,rewardInfo:()=>null,settlementFacts:()=>null};let boss=false,warning=false;
+  for(let i=0;i<600&&!b.result();i++){b.step({tx:0});syncCampaignView(s,session,{events:true});const p=b.view();
+    if(p.boss){boss=true;assert.equal(s.boss.hp,p.boss.hp);assert.equal(s.boss.max,p.boss.maxHp);assert.deepEqual(s.newTelegraphs,p.telegraphs);if(p.telegraphs.length){warning=true;break;}}
+  }
+  assert.ok(boss);assert.ok(warning,'actual boss warning witness required');
+});

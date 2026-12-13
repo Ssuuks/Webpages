@@ -57,7 +57,9 @@ export function projectCampaignStage(content, level, {scope='campaign',endless=f
     if (!props.has(p.kind)) throw new TypeError('Unmapped campaign prop '+p.kind);
     return {...loc,def:get(content,'bprop','bprop:'+p.kind).id};
   });
-  objects.push(...(level.saws??[]).map(({x,z})=>({def:'bprop:saw',x,z})),
+  objects.push(...(level.saws??[]).map(({x,z,trap,xa,xb,spd,dir})=>({def:'bprop:saw',x,z,
+    // Preserve the authored half-road sweep, without changing the common saw hit shape or damage.
+    ...(trap&&xa*xb>0 ? {sweep:{min:xa,max:xb,speed:spd,dir}} : {})})),
     ...(level.rocks??[]).map(({x,z})=>({def:'bprop:rock',x,z})),
     ...(level.mines??[]).map(({x,z})=>({def:'bprop:mine',x,z})));
   const stage={speed:level.speed,arenaZ:level.arenaZ,rows,foes,props:objects.sort(byZ),walls:bandWalls(level),

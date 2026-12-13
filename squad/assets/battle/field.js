@@ -156,7 +156,7 @@ export function propWindow(ctx) {
     ctx.link(l2, { role: 'hazard:' + d.label, def: row.def, kind: 'prop', id });
     // x0: sway centre; next: persistent contact clock; trig: telegraphed trigger {at, x, z} once started; group: lucky
     // box group of the stage row (null = none).
-    fd.props.push({ id, def: row.def, l2, x: row.x, z: row.z, x0: row.x, bit: false, next: 0, trig: null, group: row.group ?? null, ...(row.rewardKey === undefined ? {} : { rewardKey: row.rewardKey }) });
+    fd.props.push({ id, def: row.def, l2, x: row.x, z: row.z, x0: row.x, bit: false, next: 0, trig: null, group: row.group ?? null, ...(row.sweep ? { sweepRow: fd.propNext, sweepAt: ctx.st.clock.t } : {}), ...(row.rewardKey === undefined ? {} : { rewardKey: row.rewardKey }) });
     fd.propNext++;
   }
 }
@@ -178,7 +178,12 @@ export function moveProps(ctx) {
       payloads.push({ kind: 'trigger', epoch: ctx.st.clock.epoch, x: p.trig.x, z: p.trig.z, team: g.team, ability: g.ability, attack: g.attack, role: 'hazard:' + d.label, def: p.def, creditRole: 'hazard:' + d.label });
       continue;
     }
-    if (d.move?.kind === 'sway') p.x = Math.max(-EDGE, Math.min(EDGE, p.x0 + d.move.amp * Math.sin(2 * Math.PI * t / d.move.period)));
+    if (p.sweepRow !== undefined) {
+      const { min, max, speed, dir } = ctx.stage.props[p.sweepRow].sweep;
+      const span = max - min, start = dir === 1 ? p.x0 - min : max - p.x0 + span;
+      const travelled = (start + (t - p.sweepAt) * speed) % (2 * span);
+      p.x = Math.max(min, Math.min(max, min + Math.min(travelled, 2 * span - travelled)));
+    } else if (d.move?.kind === 'sway') p.x = Math.max(-EDGE, Math.min(EDGE, p.x0 + d.move.amp * Math.sin(2 * Math.PI * t / d.move.period)));
     else if (d.move?.kind === 'roll') p.z -= d.move.speed * DT;
     if (d.move) ctx.l2.move(p.l2, p.x, p.z);
     if (d.cycle) { const h = (d.hittable ?? true) && !isOpen(d, t); if (e.hittable !== h) { ctx.l2.setHittable(p.l2, h); ctx.cue({ kind: 'shutter', id: p.id, open: !h }); } }
