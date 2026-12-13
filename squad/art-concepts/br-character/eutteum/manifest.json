@@ -81,6 +81,22 @@
       "bytes": 164248,
       "sha256": "6eb640f6e62bf89f3104000a4374195d772d5f9733e8640cf14e9a15bafdcf52",
       "gitBlobSha": "077eb3861adf305d739995e1c18ac905f4b54129"
+    },
+    {
+      "subjectId": "eutteum",
+      "role": "representative-fullbody-candidate",
+      "file": "eutteum-fullbody-v08.webp",
+      "status": "CANDIDATE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 263338,
+      "sha256": "8fd6d405e34511cd0ab0a0f5a7a51838b8b760029ebf8f8b36a3ffc63cc66133",
+      "gitBlobSha": "a6c80f2fe41fad5bfd9e1ab864131b5728a49b67"
     }
   ],
   "review": {
@@ -93,5 +109,13 @@
     "작은 송곳니 미소",
     "허리 핏이 살아 있는 검정/보라 비대칭 긴 실험복과 금색 트림",
     "워커와 수첩"
-  ]
+  ],
+  "remasterAP1C05": {
+    "status": "PENDING_USER_DECISION",
+    "baseSha": "ff53d82d49b732349802bae02567fac58eae7d3f",
+    "baseline": "v07",
+    "candidate": "v08",
+    "focus": "지적인 여유가 느껴지는 비대칭 미소",
+    "review": "전신 시각 검수 및 WebP 디코딩/해시 확인. RGBA alpha 0~254, 제품 alpha/anchor 미검수. 기존 대표/기본 초상 및 공개 가드 유지."
+  }
 }

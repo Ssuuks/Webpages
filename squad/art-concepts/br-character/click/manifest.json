@@ -75,6 +75,22 @@
         700,
         660
       ]
+    },
+    {
+      "subjectId": "click",
+      "role": "representative-fullbody-candidate",
+      "file": "click-fullbody-v16.webp",
+      "status": "CANDIDATE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 256386,
+      "sha256": "c43ee7eb4a5802b6918841d5238220b5e5e79d89cc0417413e00b0f3b277ff8a",
+      "gitBlobSha": "ce8a9b7e00dc8e61c4a3d5499669dd17db3509a7"
     }
   ],
   "review": {
@@ -88,5 +104,13 @@
     "웜톤 피부 및 밝은 미소",
     "작업 조끼/체크 미니스커트",
     "레그워머와 플랫폼 슈즈"
-  ]
+  ],
+  "remasterAP1C05": {
+    "status": "PENDING_USER_DECISION",
+    "baseSha": "ff53d82d49b732349802bae02567fac58eae7d3f",
+    "baseline": "v15",
+    "candidate": "v16",
+    "focus": "친근한 윙크",
+    "review": "전신 시각 검수 및 WebP 디코딩/해시 확인. RGBA alpha 0~254, 제품 alpha/anchor 미검수. 기존 대표/기본 초상 및 공개 가드 유지."
+  }
 }
