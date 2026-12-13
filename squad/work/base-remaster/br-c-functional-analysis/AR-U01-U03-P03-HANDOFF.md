@@ -11,7 +11,7 @@
 | F29-05 | main.openPick/renderPick/renderRest | E07 실행/제품 대역 무한 인계 — 부분, 실제 카드·정비 UI 추가 |
 | F29-06 | main.finishNow/result + renderResultStats | 제품 대역 첫 보상·이어하기·직접 방어·복구; 실제 UI 통계 전수 미검증 — 부분 |
 | F29-07 | main.openBuilding → 각 view | 제품 대역 모든 마을 화면 열림, 시설 지불/거절 — 부분(실제 터치 동선) |
-| F29-08 | main.show/armHistory/popstate | Chromium pause/save/resume, 단일 출격 경합 차단 — 부분, 중첩 뒤로가기 추가 |
+| F29-08 | main.show/armHistory/popstate | Chromium 전투→일시정지와 백업→설정→일시정지→같은 판 재개, 연구소→게시판→마을 뒤로가기 통과; Galaxy 제스처 별도 |
 | F30-01 | main.currentInput/onDown/onMove 및 keydown | Chromium 390×844 키 이동·실제 터치 입력 드래그/홀드·재접속 — 브라우저 계약 통과, 실기 감각 별도 |
 | F30-02 | main.pressSkill/updateHeroUi → BR input | 수동 중복 요청과 반복키 차단 코드; 실제 영웅·자동 조건 실행 추가 — 부분 |
 | F31-08 | main.showGuide/watchTips/endTutorial | 실제 최초 출격 키 입력·이동, 안내 반복키 억제 — 부분 |
