@@ -6,6 +6,8 @@ const SHELL = [
   './assets/main.js', './assets/core.js', './assets/render.js', './assets/view.js',
   './assets/domain/progress.js', './assets/domain/settlement.js', './assets/domain/defense.js', './assets/domain/village.js', './assets/battle/campaign-quest-facts.js',
   './assets/domain/wallet.js', './assets/catalog/wallet-data.js',
+  './assets/domain/narrative-context.js', './assets/domain/narrative-condition.js', './assets/domain/scene.js',
+  './assets/domain/relationship.js', './assets/domain/notice.js', './assets/catalog/narrative-data.js',
   './assets/catalog/compile.js', './assets/catalog/sample-schema.js', './assets/catalog/sample-data.js',
   './assets/catalog/battle-common.js',
   './assets/catalog/battle-allies.js',
