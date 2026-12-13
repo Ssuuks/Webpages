@@ -68,7 +68,7 @@ const rider = {
 }
 ```
 
-실측: 방패 대상에 일치하는 본대 무기만 기본 피해의 1.5배, 다른 무기·일반 적은 기본 피해 유지. 같은 rider ID의 여러 grant는 기존 S3 중복 제거 계약대로 1회. distinct rider는 기존 정렬/순서를 유지. L2 fixture에서 각 필드 불일치, restrict, hit→cast, kill→cast, self 수신자, any 분기 중복, 복원/재생을 검증했다. kill에서는 죽은 객체의 label/defense/metadata를 cleanup 전에 참조한다.
+실측: 방패 대상에 일치하는 본대 무기만 기본 피해의 1.5배, 다른 무기·일반 적은 기본 피해 유지. 같은 rider ID의 여러 grant는 기존 S3 중복 제거 계약대로 1회. distinct rider는 기존 정렬/순서를 유지. L2 fixture에서 각 필드 불일치, restrict, hit→cast, kill→cast, any 분기 중복, 복원/재생을 검증했다. self 수신자 조합은 기존 수신자 계약에 따라 지원하지만 별도 신규 실행 시험은 추가하지 않았다. kill에서는 죽은 객체의 label/defense/metadata를 cleanup 전에 참조한다.
 
 ### 후속 콘텐츠 등록 예제 (아래 ID·수치는 설명용, 등록되지 않음)
 
