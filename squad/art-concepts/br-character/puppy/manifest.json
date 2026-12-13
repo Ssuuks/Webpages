@@ -1,0 +1,169 @@
+{
+  "workId": "AP1-B03",
+  "character": "puppy",
+  "kind": "representative-concept",
+  "baseSha": "1b6bf920168bbf316b529de8f5579c66d50d20b5",
+  "sourceCast": {
+    "path": "squad/work/base-remaster/cast/puppy.md",
+    "blobSha": "55f896f66f9ca0bde011fd0a96b7b5eec76e0fd7",
+    "commitSha": "1b6bf920168bbf316b529de8f5579c66d50d20b5"
+  },
+  "styleReferences": [
+    "squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp",
+    "squad/art-concepts/br-character/click/click-fullbody-v15.webp",
+    "squad/art-concepts/br-character/penguin/penguin-fullbody-v01.webp"
+  ],
+  "appearanceReferences": [
+    "squad/art-concepts/br-character/puppy-base-v02.webp"
+  ],
+  "adoption": {
+    "status": "ADOPTED",
+    "date": "2026-12-13",
+    "revision": "v04",
+    "userDecision": "V04를 기본으로 놓고 / 첫등장때는 V08 / V01도 백업으로 저장",
+    "discoveryRevision": "v08",
+    "backupRevision": "v01"
+  },
+  "sourceOriginals": [
+    {
+      "revision": "v04",
+      "filename": "금화와 입장권을 품은 매표소 직원.png",
+      "libraryFileId": "libfile_b62ead0209c881918376e1a43e4c5f61",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 2284021,
+      "sha256": "2a1abca380319994d4ee1ad301c31e28071b013cec963646fb2eea52c217d573",
+      "gitBlobSha": "3ac269521016a03fc3e922b26f9f8e6550152d12",
+      "sourceStatus": "원본 PNG Library 보관; repository WebP 변환본 및 검증 metadata 등록"
+    },
+    {
+      "revision": "v08",
+      "filename": "짤랑의 보랏빛 눈동자.png",
+      "libraryFileId": "libfile_2c80d114fb6081919fcb8052329e342b",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "bytes": 2402981,
+      "sha256": "0e2e2d6bc6d5cc153b21da6b802b7e619c8d746ee6c6efe82800d3f539499c90",
+      "gitBlobSha": "e0d8cfbfc07b8c50d86a3354fca3d01cde2c70c1",
+      "sourceStatus": "원본 PNG Library 보관; repository WebP 변환본 및 검증 metadata 등록"
+    },
+    {
+      "revision": "v01",
+      "filename": "레트로 놀이공원 매표원 짤랑.png",
+      "libraryFileId": "libfile_6fe997f01468819195f5962f1e4ee274",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 1892037,
+      "sha256": "91a6db94712bb5ca9cdda996bfc39d5d7f101f4b2128efcb33f75c02045d8e6e",
+      "gitBlobSha": "5b2f70498f5ad70f30b0aa031da0ac8242e58746",
+      "sourceStatus": "원본 PNG Library 보관; repository WebP 변환본 및 검증 metadata 등록"
+    }
+  ],
+  "productApplied": false,
+  "visibility": "C1-P06 L5 실제 발견 이전 외형/실루엣 공개 금지. V08은 C1 첫 발견 당시 침식 상태 연출 참고로만 사용. NPC 발견·C1 종료 후 정착·C2 전투 소유는 독립. 인연 후반 사진/일기 반전 선공개 금지; 지휘관 외형 식별 금지.",
+  "entries": [
+    {
+      "subjectId": "puppy",
+      "role": "representative-fullbody",
+      "file": "puppy-fullbody-v04.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 510814,
+      "sha256": "dbbb6c766399e51b5240b00df4f42722e602a69a93f91ea561fe965669606e51",
+      "gitBlobSha": "e183336cd25f1893febecaa01adc1231a17b3a6c",
+      "derivedFrom": "v04 sourceOriginal",
+      "visibility": "C1-P06 실제 발견 이전 비공개; 기본 외형 표준"
+    },
+    {
+      "subjectId": "puppy",
+      "role": "first-discovery-illustration-reference",
+      "file": "puppy-discovery-v08.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "bytes": 358110,
+      "sha256": "98b0abe8c95edd48d2edb36765e8837c84f5614666c664263920405a9f27dbc3",
+      "gitBlobSha": "560ac9a9b96deb159b83a5c83ae324ea5dcce90f",
+      "derivedFrom": "v08 sourceOriginal",
+      "visibility": "C1-P06 L5 실제 발견 장면 전용; 기본 초상 대체 금지; 제품 표시/scene 연결 후속 HOLD"
+    },
+    {
+      "subjectId": "puppy",
+      "role": "backup-fullbody",
+      "file": "puppy-fullbody-v01.webp",
+      "status": "ALTERNATIVE",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 236152,
+      "sha256": "3aa25863cc88cc29731d2e21a8255e349f8a13ee32521555c0a5a5f1b5c8c085",
+      "gitBlobSha": "b3843ecd0fce7d36937bba541745e57861bf047d",
+      "derivedFrom": "v01 sourceOriginal",
+      "visibility": "백업 제작 참조 전용; 기본 표시/제품 연결 금지"
+    },
+    {
+      "subjectId": "puppy",
+      "role": "default-dialogue-portrait",
+      "file": "../puppy-base-v02.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [
+        "portrait.puppy.default.neutral"
+      ],
+      "dimensions": [
+        336,
+        511
+      ],
+      "mode": "RGB",
+      "bytes": 48928,
+      "sha256": "ceaf4dfe4f8196fbd6e0bfe5a5491e2fd9991cd9b1c2eaf98b615ae67eb869c1",
+      "gitBlobSha": "99e0da8127b62096bee244fac32728a4d910c572",
+      "derivedFrom": "existing approved appearance reference",
+      "reuse": true
+    }
+  ],
+  "palette": {
+    "primary": "burgundy",
+    "secondary": [
+      "cream",
+      "antique gold",
+      "dusty pink",
+      "warm brown"
+    ],
+    "discoveryAccent": "muted violet iris only (침식 시점 연출)"
+  },
+  "pixelFeatures": [
+    "버건디 매표소 모자",
+    "갈색 웨이브 양갈래 및 분홍 리본",
+    "버건디·크림 유니폼 대비",
+    "앤티크 골드 잠금쇠 동전 지갑"
+  ],
+  "review": {
+    "visual": "V04 기존 외형·귀여운 표정 유지, 동전과 입장권을 가슴 가까이 모으는 자세로 밝은 수집욕 표현. V08 폐장한 매표소의 환한 미소, 보라색 홍채와 약한 광택으로 침식 상태 연출. 기존 V02 초상은 동일 모자·리본·갈색 웨이브·기본 복장/성격에 정합하여 재사용. V01은 백업.",
+    "technical": "WebP 3개 및 기존 초상 디코딩·차원·SHA-256·Git blob SHA 확인. 제품 표시 규격·모바일 축소/alpha/crop/anchor 미검증."
+  }
+}

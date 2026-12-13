@@ -1,10 +1,14 @@
-# CD-E08 전투 시스템 최종 독립 검증 — HOLD (2026-12-13)
+# CD-E08 전투 시스템 최종 독립 검증 — GO (머지 승인 대기) (2026-12-13)
 
 **전투 단일 경로는 확인. E08 종료·AR 재개·출시 승인은 보류.** 실제 생성 캠페인 후반에서 모바일 목표를 넘었고, 허용된 구성에서 전투 중 동시 형상 상한 예외를 재현했다. 미검증을 PASS로 승격하지 않는다.
 
 - 기준: 최신 main `9f4d6aff6014de67a01ef7a8cd5b6ade10ba80cf`, [#340](https://github.com/Ssuuks/Webpages/pull/340) 최종 HEAD `9b334d84d2eb0778006afbc66efd8886d747c8ee`, v2.102.0. 검증 중 main은 #338·#341 아트 정본만 반영한 `e45070674d2224feac4899989bb760619cd93728`로 갱신. Battle/제품 소스·시험·SW 변경 없음. [E07 CI](https://github.com/Ssuuks/Webpages/actions/runs/49061691714) success. 본 PR은 보완 및 HOLD 증거 제출; 사용자 승인 전 머지·버전 배포 없음.
 - 본 검증: Node v24.24, Chromium 158(390×844, GPU off, 성능은 CDP CPU 4×), 저장 경합은 동일 origin 실제 브라우저 여러 탭. Galaxy 실기 접근 없음.
 - 기준 정본: [E07 §6](CD-E07-HANDOFF.md#6-검증-작업판-현재-전부-미수행-개발-담당이-실제-증거-기록), [E03 §14](CD-E03-ARCHITECTURE.md#14-검증-설계), [차이 대장](CD-DIFF-LEDGER.md), [E06 결정](CD-E06-T-RESULT.md), [E07 인계](CD-E08-HANDOFF.md), [후속 AR 계약](CD-AR-HANDOFF.md).
+
+## 현재 판정
+
+**GO: 미해결 P0 0 / P1 0 / P2 0.** [#343](https://github.com/Ssuuks/Webpages/pull/343)의 사용자 머지 승인 대기. 아래 최초 HOLD·수정 과정은 이력으로 보존한다. Galaxy 실측은 AR-EQ 이관 후보이며 이 모드 재검증을 위해 다시 전수 시험하지 않는다. 증거 기준은 로직 수정 `af0809a85f15f7196763a24d8000a8567b6dc8e9`, 통합 main `8662fe4e975135b6fe9db448ac1776724860e496`, 제품 v2.102.1이다. 최종 배포·AR 재개는 승인 전 수행하지 않는다.
 
 ## 요구사항별 판정
 
@@ -92,3 +96,13 @@
 - P1: R3 shot gate 전멸 시 BF 제거 이벤트가 남은 채 R10 종료, checkpoint fault. 기존 barrier로 이벤트를 소비하고 즉시 R10; R4~R9를 추가 실행하지 않으며 판정·수치·저장 형식 불변.
 - P2: `main.finish`의 terminal checkpoint 생성 예외를 별도로 처리. 정상 저장 거절은 기존 S05/S06 흐름 유지. 예외 시 프레임 진행 중단·명시 안내·동일 탭 재시도/타이틀 복귀, 유효성 확인 전 영구 정산하지 않으며 이전 내구 checkpoint 보존. pagehide 예외 시 writer 해제.
 - 회귀: shot 유무 최소 전멸 fixture, 제거된 몸체/게이트 손실/종료 cue, JSON checkpoint·복원 및 terminal 시계 일치. 해당 HEAD CI 및 실제 제품 캠페인/원정 패배·예외 주입 확인, 정상 시나리오 perf-parity 비교 후 종료. 개발자 수정 증거와 외부 리뷰의 실행 증거를 분리. 현재 HOLD, 사용자 승인 전 머지하지 않는다.
+
+
+### 종료 결함 좁은 재검증 (P0/P1/P2 잔여 0)
+
+- **P1/R3 종료:** 기존 `9255814`의 제품 L1에서 같은 입력으로 `unconsumed L2 events at checkpoint (2)` 재현. `af0809a`에서 독립 입력으로 제품 L1–L9 가운데 9건의 게이트 전멸이 모두 종료 checkpoint·JSON 복원과 일치. 신규 전멸 시험은 사격 가능/일반 게이트, 잔여 이벤트 없는 checkpoint, 한 번의 종료 cue, 제거된 몸체, 손실 원장, 복원 digest, 종료 뒤 80틱을 비교.
+- **실제 결과·정산:** Chromium 158 (390×844, 로컬 제품)에서 실제 캠페인 L1 게이트 전멸 → ‘전멸’, 실제 원정 패배 → ‘무한모드 끝’. 각각 원래 패배 보상·receipt 1회, 승리 증가 없음, run 정리 및 pagehide 후 중복 없음. 시험용 직전 checkpoint에서 고정 방향 입력으로 마지막 틱을 실제 실행.
+- **P2/종료 저장 예외:** `terminal-faults.py`의 일회성 예외에서 안내·프레임 정지·기존 checkpoint 보존·보상/receipt 0, 같은 탭 재시도 후 정상 1회. 예외 직후 타이틀 복귀 및 이어하기 노출 확인. pagehide에 한 번 더 예외를 주입해도 durable checkpoint가 남고 다른 탭이 writer를 획득해 이어하기 가능. 실제 BFCache 복원·갤럭시 실측은 이번 범위 아님.
+- **기존 `commit-faults.py` 실행 통과:** S05 두 쓰기 거절·같은 탭/종료 재시도·중복 지급 차단, S06 출격 쓰기/삭제 오류·편성비/무료권 1회·다른 탭 읽기 일관성. `node --test squad/tests/ar-*/unit.mjs` 451/451, [수정 HEAD CI](https://github.com/Ssuuks/Webpages/actions/runs/49082852275) 성공. `perf-parity.mjs` 옛 리뷰 HEAD ↔ 수정 HEAD: 대표 6경로 34,404틱 결과/이벤트·checkpoint 해시 모두 일치.
+- main `8662fe4`과 충돌 없음. 추가 main 변경은 아트 정본/원화뿐이며 해당 시험 경로 비변경. 제품 코드 변경이 있는 통합 PR이므로 AGENTS §4에 따라 `patch.js`·`sw.js`·`RULES.md`를 v2.102.1로 맞춤. 성능·D01·S04 및 최초 독립 교차검증은 영향 범위가 없어 기존 증거 인수.
+- **권고:** #343 사용자 머지 승인 후 G01/G02/G03부터 재개. Galaxy 실기 성능은 AR-EQ 후보, 제품 A01/P01 통합 후 실제 브라우저 writer/BFCache/권한·용량·receipt 경계는 별도 후속 계약.
