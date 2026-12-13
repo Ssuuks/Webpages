@@ -561,14 +561,21 @@ function runtime(catalog, plans, state) {
   }
   function autoAim(src, p) {
     const R = p.range, fz = facing(src);
-    const list = candidates(src.x - R, src.z - R, src.x + R, src.z + R);
+    // Aiming only reads candidates; no nested grid query before iteration ends.
+    ensureGrid();
+    const ids = grid.query(src.x - R, src.z - R, src.x + R, src.z + R);
     let best = null, bestKey = null;
-    for (const e of list) {
+    for (const ix of ids) {
+      const e=gridList[ix];
       if (!eligible(src.team, src.id, p, e) || !inRange(src, p, e)) continue;
       if (p.mode === 'forward' && (e.z - src.z) * fz < 0) continue;
+      if (p.select === 'mostInjured' && (e.vitals !== 'hp' || e.hp >= e.maxHp)) continue;
+      // Untargeted slots need only proof that an eligible body is present;
+      // the selected id/position never becomes part of this activation.
+      if (p.mode !== 'target' && p.mode !== 'point') return {};
       const dist = nearOf(src.x, src.z, e);
       let key;
-      if (p.select === 'mostInjured') { if (e.vitals !== 'hp' || e.hp >= e.maxHp) continue; key = [e.hp / e.maxHp, dist, e.id]; }
+      if (p.select === 'mostInjured') key = [e.hp / e.maxHp, dist, e.id];
       else key = [dist, e.id];
       if (!best || key[0] < bestKey[0] || (key[0] === bestKey[0] && (key[1] < bestKey[1] || (key[1] === bestKey[1] && key[2] < bestKey[2])))) { best = e; bestKey = key; }
     }
@@ -784,7 +791,12 @@ function runtime(catalog, plans, state) {
       // fraction of their step (E02-V3-04). Contact at segment fraction s happens at step time s*f.
       const f = step < full ? step / full : 1;
       const hits = [];
-      for (const e of candidates(Math.min(pr.x, x1) - rr, Math.min(pr.z, z1) - rr, Math.max(pr.x, x1) + rr, Math.max(pr.z, z1) + rr)) {
+      // Consume grid indices directly; effects which may query the grid run
+      // only after this read-only pass. Contact time/ordering stay identical.
+      ensureGrid();
+      const ids=grid.query(Math.min(pr.x,x1)-rr,Math.min(pr.z,z1)-rr,Math.max(pr.x,x1)+rr,Math.max(pr.z,z1)+rr);
+      for (const ix of ids) {
+        const e=gridList[ix];
         if (e.id === pr.src || !eligible(pr.team, pr.src, p, e) || pr.hits.includes(e.id)) continue;
         // Relative sweep: target moved continuously prev(px,pz) -> (x,z) during this step (teleports reset prev).
         const ex = f === 1 ? e.x : e.px + (e.x - e.px) * f, ez = f === 1 ? e.z : e.pz + (e.z - e.pz) * f;
@@ -799,7 +811,7 @@ function runtime(catalog, plans, state) {
         }
         if (s >= 0) hits.push([s, e]);
       }
-      hits.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id);
+      if(hits.length>1)hits.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id);
       let done = false;
       for (const [s, e] of hits) {
         const cx = pr.x + (x1 - pr.x) * s, cz = pr.z + (z1 - pr.z) * s;
@@ -891,6 +903,18 @@ function runtime(catalog, plans, state) {
 
   // ----- external owner commands (synchronous, between steps) -----
   function need(id) { const e = index.get(id); if (!e) bad('id', 'unknown entity ' + id); return e; }
+  // Narrow, detached query for domain movement/target selection and display.
+  // Static metadata and status records are intentionally not cloned here.
+  // Effective stats are computed only when the consumer actually needs them.
+  function bodyView(e, withStats = false) {
+    if (!e) return undefined;
+    const out = { id:e.id,label:e.label,team:e.team,defense:e.defense,vitals:e.vitals,
+      portAffinity:e.pa,hp:e.hp,maxHp:e.maxHp,x:e.x,z:e.z,r:e.r,
+      circles:e.sh===null?null:Object.freeze(e.sh.map(c=>Object.freeze({...c}))),
+      alive:e.alive,hittable:e.hittable,killable:e.killable };
+    if(withStats)Object.assign(out,stats(e));
+    return Object.freeze(out);
+  }
   const api = {
     spawn(spec) {
       const { slots, reactions, shape } = admitSpawn(spec, plans);
@@ -1014,6 +1038,14 @@ function runtime(catalog, plans, state) {
     get tick() { return state.tick; },
     get time() { return state.t; },
     ids() { return state.entities.map(e => e.id); },
+    body(id,withStats=false) { return bodyView(index.get(id),withStats); },
+    // Preserve entity insertion order and the exact alive/hittable predicate.
+    targetBodies(team,hpOnly=false) {
+      const out=[];
+      for(const e of state.entities)
+        if(e.team===team&&e.alive&&e.hittable&&(!hpOnly||e.hp!==null))out.push(bodyView(e));
+      return out;
+    },
     entity(id) {
       const e = index.get(id); if (!e) return undefined;
       const s = stats(e);

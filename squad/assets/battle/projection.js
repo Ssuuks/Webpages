@@ -17,8 +17,9 @@ export function telegraphShape(content, t) {
 function fieldTelegraphs(st, ctxDef) {
   const out = [];
   for (const f of st.foes.active) {
-    const m = f.mv, d = ctxDef(f.def);
+    const m = f.mv;
     if (!m) continue;
+    const d = ctxDef(f.def);
     if (m.k === 'charge' && m.ph === 'warn') out.push({ source: 'foe', kind: 'charge', x: m.x, z: m.z, ox: m.x, oz: m.z, dx: m.dx, dz: m.dz, at: m.at, shape: 'line', length: d.move.length });
     else if (m.k === 'leap') out.push({ source: 'foe', kind: 'leap', x: m.x, z: m.z, ox: m.x, oz: m.z, at: m.at, ability: d.move.ability, shape: 'marker' });
   }
@@ -26,15 +27,28 @@ function fieldTelegraphs(st, ctxDef) {
   return out;
 }
 export function buildView(st, l2, content, start) {
-  const bodies = [];
+  const bodies = [], byId=new Map();
+  const b = st.foes.boss, moving=new Set(st.foes.active.map(f=>f.l2));
+  if(b)moving.add(b.l2);
+  // Every live/dead entity is queried once. Only moving foes and the boss
+  // need effective speed; projectile attribution reuses the same snapshot.
   for (const id of l2.ids()) {
-    const e = l2.entity(id), reg = st.registry[id];
+    const e = l2.body(id,moving.has(id)), reg = st.registry[id];
+    byId.set(id,e);
     if (!e.alive || !e.hittable) continue;
     const circles = e.circles ? e.circles.map(c => ({ x: e.x + c.x, z: e.z + c.z, r: c.r })) : [{ x: e.x, z: e.z, r: e.r }];
     bodies.push({ id, role: reg ? reg.role : null, team: e.team, hp: e.hp, maxHp: e.maxHp, circles });
   }
-  const b = st.foes.boss, be=b&&l2.entity(b.l2), def = id => content.battle.require(id.slice(0, id.indexOf(':')), id).data;
+  const be=b&&byId.get(b.l2), def = id => content.battle.require(id.slice(0, id.indexOf(':')), id).data;
   const sq = st.squad, hero = st.forces.hero;
+  const kb={};
+  let kills=0;
+  for(const [role,defs] of Object.entries(st.stats.kills)){
+    let n=0;
+    for(const [id,count] of Object.entries(defs))if(id.startsWith('bfoe:'))n+=count;
+    if(n>0)kb[role]=n;
+    kills+=n;
+  }
   return deepFreeze({
     phase: st.clock.phase, tick: st.clock.tick, t: st.clock.t, n: sq.n, peak: sq.peak,
     endT: st.clock.endT, cause: st.clock.cause,
@@ -42,18 +56,18 @@ export function buildView(st, l2, content, start) {
       shots:st.forces.body?.tier??0, weapon:st.forces.body?.weapon??null,
       specials:sq.sp.map(x=>({...x})) },
     field: { row:st.field.row, props:st.field.props.flatMap(p=>{
-      const e=l2.entity(p.l2);
+      const e=byId.get(p.l2);
       return e?.alive&&!p.bit?[{id:p.id,def:p.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,
         halfX:def(p.def).halfX,rewardKey:p.rewardKey,open:!e.hittable}]:[];
     }) },
     foes:st.foes.active.flatMap(f=>{
-      const e=l2.entity(f.l2);
+      const e=byId.get(f.l2);
       return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed}]:[];
     }),
     activity:{...st.stats.activity,spPk:{...st.stats.activity.spPk},down:{...st.stats.activity.down},spawned:start,
-      kb:Object.fromEntries(Object.entries(st.stats.kills).map(([role,defs])=>[role,Object.entries(defs).reduce((n,[id,count])=>n+(id.startsWith('bfoe:')?count:0),0)]).filter(([,n])=>n>0))},
+      kb},
     losses:Object.fromEntries(Object.entries(sq.ledger.byCause).map(([k,x])=>[k,x.lost])),
-    kills:Object.values(st.stats.kills).reduce((sum,row)=>sum+Object.entries(row).reduce((n,[id,count])=>n+(id.startsWith('bfoe:')?count:0),0),0),
+    kills,
     ledger:{lost:sq.ledger.lost,healed:sq.ledger.healed,gained:sq.ledger.gained},
     rewards:(st.stats.rewards??[]).map(x=>({...x})),
     bodies,
@@ -65,7 +79,7 @@ export function buildView(st, l2, content, start) {
     boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, staggerUntil:b.stun > st.clock.t ? b.stun : null } : null,
     projectiles:l2.projectiles().map(p=>{
       const src=st.registry[p.src]??st.tombstones[p.src];
-      const team=l2.entity(p.src)?.team??(['foe','boss','prop','zone'].includes(src?.kind)?'enemy':'ally');
+      const team=byId.get(p.src)?.team??(['foe','boss','prop','zone'].includes(src?.kind)?'enemy':'ally');
       return {id:p.id,act:p.act,x:p.x,z:p.z,dx:p.dx,dz:p.dz,team,ability:p.ab,source:src?.kind??null};
     }),
     hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses} : null,

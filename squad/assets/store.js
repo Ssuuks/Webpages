@@ -29,6 +29,7 @@ export function defaults() {
     codex: { foe: [], unit: [], hero: [], biome: [] },
     stats: { wins: 0, kills: 0, bossKills: 0, maxN: 0, spGot: 0, heroUses: 0, resumes: 0, spUp: 0, flips: 0 },   // spUp·flips: SIM 9(특수병 레벨 업·빨간 게이트 역전)
     lastRunId: '',
+    lastLaunchId: '',  // a staged initial checkpoint is resumable only after this commit
     settledRuns: [],
     backupAt: 0,
     nagged: 0,
@@ -170,6 +171,7 @@ export function normalize(o) {
   const d = defaults();
   const out = {
     ...d, ...o,
+    lastLaunchId: typeof o.lastLaunchId==='string'&&/^[a-z0-9-]{1,96}$/i.test(o.lastLaunchId)?o.lastLaunchId:'',
     settledRuns:Array.isArray(o.settledRuns)?[...new Set(o.settledRuns.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/i.test(x)))]:[],
     upg: { ...d.upg, ...(o.upg || {}) },
     set: { ...d.set, ...(o.set || {}) },
@@ -429,8 +431,8 @@ const progressSource = new WeakMap();
 export function progressIsIsolated() {
   try { localStorage.getItem(KEY); return false; } catch { return true; }
 }
-export function progressIsCurrent(data) {
-  if (!progressSource.has(data) || data.corrupt || data.v > SAVE_V) return false;
+export function progressIsCurrent(data, { replacement = false } = {}) {
+  if (!progressSource.has(data) || (!replacement && (data.corrupt || data.v > SAVE_V))) return false;
   try { return progressSource.get(data) === localStorage.getItem(KEY); }
   catch { return progressSource.get(data) === memory; }
 }
@@ -471,7 +473,9 @@ export function save(data) {
       try { localStorage.removeItem(CORRUPT); localStorage.setItem(KEY, raw); mode = 'ok'; } catch { /* 메모리에만 */ }
     }
   }
-  if (mode === 'ok' || progressIsIsolated()) progressSource.set(data, raw);
+  const accepted = mode === 'ok' || progressIsIsolated();
+  if (accepted) progressSource.set(data, raw);
+  return accepted;
 }
 
 export function wipe() {

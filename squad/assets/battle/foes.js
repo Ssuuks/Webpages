@@ -55,8 +55,10 @@ export function spawnChildren(ctx, p) {
 export function drainers(ctx) {
   const out = [];
   for (const f of ctx.st.foes.active) {
-    const d = ctx.def(f.def), e = ctx.l2.entity(f.l2);
-    if (d.drain && e && e.alive) out.push({ x: e.x, z: e.z, reach: d.drain.reach, frac: d.drain.frac });
+    const d = ctx.def(f.def);
+    if(!d.drain)continue;
+    const e = ctx.l2.body(f.l2);
+    if (e && e.alive) out.push({ x: e.x, z: e.z, reach: d.drain.reach, frac: d.drain.frac });
   }
   return out;
 }
@@ -70,7 +72,7 @@ export function drainers(ctx) {
 export function moveFoes(ctx, windAt = () => 0) {
   const t = ctx.st.clock.t, sq = ctx.st.squad, mul = moveMul(ctx), out = [];
   for (const f of ctx.st.foes.active) {
-    const e = ctx.l2.entity(f.l2);
+    const e = ctx.l2.body(f.l2,true);
     if (!e || !e.alive) continue;
     const d = ctx.def(f.def), mv = d.move, canMove = e.moveSpeed > 0 && e.canMove !== false;
     let x = e.x, z = e.z;
@@ -125,7 +127,7 @@ export function detectContacts(ctx, R) {
   const sq = ctx.st.squad, hx = hitHalf(R), hz = SQUAD_DEPTH * R, out = [];
   for (const f of ctx.st.foes.active) {
     if (f.bit) continue;
-    const e = ctx.l2.entity(f.l2);
+    const e = ctx.l2.body(f.l2);
     if (!e || !e.alive) continue;
     if (touches(e.x - sq.x, e.z - sq.z, hx, hz, e.r, e.r)) {
       f.bit = true;
@@ -140,7 +142,7 @@ export function detectContacts(ctx, R) {
 export function consumeAndCull(ctx) {
   const fs = ctx.st.foes, sz = ctx.st.squad.z, back = ctx.stage.window.back;
   for (const f of [...fs.active]) {
-    const e = ctx.l2.entity(f.l2);
+    const e = ctx.l2.body(f.l2);
     if (f.bit || (e && e.z < sz - back)) { fs.active = fs.active.filter(x => x !== f); if (e) ctx.drop(f.l2); }
   }
 }
@@ -184,7 +186,7 @@ export function onBossDamage(ctx, amount) {
   if (!b || b.down) return;
   // L2 can retire a lethally hit body before BR drains the batched damage
   // and kill events. Damage still counts in BR's ledger; no stagger on a dead boss.
-  const e = ctx.l2.entity(b.l2);
+  const e = ctx.l2.body(b.l2);
   if (!e || !e.alive) return;
   const d = ctx.def(b.def), t = ctx.st.clock.t;
   if (!d.stagger || t + 1e-9 < b.stun) return;
@@ -232,7 +234,7 @@ function startTele(ctx, b, e, i) {
 export function bossUpdate(ctx) {
   const b = ctx.st.foes.boss;
   if (!b || b.down) return;
-  const e = ctx.l2.entity(b.l2);
+  const e = ctx.l2.body(b.l2,true);
   if (!e || !e.alive) return;
   const d = ctx.def(b.def), t = ctx.st.clock.t;
   while (b.phase < d.phases.length && e.hp / e.maxHp < d.phases[b.phase].below) {
@@ -260,7 +262,7 @@ export function bossUpdate(ctx) {
     const z = d.move.approach ? Math.max(bossReach(ctx, d, b), e.z - e.moveSpeed * rate * DT) : e.z;
     if (step > 0 || z !== e.z) ctx.l2.move(b.l2, clampX(e.x + Math.sign(sq.x - e.x) * step), z);
   }
-  const ee = ctx.l2.entity(b.l2);
+  const ee = ctx.l2.body(b.l2,true);
   if (atClash(ctx, d, b, ee)) {
     // Like legacy clash: stop launching ranged patterns once the boss has reached the squad.
     b.tele = []; b.rep = null;
@@ -302,7 +304,7 @@ export function resolvePatterns(ctx) {
   if (!b || !b.tele.length) return { results, payloads };
   const due = b.tele.filter(x => x.at <= ctx.st.clock.t + 1e-9);
   b.tele = b.tele.filter(x => !due.includes(x));
-  const e = ctx.l2.entity(b.l2);
+  const e = ctx.l2.body(b.l2);
   if (!e || !e.alive) return { results, payloads };
   const d = ctx.def(b.def);
   for (const x of due) {

@@ -90,14 +90,13 @@ export function createGrid(cell = 4, maxCells = 256) {
   let stamp = 0, count = 0;
   const key = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768);
   const cellOf = v => Math.floor(v / cell);
-  const span = (minX, minZ, maxX, maxZ) => (cellOf(maxX) - cellOf(minX) + 1) * (cellOf(maxZ) - cellOf(minZ) + 1);
   return {
     clear() { buckets.clear(); big.length = 0; count = 0; },
     /** Insert target i covering the box (swept previous..current position, inflated by radius). */
     insert(i, minX, minZ, maxX, maxZ) {
       count = Math.max(count, i + 1);
-      if (!(span(minX, minZ, maxX, maxZ) <= maxCells)) { big.push(i); return; }
       const x0 = cellOf(minX), x1 = cellOf(maxX), z0 = cellOf(minZ), z1 = cellOf(maxZ);
+      if (!((x1-x0+1)*(z1-z0+1) <= maxCells)) { big.push(i); return; }
       for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) {
         const k = key(cx, cz); let b = buckets.get(k);
         if (!b) buckets.set(k, b = []);
@@ -107,8 +106,8 @@ export function createGrid(cell = 4, maxCells = 256) {
     query(minX, minZ, maxX, maxZ) {
       out.length = 0; stamp++;
       if (stamp > 0x3fffffff) { stamp = 1; marks.length = 0; }
-      if (!(span(minX, minZ, maxX, maxZ) <= maxCells)) { for (let i = 0; i < count; i++) out.push(i); return out; }
       const x0 = cellOf(minX), x1 = cellOf(maxX), z0 = cellOf(minZ), z1 = cellOf(maxZ);
+      if (!((x1-x0+1)*(z1-z0+1) <= maxCells)) { for (let i = 0; i < count; i++) out.push(i); return out; }
       for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) {
         const b = buckets.get(key(cx, cz));
         if (!b) continue;

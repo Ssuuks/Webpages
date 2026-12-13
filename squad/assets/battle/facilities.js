@@ -60,28 +60,28 @@ function breakFac(ctx, f, why) {
   if (f.l2 !== null) { ctx.drop(f.l2); f.l2 = null; }
   ctx.cue({ kind: 'facilityBreak', index: ctx.st.raidFac.list.indexOf(f), why });
 }
-const hostiles = ctx => {
-  const out = [];
-  for (const id of ctx.l2.ids()) { const e = ctx.l2.entity(id); if (e.team === 'enemy' && e.alive && e.hittable && e.hp !== null) out.push(e); }
-  return out;
-};
+const hostiles = ctx => ctx.l2.targetBodies('enemy',true);
 /** R5: facility.attack refresh (writeBase), mark expiry, then the queue (targets only; nothing spent). attack: closed
  *  policy over living enemies and the boss in range (minRange excluded); markFirst prefers marked targets; self/forward
  *  abilities fire when any enemy is in range. supply: the squad body when its period is due. */
 export function pruneMarks(ctx) {
   const rf = ctx.st.raidFac, t = ctx.st.clock.t;
-  for (const [id, until] of Object.entries(rf.marks)) { const e = ctx.l2.entity(Number(id)); if (until <= t + 1e-9 || !e || !e.alive) delete rf.marks[id]; }
+  for (const [id, until] of Object.entries(rf.marks)) { const e = ctx.l2.body(Number(id)); if (until <= t + 1e-9 || !e || !e.alive) delete rf.marks[id]; }
 }
 export function queueFacilities(ctx) {
-  const rf = ctx.st.raidFac, t = ctx.st.clock.t, q = [], foes = hostiles(ctx);
+  const rf = ctx.st.raidFac, t = ctx.st.clock.t, q = [];
+  // Campaign/repair and support-only layouts do not need a complete hostile
+  // snapshot. The first attack source reads it once, as before, in R5.
+  let foes=null;
   pruneMarks(ctx);
   for (const f of rf.list) {
     if (f.state !== 'READY' || f.l2 === null) continue;
     const atk = attackOf(ctx, f);
     if (atk !== f.atk) { f.atk = atk; ctx.l2.setBase(f.l2, { attack: atk }); }
-    const d = ctx.def(f.def), k = kindOf(d), a = ctx.content.l2.require('l2ability', d.ability).data, o = ctx.l2.entity(f.l2);
+    const d = ctx.def(f.def), k = kindOf(d), a = ctx.content.l2.require('l2ability', d.ability).data, o = ctx.l2.body(f.l2);
     if (k === 'supply') { if (t + 1e-9 >= f.next) q.push({ kind: 'facility', src: f.id, target: ctx.st.forces.body.l2 }); continue; }
     if (k !== 'attack') continue;
+    foes??=hostiles(ctx);
     const range = a.range.value, minR = d.behavior?.minRange ?? 0;
     let cands = foes.filter(e => (!a.targetLabels || a.targetLabels.includes(e.label)) && Math.hypot(e.x - o.x, e.z - o.z) >= minR);
     if (a.targeting.mode === 'self' || a.targeting.mode === 'forward') {

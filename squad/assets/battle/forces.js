@@ -143,14 +143,24 @@ function roleOfAny(ctx, a) {
 }
 /** R9' / R9 / after a command: re-inject the assembly. Body tier swap at most once per call (compared to the installed
  *  tier); per-shot attack follows the final N of this point. */
+// A context-owned memo, never serialized. R9′ and R9 still see a change
+// at their original barriers; repeated, identical assembly does no L2 writes.
+const syncedAssembly = new WeakMap();
 export function sync(ctx) {
-  const f = ctx.st.forces, d = desired(ctx);
+  const st=ctx.st,f=st.forces,n=st.squad.n,rev=ctx.assemblyRevision,sp=st.squad.sp;
+  const prior=rev===undefined?null:syncedAssembly.get(ctx);
+  if(prior?.st===st&&prior.rev===rev&&prior.n===n&&prior.body===f.body&&prior.weapon===f.body.weapon&&
+     prior.hero===f.hero&&prior.supports.length===f.supports.length&&prior.sources.length===f.sources.length&&
+     prior.sp.length===sp.length&&prior.supports.every((x,i)=>x===f.supports[i])&&
+     prior.sources.every((x,i)=>x===f.sources[i])&&prior.sp.every(([o,lv],i)=>o===sp[i].order&&lv===sp[i].lv)) return;
+  const d=desired(ctx,n);
   const b = f.body, tierChanged = d.body.tier !== b.tier;
   write(ctx, b, d.body, a => roleOfAny(ctx, a));
   if (tierChanged) { const w = ctx.def(b.weapon); ctx.cue({ kind: 'swap', tier: d.body.tier, shots: w.shotTable[d.body.tier].shots, n: ctx.st.squad.n }); }
   b.tier = d.body.tier; b.profile = d.body.key; b.n = ctx.st.squad.n;
   f.sources.forEach((s, i) => write(ctx, s, d.sources[i]));
   kitsOf(f).forEach(([k], i) => write(ctx, k, d.kits[i]));
+  if(rev!==undefined)syncedAssembly.set(ctx,{st,rev,n,body:f.body,weapon:f.body.weapon,hero:f.hero,supports:[...f.supports],sources:[...f.sources],sp:sp.map(x=>[x.order,x.lv])});
 }
 export const refreshPower = sync;
 
@@ -161,11 +171,7 @@ function resolve(ctx, srcId) {
   return s ? { l2: s.l2, ability: ctx.l2.slots(s.l2)[0].ability } : null;
 }
 function hostiles(ctx) { return team(ctx, 'enemy'); }
-function team(ctx, t) {
-  const out = [];
-  for (const id of ctx.l2.ids()) { const e = ctx.l2.entity(id); if (e.team === t && e.alive && e.hittable) out.push(e); }
-  return out;
-}
+function team(ctx, t) { return ctx.l2.targetBodies(t); }
 const abilityOf = (ctx, ability) => ctx.content.l2.require('l2ability', ability).data;
 const rangeOf = (ctx, ability) => abilityOf(ctx, ability).range.value;
 /** Kit target candidates follow the ability's own L2 filter (V1-07): hostile -> enemies, friendly -> live hittable
@@ -179,7 +185,7 @@ const candidates = (ctx, ability, foes) => {
 function aimOf(ctx, k, a, foes) {
   const mode = abilityOf(ctx, a.ability).targeting.mode;
   if (mode !== 'target' && mode !== 'point') return {};
-  const t = pickTarget(ctx.l2.entity(k.l2), candidates(ctx, a.ability, foes), rangeOf(ctx, a.ability), a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
+  const t = pickTarget(ctx.l2.body(k.l2), candidates(ctx, a.ability, typeof foes==='function'?foes():foes), rangeOf(ctx, a.ability), a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
   return !t ? null : mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
 }
 /** Activation condition of a kit (§6.9 grade C): resource ready, then the auto condition. */
@@ -189,7 +195,7 @@ function wantsAuto(ctx, k, d, foes) {
   if (d.auto.when === 'troopsBelow') return ctx.st.squad.n <= d.auto.frac * ctx.st.squad.peak;
   if (d.auto.when === 'target') {
     const a = kitActions(d).find(x => x.kind === 'l2Activate');
-    if (!a) return foes.length > 0;
+    if (!a) return foes().length > 0;
     return aimOf(ctx, k, a, foes) !== null;
   }
   return true;
@@ -197,7 +203,9 @@ function wantsAuto(ctx, k, d, foes) {
 /** R5: kit timers (act, cd, charge), skill items (manual input for the hero, auto conditions for any kit), targeted
  *  queues (role slot + target). No resource is spent here. */
 export function queueAllied(ctx, input) {
-  const f = ctx.st.forces, q = [], foes = hostiles(ctx);
+  const f = ctx.st.forces, q = [];
+  let hostileSnapshot;
+  const foes=()=>hostileSnapshot??=hostiles(ctx);
   for (const [k, kind] of kitsOf(f)) {
     const d = ctx.kit(k.def);
     k.act = Math.max(0, k.act - DT);
@@ -214,7 +222,7 @@ export function queueAllied(ctx, input) {
   const add = (srcId, l2, ability, policy, role) => {
     const mode = abilityOf(ctx, ability).targeting.mode;
     // Same point-centre / entity-body range admission as kit and facility selection (#334).
-    const t = pickTarget(ctx.l2.entity(l2), candidates(ctx, ability, foes), rangeOf(ctx, ability), policy, id => targetMetadata(ctx, id), mode);
+    const t = pickTarget(ctx.l2.body(l2), candidates(ctx, ability, foes()), rangeOf(ctx, ability), policy, id => targetMetadata(ctx, id), mode);
     if (t) q.push({ kind: 'targeted', src: srcId, role, target: t.id, ...(mode === 'point' ? { x: t.x, z: t.z } : {}) });
   };
   if (w.aim !== undefined) add(f.body.id, f.body.l2, ctx.l2.slots(f.body.l2)[0].ability, w.aim, w.role);
@@ -255,6 +263,7 @@ function cast(ctx, k, item) {
 }
 /** R6b (kit skills in loadout order, then targeted in source id order). Rejections spend nothing. */
 export function runAllied(ctx, queue) {
+  if(!queue.length)return [];
   const f = ctx.st.forces, out = [];
   for (const item of queue.filter(x => x.kind === 'skill')) {
     const k = kitsOf(f).find(([x]) => x.id === item.src)?.[0];

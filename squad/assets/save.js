@@ -18,6 +18,16 @@ export function loadRun() {
   // 메모리 사본은 저장소를 못 쓸 때만 본다(다른 탭이 지운 판을 되살리지 않게)
   let raw;
   try { raw = localStorage.getItem(RUN_KEY) ?? (runMemoryOnly ? runMemory : null); } catch { raw = runMemory; }
+  return parseRun(raw);
+}
+
+export function loadDurableRun() {
+  try { return parseRun(localStorage.getItem(RUN_KEY)); } catch { return null; }
+}
+
+export const launchIsCommitted=(snap,progress)=>!!snap&&(snap.launchPending!==true||snap.id===progress?.lastLaunchId);
+
+function parseRun(raw) {
   if (!raw) return null;
   try {
     const o = JSON.parse(raw);
@@ -30,6 +40,30 @@ export function clearRun() {
   runMemory = null;
   runMemoryOnly = false;
   try { localStorage.removeItem(RUN_KEY); } catch { /* 무시 */ }
+}
+
+// A terminal raid receipt is separate from squad.run.v1: a saved campaign
+// can coexist with a raid, but there is no resumable raid combat state.
+const RAID_SETTLEMENT_KEY='squad.raid.result.v1';
+export function loadRaidSettlement(){
+  try{
+    const p=JSON.parse(localStorage.getItem(RAID_SETTLEMENT_KEY));
+    if(!p||p.v!==1||typeof p.id!=='string'||!p.id||!Number.isSafeInteger(p.c)||!Number.isSafeInteger(p.k)||
+       typeof p.fix!=='boolean'||typeof p.won!=='boolean'||typeof p.lead!=='string'||
+       typeof p.scar!=='string'||!Number.isSafeInteger(p.sleep)||p.sleep<0||
+       !p.rec||!Array.isArray(p.rolls)||p.rolls.length!==2||p.rolls.some(x=>!Number.isFinite(x)||x<0||x>=1))return null;
+    return p;
+  }catch{return null;}
+}
+export function stageRaidSettlement(p,previousSettled=false){
+  const old=loadRaidSettlement();
+  if(old?.id===p.id)return true;
+  if(old&&!previousSettled)return false;
+  try{localStorage.setItem(RAID_SETTLEMENT_KEY,JSON.stringify(p));return true;}catch{return false;}
+}
+export function clearRaidSettlement(id){
+  if(loadRaidSettlement()?.id!==id)return;
+  try{localStorage.removeItem(RAID_SETTLEMENT_KEY);}catch{/* receipt prevents replay */}
 }
 
 /* The same origin lock protects ownership, checkpoint writes (including synchronous pagehide)

@@ -10,7 +10,9 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const front=screen.raid.front;
   const layout=screen.raid.facilities??[];
   const facilities=layout.map(f=>({def:'bfacility:'+f.id,x:f.x,z:f.z,level:f.level,active:f.active}));
-  if(screen.raid.wall&&!facilities.some(f=>f.def==='bfacility:barricade')){
+  // Permanent town barricade stays first for the display/ledger mapping. The
+  // equipped engineer owns a separate run-only protection layer.
+  if(screen.raid.wall>0){
     facilities.push({def:'bfacility:barricade',x:0,z:-2,level:1,active:true,durability:screen.raid.wall});
   }
   const source={...level,rows:screen.rows,props:screen.props,foes:front?

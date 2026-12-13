@@ -8,6 +8,7 @@ import { EDGE, ROAD } from './geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session, MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
+import { MAX_SHAPE_CIRCLES } from './l2/contracts.js';
 import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemplate, specialLevel, specialMaxLv, kitActions, kitForMode, kitModLevel, kitTroopGrant, usesReferenceTroops, MOD_POINTS, MOD_OWNERS, finiteProduct, MOVE_MUL_LIMIT } from './content.js';
 import * as BS from './squad.js';
 import * as BA from './forces.js';
@@ -79,6 +80,62 @@ function admitEncounter(row, field, speed = false) {
   if (row.attack !== undefined) bounded(row.attack, 0, MAX_MAGNITUDE, field + '.attack');
   if (speed && row.speed !== undefined) bounded(row.speed, 0, MAX_RATE, field + '.speed');
 }
+// Only multi-circle bodies consume L2's shape budget. Foes (including wave/child
+// spawns), companions, facilities and event/zone sources use a single radius.
+// Reserve the squad's maximum shape, regardless of starting troop count.
+const SQUAD_SHAPE_RESERVE = 3;
+const BOSS_SHAPE_RESERVE = 4;
+function stageShapes(s, content, propNext = 0, gateNext = 0) {
+  const rows = [];
+  for (const p of s.props.slice(propNext)) {
+    const d = defOf(content, p.def, 'bprop');
+    const n = BF.fieldShape(d.halfX, d.halfZ).circles?.length ?? 0;
+    if (n) rows.push({ z: p.z, n, prop: true });
+  }
+  for (const r of s.rows.slice(gateNext)) for (const c of r.cells) {
+    if (!c.shot) continue;
+    const n = BF.gateShape(c).circles?.length ?? 0;
+    if (n) rows.push({ z: r.z, n, prop: false });
+  }
+  return rows.sort((a,b) => a.z-b.z);
+}
+function checkShapeCount(n, field, reserve = SQUAD_SHAPE_RESERVE) {
+  if (n + reserve > MAX_SHAPE_CIRCLES)
+    bad(field, 'shape budget: simultaneous sub-circles exceed ' + MAX_SHAPE_CIRCLES);
+}
+function maxStageAdvance(s) {
+  // R2 advances by speed * overlapping forward pads * DT; the lateral
+  // move modifier does not affect z. Conservatively multiply all speedups.
+  return s.speed * (s.pads ?? []).reduce((m,p) => m*Math.max(1,p.mul),1) * DT;
+}
+function admitStageShapes(s, content, field) {
+  const rows = stageShapes(s, content);
+  // R3 spawns before C1 culls. A prop retained from the previous tick may
+  // still occupy shape capacity, so cover one maximum forward step too.
+  // Rolling props only move toward the squad: original z is an upper bound.
+  const span = s.window.ahead + s.window.back + maxStageAdvance(s);
+  let left=0, total=0;
+  for (let right=0;right<rows.length;right++) {
+    while (left<right && rows[right].z-rows[left].z > span+1e-8) total-=rows[left++].n;
+    total+=rows[right].n;
+    checkShapeCount(total, field);
+  }
+}
+function admitInitialShapes(s, content, field, z, advancing = false) {
+  // Initial propWindow consumes every earlier prop row, including rows behind
+  // the squad, before the first cull. beginSegment first spawns on R3.
+  const end = z + s.window.ahead + (advancing ? maxStageAdvance(s) : 0);
+  const n = stageShapes(s,content).filter(r=>r.z<=end+1e-8 && (r.prop || r.z>=z-s.window.back-1e-8)).reduce((a,r)=>a+r.n,0);
+  checkShapeCount(n,field);
+}
+function admitArenaShapes(s, content, field, z, fd) {
+  // enterArena clears all current field bodies but retains dormant cursors.
+  // No further z advance in arena; budget the pending bodies plus the
+  // maximum boss phase geometry (including later shape changes).
+  const n = stageShapes(s,content,fd.propNext,fd.gateNext).filter(r=>r.z<=z+s.window.ahead+1e-8 && (r.prop || r.z>=z-s.window.back-1e-8)).reduce((a,r)=>a+r.n,0);
+  checkShapeCount(n,field,SQUAD_SHAPE_RESERVE+BOSS_SHAPE_RESERVE);
+}
+
 /** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
 function admitStage(s, content, f) {
   if (!s || typeof s !== 'object') bad(f, 'object required');
@@ -116,6 +173,7 @@ function admitStage(s, content, f) {
   for (const x of s.props) { admitEncounter(x, f + '.props'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
+  admitStageShapes(s,content,f);
   return s;
 }
 function admitConfig(c, content) {
@@ -133,6 +191,7 @@ function admitConfig(c, content) {
   if (!Number.isSafeInteger(sq.start) || !Number.isSafeInteger(sq.nMax) || sq.start < 1 || sq.start > sq.nMax) bad('config.initial', 'troops and cap');
   defOf(content, sq.weapon, 'bweapon');
   const s = admitStage(c.stage, content, 'config.stage');
+  admitInitialShapes(s,content,'config.stage',0);
   const m = c.mode;
   if (!m || !['boss', 'distance', 'none'].includes(m.win) || (m.win === 'distance' && !Number.isFinite(m.endZ))) bad('config.mode', 'win boss|distance(endZ)|none');
   const l = c.loadout;
@@ -227,6 +286,7 @@ function runtime(cfg, content, st0, l20, ports) {
     drop: l2id => { S.l2.remove(l2id); tomb(l2id); },
     cue: c => cues.push(c),
     at: point => contributions(point),
+    get assemblyRevision() { modIndex(); return modRevision; },
     kitAction: (a, k, d, durationMul) => kitAction(a, k, d, durationMul),
     fieldCheck: a => BF.fieldAction(ctx, a, true),
   };
@@ -238,23 +298,47 @@ function runtime(cfg, content, st0, l20, ports) {
   const ownerIx = o => MOD_OWNERS.indexOf(o);
   const srcCmp = (a, b) => (a.src < b.src ? -1 : a.src > b.src ? 1 : 0);
   const findMod = (mod, owner, src) => S.st.mods.find(x => x.mod === mod && x.owner === owner && x.src === src);
+  // Derived index only: ordering keys and effect definitions never change.
+  // Rebuild on replacement (including rollback/restore) or push; read live
+  // level/timer/use values on each call. No checkpoint or RNG changes.
+  let modArray=null,modCount=-1,modRevision=0,orderedMods=[],effectsByPoint=new Map();
+  const pointCache=new Map(), noContributors=Object.freeze([]);
+  function modValuesChanged(){modRevision++;pointCache.clear();}
+  function setModLevel(inst,lv){if(inst.lv!==lv){inst.lv=lv;modValuesChanged();}}
+  function modIndex(){
+    const src=S.st.mods;
+    if(src===modArray&&src.length===modCount)return;
+    modArray=src;modCount=src.length;modValuesChanged();
+    orderedMods=[...src].sort((a,b)=>content.modOrder[a.mod]-content.modOrder[b.mod]||ownerIx(a.owner)-ownerIx(b.owner)||srcCmp(a,b));
+    effectsByPoint=new Map();
+    for(const inst of orderedMods)for(const e of modDef(inst.mod).effects){
+      if(!effectsByPoint.has(e.kind))effectsByPoint.set(e.kind,[]);
+      effectsByPoint.get(e.kind).push({inst,e});
+    }
+  }
+  const supportMultipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','move.mul','facility.attack','kit.charge','kit.duration'];
+  const supportAbsolute = ['heal.periodic','loss.reduce','loss.contact','gate.reduce'];
   /** Contributions of a point in the fixed order: bmod declaration order, owner order, source id, then effect order. */
   function contributions(point) {
+    modIndex();
+    const effects=effectsByPoint.get(point);
+    if(!effects)return noContributors;
+    // Terrain is evaluated against the live squad position; all other points
+    // depend only on indexed modifier levels, not their remaining time/uses.
+    const cacheable=point!=='move.mul', cached=cacheable&&pointCache.get(point);
+    if(cached)return cached;
     const out = [];
-    const list = [...S.st.mods].sort((a, b) => content.modOrder[a.mod] - content.modOrder[b.mod] || ownerIx(a.owner) - ownerIx(b.owner) || srcCmp(a, b));
-    for (const inst of list) for (const e of modDef(inst.mod).effects) {
-      if (e.kind !== point) continue;
+    for (const {inst,e} of effects) {
       if (point === 'move.mul' && e.terrain !== undefined && BF.onPad(ctx) !== (e.terrain === 'pad')) continue;
       let v = e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1];
       // Only original numeric support contributions are amplified, once. Never recurse or amplify the amplifier itself.
-      const multipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','move.mul','facility.attack','kit.charge','kit.duration'];
-      const absolute = ['heal.periodic','loss.reduce','loss.contact','gate.reduce'];
-      if (['kit','skill'].includes(inst.owner) && inst.src.startsWith('bsupport:') && (multipliers.includes(point) || absolute.includes(point))) {
-        const amp = finiteProduct(list.filter(x => x.src !== inst.src && ['kit','skill'].includes(x.owner) && x.src.startsWith('bsupport:')).flatMap(x => modDef(x.mod).effects.filter(y => y.kind === 'support.amp').map(y => y.value[x.lv - 1])), 4);
-        if (amp !== 1) { const origin = multipliers.includes(point) ? 1 : 0; const p = MOD_POINTS[point]; v = Math.max(p.min, Math.min(p.max, origin + (v - origin) * amp)); }
+      if (['kit','skill'].includes(inst.owner) && inst.src.startsWith('bsupport:') && (supportMultipliers.includes(point) || supportAbsolute.includes(point))) {
+        const amp = finiteProduct((effectsByPoint.get('support.amp')??[]).filter(x=>x.inst.src!==inst.src&&['kit','skill'].includes(x.inst.owner)&&x.inst.src.startsWith('bsupport:')).map(x=>x.e.value[x.inst.lv-1]),4);
+        if (amp !== 1) { const origin = supportMultipliers.includes(point) ? 1 : 0; const p = MOD_POINTS[point]; v = Math.max(p.min, Math.min(p.max, origin + (v - origin) * amp)); }
       }
       out.push({ inst, e, v });
     }
+    if(cacheable)pointCache.set(point,out);
     return out;
   }
   /** A count-limited contribution fired: one use; the instance ends at zero. */
@@ -265,7 +349,7 @@ function runtime(cfg, content, st0, l20, ports) {
   function upsertMod(mod, owner, src, lv, left, uses) {
     const cur = findMod(mod, owner, src);
     // The SAME source re-granting refreshes its timer and count and keeps the higher level; other sources are untouched.
-    if (cur) { cur.lv = Math.max(cur.lv, lv); cur.left = left; cur.uses = uses; return cur; }
+    if (cur) { setModLevel(cur,Math.max(cur.lv,lv)); cur.left = left; cur.uses = uses; return cur; }
     const inst = { mod, owner, src, lv, left, uses };
     S.st.mods.push(inst);
     return inst;
@@ -370,7 +454,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const u = units.get(key);
       if (u) u.amount += ev.amount;
       else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
-        x: S.l2.entity(ev.src)?.x ?? sq.x });
+        x: S.l2.body(ev.src)?.x ?? sq.x });
     });
     const before = new Map(sq.sp.map(x=>[x.order,x]));
     const drop = (o,kind) => {
@@ -483,7 +567,7 @@ function runtime(cfg, content, st0, l20, ports) {
     BS.moveSquad(sq, input, fwd, finiteProduct(contributions('move.mul').map(x => x.v), MOVE_MUL_LIMIT));
     for (const k of BF.constrainSquad(ctx, prevX)) cues.push(k);
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
-    if (!BS.sameShape(shape, S.l2.entity(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
+    if (!BS.sameShape(shape, S.l2.body(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
     sq.shapeN = sq.n;
     BA.followSquad(ctx);
     const az = ctx.stage.arenaZ;
@@ -502,7 +586,12 @@ function runtime(cfg, content, st0, l20, ports) {
       st.stats.activity.gates++;
       cues.push({ kind: 'gate', op:g.op, value:g.value, n:sq.n, before, row:g.row, cell:g.cell, z:g.z });
     }
-    if (sq.wiped) return end();
+    if (sq.wiped) {
+      // Crossing a shot gate removes its L2 bodies. Settle those events at
+      // the existing barrier before terminal R10, without running R4-R9.
+      barrier();
+      return end();
+    }
     BF.gateWindow(ctx); BF.propWindow(ctx); BF.zoneWindow(ctx);
     followups.push(...BF.moveProps(ctx));
     // R4 foes: window, move, boss phase/telegraphs, contact detection (BE + BF).
@@ -677,7 +766,7 @@ function runtime(cfg, content, st0, l20, ports) {
           shape(x, ['mod', 'src', 'lv']);
           const m = mine(x);
           if (!lvOk(x.mod, x.lv)) reject('bad-level');
-          m.lv = x.lv;
+          setModLevel(m,x.lv);
         }
         BA.sync(ctx); return;
       }
@@ -699,14 +788,18 @@ function runtime(cfg, content, st0, l20, ports) {
           if(st.clock.phase==='arena'&&!st.foes.boss?.down)reject('boss-still-alive');
           if (cmd.stage === undefined) reject('stage-required');
           stage = clone(admitStage(cmd.stage, content, 'beginSegment.stage'));
+          admitInitialShapes(stage,content,'beginSegment.stage',sq.z,true);
           windowCheck(stage);
-        } else { defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true); }
+        } else {
+          defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true);
+          admitArenaShapes(ctx.stage,content,'enterArena.stage',sq.z,st.field);
+        }
         st.clock.epoch++;
         dropDeferred();
         for (const f of st.foes.active) ctx.drop(f.l2);
         BF.clearSegment(ctx);
         st.foes.active = [];
-        if (st.foes.boss && !st.foes.boss.down && S.l2.entity(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
+        if (st.foes.boss && !st.foes.boss.down && S.l2.body(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
         st.foes.boss = null;
         if (stage) {
           st.stats.activity.down={};
@@ -781,7 +874,7 @@ function runtime(cfg, content, st0, l20, ports) {
 
   // ---------- queries ----------
   function facts_() {
-    const st = S.st, b = st.foes.boss, be = b && S.l2.entity(b.l2);
+    const st = S.st, b = st.foes.boss, be = b && S.l2.body(b.l2);
     return deepFreeze({ tick: st.clock.tick, phase: st.clock.phase, epoch: st.clock.epoch, n: st.squad.n, specials: st.squad.sp.length,hookRejected:st.diagnostics.hookRejected,
       boss: b ? { def: b.def, phase: b.phase, down: b.down, hp: be ? be.hp / be.maxHp : 0 } : null, offer: st.mode.offer ? st.mode.offer.id : null,
       hero: st.forces.hero ? { charge: st.forces.hero.charge, ready: BA.ready(st.forces.hero, ctx.kit(st.forces.hero.def)) } : null });

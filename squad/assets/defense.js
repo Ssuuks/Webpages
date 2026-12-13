@@ -11,9 +11,9 @@ import { partsEvent } from './playlog.js';
 import { RAID, raidK, raidL, raidRow, raidMix, raidTwist, hash, VERSION } from './core.js';
 import { MUTATIONS } from './roster.js';
 import { townStage } from './town.js';
-import { endedCycles, placedN } from './store.js';
+import { endedCycles, placedN, runWasSettled, rememberRunSettlement } from './store.js';
 import {
-  GUARD, CLASS, CLASSES, BP, guardOn, guardReady, hurtN, unitLv, unitMax, baseB, raidCycle, raidTop, raidDue, raidInfo, syncRaid, loseRaid,
+  GUARD, CLASS, CLASSES, BP, guardOn, guardReady, hurtN, unitLv, unitMax, baseB, raidCycle, raidTop, raidDue, raidInfo, syncRaid, loseRaid, winRaid, claimDirectRaidSettlement,
 } from './guard.js';
 
 /* ---------- 수치 [초안 — STORY.md 7.4 · 7.5 · 7.8 · 5.3] ---------- */
@@ -357,6 +357,26 @@ export function repair(d, how = 'pay') {
   const woke = fort.sleep | 0;
   fort.sleep = 0;
   return { ok: true, fixed: id, woke };
+}
+/** Terminal-only receipt: direct reward/injury, village effects and the run
+ * id belong in one caller-owned progress commit. No active raid resume. */
+export function applyRaidSettlement(d,p,onDirect=()=>{}) {
+  if(runWasSettled(d,p.id))return {ok:true,already:true};
+  let result=null;
+  if(p.fix){
+    if(p.won){
+      // A delayed result must never repair the NEXT scar instead.
+      if((d.fort?.scar?.[0]??'')!==p.scar || (d.fort?.sleep??0)!==p.sleep)return {ok:false,stale:true};
+      result=repair(d,'run');
+    }
+  }else{
+    if(!claimDirectRaidSettlement(d,p.c,p.k,p.id))return {ok:false,stale:true};
+    let roll=0;
+    result=p.won?winRaid(d,p.c,p.k,p.rec,()=>p.rolls[roll++]??0):loseRaid(d,hurtLess(d));
+    onDirect(d,{won:p.won,lead:p.lead});
+  }
+  rememberRunSettlement(d,p.id);
+  return {ok:true,result};
 }
 /* 복구 의뢰 판의 행렬(그 회차에서 경보가 온 가장 늦은 행렬 — 없으면 첫 행렬) */
 export function repairRun(d) {
