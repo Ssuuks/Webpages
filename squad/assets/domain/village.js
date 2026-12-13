@@ -10,6 +10,7 @@ import { placedN } from '../store.js';
 import { WALLET_IDS as W, shopItemId, signalId } from '../catalog/wallet-data.js';
 import { deepFreeze } from './roster.js';
 import { count, reject } from './progress.js';
+export {questFactsFromBattle} from '../battle/campaign-quest-facts.js';
 
 const clone=structuredClone, own=(x,k)=>Object.hasOwn(x,k);
 const stable=id=>'mate:'+id;
@@ -63,11 +64,7 @@ export function villageQuery(state,ctx,wallet,{cycle=1,level=1,dots={}}={}){
     research:L.labInfo(d),labOpt:L.labOpt(d),joyPct:D.coinPct(d),scars:D.scarList(d)}));
 }
 
-/** Exact legacy quest semantics. Absence of a required metric is not zero.
- * A01 supplies durable source-attributed facts; no inference from final
- * troop count, aggregate combat credit, or display defaults.
- */
-const countMap=x=>record(x)&&Object.values(x).every(count);
+/** Active quest predicates use only terminal metrics; absent facts are not zero. */
 function questState(q,f){
   if(!record(f))return null;
   const st={stats:{},squad:{}};
@@ -87,44 +84,18 @@ function questState(q,f){
     case 'luck':
       if(!Array.isArray(f.luck)||f.luck.length!==4||!Array.from(f.luck).every(count))return null;
       st.stats.luck=f.luck;break;
-    case 'kill':
-      if(!countMap(f.killsByCause))return null;st.stats.kb=f.killsByCause;break;
-    case 'safe':
-      if(!countMap(f.lossesByCause))return null;st.stats.lostBy=f.lossesByCause;break;
+    case 'kills':
+      if(!count(f.kills))return null;st.stats.kills=f.kills;break;
     default:return null;
   }
   return st;
 }
 /** Adapter for a complete legacy/oracle end view. Requires actual metrics,
- * including attribution; does not read mutable UI or fabricate zeros. */
+ * does not fabricate zeros. */
 export function questFactsFromLegacy(s){
   return deepFreeze(clone({end:s?.squad?.n,peak:s?.squad?.peak,specials:s?.squad?.sp?.length,
     flips:s?.stats?.flips,crates:s?.stats?.crates,treasure:s?.stats?.treasure,luck:s?.stats?.luck,
-    killsByCause:s?.stats?.kb,lossesByCause:s?.stats?.lostBy}));
-}
-/** BR terminal result + exact G01 reward descriptors. Attribution must come
- * from durable cause telemetry, not BR's intentionally aggregated ledger.
- * treasure is known only when every reward descriptor carries that metadata.
- */
-export function questFactsFromBattle(result,rewardInfo,attribution={}){
-  if(!result||!['won','lost','aborted'].includes(result.outcome))throw new TypeError('Terminal result required');
-  const receipts=result.stats?.rewards??[],luck=[0,0,0,0];
-  let treasure=0,treasureKnown=true;
-  for(const receipt of receipts){
-    const r=rewardInfo(receipt.key);
-    if(!r)throw new TypeError('Missing reward descriptor');
-    if(r.type==='lucky'){
-      if(!Number.isInteger(r.size)||r.size<0||r.size>3)throw new TypeError('Invalid lucky size');
-      luck[r.size]++;
-      if(typeof r.treasure!=='boolean')treasureKnown=false;
-      else if(r.treasure)treasure++;
-    }
-  }
-  return deepFreeze(clone({end:result.troops?.end,peak:result.troops?.peak,
-    specials:result.specials?.length,flips:result.stats?.activity?.flips,crates:receipts.length,
-    luck,...(treasureKnown?{treasure}:{}),
-    ...(countMap(attribution.killsByCause)?{killsByCause:attribution.killsByCause}:{}),
-    ...(countMap(attribution.lossesByCause)?{lossesByCause:attribution.lossesByCause}:{})}));
+    kills:s?.stats?.kills}));
 }
 export function questDecision(state,ctx,cmd,wallet){
   const q=own(Q.QUESTS,cmd.L)?Q.QUESTS[cmd.L]:null;
