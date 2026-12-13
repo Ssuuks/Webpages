@@ -123,6 +123,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
       if(settle.questFacts){
         const {crates,luck,treasure}=settle.questFacts;
         Object.assign(screen.stats,{crates,luck:[...luck],treasure});
+        screen.questFacts=settle.questFacts;
       }
     }
     for(const [role,amounts] of Object.entries(end.contributions.byRole))
