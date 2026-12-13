@@ -36,6 +36,63 @@
         ],
         "mode": "RGB",
         "conversion": "WebP quality=93 method=6; same dimensions, studio background retained"
+      },
+      {
+        "subjectId": "mungchi",
+        "role": "representative-fullbody-clean-derivative",
+        "file": "mungchi-hero-v07-transparent.png",
+        "status": "ADOPTED",
+        "referenceOnly": true,
+        "assetKeys": [],
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "sourceDimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "bytes": 992865,
+        "sha256": "a8409d6a45c45f94b7150945a18fc9e01cfcc7f88a992584b265bd3be7e2cf98",
+        "gitBlobSha": "8a34fa1933d70207cdf5f3c164f4bbb731c3370c",
+        "derivedFrom": "mungchi-hero-v07.webp",
+        "source": {
+          "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07.webp",
+          "ref": "4706f11d96b884a8c0129757b6628db98396520d",
+          "gitBlobSha": "5f0a88d7cab414e488d146565719796aed98054b",
+          "sha256": "654079dac7c3fb7d30a5dcceae2f52ff1f220a5c8c5b7269bc91a44cb31e0b16"
+        },
+        "productApplied": false,
+        "revision": "clean-v02",
+        "generatedOriginalSha256": "cd351715daefdf2277f696a490cf3beed575e7f6ffb13f64e1533ab525d9b79b",
+        "review": {
+          "method": "ImageGen 원본 1장 직접 참조 편집. #365와 같은 alpha endpoint 0~5→0, 250~255→255 정규화 및 완전 투명 RGB 초기화. 코드 형태 마스킹/리사이즈 없음.",
+          "alpha": {
+            "min": 0,
+            "max": 255,
+            "transparentPixels": 1136542,
+            "partialPixels": 27631,
+            "opaquePixels": 408691,
+            "bbox": [
+              112,
+              15,
+              872,
+              1505
+            ],
+            "normalizedPixels": 437956,
+            "outside10px": 0,
+            "outside20px": 0,
+            "outside10pxMax": 0
+          },
+          "visual": "스카프 흐름/확성기/코트 보존 및 잔머리 정리; 미세 얼굴·스카프 주름 차이. 원본/흰색/검정/회색/고채도 청색 합성 검사. ImageGen 파생으로 픽셀 동일하지 않음.",
+          "userApproval": "APPROVED",
+          "productDisplay": "NOT_TESTED",
+          "approvalDate": "2026-12-14",
+          "approvalScope": "사용자 결정: 투명 마스터 완성, 후속 제작 기본 입력으로 채택. 제품 납품/표시 승인 아님."
+        },
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+        "defaultGenerationReference": true
       }
     ],
     "portrait": {

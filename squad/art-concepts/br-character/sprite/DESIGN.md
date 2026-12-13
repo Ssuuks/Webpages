@@ -8,3 +8,9 @@
 - 소형 도트: 붉은 땋은 머리·녹색 상의·밧줄과 주전자 우선. 버섯 소품은 보조 식별 요소.
 - C1-P04 실제 발견 이전 외형 공개 금지. 가족 및 추모비 관련 후속 서사 공개 조건 유지.
 - 기존 assetKey `portrait.sprite.default.neutral` REQUESTED 유지. 기존 초상과 얼굴·헤어·상의·소품 정합, 재사용. 제품 크기/crop/anchor/alpha는 후속 검증. 신규 assetKey/asset/binding 및 런타임 변경 없음.
+
+## 제작용 투명 마스터 (Clean) — 2026-12-14
+
+- **후속 제작 기본 입력:** [sprite-fullbody-v08-transparent.png](sprite-fullbody-v08-transparent.png) — 사용자 채택, [manifest](manifest.json)의 `defaultGenerationReference: true` 항목.
+- **디자인 정본(Master):** [sprite-fullbody-v08.webp](sprite-fullbody-v08.webp) 불변 보존. Clean은 대표 외형의 제작용 투명 파생이며 미세 형상 차이가 있을 수 있다. 새 초상·표정·모션·스프라이트·CG 제작은 Clean에서 시작하고 세부 외형/특수 상태 정합이 필요하면 기존 승인 원화와 cast를 참조한다. 이슬의 연령 적합·비성적 표현을 유지한다.
+- 기존 초상, 제품 납품 상태, 공개 조건 및 runtime binding은 변경하지 않는다. 제품용 crop/anchor/압축/실표시는 별도 검증한다.

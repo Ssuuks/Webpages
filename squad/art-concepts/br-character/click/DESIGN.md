@@ -14,3 +14,9 @@
 - 사용자 승인: v15 대표 전신 및 기존 기본 초상 유지. 양쪽 눈이 보이는 원화가 기본 표정/후속 파생에 적합.
 - [v16 윙크 표정 참조](click-fullbody-v16.webp): 사용자 승인 윙크 표정 파생 제작용 전신 참조. 조형 완성도가 높으므로 보존하되 v15 대표 전신/기본 초상 대체 금지. 실제 표정 초상 제작·납품·binding은 후속 별도 승인.
 - 1회 비교 및 사용자 결정 완료. 기존 공개 가드, 기술 납품 REQUESTED, 제품 binding 불변. AP1-C05 종료.
+
+## 제작용 투명 마스터 (Clean) — 2026-12-14
+
+- **후속 제작 기본 입력:** [click-fullbody-v15-transparent.png](click-fullbody-v15-transparent.png) — 사용자 채택, [manifest](manifest.json)의 `defaultGenerationReference: true` 항목.
+- **디자인 정본(Master):** [click-fullbody-v15.webp](click-fullbody-v15.webp) 불변 보존. Clean은 대표 외형의 제작용 투명 파생이며 미세 형상 차이가 있을 수 있다. 새 초상·표정·모션·스프라이트·CG 제작은 Clean에서 시작하고 세부 외형/특수 상태 정합이 필요하면 기존 승인 원화와 cast를 참조한다. V16 윙크는 별도 표정 참조로 유지한다.
+- 기존 초상, 제품 납품 상태, 공개 조건 및 runtime binding은 변경하지 않는다. 제품용 crop/anchor/압축/실표시는 별도 검증한다.
