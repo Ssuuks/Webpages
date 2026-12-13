@@ -49,14 +49,15 @@ S8에 남기는 범위: 화면 흐름·튜토리얼·뒤로가기·입력 중복
 | 3 마을 성장·파견·의뢰·연구·시설 구매·수리 | product.mjs 6~8·11, ar-m05/m03 unit | PASS |
 | 4 서사·선택·인연·알림·마을 복귀 | product.mjs 9, unit(N03 같은 커밋) | PASS |
 | 5 전투·장면 중 새로고침·재접속 | product.mjs 3(저장 후 나가기→이어하기), reload.mjs(프롤로그 중 새로고침: 두 프로세스가 같은 파일 저장으로 main.js 부팅), unit(재부팅 복구) | Node만 PASS, 실제 브라우저 새로고침 미검증 |
-| 6 정산 직전·직후 저장 실패·재시도 | unit 43·71(쿼터·settle 실패 주입) | PASS (Node) |
+| 6 정산 직전·직후 저장 실패·재시도 | unit 43·71(쿼터·settle 실패 주입), savefail.mjs(main.js를 파일 저장 위에서 부팅하고 보관 전·보관 후에 저장 공간 오류 주입 → 안내 문구, 창 닫고 다시 열기, 다시 저장 1회 지급) | PASS (Node) |
 | 7 동시 탭·낡은 writer·중복 명령·receipt | unit 95·107·124, ar-p01 201 | PASS (Node) |
 | 8 백업·복원·손상·권한·쿼터 | ar-p01, unit 154·189, product.mjs 5·7 | PASS (Node) |
 | 9 기존 관측 기록과 P02 중복 | playlog 관측 제거, P02 커밋 뒤 기록, unit 148 | PASS |
 | 10 영구 writer 단일 진입·의존 | unit 249(정적), 작업판 7절 | PASS |
 
-- `node --test squad/tests/ar-*/unit.mjs` 전체, `squad/tests/ar-a01/product.mjs` 12/12, `squad/tests/ar-a01/reload.mjs` 1/1.
+- `node --test squad/tests/ar-*/unit.mjs` 전체, `squad/tests/ar-a01/product.mjs` 12/12, `squad/tests/ar-a01/reload.mjs` 1/1, `squad/tests/ar-a01/savefail.mjs` 4/4.
 - 사용자가 실제 Chromium에서 찾은 문제(프롤로그 중 새로고침하면 저장에는 장면이 남는데 다시 열리지 않음)를 고쳤다. 원인: 진행 중 장면을 다시 여는 `story.resume`을 아무도 부르지 않았고, N01은 진행 중 장면이 있으면 다음 장면을 주지 않아 이후 장면도 막혔다. `playWhere`가 먼저 진행 중 장면을 다시 열고, 첫 출격 자동 시작은 진행 중 장면이 있으면 하지 않는다.
+- 사용자 검토의 두 번째 지적: 결과를 보관하기 전에 저장이 실패해도 '창을 닫아도 다음에 열 때 같은 결과로 정산돼요'라고 안내했다. 이제 판 끝 저장 실패 안내는 결과가 저장소에 보관됐는지(정산 대기 단계, 방어전 보관함)에 따라 나뉜다. 보관 전 실패면 '아직 보관하지 못했어요 … 지금 창을 닫으면 이번 판 결과가 남지 않을 수 있어요'(방어전은 '정산되지 않아요')라고만 말한다.
 - 기존 시험(squad-tests 행렬)은 같은 시험을 main 7525977에서도 돌려 비교했다. 실패는 모두 main에도 같은 이름으로 있는 기존 실패다(art 31, story 1, bond 21, lab 20·21, quest 2건). run.mjs는 SW 목록을 고친 뒤 main과 같다.
 - 실제 브라우저 E2E(town-flow·field-flow·dr-mobile, P01 브라우저 시험)는 이 환경에 Chromium이 없어 실행하지 않았다. PASS로 적지 않는다.
 

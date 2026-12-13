@@ -2255,7 +2255,7 @@ async function settleEndless(st, id) {
   const ctx = { coinPct: 10 * upgOf('coin') + FIN.coin * finLv(data, 'coin'), settlementSeconds: Math.max(0, st.t || 0), bld: !!bldOf(st), petOpen: !!petOpen(),
     activity: activityOf(st), testRun: !!testRun(), testUnl: testUnl.unl != null, testFlame: testUnl.flame != null, telemetry: runTelemetry({ bot: !!testRun() }) };
   const got = await app.settle({ runId: id, source: 'endless', payload: { type: 'endless', facts, ctx } });
-  if (!got.ok) { if (STORAGE_CODES.includes(got.code)) toast(storageText(got.code), 3000); return { paid: false, commitFailed: true, code: got.code }; }
+  if (!got.ok) { if (STORAGE_CODES.includes(got.code)) toast(storageText(got.code), 3000); return { paid: false, commitFailed: true, code: got.code, stored: got.pending === true }; }
   if (got.already || !got.value) return { paid: false, coins: 0, bosses: e.bosses | 0, record: false, prev, opened: [], news: [] };
   const v = got.value;
   return { ...v, lucky: (facts.coinMultiplier || 1) > 1, opened: unlockedBy(before, endlessUnlocks(data, CARD.stageMax)), news: newsOf(got) };
@@ -2272,7 +2272,7 @@ async function finishEndless(onWriteFailure) {
   const st = s, e = st.endless;
   const got = await settleEndless(st, run ? run.id : '');
   if (st !== s) return;
-  if(got.commitFailed){onWriteFailure();return;}
+  if(got.commitFailed){onWriteFailure(false,!!got.stored);return;}
   tutorial = false;
   $('tut').hidden = true;
   $('resTitle').textContent = '무한모드 끝';
@@ -3810,14 +3810,14 @@ setTimeout(shipLog, 4000);
 function finish(unloading = false) {
   if(resultShown||!s||(!isRaid()&&!ownsRun(run?.id)))return;
   const resumable=run.mode!=='raid', owner=run;
-  const onWriteFailure=(checkpointFault=false)=>{
+  // stored: 결과가 저장소에 보관된 뒤(정산 대기 단계 · 방어전 보관함) 확정만 실패했는가 — 보관 전 실패면 창을 닫아도 정산된다고 안내하지 않는다
+  const onWriteFailure=(checkpointFault=false,stored=false)=>{
     if(unloading)return;
     terminalRetry=owner;
     // 결과 사실을 만들지 못했으면(체크포인트 · 사실 예외) 마지막으로 확정된 체크포인트를 그대로 두고 정산하지 않는다
     if(checkpointFault){mode='result';resultShown=true;releaseWake();hideEta();}
     show(null);
-    notice('결과를 아직 저장하지 못했어요',
-      checkpointFault?'전투 결과 기록을 만들지 못했어요. 다시 저장하거나 마지막으로 저장된 시점부터 이어 할 수 있어요.':resumable?'판 결과는 보관돼 있어요. 기기 저장을 확인한 뒤 다시 저장을 누르세요. 창을 닫아도 다음에 열 때 같은 결과로 정산돼요.':'방어전 결과를 보관했어요. 다시 저장을 누르세요. 창을 닫아도 다음에 열 때 같은 결과로 정산돼요.',[
+    notice('결과를 아직 저장하지 못했어요',writeFailureText({checkpointFault,stored,raid:!resumable}),[
       {label:'다시 저장',primary:true,fn:()=>{
         if(terminalRetry!==owner||run!==owner)return;
         terminalRetry=null;
@@ -3831,6 +3831,14 @@ function finish(unloading = false) {
   // 닫히는 창: 끝난 판의 체크포인트만 남긴다(다음에 열면 이어하기 → 같은 판 정산)
   if(resumable&&unloading){try{saveRunNow(true);}catch(error){console.warn('Terminal checkpoint failed',error);}return;}
   finishNow(onWriteFailure).catch((error)=>{console.error('finish',error);onWriteFailure(true);});
+}
+/* 판 끝 저장 실패 안내: 결과를 보관한 단계에 따라 창을 닫았을 때 어떻게 되는지를 다르게 말한다 */
+function writeFailureText({checkpointFault=false,stored=false,raid=false}={}){
+  if(checkpointFault)return '전투 결과 기록을 만들지 못했어요. 다시 저장하거나 마지막으로 저장된 시점부터 이어 할 수 있어요.';
+  if(raid)return stored?'방어전 결과를 이 기기에 보관했어요. 다시 저장을 누르세요. 창을 닫아도 다음에 열 때 같은 결과로 정산돼요.'
+    :'방어전 결과를 아직 보관하지 못했어요. 기기 저장 공간을 확인한 뒤 다시 저장을 누르세요. 지금 창을 닫으면 이번 방어전 결과는 정산되지 않아요.';
+  return stored?'판 결과는 보관돼 있어요. 기기 저장을 확인한 뒤 다시 저장을 누르세요. 창을 닫아도 다음에 열 때 같은 결과로 정산돼요.'
+    :'판 결과를 아직 보관하지 못했어요. 기기 저장 공간을 확인한 뒤 다시 저장을 누르세요. 지금 창을 닫으면 이번 판 결과가 남지 않을 수 있어요.';
 }
 /* 방어전 · 복구전 종료(S04): 종료 사실을 보관함에 먼저 남기고 defense.terminal 한 번으로 확정 — 판내 파손과 영구 침식은 M03이 가른다 */
 async function finishRaid(onWriteFailure){
@@ -3848,11 +3856,12 @@ async function finishRaid(onWriteFailure){
   // 앞서 보관된 다른 방어전 결과가 있으면 그것부터(같은 명령 ID라 두 번 정산되지 않는다)
   const old=loadRaidSettlement();
   if(old&&old.id!==p.id){const prior=await commitRaidResult(old);if(!prior.ok&&!prior.stale){onWriteFailure();return;}}
-  if(!stageRaidOutbox(p))console.warn('Raid outbox unavailable; committing without a local retry copy');
+  const kept=stageRaidOutbox(p);
+  if(!kept)console.warn('Raid outbox unavailable; committing without a local retry copy');
   const got=await commitRaidResult(p);
   if(st!==s)return;
   if(got.stale){goTitle();toast('이미 정산됐거나 지난 행렬/복구 대상이에요',2200);return;}
-  if(!got.ok){onWriteFailure();return;}
+  if(!got.ok){onWriteFailure(false,kept);return;}
   if(got.already){goTitle();toast('이미 정산됐어요',2200);return;}
   raidView.finish(st,owner,got.result);
 }
@@ -3882,7 +3891,7 @@ async function finishNow(onWriteFailure) {
     deck, runLead: st.hero ? st.hero.id : null, currentLead: data.deck.lead || null, anyInput: !!anyInput, questFacts: null, telemetry: runTelemetry() };
   const got = await app.settle({ runId: owner.id, source: 'campaign', payload: { type: 'campaign', facts, ctx } });
   if (st !== s) return;
-  if (!got.ok) { onWriteFailure(); return; }
+  if (!got.ok) { onWriteFailure(false, got.pending === true); return; }
   const paid = !got.already && !!got.value;
   const v = got.value || {};
   const stars = paid ? v.stars : won ? (support ? 1 : starsFor(par, n, true, lv)) : 0;

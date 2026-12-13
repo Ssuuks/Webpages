@@ -6,7 +6,9 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { serialize, deserialize } from 'node:v8';
 
-export function installPersistentStorage(file) {
+// fault(key, value) → DOMException name or null: a put that returns a name throws it, the way a full disk
+// (QuotaExceededError) fails a put inside a real IndexedDB transaction.
+export function installPersistentStorage(file, { fault = null } = {}) {
   const load = () => (existsSync(file) ? deserialize(readFileSync(file)) : { idb: {}, ls: {} });
   const disk = load();
   const flush = () => writeFileSync(file, serialize(disk));
@@ -50,6 +52,8 @@ export function installPersistentStorage(file) {
       },
       put(value, key) {
         if (mode !== 'readwrite') throw new DOMException('read only', 'ReadOnlyError');
+        const f = fault?.(key, value);
+        if (f) throw new DOMException(f, f);
         staged.set(key, structuredClone(value));
       },
     });
