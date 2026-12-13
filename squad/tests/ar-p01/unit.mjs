@@ -23,7 +23,7 @@ function fixture() {
     },
   };
   const repo = (writerId='one', i=identity) => createRepository({adapter, identity:i, writerId, newLineage:()=> 'lineage-'+(++lineage)});
-  return { repo, raw: f=>f(data), fault:f=>{failure=f;} };
+  return { repo, raw: f=>f(data), clear:()=>{data=undefined;}, fault:f=>{failure=f;} };
 }
 const code = (v,c) => assert.deepEqual([v.ok,v.code],[false,c]);
 async function begin(repo) {
@@ -240,4 +240,21 @@ test('A01 admission: start commits launch cost and active marker atomically; cle
   const backup=(await a.exportBackup()).backup;
   const restored=await a.restoreBackup(backup,end.token);
   assert.deepEqual(restored.envelope.commands.map(x=>x.cmdId),['go','end']);
+});
+test('A01 device move: another lineage replaces only with confirmation; same lineage must use the receipt-guarded restore', async () => {
+  const src=fixture(), s=src.repo('src');
+  const made=await s.create({coins:7});
+  const moved=(await s.exportBackup()).backup;
+  const dst=fixture(), d=dst.repo('dst');
+  await d.create({coins:0}); dst.clear();         // burn lineage-1 on this device
+  const mine=await d.create({coins:99});
+  assert.notEqual(mine.envelope.lineage,made.envelope.lineage);
+  code(await d.replaceFromBackup(moved,mine.token),'confirmation-required');
+  code(await d.replaceFromBackup(moved,null,{confirm:'discard-current-progress'}),'stale-writer');
+  const r=await d.replaceFromBackup(moved,mine.token,{confirm:'discard-current-progress'});
+  assert.equal(r.ok,true); assert.equal(r.envelope.game.coins,7); assert.equal(r.envelope.lineage,made.envelope.lineage);
+  assert.ok(r.envelope.revision>mine.envelope.revision);
+  const prev=await d.exportPreviousBackup(); assert.equal(prev.ok,true);   // replaced save stays exportable
+  assert.equal(JSON.parse(prev.backup).envelope.game.coins,99);
+  code(await d.replaceFromBackup(moved,r.token,{confirm:'discard-current-progress'}),'same-lineage');
 });

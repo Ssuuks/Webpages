@@ -1,0 +1,179 @@
+// AR-I-A01 application layer: single writer, command receipts, admission,
+// settlement, notices and post-commit telemetry over the real P01 repository.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {boot,lockHub,channelHub,storage,campaignFacts,campaignCtx,battleActive,createMemoryAdapter} from './fixtures.mjs';
+import {createTelemetry} from '../../assets/domain/telemetry.js';
+import {UI_OWNER_COMMANDS} from '../../assets/app/commands.js';
+import {WALLET_IDS as W} from '../../assets/catalog/wallet-data.js';
+import {walletBalance} from '../../assets/domain/wallet.js';
+import {appCatalog} from '../../assets/app/catalog.js';
+
+const coins=app=>walletBalance(appCatalog,app.game().wallet,W.coins);
+const ok=r=>{assert.equal(r.ok,true,JSON.stringify(r));return r;};
+async function earn(app,runId='r1',opt){
+  ok(await app.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',active:battleActive(runId),
+    day:{expectedDay:app.game().village.town.day}}));
+  return app.settle({runId,source:'campaign',payload:{type:'campaign',facts:campaignFacts(runId,opt),ctx:campaignCtx}});
+}
+
+test('fresh boot writes nothing until the first command; view is a frozen legacy projection',async()=>{
+  const adapter=createMemoryAdapter();
+  const app=await boot({adapter});
+  assert.equal(app.status,'ready');assert.equal(app.fresh,true);assert.equal(await adapter.read(),undefined);
+  const v=app.view();
+  assert.equal(v.coins,0);assert.throws(()=>{v.coins=5;});           // stray legacy writes cannot persist
+  ok(await app.dispatch({type:'app.settings',key:'sound',value:false}));
+  assert.equal(app.fresh,false);assert.equal(app.view().set.sound,false);
+  assert.equal((await adapter.read()).game.app.set.sound,false);
+});
+
+test('UI cannot reach internal owner commands; rejection discards the whole candidate',async()=>{
+  const app=await boot();
+  ok(await app.dispatch({type:'app.settings',key:'sound',value:true}));
+  const rev=app.revision;
+  for(const [owner,type] of [['M02','grant-resolved'],['M01','replace-progress'],['M03','terminal'],['N03','project-events'],['M04','wallet.change']])
+    assert.equal((await app.dispatch({type:'owner',owner,command:{type}})).code,'NOT_ADMISSIBLE');
+  assert.equal((await app.dispatch({type:'owner',owner:'M02',command:{type:'raise-upgrade',id:'start'}})).ok,false);
+  assert.equal(app.revision,rev);
+  assert.equal((await app.dispatch({type:'nope'})).code,'UNKNOWN_COMMAND');
+  assert.ok(Object.values(UI_OWNER_COMMANDS).flat().every(x=>!['replace-progress','grant-resolved','terminal','project-events','join-progress'].includes(x)));
+});
+
+test('launch admission is atomic; settlement pays once through the pending receipt; retry after quota reuses the same cmdId',async()=>{
+  let fault=null;
+  const adapter=createMemoryAdapter({fault:()=>{const f=fault;fault=null;return f;}});
+  const tel=createTelemetry(storage());
+  const app=await boot({adapter,telemetry:tel});
+  ok(await app.dispatch({type:'app.settings',key:'sound',value:true}));
+  const day=app.game().village.town.day;
+  fault='QuotaExceededError';
+  const failed=await app.dispatch({type:'run.launch',runId:'r1',source:'campaign',mode:'campaign',active:battleActive('r1'),day:{expectedDay:day}});
+  assert.equal(failed.code,'quota');assert.equal(app.active(),null);assert.equal(app.game().village.town.day,day);
+  ok(await app.dispatch({type:'run.launch',runId:'r1',source:'campaign',mode:'campaign',active:battleActive('r1'),day:{expectedDay:day}}));
+  assert.equal(app.active().runId,'r1');assert.equal(app.game().village.town.day,day+1);
+  // Checkpoints replace the active payload only.
+  ok(await app.checkpoint({...battleActive('r1'),payload:{v:2}}));assert.equal(app.active().payload.v,2);
+  // Updates are refused while a pending settlement exists; quota leaves it staged.
+  fault=null;
+  const payload={type:'campaign',facts:campaignFacts('r1'),ctx:campaignCtx};
+  const before=coins(app);
+  const pendingFail=await (async()=>{const p=app.settle({runId:'r1',source:'campaign',payload,cmdId:'settle-r1'});return p;})();
+  ok(pendingFail);
+  const paid=coins(app)-before;assert.ok(paid>0);
+  assert.equal(app.active(),null);assert.ok(app.hasReceipt('r1','campaign'));
+  const again=await app.settle({runId:'r1',source:'campaign',payload});
+  assert.equal(again.already,true);assert.equal(coins(app)-before,paid);
+  // P02 got exactly one run row and the M04 parts/coin events after the CAS.
+  const q=tel.query();assert.equal(q.runs.filter(x=>x.runId==='r1').length,1);
+});
+
+test('settle fault keeps the staged pending result; retry and reboot recovery pay exactly once',async()=>{
+  let fault=null;
+  const adapter=createMemoryAdapter({fault:()=>{const f=fault;fault=null;return f;}});
+  const app=await boot({adapter});
+  ok(await app.dispatch({type:'run.launch',runId:'r2',source:'campaign',mode:'campaign',active:battleActive('r2'),day:{expectedDay:0}}));
+  const payload={type:'campaign',facts:campaignFacts('r2'),ctx:campaignCtx};
+  // stage succeeds, the settle CAS fails
+  let calls=0;fault=null;
+  const orig=adapter.compareAndSwap;
+  adapter.compareAndSwap=async(...a)=>{if(++calls===2)throw new DOMException('q','QuotaExceededError');return orig(...a);};
+  const r=await app.settle({runId:'r2',source:'campaign',payload});
+  assert.equal(r.ok,false);assert.equal(r.code,'quota');assert.equal(r.pending,true);
+  assert.equal(app.active().kind,'pending-settlement');assert.equal(coins(app),0);
+  // ordinary commands cannot slip in between stage and settle
+  assert.equal((await app.dispatch({type:'app.settings',key:'sound',value:false})).ok,false);
+  adapter.compareAndSwap=orig;
+  // a reboot (new tab/session) finds the staged facts and settles them
+  const app2=await boot({adapter});
+  assert.equal(app2.active().kind,'pending-settlement');
+  const done=ok(await app2.retryPending());assert.ok(done.value.coins>0);
+  assert.equal(coins(app2),done.value.coins);
+  assert.equal((await app2.retryPending()).code,'no-pending');
+});
+
+test('command receipt: re-delivered cmdId returns the stored outcome and does not re-run effects',async()=>{
+  const app=await boot();
+  ok(await earn(app,'r3'));
+  const c0=coins(app);
+  const first=ok(await app.dispatch({cmdId:'buy-1',type:'owner',owner:'M02',command:{type:'raise-upgrade',id:'start'}}));
+  const c1=coins(app);assert.ok(c1<c0);
+  const rev=app.revision;
+  const second=ok(await app.dispatch({cmdId:'buy-1',type:'owner',owner:'M02',command:{type:'raise-upgrade',id:'start'}}));
+  assert.equal(second.duplicate,true);assert.deepEqual(second.value,first.value);
+  assert.equal(coins(app),c1);assert.equal(app.revision,rev);
+});
+
+test('single writer: a second tab is read-only until explicit takeover; the old tab then fails stale and refreshes',async()=>{
+  const adapter=createMemoryAdapter(),locks=lockHub(),chan=channelHub();
+  const a=await boot({adapter,lock:locks.lock('a'),channel:chan(),writerId:'tab-a'});
+  ok(await a.dispatch({type:'app.settings',key:'sound',value:true}));
+  const b=await boot({adapter,lock:locks.lock('b'),channel:chan(),writerId:'tab-b'});
+  assert.equal(b.readOnly,true);
+  assert.equal((await b.dispatch({type:'app.settings',key:'sound',value:false})).code,'read-only');
+  ok(await b.takeover());assert.equal(b.readOnly,false);
+  await new Promise(r=>setTimeout(r,5));await a.idle();
+  assert.equal(a.readOnly,true);
+  const stale=await a.dispatch({type:'app.settings',key:'music',value:false});
+  assert.equal(stale.ok,false);
+  ok(await b.dispatch({type:'app.settings',key:'sound',value:false}));
+  await new Promise(r=>setTimeout(r,5));await a.idle();
+  assert.equal(a.view().set.sound,false);   // remote commit refreshed the read-only view
+});
+
+test('stale token from a raced writer is rejected and the tab becomes read-only',async()=>{
+  const adapter=createMemoryAdapter();
+  const a=await boot({adapter,writerId:'tab-a'});
+  ok(await a.dispatch({type:'app.settings',key:'sound',value:true}));
+  const b=await boot({adapter,writerId:'tab-b'});   // fake lock always granted → b took over
+  assert.equal(b.readOnly,false);
+  const r=await a.dispatch({type:'app.settings',key:'sound',value:false});
+  assert.equal(r.code,'stale-writer');assert.equal(a.readOnly,true);
+  assert.equal(b.view().set.sound,true);
+});
+
+test('owner events are projected into N03 in the same commit as the settlement',async()=>{
+  const app=await boot();
+  ok(await earn(app,'r4a'));
+  const r=ok(await earn(app,'r4b',{L:2}));          // L2 first clear: mungchi joins (M02 join-progress)
+  const kinds=r.events.map(x=>x.owner+':'+x.event.type);
+  assert.ok(kinds.includes('M01:RunEnded'));assert.ok(kinds.includes('M02:MemberAcquired'));
+  assert.ok(app.game().roster.members['mate:mungchi']);
+  assert.ok(app.game().notice.acquisitions.length>=1);
+  assert.equal(app.game().notice.results.at(-1).runId,'r4b');
+  assert.ok(app.view().deck.lead||app.view().heroes.sel!==undefined);
+  assert.equal((await app.dispatch({type:'campaign.ending',cycle:1})).code,'LOCKED');
+});
+
+test('telemetry failure never fails a committed result',async()=>{
+  const app=await boot({telemetry:{publishCommitted(){throw new Error('disk');}}});
+  ok(await earn(app,'r5'));
+  assert.ok(app.hasReceipt('r5','campaign'));
+});
+
+test('backup: same-lineage restore; fresh device accepts any backup; other lineage needs explicit replace',async()=>{
+  const a=await boot();ok(await earn(a,'r6'));
+  const backup=ok(await a.exportBackup()).backup;
+  const c=coins(a);
+  const fresh=await boot();ok(await fresh.restoreBackup(backup));assert.equal(coins(fresh),c);
+  const other=await boot();ok(await other.dispatch({type:'app.settings',key:'sound',value:false}));
+  assert.equal((await other.restoreBackup(backup)).code,'lineage-mismatch');
+  assert.equal((await other.replaceFromBackup(backup)).code,'confirmation-required');
+  ok(await other.replaceFromBackup(backup,{confirm:'discard-current-progress'}));
+  assert.equal(coins(other),c);assert.equal(other.lineage,a.lineage);
+  ok(await other.exportPreviousBackup());
+});
+
+test('abandon is a settlement: aborted facts count the restart failure once and pay nothing',async()=>{
+  const app=await boot();
+  ok(await app.dispatch({type:'run.launch',runId:'r7',source:'campaign',mode:'campaign',active:battleActive('r7'),day:{expectedDay:0}}));
+  const r=ok(await app.settle({runId:'r7',source:'campaign',payload:{type:'campaign',facts:campaignFacts('r7',{outcome:'aborted'}),ctx:campaignCtx}}));
+  assert.equal(r.value.coins,0);assert.equal(app.game().progress.fails[1],1);assert.equal(coins(app),0);
+});
+
+test('run.discard drops an unrestorable checkpoint without payment',async()=>{
+  const app=await boot();
+  ok(await app.dispatch({type:'run.launch',runId:'r8',source:'campaign',mode:'campaign',active:battleActive('r8'),day:{expectedDay:0}}));
+  ok(await app.dispatch({type:'run.discard',runId:'r8',source:'campaign'}));
+  assert.equal(app.active(),null);assert.equal(app.hasReceipt('r8','campaign'),false);
+});

@@ -236,6 +236,24 @@ export function createRepository({ adapter, identity, writerId, newLineage = () 
         commands: source.commands,
       }, signal, preservePrevious, preserveQuarantine);
     }),
+    // A01: explicit device-to-device move. A backup from ANOTHER lineage replaces
+    // this lineage only with confirmation; the replaced save stays readable as the
+    // previous backup. Same-lineage input must use restoreBackup (receipt floor).
+    replaceFromBackup: safely(async (backup, token = null, { signal, confirm } = {}) => {
+      check(confirm === 'discard-current-progress', 'confirmation-required');
+      token = copy(token);
+      const source = await parseBackup(backup);
+      const current = await get();
+      if (current && (!same(token, current) || current.writerId !== writerId)) return stale(current);
+      if (!current && token !== null) return stale(undefined);
+      if (current && current.lineage === source.lineage) return fail('same-lineage');
+      return write(current, {
+        revision: nextCounter(Math.max(current?.revision ?? 0, source.revision)),
+        writerEpoch: nextCounter(Math.max(current?.writerEpoch ?? 0, source.writerEpoch)),
+        lineage: source.lineage, game: source.game, active: source.active, receipts: source.receipts,
+        commands: source.commands,
+      }, signal, !!current);
+    }),
     // Raw exports are diagnostic data, never trusted backups. UI can serialize
     // JSON-compatible records or retain the structured clone for diagnostics.
     exportRaw: safely(async () => {
