@@ -81,7 +81,7 @@ test('F26-04/05/06: recording, ending continuation, records and graves match leg
 test('C01: unknown condition fails closed and cleared-level uses maxL minus one',()=>{
   const c=context(11,0),read=narrativeFacts(narrativeProjection(c),{});
   const missing={kind:'fact',fact:{kind:'not-registered'}};
-  assert.equal(conditionValue({kind:'not',condition:missing},read),undefined);
+  assert.equal(conditionValue({kind:'not',child:missing},read),undefined);
   assert.equal(read('metric',{kind:'max-cleared-level',cycle:1}),10);
 });
 test('F27-01/02: sortie, quest and defense points, owner-only commands and receipt replay',()=>{
@@ -110,10 +110,18 @@ test('F27-03/04: daily plaza and camp query parity, stale day and invalid answer
   const d=narrativeProjection(c),q=relationshipQuery(c.relationship,c);
   assert.deepEqual(q.plaza,B.plazaInfo(d));assert.deepEqual(q.camp,B.campInfo(d));
   assert.equal(reduceRelationship(c.relationship,c,{type:'tap-plaza',id:'mate:mungchi',day:4}).ok,false);
-  if(q.campToken){
-    const cmd={type:'answer-camp',...q.campToken,choice:999};
-    assert.equal(reduceRelationship(c.relationship,c,cmd).ok,false);
-  }
+  assert.ok(q.plaza.who.length);
+  const visit={type:'tap-plaza',id:'mate:'+q.plaza.who[0].id,day:5};
+  const legacyTap=B.tapPlaza(d,q.plaza.who[0].id);
+  assert.deepEqual(relation(c,visit).outcome,legacyTap);
+  assert.equal(reduceRelationship(c.relationship,c,visit).ok,false);
+  assert.ok(q.campToken);
+  const cmd={type:'answer-camp',...q.campToken,choice:999};
+  assert.equal(reduceRelationship(c.relationship,c,cmd).ok,false);
+  const beforeAnswer=narrativeProjection(c);
+  const legacyAnswer=B.answerCamp(beforeAnswer,0);
+  assert.deepEqual(relation(c,{...cmd,choice:0}).outcome,legacyAnswer);
+  assert.equal(reduceRelationship(c.relationship,c,{...cmd,choice:0}).ok,false);
 });
 test('F27-05/06: pair, victory and shout read-only legacy parity',()=>{
   const c=context(),s={members:{'mate:mungchi':{p:100,s:5,t:-1,q:0},'mate:fox':{p:100,s:5,t:-1,q:0}},campDay:-1};
@@ -150,4 +158,52 @@ test('F28-03/04: ordered bounded FIFO, exact head, read-only query and duplicate
   s=notice(s,c,{type:'ack-news',token:q.head.token,action:{kind:'confirm'}}).notice;
   assert.equal(s.news.length,15);assert.equal(notice(s,c,cmd).already,true);
   assert.equal(reduceNotice(s,c,{type:'project-events',receiptId:'bad',events:[entry('M05',{type:'VillageNotice',item:{k:'invalid'}})]}).ok,false);
+});
+
+function fixtureCatalog(){
+  const def=(key,data)=>({namespace:'narrative-scene',id:'narrative-scene:'+key,source:'fixture',data});
+  return compileCatalog({schemaVersion:1,rulesVersion:1,profile:'fixture',definitions:[
+    {namespace:'mate',id:'mate:mungchi',source:'fixture',data:{}},
+    def('choice',{title:'fixture choice',trigger:'event',condition:{kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'Fixture'},priority:0,
+      frames:[{who:'narr',text:'fixture',options:[{id:'yes',text:'yes',points:[{id:'mate:mungchi',points:3}],next:'narrative-scene:follow'}]}]}),
+    def('follow',{title:'fixture follow',trigger:'followup',condition:{kind:'always'},priority:1,frames:[{who:'narr',text:'follow'}]}),
+    def('omit',{title:'fixture omit',trigger:'event',condition:{kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'Stale'},priority:0,
+      stale:{kind:'compare',metric:{kind:'village-day'},op:'gte',value:1},late:'omit',frames:[{who:'narr',text:'omit'}]}),
+    def('recall',{title:'fixture recall',trigger:'event',condition:{kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'Stale'},priority:1,
+      stale:{kind:'compare',metric:{kind:'village-day'},op:'gte',value:1},late:'recall',frames:[{who:'narr',text:'initial'}],recallFrames:[{who:'narr',text:'recall'}]})
+  ]},{schemas:{mate:{fields:{}},...narrativeContracts.schemas},variables:narrativeContracts.variables});
+}
+test('F26-03: C01 fixture choice, mandatory stop, effect step, followup and replay',()=>{
+  const c=context(),cat=fixtureCatalog(),id='narrative-scene:choice';
+  scene(c,{type:'enqueue-scenes',where:{kind:'event',event:'Fixture'},continuation:{kind:'hub'}},cat);
+  scene(c,{type:'start-scene',id,sessionId:'c1'},cat);
+  scene(c,activeCmd(c,'skip-scene'),cat);assert.equal(c.active.cursor,0);
+  assert.equal(reduceScene(c.scene,c,activeCmd(c,'advance-scene'),cat).ok,false);
+  assert.equal(reduceScene(c.scene,c,activeCmd(c,'choose-scene',{option:'bad'}),cat).ok,false);
+  const cmd=activeCmd(c,'choose-scene',{option:'yes'}),chosen=scene(c,cmd,cat);
+  assert.deepEqual(chosen.steps,[{owner:'N02',command:{type:'scene-points',id:'mate:mungchi',points:3}}]);
+  assert.equal(reduceScene(c.scene,c,cmd,cat).ok,false);
+  relation(c,chosen.steps[0].command);
+  scene(c,activeCmd(c,'complete-scene'),cat);
+  assert.equal(c.scene.queue[0].id,'narrative-scene:follow');
+  scene(c,{type:'start-scene',id:'narrative-scene:follow',sessionId:'f1'},cat);
+  const end=scene(c,activeCmd(c,'skip-scene'),cat);assert.deepEqual(end.continuation,{kind:'hub'});
+  const before=c.scene;scene(c,{type:'replay-scene',id,sessionId:'c2'},cat);
+  assert.equal(sceneQuery(c.scene,c,cat).active.recordedChoice,'yes');
+  assert.equal(reduceScene(c.scene,c,activeCmd(c,'choose-scene',{option:'yes'}),cat).ok,false);
+  scene(c,activeCmd(c,'advance-scene'),cat);
+  assert.deepEqual(scene(c,activeCmd(c,'complete-scene'),cat).steps,[]);
+  assert.deepEqual(c.scene,before);assert.equal(c.relationship.members['mate:mungchi'].p,3);
+});
+test('F26-01/03: stale omit and recall are explicit candidate transitions',()=>{
+  const c=context(),cat=fixtureCatalog();
+  scene(c,{type:'enqueue-scenes',where:{kind:'event',event:'Stale'},continuation:{kind:'hub'}},cat);
+  c.village.town.day=1;
+  assert.equal(reduceScene(c.scene,c,{type:'start-scene',id:'narrative-scene:omit',sessionId:'stale'},cat).ok,false);
+  const out=scene(c,{type:'reconcile-scenes'},cat);
+  assert.equal(out.scene.history['narrative-scene:omit'].omitted,true);
+  assert.equal(out.scene.queue[0].recall,true);
+  scene(c,{type:'start-scene',id:'narrative-scene:recall',sessionId:'recall'},cat);
+  assert.equal(sceneQuery(c.scene,c,cat).active.frame.text,'recall');
+  assert.deepEqual(scene(c,activeCmd(c,'skip-scene'),cat).continuation,{kind:'hub'});
 });
