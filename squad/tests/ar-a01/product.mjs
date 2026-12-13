@@ -4,7 +4,7 @@
 //
 // This is NOT a browser test. dom-stub.mjs has no layout or paint, and node has no IndexedDB, so the
 // app runs on its in-memory store. Reload/reconnect, real touch input, quota and multi-tab behaviour
-// are covered by the app-layer tests (unit.mjs, ar-p01) and stay browser-unverified here.
+// are covered by the app-layer tests (unit.mjs, ar-p01) and reload.mjs, and stay browser-unverified here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { install } from './dom-stub.mjs';

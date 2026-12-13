@@ -48,14 +48,15 @@ S8에 남기는 범위: 화면 흐름·튜토리얼·뒤로가기·입력 중복
 | 2 소환·편성·강화·재화 소비 | ar-m02/m04 unit, product.mjs 8(강화), unit(소환 seed 재전달) | PASS |
 | 3 마을 성장·파견·의뢰·연구·시설 구매·수리 | product.mjs 6~8·11, ar-m05/m03 unit | PASS |
 | 4 서사·선택·인연·알림·마을 복귀 | product.mjs 9, unit(N03 같은 커밋) | PASS |
-| 5 전투·장면 중 새로고침·재접속 | product.mjs 3(저장 후 나가기→이어하기), unit(재부팅 복구) | Node만 PASS, 실제 브라우저 새로고침 미검증 |
+| 5 전투·장면 중 새로고침·재접속 | product.mjs 3(저장 후 나가기→이어하기), reload.mjs(프롤로그 중 새로고침: 두 프로세스가 같은 파일 저장으로 main.js 부팅), unit(재부팅 복구) | Node만 PASS, 실제 브라우저 새로고침 미검증 |
 | 6 정산 직전·직후 저장 실패·재시도 | unit 43·71(쿼터·settle 실패 주입) | PASS (Node) |
 | 7 동시 탭·낡은 writer·중복 명령·receipt | unit 95·107·124, ar-p01 201 | PASS (Node) |
 | 8 백업·복원·손상·권한·쿼터 | ar-p01, unit 154·189, product.mjs 5·7 | PASS (Node) |
 | 9 기존 관측 기록과 P02 중복 | playlog 관측 제거, P02 커밋 뒤 기록, unit 148 | PASS |
 | 10 영구 writer 단일 진입·의존 | unit 249(정적), 작업판 7절 | PASS |
 
-- `node --test squad/tests/ar-*/unit.mjs` 전체, `squad/tests/ar-a01/product.mjs` 12/12.
+- `node --test squad/tests/ar-*/unit.mjs` 전체, `squad/tests/ar-a01/product.mjs` 12/12, `squad/tests/ar-a01/reload.mjs` 1/1.
+- 사용자가 실제 Chromium에서 찾은 문제(프롤로그 중 새로고침하면 저장에는 장면이 남는데 다시 열리지 않음)를 고쳤다. 원인: 진행 중 장면을 다시 여는 `story.resume`을 아무도 부르지 않았고, N01은 진행 중 장면이 있으면 다음 장면을 주지 않아 이후 장면도 막혔다. `playWhere`가 먼저 진행 중 장면을 다시 열고, 첫 출격 자동 시작은 진행 중 장면이 있으면 하지 않는다.
 - 기존 시험(squad-tests 행렬)은 같은 시험을 main 7525977에서도 돌려 비교했다. 실패는 모두 main에도 같은 이름으로 있는 기존 실패다(art 31, story 1, bond 21, lab 20·21, quest 2건). run.mjs는 SW 목록을 고친 뒤 main과 같다.
 - 실제 브라우저 E2E(town-flow·field-flow·dr-mobile, P01 브라우저 시험)는 이 환경에 Chromium이 없어 실행하지 않았다. PASS로 적지 않는다.
 
@@ -64,7 +65,7 @@ S8에 남기는 범위: 화면 흐름·튜토리얼·뒤로가기·입력 중복
 - pagehide checkpoint는 최선 노력이다. 탭이 바로 죽으면 마지막 묶음 이후 몇 초가 사라질 수 있다(이어하기는 마지막 checkpoint에서).
 - N03 `projectedReceipts`가 계속 늘어난다. 상한·정리는 N03 담당.
 - 메모리 모드(IndexedDB 없음)에서는 저장 후 나가기 토스트가 "저장하지 못했어요"로 뜬다. 문구는 U01.
-- 장면은 줄 단위 checkpoint가 없다. 새로고침하면 장면 처음부터 다시 본다.
+- 장면은 줄 단위 checkpoint가 없다. 새로고침하면 같은 장면이 처음 줄부터 다시 열린다.
 - save.js의 run v1·raid v1 함수와 store.js 쓰기 함수는 제품이 부르지 않는 남은 코드다. 기존 시험이 참조해서 남겼다.
 - M03/N02 거절 중 owner가 이유를 주지 않는 경우 일반 문구가 뜬다.
 - raid `plays` 집계는 옮기지 않았다(쓰는 곳 없음).

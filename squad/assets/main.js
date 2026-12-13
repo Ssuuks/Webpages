@@ -4588,7 +4588,7 @@ function start() {
   if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then((a) => { if (a) toast(`게임이 업데이트돼서 하던 판(레벨 ${a.payload?.L ?? '?'})은 처음부터 다시 해요`, 3600); renderTitle(); });
   // 보관된 방어전 결과 · 정산 대기는 goTitle이 먼저 알린다
   // 첫 출격(PLAN.md 3.6a): 새 진행은 메뉴 · 대화 없이 L1로 바로(첫 입력까지 느린 진행) — 손상 · 읽기 전용 · 하던 판이 있으면 마을부터
-  const autoFirst = ready && !app.active() && !pendingRaidResult() && firstSortie(data);
+  const autoFirst = ready && !app.active() && !app.game().app.sceneSession && !pendingRaidResult() && firstSortie(data);   // 보던 장면이 남아 있으면 마을에서 그 장면부터
   if (autoFirst) startLevel(1, { quick: true, cycle: 1 });
   // 난이도 개편 뒤 처음 열었을 때 한 번: 기존 플레이어에게 무엇이 바뀌었는지(영웅 합류 안내 다음 차례에 — nextJoinNotice)
   if (!autoFirst && ready && hasTags() && (data.seenSim | 0) < SIM) {

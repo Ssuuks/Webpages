@@ -212,6 +212,8 @@ export function createStoryView(ctx) {
      없으면 false(done은 부르지 않는다 — 부르는 쪽이 이어서 한다). 큐에 넣기는 N01 enqueue 한 번으로 확정한다 */
   function playWhere(where, done) {
     if (isOpen()) return false;
+    // 새로고침 · 재접속으로 확정된 진행 중 장면이 남아 있으면 그 장면부터 다시 연다(N01은 진행 중 장면이 있으면 다음 장면을 주지 않는다)
+    if (resume(done)) return true;
     const fresh = dueScenes(D(), where).length > 0;
     if (!fresh && !ctx.scene.next()) return false;
     queue = []; queue.replay = false;
