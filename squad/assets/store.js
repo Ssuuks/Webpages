@@ -429,8 +429,8 @@ const progressSource = new WeakMap();
 export function progressIsIsolated() {
   try { localStorage.getItem(KEY); return false; } catch { return true; }
 }
-export function progressIsCurrent(data) {
-  if (!progressSource.has(data) || data.corrupt || data.v > SAVE_V) return false;
+export function progressIsCurrent(data, { replacement = false } = {}) {
+  if (!progressSource.has(data) || (!replacement && (data.corrupt || data.v > SAVE_V))) return false;
   try { return progressSource.get(data) === localStorage.getItem(KEY); }
   catch { return progressSource.get(data) === memory; }
 }
@@ -471,7 +471,9 @@ export function save(data) {
       try { localStorage.removeItem(CORRUPT); localStorage.setItem(KEY, raw); mode = 'ok'; } catch { /* 메모리에만 */ }
     }
   }
-  if (mode === 'ok' || progressIsIsolated()) progressSource.set(data, raw);
+  const accepted = mode === 'ok' || progressIsIsolated();
+  if (accepted) progressSource.set(data, raw);
+  return accepted;
 }
 
 export function wipe() {
