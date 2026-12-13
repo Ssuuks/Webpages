@@ -1,12 +1,13 @@
 // Existing G02 generation and rules, applied to detached candidates. BR never steps
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
-  segInfo,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
+  segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf} from '../core.js';
 import {biomeOf,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
 import {supportCoinMultiplier,bossGrade} from './product.js';
+import {endlessSettlementFacts} from './endless-ledger.js';
 import {createEndlessSession} from './endless-session.js';
 
 const copy=x=>structuredClone(x);
@@ -21,7 +22,12 @@ const offerOf=(s,id)=>s.endless.offer?.length?{id,options:s.endless.offer.map(ca
 const source = s=>({...s,seed:s.rs,fires:s.flames?.filter(x=>x.road)});
 const arenaOf=s=>({kind:'enterArena',boss:'bboss:'+biomeOf(s.L).id,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk});
 
-function stageOf(content,s){return projectCampaignStage(content,source(s),{scope:'endless:'+s.endless.seg,endless:true});}
+function stageOf(content,s){
+  const out=projectCampaignStage(content,source(s),{scope:'endless:'+s.endless.seg,endless:true});
+  // Segment 1 has no generator floor; use the actual BR segment-start reference instead.
+  const floor=segFloor(s.endless.seg);if(floor)out.stage.recoveryFloor=floor;
+  return out;
+}
 function player(s,view){
   s.squad={...s.squad,n:view.n,peak:view.peak,x:view.squad.x,z:view.squad.z,vx:view.squad.vx,pool:view.squad.pool,
     sp:view.squad.specials.map(x=>({id:x.order,k:tail(x.kind),lv:x.lv,cd:0}))};
@@ -103,7 +109,9 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
       s.boss=boss;
       if(arenaN!==null){s.endless.an0=arenaN;s.endless.al0=arenaLost;s.stats.cur={lost:Math.max(0,s.stats.lost-arenaLost),gate:0,nb:arenaN};}
       finishEndlessModePolicy(s,boss);
-      return modeDiff(content,m,s,view,mods);
+      const plan=modeDiff(content,m,s,view,mods);
+      return {...plan,bossCredit:{bonus:s.ev.find(e=>e.t==='bossClear')?.bonus??0,trimCoin:s.ev.find(e=>e.t==='rest')?.coin??0,
+        bankDelta:s.endless.bank-m.policy.endless.bank}};
     },
     choose(m,i,drop,view,mods){
       const s=scratch(m,view);
@@ -125,7 +133,8 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
   const session=createEndlessSession({content,policy,checkpoint,...initial});
   const terms=session.mode().coinSupport;
   if(!terms||!Array.isArray(terms.supports)||!Number.isSafeInteger(terms.seed))throw new TypeError('Invalid endless settlement support record');
-  const coinMultiplier=()=>supportCoinMultiplier({...terms,runId,outcome:session.facts().phase});
+  const coinMultiplier=()=>supportCoinMultiplier({...terms,runId:checkpoint?.battle?.config?.runId??runId,outcome:session.facts().phase});
+  const settlementFacts=()=>{const result=session.result();if(!result)return null;const m=session.mode();return endlessSettlementFacts(result,m,{...m.terminalClock,coinMultiplier:coinMultiplier()});};
   let current,m,revision=-1,arenaTick=null,arenaN=null,arenaLost=null;
   const update=()=>{
     if(revision===session.revision())return current;
@@ -165,7 +174,8 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
     const after=session.facts();
     if(before.phase==='run'&&after.phase==='arena'){arenaTick=after.tick;arenaN=after.n;arenaLost=(session.view().ledger.lost-(session.view().losses.settled??0));}
     return sync(true);},
-    choose(i,drop){const ok=session.choose(i,drop);if(ok)sync(true);return ok;},
-    reroll(){const ok=session.reroll();if(ok)sync();return ok;},
-    checkpoint(){const cp=session.checkpoint();if(arenaTick!==null)Object.assign(cp.mode,{arenaTick,arenaN,arenaLost});return cp;}, facts:session.facts, view:session.view, abort:session.abort};
+    offerToken:session.offerToken,settlementFacts,
+    choose(i,drop,expected){const ok=session.choose(i,drop,expected);if(ok)sync(true);return ok;},
+    reroll(expected){const ok=session.reroll(expected);if(ok)sync();return ok;},
+    checkpoint(){const cp=session.checkpoint();if(arenaTick!==null)Object.assign(cp.mode,{arenaTick,arenaN,arenaLost});return cp;}, facts:session.facts, view:session.view, abort(){const ok=session.abort();if(ok)sync();return ok;}};
 }

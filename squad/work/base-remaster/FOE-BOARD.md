@@ -116,6 +116,10 @@
 
 G02는 도로/아레나의 자기 배치 정책에서 후보 인수. S1의 배치 승인은 아님. [S1 인수](br-c-functional-analysis/AR-G01-G03-HANDOFF.md).
 
+### 5.4 S2 G02 배치 인수
+
+§5/5.2의 12행 및 S1 인수 결과 확인. 현행 도로·정예/대왕 arena 등급 및 변이(도둑·굴착 포함) 배치 유지. 장교·균사 및 중간보스 6종의 새 원정 등장/슬롯 미승인으로 보류. 의무병·박격포·굴착·도둑은 기존 등록·배치 정책만 재사용. SCENARIO/ST-03R 및 총괄 등장 승인 → BR10/AP/U02, 수치는 CD-BAL. [S2 인수](br-c-functional-analysis/AR-G02-HANDOFF.md).
+
 ## 6. 적 티어·전술 유형·표적 우선순위 (CD-TARGET, 사용자 승인)
 
 정본은 [battle-foes.js](../../assets/catalog/battle-foes.js)의 tier/tags/targetPriority. 아래는 인수용 색인이다. 티어는 T1 일반, T2 특수, T3 정예, T4 중간보스, T5 정식 보스. 방어 상성·실제 HP와 독립. tags 복수 허용, 우선순위는 0~100 정수(높을수록 우선), 티어와 독립. 아래 점수는 초기값이며 CD-BAL 조정 대상이다. 후보의 등장/아트 승격 아님.

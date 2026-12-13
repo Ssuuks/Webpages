@@ -26,7 +26,7 @@ export function createSquad(def, x = 0, z = 0) {
   // shapeN: the N the current L2 shape was derived from (restore recomputes the shape from it, §10).
   // recoveryByCause is the single outstanding combat-loss ledger. pool is its derived ordinary-heal subtotal.
   // evadeAcc: expected-value carry of large evade units; reviveTick: the tick of the last revive (one per tick).
-  return { x, vx: 0, z, n: def.start, peak: def.start, lossFrac: 0, healAcc: 0, evadeAcc: 0, reviveTick: -1, pool: 0, recoveryByCause: {}, shapeN: def.start, sp: [], nextOrder: 1, wiped: false,
+  return { x, vx: 0, z, n: def.start, peak: def.start, segmentStart: def.start, segmentPeak: def.start, lossFrac: 0, healAcc: 0, evadeAcc: 0, reviveTick: -1, pool: 0, recoveryByCause: {}, shapeN: def.start, sp: [], nextOrder: 1, wiped: false,
     ledger: { lost: 0, gained: 0, healed: 0, byCause: {} } };
 }
 
@@ -71,6 +71,32 @@ const chance = (p, rng) => p >= 1 || (p > 0 && rand(rng) < p);
 /** A count-limited instance is checked when its contribution is applied: once its uses reach 0 its remaining
  *  contributions (same stage or later stages, same unit or later units) do not apply (V1-03). */
 const live = c => c.inst.uses === null || c.inst.uses > 0;
+const markPeak = sq => { sq.peak=Math.max(sq.peak,sq.n);sq.segmentPeak=Math.max(sq.segmentPeak,sq.n); };
+export function beginRecoverySegment(sq) {sq.segmentStart=sq.n;sq.segmentPeak=sq.n;}
+function recoveryBasis(basis,sq,def,pipe){
+  switch(basis){
+    case 'runStart': return def.start;
+    case 'segmentStart': return sq.segmentStart;
+    case 'segmentFloor': return pipe.recoveryFloor??sq.segmentStart;
+    case 'segmentPeak': return sq.segmentPeak;
+    case 'runPeak': return sq.peak;
+    case 'current': return sq.n;
+    case 'recoverable': return recoverable(sq);
+    default: throw new TypeError('Unknown recovery basis');
+  }
+}
+/** No arbitrary formulas: a reference, a bounded ratio, a threshold and one of three amount methods. */
+export function recoveryTarget(sq,def,pipe,{e,v}){
+  if(sq.n<(e.minTroops??0))return sq.n;
+  if(e.threshold){
+    const t=recoveryBasis(e.threshold.basis,sq,def,pipe)*e.threshold.ratio;
+    if(e.threshold.comparison==='lt'?sq.n>=t:sq.n>t)return sq.n;
+  } else if(sq.n>(e.below??0))return sq.n;
+  const method=e.method??'target',ref=e.basis?recoveryBasis(e.basis,sq,def,pipe):null;
+  const amount=e.basis?Math.round((method==='deficit'?Math.max(0,ref-sq.n):ref)*v):v;
+  const target=method==='target'?amount:sq.n+amount;
+  return Math.max(sq.n,Math.min(def.nMax,target,e.allowReinforcement===false?sq.n+recoverable(sq):def.nMax));
+}
 /** Residual product of the matching reductions of one point (each source's residual multiplies, §7.6 A1). */
 export function residual(list, ok) { let r = 1; for (const c of list) if (live(c) && ok(c)) r *= 1 - c.v; return r; }
 function evade(sq, k, p, rng) {
@@ -112,11 +138,11 @@ export function applyLossUnit(sq, unit, def, rng, pipe, initialLossMul = 1) {
   if (real > 0) pipe.onLoss(unit, real, pooled);
   let revived = 0;
   if (real > 0 && sq.reviveTick !== pipe.tick) for (const c of pipe.at('loss.revive')) {
-    if (!live(c) || sq.n > (c.e.below ?? 0)) continue;
-    const to = Math.min(def.nMax, c.v);
+    if (!live(c)) continue;
+    const to = recoveryTarget(sq,def,pipe,c);
     if (to <= sq.n) continue;
     // A revive consumes outstanding losses first; any excess is reinforcement, not a second return.
-    revived = to - sq.n; sq.n = to; sq.peak = Math.max(sq.peak, sq.n);
+    revived = to - sq.n; sq.n = to; markPeak(sq);
     const returned = spendRecovery(sq, revived, def);
     if (returned) bump(sq, 'revive', 'healed', returned);
     if (revived > returned) bump(sq, 'revive', 'gained', revived - returned);
@@ -150,7 +176,7 @@ export function escortCheck(sq, def) {
 export function restoreLosses(sq, amount, why, def, exclude = []) {
   if (sq.wiped || !(amount > 0)) return 0;
   const n = spendRecovery(sq, Math.min(Math.floor(amount), def.nMax - sq.n), def, exclude);
-  sq.n += n; sq.peak = Math.max(sq.peak, sq.n);
+  sq.n += n; markPeak(sq);
   if (n) bump(sq, why, 'healed', n);
   return n;
 }
@@ -160,7 +186,7 @@ export function applyGain(sq, amount, why, def, pipe) {
   const x = finiteProduct([amount, ...(pipe?.at('gain.mul') ?? []).filter(c => !c.e.causes || c.e.causes.includes(why)).map(c => c.v)]);
   const before = sq.n;
   sq.n = Math.min(def.nMax, sq.n + Math.floor(x));
-  sq.peak = Math.max(sq.peak, sq.n);
+  markPeak(sq);
   bump(sq, why, 'gained', sq.n - before);
   return sq.n - before;
 }
@@ -189,7 +215,7 @@ export function applyGate(sq, op, value, def, pipe) {
   let after = Math.floor(Math.max(0, applyGateOperation(before, op, value, def.nMax)));
   if (after < before) { const r = residual(pipe?.at('gate.reduce') ?? [], () => true); after = before - Math.max(0, Math.ceil((before - after) * r - 1e-9)); }
   sq.n = after;
-  if (sq.n > before) { bump(sq, 'gate', 'gained', sq.n - before); sq.peak = Math.max(sq.peak, sq.n); }
+  if (sq.n > before) { bump(sq, 'gate', 'gained', sq.n - before); markPeak(sq); }
   else if (sq.n < before) bump(sq, 'gate', 'lost', before - sq.n);
   if (sq.n <= 0) { sq.n = 0; sq.wiped = true; }
   return sq.n - before;

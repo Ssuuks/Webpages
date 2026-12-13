@@ -1,4 +1,4 @@
-import {AMMO_NUM} from './catalog/combat-tuning.js';
+import {AMMO_NUM,RECOVERY_TUNING as RT} from './catalog/combat-tuning.js';
 /* 영웅·특수병과 명단 — 이름·소개·수치를 한곳에 둔다(시뮬레이션·화면·테스트가 함께 읽는다). DOM 없음. */
 
 /* 특수병과: 판 안에서만 얻는다(철창 구출, 금색 게이트). 분대에 최대 3명, 병과마다 1명.
@@ -617,7 +617,7 @@ export const BOSS_FLOOR = { stomp: 0.04, slam: 0.1, spit: 0.04, charge: 0.08 }; 
 export const SUPPLY = {
   men: { name: '증원 부대', cost: 300, v: 1.5, text: () => `시작 병력 ×${SUPPLY.men.v}` },
   legend: { name: '전설 보급', cost: 800, text: () => '첫 보스 뒤 카드 하나가 전설' },
-  revive: { name: '불굴 보급', cost: 1000, v: 1, text: () => '전멸하는 순간 한 번 되살아나요(그 구간 바닥선만큼)' },
+  revive: { name: '불굴 보급', cost: 1000, v: RT.supply, text: () => `전투 손실로 전멸할 때 출격당 한 번 구간 바닥선의 ${apc(RT.supply)}%까지 회복해요(첫 구간은 시작 병력)` },
   relic: { name: '시작 유물', cost: 1500, text: () => '열린 유물 하나를 쥐고 출발' },
 };
 export const SUPPLY_IDS = ['men', 'legend', 'revive'];
@@ -895,7 +895,7 @@ export const ENH = {
   },
   medic: {
     rare: { name: '숨 돌리기', v: 0.3, text: (k, k0) => `회복할 때마다 특수병의 다음 차례가 ${ka((x) => `${r2(ENH.medic.rare.v * x)}초`, k, k0)} 앞당겨져요` },
-    legend: { name: '응급 수혈', v: 0.5, text: () => `구간마다 한 번, 병력이 구간 시작의 절반 아래가 되면 잃은 병사의 ${apc(ENH.medic.legend.v)}%가 바로 돌아와요` },
+    legend: { name: '응급 수혈', v: RT.transfusion, text: () => `구간마다 한 번, 전투 손실 후 병력이 구간 시작의 ${apc(RT.transfusionThreshold)}% 미만이고 1명 이상이면 시작 병력까지 부족분의 ${apc(ENH.medic.legend.v)}%를 회복해요(회복 명부 한도)` },
   },
 };
 /* 특수병 Lv5 고유 능력(개편 판 — ENDGAME.md 18.3: 전문화 카드(둘 중 고르기)는 없어졌다). Lv1 합류, Lv2~4는 간격·피해, Lv5에 아래 능력 — Lv5가 상한(각성은 4단계) [수치는 초안]
@@ -910,7 +910,7 @@ export const SP_EVO2 = {
   sniper: { name: '터지는 저격', v: 0.5, text: () => `Lv6: 저격에 죽은 좀비가 터져 둘레 1.6m에 제 체력의 ${apc(SP_EVO2.sniper.v)}%` },
   rocket: { name: '불씨 로켓', text: () => 'Lv6: 로켓이 떨어진 자리에 불 지대가 남아요' },
   flame: { name: '따라오는 불', text: () => 'Lv6: 불 지대가 분대를 따라와요' },
-  medic: { name: '마지막 응급', v: 0.5, text: () => `Lv6: 구간마다 한 번, 전멸 직전에 그 구간 바닥선의 ${apc(SP_EVO2.medic.v)}%로 돌아와요` },
+  medic: { name: '마지막 응급', v: RT.medic, text: () => `Lv10: 구간마다 한 번, 전투 손실로 전멸할 때 그 구간 바닥선의 ${apc(SP_EVO2.medic.v)}%로 돌아와요` },
 };
 export const SP_EVO = {
   sniper: { name: '거물 사냥', v: 3, cap: 1, text: () => `Lv3: 보스·정예·거구·독침 좀비에게 저격 위력 ×${SP_EVO.sniper.v}, 보스전 추가 피해 한도 +${apc(SP_EVO.sniper.cap)}%` },
