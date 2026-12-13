@@ -20,3 +20,9 @@
 | BR 비간섭 | P02는 결과만 읽음, RNG/step/command import 없음 | actual G01 parallel checkpoint equality, G02/G03 unchanged; CI/독립 검토 필요 |
 
 시험: `node --test squad/tests/ar-p02/unit.mjs`; 전체 `node --test squad/tests/ar-*/unit.mjs` (squad-ar-light). 직접 로컬 clone 불가한 환경에서 GitHub CI로 증거 확보 예정; 실행하지 않은 시험 PASS 선언 금지. #280 frozen oracle 직접 실행 미검증, 기존 함수 직접 재사용 비교와 구분. A01/AR-EQ 실제 제품 wiring 및 oracle gate 정상 이관. P0/P1 발견 시 해결, P2만 이관, 30→80. 독립 검토 전 Draft 유지.
+
+## 독립 검증 P1 수정 (2026-12-13)
+
+- [독립 검증](https://github.com/Ssuuks/Webpages/pull/356#issuecomment-7671219437): `bab6bb2`, P0 0/P1 1, F37-01 실제 G02 6보스 후 변이 rage 미집계. 기존 CI 492/492 및 독립 P02 8/8은 직전 HEAD 증거.
+- `playlog.js::summarize`가 fmt4 확정 `mutations` ID 배열을 소비한다. 배열이 존재하면 빈 배열도 확정값, 없는 경우에만 기존 관측 `mut` 사용. 판별 동일 ID 1회 집계, 구간 번호 합성 금지. 기존 fmt3 이하 집계 유지. 전투/G02/저장/제품 writer 변경 없음.
+- 회귀 시험: 구/신 혼용, 중복/빈 배열/누락/유효하지 않은 ID, 버전 필터, 실제 seed 531 6보스→7구간→포기 및 rage 평균 6, checkpoint 불변. 최신 HEAD CI 및 독립 재검증 전 HOLD.
