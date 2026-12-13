@@ -254,7 +254,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B02 사용자 v06 대표 전신 채택: squad/art-concepts/br-character/sprite/sprite-fullbody-v06.webp; 기존 squad/art-concepts/br-character/sprite-base-v02.webp 기본 초상 재사용. 포레스트 그린·적갈색·카키, 붉은 땋은 머리·밧줄·주전자. C1-P04 실제 발견 이전 비공개, 가족/추모비 공개 조건 유지. 제품 규격 미확정, status/asset/binding 승격 없음."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B02 사용자 v06 대표 전신 채택: squad/art-concepts/br-character/sprite/sprite-fullbody-v06.webp; 기존 squad/art-concepts/br-character/sprite-base-v02.webp 기본 초상 재사용. 포레스트 그린·적갈색·카키, 붉은 땋은 머리·밧줄·주전자. C1-P04 실제 발견 이전 비공개, 가족/추모비 공개 조건 유지. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C04 V08 최종 대표: squad/art-concepts/br-character/sprite/sprite-fullbody-v08.webp (V06 기반 색감 보정, V06 백업/V07 미채택). 기존 V02 초상 참조, 공개 가드 및 REQUESTED 유지."
     },
     {
       "demandId": "demand.portrait.newt.default.neutral",
@@ -272,7 +272,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B02 사용자 v03 대표 전신 채택: squad/art-concepts/br-character/newt/newt-fullbody-v03.webp; squad/art-concepts/br-character/newt/newt-portrait-v03.webp 기본 초상 크롭. 세이프티 옐로·주황·차콜, 안전모·곱슬머리·스패너·듬직한 체형. C1-P05 실제 발견 이전 비공개. 제품 규격 미확정, status/asset/binding 승격 없음."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B02 사용자 v03 대표 전신 채택: squad/art-concepts/br-character/newt/newt-fullbody-v03.webp; squad/art-concepts/br-character/newt/newt-portrait-v03.webp 기본 초상 크롭. 세이프티 옐로·주황·차콜, 안전모·곱슬머리·스패너·듬직한 체형. C1-P05 실제 발견 이전 비공개. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C04 사용자 첨부 원본 V07 최종 대표: squad/art-concepts/br-character/newt/newt-fullbody-v07.webp (무손실 RGBA WebP, 원본 픽셀/알파 완전 일치). V03 초상은 이력 보존; V07 기준 최신 외형/열린 눈/복장 정합 및 제품 크롭·표시 검수 U02 이관. REQUESTED/기존 공개 가드·asset/binding 유지.\n2026-12-13 AP1-C04 V08 사용자 최종 대표 전환: squad/art-concepts/br-character/newt/newt-fullbody-v08.webp (무손실 RGBA WebP, 원본 픽셀/알파 일치). V07 이전 채택 이력 보존. 햇볕에 그을린 피부·부분 검댕, 기존 작업복/표정. U02 V08 기준 초상 크롭·규격·표시 검수; REQUESTED/공개 가드/asset/binding 유지."
     },
     {
       "demandId": "demand.portrait.puppy.default.neutral",
