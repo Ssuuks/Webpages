@@ -1,0 +1,193 @@
+// N01: occurrence queue and active scene checkpoint candidate. A01 owns actual
+// active admission, storage, continuation and command/receipt replay.
+import * as C from '../chronicle.js';
+import {SCENES} from '../story.js';
+import {endedCycles,maxCycle,sceneReached} from '../store.js';
+import {reject,count,positive} from './progress.js';
+import {accepted,copy,frozen,record,token,narrativeProjection,own} from './narrative-context.js';
+import {eligible,conditionValue,narrativeFacts} from './narrative-condition.js';
+export const createScene=()=>frozen({seen:[],queue:[],history:{}});
+const legacyIds=new Set(SCENES.map(x=>x.id));
+function definition(id,catalog){const sc=C.sceneById(id);return sc?{id,legacy:sc}:catalog?.get('narrative-scene',id)?.data??null;}
+function whereValid(w,d){
+  if(!record(w))return false;
+  switch(w.kind){
+    case 'first':case 'after':return true;
+    case 'card':return positive(w.cycle)&&w.cycle<=maxCycle(d)&&positive(w.L)&&w.L<=60&&w.L<=(w.cycle===1?d.maxL:d.cyc?.[w.cycle]?.maxL??1);
+    case 'ending':return positive(w.cycle)&&w.cycle<=endedCycles(d);
+    case 'event':return token(w.event);
+    default:return false;
+  }
+}
+const read=(d,w)=>narrativeFacts(d,w);
+function entry(id,where,priority=0){return {id,sceneId:id,where:copy(where),priority,recall:false};}
+function pending(d,s,where,catalog){
+  const out=C.dueScenes(d,where).map((sc,i)=>entry(sc.id,where,i));
+  for(const def of catalog?.list('narrative-scene')??[]){
+    if(def.data.trigger===where.kind&&!s.seen.includes(def.id)&&!own(s.history,def.id)&&eligible(def.data.condition,read(d,where)))
+      out.push(entry(def.id,where,def.data.priority));
+  }
+  // Stable source order for equal priority. Legacy source order is unchanged.
+  return out.sort((a,b)=>a.priority-b.priority);
+}
+function legacyFrames(sc,d){
+  const lines=sc.kind==='band'?[]:C.linesOf(sc,d);
+  const ch=C.graveChOf(sc);
+  if(ch&&sc.kind!=='band'){
+    const names=C.gravesOf(sc.when.cycle,ch);
+    if(names.length)lines.push({who:'sys',text:'명부에 적혔어요 — '+names.map(g=>g.name||g.note).join(' · '),grave:true});
+  }
+  return lines;
+}
+function frames(def,d,recall){
+  return def.legacy?legacyFrames(def.legacy,d):copy(recall?def.recallFrames:def.frames);
+}
+function openPast(d,s,id,catalog){
+  const def=definition(id,catalog);
+  if(!def)return false;
+  if(def.legacy)return def.legacy.kind!=='band'&&(C.isSeen(d,id)||sceneReached(d,def.legacy.when));
+  return own(s.history,id)&&!s.history[id].omitted;
+}
+function validContinuation(c,d){
+  return c===null||record(c)&&(c.kind==='hub'||c.kind==='card'&&whereValid(c,d)||c.kind==='ending-ack'&&positive(c.cycle)&&c.cycle<=endedCycles(d));
+}
+const sameWhere=(a,b)=>a.kind===b.kind&&a.cycle===b.cycle&&a.L===b.L&&a.event===b.event;
+function policy(e,def,d,currentWhere){
+  if(!def)return 'omit';
+  if(def.legacy){
+    if(e.where.kind==='card'&&currentWhere&&!sameWhere(e.where,currentWhere))return 'omit';
+    return C.isSeen(d,e.sceneId)?'omit':'ready';
+  }
+  if(def.stale){
+    const stale=conditionValue(def.stale,read(d,e.where));
+    if(stale===undefined)return 'defer';
+    if(stale)return def.late??'defer';
+  }
+  return eligible(def.condition,read(d,e.where))?'ready':'defer';
+}
+function reconcile(s,d,catalog,where,events){
+  const next=[];
+  for(const e of s.queue){
+    const p=policy(e,definition(e.sceneId,catalog),d,where);
+    if(p==='omit'){
+      s.history[e.id]={sceneId:e.sceneId,omitted:true,read:false,skipped:false,choices:{}};
+      events.push({type:'SceneOmitted',id:e.id});continue;
+    }
+    if(p==='recall')e.recall=true;
+    next.push(e);
+  }
+  s.queue=next;
+}
+function activeValid(a){
+  return a?.kind==='scene'&&token(a.occurrenceId)&&token(a.sessionId)&&count(a.cursor)&&Array.isArray(a.frames)&&
+    a.cursor<=a.frames.length&&record(a.choices)&&Array.isArray(a.followups)&&typeof a.replay==='boolean';
+}
+export function sceneQuery(s,ctx,catalog=null){
+  const d=narrativeProjection({...ctx,scene:s}),a=ctx.active;
+  const past=C.pastList(d),visible=past.filter(x=>x.open).map(({sc})=>({id:sc.id,title:sc.title,group:sc.grp,seen:C.isSeen(d,sc.id),noise:sc.kind==='tape'&&C.tapeNoisy(d,sc.tape)}));
+  const others=catalog?.list('narrative-scene')??[];
+  for(const def of others)if(openPast(d,s,def.id,catalog))visible.push({id:def.id,title:def.data.title,seen:s.seen.includes(def.id)});
+  return frozen({firstSortie:C.firstSortie(d),recallDue:C.recallDue(d),queue:s.queue.map(e=>({id:e.id,sceneId:e.sceneId,recall:e.recall})),
+    past:visible,lockedPast:past.length+others.length-visible.length,
+    active:activeValid(a)?{occurrenceId:a.occurrenceId,sessionId:a.sessionId,cursor:a.cursor,length:a.frames.length,replay:a.replay,
+      title:a.title,recall:a.recall,noise:a.noise,band:a.band,frame:a.frames[a.cursor]??null,
+      recordedChoice:a.choices[String(a.cursor)]??null}:null,
+    records:[1,2].filter(c=>c<=maxCycle(d)).map(c=>({cycle:c,roll:C.rollList(d,c),graves:C.gravesListed(d,c),total:C.gravesTotal(c)})),
+    lastLine:C.lastLine(d)});
+}
+export function reduceScene(state,ctx,cmd,catalog=null){
+  if(!accepted(ctx,cmd))return reject('INVALID_COMMAND');
+  const s=copy(state),d=narrativeProjection({...ctx,scene:s}),events=[],steps=[];
+  let active=ctx.active??null,continuation=null;
+  const done=(already=false)=>frozen({ok:true,already,scene:s,active,steps,events,continuation});
+  if(ctx.receipt)return done(true);
+  const idle=()=>active===null;
+  switch(cmd.type){
+    case 'enqueue-scenes': {
+      if(!idle()||ctx.internal!==true||!whereValid(cmd.where,d)||!validContinuation(cmd.continuation??null,d))return reject('INVALID_TRIGGER');
+      reconcile(s,d,catalog,cmd.where,events);
+      if(s.queue.length&&!sameWhere(s.queue[0].where,cmd.where))return reject('QUEUE_BUSY');
+      const queued=new Set(s.queue.map(x=>x.id));
+      const next=pending(d,s,cmd.where,catalog).filter(e=>!queued.has(e.id)&&!state.seen.includes(e.id));
+      const c=cmd.where.kind==='ending'?{kind:'ending-ack',cycle:cmd.where.cycle}:cmd.continuation??null;
+      // First victory recall returns to hub after all queued after-scenes.
+      const follow=cmd.where.kind==='after'&&C.recallDue(d)?{kind:'hub'}:c;
+      for(const e of next){e.continuation=follow;s.queue.push(e);events.push({type:'SceneQueued',id:e.id});}
+      if(!s.queue.length)continuation=follow;
+      return done();
+    }
+    case 'reconcile-scenes':
+      if(!idle()||ctx.internal!==true||(cmd.where!==undefined&&!whereValid(cmd.where,d)))return reject('BUSY');
+      reconcile(s,d,catalog,cmd.where,events);return done();
+    case 'start-scene':case 'replay-scene': {
+      if(!idle()||!token(cmd.id)||!token(cmd.sessionId))return reject('BUSY_OR_INVALID');
+      const replay=cmd.type==='replay-scene',e=replay?null:s.queue[0];
+      if(!replay&&e?.id!==cmd.id)return reject('STALE_OCCURRENCE');
+      if(replay&&(!openPast(d,s,cmd.id,catalog)||s.queue.length))return reject('LOCKED');
+      const def=definition(cmd.id,catalog);
+      if(!def)return reject('INVALID_SCENE');
+      let recall=!!(e?.recall||s.history[cmd.id]?.recall||def.legacy?.recall);
+      if(e){
+        const p=policy(e,def,d);
+        if(p==='omit'||p==='defer')return reject(p==='omit'?'STALE_OCCURRENCE':'LOCKED');
+        if(p==='recall')recall=true;
+      }
+      const fs=frames(def,d,recall&&!def.legacy);
+      if(!Array.isArray(fs))return reject('INVALID_VARIANT');
+      const band=def.legacy?.kind==='band'?C.bandOf(def.legacy):null;
+      active={kind:'scene',occurrenceId:cmd.id,sessionId:cmd.sessionId,cursor:0,frames:fs,replay,recall,
+        title:def.legacy?.title??def.title,noise:def.legacy?.kind==='tape'&&C.tapeNoisy(d,def.legacy.tape),band,
+        choices:replay?copy(s.history[cmd.id]?.choices??{}):{},followups:[],continuation:e?.continuation??null};
+      // Legacy marks seen when shown, not on completion. Reread is non-authoritative.
+      if(!replay&&def.legacy&&!s.seen.includes(cmd.id)){s.seen.push(cmd.id);events.push({type:'SceneSeen',id:cmd.id});}
+      return done();
+    }
+  }
+  if(!activeValid(active)||cmd.id!==active.occurrenceId||cmd.sessionId!==active.sessionId||cmd.cursor!==active.cursor)return reject('STALE_SCENE');
+  active=copy(active);
+  const optionsAt=i=>active.frames[i]?.options??[];
+  const answered=i=>own(active.choices,String(i));
+  const unanswered=()=>active.frames.findIndex((_,i)=>i>=active.cursor&&optionsAt(i).length&&!answered(i));
+  const complete=skipped=>{
+    const id=active.occurrenceId;
+    if(!active.replay){
+      if(!s.seen.includes(id)){s.seen.push(id);events.push({type:'SceneSeen',id});}
+      s.history[id]={sceneId:id,recall:active.recall,read:!skipped,skipped,omitted:false,choices:copy(active.choices)};
+      s.queue=s.queue.filter(e=>e.id!==id);
+      for(const target of active.followups){
+        const def=definition(target,catalog);
+        if(def&&!s.seen.includes(target)&&!own(s.history,target)&&!s.queue.some(e=>e.id===target)){
+          s.queue.push({...entry(target,{kind:'followup'},def.priority??0),continuation:active.continuation});
+          events.push({type:'SceneQueued',id:target});
+        }
+      }
+      events.push({type:'SceneCompleted',id,skipped});
+      steps.push({owner:'N02',command:{type:'sync-relationship'}},{owner:'M05',command:{type:'sync-village'}});
+      if(!s.queue.length)continuation=active.continuation;
+    }
+    active=null;return done();
+  };
+  switch(cmd.type){
+    case 'advance-scene':
+      if(active.cursor>=active.frames.length)return reject('INVALID_CURSOR');
+      if(optionsAt(active.cursor).length&&!answered(active.cursor))return reject('CHOICE_REQUIRED');
+      active.cursor++;return done();
+    case 'choose-scene': {
+      const i=active.cursor,choice=optionsAt(i).find(o=>o.id===cmd.option);
+      if(!choice||answered(i)||active.replay)return reject('INVALID_CHOICE');
+      active.choices[String(i)]=choice.id;
+      for(const effect of choice.points??[])steps.push({owner:'N02',command:{type:'scene-points',id:effect.id,points:effect.points}});
+      if(choice.next)active.followups.push(choice.next);
+      active.cursor++;return done();
+    }
+    case 'skip-scene': {
+      const stop=unanswered();
+      if(stop>=0){active.cursor=stop;return done();}
+      return complete(true);
+    }
+    case 'complete-scene':
+      if(active.cursor!==active.frames.length||unanswered()>=0)return reject('INCOMPLETE');
+      return complete(false);
+    default:return reject('UNKNOWN_COMMAND');
+  }
+}
