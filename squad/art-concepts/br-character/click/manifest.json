@@ -75,10 +75,27 @@
         700,
         660
       ]
+    },
+    {
+      "subjectId": "click",
+      "role": "expression-reference",
+      "file": "click-fullbody-v16.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 256386,
+      "sha256": "c43ee7eb4a5802b6918841d5238220b5e5e79d89cc0417413e00b0f3b277ff8a",
+      "gitBlobSha": "ce8a9b7e00dc8e61c4a3d5499669dd17db3509a7",
+      "notes": "사용자 승인 윙크 표정 파생 제작용 전신 참조. 조형 완성도가 높으므로 보존하되 v15 대표 전신/기본 초상 대체 금지. 실제 표정 초상 제작·납품·binding은 후속 별도 승인."
     }
   ],
   "review": {
-    "visual": "v15 사용자 채택. 전신/상반신 실물 검수, 보리·방울·쪽지 비교 및 상징색 차별화.",
+    "visual": "v15 사용자 채택. 전신/상반신 실물 검수, 보리·방울·쪽지 비교 및 상징색 차별화. AP1-C05 사용자 최종 결정: v15 대표 유지, v16 윙크 표정용 참조 채택.",
     "technical": "WebP 디코딩·크기·RGBA·SHA-256 및 Git blob SHA 확인. 제품 표시/alpha/anchor/모바일 미검증, REQUESTED 유지."
   },
   "pixelFeatures": [
@@ -88,5 +105,18 @@
     "웜톤 피부 및 밝은 미소",
     "작업 조끼/체크 미니스커트",
     "레그워머와 플랫폼 슈즈"
-  ]
+  ],
+  "remasterAP1C05": {
+    "status": "COMPLETED",
+    "baseSha": "ff53d82d49b732349802bae02567fac58eae7d3f",
+    "baseline": "v15",
+    "candidate": "v16",
+    "focus": "친근한 윙크",
+    "review": "전신 시각 검수 및 WebP 디코딩/해시 확인. RGBA alpha 0~254, 제품 alpha/anchor 미검수. 기존 대표/기본 초상 및 공개 가드 유지.",
+    "date": "2026-12-13",
+    "selectedRepresentative": "v15",
+    "candidateDisposition": "ADOPTED_EXPRESSION_REFERENCE_ONLY",
+    "userDecision": "오키 다만 v16은 조형 완성도가 높아서 표정으로 써먹을수있을듯 그거까진 저장하고 완료",
+    "reason": "사용자 승인 윙크 표정 파생 제작용 전신 참조. 조형 완성도가 높으므로 보존하되 v15 대표 전신/기본 초상 대체 금지. 실제 표정 초상 제작·납품·binding은 후속 별도 승인."
+  }
 }
