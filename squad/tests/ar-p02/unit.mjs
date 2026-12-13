@@ -23,6 +23,10 @@ test('F37-01 exact BR measured facts, missing values, mode/outcome and no mutati
  assert.deepEqual(a,old);assert.equal(r.start,10);assert.equal(r.lossTotal,9);assert.deepEqual(r.lost,{gate:9});
  assert.deepEqual(r.dmg,{gun:75,'special:rocket':25});assert.equal(r.killTotal,2);
  assert.equal(r.detail.killsByRole.gun['bfoe:grunt'],2);assert.equal(r.disposition,'lost');
+ const e=fixture('e','endless');e.facts.troops.byCause.settled={lost:3,gained:0,healed:0};
+ e.facts.troops.lost=12;const settled=terminalEntry(e);assert.equal(settled.ledgerLossTotal,12);
+ assert.equal(settled.lossTotal,9);assert.equal(settled.settled,3);assert.deepEqual(settled.lost,{gate:9});
+ assert.equal(settled.detail.lossLedger.settled.lost,3);assert.equal(settled.death,undefined);
  const miss=terminalEntry({facts:{runId:'x',kind:'defense',outcome:'won'}});
  assert.equal(miss.dmg,undefined);assert.equal(miss.kills,undefined);assert.ok(miss.missing.includes('contribution'));
  assert.equal(terminalEntry({facts:{runId:'x',kind:'attract',outcome:'won'}}),null);
@@ -39,11 +43,12 @@ test('F37-01/02 only committed ordered receipts; replay, owner events, parts aud
  assert.equal(p.publishCommitted(batch(1,{run,events:ev})).ok,true);
  assert.equal(createTelemetry(ls).publishCommitted(batch(1,{run,events:ev})).duplicate,true);
  assert.equal(p.publishCommitted(batch(2,{run})).ok,true);
+ assert.equal(p.publishCommitted(batch(3,{receiptId:'receipt-1',events:ev})).duplicate,true);
  const q=p.query();assert.equal(q.runs.length,1);assert.equal(q.parts.length,2);assert.deepEqual(q.parts.map(x=>x.index),[1,3]);
  assert.deepEqual(q.events.map(x=>x.owner),['M01','M04','M02','M04','M03','M05','M04']);
  assert.deepEqual(summarizeTelemetry(q.runs,q.parts).parts,summarizeParts(q.parts));
  assert.equal(q.parts[1].balance,3);assert.equal(q.parts[1].meta.runId,'r');
- assert.equal(p.publishCommitted(batch(3,{events:[part(3,1,'')]})).dropped,1);
+ assert.equal(p.publishCommitted(batch(4,{events:[part(3,1,'')]})).dropped,1);
  assert.equal(p.query().parts.length,2);
 });
 test('F37-01 bounded retention, legacy query, clear keeps replay fence, corrupt/quota isolation',()=>{

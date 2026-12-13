@@ -41,7 +41,7 @@ export function terminalEntry({facts:f,result:r,screen,context={},action}={}){
   // The old formatter still owns the display build format. Do not let it
   // substitute for BR statistics or infer unobserved death/timeline data.
   if(screen)try{
-    const old=entryOf(screen,{at:context.at??1});
+    const old=entryOf(screen,{at:1});
     Object.assign(out,fields(old,['hero','pets','ammo','gun','star','fx','enh','fin','relics','mut','picks']));
     if(Array.isArray(screen.stats?.segs))out.segs=old.segs;
     if(Array.isArray(screen.stats?.luck))out.lanes=old.lanes;
@@ -61,11 +61,19 @@ export function terminalEntry({facts:f,result:r,screen,context={},action}={}){
     const t={};
     for(const k of ['start','end','peak','lost','gained','healed'])if(count(troops[k]))t[k]=troops[k];
     Object.assign(out,fields(t,['start','end','peak','gained','healed']));
-    if(count(t.lost))out.lossTotal=t.lost;
+    if(count(t.lost))out.ledgerLossTotal=t.lost;
     if(obj(troops.byCause)&&Object.values(troops.byCause).every(x=>obj(x)&&count(x.lost))){
       detail.lossLedger=troops.byCause;
-      out.lost=Object.fromEntries(Object.entries(troops.byCause).filter(([,v])=>v.lost>0).map(([k,v])=>[k,v.lost]));
+      // G02 retireTroops marks liberated-village population as 'settled'.
+      // That is a ledger reduction, not a casualty (endless-product strips it too).
+      out.lost=Object.fromEntries(Object.entries(troops.byCause).filter(([k,v])=>v.lost>0&&!(mode==='endless'&&k==='settled')).map(([k,v])=>[k,v.lost]));
+      if(count(t.lost)){
+        const settled=mode==='endless'?(troops.byCause.settled?.lost??0):0;
+        if(mode==='endless')out.settled=settled;
+        if(t.lost>=settled)out.lossTotal=t.lost-settled;
+      }
     }
+    if(mode!=='endless'&&count(t.lost))out.lossTotal=t.lost;
     detail.troops=t;
   }else out.missing.push('troops');
   if(!own(out,'lost'))out.missing.push('lossLedger');
@@ -89,12 +97,15 @@ export function terminalEntry({facts:f,result:r,screen,context={},action}={}){
     if(numericMap(stats.activity.spPk))out.sp=stats.activity.spPk;
   }else out.missing.push('activity');
   const specials=r?.specials??f.specials;
-  if(Array.isArray(specials))detail.specials=specials;
+  if(Array.isArray(specials)){
+    detail.specials=specials;
+    if(specials.every(x=>validId(x?.kind)&&count(x.lv)))out.spEnd=Object.fromEntries(specials.map(x=>[x.kind,x.lv]));
+  }
   if(obj(f.questFacts))detail.questFacts=f.questFacts;
   if(Array.isArray(f.facilities))detail.facilities=f.facilities;
   if(Array.isArray(f.ledger))detail.bossLedger=f.ledger; // NOT paid parts
   if(obj(stats))detail.stats=stats;
-  if(out.outcome==='lost'&&validId(out.cause)&&count(out.seg))out.death={cause:out.cause,seg:out.seg};
+  // BR terminal 'wipe' is not the legacy last-hit cause; leave death absent.
   // Do not derive arena flag, death time, hit timeline, indirect contribution,
   // or source-attributed losses from legacy defaults or terminal cause.
   if(Object.keys(detail).length)out.detail=detail;
@@ -149,6 +160,10 @@ export function createTelemetry(storage){
       const s=readState(storage);
       const prev=s.fences.find(x=>x.lineage===batch.lineage);
       if(prev&&batch.revision<=prev.revision)return {ok:true,duplicate:true,written:0,dropped:0};
+      // Defensive retained receipt check, including a replay mislabeled with a
+      // newer revision. A01 still owns the original receipt revision beyond retention.
+      if(['runs','parts','events'].some(k=>s[k].some(x=>x.lineage===batch.lineage&&x.receiptId===batch.receiptId)))
+        return {ok:true,duplicate:true,written:0,dropped:0};
       let dropped=0,written=0;
       if(batch.run)try{
         const row=terminalEntry({...batch.run,context:{...batch.run.context,at:batch.at}});
@@ -183,6 +198,7 @@ export function createTelemetry(storage){
       const s=readState(storage);
       // Existing history remains locally readable; no migration or writer changes.
       const runs=[...loadLog(storage).filter(obj),...s.runs].slice(-LOG_MAX);
+      for(const r of runs.slice(0,-LOG_DETAIL_KEEP)){delete r.detail;delete r.x;}
       const parts=[...loadPartsLog(storage).filter(obj),...s.parts].slice(-PARTS_LOG_MAX);
       return {ok:true,runs,parts,events:s.events};
     }catch{return {ok:false,code:'READ_FAILED',runs:[],parts:[],events:[]};}
@@ -220,14 +236,16 @@ export function summarizeTelemetry(runs,parts=[],ver=''){
     return {n:measured.length,rows:[...values].map(([k,v])=>({k,pct:round(v/measured.length)})).sort((a,b)=>b.pct-a.pct)};
   };
   const dmg=byMeasured('dmg',false),lost=byMeasured('lost',true);
-  const outcomes={};
+  const outcomes=Object.create(null),versions=Object.create(null),terminalCauses=new Map();
+  for(const x of all){const k=x.v||'?';versions[k]=(versions[k]||0)+1;}
   for(const x of selected){
     const k=x.disposition??(x.quit?'aborted':x.won===true?'won':x.won===false?'lost':'unknown');
     outcomes[k]=(outcomes[k]||0)+1;
+    if(k==='lost'&&validId(x.cause))terminalCauses.set(x.cause,(terminalCauses.get(x.cause)||0)+1);
   }
   return {...s,runs:selected.length,endless:endless.length,campaign:selected.filter(x=>x.mode==='campaign').length,
     defense:selected.filter(x=>x.mode==='defense').length,repair:selected.filter(x=>x.mode==='repair').length,
-    quit:endless.filter(x=>x.quit).length,outcomes,dmg:dmg.rows,lost:lost.rows,
+    quit:endless.filter(x=>x.quit).length,outcomes:{...outcomes},versions:{...versions},terminalCauses:[...terminalCauses].map(([k,n])=>({k,n})),dmg:dmg.rows,lost:lost.rows,
     coverage:{bosses:endless.filter(x=>count(x.bosses)).length,damage:dmg.n,loss:lost.n},
     parts:summarizeParts(parts)};
 }
@@ -240,10 +258,14 @@ export function sortieAdvice({level,data,upgrades=[],screen,row,gate,arenaN,own,
     out.upgrades=upgrades.map(u=>({id:u.id,...I.upgState(data,u,core,store)}));
     if(level?.L!==undefined)out.gearGap=I.gearGap(data,level.L,upgrades,core);
   }
-  if(level){out.tag=I.tagOf(level.L,core);out.support={kind:'rule-or-estimate',n:I.supportSize(level,own,core)};}
+  if(level){
+    out.tag=I.tagOf(level.L,core);
+    // Reuse the support policy; if the explicit port cannot establish a rule,
+    // the legacy fallback is only advisory. Never label it an awarded benefit.
+    out.support={kind:'estimate',n:I.supportSize(level,own,core)};
+  }
   if(screen){
-    const eta=I.bossEtaOf(screen,core);
-    if(num(eta))out.bossEta={kind:'estimate',seconds:eta};
+    try{const eta=I.bossEtaOf(screen,core);if(num(eta))out.bossEta={kind:'estimate',seconds:eta};}catch{/* insufficient screen facts */}
     const b=screen.boss;
     if(num(b?.hp)&&num(b?.max)&&b.max>0){
       const nm=I.nearMiss(screen,allowLegacyEstimate?arenaN:undefined,core);
