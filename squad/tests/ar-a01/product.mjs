@@ -202,6 +202,7 @@ async function otherDeviceCode() {
     tx.editProgress((p) => { p.maxL = 61; p.cur = 60; p.endSeen = 1; for (let L = 1; L <= 60; L++) p.stars[L] = 1; });
     tx.run('M04', { type: 'wallet.change', changes: [{ id: 'currency:coins', delta: 50000 }] }, { internal: true });
     tx.run('M03', { type: 'sync-defense' });
+    tx.run('M02', { type: 'join-progress', origin: { runId: 'seed', cycle: 1, L: 60 }, autoLead: true }, { internal: true });
     tx.run('M04', { type: 'wallet.change', changes: [{ id: 'currency:coins', delta: 50000 - (tx.game.wallet.balances['currency:coins'] | 0) }] }, { internal: true });
     return { commit: 'update' };
   };
@@ -306,6 +307,77 @@ test('every town screen opens on the moved progress; upgrade and facility purcha
     else { assert.equal(rev(), r0, label + ' refused without a commit'); assert.equal(view().coins, c0); }
     if (r && typeof r === 'object') assert.equal(r.ok ?? committed, committed, label + ' result matches the commit');
   }
+});
+
+test('plaza talk and campfire go through N02 with the bond change and its notice in one commit', async (t) => {
+  await clearOverlays();
+  const plaza = sq.village.plaza();
+  t.diagnostic('plaza ' + JSON.stringify({ open: plaza.open, who: plaza.who.map((w) => w.id) }));
+  assert.ok(plaza.open && plaza.who.length, 'mates visit the plaza after the first ending');
+  const id = plaza.who[0].id;
+  const b0 = JSON.stringify(sq.village.bond(id)), r0 = rev();
+  const talk = await sq.village.tap(id);
+  assert.equal(talk.ok, true, JSON.stringify(talk));
+  assert.equal(rev(), r0 + 1, 'one commit for talk, bond and notice');
+  assert.notEqual(JSON.stringify(sq.village.bond(id)), b0, 'bond changed');
+  const again = await sq.village.tapPlaza(id);
+  t.diagnostic('second tap same day: ' + JSON.stringify(again));
+  if (!again.ok) assert.equal(rev(), r0 + 1, 'second tap same day commits nothing');
+  await clearOverlays();
+
+  const camp = sq.village.camp();
+  t.diagnostic('camp ' + JSON.stringify({ open: camp.open, due: camp.due, left: camp.left }));
+  // Each sortie is one day (M05 inside the launch transaction); play short replays until the campfire is due.
+  for (let i = 0; i < 8 && camp.open && !sq.village.camp().due; i++) {
+    const day = view().town.day;
+    sq.startLevel(1);
+    assert.ok(await waitMode('play'), 'replay ' + i + ' started');
+    assert.equal(view().town.day, day + 1);
+    assert.ok(await playToResult());
+    await toTown();
+  }
+  t.diagnostic('camp after sorties ' + JSON.stringify({ ...sq.village.camp(), day: view().town.day, camp: view().town.camp }));
+  if (camp.open) assert.equal(sq.village.camp().due, true, 'campfire due after the sorties');
+  if (sq.village.camp().due) {
+    const r1 = rev();
+    await sq.village.answer(0);
+    for (let i = 0; i < 20 && rev() === r1; i++) await wait(25);
+    assert.equal(rev(), r1 + 1, 'campfire answer is one commit');
+    assert.equal(sq.village.camp().due, false, 'campfire not offered twice');
+  }
+});
+
+test('endless: launch, save and quit, then end the run from the title settles once with the collected coins', async (t) => {
+  await clearOverlays();
+  const runs0 = view().endless.runs | 0, coins0 = view().coins, day0 = view().town.day;
+  sq.startEndless();
+  assert.ok(await waitMode('play') || sq.mode === 'pick', 'endless started');
+  const runId = sq.app.active()?.runId;
+  assert.equal(sq.app.active()?.source, 'endless');
+  assert.equal(view().town.day, day0 + 1, 'endless sortie spends a day');
+  sq.auto = true;
+  await pump(60 * 25);
+  sq.auto = false;
+  t.diagnostic('endless mode ' + sq.mode + ' seg ' + sq.state?.endless?.seg);
+  if (sq.mode === 'result') { await toTown(); }
+  else {
+    click('pSaveQuit');
+    await settle(400);
+    assert.equal(sq.app.active()?.runId, runId, 'endless run still active after save-and-quit');
+    const r0 = rev();
+    click('resumeDrop');
+    click('resumeDropYes');
+    for (let i = 0; i < 40 && sq.app.active(); i++) await wait(25);
+    assert.equal(sq.app.active(), null, 'ending the run clears the active endless run');
+    assert.equal(rev(), r0 + 2, 'P01 two-step settlement: stage the terminal facts, then one settle commit');
+    const r1 = rev(), c1 = view().coins;
+    click('resumeDropYes');
+    await settle(200);
+    assert.equal(rev(), r1, 'a second end request has nothing to settle');
+    assert.equal(view().coins, c1);
+  }
+  assert.equal(view().endless.runs, runs0 + 1, 'counted once');
+  assert.ok(view().coins >= coins0, 'collected coins paid, nothing taken');
 });
 
 test('no stray errors and no rejected launch on the product path', () => {
