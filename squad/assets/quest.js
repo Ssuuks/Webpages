@@ -13,42 +13,42 @@ export const QUESTS = {
   1: { t: 'keep', pct: 0.5 },
   2: { t: 'flip', n: 2 }, // 8-E5: independent 64-pair confirmation
   3: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
-  4: { t: 'keep', pct: 0.5 }, // M05: user-approved terminal-fact redesign
+  4: { t: 'loss', causes: ['prop'] }, // M05: diverse native terminal metrics
   5: { t: 'flip', n: 2 }, // 8-E5: independent 64-pair confirmation
   6: { t: 'flip', n: 1 },
   7: { t: 'keep', pct: 0.5 }, // 측정으로 n 5 → 3, n 3 → 2, n 2 → 1, → keep 50%
   8: { t: 'crate', n: 2 }, // 측정으로 n 3 → 2
-  9: { t: 'kills', n: 10 }, // M05: user-approved terminal-fact redesign
+  9: { t: 'loss', causes: ['bomb'] }, // M05: diverse native terminal metrics
   10: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
   11: { t: 'sp', n: 1 }, // 측정으로 n 3 → 2, n 2 → 1
   12: { t: 'flip', n: 2 }, // 8-E5: independent 64-pair confirmation
-  13: { t: 'keep', pct: 0.5 }, // M05: user-approved terminal-fact redesign
+  13: { t: 'loss', causes: ['drum'] }, // M05: diverse native terminal metrics
   14: { t: 'flip', n: 2 },
   15: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
   16: { t: 'sp', n: 1 }, // 측정으로 n 3 → 2, n 2 → 1
-  17: { t: 'kills', n: 12 }, // M05: user-approved terminal-fact redesign
+  17: { t: 'metric', key: 'specialKills', n: 1 }, // M05: diverse native terminal metrics
   18: { t: 'keep', pct: 0.5 }, // 측정으로 n 5 → 3, n 3 → 2, n 2 → 1, → keep 50%
   19: { t: 'crate', n: 2 },
-  20: { t: 'keep', pct: 0.6 }, // M05: user-approved terminal-fact redesign
+  20: { t: 'metric', key: 'heroUses', n: 1 }, // M05: diverse native terminal metrics
   21: { t: 'keep', pct: 0.6 },
   22: { t: 'flip', n: 1 },
   23: { t: 'crate', n: 2 }, // 측정으로 n 3 → 2
   24: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
-  25: { t: 'keep', pct: 0.55 }, // M05: user-approved terminal-fact redesign
+  25: { t: 'metric', key: 'specialBossDamage', n: 1 }, // M05: diverse native terminal metrics
   26: { t: 'sp', n: 2 }, // 측정으로 n 3 → 2
-  27: { t: 'kills', n: 15 }, // M05: user-approved terminal-fact redesign
+  27: { t: 'metric', key: 'drums', n: 1 }, // M05: diverse native terminal metrics
   28: { t: 'luck', size: 2 },
-  29: { t: 'kills', n: 15 }, // M05: user-approved terminal-fact redesign
-  30: { t: 'keep', pct: 0.6 }, // M05: user-approved terminal-fact redesign
+  29: { t: 'loss', causes: ['fire'] }, // M05: diverse native terminal metrics
+  30: { t: 'bossLoss', pct: 0.1 }, // M05: diverse native terminal metrics
   31: { t: 'flip', n: 2 },
   32: { t: 'crate', n: 2 },
-  33: { t: 'keep', pct: 0.5 }, // M05: user-approved terminal-fact redesign
-  34: { t: 'kills', n: 15 }, // M05: user-approved terminal-fact redesign
-  35: { t: 'keep', pct: 0.55 }, // M05: user-approved terminal-fact redesign
+  33: { t: 'metric', key: 'walls', n: 1 }, // M05: diverse native terminal metrics
+  34: { t: 'loss', causes: ['mole'] }, // M05: diverse native terminal metrics
+  35: { t: 'metric', key: 'specialUp', n: 1 }, // M05: diverse native terminal metrics
   36: { t: 'sp', n: 3 },
   37: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
   38: { t: 'treasure', n: 1 }, // 8-E5: independent 64-pair confirmation
-  39: { t: 'kills', n: 15 }, // M05: user-approved terminal-fact redesign
+  39: { t: 'metric', key: 'healed', n: 1 }, // M05: diverse native terminal metrics
   40: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
   41: { t: 'flip', n: 2 },
   42: { t: 'crate', n: 3 },
@@ -59,23 +59,29 @@ export const QUESTS = {
   47: { t: 'keep', pct: 0.5 }, // 측정으로 → keep 50%
   48: { t: 'crate', n: 2 }, // 측정으로 n 3 → 2
   49: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
-  50: { t: 'keep', pct: 0.6 }, // M05: user-approved terminal-fact redesign
+  50: { t: 'metric', key: 'companionBossDamage', n: 1 }, // M05: diverse native terminal metrics
   51: { t: 'keep', pct: 0.5 }, // 측정으로 n 5 → 3, n 3 → 2, n 2 → 1, → keep 50%
-  52: { t: 'kills', n: 20 }, // M05: user-approved terminal-fact redesign
+  52: { t: 'metric', key: 'gateGain', n: 10 }, // M05: diverse native terminal metrics
   53: { t: 'luck', size: 2 },
   54: { t: 'keep', pct: 0.5 }, // 측정으로 n 3 → 2, n 2 → 1, → keep 50%
-  55: { t: 'keep', pct: 0.6 }, // M05: user-approved terminal-fact redesign
+  55: { t: 'metric', key: 'heroUses', n: 2 }, // M05: diverse native terminal metrics
   56: { t: 'sp', n: 1 }, // 측정으로 n 4 → 2, n 2 → 1
-  57: { t: 'kills', n: 20 }, // M05: user-approved terminal-fact redesign
+  57: { t: 'loss', causes: ['mine'] }, // M05: diverse native terminal metrics
   58: { t: 'flip', n: 3 },
   59: { t: 'keep', pct: 0.7 },
-  60: { t: 'keep', pct: 0.7 }, // M05: user-approved terminal-fact redesign
+  60: { t: 'metric', key: 'teamBossShare', n: 0.05 }, // M05: diverse native terminal metrics
 };
 const lostOf = (st, c) => Object.entries(st.lostBy || {}).reduce((n, [k, v]) => n + (k === c || k.startsWith(`${c}:`) || k.endsWith(`:${c}`) ? v : 0), 0);
 export function questDone(q, s) {
   if (!q || !s) return false;
   const st = s.stats || {};
+  const f=s.questFacts;
+  const loss=f?.lossesByCause;
+  const validLoss=loss&&typeof loss==='object'&&!Array.isArray(loss)&&Object.values(loss).every(n=>Number.isSafeInteger(n)&&n>=0);
   switch (q.t) {
+    case 'metric': return Number.isFinite(f?.[q.key]) && f[q.key]>=q.n;
+    case 'loss': return !!validLoss && q.causes.every(c=>(loss[c]??0)===0);
+    case 'bossLoss': return !!validLoss && Number.isSafeInteger(f.peak) && f.peak>0 && ((loss.boss??0)+(loss['boss-clash']??0))<=f.peak*q.pct;
     case 'kills': return Number.isSafeInteger(st.kills) && st.kills >= q.n;
     case 'kill': return ((st.kb || {})[q.key] || 0) >= q.n;
     case 'safe': return q.causes.every((c) => lostOf(st, c) === 0);
