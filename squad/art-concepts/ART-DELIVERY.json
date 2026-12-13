@@ -188,11 +188,13 @@
       "subjectId": "nabi",
       "refs": [
         "actor:nabi",
-        "source:squad/work/base-remaster/cast/nabi.md"
+        "source:squad/work/base-remaster/cast/nabi.md",
+        "source:squad/art-concepts/br-character/nabi/DESIGN.md",
+        "source:squad/art-concepts/br-character/nabi/manifest.json"
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B01 사용자 v05 대표 전신 채택: squad/art-concepts/br-character/nabi/nabi-fullbody-v05.webp; 기존 squad/art-concepts/br-character/nabi-base-v02.webp 기본 초상 재사용. 민트 그린·분홍 나비 리본·저격총·롱코트. C1-P02 실제 발견 이전 비공개. 제품 규격 미확정, status/asset/binding 승격 없음."
     },
     {
       "demandId": "demand.portrait.penguin.default.neutral",
@@ -220,11 +222,13 @@
       "subjectId": "cat",
       "refs": [
         "actor:cat",
-        "source:squad/work/base-remaster/cast/cat.md"
+        "source:squad/work/base-remaster/cast/cat.md",
+        "source:squad/art-concepts/br-character/cat/DESIGN.md",
+        "source:squad/art-concepts/br-character/cat/manifest.json"
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B01 사용자 v14 대표 전신 채택: squad/art-concepts/br-character/cat/cat-fullbody-v14.webp; 기존 squad/art-concepts/br-character/cat-base-v02.webp 기본 초상 재사용. 슬레이트 그레이·아이보리·머스터드·20데니아 블랙 스타킹. C1-P03 실제 발견 이전 및 사고 반전 선공개 금지. 제품 규격 미확정, status/asset/binding 승격 없음."
     },
     {
       "demandId": "demand.portrait.sprite.default.neutral",
@@ -290,11 +294,13 @@
         "source:squad/work/base-remaster/cast/eutteum.md",
         "world:C1-P06",
         "source:squad/lore/SCENARIO.md#C1-P06",
-        "scene:br_eutteum_discover"
+        "scene:br_eutteum_discover",
+        "source:squad/art-concepts/br-character/eutteum/DESIGN.md",
+        "source:squad/art-concepts/br-character/eutteum/manifest.json"
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-A01 사용자 v07 대표 디자인 채택: squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07.webp 및 eutteum-portrait-v07.webp (동일 원본 상반신 크롭). 제품 크기·crop·anchor·alpha 미확정, C1-P06 승리 파티 후일담 최초 공개/전투 소유 구분 유지. 대표 외형 참고만으로 status/asset/binding 승격 없음."
     },
     {
       "demandId": "demand.portrait.click.default.neutral",
@@ -306,11 +312,13 @@
       "subjectId": "click",
       "refs": [
         "actor:click",
-        "source:squad/work/base-remaster/cast/click.md"
+        "source:squad/work/base-remaster/cast/click.md",
+        "source:squad/art-concepts/br-character/click/DESIGN.md",
+        "source:squad/art-concepts/br-character/click/manifest.json"
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-A02 사용자 v15 대표 디자인 채택: squad/art-concepts/br-character/click/click-fullbody-v15.webp 및 click-portrait-v15.webp (동일 원본 상반신 크롭). 핫핑크·은회색 단발·큰 헤드폰의 대표 외형. C2-P01 종료 후 실제 발견 이전 비공개, 전투 소유 전 히든 비공개. 제품 크기·crop·anchor·alpha 미확정, status/asset/binding 승격 없음."
     },
     {
       "demandId": "demand.prop.c1-p01.sign",

@@ -1,4 +1,4 @@
-import json,os,sys
+import json,sys,os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 BASE=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:8822'
@@ -88,6 +88,7 @@ ADVGEN="""async () => {
  const {biomeOf}=await imp('roster');
  const fixtures={};
  for(const m of [{kind:'field',L:60,c:2,z:431,n:72},{kind:'fieldMax',L:60,c:2,z:431,n:9999},{kind:'arena',L:10,c:1,z:Infinity,n:220}]){
+   if(m.kind!==window.e08Case)continue;
    const {kind,L,c,z,n}=m, lv=prepareLevel(L,c), runId='e08d-'+kind;
    const br=createCampaignSession({content:C,level:lv,runId,kind:c===1?'campaign':'learning',biome:biomeOf(L).id,bossGap:BOSS_GAP,start:n,fire:c===1?0:20,hero,supports:pets,coinSupports:pets,ammo:[{id:'pierce'}]});
    const screen=newCampaignDisplay(lv,{start:n,fire:0,hero,pets});syncCampaignView(screen,br);
@@ -97,8 +98,14 @@ ADVGEN="""async () => {
    }
    if(br.result()||(kind.startsWith('field')?screen.squad.z<z:screen.phase!=='arena')){fixtures[kind]={err:'fixture terminated',L,c,t:screen.t,z:screen.squad.z,n:screen.squad.n,phase:screen.phase,result:br.result()};continue;}
    const state=br.checkpoint();
+   if(kind==='fieldMax'){
+     const {restoreBattle}=await imp('battle/runtime');
+     const session=restoreBattle({content:C,checkpoint:state.battle});
+     const r=session.command({kind:'grantTroops',n:9999});if(!r.ok)throw Error(JSON.stringify(r));
+     state.battle=session.checkpoint();
+   }
    const row={v:2,sim:SIM,id:runId,at:Date.now(),L,cycle:c,attempt:lv.attempt,bare:!!lv.bare,start:n,fire:0,support:0,hero,pets,ammo:'pierce',state};
-   fixtures[kind]={row,peek:{L,c,t:screen.t,z:screen.squad.z,n:screen.squad.n,phase:screen.phase,foes:screen.foes.length,boss:screen.boss?.def}};
+   fixtures[kind]={row,peek:{L,c,t:screen.t,z:screen.squad.z,n:state.battle.squad.n,phase:screen.phase,foes:screen.foes.length,boss:screen.boss?.def}};
  }
  return fixtures;
 }"""
@@ -108,10 +115,12 @@ with sync_playwright() as w:
  c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
  c.add_init_script(INIT)
  p=c.new_page();errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
+ p.on('console',lambda m: print('console',m.type,m.text,flush=True) if m.type in ['warning','error'] else None)
  p.route('**/squad/assets/main.js',lambda route:route.fulfill(body=PATCHED,content_type='application/javascript'))
  s=c.new_cdp_session(p)
  p.goto(URL,wait_until='domcontentloaded',timeout=120000)
  p.wait_for_function("window.__squad",timeout=120000)
+ p.evaluate('(a)=>window.e08Case=a',os.environ.get('E08_CASE','field'))
  rows=p.evaluate(ADVGEN)
  report('fixtures',{k:(v['peek'] if 'peek' in v else {a:b for a,b in v.items() if a!='result'}) for k,v in rows.items()})
  for k,fi in rows.items():
@@ -121,7 +130,8 @@ with sync_playwright() as w:
   p.reload(wait_until='domcontentloaded',timeout=120000)
   p.wait_for_function("window.__squad?.mode==='title'",timeout=120000)
   p.locator('#resumeGo').evaluate('b=>b.click()')
-  p.wait_for_function("__squad.mode==='pause'",timeout=25000)
+  try:p.wait_for_function("__squad.mode==='pause'",timeout=6000)
+  except Exception as e:report('resume-debug',{'state':p.evaluate("({mode:__squad.mode,toast:document.querySelector('#toast').textContent,notice:document.querySelector('#scrNotice').hidden,run:JSON.parse(localStorage.getItem('squad.run.v1'))?.id})"),'errs':errs});raise
   p.locator('#pResume').tap()
   p.wait_for_function("__squad.mode==='play'")
   s.send('Emulation.setCPUThrottlingRate',{'rate':4})
@@ -132,7 +142,7 @@ with sync_playwright() as w:
     p.locator('#skillBtn').tap(timeout=1500);p.wait_for_timeout(350)
    except Exception as e:report('tap_error',str(e))
   else:p.evaluate('__squad.auto=true')
-  for i in range(6):
+  for i in range(4):
    p.wait_for_timeout(2000)
    if p.locator('#guide').is_visible():
     p.locator('#guide').tap(force=True)

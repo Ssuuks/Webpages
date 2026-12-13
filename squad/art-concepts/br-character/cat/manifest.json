@@ -1,0 +1,91 @@
+{
+  "workId": "AP1-B01",
+  "character": "cat",
+  "kind": "representative-concept",
+  "baseSha": "9f4d6aff6014de67a01ef7a8cd5b6ade10ba80cf",
+  "sourceCast": {
+    "path": "squad/work/base-remaster/cast/cat.md",
+    "blobSha": "7bf249c734f2cbe02f89e177cddcdd1c56cdb6c9",
+    "commitSha": "9f4d6aff6014de67a01ef7a8cd5b6ade10ba80cf"
+  },
+  "styleReferences": [
+    "squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v04.webp",
+    "squad/art-concepts/br-character/bori/bori-rework-fullbody-v01.webp",
+    "squad/art-concepts/br-character/penguin/penguin-fullbody-v01.webp"
+  ],
+  "appearanceReferences": [
+    "squad/art-concepts/br-character/cat-base-v02.webp",
+    "squad/art-concepts/remaster/batches/A11/hero-cat-15f-v02.png"
+  ],
+  "adoption": {
+    "status": "ADOPTED",
+    "date": "2026-12-13",
+    "revision": "v14",
+    "userDecision": "오키 굳 끝",
+    "superseded": "v01~v13 (v12 long-blazer study, v13 no-blazer, v14 restored original rendering quality)"
+  },
+  "sourceOriginal": {
+    "filename": "황금 폴더를 든 마을 관리자.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "bytes": 1787328,
+    "sha256": "bf647efe5cc01c61cfac34f239a5e9828b7312fd031c0419689d635870a0483b",
+    "gitBlobSha": "e080b2c0ee287f4a4506f6a764e23acbedb136f0",
+    "sourceStatus": "원본 PNG 개인 보관; 공개 저장소에는 변환 WebP 및 원본 검증 metadata만 등록"
+  },
+  "productApplied": false,
+  "visibility": "C1-P03 실제 발견 이전 외형 공개 금지. 과거 사고·허위 경위서 반전 선공개 금지. 기존 전투 소유 및 서사 가드 유지.",
+  "entries": [
+    {
+      "subjectId": "cat",
+      "role": "representative-fullbody",
+      "file": "cat-fullbody-v14.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "bytes": 117822,
+      "sha256": "512544cad9662954f85813ac392b2e9c3c63442edd8ea8c6fea82f3329480a3c",
+      "gitBlobSha": "aea931a5ad906e5c00153c4d6d7612ff1b6eabeb",
+      "derivedFrom": "sourceOriginal"
+    },
+    {
+      "subjectId": "cat",
+      "role": "default-dialogue-portrait",
+      "file": "../cat-base-v02.webp",
+      "status": "ADOPTED",
+      "referenceOnly": true,
+      "assetKeys": [
+        "portrait.cat.default.neutral"
+      ],
+      "dimensions": [
+        336,
+        508
+      ],
+      "mode": "RGB",
+      "bytes": 38040,
+      "sha256": "59237614d7a782254c96c81d59686a6825739b5cca61fbc5eac2ed6572b8f1cc",
+      "gitBlobSha": "19e891645968e3b4f2cb14d0a16809aaf17eaa9a",
+      "reuse": true
+    }
+  ],
+  "review": {
+    "visual": "v14 사용자가 최종 채택. 회색 단발·원형 안경·연필·셔츠/멜빵·서류철 유지. v11~13 균형 잡힌 비례를 계승하고 초기 원화의 선화와 소재 질감 복원. 딸깍과 직업·복장·채도·실루엣 차별화.",
+    "technical": "WebP 디코딩, 차원, SHA-256/Git blob SHA 확인. 제품 미적용 및 표시 규격 미검증."
+  },
+  "pixelFeatures": [
+    "슬레이트 그레이 단발",
+    "원형 안경과 귀의 연필",
+    "아이보리 셔츠와 어두운 넥타이·멜빵",
+    "머스터드 서류철과 메모지",
+    "짧은 차콜 펜슬 스커트",
+    "20데니아 반투명 블랙 스타킹 및 펌프스"
+  ]
+}

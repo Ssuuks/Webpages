@@ -1,6 +1,6 @@
 # CD → AR 인수 계약 (E08 HOLD)
 
-기술 기준선은 #340 머지 `9f4d6aff6014de67a01ef7a8cd5b6ade10ba80cf`의 `squad/`와 E08 검토 변경이다. 제품 v2.102.0, Battle rules 10/state 4, L2 rules 11. 고정 AS-IS oracle `c8e037a9b3da520f09ee154a573154ffab7cd5df`는 과거 참고 테스트 전용, 신규 기대값으로 사용하지 않는다. 독립 기준 Catalog BR hash `e6394a5b`, L2 hash `404cc6eb`; 동등성 판단은 SHA-256 identity를 사용한다. E08 종료 기준 SHA는 차단 수정 후 실제 성공한 HEAD로 확정. [E08 결과·차단](CD-E08-RESULT.md) 해소와 사용자 승인 전 AR 개발 재개·머지·출시는 하지 않는다.
+기술 기준선은 #340 머지 `9f4d6aff6014de67a01ef7a8cd5b6ade10ba80cf`의 `squad/`와 E08 검토 변경이다. 동시 반영된 #338/#341은 아트 정본 변경으로 실행 기준에 영향 없다. 제품 v2.102.0, Battle rules 10/state 4, L2 rules 11. 고정 AS-IS oracle `c8e037a9b3da520f09ee154a573154ffab7cd5df`는 과거 참고 테스트 전용, 신규 기대값으로 사용하지 않는다. 독립 기준 Catalog BR hash `e6394a5b`, L2 hash `404cc6eb`; 동등성 판단은 SHA-256 identity를 사용한다. E08 종료 기준 SHA는 차단 수정 후 실제 성공한 HEAD로 확정. [E08 결과·차단](CD-E08-RESULT.md) 해소와 사용자 승인 전 AR 개발 재개·머지·출시는 하지 않는다.
 
 ## 공통 계약
 
