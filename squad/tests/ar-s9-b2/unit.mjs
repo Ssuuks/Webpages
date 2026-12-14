@@ -276,3 +276,89 @@ test('B2 F18-06/F10-02: second cycle chapter completion boundaries and final end
    }
  }
 });
+
+
+import {newEndless,finishEndlessModePolicy,segCoins,prepareLevel} from '../../assets/core.js';
+import {LAB,BUILD} from '../../assets/roster.js';
+import {createProductBattleContent} from '../../assets/battle/product.js';
+import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
+import {endlessOptionsFromRoster} from '../../assets/mode/endless.js';
+import {sortieAdvice} from '../../assets/domain/telemetry.js';
+
+test('B2 F19-04: endless perfect bonus and strict close boundary with real G02 mode settlement',()=>{
+ for(const [lost,n,perfect,close] of [[0,90,true,false],[60,30,false,false],[61,29,false,true]]){
+   const s=newEndless({seed:151,start:90,fire:2,build:2,unl:3});
+   s.endless.an0=90;s.endless.al0=0;s.stats.lost=lost;s.squad.n=n;
+   finishEndlessModePolicy(s,{x:0,z:10,t:2,hp:0,touch:false});
+   const clear=s.ev.find(e=>e.t==='bossClear');
+   assert.ok(clear);assert.equal(clear.perfect,perfect);assert.equal(clear.close,close);
+   assert.equal(clear.bonus,perfect?Math.round(segCoins(1)*BUILD.perfect):0);
+   assert.equal(s.endless.perfect??0,Number(perfect));assert.equal(s.endless.close??0,Number(close));
+ }
+});
+test('B2 F25-02: research launch effects, first offer and real BR crate gain with restore',async()=>{
+ const content=await createProductBattleContent();
+ const opt={seed:151,start:200,fire:2,build:2,unl:3,gun:'rifle',ammo:'pierce'};
+ const base=newEndless(opt);
+ for(const lab of ['rr','rr2','men','gun2','tier','fx1','card4']){
+   const s=newEndless({...opt,lab:[lab]});
+   assert.deepEqual(s.endless.lab,[lab]);
+   if(lab==='rr'||lab==='rr2')assert.equal(s.endless.bld.rr,base.endless.bld.rr+LAB[lab]);
+   if(lab==='men')assert.equal(s.squad.n,Math.round(base.squad.n*(1+LAB.men)));
+   if(lab==='gun2')assert.equal(s.endless.bld.gl.rifle,2);
+   if(lab==='tier')assert.equal(s.squad.tier,base.squad.tier+1);
+   if(lab==='fx1')assert.equal(s.endless.fx.pierce,base.endless.fx.pierce+1);
+   if(lab==='card4'){
+     const finish=x=>finishEndlessModePolicy(x,{x:0,z:10,t:2,hp:0,touch:false}).endless.offer;
+     assert.equal(finish(s).length,4);assert.equal(finish(newEndless(opt)).length,3);
+   }
+ }
+ const launch=lab=>{
+   const s=newEndless({...opt,lab});
+   s.speed=0;s.arenaZ=120;
+   for(const key of ['rows','foes','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])s[key]=[];
+   s.props=[{id:880,kind:'crate',x0:-1,x1:1,z:4,hp:1,reward:{type:'men',v:20}}];
+   return makeEndlessProduct({content,screen:s,runId:'b2-lab-crate'});
+ };
+ const a=launch([]),b=launch(['crate','trap']);
+ const mods=b.checkpoint().battle.mods;
+ assert.ok(mods.some(m=>m.src==='loadout:lab:crate'));
+ assert.ok(mods.some(m=>m.src==='loadout:lab:trap'));
+ const c=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+ for(let i=0;i<230;i++){a.step({tx:0});b.step({tx:0});c.step({tx:0});}
+ assert.equal(a.view().n,220);assert.equal(b.view().n,224);
+ assert.deepEqual(c.checkpoint(),b.checkpoint());
+});
+test('B2 F17-08 characterization: permanent resonance reaches G02 but not the BR loadout (known gap; not feature acceptance)',async()=>{
+ const content=await createProductBattleContent();
+ const f=rosterFacts({maxLevel:61,endedCycles:2,cycle2MaxLevel:61,stars:180});
+ const w=rich(),s=structuredClone(ok(reduceRoster(catalog,createRoster(),f,{type:'join-progress',autoLead:true},port(w))).roster);
+ s.deck.support=['mate:bori'];s.members['mate:mungchi'].star=5;s.members['mate:bori'].star=5;
+ s.members['mate:mungchi'].level=5;
+ const boosted=structuredClone(s);boosted.members['mate:mungchi'].resonance=5;boosted.members['mate:bori'].resonance=5;
+ const launch=state=>{
+   const loadout=projectLoadout(catalog,state,f,{mode:'endless'});
+   const screen=newEndless(endlessOptionsFromRoster(loadout,{seed:151,unl:3,start:200}));
+   screen.hero.charge=1;
+   return makeEndlessProduct({content,screen,runId:'b2-resonance-compare'});
+ };
+ const a=launch(s),b=launch(boosted);
+ assert.deepEqual(b.checkpoint().mode.coinSupport.resonance,{mungchi:5,bori:5});
+ assert.deepEqual(a.checkpoint().battle,b.checkpoint().battle);
+ for(let i=0;i<240;i++){a.step({tx:0,skill:i===0});b.step({tx:0,skill:i===0});}
+ assert.deepEqual(a.checkpoint().battle,b.checkpoint().battle);
+});
+test('B2 F37-03: real guidance policies and observed/estimated boundaries',()=>{
+ const level=prepareLevel(30),data={maxL:30,upg:{start:0,fire:0}};
+ const row={chosen:0,cells:[{x0:-4,x1:0,op:'add',v:5},{x0:0,x1:4,op:'mul',v:2}]};
+ const gate={before:10,after:15,x:-2,alt:[15,20]};
+ const screen={phase:'arena',boss:{hp:25,max:100,z:10,r:2.5,walk:1.3},squad:{n:10,z:0,tier:0},stats:{gates:1}};
+ const input={level,data,upgrades:[{id:'start',name:'병력',max:10},{id:'fire',name:'화력',max:10}],screen,row,gate,arenaN:10,own:{start:10,fire:0}};
+ const before=structuredClone(input),q=sortieAdvice(input);
+ assert.ok(q.gearGap.gap>0);assert.ok(q.support.n>0);assert.equal(q.bossEta.kind,'estimate');
+ assert.equal(q.nearMiss.pct,25);assert.equal(q.nearMiss.kind,'observed');assert.equal(q.nearMiss.extraTroops,undefined);
+ assert.equal(q.restartCounts,true);assert.equal(q.gate.kind,'observed-alternatives');assert.equal(q.gate.gap,5);
+ assert.deepEqual(input,before);
+ assert.equal(sortieAdvice({screen:{stats:{gates:0}}}).restartCounts,false);
+ assert.equal(sortieAdvice({screen:{stats:{gates:0}}}).nearMiss,undefined);
+});
