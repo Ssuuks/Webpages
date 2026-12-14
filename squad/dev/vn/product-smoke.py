@@ -41,9 +41,11 @@ with sync_playwright() as pw:
     lines = []
     for _ in range(9):
         lines.append(text.text_content())
-        if '오늘부터 지휘관' in lines[-1] and os.getenv('VN_PRODUCT_SCREEN'):
+        if '오늘부터 지휘관' in lines[-1]:
             page.wait_for_function('document.querySelector("#storyVN .vn-actor")?.naturalWidth>0')
-            page.screenshot(path=os.environ['VN_PRODUCT_SCREEN'])
+            assert page.locator('#storyVN .vn-bg').count() == 0, 'old illustration must not duplicate a speaking portrait'
+            if os.getenv('VN_PRODUCT_SCREEN'):
+                page.screenshot(path=os.environ['VN_PRODUCT_SCREEN'])
         if '첫 출격에서 돌아온' in lines[-1]:
             break
         panel.tap(position={'x': 6, 'y': 12})

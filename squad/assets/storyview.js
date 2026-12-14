@@ -56,11 +56,12 @@ export function createStoryView(ctx) {
         if (!cur) return null;
         const { sc, lines, i, replay, sessionId } = cur;
         const line = lines[i], pilot = VN_PILOTS[sc.id], back = sc.recall && i === lines.length - 1;
+        const portrait = pilot.portraits.includes(line.who);
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
           actionLabel: back && !replay ? '탭해서 마을로' : undefined,
-          frame: { who:line.who, text:line.text, visual:{ background:pilot.background,
-            actors:pilot.portraits.includes(line.who) ? [{ who:line.who, slot:'center', art:line.who }] : [] } } };
+          frame: { who:line.who, text:line.text, visual:{ background:portrait ? undefined : pilot.background,
+            actors:portrait ? [{ who:line.who, slot:'center', art:line.who }] : [] } } };
       },
       send: cmd => {
         if (cmd.type === 'skip-scene') skip();
