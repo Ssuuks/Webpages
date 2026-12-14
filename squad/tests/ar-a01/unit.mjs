@@ -147,6 +147,35 @@ test('owner events are projected into N03 in the same commit as the settlement',
   assert.equal((await app.dispatch({type:'campaign.ending',cycle:1})).code,'LOCKED');
 });
 
+test('P01 Moru: L5 card discovery is skippable; L5 victory alone recruits once',async()=>{
+  const {dueScenes}=await import('../../assets/chronicle.js');
+  const app=await boot(), id='mate:fox', discover='br_fox_discover';
+  const card={kind:'card',cycle:1,L:5}, after={kind:'after'};
+  for(let L=1;L<=4;L++){
+    assert.equal(dueScenes(app.view(),{...card,L}).some(s=>s.id===discover),false);
+    ok(await earn(app,'moru-pre-'+L,{L}));
+    assert.equal(app.game().roster.members[id],undefined);
+  }
+  assert.ok(dueScenes(app.view(),card).some(s=>s.id===discover));
+  assert.equal(dueScenes(app.view(),{...card,cycle:2}).some(s=>s.id===discover),false);
+  ok(await app.dispatch({type:'scene.enqueue',where:card}));
+  ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id:discover,sessionId:'fox-discovery'}}));
+  ok(await app.dispatch({type:'scene.finish',id:discover,sessionId:'fox-discovery',read:false}));
+  assert.equal(app.game().roster.members[id],undefined);
+  assert.equal(dueScenes(app.view(),card).some(s=>s.id===discover),false);
+  ok(await earn(app,'moru-loss',{L:5,outcome:'lost'}));
+  assert.equal(app.game().roster.members[id],undefined);
+  const win=ok(await earn(app,'moru-win',{L:5}));
+  assert.equal(win.events.filter(e=>e.owner==='M02'&&e.event.type==='MemberAcquired'&&e.event.id===id).length,1);
+  assert.ok(app.game().roster.members[id]);
+  assert.ok(dueScenes(app.view(),after).some(s=>s.id==='join_fox'));
+  const untouched=await boot();
+  for(let L=1;L<=5;L++)ok(await earn(untouched,'moru-no-scene-'+L,{L}));
+  assert.ok(untouched.game().roster.members[id]);
+  const replay=ok(await earn(app,'moru-repeat',{L:5}));
+  assert.ok(!replay.events.some(e=>e.owner==='M02'&&e.event.type==='MemberAcquired'&&e.event.id===id));
+});
+
 test('telemetry failure never fails a committed result',async()=>{
   const app=await boot({telemetry:{publishCommitted(){throw new Error('disk');}}});
   ok(await earn(app,'r5'));
