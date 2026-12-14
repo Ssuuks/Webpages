@@ -37,11 +37,13 @@ export async function generateV1(){
      let n=0;
      const seed=tx=>{
        tx.editProgress(p=>{p.maxL=61;p.endSeen=1;});
+       if(name==='terminal')tx.run('M02',{type:'join-progress',autoLead:true},{internal:true});
        tx.run('M04',{type:'wallet.change',changes:[{id:W.coins,delta:1000},{id:W.relicTicket,delta:1}]},{internal:true});
        return {};
      };
      const app=await createApp({adapter,channel:null,lock:{acquire:async()=>true},handlers:{...c.handlers,seed},settlers:c.settlers,writerId:'old-'+name,newId:()=>runId+'-'+(++n),clock:()=>1000,log:null});
      ok(await app.dispatch({type:'seed'}),name+' seed');
+     if(name==='terminal'){assert.ok(app.game().roster.members['mate:mungchi']);assert.ok(app.game().roster.members['mate:bori']);}
      let p,record;
      if(source==='endless'){
        const opt={seed:151,start:200,build:2,unl:3,...(['resonance','terminal'].includes(name)?{hero:{id:'mungchi',lv:5},pets:[{id:'bori',lv:5}],res:{mungchi:5,bori:5}}:{})};
