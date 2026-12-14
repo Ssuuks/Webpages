@@ -823,3 +823,37 @@ test('B1 FINAL F07-06/F11-02 full ammo swap and actual rarity card selection iss
     console.log('B1 FINAL ammo rarity',JSON.stringify({n,fx,enh,mods:save.battle.mods.filter(m=>m.src.includes('enh:rapid'))}));
   }
 });
+
+
+test('B1 FINAL F08-03 actual lost campaign sessions count to three, supported win caps stars and preserves receipt semantics',()=>{
+  const source=prepareLevel(1,1),level={...clone(source),rows:[],foes:[],props:[],saws:[],divs:[],lanes:[],pads:[],winds:[],fires:[],rocks:[],mines:[],arenaZ:1};
+  const play=(runId,start,fire)=>{
+    const p=createCampaignSession({content:C,level,runId,biome:biomeOf(level.L).id,bossGap:BOSS_GAP,start,fire,weapon:'rifle'});
+    for(let i=0;i<12000&&!p.result();i++)p.step({tx:0});
+    assert.ok(p.result(),JSON.stringify(p.facts()));
+    return p;
+  };
+  const terms=(support=false,receipt=false)=>({par:source.par,support,receipt,coinPct:0,joyPct:0,coinMultiplier:1,
+    activity:{spGot:0,heroUses:0,spUp:0,flips:0},deck:[],runLead:null,anyInput:true});
+  let progress=createProgress();
+  for(let i=1;i<=3;i++){
+    const p=play('s9-three-loss-'+i,1,0);
+    assert.equal(p.result().outcome,'lost');
+    const f=p.settlementFacts(),plan=planCampaignSettlement(progress,f,terms());
+    assert.equal(plan.ok,true,JSON.stringify(plan));
+    progress=plan.progress;assert.equal(progress.fails[1],i);
+    assert.equal(progress.fails[1]>=3,i===3);
+  }
+  const own={start:12,fire:100},aid=supportFor(source,own);
+  assert.ok(aid>0);
+  const p=play('s9-help-win',own.start+aid,own.fire),f=p.settlementFacts();
+  assert.equal(p.result().outcome,'won');assert.equal(p.result().troops.start,own.start+aid);
+  const paid=planCampaignSettlement(progress,f,terms(true));
+  assert.equal(paid.ok,true,JSON.stringify(paid));assert.equal(paid.result.stars,1);
+  assert.equal(paid.progress.stars[1],1);assert.equal(paid.progress.fails[1],0);
+  const duplicate=planCampaignSettlement(paid.progress,f,terms(true,true));
+  assert.equal(duplicate.already,true);assert.equal(duplicate.steps.length,0);
+  const previous=clone(progress);previous.stars[1]=3;
+  assert.equal(planCampaignSettlement(previous,f,terms(true)).progress.stars[1],3);
+  console.log('B1 FINAL three-loss help',JSON.stringify({aid,start:p.result().troops.start,end:p.result().troops.end,stars:paid.result.stars}));
+});
