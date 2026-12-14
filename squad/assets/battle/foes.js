@@ -4,7 +4,7 @@
 // statuses are L2's: BE reads entity queries each tick and keeps no copy. No content-ID branches: behaviour comes from
 // typed data (bfoeMove / bdeath / boss patterns); labels are opaque role tails.
 import { DT, ValidationError } from '../kernel/contracts.js';
-import { BOSS_PAT, BUILD } from '../roster.js';
+import { BOSS_PAT, BUILD, BOSS_PATTERN_VARIANTS } from '../roster.js';
 import { BOSS_CHARGE_ESCORT } from '../catalog/combat-tuning.js';
 import { rand } from '../kernel/rng.js';
 import { SQUAD_DEPTH, EDGE, radiusWithCap, fairWarn } from './geometry.js';
@@ -211,18 +211,20 @@ export function bossDefinition(content, id, extra, king, up) {
     if(!up||Array.isArray(up)||typeof up!=='object'||Object.keys(up).length>8||
        Object.entries(up).some(([k,v])=>!d.patterns.some(p=>p.role===k)||!Number.isInteger(v)||v<0||v>3))fail();
     d={...d,patterns:d.patterns.map(p=>{
-      const u=up[p.role]??0;if(!u)return p;
-      const P=BOSS_PAT[p.role], next={...p,up:u};
-      if(u&1){
-        if(P?.cd2)next.every=P.cd2;
-        if(p.role==='volley')next.repeat={...p.repeat,gap:P.gap2};
-        if(p.role==='slam')next.repeat={count:2,gap:p.warn+P.then};
+      const u=up[p.role]??0, v=BOSS_PATTERN_VARIANTS[p.role];
+      if(!v)return p;
+      let next={...p,up:u};
+      // Merge only declared, trusted data. The executor does not interpret
+      // role-specific bits or remember the previous attack/row.
+      for(const patch of [v.base,u&1?v[1]:null,u&2?v[2]:null]){
+        if(!patch)continue;
+        const {repeat,line,extent,afterWarn,...rest}=patch;
+        next={...next,...rest,
+          ...(repeat?{repeat:{...next.repeat,...repeat,...(afterWarn!==undefined?{gap:p.warn+afterWarn}:{})}}:{}),
+          ...(line?{line:{...next.line,...line}}:{}),
+          ...(extent?{extent:{...next.extent,...extent}}:{})};
       }
-      if(u&2){
-        if(p.role==='volley')next.repeat={...next.repeat,count:P.n2};
-        if(p.role==='line')next.line={...p.line,rows:2,dz:P.row2};
-        if(p.role==='wide')next.repeat={count:2,gap:p.warn+P.then2};
-      }
+      if(u&&v.minEvery!==undefined)next.minEvery=v.minEvery;
       return next;
     })};
   }
@@ -231,21 +233,28 @@ export function bossDefinition(content, id, extra, king, up) {
 }
 const liveBossDef = (ctx,b) => bossDefinition(ctx.content,b.def,b.extraPatterns,b.kingPatterns,b.patternUp);
 export function validateBossReference(b){
-  for(const k of ['escortHp','lossReference'])if(b[k]!==undefined&&(!Number.isSafeInteger(b[k])||b[k]<1||b[k]>1e9))
-    throw new ValidationError('boss.'+k,'positive bounded reference');
+  if(b.escortHp!==undefined&&(!Number.isSafeInteger(b.escortHp)||b.escortHp<1||b.escortHp>1e9))
+    throw new ValidationError('boss.escortHp','positive bounded reference');
 }
-export function bossExtentScale(p,a){
-  if(!(p.up&2))return undefined;
-  if(p.role==='charge')return 1+2*BOSS_PAT.charge.ext2/a.shape.width.value;
-  if(p.role==='slam')return 1+2*BOSS_PAT.slam.ext/a.shape.width.value;
-  if(p.role==='volley')return BOSS_PAT.volley.r2;
-  return undefined;
+// One shared shape patch for preview, movement restriction and L2 judgement.
+// A charge is a movement kind, not a named-content branch: its committed
+// line reaches the aimed point within the existing ability range.
+export function bossExtent(p,a,t){
+  const sh=a.shape,out={},v=p.extent??{};
+  if(sh.kind==='line'){
+    if(v.widthAdd)out.width=sh.width.value+v.widthAdd;
+    if(t?.goAt!==undefined&&p.kind==='charge'){
+      const length=Math.min(a.range.value,Math.hypot(t.x-t.ox,t.z-t.oz));
+      if(length>sh.length.value)out.length=length;
+    }
+  }else if(sh.kind==='circle'&&v.radiusScale)out.radius=sh.radius.value*v.radiusScale;
+  return Object.keys(out).length?out:undefined;
 }
 function warningOf(p,a){
-  const scale=bossExtentScale(p,a);
-  if(scale===undefined)return p.warn;
-  const sh=a.shape,k=sh.kind==='line'?'width':'radius';
-  const widened={...sh,[k]:{...sh[k],value:sh[k].value*scale}};
+  const extent=bossExtent(p,a);
+  if(extent===undefined)return p.warn;
+  const widened={...a.shape};
+  for(const [k,value] of Object.entries(extent))widened[k]={...widened[k],value};
   return Math.max(p.warn,fairWarn(dodgeDistance(widened),LANE_W)-(a.delivery.kind==='area'?a.delivery.delay.value:0));
 }
 const bossPhase = (d, b) => b.phase ? d.phases[b.phase - 1] : null;
@@ -262,7 +271,7 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   ctx.link(l2, { role: 'boss:' + d.label, def, kind: 'boss', id });
   // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
-  ctx.st.foes.boss = { id, def, l2, ...(instance.patternUp!==undefined?{patternUp:{...instance.patternUp}}:{}), ...(instance.escortHp!==undefined?{escortHp:instance.escortHp}:{}), ...(instance.lossReference!==undefined?{lossReference:instance.lossReference}:{}), ...(instance.extraPatterns ? {extraPatterns:[...instance.extraPatterns]} : {}), ...(instance.kingPatterns!==undefined?{kingPatterns:[...instance.kingPatterns],calmUntil:0,holdSlamUntil:0,fresh:[]}:{}), phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
+  ctx.st.foes.boss = { id, def, l2, ...(instance.patternUp!==undefined?{patternUp:{...instance.patternUp}}:{}), ...(instance.escortHp!==undefined?{escortHp:instance.escortHp}:{}), ...(instance.extraPatterns ? {extraPatterns:[...instance.extraPatterns]} : {}), ...(instance.kingPatterns!==undefined?{kingPatterns:[...instance.kingPatterns],calmUntil:0,holdSlamUntil:0,fresh:[]}:{}), phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0 };
 }
 /** Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at `damage` the boss is
@@ -318,7 +327,7 @@ function canStart(ctx, b, e, i) {
  *  R4 spawns them once using the same registered foe path as ordinary waves.
  *  A block cancels the dash, never rolls back these already-live bodies. */
 function chargeEscort(ctx,b,e,p) {
-  const q=BOSS_CHARGE_ESCORT,n=p.up&2?BOSS_PAT.charge.n2:BOSS_PAT.charge.n;
+  const q=BOSS_CHARGE_ESCORT,n=p.escortCount??BOSS_PAT.charge.n;
   // All production charge definitions have the common runner registered.
   // A synthetic catalog without that optional production foe has no escort.
   if(!ctx.content.battle.get('bfoe',q.foe))return;
@@ -338,12 +347,13 @@ function startTele(ctx, b, e, i) {
   const a = ctx.content.l2.require('l2ability', ab).data;
   const dx = sq.x - e.x, dz = sq.z - e.z, l = Math.hypot(dx, dz) || 1;
   const delay = kind !== 'summon' && a.delivery.kind === 'area' ? a.delivery.delay.value : 0;
-  const scale=bossExtentScale(p,a),warn=warningOf(p,a);
-  const goAt=t+warn,at=goAt+(kind==='charge'?BOSS_PAT.charge.dash:0);
-  const len=a.shape.length?.value;
-  const end=kind==='charge'?{goAt,dashX:clampX(e.x+dx/l*len),
+  const warn=warningOf(p,a),goAt=t+warn,at=goAt+(kind==='charge'?BOSS_PAT.charge.dash:0);
+  const origin={x:sq.x,z:sq.z,ox:e.x,oz:e.z};
+  const extent=bossExtent(p,a,{...origin,...(kind==='charge'?{goAt}:{})});
+  const len=extent?.length??a.shape.length?.value;
+  const end=kind==='charge'?{goAt,dashX:clampX(d.move?.approach?sq.x:e.x+dx/l*len),
     dashZ:d.move?.approach?Math.max(bossReach(ctx,d,b),e.z+dz/l*len):e.z+dz/l*len}:{};
-  b.tele.push({ pat: i, role: p.role, kind, ability: ab, ...(scale!==undefined?{extentScale:scale}:{}), ...(kind === 'charge' ? {hpAtWarn:e.hp,...end} : {}), x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at, judgeAt: at + delay });
+  b.tele.push({ pat: i, role: p.role, kind, ability: ab, ...(extent!==undefined?{extent}:{}), ...(kind === 'charge' ? {hpAtWarn:e.hp,...end} : {}), ...origin, dx: dx / l, dz: dz / l, at, judgeAt: at + delay });
   if(kind==='charge')chargeEscort(ctx,b,e,p);
   return true;
 }
@@ -420,22 +430,21 @@ export function bossUpdate(ctx) {
     const p = d.patterns[i];
     if (b.rep || charging() || (p.kind === 'charge' && b.tele.length) || !startTele(ctx, b, ee, i)) return;
     if(d.king) b.fresh=b.fresh.filter(role=>role!==p.role);
-    b.pats[i] = t + Math.max(p.every / rate, p.up&&BOSS_PAT[p.role]?.cd?BOSS_PAT[p.role].cd*BUILD.bossPat.cdFloor:0);
+    b.pats[i] = t + Math.max(p.every / rate, p.minEvery??0);
     if (p.repeat) b.rep = { pat: i, left: p.repeat.count - 1, next: t + p.repeat.gap };
   };
   if (d.gap === undefined) { for (const i of due) start(i); return; }
   if (t + 1e-9 < b.gapT) return;
-  if(b.tele.length&&due.some(i=>d.patterns[i].kind==='charge'&&d.patterns[i].up))return;
+  // A data-declared exclusive window prevents starvation. No per-role
+  // scheduler branch or additional saved flag; base weighted draw unchanged.
+  const reserved=due.find(i=>d.patterns[i].reserveWindow);
+  if(reserved!==undefined){
+    if(b.tele.length||!canStart(ctx,b,ee,reserved))return;
+    start(reserved);b.gapT=t+d.gap;return;
+  }
   // One start per gap: a weighted draw (ai stream) among the due patterns that can start now (charge: only alone).
   const ok = due.filter(i => canStart(ctx, b, ee, i) && !(d.patterns[i].kind === 'charge' && b.tele.length));
   if (!ok.length) return;
-  // A due enhanced charge must get a quiet window. Preserve base draw order. Without this reservation overlapping
-  // repeats and strikes can keep it from ever starting in late learned pools.
-  const waitingCharge=due.find(i=>d.patterns[i].kind==='charge'&&d.patterns[i].up);
-  if(waitingCharge!==undefined){
-    if(b.tele.length||!canStart(ctx,b,ee,waitingCharge))return;
-    start(waitingCharge);b.gapT=t+d.gap;return;
-  }
   const total = ok.reduce((sum, i) => sum + (d.patterns[i].weight ?? 1), 0);
   let r = rand(ctx.st.rng.ai) * total, pick = ok[ok.length - 1];
   for (const i of ok) { r -= d.patterns[i].weight ?? 1; if (r < 0) { pick = i; break; } }
@@ -472,17 +481,17 @@ export function resolvePatterns(ctx) {
     // synchronous activation, then restore the live landing position.
     const moving=x.kind==='charge'&&x.goAt!==undefined,live=moving?ctx.l2.body(b.l2):null;
     if(moving)ctx.l2.move(b.l2,x.ox,x.oz);
-    const r = ctx.l2.activate(b.l2, x.ability, { x: x.x, z: x.z,...(x.extentScale!==undefined?{extentScale:x.extentScale}:{}) });
+    const r = ctx.l2.activate(b.l2, x.ability, { x: x.x, z: x.z,...(x.extent!==undefined?{extent:x.extent}:{}) });
     if(moving)ctx.l2.move(b.l2,live.x,live.z);
     results.push({ ...r, pat: x.pat });
     if (x.kind === 'charge' && r.ok) {
-      const len = ctx.content.l2.require('l2ability', x.ability).data.shape.length.value;
+      const len = x.extent?.length??ctx.content.l2.require('l2ability', x.ability).data.shape.length.value;
       // A successful activation is not a hit. Read the exact L2 target hit,
       // not squad loss (which can be reduced or absorbed) or another attack.
       const hit=ctx.l2.hasPendingHit(r.act,ctx.st.forces.body.l2);
       const end=x.oz+x.dz*len, reach=bossReach(ctx,d,b);
       const z=d.move?.approach?Math.max(reach+(hit?0:BOSS_PAT.charge.near),end):end;
-      ctx.l2.move(b.l2,clampX(x.ox+x.dx*len),z);
+      ctx.l2.move(b.l2,x.dashX??clampX(x.ox+x.dx*len),z);
       if(!hit)b.stun=Math.max(b.stun,ctx.st.clock.t+BOSS_PAT.charge.miss);
       ctx.cue({kind:'bossRam',hit,z,...(!hit?{until:b.stun}:{})});
     }
