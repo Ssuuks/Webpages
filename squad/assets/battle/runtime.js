@@ -17,7 +17,8 @@ import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
 
-export const BATTLE_STATE_VERSION = 5;
+// Old active battle snapshots retain legacy field geometry; reject rather than mix rules mid-run.
+export const BATTLE_STATE_VERSION = 6;
 /** Follow-up rounds per tick after C3 (§5 R8, provisional). Remaining follow-ups go to deferred[]. */
 export const FOLLOW_MAX = 4;
 /** Event activations per tick (deferred at R6a + follow-up rounds; §6.13 budget, provisional). */
@@ -97,12 +98,12 @@ function stageShapes(s, content, propNext = 0, gateNext = 0) {
   const rows = [];
   for (const p of s.props.slice(propNext)) {
     const d = defOf(content, p.def, 'bprop');
-    const n = BF.fieldShape(d.halfX, d.halfZ).circles?.length ?? 0;
+    const n = BF.fieldShape(d.halfX, d.halfZ).shapes?.length ?? 0;
     if (n) rows.push({ z: p.z, n, prop: true });
   }
   for (const r of s.rows.slice(gateNext)) for (const c of r.cells) {
     if (!c.shot) continue;
-    const n = BF.gateShape(c).circles?.length ?? 0;
+    const n = BF.gateShape(c).shapes?.length ?? 0;
     if (n) rows.push({ z: r.z, n, prop: false });
   }
   return rows.sort((a,b) => a.z-b.z);
@@ -609,7 +610,7 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z))) cues.push(k);
     for (const f of BE.drainers(ctx)) BF.drainNear(ctx, f.x, f.z, f.reach, f.frac);
     const bossContact = BE.bossUpdate(ctx);
-    const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R), ...(bossContact ? [bossContact] : [])];
+    const contacts = [...BE.detectContacts(ctx), ...BF.detectContacts(ctx), ...(bossContact ? [bossContact] : [])];
     // R5 domain timers and periodic recovery (§7.1: pool -> N, never after a wipe), then queues only (role slots,
     // targets); no resource spent.
     tickMods();

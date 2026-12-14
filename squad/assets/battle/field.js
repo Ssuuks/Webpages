@@ -4,16 +4,18 @@
 // BF owns movement, schedule and contact; L2 owns damage, statuses and zones' effects. Gate arithmetic goes BF -> BS
 // 'gate' (no combat pipeline). No content-ID branches: behaviour comes from typed data.
 import { DT } from '../kernel/contracts.js';
-import { hitHalf, SQUAD_DEPTH, touches, EDGE } from './geometry.js';
-import { rowCircles } from './l2/geometry.js';
+import { EDGE } from './geometry.js';
+import { bodyOverlaps } from './l2/geometry.js';
 import { GATE_DEPTH } from './content.js';
 
 /** t0: segment start time (foe rows with `at`); gates: live shot-changed cells; zones: active floor zones; cross:
  *  divider index -> crossings used; drain: 'row:cell' -> value drained from an add cell (thief, fractional);
  *  opened: prop groups already opened (lucky boxes: the other boxes of the group are gone, dormant ones never spawn). */
 export function createField(t0 = 0) { return { row: 0, propNext: 0, props: [], stage: null, t0, gateNext: 0, gates: [], zoneNext: 0, zones: [], cross: {}, drain: {}, opened: [] }; }
-export const fieldShape = (hx, hz) => { const c = rowCircles(hx, hz, 4); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
-export const gateShape = c => fieldShape(Math.max(0.05, (c.x1 - c.x0) / 2), GATE_DEPTH);
+// Data dimensions: round footprint -> circle; unequal extents -> one AABB (no ID-based routing).
+const boxShape=(hx,hz)=>({shapes:[{x:0,z:0,hx,hz}]});
+export const fieldShape = (hx,hz) => hx===hz?{r:hx}:boxShape(hx,hz);
+export const gateShape = c => boxShape(Math.max(0.05,(c.x1-c.x0)/2),GATE_DEPTH);
 const inRange = (list, z) => (list ?? []).filter(w => z >= w.z0 && z <= w.z1);
 const sumAt = (ctx, point) => ctx.at(point).reduce((s, c) => s + c.v, 0);
 
@@ -191,14 +193,15 @@ export function moveProps(ctx) {
   }
   return payloads;
 }
-/** R4: squad rectangle vs prop footprint (legacy touches): consumed props bite once, persistent ones (contact.every)
+/** R4: shared body geometry with strict contact: consumed props bite once, persistent ones (contact.every)
  *  every `every` s. Floor zones: squad centre inside the rectangle -> the zone source (moved to the squad) bites. */
-export function detectContacts(ctx, R) {
-  const sq = ctx.st.squad, hx = hitHalf(R), hz = SQUAD_DEPTH * R, t = ctx.st.clock.t, out = [];
+export function detectContacts(ctx) {
+  const sq = ctx.st.squad, body=ctx.l2.body(ctx.st.forces.body.l2), t = ctx.st.clock.t, out = [];
   for (const p of ctx.st.field.props) {
     const d = ctx.def(p.def);
     if (p.bit || !d.contact || p.trig || isOpen(d, t)) continue;
-    if (!touches(p.x - sq.x, p.z - sq.z, hx, hz, d.halfX, d.halfZ)) continue;
+    const e=ctx.l2.body(p.l2);
+    if (!e?.alive || !bodyOverlaps(body,e,false)) continue;
     if (d.contact.every === undefined) p.bit = true;
     else if (t + 1e-9 >= p.next) p.next = t + d.contact.every;
     else continue;
