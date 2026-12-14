@@ -81,7 +81,7 @@ function admitEncounter(row, field, speed = false) {
   if (row.attack !== undefined) bounded(row.attack, 0, MAX_MAGNITUDE, field + '.attack');
   if (speed && row.speed !== undefined) bounded(row.speed, 0, MAX_RATE, field + '.speed');
 }
-// Only multi-circle bodies consume L2's shape budget. Foes (including wave/child
+// Explicit part lists consume L2's shape budget. Foes (including wave/child
 // spawns), companions, facilities and event/zone sources use a single radius.
 // Reserve the squad's maximum shape, regardless of starting troop count.
 const SQUAD_SHAPE_RESERVE = 3;
@@ -98,12 +98,12 @@ function stageShapes(s, content, propNext = 0, gateNext = 0) {
   const rows = [];
   for (const p of s.props.slice(propNext)) {
     const d = defOf(content, p.def, 'bprop');
-    const n = BF.fieldShape(d.halfX, d.halfZ).shapes?.length ?? 0;
+    const n = BF.fieldAdmissionCost(d);
     if (n) rows.push({ z: p.z, n, prop: true });
   }
   for (const r of s.rows.slice(gateNext)) for (const c of r.cells) {
     if (!c.shot) continue;
-    const n = BF.gateShape(c).shapes?.length ?? 0;
+    const n = BF.gateAdmissionCost(c);
     if (n) rows.push({ z: r.z, n, prop: false });
   }
   return rows.sort((a,b) => a.z-b.z);
@@ -137,12 +137,13 @@ function admitInitialShapes(s, content, field, z, advancing = false) {
   const n = stageShapes(s,content).filter(r=>r.z<=end+1e-8 && (r.prop || r.z>=z-s.window.back-1e-8)).reduce((a,r)=>a+r.n,0);
   checkShapeCount(n,field);
 }
-function admitArenaShapes(s, content, field, z, fd) {
+function admitArenaShapes(s, content, field, z, fd, boss) {
   // enterArena clears all current field bodies but retains dormant cursors.
   // No further z advance in arena; budget the pending bodies plus the
   // maximum boss phase geometry (including later shape changes).
   const n = stageShapes(s,content,fd.propNext,fd.gateNext).filter(r=>r.z<=z+s.window.ahead+1e-8 && (r.prop || r.z>=z-s.window.back-1e-8)).reduce((a,r)=>a+r.n,0);
-  checkShapeCount(n,field,SQUAD_SHAPE_RESERVE+BOSS_SHAPE_RESERVE);
+  const bossReserve=Math.max(BOSS_SHAPE_RESERVE,boss.bodyParts?.length??0,...boss.phases.map(p=>p.bodyParts?.length??0));
+  checkShapeCount(n,field,SQUAD_SHAPE_RESERVE+bossReserve);
 }
 
 /** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
@@ -804,8 +805,8 @@ function runtime(cfg, content, st0, l20, ports) {
           admitInitialShapes(stage,content,'beginSegment.stage',sq.z,true);
           windowCheck(stage);
         } else {
-          defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true);
-          admitArenaShapes(ctx.stage,content,'enterArena.stage',sq.z,st.field);
+          const boss=defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true);
+          admitArenaShapes(ctx.stage,content,'enterArena.stage',sq.z,st.field,boss);
         }
         st.clock.epoch++;
         dropDeferred();

@@ -614,3 +614,33 @@ test('E04-BP view/cues are frozen, derived, never write back (digest unchanged),
   assert.ok(v.bodies.every(b => b.role !== null));
   assert.throws(() => { v.n = 1; });
 });
+
+test('S9-G5 BR real step: near miss, overlap and large squad corner; same body as L2',()=>{
+  for(const [x,hit] of [[0.70,false],[0.67,true]]){
+    const bt=battle({squad:'bsquad:one',stage:{speed:0,foes:[{z:0,x,def:'bfoe:post'}]}});
+    const contacts=kinds(run(bt,1),'contact').filter(c=>c.owner==='foe'&&c.ok);
+    assert.equal(contacts.length,hit?1:0);
+  }
+  const large=battle({squad:'bsquad:still',stage:{speed:0,foes:[{z:1,x:1.5,def:'bfoe:post'}]}});
+  assert.ok(large.command({kind:'grantTroops',n:90}).ok);
+  assert.equal(kinds(run(large,1),'contact').filter(c=>c.owner==='foe'&&c.ok).length,0);
+  const restored=restore(JSON.parse(JSON.stringify(large.checkpoint())));
+  assert.equal(restored.digest(),large.digest());
+  assert.deepEqual(run(restored,20),run(large,20));
+  assert.equal(restored.digest(),large.digest());
+});
+test('S9-G6 catalog bodyParts: mixed field geometry, debug projection and restore; invalid union rejected',async()=>{
+  const wall=structuredClone(RT_BATTLE.find(d=>d.id==='bprop:wall'));
+  wall.id='bprop:geometry-mixed';
+  wall.data.bodyParts=[{x:-0.8,z:0,r:0.3},{x:0.4,z:0,hx:0.7,hz:0.2}];
+  const content=await contentOf({battle:[wall]});
+  const bt=battle({content,stage:{speed:0,props:[{z:10,x:0,def:wall.id}]}});
+  const p=bt.state().field.props[0];
+  assert.deepEqual(bt.l2view().entity(p.l2).shapes,wall.data.bodyParts);
+  const restored=restore(JSON.parse(JSON.stringify(bt.checkpoint())),undefined,content);
+  assert.equal(restored.digest(),bt.digest());
+  assert.deepEqual(run(restored,20),run(bt,20));
+  assert.equal(restored.digest(),bt.digest());
+  const invalid=structuredClone(wall); invalid.data.bodyParts=[{x:0,z:0,r:1,hx:1,hz:1}];
+  await assert.rejects(contentOf({battle:[invalid]}),CatalogError);
+});

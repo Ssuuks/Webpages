@@ -5,7 +5,7 @@
 // 'gate' (no combat pipeline). No content-ID branches: behaviour comes from typed data.
 import { DT } from '../kernel/contracts.js';
 import { EDGE } from './geometry.js';
-import { bodyOverlaps } from './l2/geometry.js';
+import { bodyOverlaps, rowCircles } from './l2/geometry.js';
 import { GATE_DEPTH } from './content.js';
 
 /** t0: segment start time (foe rows with `at`); gates: live shot-changed cells; zones: active floor zones; cross:
@@ -14,8 +14,16 @@ import { GATE_DEPTH } from './content.js';
 export function createField(t0 = 0) { return { row: 0, propNext: 0, props: [], stage: null, t0, gateNext: 0, gates: [], zoneNext: 0, zones: [], cross: {}, drain: {}, opened: [] }; }
 // Data dimensions: round footprint -> circle; unequal extents -> one AABB (no ID-based routing).
 const boxShape=(hx,hz)=>({shapes:[{x:0,z:0,hx,hz}]});
-export const fieldShape = (hx,hz) => hx===hz?{r:hx}:boxShape(hx,hz);
+export const fieldShape = (hx,hz,parts) => parts ? {shapes:parts} : hx===hz?{r:hx}:boxShape(hx,hz);
 export const gateShape = c => boxShape(Math.max(0.05,(c.x1-c.x0)/2),GATE_DEPTH);
+// Preserve the pre-S9 admission ceiling even when one rectangle replaces four circles.
+// This is a conservative stage density guard, not the number of runtime collision parts.
+function admissionCost(hx,hz,shape) {
+  const old=rowCircles(hx,hz,4).length;
+  return Math.max(old>1?old:0,shape.shapes?.length??0);
+}
+export const fieldAdmissionCost = d => admissionCost(d.halfX,d.halfZ,fieldShape(d.halfX,d.halfZ,d.bodyParts));
+export const gateAdmissionCost = c => admissionCost(Math.max(0.05,(c.x1-c.x0)/2),GATE_DEPTH,gateShape(c));
 const inRange = (list, z) => (list ?? []).filter(w => z >= w.z0 && z <= w.z1);
 const sumAt = (ctx, point) => ctx.at(point).reduce((s, c) => s + c.v, 0);
 
@@ -152,7 +160,7 @@ export function propWindow(ctx) {
     if (row.group !== undefined && fd.opened.includes(row.group)) { fd.propNext++; continue; } // an opened group's dormant boxes never come
     const d = ctx.def(row.def);
     const l2 = ctx.l2.spawn({ label: 'prop', targetMeta: { definitionId: row.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: row.hp ?? d.hp, maxHp: row.hp ?? d.hp, x: row.x, z: row.z,
-      ...fieldShape(d.halfX, d.halfZ), attack: row.attack ?? d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
+      ...fieldShape(d.halfX, d.halfZ, d.bodyParts), attack: row.attack ?? d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
       hittable: (d.hittable ?? true) && !isOpen(d, ctx.st.clock.t), guidance: 'none', abilities: d.contact ? [{ ability: d.contact.ability, auto: false }] : [], reactions: [] });
     const id = ctx.newId();
     ctx.link(l2, { role: 'hazard:' + d.label, def: row.def, kind: 'prop', id });

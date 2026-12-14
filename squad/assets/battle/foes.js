@@ -10,7 +10,7 @@ import { rowCircles, bodyOverlaps } from './l2/geometry.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
 
 export function createFoes() { return { next: 0, active: [], boss: null }; }
-const shapeOfBody = (hx, hz, k) => { const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
+const shapeOfBody = (hx, hz, k, parts) => { if(parts)return {shapes:parts}; const c = rowCircles(hx, hz, k); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
 const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 /** Composed foe.move modifier (multiplies; one reader: BE R4). */
 const moveMul = ctx => finiteProduct(ctx.at('foe.move').map(c => c.v), 10);
@@ -168,7 +168,7 @@ const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ct
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
 export function enterArena(ctx, def, x, z, instance = {}) {
   const d = ctx.def(def);
-  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
+  const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4, d.bodyParts),
     attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
   const id = ctx.newId();
@@ -245,7 +245,7 @@ export function bossUpdate(ctx) {
     admitSwap(a => roleOf.get(a), current, next);
     ctx.l2.setAbilities(b.l2, { abilities: next, reactions: [] }); // S2
     ctx.l2.setDefense(b.l2, ph.defense); // S8
-    ctx.l2.setShape(b.l2, shapeOfBody(d.halfX, ph.depth, 4)); // S1
+    ctx.l2.setShape(b.l2, shapeOfBody(d.halfX, ph.depth, 4, ph.bodyParts)); // S1
     b.slots = Object.fromEntries(ph.slots.map(s => [s.role, s.ability]));
     // A telegraph shows the judgement shape of the ability captured at its start (§6.10): one whose ability the phase
     // removed is cancelled; the others keep their point and resolve. A repeat whose role lost its slot stops.
