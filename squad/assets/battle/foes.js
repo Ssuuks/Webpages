@@ -189,8 +189,8 @@ export function bossDefinition(content, id, extra, king) {
         slots.some(x => x.ability === s.ability)) fail();
     patterns.push(p); slots.push(s);
   }
-  if (base.slots.length + slots.length > 8 || base.patterns.length + patterns.length > 8 ||
-      base.phases.some(ph => ph.slots.length + slots.length > 8)) fail();
+  if (base.patterns.length + patterns.length > 8 ||
+      (king===undefined&&(base.slots.length+slots.length>8||base.phases.some(ph=>ph.slots.length+slots.length>8)))) fail();
   const allSlots = [...base.slots,...slots];
   let d = {...base, patterns:[...base.patterns,...patterns], slots:allSlots,
     phases:base.phases.map(ph=>({...ph,slots:[...ph.slots,...slots]}))};
@@ -205,6 +205,7 @@ export function bossDefinition(content, id, extra, king) {
       ...base.phases[0],below,slots:at(i+1),rate:i===0?1:base.phases[0].rate,moveRate:i===0?1:base.phases[0].moveRate
     }))};
   }
+  if(d.slots.length>8||d.phases.some(ph=>ph.slots.length>8))fail();
   cache.set(key,d);
   return d;
 }
