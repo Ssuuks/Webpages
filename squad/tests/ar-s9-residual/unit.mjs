@@ -538,3 +538,42 @@ test('F05-21 warning summons six live runners exactly once; hit and dodge use di
   assert.deepEqual(restored.checkpoint(),miss.p.checkpoint());
   console.log('F05-21 escort and ram',JSON.stringify({escortIds,hit:hit.ram,miss:miss.ram,hitLosses:hit.losses,missLosses:miss.losses}));
 });
+
+ 
+// S9-B1-FINAL: generated row selection and actual G02 reroll, not catalog-only assertions.
+test('B1 FINAL F03-08 generated consecutive trap rows execute and restore on both lanes',()=>{
+  const pair=l=>l.rows.findIndex((r,i)=>r.kind==='trap'&&r.cells.some(c=>c.op==='mul')&&
+    l.rows[i+1]?.kind==='trap'&&l.rows[i+1].cells.every(c=>c.op==='div'||(c.op==='add'&&c.v>=0)));
+  const lv=findLevel(l=>pair(l)>=0),i=pair(lv),src=lv.rows.slice(i,i+2),p=projected(lv);
+  const rows=src.map(r=>({...p.rows.find(x=>x.z===r.z),z:r.z-src[0].z+20}));
+  for(const lane of [0,1]){
+    const x=(rows[0].cells[lane].x0+rows[0].cells[lane].x1)/2;
+    const b=battle({speed:6,rows},{troops:200});
+    const first=[];
+    for(let t=0;t<1200&&!first.length&&!b.result();t++){b.step({tx:x});first.push(...b.cues().filter(c=>c.kind==='gate'));}
+    assert.equal(first.length,1);assert.equal(first[0].cell,lane);
+    const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+    const second=[];
+    for(let t=0;t<1200&&!second.length&&!b.result();t++){b.step({tx:x});re.step({tx:x});second.push(...b.cues().filter(c=>c.kind==='gate'));assert.deepEqual(re.cues(),b.cues());}
+    assert.equal(second.length,1);assert.equal(second[0].cell,lane);
+    assert.notEqual(first[0].row,second[0].row);
+    assert.deepEqual(re.checkpoint(),b.checkpoint());
+    assert.equal(b.facts().n,second[0].n);
+    console.log('B1 FINAL trap',JSON.stringify({lane,first:first[0],second:second[0]}));
+  }
+});
+test('B1 FINAL F11-02 actual endless offer reroll spends once and rejects stale choice',()=>{
+  const p=makeEndlessProduct({content:C,runId:'s9-final-reroll',screen:newEndless({seed:531,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost'],supply:{revive:true}})});
+  for(let i=0;i<6000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
+  assert.equal(p.facts().phase,'offer');
+  const old=p.offerToken(),before=p.session.mode().policy.endless.bld,t=p.facts().tick;
+  assert.ok(before.rr>0);assert.equal(p.reroll(old),true);
+  const token=p.offerToken(),after=p.session.mode().policy.endless.bld;
+  assert.notEqual(token,old);assert.equal(after.rr,before.rr-1);assert.equal(after.rrn,before.rrn+1);
+  assert.equal(p.choose(0,undefined,old),false);assert.equal(p.reroll(old),false);
+  assert.equal(p.facts().tick,t);
+  const re=makeEndlessProduct({content:C,checkpoint:JSON.parse(JSON.stringify(p.checkpoint()))});
+  assert.equal(re.offerToken(),token);assert.deepEqual(re.session.mode().offer,p.session.mode().offer);
+  assert.equal(re.choose(0,undefined,token),true);assert.equal(p.choose(0,undefined,token),true);
+  assert.deepEqual(re.facts(),p.facts());assert.deepEqual(re.session.mode(),p.session.mode());
+});
