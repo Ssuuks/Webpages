@@ -27,7 +27,7 @@ import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
-import {ENDLESS_SESSION_VERSION} from './battle/endless-session.js';
+import {ENDLESS_SESSION_VERSION,acceptsEndlessCheckpoint} from './battle/endless-session.js';
 import { paintedPortrait } from './settlementart.js';
 import { upgState, heroLimitOf, rescueOf, rescueTarget, migrantsOf, townPop, townStageInfo, townDots, anyDot, RESCUE } from './town.js';
 import { createTownView, rescueLine } from './townview.js';
@@ -564,7 +564,7 @@ const savedRestartCounts=r=>r.v===2?(r.state?.battle?.field?.row??0)>0:restartCo
 const runSource = (r = run) => (r && r.mode === 'endless' ? 'endless' : 'campaign');
 const rngOf = (state) => state?.battle?.rng ?? null;
 function usableRun(a) {
-  return usableSavedRun(a,{sim:SIM,endlessVersion:ENDLESS_SESSION_VERSION});
+  return usableSavedRun(a,{sim:SIM,endlessVersion:ENDLESS_SESSION_VERSION,acceptsEndlessCheckpoint});
 }
 function pendingRun() {
   return usableRun(app.active());
@@ -3402,6 +3402,13 @@ async function resumeOwned() {
       st=campaignScreen(level,campaignOpts(r),{id:r.id,cycle:r.cycle,checkpoint:r.state});
   } catch(error){ console.warn('Run restore rejected',error); }
   if (!st || (endless ? !st.endless : level.attempt !== r.attempt || (r.bare != null && !!level.bare !== !!r.bare) || !!st.endless)) {
+    // A completed endless result is not a disposable in-flight run.
+    // On validation failure retain the active record for recovery, never pay
+    // from unchecked fields or silently drop the earned rewards.
+    if(endless&&terminalSavedRun(r)){
+      toast('끝난 원정 결과를 읽지 못했어요. 보상 기록은 그대로 보관했어요.',5000);
+      renderTitle();return;
+    }
     await act({type:'run.discard',runId:r.id,source:runSource(r)});
     toast('게임이 바뀌어서 하던 판은 처음부터 다시 해요', 3000);
     renderTitle();
