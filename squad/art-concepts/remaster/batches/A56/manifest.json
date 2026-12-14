@@ -20,7 +20,7 @@
   "ap4A01": {
     "date": "2026-12-14",
     "baseCommit": "4c05b292f511f405a7c9a495b921a7feef7838c0",
-    "stage": "USER_REVIEW",
+    "stage": "USER_SELECTED_WEAPON_SOURCE_COMMON_AMMO_REVIEW",
     "scope": "3 body weapons and 7 ammo semantic representative masters/icons, no product binding",
     "weaponResolution": "#375 SMG/Shotgun/Rifle; no standalone marksman or sniper weapon. Existing cure ID/icon excluded.",
     "existingReview": {
@@ -685,8 +685,8 @@
         "weaponMaster": "ICON_FORM_CANDIDATE_USER_REVIEW",
         "version": "v02",
         "kind": "weapon-silhouette-representative-and-icon-candidate",
-        "status": "CANDIDATE_USER_REVIEW",
-        "adoption": "PENDING",
+        "status": "SUPERSEDED_USER_ORIGINAL",
+        "adoption": "NOT_ADOPTED",
         "productApplied": false,
         "referenceOnly": true,
         "source": "ImageGen built-in; generated RGBA original bytes preserved",
@@ -731,7 +731,8 @@
           "size18": "HOLD_PRODUCT_SCALE",
           "notes": "짧고 두꺼운 청색 총 모양; 실물 장비 디테일을 생략한 게임용 픽토그램."
         },
-        "supersedes": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-smg-role-v01.png"
+        "supersedes": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-smg-role-v01.png",
+        "supersededBy": "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-smg-user-original.png"
       },
       {
         "id": "shotgun",
@@ -741,8 +742,8 @@
         "weaponMaster": "ICON_FORM_CANDIDATE_USER_REVIEW",
         "version": "v02",
         "kind": "weapon-silhouette-representative-and-icon-candidate",
-        "status": "CANDIDATE_USER_REVIEW",
-        "adoption": "PENDING",
+        "status": "SUPERSEDED_USER_ORIGINAL",
+        "adoption": "NOT_ADOPTED",
         "productApplied": false,
         "referenceOnly": true,
         "source": "ImageGen built-in; generated RGBA original bytes preserved",
@@ -787,7 +788,8 @@
           "size18": "HOLD_PRODUCT_SCALE",
           "notes": "굵은 전방 실루엣·완만한 개머리판 및 적황색 강조. 실물 장비 디테일 생략; 우측 여백 alpha128 기준 26px."
         },
-        "supersedes": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-shotgun-role-v01.png"
+        "supersedes": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-shotgun-role-v01.png",
+        "supersededBy": "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-shotgun-user-original.png"
       },
       {
         "id": "rifle",
@@ -797,8 +799,8 @@
         "weaponMaster": "ICON_FORM_CANDIDATE_USER_REVIEW",
         "version": "v02",
         "kind": "weapon-silhouette-representative-and-icon-candidate",
-        "status": "CANDIDATE_USER_REVIEW",
-        "adoption": "PENDING",
+        "status": "SUPERSEDED_USER_ORIGINAL",
+        "adoption": "NOT_ADOPTED",
         "productApplied": false,
         "referenceOnly": true,
         "source": "ImageGen built-in; generated RGBA original bytes preserved",
@@ -843,7 +845,8 @@
           "size18": "HOLD_PRODUCT_SCALE",
           "notes": "길고 얇은 직선형 총 모양·녹색 표시. 실물 장비 디테일 생략; 우측 여백 alpha128 기준 43px."
         },
-        "supersedes": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-rifle-role-v01.png"
+        "supersedes": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-rifle-role-v01.png",
+        "supersededBy": "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-rifle-user-original.png"
       },
       {
         "id": "rapid",
@@ -900,13 +903,238 @@
           "notes": "관통탄 계열의 좁고 길쭉한 금빛 판타지 탄 형상과 세 개 속도 표식. 18px에서 선처럼 보여 제품 가독성은 U02."
         },
         "supersedes": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-rapid-symbol-v01.png"
+      },
+      {
+        "id": "smg",
+        "subject": "기관단총",
+        "catalogId": "bweapon:smg",
+        "kind": "weapon-design-source",
+        "status": "USER_SELECTED_REFERENCE",
+        "adoption": "DESIGN_SOURCE_SELECTED",
+        "productApplied": false,
+        "referenceOnly": true,
+        "version": "USER_ORIGINAL",
+        "source": "User-uploaded PNG; unchanged original bytes",
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-smg-user-original.png",
+          "originalFilename": "1000099415.png",
+          "libraryFileId": "libfile_977a7adbab708191bd7d1afd41d48bfe",
+          "driveFileId": "1KENuYPP9DShg2PcfJCJRKmGSv3oHKxc7",
+          "driveUrl": "https://drive.google.com/file/d/1KENuYPP9DShg2PcfJCJRKmGSv3oHKxc7/view?usp=drivesdk",
+          "gitBlobSha": "70d94f2ef97872716c504d6cd9024bc042f9154e",
+          "sha256": "120c41d5e4b395752000cd3a224a21a6b38305f64710a83268d52036956ce4e8",
+          "bytes": 1590410,
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 799730,
+          "partialAlphaPixels": 8957,
+          "opaquePixels": 239889,
+          "bboxAlpha128": [
+            49,
+            128,
+            974,
+            882
+          ],
+          "edgeAlphaMax": 0
+        },
+        "visualReview": {
+          "alpha": "PASS_ACTUAL_RGBA",
+          "sourceMark": "White four-point mark at lower right; preserve in source, U02 technical/product verification pending.",
+          "productReady": false,
+          "notes": "User-requested weapon design reference; replaces V02 simplistic icon candidate as preferred artwork."
+        }
+      },
+      {
+        "id": "shotgun",
+        "subject": "산탄총",
+        "catalogId": "bweapon:shotgun",
+        "kind": "weapon-design-source",
+        "status": "USER_SELECTED_REFERENCE",
+        "adoption": "DESIGN_SOURCE_SELECTED",
+        "productApplied": false,
+        "referenceOnly": true,
+        "version": "USER_ORIGINAL",
+        "source": "User-uploaded PNG; unchanged original bytes",
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-shotgun-user-original.png",
+          "originalFilename": "1000099418.png",
+          "libraryFileId": "libfile_f937e9dc00a48191893c9302c6e21a83",
+          "driveFileId": "1HJSa7Tu9v1YmBO7X8ivytdf8GAo--B3o",
+          "driveUrl": "https://drive.google.com/file/d/1HJSa7Tu9v1YmBO7X8ivytdf8GAo--B3o/view?usp=drivesdk",
+          "gitBlobSha": "5ee5f0aa0b815163a9653a983b9b0e79488768fa",
+          "sha256": "7c03f330050482143a4f16cbae39de38d2eb4ed3e6dd6986d54dbddd5f4edf2c",
+          "bytes": 1577670,
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 805577,
+          "partialAlphaPixels": 7377,
+          "opaquePixels": 235622,
+          "bboxAlpha128": [
+            63,
+            73,
+            962,
+            963
+          ],
+          "edgeAlphaMax": 0
+        },
+        "visualReview": {
+          "alpha": "PASS_ACTUAL_RGBA",
+          "sourceMark": "White four-point mark at lower right; preserve in source, U02 technical/product verification pending.",
+          "productReady": false,
+          "notes": "User-requested weapon design reference; replaces V02 simplistic icon candidate as preferred artwork."
+        }
+      },
+      {
+        "id": "rifle",
+        "subject": "소총",
+        "catalogId": "bweapon:rifle",
+        "kind": "weapon-design-source",
+        "status": "USER_SELECTED_REFERENCE",
+        "adoption": "DESIGN_SOURCE_SELECTED",
+        "productApplied": false,
+        "referenceOnly": true,
+        "version": "USER_ORIGINAL",
+        "source": "User-uploaded PNG; unchanged original bytes",
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-rifle-user-original.png",
+          "originalFilename": "1000099417.png",
+          "libraryFileId": "libfile_902bc1e045a881919d39e76d320a14c6",
+          "driveFileId": "1vUZJtCKi2rCG4HdQ0ai8SciBUHRSwmdH",
+          "driveUrl": "https://drive.google.com/file/d/1vUZJtCKi2rCG4HdQ0ai8SciBUHRSwmdH/view?usp=drivesdk",
+          "gitBlobSha": "2d65c251c406ed098caff212c0daca3b138c0afc",
+          "sha256": "ba7724c2ddfbff55c1d197cdc3cb6c7da87e197acb592726d4e2cae27ec84a0a",
+          "bytes": 1528699,
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 898378,
+          "partialAlphaPixels": 9113,
+          "opaquePixels": 141085,
+          "bboxAlpha128": [
+            50,
+            50,
+            973,
+            985
+          ],
+          "edgeAlphaMax": 2
+        },
+        "visualReview": {
+          "alpha": "PASS_ACTUAL_RGBA",
+          "sourceMark": "White four-point mark at lower right; preserve in source, U02 technical/product verification pending.",
+          "productReady": false,
+          "notes": "User-requested weapon design reference; replaces V02 simplistic icon candidate as preferred artwork."
+        }
+      },
+      {
+        "id": "rapid",
+        "subject": "속사탄",
+        "catalogId": "bmod:ally-ammo-rapid",
+        "kind": "individual-ammo-reference-original",
+        "status": "REFERENCE_ARCHIVED",
+        "adoption": "REFERENCE_ONLY",
+        "productApplied": false,
+        "referenceOnly": true,
+        "version": "USER_ORIGINAL",
+        "source": "User-uploaded PNG; unchanged original bytes",
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-rapid-user-original.png",
+          "originalFilename": "1000099416.png",
+          "libraryFileId": "libfile_db9ac098ca1081919d6c130a4d3b2aeb",
+          "driveFileId": "1TCFZxikDFcW4hDfbgrU2iP60__x1Yr4B",
+          "driveUrl": "https://drive.google.com/file/d/1TCFZxikDFcW4hDfbgrU2iP60__x1Yr4B/view?usp=drivesdk",
+          "gitBlobSha": "2b2d361b9c83025cebcc9b6b23782f2fb23fc4be",
+          "sha256": "418bf4f089ff283d6a04984260323ca5672f4c7dcda18a262e518f74213957ff",
+          "bytes": 1563988,
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 851860,
+          "partialAlphaPixels": 5697,
+          "opaquePixels": 191019,
+          "bboxAlpha128": [
+            127,
+            104,
+            920,
+            953
+          ],
+          "edgeAlphaMax": 2
+        },
+        "visualReview": {
+          "alpha": "PASS_ACTUAL_RGBA",
+          "sourceMark": "White four-point mark at lower right; preserve in source, U02 technical/product verification pending.",
+          "productReady": false,
+          "notes": "Preserved individual ammo artwork alongside common V03. Not selected as HUD icon."
+        }
+      },
+      {
+        "id": "shock",
+        "subject": "전격탄",
+        "catalogId": "bmod:ally-ammo-shock",
+        "kind": "individual-ammo-reference-original",
+        "status": "REFERENCE_ARCHIVED",
+        "adoption": "REFERENCE_ONLY",
+        "productApplied": false,
+        "referenceOnly": true,
+        "version": "USER_ORIGINAL",
+        "source": "User-uploaded PNG; unchanged original bytes",
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-shock-user-original.png",
+          "originalFilename": "1000099419.png",
+          "libraryFileId": "libfile_04c159c9ad5c81918866c4475d329833",
+          "driveFileId": "1T6k5L6o-ufFU1wIGNYIVcG0YwvJJZ-O-",
+          "driveUrl": "https://drive.google.com/file/d/1T6k5L6o-ufFU1wIGNYIVcG0YwvJJZ-O-/view?usp=drivesdk",
+          "gitBlobSha": "4ea6410572c8d73a216fde70ef9c5a87825ae645",
+          "sha256": "b8492e99fd1dc09c68d508aaf4b0f309bd7571117a6451e2d4095d5b348fcfbf",
+          "bytes": 1652230,
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 785655,
+          "partialAlphaPixels": 68151,
+          "opaquePixels": 194770,
+          "bboxAlpha128": [
+            122,
+            95,
+            929,
+            957
+          ],
+          "edgeAlphaMax": 0
+        },
+        "visualReview": {
+          "alpha": "PASS_ACTUAL_RGBA",
+          "sourceMark": "White four-point mark at lower right; preserve in source, U02 technical/product verification pending.",
+          "productReady": false,
+          "notes": "Preserved individual ammo artwork alongside common V03. Not selected as HUD icon."
+        }
       }
     ],
     "delivery": "No existing specific weapon/advanced ammo demand; ART-DELIVERY and runtime registry unchanged.",
-    "next": "User review V02 10 active candidates, then adopt. U02 determines product icon crop, sizing/contrast, legacy icon reuse. No automatic adoption or binding.",
-    "historicalCandidateCount": 4,
-    "totalPreservedCandidates": 14,
-    "weaponMasterForm": "Simplified fictional gun silhouette inventory art and icon, not realistic firearm illustration; no mechanical design.",
+    "next": "Use approved weapon design source for U02 reference; evaluate clean product derivatives; common ammo V03 design direction preferred, visual/product adoption separately. Preserve individual original ammo artwork; no product/registry changes.",
+    "historicalCandidateCount": 7,
+    "totalPreservedCandidates": 19,
+    "weaponMasterForm": "User-selected external artwork (3) preserved unchanged, reference/design originals only; source mark and technical readiness U02. V02 simplistic generated graphics superseded.",
     "historicalWeaponRoleCandidates": 3,
     "userDirectionV02": "2026-12-14: Rapid should be a thin piercing-style ammo form, not stopwatch. All three guns must look like guns rather than role emblems, simplified icon silhouette rather than realism.",
     "commonAmmoV03": {
@@ -1100,7 +1328,26 @@
       "productApplied": false,
       "referenceOnly": true,
       "runtimeAdoption": false,
-      "noReplacement": "V02 assets and status unchanged; common design is alternative candidate, no new assetKey, no adoption, no runtime wiring."
+      "noReplacement": "V02 assets and status unchanged; common design is alternative candidate, no new assetKey, no adoption, no runtime wiring.",
+      "preferredDesignDirection": "Shared blank ammo master + seven glyphs per user direction; independent reference artwork also preserved. UI implementation/adoption remains separate."
+    },
+    "selectedWeaponSourceCount": 3,
+    "archivedUploadedAmmoOriginalCount": 2,
+    "userUploadedOriginals": {
+      "date": "2026-12-14",
+      "userInstruction": "아까 업로드한 총 반영, 원화도 보존.",
+      "weaponDesignSourceSelected": [
+        "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-smg-user-original.png",
+        "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-shotgun-user-original.png",
+        "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-rifle-user-original.png"
+      ],
+      "ammoArtArchived": [
+        "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-rapid-user-original.png",
+        "squad/art-concepts/remaster/batches/A56/ap4-a01/user-originals/ap4-shock-user-original.png"
+      ],
+      "preservation": "Exact original bytes, no crop, rescale, background changes or mark removal. Existing individual ammo original candidates and common V03 source/glyphs retained.",
+      "productApplied": false,
+      "technicalApproval": "HOLD_U02"
     }
   }
 }
