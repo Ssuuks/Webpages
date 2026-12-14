@@ -45,9 +45,8 @@ export function arenaOf(content,s){
   return {kind:'enterArena',boss,dz:BOSS_GAP,hp:s.bossHp,speed:s.params.bossWalk,
     ...(king!==undefined?{kingPatterns:king}:{}),
     ...(extra.length?{extraPatterns:extra}:{}),
-    ...(Object.keys(patternUp).length?{patternUp}:{}),
-    ...(reference>0?{escortHp:Math.max(1,Math.round(BOSS_PAT.charge.hp*.1*dps(reference,0,s.refFire||0)*(s.refMul||1))),
-      ...(s.endless.bld?{lossReference:reference}:{})}:{})};
+    patternUp,
+    ...(reference>0?{escortHp:Math.max(1,Math.round(BOSS_PAT.charge.hp*.1*dps(reference,0,s.refFire||0)*(s.refMul||1)))}:{})};
 }
 
 // The oracle's edge fog is proportional to the current troop count, not a fixed-damage zone.
