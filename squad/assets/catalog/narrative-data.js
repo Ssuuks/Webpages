@@ -6,9 +6,13 @@ const ref=namespace=>({type:'ref',namespace});
 const choice={type:'object',fields:{id:str,text:str,
   points:optional(list({type:'object',fields:{id:ref('mate'),points:integer}})),
   next:optional(ref('narrative-scene'))}};
-const frame={type:'object',fields:{who:str,text:str,options:optional({type:'array',min:1,items:choice})}};
 const condition={type:'condition'};
 const enumOf=values=>({type:'enum',values});
+const assetKey={type:'string',minLength:1,maxLength:160};
+const actor={type:'object',fields:{who:str,slot:enumOf(['left','center','right']),art:assetKey,motion:optional(assetKey)}};
+const visual={type:'object',fields:{background:optional(assetKey),cg:optional(assetKey),
+  actors:optional({type:'array',max:2,items:actor})}};
+const frame={type:'object',fields:{who:str,text:str,options:optional({type:'array',min:1,items:choice}),visual:optional(visual)}};
 export const narrativeContracts={
   schemas:{'narrative-scene':{fields:{
     title:str,trigger:enumOf(['first','card','after','ending','event','followup']),
@@ -19,6 +23,12 @@ export const narrativeContracts={
     if(d.late==='recall'&&!d.recallFrames)fail('recallFrames','REQUIRED','recall variant required');
     for(const frames of [d.frames,d.recallFrames??[]])for(const f of frames){
       if(f.options&&new Set(f.options.map(x=>x.id)).size!==f.options.length)fail('frames','DUPLICATE','choice IDs must be unique per beat');
+      const actors=f.visual?.actors??[];
+      if(f.visual?.cg&&actors.length)fail('frames.visual','INVALID_LAYOUT','CG and actors cannot share a frame');
+      if(new Set(actors.map(a=>a.slot)).size!==actors.length||new Set(actors.map(a=>a.who)).size!==actors.length)
+        fail('frames.visual.actors','DUPLICATE','actor slots and identities must be unique');
+      if(actors.length===2&&actors.some(a=>a.slot==='center'))
+        fail('frames.visual.actors','INVALID_LAYOUT','two actors require left and right');
       for(const o of f.options??[])if(o.next&&get(o.next)?.trigger!=='followup')fail('frames','INVALID_TARGET','choice continuation must target a followup scene');
     }
   }}},

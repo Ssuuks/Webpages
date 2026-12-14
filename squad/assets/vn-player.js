@@ -1,0 +1,102 @@
+// Shared VN presentation. The caller owns commands, persistence and asset visibility.
+export function mountVN(root, {read, send, resolve, name, onExit, lowMotion = () => false}) {
+  root.classList.add('vn');
+  root.innerHTML = `<div class="vn-stage" aria-hidden="true"></div>
+    <section class="vn-panel" aria-label="이야기"><header><small class="vn-tag"></small><button type="button" data-vn="skip">건너뛰기</button></header>
+    <strong class="vn-who"></strong><p class="vn-text" aria-live="polite"></p><div class="vn-options"></div>
+    <footer><p class="vn-status" role="status"></p><button type="button" data-vn="exit">나가기</button><button type="button" data-vn="next">다음</button></footer></section>`;
+  const $ = s => root.querySelector(s);
+  const stage=$('.vn-stage'), options=$('.vn-options'), status=$('.vn-status'), next=$('[data-vn=next]'), skip=$('[data-vn=skip]');
+  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let pending=false, destroyed=false, visualKey=null;
+  const safeName = id => id==='narr' ? '' : name(id) || '';
+  function picture(className, key, motionKey) {
+    const src = key && resolve(key);
+    if (!src) return;
+    const img = document.createElement('img');
+    img.alt=''; img.className=className; img.decoding='async';
+    const motion = !media.matches && !lowMotion() && !document.hidden && motionKey && resolve(motionKey);
+    img.onerror=()=>{
+      if(motion && img.getAttribute('src')===motion){img.src=src;return;}
+      img.remove();
+    };
+    img.src=motion || src;
+    stage.append(img);
+    return img;
+  }
+  function renderVisual(frame) {
+    const v=frame?.visual, code=JSON.stringify([v,media.matches,!!lowMotion(),document.hidden]);
+    if(code!==visualKey){
+      stage.replaceChildren();
+      visualKey=code;
+      const bg=v?.background, cg=v?.cg;
+      picture('vn-bg',bg);
+      if(cg) picture('vn-cg',cg);
+      else {
+        let motionUsed=false;
+        for(const a of v?.actors??[]){
+          const motion=!motionUsed && a.motion;
+          const img=picture('vn-actor vn-'+a.slot,a.art,motion);
+          if(img){ img.dataset.actor=a.who; motionUsed ||= !!motion; }
+        }
+      }
+    }
+    for(const img of stage.querySelectorAll('[data-actor]')){
+      img.classList.toggle('vn-speaking',img.dataset.actor===frame?.who);
+      img.classList.toggle('vn-listening',!!safeName(frame?.who)&&img.dataset.actor!==frame?.who);
+    }
+  }
+  function render() {
+    const a=read(), frame=a?.frame;
+    renderVisual(frame);
+    $('.vn-tag').textContent=a ? `${a.title} · ${Math.min(a.cursor+1,a.length)}/${a.length}` : '장면 끝';
+    $('.vn-who').textContent=safeName(frame?.who);
+    $('.vn-text').textContent=frame?.text??(a?'이야기를 다 읽었어요.':'장면 선택으로 돌아갈 수 있어요.');
+    const choices=frame?.options??[], answered=a?.recordedChoice;
+    options.replaceChildren();
+    for(const o of choices){
+      const b=document.createElement('button');b.type='button';
+      b.textContent=o.text+(o.id===answered?' (기록된 선택)':'');
+      b.disabled=pending||a.replay||!!answered;b.dataset.option=o.id;
+      options.append(b);
+    }
+    next.hidden=!a || !!(choices.length && !answered);
+    next.disabled=pending;
+    next.textContent=frame?'다음':'닫기';
+    skip.hidden=!a || a.replay;
+    skip.disabled=pending;
+    $('[data-vn=exit]').disabled=pending;
+  }
+  async function command(type, extra={}) {
+    const a=read();
+    if(!a||pending||destroyed)return;
+    pending=true;status.textContent='';render();
+    try{
+      const r=await send({type,id:a.occurrenceId,sessionId:a.sessionId,cursor:a.cursor,...extra});
+      if(!destroyed && !r?.ok) status.textContent='진행하지 못했어요. 다시 시도해 주세요.';
+    }catch{
+      if(!destroyed) status.textContent='진행하지 못했어요. 다시 시도해 주세요.';
+    }finally{
+      if(!destroyed){
+        pending=false;render();
+        if(!read()) $('[data-vn=exit]').focus();
+        else if(!next.hidden) next.focus();
+        else options.querySelector('button:not(:disabled)')?.focus();
+      }
+    }
+  }
+  function click(e){
+    const b=e.target.closest('button');
+    if(!b||b.disabled||pending)return;
+    const a=read();
+    if(b.dataset.vn==='exit') onExit();
+    else if(b.dataset.vn==='skip') command('skip-scene');
+    else if(b.dataset.vn==='next' && !next.hidden) command(a?.frame?'advance-scene':'complete-scene');
+    else if(b.dataset.option) command('choose-scene',{option:b.dataset.option});
+  }
+  root.addEventListener('click',click);
+  media.addEventListener?.('change',render);
+  document.addEventListener('visibilitychange',render);
+  render();
+  return {render,destroy(){destroyed=true;root.removeEventListener('click',click);media.removeEventListener?.('change',render);document.removeEventListener('visibilitychange',render);root.classList.remove('vn');root.replaceChildren();}};
+}
