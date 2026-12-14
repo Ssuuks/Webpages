@@ -585,3 +585,21 @@ test('B1 FINAL F11-02 actual endless offer reroll spends once and rejects stale 
   assert.deepEqual(re.checkpoint().battle,p.checkpoint().battle);
   assert.deepEqual(re.session.mode().ledger,p.session.mode().ledger);
 });
+
+test('B1 FINAL F01-03 slam permits exit and prevents re-entry until judgement',()=>{
+  const b=battle({}, {troops:20});
+  ok(b.command({kind:'enterArena',boss:'bboss:desert',x:0,dz:10,speed:.01,hp:100000}));
+  let warn=null;
+  for(let i=0;i<480&&!warn&&!b.result();i++){b.step({tx:0});warn=b.view().telegraphs.find(t=>t.source==='boss'&&t.role==='slam');}
+  assert.ok(warn);
+  const n=b.facts().n;
+  run(b,40,{tx:4.4});
+  assert.ok(b.view().squad.x>2);
+  const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  const ticks=Math.ceil((warn.judgeAt-b.view().t)*60);
+  const losses=[];
+  for(let i=0;i<ticks;i++){b.step({tx:0});re.step({tx:0});losses.push(...b.cues().filter(c=>c.kind==='loss'&&c.cause==='boss'));}
+  assert.equal(losses.length,0);assert.equal(b.facts().n,n);
+  assert.ok(b.view().squad.x>0.5,'cannot move back into warned line');
+  assert.deepEqual(re.checkpoint(),b.checkpoint());
+});
