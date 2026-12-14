@@ -21,7 +21,7 @@ import { legacyView } from './app/game.js';
 import { sceneNow } from './app/commands.js';
 import { PATCH } from './patch.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
-import {createCampaignSession,restoreCampaignSession} from './battle/campaign-session.js';
+import {createCampaignSession,restoreCampaignSession,canResumeCampaignVersion} from './battle/campaign-session.js';
 import {campaignBotInput,newCampaignDisplay,syncCampaignView} from './battle/campaign-view.js';
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
@@ -559,6 +559,21 @@ function savedRunDisplay(r) {
   return {squad:{z:x?.squad?.z??0,n:x?.squad?.n??0},arenaZ:x?.field?.stage?.arenaZ??x?.config?.stage?.arenaZ??1,boss:x?.foes?.boss,endless:r.state?.mode?.policy?.endless};
 }
 const terminalSavedRun=r=>['won','lost'].includes(r?.state?.battle?.clock?.phase);
+const campaignNeedsRestart=r=>r?.v===2&&r.mode!=='endless'&&
+  ['run','arena'].includes(r.state?.battle?.clock?.phase)&&!canResumeCampaignVersion(r.state);
+function offerCampaignRestart(r, next) {
+  if (app.readOnly) { offerTakeover(); return; }
+  notice('이 판은 처음부터 다시 해야 해요', '전투 규칙이 바뀌었어요. 이 판만 다시 시작하고 이전에 모은 재화와 성장·진척은 그대로예요.', [
+    {label:'처음부터 다시', primary:true, fn:()=>withRunSettlement(async()=>{
+      if(pendingRun()?.id!==r.id){renderTitle();return;}
+      const got=await act({type:'run.discard',runId:r.id,source:'campaign'});
+      if(!got.ok){ if(app.readOnly)offerTakeover(); else toast(storageText(got.code),3000); return;}
+      renderTitle();
+      next();
+    })},
+    {label:'취소'},
+  ]);
+}
 const savedRestartCounts=r=>r.v===2?(r.state?.battle?.field?.row??0)>0:restartCounts(r.state);
 /* 이어 할 판 = 앱 서비스의 active 슬롯(battle)에 확정된 기록. 규칙이 바뀐 기록은 이어 하지 않는다(출격 · 이어하기 때 run.discard로 비운다) */
 const runSource = (r = run) => (r && r.mode === 'endless' ? 'endless' : 'campaign');
@@ -613,11 +628,12 @@ function renderTitle() {
   const r = pendingRun();
   $('resumeCard').hidden = !r;
   $('resumeConfirm').hidden = true;
-  $('resumeDrop').hidden = terminalSavedRun(r);
-  $('resumeGo').textContent = terminalSavedRun(r) ? '결과 보기' : '이어서 하기';
+  const needsRestart = campaignNeedsRestart(r);
+  $('resumeDrop').hidden = terminalSavedRun(r) || needsRestart;
+  $('resumeGo').textContent = terminalSavedRun(r) ? '결과 보기' : needsRestart ? '처음부터 다시' : '이어서 하기';
   if (r) {
     const st = savedRunDisplay(r);
-    const where = terminalSavedRun(r) ? '결과 확정 · 정산 대기' : st.endless && st.endless.offer ? '카드 고르는 중' : st.boss ? '보스전' : `보스까지 ${Math.round(progress(st) * 100)}%`;
+    const where = terminalSavedRun(r) ? '결과 확정 · 정산 대기' : needsRestart ? '전투 규칙 변경 · 재시작 필요' : st.endless && st.endless.offer ? '카드 고르는 중' : st.boss ? '보스전' : `보스까지 ${Math.round(progress(st) * 100)}%`;
     $('resumeInfo').textContent = `${runName(r)} · ${fmtN(st.squad.n)}명 · ${where} · ${ago(r.at)} 저장`;
     // 첫 게이트를 지난 판만 진 판으로 센다(무한모드는 진 판이 없다 — 모은 코인을 받고 끝난다)
     $('resumeConfirm').querySelector('.warn').textContent = r.mode === 'endless' ? '이 판을 여기서 끝낼까요? 모은 코인을 받고, 최고 기록·플레이 기록에도 남아요.'
@@ -1548,6 +1564,7 @@ function tryStart(L, opts = {}) {
   const afterCard = Object.assign(()=>tryStart(L,{...opts,sceneRoute:true}),{sceneCard:{cycle:cyc,L}});
   if (!opts.quick && !opts.sceneRoute && story.playCard(cyc, L, afterCard)) return;   // 이야기: 그 레벨 카드 앞 장면(2회차 프롤로그 · 경기장 앞)
   if (!r) { startLevel(L, opts); return; }
+  if (campaignNeedsRestart(r)) { offerCampaignRestart(r,()=>startLevel(L,opts)); return; }
   if (r.mode === 'endless') {
     notice('하던 무한모드 판이 있어요', `${runName(r)}에서 멈춘 판을 끝내고 ${lvName(L, cyc)}${eul(L)} 시작할까요? 지금까지 모은 코인은 받아요.`, [
       { label: '끝내고 시작', primary: true, fn: () => withRunSettlement(async()=>{if(await abandonRun(r))startLevel(L,opts);}) },
@@ -2235,6 +2252,7 @@ function tryEndless() {
   if (modalOpen() || !endlessOpen()) return;
   const r = pendingRun();
   if (!r) { startEndless(); return; }
+  if (campaignNeedsRestart(r)) { offerCampaignRestart(r,()=>startEndless()); return; }
   if (terminalSavedRun(r)) { resumeRun(); return; }
   if (r.mode === 'endless') {
     notice('하던 무한모드 판이 있어요', `${runName(r)}부터 이어서 할까요? 새로 시작하면 하던 판은 끝나고 모은 코인을 받아요.`, [
@@ -3385,6 +3403,8 @@ function saveRunNow(terminal=false) {
 }
 function resumeRun() {
   if(modalOpen())return;
+  const r=pendingRun();
+  if(campaignNeedsRestart(r)){offerCampaignRestart(r,()=>tryStart(r.L,{cycle:r.cycle||1}));return;}
   withRunSettlement(resumeOwned);
 }
 async function resumeOwned() {

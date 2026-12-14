@@ -52,7 +52,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
     const base=pending??mode;
     const ledger=recordEndlessBoss(base.ledger,{...policy.bossTerms(copy(base),live),runId,seed:cfg.seed,segment:base.segment,def:f.def});
     if(policy.afterBoss){
-      const plan=policy.afterBoss({...copy(base),ledger:copy(ledger)},live,b.view(),b.activeModifiers());
+      const plan=policy.afterBoss({...copy(base),ledger:copy(ledger)},live,b.view(),b.activeModifiers(),f);
       if(!valid(plan.next)||!Array.isArray(plan.commands)||plan.next.segment<mode.segment||plan.next.segment>mode.segment+1||
           (plan.next.offer&&!validOffer(plan.next.offer,mode.segment)))throw new TypeError('Invalid endless boss plan');
       pending= {...plan.next,ledger:plan.bossCredit?creditEndlessBoss(ledger,base.segment,plan.bossCredit):ledger};

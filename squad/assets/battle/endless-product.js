@@ -138,14 +138,16 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire}) {
   }
   const policy={
     bossTerms:m=>{const s=scratch(m),i=segInfo(m.segment);return {grade:i.tag,coin:segCoins(m.segment),parts:CALL.egg,eggChance:eggP(s)};},
-    afterBoss(m,_,view,mods){
+    afterBoss(m,_,view,mods,down){
       const s=scratch(m,view);
       if(s.endless.bld)for(const [id,lv] of Object.entries(view.activity.down)){
         const k=tail(id), down=s.endless.bld.down;
         if(!down.some(x=>x.k===k))down.push({k,lv});
       }
       const oldStart=arenaTick??view.tick;
-      const boss={...view.boss,t:Math.max(0,(view.tick-oldStart)/60),r:view.boss?.depth??1};
+      // L2 has removed the boss by the time the mode sees the projection.
+      // The death fact retains the authoritative point for persistent offer cues.
+      const boss={...view.boss,x:down.x,z:down.z,t:Math.max(0,(view.tick-oldStart)/60),r:view.boss?.depth??1};
       s.boss=boss;
       if(arenaN!==null){s.endless.an0=arenaN;s.endless.al0=arenaLost;s.stats.cur={lost:Math.max(0,s.stats.lost-arenaLost),gate:0,nb:arenaN};}
       finishEndlessModePolicy(s,boss);
