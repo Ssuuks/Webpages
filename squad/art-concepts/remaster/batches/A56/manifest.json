@@ -20,7 +20,7 @@
   "ap4A01": {
     "date": "2026-12-14",
     "baseCommit": "4c05b292f511f405a7c9a495b921a7feef7838c0",
-    "stage": "USER_REVIEW_PARTIAL_HOLD",
+    "stage": "USER_REVIEW",
     "scope": "3 body weapons and 7 ammo semantic representative masters/icons, no product binding",
     "weaponResolution": "#375 SMG/Shotgun/Rifle; no standalone marksman or sniper weapon. Existing cure ID/icon excluded.",
     "existingReview": {
@@ -28,14 +28,14 @@
       "legacy": "No standalone high-resolution weapon/ammo candidate found in legacy inventory. Existing 9x9 fx_pierce/burst/rapid/frost/shock/acid are current semantic UI fallbacks; fx_cure obsolete for execute; no change."
     },
     "candidateCount": 10,
-    "weaponMastersPrepared": 0,
+    "weaponMastersPrepared": 3,
     "ammoCandidatesPrepared": 7,
-    "weaponRoleCandidatesPrepared": 3,
+    "weaponRoleCandidatesPrepared": 0,
     "referenceOnly": true,
     "runtimeAdoption": false,
     "productApplied": false,
-    "quality": "All original 1254x1254 RGBA, alpha 0..255, alpha128 bounding box wholly inside canvas, edge alpha max 0..1; light/dark compositing verified. 72px/36px/18px preview, 18px and small-screen differentiation of pierce/shock/execute limited. No product size/crop spec.",
-    "generationLimit": "ImageGen blocked direct gun images (3) and rapid cartridge cluster; alternative abstract roles and speed icon only. No attempt to circumvent. Weapon representative master 3 HOLD; user adoption not asserted. Frost V01 same silhouette, execute V01 nontransparent background, both rejected; local originals retained, not GitHub candidates.",
+    "quality": "10 active original 1254x1254 RGBA alpha 0..255, alpha128 bbox within canvas, edge max 0..1. V02 new 4 images edge max 0. 72/36/18 preview, rapid extremely thin at 18px; pierce/shock/execute similarity at small scale. U02 recheck product crop/readability.",
+    "generationLimit": "V01 direct detailed gun images and multi-cartridge rapid generation blocked; historical symbolic alternatives superseded after user requested a materially simpler game silhouette and slender fantasy dart, 4 V02 generation successes. No realistic construction detail. Frost V01 and execute V01 rejected during initial visual review, not GitHub candidates.",
     "sourceRefs": [
       "squad/assets/catalog/battle-allies.js",
       "squad/assets/roster.js",
@@ -49,14 +49,32 @@
         "blob": "2f9c4a089709978d108ebc805fa151ce8dccecb6",
         "driveFileId": "1oIUMCoVAnExN5S9jErju3x76CM6u_603",
         "driveUrl": "https://drive.google.com/file/d/1oIUMCoVAnExN5S9jErju3x76CM6u_603/view?usp=drivesdk",
-        "kind": "review sheet only (not atlas)"
+        "kind": "review sheet only (not atlas)",
+        "status": "HISTORICAL_V01"
       },
       {
         "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/comparison-dark.png",
         "blob": "21e94ec48849fdc3bae3801a9fb1c2b4fdd97595",
         "driveFileId": "1e_9-CBiEdfHMvq9qW6LhyJVj_RtLaGl-",
         "driveUrl": "https://drive.google.com/file/d/1e_9-CBiEdfHMvq9qW6LhyJVj_RtLaGl-/view?usp=drivesdk",
-        "kind": "review sheet only (not atlas)"
+        "kind": "review sheet only (not atlas)",
+        "status": "HISTORICAL_V01"
+      },
+      {
+        "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/comparison-light-v02.png",
+        "blob": "2720958d6ed763de82c8942e039c9225fae2d2b6",
+        "driveFileId": "1N7sWj70YKcgYvwg23IX2HExd8jBu3GOD",
+        "driveUrl": "https://drive.google.com/file/d/1N7sWj70YKcgYvwg23IX2HExd8jBu3GOD/view?usp=drivesdk",
+        "kind": "review sheet only (not atlas)",
+        "status": "CURRENT_V02"
+      },
+      {
+        "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/comparison-dark-v02.png",
+        "blob": "baee87f32138230bdf227f19120df921c9811a92",
+        "driveFileId": "127ILLsmWT2VwmlRFMdcMzgJWrNWP4tTX",
+        "driveUrl": "https://drive.google.com/file/d/127ILLsmWT2VwmlRFMdcMzgJWrNWP4tTX/view?usp=drivesdk",
+        "kind": "review sheet only (not atlas)",
+        "status": "CURRENT_V02"
       }
     ],
     "candidates": [
@@ -65,11 +83,11 @@
         "subject": "기관단총",
         "catalogId": "bweapon:smg",
         "rosterKey": "rifle",
-        "weaponMaster": "HOLD_GENERATION_BLOCKED",
+        "weaponMaster": "HISTORICAL_HOLD",
         "version": "v01",
         "kind": "abstract-role-icon-candidate",
-        "status": "CANDIDATE_USER_REVIEW",
-        "adoption": "PENDING",
+        "status": "SUPERSEDED_USER_DIRECTION",
+        "adoption": "NOT_ADOPTED",
         "productApplied": false,
         "referenceOnly": true,
         "source": "ImageGen built-in; generated RGBA original bytes preserved",
@@ -118,18 +136,19 @@
           "size36": "REVIEW_READABILITY",
           "size18": "HOLD_PRODUCT_SCALE",
           "notes": "3연 청색 chevron; 계급장으로 오해 가능, 총기 원화 대체 불가."
-        }
+        },
+        "supersededBy": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-smg-icon-v02.png"
       },
       {
         "id": "shotgun",
         "subject": "산탄총",
         "catalogId": "bweapon:shotgun",
         "rosterKey": "shotgun",
-        "weaponMaster": "HOLD_GENERATION_BLOCKED",
+        "weaponMaster": "HISTORICAL_HOLD",
         "version": "v01",
         "kind": "abstract-role-icon-candidate",
-        "status": "CANDIDATE_USER_REVIEW",
-        "adoption": "PENDING",
+        "status": "SUPERSEDED_USER_DIRECTION",
+        "adoption": "NOT_ADOPTED",
         "productApplied": false,
         "referenceOnly": true,
         "source": "ImageGen built-in; generated RGBA original bytes preserved",
@@ -178,18 +197,19 @@
           "size36": "REVIEW_READABILITY",
           "size18": "HOLD_PRODUCT_SCALE",
           "notes": "넓게 펼쳐진 3방향 주황 화살; 총기 원화 대체 불가."
-        }
+        },
+        "supersededBy": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-shotgun-icon-v02.png"
       },
       {
         "id": "rifle",
         "subject": "소총",
         "catalogId": "bweapon:rifle",
         "rosterKey": "marksman",
-        "weaponMaster": "HOLD_GENERATION_BLOCKED",
+        "weaponMaster": "HISTORICAL_HOLD",
         "version": "v01",
         "kind": "abstract-role-icon-candidate",
-        "status": "CANDIDATE_USER_REVIEW",
-        "adoption": "PENDING",
+        "status": "SUPERSEDED_USER_DIRECTION",
+        "adoption": "NOT_ADOPTED",
         "productApplied": false,
         "referenceOnly": true,
         "source": "ImageGen built-in; generated RGBA original bytes preserved",
@@ -238,7 +258,8 @@
           "size36": "REVIEW_READABILITY",
           "size18": "HOLD_PRODUCT_SCALE",
           "notes": "올리브색 링과 직선 화살; 총기 원화 대체 불가."
-        }
+        },
+        "supersededBy": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-rifle-icon-v02.png"
       },
       {
         "id": "pierce",
@@ -363,8 +384,8 @@
         "conceptKey": "ammo:rapid",
         "version": "v01",
         "kind": "ammo-representative-and-icon-candidate",
-        "status": "CANDIDATE_USER_REVIEW",
-        "adoption": "PENDING",
+        "status": "SUPERSEDED_USER_DIRECTION",
+        "adoption": "NOT_ADOPTED",
         "productApplied": false,
         "referenceOnly": true,
         "source": "ImageGen built-in; generated RGBA original bytes preserved",
@@ -413,7 +434,8 @@
           "size36": "REVIEW_READABILITY",
           "size18": "HOLD_PRODUCT_SCALE",
           "notes": "속도계와 전진 chevron; 물리 탄약 형태 대신 기능 상징."
-        }
+        },
+        "supersededBy": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-rapid-v02.png"
       },
       {
         "id": "frost",
@@ -654,9 +676,238 @@
           "size18": "HOLD_PRODUCT_SCALE",
           "notes": "보라 공허와 갈라지는 세 조각; 치료 표현 없음. V01은 배경 알파 불합격."
         }
+      },
+      {
+        "id": "smg",
+        "subject": "기관단총",
+        "catalogId": "bweapon:smg",
+        "rosterKey": "rifle",
+        "weaponMaster": "ICON_FORM_CANDIDATE_USER_REVIEW",
+        "version": "v02",
+        "kind": "weapon-silhouette-representative-and-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material and graphic style"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-smg-icon-v02.png",
+          "filename": "ap4-smg-icon-v02.png",
+          "bytes": 742464,
+          "sha256": "26c4ef63aafbfcd79fd1bc856f0b9af2dd4445b06df573a528c1dd43795c1671",
+          "gitBlobSha": "cf1ebf02e13b536b01d8b508c26987969620d403",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1164043,
+          "partialAlphaPixels": 407650,
+          "opaquePixels": 823,
+          "bboxAlpha128": [
+            155,
+            209,
+            1160,
+            1089
+          ],
+          "edgeAlphaMax": 0,
+          "driveFileId": "1NcJmdBoWPE3GlbaonaEWKKItKCpx75U5",
+          "driveUrl": "https://drive.google.com/file/d/1NcJmdBoWPE3GlbaonaEWKKItKCpx75U5/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "짧고 두꺼운 청색 총 모양; 실물 장비 디테일을 생략한 게임용 픽토그램."
+        },
+        "supersedes": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-smg-role-v01.png"
+      },
+      {
+        "id": "shotgun",
+        "subject": "산탄총",
+        "catalogId": "bweapon:shotgun",
+        "rosterKey": "shotgun",
+        "weaponMaster": "ICON_FORM_CANDIDATE_USER_REVIEW",
+        "version": "v02",
+        "kind": "weapon-silhouette-representative-and-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material and graphic style"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-shotgun-icon-v02.png",
+          "filename": "ap4-shotgun-icon-v02.png",
+          "bytes": 657850,
+          "sha256": "98583eb0c03ae06767a4e45f01ee076374aae2bd817723e156e630501b3ac709",
+          "gitBlobSha": "d61b14177337c0587ac3fe9a76f3956dd0d59961",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1217485,
+          "partialAlphaPixels": 353807,
+          "opaquePixels": 1224,
+          "bboxAlpha128": [
+            58,
+            165,
+            1228,
+            1134
+          ],
+          "edgeAlphaMax": 0,
+          "driveFileId": "1kg4q9DyxSxADBKAMFvCHBcudP4lZjjTP",
+          "driveUrl": "https://drive.google.com/file/d/1kg4q9DyxSxADBKAMFvCHBcudP4lZjjTP/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "굵은 전방 실루엣·완만한 개머리판 및 적황색 강조. 실물 장비 디테일 생략; 우측 여백 alpha128 기준 26px."
+        },
+        "supersedes": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-shotgun-role-v01.png"
+      },
+      {
+        "id": "rifle",
+        "subject": "소총",
+        "catalogId": "bweapon:rifle",
+        "rosterKey": "marksman",
+        "weaponMaster": "ICON_FORM_CANDIDATE_USER_REVIEW",
+        "version": "v02",
+        "kind": "weapon-silhouette-representative-and-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material and graphic style"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-rifle-icon-v02.png",
+          "filename": "ap4-rifle-icon-v02.png",
+          "bytes": 437197,
+          "sha256": "60fca59e3edb6ab8c1e54723a30d0220d78084cd2cb00ae891f99829f953dfc1",
+          "gitBlobSha": "4ec81d886fbe955f2128bc626963c23fbb2dabb5",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1373563,
+          "partialAlphaPixels": 197905,
+          "opaquePixels": 1048,
+          "bboxAlpha128": [
+            66,
+            155,
+            1211,
+            1157
+          ],
+          "edgeAlphaMax": 0,
+          "driveFileId": "1k52nmXXeiBXoQf2QbT63xt6Zx2zHW1Sn",
+          "driveUrl": "https://drive.google.com/file/d/1k52nmXXeiBXoQf2QbT63xt6Zx2zHW1Sn/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "길고 얇은 직선형 총 모양·녹색 표시. 실물 장비 디테일 생략; 우측 여백 alpha128 기준 43px."
+        },
+        "supersedes": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-rifle-role-v01.png"
+      },
+      {
+        "id": "rapid",
+        "subject": "속사탄",
+        "catalogId": "bmod:ally-ammo-rapid",
+        "ammoKey": "rapid",
+        "conceptKey": "ammo:rapid",
+        "version": "v02",
+        "kind": "ammo-representative-and-icon-candidate",
+        "status": "CANDIDATE_USER_REVIEW",
+        "adoption": "PENDING",
+        "productApplied": false,
+        "referenceOnly": true,
+        "source": "ImageGen built-in; generated RGBA original bytes preserved",
+        "references": [
+          {
+            "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-pierce-v01.png",
+            "blob": "8fdc010780ea47e2ea24672846f0c16c2974f469",
+            "role": "material and graphic style"
+          }
+        ],
+        "file": {
+          "path": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-rapid-v02.png",
+          "filename": "ap4-rapid-v02.png",
+          "bytes": 316105,
+          "sha256": "a11e4900e4a5ec31d797159fea7cfe2da4fce2d220196e37c384de088d0bf3a9",
+          "gitBlobSha": "cf245054bb24e744f9b49647a5f21511372bafd2",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 255,
+          "transparentPixels": 1471399,
+          "partialAlphaPixels": 100494,
+          "opaquePixels": 623,
+          "bboxAlpha128": [
+            209,
+            113,
+            1145,
+            1147
+          ],
+          "edgeAlphaMax": 0,
+          "driveFileId": "1fsH01vjQXSQFH2oVEn6axloAHKq6M329",
+          "driveUrl": "https://drive.google.com/file/d/1fsH01vjQXSQFH2oVEn6axloAHKq6M329/view?usp=drivesdk"
+        },
+        "visualReview": {
+          "brightDark": "PASS",
+          "alpha": "PASS",
+          "size72": "PASS_CONCEPT",
+          "size36": "REVIEW_READABILITY",
+          "size18": "HOLD_PRODUCT_SCALE",
+          "notes": "관통탄 계열의 좁고 길쭉한 금빛 판타지 탄 형상과 세 개 속도 표식. 18px에서 선처럼 보여 제품 가독성은 U02."
+        },
+        "supersedes": "squad/art-concepts/remaster/batches/A56/ap4-a01/ap4-rapid-symbol-v01.png"
       }
     ],
     "delivery": "No existing specific weapon/advanced ammo demand; ART-DELIVERY and runtime registry unchanged.",
-    "next": "User reviews candidates; actual 3 weapon masters HOLD. U02 determines production icon crop, sizing/contrast, existing icon reuse and qualification."
+    "next": "User review V02 10 active candidates, then adopt. U02 determines product icon crop, sizing/contrast, legacy icon reuse. No automatic adoption or binding.",
+    "historicalCandidateCount": 4,
+    "totalPreservedCandidates": 14,
+    "weaponMasterForm": "Simplified fictional gun silhouette inventory art and icon, not realistic firearm illustration; no mechanical design.",
+    "historicalWeaponRoleCandidates": 3,
+    "userDirectionV02": "2026-12-14: Rapid should be a thin piercing-style ammo form, not stopwatch. All three guns must look like guns rather than role emblems, simplified icon silhouette rather than realism."
   }
 }
