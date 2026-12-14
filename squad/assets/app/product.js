@@ -12,11 +12,11 @@ import {createTelemetry} from '../domain/telemetry.js';
 
 /** Screen admission for the persisted active battle. The caller supplies
  * the engine's versions: this port does not own or import battle rules. */
-export function usableSavedRun(a,{sim,endlessVersion}){
+export function usableSavedRun(a,{sim,endlessVersion,acceptsEndlessCheckpoint=cp=>cp?.v===endlessVersion}){
   const r=a?.kind==='battle'?a.payload:null;
   if(!r||r.id!==a.runId||r.sim!==sim)return null;
   return (r.mode==='endless'
-    ? r.v===3&&a.source==='endless'&&r.state?.v===endlessVersion
+    ? r.v===3&&a.source==='endless'&&acceptsEndlessCheckpoint(r.state)
     : r.v===2&&a.source==='campaign')?r:null;
 }
 
