@@ -22,6 +22,7 @@ import { hash } from './kernel/hash.js';
 import { rand, randomBetween as U, chance } from './kernel/rng.js';
 
 import { clamp, nice } from "./kernel/math.js";
+import { localOf, isWorldEnd, worldOf, worldStart, C1_LEVELS, RAID_AT } from "./c1.js";
 
 import { DT } from './kernel/contracts.js';
 
@@ -137,9 +138,9 @@ const BOSS_WALK_DIST = BOSS_GAP - 2.5;
 
 /* 메커닉이 처음 나오는 레벨 */
 export const UNLOCK = {
-  mul: 2, shoot: 2, wall: 3, summon: 3, hero: 3, crate: 4, runner: 4, spit: 5, cage: 5, medic: 5, saw: 6, brute: 7, div: 8,
+  mul: 2, shoot: 2, wall: 3, summon: 3, hero: 2, crate: 4, runner: 4, spit: 5, cage: 5, medic: 5, saw: 6, brute: 7, div: 17,   // BT-C: ÷는 P02 L2(전역 17)
   recruit: 9, sniper: 9, triple: 10, mul3: 10, rocket: 13,
-  toxic: 11, split: 21,   // 정예 좀비(SIM 10): 둘째·셋째 지역의 첫 레벨
+  toxic: 16, split: 36,   // 정예 좀비(SIM 10): 둘째·셋째 지역의 첫 레벨(BT-C 지역 배치)
 };
 
 /* 특수병과 수치(이름·소개·레벨별 수치는 roster.js — 여기 SP의 share·every·dmg·r은 Lv1 값) */
@@ -240,6 +241,7 @@ const TAG_INFO = {
 export function levelTag(L) {
   const l = Math.max(1, Math.floor(L));
   let t = '';
+  // BT-C: 보정표(caltable.js)가 이 식으로 만들어져 있어 판 구성은 그대로 둔다. 지역 끝(c1.js) 판은 대왕 판으로 보여 주기만 한다
   if (l >= 5) {
     if (l % 10 === 0) t = 'super';
     else if (l % 5 === 0) t = 'hard';
@@ -365,7 +367,7 @@ let CALT = CAL;
 /* 회차 표(cyctable.js — 2회차부터의 L1~60 보정 결과). 도구용: 통째로 바꾼다({ sim, cycles: { 2: { levels } } }) */
 let CYCT = CYC;
 
-const heroCapAt = (L, c = 1) => (c > 1 ? heroCapC(c, L) : Math.min(5, 2 + Math.floor((Math.max(1, L) - 1) / 10)));
+const heroCapAt = (L, c = 1) => (c > 1 ? heroCapC(c, L) : Math.min(5, 2 + worldOf(L)));
 
 // roster.heroCap(C)과 같다
 function draftExpect(l) {
@@ -391,7 +393,7 @@ export function expectAt(L, c = 1) {
   const T = CALT && CALT.sim === SIM && CALT.expect;
   if (!T) return draftExpect(l);
   const e = T[l];
-  if (e) return { start: e.start | 0, fire: e.fire | 0, coin: e.coin | 0, hero: e.hero || '', heroLv: e.heroLv | 0 };
+  if (e) return { start: e.start | 0, fire: e.fire | 0, coin: e.coin | 0, hero: e.hero || '', heroLv: Math.min(e.heroLv | 0, heroCapAt(l)) };   // BT-C: 지역 영웅 상한 안으로
   // 표 밖: 가장 큰 레벨의 값에서 10레벨마다 1단계씩(최대 10), 영웅 레벨은 상한까지
   let top = 0;
   for (const k in T) if (+k > top && +k < l) top = +k;
@@ -469,7 +471,7 @@ function planChunks(p, g) {
   const K = p.chunks;
   const plan = [];
   const intro = INTRO[p.L];
-  const crisis = CRISIS_LEVELS.includes(p.L);
+  const crisis = CRISIS_LEVELS.includes(p.L) && has(p.L, 'div');   // BT-C: ÷를 배우기 전에는 위기 줄도 없다
   const surge = p.L >= SURGE_FROM && K >= 5 && p.tag !== 'rest';
   const keyAt = p.hardish && p.tagFull && surge ? K - 3 : -1;   // 열쇠는 태그 전체가 걸리는 L15부터(L5·L10은 보스 한정 어려움)
   let lastThreat = '';
@@ -2923,7 +2925,7 @@ export const raidK = (k) => clamp(Math.floor(k) || 1, 1, RAID.n);
 export const raidL = (k) => 5 * raidK(k);
 
 /* 우두머리 그림의 레벨: 경보 레벨이 속한 지역의 정예(L10i+5), 마지막 행렬은 L60 대왕 */
-export const raidLook = (k) => (raidK(k) >= RAID.n ? 60 : 10 * Math.floor((raidL(k) - 1) / 10) + 5);
+export const raidLook = (k) => (raidK(k) >= RAID.n ? C1_LEVELS : worldStart(worldOf(RAID_AT[raidK(k) - 1])) + 4);   // BT-C: 행렬이 오는 지역의 정예(L5) · 마지막은 1회차 끝 대왕
 
 /* 방어전 표(raidtable.js — tools/raidtable.mjs가 만든다). 도구용: 통째로 바꾼다({ sim, rows: { 회차: { 행렬: { n, gun, armor, units, mul } } } }) */
 let RAIDT = RAID_TABLE;
@@ -3281,7 +3283,17 @@ function foeLeftover(foes, x, R, span, D, vz, qz, sk = 1) {
    기준 봇이 보정에 실패하면(경기장에 못 가거나 정한 보스를 못 이기면) 다른 시드로 다시 만든다.
    L1~120은 미리 계산한 표(caltable.js)를 쓰고, 그 뒤는 처음 열 때 계산한다. */
 // G01 owns calibrated selection/cache; the public facade preserves shared callers.
-export const prepareLevel=createCampaignGenerator({buildLevel,getCal:()=>CALT,getCycles:()=>CYCT,sim:SIM});
+const prepareCalibrated=createCampaignGenerator({buildLevel,getCal:()=>CALT,getCycles:()=>CYCT,sim:SIM});
+/* BT-C(2026-12-14): ÷ 첫 판이 L8에서 L17(P02 L2)로 옮겨 와 그 판은 보정 때보다 적게 모인 채 대왕에 닿는다.
+   보정 도구(tools/caltable.mjs)는 보관된 옛 엔진을 써서 다시 돌릴 수 없어, 제품 엔진 봇으로 잰 도착 비율만큼 대왕 체력을 줄인다 */
+const BT_BOSS_HP = { 17: 0.46 };
+const btScaled = new WeakSet();
+export function prepareLevel(L, cycle = 1) {
+  const lv = prepareCalibrated(L, cycle);
+  const k = (Math.floor(cycle) || 1) <= 1 && BT_BOSS_HP[lv.L];
+  if (k && !btScaled.has(lv)) { lv.bossHp = Math.round(lv.bossHp * k); lv.par = Math.max(1, Math.round(lv.par * k)); btScaled.add(lv); }
+  return lv;
+}
 
 /* 정면에 선 분대의 총알 중 보스에 맞는 몫(퍼짐 ±(반지름+0.3) 중 ±BOSS_HIT 안) */
 const bossHitFrac = (n) => Math.min(1, BOSS_HIT / (radius(n) + 0.3));

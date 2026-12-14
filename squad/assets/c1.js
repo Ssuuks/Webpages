@@ -1,0 +1,33 @@
+/* C1 지역 배치(BT-C, 2026-12-14 사용자 결정 — lore/SCENARIO.md): 1회차는 6지역 115판.
+   P01 모래 고개 15판, P02~P06(눈보라 기지 · 무너진 도시 · 버섯 숲 · 용암 협곡 · 한밤 놀이공원) 20판씩.
+   전역 레벨 L(1~115)은 그대로 난이도 순서다. 지역 끝은 대왕(매우 어려움), 지역 안 5의 배수는 정예(어려움).
+   115 뒤(무한 · 시험용 레벨 번호)는 20판 지역이 이어진다고 본다. 다른 모듈을 가져오지 않는다(순환 import 방지). */
+export const C1_WORLDS = Object.freeze([15, 20, 20, 20, 20, 20]);
+export const C1_LEVELS = C1_WORLDS.reduce((a, b) => a + b, 0);   // 115
+const START = [];
+{ let s = 1; for (const n of C1_WORLDS) { START.push(s); s += n; } }
+const TAIL = 20;
+const lvl = (L) => Math.max(1, Math.floor(L) || 1);
+
+/* 지역 번호(0부터) */
+export function worldOf(L) {
+  const l = lvl(L);
+  if (l > C1_LEVELS) return C1_WORLDS.length + Math.floor((l - C1_LEVELS - 1) / TAIL);
+  let w = 0;
+  while (w + 1 < START.length && START[w + 1] <= l) w++;
+  return w;
+}
+export const worldSize = (w) => (w < C1_WORLDS.length ? C1_WORLDS[w] : TAIL);
+export const worldStart = (w) => (w < C1_WORLDS.length ? START[w] : C1_LEVELS + 1 + (w - C1_WORLDS.length) * TAIL);
+export const worldEnd = (w) => worldStart(w) + worldSize(w) - 1;
+/* 지역 안 순번(1부터) */
+export const localOf = (L) => lvl(L) - worldStart(worldOf(L)) + 1;
+export const isWorldEnd = (L) => localOf(L) === worldSize(worldOf(L));
+export const isWorldStart = (L) => localOf(L) === 1;
+/* 지역 w(0부터)의 전역 레벨 */
+export const levelAt = (w, local) => worldStart(w) + local - 1;
+/* 1회차 P01을 깼다(정착 · 최초 마을) — 1회차 진행 maxL로 */
+export const P01_END = C1_WORLDS[0];
+export const settledBy = (maxL) => (maxL | 0) > P01_END;
+/* 1회차 방어 행렬 k(1~12)의 경보가 오는 레벨: 이 레벨을 처음 깨면(첫 경보 = P02 L5 승리 뒤). 마지막(대왕 행렬)은 P06 L15 */
+export const RAID_AT = Object.freeze([20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 105, 110]);

@@ -212,7 +212,7 @@ test('village and economy commands go through owners: success commits, rejection
 async function otherDeviceCode(more = () => {}) {
   const { handlers, settlers } = createCommands({ catalog: appCatalog });
   const seed = (tx) => {
-    tx.editProgress((p) => { p.maxL = 61; p.cur = 60; p.endSeen = 1; for (let L = 1; L <= 60; L++) p.stars[L] = 1; });
+    tx.editProgress((p) => { p.maxL = 116; p.cur = 115; p.endSeen = 1; for (let L = 1; L <= 115; L++) p.stars[L] = 1; });
     tx.run('M04', { type: 'wallet.change', changes: [{ id: 'currency:coins', delta: 50000 }] }, { internal: true });
     tx.run('M02', { type: 'join-progress', origin: { runId: 'seed', cycle: 1, L: 60 }, autoLead: true }, { internal: true });
     tx.run('M04', { type: 'wallet.change', changes: [{ id: 'currency:coins', delta: 50000 - (tx.game.wallet.balances['currency:coins'] | 0) }] }, { internal: true });
@@ -239,7 +239,7 @@ test('device move through the backup screen, direct defense, raid hire and shop 
   for (let i = 0; i < 60 && sq.mode === 'backup'; i++) { await pump(2); await wait(25); }
   assert.equal(el('bkErr').textContent, '');
   await settle(300);   // the restore is followed by the boot reconciliation commit (sync-defense, boot-village, scenes)
-  assert.equal(view().maxL, 61, 'moved progress is now the canonical state');
+  assert.equal(view().maxL, 116, 'moved progress is now the canonical state');
   assert.equal(view().coins, 50000);
   await clearOverlays();
 

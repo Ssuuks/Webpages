@@ -9,7 +9,7 @@ import { recordAcquisition } from './brstate.js';
 
 /* 현재 캠페인 보상 계약(B11). 측정을 위한 추출이며 지급 조건/수치 변경 없음. */
 export const campaignParts = ({ paid, won, cycle, L, prevStars }) =>
-  paid && won && cycle >= 2 && L % 10 === 0 && !prevStars ? CALL.egg : 0;
+  paid && won && cycle >= 2 && L % 10 === 0 && !prevStars ? CALL.egg : 0;   // 2회차부터는 10판 장 그대로
 
 export const mateOf = (d, id) => (d.mates && d.mates[id]) || null;
 export const joined = (d, id) => !!mateOf(d, id);

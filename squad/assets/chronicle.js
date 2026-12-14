@@ -3,9 +3,10 @@
    주민 명부는 저장한 것이 '그 레벨을 처음 깬 대장'(roll) 하나뿐이고 이름 · 곳 · 침식 단계 · 깨운 길 · 맡은 일 · 한 줄은 시드(회차 · 레벨)로 셈한다 — 같은 저장에서 늘 같다.
    판 규칙(core.js)은 건드리지 않는다. 여기서 core에서 읽는 것은 레벨 태그뿐. */
 import { SCENES, TAPES, GRAVES, ROLL, LAST_LINE, CARD_LINES, BAND_ITEMS, UNLOCK_ITEMS, NIGHT_BOSS, FIRE_LINES, ARENA_LINES, DAWN_BAND } from './story.js';
-import { prog, chapterEnds, endedCycles, sceneReached, totalStars, CYCLE_LEVELS } from './store.js';
+import { prog, chapterEnds, endedCycles, sceneReached, totalStars, cycLevels } from './store.js';
 import { MATES, BIOMES, bossNameOf, biomeOf, BOSS_PAT, MATE_IDS } from './roster.js';
 import { levelTag } from './core.js';
+import { worldOf, isWorldEnd, isWorldStart, C1_LEVELS } from './c1.js';
 
 const BY_ID = new Map(SCENES.map((s) => [s.id, s]));
 export const sceneById = (id) => BY_ID.get(id) || null;
@@ -49,9 +50,14 @@ export function beginFirstSortie(d) {
   const t = d.tips || (d.tips = {});
   t.townStory = t.story = t.endgame = 1;
 }
-/* 첫 승리 뒤: 프롤로그(회상)가 나올 차례 — 결과 화면을 나가면 그 장면을 보고 다음 판 대신 마을로 돌아간다(main.afterStory) */
+/* 첫 승리 뒤: 프롤로그(회상)가 나올 차례 — 결과 화면을 나가면 그 장면을 보고 다음 판으로(BT-C: 마을은 P01 정착 뒤 — main.afterStory) */
 export function recallDue(d) {
   const sc = BY_ID.get('prologue');
+  return !!sc && !isSeen(d, sc.id) && sceneReached(d, sc.when);
+}
+/* BT-C: P01 L15(대왕 우락이)를 처음 깬 뒤 — 새벽(dawn1_1) · 정착을 보고 최초 마을로 간다(main.afterStory) */
+export function settleDue(d) {
+  const sc = BY_ID.get('dawn1_1');
   return !!sc && !isSeen(d, sc.id) && sceneReached(d, sc.when);
 }
 
@@ -99,7 +105,7 @@ export function fireLine(d) {
 }
 export function arenaLine(cycle, L, tag) {
   if (cycle !== 2 || (tag !== 'hard' && tag !== 'super')) return null;
-  const row = ARENA_LINES[Math.floor((L - 1) / 10)];
+  const row = ARENA_LINES[worldOf(L)];
   return row ? { name: row.name, text: row[tag] } : null;
 }
 
@@ -114,7 +120,7 @@ export function dawnBand(seg) {
 export function graveChOf(sc) {
   const w = sc.when || {};
   if (sc.kind === 'tape' || sc.kind === 'band') return 0;
-  if (w.clear && w.L >= 10 && w.L <= 60 && w.L % 10 === 0) return w.L / 10;
+  if (w.clear && w.L <= C1_LEVELS && isWorldEnd(w.L)) return worldOf(w.L) + 1;
   if (w.ending && w.cycle === 2) return 6;
   return 0;
 }
@@ -143,7 +149,7 @@ export function bandOf(sc) {
 
 /* ---------- 레벨 카드 한 줄 — 장의 첫 레벨(1회차 · 2회차) ---------- */
 export function cardLine(cycle, L) {
-  if (cycle < 1 || cycle > STORY_CYCLES || L < 1 || (L - 1) % 10 !== 0) return '';
+  if (cycle < 1 || cycle > STORY_CYCLES || L < 1 || !isWorldStart(L)) return '';
   const tab = CARD_LINES[cycle];
   return (tab && tab[(L - 1) / 10 + 1]) || '';
 }
@@ -157,7 +163,7 @@ export function pastList(d) {
 /* ---------- 주민 명부 ---------- */
 /* 레벨 첫 클리어에 '그 레벨을 처음 깬 대장'을 적는다(회차마다). 3회차부터는 새 주민이 없다 */
 export function recordRoll(d, cycle, L, leadId) {
-  if (cycle < 1 || cycle > STORY_CYCLES || L < 1 || L > CYCLE_LEVELS) return;
+  if (cycle < 1 || cycle > STORY_CYCLES || L < 1 || L > cycLevels(cycle)) return;
   const P = prog(d, cycle);
   const R = P.roll || (P.roll = {});
   if (!R[L]) R[L] = MATES[leadId] ? leadId : 'mungchi';
@@ -181,7 +187,7 @@ function rng(seed) {
 }
 const POOL = [...ROLL.names.map((name) => ({ name, anon: false })), ...ROLL.nicks.map((name) => ({ name, anon: true }))];
 const permCache = {};
-/* 회차마다 이름이 겹치지 않게 섞은 순서(한 회차 60레벨 < 80) */
+/* 회차마다 이름이 겹치지 않게 섞은 순서(80명 — 1회차 115판은 81판부터 처음 이름이 다시 나온다) */
 function permOf(cycle) {
   if (permCache[cycle]) return permCache[cycle];
   const r = rng(hash(`roll|perm|${cycle}`));
@@ -196,15 +202,16 @@ const pick = (arr, r) => arr[Math.floor(r() * arr.length) % arr.length];
 /* 회차 c의 레벨 L에서 깨운 이름 있는 주민(깬 적이 없으면 null).
    { cycle, L, name, anon(이름 모름 + 별명), place, state, way, job, line, lead(그 판의 대장 id), old(옛 저장 — 뭉치로 쳤다) } */
 export function rollOf(d, cycle, L) {
-  if (cycle < 1 || cycle > STORY_CYCLES || L < 1 || L > CYCLE_LEVELS) return null;
+  if (cycle < 1 || cycle > STORY_CYCLES || L < 1 || L > cycLevels(cycle)) return null;
   const P = cycle <= 1 ? d : d.cyc && d.cyc[cycle];
   if (!P) return null;
   if (!((P.stars && (P.stars[L] | 0) > 0) || (P.maxL | 0) > L)) return null;
   const rec = P.roll && P.roll[L];
   const lead = rec && MATES[rec] ? rec : 'mungchi';
-  const biome = BIOME_KEYS[Math.floor((L - 1) / 10) % BIOME_KEYS.length];
+  const biome = BIOME_KEYS[worldOf(L) % BIOME_KEYS.length];
   const r = rng(hash(`roll|${cycle}|${L}`));
-  const who = permOf(cycle)[L - 1];
+  const perm = permOf(cycle);
+  const who = perm[(L - 1) % perm.length];
   const tag = levelTag(L).tag;
   const high = tag === 'hard' || tag === 'super';
   const way = tag === 'super' ? ROLL.way.super : ROLL.way[(MATES[lead] || MATES.mungchi).kind];
@@ -221,6 +228,6 @@ export function rollOf(d, cycle, L) {
 /* 회차 c의 이름 있는 주민 모두(레벨 순서) */
 export function rollList(d, cycle) {
   const out = [];
-  for (let L = 1; L <= CYCLE_LEVELS; L++) { const x = rollOf(d, cycle, L); if (x) out.push(x); }
+  for (let L = 1; L <= cycLevels(cycle); L++) { const x = rollOf(d, cycle, L); if (x) out.push(x); }
   return out;
 }

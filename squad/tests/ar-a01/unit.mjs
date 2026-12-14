@@ -94,7 +94,7 @@ test('settle fault keeps the staged pending result; retry and reboot recovery pa
 
 test('command receipt: re-delivered cmdId returns the stored outcome and does not re-run effects',async()=>{
   const app=await boot();
-  ok(await earn(app,'r3'));
+  for(let L=1;L<=15;L++)ok(await earn(app,'r3-'+L,{L}));   // BT-C: 강화는 첫 정착(L15 승리) 뒤에 열린다
   const c0=coins(app);
   const first=ok(await app.dispatch({cmdId:'buy-1',type:'owner',owner:'M02',command:{type:'raise-upgrade',id:'start'}}));
   const c1=coins(app);assert.ok(c1<c0);
@@ -134,8 +134,7 @@ test('stale token from a raced writer is rejected and the tab becomes read-only'
 
 test('owner events are projected into N03 in the same commit as the settlement',async()=>{
   const app=await boot();
-  ok(await earn(app,'r4a'));
-  const r=ok(await earn(app,'r4b',{L:2}));          // L2 first clear: mungchi joins (M02 join-progress)
+  const r=ok(await earn(app,'r4b'));                // BT-C: L1 first clear: mungchi joins (M02 join-progress)
   const kinds=r.events.map(x=>x.owner+':'+x.event.type);
   assert.ok(kinds.includes('M01:RunEnded'));assert.ok(kinds.includes('M02:MemberAcquired'));
   assert.ok(app.game().roster.members['mate:mungchi']);
@@ -235,7 +234,7 @@ test('app.boot reconciliation: nothing to change writes nothing; a due alert for
   const {createApp}=await import('../../assets/app/app.js');
   const adapter=createMemoryAdapter();
   const seeded=await createApp({adapter,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},writerId:'s',
-    handlers:{...handlers,'test.progress':tx=>{tx.editProgress(p=>{p.maxL=61;p.cur=60;p.endSeen=1;});return {};}},settlers,log:null});
+    handlers:{...handlers,'test.progress':tx=>{tx.editProgress(p=>{p.maxL=116;p.cur=115;p.endSeen=1;});return {};}},settlers,log:null});
   ok(await seeded.dispatch({type:'test.progress'}));
   assert.equal(seeded.game().defense.guard,null);
   const r0=seeded.revision;
@@ -289,7 +288,7 @@ async function storyHarness(t, failAt) {
   const adapter=createMemoryAdapter({fault:()=>{const f=fault;fault=null;return f;}});
   const {handlers,settlers}=createCommands({catalog:appCatalog});
   const app=await createApp({adapter,handlers:{...handlers,'test.story-progress':tx=>{
-    tx.editProgress(p=>{p.maxL=61;p.cur=60;p.endSeen=1;p.cycle=2;
+    tx.editProgress(p=>{p.maxL=116;p.cur=115;p.endSeen=1;p.cycle=2;
       p.cyc[2]={maxL:60,cur:1,stars:{},best:{},fails:{},roll:{}};});
     return {};
   }},settlers,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},log:null});
@@ -387,7 +386,7 @@ test('card route survives active scene reboot and finish-before-screen reboot, t
   const {createApp}=await import('../../assets/app/app.js');
   const {createCommands}=await import('../../assets/app/commands.js');
   const c=createCommands({catalog:appCatalog});
-  app=await createApp({adapter,handlers:{...c.handlers,seed(tx){tx.editProgress(p=>{p.maxL=61;p.endSeen=1;p.cur=60;p.cycle=2;});return{};}},settlers:c.settlers,channel:null,log:null});
+  app=await createApp({adapter,handlers:{...c.handlers,seed(tx){tx.editProgress(p=>{p.maxL=116;p.endSeen=1;p.cur=115;p.cycle=2;});return{};}},settlers:c.settlers,channel:null,log:null});
   ok(await app.dispatch({type:'seed'}));
   const where={kind:'card',cycle:2,L:1};
   ok(await app.dispatch({type:'scene.enqueue',where}));

@@ -5,6 +5,7 @@
 import { levelTag, upgCap } from './core.js';
 import { heroCapC, heroCost, finCost, LEAD_IDS, CALL, STAR_MAX, STAR_SIG, resCost } from './roster.js';
 import { capStage, endedCycles, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt, upgCost, finOpenFor, finLv, heroLvOf } from './store.js';
+import { isWorldEnd, worldOf } from './c1.js';
 
 /* 새벽 지도(STORY.md 8.2 — 7-E1): 원정 최고 기록에서 셈한다 — 저장하지 않는다. */
 export const DAWN = { mig: 10, loops: 5, mon: [2, 3, 5] };
@@ -23,7 +24,7 @@ const starsIn = (n) => Math.max(0, Math.min(3, n | 0));
 /* 별 n개로 구한 사람 수 */
 export const rescueOf = (L, stars) => Math.round(rescueTarget(L) * RESCUE.star[starsIn(stars)]);
 /* 대왕(10의 배수)을 깨서 이주해 오는 사람 수 — 별과 상관없이 깨기만 하면 */
-export const migrantsOf = (L, stars) => (starsIn(stars) > 0 && L >= 10 && L <= CYCLE_LEVELS && L % 10 === 0 ? RESCUE.migrant * (L / 10) : 0);
+export const migrantsOf = (L, stars) => (starsIn(stars) > 0 && L <= CYCLE_LEVELS && isWorldEnd(L) ? RESCUE.migrant * (worldOf(L) + 1) : 0);   // BT-C: 지역 끝 대왕
 /* 레벨 하나를 별 n개로 깼을 때 마을에 느는 사람(구조 + 이주민) */
 export const popOf = (L, stars) => rescueOf(L, stars) + migrantsOf(L, stars);
 

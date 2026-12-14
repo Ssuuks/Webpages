@@ -157,7 +157,7 @@ export const SCENES = [
     { who: 'narr', text: '고개 보건소. 잠든 사람들 사이에서 누군가 고개를 든다.' },
     { who: 'bori', text: '쏘지 마요! …아니, 쏴요. 외피만 깨요. 이 사람들 아직 자는 거예요.' },
   ] },
-  { id: 'dawn1_1', grp: '1회차 1장 · 모래 고개', title: '새벽 — 우락이', when: { cycle: 1, L: 10, clear: true }, lines: [
+  { id: 'dawn1_1', grp: '1회차 1장 · 모래 고개', title: '새벽 — 우락이', when: { cycle: 1, L: 15, clear: true }, lines: [
     { who: 'urak', text: '…지나가라. 다들, 지나가.' },
     { who: 'narr', text: '표지판과 한 몸이 된 할아버지가 모래로 무너진다.' },
     { who: 'bori', text: '이 사람은… 이름만 적어 둬요.' },
@@ -171,7 +171,7 @@ export const SCENES = [
     { who: 'nabi', text: '…너희가 그 시끄러운 부대? 기지가 너무 조용해서. 대답하는 사람이 있는 데로 왔어.' },
     { who: 'nabi', text: '혼자면 먹혀.' },
   ] },
-  { id: 'dawn1_2', grp: '1회차 2장 · 눈보라 기지', title: '새벽 — 빙수', when: { cycle: 1, L: 20, clear: true }, lines: [
+  { id: 'dawn1_2', grp: '1회차 2장 · 눈보라 기지', title: '새벽 — 빙수', when: { cycle: 1, L: 35, clear: true }, lines: [
     { who: 'bingsu', text: '교대 왔어? …그럼 이제 녹아도 돼?' },
     { who: 'narr', text: '레이더와 한 몸이 된 기지장이 새벽에도 자리를 떠나지 않고 함께 멈춘다.' },
   ] },
@@ -180,7 +180,7 @@ export const SCENES = [
     { who: 'narr', text: '본사 사무실. 먼지 쌓인 책상 사이에서 누가 서류를 정리하고 있다.' },
     { who: 'cat', text: '안녕하세요. 오늘이 며칠인지… 마감이… 아, 회사가 없구나. 와.' },
   ] },
-  { id: 'dawn1_3', grp: '1회차 3장 · 무너진 도시', title: '새벽 — 와장창', when: { cycle: 1, L: 30, clear: true }, lines: [
+  { id: 'dawn1_3', grp: '1회차 3장 · 무너진 도시', title: '새벽 — 와장창', when: { cycle: 1, L: 55, clear: true }, lines: [
     { who: 'jangchang', text: '…원래대로는 안 되는구나.' },
     { who: 'narr', text: '너무 오래 ‘자재’였던 몇이 구조물에서 나오지 않는다. 송신탑 꼭대기에 불이 하나 켜진다.' },
   ] },
@@ -189,7 +189,7 @@ export const SCENES = [
     { who: 'narr', text: '숲 속 추모비. 균사에 덮인 비석을 누군가 천으로 닦고 있다.' },
     { who: 'sprite', text: '신호탄 보고 왔구나. 줄 하나 던져 줄래? …아니, 내가 당길게. 버티기만 해.' },
   ] },
-  { id: 'dawn1_4', grp: '1회차 4장 · 버섯 숲', title: '새벽 — 뽀글이', when: { cycle: 1, L: 40, clear: true }, lines: [
+  { id: 'dawn1_4', grp: '1회차 4장 · 버섯 숲', title: '새벽 — 뽀글이', when: { cycle: 1, L: 75, clear: true }, lines: [
     { who: 'bogeul', text: '…이름이 아파. 그래도 남겨 둘게.' },
     { who: 'narr', text: '이름을 불러 줄 사람이 남지 않은 이들이 균사와 함께 흩어진다.' },
   ] },
@@ -198,7 +198,7 @@ export const SCENES = [
     { who: 'narr', text: '협곡 갱도 입구. 어디선가 노랫소리가 들린다.' },
     { who: 'newt', text: '허허, 종소리 듣고 왔나! 어깨 좀 빌려 주게. 영차! …허리야.' },
   ] },
-  { id: 'dawn1_5', grp: '1회차 5장 · 용암 협곡', title: '새벽 — 화르륵', when: { cycle: 1, L: 50, clear: true }, lines: [
+  { id: 'dawn1_5', grp: '1회차 5장 · 용암 협곡', title: '새벽 — 화르륵', when: { cycle: 1, L: 95, clear: true }, lines: [
     { who: 'hareuruk', text: '…멈춰도 되는구나.' },
     { who: 'narr', text: '발전소가 7년 만에 멈춘다. 기계와 너무 오래 붙어 있던 작업자 몇이 발전소와 함께 식는다.' },
   ] },
@@ -208,7 +208,7 @@ export const SCENES = [
     { who: 'puppy', text: '마지막 표예요~ …어머, 뭉치?' },
     { who: 'puppy', text: '퍼레이드 뭉치가 대장이 됐어? …표 있으세요? 농담이에요. 들어와요.' },
   ] },
-  { id: 'confession', grp: '1회차 6장 · 한밤 놀이공원', title: '뭉치의 고백 — 모닥불', when: { cycle: 1, L: 56, clear: true }, lines: [
+  { id: 'confession', grp: '1회차 6장 · 한밤 놀이공원', title: '뭉치의 고백 — 모닥불', when: { cycle: 1, L: 110, clear: true }, lines: [
     { who: 'narr', text: '모닥불. 뭉치가 확성기를 무릎에 올려놓고 오래 말이 없다.' },
     { who: 'mungchi', text: '나 여기서 일했어. 퍼레이드 맨 앞, 곰곰이 옆에서.' },
     { who: 'mungchi', text: '곰곰이 탈 안에 하루가 있었어. 내가 퍼레이드 일 시작한 게 하루 때문이야.' },

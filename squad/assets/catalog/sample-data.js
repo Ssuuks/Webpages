@@ -6,7 +6,7 @@ const d=(namespace,key,source,data)=>({namespace,id:namespace+':'+key,source,dat
 const q=(value,unit)=>({value,unit});
 export function representativeDefinitions() {
   return [
-    d('actor','mungchi','roster.js#HEROES.mungchi',{kitIds:['skill:mungchi-horn'],unlock:{kind:'compare',metric:{kind:'max-cleared-level'},op:'gte',value:2}}),
+    d('actor','mungchi','roster.js#HEROES.mungchi',{kitIds:['skill:mungchi-horn'],unlock:{kind:'compare',metric:{kind:'max-cleared-level'},op:'gte',value:1}}),
     d('skill','mungchi-horn','roster.js#HEROES.mungchi.skill',{cooldown:q(16,'Sec'),duration:q(5,'Sec'),effects:['effect:horn-bullet-damage']}),
     d('effect','horn-bullet-damage','roster.js#HEROES.mungchi.num.dmg',{rule:{kind:'bullet-damage-multiplier',levelEndpoints:[1.12,1.25],endpointLevels:[1,5]}}),
     d('enemy','grunt','core.js#FOE_BASE.grunt/foesUpdate',{behavior:{kind:'walk-home'},radius:q(.42,'M'),speed:q(3.2,'MPerSec'),home:q(.9,'MPerSec'),homeDist:q(24,'M')}),

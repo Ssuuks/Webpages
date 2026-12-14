@@ -1146,3 +1146,15 @@
 .deco-life.damaged { background: #452b50; border-color: #bd83c9; color: #edd5f6; }
 .town-growth-decor { color: var(--town-muted); font-size: 11px; margin: 0; line-height: 1.35; }
 @media (max-width: 350px) { .deco-item { grid-template-columns: 1fr; } .deco-shop-item { gap: 4px; } }
+
+/* BT-C(2026-12-14): 모래 고개(P01 L15)를 되찾기 전에는 마을이 없다 — 출격 · 메뉴만 */
+#scrTown[data-presettle] .town-world,
+#scrTown[data-presettle] .town-overview,
+#scrTown[data-presettle] .town-people,
+#scrTown[data-presettle] .town-chips,
+#scrTown[data-presettle] .raid-band,
+#scrTown[data-presettle] .town-visit-list,
+#scrTown[data-presettle] .town-news,
+#scrTown[data-presettle] .town-first-return,
+#scrTown[data-presettle] .town-shortcut:not(#btnTownMenu) { display: none !important; }
+#scrTown[data-presettle] .town-next { font-size: 15px; margin-top: 24px; }

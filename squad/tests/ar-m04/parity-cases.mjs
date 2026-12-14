@@ -40,7 +40,7 @@ export function economicParity({S,R,M,G,D,T}){
   const next=M.nextStep(d.mates[id]);
   s=compare(s,d,[ch(signalId(id),-next.cost)],()=>M.stepUp(d,id),Boolean);
   // Direct defense grants one unique blueprint; subsequent success can grant another, not consume it.
-  d=S.defaults();d.maxL=5;d.coins=5000;d.parts=30;G.syncRaid(d);s=seed(d);
+  d=S.defaults();d.maxL=21;d.coins=5000;d.parts=30;G.syncRaid(d);s=seed(d);   // BT-C: 첫 경보는 L20 뒤
   let rw=G.raidReward(d,1,1);
   assert.equal(rw.bp,G.BLUEPRINTS[0].id);
   s=compare(s,d,[ch(I.coins,rw.coin),ch(I.parts,rw.parts),ch(blueprintId(rw.bp),1)],()=>G.winRaid(d,1,1,{},()=>0),x=>!!x.bp);
@@ -65,7 +65,7 @@ export function economicParity({S,R,M,G,D,T}){
   assert.equal(cost.bpOk,true);
   s=compare(s,d,pay(cost.coin,cost.parts),()=>D.buildFac(d,'lamp'),x=>x.ok);
   // M05 shop: purchased quantity is stock, placement/progression remains with owner.
-  d=S.defaults();d.maxL=61;d.raid.done[60]='direct';d.coins=800;s=seed(d);
+  d=S.defaults();d.maxL=116;d.raid.done[60]='direct';d.coins=800;s=seed(d);
   const item=T.DECOS.find(x=>x.id==='shop_bench');
   s=compare(s,d,[...pay(item.price),ch(shopItemId(item.id),1)],()=>T.buy(d,item.id),x=>x.ok);
   s=compare(s,d,[...pay(item.price),ch(shopItemId(item.id),1)],()=>T.buy(d,item.id),x=>x.ok);

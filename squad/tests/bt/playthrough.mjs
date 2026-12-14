@@ -43,7 +43,21 @@ const N = +(process.argv[2] || 20);
 for (let i = 0; i < 40 && sq.mode !== 'play'; i++) { await pump(5); await wait(50); await clearOverlays(); }
 const out = [];
 for (let n = 0; n < N; n++) {
-  for (let i = 0; i < 60 && sq.mode !== 'play'; i++) { await clearOverlays(); await pump(5); await wait(30); }
+  for (let i = 0; i < 300 && sq.mode !== 'play'; i++) {
+    await clearOverlays();
+    // 마을(타이틀)로 돌아왔으면 플레이어처럼 '출격'을 누른다 — 무엇이 보였는지 적어 둔다
+    if (sq.mode === 'title' && i % 40 === 5) {
+      // 플레이어처럼 마을에서 강화를 산다(출격·화력 번갈아, 살 수 있는 만큼) — 정착 전에는 도메인이 막는다(AT_CAP)
+      const bought = [];
+      for (let k = 0; k < 12; k++) {
+        const id = k % 2 ? 'fire' : 'start';
+        const r = await sq.app.dispatch({ type: 'owner', owner: 'M02', command: { type: 'raise-upgrade', id } });
+        if (!r.ok) { bought.push(id + ':' + r.code); break; }
+        bought.push(id);
+      }
+      out.push({ n, buy: bought.join(',') }); out.push({ n, town: true, presettle: el('scrTown').dataset?.presettle ?? null, raid: el('raidBand')?.hidden === false, playL: el('tPlayL').textContent }); click('btnPlay'); }
+    await pump(5); await wait(30);
+  }
   if (sq.mode !== 'play') { out.push({ n, stuck: sq.mode }); break; }
   const L = sq.state?.L ?? sq.state?.level;
   sq.auto = true;
@@ -61,5 +75,6 @@ for (let n = 0; n < N; n++) {
   out.push(row);
   console.log(JSON.stringify(row));
 }
+console.log('extra', JSON.stringify(out.filter((r) => r.town || r.stuck || r.buy)));
 console.log('errors', errors.length, errors.slice(0, 3).map((e) => String(e?.stack ?? e).slice(0, 300)));
 process.exit(0);
