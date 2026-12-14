@@ -363,3 +363,48 @@ test('B2 F37-03: real guidance policies and observed/estimated boundaries',()=>{
  assert.equal(sortieAdvice({screen:{stats:{gates:0}}}).restartCounts,false);
  assert.equal(sortieAdvice({screen:{stats:{gates:0}}}).nearMiss,undefined);
 });
+
+
+import {createBattle,restoreBattle} from '../../assets/battle/runtime.js';
+
+test('B2 post-377: real tower marks, MG fire, mortar area and barricade break/next-run repair',async()=>{
+ const content=await createProductBattleContent();
+ const make=(facilities,foes,runId)=>createBattle({content,config:{runId,seed:42,squad:'bsquad:main',mode:{win:'none'},stage:{speed:0,rows:[],foes,props:[],window:{ahead:96,back:10}},loadout:{specials:[],facilities,specialCap:4}}});
+ const f=id=>({def:'bfacility:'+id,x:0,z:1});
+ const wave=[{def:'bfoe:brute',x:-1,z:14,hp:2000},{def:'bfoe:brute',x:1,z:14,hp:2000}];
+ const b=make([f('tower'),f('mg_tower'),f('mortar')],wave,'b2-fac-geo');
+ b.step({tx:0});assert.ok(Object.keys(b.state().raidFac.marks).length>0);
+ const copy=restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+ for(let i=0;i<180;i++){b.step({tx:0});copy.step({tx:0});}
+ assert.deepEqual(copy.checkpoint(),b.checkpoint());
+ for(const a of b.state().raidFac.list){assert.ok(a.c.acts>0,a.def);assert.ok(a.c.damage>0,a.def);}
+ const mortar=b.state().raidFac.list[2];
+ const ledger=b.l2view().ledger()[mortar.l2];
+ assert.ok(ledger.hits>=2,JSON.stringify(ledger));assert.ok(ledger.hits>ledger.activations,JSON.stringify(ledger));
+ const wall=()=>make([f('barricade')],[{def:'bfoe:brute',x:0,z:1.8}],'b2-wall-geo');
+ const w=wall();for(let i=0;i<60&&!w.result();i++)w.step({tx:0});
+ const broken=w.state().raidFac.list[0];assert.equal(broken.state,'BROKEN');assert.ok(broken.c.absorbed>0);
+ assert.equal(w.command({kind:'facility',index:0,active:true}).reason,'broken');
+ assert.equal(wall().state().raidFac.list[0].state,'READY');
+});
+test('B2 post-377 F25-02: actual lab trap modifier reduces all four hazard losses',async()=>{
+ const content=await createProductBattleContent();
+ const screen=newEndless({seed:151,start:200,build:2,unl:3,lab:['trap']});
+ const launch=makeEndlessProduct({content,screen,runId:'b2-trap-origin'});
+ const mod=launch.checkpoint().battle.mods.find(m=>m.src==='loadout:lab:trap');
+ assert.ok(mod);
+ for(const cause of ['saw','fire','rock','mine']){
+   const stage={speed:0,rows:[],foes:[],props:cause==='fire'?[]:[{def:'bprop:'+cause,x:0,z:0.1,...(cause==='saw'?{attack:20}:{})}],zones:cause==='fire'?[{def:'bzone:fire',x0:-2,x1:2,z0:-1,z1:3}]:[],window:{ahead:96,back:10}};
+   const make=()=>createBattle({content,config:{runId:'b2-lab-'+cause,seed:42,squad:'bsquad:main',initial:{troops:200},mode:{win:'none'},stage,loadout:{specials:[],facilities:[],specialCap:4}}});
+   const a=make(),b=make();
+   assert.equal(b.command({kind:'setMods',add:[{mod:mod.mod,src:mod.src,lv:mod.lv}]}).ok,true);
+   for(let i=0;i<60;i++){a.step({tx:0});b.step({tx:0});}
+   const c=restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+   for(let i=0;i<180;i++){a.step({tx:0});b.step({tx:0});c.step({tx:0});}
+   const bare=a.view().losses[cause]??0,protectedN=b.view().losses[cause]??0;
+   assert.ok(bare>0,cause+': no hazard loss');
+   assert.ok(protectedN<bare,cause+': '+bare+' -> '+protectedN);
+   assert.ok(Math.abs(protectedN-bare*0.8)<=1.1,cause+': '+bare+' -> '+protectedN);
+   assert.deepEqual(b.checkpoint(),c.checkpoint());
+ }
+});
