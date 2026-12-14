@@ -4,7 +4,7 @@
 // statuses are L2's: BE reads entity queries each tick and keeps no copy. No content-ID branches: behaviour comes from
 // typed data (bfoeMove / bdeath / boss patterns); labels are opaque role tails.
 import { DT, ValidationError } from '../kernel/contracts.js';
-import { BOSS_PAT } from '../roster.js';
+import { BOSS_PAT, BUILD } from '../roster.js';
 import { rand } from '../kernel/rng.js';
 import { SQUAD_DEPTH, EDGE, radiusWithCap } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
@@ -163,19 +163,22 @@ export function onKill(ctx, ev, killerRole) {
 // ---------------- boss ----------------
 // Reuse compiled, validated pattern/slot pairs without changing catalog identity.
 const compositions = new WeakMap();
-export function bossDefinition(content, id, extra) {
+export function bossDefinition(content, id, extra, king) {
   const base = content.battle.require('bboss', id).data;
-  if (extra === undefined) return base;
+  if (extra === undefined && king === undefined) return base;
   const fail = () => { throw new ValidationError('boss.extraPatterns', 'distinct registered supplemental roles required'); };
-  if (!Array.isArray(extra) || extra.length < 1 || extra.length > 2 ||
+  if (king !== undefined && (extra !== undefined || !Array.isArray(king) || king.length > 4 ||
+      king.some(x => typeof x !== 'string' || x === 'slam' || x === 'clash') || new Set(king).size !== king.length)) fail();
+  if (extra !== undefined && (!Array.isArray(extra) || extra.length < 1 || extra.length > 2 ||
       extra.some(x => typeof x !== 'string' || base.patterns.some(p => p.role === x)) ||
-      new Set(extra).size !== extra.length) fail();
+      new Set(extra).size !== extra.length)) fail();
+  const additions = king === undefined ? extra : ['slam',...king].filter(x=>!base.patterns.some(p=>p.role===x));
   let cache = compositions.get(content);
   if (!cache) { cache = new Map(); compositions.set(content, cache); }
-  const key = JSON.stringify([id, extra]);
+  const key = JSON.stringify([id, extra, king]);
   if (cache.has(key)) return cache.get(key);
   const patterns = [], slots = [];
-  for (const role of extra) {
+  for (const role of additions) {
     const donor = content.battle.list('bboss').find(x =>
       x.data.patterns.some(p => p.role === role) && x.data.slots.some(s => s.role === role && !s.auto));
     if (!donor) fail();
@@ -188,18 +191,30 @@ export function bossDefinition(content, id, extra) {
   }
   if (base.slots.length + slots.length > 8 || base.patterns.length + patterns.length > 8 ||
       base.phases.some(ph => ph.slots.length + slots.length > 8)) fail();
-  const d = {...base, patterns:[...base.patterns,...patterns], slots:[...base.slots,...slots],
+  const allSlots = [...base.slots,...slots];
+  let d = {...base, patterns:[...base.patterns,...patterns], slots:allSlots,
     phases:base.phases.map(ph=>({...ph,slots:[...ph.slots,...slots]}))};
+  if (king !== undefined) {
+    // The learned rotating pool uses the oracle's [phase-1,phase] window.
+    // Regional roles outside that pool remain active; overlapping roles rotate, never duplicate.
+    const at = phase => {
+      const active = king.slice(Math.max(0,phase-1),phase+1);
+      return allSlots.filter(s=>!king.includes(s.role)||active.includes(s.role));
+    };
+    d = {...d,king,slots:at(0),phases:BUILD.bossPat.phase.map((below,i)=>({
+      ...base.phases[0],below,slots:at(i+1),rate:i===0?1:base.phases[0].rate,moveRate:i===0?1:base.phases[0].moveRate
+    }))};
+  }
   cache.set(key,d);
   return d;
 }
-const liveBossDef = (ctx,b) => bossDefinition(ctx.content,b.def,b.extraPatterns);
+const liveBossDef = (ctx,b) => bossDefinition(ctx.content,b.def,b.extraPatterns,b.kingPatterns);
 const bossPhase = (d, b) => b.phase ? d.phases[b.phase - 1] : null;
 // Legacy front contact distance: squad depth plus the current boss body's front extent.
 const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ctx.st.squad.n, SQUAD_R_CAP) + (bossPhase(d, b)?.depth ?? d.depth) * 0.6;
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
 export function enterArena(ctx, def, x, z, instance = {}) {
-  const d = bossDefinition(ctx.content, def, instance.extraPatterns);
+  const d = bossDefinition(ctx.content, def, instance.extraPatterns, instance.kingPatterns);
   const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: instance.hp ?? d.hp, maxHp: instance.hp ?? d.hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4, d.bodyParts),
     attack: instance.attack ?? d.attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
@@ -207,7 +222,7 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   ctx.link(l2, { role: 'boss:' + d.label, def, kind: 'boss', id });
   // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
-  ctx.st.foes.boss = { id, def, l2, ...(instance.extraPatterns ? {extraPatterns:[...instance.extraPatterns]} : {}), phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
+  ctx.st.foes.boss = { id, def, l2, ...(instance.extraPatterns ? {extraPatterns:[...instance.extraPatterns]} : {}), ...(instance.kingPatterns!==undefined?{kingPatterns:[...instance.kingPatterns],calmUntil:0,holdSlamUntil:0,fresh:[]}:{}), phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + p.every),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0 };
 }
 /** Stagger (bboss.stagger, legacy clash knockback): damage taken outside a stagger accumulates; at `damage` the boss is
@@ -280,6 +295,8 @@ export function bossUpdate(ctx) {
   if (!e || !e.alive) return;
   const d = liveBossDef(ctx,b), t = ctx.st.clock.t;
   while (b.phase < d.phases.length && e.hp / e.maxHp < d.phases[b.phase].below) {
+    const oldSlots = b.slots;
+    if (d.king) while (b.phase+1 < d.phases.length && e.hp/e.maxHp < d.phases[b.phase+1].below) b.phase++;
     const ph = d.phases[b.phase++];
     const roleOf = new Map([...Object.entries(b.slots).map(([r, a]) => [a, r]), ...ph.slots.map(s => [s.ability, s.role])]);
     const current = Object.values(b.slots);
@@ -294,6 +311,13 @@ export function bossUpdate(ctx) {
     const live = new Set(Object.values(b.slots)), cancelled = b.tele.filter(x => !live.has(x.ability));
     b.tele = b.tele.filter(x => live.has(x.ability));
     if (b.rep && b.slots[d.patterns[b.rep.pat].role] === undefined) b.rep = null;
+    if (d.king) {
+      const P=BUILD.bossPat;
+      b.calmUntil=t+P.calm;
+      b.fresh=Object.keys(b.slots).filter(role=>oldSlots[role]===undefined&&d.king.includes(role));
+      for (const role of b.fresh) b.pats[d.patterns.findIndex(p=>p.role===role)]=b.calmUntil+P.first;
+      if (b.fresh.some(role=>role==='volley'||role==='line')) b.holdSlamUntil=b.calmUntil+P.first+1.2;
+    }
     ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
   if (t + 1e-9 < b.stun) return; // staggered: no movement, no pattern start (due patterns start when it ends)
@@ -318,12 +342,15 @@ export function bossUpdate(ctx) {
   if (b.rep && t + 1e-9 >= b.rep.next && !charging()) {
     if (startTele(ctx, b, ee, b.rep.pat) && --b.rep.left > 0) b.rep.next = t + d.patterns[b.rep.pat].repeat.gap; else b.rep = null;
   }
-  const due = d.patterns.map((p, i) => i).filter(i => b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
+  if (d.king && t+1e-9 < b.calmUntil) return;
+  const due = d.patterns.map((p, i) => i).filter(i => b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i] &&
+    (!d.king || ((!b.fresh.length || b.fresh.includes(d.patterns[i].role)) && (d.patterns[i].role!=='slam'||t+1e-9>=b.holdSlamUntil))));
   if (!due.length || charging() || b.rep) return;
   const rate = bossRate(ctx, b);
   const start = i => {
     const p = d.patterns[i];
     if (b.rep || charging() || (p.kind === 'charge' && b.tele.length) || !startTele(ctx, b, ee, i)) return;
+    if(d.king) b.fresh=b.fresh.filter(role=>role!==p.role);
     b.pats[i] = t + p.every / rate;
     if (p.repeat) b.rep = { pat: i, left: p.repeat.count - 1, next: t + p.repeat.gap };
   };
