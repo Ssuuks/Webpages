@@ -396,6 +396,7 @@ textarea.code { width: 100%; min-height: 110px; border-radius: 12px; border: 3px
 .hud-coins { background: rgba(14, 10, 26, 0.65); padding: 4px 9px; border-radius: 10px; font-size: 14px; border: 2px solid var(--edge); }
 #btnPause { pointer-events: auto; width: 44px; height: 44px; border-radius: 12px; background: rgba(14, 10, 26, 0.65); border: 2px solid var(--edge); display: grid; place-items: center; }
 #btnPause::before { content: ""; width: 12px; height: 16px; border-left: 4px solid #fff; border-right: 4px solid #fff; }
+#hud.boss-intro #bossBar, #hud.boss-intro #spChips { visibility: hidden; }
 #bossBar { margin: 10px auto 0; width: min(420px, 92%); display: flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 16px; text-shadow: 0 2px 0 var(--edge); }
 #bossBar .bar { flex: 1; height: 14px; border-radius: 7px; overflow: hidden; background: rgba(14, 10, 26, 0.7); border: 2px solid var(--edge); position: relative; }
 #bossBar i { position: absolute; inset: 0; background: linear-gradient(90deg, #E8384F, #FF8A5C); transform-origin: left; }
@@ -781,7 +782,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 <div id="tut" hidden><div class="hands"><span class="hand"></span><span class="hand"></span></div><p id="tutText">화면을 누른 채 옆으로 끌어 이동</p></div>
 <div id="tip" hidden role="status"></div>
 <!-- 안내 멈춤(무한모드·캠페인 공통): 안내가 뜨면 판이 멈추고, 눌러야 이어진다(실시간으로 가려지며 지나가던 안내를 읽을 수 있게) -->
-<div id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideText"><div class="guide-card"><small id="guideHead">안내</small><p id="guideText"></p><button id="guideOk" class="btn primary">확인 · 눌러서 계속</button></div></div>
+<div id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideText"><div class="guide-card"><small id="guideHead">안내</small><p id="guideText"></p><button id="guideOk" class="btn primary">확인</button></div></div>
 <div id="rotate" role="alert"><div><span aria-hidden="true">📱</span>세로로 돌려 주세요</div></div>
 <div id="toast" hidden role="status"></div>
 <div id="arenaSpeech" class="arena-speech" hidden role="status" aria-live="polite"><b id="arenaSpeaker" hidden></b><p id="arenaWords"></p></div>
