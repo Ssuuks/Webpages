@@ -29,7 +29,7 @@ main `2b172c105fef861780c8305669b109a77236194c`: #343 merged 확인. v2.102.1, B
 | N03 | 부분 / 목표 모듈 미구현 | brstate.js:recordAcquisition/acknowledgeAcquisition/acknowledgeSettlement/appendNews/takeNews, br.js/village.js, main.js:showTownNews/closeJoin | 획득/정착/영수증 projection 및 읽음 command, 중복/순서. 보상 재지급 금지 |
 | P01 | 모듈 완료 / 제품 부분 | persistence/{envelope,idb,repository}.js:createRepository; 현재 제품 store.js/save.js와 main writer; [P01](AR-P01-HANDOFF.md) | A01에서 production identity, repository CAS/epoch/lineage/receipt 및 pending/backup의 제품 단일 통합. 현재 E08 Web Lock/저장 장애 보호를 보존 |
 | P02 | 부분 + 변경 필요 | playlog.js:entryOf/addLog/partsEvent/setPartsObserver, insight.js; main.js: finish 부근 로그 호출 | BR result.stats/이벤트 → 안정된 기록·부품 delta/조언; commit 후만 publish, 기존 포맷/기록 품질 유지, 기록 실패 비권위·RNG 불변 |
-| A01 | 통합 후보 PR (S7, 독립 검증·사용자 머지 대기) | app/{app,commands,owners,game,catalog,writer,product,backup,memory}.js, persistence/{envelope,repository}.js(receipt·schema 2), main.js와 각 view의 명령 연결; [A01 작업판](AR-A01-WORKBOARD.md), [A01 인수](AR-A01-HANDOFF.md) | 단일 P01 정본·명령당 CAS 1회·cmdId receipt·stale tab 차단·takeover·pending settlement·백업 코드·부팅 맞추기 완료. 실제 브라우저/Galaxy 새로고침·동시 탭 미검증(S8/P03·독립 검증 이관) |
+| A01 | S7 #363 머지 완료 | app/{app,commands,owners,game,catalog,writer,product,backup,memory}.js, persistence/{envelope,repository}.js(receipt·schema 2), main.js와 각 view의 명령 연결; [A01 작업판](AR-A01-WORKBOARD.md), [A01 인수](AR-A01-HANDOFF.md) | 단일 P01 정본·명령당 CAS 1회·cmdId receipt·stale tab 차단·takeover·pending settlement·백업 코드·부팅 맞추기 완료. 실제 Chromium 증거 인수; Galaxy 및 제품 동등성은 S9 |
 | U01 | 부분 + 변경 필요 | main.js:show/open*/applySettings 및 실제 touch/skill/pause; index.html/view.js | A01 projection/command 전환, 화면 흐름/튜토리얼/시연/뒤로가기/입력 중복 방지, 실제 모바일 |
 | U02 | 부분 + 변경 필요 | battle/campaign-view.js/telegraph-view.js/projection.js, render.js, *view.js, townworld.js/townscene.js | 신규 BR cue·경고 표시 인수, 마을/장면/시설/효과·카피 정합, 승인 ART-DELIVERY만 연결, fallback/모바일 성능. 전수 원화 재조사 금지 |
 | U03 | 기존 기능 있음 / 통합 필요 | audio.js/music.js/main.js:applySettings | 설정 owner와 명령 연결, 음향/진동/저사양/hold 제어; UI 시간/설정이 판정 변경하지 않음 |
@@ -50,8 +50,8 @@ main `2b172c105fef861780c8305669b109a77236194c`: #343 merged 확인. v2.102.1, B
 | S5 | N01~03 장면·인연·알림 | C01/M01/M02/M05 facts/event. 원고 공급과 병렬 가능, M05와 village/brstate 공유 변경 직렬. 승인된 기존 기능만 |
 | S6 | P02 기록·분석 | G result/M04 event 확정 후 S4/S5와 병렬 가능. playlog/insight 모듈 위주, main 연결은 A01로 이관 |
 | S7 | A01 + M02/M04/P01 실제 통합 | S1~6 owner contracts. main/store/save/shared lifecycle 전담, 실제 저장/경제/출격/정산/장면 cmd 통합. 다른 세션은 해당 공유 파일 변경 금지 |
-| S8 | U01~03 + P03 | A01 계약과 승인 ART-DELIVERY. 필요시 U02 아트 binding/표현과 U01/U03 화면·설정 분리, main/index/sw 충돌은 단일 통합 owner. P03 최종 cache 검증 |
-| S9 | AR-EQ | 전 모듈 연결 완료, 247 ID 검증 및 기존 oracle/승인 변경, 실제 모바일·저장/경제·실기 경계. 최종 독립 검증 1회 원칙 |
+| S8 | U01~03 + P03 (#366 후보) | [통합 인수](AR-U01-U03-P03-HANDOFF.md). A01 계약과 승인 ART-DELIVERY. 필요시 U02 아트 binding/표현과 U01/U03 화면·설정 분리, main/index/sw 충돌은 단일 통합 owner. P03 최종 cache 검증 |
+| S9 | AR-EQ (#366 Draft/HOLD) | [247행 추적](AR-EQ-TRACE.tsv) · [증거/잔여](AR-EQ-RESULTS.md). 전 모듈 연결 뒤 247 ID 검증 및 기존 oracle/승인 변경, 실제 모바일·저장/경제·실기 경계. 최종 독립 검증 1회 원칙 |
 | S10 | ST-03R → ST-04/06 → BR10 → CD-BAL → BR11 | TO-BE 재매핑, 잉여/부족·승인 신 콘텐츠/서사/아트 실제 통합, 그 후 밸런싱 및 출시. 기존 승인/ S-DONE/A-DONE/G1/G2 게이트 유지 |
 
 병렬 효율: S1/S2의 전체 구현을 무조건 동시 시작하지 않는다. main/core는 단일 소유 세션, 소유 신규 모듈/시험만 병렬. P02는 결과/이벤트 계약이 고정된 시점에 조기 병렬. 서사·아트 제작은 기존 총괄 독립, U02/BR10 연결 시 납품 gate만 사용. 각 PR의 patch/sw/RULES는 통합 직전 동기화. 총괄만 공통 PLAN 작업판 정리. 기존 미결 PR은 참조/보류이며 재활성화하지 않는다.

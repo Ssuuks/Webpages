@@ -14,7 +14,7 @@ import { createGround } from './pix/ground.js';
 import { frameRaster, outline } from './pix/raster.js';
 import { facilityRaster, FACILITY_ART_IDS, FACILITY_ART_LABEL } from './pix/townprops.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
-import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC } from './settlementart.js';
+import { RAID_BACKDROP, RAID_GATES, raidGateTile, PORTRAITS_SRC, PORTRAIT_SLOTS, isPortraitAtlas, portraitAtlasTile } from './settlementart.js';
 
 /* 화면 배치: 분대는 화면 높이 70%, 영웅은 그 바로 뒤(78% 안 — 엄지가 쉬는 아래쪽 버튼·안내는 비운다).
    카메라는 분대 24m 뒤(망원) — 분대를 아래에 두고 앞을 멀리·크게 본다(390×844에서 40m 앞 게이트 폭 25px), 분대 자리의 도트 크기는 그대로.
@@ -682,14 +682,13 @@ export function createRenderer(cvs) {
     const image = new Image();
     image.onload = () => {
       try {
-        const ids = ['mungchi', 'bori', 'nabi', 'fox', 'penguin', 'cat', 'sprite', 'newt', 'puppy'];
-        if (image.naturalWidth !== 576 || image.naturalHeight !== 576) { resolve(false); return; }
-        ids.forEach((id, slot) => {
+        if (!isPortraitAtlas(image)) { resolve(false); return; }
+        PORTRAIT_SLOTS.forEach((id) => {
           const c = mkCanvas(32, 32), g = c.getContext('2d');
           g.fillStyle = OUT; g.fillRect(0, 0, 32, 32);
           g.imageSmoothingEnabled = true;
           g.imageSmoothingQuality = 'high';
-          g.drawImage(image, (slot % 3) * 192, Math.floor(slot / 3) * 192, 192, 192, 1, 1, 30, 30);
+          g.drawImage(image, ...portraitAtlasTile(id), 1, 1, 30, 30);
           paintedFaces.set(id, { img: c, sx: 0, sy: 0, w: 32, h: 32 });
         });
         dirty = true;
@@ -4283,10 +4282,21 @@ export function createRenderer(cvs) {
     if(s.battleBodies){
       for(const b of s.battleBodies) {
         ctx.fillStyle=b.team==='ally'?HB_COL.squad:HB_COL.foe;
-        for(const c of b.circles)for(let i=0;i<16;i++){
-          const a=i*Math.PI/8,n=(i+1)*Math.PI/8;
-          hbLine(c.x+c.r*Math.cos(a),c.z+c.r*Math.sin(a),c.x+c.r*Math.cos(n),c.z+c.r*Math.sin(n));
+        if(b.contactOnly)ctx.fillStyle='#FFAA44';
+        for(const c of b.shapes??b.circles){
+          if(c.hx!==undefined){
+            const x0=c.x-c.hx,x1=c.x+c.hx,z0=c.z-c.hz,z1=c.z+c.hz;
+            hbLine(x0,z0,x1,z0);hbLine(x1,z0,x1,z1);hbLine(x1,z1,x0,z1);hbLine(x0,z1,x0,z0);
+          }else for(let i=0;i<16;i++){
+            const a=i*Math.PI/8,n=(i+1)*Math.PI/8;
+            hbLine(c.x+c.r*Math.cos(a),c.z+c.r*Math.sin(a),c.x+c.r*Math.cos(n),c.z+c.r*Math.sin(n));
+          }
         }
+      }
+      for(const a of s.battleContactAreas??[]){
+        ctx.fillStyle=a.kind==='clash'?'#FF4040':'#FFAA44';
+        hbLine(a.x0,a.z0,a.x1,a.z0);
+        if(a.kind==='zone'){hbLine(a.x1,a.z0,a.x1,a.z1);hbLine(a.x1,a.z1,a.x0,a.z1);hbLine(a.x0,a.z1,a.x0,a.z0);}
       }
       return;
     }

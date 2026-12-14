@@ -60,7 +60,7 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   }}});
   const equip=b.command({kind:'setMods',add:[{src:'raid:launch',mod:'bmod:ally-saw-special-guard'}]});
   if(!equip.ok)throw new Error('Raid loadout: '+equip.reason);
-  return Object.freeze({view:b.view,facts:b.facts,result:b.result,cues:b.cues,settlementFacts:()=>raidSettlementFacts(b.result(),sources,raid),
+  return Object.freeze({view:b.view,heroActiveDuration:b.heroActiveDuration,facts:b.facts,result:b.result,cues:b.cues,settlementFacts:()=>raidSettlementFacts(b.result(),sources,raid),
     rewardInfo:key=>rewards[key]?Object.freeze({...rewards[key]}):null,
     step(input){
       const f=b.facts();

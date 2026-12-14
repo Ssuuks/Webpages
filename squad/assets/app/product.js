@@ -10,6 +10,16 @@ import {createWriterLock} from './writer.js';
 import {createIndexedDbAdapter} from '../persistence/idb.js';
 import {createTelemetry} from '../domain/telemetry.js';
 
+/** Screen admission for the persisted active battle. The caller supplies
+ * the engine's versions: this port does not own or import battle rules. */
+export function usableSavedRun(a,{sim,endlessVersion,acceptsEndlessCheckpoint=cp=>cp?.v===endlessVersion}){
+  const r=a?.kind==='battle'?a.payload:null;
+  if(!r||r.id!==a.runId||r.sim!==sim)return null;
+  return (r.mode==='endless'
+    ? r.v===3&&a.source==='endless'&&acceptsEndlessCheckpoint(r.state)
+    : r.v===2&&a.source==='campaign')?r:null;
+}
+
 export const APP_CHANNEL='numbers-squad.ar.app';
 /** storage / admission failures (not rule rejections) */
 export const STORAGE_CODES=Object.freeze(['read-only','stale-writer','quota','permission','unavailable','damaged',

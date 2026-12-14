@@ -1,5 +1,31 @@
 // G01 owns calibrated selection and launch policy; no battle or permanent writes.
-import {LEARN,LEARN_IDS,learnAtLevel} from '../roster.js';
+import {LEARN,LEARN_IDS,learnAtLevel,BUILD} from '../roster.js';
+import {hash} from '../kernel/hash.js';
+import {rand} from '../kernel/rng.js';
+const knS=(s,id)=>!s?.learn||s.learn.includes(id);
+function shuffle(g,a) {
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rand(g)*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+const CYC_BOSS = { rot: ['volley', 'charge', 'line', 'wide', 'double', 'drumroll', 'firespray'] };
+
+export function campaignBossPatterns(s,tag,version='squad-v1') {
+  const none = { pats: [], king: false };
+  if (!s || s.endless || !(s.cyc >= 2)) return none;
+  const L = s.L;
+  if (tag !== 'hard' && tag !== 'super') return none;
+  const teach = s.cyc === 2 ? LEARN_IDS.find((id) => LEARN[id].boss && LEARN[id].L === L) : null;
+  if (teach && teach !== 'king') return { pats: [{ k: teach, up: 0 }], king: false };
+  if (tag === 'super' && knS(s, 'king')) {
+    let sp = BUILD.bossPat.order.filter((k) => k !== 'slam' && knS(s, k)).concat(['drumroll', 'firespray'].filter((k) => knS(s, k)));
+    // 대왕을 처음 가르치는 L30은 1바퀴 순서 그대로, 그 뒤는 레벨마다 섞는다(문턱 셋이라 넷까지만 나온다). 4회차부터는 3회차의 순서(배치처럼 — prepareCycle)
+    if (!teach) sp = shuffle({ rs: hash(version, 'cycKing', Math.min(s.cyc, 3), L) }, sp);
+    return { pats: [{ k: 'slam', up: knS(s, 'double') ? 1 : 0 }, ...sp.map((k) => ({ k, up: 0 }))], king: true };
+  }
+  const pool = CYC_BOSS.rot.filter((k) => knS(s, k));
+  return pool.length ? { pats: [{ k: pool[Math.floor(L / 5) % pool.length], up: 0 }], king: false } : none;
+}
+
 export function createCampaignGenerator({buildLevel,getCal,getCycles,sim:SIM}) {
   const cache = new Map();
 
