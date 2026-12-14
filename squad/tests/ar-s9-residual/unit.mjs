@@ -365,7 +365,7 @@ test('B1-R F05-08/17: production leap landing is fixed and real boss enters enra
 /* Characterizations are executed discrepancy witnesses, NOT parity passes.
  * Change these to positive regressions when the governing pattern contract
  * is reconciled with the regional boss catalog. */
-test('B1-R F05-25 CHARACTERIZATION: actual king and elite enter identical regional slots and only one HP phase',()=>{
+test('B1-R F05-25 learned king enters three HP phases while early teaching grade remains single-phase',()=>{
  const launch=L=>{
    const lv=prepareLevel(L,2);
    const p=createCampaignSession({content:C,runId:'s9-king-'+L,level:{...lv,speed:2,arenaZ:1,rows:[],foes:[],props:[],
@@ -381,12 +381,15 @@ test('B1-R F05-25 CHARACTERIZATION: actual king and elite enter identical region
    assert.ok(reached);assert.equal(p.result()?.outcome,'won');
    return {grade:p.checkpoint().battle.config.mode.grade,phases,slots};
  };
- const e=launch(5),k=launch(10);
+ const e=launch(5),k=launch(10),learned=launch(30);
  assert.equal(e.grade,'elite');assert.equal(k.grade,'king');
  assert.deepEqual(BUILD.bossPat.phase,[.75,.5,.25]);
  assert.deepEqual(e.phases,[1]);assert.deepEqual(k.phases,[1]);
- assert.deepEqual(k.slots,e.slots);assert.deepEqual(k.slots[0],k.slots[1]);
- console.log('F05-25 observed king vs elite',JSON.stringify({e,k,oracle:BUILD.bossPat.phase}));
+ assert.notDeepEqual(k.slots[0],e.slots[0]);assert.deepEqual(k.slots[0],k.slots[1]);
+ assert.equal(learned.grade,'king');assert.deepEqual(learned.phases,[1,2,3]);
+ assert.notDeepEqual(learned.slots[0],learned.slots[1]);
+ assert.notDeepEqual(learned.slots[2],learned.slots[3]);
+ console.log('F05-25 king phases',JSON.stringify({e,k,learned,oracle:BUILD.bossPat.phase}));
 });
 test('B1-R F11-06 G02 rage supplies distinct learned regional supplements and executes them',()=>{
  const launch=(lv,learn)=>{
@@ -427,13 +430,13 @@ test('B1-R F11-06 G02 rage supplies distinct learned regional supplements and ex
 test('F05-21 real charge warning is cancelled by warning-period HP damage, and JSON resume agrees',()=>{
   let witness=null;
   for(const attackMul of [.03,.06,.12,.24,.48,1,2,4]){
-    const b=battle({}, {attackMul});
+    const b=battle({}, {attackMul,troops:1});
     ok(b.command({kind:'enterArena',boss:'bboss:park',x:0,dz:14,speed:.01,hp:1000}));
     let saved=null, warn=null;
     for(let i=0;i<1200&&!b.result();i++){
       b.step({tx:0});
       const t=b.state().foes.boss?.tele.find(x=>x.kind==='charge');
-      if(t&&!saved){warn=t;saved=b.checkpoint();}
+      if(t&&!saved){warn=t;saved=b.checkpoint();ok(b.command({kind:'grantTroops',n:199,why:'test'}));}
       if(saved&&b.cues().some(x=>x.kind==='bossStagger'&&x.reason==='charge-block')){
         witness={b,saved,warn};break;
       }
@@ -449,6 +452,7 @@ test('F05-21 real charge warning is cancelled by warning-period HP damage, and J
   assert.ok(!cp.foes.boss.tele.some(t=>t.kind==='charge'));
   assert.ok(!b.cues().some(x=>x.kind==='pattern'&&x.pat===warn.pat&&x.ok));
   const restored=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(saved))});
+  ok(restored.command({kind:'grantTroops',n:199,why:'test'}));
   while(restored.facts().tick<b.facts().tick)restored.step({tx:0});
   assert.deepEqual(restored.checkpoint(),cp);
 });
