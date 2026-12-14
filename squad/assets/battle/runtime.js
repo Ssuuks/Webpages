@@ -5,6 +5,7 @@
 // product: core.js/step.js/state.js (B01~05) are untouched until E07.
 import { DT, ValidationError, requireUint32 } from '../kernel/contracts.js';
 import { EDGE, ROAD } from './geometry.js';
+import { anyPart, inLine } from './l2/geometry.js';
 import { hash } from '../kernel/hash.js';
 import { keyedRng } from '../kernel/rng.js';
 import { createL2Session, restoreL2Session, MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
@@ -615,6 +616,23 @@ function runtime(cfg, content, st0, l20, ports) {
     BS.moveSquad(sq, input, fwd, finiteProduct(contributions('move.mul').map(x => x.v), MOVE_MUL_LIMIT));
     for (const k of BF.constrainSquad(ctx, prevX)) cues.push(k);
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
+    // Oracle F01-03: a squad may leave a warned slam, but cannot walk
+    // back into it from safety. Use the actual L2 line/body geometry
+    // rather than the retired lane-width approximation.
+    if(c.phase==='arena'&&prevX!==sq.x&&st.foes.boss?.tele.length){
+      const hit=(t,x)=>{
+        const sh=content.l2.require('l2ability',t.ability).data.shape;
+        return sh.kind==='line'&&anyPart(shape,{...shape,x,z:sq.z},p=>
+          inLine(t.ox,t.oz,t.dx,t.dz,sh.length.value,sh.width.value,p));
+      };
+      const guarded=st.foes.boss.tele.filter(t=>['slam','wide','double'].includes(t.role)&&!hit(t,prevX));
+      const enters=x=>guarded.some(t=>hit(t,x));
+      if(enters(sq.x)){
+        let safe=prevX,unsafe=sq.x;
+        for(let i=0;i<24;i++){const mid=(safe+unsafe)/2;if(enters(mid))unsafe=mid;else safe=mid;}
+        sq.x=safe;sq.vx=0;
+      }
+    }
     if (!BS.sameShape(shape, S.l2.body(st.forces.body.l2))) { S.l2.setShape(st.forces.body.l2, shape); cues.push({ kind: 'shape', n: sq.n }); }
     sq.shapeN = sq.n;
     BA.followSquad(ctx);
