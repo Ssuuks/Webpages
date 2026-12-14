@@ -473,3 +473,42 @@ test('B1-R F17-08 CHARACTERIZATION: two registered BR leaders are absent from M0
  }
  console.log('F17-08 roster missing registered eutteum and click',Object.keys(base.members));
 });
+
+test('B1-R F17-08: remaining selectable numeric supports change their actual product effects',async()=>{
+ const content=await createProductBattleContent();
+ const f=rosterFacts({maxLevel:61,endedCycles:2,cycle2MaxLevel:61,stars:360,perfectCycle:true});
+ const base=structuredClone(ok(reduceRoster(catalog,createRoster(),f,{type:'join-progress',autoLead:true},port(rich()))).roster);
+ const data=[];
+ const launch=(key,res,scene,lead='mungchi',other=[])=>{
+   const s=structuredClone(base);
+   s.ownedSlots=3;
+   s.deck={lead:'mate:'+lead,support:[key,...other].map(k=>'mate:'+k)};
+   for(const id of [s.deck.lead,...s.deck.support])Object.assign(s.members[id],{level:5,star:5,resonance:id==='mate:'+key?res:0});
+   const screen=newEndless(endlessOptionsFromRoster(projectLoadout(catalog,s,f,{mode:'endless'}),{seed:151,unl:3,start:200}));
+   screen.hero.charge=0;screen.speed=0;screen.arenaZ=120;
+   for(const key of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[key]=[];
+   scene(screen);
+   return makeEndlessProduct({content,screen,runId:'s9-support-'+key});
+ };
+ const measure=(key,scene,metric,{lead='mungchi',other=[],ticks=240,skill=false,lower=false}={})=>{
+   const a=launch(key,0,scene,lead,other),b=launch(key,5,scene,lead,other);
+   for(let i=0;i<ticks;i++)for(const p of [a,b])p.step({tx:0,skill:skill&&i===0});
+   const x=metric(a),y=metric(b);
+   assert.ok(lower?y<x:y>x,key+': '+x+' -> '+y);
+   const resumed=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+   for(let i=0;i<60;i++){b.step({tx:0});resumed.step({tx:0});}
+   assert.deepEqual(b.checkpoint(),resumed.checkpoint());
+   data.push([key,x,y]);
+ };
+ const target=s=>{s.foes=[{id:890,kind:'grunt',x:0,z:2.8,hp:100000,spd:0}];};
+ const damage=(p,prefix)=>Object.entries(p.checkpoint().battle.stats.damage).filter(([k])=>k.startsWith(prefix)).flatMap(([,v])=>Object.values(v)).reduce((x,y)=>x+y,0);
+ measure('mungchi',s=>{s.speed=2;s.rows=[{z:1,cells:[{x0:-5,x1:5,op:'add',v:40}]}];},p=>p.view().n,{lead:'fox',ticks:90});
+ measure('fox',target,p=>damage(p,'hero:'));
+ measure('penguin',()=>{},p=>p.view().hero.charge,{ticks:120});
+ measure('cat',target,p=>damage(p,'hero:'),{other:['fox']});
+ measure('sprite',s=>{s.flames=[{road:true,x:0,z:1,w:4,len:6}];},p=>p.view().ledger.lost,{ticks:600,lower:true});
+ measure('newt',s=>{s.hero.charge=1;},p=>p.view().hero.act,{skill:true,ticks:2});
+ measure('puppy',s=>{s.props=[{id:890,kind:'crate',x0:-1,x1:1,z:3,hp:1,reward:{type:'men',v:80}}];},p=>p.view().ledger.gained,{ticks:240});
+ measure('nabi',s=>{s.props=[{id:890,kind:'cage',x0:-1,x1:1,z:3,hp:1,reward:{type:'unit',k:'sniper'}}];s.foes=[{id:891,kind:'grunt',x:0,z:10,hp:100000,spd:0}];},p=>damage(p,'special:'),{ticks:600});
+ console.log('F17-08 actual numeric supports',JSON.stringify(data));
+});
