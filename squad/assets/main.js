@@ -988,7 +988,7 @@ function showEndgameNote() {
   if (data.tips.endgame) return false;
   markTip('endgame');
   if (data.maxL <= 1 || endedCycles(data) >= 1) return false;
-  notice('끝이 생겼어요', `레벨 ${CYCLE_LEVELS}의 대왕 곰곰이를 물리치면 엔딩이에요. 그 뒤에는 더 센 2회차(강화·대장 상한이 풀려요), 죽을 때까지 이어지는 무한모드, 무전탑 호출과 지원 칸이 열려요.`, [{ label: '알겠어요', primary: true }]);
+  notice('1회차 엔딩', `레벨 ${CYCLE_LEVELS}의 대왕 곰곰이를 물리치면 1회차 엔딩을 볼 수 있어요.`, [{ label: '확인', primary: true }]);
   return true;
 }
 function setJoinDetails(show, focus = true) {
@@ -1539,7 +1539,7 @@ function tryStart(L, opts = {}) {
     afterStory(goTitle);
     return;
   }
-  if (cyc > 1 && !C2_OPEN) { toast('2회차는 준비 중이에요. 1회차 레벨과 원정 지도는 계속 할 수 있어요', 2600); goTitle(); return; }   // BT-C: C1(115판)까지
+  if (cyc > 1 && !C2_OPEN) { toast('2회차는 준비 중이에요. 1회차는 계속 플레이할 수 있어요.', 2600); goTitle(); return; }   // BT-C: C1(115판)까지
   opts = { ...opts, cycle: cyc };
   const r = pendingRun();
   if (terminalSavedRun(r)) { resumeRun(); return; }
