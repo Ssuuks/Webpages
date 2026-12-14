@@ -30,8 +30,8 @@ export async function generateV1(){
    const {walletBalance}=await load('domain/wallet.js');
    const content=await createProductBattleContent();
    const ok=r=>assert.equal(r.ok,true,JSON.stringify(r));
-   const out={source:SOURCE,sim:SIM,cases:{}};
-   for(const name of ['resonance','fog','campaign']){
+   const out={source:SOURCE,sim:SIM,cases:{},terminalFacts:{}};
+   for(const name of ['resonance','fog','campaign','terminal']){
      const runId='s9-compat-'+name,source=name==='campaign'?'campaign':'endless';
      const adapter=createMemoryAdapter(),c=createCommands({catalog:appCatalog});
      let n=0;
@@ -44,11 +44,17 @@ export async function generateV1(){
      ok(await app.dispatch({type:'seed'}));
      let p,record;
      if(source==='endless'){
-       const opt={seed:151,start:200,build:2,unl:3,...(name==='resonance'?{hero:{id:'mungchi',lv:5},pets:[{id:'bori',lv:5}],res:{mungchi:5,bori:5}}:{})};
+       const opt={seed:151,start:200,build:2,unl:3,...(['resonance','terminal'].includes(name)?{hero:{id:'mungchi',lv:5},pets:[{id:'bori',lv:5}],res:{mungchi:5,bori:5}}:{})};
        const screen=newEndless(opt);
        screen.speed=0;screen.arenaZ=120;
        for(const k of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[k]=[];
        if(name==='fog')screen.endless.mut=['fog','fog'];
+       if(name==='terminal'){
+         screen.speed=2;
+         screen.endless.mut=['fog','fog'];
+         screen.props=[{id:880,kind:'crate',x0:-1,x1:1,z:4,hp:1,reward:{type:'coin',v:75}}];
+         screen.rows=[{z:12,cells:[{x0:-5,x1:5,op:'add',v:-1000}]}];
+       }
        p=makeEndlessProduct({content,screen,runId});
        record=()=>({v:3,sim:SIM,mode:'endless',id:runId,at:1000,L:screen.L,seed:151,start:200,fire:0,support:0,state:p.checkpoint()});
      }else{
@@ -58,16 +64,23 @@ export async function generateV1(){
      }
      const active=()=>{const payload=record();return {kind:'battle',runId,source,payload,rng:payload.state.battle.rng};};
      ok(await app.dispatch({type:'run.launch',runId,source,mode:source,active:active(),...(source==='endless'?{supply:{cost:300,relicFree:true}}:{})}));
-     for(let i=0;i<120;i++)p.step({tx:name==='fog'?4.4:0});
+     if(name==='terminal'){
+       for(let i=0;i<1800&&!p.result();i++)p.step({tx:0});
+       assert.equal(p.result()?.outcome,'lost');
+       const facts=p.settlementFacts();
+       assert.equal(facts.crateCoins,75);
+       assert.equal(facts.kills,0);assert.equal(facts.bank,0);
+       out.terminalFacts[name]=JSON.parse(JSON.stringify({facts,result:p.result()}));
+     }else for(let i=0;i<120;i++)p.step({tx:name==='fog'?4.4:0});
      ok(await app.checkpoint(active()));
      const saved=app.active();
      assert.equal(saved.payload.state.battle.v,6);
-     assert.equal(saved.payload.state.battle.clock.tick,120);
+     if(name!=='terminal')assert.equal(saved.payload.state.battle.clock.tick,120);
      if(source==='endless'){
        assert.equal(saved.payload.state.v,1);
        assert.equal(walletBalance(appCatalog,app.game().wallet,W.coins),700);
        assert.equal(walletBalance(appCatalog,app.game().wallet,W.relicTicket),0);
-       if(name==='resonance'){
+       if(['resonance','terminal'].includes(name)){
          assert.deepEqual(saved.payload.state.mode.coinSupport.resonance,{mungchi:5,bori:5});
          assert.equal(saved.payload.state.battle.config.loadout.kitResonance,undefined);
        }else{
