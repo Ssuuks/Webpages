@@ -7,6 +7,11 @@ import {recordEndlessBoss,creditEndlessBoss} from './endless-ledger.js';
 // battle cannot resume under these changed rules; permanent save schema and
 // campaign/defense checkpoint versions are deliberately unchanged.
 export const ENDLESS_SESSION_VERSION=2;
+// Product v1 terminal records are immutable outcomes, not resumable battles.
+// Still require the ordinary BR checkpoint admission and result validation.
+export const legacyEndlessTerminal=cp=>cp?.v===1&&cp.battle?.config?.mode?.kind==='endless'&&
+  ['won','lost'].includes(cp.battle?.clock?.phase);
+export const acceptsEndlessCheckpoint=cp=>cp?.v===ENDLESS_SESSION_VERSION||legacyEndlessTerminal(cp);
 const copy=x=>structuredClone(x);
 const choices=o=>o.options.map(x=>x.commands??[]);
 function valid(meta) {
@@ -23,7 +28,8 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   let mode=copy(checkpoint?.mode??meta);
   const runId=cfg?.runId;
   if(cfg?.mode?.win!=='none'||cfg.mode.kind!=='endless'||!valid(mode)||
-      (checkpoint&&checkpoint.v!==ENDLESS_SESSION_VERSION))throw new TypeError('Invalid endless active run');
+      (checkpoint&&!acceptsEndlessCheckpoint(checkpoint)))throw new TypeError('Invalid endless active run');
+  const resultOnly=legacyEndlessTerminal(checkpoint);
   let pending=null, blocked=false, planned,revision=0;
   const offerToken=()=>mode.offer?JSON.stringify([mode.offer.id,mode.offerGeneration??0]):null;
   const ports={planChoice:()=>planned,onFact(f,live){
@@ -66,6 +72,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   };
   captureTerminal();
   const step=input=>{
+    if(resultOnly)return;
     if(blocked)throw new Error('Endless BR transaction is blocked');
     pending=null;
     const reject=b.facts().hookRejected;
@@ -81,7 +88,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
     mode:()=>copy(mode),revision:()=>revision,offerToken,
     choose(i,drop,expected=offerToken()){
       const o=mode.offer,pick=o?.options[i];
-      if(blocked||!Number.isInteger(i)||!pick||expected!==offerToken())return false;
+      if(resultOnly||blocked||!Number.isInteger(i)||!pick||expected!==offerToken())return false;
       if(policy.choose){
         const draft=policy.choose(copy(mode),i,drop,b.view(),b.activeModifiers());
         if(!draft||!valid(draft.next)||!Array.isArray(draft.commands)||
@@ -98,7 +105,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
     },
     reroll(expected=offerToken()){
       const before=mode.offer;
-      if(blocked||!before||expected!==offerToken())return false;
+      if(resultOnly||blocked||!before||expected!==offerToken())return false;
       const plan=copy(policy.reroll?.(copy(mode),b.facts()));
       const offer=plan?.offer??plan;
       if(!validOffer(offer,mode.segment)||offer.id!==before.id)return false;
@@ -106,7 +113,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
       mode={...mode,...plan?.meta,offer,offerGeneration:(mode.offerGeneration??0)+1};revision++;return true;
     },
     abort(){
-      if(blocked)return false;
+      if(resultOnly||blocked)return false;
       if(!b.command({kind:'abort'}).ok)return false;
       mode={...mode,offer:null};
       if(mode.policy?.endless)mode.policy.endless.offer=null;
@@ -114,7 +121,7 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
     },
     checkpoint(){
       if(blocked)throw new Error('Endless BR transaction is blocked');
-      return {v:ENDLESS_SESSION_VERSION,battle:b.checkpoint(),mode:copy(mode)};
+      return {v:resultOnly?1:ENDLESS_SESSION_VERSION,battle:b.checkpoint(),mode:copy(mode)};
     },
   });
 }
