@@ -538,3 +538,68 @@ test('F05-21 warning summons six live runners exactly once; hit and dodge use di
   assert.deepEqual(restored.checkpoint(),miss.p.checkpoint());
   console.log('F05-21 escort and ram',JSON.stringify({escortIds,hit:hit.ram,miss:miss.ram,hitLosses:hit.losses,missLosses:miss.losses}));
 });
+
+ 
+// S9-B1-FINAL: generated row selection and actual G02 reroll, not catalog-only assertions.
+test('B1 FINAL F03-08 generated consecutive trap rows execute and restore on both lanes',()=>{
+  const pair=l=>l.rows.findIndex((r,i)=>r.kind==='trap'&&r.cells.some(c=>c.op==='mul')&&
+    l.rows[i+1]?.kind==='trap'&&l.rows[i+1].cells.every(c=>c.op==='div'||(c.op==='add'&&c.v>=0)));
+  const lv=findLevel(l=>pair(l)>=0),i=pair(lv),src=lv.rows.slice(i,i+2),p=projected(lv);
+  const rows=src.map(r=>({...p.rows.find(x=>x.z===r.z),z:r.z-src[0].z+20}));
+  for(const lane of [0,1]){
+    const x=(rows[0].cells[lane].x0+rows[0].cells[lane].x1)/2;
+    const b=battle({speed:6,rows},{troops:200});
+    const first=[];
+    for(let t=0;t<1200&&!first.length&&!b.result();t++){b.step({tx:x});first.push(...b.cues().filter(c=>c.kind==='gate'));}
+    assert.equal(first.length,1);assert.equal(first[0].cell,lane);
+    const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+    const second=[];
+    for(let t=0;t<1200&&!second.length&&!b.result();t++){b.step({tx:x});re.step({tx:x});second.push(...b.cues().filter(c=>c.kind==='gate'));assert.deepEqual(re.cues(),b.cues());}
+    assert.equal(second.length,1);assert.equal(second[0].cell,lane);
+    assert.notEqual(first[0].row,second[0].row);
+    assert.deepEqual(re.checkpoint(),b.checkpoint());
+    for(const gate of [first[0],second[0]])assert.equal(gate.n,gate.op==='mul'?gate.before*gate.value:gate.op==='div'?Math.ceil(gate.before/gate.value):gate.before+gate.value);
+    assert.equal(b.facts().n,second[0].n);
+    console.log('B1 FINAL trap',JSON.stringify({lane,first:first[0],second:second[0]}));
+  }
+});
+test('B1 FINAL F11-02 actual endless offer reroll spends once and rejects stale choice',()=>{
+  const p=makeEndlessProduct({content:C,runId:'s9-final-reroll',screen:newEndless({seed:531,start:200,fire:12,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost'],supply:{revive:true}})});
+  for(let i=0;i<6000&&p.facts().phase!=='offer'&&!p.session.result();i++)p.step(campaignBotInput(p.screen));
+  assert.equal(p.facts().phase,'offer');
+  const old=p.offerToken(),before=p.session.mode().policy.endless.bld,t=p.facts().tick;
+  assert.ok(before.rr>0);assert.equal(p.reroll(old),true);
+  const token=p.offerToken(),after=p.session.mode().policy.endless.bld;
+  assert.notEqual(token,old);assert.equal(after.rr,before.rr-1);assert.equal(after.rrn,before.rrn+1);
+  assert.equal(p.choose(0,undefined,old),false);assert.equal(p.reroll(old),false);
+  assert.equal(p.facts().tick,t);
+  const re=makeEndlessProduct({content:C,checkpoint:JSON.parse(JSON.stringify(p.checkpoint()))});
+  assert.equal(re.offerToken(),token);assert.deepEqual(re.session.mode().offer,p.session.mode().offer);
+  assert.equal(re.choose(0,undefined,token),true);assert.equal(p.choose(0,undefined,token),true);
+  assert.deepEqual(re.facts(),p.facts());
+  // Wrapper persists the previous arena timing cache into mode on checkpoint.
+  // An offer restore retains these three historical fields in session.mode();
+  // compare all other policy state and the actual BR checkpoint, not cache placement.
+  const policyState=m=>{const {arenaTick,arenaN,arenaLost,...rest}=m;return rest;};
+  assert.deepEqual(policyState(re.session.mode()),policyState(p.session.mode()));
+  assert.deepEqual(re.checkpoint().battle,p.checkpoint().battle);
+  assert.deepEqual(re.session.mode().ledger,p.session.mode().ledger);
+});
+
+test('B1 FINAL F01-03 slam permits exit and prevents re-entry until judgement',()=>{
+  const b=battle({}, {troops:20});
+  ok(b.command({kind:'enterArena',boss:'bboss:desert',x:0,dz:10,speed:.01,hp:100000}));
+  let warn=null;
+  for(let i=0;i<480&&!warn&&!b.result();i++){b.step({tx:0});warn=b.view().telegraphs.find(t=>t.source==='boss'&&t.role==='slam');}
+  assert.ok(warn);
+  const n=b.facts().n;
+  run(b,40,{tx:4.4});
+  assert.ok(b.view().squad.x>2);
+  const re=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  const ticks=Math.ceil((warn.judgeAt-b.view().t)*60);
+  const losses=[];
+  for(let i=0;i<ticks;i++){b.step({tx:0});re.step({tx:0});losses.push(...b.cues().filter(c=>c.kind==='loss'&&c.cause==='boss'));}
+  assert.equal(losses.length,0);assert.equal(b.facts().n,n);
+  assert.ok(b.view().squad.x>0.5,'cannot move back into warned line');
+  assert.deepEqual(re.checkpoint(),b.checkpoint());
+});
