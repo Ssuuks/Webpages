@@ -149,7 +149,7 @@ function admitArenaShapes(s, content, field, z, fd, boss) {
 /** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
 function admitStage(s, content, f) {
   if (!s || typeof s !== 'object') bad(f, 'object required');
-  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ', 'walls', 'pads', 'winds', 'zones', 'recoveryFloor'].includes(k)) bad(f + '.' + k, 'unknown');
+  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ', 'walls', 'pads', 'winds', 'zones', 'recoveryFloor','edgeLoss'].includes(k)) bad(f + '.' + k, 'unknown');
   if (!(s.speed >= 0) || !Number.isFinite(s.speed)) bad(f + '.speed', 'nonnegative');
   const sorted = (list, g) => { if (!Array.isArray(list)) bad(g, 'array'); list.forEach((x, i) => { if (!x || !Number.isFinite(x.z) || (i && x.z < list[i - 1].z)) bad(g, 'sorted by z'); }); };
   sorted(s.rows, f + '.rows'); sorted(s.foes, f + '.foes'); sorted(s.props, f + '.props');
@@ -183,6 +183,17 @@ function admitStage(s, content, f) {
   for (const x of s.props) { admitEncounter(x, f + '.props'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); admitSweep(x, d, f + '.props.sweep'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
+  if(s.edgeLoss!==undefined){
+    const e=s.edgeLoss,g=f+'.edgeLoss';
+    if(!e||Object.keys(e).sort().join(',')!=='cause,exclude,outside,rates,ward'||
+       typeof e.cause!=='string'||!isSrc(e.cause)||!Number.isFinite(e.outside)||e.outside<0||e.outside>ROAD||
+       !Array.isArray(e.rates)||e.rates.length<2||e.rates.length>3||e.rates[0]!==0||
+       e.rates.some((v,i)=>!Number.isFinite(v)||v<0||v>1||(i&&v<e.rates[i-1]))||
+       !e.ward||Object.keys(e.ward).sort().join(',')!=='kind,lv')bad(g,'invalid edge loss');
+    const ward=defOf(content,e.ward.kind,'bspecial');
+    if(!Number.isSafeInteger(e.ward.lv)||e.ward.lv<1||e.ward.lv>specialMaxLv(ward)||!Array.isArray(e.exclude))bad(g,'ward/exclusion');
+    band(e.exclude,g+'.exclude',w=>{if(Object.keys(w).sort().join(',')!=='z0,z1')bad(g,'invalid exclusion');});
+  }
   if(s.recoveryFloor!==undefined&&(!Number.isSafeInteger(s.recoveryFloor)||s.recoveryFloor<1))bad(f+'.recoveryFloor','positive integer');
   admitStageShapes(s,content,f);
   return s;
@@ -461,6 +472,23 @@ function runtime(cfg, content, st0, l20, ports) {
     }
     fault('barrier did not settle');
   }
+  function applyLossUnits(units) {
+    const st=S.st,sq=st.squad;
+    const before = new Map(sq.sp.map(x=>[x.order,x]));
+    const drop = (o,kind) => {
+      const x=before.get(o);
+      if(x) st.stats.activity.down[x.kind]=x.lv;
+      BA.dropSpecial(ctx,o);st.stats.activity.spLost++;
+      cues.push({kind,order:o});
+    };
+    for (const u of units) {
+      if (sq.wiped) break;
+      const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe(), cfg.initial?.lossMul ?? 1);
+      cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
+      for (const o of r.deaths) drop(o,'specialLost');
+    }
+    if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) drop(o,'specialLeft');
+  }
   function distribute(evs) {
     const st = S.st, body = st.forces.body, sq = st.squad;
     const abOf = new Map(), roles = [];
@@ -488,20 +516,7 @@ function runtime(cfg, content, st0, l20, ports) {
       else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
         x: S.l2.body(ev.src)?.x ?? sq.x });
     });
-    const before = new Map(sq.sp.map(x=>[x.order,x]));
-    const drop = (o,kind) => {
-      const x=before.get(o);
-      if(x) st.stats.activity.down[x.kind]=x.lv;
-      BA.dropSpecial(ctx,o);st.stats.activity.spLost++;
-      cues.push({kind,order:o});
-    };
-    for (const u of units.values()) {
-      if (sq.wiped) break;
-      const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe(), cfg.initial?.lossMul ?? 1);
-      cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
-      for (const o of r.deaths) drop(o,'specialLost');
-    }
-    if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) drop(o,'specialLeft');
+    applyLossUnits(units.values());
     evs.forEach((ev, i) => {
       const who = roles[i];
       if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef, pipe()); }
@@ -660,6 +675,13 @@ function runtime(cfg, content, st0, l20, ports) {
       if (sq.wiped) return;
       for (const p of contactEvents) { if (eventsThisTick >= EVENT_BUDGET) followups.push(p); else runEvent(p); }
     })) return end();
+    // Road-edge attrition is an authored mode rule, not a fake fixed-damage L2 body.
+    const edgeN=BS.stepEdgeLoss(sq,ctx.stage.edgeLoss);
+    if(edgeN){
+      applyLossUnits([{unitKey:'edge:'+st.clock.tick,amount:edgeN,cause:ctx.stage.edgeLoss.cause,
+        threat:'normal',role:'hazard:'+ctx.stage.edgeLoss.cause,contact:false,x:sq.x}]);
+      if(barrier())return end();
+    }
     BA.sync(ctx); // R9'
     // R6b allied: facilities -> skill -> targeted (C1 results re-filtered inside; refusals spend nothing).
     for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability });
@@ -1008,7 +1030,7 @@ function runtime(cfg, content, st0, l20, ports) {
     if (terminal) need(!st.deferred.length && !st.pendingFacts.length && !st.mode.offer, 'clock.phase', 'terminal keeps no deferred/pending/offer');
     // squad (BS)
     int(sq.n, 0, sqDef.nMax, 'squad.n'); int(sq.peak, Math.max(sq.n, sqDef.start), sqDef.nMax, 'squad.peak'); int(sq.shapeN, 1, sqDef.nMax, 'squad.shapeN');
-    int(sq.pool, 0, sq.ledger.lost, 'squad.pool'); unit(sq.lossFrac, 'squad.lossFrac'); unit(sq.healAcc, 'squad.healAcc'); unit(sq.evadeAcc, 'squad.evadeAcc');
+    int(sq.pool, 0, sq.ledger.lost, 'squad.pool'); unit(sq.lossFrac, 'squad.lossFrac'); if(sq.edgeLossCarry!==undefined)unit(sq.edgeLossCarry,'squad.edgeLossCarry'); unit(sq.healAcc, 'squad.healAcc'); unit(sq.evadeAcc, 'squad.evadeAcc');
     int(sq.reviveTick, -1, c.tick, 'squad.reviveTick');
     int(sq.segmentStart,1,sq.peak,'squad.segmentStart');int(sq.segmentPeak,Math.max(sq.segmentStart,sq.n),sq.peak,'squad.segmentPeak');
     if(st.field.stage===null)need(sq.segmentStart===sqDef.start&&sq.segmentPeak===sq.peak,'squad.segmentStart','initial segment references');
