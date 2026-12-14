@@ -183,7 +183,7 @@ test('축소 단계 고르기: 로그 거리 + ±10% 머뭇거림', () => {
 });
 
 /* ---------------- 렌더러 순수 규칙(T12) ---------------- */
-import { pickBuffer, lensOpt, createFlashLimiter, sceneryHash, sceneryX, sceneryZ, SCENERY_STEP, FRAMES, GLYPH_PAIRS } from '../assets/render.js';
+import { pickBuffer, battlePixelScale, groundPixelView, lensOpt, createFlashLimiter, sceneryHash, sceneryX, sceneryZ, SCENERY_STEP, FRAMES, GLYPH_PAIRS } from '../assets/render.js';
 import { createFont, compactTexts, opText, shortN, GLYPH_CHARS } from '../assets/pix/font.js';
 import { makeView, fitView, project, P } from '../assets/view.js';
 import { ROAD, radius } from './archived-pre-e07/core.js';
@@ -225,6 +225,30 @@ test('버퍼 크기 규칙: 기둥 160~220px, 화면을 덮고, CSS 크기는 �
   // 알려진 값
   assert.deepEqual([pickBuffer(390, 844, 3).BW, pickBuffer(390, 844, 3).BH, pickBuffer(390, 844, 3).K], [195, 422, 6]);
   assert.deepEqual([pickBuffer(412, 915, 2.625).BW, pickBuffer(412, 915, 2.625).BH, pickBuffer(412, 915, 2.625).cssW], [182, 406, 416]);
+});
+
+test('HD2: 실제 버퍼 2배, 저사양 1배, 세계 투영/카메라/조작 논리 좌표 유지', () => {
+  assert.equal(battlePixelScale('high'), 2);
+  assert.equal(battlePixelScale('low'), 1);
+  const b = pickBuffer(390, 844, 3);
+  assert.deepEqual([b.BW * battlePixelScale('high'), b.BH * battlePixelScale('high')], [390, 844]);
+  for (const [w,h,dpr] of [[390,844,3],[412,915,2.625],[360,640,2]]) {
+    const b = pickBuffer(w,h,dpr);
+    for (const dolly of [0,1]) {
+      const v = makeView(); fitView(v,b.VW,b.VH,ROAD,dolly,lensOpt(b.VW,b.VH,dolly));
+      v.camZ = -v.back; v.camX = 1.2; v.shakeX = 2; v.shakeY = -1;
+      const original = {...v}; const out = {};
+      assert.equal(groundPixelView(v,2,out),out);
+      assert.deepEqual(v,original);
+      for (const [x,y,z] of [[0,0,0],[3,1,20],[-4,0,100]]) {
+        assert.ok(project(v,x,y,z)); const before = {...P};
+        assert.ok(project(out,x,y,z));
+        assert.equal(P.x,before.x*2); assert.equal(P.y,before.y*2);
+        assert.equal(P.s,before.s*2); assert.equal(P.d,before.d);
+      }
+      assert.deepEqual(groundPixelView(v,1,out),v);
+    }
+  }
 });
 
 test('렌즈: 달리기 분대 70%(앞을 멀리 보게), 보스전 분대 ≤ 70.5%·영웅 발 ≤ 78%(아래 버튼에 가리지 않게, T4)', () => {
