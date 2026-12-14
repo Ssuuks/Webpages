@@ -1,6 +1,8 @@
 // CD-E07-A: campaign generation/progression is supplied by G01; only BR/L2 executes the encounter.
 // No DOM, Wallet, legacy tick or storage dependency. The app owns settlement and save publication.
 import {createBattle, restoreBattle} from './runtime.js';
+import {campaignBossPatterns} from '../mode/campaign.js';
+import {bossDefinition} from './foes.js';
 import {questFactsFromBattle} from './campaign-quest-facts.js';
 import {productRequiredAhead, projectWeaponModifiers,CAMPAIGN_CRATE_RANK,supportCoinMultiplier,bossGrade,bodyWeaponId} from './product.js';
 import {nice} from '../kernel/math.js';
@@ -77,7 +79,7 @@ function validateArena(content, mode) {
       !Number.isFinite(a.hp)||a.hp<=0||a.hp>MAX_MAGNITUDE||
       !Number.isFinite(a.speed)||a.speed<0||a.speed>MAX_RATE)
     throw new TypeError('Invalid campaign arena');
-  get(content,'bboss',a.boss);
+  bossDefinition(content,a.boss,a.extraPatterns,a.kingPatterns);
 }
 
 /** Immutable projection for the application's existing settlement writer.
@@ -126,8 +128,13 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
     throw new TypeError('Invalid campaign launch metadata');
   const {stage,rewards}=projectCampaignStage(content,level);
   const boss=get(content,'bboss','bboss:'+biome).id;
+  const learned=campaignBossPatterns({L:level.L,cyc:level.cycle??1,learn:level.learn},level.tag);
+  const base=content.battle.require('bboss',boss).data.patterns.map(p=>p.role);
+  const extra=learned.pats.map(p=>p.k).filter(role=>!base.includes(role));
+  const composition=learned.king?{kingPatterns:learned.pats.map(p=>p.k).filter(k=>k!=='slam').slice(0,4)}
+    :extra.length?{extraPatterns:extra}:{};
   const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),
-    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp,speed:level.params.bossWalk}};
+    arena:{kind:'enterArena',boss,dz:bossGap,hp:level.bossHp,speed:level.params.bossWalk,...composition}};
   validateArena(content,mode);
   const kitLevels=Object.fromEntries([
     ...(hero?[[get(content,'bhero','bhero:'+hero.id).id,hero.lv]]:[]),
@@ -180,6 +187,8 @@ export function restoreCampaignSession({content,checkpoint}) {
       default: return true;
     }
   })) throw new TypeError('Invalid campaign reward index');
+  if(checkpoint.battle.clock.phase==='arena')for(const k of ['extraPatterns','kingPatterns'])
+    if(JSON.stringify(checkpoint.battle.foes.boss?.[k])!==JSON.stringify(mode.arena[k]))throw new TypeError('BR and G01 boss composition disagree');
   const b=restoreBattle({content,checkpoint:checkpoint.battle,ports:portsFor(mode,rewards)});
   return sessionOf(b,rewards,checkpoint.coinSupports);
 }

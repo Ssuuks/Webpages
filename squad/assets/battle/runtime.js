@@ -13,6 +13,7 @@ import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemp
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
+import { BOSS_PAT } from '../roster.js';
 import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
@@ -853,7 +854,8 @@ function runtime(cfg, content, st0, l20, ports) {
           admitInitialShapes(stage,content,'beginSegment.stage',sq.z,true);
           windowCheck(stage);
         } else {
-          const boss=defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true);
+          defOf(content, cmd.boss, 'bboss'); admitEncounter(cmd, 'enterArena', true);
+          const boss=BE.bossDefinition(content,cmd.boss,cmd.extraPatterns,cmd.kingPatterns);
           admitArenaShapes(ctx.stage,content,'enterArena.stage',sq.z,st.field,boss);
         }
         st.clock.epoch++;
@@ -1242,7 +1244,7 @@ function runtime(cfg, content, st0, l20, ports) {
     if (inArena) need(!!boss, 'foes.boss', 'arena needs a boss');
     if (boss) {
       known('bboss', boss.def, 'foes.boss');
-      const d = defOf(content, boss.def, 'bboss');
+      const d = BE.bossDefinition(content,boss.def,boss.extraPatterns,boss.kingPatterns);
       int(boss.phase, 0, d.phases.length, 'foes.boss.phase');
       const slots = boss.phase === 0 ? d.slots : d.phases[boss.phase - 1].slots;
       need(canonical(boss.slots) === canonical(Object.fromEntries(slots.map(x => [x.role, x.ability]))), 'foes.boss.slots', 'slots differ from the boss phase');
@@ -1250,12 +1252,18 @@ function runtime(cfg, content, st0, l20, ports) {
       for (const t of boss.tele) need(Object.values(boss.slots).includes(t.ability) && d.patterns[t.pat]?.role === t.role && t.kind === (d.patterns[t.pat].kind ?? 'strike'), 'foes.boss.tele', 'telegraph ability not installed');
       need(boss.rep === null || (!!d.patterns[boss.rep.pat]?.repeat && Number.isSafeInteger(boss.rep.left) && boss.rep.left >= 1), 'foes.boss.rep', 'repeat');
       need(Number.isFinite(boss.gapT), 'foes.boss.gapT', 'gap clock');
-      need(Number.isFinite(boss.acc) && boss.acc >= 0 && (!d.stagger ? boss.acc === 0 : boss.acc < d.stagger.damage) && Number.isFinite(boss.stun) && boss.stun <= c.t + (d.stagger?.time ?? 0) + 1e-9, 'foes.boss.stagger', 'stagger state');
+      if(d.king)need(Number.isFinite(boss.calmUntil)&&Number.isFinite(boss.holdSlamUntil)&&Array.isArray(boss.fresh)&&
+        new Set(boss.fresh).size===boss.fresh.length&&boss.fresh.every(role=>d.king.includes(role)&&boss.slots[role]!==undefined),
+        'foes.boss.king','phase clocks and pending new roles');
+      need(Number.isFinite(boss.acc) && boss.acc >= 0 && (!d.stagger ? boss.acc === 0 : boss.acc < d.stagger.damage) && Number.isFinite(boss.stun) && boss.stun <= c.t + Math.max(d.stagger?.time ?? 0,d.patterns.some(p=>p.kind==='charge')?BOSS_PAT.charge.blockStun:0) + 1e-9, 'foes.boss.stagger', 'stagger state');
       if (!boss.down) {
         linked(boss, 'boss', 'foes.boss');
         // The boss holds still while a telegraph is pending: the drawn origin is the judged origin.
         const be = l2.entity(boss.l2);
-        for (const t of boss.tele) need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
+        for (const t of boss.tele) {
+          need(t.ox === be.x && t.oz === be.z, 'foes.boss.tele', 'telegraph origin differs from the boss position');
+          if(t.hpAtWarn!==undefined)need(t.kind==='charge'&&Number.isFinite(t.hpAtWarn)&&t.hpAtWarn>0&&t.hpAtWarn<=be.maxHp,'foes.boss.tele.hpAtWarn','charge warning HP');
+        }
       } else need(!boss.tele.length && boss.rep === null, 'foes.boss', 'a downed boss keeps no telegraph');
     }
     // deferred / diagnostics
