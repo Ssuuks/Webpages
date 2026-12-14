@@ -146,7 +146,7 @@
       ],
       "owner": "A1",
       "status": "READY",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-11 승인 후 인수: D02 신규 A1 기본 대화 초상 채택. neutral은 기존 논리 슬롯 이름이며 실제 표정은 smile-speaking. 전투 SD 제복의 세부 차이 허용; 중립 표정 재제작 요구 없음. public은 첫 만남에서 사용 가능하다는 의미이며 장면 실행/도감 접근은 각 기능 가드 유지.\n2026-12-13 AP1-C02 V07 대표 디자인 사용자 채택. READY 초상은 직접 대조: 귤빛 단발·별 장교모·노란 목 스카프·네이비 제복·확성기·smile-speaking 표정 보존. 스카프의 매듭/길이와 신규 제복 디테일 차이는 존재. 기존 승인 초상과 binding 유지; 새 초상은 필요 시 V07 기반 후속 기술 후보만. 제품 상태/바인딩 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-11 승인 후 인수: D02 신규 A1 기본 대화 초상 채택. neutral은 기존 논리 슬롯 이름이며 실제 표정은 smile-speaking. 전투 SD 제복의 세부 차이 허용; 중립 표정 재제작 요구 없음. public은 첫 만남에서 사용 가능하다는 의미이며 장면 실행/도감 접근은 각 기능 가드 유지.\n2026-12-13 AP1-C02 V07 대표 디자인 사용자 채택. READY 초상은 직접 대조: 귤빛 단발·별 장교모·노란 목 스카프·네이비 제복·확성기·smile-speaking 표정 보존. 스카프의 매듭/길이와 신규 제복 디테일 차이는 존재. 기존 승인 초상과 binding 유지; 새 초상은 필요 시 V07 기반 후속 기술 후보만. 제품 상태/바인딩 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [기존 승인 유지] 현재 READY 초상은 기존 mungchi-base-v02.webp, 최신 전신으로 자동 교체 금지."
     },
     {
       "demandId": "demand.portrait.fox.default.neutral",
@@ -164,7 +164,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지. AP1-C01 모루 V06 사용자 채택; 동일 원본 크롭은 디자인 참조만. REQUESTED 유지.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지. AP1-C01 모루 V06 사용자 채택; 동일 원본 크롭은 디자인 참조만. REQUESTED 유지.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v06-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택."
     },
     {
       "demandId": "demand.portrait.bori.default.neutral",
@@ -182,7 +182,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-C02 V06 대표 디자인 사용자 채택. 기존 listen-v01은 얼굴·머리·모자·수첩·표정의 참조로 재사용 가능. 재킷 길이/소매가 새 원피스와 다르므로 신규 기본 초상 납품으로 자동 채택하지 않음. 후속 기술 작업은 V06 전신 기반 초상 후보와 기존 listen을 대조할 것. REQUESTED 유지. 제품 상태/바인딩 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-C02 V06 대표 디자인 사용자 채택. 기존 listen-v01은 얼굴·머리·모자·수첩·표정의 참조로 재사용 가능. 재킷 길이/소매가 새 원피스와 다르므로 신규 기본 초상 납품으로 자동 채택하지 않음. 후속 기술 작업은 V06 전신 기반 초상 후보와 기존 listen을 대조할 것. REQUESTED 유지. 제품 상태/바인딩 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택."
     },
     {
       "demandId": "demand.portrait.nabi.default.neutral",
@@ -200,7 +200,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B01 사용자 v05 대표 전신 채택: squad/art-concepts/br-character/nabi/nabi-fullbody-v05.webp; 기존 squad/art-concepts/br-character/nabi-base-v02.webp 기본 초상 재사용. 민트 그린·분홍 나비 리본·저격총·롱코트. C1-P02 실제 발견 이전 비공개. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C03 최초 V07 대표/V15 위기 예비 참조 기록 이후 사용자 정정: V15 기본 대표 전신 채택, V07은 이전 대표 이력/대안 백업. V02 초상 유지, 이너/목도리 차이는 U02에서 정합 확인. REQUESTED 및 공개/표시 계약 불변.\n2026-12-13 최종 사용자 완료본 톤 정비 V23 기본 대표 전신: squad/art-concepts/br-character/nabi/nabi-fullbody-v23.webp. V15/V07 대안 백업, V05 이력 보존. V02 초상은 U02에서 V23 정합 및 제품 규격 검토. REQUESTED/기존 CG/공개 가드/binding 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B01 사용자 v05 대표 전신 채택: squad/art-concepts/br-character/nabi/nabi-fullbody-v05.webp; 기존 squad/art-concepts/br-character/nabi-base-v02.webp 기본 초상 재사용. 민트 그린·분홍 나비 리본·저격총·롱코트. C1-P02 실제 발견 이전 비공개. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C03 최초 V07 대표/V15 위기 예비 참조 기록 이후 사용자 정정: V15 기본 대표 전신 채택, V07은 이전 대표 이력/대안 백업. V02 초상 유지, 이너/목도리 차이는 U02에서 정합 확인. REQUESTED 및 공개/표시 계약 불변.\n2026-12-13 최종 사용자 완료본 톤 정비 V23 기본 대표 전신: squad/art-concepts/br-character/nabi/nabi-fullbody-v23.webp. V15/V07 대안 백업, V05 이력 보존. V02 초상은 U02에서 V23 정합 및 제품 규격 검토. REQUESTED/기존 CG/공개 가드/binding 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택."
     },
     {
       "demandId": "demand.portrait.penguin.default.neutral",
@@ -218,7 +218,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지. AP1-C01 방울 V07 얼굴 보정판 사용자 최종 채택(V06 이력 보존); 동일 원본 크롭은 디자인 참조만. REQUESTED 유지.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지. AP1-C01 방울 V07 얼굴 보정판 사용자 최종 채택(V06 이력 보존); 동일 원본 크롭은 디자인 참조만. REQUESTED 유지.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택."
     },
     {
       "demandId": "demand.portrait.cat.default.neutral",
@@ -236,7 +236,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B01 사용자 v14 대표 전신 채택: squad/art-concepts/br-character/cat/cat-fullbody-v14.webp; 기존 squad/art-concepts/br-character/cat-base-v02.webp 기본 초상 재사용. 슬레이트 그레이·아이보리·머스터드·20데니아 블랙 스타킹. C1-P03 실제 발견 이전 및 사고 반전 선공개 금지. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C03 V14 전신 유지; squad/art-concepts/br-character/cat-base-v03.webp 기본 초상 채택, V02 보존. REQUESTED 및 공개/표시 계약 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B01 사용자 v14 대표 전신 채택: squad/art-concepts/br-character/cat/cat-fullbody-v14.webp; 기존 squad/art-concepts/br-character/cat-base-v02.webp 기본 초상 재사용. 슬레이트 그레이·아이보리·머스터드·20데니아 블랙 스타킹. C1-P03 실제 발견 이전 및 사고 반전 선공개 금지. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C03 V14 전신 유지; squad/art-concepts/br-character/cat-base-v03.webp 기본 초상 채택, V02 보존. REQUESTED 및 공개/표시 계약 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택."
     },
     {
       "demandId": "demand.portrait.sprite.default.neutral",
@@ -254,7 +254,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B02 사용자 v06 대표 전신 채택: squad/art-concepts/br-character/sprite/sprite-fullbody-v06.webp; 기존 squad/art-concepts/br-character/sprite-base-v02.webp 기본 초상 재사용. 포레스트 그린·적갈색·카키, 붉은 땋은 머리·밧줄·주전자. C1-P04 실제 발견 이전 비공개, 가족/추모비 공개 조건 유지. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C04 V08 최종 대표: squad/art-concepts/br-character/sprite/sprite-fullbody-v08.webp (V06 기반 색감 보정, V06 백업/V07 미채택). 기존 V02 초상 참조, 공개 가드 및 REQUESTED 유지.\n2026-12-13 사용자 요청으로 투명 대기 모션 참고 에셋 squad/art-concepts/br-character/sprite/sprite-idle-v01.webp 확보·개별 제작 manifest 등록(720×1280, 30프레임, 3000ms, 무한 반복). 기존 초상 demand의 디자인/기술 인수 시 참고용이며 이 파일은 초상 납품·새 assetKey 또는 runtime binding이 아님. U02에서 별도 활용 및 기술 규격/성능 검토; 기존 REQUESTED/공개 가드/asset/binding 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B02 사용자 v06 대표 전신 채택: squad/art-concepts/br-character/sprite/sprite-fullbody-v06.webp; 기존 squad/art-concepts/br-character/sprite-base-v02.webp 기본 초상 재사용. 포레스트 그린·적갈색·카키, 붉은 땋은 머리·밧줄·주전자. C1-P04 실제 발견 이전 비공개, 가족/추모비 공개 조건 유지. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C04 V08 최종 대표: squad/art-concepts/br-character/sprite/sprite-fullbody-v08.webp (V06 기반 색감 보정, V06 백업/V07 미채택). 기존 V02 초상 참조, 공개 가드 및 REQUESTED 유지.\n2026-12-13 사용자 요청으로 투명 대기 모션 참고 에셋 squad/art-concepts/br-character/sprite/sprite-idle-v01.webp 확보·개별 제작 manifest 등록(720×1280, 30프레임, 3000ms, 무한 반복). 기존 초상 demand의 디자인/기술 인수 시 참고용이며 이 파일은 초상 납품·새 assetKey 또는 runtime binding이 아님. U02에서 별도 활용 및 기술 규격/성능 검토; 기존 REQUESTED/공개 가드/asset/binding 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택."
     },
     {
       "demandId": "demand.portrait.newt.default.neutral",
@@ -272,7 +272,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B02 사용자 v03 대표 전신 채택: squad/art-concepts/br-character/newt/newt-fullbody-v03.webp; squad/art-concepts/br-character/newt/newt-portrait-v03.webp 기본 초상 크롭. 세이프티 옐로·주황·차콜, 안전모·곱슬머리·스패너·듬직한 체형. C1-P05 실제 발견 이전 비공개. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C04 사용자 첨부 원본 V07 최종 대표: squad/art-concepts/br-character/newt/newt-fullbody-v07.webp (무손실 RGBA WebP, 원본 픽셀/알파 완전 일치). V03 초상은 이력 보존; V07 기준 최신 외형/열린 눈/복장 정합 및 제품 크롭·표시 검수 U02 이관. REQUESTED/기존 공개 가드·asset/binding 유지.\n2026-12-13 AP1-C04 V08 사용자 최종 대표 전환: squad/art-concepts/br-character/newt/newt-fullbody-v08.webp (무손실 RGBA WebP, 원본 픽셀/알파 일치). V07 이전 채택 이력 보존. 햇볕에 그을린 피부·부분 검댕, 기존 작업복/표정. U02 V08 기준 초상 크롭·규격·표시 검수; REQUESTED/공개 가드/asset/binding 유지.\n2026-12-13 사용자 요청으로 투명 대기 모션 참고 에셋 squad/art-concepts/br-character/newt/newt-idle-v01.webp 확보·개별 제작 manifest 등록(360×640, 29프레임, 2900ms, 무한 반복). 기존 초상 demand의 디자인/기술 인수 시 참고용이며 이 파일은 초상 납품·새 assetKey 또는 runtime binding이 아님. U02에서 별도 활용 및 기술 규격/성능 검토; 기존 REQUESTED/공개 가드/asset/binding 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B02 사용자 v03 대표 전신 채택: squad/art-concepts/br-character/newt/newt-fullbody-v03.webp; squad/art-concepts/br-character/newt/newt-portrait-v03.webp 기본 초상 크롭. 세이프티 옐로·주황·차콜, 안전모·곱슬머리·스패너·듬직한 체형. C1-P05 실제 발견 이전 비공개. 제품 규격 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C04 사용자 첨부 원본 V07 최종 대표: squad/art-concepts/br-character/newt/newt-fullbody-v07.webp (무손실 RGBA WebP, 원본 픽셀/알파 완전 일치). V03 초상은 이력 보존; V07 기준 최신 외형/열린 눈/복장 정합 및 제품 크롭·표시 검수 U02 이관. REQUESTED/기존 공개 가드·asset/binding 유지.\n2026-12-13 AP1-C04 V08 사용자 최종 대표 전환: squad/art-concepts/br-character/newt/newt-fullbody-v08.webp (무손실 RGBA WebP, 원본 픽셀/알파 일치). V07 이전 채택 이력 보존. 햇볕에 그을린 피부·부분 검댕, 기존 작업복/표정. U02 V08 기준 초상 크롭·규격·표시 검수; REQUESTED/공개 가드/asset/binding 유지.\n2026-12-13 사용자 요청으로 투명 대기 모션 참고 에셋 squad/art-concepts/br-character/newt/newt-idle-v01.webp 확보·개별 제작 manifest 등록(360×640, 29프레임, 2900ms, 무한 반복). 기존 초상 demand의 디자인/기술 인수 시 참고용이며 이 파일은 초상 납품·새 assetKey 또는 runtime binding이 아님. U02에서 별도 활용 및 기술 규격/성능 검토; 기존 REQUESTED/공개 가드/asset/binding 불변.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택."
     },
     {
       "demandId": "demand.portrait.puppy.default.neutral",
@@ -293,7 +293,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B03 사용자 v04 기본 대표 전신 채택: squad/art-concepts/br-character/puppy/puppy-fullbody-v04.webp; 기존 squad/art-concepts/br-character/puppy-base-v02.webp 기본 초상 재사용. v08 첫 발견 전용 침식 연출 참고, v01 백업. 버건디·크림·앤티크 골드·분홍 리본, C1-P06 실제 발견 전 비공개. 제품 규격 미확정; status/asset/binding 승격 없음.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-B03 사용자 v04 기본 대표 전신 채택: squad/art-concepts/br-character/puppy/puppy-fullbody-v04.webp; 기존 squad/art-concepts/br-character/puppy-base-v02.webp 기본 초상 재사용. v08 첫 발견 전용 침식 연출 참고, v01 백업. 버건디·크림·앤티크 골드·분홍 리본, C1-P06 실제 발견 전 비공개. 제품 규격 미확정; status/asset/binding 승격 없음.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택."
     },
     {
       "demandId": "demand.portrait.eutteum.default.neutral",
@@ -314,7 +314,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-A01 사용자 v07 대표 디자인 채택: squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07.webp 및 eutteum-portrait-v07.webp (동일 원본 상반신 크롭). 제품 크기·crop·anchor·alpha 미확정, C1-P06 승리 파티 후일담 최초 공개/전투 소유 구분 유지. 대표 외형 참고만으로 status/asset/binding 승격 없음.\n2026-12-13 AP1-C05 사용자 최종 결정: v07 대표 전신 및 기본 초상 유지. v08은 미채택 비교 이력이며 대표/제품 참조 아님. REQUESTED 및 공개 가드 유지.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-A01 사용자 v07 대표 디자인 채택: squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07.webp 및 eutteum-portrait-v07.webp (동일 원본 상반신 크롭). 제품 크기·crop·anchor·alpha 미확정, C1-P06 승리 파티 후일담 최초 공개/전투 소유 구분 유지. 대표 외형 참고만으로 status/asset/binding 승격 없음.\n2026-12-13 AP1-C05 사용자 최종 결정: v07 대표 전신 및 기본 초상 유지. v08은 미채택 비교 이력이며 대표/제품 참조 아님. REQUESTED 및 공개 가드 유지.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/eutteum/eutteum-fullbody-v07-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택."
     },
     {
       "demandId": "demand.portrait.click.default.neutral",
@@ -332,7 +332,7 @@
       ],
       "owner": "A1",
       "status": "REQUESTED",
-      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-A02 사용자 v15 대표 디자인 채택: squad/art-concepts/br-character/click/click-fullbody-v15.webp 및 click-portrait-v15.webp (동일 원본 상반신 크롭). 핫핑크·은회색 단발·큰 헤드폰의 대표 외형. C2-P01 종료 후 실제 발견 이전 비공개, 전투 소유 전 히든 비공개. 제품 크기·crop·anchor·alpha 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C05 사용자 최종 결정: v15 대표 전신 및 기본 초상 유지. click-fullbody-v16.webp는 윙크 표정 파생용 참조로만 보존(DESIGN/manifest); 기본 중립 초상 대체·신규 assetKey·READY·binding 없음.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도."
+      "notes": "기본 대화 초상 슬롯. 최신 승인 외형·기본 복장·중립 표정, 기존 후보 우선 재검수. 실제 크기/크롭/anchor/alpha는 납품에서 확정. fox와 기존 아트 moru 별칭을 명시하고 추론 금지. 캐릭터 공개/현장 가드 유지.\n2026-12-13 AP1-A02 사용자 v15 대표 디자인 채택: squad/art-concepts/br-character/click/click-fullbody-v15.webp 및 click-portrait-v15.webp (동일 원본 상반신 크롭). 핫핑크·은회색 단발·큰 헤드폰의 대표 외형. C2-P01 종료 후 실제 발견 이전 비공개, 전투 소유 전 히든 비공개. 제품 크기·crop·anchor·alpha 미확정, status/asset/binding 승격 없음.\n2026-12-13 AP1-C05 사용자 최종 결정: v15 대표 전신 및 기본 초상 유지. click-fullbody-v16.webp는 윙크 표정 파생용 참조로만 보존(DESIGN/manifest); 기본 중립 초상 대체·신규 assetKey·READY·binding 없음.\n2026-12-14 AP1 Clean 사용자 채택: 기존 연결된 개별 제작 manifest의 defaultGenerationReference=true인 투명 PNG를 새 캐릭터 에셋 제작의 기본 입력으로 사용. 디자인 Master·기존 초상·제품 상태/공개 가드/asset/binding 유지; 실제 납품은 U02 별도.\n2026-12-15 현행화: [제작 정본] AP1 사용자 채택 Clean은 squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png; 대표 Master 및 과거 후보는 소유 manifest에서 구분. Clean은 제작 입력용이며 초상 납품/교체 승인 아님. [납품 미결] 기존 초상 및 최신 디자인 정합 확인 후 실제 제품 초상 선택."
     },
     {
       "demandId": "demand.prop.c1-p01.sign",
@@ -350,7 +350,7 @@
       ],
       "owner": "A3",
       "status": "HOLD",
-      "notes": "반복 표지판의 동일한 형태·기울기와 글자 강조 제한; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토. L1~4 동일 표지판 반복이 승인된 시각 복선이므로 V0부터 표현 필요. 독립 파일 강제 아님; 같은 승인 asset/대체를 재사용. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A19.sign.64.v01.png.a49552cd4527. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A19 sign 외형 채택 확정. 기존 anchor [32/64,59/64]. 신규 renderer worldSize 미확정으로 schema asset row 보류; 같은 표지판 반복 유지.\n2026-12-12 AP3·4-P01 #316 채택 환경 키비주얼: squad/art-concepts/br-world/c1-p01/sand-pass-key-visual-v01.webp (br_ap34_p01_key_visual_v01). 모래 고갯길·반복 표지판·정류장·휴게소·보건소 및 국소 보라색 침식의 지역 디자인 참고. 해당 슬롯의 실제 배경 레이어·야영지·표지판 파일 대체 또는 납품 승인 아님. 기존 status/asset/binding 유지."
+      "notes": "반복 표지판의 동일한 형태·기울기와 글자 강조 제한; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토. L1~4 동일 표지판 반복이 승인된 시각 복선이므로 V0부터 표현 필요. 독립 파일 강제 아님; 같은 승인 asset/대체를 재사용. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A19.sign.64.v01.png.a49552cd4527. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A19 sign 외형 채택 확정. 기존 anchor [32/64,59/64]. 신규 renderer worldSize 미확정으로 schema asset row 보류; 같은 표지판 반복 유지.\n2026-12-12 AP3·4-P01 #316 채택 환경 키비주얼: squad/art-concepts/br-world/c1-p01/sand-pass-key-visual-v01.webp (br_ap34_p01_key_visual_v01). 모래 고갯길·반복 표지판·정류장·휴게소·보건소 및 국소 보라색 침식의 지역 디자인 참고. 해당 슬롯의 실제 배경 레이어·야영지·표지판 파일 대체 또는 납품 승인 아님. 기존 status/asset/binding 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.background.c1-p01.camp",
@@ -368,7 +368,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "새벽 임시 야영지, 천막·모닥불; 목조 주택 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 AP3·4-P01 #316 채택 환경 키비주얼: squad/art-concepts/br-world/c1-p01/sand-pass-key-visual-v01.webp (br_ap34_p01_key_visual_v01). 모래 고갯길·반복 표지판·정류장·휴게소·보건소 및 국소 보라색 침식의 지역 디자인 참고. 해당 슬롯의 실제 배경 레이어·야영지·표지판 파일 대체 또는 납품 승인 아님. 기존 status/asset/binding 유지."
+      "notes": "새벽 임시 야영지, 천막·모닥불; 목조 주택 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 AP3·4-P01 #316 채택 환경 키비주얼: squad/art-concepts/br-world/c1-p01/sand-pass-key-visual-v01.webp (br_ap34_p01_key_visual_v01). 모래 고갯길·반복 표지판·정류장·휴게소·보건소 및 국소 보라색 침식의 지역 디자인 참고. 해당 슬롯의 실제 배경 레이어·야영지·표지판 파일 대체 또는 납품 승인 아님. 기존 status/asset/binding 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.battle.boss.uragi.normal",
@@ -386,7 +386,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "우락이의 C1 괴물 전투 표현; 인간 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: 최초 인간형·일반/대왕 비교판 채택. 일반 정류장 없음, 대왕 작은 보라 정류장. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/urak/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
+      "notes": "우락이의 C1 괴물 전투 표현; 인간 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: 최초 인간형·일반/대왕 비교판 채택. 일반 정류장 없음, 대왕 작은 보라 정류장. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/urak/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격.\n2026-12-15 현행화: [리메이크 대표 디자인] 소유 보스 manifest의 인간형/괴물형·사용자 채택·비교판/독립 파일을 구분. 기존 전투 시트는 별도 실사용 경로 squad/assets/pix/boss-direct.js 및 bosses.js; 신규 대표 원화는 기술 납품/프레임 검수 전 교체하지 않음. 서사 공개 가드 유지."
     },
     {
       "demandId": "demand.vfx.crown.break",
@@ -420,7 +420,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "빈 초소·눈보라·경계등, 해방 전후 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
+      "notes": "빈 초소·눈보라·경계등, 해방 전후 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.beacon.running",
@@ -438,7 +438,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "반복해서 회전하는 경계등; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
+      "notes": "반복해서 회전하는 경계등; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.beacon.stopped",
@@ -456,7 +456,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "정지한 경계등, 새벽 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
+      "notes": "정지한 경계등, 새벽 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.radar.running",
@@ -474,7 +474,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "반복해서 도는 레이더; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
+      "notes": "반복해서 도는 레이더; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.radar.stopped",
@@ -492,7 +492,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "멈춘 레이더; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
+      "notes": "멈춘 레이더; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.duty-roster",
@@ -510,7 +510,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "교대 근무표; 인간 정체·정확한 과거 경위 확증 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
+      "notes": "교대 근무표; 인간 정체·정확한 과거 경위 확증 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.prop.c1-p02.frozen-guard",
@@ -528,7 +528,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "얼어붙은 보초, 생사·생환 수 확증 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
+      "notes": "얼어붙은 보초, 생사·생환 수 확증 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/outpost-concept-v01.png. 기지 키비주얼: 반복 초소·붉은 경계등·레이더·얼어붙은 보초·근무표, 청백색/회녹색과 국소 보라 침식. 개별 가동/정지 상태 및 소품 납품 아님. 실제 제품 납품/binding 승인 아님. 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.battle.boss.bingsu.normal",
@@ -546,7 +546,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "대왕 빙수의 C1 괴물 표현(기존 설인 표현은 역사 참고), 인간 정체 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: BV-02 최신 채택 외형은 비인간 설녀·지박령과 얼어붙은 괴물 군인 간접 연출. 설인은 별도 지역 중간보스 방향; 서사/등장표 정합은 해당 owner 후속. 최초 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/bingsu/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
+      "notes": "대왕 빙수의 C1 괴물 표현(기존 설인 표현은 역사 참고), 인간 정체 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: BV-02 최신 채택 외형은 비인간 설녀·지박령과 얼어붙은 괴물 군인 간접 연출. 설인은 별도 지역 중간보스 방향; 서사/등장표 정합은 해당 owner 후속. 최초 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/bingsu/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격.\n2026-12-15 현행화: [리메이크 대표 디자인] 소유 보스 manifest의 인간형/괴물형·사용자 채택·비교판/독립 파일을 구분. 기존 전투 시트는 별도 실사용 경로 squad/assets/pix/boss-direct.js 및 bosses.js; 신규 대표 원화는 기술 납품/프레임 검수 전 교체하지 않음. 서사 공개 가드 유지."
     },
     {
       "demandId": "demand.background.c1-p03.city.blocked",
@@ -564,7 +564,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "막힌 도시·벽과 원복되는 풍경; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #319 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p03/city-key-visual-v01.webp: 반복 복구되는 콘크리트 장벽·막힌 도로·국소 보라색 침식의 대표 디자인. 실제 제품 납품·binding 승인 아님; 기존 상태 유지."
+      "notes": "막힌 도시·벽과 원복되는 풍경; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #319 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p03/city-key-visual-v01.webp: 반복 복구되는 콘크리트 장벽·막힌 도로·국소 보라색 침식의 대표 디자인. 실제 제품 납품·binding 승인 아님; 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.background.c1-p03.city.open",
@@ -582,7 +582,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "열린 길과 무너진 벽, 해방 전후 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #319 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p03/city-key-visual-v01.webp: 지역 조형·색상 참고만. 열린 길 자체의 원화는 미제작이며 별도 후속 배경 후보. 실제 제품 납품·binding 승인 아님; 기존 상태 유지."
+      "notes": "열린 길과 무너진 벽, 해방 전후 대비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #319 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p03/city-key-visual-v01.webp: 지역 조형·색상 참고만. 열린 길 자체의 원화는 미제작이며 별도 후속 배경 후보. 실제 제품 납품·binding 승인 아님; 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.prop.c1-p03.marked-map",
@@ -626,11 +626,13 @@
       "subjectId": "watchtower",
       "refs": [
         "world:C1-P03",
-        "source:squad/lore/SCENARIO.md#C1-P03"
+        "source:squad/lore/SCENARIO.md#C1-P03",
+        "source:squad/art-concepts/remaster/batches/A58/manifest.json",
+        "source:squad/work/village-design/layer-study-04/README.md"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "감시탑, 실제 승인 발전 단계 및 배치 적용; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "감시탑, 실제 승인 발전 단계 및 배치 적용; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-15 현행화: [기존/리메이크 분리] 기존 A58 atlas 및 townart.js는 실사용 계통. VD04는 사용자 지도 선택 후 #407 Draft 제품 pilot으로 진행 중(별도 브랜치); 이 시설 슬롯의 독립 sprite 승인 또는 해금 변경 아님. P03 목조 주택 기존 진행 조건 유지."
     },
     {
       "demandId": "demand.town.building.wood-house",
@@ -642,11 +644,13 @@
       "subjectId": "wood-house",
       "refs": [
         "world:C1-P03",
-        "source:squad/lore/SCENARIO.md#C1-P03"
+        "source:squad/lore/SCENARIO.md#C1-P03",
+        "source:squad/art-concepts/remaster/batches/A58/manifest.json",
+        "source:squad/work/village-design/layer-study-04/README.md"
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "목조 주택, P03 이전 선행 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토."
+      "notes": "목조 주택, P03 이전 선행 금지; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-15 현행화: [기존/리메이크 분리] 기존 A58 atlas 및 townart.js는 실사용 계통. VD04는 사용자 지도 선택 후 #407 Draft 제품 pilot으로 진행 중(별도 브랜치); 이 시설 슬롯의 독립 sprite 승인 또는 해금 변경 아님. P03 목조 주택 기존 진행 조건 유지."
     },
     {
       "demandId": "demand.battle.boss.wajangchang.normal",
@@ -664,7 +668,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "와장창 괴물/벽 파괴 표현, C2 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: 최종 인간형·다족 도시 구조물 비교판 채택. 대왕 공사 경광등 및 국소 보라색. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/jangchang/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
+      "notes": "와장창 괴물/벽 파괴 표현, C2 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: 최종 인간형·다족 도시 구조물 비교판 채택. 대왕 공사 경광등 및 국소 보라색. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/jangchang/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격.\n2026-12-15 현행화: [리메이크 대표 디자인] 소유 보스 manifest의 인간형/괴물형·사용자 채택·비교판/독립 파일을 구분. 기존 전투 시트는 별도 실사용 경로 squad/assets/pix/boss-direct.js 및 bosses.js; 신규 대표 원화는 기술 납품/프레임 검수 전 교체하지 않음. 서사 공개 가드 유지."
     },
     {
       "demandId": "demand.background.c1-p04.forest",
@@ -682,7 +686,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "푸른 숲, 버섯, 나무와 숲길; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
+      "notes": "푸른 숲, 버섯, 나무와 숲길; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.prop.c1-p04.trail-marker",
@@ -700,7 +704,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "숲길 표식, 후속 회수 전 정체 단서 제한; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
+      "notes": "숲길 표식, 후속 회수 전 정체 단서 제한; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.prop.c1-p04.memorial.covered",
@@ -718,7 +722,7 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "균사에 덮인 추모비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
+      "notes": "균사에 덮인 추모비; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/mushroom-forest-keyvisual-v01.png. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.prop.c1-p04.memorial.clean",
@@ -752,7 +756,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "뽀글이 괴물, 포자·균사; 인간 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: 최초 인간형·균류 괴물 v05 비교판 채택. 일반 황금빛 눈, 대왕 버섯 군락 표식과 국소 보라색. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/bogeul/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
+      "notes": "뽀글이 괴물, 포자·균사; 인간 정체 미공개; 기존 그래픽 재사용 우선, 별도 파일 필요성·정확한 슬롯/규격은 아트 및 설계 검토.\n2026-12-12 BV 인수: 최초 인간형·균류 괴물 v05 비교판 채택. 일반 황금빛 눈, 대왕 버섯 군락 표식과 국소 보라색. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/bogeul/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격.\n2026-12-15 현행화: [리메이크 대표 디자인] 소유 보스 manifest의 인간형/괴물형·사용자 채택·비교판/독립 파일을 구분. 기존 전투 시트는 별도 실사용 경로 squad/assets/pix/boss-direct.js 및 bosses.js; 신규 대표 원화는 기술 납품/프레임 검수 전 교체하지 않음. 서사 공개 가드 유지."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_01.cg.main",
@@ -765,11 +769,13 @@
       "refs": [
         "actor:mungchi",
         "scene:br_mungchi_bond_01",
-        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_01"
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_01",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "작아진 빵 두 조각을 내밀며 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "작아진 빵 두 조각을 내밀며 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_02.cg.main",
@@ -782,11 +788,13 @@
       "refs": [
         "actor:mungchi",
         "scene:br_mungchi_bond_02",
-        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_02"
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_02",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "사인한 사진을 내밀며 자신만만하게 웃음; 하루·사고 미공개; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "사인한 사진을 내밀며 자신만만하게 웃음; 하루·사고 미공개; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_03.cg.main",
@@ -799,11 +807,13 @@
       "refs": [
         "actor:mungchi",
         "scene:br_mungchi_bond_03",
-        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_03"
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_03",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "양동이를 알아차려 안도·머쓱함; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "양동이를 알아차려 안도·머쓱함; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_04.cg.main",
@@ -816,11 +826,13 @@
       "refs": [
         "actor:mungchi",
         "scene:br_mungchi_bond_04",
-        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_04"
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_04",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "밤 벤치, 모자를 무릎에 두고 먼저 손을 잡음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "밤 벤치, 모자를 무릎에 두고 먼저 손을 잡음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_mungchi_bond_05.cg.main",
@@ -833,11 +845,13 @@
       "refs": [
         "actor:mungchi",
         "scene:br_mungchi_bond_05",
-        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_05"
+        "source:squad/work/base-remaster/cast/mungchi.md#br_mungchi_bond_05",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "생활복, 편하게 기대어 옆자리를 두드림; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "생활복, 편하게 기대어 옆자리를 두드림; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_fox_bond_02.cg.main",
@@ -850,11 +864,13 @@
       "refs": [
         "actor:fox",
         "scene:br_fox_bond_02",
-        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_02"
+        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_02",
+        "source:squad/art-concepts/br-character/moru-sol/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "인형 소품과 당당한 표정에서 작은 미소; 기존 추천 후보 재검수; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "인형 소품과 당당한 표정에서 작은 미소; 기존 추천 후보 재검수; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_fox_bond_03.cg.main",
@@ -867,11 +883,13 @@
       "refs": [
         "actor:fox",
         "scene:br_fox_bond_03",
-        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_03"
+        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_03",
+        "source:squad/art-concepts/br-character/moru-sol/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "복싱복과 가드를 올린 자신감 있는 모루; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "복싱복과 가드를 올린 자신감 있는 모루; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_fox_bond_04.cg.main",
@@ -884,11 +902,13 @@
       "refs": [
         "actor:fox",
         "scene:br_fox_bond_04",
-        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_04"
+        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_04",
+        "source:squad/art-concepts/br-character/moru-sol/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "클래식 흑백 메이드복, 국밥집에서 장난스러운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "클래식 흑백 메이드복, 국밥집에서 장난스러운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_fox_bond_05.cg.main",
@@ -901,11 +921,13 @@
       "refs": [
         "actor:fox",
         "scene:br_fox_bond_05",
-        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_05"
+        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_05",
+        "source:squad/art-concepts/br-character/moru-sol/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "공주님 안기 동작과 모루의 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "공주님 안기 동작과 모루의 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_bori_bond_01.cg.main",
@@ -918,11 +940,13 @@
       "refs": [
         "actor:bori",
         "scene:br_bori_bond_01",
-        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_01"
+        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_01",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "탁자의 그림을 보며 눈을 반짝임; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "탁자의 그림을 보며 눈을 반짝임; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_bori_bond_02.cg.main",
@@ -935,11 +959,13 @@
       "refs": [
         "actor:bori",
         "scene:br_bori_bond_02",
-        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_02"
+        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_02",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "오래된 환자 기록과 아련한 표정, 이름/환자 비식별; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "오래된 환자 기록과 아련한 표정, 이름/환자 비식별; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_bori_bond_03.cg.main",
@@ -952,11 +978,13 @@
       "refs": [
         "actor:bori",
         "scene:br_bori_bond_03",
-        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_03"
+        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_03",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "특이한 반투명 허물을 품에 안고 행복해함; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "특이한 반투명 허물을 품에 안고 행복해함; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_bori_bond_04.cg.main",
@@ -969,11 +997,13 @@
       "refs": [
         "actor:bori",
         "scene:br_bori_bond_04",
-        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_04"
+        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_04",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "청진기를 건넨 뒤 가까이 다가오는 근거리 POV; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "청진기를 건넨 뒤 가까이 다가오는 근거리 POV; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_bori_bond_05.cg.main",
@@ -986,11 +1016,13 @@
       "refs": [
         "actor:bori",
         "scene:br_bori_bond_05",
-        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_05"
+        "source:squad/work/base-remaster/cast/bori.md#br_bori_bond_05",
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "노을 벤치와 무릎 위 그림; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "노을 벤치와 무릎 위 그림; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_penguin_bond_01.cg.main",
@@ -1003,11 +1035,13 @@
       "refs": [
         "actor:penguin",
         "scene:br_penguin_bond_01",
-        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_01"
+        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_01",
+        "source:squad/art-concepts/br-character/penguin/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "휴대 무전기 수신을 확인하며 활짝 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "휴대 무전기 수신을 확인하며 활짝 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_penguin_bond_02.cg.main",
@@ -1020,11 +1054,13 @@
       "refs": [
         "actor:penguin",
         "scene:br_penguin_bond_02",
-        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_02"
+        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_02",
+        "source:squad/art-concepts/br-character/penguin/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "모자를 들어 눌린 머리를 들킨 민망한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "모자를 들어 눌린 머리를 들킨 민망한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_penguin_bond_03.cg.main",
@@ -1037,11 +1073,13 @@
       "refs": [
         "actor:penguin",
         "scene:br_penguin_bond_03",
-        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_03"
+        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_03",
+        "source:squad/art-concepts/br-character/penguin/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "암호 메모·무전기, 진지한 척하다 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "암호 메모·무전기, 진지한 척하다 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_penguin_bond_04.cg.main",
@@ -1054,11 +1092,13 @@
       "refs": [
         "actor:penguin",
         "scene:br_penguin_bond_04",
-        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_04"
+        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_04",
+        "source:squad/art-concepts/br-character/penguin/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "무전기를 가슴 가까이 들고 차분히 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "무전기를 가슴 가까이 들고 차분히 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_penguin_bond_05.cg.main",
@@ -1071,11 +1111,13 @@
       "refs": [
         "actor:penguin",
         "scene:br_penguin_bond_05",
-        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_05"
+        "source:squad/work/base-remaster/cast/penguin.md#br_penguin_bond_05",
+        "source:squad/art-concepts/br-character/penguin/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "노을 벤치에서 지휘관을 바라보며 행복하게 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "노을 벤치에서 지휘관을 바라보며 행복하게 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_cat_bond_02.cg.main",
@@ -1088,11 +1130,13 @@
       "refs": [
         "actor:cat",
         "scene:br_cat_bond_02",
-        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_02"
+        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_02",
+        "source:squad/art-concepts/br-character/cat/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "별 표시가 있는 수첩과 자랑스러운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "별 표시가 있는 수첩과 자랑스러운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_cat_bond_03.cg.main",
@@ -1105,11 +1149,13 @@
       "refs": [
         "actor:cat",
         "scene:br_cat_bond_03",
-        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_03"
+        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_03",
+        "source:squad/art-concepts/br-character/cat/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "수정 흔적 종이 또는 밝은 미소; 감정 중심; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "수정 흔적 종이 또는 밝은 미소; 감정 중심; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_cat_bond_04.cg.main",
@@ -1122,11 +1168,13 @@
       "refs": [
         "actor:cat",
         "scene:br_cat_bond_04",
-        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_04"
+        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_04",
+        "source:squad/art-concepts/br-character/cat/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "꽃밭에서 종이비행기를 날리며 환하게 웃음; 사복 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "꽃밭에서 종이비행기를 날리며 환하게 웃음; 사복 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_cat_bond_05.cg.main",
@@ -1139,11 +1187,13 @@
       "refs": [
         "actor:cat",
         "scene:br_cat_bond_05",
-        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_05"
+        "source:squad/work/base-remaster/cast/cat.md#br_cat_bond_05",
+        "source:squad/art-concepts/br-character/cat/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "축제 조명 아래 수첩과 환한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "축제 조명 아래 수첩과 환한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_01.cg.main",
@@ -1156,11 +1206,13 @@
       "refs": [
         "actor:eutteum",
         "scene:br_eutteum_bond_01",
-        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_01"
+        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_01",
+        "source:squad/art-concepts/br-character/eutteum/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "거대 기계·계란과 진지한 불만; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "거대 기계·계란과 진지한 불만; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_02.cg.main",
@@ -1173,11 +1225,13 @@
       "refs": [
         "actor:eutteum",
         "scene:br_eutteum_bond_02",
-        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_02"
+        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_02",
+        "source:squad/art-concepts/br-character/eutteum/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "해 질 녘 퍼즐 탁자와 즐거운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "해 질 녘 퍼즐 탁자와 즐거운 미소; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_03.cg.main",
@@ -1190,11 +1244,13 @@
       "refs": [
         "actor:eutteum",
         "scene:br_eutteum_bond_03",
-        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_03"
+        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_03",
+        "source:squad/art-concepts/br-character/eutteum/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "두 필체의 연구 수첩, 이름·사진 금지; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "두 필체의 연구 수첩, 이름·사진 금지; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_04.cg.main",
@@ -1207,11 +1263,13 @@
       "refs": [
         "actor:eutteum",
         "scene:br_eutteum_bond_04",
-        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_04"
+        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_04",
+        "source:squad/art-concepts/br-character/eutteum/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "연구 수첩과 미완 계획서, 굳은 손; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "연구 수첩과 미완 계획서, 굳은 손; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_eutteum_bond_05.cg.main",
@@ -1224,11 +1282,13 @@
       "refs": [
         "actor:eutteum",
         "scene:br_eutteum_bond_05",
-        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_05"
+        "source:squad/work/base-remaster/cast/eutteum.md#br_eutteum_bond_05",
+        "source:squad/art-concepts/br-character/eutteum/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "계획서, 오만한 미소, 글자 UI 별도; 핵심 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "계획서, 오만한 미소, 글자 UI 별도; 핵심 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_click_bond_01.cg.main",
@@ -1241,11 +1301,13 @@
       "refs": [
         "actor:click",
         "scene:br_click_bond_01",
-        "source:squad/work/base-remaster/cast/click.md#br_click_bond_01"
+        "source:squad/work/base-remaster/cast/click.md#br_click_bond_01",
+        "source:squad/art-concepts/br-character/click/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "갸루피스와 밝은 표정, 근접 POV; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "갸루피스와 밝은 표정, 근접 POV; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_click_bond_02.cg.main",
@@ -1258,11 +1320,13 @@
       "refs": [
         "actor:click",
         "scene:br_click_bond_02",
-        "source:squad/work/base-remaster/cast/click.md#br_click_bond_02"
+        "source:squad/work/base-remaster/cast/click.md#br_click_bond_02",
+        "source:squad/art-concepts/br-character/click/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "낡은 패션 잡지와 천·장신구, 가까이 기울인 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "낡은 패션 잡지와 천·장신구, 가까이 기울인 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_click_bond_03.cg.main",
@@ -1275,11 +1339,13 @@
       "refs": [
         "actor:click",
         "scene:br_click_bond_03",
-        "source:squad/work/base-remaster/cast/click.md#br_click_bond_03"
+        "source:squad/work/base-remaster/cast/click.md#br_click_bond_03",
+        "source:squad/art-concepts/br-character/click/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "처마 빗줄기, 젖은 앞머리와 솔직한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "처마 빗줄기, 젖은 앞머리와 솔직한 웃음; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_click_bond_04.cg.main",
@@ -1292,11 +1358,13 @@
       "refs": [
         "actor:click",
         "scene:br_click_bond_04",
-        "source:squad/work/base-remaster/cast/click.md#br_click_bond_04"
+        "source:squad/work/base-remaster/cast/click.md#br_click_bond_04",
+        "source:squad/art-concepts/br-character/click/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "생얼과 흐트러진 헤어, 생활복, 부끄러운 미소; 성인 외형 유지; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "생얼과 흐트러진 헤어, 생활복, 부끄러운 미소; 성인 외형 유지; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_click_bond_05.cg.main",
@@ -1309,11 +1377,13 @@
       "refs": [
         "actor:click",
         "scene:br_click_bond_05",
-        "source:squad/work/base-remaster/cast/click.md#br_click_bond_05"
+        "source:squad/work/base-remaster/cast/click.md#br_click_bond_05",
+        "source:squad/art-concepts/br-character/click/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "노을 역광, 데이트복, 직접 시선과 자연스러운 미소; 핵심 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별."
+      "notes": "노을 역광, 데이트복, 직접 시선과 자연스러운 미소; 핵심 후보; 인연 원고 및 최신 공개 가드 우선. 기존 후보 검토 또는 초상+지문 대체. 독립 CG 채택/필수성은 서사·아트 총괄 확인 전 HOLD. 지휘관 비식별.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.c1-p06.empty-suit.cg.main",
@@ -1459,7 +1529,7 @@
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "꽃수레·스피커·곰곰이 탈; 단계별 외피 표현, 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님.\n2026-12-12 BV 인수: v01 유지, v02/v03 역사 비교, 진보스 독립 v04 사용자 채택. C2-P06 전용. 기존 도형 원본 paradeCart 참조. 별도 인격/단계 추가 없음. 대표 디자인 근거 squad/art-concepts/br-boss/parade/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
+      "notes": "꽃수레·스피커·곰곰이 탈; 단계별 외피 표현, 상세 미정; 원고 상세와 필요성 확정 후 수정, 현재 제작 지시 아님.\n2026-12-12 BV 인수: v01 유지, v02/v03 역사 비교, 진보스 독립 v04 사용자 채택. C2-P06 전용. 기존 도형 원본 paradeCart 참조. 별도 인격/단계 추가 없음. 대표 디자인 근거 squad/art-concepts/br-boss/parade/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격.\n2026-12-15 현행화: [리메이크 대표 디자인] 소유 보스 manifest의 인간형/괴물형·사용자 채택·비교판/독립 파일을 구분. 기존 전투 시트는 별도 실사용 경로 squad/assets/pix/boss-direct.js 및 bosses.js; 신규 대표 원화는 기술 납품/프레임 검수 전 교체하지 않음. 서사 공개 가드 유지."
     },
     {
       "demandId": "demand.scene.c2-p06.farewell.cg.main",
@@ -1523,11 +1593,13 @@
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "feature:BT01",
         "feature:BT02",
-        "source:squad/art-concepts/remaster/batches/A20/manifest.json"
+        "source:squad/art-concepts/remaster/batches/A20/manifest.json",
+        "source:squad/work/base-remaster/ART-PIPELINE.md",
+        "source:squad/art-concepts/common-emblem/manifest.json"
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "기본 소총 병력의 이동/대기 및 사격 식별, 밀집 표현은 UX 책임. A20의 4 walk+2 idle; 사격/muzzle는 별도 검토. #245 HOLD 후보: legacy.art.concepts.remaster.v13.allies.soldier.soldier.size.test.14x14.v01.png.d607cbbda7cb, legacy.art.concepts.remaster.v13.allies.soldier.soldier.density2x.test.v01.png.c6392d786418. 구 코드 추출/표현 비교 후보: squad/assets/pix/art.js, squad/assets/pix/atlas.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A20 2x 외형 채택 확정. 프레임/anchor 후보는 검수표; 신규 worldSize 및 duration/clip 계약 미확정, asset row 보류.\n2026-12-14 AP2 대표 SD 1/10/100/1000 채택(사용자 확인), 일반병 청색·황금 날개별 제작 원본은 A20 manifest ap2Representative 참조. 개별 제작 원본만, 기존 A20 2x 외형/제품 후속 검증 이력 보존. HOLD/기존 assetKey/binding 유지, U02 규격·실물 검수 별도.\n2026-12-15 사용자 채택 공통 문장: squad/art-concepts/common-emblem/manifest.json (약식 별+날개, 초소형 별 축약). 디자인 참조만 갱신; 기존 상태/제품 적용 유지."
+      "notes": "기본 소총 병력의 이동/대기 및 사격 식별, 밀집 표현은 UX 책임. A20의 4 walk+2 idle; 사격/muzzle는 별도 검토. #245 HOLD 후보: legacy.art.concepts.remaster.v13.allies.soldier.soldier.size.test.14x14.v01.png.d607cbbda7cb, legacy.art.concepts.remaster.v13.allies.soldier.soldier.density2x.test.v01.png.c6392d786418. 구 코드 추출/표현 비교 후보: squad/assets/pix/art.js, squad/assets/pix/atlas.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A20 2x 외형 채택 확정. 프레임/anchor 후보는 검수표; 신규 worldSize 및 duration/clip 계약 미확정, asset row 보류.\n2026-12-14 AP2 대표 SD 1/10/100/1000 채택(사용자 확인), 일반병 청색·황금 날개별 제작 원본은 A20 manifest ap2Representative 참조. 개별 제작 원본만, 기존 A20 2x 외형/제품 후속 검증 이력 보존. HOLD/기존 assetKey/binding 유지, U02 규격·실물 검수 별도.\n2026-12-15 사용자 채택 공통 문장: squad/art-concepts/common-emblem/manifest.json (약식 별+날개, 초소형 별 축약). 디자인 참조만 갱신; 기존 상태/제품 적용 유지.\n2026-12-15 현행화: [리메이크 대표 디자인] AP2 일반병/장교/기계화보병/전차 및 4특수병 채택 이력은 ART-PIPELINE의 AP2 항목과 각 A20~A25/A01/A03 제작 manifest가 소유. 현재 전투 atlas의 기존 도트는 실사용 표현이며 새 대표 원화는 교체 승인 아님. 약식 문장 디자인 정본 참조."
     },
     {
       "demandId": "demand.battle.foe.grunt.default",
@@ -1548,7 +1620,7 @@
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "L1/L2 기본 적 접근/피격 식별; A27 6 pose 후보. 질주/거구 등 후속 적 포함 금지. #245 HOLD 후보: legacy.art.concepts.remaster.v13.enemies.grunt.grunt.size.test.14x15.v01.png.4454deffcee3, legacy.art.concepts.remaster.v13.enemies.grunt.grunt.density2x.test.v01.png.bdc5bbb1c4aa. 구 코드 추출/표현 비교 후보: squad/assets/pix/foes.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A27 2x 외형 채택 확정. 프레임/anchor 후보는 검수표; 신규 worldSize 및 duration/clip 계약 미확정, asset row 보류.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 사람에 가장 가까운 이족 형태, 낡은 생활복, 자주색 머리, 국소 침식색. 제작 assetId br_ap3c_grunt_concept_v01, 원화 squad/art-concepts/br-foe/common/grunt-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음."
+      "notes": "L1/L2 기본 적 접근/피격 식별; A27 6 pose 후보. 질주/거구 등 후속 적 포함 금지. #245 HOLD 후보: legacy.art.concepts.remaster.v13.enemies.grunt.grunt.size.test.14x15.v01.png.4454deffcee3, legacy.art.concepts.remaster.v13.enemies.grunt.grunt.density2x.test.v01.png.bdc5bbb1c4aa. 구 코드 추출/표현 비교 후보: squad/assets/pix/foes.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A27 2x 외형 채택 확정. 프레임/anchor 후보는 검수표; 신규 worldSize 및 duration/clip 계약 미확정, asset row 보류.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 사람에 가장 가까운 이족 형태, 낡은 생활복, 자주색 머리, 국소 침식색. 제작 assetId br_ap3c_grunt_concept_v01, 원화 squad/art-concepts/br-foe/common/grunt-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음.\n2026-12-15 현행화: [리메이크 대표 디자인] AP3-C 채택 콘셉트와 기존 remaster 런타임 시트/픽셀 데이터(squad/assets/pix/atlas.js, foes.js)를 분리. 현행 엔진 적용 승인·프레임 계약은 별도."
     },
     {
       "demandId": "demand.battle.boss.basic.normal",
@@ -1566,7 +1638,7 @@
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "L1/L2 매 출격 종료 일반 보스의 기본 표현. 이 key는 art 슬롯이며 catalog bossId 확정 아님. L15 우락이/금관/인간 정체를 선공개하지 않는다. B02 generic boss 재사용 검토; pose/clip/anchor/timing은 납품. #245 HOLD 후보: legacy.art.concepts.remaster.batches.B02.boss.normal.11f.v02.png.2d8b6b3677e3. 구 코드 추출/표현 비교 후보: squad/assets/pix/boss-direct.js, squad/assets/pix/bosses.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D04 별도 일반 보스 그래픽 확보 결정. B02/A41 우락이 유사 도상 재사용하지 않음; 기존 후보는 역사 자료. L1/L2에 적합한 별도 보스 외형·시트 제작/재사용 선별 및 승인 후 납품. 새 bossId/전투 기믹·공격 패턴을 추가하지 않는다."
+      "notes": "L1/L2 매 출격 종료 일반 보스의 기본 표현. 이 key는 art 슬롯이며 catalog bossId 확정 아님. L15 우락이/금관/인간 정체를 선공개하지 않는다. B02 generic boss 재사용 검토; pose/clip/anchor/timing은 납품. #245 HOLD 후보: legacy.art.concepts.remaster.batches.B02.boss.normal.11f.v02.png.2d8b6b3677e3. 구 코드 추출/표현 비교 후보: squad/assets/pix/boss-direct.js, squad/assets/pix/bosses.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D04 별도 일반 보스 그래픽 확보 결정. B02/A41 우락이 유사 도상 재사용하지 않음; 기존 후보는 역사 자료. L1/L2에 적합한 별도 보스 외형·시트 제작/재사용 선별 및 승인 후 납품. 새 bossId/전투 기믹·공격 패턴을 추가하지 않는다.\n2026-12-15 현행화: [기존 실사용 표현] squad/assets/pix/boss-direct.js 및 bosses.js 참고. 일반 보스 역할과 신규 대표 디자인 매핑 미확정; 우락이 등 이름 있는 보스 원화를 임의 대체하지 않음."
     },
     {
       "demandId": "demand.battle.boss.basic.rage",
@@ -1584,7 +1656,7 @@
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "B02 일반 보스 rage 시트 후보. V0 승인 encounter에 phase 차별화가 실제 필요할 때 필수성 재검토; 단계 자체를 추가하지 않는다. 기본 시트와 경고 표현의 승인 재사용 가능. #245 HOLD 후보: legacy.art.concepts.remaster.batches.B02.boss.rage.11f.v02.png.f341517c1b78. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D04 별도 일반 보스 그래픽 방향. 기존 B02/A41 rage 재사용하지 않음; 선택 슬롯으로 실제 encounter가 필요로 할 때 동일 신규 기본 보스의 변주 검토. 신규 제작 의무 확정 없음."
+      "notes": "B02 일반 보스 rage 시트 후보. V0 승인 encounter에 phase 차별화가 실제 필요할 때 필수성 재검토; 단계 자체를 추가하지 않는다. 기본 시트와 경고 표현의 승인 재사용 가능. #245 HOLD 후보: legacy.art.concepts.remaster.batches.B02.boss.rage.11f.v02.png.f341517c1b78. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D04 별도 일반 보스 그래픽 방향. 기존 B02/A41 rage 재사용하지 않음; 선택 슬롯으로 실제 encounter가 필요로 할 때 동일 신규 기본 보스의 변주 검토. 신규 제작 의무 확정 없음.\n2026-12-15 현행화: [기존 실사용 표현] squad/assets/pix/boss-direct.js 및 bosses.js 참고. 일반 보스 역할과 신규 대표 디자인 매핑 미확정; 우락이 등 이름 있는 보스 원화를 임의 대체하지 않음."
     },
     {
       "demandId": "demand.battle.hero.mungchi.default",
@@ -1601,11 +1673,12 @@
         "actor:mungchi",
         "scene:join_mungchi",
         "feature:BT02",
-        "feature:BT03"
+        "feature:BT03",
+        "source:squad/art-concepts/br-character/mungchi/manifest.json"
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "L1에는 미소유 영웅 전투 표시 금지; L1 승리 실제 지급 후 L2 전투. A06 15프레임 walk/idle/skill 등 후보; 명시 clip과 anchor 검수. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A06.hero.mungchi.15f.v01.png.8d430ab67109. 구 코드 추출/표현 비교 후보: squad/assets/pix/heroines.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A06 전투 외형 채택 확정. 15프레임/anchor 후보는 검수표; 신규 worldSize·duration/clip 미확정, asset row 보류. L1 승리 지급 후에만 전투 표시."
+      "notes": "L1에는 미소유 영웅 전투 표시 금지; L1 승리 실제 지급 후 L2 전투. A06 15프레임 walk/idle/skill 등 후보; 명시 clip과 anchor 검수. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A06.hero.mungchi.15f.v01.png.8d430ab67109. 구 코드 추출/표현 비교 후보: squad/assets/pix/heroines.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 A06 전투 외형 채택 확정. 15프레임/anchor 후보는 검수표; 신규 worldSize·duration/clip 미확정, asset row 보류. L1 승리 지급 후에만 전투 표시.\n2026-12-15 현행화: [리메이크 대표] 최신 V07 Master/Clean과 기존 전투 스프라이트(squad/assets/pix/atlas.js)를 분리. 고화질 컷인은 별도 제품 파생 슬롯."
     },
     {
       "demandId": "demand.vfx.skill.mungchi.activate",
@@ -1755,7 +1828,7 @@
       ],
       "owner": "A3",
       "status": "READY",
-      "notes": "먼 산/하늘 배경 레이어. A15 반복 가장자리 근거, 실제 화면 parallax/alpha 검수. 단색/다른 승인 레이어 대체 가능. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A15.sand.pass.far.ridge.v01.png.7ec28f8c3a0d. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 원본 외형 채택, native/nearest와 중앙 focalPoint는 아트 표시 기본값으로 지정. repeat/parallax·원근·실제 viewport 스케일은 renderer의 projection 및 실제 화면 검수에서 확정; 원본 이미지를 늘려 한 장 배경으로 대체하지 않는다.\n2026-12-12 AP3·4-P01 #316 채택 환경 키비주얼: squad/art-concepts/br-world/c1-p01/sand-pass-key-visual-v01.webp (br_ap34_p01_key_visual_v01). 모래 고갯길·반복 표지판·정류장·휴게소·보건소 및 국소 보라색 침식의 지역 디자인 참고. 해당 슬롯의 실제 배경 레이어·야영지·표지판 파일 대체 또는 납품 승인 아님. 기존 status/asset/binding 유지."
+      "notes": "먼 산/하늘 배경 레이어. A15 반복 가장자리 근거, 실제 화면 parallax/alpha 검수. 단색/다른 승인 레이어 대체 가능. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A15.sand.pass.far.ridge.v01.png.7ec28f8c3a0d. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 원본 외형 채택, native/nearest와 중앙 focalPoint는 아트 표시 기본값으로 지정. repeat/parallax·원근·실제 viewport 스케일은 renderer의 projection 및 실제 화면 검수에서 확정; 원본 이미지를 늘려 한 장 배경으로 대체하지 않는다.\n2026-12-12 AP3·4-P01 #316 채택 환경 키비주얼: squad/art-concepts/br-world/c1-p01/sand-pass-key-visual-v01.webp (br_ap34_p01_key_visual_v01). 모래 고갯길·반복 표지판·정류장·휴게소·보건소 및 국소 보라색 침식의 지역 디자인 참고. 해당 슬롯의 실제 배경 레이어·야영지·표지판 파일 대체 또는 납품 승인 아님. 기존 status/asset/binding 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.background.c1-p01.battle.mid",
@@ -1775,7 +1848,7 @@
       ],
       "owner": "A3",
       "status": "READY",
-      "notes": "중경 능선 레이어. A16 후보; far와 분리하되 필수 독립 파일 아님. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A16.sand.pass.mid.ridge.v01.png.e7a6de69b666. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 원본 외형 채택, native/nearest와 중앙 focalPoint는 아트 표시 기본값으로 지정. repeat/parallax·원근·실제 viewport 스케일은 renderer의 projection 및 실제 화면 검수에서 확정; 원본 이미지를 늘려 한 장 배경으로 대체하지 않는다.\n2026-12-12 AP3·4-P01 #316 채택 환경 키비주얼: squad/art-concepts/br-world/c1-p01/sand-pass-key-visual-v01.webp (br_ap34_p01_key_visual_v01). 모래 고갯길·반복 표지판·정류장·휴게소·보건소 및 국소 보라색 침식의 지역 디자인 참고. 해당 슬롯의 실제 배경 레이어·야영지·표지판 파일 대체 또는 납품 승인 아님. 기존 status/asset/binding 유지."
+      "notes": "중경 능선 레이어. A16 후보; far와 분리하되 필수 독립 파일 아님. #245 HOLD 후보: legacy.art.concepts.remaster.batches.A16.sand.pass.mid.ridge.v01.png.e7a6de69b666. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: D01 원본 외형 채택, native/nearest와 중앙 focalPoint는 아트 표시 기본값으로 지정. repeat/parallax·원근·실제 viewport 스케일은 renderer의 projection 및 실제 화면 검수에서 확정; 원본 이미지를 늘려 한 장 배경으로 대체하지 않는다.\n2026-12-12 AP3·4-P01 #316 채택 환경 키비주얼: squad/art-concepts/br-world/c1-p01/sand-pass-key-visual-v01.webp (br_ap34_p01_key_visual_v01). 모래 고갯길·반복 표지판·정류장·휴게소·보건소 및 국소 보라색 침식의 지역 디자인 참고. 해당 슬롯의 실제 배경 레이어·야영지·표지판 파일 대체 또는 납품 승인 아님. 기존 status/asset/binding 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.battle.terrain.sand-pass.road",
@@ -1889,11 +1962,12 @@
         "source:squad/lore/SCENARIO.md#C1-P01",
         "source:squad/work/base-remaster/BR-C-DELIVERY-PLAN.md#12-v0-실행-슬라이스--d06d07-승인",
         "feature:VN02",
-        "feature:AS01"
+        "feature:AS01",
+        "source:squad/art-concepts/common-emblem/manifest.json"
       ],
       "owner": "UX",
       "status": "READY",
-      "notes": "출격/재시도/다음/닫기/탭/스킵 등 최소 허브·장면·결과의 공용 버튼 표현. 텍스트 DOM은 가능하나 버튼 조작은 UX 책임; 신규 독립 이미지 묶음 의무 아님. 구 코드 추출/표현 비교 후보: squad/assets/view.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 기존 코드 기반 DOM 텍스트/도형 버튼; 기능 및 접근성 실제 검수 별도."
+      "notes": "출격/재시도/다음/닫기/탭/스킵 등 최소 허브·장면·결과의 공용 버튼 표현. 텍스트 DOM은 가능하나 버튼 조작은 UX 책임; 신규 독립 이미지 묶음 의무 아님. 구 코드 추출/표현 비교 후보: squad/assets/view.js. 새 runtime import 금지. 신규 renderer의 규격·실물 검수 및 채택 또는 승인 대체 전 READY 금지.\n2026-12-11 승인 후 인수: 기존 코드 기반 DOM 텍스트/도형 버튼; 기능 및 접근성 실제 검수 별도.\n2026-12-15 현행화: [별도 디자인 정본] 2026-12-15 정식/약식 부대 문장 채택. 기존 UI fallback 승인 유지; 공통 문장 자체의 제품 슬롯/크롭/가독성 검수는 별도."
     },
     {
       "demandId": "demand.battle.foe.runner.default",
@@ -1911,7 +1985,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L5 질주 적 시각 요구. A28 runner 2x 6 pose; 지역 후보 A36~40. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 붉은 머리, 마른 몸, 길어진 사지와 비정상적 관절, 낮게 숙인 추격 자세. 제작 assetId br_ap3c_runner_concept_v01, 원화 squad/art-concepts/br-foe/common/runner-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음."
+      "notes": "L5 질주 적 시각 요구. A28 runner 2x 6 pose; 지역 후보 A36~40. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 붉은 머리, 마른 몸, 길어진 사지와 비정상적 관절, 낮게 숙인 추격 자세. 제작 assetId br_ap3c_runner_concept_v01, 원화 squad/art-concepts/br-foe/common/runner-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음.\n2026-12-15 현행화: [리메이크 대표 디자인] AP3-C 채택 콘셉트와 기존 remaster 런타임 시트/픽셀 데이터(squad/assets/pix/atlas.js, foes.js)를 분리. 현행 엔진 적용 승인·프레임 계약은 별도."
     },
     {
       "demandId": "demand.battle.foe.brute.default",
@@ -1929,7 +2003,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L10 거구 시각 요구. A30 brute 2x 4 pose; 지역 후보 A36~40. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 과대 상체와 팔, 비대칭 어깨·잔해 융합, 인간의 옷과 얼굴 흔적. 제작 assetId br_ap3c_brute_concept_v01, 원화 squad/art-concepts/br-foe/common/brute-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음."
+      "notes": "L10 거구 시각 요구. A30 brute 2x 4 pose; 지역 후보 A36~40. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 과대 상체와 팔, 비대칭 어깨·잔해 융합, 인간의 옷과 얼굴 흔적. 제작 assetId br_ap3c_brute_concept_v01, 원화 squad/art-concepts/br-foe/common/brute-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음.\n2026-12-15 현행화: [리메이크 대표 디자인] AP3-C 채택 콘셉트와 기존 remaster 런타임 시트/픽셀 데이터(squad/assets/pix/atlas.js, foes.js)를 분리. 현행 엔진 적용 승인·프레임 계약은 별도."
     },
     {
       "demandId": "demand.battle.foe.shield.default",
@@ -1947,7 +2021,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L6 방패 정예 시각 요구. A47 riotShield는 장비 부분 후보, 몸/방패 상태 합성 검토. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/shield-concept-v01.png. elite:shield: 몸보다 넓은 둥근 사각 방패(청록색 면/회색 테두리), 군복·헬멧·방어 자세; 몸과 방패 분리 후보. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
+      "notes": "L6 방패 정예 시각 요구. A47 riotShield는 장비 부분 후보, 몸/방패 상태 합성 검토. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/shield-concept-v01.png. elite:shield: 몸보다 넓은 둥근 사각 방패(청록색 면/회색 테두리), 군복·헬멧·방어 자세; 몸과 방패 분리 후보. 실제 제품 납품/binding 승인 아님. 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.battle.foe.ice.default",
@@ -1965,7 +2039,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L11 얼음 적 시각 요구. A36 snow 변주 자체를 별도 얼음 기믹으로 동일시 금지. 구 foes.js 표현 metadata/export 조사. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/ice-concept-v02.png. elite:ice: 얼음 전사 갑옷형 v01 미채택. v02는 얼어붙은 옷·살, 비대칭 동결 덩어리·고드름·뻣뻣한 자세. 청백색과 국소 보라 균열 분리. 실제 제품 납품/binding 승인 아님. 기존 상태 유지."
+      "notes": "L11 얼음 적 시각 요구. A36 snow 변주 자체를 별도 얼음 기믹으로 동일시 금지. 구 foes.js 표현 metadata/export 조사. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #321 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p02/ice-concept-v02.png. elite:ice: 얼음 전사 갑옷형 v01 미채택. v02는 얼어붙은 옷·살, 비대칭 동결 덩어리·고드름·뻣뻣한 자세. 청백색과 국소 보라 균열 분리. 실제 제품 납품/binding 승인 아님. 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.battle.foe.suicide.default",
@@ -1983,7 +2057,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L5 자폭 적 시각 요구. A48 boomfx는 효과 부분 후보. 달려드는 외형/경고/폭발 분리. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #319 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p03/city-suicide-v02.webp (elite:bomb): 압력으로 구형 팽창한 몸통과 작은 사지, 큰 보라 균열 1~2개. 접촉/사망 폭발의 예고와 효과는 후속 표현. 실제 제품 납품·binding 승인 아님; 기존 상태 유지."
+      "notes": "L5 자폭 적 시각 요구. A48 boomfx는 효과 부분 후보. 달려드는 외형/경고/폭발 분리. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #319 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p03/city-suicide-v02.webp (elite:bomb): 압력으로 구형 팽창한 몸통과 작은 사지, 큰 보라 균열 1~2개. 접촉/사망 폭발의 예고와 효과는 후속 표현. 실제 제품 납품·binding 승인 아님; 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.battle.foe.cart.default",
@@ -2001,7 +2075,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L6~9 수레 적 시각 요구. A47 drum/drumRoll은 소품 부분 후보. 수레 적 자체와 굴림 통은 구분. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #319 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p03/city-cart-v02.webp (elite:cart): 붉은 드럼통·낮은 황색 외바퀴 수레·뒤에서 미는 인간형. 기존 등의 드럼통 운반과 다른 채택 조형이나 이동/충돌/폭발 규칙은 변경하지 않음. 실제 제품 납품·binding 승인 아님; 기존 상태 유지."
+      "notes": "L6~9 수레 적 시각 요구. A47 drum/drumRoll은 소품 부분 후보. 수레 적 자체와 굴림 통은 구분. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #319 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p03/city-cart-v02.webp (elite:cart): 붉은 드럼통·낮은 황색 외바퀴 수레·뒤에서 미는 인간형. 기존 등의 드럼통 운반과 다른 채택 조형이나 이동/충돌/폭발 규칙은 변경하지 않음. 실제 제품 납품·binding 승인 아님; 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.battle.foe.spit.default",
@@ -2019,7 +2093,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L1~5 독침 적 시각 요구. A29 spit 5 pose, A38 forest 변주; 별도 독침/예고 표현. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 인간형, 팽창한 목, 커진 입과 눈, 길어진 손; 양서류형 폐기. 제작 assetId br_ap3c_spit_concept_v01, 원화 squad/art-concepts/br-foe/common/spit-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음."
+      "notes": "L1~5 독침 적 시각 요구. A29 spit 5 pose, A38 forest 변주; 별도 독침/예고 표현. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 AP3-C #313 사용자 채택 대표 디자인: 인간형, 팽창한 목, 커진 입과 눈, 길어진 손; 양서류형 폐기. 제작 assetId br_ap3c_spit_concept_v01, 원화 squad/art-concepts/br-foe/common/spit-concept-v01.png. 기존 제품 도트 외형/시트 유지(A27 기본형 2x 채택 유지), 맵별 공통 적은 기존 A36~40 팔레트 변주만 재사용. 신규 원화는 로어 참조이며 실제 납품·binding·제품 적용 아님; 기술 계약 및 검수 확정 후 승격. 지역 특수 적 요구를 자동 연결하지 않음.\n2026-12-15 현행화: [리메이크 대표 디자인] AP3-C 채택 콘셉트와 기존 remaster 런타임 시트/픽셀 데이터(squad/assets/pix/atlas.js, foes.js)를 분리. 현행 엔진 적용 승인·프레임 계약은 별도."
     },
     {
       "demandId": "demand.battle.foe.contaminated.default",
@@ -2037,7 +2111,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L11~15 오염 적 시각 요구. A38 기본 몸 후보 + 오염 표식/웅덩이 분리 검토. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/toxic-concept-v01.png. 황록색 독성 낭과 누출액; 사망 후 별도 독 웅덩이. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
+      "notes": "L11~15 오염 적 시각 요구. A38 기본 몸 후보 + 오염 표식/웅덩이 분리 검토. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/toxic-concept-v01.png. 황록색 독성 낭과 누출액; 사망 후 별도 독 웅덩이. 실제 제품 납품/binding 승인 아님; 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.battle.foe.split.default",
@@ -2055,7 +2129,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "L16~19 분열 적 시각 요구. A38 기본 몸 후보 + 분열 전후 읽히는 형태; 단순 색상만으로 구분 금지. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/split-concept-v01.png. 공통 골반 위 두 상체·머리, 밝은 중앙 균사와 V자 윤곽. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
+      "notes": "L16~19 분열 적 시각 요구. A38 기본 몸 후보 + 분열 전후 읽히는 형태; 단순 색상만으로 구분 금지. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #323 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p04/split-concept-v01.png. 공통 골반 위 두 상체·머리, 밝은 중앙 균사와 V자 윤곽. 실제 제품 납품/binding 승인 아님; 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.battle.foe.fire.default",
@@ -2073,7 +2147,7 @@
       ],
       "owner": "combat",
       "status": "HOLD",
-      "notes": "L1~5 불 좀비 후보 시각 요구. A39 lava 변주 자체를 별도 불 기믹으로 동일시 금지; 구 표현 조사. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #325 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p05/firez-concept-v04.webp. 탄화 인간형과 큰 적색/주황 화염; 기존 이동·사망 불 기믹의 조형 참고, 기술 HOLD 유지. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
+      "notes": "L1~5 불 좀비 후보 시각 요구. A39 lava 변주 자체를 별도 불 기믹으로 동일시 금지; 구 표현 조사. 논리 아트 슬롯이며 신규 encounter/catalog ID, 수치, 정확한 타이밍, 원화 제작 또는 채택 확정 아님. 기존 표현 우선, 원고/공개/가독성과 renderer 규격 검토.\n2026-12-12 #325 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p05/firez-concept-v04.webp. 탄화 인간형과 큰 적색/주황 화염; 기존 이동·사망 불 기믹의 조형 참고, 기술 HOLD 유지. 실제 제품 납품/binding 승인 아님; 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
     },
     {
       "demandId": "demand.battle.boss.hareuruk.normal",
@@ -2092,7 +2166,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "화르륵의 괴물 전투 외형. B02 boss_lava normal 및 rage 후보, A45 역사 비교. 인간 정체 비공개; 기존 패턴·후퇴 유지. 과잉 가동 연출은 기존 VFX/지문 우선. rage 별도 요구는 실제 encounter 결정 뒤.\n2026-12-12 BV 인수: 인간형 v02, 일반 기존 비교판 및 대왕 안전모 통합형 독립 v01 채택. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/hareuruk/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
+      "notes": "화르륵의 괴물 전투 외형. B02 boss_lava normal 및 rage 후보, A45 역사 비교. 인간 정체 비공개; 기존 패턴·후퇴 유지. 과잉 가동 연출은 기존 VFX/지문 우선. rage 별도 요구는 실제 encounter 결정 뒤.\n2026-12-12 BV 인수: 인간형 v02, 일반 기존 비교판 및 대왕 안전모 통합형 독립 v01 채택. 인간형은 C1 비공개. 대표 디자인 근거 squad/art-concepts/br-boss/hareuruk/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격.\n2026-12-15 현행화: [리메이크 대표 디자인] 소유 보스 manifest의 인간형/괴물형·사용자 채택·비교판/독립 파일을 구분. 기존 전투 시트는 별도 실사용 경로 squad/assets/pix/boss-direct.js 및 bosses.js; 신규 대표 원화는 기술 납품/프레임 검수 전 교체하지 않음. 서사 공개 가드 유지."
     },
     {
       "demandId": "demand.battle.boss.gomgom.normal",
@@ -2111,7 +2185,7 @@
       ],
       "owner": "combat",
       "status": "REQUESTED",
-      "notes": "곰곰이 인형탈 보스. B02 boss_park normal 및 rage 후보, A46 역사 비교. 하루 본인 아님; 인간형/미러 정보 선공개 금지. P06 상세 및 BR-N4C 검수 뒤 채택. BR-N4C: 관객 찾는 인사/손 내밀기. 기존 idle/등장과 지문 우선; 신규 전투 패턴·별도 필수 프레임 없음.\n2026-12-12 BV 인수: 정상 인형탈 v01 유지, 일반·대왕 독립 v02 사용자 교체 채택 (기존 비교판은 이력). 대왕 불투명 외피와 기괴한 체급, 내부 노출 금지. 대표 디자인 근거 squad/art-concepts/br-boss/gomgom/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격."
+      "notes": "곰곰이 인형탈 보스. B02 boss_park normal 및 rage 후보, A46 역사 비교. 하루 본인 아님; 인간형/미러 정보 선공개 금지. P06 상세 및 BR-N4C 검수 뒤 채택. BR-N4C: 관객 찾는 인사/손 내밀기. 기존 idle/등장과 지문 우선; 신규 전투 패턴·별도 필수 프레임 없음.\n2026-12-12 BV 인수: 정상 인형탈 v01 유지, 일반·대왕 독립 v02 사용자 교체 채택 (기존 비교판은 이력). 대왕 불투명 외피와 기괴한 체급, 내부 노출 금지. 대표 디자인 근거 squad/art-concepts/br-boss/gomgom/DESIGN.md 및 manifest.json. 과거 B02/기존 그래픽은 동작·기존 제품 비교용. 본 참조는 제작/디자인 이력이며 승인 제품용 asset/binding 아님; 현재 status/required/scope와 기존 assetKey 유지, 실제 독립 원화·스프라이트·표시/공개 및 엔진 연결 계약 확정 후 승격.\n2026-12-15 현행화: [리메이크 대표 디자인] 소유 보스 manifest의 인간형/괴물형·사용자 채택·비교판/독립 파일을 구분. 기존 전투 시트는 별도 실사용 경로 squad/assets/pix/boss-direct.js 및 bosses.js; 신규 대표 원화는 기술 납품/프레임 검수 전 교체하지 않음. 서사 공개 가드 유지."
     },
     {
       "demandId": "demand.battle.obstacle.wall",
@@ -2316,11 +2390,13 @@
       "refs": [
         "actor:fox",
         "scene:br_fox_bond_01",
-        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_01"
+        "source:squad/work/base-remaster/cast/fox.md#br_fox_bond_01",
+        "source:squad/art-concepts/br-character/moru-sol/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님."
+      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_nabi_bond_02.cg.main",
@@ -2333,11 +2409,13 @@
       "refs": [
         "actor:nabi",
         "scene:br_nabi_bond_02",
-        "source:squad/work/base-remaster/cast/nabi.md#br_nabi_bond_02"
+        "source:squad/work/base-remaster/cast/nabi.md#br_nabi_bond_02",
+        "source:squad/art-concepts/br-character/nabi/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님."
+      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.br_puppy_bond_04.cg.main",
@@ -2350,11 +2428,13 @@
       "refs": [
         "actor:puppy",
         "scene:br_puppy_bond_04",
-        "source:squad/work/base-remaster/cast/puppy.md#br_puppy_bond_04"
+        "source:squad/work/base-remaster/cast/puppy.md#br_puppy_bond_04",
+        "source:squad/art-concepts/br-character/puppy/manifest.json",
+        "source:squad/art-concepts/br-character/manifest.json"
       ],
       "owner": "A1",
       "status": "HOLD",
-      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님."
+      "notes": "A1 통합 manifest의 기존 ALTERNATIVE 후보가 demand 미등록. 최신 원고·공개 가드·실제 후보 연결 및 기본 초상+지문 대체 필요성 재검수. 독립 CG·채택·신규 제작 의무 아님.\n2026-12-15 현행화: [과거/현행 제작 이력] 공통 역사 manifest와 해당 인물 소유 manifest를 구분하여 조회. 대표 Master/Clean 채택은 이 인연 CG의 채택 또는 제품 적용 승인이 아님. 장면별 매핑·현행 원고·공개 조건 검수 후 선택; 기존 HOLD 유지."
     },
     {
       "demandId": "demand.scene.c1-p06.celebration.cg.main",
@@ -2389,7 +2469,169 @@
       ],
       "owner": "A3",
       "status": "REQUESTED",
-      "notes": "입구/매표소·빈 놀이시설·객석·공연장/광장. 기존 지역 배경 우선, 신규 미러/위협 금지.\n2026-12-12 #327 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p06/midnight-park-keyvisual-v01.webp. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지."
+      "notes": "입구/매표소·빈 놀이시설·객석·공연장/광장. 기존 지역 배경 우선, 신규 미러/위협 금지.\n2026-12-12 #327 사용자 채택 대표 디자인: squad/art-concepts/br-world/c1-p06/midnight-park-keyvisual-v01.webp. 지역 키비주얼 및 명시된 소품의 대표 참고만; 개별 소품·레이어 납품 아님. 실제 제품 납품/binding 승인 아님; 기존 상태 유지.\n2026-12-15 현행화: [지역 대표 디자인] AP3/AP4 소유 manifest의 채택 키비주얼/적/소품은 제작 참조. 개별 슬롯의 실제 파일·표시·프레임 계약 및 기존 승인 배경 binding은 별도 유지."
+    },
+    {
+      "demandId": "demand.battle.hero.mungchi.cutin",
+      "assetKey": "battle.hero.mungchi.cutin",
+      "scope": "V0",
+      "priority": "P1",
+      "required": false,
+      "kind": "cutin",
+      "subjectId": "mungchi",
+      "refs": [
+        "source:squad/art-concepts/br-character/mungchi/manifest.json",
+        "source:squad/tools/bt-cutins.py",
+        "source:squad/assets/render.js",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님."
+    },
+    {
+      "demandId": "demand.battle.hero.fox.cutin",
+      "assetKey": "battle.hero.fox.cutin",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "cutin",
+      "subjectId": "fox",
+      "refs": [
+        "source:squad/art-concepts/br-character/moru-sol/manifest.json",
+        "source:squad/tools/bt-cutins.py",
+        "source:squad/assets/render.js",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/moru-sol/moru-fullbody-sol-v06-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님."
+    },
+    {
+      "demandId": "demand.battle.hero.bori.cutin",
+      "assetKey": "battle.hero.bori.cutin",
+      "scope": "V1",
+      "priority": "P1",
+      "required": false,
+      "kind": "cutin",
+      "subjectId": "bori",
+      "refs": [
+        "source:squad/art-concepts/br-character/bori/manifest.json",
+        "source:squad/tools/bt-cutins.py",
+        "source:squad/assets/render.js",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님."
+    },
+    {
+      "demandId": "demand.battle.hero.penguin.cutin",
+      "assetKey": "battle.hero.penguin.cutin",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "cutin",
+      "subjectId": "penguin",
+      "refs": [
+        "source:squad/art-concepts/br-character/penguin/manifest.json",
+        "source:squad/tools/bt-cutins.py",
+        "source:squad/assets/render.js",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/penguin/penguin-fullbody-v07-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님."
+    },
+    {
+      "demandId": "demand.battle.hero.nabi.cutin",
+      "assetKey": "battle.hero.nabi.cutin",
+      "scope": "V2",
+      "priority": "P1",
+      "required": false,
+      "kind": "cutin",
+      "subjectId": "nabi",
+      "refs": [
+        "source:squad/art-concepts/br-character/nabi/manifest.json",
+        "source:squad/tools/bt-cutins.py",
+        "source:squad/assets/render.js",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님."
+    },
+    {
+      "demandId": "demand.battle.hero.cat.cutin",
+      "assetKey": "battle.hero.cat.cutin",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cutin",
+      "subjectId": "cat",
+      "refs": [
+        "source:squad/art-concepts/br-character/cat/manifest.json",
+        "source:squad/tools/bt-cutins.py",
+        "source:squad/assets/render.js",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/cat/cat-fullbody-v14-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님."
+    },
+    {
+      "demandId": "demand.battle.hero.sprite.cutin",
+      "assetKey": "battle.hero.sprite.cutin",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cutin",
+      "subjectId": "sprite",
+      "refs": [
+        "source:squad/art-concepts/br-character/sprite/manifest.json",
+        "source:squad/tools/bt-cutins.py",
+        "source:squad/assets/render.js",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/sprite/sprite-fullbody-v08-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님."
+    },
+    {
+      "demandId": "demand.battle.hero.newt.cutin",
+      "assetKey": "battle.hero.newt.cutin",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cutin",
+      "subjectId": "newt",
+      "refs": [
+        "source:squad/art-concepts/br-character/newt/manifest.json",
+        "source:squad/tools/bt-cutins.py",
+        "source:squad/assets/render.js",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/newt/newt-fullbody-v08-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님."
+    },
+    {
+      "demandId": "demand.battle.hero.puppy.cutin",
+      "assetKey": "battle.hero.puppy.cutin",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cutin",
+      "subjectId": "puppy",
+      "refs": [
+        "source:squad/art-concepts/br-character/puppy/manifest.json",
+        "source:squad/tools/bt-cutins.py",
+        "source:squad/assets/render.js",
+        "source:squad/work/product-design/BT-COMBAT-PRODUCT-PLAN.md"
+      ],
+      "owner": "combat",
+      "status": "HOLD",
+      "notes": "[현행 제품 파생] main에 존재하고 render.js가 파일명으로 직접 참조하는 BT-B 정적 컷인. 제작 입력 squad/art-concepts/br-character/puppy/puppy-fullbody-v04-transparent.png; 384×384 alpha WebP; 정확한 바이트 SHA256 및 Git blob 확인. 실제 시각·공개 가드·납품 승인·registry 연결은 미검증, 기존 동작 변경 없음. 원장 HOLD는 새 제품 승인/registry 승격 미결이며 현행 동작 차단 지시가 아님. 신규 제작 요구 아님."
     }
   ],
   "assets": [
@@ -2713,6 +2955,339 @@
         ],
         "approvalRef": "squad/work/base-remaster/ART-V0-INTAKE-REVIEW.md#approval-d01-d05 (D01)"
       }
+    },
+    {
+      "assetId": "product.battle.cutin.mungchi.6ef85ae0fd43",
+      "category": "cutin",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/tools/bt-cutins.py",
+        "recordId": "SRC.mungchi",
+        "commit": "cf39b0ae0a5de350b86b480ec2241090df5e9bf9"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/cutin-mungchi.webp",
+        "mime": "image/webp",
+        "bytes": 41802,
+        "gitBlobSha": "6ef85ae0fd43d9ecf5cae2e40487218fb3f75804",
+        "sha256": "6a62741a8a2b8b360858a48ef06ea7380b5016a5697ffd88b2523b6e9284d0e2",
+        "width": 384,
+        "height": 384
+      },
+      "semantic": {
+        "subjectId": "mungchi",
+        "actorId": "mungchi",
+        "pose": "skill-cutin"
+      },
+      "render": {
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PENDING",
+        "adoption": "HOLD",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/tools/bt-cutins.py",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/assets/render.js",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/art-concepts/br-character/mungchi/manifest.json"
+        ],
+        "reviewedSourceRefs": []
+      }
+    },
+    {
+      "assetId": "product.battle.cutin.fox.f7a192725b76",
+      "category": "cutin",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/tools/bt-cutins.py",
+        "recordId": "SRC.fox",
+        "commit": "cf39b0ae0a5de350b86b480ec2241090df5e9bf9"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/cutin-fox.webp",
+        "mime": "image/webp",
+        "bytes": 32710,
+        "gitBlobSha": "f7a192725b76fda756c88aaa0258ab0c157c5577",
+        "sha256": "ddec88f852de7a6a90faf190dbc7eb5671e3840e06f26db108a401029339d16d",
+        "width": 384,
+        "height": 384
+      },
+      "semantic": {
+        "subjectId": "fox",
+        "actorId": "fox",
+        "pose": "skill-cutin"
+      },
+      "render": {
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PENDING",
+        "adoption": "HOLD",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/tools/bt-cutins.py",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/assets/render.js",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/art-concepts/br-character/moru-sol/manifest.json"
+        ],
+        "reviewedSourceRefs": []
+      }
+    },
+    {
+      "assetId": "product.battle.cutin.bori.308270d4389d",
+      "category": "cutin",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/tools/bt-cutins.py",
+        "recordId": "SRC.bori",
+        "commit": "cf39b0ae0a5de350b86b480ec2241090df5e9bf9"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/cutin-bori.webp",
+        "mime": "image/webp",
+        "bytes": 47922,
+        "gitBlobSha": "308270d4389d9f4ec79a32af64c76e6575dda50c",
+        "sha256": "7abf4e5f5e0cc054126518a8429bff1f1dff6b48381fc5ce2d4eb451cacbd4be",
+        "width": 384,
+        "height": 384
+      },
+      "semantic": {
+        "subjectId": "bori",
+        "actorId": "bori",
+        "pose": "skill-cutin"
+      },
+      "render": {
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PENDING",
+        "adoption": "HOLD",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/tools/bt-cutins.py",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/assets/render.js",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/art-concepts/br-character/bori/manifest.json"
+        ],
+        "reviewedSourceRefs": []
+      }
+    },
+    {
+      "assetId": "product.battle.cutin.penguin.29cff4db63a8",
+      "category": "cutin",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/tools/bt-cutins.py",
+        "recordId": "SRC.penguin",
+        "commit": "cf39b0ae0a5de350b86b480ec2241090df5e9bf9"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/cutin-penguin.webp",
+        "mime": "image/webp",
+        "bytes": 34754,
+        "gitBlobSha": "29cff4db63a8b73aa18da52925874aaebfa9dd83",
+        "sha256": "4c3e79cc80c3bd79becc1bf94c3875787171282e52a5774925fb2b6835327fae",
+        "width": 384,
+        "height": 384
+      },
+      "semantic": {
+        "subjectId": "penguin",
+        "actorId": "penguin",
+        "pose": "skill-cutin"
+      },
+      "render": {
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PENDING",
+        "adoption": "HOLD",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/tools/bt-cutins.py",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/assets/render.js",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/art-concepts/br-character/penguin/manifest.json"
+        ],
+        "reviewedSourceRefs": []
+      }
+    },
+    {
+      "assetId": "product.battle.cutin.nabi.86ba70b69862",
+      "category": "cutin",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/tools/bt-cutins.py",
+        "recordId": "SRC.nabi",
+        "commit": "cf39b0ae0a5de350b86b480ec2241090df5e9bf9"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/cutin-nabi.webp",
+        "mime": "image/webp",
+        "bytes": 40732,
+        "gitBlobSha": "86ba70b698627bc28d4f924665b3a2c293520da2",
+        "sha256": "fc1f9760960e9c3b8c5f0ccbfb0a4dd7786abe22c2241e845944bd286097d679",
+        "width": 384,
+        "height": 384
+      },
+      "semantic": {
+        "subjectId": "nabi",
+        "actorId": "nabi",
+        "pose": "skill-cutin"
+      },
+      "render": {
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PENDING",
+        "adoption": "HOLD",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/tools/bt-cutins.py",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/assets/render.js",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/art-concepts/br-character/nabi/manifest.json"
+        ],
+        "reviewedSourceRefs": []
+      }
+    },
+    {
+      "assetId": "product.battle.cutin.cat.768ce2ccf9a3",
+      "category": "cutin",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/tools/bt-cutins.py",
+        "recordId": "SRC.cat",
+        "commit": "cf39b0ae0a5de350b86b480ec2241090df5e9bf9"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/cutin-cat.webp",
+        "mime": "image/webp",
+        "bytes": 36392,
+        "gitBlobSha": "768ce2ccf9a35e4ceed766e9d4adc37a80b6fe3f",
+        "sha256": "2e54c1eedbd046994316f297ecb6ebdac9d2bf6337c6bfa40767e9072e2f4dd6",
+        "width": 384,
+        "height": 384
+      },
+      "semantic": {
+        "subjectId": "cat",
+        "actorId": "cat",
+        "pose": "skill-cutin"
+      },
+      "render": {
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PENDING",
+        "adoption": "HOLD",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/tools/bt-cutins.py",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/assets/render.js",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/art-concepts/br-character/cat/manifest.json"
+        ],
+        "reviewedSourceRefs": []
+      }
+    },
+    {
+      "assetId": "product.battle.cutin.sprite.de4c58d40bd0",
+      "category": "cutin",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/tools/bt-cutins.py",
+        "recordId": "SRC.sprite",
+        "commit": "cf39b0ae0a5de350b86b480ec2241090df5e9bf9"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/cutin-sprite.webp",
+        "mime": "image/webp",
+        "bytes": 56428,
+        "gitBlobSha": "de4c58d40bd0069b5677da6ae11d4a3ffba728f6",
+        "sha256": "a289740bed2786be492f8c4c31e3925770ce868c1f6cbbd1d49f4563ec016453",
+        "width": 384,
+        "height": 384
+      },
+      "semantic": {
+        "subjectId": "sprite",
+        "actorId": "sprite",
+        "pose": "skill-cutin"
+      },
+      "render": {
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PENDING",
+        "adoption": "HOLD",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/tools/bt-cutins.py",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/assets/render.js",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/art-concepts/br-character/sprite/manifest.json"
+        ],
+        "reviewedSourceRefs": []
+      }
+    },
+    {
+      "assetId": "product.battle.cutin.newt.33ef7131b791",
+      "category": "cutin",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/tools/bt-cutins.py",
+        "recordId": "SRC.newt",
+        "commit": "cf39b0ae0a5de350b86b480ec2241090df5e9bf9"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/cutin-newt.webp",
+        "mime": "image/webp",
+        "bytes": 50010,
+        "gitBlobSha": "33ef7131b7914324458a89440a4f946e20302ee9",
+        "sha256": "4ced3fa2e87f33028d6d6f72f859ed51dd85c3db81c952bb7131735dec5cde8f",
+        "width": 384,
+        "height": 384
+      },
+      "semantic": {
+        "subjectId": "newt",
+        "actorId": "newt",
+        "pose": "skill-cutin"
+      },
+      "render": {
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PENDING",
+        "adoption": "HOLD",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/tools/bt-cutins.py",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/assets/render.js",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/art-concepts/br-character/newt/manifest.json"
+        ],
+        "reviewedSourceRefs": []
+      }
+    },
+    {
+      "assetId": "product.battle.cutin.puppy.068abf8e44dc",
+      "category": "cutin",
+      "owner": "combat",
+      "sourceRef": {
+        "path": "squad/tools/bt-cutins.py",
+        "recordId": "SRC.puppy",
+        "commit": "cf39b0ae0a5de350b86b480ec2241090df5e9bf9"
+      },
+      "file": {
+        "path": "squad/assets/battle-art/cutin-puppy.webp",
+        "mime": "image/webp",
+        "bytes": 50028,
+        "gitBlobSha": "068abf8e44dc4b43ed0faf8d1600f652e8fe7812",
+        "sha256": "231e52a3e087f1a6bd1e05b9a4a7f9d9f41261b4b8424dbaee7d8299fc1cdcd8",
+        "width": 384,
+        "height": 384
+      },
+      "semantic": {
+        "subjectId": "puppy",
+        "actorId": "puppy",
+        "pose": "skill-cutin"
+      },
+      "render": {
+        "alpha": "transparent"
+      },
+      "review": {
+        "artReview": "PENDING",
+        "adoption": "HOLD",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/tools/bt-cutins.py",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/assets/render.js",
+          "https://github.com/Ssuuks/Webpages/blob/cf39b0ae0a5de350b86b480ec2241090df5e9bf9/squad/art-concepts/br-character/puppy/manifest.json"
+        ],
+        "reviewedSourceRefs": []
+      }
     }
   ],
   "bindings": [
@@ -2909,6 +3484,60 @@
     {
       "demandId": "demand.battle.boss.basic.rage",
       "assetKey": "battle.boss.basic.rage",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.hero.mungchi.cutin",
+      "assetKey": "battle.hero.mungchi.cutin",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.hero.fox.cutin",
+      "assetKey": "battle.hero.fox.cutin",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.hero.bori.cutin",
+      "assetKey": "battle.hero.bori.cutin",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.hero.penguin.cutin",
+      "assetKey": "battle.hero.penguin.cutin",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.hero.nabi.cutin",
+      "assetKey": "battle.hero.nabi.cutin",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.hero.cat.cutin",
+      "assetKey": "battle.hero.cat.cutin",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.hero.sprite.cutin",
+      "assetKey": "battle.hero.sprite.cutin",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.hero.newt.cutin",
+      "assetKey": "battle.hero.newt.cutin",
+      "status": "HOLD",
+      "visibilityRef": null
+    },
+    {
+      "demandId": "demand.battle.hero.puppy.cutin",
+      "assetKey": "battle.hero.puppy.cutin",
       "status": "HOLD",
       "visibilityRef": null
     }
