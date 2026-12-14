@@ -388,26 +388,67 @@ test('B1-R F05-25 CHARACTERIZATION: actual king and elite enter identical region
  assert.deepEqual(k.slots,e.slots);assert.deepEqual(k.slots[0],k.slots[1]);
  console.log('F05-25 observed king vs elite',JSON.stringify({e,k,oracle:BUILD.bossPat.phase}));
 });
-test('B1-R F11-06 CHARACTERIZATION: G02 rage 0/1/2 supply and actual boss execution are identical',()=>{
- const launch=lv=>{
+test('B1-R F11-06 G02 rage supplies distinct learned regional supplements and executes them',()=>{
+ const launch=(lv,learn)=>{
    const screen=newEndless({seed:151,start:200,build:2,unl:3});
    screen.speed=2;screen.arenaZ=1;screen.bossHp=100000;screen.params={...screen.params,bossWalk:.01};
    for(const key of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[key]=[];
    screen.endless.mut=Array(lv).fill('rage');
-   const expected=bossPatsAt(screen,1).map(x=>x.k);
-   const p=makeEndlessProduct({content:C,screen,runId:'s9-rage-compare'});
-   return {p,expected};
+   if(learn!==undefined)screen.learn=learn;
+   return makeEndlessProduct({content:C,screen,runId:'s9-rage-compare'});
  };
- const a=[0,1,2].map(launch),observed=a.map(()=>new Set());
- for(let i=0;i<900;i++)for(const [j,{p}] of a.entries()){
-   p.step({tx:0});
-   for(const t of p.view().telegraphs)if(t.source==='boss')observed[j].add(t.role??t.kind);
+ const base=C.battle.require('bboss','bboss:desert').data.patterns.map(p=>p.role);
+ const expected=[[],['volley'],['volley','wide']];
+ const a=[0,1,2].map(lv=>launch(lv));
+ for(const [j,p] of a.entries()){
+   const roles=[...base,...expected[j]],warn=new Set(),done=new Set();
+   assert.deepEqual(p.checkpoint().mode.arena.extraPatterns??[],expected[j]);
+   for(let i=0;i<1800&&!p.result();i++){
+     p.step({tx:0});
+     for(const t of p.view().telegraphs)if(t.source==='boss')warn.add(t.role);
+     for(const c of p.session.cues())if(c.kind==='pattern'&&c.ok)done.add(roles[c.pat]);
+     if(expected[j].length&&expected[j].every(r=>warn.has(r)&&done.has(r)))break;
+   }
+   const cp=p.checkpoint(), b=cp.battle.foes.boss;
+   assert.ok(b);assert.deepEqual(Object.keys(b.slots).sort(),[...roles,'clash'].sort());
+   assert.ok(warn.size>0&&done.size>0,'actual attack witness');
+   for(const r of expected[j]){assert.ok(warn.has(r),'warning '+r);assert.ok(done.has(r),'execution '+r);}
+   const restored=makeEndlessProduct({content:C,checkpoint:JSON.parse(JSON.stringify(cp))});
+   for(let i=0;i<30;i++){p.step({tx:0});restored.step({tx:0});}
+   assert.deepEqual(restored.checkpoint(),p.checkpoint());
  }
- assert.deepEqual(a.map(x=>x.expected.length),[1,1+MUTATIONS.rage.more[0],1+MUTATIONS.rage.more[1]]);
- const cp=a.map(x=>x.p.checkpoint().battle);
- assert.ok(cp[0].foes.boss);
- assert.ok(observed[0].size>0,'actual boss warning');
- assert.deepEqual(cp[1],cp[0]);assert.deepEqual(cp[2],cp[0]);
- assert.deepEqual([...observed[1]],[...observed[0]]);assert.deepEqual([...observed[2]],[...observed[0]]);
- console.log('F11-06 observed rage',JSON.stringify({legacy:a.map(x=>x.expected),actual:Object.keys(cp[0].foes.boss.slots),warnings:observed.map(x=>[...x])}));
+ const guarded=launch(2,['volley','line']);
+ assert.deepEqual(guarded.checkpoint().mode.arena.extraPatterns,['volley']);
+ const none=launch(2,[]);
+ assert.deepEqual(none.checkpoint().mode.arena.extraPatterns??[],[]);
+});
+
+
+test('F05-21 real charge warning is cancelled by warning-period HP damage, and JSON resume agrees',()=>{
+  let witness=null;
+  for(const attackMul of [.03,.06,.12,.24,.48,1,2,4]){
+    const b=battle({}, {attackMul});
+    ok(b.command({kind:'enterArena',boss:'bboss:park',x:0,dz:14,speed:.01,hp:1000}));
+    let saved=null, warn=null;
+    for(let i=0;i<1200&&!b.result();i++){
+      b.step({tx:0});
+      const t=b.state().foes.boss?.tele.find(x=>x.kind==='charge');
+      if(t&&!saved){warn=t;saved=b.checkpoint();}
+      if(saved&&b.cues().some(x=>x.kind==='bossStagger'&&x.reason==='charge-block')){
+        witness={b,saved,warn};break;
+      }
+      if(saved&&!t)break;
+    }
+    if(witness)break;
+  }
+  assert.ok(witness,'real charge-block witness required');
+  const {b,saved,warn}=witness;
+  const cp=b.checkpoint(), body=b.view().boss;
+  assert.ok(warn.hpAtWarn-body.hp>=body.maxHp*.08-1e-9);
+  assert.ok(body.z>warn.oz);
+  assert.ok(!cp.foes.boss.tele.some(t=>t.kind==='charge'));
+  assert.ok(!b.cues().some(x=>x.kind==='pattern'&&x.pat===warn.pat&&x.ok));
+  const restored=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(saved))});
+  while(restored.facts().tick<b.facts().tick)restored.step({tx:0});
+  assert.deepEqual(restored.checkpoint(),cp);
 });
