@@ -1,9 +1,7 @@
 // C01 product VN pilot: approved C1-P03 EP0. Text/visuals only, no effects.
-import {levelAt} from '../c1.js';
 export const CITY_ENTRY='narrative-scene:br_p03_city_entry';
-const L=levelAt(2,1);
 const compare=(kind,op,value)=>({kind:'compare',metric:{kind},op,value});
-export const productNarrativeDefinitions=()=>[{
+export const productNarrativeDefinitions=L=>[{
   namespace:'narrative-scene',id:CITY_ENTRY,source:'lore/SCENARIO.md — C1-P03 EP0',
   data:{
     title:'집을 지으러 가자',trigger:'card',priority:0,
