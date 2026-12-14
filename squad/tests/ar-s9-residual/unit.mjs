@@ -2,8 +2,8 @@
 // These tests exercise the active BR and owner reducers; view projection is not canvas acceptance.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless} from '../../assets/core.js';
-import {biomeOf} from '../../assets/roster.js';
+import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless,bossPatsAt} from '../../assets/core.js';
+import {biomeOf,BUILD,MUTATIONS} from '../../assets/roster.js';
 import {createProductBattleContent,productRequiredAhead} from '../../assets/battle/product.js';
 import {createCampaignSession,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {newCampaignDisplay,syncCampaignView,campaignBotInput} from '../../assets/battle/campaign-view.js';
@@ -360,4 +360,54 @@ test('B1-R F05-08/17: production leap landing is fixed and real boss enters enra
     b.step({tx:0});changed=b.cues().some(c=>c.kind==='bossPhase'&&c.phase===1);
   }
   assert.ok(changed);assert.equal(b.view().boss.phase,1);assert.ok(b.view().boss.hp<b.view().boss.maxHp*0.5);
+});
+
+/* Characterizations are executed discrepancy witnesses, NOT parity passes.
+ * Change these to positive regressions when the governing pattern contract
+ * is reconciled with the regional boss catalog. */
+test('B1-R F05-25 CHARACTERIZATION: actual king and elite enter identical regional slots and only one HP phase',()=>{
+ const launch=L=>{
+   const lv=prepareLevel(L,2);
+   const p=createCampaignSession({content:C,runId:'s9-king-'+L,level:{...lv,speed:2,arenaZ:1,rows:[],foes:[],props:[],
+     saws:[],lanes:[],pads:[],zones:[],fires:[],rocks:[],mines:[],winds:[],bossHp:200},biome:biomeOf(L).id,bossGap:10,start:200});
+   const phases=[],slots=[];
+   let reached=false;
+   for(let i=0;i<2400&&!p.result();i++){
+     p.step({tx:0});
+     const b=p.checkpoint().battle.foes.boss;
+     if(b&&!reached){reached=true;slots.push(Object.keys(b.slots).sort());}
+     for(const c of p.cues())if(c.kind==='bossPhase'){phases.push(c.phase);slots.push(Object.keys(b.slots).sort());}
+   }
+   assert.ok(reached);assert.equal(p.result()?.outcome,'won');
+   return {grade:p.checkpoint().battle.config.mode.grade,phases,slots};
+ };
+ const e=launch(5),k=launch(10);
+ assert.equal(e.grade,'elite');assert.equal(k.grade,'king');
+ assert.deepEqual(BUILD.bossPat.phase,[.75,.5,.25]);
+ assert.deepEqual(e.phases,[1]);assert.deepEqual(k.phases,[1]);
+ assert.deepEqual(k.slots,e.slots);assert.deepEqual(k.slots[0],k.slots[1]);
+ console.log('F05-25 observed king vs elite',JSON.stringify({e,k,oracle:BUILD.bossPat.phase}));
+});
+test('B1-R F11-06 CHARACTERIZATION: G02 rage 0/1/2 supply and actual boss execution are identical',()=>{
+ const launch=lv=>{
+   const screen=newEndless({seed:151,start:200,build:2,unl:3});
+   screen.speed=2;screen.arenaZ=1;screen.bossHp=100000;screen.params={...screen.params,bossWalk:.01};
+   for(const key of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[key]=[];
+   screen.endless.mut=Array(lv).fill('rage');
+   const expected=bossPatsAt(screen,1).map(x=>x.k);
+   const p=makeEndlessProduct({content:C,screen,runId:'s9-rage-compare'});
+   return {p,expected};
+ };
+ const a=[0,1,2].map(launch),observed=a.map(()=>new Set());
+ for(let i=0;i<900;i++)for(const [j,{p}] of a.entries()){
+   p.step({tx:0});
+   for(const t of p.view().telegraphs)if(t.source==='boss')observed[j].add(t.role??t.kind);
+ }
+ assert.deepEqual(a.map(x=>x.expected.length),[1,1+MUTATIONS.rage.more[0],1+MUTATIONS.rage.more[1]]);
+ const cp=a.map(x=>x.p.checkpoint().battle);
+ assert.ok(cp[0].foes.boss);
+ assert.ok(observed[0].size>0,'actual boss warning');
+ assert.deepEqual(cp[1],cp[0]);assert.deepEqual(cp[2],cp[0]);
+ assert.deepEqual([...observed[1]],[...observed[0]]);assert.deepEqual([...observed[2]],[...observed[0]]);
+ console.log('F11-06 observed rage',JSON.stringify({legacy:a.map(x=>x.expected),actual:Object.keys(cp[0].foes.boss.slots),warnings:observed.map(x=>[...x])}));
 });
