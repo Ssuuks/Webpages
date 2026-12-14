@@ -788,3 +788,31 @@ test('C01 product City Entry is admitted on C1 L36, resumed by N01, archived onc
   assert.ok(sceneNow(a.catalog,a.game()).past.some(r=>r.id===id));
   assert.equal(coins(a),c0);assert.deepEqual(a.game().roster.members,members);
 });
+
+test('C1 forest and volcano entry use their own first-card anchor with no effect or C2 unlock',async()=>{
+  const {sceneNow,sceneUpcoming}=await import('../../assets/app/commands.js');
+  const {FOREST_ENTRY,VOLCANO_ENTRY}=await import('../../assets/catalog/narrative-product.js');
+  const a=await boot();
+  for(let L=1;L<=75;L++){
+    ok(await earn(a,'vn-region-pre-'+L,{L}));
+    const entry=L===55?[56,FOREST_ENTRY,'푸른 숲']:L===75?[76,VOLCANO_ENTRY,'희미한 전등']:null;
+    if(!entry)continue;
+    const [next,id,line]=entry, card={kind:'card',cycle:1,L:next};
+    assert.equal(sceneUpcoming(a.catalog,a.game(),{...card,L:next-1}),false);
+    assert.equal(sceneUpcoming(a.catalog,a.game(),{...card,cycle:2}),false);
+    assert.equal(sceneUpcoming(a.catalog,a.game(),card),true);
+    const c0=coins(a),roster=structuredClone(a.game().roster);
+    ok(await a.dispatch({type:'scene.enqueue',where:card}));
+    assert.equal(sceneNow(a.catalog,a.game()).nextId,id);
+    const sessionId='vn-region-'+next;
+    ok(await a.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+    assert.ok(sceneNow(a.catalog,a.game()).active.frame.text.includes(line));
+    ok(await a.dispatch({type:'scene.finish',id,sessionId,read:false}));
+    assert.equal(sceneUpcoming(a.catalog,a.game(),card),false);
+    assert.equal(a.game().scene.history[id].skipped,true);
+    assert.equal(coins(a),c0);
+    assert.deepEqual(a.game().roster,roster);
+    const pending=a.game().app.sceneRoute;
+    if(pending)ok(await a.dispatch({type:'scene.route.ack',id:pending.id}));
+  }
+});

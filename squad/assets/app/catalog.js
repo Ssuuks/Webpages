@@ -19,7 +19,7 @@ export const APP_DESCRIPTOR=Object.freeze({app:'numbers-squad',state:'ar-a01',ow
 const ownerDefinitions=()=>[...walletDefinitions(),...rosterDefinitions()];
 const ownerSchemas={...walletSchemas,...rosterSchemas};
 export function createAppCatalog({narrative=true}={}){
-  const scenes=narrative?productNarrativeDefinitions(levelAt(2,1)):[];
+  const scenes=narrative?productNarrativeDefinitions({city:levelAt(2,1),forest:levelAt(3,1),volcano:levelAt(4,1)}):[];
   // Keep presentation-only text outside the permanent-owner identity.
   // A reward/choice-bearing definition must use an explicitly approved owner contract.
   if(scenes.some(s=>s.data.frames.some(f=>f.options?.length)))throw Error('Unapproved product narrative choice');
