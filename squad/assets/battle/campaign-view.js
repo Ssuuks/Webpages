@@ -2,9 +2,6 @@
 // BR is the only battle writer. These presentation/record fields never travel back to it.
 import {DT} from '../kernel/contracts.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
-// Preserve generated presentation metadata, never BR state or checkpoint schema.
-const propKey=(kind,z,x)=>`${kind}:${z}:${x}`;
-export const hiddenPropKeys=props=>new Set((props??[]).filter(p=>p.hide===true).map(p=>propKey(p.kind,p.z,(p.x0+p.x1)/2)));
 const normal = new Set(['grunt','runner','brute','spit']);
 
 export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo}={}){
@@ -12,7 +9,7 @@ export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo}={}){
     L:level.L,t:0,tick:0,phase:'run',endT:0,cause:'',speed:level.speed,arenaZ:level.arenaZ,stopZ:level.arenaZ+6,
     fireLv:fire,params:level.params,squad:{x:0,z:0,vx:0,vz:level.speed,n:0,peak:0,sp:[],tier:0,pool:0},
     rows:structuredClone(level.rows),marks:structuredClone(level.marks??[]),props:[],saws:[],foes:[],spits:[],bullets:[],rockets:[],
-    hiddenProps:hiddenPropKeys(level.props),ev:[],boss:null,hero:hero?{...hero,charge:0,act:0,T:0,cd:0}:null,
+    ev:[],boss:null,hero:hero?{...hero,charge:0,act:0,T:0,cd:0}:null,
     stats:{kills:0,gained:0,lost:0,healed:0,coins:0,crates:0,gates:0,bossT:0,spGot:0,spLost:0,spUp:0,heroUses:0,flips:0,dmg:{},kb:{},lostBy:{},spPk:{},segs:[]},
   };
   if(level.cycle>1)out.cyc=level.cycle;
@@ -43,7 +40,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     vz:oldTick+1===p.tick?(p.squad.z-lastZ)/DT:p.phase==='run'?screen.speed:0,
     tier:Math.max(0,Math.min(3,p.squad.shots)),
     sp:p.squad.specials.map(o=>({id:o.order,k:tail(o.kind),lv:o.lv,cd:0}))});
-  if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act,T:session.heroActiveDuration?.()??0});
+  if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act});
   // Only the active shot-gate projection writes cell values; the old
   // implementation scanned every cell and constructed keys on every tick.
   screen.rows.forEach((row,ri)=>{row.done=ri<p.field.row||p.phase!=='run';});
@@ -58,8 +55,7 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     if(o.def==='bprop:saw'){screen.saws.push({id:o.id,x:o.x,z:o.z,w:o.halfX,spd:0,dir:1,xa:o.x,xb:o.x});continue;}
     const reward=session.rewardInfo(o.rewardKey);
     screen.props.push({id:o.id,kind:reward?(reward.type==='unit'?'cage':'crate'):tail(o.def),x0:o.x-o.halfX,x1:o.x+o.halfX,
-      hp:o.hp,max:o.maxHp,z:o.z,alive:true,hitT:-9,open:o.open,reward,
-      ...(screen.hiddenProps?.has(propKey(tail(o.def),o.z,o.x))?{hide:true}:{})});
+      hp:o.hp,max:o.maxHp,z:o.z,alive:true,hitT:-9,open:o.open,reward});
   }
   screen.battleHostileShots=[];screen.bullets=[];
   const shotLook=p.squad.weapon==='bweapon:shotgun'?'s':p.squad.weapon==='bweapon:rifle'?'m':undefined;
@@ -73,7 +69,6 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.newTelegraphs=p.telegraphs;
   screen.battleBodies=p.bodies;
-  screen.battleContactAreas=p.contactAreas??[];
   screen.battleRadius=p.squad.radius;
   screen.battlePhase=p.boss?.phase??null;
   // Town layout is the prefix; an appended run-only wall is never a town facility.

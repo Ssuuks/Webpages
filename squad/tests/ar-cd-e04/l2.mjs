@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { ValidationError } from '../../assets/kernel/contracts.js';
 import { createL2Session, restoreL2Session } from '../../assets/battle/l2/engine.js';
 import { compileL2Catalog, MAX_SHAPE_CIRCLES } from '../../assets/battle/l2/contracts.js';
-import { rowCircles, inLine, inCone, reach, near, overlaps, bodyOverlaps, sweepPart, inCircle, boundRadius, bodyHalfX } from '../../assets/battle/l2/geometry.js';
+import { rowCircles, inLine, inCone, reach, near } from '../../assets/battle/l2/geometry.js';
 import { hitHalf, radiusWithCap, SQUAD_DEPTH } from '../../assets/battle/geometry.js';
 import { fixtureDefinitions, ability, effect, unitSpec, slot, AFFINITY_ID } from '../ar-cd-e01/fixtures.mjs';
 
@@ -43,7 +43,7 @@ const catalogOf = (extra = []) => compileL2Catalog({ profile: 'fixture', definit
 const CAT = catalogOf();
 const session = (o = {}) => createL2Session({ catalog: o.catalog ?? CAT, affinity: o.affinity ?? AFFINITY_ID, seed: o.seed ?? 11 });
 const of = (ev, type, m = {}) => ev.filter(e => e.type === type && Object.entries(m).every(([k, v]) => e[k] === v));
-const spawnAt = (s, o) => { const spec = unitSpec(o); if (o.circles||o.shapes) delete spec.r; return s.spawn(spec); };
+const spawnAt = (s, o) => { const spec = unitSpec(o); if (o.circles) delete spec.r; return s.spawn(spec); };
 const shooter = (s, key, o = {}) => spawnAt(s, { label: 'shooter', team: 'ally', x: 0, z: 0, attack: 10, moveSpeed: 0, abilities: [slot(key, false)], ...o });
 const stepN = (s, n) => { const ev = []; for (let i = 0; i < n; i++) { s.step(); ev.push(...s.drainEvents()); } return ev; };
 const fire = (s, src, key, aim) => { const r = s.activate(src, 'l2ability:' + key, aim); assert.ok(r.ok, JSON.stringify(r)); return r; };
@@ -502,74 +502,4 @@ test('E04-39 lane + burst > 1: setShape after activation -> checkpoint -> restor
   assert.ok(later.length >= 3 && later.some(p => Math.abs(p[1]) > 0.3 + 1e-9), 'queued shots spread over the new width (2.0)');
   assert.ok(later.every(p => Math.abs(p[1]) <= 2 + 1e-9));
   for (const [id, x] of a.first) { const now = ta[0].find(p => p[0] === id); if (now) assert.equal(now[1], +x.toFixed(9), 'flying shots unchanged'); }
-});
-
-// S9-B1-G: primitive geometry, shared BR/L2 body, mixed shape admission and actual L2 attacks.
-test('S9-G1 common geometry: tangency, diagonal miss, mixed offsets and known BR corner counterexample',()=>{
-  const box={x:0,z:0,hx:1,hz:.5}, circle={x:1.5,z:0,r:.5};
-  assert.equal(overlaps(box,circle),true);
-  assert.equal(overlaps(circle,box,false),false);
-  assert.equal(overlaps(box,{...circle,x:1.49},false),true);
-  assert.equal(overlaps(box,{x:1.4,z:.9,r:.5}),false);
-  assert.equal(overlaps(box,{x:2,z:0,hx:1,hz:1}),true);
-  assert.equal(overlaps(box,{x:2,z:0,hx:1,hz:1},false),false);
-  assert.equal(overlaps({x:0,z:0,r:1},{x:2,z:0,r:1},false),false);
-  const squad={x:0,z:0,r:1.28,circles:rowCircles(hitHalf(1.4),SQUAD_DEPTH*1.4,3)};
-  assert.equal(bodyOverlaps(squad,{x:1.5,z:1.04,r:.42},false),false);
-  assert.equal(bodyOverlaps(squad,{x:0,z:.8,r:.42},false),true);
-  const mixed={x:2,z:3,r:5,shapes:[{x:-1,z:0,r:.25},{x:1,z:0,hx:.5,hz:.2}]};
-  assert.equal(bodyOverlaps(mixed,{x:3.5,z:3,r:.1}),true);
-  assert.equal(bodyOverlaps(mixed,{x:2,z:3,r:.1}),false);
-  assert.equal(bodyHalfX(5,mixed.shapes),1.5);
-  assert.equal(boundRadius([{x:0,z:0,hx:3,hz:4}]),5);
-});
-test('S9-G2 exact projectile AABB sweep and area boundaries',()=>{
-  const box={x:0,z:0,hx:1,hz:.5};
-  assert.equal(sweepPart(0,-3,0,3,box,0),2.5/6);
-  assert.equal(sweepPart(1.4,.9,1.4,.9,box,.5),-1,'inflated square corner is not a hit');
-  assert.equal(sweepPart(0,0,1,1,box,.1),0);
-  assert.ok(Math.abs(sweepPart(0,-3,0,3,box,.1)-2.4/6)<1e-12);
-  assert.equal(inCircle(1.4,.9,.5,box),false);
-  assert.equal(inLine(0,-3,0,1,5,1,{...box,x:1.5}),true);
-  assert.equal(inLine(0,-3,0,1,5,1,{...box,x:1.51}),false);
-  assert.equal(inCone(0,-3,0,1,3,60,box),true);
-  assert.equal(reach(0,2,0,0,2,[box]),1.5);
-});
-test('S9-G3 mixed body pierce one HP/ID, checkpoint replay and invalid shapes',()=>{
-  const s=session(), src=shooter(s,'e4-pierce');
-  const shapes=[{x:0,z:0,hx:1,hz:.5},{x:0,z:.3,r:.5}];
-  const a=spawnAt(s,{x:0,z:5,hp:1000,maxHp:1000,moveSpeed:0,shapes});
-  const b=spawnAt(s,{x:0,z:8,hp:1000,maxHp:1000,moveSpeed:0,shapes:[{x:0,z:0,hx:1,hz:.5}]});
-  assert.deepEqual(s.entity(a).shapes,shapes);
-  assert.equal(s.entity(a).circles,null);
-  const pre=s.digest();
-  for(const invalid of [[],Array(9).fill(shapes[0]),[{x:0,z:0,hx:1}], [{x:0,z:0,hx:1,hz:-1}], [{x:99,z:0,r:1}],[{x:0,z:0,hx:1,hz:1,r:1}]])
-    assert.throws(()=>s.setShape(a,{shapes:invalid}),ValidationError);
-  assert.equal(s.digest(),pre);
-  fire(s,src,'e4-pierce');s.drainEvents();stepN(s,2);
-  const cp=JSON.parse(JSON.stringify(s.snapshot())), back=restoreL2Session({catalog:CAT,snapshot:cp});
-  assert.equal(back.digest(),s.digest());
-  const ev=stepN(s,40), again=stepN(back,40);
-  assert.deepEqual(again,ev);assert.equal(back.digest(),s.digest());
-  assert.deepEqual([a,b].map(id=>of(ev,'damage',{tgt:id}).map(x=>x.amount)),[[10],[5]]);
-});
-test('S9-G4 mixed area/line only once per entity, a second ability remains independent',()=>{
-  const s=session(),src=shooter(s,'e4-ring',{abilities:[slot('e4-ring',false),slot('e4-beam',false)]});
-  const a=spawnAt(s,{x:0,z:2,hp:1000,maxHp:1000,moveSpeed:0,shapes:[{x:0,z:0,hx:1,hz:.5},{x:0,z:0,r:.5}]});
-  fire(s,src,'e4-ring');assert.equal(of(s.drainEvents(),'damage',{tgt:a}).length,1);
-  fire(s,src,'e4-beam');assert.equal(of(s.drainEvents(),'damage',{tgt:a}).length,1);
-});
-
-test('S9-G9 contact entry cannot extend ordinary attack range or activate a non-overlap',()=>{
-  const s=session(), src=shooter(s,'e4-zap',{shapes:[{x:0,z:12,hx:1,hz:1}]}),t=spawnAt(s,{x:0,z:12,moveSpeed:0});
-  const before=s.digest();
-  assert.equal(s.activate(src,'l2ability:e4-zap',{targetId:t}).reason,'out-of-range');
-  assert.equal(s.digest(),before);
-  assert.equal(s.activateContact(src,'l2ability:e4-zap',t).ok,true);
-  assert.equal(of(s.drainEvents(),'damage',{tgt:t}).length,1);
-  const other=spawnAt(s,{x:5,z:12,moveSpeed:0});
-  stepN(s,2);
-  const pre=s.digest();
-  assert.equal(s.activateContact(src,'l2ability:e4-zap',other).reason,'no-contact');
-  assert.equal(s.digest(),pre);
 });

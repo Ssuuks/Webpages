@@ -4,7 +4,7 @@
 // BF owns movement, schedule and contact; L2 owns damage, statuses and zones' effects. Gate arithmetic goes BF -> BS
 // 'gate' (no combat pipeline). No content-ID branches: behaviour comes from typed data.
 import { DT } from '../kernel/contracts.js';
-import { EDGE } from './geometry.js';
+import { hitHalf, SQUAD_DEPTH, touches, EDGE } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
 import { GATE_DEPTH } from './content.js';
 
@@ -12,18 +12,8 @@ import { GATE_DEPTH } from './content.js';
  *  divider index -> crossings used; drain: 'row:cell' -> value drained from an add cell (thief, fractional);
  *  opened: prop groups already opened (lucky boxes: the other boxes of the group are gone, dormant ones never spawn). */
 export function createField(t0 = 0) { return { row: 0, propNext: 0, props: [], stage: null, t0, gateNext: 0, gates: [], zoneNext: 0, zones: [], cross: {}, drain: {}, opened: [] }; }
-// Data dimensions: round footprint -> circle; unequal extents -> one AABB (no ID-based routing).
-const boxShape=(hx,hz)=>({shapes:[{x:0,z:0,hx,hz}]});
-export const fieldShape = (hx,hz,parts) => parts ? {shapes:parts} : hx===hz?{r:hx}:boxShape(hx,hz);
-export const gateShape = c => boxShape(Math.max(0.05,(c.x1-c.x0)/2),GATE_DEPTH);
-// Preserve the pre-S9 admission ceiling even when one rectangle replaces four circles.
-// This is a conservative stage density guard, not the number of runtime collision parts.
-function admissionCost(hx,hz,shape) {
-  const old=rowCircles(hx,hz,4).length;
-  return Math.max(old>1?old:0,shape.shapes?.length??0);
-}
-export const fieldAdmissionCost = d => admissionCost(d.halfX,d.halfZ,fieldShape(d.halfX,d.halfZ,d.bodyParts));
-export const gateAdmissionCost = c => admissionCost(Math.max(0.05,(c.x1-c.x0)/2),GATE_DEPTH,gateShape(c));
+export const fieldShape = (hx, hz) => { const c = rowCircles(hx, hz, 4); return c.length === 1 ? { r: c[0].r } : { circles: c }; };
+export const gateShape = c => fieldShape(Math.max(0.05, (c.x1 - c.x0) / 2), GATE_DEPTH);
 const inRange = (list, z) => (list ?? []).filter(w => z >= w.z0 && z <= w.z1);
 const sumAt = (ctx, point) => ctx.at(point).reduce((s, c) => s + c.v, 0);
 
@@ -160,13 +150,13 @@ export function propWindow(ctx) {
     if (row.group !== undefined && fd.opened.includes(row.group)) { fd.propNext++; continue; } // an opened group's dormant boxes never come
     const d = ctx.def(row.def);
     const l2 = ctx.l2.spawn({ label: 'prop', targetMeta: { definitionId: row.def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: row.hp ?? d.hp, maxHp: row.hp ?? d.hp, x: row.x, z: row.z,
-      ...fieldShape(d.halfX, d.halfZ, d.bodyParts), attack: row.attack ?? d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
+      ...fieldShape(d.halfX, d.halfZ), attack: row.attack ?? d.attack, attackSpeed: 1, moveSpeed: 0, killable: true, displaceable: false,
       hittable: (d.hittable ?? true) && !isOpen(d, ctx.st.clock.t), guidance: 'none', abilities: d.contact ? [{ ability: d.contact.ability, auto: false }] : [], reactions: [] });
     const id = ctx.newId();
     ctx.link(l2, { role: 'hazard:' + d.label, def: row.def, kind: 'prop', id });
     // x0: sway centre; next: persistent contact clock; trig: telegraphed trigger {at, x, z} once started; group: lucky
     // box group of the stage row (null = none).
-    fd.props.push({ id, def: row.def, l2, x: row.x, z: row.z, x0: row.x, bit: false, next: 0, trig: null, group: row.group ?? null, ...(row.sweep ? { sweepRow: fd.propNext, sweepAt: ctx.st.clock.t } : {}), ...(row.rewardKey === undefined ? {} : { rewardKey: row.rewardKey }) });
+    fd.props.push({ id, def: row.def, l2, x: row.x, z: row.z, x0: row.x, bit: false, next: 0, trig: null, group: row.group ?? null, ...(row.rewardKey === undefined ? {} : { rewardKey: row.rewardKey }) });
     fd.propNext++;
   }
 }
@@ -188,12 +178,7 @@ export function moveProps(ctx) {
       payloads.push({ kind: 'trigger', epoch: ctx.st.clock.epoch, x: p.trig.x, z: p.trig.z, team: g.team, ability: g.ability, attack: g.attack, role: 'hazard:' + d.label, def: p.def, creditRole: 'hazard:' + d.label });
       continue;
     }
-    if (p.sweepRow !== undefined) {
-      const { min, max, speed, dir } = ctx.stage.props[p.sweepRow].sweep;
-      const span = max - min, start = dir === 1 ? p.x0 - min : max - p.x0 + span;
-      const travelled = (start + (t - p.sweepAt) * speed) % (2 * span);
-      p.x = Math.max(min, Math.min(max, min + Math.min(travelled, 2 * span - travelled)));
-    } else if (d.move?.kind === 'sway') p.x = Math.max(-EDGE, Math.min(EDGE, p.x0 + d.move.amp * Math.sin(2 * Math.PI * t / d.move.period)));
+    if (d.move?.kind === 'sway') p.x = Math.max(-EDGE, Math.min(EDGE, p.x0 + d.move.amp * Math.sin(2 * Math.PI * t / d.move.period)));
     else if (d.move?.kind === 'roll') p.z -= d.move.speed * DT;
     if (d.move) ctx.l2.move(p.l2, p.x, p.z);
     if (d.cycle) { const h = (d.hittable ?? true) && !isOpen(d, t); if (e.hittable !== h) { ctx.l2.setHittable(p.l2, h); ctx.cue({ kind: 'shutter', id: p.id, open: !h }); } }
@@ -201,19 +186,18 @@ export function moveProps(ctx) {
   }
   return payloads;
 }
-/** R4: shared body geometry with strict contact: consumed props bite once, persistent ones (contact.every)
+/** R4: squad rectangle vs prop footprint (legacy touches): consumed props bite once, persistent ones (contact.every)
  *  every `every` s. Floor zones: squad centre inside the rectangle -> the zone source (moved to the squad) bites. */
-export function detectContacts(ctx) {
-  const sq = ctx.st.squad, bodyId=ctx.st.forces.body.l2, t = ctx.st.clock.t, out = [];
+export function detectContacts(ctx, R) {
+  const sq = ctx.st.squad, hx = hitHalf(R), hz = SQUAD_DEPTH * R, t = ctx.st.clock.t, out = [];
   for (const p of ctx.st.field.props) {
     const d = ctx.def(p.def);
     if (p.bit || !d.contact || p.trig || isOpen(d, t)) continue;
-    if (d.contact.every !== undefined && t + 1e-9 < p.next) continue;
-    if (!ctx.l2.bodiesContact(p.l2,bodyId)) continue;
-    out.push({src:p.l2,ability:d.contact.ability,owner:'prop',id:p.id,accept:()=>{
-      if(d.contact.every===undefined)p.bit=true;
-      else p.next=t+d.contact.every;
-    }});
+    if (!touches(p.x - sq.x, p.z - sq.z, hx, hz, d.halfX, d.halfZ)) continue;
+    if (d.contact.every === undefined) p.bit = true;
+    else if (t + 1e-9 >= p.next) p.next = t + d.contact.every;
+    else continue;
+    out.push({ src: p.l2, ability: d.contact.ability, owner: 'prop', id: p.id });
   }
   for (const z of ctx.st.field.zones) {
     if (sq.z < z.z0 || sq.z > z.z1 || sq.x < z.x0 || sq.x > z.x1 || t + 1e-9 < z.next) continue;

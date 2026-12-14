@@ -457,36 +457,3 @@ test('product retries only the failed scene route acknowledgement and opens late
     }
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
-
-test('direct defense preparation is free, survives reload, and cannot debit while a sortie is active or twice',async()=>{
- const [{createApp},{createCommands}]=await Promise.all([import('../../assets/app/app.js'),import('../../assets/app/commands.js')]);
- const adapter=createMemoryAdapter(), c=createCommands({catalog:appCatalog});
- const seed=tx=>{
-  tx.editProgress(p=>{p.maxL=61;p.cur=19;p.endSeen=1;});
-  tx.run('M03',{type:'sync-defense'},{internal:true});
-  tx.run('M04',{type:'wallet.change',changes:[{id:W.coins,delta:50000}]},{internal:true});
-  return {};
- };
- const app=await createApp({adapter,channel:null,lock:{acquire:async()=>true},handlers:{...c.handlers,seed},settlers:c.settlers});
- ok(await app.dispatch({type:'seed'}));
- const d=app.view(),{raidDue}=await import('../../assets/guard.js'),r=raidDue(d);
- assert.ok(r);
- const prep=ok(await app.dispatch({type:'defense.prepare',c:r.c,k:r.k,pick:{guard:1}})).value;
- assert.deepEqual(app.game().app.defensePrep,prep);
- assert.equal(coins(app),50000);
- const other=await boot({adapter});ok(await other.dispatch({type:'app.boot'}));
- assert.equal(other.game().app.defensePrep.id,prep.id);
- const runId='other-sortie';
- ok(await other.dispatch({type:'run.launch',runId,source:'campaign',mode:'campaign',active:battleActive(runId)}));
- assert.equal((await other.dispatch({type:'defense.claim',id:prep.id})).code,'ACTIVE_RUN');
- assert.equal(coins(other),50000);
- ok(await other.dispatch({type:'run.discard',runId,source:'campaign'}));
- const cmd={type:'defense.claim',id:prep.id,cmdId:'start-paid-raid'};
- ok(await other.dispatch(cmd));
- assert.equal(other.game().app.defensePrep,null);
- const charged=coins(other);assert.ok(charged<50000);
- assert.equal((await other.dispatch(cmd)).duplicate,true);
- assert.equal((await other.dispatch({...cmd,cmdId:'fresh-duplicate'})).code,'STALE');
- assert.equal(coins(other),charged);
- assert.equal((await other.dispatch({type:'app.settings',key:'autoSkill',value:true})).ok,false);
-});

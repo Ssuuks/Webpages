@@ -445,29 +445,6 @@ test('E07 P1-07: snapshot authority is durable bytes, not Date.now or storage ev
   }
 });
 
-test('S9 F25-02: existing G02 research upgrades only the contracted number of new recruits, also after resume',async()=>{
-  const {newEndless}=await import('../../assets/core.js');
-  const {LAB}=await import('../../assets/roster.js');
-  const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');
-  const screen=newEndless({seed:151,start:200,fire:0,build:2,unl:3,gun:'rifle',lab:['sp2']});
-  screen.speed=0;screen.rows=[];screen.arenaZ=120;screen.foes=[];
-  screen.props=[
-    {id:880,kind:'crate',x0:-1,x1:1,z:4,hp:1,reward:{type:'unit',k:'sniper'}},
-    {id:881,kind:'crate',x0:-1,x1:1,z:10,hp:1,reward:{type:'unit',k:'rocket'}},
-  ];
-  const opts={content,runId:'s9-lab-sp'};
-  const p=makeEndlessProduct({...opts,screen});
-  for(let i=0;i<230&&p.view().activity.spGot<1;i++)p.step({tx:0});
-  assert.equal(p.view().activity.spGot,1);
-  assert.equal(p.view().squad.specials[0].lv,LAB.sp);
-  const resumed=makeEndlessProduct({...opts,checkpoint:JSON.parse(JSON.stringify(p.checkpoint()))});
-  for(let i=0;i<230&&p.view().activity.spGot<2;i++){p.step({tx:0});resumed.step({tx:0});}
-  assert.equal(p.view().activity.spGot,2);
-  const levels=p.view().squad.specials.map(x=>x.lv);
-  assert.deepEqual(levels,[0,1].map(i=>i<LAB.spN?LAB.sp:1));
-  assert.deepEqual(resumed.checkpoint(),p.checkpoint());
-});
-
 test('body weapon restoration: all three real campaign and endless launches, crate receipt, deterministic resume',async()=>{
   const {newEndless}=await import('../../assets/core.js');
   const {makeEndlessProduct}=await import('../../assets/battle/endless-product.js');

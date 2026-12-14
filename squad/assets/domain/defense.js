@@ -154,12 +154,10 @@ export function reduceDefense(state,ctx,cmd,wallet){
       if(!needRepair(d))return blocked();
       if(cmd.scar!==(d.fort.scar[0]??'')||cmd.sleep!==d.fort.sleep)return reject('STALE');
       cost(changes,repairCost(d),'repair');outcome=repair(d,'run');break;
-    case 'prepare-direct':
     case 'direct-cons':{
       if(!validAlert(d,cmd))return reject('STALE');
       const cons=consFix(d,cmd.c,cmd.k,cmd.pick??{});
-      if(cmd.type==='direct-cons')cost(changes,consCost(d,cons),'raid-direct-cons');
-      outcome={cons};break;}
+      cost(changes,consCost(d,cons),'raid-direct-cons');outcome={cons};break;}
     case 'auto':
     case 'hire':{
       syncRaid(d);

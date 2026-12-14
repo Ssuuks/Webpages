@@ -49,9 +49,3 @@ export const AMMO_NUM = {
 // G02-FUT-REVIVE: provisional balance inputs shared by catalog and roster descriptions.
 // The basis/method/threshold contracts live in battle-growth; these values can be tuned without engine changes.
 export const RECOVERY_TUNING=Object.freeze({supply:1,medic:.5,transfusion:.3,transfusionThreshold:.5});
-
-// Oracle 42/93: charge escorts appear at warning start, in a loose row
-// ahead of the boss. Reuse the production runner's admitted HP/speed/contact.
-// Stored separately from compiled catalog rows: existing terminal results keep
-// their catalog identity. Count and miss timing/distance live in BOSS_PAT.charge.
-export const BOSS_CHARGE_ESCORT=Object.freeze({foe:'bfoe:runner',halfX:3,jitter:0.6,zNear:1.5,zSpread:1.5});

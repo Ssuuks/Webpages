@@ -16,6 +16,7 @@ import { SHEETS } from './pix/art.js';
 import { MATES as ROSTER_MATES } from './roster.js';
 import { SCENE_W, SCENE_H, TOWN_SCENES, sceneStation } from './townscene.js';
 import { TOWN_CAST, townCastTile } from './settlementart.js';
+import { PATCH } from './patch.js';
 
 // 같은 입구와 일터를 더 얕은 원근에 놓아 이웃한 골목과 지붕을 한 화면에 담는다.
 const worldX = (x) => Math.round(x * 1.19);
@@ -702,10 +703,13 @@ export function createTownWorld({ host, onOpen, onVisit }) {
   let G = graphOf(0), points = NODES;
   let scene = null, plate = null, overview = false, fallbackRoads = null;
   const plates = new Map();
-  async function fetchPlate(image, url) {
-    const response=await fetch(url);
-    if(!response.ok)throw new Error('마을 원화를 받지 못했어요');
-    image.src=URL.createObjectURL(await response.blob());
+  async function fetchPlate(image, url, seedCache) {
+    const cache = seedCache ? await window.caches?.open(`squad-v${PATCH.ver}`).catch(() => null) : null;
+    const hit = await cache?.match(url).catch(() => null);
+    const response = hit || await fetch(url);
+    if (!response.ok) throw new Error('마을 원화를 받지 못했어요');
+    if (!hit && cache) await cache.put(url, response.clone()).catch(() => {});
+    image.src = URL.createObjectURL(await response.blob());
   }
   function loadPlate(next, retry = false) {
     if (plates.has(next.id)) return plates.get(next.id);
@@ -720,10 +724,11 @@ export function createTownWorld({ host, onOpen, onVisit }) {
     image.onerror = failed;
     plates.set(next.id, image);
 
-    // Only P03 writes versioned caches. Retry the visible plate normally;
-    // if still unavailable, the existing generated town remains usable.
-    if(retry){
-      fetchPlate(image,new URL(next.src,location.href).href).catch(failed);
+    const worker = location.protocol === 'https:' && navigator.serviceWorker;
+    // 처음 설치할 때 받은 원화를 같은 캐시에 담는다. 실패를 재시도할 때는
+    // 브라우저에 남은 실패 이미지 대신 새 응답으로 원화를 연다.
+    if ((worker && !worker.controller) || retry) {
+      fetchPlate(image, new URL(next.src, location.href).href, worker && !worker.controller).catch(failed);
     } else image.src = next.src;
     return image;
   }

@@ -335,11 +335,7 @@ export function modeApplyEndlessCratePolicy(s,reward,id,{crateNow,gain,addSpecia
       emit(s,{t:'crate',type:'lucky',size,tier:q.tier,x:q.x,z:q.z});
       return;
     }
-    // Optional presentation fields must be absent, not undefined: P01's
-    // canonical JSON rejects undefined even when the reward was already earned.
-    emit(s,{t:r.type==='unit'?'cageOpen':'crate',type:r.type,
-      ...(r.k!==undefined?{k:r.k}:{}),...(r.a!==undefined?{a:r.a}:{}),...(r.v!==undefined?{v:r.v}:{}),
-      tier:q.tier,x:q.x,z:q.z});
+    emit(s,{t:r.type==='unit'?'cageOpen':'crate',type:r.type,k:r.k,a:r.a,v:r.v,tier:q.tier,x:q.x,z:q.z});
   };
   give(target(reward));
   return s;

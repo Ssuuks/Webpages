@@ -233,17 +233,7 @@ function semanticTarget(d, { fail }) {
   if (n !== 0 && n !== 3) fail('tier', 'REQUIRED', 'tier, tags and targetPriority must be supplied together');
   if (d.tags && new Set(d.tags).size !== d.tags.length) fail('tags', 'RANGE', 'unique target tags');
 }
-// Optional art-authored body primitives; normal wave foes retain one radius.
-const bodyParts = opt(arr(obj({ x:num({min:-16,max:16}), z:num({min:-16,max:16}), r:opt(pos(8)), hx:opt(pos(8)), hz:opt(pos(8)) }),1,8));
-function semanticBodyParts(d,fail,field='bodyParts') {
-  (d.bodyParts??[]).forEach((p,i)=>{
-    const circle=p.r!==undefined&&p.hx===undefined&&p.hz===undefined;
-    const box=p.r===undefined&&p.hx!==undefined&&p.hz!==undefined;
-    if(!circle&&!box) fail(field+'.'+i,'RANGE','exactly r or hx/hz required');
-  });
-}
 function semanticProp(p, { fail }) {
-  semanticBodyParts(p,fail);
   if (p.tags && new Set(p.tags).size !== p.tags.length) fail('tags', 'RANGE', 'unique target tags');
   if (p.reward?.kind === 'external' && (!p.reward.key.length || p.reward.key.length > 64)) fail('reward.key', 'RANGE', 'external reward key 1..64 chars');
   if (p.cycle && !(p.cycle.open < p.cycle.period)) fail('cycle.open', 'RANGE', 'a shutter is open for part of its period');
@@ -251,8 +241,6 @@ function semanticProp(p, { fail }) {
 function semanticBoss(b, ctx) {
   semanticTarget(b, ctx);
   const { fail } = ctx;
-  semanticBodyParts(b,fail);
-  b.phases.forEach((p,i)=>semanticBodyParts(p,fail,'phases.'+i+'.bodyParts'));
   for (let i = 1; i < b.phases.length; i++) if (!(b.phases[i].below < b.phases[i - 1].below)) fail('phases.' + i + '.below', 'RANGE', 'phase thresholds strictly decrease');
   b.patterns.forEach((p, i) => {
     if ((p.kind === 'summon') !== (p.foe !== undefined)) fail('patterns.' + i + '.foe', 'REQUIRED', 'summon patterns (only) name a foe');
@@ -287,7 +275,7 @@ export const battleContracts = Object.freeze({
     // contact.every: a persistent hazard (saw) bites again every `every` s instead of being consumed. trigger: a mine/
     // boulder telegraphs at `dist` and fires its event ability at its own point after `warn` (then it is removed).
     // reward: crate (troops) / cage (special) granted to the squad when an allied source destroys it.
-    bprop: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), halfZ: pos(8), bodyParts, attack: pos(MAX_MAGNITUDE),
+    bprop: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), halfZ: pos(8), attack: pos(MAX_MAGNITUDE),
       contact: opt(obj({ ability: str, reach: pos(8), every: opt(num({ min: 0.1, max: 60 })) })), death: opt(obj({ ability: str, attack: pos(MAX_MAGNITUDE), kind: str, extra: opt(arr(obj({ ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) }), 1, 3)) })),
       hittable: opt(bool), move: opt(rule('bpropMove')),
       // cycle (shutter): open (shots and the squad pass) for the first `open` s of every `period`, shifted by offset.
@@ -297,9 +285,9 @@ export const battleContracts = Object.freeze({
     // Floor zone (fire / poison fog / floor): while the squad centre is inside the stage rectangle, the zone source
     // activates its target ability on the squad body every `every` s (L2 owns damage/status).
     bzone: { fields: { label: str, ability: str, attack: pos(MAX_MAGNITUDE), every: num({ min: 0.1, max: 60 }) } },
-    bboss: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), bodyParts, attack: pos(MAX_MAGNITUDE),
+    bboss: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), attack: pos(MAX_MAGNITUDE),
       slots: arr(slotRow, 0, 8), move: opt(obj({ speed: pos(100), approach: opt(pos(100)) })), clash: opt(str), gap: opt(num({ min: 0, max: 60 })),
-      phases: arr(obj({ below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), bodyParts, rate: opt(num({ min: 0.1, max: 10 })), moveRate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
+      phases: arr(obj({ below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), rate: opt(num({ min: 0.1, max: 10 })), moveRate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
       patterns: arr(obj({ role: str, every: num({ min: 0.1, max: 600 }), warn: num({ min: 0, max: 60 }), kind: opt(enm(PATTERN_KINDS)),
         repeat: opt(obj({ count: num({ count: true, min: 2, max: 8 }), gap: num({ min: 0.05, max: 10 }) })), weight: opt(num({ min: 0.01, max: 100 })),
         foe: opt(ref('bfoe')), count: opt(num({ count: true, min: 1, max: 8 })), spread: opt(pos(4)),
@@ -416,7 +404,7 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     const ca = ab('bfoe', f.id, 'contact.ability', f.data.contact.ability);
     // §6.10: a detected contact must never be refused as out-of-range.
     if (!(ca.range.value >= f.data.contact.reach)) fail('bfoe', f.id, 'contact', 'contact ability range below contact reach');
-    if (ca.targeting.mode !== 'target' || ca.delivery.kind !== 'instant' || ca.shape.kind !== 'single') fail('bfoe', f.id, 'contact', 'body contact ability is instant/single/target');
+    if (ca.targeting.mode !== 'target' || ca.delivery.kind !== 'instant') fail('bfoe', f.id, 'contact', 'contact ability is instant/target');
     for (const x of f.data.contact.events ?? []) if (!eventShape(ab('bfoe', f.id, 'contact.events', x.ability))) fail('bfoe', f.id, 'contact.events', 'contact event must be non-target, burst 1 and fixed-anchor');
     for (const x of f.data.abilities ?? []) ab('bfoe', f.id, 'abilities', x);
     if (f.data.r > 0 && 2 * f.data.r > MAX_LENGTH) fail('bfoe', f.id, 'r', 'radius');
@@ -431,7 +419,6 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     if (p.data.contact) {
       const ca = ab('bprop', p.id, 'contact.ability', p.data.contact.ability);
       if (!(ca.range.value >= p.data.contact.reach)) fail('bprop', p.id, 'contact', 'contact ability range below contact reach');
-      if(ca.targeting.mode!=='target'||ca.delivery.kind!=='instant'||ca.shape.kind!=='single')fail('bprop',p.id,'contact','body contact ability is instant/single/target');
       if (p.data.contact.every !== undefined && ca.period.value > p.data.contact.every + 1e-9) fail('bprop', p.id, 'contact.every', 'every below the contact ability period');
     }
     if (p.data.death) {
@@ -567,11 +554,7 @@ function stageBodyReach(content, stage) {
     for (const x of d.death ?? []) if (x.kind === 'spawn') foe(x.foe, seen);
   };
   for (const x of stage.foes) foe(x.def);
-  for (const x of stage.props) {
-    const p=content.battle.require('bprop',x.def).data;
-    const ext=(p.bodyParts??[]).reduce((m,c)=>Math.max(m,Math.abs(c.x)+(c.r??c.hx),Math.abs(c.z)+(c.r??c.hz)),0);
-    r=Math.max(r,p.halfX,p.halfZ,ext,p.move?.kind==='sway'?Math.max(p.halfX,ext)+p.move.amp:0);
-  }
+  for (const x of stage.props) { const p = content.battle.require('bprop', x.def).data; r = Math.max(r, p.halfX, p.halfZ, p.move?.kind === 'sway' ? p.halfX + p.move.amp : 0); }
   // Shot-changed gate cells are hittable bodies (half width of the cell, GATE_DEPTH deep).
   for (const row of stage.rows) for (const cell of row.cells) if (cell.shot) r = Math.max(r, (cell.x1 - cell.x0) / 2, GATE_DEPTH);
   return r;

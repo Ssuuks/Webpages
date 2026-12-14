@@ -153,8 +153,6 @@ function semanticAbility(a, { get, fail }) {
   if (!(a.range.value > 0)) fail('range.value', 'RANGE', 'positive range required');
   if ((mode === 'target' || mode === 'point') !== Object.hasOwn(a.targeting, 'select'))
     fail('targeting.select', 'COMBINATION', 'select is required for target/point and forbidden otherwise');
-  if (a.targeting.autoWithoutTarget && (mode !== 'self' || d !== 'area' || a.delivery.anchor !== 'fixed'))
-    fail('targeting.autoWithoutTarget', 'COMBINATION', 'requires a fixed self-origin area');
   if (a.filter === 'self' && mode !== 'self') fail('filter', 'COMBINATION', 'self filter requires self targeting');
   if (a.volley.count === 1 && a.volley.spreadDeg !== 0) fail('volley.spreadDeg', 'COMBINATION', 'single volley has no spread');
   if (Object.hasOwn(a.volley, 'lane')) { const why = laneProblem(a); if (why) fail('volley.lane', why[0], why[1]); }
@@ -232,7 +230,7 @@ export const l2Contracts = Object.freeze({
       fields: {
         attackType: opt({ type: 'ref', namespace: 'l2attack' }), coefficient: factor,
         period: q('Sec'), range: len(),
-        targeting: obj({ mode: enm(TARGETING_MODES), select: opt(enm(SELECTS)), autoWithoutTarget: opt({ type: 'boolean' }) }),
+        targeting: obj({ mode: enm(TARGETING_MODES), select: opt(enm(SELECTS)) }),
         filter: enm(FILTERS),
         targetLabels: opt({ type: 'array', min: 1, max: 32, items: { type: 'string' } }),
         // S9 (rules 6): lane is checked by laneProblem (fixed keys/ranges) so the same rule serves compile and restore.

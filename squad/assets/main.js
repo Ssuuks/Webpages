@@ -9,13 +9,12 @@ import {
 import { createRenderer, RELIC_COL, WTIER } from './render.js';
 import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
-import { createWakeKeeper } from './platform.js';
 import {
   defaults, UPGRADES, upgCost, totalStars,
   prog, endedCycles, maxCycle, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, endlessUnlocks, capStage, finalOpen, allStars, end2Done, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, chapterUnlocks, slotFloor, ammoOpenOf, ammoChapter, chapterEnds,
 } from './store.js';
 import { loadRaidOutbox as loadRaidSettlement, stageRaidOutbox, clearRaidOutbox as clearRaidSettlement } from './save.js';   // 방어전 종료 사실 보관함(정본 아님 · 재시도용)
-import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, usableSavedRun } from './app/product.js';
+import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES } from './app/product.js';
 import { encodeBackupCode, decodeBackupCode, peekBackup, BackupCodeError } from './app/backup.js';
 import { legacyView } from './app/game.js';
 import { sceneNow } from './app/commands.js';
@@ -27,7 +26,6 @@ import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
 import {makeEndlessProduct} from './battle/endless-product.js';
-import {ENDLESS_SESSION_VERSION,acceptsEndlessCheckpoint} from './battle/endless-session.js';
 import { paintedPortrait } from './settlementart.js';
 import { upgState, heroLimitOf, rescueOf, rescueTarget, migrantsOf, townPop, townStageInfo, townDots, anyDot, RESCUE } from './town.js';
 import { createTownView, rescueLine } from './townview.js';
@@ -176,8 +174,7 @@ let resultShown = false;
 let terminalRetry = null;  // 확정하지 못한 종료 결과(이 탭이 들고 있다 · 같은 명령 ID로 다시 저장)
 let frameTimes = [];
 let autoLow = false;
-const screenWake=createWakeKeeper({request:()=>navigator.wakeLock?.request('screen'),
-  canHold:()=>!document.hidden&&(mode==='play'||mode==='pick')});
+let wake = null;
 let par = 0;            // 이번 판 별 기준(강화·영웅 반영)
 let run = null;         // 이번 판 정보 { id, L, start, fire, support, hero, mode? } — mode 'endless'면 무한모드(L은 그 구간의 가상 레벨)
 let lastSaveT = 0;      // 마지막 자동 저장(시뮬레이션 시간)
@@ -303,7 +300,8 @@ function currentInput() {
   if (keys.left !== keys.right) { dir = keys.left ? -1 : 1; tx = null; }
   $('touchL').classList.toggle('on', (!!p && !p.drag && p.side < 0) || keys.left);
   $('touchR').classList.toggle('on', (!!p && !p.drag && p.side > 0) || keys.right);
-  return { dir, tx, skill: skillPressed }; // Player auto-skill is not enabled until the approved policy lands.
+  const br=brFor(s);
+  return { dir, tx, skill: skillPressed || (data.set.autoSkill && !!br?.facts().hero?.ready) };   // 사람의 자동 발동(뭉치는 싸움 먼저 — 26.1)
 }
 
 cvs.addEventListener('pointerdown', onDown, { passive: false });
@@ -321,12 +319,12 @@ const SKILL = (e) => e.key === ' ' || e.key === 'ArrowUp' || e.code === 'KeyW' |
 const FINE = typeof matchMedia === 'function' && matchMedia('(hover: hover) and (pointer: fine)').matches;
 window.addEventListener('keydown', (e) => {
   unlock();
-  if (guideHold && mode === 'play') { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); if(!e.repeat)closeGuide(); } return; }   // 안내 멈춤: 확인으로만 넘어간다
+  if (guideHold && mode === 'play') { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); closeGuide(); } return; }   // 안내 멈춤: 확인으로만 넘어간다
   if (mode === 'pick') { pickKey(e); return; }
   if (LEFT(e)) { keys.left = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
   else if (RIGHT(e)) { keys.right = true; if (mode === 'play') { markInput(); e.preventDefault(); } }
-  else if (SKILL(e) && mode === 'play') { if(!e.repeat)pressSkill(); e.preventDefault(); }
-  else if ((e.key === 'Escape' || e.code === 'KeyP') && !e.repeat) {
+  else if (SKILL(e) && mode === 'play') { pressSkill(); e.preventDefault(); }
+  else if (e.key === 'Escape' || e.code === 'KeyP') {
     if (mode === 'play') pause();
     else if (mode === 'pause') resume();
   }
@@ -382,7 +380,6 @@ function armHistory() {
 }
 window.addEventListener('popstate', () => {
   historyArmed = false;
-  if(beginPending||raidView.claiming()){armHistory();return;}
   if (story.isOpen()) { story.skip(); armHistory(); return; }   // 이야기 상자: 뒤로 가기 = 건너뛰기
   if (!$('scrJoin').hidden) { joinAfter = null; closeJoin(false); armHistory(); return; }
   if (!$('infoPop').hidden) { closeInfo(); armHistory(); return; }   // 설명 팝업(38절)
@@ -564,7 +561,8 @@ const savedRestartCounts=r=>r.v===2?(r.state?.battle?.field?.row??0)>0:restartCo
 const runSource = (r = run) => (r && r.mode === 'endless' ? 'endless' : 'campaign');
 const rngOf = (state) => state?.battle?.rng ?? null;
 function usableRun(a) {
-  return usableSavedRun(a,{sim:SIM,endlessVersion:ENDLESS_SESSION_VERSION,acceptsEndlessCheckpoint});
+  const r = a && a.kind === 'battle' ? a.payload : null;
+  return r && r.id === a.runId && r.sim === SIM && (r.mode === 'endless' ? r.v === 3 && a.source === 'endless' : r.v === 2 && a.source === 'campaign') ? r : null;
 }
 function pendingRun() {
   return usableRun(app.active());
@@ -573,14 +571,8 @@ function pendingRun() {
 async function discardUnusable() {
   const a = app.active();
   if (!a || a.kind !== 'battle' || usableRun(a)) return null;
-  const oldEndless = a.source==='endless' && a.payload?.mode==='endless' &&
-    a.payload.state?.v!==ENDLESS_SESSION_VERSION;
   const r = await act({ type: 'run.discard', runId: a.runId, source: a.source });
-  if (!r.ok) return null;
-  toast(oldEndless
-    ? '원정 전투 규칙이 바뀌어 하던 판은 다시 시작해요. 영구 성장·보유 재화는 그대로예요.'
-    : '게임이 바뀌어서 하던 판은 처음부터 다시 해요', 5000);
-  return a;
+  return r.ok ? a : null;
 }
 
 function renderTitle() {
@@ -810,10 +802,6 @@ async function settleSideRaid(how, expected, pick) {
   return { ok: true, ...o, news: newsOf(r) };
 }
 const raidView = createRaidView({
-  prepared: () => app?.game()?.app?.defensePrep ?? null,
-  prepare: (r,pick) => act({type:'defense.prepare',c:r.c,k:r.k,pick}),
-  claim: (r) => act({type:'defense.claim',id:r.id}),
-  canClaim: () => mode==='raid' && !modalOpen() && !app.active(),
   data: () => data, defense: (c) => ownerAct('M03', c), notice: (c) => ownerAct('N03', c), settleSideRaid, sfx, vibe, toast, story, compact, goTitle: () => goTitle(), renderTitle: () => renderTitle(),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   openFort: () => fortView.open('raid'),
@@ -1336,6 +1324,7 @@ const SETTINGS = [
   { id: 'sound', name: '효과음' },
   { id: 'music', name: '배경 음악' },
   { id: 'vibe', name: '진동' },
+  { id: 'autoSkill', name: '대장 스킬 자동 발동', note: '게이지가 차면 알맞은 때에 알아서 써요' },
   { id: 'shake', name: '화면 흔들림' },
   { id: 'preview', name: '게이트 결과 미리보기', note: '게이트 아래에 지나가면 몇 명이 되는지 보여줘요' },
   { id: 'low', name: '저사양 모드', note: '총구 불꽃과 효과를 줄여요' },
@@ -1701,7 +1690,6 @@ function cardWait(L) {
 
 /* opts.support: 지원 병력. opts.quick: 카드 없이 바로 달린다(다시 도전·처음부터 다시 — 카드 내용은 짧은 알림으로) */
 function startLevel(L, opts = {}) {
-  if (raidView.outboundBlocked()) { toast('방어 출격 준비를 저장 중이에요.', 1800); return; }
   attract = false;
   mode = 'card';
   support = opts.support || 0;
@@ -2252,7 +2240,6 @@ function tryEndless() {
 }
 /* 무한모드 카드 → 출발. opts.quick: 카드 없이 바로(다시 하기) */
 function startEndless(opts = {}) {
-  if (raidView.outboundBlocked()) { toast('방어 출격 준비를 저장 중이에요.', 1800); return; }
   attract = false;
   mode = 'card';
   support = 0;
@@ -2811,7 +2798,7 @@ function markPickSel() {
 }
 /* 글쇠: 1·2·3 바로 고르기, ←/→(↑/↓) 옮기고 Enter·Space로 고르기, Esc는 일시정지. 누르고 있던 글쇠(반복)와 뜬 직후는 무시 */
 function pickKey(e) {
-  if (e.key === 'Escape' || e.code === 'KeyP') { if(!e.repeat)pause(); return; }
+  if (e.key === 'Escape' || e.code === 'KeyP') { pause(); return; }
   if (restOn()) { if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) closeRest(); } return; }   // 93절: 정비 보고가 떠 있으면 넘기기만
   if (e.code === 'KeyR' && !e.repeat) { e.preventDefault(); rerollPick(); return; }
   const cards = $('pickList').children;
@@ -2952,37 +2939,31 @@ function choosePick(i, drop, expected=brFor(s)?.offerToken()) {
   window.addEventListener('pointercancel', (e) => release(e, false));
 }
 
-let beginPending=false;
 function begin(L) {
-  if(run?.mode!=='raid' && raidView.outboundBlocked()){toast('방어 출격 준비를 저장 중이에요.',1800);return;}
-  if(beginPending||continueSceneRoute())return;
+  if(continueSceneRoute())return;
   const record=run,screen=s;
   if(record?.mode==='raid')record.lineage=app.lineage;
   withRunSettlement(async()=>{
     if(record!==run||screen!==s||!record||!screen)return;
-    beginPending=true;
-    try {
-      if(record.mode!=='raid'){
-        await discardUnusable();
-        if(record!==run||screen!==s)return;
-        if(app.active()){
-          goTitle();
-          toast('이미 저장된 판이 있어요. 먼저 이어 하거나 정산하세요.',3000);
-          return;
-        }
+    if(record.mode!=='raid'){
+      await discardUnusable();
+      if(record!==run||screen!==s)return;
+      if(app.active()){
+        goTitle();
+        toast('이미 저장된 판이 있어요. 먼저 이어 하거나 정산하세요.',3000);
+        return;
       }
-      if(record.sup){
-        const latest=supplyNow();
-        if(['men','legend','revive','relic','relicFree','cost'].some(k=>latest[k]!==record.sup[k])){
-          goTitle();
-          toast('다른 탭에서 보급품을 살 조건이 바뀌었어요. 함께 출격에서 다시 골라 주세요.',3200);
-          return;
-        }
+    }
+    if(record.sup){
+      const latest=supplyNow();
+      if(['men','legend','revive','relic','relicFree','cost'].some(k=>latest[k]!==record.sup[k])){
+        goTitle();
+        toast('다른 탭에서 보급품을 살 조건이 바뀌었어요. 함께 출격에서 다시 골라 주세요.',3200);
+        return;
       }
-      if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
-      await beginOwned(L);
-    }catch(error){console.warn('Sortie admission',error);if(record===run)rejectLaunch();}
-    finally{beginPending=false;}
+    }
+    if(record.mode==='raid'&&record.fix)record.repairTarget={scar:data.fort?.scar?.[0]??'',sleep:data.fort?.sleep??0};
+    await beginOwned(L);
   });
 }
 /* 출격 승인(A01): 보급품 값 · 마을 하루 · 첫 체크포인트를 run.launch 한 번으로 확정한 뒤에만 판을 움직인다.
@@ -3391,7 +3372,7 @@ async function resumeOwned() {
   if(modalOpen())return;
   if(app.active()?.kind==='pending-settlement'){showPendingSettlement();return;}
   const r = pendingRun();
-  if (!r) { await discardUnusable(); renderTitle(); return; }
+  if (!r) { if(await discardUnusable())toast('게임이 바뀌어서 하던 판은 처음부터 다시 해요', 3000); renderTitle(); return; }
   const endless = r.mode === 'endless';
   const level = endless ? null : prepareLevel(r.L, r.cycle || 1);
   let st;
@@ -3402,13 +3383,6 @@ async function resumeOwned() {
       st=campaignScreen(level,campaignOpts(r),{id:r.id,cycle:r.cycle,checkpoint:r.state});
   } catch(error){ console.warn('Run restore rejected',error); }
   if (!st || (endless ? !st.endless : level.attempt !== r.attempt || (r.bare != null && !!level.bare !== !!r.bare) || !!st.endless)) {
-    // A completed endless result is not a disposable in-flight run.
-    // On validation failure retain the active record for recovery, never pay
-    // from unchecked fields or silently drop the earned rewards.
-    if(endless&&terminalSavedRun(r)){
-      toast('끝난 원정 결과를 읽지 못했어요. 보상 기록은 그대로 보관했어요.',5000);
-      renderTitle();return;
-    }
     await act({type:'run.discard',runId:r.id,source:runSource(r)});
     toast('게임이 바뀌어서 하던 판은 처음부터 다시 해요', 3000);
     renderTitle();
@@ -3665,7 +3639,7 @@ function handleEvents(ev) {
       case 'heal': sfx.heal(); break;
       case 'heroReady':
         sfx.ready();
-        if (s.hero && HEROES[s.hero.id]) {
+        if (!data.set.autoSkill && s.hero && HEROES[s.hero.id]) {
           const H = HEROES[s.hero.id];
           tip('heroReady', `${H.skill.name} 준비! ${FINE ? 'Space 키나 ' : ''}아래 가운데 버튼: ${skillText(s)}`);
         }
@@ -4499,8 +4473,18 @@ window.addEventListener('resize', resize);
 })();
 
 /* ---------- 화면 꺼짐 방지 ---------- */
-function requestWake() { void screenWake.request(); }
-function releaseWake() { void screenWake.release(); }
+async function requestWake() {
+  try {
+    if (navigator.wakeLock && !wake) {
+      wake = await navigator.wakeLock.request('screen');
+      wake.addEventListener('release', () => { wake = null; });
+    }
+  } catch { wake = null; }
+}
+function releaseWake() {
+  try { if (wake) wake.release(); } catch { /* 무시 */ }
+  wake = null;
+}
 
 /* ---------- 버튼 ---------- */
 function on(id, fn) { $(id).addEventListener('click', (e) => { unlock(); fn(e); }); }
@@ -4536,7 +4520,6 @@ on('btnSet', () => { sfx.click(); mode = 'set'; renderSet(); show('scrSet'); arm
 for (const b of document.querySelectorAll('[data-back]')) {
   b.addEventListener('click', () => {
     sfx.click();
-    if (raidView.claiming() && b.id==='rdBack') return;
     const to = b.dataset.back;
     if (to === 'pause') { mode = 'pause'; show('scrPause'); return; }
     if (to === 'result') { mode = 'result'; show('scrResult'); return; }
@@ -4552,7 +4535,7 @@ for (const b of document.querySelectorAll('[data-back]')) {
 on('btnPause', () => { sfx.click(); pause(); });   // 3택 1 중에도 눌린다(카드 화면은 카드 밖을 눌러도 가로막지 않는다)
 on('skillBtn', () => pressSkill());
 function pressSkill() {
-  if (mode !== 'play' || skillPressed || guideHold || modalOpen()) return;
+  if (mode !== 'play') return;
   const h = s && s.hero;
   if (h && h.charge < 1 && h.act <= 0) {
     sfx.deny();
@@ -4706,7 +4689,7 @@ function start() {
   const ready = app.status === 'ready' && !app.readOnly;
   // 규칙(SIM)이 바뀌기 전에 저장한 판은 이어 할 수 없다 — 조용히 사라지지 않게 알린다(진 판으로 세지 않는다)
   const stale = ready ? app.active() : null;
-  if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then(() => { renderTitle(); });
+  if (stale && stale.kind === 'battle' && !usableRun(stale)) discardUnusable().then((a) => { if (a) toast(`게임이 업데이트돼서 하던 판(레벨 ${a.payload?.L ?? '?'})은 처음부터 다시 해요`, 3600); renderTitle(); });
   // 보관된 방어전 결과 · 정산 대기는 goTitle이 먼저 알린다
   // 첫 출격(PLAN.md 3.6a): 새 진행은 메뉴 · 대화 없이 L1로 바로(첫 입력까지 느린 진행) — 손상 · 읽기 전용 · 하던 판이 있으면 마을부터
   const autoFirst = ready && !app.active() && !app.game().app.sceneSession && !app.game().app.sceneRoute && !pendingRaidResult() && firstSortie(data);   // 보던 장면이 남아 있으면 마을에서 그 장면부터

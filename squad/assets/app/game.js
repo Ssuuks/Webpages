@@ -22,7 +22,7 @@ const SETTINGS=Object.freeze(defaults().set);
 export const SUPPLY_EMPTY=Object.freeze({men:false,legend:false,revive:false,relic:''});
 export function createAppSlice(){
   return deepFreeze({set:{...SETTINGS},tips:{},codex:{foe:[],unit:[],hero:[],biome:[]},seenHeroes:[],
-    seenSim:0,nagged:0,backupAt:0,supply:{...SUPPLY_EMPTY},sceneSession:null,sceneRoute:null,defensePrep:null});
+    seenSim:0,nagged:0,backupAt:0,supply:{...SUPPLY_EMPTY},sceneSession:null,sceneRoute:null});
 }
 export function createGame(catalog){
   return deepFreeze({progress:copy(createProgress()),roster:copy(createRoster()),wallet:copy(createWallet(catalog)),
@@ -38,9 +38,6 @@ export function validGame(catalog,game){
   const a=game.app;
   return record(a.set)&&record(a.tips)&&record(a.codex)&&Array.isArray(a.seenHeroes)&&record(a.supply)&&
     Number.isSafeInteger(a.seenSim)&&Number.isSafeInteger(a.nagged)&&Number.isSafeInteger(a.backupAt)&&
-    (a.defensePrep==null||(record(a.defensePrep)&&typeof a.defensePrep.id==='string'&&
-      Number.isSafeInteger(a.defensePrep.c)&&a.defensePrep.c>0&&Number.isSafeInteger(a.defensePrep.k)&&a.defensePrep.k>0&&
-      record(a.defensePrep.pick)&&Object.values(a.defensePrep.pick).every(n=>Number.isSafeInteger(n)&&n>0)))&&
     (a.sceneSession===null||record(a.sceneSession)) &&
     (a.sceneRoute==null || (record(a.sceneRoute) && typeof a.sceneRoute.id==='string' &&
       record(a.sceneRoute.route) && ['hub','card','ending-ack'].includes(a.sceneRoute.route.kind) &&
@@ -76,7 +73,7 @@ export function legacyView(catalog,game,{freeze=false}={}){
   d.ammo={sel:tail(r.gear.campaign,'roster-ammo')??'',selE:tail(r.gear.endless,'roster-ammo')??'',seen:p.ammoSeen};
   d.gun={sel:tail(r.gear.gun,'roster-gun')??'rifle'};
   d.endless={...copy(p.endless),rtix:w.balance(W.relicTicket)};
-  d.set={...SETTINGS,...copy(a.set),autoSkill:false};
+  d.set={...SETTINGS,...copy(a.set)};
   d.tips={...copy(a.tips),...(p.moved?{moved:1}:{})};
   d.codex=copy(a.codex);d.seenHeroes=copy(a.seenHeroes);d.seenSim=a.seenSim;d.nagged=a.nagged;d.backupAt=a.backupAt;
   d.supply={...SUPPLY_EMPTY,...copy(a.supply)};

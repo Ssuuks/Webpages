@@ -6,7 +6,7 @@ import { hash } from '../../kernel/hash.js';
 import { createRng, chance } from '../../kernel/rng.js';
 import { DEFENSE_TYPES, GUIDANCE, guidanceOf, L2_RULES_VERSION, L2_SCHEMA_VERSION, assertAffinityCoverage, workOf, laneProblem,
   MAX_SUBCIRCLES, MAX_SHAPE_CIRCLES, MAX_SHAPE_OFFSET, MAX_RIDERS } from './contracts.js';
-import { rotate, unit, fanAngle, angleTo, inCircle, inLine, inCone, sweepCircle, sweepPart, anyPart, bodyOverlaps, isBox, createGrid, boundRadius, bodyHalfX, reach, near } from './geometry.js';
+import { rotate, unit, fanAngle, angleTo, inCircle, inLine, inCone, sweepCircle, createGrid, boundRadius, bodyHalfX, reach, near } from './geometry.js';
 
 /** State 6 (CD-E04): S1 entity `sh`, S7 entity `pa` + state `hitSeq` + act `root`, S2/S3 slot `rd` + act `rd`. */
 export const L2_STATE_VERSION = 7;
@@ -52,7 +52,7 @@ function planAbility(d, effects) {
   const by = t => Object.freeze(effs.filter(e => e.trigger === t));
   return Object.freeze({
     id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, period: x.period.value, range: x.range.value,
-    mode: x.targeting.mode, autoWithoutTarget: x.targeting.autoWithoutTarget ?? false, select: x.targeting.select ?? null, filter: x.filter, targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
+    mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter, targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
     volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value,
     lane: x.volley.lane ? Object.freeze({ ...x.volley.lane }) : null,
     delivery: Object.freeze({ ...delivery, pierce: delivery.pierce ? delivery.pierce.maxTargets : 1, retain: delivery.pierce ? delivery.pierce.retain : 1,
@@ -88,35 +88,25 @@ function admitCatalog(catalog) {
 
 // ---------- admission of external owner input ----------
 const bounded = (v, max, f) => { nonneg(v, f); if (v > max) bad(f, 'exceeds admitted maximum ' + max); return v; };
-const SPAWN_KEYS = ['targetMeta', 'label', 'team', 'defense', 'vitals', 'portAffinity', 'hp', 'maxHp', 'x', 'z', 'r', 'circles', 'shapes', 'attack', 'attackSpeed', 'moveSpeed', 'killable', 'displaceable', 'hittable', 'guidance', 'abilities', 'reactions'];
+const SPAWN_KEYS = ['targetMeta', 'label', 'team', 'defense', 'vitals', 'portAffinity', 'hp', 'maxHp', 'x', 'z', 'r', 'circles', 'attack', 'attackSpeed', 'moveSpeed', 'killable', 'displaceable', 'hittable', 'guidance', 'abilities', 'reactions'];
 const nonneg = (v, f) => { requireFinite(v, f); if (v < 0) bad(f, 'nonnegative required'); return v; };
 const coord = (v, f) => { requireFinite(v, f); if (Math.abs(v) > COORD_LIMIT) bad(f, 'coordinate out of range'); return v; };
 const bool = (v, f) => { if (typeof v !== 'boolean') bad(f, 'boolean required'); return v; };
 const STAT_MAX = { attack: MAX_MAGNITUDE, attackSpeed: MAX_RATE, moveSpeed: MAX_RATE };
 function admitStats(o, prefix) { for (const k of Object.keys(STAT_MAX)) if (own(o, k) || prefix === 'spawn.') bounded(o[k], STAT_MAX[k], prefix + k); }
-/** Exactly one: legacy {r}, {circles} (2..8), or {shapes} (1..8 offset circles/AABBs).
- * The stored sh list owns geometry, while r is a conservative spatial index bound. */
+/** S1 shape input: exactly one of {r} (single circle, sh = null) or {circles} (2..8 offset circles). */
 function admitShape(o, prefix) {
-  if (['r','circles','shapes'].filter(k=>own(o,k)).length !== 1) bad(prefix+'r','exactly one of r, circles or shapes required');
-  if (own(o,'r')) return {r:bounded(o.r,MAX_RATE,prefix+'r'),sh:null};
-  const mixed=own(o,'shapes'), key=mixed?'shapes':'circles', c=o[key];
-  if(!Array.isArray(c)||c.length<(mixed?1:2)||c.length>MAX_SUBCIRCLES)bad(prefix+key,(mixed?'1':'2')+'..'+MAX_SUBCIRCLES+' parts required');
-  const sh=c.map((v,i)=>{
-    const f=prefix+key+'.'+i;
-    if(!v||typeof v!=='object'||Array.isArray(v))bad(f,'shape object required');
-    const box=mixed&&own(v,'hx'), keys=box?['x','z','hx','hz']:['x','z','r'];
-    if(Object.keys(v).length!==keys.length||Object.keys(v).some(k=>!keys.includes(k)))bad(f,'x/z/r or x/z/hx/hz only');
-    for(const k of ['x','z']) { requireFinite(v[k],f+'.'+k); if(Math.abs(v[k])>MAX_SHAPE_OFFSET)bad(f+'.'+k,'offset exceeds '+MAX_SHAPE_OFFSET); }
-    return box?{x:v.x,z:v.z,hx:bounded(v.hx,MAX_RATE,f+'.hx'),hz:bounded(v.hz,MAX_RATE,f+'.hz')}:
-      {x:v.x,z:v.z,r:bounded(v.r,MAX_RATE,f+'.r')};
+  if (own(o, 'r') === own(o, 'circles')) bad(prefix + 'r', 'exactly one of r or circles required');
+  if (own(o, 'r')) return { r: bounded(o.r, MAX_RATE, prefix + 'r'), sh: null };
+  const c = o.circles;
+  if (!Array.isArray(c) || c.length < 2 || c.length > MAX_SUBCIRCLES) bad(prefix + 'circles', '2..' + MAX_SUBCIRCLES + ' circles required');
+  const sh = c.map((x, i) => {
+    const f = prefix + 'circles.' + i;
+    if (!x || typeof x !== 'object' || Object.keys(x).some(k => k !== 'x' && k !== 'z' && k !== 'r')) bad(f, 'x/z/r only');
+    for (const k of ['x', 'z']) { requireFinite(x[k], f + '.' + k); if (Math.abs(x[k]) > MAX_SHAPE_OFFSET) bad(f + '.' + k, 'offset exceeds ' + MAX_SHAPE_OFFSET); }
+    return { x: x.x, z: x.z, r: bounded(x.r, MAX_RATE, f + '.r') };
   });
-  return {r:boundRadius(sh),sh};
-}
-const mixedShape=sh=>sh!==null&&(sh.length===1||sh.some(isBox));
-const freezeParts=sh=>Object.freeze(sh.map(c=>Object.freeze({...c})));
-/** Legacy circle queries remain unchanged; mixed bodies expose shapes, never fake a circle. */
-function shapeQuery(sh) {
-  return mixedShape(sh)?{circles:null,shapes:freezeParts(sh)}:{circles:sh===null?null:freezeParts(sh)};
+  return { r: boundRadius(sh), sh };
 }
 /** Source guidance policy (product admission, e.g. squad guns 'none'): every reachable ability must be within it. */
 function guidanceCheck(plans, guidance, prefix) {
@@ -240,7 +230,7 @@ export function restoreL2Session({ catalog, snapshot }) {
   for (const e of state.entities) {
     // State 6 entity fields re-admitted with the spawn rules: shape (S1), port affinity (S7), slots/riders (S2/S3).
     const f = 'snapshot.entity.' + e.id;
-    const shape = admitShape(e.sh === null ? { r: e.r } : mixedShape(e.sh) ? { shapes: e.sh } : { circles: e.sh }, f + '.');
+    const shape = admitShape(e.sh === null ? { r: e.r } : { circles: e.sh }, f + '.');
     if (e.sh !== null) { shapeTotal += e.sh.length; if (Math.abs(shape.r - e.r) > 1e-9) bad(f + '.r', 'bounding radius does not match the stored shape'); }
     if (e.vitals === 'port' ? e.pa !== 'none' && e.pa !== 'l2' : e.pa !== null) bad(f + '.pa', 'port affinity none|l2 for port, null for hp');
     if (!DEFENSE_TYPES.includes(e.defense)) bad(f + '.defense', 'unknown defense type');
@@ -563,8 +553,13 @@ function runtime(catalog, plans, state) {
   // S1 (§6.12-6): single circle keeps the original expressions bit for bit; multi-circle uses reach/near.
   function inRange(src, p, e) { return e.sh === null ? Math.hypot(e.x - src.x, e.z - src.z) <= p.range + e.r : reach(src.x, src.z, e.x, e.z, e.r, e.sh) <= p.range; }
   const nearOf = (ox, oz, e, q = e) => (e.sh === null ? Math.hypot(q.x - ox, q.z - oz) : near(ox, oz, q.x, q.z, e.sh));
+  /** Any sub-circle of entity e (at position q) satisfies test(circle). Single circle: test(q) itself. */
+  function anyCircle(e, q, test) {
+    if (e.sh === null) return test(q);
+    for (const c of e.sh) if (test({ x: q.x + c.x, z: q.z + c.z, r: c.r })) return true;
+    return false;
+  }
   function autoAim(src, p) {
-    if (p.autoWithoutTarget) return {};
     const R = p.range, fz = facing(src);
     // Aiming only reads candidates; no nested grid query before iteration ends.
     ensureGrid();
@@ -694,7 +689,7 @@ function runtime(catalog, plans, state) {
       if (e === opt.exclude || !eligible(act.team, act.src, p, e)) continue;
       const q = at === 1 ? e : { x: e.px + (e.x - e.px) * at, z: e.pz + (e.z - e.pz) * at, r: e.r };
       // S1: one list entry per entity when any sub-circle is inside (entity-level dedup by construction).
-      const inside = e === opt.must || anyPart(e, q, c => (sh.kind === 'circle' ? inCircle(ox, oz, sh.radius, c) : sh.kind === 'line' ? inLine(ox, oz, dx, dz, sh.length, sh.width, c) : inCone(ox, oz, dx, dz, sh.radius, sh.angleDeg, c)));
+      const inside = e === opt.must || anyCircle(e, q, c => (sh.kind === 'circle' ? inCircle(ox, oz, sh.radius, c) : sh.kind === 'line' ? inLine(ox, oz, dx, dz, sh.length, sh.width, c) : inCone(ox, oz, dx, dz, sh.radius, sh.angleDeg, c)));
       if (inside) hits.push([e === opt.must ? -1 : nearOf(ox, oz, e, q), e]);
     }
     hits.sort((a, b) => a[0] - b[0] || a[1].id - b[1].id);
@@ -810,7 +805,7 @@ function runtime(catalog, plans, state) {
         else { // S1: earliest entry over the sub-circles = this entity's single contact candidate
           s = -1;
           for (const c of e.sh) {
-            const v = sweepPart(pr.x - e.px - c.x, pr.z - e.pz - c.z, x1 - ex - c.x, z1 - ez - c.z, c, rr);
+            const v = sweepCircle(pr.x - e.px - c.x, pr.z - e.pz - c.z, x1 - ex - c.x, z1 - ez - c.z, 0, 0, c.r + rr);
             if (v >= 0 && (s < 0 || v < s)) s = v;
           }
         }
@@ -870,7 +865,8 @@ function runtime(catalog, plans, state) {
     for (const e of state.entities) {
       if (!e.alive || !e.reactions.some(r => r.on === 'contact')) continue;
       const others = candidates(e.x - e.r, e.z - e.r, e.x + e.r, e.z + e.r)
-        .filter(o => o.alive && o.hittable && o.team !== e.team && bodyOverlaps(e,o))
+        .filter(o => o.alive && o.hittable && o.team !== e.team && (e.sh === null && o.sh === null ? Math.hypot(o.x - e.x, o.z - e.z) <= o.r + e.r
+          : anyCircle(o, o, a => anyCircle(e, e, b => Math.hypot(a.x - b.x, a.z - b.z) <= a.r + b.r))))
         .sort((a, b) => a.id - b.id);
       for (const o of others) for (const r of e.reactions) if (r.on === 'contact' && e.alive) react(e, r, o.id);
     }
@@ -914,49 +910,11 @@ function runtime(catalog, plans, state) {
     if (!e) return undefined;
     const out = { id:e.id,label:e.label,team:e.team,defense:e.defense,vitals:e.vitals,
       portAffinity:e.pa,hp:e.hp,maxHp:e.maxHp,x:e.x,z:e.z,r:e.r,
-      ...shapeQuery(e.sh),
+      circles:e.sh===null?null:Object.freeze(e.sh.map(c=>Object.freeze({...c}))),
       alive:e.alive,hittable:e.hittable,killable:e.killable };
     if(withStats)Object.assign(out,stats(e));
     return Object.freeze(out);
   }
-  function physicalOverlap(a,b) {
-    if(!a?.alive||!b?.alive)return false;
-    // r is an admitted conservative bound, not the narrow collision radius of an explicit body.
-    const r=a.r+b.r;
-    if(Math.abs(a.x-b.x)>r||Math.abs(a.z-b.z)>r)return false;
-    return bodyOverlaps(a,b,false);
-  }
-  /** Shared manual activation admission; only explicit physical contact substitutes strict overlap for range. */
-  function manualActivate(id, abilityId, aim, physical=false) {
-      const e = index.get(id);
-      if (!e || !e.alive) return { ok: false, reason: 'dead' };
-      const slot = e.slots.find(s => s.ab === abilityId);
-      if (!slot) return { ok: false, reason: 'unknown-ability' };
-      const st = stats(e);
-      if (!st.canAttack) return { ok: false, reason: 'restricted' };
-      if (slot.next > state.t + EPS || firedNow(e, abilityId)) return { ok: false, reason: 'cooldown' };
-      const p = plan(abilityId);
-      if (physical && (p.mode !== 'target' || p.delivery.kind !== 'instant' || p.shape.kind !== 'single')) return {ok:false,reason:'invalid-contact-ability'};
-      let a = {};
-      if (p.mode === 'target') {
-        const t = index.get(aim?.targetId);
-        if (!eligible(e.team, e.id, p, t)) return { ok: false, reason: 'invalid-aim' };
-        if (physical) {
-          if (!physicalOverlap(e,t)) return {ok:false,reason:'no-contact'};
-        } else if (!inRange(e, p, t)) return { ok: false, reason: 'out-of-range' };
-        a = { targetId: t.id };
-      } else if (p.mode === 'point') {
-        if (!aim || !Number.isFinite(aim.x) || !Number.isFinite(aim.z)) return { ok: false, reason: 'invalid-aim' };
-        if (Math.hypot(aim.x - e.x, aim.z - e.z) > p.range) return { ok: false, reason: 'out-of-range' };
-        a = { x: aim.x, z: aim.z };
-      } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
-      if (saturated(e, p)) return { ok: false, reason: 'saturated' };
-      const act = activate(e, p, a, 0, slot.rd);
-      markFired(e, abilityId);
-      slot.next = state.t + periodOf(p, st);
-      return { ok: true, act };
-  }
-
   const api = {
     spawn(spec) {
       const { slots, reactions, shape } = admitSpawn(spec, plans);
@@ -986,7 +944,7 @@ function runtime(catalog, plans, state) {
      *  and previous position are unchanged; no event (the caller records the domain fact). Applies from the next step. */
     setShape(id, shapeIn) {
       const e = need(id);
-      if (!shapeIn || typeof shapeIn !== 'object' || Object.keys(shapeIn).some(k => !['r','circles','shapes'].includes(k))) bad('shape', 'r, circles or shapes only');
+      if (!shapeIn || typeof shapeIn !== 'object' || Object.keys(shapeIn).some(k => k !== 'r' && k !== 'circles')) bad('shape', 'r or circles only');
       const shape = admitShape(shapeIn, 'shape.');
       if (shape.sh && shapeLoad(e) + shape.sh.length > MAX_SHAPE_CIRCLES) bad('shape.circles', 'shape budget: session sub-circles exceed ' + MAX_SHAPE_CIRCLES);
       e.r = shape.r; e.sh = shape.sh; gridDirty = true;
@@ -1031,13 +989,33 @@ function runtime(catalog, plans, state) {
       if (e.pa === 'none') bad('defense', 'portAffinity none body has no affinity to change');
       e.defense = type;
     },
-    /** Ordinary manual activation preserves center-to-target range and other rules. */
-    activate(id, abilityId, aim) { return manualActivate(id,abilityId,aim); },
-    /** BR physical contact: no arbitrary bypass flag; requires actual strict body overlap,
-     * an instant single-target slot, target eligibility and normal cooldown/restriction/work limits. */
-    activateContact(id,abilityId,targetId) { return manualActivate(id,abilityId,{targetId},true); },
-    /** Narrow no-allocation rejection for BR contact candidates; no snapshot or stat calculation. */
-    bodiesContact(id,targetId) { return physicalOverlap(index.get(id),index.get(targetId)); },
+    /** Manual activation now. Rejections return a reason and change nothing. */
+    activate(id, abilityId, aim) {
+      const e = index.get(id);
+      if (!e || !e.alive) return { ok: false, reason: 'dead' };
+      const slot = e.slots.find(s => s.ab === abilityId);
+      if (!slot) return { ok: false, reason: 'unknown-ability' };
+      const st = stats(e);
+      if (!st.canAttack) return { ok: false, reason: 'restricted' };
+      if (slot.next > state.t + EPS || firedNow(e, abilityId)) return { ok: false, reason: 'cooldown' };
+      const p = plan(abilityId);
+      let a = {};
+      if (p.mode === 'target') {
+        const t = index.get(aim?.targetId);
+        if (!eligible(e.team, e.id, p, t)) return { ok: false, reason: 'invalid-aim' };
+        if (!inRange(e, p, t)) return { ok: false, reason: 'out-of-range' };
+        a = { targetId: t.id };
+      } else if (p.mode === 'point') {
+        if (!aim || !Number.isFinite(aim.x) || !Number.isFinite(aim.z)) return { ok: false, reason: 'invalid-aim' };
+        if (Math.hypot(aim.x - e.x, aim.z - e.z) > p.range) return { ok: false, reason: 'out-of-range' };
+        a = { x: aim.x, z: aim.z };
+      } else if (aim !== undefined && aim !== null) return { ok: false, reason: 'invalid-aim' };
+      if (saturated(e, p)) return { ok: false, reason: 'saturated' };
+      const act = activate(e, p, a, 0, slot.rd);
+      markFired(e, abilityId);
+      slot.next = state.t + periodOf(p, st);
+      return { ok: true, act };
+    },
     /** One fixed step (kernel DT). Order: clock, statuses, scheduled shots/pulses, auto activations, projectiles, contacts, cleanup. */
     step() {
       state.tick++; state.t += DT;
@@ -1056,8 +1034,6 @@ function runtime(catalog, plans, state) {
       retireLedgers();
     },
     drainEvents() { const out = events; events = []; return out; },
-    /** Read the actual synchronous hit outcome without consuming the C3 event stream. */
-    hasPendingHit(act, targetId) { return events.some(e=>e.type==='hit'&&e.act===act&&e.tgt===targetId); },
     // ----- read-only queries (detached copies) -----
     get tick() { return state.tick; },
     get time() { return state.t; },
@@ -1074,19 +1050,9 @@ function runtime(catalog, plans, state) {
       const e = index.get(id); if (!e) return undefined;
       const s = stats(e);
       return Object.freeze({ id: e.id, label: e.label, ...(e.targetMeta === undefined ? {} : { targetMeta: structuredClone(e.targetMeta) }), team: e.team, defense: e.defense, vitals: e.vitals, portAffinity: e.pa, hp: e.hp, maxHp: e.maxHp, x: e.x, z: e.z, r: e.r,
-        ...shapeQuery(e.sh),
+        circles: e.sh === null ? null : Object.freeze(e.sh.map(c => Object.freeze({ ...c }))),
         alive: e.alive, hittable: e.hittable, killable: e.killable, attack: s.attack, attackSpeed: s.attackSpeed, moveSpeed: s.moveSpeed, canMove: s.canMove, canAttack: s.canAttack,
         statuses: Object.freeze(e.st.map(x => Object.freeze({ effect: x.e, src: x.src, group: x.g, stacks: x.stacks, remaining: x.until - state.t }))) });
-    },
-    fixedAreas(abilities) {
-      const out = [];
-      for (const q of state.queue) {
-        if (q.kind !== 'pulse' || !q.fixed) continue;
-        const act = state.acts[q.act];
-        if (act.team !== 'enemy' || !abilities.has(act.ab)) continue;
-        out.push({ ability: act.ab, x: q.ox, z: q.oz, at: q.at, judgeAt: q.t0 + (q.n - 1) * plan(act.ab).delivery.interval });
-      }
-      return out;
     },
     projectiles() { return state.projectiles.map(p => Object.freeze({ id: p.id, ab: p.ab, act: p.act, src: p.src, x: p.x, z: p.z, dx: p.dx, dz: p.dz, dmg: p.dmg })); },
     /** S4-like read-only slot view (CD-E03 §6.11 S4 is conditional; E04 tests and BA read slots through this). */
