@@ -138,7 +138,7 @@ export function createCampaignSession({content,level,runId,kind='campaign',biome
     :extra.length?{extraPatterns:extra}:{};
   const roles=learned.king?[...base,'slam',...composition.kingPatterns]:[...base,...extra];
   const patternUp=Object.fromEntries(learned.pats.filter(p=>roles.includes(p.k)).map(p=>[p.k,p.up]));
-  if(Object.keys(patternUp).length)composition.patternUp=patternUp;
+  composition.patternUp=patternUp;
   const reference=level.arrive||level.params.P;
   if(reference>0)composition.escortHp=Math.max(1,Math.round(BOSS_PAT.charge.hp*.1*dps(reference,0,level.fireE||0)));
   const mode={win:'boss',kind,level:level.L,cycle:level.cycle??1,tag:level.tag,grade:bossGrade(level.tag),
@@ -195,7 +195,7 @@ export function restoreCampaignSession({content,checkpoint}) {
       default: return true;
     }
   })) throw new TypeError('Invalid campaign reward index');
-  if(checkpoint.battle.clock.phase==='arena')for(const k of ['extraPatterns','kingPatterns','patternUp','escortHp','lossReference'])
+  if(checkpoint.battle.clock.phase==='arena')for(const k of ['extraPatterns','kingPatterns','patternUp','escortHp'])
     if(JSON.stringify(checkpoint.battle.foes.boss?.[k])!==JSON.stringify(mode.arena[k]))throw new TypeError('BR and G01 boss composition disagree');
   const b=restoreBattle({content,checkpoint:checkpoint.battle,ports:portsFor(mode,rewards)});
   return sessionOf(b,rewards,checkpoint.coinSupports);
