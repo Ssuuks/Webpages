@@ -149,7 +149,7 @@ function admitArenaShapes(s, content, field, z, fd, boss) {
 /** StageSpec (config.stage and beginSegment{stage}): sorted rows/foes/props, gate cells, window, speed, arenaZ. */
 function admitStage(s, content, f) {
   if (!s || typeof s !== 'object') bad(f, 'object required');
-  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ', 'walls', 'pads', 'winds', 'zones', 'recoveryFloor'].includes(k)) bad(f + '.' + k, 'unknown');
+  for (const k of Object.keys(s)) if (!['speed', 'rows', 'foes', 'props', 'window', 'arenaZ', 'walls', 'pads', 'winds', 'zones', 'recoveryFloor','edgeLoss'].includes(k)) bad(f + '.' + k, 'unknown');
   if (!(s.speed >= 0) || !Number.isFinite(s.speed)) bad(f + '.speed', 'nonnegative');
   const sorted = (list, g) => { if (!Array.isArray(list)) bad(g, 'array'); list.forEach((x, i) => { if (!x || !Number.isFinite(x.z) || (i && x.z < list[i - 1].z)) bad(g, 'sorted by z'); }); };
   sorted(s.rows, f + '.rows'); sorted(s.foes, f + '.foes'); sorted(s.props, f + '.props');
@@ -183,6 +183,17 @@ function admitStage(s, content, f) {
   for (const x of s.props) { admitEncounter(x, f + '.props'); const d = defOf(content, x.def, 'bprop'); if (!Number.isFinite(x.x)) bad(f + '.props', 'x'); admitSweep(x, d, f + '.props.sweep'); if (x.group !== undefined && (typeof x.group !== 'string' || !x.group || x.group.length > 64)) bad(f + '.props', 'group id'); if (x.rewardKey !== undefined && (d.reward?.kind !== 'external' || !isSrc(x.rewardKey))) bad(f + '.props', 'external reward key'); }
   if (!s.window || !(s.window.ahead >= 0) || !(s.window.back >= 0)) bad(f + '.window', 'ahead/back >= 0');
   if (s.arenaZ !== undefined && !Number.isFinite(s.arenaZ)) bad(f + '.arenaZ', 'finite');
+  if(s.edgeLoss!==undefined){
+    const e=s.edgeLoss,g=f+'.edgeLoss';
+    if(!e||Object.keys(e).sort().join(',')!=='cause,exclude,outside,rates,ward'||
+       typeof e.cause!=='string'||!isSrc(e.cause)||!Number.isFinite(e.outside)||e.outside<0||e.outside>ROAD||
+       !Array.isArray(e.rates)||e.rates.length<2||e.rates.length>3||e.rates[0]!==0||
+       e.rates.some((v,i)=>!Number.isFinite(v)||v<0||v>1||(i&&v<e.rates[i-1]))||
+       !e.ward||Object.keys(e.ward).sort().join(',')!=='kind,lv')bad(g,'invalid edge loss');
+    const ward=defOf(content,e.ward.kind,'bspecial');
+    if(!Number.isSafeInteger(e.ward.lv)||e.ward.lv<1||e.ward.lv>specialMaxLv(ward)||!Array.isArray(e.exclude))bad(g,'ward/exclusion');
+    band(e.exclude,g+'.exclude',w=>{if(Object.keys(w).sort().join(',')!=='z0,z1')bad(g,'invalid exclusion');});
+  }
   if(s.recoveryFloor!==undefined&&(!Number.isSafeInteger(s.recoveryFloor)||s.recoveryFloor<1))bad(f+'.recoveryFloor','positive integer');
   admitStageShapes(s,content,f);
   return s;
@@ -233,6 +244,11 @@ function admitConfig(c, content) {
   const ids = [...(l.hero ? [l.hero] : []), ...(l.supports ?? [])];
   if (l.kitMode !== undefined && !['attack','defense'].includes(l.kitMode)) bad('config.loadout.kitMode', 'attack|defense');
   if (l.kitLevels !== undefined && (!l.kitLevels || typeof l.kitLevels !== 'object' || Array.isArray(l.kitLevels) || Object.entries(l.kitLevels).some(([id, lv]) => !ids.includes(id) || !Number.isSafeInteger(lv) || lv < 1 || lv > 10))) bad('config.loadout.kitLevels', 'equipped kit IDs with level 1..10');
+  if(l.kitResonance!==undefined){
+    const q=l.kitResonance;
+    if(m.kind!=='endless'||!q||typeof q!=='object'||Array.isArray(q)||Object.entries(q).some(([id,v])=>!ids.includes(id)||!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!['factor','reductionCap'].includes(k))||!Number.isFinite(v.factor)||v.factor<1||v.factor>Number.MAX_SAFE_INTEGER||(v.reductionCap!==undefined&&(!id.startsWith('bhero:')||!Number.isFinite(v.reductionCap)||v.reductionCap<0||v.reductionCap>1))))
+      bad('config.loadout.kitResonance','equipped endless kit factors and optional leader reduction cap required');
+  }
   if (l.referenceTroops !== undefined && (!Number.isSafeInteger(l.referenceTroops) || l.referenceTroops < 1 || l.referenceTroops > sq.nMax)) bad('config.loadout.referenceTroops', 'positive reference troops within nMax');
   if (l.referenceTroops === undefined && ids.some(id => kitActions(kitForMode(defOf(content, id, id.split(':')[0]), l.kitMode)).some(usesReferenceTroops))) bad('config.loadout.referenceTroops', 'required by ratio troop grant');
   // §6.1 / V1-04: the activation window covers the longest allied reach so a dormant body never hides a hittable target.
@@ -293,6 +309,7 @@ function runtime(cfg, content, st0, l20, ports) {
     def: id => content.battle.require(nsOf(id), id).data,
     kit: id => kitForMode(content.battle.require(nsOf(id), id).data, cfg.loadout.kitMode),
     kitLevel: id => cfg.loadout.kitLevels?.[id] ?? 1,
+    kitResonance: id => cfg.loadout.kitResonance?.[id]?.factor ?? 1,
     newId: () => S.st.nextId++,
     link: (l2id, rec) => { S.st.registry[l2id] = rec; },
     drop: l2id => { S.l2.remove(l2id); tomb(l2id); },
@@ -330,6 +347,19 @@ function runtime(cfg, content, st0, l20, ports) {
   }
   const supportMultipliers = ['attack.mul','attack.speed','heal.mul','gain.mul','move.mul','facility.attack','kit.charge','kit.duration'];
   const supportAbsolute = ['heal.periodic','loss.reduce','loss.contact','gate.reduce'];
+  // Resonance scales the existing numeric contribution once. Multipliers
+  // grow their bonus above 1; reductions/rates grow their amount. IDs,
+  // riders, counts and field actions are not silently redefined.
+  const resonanceMultipliers = [...supportMultipliers,'support.amp','foe.move','boss.rate','facility.dur'];
+  const resonanceAbsolute = [...supportAbsolute,'gate.bonus','death.guard','loss.evade'];
+  function resonanceValue(inst,e,v){
+    if(!['kit','skill'].includes(inst.owner))return v;
+    const q=cfg.loadout.kitResonance?.[inst.src],point=e.kind;
+    if(!q||(!resonanceMultipliers.includes(point)&&!resonanceAbsolute.includes(point)))return v;
+    const origin=resonanceMultipliers.includes(point)?1:0, p=MOD_POINTS[point];
+    const max=q.reductionCap!==undefined&&['loss.reduce','loss.contact','gate.reduce','death.guard','loss.evade'].includes(point)?Math.max(v,Math.min(p.max,q.reductionCap)):p.max;
+    return Math.max(p.min,Math.min(max,origin+(v-origin)*q.factor));
+  }
   /** Contributions of a point in the fixed order: bmod declaration order, owner order, source id, then effect order. */
   function contributions(point) {
     modIndex();
@@ -343,9 +373,10 @@ function runtime(cfg, content, st0, l20, ports) {
     for (const {inst,e} of effects) {
       if (point === 'move.mul' && e.terrain !== undefined && BF.onPad(ctx) !== (e.terrain === 'pad')) continue;
       let v = e.kind === 'attack.rider' ? e.ids[inst.lv - 1] : e.kind === 'attack.profile' ? null : e.value[inst.lv - 1];
+      v=resonanceValue(inst,e,v);
       // Only original numeric support contributions are amplified, once. Never recurse or amplify the amplifier itself.
       if (['kit','skill'].includes(inst.owner) && inst.src.startsWith('bsupport:') && (supportMultipliers.includes(point) || supportAbsolute.includes(point))) {
-        const amp = finiteProduct((effectsByPoint.get('support.amp')??[]).filter(x=>x.inst.src!==inst.src&&['kit','skill'].includes(x.inst.owner)&&x.inst.src.startsWith('bsupport:')).map(x=>x.e.value[x.inst.lv-1]),4);
+        const amp = finiteProduct((effectsByPoint.get('support.amp')??[]).filter(x=>x.inst.src!==inst.src&&['kit','skill'].includes(x.inst.owner)&&x.inst.src.startsWith('bsupport:')).map(x=>resonanceValue(x.inst,x.e,x.e.value[x.inst.lv-1])),4);
         if (amp !== 1) { const origin = supportMultipliers.includes(point) ? 1 : 0; const p = MOD_POINTS[point]; v = Math.max(p.min, Math.min(p.max, origin + (v - origin) * amp)); }
       }
       out.push({ inst, e, v });
@@ -384,7 +415,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const m = modDef(a.mod);
       upsertMod(a.mod, 'skill', k.def, kitModLevel(a, ctx.kitLevel(k.def), m.maxLv), BA.kitDuration(a.duration ?? (d.duration || null) ?? m.duration ?? null, durationMul, 3600), m.uses ?? null);
       cues.push({ kind: 'modOn', mod: a.mod, owner: 'skill', src: k.def });
-    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, kitTroopGrant(a, ctx.kitLevel(k.def), cfg.loadout.referenceTroops), 'skill', sqDef, pipe());
+    } else if (a.kind === 'grantTroops') BS.applyGain(S.st.squad, Math.floor(kitTroopGrant(a, ctx.kitLevel(k.def), cfg.loadout.referenceTroops)*ctx.kitResonance(k.def)), 'skill', sqDef, pipe());
     else if (a.kind === 'fieldAction') {
       // The cast pre-check (fieldCheck) already admitted it; nothing changed between the check and here.
       const why = BF.fieldAction(ctx, a, false);
@@ -441,6 +472,23 @@ function runtime(cfg, content, st0, l20, ports) {
     }
     fault('barrier did not settle');
   }
+  function applyLossUnits(units) {
+    const st=S.st,sq=st.squad;
+    const before = new Map(sq.sp.map(x=>[x.order,x]));
+    const drop = (o,kind) => {
+      const x=before.get(o);
+      if(x) st.stats.activity.down[x.kind]=x.lv;
+      BA.dropSpecial(ctx,o);st.stats.activity.spLost++;
+      cues.push({kind,order:o});
+    };
+    for (const u of units) {
+      if (sq.wiped) break;
+      const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe(), cfg.initial?.lossMul ?? 1);
+      cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
+      for (const o of r.deaths) drop(o,'specialLost');
+    }
+    if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) drop(o,'specialLeft');
+  }
   function distribute(evs) {
     const st = S.st, body = st.forces.body, sq = st.squad;
     const abOf = new Map(), roles = [];
@@ -468,20 +516,7 @@ function runtime(cfg, content, st0, l20, ports) {
       else units.set(key, { unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
         x: S.l2.body(ev.src)?.x ?? sq.x });
     });
-    const before = new Map(sq.sp.map(x=>[x.order,x]));
-    const drop = (o,kind) => {
-      const x=before.get(o);
-      if(x) st.stats.activity.down[x.kind]=x.lv;
-      BA.dropSpecial(ctx,o);st.stats.activity.spLost++;
-      cues.push({kind,order:o});
-    };
-    for (const u of units.values()) {
-      if (sq.wiped) break;
-      const r = BS.applyLossUnit(sq, u, sqDef, st.rng.squad, pipe(), cfg.initial?.lossMul ?? 1);
-      cues.push({ kind: 'loss', amount: r.real, raw: u.amount, cause: u.cause, threat: u.threat, role: u.role, unit: u.unitKey, ...(r.revived ? { revived: r.revived } : {}) });
-      for (const o of r.deaths) drop(o,'specialLost');
-    }
-    if (!sq.wiped) for (const o of BS.escortCheck(sq, sqDef)) drop(o,'specialLeft');
+    applyLossUnits(units.values());
     evs.forEach((ev, i) => {
       const who = roles[i];
       if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef, pipe()); }
@@ -640,6 +675,13 @@ function runtime(cfg, content, st0, l20, ports) {
       if (sq.wiped) return;
       for (const p of contactEvents) { if (eventsThisTick >= EVENT_BUDGET) followups.push(p); else runEvent(p); }
     })) return end();
+    // Road-edge attrition is an authored mode rule, not a fake fixed-damage L2 body.
+    const edgeN=BS.stepEdgeLoss(sq,ctx.stage.edgeLoss);
+    if(edgeN){
+      applyLossUnits([{unitKey:'edge:'+st.clock.tick,amount:edgeN,cause:ctx.stage.edgeLoss.cause,
+        threat:'normal',role:'hazard:'+ctx.stage.edgeLoss.cause,contact:false,x:sq.x}]);
+      if(barrier())return end();
+    }
     BA.sync(ctx); // R9'
     // R6b allied: facilities -> skill -> targeted (C1 results re-filtered inside; refusals spend nothing).
     for (const r of [...BD.runFacilities(ctx, fq), ...BA.runAllied(ctx, aq)]) cues.push({ kind: 'allied', what: r.kind, ok: r.ok, reason: r.reason, ability: r.ability });
@@ -988,7 +1030,7 @@ function runtime(cfg, content, st0, l20, ports) {
     if (terminal) need(!st.deferred.length && !st.pendingFacts.length && !st.mode.offer, 'clock.phase', 'terminal keeps no deferred/pending/offer');
     // squad (BS)
     int(sq.n, 0, sqDef.nMax, 'squad.n'); int(sq.peak, Math.max(sq.n, sqDef.start), sqDef.nMax, 'squad.peak'); int(sq.shapeN, 1, sqDef.nMax, 'squad.shapeN');
-    int(sq.pool, 0, sq.ledger.lost, 'squad.pool'); unit(sq.lossFrac, 'squad.lossFrac'); unit(sq.healAcc, 'squad.healAcc'); unit(sq.evadeAcc, 'squad.evadeAcc');
+    int(sq.pool, 0, sq.ledger.lost, 'squad.pool'); unit(sq.lossFrac, 'squad.lossFrac'); if(sq.edgeLossCarry!==undefined)unit(sq.edgeLossCarry,'squad.edgeLossCarry'); unit(sq.healAcc, 'squad.healAcc'); unit(sq.evadeAcc, 'squad.evadeAcc');
     int(sq.reviveTick, -1, c.tick, 'squad.reviveTick');
     int(sq.segmentStart,1,sq.peak,'squad.segmentStart');int(sq.segmentPeak,Math.max(sq.segmentStart,sq.n),sq.peak,'squad.segmentPeak');
     if(st.field.stage===null)need(sq.segmentStart===sqDef.start&&sq.segmentPeak===sq.peak,'squad.segmentStart','initial segment references');

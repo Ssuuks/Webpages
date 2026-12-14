@@ -8,6 +8,8 @@ const deepFreeze = v => { if (v && typeof v === 'object' && !Object.isFrozen(v))
 
 // Only visible enemy floor fire; generic fixed effects keep their own presentation.
 const floorFire = new Set(['l2ability:c-fire-trail', 'l2ability:c-fire-death']);
+// Enemy point attacks and death pools have the same fixed L2 judgment coordinates.
+const hostileAreas = new Set(['l2ability:c-spit','l2ability:c-cannon','l2ability:c-toxic-pool']);
 const len = q => (q ? q.value : undefined);
 /** A telegraph draws the judgement shape of the ability it will fire (same data the resolution reads, CD-E03 §6.10).
  *  Boss strike/charge: shape at the fixed point from the fixed origin (ox/oz). Summon: a marker only (no damage shape). */
@@ -81,7 +83,8 @@ export function buildView(st, l2, content, start) {
     contactAreas: [...st.field.zones.map(z=>({kind:'zone',x0:z.x0,x1:z.x1,z0:z.z0,z1:z.z1})),
       ...(be?.alive&&def(b.def).clash!==undefined?[{kind:'clash',x0:-ROAD,x1:ROAD,z0:sq.z+SQUAD_DEPTH*radiusOf(sq.n)+(def(b.def).phases[b.phase-1]?.depth??def(b.def).depth)*0.6,z1:sq.z+SQUAD_DEPTH*radiusOf(sq.n)+(def(b.def).phases[b.phase-1]?.depth??def(b.def).depth)*0.6}]:[])],
     telegraphs: [...(b ? b.tele.map(t => telegraphShape(content, t)) : []), ...fieldTelegraphs(st, def).map(t => telegraphShape(content, t)),
-      ...l2.fixedAreas(floorFire).map(t => telegraphShape(content, {...t, source:'hazard', kind:'floorFire'}))],
+      ...l2.fixedAreas(floorFire).map(t => telegraphShape(content, {...t, source:'hazard', kind:'floorFire'})),
+      ...l2.fixedAreas(hostileAreas).map(t => telegraphShape(content, {...t, source:'foe', kind:'strike'}))],
     facilities: st.raidFac.list.map((f, index) => ({ index, def: f.def, x: f.x, z: f.z, state: f.state, dur: f.dur, durMax:f.durMax,level:f.lv,contribution:{damage:f.c.damage,absorbed:f.c.absorbed,returned:f.c.healed,activations:f.c.acts} })),
     gates: st.field.gates.map(g => ({ id: g.id, row: g.row, cell: g.cell, value: g.v })),
     // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).

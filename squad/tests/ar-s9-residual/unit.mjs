@@ -2,8 +2,8 @@
 // These tests exercise the active BR and owner reducers; view projection is not canvas acceptance.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless} from '../../assets/core.js';
-import {biomeOf} from '../../assets/roster.js';
+import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless,bossPatsAt} from '../../assets/core.js';
+import {biomeOf,BUILD,MUTATIONS} from '../../assets/roster.js';
 import {createProductBattleContent,productRequiredAhead} from '../../assets/battle/product.js';
 import {createCampaignSession,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {newCampaignDisplay,syncCampaignView,campaignBotInput} from '../../assets/battle/campaign-view.js';
@@ -255,4 +255,159 @@ test('F31-05 real boss HP and warning projection agree with BR through arena ent
     if(p.boss){boss=true;assert.equal(s.boss.hp,p.boss.hp);assert.equal(s.boss.max,p.boss.maxHp);assert.deepEqual(s.newTelegraphs,p.telegraphs);if(p.telegraphs.length){warning=true;break;}}
   }
   assert.ok(boss);assert.ok(warning,'actual boss warning witness required');
+});
+
+
+test('B1-R F05-02/13: fixed enemy warning, hit vs dodge and checkpoint continuity',()=>{
+  for(const key of ['spit','cannon']){
+    const go=away=>{
+      const b=battle({foes:[foe(key,12,{hp:100000})]});
+      let warning=null, before=null, saved=null, losses=0, end=Infinity;
+      for(let i=0;i<360&&i<=end;i++){
+        b.step({tx:away&&warning?4.4:0});
+        if(saved){saved.step({tx:away&&before?4.4:0});assert.deepEqual(saved.checkpoint(),b.checkpoint());}
+        if(!warning){
+          const t=b.view().telegraphs.find(t=>t.source==='foe'&&t.kind==='strike');
+          if(t){warning=t;before=t;end=i+Math.ceil((t.judgeAt-b.view().t)*60)+2;
+            assert.ok(t.judgeAt>b.view().t);assert.equal(t.shape,'circle');assert.ok(t.radius>0);
+            saved=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+            assert.deepEqual(saved.view().telegraphs,b.view().telegraphs);}
+        }
+        if(warning)losses+=b.cues().filter(c=>c.kind==='loss'&&c.cause===key).length;
+      }
+      assert.ok(warning,key+' missing warning');return losses;
+    };
+    assert.ok(go(false)>0,key+' should hit');assert.equal(go(true),0,key+' should miss after dodge');
+  }
+});
+test('B1-R F04-20/21 and F05-10/27: mine dodge, lateral wind, thief gate drain, runner speed',()=>{
+  const mine=away=>{const b=battle({props:[prop('mine',1)]});let warned=false;
+    const c=run(b,180,()=>({tx:away&&warned?4.4:0}),x=>{warned||=x.view().telegraphs.some(t=>t.source==='hazard');});
+    assert.ok(warned);return has(c,'loss',x=>x.cause==='mine');};
+  assert.equal(mine(false),true);assert.equal(mine(true),false);
+  const calm=battle(),wind=battle({winds:[{z0:-1,z1:8,vx:2}]});
+  run(calm,30,{});run(wind,30,{});assert.ok(wind.view().squad.x>calm.view().squad.x+0.5);
+  const gate={z:6,cells:[{op:'add',value:20,x0:-5,x1:5}]};
+  const t=battle({speed:2,rows:[gate],foes:[foe('thief',6,{hp:100000})]});
+  run(t,60);assert.ok(t.view().drain['0:0']>0);
+  const copy=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(t.checkpoint()))});
+  const tc=run(t,150);run(copy,150);assert.deepEqual(copy.checkpoint(),t.checkpoint());
+  assert.ok(has(tc,'gate'));assert.ok(t.facts().n<220);
+  const b=battle({foes:[foe('grunt',30,{x:-3,hp:100000}),foe('runner',30,{x:3,hp:100000})]});
+  run(b,60);const g=b.view().foes.find(x=>x.def==='bfoe:grunt'),r=b.view().foes.find(x=>x.def==='bfoe:runner');
+  assert.ok(g&&r&&r.z<g.z&&r.speed>g.speed);
+});
+test('B1-R F05-03: death pool has fixed actual area, periodic damage and safe outside',()=>{
+  const go=speed=>{
+    const b=battle({speed,foes:[foe('toxic',4,{hp:1,speed:0})]},{attackMul:100});
+    let area=null;
+    const c=run(b,240,{tx:0},x=>{area??=x.view().telegraphs.find(t=>t.source==='foe'&&t.kind==='strike');});
+    assert.ok(has(c,'kill'));assert.ok(area&&area.shape==='circle'&&area.radius===1.5);
+    return c.filter(x=>x.kind==='loss'&&x.cause==='toxin'&&x.amount>0).length;
+  };
+  assert.equal(go(0),0);assert.ok(go(2)>0);
+});
+for(const [biome,roles] of [['desert',['slam','line']],['city',['drumroll']],['lava',['firespray']],['park',['charge']]])test('B1-R F05-15/19/21/22/24: '+biome+' actual boss pattern warning and execution',()=>{
+  const b=battle();ok(b.command({kind:'enterArena',boss:'bboss:'+biome,x:0,dz:30,speed:0.01,hp:100000}));
+  const keys=C.battle.require('bboss','bboss:'+biome).data.patterns.map(p=>p.role);
+  const tele=new Set(),done=new Set();
+  for(let i=0;i<2400&&!b.result()&&!roles.every(r=>done.has(r));i++){
+    b.step({tx:0});for(const t of b.state().foes.boss?.tele??[])tele.add(keys[t.pat]);
+    for(const c of b.cues())if(c.kind==='pattern'&&c.ok)done.add(keys[c.pat]);
+  }
+  for(const r of roles){assert.ok(tele.has(r),biome+' warning '+r);assert.ok(done.has(r),biome+' resolve '+r);}
+  const copy=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  run(b,30);run(copy,30);assert.deepEqual(copy.checkpoint(),b.checkpoint());
+});
+
+test('B1-R F04-24: G02 edge fog actual loss, protected middle/maze, tier growth and JSON resume',()=>{
+  const launch=(mut,maze=false)=>{
+    const screen=newEndless({seed:151,start:200,build:2,unl:3});
+    screen.speed=0;screen.arenaZ=120;screen.endless.mut=mut;
+    for(const key of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[key]=[];
+    if(maze)screen.lanes=[{z0:0,z1:10,open:[[0,0,10],[1,0,10]]}];
+    return makeEndlessProduct({content:C,screen,runId:'b1-r-fog'});
+  };
+  const no=launch([]),a=launch(['fog']),b=launch(['fog','fog']),safe=launch(['fog','fog']),maze=launch(['fog','fog'],true);
+  for(let i=0;i<120;i++)for(const p of [no,a,b,safe,maze])p.step({tx:p===safe?0:4.4});
+  const saved=makeEndlessProduct({content:C,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+  for(let i=0;i<120;i++){
+    for(const p of [no,a,b,safe,maze,saved])p.step({tx:p===safe?0:4.4});
+  }
+  assert.equal(no.view().losses.fog??0,0);assert.equal(safe.view().losses.fog??0,0);
+  assert.equal(maze.view().losses.fog??0,0);
+  assert.ok(a.view().losses.fog>0);assert.ok(b.view().losses.fog>a.view().losses.fog);
+  assert.equal(b.view().n,200-b.view().losses.fog);assert.deepEqual(saved.checkpoint(),b.checkpoint());
+  const ward=lv=>{const q=battle({edgeLoss:{cause:'fog',outside:2.6,rates:[0,0.055],ward:{kind:'bspecial:medic',lv:5},exclude:[]}}, {}, ['bspecial:medic']);
+    for(let i=1;i<lv;i++)ok(q.command({kind:'addSpecial',special:'bspecial:medic'}));
+    run(q,240,{tx:4.4});return q.view().losses.fog??0;};
+  assert.ok(ward(1)>0);assert.equal(ward(5),0);
+});
+
+test('B1-R F05-08/17: production leap landing is fixed and real boss enters enrage phase',()=>{
+  const go=away=>{
+    const b=battle({foes:[foe('leap',6,{hp:100000})]});
+    let tele=false;
+    const c=run(b,95,()=>({tx:away&&tele?4.4:0}),x=>{tele||=x.view().telegraphs.some(t=>t.kind==='leap');});
+    assert.ok(tele);assert.ok(c.filter(x=>x.kind==='foeAct'&&x.act==='leap'&&x.ok).length>=2);
+    return c.filter(x=>x.kind==='loss'&&x.cause==='leap'&&x.amount>0).length;
+  };
+  assert.ok(go(false)>0);assert.equal(go(true),0);
+  const b=battle({}, {attackMul:1});
+  ok(b.command({kind:'enterArena',boss:'bboss:snow',x:0,dz:10,speed:0.01,hp:200}));
+  let changed=false;
+  for(let i=0;i<1800&&!changed&&!b.result();i++){
+    b.step({tx:0});changed=b.cues().some(c=>c.kind==='bossPhase'&&c.phase===1);
+  }
+  assert.ok(changed);assert.equal(b.view().boss.phase,1);assert.ok(b.view().boss.hp<b.view().boss.maxHp*0.5);
+});
+
+/* Characterizations are executed discrepancy witnesses, NOT parity passes.
+ * Change these to positive regressions when the governing pattern contract
+ * is reconciled with the regional boss catalog. */
+test('B1-R F05-25 CHARACTERIZATION: actual king and elite enter identical regional slots and only one HP phase',()=>{
+ const launch=L=>{
+   const lv=prepareLevel(L,2);
+   const p=createCampaignSession({content:C,runId:'s9-king-'+L,level:{...lv,speed:2,arenaZ:1,rows:[],foes:[],props:[],
+     saws:[],lanes:[],pads:[],zones:[],fires:[],rocks:[],mines:[],winds:[],bossHp:200},biome:biomeOf(L).id,bossGap:10,start:200});
+   const phases=[],slots=[];
+   let reached=false;
+   for(let i=0;i<2400&&!p.result();i++){
+     p.step({tx:0});
+     const b=p.checkpoint().battle.foes.boss;
+     if(b&&!reached){reached=true;slots.push(Object.keys(b.slots).sort());}
+     for(const c of p.cues())if(c.kind==='bossPhase'){phases.push(c.phase);slots.push(Object.keys(b.slots).sort());}
+   }
+   assert.ok(reached);assert.equal(p.result()?.outcome,'won');
+   return {grade:p.checkpoint().battle.config.mode.grade,phases,slots};
+ };
+ const e=launch(5),k=launch(10);
+ assert.equal(e.grade,'elite');assert.equal(k.grade,'king');
+ assert.deepEqual(BUILD.bossPat.phase,[.75,.5,.25]);
+ assert.deepEqual(e.phases,[1]);assert.deepEqual(k.phases,[1]);
+ assert.deepEqual(k.slots,e.slots);assert.deepEqual(k.slots[0],k.slots[1]);
+ console.log('F05-25 observed king vs elite',JSON.stringify({e,k,oracle:BUILD.bossPat.phase}));
+});
+test('B1-R F11-06 CHARACTERIZATION: G02 rage 0/1/2 supply and actual boss execution are identical',()=>{
+ const launch=lv=>{
+   const screen=newEndless({seed:151,start:200,build:2,unl:3});
+   screen.speed=2;screen.arenaZ=1;screen.bossHp=100000;screen.params={...screen.params,bossWalk:.01};
+   for(const key of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[key]=[];
+   screen.endless.mut=Array(lv).fill('rage');
+   const expected=bossPatsAt(screen,1).map(x=>x.k);
+   const p=makeEndlessProduct({content:C,screen,runId:'s9-rage-compare'});
+   return {p,expected};
+ };
+ const a=[0,1,2].map(launch),observed=a.map(()=>new Set());
+ for(let i=0;i<900;i++)for(const [j,{p}] of a.entries()){
+   p.step({tx:0});
+   for(const t of p.view().telegraphs)if(t.source==='boss')observed[j].add(t.role??t.kind);
+ }
+ assert.deepEqual(a.map(x=>x.expected.length),[1,1+MUTATIONS.rage.more[0],1+MUTATIONS.rage.more[1]]);
+ const cp=a.map(x=>x.p.checkpoint().battle);
+ assert.ok(cp[0].foes.boss);
+ assert.ok(observed[0].size>0,'actual boss warning');
+ assert.deepEqual(cp[1],cp[0]);assert.deepEqual(cp[2],cp[0]);
+ assert.deepEqual([...observed[1]],[...observed[0]]);assert.deepEqual([...observed[2]],[...observed[0]]);
+ console.log('F11-06 observed rage',JSON.stringify({legacy:a.map(x=>x.expected),actual:Object.keys(cp[0].foes.boss.slots),warnings:observed.map(x=>[...x])}));
 });

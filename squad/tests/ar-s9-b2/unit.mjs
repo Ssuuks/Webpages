@@ -330,24 +330,43 @@ test('B2 F25-02: research launch effects, first offer and real BR crate gain wit
  assert.equal(a.view().n,220);assert.equal(b.view().n,224);
  assert.deepEqual(c.checkpoint(),b.checkpoint());
 });
-test('B2 F17-08 characterization: permanent resonance reaches G02 but not the BR loadout (known gap; not feature acceptance)',async()=>{
+test('B1-R F17-08: endless permanent resonance changes actual hero damage and support recovery, with JSON resume',async()=>{
  const content=await createProductBattleContent();
  const f=rosterFacts({maxLevel:61,endedCycles:2,cycle2MaxLevel:61,stars:180});
  const w=rich(),s=structuredClone(ok(reduceRoster(catalog,createRoster(),f,{type:'join-progress',autoLead:true},port(w))).roster);
  s.deck.support=['mate:bori'];s.members['mate:mungchi'].star=5;s.members['mate:bori'].star=5;
  s.members['mate:mungchi'].level=5;
- const boosted=structuredClone(s);boosted.members['mate:mungchi'].resonance=5;boosted.members['mate:bori'].resonance=5;
- const launch=state=>{
+ const launch=(lead,sup)=>{
+   const state=structuredClone(s);state.members['mate:mungchi'].resonance=lead;state.members['mate:bori'].resonance=sup;
    const loadout=projectLoadout(catalog,state,f,{mode:'endless'});
    const screen=newEndless(endlessOptionsFromRoster(loadout,{seed:151,unl:3,start:200}));
-   screen.hero.charge=1;
+   screen.hero.charge=1;screen.speed=0;screen.arenaZ=120;
+   for(const key of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[key]=[];
+   screen.foes=[{id:880,kind:'grunt',x:0,z:3,hp:100000,spd:0}];
+   screen.flames=[{road:true,x:0,z:1,w:4,len:6}];
    return makeEndlessProduct({content,screen,runId:'b2-resonance-compare'});
  };
- const a=launch(s),b=launch(boosted);
+ const a=launch(0,0),h=launch(5,0),u=launch(0,5),b=launch(5,5);
  assert.deepEqual(b.checkpoint().mode.coinSupport.resonance,{mungchi:5,bori:5});
- assert.deepEqual(a.checkpoint().battle,b.checkpoint().battle);
- for(let i=0;i<240;i++){a.step({tx:0,skill:i===0});b.step({tx:0,skill:i===0});}
- assert.deepEqual(a.checkpoint().battle,b.checkpoint().battle);
+ assert.deepEqual(b.checkpoint().battle.config.loadout.kitResonance,{
+   'bhero:mungchi':{factor:1.5,reductionCap:0.9},'bsupport:bori':{factor:1.5}});
+ assert.equal(a.checkpoint().battle.config.loadout.kitResonance,undefined);
+ assert.ok(Math.abs(h.checkpoint().battle.forces.hero.atk/a.checkpoint().battle.forces.hero.atk-1.5)<1e-9);
+ for(let i=0;i<240;i++)for(const p of [a,h,u,b])p.step({tx:0,skill:i===0});
+ const resumed=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+ const damage=p=>Object.values(p.checkpoint().battle.stats.damage['hero:뭉치']??{}).reduce((x,y)=>x+y,0);
+ assert.ok(damage(a)>0,'hero actual damage');
+ assert.ok(damage(h)>damage(a),'hero resonance damage: '+damage(a)+' -> '+damage(h));
+ assert.equal(a.view().hero.uses,1);assert.equal(h.view().hero.uses,1);
+ for(let i=240;i<600;i++)for(const p of [a,h,u,b,resumed])p.step({tx:0});
+ assert.ok(a.view().losses.fire>0,'actual recoverable hazard loss');
+ assert.ok(a.view().ledger.healed>0);
+ assert.ok(u.view().ledger.healed>a.view().ledger.healed,'support recovery: '+a.view().ledger.healed+' -> '+u.view().ledger.healed);
+ assert.equal(u.view().ledger.lost,a.view().ledger.lost);
+ assert.deepEqual(b.checkpoint(),resumed.checkpoint());
+ const bad=structuredClone(b.checkpoint());delete bad.battle.config.loadout.kitResonance;
+ assert.throws(()=>makeEndlessProduct({content,checkpoint:bad}));
+ console.log('F17-08 actual hero damage',damage(a),damage(h),'support healed',a.view().ledger.healed,u.view().ledger.healed);
 });
 test('B2 F37-03: real guidance policies and observed/estimated boundaries',()=>{
  const level=prepareLevel(30),data={maxL:30,upg:{start:0,fire:0}};
@@ -407,4 +426,89 @@ test('B2 post-377 F25-02: actual lab trap modifier reduces all four hazard losse
    assert.ok(Math.abs(protectedN-bare*0.8)<=1.1,cause+': '+bare+' -> '+protectedN);
    assert.deepEqual(b.checkpoint(),c.checkpoint());
  }
+});
+
+test('B1-R F17-08: all nine selectable leaders gain actual basic damage through M02 to G02/BR',async()=>{
+ const content=await createProductBattleContent();
+ const f=rosterFacts({maxLevel:61,endedCycles:2,cycle2MaxLevel:61,stars:360,perfectCycle:true});
+ const base=structuredClone(ok(reduceRoster(catalog,createRoster(),f,{type:'join-progress',autoLead:true},port(rich()))).roster);
+ const actual=[];
+ for(const id of Object.keys(base.members)){
+   const launch=res=>{
+     const s=structuredClone(base);
+     s.deck={lead:id,support:[]};Object.assign(s.members[id],{level:5,star:5,resonance:res});
+     const screen=newEndless(endlessOptionsFromRoster(projectLoadout(catalog,s,f,{mode:'endless'}),{seed:151,unl:3,start:200}));
+     screen.hero.charge=0;screen.speed=0;screen.arenaZ=120;
+     for(const key of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[key]=[];
+     screen.foes=[{id:880,kind:'grunt',x:0,z:2.8,hp:100000,spd:0}];
+     return makeEndlessProduct({content,screen,runId:'s9-res-all-'+id});
+   };
+   const a=launch(0),b=launch(5);
+   for(let i=0;i<240;i++){a.step({tx:0});b.step({tx:0});}
+   const damage=p=>Object.entries(p.checkpoint().battle.stats.damage).filter(([k])=>k.startsWith('hero:')).flatMap(([,v])=>Object.values(v)).reduce((x,y)=>x+y,0);
+   const lo=damage(a),hi=damage(b);
+   assert.ok(lo>0&&hi>lo,id+': '+lo+' -> '+hi);
+   assert.equal(a.view().hero.uses,0);assert.equal(b.view().hero.uses,0);
+   const resumed=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+   for(let i=0;i<60;i++){b.step({tx:0});resumed.step({tx:0});}
+   assert.deepEqual(b.checkpoint(),resumed.checkpoint());
+   actual.push([id,lo,hi]);
+ }
+ assert.equal(actual.length,9);
+ console.log('F17-08 actual leader damage',JSON.stringify(actual));
+});
+test('B1-R F17-08 CHARACTERIZATION: two registered BR leaders are absent from M02 and legacy G02 admission',async()=>{
+ const content=await createProductBattleContent();
+ const f=rosterFacts({maxLevel:61,endedCycles:2,cycle2MaxLevel:61,stars:360,perfectCycle:true});
+ const base=ok(reduceRoster(catalog,createRoster(),f,{type:'join-progress',autoLead:true},port(rich()))).roster;
+ for(const id of ['eutteum','click']){
+   assert.ok(content.battle.get('bhero','bhero:'+id),'registered battle leader');
+   assert.equal(catalog.get('mate','mate:'+id),undefined);
+   assert.ok(!Object.hasOwn(base.members,'mate:'+id));
+   const s=newEndless({seed:151,unl:3,start:200,build:2,hero:{id,lv:5},pets:[{id,lv:10}],res:{[id]:5}});
+   assert.equal(s.hero,null);assert.equal(s.pet,undefined);
+   const p=makeEndlessProduct({content,screen:s,runId:'s9-roster-missing-'+id});
+   assert.equal(p.view().hero,null);
+   assert.deepEqual(p.checkpoint().battle.config.loadout.supports,[]);
+ }
+ console.log('F17-08 roster missing registered eutteum and click',Object.keys(base.members));
+});
+
+test('B1-R F17-08: remaining selectable numeric supports change their actual product effects',async()=>{
+ const content=await createProductBattleContent();
+ const f=rosterFacts({maxLevel:61,endedCycles:2,cycle2MaxLevel:61,stars:360,perfectCycle:true});
+ const base=structuredClone(ok(reduceRoster(catalog,createRoster(),f,{type:'join-progress',autoLead:true},port(rich()))).roster);
+ const data=[];
+ const launch=(key,res,scene,lead='mungchi',other=[])=>{
+   const s=structuredClone(base);
+   s.ownedSlots=3;
+   s.deck={lead:'mate:'+lead,support:[key,...other].map(k=>'mate:'+k)};
+   for(const id of [s.deck.lead,...s.deck.support])Object.assign(s.members[id],{level:5,star:5,resonance:id==='mate:'+key?res:0});
+   const screen=newEndless(endlessOptionsFromRoster(projectLoadout(catalog,s,f,{mode:'endless'}),{seed:151,unl:3,start:200}));
+   screen.hero.charge=0;screen.speed=0;screen.arenaZ=120;
+   for(const key of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[key]=[];
+   scene(screen);
+   return makeEndlessProduct({content,screen,runId:'s9-support-'+key});
+ };
+ const measure=(key,scene,metric,{lead='mungchi',other=[],ticks=240,skill=false,lower=false}={})=>{
+   const a=launch(key,0,scene,lead,other),b=launch(key,5,scene,lead,other);
+   for(let i=0;i<ticks;i++)for(const p of [a,b])p.step({tx:0,skill:skill&&i===0});
+   const x=metric(a),y=metric(b);
+   assert.ok(lower?y<x:y>x,key+': '+x+' -> '+y);
+   const resumed=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+   for(let i=0;i<60;i++){b.step({tx:0});resumed.step({tx:0});}
+   assert.deepEqual(b.checkpoint(),resumed.checkpoint());
+   data.push([key,x,y]);
+ };
+ const target=s=>{s.foes=[{id:890,kind:'grunt',x:0,z:2.8,hp:100000,spd:0}];};
+ const damage=(p,prefix)=>Object.entries(p.checkpoint().battle.stats.damage).filter(([k])=>k.startsWith(prefix)).flatMap(([,v])=>Object.values(v)).reduce((x,y)=>x+y,0);
+ measure('mungchi',s=>{s.speed=2;s.rows=[{z:1,cells:[{x0:-5,x1:5,op:'add',v:40}]}];},p=>p.view().n,{lead:'fox',ticks:90});
+ measure('fox',target,p=>damage(p,'hero:'));
+ measure('penguin',()=>{},p=>p.view().hero.charge,{ticks:120});
+ measure('cat',target,p=>damage(p,'hero:'),{other:['fox']});
+ measure('sprite',s=>{s.flames=[{road:true,x:0,z:1,w:4,len:6}];},p=>p.view().ledger.lost,{ticks:600,lower:true});
+ measure('newt',s=>{s.hero.charge=1;},p=>p.view().hero.act,{skill:true,ticks:2});
+ measure('puppy',s=>{s.props=[{id:890,kind:'crate',x0:-1,x1:1,z:3,hp:1,reward:{type:'men',v:80}}];},p=>p.view().ledger.gained,{ticks:240});
+ measure('nabi',s=>{s.props=[{id:890,kind:'cage',x0:-1,x1:1,z:3,hp:1,reward:{type:'unit',k:'sniper'}}];s.foes=[{id:891,kind:'grunt',x:0,z:10,hp:100000,spd:0}];},p=>damage(p,'special:'),{ticks:600});
+ console.log('F17-08 actual numeric supports',JSON.stringify(data));
 });

@@ -1,0 +1,157 @@
+// Actual cross-build P01 envelopes, not current snapshots with forged version numbers.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {SOURCE} from './generate-v1.mjs';
+import {boot,createMemoryAdapter} from '../ar-a01/fixtures.mjs';
+import {usableSavedRun} from '../../assets/app/product.js';
+import {ENDLESS_SESSION_VERSION,acceptsEndlessCheckpoint} from '../../assets/battle/endless-session.js';
+import {createProductBattleContent} from '../../assets/battle/product.js';
+import {makeEndlessProduct} from '../../assets/battle/endless-product.js';
+import {restoreCampaignSession} from '../../assets/battle/campaign-session.js';
+import {newEndless,SIM} from '../../assets/core.js';
+import {appCatalog} from '../../assets/app/catalog.js';
+import {WALLET_IDS as W} from '../../assets/catalog/wallet-data.js';
+import {walletBalance} from '../../assets/domain/wallet.js';
+const fixture=new URL('./v1-saves.json.gz.b64',import.meta.url);
+// Frozen from exact-head CI 49191365018 using generate-v1.mjs against SOURCE.
+// No old git object or network is needed for ordinary regression runs.
+const old=JSON.parse(gunzipSync(Buffer.from(readFileSync(fixture,'utf8').trim(),'base64')).toString());
+assert.equal(old.source,SOURCE);
+assert.equal(old.sim,SIM);
+const content=await createProductBattleContent();
+const usable=a=>usableSavedRun(a,{sim:SIM,endlessVersion:ENDLESS_SESSION_VERSION,acceptsEndlessCheckpoint});
+const ok=r=>assert.equal(r.ok,true,JSON.stringify(r));
+for(const name of ['resonance','fog'])test('S9-B1-R old real '+name+' save: same explicit restart, atomic clear, no permanent settlement or second debit',async()=>{
+ let fault=null;
+ const adapter=createMemoryAdapter({fault:()=>{const x=fault;fault=null;return x;}});
+ adapter.raw(()=>structuredClone(old.cases[name]));
+ const app=await boot({adapter});
+ assert.equal(app.status,'ready');
+ const active=structuredClone(app.active()),before=structuredClone(app.game());
+ assert.equal(active.payload.state.v,1);
+ assert.equal(active.payload.state.battle.v,6);
+ assert.equal(active.payload.state.battle.clock.tick,120);
+ assert.equal(walletBalance(appCatalog,before.wallet,W.coins),700);
+ assert.equal(walletBalance(appCatalog,before.wallet,W.relicTicket),0);
+ if(name==='resonance')assert.deepEqual(active.payload.state.mode.coinSupport.resonance,{mungchi:5,bori:5});
+ else assert.deepEqual(active.payload.state.mode.policy.endless.mut,['fog','fog']);
+ // Product title admission rejects before attempting restore; lower boundary independently rejects.
+ assert.equal(usable(active),null);
+ assert.throws(()=>makeEndlessProduct({content,checkpoint:active.payload.state}),/Invalid endless active run/);
+ const cmd={type:'run.discard',runId:active.runId,source:active.source,cmdId:'reset-'+name};
+ fault='QuotaExceededError';
+ const rejected=await app.dispatch(cmd);
+ assert.equal(rejected.ok,false);
+ assert.deepEqual(app.active(),active);
+ assert.deepEqual(app.game(),before);
+ ok(await app.dispatch(cmd));
+ assert.equal(app.active(),null);
+ assert.deepEqual(app.game(),before);
+ const reopened=await boot({adapter});
+ assert.equal(reopened.active(),null);
+ assert.deepEqual(reopened.game(),before);
+ assert.equal((await reopened.dispatch(cmd)).duplicate,true);
+ assert.deepEqual(reopened.game(),before);
+ // A new explicit launch has the corrected version and can be saved/restored.
+ const runId='fresh-'+name;
+ const screen=newEndless({seed:151,start:200,build:2,unl:3,...(name==='resonance'?{hero:{id:'mungchi',lv:5},pets:[{id:'bori',lv:5}],res:{mungchi:5,bori:5}}:{})});
+ screen.speed=0;screen.arenaZ=120;
+ for(const k of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[k]=[];
+ if(name==='fog')screen.endless.mut=['fog','fog'];
+ const p=makeEndlessProduct({content,screen,runId});
+ const live=()=>{const state=p.checkpoint();return {kind:'battle',runId,source:'endless',payload:{v:3,sim:SIM,mode:'endless',id:runId,state},rng:state.battle.rng};};
+ ok(await reopened.dispatch({type:'run.launch',runId,source:'endless',mode:'endless',active:live()}));
+ for(let i=0;i<120;i++)p.step({tx:name==='fog'?4.4:0});
+ ok(await reopened.checkpoint(live()));
+ const reopened2=await boot({adapter});
+ const accepted=usable(reopened2.active());assert.ok(accepted);assert.equal(accepted.state.v,2);
+ const resumed=makeEndlessProduct({content,checkpoint:JSON.parse(JSON.stringify(accepted.state))});
+ if(name==='fog')assert.ok(p.view().n<200);
+ else assert.equal(accepted.state.battle.config.loadout.kitResonance['bhero:mungchi'].factor,1.5);
+ for(let i=0;i<120;i++){p.step({tx:name==='fog'?4.4:0});resumed.step({tx:name==='fog'?4.4:0});}
+ assert.deepEqual(p.checkpoint(),resumed.checkpoint());
+ assert.equal(walletBalance(appCatalog,reopened2.game().wallet,W.coins),700);
+ assert.equal(walletBalance(appCatalog,reopened2.game().wallet,W.relicTicket),0);
+});
+test('S9-B1-R old real campaign checkpoint stays usable; pending settlement is not an incompatible battle',async()=>{
+ const adapter=createMemoryAdapter();
+ adapter.raw(()=>structuredClone(old.cases.campaign));
+ const app=await boot({adapter});
+ assert.equal(app.status,'ready');
+ const active=app.active(),record=usable(active);
+ assert.ok(record);
+ const a=restoreCampaignSession({content,checkpoint:record.state});
+ const b=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(a.checkpoint()))});
+ for(let i=0;i<90;i++){a.step({tx:0});b.step({tx:0});}
+ assert.deepEqual(a.checkpoint(),b.checkpoint());
+ assert.equal(usable({...active,kind:'pending-settlement'}),null);
+ assert.deepEqual(app.active(),active);
+});
+
+const terminalFixture=new URL('./v1-terminal.json.gz.b64',import.meta.url);
+// Frozen from the original #366 source, including the pre-fix result facts.
+const terminal=JSON.parse(gunzipSync(Buffer.from(readFileSync(terminalFixture,'utf8').trim(),'base64')).toString());
+assert.equal(terminal.source,SOURCE);
+test('S9-B1-R old completed 75-coin run: result-only admission, exact old facts and exactly-once settlement',async()=>{
+ const adapter=createMemoryAdapter();
+ adapter.raw(()=>structuredClone(terminal.envelope));
+ const app=await boot({adapter});
+ assert.equal(app.status,'ready');
+ const active=structuredClone(app.active()),record=usable(active);
+ assert.ok(record,'completed old run must stay visible');
+ assert.equal(record.state.v,1);assert.equal(record.state.battle.clock.phase,'lost');
+ assert.equal(record.state.battle.config.loadout.kitResonance,undefined);
+ assert.deepEqual(record.state.mode.coinSupport.resonance,{mungchi:5,bori:5});
+ const p=makeEndlessProduct({content,checkpoint:record.state,runId:record.id});
+ assert.deepEqual(p.settlementFacts(),terminal.expected.facts);
+ assert.deepEqual(p.result(),terminal.expected.result);
+ const before=p.checkpoint();
+ for(let i=0;i<60;i++)p.step({tx:4.4,skill:true});
+ assert.equal(p.abort(),false);assert.equal(p.choose(0),false);assert.equal(p.reroll(),false);
+ assert.deepEqual(p.checkpoint(),before);assert.equal(before.v,1);
+ assert.equal(p.settlementFacts().crateCoins,75);
+ const facts=p.settlementFacts();
+ const a=facts.stats.activity;
+ const ctx={coinPct:0,settlementSeconds:p.screen.t,bld:true,petOpen:true,activity:{spGot:a.spGot??0,heroUses:a.heroUses??0,spUp:a.spUp??0,flips:a.flips??0}};
+ const cmd={runId:active.runId,source:'endless',payload:{type:'endless',facts,ctx,result:p.result()}};
+ const coins=app=>walletBalance(appCatalog,app.game().wallet,W.coins);
+ assert.equal(coins(app),700);
+ const orig=adapter.compareAndSwap;
+ let calls=0;
+ adapter.compareAndSwap=async(...args)=>{if(++calls===2)throw new DOMException('q','QuotaExceededError');return orig(...args);};
+ const failed=await app.settle(cmd);
+ assert.equal(failed.ok,false);assert.equal(failed.pending,true);
+ assert.equal(app.active().kind,'pending-settlement');assert.equal(coins(app),700);
+ adapter.compareAndSwap=orig;
+ const reopened=await boot({adapter});
+ const paid=await reopened.retryPending();ok(paid);
+ assert.equal(paid.value.coins,75);
+ assert.equal(coins(reopened),775);assert.equal(reopened.active(),null);
+ assert.equal(reopened.game().progress.endless.runs,1);
+ assert.ok(reopened.hasReceipt(active.runId,'endless'));
+ const again=await boot({adapter});
+ assert.equal((await again.settle(cmd)).already,true);
+ assert.equal(coins(again),775);assert.equal(again.game().progress.endless.runs,1);
+});
+
+test('S9-B1-R new single coin crate terminal checkpoint writes without undefined event fields',async()=>{
+ const app=await boot(),runId='s9-current-crate-terminal';
+ const screen=newEndless({seed:151,start:200,build:2,unl:3});
+ screen.speed=2;screen.arenaZ=120;
+ for(const k of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[k]=[];
+ screen.props=[{id:880,kind:'crate',x0:-1,x1:1,z:4,hp:1,reward:{type:'coin',v:75}}];
+ screen.rows=[{z:12,cells:[{x0:-5,x1:5,op:'add',v:-1000}]}];
+ const p=makeEndlessProduct({content,screen,runId});
+ const active=()=>{const state=p.checkpoint();return {kind:'battle',runId,source:'endless',payload:{v:3,sim:SIM,mode:'endless',id:runId,state},rng:state.battle.rng};};
+ ok(await app.dispatch({type:'run.launch',runId,source:'endless',mode:'endless',active:active()}));
+ for(let i=0;i<1800&&!p.result();i++)p.step({tx:0});
+ assert.equal(p.result()?.outcome,'lost');assert.equal(p.settlementFacts().crateCoins,75);
+ ok(await app.checkpoint(active()));
+ const saved=app.active();
+ assert.equal(saved.payload.state.v,2);
+ assert.equal(saved.payload.state.mode.events[0].type,'coin');
+ const restored=makeEndlessProduct({content,checkpoint:saved.payload.state,runId});
+ assert.deepEqual(restored.settlementFacts(),p.settlementFacts());
+});
