@@ -683,6 +683,11 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
   background:radial-gradient(ellipse,#ffe0a435,transparent 69%)}
 .join-art img {position:absolute;inset:0;display:block;width:100%;height:100%;
   object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 12px #0b142d99)}
+.join-art:has(.join-motion) {padding:.25rem 0; overflow:visible}
+.join-art img.join-motion {position:relative;inset:auto;width:auto;height:auto;
+  max-width:min(82%,360px);max-height:100%;border:1px solid #efcf8399;border-radius:.62rem;
+  background:#0a1629;box-shadow:0 0 0 3px #162a43,0 5px 24px #0d142a99;
+  filter:none}
 .join-sheet .portrait { display:grid; place-items:center }
 .join-sheet footer {grid-area:6/1;display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
 .join-sheet footer button {min-height:44px;border-radius:.5rem;border:1px solid #94a8cd;
@@ -1331,7 +1336,7 @@ body.has-sp.sp-wrap3 #toast { top: calc(max(12px, env(safe-area-inset-top)) + 17
 
 <section id="scrJoin" class="screen dim" role="dialog" aria-modal="true" aria-labelledby="joinName" hidden>
   <div class="join-sheet">
-    <header><div>새 동료 합류</div><h2 id="joinName"></h2></header>
+    <header><div>새로운 동료 합류!</div><h2 id="joinName"></h2></header>
     <div class="join-art" id="joinFace" aria-hidden="true"></div>
     <p id="joinSummary"></p>
     <div class="join-details" id="joinDetails" hidden></div>

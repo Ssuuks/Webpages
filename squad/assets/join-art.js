@@ -23,9 +23,14 @@ export function presentJoinArt(stage, id, fallback, stillOnly = false) {
   image.decoding = 'async';
   const motion = stillOnly ? null : art.motion;
   let usingMotion = !!motion;
+  if (usingMotion) image.classList.add('join-motion');
   image.addEventListener('error', () => {
     if (!image.isConnected) return;
-    if (usingMotion) { usingMotion = false; image.src = art.still; }
+    if (usingMotion) {
+      usingMotion = false;
+      image.classList.remove('join-motion');
+      image.src = art.still;
+    }
     else stage.replaceChildren(fallback());
   });
   stage.append(image);
