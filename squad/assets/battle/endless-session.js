@@ -31,9 +31,9 @@ export function createEndlessSession({content,policy,config,meta,checkpoint}) {
   if(cfg?.mode?.win!=='none'||cfg.mode.kind!=='endless'||!valid(mode)||
       (checkpoint&&!acceptsEndlessCheckpoint(checkpoint)))throw new TypeError('Invalid endless active run');
   const resultOnly=legacyEndlessTerminal(checkpoint);
-  if(mode.arena.extraPatterns!==undefined)bossDefinition(content,mode.arena.boss,mode.arena.extraPatterns);
-  if(checkpoint?.battle?.clock?.phase==='arena' && JSON.stringify(checkpoint.battle.foes.boss?.extraPatterns??[])!==JSON.stringify(mode.arena.extraPatterns??[]))
-    throw new TypeError('BR and G02 boss supplements disagree');
+  if(mode.arena.extraPatterns!==undefined||mode.arena.kingPatterns!==undefined)bossDefinition(content,mode.arena.boss,mode.arena.extraPatterns,mode.arena.kingPatterns);
+  if(checkpoint?.battle?.clock?.phase==='arena')for(const k of ['extraPatterns','kingPatterns'])
+    if(JSON.stringify(checkpoint.battle.foes.boss?.[k])!==JSON.stringify(mode.arena[k]))throw new TypeError('BR and G02 boss composition disagree');
   let pending=null, blocked=false, planned,revision=0;
   const offerToken=()=>mode.offer?JSON.stringify([mode.offer.id,mode.offerGeneration??0]):null;
   const ports={planChoice:()=>planned,onFact(f,live){
