@@ -140,3 +140,23 @@ test('S9-B1-R old completed 75-coin run: result-only admission, exact old facts 
  assert.equal((await again.settle(cmd)).already,true);
  assert.equal(coins(again),775);assert.equal(again.game().progress.endless.runs,1);
 });
+
+test('S9-B1-R new single coin crate terminal checkpoint writes without undefined event fields',async()=>{
+ const app=await boot(),runId='s9-current-crate-terminal';
+ const screen=newEndless({seed:151,start:200,build:2,unl:3});
+ screen.speed=2;screen.arenaZ=120;
+ for(const k of ['rows','foes','props','saws','marks','divs','lanes','pads','zones','flames','rocks','mines','winds'])screen[k]=[];
+ screen.props=[{id:880,kind:'crate',x0:-1,x1:1,z:4,hp:1,reward:{type:'coin',v:75}}];
+ screen.rows=[{z:12,cells:[{x0:-5,x1:5,op:'add',v:-1000}]}];
+ const p=makeEndlessProduct({content,screen,runId});
+ const active=()=>{const state=p.checkpoint();return {kind:'battle',runId,source:'endless',payload:{v:3,sim:SIM,mode:'endless',id:runId,state},rng:state.battle.rng};};
+ ok(await app.dispatch({type:'run.launch',runId,source:'endless',mode:'endless',active:active()}));
+ for(let i=0;i<1800&&!p.result();i++)p.step({tx:0});
+ assert.equal(p.result()?.outcome,'lost');assert.equal(p.settlementFacts().crateCoins,75);
+ ok(await app.checkpoint(active()));
+ const saved=app.active();
+ assert.equal(saved.payload.state.v,2);
+ assert.equal(saved.payload.state.mode.events[0].type,'coin');
+ const restored=makeEndlessProduct({content,checkpoint:saved.payload.state,runId});
+ assert.deepEqual(restored.settlementFacts(),p.settlementFacts());
+});
