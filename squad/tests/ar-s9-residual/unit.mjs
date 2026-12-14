@@ -3,7 +3,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {prepareLevel,buildSegment,segMood,BOSS_GAP,newEndless,bossPatsAt} from '../../assets/core.js';
-import {biomeOf,BUILD,MUTATIONS} from '../../assets/roster.js';
+import {biomeOf,BUILD,MUTATIONS,BOSS_PAT} from '../../assets/roster.js';
 import {createProductBattleContent,productRequiredAhead} from '../../assets/battle/product.js';
 import {createCampaignSession,restoreCampaignSession,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {newCampaignDisplay,syncCampaignView,campaignBotInput} from '../../assets/battle/campaign-view.js';
@@ -479,4 +479,61 @@ test('F05-26 actual boss slam warning allows a lateral dodge with no boss loss',
   const stayCues=run(b,ticks,{tx:0}),dodgeCues=run(dodge,ticks,{tx:4.4});
   assert.ok(has(stayCues,'loss',c=>c.cause==='boss'));assert.ok(b.view().n<n);
   assert.ok(!has(dodgeCues,'loss',c=>c.cause==='boss'));assert.equal(dodge.view().n,n);
+});
+
+
+test('F05-21 warning summons six live runners exactly once; hit and dodge use distinct landing and stun',()=>{
+  const b=battle({}, {troops:20,lossMul:.000001});
+  ok(b.command({kind:'enterArena',boss:'bboss:park',x:0,dz:10,speed:.01,hp:100000}));
+  let before=null,saved=null,warning=null,escortIds=[];
+  for(let i=0;i<1800&&!b.result();i++){
+    const cp=b.checkpoint();
+    b.step({tx:0});
+    const t=b.state().foes.boss?.tele.find(x=>x.kind==='charge');
+    if(!t)continue;
+    before=cp;saved=b.checkpoint();warning=t;
+    const old=new Set(cp.foes.active.map(x=>x.id));
+    const spawned=saved.foes.active.filter(x=>!old.has(x.id)&&x.def==='bfoe:runner');
+    escortIds=spawned.map(x=>x.id);
+    assert.equal(spawned.length,BOSS_PAT.charge.n);
+    for(const f of spawned){
+      const e=b.l2view().entity(f.l2);
+      assert.ok(e.alive&&e.hittable&&e.hp>0);
+      assert.equal(e.moveSpeed,C.battle.require('bfoe','bfoe:runner').data.speed);
+      assert.ok(e.z<=warning.oz-1.5&&e.z>=warning.oz-3);
+    }
+    assert.equal(b.cues().filter(x=>x.kind==='bossEscort'&&x.n===BOSS_PAT.charge.n).length,1);
+    break;
+  }
+  assert.ok(saved,'actual charge warning');
+  const replay=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(before))});
+  replay.step({tx:0});assert.deepEqual(replay.checkpoint(),saved,'warning entry deterministic');
+  const restore=()=>restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(saved))});
+  assert.deepEqual(restore().checkpoint(),saved,'mid-warning no duplicate escort');
+  function resolve(away){
+    const p=restore();let ram=null,count=0,losses=0;
+    for(let i=0;i<Math.ceil((warning.at-p.view().t)*60)+4&&!p.result();i++){
+      p.step({tx:away?4.4:0});
+      const c=p.cues();count+=c.filter(x=>x.kind==='bossEscort').length;
+      losses+=c.filter(x=>x.kind==='loss'&&x.cause==='boss').length;
+      ram=c.find(x=>x.kind==='bossRam');if(ram)break;
+    }
+    assert.ok(ram,'charge must actually resolve');assert.equal(count,0,'no repeat escort on resume or resolution');
+    return {p,ram,losses};
+  }
+  const hit=resolve(false),miss=resolve(true);
+  assert.equal(hit.ram.hit,true);assert.equal(miss.ram.hit,false);
+  assert.equal(hit.losses,1);assert.equal(miss.losses,0);
+  assert.ok(miss.ram.z>=hit.ram.z+BOSS_PAT.charge.near-1e-8);
+  assert.ok(Math.abs(miss.ram.until-miss.p.view().t-BOSS_PAT.charge.miss)<1e-8);
+  assert.equal(hit.p.view().boss.staggerUntil,null);
+  const after=miss.p.checkpoint(),restored=restoreBattle({content:C,checkpoint:JSON.parse(JSON.stringify(after))});
+  const z=miss.p.view().boss.z;
+  for(let i=0;i<Math.floor(BOSS_PAT.charge.miss*60)-1;i++){
+    miss.p.step({tx:4.4});restored.step({tx:4.4});
+    assert.equal(miss.p.view().boss.z,z,'no movement during miss stagger');
+    assert.ok(!miss.p.cues().some(x=>x.kind==='pattern'&&x.ok));
+  }
+  assert.deepEqual(restored.checkpoint(),miss.p.checkpoint());
+  console.log('F05-21 escort and ram',JSON.stringify({escortIds,hit:hit.ram,miss:miss.ram,hitLosses:hit.losses,missLosses:miss.losses}));
 });
