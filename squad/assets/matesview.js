@@ -89,6 +89,15 @@ export function createMatesView(ctx) {
       progress.setAttribute('aria-label', `${MATES[id].name} 인연 점수`);
       box.append(progress);
     }
+    const episodes=el('div','actions');
+    for(let lv=1;lv<=Math.min(5,bond.lv);lv++){
+      if(!ctx.bondEpisode?.(id,lv)?.lines?.length)continue;
+      const item=el('button','btn small',`인연 ${lv} 이야기`);
+      item.type='button';
+      item.addEventListener('click',()=>ctx.showBondEpisode?.(id,lv));
+      episodes.append(item);
+    }
+    if(episodes.childElementCount)box.append(episodes);
     return box;
   }
 

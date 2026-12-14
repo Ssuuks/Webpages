@@ -128,6 +128,15 @@ export function createCommands({catalog}){
       keepRoute(tx,r?.continuation);
       return {value:{continuation:r?.continuation??null,nextId:sceneNow(catalog,tx.game).nextId}};
     },
+    /** N01: one shown beat per saved cursor; retries cannot advance a different beat. */
+    'scene.advance'(tx,{id,sessionId,cursor}){
+      const a=tx.game.app.sceneSession;
+      if(!a||a.occurrenceId!==id||a.sessionId!==sessionId||a.replay||!Number.isSafeInteger(cursor)||a.cursor!==cursor)
+        return reject('STALE_SCENE');
+      if(cursor<0||cursor>=a.frames.length-1)return reject('INVALID_CURSOR');
+      tx.run('N01',{type:'advance-scene',id,sessionId,cursor});
+      return {value:{cursor:tx.game.app.sceneSession.cursor}};
+    },
     /** N01: close the shown scene in one transaction (read to the end, or skipped). */
     'scene.finish'(tx,{id,sessionId,read}){
       const a=tx.game.app.sceneSession;

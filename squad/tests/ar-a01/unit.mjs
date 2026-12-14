@@ -717,3 +717,36 @@ test('C1 115 victory and original ending ID are the only owner path to the endin
   assert.equal(app.game().scene.history[id].skipped,true);
   assert.equal(sceneNow(app.catalog,app.game()).nextId,null);
 });
+
+test('VN cursor saves one visible beat, rejects stale advance and resumes after power loss',async()=>{
+  const adapter=createMemoryAdapter();let a=await boot({adapter});
+  const id='prologue',sessionId='cursor-visible';
+  ok(await a.dispatch({type:'scene.enqueue',where:{kind:'first'}}));
+  ok(await a.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
+  const first=structuredClone(a.game().app.sceneSession.frames);
+  assert.ok(first.length>2);
+  const step={type:'scene.advance',id,sessionId,cursor:0};
+  assert.equal(ok(await a.dispatch(step)).value.cursor,1);
+  assert.equal((await a.dispatch(step)).code,'STALE_SCENE');
+  assert.equal((await a.dispatch({...step,cursor:1,sessionId:'not-this-session'})).code,'STALE_SCENE');
+  a=await boot({adapter});
+  assert.equal(a.game().app.sceneSession.cursor,1);
+  assert.deepEqual(a.game().app.sceneSession.frames,first);
+  assert.equal(ok(await a.dispatch({...step,cursor:1})).value.cursor,2);
+  ok(await a.dispatch({type:'scene.finish',id,sessionId,read:false}));
+  assert.equal(a.game().scene.history[id].skipped,true);
+});
+
+test('VN-04B read-only excerpt opens and closes without any owner command or save change',async t=>{
+  const {app,view,el,tap}=await storyHarness(t);
+  const rev=app.revision, g=structuredClone(app.game());
+  assert.equal(view.playExcerpt('Locked',[]),false);
+  assert.equal(view.playExcerpt('인연 1', [{who:'mungchi',text:'원문 첫 줄'},{who:'narr',text:'원문 마지막 줄'}]),true);
+  assert.equal(el('storyText').textContent,'원문 첫 줄');
+  tap();
+  assert.equal(el('storyText').textContent,'원문 마지막 줄');
+  tap();
+  assert.equal(view.isOpen(),false);
+  assert.equal(app.revision,rev);
+  assert.deepEqual(app.game(),g);
+});

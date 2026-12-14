@@ -48,7 +48,7 @@ export function createStoryView(ctx) {
   }
   function syncPilot() {
     const shell = $('storyVN');
-    if (typeof HTMLElement === 'undefined' || !(shell instanceof HTMLElement) || !Object.hasOwn(VN_PILOTS, cur?.sc.id)) { closePilot(); return; }
+    if (typeof HTMLElement === 'undefined' || !(shell instanceof HTMLElement) || (!cur?.sc.excerpt && !Object.hasOwn(VN_PILOTS, cur?.sc.id))) { closePilot(); return; }
     if (vn) { vn.render(); return; }
     shell.hidden = false;
     root().classList.add('story-vn-active');
@@ -59,7 +59,7 @@ export function createStoryView(ctx) {
       read: () => {
         if (!cur) return null;
         const { sc, lines, i, replay, sessionId } = cur;
-        const line = lines[i], pilot = VN_PILOTS[sc.id], back = sc.recall && i === lines.length - 1;
+        const line = lines[i], pilot = VN_PILOTS[sc.id] ?? { portraits: ['mungchi'] }, back = sc.recall && i === lines.length - 1;
         const portrait = pilot.portraits.includes(line.who);
         return { occurrenceId: sc.id, sessionId, cursor:i, length:lines.length, replay,
           title: sc.recall ? (back ? '현재 · 피난 캠프' : '회상 · 첫 출격 직전') : sc.title,
@@ -69,7 +69,7 @@ export function createStoryView(ctx) {
       },
       send: cmd => {
         if (cmd.type === 'skip-scene') skip();
-        else if (cmd.type === 'advance-scene' || cmd.type === 'complete-scene') advance();
+        else if (cmd.type === 'advance-scene' || cmd.type === 'complete-scene') return advance() ?? {ok:true};
         else return {ok:false};
         return {ok:true};
       },
@@ -136,7 +136,7 @@ export function createStoryView(ctx) {
     $('storyWho').textContent = w.name || '';
     $('storyWho').style.color = w.color || '';
     const noisy = cur.noise && ln.who !== 'sfx';
-    setText(noisy ? scramble(ln.text) : ln.text, noisy || (Object.hasOwn(VN_PILOTS, sc.id) && typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement));
+    setText(noisy ? scramble(ln.text) : ln.text, noisy || ((sc.excerpt || Object.hasOwn(VN_PILOTS, sc.id)) && typeof HTMLElement !== 'undefined' && $('storyVN') instanceof HTMLElement));
     const dots = $('storyDots');
     dots.textContent = lines.length <= 14 ? lines.map((_, k) => (k === i ? '●' : '○')).join('') : `${i + 1} / ${lines.length}`;
     $('storyNext').textContent = i >= lines.length - 1 ? (back && !cur.replay ? '탭해서 마을로' : '탭해서 닫아요') : '탭해서 넘겨요 ▶';
@@ -169,9 +169,11 @@ export function createStoryView(ctx) {
   /* 장면을 시작한다 — 보는 순간 '본 것'으로 적는다(건너뛰어도, 닫아도 다시 안 나온다. 지난 이야기에서 다시 본다) */
   function startScene(sc, replay, sessionId = null, at = 0) {
     const d = D();
-    let lines = sc.kind === 'band' ? [] : linesOf(sc, d);
+    const a = !replay && sessionId ? ctx.scene.active() : null;
+    const frozenFrames = a?.sessionId === sessionId && Array.isArray(a?.frames) ? a.frames : null;
+    let lines = frozenFrames ?? (sc.kind === 'band' ? [] : linesOf(sc, d));
     const ch = graveChOf(sc);
-    if (ch && sc.kind !== 'band') {
+    if (!frozenFrames && ch && sc.kind !== 'band') {
       const names = gravesOf(sc.when.cycle, ch);
       if (names.length) lines = lines.concat([{ who: 'sys', text: `명부에 적혔어요 — ${names.map((g) => g.name || g.note).join(' · ')}`, grave: true }]);
     }
@@ -297,6 +299,7 @@ export function createStoryView(ctx) {
     close();
   }
   function close() {
+    const ephemeral = !!cur?.sc.excerpt;
     closePilot();
     stopTyping();
     root().hidden = true;
@@ -307,21 +310,39 @@ export function createStoryView(ctx) {
     const arrived = firstRecall;
     after = null;
     firstRecall = false;
+    if (ephemeral) { fn?.(); return; }
     if (!ctx.scene.continue?.(fn) && fn) fn();
     if (arrived) ctx.onFirstRecall?.();
   }
   function advance() {
     if (retry) { retryScene(); return; }
-    if (!cur) return;
+    if (!cur || pumping) return;
     if (!shown && cur.sc.kind !== 'band') { stopTyping(); $('storyText').textContent = cur.noise && cur.lines[cur.i].who !== 'sfx' ? scramble(full) : full; shown = true; $('storyNext').hidden = false; return; }
     ctx.sfx.click();
     if (cur.sc.kind === 'band' || cur.i >= cur.lines.length - 1) { nextScene(true); return; }
-    cur.i++;
+    if (cur.replay || !ctx.scene.advance) { cur.i++; renderLine(); return; }
+    return advanceCommitted(cur, cur.i);
+  }
+  async function advanceCommitted(view, cursor) {
+    if (pumping || cur !== view || view.i !== cursor) return {ok:false};
+    const generation = viewGeneration;
+    pumping = true;
+    let r;
+    try { r = await ctx.scene.advance(view.sc.id, view.sessionId, cursor); }
+    catch { r = {ok:false}; }
+    finally { if (generation === viewGeneration) pumping = false; }
+    if (generation !== viewGeneration || cur !== view) return {ok:false};
+    if (!r.ok) {
+      if (!staleCompletion(r)) showRetry(() => advanceCommitted(view, cursor), true);
+      return r;
+    }
+    view.i = r.value.cursor;
     renderLine();
+    return r;
   }
   /* 건너뛰기: 이 장면을 닫고 다음 장면으로(보상 띠는 건너뛰지 않는다 — 한 장이라 짧다) */
   function skip() {
-    if (retry || !cur) return;
+    if (retry || !cur || pumping) return;
     ctx.sfx.click();
     nextScene(false);
   }
@@ -335,6 +356,14 @@ export function createStoryView(ctx) {
     after = done || null;
     if (queue.replay) { startScene(queue.shift().sc, true); return true; }
     nextScene();
+    return true;
+  }
+  /* N02 already validated access. A replay here has no scene/save/points command. */
+  function playExcerpt(title, lines) {
+    if (isOpen() || !Array.isArray(lines) || !lines.length || lines.some(x => typeof x?.who !== 'string' || typeof x?.text !== 'string')) return false;
+    queue = [];
+    after = null;
+    startScene({ id: 'bond-excerpt', title, excerpt: true, lines }, true);
     return true;
   }
   /* where에 걸린 장면이 있으면(새로 걸린 것 · N01 큐에 남은 실행 가능 장면) 보여 주고 done을 부른다.
@@ -456,7 +485,7 @@ export function createStoryView(ctx) {
   $('rollTab2').addEventListener('click', () => { ctx.sfx.click(); rollCycle = 2; renderRoll(); });
 
   return {
-    isOpen, skip, openPast, openRoll, play, resume, playWhere, resetView,
+    isOpen, skip, openPast, openRoll, play, playExcerpt, resume, playWhere, resetView,
     playFirst: (done) => playWhere({ kind: 'first' }, done),
     playCard: (cycle, L, done) => playWhere({ kind: 'card', cycle, L }, done),
     playAfter: (done, safeVillage = false) => playWhere({ kind: 'after', ...(safeVillage ? { safeVillage: true } : {}) }, done),

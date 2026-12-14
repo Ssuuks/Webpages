@@ -790,6 +790,15 @@ const matesView = createMatesView({
   data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   petOpen: () => petOpen(), pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
+  bondEpisode: (id,lv) => BR.bondEpisode(data,id,lv),
+  showBondEpisode: (id,lv) => {
+    if (modalOpen() || mode !== 'hero') return false;
+    const episode = BR.bondEpisode(data,id,lv);
+    if (!episode?.lines?.length) return false;
+    const opened=story.playExcerpt(`${MATES[id].name} · 인연 ${lv}`, episode.lines);
+    if (opened) armHistory();
+    return opened;
+  },
 });
 /* 이야기(storyview.js — 단계 2): 대화 상자 · 지난 이야기 · 주민 명부. 장면은 story.js, 셈은 chronicle.js */
 const story = createStoryView({
@@ -799,8 +808,9 @@ const story = createStoryView({
     next: () => { const q = sceneNow(app.catalog, app.game()); return q.active ? null : q.nextId; },
     start: async (id) => { const sessionId = 'scene-' + randomSeed().toString(36) + Date.now().toString(36); const r = await ownerAct('N01', { type: 'start-scene', id, sessionId }); return { ...r, sessionId }; },
     finish: (id, sessionId, read) => act({ type: 'scene.finish', id, sessionId, read }),
+    advance: (id, sessionId, cursor) => act({ type: 'scene.advance', id, sessionId, cursor }),
     continue: continueSceneRoute,
-    active: () => { const a = app.game().app.sceneSession; return a ? { occurrenceId: a.occurrenceId, sessionId: a.sessionId, cursor: a.cursor, replay: a.replay } : null; },
+    active: () => { const a = app.game().app.sceneSession; return a ? { occurrenceId: a.occurrenceId, sessionId: a.sessionId, cursor: a.cursor, replay: a.replay, frames: a.frames } : null; },
   }, sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   onFirstRecall: () => { if (mode === 'title' && firstVillageUnlocked()) townView.showFirstReturn(); },
