@@ -120,7 +120,7 @@
     },
     "developerHandoff": {
       "readFirst": "GIF 전체 대신 이 manifest의 동작·구도·후처리 한계를 먼저 확인.",
-      "productionStatus": "편성·대기 모션 참고. 제품 변환·런타임 연결·READY 미승인."
+      "productionStatus": "전신 v01은 편성·대기 참고, 배경 확성기 줌인 v02는 사용자 선택 대표 컷. 저녁 순찰은 미등록 후보. 제품 변환·런타임 연결·READY 미승인."
     },
     "images": [
       {
@@ -174,6 +174,58 @@
           "observedFrames": 30,
           "method": "우하단 후보 영역 30프레임 픽셀 측정과 시각 대조. 기록용 보수적 좌표로 제거 마스크 아님.",
           "subjectOverlap": "확인한 샘플에서 캐릭터와 겹치지 않음."
+        }
+      },
+      {
+        "assetId": "br_a1_mungchi_megaphone_closeup_v02",
+        "path": "squad/art-concepts/br-character/mungchi/mungchi-megaphone-closeup-v02.gif",
+        "role": "background-character-vignette-source",
+        "format": "GIF",
+        "referenceOnly": true,
+        "productApplied": false,
+        "assetKeys": [],
+        "status": "REFERENCE_ONLY",
+        "userSelection": "APPROVED_AS_PRIMARY_BACKGROUND_MOTION",
+        "dimensions": [
+          360,
+          640
+        ],
+        "frameCount": 30,
+        "frameDurationMs": 100,
+        "durationMs": 3000,
+        "loop": "infinite",
+        "alpha": "opaque",
+        "bytes": 4149379,
+        "sha256": "75ac9e9be0f9db9d61a8388fc819ff262a48a6375be7a5fe3d55b12709d5f68e",
+        "gitBlobSha": "84b31266e32d551ac4f1f47451d08e0ed367bb20",
+        "observedMotion": "붉은 확성기를 올리며 카메라가 다가오고 입을 크게 열어 외친다. 오디오 없이도 표정과 주동작이 구분된다.",
+        "framing": {
+          "camera": "세로 전신에서 허벅지 위 중심으로 줌인",
+          "background": "햇빛이 드는 빈 언덕길",
+          "limitation": "후반 확성기 왼쪽 끝과 우측 스카프가 일부 잘림"
+        },
+        "postProcess": {
+          "sourceUnchanged": true,
+          "bottomCrop": "HOLD",
+          "reason": "표시가 후반 허벅지와 겹친다. 하단 일괄 크롭이나 제품 적용 미승인."
+        },
+        "visibleGenerationMark": {
+          "type": "gemini-visible-sparkle",
+          "present": true,
+          "anchor": "bottom-right",
+          "boundsPxUnionWithMargin": [
+            282,
+            562,
+            319,
+            601
+          ],
+          "coordinateConvention": "original px, left/top inclusive; right/bottom exclusive",
+          "method": "시작·중간·종료 프레임의 보수적 관찰 범위. 제거 마스크가 아님.",
+          "subjectOverlap": "중간·후반 인물 다리에 겹침"
+        },
+        "verification": {
+          "readability": "30프레임 디코드, 시작·중간·끝 주요 동작 및 실제 구도 확인.",
+          "production": "NOT_TESTED"
         }
       }
     ]
