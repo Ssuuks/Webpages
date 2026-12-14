@@ -462,8 +462,8 @@ test('B1-R F17-08 CHARACTERIZATION: two registered BR leaders are absent from M0
  const f=rosterFacts({maxLevel:61,endedCycles:2,cycle2MaxLevel:61,stars:360,perfectCycle:true});
  const base=ok(reduceRoster(catalog,createRoster(),f,{type:'join-progress',autoLead:true},port(rich()))).roster;
  for(const id of ['eutteum','click']){
-   assert.ok(content.battle.get('bhero:'+id),'registered battle leader');
-   assert.equal(catalog.get('mate:'+id),undefined);
+   assert.ok(content.battle.get('bhero','bhero:'+id),'registered battle leader');
+   assert.equal(catalog.get('mate','mate:'+id),undefined);
    assert.ok(!Object.hasOwn(base.members,'mate:'+id));
    const s=newEndless({seed:151,unl:3,start:200,build:2,hero:{id,lv:5},pets:[{id,lv:10}],res:{[id]:5}});
    assert.equal(s.hero,null);assert.equal(s.pet,undefined);
