@@ -278,7 +278,7 @@ export function onBossDamage(ctx, amount) {
   const d = liveBossDef(ctx,b), t = ctx.st.clock.t;
   // C2 drains damage before R8: a blocked charge cannot execute or move.
   const charge = b.tele.find(x => x.kind === 'charge' && x.hpAtWarn !== undefined);
-  if (charge && charge.hpAtWarn - e.hp + 1e-9 >= e.maxHp * BOSS_PAT.charge.block) {
+  if (charge && (charge.goAt===undefined||t+1e-9<charge.goAt) && charge.hpAtWarn - e.hp + 1e-9 >= e.maxHp * BOSS_PAT.charge.block) {
     const cancelled = b.tele.length;
     b.tele = []; b.rep = null; b.acc = 0;
     b.stun = t + BOSS_PAT.charge.blockStun;
@@ -286,6 +286,7 @@ export function onBossDamage(ctx, amount) {
     ctx.cue({kind:'bossStagger', until:b.stun, cancelled, reason:'charge-block'});
     return;
   }
+  if(charge?.goAt!==undefined&&t+1e-9>=charge.goAt)return; // only warning damage blocks the committed dash
   if (!d.stagger || t + 1e-9 < b.stun) return;
   if (d.stagger.contactOnly && !atClash(ctx, d, b, e)) { b.acc = 0; return; }
   b.acc += amount;
@@ -338,7 +339,11 @@ function startTele(ctx, b, e, i) {
   const dx = sq.x - e.x, dz = sq.z - e.z, l = Math.hypot(dx, dz) || 1;
   const delay = kind !== 'summon' && a.delivery.kind === 'area' ? a.delivery.delay.value : 0;
   const scale=bossExtentScale(p,a),warn=warningOf(p,a);
-  b.tele.push({ pat: i, role: p.role, kind, ability: ab, ...(scale!==undefined?{extentScale:scale}:{}), ...(kind === 'charge' ? {hpAtWarn:e.hp} : {}), x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at: t + warn, judgeAt: t + warn + delay });
+  const goAt=t+warn,at=goAt+(kind==='charge'?BOSS_PAT.charge.dash:0);
+  const len=a.shape.length?.value;
+  const end=kind==='charge'?{goAt,dashX:clampX(e.x+dx/l*len),
+    dashZ:d.move?.approach?Math.max(bossReach(ctx,d,b),e.z+dz/l*len):e.z+dz/l*len}:{};
+  b.tele.push({ pat: i, role: p.role, kind, ability: ab, ...(scale!==undefined?{extentScale:scale}:{}), ...(kind === 'charge' ? {hpAtWarn:e.hp,...end} : {}), x: sq.x, z: sq.z, ox: e.x, oz: e.z, dx: dx / l, dz: dz / l, at, judgeAt: at + delay });
   if(kind==='charge')chargeEscort(ctx,b,e,p);
   return true;
 }
@@ -378,6 +383,13 @@ export function bossUpdate(ctx) {
     ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
   if (t + 1e-9 < b.stun) return; // staggered: no movement, no pattern start (due patterns start when it ends)
+  const dash=b.tele.find(x=>x.kind==='charge'&&x.goAt!==undefined&&t+1e-9>=x.goAt);
+  if(dash){
+    const k=Math.max(0,Math.min(1,(t-dash.goAt)/BOSS_PAT.charge.dash));
+    ctx.l2.move(b.l2,dash.ox+(dash.dashX-dash.ox)*k,dash.oz+(dash.dashZ-dash.oz)*k);
+    if(t-DT+1e-9<dash.goAt)ctx.cue({kind:'bossCharge',at:dash.at});
+    return; // no contact or other pattern starts before the dash's own judgement
+  }
   if (d.move && !b.tele.length && !b.rep && e.canMove !== false) {
     const sq = ctx.st.squad, phase = bossPhase(d, b), rate = phase?.moveRate ?? 1;
     const mul = d.move.approach ? e.moveSpeed / d.move.approach : 1;
@@ -447,7 +459,13 @@ export function resolvePatterns(ctx) {
       results.push({ pat: x.pat, ok: true });
       continue;
     }
+    // The moving dash still judges the committed warning rectangle. R8
+    // happens after the L2 step: restore the fixed origin only for this
+    // synchronous activation, then restore the live landing position.
+    const moving=x.kind==='charge'&&x.goAt!==undefined,live=moving?ctx.l2.body(b.l2):null;
+    if(moving)ctx.l2.move(b.l2,x.ox,x.oz);
     const r = ctx.l2.activate(b.l2, x.ability, { x: x.x, z: x.z,...(x.extentScale!==undefined?{extentScale:x.extentScale}:{}) });
+    if(moving)ctx.l2.move(b.l2,live.x,live.z);
     results.push({ ...r, pat: x.pat });
     if (x.kind === 'charge' && r.ok) {
       const len = ctx.content.l2.require('l2ability', x.ability).data.shape.length.value;
