@@ -540,3 +540,54 @@ test('body continuous fire: every product body profile shoots without targets; o
     assert.deepEqual(b.cues(),[]);
   }
 });
+
+
+test('Boss pattern HUD follows indexed warnings and actual successful casts, not foe warnings',async()=>{
+  const {bossPatternStates}=await import('../../assets/battle/campaign-view.js');
+  const {telegraphShape}=await import('../../assets/battle/projection.js');
+  const warning=telegraphShape(content,{pat:1,role:'line',kind:'summon',at:8});
+  assert.equal(warning.pat,1);
+  const screen={phase:'arena',boss:{dead:false},t:7,newTelegraphs:[warning,{source:'foe',pat:0}],bossPatternFired:[]};
+  assert.deepEqual(bossPatternStates(screen,3),['idle','warn','idle']);
+  screen.bossPatternFired[1]=7.35;
+  assert.deepEqual(bossPatternStates(screen,3),['idle','fire','idle']);
+  screen.newTelegraphs=[];screen.t=8;
+  assert.deepEqual(bossPatternStates(screen,3),['idle','idle','idle']);
+  screen.newTelegraphs=[warning];screen.boss.dead=true;
+  assert.deepEqual(bossPatternStates(screen,3),['idle','idle','idle']);
+});
+
+test('Generated supply width is shared by actual collision bodies, screen and restored run',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const base=prepareLevel(1),level={...base,speed:0,foes:[],rows:[],props:[
+    {id:101,kind:'crate',x0:-3.1,x1:-0.9,z:12,hp:100,reward:{type:'gun'}},
+    {id:102,kind:'cage',x0:1,x1:3,z:14,hp:100,reward:{type:'unit',k:'medic'}},
+    {id:103,kind:'crate',x0:-0.9,x1:0.9,z:16,hp:100,reward:{type:'lucky',size:1}},
+  ]};
+  const b=launch(1,1,{level,start:12});
+  for(const session of [b,restore(b)]){
+    const v=session.view(),screen=syncCampaignView(newCampaignDisplay(level),session);
+    for(const item of level.props){
+      const x=(item.x0+item.x1)/2, width=item.x1-item.x0;
+      const p=v.field.props.find(o=>o.z===item.z);
+      assert.ok(p);
+      assert.ok(Math.abs(p.halfX*2-width)<1e-9);
+      const body=v.bodies.find(o=>o.team==='enemy'&&o.circles.some(c=>Math.abs(c.z-item.z)<1e-9));
+      assert.ok(body);
+      assert.ok(Math.abs(Math.max(...body.circles.map(c=>Math.abs(c.x-x)+c.r))*2-width)<1e-9);
+      const drawn=screen.props.find(o=>o.z===item.z);
+      assert.ok(Math.abs(drawn.x1-drawn.x0-width)<1e-9);
+    }
+  }
+});
+test('Boss warning and judgement use widened catalog attack geometry',async()=>{
+  const {telegraphShape}=await import('../../assets/battle/projection.js');
+  const {telegraphOutline}=await import('../../assets/battle/telegraph-view.js');
+  for(const [role,width] of [['slam',3.3],['charge',3.3],['double',3.3],['wide',6.6]]){
+    const ability='l2ability:c-'+role;
+    const t=telegraphShape(content,{ability,x:0,z:0,ox:0,oz:20,dx:0,dz:-1});
+    assert.equal(t.width,width);
+    const poly=telegraphOutline(t);
+    assert.ok(Math.abs(Math.max(...poly.map(p=>p[0]))-Math.min(...poly.map(p=>p[0]))-width)<1e-9);
+  }
+});

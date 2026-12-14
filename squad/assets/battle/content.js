@@ -550,7 +550,7 @@ function stageBodyReach(content, stage) {
     for (const x of d.death ?? []) if (x.kind === 'spawn') foe(x.foe, seen);
   };
   for (const x of stage.foes) foe(x.def);
-  for (const x of stage.props) { const p = content.battle.require('bprop', x.def).data; r = Math.max(r, p.halfX, p.halfZ, p.move?.kind === 'sway' ? p.halfX + p.move.amp : 0); }
+  for (const x of stage.props) { const p = content.battle.require('bprop', x.def).data; const hx = x.halfX ?? p.halfX; r = Math.max(r, hx, p.halfZ, p.move?.kind === 'sway' ? hx + p.move.amp : 0); }
   // Shot-changed gate cells are hittable bodies (half width of the cell, GATE_DEPTH deep).
   for (const row of stage.rows) for (const cell of row.cells) if (cell.shot) r = Math.max(r, (cell.x1 - cell.x0) / 2, GATE_DEPTH);
   return r;

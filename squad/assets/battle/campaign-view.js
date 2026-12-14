@@ -33,6 +33,20 @@ export function campaignBotInput(screen) {
   return {tx,skill:true};
 }
 
+// Presentation only: the indexed pattern matches the boss catalog and actual R8 cue.
+export function bossPatternStates(screen, count) {
+  const live = screen.phase === 'arena' && screen.boss && !screen.boss.dead;
+  const states = Array(count).fill('idle');
+  if (!live) return states;
+  for (const t of screen.newTelegraphs ?? []) {
+    if (t.source === 'boss' && Number.isInteger(t.pat) && t.pat >= 0 && t.pat < count) states[t.pat] = 'warn';
+  }
+  for (let i = 0; i < count; i++) {
+    if ((screen.bossPatternFired?.[i] ?? -1) > screen.t) states[i] = 'fire';
+  }
+  return states;
+}
+
 export function syncCampaignView(screen, session, {events=false}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
   const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets;
@@ -66,10 +80,12 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     else if(o.team==='ally')screen.bullets.push({...o,dx:o.dx,d:0,g:shotLook});
   }
   // Keep the dead boss position during the existing result animation.
-  screen.boss=p.boss?{def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
+  screen.boss=p.boss?{id:p.boss.id,def:p.boss.def,x:p.boss.x,z:p.boss.z,hp:p.boss.hp,max:p.boss.maxHp,dead:p.boss.down,
     r:p.boss.depth,walk:p.boss.speed,stun:Math.max(0,(p.boss.staggerUntil??0)-p.t),phase:p.boss.phase,hitT:-9}:
     p.phase==='won'&&oldBoss?{...oldBoss,hp:0,dead:true}:null;
   screen.newTelegraphs=p.telegraphs;
+  if (!p.boss || p.boss.down || oldBoss?.id!==p.boss.id || oldPhase!=='arena' || p.tick<oldTick) screen.bossPatternFired=[];
+  screen.bossPatternFired??=[];
   screen.battleBodies=p.bodies;
   screen.battleRadius=p.squad.radius;
   screen.battlePhase=p.boss?.phase??null;
@@ -94,7 +110,9 @@ export function syncCampaignView(screen, session, {events=false}={}) {
     const seenShots=new Set(oldBullets.map(b=>b.id));
     if(screen.bullets.some(b=>!seenShots.has(b.id)))ev.push({t:'shot'});
     for(const c of session.cues()) {
-      if(c.kind==='gate'){
+      if(c.kind==='pattern'&&c.ok&&Number.isInteger(c.pat)&&c.pat>=0&&p.boss&&!p.boss.down){
+        screen.bossPatternFired[c.pat]=p.t+0.35;
+      } else if(c.kind==='gate'){
         const row=screen.rows[c.row], cell=row?.cells[c.cell];
         if(cell)ev.push({t:'gate',row:row.id,cell:c.cell,op:c.op,v:c.value,before:c.before,after:c.n,
           x:(cell.x0+cell.x1)/2,z:c.z});
